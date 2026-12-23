@@ -1,7 +1,12 @@
 /-
 vir: content/lessons/MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje.md
 sha256: 89389b192efe9931aeb6135303311f826c50fe0c519a60117a0db9b362749d81
-Ni v Leanu: simulacija in risbe (»Drugače: Na sliki«: točke na premici, krivulja, stopnice iz kock);
+Model: zaporedje je funkcija a : ℕ → ℝ, gledana pri n ≥ 1; Sₙ = a₁ + … + aₙ je ∑ k ∈ range n, a (k + 1). Aritmetično:
+  aₙ₊₁ − aₙ = d za vsak n ≥ 1; geometrijsko: členi so neničelni in aₙ₊₁/aₙ = q za vsak n ≥ 1. Enote (km, €) so izpuščene;
+  odstotek p % je p/100; točka grafa je (n, aₙ).
+Ni v Leanu: definiciji aritmetičnega in geometrijskega zaporedja (vrstici $$…$$ v razlagah 2 in 5), simulacija in risbe;
+  krivulja geometrijskega zaporedja, ki se »vedno strmeje dviga«, (lekcija ne pove pogoja a₁ > 0; dokazano je, da
+  se prirastki množijo s q); navodila (»preveri pri n = 1«, »preveri pri vseh danih parih«), vprašanja in ponujeni odgovori;
   induktivno sklepanje kot postopek (»uganemo« pravilo) — dokazano je le, da uganjeni splošni členi
   ustrezajo danim členom in da trije členi zaporedja ne določajo; zgodovinska trditev o Gaussu;
   zgodba o krovcu in kolesarki kot modeliranje (dokazan je račun); točkovanje.
@@ -36,6 +41,19 @@ besedilo: »Odgovor: $d = -3$; diferenca je lahko negativna.« -/
 theorem diferenca_negativna : (7 : ℤ) - 10 = -3 ∧ (4 : ℤ) - 7 = -3 ∧ (1 : ℤ) - 4 = -3 := by
   norm_num
 
+/-- Zgled aritmetičnega zaporedja: aₙ = a₁ + (n − 1)d ima stalno razliko d.
+pomozno -/
+theorem zgledA (a₁ d : ℝ) (n : ℕ) :
+    (a₁ + (((n + 1 : ℕ) : ℝ) - 1) * d) - (a₁ + ((n : ℝ) - 1) * d) = d := by push_cast; ring
+
+/-- Zgled geometrijskega zaporedja: aₙ = a₁·qⁿ⁻¹ ima pri a₁, q ≠ 0 stalni količnik q.
+pomozno -/
+theorem zgledG (a₁ q : ℝ) (ha : a₁ ≠ 0) (hq : q ≠ 0) (n : ℕ) (hn : 1 ≤ n) :
+    a₁ * q ^ (n + 1 - 1) / (a₁ * q ^ (n - 1)) = q := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  simp only [Nat.add_sub_cancel, pow_succ]
+  field_simp
+
 /-- Razlaga 3: splošni člen aritmetičnega zaporedja. Če je aₙ₊₁ − aₙ = d za vsak n ≥ 1, je
 aₙ = a₁ + (n − 1)d za vsak n ≥ 1.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#aritm-splosni
@@ -49,18 +67,18 @@ theorem aritm_splosni (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n +
     have := h n hn
     push_cast
     linarith
-
-/-- Predpostavke aritmetičnih trditev se dajo izpolniti (aₙ = a₁ + (n − 1)d za vsak n).
-Trditve: `aritm_splosni`, `aritm_narasca`, `aritm_pada`, `aritm_konst`, `aritm_vsota'`, `aritm_vsota` in
-`aritm_sredina` (za vsak d, tudi d > 0, d < 0 in d = 0; n = 1 oziroma n = 2). -/
-example (a₁ d : ℝ) : ∃ a : ℕ → ℝ, a 1 = a₁ ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = d :=
-  ⟨fun n => a₁ + ((n : ℝ) - 1) * d, by simp, fun n _ => by push_cast; ring⟩
-
 /-- Predpostavke trditve `aritm_splosni` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example (a₁ d : ℝ) : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = a₁ ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = d :=
-    ⟨fun n => a₁ + ((n : ℝ) - 1) * d, by simp, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (aritm_splosni (a := w.choose) (h := w.choose_spec.2))
+example := aritm_splosni (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => zgledA 5 3 n)
+
+/-- Razlaga 3: razlika sosednjih členov je stalno d natanko tedaj, ko je aₙ = a₁ + (n − 1)d za vsak n ≥ 1.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#aritm-splosni-iff
+besedilo: »$$a_n = a_1 + (n-1)\,d.$$« -/
+theorem aritm_splosni_iff (a : ℕ → ℝ) (d : ℝ) :
+    (∀ n, 1 ≤ n → a (n + 1) - a n = d) ↔ ∀ n, 1 ≤ n → a n = a 1 + ((n : ℝ) - 1) * d := by
+  refine ⟨aritm_splosni a d, fun h n hn => ?_⟩
+  rw [h (n + 1) (by omega), h n hn]; push_cast; ring
+/-- Predpostavke trditve `aritm_splosni_iff` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
+example := (aritm_splosni_iff (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3).1 fun n _ => zgledA 5 3 n
 
 /-- Razlaga 3: pri d > 0 je aritmetično zaporedje strogo naraščajoče (aₘ < aₙ za 1 ≤ m < n).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#aritm-narasca
@@ -102,16 +120,8 @@ theorem premisli_a10 (a : ℕ → ℝ) (h1 : a 1 = 3) (h : ∀ n, 1 ≤ n → a 
   · calc a 10 = 3 + 9 * 4 := by rw [e 10 (by norm_num), h1]; norm_num
       _ = 39 := by norm_num
   · rw [e 10 (by norm_num), h1]; norm_num
-
-/-- Predpostavke trditve `premisli_a10` se dajo izpolniti (aₙ = 3 + (n − 1)·4). -/
-example : ∃ a : ℕ → ℝ, a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 4 :=
-  ⟨fun n => 3 + ((n : ℝ) - 1) * 4, by norm_num, fun n _ => by push_cast; ring⟩
-
 /-- Predpostavke trditve `premisli_a10` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 4 :=
-    ⟨fun n => 3 + ((n : ℝ) - 1) * 4, by norm_num, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (premisli_a10 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+example := premisli_a10 (fun n : ℕ => 3 + ((n : ℝ) - 1) * 4) (by norm_num) (fun n _ => zgledA 3 4 n)
 
 /-- Razlaga 4: Gauss, 1 + 2 + … + 100 = 100·101/2 = 5050; vsak par k + (101 − k) (k = 1, …, 100) da 101.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#gauss
@@ -120,6 +130,17 @@ theorem gauss :
     (∀ k : ℕ, 1 ≤ k → k ≤ 100 → k + (101 - k) = 101) ∧
     ∑ k ∈ Icc 1 100, (k : ℕ) = 100 * 101 / 2 ∧ 100 * 101 / 2 = 5050 := by
   refine ⟨fun k _ h => by omega, by rfl, by norm_num⟩
+
+/-- Razlaga 4: v aritmetičnem zaporedju ima vsak od n parov (k-ti člen od spredaj in k-ti od zadaj) vsoto a₁ + aₙ.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#par-vsota
+besedilo: »zato ima vsak od $n$ parov vsoto $a_1 + a_n$« -/
+theorem par_vsota (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (n k : ℕ) (hk : 1 ≤ k)
+    (hkn : k ≤ n) : a k + a (n + 1 - k) = a 1 + a n := by
+  rw [aritm_splosni a d h k hk, aritm_splosni a d h (n + 1 - k) (by omega),
+    aritm_splosni a d h n (by omega), Nat.cast_sub (by omega)]
+  push_cast; ring
+/-- Predpostavke trditve `par_vsota` se dajo izpolniti (aₙ = n, par 2 + 99 pri n = 100). -/
+example := par_vsota (fun n : ℕ => 1 + ((n : ℝ) - 1) * 1) 1 (fun n _ => zgledA 1 1 n) 100 2 (by norm_num) (by norm_num)
 
 /-- Razlaga 4: vsota prvih n členov aritmetičnega zaporedja (Sₙ = a₁ + … + aₙ):
 Sₙ = n/2·(2a₁ + (n − 1)d) za vsak n.
@@ -132,12 +153,8 @@ theorem aritm_vsota' (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 
   | succ n ih =>
     rw [sum_range_succ, ih, aritm_splosni a d h (n + 1) (by omega)]
     push_cast; ring
-
 /-- Predpostavke trditve `aritm_vsota'` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example (a₁ d : ℝ) : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = a₁ ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = d :=
-    ⟨fun n => a₁ + ((n : ℝ) - 1) * d, by simp, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (aritm_vsota' (a := w.choose) (h := w.choose_spec.2))
+example := aritm_vsota' (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => zgledA 5 3 n) 20
 
 /-- Razlaga 4 (Gaussova formula): Sₙ = n/2·(a₁ + aₙ) za vsak n ≥ 1.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#aritm-vsota
@@ -159,18 +176,10 @@ theorem tilen (a : ℕ → ℝ) (h1 : a 1 = 1) (h : ∀ n, 1 ≤ n → a (n + 1)
   · calc ∑ k ∈ range 20, a (k + 1) = 20 / 2 * (1 + 20) := by
           rw [aritm_vsota a 1 h 20 (by norm_num), e 20 (by norm_num), h1]; norm_num
       _ = 210 := by norm_num
-
-/-- Predpostavke trditve `tilen` se dajo izpolniti (aₙ = n). -/
-example : ∃ a : ℕ → ℝ, a 1 = 1 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 1 :=
-  ⟨fun n => n, by simp, fun n _ => by push_cast; ring⟩
+/-- Predpostavke trditve `tilen` se dajo izpolniti: izrek, uporabljen na primeru. -/
+example := tilen (fun n : ℕ => 1 + ((n : ℝ) - 1) * 1) (by norm_num) (fun n _ => zgledA 1 1 n)
 
 /-! ## Razlaga, 5–6: geometrijsko zaporedje -/
-
-/-- Predpostavke trditve `tilen` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = 1 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 1 :=
-    ⟨fun n => n, by simp, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (tilen (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
 
 /-- Razlaga 5: splošni člen geometrijskega zaporedja. Če so členi neničelni in aₙ₊₁/aₙ = q za vsak
 n ≥ 1, je aₙ = a₁·qⁿ⁻¹ za vsak n ≥ 1.
@@ -189,16 +198,24 @@ theorem geom_splosni (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n �
     simp only [Nat.add_sub_cancel, pow_succ]
     ring
 
-/-- Predpostavke geometrijskih trditev se dajo izpolniti (aₙ = a₁·qⁿ⁻¹ pri a₁ ≠ 0, q ≠ 0).
-Trditve: `geom_splosni`, `geom_narasca`, `geom_pada`, `geom_konst`, `geom_alternira`, `geom_vsota` in
-`geom_vsota_q1` (npr. a₁ = 1 in q = 2, 1/2, 1 ali −1). -/
-example (a₁ q : ℝ) (ha : a₁ ≠ 0) (hq : q ≠ 0) : ∃ a : ℕ → ℝ, a 1 = a₁ ∧
-    (∀ n, 1 ≤ n → a n ≠ 0) ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = q := by
-  refine ⟨fun n => a₁ * q ^ (n - 1), by simp, fun n _ => mul_ne_zero ha (pow_ne_zero _ hq),
-    fun n hn => ?_⟩
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  simp only [Nat.add_sub_cancel, show k + 1 + 1 - 1 = k + 1 by omega, pow_succ]
-  field_simp
+/-- Razlaga 5: členi so neničelni s stalnim količnikom q natanko tedaj, ko sta a₁ in q neničelna in je
+aₙ = a₁·qⁿ⁻¹ za vsak n ≥ 1.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#geom-splosni-iff
+besedilo: »$$a_n = a_1 \cdot q^{\,n-1}.$$« -/
+theorem geom_splosni_iff (a : ℕ → ℝ) (q : ℝ) :
+    ((∀ n, 1 ≤ n → a n ≠ 0) ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = q) ↔
+      a 1 ≠ 0 ∧ q ≠ 0 ∧ ∀ n, 1 ≤ n → a n = a 1 * q ^ (n - 1) := by
+  constructor
+  · rintro ⟨h0, h⟩
+    refine ⟨h0 1 le_rfl, ?_, geom_splosni a q h0 h⟩
+    rw [← h 1 le_rfl]; exact div_ne_zero (h0 2 (by norm_num)) (h0 1 le_rfl)
+  · rintro ⟨h1, hq, h⟩
+    refine ⟨fun n hn => ?_, fun n hn => ?_⟩
+    · rw [h n hn]; exact mul_ne_zero h1 (pow_ne_zero _ hq)
+    · rw [h (n + 1) (by omega), h n hn]; exact zgledG _ q h1 hq n hn
+/-- Predpostavke trditve `geom_splosni_iff` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := (geom_splosni_iff (fun n => 3 * 2 ^ (n - 1)) 2).1
+  ⟨fun n _ => by positivity, zgledG 3 2 (by norm_num) (by norm_num)⟩
 
 /-- Razlaga 5, »Preveri«: ostanki deske 96, 48, 24 imajo količnik q = 1/2.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#deska
@@ -290,10 +307,6 @@ theorem geom_prehiti (a₁ q b₁ d : ℝ) (ha : 0 < a₁) (hq : 1 < q) :
   have h4 : b₁ ≤ |b₁| := le_abs_self b₁
   have h5 : 0 ≤ |d| := abs_nonneg d
   linarith
-
-/-- Predpostavki trditve `geom_prehiti` se dajo izpolniti (a₁ = 1, q = 2). -/
-example : (0:ℝ) < 1 ∧ (1:ℝ) < 2 := by norm_num
-
 /-- Predpostavke trditve `geom_prehiti` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (0:ℝ) < 1 ∧ (1:ℝ) < 2 := by norm_num
@@ -317,6 +330,19 @@ theorem geom_vsota (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 
   have e : ∀ k ∈ range n, a (k + 1) = a 1 * q ^ k := fun k _ => by
     rw [geom_splosni a q h0 h (k + 1) (by omega)]; simp
   rw [sum_congr rfl e, ← mul_sum, geom_sum_eq hq]
+
+/-- Razlaga 6: iz Sₙ − q·Sₙ = a₁ − a₁qⁿ sledi pri q ≠ 1 Sₙ = a₁(1 − qⁿ)/(1 − q) = a₁(qⁿ − 1)/(q − 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#geom-vsota-izpeljava
+besedilo: »$$S_n = a_1 \cdot \frac{q^n - 1}{q - 1}.$$« -/
+theorem geom_vsota_izpeljava (a₁ q S : ℝ) (n : ℕ) (hq : q ≠ 1) (hS : S - q * S = a₁ - a₁ * q ^ n) :
+    S = a₁ * ((1 - q ^ n) / (1 - q)) ∧ S = a₁ * ((q ^ n - 1) / (q - 1)) := by
+  have h1 : 1 - q ≠ 0 := sub_ne_zero.mpr hq.symm
+  have h2 : q - 1 ≠ 0 := sub_ne_zero.mpr hq
+  constructor
+  · field_simp; linarith
+  · field_simp; linarith
+/-- Predpostavke trditve `geom_vsota_izpeljava` se dajo izpolniti (1 + 2 + 4 + 8 + 16 = 31). -/
+example := geom_vsota_izpeljava 1 2 31 5 (by norm_num) (by norm_num)
 
 /-- Razlaga 6: pri q = 1 so vsi členi enaki a₁, zato je Sₙ = n·a₁.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#geom-vsota-q1
@@ -368,6 +394,37 @@ theorem vzorec_2n :
 
 /-! ## Rešeni primeri -/
 
+/-- Primer 1, obrazca: v aritmetičnem zaporedju je aₙ = a₁ + (n − 1)d in Sₙ = n/2·(a₁ + aₙ) za vsak n ≥ 1.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer1-obrazca
+besedilo: »$a_n = a_1 + (n-1)\,d$, $\quad S_n = \dfrac{n}{2}\,(a_1 + a_n)$« -/
+theorem primer1_obrazca (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (n : ℕ) (hn : 1 ≤ n) :
+    a n = a 1 + ((n : ℝ) - 1) * d ∧ ∑ k ∈ range n, a (k + 1) = n / 2 * (a 1 + a n) :=
+  ⟨aritm_splosni a d h n hn, aritm_vsota a d h n hn⟩
+/-- Predpostavke trditve `primer1_obrazca` se dajo izpolniti (a₁ = 5, d = 3, n = 20). -/
+example := primer1_obrazca (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => zgledA 5 3 n) 20 (by norm_num)
+
+/-- Primer 1, korak 1: aritmetično zaporedje z a₁ = 5 in d = 3 ima a₂₀ = a₁ + 19·d = 5 + 19·3 = 62.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer1-clen
+besedilo: »Do dvajsetega člena je $19$ korakov: $a_{20} = 5 + 19 \cdot 3 = 62$.« -/
+theorem primer1_clen (a : ℕ → ℝ) (h1 : a 1 = 5) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = 3) :
+    a 20 = a 1 + 19 * 3 ∧ a 20 = 5 + 19 * 3 ∧ a 20 = 62 := by
+  have e : a 20 = a 1 + 19 * 3 := by rw [aritm_splosni a 3 h 20 (by norm_num)]; norm_num
+  exact ⟨e, by rw [e, h1], by rw [e, h1]; norm_num⟩
+/-- Predpostavke trditve `primer1_clen` se dajo izpolniti. -/
+example := primer1_clen (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) (by norm_num) (fun n _ => zgledA 5 3 n)
+
+/-- Primer 1, korak 2: S₂₀ = 20/2·(5 + 62) = 10·67 = 670.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer1-vsota
+besedilo: »Vsota po Gaussovem premisleku, saj poznamo prvi in zadnji člen: $S_{20} = \dfrac{20}{2} \cdot (5 + 62) = 10 \cdot 67 = 670$.« -/
+theorem primer1_vsota (a : ℕ → ℝ) (h1 : a 1 = 5) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = 3) :
+    ∑ k ∈ range 20, a (k + 1) = 20 / 2 * (5 + 62) ∧ (20 : ℝ) / 2 * (5 + 62) = 10 * 67 ∧
+    ∑ k ∈ range 20, a (k + 1) = 670 := by
+  have e : ∑ k ∈ range 20, a (k + 1) = 20 / 2 * (5 + 62) := by
+    rw [aritm_vsota a 3 h 20 (by norm_num), h1, (primer1_clen a h1 h).2.2]; norm_num
+  exact ⟨e, by norm_num, by rw [e]; norm_num⟩
+/-- Predpostavke trditve `primer1_vsota` se dajo izpolniti. -/
+example := primer1_vsota (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) (by norm_num) (fun n _ => zgledA 5 3 n)
+
 /-- Primer 1: a₁ = 5, d = 3 ⇒ a₂₀ = 5 + 19·3 = 62 in S₂₀ = 20/2·(5 + 62) = 10·67 = 670.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer1
 besedilo: »Odgovor: dvajseti člen je $62$, vsota prvih dvajsetih členov je $670$.« -/
@@ -381,16 +438,46 @@ theorem primer1 (a : ℕ → ℝ) (h1 : a 1 = 5) (h : ∀ n, 1 ≤ n → a (n + 
         rw [aritm_vsota a 3 h 20 (by norm_num), h1, a20]; norm_num
     _ = 10 * 67 := by norm_num
     _ = 670 := by norm_num
-
-/-- Predpostavke trditve `primer1` se dajo izpolniti. -/
-example : ∃ a : ℕ → ℝ, a 1 = 5 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 3 :=
-  ⟨fun n => 5 + ((n : ℝ) - 1) * 3, by norm_num, fun n _ => by push_cast; ring⟩
-
 /-- Predpostavke trditve `primer1` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = 5 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 3 :=
-    ⟨fun n => 5 + ((n : ℝ) - 1) * 3, by norm_num, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (primer1 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+example := primer1 (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) (by norm_num) (fun n _ => zgledA 5 3 n)
+
+/-- Primera 2 in 5, obrazca: v geometrijskem zaporedju je aₙ = a₁·qⁿ⁻¹ (n ≥ 1) in pri q ≠ 1
+Sₙ = a₁·(qⁿ − 1)/(q − 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer2-obrazca
+besedilo: »$a_n = a_1 \cdot q^{\,n-1}$, $\quad S_n = a_1 \cdot \dfrac{q^n - 1}{q - 1}$« -/
+theorem primer2_obrazca (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (hq : q ≠ 1) (n : ℕ) (hn : 1 ≤ n) :
+    a n = a 1 * q ^ (n - 1) ∧ ∑ k ∈ range n, a (k + 1) = a 1 * ((q ^ n - 1) / (q - 1)) :=
+  ⟨geom_splosni a q h0 h n hn, geom_vsota a q h0 h hq n⟩
+/-- Predpostavke trditve `primer2_obrazca` se dajo izpolniti (a₁ = 3, q = 2, n = 8). -/
+example := primer2_obrazca (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) 8 (by norm_num)
+
+/-- Primer 2, korak 1: pri a₁ = 3 in q = 2 je a₈ = 3·2⁷ = 3·128 = 384.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer2-clen
+besedilo: »Do osmega člena je $7$ množenj z $2$: $a_8 = 3 \cdot 2^7 = 3 \cdot 128 = 384$.« -/
+theorem primer2_clen (a : ℕ → ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h1 : a 1 = 3)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = 2) :
+    a 8 = 3 * 2 ^ 7 ∧ (3 : ℝ) * 2 ^ 7 = 3 * 128 ∧ a 8 = 384 := by
+  have e : a 8 = 3 * 2 ^ 7 := by rw [geom_splosni a 2 h0 h 8 (by norm_num), h1]
+  exact ⟨e, by norm_num, by rw [e]; norm_num⟩
+/-- Predpostavke trditve `primer2_clen` se dajo izpolniti. -/
+example := primer2_clen (fun n => 3 * 2 ^ (n - 1)) (fun n _ => by positivity) (by norm_num)
+  (zgledG 3 2 (by norm_num) (by norm_num))
+
+/-- Primer 2, korak 2: q = 2 ≠ 1, zato je S₈ = 3·(2⁸ − 1)/(2 − 1) = 3·255 = 765.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer2-vsota
+besedilo: »Ker je $q \ne 1$, uporabimo formulo za geometrijsko vsoto: $S_8 = 3 \cdot \dfrac{2^8 - 1}{2 - 1} = 3 \cdot 255 = 765$.« -/
+theorem primer2_vsota (a : ℕ → ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h1 : a 1 = 3)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = 2) :
+    (2 : ℝ) ≠ 1 ∧ ∑ k ∈ range 8, a (k + 1) = 3 * ((2 ^ 8 - 1) / (2 - 1)) ∧
+    (3 : ℝ) * ((2 ^ 8 - 1) / (2 - 1)) = 3 * 255 ∧ ∑ k ∈ range 8, a (k + 1) = 765 := by
+  have e := geom_vsota a 2 h0 h (by norm_num) 8
+  rw [h1] at e
+  exact ⟨by norm_num, e, by norm_num, by rw [e]; norm_num⟩
+/-- Predpostavke trditve `primer2_vsota` se dajo izpolniti. -/
+example := primer2_vsota (fun n => 3 * 2 ^ (n - 1)) (fun n _ => by positivity) (by norm_num)
+  (zgledG 3 2 (by norm_num) (by norm_num))
 
 /-- Primer 2: a₁ = 3, q = 2 ⇒ a₈ = 3·2⁷ = 3·128 = 384 in S₈ = 3·(2⁸ − 1)/(2 − 1) = 3·255 = 765;
 preizkus: vsota je manjša od dvakratnika zadnjega člena (765 < 768).
@@ -407,22 +494,9 @@ theorem primer2 (a : ℕ → ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (h1 : a 1 
           rw [geom_vsota a 2 h0 h (by norm_num) 8, h1]
       _ = 3 * 255 := by norm_num
       _ = 765 := by norm_num
-
-/-- Predpostavke trditve `primer2` se dajo izpolniti. -/
-example : ∃ a : ℕ → ℝ, (∀ n, 1 ≤ n → a n ≠ 0) ∧ a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = 2 := by
-  refine ⟨fun n => 3 * 2 ^ (n - 1), fun n _ => by positivity, by norm_num, fun n hn => ?_⟩
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  simp only [show k + 1 + 1 - 1 = k + 1 by omega, Nat.add_sub_cancel, pow_succ]
-  field_simp
-
 /-- Predpostavke trditve `primer2` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, (∀ n, 1 ≤ n → a n ≠ 0) ∧ a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = 2 := by
-    refine ⟨fun n => 3 * 2 ^ (n - 1), fun n _ => by positivity, by norm_num, fun n hn => ?_⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-    simp only [show k + 1 + 1 - 1 = k + 1 by omega, Nat.add_sub_cancel, pow_succ]
-    field_simp
-  (fun _ => trivial) (primer2 (a := w.choose) (h0 := w.choose_spec.1) (h1 := w.choose_spec.2.1) (h := w.choose_spec.2.2))
+example := primer2 (fun n => 3 * 2 ^ (n - 1)) (fun n _ => by positivity) (by norm_num)
+  (zgledG 3 2 (by norm_num) (by norm_num))
 
 /-- Razlaga 6, primer 2, preizkus: pri q = 2 je vsak člen večji od vsote vseh prejšnjih
 (2ⁿ > 1 + 2 + … + 2ⁿ⁻¹).
@@ -433,14 +507,42 @@ theorem q2_vecji_od_vsote (a₁ : ℝ) (ha : 0 < a₁) (n : ℕ) :
   induction n with
   | zero => simpa using ha
   | succ n ih => rw [sum_range_succ, pow_succ]; linarith
-
-/-- Predpostavka trditve `q2_vecji_od_vsote` se da izpolniti (a₁ = 1). -/
-example : (0:ℝ) < 1 := one_pos
-
 /-- Predpostavke trditve `q2_vecji_od_vsote` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (0:ℝ) < 1 := one_pos
   q2_vecji_od_vsote (ha := w)
+
+/-- Primer 3, obrazca: v aritmetičnem zaporedju je Sₙ = n/2·(2a₁ + (n − 1)d) in aₙ = a₁ + (n − 1)d (n ≥ 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer3-obrazca
+besedilo: »$S_n = \dfrac{n}{2}\,\bigl(2a_1 + (n-1)\,d\bigr)$, $\quad a_n = a_1 + (n-1)\,d$« -/
+theorem primer3_obrazca (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (n : ℕ) (hn : 1 ≤ n) :
+    ∑ k ∈ range n, a (k + 1) = n / 2 * (2 * a 1 + ((n : ℝ) - 1) * d) ∧ a n = a 1 + ((n : ℝ) - 1) * d :=
+  ⟨aritm_vsota' a d h n, aritm_splosni a d h n hn⟩
+/-- Predpostavke trditve `primer3_obrazca` se dajo izpolniti (a₁ = 18, d = 2, n = 20). -/
+example := primer3_obrazca (fun n : ℕ => 18 + ((n : ℝ) - 1) * 2) 2 (fun n _ => zgledA 18 2 n) 20 (by norm_num)
+
+/-- Primer 3, korak 2: pri a₁ = 18 in d = 2 je Sₙ = n/2·(36 + 2(n − 1)) = n(n + 17) za vsak n, zato je pogoj
+Sₙ = 740 enačba 740 = n(n + 17).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer3-pogoj
+besedilo: »uporabimo obliko vsote brez $a_n$: $740 = \dfrac{n}{2}\,\bigl(36 + 2(n-1)\bigr) = n\,(n + 17)$« -/
+theorem primer3_pogoj (a : ℕ → ℝ) (h1 : a 1 = 18) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = 2) (n : ℕ) :
+    ∑ k ∈ range n, a (k + 1) = n / 2 * (36 + 2 * ((n : ℝ) - 1)) ∧
+    (n : ℝ) / 2 * (36 + 2 * ((n : ℝ) - 1)) = n * (n + 17) ∧
+    (∑ k ∈ range n, a (k + 1) = 740 ↔ 740 = (n : ℝ) * (n + 17)) := by
+  have e : ∑ k ∈ range n, a (k + 1) = n / 2 * (36 + 2 * ((n : ℝ) - 1)) := by
+    rw [aritm_vsota' a 2 h n, h1]; ring
+  have f : (n : ℝ) / 2 * (36 + 2 * ((n : ℝ) - 1)) = n * (n + 17) := by ring
+  exact ⟨e, f, by rw [e, f]; exact eq_comm⟩
+/-- Predpostavke trditve `primer3_pogoj` se dajo izpolniti. -/
+example := primer3_pogoj (fun n : ℕ => 18 + ((n : ℝ) - 1) * 2) (by norm_num) (fun n _ => zgledA 18 2 n) 20
+
+/-- Primer 3, korak 3: 740 = n(n + 17) ⇔ n² + 17n − 740 = 0 ⇔ n = 20 ali n = −37.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer3-kvadratna
+besedilo: »Dobimo kvadratno enačbo $n^2 + 17n - 740 = 0$.« -/
+theorem primer3_kvadratna (n : ℝ) :
+    (740 = n * (n + 17) ↔ n ^ 2 + 17 * n - 740 = 0) ∧ (n ^ 2 + 17 * n - 740 = 0 ↔ n = 20 ∨ n = -37) := by
+  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ?_⟩
+  rw [show n ^ 2 + 17 * n - 740 = (n - 20) * (n + 37) by ring, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
 
 /-- Primer 3, koraka 2–5: 740 = n/2·(36 + 2(n − 1)) = n(n + 17); kvadratna enačba
 n² + 17n − 740 = 0 ima (v ℝ) natanko rešitvi 20 in −37; D = 17² + 4·740 = 289 + 2960 = 3249 = 57².
@@ -480,16 +582,20 @@ theorem primer3 (a : ℕ → ℝ) (h1 : a 1 = 18) (h : ∀ n, 1 ≤ n → a (n +
     · exact_mod_cast h20
     · have : (0 : ℝ) ≤ n := n.cast_nonneg; linarith
   · rintro rfl; norm_num
-
-/-- Predpostavke trditve `primer3` se dajo izpolniti. -/
-example : ∃ a : ℕ → ℝ, a 1 = 18 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 2 :=
-  ⟨fun n => 18 + ((n : ℝ) - 1) * 2, by norm_num, fun n _ => by push_cast; ring⟩
-
 /-- Predpostavke trditve `primer3` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = 18 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 2 :=
-    ⟨fun n => 18 + ((n : ℝ) - 1) * 2, by norm_num, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (primer3 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+example := primer3 (fun n : ℕ => 18 + ((n : ℝ) - 1) * 2) (by norm_num) (fun n _ => zgledA 18 2 n) 20
+
+/-- Primer 3, korak 6: a₂₀ = 18 + 19·2 = 56, preizkus S₂₀ = 20/2·(18 + 56) = 740.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer3-najnizja
+besedilo: »Najnižja vrsta: $a_{20} = 18 + 19 \cdot 2 = 56$. Preizkus: $\dfrac{20}{2} \cdot (18 + 56) = 740$.« -/
+theorem primer3_najnizja (a : ℕ → ℝ) (h1 : a 1 = 18) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = 2) :
+    a 20 = 18 + 19 * 2 ∧ a 20 = 56 ∧ ∑ k ∈ range 20, a (k + 1) = 20 / 2 * (18 + 56) ∧
+    (20 : ℝ) / 2 * (18 + 56) = 740 := by
+  have e : a 20 = 18 + 19 * 2 := by rw [aritm_splosni a 2 h 20 (by norm_num), h1]; norm_num
+  refine ⟨e, by rw [e]; norm_num, ?_, by norm_num⟩
+  rw [aritm_vsota a 2 h 20 (by norm_num), h1, e]; norm_num
+/-- Predpostavke trditve `primer3_najnizja` se dajo izpolniti. -/
+example := primer3_najnizja (fun n : ℕ => 18 + ((n : ℝ) - 1) * 2) (by norm_num) (fun n _ => zgledA 18 2 n)
 
 /-- Primer 4, korak 1: razlike 2, 6, 12, 20, 30 so 4, 6, 8, 10; količniki 3, 2, 5/3 (≈ 1,67)
 niso enaki.
@@ -523,11 +629,6 @@ theorem primer4_domneva :
     ∀ n : ℕ, (((n + 2) * (n + 3) : ℝ) - (n + 1) * (n + 2)) - ((n + 1) * (n + 2) - n * (n + 1)) = 2 := by
   exact ⟨by decide, fun n => by ring⟩
 
-/-- Predpostavke trditve `primer4_nadaljuj` se dajo izpolniti (aₙ = n(n + 1)). -/
-example : ∃ a : ℕ → ℝ, a 4 = 20 ∧ a 5 = 30 ∧
-    ∀ n, 1 ≤ n → (a (n + 2) - a (n + 1)) - (a (n + 1) - a n) = 2 :=
-  ⟨fun n => n * (n + 1), by norm_num, by norm_num, fun n _ => by push_cast; ring⟩
-
 /-- Primer 4, korak 5: n(n + 1) = 420 ⇔ n² + n − 420 = 0 ⇔ n = 20 ali n = −21 (v ℝ);
 za naravni n je to n = 20.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer4-420
@@ -544,6 +645,83 @@ theorem primer4_420 (x : ℝ) (n : ℕ) :
   · have : n ≤ 20 := by nlinarith
     interval_cases n <;> omega
   · rintro rfl; norm_num
+
+/-- Primer 4, korak 4: domneva aₙ = n(n + 1) da a₆ = 6·7 = 42 in a₇ = 7·8 = 56, isto kot nadaljevanje s
+stalnim povečanjem razlik za 2 od a₄ = 20, a₅ = 30 (korak 2).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer4-preizkus
+besedilo: »Preizkus na novih členih: $a_6 = 6 \cdot 7 = 42$ in $a_7 = 7 \cdot 8 = 56$, kar se ujema s korakom 2.« -/
+theorem primer4_preizkus (a : ℕ → ℝ) (h4 : a 4 = 20) (h5 : a 5 = 30)
+    (h : ∀ n, 1 ≤ n → (a (n + 2) - a (n + 1)) - (a (n + 1) - a n) = 2) :
+    (a 6 = 6 * (6 + 1) ∧ (6 : ℝ) * (6 + 1) = 6 * 7 ∧ (6 : ℝ) * 7 = 42) ∧
+    (a 7 = 7 * (7 + 1) ∧ (7 : ℝ) * (7 + 1) = 7 * 8 ∧ (7 : ℝ) * 8 = 56) := by
+  obtain ⟨e6, e7⟩ := primer4_nadaljuj a h4 h5 h
+  exact ⟨⟨by rw [e6]; norm_num, by norm_num, by norm_num⟩, by rw [e7]; norm_num, by norm_num, by norm_num⟩
+/-- Predpostavke trditve `primer4_preizkus` se dajo izpolniti (aₙ = n(n + 1)). -/
+example := primer4_preizkus (fun n => n * (n + 1)) (by norm_num) (by norm_num) (fun n _ => by push_cast; ring)
+
+/-- Primer 4, odgovor: zaporedje z a₁ = 2, a₂ = 6, v katerem se razlike vsakič povečajo za 2, ima splošni člen
+aₙ = n(n + 1); a₆ = 42, a₇ = 56 in aₙ = 420 natanko pri n = 20 (n ≥ 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer4-odgovor
+besedilo: »Odgovor: naslednja člena sta $42$ in $56$, splošni člen je $a_n = n(n + 1)$, število $420$ je dvajseti člen.« -/
+theorem primer4_odgovor (a : ℕ → ℝ) (h1 : a 1 = 2) (h2 : a 2 = 6)
+    (h : ∀ n, 1 ≤ n → (a (n + 2) - a (n + 1)) - (a (n + 1) - a n) = 2) :
+    (∀ n, 1 ≤ n → a n = n * (n + 1)) ∧ a 6 = 42 ∧ a 7 = 56 ∧ ∀ n, 1 ≤ n → (a n = 420 ↔ n = 20) := by
+  have key : ∀ k : ℕ, a (k + 1) = (k + 1) * (k + 2) ∧ a (k + 2) = (k + 2) * (k + 3) := by
+    intro k
+    induction k with
+    | zero => norm_num [h1, h2]
+    | succ k ih =>
+      have := h (k + 1) (by omega)
+      rw [show k + 1 + 2 = k + 3 from rfl, show k + 1 + 1 = k + 2 from rfl, ih.1, ih.2] at this
+      refine ⟨by rw [show k + 1 + 1 = k + 2 from rfl, ih.2]; push_cast; ring, ?_⟩
+      rw [show k + 1 + 2 = k + 3 from rfl]; push_cast; linarith
+  have e : ∀ n, 1 ≤ n → a n = n * (n + 1) := by
+    intro n hn
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    rw [(key k).1]; push_cast; ring
+  refine ⟨e, by rw [e 6 (by norm_num)]; norm_num, by rw [e 7 (by norm_num)]; norm_num, fun n hn => ?_⟩
+  rw [e n hn]
+  constructor
+  · intro hs
+    have hs' : n * (n + 1) = 420 := by exact_mod_cast hs
+    nlinarith
+  · rintro rfl; norm_num
+/-- Predpostavke trditve `primer4_odgovor` se dajo izpolniti (aₙ = n(n + 1)). -/
+example := (primer4_odgovor (fun n => n * (n + 1)) (by norm_num) (by norm_num)
+  (fun n _ => by push_cast; ring)).2.2.2 20 (by norm_num)
+
+/-- Primer 5, korak 1: za geometrijsko zaporedje je a₅ = a₂·q³; pri a₂ = 6 in a₅ = 48 je q³ = 48/6 = 8 in q = 2.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer5-kolicnik
+besedilo: »Od $a_2$ do $a_5$ so trije koraki, zato je $a_5 = a_2 \cdot q^3$ in $q^3 = \dfrac{48}{6} = 8$, torej $q = 2$.« -/
+theorem primer5_kolicnik (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (h2 : a 2 = 6) (h5 : a 5 = 48) :
+    a 5 = a 2 * q ^ 3 ∧ q ^ 3 = 48 / 6 ∧ (48 : ℝ) / 6 = 8 ∧ q = 2 := by
+  have e : a 5 = a 2 * q ^ 3 := by
+    rw [geom_splosni a q h0 h 5 (by norm_num), geom_splosni a q h0 h 2 (by norm_num)]; norm_num; ring
+  have e3 : q ^ 3 = 48 / 6 := by rw [h2, h5] at e; linarith
+  have : (q - 2) * (q ^ 2 + 2 * q + 4) = 0 := by linear_combination e3
+  refine ⟨e, e3, by norm_num, ?_⟩
+  rcases mul_eq_zero.mp this with h | h
+  · linarith
+  · nlinarith [sq_nonneg (q + 1)]
+/-- Predpostavke trditve `primer5_kolicnik` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := primer5_kolicnik (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- Primer 5, korak 2: a₁ = a₂/q = 6/2 = 3.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#primer5-prvi
+besedilo: »Prvi člen je en korak pred drugim: $a_1 = \dfrac{a_2}{q} = \dfrac{6}{2} = 3$.« -/
+theorem primer5_prvi (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (h2 : a 2 = 6) (h5 : a 5 = 48) :
+    a 1 = a 2 / q ∧ a 2 / q = 6 / 2 ∧ a 1 = 3 := by
+  have hq := (primer5_kolicnik a q h0 h h2 h5).2.2.2
+  have e : a 2 / a 1 = q := h 1 le_rfl
+  rw [div_eq_iff (h0 1 le_rfl)] at e
+  have e1 : a 1 = a 2 / q := by rw [e, hq]; ring
+  exact ⟨e1, by rw [h2, hq], by rw [e1, h2, hq]; norm_num⟩
+/-- Predpostavke trditve `primer5_prvi` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := primer5_prvi (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
 
 /-- Primer 5: aₙ geometrijsko, a₂ = 6, a₅ = 48 ⇒ q³ = 48/6 = 8, q = 2, a₁ = 6/2 = 3,
 S₆ = 3·(2⁶ − 1)/(2 − 1) = 3·63 = 189; preizkus 3 + 6 + 12 + 24 + 48 + 96 = 189.
@@ -569,27 +747,11 @@ theorem primer5 (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
         rw [geom_vsota a q h0 h (by rw [hq]; norm_num) 6, ha1, hq]
     _ = 3 * 63 := by norm_num
     _ = 189 := by norm_num
-
-/-- Predpostavke trditve `primer5` se dajo izpolniti. -/
-example : ∃ (a : ℕ → ℝ) (q : ℝ), (∀ n, 1 ≤ n → a n ≠ 0) ∧ (∀ n, 1 ≤ n → a (n + 1) / a n = q) ∧
-    a 2 = 6 ∧ a 5 = 48 := by
-  refine ⟨fun n => 3 * 2 ^ (n - 1), 2, fun n _ => by positivity, fun n hn => ?_, by norm_num,
-    by norm_num⟩
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  simp only [show k + 1 + 1 - 1 = k + 1 by omega, Nat.add_sub_cancel, pow_succ]
-  field_simp
+/-- Predpostavke trditve `primer5` se dajo izpolniti: izrek, uporabljen na primeru. -/
+example := primer5 (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
 
 /-! ## Pogoste napake -/
-
-/-- Predpostavke trditve `primer5` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ (a : ℕ → ℝ) (q : ℝ), (∀ n, 1 ≤ n → a n ≠ 0) ∧ (∀ n, 1 ≤ n → a (n + 1) / a n = q) ∧ a 2 = 6 ∧ a 5 = 48 := by
-    refine ⟨fun n => 3 * 2 ^ (n - 1), 2, fun n _ => by positivity, fun n hn => ?_, by norm_num,
-      by norm_num⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
-    simp only [show k + 1 + 1 - 1 = k + 1 by omega, Nat.add_sub_cancel, pow_succ]
-    field_simp
-  (fun _ => trivial) (primer5 (a := w.choose) (q := w.choose_spec.choose) (h0 := w.choose_spec.choose_spec.1) (h := w.choose_spec.choose_spec.2.1) (h2 := w.choose_spec.choose_spec.2.2.1) (h5 := w.choose_spec.choose_spec.2.2.2))
 
 /-- Pogoste napake 1: prava formula pri n = 1 da a₁: a₁ + 0·d = a₁ in a₁·q⁰ = a₁.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#napaka-n1
@@ -621,6 +783,59 @@ theorem napaka_gauss :
   refine ⟨by norm_num, by rw [geom_sum_eq (by norm_num)], by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num⟩
 
+/-- Pogoste napake 4 in povzetek: enakost Sₙ = n/2·(a₁ + aₙ) velja za vsak n ≥ 1 natanko tedaj, ko je zaporedje
+aritmetično.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#gauss-le-aritm
+besedilo: »Gaussova formula $S_n = \frac{n}{2}(a_1 + a_n)$ velja le za aritmetično zaporedje.« -/
+theorem gauss_le_aritm (a : ℕ → ℝ) :
+    (∀ n : ℕ, 1 ≤ n → ∑ k ∈ range n, a (k + 1) = n / 2 * (a 1 + a n)) ↔
+      ∃ d, ∀ n, 1 ≤ n → a (n + 1) - a n = d := by
+  constructor
+  · intro hS
+    have key : ∀ k : ℕ, a (k + 2) = a 1 + (k + 1) * (a 2 - a 1) := by
+      intro k
+      induction k with
+      | zero => norm_num
+      | succ k ih =>
+        have s1 := hS (k + 2) (by omega)
+        have s2 := hS (k + 3) (by omega)
+        rw [sum_range_succ, s1, show k + 2 + 1 = k + 3 from rfl] at s2
+        rw [show k + 1 + 2 = k + 3 from rfl]
+        push_cast at s2 ⊢
+        have hk : (0 : ℝ) < k + 1 := by positivity
+        apply mul_left_cancel₀ hk.ne'
+        rw [ih] at s2
+        linarith
+    refine ⟨a 2 - a 1, fun n hn => ?_⟩
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    cases k with
+    | zero => rfl
+    | succ k => rw [key (k + 1), show k + 1 + 1 = k + 2 from rfl, key k]; push_cast; ring
+  · rintro ⟨d, h⟩ n hn
+    exact aritm_vsota a d h n hn
+/-- Predpostavke trditve `gauss_le_aritm` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
+example := (gauss_le_aritm (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3)).2 ⟨3, fun n _ => zgledA 5 3 n⟩
+
+/-- Pogoste napake 4: Gaussova formula velja natanko za aritmetično zaporedje; tudi pari aₖ + aₙ₊₁₋ₖ imajo (za vse n)
+vsoto a₁ + aₙ natanko pri aritmetičnem zaporedju; pri geometrijskem s q ≠ 1 je Sₙ = a₁(qⁿ − 1)/(q − 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#napaka-gauss-pari
+besedilo: »Formula $S_n = \dfrac{n}{2}(a_1 + a_n)$ velja le za aritmetično zaporedje, ker so le tam vsote parov enake. Pri geometrijskem uporabi $S_n = a_1 \cdot \dfrac{q^n - 1}{q - 1}$.« -/
+theorem napaka_gauss_pari (a : ℕ → ℝ) :
+    ((∀ n : ℕ, 1 ≤ n → ∑ k ∈ range n, a (k + 1) = n / 2 * (a 1 + a n)) ↔
+      ∃ d, ∀ n, 1 ≤ n → a (n + 1) - a n = d) ∧
+    ((∀ n k, 1 ≤ k → k ≤ n → a k + a (n + 1 - k) = a 1 + a n) ↔ ∃ d, ∀ n, 1 ≤ n → a (n + 1) - a n = d) ∧
+    ∀ q : ℝ, (∀ n, 1 ≤ n → a n ≠ 0) → (∀ n, 1 ≤ n → a (n + 1) / a n = q) → q ≠ 1 →
+      ∀ n, ∑ k ∈ range n, a (k + 1) = a 1 * ((q ^ n - 1) / (q - 1)) := by
+  refine ⟨gauss_le_aritm a, ⟨fun hp => ⟨a 2 - a 1, fun n hn => ?_⟩, ?_⟩, fun q h0 h hq n => geom_vsota a q h0 h hq n⟩
+  · have := hp (n + 1) 2 (by norm_num) (by omega)
+    rw [show n + 1 + 1 - 2 = n by omega] at this
+    linarith
+  · rintro ⟨d, h⟩ n k hk hkn
+    exact par_vsota a d h n k hk hkn
+/-- Predpostavke trditve `napaka_gauss_pari` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹, q = 2). -/
+example := (napaka_gauss_pari (fun n => 3 * 2 ^ (n - 1))).2.2 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num)
+
 /-- Pogoste napake 5 in »Preveri se« 1: pri a₁ = 5, q = −2 so členi 5, −10, 20, −40 in zaporedje ni
 monotono (5 > −10 < 20).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#napaka-alternira
@@ -629,7 +844,188 @@ theorem napaka_alternira :
     (List.range 4).map (fun k => (5 : ℤ) * (-2) ^ k) = [5, -10, 20, -40] ∧
     (-10 : ℤ) < 5 ∧ (-10 : ℤ) < 20 := by decide
 
-/-! ## Drugače: Bolj natančno; ustna vprašanja -/
+/-! ## Povzetek, ponovitev, »Drugače« in ustna vprašanja -/
+
+/-- Povzetek: zaporedje s splošnim členom aₙ = a₁ + (n − 1)d ima vsako razliko sosednjih členov enako d.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-razlika
+besedilo: »$$a_{n+1} - a_n = d$$« -/
+theorem povzetek_razlika (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a n = a 1 + ((n : ℝ) - 1) * d) (n : ℕ)
+    (hn : 1 ≤ n) : a (n + 1) - a n = d := (aritm_splosni_iff a d).2 h n hn
+/-- Predpostavke trditve `povzetek_razlika` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
+example := povzetek_razlika (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => by norm_num) 4 (by norm_num)
+
+/-- Povzetek, ponovitev: zaporedje s prvim členom a₁, v katerem vsakič prištejemo d (aₙ₊₁ = aₙ + d), je natanko
+aₙ = a₁ + (n − 1)d.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-aritm-clen
+besedilo: »$a_n = a_1 + (n-1)\,d$« -/
+theorem povzetek_aritm_clen (a : ℕ → ℝ) (a₁ d : ℝ) :
+    (a 1 = a₁ ∧ ∀ n, 1 ≤ n → a (n + 1) = a n + d) ↔ ∀ n, 1 ≤ n → a n = a₁ + ((n : ℝ) - 1) * d := by
+  constructor
+  · rintro ⟨rfl, h⟩
+    exact aritm_splosni a d fun n hn => by rw [h n hn]; ring
+  · intro h
+    refine ⟨by rw [h 1 le_rfl]; norm_num, fun n hn => ?_⟩
+    rw [h (n + 1) (by omega), h n hn]; push_cast; ring
+/-- Predpostavke trditve `povzetek_aritm_clen` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
+example := (povzetek_aritm_clen (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 5 3).2 fun _ _ => rfl
+
+/-- Povzetek, ponovitev: vsota a₁ + (a₁ + d) + … + aₙ s členi aₖ = a₁ + (k − 1)d je n/2·(a₁ + aₙ), n ≥ 1.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-aritm-vsota
+besedilo: »$S_n = \frac{n}{2}(a_1 + a_n)$« -/
+theorem povzetek_aritm_vsota (a₁ d : ℝ) (n : ℕ) :
+    ∑ k ∈ range n, (a₁ + (k : ℝ) * d) = n / 2 * (a₁ + (a₁ + ((n : ℝ) - 1) * d)) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [sum_range_succ, ih]; push_cast; ring
+
+/-- Povzetek: zaporedje aₙ = a₁·qⁿ⁻¹ z neničelnima a₁ in q ima vsak količnik sosednjih členov enak q.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-kolicnik
+besedilo: »$$\frac{a_{n+1}}{a_n} = q$$« -/
+theorem povzetek_kolicnik (a : ℕ → ℝ) (q : ℝ) (h1 : a 1 ≠ 0) (hq : q ≠ 0)
+    (h : ∀ n, 1 ≤ n → a n = a 1 * q ^ (n - 1)) (n : ℕ) (hn : 1 ≤ n) : a (n + 1) / a n = q :=
+  ((geom_splosni_iff a q).2 ⟨h1, hq, h⟩).2 n hn
+/-- Predpostavke trditve `povzetek_kolicnik` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := povzetek_kolicnik (fun n => 3 * 2 ^ (n - 1)) 2 (by norm_num) (by norm_num) (fun n _ => by norm_num) 4
+  (by norm_num)
+
+/-- Povzetek, ponovitev: zaporedje s prvim členom a₁, v katerem vsakič množimo s q (aₙ₊₁ = aₙ·q), je natanko
+aₙ = a₁·qⁿ⁻¹.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-geom-clen
+besedilo: »$a_n = a_1 \cdot q^{\,n-1}$« -/
+theorem povzetek_geom_clen (a : ℕ → ℝ) (a₁ q : ℝ) :
+    (a 1 = a₁ ∧ ∀ n, 1 ≤ n → a (n + 1) = a n * q) ↔ ∀ n, 1 ≤ n → a n = a₁ * q ^ (n - 1) := by
+  constructor
+  · rintro ⟨rfl, h⟩ n hn
+    induction n, hn using Nat.le_induction with
+    | base => simp
+    | succ n hn ih =>
+      obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+      rw [h _ hn, ih]; simp only [Nat.add_sub_cancel, pow_succ]; ring
+  · intro h
+    refine ⟨by rw [h 1 le_rfl]; simp, fun n hn => ?_⟩
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+    rw [h (k + 1 + 1) (by omega), h (k + 1) hn]; simp only [Nat.add_sub_cancel, pow_succ]; ring
+/-- Predpostavke trditve `povzetek_geom_clen` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := (povzetek_geom_clen (fun n => 3 * 2 ^ (n - 1)) 3 2).2 fun _ _ => rfl
+
+/-- Povzetek: v geometrijskem zaporedju s q ≠ 1 je Sₙ = a₁·(qⁿ − 1)/(q − 1), torej (q − 1)·Sₙ = a₁(qⁿ − 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-geom-vsota
+besedilo: »$$S_n = a_1 \cdot \frac{q^n - 1}{q - 1} \quad (q \ne 1)$$« -/
+theorem povzetek_geom_vsota (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (hq : q ≠ 1) (n : ℕ) :
+    ∑ k ∈ range n, a (k + 1) = a 1 * ((q ^ n - 1) / (q - 1)) ∧
+    (q - 1) * ∑ k ∈ range n, a (k + 1) = a 1 * (q ^ n - 1) := by
+  have e := geom_vsota a q h0 h hq n
+  have : q - 1 ≠ 0 := sub_ne_zero.mpr hq
+  exact ⟨e, by rw [e]; field_simp⟩
+/-- Predpostavke trditve `povzetek_geom_vsota` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := povzetek_geom_vsota (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) 6
+
+/-- Povzetek: pri q = 1 je vsota a₁ + a₁·1 + … + a₁·1ⁿ⁻¹ enaka n·a₁.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#povzetek-q1
+besedilo: »Za $q = 1$ je $S_n = n\,a_1$.« -/
+theorem povzetek_q1 (a₁ q : ℝ) (hq : q = 1) (n : ℕ) : ∑ k ∈ range n, a₁ * q ^ k = n * a₁ := by
+  subst hq; simp
+/-- Predpostavka trditve `povzetek_q1` se da izpolniti (a₁ = 5, q = 1). -/
+example := povzetek_q1 5 1 rfl 3
+
+/-- Ponovitev: a₁ + a₁q + … + a₁qⁿ⁻¹ = a₁·(qⁿ − 1)/(q − 1) pri q ≠ 1.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#ponovitev-geom-vsota
+besedilo: »$S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$, $q \ne 1$ (priloga)« -/
+theorem ponovitev_geom_vsota (a₁ q : ℝ) (hq : q ≠ 1) (n : ℕ) :
+    ∑ k ∈ range n, a₁ * q ^ k = a₁ * ((q ^ n - 1) / (q - 1)) := by rw [← mul_sum, geom_sum_eq hq]
+/-- Predpostavka trditve `ponovitev_geom_vsota` se da izpolniti (a₁ = 3, q = 2). -/
+example := ponovitev_geom_vsota 3 2 (by norm_num) 6
+
+/-- Ponovitev: geometrijsko zaporedje s količnikom q = 1 ima Sₙ = n·a₁.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#ponovitev-q1
+besedilo: »$S_n = n\,a_1$ pri $q = 1$ (priloga)« -/
+theorem ponovitev_q1 (a : ℕ → ℝ) (q : ℝ) (hq : q = 1) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (n : ℕ) : ∑ k ∈ range n, a (k + 1) = n * a 1 :=
+  geom_vsota_q1 a h0 (hq ▸ h) n
+/-- Predpostavke trditve `ponovitev_q1` se dajo izpolniti (5, 5, 5, …). -/
+example := ponovitev_q1 (fun _ => 5) 1 rfl (fun _ _ => by norm_num) (fun _ _ => by norm_num) 3
+
+/-- Pazi na: za neničelne člene pomeni padec za 20 % (aₙ₊₁ = aₙ − 20/100·aₙ) natanko količnik 0,8, rast za 5 % pa
+natanko količnik 1,05.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#pazi-odstotek
+besedilo: »Padec za $20\,\%$ pomeni $q = 0{,}8$, rast za $5\,\%$ pa $q = 1{,}05$.« -/
+theorem pazi_odstotek (a : ℕ → ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0) :
+    ((∀ n, 1 ≤ n → a (n + 1) = a n - 20 / 100 * a n) ↔ ∀ n, 1 ≤ n → a (n + 1) / a n = 8 / 10) ∧
+    ((∀ n, 1 ≤ n → a (n + 1) = a n + 5 / 100 * a n) ↔ ∀ n, 1 ≤ n → a (n + 1) / a n = 105 / 100) := by
+  constructor <;> refine forall_congr' fun n => forall_congr' fun hn => ?_ <;>
+    rw [div_eq_iff (h0 n hn)] <;> constructor <;> intro h <;> linarith
+/-- Predpostavke trditve `pazi_odstotek` se dajo izpolniti (aₙ = 500·0,8ⁿ⁻¹). -/
+example := (pazi_odstotek (fun n => 500 * (8 / 10) ^ (n - 1)) (fun n _ => by positivity)).1.2
+  (zgledG 500 (8 / 10) (by norm_num) (by norm_num))
+
+/-- Na sliki: točke (n, aₙ) aritmetičnega zaporedja ležijo na premici y = d·x + (a₁ − d); korak v desno dvigne za d in
+naklon skozi poljubni dve različni točki je d.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#slika-naklon
+besedilo: »Pri aritmetičnem zaporedju ležijo vse na eni premici: ko se pomakneš za eno mesto desno, se dvigneš za $d$. Diferenca je torej naklon te premice« -/
+theorem slika_naklon (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) :
+    (∀ n, 1 ≤ n → a n = d * n + (a 1 - d)) ∧ (∀ n, 1 ≤ n → a (n + 1) = a n + d) ∧
+    ∀ m n, 1 ≤ m → 1 ≤ n → m ≠ n → (a n - a m) / ((n : ℝ) - m) = d := by
+  have e : ∀ n, 1 ≤ n → a n = d * n + (a 1 - d) := fun n hn => by rw [aritm_splosni a d h n hn]; ring
+  refine ⟨e, fun n hn => by linarith [h n hn], fun m n hm hn hmn => ?_⟩
+  have : (n : ℝ) - m ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hmn.symm)
+  rw [e m hm, e n hn, div_eq_iff this]; ring
+/-- Predpostavke trditve `slika_naklon` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
+example := (slika_naklon (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => zgledA 5 3 n)).2.2 1 4 (by norm_num)
+  (by norm_num) (by norm_num)
+
+/-- Na sliki: v geometrijskem zaporedju s q > 1 je naslednja višina aₙ₊₁ = q·aₙ; prirastek je delež (q − 1) višine
+aₙ in ni stalen: vsak naslednji je q-krat prejšnji in od njega različen.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#slika-delez
+besedilo: »Vsak korak v desno ne doda stalne višine, ampak stalni *delež*: višina se pomnoži s $q$.« -/
+theorem slika_delez (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 0)
+    (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q) (hq : 1 < q) (n : ℕ) (hn : 1 ≤ n) :
+    a (n + 1) = q * a n ∧ a (n + 1) - a n = (q - 1) * a n ∧
+    a (n + 2) - a (n + 1) = q * (a (n + 1) - a n) ∧ a (n + 2) - a (n + 1) ≠ a (n + 1) - a n := by
+  have e : ∀ n, 1 ≤ n → a (n + 1) = q * a n := fun n hn => (div_eq_iff (h0 n hn)).1 (h n hn)
+  have e1 := e n hn
+  have e2 : a (n + 2) = q * a (n + 1) := e (n + 1) (by omega)
+  refine ⟨e1, by rw [e1]; ring, by rw [e2, e1]; ring, fun hs => ?_⟩
+  have : (q - 1) * (q - 1) * a n = 0 := by rw [e2, e1] at hs; linear_combination hs
+  have h1 : q - 1 ≠ 0 := by linarith
+  exact mul_ne_zero (mul_ne_zero h1 h1) (h0 n hn) this
+/-- Predpostavke trditve `slika_delez` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := slika_delez (fun n => 3 * 2 ^ (n - 1)) 2 (fun n _ => by positivity)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (by norm_num) 4 (by norm_num)
+
+/-- Na sliki: stolpca aₖ in (obrnjene stopnice) aₙ₊₁₋ₖ imata skupaj višino a₁ + aₙ, obe enaki stopnici skupaj sta
+pravokotnik n × (a₁ + aₙ), zato je Sₙ polovica: n/2·(a₁ + aₙ).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#slika-pravokotnik
+besedilo: »Skupaj tvorijo pravokotnik z $n$ stolpci višine $a_1 + a_n$. Ene stopnice so polovica pravokotnika, zato je $S_n = \dfrac{n}{2}(a_1 + a_n)$.« -/
+theorem slika_pravokotnik (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (n : ℕ) (hn : 1 ≤ n) :
+    (∀ k, 1 ≤ k → k ≤ n → a k + a (n + 1 - k) = a 1 + a n) ∧
+    ∑ k ∈ range n, a (k + 1) + ∑ k ∈ range n, a (n - k) = n * (a 1 + a n) ∧
+    ∑ k ∈ range n, a (n - k) = ∑ k ∈ range n, a (k + 1) ∧
+    ∑ k ∈ range n, a (k + 1) = n / 2 * (a 1 + a n) := by
+  have hr : ∑ k ∈ range n, a (n - k) = ∑ k ∈ range n, a (k + 1) := by
+    rw [← sum_range_reflect (fun k => a (k + 1)) n]
+    exact sum_congr rfl fun k hk => by rw [show n - 1 - k + 1 = n - k by have := mem_range.1 hk; omega]
+  have hs := aritm_vsota a d h n hn
+  exact ⟨fun k hk hkn => par_vsota a d h n k hk hkn, by rw [hr, hs]; ring, hr, hs⟩
+/-- Predpostavke trditve `slika_pravokotnik` se dajo izpolniti (Tilnove stopnice: aₙ = n, n = 20). -/
+example := (slika_pravokotnik (fun n : ℕ => 1 + ((n : ℝ) - 1) * 1) 1 (fun n _ => zgledA 1 1 n) 20 (by norm_num)).1 3
+  (by norm_num) (by norm_num)
+
+/-- Ustno vprašanje 1: aₙ₊₁ − aₙ = d za vsak n ⇔ aₙ = a₁ + (n − 1)d za vsak n; za neničelne člene
+aₙ₊₁/aₙ = q za vsak n ⇔ aₙ = a₁·qⁿ⁻¹ za vsak n (n ≥ 1).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#ustno1
+besedilo: »Zaporedje je aritmetično, če je razlika zaporednih členov stalna: $a_{n+1} - a_n = d$, kjer je $d$ diferenca. Njegov splošni člen je $a_n = a_1 + (n-1)\,d$. Zaporedje z neničelnimi členi je geometrijsko, če je količnik zaporednih členov stalen: $\dfrac{a_{n+1}}{a_n} = q$. Njegov splošni člen je $a_n = a_1 \cdot q^{\,n-1}$, ker od prvega do $n$-tega člena naredimo $n - 1$ korakov.« -/
+theorem ustno1 (a : ℕ → ℝ) (d q : ℝ) :
+    ((∀ n, 1 ≤ n → a (n + 1) - a n = d) ↔ ∀ n, 1 ≤ n → a n = a 1 + ((n : ℝ) - 1) * d) ∧
+    ((∀ n, 1 ≤ n → a n ≠ 0) →
+      ((∀ n, 1 ≤ n → a (n + 1) / a n = q) ↔ ∀ n, 1 ≤ n → a n = a 1 * q ^ (n - 1))) := by
+  refine ⟨aritm_splosni_iff a d, fun h0 => ⟨geom_splosni a q h0, fun h => ?_⟩⟩
+  have hq : q ≠ 0 := fun hq => h0 2 (by norm_num) (by rw [h 2 (by norm_num), hq]; norm_num)
+  exact ((geom_splosni_iff a q).2 ⟨h0 1 le_rfl, hq, h⟩).2
+/-- Predpostavke trditve `ustno1` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := ((ustno1 (fun n => 3 * 2 ^ (n - 1)) 0 2).2 (fun n _ => by positivity)).1
+  (zgledG 3 2 (by norm_num) (by norm_num))
 
 /-- Bolj natančno: v aritmetičnem zaporedju je vsak člen (razen prvega) aritmetična sredina
 sosedov: aₙ = (aₙ₋₁ + aₙ₊₁)/2 za n ≥ 2.
@@ -663,10 +1059,6 @@ theorem geom_sredina (a : ℕ → ℝ) (q : ℝ) (hp : ∀ n, 1 ≤ n → 0 < a 
   refine ⟨e, ?_⟩
   rw [e, Real.sqrt_sq p2.le]
 
-/-- Predpostavke trditve `geom_sredina` se dajo izpolniti. -/
-example : ∃ (a : ℕ → ℝ) (q : ℝ), (∀ n, 1 ≤ n → 0 < a n) ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = q :=
-  ⟨fun _ => 1, 1, fun _ _ => one_pos, fun _ _ => by norm_num⟩
-
 /-- Bolj natančno: a₁ + (n − 1)d = d·n + (a₁ − d) (linearna funkcija n), in pri q ≠ 0, n ≥ 1
 a₁qⁿ⁻¹ = (a₁/q)·qⁿ.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#linearna-eksponentna
@@ -677,10 +1069,6 @@ theorem linearna_eksponentna (a₁ d q : ℝ) (n : ℕ) (hq : q ≠ 0) (hn : 1 �
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
   simp only [Nat.add_sub_cancel, pow_succ]
   field_simp
-
-/-- Predpostavki trditve `linearna_eksponentna` se dajo izpolniti (q = 2, n = 1). -/
-example : (2:ℝ) ≠ 0 ∧ 1 ≤ (1:ℕ) := by norm_num
-
 /-- Predpostavke trditve `linearna_eksponentna` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (2:ℝ) ≠ 0 ∧ 1 ≤ (1:ℕ) := by norm_num
@@ -697,10 +1085,6 @@ theorem geom_indukcija (a₁ q : ℝ) (hq : q ≠ 1) (n : ℕ) :
   have : q - 1 ≠ 0 := sub_ne_zero.mpr hq
   refine ⟨by field_simp, ?_, by ring_nf⟩
   field_simp; ring
-
-/-- Predpostavka trditve `geom_indukcija` se da izpolniti (q = 2). -/
-example : (2:ℝ) ≠ 1 := by norm_num
-
 /-- Predpostavke trditve `geom_indukcija` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (2:ℝ) ≠ 1 := by norm_num
@@ -735,19 +1119,35 @@ theorem ustno3 (a : ℕ → ℝ) (d q : ℝ) (ha : ∀ n, 1 ≤ n → a (n + 1) 
   rcases mul_eq_zero.mp this with h | h
   · exact absurd h (h0 1 le_rfl)
   · linarith
-
-/-- Predpostavke trditve `ustno3` se dajo izpolniti. -/
-example : ∃ a : ℕ → ℝ, (∀ n, 1 ≤ n → a (n + 1) - a n = 0) ∧ (∀ n, 1 ≤ n → a n ≠ 0) ∧
-    ∀ n, 1 ≤ n → a (n + 1) / a n = 1 :=
-  ⟨fun _ => 5, fun _ _ => by norm_num, fun _ _ => by norm_num, fun _ _ => by norm_num⟩
+/-- Predpostavke trditve `ustno3` se dajo izpolniti: izrek, uporabljen na primeru. -/
+example := ustno3 (fun _ => 5) 0 1 (fun _ _ => by norm_num) (fun _ _ => by norm_num) (fun _ _ => by norm_num)
 
 /-! ## Za maturo -/
 
-/-- Predpostavke trditve `ustno3` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, (∀ n, 1 ≤ n → a (n + 1) - a n = 0) ∧ (∀ n, 1 ≤ n → a n ≠ 0) ∧ ∀ n, 1 ≤ n → a (n + 1) / a n = 1 :=
-    ⟨fun _ => 5, fun _ _ => by norm_num, fun _ _ => by norm_num, fun _ _ => by norm_num⟩
-  (fun _ => trivial) (ustno3 (a := w.choose) (ha := w.choose_spec.1) (h0 := w.choose_spec.2.1) (hg := w.choose_spec.2.2))
+/-- Naloga 1, korak 1: v aritmetičnem zaporedju je a₁₀ = a₁ + 9d; pri a₁ = 7 je a₁₀ = 43 ⇔ 9d = 36 ⇔ d = 4.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura1-diferenca
+besedilo: »Prvi člen je $a_1 = 7$, deseti $a_{10} = 43$. Iz $a_{10} = a_1 + 9d$ sledi $9d = 36$ in $d = 4$.« -/
+theorem matura1_diferenca (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (h1 : a 1 = 7) :
+    a 10 = a 1 + 9 * d ∧ (a 10 = 43 ↔ 9 * d = 36) ∧ (9 * d = 36 ↔ d = 4) := by
+  have e : a 10 = a 1 + 9 * d := by rw [aritm_splosni a d h 10 (by norm_num)]; norm_num
+  refine ⟨e, ?_, ?_⟩
+  · rw [e, h1]; constructor <;> intro <;> linarith
+  · constructor <;> intro <;> linarith
+/-- Predpostavke trditve `matura1_diferenca` se dajo izpolniti (aₙ = 7 + (n − 1)·4). -/
+example := matura1_diferenca (fun n : ℕ => 7 + ((n : ℝ) - 1) * 4) 4 (fun n _ => zgledA 7 4 n) (by norm_num)
+
+/-- Naloga 1, korak 3: aritmetično zaporedje z a₁ = 7 in a₁₀ = 43 ima S₁₀ = 10/2·(7 + 43) = 5·50 = 250.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura1-vsota
+besedilo: »Vsota: $S_{10} = \dfrac{10}{2}\,(7 + 43) = 5 \cdot 50 = 250$.« -/
+theorem matura1_vsota (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - a n = d) (h1 : a 1 = 7)
+    (h10 : a 10 = 43) :
+    ∑ k ∈ range 10, a (k + 1) = 10 / 2 * (7 + 43) ∧ (10 : ℝ) / 2 * (7 + 43) = 5 * 50 ∧
+    ∑ k ∈ range 10, a (k + 1) = 250 := by
+  have e : ∑ k ∈ range 10, a (k + 1) = 10 / 2 * (7 + 43) := by
+    rw [aritm_vsota a d h 10 (by norm_num), h1, h10]; norm_num
+  exact ⟨e, by norm_num, by rw [e]; norm_num⟩
+/-- Predpostavke trditve `matura1_vsota` se dajo izpolniti (aₙ = 7 + (n − 1)·4). -/
+example := matura1_vsota (fun n : ℕ => 7 + ((n : ℝ) - 1) * 4) 4 (fun n _ => zgledA 7 4 n) (by norm_num) (by norm_num)
 
 /-- Naloga 1: a₁ = 7, a₁₀ = 43 ⇒ 9d = 36, d = 4; vstavljena števila 11, 15, …, 39;
 S₁₀ = 10/2·(7 + 43) = 5·50 = 250.
@@ -769,16 +1169,24 @@ theorem matura1 (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) - 
           rw [aritm_vsota a 4 h 10 (by norm_num), h1, h10]; norm_num
       _ = 5 * 50 := by norm_num
       _ = 250 := by norm_num
-
-/-- Predpostavke trditve `matura1` se dajo izpolniti. -/
-example : ∃ (a : ℕ → ℝ) (d : ℝ), (∀ n, 1 ≤ n → a (n + 1) - a n = d) ∧ a 1 = 7 ∧ a 10 = 43 :=
-  ⟨fun n => 7 + ((n : ℝ) - 1) * 4, 4, fun n _ => by push_cast; ring, by norm_num, by norm_num⟩
-
 /-- Predpostavke trditve `matura1` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ (a : ℕ → ℝ) (d : ℝ), (∀ n, 1 ≤ n → a (n + 1) - a n = d) ∧ a 1 = 7 ∧ a 10 = 43 :=
-    ⟨fun n => 7 + ((n : ℝ) - 1) * 4, 4, fun n _ => by push_cast; ring, by norm_num, by norm_num⟩
-  (fun _ => trivial) (matura1 (a := w.choose) (d := w.choose_spec.choose) (h := w.choose_spec.choose_spec.1) (h1 := w.choose_spec.choose_spec.2.1) (h10 := w.choose_spec.choose_spec.2.2))
+example := matura1 (fun n : ℕ => 7 + ((n : ℝ) - 1) * 4) 4 (fun n _ => zgledA 7 4 n) (by norm_num) (by norm_num)
+
+/-- Naloga 2 a): če je prva razdalja 120 in je vsaka naslednja za 8 % večja (aₙ₊₁ = aₙ + 8/100·aₙ), so členi neničelni,
+količnik je q = 1,08 in aₙ = 120·1,08ⁿ⁻¹.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura2-kolicnik
+besedilo: »a) Tedenske razdalje tvorijo geometrijsko zaporedje z $a_1 = 120$ in količnikom $q = 1{,}08$, ker je razdalja vsak teden za $8\,\%$ večja kot prejšnji teden.« -/
+theorem matura2_kolicnik (a : ℕ → ℝ) (h1 : a 1 = 120) (h : ∀ n, 1 ≤ n → a (n + 1) = a n + 8 / 100 * a n) :
+    (∀ n, 1 ≤ n → a n ≠ 0) ∧ (∀ n, 1 ≤ n → a (n + 1) / a n = 108 / 100) ∧
+    ∀ n, 1 ≤ n → a n = 120 * (108 / 100) ^ (n - 1) := by
+  have e := (povzetek_geom_clen a 120 (108 / 100)).1 ⟨h1, fun n hn => by rw [h n hn]; ring⟩
+  have h0 : ∀ n, 1 ≤ n → a n ≠ 0 := fun n hn => by rw [e n hn]; positivity
+  refine ⟨h0, fun n hn => ?_, e⟩
+  rw [div_eq_iff (h0 n hn), h n hn]; ring
+/-- Predpostavke trditve `matura2_kolicnik` se dajo izpolniti (aₙ = 120·1,08ⁿ⁻¹). -/
+example := matura2_kolicnik (fun n => 120 * (108 / 100) ^ (n - 1)) (by norm_num) (fun n hn => by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  simp only [Nat.add_sub_cancel, pow_succ]; ring)
 
 /-- Naloga 2 a): a₆ = 120·1,08⁵ = 176,319… ≈ 176,3 (RAČUN: 120·1,08⁵).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura2a
@@ -809,10 +1217,6 @@ theorem matura2c (n : ℕ) (hn : 1 ≤ n) :
   · have h' := pow_le_pow_right₀ (show (1 : ℝ) ≤ 108 / 100 by norm_num) (show 10 ≤ n - 1 by omega)
     have : (250 : ℝ) < 120 * (108 / 100) ^ 10 := by norm_num
     nlinarith
-
-/-- Predpostavka trditve `matura2c` se da izpolniti (n = 1). -/
-example : 1 ≤ (1:ℕ) := le_rfl
-
 /-- Predpostavke trditve `matura2c` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
@@ -847,6 +1251,21 @@ theorem matura2c_log :
       exact Real.log_lt_log (by positivity) (by norm_num)
     linarith
 
+/-- Naloga 2 d): če je prva razdalja 120 in je vsaka naslednja za 12 večja, je zaporedje aritmetično z d = 12 in
+S₁₀ = 10/2·(2·120 + 9·12) = 5·348 = 1740.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura2-sotekmovalec
+besedilo: »d) Sotekmovalčeve razdalje tvorijo aritmetično zaporedje s prvim členom $120$ in diferenco $d = 12$. V desetih tednih prevozi $\dfrac{10}{2}\,(2 \cdot 120 + 9 \cdot 12) = 5 \cdot 348 = 1740$ (km).« -/
+theorem matura2_sotekmovalec (a : ℕ → ℝ) (h1 : a 1 = 120) (h : ∀ n, 1 ≤ n → a (n + 1) = a n + 12) :
+    (∀ n, 1 ≤ n → a (n + 1) - a n = 12) ∧
+    ∑ k ∈ range 10, a (k + 1) = 10 / 2 * (2 * 120 + 9 * 12) ∧
+    (10 : ℝ) / 2 * (2 * 120 + 9 * 12) = 5 * 348 ∧ ∑ k ∈ range 10, a (k + 1) = 1740 := by
+  have h' : ∀ n, 1 ≤ n → a (n + 1) - a n = 12 := fun n hn => by rw [h n hn]; ring
+  have e : ∑ k ∈ range 10, a (k + 1) = 10 / 2 * (2 * 120 + 9 * 12) := by
+    rw [aritm_vsota' a 12 h' 10, h1]; norm_num
+  exact ⟨h', e, by norm_num, by rw [e]; norm_num⟩
+/-- Predpostavke trditve `matura2_sotekmovalec` se dajo izpolniti (aₙ = 120 + (n − 1)·12). -/
+example := matura2_sotekmovalec (fun n : ℕ => 120 + ((n : ℝ) - 1) * 12) (by norm_num) (fun n _ => by push_cast; ring)
+
 /-- Naloga 2 d): 10/2·(2·120 + 9·12) = 5·348 = 1740; razlika 1740 − 1738,387… ≈ 1,6 (sotekmovalec
 prevozi več).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#matura2d
@@ -858,6 +1277,26 @@ theorem matura2d :
 
 /-! ## Preveri se -/
 
+/-- Preveri se 1, napačna pot: 1, 2, 4, 8 ima razlike 1, 2, 4, ki niso enake (ni aritmetično), količniki
+2/1, 4/2 in 8/4 pa so vsi 2.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz1-pari
+besedilo: »Razliko moraš preveriti pri vseh parih: $4 - 2 = 2$ in $8 - 4 = 4$. Zaporedje je geometrijsko s $q = 2$.« -/
+theorem kviz1_pari : ((4 : ℝ) - 2 = 2 ∧ (8 : ℝ) - 4 = 4 ∧ (4 : ℝ) - 2 ≠ 2 - 1 ∧ (8 : ℝ) - 4 ≠ 4 - 2) ∧
+    (2 : ℝ) / 1 = 2 ∧ (4 : ℝ) / 2 = 2 ∧ (8 : ℝ) / 4 = 2 := by norm_num
+
+/-- Preveri se 1: v geometrijskem zaporedju je člen po k množenjih aₖ₊₁ = a₁·qᵏ, torej je do aₙ množenj n − 1; pri
+n = 1 formula da a₁·q⁰ = a₁.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz1-mnozenja
+besedilo: »Od $a_1$ do $a_n$ je $n - 1$ množenj s $q$; pri $n = 1$ formula da $a_1 \cdot q^0 = a_1$.« -/
+theorem kviz1_mnozenja (a : ℕ → ℝ) (q : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) = a n * q) :
+    (∀ k, a (k + 1) = a 1 * q ^ k) ∧ (∀ n, 1 ≤ n → a n = a 1 * q ^ (n - 1)) ∧
+    a 1 * q ^ (1 - 1) = a 1 * q ^ 0 ∧ a 1 * q ^ 0 = a 1 := by
+  have e := (povzetek_geom_clen a (a 1) q).1 ⟨rfl, h⟩
+  exact ⟨fun k => by simpa using e (k + 1) (by omega), e, rfl, by simp⟩
+/-- Predpostavke trditve `kviz1_mnozenja` se dajo izpolniti (aₙ = 3·2ⁿ⁻¹). -/
+example := kviz1_mnozenja (fun n => 3 * 2 ^ (n - 1)) 2 (fun n hn =>
+  ((povzetek_geom_clen (fun n => 3 * 2 ^ (n - 1)) 3 2).2 fun _ _ => rfl).2 n hn)
+
 /-- Preveri se 2: a₁ = 4, d = 3 ⇒ a₁₅ = 4 + 14·3 = 46 (napačna odgovora: 4 + 15·3 = 49 in
 4·3¹⁴ = 19131876).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz2
@@ -867,16 +1306,20 @@ theorem kviz2 (a : ℕ → ℝ) (h1 : a 1 = 4) (h : ∀ n, 1 ≤ n → a (n + 1)
   refine ⟨?_, by norm_num, by norm_num⟩
   calc a 15 = 4 + 14 * 3 := by rw [aritm_splosni a 3 h 15 (by norm_num), h1]; norm_num
     _ = 46 := by norm_num
-
-/-- Predpostavke trditve `kviz2` se dajo izpolniti. -/
-example : ∃ a : ℕ → ℝ, a 1 = 4 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 3 :=
-  ⟨fun n => 4 + ((n : ℝ) - 1) * 3, by norm_num, fun n _ => by push_cast; ring⟩
-
 /-- Predpostavke trditve `kviz2` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example : True :=
-  have w : ∃ a : ℕ → ℝ, a 1 = 4 ∧ ∀ n, 1 ≤ n → a (n + 1) - a n = 3 :=
-    ⟨fun n => 4 + ((n : ℝ) - 1) * 3, by norm_num, fun n _ => by push_cast; ring⟩
-  (fun _ => trivial) (kviz2 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+example := kviz2 (fun n : ℕ => 4 + ((n : ℝ) - 1) * 3) (by norm_num) (fun n _ => zgledA 4 3 n)
+
+/-- Preveri se 3, napačna pot: pri a₁ = 1 in q = 3 je peti člen a₁·q⁴ = 81 in ne 3⁵ = 243.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz3-peti
+besedilo: »Peti člen je $a_1 q^4 = 81$, ker je množenj eno manj kot členov.« -/
+theorem kviz3_peti (a : ℕ → ℝ) (h1 : a 1 = 1) (h : ∀ n, 1 ≤ n → a (n + 1) = a n * 3) :
+    a 5 = a 1 * 3 ^ 4 ∧ a 5 = 81 ∧ a 5 ≠ 3 ^ 5 := by
+  have e := (kviz1_mnozenja a 3 h).1 4
+  norm_num [h1] at e ⊢
+  norm_num [e]
+/-- Predpostavke trditve `kviz3_peti` se dajo izpolniti (aₙ = 3ⁿ⁻¹). -/
+example := kviz3_peti (fun n => 1 * 3 ^ (n - 1)) (by norm_num) (fun n hn =>
+  ((povzetek_geom_clen (fun n => 1 * 3 ^ (n - 1)) 1 3).2 fun _ _ => rfl).2 n hn)
 
 /-- Preveri se 4: a₁ = 1; aritmetično z d = 10 ima S₈ = 8/2·(1 + 71) = 288 in a₈ = 71, geometrijsko
 s q = 2 ima S₈ = (2⁸ − 1)/(2 − 1) = 255 in a₈ = 128; pri 9 členih je 369 < 511.
@@ -887,12 +1330,60 @@ theorem kviz4 :
     (255 : ℝ) < 288 ∧ (2 : ℝ) ^ 7 = 128 ∧ (9 : ℝ) / 2 * (1 + 81) = 369 ∧
     ((2 : ℝ) ^ 9 - 1) / (2 - 1) = 511 ∧ (369 : ℝ) < 511 := by norm_num
 
+/-- Preveri se 4, napačna pot: vsoti prvih 8 členov sta 255 (geometrijsko 2ᵏ) in 288 (aritmetično 1 + 10k), vsoti prvih 9
+pa 511 > 369; geometrijska vsota torej prehiti šele pri 9 členih (pri n ≤ 8 še ne).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz4-prehiti
+besedilo: »Prehiti šele prej ali slej. Pri $8$ členih še ne, pri $9$ pa že: $511 > 369$.« -/
+theorem kviz4_prehiti :
+    (∀ n ∈ Icc 1 8, ∑ k ∈ range n, 2 ^ k ≤ ∑ k ∈ range n, (1 + 10 * k)) ∧
+    ∑ k ∈ range 8, 2 ^ k = 255 ∧ ∑ k ∈ range 8, (1 + 10 * k) = 288 ∧
+    ∑ k ∈ range 9, 2 ^ k = 511 ∧ ∑ k ∈ range 9, (1 + 10 * k) = 369 ∧ 511 > 369 := by decide
+/-- Predpostavka trditve `kviz4_prehiti` se da izpolniti (n = 8). -/
+example := kviz4_prehiti.1 8 (by decide)
+
 /-- Preveri se 5: 500·0,8³ = 256 (po 3 letih); 500·0,8² = 320 (po 2 letih); 500·0,2³ = 4;
 500 − 3·100 = 200.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz5
 besedilo: »po $3$ letih je vrtalnik vreden $500 \cdot 0{,}8^3 = 256\,\text{€}$.« -/
 theorem kviz5 : (500 : ℝ) * (8 / 10) ^ 3 = 256 ∧ (500 : ℝ) * (8 / 10) ^ 2 = 320 ∧
     (500 : ℝ) * (2 / 10) ^ 3 = 4 ∧ (500 : ℝ) - 3 * 100 = 200 := by norm_num
+
+/-- Preveri se 5, napačna pot 320 €: če je a₁ = 500 in vrednost vsako leto pade za 20 %, je a₃ = 320 vrednost po 2 letih,
+po 3 letih pa a₄ = 500·0,8³ = 256 ≠ 320.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz5-dve-leti
+besedilo: »To je vrednost po $2$ letih. Ker je $a_1 = 500$ cena ob nakupu, je vrednost po $3$ letih šele $a_4 = 500 \cdot 0{,}8^3$.« -/
+theorem kviz5_dve_leti (a : ℕ → ℝ) (h1 : a 1 = 500) (h : ∀ n, 1 ≤ n → a (n + 1) = a n - 20 / 100 * a n) :
+    a 3 = 320 ∧ a 4 = 500 * (8 / 10) ^ 3 ∧ a 4 = 256 ∧ a 4 ≠ 320 := by
+  have e := (povzetek_geom_clen a 500 (8 / 10)).1 ⟨h1, fun n hn => by rw [h n hn]; ring⟩
+  have e3 := e 3 (by norm_num)
+  have e4 := e 4 (by norm_num)
+  norm_num at e3 e4 ⊢
+  norm_num [e3, e4]
+/-- Predpostavke trditve `kviz5_dve_leti` se dajo izpolniti (aₙ = 500·0,8ⁿ⁻¹). -/
+example := kviz5_dve_leti (fun n => 500 * (8 / 10) ^ (n - 1)) (by norm_num) (fun n hn => by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  simp only [Nat.add_sub_cancel, pow_succ]; ring)
+
+/-- Preveri se 5, napačna pot 4 €: 500·0,2³ = 4 ni vrednost po 3 letih (256); ker po izgubi 20 % ostane 80 % vrednosti x,
+je q = 0,8 in ne 0,2.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz5-delez
+besedilo: »To je $500 \cdot 0{,}2^3$. Ostane $80\,\%$ vrednosti, zato je $q = 0{,}8$, ne $0{,}2$.« -/
+theorem kviz5_delez : (500 : ℝ) * (2 / 10) ^ 3 = 4 ∧ (500 : ℝ) * (2 / 10) ^ 3 ≠ 500 * (8 / 10) ^ 3 ∧
+    (∀ x : ℝ, x - 20 / 100 * x = 80 / 100 * x) ∧ (80 / 100 : ℝ) = 8 / 10 ∧ (8 / 10 : ℝ) ≠ 2 / 10 := by
+  refine ⟨by norm_num, by norm_num, fun x => by ring, by norm_num, by norm_num⟩
+
+/-- Preveri se 6, napačna odgovora: 39 = 29 + 10 je napačno, ker so razlike 4, 6, 8, 10 vsakič za 2 večje in je naslednja
+12, ne 10 (29 + 12 = 41).
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz6-razlike
+besedilo: »Razlike niso enake: $4, 6, 8, 10$. Vsaka je za $2$ večja od prejšnje, zato je naslednja $12$, ne $10$.« -/
+theorem kviz6_razlike : ((5 : ℤ) - 1 = 4 ∧ (11 : ℤ) - 5 = 6 ∧ (19 : ℤ) - 11 = 8 ∧ (29 : ℤ) - 19 = 10) ∧
+    ((4 : ℤ) + 2 = 6 ∧ (6 : ℤ) + 2 = 8 ∧ (8 : ℤ) + 2 = 10 ∧ (10 : ℤ) + 2 = 12) ∧
+    (29 : ℤ) + 10 = 39 ∧ (29 : ℤ) + 12 ≠ 39 := by decide
+
+/-- Preveri se 6, napačna pot 58: zaporedje ni geometrijsko, ker 5/1 ≠ 11/5; 58 = 2·29 ni šesti člen 41.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz6-ni-geom
+besedilo: »Zaporedje ni geometrijsko: $\frac{5}{1} \ne \frac{11}{5}$.« -/
+theorem kviz6_ni_geom : (5 : ℝ) / 1 ≠ 11 / 5 ∧ (58 : ℝ) = 2 * 29 ∧ (58 : ℝ) ≠ 29 + 12 := by norm_num
 
 /-- Preveri se 6: 1, 5, 11, 19, 29 ima razlike 4, 6, 8, 10, naslednja je 12, a₆ = 29 + 12 = 41; splošni
 člen n² + n − 1 da vse te člene (RAČUN: 6² + 6 − 1 = 41); 5/1 ≠ 11/5.
@@ -902,6 +1393,21 @@ theorem kviz6 :
     (List.range 6).map (fun k => (k + 1) ^ 2 + (k + 1) - 1) = [1, 5, 11, 19, 29, 41] ∧
     29 + 12 = 41 ∧ (5 : ℝ) / 1 ≠ 11 / 5 := by
   refine ⟨by decide, by norm_num, by norm_num⟩
+
+/-- Preveri se 7, napačna pot 5n − 2: členi so 3, 8, 13, tretji ni 15.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz7-pot1
+besedilo: »Ta formula da $3$ in $8$, tretji člen pa bi bil $13$, ne $15$.« -/
+theorem kviz7_pot1 : (List.range 3).map (fun k => 5 * (k + 1) - 2) = [3, 8, 13] ∧ 13 ≠ 15 := by decide
+
+/-- Preveri se 7, napačna pot n² + 2: členi so 3, 6, 11; z danimi 3, 8, 15 se ujema le prvi.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz7-pot2
+besedilo: »Ta da $3, 6, 11, \ldots$: ujema se le prvi člen.« -/
+theorem kviz7_pot2 : (List.range 3).map (fun k => (k + 1) ^ 2 + 2) = [3, 6, 11] ∧ 6 ≠ 8 ∧ 11 ≠ 15 := by decide
+
+/-- Preveri se 7, napačna pot 3n: členi so 3, 6, 9; drugi člen ni 8.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#kviz7-pot3
+besedilo: »Ta da $3, 6, 9, \ldots$: drugi člen ni $8$.« -/
+theorem kviz7_pot3 : (List.range 3).map (fun k => 3 * (k + 1)) = [3, 6, 9] ∧ 6 ≠ 8 := by decide
 
 /-- Preveri se 7: aₙ = n(n + 2) = (n + 1)² − 1 da 3, 8, 15, 24; 5n − 2 da tretji člen 13,
 n² + 2 da drugi člen 6, 3n da drugi člen 6.
@@ -921,65 +1427,51 @@ theorem racun : ((43 : ℝ) - 7) / 9 = 4 ∧ (10 : ℝ) / 2 * (7 + 43) = 250 ∧
     (6 : ℝ) * 7 = 42 ∧ (7 : ℝ) * 8 = 56 := by norm_num
 
 /-! ## Primeri izpolnljivosti (izrek, uporabljen na konkretnih vrednostih) -/
-
 /-- Predpostavke trditve `aritm_narasca` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   aritm_narasca (fun n => 1 + ((n : ℝ) - 1) * 1) 1 (fun n _ => by push_cast; ring) one_pos
-
 /-- Predpostavke trditve `aritm_pada` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   aritm_pada (fun n => 1 + ((n : ℝ) - 1) * (-1)) (-1) (fun n _ => by push_cast; ring) (by norm_num)
-
 /-- Predpostavke trditve `aritm_konst` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   aritm_konst (fun _ => (5:ℝ)) (fun _ _ => by norm_num)
-
 /-- Predpostavke trditve `aritm_vsota` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   aritm_vsota (fun n => 1 + ((n : ℝ) - 1) * 1) 1 (fun n _ => by push_cast; ring) 1 le_rfl
-
 /-- Predpostavke trditve `aritm_sredina` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   aritm_sredina (fun n => 1 + ((n : ℝ) - 1) * 1) 1 (fun n _ => by push_cast; ring) 2 le_rfl
-
 /-- Predpostavke trditve `geom_splosni` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_splosni (fun n => (2:ℝ) ^ n) 2 (fun n _ => by positivity)
     (fun n _ => by rw [div_eq_iff (by positivity)]; ring)
-
 /-- Predpostavke trditve `geom_narasca` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_narasca (fun n => (2:ℝ) ^ n) 2 (fun n _ => by positivity)
     (fun n _ => by rw [div_eq_iff (by positivity)]; ring) (by norm_num) (by norm_num)
-
 /-- Predpostavke trditve `geom_pada` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_pada (fun n => (1 / 2 : ℝ) ^ n) (1 / 2) (fun n _ => by positivity)
     (fun n _ => by rw [div_eq_iff (by positivity)]; ring) (by norm_num) (by norm_num) (by norm_num)
-
 /-- Predpostavke trditve `geom_konst` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_konst (fun _ => (1:ℝ)) (fun _ _ => one_ne_zero) (fun _ _ => by norm_num)
-
 /-- Predpostavke trditve `geom_alternira` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_alternira (fun n => -(-2:ℝ) ^ n) (-2) (fun n _ => neg_ne_zero.mpr (pow_ne_zero _ (by norm_num)))
     (fun n _ => by rw [div_eq_iff (neg_ne_zero.mpr (pow_ne_zero _ (by norm_num)))]; ring) (by norm_num)
     (by norm_num)
-
 /-- Predpostavke trditve `geom_vsota` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_vsota (fun n => (2:ℝ) ^ n) 2 (fun n _ => by positivity)
     (fun n _ => by rw [div_eq_iff (by positivity)]; ring) (by norm_num)
-
 /-- Predpostavke trditve `geom_vsota_q1` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_vsota_q1 (fun _ => (1:ℝ)) (fun _ _ => one_ne_zero) (fun _ _ => by norm_num)
-
 /-- Predpostavke trditve `geom_sredina` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   geom_sredina (fun _ => (1:ℝ)) 1 (fun _ _ => one_pos) (fun _ _ => by norm_num) 2 le_rfl
-
 /-- Predpostavke trditve `primer4_nadaljuj` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   primer4_nadaljuj (fun n => n * (n + 1)) (by norm_num) (by norm_num) (fun n _ => by push_cast; ring)
