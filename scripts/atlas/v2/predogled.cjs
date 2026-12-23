@@ -1,7 +1,7 @@
 // Atlas v2: posnetki ene kosti iz istih 8 pogledov (+ 2 od blizu) za izhodišče in nov model (Playwright, swiftshader).
 //   node scripts/atlas/v2/predogled.cjs [--kost=Humerus] <izhodna mapa> <oznaka>=<pot do .ply|.glb>[:brez-tekstur|:brez-normale|:obrni-g|:senca] …
 // --kost=Humerus: pogledi za nadlahtnico (spredaj, zadaj, medialno, lateralno, zgoraj, spodaj vzdolž osi kosti in 4 od blizu
-// na proksimalnem in distalnem koncu); brez --kost pogledi stegnenice (nespremenjeni).
+// na proksimalnem in distalnem koncu); brez --kost pogledi stegnenice (23. 12. dodan 11: facies patellaris od spredaj spodaj).
 // »senca«: bel material z isto normal map (brez barve, AO, hrapavosti) – ali se grebeni berejo kot izbokline.
 // Primer: node scripts/atlas/v2/predogled.cjs /home/claude/atlas-v2-predogled izhodisce=/tmp/femur-telo-hd.ply \
 //           realisticno=/tmp/v2/stegnenica-leva-racunalnik-realisticno.glb ucbenisko=/tmp/v2/stegnenica-leva-racunalnik-ucbenisko.glb
@@ -50,6 +50,7 @@ const POGLEDI = [
   ["8-spodaj", [0.05, -1, 0.15], "konec-sp"],
   ["9-blizu-proksimalno-zadaj", [-0.35, 0.15, -1], [0.86, 0.075]],
   ["10-blizu-diafiza-zadaj", [-0.15, 0, -1], [0.58, 0.05]],
+  ["11-blizu-distalno-spredaj-spodaj", [0.1, -0.55, 1], [0.05, 0.055]], // facies patellaris (krog 23. 12.)
 ];
 // Nadlahtnica (leva, medialno = −X): os kosti v atlasu je nagnjena (~10° od navpičnice, roka malo odmaknjena), zato
 // sta pogleda zgoraj/spodaj vzdolž osi in kadri od blizu na osi: ["os", t (0 distalno … 1 proksimalno), polovica v m].

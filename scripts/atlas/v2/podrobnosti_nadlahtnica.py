@@ -135,7 +135,7 @@ greben("sulcus_nervi_radialis", pot(ts_rg, th_rg), -1.1e-3, 4.5e-3, 0.0, (0.25, 
 # suprakondilarna grebena (lateralni izrazitejši), poti vira; nizka in široka (vir ju že ima kot robova)
 ts_sl, th_sl = sledi(0.13, 0.34, 70.0, 20, +1)
 ts_sm, th_sm = sledi(0.13, 0.28, -90.0, 20, +1)
-greben("crista_supracondylaris_lateralis", pot(ts_sl, th_sl), 0.45e-3, 2.8e-3, 0.8, (0.1, 0.35))
+greben("crista_supracondylaris_lateralis", pot(ts_sl, th_sl), 1.0e-3, 2.8e-3, 0.8, (0.1, 0.35))  # h1s6: izrazitejši (prej 0,45 mm)
 greben("crista_supracondylaris_medialis", pot(ts_sm, th_sm), 0.3e-3, 2.8e-3, 0.7, (0.1, 0.35))
 # anatomski vrat: plitva široka vdolbina tik zunaj meje hrustanca glavice (vir: razpokan šiv)
 d_meja = alfa - a_meja
@@ -168,8 +168,12 @@ dist_hr = (t1 < 0.12) * smooth(0.3, 0.7, cart1)
 ml_max = float(ml_hr.max())
 hp_m -= 1.8e-3 * dist_hr * gauss(mlg - (ml_zleb + 0.45 * (ml_max - ml_zleb)), 2.5e-3)
 # (medialna ustnica +1,8 mm je dala »prst«, ocena 16. 12.: ostane le žleb, ustnica nespremenjena)
-hp_m -= 1.2e-3 * dist_hr * spodaj * smooth(-2e-3, -5e-3, mlg - ml_zleb)
+hp_m -= 1.2e-3 * dist_hr * spodaj * smooth(-1e-3, -9e-3, mlg - ml_zleb)  # h1s6: širši prehod (σ prej 3 mm: stopnica)
 hp_m -= 0.8e-3 * dist_hr * gauss(mlg - ml_zleb, 3.2e-3)  # širši (σ 2 mm je dal stopnico)
+# h1s6 (ocena 16. 12.: šiv in proge na hrustancu): makro odmiki distalno zglajeni v 3D (σ 2,5 mm), brez stopnic
+_w_d = smooth(0.16, 0.12, t1)
+hp_m[:] = hp_m * (1 - _w_d) + dif3d(hp_m, 2.5e-3) * _w_d
+# h1s6: fossa olecrani ostane 2,8 mm (3,0 in 3,6 mm prebijeta tanko steno do fossa coronoidea)
 for c_, rr_, h_ in ((f_cor, 13e-3, -2.2e-3), (f_rad, 10e-3, -1.8e-3), (f_ole, 17e-3, -2.8e-3)):
     if c_ is not None:
         izboklina(c_, rr_, h_, 0.0, 2.0)
@@ -178,6 +182,7 @@ epi_med = najbolj((t1 < 0.16) & (cart1 < 0.2), med); epi_lat = najbolj((t1 < 0.1
 # h1s4 (ocena 2. 12.: medialni epikondil premalo izrazit, brez žleba): izrazitejša kupola medialno in zadaj za njo
 # sulcus nervi ulnaris (navpičen žleb ~12 mm, 1,3 mm globok)
 izboklina(epi_med, 10e-3, 1.8e-3, 0.6, 2.0)
+izboklina(epi_lat, 9e-3, 1.5e-3, 0.6, 2.0)  # h1s6: lateralni epikondil (ocena 16. 12.: »manjka«)
 _sn = lambda p: G1[int(np.argmin(np.linalg.norm(G1 - p, axis=1)))]
 _su = epi_med + 5e-3 * zad - 5e-3 * med
 greben("sulcus_nervi_ulnaris", [_sn(_su + k * os_) for k in (-5e-3, 0.0, 5e-3, 10e-3)], -1.3e-3, 2.8e-3, 0.0, (0.3, 0.3))
@@ -197,6 +202,9 @@ w_hr = smooth(0.05, 0.6, dif3d(cart1, 4.0e-3))
 G1d = taubin(G1d, w_hr, 3.0e-3)  # sklepne ploskve brez grobih ploskev vira, utež mehko pojema (brez stopnice na meji)
 if f_ole is not None:  # grbica vira v fossa olecrani
     G1d = taubin(G1d, smooth(14e-3, 7e-3, np.linalg.norm(G1 - f_ole, axis=1)), 3.0e-3)
+# h1s6 (ocena 16. 12.: medialna ustnica trohleje »prst«): konico zaokrožimo (Taubin ~5 mm okoli najnižje medialne točke)
+_prst = najbolj((t1 < 0.08) & (mlg > ml_zleb), -os_ + 0.3 * med)
+G1d = taubin(G1d, smooth(12e-3, 5e-3, np.linalg.norm(G1 - _prst, axis=1)), 5.0e-3)
 G1d = G1d + N1 * hp_m[:, None]
 # glavica: na hrustancu pol poti proti krogli (vir ima grbine < 1,5 mm); rob hrustanca (šiv) v pasu 30° okoli meje
 # zglajen kot radialni odmik od krogle v 3D (σ 2,5 mm) – gladek prehod v anatomski vrat

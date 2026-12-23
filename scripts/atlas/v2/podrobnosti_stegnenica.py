@@ -161,7 +161,8 @@ dd_l = np.sqrt(np.linalg.norm(d_l - np.outer(d_la, osd), axis=1) ** 2 + (np.mini
 # v4s7 (ocena 9. 12.: »okrogel gumb«): manjša kupola; vrh dobi stožec spodaj (premik v smeri zadaj-medialno, ne po normalah)
 prof_l = (np.clip(1 - (dd_l / 18e-3) ** 2, 0, 1) ** 1.4 * 2.4e-3 + np.clip(1 - (dd_l / 9e-3) ** 2, 0, 1) ** 1.5 * 0.4e-3) * (1 - cart_m)
 smer_lt = zad + med - 0.25 * os_; smer_lt /= np.linalg.norm(smer_lt)
-stozec_lt = 3.6e-3 * K_PROKS * np.clip(1 - dd_l / 13e-3, 0, 1) ** 1.3 * (1 - cart_m)
+# v4s8 (ocena 16. 12.: »okrogel gumb«, 3 mm se ne pozna): višji in širši stožec
+stozec_lt = 6.0e-3 * K_PROKS * np.clip(1 - dd_l / 16e-3, 0, 1) ** 1.3 * (1 - cart_m)
 prof_l *= K_PROKS
 hp_m += prof_l; np.maximum(hrap1, smooth(0.2e-3, 1.5e-3, prof_l), out=hrap1)  # vrh: stožec s topo konico, hrapav
 # intertrohanterni greben (zadaj): od zadnjega zgornjega vogala velikega obrtca do malega obrtca, s kvadratno grčico
@@ -237,6 +238,10 @@ if not VIR_JSON:  # Z-Anatomy: okrogel gumb malega obrtca in reža trohanterne j
     G1d = taubin(G1d, smooth(18e-3, 8e-3, np.linalg.norm(G1 - fossa_c, axis=1)), 4.0e-3)
 G1d = G1d + N1 * hp_m[:, None]
 G1d = G1d + np.outer(stozec_lt, smer_lt)  # v4s7: stožec malega obrtca
+# v4s8 (ocena 16. 12.: linea aspera »širok plitev pas«, odmik po normalah 4,0 → 4,8 mm se ne pozna): pilaster še premik
+# oglišč naravnost nazaj (2,5 mm, σ 2,6 mm od zadnje sredinske črte θ = 0), v srednji tretjini, konca mehka
+_la = gauss(kotna(th1) * r1, 2.6e-3) * smooth(0.24, 0.34, t1) * smooth(0.74, 0.64, t1) * (1 - cart_m)
+G1d = G1d + np.outer(2.5e-3 * K_LA * _la, zad)
 G1d = taubin(G1d, smooth(16e-3, 8e-3, np.linalg.norm(G1 - fos_c, axis=1)), 2.0e-3)  # strop medkondilarne jame brez gube
 # glavica: kapa skoraj na kroglo (ostane 25 % odstopanj vira < 1,5 mm): zapolni izvrtino brez roba in zgladi grbine
 d_h1 = np.linalg.norm(G1d - hc, axis=1); u_h1 = (G1d - hc) / d_h1[:, None]
