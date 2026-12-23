@@ -28,6 +28,7 @@ import { fileURLToPath } from "node:url";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
+import { ENO_TELO, nepokritiRobovi } from "./preveri-sive.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const MODELI = path.join(ROOT, "public", "3d", "modeli");
@@ -284,6 +285,8 @@ export function analiziraj(p, idx, zrcaljeno = false) {
 export async function preveriGLB(datoteka) {
   const doc = await (await bralnik()).read(datoteka);
   const deli = [];
+  const enoTelo = ENO_TELO[path.basename(datoteka)]; // eno telo, razrezano na dele: šiv med deloma ni luknja (preveri-sive.mjs)
+  const telo = [];
   const imena = new Map();
   for (const node of doc.getRoot().listNodes()) {
     const mesh = node.getMesh();
@@ -326,7 +329,9 @@ export async function preveriGLB(datoteka) {
     }
     sk.zanke.sort((a, b) => b.obseg - a.obseg);
     deli.push(sk);
+    if (enoTelo) for (const k of kosi) telo.push({ del: sk, tkivo: String(extras.tkivo || ""), p: k.p, idx: k.idx });
   }
+  if (enoTelo) nepokritiRobovi(telo, enoTelo).forEach((r, i) => Object.assign(telo[i].del, r));
   return deli;
 }
 
