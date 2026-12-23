@@ -43,6 +43,13 @@ function dnoOkoli(f, x, h, y = f(x)) {
   return dno;
 }
 
+// menjava predznaka je ničla le, če je F tam zvezna: |F| se proti x na obeh straneh manjša (10⁶-krat bliže vsaj za
+// polovico). Pri skoku ne: floor(x) · x = 2 pri 1,9999999999999998 ima desno F ≈ 2 na vseh razdaljah (pregled 23. 12.)
+const zvezna = (f, x, d) =>
+  [1, -1].every(
+    (s) => !(Math.abs(f(x + s * d * 1e-6)) > 0.5 * Math.abs(f(x + s * d))),
+  );
+
 const ravni = new WeakMap(); // F → [{ lo, hi, rep, znak }] že presojeni ravni deli
 function rep(f, x) {
   const znani = ravni.get(f) || [];
@@ -145,7 +152,8 @@ export function jeNicla(f, x) {
   }
   if (!(Math.abs(y) < 1e-7 * s)) return false;
   // menjava predznaka ali rob definicijskega območja
-  if (fin(a) && fin(b) && Math.sign(a) * Math.sign(b) < 0) return true;
+  if (fin(a) && fin(b) && Math.sign(a) * Math.sign(b) < 0 && zvezna(f, x, 1e-3))
+    return true;
   // rob območja (√x = 0 pri 0, acos x = 0,00001 pri 0,99999999995, √(x² − 2) = 0 pri √2): F na robu in na drugi strani x
   // imata različna predznaka ali se |F| proti robu manjša; F(x) = 2·10⁻⁸ ob robu, kjer je F večji, ni ničla
   if (fin(a) !== fin(b)) {
@@ -172,7 +180,8 @@ export function jeNicla(f, x) {
       fin(c) &&
       fin(g) &&
       Math.sign(c) * Math.sign(g) < 0 &&
-      Math.abs(y) <= Math.min(Math.abs(c), Math.abs(g))
+      Math.abs(y) <= Math.min(Math.abs(c), Math.abs(g)) &&
+      zvezna(f, x, d)
     )
       return true;
   }
@@ -237,13 +246,14 @@ export function jeNicla(f, x) {
 /**
  * Zaokrožen kandidat (1,00000000005 → 1) le, če je tudi on ničla ali če nezaokrožen ni; sicer nezaokrožen.
  * acos x = 0,00001 ima rešitev 0,99999999995, pri x = 1 pa je F = −0,00001 (AUDIT-301). Kjer zaokroženi ni definiran
- * (√x · ln x pri 0), ostane zaokrožen: tam bi bila »rešitev« le meja, h kateri se F bliža. Prav tako tik ob 0 (x − floor x = 1
- * pri −7·10⁻²⁴, kjer je x + 1 = 1 le zaradi zaokrožitve).
+ * (√x · ln x pri 0), ostane zaokrožen: tam bi bila »rešitev« le meja, h kateri se F bliža. Prav tako, kadar sta oba
+ * nekaj ulp narazen: x − floor x = 1 pri −7·10⁻²⁴, floor(x) · x = 2 pri 1,9999999999999998 (F → 0 le proti skoku v 2,
+ * F(2) = 2; pregled 23. 12.).
  */
 export const blizjiKandidat = (f, x, c) =>
   c === x ||
   !fin(f(c)) ||
-  Math.abs(x - c) < 1e-18 * Math.max(1, Math.abs(c)) ||
+  Math.abs(x - c) <= 1e-13 * Math.max(1, Math.abs(c)) ||
   jeNicla(f, c) ||
   !jeNicla(f, x)
     ? c
@@ -270,7 +280,9 @@ export function blizjaNicla(f, x) {
         else v = c;
       }
       const r = Math.abs(f(u)) <= Math.abs(f(v)) ? u : v;
-      if (jeNicla(f, r)) return r;
+      const c = Math.abs(r) < 1e-13 ? 0 : Number(r.toPrecision(13)); // tik ob skoku v celem številu ali 0: le meja
+      if (Math.abs(r - c) > 1e-13 * Math.max(1, Math.abs(c)) && jeNicla(f, r))
+        return r;
     }
   }
   return null;
