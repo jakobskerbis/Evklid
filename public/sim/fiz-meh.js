@@ -500,7 +500,12 @@ export function tlak(el, { mode = "ploskev" } = {}) {
     s("rect", { x: 0, y: ys, width: 340, height: 70, class: "fill-soft" }, svg);
     s("line", { x1: 0, y1: ys, x2: 340, y2: ys, class: "axis thin" }, svg);
     const cx = 170;
-    if (obj === "opeka") s("rect", { x: cx - wPx / 2, y: ys + sink - hPx, width: wPx, height: hPx, rx: 2, class: "fill-danger", opacity: 0.8 }, svg);
+    label(svg, 330, 208, "sneg", "tick small", "end");
+    if (obj === "clovek") label(svg, 10, 208, "puščica sile je v 24-krat manjšem merilu kot pri opeki", "tick small", "start");
+    if (obj === "opeka") {
+      s("rect", { x: cx - wPx / 2, y: ys + sink - hPx, width: wPx, height: hPx, rx: 2, class: "opeka" }, svg);
+      s("rect", { x: cx - wPx / 2 + 2, y: ys + sink - hPx + 2, width: wPx - 4, height: 4, rx: 2, class: "palica-sij" }, svg);
+    }
     else {
       const top = ys + sink - hPx;
       s("circle", { cx, cy: top + 14, r: 12, class: "fill-a" }, svg);
@@ -510,6 +515,11 @@ export function tlak(el, { mode = "ploskev" } = {}) {
       s("rect", { x: cx - wPx / 2, y: ys + sink - 6, width: wPx, height: 6, rx: 3, class: "fill-c" }, svg);
     }
     s("rect", { x: cx - wPx / 2, y: ys + sink, width: wPx, height: 3, class: "fill-danger", opacity: 0.5 }, svg);
+    // Teža iz težišča: pri opeki je v vseh legah enako dolga (ista sila, drug tlak); pri človeku je sorazmerna z maso.
+    const tez = ys + sink - (obj === "opeka" ? hPx / 2 : 62), Lf = obj === "opeka" ? 46 : (46 * m) / 60;
+    s("circle", { cx, cy: tez, r: 3, class: "fill-text" }, svg);
+    arrow(svg, cx, tez, cx, tez + Lf, "accent", 3);
+    label(svg, cx + Math.max(wPx / 2, 14) + 10, Math.min(tez, ys - 12), `F = ${fmt(F, 1)} N`, "lbl small", "start");
     label(svg, 10, 20, `ploščina stika S = ${fmt(S * 1e4, 0)} cm²`, "tick b", "start");
     label(svg, 10, 38, `pogrezne se ${fmt(sink / 10, 1)} cm (v snegu)`, "tick", "start");
     out.innerHTML = texBlock(`p = \\frac{F}{S} = \\frac{${T(F, 1)}\\ \\text{N}}{${T(S, 4)}\\ \\text{m}^2} = ${T(p, 0)}\\ \\text{Pa} = ${T(p / 1000, 1)}\\ \\text{kPa}`) +

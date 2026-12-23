@@ -719,10 +719,13 @@ export function odpriModel(el, mod, opts = {}) {
     povzetekEl.hidden = !p;
   };
   // Smer kamere ob odprtju in »Ponastavi«: model.pogled ([x, y, z] ali funkcija, ki ga vrne), sicer privzeto.
+  // model.pogled in model.okvir kot funkciji dobita { pokoncno }: na pokončnem odru (telefon) ploski modeli (tirnice,
+  // periodni sistem) izberejo pogled bolj od zgoraj in tesnejši okvir, da niso ozek pas sredi praznega platna.
+  const oblikaOdra = () => ({ pokoncno: kit.camera.aspect < 1 });
   const zacetnaSmer = () => {
     let p = null;
     try {
-      p = typeof model?.pogled === "function" ? model.pogled() : model?.pogled;
+      p = typeof model?.pogled === "function" ? model.pogled(oblikaOdra()) : model?.pogled;
     } catch {}
     const v = Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) ? new THREE.Vector3(...p) : null;
     return v && v.lengthSq() > 1e-9 ? v : new THREE.Vector3(0.35, 0.3, 1);
@@ -731,7 +734,7 @@ export function odpriModel(el, mod, opts = {}) {
   const zacetniOkvir = () => {
     let o = null;
     try {
-      o = typeof model?.okvir === "function" ? model.okvir() : model?.okvir;
+      o = typeof model?.okvir === "function" ? model.okvir(oblikaOdra()) : model?.okvir;
     } catch {}
     const c = Array.isArray(o?.sredisce) && o.sredisce.length === 3 && o.sredisce.every(Number.isFinite) ? new THREE.Vector3(...o.sredisce) : new THREE.Vector3();
     return [c, o?.polmer > 0 ? o.polmer : 1];

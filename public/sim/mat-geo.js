@@ -1,5 +1,5 @@
 // Simulacije: ravninska geometrija (točke, premice, koti, liki, konstrukcije, simetrija).
-import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, tex, texBlock, fmt, tfmt, clamp, label, axes, draggable, handle, deg, rad, animate, rint } from "./kit.js";
+import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, tex, texBlock, fmt, tfmt, clamp, label, axes, draggable, handle, deg, rad, animate, rint, plural } from "./kit.js";
 
 export const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
 // Kot pri vrhu V med VA in VB v stopinjah (0–180).
@@ -702,34 +702,40 @@ export function stirikotnik(el) {
 
 // ------------------------------------------------------------ obseg in ploščina kroga
 export function krogPloscina(el) {
-  const svg = svgBox(340, 260);
+  const svg = svgBox(340, 276);
   const out = readout();
   let n = 12, t = 0, r = 60;
   const draw = () => {
     svg.replaceChildren();
-    const C = [90, 80];
+    const C = [170, 84], dno = 176 + r; // krog zgoraj na sredini, zloženi izseki pod njim
     const wedge = (k, cx, cy, rotA) => {
       const a0 = rotA - Math.PI / n, a1 = rotA + Math.PI / n;
       const p = (a) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
       return `M${cx},${cy} L${p(a0)} A${r},${r} 0 0 1 ${p(a1)} Z`;
     };
-    const w = (Math.PI * r) / (n / 2); // širina enega izseka ob loku
+    const w = (Math.PI * r) / (n / 2), levo = 170 - ((n - 1) / 4) * w; // w: širina enega izseka ob loku
+    if (t > 0) s("circle", { cx: C[0], cy: C[1], r, class: "guide", fill: "none" }, svg); // kje je bil krog
     for (let k = 0; k < n; k++) {
       const ang0 = (2 * Math.PI * k) / n;
       // cilj: izseki izmenično navzgor in navzdol v vrsti
       const up = k % 2 === 0;
-      const tx = 30 + (k / 2) * w + (up ? 0 : w / 2), ty = up ? 230 : 230 - r * Math.cos(Math.PI / n);
+      // sosednja izseka sta zamaknjena za pol širine, zato se zobje natanko prilegajo
+      const tx = levo + (k / 2) * w, ty = up ? dno : dno - r * Math.cos(Math.PI / n);
       const ta = up ? -Math.PI / 2 : Math.PI / 2;
       const cx = C[0] + (tx - C[0]) * t, cy = C[1] + (ty - C[1]) * t;
-      const a = ang0 + (ta - ang0) * t;
+      const zasuk = ((ta - ang0 + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, a = ang0 + zasuk * t; // po krajši poti
       s("path", { d: wedge(k, cx, cy, a), class: `shape ${k % 2 ? "fill-b" : "fill-a"}` }, svg);
     }
     if (t > 0.95) {
-      label(svg, 30 + (n / 4) * w, 250, "≈ πr (polovica obsega)", "tick");
-      label(svg, 30 + (n / 2) * w + 30, 200, "r", "lbl");
+      label(svg, 170, dno + r * (1 - Math.cos(Math.PI / n)) + 14, "≈ πr (polovica obsega)", "tick");
+      label(svg, levo + (n / 2) * w + 12, dno - r / 2, "r", "lbl");
+    }
+    if (t < 0.02) {
+      s("line", { x1: C[0], y1: C[1], x2: C[0] + r * Math.cos(Math.PI / n), y2: C[1] - r * Math.sin(Math.PI / n), class: "polmer-crta" }, svg);
+      label(svg, C[0] + (r + 12) * Math.cos(Math.PI / n), C[1] - (r + 12) * Math.sin(Math.PI / n), "r", "lbl");
     }
     const R = r / CM;
-    out.innerHTML = `<p>Krog razrežemo na ${n} izsekov in jih zložimo izmenično. Bolj ko so izseki ozki, bolj je lik podoben <b>pravokotniku</b> s stranicama πr (pol obsega) in r.</p>
+    out.innerHTML = `<p>Krog razrežemo na ${n} ${plural(n, ["izsek", "izseka", "izseke", "izsekov"])} in jih zložimo izmenično. Bolj ko so izseki ozki, bolj je lik podoben <b>pravokotniku</b> s stranicama πr (pol obsega) in r.</p>
       ${texBlock(`p = \\pi r\\cdot r = \\pi r^2 = \\pi\\cdot ${tfmt(R, 1)}^2 \\approx ${tfmt(Math.PI * R * R)}\\,\\mathrm{cm}^2`)}
       ${texBlock(`o = 2\\pi r \\approx ${tfmt(2 * Math.PI * R)}\\,\\mathrm{cm}`)}
       <p class="muted">π ≈ 3,14 je razmerje med obsegom in premerom: vsak krog je približno 3,14-krat »daljši« okoli kot čez.</p>`;
