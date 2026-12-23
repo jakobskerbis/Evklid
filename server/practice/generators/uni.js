@@ -906,11 +906,13 @@ export const UNI_GENERATORS = [
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -Math.log10(x);
         const approx = -Math.log10(Math.sqrt(Ka * c));
+        // Približek velja le pri majhnem x/c; isti pogoj kot v tek-kem-ph (AUDIT-282).
+        const priblizek = Math.abs(pH - approx) < 0.02;
         return {
           text: `Izračunaj pH raztopine ${name} s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ ($K_a = ${tx(Ka * 10 ** -Math.floor(Math.log10(Ka)))}\\cdot 10^{${Math.floor(Math.log10(Ka))}}$). Zaokroži ${decWord(2)}.`,
-          answer: num(pH, null, 2, { alsoAccept: [approx] }),
-          hint: "Za šibko kislino: $K_a = \\dfrac{x^2}{c - x}$; pri $x \\ll c$ je $x \\approx \\sqrt{K_a c}$.",
-          solution: `$[\\mathrm{H_3O^+}] \\approx ${tx(x * 1e3, 4)}\\cdot 10^{-3}\\ \\mathrm{mol/L}$, $\\mathrm{pH} \\approx ${r2(pH, 2)}$`,
+          answer: num(pH, null, 2, priblizek ? { alsoAccept: [approx] } : { mistakes: [{ value: approx, why: "Približek $x \\approx \\sqrt{K_a c}$ tu ne velja, ker $x$ ni majhen v primerjavi s $c$. Reši kvadratno enačbo." }] }),
+          hint: "Za šibko kislino: $K_a = \\dfrac{x^2}{c - x}$, kjer je $x = [\\mathrm{H_3O^+}]$. Približek $x \\approx \\sqrt{K_a c}$ velja le, če je $x$ manjši od $5\\ \\%$ koncentracije $c$; sicer reši kvadratno enačbo.",
+          solution: `$x^2 + K_a x - K_a c = 0$, $x = [\\mathrm{H_3O^+}] \\approx ${tx(x * 1e3, 4)}\\cdot 10^{-3}\\ \\mathrm{mol/L}$, $\\mathrm{pH} = -\\log x \\approx ${r2(pH, 2)}$\nPribližek $x \\approx \\sqrt{K_a c}$ da $\\mathrm{pH} \\approx ${r2(approx, 2)}$${priblizek ? (x / c > 0.05 ? `. Tu je $x/c \\approx ${tx((100 * x) / c, 1)}\\ \\%$, kar je več kot $5\\ \\%$, a je razlika v pH še majhna` : "") : `, kar tu ni dovolj natančno, ker je $x/c \\approx ${tx((100 * x) / c, 0)}\\ \\%$ (več kot $5\\ \\%$)`}.`,
         };
       }
       const ca = r.dec(0.05, 0.5, 2), cb = r.dec(0.05, 0.5, 2);
@@ -1409,7 +1411,7 @@ export const UNI_GENERATORS = [
         text: `Navpična pravokotna zapornica s širino $${tx(b)}\\ \\mathrm{m}$ in višino $${tx(hh)}\\ \\mathrm{m}$ ${top ? `ima zgornji rob $${tx(top)}\\ \\mathrm{m}$ pod gladino vode` : "sega od gladine vode navzdol"}. Kolikšna je rezultanta sil vode na zapornico (brez zračnega tlaka)? $\\rho = 1000\\ \\mathrm{kg/m^3}$, $g = 9{,}81\\ \\mathrm{m/s^2}$. Rezultat v kN zaokroži ${decWord(2)}.`,
         answer: num(F, "kN", 2),
         hint: "$F = \\rho g h_T A$, kjer je $h_T$ globina težišča ploskve.",
-        solution: `$h_T = ${tx(hc)}\\ \\mathrm{m}$, $F = 1000\\cdot 9{,}81\\cdot ${tx(hc)}\\cdot ${tx(b * hh)} \\approx ${r2(F, 2)}\\ \\mathrm{kN}$`,
+        solution: `$h_T = ${tx(hc)}\\ \\mathrm{m}$, $F = 1000\\cdot 9{,}81\\cdot ${tx(hc)}\\cdot ${tx(b * hh)} = ${tx(F * 1000)}\\ \\mathrm{N}$\nPretvorba: $1\\ \\mathrm{kN} = 1000\\ \\mathrm{N}$, zato $F = ${tx(F)}\\ \\mathrm{kN}${tx(F) === tx(roundHalfUp(F, 2)) ? "" : ` \\approx ${r2(F, 2)}\\ \\mathrm{kN}`}$`,
       };
     },
   },
@@ -1423,7 +1425,7 @@ export const UNI_GENERATORS = [
         text: `Snov difundira skozi mirujočo plast vode debeline $${tx(dx)}\\ \\mathrm{mm}$. Koncentraciji na obeh straneh sta $${tx(c1)}$ in $${tx(c2)}\\ \\mathrm{mol/m^3}$, difuzivnost je $${tx(D)}\\cdot 10^{-9}\\ \\mathrm{m^2/s}$. Izračunaj gostoto difuzijskega toka v $\\mathrm{mmol/(m^2\\,s)}$ (vpiši samo število). Zaokroži ${decWord(4)}.`,
         answer: num(J, null, 4),
         hint: "Fickov zakon za stacionarno difuzijo skozi plast: $J = D\\dfrac{c_1 - c_2}{\\Delta x}$.",
-        solution: `$J = ${tx(D)}\\cdot 10^{-9}\\cdot \\dfrac{${tx(c1 - c2)}}{${tx(dx / 1000, 4)}} \\approx ${r2(J, 4)}\\ \\mathrm{mmol/(m^2\\,s)}$`,
+        solution: `$J = ${tx(D)}\\cdot 10^{-9}\\cdot \\dfrac{${tx(c1 - c2)}}{${tx(dx / 1000, 4)}} \\approx ${r2(J * 1000, 4)}\\cdot 10^{-6}\\ \\mathrm{mol/(m^2\\,s)}$\nPretvorba: $1\\ \\mathrm{mol} = 1000\\ \\mathrm{mmol}$, zato $J \\approx ${r2(J * 1000, 4)}\\cdot 10^{-3}\\ \\mathrm{mmol/(m^2\\,s)} \\approx ${r2(J, 4)}\\ \\mathrm{mmol/(m^2\\,s)}$`,
       };
     },
   },
@@ -1644,7 +1646,7 @@ export const UNI_GENERATORS = [
           text: `Vzorec vode titriramo z raztopino EDTA s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ in porabimo $${tx(Vt)}\\ \\mathrm{mL}$. Koliko mg kalcija je bilo v vzorcu? $M(\\mathrm{Ca}) = 40{,}08\\ \\mathrm{g/mol}$. Zaokroži ${decWord(2)}.`,
           answer: num(mCa, "mg", 2),
           hint: "EDTA tvori s kovinskimi ioni komplekse v razmerju 1 : 1.",
-          solution: `$n = ${tx(c)}\\cdot ${tx(Vt / 1000, 5)} = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}$, $m \\approx ${r2(mCa, 2)}\\ \\mathrm{mg}$`,
+          solution: `$n = ${tx(c)}\\ \\mathrm{mol/L}\\cdot ${tx(Vt / 1000, 5)}\\ \\mathrm{L} = ${tx(c * Vt, 4)}\\cdot 10^{-3}\\ \\mathrm{mol} = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}$\n$m = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}\\cdot 40{,}08\\ \\mathrm{mg/mmol} \\approx ${r2(mCa, 2)}\\ \\mathrm{mg}$`,
         };
       }
       const cFe = (5 * c * Vt) / V;

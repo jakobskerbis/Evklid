@@ -178,7 +178,7 @@ button.kr strong{display:block;font-size:18px;margin:2px 0 6px}
 button.kr span.opis{color:var(--mut);font-size:14px}
 #zoom{display:flex;gap:8px;margin:0 0 10px}
 #zoom button{min-width:44px;min-height:44px;font:600 18px Inter,system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--side);color:var(--ink)}
-@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px #0005}#app.odprt #side{transform:none}#vrh{display:flex}article{padding:18px 16px 80px}article h1{font-size:28px}}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 0 40px #0005}#app.odprt #side{transform:none;visibility:visible}#vrh{display:flex}article{padding:18px 16px 80px}article h1{font-size:28px}}
 @media(max-width:560px){#side{inset:0 8% 0 0}}
 @media(prefers-reduced-motion:reduce){#side{transition:none}}
 </style>
@@ -351,11 +351,18 @@ function isci(q) {
 
 function prikazi() {
   const h = decodeURIComponent(location.hash.slice(1)) || "wiki-domov";
-  app.classList.remove("odprt");
   if (h === "zemljevid") { pokaziPlatno(); $("vrhnaslov").textContent = "Zemljevid"; }
   else { const s = poId.get(h) || poId.get("wiki-domov"); pokaziStran(s); $("vrhnaslov").textContent = s.naslov; document.title = s.naslov + " · Evklid wiki"; }
   glavno.scrollTop = 0; oznaci();
   if (cakaSidro) { pojdiNaSidro(cakaSidro); cakaSidro = null; }
+}
+
+// Zaprt meni na ozkem zaslonu je skrit: fokus, ki bi ostal v njem, gre na gumb »Meni«.
+function zapri() {
+  if (!app.classList.contains("odprt")) return;
+  const vMeniju = $("side").contains(document.activeElement);
+  app.classList.remove("odprt");
+  if (vMeniju) $("odpri").focus();
 }
 
 let cakaSidro = null;
@@ -373,13 +380,20 @@ vsebina.addEventListener("click", e => {
   if (a.dataset.sidro && !a.getAttribute("href")) { e.preventDefault(); pojdiNaSidro(a.dataset.sidro); }
 });
 vsebina.addEventListener("keydown", e => { const a = e.target.closest("[data-sidro]"); if (a && e.key === "Enter") pojdiNaSidro(a.dataset.sidro); });
-meni.addEventListener("click", e => { if (e.target.closest("a")) app.classList.remove("odprt"); });
-glavno.addEventListener("click", e => { if (app.classList.contains("odprt") && !e.target.closest("#odpri")) app.classList.remove("odprt"); });
-addEventListener("keydown", e => { if (e.key === "Escape") app.classList.remove("odprt"); });
+meni.addEventListener("click", e => { if (e.target.closest("a")) zapri(); });
+glavno.addEventListener("click", e => { if (!e.target.closest("#odpri")) zapri(); });
+addEventListener("keydown", e => { if (e.key === "Escape") zapri(); });
+// Med tipkanjem meni ostane odprt (iskalnik je v njem); zapre ga Enter ali izbira.
 let zamik;
-$("isci").addEventListener("input", e => { clearTimeout(zamik); const q = e.target.value.trim(); zamik = setTimeout(() => { if (q.length >= 2) { isci(q); app.classList.remove("odprt"); } else prikazi(); }, 200); });
+const poIskanju = () => { clearTimeout(zamik); const q = $("isci").value.trim(); if (q.length >= 2) isci(q); else prikazi(); };
+$("isci").addEventListener("input", () => { clearTimeout(zamik); zamik = setTimeout(poIskanju, 200); });
+$("isci").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault(); // fokus gre na »Meni«: brez tega bi ga isti Enter pritisnil in meni spet odprl
+  poIskanju(); zapri();
+});
 $("odpri").addEventListener("click", () => app.classList.toggle("odprt"));
-addEventListener("hashchange", prikazi);
+addEventListener("hashchange", () => { zapri(); prikazi(); });
 zgradiMeni(); prikazi();
 }
 </script>

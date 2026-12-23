@@ -2,6 +2,7 @@
 // Vsak generator izračuna števila in pravilen odgovor v kodi.
 import { NAMES, g, nOf, verbOf } from "../rng.js";
 import { fmt, gcd, roundHalfUp } from "../check.js";
+import { tocneDecimalke } from "./tek-util.js";
 
 // Število za LaTeX z decimalno vejico.
 export const tx = (x, d = null) => fmt(x, d).replace(",", "{,}").replace("−", "-");
@@ -898,16 +899,17 @@ export const MAT_GENERATORS = [
         const a = level === 1 ? r.int(2, 20) : r.dec(2, 20, 1);
         const v = level === 1 ? r.int(2, 20) : r.dec(2, 20, 1);
         const p = (a * v) / 2;
+        const d = tocneDecimalke(p, 2); // besedilo ne zahteva zaokroževanja (AUDIT-279)
         return {
           text: `Trikotnik ima stranico $a = ${tx(a)}\\ \\mathrm{${u}}$ in pripadajočo višino $v_a = ${tx(v)}\\ \\mathrm{${u}}$. Izračunaj ploščino.`,
-          answer: withMistakes({ type: "number", value: p, decimals: level === 1 ? null : 2, unit: u2 }, [
+          answer: withMistakes({ type: "number", value: p, decimals: level === 1 ? null : d, unit: u2 }, [
             [a * v, "Si pozabil deliti z 2? Trikotnik je polovica pravokotnika."],
             [(a + v) / 2, "Stranico in višino zmnoži, ne seštej."],
           ]),
           hint: "Ploščina trikotnika je $p = \\dfrac{a \\cdot v_a}{2}$.",
           data: { given: [dat("a", tx(a), u), dat("v_a", tx(v), u)], find: ["p"] },
           formula: "p = \\dfrac{a \\cdot v_a}{2}",
-          solution: eqs("p", "\\dfrac{a \\cdot v_a}{2}", `\\dfrac{${qty(tx(a), u)} \\cdot ${qty(tx(v), u)}}{2}`, `\\dfrac{${qty(tx(a * v), u2)}}{2}`, `${qty(tx(p), u2)}${level === 1 ? "" : rnd(p, 2, u2)}`),
+          solution: eqs("p", "\\dfrac{a \\cdot v_a}{2}", `\\dfrac{${qty(tx(a), u)} \\cdot ${qty(tx(v), u)}}{2}`, `\\dfrac{${qty(tx(a * v), u2)}}{2}`, qty(tx(p), u2)),
         };
       }
       const a = r.int(6, 20);
