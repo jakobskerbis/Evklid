@@ -206,6 +206,33 @@ funkcijo nariše `f:` iz izraza, lik iz koordinat oglišč. `check-lesson.js` ja
 slike iz znakov, ki so še ostale. Vzorci: `MAT-OS-8/cela-stevila.md` (premica, skica), `MAT-SS-3/graf-polinoma.md` (graf),
 `KEM-OS-8/razporeditev-elektronov.md` (atom), `KEM-OS-8/kovalentna-vez.md` (molekula), `MAT-OS-6/prikazi-podatkov.md` (stolpci).
 
+## Skice (`:::skica`) – ilustracije in slike, ki jih učenec premika
+
+Za prizor, predmet ali poskus, ki ga `:::risba` ne more narisati (j, 23. 12. 2026). Slike ene lekcije so paket v
+`public/skice-lekcij/<paket>/`, lekcija jih samo pokliče:
+
+```markdown
+:::skica nihanje/deska
+opis: Interaktivna skica. Desko odmaknemo in spustimo; vrhovi so 10; 8; 6,4 mm, razmik med njimi je ves čas 0,25 s.
+:::
+```
+
+- Blok stoji v razdelku, v »Drugače«, v alineji (zamaknjen za dva presledka) ali v vprašanju pred prvim odgovorom.
+- `opis:` je obvezen (ena vrstica, brez formul): dobijo ga inštruktor, branje na glas, iskanje in učenec, ki se mu slika ne naloži. Pri skici, ki se premika, povej začetne vrednosti in kaj učenec spreminja.
+- Števila na sliki se morajo ujemati z besedilom. Lekcija mora biti razumljiva tudi v tisku, kjer se skica ne premika.
+
+| Datoteka paketa | Kaj je v njej |
+|---|---|
+| `slike.html` | skupni prelivi in oblike v `<svg><defs>`, nato `<template id="ime">` za vsako sliko (HTML in SVG z `role="img"` in `aria-label`) |
+| `slog.css` | slog slik; barve aplikacije (`--accent`, `--text`, `--surface` …) se podedujejo, svoje pišeš z `light-dark(svetla, temna)`; širina s `@container`, ne `@media` |
+| `skica.js` | koda skic, ki se premikajo: `SKICE.ime = (root) => { … }`; predloga ima zunanji element z `class="skica"` |
+| `tisk.html` | začetne slike skic za tisk; naredi jih `node scripts/vsebina/skice-tisk.cjs <paket>`, zaženi po vsaki spremembi |
+
+Slika živi v svojem senčnem korenu (Shadow DOM), zato v kodi išči z `root.querySelector`, ne z `document`. Ročaj mora
+delati s prstom in s tipkovnico (`tabindex`, `role="slider"`, puščice), animacija spoštuje `prefers-reduced-motion`, gumbi
+stojijo takoj pod sliko. Prikaz: `public/skice-lekcij/nalozi.js`, strežnik in tisk: `server/vsebina/skice.js`. Napake javita
+`check-lesson.js` in `test/vsebina/skice.test.js`. Vzorec: `FIZ-SS-3/duseno-in-vsiljeno-nihanje.md`.
+
 ## Oznake (`:::simboli`) – klikljive formule
 
 V aplikaciji je vsaka oznaka v formuli klikljiva: kartica pokaže ime, zvezo,

@@ -488,7 +488,7 @@ export function vidnoBesedilo(md) {
       continue;
     }
     if (/^<<RACUN\b/.test(v)) skrito = "racun";
-    else if (/^:::(risba|simboli)\b/.test(v)) skrito = "blok";
+    else if (/^:::(risba|skica|simboli)\b/.test(v)) skrito = "blok";
     else out.push(v);
   }
   return out.join("\n");
