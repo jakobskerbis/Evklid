@@ -113,6 +113,7 @@ export function pufer(el) {
   const upd = () => (record(), draw(), info());
   upd();
   layout(el, {
+    names: { b: "Pufer", c: "Voda" },
     stage: svg,
     controls: [
       slider({ label: "dodano (− NaOH, + HCl)", min: -20, max: 20, step: 0.5, value: added, unit: "mL", onInput: (v) => ((added = v), draw(), info()) }),

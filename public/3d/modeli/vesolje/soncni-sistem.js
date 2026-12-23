@@ -1160,6 +1160,9 @@ export function zgradi(THREE, ctx) {
 
   return {
     group,
+    // telefon: bolj od zgoraj, da tirnice zapolnijo oder
+    pogled: ({ pokoncno }) => (pokoncno ? [0.3, 1, 1] : [0.35, 0.3, 1]),
+    okvir: ({ pokoncno }) => (pokoncno ? { sredisce: [0, 0, 0], polmer: 1.02 } : { sredisce: [0, 0, 0], polmer: 0.85 }),
     deli,
     nadzor,
     merilo: () => MERILA[nacin],

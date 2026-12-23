@@ -79,3 +79,44 @@ test("pregledovalnik: brez barvnih točk in oznak čez model, okno dela v ploš�
   const css = fs.readFileSync(path.join(ROOT, "public/3d/3d.css"), "utf8");
   assert.ok(!/\.k3-oznaka\s*\{/.test(css) && !/\.k3-tocka\s*\{/.test(css), "ni več sloga za oznake čez model");
 });
+
+test("ploski modeli (tirnice, periodni sistem): na telefonu čez širino odra, nikjer čez rob", { skip: !THREE }, async () => {
+  const { namestiPlatno } = await import("./3d-preveri-gradnik.js");
+  const prej = globalThis.document;
+  namestiPlatno();
+  try {
+    for (const [pot, najmanj] of [["kemija/periodni-sistem", 0.85], ["vesolje/letni-casi", 0.6], ["vesolje/lunine-mene", 0.6], ["vesolje/soncni-sistem", 0.8]]) {
+      const { zgradi } = await import(`../../public/3d/modeli/${pot}.js`);
+      const m = await zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: {} });
+      // oglišča vidnih mrež (primerki InstancedMesh s svojo lego); pike asteroidov in sij smejo čez rob
+      const tocke = [], v = new THREE.Vector3(), M = new THREE.Matrix4();
+      m.group.updateMatrixWorld(true);
+      m.group.traverseVisible((o) => {
+        const pos = o.isMesh && o.material?.visible !== false && !o.userData.k3Sij && o.geometry.attributes.position;
+        for (let k = 0; pos && k < (o.isInstancedMesh ? o.count : 1); k++) {
+          if (o.isInstancedMesh) o.getMatrixAt(k, M), M.premultiply(o.matrixWorld);
+          else M.copy(o.matrixWorld);
+          for (let i = 0; i < pos.count; i += 7) tocke.push(new THREE.Vector3().fromBufferAttribute(pos, i).applyMatrix4(M));
+        }
+      });
+      for (const aspect of [0.8, 1.4]) {
+        const oder = { pokoncno: aspect < 1 }, { sredisce, polmer } = m.okvir(oder), smer = new THREE.Vector3(...m.pogled(oder)).normalize();
+        const kam = new THREE.PerspectiveCamera(35, aspect, 0.01, 100), n = THREE.MathUtils.degToRad(17.5), c = new THREE.Vector3(...sredisce);
+        kam.position.copy(c).addScaledVector(smer, (polmer / Math.sin(Math.min(n, Math.atan(Math.tan(n) * aspect)))) * 1.08); // kot fitRazdalja v scena.js
+        kam.lookAt(c);
+        kam.updateMatrixWorld();
+        let x = 0, y = 0;
+        for (const p of tocke) {
+          v.copy(p).project(kam);
+          x = Math.max(x, Math.abs(v.x));
+          y = Math.max(y, Math.abs(v.y));
+        }
+        assert.ok(x <= 1 && y <= 1, `${pot} pri ${aspect}: x ${x.toFixed(2)}, y ${y.toFixed(2)}`);
+        if (aspect < 1) assert.ok(x >= najmanj, `${pot}: na telefonu zapolni ${(x * 100).toFixed(0)} % širine (vsaj ${najmanj * 100} %)`);
+      }
+      m.dispose?.();
+    }
+  } finally {
+    globalThis.document = prej;
+  }
+});

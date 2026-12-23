@@ -184,7 +184,7 @@ const PRESETS = {
       if (n === 1) return `f(x) = x^{${m}}`;
       return `f(x) = x^{${m}/${n}} = ${n === 2 ? "\\sqrt" : `\\sqrt[${n}]`}{${m === 1 ? "x" : `x^{${m}}`}}`;
     },
-    marks: (A, P, svg) => dot(svg, A, 1, 1, "c", "(1, 1)"),
+    marks: (A, P, svg) => dot(svg, A, 1, 1, "c", "(1, 1)", "Točka (1, 1)"),
     info: (P) => {
       const m = P["m (števec)"], n = P["n (imenovalec)"];
       return `<p>${tex(`x^{m/n} = \\sqrt[n]{x^m}`)}: imenovalec je stopnja korena, števec je eksponent. ${n === 1 ? `Pri n = 1 je eksponent celo število: potenca je definirana za vsa realna števila${m <= 0 ? ", razen x = 0 (negativni ali ničelni eksponent)" : ""}.` : `Potenco z racionalnim eksponentom pišemo le za pozitivno osnovo${m > 0 ? " (in za 0, ker je 0 na pozitivni eksponent 0)" : ""}, zato je definicijsko območje ${m > 0 ? "[0, ∞)" : "(0, ∞)"}.${n % 2 ? ` Lihi koren negativnega števila sicer obstaja, npr. ${tex(`\\sqrt[${n}]{-8} = ${T(-(8 ** (1 / n)), 3)}`)}, a ga kot potenco ne pišemo.` : ""}`}</p>
@@ -199,7 +199,7 @@ const PRESETS = {
     g: (x, P) => (P.n % 2 === 0 && x < 0 ? NaN : x ** P.n),
     win: [-4, 4, -4, 4],
     tex: (P) => `f(x) = \\sqrt[${P.n}]{x}`,
-    marks: (A, P, svg) => s("line", { x1: A.X(-4), y1: A.Y(-4), x2: A.X(4), y2: A.Y(4), class: "guide" }, svg),
+    marks: (A, P, svg) => s("line", { x1: A.X(-4), y1: A.Y(-4), x2: A.X(4), y2: A.Y(4), class: "guide", "data-name": "y = x" }, svg),
     info: (P) => `<p>${tex(`\\sqrt[${P.n}]{x}`)} je obratna funkcija od ${tex(`x^{${P.n}}`)} <span class="dot dot-b"></span>${P.n % 2 === 0 ? " (za x ≥ 0)" : ""}: grafa sta zrcalna čez premico y = x.</p>
       <p>${P.n % 2 === 0 ? `Sod koren: definiran le za x ≥ 0, ker nobeno realno število na ${P.n}. potenco ni negativno.` : `Lih koren: definiran za vsa realna števila, npr. ${tex(`\\sqrt[${P.n}]{-8} = ${fmt(-(8 ** (1 / P.n)), 3)}`)}.`}</p>`,
     tryText: "Kje se graf korena in graf potence sekata? Zakaj vedno v (1, 1)?",
@@ -228,8 +228,8 @@ const PRESETS = {
       if (Math.abs(P.a - 1) < 1e-9) return;
       const x = Math.log(P.b) / Math.log(P.a);
       if (Math.abs(x) < 4) {
-        s("line", { x1: A.X(x), y1: A.Y(P.b), x2: A.X(x), y2: A.Y(0), class: "guide" }, svg);
-        dot(svg, A, x, P.b, "c", "");
+        s("line", { x1: A.X(x), y1: A.Y(P.b), x2: A.X(x), y2: A.Y(0), class: "guide", "data-name": "Odčitek x" }, svg);
+        dot(svg, A, x, P.b, "c", "", "Presečišče");
       }
     },
     info: (P) => {
@@ -267,7 +267,7 @@ const PRESETS = {
       const x = P["x (preizkus)"], y = f(x);
       return texBlock(`\\log_{${T(P.a, 1)}} ${T(x, 1)} = ${T(y, 3)} \\iff ${T(P.a, 1)}^{${T(y, 3)}} = ${T(x, 1)}`) +
         `<p>Logaritem odgovori: na katero potenco moram dvigniti osnovo a, da dobim x? Graf logaritma je zrcalna slika grafa aˣ <span class="dot dot-b"></span> čez premico y = x.</p>
-         <p class="muted">Logaritem obstaja le za x > 0. log_a 1 = 0 za vsako osnovo. ${P.a > 1 ? "Pri a > 1 narašča." : P.a < 1 ? "Pri a < 1 pada." : ""}</p>`;
+         <p class="muted">Logaritem obstaja le za x > 0. log<sub>a</sub> 1 = 0 za vsako osnovo. ${P.a > 1 ? "Pri a > 1 narašča." : P.a < 1 ? "Pri a < 1 pada." : ""}</p>`;
     },
     tryText: "Nastavi a = 2 in poišči x, pri katerem je log₂ x = 3.",
   },
@@ -276,9 +276,9 @@ const PRESETS = {
     f: (x, P) => (x - P.p > 0 ? Math.log(x - P.p) / Math.log(P.a) + P.q : NaN),
     tex: (P) => `f(x) = \\log_{${T(P.a, 1)}}${shift("x", P.p)}${term(P.q)}`,
     marks: (A, P, svg) => {
-      s("line", { x1: A.X(P.p), y1: A.T, x2: A.X(P.p), y2: A.B, class: "guide stroke-danger" }, svg);
+      s("line", { x1: A.X(P.p), y1: A.T, x2: A.X(P.p), y2: A.B, class: "guide stroke-danger", "data-name": "Asimptota" }, svg);
       const z = P.p + P.a ** -P.q;
-      if (Math.abs(P.a - 1) > 1e-9 && Number.isFinite(z) && z < A.x1) dot(svg, A, z, 0, "c", "");
+      if (Math.abs(P.a - 1) > 1e-9 && Number.isFinite(z) && z < A.x1) dot(svg, A, z, 0, "c", "", "Ničla");
     },
     info: (P) => Math.abs(P.a - 1) < 1e-9 ? `<p>Osnova logaritma ne sme biti 1 (1ʸ = 1 za vsak y), zato log₁ ne obstaja. Nastavi a ≠ 1.</p>` : `<p>Definicijsko območje: x > ${fmt(P.p)}. Navpična asimptota x = ${fmt(P.p)} (rdeča). Ničla: ${tex(`x = ${T(P.p)} + ${T(P.a, 1)}^{${T(-P.q)}} ${Math.abs(P.p + P.a ** -P.q - Math.round((P.p + P.a ** -P.q) * 100) / 100) < 1e-9 ? "=" : "\\approx"} ${T(P.p + P.a ** -P.q)}`)}.</p>
       <p class="muted">Pri reševanju logaritemskih enačb vedno preveri, ali rešitev leži v definicijskem območju.</p>`,
@@ -301,7 +301,7 @@ const PRESETS = {
       return `f(x) = ${cf(P.A)}\\sin\\left(${inner}\\right)${term(P.d)}`;
     },
     marks: (A, P, svg) => {
-      s("line", { x1: A.L, y1: A.Y(P.d + P.A), x2: A.R, y2: A.Y(P.d + P.A), class: "guide" }, svg);
+      s("line", { x1: A.L, y1: A.Y(P.d + P.A), x2: A.R, y2: A.Y(P.d + P.A), class: "guide", "data-name": "Največja in najmanjša vrednost" }, svg);
       s("line", { x1: A.L, y1: A.Y(P.d - P.A), x2: A.R, y2: A.Y(P.d - P.A), class: "guide" }, svg);
     },
     info: (P) => `<p>Amplituda |A| = ${fmt(P.A)}, osnovna perioda ${tex(`\\frac{2\\pi}{b} = ${periodTex(P.b)}`)}, premik ${P.c < -1e-9 ? "v levo" : "v desno"} za ${piTxt(Math.abs(P.c))}, premik navzgor za ${fmt(P.d)}. Zaloga vrednosti [${fmt(P.d - P.A)}, ${fmt(P.d + P.A)}].</p>
@@ -313,7 +313,7 @@ const PRESETS = {
     f: (x, P) => P.a * (x - P["x₁"]) ** P["stopnja x₁"] * (x - P["x₂"]) ** P["stopnja x₂"] * (x - P["x₃"]) ** P["stopnja x₃"],
     win: [-5, 5, -8, 8],
     tex: (P) => !P.a ? "p(x) = 0" : `p(x) = ${polyRoots(P).length ? cf(P.a) : T(P.a)}${polyRoots(P).map(([x, d]) => `${shift("x", x)}${d > 1 ? `^${d}` : ""}`).join("")}`,
-    marks: (A, P, svg) => P.a && polyRoots(P).forEach(([x, d]) => dot(svg, A, x, 0, d % 2 ? "a" : "c", "")),
+    marks: (A, P, svg) => P.a && polyRoots(P).forEach(([x, d]) => dot(svg, A, x, 0, d % 2 ? "a" : "c", "", d % 2 ? "Ničle lihe stopnje" : "Ničle sode stopnje")),
     info: (P) => {
       if (!P.a) return `<p>Pri a = 0 je p(x) = 0 (ničelni polinom): graf je os x, vsak x je ničla. Nastavi a ≠ 0.</p>`;
       const deg = P["stopnja x₁"] + P["stopnja x₂"] + P["stopnja x₃"];
@@ -332,11 +332,11 @@ const PRESETS = {
       // Ista ničla in pol stopnje 1: ostane luknja. Pri polu stopnje 2 se okrajša en faktor, pol ostane.
       // Pri a = 0 je f(x) = 0 za x ≠ pol: premica z luknjo, pola ni.
       const hole = !P.a || (P["ničla"] === P.pol && P["stopnja pola"] === 1);
-      if (!hole) s("line", { x1: A.X(P.pol), y1: A.T, x2: A.X(P.pol), y2: A.B, class: "guide stroke-danger" }, svg);
+      if (!hole) s("line", { x1: A.X(P.pol), y1: A.T, x2: A.X(P.pol), y2: A.B, class: "guide stroke-danger", "data-name": "Asimptoti" }, svg);
       const hy = P["stopnja pola"] === 1 ? P.a : 0;
-      s("line", { x1: A.L, y1: A.Y(hy), x2: A.R, y2: A.Y(hy), class: "guide stroke-danger" }, svg);
-      if (P.a && P["ničla"] !== P.pol) dot(svg, A, P["ničla"], 0, "a", "");
-      else if (hole) s("circle", { cx: A.X(P.pol), cy: A.Y(P.a), r: 6, class: "pt open stroke-a" }, svg);
+      s("line", { x1: A.L, y1: A.Y(hy), x2: A.R, y2: A.Y(hy), class: "guide stroke-danger", "data-name": "Asimptota" }, svg);
+      if (P.a && P["ničla"] !== P.pol) dot(svg, A, P["ničla"], 0, "a", "", "Ničla");
+      else if (hole) s("circle", { cx: A.X(P.pol), cy: A.Y(P.a), r: 6, class: "pt open stroke-a", "data-name": "Luknja" }, svg);
     },
     info: (P) => (!P.a
       ? `<p>Pri a = 0 je števec enak 0: f(x) = 0 za vse x ≠ ${fmt(P.pol)}. Graf je os x z <b>luknjo</b> pri x = ${fmt(P.pol)} (tam funkcija ni definirana), pola ni.</p>`
@@ -353,9 +353,9 @@ const PRESETS = {
     f: (x, P) => (Math.abs(x - P.a) < 1e-9 ? NaN : (x * x - P.a * P.a) / (x - P.a)),
     tex: (P) => `\\frac{x^2 - ${T(P.a * P.a)}}{${shift("x", P.a).replace(/[()]/g, "")}} = \\frac{(x ${sgn(-P.a)} ${T(Math.abs(P.a))})(x ${sgn(P.a)} ${T(Math.abs(P.a))})}{x ${sgn(-P.a)} ${T(Math.abs(P.a))}} = x ${sgn(P.a)} ${T(Math.abs(P.a))},\\ x \\ne ${T(P.a)}`,
     marks: (A, P, svg, f) => {
-      s("circle", { cx: A.X(P.a), cy: A.Y(2 * P.a), r: 6, class: "pt open stroke-a" }, svg);
+      s("circle", { cx: A.X(P.a), cy: A.Y(2 * P.a), r: 6, class: "pt open stroke-a", "data-name": "Luknja" }, svg);
       const x = P["x (preizkus)"];
-      if (Number.isFinite(f(x))) dot(svg, A, x, f(x), "c", "");
+      if (Number.isFinite(f(x))) dot(svg, A, x, f(x), "c", "", "Preizkusna točka");
     },
     info: (P, f) => {
       const x = P["x (preizkus)"];
@@ -373,11 +373,11 @@ const PRESETS = {
     tex: (P) => ({ luknja: "f(x) = \\frac{x^2 - 1}{x - 1}", skok: "f(x) = \\begin{cases} x, & x < 1\\\\ x + 1, & x \\ge 1 \\end{cases}", pol: "f(x) = \\frac{1}{(x - 1)^2}", sinx: "f(x) = \\frac{\\sin x}{x}" })[P.choice],
     marks: (A, P, svg, f) => {
       const a = P.choice === "sinx" ? 0 : 1, hh = P["razdalja h"];
-      s("line", { x1: A.X(a), y1: A.T, x2: A.X(a), y2: A.B, class: "guide" }, svg);
-      [a - hh, a + hh].forEach((x, i) => Number.isFinite(f(x)) && f(x) < A.y1 && dot(svg, A, x, f(x), i ? "b" : "a", ""));
-      if (P.choice === "luknja") s("circle", { cx: A.X(1), cy: A.Y(2), r: 6, class: "pt open stroke-c" }, svg);
-      if (P.choice === "sinx") s("circle", { cx: A.X(0), cy: A.Y(1), r: 6, class: "pt open stroke-c" }, svg);
-      if (P.choice === "skok") { s("circle", { cx: A.X(1), cy: A.Y(1), r: 6, class: "pt open stroke-c" }, svg); dot(svg, A, 1, 2, "c", ""); }
+      s("line", { x1: A.X(a), y1: A.T, x2: A.X(a), y2: A.B, class: "guide", "data-name": "x = a" }, svg);
+      [a - hh, a + hh].forEach((x, i) => Number.isFinite(f(x)) && f(x) < A.y1 && dot(svg, A, x, f(x), i ? "b" : "a", "", i ? "Desno: f(a + h)" : "Levo: f(a − h)"));
+      if (P.choice === "luknja") s("circle", { cx: A.X(1), cy: A.Y(2), r: 6, class: "pt open stroke-c", "data-name": "Luknja" }, svg);
+      if (P.choice === "sinx") s("circle", { cx: A.X(0), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": "Luknja" }, svg);
+      if (P.choice === "skok") { s("circle", { cx: A.X(1), cy: A.Y(1), r: 6, class: "pt open stroke-c", "data-name": "Skok" }, svg); dot(svg, A, 1, 2, "c", ""); }
     },
     info: (P, f) => {
       const a = P.choice === "sinx" ? 0 : 1, hh = P["razdalja h"];
@@ -728,7 +728,7 @@ export function zaporedje(el, { mode = "ag" } = {}) {
     hi = Math.min(hi, cap);
     if (hi - lo < 1) hi = lo + 1;
     const pad = (hi - lo) * 0.1;
-    const A = axes(svg, { W: 340, H: 280, x: [0, n + 1], y: [Math.max(lo - pad, -cap), Math.min(hi + pad, cap)], xLabel: "n", yLabel: "aₙ", xStep: n > 20 ? 5 : n > 10 ? 2 : 1 });
+    const A = axes(svg, { W: 340, H: 280, x: [0, n + 1], y: [Math.max(lo - pad, -cap), Math.min(hi + pad, cap)], xLabel: "n", yLabel: "aₙ", xStep: n > 20 ? 5 : n > 10 ? 2 : 1, pad: mode === "ag" ? 34 : 28 });
     const L = mode === "ag" ? null : SEQS[key][2];
     if (L != null) {
       s("rect", { x: A.L, y: A.Y(L + eps), width: A.R - A.L, height: A.Y(L - eps) - A.Y(L + eps), class: "band" }, svg);
@@ -754,7 +754,7 @@ export function zaporedje(el, { mode = "ag" } = {}) {
         <p>${L != null ? `Limita je ${fmt(L, 4)}. Za ε = ${fmt(eps, 2)} so vsi členi od n = ${Ne + 1} naprej ${Ne < n ? "(vijolične pike) " : `(na sliki jih ni: narisanih je le prvih ${n} členov) `}v senčenem pasu: to pomeni, da je ${fmt(L, 4)} limita. Manjši ε zahteva večji n.` : key === "osc" ? "Členi skačejo med −1 in 1: limite ni (zaporedje ima dve stekališči)." : "Členi rastejo čez vse meje: zaporedje je divergentno."}</p>`;
     }
   };
-  layout(el, { stage: [svg], controls: ctl, out, tryText: mode === "ag" ? "Kateri pogoj mora veljati za q, da gredo členi geometrijskega zaporedja proti 0?" : "Zmanjšaj ε na 0,01 pri 1/n. Od katerega člena naprej so vsi v pasu?" });
+  layout(el, { names: () => ({ accent: "Pas ε", a: mode === "ag" || SEQS[key][2] == null ? "Členi zaporedja" : "Členi zunaj pasu", c: "Členi v pasu" }), stage: [svg], controls: ctl, out, tryText: mode === "ag" ? "Kateri pogoj mora veljati za q, da gredo členi geometrijskega zaporedja proti 0?" : "Zmanjšaj ε na 0,01 pri 1/n. Od katerega člena naprej so vsi v pasu?" });
   build();
 }
 
@@ -778,9 +778,11 @@ export function vrsta(el) {
     for (let i = 0; i < n; i++) (s0 += a1 * q ** i), sums.push(s0);
     // merilo na okroglih korakih (1, 2, 5 · 10ⁿ): večji a₁ da res daljši trak
     const maxV = niceCeil(Math.max(Math.abs(lim ?? 0), ...sums.map(Math.abs), 1));
-    const X = (v) => 20 + (v / maxV) * 290;
-    for (let i = 0; i <= 5; i++) {
-      const v = (maxV * i) / 5;
+    // pri negativnem q so delni vsoti lahko tudi negativni: ničla je tedaj na sredini
+    const minV = Math.min(...sums) < 0 ? -maxV : 0, kosov = minV ? 4 : 5;
+    const X = (v) => 20 + ((v - minV) / (maxV - minV)) * 290;
+    for (let i = 0; i <= kosov; i++) {
+      const v = minV + ((maxV - minV) * i) / kosov;
       s("line", { x1: X(v), y1: 66, x2: X(v), y2: 72, class: "axis" }, svg);
       label(svg, X(v), 82, fmt(v, 2), "tick small");
     }
@@ -795,11 +797,11 @@ export function vrsta(el) {
       label(svg, X(lim), 12, `S = ${fmt(lim, 3)}`, "tick b");
     }
     // delne vsote
-    const B = 220, H = 120;
+    const B = minV ? 160 : 220, H = minV ? 62 : 120;
     sums.forEach((v, i) => {
       const bw = 290 / n;
       s("rect", { x: 20 + i * bw + 2, y: B - (Math.max(v, 0) / maxV) * H, width: bw - 4, height: (Math.abs(v) / maxV) * H, class: "bar fill-b" }, svg);
-      label(svg, 20 + i * bw + bw / 2, B + 12, `s${i + 1}`.replace(/\d+/, (m) => [...m].map((c) => "₀₁₂₃₄₅₆₇₈₉"[c]).join("")), "tick small");
+      if (i % Math.ceil(13 / bw) === 0) label(svg, 20 + i * bw + bw / 2, minV ? 232 : B + 12, `s${i + 1}`.replace(/\d+/, (m) => [...m].map((c) => "₀₁₂₃₄₅₆₇₈₉"[c]).join("")), "tick small");
     });
     if (lim != null) s("line", { x1: 20, y1: B - (lim / maxV) * H, x2: 310, y2: B - (lim / maxV) * H, class: "guide stroke-danger" }, svg);
     s("line", { x1: 18, y1: B, x2: 312, y2: B, class: "axis" }, svg);
@@ -826,7 +828,7 @@ export function obresti(el) {
     svg.replaceChildren();
     const simple = (t) => G * (1 + (p / 100) * t), comp = (t) => G * (1 + p / 100 / m) ** (m * t);
     const maxV = niceCeil(comp(n) * 1.08); // okrogla meja osi: večja glavnica da višji graf
-    const A = axes(svg, { W: 340, H: 260, x: [0, n], y: [0, maxV], xLabel: "leta", yLabel: "€", pad: 40 });
+    const A = axes(svg, { W: 340, H: 260, x: [0, n], y: [0, maxV], xLabel: "leta", yLabel: "€", pad: 58 });
     s("path", { d: fnPath(simple, A, { from: 0, to: n }), class: "graph-line stroke-b" }, svg);
     s("path", { d: fnPath(comp, A, { from: 0, to: n }), class: "graph-line stroke-a" }, svg);
     const dbl = Math.log(2) / (m * Math.log(1 + p / 100 / m));
@@ -836,6 +838,7 @@ export function obresti(el) {
       <p>Razlika po ${n} ${n === 1 ? "letu" : "letih"}: ${fmt(comp(n) - simple(n))} €. <span class="dot dot-c"></span> Pri obrestnem obrestovanju se glavnica podvoji po ${fmt(dbl, 1)} letih (pravilo 72: 72 / ${p} ≈ ${fmt(72 / p, 1)}).</p>`;
   };
   layout(el, {
+    names: { c: "Podvojitev" },
     stage: [svg],
     controls: [
       slider({ label: "glavnica", min: 100, max: 10000, step: 100, value: G, unit: "€", onInput: (v) => ((G = v), draw()) }),
@@ -902,6 +905,7 @@ export function kompleksna(el) {
        <p>${op === "+" || op === "−" ? "Seštevamo kot vektorje: realne dele posebej, imaginarne posebej (paralelogram)." : op === "·" ? `Množimo kot dvočlenika in upoštevamo i² = −1. Absolutni vrednosti se zmnožita: |z · w| = |z| · |w| ${eqA(abs(r))} ${fmt(abs(r))}. Množenje z i zavrti točko za 90° v pozitivni smeri.` : op === ":" ? (zero ? "" : `Ulomek razširimo s številom, konjugiranim imenovalcu, da imenovalec postane realen: ${tex("w \\cdot \\bar{w} = |w|^2")} = ${fmt(w[0] ** 2 + w[1] ** 2)}. Absolutni vrednosti se delita: |z : w| = |z| : |w| ${eqA(abs(r))} ${fmt(abs(r))}.`) : op === "z̄" ? `Konjugirano število je zrcalna slika čez realno os. ${tex("z \\cdot \\bar{z} = |z|^2")} je realno.` : `Potenco izračunamo z zaporednim množenjem: z${["²", "³", "⁴", "⁵", "⁶"][npow - 2]} = ${Array(npow).fill("z").join(" · ")}. Absolutne vrednosti se zmnožijo: |z${["²", "³", "⁴", "⁵", "⁶"][npow - 2]}| = |z|${["²", "³", "⁴", "⁵", "⁶"][npow - 2]} ${eqA(abs(z) ** npow)} ${fmt(abs(z) ** npow)}.`}</p>`;
   };
   layout(el, {
+    names: { a: "Število z", b: "Število w", c: "Rezultat", muted: "Pomožne črte" },
     stage: [svg],
     controls: [segmented({ options: ["+", "−", "·", ":", "z̄", "^"], value: op, onChange: (v) => ((op = v), draw()) }), slider({ label: "n (potenca)", min: 2, max: 6, value: npow, onInput: (v) => ((npow = v), (op = "^"), draw()) })],
     out,
@@ -957,6 +961,7 @@ export function srecanje(el) {
          ${T2 != null ? texBlock(`${v1}(t ${t0 ? `- ${T(t0, 1)}` : ""}) = ${d} + ${v2}t \\Rightarrow t = ${T(T2, 2)}\\,\\mathrm{h}`) + `<p>Dohiti ga po ${fmt(T2, 2)} h. Razdalja se manjša za razliko hitrosti ${v1 - v2} km/h.</p>` : "<p>Prvi ni hitrejši, zato drugega nikoli ne dohiti: črti na grafu se ne sekata.</p>"}`;
   };
   layout(el, {
+    names: { a: "Prvo vozilo", b: "Drugo vozilo", c: "Srečanje", muted: "Pomožne črte" },
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["nasproti", "Vožnja nasproti"], ["dohitevanje", "Dohitevanje"]], value: mode, onChange: (v) => ((mode = v), (t = 0), draw()) })), svg, g2],
     controls: [
       slider({ label: "v₁", min: 10, max: 120, step: 5, value: v1, unit: "km/h", onInput: (v) => ((v1 = v), (t = 0), draw()) }),
