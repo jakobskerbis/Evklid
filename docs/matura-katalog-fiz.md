@@ -296,10 +296,10 @@ Nobena (od 16. 12. 2026). (5.1.1 in 5.2.3\* sta od 16. 12. 2026 »da« v `FIZ-SS
 | 14.3.1 | Energijske pretvorbe pri nihalu na vzmet | | `FIZ-SS-3/nihanje` | da |
 | 14.3.2 | Energijske pretvorbe pri nitnem nihalu | | `FIZ-SS-3/nihanje` | da – h = l(1 − cos φ₀), mgh = mv₀²/2 (Primer 5 z gugalnico, vprašanje) |
 | 14.4.1 | Kvalitativno: dušeno nihanje in razlogi za dušenje | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/nihanje` | da |
-| 14.4.2 | Graf dušenega nihanja, eksponentno pojemanje amplitude | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – ovojnica, razpolovni čas amplitude, x₀(0)·e^(−t/τ) (Primer 1) |
-| 14.4.3 | Energija pri dušenem nihanju | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – W ∝ x₀², izguba energije v enem nihaju (Primer 2, vprašanji) |
-| 14.5.1 | Vsiljeno nihanje in lastna frekvenca | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/nihanje`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – vzbujevalnik, nihanje s frekvenco vzbujevalnika, lastna frekvenca brvi (Primer 3) |
-| 14.5.2 | Resonančna krivulja | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – vpliv dušenja na višino in širino vrha, vprašanje z blažilniki |
+| 14.4.2 | Graf dušenega nihanja, eksponentno pojemanje amplitude | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – ovojnica, razpolovni čas amplitude, razmerje zaporednih amplitud (točka 2, skica deske, Primer 1), x₀(0)·e^(−t/τ) (»Bolj natančno«) |
+| 14.4.3 | Energija pri dušenem nihanju | * | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – W ∝ x₀², delež energije po N nihajih in po razpolovnih časih (točka 3, Primer 1, vprašanje) |
+| 14.5.1 | Vsiljeno nihanje in lastna frekvenca | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje`, `FIZ-SS-3/nihanje`, `FIZ-SS-3/izmenicni-tok-in-nihajni-krog` | da – vsiljeno nihanje s frekvenco vzbujanja (točka 4), lastna frekvenca kompresorja in brvi (Primera 2 in 3) |
+| 14.5.2 | Resonančna krivulja | | `FIZ-SS-3/duseno-in-vsiljeno-nihanje` | da – vpliv dušenja na višino in širino vrha (točki 5 in 6, skica resonančne krivulje), blažilniki, vprašanje z odčitavanjem krivulje |
 
 ### 4.15 Valovanje
 

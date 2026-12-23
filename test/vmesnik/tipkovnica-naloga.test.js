@@ -76,7 +76,11 @@ async function odpri(fn, viewport, spodaj = 0, besedilo = DOLGO, vrzel = null, o
       await p.waitForTimeout(500);
     }
     // Na napravi na dotik se tipkovnica odpre sama; če se ne, jo odpre dotik polja.
-    if (!(await p.locator(".tk:not([hidden])").count())) await p.locator("#answer").tap();
+    // Dotik ponovimo: kartica se lahko med njim izriše znova (počasen CI) in fokus izgine s starim poljem.
+    for (let i = 0; i < 5 && !(await p.locator(".tk:not([hidden])").count()); i++) {
+      await p.locator("#answer").tap();
+      await p.waitForSelector(".tk:not([hidden])", { timeout: 2000 }).catch(() => {});
+    }
     await p.waitForSelector(".tk:not([hidden])");
     await p.waitForTimeout(300);
     // Višina tipkovnice in zgornji rob vidnega dela ob odprti tipkovnici (tedaj sta pasici skriti, pogled je višje).
