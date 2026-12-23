@@ -15,13 +15,13 @@ function fieldAt(src, x, y) {
   return [ex, ey];
 }
 function traceLines(svg, src, { W, H, perUnit = 8, cls = "graph-line stroke-muted thin-line", arrows = true } = {}) {
-  const pos = src.filter((q) => q.q > 0), starts = pos.length ? pos : src.filter((q) => q.q < 0);
-  const dir = pos.length ? 1 : -1;
-  starts.forEach((q0) => {
+  src.filter((q) => q.q).forEach((q0) => {
+    // od pozitivnega naboja naprej, od negativnega nazaj (silnice, ki vanj pridejo od daleč)
+    const dir = q0.q > 0 ? 1 : -1;
     const n = Math.round(Math.abs(q0.q) * perUnit);
     for (let k = 0; k < n; k++) {
       const a = (2 * Math.PI * (k + 0.5)) / n;
-      let x = q0.x + 12 * Math.cos(a), y = q0.y + 12 * Math.sin(a), d = `M${x.toFixed(1)},${y.toFixed(1)}`, mid = null;
+      let x = q0.x + 12 * Math.cos(a), y = q0.y + 12 * Math.sin(a), d = `M${x.toFixed(1)},${y.toFixed(1)}`, mid = null, povezana = false;
       for (let i = 0; i < 700; i++) {
         const [ex, ey] = fieldAt(src, x, y), L = Math.hypot(ex, ey) || 1;
         const hx = x + (dir * 2 * ex) / L, hy = y + (dir * 2 * ey) / L;
@@ -31,8 +31,12 @@ function traceLines(svg, src, { W, H, perUnit = 8, cls = "graph-line stroke-mute
         d += `L${x.toFixed(1)},${y.toFixed(1)}`;
         if (i === 30) mid = [x, y, (dir * fx) / L2, (dir * fy) / L2];
         if (x < -20 || x > W + 20 || y < -20 || y > H + 20) break;
-        if (src.some((q) => q !== q0 && Math.sign(q.q) !== Math.sign(q0.q) && Math.hypot(x - q.x, y - q.y) < 10)) break;
+        if (src.some((q) => q !== q0 && Math.sign(q.q) !== Math.sign(q0.q) && Math.hypot(x - q.x, y - q.y) < 10)) {
+          povezana = true;
+          break;
+        }
       }
+      if (povezana && dir < 0) continue; // to silnico je že narisal pozitivni naboj
       s("path", { d, class: cls, fill: "none" }, svg);
       if (arrows && mid) {
         const [mx, my, ux, uy] = dir > 0 ? mid : [mid[0], mid[1], -mid[2], -mid[3]];
@@ -52,20 +56,27 @@ export function naboji(el, { mode = "coulomb" } = {}) {
   if (mode === "polje") return polje(el);
   const svg = svgBox(340, 200), svg2 = svgBox(340, 170);
   const out = readout();
-  let q1 = 3, q2 = -2, r = 0.5;
+  let q1 = 2, q2 = -2, r = 0.3;
   const draw = () => {
     svg.replaceChildren();
     svg2.replaceChildren();
     const k = 9e9, F = (k * q1 * 1e-6 * q2 * 1e-6) / (r * r);
     const xA = 170 - r * 140, xB = 170 + r * 140, y = 100;
-    s("line", { x1: xA, y1: 160, x2: xB, y2: 160, class: "axis thin" }, svg);
-    label(svg, 170, 176, `r = ${fmt(r, 2)} m`, "lbl small");
-    // dolžina puščice je sorazmerna s silo: 40 px na N; zelo majhno ali preveliko silo narišemo črtkano
-    const Lf = Math.abs(F) * 40, odd = Lf < 8 || Lf > 120, L = clamp(Lf, 8, F > 0 ? 120 : Math.max(8, (xB - xA) / 2 - 16)) * Math.sign(F);
+    s("line", { x1: xA, y1: 170, x2: xB, y2: 170, class: "axis thin" }, svg);
+    [xA, xB].forEach((x) => s("line", { x1: x, y1: 166, x2: x, y2: 174, class: "axis thin" }, svg));
+    label(svg, 170, 186, `r = ${fmt(r, 2)} m`, "lbl small");
+    // Dolžina puščice je sorazmerna s silo: 60 px na N; zelo majhno ali preveliko silo narišemo črtkano. Puščici sta pod
+    // nabojema (vsaka v svoji vrsti), da ju kroglici ne zakrijeta in da se pri privlaku smeta prekriti.
+    const Lf = Math.abs(F) * 60, L = clamp(Lf, 10, F > 0 ? Math.min(120, xA - 6) : 120) * Math.sign(F);
     if (q1 && q2) {
-      arrow(svg, xA, y, xA - L, y, "c", 3.5, odd || Math.abs(L) < Lf - 0.5 ? { "stroke-dasharray": "4 3" } : {});
-      arrow(svg, xB, y, xB + L, y, "c", 3.5, odd || Math.abs(L) < Lf - 0.5 ? { "stroke-dasharray": "4 3" } : {});
-      label(svg, 170, 24, `F = ${fmt(Math.abs(F), 2)} N`, "lbl small");
+      const crt = Math.abs(Math.abs(L) - Lf) > 0.5 ? { "stroke-dasharray": "4 3" } : {};
+      [[xA, -L, 134, "F₁"], [xB, L, 148, "F₂"]].forEach(([x, d, yp, ime]) => {
+        s("line", { x1: x, y1: y, x2: x, y2: yp, class: "guide" }, svg);
+        arrow(svg, x, yp, x + d, yp, "c", Math.abs(L) < 20 ? 2 : 3, crt);
+        label(svg, x + (d > 0 ? -13 : 13), yp, ime, "lbl small");
+      });
+      if (crt["stroke-dasharray"]) label(svg, 170, 42, "črtkana puščica ni v merilu", "tick");
+      label(svg, 170, 24, `F₁ = F₂ = ${fmt(Math.abs(F), 2)} N`, "lbl small");
     }
     [[xA, q1], [xB, q2]].forEach(([x, q]) => {
       if (q) chargeDot(svg, x, y, q, 10 + Math.abs(q) * 2.5);
@@ -343,65 +354,7 @@ export function poraba(el) {
 }
 
 // ------------------------------------------------------------ magnetno polje
-export function magnet(el, { mode = "magnet" } = {}) {
-  if (mode === "zica") return zica(el);
-  const coil = mode === "tuljava";
-  const svg = svgBox(340, 280);
-  const out = readout();
-  let I = 3, N = 200, comp = { x: 270, y: 70 }, grid = false;
-  const draw = () => {
-    svg.replaceChildren();
-    const cx = 170, cy = 140, half = 60;
-    const str = coil ? (I * N) / 600 : 1;
-    const src = Math.abs(str) < 1e-6 ? [] : [{ x: cx + half * Math.sign(str), y: cy, q: Math.abs(str) }, { x: cx - half * Math.sign(str), y: cy, q: -Math.abs(str) }];
-    if (src.length) traceLines(svg, src, { W: 340, H: 280, perUnit: coil ? 10 : 12, arrows: true });
-    if (coil) {
-      const loops = Math.round(N / 25); // ena narisana zanka = 25 ovojev
-      for (let i = 0; i < loops; i++) {
-        const x = cx - half + 6 + (i * 108) / Math.max(1, loops - 1);
-        s("ellipse", { cx: x, cy, rx: 5, ry: 30, class: "graph-line stroke-a", "stroke-width": 2.5, fill: "none" }, svg);
-      }
-      s("line", { x1: cx - half + 6, y1: cy + 30, x2: cx - half - 10, y2: cy + 70, class: "wire" }, svg);
-      s("line", { x1: cx + half - 2, y1: cy + 30, x2: cx + half + 10, y2: cy + 70, class: "wire" }, svg);
-      label(svg, cx, cy + 108, `${N} ovojev (ena narisana zanka = 25 ovojev)`, "tick small");
-      label(svg, cx, cy + 90, I ? `tok ${fmt(Math.abs(I), 1)} A ${I > 0 ? "→" : "←"}` : "ni toka", "lbl small");
-      if (src.length) {
-        label(svg, cx + half * Math.sign(str) + 18 * Math.sign(str), cy - 40, "N", "lbl big");
-        label(svg, cx - half * Math.sign(str) - 18 * Math.sign(str), cy - 40, "S", "lbl big");
-      }
-      const clips = Math.floor(Math.abs(I * N) / 300);
-      for (let i = 0; i < Math.min(clips, 8); i++) s("rect", { x: cx + half + 14 + (i % 4) * 12, y: cy + 4 + Math.floor(i / 4) * 12, width: 9, height: 4, rx: 2, class: "fill-muted" }, svg);
-    } else {
-      s("rect", { x: cx - half - 10, y: cy - 16, width: half + 10, height: 32, class: "fill-accent" }, svg);
-      s("rect", { x: cx, y: cy - 16, width: half + 10, height: 32, class: "fill-danger" }, svg);
-      label(svg, cx - half / 2, cy, "S", "lbl inv big");
-      label(svg, cx + half / 2, cy, "N", "lbl inv big");
-    }
-    // kompasi
-    const needle = (x, y, r = 14) => {
-      if (!src.length) return s("circle", { cx: x, cy: y, r, class: "meter" }, svg);
-      const [bx, by] = fieldAt(src, x, y), L = Math.hypot(bx, by) || 1, ux = bx / L, uy = by / L;
-      s("circle", { cx: x, cy: y, r, class: "meter" }, svg);
-      s("path", { d: `M${x + ux * r * 0.85},${y + uy * r * 0.85} L${x - uy * 3.5},${y + ux * 3.5} L${x + uy * 3.5},${y - ux * 3.5} Z`, class: "fill-danger" }, svg);
-      s("path", { d: `M${x - ux * r * 0.85},${y - uy * r * 0.85} L${x - uy * 3.5},${y + ux * 3.5} L${x + uy * 3.5},${y - ux * 3.5} Z`, class: "fill-accent" }, svg);
-    };
-    if (grid) for (let gx = 30; gx < 340; gx += 46) for (let gy = 26; gy < 280; gy += 46) if (Math.abs(gy - cy) > 30 || Math.abs(gx - cx) > half + 14) needle(gx, gy, 9);
-    needle(comp.x, comp.y, 16);
-    const hc = handle(svg, "text", 1);
-    hc.move(comp.x, comp.y);
-    draggable(svg, hc, (x, y) => ((comp = { x: clamp(x, 16, 324), y: clamp(y, 16, 264) }), draw()));
-    out.innerHTML = coil
-      ? texBlock(`B = \\mu_0\\frac{N I}{l} = 4\\pi\\cdot 10^{-7}\\cdot\\frac{${N}\\cdot ${T(Math.abs(I), 1)}}{0{,}1\\ \\text{m}} = ${T((4e-7 * Math.PI * N * Math.abs(I)) / 0.1 * 1000, 2)}\\ \\text{mT}`) +
-        `<p>Tuljava s tokom je <b>elektromagnet</b>: zunaj ima polje kot paličasti magnet, v notranjosti je polje skoraj homogeno. Ko obrneš tok, se zamenjata pola N in S. Brez toka polja ni.</p><p class="muted">Več ovojev in večji tok pomenita močnejši magnet (pritegne več sponk). Železno jedro polje še močno poveča.</p>`
-      : `<p>Magnetne silnice izhajajo iz severnega pola (N) in vstopajo v južni pol (S). Severni (rdeči) konec kompasove igle kaže v smeri polja.</p><p class="muted">Povleci kompas okoli magneta. Tudi Zemlja je velik magnet: kompas kaže proti geografskemu severu, kjer je južni magnetni pol.</p>`;
-  };
-  const ctl = [toggle("pokaži mrežo kompasov", grid, (v) => ((grid = v), draw()))];
-  if (coil) ctl.unshift(slider({ label: "tok I", min: -5, max: 5, step: 0.5, value: I, unit: "A", onInput: (v) => ((I = v), draw()) }), slider({ label: "število ovojev", min: 50, max: 500, step: 50, value: N, onInput: (v) => ((N = v), draw()) }));
-  layout(el, { stage: [svg], controls: ctl, out, tryText: coil ? "Obrni smer toka. Kaj se zgodi s kompasom?" : "Kam kaže kompas tik ob sredini magneta?" });
-  draw();
-}
-
-function zica(el) {
+export function zica(el) {
   const svg = svgBox(340, 300);
   const out = readout();
   let I = 10, probe = { x: 250, y: 150 };

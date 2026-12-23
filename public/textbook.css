@@ -241,6 +241,7 @@
 .demo-svg .vel { stroke: var(--demo-b); stroke-width: 3; }
 .demo-svg .guide { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .demo-svg .string { stroke: var(--text); stroke-width: 2; }
+.demo-svg path.string { fill: none; }
 
 .demo-svg .box { fill: var(--surface-2); stroke: var(--text); stroke-width: 2; }
 .demo-svg .piston { fill: var(--muted); }
@@ -308,12 +309,72 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .stroke-danger { stroke: var(--danger); }
 .demo-svg .stroke-ok { stroke: var(--ok); }
 .demo-svg .vec { stroke-linecap: round; fill: none; }
+/* Osmoza (sim/bio-osmoza.js) */
+.demo-svg .osm-voda { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--border); }
+.demo-svg .osm-kri { fill: color-mix(in srgb, var(--danger) 55%, var(--surface)); stroke: var(--danger); stroke-width: 3; stroke-linejoin: round; }
+.demo-svg .osm-vdolbina { fill: color-mix(in srgb, var(--danger) 32%, var(--surface)); }
+.demo-svg .osm-membrana { fill: none; stroke: var(--danger); stroke-width: 3; stroke-linecap: round; }
+.demo-svg .osm-stena { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linejoin: round; }
+.demo-svg .osm-citoplazma { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--text); stroke-width: 1.5; }
+.demo-svg .osm-vakuola { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); stroke: var(--accent); stroke-width: 1; }
+.demo-svg .osm-kloroplast { fill: var(--ok); }
+.demo-svg .osm-pika { fill: var(--text); }
+.demo-svg .magnet-sponka { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linecap: round; }
+/* Koren in periode (sim/mat-stevila.js) */
+.demo-svg .koren-podlaga { fill: var(--surface); }
+.demo-svg .koren-povecava { fill: color-mix(in srgb, var(--demo-a) 14%, transparent); stroke: none; }
+.demo-svg .node.ostanek-nic { fill: color-mix(in srgb, var(--ok) 30%, var(--surface)); }
+/* Skejter (sim/fiz-energija.js) */
+.demo-svg .rampa { fill: color-mix(in srgb, var(--muted) 22%, var(--surface)); stroke: var(--muted); stroke-width: 4; stroke-linejoin: round; }
+.demo-svg .skejt-ud { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4.5; }
+.demo-svg .skejt-hlace { stroke: var(--text); }
+.demo-svg .skejt-majica { stroke: var(--accent); }
+.demo-svg .skejt-deska { stroke: var(--demo-a); stroke-width: 3; }
+.demo-svg .skejt-kolo { fill: var(--text); }
+.demo-svg .skejt-celada { fill: var(--demo-a); }
+/* Raztezanje (sim/fiz-toplota.js) */
+.demo-svg .palica { stroke: color-mix(in srgb, var(--text) 45%, transparent); stroke-width: 1; }
+.demo-svg .polmer-crta { stroke: var(--text); stroke-width: 3; }
+.demo-svg .palica-sij { fill: rgb(255 255 255 / 0.35); }
+.demo-svg .opeka { fill: #b5523b; stroke: color-mix(in srgb, #b5523b 60%, #000); stroke-width: 1; }
+.demo-svg { --sok: #f39a2b; --vodica: #bfe0f5; }
+.dark .demo-svg { --vodica: #7fb2d6; }
+.demo-svg .sok { fill: var(--sok); }
+.demo-svg .vodica { fill: var(--vodica); }
+.demo-svg .kozarec { fill: none; stroke: var(--text); stroke-width: 1.3; stroke-linejoin: round; }
+.demo-svg .trak-del { stroke: var(--text); stroke-width: 0.8; }
+/* Drevo možnosti (sim/mat-stat.js) */
+.demo-svg .veja { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.demo-svg .izbira { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.demo-svg .majica { stroke: var(--text); stroke-width: 0.8; }
+/* DNA (sim/bio-dna.js): barve baz kot v modelu 3D */
+.demo-svg .dna-baza { stroke: none; }
+.demo-svg .dna-A { fill: #ef6b62; }
+.demo-svg .dna-T { fill: #f3c34f; }
+.demo-svg .dna-G { fill: #4fc788; }
+.demo-svg .dna-C { fill: #5b9cf2; }
+.demo-svg .dna-U { fill: #b48cf2; }
+.demo-svg .dna-crka { font-size: 11px; font-weight: 700; fill: #101828; }
+.demo-svg .dna-spremenjena { stroke: var(--danger); stroke-width: 3; }
+.demo-svg .dna-izbris { stroke: var(--danger); stroke-width: 2; stroke-linecap: round; }
+.demo-svg .dna-vez { stroke: var(--muted); stroke-width: 1.4; }
+.demo-svg .dna-kodon { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.demo-svg .dna-nit { stroke: var(--text); stroke-width: 4; }
+.demo-svg .dna-ak { fill: #cfd8e6; stroke: #5b6b85; stroke-width: 1.5; }
+.demo-svg .dna-ak.dna-prva { fill: #a7e3c0; }
+.demo-svg .dna-ak.dna-spremenjena { stroke: var(--danger); stroke-width: 3; }
+.demo-svg .dna-encim { fill: color-mix(in srgb, var(--accent) 22%, transparent); stroke: var(--accent); stroke-width: 1.5; }
 .demo-svg .lbl { fill: var(--text); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .demo-svg .lbl.small { font-size: 11px; }
 .demo-svg .lbl.big { font-size: 20px; }
-.demo-svg .lbl.inv { fill: #fff; stroke: none; font-size: 10px; }
+.demo-svg .lbl.inv { font-size: 10px; }
+.demo-svg .lbl.inv.big { font-size: 18px; }
 .demo-svg .tick.small { font-size: 9px; }
+.demo-svg .tick-off { visibility: hidden; } /* številko na osi prekriva pomembnejši napis (public/sim/oznake.js) */
 .demo-svg .tick.b { font-weight: 700; fill: var(--text); }
+/* Bel napis na barvni ploskvi: temen rob, da je berljiv tudi na oranžni in turkizni. */
+.demo-svg :is(.lbl, .tick).inv { fill: #fff; paint-order: stroke; stroke: rgb(0 0 0 / 0.5); stroke-width: 2px; stroke-linejoin: round; }
+.demo-svg .tick.b.temen { fill: #14213d; } /* napis na svetli kovini v obeh temah */
 .demo-svg .pt-lbl { fill: var(--text); font-size: 13px; font-weight: 800; font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .demo-svg .handle { cursor: grab; touch-action: none; }
 .demo-svg .handle:active { cursor: grabbing; }
@@ -337,11 +398,11 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .area-fill { fill: var(--demo-a); fill-opacity: 0.2; }
 .demo-svg .node { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 .demo-svg .node.prime { fill: var(--demo-b); fill-opacity: 0.85; }
-.demo-svg .node-lbl { fill: var(--text); font-size: 11px; font-weight: 800; }
+.demo-svg .node-lbl { fill: var(--text); font-size: 11px; font-weight: 800; paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
 .demo-svg .venn { fill-opacity: 0.16; stroke: var(--text); stroke-width: 1.5; }
 .demo-svg .venn-title { fill: var(--text); font-size: 15px; font-weight: 800; }
 .demo-svg .venn-num { fill: var(--text); font-size: 13px; font-weight: 600; }
-.demo-svg .venn-num.on { fill: #fff; font-weight: 800; }
+.demo-svg .venn-num.on { fill: var(--accent-text); font-weight: 800; }
 .demo-svg .venn-hit { fill: var(--accent); }
 .demo-svg .set { fill: none; stroke: var(--border); stroke-width: 1.5; }
 .demo-svg .set.on { fill: var(--accent); fill-opacity: 0.1; stroke: var(--accent); }
@@ -349,8 +410,8 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 @keyframes demo-draw { to { stroke-dashoffset: 0; } }
 .demo-svg .ray { stroke-width: 5; stroke-linecap: round; stroke-opacity: 0.85; }
 .demo-svg .ray.a { stroke: var(--demo-a); } .demo-svg .ray.b { stroke: var(--demo-b); } .demo-svg .ray.c { stroke: var(--demo-c); }
-.demo-svg .cup { stroke: var(--text); stroke-width: 1.2; fill-opacity: 0.8; }
 .demo-svg .step { stroke: var(--border); }
+.demo-svg .step.empty { fill: var(--surface-2); }
 .demo-svg .weight.x { fill: var(--demo-c); }
 .demo-svg .weight.one { fill: var(--demo-a); }
 .demo-svg .weight.neg { fill: var(--danger); }
@@ -424,6 +485,7 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .face.side2 { --face-col: var(--demo-a); }
 .demo-svg .face.smooth { stroke: color-mix(in srgb, var(--face-col) var(--lit, 100%), #0b1020); stroke-width: 0.5; }
 .demo-svg .face.sphere { --face-col: var(--demo-c); }
+.demo-stage > .demo-controls { flex: 1 1 100%; }
 .demo-stage > .graf-eq { flex-basis: 100%; text-align: center; margin: 0; }
 .demo-pick { margin-bottom: 12px; }
 .demo-sub { border-top: 1px solid var(--border); padding-top: 12px; }
@@ -450,9 +512,18 @@ span.ovl { text-decoration: none; background: linear-gradient(currentColor, curr
 .demo-svg .pt-cell { cursor: pointer; }
 .demo-svg .pt-bg { fill: var(--surface-2); stroke: var(--border); stroke-width: 0.6; }
 .demo-svg .pt-cell.sel .pt-bg { stroke: var(--text); stroke-width: 2.4; }
-.demo-svg .pt-z { font-size: 7.5px; fill: var(--muted); }
+.demo-svg .pt-z { font-size: 7.5px; fill: var(--text); }
 .demo-svg .pt-sym { font-size: 13px; font-weight: 700; fill: var(--text); }
 .demo-svg .pt-legend { font-size: 9.5px; fill: var(--text); }
+.pt-key { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.pt-key span { display: inline-flex; align-items: center; gap: 6px; }
+.pt-key svg.demo-svg { width: 14px; height: 14px; margin: 0; }
+/* Na telefonu je celica široka 17 px: le simbol, zato večji (vrstno število pokaže izbrani element). */
+@media (max-width: 520px) {
+  .demo-svg :is(.pt-z, .pt-smer) { display: none; }
+  .demo-svg .pt-sym { font-size: 18px; }
+  .demo-svg.ptable .tick.small { font-size: 17px; }
+}
 .demo-svg .k-alkalijska, .demo-svg .g-1 { fill: color-mix(in srgb, #f59e0b 45%, var(--surface)); }
 .demo-svg .k-zemeljskoalkalijska, .demo-svg .g-2 { fill: color-mix(in srgb, #facc15 40%, var(--surface)); }
 .demo-svg .k-prehodna { fill: color-mix(in srgb, #fb7185 30%, var(--surface)); }
@@ -1399,6 +1470,7 @@ a.ref-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
 .demo.tg-off-c .tg-graph :is(.stroke-c, .fill-c, .ray.c, .perim, .arc-thick, .handle:has(> .fill-c)) { visibility: hidden; }
 .demo.tg-off-ok .tg-graph :is(.stroke-ok, .fill-ok, .handle:has(> .fill-ok)) { visibility: hidden; }
 .demo.tg-off-danger .tg-graph :is(.stroke-danger, .fill-danger, .rect-sum.neg, .handle:has(> .fill-danger)) { visibility: hidden; }
+.demo.tg-off-muted .tg-graph .rampa { visibility: hidden; }
 .demo.tg-off-muted .tg-graph :is(.stroke-muted, .fill-muted, .guide:not(.stroke-a, .stroke-b, .stroke-c, .stroke-ok, .stroke-danger, .stroke-accent), .handle:has(> .fill-muted)) { visibility: hidden; }
 .demo.tg-off-marks .tg-graph :is(.amark) { visibility: hidden; }
 .demo.tg-off-grid .tg-graph :is(.grid) { visibility: hidden; }

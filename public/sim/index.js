@@ -112,7 +112,7 @@ export const ENGINES = {
   naboji: ["fiz-elektro.js", "naboji"],
   "krog-el": ["fiz-elektro.js", "krogEl"],
   poraba: ["fiz-elektro.js", "poraba"],
-  magnet: ["fiz-elektro.js", "magnet"],
+  magnet: ["fiz-magnet.js", "magnet"],
   lorentz: ["fiz-elektro.js", "lorentz"],
   indukcija: ["fiz-elektro.js", "indukcija"],
   // fizika: optika, valovanje, moderna fizika
@@ -133,8 +133,8 @@ export const ENGINES = {
   piramida: ["bio.js", "piramida"],
   populacija: ["bio.js", "populacija"],
   encim: ["bio.js", "encim"],
-  osmoza: ["bio.js", "osmoza"],
-  dna: ["bio.js", "dna"],
+  osmoza: ["bio-osmoza.js", "osmoza"],
+  dna: ["bio-dna.js", "dna"],
   // kemija: računanje, organska kemija
   mol: ["kem-racun.js", "mol"], stehiometrija: ["kem-racun.js", "stehiometrija"], raztopina: ["kem-racun.js", "raztopina"],
   organska: ["kem-organska.js", "organska"], destilacija: ["kem-organska.js", "destilacija"], polimer: ["kem-organska.js", "polimer"], "organske-reakcije": ["kem-organska.js", "organskeReakcije"],
@@ -290,6 +290,9 @@ export async function mountSim(id, el, opts = {}, naslov = "", { prvic = true } 
       b.addEventListener("click", () => (el._labZnova && el.dataset.labId === labId ? el._labZnova() : mountSim(id, el, opts, naslov)));
       el.append(b);
     }
+    // Oznake v slikah: brez prekritih številk na oseh in odrezanih napisov (public/sim/oznake.js). Laboratorij ima svoje.
+    if (!labId && id !== "zbirka" && !m3 && id !== "3d" && id !== "mikroskop")
+      await import("./oznake.js").then((m) => m.urejajOznake(el)).catch((err) => console.error("Oznake v sliki:", err));
     // Prikaz na grafu: gumbi za vklop in izklop krivulj, točk, oznak in mreže (public/sim/prikaz.js).
     // Počakamo nanje, da predvajalnik videa (gradiva.js) v prvem prizoru že najde npr. »Vijolična«.
     if (id !== "zbirka" && !m3 && id !== "3d" && id !== "mikroskop")
