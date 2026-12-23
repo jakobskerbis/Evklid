@@ -29,9 +29,9 @@ async function streznik(fn) {
 }
 
 test("vsak obrazec v account.js in racun.js ter vsak obrazec z geslom v public/ ima method=\"post\"", () => {
-  for (const f of ["public/account.js", "public/racun.js"]) {
+  for (const [f, najmanj] of [["public/account.js", 9], ["public/racun.js", 10], ["public/racun-geslo.js", 2]]) { // racun-geslo.js: iz account.js (22. 12. 2026)
     const tags = fs.readFileSync(path.join(ROOT, f), "utf8").match(/<form\b[^>]*>/g) || [];
-    assert.ok(tags.length >= 10, `${f}: ${tags.length} obrazcev`);
+    assert.ok(tags.length >= najmanj, `${f}: ${tags.length} obrazcev`);
     for (const tag of tags) assert.match(tag, /\bmethod="post"/, `${f}: ${tag}`);
   }
   // Kalkulator (public/graph/) ima svojo sejo in obrazcev z geslom nima; i18n so samo besedila.
