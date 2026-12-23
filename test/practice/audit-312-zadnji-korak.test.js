@@ -90,6 +90,13 @@ test("AUDIT-312: primeri, ki so bili napačni pred popravkom", () => {
   }
 });
 
+test("AUDIT-312: rešitve z vstavljenimi števili res pokažejo račun (prej ga ni bilo kaj preveriti)", () => {
+  for (const [id, level, seme, najmanj] of [["vrz-prevajanje", 1, 30001, 2], ["vrz-zvezde", 3, 30022, 1], ["dod-fiz-ss-atom", 2, 30008, 1]]) {
+    const { verige } = zadnjiKorak(naloga(gen.get(id), level, seme));
+    assert.ok(verige >= najmanj, `${id} ${level} ${seme}: prebranih računov ${verige}`);
+  }
+});
+
 test("AUDIT-312: preverjalnik ujame premalo mest in sprejme dovolj mest ali nezaokrožen izraz", () => {
   const t = (solution) => ({ text: "Zaokroži na eno decimalko.", answer: { type: "number", value: 49.0835, unit: "s", decimals: 1 }, solution });
   // 137 / 2,7911 = 49,08…, z 2,787 pa 49,16 → 49,2
