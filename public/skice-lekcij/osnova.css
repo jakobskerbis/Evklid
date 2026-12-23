@@ -1,0 +1,12 @@
+/* Skupna osnova slik in skic v lekcijah (blok »:::skica«). Vsaka slika živi v svojem senčnem korenu, zato pravila
+   veljajo samo zanjo in slog aplikacije ne pride noter; barve (--accent, --text …) podeduje od aplikacije. */
+:host{display:block;margin:20px 0;container-type:inline-size;text-align:start;font-size:17px;line-height:1.6;color:var(--text);break-inside:avoid;-webkit-text-size-adjust:100%}
+:host([hidden]){display:none}
+*{box-sizing:border-box;min-width:0}
+figure,section,.skica{margin:0!important}
+p{margin:0 0 14px}
+figcaption{margin-top:8px;font-size:15px;line-height:1.5;color:var(--muted)}
+svg{max-width:100%}
+input[type=range]{accent-color:var(--accent);width:100%;height:44px;margin:0;touch-action:pan-y}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

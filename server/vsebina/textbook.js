@@ -111,7 +111,7 @@ export function parseLesson(src) {
 // v besedilu vprašanja (pred prvim odgovorom) in ostane cel blok; izriše jo prikaz (lessonView, tisk, checkPlain).
 // Vprašanje z izbiro ima isto obliko kot prej (brez polja type), da stari odjemalci delujejo enako.
 const ITEM_LINE = /^(\d+)\.\s+(.*)$/;
-const DRAW_OPEN = /^:::[ \t]*risba\b/;
+const DRAW_OPEN = /^:::[ \t]*(?:risba|skica)\b/;
 function parseChecks(md) {
   const out = [];
   let cur = null;
