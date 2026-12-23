@@ -87,6 +87,13 @@ async function internalLinks(doc, maxPage) {
 const READ_DOM = () => {
   const text = (el) => {
     const c = el.cloneNode(true);
+    // Opis skice (»:::skica«) stran z izrisano sliko skrije (senčni koren brez <slot>), zato ga v PDF ni. Izpustimo ga
+    // samo, če res ni izrisan in je namesto njega slika; sicer ostane pričakovano besedilo.
+    const opisi = el.querySelectorAll(".skica-lekcije > .risba-opis");
+    c.querySelectorAll(".skica-lekcije > .risba-opis").forEach((k, i) => {
+      const koren = opisi[i].parentElement.shadowRoot;
+      if (!opisi[i].getClientRects().length && koren && [...koren.querySelectorAll("svg, .skica, .slika")].some((x) => x.getBoundingClientRect().height > 0)) k.remove();
+    });
     // Opis risbe (<title> v SVG) bere bralnik zaslona, v PDF se ne izpiše.
     c.querySelectorAll(".katex, .katex-display, svg title").forEach((k) => k.replaceWith(" "));
     // Bloki in napisi risb so v PDF ločene besede; textContent bi jih brez presledka zlepil (»enačbeŠkatle«).

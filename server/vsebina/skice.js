@@ -47,7 +47,9 @@ const paket = (ime, datoteka) => beri(path.join(SKICE_DIR, ime, datoteka), razcl
 // Barve za tisk: strani za tisk nimajo barv aplikacije (public/style.css), papir je svetel. Slika je ožja, da na stran
 // gre še besedilo. Slog pride za skupnim (osnova.css), da ga preglasi.
 const SLOG_TISK =
-  ":host{max-width:440px;margin:16px auto;--bg:#fff;--surface:#fff;--surface-2:#eef1f5;--text:#141821;--muted:#566070;--border:#d5dae2;--accent:#2353d1;--accent-soft:#e8eefc;--accent-text:#fff;--ok:#1e7a4c;--ok-bg:#e5f4ec;--danger:#c8323a;--danger-bg:#fdecec;--warm:#b0500a;--gold:#f5a524;color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact}.v-aplikaciji{margin:0;padding:0 16px 12px;font-size:13px;color:var(--muted)}";
+  ":host{max-width:440px;margin:16px auto;--bg:#fff;--surface:#fff;--surface-2:#eef1f5;--text:#141821;--muted:#566070;--border:#d5dae2;--accent:#2353d1;--accent-soft:#e8eefc;--accent-text:#fff;--ok:#1e7a4c;--ok-bg:#e5f4ec;--danger:#c8323a;--danger-bg:#fdecec;--warm:#b0500a;--gold:#f5a524;color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact}.v-aplikaciji{margin:0;padding:0 16px 12px;font-size:13px;color:var(--muted)}"
+  // Obrobo napisov (paint-order: stroke) bi Chromium v PDF vdelal kot pisavo Type 3; na belem papirju je ne rabimo.
+  + ".il .ob,.il .hal{stroke:none!important}";
 // Ena vrstica: prazna vrstica bi v Markdownu končala blok HTML, zamik pa bi postal koda.
 const vVrstico = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, " ").trim();
 
