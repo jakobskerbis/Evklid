@@ -72,7 +72,7 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, lessonFromTopic, izNaloge, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
@@ -4619,6 +4619,7 @@ async function openFromTutor({ view, mode } = {}) {
 initObrat(); // bralni položaj ob obratu zaslona (UX PR 2)
 initOkna({
   showView,
+  klepetCez: (view = currentView, n = izNaloge()) => (showView("chat"), view !== "chat" && (state.chatReturn = { view, open: () => view === "uci" && lessonFromTopic(n), conv: state.conversationId })),
   initView: (name) => (name === "account" ? renderAccount() : initView(name)),
   leaveView: (name) => {
     if (name === "chat" && currentView !== "chat") leaveChat(); // zaprto okno inštruktorja: od tu teče 10 min
