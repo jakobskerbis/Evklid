@@ -103,14 +103,19 @@ async function renderHomeKeep() {
 }
 
 // Izris zamenja gumb, na katerem je učenec: fokus gre na istoležnega (AUDIT-304). Nič, če je učenec medtem že drugje.
-async function obdrziFokus(sel, izris) {
+// Velja le zadnji klic: počasnejši izris prejšnje izbire fokusa ne vzame. vrnitev: ob odprtju lekcije je gumb izginil
+// in fokus je na <body>. pomik: false = stran ostane, kjer je (razširjen seznam).
+let fokusSeq = 0;
+async function obdrziFokus(sel, izris, { vrnitev = false, pomik = true } = {}) {
+  const my = ++fokusSeq;
   const box = $("#view-textbook");
-  const bil = box?.contains(document.activeElement);
+  const prej = document.activeElement;
+  const bil = box?.contains(prej) || (vrnitev && prej === document.body);
   await izris();
-  if (!bil || (document.activeElement !== document.body && document.activeElement?.isConnected)) return;
+  if (my !== fokusSeq || !bil || (document.activeElement !== document.body && document.activeElement?.isConnected)) return;
   const el = box.querySelector(sel);
   el?.focus({ preventScroll: true });
-  el?.scrollIntoView({ block: "nearest" });
+  if (pomik) el?.scrollIntoView({ block: "nearest" });
 }
 const vTemo = (id) => `.tb-topic[data-lesson="${CSS.escape(id)}"]`;
 
@@ -235,7 +240,7 @@ export function textbookBack() {
   if (!tb.topicId || !$("#view-textbook") || $("#view-textbook").closest("[hidden]")) return false;
   const tema = vTemo(tb.topicId);
   tb.topicId = null;
-  obdrziFokus(tema, renderHomeKeep);
+  obdrziFokus(tema, renderHomeKeep, { vrnitev: true });
   window.scrollTo(0, 0);
   return true;
 }
@@ -647,7 +652,7 @@ async function renderLesson(topicId, name = "", y = 0) {
     $("#tb-back")?.addEventListener("click", () => {
       if (nazajNaNalogo(topicId)) return;
       tb.topicId = null;
-      obdrziFokus(vTemo(topicId), renderHome);
+      obdrziFokus(vTemo(topicId), renderHomeKeep, { vrnitev: true });
     });
     window.scrollTo(0, 0);
   }
@@ -853,7 +858,7 @@ async function renderLesson(topicId, name = "", y = 0) {
   $("#tb-back").addEventListener("click", () => {
     if (nazajNaNalogo(L.id)) return;
     tb.topicId = null;
-    obdrziFokus(vTemo(L.id), renderHomeKeep);
+    obdrziFokus(vTemo(L.id), renderHomeKeep, { vrnitev: true });
   });
   wireGradivaMenu(box.querySelector(".tb-gr-menu"));
   wireLessonReport($("#tb-report"), {
@@ -1185,9 +1190,11 @@ async function renderRefs(body, book, stale) {
   body.querySelectorAll("[data-ref-more]").forEach((b) =>
     b.addEventListener("click", () => {
       const k = b.dataset.refMore;
-      if (tb.refOpen.has(k)) tb.refOpen.delete(k);
-      else tb.refOpen.add(k);
-      obdrziFokus(`[data-ref-more="${CSS.escape(k)}"]`, renderBody);
+      const gumb = `[data-ref-more="${CSS.escape(k)}"]`;
+      if (tb.refOpen.delete(k)) return obdrziFokus(gumb, renderBody);
+      tb.refOpen.add(k);
+      // Razširjen: na prvi novi vir, ki stoji tam, kjer je bil gumb; gumb je zdaj pod celim seznamom.
+      obdrziFokus(`.ref-course:has(${gumb}) .ref-list > :nth-child(${REF_SHOWN + 1})`, renderBody, { pomik: false });
     }),
   );
 }
