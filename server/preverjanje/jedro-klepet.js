@@ -92,6 +92,8 @@ export function jedroKlepet(text, { naloga = "", tutor = "" } = {}) {
   const n = navaden(naloga).replace(/\s+/g, " ").trim();
   const t = navaden(text).replace(/[ \t]+/g, " ").trim();
   if (!n || !t || t.length > 300 || /\n/.test(t) || DVOM.test(t) || MESANO_OKLEPAJ.test(t) || MESANO_OKLEPAJ.test(n) || !tutorDopusca(tutor, n)) return null;
+  // AUDIT-303: »4!« je lahko 4! = 24 ali 4 s klicajem, zato brez sodbe
+  if (/[\d)\]}²³]\s*!+[\s.]*$/u.test(t)) return null;
   const odgovor = t.replace(/^(?:(?:torej|zato|dobim|dobimo|rezultat je|odgovor je|rešitev je)[\s:,]+)+/iu, "").replace(/[.!]+$/, "").trim();
   const r = sodbaBesedila(n, odgovor);
   if (!r) return null;

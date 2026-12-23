@@ -885,9 +885,16 @@ function check(problemText, ai) {
       if (m.a !== undefined) {
         const a = values(m.a)[0];
         const b = values(m.b)[0];
+        // neskončna meja (»oo« da undefined): številski integral je ne zna, prej je vrnil 0 in potrdil ∫ = 0 (pregled 2)
+        if (!fin(a) || !fin(b)) return { verified: false, reason: "unknown" };
         const exact = integrate((t) => f(env(t)), a, b);
         const val = g({});
-        return { verified: fin(exact) && fin(val) && Math.abs(exact - val) < 1e-6 * Math.max(1, Math.abs(exact)), reason: "wrong" };
+        if (fin(exact) && fin(val) && Math.abs(exact - val) < 1e-6 * Math.max(1, Math.abs(exact))) return { verified: true };
+        // Pol znotraj [a, b] ali odgovor ∞: številsko ne ločimo divergentnega od konvergentnega
+        // (∫₋₁¹ 1/x² = ∞ je dobil »Napačno«; AUDIT-287): brez sodbe. Strma, a končna funkcija (e^(20x)) in
+        // singularnost v krajišču s končno primitivno funkcijo (1/√x na [0, 1]) ostaneta pri sodbi.
+        const sing = !fin(exact) || !fin(val) || polNaIntervalu((t) => f(env(t)), a, b);
+        return { verified: false, reason: sing ? "unknown" : "wrong" };
       }
       return { verified: compareFns((t) => f(env(t)), (t) => odvodV((u) => g(env(u)), t)), reason: "wrong" };
     }
@@ -895,6 +902,41 @@ function check(problemText, ai) {
     return { verified: false, reason: "error" };
   }
   return { verified: false, reason: "kind" };
+}
+
+// Ali ima f pol ali nedefinirano točko ZNOTRAJ (a, b) (AUDIT-287; a, b končna). Pol je vzorec, ki ni končen, ali
+// največja vrednost, ki ob približevanju notranji točki raste brez meje (e^(20x) ima največjo vrednost v krajišču in ne
+// raste, 1/(x − 0,5)² raste). Singularnost v samem krajišču ni pol na intervalu.
+function polNaIntervalu(f, a, b) {
+  if (!(b > a)) return false;
+  const [ta, tb, g] = [a, b, f];
+  const N = 2000;
+  const rob = 1e-9 * Math.max(1, Math.abs(ta), Math.abs(tb));
+  const naj = (lo, hi, n) => {
+    let m = -1, kje = lo;
+    for (let i = 0; i <= n; i++) {
+      const t = lo + ((hi - lo) * i) / n;
+      if (t - ta <= rob || tb - t <= rob) continue; // krajišče ni notranja točka
+      const y = Math.abs(g(t));
+      if (!fin(y)) return { nekoncno: true, kje: t };
+      if (y > m) [m, kje] = [y, t];
+    }
+    return { m, kje };
+  };
+  let r = naj(ta, tb, N);
+  if (r.nekoncno) return true;
+  const zacetek = r.m;
+  let h = (tb - ta) / N;
+  for (let k = 0; k < 12 && h > 1e-13 * Math.max(1, Math.abs(r.kje)); k++) {
+    const z = naj(Math.max(ta, r.kje - h), Math.min(tb, r.kje + h), 200);
+    if (z.nekoncno) return true;
+    if (z.m < 0) break;
+    r = z;
+    h /= 100;
+  }
+  // rast za več kot 1000-krat ob notranji točki (ne ob krajišču)
+  const obRobu = r.kje - ta < 1e-6 * (tb - ta) || tb - r.kje < 1e-6 * (tb - ta);
+  return !obRobu && r.m > 1e3 * Math.max(zacetek, 1e-300);
 }
 
 // Ali ima L − D ničlo na [x − tol, x + tol] (sprememba predznaka ali vrednost ≈ 0 v kateri od točk mreže)
@@ -963,11 +1005,13 @@ function checkInequality(problemText, ai, v) {
       const [a, b] = [vals[i], vals[i + 1]];
       const tol = 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
       const op = ast.ops[i];
+      const ni = op === "!=" || op === "≠";
       if (Math.abs(a - b) <= tol) {
         if (!atEnd) return null;
-        if (op === "<" || op === ">") truth = false; // v krajišču, kjer sta strani enaki, odloči strogost znaka
+        if (op === "<" || op === ">" || ni) truth = false; // v krajišču, kjer sta strani enaki, odloči strogost znaka
         continue;
       }
+      if (ni) continue; // »≠« (AUDIT-288): različni strani neenačbo izpolnita
       if ((op === "<" || op === "<=") !== a < b) truth = false;
     }
     return truth;
@@ -1019,9 +1063,12 @@ function checkInequality(problemText, ai, v) {
     tested++;
     if (truth !== inSet(x)) return { verified: false, reason: "wrong" };
   }
+  // »≠« izloči posamezne točke (ničle, pole), ki jih mreža ne zadene: vzorčenje najde le napako, potrditi ne more
+  if (ast.ops.some((op) => op === "!=" || op === "≠")) return { verified: false, reason: "parse" };
   return tested ? { verified: true, evidence: { holds: true, how: "numeric", complete: "numeric" } } : { verified: false, reason: "parse" };
 }
-const relSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : s === 0);
+// »≠« (AUDIT-288): prej je padel v privzeto s === 0 in sodil ravno obratno
+const relSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : op === "!=" || op === "≠" ? s !== 0 && s === s : s === 0);
 function qFromFloatSafe(x) {
   try {
     return qFromFloat(x);
