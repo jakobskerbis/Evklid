@@ -216,8 +216,10 @@ class Misica:
             pr = np.clip(cilj - O, 0, None); pr[fix] = 0; P = P + grad(zunaj if ovire is None else (lambda X: np.minimum(zunaj(X), ovire(X))), P) * pr[:, None] * 0.9
             if it % 4 == 3: Q = g1(P, 5.0, axis=0, mode="nearest"); P[~fix] = Q[~fix]
         # kita: iz lege na beločnici se pogrezne vanjo (sredina na ploskvi, na narastišču 0,03 mm pod njo) – brez stopnice in roba
-        f = zunaj if ovire is None else (lambda X: np.minimum(zunaj(X), ovire(X))); O = f(P); lk = L - s_kita; w1 = np.clip((t - lk) / max(s_kita * 0.5, 0.1), 0, 1); w1 = w1 * w1 * (3 - 2 * w1)
-        w2 = np.clip((t - (L - 1.4)) / 1.4, 0, 1) ** 1.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.03); m = (O < 1.0) & (t > lk); P = P + np.where(m, w1 * (cilj - O), 0)[:, None] * grad(f, P)
+        O = zunaj(P); dk = min(s_kita, 6.5); lk = L - dk; w1 = np.clip((t - lk) / (dk * 0.5), 0, 1) * np.clip((1.6 - O) / 1.2, 0, 1); w1 = w1 * w1 * (3 - 2 * w1)
+        w2 = np.clip((t - (L - 1.4)) / 1.4, 0, 1) ** 1.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.03); P = P + np.where(t > lk, w1 * (cilj - O), 0)[:, None] * grad(zunaj, P)
+        if ovire is not None:  # čez kito poševne: gladek dvig pravokotno na beločnico (ne po gradientu druge kite, ta bi trak prepognil)
+            dv = np.where(t > lk, np.clip(self.b + 0.03 - ovire(P), 0, 0.6), 0); P = P + (g1(dv, 9, mode="nearest") * 1.25 * (1 - w2))[:, None] * grad(zunaj, P)
         self.P = P; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; self.s = s; self.L = s[-1]; self.s_kita = self.L - s_kita
         T = e(np.gradient(P, axis=0)); O = zunaj(P); ng = grad(zunaj, P); w = np.clip((2.5 - (O - self.b)) / 2.0, 0, 1); w = w * w * (3 - 2 * w); w = g1(w, 6, mode="nearest")
         N = e(ng * w[:, None] + n_prosto(P) * (1 - w[:, None])); B = e(np.cross(T, N)); N = np.cross(B, T)
@@ -286,8 +288,8 @@ def zgradi_poseve(M):
     k = [O, O + d1 * 3 + EY * 0.9 - EX * 0.7, O + d1 * 8 + EY * 0.9 - EX * 0.7, TROH - d1 * 9, TROH - d1 * 3.0, TROH - d1 * 1.2 + tan * 0.15, TROH + tan * 1.0, TROH + d2 * 2.4 + tan * 0.6]
     P = spoji(k, ovij(k[-1], I, 0.0, 0.0)[0]); L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     sT = sl[np.argmin(np.linalg.norm(P - (TROH + tan * 1.0), axis=1))] / L
-    a = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.05, sT + 0.25, 0.88, 1], [0.7, 1.05, 1.9, 1.5, 0.75, 0.75, 1.3, 3.6, 5.2])
-    b = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.05, sT + 0.2, 0.88, 1], [0.4, 0.8, 1.6, 1.3, 0.75, 0.75, 0.42, 0.25, 0.12])
+    a = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, sT + 0.15, 0.85, 1], [0.7, 1.05, 1.9, 1.5, 0.75, 0.75, 1.4, 3.3, 4.8])
+    b = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, sT + 0.15, 0.85, 1], [0.4, 0.8, 1.6, 1.3, 0.75, 0.75, 0.32, 0.16, 0.1])
     M["obliquus-superior"] = Misica("obliquus-superior", P, a, b, lambda X: e(np.asarray(X)), L * (1 - (sT - 0.14)), konec=(0, 0.8))  # pod SR: SR se dvigne čezenj (vse_misice)
     M["obliquus-superior"].troh = (TROH + tan * 0.1, tan)
     # spodnja poševna: izvor na dnu očnice spredaj medialno, pod IR, okoli lateralne strani na zadnji spodnji lateralni kvadrant
@@ -307,10 +309,10 @@ D_PEC = 2.3  # odrez vezi škripca na steni očnice (mm od osi kite)
 def troh_sdf(P, os_tr):
     """Škripec: odprt obroč hrustanca (notranji polmer 1,15 mm, 2,8 mm dolg) z zraslo vezjo na steni očnice (odrezana)."""
     c, t = os_tr; q = np.asarray(P) - c; a = dot(q, t); rv = q - np.outer(a.ravel(), t).reshape(q.shape); rho = np.linalg.norm(rv, axis=-1)
-    d = smax(np.abs(rho - 1.42) - 0.27, np.abs(a) - 1.4, 0.25)
+    qr, qa = (rho - 1.5) / 0.36, a / 1.35; d = ((np.abs(qr) ** 2.5 + np.abs(qa) ** 2.5) ** 0.4 - 1) * 0.36  # zaobljen obroč (superelipsa)
     w = e(e(c) - t * (e(c) @ t)); w = e(w + np.array([-0.3, 0.2, 0])); x = dot(q, w); y = dot(q, e(np.cross(t, w)))
-    pec = np.maximum(smax(np.abs(a) - 1.0, np.abs(y) - 1.15, 0.7), np.maximum(1.3 - x, x - D_PEC))
-    return smin(d, pec, 0.8), x - D_PEC
+    pec = (np.sqrt(((x - 2.0) / 0.75) ** 2 + (a / 1.25) ** 2 + (y / 1.35) ** 2) - 1) * 0.75; pec = np.maximum(pec, 1.18 - rho)
+    return np.maximum(smin(d, pec, 0.5), x - D_PEC), x - D_PEC
 
 
 def vse_misice():

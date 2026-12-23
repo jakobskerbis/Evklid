@@ -15,11 +15,11 @@
   "roženica": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.06,
+   "hrap": 0.16,
    "lak": 0.0,
    "prosojnost": 0.05,
    "fresnel": 0.3,
-   "spekular": 0.45,
+   "spekular": 0.35,
    "zrcalo": true,
    "rob": 0,
    "ao": 0,
@@ -185,11 +185,11 @@
   "roženica-p": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.06,
+   "hrap": 0.16,
    "lak": 0.0,
    "prosojnost": 0.05,
    "fresnel": 0.3,
-   "spekular": 0.45,
+   "spekular": 0.35,
    "zrcalo": true,
    "rob": 0,
    "ao": 0,
@@ -632,10 +632,10 @@
     "sredisce": [
      -0.002,
      0.0,
-     -0.003
+     -0.0045
     ],
-    "polmer": 0.9,
-    "polmerTelefon": 0.98
+    "polmer": 0.96,
+    "polmerTelefon": 1.02
    }
   }
  },
@@ -666,8 +666,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 204724,
-  "telefon": 61201
+  "racunalnik": 204571,
+  "telefon": 62447
  },
  "luci": [
   {

@@ -44,7 +44,7 @@ if __name__ == "__main__":
         if q["id"] in T: q["tocke"] = T[q["id"]]
     moker = dict(sijaj=0.05, rob=0.04, aoPbr=0.45, aoTekstura=0.85)
     TK = {"beločnica": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", **moker),
-          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.06, lak=0.0, prosojnost=0.05, fresnel=0.3, spekular=0.45, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
+          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.16, lak=0.0, prosojnost=0.05, fresnel=0.3, spekular=0.35, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
                           limbus=dict(barva="#8f979c", barva2="#e6e1da", moc=0.85, sredisce=[0, 0, round(ZC / 1000, 5)], os=[0, 0, 1], r0=0.0049, r1=0.0061)),
           "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
           "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
@@ -62,7 +62,7 @@ if __name__ == "__main__":
                pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna},
                                         okvir=dict(sredisce=[0.0, 0.0, -0.006], polmer=0.98, polmerTelefon=1.05)),
                             prerez=dict(pogled=[0.42, 1.0, 0.03], tocke=["rozenica", "sarenica", "leca", "steklovina", "mreznica", "zilnica", "belocnica", "vidni-zivec", "misice"],
-                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.002, 0.0, -0.003], polmer=0.9, polmerTelefon=0.98))),
+                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.002, 0.0, -0.0045], polmer=0.96, polmerTelefon=1.02))),
                podrobnosti=d["podrobnosti"], velikost=0.046, trikotniki=dict(racunalnik=tri(glb(rac)), telefon=tri(glb(tel))), luci=d["luci"], mere=d["mere"], pbr=True)
     izh.pop("prerezBrezRavnine")
     json.dump(izh, open(izhod, "w"), ensure_ascii=False, indent=1); open(izhod, "a").write("\n"); print("deli", len(deli), "brez vozlišč", [q["id"] for q in deli if not q["vozlisca"]])
