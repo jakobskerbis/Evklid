@@ -62,6 +62,46 @@ test("ics: weekly RRULE, UTC times in Slovenian time, one-week export", () => {
   assert.deepEqual([out.events[0].date, out.events[0].kind, out.events[0].subject], ["2026-11-20", "test", "MAT"]);
 });
 
+const koledar = (...d) => `BEGIN:VCALENDAR\n${d.map(([ime, start, end, rrule]) => `BEGIN:VEVENT\nSUMMARY:${ime}\nDTSTART;TZID=Europe/Ljubljana:${start}\nDTEND;TZID=Europe/Ljubljana:${end}\nRRULE:${rrule}\nEND:VEVENT\n`).join("")}END:VCALENDAR`;
+// Dnevi od–do, na katere ima učenec po urniku kakšno uro.
+const dneviUre = (lessons, od, n) =>
+  Array.from({ length: n }, (_, i) => new Date(Date.parse(`${od}T09:00:00Z`) + i * 86400000)).filter((d) => scheduleView({ lessons, events: [] }, SCHOOL, d).today.length).map((d) => d.toISOString().slice(5, 10));
+
+test("AUDIT-304: uvoz .ics upošteva INTERVAL, COUNT in UNTIL", () => {
+  const ura = (rrule, today) => parseIcs(koledar(["Fizika", "20270104T080000", "20270104T084500", rrule]), SCHOOL, today)?.lessons;
+  // Primer iz prijave: samo 4. in 18. 1. 2027.
+  const l = ura("FREQ=WEEKLY;INTERVAL=2;COUNT=2;BYDAY=MO");
+  assert.deepEqual(l.map((x) => [x.day, x.start, x.from, x.until, x.every]), [[1, "08:00", "2027-01-04", "2027-01-18", 2]]);
+  assert.deepEqual(dneviUre(l, "2026-12-01", 100), ["01-04", "01-18"]);
+  // Tudi »jutri« in po shranitvi (JSON, ponovna normalizacija).
+  assert.equal(scheduleView({ lessons: l, events: [] }, SCHOOL, new Date("2027-01-10T09:00:00Z")).tomorrow.length, 0);
+  assert.equal(scheduleView({ lessons: l, events: [] }, SCHOOL, new Date("2027-01-17T09:00:00Z")).tomorrow.length, 1);
+  const store = openDb(":memory:");
+  const sch = new Schedules(store.db);
+  const s = store.createStudent("Ana", SCHOOL);
+  assert.deepEqual(dneviUre(sch.save(s.id, { lessons: l }, SCHOOL).lessons, "2026-12-01", 100), ["01-04", "01-18"]);
+  // Več dni v tednu: COUNT šteje posamezne ure; UNTIL v UTC in kot datum; čez prehod na poletni čas in leto.
+  assert.deepEqual(dneviUre(ura("FREQ=WEEKLY;COUNT=3;BYDAY=WE,MO"), "2027-01-01", 40), ["01-04", "01-06", "01-11"]);
+  assert.deepEqual(dneviUre(ura("FREQ=WEEKLY;UNTIL=20270118T070000Z"), "2027-01-01", 40), ["01-04", "01-11", "01-18"]);
+  assert.deepEqual(dneviUre(ura("FREQ=WEEKLY;UNTIL=20270118T000000Z"), "2027-01-01", 40), ["01-04", "01-11"], "konec pred uro istega dne");
+  assert.deepEqual(dneviUre(ura("FREQ=WEEKLY;INTERVAL=3;UNTIL=20270405"), "2027-01-01", 120), ["01-04", "01-25", "02-15", "03-08", "03-29"]);
+  // Končan predmet ni več v predlogu; pravilo brez meja ostane, kot je bilo (brez novih polj).
+  assert.deepEqual(ura("FREQ=WEEKLY;COUNT=2", "2027-01-12"), []);
+  assert.equal(ura("FREQ=WEEKLY;COUNT=2", "2027-01-11").length, 1);
+  const [vedno] = ura("FREQ=WEEKLY;BYDAY=MO", "2028-01-01");
+  assert.ok(!("from" in vedno) && !("until" in vedno) && !("every" in vedno));
+});
+
+test("AUDIT-304: ista ura z drugimi mejami (A/B teden, naslednji semester) ostane, končana ne izpodrine tekoče", () => {
+  const ab = parseIcs(koledar(["Fizika", "20270104T080000", "20270104T084500", "FREQ=WEEKLY;INTERVAL=2;COUNT=2"], ["Fizika", "20270111T080000", "20270111T084500", "FREQ=WEEKLY;INTERVAL=2;COUNT=2"]), SCHOOL).lessons;
+  assert.deepEqual(dneviUre(ab, "2027-01-01", 60), ["01-04", "01-11", "01-18", "01-25"]);
+  assert.equal(new Set(ab.map((l) => l.key)).size, 2);
+  const nova = ["Fizika", "20270111T080000", "20270111T084500", "FREQ=WEEKLY"];
+  const stara = ["Fizika", "20260907T080000", "20260907T084500", "FREQ=WEEKLY;UNTIL=20270104"];
+  for (const vrsta of [[nova, stara], [stara, nova]]) assert.deepEqual(parseIcs(koledar(...vrsta), SCHOOL).lessons.map((l) => l.until), [undefined]);
+  assert.equal(parseIcs(koledar(stara, stara), SCHOOL).lessons.length, 1, "dvojnik");
+});
+
 test("lessons and events are validated; school periods get bell times; subjects are matched by name", () => {
   assert.deepEqual(
     (({ day, start, end, subject }) => ({ day, start, end, subject }))(normalizeLesson({ day: 2, period: 3, name: "Matematika" }, SCHOOL)),
