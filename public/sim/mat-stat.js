@@ -64,6 +64,7 @@ export function diagram(el, { type = "stolpcni" } = {}) {
     editor.replaceChildren(...cats.map((c, i) => h("div", { class: "data-row" }, h("span", { class: `dot dot-${COLORS[i]}`, style: COLORS[i].length > 1 ? `background:var(--${COLORS[i]})` : "" }), h("span", {}, c[0]), button("−", () => ((c[1] = Math.max(0, c[1] - 1)), draw())), h("b", {}, String(c[1])), button("+", () => ((c[1] = Math.min(20, c[1] + 1)), draw())))));
   };
   layout(el, {
+    names: () => (type === "crtni" ? { accent: "Podatki" } : Object.fromEntries(cats.map(([ime], i) => [COLORS[i], ime[0].toUpperCase() + ime.slice(1)]))),
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["stolpcni", "Stolpčni"], ["figurni", "Figurni"], ["crtni", "Črtni"], ["tortni", "Tortni"]], value: type, onChange: (v) => ((type = v), draw()) })), svg],
     extra: editor,
     out,
@@ -243,6 +244,7 @@ export function verjetnost(el, { exp = "kocka" } = {}) {
       <p class="muted">${total < 50 ? "Pri malo poskusih so odstopanja velika. Naredi 1000 poskusov." : `Največje odstopanje od verjetnosti: ${fmt(fmax, 3)}. Več ko je poskusov, bližje so stolpci črtam (zakon velikih števil).`}${key === "dve" ? " Vsota 7 je najverjetnejša, ker jo da največ parov (6 od 36)." : ""}</p>`;
   };
   layout(el, {
+    names: { a: "Zadnji izid", b: "Relativne frekvence" },
     stage: [svg],
     controls: [
       select({ label: "poskus", options: Object.entries(EXPERIMENTS).map(([k, e]) => [k, e.name]), value: key, onChange: (v) => ((key = v), build()) }),
@@ -274,36 +276,45 @@ export function kombinatorika(el, { mode = "drevo" } = {}) {
   const draw = () => {
     svg.replaceChildren();
     if (mode === "drevo") {
-      const total = a * b * c, rowH = Math.min(22, 280 / total);
-      const X = [20, 120, 220, 300];
+      // vsako vozlišče je ploščica z imenom, da črte ne sekajo napisov
+      const total = a * b * c, vrsta = total > 24 ? 15 : total > 12 ? 18 : 23, vis = vrsta - 3;
+      const X = [10, 88, 190, 294], S = [0, 62, 66, 66];
       const names = [["rdeča", "modra", "bela", "črna"], ["kavbojke", "trenirka", "kratke"], ["superge", "škornji", "sandali"]];
-      let leaf = 0;
-      const root = [X[0], 150];
-      s("circle", { cx: root[0], cy: root[1], r: 5, class: "pt fill-text" }, svg);
+      const barve = ["#e5484d", "#3b82f6", "#ffffff", "#1f2937"];
+      const y = (od, dolz) => 8 + (od + dolz / 2) * vrsta;
+      const veja = (k, y1, y2) => {
+        const x1 = X[k] + S[k] / 2, x2 = X[k + 1] - S[k + 1] / 2, m = (x1 + x2) / 2;
+        s("path", { d: `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`, class: "veja" }, svg);
+      };
+      const ploscica = (k, yy, ime, barva) => {
+        s("rect", { x: X[k] - S[k] / 2, y: yy - vis / 2, width: S[k], height: vis, rx: 6, class: "izbira" }, svg);
+        if (barva) s("circle", { cx: X[k] - S[k] / 2 + 10, cy: yy, r: 4.5, style: `fill:${barva}`, class: "majica" }, svg);
+        label(svg, X[k] + (barva ? 6 : 0), yy + 0.5, ime, "lbl small");
+      };
+      const koren = y(0, total);
       for (let i = 0; i < a; i++) {
-        const yi = 10 + (i + 0.5) * ((b * c) * rowH);
-        s("line", { x1: root[0], y1: root[1], x2: X[1], y2: yi, class: "edge" }, svg);
-        label(svg, X[1] - 30, yi - 6, names[0][i], "tick");
+        const yi = y(i * b * c, b * c);
+        veja(0, koren, yi);
         for (let j = 0; j < b; j++) {
-          const yj = 10 + i * b * c * rowH + (j + 0.5) * c * rowH;
-          s("line", { x1: X[1], y1: yi, x2: X[2], y2: yj, class: "edge" }, svg);
+          const yj = y((i * b + j) * c, c);
+          veja(1, yi, yj);
           for (let q = 0; q < c; q++) {
-            const yq = 10 + (leaf + 0.5) * rowH;
-            s("line", { x1: X[2], y1: yj, x2: X[3], y2: yq, class: "edge" }, svg);
-            s("circle", { cx: X[3], cy: yq, r: 3.5, class: "pt fill-a" }, svg);
-            leaf++;
+            const yq = y((i * b + j) * c + q, 1);
+            veja(2, yj, yq);
+            ploscica(3, yq, names[2][q]);
           }
-          if (rowH > 12) label(svg, X[2] - 28, yj - 5, names[1][j], "tick small");
+          ploscica(2, yj, names[1][j]);
         }
-        s("circle", { cx: X[1], cy: yi, r: 5, class: "pt fill-b" }, svg);
+        ploscica(1, yi, names[0][i], barve[i]);
       }
-      svg.setAttribute("viewBox", `0 0 340 ${Math.max(120, 20 + total * rowH)}`);
+      s("circle", { cx: X[0], cy: koren, r: 5, class: "pt fill-text" }, svg);
+      svg.setAttribute("viewBox", `0 0 340 ${16 + total * vrsta}`);
       out.innerHTML = texBlock(`${a}\\cdot ${b}\\cdot ${c} = ${total}`) + `<p>Vsaka pot od korena do lista je ena obleka. Na vsaki stopnji se vsaka veja razcepi enako, zato število izidov dobimo z <b>množenjem</b> (pravilo produkta).</p>`;
     } else {
       const letters = "ABCDEF".slice(0, n).split("");
       let count, formula, name;
       if (order && rep) (count = n ** k), (formula = `n^k = ${n}^{${k}}`), (name = "variacije s ponavljanjem");
-      else if (order && !rep) (count = k > n ? 0 : fact(n) / fact(n - k)), (formula = k === n ? `P_{${n}} = ${n}!` : `V^{${k}}_{${n}} = \\frac{${n}!}{(${n}-${k})!}`), (name = k === n ? "permutacije" : "variacije brez ponavljanja");
+      else if (order && !rep) (count = k > n ? 0 : fact(n) / fact(n - k)), (formula = k === n ? `P_{${n}} = ${n}!` : k > n ? `V^{${k}}_{${n}}` : `V^{${k}}_{${n}} = \\frac{${n}!}{(${n}-${k})!}`), (name = k === n ? "permutacije" : "variacije brez ponavljanja");
       else if (!order && !rep) (count = choose(n, k)), (formula = `C^{${k}}_{${n}} = \\binom{${n}}{${k}}`), (name = "kombinacije brez ponavljanja");
       else (count = choose(n + k - 1, k)), (formula = `\\binom{n+k-1}{k} = \\binom{${n + k - 1}}{${k}}`), (name = "kombinacije s ponavljanjem");
       const list = [];
@@ -317,23 +328,22 @@ export function kombinatorika(el, { mode = "drevo" } = {}) {
         });
       };
       rec([], 0);
-      const cols = 8;
+      const cols = k > 5 ? 5 : k > 4 ? 6 : 8, sir = 320 / cols; // daljši nizi potrebujejo širše ploščice
       list.slice(0, 48).forEach((w, i) => {
-        const x = 12 + (i % cols) * 40, y = 20 + Math.floor(i / cols) * 34;
-        s("rect", { x, y, width: 36, height: 26, rx: 6, class: "shape fill-soft" }, svg);
-        label(svg, x + 18, y + 14, w, "lbl small");
+        const x = 12 + (i % cols) * sir, y = 20 + Math.floor(i / cols) * 34;
+        s("rect", { x, y, width: sir - 4, height: 26, rx: 6, class: "shape fill-soft" }, svg);
+        label(svg, x + sir / 2 - 2, y + 14, w, "lbl small");
       });
       svg.setAttribute("viewBox", `0 0 340 ${Math.max(60, 30 + Math.ceil(Math.min(48, list.length) / cols) * 34)}`);
       out.innerHTML = texBlock(`${formula} = ${count}`) +
-        `<p>Izbiramo ${k} od ${n} črk (${letters.join(", ")}): to so <b>${name}</b>. ${count > 48 ? `Prikazanih je prvih 48 od ${count}.` : ""}</p>
+        `<p>Izbiramo ${k} od ${n} ${n === 1 ? "črke" : "črk"} (${letters.join(", ")}): to so <b>${name}</b>. ${count > 48 ? `Prikazanih je prvih 48 od ${count}.` : ""}${count ? "" : "Brez ponavljanja ne moremo izbrati več črk, kot jih je na voljo."}</p>
          <p class="muted">${order ? "AB in BA sta različna izida." : "AB in BA sta isti izid, zato je možnosti manj."} ${rep ? "Ista črka se lahko ponovi (AA)." : ""}</p>`;
     }
   };
   layout(el, {
-    stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["drevo", "Drevo možnosti"], ["izbor", "Izbiranje"]], value: mode, onChange: (v) => ((mode = v), build()) })), svg],
-    controls: ctl,
+    stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["drevo", "Drevo možnosti"], ["izbor", "Izbiranje"]], value: mode, onChange: (v) => ((mode = v), build()) })), ctl, svg], // drsniki nad sliko, ker se njena višina spreminja
     out,
-    tryText: mode === "drevo" ? "Koliko različnih oblek dobiš s 4 majicami, 3 hlačami in 3 pari čevljev? Kaj se zgodi, ko dodaš en par čevljev?" : "Koliko je različnih dvojic predstavnikov razreda (vrstni red ni pomemben)? Koliko, če izbiraš predsednika in namestnika?",
+    tryText: mode === "drevo" ? "Koliko različnih oblek dobiš s 4 majicami, trojimi hlačami in 3 pari čevljev? Kaj se zgodi, ko dodaš en par čevljev?" : "Koliko je različnih dvojic predstavnikov razreda (vrstni red ni pomemben)? Koliko, če izbiraš predsednika in namestnika?",
   });
   build();
 }

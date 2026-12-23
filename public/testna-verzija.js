@@ -18,6 +18,14 @@ function set(v) {
   } catch {}
 }
 
+/** Ob menjavi pogleda (app.js showView): razprt seznam zavzame pol telefona, zato se zloži (UX-189). */
+export function zloziTestniPas() {
+  const list = document.getElementById("test-notice-list");
+  if (!list || list.hidden) return;
+  list.hidden = true;
+  document.querySelector("#test-notice .tn-more")?.setAttribute("aria-expanded", "false");
+}
+
 export function initTestNotice(items, { showView } = {}) {
   const box = document.getElementById("test-notice");
   const list = document.getElementById("test-notice-list");

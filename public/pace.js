@@ -1,6 +1,8 @@
 // Tempo izpisa odgovorov: besedilo se pokaže beseda za besedo z berljivo hitrostjo
 // in kratkim premorom po vsakem stavku in odstavku. Formule ($...$) se pokažejo v celoti.
 
+import { jeOs } from "./stopnja.js";
+
 // cps = znaki na sekundo; sentence/para = premor v ms po stavku/odstavku.
 export const PACES = {
   zelo_pocasi: { label: "Zelo počasi", cps: 9, sentence: 1400, para: 2200 },
@@ -9,7 +11,14 @@ export const PACES = {
   hitro: { label: "Hitro", cps: 45, sentence: 150, para: 300 },
   takoj: { label: "Takoj (brez animacije)", cps: 0, sentence: 0, para: 0 },
 };
-export const DEFAULT_PACE = "pocasi";
+
+/**
+ * Hitrost izpisa za profil: lastna izbira v Nastavitvah (shranjena na napravi), sicer po stopnji (j, 23. 12. 2026,
+ * UX-122): srednja šola in faks »Srednje«, osnovna šola in neznana stopnja »Počasi«.
+ * @param {string|null} izbrana shranjena izbira (ključ PACES) ali null
+ * @param {object|null} ucenec profil učenca
+ */
+export const hitrostIzpisa = (izbrana, ucenec) => (Object.hasOwn(PACES, izbrana || "") ? izbrana : jeOs(ucenec) ? "pocasi" : "srednje");
 
 /**
  * Naslednji kos besedila od mesta `pos`: presledki + ena beseda ali cela formula.
@@ -61,6 +70,19 @@ export function nextChunk(text, pos, final = false) {
   return { end: i, pause };
 }
 
+// Dolžina, kot jo učenec bere: zapis formule je precej daljši od izrisa (»\\frac{3n+1}{2n+1}« → »3n+12n+1«), zato je
+// izpis po formuli prej miroval do 15 s (UX-122). Formula čaka največ sekundo.
+const FORMULA_MS = 1000;
+export function beriDolzina(kos, cps) {
+  let formule = 0;
+  const besedilo = kos.replace(/\$\$?([^$]*)\$\$?/g, (_, tex) => {
+    const izris = tex.replace(/\\(?:left|right|displaystyle|quad|qquad|,|;|!|text|mathrm|frac|dfrac|tfrac|sqrt)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\\\s&]/g, "");
+    formule += Math.min(izris.length, (cps * FORMULA_MS) / 1000);
+    return "";
+  });
+  return Math.round(besedilo.replace(/[*_`#]+|\s+(?=\s)|-{3,}/g, "").length + formule);
+}
+
 /** Zamik (ms) po prikazu kosa dolžine `len` z danim premorom. */
 export function chunkDelay(pace, len, pause) {
   if (!pace.cps) return 0;
@@ -102,7 +124,7 @@ export function createPacer(pace, paint, { setTimer = setTimeout, clearTimer = c
       finishIfDone();
       return; // počakamo na nove znake
     }
-    const len = c.end - shown;
+    const len = beriDolzina(raw.slice(shown, c.end), pace.cps);
     shown = c.end;
     paint(raw.slice(0, shown));
     if (finishIfDone()) return;

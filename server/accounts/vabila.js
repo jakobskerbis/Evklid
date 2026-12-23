@@ -30,10 +30,11 @@ export function ensureInviteUses(db) {
     used_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`);
 }
-export function inviteUsed(db, code) {
+export const inviteUsed = (db, code) => inviteHashUsed(db, inviteHash(code));
+export function inviteHashUsed(db, hash) {
   if (!db) return false;
   try {
-    return !!db.prepare("SELECT 1 FROM pilot_vabila WHERE code_hash = ?").get(inviteHash(code));
+    return !!db.prepare("SELECT 1 FROM pilot_vabila WHERE code_hash = ?").get(hash);
   } catch {
     return false; // brez računov tabele ni
   }

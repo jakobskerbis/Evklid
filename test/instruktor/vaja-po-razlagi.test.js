@@ -93,7 +93,10 @@ test("odjemalec: gumb »Podobna naloga« odpre temo v Vadnici in začne vajo; pr
   assert.match(odpri, /if \(x\.kind === "practice"\) return D\.openPractice\(x\.id\);/);
   const app = fs.readFileSync(new URL("../../public/app.js", import.meta.url), "utf8");
   const vrstica = app.split("\n").find((l) => /^\s*openPractice: \(id\) =>/.test(l)) || "";
-  for (const del of ['setBack("path")', "openTopic(id)", "nextPractice()"]) assert.ok(vrstica.includes(del), del);
+  for (const del of ['setBack("path")', "vadiTemo(id)"]) assert.ok(vrstica.includes(del), del);
+  const vadnica = fs.readFileSync(new URL("../../public/vadnica.js", import.meta.url), "utf8");
+  const vadi = vadnica.slice(vadnica.indexOf("async function vadiTemo(id)")).split("\n}\n")[0];
+  for (const del of ["openTopic(id)", "nextPractice()"]) assert.ok(vadi.includes(del), del);
   assert.match(fs.readFileSync(new URL("../../public/i18n/sl.js", import.meta.url), "utf8"), /"vr\.vaja": "Podobna naloga"/);
   for (const l of ["en", "de", "hr", "it", "hu"]) assert.ok(JSON.parse(fs.readFileSync(new URL(`../../public/i18n/ui/${l}.json`, import.meta.url), "utf8"))["vr.vaja"], l);
 });

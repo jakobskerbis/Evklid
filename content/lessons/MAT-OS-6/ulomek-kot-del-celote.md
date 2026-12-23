@@ -12,7 +12,7 @@ Isto vprašanje te čaka v trgovini: »polovična cena«, »četrt kilograma sir
 
 ## Razlaga
 
-**1. Mamljiva napaka: »štirje kosi so četrtine«.** Prodajalka v pekarni razreže pito na $4$ kose, enega pa precej večjega od drugih. Ali je vsak kos četrtina pite? Veliko ljudi reče da, saj so kosi štirje. Pa ni res: veliki kos je več kot četrtina, majhni manj. O četrtinah govorimo šele, ko celoto razdelimo na **enake dele**. Celota je lahko karkoli: pita, ura, meter ali skupina $20$ učencev. Del dobi ime po tem, na koliko enakih delov smo razdelili celoto:
+**1. Mamljiva napaka: »štirje kosi so četrtine«.** Prodajalka v pekarni razreže pito na $4$ kose, enega pa precej večjega od drugih. Ali je vsak kos četrtina pite? Veliko ljudi reče da, saj so kosi štirje. Pa ni res: veliki kos je več kot četrtina, najmanjši pa manj. O četrtinah govorimo šele, ko celoto razdelimo na **enake dele**. Celota je lahko karkoli: pita, ura, meter ali skupina $20$ učencev. Del dobi ime po tem, na koliko enakih delov smo razdelili celoto:
 
 | število delov | ime dela | zapis |
 |---|---|---|
@@ -207,7 +207,7 @@ Predstavljaj si egipčanskega pisarja, ki mora tri hlebce kruha razdeliti med š
 
 Zato vsak hlebec razreže na štiri **enake** dele. Iz treh hlebcev dobi $3 \cdot 4 = 12$ četrtin. Vsak delavec vzame $12 : 4 = 3$ četrtine, to je $\dfrac{3}{4}$ hlebca. Vsi dobijo enako in nič ne ostane.
 
-Pisar pri tem opazi še nekaj: vsak delavec dobi toliko, kolikor je $3 : 4$. Ulomkova črta torej pomeni tudi deljenje, ki se ne izide brez ostanka. Svoj delež bi pisar zapisal kot »polovica in četrtina hlebca«, mi pa pišemo krajše: $\dfrac{3}{4}$.
+Pisar pri tem opazi še nekaj: vsak delavec dobi toliko, kolikor je $3 : 4$. Ulomkova črta torej pomeni tudi deljenje, tudi takrat, ko se ne izide brez ostanka. Svoj delež bi pisar zapisal kot »polovica in četrtina hlebca«, mi pa pišemo krajše: $\dfrac{3}{4}$.
 
 ## Drugače: Korak za korakom s številkami
 

@@ -651,7 +651,8 @@ const vidno = (el) => !!el.offsetParent || getComputedStyle(el).position === "fi
 function placeBubble(gladko = false) {
   const size = 56;
   const a = area();
-  const pref = bstate.side === "left" ? "left" : "right";
+  // Brez izbire učenca: na strani, kjer se vrstice končajo (arabščina levo).
+  const pref = (bstate.side || (document.documentElement.dir === "rtl" ? "left" : "right")) === "left" ? "left" : "right";
   const banners = [...document.querySelectorAll(BANNERS)].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 0);
   // Visok pas (npr. razprt seznam »Kaj še ne deluje«): mehurček ostane vsaj na dnu zaslona, ne pod njim.
   const lo = Math.min(Math.max(a.top, ...banners.map((r) => r.bottom)) + 8, Math.max(a.top + 8, a.bottom - size - 8));
@@ -706,7 +707,9 @@ function placeBubble(gladko = false) {
   // Če ga ni mogoče postaviti niti tako, se mehurček skrije (inštruktor ostane v zavihkih).
   const covers = !!spot && !prost && controls.some((r) => hit(r, xOf(spot.side), spot.y));
   let jez = null;
-  if (!away && (window.innerHeight < NIZEK || !spot || covers)) {
+  // Na telefonu gre besedilo čez vso širino, zato je okrogel mehurček vedno na njem: tam je vselej jeziček (UX-180).
+  const branje = sheetMode() && window.innerWidth <= 760;
+  if (!away && (window.innerHeight < NIZEK || !spot || covers || branje)) {
     jez = find(rectsJez.concat(allControls.filter((r) => r.width > 0)), JEZICEK);
     if (!jez) away = true;
   }
@@ -835,7 +838,9 @@ function dismissBubble() {
 function openChat() {
   unread = 0;
   hidePreview();
-  if (!openWindow("chat")) ctx.showView("chat");
+  // Ležeč telefon: v listu bi za sporočila ostalo le ~48 px (UX-124), zato klepet čez cel zaslon; ← in Nazaj vrneta na isti
+  // zaslon, tudi v odprto lekcijo.
+  if ((sheetMode() && window.innerHeight < NIZEK) || !openWindow("chat")) ctx.klepetCez();
   refreshBubble();
 }
 

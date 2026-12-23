@@ -76,7 +76,7 @@ $$a_n = A \cdot 2^n + B \cdot (-1)^n$$
 
 Iz $a_0 = 1$ dobimo $A + B = 1$, iz $a_1 = 1$ pa $2A - B = 1$. Torej $A = \frac{2}{3}$, $B = \frac{1}{3}$ in $a_n = \frac{2^{n+1} + (-1)^n}{3}$. Za $n = 6$: $\frac{128 + 1}{3} = 43$, kot v tabeli.
 
-Splošno pravilo. Za **linearno rekurzijo drugega reda** $a_{n+2} = b\,a_{n+1} + c\,a_n$ zapišemo **karakteristično enačbo** $r^2 = br + c$. Če ima različni ničli $r_1$ in $r_2$, je $a_n = A r_1^{\,n} + B r_2^{\,n}$; konstanti $A$ in $B$ določita prva dva člena. (Pri dvojni ničli $r$ je $a_n = (A + Bn)\,r^n$.) Rekurzijo za potenčne vsote $s_n = x_1^n + x_2^n$, torej $s_n = e_1 s_{n-1} - e_2 s_{n-2}$ z $e_1 = x_1 + x_2$ in $e_2 = x_1 x_2$, že poznaš iz Vietovih formul: ničli njene karakteristične enačbe sta ravno $x_1$ in $x_2$.
+Splošno pravilo. Za **linearno rekurzijo drugega reda** $a_{n+2} = b\,a_{n+1} + c\,a_n$ zapišemo **karakteristično enačbo** $r^2 = br + c$. Če ima različni ničli $r_1$ in $r_2$, je $a_n = A r_1^{\,n} + B r_2^{\,n}$; konstanti $A$ in $B$ določita prva dva člena. (Pri dvojni ničli $r \ne 0$ je $a_n = (A + Bn)\,r^n$.) Rekurzijo za potenčne vsote $s_n = x_1^n + x_2^n$, torej $s_n = e_1 s_{n-1} - e_2 s_{n-2}$ z $e_1 = x_1 + x_2$ in $e_2 = x_1 x_2$, že poznaš iz Vietovih formul: ničli njene karakteristične enačbe sta ravno $x_1$ in $x_2$.
 
 **Slika 3: indukcija kot veriga skokov.** Formulo smo uganili iz tabele. Da velja za *vse* $n$, dokažemo z indukcijo. Predstavljaj si naravna števila kot točke na premici.
 

@@ -17,7 +17,7 @@
   --accent-text: #ffffff;
   --hero-a: #2353d1;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
   --hero-b: #3563dc;
-  --gold: #f5a524;
+  --gold: #f5a524; --gold-ink: #2b1d00;
   --gold-text: #975800; /* zlato za besedilo na svetli podlagi (kontrast 5,7 : 1, WCAG 1.4.3) */
   --user-bubble: var(--accent);
   --user-text: #ffffff;
@@ -350,10 +350,10 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 0.92rem; }
-.form input, .form select, input[type="date"], .inline input {
+.form input, .form select, input[type="date"], .inline input, .fc-form textarea {
   font-weight: 600; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); min-height: 44px;
 }
-.form input:focus, .form select:focus { border-color: var(--accent); outline: none; }
+.form input:focus, .form select:focus, .fc-form textarea:focus { border-color: var(--accent); outline: none; }
 /* Izbire in potrditvena polja nimajo roba, ki bi pokazal fokus: obroba ostane (»Za koga je profil?«, pregled 1. 12.). */
 .form input:is([type="radio"], [type="checkbox"]):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* Brez min-height polj obrazca: obroba fokusa objame izbiro, ne visokega ozkega pravokotnika (cilj dotika je vrstica oznake). */
@@ -708,7 +708,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .lg svg.i { width: 18px; height: 18px; padding: 3px; border-radius: 50%; color: #fff; }
 .lg.mastered svg.i { background: var(--ok); }
 .lg.learning svg.i { background: var(--accent); }
-.lg.due svg.i { background: var(--gold); }
+.lg.due svg.i { background: var(--gold); color: var(--gold-ink); }
 
 .unit { padding: 20px 20px 16px; }
 .unit-head { display: flex; align-items: center; gap: 14px; }
@@ -738,7 +738,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .node-dot svg.i { width: 22px; height: 22px; }
 .node.mastered .node-dot { background: var(--ok); color: #fff; box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--ok) 60%, #000); }
 .node.learning .node-dot { background: var(--accent); color: var(--accent-text); box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--accent) 60%, #000); }
-.node.due .node-dot { background: var(--gold); color: #fff; box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--gold) 60%, #000); }
+.node.due .node-dot { background: var(--gold); color: var(--gold-ink); box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--gold) 60%, #000); }
 .node.new .node-dot { background: var(--surface); color: var(--accent); border-color: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-soft); }
 .node.current .node-dot { animation: pulse 1.8s ease-in-out infinite; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
@@ -764,7 +764,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .unit-actions:empty { display: none; }
 
 /* ---------- tema in naloge ---------- */
-.back { margin: -6px 0 10px -6px; }
+.back { margin: -6px 0 10px -6px; text-align: start; }
 .topic-head .goals { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .topic-head .goals svg.i { color: var(--accent); margin-top: 3px; }
 .topic-head .ahead-hint { margin: 12px 0 0; }
@@ -810,12 +810,21 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .choice .katex { white-space: nowrap; }
 .choice { min-height: 56px; font-size: 1.08rem; font-weight: 700; border: 2px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); box-shadow: 0 var(--press) 0 var(--border); transition: transform 0.08s; }
 .choice:hover { border-color: var(--accent); }
+/* Izbrana napačna in pravilna možnost po »Preveri« (naloga-ux.js oznaciIzbiro): barva in znak, ne samo barva. */
+.choices .choice:is(.bad, .right, .izbrana) { opacity: 1; }
+.choices .choice.izbrana { border-color: var(--accent); }
+.choices .choice.bad { border-color: var(--danger); background: var(--danger-bg); }
+.choices .choice.right { border-color: var(--ok); background: var(--ok-bg); }
+.choices .choice.bad::after { content: "\00a0✕"; color: var(--danger); }
+.choices .choice.right::after { content: "\00a0✓"; color: var(--ok); }
+.nalozi-napaka { scroll-margin-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.nalozi-napaka .actions { margin: 0; }
 .choice:active { transform: translateY(calc(var(--press) * 0.66)); box-shadow: 0 calc(var(--press) / 3) 0 var(--border); }
 .feedback { scroll-margin-bottom: calc(var(--pad-h, 0px) + 16px); margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .feedback:empty { display: none; }
 .fb { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-sm); padding: 12px 14px; font-weight: 600; }
 .fb > svg.i { width: 22px; height: 22px; margin-top: 1px; }
-.fb > span, .fb > div { flex: 1; }
+.fb > span, .fb > div { flex: 1; min-width: 0; }
 .check-wait > div { display: grid; gap: 8px; }
 /* Vrstica napredka pri preverjanju nad 2 s (app.js checkBar); enako v aplikaciji (practice.tsx). */
 .check-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden; }
@@ -888,7 +897,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .example .fb.hint { margin-top: 10px; }
 .result { margin-top: 8px; text-align: center; }
 .result.celebrate { background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 14%, var(--surface)), var(--surface)); animation: pop 0.4s ease; }
-.result-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: #fff; margin-bottom: 8px; animation: pop 0.5s ease; }
+.result-icon { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); margin-bottom: 8px; animation: pop 0.5s ease; }
 .result-icon svg.i { width: 32px; height: 32px; }
 .suggest { border-color: var(--gold); }
 .suggest h2 { display: flex; align-items: center; gap: 8px; }
@@ -1134,7 +1143,7 @@ body.pad-open #view-topic { padding-bottom: calc(var(--pad-h, 0px) + 20px); }
 .modes .m-sub { font-size: 0.8rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
 .modes .badge, .tabbar .badge {
   position: absolute; top: -6px; right: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
-  background: var(--gold); color: #fff; font-size: 0.75rem; line-height: 20px; text-align: center; font-weight: 900; border: 2px solid var(--surface);
+  background: var(--gold); color: var(--gold-ink); font-size: 0.75rem; line-height: 20px; text-align: center; font-weight: 900; border: 2px solid var(--surface);
 }
 @media (max-width: 520px) {
   /* Telefon: štirje načini v mreži 2 × 2, ikona levo od imena. */
@@ -1327,10 +1336,11 @@ body.onboarding .tabs, body.onboarding .tabbar, body.onboarding #modebar, body.o
 /* Lestev namigov in prepoznana napaka pri nalogi */
 .hint-row { display: flex; margin-top: 8px; }
 .hint-box:empty { display: none; }
-.hint-box { display: grid; gap: 8px; margin-top: 10px; }
+.hint-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
 .hint-box .task-data { margin-top: 8px; }
 .hint-box .formula-body { margin-top: 6px; }
 .fb.mistake > svg.i { color: var(--accent); }
+.fb.hint > div > p { margin: 4px 0 0; }
 
 /* ---------- števec porabe AI (samo skrbnik, public/usage-meter.js) ---------- */
 .stat.usage-meter { border: 0; cursor: pointer; color: var(--text); font: inherit; font-weight: 800; font-size: 0.92rem; }

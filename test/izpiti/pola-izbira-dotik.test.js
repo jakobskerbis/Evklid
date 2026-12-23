@@ -76,8 +76,8 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   const pressed = (part) => page.$$eval(`[data-op="${part}"] [data-op-ch]`, (bs) => bs.map((b) => b.getAttribute("aria-pressed") === "true"));
 
   await page.evaluate(() => window.odpri());
-  // Med reševanjem ni rešitev ne gumba za posamezno rešitev ne »Imam prav«.
-  assert.equal(await page.locator(".op .op-sol, .op [data-op-show], .op [data-op-got]").count(), 0, "rešitve so samo na koncu");
+  // Med reševanjem ni rešitev ne gumba za posamezno rešitev ne točk.
+  assert.equal(await page.locator(".op .op-sol, .op [data-op-show], .op .op-pick").count(), 0, "rešitve so samo na koncu");
   assert.equal(await page.locator(".op [data-op-finish]").count(), 1);
   // Vsaka možnost je gumb, dovolj velik za prst.
   for (const h of await page.$$eval(".op [data-op-ch]", (bs) => bs.map((b) => b.getBoundingClientRect().height))) assert.ok(h >= 44, `višina možnosti ${h}`);
@@ -104,20 +104,29 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   assert.deepEqual(await pressed("1a"), [false, false, true, false]);
   assert.equal(await page.locator(".op .op-sol").count(), 0);
 
-  // Preveri rešitve: vse rešitve hkrati, 1a pravilno (2 t.), 1b in 1c z »Imam prav«.
+  // Preveri rešitve: vse rešitve hkrati, 1a pravilno (2 t.), 1b in 1c z izbirnikom točk pod rešitvijo (UX-152).
   await page.tap("[data-op-finish]");
   assert.equal(await page.locator(".op .op-sol").count(), 3);
   assert.equal(await page.locator('[data-op="1a"] .op-ch.prav').count(), 1);
   assert.equal(await page.locator('[data-op="1a"] .op-izid.prav').count(), 1);
-  assert.equal(await page.locator('[data-op="1a"] [data-op-got]').count(), 0, "izbirni del z enim odgovorom se oceni sam");
+  assert.equal(await page.locator('[data-op="1a"] .op-pick').count(), 0, "izbirni del z enim odgovorom se oceni sam");
   assert.equal(await page.locator('[data-op="1b"] .op-ch.narobe').count(), 1, "napačno izbrana možnost je označena");
   assert.equal(await page.locator('[data-op="1b"] .op-ch.prav').count(), 2);
-  assert.equal(await page.locator("[data-op-got]").count(), 2);
+  assert.equal(await page.locator(".op-pick").count(), 2);
+  assert.deepEqual(await page.$$eval('[data-op="1b"] [data-sim-pt]', (bs) => bs.map((b) => b.textContent)), ["0", "1", "2"], "od 0 do točk dela");
+  assert.ok(await page.$eval('[data-op="1b"]', (li) => !!(li.querySelector(".op-sol").compareDocumentPosition(li.querySelector(".op-pick")) & Node.DOCUMENT_POSITION_FOLLOWING)), "točke so pod rešitvijo");
   assert.match(await page.textContent(".op-score"), /^\s*2 \/ 5 /);
   // Po koncu se izbira ne spreminja.
   await page.tap('[data-op="1a"] [data-op-ch="0"]', { force: true });
   assert.deepEqual(await pressed("1a"), [false, false, true, false]);
-  await page.tap('[data-op="1c"] [data-op-got]');
+  // Del točk: 1 od 2; drugi dotik na isto število oceno pobriše.
+  await page.tap('[data-op="1b"] [data-sim-pt="1"]');
+  assert.match(await page.textContent(".op-score"), /^\s*3 \/ 5 /);
+  assert.deepEqual(await page.evaluate(() => window.shranjeno["1b"]), 1);
+  await page.tap('[data-op="1b"] [data-sim-pt="1"]');
+  assert.equal(await page.locator('[data-op="1b"] [aria-pressed="true"][data-sim-pt]').count(), 0);
+  await page.tap('[data-op="1b"] [data-sim-pt="0"]');
+  await page.tap('[data-op="1c"] [data-sim-pt="1"]');
   assert.match(await page.textContent(".op-score"), /^\s*3 \/ 5 /);
   await page.evaluate(() => window.zapri());
   assert.deepEqual(
@@ -129,7 +138,7 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
     ],
     "ob koncu vsi deli; izbirni z izbiro (strežnik jo oceni sam)",
   );
-  assert.deepEqual(await page.evaluate(() => window.shranjeno), { "1a": true, "1c": true, _izb: { "1a": [2], "1b": [0, 1] }, _konec: true });
+  assert.deepEqual(await page.evaluate(() => window.shranjeno), { "1a": true, "1b": 0, "1c": true, _izb: { "1a": [2], "1b": [0, 1] }, _konec: true });
 
   // Ponovno odprta pola je preverjena; »Reši znova« (dvakrat) pobriše izbiro in točke.
   await page.evaluate(() => window.odpri());
@@ -137,7 +146,7 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   await page.tap("[data-op-redo]");
   assert.equal(await page.locator(".op .op-sol").count(), 3, "prvi pritisk samo vpraša");
   await page.tap("[data-op-redo]");
-  assert.equal(await page.locator(".op .op-sol, .op [data-op-got]").count(), 0);
+  assert.equal(await page.locator(".op .op-sol, .op .op-pick").count(), 0);
   assert.deepEqual(await pressed("1a"), [false, false, false, false]);
   assert.deepEqual(await page.evaluate(() => window.shranjeno), {});
   await page.evaluate(() => window.zapri());
@@ -146,12 +155,17 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   await page.evaluate(() => (window.shranjeno = { "1c": true }));
   await page.evaluate(() => window.odpri());
   assert.equal(await page.locator(".op .op-sol").count(), 3);
-  assert.equal(await page.isChecked('[data-op="1c"] [data-op-got]'), true);
+  assert.equal(await page.locator('[data-op="1c"] [data-sim-pt="1"][aria-pressed="true"]').count(), 1, "stara oznaka so polne točke");
   await page.evaluate(() => window.zapri());
-  // Stara oznaka pri izbirnem delu brez izbire: ostane kljukica (točke se ujemajo, učenec jo lahko odznači).
+  // Polovica točk (1 od 2) šteje kot znan del, enako kot v poskusnem izpitu.
+  await page.evaluate(() => window.odpri());
+  await page.tap('[data-op="1b"] [data-sim-pt="1"]');
+  await page.evaluate(() => window.zapri());
+  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1b", ok: true }]);
+  // Stara oznaka pri izbirnem delu brez izbire: ostanejo polne točke (učenec jih lahko popravi).
   await page.evaluate(() => (window.shranjeno = { "1a": true }));
   await page.evaluate(() => window.odpri());
-  assert.equal(await page.isChecked('[data-op="1a"] [data-op-got]'), true);
+  assert.equal(await page.locator('[data-op="1a"] [data-sim-pt="2"][aria-pressed="true"]').count(), 1);
   assert.equal(await page.locator('[data-op="1a"] .op-izid').count(), 0);
   await page.evaluate(() => window.zapri());
 

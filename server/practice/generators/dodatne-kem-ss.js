@@ -892,6 +892,10 @@ const BL_RX = [
   ["HF + NH3 -> F^- + NH4^+", 0, 1, 3, 2], ["HCl + NH3 -> NH4^+ + Cl^-", 0, 1, 2, 3], ["CH3COOH + NH3 -> CH3COO^- + NH4^+", 0, 1, 3, 2],
 ];
 const AMPH = [["H2O", "A"], ["HCO3^-", "A"], ["H2PO4^-", "A"], ["HPO4^2-", "A"], ["HS^-", "A"], ["HSO3^-", "A"], ["Cl^-", "N"], ["NH4^+", "K"], ["CO3^2-", "B"], ["SO4^2-", "N"], ["H3O^+", "K"], ["NO3^-", "N"], ["PO4^3-", "B"], ["Na^+", "N"], ["CH3COO^-", "B"], ["S^2-", "B"]];
+// topnost pri 20–25 °C (največja koncentracija, ki je še raztopina): Ca(OH)₂ 0,02 mol/L, Ba(OH)₂ 0,2 mol/L, benzojska kislina
+// 0,03 mol/L, CuSO₄ 1,3 mol/L, KNO₃ 2,8 mol/L, glukoza 3 mol/L, NaCl 5,4 mol/L
+const NAJVEC_BAZE = { "Ca(OH)2": 0.02, "Ba(OH)2": 0.1 };
+const NAJVEC_SOLI = { CuSO4: 1.2, KNO3: 2.5, glukoze: 2.5, NaCl: 5 };
 const STRONG_BASES = [["NaOH", "natrijevega hidroksida", 1], ["KOH", "kalijevega hidroksida", 1], ["Ca(OH)2", "kalcijevega hidroksida", 2], ["Ba(OH)2", "barijevega hidroksida", 2], ["LiOH", "litijevega hidroksida", 1]];
 
 const genKislineBaze = {
@@ -928,8 +932,10 @@ const genKislineBaze = {
     }
     if (r.next() < 0.5) {
       const [F, gen, z] = r.pick(STRONG_BASES);
-      const e = r.int(1, 3);
-      const c = roundHalfUp(r.dec(1, 9.9, 1) * 10 ** -e, e + 1);
+      let e = r.int(1, 3);
+      const m = r.dec(1, 9.9, 1);
+      while (m * 10 ** -e > (NAJVEC_BAZE[F] ?? 1)) e++;
+      const c = roundHalfUp(m * 10 ** -e, e + 1);
       const cOH = z * c;
       const pOH = -log10(cOH);
       const pH = 14 - pOH;
@@ -962,7 +968,14 @@ const genKislineBaze = {
 // ---------- šibke kisline in baze ----------
 // [formula, ime, mantisa K_a, eksponent]
 const WEAK_ACIDS = [["CH3COOH", "etanojske kisline", 1.8, -5], ["HCOOH", "metanojske kisline", 1.8, -4], ["HF", "fluorovodikove kisline", 6.8, -4], ["HCN", "cianovodikove kisline", 6.2, -10], ["HNO2", "dušikove(III) kisline", 4.5, -4], ["HClO", "klorove(I) kisline", 3.0, -8], ["C6H5COOH", "benzojske kisline", 6.3, -5]];
+// benzojska kislina je slabo topna, zato njena koncentracija ne sme biti večja od 0,02 mol/L
+const topnaKislina = (F, c) => (F !== "C6H5COOH" ? c : c > 0.1 ? 0.02 : 0.01);
 const kTex = (m, e) => `${tx(m, 1)} \\cdot 10^{${e}}`;
+// štiri veljavna mesta, da se da iz prikazane vrednosti izračunati odgovor (0,000004 bi dalo drug pH)
+const veljavna = (x) => {
+  const e = Math.floor(log10(x));
+  return x >= 0.001 ? tx(x, 3 - e) : `${tx(x / 10 ** e, 3)} \\cdot 10^{${e}}`;
+};
 const BUFFERS = [["CH3COOH", "CH3COONa", "etanojske kisline", "natrijevega etanoata", 4.74], ["HCOOH", "HCOONa", "metanojske kisline", "natrijevega metanoata", 3.74], ["NH4Cl", "NH3", "amonijevega klorida", "amoniaka", 9.25], ["NaH2PO4", "Na2HPO4", "natrijevega dihidrogenfosfata", "natrijevega hidrogenfosfata", 7.21]];
 
 const genSibke = {
@@ -998,7 +1011,7 @@ const genSibke = {
       );
     }
     if (level === 2) {
-      const c = r.pick([0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5]);
+      const c = topnaKislina(F, r.pick([0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5]));
       if (r.next() < 0.6) {
         const h = Math.sqrt(Ka * c);
         const pH = -log10(h);
@@ -1007,17 +1020,17 @@ const genSibke = {
           num(pH, null, 2, [[-log10(c), "To bi veljalo za močno kislino; šibka kislina protolizira le delno."], [-log10(Ka * c), "Si pozabil koreniti? c(H₃O⁺) = √(K_a · c)."]]),
           "Za šibko kislino velja $c(\\mathrm{H_3O^+}) \\approx \\sqrt{K_a \\cdot c}$; nato izračunaj pH.",
           [`K_a = ${kTex(m, e)}`, dat("c", tx(c), "mol/L")], ["\\mathrm{pH}"], ["c(\\mathrm{H_3O^+}) = \\sqrt{K_a \\cdot c}", "\\mathrm{pH} = -\\log c(\\mathrm{H_3O^+})"],
-          [`$c(\\mathrm{H_3O^+}) = \\sqrt{${kTex(m, e)} \\cdot ${tx(c)}} \\approx ${tx(h, 6)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pH} = -\\log ${tx(h, 6)} ${res(pH, 2)}$`]
+          [`$c(\\mathrm{H_3O^+}) = \\sqrt{${kTex(m, e)} \\cdot ${tx(c)}} \\approx ${veljavna(h)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pH} = -\\log(${veljavna(h)}) ${res(pH, 2)}$`]
         );
       }
       const al = Math.sqrt(Ka / c) * 100;
       const d = al < 1 ? 3 : 2;
       return mk(
-        `Kolikšna je stopnja protolize $${sp(F)}$ v raztopini s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$, če je $K_a = ${kTex(m, e)}$? Rezultat v odstotkih ${ROUND[d]}.`,
+        `Kolikšna je stopnja protolize $${sp(F)}$ v raztopini s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$, če je $K_a = ${kTex(m, e)}$? Uporabi približek za šibke kisline. Rezultat v odstotkih ${ROUND[d]}.`,
         num(al, "%", d, [[(Ka / c) * 100, "Si pozabil koreniti? α = √(K_a / c)."], [Math.sqrt(Ka * c) * 100, "Stopnja protolize je √(K_a / c), ne √(K_a · c)."]]),
         "Stopnja protolize je delež molekul kisline, ki oddajo proton: $\\alpha = \\dfrac{c(\\mathrm{H_3O^+})}{c}$.",
         [`K_a = ${kTex(m, e)}`, dat("c", tx(c), "mol/L")], ["\\alpha"], ["\\alpha = \\sqrt{\\dfrac{K_a}{c}}"],
-        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${tx(al / 100, 6)}$`, `$\\alpha ${res(al, d, "\\%")}$`]
+        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${veljavna(al / 100)}$`, `$\\alpha ${res(al, d, "\\%")}$`]
       );
     }
     const kind = r.int(0, 2);
@@ -1043,22 +1056,22 @@ const genSibke = {
       const pOH = -log10(oh);
       const pH = 14 - pOH;
       return mk(
-        `Izračunaj pH raztopine ${gB} ($${sp(B)}$) s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ pri $25\\ {}^\\circ\\mathrm{C}$. Konstanta bazičnosti je $K_b = ${kTex(mb, eb)}$. ${zaokr(2)}`,
+        `Izračunaj pH raztopine ${gB} ($${sp(B)}$) s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ pri $25\\ {}^\\circ\\mathrm{C}$. Konstanta bazičnosti je $K_b = ${kTex(mb, eb)}$. Uporabi približek za šibke baze. ${zaokr(2)}`,
         num(pH, null, 2, [[pOH, "To je pOH; pH = 14 − pOH."], [14 + log10(c), "To bi veljalo za močno bazo; šibka baza protolizira le delno."], [-log10(oh), "To je pOH; pretvori v pH."]]),
         "Za šibko bazo velja $c(\\mathrm{OH^-}) \\approx \\sqrt{K_b \\cdot c}$; izračunaj pOH in nato pH.",
         [`K_b = ${kTex(mb, eb)}`, dat("c", tx(c), "mol/L")], ["\\mathrm{pH}"], ["c(\\mathrm{OH^-}) = \\sqrt{K_b \\cdot c}", "\\mathrm{pOH} = -\\log c(\\mathrm{OH^-})", "\\mathrm{pH} = 14 - \\mathrm{pOH}"],
-        [`$c(\\mathrm{OH^-}) = \\sqrt{${kTex(mb, eb)} \\cdot ${tx(c)}} \\approx ${tx(oh, 6)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pOH} = -\\log ${tx(oh, 6)} \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
+        [`$c(\\mathrm{OH^-}) = \\sqrt{${kTex(mb, eb)} \\cdot ${tx(c)}} \\approx ${veljavna(oh)}\\ \\mathrm{mol/L}$`, `$\\mathrm{pOH} = -\\log(${veljavna(oh)}) \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
       );
     }
-    const c = r.pick([0.01, 0.05, 0.1, 0.2, 0.5]);
+    const c = topnaKislina(F, r.pick([0.01, 0.05, 0.1, 0.2, 0.5]));
     const pHm = roundHalfUp(-log10(Math.sqrt(Ka * c)), 2);
     const pKa = 2 * pHm + log10(c);
     return mk(
-      `${name} ${g(name, "je izmeril", "je izmerila")} pH raztopine šibke kisline $${sp(F)}$ s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$: $\\mathrm{pH} = ${tx(pHm, 2)}$. Izračunaj $\\mathrm{p}K_a$ kisline. ${zaokr(2)}`,
+      `${name} ${g(name, "je izmeril", "je izmerila")} pH raztopine šibke kisline $${sp(F)}$ s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$: $\\mathrm{pH} = ${tx(pHm, 2)}$. Izračunaj $\\mathrm{p}K_a$ kisline. Uporabi približek za šibke kisline. ${zaokr(2)}`,
       num(pKa, null, 2, [[pHm, "pK_a ni enak pH; pH je odvisen tudi od koncentracije."], [2 * pHm, "Upoštevaj še koncentracijo kisline: K_a = c(H₃O⁺)² / c."], [pHm + log10(c), "Koncentracija H₃O⁺ nastopa v izrazu za K_a na kvadrat."]]),
       "Iz pH izračunaj $c(\\mathrm{H_3O^+})$, nato $K_a = \\dfrac{c(\\mathrm{H_3O^+})^2}{c}$ in $\\mathrm{p}K_a$.",
       [dat("c", tx(c), "mol/L"), `\\mathrm{pH} = ${tx(pHm, 2)}`], ["\\mathrm{p}K_a"], ["c(\\mathrm{H_3O^+}) = 10^{-\\mathrm{pH}}", "K_a = \\dfrac{c(\\mathrm{H_3O^+})^2}{c}", "\\mathrm{p}K_a = -\\log K_a"],
-      [`$c(\\mathrm{H_3O^+}) = 10^{-${tx(pHm, 2)}} \\approx ${tx(10 ** -pHm, 6)}\\ \\mathrm{mol/L}$`, `$K_a = \\dfrac{(${tx(10 ** -pHm, 6)})^2}{${tx(c)}}$`, `$\\mathrm{p}K_a = 2 \\cdot ${tx(pHm, 2)} + \\log ${tx(c)} ${res(pKa, 2)}$`]
+      [`$c(\\mathrm{H_3O^+}) = 10^{-${tx(pHm, 2)}} \\approx ${veljavna(10 ** -pHm)}\\ \\mathrm{mol/L}$`, `$K_a = \\dfrac{(${veljavna(10 ** -pHm)})^2}{${tx(c)}}$`, `$\\mathrm{p}K_a = 2 \\cdot ${tx(pHm, 2)} + \\log ${tx(c)} ${res(pKa, 2)}$`]
     );
   },
 };
@@ -1097,11 +1110,13 @@ const genTitracija = {
         { X: "NaOH", gX: "natrijevega hidroksida", Y: "H2SO4", gY: "žveplove(VI) kisline", k: 2, eq: "H_2SO_4 + 2NaOH \\rightarrow Na_2SO_4 + 2H_2O", ratio: "2 : 1" },
         { X: "KOH", gX: "kalijevega hidroksida", Y: "H2SO4", gY: "žveplove(VI) kisline", k: 2, eq: "H_2SO_4 + 2KOH \\rightarrow K_2SO_4 + 2H_2O", ratio: "2 : 1" },
       ];
-      const C = r.pick(cases);
+      const C0 = r.pick(cases);
       const Vx = r.pick([10, 20, 25]);
       const Vt = r.dec(8, 40, 1);
       const ct = r.pick([0.1, 0.05, 0.2]);
       const nt = (ct * Vt) / 1000;
+      // slabo topen hidroksid ne more biti tako koncentriran: vzemi kislino z istim razmerjem (odgovor je isti)
+      const C = (nt * C0.k) / (Vx / 1000) > (NAJVEC_BAZE[C0.X] ?? Infinity) ? cases[0] : C0;
       const nx = nt * C.k;
       const cx = nx / (Vx / 1000);
       return mk(
@@ -2291,6 +2306,8 @@ const genSplosna = { id: "dod-kem-ss-4-splosna-ponovitev", topics: ["KEM-SS-4/sp
 const genOrganska = { id: "dod-kem-ss-4-organska-ponovitev", topics: ["KEM-SS-4/organska-kemija"], gen: (level, r) => r.pick(SS3).gen(level, r) };
 
 const SOLN = [["HCl", "klorovodikove kisline", 36.46], ["NaOH", "natrijevega hidroksida", 40.0], ["H2SO4", "žveplove(VI) kisline", 98.08], ["NaCl", "natrijevega klorida", 58.44], ["CuSO4", "bakrovega(II) sulfata", 159.61], ["KNO3", "kalijevega nitrata", 101.1], ["glukoze", "glukoze", 180.16]];
+// Tako koncentrirane raztopine te snovi ni (topnost): vzemi snov, ki se dovolj topi. Odgovor je od snovi neodvisen.
+const dovoljTopna = (gen, F, c) => (c <= (NAJVEC_SOLI[F] ?? Infinity) ? gen : c <= NAJVEC_SOLI.NaCl ? "natrijevega klorida" : "klorovodikove kisline");
 const CONC = [["NaOH", 40.0, 10, 1.11], ["NaOH", 40.0, 20, 1.22], ["NaOH", 40.0, 30, 1.33], ["NaOH", 40.0, 40, 1.43], ["H2SO4", 98.08, 20, 1.14], ["H2SO4", 98.08, 50, 1.4], ["H2SO4", 98.08, 96, 1.84], ["HCl", 36.46, 10, 1.05], ["HCl", 36.46, 20, 1.1], ["HCl", 36.46, 36, 1.18], ["HNO3", 63.01, 30, 1.18], ["HNO3", 63.01, 65, 1.39], ["KOH", 56.11, 30, 1.29], ["NH3", 17.03, 25, 0.91]];
 const CHN = [["glukoza", 40.0, 180.16, 6, 1], ["etanol", 52.14, 46.07, 2, 2], ["benzen", 92.26, 78.11, 6, 1], ["propan", 81.71, 44.1, 3, 3], ["etanojska kislina", 40.0, 60.05, 2, 1], ["butan", 82.66, 58.12, 4, 2], ["propanon", 62.04, 58.08, 3, 3], ["oktan", 84.12, 114.23, 8, 4], ["etin", 92.26, 26.04, 2, 1], ["cikloheksan", 85.63, 84.16, 6, 1]];
 
@@ -2300,9 +2317,10 @@ const genRacunanje = {
   gen(level, r) {
     const name = nm(r);
     if (level === 1) {
-      const [F, gen, M] = r.pick(SOLN);
+      const [F, gen0, M] = r.pick(SOLN);
       if (r.next() < 0.5) {
         const c1 = r.pick([1, 2, 5, 0.5, 6]);
+        const gen = dovoljTopna(gen0, F, c1);
         const c2 = r.pick([0.1, 0.05, 0.2, 0.25, 0.01].filter((x) => x < c1));
         const V2 = r.pick([100, 250, 500, 1000]);
         const V1 = (c2 * V2) / c1;
@@ -2317,7 +2335,7 @@ const genRacunanje = {
       const gam = r.dec(1, 80, 1);
       const c = gam / M;
       return mk(
-        `Masna koncentracija ${gen} v raztopini je $${tx(gam)}\\ \\mathrm{g/L}$. Kolikšna je množinska koncentracija? $M = ${Mtx(M)}\\ \\mathrm{g/mol}$. ${zaokr(3)}`,
+        `Masna koncentracija ${gen0} v raztopini je $${tx(gam)}\\ \\mathrm{g/L}$. Kolikšna je množinska koncentracija? $M = ${Mtx(M)}\\ \\mathrm{g/mol}$. ${zaokr(3)}`,
         num(c, "mol/L", 3, [[gam * M, "Si množil namesto delil? c = γ / M."], [M / gam, "Si obrnil ulomek? c = γ / M."]], U_CONC),
         "V enem litru raztopine je $\\gamma$ gramov topljenca; pretvori jih v mole.",
         [dat("\\gamma", tx(gam), "g/L"), dat("M", Mtx(M), "g/mol")], ["c"], ["c = \\dfrac{\\gamma}{M}"],
@@ -2326,12 +2344,13 @@ const genRacunanje = {
     }
     if (level === 2) {
       if (r.next() < 0.5) {
-        const [F, gen] = r.pick(SOLN);
+        const [F, gen0] = r.pick(SOLN);
         const c1 = r.dec(0.1, 2, 2), c2 = r.dec(0.1, 2, 2);
+        const gen = dovoljTopna(gen0, F, Math.max(c1, c2));
         const V1 = r.int(2, 30) * 10, V2 = r.int(2, 30) * 10;
         const c = (c1 * V1 + c2 * V2) / (V1 + V2);
         return mk(
-          r.pick([`Zmešamo $${V1}\\ \\mathrm{mL}$ raztopine ${gen} s koncentracijo $${tx(c1)}\\ \\mathrm{mol/L}$ in $${V2}\\ \\mathrm{mL}$ raztopine s koncentracijo $${tx(c2)}\\ \\mathrm{mol/L}$. Kolikšna je koncentracija dobljene raztopine? ${zaokr(3)}`, `${name} ${g(name, "zlije", "zlije")} skupaj ostanka raztopin ${gen}: $${V1}\\ \\mathrm{mL}$ ($${tx(c1)}\\ \\mathrm{mol/L}$) in $${V2}\\ \\mathrm{mL}$ ($${tx(c2)}\\ \\mathrm{mol/L}$). Kolikšna je nova koncentracija? ${zaokr(3)}`]),
+          r.pick([`Zmešamo $${V1}\\ \\mathrm{mL}$ raztopine ${gen} s koncentracijo $${tx(c1)}\\ \\mathrm{mol/L}$ in $${V2}\\ \\mathrm{mL}$ raztopine s koncentracijo $${tx(c2)}\\ \\mathrm{mol/L}$. Kolikšna je koncentracija dobljene raztopine? Predpostavi, da se prostornini seštejeta. ${zaokr(3)}`, `${name} ${g(name, "zlije", "zlije")} skupaj ostanka raztopin ${gen}: $${V1}\\ \\mathrm{mL}$ ($${tx(c1)}\\ \\mathrm{mol/L}$) in $${V2}\\ \\mathrm{mL}$ ($${tx(c2)}\\ \\mathrm{mol/L}$). Kolikšna je nova koncentracija? Predpostavi, da se prostornini seštejeta. ${zaokr(3)}`]),
           num(c, "mol/L", 3, [[(c1 + c2) / 2, "Navadno povprečje velja le pri enakih prostorninah; seštej množini."], [c1 * V1 + c2 * V2, "Skupno množino deli s skupno prostornino."]], U_CONC),
           "Seštej množini topljenca in ju deli s skupno prostornino.",
           [dat("V_1", V1, "mL"), dat("c_1", tx(c1), "mol/L"), dat("V_2", V2, "mL"), dat("c_2", tx(c2), "mol/L")], ["c"], ["c = \\dfrac{c_1V_1 + c_2V_2}{V_1 + V_2}"],
@@ -2567,7 +2586,7 @@ const genTopnost = {
         return mk(
           r.pick([`V $${m1}\\ \\mathrm{${unit}}$ raztopine soli z masnim deležem $${w1}\\ \\%$ raztopimo še $${ms}\\ \\mathrm{${unit}}$ soli. Kolikšen je nov masni delež soli (v %)? ${zaokr(1)}`, `${name} ${g(name, "ima", "ima")} $${m1}\\ \\mathrm{${unit}}$ slanice z $w = ${w1}\\ \\%$ in vanjo ${g(name, "strese", "strese")} še $${ms}\\ \\mathrm{${unit}}$ soli, ki se vsa raztopi. Kolikšen je nov masni delež soli v %? ${zaokr(1)}`]),
           num(w, "%", 1, [[(100 * ((w1 / 100) * m1 + ms)) / m1, "Dodana sol poveča tudi maso raztopine, ne le maso topljenca."], [(100 * ms) / (m1 + ms), `Upoštevaj tudi sol, ki je bila v raztopini že prej.`]]),
-          "Sol je kot »raztopina« s $w = 100\\ \\%$: prišteje se k topljencu in k masi raztopine.",
+          "Sol je kot »raztopina« z $w = 100\\ \\%$: prišteje se k topljencu in k masi raztopine.",
           [dat("m_1", m1, unit), `w_1 = ${w1}\\ \\%`, dat("m(\\text{sol})", ms, unit)], ["w"], ["w = \\dfrac{w_1 m_1 + m(\\text{sol})}{m_1 + m(\\text{sol})}"],
           [`Sol prej: $${tx(w1 / 100)} \\cdot ${m1} = ${qty(tx((w1 * m1) / 100), unit)}$`, `Sol po: $${tx((w1 * m1) / 100)} + ${ms} = ${qty(tx((w1 * m1) / 100 + ms), unit)}$, raztopina: $${m1 + ms}\\ \\mathrm{${unit}}$`, `$w = \\dfrac{${tx((w1 * m1) / 100 + ms)}}{${m1 + ms}} ${res(w, 1, "\\%")}$`]
         );
@@ -3280,7 +3299,7 @@ const genAnorganske = {
       const nO = comp.O;
       const metal = F.startsWith("H") ? "H" : F[0] === "N" ? "Na" : "K";
       return mk(
-        r.pick([`Kolikšno je oksidacijsko število klora v $${sp(F)}$?`, `${name} ${g(name, "bere", "bere")} nalepko z $${sp(F)}$. Kolikšno je oksidacijsko število klora v tej spojini?`]),
+        r.pick([`Kolikšno je oksidacijsko število klora v $${sp(F)}$?`, `${name} ${g(name, "bere", "bere")} nalepko ${/^[HK]/.test(F) ? "s" : "z"} $${sp(F)}$. Kolikšno je oksidacijsko število klora v tej spojini?`]),
         num(x, null, null, [[-1, "Klor ima −1 le v kloridih; v oksokislinah in njihovih solih je pozitiven."], [nO, "Število kisikovih atomov ni oksidacijsko število; vsak O ima −2."], [2 * nO, "Upoštevaj še vodik ali kovino (+1)."]]),
         "Vsota oksidacijskih števil v spojini je 0; O ima −2, H in alkalijske kovine +1.",
         [`\\text{spojina} = ${sp(F)}`], ["x(\\mathrm{Cl})"], ["\\sum \\text{OŠ} = 0", `\\mathrm{O}: -2,\\ \\mathrm{${metal}}: +1`],
@@ -4307,7 +4326,7 @@ const lpTri = (a) => `(${a.R}COO)3C3H5`;
 const LP_BAZA = { Na: { F: "NaOH", el: "Na", rod: "natrijevega" }, K: { F: "KOH", el: "K", rod: "kalijevega" } };
 const LP_X = { Br: { F: "Br2", rod: "broma", el: "Br" }, I: { F: "I2", rod: "joda", el: "I" } };
 const LP_DV = ["nobene dvojne vezi", "eno dvojno vez", "dve dvojni vezi", "tri dvojne vezi"];
-const LP_DV_Z = ["brez dvojnih vezi", "eno dvojno vezjo", "dvema dvojnima vezema", "tremi dvojnimi vezmi"];
+const LP_DV_Z = ["brez dvojnih vezi", "z eno dvojno vezjo", "z dvema dvojnima vezema", "s tremi dvojnimi vezmi"];
 const lpImaDV = (k) => (k ? `ima ${LP_DV[k]}` : "nima dvojnih vezi");
 // Umiljivi in neumiljivi lipidi: [ime, zakaj].
 const LP_UMI = [
@@ -4521,12 +4540,12 @@ const genLipidi = {
         const no = mo / Mo;
         const v = K * no * Mx;
         return mk(
-          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino z ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
+          `Olje iz čistega ${a.tri}a ($${sp(lpTri(a))}$, $M = ${tx(Mo, 1)}\\ \\mathrm{g/mol}$) vsebuje ${a.ime.replace(/a$/, "o")} kislino ${LP_DV_Z[a.k]} v verigi. Koliko gramov ${X.rod} adira $${mo}\\ \\mathrm{g}$ olja? $M(${XT}) = ${tx(Mx, 1)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
           num(v, "g", 1, [[a.k * no * Mx, "Molekula ima tri verige: dvojnih vezi je trikrat toliko kot v eni verigi."], [v / 2, `Uporabi molsko maso molekule ${spU(X.F)}, ne atoma ${X.el}.`], [no * Mx, "Ena dvojna vez adira eno molekulo halogena; preštej vse dvojne vezi v molekuli."]], { alsoAccept: [roundHalfUp(K * roundHalfUp(no, 5), 5) * Mx] }),
           "Preštej dvojne vezi v celi molekuli (tri verige); vsaka adira eno molekulo halogena.",
           [dat("m(\\text{olje})", mo, "g"), dat("M(\\text{olje})", tx(Mo, 1), "g/mol"), dat(`M(${XT})`, tx(Mx, 1), "g/mol")], [`m(${XT})`],
           ["n = \\dfrac{m}{M}", `n(${XT}) = k \\cdot n(\\text{olje})`],
-          [`Molekula ima tri verige, vsaka z ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
+          [`Molekula ima tri verige, vsaka ${LP_DV_Z[a.k]}: $k = 3 \\cdot ${a.k} = ${K}$.`, `$n(\\text{olje}) = \\dfrac{${mo}\\ \\mathrm{g}}{${tx(Mo, 1)}\\ \\mathrm{g/mol}} ${res(no, 5, "mol")}$`, `$n(${XT}) = ${K} \\cdot ${tx(roundHalfUp(no, 5), 5)}\\ \\mathrm{mol} ${res(K * no, 5, "mol")}$`, `$m(${XT}) = ${tx(roundHalfUp(K * no, 5), 5)}\\ \\mathrm{mol} \\cdot ${tx(Mx, 1)}\\ \\mathrm{g/mol} ${res(v, 1, "g")}$`]
         );
       }
       const mo = r.pick([1, 2, 2.5, 4, 5, 8]);

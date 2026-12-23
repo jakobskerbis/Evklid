@@ -14,7 +14,7 @@ import { USTNO_QUESTIONS } from "../orodja/ustno.js";
 import { minAgeOf, ageOn, parseBirthDate, ADULT_AGE } from "./age.js";
 import { guestNet, guestPerDay, GUEST_SESSION_DAYS, netKey } from "./guest.js";
 import { ownerOnly } from "./account-lock.js";
-import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, claimInvite } from "./vabila.js";
+import { isInviteCode, inviteHash, inviteHashValid, inviteUsed, inviteHashUsed, claimInvite } from "./vabila.js";
 import { EMAIL_RE, VERIFY_DAYS, AGE_COOKIE, LEGACY_AGE_COOKIES, referralCode } from "./skupno.js";
 
 export function namestiPrijavo(app, ctx) {
@@ -467,6 +467,13 @@ export function namestiPrijavo(app, ctx) {
     log.info?.(`[vabilo] račun ${parentId} je s kodo vabila član pilota do ${pilotLastDay()}`);
     return true;
   }
+  // Račun čaka samo še na potrditev e-naslova, da postane član pilota (UX-137, j 23. 12. 2026): /api/account/status to pove
+  // le lastniku seje, da po »Ustvari profil« in na Učni poti vidi korak »Potrdi e-naslov, nato te čaka preizkus znanja«.
+  // Isti pogoji kot claimPilotInvite: kode, ki bi ob potrditvi odpadla, ne obljubimo.
+  function pilotCaka(p) {
+    if (!p || p.is_guest || p.email_verified_at || !p.pilot_invite_hash || p.pilot_invite_at) return false;
+    return Date.now() < pilotEndMs() && adultParent(p) && inviteHashValid(p.pilot_invite_hash) && !inviteHashUsed(db, p.pilot_invite_hash);
+  }
   // Kodo je vnesel tisti, ki je račun ustvaril, ne nujno lastnik naslova (»Računa nisem ustvaril jaz«, ponastavitev gesla
   // nepotrjenega računa, prijava z Apple na nepotrjen račun): ne porabi se (#751, #819).
   function dropPilotInvite(parentId, req = null) {
@@ -741,5 +748,5 @@ export function namestiPrijavo(app, ctx) {
     res.json({ ok: true });
   });
 
-  return { checkAge, createParent, confirmEmail, pendInvite, claimPilotInvite };
+  return { checkAge, createParent, confirmEmail, pendInvite, claimPilotInvite, pilotCaka };
 }

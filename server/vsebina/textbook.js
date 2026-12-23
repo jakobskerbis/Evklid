@@ -16,6 +16,7 @@ import { SCHOOL_SYSTEMS, isRegional } from "../../public/regions.js";
 import { SUBJECT_EN } from "./region-curricula.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { expandDrawings } from "./risbe.js";
+import { brezSkic } from "./skice.js";
 import { SYMBOLS_BLOCK_RE, parseSymbolsBlock } from "../../public/formula-data.js";
 import { parseAnswerLine, shuffled } from "../../public/preveri-se.js";
 
@@ -111,7 +112,7 @@ export function parseLesson(src) {
 // v besedilu vprašanja (pred prvim odgovorom) in ostane cel blok; izriše jo prikaz (lessonView, tisk, checkPlain).
 // Vprašanje z izbiro ima isto obliko kot prej (brez polja type), da stari odjemalci delujejo enako.
 const ITEM_LINE = /^(\d+)\.\s+(.*)$/;
-const DRAW_OPEN = /^:::[ \t]*risba\b/;
+const DRAW_OPEN = /^:::[ \t]*(?:risba|skica)\b/;
 function parseChecks(md) {
   const out = [];
   let cur = null;
@@ -135,10 +136,11 @@ function parseChecks(md) {
       out.push(cur);
     } else if (!cur) continue;
     else if (DRAW_OPEN.test(line) && !cur.options.length && !cur.eq.length && !cur.items.length) {
-      // Risba v vprašanju: blok do »:::« dobesedno (vrstice risbe se ne razčlenijo kot odgovori).
+      // Risba v vprašanju: blok do »:::« dobesedno (vrstice risbe se ne razčlenijo kot odgovori). Zamiki ostanejo:
+      // v risbi »molekula« presledki povedo, nad katerim atomom stoji vez.
       const block = [line];
       while (++li < lines.length) {
-        block.push(lines[li].trim());
+        block.push(lines[li].trim() === ":::" ? ":::" : lines[li].trimEnd());
         if (lines[li].trim() === ":::") break;
       }
       const b = block.join("\n");
@@ -706,7 +708,8 @@ function snippet(lesson, words) {
 export function lessonExplanation(topicId) {
   const lesson = loadLesson(topicId);
   if (!lesson) return null;
-  const pick = (re) => expandFormulaBlocks(lesson.sections.find((s) => re.test(s.title))?.md ?? "", "html").trim();
+  // Kartica teme ni bralnik lekcije: skice (:::skica) tam ne oživijo in ostal bi samo njihov opis.
+  const pick = (re) => expandFormulaBlocks(brezSkic(lesson.sections.find((s) => re.test(s.title))?.md ?? ""), "html").trim();
   const why = pick(/^zakaj/i);
   const sum = pick(/^povzetek/i);
   if (!why && !sum) return null;

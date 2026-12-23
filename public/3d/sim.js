@@ -49,7 +49,7 @@ export function sim3d(el, opts = {}) {
       dodajPoskusi(mod.info?.poskusi);
       box = document.createElement("div");
       el.insertBefore(box, poskusi);
-      odpriModel(box, mod, { zacetek: opts.zacetek || {} });
+      odpriModel(box, mod, { zacetek: opts.zacetek || {}, raven: opts.raven }); // raven razlage iz kataloga (OŠ lekcije: 1), sicer raven profila
     })().catch(async (err) => {
       console.error("3D simulacija:", err);
       // Napaka: sporočilo po vrsti napake (povezava, star brskalnik, pomnilnik …) namesto praznega okvirja; p je ob gradnji

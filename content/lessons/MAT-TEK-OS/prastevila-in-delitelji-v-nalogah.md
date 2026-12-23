@@ -91,9 +91,9 @@ Astronomka izdeluje vrtljivo zvezdno karto. Rob karte, poln kot $360°$, želi r
 
 ### Primer 2: poravnava planetov
 
-Okrog zvezde krožita dva planeta. Prvi naredi en obhod v $84$ dneh, drugi v $90$ dneh. Danes sta oba na isti premici z zvezdo, na isti strani. Čez koliko dni bosta prvič spet tako? Kolikšen je še $D(84, 90)$?
+Okrog zvezde krožita dva planeta v isto smer. Prvi naredi en obhod v $84$ dneh, drugi v $90$ dneh. Danes sta oba na isti premici z zvezdo, na isti strani. Čez koliko dni bosta prvič spet tako? Kolikšen je še $D(84, 90)$?
 
-**Podatki:** obhodni čas prvega planeta $84$ dni, drugega $90$ dni, danes sta poravnana
+**Podatki:** obhodni čas prvega planeta $84$ dni, drugega $90$ dni, krožita v isto smer, danes sta poravnana
 **Iščemo:** $v(84, 90)$ v dneh in $D(84, 90)$
 
 :::formula

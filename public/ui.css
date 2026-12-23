@@ -160,6 +160,7 @@ a.btn-secondary svg, label.btn-secondary svg { color: var(--accent); }
 }
 .list-row:hover { background: var(--surface-2) !important; }
 .list-row + .list-row { border-top: 1px solid var(--border) !important; border-radius: 0 !important; }
+.list-row[hidden]:first-child + .list-row { border-top-color: transparent !important; } /* prva vidna vrstica nima črte nad sabo */
 .list-row .ic { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
 .list-row .ic svg.i { width: 22px; height: 22px; }
 .list-row .lr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -188,7 +189,7 @@ a.btn-secondary svg, label.btn-secondary svg { color: var(--accent); }
   background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .me-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.me-stats .card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 14px 16px; }
+.me-stats .card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; align-content: center; padding: 14px 16px; }
 .me-stats .stat-ic { grid-row: 1 / 3; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--surface-2); }
 .me-stats .stat-ic svg.i { width: 22px; height: 22px; }
 .me-stats .stat-ic.xp svg.i { color: var(--gold); fill: var(--gold); }
@@ -773,7 +774,9 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
 .style-txt { display: flex; flex-direction: column; line-height: 1.25; }
 .style-txt b { font-size: 1.02rem; }
 .style-txt small { color: var(--muted); font-weight: 500; }
-@media (max-width: 560px) {
+/* Po širini stolpca nastavitev, ne zaslona: na ležečem telefonu in pokončni tablici je stolpec ožji kot na telefonu. */
+#view-settings .set-col { container-type: inline-size; }
+@container (max-width: 440px) {
   .style-cards { gap: 8px; }
   .style-card { flex-direction: column; align-items: flex-start !important; gap: 8px; padding: 10px 12px !important; }
   .style-sw i { width: 16px; height: 14px; }
@@ -781,6 +784,8 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
   .style-sw i:last-child { border-radius: 0 6px 6px 0; }
   .style-txt b { font-size: 0.98rem; }
   .style-txt small { font-size: 0.78rem; line-height: 1.3; }
+  .set-col .seg > button { padding: 8px 10px !important; }
+  .set-col .seg > button svg.i { display: none; }
 }
 
 /* ---------- Klikljive formule (public/formula-info.js) ---------- */
@@ -890,6 +895,7 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
 .switch[aria-checked="true"] { background: var(--accent) !important; background-clip: padding-box !important; }
 @media (forced-colors: active) { .switch { border-block-width: 0 !important; height: 30px; min-height: 30px !important; margin-block: 5px; } }
 .switch[aria-checked="true"]::after { transform: translateX(22px); }
+#view-path .goal-modes:has(+ .modes) { margin-bottom: 8px; } /* bližnjici po cilju in načini učenja so ena mreža */
 .goal-line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 8px; margin: 0 0 12px; font-weight: 700; line-height: 1.35; }
 .goal-line .gl-ic { color: var(--accent); display: inline-flex; }
 .goal-line .gl-edit { margin: 0; padding: 4px 0; min-height: 40px; font-size: 0.92rem; }
@@ -975,7 +981,7 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
    v obrazcu (<details class="set-sub">) so vrstica s puščico. Odpre in zapre se takoj (brez animacije). */
 /* Dva stalna stolpca (Učenje | ostale skupine in Varnost); na ozkem zaslonu eden pod drugim. */
 #view-settings .set-cols { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
-.set-col { flex: 1 1 400px; min-width: 0; }
+.set-col { flex: 1 1 340px; min-width: 0; } /* dva stolpca tudi na ležečem telefonu (UX-114) in pokončni tablici */
 .set-grp { padding: 0; }
 .set-grp-head:focus-visible, .set-sub-head:focus-visible { outline-offset: -3px; }
 .set-grp > summary, .set-sub > summary { margin: 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -998,6 +1004,11 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 .set-sub { border: 1.5px solid var(--border); border-radius: var(--radius-sm); }
 .set-sub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; color: var(--text); font-weight: 800; font-size: 0.92rem; border-radius: var(--radius-sm); }
 .set-sub-head:hover { background: var(--surface-2); }
+.set-state { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: 0.92rem; }
+.set-state > span { flex: 1 1 12rem; }
+.set-state.nedokoncano { color: var(--warm); font-weight: 700; }
+/* Neshranjena sprememba: vrstica z gumbom je vidna, kjer koli v obrazcu je učenec (nad spodnjo vrstico zavihkov). */
+.set-state.warn { position: sticky; bottom: calc(var(--tabbar-h, 0px) + 8px); z-index: 2; padding: 10px 14px; border: 1px solid var(--danger); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); }
 .set-sub-body { display: flex; flex-direction: column; gap: 14px; padding: 4px 14px 14px; }
 :is(.kolone, .set-cols, #exams-content, #competition-content, #league-content, #path-content) > :is(h1, h2, h3) { break-after: avoid; }
 #exams-content > :is(h1, .comp-pickers), #competition-content > :is(h1, .comp-pickers), #path-content > .legend { column-span: all; }
@@ -1008,9 +1019,15 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 /* Jaz: profil, raven, števci in zbirke v vrsti; seznam povezav pod njimi v stolpcih. */
 /* Vrstice vedno po vsebini: pogled ima stalno višino (drsi), zato bi jih mreža sicer stisnila do min-height
    (gumb s profilom na 44 px, velika ikona J bi segla čez kartico Raven; telefon, j 4. 11. 2026). */
-#view-me { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 0 16px; align-content: start; grid-auto-rows: max-content; }
+#view-me { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; align-content: start; grid-auto-rows: max-content; }
+/* Štiri kartice: ena, dve ali štiri v vrsti, nikoli tri (četrta bi ostala sama v novi vrsti). */
+@media (min-width: 620px) { #view-me { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1230px) { #view-me { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #view-me > :is(.list-card, .me-back, h1) { grid-column: 1 / -1; }
 #view-me .list-card .list-row { break-inside: avoid; }
+@media (min-width: 880px) { #view-me .list-card .list-row { border-top-color: transparent !important; } } /* v stolpcih bi črta ostala le nad delom vrstic */
+/* Naslov zaslona, ki mu takoj sledi kartica, je od nje odmaknjen enako na vseh zaslonih. */
+:is(#view-settings, #view-league, #view-progress, #view-scan, #view-feedback) > h1 { margin-bottom: 14px; }
 /* Mnenje: ocene levo, besedila desno (obrazec v stolpcih namesto vrstice čez ves zaslon). */
 .fb-form.form { display: block; column-width: 400px; column-gap: 32px; }
 .fb-form.form > * { break-inside: avoid; }
@@ -1053,6 +1070,15 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 @container (max-width: 520px) { .wk:nth-child(even):not(:last-child) small { visibility: hidden; } } /* na telefonu vsak drugi datum */
 .tp-bar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--danger) 70%, transparent); }
 .tp-bar i { display: block; height: 100%; background: var(--ok); }
+/* Ozka kartica (telefon, tretjina računalnika): predmet pod temo namesto v svojem stolpcu, tabela ne drsi vstran. */
+.tp-subj { display: none; color: var(--muted); font-size: 0.8rem; }
+.prog-teme { container-type: inline-size; }
+@container (max-width: 480px) {
+  .prog-teme .table :is(th, td):first-child:not(:only-child) { display: none; }
+  .prog-teme .tp-subj { display: block; }
+  .prog-teme .table :is(th, td) { padding-inline: 6px; }
+  .prog-teme td:nth-child(2) { overflow-wrap: anywhere; } /* dolga beseda (Trigonometrija, Elektromagnetno) se prelomi */
+}
 /* Jaz: pod povezavami koledar aktivnosti čez vso širino, Nadaljuj in testi ob njem. */
 #view-me > .me-overview { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
 .me-overview > .card { flex: 1 1 360px; min-width: 0; margin: 0; }

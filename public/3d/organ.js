@@ -249,7 +249,7 @@ function ohraniSencilnik(m) {
 }
 
 // t = nastavitve tkiva iz JSON: barva, hrap (hrapavost), lak, lakHrap, sijaj (sheen), sijajBarva, rob (presevnost ob
-// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
+// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), odsevMeja (največji odsev; brez belih pik ob obrisih in stikih: delno pokrita pika ima ekstrapolirano normalo), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
 // lise (velike tople lise), prosojnost (1 = neprozorno), fresnel (prozorno spredaj, mlečno ob robu), dvostransko,
 // znotraj (iz dela v »deli«, ne iz tkiva: cev z enojno steno, npr. aorta; vidna z obeh strani, notranjost pomnožena s tem faktorjem, brez pokrova reza in presevnosti),
 // prepustnost (transmission, samo visoka), masca/mascaBarva (rumena maščoba v brazdah, kjer je zapečena senca globoka), senca/sencaBarva (topel temnejši
@@ -448,7 +448,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.fresnel ? `diffuseColor.a = mix( diffuseColor.a, 1.0, ${F("orgFresnel", t.fresnel)} * pow( orgFr, 2.5 ) );` : ""}
         ${t.limbus ? limbusGLSL(t, merilo, izh, "alfa") : ""}
         ${prosojno && t.zrcalo ? "outgoingLight -= totalDiffuse * ( 1.0 - diffuseColor.a ); // zrcalo: razpršeno × alfa, odsev cel (predzmnožena alfa)" : ""}
-        #include <opaque_fragment>`;
+        ${t.odsevMeja ? `outgoingLight = min( outgoingLight, totalDiffuse + ${F("orgOdsevM", t.odsevMeja)} * mix( 1.0, 0.15, smoothstep( 0.86, 0.99, orgFr ) ) );\n` : ""}#include <opaque_fragment>`;
   const enotne = Object.entries(U)
     .map(([k, u]) => `uniform ${u.value.isVector3 ? "vec3" : "float"} ${k};`)
     .join("\n");
@@ -1400,8 +1400,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
     mesh.renderOrder = tk.vrstni ?? 0;
     mesh.name = `${k.del}|${k.tkivo}|${k.stran}`;
     mesh.userData = { del: k.del, tkivo: k.tkivo, stran: k.stran };
-    const proxy = new THREE.Mesh(k.groba, proxyMat);
-    // Žarki: groba kopija, brez skritih mrež in brez odrezanega dela v prerezu.
+    // Žarki: groba kopija (na rezni ploskvi, naRezu, prava mreža: tanke žile bi se zlile), brez skritih mrež in odrezanega dela.
+    const proxy = new THREE.Mesh(tk.naRezu ? k.geo : k.groba, proxyMat);
     mesh.raycast = function (rc, zadetki) {
       if (tk.brezIzbire) return;
       for (let x = this; x; x = x.parent) if (!x.visible) return;
@@ -1612,7 +1612,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       rezPlosca.mesh.material = ucne ? rezPlosca.ucna : rezPlosca.real;
     }
     for (const m of meshi) {
-      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !skrijMreze.has(m.userData.del);
+      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !(skrijMreze.has(m.userData.del) && !podatki.tkiva?.[m.userData.tkivo]?.naRezu); // naRezu: tkivo je del rezne ploskve (ledvica: piramide-p)
       m.userData.naRisbi = skrijMreze.has(m.userData.del) && m.userData.stran !== skrijStran; // del ostane na seznamu
       for (const c of m.children) c.visible = rezi;
       // rezPresek.samoPresek: v prerezu ostane od cevi le presek na ravnini (kot rezina); neprerezane cevi za ravnino ne
@@ -1802,7 +1802,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
         povecava: x.d.povecava, // id modela za »Poglej pod povečavo« (npr. mrežnica → organ-mreznica)
         opisOs: x.d.opisOs, // razlaga po ravni (raven.js): OŠ preprosto, študij podrobneje
         opisStudij: x.d.opisStudij, sencaOd: x.d.sencaOd, // čigava pečena senca je v teksturi (pregledovalnik uskladiSence)
-        skupina: x.d.skupina,
+        skupina: x.d.skupina, ovoj: x.d.ovoj, smer: pogled === "celota" ? x.d.smer : undefined, // ovoji.js: false = del se ob izbiri drugega dela nikoli ne skrije (ledvični meh okoli papil)
       }));
   };
   uporabi();

@@ -363,3 +363,15 @@ test("blok ``` brez oznake jezika je opozorilo, tudi brez znakov za črte (Horne
   assert.match(w.join(" | "), /Slike iz znakov v blokih \(1\)/);
   assert.match(w.join(" | "), /brez oznake jezika \(1\)/);
 });
+
+test("velikost: širina risbe je v atributu width, ne v style (rich.js style odstrani, UX-183)", () => {
+  const koda = (f) => fs.readFileSync(path.join(import.meta.dirname, "..", "..", f), "utf8");
+  const html = expandDrawings(":::risba skica\nopis: Krog s polmerom dve enoti na sredini slike.\nobmočje: 0; 0 .. 4; 4\nkrog: 2; 2 | 1\n:::");
+  const svg = html.match(/<svg class="rs"[^>]*>/)[0];
+  assert.doesNotMatch(svg, / style=/);
+  const [, w] = svg.match(/viewBox="0 0 ([\d.]+) /);
+  assert.equal(Number(svg.match(/ width="([\d.]+)"/)[1]), Number(w) * 1.25);
+  const pravilo = koda("public/risbe.css").match(/^\.rs \{[^}]*\}/m)[0];
+  assert.match(pravilo, /max-width: 100%/);
+  assert.doesNotMatch(pravilo, /[ ;]width:/, "pravilo width bi preglasilo atribut in risbo raztegnilo čez kartico");
+});

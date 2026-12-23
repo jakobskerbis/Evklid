@@ -108,6 +108,13 @@
   .composer-row { gap: 2px; }
   .composer-row #input { padding-inline: 6px; }
 }
+/* Prijava napake (član pilota, skrbnik) gre v vrstico oznak, da naslovu ostane prostor (UX-159); predlog funkcije (samo
+   skrbnik) ostane ob naslovu, ker bi se oznake z obema gumboma prelomile v tretjo vrstico. */
+@media (max-width: 479px) {
+  .chat-head:has(> #chat-state:not(:empty)):has(> #chat-bug:not([hidden])) > #chat-state { flex: 1 1 calc(100% - 44px); margin-inline-end: 0; padding-inline-end: 0; }
+  .chat-head:has(> #chat-state:not(:empty)) > #chat-bug { order: 11; width: 40px; min-width: 40px; padding-inline: 0; }
+  .chat-head:has(> #chat-state:not(:empty)):has(> #chat-bug:not([hidden])) > #chat-state .chip:not(.chip-btn) ~ .chip:not(.chip-btn)::before { margin-inline: 2px 0; }
+}
 
 /* Ležeč telefon (UX PR 2, UX-100/101): nizek zaslon ima za klepet le ~360 px. Glava v eni vrstici (oznake pogovora ob
    naslovu, ne pod njim), obrazec za prijavo napake ali predlog funkcije ne podaljša strani (drsi sam, največ 30 %

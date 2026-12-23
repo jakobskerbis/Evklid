@@ -16,7 +16,7 @@ import { povabiPoUspehu } from "./povabi.js";
 import { SUBJECT_NAMES } from "./programs.js";
 import { jeOs, TRACK, stopnja } from "./stopnja.js";
 import { validDate, efektivniDatum, tretjiSeznam } from "./goal-data.js";
-import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, paperLabel } from "./exam-papers.js";
+import { matLevel, examName as siExamName, SI_EXAMS, loadPapers, mountPapers, osveziSim, paperLabel } from "./exam-papers.js";
 import { levelLabel } from "./level-picker.js";
 import { fmtDate, countdown } from "./goal.js";
 import { partLabel, partKey } from "./our-paper-key.js";
@@ -24,6 +24,11 @@ import { refreshBubble } from "./okna.js";
 import { poSliki } from "./kliki.js";
 import { $, COMP_LEVEL_NAMES, EXTRA_SESSIONS, NODE, api, calcMode, calcSubject, choiceHtml, diffBadge, escapeHtml, examMode, extraSession, fbText, fillInput, isCompTopic, keptPaper, loadConversations, localStorageGet, localStorageSet, markFirstTask, markTopic, mayPlot, meBackHtml, offTabbarViews, openCalcOverlay, openConversation, openLesson, openLocalPaper, ourMod, plotFromText, prepBack, pripraviIzris, refreshXp, regionalExams, renderGoal, renderMath, renderRich, send, setActiveMode, setBack, setTaskFx, showView, siExams, state, studentUpdated, toast, topicCache, topicRich, unlockedHtml, withFormulaSubject, currentView, pathData, pathUnitsFor, prefetchPractice, takePractice, topicEntry, kopija } from "./app.js";
 import { LOCILO } from "./datum.js";
+import { CAKAJ_MS, zasedi, napakaZnova, pokaziNapako, klepetIzNaloge, lekcijaIzNaloge, brezPodvojenegaNamiga, pocistiIzid, oznaciIzbiro, naVrhNaloge, pripniNalogo, sledNamigu } from "./naloga-ux.js";
+
+// Klepet ali lekcija, odprta ob nalogi, se vrneta na isto mesto (naloga-ux.js, UX-121, UX-128).
+const lekcija = (id) => lekcijaIzNaloge({ showView, openTopic, id }, openLesson);
+const vKlepet = (odpri, id) => klepetIzNaloge({ showView, openTopic, id, naTemi: currentView === "topic", naLekciji: currentView === "uci", state, loadConversations, openConversation, send }, odpri);
 
 // Tema iz pomnilnika takoj (po sliki tapa); sicer pogled takoj z »Nalagam …« in oba klica hkrati (kliki.js teme).
 let topicSeq = 0;
@@ -95,9 +100,10 @@ async function openTopic(topicId) {
       }
     </div>
     <div id="practice"></div></div>`;
-  $("#t-practice")?.addEventListener("click", () => nextPractice());
+  // Odprt test predznanja se ne opusti tiho: »Vadi naloge« pokaže njegovo nalogo (UX-129).
+  $("#t-practice")?.addEventListener("click", () => ($("#practice .pretest-head") ? naVrhNaloge() : nextPractice()));
   $("#t-learn").addEventListener("click", () => learnWithTutor(tp));
-  $("#t-lesson").addEventListener("click", () => openLesson(tp.id));
+  $("#t-lesson").addEventListener("click", () => lekcija(tp.id));
   $("#t-done")?.addEventListener("click", async () => {
     if (!confirm(t("topic.confirmKnown"))) return;
     await api(`/api/students/${state.student.id}/topic-status`, { method: "POST", body: { topic_id: tp.id, status: "mastered" } });
@@ -135,11 +141,8 @@ function pretestResultHtml(p) {
 }
 
 async function learnWithTutor(topic, firstMessage = t("topic.startMsg", { name: topic.name })) {
-  const conv = await api(`/api/students/${state.student.id}/conversations`, { method: "POST", body: { topic_id: topic.id } });
-  await loadConversations();
-  showView("chat");
-  if ((await openConversation(conv.id)) === false) return; // AUDIT-236: učenec je medtem odprl drug pogovor
-  send(firstMessage);
+  const nov = () => api(`/api/students/${state.student.id}/conversations`, { method: "POST", body: { topic_id: topic.id } });
+  return vKlepet(async () => ({ conv: (await nov()).id, text: firstMessage }), topic.id);
 }
 
 // ---------- vadnica ----------
@@ -148,16 +151,24 @@ async function learnWithTutor(topic, firstMessage = t("topic.startMsg", { name: 
 async function nextPractice(opts) {
   const stay = opts?.stay === true;
   const box = $("#practice");
+  const sprosti = zasedi(box.querySelector("#fb-next, #ex-next, #pt-practice") || $("#t-practice"));
+  box.querySelector(".nalozi-napaka")?.remove();
   let out;
   try {
     const pre = takePractice();
     out = pre && (await pre);
     if (out) await poSliki(); // pripravljena naloga: najprej slika tapa, nato izris
-    else out = await api(`/api/students/${state.student.id}/practice/next`, { method: "POST", body: { topic_id: state.topic.id } });
+    else out = await api(`/api/students/${state.student.id}/practice/next`, { rok: CAKAJ_MS, method: "POST", body: { topic_id: state.topic.id } });
   } catch (err) {
-    box.innerHTML = `<div class="card task"><div class="fb bad">${icon("circle-x")}<span>${t("task.loadError", { msg: escapeHtml(err.message) })}</span></div></div>`;
+    // Rešena naloga ostane, napaka z gumbom je pod njo (UX-134).
+    const el = napakaZnova(t("task.loadError", { msg: escapeHtml(err.message) }), () => nextPractice(opts));
+    box.append(el);
+    pokaziNapako(el);
     return;
+  } finally {
+    sprosti();
   }
+  if (!box.isConnected) return; // medtem odprta druga stran
   if (out.example) {
     box.innerHTML = `<div class="card task example">
       <div class="task-top"><span class="eyebrow with-icon">${icon("book-open")} ${t("task.example")}</span></div>
@@ -171,7 +182,7 @@ async function nextPractice(opts) {
   } else {
     renderTask(out.task, { mode: "practice", noFocus: stay });
   }
-  if (!stay) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (!stay) naVrhNaloge(box);
 }
 
 const SESSIONS = {
@@ -254,7 +265,7 @@ async function showSideExplanation(task, ctx) {
       tp.explanation ? topicRich(tp, tp.explanation) : `<p class="muted">${t("topic.noExplanationShort")}</p>`
     }<button type="button" class="secondary small" id="side-lesson">${icon("book-open")}${t("topic.fullLesson")}</button>`;
     side.hidden = false;
-    $("#side-lesson").addEventListener("click", () => openLesson(tp.id));
+    $("#side-lesson").addEventListener("click", () => lekcija(tp.id));
   } catch {
     side.hidden = true;
   }
@@ -276,7 +287,7 @@ function renderTask(task, ctx) {
   const comp = !examMode() && (ctx.mode === "tek" || ctx.mode === "contest" || (ctx.mode === "practice" && isCompTopic(state.topic?.id)));
   const stars = !["placement", "pretest"].includes(ctx.mode) && task.level ? diffBadge(task.level, comp) : "";
   const pts = ctx.mode === "contest" && task.points ? `<span class="pts">${t("task.points", { n: task.points })}</span>` : "";
-  const counter = ctx.total ? `<span class="count">${ctx.index} / ${ctx.total}</span>` : "";
+  const counter = ctx.total && ctx.mode !== "contest" ? `<span class="count">${ctx.index} / ${ctx.total}</span>` : "";
   let input;
   if (task.answerType === "choice") {
     // Dolge izbire (logični izrazi, formule) v enem stolpcu, da se na telefonu ne prelomijo sredi izraza.
@@ -288,10 +299,10 @@ function renderTask(task, ctx) {
     const ph =
       task.inputHint ||
       (task.answerType === "coefficients" ? t("task.phCoef") : task.hasUnit ? t("task.phUnit") : t("task.phResult"));
-    input = `<form class="answer-row"><input id="answer" aria-label="${escapeHtml(t("games.yourAnswer"))}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${task.answerType === "number" && !task.hasUnit ? "decimal" : "text"}" placeholder="${escapeHtml(ph)}"><button type="button" class="pad-open-btn secondary" title="${t("task.writeTitle")}">${icon("pencil")}<span>${t("task.write")}</span></button><button class="primary">${t("task.check")}</button></form>`;
+    input = `<form class="answer-row"><input id="answer" aria-label="${escapeHtml(t("games.yourAnswer"))}" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${task.answerType === "number" && !task.hasUnit ? "decimal" : "text"}" placeholder="${escapeHtml(ph)}"><button type="button" class="pad-open-btn secondary" title="${t("task.writeTitle")}">${icon("pencil")}<span>${t("task.write")}</span></button><button class="primary">${t(ctx.mode === "contest" ? "kv.send" : "task.check")}</button></form>`;
   }
   const calcBtn = ["contest", "placement", "pretest"].includes(ctx.mode) ? "" : `<button type="button" class="ghost task-calc icon-only" title="${escapeHtml(t("nav.graph"))}" aria-label="${escapeHtml(t("nav.graph"))}">${icon("calculator")}</button>`;
-  const bar = ctx.mode === "contest" ? `<div class="contest-bar"><span id="contest-timer" class="contest-timer" role="timer">${icon("timer")}<b>${leftText(state.contestDeadline)}</b></span><span class="muted">${t("comp.timerNote")}</span>${ctx.total ? `<span class="contest-count">${ctx.index} / ${ctx.total}</span>` : ""}</div>` : "";
+  const bar = ctx.mode === "contest" ? `<div class="contest-bar"><span id="contest-timer" class="contest-timer" role="timer">${icon("timer")}<b>${leftText(state.contestDeadline)}</b></span><span class="muted" role="status">${escapeHtml(ctx.note || t("comp.timerNote"))}</span>${ctx.total ? `<span class="contest-count">${ctx.index} / ${ctx.total}</span>` : ""}</div>` : "";
   const penalty = ctx.mode === "contest" && task.penalty ? `<span class="pts neg">${t("exam.penaltyPts", { n: String(task.penalty).replace("-", "−") })}</span>` : "";
   const hintLadder = task.hintSteps > 0 && !["contest", "placement", "pretest"].includes(ctx.mode);
   const pretestHead =
@@ -322,6 +333,8 @@ function renderTask(task, ctx) {
     try {
       const izid = await checkTask(task, ctx, value);
       finished = izid === true;
+      // Preverjanje ni uspelo: »Poskusi znova« pošlje odgovor, kakršen je zdaj v polju.
+      if (izid === null) $("#feedback .nalozi-napaka button")?.addEventListener("click", () => submit($("#answer")?.value ?? value));
       // Izid prejet: osnutek ni več potreben (odgovor ostane v polju). Zahteva ni uspela (null, AUDIT-197): osnutek
       // ostane za osvežitev in ročni ponovni »Preveri«; samodejno ga ne pošljemo, ker je strežnik morda že odgovoril.
       if (izid !== null) odgovorShrani(task.id, "");
@@ -336,18 +349,19 @@ function renderTask(task, ctx) {
   $("#hint-btn")?.addEventListener("click", async () => {
     const btn = $("#hint-btn");
     btn.disabled = true;
+    const sled = sledNamigu();
     try {
-      const r = await api(`/api/students/${state.student.id}/tasks/${task.id}/hint`, { method: "POST", body: { step: hintShown + 1 } });
+      const r = await api(`/api/students/${state.student.id}/tasks/${task.id}/hint`, { rok: CAKAJ_MS, method: "POST", body: { step: hintShown + 1 } });
       hintShown = r.steps.length;
       $("#hint-box").innerHTML = r.steps.map((st, i) => hintStepHtml(st, i + 1, r.total)).join("");
       if (hintShown >= r.total) btn.remove();
-      else {
-        btn.disabled = false;
-        btn.querySelector("span").textContent = t("task.hintMore");
-      }
+      else (btn.disabled = false), (btn.querySelector("span").textContent = t("task.hintMore"));
+      sled.pokazi($("#hint-box").lastElementChild);
     } catch (err) {
+      sled.ustavi();
       btn.disabled = false;
-      $("#hint-box").innerHTML = `<div class="fb bad">${escapeHtml(err.message)}</div>`;
+      $("#hint-box .nalozi-napaka")?.remove(); // že odprti namigi ostanejo
+      $("#hint-box").append(napakaZnova(escapeHtml(err.message), () => btn.click()));
     }
   });
   box.querySelector(".task-calc")?.addEventListener("click", async () => {
@@ -391,6 +405,7 @@ function renderTask(task, ctx) {
       subject: calcSubject(),
       readFn: (image) => api(`/api/students/${state.student.id}/tasks/${task.id}/read`, { method: "POST", body: { image } }),
       stay: !!ctx.noFocus,
+      enterText: ctx.mode === "contest" ? t("kv.send") : "",
     });
     // Osnutek odgovora (UX maturanta 9): preživi odhod z naloge, osvežitev in »Nadaljuj tukaj«.
     const ans = $("#answer");
@@ -507,18 +522,17 @@ const tutorRow = (taskId) =>
 // Odpre Inštruktorja z nalogo, odgovorom in vmesnimi koraki.
 async function askTutorAbout(taskId, kind) {
   try {
-    const h = await api(`/api/students/${state.student.id}/tasks/${taskId}/help`, { method: "POST", body: { kind, work: workOf(taskId) } });
-    await loadConversations();
-    showView("chat");
-    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
-    send(h.text);
+    await vKlepet(async () => {
+      const h = await api(`/api/students/${state.student.id}/tasks/${taskId}/help`, { method: "POST", body: { ...(kind && { kind }), work: workOf(taskId) } });
+      return { conv: h.conversation.id, text: h.text };
+    }, state.topicFx ? state.topic?.id : null);
   } catch (err) {
     toast(err.message);
   }
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest(".tutor-row [data-tutor]");
-  if (b) askTutorAbout(b.closest(".tutor-row").dataset.task, b.dataset.tutor);
+  if (b) askTutorAbout(b.closest(".tutor-row").dataset.task, b.dataset.tutor).finally(zasedi(b));
 });
 
 function hintStepHtml(st, n, total) {
@@ -590,13 +604,15 @@ function checkBar(fb) {
 
 async function checkTask(task, ctx, value) {
   const fb = $("#feedback");
+  const ostane = [...fb.querySelectorAll(":scope > .fb:is(.hint, .mistake)")]; // namig prejšnjega poskusa preživi napako
   const asked = state.student; // profil, ki je odgovoril (med preverjanjem lahko zamenjan)
   let r;
+  if (task.answerType === "choice") oznaciIzbiro(fb.closest(".card.task"), value);
   try {
     fb.innerHTML = `<div class="fb info">${t("task.checking")}</div>`;
     const stop = checkBar(fb);
     try {
-      r = await api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { method: "POST", body: { answer: value } });
+      r = await api(`/api/students/${state.student.id}/tasks/${task.id}/answer`, { rok: CAKAJ_MS, method: "POST", body: { answer: value } });
     } finally {
       stop(!!r);
     }
@@ -607,9 +623,10 @@ async function checkTask(task, ctx, value) {
       nextPractice();
       return true;
     }
-    // Učenec napako vidi, namesto da se ne zgodi nič. Z »Preveri povezavo« samo, ko strežnik ni odgovoril.
-    const msg = escapeHtml(err.message);
-    fb.innerHTML = `<div class="fb bad">${icon("circle-x")}<span>${err.status ? t("task.checkFailed", { msg }) : t("task.checkError", { msg })}</span></div>`;
+    // Učenec napako vidi, namesto da se ne zgodi nič; tipkovnica se umakne, ker bi jo prekrila (UX-130).
+    closePad();
+    fb.replaceChildren(napakaZnova(t("task.checkFailed", { msg: escapeHtml(err.message) }), () => {}), ...ostane);
+    pokaziNapako(fb);
     return null; // brez izida (ne false = »poskusi znova«): klicatelj obdrži osnutek (AUDIT-197)
   }
   if (r.correct) markFirstTask(asked); // po prvi rešeni nalogi pridejo vprašalnik zanimanj in vodič (maybeIntro)
@@ -668,6 +685,8 @@ async function checkTask(task, ctx, value) {
     }
   }
   fb.innerHTML = html;
+  brezPodvojenegaNamiga(fb, $("#hint-box"));
+  if (task.answerType === "choice" && !r.retry) oznaciIzbiro(fb.closest(".card.task"), value, r);
   const sid = state.student?.id;
   if (accountsOn()) povabiPoUspehu(fb.querySelector(".povabi-slot"), { api, profileId: sid, toast, alive: () => state.student?.id === sid });
   // Modul se naloži šele ob rešeni nalogi (ni ga na zagonu); potrjen račun ne vidi ničesar.
@@ -685,18 +704,14 @@ async function checkTask(task, ctx, value) {
   }
   fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
   $("#fb-retry")?.addEventListener("click", () => {
-    fb.innerHTML = "";
-    if (padClosedForFeedback) openPad();
-    else $("#answer")?.select();
+    pocistiIzid(fb);
+    if (padClosedForFeedback) return openPad();
+    naVrhNaloge(); // polje ali izbire so nad odprtimi namigi
+    $("#answer")?.focus(); // na dotik odpre tudi Evklidovo tipkovnico (UX-127)
+    $("#answer")?.select();
   });
   const done = !r.retry && (r.closed || r.correct || !!r.solution || ctx.mode === "placement");
-  $("#fb-help")?.addEventListener("click", async () => {
-    const h = await api(`/api/students/${state.student.id}/tasks/${task.id}/help`, { method: "POST", body: { work: workOf(task.id) } });
-    await loadConversations();
-    showView("chat");
-    if ((await openConversation(h.conversation.id)) === false) return; // AUDIT-236
-    send(h.text);
-  });
+  $("#fb-help")?.addEventListener("click", (e) => askTutorAbout(task.id).finally(zasedi(e.currentTarget)));
   $("#fb-back")?.addEventListener("click", () => showView(state.backTo || "path"));
   if (r.next?.finished) extraSession(ctx.mode)?.wire?.(fb, r.next);
   if (ctx.mode === "practice" && $("#fb-next")) prefetchPractice(state.topic?.id); // »Naprej« brez čakanja strežnika
@@ -716,7 +731,7 @@ function pretestStep(r, ctx) {
     $("#practice").innerHTML = pretestResultHtml(r.pretest);
     $("#pt-learn").addEventListener("click", () => learnWithTutor(tp));
     $("#pt-practice").addEventListener("click", () => nextPractice());
-    $("#pt-lesson").addEventListener("click", () => openLesson(tp.id));
+    $("#pt-lesson").addEventListener("click", () => lekcija(tp.id));
     $("#practice").scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
@@ -739,9 +754,9 @@ async function loadCompetition(key = state.compKey) {
   const q = key ? `?key=${encodeURIComponent(key)}` : "";
   let c;
   try {
-    c = await api(`/api/students/${state.student.id}/competition${q}`);
+    c = await api(`/api/students/${state.student.id}/competition${q}`, { rok: CAKAJ_MS });
   } catch (err) {
-    box.innerHTML = `<p class="muted">${t("comp.loadError", { msg: escapeHtml(err.message) })}</p>`;
+    box.replaceChildren(napakaZnova(t("comp.loadError", { msg: escapeHtml(err.message) }), () => loadCompetition(key)));
     return;
   }
   if (!c.key) {
@@ -908,9 +923,9 @@ async function loadExams(key = state.examKey, exam = null) {
   const q = (key ? `?key=${encodeURIComponent(key)}` : exam ? `?exam=${encodeURIComponent(exam)}` : "") + (raven ? `${key || exam ? "&" : "?"}raven=${raven}` : "");
   let c;
   try {
-    c = await api(`/api/students/${state.student.id}/exams${q}`);
+    c = await api(`/api/students/${state.student.id}/exams${q}`, { rok: CAKAJ_MS });
   } catch (err) {
-    box.innerHTML = `<p class="muted">${t("exam.loadError", { msg: escapeHtml(err.message) })}</p>`;
+    box.replaceChildren(napakaZnova(t("exam.loadError", { msg: escapeHtml(err.message) }), () => loadExams(key, exam)));
     return;
   }
   // Slovenski izpit zunaj šole učenca (npr. ostanek izbire po menjavi OŠ → SŠ): privzeti izpit šole.
@@ -1014,7 +1029,7 @@ async function showPapers(c) {
     },
     onTutor: paperTutor,
     onOurs: openOurs,
-    onSim: openSim,
+    onSim: openSim, simStanje: (id) => simState(state.student.id, id),
     onLocal: (entry, file, subjectName) => openLocalPaper(entry, file, subjectName),
     onReopen: (entry, subjectName) => {
       const k = keptPaper;
@@ -1125,9 +1140,8 @@ async function openSim(entry, subjectName, y = 0) {
       onPractice: (topicId) => practiceTopic(topicId),
       fokusPo: () => $("#exams-content .exam-sims"),
       onClose: () => {
-        if (simOpen?.el !== el) return;
-        simOpen = null;
-        simMark(null);
+        osveziSim(entry.id, simState(sid, entry.id));
+        if (simOpen?.el === el) (simOpen = null), simMark(null);
       },
     });
     simOpen = { s: sid, id: entry.id, el };
@@ -1168,12 +1182,15 @@ async function restoreSim() {
   const entry = (await loadPapers(api).catch(() => [])).find((e) => e.id === rec.id);
   if (entry && state.student?.id === rec.s) await openSim(entry, (k) => SUBJECT_NAMES[k] || k, rec.f === st.phase ? rec.y : 0);
 }
-// »Vadi« pri šibki temi (Pripravljenost, Poskusne pole): odpre temo in prvo nalogo; nazaj vodi na stran NPZ in matura.
-async function practiceTopic(id) {
-  setBack("exams");
+// »Vadi« (Danes, šibka tema, podobna naloga): odpre temo in pokaže prvo nalogo ali test predznanja (UX-142, UX-153).
+async function vadiTemo(id) {
   const pretest = await openTopic(id);
-  if (!pretest && $("#t-practice")) nextPractice();
+  if (currentView !== "topic" || state.topic?.id !== id) return; // medtem odprto kaj drugega
+  if (pretest) pripniNalogo();
+  else if ($("#t-practice")) return nextPractice();
 }
+// Iz Pripravljenosti in Poskusnih pol: nazaj vodi na stran NPZ in matura.
+const practiceTopic = (id) => (setBack("exams"), vadiTemo(id));
 // Počaka, da se konča odpiranje pogovora (paperBusy, največ 5 s), nato fn: hiter ← med odpiranjem klepeta iz pole.
 async function poPaperBusy(fn) {
   for (let i = 0; paperBusy && i < 50; i++) await new Promise((r) => setTimeout(r, 100));
@@ -1318,8 +1335,8 @@ function contestStep(r, ctx) {
   if (contestEnding === ctx.sessionId) return; // konec že teče (finishContest): izid pride z njim
   const n = r.next;
   if (n && !n.finished) {
-    toast(r.skipped ? t("comp.skipped") : t("comp.saved"), r.skipped ? "skip-forward" : "check");
-    renderTask(n.task, { mode: "contest", index: n.index, total: n.total, sessionId: n.sessionId });
+    // Potrditev je v vrstici z uro, ne v obvestilu, ki bi prekrilo novo nalogo (UX-155).
+    renderTask(n.task, { mode: "contest", index: n.index, total: n.total, sessionId: n.sessionId, note: t(r.skipped ? "comp.skipped" : "comp.saved") });
     $("#practice").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
@@ -1479,4 +1496,4 @@ function countUp(el, ms = 900) {
 }
 
 
-export { restoreSim, closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor };
+export { restoreSim, closePad, padIsSheet, stopContestTimer, openTopic, loadExams, loadCompetition, startSession, nextPractice, taskMdForChat, openOurs, paperTask, learnWithTutor, vadiTemo };

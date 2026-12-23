@@ -101,7 +101,7 @@
       <a href="/starsi.html">Za starše</a>
       <a href="/sole">Za učitelje in šole</a>
       <a href="/prenesi?lang=sl">Prenesi aplikacijo</a>
-      <p class="land-provider">Evklid trenutno upravlja Jakob Skerbiš · <span class="land-contact">Kontakt: <a href="mailto:zasebnost@evklid.app">zasebnost@evklid.app</a></span></p>
+      <p class="land-provider">Evklid trenutno upravlja Jakob Skerbiš <span class="land-contact">Kontakt: <a href="mailto:zasebnost@evklid.app">zasebnost@evklid.app</a></span></p>
     </footer>
   </div>
     </main>
@@ -415,10 +415,8 @@
       <label><span data-i18n="set.name">Ime</span> <input name="name" maxlength="40" required></label>
         </div>
       </details>
-      <div class="form-actions">
-        <button class="primary" type="submit" data-i18n="common.save">Shrani</button>
-        <span id="settings-saved" class="muted with-icon" hidden><i data-icon="check"></i><span data-i18n="common.saved">Shranjeno</span></span>
-      </div>
+      <p id="settings-state" class="set-state muted" role="status" tabindex="-1"><span data-i18n="set.autosave">Spremembe se shranijo same.</span>
+        <button type="button" class="secondary" data-i18n="task.retry" hidden>Poskusi znova</button></p>
     </form>
 
     <div class="card" id="corner-settings">
@@ -523,7 +521,7 @@
       <h2 data-i18n="prog.activity">Aktivnost (30 dni)</h2>
       <div id="activity" class="activity"></div>
     </div>
-    <div class="card">
+    <div class="card prog-teme">
       <h2 data-i18n="prog.topics">Teme</h2>
       <div class="md-table-wrap"><table class="table">
         <thead><tr><th data-i18n="prog.subject">Predmet</th><th data-i18n="prog.topic">Tema</th><th data-i18n="prog.turns">Odgovori</th><th data-i18n="prog.errors">Napake</th></tr></thead>

@@ -174,7 +174,7 @@ $h \approx 0{,}6 \cdot 0{,}2955 \approx 0{,}1773\,\mathrm{m}$, torej približno 
 - $\frac{1}{R} = \limsup \sqrt[n]{|a_n|}$ ali $R = \lim |a_n / a_{n+1}|$, če limita obstaja.
 - Znotraj polmera smemo vrsto odvajati in integrirati po členih; polmer se ne spremeni.
 - Taylorjeva vrsta: $a_n = \frac{f^{(n)}(a)}{n!}$; napaka $T_n$ je Lagrangeov ostanek.
-- $e^{x}$, $\sin x$, $\cos x$: $R = \infty$; $\frac{1}{1-x}$, $\ln(1+x)$, $(1+x)^{\alpha}$: $R = 1$.
+- $e^{x}$, $\sin x$, $\cos x$: $R = \infty$; $\frac{1}{1-x}$, $\ln(1+x)$ in $(1+x)^{\alpha}$ za $\alpha \notin \mathbb{N}_0$: $R = 1$.
 - Z istimi vrstami definiramo $e^{z}$, $\sin z$, $\cos z$ za vse $z \in \mathbb{C}$.
 
 ## Za izpit
@@ -200,7 +200,7 @@ Razvij funkcijo $f(x) = \ln\dfrac{1+x}{1-x}$ v Maclaurinovo vrsto in določi nje
    $0 < r_N < \dfrac{2}{2N+1}\cdot\dfrac{x^{2N+1}}{1 - x^{2}}$.
 6. Za $N = 3$: $\dfrac{2}{7}\cdot\dfrac{3^{-7}}{8/9} \approx 0{,}000147$, kar še ni pod $10^{-4}$. Za $N = 4$: $\dfrac{2}{9}\cdot\dfrac{3^{-9}}{8/9} \approx 0{,}000013 < 10^{-4}$. Potrebni so štirje členi.
 7. Vsota štirih členov: $0{,}666667 + 0{,}024691 + 0{,}001646 + 0{,}000131 = 0{,}693135$.
-8. Odgovor: $f(x) = 2\sum_{n=0}^{\infty} \dfrac{x^{2n+1}}{2n+1}$, $R = 1$; $\ln 2 \approx 0{,}693135$ z napako pod $1{,}3 \cdot 10^{-5}$ (točna vrednost je $0{,}693147$). Vrsta za $\ln(1+x)$ pri $x = 1$ bi za enako natančnost potrebovala okoli $10^{4}$ členov.
+8. Odgovor: $f(x) = 2\sum_{n=0}^{\infty} \dfrac{x^{2n+1}}{2n+1}$, $R = 1$; $\ln 2 \approx 0{,}693135$ z napako pod $1{,}3 \cdot 10^{-5}$ (točna vrednost je $0{,}693147$). Vrsta za $\ln(1+x)$ pri $x = 1$ bi za enako natančnost potrebovala okoli $4 \cdot 10^{4}$ členov (napaka je približno polovica prvega izpuščenega člena).
 
 ### Naloga 2
 

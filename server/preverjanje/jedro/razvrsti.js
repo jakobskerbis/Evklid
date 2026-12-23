@@ -1,7 +1,7 @@
 // Skupen vhod jedra za nalogo v besedilu in končni odgovor (j, 9. 12. 2026: »Naj jedro pokriva vsaj 13 sklopov«).
 // Nalogo pošlje k delu jedra, ki ga izrecno prepozna (ključne besede in oblika), in vrne njegovo sodbo ali null.
 // Napaka dela jedra pomeni »brez sodbe«; nepričakovane napake (TypeError …) se štejejo posebej, da jih vidimo.
-// Stikalo EVKLID_JEDRO_BESEDILO=1 (privzeto izklopljeno): dokler ni vklopljeno, tega nihče v aplikaciji ne kliče.
+// V klepetu ga kliče jedro-klepet.js (strožja varovala). Privzeto vklopljeno; EVKLID_JEDRO_BESEDILO=0 izklopi.
 import { primerjajStoznico } from "./stoznice.js";
 import { primerjajAnalizo } from "./analiza.js";
 import { primerjajZaporedje } from "./zaporedja.js";
@@ -15,7 +15,7 @@ import { razumeNalogo } from "./zaprto.js";
 import { prepoznaFunkcijo, primerjajFunkcijo } from "./funkcije.js";
 import { preoblikuj, prepoznaBesedilno, primerjajBesedilno, verigaOdgovora, neporacunano } from "./predloge.js";
 
-export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO === "1";
+export const jedroBesediloOn = () => process.env.EVKLID_JEDRO_BESEDILO !== "0";
 export const stevecBesedila = { klicev: 0, odloceno: 0, brezSodbe: 0, nepricakovanih: 0 };
 
 // [ime, sklop kataloga, prepozna(naloga, odgovor), primerjaj(naloga, odgovor)]
@@ -49,7 +49,8 @@ export function vecVprasanj(n) {
 
 // »a/b·c« je po šolskem dogovoru (a/b)·c, učenec pa z »-1/x·x« pogosto misli -1/(x·x).
 // Drugo branje zapre izrecno množenje za ulomkovo črto v imenovalec; sodba velja le, če obe branji dasta isto.
-const ATOM = String.raw`(?:\d+(?:[.,]\d+)?|[a-zA-Zπ]|\((?:[^()]|\([^()]*\))*\))(?:\^(?:-?\d+|[a-zA-Z]|\([^()]*\)))?!?`;
+// (?!\d): dolgo število ima eno samo branje, sicer čas iskanja raste eksponentno s številom števk
+const ATOM = String.raw`(?:\d+(?:[.,]\d+)?(?!\d)|[a-zA-Zπ]|\((?:[^()]|\([^()]*\))*\))(?:\^(?:-?\d+(?!\d)|[a-zA-Z]|\([^()]*\)))?!?`;
 const CLEN = String.raw`(?:√\s*)?${ATOM}(?:(?:√\s*)?${ATOM})*`;
 const ZA_ULOMKOM = new RegExp(String.raw`\/\s*(${CLEN}(?:\s*[·*]\s*${CLEN})+)`, "g");
 // je za kakšno ulomkovo črto v istem členu (na isti globini oklepajev) izrecno množenje?

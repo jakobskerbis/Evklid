@@ -17,7 +17,11 @@ html[data-pristajalna] .tabs, html[data-pristajalna] .xp-badge, html[data-prista
   .auth-brand p { margin: 0; max-width: 28ch; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.4; font-weight: 700; }
 }
 .auth-box h1 { margin-bottom: 4px; }
+.auth-box h1 + .card { margin-top: 14px; }
 .auth-links { text-align: center; font-size: 0.92rem; }
+.auth-links a { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 6px; } /* cilj dotika (UX-165) */
+.auth-links + .auth-links { margin-top: 0; }
+.auth-note { margin: 8px 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); }
 a { color: var(--accent); }
 .form-error { color: var(--danger); margin: 0; font-size: 0.92rem; }
 .form label.check, label.check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 400; display: flex; }
@@ -84,6 +88,7 @@ details .card { margin-top: 8px; }
 .lock-others button { overflow-wrap: anywhere; }
 .lock-logout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .profile-pw { margin-top: 10px; }
+.profile-pw[open] { margin-bottom: 18px; }
 .warn { background: #fff4d6; color: #6b4e00; padding: 8px 10px; border-radius: 10px; font-size: 0.92rem; }
 .dark .warn { background: #3a3014; color: #f3d98a; }
 /* Potrditev e-naslova v drugem brskalniku: »Težave?« odpre zaščito računa (pregled uvoda 15. 11. 2026). */
@@ -94,6 +99,7 @@ details .card { margin-top: 8px; }
 /* Zaklenjen »Pošlji znova« (60 s) mora biti videti zaklenjen, ne le ne odzivati se (pregled 3, #745). */
 #verify-resend:disabled { opacity: 0.55; cursor: default; }
 .whose-field { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.soglasje-prevod { display: block; margin-top: 8px; font-size: 0.88em; line-height: 1.45; } /* prevod soglasja pod slovenskim besedilom (UX-117) */
 .whose-field legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 /* Uporaba brez registracije */
 .guest-login { margin-top: 14px; }
@@ -238,11 +244,15 @@ details .card { margin-top: 8px; }
 .land-provider { flex-basis: 100%; margin: 0; text-align: center; color: var(--muted); }
 .land-provider a { min-height: 0; }
 .land-contact { white-space: nowrap; }
+.land-contact::before { content: "· "; }
+body.auth-mode .brand-name, html[data-pristajalna] .brand-name { display: inline; } /* v glavi je prostor, obiskovalec naj vidi ime */
 /* Pristajalna stran brez JavaScripta (<noscript> v index.html, scripts/pristajalna-noscript.js): opomba namesto gumbov */
 .land-nojs { margin: 0; font-weight: 600; }
 /* Brez ikon: kartice na telefonu brez praznega stolpca za ikono */
 .land-static .land-grid > .land-proof { display: block; }
 @media (max-width: 520px) {
+  .land-contact { display: block; } /* v svoji vrstici, brez pike na koncu prve */
+  .land-contact::before { content: none; }
   .land-actions a { flex: 1 1 100%; }
 }
 /* Telefon: ikona levo od naslova in opisa, da je kartic na zaslonu več */

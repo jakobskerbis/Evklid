@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { MAPA, CILJI, MIN_URADNO, SKRITO, NABOR, nalogaGeneratorja, razdeli, postavkaUradna, odtis } from "../../scripts/meritve/nabor-instruktorja.mjs";
+import { MAPA, CILJI, MIN_URADNO, SKRITO, NABOR, nalogaGeneratorja, razdeli, postavkaUradna, odtis, osveziOdtise } from "../../scripts/meritve/nabor-instruktorja.mjs";
 import { jeSifrirano, kljucIz, odsifriraj } from "../../scripts/meritve/preizkus3-sifra.mjs";
 import { getTopic } from "../../server/vsebina/curriculum.js";
 import { checkAnswer } from "../../server/practice/check.js";
@@ -40,7 +40,8 @@ test("javni del: vse iz generatorjev, odgovor iz kode, teme obstajajo, id-ji enk
 });
 
 // Vse postavke (≈ 2 s): sprememba generatorja, ki pri istem semenu da drugo nalogo ali odgovor, pade tu. Popravek
-// zahteva ponovno gradnjo (ključ in zasebni prepisi, docs/nabor-instruktorja.md).
+// zahteva ponovno gradnjo (ključ in zasebni prepisi, docs/nabor-instruktorja.md); če se spremeni samo besedilo in je
+// odgovor isti, zadošča --osvezi-odtise.
 test("naloge iz generatorjev se ponovijo z istim besedilom in odgovorom (vse)", () => {
   for (const p of gen) {
     const t = nalogaGeneratorja(p.vir);
@@ -50,6 +51,18 @@ test("naloge iz generatorjev se ponovijo z istim besedilom in odgovorom (vse)", 
     assert.deepEqual(v, p.odgovor.vrednost, p.id);
     if (p.vrsta === "napaka") assert.ok(!["correct", "rounding"].includes(checkAnswer(a, p.napaka.ucenec).kind), `${p.id}: napačna rešitev ni napačna`);
   }
+});
+
+test("osvežitev odtisov: samo novo besedilo naštetega generatorja z istim odgovorom", () => {
+  const p = gen.find((x) => x.vir.generator === "dod-fiz-ss-nihanje" && x.napaka);
+  const t = nalogaGeneratorja(p.vir);
+  const novo = (sprememba) => () => ({ ...t, ...sprememba });
+  const G = new Set(["dod-fiz-ss-nihanje"]);
+  assert.equal(osveziOdtise([p], new Set()).osvezenih, 0);
+  const r = osveziOdtise([p], G, novo({ text: "Novo besedilo" }));
+  assert.deepEqual(r, { novi: [{ ...p, besedilo_odtis: odtis("Novo besedilo") }], osvezenih: 1 });
+  assert.throws(() => osveziOdtise([p], new Set(), novo({ text: "Novo besedilo" })), /ni naštet/);
+  assert.throws(() => osveziOdtise([p], G, novo({ answer: { ...t.answer, value: t.answer.value + 1 } })), /ponovna gradnja/);
 });
 
 test("razdelitev: cele skupine, ~20 % v vsakem sloju, brez ključa ni mogoče ponoviti", () => {

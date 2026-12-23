@@ -19,6 +19,13 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 23. 12. 2026 | Soglasje ob ustvarjanju profila ostane slovensko in tako se shrani; v drugih živih jezikih je pod njim prevod za razumevanje | kartica, UX-117 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
+| 23. 12. 2026 | Privzeta hitrost izpisa inštruktorja: srednja šola in faks »Srednje«, osnovna šola »Počasi«; lastna izbira v Nastavitvah ostane | kartica, UX-122 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
+| 23. 12. 2026 | Po registraciji z vabilom v pilot korak »Potrdi e-naslov, nato te čaka preizkus znanja«; do potrditve kartica na Učni poti. Ni zid: »Pozneje« pelje naprej | kartica, UX-137 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
+| 23. 12. 2026 | Lekcije z več ilustracijami in interaktivnimi skicami: najprej Nihanje in Lipidi, vsaka združitev na svoji kartici. Slepa primerjava različic pred tem: j je v krogu z ilustracijami trikrat izbral različico A | nova oblika `:::skica`, [README lekcij](../../content/lessons/README.md) »Skice« |
+| 22. 12. 2026 | Matematično jedro povezano s klepetom: druga kontrola ob SymPy v osrednji sodbi (`sodba-cas.js`) in sodba besedilnih nalog; vklop ob združitvi na svoji kartici. Lean se nadaljuje za vse dele Evklida, kjer je smiselno (najprej lekcije matematike, nato fakulteta, fizika, kemija) | [Lean](../lean.md) |
+| 22. 12. 2026 | Laboratorij odmrznjen za koraka 1 in 2 načrta boljših modelov: organi v 15 lekcij in dokončanje petih fotografskih kemijskih poskusov; vsaka združitev na svoji kartici | #994, [Laboratorij](../laboratorij.md) |
+| 22. 12. 2026 | Dovoljenje, da Claude izboljšave v kodi, ki jih najde sam, popravi in združi; po izbiri j zapisano samo v wikiju, skupna pravila niti ostanejo nespremenjena, združitev ostane na kartici | klepet projekta in kartica, [Navodila](Navodila.md) |
 | 22. 12. 2026 | Niti uporabljajo Opus 5.6 ali Sonnet 5.6: Opus za 3D, vsebino in preglede, Sonnet za običajno programiranje | B15c, [Navodila](Navodila.md) |
 | 22. 12. 2026 | 3D svet odmrznjen za dvig kakovosti obstoječih modelov: proste roke, cilj čim večja natančnost, najprej najšibkejši modeli (nefron, mitoza, mejoza, nato naslednjih pet) | [3D](../3d.md) »Nefron, mitoza, mejoza« |
 | 21. 12. 2026 | Odpravljena omejitev števila pomočnikov (agentov) v niti | B15b, [Navodila](Navodila.md) |

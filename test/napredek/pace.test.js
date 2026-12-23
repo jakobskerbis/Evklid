@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nextChunk, chunkDelay, createPacer, PACES } from "../../public/pace.js";
+import { beriDolzina, nextChunk, chunkDelay, createPacer, hitrostIzpisa, PACES } from "../../public/pace.js";
 
 function reveal(text) {
   const out = [];
@@ -64,4 +64,24 @@ test("AUDIT-122: sprememba v že izpisanem delu se pokaže takoj, ne znova od za
   assert.ok(!paints.slice(before).some((t) => t === "" || t === "~~Torej"), "ni ponovnega izpisa od začetka");
   while (timers.length) timers.shift()();
   await p.done;
+});
+
+test("UX-122: zapis formule ne ustavi izpisa; formula čaka največ sekundo", () => {
+  assert.equal(beriDolzina("beseda ", 20), 7);
+  assert.equal(beriDolzina("**beseda** ", 20), 7); // oznake krepkega se ne vidijo
+  assert.ok(beriDolzina("$\\frac{3}{2}$ ", 20) <= 4, "ulomek 3/2 je kratek, čeprav je zapis dolg");
+  const dolga = "$$\\lim_{n \\to \\infty} \\frac{3n^2+2n+1}{2n^2+5n+7} = \\frac{3+0+0}{2+0+0} = \\frac{3}{2}$$";
+  for (const pace of Object.values(PACES).filter((x) => x.cps)) {
+    assert.ok(chunkDelay(pace, beriDolzina(dolga, pace.cps), "") <= 1100, `${pace.cps} znakov/s`);
+  }
+});
+
+test("UX-122: brez lastne izbire je srednja šola in faks »Srednje«, osnovna šola in neznana stopnja »Počasi« (j 23. 12. 2026)", () => {
+  const p = (educational_track) => ({ settings: { educational_track } });
+  assert.equal(hitrostIzpisa(null, p("OSNOVNA_SOLA")), "pocasi");
+  assert.equal(hitrostIzpisa(null, p("SREDNJA_SOLA")), "srednje");
+  assert.equal(hitrostIzpisa(null, p("UNIVERZA")), "srednje");
+  assert.equal(hitrostIzpisa(null, null), "pocasi");
+  for (const k of Object.keys(PACES)) for (const t of ["OSNOVNA_SOLA", "SREDNJA_SOLA"]) assert.equal(hitrostIzpisa(k, p(t)), k, "lastna izbira ostane");
+  assert.equal(hitrostIzpisa("toString", p("SREDNJA_SOLA")), "srednje", "neznan zapis na napravi");
 });

@@ -30,6 +30,9 @@ const PRIBLIZNO = /≈|\\approx/;
 const DANO = /^\s*(?:[-*]\s*)?\*\*(?:Podatki|Iščemo|Dano|Iskano)/i;
 
 const normaliziraj = (s) => s.replace(/\s+/g, "");
+// citat in vrstica lekcije tudi brez LaTeX \, \; \: \! (lean/trditve.json jih nima, glej normaliziraj v lean-lekcije.mjs)
+// (»\\ « med vrsticama matrike je v zapisih skrajšan na »\ «, zato gre ven na obeh straneh)
+const brezRazmikov = (s) => normaliziraj(s.replace(/\\\\\s*/g, "").replace(/\\[,;:! ]/g, ""));
 
 /** Vrstice lekcije, ki so matematične trditve; z `citati` štejejo tudi besedne trditve, ki so dokazane. */
 export function trditveLekcije(besedilo, citati = []) {
@@ -51,7 +54,7 @@ export function trditveLekcije(besedilo, citati = []) {
 const NAJKRAJSI_CITAT = 15;
 /** Ali je vrstica dokazana: vsebuje dovolj dolg citat izreka. */
 export function dokazana(vrstica, citati) {
-  const n = normaliziraj(vrstica);
+  const n = brezRazmikov(vrstica);
   return citati.some((c) => c.length >= NAJKRAJSI_CITAT && n.includes(c));
 }
 
@@ -182,7 +185,7 @@ export async function popis() {
   for (const t of Array.isArray(kazalo) ? kazalo : Object.values(kazalo)) {
     if (!t.vir || !t.besedilo) continue;
     if (!citatiPoViru.has(t.vir)) citatiPoViru.set(t.vir, []);
-    citatiPoViru.get(t.vir).push(normaliziraj(t.besedilo));
+    citatiPoViru.get(t.vir).push(brezRazmikov(t.besedilo));
   }
   const podrocja = {};
   const dodaj = (k, vseh, dok, lekcija) => {

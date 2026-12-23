@@ -264,6 +264,7 @@ export function koordTrikotnik(el) {
     out.innerHTML = html;
   };
   layout(el, {
+    names: { a: "Točka A", c: "Točka B" },
     stage: [svg],
     controls: [segmented({ options: [["razdalja", "Razdalja"], ["razpolovisce", "Razpolovišče"], ["ploscina", "Ploščina trikotnika"]], value: mode, onChange: (v) => ((mode = v), draw()) })],
     out,
@@ -307,7 +308,7 @@ export function vezavaVzmeti(el) {
       s("path", { d: springPath(140, top, 140, ye, 10, 9), class: "string stroke-b", fill: "none", "data-name": "Vzmet 2" }, svg);
       label(svg, 60, (top + ye) / 2, "k₁", "lbl small", "end");
       label(svg, 160, (top + ye) / 2, "k₂", "lbl small", "start");
-      s("rect", { x: 66, y: ye, width: 88, height: 6, rx: 2, class: "beam" }, svg);
+      s("rect", { x: 66, y: ye, width: 88, height: 6, rx: 2, class: "fill-text" }, svg);
       s("rect", { x: 94, y: ye + 6, width: 32, height: 22, rx: 4, class: "fill-a" }, svg);
       label(svg, 110, ye + 17, `${m} g`, "tick small b inv");
       if (m) force(svg, 110, ye + 30, 0, Math.min(40, F * 6), "danger", "F");
@@ -357,7 +358,7 @@ export function izmenicni(el, { mode = "sinus" } = {}) {
     const A = axes(svg, { W: 340, H: 220, x: [0, 40], y: [-400, 400], pad: 40, xLabel: "t [ms]", yLabel: "U [V]", xStep: 5, yStep: 100 });
     const u = (t) => U0 * Math.sin(2 * Math.PI * f * t / 1000);
     [Uef, -Uef].forEach((v, i) => s("line", { x1: A.L, y1: A.Y(v), x2: A.R, y2: A.Y(v), class: "guide stroke-c", "stroke-dasharray": "6 4", "data-name": i ? null : "Efektivna napetost" }, svg));
-    subLbl(svg, A.R - 4, A.Y(Uef) - 8, "U", "ef", ` = ${fmt(Uef, 0)} V`, "tick small b", "end");
+    subLbl(svg, A.R - 4, A.Y(Uef) - (Uef < 60 ? 24 : 8), "U", "ef", ` = ${fmt(Uef, 0)} V`, "tick small b", "end");
     s("path", { d: fnPath(u, A, { n: 600 }), class: "graph-line", "data-name": "Napetost U(t)" }, svg);
     const B = axes(svg2, { W: 340, H: 170, x: [0, 40], y: [0, 3200], pad: 40, xLabel: "t [ms]", yLabel: "P [W]", xStep: 5, yStep: 800 });
     s("path", { d: fnPath((t) => u(t) ** 2 / R, B, { n: 600 }), class: "graph-line stroke-a", "data-name": "Moč P(t)" }, svg2);

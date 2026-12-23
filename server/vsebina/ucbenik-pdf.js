@@ -19,6 +19,7 @@ import { loadLesson, listBooks, getBook, simsFor } from "./textbook.js";
 import { lessonHtml, shell, unitTopics } from "./textbook-print.js";
 import { IKONE_HEAD } from "../jedro/ikone.js";
 import { lessonVersion } from "../jedro/tisk-predpomnilnik.js";
+import { sketchVersion } from "./skice.js";
 import { BRAND } from "../brand.js";
 import { verifyAttestation } from "./pdf-potrdilo.js";
 
@@ -203,7 +204,7 @@ export function pdfHash(key, unit = null) {
     hashes.set(id, { sig, hash });
     return hash;
   }
-  const body = x.topics.map((t, i) => [t.id, t.name, t.unit, t.goals || "", simsFor(t.id, lessons[i])[0]?.title || "", lessons[i].sections, lessons[i].alternatives, lessons[i].checks]);
+  const body = x.topics.map((t, i) => [t.id, t.name, t.unit, t.goals || "", simsFor(t.id, lessons[i])[0]?.title || "", lessons[i].sections, lessons[i].alternatives, lessons[i].checks, ...sketchVersion(lessons[i])]);
   const hash = sha(JSON.stringify([pdfTemplateHash(), id, x.label, body, PDF_AI_MARK_VERSION])).slice(0, 20);
   hashes.set(id, { sig, hash });
   return hash;

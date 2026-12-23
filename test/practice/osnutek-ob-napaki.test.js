@@ -22,7 +22,7 @@ const ODGOVOR = "(-3+sqrt(29))/10";
 
 function setup(odziv) {
   const ss = new Map();
-  const fb = { innerHTML: "", querySelector: () => null, scrollIntoView() {} };
+  const fb = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [], scrollIntoView() {}, replaceChildren(el) { this.innerHTML = el.besedilo; } };
   const klici = { api: 0, nextPractice: 0 };
   const sendBtns = [{ disabled: false }];
   const stubs = {
@@ -37,6 +37,10 @@ function setup(odziv) {
     escapeHtml: (s) => String(s),
     icon: () => "",
     checkBar: () => () => {},
+    CAKAJ_MS: 30000,
+    napakaZnova: (besedilo) => ({ besedilo }),
+    brezPodvojenegaNamiga() {},
+    pokaziNapako() {},
     nextPractice: () => {
       klici.nextPractice++;
     },
@@ -74,7 +78,7 @@ function setup(odziv) {
 const napaka = (status, message) => Object.assign(new Error(message), status ? { status } : {});
 
 for (const [ime, err, besedilo] of [
-  ["napaka povezave", napaka(0, "Failed to fetch"), "task.checkError"],
+  ["napaka povezave", napaka(0, "Failed to fetch"), "task.checkFailed"],
   ["odgovor 503", napaka(503, "Strežnik je preobremenjen."), "task.checkFailed"],
 ]) {
   test(`AUDIT-197: ${ime} obdrži osnutek, brez samodejnega ponovnega pošiljanja, ročni »Preveri« deluje`, async () => {

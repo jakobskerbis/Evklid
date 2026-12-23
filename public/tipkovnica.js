@@ -396,10 +396,10 @@ function enterMode() {
 function goKey(cls = "w2") {
   const m = enterMode();
   const text = val(S.cfg.enterText, S.field);
-  if (text) return key(text, { a: "go" }, { cls: `go txt ${cls}` });
+  const napis = (s) => key(s, { a: "go" }, { cls: `go txt ${s.length > 7 ? "dolg " : ""}${cls}` });
+  if (text || m === "check") return napis(text || t("task.check"));
   if (m === "calc") return key("=", { a: "go" }, { cls: `go ${cls}`, aria: t("sc.equals") });
-  if (m === "check") return key(t("task.check"), { a: "go" }, { cls: `go txt ${cls}` });
-  if (m === "next") return key(t("tk.next"), { a: "go" }, { cls: `go txt ${cls}` });
+  if (m === "next") return napis(t("tk.next"));
   if (m === "send") return key("", { a: "go" }, { cls: `go ${cls}`, aria: t("chat.send"), html: icon("send") });
   return key("", { a: "go" }, { cls: `go ${cls}`, aria: t("tk.newline"), html: icon("corner-down-left") });
 }
