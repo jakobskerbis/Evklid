@@ -210,11 +210,11 @@ function redoks(el) {
     const k = reacts() ? Math.round(p * 5) : 0;
     for (let i = 0; i < 6; i++) {
       const y = zy + 16 + i * 23;
-      if (i >= k) s("circle", { cx: zx + 26, cy: y, r: 9, style: `fill:${METAL_COL[ms]}`, class: "metal" }, svg), label(svg, zx + 26, y, ms, "tick small b");
+      if (i >= k) s("circle", { cx: zx + 26, cy: y, r: 9, style: `fill:${METAL_COL[ms]}`, class: "metal" }, svg), label(svg, zx + 26, y, ms, "tick small b temen");
       else {
         // atom kovine je odšel kot ion, na njegovo mesto se je usedel atom iz raztopine
         s("circle", { cx: zx + 26, cy: y, r: 9, style: `fill:${METAL_COL[ss]}`, class: "metal" }, svg);
-        label(svg, zx + 26, y, ss, "tick small b");
+        label(svg, zx + 26, y, ss, "tick small b temen");
         s("circle", { cx: zx + 70 + (i % 2) * 30, cy: y, r: 8, class: "ion-m" }, svg);
         label(svg, zx + 70 + (i % 2) * 30, y, `${ms}${RED[mi][1] > 1 ? "²" : ""}⁺`, "tick small");
       }
@@ -576,6 +576,7 @@ export function ravnotezje(el) {
   draw();
   info();
   layout(el, {
+    names: { a: "NO₂", muted: "N₂O₄" },
     stage: svg,
     controls: [
       slider({ label: "temperatura", min: 0, max: 100, step: 5, value: T, unit: "°C", onInput: (v) => {
@@ -618,7 +619,9 @@ export function disociacija(el) {
   const svg = svgBox(340, 230);
   let k = 3, lc = -1, ph = 0;
   const N = 24;
-  const seeds = Array.from({ length: N }, () => [rnd(0, 1), rnd(0, 1), rnd(0, 1), rnd(0, 1), rnd(0, 6.28)]);
+  // delci dobijo premešana polja mreže 8 × 6 (vsaka druga vrstica zamaknjena, malo naključja): enakomerno po čaši in brez prekrivanja nabojev
+  const polja = Array.from({ length: 2 * N }, (_, i) => [((i % 8) + (Math.floor(i / 8) % 2 ? 0.75 : 0.25)) / 8 + rnd(-0.012, 0.012), (Math.floor(i / 8) + 0.5) / 6 + rnd(-0.03, 0.03), Math.random()]).sort((p, q) => p[2] - q[2]);
+  const seeds = Array.from({ length: N }, (_, i) => [polja[i][0], polja[i][1], polja[N + i][0], polja[N + i][1], rnd(0, 6.28)]);
   const alpha = () => {
     const [, , , K] = DIS[k], C = 10 ** lc;
     return K === Infinity ? 1 : (-K + Math.sqrt(K * K + 4 * K * C)) / (2 * C);

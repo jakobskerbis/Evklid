@@ -284,6 +284,7 @@ export function sile(el) {
       <p class="muted">|R| je največja, ko kažeta sili v isto smer (${fmt(mag(F1) + mag(F2), 1)} N), in najmanjša, ko kažeta nasprotno (${fmt(Math.abs(mag(F1) - mag(F2)), 1)} N).</p>`;
   };
   layout(el, {
+    names: { danger: "Uravnovesna sila −R" },
     stage: [svg],
     controls: [toggle("pokaži komponente", comp, (v) => ((comp = v), draw())), toggle("sila, ki uravnovesi (−R)", eqv, (v) => ((eqv = v), draw()))],
     out,
@@ -343,8 +344,8 @@ export function klada(el, { mode = "trenje" } = {}) {
       const d = `M${A.X(0)},${A.Y(0)} L${A.X(st.Fs)},${A.Y(st.Fs)} L${A.X(st.Fs)},${A.Y(st.Fk)} L${A.X(Fmax)},${A.Y(st.Fk)}`;
       s("path", { d, class: "graph-line stroke-danger", fill: "none" }, svg2);
       s("circle", { cx: A.X(F), cy: A.Y(st.Ft), r: 5.5, class: "pt fill-accent" }, svg2);
-      label(svg2, A.X(st.Fs / 2), A.Y(st.Fs / 2) - 14, "lepenje", "tick b");
-      label(svg2, A.X((st.Fs + Fmax) / 2), A.Y(st.Fk) - 10, "drsenje", "tick b");
+      label(svg2, A.X(st.Fs / 2), A.Y(st.Fs / 2) - 14, "lepenje", "lbl small");
+      label(svg2, A.X((st.Fs + Fmax) / 2), A.Y(st.Fk) - 10, "drsenje", "lbl small");
     } else {
       timeGraph(svg2, { tMax: 10, y0: 0, y1: 20, yLabel: "v [m/s]", t, f: (tt) => { const p = hist.findLast?.((q) => q[0] <= tt + 1e-9); return p ? p[1] : 0; }, cls: "stroke-b" });
     }
@@ -352,10 +353,10 @@ export function klada(el, { mode = "trenje" } = {}) {
     const moving = st.a > 0 || Math.abs(v) > 1e-6;
     out.innerHTML = (mode === "trenje"
       ? texBlock(`F_{tr,\\max} = k_l\\, F_N = ${T(ms)}\\cdot ${T(st.Fn, 1)}\\ \\text{N} = ${T(st.Fs, 1)}\\ \\text{N}`) +
-        `<p>Podlaga: ${sname} (koeficient lepenja k_l = ${fmt(ms)}, trenja k_tr = ${fmt(mk)}). ${F <= st.Fs && !moving ? `Vlečna sila ${fmt(F, 0)} N je premajhna: <b>sila lepenja</b> je enako velika in nasprotna, klada miruje.` : `Klada drsi. Sila trenja je F_tr = k_tr · F_N = ${fmt(st.Fk, 1)} N in je manjša od največje sile lepenja.`}</p>`
+        `<p>Podlaga: ${sname} (koeficient lepenja k<sub>l</sub> = ${fmt(ms)}, trenja k<sub>tr</sub> = ${fmt(mk)}). ${F <= st.Fs && !moving ? `Vlečna sila ${fmt(F, 0)} N je premajhna: <b>sila lepenja</b> je enako velika in nasprotna, klada miruje.` : `Klada drsi. Sila trenja je F<sub>tr</sub> = k<sub>tr</sub> · F<sub>N</sub> = ${fmt(st.Fk, 1)} N in je manjša od največje sile lepenja.`}</p>`
       : texBlock(`a = \\frac{F - F_{tr}}{m} = \\frac{${T(F, 0)} - ${T(st.Ft, 1)}}{${m}} = ${T(st.a, 2)}\\ \\tfrac{\\text{m}}{\\text{s}^2}`) +
         `<p><b>2. Newtonov zakon:</b> rezultanta sil daje telesu pospešek a = F/m. Večja sila → večji pospešek, večja masa → manjši. ${surf === "nic" ? "Brez trenja klada pospešuje že pri majhni sili." : ""}</p>`) +
-      `<p class="muted">Teža F_g = m·g = ${fmt(st.Fn, 1)} N, podlaga deluje s silo F_N enake velikosti navzgor. ${mode === "newton" ? "Ko vlečno silo nastaviš na 0, se klada brez trenja giblje naprej enakomerno (1. Newtonov zakon)." : "Sila trenja ni odvisna od hitrosti, odvisna je od pritisne sile in vrste podlage."}</p>`;
+      `<p class="muted">Teža F<sub>g</sub> = m·g = ${fmt(st.Fn, 1)} N, podlaga deluje s silo F<sub>N</sub> enake velikosti navzgor. ${mode === "newton" ? "Ko vlečno silo nastaviš na 0, se klada brez trenja giblje naprej enakomerno (1. Newtonov zakon)." : "Sila trenja ni odvisna od hitrosti, odvisna je od pritisne sile in vrste podlage."}</p>`;
   };
   const anim = animate(el, (dt) => {
     const st = state();
@@ -387,7 +388,7 @@ export function klada(el, { mode = "trenje" } = {}) {
     select({ label: "podlaga", options: SURF.filter((q) => mode === "newton" || q[0] !== "nic").map((q) => [q[0], q[1]]), value: surf, onChange: (val) => ((surf = val), mode === "trenje" ? (restart(), anim.play()) : draw()) }),
   ];
   if (mode === "newton") ctl.push(buttons(playButton(anim, { play: "Spusti", pause: "Ustavi" }), button("Na začetek", () => (anim.pause(), restart()))));
-  layout(el, { stage: [svg, svg2], controls: ctl, out, tryText: mode === "trenje" ? "Počasi večaj vlečno silo. Pri kateri sili se klada premakne? Zakaj potem za vlečenje zadošča manjša sila?" : "Podvoji maso in podvoji silo. Ali se pospešek spremeni?" });
+  layout(el, { names: { accent: "Trenutno stanje", danger: "Sila trenja" }, stage: [svg, svg2], controls: ctl, out, tryText: mode === "trenje" ? "Počasi večaj vlečno silo. Pri kateri sili se klada premakne? Zakaj potem za vlečenje zadošča manjša sila?" : "Podvoji maso in podvoji silo. Ali se pospešek spremeni?" });
   restart();
   if (mode === "trenje") anim.play();
 }
@@ -396,7 +397,7 @@ export function klada(el, { mode = "trenje" } = {}) {
 const LIQ = [["voda", "voda", 1000], ["slana", "morska voda", 1030], ["olje", "olje", 900], ["alkohol", "alkohol", 790]];
 const MAT = [["pluta", "pluta", 240], ["les", "les (bor)", 520], ["led", "led", 917], ["plastika", "plastika (PE)", 950], ["opeka", "opeka", 1900], ["aluminij", "aluminij", 2700], ["zelezo", "železo", 7870]];
 export function gostota(el, { mode = "gostota" } = {}) {
-  const svg = svgBox(340, 270);
+  const svg = svgBox(340, mode === "vzgon" ? 270 : 306);
   const out = readout();
   let liq = "voda", mat = mode === "vzgon" ? "aluminij" : "les", V = 500, depth = 60;
   const draw = () => {
@@ -419,8 +420,8 @@ export function gostota(el, { mode = "gostota" } = {}) {
       s("line", { x1: tank.x, y1: surfY, x2: tank.x + tank.w, y2: surfY, class: "graph-line stroke-b thin-line" }, svg);
       const sub = Math.min(1, f);
       const Fb = rl * G * (V * sub) / 1e6;
-      // obe sili v istem merilu: daljša puščica je dolga 70 px
-      const ks = 70 / Math.max(Fg, Fb);
+      // obe sili v istem merilu: daljša puščica je dolga 48 px
+      const ks = 48 / Math.max(Fg, Fb);
       force(svg, cx + 10, top + side / 2, 0, Fg * ks, "text", "F_g", { width: 2.5 });
       force(svg, cx - 10, top + side / 2, 0, -Fb * ks, "c", "F_vzg", { width: 2.5 });
       label(svg, 300, 90, `ρ telesa`, "tick", "middle");
@@ -428,7 +429,7 @@ export function gostota(el, { mode = "gostota" } = {}) {
       label(svg, 300, 140, `ρ tekočine`, "tick", "middle");
       label(svg, 300, 156, `${rl} kg/m³`, "lbl small");
       html = texBlock(`m = \\rho V = ${ro}\\ \\tfrac{\\text{kg}}{\\text{m}^3}\\cdot ${T(V / 1e6, 6)}\\ \\text{m}^3 = ${T(m, 3)}\\ \\text{kg}`) +
-        `<p>${f < 1 ? `Gostota telesa je <b>manjša</b> od gostote tekočine, zato telo <b>plava</b>. Potopljen je le ${fmt(f * 100, 0)} % prostornine (ρ_telesa / ρ_tekočine), da je vzgon enak teži.` : f === 1 ? "Gostoti sta enaki: telo lebdi v tekočini." : `Gostota telesa je <b>večja</b> od gostote tekočine, zato telo <b>potone</b>: tudi ko je povsem potopljeno, je vzgon (${fmt(rl * G * V / 1e6, 2)} N) manjši od teže (${fmt(Fg, 2)} N).`}</p>
+        `<p>${f < 1 ? `Gostota telesa je <b>manjša</b> od gostote tekočine, zato telo <b>plava</b>. Potopljen je le ${fmt(f * 100, 0)} % prostornine (ρ<sub>telesa</sub> / ρ<sub>tekočine</sub>), da je vzgon enak teži.` : f === 1 ? "Gostoti sta enaki: telo lebdi v tekočini." : `Gostota telesa je <b>večja</b> od gostote tekočine, zato telo <b>potone</b>: tudi ko je povsem potopljeno, je vzgon (${fmt(rl * G * V / 1e6, 2)} N) manjši od teže (${fmt(Fg, 2)} N).`}</p>
          <p class="muted">Gostota ni odvisna od velikosti telesa: večji kos lesa plava enako globoko (v deležih) kot manjši.</p>`;
     } else {
       // telo na silomeru, spuščeno v tekočino
@@ -499,7 +500,12 @@ export function tlak(el, { mode = "ploskev" } = {}) {
     s("rect", { x: 0, y: ys, width: 340, height: 70, class: "fill-soft" }, svg);
     s("line", { x1: 0, y1: ys, x2: 340, y2: ys, class: "axis thin" }, svg);
     const cx = 170;
-    if (obj === "opeka") s("rect", { x: cx - wPx / 2, y: ys + sink - hPx, width: wPx, height: hPx, rx: 2, class: "fill-danger", opacity: 0.8 }, svg);
+    label(svg, 330, 208, "sneg", "tick small", "end");
+    if (obj === "clovek") label(svg, 10, 208, "puščica sile je v 24-krat manjšem merilu kot pri opeki", "tick small", "start");
+    if (obj === "opeka") {
+      s("rect", { x: cx - wPx / 2, y: ys + sink - hPx, width: wPx, height: hPx, rx: 2, class: "opeka" }, svg);
+      s("rect", { x: cx - wPx / 2 + 2, y: ys + sink - hPx + 2, width: wPx - 4, height: 4, rx: 2, class: "palica-sij" }, svg);
+    }
     else {
       const top = ys + sink - hPx;
       s("circle", { cx, cy: top + 14, r: 12, class: "fill-a" }, svg);
@@ -509,6 +515,11 @@ export function tlak(el, { mode = "ploskev" } = {}) {
       s("rect", { x: cx - wPx / 2, y: ys + sink - 6, width: wPx, height: 6, rx: 3, class: "fill-c" }, svg);
     }
     s("rect", { x: cx - wPx / 2, y: ys + sink, width: wPx, height: 3, class: "fill-danger", opacity: 0.5 }, svg);
+    // Teža iz težišča: pri opeki je v vseh legah enako dolga (ista sila, drug tlak); pri človeku je sorazmerna z maso.
+    const tez = ys + sink - (obj === "opeka" ? hPx / 2 : 62), Lf = obj === "opeka" ? 46 : (46 * m) / 60;
+    s("circle", { cx, cy: tez, r: 3, class: "fill-text" }, svg);
+    arrow(svg, cx, tez, cx, tez + Lf, "accent", 3);
+    label(svg, cx + Math.max(wPx / 2, 14) + 10, Math.min(tez, ys - 12), `F = ${fmt(F, 1)} N`, "lbl small", "start");
     label(svg, 10, 20, `ploščina stika S = ${fmt(S * 1e4, 0)} cm²`, "tick b", "start");
     label(svg, 10, 38, `pogrezne se ${fmt(sink / 10, 1)} cm (v snegu)`, "tick", "start");
     out.innerHTML = texBlock(`p = \\frac{F}{S} = \\frac{${T(F, 1)}\\ \\text{N}}{${T(S, 4)}\\ \\text{m}^2} = ${T(p, 0)}\\ \\text{Pa} = ${T(p / 1000, 1)}\\ \\text{kPa}`) +
@@ -643,7 +654,7 @@ export function gibanje(el, { mode = "enakomerno" } = {}) {
     if (t >= tMax) (t = 0), camReset();
     prevPlay();
   };
-  layout(el, { stage: [road, svg], controls: ctl, out, tryText: acc ? "Nastavi v₀ = 10 m/s in a = −2 m/s². Kdaj se avto ustavi in kaj se zgodi potem?" : "Nastavi negativno hitrost. Kako izgleda graf x(t)?" });
+  layout(el, { names: { a: "x(t)", b: "v(t)", c: "a(t)" }, stage: [road, svg], controls: ctl, out, tryText: acc ? "Nastavi v₀ = 10 m/s in a = −2 m/s². Kdaj se avto ustavi in kaj se zgodi potem?" : "Nastavi negativno hitrost. Kako izgleda graf x(t)?" });
   camReset();
   draw();
 }
@@ -665,7 +676,7 @@ export function prostiPad(el) {
   const draw = () => {
     svg.replaceChildren();
     const target = Math.max(H * 1.12, 2.3); // koliko metrov je vidnih v višino
-    view = view == null ? target : view;
+    view = view == null ? target : Math.max(view, H * 1.04); // med približevanjem vrh stolpa ostane na sliki
     const k = (ground - topY) / view; // px na meter
     const Y = (m) => ground - m * k;
     const tt = Math.min(t, tEnd()), y = H - (g() * tt * tt) / 2, v = g() * tt;
