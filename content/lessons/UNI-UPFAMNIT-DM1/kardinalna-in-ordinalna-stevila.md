@@ -374,7 +374,7 @@ Kardinalno števec vidi le, koliko je črtic; vse štiri slike imajo $\aleph_0$ 
 
 ? Za katera kardinala $\kappa$ in $\lambda$ velja $\kappa + \lambda = 2^{\aleph_0}$ in $\kappa \cdot \lambda = 2^{\aleph_0}$?
 - $\kappa = \lambda = \aleph_0$
-~ Vsota in produkt dveh števnih kardinalov sta $\aleph_0$.
+~ Vsota in produkt dveh števno neskončnih kardinalov sta $\aleph_0$.
 + $\kappa = 2^{\aleph_0}$, $\lambda = \aleph_0$
 - $\kappa = 2^{\aleph_0}$, $\lambda = 0$
 ~ Produkt z $0$ je $0$, vsota pa res $2^{\aleph_0}$.
