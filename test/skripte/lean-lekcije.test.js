@@ -1,7 +1,7 @@
 // PV-09: povezava izrekov Lean z vidnimi trditvami lekcij (scripts/lean-lekcije.mjs, docs/lean.md »Lekcije (L2)«).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { deklaracije, oznake, normaliziraj, vidnoBesedilo, citljivoBesedilo, izsekVLekciji, jePredpostavka, preveriDatoteko, kazaloJson, implikacija, glaveTabel, maskiraj, uporabi, zgostiPodpis, preveri } from "../../scripts/lean-lekcije.mjs";
+import { deklaracije, oznake, normaliziraj, vidnoBesedilo, citljivoBesedilo, izsekVLekciji, jePredpostavka, preveriDatoteko, kazaloJson, implikacija, glaveTabel, maskiraj, uporabi, zasenci, zgostiPodpis, preveri } from "../../scripts/lean-lekcije.mjs";
 import { izreki as aksiomiIzreki, imenaZaPreverjanje } from "../../scripts/lean-aksiomi.mjs";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -366,6 +366,17 @@ example := (projekcija 1 one_pos).le
   assert.deepEqual(brez, ["golo", "afna", "check", "v_oklepaju"]);
   assert.ok(uporabi("t\n    (by norm_num)", "t"), "argument v naslednji vrstici");
   assert.ok(!uporabi("exact t", "t"));
+});
+
+test("zasenčeno ime izreka: let/have/obtain/set, fun in veja v match, ne pa navadna raba", () => {
+  const da = ["let t := 1", "have t : P := h", "have\n  t := h", "obtain t := h", "set t := x", "let rec t := 1", "let rec @t := 1", "have @t := h", "fun t => t",
+    "λ t => t", "fun x t y => x", "fun (t : ℝ) => t", "fun t\n  => t", "match x with\n| t => 1", "| .some t => t", "a = b ∧ fun t => t"];
+  const ne = ["t 1 h", "exact t h", "have h := t 1", "let x := t", "outlet t", "haves t", "x.let t", "let t' := 1", "let tt := 1", "have h.t := 1", "fun x => t x",
+    "fun x = t => 1", "myfun t => 1", "fun a.t => 1", "| x => t 1", "| t | x => 1", "| x = t => 1", "let rect t", "recs t", "fun t = x", "let 𝓝t := 1", "fun 𝓝t => 1", ""];
+  for (const k of da) assert.equal(zasenci(k, "t"), true, JSON.stringify(k));
+  for (const k of ne) assert.equal(zasenci(k, "t"), false, JSON.stringify(k));
+  assert.equal(zasenci("let a.b := 1", "a.b"), true);
+  assert.equal(zasenci("let axb := 1", "a.b"), false, "pika v imenu je dobesedna");
 });
 
 test("»_izpolnljivo« je izvzet le, če je priča za svoj izrek (ga uporabi, brez lastnih predpostavk)", () => {

@@ -351,13 +351,48 @@ function reIme(ime) {
   return re;
 }
 
-/** Ali koda ime izreka na novo veže (»let t := …«, »have t …«, »fun t =>«, »| t =>« v »match«): tedaj pojavitev ni izrek. */
+const ZNAK_IMENA = "[\\p{L}\\p{N}_'!?.]";
+const RE_PRED_IMENOM = new RegExp(`${ZNAK_IMENA}$`, "u");
+const RE_VEZAVA = new RegExp(`(?<!${ZNAK_IMENA})(?:let|have|obtain|set)$`, "u");
+const RE_FUN = new RegExp(`(?<!${ZNAK_IMENA})(?:fun|λ)\\s`, "u");
+const zaImenom = new Map();
+/** Ali se ime, ki se začne na mestu i, tam tudi konča (ni začetek daljšega imena). */
+function konecImena(koda, i, ime) {
+  let re = zaImenom.get(ime);
+  if (!re) zaImenom.set(ime, (re = new RegExp(`${ubezi(ime)}(?![\\p{L}\\p{N}_'!?])`, "uy")));
+  re.lastIndex = i;
+  return re.test(koda);
+}
+/** Ali je pred mestom i »let«, »have«, »obtain« ali »set« (lahko še »rec« in »@«). */
+function poVezavi(koda, i) {
+  const presledki = (k) => {
+    while (k > 0 && /\s/.test(koda[k - 1])) k--;
+    return k;
+  };
+  const z = koda[i - 1] === "@" ? i - 1 : i;
+  const k = presledki(z);
+  if (k === z) return false;
+  if (RE_VEZAVA.test(koda.slice(Math.max(0, k - 8), k))) return true;
+  if (koda.slice(k - 3, k) !== "rec") return false;
+  const r = presledki(k - 3);
+  return r < k - 3 && RE_VEZAVA.test(koda.slice(Math.max(0, r - 8), r));
+}
+
+/** Ali koda ime izreka na novo veže (»let t := …«, »have t …«, »fun t =>«, »| t =>« v »match«): tedaj pojavitev ni izrek.
+ * Pregleda samo okolico pojavitev imena (ne cele kode za vsako ime), da preverjanje vseh lekcij ostane hitro. */
 export function zasenci(koda, ime) {
-  const I = ubezi(ime);
-  const meja = "(?![\\p{L}\\p{N}_'!?])";
-  return new RegExp(`(?<![\\p{L}\\p{N}_'!?.])(?:let|have|obtain|set)\\s+(?:rec\\s+)?@?${I}${meja}`, "u").test(koda)
-    || new RegExp(`(?<![\\p{L}\\p{N}_'!?.])(?:fun|λ)\\s[^=]*?(?<![\\p{L}\\p{N}_'!?.])${I}${meja}[^=]*=>`, "u").test(koda)
-    || new RegExp(`\\|\\s*[^=|]*?(?<![\\p{L}\\p{N}_'!?.])${I}${meja}[^=|]*=>`, "u").test(koda);
+  for (let i = koda.indexOf(ime); i >= 0; i = koda.indexOf(ime, i + 1)) {
+    if (!konecImena(koda, i, ime)) continue;
+    if (poVezavi(koda, i)) return true;
+    if (RE_PRED_IMENOM.test(koda.slice(Math.max(0, i - 2), i))) continue;
+    // »fun … t … =>« brez »=« in »| … t … =>« brez »=« ali »|« med vezavo, imenom in »=>«
+    const enacaj = koda.indexOf("=", i + ime.length);
+    if (enacaj < 0 || koda[enacaj + 1] !== ">") continue;
+    const pred = koda.slice(i > 0 ? koda.lastIndexOf("=", i - 1) + 1 : 0, i);
+    if (RE_FUN.test(pred)) return true;
+    if (pred.includes("|") && !koda.slice(i, enacaj).includes("|")) return true;
+  }
+  return false;
 }
 
 /** Argumenti za pojavitvijo na mestu i: { poz, imenovani, projekcija }; »(t a b).2 x« šteje a, b kot argumenta t. */
