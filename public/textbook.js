@@ -587,6 +587,8 @@ document.addEventListener(
 // povezave ali ob napaki ostane strežniška slika pri začetnih vrednostih.
 function oziviRisbe(root) {
   if (root?.querySelector("figure.risba-ziva")) import("./risbe-zive.js").then((m) => m.oziviRisbe(root)).catch(() => {});
+  // Slike in interaktivne skice (»:::skica«): enako, brez povezave ostane opis.
+  if (root?.querySelector(".skica-lekcije")) import("./skice-lekcij/nalozi.js").then((m) => m.oziviSkice(root)).catch(() => {});
 }
 
 function wireFormulas(root) {

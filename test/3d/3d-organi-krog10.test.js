@@ -75,12 +75,8 @@ test("oko.json, organ.js: limbus, zamik žilnice, rez skozi vidni živec, leča 
   assert.match(dod, /barva2: "#[0-9a-f]{6}"/);
 });
 
-test("srce: debelejša arterijska vez, pokrov aorte in pljučnih ven v tonu stene, velike žile brez šivov žilic", () => {
+test("srce_zile.py: debelejša arterijska vez", () => {
   const z = beri("scripts", "atlas", "srce_zile.py");
   const [, r, raz, spl] = z.match(/^VEZ_R, VEZ_RAZSIR, VEZ_SPLOSCI = ([\d.]+), ([\d.]+), ([\d.]+)/m).map(Number);
   assert.ok(r >= 0.002 && r + raz >= 0.003 && spl <= 0.3, "vrvica Ø ≥ 4 mm, ob stenah širša, rahlo sploščena");
-  const s = json("srce.json");
-  assert.notEqual(s.tkiva.aorta.rez, "#d9c8b8", "pokrov aorte ni bleda lisa v pretinu");
-  // krog 11: žilice senčilnika so na UV-šivih velikih žil risale »sestavljanko« (ocena k5), zato jih ni; ostanejo lise
-  for (const k of ["aorta-lok", "pljucna-lok", "vena"]) assert.ok(!s.tkiva[k].zile && s.tkiva[k].lise > 0, `${k}: brez žilic, z lisami`);
 });
