@@ -475,7 +475,8 @@ test("AUDIT-281: izbira enote ohrani cel zapis števila (eksponent, potenca, kor
     "7e+2", "7e2", "1e-3", "1E-3", "1,5·10^(-3)", "1,5·10^{-3}", "1.5 \\cdot 10^{-3}", "7·10²", "7·10⁻³", "2√3", "√2", "√(2)", "\\sqrt{3}", "2\\sqrt{3}",
     "\\frac{1}{2}", "(3)/(4)", "3/4", "1 1/2", "12 300", "2π", "4\\pi", "½", "2^3", "5·ln(2)", "e^2", "-5", "−5", "\\left(\\frac{1}{2}\\right)^2", "10^(3",
     // zapisi s tipkovnice Evklida: x kot znak za množenje, »p =«, decimalka brez ničle, funkcije, čas
-    "7x10^(2)", "7 x 10^2", "7×10^3", "p = 204", "x = 700", "x=−3,5", ",5", ".5", "2{,}5", "5!", "2·sin(30°)", "2·sin 30°", "∛(8)", "root(8;3)", "logb(8;2)", "2e", "2 h 30", "|−3|", "v ≈ 12,5", "5 milijonov",
+    "7x10^(2)", "7 x 10^2", "7×10^3", "p = 204", "x = 700", "x=−3,5", ",5", ".5", "2{,}5", "5!", "2·sin(30°)", "2·sin 30°", "∛(8)", "root(8;3)", "logb(8;2)", "2e", "2 h 30", "|−3|", "v ≈ 12,5", "5 milijonov", "5 milijard", "5 miliona", "5 millions", "5 Millionen", "5 miliardi", "5 millió", "5 tisoč", "5 tisuća", "5 ezer", "5 hiljada", "5 milijuna", "5 billion", "5 Mio.", "5 Billionen", "5 milliárd", "5 száz", "5 bilijonov", "2 in pol",
+    "2e^2", "2·e^2", "2 e^2", "2e^-3", "3e^{-1}",
   ];
   for (const v of celi) {
     assert.equal(putUnit(v, "cm", offered), `${v} cm`, v);
@@ -496,6 +497,24 @@ test("AUDIT-281: izbira enote ohrani cel zapis števila (eksponent, potenca, kor
   // sestavljene, z besedo in v oklepaju; ob ponujeni »m« se odstrani cela enota »N m«
   for (const v of ["5 N m", "5 J/(kg K)", "5 mol/(L·min)", "5 mol L-1 s-1", "5 kilometrov", "5 stopinj", "5 obratov na minuto", "5 [m]", "5 KM/H", "5\\,\\mathrm{kg\\,m/s^2}", "30^\\circ", "5 dni", "5 €", "5 cm^"])
     assert.equal(putUnit(v, "cm", offered), `${v.startsWith("30") ? 30 : 5} cm`, v);
+  // za navadnim številom samo besedilo: vsa stara enota gre stran, v kateremkoli jeziku in zapisu
+  for (const v of ["5 ton", "5 stopinj Celzija", "5 kvadratnih metrov", "5 dekagramov", "5 hours", "5 metres per second", "5 Stunden", "5 sati", "5 ore", "5 másodperc", "5 m,", "5 \\frac{m}{s}", "5 kg na kubični meter", "5 ℃", "5 atm", "5 percent", "5 obr./min", "5 g CO2", "5 g Fe2O3", "5 molov H2SO4", "5 mol/L Ca(OH)2", "5 kJ/mol H2O", "5 m 2", "5 cm 3", "5 m**2"])
+    assert.equal(putUnit(v, "cm", offered), "5 cm", v);
+  // stopinje v kotni funkciji so del števila, pri obratni funkciji pa enota rezultata
+  for (const v of ["2\\sin 30^\\circ", "2 sin 30 stopinj", "sin² 30°", "cos (-60)°", "sin 1/2 °"]) assert.equal(putUnit(`${v} m`, "cm", offered), `${v} cm`, v);
+  for (const f of ["arcsin", "asin", "arctan", "atan"]) assert.equal(putUnit(`${f} 0,5 °`, "rad", offered), `${f} 0,5 rad`);
+  assert.equal(putUnit("3e^{-1}m", "cm", offered), "3e^{-1} cm");
+});
+
+test("AUDIT-281: izbira enote je hitra tudi pri dolgem ali ponavljajočem se vnosu", () => {
+  const vnosi = [`√2 ${"h ".repeat(20)}!`, `√5 ${"t a c h ".repeat(5)}na 2`, `√5 a${"·c·t·h·a".repeat(6)}x`, `√5 ${"m ".repeat(2400)}!`, `√5 ${"Nm·".repeat(1500)}3`, `5${" ".repeat(5000)}x!`, `√${"0".repeat(5000)} m`, "(".repeat(5000), `sin 1${" ".repeat(5000)}m`, `sin 1${" ".repeat(190)}m`, `5·10^${" ".repeat(5000)}`, `√5 ${"h ".repeat(90)}!`];
+  for (const v of vnosi) {
+    const zacetek = process.cpuUsage().user;
+    putUnit(v, "cm", ["m", "s"]);
+    unitAtEnd(v, ["m", "s"]);
+    const ms = (process.cpuUsage().user - zacetek) / 1000;
+    assert.ok(ms < 300, `${v.slice(0, 20)}… (${v.length}): ${ms} ms`);
+  }
 });
 
 test("AUDIT-281: izbira enote nikoli ne spremeni števila (vse enote nalog, naključni vnosi)", () => {
@@ -516,7 +535,7 @@ test("AUDIT-281: izbira enote nikoli ne spremeni števila (vse enote nalog, nakl
     const ostane = putUnit(v, "", ["cm", "m", "1/min", "°"]);
     if (!ostane) continue; // brez števila ali sama ponujena enota »1/min«
     assert.ok(v.startsWith(ostane), `${v} → ${ostane}`);
-    const proc = v.slice(ostane.length).replace(/\^\s*[({]?\s*[-−]?\d+\s*[)}]?|(?<=[a-zA-Z}])[-−]?[1-4](?!\d)|(?<=\s|\\,)1\/|(?<=\s)1\s+\//g, "");
+    const proc = v.slice(ostane.length).replace(/\^\s*[({]?\s*[-−]?\d+\s*[)}]?|(?<=[a-zA-Z}])[-−]?[1-4](?!\d)|(?<=\s|\\,)1\/|(?<=\s)1\s+\/|(?<=\sN)[2-9]|(?<=[cm]m\s+)[23]$/g, "");
     assert.doesNotMatch(proc, /\d/, `${v} → ${ostane}`);
     if (proc) odstranjenih += 1;
   }

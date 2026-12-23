@@ -199,7 +199,7 @@ export function unitAtEnd(value, units = []) {
       .find((u) => {
         if (!v.endsWith(u)) return false;
         const rest = v.slice(0, -u.length);
-        if (KOT_FUNKCIJE.test(v)) return false;
+        if (kotVFunkciji(v)) return false;
         // »1/min«: v »11/min« in »3 + 1/min« je enica del števila, v »5 1/min« del enote.
         if (/^\d/.test(u)) return rest === "" || ZA_STEVILOM.test(rest);
         return rest === "" || /\s$/.test(rest) || /[\d)}\]]$/.test(rest);
@@ -225,35 +225,66 @@ const BREZ_POTENCE = [
 ].join("|");
 const MED = String.raw`(?:\s*(?:[/·⋅*×]|\\cdot|\\times)\s*|\s+na\s+|(?:\s|\\[,;:! ])+)`; // med dvema enotama
 const FAKTOR = String.raw`(?:(?:${SIMBOL})(?!(?!π)\p{L})${POTENCA}|(?:${BREZ_POTENCE})(?!(?!π)\p{L}))`;
-const ZNOTRAJ = String.raw`${FAKTOR}(?:${MED}(?:${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR})*\s*\)))*`;
+const ZNOTRAJ = String.raw`${FAKTOR}(?:${MED}(?:${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR}){0,3}\s*\))){0,5}`;
 const V_LATEXU = String.raw`\\(?:mathrm|text|operatorname)\{(?:\s|\\[,;:! ])*${ZNOTRAJ}\s*\}${POTENCA}`;
-const DEL = String.raw`(?:${V_LATEXU}|${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR})*\s*\))`;
-const IZRAZ = String.raw`(?:${V_LATEXU}|${FAKTOR})(?:${MED}${DEL}|${V_LATEXU})*`; // en sam nivo ponavljanja: hitro tudi pri dolgem vnosu
+const DEL = String.raw`(?:${V_LATEXU}|${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR}){0,3}\s*\))`;
+const IZRAZ = String.raw`(?:${V_LATEXU}|${FAKTOR})(?:${MED}${DEL}|${V_LATEXU}){0,5}`; // omejeno: brez zgornje meje čas z dolžino vnosa podivja
 const ZA = String.raw`(?:[\d)\]}π²³¹⁰⁴⁵⁶⁷⁸⁹½⅓¼¾⅔!|]|\\?pi|e)(?:\s|\\[,;:! ])+`;
 const ZA_STEVILOM = new RegExp(`${ZA}$`, "u");
-const FUNKCIJA = String.raw`(?:sin|cos|tan|tg|ctg|cot)\s*[-−]?[\d.,]+\s*`; // »2·sin 30°«: stopinje so del števila
-const KOT_FUNKCIJE = new RegExp(`${FUNKCIJA}°$`, "i");
+// »2·sin 30°«, »\sin² 30 stopinj«: stopinje so del števila (pri »arcsin 0,5 °« pa enota rezultata).
+const STOPINJE = String.raw`\s*(?:[°º˚]|\^?\s*\{?\s*\\circ\s*\}?|stopinj\p{L}?|deg(?:rees?)?|Grad|gradi|stupnj\p{L}{0,3}|fok)`;
+const KOT_FUNKCIJE = new RegExp(String.raw`(?:^|[^ac])(?:sin|cos|tan|tg|ctg|cot)\s*(?:[²³]|\^\s*\{?\s*\d\s*\}?)?\s*\(?\s*[-−]?\d[\d.,/]*\s*\)?${STOPINJE}$`, "iu");
+const kotVFunkciji = (v) => KOT_FUNKCIJE.test(v.slice(-40)); // zapis kota je kratek: daljši presledki ne smejo upočasniti izraza
+const NA_STOPINJE = new RegExp(`^${STOPINJE}`, "iu");
 // Enoto začne »1/« le za številom (»5 1/min«) ali »/« (»5/min«), sicer enota sama ali v oklepaju (»5 [m]«).
 // Izraz nastane šele ob prvi izbiri enote: starejši brskalnik brez pogleda nazaj (Safari pred 16.4) modul vseeno naloži
 // in odstrani le ponujene enote.
 let staraEnota;
 const sestaviEnoto = () => new RegExp(
-  String.raw`(?:(?<=${ZA})1\s*/\s*|(?<!(?![πei])\p{L}\s*)/\s*|(?<!(?!π)\p{L}|[/^\\_+\-−=°º˚])(?![°º˚])|(?<!${FUNKCIJA})(?=[°º˚])|(?=[%‰€^\\]))(?:${IZRAZ}|(?<=\s)[(\[]\s*${IZRAZ}\s*[)\]])(?:\s*[/·*^.])?\s*$`,
+  String.raw`(?:(?<=${ZA})1\s*/\s*|(?<!(?![πei])\p{L}\s*)/\s*|(?<!(?!π)\p{L}|[/^\\_+\-−=°º˚])(?![°º˚])|(?=[°º˚])|(?=[%‰€^\\]))(?:${IZRAZ}|(?<=\s)[(\[]\s*${IZRAZ}\s*[)\]])(?:\s*[/·*^.])?\s*$`,
   "iu",
 );
+const KONEC = 80; // enota je kratka: izraz pogleda samo konec vnosa
 function zacetekEnote(v) {
+  const od = Math.max(0, v.length - KONEC);
   try {
-    return (staraEnota ||= sestaviEnoto()).exec(v)?.index ?? v.length;
+    const i = (staraEnota ||= sestaviEnoto()).exec(v.slice(od))?.index ?? -1;
+    return i > 0 || (i === 0 && !od) ? od + i : v.length;
   } catch {
     return v.length;
   }
 }
+// Navadno število in za njim samo besedilo: vse za številom je stara enota, v kateremkoli jeziku in zapisu
+// (»5 ton«, »5 metres per second«, »5 \frac{m}{s}«). null, če je za številom še kaj, kar je lahko račun (»7e+2«, »5!«, »5²«).
+const STEVILO = /^\s*[+\-−]?\s*(?:\d[\d\s.,]*\d|\d)(?:\s*\/\s*\d+)?(?:\s*(?:·|\\cdot|\*|×)\s*10\s*\^\s*\{?\s*[+\-−]?\d+\s*\}?)?(?:\s*(?:π|\\pi(?![a-zA-Z])))?/;
+const RACUN = /[\d=+\-−!|<>≈±√∛π∞½⅓¼¾⅔⅕⅛⁰¹²³⁴⁵⁶⁷⁸⁹]|(?:^|[^\p{L}])(?:pi|e|x|sin|cos|tan|tg|ctg|cot|log|ln|lg|sqrt|exp|sto|mila|pol|mio|mrd|lakh|crore|sz[áa]z|(?:(?:m|b|tr)il+i?j?[ou]n|(?:mil|bil|tril)li[óo]|mil+i?j?[áa]rd|miliard|hiljad|tiso[čc]|tisu[ćc]|četrtin|tretjin|thousand|tausend|ezer|hundred|hundert)\p{L}*)(?!\p{L})/iu; // tudi »5 milijonov«, »2 in pol«
+const EKSPONENT = /\^\s*(?:\{\s*[-−]?\d\s*\}|\(\s*[-−]?\d\s*\)|[-−]?\d)(?!\d)|[⁺⁻]?[¹²³⁴⁵⁶]+(?!\d)|\^\s*\{?\s*(?=\\circ|[°º˚])/gu; // »m^2«, »s⁻¹«, »^\circ«
+// Snov za enoto (»5 g CO2«, »5 mol/L H2SO4«): števke v formuli niso račun.
+const SNOV = /(\p{L}\S*\s+)(?:[A-Z][a-z]?(?:[2-9]|1\d)?|\((?:[A-Z][a-z]?[2-9]?)+\)[2-9]?)+(?=$|[\s,.])/gu;
+function zaNavadnimStevilom(v) {
+  let n = STEVILO.exec(v)?.[0];
+  if (!n) return null;
+  const rep = v.slice(n.length);
+  if (/^\s*\//.test(rep)) {
+    if (/^\s*1\s*$/.test(n)) return null; // »1/min« je lahko sama enota
+    n = n.replace(/\s+1\s*$/, ""); // »5 1/min«
+  }
+  if (!/[\p{L}%‰°º˚℃℉€$'’′″]/u.test(rep) || /^\s*(?:\)|\^(?!\s*\{?\s*(?:\\circ|[°º˚]))|[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹])/u.test(rep)) return null;
+  const brez = rep.replace(EKSPONENT, "·").replace(SNOV, "$1").replace(/([kcdmµn]?m)(?:\s+|\*\*)[23]$/u, "$1").replace(/((?:^|[^\p{L}])(?:[kcdmµn]?m|s))[-−]?[1-3](?!\d)/gu, "$1");
+  return RACUN.test(brez) ? null : n.trim();
+}
 const JE_STEVILO = /\d|[½⅓¼¾⅔⅕⅛π∞]|(?:^|[^\p{L}])(?:pi|e)(?!\p{L})/u;
 
+const NAJVEC = 200; // tako dolg vnos ni število z enoto: ostane, kot je
 function brezEnote(v, units) {
+  if (v.length > NAJVEC) return v;
+  const navadno = zaNavadnimStevilom(v);
+  if (navadno !== null) return navadno;
   const old = unitAtEnd(v, units);
   const ponujena = old ? v.length - old.length : v.length;
-  const konec = Math.min(ponujena, zacetekEnote(v)); // »5 N m« ob ponujeni »m«: vsa enota
+  let konec = Math.min(ponujena, zacetekEnote(v)); // »5 N m« ob ponujeni »m«: vsa enota
+  const stopinje = NA_STOPINJE.exec(v.slice(konec, konec + 40))?.[0];
+  if (stopinje && kotVFunkciji(v.slice(0, konec) + stopinje)) konec += stopinje.length;
   const rest = konec < v.length ? v.slice(0, konec).replace(/(?:\s|\\[,;:! ]|~|[·⋅*×]|\\cdot|\\times)+$/, "") : v;
   return JE_STEVILO.test(rest) ? rest.trim() : ""; // brez števila (»abc«) ostane samo nova enota
 }
