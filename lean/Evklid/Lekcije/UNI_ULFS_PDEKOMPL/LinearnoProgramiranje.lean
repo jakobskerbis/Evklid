@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-PDEKOMPL/linearno-programiranje.md
-sha256: 86d89a939eb7568645c20c518f2cd58515c7d3db5bbadbd7e4ae8c4b725f3bc5
+sha256: 8e845069d46a7800c6503893aef6b2b154fcd455ccbc208713c1a8b974de00bf
 Model: množine so realna števila (dovoljeni so deli pladnjev in serij), enote so izpuščene. `S m p` je dopustno območje stojnice z m kg moke in p urami pečice,
 `Max z A p` pove, da je p dopustna točka območja A in ima med dopustnimi največji z (`Min` najmanjši). Senčna cena je prirastek največjega dobička na enoto vira.
 Splošna dualnost je zapisana za matriko A z m vrsticami in n stolpci. »Slovar« so enačbe med spremenljivkami, ki veljajo, ko veljajo definicije dopolnilnih.
@@ -651,7 +651,7 @@ example := sibka_dualnost 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl
 
 /-- Kviz 1, razlaga: pri koeficientih ≤ 0 povečanje nebazne spremenljivke z ne poveča.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#kviz-1
-besedilo: »Vsi koeficienti nebaznih so $\le 0$, zato bi vsako povečanje nebazne spremenljivke $z$ le zmanjšalo.« -/
+besedilo: »Vsi koeficienti nebaznih so $\le 0$, zato povečanje nebazne spremenljivke $z$ ne more povečati.« -/
 theorem kviz_1 (z a b s t : ℝ) (ha : a ≤ 0) (hb : b ≤ 0) (hs : 0 ≤ s) (ht : 0 ≤ t) : z + a * s + b * t ≤ z := by
   linarith [mul_nonpos_of_nonpos_of_nonneg ha hs, mul_nonpos_of_nonpos_of_nonneg hb ht]
 

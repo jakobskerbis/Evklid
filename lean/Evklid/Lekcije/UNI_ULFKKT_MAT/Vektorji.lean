@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/vektorji.md
-sha256: c14700e2b83b3d8aedce516dac63d3af518b5497fbcdecd9c93493ea6663513d
+sha256: 3746299fbbde8925ed35b488efaa44521d96076ed3c577362635e88586bc9423
 Model: vektor (in točka) je trojica koordinat `V = ℝ × ℝ × ℝ` s seštevanjem in množenjem s skalarjem po komponentah; `sk` je koordinatni
 skalarni produkt, `vek` koordinatni vektorski produkt, `mes a b c = (a × b) · c`, `dol a = √(a · a)` dolžina. Kot φ med neničelnima vektorjema določa
 kosinusni izrek: `Kot a b φ` pomeni φ ∈ [0, π] in |a − b|² = |a|² + |b|² − 2|a||b| cos φ (tak φ je natanko eden). Ploščina paralelograma je

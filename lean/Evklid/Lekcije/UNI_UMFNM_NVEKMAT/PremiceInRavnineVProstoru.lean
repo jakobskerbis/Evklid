@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru.md
-sha256: 4294fb910e6a5e731ded6b02fb1e643d16c5ba7cfd96776e0b45625b98157be5
+sha256: 174aec0d1f09542e792f18464fe021b500cb361abfdfcdda2f63fc81b0b481da
 Model: točke in vektorji so trojice V = ℝ × ℝ × ℝ s skalarnim produktom `dot`, vektorskim `kri` in dolžino `dol`. Premica A e = {A + t e | t ∈ ℝ},
 Ravnina n d = {r | n · r = d}, vzporednost `Vzp u v` pomeni u × v = 0 (za u ≠ 0 je to »v je večkratnik u«, izrek `vzp`). `Razd S T δ`: δ je najmanjša
 razdalja med točko iz S in točko iz T in je dosežena. Kot med premicama ali ravninama je arccos količnika iz lekcije, kot med premico in ravnino je
@@ -998,7 +998,7 @@ theorem napaka_kosinus (e n : V) : arccos (|dot e n| / (dol e * dol n)) = π / 2
 
 /-- Deljenje z dolžino normale: vrednost brez deljenja je (do predznaka) razdalja natanko pri |n| = 1, razen če je nič.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#napaka-deljenje
-besedilo: »Vrednost $ax_1 + by_1 + cz_1 - d$ je razdalja le, če je $|\vec n| = 1$. Popravek: absolutna vrednost in deljenje z $\sqrt{a^2 + b^2 + c^2}$.« -/
+besedilo: »Vrednost $ax_1 + by_1 + cz_1 - d$ je (do predznaka) razdalja za vsako točko le, če je $|\vec n| = 1$. Popravek: absolutna vrednost in deljenje z $\sqrt{a^2 + b^2 + c^2}$.« -/
 theorem napaka_deljenje {a b c : ℝ} (h : ((a, b, c) : V) ≠ 0) (d x₁ y₁ z₁ : ℝ) :
     Razd (Ravnina (a, b, c) d) {(x₁, y₁, z₁)} (|a * x₁ + b * y₁ + c * z₁ - d| / √(a ^ 2 + b ^ 2 + c ^ 2)) ∧
     (a * x₁ + b * y₁ + c * z₁ - d ≠ 0 → Razd (Ravnina (a, b, c) d) {(x₁, y₁, z₁)} (a * x₁ + b * y₁ + c * z₁ - d) → dol (a, b, c) = 1) := by

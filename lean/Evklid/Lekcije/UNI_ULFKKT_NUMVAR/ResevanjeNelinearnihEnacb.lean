@@ -1,11 +1,10 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb.md
-sha256: 18b961bdcd51455f9ba17129e7904f8844fe184d3f87f4764b9a64b5f81d1257
+sha256: 76c1d72b959beea2abb6960b61fc6a2ea1132470810f0798a9680610f251696e
 Model: `bis f a b n` je par (aₙ, bₙ) po n korakih bisekcije, `sre f a b n` njegova sredina cₙ. Če je f(c) = 0, obdržimo levo polovico (ničla je
 njeno krajišče), zato izrek velja tudi, ko ničlo zadenemo natanko. `nw f g x₀ n` je Newtonov približek xₙ za funkcijo f z odvodom g (v Leanu je
 deljenje z 0 enako 0; kjer lekcija deli, je pogoj f'(xₙ) ≠ 0 zapisan). f'' je `iteratedDeriv 2 f`, »dvakrat zvezno odvedljiva v okolici r« je
-`ContDiffAt ℝ 2 f r`. `Red p x r` je red konvergence iz lekcije. Napake so |xₙ − r|; limita eₙ₊₁/eₙ² je dokazana pri dodatnem pogoju xₙ ≠ r za vse n,
-sicer kvocient ni definiran. `F`, `D` sta funkcija škatle in njen odvod, `G` opaž, `H` naloga 1. Prava ničla škatle je 10 − 5√3. Enote so izpuščene.
+`ContDiffAt ℝ 2 f r`. `Red p x r` je red konvergence iz lekcije. Napake so |xₙ − r|; limita eₙ₊₁/eₙ² je kot v lekciji dokazana pri pogoju xₙ ≠ r za vse n. `F`, `D` sta funkcija škatle in njen odvod, `G` opaž, `H` naloga 1. Prava ničla škatle je 10 − 5√3. Enote so izpuščene.
 Ni v Leanu: zgodbe in nastanek škatle iz pločevine, trditev, da za x = cos x ni formule, pravila za ustavitev in izbiro metode, linearna konvergenca
 pri splošni večkratni ničli (dokazan je zgled (x − 1)²), da se približki iz x₀ = 6 vrnejo po natanko sedmih korakih (dokazana je konvergenca), »eksponent
 napake se podvoji«, učinek napačnega predznaka v predpisu, primerjava 20 korakov bisekcije s 4 Newtonovimi v kvizu, preglednica, izpeljave kot navodila.
@@ -658,7 +657,7 @@ theorem linearna (a b : ℝ) (n : ℕ) : (b - a) / 2 ^ (n + 1 + 1) = 1 / 2 * ((b
 
 /-- Kvadratična konvergenca Newtonove metode (če je f''(r) ≠ 0 in noben približek ni natanko r, je red 2).
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#kvadraticna
-besedilo: »to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$« -/
+besedilo: »to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša)« -/
 theorem kvadraticna (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) (h2 : iteratedDeriv 2 f r ≠ 0) :
     ∃ δ > 0, ∀ x₀, |x₀ - r| < δ → (∀ n, nw f (deriv f) x₀ n ≠ r) → Red 2 (nw f (deriv f) x₀) r := by
   obtain ⟨δ, hd, H⟩ := nwk h h0 h1
@@ -699,7 +698,7 @@ theorem konstanta : |iteratedDeriv 2 (fun x : ℝ => x ^ 2 - 2) √2 / (2 * deri
 
 /-- Izrek o lokalni kvadratični konvergenci (kvocient napak je smiseln, dokler noben približek ni natanko r).
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#newton-izrek
-besedilo: »**Izrek (lokalna kvadratična konvergenca Newtonove metode).** Naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in naj bo $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak začetni približek z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$ in gre $\frac{e_{n+1}}{e_n^2}$ proti $C$.« -/
+besedilo: »**Izrek (lokalna kvadratična konvergenca Newtonove metode).** Naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in naj bo $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak začetni približek z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$; če noben približek ni enak $r$, gre $\frac{e_{n+1}}{e_n^2}$ proti $C$.« -/
 theorem newton_izrek (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) : ∃ δ > 0, ∀ x₀, |x₀ - r| < δ →
     Tendsto (nw f (deriv f) x₀) atTop (𝓝 r) ∧ ((∀ n, nw f (deriv f) x₀ n ≠ r) →
       Tendsto (fun n => |nw f (deriv f) x₀ (n + 1) - r| / |nw f (deriv f) x₀ n - r| ^ 2) atTop (𝓝 |iteratedDeriv 2 f r / (2 * deriv f r)|)) := nwk h h0 h1
@@ -1340,7 +1339,7 @@ example := naloga_1_9.2.2.2 Hz.choose ⟨Hz.choose_spec.1.1.le, Hz.choose_spec.1
 
 /-- Naloga 2, izrek.
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#naloga-2-1
-besedilo: »Izrek: naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak $x_0$ z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$ in gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.« -/
+besedilo: »Izrek: naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak $x_0$ z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$; če noben približek ni enak $r$, gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.« -/
 theorem naloga_2_1 (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) : ∃ δ > 0, ∀ x₀, |x₀ - r| < δ →
     Tendsto (nw f (deriv f) x₀) atTop (𝓝 r) ∧ ((∀ n, nw f (deriv f) x₀ n ≠ r) →
       Tendsto (fun n => |nw f (deriv f) x₀ (n + 1) - r| / |nw f (deriv f) x₀ n - r| ^ 2) atTop (𝓝 |iteratedDeriv 2 f r / (2 * deriv f r)|)) := nwk h h0 h1

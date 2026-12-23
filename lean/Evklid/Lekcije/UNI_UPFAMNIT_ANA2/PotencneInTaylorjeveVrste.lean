@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste.md
-sha256: cc59572ee3a3519e632f358f7e979f25b750ff462385732d0ebd5cb470e5976d
+sha256: 1105ad80ddb03e380ee2d8874a51685f2092d2db4c4e1e5f44961fd90f17f90c
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S, `K0 a`, da vrsta konvergira (`V1`, `K1` enako od n = 1 naprej).
 `Pol c a R` pomeni: R ∈ [0, ∞] je konvergenčni polmer vrste ∑ cₙ(x − a)ⁿ, tj. absolutna konvergenca za |x − a| < R in divergenca za |x − a| > R
 (realni x); `KC` je konvergenca kompleksne vrste. Vrste, ki se začnejo z n = 1, imajo pri n = 0 koeficient 0 (v Leanu 1/0 = 0).
@@ -1428,7 +1428,7 @@ example := povzetek_3.2 exp 0 1 0 fun _ _ => Real.contDiff_exp.contDiffAt
 
 /-- Povzetek: polmeri (pri (1 + x)^α s pogojem α ∉ ℕ₀ iz tabele).
 trditev: UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste#povzetek-4
-besedilo: »$e^{x}$, $\sin x$, $\cos x$: $R = \infty$; $\frac{1}{1-x}$, $\ln(1+x)$, $(1+x)^{\alpha}$: $R = 1$.« -/
+besedilo: »$e^{x}$, $\sin x$, $\cos x$: $R = \infty$; $\frac{1}{1-x}$, $\ln(1+x)$ in $(1+x)^{\alpha}$ za $\alpha \notin \mathbb{N}_0$: $R = 1$.« -/
 theorem povzetek_4 : (∀ x : ℝ, HasSum (fun n : ℕ => x ^ n / n !) (exp x) ∧ HasSum (fun n : ℕ => (-1) ^ n * x ^ (2 * n + 1) / (2 * n + 1)!) (sin x) ∧
       HasSum (fun n : ℕ => (-1) ^ n * x ^ (2 * n) / (2 * n)!) (cos x)) ∧ Pol (fun _ => 1) 0 (ENNReal.ofReal 1) ∧
     Pol (fun n => (-1) ^ (n + 1) / (n : ℝ)) 0 (ENNReal.ofReal 1) ∧ ∀ α : ℝ, (∀ n : ℕ, α ≠ n) → Pol (bin α) 0 (ENNReal.ofReal 1) :=

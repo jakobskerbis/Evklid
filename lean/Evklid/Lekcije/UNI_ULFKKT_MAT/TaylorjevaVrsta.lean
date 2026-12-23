@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/taylorjeva-vrsta.md
-sha256: 331452624ce85b3b0d073e46a45b04667353d7c82112a4bcefb89fa3cfd8fd8c
+sha256: aa287f48d22b36e2943e1dce51083f891c2a2fa7aca9433dd4ed28714a553a39
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S; `HasSum` (absolutna konvergenca) je močnejši. `tc f a n` je f⁽ⁿ⁾(a)/n!,
 `T f a n` Taylorjev polinom stopnje n, `R f a n` = f − T f a n. Odvod reda n je Mathlibov `iteratedDeriv n f`; »f ima odvode na intervalu I« pomeni
 `ContDiffAt` v vsaki točki množice I (`OrdConnected`). `bin α n` je posplošeni binomski koeficient, `pl` funkcija e^{−1/x²} s pl 0 = 0.
@@ -999,7 +999,7 @@ example := leibnizova_ocena.2.2.2.2 1 one_pos le_rfl 0
 
 /-- Koliko členov vrste za ln 2.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#premisli-ln2
-besedilo: »Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato potrebujemo $n + 1 > 10\,000$, torej okoli $10\,000$ členov.« -/
+besedilo: »Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno pol manjša in zadošča že okoli $5000$).« -/
 theorem premisli_ln2 : (∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (n + 1)) ∧
     ∀ n : ℕ, 1 / ((n : ℝ) + 1) < 10⁻¹ ^ 4 ↔ (n : ℝ) + 1 > 10000 := by
   refine ⟨log2o, fun n => ?_⟩

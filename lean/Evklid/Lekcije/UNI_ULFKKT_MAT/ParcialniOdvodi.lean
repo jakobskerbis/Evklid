@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/parcialni-odvodi.md
-sha256: 0277516f14bbeb03aa16fe33c0304004585fd797ef86e317754ca75c0257b4ea
+sha256: b5959ad0d5159921f9e433d2f4280e216ee9d64a4ccefe5526ca85888d437dfb
 Model: funkcija dveh spremenljivk je f : ℝ × ℝ → ℝ; parcialni odvod f_x v (a, b) je odvod funkcije x ↦ f (x, b) v a (`HasDerivAt`), drugi
 odvodi so odvodi prvih. Diferenciabilnost s koeficientoma A, B je `Dif f a b A B` (Fréchetov odvod A·h + B·k); izrek `definicija` pokaže,
 da je to natanko definicija iz lekcije z limito E/√(h² + k²). Smerni odvod je odvod funkcije t ↦ f (a + t u₁, b + t u₂) v 0. Enote so
@@ -886,7 +886,7 @@ example := protiprimer.2.2.2.1 1 one_ne_zero
 
 /-- Relativna napaka gostote ρ = 6m/(πd³) v prvem približku (Δρ je |ρ_m|Δm + |ρ_d|Δd).
 trditev: UNI-ULFKKT-MAT/parcialni-odvodi#gostota
-besedilo: »$\rho = 6m/(\pi d^3)$. Po pravilu za relativne napake je $\frac{\Delta\rho}{\rho} \le \frac{\Delta m}{m} + 3\frac{\Delta d}{d}$« -/
+besedilo: »$\rho = 6m/(\pi d^3)$. Po pravilu za relativne napake je v prvem približku $\frac{\Delta\rho}{\rho} \le \frac{\Delta m}{m} + 3\frac{\Delta d}{d}$« -/
 theorem gostota {m d M D : ℝ} (hm : 0 < m) (hd : 0 < d) : HasDerivAt (fun m => 6 * m / (π * d ^ 3)) (6 / (π * d ^ 3)) m ∧
     HasDerivAt (fun d => 6 * m / (π * d ^ 3)) (-(18 * m / (π * d ^ 4))) d ∧
     (|6 / (π * d ^ 3)| * M + |-(18 * m / (π * d ^ 4))| * D) / (6 * m / (π * d ^ 3)) = M / m + 3 * (D / d) := by

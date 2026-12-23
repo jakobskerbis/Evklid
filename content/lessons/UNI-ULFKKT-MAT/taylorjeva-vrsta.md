@@ -131,7 +131,7 @@ Kadar vrsta ni alternirajoča in odvodov ne znamo omejiti, ostanek omejimo z geo
 :::premisli
 Za $\ln 2$ imamo vrsto $1 - \frac12 + \frac13 - \dots$. Približno koliko členov potrebuješ za napako pod $10^{-4}$? Kaj to pove o praktični uporabnosti te vrste?
 ---
-Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato potrebujemo $n + 1 > 10\,000$, torej okoli $10\,000$ členov. Vrsta konvergira, a obupno počasi, ker je $x = 1$ na robu konvergenčnega intervala. V praksi izberemo točko daleč od roba (Primer 3).
+Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno pol manjša in zadošča že okoli $5000$). Vrsta konvergira, a obupno počasi, ker je $x = 1$ na robu konvergenčnega intervala. V praksi izberemo točko daleč od roba (Primer 3).
 :::
 
 ## Rešeni primeri
@@ -307,10 +307,10 @@ Nariši graf $y = \sin x$ in ob njem Taylorjeve polinome $T_1 = x$, $T_3 = x - \
 
 Pri $\ln(1 + x)$ je slika drugačna: polinomi se funkcije oprijemajo le na $(-1, 1]$. Zunaj tega intervala se z vsakim novim členom oddaljujejo vse bolj in bolj divje nihajo.
 
-Konvergenčna območja na številski osi (debela črta konvergira, črtkana divergira; poln krožec je vključen rob, prazen izključen):
+Konvergenčna območja na številski osi (debela črta konvergira, črtkana divergira; poln krožec je vključen rob, prazen izključen ali, pri tretji osi, odvisen od $\alpha$):
 
 :::risba skica
-opis: Tri številske osi z označenima točkama −1 in 1. Prva, za eˣ, sin x in cos x: debela črta po vsej osi, vrsta konvergira za vse x. Druga, za ln(1 + x): debela črta samo med −1 in 1, pri −1 prazen krožec (rob ni vključen), pri 1 poln krožec (rob je vključen); zunaj tega vrsta divergira. Tretja, za (1 + x) na α, kjer α ni naravno število: debela črta med −1 in 1, na obeh robovih prazen krožec.
+opis: Tri številske osi z označenima točkama −1 in 1. Prva, za eˣ, sin x in cos x: debela črta po vsej osi, vrsta konvergira za vse x. Druga, za ln(1 + x): debela črta samo med −1 in 1, pri −1 prazen krožec (rob ni vključen), pri 1 poln krožec (rob je vključen); zunaj tega vrsta divergira. Tretja, za (1 + x) na α, kjer α ni naravno število: debela črta med −1 in 1, na obeh robovih prazen krožec, ker je konvergenca v robnih točkah odvisna od α.
 območje: 0; 0 .. 320; 200
 napis: 10; 184 | e^x, sin x, cos x: vsi x | desno
 črta: 20; 160 -> 300; 160 | debelo modra
@@ -325,7 +325,7 @@ krog: 120; 94 | 4,5 | ozadje
 točka: 200; 94 | | | modra
 napis: 120; 94 | −1 | pod
 napis: 200; 94 | 1 | pod
-napis: 10; 52 | (1 + x)^α, α ni naravno | desno
+napis: 10; 52 | (1 + x)^α, α ni naravno; rob je odvisen od α | desno
 črta: 20; 28 -> 300; 28 | črtkano siva
 črta: 120; 28 -> 200; 28 | debelo modra
 krog: 120; 28 | 4,5 | ozadje

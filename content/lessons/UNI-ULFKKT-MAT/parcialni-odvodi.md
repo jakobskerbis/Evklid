@@ -261,7 +261,7 @@ Parcialni odvod $f_x(a, b)$ si predstavljaj tako: graf prerežeš z navpično ra
 
 **Difuzija in prenos toplote.** V transportnih pojavih je gostota difuzijskega toka $\vec{j} = -D\,\nabla c$ (Fickov zakon), gostota toplotnega toka pa $-\lambda\,\nabla T$ (Fourierjev zakon). Pri načrtovanju membran, katalizatorskih zrn ali izolacije reaktorja računamo prav gradiente koncentracije in temperature.
 
-**Prenos napak v laboratoriju.** Gostoto kroglice izračunamo iz mase in premera, $\rho = 6m/(\pi d^3)$. Po pravilu za relativne napake je $\frac{\Delta\rho}{\rho} \le \frac{\Delta m}{m} + 3\frac{\Delta d}{d}$. Napaka premera šteje trikrat, zato je pomembneje natančno izmeriti premer kot maso.
+**Prenos napak v laboratoriju.** Gostoto kroglice izračunamo iz mase in premera, $\rho = 6m/(\pi d^3)$. Po pravilu za relativne napake je v prvem približku $\frac{\Delta\rho}{\rho} \le \frac{\Delta m}{m} + 3\frac{\Delta d}{d}$. Napaka premera šteje trikrat, zato je pomembneje natančno izmeriti premer kot maso.
 
 **Prilagajanje modelov meritvam.** Kinetične parametre (na primer $k$ in $c_0$ v $c = c_0e^{-kt}$) določimo z metodo najmanjših kvadratov: minimiziramo vsoto kvadratov odstopanj $S(c_0, k)$. Programi pri tem računajo parcialne odvode $\frac{\partial S}{\partial c_0}$ in $\frac{\partial S}{\partial k}$: gradientni spust se premika v smeri $-\nabla S$, Gauss-Newtonova in Levenberg-Marquardtova metoda pa uporabita še parcialne odvode modela po parametrih (Jacobijevo matriko).
 

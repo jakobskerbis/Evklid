@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UPFAMNIT-DM1/kardinalna-in-ordinalna-stevila.md
-sha256: 0ce8e9d2436107168895dd0f9de81cd9607dafbaea21d7a30d3d244d3853c612
+sha256: f97a7e7f7b916cef89628c5ee7d28b34f723410c244e4be394ae1b6986414685
 Model: dobra urejenost je `LinearOrder` z `WellFoundedLT`; tip urejenosti je `Ordinal.type`, začetni odsek W_a je `Set.Iio a`,
 ordinal je Mathlibov `Ordinal` (razred izomorfnih dobrih urejenosti), von Neumannov ordinal je `ZFSet.IsOrdinal` in prehod med
 njima `Ordinal.toZFSet`. Kardinal je `Cardinal`, pripadajoči začetni ordinal je `Cardinal.ord`. Supremum v limitnem koraku je

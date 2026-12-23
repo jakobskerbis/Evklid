@@ -41,7 +41,7 @@ Brez zveznosti sklep ne velja: funkcija $1/x$ (v $0$ dodefinirana z vrednostjo $
 Ta postopek se imenuje **bisekcija** (razpolavljanje intervala). Pravilo:
 
 1. izberi $[a;\ b]$, kjer imata $f(a)$ in $f(b)$ različna predznaka;
-2. izračunaj sredino $c$;
+2. izračunaj sredino $c$; če je $f(c) = 0$, je $c$ ničla in končaš;
 3. če imata $f(a)$ in $f(c)$ različna predznaka, je novi interval $[a;\ c]$, sicer $[c;\ b]$;
 4. ponavljaj, dokler interval ni dovolj kratek.
 
@@ -86,7 +86,7 @@ Poglej eksponente napak: približno $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$.
 **Konvergenca.** Postopek **konvergira**, če gre $e_n$ proti nič. Kako hitro, pove **red konvergence**: zaporedje $x_n \to r$ konvergira z redom $p \ge 1$, če obstaja konstanta $C > 0$ (pri $p = 1$ še $C < 1$), da gre $\frac{e_{n+1}}{e_n^p}$ proti $C$, ko $n \to \infty$. Dva najpomembnejša primera:
 
 - linearna konvergenca: $e_{n+1} \approx q\, e_n$ z $0 < q < 1$; pri bisekciji se meja napake vsak korak razpolovi, torej $q = \frac{1}{2}$;
-- kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$.
+- kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša).
 
 $$e_{n+1} \approx q\, e_n$$
 
@@ -94,7 +94,7 @@ $$e_{n+1} \approx C\, e_n^2$$
 
 Konstanta je $C = \left|\frac{f''(r)}{2 f'(r)}\right|$; za ploščico $C = \frac{1}{2\sqrt{2}} \approx 0{,}35$. Od kod pride, pove izrek.
 
-**Izrek (lokalna kvadratična konvergenca Newtonove metode).** Naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in naj bo $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak začetni približek z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$ in gre $\frac{e_{n+1}}{e_n^2}$ proti $C$.
+**Izrek (lokalna kvadratična konvergenca Newtonove metode).** Naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in naj bo $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak začetni približek z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$; če noben približek ni enak $r$, gre $\frac{e_{n+1}}{e_n^2}$ proti $C$.
 
 *Dokaz.* Taylorjeva formula okoli $x_n$, izračunana v $r$, da $0 = f(r) = f(x_n) + f'(x_n)(r - x_n) + \frac{1}{2}f''(\xi_n)(r - x_n)^2$, kjer je $\xi_n$ med $x_n$ in $r$. Delimo z $f'(x_n)$ in upoštevamo predpis za $x_{n+1}$:
 
@@ -257,11 +257,11 @@ Natančno navedi izrek o lokalni kvadratični konvergenci Newtonove metode in ga
 
 **Rešitev:**
 
-1. Izrek: naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak $x_0$ z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$ in gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.
+1. Izrek: naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak $x_0$ z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$; če noben približek ni enak $r$, gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.
 2. Taylorjeva formula okoli $x_n$, izračunana v $r$: $0 = f(x_n) + f'(x_n)(r - x_n) + \frac{1}{2} f''(\xi_n)(r - x_n)^2$ z $\xi_n$ med $x_n$ in $r$.
 3. Deljenje z $f'(x_n)$ in predpis za $x_{n+1}$ dasta $x_{n+1} - r = \frac{f''(\xi_n)}{2 f'(x_n)}(x_n - r)^2$.
 4. Zaradi zveznosti in $f'(r) \ne 0$ je na $I = [r - \delta;\ r + \delta]$ $|f'| \ge m_1 > 0$ in $|f''| \le M_2$, zato je $e_{n+1} \le K e_n^2$ s $K = \frac{M_2}{2 m_1}$. Izberemo $\delta$ s $K\delta < 1$; tedaj je $e_{n+1} \le K\delta \cdot e_n$, približki ostanejo v $I$ in $e_n \le (K\delta)^n e_0 \to 0$.
-5. Ko $x_n \to r$, gre tudi $\xi_n \to r$, zato gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.
+5. Ko $x_n \to r$, gre tudi $\xi_n \to r$, zato pri $e_n \ne 0$ gre $\frac{e_{n+1}}{e_n^2}$ proti $\left|\frac{f''(r)}{2 f'(r)}\right|$.
 6. Za $f(x) = (x - 1)^2$ je $r = 1$ in $f'(1) = 0$, zato pogoj izreka ni izpolnjen. Predpis: $x_{n+1} = x_n - \frac{(x_n - 1)^2}{2(x_n - 1)}$, torej za odmik velja enačba $x_{n+1} - 1 = \frac{1}{2}(x_n - 1)$.
 7. Iz $x_0 = 2$ dobimo $x_1 = 1{,}5$, $x_2 = 1{,}25$, $x_3 = 1{,}125$, v splošnem $e_n = \frac{1}{2^n}$. Zato je $\frac{e_{n+1}}{e_n} = \frac{1}{2}$, $\frac{e_{n+1}}{e_n^2} = 2^{n-1}$ pa raste čez vse meje.
 8. Odgovor: metoda konvergira, a le linearno s $q = \frac{1}{2}$, enako hitro kot bisekcija. Kvadratične konvergence ni, ker je $r = 1$ dvojna ničla ($f'(r) = 0$).

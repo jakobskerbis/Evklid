@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk.md
-sha256: 78373247b9d8905103889df2bd869628ac599da097a9d97bba1860efd3a9664c
+sha256: c4294b38cccf96bb008331e10b0ad78cbe0278be47925b95f3dfa687737654fd
 Model: funkcija dveh spremenljivk je f : ℝ × ℝ → ℝ; parcialni odvod f_x v (x, y) je odvod funkcije x ↦ f (x, y) (`HasDerivAt`), drugi
 odvodi so odvodi prvih. Lokalni ekstrem je `IsLocalMin`/`IsLocalMax`, sedlo `Sedlo f p`: v vsaki okolici p f zavzame manjšo in večjo
 vrednost od f p. Gradient v Lagrangeovem izreku je `fderiv` (linearna preslikava ∇f · h). Enote (dm, dB) so izpuščene; zaokrožena
@@ -659,7 +659,7 @@ theorem napaka_globalni : IsLocalMin (fun p : ℝ × ℝ => p.1 ^ 3 + p.2 ^ 3 - 
 
 /-- Ekstrem je v stacionarni točki, obratno ne velja.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#povzetek-stacionarna
-besedilo: »Stacionarna točka: $\nabla f = 0$. Ekstrem v notranji točki je vedno v stacionarni točki, obratno pa ne velja (sedlo).« -/
+besedilo: »Stacionarna točka: $\nabla f = 0$. Če v notranji točki obstajata parcialna odvoda, je ekstrem lahko le v stacionarni točki; obratno ne velja (sedlo).« -/
 theorem povzetek_stacionarna : (∀ (f : ℝ × ℝ → ℝ) (x₀ y₀ a b : ℝ), IsLocalExtr f (x₀, y₀) → HasDerivAt (fun x => f (x, y₀)) a x₀ →
       HasDerivAt (fun y => f (x₀, y)) b y₀ → a = 0 ∧ b = 0) ∧
     ∃ f : ℝ × ℝ → ℝ, HasDerivAt (fun x => f (x, 0)) 0 0 ∧ HasDerivAt (fun y => f (0, y)) 0 0 ∧ Sedlo f (0, 0) ∧ ¬ IsLocalExtr f (0, 0) :=
