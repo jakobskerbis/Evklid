@@ -9,7 +9,7 @@ from telo import deli_telesa
 from mreza import vz, normale
 from sum import sum3, celice, rastr, zapisi, SUM
 
-NAST = {"racunalnik": dict(tex=2048, kv=(84, 86, 80)), "telefon": dict(tex=1024, kv=(80, 80, 76))}
+NAST = {"racunalnik": dict(tex=2048, zila=0.038, kv=(84, 86, 80)), "telefon": dict(tex=1024, zila=0.075, kv=(80, 80, 76))}
 GOST = {"beločnica": 1.0, "mišica": 0.85, "živec": 1.0, "konec": 2.2, "šarenica": 2.6, "ciliarnik": 1.0, "mrežnica": 1.45, "papila": 2.5, "rez": 1.9, "rez-steklovina": 0.5}
 BREZ = {"roženica", "steklovina", "leča", "vlakna"}  # prozorna tkiva brez tekstur
 osnova = lambda t: t[:-2] if t.endswith("-p") else t
@@ -39,6 +39,7 @@ def zlozi(T, W):
 
 # ------------------------------------------------------------- žile (mrežnica, beločnica): rast v ravnini polarne karte, barvanje po pravi razdalji na krogli
 R_ZIL = 11.2
+NAJOZJA = 0.035  # najmanjši narisan polmer žile (mm), da ni ožja od piksla teksture (telefon: main)
 
 
 def karta(P, naprej=False):
@@ -114,7 +115,8 @@ def zile_belocnice():
 
 def razd_zile(Z, P):
     """(pokritost 0–1, vrsta, polmer) najbližje žile v smeri točk P."""
-    d, j = cKDTree(Z[:, :3]).query(e(P) * R_ZIL, distance_upper_bound=0.4, workers=-1); ok = np.isfinite(d); j = np.minimum(j, len(Z) - 1); r = Z[j, 3]; return np.where(ok, np.clip(1 - d / np.maximum(r, 1e-3), 0, 1), 0), Z[j, 4], r
+    d, j = cKDTree(Z[:, :3]).query(e(P) * R_ZIL, distance_upper_bound=0.4, workers=-1); ok = np.isfinite(d); j = np.minimum(j, len(Z) - 1); r = Z[j, 3]
+    return np.where(ok, np.clip(1 - d / np.maximum(r, NAJOZJA), 0, 1), 0), Z[j, 4], r
 
 
 # ------------------------------------------------------------- slikanje
@@ -252,7 +254,7 @@ def senca(U, lo, k, P, Nn, lid):
 
 
 def main(m, naprava, izhod):
-    nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); M = pickle.load(open(f"{m}/misice.pkl", "rb")); z = np.load(f"{m}/polja.npz"); U, lo, k = z["U"], z["lo"], float(z["K"])
+    global NAJOZJA; NAJOZJA = NAST[naprava]["zila"]; nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); M = pickle.load(open(f"{m}/misice.pkl", "rb")); z = np.load(f"{m}/polja.npz"); U, lo, k = z["U"], z["lo"], float(z["K"])
     T = zberi(d); zlozi(T, W); tx = [t for t in T if osnova(t["tk"]) not in BREZ]
     o = np.cumsum([0] + [len(t["V"]) for t in tx]); V = np.vstack([t["V"] for t in tx]); Nn = np.vstack([t["N"] for t in tx]); px = np.vstack([t["px"] for t in tx]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(tx)])
     tkF = np.concatenate([np.full(len(t["F"]), osnova(t["tk"]), object) for t in tx]); dlF = np.concatenate([t["del_"] for t in tx]); lidF = np.concatenate([np.full(len(t["F"]), t["tk"].endswith("-p")) for t in tx])

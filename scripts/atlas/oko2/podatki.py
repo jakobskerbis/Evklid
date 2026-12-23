@@ -44,7 +44,7 @@ if __name__ == "__main__":
         if q["id"] in T: q["tocke"] = T[q["id"]]
     moker = dict(sijaj=0.05, rob=0.04, aoPbr=0.45, aoTekstura=0.85)
     TK = {"beločnica": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", **moker),
-          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.08, lak=0.0, prosojnost=0.012, fresnel=0.3, spekular=0.3, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
+          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.18, lak=0.0, prosojnost=0.012, fresnel=0.3, spekular=0.3, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
                           limbus=dict(barva="#8f979c", barva2="#e6e1da", moc=0.85, sredisce=[0, 0, round(ZC / 1000, 5)], os=[0, 0, 1], r0=0.0049, r1=0.0061)),
           "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
           "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),

@@ -15,7 +15,7 @@
   "roženica": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.08,
+   "hrap": 0.18,
    "lak": 0.0,
    "prosojnost": 0.012,
    "fresnel": 0.3,
@@ -189,7 +189,7 @@
   "roženica-p": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.08,
+   "hrap": 0.18,
    "lak": 0.0,
    "prosojnost": 0.012,
    "fresnel": 0.3,
