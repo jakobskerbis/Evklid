@@ -128,7 +128,7 @@ function most(o, g, st, dx) {
 // Besedilo v ravnini zaslona (afina preslikava vogalov levo zgoraj, desno zgoraj, levo spodaj); enota desno spodaj.
 const LCD = [52, 24];
 function napisiStevilo(e, text, enota) {
-  const t = String(text ?? "").replace(".", ","), sir = enota.length > 1 ? 36 : 41, fs = LCD[1] * velikostStevilk(t, sir, LCD[1], 0.72);
+  const t = String(text ?? "").replace(".", ",").replace("-", "−"), sir = enota.length > 1 ? 36 : 41, fs = LCD[1] * velikostStevilk(t, sir, LCD[1], 0.72);
   if (e.textContent === t) return;
   e.textContent = t;
   for (const [k, v] of [["x", sir + 1], ["y", (LCD[1] / 2 + fs * 0.36).toFixed(2)], ["font-size", fs.toFixed(2)]]) e.setAttribute(k, v);
