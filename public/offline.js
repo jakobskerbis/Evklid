@@ -255,7 +255,10 @@ const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.
 // priporočilna koda iz povezave, koda vabila v pilot (public/vabilo.js), izbrani profil.
 const LINK_KEYS = new Set(["evklid_invite_name", "evklid_koda", "evklid_ref", "evklid.vabilo"]);
 const PRIVATE_EXACT = new Set(["teacherClasses", "studentId", ...LINK_KEYS]);
-export const isPrivateKey = (k) => typeof k === "string" && (PRIVATE_KEYS.test(k) || PRIVATE_EXACT.has(k));
+// Začeta poskusna pola na čas (sim.<profil>.<pola>: točke, izbire, čas; public/vadnica.js simKey; AUDIT-319). Posebej,
+// ker PRIVATE_KEYS dobesedno ponavlja mobile/src/lib/zasebnost.js (mobilna aplikacija je zamrznjena).
+const SIM_KEYS = /^evklid\.sim\./;
+export const isPrivateKey = (k) => typeof k === "string" && (PRIVATE_KEYS.test(k) || SIM_KEYS.test(k) || PRIVATE_EXACT.has(k));
 
 export function saveStudents(list) {
   if (!Array.isArray(list)) return;
@@ -281,10 +284,10 @@ export function offlineBootApi(url, opts = {}) {
 }
 
 // Podatki, ki so samo na tej napravi (za izvoz vseh podatkov), samo za profile tega računa (ids):
-// zgodovina skenerja, neposlani odgovori, kalkulatorja, zapisi postopka pri nalogah in meritve v laboratoriju.
+// zgodovina skenerja, neposlani odgovori, kalkulatorja, zapisi postopka pri nalogah, meritve v laboratoriju in začete pole.
 export function deviceData(ids = []) {
   const own = new Set(ids.map(String));
-  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {} };
+  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {}, exam_sims: {} };
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -303,6 +306,9 @@ export function deviceData(ids = []) {
       // Najboljši rezultati maturitetnega poskusa: evklid.lab.matura.<profil> (public/sim/lab-matura.js).
       const mt = /^evklid\.lab\.matura\.([^.]+)$/.exec(k);
       if (mt && own.has(mt[1])) out.lab_matura[mt[1]] = read(k, null);
+      // Začeta poskusna pola: evklid.sim.<profil>.<pola>; po shranitvi je zapis prazen.
+      const sm = /^evklid\.sim\.([^.]+)\.(.+)$/.exec(k);
+      if (sm && own.has(sm[1]) && read(k, null)) (out.exam_sims[sm[1]] ||= {})[sm[2]] = read(k, null);
     }
   } catch {}
   return out;
@@ -355,7 +361,7 @@ export function clearProfile(sid) {
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
   packWipe.set(id, packN);
   packSaved.delete(id);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|sim|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
