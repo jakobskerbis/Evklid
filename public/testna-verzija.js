@@ -18,6 +18,14 @@ function set(v) {
   } catch {}
 }
 
+/** Ob menjavi pogleda (app.js showView): razprt seznam zavzame pol telefona, zato se zloži (UX-189). */
+export function zloziTestniPas() {
+  const list = document.getElementById("test-notice-list");
+  if (!list || list.hidden) return;
+  list.hidden = true;
+  document.querySelector("#test-notice .tn-more")?.setAttribute("aria-expanded", "false");
+}
+
 export function initTestNotice(items, { showView } = {}) {
   const box = document.getElementById("test-notice");
   const list = document.getElementById("test-notice-list");
@@ -55,12 +63,6 @@ export function initTestNotice(items, { showView } = {}) {
     const open = list.hidden;
     list.hidden = !open;
     more.setAttribute("aria-expanded", String(open));
-  });
-  // Razprt seznam zavzame pol telefona, zato se ob odhodu na drug pogled zloži.
-  document.addEventListener("click", (e) => {
-    if (list.hidden || !e.target.closest?.("[data-view], [data-goto], .tn-report button")) return;
-    list.hidden = true;
-    more.setAttribute("aria-expanded", "false");
   });
   box.querySelector(".tn-close")?.addEventListener("click", () => {
     set(sig);

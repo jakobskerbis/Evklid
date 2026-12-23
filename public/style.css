@@ -708,7 +708,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .lg svg.i { width: 18px; height: 18px; padding: 3px; border-radius: 50%; color: #fff; }
 .lg.mastered svg.i { background: var(--ok); }
 .lg.learning svg.i { background: var(--accent); }
-.lg.due svg.i { background: var(--gold); }
+.lg.due svg.i { background: var(--gold); color: var(--gold-ink); }
 
 .unit { padding: 20px 20px 16px; }
 .unit-head { display: flex; align-items: center; gap: 14px; }

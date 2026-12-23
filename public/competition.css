@@ -278,8 +278,6 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op-izid.narobe { color: var(--danger); }
 .op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .op-actions button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px !important; }
-.op-got { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; }
-.op-got input { width: 20px; height: 20px; }
 .op-sol { margin-top: 10px; padding: 10px 12px; border-inline-start: 3px solid var(--accent); background: var(--bg); border-radius: var(--radius-sm); }
 .op-answer { margin: 0 0 8px; }
 .op-answer p { display: inline; }

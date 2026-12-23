@@ -157,6 +157,11 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   assert.equal(await page.locator(".op .op-sol").count(), 3);
   assert.equal(await page.locator('[data-op="1c"] [data-sim-pt="1"][aria-pressed="true"]').count(), 1, "stara oznaka so polne točke");
   await page.evaluate(() => window.zapri());
+  // Polovica točk (1 od 2) šteje kot znan del, enako kot v poskusnem izpitu.
+  await page.evaluate(() => window.odpri());
+  await page.tap('[data-op="1b"] [data-sim-pt="1"]');
+  await page.evaluate(() => window.zapri());
+  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1b", ok: true }]);
   // Stara oznaka pri izbirnem delu brez izbire: ostanejo polne točke (učenec jih lahko popravi).
   await page.evaluate(() => (window.shranjeno = { "1a": true }));
   await page.evaluate(() => window.odpri());

@@ -1076,6 +1076,8 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 @container (max-width: 480px) {
   .prog-teme .table :is(th, td):first-child:not(:only-child) { display: none; }
   .prog-teme .tp-subj { display: block; }
+  .prog-teme .table :is(th, td) { padding-inline: 6px; }
+  .prog-teme td:nth-child(2) { overflow-wrap: anywhere; } /* dolga beseda (Trigonometrija, Elektromagnetno) se prelomi */
 }
 /* Jaz: pod povezavami koledar aktivnosti čez vso širino, Nadaljuj in testi ob njem. */
 #view-me > .me-overview { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }

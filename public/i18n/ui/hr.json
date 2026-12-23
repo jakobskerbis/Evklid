@@ -808,7 +808,7 @@
   "pp.oursMistake": "Česta pogreška:",
   "pp.oursScore": "{got} / {max} b.",
   "pp.oursPola": "{n}. ispitna knjižica",
-  "pp.oursAboutDone": "Rješenja su otvorena. Zadatci višestrukog izbora s jednim točnim odgovorom ocjenjuju se automatski, kod ostalih usporedi svoje rješenje s bodovanjem i odaberi koliko bodova dobivaš.",
+  "pp.oursAboutDone": "Rješenja su otvorena. Zadatci višestrukog izbora s jednim točnim odgovorom ocjenjuju se automatski, kod ostalih usporedi svoje rješenje s bodovnim ključem i odaberi koliko bodova dobivaš.",
   "pp.oursPickOne": "Odaberi jedan odgovor",
   "pp.oursPickMany": "Odaberi odgovore",
   "pp.oursRight": "točan odgovor",

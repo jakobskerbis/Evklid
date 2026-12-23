@@ -30,7 +30,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><button id="odpri">Odpri</but
 <script type="module">
 import { openOurPaper, ourPaperOpen } from "/our-paper.js";
 import { zadrziFokus } from "/fokus-okna.js";
-const paper = { minutes: 10, tasks: [{ n: 1, parts: [{ id: "a", text: "1 + 1", points: 2, answer: "2" }] }] };
+const paper = { minutes: 10, tasks: [{ n: 1, parts: [{ id: "a", text: "1 + 1", points: 3, answer: "2" }] }] };
 window.shranjeno = {};
 window.oddano = null;
 window.odpri = () => openOurPaper(paper, { title: "Pola", rich: (s) => String(s), score: { get: () => window.shranjeno, set: (v) => (window.shranjeno = v) }, onChecked: (p) => (window.oddano = p) });
@@ -74,16 +74,16 @@ test("naša pola: Esc zapre polo, ko je fokus na body, in ohrani označene točk
   // Učenec odpre rešitve (na koncu), izbere točke, fokus nato pristane na body (element s fokusom izgine): Esc vseeno zapre.
   await page.evaluate(() => window.odpri());
   await page.click("[data-op-finish]");
-  await page.click('[data-sim-pt="2"]');
+  await page.click('[data-sim-pt="1"]');
   await page.evaluate(() => document.activeElement.blur());
   assert.equal(await page.evaluate(() => document.activeElement === document.body), true);
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => window.odprta()), false, "Esc s fokusom na body");
-  assert.deepEqual(await page.evaluate(() => window.shranjeno), { "1a": true, _konec: true }, "označene točke ostanejo");
-  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1a", ok: true }], "kot gumb ×: šibke točke");
+  assert.deepEqual(await page.evaluate(() => window.shranjeno), { "1a": 1, _konec: true }, "označene točke ostanejo");
+  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1a", ok: false }], "kot gumb ×: šibke točke; 1 od 3 je manj kot polovica");
   // Ob ponovnem odprtju je oznaka še tam.
   await page.evaluate(() => window.odpri());
-  assert.equal(await page.getAttribute('[data-sim-pt="2"]', "aria-pressed"), "true");
+  assert.equal(await page.getAttribute('[data-sim-pt="1"]', "aria-pressed"), "true");
 
   // Polje za pisanje zunaj pole (npr. klepet pod njo) ima fokus: Esc je njegov, pola ostane.
   await page.evaluate(() => {

@@ -243,6 +243,7 @@ details .card { margin-top: 8px; }
 .land-provider a { min-height: 0; }
 .land-contact { white-space: nowrap; }
 .land-contact::before { content: "· "; }
+body.auth-mode .brand-name, html[data-pristajalna] .brand-name { display: inline; } /* v glavi je prostor, obiskovalec naj vidi ime */
 /* Pristajalna stran brez JavaScripta (<noscript> v index.html, scripts/pristajalna-noscript.js): opomba namesto gumbov */
 .land-nojs { margin: 0; font-weight: 600; }
 /* Brez ikon: kartice na telefonu brez praznega stolpca za ikono */
@@ -250,7 +251,6 @@ details .card { margin-top: 8px; }
 @media (max-width: 520px) {
   .land-contact { display: block; } /* v svoji vrstici, brez pike na koncu prve */
   .land-contact::before { content: none; }
-  body.auth-mode .brand-name, html[data-pristajalna] .brand-name { display: inline; } /* v glavi je prostor, obiskovalec naj vidi ime */
   .land-actions a { flex: 1 1 100%; }
 }
 /* Telefon: ikona levo od naslova in opisa, da je kartic na zaslonu več */

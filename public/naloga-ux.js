@@ -163,19 +163,27 @@ export function pripniNalogo(box = document.getElementById("practice")) {
 }
 
 // Pravkar odprt namig je viden v celoti (UX-116: na telefonu je bil pod robom zaslona ali pod tipkovnico); daljši od
-// zaslona se pokaže od začetka. Formule se prelomijo šele po izrisu, zato sledimo višini še pol sekunde, razen če
-// učenec medtem sam premakne pogled.
-export function pokaziNamig(namig) {
-  if (!namig) return;
-  const okvir = namig.closest("main");
-  const pomik = () => namig.isConnected && namig.scrollIntoView({ block: namig.offsetHeight > (okvir?.clientHeight ?? innerHeight) ? "start" : "nearest" });
-  const ro = new ResizeObserver(pomik); // prvi klic pride takoj po izrisu
-  const konec = () => {
-    ro.disconnect();
-    for (const d of ["touchstart", "wheel", "keydown"]) removeEventListener(d, konec);
+// zaslona se pokaže od začetka. Klic ob dotiku »Namig« začne spremljati učenca: če medtem (tudi med čakanjem na
+// strežnik) sam premakne pogled, ga ne premikamo. Vrne { pokazi(namig), ustavi() }. Formule se prelomijo šele po izrisu,
+// zato višini sledimo še pol sekunde.
+const PREMIKI = ["touchmove", "wheel", "keydown"];
+export function sledNamigu() {
+  let ro = null;
+  let konec = false;
+  const ustavi = () => {
+    konec = true;
+    ro?.disconnect();
+    for (const d of PREMIKI) removeEventListener(d, ustavi, { capture: true });
   };
-  ro.observe(namig);
-  if (okvir) ro.observe(okvir); // tipkovnica se odpre ali zapre
-  for (const d of ["touchstart", "wheel", "keydown"]) addEventListener(d, konec, { passive: true });
-  setTimeout(konec, 500);
+  for (const d of PREMIKI) addEventListener(d, ustavi, { passive: true, capture: true });
+  const pokazi = (namig) => {
+    if (konec || !namig) return ustavi();
+    const okvir = namig.closest("main");
+    const pomik = () => namig.isConnected && namig.scrollIntoView({ block: namig.offsetHeight > (okvir?.clientHeight ?? innerHeight) ? "start" : "nearest" });
+    ro = new ResizeObserver(pomik); // prvi klic pride takoj po izrisu
+    ro.observe(namig);
+    if (okvir) ro.observe(okvir); // tipkovnica se odpre ali zapre
+    setTimeout(ustavi, 500);
+  };
+  return { pokazi, ustavi };
 }

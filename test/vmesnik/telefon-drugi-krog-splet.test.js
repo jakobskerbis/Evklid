@@ -21,7 +21,7 @@ async function odpri(email, ctxOpts) {
 const klik = (p, sel) => p.evaluate((s) => document.querySelector(s).click(), sel);
 
 test("Napredek: tabela tem ne sega čez rob telefona, predmet je pod temo (UX-184)", opts, async () => {
-  const { ctx, p, id } = await odpri("tabela@test.si", { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, locale: "sl-SI", serviceWorkers: "block" });
+  const { ctx, p, id } = await odpri("tabela@test.si", { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, locale: "sl-SI", serviceWorkers: "block" });
   try {
     // Napredek z dvema temama, ena z dolgim imenom; prave podatke bi dali šele odgovori v klepetu.
     await p.route(`**/api/students/${id}/progress*`, async (r) => {
@@ -29,7 +29,7 @@ test("Napredek: tabela tem ne sega čez rob telefona, predmet je pod temo (UX-18
       const telo = await res.json();
       telo.topics = [
         { subject: "MAT", topic: "Aritmetično in geometrijsko zaporedje", turns: 12, errors: 5, rate: 5 / 12 },
-        { subject: "FIZ", topic: "Kroženje", turns: 3, errors: 0, rate: 0 },
+        { subject: "FIZ", topic: "Elektromagnetno valovanje", turns: 10, errors: 10, rate: 1 },
       ];
       await r.fulfill({ response: res, json: telo });
     });
@@ -62,6 +62,18 @@ test("Napredek na telefonu: mehurček je jeziček ob robu, ne krog čez besedilo
     await p.waitForFunction(() => document.querySelector(".chat-bubble").matches(".jezicek"));
     const b = await p.evaluate(() => document.querySelector(".chat-bubble").getBoundingClientRect().toJSON());
     assert.ok(b.width <= 24 && (b.left <= 0 || b.right >= 412), `ob robu: ${b.left}–${b.right}`);
+    // Dolg pritisk pokaže × (prej je bil skrit in jeziček po njem ni odprl klepeta), × mehurček skrije.
+    await p.evaluate(() => {
+      const m = document.querySelector(".cb-main");
+      m.setPointerCapture = () => {}; // sintetičen dotik nima aktivnega kazalca
+      const r = m.getBoundingClientRect();
+      m.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 5, pointerType: "touch", clientX: r.left + 10, clientY: r.top + 20 }));
+    });
+    await p.waitForSelector(".chat-bubble .cb-x", { state: "visible" });
+    const x = await p.evaluate(() => document.querySelector(".cb-x").getBoundingClientRect().toJSON());
+    assert.ok(x.left >= 0 && x.right <= 412 && x.width >= 40, "× je na zaslonu");
+    await p.tap(".chat-bubble .cb-x");
+    await p.waitForSelector(".chat-bubble", { state: "hidden" });
   } finally {
     await ctx.close();
   }
@@ -82,7 +94,23 @@ test("Ležeč telefon: vsak nov namig je viden v celoti (UX-116)", opts, async (
     await p.waitForSelector("#practice :is(#ex-next, #hint-btn)", { state: "attached" });
     if (await p.locator("#ex-next").count()) await klik(p, "#ex-next");
     await p.waitForSelector("#hint-btn", { state: "attached" });
-    for (let i = 1; i <= 3 && (await p.locator("#hint-btn").count()); i++) {
+    // Tipkovnica je odprta, ko naloga sprašuje po vpisu.
+    if (await p.locator("#answer").count()) await p.locator("#answer").tap();
+    // Učenec med čakanjem na namig sam premakne pogled: ostane, kjer je.
+    await p.route("**/hint", async (r) => {
+      await new Promise((ok) => setTimeout(ok, 400));
+      await r.continue();
+    }, { times: 1 });
+    await klik(p, "#hint-btn");
+    const vrh = await p.evaluate(() => {
+      const m = document.querySelector("#hint-btn").closest("main");
+      dispatchEvent(new WheelEvent("wheel"));
+      return (m.scrollTop = 0);
+    });
+    await p.waitForFunction(() => document.querySelectorAll("#hint-box > *").length === 1);
+    await p.waitForTimeout(600);
+    assert.equal(await p.evaluate(() => document.querySelector("#hint-box").closest("main").scrollTop), vrh, "pogled se ne premakne proti učencu");
+    for (let i = 2; i <= 3 && (await p.locator("#hint-btn").count()); i++) {
       await klik(p, "#hint-btn");
       await p.waitForFunction((n) => document.querySelectorAll("#hint-box > *").length === n, i);
       await p.waitForFunction(() => {
@@ -104,6 +132,15 @@ test("Seznam »Kaj še ne deluje« se ob odhodu na drug pogled zloži (UX-189)",
     await klik(p, ".tn-more");
     assert.equal(await p.locator("#test-notice-list").isVisible(), true);
     await zavihek(p, "me");
+    assert.equal(await p.locator("#test-notice-list").isVisible(), false);
+    // Povezava v »Jaz« in tipka Nazaj (nista zavihka).
+    await klik(p, ".tn-more");
+    await klik(p, '#view-me [data-go="settings"]');
+    await p.waitForSelector("#view-settings:not([hidden])");
+    assert.equal(await p.locator("#test-notice-list").isVisible(), false);
+    await klik(p, ".tn-more");
+    await p.goBack();
+    await p.waitForSelector("#view-settings", { state: "hidden" });
     assert.equal(await p.locator("#test-notice-list").isVisible(), false);
     assert.equal(await p.getAttribute(".tn-more", "aria-expanded"), "false");
   } finally {

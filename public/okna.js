@@ -651,7 +651,8 @@ const vidno = (el) => !!el.offsetParent || getComputedStyle(el).position === "fi
 function placeBubble(gladko = false) {
   const size = 56;
   const a = area();
-  const pref = bstate.side === "left" ? "left" : "right";
+  // Brez izbire učenca: na strani, kjer se vrstice končajo (arabščina levo).
+  const pref = (bstate.side || (document.documentElement.dir === "rtl" ? "left" : "right")) === "left" ? "left" : "right";
   const banners = [...document.querySelectorAll(BANNERS)].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 0);
   // Visok pas (npr. razprt seznam »Kaj še ne deluje«): mehurček ostane vsaj na dnu zaslona, ne pod njim.
   const lo = Math.min(Math.max(a.top, ...banners.map((r) => r.bottom)) + 8, Math.max(a.top + 8, a.bottom - size - 8));

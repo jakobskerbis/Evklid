@@ -73,7 +73,7 @@ import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
 import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, lessonFromTopic, izNaloge, UCI_TABS } from "./uci-se.js";
-import { initTestNotice } from "./testna-verzija.js";
+import { initTestNotice, zloziTestniPas } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
@@ -863,6 +863,7 @@ function showView(name) {
   if (name !== currentView) {
     if (BACK_ORIGIN.includes(name)) meBackFrom[name] = startHold ? "me" : currentView; // zagon na zadnjem zaslonu: Jaz
     prevView = currentView;
+    zloziTestniPas();
     hideOldToast();
   }
   currentView = name;
