@@ -13,8 +13,8 @@ e = lambda v: np.asarray(v, float) / (np.linalg.norm(v, axis=-1, keepdims=True) 
 dot = lambda a, b: (a * b).sum(-1)
 
 # ---------------------------------------------------------------- zrklo
-EL = np.array([11.95, 11.7, 11.3])  # polosi zunanje beločnice: prečno 23,9, navpično 23,4 mm (Bekerman 2014), zadaj 11,3
-SZ = 1.045  # sprednja polovica je polnejša (polos 11,8 mm ≈ krogla polmera 12 mm), da se spredaj ne zoži v stožec
+EL = np.array([11.95, 11.7, 11.2])  # polosi zunanje beločnice: prečno 23,9, navpično 23,4 mm (Bekerman 2014), zadaj 11,2
+SZ = 1.0545  # sprednja polovica je polnejša (polos 11,8 mm ≈ krogla polmera 12 mm), da se spredaj ne zoži v stožec
 R_ROZ, R_LIM = 7.8, 5.85  # sprednja ukrivljenost roženice, polmer limbusa (premer 11,7 mm)
 Z_LIM = EL[2] * SZ * np.sqrt(1 - (R_LIM / EL[:2].mean()) ** 2)
 ZC = Z_LIM - np.sqrt(R_ROZ**2 - R_LIM**2)  # središče sfere roženice; vrh roženice ZC + 7,8 ≈ 12,9 (os 24,2 mm)

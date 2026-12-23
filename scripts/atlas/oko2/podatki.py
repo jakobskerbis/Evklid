@@ -58,18 +58,19 @@ if __name__ == "__main__":
           "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.05, fresnel=0.22, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#efe9dc", tekstura=False, hrap=0.5, lak=0.1, prosojnost=0.6, rob=0.05, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#d4e4ea", lak=0.35, lakHrap=1.2, prosojnost=0.17, fresnel=0.12, spekular=0.3, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
+          "rez-steklovina": dict(barva="#d4e4ea", lak=0.35, lakHrap=1.2, prosojnost=0.135, fresnel=0.10, spekular=0.3, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("roženica", "roženica-n", "leča", "steklovina", "vlakna"): TK[k]["normala"] = 0  # brez UV: v učnih barvah brez mape normal
     for k in ("beločnica", "zakotje", "roženica", "roženica-n", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
     for q in deli:
         if q["id"] == "sarenica": q["barva"] = "#c8702a"  # rjavooranžna: v učnih barvah jasno drugačna od svetlo rumene leče
     crna = dict(barva="#050303", prosojnost=1, sijaj=0, lak=0, ucnaBarva="#050303")
+    temen = dict(dvostransko=True, barva="#6b5d55", ucnaBarva="#d9dee6")  # ciliarnik skozi rob roženice: temna notranjost brez svetlih prog odrastkov
     skrij_c = ["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]
     izh = dict(organ="oko", vir=VIR, tkiva=TK, deli=deli, prerezBrezRavnine=True,
-               pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna, "ciliarnik": dict(dvostransko=True), "ciliarnik-p": dict(dvostransko=True)},
-                                        okvir=dict(sredisce=[-0.001, 0.0, -0.0095], polmer=1.03, polmerTelefon=1.08)),
+               pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna, "ciliarnik": temen, "ciliarnik-p": temen},
+                                        okvir=dict(sredisce=[-0.001, 0.0, -0.0095], polmer=0.97, polmerTelefon=1.06)),
                             prerez=dict(pogled=[0.62, 1.0, 0.36], tocke=["rozenica", "leca", "steklovina", "mreznica", "zilnica", "vidni-zivec"],
-                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.0015, 0.0, -0.0085], polmer=0.93, polmerTelefon=1.0))),
+                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.0015, 0.0, -0.0105], polmer=0.95, polmerTelefon=1.0))),
                podrobnosti=d["podrobnosti"], velikost=0.046, trikotniki=dict(racunalnik=tri(glb(rac)), telefon=tri(glb(tel))), luci=d["luci"], mere=d["mere"], pbr=True)
     izh.pop("prerezBrezRavnine")
     json.dump(izh, open(izhod, "w"), ensure_ascii=False, indent=1); open(izhod, "a").write("\n"); print("deli", len(deli), "brez vozlišč", [q["id"] for q in deli if not q["vozlisca"]])

@@ -32,7 +32,7 @@ def deli_telesa(P, M):
 
 
 def sestavi(d):
-    U = smin(d["stena"], d["sarenica"], 0.15); U = smin(U, d["zivec"], 1.5); U = smin(U, d["obroc"], 0.4)
+    U = smin(d["stena"], d["sarenica"], 0.15); U = smin(U, d["zivec"], 1.2); U = smin(U, d["obroc"], 0.4)
     mis = None
     for k in d:  # mišice med seboj mehko (SR čez kito SO: brez spodrezane špranje)
         if k.startswith(("rectus", "obliquus")): mis = d[k] if mis is None else smin(mis, d[k], 0.4)
