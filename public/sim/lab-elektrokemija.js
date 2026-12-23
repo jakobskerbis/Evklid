@@ -7,6 +7,7 @@ import { AM_RANGES, VM_RANGES, R_PLIN } from "./lab-model.js";
 import { pNas } from "./lab-model-toplota.js";
 import { fotoPoskus } from "./foto.js";
 import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
+import { risiGalvanski, osveziGalvanski, OKNA_GALVANSKI } from "./foto-galvanski.js";
 import {
   ElektrolizaBench, TEKOCINE_EL, KONC_EL, HOFMANN, ELEKTRODE, F, barometerRead, prostorninaPlina,
   GalvanBench, KOVINE, SOLI, KONC_G, BREME, naklonDekada, barvaRaztopine,
@@ -718,17 +719,27 @@ export function labGalvanski(el) {
 
   // ---- risba (1 cm = 13 enot): dve 100 mL čaši (Ø 5 cm × 7 cm), trak 1,5 cm × 9 cm, multimeter 9 cm × 18 cm
   const yB = 318, bw = 5 * S, bh = 7 * S, bx = [22, 152], yLiq = yB - 4.1 * S;
+  const foto = fotoPoskus("galvanski", svg, el, () => draw(), OKNA_GALVANSKI);
+  const barva = (b) => barvaRaztopine(SOLI[b.sol].ion === "Cu" ? { Cu: b.c } : SOLI[b.sol].ion === "Fe" ? { Fe: b.c } : {}, 5); // pot svetlobe skozi čašo 5 cm
   function draw() {
+    const v = B.readV(), a = B.readA();
+    svg.setAttribute("aria-label", `Galvanski člen: levo ${opis(B.casi[0])}, desno ${opis(B.casi[1])}, ${MOST_OPTS.find((m) => m[0] === B.most)[1]}. Voltmeter kaže ${v.over ? "OL" : v.text.replace(".", ",") + " V"}.`);
+    // Fotografski prikaz (foto-galvanski.js, privzeto vklopljen): kovini, raztopini, most, vezava in odčitka iz modela.
+    const st = {
+      casi: B.casi.map((b) => ({ kovina: b.kovina, obrusen: b.obrusen, barva: barva(b), dep: b.dep, prevleka: hexRgb(PREVLEKA[SOLI[b.sol].ion] ?? "#555555"), mehurcki: b.kovina === "Mg" && B.most !== "brez", napis: `${b.kovina} | ${SOLI[b.sol].formula}`, konc: `${cFmt(b.c)} mol/L` })),
+      most: B.most, rdeca: B.rdeca, breme: B.breme, bremeIme: BREME[B.breme].name, vm: { text: v.over ? "OL" : v.text, obmocje: B.vmRange },
+      am: a && { text: a.over ? "OL" : a.text, enota: AM_RANGES[B.amRange].unit, obmocje: B.amRange }, sveti: B.last.sveti, vrti: B.last.vrti, I: B.last.I,
+    };
+    if (foto.pripravljen && osveziGalvanski(svg, st)) return;
     gBack.replaceChildren();
     gD.replaceChildren();
     P.begin();
+    if (foto.risi((o, meta) => risiGalvanski(o, meta, st, P, mehurcki))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gBack);
     const ex = (i) => bx[i] + bw / 2 - (i ? 8 : -8);
     B.casi.forEach((b, i) => {
       const x0 = bx[i];
-      const c = SOLI[b.sol].ion === "Cu" ? { Cu: b.c } : SOLI[b.sol].ion === "Fe" ? { Fe: b.c } : {};
-      const col = barvaRaztopine(c, 5); // pot svetlobe skozi čašo 5 cm
-      tekocina(gD, svg, x0 + 2, yLiq, bw - 4, yB - 2 - yLiq, rgb(bistra(col), 0.85), { rx: 3 });
+      tekocina(gD, svg, x0 + 2, yLiq, bw - 4, yB - 2 - yLiq, rgb(bistra(barva(b)), 0.85), { rx: 3 });
       // elektroda (trak 1,5 cm × 9 cm) s prevleko v tuji soli
       const sx = ex(i) - 0.75 * S, sy = yB - 1 * S - 9 * S, sw = 1.5 * S, sh = 9 * S;
       s("rect", { x: sx, y: sy, width: sw, height: sh, rx: 1, fill: u(svg, `m-${b.kovina}`), stroke: "#555b62", "stroke-width": 0.5 }, gD);
@@ -758,7 +769,7 @@ export function labGalvanski(el) {
       s("path", { d, class: "lab-ek-ucev-hl" }, gD);
     }
     // multimeter (voltmeter) 9 × 18 cm, stoji desno
-    const v = B.readV(), mx = 280, my = 84, mw = 9 * S * 0.9, mh = 18 * S * 0.9;
+    const mx = 280, my = 84, mw = 9 * S * 0.9, mh = 18 * S * 0.9;
     const dm = multimeter(gD, svg, mx, my, mw, mh, { text: v.over ? "OL" : v.text, unit: "V", kot: B.vmRange === "2" ? -60 : -35, ime: "voltmeter" });
     const jV = dm.jack("VΩ"), jC = dm.jack("COM");
     const top = (i) => [ex(i), yB - 10 * S - 10];
@@ -769,7 +780,7 @@ export function labGalvanski(el) {
     zica(gD, vod(kx, ky, jC, B.rdeca ? 48 : 34, 0), "k");
     // porabnik na ploščici nad čašama, zaporedno z ampermetrom (multimeter na območju mA)
     if (B.breme !== "brez") {
-      const px = 92, py = 22, pw = 78, ph = 34, a = B.readA(), Ir = AM_RANGES[B.amRange];
+      const px = 92, py = 22, pw = 78, ph = 34, Ir = AM_RANGES[B.amRange];
       const am = multimeter(gD, svg, 196, 14, 46, 92, { text: a ? (a.over ? "OL" : a.text) : "", unit: Ir.unit, kot: B.amRange === "20m" ? 20 : 45, ime: "ampermeter" });
       const jA = am.jack("mA"), jAc = am.jack("COM");
       s("rect", { x: px, y: py, width: pw, height: ph, rx: 3, fill: "#2e6b4a", stroke: "#1d4a32" }, gD);
@@ -791,7 +802,6 @@ export function labGalvanski(el) {
     s("path", { d: `M${352},${H - 8} v-4 h${2 * S} v4`, class: "lab-scale lab-ek-mizacrta" }, gD);
     label(gD, 352 + S, H - 15, "2 cm", "lab-ek-miza");
     P.commit();
-    svg.setAttribute("aria-label", `Galvanski člen: levo ${opis(B.casi[0])}, desno ${opis(B.casi[1])}, ${MOST_OPTS.find((m) => m[0] === B.most)[1]}. Voltmeter kaže ${v.over ? "OL" : v.text.replace(".", ",") + " V"}.`);
   }
   redraw();
   draw();
