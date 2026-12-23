@@ -43,7 +43,8 @@ commands below and the checklist of their lens.
   `preveri-aplikacijo.cjs` (it clicks through every tab and main flow on desktop and phone in test mode;
   fails on page errors, console errors, HTTP ≥ 400, horizontal scroll, raw i18n keys).
 - when touched: `node scripts/vsebina/preveri-generatorje.js` (0 errors), `node scripts/vsebina/kakovost-nalog.js <prefix>`,
-  `node scripts/preverjanje/preveri-simulacije.cjs`, `node scripts/preverjanje/gumbi-na-dotik.cjs [ids]` (sims: no clickable element
+  `node scripts/preverjanje/preveri-simulacije.cjs`, `node scripts/preverjanje/oznake-simulacij.cjs [--samo=^id$] [--tema=dark] [--sirina=1000]`
+  (sims: clipped or overlapping text, raw »F_g«, shapes without a colour class, chips named only by colour; target 0), `node scripts/preverjanje/gumbi-na-dotik.cjs [ids]` (sims: no clickable element
   redrawn every frame, or taps on iPad/iPhone do nothing; `gumbi-na-dotik-aplikacija.cjs` for app-wide screens), `node scripts/vsebina/check-lesson.js -q <files>`,
   `node scripts/vsebina/preveri-formule.cjs` (sims, `public/sirina.js` or KaTeX output: no formula may scroll at 360 px),
   `node --test test/skripte/mat-zapis.test.js` (lessons, formula sheets, gradiva, exam papers, generators, `public/i18n/sl.js`

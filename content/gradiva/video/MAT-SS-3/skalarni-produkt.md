@@ -12,13 +12,13 @@ stanje: pregledano
 Oranžni $\vec a = (3, 1)$ in turkizni $\vec b = (1, 3)$ imata skupni začetek. Skalarni produkt izračunaš po komponentah: $\vec a \cdot \vec b = 3 \cdot 1 + 1 \cdot 3 = 6$. Rezultat je število.
 
 - nastavi: vektorja = 1
-- klikni: Vijolična
+- klikni: Kot in projekcija
 
 ## 0:14
 
 Vijolični lok je kot med vektorjema: $\cos\varphi = \dfrac{6}{3{,}16 \cdot 3{,}16} = 0{,}6$, zato je $\varphi \approx 53{,}1^\circ$. Projekcija $\vec b$ na $\vec a$ je del oranžne puščice do črtkane daljice, dolg približno $1{,}9$.
 
-- klikni: Vijolična
+- klikni: Kot in projekcija
 
 ## 0:30
 
