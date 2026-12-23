@@ -1115,7 +1115,7 @@ export class Progress {
         continue;
       }
       const more = Array.isArray(r.more) ? r.more.slice(0, RULES.maxAttempts - 1) : [];
-      const answers = [r.answer, ...more].map((a) => String(a ?? "").slice(0, 200));
+      const answers = [r.answer, ...more].map((a) => (typeof a === "object" ? "" : String(a ?? "").slice(0, 200)));
       if (!seen.run(studentId, r.topic_id, seed).changes) {
         // Že upoštevanih odgovorov (toliko, kolikor je poskusov) ne štejemo znova, zato je ponovno pošiljanje brez učinka.
         const t = more.length ? open.get(studentId, r.topic_id, seed, RULES.maxAttempts - 1) : null;
@@ -1304,8 +1304,11 @@ export class Progress {
 
   // Urnik ponavljanja (1, 3, 7, 21 dni) gre pri temi naprej enkrat na sejo in dan (AUDIT-293): seja ima pri temi dve
   // nalogi, zato bi sicer preskočil stopnjo. Napačen odgovor urnik vedno ponastavi, tudi pri drugi nalogi; po njem ga
-  // pravilna naloga iste seje ali dneva ne dvigne.
+  // pravilna naloga iste seje ali dneva ne dvigne. Tema, ki je medtem spet na vrsti (prekinjena seja, nadaljevana čez
+  // nekaj dni), gre naprej.
   #zePonovljena(studentId, row) {
+    const due = this.state(studentId, row.topic_id).review_due;
+    if (due && due <= nowSql()) return false;
     return !!this.db
       .prepare(
         `SELECT 1 FROM tasks WHERE student_id = ? AND topic_id = ? AND mode = 'review' AND id != ? AND first_try_correct IS NOT NULL

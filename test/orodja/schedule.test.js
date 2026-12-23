@@ -67,6 +67,37 @@ const koledar = (...d) => `BEGIN:VCALENDAR\n${d.map(([ime, start, end, rrule]) =
 const dneviUre = (lessons, od, n) =>
   Array.from({ length: n }, (_, i) => new Date(Date.parse(`${od}T09:00:00Z`) + i * 86400000)).filter((d) => scheduleView({ lessons, events: [] }, SCHOOL, d).today.length).map((d) => d.toISOString().slice(5, 10));
 
+test("AUDIT-304: uvoz .ics: COUNT se izračuna naravnost, neveljaven datum izpusti samo ta dogodek, ključ ure drugega semestra je stalen", () => {
+  const ure = (...d) => parseIcs(koledar(...d), SCHOOL)?.lessons || [];
+  // Primerjava s štetjem po dnevih.
+  const DNEVI = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  const dan = (iso) => (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7;
+  const plus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  for (let i = 0; i < 400; i++) {
+    const zacetek = plus("2027-01-04", (i * 5) % 23);
+    const maska = (i * 37) % 128 || 1, every = 1 + (i % 4), count = 1 + (i % 13);
+    const dnevi = DNEVI.filter((_, k) => maska & (1 << k));
+    let n = 0, zadnji = zacetek;
+    for (let d = zacetek; n < count; d = plus(d, 1)) {
+      const teden = (Date.parse(plus(d, -dan(d))) - Date.parse(plus(zacetek, -dan(zacetek)))) / (7 * 86400000);
+      if (teden % every === 0 && maska & (1 << dan(d))) n++, (zadnji = d);
+    }
+    const z = zacetek.replaceAll("-", "");
+    const l = ure(["Fizika", `${z}T080000`, `${z}T084500`, `FREQ=WEEKLY;INTERVAL=${every};COUNT=${count};BYDAY=${dnevi.join()}`]);
+    assert.equal(l[0].until, zadnji, `${zacetek} ${dnevi} INTERVAL=${every} COUNT=${count}`);
+  }
+  const t = Date.now();
+  assert.deepEqual(ure(...["99991231", "99970104", "20271350"].map((d) => ["Kemija", `${d}T080000`, `${d}T084500`, "FREQ=WEEKLY;COUNT=2000"]), ["Fizika", "20270104T080000", "20270104T084500", "FREQ=WEEKLY"]).map((l) => l.name), ["Fizika"]);
+  assert.equal(ure(...Array.from({ length: 1500 }, (_, i) => [`Ura ${i}`, "20270104T080000", "20270104T084500", "FREQ=WEEKLY;COUNT=2000"])).length > 0, true);
+  assert.ok(Date.now() - t < 5000, `${Date.now() - t} ms (manjše je boljše)`);
+
+  // Isti predmet v dveh semestrih: ključ (po njem velja skrita ura) se po koncu prvega ne spremeni.
+  const semestra = koledar(["Fizika", "20261005T080000", "20261005T084500", "FREQ=WEEKLY;UNTIL=20270118"], ["Fizika", "20270215T080000", "20270215T084500", "FREQ=WEEKLY;UNTIL=20270607"]);
+  const kljuci = (danes) => parseIcs(semestra, SCHOOL, danes).lessons.map((l) => l.key);
+  assert.equal(kljuci("2026-12-01").length, 2);
+  assert.deepEqual(kljuci("2027-02-20"), kljuci("2026-12-01").slice(1));
+});
+
 test("AUDIT-304: uvoz .ics upošteva INTERVAL, COUNT in UNTIL", () => {
   const ura = (rrule, today) => parseIcs(koledar(["Fizika", "20270104T080000", "20270104T084500", rrule]), SCHOOL, today)?.lessons;
   // Primer iz prijave: samo 4. in 18. 1. 2027.

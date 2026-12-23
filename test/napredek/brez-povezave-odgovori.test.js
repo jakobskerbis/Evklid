@@ -196,7 +196,7 @@ test("AUDIT-304: popravki ne presežejo dnevne meje XP; starejši odjemalec brez
   const t = b.nova();
   b.odgovori(t, b.prav(t));
   const [v] = b.vrsta();
-  assert.deepEqual(b.p.offlineSync(b.id, [{ ...v, hint: "da", more: "x" }]), { synced: 1, correct: 1 });
+  assert.deepEqual(b.p.offlineSync(b.id, [{ ...v, hint: "da", more: [{ toString: 1 }, null] }]), { synced: 1, correct: 1 });
   assert.equal(b.vrstica(t).hint_used, 0);
 });
 

@@ -66,8 +66,15 @@ test("AUDIT-293: napačen odgovor šteje, pri prvi ali drugi nalogi seje; tudi s
   a.pozneje();
   assert.deepEqual(a.seja([true, true]), [[1, 3], [1, 3]], "naslednja seja gre spet naprej");
 
-  const b = okolje();
-  assert.deepEqual(b.seja([true, true], b.pozneje).map(([st]) => st), [1, 1], "druga naloga iste seje dva dni pozneje");
+  // Prekinjena seja: dva dni pozneje tema še ni na vrsti (3 dni) in ne gre naprej, po štirih dneh pa je spet na vrsti.
+  for (const [dni, stopnje] of [[2, [1, 1]], [4, [1, 2]]]) {
+    const b = okolje();
+    const mine = () =>
+      b.store.db.exec(
+        `UPDATE tasks SET created_at = datetime(created_at, '-${dni} days'), answered_at = datetime(answered_at, '-${dni} days'); UPDATE topic_state SET review_due = datetime(review_due, '-${dni} days')`,
+      );
+    assert.deepEqual(b.seja([true, true], mine).map(([st]) => st), stopnje, `druga naloga iste seje ${dni} dni pozneje`);
+  }
 });
 
 test("AUDIT-293: druga seja istega dne (npr. ponovitev pred uro) urnika ne premakne še enkrat, naslednji dan pa ga", () => {

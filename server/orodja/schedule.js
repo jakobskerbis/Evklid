@@ -234,7 +234,8 @@ const localParts = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, year: "num
 // Vrednost DTSTART/DTEND → { date: 'YYYY-MM-DD', time: 'HH:MM' | '' } v slovenskem času.
 function icsTime(value) {
   const m = String(value || "").match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
-  if (!m) return null;
+  // Neveljaven datum (13. mesec) ali leto zunaj razuma: ta dogodek izpustimo, drugi ostanejo.
+  if (!m || +m[1] < 1970 || +m[1] > 2200 || !cleanDate(`${m[1]}-${m[2]}-${m[3]}`)) return null;
   if (!m[4]) return { date: `${m[1]}-${m[2]}-${m[3]}`, time: "" };
   if (m[7]) {
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
@@ -267,12 +268,15 @@ function omejitve(rrule, start, days) {
   let until = null;
   const konec = icsTime(vrednost("UNTIL"));
   if (konec) until = konec.time && konec.time < start.time ? plusDni(konec.date, -1) : konec.date;
-  const count = Math.min(Number(vrednost("COUNT")) || 0, 2000);
-  for (let n = 0, teden = ponedeljek(start.date); n < count; teden = plusDni(teden, 7 * every))
-    for (const d of [...new Set(days)].sort((a, b) => a - b)) {
-      const date = plusDni(teden, d - 1);
-      if (date >= start.date && ++n === count) until = date;
-    }
+  const count = Math.min(Math.floor(Number(vrednost("COUNT"))) || 0, 2000);
+  if (count > 0) {
+    // Zadnji dan izračunamo naravnost: v prvem tednu štejejo dnevi od začetka naprej, nato vsak teden vsi.
+    const vsi = [...new Set(days)].sort((a, b) => a - b);
+    const prvi = vsi.filter((d) => d >= weekdayOf(start.date));
+    const ostane = count - prvi.length;
+    const [teden, dan] = ostane > 0 ? [Math.ceil(ostane / vsi.length), vsi[(ostane - 1) % vsi.length]] : [0, prvi[count - 1]];
+    until = plusDni(ponedeljek(start.date), 7 * every * teden + dan - 1);
+  }
   return until || every > 1 ? { from: start.date, until, every } : {};
 }
 
@@ -308,8 +312,8 @@ export function parseIcs(text, settings, today = null) {
       const days = (r.rrule.match(/BYDAY=([A-Z,]+)/)?.[1] || "").split(",").map((d) => WEEKDAY[d]).filter(Boolean);
       if (!days.length) days.push(weekdayOf(r.start.date));
       const meje = omejitve(r.rrule, r.start, days);
-      if (today && meje.until && meje.until < today) continue;
-      for (const day of days) lessons.push({ day, start: r.start.time, end: r.end.time, name, kind, group, room: r.room, ...meje });
+      const mimo = !!(today && meje.until && meje.until < today);
+      for (const day of days) lessons.push({ mimo, day, start: r.start.time, end: r.end.time, name, kind, group, room: r.room, ...meje });
       continue;
     }
     const k = [name, kind, group, timed ? weekdayOf(r.start.date) : "", r.start.time, r.end?.time || ""].join("|");
@@ -334,7 +338,7 @@ export function parseIcs(text, settings, today = null) {
   const keyed = lessons.map((l) => ({ ...l, source: "ics", key: [l.name, l.kind, l.group, l.day, l.start].join("|") }));
   // Ista ura dvakrat: enaka se ne podvoji; z drugačnimi mejami (drug teden, naslednji semester) ostaneta obe, razen če
   // ena velja vsak teden brez konca.
-  const vedno = new Set(keyed.filter((l) => !l.from).map((l) => l.key));
+  const vedno = new Set(keyed.filter((l) => !l.from && !l.mimo).map((l) => l.key));
   const poKljucu = new Map();
   for (const l of keyed) {
     if (l.from && vedno.has(l.key)) continue;
@@ -342,7 +346,8 @@ export function parseIcs(text, settings, today = null) {
     if (l.from && ista && [ista.from, ista.until, ista.every].join() !== [l.from, l.until, l.every].join()) l.key += `|${l.from}`;
     poKljucu.set(l.key, l);
   }
-  const uniq = [...poKljucu.values()];
+  // Končane ure gredo ven šele zdaj, da ključ ure naslednjega semestra (skrite ure, source.hidden) ostane isti.
+  const uniq = [...poKljucu.values()].filter((l) => !l.mimo);
   return normalizeSchedule({ lessons: uniq, events }, settings);
 }
 
