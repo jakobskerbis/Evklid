@@ -60,7 +60,7 @@ $$\frac{p(x)}{q(x)} > 0$$
 
 1. Vse člene prenesi na eno stran, na drugi naj ostane $0$. Ne množi z izrazom neznanega predznaka.
 2. Zapiši levo stran kot en ulomek.
-3. Razstavi števec in imenovalec ter okrajšaj skupne faktorje (izločene točke ostanejo izločene). Poišči ničle (iz števca) in pole (iz imenovalca).
+3. Razstavi števec in imenovalec ter okrajšaj skupne faktorje. Točke, kjer je bil imenovalec pred krajšanjem $0$, ne spadajo v rešitev. Poišči ničle (iz števca) in pole (iz imenovalca).
 4. Izpolni tabelo predznakov: vrstice so intervali, stolpci faktorji, zadnji stolpec ulomek.
 5. Izberi intervale s pravim predznakom in odloči o krajiščih.
 
@@ -223,8 +223,8 @@ Ulomek je pozitiven, kjer imata števec in imenovalec enak predznak: na $(-\inft
 
 - Z izrazom neznanega predznaka neenačbe **ne množimo**.
 - Vse prenesemo na eno stran, da je na drugi $0$.
-- Levo stran zapišemo kot en ulomek $\frac{p(x)}{q(x)}$ in razstavimo.
-- Po krajšanju so ničle števca **ničle**, ničle imenovalca pa **poli**.
+- Levo stran zapišemo kot en ulomek $\frac{p(x)}{q(x)}$, razstavimo in okrajšamo skupne faktorje.
+- Po krajšanju so ničle števca **ničle**, ničle imenovalca pa **poli**. Točke, kjer je bil imenovalec pred krajšanjem $0$, vedno izločimo.
 - Predznak se lahko zamenja le v ničli ali polu, pa še to le pri lihi stopnji.
 - Na vsakem intervalu zadošča eno **testno število**.
 - **Tabela predznakov**: vrstice so intervali, stolpci faktorji in ulomek.
@@ -241,7 +241,7 @@ Ulomek je pozitiven, kjer imata števec in imenovalec enak predznak: na $(-\inft
 
 **Postopek**
 1. Vse prenesi na eno stran, da je na drugi $0$.
-2. Zapiši levo stran kot en ulomek in razstavi števec ter imenovalec.
+2. Zapiši levo stran kot en ulomek, razstavi števec ter imenovalec in okrajšaj skupne faktorje.
 3. Poišči ničle (števec) in pole (imenovalec).
 4. Sestavi tabelo predznakov po intervalih; za vsak faktor posebej.
 5. Izberi intervale z želenim predznakom; ničle vključi le pri $\le$, $\ge$.
