@@ -8,6 +8,10 @@ export const tx = (x, d = null) => fmt(x, d).replace(",", "{,}").replace("−", 
 // Enota za LaTeX: unitTex("cm²") → "\mathrm{cm^2}"; enota, ki se začne z \, ostane.
 export const unitTex = (u) => (u.startsWith("\\") ? u : `\\mathrm{${u.replace("²", "^2").replace("³", "^3")}}`);
 export const qty = (v, u) => `${v}\\ ${unitTex(u)}`;
+// Navodilo za besedilo, kadar je treba rezultat zaokrožiti (AUDIT-279: brez njega učenec s točno vrednostjo izgubi poskus).
+export const zaokrozi = (x, d) => (needsRounding(x, d) ? ` Zaokroži ${["na celo število", "na eno decimalko", "na dve decimalki", "na tri decimalke"][d]}.` : "");
+// Kratka točna vrednost ostane točna: d decimalk ali toliko (do 3), kolikor jih ima točen rezultat (9,25 pri d = 1 → 2).
+export const tocneDecimalke = (x, d) => [d, d + 1, d + 2, d + 3].find((k) => k <= 3 && !needsRounding(x, k)) ?? d;
 // Vrstica podatka (Podatki): vrednost mora biti zapisana enako kot v besedilu.
 export const dat = (sym, v, u) => `${sym} = ${u ? qty(v, u) : v}`;
 const needsRounding = (x, d) => d != null && Math.abs(x - roundHalfUp(x, d)) > 1e-9;

@@ -2,7 +2,7 @@
 // Vse naloge so ustvarjene s kodo; pravilen odgovor je izračunan (kjer gre, s preštevanjem vseh možnosti).
 import { NAMES, g, nOf, verbOf } from "../rng.js";
 import {
-  tx, res, num, sci, par, binom, fact, modpow, divisors, factorize, factorTex, gcd, ORD, cap, DAYS, choiceAns, withMistakes, choiceWhy, dat,
+  tx, res, num, sci, par, binom, fact, modpow, divisors, factorize, factorTex, gcd, ORD, cap, DAYS, choiceAns, withMistakes, choiceWhy, dat, zaokrozi, korak,
 } from "./tek-util.js";
 
 import { TEK_MAT_OS_MLADI } from "./tek-mat-os-mladi.js";
@@ -1093,7 +1093,7 @@ export const TEK_MAT_OS = [
         const V = r.int(2, 12);
         const add = (V * (z - y)) / (x - z);
         return {
-          text: `Imamo ${V} litrov ${y}-odstotne sokove mešanice. Koliko litrov ${x}-odstotne mešanice moramo doliti, da dobimo ${z}-odstotno mešanico?`,
+          text: `Imamo ${nOf(V, "liter", "litra", "litre", "litrov")} ${y}-odstotne sokove mešanice. Koliko litrov ${x}-odstotne mešanice moramo doliti, da dobimo ${z}-odstotno mešanico?${zaokrozi(add, 2)}`,
           answer: num(add, "l", 2, { unitAlternatives: ["l", "L", "litrov"] }),
           hint: "Količina čistega soka se pri mešanju ohrani. Zapiši enačbo za čisti sok pred mešanjem in po njem.",
           data: { given: [`V = ${V}\\ \\mathrm{l}`, `p_1 = ${y}\\ \\%`, `p_2 = ${x}\\ \\%`, `p = ${z}\\ \\%`], find: ["x"] },
@@ -1106,12 +1106,12 @@ export const TEK_MAT_OS = [
       const t = head / (v2 - v1);
       const [a, b] = r.shuffle(NAMES).slice(0, 2);
       return {
-        text: `${a} gre peš iz šole s hitrostjo ${v1} km/h. ${dt} minut pozneje se po isti poti odpelje za ${g(a, "njim", "njo")} ${b} s kolesom s hitrostjo ${v2} km/h. Čez koliko minut po svojem odhodu ${b} dohiti ${a === "Ana" ? "Ano" : g(a, a + "a", a.replace(/a$/, "o"))}?`,
+        text: `${a} gre peš iz šole s hitrostjo ${v1} km/h. ${dt} minut pozneje se po isti poti odpelje za ${g(a, "njim", "njo")} ${b} s kolesom s hitrostjo ${v2} km/h. Čez koliko minut po svojem odhodu ${b} dohiti ${a === "Ana" ? "Ano" : g(a, a + "a", a.replace(/a$/, "o"))}?${zaokrozi(t * 60, 1)}`,
         answer: num(t * 60, "min", 1, { unitAlternatives: ["minut", "min"] }),
         hint: "Koliko je pešec že prehodil, ko kolesar štarta? Za koliko kolesar vsako uro zmanjša razliko?",
         data: { given: [`v_1 = ${v1}\\ \\mathrm{km/h}`, `v_2 = ${v2}\\ \\mathrm{km/h}`, `\\Delta t = ${dt}\\ \\mathrm{min}`], find: ["t"] },
         formula: ["s_0 = v_1 \\Delta t", "t = \\dfrac{s_0}{v_2 - v_1}"],
-        solution: `V ${dt} minutah pešec prehodi $${v1} \\cdot \\tfrac{${dt}}{60} = ${tx(head, 3)}$ km.\nKolesar razliko zmanjšuje s hitrostjo $${v2} - ${v1} = ${v2 - v1}$ km/h.\n$t = \\dfrac{${tx(head, 3)}}{${v2 - v1}}\\ \\mathrm{h} ${res(t * 60, 1, "min")}$.`,
+        solution: `V ${dt} minutah pešec prehodi $${v1} \\cdot \\tfrac{${dt}}{60} ${korak(head, 3)}$ km.\nKolesar razliko zmanjšuje s hitrostjo $${v2} - ${v1} = ${v2 - v1}$ km/h.\n$t = \\dfrac{${v1} \\cdot ${dt}/60}{${v2 - v1}}\\ \\mathrm{h} = \\dfrac{${v1} \\cdot ${dt}}{${v2 - v1}}\\ \\mathrm{min} ${res(t * 60, 1, "min")}$ (1 h = 60 min).`,
       };
     },
   },
