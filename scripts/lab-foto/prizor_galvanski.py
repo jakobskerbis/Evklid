@@ -5,15 +5,16 @@
 # Mere (mm): čaši 100 mL nizki (ISO 3819, Ø 50 × 70; CASA100), gladina 39 nad notranjim dnom (risba: 4,1 cm nad pultom);
 # elektroda 15 × 90 × 1 (risba: trak 1,5 cm × 9 cm), stoji na dnu in je naslonjena na zadnji rob čaše; trak papirja
 # 10 × 0,3; U-cev Ø 8 (steno polni agar); multimeter 82 × 158 × 38 kot v prizoru »krog«, na zadnji nogici (45°);
-# krokodilska sponka 50, vodnik Ø 3, vtič 4 mm; upornik 0,5 W 9,0 × Ø 3,3; LED Ø 5; motorček Ø 24 × 30 (ocena).
+# krokodilska sponka 50 (vodnik Ø 3, polmer krivine ≥ 13), vtič 4 mm; upornik 0,5 W 9,0 × Ø 3,3; LED Ø 5; motorček Ø 24 × 30 (ocena).
 import math
 import bpy
 import mathutils
+import numpy as np
 import lab_modeli as M
 from lab_modeli import MM, CASA100, N_STEKLO, N_VODA, kvader, valj, vrtenina, cev, snov, kovina, svetilo, casa, \
     oznake_vrtenine, napis_na_valju, multimeter, gumb_multimetra, upornik
 from lab_prizori import Pogled, studio, okvir_predmetov, telo
-from prizor_prevodnost import krokodilka, kabel, ploscica, prozorne_sence
+from prizor_prevodnost import nosilec, ploscica, prozorne_sence
 from prizor_kovine import lomno, mreza
 
 KOV = ["Mg", "Zn", "Fe", "Pb", "Cu", "Ag"]        # ključi KOVINE v modelu
@@ -25,7 +26,27 @@ VM = (128.0, -34.0)                                 # voltmeter: sredina x, spre
 AM = (32.0, 200.0)                                  # ampermeter
 PL = (-96.0, 262.0)                                 # ploščica porabnika
 NAGIB = 45.0                                        # multimeter na zadnji nogici
+KOT_S = math.radians(40)                             # naklon stranskih sponk (porabnik) navzgor od roba elektrode
+KONCI = {}                                          # vodnik → krajišči kabla [mm]
 UPORI = {"R100": 100, "R1k": 1000, "R10k": 10000, "R100k": 100000}
+
+
+
+def poti_vodnikov():
+    """Vmesne točke kablov [mm] med sponko in vtičem; zlepek C² jih poveže brez kolen. Točke je iz ročne skice poiskalo
+    naključno iskanje, ki veča najmanjši polmer krivine (≥ RMIN); preverja jih galvanski()."""
+    return {
+        "vm-L-crna": [(-78, 70, 152), (-5, 72, 150), (38, 30, 78), (58, -21, 8), (90, -74, 4), (123, -112, 28), (136, -92, 73)],
+        "vm-D-crna": [(3, 61, 145), (39, 41, 98), (56, -21, 7), (92, -73, 5), (123, -108, 29), (136, -91, 72)],
+        "br-L-crna": [(-171, 74, 106), (-171, 141, 95), (-150, 214, 93), (-132, 244, 74)],
+        "vm-L-rdeca": [(-78, 70, 152), (-5, 72, 150), (45, 30, 78), (66, -28, 7), (106, -77, 5), (139, -107, 29), (152, -92, 70)],
+        "vm-D-rdeca": [(3, 62, 145), (42, 41, 98), (65, -28, 7), (107, -76, 5), (140, -105, 29), (152, -92, 69)],
+        "br-L-rdeca": [(-171, 74, 106), (-171, 141, 95), (-150, 214, 93), (-132, 244, 74)],
+        "br-D-rdeca": [(52, 65, 101), (62, 105, 100), (44, 143, 96)],
+        "br-D-crna": [(56, 65, 100), (72, 105, 101), (60, 143, 96)],
+        "br-am-rdeca": [(-49, 240, 72), (-30, 200, 35), (-16, 176, 46), (-2, 151, 81), (11, 153, 83)],
+        "br-am-crna": [(-48, 240, 72), (-25, 200, 35), (-7, 176, 46), (11, 151, 81), (27, 153, 83)],
+    }
 
 
 # ---------------------------------------------------------------- snovi
@@ -178,6 +199,98 @@ def vtic_z(ime, p, barva, zb):
     return [q, (q[0], q[1], q[2] + 11)]
 
 
+# ---------------------------------------------------------------- sponka, kabel
+BARVA_PVC = {"rdeca": (0.58, 0.02, 0.02), "crna": (0.022, 0.022, 0.024)}
+RMIN = 13.0      # mm: najmanjši dovoljeni polmer krivine silikonskega vodnika Ø 3 mm (večina jih ima 15–19)
+KRIVINE = {}     # vodnik → najmanjši polmer krivine [mm]
+
+
+def sponka(ime, zb, stik, os_x, os_z, reza, barva):
+    """Krokodilska sponka 50 mm: žlebasti čeljusti iz pločevine, ki se od konice (3 mm) razširita do vzmeti (8 mm), nazobčana
+    robova, vzmet z osjo in PVC-tulec z gubami. stik: točka med čeljustma 4 mm od konice; os_x: od konice proti kablu; os_z: proti
+    kameri obrnjena čeljust. Vrne točko izstopa vodnika."""
+    x = mathutils.Vector(os_x).normalized()
+    e = nosilec(ime, zb, mathutils.Vector(stik) - 4 * x, os_x, os_z)
+    jeklo = kovina("nikljano-jeklo", (0.70, 0.69, 0.66), 0.27)
+    os_v, fi = 21.0, math.atan(max(0.3, reza) / 2 / 17.0)
+    deli = []
+    for znak in (-1, 1):
+        vs, fs, n = [], [], 9
+        xs = [0.45 * k for k in range(58)]                   # 0 … 25,65 mm; zobje s korakom 1,8 mm do 15 mm
+        for k, a in enumerate(xs):
+            pol = 1.5 + 2.6 * min(1.0, a / 17.0) ** 0.9      # polovična širina
+            visina = 1.5 + 2.3 * min(1.0, a / 17.0)
+            zob = 0.85 * abs(2 * ((a / 1.8) % 1.0) - 1) if a < 15.3 else 0.85
+            konica = min(1.0, 0.55 + a / 1.6)
+            for j in range(n):
+                u = -1 + 2 * j / (n - 1)
+                rob = abs(u) ** 4
+                yy = pol * konica * u + math.copysign(rob * (0.85 - zob) * 0.4, u)      # zobje gledajo rahlo navzven, da so vidni s sprednje strani
+                zz = visina * (1 - abs(u) ** 2.6) * konica + rob * zob * 0.9
+                c, s_ = math.cos(-znak * fi), math.sin(-znak * fi)
+                vs.append((os_v + (a - os_v) * c - znak * zz * s_, yy, (a - os_v) * s_ + znak * zz * c))
+            if k:
+                for j in range(n - 1):
+                    q = (k - 1) * n + j
+                    fs.append((q, q + 1, q + n + 1, q + n))
+        o = mreza(f"{ime}-c{znak}", vs, fs, jeklo, zb)
+        m = o.modifiers.new("d", "SOLIDIFY"); m.thickness = 0.45 * MM; m.offset = 0
+        deli.append(o)
+    deli.append(valj(f"{ime}-os", 1.0, 10.4, kovina("os-sponke", (0.55, 0.55, 0.55), 0.3), zb, (os_v, -5.2, 0), os="y", n=20))
+    for k in range(5):
+        deli.append(cev(f"{ime}-vzmet{k}", [(os_v + 2.3 * math.cos(t * math.pi / 10), -2.6 + 1.3 * k, 2.3 * math.sin(t * math.pi / 10)) for t in range(21)], 0.45, kovina("vzmet", (0.45, 0.45, 0.46), 0.35), zb, gladke=False))
+    # tulec: eliptični prerezi, trije zadnji obročki so gibka zaščita kabla
+    pvc = snov(f"pvc-{barva}", BARVA_PVC[barva], 0.42, zrnatost=0.1, merilo=700)
+    prof = [(24.5, 4.3, 4.0), (24.3, 5.0, 4.7), (25.2, 5.4, 5.1), (31, 5.5, 5.2), (37, 5.0, 4.8), (42, 3.7, 3.6), (43.5, 3.3, 3.2)]
+    for k in range(3):
+        a = 44.3 + 2.1 * k; r = 3.2 - 0.3 * k
+        prof += [(a, r - 0.45, r - 0.45), (a + 0.7, r - 0.45, r - 0.45), (a + 0.9, r, r), (a + 1.7, r - 0.05, r - 0.05)]
+    prof += [(50.6, 2.1, 2.1), (50.6, 0.05, 0.05)]
+    vs, fs, n = [], [], 28
+    for k, (a, ry, rz) in enumerate(prof):
+        vs += [(a, ry * math.cos(2 * math.pi * j / n), rz * math.sin(2 * math.pi * j / n)) for j in range(n)]
+        if k:
+            fs += [((k - 1) * n + j, (k - 1) * n + (j + 1) % n, k * n + (j + 1) % n, k * n + j) for j in range(n)]
+    deli.append(mreza(f"{ime}-tulec", vs, fs, pvc, zb))
+    for d in deli:
+        d.parent = e
+    return e.matrix_world @ mathutils.Vector((50 * MM, 0, 0)) / MM
+
+
+def zlepek(tocke, t0, t1, n=16):
+    """Kubični zlepek C² skozi točke z danima smerema na koncih (upogibna krivulja prožnega kabla, parameter = tetiva)."""
+    P = np.array([tuple(p) for p in tocke], float); h_ = np.linalg.norm(np.diff(P, axis=0), axis=1); N = len(P)
+    e = lambda v: np.array(tuple(v), float) / np.linalg.norm(np.array(tuple(v), float))
+    A, B = np.zeros((N, N)), np.zeros((N, 3))
+    A[0, 0] = A[-1, -1] = 1; B[0] = e(t0); B[-1] = e(t1)
+    for i in range(1, N - 1):
+        a, b = h_[i - 1], h_[i]
+        A[i, i - 1:i + 2] = b, 2 * (a + b), a
+        B[i] = 3 * (b * (P[i] - P[i - 1]) / a + a * (P[i + 1] - P[i]) / b)
+    D = np.linalg.solve(A, B); out = [P[0]]
+    for i in range(N - 1):
+        for k in range(1, n + 1):
+            u = k / n
+            out.append((2 * u**3 - 3 * u**2 + 1) * P[i] + (u**3 - 2 * u**2 + u) * h_[i] * D[i] + (3 * u**2 - 2 * u**3) * P[i + 1] + (u**3 - u**2) * h_[i] * D[i + 1])
+    return np.array(out)
+
+
+def polmer_krivine(p):
+    """Najmanjši polmer kroga skozi tri zaporedne točke [mm]."""
+    a, b, c = p[:-2], p[1:-1], p[2:]
+    ab, bc, ca = (np.linalg.norm(q, axis=1) for q in (b - a, c - b, a - c))
+    S2 = np.linalg.norm(np.cross(b - a, c - a), axis=1)
+    return float((ab * bc * ca / np.maximum(2 * S2, 1e-9)).min())
+
+
+def kabel(ime, tocke, t0, t1, barva, zb, r=1.5):
+    p = zlepek(tocke, t0, t1)
+    p[:, 2] = np.maximum(p[:, 2], r + 0.05)
+    KRIVINE[ime[4:]] = round(polmer_krivine(p), 1)
+    assert KRIVINE[ime[4:]] >= RMIN, f"{ime}: polmer krivine {KRIVINE[ime[4:]]} mm"
+    return cev(ime, [tuple(q) for q in p], r, snov("kabel-" + barva, BARVA_PVC[barva], 0.4, zrnatost=0.12, merilo=600), zb, gladke=False)
+
+
 # ---------------------------------------------------------------- prizor
 def galvanski():
     """Okno 400 × 346 (kot risba), ortografska kamera 28° nad vodoravnico, 1,1 enote/mm vodoravno."""
@@ -220,8 +333,27 @@ def galvanski():
     lt.operation = "LESS_THAN"; lt.inputs[1].default_value = (dno + GLADINA) * MM
     nt.links.new(g_.outputs["Position"], sx.inputs[0]); nt.links.new(sx.outputs[2], lt.inputs[0]); nt.links.new(lt.outputs[0], e_.inputs["Strength"]); nt.links.new(e_.outputs[0], out.inputs["Surface"])
     elektroda("potop-el", mp, "potop-el")
-    # senca elektrode na pultu (elektroda sama je za kamero nevidna)
-    o = elektroda("senca-el", emajl, "senca-el"); o.visible_camera = False
+    # pot svetlobe v raztopini pred elektrodo in mostom: exp(−L/Lref), L = dolžina zadnjega odseka žarka (od meje tekočine do
+    # predmeta, z lomom; skozi gladino in skozi steno sta različna); nad gladino 1
+    def pot_v_raztopini():
+        m, nt, out = M._mat("mk-pot")
+        def mat(op, x, y=None):
+            n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+            for i, v in enumerate((x, y)):
+                if v is not None:
+                    if isinstance(v, (int, float)):
+                        n.inputs[i].default_value = v
+                    else:
+                        nt.links.new(v, n.inputs[i])
+            return n.outputs[0]
+        lp = nt.nodes.new("ShaderNodeLightPath"); ge = nt.nodes.new("ShaderNodeNewGeometry"); xyz = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(ge.outputs["Position"], xyz.inputs[0])
+        pod = mat("LESS_THAN", xyz.outputs[2], (dno + GLADINA) * MM)
+        t = mat("EXPONENT", mat("MULTIPLY", mat("MULTIPLY", lp.outputs["Ray Length"], -1.0 / (LREF * MM)), pod))
+        e = nt.nodes.new("ShaderNodeEmission"); nt.links.new(t, e.inputs["Strength"]); nt.links.new(e.outputs[0], out.inputs["Surface"])
+        return m
+    mpot = pot_v_raztopini()
+    elektroda("pot-el", mpot, "pot-el")
 
     # ---- solni most
     moker = snov("papir-moker", (0.70, 0.67, 0.58), 0.25, lak=0.35, zrnatost=0.25, merilo=2200)
@@ -231,6 +363,7 @@ def galvanski():
     trak_papirja("mk-trak", beli, "mk-trak"); ucev("mk-ucev", beli, "mk-ucev")
     # potopljena dela mostu (barva raztopine pred njim)
     trak_papirja("potop-trak", mp, "potop-trak"); ucev("potop-ucev", mp, "potop-ucev")
+    trak_papirja("pot-trak", mpot, "pot-trak"); ucev("pot-ucev", mpot, "pot-ucev")
 
     # ---- merilnika
     vm = nagnjen("vm", zb, *VM, "V"); gumb("vm-gumb2", "vm-2", vm, -35); gumb("vm-gumb20", "vm-20", vm, -60)
@@ -273,48 +406,31 @@ def galvanski():
     VOD = {}
     na = math.radians(EL["nagib"])
     os_el, nor = mathutils.Vector((0, math.sin(na), math.cos(na))), mathutils.Vector((0, -math.cos(na), math.sin(na)))
+    nv = mathutils.Vector((0, -math.sin(math.radians(NAGIB)), math.cos(math.radians(NAGIB))))      # iz vtičnice nagnjenega merilnika
+    gor, V3 = mathutils.Vector((0, 0, 1)), mathutils.Vector
     def zgoraj(ime, i, barva):          # sponka voltmetra na vrhu elektrode
-        return mathutils.Vector(krokodilka(ime + "/s", "vod-" + ime, tocka_el(i, 0, EL["l"] - 2.5, -EL["d"] / 2), os_el, nor, EL["d"], barva))
-    def stransko(ime, i, barva):        # sponka porabnika na zunanjem robu elektrode
+        return sponka(ime + "/s", "vod-" + ime, tocka_el(i, 0, EL["l"] - 4.0, -EL["d"] / 2), os_el, nor, EL["d"], barva)
+    def stransko(ime, i, barva):        # sponka porabnika na zunanjem robu elektrode, 40° navzgor
         s_ = 1 if i else -1
-        ox = math.cos(0.5) * mathutils.Vector((s_, 0, 0)) + math.sin(0.5) * os_el   # 29° navzgor, da kabel ne visi čez rob čaše
-        return mathutils.Vector(krokodilka(ime + "/s", "vod-" + ime, tocka_el(i, s_ * (EL["w"] / 2 - 3.5), EL["l"] - 9.0, -EL["d"] / 2), ox, nor, EL["d"], barva)), ox
-    tla = lambda x, y: (x, y, 1.6)
-    for i, stran in enumerate("LD"):
-        for barva in ("rdeca", "crna"):
-            ime = f"vm-{stran}-{barva}"
-            k = zgoraj(ime, i, barva)
-            j = "V" if barva == "rdeca" else "COM"
-            q = vtic_v(f"vod-{ime}-v", vm, j, barva, "vod-" + ime)
-            dx = 0 if barva == "crna" else 7
-            konec = [tla(60 + dx, -22), tla(74 + dx, -56), tla(100 + dx, -70 - 0.3 * dx), (q[1][0] - 12, q[1][1] - 12, 9), (q[1][0] - 1, q[1][1] - 7, q[1][2] - 9), q[1], q[0]]
-            if i == 0:
-                zac = [tuple(k), tuple(k + 12 * os_el), (k.x + 22, k.y + 14, k.z + 22), (k.x + 62, k.y + 24, k.z + 24), (k.x + 110, k.y + 26, k.z + 6), (k.x + 146, k.y + 16, 84), (44 + dx, 28, 26), tla(52 + dx, 10)]
-            else:
-                zac = [tuple(k), tuple(k + 10 * os_el), (k.x + 16, k.y + 8, k.z + 14), (k.x + 38, k.y + 6, k.z - 6), (36 + dx, 24, 60), (46 + dx, 14, 14), tla(53 + dx, 2)]
-            kabel("vod-" + ime, zac + konec, barva, "vod-" + ime); VOD[ime] = barva
-    # Porabnik: tok teče od + (rdeči pol) skozi ampermeter (mA → COM); do vtičnice mA so vodniki rdeči, za COM črni.
-    #   rdeča leva:  leva (+) → porabnik → mA → COM → desna (−)
-    #   rdeča desna: desna (+) → mA → COM → porabnik → leva (−)
-    def iz_vtica(q, sx, sy=-1.0):      # kabel izstopi iz navpičnega vtiča navzgor in se v loku (r ~9 mm) prevesi na pult
-        x, y, z = q[0]
-        return [(x, y, z), (x, y, z + 7), (x + 4 * sx, y + 2 * sy, z + 13), (x + 11 * sx, y + 6 * sy, z + 12), (x + 18 * sx, y + 13 * sy, z - 6), (x + 24 * sx, y + 22 * sy, 12)]
-    for barva in ("rdeca", "crna"):
-        ime = f"br-L-{barva}"
-        k, ox = stransko(ime, 0, barva)
-        q = vtic_z(f"vod-{ime}-v", vh, barva, "vod-" + ime)
-        x, y, z = q[0]      # kratek kabel visi v zraku od sponke do vtiča na ploščici
-        kabel("vod-" + ime, [tuple(k), tuple(k + 9 * ox), (k.x - 13, k.y + 14, k.z + 4), (k.x - 15, 80, 90), (k.x - 11, 135, 75), (k.x + 1, 190, 68), (x - 15, y - 24, z + 19), (x - 5, y - 7, z + 19), (x, y, z + 9), (x, y, z)], barva, "vod-" + ime); VOD[ime] = barva
-        ime = f"br-am-{barva}"
-        q = vtic_z(f"vod-{ime}-v0", iz, barva, "vod-" + ime)
-        r = vtic_v(f"vod-{ime}-v1", am, "mA" if barva == "rdeca" else "COM", barva, "vod-" + ime)
-        kabel("vod-" + ime, iz_vtica(q, 1.0) + [tla(-32, 214), tla(-14, 192), tla(2, 180), (r[1][0] - 11, r[1][1] - 14, 8), (r[1][0] - 1, r[1][1] - 7, r[1][2] - 9), r[1], r[0]], barva, "vod-" + ime); VOD[ime] = barva
-        ime = f"br-D-{barva}"
-        k, ox = stransko(ime, 1, barva)
-        r = vtic_v(f"vod-{ime}-v", am, "mA" if barva == "rdeca" else "COM", barva, "vod-" + ime)
-        d = r[1][0] - 24.0
-        kabel("vod-" + ime, [tuple(k), tuple(k + 8 * ox), (k.x + 13, k.y + 12, k.z + 4), (k.x + 26 + d / 2, k.y + 32, 88), (k.x + 34 + d, k.y + 58, 56), (k.x + 32 + d, k.y + 84, 26), (k.x + 21 + d, k.y + 102, 7), (r[1][0] + 11, r[1][1] - 24, 6),
-                             (r[1][0] + 3, r[1][1] - 16, 24), (r[1][0], r[1][1] - 8, r[1][2] - 11), r[1], r[0]], barva, "vod-" + ime); VOD[ime] = barva
+        ox = math.cos(KOT_S) * V3((s_, 0, 0)) + math.sin(KOT_S) * os_el
+        return sponka(ime + "/s", "vod-" + ime, tocka_el(i, s_ * (EL["w"] / 2 - 4.0), EL["l"] - 15.0, -EL["d"] / 2), ox, nor, EL["d"], barva), ox
+    for ime, tk in poti_vodnikov().items():
+        barva, zac, kon = ime.split("-")[2], None, None
+        if ime.startswith("vm"):
+            i = "LD".index(ime[3]); a, ta = zgoraj(ime, i, barva), os_el
+            b = vtic_v(f"vod-{ime}-v", vm, "V" if barva == "rdeca" else "COM", barva, "vod-" + ime)[0]; tb = -nv
+        elif ime.startswith("br-am"):
+            a = vtic_z(f"vod-{ime}-v0", iz, barva, "vod-" + ime)[0]; ta = gor
+            b = vtic_v(f"vod-{ime}-v1", am, "mA" if barva == "rdeca" else "COM", barva, "vod-" + ime)[0]; tb = -nv
+        elif ime.startswith("br-L"):
+            a, ta = stransko(ime, 0, barva)
+            b = vtic_z(f"vod-{ime}-v", vh, barva, "vod-" + ime)[0]; tb = -gor
+        else:
+            a, ta = stransko(ime, 1, barva)
+            b = vtic_v(f"vod-{ime}-v", am, "mA" if barva == "rdeca" else "COM", barva, "vod-" + ime)[0]; tb = -nv
+        a, b = V3(a), V3(b)
+        kabel("vod-" + ime, [a, a + 6 * ta] + [V3(t) for t in tk] + [b - 6 * tb, b], ta, tb, barva, "vod-" + ime); VOD[ime] = barva
+        KONCI[ime] = (tuple(a), tuple(b))
     prozorne_sence(["steklo", "meja", "gladina"])
     bpy.context.view_layer.update()
 
@@ -332,8 +448,8 @@ def galvanski():
     sloji = [dict(ime="galvanski", pogled=E, vidno=osn),
              dict(ime="debelina", pogled=E, vidno=["deb-casa"], vrsta="debelina", izrez=ok_c),
              dict(ime="odsev", pogled=E, vidno=["studio", "odsev"], vrsta="prosojno", izrez=ok_o),
-             dict(ime="el-senca", pogled=E, vidno=["studio", "senca-el"], lovilci=["pult"], vrsta="prosojno", izrez=ok(["mk-el"], 46)),
-             dict(ime="el-potop", pogled=E, vidno=["lom-casa", "potop-el"], vrsta="debelina", izrez=ok_e, crno=True)]
+             dict(ime="el-potop", pogled=E, vidno=["lom-casa", "potop-el"], vrsta="debelina", izrez=ok_e, crno=True),
+             dict(ime="el-pot", pogled=E, vidno=["lom-casa", "pot-el"], vrsta="debelina", izrez=ok_e)]
     for k in KOV:
         for v in ("", "-oks"):
             sloji.append(dict(ime=f"el-{k}{v}", pogled=E, vidno=["studio", "lom-casa", f"el-{k}{v}"], lovilci=["pult"], vrsta="prosojno", prozornoSteklo=True, maska=["lom-casa", "mk-el"], izrez=ok_e))
@@ -342,6 +458,7 @@ def galvanski():
         sloji.append(dict(ime="most-" + m_, pogled=E, vidno=["studio", "lom-casa", "lom-casi", "most-" + m_], lovilci=["pult"], vrsta="prosojno", prozornoSteklo=True, maska=["lom-casa", "lom-casi", "mk-" + mk], izrez=ok(["mk-" + mk], 8)))
     for mk in ("trak", "ucev"):
         sloji.append(dict(ime="potop-" + mk, pogled=E, vidno=["lom-casa", "lom-casi", "potop-" + mk], vrsta="debelina", crno=True, izrez=ok(["mk-" + mk], 8)))
+        sloji.append(dict(ime="pot-" + mk, pogled=E, vidno=["lom-casa", "lom-casi", "pot-" + mk], vrsta="debelina", izrez=ok(["mk-" + mk], 8)))
     for ime in ("vm-2", "vm-20"):      # gumb v legi območja (osnova je brez gumba)
         sloji.append(dict(ime=ime, pogled=E, vidno=["studio", ime], lovilci=["stalno"], vrsta="prosojno", izrez=ok([ime], 6)))
     sloji.append(dict(ime="am", pogled=E, vidno=["studio", "am"], lovilci=["pult"], vrsta="prosojno", izrez=ok(["am"], 24)))
@@ -367,7 +484,7 @@ def galvanski():
         casa=dict(premer=C["d"], visina=C["h"], stena=C["stena"], dno=dno, gladinaMm=GLADINA, lref=LREF),
         elektroda=dict(EL), kovine=KOV,
         upornik=dict(moc=0.5, kode={k: M.barvna_koda(v) for k, v in UPORI.items()}),
-        vodniki={k: dict(barva=v) for k, v in VOD.items()},
+        vodniki={k: dict(barva=v, polmer=KRIVINE[k]) for k, v in VOD.items()},
         optika=dict(nSteklo=N_STEKLO, nVoda=N_VODA),
     )
     return dict(pogledi=[E], sloji=sloji, meta=meta)

@@ -8,8 +8,6 @@ import { eksponent, velikostStevilk } from "./foto.js";
 
 export const OKNA_GALVANSKI = { galvanski: [0, 0, 400, 346] };
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
-// Delež poti svetlobe skozi raztopino pred elektrodo (spodaj je bliže sprednji steni, v povprečju pod gladino 0,42 poti) in pred mostom (v osi čaše).
-export const POT = { elektroda: 0.42, most: 0.5 };
 export const elektrodaSloj = (kovina, obrusen) => `el-${kovina}${obrusen ? "" : "-oks"}`;
 
 // Vodniki za stanje motorja. Rdeči vodnik voltmetra je v vtičnici V, črni v COM. Porabnik in ampermeter sta zaporedno med
@@ -47,7 +45,7 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
   // raztopini: sloj debeline leve čaše na obeh mestih, barva iz modela
   st.casi.forEach((b, i) => {
     const z = zamik(i, g), temno = 1 - Math.min(...b.barva) / 242;
-    debelina(o, z, b.barva, 1);
+    debelina(o, z, b.barva);
     if (temno > 0.05) o.slika("odsev", z, { opacity: temno.toFixed(3), style: "mix-blend-mode:screen" }); // odboj stekla ni obarvan: pri barvni raztopini ga položimo nazaj
   });
   // porabnik in ampermeter sta za čašama
@@ -89,10 +87,11 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
 }
 
 // Obarvana debelina raztopine: t^(−ln c · delež) po kanalih, pomnoženo s sliko pod njo; maska omeji na del pred kovino ali mostom.
-function debelina(o, g, barva, delez, maska) {
+// Sloja »el-pot« in »pot-…« imata pot svetlobe le do elektrode ali mostu (izris z lomom).
+function debelina(o, g, barva, sloj = "debelina", maska) {
   const fid = o.id("b"), ct = s("feComponentTransfer", {}, s("filter", { id: fid, x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB" }, o.defs));
-  ["R", "G", "B"].forEach((k, i) => s(`feFunc${k}`, { type: "gamma", amplitude: 1, exponent: (eksponent(barva[i]) * delez).toFixed(4), offset: 0 }, ct));
-  o.slika("debelina", s("g", { style: "mix-blend-mode:multiply", ...(maska ? { mask: `url(#${maska})` } : {}) }, g), { filter: `url(#${fid})` });
+  ["R", "G", "B"].forEach((k, i) => s(`feFunc${k}`, { type: "gamma", amplitude: 1, exponent: eksponent(barva[i]).toFixed(4), offset: 0 }, ct));
+  o.slika(sloj, s("g", { style: "mix-blend-mode:multiply", ...(maska ? { mask: `url(#${maska})` } : {}) }, g), { filter: `url(#${fid})` });
 }
 // Maska iz sloja: »luminance« (potopljeni del, bel na črnem) ali »alpha« (obris predmeta).
 function maska(o, ime, vrsta) {
@@ -103,24 +102,25 @@ function maska(o, ime, vrsta) {
 
 function elektroda(o, g, b) {
   const ime = elektrodaSloj(b.kovina, b.obrusen), potop = maska(o, "el-potop", "luminance");
-  o.slika("el-senca", g);
   o.slika(ime, g);
   if (b.dep > 0.02) { // izločena kovina na potopljenem delu: bela hrapava ploskev × barva prevleke
     const p = s("g", { mask: `url(#${potop})`, opacity: (0.92 * b.dep).toFixed(3) }, g), i = s("g", { style: "isolation:isolate" }, p), m = o.p.meta.sloji["el-bela"];
     o.slika("el-bela", i);
     s("rect", { x: m.x, y: m.y, width: m.w, height: m.h, fill: rgb(b.prevleka), mask: `url(#${maska(o, "el-bela", "alpha")})`, style: "mix-blend-mode:multiply" }, i);
   }
-  debelina(o, g, b.barva, POT.elektroda, potop);
+  debelina(o, g, b.barva, "el-pot", potop);
   o.slika("odsev", s("g", { mask: `url(#${maska(o, ime, "alpha")})`, style: "mix-blend-mode:screen" }, g)); // odboj stekla pred elektrodo
 }
 
 function most(o, g, st, dx) {
   const ime = `most-${st.most}`, potop = maska(o, `potop-${siceVrsta(st.most)}`, "luminance"), obris = maska(o, ime, "alpha");
   o.slika(ime, g);
-  // maska velja v koordinatah okna, sloj debeline in odboj pa sta premaknjena k svoji čaši
+  const [levo, desno] = [o.p.meta.sidra.galvanski.casaL[0], o.p.meta.sidra.galvanski.casaD[0]], sred = (levo + desno) / 2, vrsta = siceVrsta(st.most);
+  // pot do mostu je v enem sloju za obe čaši, zato vsaka polovica dobi barvo svoje raztopine; maska in odboj veljata v koordinatah okna
   st.casi.forEach((b, i) => {
-    const t = i ? { transform: `translate(${dx[i]} 0)` } : {};
-    debelina(o, s("g", { mask: `url(#${potop})`, style: "mix-blend-mode:multiply" }, g).appendChild(s("g", t, g)), b.barva, POT.most);
+    const t = i ? { transform: `translate(${dx[i]} 0)` } : {}, z = o.izrez(i ? sred : 0, 0, i ? 400 - sred : sred, 346, g);
+    z.setAttribute("style", "mix-blend-mode:multiply");
+    debelina(o, z, b.barva, `pot-${vrsta}`, potop);
     o.slika("odsev", s("g", { mask: `url(#${obris})`, style: "mix-blend-mode:screen" }, g), t);
   });
 }
