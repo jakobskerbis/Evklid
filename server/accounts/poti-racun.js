@@ -29,7 +29,7 @@ import { guaranteeAdvertised, GUARANTEE } from "../placila/garancija.js";
 import { isInviteCode, MIN_CODE, MAX_CODE } from "./vabila.js";
 import { norm as normInvite } from "./vabila-kode.js";
 import { simplePage } from "../jedro/ni-strani.js";
-import { CONSENT_TEXT, PAID } from "./skupno.js";
+import { CONSENT_TEXT, SELF_CONSENT_TEXT, PAID } from "./skupno.js";
 import { kotOpravilo } from "../proces/opravila.js";
 
 export function namestiRacun(app, ctx) {
@@ -371,6 +371,8 @@ export function namestiRacun(app, ctx) {
       grace_days: GRACE_DAYS,
       referral: { code: p.referral_code, url: `${baseUrl(req)}/?ref=${p.referral_code}`, rewards, days: REFERRAL_DAYS },
       consent_text: CONSENT_TEXT,
+      consent_self: SELF_CONSENT_TEXT,
+      consent_age: minAgeOf(p.country), // od te starosti dijak ali študent soglaša sam (kot POST /api/students)
     };
   }
 
