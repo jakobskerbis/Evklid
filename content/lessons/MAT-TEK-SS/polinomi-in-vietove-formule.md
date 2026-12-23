@@ -56,7 +56,7 @@ Zadnja vrstica brez zadnjega števila so koeficienti količnika $x^2 - 5x + 6$; 
 
 Pri delitelju višje stopnje je ostanek polinom, njegova stopnja pa je nižja od stopnje delitelja. Tipična tekmovalna naloga: polinom da pri deljenju z $x - 1$ ostanek $3$, pri deljenju z $x - 2$ pa ostanek $5$. Kolikšen je ostanek pri deljenju z $(x - 1)(x - 2)$? Delitelj je kvadraten, zato je ostanek oblike $ux + v$. Ko vstaviš $x = 1$ in $x = 2$, delitelj izgine in po izreku o ostanku dobiš $u + v = 3$ in $2u + v = 5$. Torej je $u = 2$, $v = 1$, ostanek pa $2x + 1$.
 
-Kje iskati ničle? Če ima polinom cele koeficiente in celo ničlo $x_0$, potem $x_0$ deli prosti člen. Če prosti člen ni $0$, je kandidatov zato le končno mnogo. (Če je $0$, je ena ničla $0$ in $x$ izpostaviš.)
+Kje iskati ničle? Če ima polinom cele koeficiente in celo ničlo $x_0$, potem $x_0$ deli prosti člen. Če prosti člen ni $0$, je kandidatov zato le končno mnogo. Če je prosti člen enak $0$, je ena od ničel $x = 0$; takrat najprej izpostavi $x$ in išči ničle preostalega faktorja.
 
 :::premisli
 Zakaj mora cela ničla deliti prosti člen? Namig: v enačbi $p(x_0) = 0$ prenesi prosti člen na drugo stran.
@@ -261,7 +261,7 @@ točka: 3; 0 | B | desno
 ~ Sklep le prepiše vrednost iz koraka 3; napaka je nastala že prej, pri določitvi $x_0$.
 > $x + 1 = x - (-1)$, torej $x_0 = -1$. Pravilni ostanek je $p(-1) = -1 - 2 - 5 = -8$.
 
-? Kubični polinom ima cele koeficiente in vsaj eno celo ničlo. Razvrsti korake, s katerimi poiščeš vse njegove ničle.
+? Kubični polinom ima cele koeficiente, neničelni prosti člen in vsaj eno celo ničlo. Razvrsti korake, s katerimi poiščeš vse njegove ničle.
 1. Izpiši delitelje prostega člena kot kandidate za cele ničle.
 2. Vstavljaj kandidate, dokler ne najdeš ničle $x_0$.
 3. S Hornerjevim algoritmom deli polinom z $x - x_0$.

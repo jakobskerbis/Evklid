@@ -207,7 +207,7 @@ Predstavljaj si egipčanskega pisarja, ki mora tri hlebce kruha razdeliti med š
 
 Zato vsak hlebec razreže na štiri **enake** dele. Iz treh hlebcev dobi $3 \cdot 4 = 12$ četrtin. Vsak delavec vzame $12 : 4 = 3$ četrtine, to je $\dfrac{3}{4}$ hlebca. Vsi dobijo enako in nič ne ostane.
 
-Pisar pri tem opazi še nekaj: vsak delavec dobi toliko, kolikor je $3 : 4$. Ulomkova črta torej pomeni tudi deljenje, celo kadar se ne izide brez ostanka. Svoj delež bi pisar zapisal kot »polovica in četrtina hlebca«, mi pa pišemo krajše: $\dfrac{3}{4}$.
+Pisar pri tem opazi še nekaj: vsak delavec dobi toliko, kolikor je $3 : 4$. Ulomkova črta torej pomeni tudi deljenje, tudi takrat, ko se ne izide brez ostanka. Svoj delež bi pisar zapisal kot »polovica in četrtina hlebca«, mi pa pišemo krajše: $\dfrac{3}{4}$.
 
 ## Drugače: Korak za korakom s številkami
 

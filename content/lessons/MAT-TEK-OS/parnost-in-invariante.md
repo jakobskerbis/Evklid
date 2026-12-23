@@ -356,7 +356,7 @@ Sorodno orodje je **monovarianta**: količina, ki se pri vsakem koraku samo pove
 
 ? Iz table $8 \times 9$ je izrezanih $10$ polj. Šahovsko barvanje pokaže, da je ostalo $31$ temnih in $31$ belih polj. Kaj sledi?
 - Pokritje z dominami gotovo obstaja.
-~ Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju.
+~ Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju, kotno polje pa ostane: nima več soseda.
 - Pokritje z dominami ni mogoče.
 ~ Barvanje prepove pokritje le, če je polj ene barve več kot polj druge. Tu ne prepove ničesar.
 + Barvanje ne odloči; pokritje moramo pokazati ali najti drug razlog, da ga ni.

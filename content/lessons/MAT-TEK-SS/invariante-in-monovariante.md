@@ -31,7 +31,7 @@ V simulaciji spodaj (»Invarianta z barvanjem«, plošča $6 \times 6$) sta dve 
 
 **Parnost in ostanki.** Pogosto se ne ohrani sama količina, ampak njena parnost (sodo ali liho) ali ostanek pri deljenju s $3$ ali $4$. Barvanje je pravzaprav parnost: seštej številko vrstice in številko stolpca polja. Soda vsota (ostanek $0$ pri deljenju z $2$) je bela, liha (ostanek $1$) črna. Za ploščice $1 \times 4$ vzamemo štiri barve, ostanke pri deljenju s $4$.
 
-**Monovarianta ob rekurziji.** Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša (če ne začnemo že pri $L$), pri $q = 0{,}5$ na primer $1$; $0{,}5$; $0{,}25$; … Monovarianta je količina, ki se pri vsaki potezi spremeni v isto smer, recimo strogo pada. Če je poleg tega **nenegativno celo število**, se mora postopek končati. Vsak padec jo zmanjša vsaj za $1$, zato z začetne vrednosti $M$ pade največ $M$-krat:
+**Monovarianta ob rekurziji.** Pri rekurziji $a_{n+1} = q a_n + d$ z $0 < q < 1$ se razdalja do ravnovesja $L$, vrednosti, h kateri se zaporedje bliža, vsakič zmanjša, razen če začnemo že pri $L$. Pri $q = 0{,}5$ je na primer $1$; $0{,}5$; $0{,}25$; … Monovarianta je količina, ki se pri vsaki potezi spremeni v isto smer, recimo strogo pada. Če je poleg tega **nenegativno celo število**, se mora postopek končati. Vsak padec jo zmanjša vsaj za $1$, zato z začetne vrednosti $M$ pade največ $M$-krat:
 
 $$k \le M$$
 
@@ -148,7 +148,7 @@ Razlike so $15 - 13 = 2$, $17 - 15 = 2$ in $17 - 13 = 4$. Nobena ni deljiva s $3
 - **»Poskusil sem desetkrat in ni šlo, torej ni mogoče.«** Neuspeli poskusi niso dokaz, ker ne pokrijejo vseh možnosti. Dokaz »nikoli« da šele invarianta, ki se ohrani pri vsaki potezi.
 - **»Invarianta se ujema, torej gre.«** Enako število belih in črnih polj je potreben, ne zadosten pogoj. Kadar se invarianta na začetku in cilju ujema, moraš pokritje ali zaporedje potez še konstruirati.
 - **Barvanje, ki ne loči.** Šahovsko barvanje za ploščice $1 \times 4$ ne pove ničesar, ker vsaka pokrije dve beli in dve črni polji. Izberi barvanje, pri katerem vsak kos pokrije enako mnogo polj vsake barve, na tleh pa barve niso enako zastopane. Prvo preveri za ležeče in pokončne kose.
-- **»Pada, torej se konča.«** Količina, ki pada, a je lahko poljubno realno število, lahko pada v nedogled ($1$; $0{,}5$; $0{,}25$; …). Monovarianta mora biti nenegativno celo število ali imeti le končno mnogo vrednosti.
+- **»Pada, torej se konča.«** Količina, ki pada, a je lahko poljubno realno število, lahko pada v nedogled ($1$; $0{,}5$; $0{,}25$; …). Strogo padajoča količina mora biti nenegativno celo število ali imeti le končno mnogo vrednosti.
 
 ## Povzetek
 
