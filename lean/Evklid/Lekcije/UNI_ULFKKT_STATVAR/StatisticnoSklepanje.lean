@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/statisticno-sklepanje.md
-sha256: 95a43fbd9d6feb84d953ee3dee670ac7308de2d1c715b67ab58e2f5c7a1b4ef0
+sha256: f6b47397d3d45bccef5e1bf93ecbcc16c9abd6e233b326c4cb3c7f0ae0996b97
 Model: `Zvezna P X f` je zvezna slučajna spremenljivka z gostoto f; X̄ ~ N(μ, σ/√n) je `Zvezna P M (fnor μ (σ/√n))` (kratko
 `Povp P M μ σ n`), Φ je `Fi`. `Vzorec P X μ v` so neodvisne X_i z E = μ, D = v. Meritve so vektorji, `pov` je povprečje, `SK` vsota
 kvadratov odmikov, s² = SK/(n − 1). Kvantil z je število s Φ(z) = 1 − α/2; vrednost z₀,₉₇₅ = 1,960 je dokazana z mejo, kvantili
@@ -904,11 +904,11 @@ theorem t3_meje : -3.2352 < (pov g - 9.81) / se3 ∧ (pov g - 9.81) / se3 < -3.2
   rw [g_racun.2.1, lt_div_iff₀ h0, div_lt_iff₀ h0]
   constructor <;> linarith
 
-/-- Primer 3: testna statistika. Natančni t = −3,2351… se zaokroži na −3,24; količnik zaokroženih vrednosti iz citata je
-−3,2316 ≈ −3,23, zato je zanj meja 0,01.
+/-- Primer 3: testna statistika. Natančni t = −3,2351… se zaokroži na −3,24; količnik zaokroženih vrednosti je
+−3,2316 ≈ −3,23.
 trditev: UNI-ULFKKT-STATVAR/statisticno-sklepanje#primer3-t
-besedilo: »Testna statistika: $t \approx (9{,}7867 - 9{,}81)/0{,}00721 \approx -3{,}24$.« -/
-theorem primer3_t : |((9.7867 - 9.81) / 0.00721 : ℝ) - -3.24| < 0.01 ∧ |(pov g - 9.81) / se3 - -3.24| < 0.005 := by
+besedilo: »Testna statistika: $t = (\bar x - 9{,}81)/(s/\sqrt{12}) \approx -3{,}24$ (z nezaokroženima $\bar x$ in $s$; z zaokroženima $9{,}7867$ in $0{,}00721$ bi dobili $-3{,}23$).« -/
+theorem primer3_t : |((9.7867 - 9.81) / 0.00721 : ℝ) - -3.23| < 0.005 ∧ |(pov g - 9.81) / se3 - -3.24| < 0.005 := by
   have h := t3_meje
   refine ⟨by rw [abs_lt]; norm_num, ?_⟩
   rw [abs_lt]; constructor <;> linarith

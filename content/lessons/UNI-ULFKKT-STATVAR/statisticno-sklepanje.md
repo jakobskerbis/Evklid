@@ -193,7 +193,7 @@ $H_0\colon \mu = \mu_0$, $H_1\colon \mu \neq \mu_0$; $t = \dfrac{\bar x - \mu_0}
 2. Povprečje: vsota je $117{,}44$, zato $\bar x = 117{,}44/12 \approx 9{,}7867\,\mathrm{m/s^2}$.
 3. Vsota kvadratov odmikov je približno $0{,}006867$, zato $s = \sqrt{0{,}006867/11} \approx 0{,}0250\,\mathrm{m/s^2}$.
 4. Standardna napaka: $s/\sqrt{12} \approx 0{,}0250/3{,}464 \approx 0{,}00721\,\mathrm{m/s^2}$.
-5. Testna statistika: $t \approx (9{,}7867 - 9{,}81)/0{,}00721 \approx -3{,}24$.
+5. Testna statistika: $t = (\bar x - 9{,}81)/(s/\sqrt{12}) \approx -3{,}24$ (z nezaokroženima $\bar x$ in $s$; z zaokroženima $9{,}7867$ in $0{,}00721$ bi dobili $-3{,}23$).
 6. Ker je $|t| = 3{,}24 > 2{,}201$, $H_0$ zavrnemo. Ker je celo $3{,}24 > 3{,}106$, je dvostranska $p$-vrednost manjša od $0{,}01$.
 7. Interval zaupanja: $9{,}7867 \pm 2{,}201 \cdot 0{,}00721$, torej $9{,}7867 \pm 0{,}0159$ ali $[9{,}771; 9{,}803]\,\mathrm{m/s^2}$.
 8. Dualnost: $9{,}81$ leži zunaj intervala, kar se ujema z zavrnitvijo. ✓
