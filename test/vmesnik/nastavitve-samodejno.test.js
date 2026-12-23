@@ -158,14 +158,24 @@ test("dva zavihka: stara čakajoča vrednost ne prepiše novejše; po enem dnevu
   b.s.preveri();
   await tik(), await tik();
   assert.deepEqual(b.klici, [{ id: 1, settings: { xp_goal: 150 } }]);
+  assert.equal(a.o.vrstica, "napaka");
   await a.s.poslji();
   assert.equal(a.klici.length, 1, "v prvem zavihku ni več česa poslati");
+  assert.equal(a.o.vrstica, "tiho", "brez rdeče vrstice");
 
   const star = vNapravi();
   star.pisi(1, { games: { v: "off", t: Date.now() - 90_000_000 }, xp_goal: { v: 100, t: Date.now() } });
   const c = primer([null], star);
   await tik(), await tik();
   assert.deepEqual(c.klici, [{ id: 1, settings: { xp_goal: 100 } }]);
+
+  // Odjava pošlje tudi spremembe drugega profila, vsako v svojega.
+  const dva = Object.assign(vNapravi(), { profili: () => ["1", "2"] });
+  dva.pisi(2, { games: { v: "off", t: Date.now() } });
+  const e = primer([null], dva);
+  await e.s.odjava();
+  assert.deepEqual(e.klici, [{ id: "2", settings: { games: "off" } }]);
+  assert.deepEqual(dva.beri(2), {});
 
   const d = primer([napaka(0)]);
   d.polja.xp_goal = 100;
@@ -323,13 +333,19 @@ test("cilj ostane, ko učenec začne menjavo šole in izbere isto; neposlana spr
     await p.locator("#settings-level .lp-change").tap();
     await p.locator('#settings-level [data-val="OSNOVNA_SOLA"]').tap();
     await p.fill(`${f} [name=goal_date]`, "2027-05-20");
+    await cakaj((x) => x.settings.goal_date === "2027-05-20", "datum med izbiro šole se shrani takoj");
+    assert.equal(profil().settings.educational_track, "SREDNJA_SOLA");
+    assert.equal(profil().settings.goal, "matura");
+    await p.fill(`${f} [name=goal_date]`, "2027-06-01"); // nazaj na prejšnjega
+    await cakaj((x) => x.settings.goal_date === "2027-06-01", "prejšnji datum");
+    await p.fill(`${f} [name=goal_date]`, "2027-05-20");
     await p.locator("#settings-level .lp-crumb").first().tap();
     await p.locator('#settings-level [data-val="SREDNJA_SOLA"]').tap();
     for (let i = 0; i < 4 && !(await p.evaluate(() => /shranijo same/.test(document.querySelector("#settings-state").innerText))); i++) {
       await p.evaluate(() => ['[data-val="GIMNAZIJA"]', '[data-val^="2"]', ""].map((x) => document.querySelector(`#settings-level .lp-opt${x}`)).find(Boolean)?.click());
       await p.waitForTimeout(150);
     }
-    await cakaj((x) => x.settings.goal_date === "2027-05-20", "datum med izbiro šole");
+    await cakaj((x) => x.settings.goal_date === "2027-05-20", "datum po izbiri šole");
     assert.equal(profil().settings.goal, "matura");
 
     // Neposlana sprememba: vrstica z gumbom je vidna tudi na vrhu obrazca, po osvežitvi strani gre na strežnik.

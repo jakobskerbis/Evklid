@@ -77,7 +77,7 @@ import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
-import { ciljVObrazcu, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
+import { ciljVObrazcu, ciljVmes, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
 import { goalTabbarView, datumCilja } from "./goal-data.js";
 import { loadPapers, paperLabel, fileText, examName as siExamName, SI_EXAMS } from "./exam-papers.js";
 // Zasloni, ki niso Učna pot (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2): skener z
@@ -359,7 +359,7 @@ const loadLeague = (id) => {
   return leagueMod.load().then((m) => m.loadLeague(id, apiGen)).catch(() => leagueMod.now() || viewNote("#league-content", "off.noConnection", true));
 };
 predOdjavo.add(() => leagueMod.now()?.vnaprejKonec?.());
-predOdjavo.add(() => samoShrani?.poslji()); // neposlana sprememba v Nastavitvah
+predOdjavo.add(() => samoShrani?.odjava()); // neposlana sprememba v Nastavitvah
 // Liga vnaprej (odprt »Jaz«, dotik vrstice Lige).
 const prefetchLeague = () => {
   const id = state.student?.id;
@@ -3369,6 +3369,7 @@ const samoMod = lenModul("./nastavitve-samodejno.js", (m) => {
     solaIzbrana: () => !!levelPicker?.complete(),
     nalaga: () => courseBusy,
     cilj: () => readGoalFields($("#settings-goal")),
+    ciljVmes: () => ciljVmes($("#settings-goal")),
     shrani: (id, body) => api(`/api/students/${id}`, { method: "PUT", body, rok: 15_000 }),
     shranjeno: nastavitveShranjene,
     napolni: () => fillSettingsForm(),

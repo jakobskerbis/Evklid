@@ -42,6 +42,13 @@ export function vNapravi() {
       } catch {}
       return Object.fromEntries(Object.entries(c || {}).filter(([, z]) => Date.now() - z?.t < DAN));
     },
+    profili() {
+      try {
+        return Object.keys(localStorage).map((k) => /^evklid\.nastavitve\.(\d+)$/.exec(k)?.[1]).filter(Boolean);
+      } catch {
+        return [];
+      }
+    },
     pisi(id, c) {
       try {
         if (Object.keys(c).length) localStorage.setItem(kljucCaka(id), JSON.stringify(c));
@@ -66,13 +73,20 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
   let ura = null;
   let poskus = 0;
   let zavrnitev = false; // sporočila o zavrnjenem imenu »Shranjeno« za druge spremembe ne prekrije
+  let vNapaki = false; // vrstica pove, da sprememba ni shranjena
+  const umiri = () => {
+    clearTimeout(ura);
+    poskus = 0;
+    vNapaki = false;
+    stanje("tiho"); // nič več ne čaka (poslal jo je drug zavihek, čez dan je zastarala): vrstica z napako gre
+  };
   const caka = (id) => Object.keys(shramba.beri(id)).length > 0;
 
   // Vedno odprti profil; spremembe drugega počakajo, da je spet odprt. Obljuba velja, ko ni več česa poslati ali je klic padel.
   function poslji() {
     const id = idProfila();
     if (poteka) return poteka;
-    if (!id || !caka(id)) return Promise.resolve();
+    if (!id || !caka(id)) return Promise.resolve(vNapaki && umiri());
     clearTimeout(ura);
     return (poteka = vrsta(id).finally(() => (poteka = null)));
   }
@@ -92,6 +106,7 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
     try {
       const nov = await shrani(id, telo(vrednosti(paket)));
       poskus = 0;
+      vNapaki = false;
       opravi(Object.keys(paket));
       shranjeno(nov);
       if (id !== idProfila() || caka(id)) return true;
@@ -111,6 +126,7 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
         if (!caka(id)) zavrnitev = false;
         return true;
       }
+      vNapaki = true;
       stanje("napaka", err, poskus === 0);
       // Prijava je potekla: samodejni poskusi ne pomagajo, sprememba gre po prijavi (izbira profila v app.js).
       if (err?.status !== 401) ura = setTimeout(poslji, Math.min(cakajMs * 2 ** poskus++, 120_000));
@@ -158,13 +174,14 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
       const prejCaka = Object.keys(c).length;
       for (const k of Object.keys(c)) if (!V_PROFILU.includes(k) && !enako(prej.settings[k], nov.settings[k])) delete c[k];
       shramba.pisi(nov.id, c);
-      if (prejCaka && !Object.keys(c).length && nov.id === idProfila()) {
-        clearTimeout(ura);
-        poskus = 0;
-        stanje("tiho"); // nič več ne čaka: vrstica z napako gre
-      }
+      if (prejCaka && !Object.keys(c).length && nov.id === idProfila()) umiri();
     },
     poslji,
+    // Pred odjavo, ki shrambo pobriše (app.js predOdjavo): odprti profil, nato spremembe drugih profilov, vsaka v svojega.
+    async odjava() {
+      await poslji();
+      for (const id of shramba.profili()) if (id !== String(idProfila())) await shrani(id, telo(vrednosti(shramba.beri(id)))).then(() => shramba.pisi(id, {}), () => {});
+    },
   };
 }
 
@@ -184,6 +201,7 @@ export function initSamodejno(form, d) {
     // Datum, ki se še tipka (nepopolno ali leto 0002), ni nova vrednost.
     const datumOk = !datum || !(datum.validity.badInput || (datum.validity.rangeUnderflow && datum.value !== datum.defaultValue));
     const cilj = d.cilj();
+    const vmes = d.ciljVmes(); // samo, kar je učenec spremenil med nedokončano izbiro šole
     return {
       name: vnos(form.elements.name)?.trim() || undefined,
       manual_weaknesses: vnos(form.manual_weaknesses),
@@ -203,8 +221,8 @@ export function initSamodejno(form, d) {
       xp_goal: Number(form.xp_goal.value),
       // Med izbiro šole so cilji še od nepopolne izbire (npr. OŠ brez razreda nima mature).
       goal: sola ? cilj.goal : undefined,
-      goal_date: sola && datumOk ? cilj.goal_date : undefined,
-      goal_reminder: sola ? cilj.goal_reminder : undefined,
+      goal_date: !datumOk ? undefined : sola ? cilj.goal_date : vmes.goal_date,
+      goal_reminder: sola ? cilj.goal_reminder : vmes.goal_reminder,
     };
   };
   // Mirno stanje: spremembe se shranijo same; nedokončana izbira šole se ne, zato vrstica pove, da velja še stara.

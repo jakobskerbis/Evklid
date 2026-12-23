@@ -123,6 +123,13 @@ export function readGoalFields(box) {
 let vpisan = {};
 let izrisan = null; // vrednosti ob zadnjem izrisu, če šola ni bila cela
 let novCilj = "";
+const rocno = new Set(); // datum in opomnik, spremenjena med nedokončano izbiro šole: veljata za vsako šolo, shranita se takoj
+export function ciljVmes(box) {
+  if (!izrisan) return {};
+  const zdaj = readGoalFields(box);
+  for (const k of ["goal_date", "goal_reminder"]) if (zdaj[k] !== izrisan[k]) rocno.add(k);
+  return Object.fromEntries([...rocno].map((k) => [k, zdaj[k]]));
+}
 export function ciljVObrazcu(box, f, { ucenec, fresh, cela }) {
   if (!box) return;
   if (fresh || !box.innerHTML) (vpisan = {}), (novCilj = "");
@@ -142,6 +149,7 @@ export function ciljVObrazcu(box, f, { ucenec, fresh, cela }) {
   box.innerHTML = goalFieldsHtml(sola, { withReminder: true, idPrefix: "set-goal" });
   wireGoalFields(box);
   izrisan = cela ? null : readGoalFields(box);
+  if (cela || fresh) rocno.clear();
 }
 
 // Vrstica na Učni poti / v Napredku: »Srednja šola · Matura · 1. 6. 2027 · še 215 dni · Spremeni«.
