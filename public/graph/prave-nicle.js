@@ -29,6 +29,20 @@ function merilo(f, x) {
  * tam šum (|F| ≤ 10⁻¹² največjega |F| v okolici), pri pravem intervalu rešitev (max(x, 0) = 0) pa merljiva vrednost.
  * Strani brez roba (F = 0 do ±10¹²) ne odločajo. Vrne { rep, znak }: znak F tik ob repu (za neenačbe).
  */
+// najmanjši |F| na [x − h, x + h] (tričlensko iskanje; ustavi se pri točni 0)
+function dnoOkoli(f, x, h, y = f(x)) {
+  let [lo, hi, dno] = [x - h, x + h, Math.abs(y)];
+  for (let k = 0; k < 100 && dno > 0; k++) {
+    const [p, q] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3].map((t) =>
+      Math.abs(f(t)),
+    );
+    dno = Math.min(dno, fin(p) ? p : Infinity, fin(q) ? q : Infinity);
+    if (!(p >= q)) hi = hi - (hi - lo) / 3;
+    else lo = lo + (hi - lo) / 3;
+  }
+  return dno;
+}
+
 const ravni = new WeakMap(); // F → [{ lo, hi, rep, znak }] že presojeni ravni deli
 function rep(f, x) {
   const znani = ravni.get(f) || [];
@@ -39,6 +53,7 @@ function rep(f, x) {
   let sum = null; // strani z robom: le šum (true) ali merljiva vrednost (false)
   let znak = 0;
   const meje = [x, x];
+  const rob = [NaN, NaN];
   for (const [i, s] of [
     [0, -1],
     [1, 1],
@@ -61,22 +76,52 @@ function rep(f, x) {
       }
     }
     meje[i] = z;
+    rob[i] = fin(y) && y !== 0 ? Math.abs(f(t)) : NaN; // |F| tik za robom: pri skoku (ceil x = 0) velik, pri dotiku droben
     if (!fin(y) || y === 0) continue;
     const w = f(z + s * 1e-3 * Math.max(1, Math.abs(z)));
     if (!fin(w)) continue;
     if (Math.abs(w) > 1e-12 * S) sum = false;
     else if (sum === null) [sum, znak] = [true, Math.sign(w) || Math.sign(y)];
   }
+  const [lo, hi] = [Math.min(...meje), Math.max(...meje)];
+  // omejen ravni del, iz katerega |F| na obeh straneh raste (od sredine: 2, 20 in 200 polširin): zelo ploski dotik
+  // ((1 − cos(x/10⁶))(1 + x⁴) = 0 pri 0, kjer je F = 0 do ±0,0105), ne šum
+  const c = (lo + hi) / 2;
+  const L = Math.max((hi - lo) / 2, 1e-3 * m);
+  const raste = (s, i) => {
+    const [p, q, r] = [2, 20, 200].map((k) => Math.abs(f(c + s * k * L)));
+    return (
+      p > 0 && q >= 10 * p && r >= 10 * q && rob[i] <= 1e-12 * Math.max(1, r)
+    );
+  };
+  // ves ravni del je F = 0 ((e^x − e)(e^x − e^1,001) je 0 le v 1 in 1,001, vmes ne), na obeh straneh je omejen
+  // (NaN ≤ … je false) in brez skoka na robu: |F| tik za robom je šum (x · floor x = 0 na [0, 1) je cel interval, ne dotik)
+  const ploski =
+    Array.from({ length: 15 }, (_, k) =>
+      f(lo + ((k + 1) * (hi - lo)) / 16),
+    ).every((v) => v === 0) &&
+    raste(-1, 0) &&
+    raste(1, 1);
   const e = {
-    lo: Math.min(...meje),
-    hi: Math.max(...meje),
-    rep: sum === true,
+    lo,
+    hi,
+    rep: sum === true && !ploski,
+    dotik: ploski ? c : null,
     znak,
   };
   znani.push(e);
   ravni.set(f, znani);
   return e;
 }
+
+/** Sredina ploskega dotika, na katerem leži x (F = 0 na ±0,0105 okoli 0 pri (1 − cos(x/10⁶))(1 + x⁴)), sicer x. */
+export const sredinaDotika = (f, x) =>
+  f(x) === 0 &&
+  f(x + 1e-3 * Math.max(1, Math.abs(x))) *
+    f(x - 1e-3 * Math.max(1, Math.abs(x))) ===
+    0
+    ? (rep(f, x).dotik ?? x)
+    : x;
 
 /** Znak F tik ob repu asimptote, kjer je F(x) = 0 le zaradi zaokrožitve (x/√(x² + 1) ≥ 1 pri 10⁸), sicer 0. */
 export const znakRepa = (f, x) => {
@@ -114,9 +159,10 @@ export function jeNicla(f, x) {
     )
       return true;
   }
-  // točna ničla ob skoku ali v osamljeni točki (floor x = x pri 2, floor(sin x) = sin x pri π/2): sosednji vrednosti sta
-  // merljivi (nad 10⁻¹² merila okolice) ali F na eni strani raste z razdaljo (vsaj ×10 na ×100 dlje); šum (x/√(x² + 1) = 1
-  // pri 7·10⁷: 0, −2·10⁻¹⁶, 0 …) ne
+  // ničla ob skoku ali v osamljeni točki (floor x = x pri 2, floor(sin x) = sin x pri π/2, ceil(cos x) = cos x pri π/2):
+  // točna ničla z merljivima sosednjima vrednostma (nad 10⁻¹² merila okolice) ali F na eni strani raste z razdaljo
+  // (vsaj ×10 na ×100 dlje), |F(x)| pa je pod najbližjo; šum (x/√(x² + 1) = 1 pri 7·10⁷: 0, −2·10⁻¹⁶, 0 …) in funkcija, ki
+  // se osi le približa, ne
   if (
     y === 0 &&
     a !== 0 &&
@@ -124,28 +170,42 @@ export function jeNicla(f, x) {
     Math.min(Math.abs(a), Math.abs(b)) > 1e-12 * merilo(f, x)
   )
     return true;
-  if (y === 0 && a !== 0 && b !== 0)
+  if (a !== 0 && b !== 0)
     for (const s of [1, -1]) {
-      const [p, q, r] = [1e-7, 1e-5, 1e-3].map((d) =>
-        Math.abs(f(x + s * d * Math.max(1, Math.abs(x)))),
-      );
-      if (p > 0 && q >= 10 * p && r >= 10 * q) return true;
+      const [p, q, r] = [1e-7, 1e-5, 1e-3].map((d) => Math.abs(f(x + s * d)));
+      const o = Math.abs(f(x - s * 1e-7)); // druga stran skoči (×1000); pri dotiku (x/√(x² + 9) · sin x = 1 pri 10⁸) ne
+      if (
+        p > 0 &&
+        Math.abs(y) <= p / 10 &&
+        q >= 10 * p &&
+        r >= 10 * q &&
+        !(o < 1000 * p)
+      )
+        return true;
     }
+  // zelo ploski dotik daleč od 0 (1 − cos((x − 10⁷)/10⁷) = 0 pri −1,78·10⁸): F(x) je šum zaokrožitve (nekaj ε od |F| dlje;
+  // cos x − 1/|2x − 3| = 1 pri 8,7·10¹¹ zgreši za 5,8·10⁻¹³ in ni rešitev),
+  // dlje od x pa |F| na obeh straneh raste (×10 na ×10 dlje); na repu (tanh x = 1) na eni strani ne raste
+  if (a !== 0 && b !== 0) {
+    const M = 1e-3 * Math.max(1, Math.abs(x));
+    const raste = (s) => {
+      const [p, q, r] = [M, 10 * M, 100 * M].map((d) => Math.abs(f(x + s * d)));
+      return (
+        p > Math.abs(y) &&
+        q >= 10 * p &&
+        r >= 10 * q &&
+        Math.abs(y) <= 2e-15 * r
+      );
+    };
+    // F tik ob x doseže točno 0 (x/√(x² + 9) · sin x = 1 pri 10⁸ je povsod vsaj 4,4·10⁻¹⁶ pod 1: ni rešitev)
+    if (raste(1) && raste(-1) && dnoOkoli(f, x, M / 10, y) === 0) return true;
+  }
   // točna ničla na ravnem delu (tanh x = 1 od x ≈ 19,06 naprej)
   if (a === 0 || b === 0) return y === 0 && !rep(f, x).rep;
   // brez menjave predznaka: izrazit minimum |F| (dotik, e^x = x + 1 pri 0), ne šum na ravnem repu in ne le približanje
   // osi. V bližini (±10⁻⁵) |F| pade na 10⁻¹⁰ |F(x ± 0,001)| ali manj (x/√(x² + 9) · sin x = 1 ima tam −4,5/x²), na obeh
   // straneh pa raste (x ± 0,0005, 0,001, 0,002); šum (x/√(x² + 1) = 1 pri 7·10⁷: 0, −2·10⁻¹⁶, 0 …) ne raste enakomerno
-  const m = 1e-5 * Math.max(1, Math.abs(x));
-  let [lo, hi, dno] = [x - m, x + m, Math.abs(y)];
-  for (let k = 0; k < 100 && dno > 0; k++) {
-    const [p, q] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3].map((t) =>
-      Math.abs(f(t)),
-    );
-    dno = Math.min(dno, fin(p) ? p : Infinity, fin(q) ? q : Infinity);
-    if (!(p >= q)) hi = hi - (hi - lo) / 3;
-    else lo = lo + (hi - lo) / 3;
-  }
+  const dno = dnoOkoli(f, x, 1e-5 * Math.max(1, Math.abs(x)), y);
   if (
     !(Math.abs(y) < 0.1 * Math.min(Math.abs(a), Math.abs(b))) ||
     !(dno <= 1e-10 * Math.min(Math.abs(a), Math.abs(b)))
@@ -160,7 +220,41 @@ export function jeNicla(f, x) {
 /**
  * Zaokrožen kandidat (1,00000000005 → 1) le, če je tudi on ničla ali če nezaokrožen ni; sicer nezaokrožen.
  * acos x = 0,00001 ima rešitev 0,99999999995, pri x = 1 pa je F = −0,00001 (AUDIT-301). Kjer zaokroženi ni definiran
- * (√x · ln x pri 0), ostane zaokrožen: tam bi bila »rešitev« le meja, h kateri se F bliža.
+ * (√x · ln x pri 0), ostane zaokrožen: tam bi bila »rešitev« le meja, h kateri se F bliža. Prav tako tik ob 0 (x − floor x = 1
+ * pri −7·10⁻²⁴, kjer je x + 1 = 1 le zaradi zaokrožitve).
  */
 export const blizjiKandidat = (f, x, c) =>
-  c === x || !fin(f(c)) || jeNicla(f, c) || !jeNicla(f, x) ? c : x;
+  c === x ||
+  !fin(f(c)) ||
+  Math.abs(x - c) < 1e-18 * Math.max(1, Math.abs(c)) ||
+  jeNicla(f, c) ||
+  !jeNicla(f, x)
+    ? c
+    : x;
+
+/**
+ * Bližnja prava ničla, kadar kandidat x ni ničla, a F tik ob njem zamenja predznak: x − floor x = cos x / e^x ima rešitev
+ * 11,000000074, kandidat 11 pa je skok (F(11) = −7·10⁻⁸, levo F ≈ 1). Bisekcija; vrne null, če ničle ni (le skok).
+ */
+export function blizjaNicla(f, x) {
+  const y = f(x);
+  if (!fin(y) || y === 0) return null;
+  for (const e of [1e-9, 1e-7, 1e-5]) {
+    for (const s of [1, -1]) {
+      let [u, v] = [x, x + s * e * Math.max(1, Math.abs(x))];
+      const fv = f(v);
+      if (!fin(fv) || Math.sign(fv) * Math.sign(y) >= 0) continue;
+      for (let k = 0; k < 200; k++) {
+        const c = (u + v) / 2;
+        if (c === u || c === v) break;
+        const fc = f(c);
+        if (!fin(fc)) break;
+        if (Math.sign(fc) === Math.sign(y)) u = c;
+        else v = c;
+      }
+      const r = Math.abs(f(u)) <= Math.abs(f(v)) ? u : v;
+      if (jeNicla(f, r)) return r;
+    }
+  }
+  return null;
+}

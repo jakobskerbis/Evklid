@@ -1,5 +1,5 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
-import { blizjiKandidat, jeNicla, znakRepa } from "./prave-nicle.js";
+import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
@@ -719,7 +719,8 @@ function onDomain(F, x) {
 const uniq = (xs) => xs.filter((x, i) => xs.findIndex((y) => near(x, y, 1e-9)) === i).sort((a, b) => a - b);
 /** Izloči kandidate v luknjah in doda rešitve tik ob njih (AUDIT-080). Vrne { roots, holes }. */
 function withoutHoles(F, cands0, w) {
-  const cands = cands0.map((x) => onDomain(F, blizjiKandidat(F, cands0.surovo?.get(x) ?? x, x)));
+  const kand = (x) => onDomain(F, sredinaDotika(F, blizjiKandidat(F, cands0.surovo?.get(x) ?? x, x)));
+  const cands = uniq(cands0.map(kand).map((x) => (isRoot(F, x) ? x : (blizjaNicla(F, x) ?? x))));
   const holes = [];
   for (const b of cands) {
     const c = holeAt(F, b);

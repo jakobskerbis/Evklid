@@ -138,6 +138,7 @@ export function minDecOf(F, roots) {
   for (const x of roots) {
     let k = 6;
     while (k < 17 && Math.abs(x) >= 1e-3 && slabo(x, Number(x.toFixed(k)))) k++;
+    if (Math.abs(x) < 1e-3 && x !== 0 && slabo(x, 0)) k = 7; // √x = 0,00001: 10⁻¹⁰, ne »≈ 0«
     if (k > 6) minDec = Math.max(minDec, k);
   }
   return minDec;
