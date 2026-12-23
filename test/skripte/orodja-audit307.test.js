@@ -54,7 +54,7 @@ test("AUDIT-307: meri-hitrost.cjs se uvozi brez Playwrighta (komentar 7938155315
     "-e",
     `const M = require("node:module"); const r = M._resolveFilename;
      M._resolveFilename = function (ime, ...a) { if (ime === "playwright") throw new Error("Cannot find module 'playwright'"); return r.call(this, ime, ...a); };
-     require("./scripts/meritve/meri-hitrost.cjs");`,
+     require(${JSON.stringify(path.join(ROOT, "scripts/meritve/meri-hitrost.cjs"))});`,
   ]);
   assert.equal(r.status, 0, r.stderr);
 });
