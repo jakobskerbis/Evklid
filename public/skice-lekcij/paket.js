@@ -8,16 +8,13 @@ export function kljucSkice(kljuc) {
   return m && { paket: m[1], ime: m[2] };
 }
 
-/** slike.html ali tisk.html → { skupno: skupni prelivi in oblike (<svg><defs>), slike: Map ime → HTML }. */
+/** slike.html ali tisk.html → { skupno: skupni prelivi in oblike (<svg><defs> pred prvo predlogo), slike: Map ime → HTML }. */
 export function razcleniPaket(html) {
-  const slike = new Map();
-  const ostanek = String(html)
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<template id="([a-z0-9-]+)">([\s\S]*?)<\/template>/g, (_, ime, telo) => {
-      slike.set(ime, telo.trim());
-      return "";
-    });
-  return { skupno: ostanek.trim(), slike };
+  const s = String(html);
+  const slike = new Map([...s.matchAll(/<template id="([a-z0-9-]+)">([\s\S]*?)<\/template>/g)].map((m) => [m[1], m[2].trim()]));
+  const glava = s.split("<template ", 1)[0];
+  const zacetek = glava.indexOf("<svg");
+  return { skupno: zacetek < 0 ? "" : glava.slice(zacetek).trim(), slike };
 }
 
 const LIGHT_DARK = /light-dark\(((?:[^(),]|\([^()]*\))+),((?:[^()]|\([^()]*\))+)\)/g;

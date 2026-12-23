@@ -24,17 +24,23 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 // Datoteke paketa v pomnilniku; znova le, ko se datoteka spremeni (kot lekcije: server/vsebina/textbook.js readLesson).
 const datoteke = new Map();
 function beri(pot, obdelaj = (s) => s) {
-  let mtime;
+  let fd;
   try {
-    mtime = fs.statSync(pot).mtimeMs;
+    fd = fs.openSync(pot, "r");
   } catch {
     return null;
   }
-  const prej = datoteke.get(pot);
-  if (prej?.mtime === mtime) return prej.v;
-  const v = obdelaj(fs.readFileSync(pot, "utf8"));
-  datoteke.set(pot, { mtime, v });
-  return v;
+  // Čas in vsebina iz iste odprte datoteke: zamenjava med branjem ne more shraniti nove vsebine pod starim časom.
+  try {
+    const mtime = fs.fstatSync(fd).mtimeMs;
+    const prej = datoteke.get(pot);
+    if (prej?.mtime === mtime) return prej.v;
+    const v = obdelaj(fs.readFileSync(fd, "utf8"));
+    datoteke.set(pot, { mtime, v });
+    return v;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 const paket = (ime, datoteka) => beri(path.join(SKICE_DIR, ime, datoteka), razcleniPaket);
 
