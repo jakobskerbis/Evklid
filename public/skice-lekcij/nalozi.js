@@ -65,48 +65,73 @@ async function ozivi(fig) {
 
 // Ko se skice naložijo z zamikom, mesto branja obdržimo sami, v vseh brskalnikih enako: Safari nima overflow-anchor,
 // sidro Chromiuma pa je lahko prav opis, ki ga skica zamenja (zato ga ta čas izklopimo). En opazovalec in eno sidro
-// (prvi vidni odstavek ali skica), da se popravek ne sešteje. Lego sidra merimo v vsebini (neodvisno od drsenja), zato
-// učenčevega pomika ne razveljavimo.
+// (prvi odstavek ali skica, ki je viden vsaj do polovice), da se popravek ne sešteje. Lego sidra merimo v vsebini
+// (neodvisno od drsenja), zato učenčevega pomika ne razveljavimo; po pomiku sidro izberemo znova.
 let varuje = null;
 function drziMesto(skice) {
   if (!skice.length) return;
-  if (varuje) return skice.forEach((f) => varuje.observe(f));
+  if (varuje?.(skice)) return;
   let drsi = skice[0].parentElement;
   while (drsi && !(drsi.scrollHeight > drsi.clientHeight && /auto|scroll/.test(getComputedStyle(drsi).overflowY))) drsi = drsi.parentElement;
   drsi ||= document.scrollingElement;
-  const vrh = drsi === document.scrollingElement ? 0 : drsi.getBoundingClientRect().top;
-  const sidro = [...drsi.querySelectorAll(".skica-lekcije, p, li, h1, h2, h3, h4, table")].find(
-    (x) => !x.parentElement.closest(".skica-lekcije") && x.getBoundingClientRect().height && x.getBoundingClientRect().bottom > vrh,
-  );
+  const izberi = () => {
+    const vrh = drsi === document.scrollingElement ? 0 : drsi.getBoundingClientRect().top;
+    return [...drsi.querySelectorAll(".skica-lekcije, p, li, h1, h2, h3, h4, table")].find((x) => {
+      const r = x.getBoundingClientRect();
+      return !x.parentElement.closest(".skica-lekcije") && r.height && (r.top + r.bottom) / 2 > vrh;
+    });
+  };
+  let sidro = izberi();
   if (!sidro) return;
   const lega = () => sidro.getBoundingClientRect().top + drsi.scrollTop;
   let prej = lega();
   const sidranje = drsi.style.overflowAnchor;
   drsi.style.overflowAnchor = "none";
+  const popravi = () => {
+    const d = lega() - prej;
+    if (d) drsi.scrollTop += d;
+    prej += d;
+  };
+  const pomik = () => {
+    if (!sidro.isConnected) return;
+    popravi();
+    sidro = izberi() || sidro;
+    prej = lega();
+  };
+  const vir = drsi === document.scrollingElement ? document : drsi;
+  vir.addEventListener("scroll", pomik, { passive: true });
+  let ura = 0;
   const konec = () => {
+    clearTimeout(ura);
+    vir.removeEventListener("scroll", pomik);
     ro.disconnect();
-    if (varuje !== ro) return;
     varuje = null;
     drsi.style.overflowAnchor = sidranje;
   };
   const ro = new ResizeObserver(() => {
     if (!sidro.isConnected) return konec(); // učenec je medtem odprl drugo lekcijo
-    const zdaj = lega();
-    drsi.scrollTop += zdaj - prej;
-    prej = zdaj;
+    popravi();
   });
-  skice.forEach((f) => ro.observe(f));
-  varuje = ro;
-  setTimeout(konec, 5000); // koda se prenese in gibljive skice se dorišejo
+  varuje = (nove) => {
+    if (!sidro.isConnected) return konec(), false; // druga lekcija: novo sidro
+    nove.forEach((f) => ro.observe(f));
+    clearTimeout(ura);
+    ura = setTimeout(konec, 5000); // koda se prenese in gibljive skice se dorišejo
+    return true;
+  };
+  varuje(skice);
 }
 
 /** Povezava se je vrnila: nenaložene skice v odprti lekciji naložimo znova. */
 export async function poVrnitvi() {
   const cakajo = () => [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")];
-  drziMesto(cakajo().filter((f) => f.getClientRects().length));
-  await oziviSkice(document);
+  const poskus = () => {
+    drziMesto(cakajo().filter((f) => f.getClientRects().length));
+    return oziviSkice(document);
+  };
+  await poskus();
   // Poskus se je lahko obesil na star prenos, ki je odpovedal šele zdaj: še en, nov.
-  if (cakajo().length) await oziviSkice(document);
+  if (cakajo().length) await poskus();
 }
 if (typeof window !== "undefined") window.addEventListener("online", poVrnitvi);
 
