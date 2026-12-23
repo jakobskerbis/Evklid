@@ -4681,6 +4681,8 @@
   "child.create": "Crea profilo",
   "reset.saved": "Password modificata",
   "reset.newLink": "Invia un nuovo link",
+  "reset.expired": "Il link è scaduto o è già stato usato. Richiedine uno nuovo.",
+  "child.intro": "Ogni studente ha il proprio profilo con percorso di studio e progressi.",
   "birth.missing": "Inserisci la tua data di nascita. Serve per verificare se puoi creare l'account da solo o se deve crearlo un genitore.",
   "birth.enter": "Inserisci una data di nascita valida.",
   "birth.underAge": "Grazie. Poiché hai meno di {age} anni, i pagamenti ora passano da un genitore o tutore. Mostragli la pagina per i genitori, dove si spiega cos'è questa app e quali dati conserviamo.",

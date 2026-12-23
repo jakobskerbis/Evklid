@@ -4715,6 +4715,8 @@
   "child.create": "Izradi profil",
   "reset.saved": "Lozinka je promijenjena",
   "reset.newLink": "Pošalji novu poveznicu",
+  "reset.expired": "Poveznica je istekla ili je već iskorištena. Zatraži novu.",
+  "child.intro": "Svaki učenik ili student ima svoj profil s putem učenja i napretkom.",
   "birth.missing": "Upiši svoj datum rođenja. Po njemu provjeravamo možeš li sam otvoriti račun ili ga otvara roditelj.",
   "birth.enter": "Upiši ispravan datum rođenja.",
   "birth.underAge": "Hvala. Budući da si mlađi ili mlađa od {age} godina, plaćanja sada idu preko roditelja ili skrbnika. Pokaži mu stranicu za roditelje, gdje piše što je ova aplikacija i koje podatke čuvamo.",

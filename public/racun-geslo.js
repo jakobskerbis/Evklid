@@ -2,6 +2,7 @@
 import { t } from "./i18n-zasloni.js";
 import { icon } from "./icons.js";
 import { $, api, bindLinks, bindPasswordToggle, busy, continueFlow, esc, goAuth, lossList, lossOf, shell, showError, toast } from "./account.js";
+import { zaslonZamenjan } from "./racun-ux.js";
 
 export function renderForgot() {
   shell(`
@@ -63,6 +64,7 @@ export function renderReset(token) {
     $('#auth-form button[type="submit"]').textContent = t("reset.saveDelete");
     $('#auth-form button[type="submit"]').className = "danger";
     $("#reset-cancel").hidden = false;
+    zaslonZamenjan(); // drugi dotik dvojnega dotika ne potrdi pravkar pokazanega izbrisa
   };
   loss.then(warn);
   $("#reset-cancel").addEventListener("click", () => goAuth("login"));
@@ -73,14 +75,16 @@ export function renderReset(token) {
     busy(f, true);
     try {
       // Oddaja pred odgovorom strežnika: najprej opozorilo, shrani šele naslednji klik.
+      // Ali je bilo opozorilo na zaslonu ob kliku (odgovor, ki pride med čakanjem, ga pokaže šele zdaj).
+      const videno = warned;
       const d = await loss;
-      if (d && !warned) return busy(f, false), warn(d);
+      if (d && !videno) return busy(f, false), warn(d);
       await api("/api/auth/reset", { method: "POST", body: { token, password: f.password.value } });
       toast(`${t("reset.saved")} ✓`);
       await continueFlow();
     } catch (err) {
       busy(f, false);
-      showError(f, err);
+      showError(f, err.data?.code === "povezava_potekla" ? { message: t("reset.expired") } : err);
     }
   });
 }

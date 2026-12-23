@@ -4905,6 +4905,8 @@ export default {
   "child.create": "Ustvari profil",
   "reset.saved": "Geslo je spremenjeno",
   "reset.newLink": "Pošlji novo povezavo",
+  "reset.expired": "Povezava je potekla ali je že uporabljena. Zahtevaj novo.",
+  "child.intro": "Vsak učenec, dijak ali študent ima svoj profil z učno potjo in napredkom.",
   "birth.missing": "Vpiši svoj datum rojstva. Z njim preverimo, ali lahko račun ustvariš sam ali ga ustvari starš.",
   "birth.enter": "Vpiši pravi datum rojstva.",
   "birth.underAge": "Hvala. Ker si mlajši ali mlajša od {age} let, plačila zdaj potekajo prek starša ali skrbnika. Pokaži mu stran za starše, kjer piše, kaj je ta aplikacija in katere podatke hranimo.",

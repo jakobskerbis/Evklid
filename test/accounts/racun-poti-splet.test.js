@@ -100,3 +100,74 @@ test("Nazaj z registracije na stran vabila pokaže kartico, datum se ne prelomi"
     await p.goto(base + "/vabilo");
     await p.waitForSelector("#vab-create");
   }));
+
+const OSNUTEK = (p) => p.evaluate(() => sessionStorage.getItem("evklid.registracija"));
+test("osnutek registracije ne ostane po zavrnitvi zaradi starosti, prijavi in odjavi, niti v obrazcu starša", ui, () =>
+  telefon(async (p, base) => {
+    const f = p.locator("#auth-form");
+    const vpisi = async (datum) => {
+      await f.locator('[name="birth_date"]').waitFor();
+      await f.locator('[name="name"]').fill("Miha");
+      await f.locator('[name="email"]').fill("miha@primer.si");
+      await f.locator('[name="birth_date"]').fill(datum);
+    };
+    await p.goto(base + "/#registracija");
+    await vpisi("2017-05-05");
+    assert.match(await OSNUTEK(p), /miha@primer/);
+    await f.locator('[name="password"]').fill("geslo12345");
+    for (const box of await f.locator('input[type="checkbox"][required]').all()) await box.check();
+    await f.locator('button[type="submit"]').tap();
+    await p.waitForSelector("#ask-parent");
+    assert.equal(await OSNUTEK(p), null, "po »Vprašaj starše«");
+    // Starš v istem zavihku: tudi osnutek, ki bi ostal, ne gre v njegov obrazec.
+    await p.evaluate(() => sessionStorage.setItem("evklid.registracija", '{"email":"miha@primer.si","birth_date":"2017-05-05"}'));
+    await p.goto(base + "/?starsi=1&ime=Miha#registracija");
+    await f.locator('[name="birth_date"]').waitFor();
+    assert.equal(await f.locator('[name="email"]').inputValue(), "");
+    assert.equal(await f.locator('[name="birth_date"]').inputValue(), "");
+    // Prijava v obstoječ račun.
+    const r = await fetch(base + "/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "ana@primer.si", password: "geslo12345", accept_privacy: true, accept_terms: true, birth_date: "1990-03-03" }) });
+    assert.ok(r.ok);
+    await vpisi("1991-01-01");
+    await p.tap('.auth-links [data-go="login"]');
+    await p.waitForFunction(() => !document.querySelector('#auth-form [name="birth_date"]'));
+    await f.locator('[name="email"]').fill("ana@primer.si");
+    await f.locator('[name="password"]').fill("geslo12345");
+    await f.locator('button[type="submit"]').tap();
+    await p.waitForSelector("#child-form");
+    assert.equal(await OSNUTEK(p), null, "po prijavi");
+    await p.evaluate(() => sessionStorage.setItem("evklid.registracija", "{}"));
+    await p.tap("#add-child-logout");
+    await p.waitForFunction(() => sessionStorage.getItem("evklid.registracija") === null);
+  }));
+
+test("»Novo geslo«: počasen odgovor o izbrisu ne prehiti opozorila; modul, ki se ne naloži, ima »Poskusi znova«", ui, () =>
+  telefon(async (p, base) => {
+    let shrani = 0;
+    await p.route("**/api/auth/reset", async (r) => {
+      if (!r.request().postDataJSON().check) return shrani++, r.fulfill({ json: { ok: true } });
+      await new Promise((ok) => setTimeout(ok, 1200));
+      await r.fulfill({ json: { drop: { profiles: 1 } } });
+    });
+    let prvic = true;
+    await p.route("**/racun-geslo.js*", (r) => (prvic ? ((prvic = false), r.abort()) : r.continue()));
+    await p.goto(base + "/?reset=zeton-123");
+    await p.tap("#geslo-znova");
+    await p.fill("#reset-password", "novogeslo1");
+    await p.tap('#auth-form button[type="submit"]');
+    await p.waitForSelector("#reset-loss:not([hidden])");
+    await p.waitForTimeout(700);
+    assert.equal(shrani, 0, "najprej opozorilo");
+    await p.tap('#auth-form button[type="submit"]');
+    await p.waitForTimeout(300);
+    assert.equal(shrani, 1);
+  }));
+
+test("»Pozabljeno geslo« po neposredni povezavi: vpisan e-naslov ostane, ko pride stanje računa", ui, () =>
+  telefon(async (p, base) => {
+    await p.route("**/api/account/status", async (r) => (await new Promise((ok) => setTimeout(ok, 1500)), r.continue()));
+    await p.goto(base + "/#pozabljeno-geslo");
+    await p.fill('#auth-form [name="email"]', "ana@primer.si");
+    await p.waitForTimeout(2200);
+    assert.equal(await p.inputValue('#auth-form [name="email"]'), "ana@primer.si");
+  }));

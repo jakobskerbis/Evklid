@@ -460,6 +460,7 @@ async function initAccount0({ onReady }) {
   if (parentInvite) {
     store.set("evklid_invite_name", (q.get("ime") || "").slice(0, 40) || null);
     store.set(AGE_BLOCK, null);
+    osnutek.pobrisi(); // podatki otroka, ki je račun poskusil ustvariti sam, ne gredo v obrazec starša
   }
   const reset = q.get("reset");
   const verifyToken = q.get("verify");
@@ -470,7 +471,7 @@ async function initAccount0({ onReady }) {
   // Poizvedbo umaknemo iz naslova, sidro pa ostane (#753): /?vir=pilot#registracija odpre registracijo, ne pristajalne strani.
   // Oznako vira je public/vir.js shranil že ob uvozu, preden pridemo sem.
   if (q.toString()) history.replaceState(null, "", location.pathname + location.hash);
-  // Vrnitev s Stripa v istem oknu (splet): stanje se osvezi spodaj, zapis nakupa ni več potreben (public/pay-ui.js).
+  // Vrnitev s Stripa v istem oknu (splet): stanje se osveži spodaj, zapis nakupa ni več potreben (public/pay-ui.js).
   if (billing) clearCheckout();
   watchReturnFromPay({ api, onSynced: refreshAfterPay });
   if (verified === "1") toast("E-naslov je potrjen ✓");
@@ -584,9 +585,15 @@ const AUTH_HASH = { "#prijava": "login", "#registracija": "register", "#pozablje
 const hashMode = () => AUTH_HASH[location.hash] || null;
 const hashOf = (mode) => Object.keys(AUTH_HASH).find((h) => AUTH_HASH[h] === mode) || "";
 // »Pozabljeno geslo« in »Novo geslo« (public/racun-geslo.js): redka zaslona, zato nista del prvega nalaganja.
-const zasloniGesla = (fn) => import("./racun-geslo.js").then(fn, () => toast(t("off.noConnection")));
+// Neuspeh pokaže zaslon s »Poskusi znova« (?r= kot naloziRacun): žetona iz e-pošte tedaj v naslovu ni več.
+let gesloN = 0;
+const zasloniGesla = (fn) =>
+  (gesloN++ ? import(`./racun-geslo.js?r=${gesloN}`) : import("./racun-geslo.js")).then(fn, () => {
+    shell(`<div class="card"><p role="alert">${esc(t("off.noConnection"))}</p><button type="button" class="primary" id="geslo-znova">${esc(t("task.retry"))}</button></div>`);
+    $("#geslo-znova").addEventListener("click", () => zasloniGesla(fn));
+  });
 const renderAuthMode = (mode) => {
-  const r = mode === "forgot" ? zasloniGesla((m) => hashMode() === mode && m.renderForgot()) : renderLogin(mode);
+  const r = mode === "forgot" ? zasloniGesla((m) => hashMode() === mode && (m.renderForgot(), (prikazan = mode))) : renderLogin(mode);
   prikazan = mode;
   return r;
 };
@@ -804,7 +811,7 @@ function renderLogin(mode = "login") {
     </form>
     <p class="auth-links">
       ${mode === "login"
-        ? `${esc(t("mob.noAccount"))} <a href="#" data-go="register">${esc(t("auth.registerLink"))}</a> · <a href="#" data-go="forgot">${esc(t("mob.forgot"))}</a>`
+        ? `${esc(t("mob.noAccount"))} <a href="#" data-go="register">${esc(t("auth.registerLink"))}</a></p><p class="auth-links"><a href="#" data-go="forgot">${esc(t("mob.forgot"))}</a>`
         : `${esc(t("land.haveAccount"))} <a href="#" data-go="login">${esc(t("mob.signIn"))}</a>`}
     </p>
     <p class="auth-links"><a href="#" data-go="landing">${esc(t("land.what"))}</a></p>`);
@@ -826,6 +833,7 @@ function renderLogin(mode = "login") {
     try {
       if (mode === "login") {
         await api("/api/auth/login", { method: "POST", body: { email: f.email.value, password: f.password.value } });
+        osnutek.pobrisi();
       } else {
         // Vrsto kode določi strežnik (signupCodeKind). Koda vabila s strani /vabilo (že preverjena) gre vedno v polje
         // invite kot v #819, tudi če je v vrstici aktivacijska koda iz ?koda= ali jo je uporabnik spremenil (pregled #834);
@@ -864,6 +872,7 @@ function renderLogin(mode = "login") {
     } catch (err) {
       if (err.data?.under_age) {
         store.set(AGE_BLOCK, String(Date.now()));
+        osnutek.pobrisi(); // ime, e-naslov in datum rojstva otroka ne ostanejo v napravi
         return renderAskParent(err.data.min_age);
       }
       if (err.data?.birth_date) err = { message: t("birth.missing") };
@@ -1353,7 +1362,7 @@ async function renderAddChild() {
   shell(`
     <h1>${esc(t("child.create"))}</h1>
     ${obvestilo.html()}
-    <p class="muted">Vsak učenec, dijak ali študent ima svoj profil z učno potjo in napredkom. Za otroke, mlajše od 15 let, je potrebno soglasje starša.</p>
+    <p class="muted">${esc(t("child.intro"))} Za otroke, mlajše od 15 let, je potrebno soglasje starša.</p>
     ${status?.parent && !status.parent.verified && !status.parent.guest ? `<p class="muted">${esc(t("verify.laterNote"))}${status.parent.minor ? "" : ` ${esc(t("verify.laterNoteChild"))}`}</p>` : ""}
     ${childForm(acc.consent_text, programs, acc.children?.length > 0)}
     <p class="auth-links"><a href="#" id="add-child-logout">${esc(t("pm.logout"))}</a></p>`);
