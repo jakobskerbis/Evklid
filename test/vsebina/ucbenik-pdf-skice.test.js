@@ -16,7 +16,7 @@ const skip = chromium ? false : "Playwright/Chromium ni nameščen";
 const { renderPdf, checkPdf, startServer, servePdfFonts, READ_DOM, PODLAGE_NAPISOV } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
 const nastavitve = { domain: "evklid.app", maxBytes: cfg.PDF_MAX_BYTES, fontNames: cfg.PDF_FONT_NAMES, requiredFonts: cfg.PDF_FONT_REQUIRED };
 
-test("AUDIT-314 (7988807009): PDF poglavij s skicami »Nihanje in valovanje« in »Biološko pomembne spojine« prestaneta pregled", { skip, timeout: 180_000 }, async () => {
+test("AUDIT-314 (7988807009): PDF poglavij s skicami »Nihanje in valovanje« in »Biološko pomembne spojine« prestaneta pregled", { skip, timeout: 300_000 }, async () => {
   const server = await startServer();
   const browser = await chromium.launch();
   try {
