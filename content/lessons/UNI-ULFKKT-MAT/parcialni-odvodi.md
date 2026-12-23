@@ -59,11 +59,11 @@ $$z = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b).$$
 
 $$\mathrm{d}f = \frac{\partial f}{\partial x}\,\mathrm{d}x + \frac{\partial f}{\partial y}\,\mathrm{d}y.$$
 
-Za majhne spremembe $\Delta x$, $\Delta y$ je $\Delta f \approx f_x\,\Delta x + f_y\,\Delta y$. Ocena **največje absolutne napake** rezultata iz napak meritev $\Delta x$, $\Delta y$ je
+Za majhne spremembe $\Delta x$, $\Delta y$ je $\Delta f \approx f_x\,\Delta x + f_y\,\Delta y$. Ocena **največje absolutne napake** rezultata iz napak meritev $\Delta x$, $\Delta y$ je v tem (prvem) približku
 
 $$\Delta f \le |f_x|\,\Delta x + |f_y|\,\Delta y.$$
 
-Za produkte in kvociente potenc, $f = Cx^my^n$, iz tega sledi pravilo za relativne napake: $\frac{\Delta f}{|f|} \le |m|\frac{\Delta x}{|x|} + |n|\frac{\Delta y}{|y|}$.
+Za produkte in kvociente potenc, $f = Cx^my^n$, iz tega v istem približku sledi pravilo za relativne napake: $\frac{\Delta f}{|f|} \le |m|\frac{\Delta x}{|x|} + |n|\frac{\Delta y}{|y|}$.
 
 **6. Gradient in smerni odvod.** **Gradient** funkcije $f$ je vektor parcialnih odvodov:
 
@@ -187,7 +187,7 @@ $\dfrac{\mathrm{d}p}{\mathrm{d}t} = \dfrac{\partial p}{\partial T}\dfrac{\mathrm
 - Parcialni odvod $\partial f/\partial x$: odvajamo po $x$, druge spremenljivke so konstante; geometrijsko naklon grafa v smeri osi $x$.
 - Schwarz: pri zveznih mešanih odvodih je $f_{xy} = f_{yx}$.
 - Diferenciabilnost: $f(a + h, b + k) = f(a, b) + f_xh + f_yk + o(\sqrt{h^2 + k^2})$; zadostuje, da sta parcialna odvoda zvezna. Tangentna ravnina $z = f + f_x(x - a) + f_y(y - b)$.
-- Totalni diferencial $\mathrm{d}f = f_x\,\mathrm{d}x + f_y\,\mathrm{d}y$; največja napaka $\Delta f \le |f_x|\Delta x + |f_y|\Delta y$.
+- Totalni diferencial $\mathrm{d}f = f_x\,\mathrm{d}x + f_y\,\mathrm{d}y$; največja napaka v prvem približku $\Delta f \le |f_x|\Delta x + |f_y|\Delta y$.
 - Gradient $\nabla f = (f_x, f_y)$: smer najhitrejšega naraščanja, pravokoten na nivojnice; smerni odvod $\nabla f \cdot \vec{u}$, $|\vec{u}| = 1$.
 - Verižno pravilo: $\dfrac{\mathrm{d}z}{\mathrm{d}t} = f_x\dot{x} + f_y\dot{y}$; implicitno $y' = -F_x/F_y$.
 

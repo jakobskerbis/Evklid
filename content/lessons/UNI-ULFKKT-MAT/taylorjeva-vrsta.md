@@ -202,7 +202,7 @@ $$|R| = \sum_{k=m}^{\infty} \frac{2x^{2k+1}}{2k+1} \le \frac{2x^{2m+1}}{2m+1}\su
 7. Seštejemo štiri člene: $\frac23 \approx 0{,}6666667$, $\frac{2}{81} \approx 0{,}0246914$, $\frac{2}{1215} \approx 0{,}0016461$, $\frac{2}{15\,309} \approx 0{,}0001306$.
 8. Vsota: $0{,}6666667 + 0{,}0246914 + 0{,}0016461 + 0{,}0001306 = 0{,}6931348$.
 9. Ker so vsi izpuščeni členi pozitivni, je prava vrednost med $0{,}6931348$ in $0{,}6931348 + 0{,}0000127$. Preizkus: $\ln 2 \approx 0{,}6931472$.
-10. Odgovor: $f(x) = 2\sum_{k=0}^{\infty} \frac{x^{2k+1}}{2k+1}$ na $(-1, 1)$; štirje členi pri $x = \frac13$ dajo $\ln 2 \approx 0{,}69313$ z napako pod $1{,}3 \cdot 10^{-5}$. Vrsta iz točke 6 Razlage bi za isto natančnost potrebovala okoli $10\,000$ členov.
+10. Odgovor: $f(x) = 2\sum_{k=0}^{\infty} \frac{x^{2k+1}}{2k+1}$ na $(-1, 1)$; štirje členi pri $x = \frac13$ dajo $\ln 2 \approx 0{,}69313$ z napako pod $1{,}3 \cdot 10^{-5}$. Vrsta iz točke 6 Razlage bi za isto natančnost potrebovala skoraj $40\,000$ členov.
 
 ### Primer 4 – zdaj ti
 
