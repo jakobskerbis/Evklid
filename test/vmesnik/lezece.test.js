@@ -403,16 +403,16 @@ test("ležeč telefon 844 × 390: okno ustnega spraševanja je levo od tipkovnic
   });
 });
 
-// Klepet kot spodnji list (mehurček nad učbenikom): list je bil čez vso širino, tipkovnica desno je prekrila polje za
-// pisanje in »Pošlji« (polje 375–682 px, tipkovnica od 371 px).
-test("ležeč telefon 844 × 390: klepet v spodnjem listu ima polje in »Pošlji« levo od tipkovnice", opts, async () => {
+// Klepet iz mehurčka nad učbenikom: čez cel zaslon (od 22. 12. 2026, UX-124; prej spodnji list z ~48 px za sporočila).
+// Tipkovnica desno ne sme prekriti polja za pisanje in »Pošlji« (prej polje 375–682 px, tipkovnica od 371 px).
+test("ležeč telefon 844 × 390: klepet iz mehurčka je čez cel zaslon in ima polje in »Pošlji« levo od tipkovnice", opts, async () => {
   await withApp(async (base) => {
     const { ctx, p, errors } = await phone(base, L);
     await p.evaluate(() => window.evklid.showView("textbook"));
     await p.waitForSelector("#chat-bubble:not([hidden])");
     await p.waitForTimeout(600);
     await p.click("#chat-bubble .cb-main");
-    await p.waitForSelector(".okno-sheet #input", { state: "visible" });
+    await p.waitForSelector("#view-chat:not(.in-okno) #input", { state: "visible" });
     await p.locator("#input").tap();
     await p.waitForSelector(".tk:not([hidden])");
     await p.waitForTimeout(400);
