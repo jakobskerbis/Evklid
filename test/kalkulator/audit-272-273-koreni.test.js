@@ -61,7 +61,7 @@ test("AUDIT-273: raven rep (tanh, logistična, x/√(x² + 1)) nima izmišljenih
 
 test("AUDIT-301: rešitev tik pod 1 (acos, asin, √) se najde in izpiše z dovolj mesti", () => {
   for (const [t, prav, izpis] of [
-    ["acos(x)=0.00001", Math.cos(1e-5), "0{,}9999999999"],
+    ["acos(x)=0.00001", Math.cos(1e-5), "0{,}99999999995"],
     ["sqrt(1-x)=0.00001", 1 - 1e-10, "0{,}9999999999"],
     ["acos(x)=0.001", Math.cos(1e-3), "0{,}9999995"],
     ["asin(x)=pi/2-10^(-7)", Math.cos(1e-7), "0{,}99999999999999"],
@@ -175,6 +175,17 @@ test("AUDIT-272 pregled 2: kandidat nekaj ulp od skoka ni rešitev", () => {
   assert.equal(resitve("ceil(x)=x^2-1").length, 1);
   assert.ok(blizu(resitve("ceil(x)=x^2-1")[0], Math.sqrt(3)));
   assert.equal(resitve("ceil(x)-atan(x)=1").length, 1);
+});
+
+// tretji pregled 23. 12.: skok pri necelem številu, zelo majhna desna stran
+test("AUDIT-272 pregled 3: skok pri necelem številu in zelo majhna desna stran", () => {
+  for (const t of ["floor(2*x)*x=3", "floor(2*x)*x=10", "ceil(2*x)*x=1"])
+    assert.deepEqual(resitve(t), [], t);
+  assert.deepEqual(resitve("sign(x-0.5)*x=0.5"), [-0.5]);
+  assert.deepEqual(resitve("round(x)*x=3"), [1.5]);
+  assert.ok(blizu(resitve("e^x=1e-300")[0], Math.log(1e-300)));
+  assert.ok(blizu(resitve("e^x=1e-310")[0], -713.801378828, 1e-9));
+  assert.equal(resitve("e^(-x^2)=1e-300").length, 2);
 });
 
 test("AUDIT-273 pregled: neenačbe na ravnem repu", () => {

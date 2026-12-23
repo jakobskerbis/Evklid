@@ -155,8 +155,9 @@ export function jeNicla(f, x) {
     if (nb.length) s = Math.max(s, Math.min(...nb));
   }
   if (!(Math.abs(y) < 1e-7 * s)) return false;
-  // podkoračitev: F in sosednji vrednosti pod 10⁻²⁹⁰ (e^(5 − x) − x·e^(−x) pri 745) ne povedo ničesar o ničli
-  if (y !== 0 && Math.max(Math.abs(a), Math.abs(b)) < 1e-290) return false;
+  // globoka podkoračitev: sosednji vrednosti pod 10⁻³¹⁸ imata le nekaj bitov (e^(5 − x) − x·e^(−x) pri 745) in ne povesta
+  // ničesar o ničli; eˣ = 10⁻³¹⁰ (sosednji 10⁻³¹³) pa ima pravo rešitev
+  if (y !== 0 && Math.max(Math.abs(a), Math.abs(b)) < 1e-318) return false;
   // menjava predznaka ali rob definicijskega območja
   if (fin(a) && fin(b) && Math.sign(a) * Math.sign(b) < 0 && zvezna(f, x, 1e-3))
     return true;
@@ -291,7 +292,7 @@ export function blizjaNicla(f, x) {
         else v = c;
       }
       const r = Math.abs(f(u)) <= Math.abs(f(v)) ? u : v;
-      if (!obSkoku(f, r, Math.round(r)) && jeNicla(f, r)) return r;
+      if (!obSkoku(f, r, x) && jeNicla(f, r)) return r; // x je točka skoka (floor(2x) · x = 3 pri 1,5)
     }
   }
   return null;
