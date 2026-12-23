@@ -36,6 +36,8 @@ test("Vadnica: vse tipke so na zaslonu pri 320, 360 in 390 px", opts, async () =
       await p.setViewportSize({ width, height: 740 });
       const cez = () => p.evaluate(() => [...document.querySelectorAll("body > .tk .tk-k, body > .tk .tk-hide")].filter((x) => x.checkVisibility() && x.getBoundingClientRect().right > innerWidth).map((x) => x.textContent.trim() || x.getAttribute("aria-label")));
       assert.deepEqual(await cez(), [], `${width} px`);
+      // Vsi zavihki (123, ABC, f(x), Σ) so vidni celi; krajši je raje napis dejanja.
+      assert.ok(await p.evaluate(() => ((l) => l.scrollWidth <= l.clientWidth + 1)(document.querySelector("body > .tk .tk-tablist"))), `zavihki pri ${width} px`);
     }
   } finally {
     await ctx.close();

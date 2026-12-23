@@ -102,7 +102,7 @@ test("a/b za številom: število gre v števec, kazalec v imenovalec (UX-168)", 
   assert.equal(ab("^(5)", 3).value, "^((5)/())", "v oklepaju potence");
   assert.equal(ab("3+4 cm", 3).value, "3+(4)/() cm");
   // mešano število ali nov člen (presledek), del potence, indeksa, korena, spremenljivke, starega ulomka ali decimalke
-  for (const v of ["", "2 ", "x", "x^5", "a_5", "√5", "x2", "x²5", "1/5", "(3)5", "1.000,5", "5,", "2x", "1 000", "12\u00a0500", "x^-5", "10^−5"]) assert.equal(ab(v), null, v);
+  for (const v of ["", "2 ", "x", "x^5", "a_5", "√5", "x2", "x²5", "1/5", "(3)5", "1.000,5", "5,", "2x", "1 000", "12\u00a0500", "x^-5", "10^−5", "1 000,5", "x^-2,5"]) assert.equal(ab(v), null, v);
   assert.equal(steviloVStevec("5", 0, 1, "(@)/()"), null, "izbrano besedilo gre v števec kot doslej (applyTemplate)");
   assert.equal(steviloVStevec("5", 1, 1, "√(@)"), null);
   assert.equal(ab("5", 1, 5), null, "ni prostora");
@@ -112,7 +112,7 @@ test("a/b za številom: število gre v števec, kazalec v imenovalec (UX-168)", 
 test("⌫ po pomotni a/b vrne število (UX-168)", () => {
   assert.deepEqual(steviloIzUlomka("(12)/()", 6), { text: "12", start: 0, end: 7 });
   assert.deepEqual(steviloIzUlomka("x = -(2,5)/() cm", 12), { text: "2,5", start: 5, end: 13 });
-  for (const [v, p] of [["(12)/()", 3], ["(12)/(5)", 7], ["()/()", 4], ["(x+1)/()", 7], ["(12)/(", 6]]) assert.equal(steviloIzUlomka(v, p), null, v);
+  for (const [v, p] of [["(12)/()", 3], ["(12)/(5)", 7], ["()/()", 4], ["(x+1)/()", 7], ["(12)/(", 6], ["x(5)/()", 6], ["x²(5)/()", 7], ["x^2(5)/()", 8], ["√(5)/()", 6]]) assert.equal(steviloIzUlomka(v, p), null, v);
 });
 
 test("tipka = je pri roki (j, 18. 11.): druga predloga v Inštruktorju, v 123 pri matematiki zgoraj; ≠ in x ostaneta", () => {

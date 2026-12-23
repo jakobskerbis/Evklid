@@ -37,7 +37,8 @@
    dodatne višine. Napis se ob ozkem zaslonu skrajša, ikona ostane. */
 .tk-dejanja { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }
 .tk-tabs .tk-k.dej { flex: 0 1 auto; min-width: 0; max-width: 170px; min-height: 32px; height: 32px; padding: 0 10px; gap: 5px; display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 999px; }
-.tk-tabs .tk-k.dej > span { overflow: hidden; text-overflow: ellipsis; }
+.tk-tabs .tk-k.dej > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 380px) { .tk-tabs { gap: 2px; } .tk-tabs .tk-tab { padding-inline: 6px; } .tk-tabs .tk-hide { min-width: 40px; padding-inline: 4px; } .tk-tabs .tk-k.dej { padding: 0 7px; } }
 .tk-tabs .tk-k.dej svg.i { flex: none; width: 16px; height: 16px; }
 .tk-ctx { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-height: 32px; padding: 0 2px; }
 .tk-ctx::-webkit-scrollbar { display: none; }
@@ -50,7 +51,7 @@
 .tk-chip.unit { border-color: var(--accent); color: var(--accent); min-height: 40px; }
 .tk-ctx.words .tk-chip { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tk-tabs { display: flex; align-items: center; gap: 4px; min-height: 36px; }
-.tk-tablist { display: flex; gap: 3px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tk-tablist { display: flex; gap: 3px; flex: 1 0 auto; max-width: calc(100% - 48px); overflow-x: auto; scrollbar-width: none; }
 .tk-tab, .tk-hide { border: 0; background: none; color: var(--tk-dim); font: 800 0.84rem var(--font); min-height: 36px; padding: 4px 11px; border-radius: var(--radius-sm); cursor: pointer; box-shadow: none; flex: none; }
 /* izbrana plast: tudi črta spodaj, ne samo barva (v temnih zgodovinskih slogih je ozadje skoraj enako plošči) */
 .tk-tab.on { background: var(--surface); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent), 0 var(--press) 0 var(--tk-fn); }

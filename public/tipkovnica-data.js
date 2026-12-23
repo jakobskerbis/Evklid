@@ -278,7 +278,7 @@ export function steviloVStevec(value, start, end, ins, maxLength = -1) {
   if (ins !== "(@)/()" || start !== end) return null;
   const v = String(value ?? "");
   const pred = v.slice(0, start);
-  if (/\d[ \u00a0\u202f]\d{3}$/.test(pred) || /[\^_][-−]\d+$/.test(pred)) return null; // tisočice »1 000«, potenca »x^-5«
+  if (/(?:\d[ \u00a0\u202f]\d{3}|[\^_][-−]\d+)(?:[.,]\d+)?$/.test(pred)) return null; // tisočice »1 000«, potenca »x^-5«
   const n = /(?:^|[^\p{L}\p{N}\p{M}_^√∛⁻/).,'′])(\d+(?:[.,]\d+)?)$/u.exec(pred)?.[1];
   if (!n) return null;
   const text = `(${n})/()`;
@@ -287,10 +287,10 @@ export function steviloVStevec(value, start, end, ins, maxLength = -1) {
   return { value: v.slice(0, from) + text + v.slice(start), caret: from + text.length - 1, text, start: from };
 }
 
-/** ⌫ v praznem imenovalcu »(12)/(|)« vrne število 12 (a/b po pomoti); null drugje. */
+/** ⌫ v praznem imenovalcu »(12)/(|)« vrne število 12 (a/b po pomoti); null drugje, tudi za x²(5)/() (brez oklepaja x²5). */
 export function steviloIzUlomka(value, pos) {
   const v = String(value ?? "");
-  const m = v[pos] === ")" && /\((\d+(?:[.,]\d+)?)\)\/\($/.exec(v.slice(0, pos));
+  const m = v[pos] === ")" && /(?<![\p{L}\p{N}\p{M}_^√∛⁻).,'′]|[\^_][-−])\((\d+(?:[.,]\d+)?)\)\/\($/u.exec(v.slice(0, pos));
   return m ? { text: m[1], start: m.index, end: pos + 1 } : null;
 }
 
