@@ -1,6 +1,6 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
-import { brezMenjave, veljaNaOdseku } from "./dotiki-poli.js";
+import { dotik, sodiPol, veljaNaOdseku } from "./dotiki-poli.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -464,7 +464,9 @@ function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
   const pts = [];
   const add = (x) => {
     x = clean(x);
-    if (!pts.some((p) => near(p, x, 1e-8))) pts.push(x);
+    const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
+    if (q === undefined) pts.push(x);
+    return q ?? x;
   };
   const h = (b - a) / n;
   const val = (x) => {
@@ -510,10 +512,12 @@ function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
       }
       add((lo + hi) / 2);
     } else if (!full) {
-      // dotikališče (dvojna ničla) ali sodi pol (AUDIT-271, le za neenačbe: poles je seznam)
-      const t = brezMenjave(val, x0, x1, h, ym, y0, y1, !!poles);
-      if (t) add(t.x), t.pol && poles.push(clean(t.x));
+      const r = dotik(val, x0, x1, h, ym, y0, y1); // morda dotikališče (dvojna ničla)
+      if (r !== null) add(r);
     }
+    // sodi pol (AUDIT-271), le za neenačbe (poles je seznam); tudi kadar je ob njem ničla (1/x² > 10⁴)
+    const p = poles && !full ? sodiPol(val, x0, x1, h, ym, y0, y1) : null;
+    if (p !== null) poles.push(add(p));
     ym = y0;
     x0 = x1;
     y0 = y1;

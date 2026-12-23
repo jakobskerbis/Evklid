@@ -23,6 +23,12 @@ const PRIMERI = [
   ["1/abs(x)>1", [[-1, false, 0, false], [0, false, 1, false]]],
   ["ln(x^2)<0", [[-1, false, 0, false], [0, false, 1, false]]],
   ["1/(x^2-1)^2>0", [[-I, false, -1, false], [-1, false, 1, false], [1, false, I, false]]],
+  // ničli sta en korak mreže (0,01) od pola: sosednja vzorca imata drug predznak (pregled #1644)
+  ["1/x^2>10000", [[-0.01, false, 0, false], [0, false, 0.01, false]]],
+  ["ln(abs(x))+5<0", [[-Math.exp(-5), false, 0, false], [0, false, Math.exp(-5), false]]],
+  // hitro nihanje ni pol (pregled #1644: prej izključen x ≈ ±96,2567)
+  ["cos(65.21x)+2>0", [[-I, false, I, false]]],
+  ["cos(64.5x)>-2", [[-I, false, I, false]]],
 ];
 
 const blizu = (a, b) => (a === b ? true : Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)));
@@ -44,6 +50,10 @@ test("AUDIT-271: pol pri iracionalnem številu in v trigonometrični neenačbi",
   const a = analyze("1/(x-sqrt(2))^2>1", { vars: {}, comma: true }).intervals;
   assert.equal(a.length, 2, opis(a));
   assert.ok(blizu(a[0].hi, Math.SQRT2) && blizu(a[1].lo, Math.SQRT2) && !a[0].hiIn && !a[1].loIn, opis(a));
+  // pol √2 med ničlama √2 ± 0,005 (daleč od pola je |f| večja kot ob njem)
+  const b = analyze("1/(x-sqrt(2))^2>40000", { vars: {}, comma: true }).intervals;
+  assert.equal(b.length, 2, opis(b));
+  assert.ok(blizu(b[0].hi, Math.SQRT2) && blizu(b[1].lo, Math.SQRT2), opis(b));
   // tg² x > 1 na eni periodi: (π/4; π/2) ∪ (π/2; 3π/4) ∪ (5π/4; 3π/2) ∪ (3π/2; 7π/4); prej je manjkal del okoli π/2
   const t = analyze("tan(x)^2>1", { vars: {}, comma: true });
   const meje = t.intervals.flatMap((iv) => [iv.lo, iv.hi]).map((x) => x / Math.PI);
