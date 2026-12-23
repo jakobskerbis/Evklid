@@ -174,6 +174,7 @@ Stolpec P je prioriteta: P1 = blokira opravilo ali izgubi vnos, P2 = moti ali je
 | UX-189 | P3, rešeno 23. 12. (PR F) | Testna različica | Razprt seznam »Kaj še ne deluje« ostane na vsakem naslednjem pogledu (pol telefona) | drugi krog pregleda 23. 12. | 390 × 844 | Ob odhodu na drug pogled se zloži | `test/vmesnik/telefon-drugi-krog-splet.test.js` ali posnetek |
 | UX-190 | P3, rešeno 23. 12. (PR F) | Učna pot, telefon | Med prvo in drugo vrsto bližnjic je dvojni razmik | drugi krog pregleda 23. 12. | 390 × 844 | Enak razmik 8 px | `test/vmesnik/telefon-drugi-krog-splet.test.js` ali posnetek |
 | UX-191 | P3 | Evklidova pola, šibke točke | Kdor si povsod da 0 ali manj kot polovico točk, šteje kot da je rešitve le bral, zato se šibke teme ne zapišejo (enako prej pri »Imam prav«) | pregled PR F 23. 12. | pola, povsod 0 | – | Strežnik (`weaknesses.js` `grading`) loči izbrano 0 od neocenjenega dela |
+| UX-192 | P2, rešeno 23. 12. (PR J) | Evklidova tipkovnica, telefon | Dotik polja, preden se tipkovnica naloži (počasen telefon, takoj po odprtju), da polju fokus, tipkovnica pa se ne odpre do naslednjega dotika | preizkus UX-146 na CI 23. 12. | 360 × 740, 4× počasnejši procesor: 5 od 6 | – | `public/tipkovnica-lena.js` si dotik zapomni, tipkovnico naloži takoj in jo odpre. Test: `test/vmesnik/tipkovnica-zgodnji-dotik.test.js` |
 
 ## 2b. Sistematični obhod 22. 12. 2026
 
