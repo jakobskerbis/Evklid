@@ -42,9 +42,9 @@ function pozeni(skripta, datoteke, env = {}) {
   fs.mkdirSync(path.join(d, "test/pomoc"), { recursive: true });
   fs.mkdirSync(path.join(d, "scripts/preverjanje"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "scripts/preverjanje/padli-testi.mjs"), path.join(d, "scripts/preverjanje/padli-testi.mjs"));
-  const vstopne = Object.keys(datoteke).filter((f) => f.endsWith(".test.js"));
+  const vstopne = Object.keys(datoteke).filter((f) => /\.test\.m?js$/.test(f));
   for (const s of ["scripts/razdeli-teste.mjs", "scripts/preverjanje/navidezni-datumi.mjs"]) fs.writeFileSync(path.join(d, s), `console.log(${JSON.stringify(vstopne.join(" "))});\n`);
-  for (const [f, koda] of Object.entries(datoteke)) fs.writeFileSync(path.join(d, f), PREAMBULA + koda);
+  for (const [f, koda] of Object.entries(datoteke)) fs.writeFileSync(path.join(d, f), f.endsWith(".mjs") ? koda : PREAMBULA + koda);
   const cisto = { ...process.env, TEST_ZASTAVICE: "--test-timeout=60000 --test-force-exit", GITHUB_OUTPUT: path.join(d, "izhod"), GITHUB_STEP_SUMMARY: path.join(d, "povzetek"), ...env };
   delete cisto.NODE_TEST_CONTEXT; // sicer notranji node --test poroča zunanjemu
   delete cisto.NAVIDEZNO;
@@ -98,11 +98,14 @@ test("AUDIT-307: nočni datumi primerjajo teste, ne le datotek (komentar 7891996
   assert.equal(nedatumska.status, 0, nedatumska.izpis);
   assert.equal(nedatumska.povzetek, "");
   // datumska napaka zunaj testov ob trajnem padcu v isti datoteki (pregled #1641)
-  for (const koda of [`throw new Error("vrh");`, "process.exit(1);", `require("node:test").after(() => { throw new Error("kljuka"); });`]) {
+  for (const koda of [`throw new Error("vrh");`, "process.exit(1);", `setTimeout(() => process.kill(process.pid, "SIGKILL"), 400); test("caka", () => new Promise((r) => setTimeout(r, 3000)));`, `require("node:test").after(() => { throw new Error("kljuka"); });`]) {
     const zunaj = tek({ "test/a.test.js": `trajni(); if (process.env.NAVIDEZNO) { ${koda} }` });
     assert.equal(zunaj.status, 1, koda + zunaj.izpis);
     assert.match(zunaj.povzetek, /test\/a\.test\.js \(napaka zunaj testov\)/, koda);
   }
+  const modul = tek({ "test/a.test.mjs": `import { test } from "node:test"; test("trajni", () => { throw new Error("vedno"); }); if (process.env.NAVIDEZNO) throw new Error("vrh");` });
+  assert.equal(modul.status, 1, modul.izpis);
+  assert.match(modul.povzetek, /test\/a\.test\.mjs \(napaka zunaj testov\)/);
   for (const koda of [`throw new Error("vrh");`, `process.kill(process.pid, "SIGKILL");`]) {
     const vedno = tek({ "test/a.test.js": `trajni(); ${koda}` });
     assert.equal(vedno.status, 0, koda + vedno.izpis);
@@ -141,4 +144,13 @@ test("AUDIT-307: padec kljuke, napaka ob nalaganju, izhod procesa, časovna meja
   );
   assert.equal(r.status, 0, r.izpis);
   assert.deepEqual(r.izpis.trim().split("\n"), ["test/izhod.test.js", "test/kljuka.test.js", "test/nalaganje.test.js", "test/skupina.test.js", "test/visi.test.js"]);
+});
+
+test("AUDIT-307: dolgo poročilo je popolno tudi z --test-force-exit, padec na koncu ne izgine (pregled #1641)", { skip }, () => {
+  const veliko = `for (let i = 0; i < 400; i++) test("t" + i + "x".repeat(200), () => {});`;
+  for (const konec of [`require("node:test").after(() => { throw new Error("kljuka"); });`, "trajni();"]) {
+    const r = pozeni(testiKorak(), { "test/a.test.js": konec.startsWith("require") ? konec + veliko : veliko + konec });
+    assert.notEqual(r.status, 0, konec);
+    assert.match(r.izpis, /^# pass 400$|^# pass 401$/m, konec);
+  }
 });

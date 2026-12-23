@@ -1,8 +1,8 @@
 // Padli testi za ponovitev v testi.yml in datumi-nocni.yml. Prej jih je bral grep iz izpisa TAP: »location« testa iz
 // uvožene pomožne datoteke ne kaže na *.test.js, zato se je ponovila le druga (nestabilna) datoteka in je bil posel
 // zelen kljub trajnemu padcu. Zdaj trije viri:
-// - --import tega modula: vsak proces testne datoteke ob koncu zapiše svojo izhodno kodo v $PADLI_ZAPIS (--test-force-exit
-//   lahko odreže konec poročila, izhodne kode pa ne);
+// - --import tega modula: vsak proces testne datoteke ob koncu zapiše svojo izhodno kodo v $PADLI_ZAPIS (tudi
+//   kadar --test-force-exit odreže konec poročila);
 // - poročevalec node:test (--test-reporter): padli in uspeli testi z mestom definicije;
 // - potrditev: test iz pomožne datoteke velja za popravljenega šele, ko v ponovitvi res uspe (napačno izbrana datoteka
 //   za ponovitev zato ne more dati zelenega izida).
@@ -26,6 +26,8 @@ if (isMainThread && process.env.NODE_TEST_CONTEXT && process.env.PADLI_ZAPIS) {
   process.on("exit", (koda) => zapisi({ koda }));
   // Napaka zunaj testov (npr. na vrhu datoteke) nima svoje vrstice v poročilu, kadar v isti datoteki pade še kak test.
   process.on("uncaughtExceptionMonitor", () => zapisi({ napaka: true }));
+  // --test-force-exit konča proces, preden cev do starša sprejme vse poročilo; ob sprotnem pisanju se vrstice ne izgubijo.
+  process.stdout._handle?.setBlocking?.(true);
 }
 
 export default async function* porocevalec(vir) {
@@ -46,8 +48,10 @@ export function preberi(porocilo, izhodi, datoteke) {
   const seznam = new Map(datoteke.map((f) => [path.resolve(f), f]));
   const padle = new Set(), padci = new Map(), uspehi = new Map(), cele = new Map();
   const zunajTestov = (f) => cele.set(f, (cele.get(f) || 0) + 1);
+  const koncane = new Set(); // proces, ki ga konča signal, izhodne kode ne zapiše
   for (const z of vrstice(izhodi)) {
     const f = seznam.get(z.datoteka);
+    if (f && z.koda !== undefined) koncane.add(f);
     if (f && z.koda) padle.add(f);
     if (f && z.napaka) zunajTestov(f);
   }
@@ -65,6 +69,7 @@ export function preberi(porocilo, izhodi, datoteke) {
     const k = JSON.stringify([z.datoteka, z.vrstica, z.stolpec, z.ime]);
     m.set(k, (m.get(k) || 0) + 1);
   }
+  for (const f of padle) if (!koncane.has(f)) zunajTestov(f);
   if (!konec) throw new Error("poročilo ni popolno (tek se ni končal)");
   return { datoteke: [...padle].sort(), padci, uspehi, cele };
 }
