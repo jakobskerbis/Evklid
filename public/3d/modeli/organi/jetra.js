@@ -1,4 +1,4 @@
-// Jetra z žolčnikom v 3D (»Organi v 3D«): model iz Z-Anatomy (CC BY-SA 4.0), deli in besedila v ../organi-3d/jetra.json.
+// Jetra z žolčnikom v 3D (»Organi v 3D«): lastna geometrija Evklid (scripts/atlas/jetra56, CC BY-SA 4.0), deli in besedila v ../organi-3d/jetra.json.
 // Gradi ga skupni graditelj organov iz GLB (public/3d/organ.js, docs/3d.md »Organi iz GLB«).
 export const info = {
   id: "organ-jetra",
