@@ -415,7 +415,13 @@ theorem spektralni_2 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) (
   have p := prav A h l m v w hv hw
   ⟨p.1, prest A v w, by rw [h], p.2.2.1, p.2.2.2.1, p.2.2.2.2 hlm⟩
 
-example := spektralni_2 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) 1 2 0 0 (by simp) (by simp) (by norm_num)
+/-- pomozno -/
+theorem spz : (!![5, 2; 2, 2] : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = !![5, 2; 2, 2] ∧
+    (!![5, 2; 2, 2] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ ![2, 1] = (6 : ℝ) • ![2, 1] ∧
+    (!![5, 2; 2, 2] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ ![1, -2] = (1 : ℝ) • ![1, -2] := by
+  refine ⟨by ext i j; fin_cases i <;> fin_cases j <;> rfl, ?_, ?_⟩ <;> rw [mv2, sm2, en2] <;> norm_num
+
+example := spektralni_2 _ spz.1 6 1 _ _ spz.2.1 spz.2.2 (by norm_num)
 
 /-- Spektralni izrek, točka 1 z dokazom.
 trditev: UNI-UMFS-LA/kvadratne-forme#spektralni-1
@@ -1027,7 +1033,7 @@ theorem n2_1 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) :
     ∃ (Q : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ), Qᵀ * Q = 1 ∧ (∀ i, A *ᵥ Q.col i = d i • Q.col i) ∧ Qᵀ * A * Q = diagonal d :=
   ⟨(povzetek_2 A h).1, fun l m v w hv hw hh => (prav A h l m v w hv hw).2.2.2.2 hh, (povzetek_2 A h).2⟩
 
-example := (n2_1 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)).2.1 1 1 0 0 (by simp) (by simp)
+example := (n2_1 _ spz.1).2.1 6 1 _ _ spz.2.1 spz.2.2 (by norm_num)
 
 /-- Naloga 2, realnost.
 trditev: UNI-UMFS-LA/kvadratne-forme#n2-2
@@ -1049,7 +1055,7 @@ theorem n2_3 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) (l m : �
     (hw : A *ᵥ w = m • w) : l * (v ⬝ᵥ w) = (A *ᵥ v) ⬝ᵥ w ∧ (A *ᵥ v) ⬝ᵥ w = v ⬝ᵥ (A *ᵥ w) ∧ v ⬝ᵥ (A *ᵥ w) = m * (v ⬝ᵥ w) ∧
     (l - m) * (v ⬝ᵥ w) = 0 ∧ (l ≠ m → v ⬝ᵥ w = 0) := prav A h l m v w hv hw
 
-example := (n2_3 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) 1 1 0 0 (by simp) (by simp))
+example := (n2_3 _ spz.1 6 1 _ _ spz.2.1 spz.2.2).2.2.2.2 (by norm_num)
 
 /-- Naloga 2, definitnost (⇒).
 trditev: UNI-UMFS-LA/kvadratne-forme#n2-4

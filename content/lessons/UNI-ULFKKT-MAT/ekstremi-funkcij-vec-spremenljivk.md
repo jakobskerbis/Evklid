@@ -94,7 +94,7 @@ Ker se smemo gibati le vzdolž krivulje $g = 0$. Dovolj je, da se $f$ v smeri ta
 
 Točke, kjer je $\nabla g = 0$, moramo zato pregledati posebej. Pri več spremenljivkah in več pogojih $g_1 = 0, \dots, g_m = 0$ uvedemo po en multiplikator za vsak pogoj: $\nabla f = \lambda_1 \nabla g_1 + \dots + \lambda_m \nabla g_m$.
 
-**7. Globalni ekstremi na zaprti omejeni množici.** **Weierstrassov izrek:** naj bo $D \subset \mathbb{R}^n$ zaprta in omejena, $f$ pa zvezna na $D$; potem $f$ na $D$ zavzame največjo in najmanjšo vrednost. Iščemo ju takole: (1) stacionarne točke v notranjosti $D$ (in točke, kjer parcialni odvod ne obstaja), (2) vezane ekstreme na robu $D$ (z Lagrangeovo metodo ali parametrizacijo roba), (3) oglišča roba, če obstajajo. Med vsemi dobljenimi vrednostmi izberemo največjo in najmanjšo. Hessejeve matrike tu ne potrebujemo.
+**7. Globalni ekstremi na zaprti omejeni množici.** **Weierstrassov izrek:** naj bo $D \subset \mathbb{R}^n$ zaprta in omejena, $f$ pa zvezna na $D$; potem $f$ na $D$ zavzame največjo in najmanjšo vrednost. Iščemo ju takole: (1) stacionarne točke v notranjosti $D$, (2) vezane ekstreme na robu $D$ (z Lagrangeovo metodo ali parametrizacijo roba), (3) oglišča roba, če obstajajo, (4) točke v notranjosti in na robu, kjer kak parcialni odvod ne obstaja. Med vsemi dobljenimi vrednostmi izberemo največjo in najmanjšo. Hessejeve matrike tu ne potrebujemo.
 
 ## Rešeni primeri
 
@@ -202,12 +202,12 @@ $D = 4 \cdot 2 - 2^2 = 4 > 0$ in $N_{xx} = 4 > 0$, zato je v $(-1, 4)$ minimum. 
 
 ## Povzetek
 
-- Stacionarna točka: $\nabla f = 0$. Če v notranji točki obstajata parcialna odvoda, je ekstrem lahko le v stacionarni točki; obratno ne velja (sedlo).
+- Stacionarna točka: $\nabla f = 0$. Če v notranji točki z ekstremom obstajata oba parcialna odvoda, je ta točka stacionarna; obratno ne velja (sedlo).
 - Hessejeva matrika $H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix}$, $D = f_{xx}f_{yy} - f_{xy}^2$.
 - $D > 0$, $f_{xx} > 0$: minimum; $D > 0$, $f_{xx} < 0$: maksimum; $D < 0$: sedlo; $D = 0$: test ne odloči.
 - Pri $n$ spremenljivkah: pozitivno (negativno) definitna $H$ pomeni minimum (maksimum); Sylvestrov kriterij.
 - Vezani ekstremi: $L = f - \lambda g$, sistem $\nabla f = \lambda \nabla g$, $g = 0$; gradienta sta vzporedna.
-- Globalni ekstremi na zaprti omejeni množici: notranje stacionarne točke, rob in oglišča, nato primerjava vrednosti.
+- Globalni ekstremi na zaprti omejeni množici: notranje stacionarne točke, rob, oglišča in točke brez parcialnega odvoda, nato primerjava vrednosti.
 
 ## Za izpit
 

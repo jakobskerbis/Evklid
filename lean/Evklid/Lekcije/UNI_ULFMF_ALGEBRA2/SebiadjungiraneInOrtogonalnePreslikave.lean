@@ -459,6 +459,12 @@ besedilo: »Preslikava $A$ je **sebiadjungirana**, če je $A^* = A$, torej $\lan
 theorem sebiadjungirana {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
     (∀ x y : Fin n → ℝ, (A *ᵥ x) ⬝ᵥ y = x ⬝ᵥ (A *ᵥ y)) ↔ Aᵀ = A := seb_iff A
 
+/-- Pomožno: priča z neničelnima lastnima vektorjema za lastni vrednosti 1 in 2.
+pomozno -/
+theorem prica12 : (!![1, 0; 0, 2] : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = !![1, 0; 0, 2] ∧ !![1, 0; 0, 2] *ᵥ ![(1 : ℝ), 0] = (1 : ℝ) • ![1, 0] ∧
+    !![1, 0; 0, 2] *ᵥ ![(0 : ℝ), 1] = (2 : ℝ) • ![0, 1] :=
+  ⟨by ext i j; fin_cases i <;> fin_cases j <;> rfl, by rw [mv2, sm2]; norm_num, by rw [mv2, sm2]; norm_num⟩
+
 /-- Lastne vrednosti so realne, lastna vektorja za različni lastni vrednosti sta pravokotna.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#dve-lastnosti
 besedilo: »Prvič: vse lastne vrednosti so **realne**, tudi če dovolimo kompleksne (dokaz je v »Drugače: Bolj natančno«). Drugič: lastna vektorja za **različni** lastni vrednosti sta **pravokotna**« -/
@@ -468,7 +474,7 @@ theorem dve_lastnosti {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : JeSeb A) :
   have h' := (seb_iff A).1 h
   exact ⟨fun l z hz h1 => (kompl A h' l z hz h1).2.2.2.2.2.2.2, fun l m x y hx hy hh => (prav A h' l m x y hx hy).2.2.2.2 hh⟩
 
-example := (dve_lastnosti (1 : Matrix (Fin 2) (Fin 2) ℝ) (by intro x y; simp)).2 1 1 0 0 (by simp) (by simp)
+example := (dve_lastnosti _ ((seb_iff _).2 prica12.1)).2 1 2 _ _ prica12.2.1 prica12.2.2 (by norm_num)
 
 /-- Veriga enakosti v dokazu pravokotnosti.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#veriga
@@ -478,7 +484,7 @@ theorem veriga {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : JeSeb A) (l m : �
   have p := prav A ((seb_iff A).1 h) l m x y hx hy
   ⟨p.1, p.2.1, p.2.2.1⟩
 
-example := veriga (1 : Matrix (Fin 2) (Fin 2) ℝ) (by intro x y; simp) 1 1 0 0 (by simp) (by simp)
+example := veriga _ ((seb_iff _).2 prica12.1) 1 2 _ _ prica12.2.1 prica12.2.2
 
 /-- Sklep dokaza pravokotnosti.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#sklep
@@ -488,7 +494,7 @@ theorem sklep {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : JeSeb A) (l m : �
   have p := prav A ((seb_iff A).1 h) l m x y hx hy
   ⟨p.2.2.2.1, p.2.2.2.2 hlm⟩
 
-example := sklep (1 : Matrix (Fin 2) (Fin 2) ℝ) (by intro x y; simp) 1 2 0 0 (by simp) (by simp) (by norm_num)
+example := sklep _ ((seb_iff _).2 prica12.1) 1 2 _ _ prica12.2.1 prica12.2.2 (by norm_num)
 
 /-- Spektralni izrek na splošnem prostoru.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#spektralni-izrek
@@ -990,7 +996,7 @@ theorem povzetek_3 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) :
     ∀ (l m : ℝ) (x y : Fin n → ℝ), A *ᵥ x = l • x → A *ᵥ y = m • y → l ≠ m → x ⬝ᵥ y = 0 :=
   dve_lastnosti A ((seb_iff A).2 h)
 
-example := (povzetek_3 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)).2 1 1 0 0 (by simp) (by simp)
+example := (povzetek_3 _ prica12.1).2 1 2 _ _ prica12.2.1 prica12.2.2 (by norm_num)
 
 /-- Povzetek: spektralni izrek.
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#povzetek-4
@@ -1242,7 +1248,7 @@ theorem n2_5 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) (l m : �
   have p := prav A h l m x y hx hy
   ⟨p.1, p.2.1, p.2.2.1, p.2.2.2.1, p.2.2.2.2 hlm⟩
 
-example := n2_5 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp) 1 2 0 0 (by simp) (by simp) (by norm_num)
+example := n2_5 _ prica12.1 1 2 _ _ prica12.2.1 prica12.2.2 (by norm_num)
 
 /-- Naloga 2 (c).
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#n2-6
@@ -1571,7 +1577,7 @@ theorem kviz_3 {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : Aᵀ = A) : (∀ 
     ∀ (l m : ℝ) (x y : Fin n → ℝ), A *ᵥ x = l • x → A *ᵥ y = m • y → (l - m) * (x ⬝ᵥ y) = 0 :=
   ⟨(seb_iff A).2 h, fun l m x y hx hy => (prav A h l m x y hx hy).2.2.2.1⟩
 
-example := (kviz_3 (1 : Matrix (Fin 2) (Fin 2) ℝ) (by simp)).2 1 1 0 0 (by simp) (by simp)
+example := (kviz_3 _ prica12.1).2 1 2 _ _ prica12.2.1 prica12.2.2
 
 /-- Diagonalna matrika ima lastna vektorja (1, 0) in (0, 1).
 trditev: UNI-ULFMF-ALGEBRA2/sebiadjungirane-in-ortogonalne-preslikave#kviz-4a

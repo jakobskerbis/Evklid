@@ -1328,7 +1328,7 @@ example := (zapisi_1.2.2.1 0 []).1 (by simp [dopusten])
 trditev: UNI-ULFMF-DISKRETNA1/rekurzivne-enacbe#zapisi-2
 besedilo: »$w_1 = 3$ (vse tri oznake), $w_2 = 2 \cdot 3 + 2 \cdot 1 = 8$; preizkus: od $9$ parov je prepovedan le »deževno, deževno«. ✓« -/
 theorem zapisi_2 : w 1 = 3 ∧ w 2 = 2 * 3 + 2 * 1 ∧ 2 * 3 + 2 * 1 = 8 ∧
-    ((range 3 ×ˢ range 3).filter fun q => q.1 = 2 ∧ q.2 = 2) = {(2, 2)} ∧ #(range 3 ×ˢ range 3) = 9 := by decide
+    ((range 3 ×ˢ range 3).filter fun q => [q.1, q.2] ∉ zapisi 2) = {(2, 2)} ∧ #(range 3 ×ˢ range 3) = 9 := by decide
 
 /-- Pomožno: kvadrat √3.
 pomozno -/

@@ -220,7 +220,7 @@ theorem slika_kombinacije {U V : Type*} [AddCommGroup U] [Module ℝ U] [AddComm
     (L : U →ₗ[ℝ] V) (b : Fin n → U) (a : Fin n → ℝ) (u : U) (hu : u = ∑ i, a i • b i) : L u = ∑ i, a i • L (b i) := by
   rw [hu, map_sum]; simp only [map_smul]
 
-example := slika_kombinacije (0 : ℝ →ₗ[ℝ] ℝ) (Fin.elim0) Fin.elim0 0 (by simp)
+example := slika_kombinacije (LinearMap.proj 0 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ) (![![1, 0], ![0, 1]]) (![2, 3]) (![2, 3]) (by simp)
 
 /-- Vrtenje ravnine za kot φ. -/
 noncomputable def Vrtenje (f : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos f, -Real.sin f; Real.sin f, Real.cos f]
@@ -986,8 +986,6 @@ theorem naloga2_b : (∀ {U : Type} [AddCommGroup U] [Module ℝ U] [Module.Fini
   have := key L hL
   rw [Module.finrank_fin_fun] at this; omega
 
-example := naloga2_b.1 (0 : (Fin 0 → ℝ) →ₗ[ℝ] (Fin 0 → ℝ)) (Subsingleton.elim _ _)
-
 /-- Matrika preslikave (x₁, x₂, x₃, x₄) ↦ (x₃, x₄, 0, 0). -/
 def E4 : Matrix (Fin 4) (Fin 4) ℝ := !![0, 0, 1, 0; 0, 0, 0, 1; 0, 0, 0, 0; 0, 0, 0, 0]
 
@@ -1028,6 +1026,8 @@ theorem naloga2_b4 : 2 * 2 = 4 ∧ (∀ x : Fin 4 → ℝ, E4.mulVecLin x = ![x 
   · ext y
     rw [h2, Submodule.mem_span_pair]
     simp only [hs, eq_comm]
+
+example := naloga2_b.1 E4.mulVecLin (naloga2_b4.2.2.2.2.1.trans naloga2_b4.2.2.2.2.2.symm)
 
 /-- Naloga 2 (c), prva smer.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#naloga-2-c-1
@@ -1263,8 +1263,19 @@ theorem dokaz_neodvisnost {U V : Type*} [AddCommGroup U] [Module ℝ U] [AddComm
     exact neg_add_cancel _) (Sum.inr j)
   simpa using h3
 
-example := dokaz_neodvisnost (LinearMap.id : ℝ →ₗ[ℝ] ℝ) (Fin.elim0 : Fin 0 → ℝ) (Fin.elim0 : Fin 0 → ℝ) (by simp)
-  linearIndependent_empty_type Fin.elim0 (by simp)
+example := dokaz_neodvisnost (LinearMap.proj 0 : (Fin 2 → ℝ) →ₗ[ℝ] ℝ) (![![0, 1]]) (![![1, 0]]) (by
+  ext x
+  rw [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Submodule.mem_span_singleton, LinearMap.mem_ker]
+  constructor
+  · rintro ⟨t, rfl⟩; simp
+  · intro h; exact ⟨x 1, by ext i; fin_cases i <;> simp_all⟩) (by
+  rw [Fintype.linearIndependent_iff]
+  intro g hg
+  rw [Fintype.sum_sum_type] at hg
+  have h0 := congrFun hg 0
+  have h1 := congrFun hg 1
+  simp at h0 h1
+  rintro (i | i) <;> fin_cases i <;> assumption) 0 (by simp)
 
 /-- Dopolnitev baze jedra da bazo slike.
 trditev: UNI-ULFMF-ALGEBRA1/linearne-preslikave#baza-slike

@@ -1567,11 +1567,11 @@ besedilo: »(a) Zahtevamo $P(X < 500) = \Phi\big(\frac{500 - \mu}{4}\big) = 0{,}
 theorem naloga1_pogoj {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (μ : ℝ)
     (h : Zvezna P X (fnor μ 4)) : P.real {ω | X ω < 500} = Fi ((500 - μ) / 4) ∧ Fi (-2.33) = 1 - Fi 2.33 ∧
     (1 - 0.9901 : ℝ) = 0.0099 ∧ |Fi (-2.33) - 0.01| < 0.0002 ∧
-    ∃ z, |z + 2.33| < 0.005 ∧ (P.real {ω | X ω < 500} = 0.01 ↔ (500 - μ) / 4 = z) := by
+    ∃ z, |z + 2.33| < 0.005 ∧ (∀ y, Fi y = 0.01 ↔ y = z) ∧ (P.real {ω | X ω < 500} = 0.01 ↔ (500 - μ) / 4 = z) := by
   have h1 := n1.1
   have e : P.real {ω | X ω < 500} = Fi ((500 - μ) / 4) := by rw [h.strogo, nor_F (by norm_num) h]
   obtain ⟨z, a, b⟩ := kvantil_001
-  refine ⟨e, Fi_sim _, by norm_num, ?_, z, a, ?_⟩
+  refine ⟨e, Fi_sim _, by norm_num, ?_, z, a, fun y => by rw [← b]; exact Fi_inj.eq_iff, ?_⟩
   · rw [Fi_sim, abs_lt]; constructor <;> linarith
   · rw [e, ← b]; exact Fi_inj.eq_iff
 example := naloga1_pogoj mS _ 500 (zN 500 4 (by norm_num))
@@ -2120,5 +2120,7 @@ theorem kviz_korelacija : ((-0.95) ^ 2 : ℝ) = 0.9025 ∧ |(0.9025 : ℝ) - 0.9
   refine ⟨by norm_num, by rw [abs_lt]; norm_num, fun m x y hx hy => ?_⟩
   rw [rr, koef, div_lt_iff₀ (Real.sqrt_pos.mpr (mul_pos hx hy)), div_lt_iff₀ hx, zero_mul, zero_mul]
 example := kviz_korelacija.2.2 5 gam ab gam_poz.1 gam_poz.2
+
+
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.VerjetnostInStatistika

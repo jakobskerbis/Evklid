@@ -1415,7 +1415,8 @@ theorem n3_2 {A B e₁ e₂ : V} (h : ∃ X, X ∈ Premica A e₁ ∧ X ∈ Prem
   obtain ⟨X, ⟨t, a⟩, s, b⟩ := h
   exact ⟨t, s, a.symm.trans b, by rw [sub_eq_sub_iff_add_eq_add, ← b, a, add_comm]⟩
 
-example := n3_2 (A := 0) (B := 0) (e₁ := 0) (e₂ := 0) ⟨0, ⟨0, by simp⟩, 0, by simp⟩
+example := n3_2 (A := (1, 0, 0)) (B := (0, 0, 1)) (e₁ := (0, 1, 0)) (e₂ := (1, 1, -1))
+  ⟨(1, 1, 0), ⟨1, by norm_num⟩, 1, by norm_num⟩
 
 /-- Pravokotnost na m.
 trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#n3-3
@@ -1537,10 +1538,9 @@ besedilo: »Primer: kot med ravninama $x + y = 1$ in $y + z = 2$. Normali $(1, 1
 theorem kot_60 : dot (1, 1, 0) (0, 1, 1) = 1 ∧ dol (1, 1, 0) = √2 ∧ dol (0, 1, 1) = √2 ∧ cos (kot (1, 1, 0) (0, 1, 1)) = 1 / 2 ∧ kot (1, 1, 0) (0, 1, 1) = 60 * (π / 180) :=
   ⟨k60.1, k60.2.1, k60.2.2.1, k60.2.2.2.1.trans k60.2.2.2.2.1, by rw [k60.2.2.2.2.2]; ring⟩
 
-/-- Premica in ravnina kot premaknjena podprostora; neenoličnost zapisa.
-trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#podprostor
-besedilo: »Premica je množica $\{\vec r_A + t\,\vec e ;\ t \in \mathbb{R}\}$, torej premaknjen enodimenzionalni podprostor $\mathrm{Lin}\{\vec e\}$. Ravnina je premaknjen dvodimenzionalni podprostor $\mathrm{Lin}\{\vec u, \vec v\}$. Zapis ni enoličen: točko lahko izberemo poljubno, smerni vektor pa lahko pomnožimo s poljubnim $\lambda \ne 0$.« -/
-theorem podprostor (A e : V) : Premica A e = (fun v => A + v) '' (Submodule.span ℝ {e} : Set V) ∧ (∀ X ∈ Premica A e, ∀ l : ℝ, l ≠ 0 → Premica A e = Premica X (l • e)) ∧
+/-- Premica in ravnina kot premaknjena podprostora (brez razsežnosti).
+pomozno -/
+theorem podprostor_z (A e : V) : Premica A e = (fun v => A + v) '' (Submodule.span ℝ {e} : Set V) ∧ (∀ X ∈ Premica A e, ∀ l : ℝ, l ≠ 0 → Premica A e = Premica X (l • e)) ∧
     ∀ u v : V, ¬ Vzp u v → Ravnina (kri u v) (dot (kri u v) A) = (fun w => A + w) '' (Submodule.span ℝ {u, v} : Set V) := by
   refine ⟨?_, fun X hX l hl => pr hX hl, fun u v h => ?_⟩
   · ext r
@@ -1559,6 +1559,22 @@ theorem podprostor (A e : V) : Premica A e = (fun v => A + v) '' (Submodule.span
       obtain ⟨s, t, rfl⟩ := Submodule.mem_span_pair.1 hw
       exact ⟨s, t, (add_assoc _ _ _).symm⟩
 
+/-- Premica in ravnina kot premaknjena podprostora; neenoličnost zapisa.
+trditev: UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#podprostor
+besedilo: »Premica je množica $\{\vec r_A + t\,\vec e ;\ t \in \mathbb{R}\}$, torej premaknjen enodimenzionalni podprostor $\mathrm{Lin}\{\vec e\}$. Ravnina je premaknjen dvodimenzionalni podprostor $\mathrm{Lin}\{\vec u, \vec v\}$. Zapis ni enoličen: točko lahko izberemo poljubno, smerni vektor pa lahko pomnožimo s poljubnim $\lambda \ne 0$.« -/
+theorem podprostor (A e : V) : (Premica A e = (fun v => A + v) '' (Submodule.span ℝ {e} : Set V) ∧
+      (e ≠ 0 → Module.finrank ℝ (Submodule.span ℝ {e}) = 1)) ∧
+    (∀ X ∈ Premica A e, ∀ l : ℝ, l ≠ 0 → Premica A e = Premica X (l • e)) ∧
+    ∀ u v : V, ¬ Vzp u v → Ravnina (kri u v) (dot (kri u v) A) = (fun w => A + w) '' (Submodule.span ℝ {u, v} : Set V) ∧
+      Module.finrank ℝ (Submodule.span ℝ {u, v}) = 2 := by
+  refine ⟨⟨(podprostor_z A e).1, fun h => finrank_span_singleton h⟩, (podprostor_z A e).2.1, fun u v h => ⟨(podprostor_z A e).2.2 u v h, ?_⟩⟩
+  have li : LinearIndependent ℝ ![u, v] := LinearIndependent.pair_iff.2 fun s t e => neod h e
+  have r : Set.range ![u, v] = {u, v} := by simp [Matrix.range_cons, Set.pair_comm]
+  have k := finrank_span_eq_card li
+  rw [r] at k
+  simpa using k
+
+example := (podprostor 0 (1, 0, 0)).1.2 (by simp)
 example := (podprostor 0 (1, 0, 0)).2.1 0 ⟨0, by simp⟩ 2 two_ne_zero
 example := (podprostor 0 0).2.2 _ _ mm
 

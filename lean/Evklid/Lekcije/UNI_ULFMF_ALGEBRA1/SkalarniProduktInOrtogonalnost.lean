@@ -185,6 +185,13 @@ pomozno -/
 theorem razvoj (u v : V) (t : ℝ) : 0 ≤ ‖u - t • v‖ ^ 2 ∧ ‖u - t • v‖ ^ 2 = ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2 := by
   refine ⟨sq_nonneg _, ?_⟩
   rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]; ring
+/-- Pomožno: kvadratni polinom ‖u − tv‖² nima dveh različnih realnih ničel.
+pomozno -/
+theorem ena_nicla (u v : V) (hv : v ≠ 0) (s t : ℝ) (hs : ‖u‖ ^ 2 - 2 * s * ⟪u, v⟫_ℝ + s ^ 2 * ‖v‖ ^ 2 = 0)
+    (ht : ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2 = 0) : s = t := by
+  rw [← (razvoj u v s).2, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero] at hs
+  rw [← (razvoj u v t).2, sq_eq_zero_iff, norm_eq_zero, sub_eq_zero] at ht
+  exact smul_left_injective ℝ hv (hs.symm.trans ht)
 /-- Pomožno: trikotniška neenakost s kvadrati.
 pomozno -/
 theorem trik (u v : V) : ‖u + v‖ ^ 2 = ‖u‖ ^ 2 + 2 * ⟪u, v⟫_ℝ + ‖v‖ ^ 2 ∧
@@ -637,7 +644,7 @@ theorem p3_formula_2 (u1 u2 b : V) (h : ⟪u1, u2⟫_ℝ = 0) : ∀ p : V,
   rw [h3, Fin.sum_univ_two] at h2
   exact h2
 
-example := p3_formula_2 (0 : ℝ) 0 1 (by simp)
+example := p3_formula_2 (v2 1 0) (v2 0 1) (v2 1 1) (by rw [ip2]; norm_num)
 
 /-- Primer 3, korak 1.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#p3-1
@@ -691,7 +698,7 @@ theorem p3_7 : ‖v3 1 2 3 - v3 (7 / 3) (2 / 3) (5 / 3)‖ = 4 / 3 * √3 ∧ |4
     have h2 : √(3 : ℝ) < 1.733 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
     rw [abs_lt]; constructor <;> linarith
 
-/-- Formula primera 4: Gram-Schmidt in normiranje za ∫₀¹ p q.
+/-- Formula primera 4: Gram-Schmidtov korak; u₂ je pravokoten na u₁ za ∫₀¹ p q.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#p4-formula
 besedilo: »$u_2 = v_2 - \dfrac{\langle v_2, u_1 \rangle}{\langle u_1, u_1 \rangle} u_1$« -/
 theorem p4_formula (p q : Polynomial ℝ) (hp : p ≠ 0) : ip (q - (ip q p / ip p p) • p) p = 0 := by
@@ -1156,12 +1163,13 @@ theorem disk_pol (A B C : ℝ) (h : ∀ t : ℝ, 0 ≤ A - 2 * t * B + t ^ 2 * C
 /-- Naloga 3: diskriminanta.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#n3-7
 besedilo: »Na desni je kvadratni polinom v $t$ z vodilnim koeficientom $\|v\|^2 > 0$, ki ni nikjer negativen. Zato nima dveh različnih realnih ničel in njegova diskriminanta je $4\langle u, v \rangle^2 - 4\|u\|^2\|v\|^2 \le 0$. Od tod $\langle u, v \rangle^2 \le \|u\|^2\|v\|^2$ in po korenjenju trditev.« -/
-theorem n3_7 (u v : V) (hv : v ≠ 0) : 0 < ‖v‖ ^ 2 ∧ 4 * ⟪u, v⟫_ℝ ^ 2 - 4 * ‖u‖ ^ 2 * ‖v‖ ^ 2 ≤ 0 ∧
+theorem n3_7 (u v : V) (hv : v ≠ 0) : 0 < ‖v‖ ^ 2 ∧ (∀ t : ℝ, 0 ≤ ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2) ∧
+    (∀ s t : ℝ, ‖u‖ ^ 2 - 2 * s * ⟪u, v⟫_ℝ + s ^ 2 * ‖v‖ ^ 2 = 0 → ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2 = 0 → s = t) ∧ 4 * ⟪u, v⟫_ℝ ^ 2 - 4 * ‖u‖ ^ 2 * ‖v‖ ^ 2 ≤ 0 ∧
     ⟪u, v⟫_ℝ ^ 2 ≤ ‖u‖ ^ 2 * ‖v‖ ^ 2 ∧ |⟪u, v⟫_ℝ| ≤ ‖u‖ * ‖v‖ :=
   have h := disk_pol _ _ _ fun t => (razvoj u v t).2 ▸ (razvoj u v t).1
-  ⟨by have := norm_pos_iff.2 hv; positivity, h, by linarith, cs u v⟩
+  ⟨by have := norm_pos_iff.2 hv; positivity, fun t => (razvoj u v t).2 ▸ (razvoj u v t).1, ena_nicla u v hv, h, by linarith, cs u v⟩
 
-example := n3_7 (1 : ℝ) 1 one_ne_zero
+example := (n3_7 (1 : ℝ) 1 one_ne_zero).2.2.1 1 1 (by simp; norm_num) (by simp; norm_num)
 
 /-- Pomožno: diskriminanta je 0 natanko pri u = t₀v.
 pomozno -/
@@ -1228,8 +1236,11 @@ theorem bolj_1 (u v : V) (t : ℝ) : 0 ≤ ‖u - t • v‖ ^ 2 ∧ ‖u - t �
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#bolj-2
 besedilo: »Kvadratni polinom v $t$ je nenegativen, zato nima dveh različnih realnih ničel, zato je diskriminanta $4\langle u, v \rangle^2 - 4\|u\|^2\|v\|^2 \le 0$. Enakost velja natanko tedaj, ko sta $u$ in $v$ linearno odvisna.« -/
 theorem bolj_2 (u v : V) : (∀ t : ℝ, 0 ≤ ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2) ∧
+    (v ≠ 0 → ∀ s t : ℝ, ‖u‖ ^ 2 - 2 * s * ⟪u, v⟫_ℝ + s ^ 2 * ‖v‖ ^ 2 = 0 → ‖u‖ ^ 2 - 2 * t * ⟪u, v⟫_ℝ + t ^ 2 * ‖v‖ ^ 2 = 0 → s = t) ∧
     4 * ⟪u, v⟫_ℝ ^ 2 - 4 * ‖u‖ ^ 2 * ‖v‖ ^ 2 ≤ 0 ∧ (|⟪u, v⟫_ℝ| = ‖u‖ * ‖v‖ ↔ ¬ LinearIndependent ℝ ![u, v]) :=
-  ⟨fun t => (razvoj u v t).2 ▸ (razvoj u v t).1, (disk u v).1, cs_enakost u v⟩
+  ⟨fun t => (razvoj u v t).2 ▸ (razvoj u v t).1, ena_nicla u v, (disk u v).1, cs_enakost u v⟩
+
+example := (bolj_2 (1 : ℝ) 1).2.1 one_ne_zero 1 1 (by simp; norm_num) (by simp; norm_num)
 
 /-- Bolj natančno: trikotniška neenakost.
 trditev: UNI-ULFMF-ALGEBRA1/skalarni-produkt-in-ortogonalnost#bolj-3

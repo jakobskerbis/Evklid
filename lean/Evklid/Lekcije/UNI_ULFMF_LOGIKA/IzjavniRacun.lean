@@ -681,7 +681,7 @@ theorem dno_oblika {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : JeDNO (dno 
   | nil => simp [JeDNO, JeKonjLit, JeLiteral]
   | cons a l ih => exact ⟨konj_dno _ (vrstica_konj a), ih⟩
 
-/-- Disjunktivna normalna oblika vsebuje le ¬, ∧, ∨.
+/-- Literal vsebuje le ¬, ∧, ∨.
 pomozno -/
 theorem samo_literal : ∀ A : Fml V, JeLiteral A → SamoNKD A
   | .var _, _ => trivial
@@ -737,7 +737,7 @@ theorem polna_dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) : ∃ A : Fml 
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#izpit-dno
 besedilo: »zakaj je nabor $\{\neg, \wedge, \vee\}$ poln.« -/
 theorem izpit_dno {n : ℕ} (f : (Fin (n + 1) → Bool) → Bool) :
-    ∃ A : Fml (Fin (n + 1)), SamoNKD A ∧ ∀ v, val v A = f v := ⟨dno f, dno_samo f, val_dno f⟩
+    ∃ A : Fml (Fin (n + 1)), JeDNO A ∧ SamoNKD A ∧ ∀ v, val v A = f v := ⟨dno f, dno_oblika f, dno_samo f, val_dno f⟩
 
 /-- Naloga 3, korak 2: DNO (disjunkcija konjunkcij vrstic z vrednostjo 1) ima dano tabelo in le veznike ¬, ∧, ∨.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#naloga-3-korak-2

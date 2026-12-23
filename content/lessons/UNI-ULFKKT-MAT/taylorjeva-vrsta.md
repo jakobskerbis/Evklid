@@ -113,7 +113,7 @@ $$\binom{\alpha}{n} = \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}, \qqua
 
 $$(1 + x)^\alpha = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots$$
 
-Koeficienti so Taylorjevi, saj je $n$-ti odvod $(1 + x)^\alpha$ v $0$ enak $\alpha(\alpha - 1)\cdots(\alpha - n + 1)$. Če je $\alpha$ naravno število, so koeficienti od $n = \alpha + 1$ naprej enaki $0$ in dobimo znano binomsko formulo, ki velja za vse $x$. Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$, torej je $R = 1$. Dokaz, da vrsta res konvergira k $(1 + x)^\alpha$, je v razdelku Bolj natančno. Najpogostejša primera:
+Koeficienti so Taylorjevi, saj je $n$-ti odvod $(1 + x)^\alpha$ v $0$ enak $\alpha(\alpha - 1)\cdots(\alpha - n + 1)$. Če je $\alpha$ naravno število ali $0$, so koeficienti od $n = \alpha + 1$ naprej enaki $0$ in dobimo znano binomsko formulo, ki velja za vse $x$. Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$, torej je $R = 1$. Dokaz, da vrsta res konvergira k $(1 + x)^\alpha$, je v razdelku Bolj natančno. Najpogostejša primera:
 
 $$\sqrt{1 + x} = 1 + \frac{x}{2} - \frac{x^2}{8} + \frac{x^3}{16} - \dots$$
 
@@ -131,7 +131,7 @@ Kadar vrsta ni alternirajoča in odvodov ne znamo omejiti, ostanek omejimo z geo
 :::premisli
 Za $\ln 2$ imamo vrsto $1 - \frac12 + \frac13 - \dots$. Približno koliko členov potrebuješ za napako pod $10^{-4}$? Kaj to pove o praktični uporabnosti te vrste?
 ---
-Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno pol manjša in zadošča že okoli $5000$). Vrsta konvergira, a obupno počasi, ker je $x = 1$ na robu konvergenčnega intervala. V praksi izberemo točko daleč od roba (Primer 3).
+Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno polovica te meje in zadošča že okoli $5000$ členov). Vrsta konvergira, a obupno počasi, ker je $x = 1$ na robu konvergenčnega intervala. V praksi izberemo točko daleč od roba (Primer 3).
 :::
 
 ## Rešeni primeri
@@ -230,7 +230,7 @@ Koliko je limita?
 ## Pogoste napake
 
 - **»Vrsta konvergira, torej je enaka funkciji.«** Konvergenca vrste in enakost s funkcijo sta dve različni stvari. Pri $\mathrm{e}^{-1/x^2}$ Maclaurinova vrsta konvergira povsod k $0$, funkcija pa ni $0$. Enakost dokažeš z $R_n \to 0$ ali z enoličnostjo, ko vrsto sestaviš iz znanih razvojev.
-- **Razvoj uporabljen zunaj konvergenčnega območja.** $\ln 3 = \ln(1 + 2)$ ni $2 - \frac42 + \frac83 - \dots$: členi $\frac{2^n}{n}$ rastejo in vrsta divergira, čeprav $\ln 3$ obstaja. Za $\ln(1 + x)$ in binomsko vrsto velja $R = 1$; preoblikuj nalogo (npr. $\ln 3 = \ln\frac{1 + 1/2}{1 - 1/2}$).
+- **Razvoj uporabljen zunaj konvergenčnega območja.** $\ln 3 = \ln(1 + 2)$ ni $2 - \frac42 + \frac83 - \dots$: členi $\frac{2^n}{n}$ rastejo in vrsta divergira, čeprav $\ln 3$ obstaja. Za $\ln(1 + x)$ in binomsko vrsto (kadar $\alpha$ ni $0$ ali naravno število) velja $R = 1$; preoblikuj nalogo (npr. $\ln 3 = \ln\frac{1 + 1/2}{1 - 1/2}$).
 - **Pozabljena fakulteta pri branju odvodov.** Iz koeficienta $c_n$ je odvod $f^{(n)}(a) = n!\,c_n$, ne $c_n$. Pri $\mathrm{e}^{-x^2}$ je koeficient pri $x^6$ enak $-\frac16$, šesti odvod pa $-120$.
 - **Napačna substitucija.** Pri $\mathrm{e}^{-x^2}$ vstaviš $u = -x^2$ v **vsak** člen: $\frac{u^2}{2!} = \frac{x^4}{2}$, ne $\frac{-x^4}{2}$ in ne $\frac{x^2}{2}$. Predznak je $(-1)^n$, potenca $x^{2n}$.
 - **Leibnizova ocena, kjer ne velja.** Napaka »prvi izpuščeni člen« velja le za alternirajočo vrsto s padajočimi členi. Pri $\mathrm{e}^{x}$ za $x > 0$ ali pri vrsti iz Primera 3 so vsi členi pozitivni in je prava napaka večja od prvega izpuščenega člena; uporabi Lagrangeovo oceno ali primerjavo z geometrijsko vrsto.
@@ -310,7 +310,7 @@ Pri $\ln(1 + x)$ je slika drugačna: polinomi se funkcije oprijemajo le na $(-1,
 Konvergenčna območja na številski osi (debela črta konvergira, črtkana divergira; poln krožec je vključen rob, prazen izključen ali, pri tretji osi, odvisen od $\alpha$):
 
 :::risba skica
-opis: Tri številske osi z označenima točkama −1 in 1. Prva, za eˣ, sin x in cos x: debela črta po vsej osi, vrsta konvergira za vse x. Druga, za ln(1 + x): debela črta samo med −1 in 1, pri −1 prazen krožec (rob ni vključen), pri 1 poln krožec (rob je vključen); zunaj tega vrsta divergira. Tretja, za (1 + x) na α, kjer α ni naravno število: debela črta med −1 in 1, na obeh robovih prazen krožec, ker je konvergenca v robnih točkah odvisna od α.
+opis: Tri številske osi z označenima točkama −1 in 1. Prva, za eˣ, sin x in cos x: debela črta po vsej osi, vrsta konvergira za vse x. Druga, za ln(1 + x): debela črta samo med −1 in 1, pri −1 prazen krožec (rob ni vključen), pri 1 poln krožec (rob je vključen); zunaj tega vrsta divergira. Tretja, za (1 + x) na α, kjer α ni 0 ali naravno število: debela črta med −1 in 1, na obeh robovih prazen krožec, ker je konvergenca v robnih točkah odvisna od α.
 območje: 0; 0 .. 320; 200
 napis: 10; 184 | e^x, sin x, cos x: vsi x | desno
 črta: 20; 160 -> 300; 160 | debelo modra
@@ -325,7 +325,7 @@ krog: 120; 94 | 4,5 | ozadje
 točka: 200; 94 | | | modra
 napis: 120; 94 | −1 | pod
 napis: 200; 94 | 1 | pod
-napis: 10; 52 | (1 + x)^α, α ni naravno; rob je odvisen od α | desno
+napis: 10; 52 | (1 + x)^α, α ni 0 ali naravno; rob odvisen od α | desno
 črta: 20; 28 -> 300; 28 | črtkano siva
 črta: 120; 28 -> 200; 28 | debelo modra
 krog: 120; 28 | 4,5 | ozadje

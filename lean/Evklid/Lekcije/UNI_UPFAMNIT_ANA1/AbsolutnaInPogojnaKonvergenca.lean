@@ -615,7 +615,7 @@ theorem delne_vsote : (∀ m, A (2 * m) < A (2 * m + 2)) ∧ (∀ m, A (2 * m + 
     rw [sub_self] at this; exact this
 
 /-- pomozno -/
-theorem T_st : |T 3 - 0.8333| < 0.00005 ∧ |T 6 - 0.9262| < 0.00005 ∧ |T 9 - 0.9615| < 0.0001 ∧ |T 30 - 1.0152| < 0.00005 ∧ |T 300000 - 1.0397| < 0.00005 := by
+theorem T_st : |T 3 - 0.8333| < 0.00005 ∧ |T 6 - 0.9262| < 0.00005 ∧ |T 9 - 0.9615| < 0.00005 ∧ |T 30 - 1.0152| < 0.00005 ∧ |T 300000 - 1.0397| < 0.00005 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [show 3 = 3 * 1 by norm_num, T_A]; norm_num [A, al, Finset.sum_range_succ, abs_lt]
   · rw [show 6 = 3 * 2 by norm_num, T_A]; norm_num [A, al, Finset.sum_range_succ, abs_lt]
@@ -634,7 +634,7 @@ theorem T_st : |T 3 - 0.8333| < 0.00005 ∧ |T 6 - 0.9262| < 0.00005 ∧ |T 9 - 
 /-- Druga različica: delne vsote po trojicah in limita 3/2 ln 2.
 trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#druga-razlicica
 besedilo: »Po $1$, $2$, $3$ in $10$ trojicah dobi $0{,}8333$; $0{,}9262$; $0{,}9615$ in $1{,}0152$, po $100\,000$ trojicah pa $1{,}0397$. To je $\frac32 \ln 2$.« -/
-theorem druga_razlicica : (|T 3 - 0.8333| < 0.00005 ∧ |T 6 - 0.9262| < 0.00005 ∧ |T 9 - 0.9615| < 0.0001 ∧ |T 30 - 1.0152| < 0.00005 ∧
+theorem druga_razlicica : (|T 3 - 0.8333| < 0.00005 ∧ |T 6 - 0.9262| < 0.00005 ∧ |T 9 - 0.9615| < 0.00005 ∧ |T 30 - 1.0152| < 0.00005 ∧
     |T 300000 - 1.0397| < 0.00005) ∧ Tendsto T atTop (𝓝 (3 / 2 * log 2)) := ⟨T_st, T_lim.2.2⟩
 
 /-- Harmonična vrsta divergira.
@@ -811,7 +811,7 @@ trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#pozitivni
 besedilo: »Če bi bila vsota pozitivnih členov končna, bi bila končna tudi vsota negativnih (razlika dveh konvergentnih vrst), in potem bi konvergirala tudi $\sum |a_n|$, ki je njuna vsota absolutnih vrednosti. To bi pomenilo absolutno konvergenco.« -/
 theorem pozitivni {a : ℕ → ℝ} (h : K1 a) (hp : K1 fun n => max (a n) 0) : (K1 fun n => max (-a n) 0) ∧ AK a := poz h hp
 
-example := pozitivni (a := fun _ => 0) ⟨0, by simp [V1]⟩ ⟨0, by simp [V1]⟩
+example := pozitivni (absolutna.1 _ ak2) ((primerjalni fun _ _ => ⟨le_max_right _ _, max_le (le_abs_self _) (abs_nonneg _)⟩).1 ak2)
 
 /-! ## Primer 1 -/
 
@@ -1788,7 +1788,7 @@ trditev: UNI-UPFAMNIT-ANA1/absolutna-in-pogojna-konvergenca#kviz-pozitivni
 besedilo: »Če bi pozitivni del konvergiral, bi konvergiral tudi negativni in s tem $\sum|a_n|$; to bi bila absolutna konvergenca.« -/
 theorem kviz_pozitivni {a : ℕ → ℝ} (h : K1 a) (hp : K1 fun n => max (a n) 0) : (K1 fun n => max (-a n) 0) ∧ K1 fun n => |a n| := poz h hp
 
-example := kviz_pozitivni (a := fun _ => 0) ⟨0, by simp [V1]⟩ ⟨0, by simp [V1]⟩
+example := kviz_pozitivni (absolutna.1 _ ak2) ((primerjalni fun _ _ => ⟨le_max_right _ _, max_le (le_abs_self _) (abs_nonneg _)⟩).1 ak2)
 
 /-- pomozno -/
 theorem nesk {f : ℕ → ℝ} (h0 : ∀ n, 0 ≤ f n) (h : ¬ K1 f) : Tendsto (fun n => ∑ k ∈ Finset.range n, f (k + 1)) atTop atTop := by

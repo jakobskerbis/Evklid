@@ -86,13 +86,13 @@ Poglej eksponente napak: približno $10^{-1}$, $10^{-3}$, $10^{-6}$, $10^{-12}$.
 **Konvergenca.** Postopek **konvergira**, če gre $e_n$ proti nič. Kako hitro, pove **red konvergence**: zaporedje $x_n \to r$ konvergira z redom $p \ge 1$, če obstaja konstanta $C > 0$ (pri $p = 1$ še $C < 1$), da gre $\frac{e_{n+1}}{e_n^p}$ proti $C$, ko $n \to \infty$. Dva najpomembnejša primera:
 
 - linearna konvergenca: $e_{n+1} \approx q\, e_n$ z $0 < q < 1$; pri bisekciji se meja napake vsak korak razpolovi, torej $q = \frac{1}{2}$;
-- kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša).
+- kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$.
 
 $$e_{n+1} \approx q\, e_n$$
 
 $$e_{n+1} \approx C\, e_n^2$$
 
-Konstanta je $C = \left|\frac{f''(r)}{2 f'(r)}\right|$; za ploščico $C = \frac{1}{2\sqrt{2}} \approx 0{,}35$. Od kod pride, pove izrek.
+Konstanta je $C = \left|\frac{f''(r)}{2 f'(r)}\right|$; za ploščico $C = \frac{1}{2\sqrt{2}} \approx 0{,}35$. Pri $f''(r) = 0$ je $C = 0$ in je konvergenca še hitrejša. Od kod pride $C$, pove izrek.
 
 **Izrek (lokalna kvadratična konvergenca Newtonove metode).** Naj bo $f$ dvakrat zvezno odvedljiva v okolici ničle $r$ in naj bo $f'(r) \ne 0$. Potem obstaja $\delta > 0$, da za vsak začetni približek z $|x_0 - r| < \delta$ Newtonovo zaporedje konvergira k $r$; če noben približek ni enak $r$, gre $\frac{e_{n+1}}{e_n^2}$ proti $C$.
 
@@ -220,7 +220,7 @@ $f(x_1) \approx 0{,}5875$, $f'(x_1) \approx 22{,}535$, zato $x_2 = x_1 - \frac{f
 
 - Nelinearno enačbo zapišemo kot $f(x) = 0$ in iščemo ničlo $r$.
 - Bisekcija: začni z $[a;\ b]$, kjer $f$ zamenja predznak, in ga razpolavljaj; $L_n = \frac{b-a}{2^n}$. Konvergira vedno (za zvezno $f$), linearno s $q = \frac{1}{2}$.
-- Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Blizu ničle konvergira kvadratično ($e_{n+1} \approx C\,e_n^2$, število pravilnih decimalk se podvoji).
+- Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Blizu ničle z $f'(r) \ne 0$ konvergira kvadratično ($e_{n+1} \approx C\,e_n^2$, število pravilnih decimalk se podvoji).
 - Newton lahko odpove: $f'(x_n) = 0$ ali slab začetek. Varna strategija: bisekcija za začetek, Newton za natančnost.
 - Ustavitev: $L_n < \varepsilon$ oziroma $|x_{n+1} - x_n| < \varepsilon$, plus omejitev števila korakov.
 

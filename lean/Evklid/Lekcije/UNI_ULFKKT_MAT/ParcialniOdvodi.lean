@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/parcialni-odvodi.md
-sha256: b5959ad0d5159921f9e433d2f4280e216ee9d64a4ccefe5526ca85888d437dfb
+sha256: a57af24ef226b68270ad44a8b11482e5fc6a27f9c9f8cd3adc18116b93cc53e5
 Model: funkcija dveh spremenljivk je f : ℝ × ℝ → ℝ; parcialni odvod f_x v (a, b) je odvod funkcije x ↦ f (x, b) v a (`HasDerivAt`), drugi
 odvodi so odvodi prvih. Diferenciabilnost s koeficientoma A, B je `Dif f a b A B` (Fréchetov odvod A·h + B·k); izrek `definicija` pokaže,
 da je to natanko definicija iz lekcije z limito E/√(h² + k²). Smerni odvod je odvod funkcije t ↦ f (a + t u₁, b + t u₂) v 0. Enote so

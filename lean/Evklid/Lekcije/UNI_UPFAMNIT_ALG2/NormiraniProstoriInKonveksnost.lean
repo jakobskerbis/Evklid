@@ -1855,7 +1855,9 @@ theorem kviz_2 : n2 ![10, 0.1, 0.2] = √(100 + 0.01 + 0.04) ∧ (100 : ℝ) + 0
 /-- Omejenost ne zadošča za konveksnost.
 trditev: UNI-UPFAMNIT-ALG2/normirani-prostori-in-konveksnost#kviz-3b
 besedilo: »Omejenost ne zadošča: kolobar $1 \le \|x\|_2 \le 2$ je omejen, a ni konveksen.« -/
-theorem kviz_3b : ¬ Konv {x : Fin 2 → ℝ | 1 ≤ n2 x ∧ n2 x ≤ 2} := by
+theorem kviz_3b : Bornology.IsBounded {x : Fin 2 → ℝ | 1 ≤ n2 x ∧ n2 x ≤ 2} ∧ ¬ Konv {x : Fin 2 → ℝ | 1 ≤ n2 x ∧ n2 x ≤ 2} := by
+  refine ⟨isBounded_iff_forall_norm_le.2 ⟨2, fun x hx => (pi_norm_le_iff_of_nonneg zero_le_two).2 fun i => ?_⟩, ?_⟩
+  · exact (ni_ge x i).trans ((veriga x).1.trans hx.2)
   intro h
   have e : √((2 : ℝ) ^ 2) = 2 := Real.sqrt_sq (by norm_num)
   have h1 : n2 ![2, 0] = 2 := by rw [v2, ← e]; norm_num

@@ -239,7 +239,7 @@ theorem uvod_koren : (dec 0 = 1 ∧ dec 1 = 1.4 ∧ dec 2 = 1.41 ∧ dec 3 = 1.4
     (¬ ∃ s : ℚ, IsLUB {x : ℚ | x ^ 2 < 2} s) ∧ ¬ ∃ q : ℚ, (q : ℝ) = √2 :=
   ⟨koren_st, by norm_num, koren_dec.1, koren_dec.2.1, koren_dec.2.2.1, koren_dec.2.2.2, q_brez, fun ⟨q, h⟩ => irrational_sqrt_two ⟨q, h⟩⟩
 
-/-- Podmnožica, naštevanje in pogoj.
+/-- Podmnožica.
 trditev: UNI-ULFMF-ANALIZA1/mnozice-in-realna-stevila#podmnozica
 besedilo: »$A$ je **podmnožica** $B$, $A \subseteq B$, če je vsak element $A$ tudi v $B$« -/
 theorem podmnozica (A B : Set ℝ) : A ⊆ B ↔ ∀ a, a ∈ A → a ∈ B := Iff.rfl

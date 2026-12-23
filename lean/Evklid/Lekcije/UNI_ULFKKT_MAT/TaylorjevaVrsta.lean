@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/taylorjeva-vrsta.md
-sha256: aa287f48d22b36e2943e1dce51083f891c2a2fa7aca9433dd4ed28714a553a39
+sha256: 1d2f9740d4ec2504b7aa6ee000855dd955e191bf21270152b6a6aaed43e459b5
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S; `HasSum` (absolutna konvergenca) je močnejši. `tc f a n` je f⁽ⁿ⁾(a)/n!,
 `T f a n` Taylorjev polinom stopnje n, `R f a n` = f − T f a n. Odvod reda n je Mathlibov `iteratedDeriv n f`; »f ima odvode na intervalu I« pomeni
 `ContDiffAt` v vsaki točki množice I (`OrdConnected`). `bin α n` je posplošeni binomski koeficient, `pl` funkcija e^{−1/x²} s pl 0 = 0.
@@ -586,9 +586,10 @@ theorem vpl (x : ℝ) : V0 (fun n => tc pl 0 n * x ^ n) 0 := by simp [V0, tcpl]
 /-- Funkcija e^{−1/x²}: vrsta konvergira povsod, a k 0.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#protiprimer
 besedilo: »Funkcija $f(x) = \mathrm{e}^{-1/x^2}$ (in $f(0) = 0$) ima v $0$ vse odvode enake $0$, zato je njena Maclaurinova vrsta enaka $0$ za vsak $x$, funkcija pa je za $x \ne 0$ pozitivna. Vrsta konvergira povsod, a k napačni funkciji.« -/
-theorem protiprimer : (∀ x : ℝ, x ≠ 0 → pl x = exp (-1 / x ^ 2)) ∧ pl 0 = 0 ∧ (∀ n : ℕ, iteratedDeriv n pl 0 = 0) ∧ (∀ x : ℝ, V0 (fun n => tc pl 0 n * x ^ n) 0) ∧
+theorem protiprimer : (∀ x : ℝ, x ≠ 0 → pl x = exp (-1 / x ^ 2)) ∧ pl 0 = 0 ∧ (∀ n : ℕ, ContDiff ℝ n pl ∧ iteratedDeriv n pl 0 = 0) ∧
+    (∀ x : ℝ, V0 (fun n => tc pl 0 n * x ^ n) 0) ∧
     ∀ x : ℝ, x ≠ 0 → 0 < pl x :=
-  ⟨fun x hx => by unfold pl; rw [ite_eq_right hx], by simp [pl], plz, vpl, fun _ => plpos⟩
+  ⟨fun x hx => by unfold pl; rw [ite_eq_right hx], by simp [pl], fun n => ⟨plg' n, plz n⟩, vpl, fun _ => plpos⟩
 
 example := protiprimer.1 1 one_ne_zero
 example := protiprimer.2.2.2.2 1 one_ne_zero
@@ -714,7 +715,7 @@ theorem enolicnost (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ) (hr : r > 0) 
   have h1 : ∀ n, c n = iteratedDeriv n f a / n ! := fun n => by rw [enol hr h n]; field_simp
   exact ⟨h1, fun n => by rw [h1]; rfl⟩
 
-example := enolicnost 0 0 0 1 one_pos fun x _ => by simp [V0]
+example := enolicnost exp (fun n => 1 / n !) 0 1 one_pos fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)
 
 /-- pomozno -/
 theorem clen (c : ℝ) (a x : ℝ) (n k : ℕ) : iteratedDeriv k (fun x => c * (x - a) ^ n) x = c * ((n.descFactorial k : ℕ) * (x - a) ^ (n - k)) := by
@@ -959,7 +960,7 @@ theorem bin_choose (m n : ℕ) : bin m n = m.choose n := by
 
 /-- Koeficienti so Taylorjevi; naravni α; kvocient.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#binomska-koeficienti
-besedilo: »Koeficienti so Taylorjevi, saj je $n$-ti odvod $(1 + x)^\alpha$ v $0$ enak $\alpha(\alpha - 1)\cdots(\alpha - n + 1)$. Če je $\alpha$ naravno število, so koeficienti od $n = \alpha + 1$ naprej enaki $0$ in dobimo znano binomsko formulo, ki velja za vse $x$. Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$« -/
+besedilo: »Koeficienti so Taylorjevi, saj je $n$-ti odvod $(1 + x)^\alpha$ v $0$ enak $\alpha(\alpha - 1)\cdots(\alpha - n + 1)$. Če je $\alpha$ naravno število ali $0$, so koeficienti od $n = \alpha + 1$ naprej enaki $0$ in dobimo znano binomsko formulo, ki velja za vse $x$. Sicer je $\left|\binom{\alpha}{n} \big/ \binom{\alpha}{n+1}\right| = \left|\frac{n+1}{\alpha - n}\right| \to 1$« -/
 theorem binomska_koeficienti : (∀ (α : ℝ) (n : ℕ), iteratedDeriv n (fun x : ℝ => (1 + x) ^ α) 0 = ∏ i ∈ Finset.range n, (α - i)) ∧
     (∀ m n : ℕ, m + 1 ≤ n → bin m n = 0) ∧ (∀ (m : ℕ) (x : ℝ), (1 + x) ^ m = ∑ n ∈ Finset.range (m + 1), bin m n * x ^ n) ∧ (∀ m n : ℕ, bin m n = m.choose n) ∧
     ∀ α : ℝ, (∀ m : ℕ, α ≠ m) → (∀ n : ℕ, |bin α n / bin α (n + 1)| = |((n : ℝ) + 1) / (α - n)|) ∧
@@ -1135,7 +1136,11 @@ theorem leibnizova_ocena : (∀ (b : ℕ → ℝ) (S : ℝ), Antitone b → Tend
     have a2 := kor x (2 * k + 1) hx (by push_cast; linarith)
     exact a2.trans a1
 
-example := leibnizova_ocena.1 (fun _ => 0) 0 (fun _ _ _ => le_rfl) tendsto_const_nhds (by simp [V0])
+/-- pomozno -/
+theorem al2 : Antitone fun n : ℕ => 1 / ((n : ℝ) + 1) :=
+  antitone_nat_of_succ_le fun n => one_div_le_one_div_of_le (by positivity) (by push_cast; linarith)
+
+example := leibnizova_ocena.1 (fun n => 1 / ((n : ℝ) + 1)) (log 2) al2 tendsto_one_div_add_atTop_nhds_zero_nat (by simpa [div_eq_mul_inv] using vrsta_ln2.1)
 example := leibnizova_ocena.2.1 1 one_pos 0 (by norm_num)
 example := leibnizova_ocena.2.2.1 1 one_pos 0 (by norm_num)
 example := leibnizova_ocena.2.2.2.1 1 one_pos 0 (by norm_num)
@@ -1181,7 +1186,7 @@ theorem log2ost (N : ℕ) : 1 / (2 * ((N : ℝ) + 1)) ≤ |log 2 - ∑ k ∈ Fin
 
 /-- Koliko členov vrste za ln 2: Leibnizova ocena, dejanska napaka je približno 1/(2n); 5001 člen že zadošča, 4998 členov še ne.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#premisli-ln2
-besedilo: »Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno pol manjša in zadošča že okoli $5000$).« -/
+besedilo: »Po Leibnizu je napaka največ prvi izpuščeni člen $\frac{1}{n+1}$, zato zagotovo zadošča $n + 1 > 10\,000$, torej okoli $10\,000$ členov (v resnici je napaka približno polovica te meje in zadošča že okoli $5000$ členov).« -/
 theorem premisli_ln2 : (∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (n + 1)) ∧
     (∀ n : ℕ, 1 / ((n : ℝ) + 1) < 10⁻¹ ^ 4 ↔ (n : ℝ) + 1 > 10000) ∧
     (∀ n : ℕ, (n : ℝ) + 1 > 10000 → |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| < 10⁻¹ ^ 4) ∧
@@ -1212,7 +1217,7 @@ besedilo: »$\mathrm{e}^{x} = 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dots$
 theorem primer1_formula : (∀ x : ℝ, HasSum (fun n : ℕ => x ^ n / n !) (exp x)) ∧ ∀ (b : ℕ → ℝ) (S : ℝ), Antitone b → Tendsto b atTop (𝓝 0) →
     V0 (fun n => (-1) ^ n * b n) S → ∀ n, |S - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k * b k| ≤ b n := ⟨vexp, leibnizova_ocena.1⟩
 
-example := primer1_formula.2 (fun _ => 0) 0 (fun _ _ _ => le_rfl) tendsto_const_nhds (by simp [V0])
+example := primer1_formula.2 (fun n => 1 / ((n : ℝ) + 1)) (log 2) al2 tendsto_one_div_add_atTop_nhds_zero_nat (by simpa [div_eq_mul_inv] using vrsta_ln2.1)
 
 /-- Vstavljanje.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#primer1-vstavljanje
@@ -1642,7 +1647,7 @@ theorem napaka_enakost : (∀ x : ℝ, V0 (fun n => tc pl 0 n * x ^ n) 0) ∧ (�
 
 example := napaka_enakost.2.1 1 one_ne_zero
 example := napaka_enakost.2.2.1 sin 0 (squeeze_zero_norm (fun n => osin 0 n) ((tendsto_add_atTop_iff_nat 1).mpr (fakt |(0 : ℝ)|)))
-example := napaka_enakost.2.2.2 0 0 1 one_pos fun x _ => by simp [V0]
+example := napaka_enakost.2.2.2 exp (fun n => 1 / n !) 1 one_pos fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)
 
 /-- pomozno -/
 theorem ln3 : (1 + 1 / 2 : ℝ) / (1 - 1 / 2) = 3 := by norm_num
@@ -1666,7 +1671,7 @@ theorem napaka_fakulteta : (∀ (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ),
       iteratedDeriv n f a = n ! * c n) ∧ (-1 : ℝ) ^ 3 / 3 ! = -1 / 6 ∧ iteratedDeriv 6 (fun x => exp (-x ^ 2)) 0 = -120 :=
   ⟨fun _ _ _ _ hr h => enol hr h, gauss_odvod.1, gauss6⟩
 
-example := napaka_fakulteta.1 0 0 0 1 one_pos fun x _ => by simp [V0]
+example := napaka_fakulteta.1 exp (fun n => 1 / n !) 0 1 one_pos fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)
 
 /-- Substitucija v vsak člen.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#napaka-substitucija
@@ -1731,7 +1736,7 @@ besedilo: »Enoličnost: vsaka potenčna vrsta, ki predstavlja $f$, je njena Tay
 theorem povzetek_enolicnost (f : ℝ → ℝ) (c : ℕ → ℝ) (a r : ℝ) (hr : 0 < r) (h : ∀ x, |x - a| < r → V0 (fun n => c n * (x - a) ^ n) (f x)) :
     (∀ n, c n = tc f a n) ∧ ∀ n, iteratedDeriv n f a = n ! * c n := ⟨(enolicnost f c a r hr h).2, enol hr h⟩
 
-example := povzetek_enolicnost 0 0 0 1 one_pos fun x _ => by simp [V0]
+example := povzetek_enolicnost exp (fun n => 1 / n !) 0 1 one_pos fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)
 
 /-- Tri ocene napake.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#povzetek-napaka
@@ -1745,7 +1750,7 @@ theorem povzetek_napaka : (∀ (f : ℝ → ℝ) (a x M : ℝ) (n : ℕ), (∀ t
   ⟨omejeni_odvodi_dokaz.1, leibnizova_ocena.1, fun x h0 h1 m => (primer3_ocena x h0 h1 m).2.2⟩
 
 example := povzetek_napaka.1 sin 0 1 1 0 (fun _ _ => Real.contDiff_sin.contDiffAt) fun t _ => Real.abs_iteratedDeriv_sin_le_one 1 t
-example := povzetek_napaka.2.1 (fun _ => 0) 0 (fun _ _ _ => le_rfl) tendsto_const_nhds (by simp [V0])
+example := povzetek_napaka.2.1 (fun n => 1 / ((n : ℝ) + 1)) (log 2) al2 tendsto_one_div_add_atTop_nhds_zero_nat (by simpa [div_eq_mul_inv] using vrsta_ln2.1)
 example := povzetek_napaka.2.2 (1 / 3) (by norm_num) (by norm_num) 4
 
 /-! ## Naloga 1 -/
@@ -2084,7 +2089,7 @@ theorem naloga3_odgovor : (∃ f : ℝ → ℝ, (∀ n : ℕ, ContDiff ℝ n f) 
     ∀ (f : ℝ → ℝ) (c : ℕ → ℝ), (∀ x : ℝ, |x| < 1 → V0 (fun n => c n * x ^ n) (f x)) → ∀ n, c n = iteratedDeriv n f 0 / n ! :=
   ⟨⟨pl, plg', naloga3_protiprimer.2.2⟩, fun _ _ => vr, fun f c h n => (naloga3_enolicnost f c h n).2.1⟩
 
-example := naloga3_odgovor.2.2 0 0 fun x _ => by simp [V0]
+example := naloga3_odgovor.2.2 exp (fun n => 1 / n !) fun x _ => by simpa [div_eq_inv_mul] using v0 (vexp x)
 
 /-! ## Drugače -/
 
@@ -2287,7 +2292,7 @@ theorem preveri_3a : (∀ b : ℕ → ℝ, K0 (fun n => (-1) ^ n * b n) → Tend
   refine squeeze_zero_norm (fun n => le_of_eq ?_) h1
   rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, Real.norm_eq_abs]
 
-example := preveri_3a.1 0 ⟨0, by simp [V0]⟩
+example := preveri_3a.1 (fun n => 1 / ((n : ℝ) + 1)) ⟨log 2, by simpa [div_eq_mul_inv] using vrsta_ln2.1⟩
 example := preveri_3a.2 1 le_rfl
 
 /-- ln 3 z vrsto iz Primera 3.

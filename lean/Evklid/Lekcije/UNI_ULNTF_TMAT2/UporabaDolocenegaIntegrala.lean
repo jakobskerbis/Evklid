@@ -1122,7 +1122,7 @@ trditev: UNI-ULNTF-TMAT2/uporaba-dolocenega-integrala#n2-6
 besedilo: »Tetiva: krajišči sta $\left(1, \frac{1}{4}\right)$ in $\left(e, \frac{e^2}{4} - \frac{1}{2}\right)$, razliki koordinat sta $e - 1 \approx 1{,}718$ in $\frac{e^2}{4} - \frac{3}{4} \approx 1{,}097$. Tetiva meri $\sqrt{(e - 1)^2 + \left(\frac{e^2}{4} - \frac{3}{4}\right)^2} \approx 2{,}039$.« -/
 theorem n2_6 : (1 : ℝ) ^ 2 / 4 - log 1 / 2 = 1 / 4 ∧ exp 1 ^ 2 / 4 - log (exp 1) / 2 = exp 1 ^ 2 / 4 - 1 / 2 ∧ |(exp 1 - 1) - 1.718| < 0.0005 ∧
     (exp 1 ^ 2 / 4 - 1 / 2) - 1 / 4 = exp 1 ^ 2 / 4 - 3 / 4 ∧ |(exp 1 ^ 2 / 4 - 3 / 4) - 1.097| < 0.0005 ∧
-    |√((exp 1 - 1) ^ 2 + (exp 1 ^ 2 / 4 - 3 / 4) ^ 2) - 2.039| < 0.0005 + 0.00001 :=
+    |√((exp 1 - 1) ^ 2 + (exp 1 ^ 2 / 4 - 3 / 4) ^ 2) - 2.039| < 0.0005 :=
   ⟨by simp, by rw [log_exp], meja (by linarith [exp_one_gt_d9]) (by linarith [exp_one_lt_d9]), by ring, meja (by linarith [e2.1]) (by linarith [e2.2]),
     meja (by linarith [n2_t.1]) (by linarith [n2_t.2])⟩
 

@@ -57,16 +57,16 @@ example := (graf T).1 s(0, 1) (by decide)
 /-- Razlaga 1: število povezav Kₙ, cikel (vsako vozlišče je povezano z naslednjim po krogu), poln dvodelni graf.
 trditev: UNI-ULFMF-DISKRETNA1/grafi#posebni-grafi
 besedilo: »Pogosti so **poln graf** $K_n$ ($n$ vozlišč, vsako z vsakim, $\binom{n}{2}$ povezav), **cikel** $C_n$ ($n \ge 3$ vozlišč v krogu) in **poln dvodelni graf** $K_{p,q}$ (vsako od $p$ vozlišč na eni strani je povezano z vsakim od $q$ vozlišč na drugi).« -/
-theorem posebni_grafi (n p q : ℕ) (_hn : 3 ≤ n) : (⊤ : SimpleGraph (Fin n)).edgeFinset.card = n.choose 2 ∧
+theorem posebni_grafi (n p q : ℕ) : (⊤ : SimpleGraph (Fin n)).edgeFinset.card = n.choose 2 ∧
     (∀ u v : Fin n, (⊤ : SimpleGraph (Fin n)).Adj u v ↔ u ≠ v) ∧
-    (∀ u v : Fin n, (cycleGraph n).Adj u v ↔ (u - v).val = 1 ∨ (v - u).val = 1) ∧
+    (3 ≤ n → ∀ u v : Fin n, (cycleGraph n).Adj u v ↔ (u - v).val = 1 ∨ (v - u).val = 1) ∧
     (∀ (a : Fin p) (b : Fin q), (completeBipartiteGraph (Fin p) (Fin q)).Adj (.inl a) (.inr b)) ∧
     (∀ a b : Fin p, ¬ (completeBipartiteGraph (Fin p) (Fin q)).Adj (.inl a) (.inl b)) ∧
     ∀ a b : Fin q, ¬ (completeBipartiteGraph (Fin p) (Fin q)).Adj (.inr a) (.inr b) := by
-  refine ⟨by simpa using card_edgeFinset_top_eq_card_choose_two (V := Fin n), fun u v => Iff.rfl, fun u v => cycleGraph_adj', ?_, ?_, ?_⟩ <;>
-    simp
+  refine ⟨by simpa using card_edgeFinset_top_eq_card_choose_two (V := Fin n), fun u v => Iff.rfl,
+    fun _ u v => cycleGraph_adj', ?_, ?_, ?_⟩ <;> simp
 
-example := posebni_grafi 3 1 1 (le_refl 3)
+example := (posebni_grafi 3 1 1).2.2.1 (le_refl 3)
 
 /-- Lema o rokovanju.
 trditev: UNI-ULFMF-DISKRETNA1/grafi#rokovanje
@@ -597,14 +597,14 @@ example := (barvanje C3 3).1.mpr ⟨id, by decide⟩
 /-- Hitre vrednosti χ in dvodelnost.
 trditev: UNI-ULFMF-DISKRETNA1/grafi#hitre-vrednosti
 besedilo: »Hitre vrednosti: $\chi(K_n) = n$; $\chi(C_n) = 2$ pri sodem $n$ in $3$ pri lihem $n$. Graf je **dvodelen**, če ima $\chi(G) \le 2$.« -/
-theorem hitre_vrednosti (n : ℕ) (hn : 3 ≤ n) : (⊤ : SimpleGraph (Fin n)).chromaticNumber = n ∧
-    (Even n → (cycleGraph n).chromaticNumber = 2) ∧ (Odd n → (cycleGraph n).chromaticNumber = 3) ∧
+theorem hitre_vrednosti (n : ℕ) : (⊤ : SimpleGraph (Fin n)).chromaticNumber = n ∧
+    (3 ≤ n → Even n → (cycleGraph n).chromaticNumber = 2) ∧ (3 ≤ n → Odd n → (cycleGraph n).chromaticNumber = 3) ∧
     (G.IsBipartite ↔ G.chromaticNumber ≤ 2) :=
-  ⟨by simp, chromaticNumber_cycleGraph_of_even n (by omega), chromaticNumber_cycleGraph_of_odd n (by omega),
+  ⟨by simp, fun _ => chromaticNumber_cycleGraph_of_even n (by omega), fun _ => chromaticNumber_cycleGraph_of_odd n (by omega),
     chromaticNumber_le_two_iff_isBipartite.symm⟩
 
-example := (hitre_vrednosti C3 4 (by norm_num)).2.1 (by decide)
-example := (hitre_vrednosti C3 5 (by norm_num)).2.2.1 (by decide)
+example := (hitre_vrednosti C3 4).2.1 (by norm_num) (by decide)
+example := (hitre_vrednosti C3 5).2.2.1 (by norm_num) (by decide)
 
 /-- Pot, ki vsebuje povezavo med svojima krajiščema, je ta povezava.
 pomozno -/

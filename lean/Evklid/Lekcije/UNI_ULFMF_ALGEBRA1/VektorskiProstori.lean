@@ -1041,13 +1041,16 @@ theorem naloga2_a {V : Type*} [AddCommGroup V] [Module ℝ V] {k : ℕ} (v : Fin
     (hv : LinearIndependent ℝ v) (hw : w ∉ Submodule.span ℝ (Set.range v)) (a : Fin k → ℝ) (b : ℝ)
     (h : ∑ i, a i • v i + b • w = 0) : (∀ i, a i = 0) ∧ b = 0 := (dodaj v w hv hw a b h).symm
 
-/-- Pomožno: priča – prazno zaporedje in w = 1.
+/-- Pomožno: priča – zaporedje (1, 0) in w = (0, 1).
 pomozno -/
-theorem prica : LinearIndependent ℝ (Fin.elim0 : Fin 0 → ℝ) ∧
-    (1 : ℝ) ∉ Submodule.span ℝ (Set.range (Fin.elim0 : Fin 0 → ℝ)) :=
-  ⟨linearIndependent_empty_type, by simp⟩
+theorem prica : LinearIndependent ℝ ![![(1 : ℝ), 0]] ∧ ![(0 : ℝ), 1] ∉ Submodule.span ℝ (Set.range ![![(1 : ℝ), 0]]) := by
+  refine ⟨LinearIndependent.of_subsingleton 0 (by simp), fun h => ?_⟩
+  rw [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Submodule.mem_span_singleton] at h
+  obtain ⟨t, ht⟩ := h
+  have := congrFun ht 1
+  norm_num at this
 
-example := naloga2_a (Fin.elim0 : Fin 0 → ℝ) 1 prica.1 prica.2 Fin.elim0 0 (by simp)
+example := naloga2_a (![![(1 : ℝ), 0]]) (![0, 1]) prica.1 prica.2 0 0 (by simp)
 
 /-- Naloga 2, dokaz (a): β = 0.
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#naloga-2-beta
@@ -1058,7 +1061,7 @@ theorem naloga2_beta {V : Type*} [AddCommGroup V] [Module ℝ V] {k : ℕ} (v : 
   refine ⟨izrazi_w v w a b h, ?_⟩
   by_contra hb; exact hw (izrazi_w v w a b h hb).2
 
-example := naloga2_beta (Fin.elim0 : Fin 0 → ℝ) 1 prica.2 Fin.elim0 0 (by simp)
+example := naloga2_beta (![![(1 : ℝ), 0]]) (![0, 1]) prica.2 0 0 (by simp)
 
 /-- Naloga 2, dokaz (a): sklep.
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#naloga-2-sklep-a
@@ -1068,7 +1071,7 @@ theorem naloga2_sklep_a {V : Type*} [AddCommGroup V] [Module ℝ V] {k : ℕ} (v
     (∀ a : Fin k → ℝ, ∑ i, a i • v i = 0 → ∀ i, a i = 0) ∧ LinearIndependent ℝ (Fin.snoc v w : Fin (k + 1) → V) :=
   ⟨Fintype.linearIndependent_iff.mp hv, linearIndependent_finSnoc.mpr ⟨hv, hw⟩⟩
 
-example := naloga2_sklep_a (Fin.elim0 : Fin 0 → ℝ) 1 prica.1 prica.2
+example := naloga2_sklep_a (![![(1 : ℝ), 0]]) (![0, 1]) prica.1 prica.2
 
 /-- Naloga 2, dokaz (b), obstoj.
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#naloga-2-obstoj
@@ -1093,7 +1096,7 @@ theorem naloga2_enolicnost {V : Type*} [AddCommGroup V] [Module ℝ V] {n : ℕ}
     (hb : LinearIndependent ℝ b) (v : V) (a c : Fin n → ℝ) (h1 : v = ∑ i, a i • b i) (h2 : v = ∑ i, c i • b i) :
     ∑ i, (a i - c i) • b i = 0 ∧ (∀ i, a i - c i = 0) ∧ ∀ i, a i = c i := enolicnost b hb a c (h1.symm.trans h2)
 
-example := naloga2_enolicnost (Fin.elim0 : Fin 0 → ℝ) prica.1 0 Fin.elim0 Fin.elim0 (by simp) (by simp)
+example := naloga2_enolicnost (![![(1 : ℝ), 0]]) prica.1 (![2, 0]) (![2]) (![2]) (by simp) (by simp)
 
 /-! ## Naloga 3 -/
 
@@ -1217,8 +1220,9 @@ theorem naloga3_q : (2 + 3 - 2 - 3 : ℝ) = 0 ∧ (-2 + 3 + 2 - 3 : ℝ) = 0 ∧
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#naloga-3-koordinate
 besedilo: »Iz $q = \alpha (x^2 - 1) + \beta (x^3 - x)$ primerjamo koeficienta pri $x^2$ in $x^3$: $\alpha = 3$, $\beta = 2$. Preizkus pri $x$ in $1$: $-\beta = -2$ in $-\alpha = -3$, kar se ujema.« -/
 theorem naloga3_koordinate (a b : ℝ) : (q = a • (Polynomial.X ^ 2 - 1) + b • (Polynomial.X ^ 3 - Polynomial.X) ↔
-    (a = 3 ∧ b = 2)) ∧ (-2 : ℝ) = -2 ∧ q.coeff 1 = -2 ∧ q.coeff 0 = -3 := by
-  refine ⟨?_, rfl, by simp [q, P, Polynomial.coeff_C], by simp [q, P]⟩
+    (a = 3 ∧ b = 2)) ∧ (a • (Polynomial.X ^ 2 - 1) + b • (Polynomial.X ^ 3 - Polynomial.X) : Polynomial ℝ).coeff 1 = -b ∧
+    (a • (Polynomial.X ^ 2 - 1) + b • (Polynomial.X ^ 3 - Polynomial.X) : Polynomial ℝ).coeff 0 = -a ∧ q.coeff 1 = -2 ∧ q.coeff 0 = -3 := by
+  refine ⟨?_, by simp [Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_one], by simp [Polynomial.coeff_X, Polynomial.coeff_X_pow], by simp [q, P, Polynomial.coeff_C], by simp [q, P]⟩
   have h := r_kombinacija a b
   rw [r1, r2] at h
   rw [h, q, P, P, primerjava]
@@ -1390,7 +1394,7 @@ theorem enolicnost_koordinat {V : Type*} [AddCommGroup V] [Module ℝ V] {n : �
     (hb : LinearIndependent ℝ b) (a c : Fin n → ℝ) (h : ∑ i, a i • b i = ∑ i, c i • b i) :
     ∑ i, (a i - c i) • b i = 0 ∧ ∀ i, a i = c i := ⟨(enolicnost b hb a c h).1, (enolicnost b hb a c h).2.2⟩
 
-example := enolicnost_koordinat (Fin.elim0 : Fin 0 → ℝ) prica.1 Fin.elim0 Fin.elim0 rfl
+example := enolicnost_koordinat (![![(1 : ℝ), 0]]) prica.1 (![2]) (![2]) rfl
 
 /-- Dopolnitev do baze in dimenzija podprostora.
 trditev: UNI-ULFMF-ALGEBRA1/vektorski-prostori#dopolnitev

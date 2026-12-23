@@ -480,7 +480,7 @@ theorem nihanje_diskriminanta : (1 : ℝ) ^ 2 - 4 * 5 = 1 - 20 ∧ (1 : ℝ) - 2
     (∀ y y₁ : ℝ → ℝ, R 1 5 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x,
       y x = exp (-1 / 2 * x) * (C₁ * cos (√19 / 2 * x) + C₂ * sin (√19 / 2 * x)) ∧
       y₁ x = exp (-1 / 2 * x) * ((-1 / 2 * C₁ + √19 / 2 * C₂) * cos (√19 / 2 * x) + (-1 / 2 * C₂ - √19 / 2 * C₁) * sin (√19 / 2 * x))) ∧
-    (∃ l m : ℝ, l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 ∧
+    (∃ l m : ℝ, l < 0 ∧ m < 0 ∧ l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 ∧
       ∀ y y₁ : ℝ → ℝ, R 5 1 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x, y x = C₁ * exp (l * x) + C₂ * exp (m * x) ∧
         y₁ x = C₁ * (l * exp (l * x)) + C₂ * (m * exp (m * x))) ∧
     ∀ y y₁ : ℝ → ℝ, (R 1 5 (fun _ => 0) y y₁ → ∀ N : ℝ, ∃ x > N, y x = 0) ∧
@@ -491,7 +491,7 @@ theorem nihanje_diskriminanta : (1 : ℝ) ^ 2 - 4 * 5 = 1 - 20 ∧ (1 : ℝ) - 2
   have h2 : ((-5 + √21) / 2) ^ 2 + 5 * ((-5 + √21) / 2) + 1 = 0 := by linear_combination h / 4
   have h3 : ((-5 - √21) / 2) ^ 2 + 5 * ((-5 - √21) / 2) + 1 = 0 := by linear_combination h / 4
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun l => by nlinarith [sq_nonneg (l + 1 / 2)], nihanje,
-    ⟨(-5 + √21) / 2, (-5 - √21) / 2, h1, h2, h3, s_realni h2 h3 h1⟩, prva_da_druga_ne⟩
+    ⟨(-5 + √21) / 2, (-5 - √21) / 2, by nlinarith, by linarith, h1, h2, h3, s_realni h2 h3 h1⟩, prva_da_druga_ne⟩
 
 example := (nihanje_diskriminanta.2.2.2.2.2.2.2 _ _).1 ((nihanje _ _).2 ⟨1, 0, fun _ => ⟨rfl, rfl⟩⟩)
 

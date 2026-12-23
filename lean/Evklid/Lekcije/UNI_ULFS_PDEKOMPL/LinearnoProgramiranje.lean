@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-PDEKOMPL/linearno-programiranje.md
-sha256: 8e845069d46a7800c6503893aef6b2b154fcd455ccbc208713c1a8b974de00bf
+sha256: f7294e128d462f1701a3cfef77df66cf3bd2671b67fb3d88cf0e209b48c4f8f5
 Model: množine so realna števila (dovoljeni so deli pladnjev in serij), enote so izpuščene. `S m p` je dopustno območje stojnice z m kg moke in p urami pečice,
 `Max z A p` pove, da je p dopustna točka območja A in ima med dopustnimi največji z (`Min` najmanjši). Senčna cena je prirastek največjega dobička na enoto vira.
 Splošna dualnost je zapisana za matriko A z m vrsticami in n stolpci. »Slovar« so enačbe med spremenljivkami, ki veljajo, ko veljajo definicije dopolnilnih.
@@ -599,7 +599,17 @@ besedilo: »Izrek: če je $x$ dopusten za primal ($Ax \le b$, $x \ge 0$) in $y$ 
 theorem naloga_2_1 (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c x : Fin n → ℝ) (y : Fin m → ℝ) (h1 : A *ᵥ x ≤ b) (h2 : 0 ≤ x) (h3 : c ≤ Aᵀ *ᵥ y) (h4 : 0 ≤ y) :
     c ⬝ᵥ x ≤ b ⬝ᵥ y := sibz h1 h2 h3 h4
 
-example := naloga_2_1 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl
+/-- pomozno -/
+theorem st1 : (!![1, 1; 2, 1] : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ ![4, 2] ≤ ![6, 10] := by
+  intro i; fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+/-- pomozno -/
+theorem st2 : (![5, 3] : Fin 2 → ℝ) ≤ (!![1, 1; 2, 1] : Matrix (Fin 2) (Fin 2) ℝ)ᵀ *ᵥ ![1, 2] := by
+  intro i; fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+/-- pomozno -/
+theorem st3 : (0 : Fin 2 → ℝ) ≤ ![4, 2] ∧ (0 : Fin 2 → ℝ) ≤ ![1, 2] := by
+  constructor <;> intro i <;> fin_cases i <;> norm_num
+
+example := naloga_2_1 2 2 _ _ _ _ _ st1 st3.1 st2 st3.2
 
 /-- Dokaz, prvi del.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-2-2
@@ -607,7 +617,7 @@ besedilo: »ker je $c \le A^\top y$ po komponentah in $x \ge 0$, je $c^\top x \l
 theorem naloga_2_2 (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (c x : Fin n → ℝ) (y : Fin m → ℝ) (h2 : 0 ≤ x) (h3 : c ≤ Aᵀ *ᵥ y) : c ⬝ᵥ x ≤ (Aᵀ *ᵥ y) ⬝ᵥ x ∧ (Aᵀ *ᵥ y) ⬝ᵥ x = y ⬝ᵥ (A *ᵥ x) :=
   ⟨Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (h3 i) (h2 i), by rw [mulVec_transpose, dotProduct_mulVec]⟩
 
-example := naloga_2_2 1 1 0 0 0 0 le_rfl (by simp)
+example := naloga_2_2 2 2 _ _ _ _ st3.1 st2
 
 /-- Dokaz, drugi del.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-2-3
@@ -615,7 +625,7 @@ besedilo: »Dokaz, drugi del: ker je $Ax \le b$ po komponentah in $y \ge 0$, je 
 theorem naloga_2_3 (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c x : Fin n → ℝ) (y : Fin m → ℝ) (h1 : A *ᵥ x ≤ b) (h2 : 0 ≤ x) (h3 : c ≤ Aᵀ *ᵥ y) (h4 : 0 ≤ y) :
     y ⬝ᵥ (A *ᵥ x) ≤ y ⬝ᵥ b ∧ y ⬝ᵥ b = b ⬝ᵥ y ∧ c ⬝ᵥ x ≤ b ⬝ᵥ y := ⟨(sib h1 h2 h3 h4).2.2, dotProduct_comm _ _, sibz h1 h2 h3 h4⟩
 
-example := naloga_2_3 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl
+example := naloga_2_3 2 2 _ _ _ _ _ st1 st3.1 st2 st3.2
 
 /-- Posledica: enaki vrednosti sta potrdilo optimalnosti.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-2-4
@@ -624,7 +634,8 @@ theorem naloga_2_4 (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → �
     (h : c ⬝ᵥ x' = b ⬝ᵥ y') : (∀ x, A *ᵥ x ≤ b → 0 ≤ x → c ⬝ᵥ x ≤ c ⬝ᵥ x') ∧ ∀ y, c ≤ Aᵀ *ᵥ y → 0 ≤ y → b ⬝ᵥ y' ≤ b ⬝ᵥ y :=
   ⟨fun _ k1 k2 => h ▸ sibz k1 k2 h3 h4, fun _ k1 k2 => h ▸ sibz h1 h2 k1 k2⟩
 
-example := (naloga_2_4 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl (by simp)).1 0 (by simp) le_rfl
+example := (naloga_2_4 2 2 _ _ _ _ _ st1 st3.1 st2 st3.2 (by norm_num [dotProduct, Fin.sum_univ_two])).1 0
+  (by intro i; fin_cases i <;> norm_num) le_rfl
 
 /-- Stojnica, dopustna točka primala.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#naloga-2-5
@@ -756,7 +767,7 @@ besedilo: »$$c^\top x \le (A^\top y)^\top x = y^\top (A x) \le y^\top b.$$« -/
 theorem sibka_dualnost (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (c x : Fin n → ℝ) (y : Fin m → ℝ) (h1 : A *ᵥ x ≤ b) (h2 : 0 ≤ x) (h3 : c ≤ Aᵀ *ᵥ y) (h4 : 0 ≤ y) :
     c ⬝ᵥ x ≤ (Aᵀ *ᵥ y) ⬝ᵥ x ∧ (Aᵀ *ᵥ y) ⬝ᵥ x = y ⬝ᵥ (A *ᵥ x) ∧ y ⬝ᵥ (A *ᵥ x) ≤ y ⬝ᵥ b := sib h1 h2 h3 h4
 
-example := sibka_dualnost 1 1 0 0 0 0 0 (by simp) le_rfl (by simp) le_rfl
+example := sibka_dualnost 2 2 _ _ _ _ _ st1 st3.1 st2 st3.2
 
 /-- Komplementarnost za dopustni točki x in y z enako vrednostjo c · x = b · y (taki točki sta po šibki dualnosti optimalni; da enakost velja za vsak
 par optimumov, je krepka dualnost, ki ni dokazana).
@@ -786,7 +797,7 @@ example := (komplementarnost (!![1, 1; 2, 1]) (![6, 10]) (![5, 3]) (![4, 2]) (![
 
 /-- Kviz 1, razlaga: pri koeficientih ≤ 0 povečanje nebaznih spremenljivk s t na t' (ene ali več hkrati) z ne poveča.
 trditev: UNI-ULFS-PDEKOMPL/linearno-programiranje#kviz-1
-besedilo: »Vsi koeficienti nebaznih so $\le 0$, zato povečanje nebazne spremenljivke $z$ ne more povečati.« -/
+besedilo: »Vsi koeficienti nebaznih so $\le 0$, zato vrednosti $z$ s povečanjem nobene nebazne spremenljivke ne moremo povečati.« -/
 theorem kviz_1 {n : ℕ} (z₀ : ℝ) (c t t' : Fin n → ℝ) (hc : c ≤ 0) (h : t ≤ t') : z₀ + ∑ j, c j * t' j ≤ z₀ + ∑ j, c j * t j :=
   add_le_add_right (Finset.sum_le_sum fun j _ => mul_le_mul_of_nonpos_left (h j) (hc j)) z₀
 

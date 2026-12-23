@@ -120,8 +120,8 @@ theorem fermat {f : ℝ → ℝ} {c d : ℝ} (hd : HasDerivAt f d c) :
   · filter_upwards [nhdsWithin_le_nhds h, self_mem_nhdsWithin] with x hx k
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith [show c < x from k])
 
-example := (fermat (f := fun _ => 1) (c := 0) (hasDerivAt_const 0 1)).1 (by simp)
-example := (fermat (f := fun _ => 1) (c := 0) (hasDerivAt_const 0 1)).2 (by simp)
+example := (fermat (f := cos) (c := 0) (hasDerivAt_cos 0)).1 (Filter.Eventually.of_forall fun x => by simpa using cos_le_one x)
+example := (fermat (f := fun x => x ^ 2) (c := 0) (hasDerivAt_pow 2 (0 : ℝ))).2 (Filter.Eventually.of_forall fun x => by simpa using sq_nonneg x)
 
 /-- x³ ima v 0 odvod 0, ekstrema ni, funkcija strogo narašča.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#kub
@@ -137,7 +137,7 @@ theorem rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (
     (_hd : DifferentiableOn ℝ f (Ioo a b)) (h : f a = f b) : ∃ ξ ∈ Ioo a b, deriv f ξ = 0 :=
   exists_deriv_eq_zero hab hc h
 
-example := rolle (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const (differentiableOn_const 1) rfl
+example := rolle (f := sin) (a := 0) (b := π) pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn (by simp)
 
 /-- |x| v 0 ni odvedljiva, drugod je odvod ±1.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#abs-odvod
@@ -177,7 +177,7 @@ theorem sinus_stiri : (∀ (f : ℝ → ℝ) (a b : ℝ), a < b → ContinuousOn
     · exact ⟨⟨by linarith, by linarith⟩, 2, by norm_num⟩
     · exact ⟨⟨by linarith, by linarith⟩, 3, by norm_num⟩
 
-example := sinus_stiri.1 (fun _ => 1) 0 1 one_pos continuousOn_const (differentiableOn_const 1) rfl
+example := sinus_stiri.1 sin 0 π pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn (by simp)
 
 /-- Lagrangeov izrek, pogoji.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#lagrange
@@ -211,7 +211,7 @@ theorem vzporednost {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : Continuous
     exact ⟨ξ, h, f ξ - f a + deriv f ξ * (a - ξ), fun x => by rw [← e]; ring⟩
   · intro h; exact ⟨fun x => by rw [h]; simp, rolle hab hc hd h⟩
 
-example := (vzporednost (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const (differentiableOn_const 1)).2 rfl
+example := (vzporednost (f := sin) (a := 0) (b := π) pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn).2 (by simp)
 
 /-- Sonda: 36000 km v 7200 s.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#sonda
@@ -436,7 +436,7 @@ besedilo: »Rollov izrek: $f$ zvezna na $[a,b]$, odvedljiva na $(a,b)$, $f(a) = 
 theorem p1_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (Icc a b))
     (hd : DifferentiableOn ℝ f (Ioo a b)) (h : f a = f b) : ∃ ξ ∈ Ioo a b, deriv f ξ = 0 := rolle hab hc hd h
 
-example := p1_rolle (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const (differentiableOn_const 1) rfl
+example := p1_rolle (f := sin) (a := 0) (b := π) pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn (by simp)
 
 /-- Pogoji.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#p1-pogoji
@@ -671,11 +671,11 @@ example := napaka_sredina.1 1 (by norm_num)
 /-- Obrat Fermatovega izreka ne velja.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#napaka-ekstrem
 besedilo: »Velja le obrat. Pri $x^3$ v $0$ je odvod $0$, ekstrema ni« -/
-theorem napaka_ekstrem : (∀ (f : ℝ → ℝ) (c : ℝ), IsLocalExtr f c → deriv f c = 0) ∧ deriv (fun x : ℝ => x ^ 3) 0 = 0 ∧
+theorem napaka_ekstrem : (∀ (f : ℝ → ℝ) (c d : ℝ), HasDerivAt f d c → IsLocalExtr f c → d = 0) ∧ deriv (fun x : ℝ => x ^ 3) 0 = 0 ∧
     ¬ IsLocalExtr (fun x : ℝ => x ^ 3) 0 :=
-  ⟨fun _ _ h => h.deriv_eq_zero, kub_brez.1.deriv, fun h => h.elim kub_brez.2.2 kub_brez.2.1⟩
+  ⟨fun _ _ _ hd h => h.hasDerivAt_eq_zero hd, kub_brez.1.deriv, fun h => h.elim kub_brez.2.2 kub_brez.2.1⟩
 
-example := napaka_ekstrem.1 (fun _ => 1) 0 (Or.inl isLocalMin_const)
+example := napaka_ekstrem.1 cos 0 0 (by simpa using hasDerivAt_cos 0) (Or.inr (Filter.Eventually.of_forall fun x => by simpa using cos_le_one x))
 
 /-- pomozno -/
 theorem kv3 (h : ℝ) : dif (fun x : ℝ => x ^ 2) 3 h = 2 * 3 * h ∧ (3 + h) ^ 2 - 3 ^ 2 - dif (fun x : ℝ => x ^ 2) 3 h = h ^ 2 := by
@@ -708,7 +708,7 @@ trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#povz-fermat
 besedilo: »Fermat: v notranjem lokalnem ekstremu odvedljive funkcije je $f'(c) = 0$.« -/
 theorem povz_fermat {f : ℝ → ℝ} {c : ℝ} (_hd : DifferentiableAt ℝ f c) (h : IsLocalExtr f c) : deriv f c = 0 := h.deriv_eq_zero
 
-example := povz_fermat (f := fun _ => 1) (c := 0) (by simp) (Or.inl isLocalMin_const)
+example := povz_fermat (f := cos) (c := 0) differentiableAt_cos (Or.inr (Filter.Eventually.of_forall fun x => by simpa using cos_le_one x))
 
 /-- Rolle.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#povz-rolle
@@ -716,7 +716,7 @@ besedilo: »Rolle: $f$ zvezna na $[a,b]$, odvedljiva na $(a,b)$, $f(a) = f(b)$ $
 theorem povz_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (Icc a b))
     (hd : DifferentiableOn ℝ f (Ioo a b)) (h : f a = f b) : ∃ ξ ∈ Ioo a b, deriv f ξ = 0 := rolle hab hc hd h
 
-example := povz_rolle (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const (differentiableOn_const 1) rfl
+example := povz_rolle (f := sin) (a := 0) (b := π) pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn (by simp)
 
 /-- Lagrange.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#povz-lagrange
@@ -1093,10 +1093,13 @@ example := n3_odgovor.2 _ n3_odgovor.1.choose_spec.1
 /-- Dokaz Rollovega izreka: maksimum M in minimum m obstajata; M = m ⟹ f' = 0 povsod; sicer je ekstrem v notranji točki.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#dokaz-rolle
 besedilo: »Zvezna funkcija na zaprtem intervalu doseže maksimum $M$ in minimum $m$. Če je $M = m$, je $f$ konstantna in $f' = 0$ povsod. Sicer se vsaj ena od vrednosti $M, m$ razlikuje od $f(a) = f(b)$, zato je dosežena v notranji točki $\xi$. Po Fermatovem izreku je $f'(\xi) = 0$.« -/
-theorem dokaz_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (Icc a b)) (h : f a = f b) :
+theorem dokaz_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : ContinuousOn f (Icc a b)) (hd : DifferentiableOn ℝ f (Ioo a b))
+    (h : f a = f b) :
     ∃ m M : ℝ, (∃ x ∈ Icc a b, f x = m) ∧ (∃ x ∈ Icc a b, f x = M) ∧ (∀ x ∈ Icc a b, m ≤ f x ∧ f x ≤ M) ∧
-      (M = m → (∀ x ∈ Icc a b, f x = m) ∧ ∀ x ∈ Ioo a b, deriv f x = 0) ∧
-      (M ≠ m → (M ≠ f a ∨ m ≠ f a) ∧ ∃ ξ ∈ Ioo a b, (f ξ = M ∨ f ξ = m) ∧ IsLocalExtr f ξ ∧ deriv f ξ = 0) := by
+      (M = m → (∀ x ∈ Icc a b, f x = m) ∧ ∀ x ∈ Ioo a b, HasDerivAt f 0 x) ∧
+      (M ≠ m → (M ≠ f a ∨ m ≠ f a) ∧ ∃ ξ ∈ Ioo a b, (f ξ = M ∨ f ξ = m) ∧ IsLocalExtr f ξ ∧ HasDerivAt f 0 ξ) := by
+  have z : ∀ x ∈ Ioo a b, IsLocalExtr f x → HasDerivAt f 0 x := fun x hx e =>
+    e.deriv_eq_zero ▸ ((hd x hx).differentiableAt (Ioo_mem_nhds hx.1 hx.2)).hasDerivAt
   have ne : (Icc a b).Nonempty := ⟨a, le_rfl, hab.le⟩
   obtain ⟨p, hp, mp⟩ := isCompact_Icc.exists_isMinOn ne hc
   obtain ⟨q, hq, mq⟩ := isCompact_Icc.exists_isMaxOn ne hc
@@ -1106,7 +1109,7 @@ theorem dokaz_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : Continuous
   · have k : ∀ x ∈ Icc a b, f x = f p := fun x hx => le_antisymm (e ▸ u x hx) (l x hx)
     refine ⟨k, fun x hx => ?_⟩
     have : f =ᶠ[𝓝 x] fun _ => f p := by filter_upwards [Ioo_mem_nhds hx.1 hx.2] with y hy using k y (Ioo_subset_Icc_self hy)
-    rw [this.deriv_eq]; simp
+    exact (hasDerivAt_const x (f p)).congr_of_eventuallyEq this
   · have o : f q ≠ f a ∨ f p ≠ f a := by
       by_contra k; push Not at k; exact e (k.1.trans k.2.symm)
     have n : ∀ t ∈ Icc a b, f t ≠ f a → t ∈ Ioo a b := fun t ht k =>
@@ -1115,12 +1118,12 @@ theorem dokaz_rolle {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hc : Continuous
     rcases o with o | o
     · have i := n q hq o
       have x : IsLocalExtr f q := Or.inr (by filter_upwards [Ioo_mem_nhds i.1 i.2] with y hy using u y (Ioo_subset_Icc_self hy))
-      exact ⟨q, i, Or.inl rfl, x, x.deriv_eq_zero⟩
+      exact ⟨q, i, Or.inl rfl, x, z q i x⟩
     · have i := n p hp o
       have x : IsLocalExtr f p := Or.inl (by filter_upwards [Ioo_mem_nhds i.1 i.2] with y hy using l y (Ioo_subset_Icc_self hy))
-      exact ⟨p, i, Or.inr rfl, x, x.deriv_eq_zero⟩
+      exact ⟨p, i, Or.inr rfl, x, z p i x⟩
 
-example := dokaz_rolle (f := fun _ => 1) (a := 0) (b := 1) one_pos continuousOn_const rfl
+example := dokaz_rolle (f := sin) (a := 0) (b := π) pi_pos continuous_sin.continuousOn differentiable_sin.differentiableOn (by simp)
 
 /-- Pomožna funkcija: razlika med f in sekanto y = f(a) + k(x − a), ki gre skozi obe krajišči.
 trditev: UNI-UMFNM-NANA1/izreki-o-srednji-vrednosti#dokaz-funkcija

@@ -245,7 +245,7 @@ Minimizacijo prevedemo v $\max(-c^\top x)$. Omejitve $\ge$ in enačbe zahtevajo 
 + $z = 26 - s_1 - 2s_2$
 - $z = 0 + 5x + 3y$
 ~ To je začetno oglišče $(0, 0)$. Oba koeficienta sta pozitivna, zato se da še veliko pridobiti.
-> Vsi koeficienti nebaznih so $\le 0$, zato povečanje nebazne spremenljivke $z$ ne more povečati.
+> Vsi koeficienti nebaznih so $\le 0$, zato vrednosti $z$ s povečanjem nobene nebazne spremenljivke ne moremo povečati.
 
 ? Zakaj je optimum linearnega programa, če obstaja, vedno dosežen v oglišču?
 + Ker so nivojnice linearne funkcije vzporedne premice; zadnja, ki se dotakne konveksnega območja, ga zadene v oglišču ali vzdolž celega roba.

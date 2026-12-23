@@ -337,7 +337,7 @@ o | ostanek, ki gre proti 0 hitreje od argumenta (mali o) | | |
 A, B | koeficienta linearnega dela v definiciji diferenciabilnosti | A = f_x(a, b),\ B = f_y(a, b) | |
 E | ostanek linearnega približka | | | E/√(h² + k²) → 0
 z | vrednost funkcije (višina nad ravnino xy) | z = f(x, y) | |
-\Delta f | največja absolutna napaka rezultata | \Delta f \le \lvert f_x\rvert\,\Delta x + \lvert f_y\rvert\,\Delta y | |
+\Delta f | največja absolutna napaka rezultata | \Delta f \le \lvert f_x\rvert\,\Delta x + \lvert f_y\rvert\,\Delta y | | v prvem približku
 \Delta x | absolutna napaka meritve x | | |
 \Delta y | absolutna napaka meritve y | | |
 \vec{u} | enotski vektor smeri | | | |u| = 1

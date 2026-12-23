@@ -388,7 +388,8 @@ theorem nivojska {f : V → ℝ} {c : ℝ} {r : ℝ → V} {r' : V} {t : ℝ} (h
   simp only [hc] at a
   exact a.unique (hasDerivAt_const t c)
 
-example := nivojska (f := fun p => p.1) (c := 0) (r := fun _ => 0) (r' := 0) (t := 0) (by fun_prop) (hasDerivAt_const _ _) fun _ => rfl
+example (t : ℝ) := nivojska (f := fun p => p.1 ^ 2 + p.2.1 ^ 2) (c := 1) (r := fun t => (cos t, sin t, 0)) (r' := (-sin t, cos t, 0)) (t := t)
+  (by fun_prop) ((hasDerivAt_cos t).prodMk ((hasDerivAt_sin t).prodMk (hasDerivAt_const t 0))) fun t => cos_sq_add_sin_sq t
 
 /-- Divergenca kot formalni skalarni produkt.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#divergenca
@@ -489,7 +490,12 @@ theorem potencialno_rot {F : V → V} {D : Set V} (hD : IsOpen D) (hF : ContDiff
 pomozno -/
 theorem pot_0 (D : Set V) : Potencialno (fun _ => 0) D := ⟨fun _ => 0, fun p _ => ⟨by fun_prop, by simp [grad, dx, dy, dz]⟩⟩
 
-example := potencialno_rot isOpen_univ contDiffOn_const (pot_0 univ) 0 (Set.mem_univ _)
+/-- Polje (y, x, 0) ima potencial xy.
+pomozno -/
+theorem pxy (D : Set V) : Potencialno (fun p => (p.2.1, p.1, 0)) D :=
+  ⟨fun p => p.1 * p.2.1, fun p _ => ⟨by fun_prop, by simp [grad, dx, dy, dz]⟩⟩
+
+example := potencialno_rot (F := fun p => (p.2.1, p.1, 0)) isOpen_univ (by fun_prop) (pxy univ) 0 (Set.mem_univ _)
 
 /-- Obstoj potenciala: na ℝ³ in na vsaki odprti konveksni množici (kvader, krogla).
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#potencial
@@ -499,7 +505,7 @@ theorem potencial {F : V → V} : (ContDiff ℝ 1 F → (∀ p, rot F p = 0) →
   ⟨fun h hr => pot isOpen_univ convex_univ (h.differentiable one_ne_zero).differentiableOn fun p _ => hr p,
     fun _ hD hk h hr => pot hD hk (h.differentiableOn one_ne_zero) hr⟩
 
-example := (potencial (F := fun _ => 0)).1 contDiff_const fun p => by simp [rot, dx, dy, dz]
+example := (potencial (F := fun p => (p.2.1, p.1, 0))).1 (by fun_prop) fun p => by simp [rot, dx, dy, dz]
 
 /-- Divergenca produkta in Laplaceov operator.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#produkt
@@ -668,7 +674,7 @@ theorem p3_formula {P Q R : V → ℝ} (hF : ContDiff ℝ 1 fun q => ((P q, Q q,
     ((∀ p, rot (fun q => (P q, Q q, R q)) p = 0) → ∃ φ : V → ℝ, ∀ p, (P p, Q p, R p) = grad φ p) ∧ div (fun q => (P q, Q q, R q)) p = dx P p + dy Q p + dz R p :=
   ⟨rfl, fun h => by obtain ⟨φ, hφ⟩ := potencial.1 hF h; exact ⟨φ, fun p => (hφ p (Set.mem_univ _)).2.symm⟩, rfl⟩
 
-example := (p3_formula (P := fun _ => 0) (Q := fun _ => 0) (R := fun _ => 0) contDiff_const 0).2.1 fun p => by simp [rot, dx, dy, dz]
+example := (p3_formula (P := fun p => p.2.1) (Q := fun p => p.1) (R := fun _ => 0) (by fun_prop) 0).2.1 fun p => by simp [rot, dx, dy, dz]
 
 /-- Komponente rotorja.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#p3-1
@@ -918,7 +924,7 @@ theorem povzetek_potencial : (∀ f : V → ℝ, ContDiff ℝ 2 f → ∀ p, rot
   ⟨fun _ h p => rg isOpen_univ h.contDiffOn (mem_univ p), fun _ h p => (dr isOpen_univ h.contDiffOn (mem_univ p)).2,
     fun _ h => ⟨potencial.1 h, fun k p => pot_rot isOpen_univ h.contDiffOn k p (mem_univ p)⟩⟩
 
-example := (povzetek_potencial.2.2 (fun _ => 0) contDiff_const).2 (pot_0 univ)
+example := (povzetek_potencial.2.2 (fun p => (p.2.1, p.1, 0)) (by fun_prop)).2 (pxy univ)
 
 /-- Izrek o smernem odvodu z obema posledicama.
 trditev: UNI-ULFS-LAVA/gradient-divergenca-in-rotor#izpit-smerni

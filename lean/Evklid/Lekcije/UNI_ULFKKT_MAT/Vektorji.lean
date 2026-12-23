@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/vektorji.md
-sha256: 3746299fbbde8925ed35b488efaa44521d96076ed3c577362635e88586bc9423
+sha256: c0d576195d1657ecdbaf15c414407e16f463a5ed4e1edc21dd17fca484dbb04c
 Model: vektor (in točka) je trojica koordinat `V = ℝ × ℝ × ℝ` s seštevanjem in množenjem s skalarjem po komponentah; `sk` je koordinatni
 skalarni produkt, `vek` koordinatni vektorski produkt, `mes a b c = (a × b) · c`, `dol a = √(a · a)` dolžina. Kot φ med neničelnima vektorjema določa
 kosinusni izrek: `Kot a b φ` pomeni φ ∈ [0, π] in |a − b|² = |a|² + |b|² − 2|a||b| cos φ (tak φ je natanko eden). Ploščina paralelograma je
@@ -1393,7 +1393,7 @@ theorem naloga3_vzporednost (a b c : V) (ha : a ≠ 0) (h : vek a b = vek a c) :
   have : vek a (b - c) = 0 := by rw [(vsub a b c).1, h, sub_self]
   exact ⟨this, (vek0 ha).mpr this⟩
 
-example := naloga3_vzporednost (1, 0, 0) 0 0 (by simp) rfl
+example := naloga3_vzporednost (1, 0, 0) (1, 1, 0) (0, 1, 0) (by simp) (by simp [vek])
 
 /-- Iz a · b = a · c sledi μ|a|² = 0.
 trditev: UNI-ULFKKT-MAT/vektorji#naloga3-skalarni
@@ -1431,7 +1431,7 @@ example := naloga3_odgovor.2 (1, 0, 0) 0 0 (by simp) rfl rfl
 
 /-- Produkt je dolžina sence (projekcije a na smer b) krat |b|; pri topem kotu ima senca nasprotno smer (negativen večkratnik b) in produkt je negativen.
 trditev: UNI-ULFKKT-MAT/vektorji#slika-produkt
-besedilo: »- **Skalarni produkt** je dolžina sence vektorja $\vec{a}$ na smeri $\vec{b}$, pomnožena z $|\vec{b}|$ (pri topem kotu pade senca na nasprotno stran in je produkt negativen).« -/
+besedilo: »- **Skalarni produkt** je dolžina sence vektorja $\vec{a}$ na smeri $\vec{b}$, pomnožena z $|\vec{b}|$ (pri kotu, večjem od $90^\circ$, pade senca na nasprotno stran in je produkt negativen).« -/
 theorem slika_produkt (a b : V) (ha : a ≠ 0) (hb : b ≠ 0) (φ : ℝ) (h : Kot a b φ) :
     (φ ≤ π / 2 → sk a b = dol ((sk a b / dol b ^ 2) • b) * dol b) ∧
     (π / 2 < φ → sk a b = -(dol ((sk a b / dol b ^ 2) • b) * dol b) ∧ sk a b / dol b ^ 2 < 0 ∧ sk a b < 0) := by
@@ -1783,7 +1783,7 @@ besedilo: »Prostornina paralelepipeda je nič, ker se »škatla« splošči: ve
 theorem kviz_koplanarni (a b c : V) (h : mes a b c = 0) : |mes a b c| = 0 ∧ (∃ n : V, n ≠ 0 ∧ sk n a = 0 ∧ sk n b = 0 ∧ sk n c = 0) ∧
     ∃ x y z : ℝ, (x, y, z) ≠ (0, 0, 0) ∧ x • a + y • b + z • c = 0 := ⟨by rw [h, abs_zero], (kopl a b c).2.mp h, (kopl a b c).1.mp h⟩
 
-example := kviz_koplanarni 0 0 0 (by simp [mes, sk, vek])
+example := kviz_koplanarni (1, 0, 0) (0, 1, 0) (1, 1, 0) (by simp [mes, sk, vek])
 
 /-- Normala ravnine 2x − y + 3z = d ne glede na desno stran.
 trditev: UNI-ULFKKT-MAT/vektorji#kviz-normala

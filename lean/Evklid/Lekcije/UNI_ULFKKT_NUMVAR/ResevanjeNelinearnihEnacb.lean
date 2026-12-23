@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb.md
-sha256: 76c1d72b959beea2abb6960b61fc6a2ea1132470810f0798a9680610f251696e
+sha256: c2ad7a97c2fbe9a027fb46cb8d368a6fe8c19979bf0dd546531cdf187efd1307
 Model: `bis f a b n` je par (aₙ, bₙ) po n korakih bisekcije, `sre f a b n` njegova sredina cₙ. Če je f(c) = 0, obdržimo levo polovico (ničla je
 njeno krajišče), zato izrek velja tudi, ko ničlo zadenemo natanko. `nw f g x₀ n` je Newtonov približek xₙ za funkcijo f z odvodom g (v Leanu je
 deljenje z 0 enako 0; kjer lekcija deli, je pogoj f'(xₙ) ≠ 0 zapisan). f'' je `iteratedDeriv 2 f`, »dvakrat zvezno odvedljiva v okolici r« je
@@ -658,7 +658,7 @@ theorem linearna (a b : ℝ) (n : ℕ) : (b - a) / 2 ^ (n + 1 + 1) = 1 / 2 * ((b
 /-- Kvadratična konvergenca Newtonove metode (noben približek ni natanko r): pri f''(r) ≠ 0 je red 2 (eₙ₊₁/eₙ² → C > 0), pri
 f''(r) = 0 gre eₙ₊₁/eₙ² proti 0, kar je hitreje.
 trditev: UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#kvadraticna
-besedilo: »kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$ (pri $f''(r) = 0$ je $C = 0$ in je še hitrejša)« -/
+besedilo: »kvadratična konvergenca: $e_{n+1} \approx C\, e_n^2$; to ima Newtonova metoda blizu ničle, če je $f'(r) \ne 0$« -/
 theorem kvadraticna (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) :
     ∃ δ > 0, ∀ x₀, |x₀ - r| < δ → (∀ n, nw f (deriv f) x₀ n ≠ r) → (iteratedDeriv 2 f r ≠ 0 → Red 2 (nw f (deriv f) x₀) r) ∧
       (iteratedDeriv 2 f r = 0 → Tendsto (nw f (deriv f) x₀) atTop (𝓝 r) ∧

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UPFAMNIT-ANA2/potencne-in-taylorjeve-vrste.md
-sha256: 1105ad80ddb03e380ee2d8874a51685f2092d2db4c4e1e5f44961fd90f17f90c
+sha256: 7873ae47bb0a15f41cc104b2690c05b6003b67cc082b02932fd9b2c27707d4eb
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S, `K0 a`, da vrsta konvergira (`V1`, `K1` enako od n = 1 naprej).
 `Pol c a R` pomeni: R ∈ [0, ∞] je konvergenčni polmer vrste ∑ cₙ(x − a)ⁿ, tj. absolutna konvergenca za |x − a| < R in divergenca za |x − a| > R
 (realni x); `KC` je konvergenca kompleksne vrste. Vrste, ki se začnejo z n = 1, imajo pri n = 0 koeficient 0 (v Leanu 1/0 = 0).

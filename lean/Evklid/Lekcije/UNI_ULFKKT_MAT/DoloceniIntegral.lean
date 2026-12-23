@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/doloceni-integral.md
-sha256: 92b4cd7d0a11819b84f22c733823c875c1260932f4bb602981eeea68d52cf9e4
+sha256: 7e880fce29788d47eabdfa58e703d1e799309180e143191d7484f108e7c41090
 Model: `∫ x in a..b, f x` je Mathlibov (Lebesgueov) integral po intervalu z ∫_b^a = −∫_a^b; za Riemannovo integrabilne funkcije je
 enak Riemannovemu. Povezava z lekcijo je dokazana posebej: `RInt f a b I` je natanko definicija iz lekcije (ε, δ, vse delitve in vse
 točke ξᵢ), izrek `riemann_zvezna` pa pove, da je vsaka zvezna f na [a, b] integrabilna in je število I ravno ta integral. »Integrabilna«
@@ -227,14 +227,35 @@ theorem ocena {f : ℝ → ℝ} {a b m M : ℝ} (hab : a ≤ b) (hf : IntervalIn
 
 example := ocena zero_le_one (continuous_cos.intervalIntegrable 0 1) (fun x _ => ⟨neg_one_le_cos x, cos_le_one x⟩)
 
+/-- Pri strogo naraščajoči f je leva Riemannova vsota strogo manjša od integrala.
+pomozno -/
+theorem leva_strogo {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hf : StrictMonoOn f (Icc a b)) {n : ℕ} {x : ℕ → ℝ} (h0 : x 0 = a) (hn : x n = b)
+    (hx : ∀ i < n, x i < x (i + 1)) : ∑ i ∈ Finset.range n, f (x i) * (x (i + 1) - x i) < ∫ t in a..b, f t := by
+  have v := delitev_v h0 hn hx
+  have sub (i : ℕ) (hi : i < n) : Icc (x i) (x (i + 1)) ⊆ Icc a b := Icc_subset_Icc (v i hi.le).1 (v (i + 1) hi).2
+  have int (i : ℕ) (hi : i < n) : IntervalIntegrable f volume (x i) (x (i + 1)) :=
+    MonotoneOn.intervalIntegrable (by rw [uIcc_of_le (hx i hi).le]; exact hf.monotoneOn.mono (sub i hi))
+  have n0 : n ≠ 0 := by rintro rfl; exact hab.ne (h0.symm.trans hn)
+  rw [← h0, ← hn, ← intervalIntegral.sum_integral_adjacent_intervals int]
+  refine Finset.sum_lt_sum_of_nonempty (Finset.nonempty_range_iff.2 n0) fun i hi => ?_
+  have hi := Finset.mem_range.1 hi
+  have p : 0 < ∫ t in x i..x (i + 1), (f t - f (x i)) :=
+    intervalIntegral.intervalIntegral_pos_of_pos_on ((int i hi).sub intervalIntegrable_const)
+      (fun t ht => sub_pos.2 (hf (sub i hi (left_mem_Icc.2 (hx i hi).le)) (sub i hi (Ioo_subset_Icc_self ht)) ht.1)) (hx i hi)
+  rw [intervalIntegral.integral_sub (int i hi) intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul] at p
+  linarith
+
 /-- Za naraščajočo f je na vsakem podintervalu najmanjša vrednost v levem krajišču, zato je leva Riemannova vsota ≤ ∫ f (desna pa ≥ ∫ f), za vsako delitev.
+Za strogo naraščajočo f je leva vsota strogo manjša; pri konstantni f velja enakost.
 trditev: UNI-ULFKKT-MAT/doloceni-integral#leva-desna
 besedilo: »Manjša. Naraščajoča funkcija ima na vsakem podintervalu najmanjšo vrednost v levem krajišču, zato vsak pravokotnik leži pod grafom.« -/
 theorem leva_desna {f : ℝ → ℝ} {a b : ℝ} (hf : MonotoneOn f (Icc a b)) {n : ℕ} {x : ℕ → ℝ} (h0 : x 0 = a) (hn : x n = b)
     (hx : ∀ i < n, x i < x (i + 1)) :
     (∀ i < n, ∀ t ∈ Icc (x i) (x (i + 1)), f (x i) ≤ f t) ∧
       ∑ i ∈ Finset.range n, f (x i) * (x (i + 1) - x i) ≤ ∫ t in a..b, f t ∧
-      ∫ t in a..b, f t ≤ ∑ i ∈ Finset.range n, f (x (i + 1)) * (x (i + 1) - x i) := by
+      ∫ t in a..b, f t ≤ ∑ i ∈ Finset.range n, f (x (i + 1)) * (x (i + 1) - x i) ∧
+      (a < b → StrictMonoOn f (Icc a b) → ∑ i ∈ Finset.range n, f (x i) * (x (i + 1) - x i) < ∫ t in a..b, f t) := by
+  have str := fun hab hs => leva_strogo (f := f) hab hs h0 hn hx
   have v := delitev_v h0 hn hx
   have sub (i : ℕ) (hi : i < n) : Icc (x i) (x (i + 1)) ⊆ Icc a b := Icc_subset_Icc (v i hi.le).1 (v (i + 1) hi).2
   have int (i : ℕ) (hi : i < n) : IntervalIntegrable f volume (x i) (x (i + 1)) :=
@@ -243,8 +264,8 @@ theorem leva_desna {f : ℝ → ℝ} {a b : ℝ} (hf : MonotoneOn f (Icc a b)) {
     rw [intervalIntegral.sum_integral_adjacent_intervals int, h0, hn]
   have oc (i : ℕ) (hi : i < n) := ocena_p (m := f (x i)) (M := f (x (i + 1))) (hx i hi).le (int i hi) fun t ht =>
     ⟨hf (sub i hi (left_mem_Icc.mpr (hx i hi).le)) (sub i hi ht) ht.1, hf (sub i hi ht) (sub i hi (right_mem_Icc.mpr (hx i hi).le)) ht.2⟩
-  rw [e]
-  exact ⟨fun i hi t ht => hf (sub i hi (left_mem_Icc.mpr (hx i hi).le)) (sub i hi ht) ht.1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).2⟩
+  refine ⟨?_, ?_, ?_, str⟩ <;> try rw [e]
+  exacts [fun i hi t ht => hf (sub i hi (left_mem_Icc.mpr (hx i hi).le)) (sub i hi ht) ht.1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).1, Finset.sum_le_sum fun i hi => (oc i (Finset.mem_range.mp hi)).2]
 
 example := leva_desna (f := exp) (a := 0) (b := 1) (n := 4) (x := fun i => (i : ℝ) / 4) (Real.exp_monotone.monotoneOn _)
   (by simp) (by norm_num) (fun i _ => by push_cast; linarith)

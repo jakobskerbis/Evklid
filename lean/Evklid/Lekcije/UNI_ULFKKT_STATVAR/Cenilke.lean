@@ -1522,19 +1522,29 @@ theorem naloga2_disperzija {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [I
   exact ⟨h1, variance_nonneg s P, by rw [h1, hE]; ring⟩
 example := naloga2_disperzija (mP 5) (fun _ => 1) 1 (memLp_const 1) (by simp)
 
-/-- Naloga 2 (b): če je D(s) > 0, je E(s) < σ.
+/-- Naloga 2 (b): če s ni (skoraj gotovo) konstanta, je D(s) > 0 in zato E(s) < σ.
 trditev: UNI-ULFKKT-STATVAR/cenilke#naloga2-podcenjuje
 besedilo: »$D(s) > 0$ in $E(s) < \sigma$. Cenilka $s$ je pristranska: v povprečju podcenjuje $\sigma$.« -/
 theorem naloga2_podcenjuje {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (s : Ω → ℝ) (σ : ℝ)
-    (hσ : 0 < σ) (hs : MemLp s 2 P) (hE : ∫ ω, s ω ^ 2 ∂P = σ ^ 2) (hD : 0 < Var[s; P]) :
-    ∫ ω, s ω ∂P < σ ∧ prist P s σ < 0 := by
+    (hσ : 0 < σ) (hs : MemLp s 2 P) (hE : ∫ ω, s ω ^ 2 ∂P = σ ^ 2) (hk : ¬∃ c, s =ᵐ[P] fun _ => c) :
+    0 < Var[s; P] ∧ ∫ ω, s ω ∂P < σ ∧ prist P s σ < 0 := by
+  have hD : 0 < Var[s; P] := by
+    refine (variance_nonneg s P).lt_of_ne' fun h => hk ⟨∫ ω, s ω ∂P, ?_⟩
+    have h1 : ∫ ω, (s ω - ∫ x, s x ∂P) ^ 2 ∂P = 0 := (E_odmik hs rfl).trans h
+    have h3 : Integrable (fun ω => (s ω - ∫ x, s x ∂P) ^ 2) P := (hs.sub (memLp_const _)).integrable_sq
+    filter_upwards [(integral_eq_zero_iff_of_nonneg (fun ω => sq_nonneg _) h3).mp h1] with ω h2
+    exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h2)
   have h1 := (naloga2_disperzija P s σ hs hE).2.2
   have h2 : ∫ ω, s ω ∂P < σ := lt_of_pow_lt_pow_left₀ 2 hσ.le (by linarith)
-  exact ⟨h2, by rw [prist]; linarith⟩
+  exact ⟨hD, h2, by rw [prist]; linarith⟩
 example := naloga2_podcenjuje (mP 5) (fun ω => ω 0) 1 one_pos ((vP 5).kvadrat 0)
   (by have := E_odmik ((vP 5).kvadrat 0) ((vP 5).pricakovana 0)
       rw [(vP 5).disperzija 0] at this
-      simpa using this) (by rw [(vP 5).disperzija 0]; exact one_pos)
+      simpa using this)
+  (by rintro ⟨c, hc⟩
+      have h1 := (vP 5).disperzija 0
+      rw [variance_congr hc, variance_eq_integral aemeasurable_const] at h1
+      simp at h1)
 
 /-- Pomožno: MSE obeh cenilk pri dani D(s²).
 pomozno -/

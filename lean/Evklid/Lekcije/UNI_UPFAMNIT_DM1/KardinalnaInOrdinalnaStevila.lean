@@ -715,17 +715,20 @@ example := primer4_dva 0 primer4_ena
 /-- 0 + α = α: limitni korak in sklep po transfinitni indukciji.
 trditev: UNI-UPFAMNIT-DM1/kardinalna-in-ordinalna-stevila#primer4-tri
 besedilo: »Naj bo $\lambda$ limitni in $0 + \beta = \beta$ za vse $\beta < \lambda$. Tedaj je $0 + \lambda = \sup_{\beta < \lambda} (0 + \beta) = \sup_{\beta < \lambda} \beta = \lambda$, ker je limitni ordinal unija (supremum) vseh manjših. Po transfinitni indukciji trditev velja za vse $\alpha$. Opazi: pravilo $\alpha + 0 = \alpha$ je definicija, $0 + \alpha = \alpha$ pa izrek, ker vsota ni komutativna.« -/
-theorem primer4_tri : (∀ l : Ordinal.{u}, IsSuccLimit l → (∀ b < l, 0 + b = b) → 0 + l = l) ∧ (∀ a : Ordinal.{u}, 0 + a = a) ∧
+theorem primer4_tri : (∀ l : Ordinal.{u}, IsSuccLimit l → (∀ b < l, 0 + b = b) →
+      IsLUB ((fun b => 0 + b) '' Set.Iio l) (0 + l) ∧ (fun b => 0 + b) '' Set.Iio l = Set.Iio l ∧
+      IsLUB (Set.Iio l) l ∧ 0 + l = l) ∧ (∀ a : Ordinal.{u}, 0 + a = a) ∧
     ∃ a b : Ordinal.{u}, a + b ≠ b + a := by
-  have h : ∀ l : Ordinal.{u}, IsSuccLimit l → (∀ b < l, 0 + b = b) → 0 + l = l := by
+  have h : ∀ l : Ordinal.{u}, IsSuccLimit l → (∀ b < l, 0 + b = b) →
+      IsLUB ((fun b => 0 + b) '' Set.Iio l) (0 + l) ∧ (fun b => 0 + b) '' Set.Iio l = Set.Iio l ∧
+      IsLUB (Set.Iio l) l ∧ 0 + l = l := by
     intro l hl hb
     have h1 := (vsota_rekurzija 0).2.2 l hl
     have h2 : (fun b => 0 + b) '' Set.Iio l = Set.Iio l := by
       rw [Set.image_congr (g := id) (fun b hb' => hb b hb'), Set.image_id]
-    rw [h2] at h1
-    exact h1.unique hl.isLUB_Iio
+    exact ⟨h1, h2, hl.isLUB_Iio, (h2 ▸ h1).unique hl.isLUB_Iio⟩
   exact ⟨h, indukcija_trije _ primer4_ena (fun a ha => (primer4_dva a ha).1.trans (primer4_dva a ha).2)
-    (fun l hl hb => h l ((limitni l).2 hl) hb), 1, ω, nekomutativnost.2.1⟩
+    (fun l hl hb => (h l ((limitni l).2 hl) hb).2.2.2), 1, ω, nekomutativnost.2.1⟩
 example := primer4_tri.1 ω isSuccLimit_omega0 (fun b _ => zero_add b)
 
 /-- 2·(ω + 3) = 2·ω + 2·3 = ω + 6 po levi distributivnosti.
