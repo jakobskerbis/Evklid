@@ -31,7 +31,10 @@ test("worker: način preverjanja", { skip: !HAVE && "SymPy ni na voljo" }, async
   // decimalke: točen račun z ulomki ostane simbolen, 53-bitno zaokroževanje, ki skrije napako, pa ne (pregled PV-03)
   assert.equal(await nacin("value", ["0.05*240", "12"]), "true/symbolic");
   assert.equal(await nacin("value", ["100000000.05*100000001", "10000000105000000"]), "true/numeric");
-  assert.equal(await nacin("solve", ["x/100000001=100000000.05", "x", "10000000105000000"]), "true/numeric");
+  // enačba je točna (AUDIT-283): rešitev je …000.05, celo število ni rešitev (prej ga je 53-bitni Float skril)
+  assert.equal(await nacin("solve", ["x/100000001=100000000.05", "x", "10000000105000000"]), "false/symbolic");
+  assert.equal(await nacin("solve", ["x/100000001=100000000.05", "x", "10000000105000000.05"]), "true/symbolic"); // trditev je zdaj točno število
+  assert.equal(await nacin("solve", ["x/100000001=100000000.05", "x", "10000000105000001"]), "false/symbolic");
   assert.equal(await nacin("value", ["100000000,05*100000001", "10000000105000000"]), "true/numeric");
   assert.equal(await nacin("value", ["(100000000+5e-2)*100000001", "10000000105000000"]), "true/numeric");
   assert.equal(await nacin("value", ["0,05*240", "12"]), "true/symbolic");
@@ -49,7 +52,7 @@ test("worker: način preverjanja", { skip: !HAVE && "SymPy ni na voljo" }, async
   assert.equal(await nacin("value", ["sqrt(2)", "1.414"]), "true/numeric");
   assert.equal(await nacin("units", ["3.2*kg*9.81*m/s^2", "31.4*N"]), "true/numeric");
   assert.equal(await nacin("solve", ["sin(x)=0", "x", "k*pi"]), "true/numeric");
-  assert.equal(await nacin("equal", ["0.1+0.2", "0.3"]), "true/numeric");
+  assert.equal(await nacin("equal", ["0.1+0.2", "0.3"]), "true/symbolic"); // decimalke kot ulomki (AUDIT-283/290)
   // »ne drži« ostane, kot je bil
   assert.equal((await casCheck("value", ["3/4+1/2", "4/6"])).ok, false);
   assert.equal((await casCheck("solve", ["x^2-5*x+6=0", "x", "2"])).ok, false);
