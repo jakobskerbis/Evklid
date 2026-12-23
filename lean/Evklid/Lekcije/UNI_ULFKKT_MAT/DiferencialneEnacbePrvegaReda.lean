@@ -9,7 +9,8 @@ Pri Picardovem izreku je M > 0 poljubna meja za |f| na R (max |f| je najmanjša 
 zaprtega intervala je odvod enostranski. Enote (min, mol/L, L, kg, °C, g/L) so izpuščene. Zaokrožena števila so dokazana kot meje.
 Ni v Leanu: zgodbe (radiokarbonsko datiranje, posoda, avto, bioreaktor), smerno polje in simulacija, navodila za postopek,
 seznami »Naučili se bomo« in »Znati moraš«, ideja dokaza Picardovega izreka z oceno M Lⁿ|x − x₀|ⁿ⁺¹/(n+1)!, globalni obstoj pri največ linearni
-rasti (izreka v tej obliki ni v Mathlibu), določanje reda reakcije z regresijo kot postopek, enota konstante hitrosti, opis »začetek raste skoraj eksponentno«.
+rasti (izreka v tej obliki ni v Mathlibu), določanje reda reakcije z regresijo kot postopek, enota konstante hitrosti, opis »začetek raste skoraj eksponentno«; splošna trditev, da se rešitvi, kjer velja Picardov izrek, ne sekata (dokazani sta lokalna enoličnost in
+razpored logističnih krivulj).
 -/
 module
 
@@ -552,10 +553,9 @@ theorem newton (k To T0 : ℝ) (T : ℝ → ℝ) :
 
 example := (newton 1 0 1 _).2 ((newton_z 1 0 1 _).2 rfl)
 
-/-- Picardov izrek z Lipschitzovim pogojem, h = min(a, b/M).
-trditev: UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#picard-natancno
-besedilo: »**Picardov izrek natančneje.** Naj bo $f$ zvezna na pravokotniku $R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]$ in naj zadošča **Lipschitzovemu pogoju** po $y$: obstaja $L$, da je $|f(x, y_1) - f(x, y_2)| \le L\,|y_1 - y_2|$ za vse točke iz $R$. (Zadošča, da je $\partial f/\partial y$ zvezna na $R$; tedaj je $L = \max|\partial f/\partial y|$ po Lagrangeovem izreku.) Naj bo $M = \max_R |f|$ in $h = \min(a, b/M)$. Tedaj ima začetni problem natanko eno rešitev na $[x_0 - h, x_0 + h]$.« -/
-theorem picard_natancno {f : ℝ → ℝ → ℝ} {x₀ y₀ a b L M : ℝ} (ha : 0 < a) (hb : 0 < b) (hM : 0 < M)
+/-- Pomožno: jedro Picardovega izreka (obstoj in enoličnost pri Lipschitzovem pogoju).
+pomozno -/
+theorem picard_jedro {f : ℝ → ℝ → ℝ} {x₀ y₀ a b L M : ℝ} (ha : 0 < a) (hb : 0 < b) (hM : 0 < M)
     (hcf : ContinuousOn (Function.uncurry f) (Icc (x₀ - a) (x₀ + a) ×ˢ Icc (y₀ - b) (y₀ + b)))
     (hL : ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y₁ ∈ Icc (y₀ - b) (y₀ + b), ∀ y₂ ∈ Icc (y₀ - b) (y₀ + b),
       |f x y₁ - f x y₂| ≤ L * |y₁ - y₂|)
@@ -618,8 +618,43 @@ theorem picard_natancno {f : ℝ → ℝ → ℝ} {x₀ y₀ a b L M : ℝ} (ha 
       (fun t ht => (hαd t (Ioo_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 ht.2)) (fun t _ => hmem t) ?_
     rw [hz0, hpic x₀ hx₀]; simp [ODE.picard]
 
+/-- Pomožno: omejen parcialni odvod po y da Lipschitzov pogoj (Lagrangeov izrek).
+pomozno -/
+theorem lipschitz_iz_odvoda {f fy : ℝ → ℝ → ℝ} {x₀ y₀ a b L : ℝ}
+    (hd : ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y ∈ Icc (y₀ - b) (y₀ + b), HasDerivWithinAt (f x) (fy x y) (Icc (y₀ - b) (y₀ + b)) y)
+    (hL : ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y ∈ Icc (y₀ - b) (y₀ + b), |fy x y| ≤ L) :
+    ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y₁ ∈ Icc (y₀ - b) (y₀ + b), ∀ y₂ ∈ Icc (y₀ - b) (y₀ + b), |f x y₁ - f x y₂| ≤ L * |y₁ - y₂| :=
+  fun x hx _ h₁ _ h₂ => (convex_Icc _ _).norm_image_sub_le_of_norm_hasDerivWithin_le (hd x hx) (hL x hx) h₂ h₁
+
+/-- Picardov izrek z Lipschitzovim pogojem, h = min(a, b/M); če je ∂f/∂y zvezna na R, je L = max|∂f/∂y| ustrezna konstanta.
+trditev: UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#picard-natancno
+besedilo: »**Picardov izrek natančneje.** Naj bo $f$ zvezna na pravokotniku $R = [x_0 - a, x_0 + a] \times [y_0 - b, y_0 + b]$ in naj zadošča **Lipschitzovemu pogoju** po $y$: obstaja $L$, da je $|f(x, y_1) - f(x, y_2)| \le L\,|y_1 - y_2|$ za vse točke iz $R$. (Zadošča, da je $\partial f/\partial y$ zvezna na $R$; tedaj je $L = \max|\partial f/\partial y|$ po Lagrangeovem izreku.) Naj bo $M = \max_R |f|$ in $h = \min(a, b/M)$. Tedaj ima začetni problem natanko eno rešitev na $[x_0 - h, x_0 + h]$.« -/
+theorem picard_natancno {f : ℝ → ℝ → ℝ} {x₀ y₀ a b L M : ℝ} (ha : 0 < a) (hb : 0 < b) (hM : 0 < M)
+    (hcf : ContinuousOn (Function.uncurry f) (Icc (x₀ - a) (x₀ + a) ×ˢ Icc (y₀ - b) (y₀ + b)))
+    (hL : ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y₁ ∈ Icc (y₀ - b) (y₀ + b), ∀ y₂ ∈ Icc (y₀ - b) (y₀ + b),
+      |f x y₁ - f x y₂| ≤ L * |y₁ - y₂|)
+    (hf : ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y ∈ Icc (y₀ - b) (y₀ + b), |f x y| ≤ M) :
+    0 < min a (b / M) ∧ (∃ y : ℝ → ℝ, (y x₀ = y₀ ∧ ∀ x ∈ Icc (x₀ - min a (b / M)) (x₀ + min a (b / M)),
+        y x ∈ Icc (y₀ - b) (y₀ + b) ∧
+        HasDerivWithinAt y (f x (y x)) (Icc (x₀ - min a (b / M)) (x₀ + min a (b / M))) x) ∧
+      ∀ z : ℝ → ℝ, (z x₀ = y₀ ∧ ∀ x ∈ Icc (x₀ - min a (b / M)) (x₀ + min a (b / M)),
+        z x ∈ Icc (y₀ - b) (y₀ + b) ∧
+        HasDerivWithinAt z (f x (z x)) (Icc (x₀ - min a (b / M)) (x₀ + min a (b / M))) x) →
+        EqOn z y (Icc (x₀ - min a (b / M)) (x₀ + min a (b / M)))) ∧
+      ∀ fy : ℝ → ℝ → ℝ, (∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y ∈ Icc (y₀ - b) (y₀ + b), HasDerivWithinAt (f x) (fy x y) (Icc (y₀ - b) (y₀ + b)) y) →
+        ContinuousOn (Function.uncurry fy) (Icc (x₀ - a) (x₀ + a) ×ˢ Icc (y₀ - b) (y₀ + b)) →
+        ∃ L', IsGreatest ((fun z : ℝ × ℝ => |fy z.1 z.2|) '' (Icc (x₀ - a) (x₀ + a) ×ˢ Icc (y₀ - b) (y₀ + b))) L' ∧
+          ∀ x ∈ Icc (x₀ - a) (x₀ + a), ∀ y₁ ∈ Icc (y₀ - b) (y₀ + b), ∀ y₂ ∈ Icc (y₀ - b) (y₀ + b), |f x y₁ - f x y₂| ≤ L' * |y₁ - y₂| := by
+  have h := picard_jedro ha hb hM hcf hL hf
+  refine ⟨h.1, h.2, fun fy hd hc => ?_⟩
+  obtain ⟨L', hL'⟩ := ((isCompact_Icc.prod isCompact_Icc).image_of_continuousOn hc.abs).exists_isGreatest
+    ⟨_, (x₀, y₀), ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩, rfl⟩
+  exact ⟨L', hL', lipschitz_iz_odvoda hd fun x hx y hy => hL'.2 ⟨(x, y), ⟨hx, hy⟩, rfl⟩⟩
+
 example := picard_natancno (f := fun _ _ => 1) (x₀ := 0) (y₀ := 0) (a := 1) (b := 1) (L := 0) (M := 1) one_pos one_pos one_pos
   continuousOn_const (by simp) (by simp)
+example := (picard_natancno (f := fun _ _ => 1) (x₀ := 0) (y₀ := 0) (a := 1) (b := 1) (L := 0) (M := 1) one_pos one_pos one_pos
+  continuousOn_const (by simp) (by simp)).2.2 (fun _ _ => 0) (fun _ _ _ _ => hasDerivWithinAt_const _ _ _) continuousOn_const
 
 /-- Picardov izrek z zveznim parcialnim odvodom, lokalna oblika.
 pomozno -/
@@ -635,7 +670,7 @@ theorem picard_z {f fy : ℝ → ℝ → ℝ} {x₀ y₀ a b : ℝ} (ha : 0 < a)
   have hK : IsCompact (Icc (x₀ - a) (x₀ + a) ×ˢ Icc (y₀ - b) (y₀ + b)) := isCompact_Icc.prod isCompact_Icc
   obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hcf
   obtain ⟨L, hL⟩ := hK.exists_bound_of_continuousOn hcd
-  have := picard_natancno (f := f) (x₀ := x₀) (y₀ := y₀) (a := a) (b := b) (L := L) (M := max M 1) ha hb (by positivity) hcf
+  have := picard_jedro (f := f) (x₀ := x₀) (y₀ := y₀) (a := a) (b := b) (L := L) (M := max M 1) ha hb (by positivity) hcf
     (fun x hx u hu v hv => (convex_Icc _ _).norm_image_sub_le_of_norm_hasDerivWithin_le (fun y hy => hd x hx y hy)
       (fun y hy => hL (x, y) ⟨hx, hy⟩) hv hu)
     (fun x hx y hy => (hM (x, y) ⟨hx, hy⟩).trans (le_max_left _ _))
@@ -1076,6 +1111,20 @@ theorem p3_korak9 : (∀ t : ℝ, 0 ≤ t → 100 + 2 * t = 2 * (50 + t) ∧
   field_simp; ring
 
 example := p3_korak9.1 0 le_rfl
+
+/-- Korak 12: γ strogo narašča od 0,05 proti 0,2, vrednosti 0,2 pa ne doseže.
+trditev: UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#p3-korak12
+besedilo: »$\gamma$ narašča od $0{,}05\,\mathrm{kg/L}$ proti $0{,}2\,\mathrm{kg/L}$ (koncentraciji dotoka), a je ne doseže.« -/
+theorem p3_korak12 : (0.2 : ℝ) - 375 / (50 + 0) ^ 2 = 0.05 ∧ StrictMonoOn (fun t : ℝ => 0.2 - 375 / (50 + t) ^ 2) (Ici 0) ∧
+    Tendsto (fun t : ℝ => 0.2 - 375 / (50 + t) ^ 2) atTop (𝓝 0.2) ∧ ∀ t : ℝ, 0 ≤ t → 0.2 - 375 / (50 + t) ^ 2 < 0.2 := by
+  refine ⟨by norm_num, fun s hs t ht h => ?_, ?_, fun t ht => sub_lt_self _ (by positivity)⟩
+  · have hs' : 0 < 50 + s := by linarith [mem_Ici.1 hs]
+    exact sub_lt_sub_left (div_lt_div_of_pos_left (by norm_num) (by positivity) (by gcongr)) _
+  · have h : Tendsto (fun t : ℝ => (50 + t) ^ 2) atTop atTop :=
+      (tendsto_pow_atTop two_ne_zero).comp (tendsto_atTop_add_const_left _ _ tendsto_id)
+    simpa using (h.const_div_atTop 375).const_sub 0.2
+
+example := p3_korak12.2.2.2 0 le_rfl
 
 /-- Korak 10: γ = 0,1 pri t = √3750 − 50 ≈ 11,2.
 trditev: UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#p3-korak10

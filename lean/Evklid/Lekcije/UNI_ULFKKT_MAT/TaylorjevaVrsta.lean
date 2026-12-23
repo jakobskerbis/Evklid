@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/taylorjeva-vrsta.md
-sha256: a3e7848810ffd88fe6cacaefb7c83d9ae5d0f916d939654e23d264703aaec115
+sha256: 331452624ce85b3b0d073e46a45b04667353d7c82112a4bcefb89fa3cfd8fd8c
 Model: `V0 a S` pomeni, da delne vsote a₀ + … + aₙ₋₁ konvergirajo k S; `HasSum` (absolutna konvergenca) je močnejši. `tc f a n` je f⁽ⁿ⁾(a)/n!,
 `T f a n` Taylorjev polinom stopnje n, `R f a n` = f − T f a n. Odvod reda n je Mathlibov `iteratedDeriv n f`; »f ima odvode na intervalu I« pomeni
 `ContDiffAt` v vsaki točki množice I (`OrdConnected`). `bin α n` je posplošeni binomski koeficient, `pl` funkcija e^{−1/x²} s pl 0 = 0.
 Fizikalne količine so realna števila v navedenih enotah; približki so dokazani z mejami.
 Ni v Leanu: konvergenca binomske vrste na robu in njen polmer R = 1 (dokazana je limita kvocienta), opisi risb, razredi analitičnih funkcij, izrek o
 polmeru v kompleksni ravnini (dokazan je zgled 1/(1 + x²)), popačenje signala in delovanje knjižnic, meje v stavku »Na sliki«,
-kjer se T₁, T₃, T₅ »držijo« sinusa, primerjava s številom členov vrste za ln 2 v odgovoru Primera 3, izpitni cilji in napotki.
+kjer se T₁, T₃, T₅ »držijo« sinusa, izpitni cilji in napotki.
 -/
 module
 
@@ -1331,16 +1331,73 @@ theorem primer3_prava : 0.6931348 < log 2 ∧ log 2 < 0.6931348 + 0.0000127 ∧ 
     0 < log 2 - (2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309) :=
   ⟨by linarith [log_two_gt_d9], by linarith [log_two_lt_d9], by rw [abs_lt]; constructor <;> linarith [log_two_gt_d9, log_two_lt_d9], p3l.1⟩
 
-/-- Odgovor primera 3.
+/-- Pomožno: napaka delne vsote alternirajoče vrste za ln 2 je med 1/(2(N + 1)) in 1/(2N).
+pomozno -/
+theorem log2ost (N : ℕ) : 1 / (2 * ((N : ℝ) + 1)) ≤ |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)| ∧
+    |log 2 - ∑ k ∈ Finset.range (N + 1), (-1 : ℝ) ^ k / (k + 1)| ≤ 1 / (2 * ((N : ℝ) + 1)) := by
+  have ci : ∀ n : ℕ, IntervalIntegrable (fun t : ℝ => t ^ n * (1 + t)⁻¹) MeasureTheory.volume 0 1 := fun n => by
+    have h : ContinuousOn (fun t : ℝ => (1 + t)⁻¹) (Set.uIcc 0 1) := by
+      refine ContinuousOn.inv₀ (by fun_prop) fun t ht => ?_
+      rw [Set.uIcc_of_le zero_le_one] at ht
+      linarith [ht.1]
+    exact ((continuous_pow n).continuousOn.mul h).intervalIntegrable
+  have s : ∀ n : ℕ, (∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹) + ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ = 1 / ((n : ℝ) + 1) := fun n => by
+    rw [← intervalIntegral.integral_add (ci n) (ci (n + 1)), intervalIntegral.integral_congr (g := fun t : ℝ => t ^ n), integral_pow]
+    · simp
+    · intro t ht
+      rw [Set.uIcc_of_le zero_le_one] at ht
+      have : 1 + t ≠ 0 := by linarith [ht.1]
+      change t ^ n * (1 + t)⁻¹ + t ^ (n + 1) * (1 + t)⁻¹ = t ^ n
+      field_simp; ring
+  have m : ∀ n : ℕ, ∫ t in (0 : ℝ)..1, t ^ (n + 1) * (1 + t)⁻¹ ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
+    intervalIntegral.integral_mono_on zero_le_one (ci _) (ci _) fun t ht =>
+      mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one ht.1 ht.2 n.le_succ) (inv_nonneg.2 (by linarith [ht.1]))
+  have p : ∀ n : ℕ, 0 ≤ ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n =>
+    intervalIntegral.integral_nonneg zero_le_one fun t ht => mul_nonneg (pow_nonneg ht.1 _) (inv_nonneg.2 (by linarith [ht.1]))
+  have e : ∀ n : ℕ, log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1) = (-1) ^ n * ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := by
+    intro n
+    induction n with
+    | zero =>
+      have := intervalIntegral.integral_comp_add_left (a := 0) (b := 1) (fun x : ℝ => x⁻¹) 1
+      simp only [Finset.range_zero, Finset.sum_empty, sub_zero, pow_zero, one_mul]
+      rw [this, integral_inv_of_pos (by norm_num) (by norm_num)]; norm_num
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ← sub_sub, ih, div_eq_mul_one_div, ← s n, pow_succ]; ring
+  have a : ∀ n : ℕ, |log 2 - ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k / (k + 1)| = ∫ t in (0 : ℝ)..1, t ^ n * (1 + t)⁻¹ := fun n => by
+    rw [e, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_of_nonneg (p n)]
+  have h : 1 / (2 * ((N : ℝ) + 1)) = 1 / 2 * (1 / ((N : ℝ) + 1)) := by rw [one_div_mul_one_div]
+  rw [a, a, h, ← s N]
+  constructor <;> linarith [m N]
+
+/-- Pomožno: napaka pod 1,3·10⁻⁵ se pri tej vrsti začne pri približno 38 461 členih.
+pomozno -/
+theorem clenov_ln2 : (∀ N : ℕ, N ≤ 38460 → 1.3 * 10⁻¹ ^ 5 < |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)|) ∧
+    ∀ N : ℕ, 38462 ≤ N → |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)| < 1.3 * 10⁻¹ ^ 5 := by
+  constructor
+  · intro N hN
+    have h : (N : ℝ) ≤ 38460 := by exact_mod_cast hN
+    refine lt_of_lt_of_le ?_ (log2ost N).1
+    rw [lt_div_iff₀ (by positivity)]; norm_num; linarith
+  · intro N hN
+    obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := ⟨N - 1, by omega⟩
+    have h : (38461 : ℝ) ≤ n := by exact_mod_cast (by omega : 38461 ≤ n)
+    refine lt_of_le_of_lt (log2ost n).2 ?_
+    rw [div_lt_iff₀ (by positivity)]; norm_num; linarith
+
+/-- Odgovor primera 3; vrsta 1 − 1/2 + 1/3 − … ima pri 38 460 členih ali manj napako nad 1,3·10⁻⁵, od 38 462 členov naprej pa pod njo.
 trditev: UNI-ULFKKT-MAT/taylorjeva-vrsta#primer3-odgovor
-besedilo: »Odgovor: $f(x) = 2\sum_{k=0}^{\infty} \frac{x^{2k+1}}{2k+1}$ na $(-1, 1)$; štirje členi pri $x = \frac13$ dajo $\ln 2 \approx 0{,}69313$ z napako pod $1{,}3 \cdot 10^{-5}$.« -/
+besedilo: »Odgovor: $f(x) = 2\sum_{k=0}^{\infty} \frac{x^{2k+1}}{2k+1}$ na $(-1, 1)$; štirje členi pri $x = \frac13$ dajo $\ln 2 \approx 0{,}69313$ z napako pod $1{,}3 \cdot 10^{-5}$. Vrsta iz točke 6 Razlage bi za isto natančnost potrebovala skoraj $40\,000$ členov.« -/
 theorem primer3_odgovor : (∀ x ∈ Ioo (-1 : ℝ) 1, HasSum (fun k : ℕ => 2 * (x ^ (2 * k + 1) / (2 * (k : ℝ) + 1))) (log ((1 + x) / (1 - x)))) ∧
-    |log 2 - (2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309)| < 1.3 * 10⁻¹ ^ 5 ∧ |2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309 - (0.69313 : ℝ)| < 0.000005 := by
-  refine ⟨fun x hx => (vf (abs_lt.mpr hx)).congr_fun fun k => by ring, ?_, by norm_num [abs_lt]⟩
+    |log 2 - (2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309)| < 1.3 * 10⁻¹ ^ 5 ∧ |2 / 3 + 2 / 81 + 2 / 1215 + 2 / 15309 - (0.69313 : ℝ)| < 0.000005 ∧
+    (∀ N : ℕ, N ≤ 38460 → 1.3 * 10⁻¹ ^ 5 < |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)|) ∧
+    ∀ N : ℕ, 38462 ≤ N → |log 2 - ∑ k ∈ Finset.range N, (-1 : ℝ) ^ k / (k + 1)| < 1.3 * 10⁻¹ ^ 5 := by
+  refine ⟨fun x hx => (vf (abs_lt.mpr hx)).congr_fun fun k => by ring, ?_, by norm_num [abs_lt], clenov_ln2⟩
   have h := p3l
   rw [abs_of_pos h.1]; norm_num at h ⊢; linarith [h.2]
 
 example := primer3_odgovor.1 0 (by norm_num)
+example := primer3_odgovor.2.2.2.1 0 (by norm_num)
+example := primer3_odgovor.2.2.2.2 40000 (by norm_num)
 
 /-! ## Primer 4 -/
 

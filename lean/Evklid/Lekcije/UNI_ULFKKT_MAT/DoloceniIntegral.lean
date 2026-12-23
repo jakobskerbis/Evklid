@@ -7,7 +7,9 @@ točke ξᵢ), izrek `riemann_zvezna` pa pove, da je vsaka zvezna f na [a, b] in
 je v lastnostih `IntervalIntegrable`. Ploščina med grafoma in prostornina vrtenine sta dokazani kot Lebesgueova mera lika oziroma telesa.
 Enote (dm, L, mm/h, mg/L, J) so izpuščene, računa se s števili; numerični približki so dokazani z mejami.
 Ni v Leanu: integrabilnost monotonih funkcij in funkcij s končno mnogo nezveznostmi (Riemannov smisel), Darbouxove vsote, tabela primerjav,
-zgodovina (Arhimed, Riemann, Newton, Leibniz), kromatografija, masna bilanca, risbe; formuli za pot in delo kot fizikalni definiciji.
+zgodovina (Arhimed, Riemann, Newton, Leibniz), kromatografija, masna bilanca, risbe; formuli za pot in delo kot fizikalni definiciji,
+formula za dolžino krivulje ∫√(1 + f'²), ploščina kot ∫|f − g| pri grafih, ki se sekata, konvergenca vsot za ∫₀¹ x² proti 1/3 pri
+n → ∞ za konkretne delitve (posebni primer `riemann_zvezna`), Lebesgueov integral Dirichletove funkcije (0).
 -/
 module
 
@@ -1340,12 +1342,46 @@ theorem kon : (∀ x, 0 ≤ konica x) ∧ IntervalIntegrable konica volume 0 2 �
   · exact (intervalIntegrable_const (c := (0 : ℝ))).congr_ae (ae_restrict_of_ae hae.symm)
   · rw [intervalIntegral.integral_congr_ae (hae.mono fun x hx _ => hx)]; simp
 
-/-- Naloga 3, korak 4: funkcija, ki je 1 le v x = 1, je nenegativna in integrabilna z integralom 0, a ni povsod 0.
+/-- Riemannove vsote funkcije `konica` gredo proti 0: točka 1 leži v največ dveh podintervalih.
+pomozno -/
+theorem konica_riemann : RInt konica 0 2 0 := by
+  intro ε hε
+  refine ⟨ε / 3, by positivity, fun n x ξ _ _ hx hd hξ => ?_⟩
+  have m : ∀ i j, i < j → j ≤ n → x i < x j := fun i j hij => by
+    induction j, hij using Nat.le_induction with
+    | base => exact fun h => hx i h
+    | succ j _ ih => exact fun h => (ih (by omega)).trans (hx j h)
+  classical
+  let A := (Finset.range n).filter fun i => ξ i = 1
+  have hs : ∑ i ∈ Finset.range n, konica (ξ i) * (x (i + 1) - x i) = ∑ i ∈ A, (x (i + 1) - x i) := by
+    simp only [A, Finset.sum_filter, konica, ite_mul, one_mul, zero_mul]
+  have hA : ∀ i ∈ A, i < n ∧ x i ≤ 1 ∧ 1 ≤ x (i + 1) := fun i hi => by
+    obtain ⟨h1, h2⟩ := Finset.mem_filter.1 hi
+    have h3 := hξ i (Finset.mem_range.1 h1)
+    rw [h2] at h3
+    exact ⟨Finset.mem_range.1 h1, h3⟩
+  have hc : A.card ≤ 2 := by
+    rcases A.eq_empty_or_nonempty with h | h
+    · simp [h]
+    · refine (Finset.card_le_card (t := {A.min' h, A.min' h + 1}) fun j hj => ?_).trans Finset.card_le_two
+      have h1 := A.min'_le j hj
+      have h2 := hA _ (A.min'_mem h)
+      by_contra hne
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hne
+      have := m (A.min' h + 1) j (by omega) (hA j hj).1.le
+      linarith [(hA j hj).2.1, h2.2.2]
+  rw [hs, sub_zero, abs_of_nonneg (Finset.sum_nonneg fun i hi => (sub_pos.2 (hx i (hA i hi).1)).le)]
+  have h := Finset.sum_le_card_nsmul A (fun i => x (i + 1) - x i) (ε / 3) fun i hi => (hd i (hA i hi).1).le
+  have hc' : (A.card : ℝ) ≤ 2 := by exact_mod_cast hc
+  rw [nsmul_eq_mul] at h
+  nlinarith
+
+/-- Naloga 3, korak 4: funkcija, ki je 1 le v x = 1, je nenegativna in (Riemannovo) integrabilna z integralom 0, a ni povsod 0.
 trditev: UNI-ULFKKT-MAT/doloceni-integral#naloga-3-brez-zveznosti
 besedilo: »$f(x) = 0$ za $x \neq 1$ in $f(1) = 1$ na $[0, 2]$ je nenegativna in integrabilna z integralom $0$« -/
 theorem naloga3_brez_zveznosti : (∀ x : ℝ, x ≠ 1 → konica x = 0) ∧ konica 1 = 1 ∧ (∀ x, 0 ≤ konica x) ∧
-    IntervalIntegrable konica volume 0 2 ∧ ∫ x in (0 : ℝ)..2, konica x = 0 :=
-  ⟨fun _ hx => ite_eq_right hx, ite_eq_left rfl, kon.1, kon.2.1, kon.2.2.1⟩
+    RInt konica 0 2 0 ∧ IntervalIntegrable konica volume 0 2 ∧ ∫ x in (0 : ℝ)..2, konica x = 0 :=
+  ⟨fun _ hx => ite_eq_right hx, ite_eq_left rfl, kon.1, konica_riemann, kon.2.1, kon.2.2.1⟩
 
 example := naloga3_brez_zveznosti.1 0 zero_ne_one
 
@@ -1361,11 +1397,11 @@ trditev: UNI-ULFKKT-MAT/doloceni-integral#naloga-3
 besedilo: »Odgovor: za zvezne nenegativne funkcije trditev velja, brez katerekoli od obeh predpostavk pa ne.« -/
 theorem naloga3 : (∀ (f : ℝ → ℝ) (a b : ℝ), a < b → ContinuousOn f (Icc a b) → (∀ x ∈ Icc a b, 0 ≤ f x) →
       ∫ x in a..b, f x = 0 → ∀ x ∈ Icc a b, f x = 0) ∧
-    (∃ f : ℝ → ℝ, IntervalIntegrable f volume 0 2 ∧ (∀ x ∈ Icc (0 : ℝ) 2, 0 ≤ f x) ∧ ∫ x in (0 : ℝ)..2, f x = 0 ∧
+    (∃ f : ℝ → ℝ, RInt f 0 2 0 ∧ IntervalIntegrable f volume 0 2 ∧ (∀ x ∈ Icc (0 : ℝ) 2, 0 ≤ f x) ∧ ∫ x in (0 : ℝ)..2, f x = 0 ∧
       ¬ ∀ x ∈ Icc (0 : ℝ) 2, f x = 0) ∧
     ∃ f : ℝ → ℝ, ContinuousOn f (Icc 0 (2 * π)) ∧ ∫ x in (0 : ℝ)..(2 * π), f x = 0 ∧ ¬ ∀ x ∈ Icc (0 : ℝ) (2 * π), f x = 0 := by
   refine ⟨fun f a b hab hf h0 hi => n3 hab hf h0 hi,
-    ⟨konica, kon.2.1, fun x _ => kon.1 x, kon.2.2.1, fun h => kon.2.2.2 (h 1 (by norm_num))⟩, ⟨sin, ?_⟩⟩
+    ⟨konica, konica_riemann, kon.2.1, fun x _ => kon.1 x, kon.2.2.1, fun h => kon.2.2.2 (h 1 (by norm_num))⟩, ⟨sin, ?_⟩⟩
   obtain ⟨h1, h2, x, hx, hne⟩ := naloga3_brez_nenegativnosti
   exact ⟨h1, h2, fun h => hne (h x hx)⟩
 

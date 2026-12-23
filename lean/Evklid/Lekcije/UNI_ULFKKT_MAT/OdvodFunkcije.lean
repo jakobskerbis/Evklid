@@ -4,8 +4,11 @@ sha256: 66af32bdd788e471e75ccc98a54638e581f6e41793cb2659914899ba8bc49b2b
 Model: »(f(x))' = d v točki x« je Mathlibov `HasDerivAt f d x`; povezava z limito diferenčnega kvocienta je v `definicija`.
 Funkcije so ℝ → ℝ. Kot v stopinjah je arctan·180/π. Enote so izpuščene; ≈ je dokazan z
 mejo napake.
-Ni v Leanu: Naloga 1 (odsekoma podana funkcija s parametroma a in b), koren ∛x v točki 0, x²·sin(1/x), geometrijski opis (sekanta, tangenta kot limita sekant, lupa, špica), enote odvoda, termodinamične količine in
-titracija (poimenovanja), zamisel in natančen dokaz verižnega pravila z o(h) (pravilo samo je dokazano), zgodovina.
+Realni kubični koren ∛x je `kub` (tudi za x < 0), karakteriziran z y³ = x.
+Ni v Leanu: geometrijski opis (sekanta, tangenta kot limita sekant, lupa, špica, navpična tangenta), enote odvoda, začetna hitrost
+0,037 in hitrost 0,023 po 10 min pri reakciji prvega reda, Faradayev zakon I/(zF), pravilo, da je relativna napaka prostornine krogle
+trikratnik relativne napake polmera, termodinamične količine in titracija (poimenovanja), zamisel in natančen dokaz verižnega pravila
+z o(h) (pravilo samo je dokazano), limitni zapis dokaza za inverzno funkcijo s k in h (izrek je dokazan), zgodovina.
 -/
 module
 
@@ -796,14 +799,14 @@ theorem primer3_ni (x : ℝ) : √(x ^ 2 + 9) > √(x ^ 2) ∧ √(x ^ 2) = |x| 
   rw [(primer3_odvod.1 x).2] at this
   rw [← c, ← this] at b; norm_num at b
 
-/-- Tangenta, normala, kot, približek, vzporedna tangenta v (2,25; 3,75) in neobstoj tangente z naklonom 1.
+/-- Odvod v 4 (naklon tangente 0,8), tangenta, normala, kot, približek, vzporedna tangenta v (2,25; 3,75) in neobstoj tangente z naklonom 1.
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#primer3-odgovor
 besedilo: »Odgovor: tangenta $y = 0{,}8x + 1{,}8$, normala $y = -1{,}25x + 10$, kot z osjo $x$ je približno $38{,}7^\circ$, $f(4{,}1) \approx 5{,}08$; tangenta je vzporedna s $3x - 5y = 0$ v točki $(2{,}25;\ 3{,}75)$, tangente, vzporedne z $y = x$, pa ni, ker je naklon vedno manjši od $1$.« -/
-theorem primer3_odgovor : (∀ x : ℝ, p3 4 + 0.8 * (x - 4) = 0.8 * x + 1.8) ∧
+theorem primer3_odgovor : HasDerivAt p3 0.8 4 ∧ (∀ x : ℝ, p3 4 + 0.8 * (x - 4) = 0.8 * x + 1.8) ∧
     (∀ x : ℝ, p3 4 - 1 / 0.8 * (x - 4) = -1.25 * x + 10) ∧ |Real.arctan 0.8 * (180 / Real.pi) - 38.7| < 0.05 ∧
     |p3 4.1 - 5.08| < 0.0005 ∧ (∀ x, HasDerivAt p3 0.6 x ↔ x = 2.25) ∧ p3 2.25 = 3.75 ∧
     ∀ x, ¬ HasDerivAt p3 1 x := by
-  refine ⟨fun x => by rw [p3, s25]; ring, fun x => by rw [p3, s25]; ring, kot_st, primer3_priblizek.2.2.2, fun x => ?_,
+  refine ⟨primer3_odvod.2.2 ▸ p3_4, fun x => by rw [p3, s25]; ring, fun x => by rw [p3, s25]; ring, kot_st, primer3_priblizek.2.2.2, fun x => ?_,
     by rw [primer3_dotikalisce.1, primer3_dotikalisce.2.1, primer3_dotikalisce.2.2], fun x => (primer3_ni x).2.2.2.2⟩
   rw [← primer3_enacba.2.1 x, ← (primer3_odvod.1 x).2]
   exact ⟨fun h => (p3_odvod x).unique h, fun h => h ▸ p3_odvod x⟩
@@ -873,13 +876,15 @@ example := povzetek_definicija (f := Real.exp) (x := 0) Real.differentiable_exp.
 /-- Najpomembnejši odvodi (x > 0 pri xʳ in ln x).
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#povzetek-tabela
 besedilo: »$(x^r)' = r x^{r-1}$, $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(\arctan x)' = \frac{1}{1 + x^2}$.« -/
-theorem povzetek_tabela (r : ℝ) {x : ℝ} (hx : 0 < x) : HasDerivAt (fun x => x ^ r) (r * x ^ (r - 1)) x ∧
-    HasDerivAt Real.exp (Real.exp x) x ∧ HasDerivAt Real.log (1 / x) x ∧ HasDerivAt Real.sin (Real.cos x) x ∧
-    HasDerivAt Real.cos (-Real.sin x) x ∧ HasDerivAt Real.arctan (1 / (1 + x ^ 2)) x :=
-  ⟨tabela_potenca r hx, Real.hasDerivAt_exp x, (primer2_g_deli hx).1, Real.hasDerivAt_sin x, Real.hasDerivAt_cos x,
-    arctan_odvod x⟩
+theorem povzetek_tabela : (∀ r x : ℝ, 0 < x → HasDerivAt (fun x => x ^ r) (r * x ^ (r - 1)) x) ∧
+    (∀ x, HasDerivAt Real.exp (Real.exp x) x) ∧ (∀ x : ℝ, 0 < x → HasDerivAt Real.log (1 / x) x) ∧
+    (∀ x, HasDerivAt Real.sin (Real.cos x) x) ∧ (∀ x, HasDerivAt Real.cos (-Real.sin x) x) ∧
+    ∀ x, HasDerivAt Real.arctan (1 / (1 + x ^ 2)) x :=
+  ⟨fun r _ hx => tabela_potenca r hx, Real.hasDerivAt_exp, fun _ hx => (primer2_g_deli hx).1, Real.hasDerivAt_sin,
+    Real.hasDerivAt_cos, arctan_odvod⟩
 
-example := povzetek_tabela 2 (x := 1) one_pos
+example := povzetek_tabela.1 2 1 one_pos
+example := povzetek_tabela.2.2.1 1 one_pos
 
 /-- Produkt in kvocient (povzetek).
 trditev: UNI-ULFKKT-MAT/odvod-funkcije#povzetek-pravili
@@ -906,6 +911,214 @@ theorem povzetek_tangenta {f : ℝ → ℝ} {d x₀ : ℝ} (h : HasDerivAt f d x
     ∀ m : ℝ, 1 * 1 + d * m = 0 ↔ m = -(1 / d) := ⟨tangenta h, normala hd⟩
 
 example := povzetek_tangenta (Real.hasDerivAt_exp 0) (Real.exp_ne_zero 0)
+
+/-! ## Naloga 1 -/
+
+/-- Funkcija iz Naloge 1. -/
+noncomputable def nal1 (a b x : ℝ) : ℝ := if x ≤ 1 then a * x ^ 2 + b else Real.log x / x
+
+/-- Odvod f levo in desno od 1.
+pomozno -/
+theorem nal1_kosa (a b : ℝ) {x : ℝ} : (x < 1 → HasDerivAt (nal1 a b) (2 * a * x) x) ∧
+    (1 < x → HasDerivAt (nal1 a b) ((1 - Real.log x) / x ^ 2) x) := by
+  constructor <;> intro hx
+  · have l : HasDerivAt (fun x : ℝ => a * x ^ 2 + b) (2 * a * x) x := by
+      convert ((hasDerivAt_pow 2 x).const_mul a).add_const b using 1; push_cast; ring
+    refine l.congr_of_eventuallyEq ?_
+    filter_upwards [Iio_mem_nhds hx] with y hy using ite_eq_left hy.le
+  · refine (p2g (one_pos.trans hx)).congr_of_eventuallyEq ?_
+    filter_upwards [Ioi_mem_nhds hx] with y hy using ite_eq_right (not_le.2 hy)
+
+/-- Odvod (ln x)/x v 1 je 1.
+pomozno -/
+theorem p2g1 : HasDerivAt (fun x => Real.log x / x) 1 1 := by simpa using p2g one_pos
+
+/-- Levi odvod f v 1.
+pomozno -/
+theorem nal1_levi (a b : ℝ) : HasDerivWithinAt (nal1 a b) (2 * a) (Iic 1) 1 := by
+  have l : HasDerivAt (fun x : ℝ => a * x ^ 2 + b) (2 * a) 1 := by
+    convert ((hasDerivAt_pow 2 1).const_mul a).add_const b using 1; push_cast; ring
+  exact l.hasDerivWithinAt.congr (fun x hx => ite_eq_left hx) (ite_eq_left le_rfl)
+
+/-- Desni odvod f v 1, če je a + b = 0.
+pomozno -/
+theorem nal1_desni {a b : ℝ} (e : a + b = 0) : HasDerivWithinAt (nal1 a b) 1 (Ici 1) 1 :=
+  p2g1.hasDerivWithinAt.congr (fun x hx => by
+    rcases (mem_Ici.1 hx).eq_or_lt with rfl | hx
+    · simp [nal1, e]
+    · exact ite_eq_right (not_le.2 hx)) (by simp [nal1, e])
+
+/-- Pri a = 1/2, b = −1/2 je f'(1) = 1.
+pomozno -/
+theorem nal1_ena : HasDerivAt (nal1 (1 / 2) (-1 / 2)) 1 1 := by
+  have L := nal1_levi (1 / 2) (-1 / 2)
+  rw [show (2 : ℝ) * (1 / 2) = 1 by norm_num] at L
+  have := L.union (nal1_desni (a := 1 / 2) (b := -1 / 2) (by norm_num))
+  rwa [Iic_union_Ici, hasDerivWithinAt_univ] at this
+
+/-- Zunaj 1 je f odvedljiva za vse a, b.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-zunaj-ena
+besedilo: »Na $(-\infty, 1)$ in $(1, \infty)$ je $f$ odvedljiva kot polinom oziroma kvocient odvedljivih funkcij z neničelnim imenovalcem.« -/
+theorem naloga1_zunaj (a b : ℝ) : ∀ x ∈ Iio (1 : ℝ) ∪ Ioi 1, DifferentiableAt ℝ (nal1 a b) x := fun _ hx =>
+  hx.elim (fun h => ((nal1_kosa a b).1 h).differentiableAt) fun h => ((nal1_kosa a b).2 h).differentiableAt
+
+example := naloga1_zunaj 1 1 2 (Or.inr (by norm_num [mem_Ioi]))
+
+/-- Desna limita v 1 je 0, f(1) = a + b; če je f v 1 odvedljiva, je zvezna in 0 = a + b.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-zveznost
+besedilo: »Odvedljiva funkcija je zvezna, zato mora veljati $\lim_{x \to 1^+} \frac{\ln x}{x} = f(1)$: $0 = a + b$.« -/
+theorem naloga1_zveznost : Tendsto (fun x => Real.log x / x) (𝓝[>] 1) (𝓝 0) ∧ ∀ a b : ℝ, nal1 a b 1 = a + b ∧
+    (DifferentiableAt ℝ (nal1 a b) 1 → ContinuousAt (nal1 a b) 1 ∧ 0 = nal1 a b 1 ∧ 0 = a + b) := by
+  have t : Tendsto (fun x => Real.log x / x) (𝓝[>] 1) (𝓝 0) := by
+    simpa using p2g1.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 1))
+  refine ⟨t, fun a b => ?_⟩
+  have v : nal1 a b 1 = a + b := by simp [nal1]
+  refine ⟨v, fun h => ?_⟩
+  have e : 0 = nal1 a b 1 := by
+    refine tendsto_nhds_unique (t.congr' ?_) (h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
+    filter_upwards [self_mem_nhdsWithin] with x hx using (ite_eq_right (not_le.2 hx)).symm
+  exact ⟨h.continuousAt, e, e.trans v⟩
+
+example := (naloga1_zveznost.2 (1 / 2) (-1 / 2)).2 nal1_ena.differentiableAt
+
+/-- Levi odvod 2a; desni diferenčni kvocient pri a + b = 0 in njegova limita 1; pogoja določata a in b.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-enostranska
+besedilo: »Levi odvod v $1$ je $2a \cdot 1 = 2a$. Desni odvod po definiciji, z $f(1) = a + b = 0$: $\frac{f(1 + h) - f(1)}{h} = \frac{\ln(1 + h)}{h} \cdot \frac{1}{1 + h} \to 1 \cdot 1 = 1$ za $h \to 0^+$ (znana limita $\lim_{h \to 0}\frac{\ln(1 + h)}{h} = 1$). Pogoj $2a = 1$ da $a = \frac{1}{2}$, $b = -\frac{1}{2}$.« -/
+theorem naloga1_enostranska : (∀ a b : ℝ, HasDerivWithinAt (nal1 a b) (2 * a * 1) (Iic 1) 1 ∧ 2 * a * 1 = 2 * a) ∧
+    (∀ a b h : ℝ, a + b = 0 → 0 < h → (nal1 a b (1 + h) - nal1 a b 1) / h = Real.log (1 + h) / h * (1 / (1 + h))) ∧
+    Tendsto (fun h => Real.log (1 + h) / h * (1 / (1 + h))) (𝓝[>] 0) (𝓝 (1 * 1)) ∧
+    Tendsto (fun h => Real.log (1 + h) / h) (𝓝[≠] 0) (𝓝 1) ∧
+    ∀ a b : ℝ, a + b = 0 ∧ 2 * a = 1 ↔ a = 1 / 2 ∧ b = -1 / 2 := by
+  have t : Tendsto (fun h => Real.log (1 + h) / h) (𝓝[≠] 0) (𝓝 1) := by
+    simpa using (definicija _ _ _).1 (Real.hasDerivAt_log one_ne_zero)
+  refine ⟨fun a b => ⟨by rw [mul_one]; exact nal1_levi a b, mul_one _⟩, fun a b h e hh => ?_, ?_, t, fun a b => ?_⟩
+  · have h1 : nal1 a b (1 + h) = Real.log (1 + h) / (1 + h) := ite_eq_right (by linarith)
+    have h2 : nal1 a b 1 = 0 := by simp [nal1, e]
+    have : 1 + h ≠ 0 := by linarith
+    rw [h1, h2]; field_simp; ring
+  · refine (t.mono_left (nhdsWithin_mono 0 fun x hx => ne_of_gt hx)).mul ?_
+    have : ContinuousAt (fun h : ℝ => 1 / (1 + h)) 0 := continuousAt_const.div (by fun_prop) (by norm_num)
+    simpa using this.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
+  · constructor
+    · rintro ⟨h1, h2⟩; constructor <;> linarith
+    · rintro ⟨rfl, rfl⟩; norm_num
+
+example := naloga1_enostranska.2.1 1 (-1) 1 (by norm_num) one_pos
+
+/-- f je odvedljiva na ℝ natanko za a = 1/2, b = −1/2.
+pomozno -/
+theorem naloga1_parametra (a b : ℝ) : Differentiable ℝ (nal1 a b) ↔ a = 1 / 2 ∧ b = -1 / 2 := by
+  constructor
+  · intro h
+    have e := ((naloga1_zveznost.2 a b).2 (h 1)).2.2.symm
+    have h1 := (uniqueDiffOn_Iic 1 1 self_mem_Iic).eq_deriv _ (nal1_levi a b) (h 1).hasDerivAt.hasDerivWithinAt
+    have h2 := (uniqueDiffOn_Ici 1 1 self_mem_Ici).eq_deriv _ (nal1_desni e) (h 1).hasDerivAt.hasDerivWithinAt
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩ x
+    rcases lt_trichotomy x 1 with hx | rfl | hx
+    · exact naloga1_zunaj _ _ x (Or.inl hx)
+    · exact nal1_ena.differentiableAt
+    · exact naloga1_zunaj _ _ x (Or.inr hx)
+
+/-- Odvod f na obeh straneh točke 1 (pri a = 1/2 je levo 2ax = x).
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-odvod
+besedilo: »Za $x > 1$ je $f'(x) = \left(\frac{\ln x}{x}\right)' = \frac{1 - \ln x}{x^2}$ (pravilo za kvocient), za $x < 1$ pa $f'(x) = 2ax = x$.« -/
+theorem naloga1_odvod (b : ℝ) : (∀ x > 1, HasDerivAt (nal1 (1 / 2) b) ((1 - Real.log x) / x ^ 2) x) ∧
+    ∀ x < 1, HasDerivAt (nal1 (1 / 2) b) (2 * (1 / 2) * x) x ∧ 2 * (1 / 2) * x = x :=
+  ⟨fun _ hx => (nal1_kosa _ b).2 hx, fun _ hx => ⟨(nal1_kosa _ b).1 hx, by ring⟩⟩
+
+example := (naloga1_odvod 0).1 2 (by norm_num)
+example := (naloga1_odvod 0).2 0 (by norm_num)
+
+/-- f'(x) = 0 natanko za x = 0 ali x = e; vrednosti f(0) = −1/2, f(e) = 1/e ≈ 0,368 in f'(1) = 1.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-vodoravne
+besedilo: »Vodoravne tangente ($f' = 0$): za $x < 1$ pri $x = 0$, $f(0) = -\frac{1}{2}$. Za $x > 1$ pri $\ln x = 1$, torej $x = e$, $f(e) = \frac{1}{e} \approx 0{,}368$. V $x = 1$ je $f'(1) = 1 \neq 0$.« -/
+theorem naloga1_vodoravne : (∀ x, HasDerivAt (nal1 (1 / 2) (-1 / 2)) 0 x ↔ x = 0 ∨ x = Real.exp 1) ∧
+    (∀ x : ℝ, 0 < x → (Real.log x = 1 ↔ x = Real.exp 1)) ∧ 1 < Real.exp 1 ∧
+    nal1 (1 / 2) (-1 / 2) 0 = -1 / 2 ∧ nal1 (1 / 2) (-1 / 2) (Real.exp 1) = 1 / Real.exp 1 ∧
+    |1 / Real.exp 1 - 0.368| < 0.0005 ∧ HasDerivAt (nal1 (1 / 2) (-1 / 2)) 1 1 := by
+  have g := Real.exp_one_gt_d9
+  have g' := Real.exp_one_lt_d9
+  have e1 : 1 < Real.exp 1 := by linarith
+  have p := Real.exp_pos 1
+  have l : ∀ x : ℝ, 0 < x → (Real.log x = 1 ↔ x = Real.exp 1) := fun x hx =>
+    ⟨fun h => by rw [← h, Real.exp_log hx], fun h => by rw [h, Real.log_exp]⟩
+  refine ⟨fun x => ?_, l, e1, by norm_num [nal1], ?_, ?_, nal1_ena⟩
+  · rcases lt_trichotomy x 1 with hx | rfl | hx
+    · have d := (naloga1_odvod (-1 / 2)).2 x hx
+      rw [d.2] at d
+      refine ⟨fun h => Or.inl (d.1.unique h), fun h => ?_⟩
+      rcases h with rfl | rfl
+      · exact d.1
+      · linarith
+    · refine ⟨fun h => absurd (nal1_ena.unique h) one_ne_zero, fun h => ?_⟩
+      rcases h with h | h
+      · norm_num at h
+      · linarith
+    · have d := (naloga1_odvod (-1 / 2)).1 x hx
+      have hx0 : 0 < x := by linarith
+      constructor
+      · intro h
+        have h := d.unique h
+        rw [div_eq_zero_iff, or_iff_left (by positivity)] at h
+        exact Or.inr ((l x hx0).1 (by linarith))
+      · rintro (h | h)
+        · linarith
+        · rw [(l x hx0).2 h, sub_self, zero_div] at d; exact d
+  · rw [nal1, ite_eq_right (not_le.2 e1), Real.log_exp]
+  · have a : 1 / Real.exp 1 < 0.3685 := by rw [div_lt_iff₀ p]; linarith
+    have b : 0.3675 < 1 / Real.exp 1 := by rw [lt_div_iff₀ p]; linarith
+    rw [abs_lt]; constructor <;> linarith
+
+example := naloga1_vodoravne.2.1 2 two_pos
+
+/-- Tangenta v e²: vrednost, odvod in enačba.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-tangenta
+besedilo: »$f(e^2) = \frac{2}{e^2}$, $f'(e^2) = \frac{1 - 2}{e^4} = -\frac{1}{e^4}$, zato $y = \frac{2}{e^2} - \frac{1}{e^4}(x - e^2)$.« -/
+theorem naloga1_tangenta : nal1 (1 / 2) (-1 / 2) (Real.exp 1 ^ 2) = 2 / Real.exp 1 ^ 2 ∧
+    HasDerivAt (nal1 (1 / 2) (-1 / 2)) ((1 - 2) / Real.exp 1 ^ 4) (Real.exp 1 ^ 2) ∧
+    (1 - 2) / Real.exp 1 ^ 4 = -(1 / Real.exp 1 ^ 4) ∧
+    ∀ x, nal1 (1 / 2) (-1 / 2) (Real.exp 1 ^ 2) + (1 - 2) / Real.exp 1 ^ 4 * (x - Real.exp 1 ^ 2) =
+      2 / Real.exp 1 ^ 2 - 1 / Real.exp 1 ^ 4 * (x - Real.exp 1 ^ 2) := by
+  have e1 : 1 < Real.exp 1 ^ 2 := one_lt_pow₀ naloga1_vodoravne.2.2.1 two_ne_zero
+  have l : Real.log (Real.exp 1 ^ 2) = 2 := by rw [Real.log_pow, Real.log_exp]; norm_num
+  have v : nal1 (1 / 2) (-1 / 2) (Real.exp 1 ^ 2) = 2 / Real.exp 1 ^ 2 := by rw [nal1, ite_eq_right (not_le.2 e1), l]
+  have d := (naloga1_odvod (-1 / 2)).1 _ e1
+  rw [l, ← pow_mul] at d
+  exact ⟨v, d, by ring, fun x => by rw [v]; ring⟩
+
+/-- Presečišče tangente z osjo x je x = 3e² ≈ 22,17.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-presecisce
+besedilo: »iz $y = 0$ sledi $\frac{x - e^2}{e^4} = \frac{2}{e^2}$, torej $x - e^2 = 2e^2$ in $x = 3e^2 \approx 22{,}17$.« -/
+theorem naloga1_presecisce : (∀ x : ℝ, (2 / Real.exp 1 ^ 2 - (x - Real.exp 1 ^ 2) / Real.exp 1 ^ 4 = 0 ↔
+      (x - Real.exp 1 ^ 2) / Real.exp 1 ^ 4 = 2 / Real.exp 1 ^ 2) ∧
+    ((x - Real.exp 1 ^ 2) / Real.exp 1 ^ 4 = 2 / Real.exp 1 ^ 2 ↔ x - Real.exp 1 ^ 2 = 2 * Real.exp 1 ^ 2) ∧
+    (x - Real.exp 1 ^ 2 = 2 * Real.exp 1 ^ 2 ↔ x = 3 * Real.exp 1 ^ 2)) ∧ |3 * Real.exp 1 ^ 2 - 22.17| < 0.005 := by
+  have p := Real.exp_pos 1
+  refine ⟨fun x => ⟨?_, ?_, ?_⟩, ?_⟩
+  · constructor <;> intro h <;> linarith
+  · rw [div_eq_iff (by positivity), show 2 / Real.exp 1 ^ 2 * Real.exp 1 ^ 4 = 2 * Real.exp 1 ^ 2 by field_simp]
+  · constructor <;> intro h <;> linarith
+  · have g := Real.exp_one_gt_d9
+    have g' := Real.exp_one_lt_d9
+    rw [abs_lt]; constructor <;> nlinarith
+
+/-- Odgovor Naloge 1: parametra, vodoravni tangenti, tangenta v e² in njeno presečišče z osjo x.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga1-odgovor
+besedilo: »Odgovor: $a = \frac{1}{2}$, $b = -\frac{1}{2}$; vodoravni tangenti sta v točkah $\left(0, -\frac{1}{2}\right)$ in $\left(e, \frac{1}{e}\right)$; tangenta v $x_0 = e^2$ je $y = \frac{2}{e^2} - \frac{x - e^2}{e^4}$ in seka os $x$ v $x = 3e^2 \approx 22{,}17$.« -/
+theorem naloga1_odgovor : (∀ a b : ℝ, Differentiable ℝ (nal1 a b) ↔ a = 1 / 2 ∧ b = -1 / 2) ∧
+    (∀ x, HasDerivAt (nal1 (1 / 2) (-1 / 2)) 0 x ↔ x = 0 ∨ x = Real.exp 1) ∧
+    nal1 (1 / 2) (-1 / 2) 0 = -1 / 2 ∧ nal1 (1 / 2) (-1 / 2) (Real.exp 1) = 1 / Real.exp 1 ∧
+    HasDerivAt (nal1 (1 / 2) (-1 / 2)) (-(1 / Real.exp 1 ^ 4)) (Real.exp 1 ^ 2) ∧
+    (∀ x, nal1 (1 / 2) (-1 / 2) (Real.exp 1 ^ 2) + -(1 / Real.exp 1 ^ 4) * (x - Real.exp 1 ^ 2) =
+      2 / Real.exp 1 ^ 2 - (x - Real.exp 1 ^ 2) / Real.exp 1 ^ 4) ∧
+    (∀ x, 2 / Real.exp 1 ^ 2 - (x - Real.exp 1 ^ 2) / Real.exp 1 ^ 4 = 0 ↔ x = 3 * Real.exp 1 ^ 2) ∧
+    |3 * Real.exp 1 ^ 2 - 22.17| < 0.005 :=
+  ⟨naloga1_parametra, naloga1_vodoravne.1, naloga1_vodoravne.2.2.2.1, naloga1_vodoravne.2.2.2.2.1,
+    naloga1_tangenta.2.2.1 ▸ naloga1_tangenta.2.1, fun x => by rw [naloga1_tangenta.1]; ring,
+    fun x => (naloga1_presecisce.1 x).1.trans ((naloga1_presecisce.1 x).2.1.trans (naloga1_presecisce.1 x).2.2),
+    naloga1_presecisce.2⟩
+
 
 /-! ## Naloga 2 in 3 -/
 
@@ -1165,5 +1378,129 @@ theorem kviz_ln : (∀ x : ℝ, HasDerivAt (fun x => Real.log (x ^ 2 + 1)) (2 * 
     (2 : ℝ) * 1 / (1 ^ 2 + 1) = 2 / 2 ∧ (2 : ℝ) / 2 = 1 := by
   refine ⟨fun x => ?_, by norm_num, by norm_num⟩
   exact ((koraki_pravilo.1 x).add_const 1).log (by positivity)
+
+/-! ## Dopolnitve -/
+
+/-- Realni kubični koren (definiran tudi za x < 0). -/
+noncomputable def kub (x : ℝ) : ℝ := if 0 ≤ x then x ^ ((1 : ℝ) / 3) else -(-x) ^ ((1 : ℝ) / 3)
+
+/-- kub je inverz funkcije x³.
+pomozno -/
+theorem kub_iff (x y : ℝ) : kub x = y ↔ y ^ 3 = x := by
+  have p : ∀ z : ℝ, 0 ≤ z → (z ^ ((1 : ℝ) / 3)) ^ 3 = z := fun z hz => by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hz]; norm_num
+  have k : kub x ^ 3 = x := by
+    unfold kub
+    split_ifs with h
+    · exact p x h
+    · rw [Odd.neg_pow (by decide), p _ (by linarith), neg_neg]
+  exact ⟨fun h => h ▸ k, fun h => (Odd.strictMono_pow (R := ℝ) (n := 3) (by decide)).injective (k.trans h.symm)⟩
+
+/-- Zveznost kub v 0, preoblikovan kvocient in njegova limita ∞.
+pomozno -/
+theorem kub_nic : ContinuousAt kub 0 ∧ kub 0 = 0 ∧ (∀ h : ℝ, h ≠ 0 → kub h / h = 1 / kub (h ^ 2)) ∧
+    Tendsto (fun h => kub h / h) (𝓝[≠] 0) atTop := by
+  have k : ∀ x, kub x ^ 3 = x := fun x => (kub_iff x _).1 rfl
+  have z : kub 0 = 0 := (kub_iff 0 0).2 (by norm_num)
+  have n : ∀ h : ℝ, h ≠ 0 → kub h ≠ 0 := fun h hh e => hh (by rw [← k h, e]; norm_num)
+  have s : ∀ h, kub (h ^ 2) = kub h ^ 2 := fun h => (kub_iff _ _).2 (by rw [← pow_mul, mul_comm, pow_mul, k])
+  have c : ContinuousAt kub 0 := by
+    rw [Metric.continuousAt_iff]
+    intro ε hε
+    refine ⟨ε ^ 3, by positivity, fun x hx => ?_⟩
+    rw [Real.dist_eq, sub_zero] at hx
+    rw [Real.dist_eq, z, sub_zero]
+    refine lt_of_pow_lt_pow_left₀ 3 hε.le ?_
+    rwa [← abs_pow, k]
+  have q : ∀ h : ℝ, h ≠ 0 → kub h / h = 1 / kub (h ^ 2) := fun h hh => by
+    have := n h hh
+    rw [s]
+    nth_rewrite 2 [← k h]
+    field_simp
+  refine ⟨c, z, q, ?_⟩
+  have t : Tendsto (fun h => kub h ^ 2) (𝓝[≠] 0) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
+    · have := (c.tendsto.mono_left (nhdsWithin_le_nhds (s := {(0 : ℝ)}ᶜ))).pow 2
+      rwa [z, zero_pow two_ne_zero] at this
+    · filter_upwards [self_mem_nhdsWithin] with h hh
+      have := n h hh
+      exact (by positivity : 0 < kub h ^ 2)
+  refine (tendsto_inv_nhdsGT_zero.comp t).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with h hh
+  rw [q h hh, s, one_div]; rfl
+
+/-- Kvocient ∛h/h = 1/∛(h²) gre proti ∞, ko gre h → 0 (∛x je edini realni y z y³ = x).
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga2-koren
+besedilo: »Odločimo z definicijo: $\frac{g(h) - g(0)}{h} = \frac{\sqrt[3]{h}}{h} = \frac{1}{\sqrt[3]{h^2}} \to \infty$, ko gre $h \to 0$.« -/
+theorem naloga2_koren : (∀ x y : ℝ, kub x = y ↔ y ^ 3 = x) ∧
+    (∀ h : ℝ, h ≠ 0 → (kub h - kub 0) / h = kub h / h ∧ kub h / h = 1 / kub (h ^ 2)) ∧
+    Tendsto (fun h => (kub h - kub 0) / h) (𝓝[≠] 0) atTop :=
+  ⟨kub_iff, fun h hh => ⟨by rw [kub_nic.2.1, sub_zero], kub_nic.2.2.1 h hh⟩, by
+    simpa only [kub_nic.2.1, sub_zero] using kub_nic.2.2.2⟩
+
+example := naloga2_koren.2.1 1 one_ne_zero
+
+/-- (arctan x)' = 1/(1 + x²); ∛x je v 0 zvezna, a ni odvedljiva: diferenčni kvocient nima končne limite.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#naloga2-odgovor
+besedilo: »$(\arctan x)' = \frac{1}{1 + x^2}$; $\sqrt[3]{x}$ v $0$ ni odvedljiva, ker limita diferenčnega kvocienta ni končna« -/
+theorem naloga2_odgovor : (∀ x, HasDerivAt Real.arctan (1 / (1 + x ^ 2)) x) ∧ ¬ DifferentiableAt ℝ kub 0 ∧
+    (¬ ∃ d, Tendsto (fun h => (kub h - kub 0) / h) (𝓝[≠] 0) (𝓝 d)) ∧ ContinuousAt kub 0 := by
+  have n : ¬ ∃ d, Tendsto (fun h => (kub h - kub 0) / h) (𝓝[≠] 0) (𝓝 d) := fun ⟨d, hd⟩ =>
+    not_tendsto_nhds_of_tendsto_atTop naloga2_koren.2.2 d hd
+  refine ⟨arctan_odvod, fun h => n ⟨deriv kub 0, ?_⟩, n, kub_nic.1⟩
+  simpa using (definicija _ _ _).1 h.hasDerivAt
+
+/-- Funkcija x² sin(1/x) z vrednostjo 0 v 0. -/
+noncomputable def xsin (x : ℝ) : ℝ := if x = 0 then 0 else x ^ 2 * Real.sin (1 / x)
+
+/-- x² sin(1/x) (z 0 v 0) je odvedljiva povsod, odvod 2x sin(1/x) − cos(1/x) pa v 0 nima limite in zato ni zvezen.
+trditev: UNI-ULFKKT-MAT/odvod-funkcije#nezvezen-odvod
+besedilo: »Funkcija $f(x) = x^2\sin\frac{1}{x}$ za $x \neq 0$ in $f(0) = 0$ je odvedljiva povsod: v $0$ je $\left|\frac{f(h)}{h}\right| = \left|h\sin\frac{1}{h}\right| \le |h| \to 0$, torej $f'(0) = 0$. Za $x \neq 0$ pa je $f'(x) = 2x\sin\frac{1}{x} - \cos\frac{1}{x}$, ki za $x \to 0$ nima limite. Odvedljiva funkcija ima torej lahko nezvezen odvod.« -/
+theorem nezvezen_odvod : Differentiable ℝ xsin ∧
+    (∀ h : ℝ, h ≠ 0 → |xsin h / h| = |h * Real.sin (1 / h)| ∧ |h * Real.sin (1 / h)| ≤ |h|) ∧
+    Tendsto (fun h : ℝ => |h|) (𝓝[≠] 0) (𝓝 0) ∧ HasDerivAt xsin 0 0 ∧
+    (∀ x : ℝ, x ≠ 0 → HasDerivAt xsin (2 * x * Real.sin (1 / x) - Real.cos (1 / x)) x) ∧
+    (¬ ∃ L, Tendsto (fun x : ℝ => 2 * x * Real.sin (1 / x) - Real.cos (1 / x)) (𝓝[≠] 0) (𝓝 L)) ∧
+    ¬ Continuous (deriv xsin) := by
+  have a : ∀ h : ℝ, h ≠ 0 → |xsin h / h| = |h * Real.sin (1 / h)| ∧ |h * Real.sin (1 / h)| ≤ |h| := fun h hh => by
+    constructor
+    · rw [xsin, ite_eq_right hh]; congr 1; field_simp
+    · rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _)
+  have d0 : HasDerivAt xsin 0 0 := by
+    rw [definicija]
+    refine squeeze_zero_norm' ?_ xabs.1
+    filter_upwards [self_mem_nhdsWithin] with h hh
+    have := a h hh
+    rw [Real.norm_eq_abs, zero_add, show xsin 0 = 0 from ite_eq_left rfl, sub_zero, this.1]
+    exact this.2
+  have d : ∀ x : ℝ, x ≠ 0 → HasDerivAt xsin (2 * x * Real.sin (1 / x) - Real.cos (1 / x)) x := fun x hx => by
+    have h := (hasDerivAt_pow 2 x).fun_mul (tabela_koren.2 x hx).sin
+    refine (h.congr_deriv ?_).congr_of_eventuallyEq ?_
+    · push_cast; field_simp; ring
+    · filter_upwards [isOpen_ne.mem_nhds hx] with y hy using ite_eq_right hy
+  have p := Real.pi_pos
+  have t (c : ℝ) (hc : 0 < c) : Tendsto (fun n : ℕ => 1 / (c + n * (2 * Real.pi))) atTop (𝓝[≠] 0) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun n => (by positivity : (0 : ℝ) < _).ne'⟩
+    simp only [one_div]
+    exact (tendsto_atTop_add_const_left _ _ (tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity))).inv_tendsto_atTop
+  have nl : ¬ ∃ L, Tendsto (fun x : ℝ => 2 * x * Real.sin (1 / x) - Real.cos (1 / x)) (𝓝[≠] 0) (𝓝 L) := fun ⟨L, hL⟩ => by
+    have h1 := tendsto_nhds_unique (hL.comp (t Real.pi p)) (tendsto_const_nhds (x := (1 : ℝ)) |>.congr fun n => by
+      simp only [Function.comp, one_div_one_div, Real.sin_add_nat_mul_two_pi, Real.cos_add_nat_mul_two_pi, Real.sin_pi,
+        Real.cos_pi]; norm_num)
+    have h2 := tendsto_nhds_unique (hL.comp (t (2 * Real.pi) (by positivity)))
+      (tendsto_const_nhds (x := (-1 : ℝ)) |>.congr fun n => by
+        simp only [Function.comp, one_div_one_div, Real.sin_add_nat_mul_two_pi, Real.cos_add_nat_mul_two_pi, Real.sin_two_pi,
+          Real.cos_two_pi]; norm_num)
+    linarith
+  refine ⟨fun x => ?_, a, xabs.1, d0, d, nl, fun hc => nl ⟨deriv xsin 0, ?_⟩⟩
+  · rcases eq_or_ne x 0 with rfl | hx
+    · exact d0.differentiableAt
+    · exact (d x hx).differentiableAt
+  · refine ((hc.tendsto 0).mono_left nhdsWithin_le_nhds).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with x hx using (d x hx).deriv
+
+example := nezvezen_odvod.2.1 1 one_ne_zero
+example := nezvezen_odvod.2.2.2.2.1 1 one_ne_zero
+
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.OdvodFunkcije

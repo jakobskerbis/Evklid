@@ -6,7 +6,9 @@ Model: zaporedje je funkcija ℕ → ℝ. V lekciji indeksi tečejo od 1; pri fo
 `odm n` (začetni člen je člen 0). `Gre a L` pomeni limito zaporedja (Mathlibov `Tendsto`), povezava z ε in N je v
 `definicija_limite`. Enote (mL, mg, mol/L) so izpuščene; ≈ je dokazan z mejo napake.
 Ni v Leanu: definicije besed (zaporedje, omejeno, monotono) kot poimenovanja, skica dokaza Bolzano-Weierstrassovega izreka
-z razpolavljanjem (izrek sam je dokazan), pH ocetne kisline, risbe (pas, pajkova mreža), uvodne zgodbe, seznam za izpit.
+z razpolavljanjem (izrek sam je dokazan), definicija stekališča in stekališči −1 in 1 zaporedja (−1)ⁿ (dokazane so vrednosti sodih in
+lihih členov in divergenca), decimalni približki √2 kot Cauchyjevo zaporedje brez limite v ℚ, formula za splošni člen
+aritmetičnega zaporedja, test monotonosti z razliko ali kvocientom kot splošno pravilo, pH ocetne kisline, risbe (pas, pajkova mreža), uvodne zgodbe, seznam za izpit.
 -/
 module
 
@@ -47,11 +49,9 @@ theorem geometrijska_vsota : (∀ (a q : ℝ) (n : ℕ), q ≠ 1 →
 example := geometrijska_vsota.1 1 2 3 (by norm_num)
 example := geometrijska_vsota.2.1 1 (1 / 2) (by norm_num [abs_lt])
 
-/-- Opis supremuma z ε; vsaka neprazna navzgor omejena množica ga ima.
-izpolnljivo: ročno – ekvivalenca brez predpostavk o zaporedju; pogoj je del definicije na eni strani.
-trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#supremum
-besedilo: »$s = \sup a_n$, če je $s$ zgornja meja ($a_n \le s$ za vse $n$) in nobeno manjše število ni zgornja meja: za vsak $\varepsilon > 0$ obstaja $n$ z $a_n > s - \varepsilon$« -/
-theorem supremum (a : ℕ → ℝ) (s : ℝ) :
+/-- Opis supremuma z ε.
+pomozno -/
+theorem supremum_opis (a : ℕ → ℝ) (s : ℝ) :
     IsLUB (Set.range a) s ↔ (∀ n, a n ≤ s) ∧ ∀ ε > 0, ∃ n, a n > s - ε := by
   constructor
   · intro h
@@ -63,6 +63,16 @@ theorem supremum (a : ℕ → ℝ) (s : ℝ) :
     by_contra hlt
     obtain ⟨n, hn⟩ := k (s - b) (by linarith [not_le.1 hlt])
     linarith [hb ⟨n, rfl⟩]
+
+/-- Opis supremuma z ε; vsaka neprazna navzgor omejena množica ga ima.
+trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#supremum
+besedilo: »$s = \sup a_n$, če je $s$ zgornja meja ($a_n \le s$ za vse $n$) in nobeno manjše število ni zgornja meja: za vsak $\varepsilon > 0$ obstaja $n$ z $a_n > s - \varepsilon$« -/
+theorem supremum (a : ℕ → ℝ) (s : ℝ) :
+    (IsLUB (Set.range a) s ↔ (∀ n, a n ≤ s) ∧ ∀ ε > 0, ∃ n, a n > s - ε) ∧
+    ∀ S : Set ℝ, S.Nonempty → BddAbove S → ∃ s, IsLUB S s :=
+  ⟨supremum_opis a s, fun _ => Real.exists_isLUB⟩
+
+example := (supremum (fun _ => 1) 1).2 {0} (Set.singleton_nonempty 0) bddAbove_singleton
 
 /-- Definicija limite z ε in N.
 izpolnljivo: ročno – ekvivalenca brez predpostavk o zaporedju; pogoj je del definicije na eni strani.
@@ -298,7 +308,7 @@ theorem dokaz_monotono {a : ℕ → ℝ} (h : Monotone a) (k : BddAbove (Set.ran
       ∀ n ≥ N, s - ε < a N ∧ a N ≤ a n ∧ a n ≤ s ∧ |a n - s| < ε := by
   have hs := isLUB_csSup (Set.range_nonempty a) k
   refine ⟨_, hs, fun ε hε => ?_⟩
-  obtain ⟨h1, h2⟩ := (supremum a _).1 hs
+  obtain ⟨h1, h2⟩ := (supremum a _).1.1 hs
   obtain ⟨N, hN⟩ := h2 ε hε
   refine ⟨N, hN, fun n hn => ⟨hN, h hn, h1 n, abs_lt.2 ⟨?_, ?_⟩⟩⟩
   · linarith [h hn]
@@ -408,17 +418,28 @@ theorem e_binomska {n : ℕ} (hn : 1 ≤ n) :
 
 example := e_binomska (n := 3) (by norm_num)
 
-/-- k! ≥ 2ᵏ⁻¹, vsota 1/k! je največ 1 + (1 + 1/2 + 1/4 + …) < 3; eₙ₊₁ > eₙ.
+/-- Faktor 1 − j/n (j ≥ 1) je pri večjem n večji.
+pomozno -/
+theorem faktor (n j : ℕ) (hn : 1 ≤ n) (hj : 1 ≤ j) : 1 - (j : ℝ) / n < 1 - (j : ℝ) / (n + 1) := by
+  have : (0 : ℝ) < j := by exact_mod_cast hj
+  have : (0 : ℝ) < n := by exact_mod_cast hn
+  gcongr
+  linarith
+
+/-- k! ≥ 2ᵏ⁻¹, vsota 1/k! je največ 1 + (1 + 1/2 + 1/4 + …) < 3; faktor 1 − j/n z n raste, členi vsote (0 ≤ k ≤ n) so pozitivni; eₙ₊₁ > eₙ.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#e-omejenost
 besedilo: »Ker je $k! \ge 2^{k-1}$, je to največ $1 + 1 + \frac{1}{2} + \frac{1}{4} + \dots < 3$. Pri večjem $n$ je vsak faktor $1 - \frac{j}{n}$ večji in pozitivnih členov vsote je več, zato je $e_{n+1} > e_n$. $\square$« -/
 theorem e_omejenost : (∀ k : ℕ, 1 ≤ k → k.factorial ≥ 2 ^ (k - 1)) ∧
     (∀ n : ℕ, ∑ k ∈ range (n + 1), 1 / (k.factorial : ℝ) ≤ 1 + ∑ k ∈ range n, (1 / 2 : ℝ) ^ k ∧
-      1 + ∑ k ∈ range n, (1 / 2 : ℝ) ^ k < 3) ∧ ∀ n : ℕ, 1 ≤ n → ex 1 (n + 1) > ex 1 n := by
+      1 + ∑ k ∈ range n, (1 / 2 : ℝ) ^ k < 3) ∧
+    (∀ n j : ℕ, 1 ≤ n → 1 ≤ j → 1 - (j : ℝ) / n < 1 - (j : ℝ) / (n + 1)) ∧
+    (∀ n k : ℕ, k ≤ n → 0 < 1 / (k.factorial : ℝ) * ∏ j ∈ range k, (1 - (j : ℝ) / n)) ∧
+    ∀ n : ℕ, 1 ≤ n → ex 1 (n + 1) > ex 1 n := by
   have h : ∀ k : ℕ, 2 ^ k ≤ (k + 1).factorial := fun k => by
     induction k with
     | zero => simp
     | succ k ih => rw [Nat.factorial_succ, pow_succ]; nlinarith
-  refine ⟨fun k hk => ?_, fun n => ⟨?_, ?_⟩, fun n hn => ex_narasca one_pos hn⟩
+  refine ⟨fun k hk => ?_, fun n => ⟨?_, ?_⟩, faktor, fun n k hk => ?_, fun n hn => ex_narasca one_pos hn⟩
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hk
     exact h m
   · rw [sum_range_succ', add_comm]
@@ -429,9 +450,15 @@ theorem e_omejenost : (∀ k : ℕ, 1 ≤ k → k.factorial ≥ 2 ^ (k - 1)) ∧
   · rw [geom_sum_eq (by norm_num), show ((1 / 2 : ℝ) ^ n - 1) / (1 / 2 - 1) = 2 - 2 * (1 / 2) ^ n by ring]
     have : (0 : ℝ) < (1 / 2) ^ n := by positivity
     linarith
+  · refine mul_pos (by positivity) (prod_pos fun j hj => ?_)
+    have hj : j < n := (Finset.mem_range.1 hj).trans_le hk
+    have hn : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_le j).trans_lt hj
+    rw [sub_pos, div_lt_one hn]; exact_mod_cast hj
 
 example := e_omejenost.1 3 (by norm_num)
-example := e_omejenost.2.2 3 (by norm_num)
+example := e_omejenost.2.2.1 3 1 (by norm_num) le_rfl
+example := e_omejenost.2.2.2.1 3 2 (by norm_num)
+example := e_omejenost.2.2.2.2 3 (by norm_num)
 
 /-- (1 + x/n)ⁿ → eˣ za vsak realni x.
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#e-na-x
@@ -1301,11 +1328,34 @@ theorem hitrost : |Real.exp 1 - 1.001 ^ 1000 - 0.00136| < 0.00001 ∧
     rw [abs_lt]; constructor <;> linarith
   · rw [abs_lt]; constructor <;> norm_num at l u ⊢ <;> linarith
 
-/-- Cauchyjevo zaporedje je omejeno in konvergentno (polnost ℝ).
+/-- Cauchyjevo zaporedje je omejeno in konvergentno.
+pomozno -/
+theorem cauchy_polnost {a : ℕ → ℝ} (h : CauchySeq a) : (∃ M, ∀ n, |a n| ≤ M) ∧ Konvergira a :=
+  ⟨konvergentno_omejeno ((cauchyjev_kriterij a).2 h), (cauchyjev_kriterij a).2 h⟩
+
+/-- Cauchyjevo zaporedje: členi od N v (a_N − 1, a_N + 1), omejenost, konvergentno podzaporedje, ocena z ε/2 in konvergenca (polnost ℝ).
 trditev: UNI-ULFKKT-MAT/zaporedja-in-limite#cauchyjevo-konvergentno
 besedilo: »Cauchyjevo zaporedje je omejeno (za $\varepsilon = 1$ so vsi členi od $N$ naprej v $(a_N - 1, a_N + 1)$). Po Bolzano-Weierstrassovem izreku ima podzaporedje $a_{n_k} \to L$. Za $\varepsilon > 0$ izberemo $N$ iz Cauchyjevega pogoja za $\frac{\varepsilon}{2}$ in $k$ z $n_k \ge N$ in $|a_{n_k} - L| < \frac{\varepsilon}{2}$; za $n \ge N$ je $|a_n - L| \le |a_n - a_{n_k}| + |a_{n_k} - L| < \varepsilon$. Polnost realnih števil je pri tem bistvena.« -/
-theorem cauchyjevo_omejeno {a : ℕ → ℝ} (h : CauchySeq a) : (∃ M, ∀ n, |a n| ≤ M) ∧ Konvergira a :=
-  ⟨konvergentno_omejeno ((cauchyjev_kriterij a).2 h), (cauchyjev_kriterij a).2 h⟩
+theorem cauchyjevo_omejeno {a : ℕ → ℝ} (h : CauchySeq a) : (∃ N, ∀ n ≥ N, a n ∈ Set.Ioo (a N - 1) (a N + 1)) ∧
+    (∃ M, ∀ n, |a n| ≤ M) ∧ (∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ L, Gre (a ∘ φ) L) ∧
+    (∀ (φ : ℕ → ℕ) (L : ℝ), StrictMono φ → Gre (a ∘ φ) L → ∀ ε > 0, ∃ N k, φ k ≥ N ∧ |a (φ k) - L| < ε / 2 ∧
+      ∀ n ≥ N, |a n - L| ≤ |a n - a (φ k)| + |a (φ k) - L| ∧ |a n - a (φ k)| + |a (φ k) - L| < ε) ∧ Konvergira a := by
+  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete h
+  refine ⟨?_, (cauchy_polnost h).1, ⟨id, strictMono_id, L, hL⟩, fun φ L hφ hφL ε hε => ?_, (cauchy_polnost h).2⟩
+  · obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.1 h 1 one_pos
+    refine ⟨N, fun n hn => ?_⟩
+    have := abs_lt.1 (Real.dist_eq _ _ ▸ hN n hn)
+    exact ⟨by linarith [this.1], by linarith [this.2]⟩
+  · obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 h (ε / 2) (half_pos hε)
+    obtain ⟨K, hK⟩ := Metric.tendsto_atTop.1 hφL (ε / 2) (half_pos hε)
+    have hk := hK (max K N) (le_max_left _ _)
+    have hn : φ (max K N) ≥ N := (le_max_right _ _).trans (hφ.id_le _)
+    rw [Real.dist_eq] at hk
+    refine ⟨N, max K N, hn, hk, fun n h' => ⟨abs_sub_le _ _ _, ?_⟩⟩
+    have := hN n h' _ hn
+    rw [Real.dist_eq] at this
+    simp only [Function.comp] at hk
+    linarith
 
 example := cauchyjevo_omejeno (a := fun _ => 1) (cauchySeq_const 1)
 

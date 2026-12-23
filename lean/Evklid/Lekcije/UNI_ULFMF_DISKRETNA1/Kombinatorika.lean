@@ -404,7 +404,7 @@ example := napaka_akord.2.2.2 {0, 2, 4} (by decide)
 
 /-- Napaka: vsota 30 je preveč, ker šteje skupne dvakrat (dejansko jih je 25).
 trditev: UNI-ULFMF-DISKRETNA1/kombinatorika#napaka-presek
-besedilo: »**Presek šteti dvakrat.« -/
+besedilo: »$18 + 12 = 30$ glasbenikov je preveč, ker so tisti, ki igrajo oboje, šteti dvakrat.« -/
 theorem napaka_presek {α : Type*} [DecidableEq α] (P K : Finset α) (hP : #P = 18) (hK : #K = 12) (h : #(P ∩ K) = 5) :
     18 + 12 = 30 ∧ #(P ∪ K) < 30 ∧ 30 = #(P \ K) + #(K \ P) + 2 * #(P ∩ K) := by
   have h1 := unija2 P K
@@ -591,6 +591,25 @@ besedilo: »Pascalova enakost: za cela $n \ge 1$ in $1 \le k \le n - 1$ velja $\
 theorem naloga2_pascal (n k : ℕ) (hn : 1 ≤ n) (h1 : 1 ≤ k) (_hk : k ≤ n - 1) :
     n.choose k = (n - 1).choose (k - 1) + (n - 1).choose k := pascal n k hn h1
 example := naloga2_pascal 4 2 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Naloga 2, korak 2: k-elementnih podmnožic {1, …, n} z elementom n je C(n − 1, k − 1), brez njega C(n − 1, k); skupini sta ločeni in dasta vse.
+trditev: UNI-ULFMF-DISKRETNA1/kombinatorika#naloga2-kombinatoricni
+besedilo: »leva stran šteje $k$-elementne podmnožice množice $\{1, \ldots, n\}$. Tistih, ki vsebujejo element $n$, je $\binom{n-1}{k-1}$ (preostalih $k - 1$ elementov izberemo izmed $n - 1$); tistih, ki ga ne vsebujejo, je $\binom{n-1}{k}$. Skupini sta ločeni in skupaj dasta vse, zato seštejemo.« -/
+theorem naloga2_kombinatoricni (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) : #(powersetCard k (Icc 1 n)) = n.choose k ∧
+    #((powersetCard k (Icc 1 n)).filter fun s => n ∈ s) = (n - 1).choose (k - 1) ∧
+    #((powersetCard k (Icc 1 n)).filter fun s => n ∉ s) = (n - 1).choose k ∧
+    Disjoint ((powersetCard k (Icc 1 n)).filter fun s => n ∈ s) ((powersetCard k (Icc 1 n)).filter fun s => n ∉ s) ∧
+    #(powersetCard k (Icc 1 n)) = #((powersetCard k (Icc 1 n)).filter fun s => n ∈ s) +
+      #((powersetCard k (Icc 1 n)).filter fun s => n ∉ s) := by
+  have h1 : #(powersetCard k (Icc 1 n)) = n.choose k := by simp
+  have h2 : #((powersetCard k (Icc 1 n)).filter fun s => n ∉ s) = (n - 1).choose k := by
+    have e : (powersetCard k (Icc 1 n)).filter (fun s => n ∉ s) = powersetCard k ((Icc 1 n).erase n) := by
+      ext s; simp only [mem_filter, mem_powersetCard, subset_erase]; tauto
+    rw [e, card_powersetCard, card_erase_of_mem (mem_Icc.mpr ⟨hn, le_refl n⟩), Nat.card_Icc, Nat.add_sub_cancel]
+  have h3 := card_filter_add_card_filter_not (s := powersetCard k (Icc 1 n)) fun s => n ∈ s
+  have h4 := pascal n k hn hk
+  exact ⟨h1, by omega, h2, disjoint_filter_filter_not _ _ _, h3.symm⟩
+example := naloga2_kombinatoricni 5 2 (by norm_num) (by norm_num)
 
 /-- Naloga 2, korak 3: računski dokaz s fakultetami.
 trditev: UNI-ULFMF-DISKRETNA1/kombinatorika#naloga2-racunski

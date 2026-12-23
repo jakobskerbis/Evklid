@@ -3,9 +3,13 @@ vir: content/lessons/UNI-ULFKKT-MAT/uporaba-odvoda.md
 sha256: a0751fb433dce657a83ee81677a400caa962e218c90790a7ad6ec443a91e352f
 Model: funkcije so ℝ → ℝ, `deriv f` je odvod, »(f)' = d v x« je `HasDerivAt f d x`. Enote so izpuščene; ≈ je dokazan z
 mejo napake. Prostornina pločevinke je 1000, polmer r > 0.
-Ni v Leanu: L'Hospitalovo pravilo v splošni obliki (Mathlib nima primera ∞/∞; limite iz primerov so dokazane neposredno),
-Taylorjeva formula z ostankom v splošni obliki, izpeljava koeficientov in Taylorjeve vrste, test s spremembo predznaka f',
-približni koordinati prevojev x²e⁻ˣ, titracijske in reaktorske zgodbe, risbe, navodila za skiciranje in optimizacijo.
+Prevoj je zapisan kot točka, kjer f'' spremeni predznak. Taylorjeva formula z ostankom je dokazana za f razreda Cⁿ⁺¹ na ℝ (lekcija
+zahteva le odvode do reda n + 1 na intervalu).
+Ni v Leanu: L'Hospitalovo pravilo pri ∞/∞ oziroma lim |g| = ∞ (Mathlib ga nima; dokazan je primer 0/0, limita x²e⁻ˣ je dokazana
+neposredno), izpeljava koeficientov in enoličnost Taylorjevega polinoma, Taylorjeve vrste, primer funkcije e^(−1/x²), test s prvim
+odvodom v delu »če predznaka ne spremeni, ekstrema ni«, enakost ostanka |R₃(0,2)| za ln(1 + x) z izrazom s ξ (dokazani sta ocena
+izraza in dejanska napaka), približni koordinati prevojev x²e⁻ˣ, negotovost pH ≈ 0,009, embalaža s splošno prostornino V (r = ∛(V/2π),
+h = 2r; dokazano za V = 1000), titracijske in reaktorske zgodbe, risbe, navodila za skiciranje in optimizacijo.
 -/
 module
 
@@ -293,15 +297,17 @@ theorem primer1_prevoj : (∀ x, deriv (deriv f1) x = 0 ↔ x = 1) ∧ (∀ x < 
 example := primer1_prevoj.2.1 0 one_pos
 example := primer1_prevoj.2.2.1 2 (by norm_num)
 
-/-- Ekstrema, prevoj in padanje na (−1, 3).
+/-- Ekstrema, prevoj (f'' v x = 1 spremeni predznak) in padanje na (−1, 3).
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#primer1-odgovor
 besedilo: »Odgovor: lokalni maksimum $T_{\max}(-1, 10)$, lokalni minimum $T_{\min}(3, -22)$, prevoj $P(1, -6)$; funkcija pada na $(-1, 3)$ in drugod narašča.« -/
 theorem primer1_odgovor : (IsLocalMax f1 (-1) ∧ f1 (-1) = 10) ∧ (IsLocalMin f1 3 ∧ f1 3 = -22) ∧
-    (deriv (deriv f1) 1 = 0 ∧ f1 1 = -6) ∧ StrictAntiOn f1 (Ioo (-1) 3) ∧ StrictMonoOn f1 (Iio (-1)) ∧
-    StrictMonoOn f1 (Ioi 3) :=
-  ⟨⟨primer1_maksimum.2.2.2.1, by norm_num [f1]⟩, ⟨primer1_minimum.2.2.1, by norm_num [f1]⟩,
-    ⟨(primer1_prevoj.1 1).2 rfl, by norm_num [f1]⟩, primer1_monotonost.2.2.2.2.2, primer1_monotonost.2.2.2.1,
-    primer1_monotonost.2.2.2.2.1⟩
+    ((∀ x < 1, deriv (deriv f1) x < 0) ∧ (∀ x > 1, deriv (deriv f1) x > 0) ∧ f1 1 = -6) ∧
+    StrictAntiOn f1 (Ioo (-1) 3) ∧ StrictMonoOn f1 (Iio (-1)) ∧ StrictMonoOn f1 (Ioi 3) :=
+  ⟨⟨primer1_maksimum.2.2.2.1, by norm_num [f1]⟩, ⟨primer1_minimum.2.2.1, by norm_num [f1]⟩, primer1_prevoj.2,
+    primer1_monotonost.2.2.2.2.2, primer1_monotonost.2.2.2.1, primer1_monotonost.2.2.2.2.1⟩
+
+example := primer1_odgovor.2.2.1.1 0 one_pos
+example := primer1_odgovor.2.2.1.2.1 2 one_lt_two
 
 /-! ## Primer 2 -/
 
@@ -685,10 +691,9 @@ theorem naloga1_drugi : (∀ x, HasDerivAt (deriv n1) ((2 - 2 * x) * Real.exp (-
   · rw [abs_lt]; constructor <;> linarith
   · rw [abs_lt]; constructor <;> linarith
 
-/-- Predznak drugega odvoda na treh intervalih.
-trditev: UNI-ULFKKT-MAT/uporaba-odvoda#naloga1-predznak-drugega
-besedilo: »$f'' > 0$ na $(-\infty, 2 - \sqrt2)$ in $(2 + \sqrt2, \infty)$ (konveksna), $f'' < 0$ vmes (konkavna)« -/
-theorem naloga1_predznak : (∀ x, x < 2 - √2 ∨ 2 + √2 < x → 0 < (x ^ 2 - 4 * x + 2) * Real.exp (-x)) ∧
+/-- Predznak izraza za drugi odvod na treh intervalih.
+pomozno -/
+theorem predznak_izraza : (∀ x, x < 2 - √2 ∨ 2 + √2 < x → 0 < (x ^ 2 - 4 * x + 2) * Real.exp (-x)) ∧
     ∀ x, 2 - √2 < x ∧ x < 2 + √2 → (x ^ 2 - 4 * x + 2) * Real.exp (-x) < 0 := by
   have q := Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   have p := Real.sqrt_nonneg (2 : ℝ)
@@ -699,11 +704,28 @@ theorem naloga1_predznak : (∀ x, x < 2 - √2 ∨ 2 + √2 < x → 0 < (x ^ 2 
     · exact mul_pos (by linarith) (by linarith)
   · exact mul_neg_of_pos_of_neg (by linarith [h.1]) (by linarith [h.2])
 
+/-- Predznak drugega odvoda na treh intervalih ter konveksnost oziroma konkavnost.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#naloga1-predznak-drugega
+besedilo: »$f'' > 0$ na $(-\infty, 2 - \sqrt2)$ in $(2 + \sqrt2, \infty)$ (konveksna), $f'' < 0$ vmes (konkavna)« -/
+theorem naloga1_predznak : (∀ x, x < 2 - √2 ∨ 2 + √2 < x → 0 < deriv (deriv n1) x) ∧
+    (∀ x, 2 - √2 < x ∧ x < 2 + √2 → deriv (deriv n1) x < 0) ∧
+    ConvexOn ℝ (Iio (2 - √2)) n1 ∧ ConvexOn ℝ (Ioi (2 + √2)) n1 ∧ ConcaveOn ℝ (Ioo (2 - √2) (2 + √2)) n1 := by
+  have e (x : ℝ) : deriv (deriv n1) x = (x ^ 2 - 4 * x + 2) * Real.exp (-x) :=
+    (naloga1_drugi.1 x).1.deriv.trans (naloga1_drugi.1 x).2
+  have p : ∀ x, x < 2 - √2 ∨ 2 + √2 < x → 0 < deriv (deriv n1) x := fun x h => e x ▸ predznak_izraza.1 x h
+  have m : ∀ x, 2 - √2 < x ∧ x < 2 + √2 → deriv (deriv n1) x < 0 := fun x h => e x ▸ predznak_izraza.2 x h
+  refine ⟨p, m, (konveksnost (convex_Iio _) n1_zv.continuousOn).1 fun x hx => p x ?_,
+    (konveksnost (convex_Ioi _) n1_zv.continuousOn).1 fun x hx => p x ?_,
+    (konveksnost (convex_Ioo _ _) n1_zv.continuousOn).2 fun x hx => m x ?_⟩
+  · rw [interior_Iio] at hx; exact .inl hx
+  · rw [interior_Ioi] at hx; exact .inr hx
+  · rw [interior_Ioo] at hx; exact hx
+
 example := naloga1_predznak.1 0 (Or.inl (by
   have : √2 < (1.5 : ℝ) := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
   linarith))
-example := naloga1_predznak.2 2 (by have : 0 < √(2 : ℝ) := by positivity
-                                    constructor <;> linarith)
+example := naloga1_predznak.2.1 2 (by have : 0 < √(2 : ℝ) := by positivity
+                                      constructor <;> linarith)
 
 /-- Stacionarni točki sta v [−1, 4]; vrednosti f(−1), f(0), f(2), f(4).
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#naloga1-vrednosti
@@ -799,13 +821,15 @@ theorem naloga2_enolicnost : (∀ x, HasDerivAt g2 (Real.exp x + 1) x ∧ Real.e
   ⟨fun x => ⟨((Real.hasDerivAt_exp x).add (hasDerivAt_id' x)).sub_const 2, by positivity⟩, g2_mon.2,
     fun ⟨_, _, h, hx, hy⟩ => h (g2_mon.2.injective (hx.trans hy.symm))⟩
 
-/-- eˣ = 2 − x ima natanko eno rešitev, in ta je v (0, 1).
+/-- eˣ = 2 − x ima na ℝ natanko eno rešitev, in ta je v (0, 1).
 trditev: UNI-ULFKKT-MAT/uporaba-odvoda#naloga2-odgovor
 besedilo: »Odgovor: enačba $e^x = 2 - x$ ima natanko eno realno rešitev, in ta leži na intervalu $(0, 1)$.« -/
-theorem naloga2_odgovor : ∃! x : ℝ, Real.exp x = 2 - x ∧ x ∈ Ioo (0 : ℝ) 1 := by
+theorem naloga2_odgovor : (∃! x : ℝ, Real.exp x = 2 - x) ∧ ∀ x : ℝ, Real.exp x = 2 - x → x ∈ Ioo (0 : ℝ) 1 := by
   obtain ⟨x, hx, h⟩ := naloga2_obstoj.2.2.2.2.2
-  refine ⟨x, ⟨by unfold g2 at h; linarith, hx⟩, fun y hy => g2_mon.2.injective ?_⟩
-  rw [h]; unfold g2; linarith [hy.1]
+  have u : ∀ y : ℝ, Real.exp y = 2 - y → y = x := fun y hy => g2_mon.2.injective (by rw [h]; unfold g2; linarith)
+  exact ⟨⟨x, by unfold g2 at h; linarith, u⟩, fun y hy => u y hy ▸ hx⟩
+
+example : ∃ x : ℝ, x ∈ Ioo (0 : ℝ) 1 := naloga2_odgovor.1.exists.imp fun x hx => naloga2_odgovor.2 x hx
 
 /-! ## Drugače -/
 
@@ -1021,5 +1045,120 @@ theorem kviz_maksimum {f : ℝ → ℝ} {x₀ : ℝ} (hc : ContinuousAt f x₀) 
     (h2 : deriv (deriv f) x₀ < 0) : IsLocalMax f x₀ := (drugi_odvod hc h).1 h2
 
 example := kviz_maksimum (f := fun x : ℝ => -x ^ 2) (x₀ := 0) (by fun_prop) (by simp) (by simp)
+
+/-! ## Dopolnitve -/
+
+/-- Test s prvim odvodom: f zvezna v b, odvedljiva v okolici (razen morda v b); f' ≥ 0 levo in ≤ 0 desno ⇒ maksimum, obratno ⇒ minimum.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#prvi-odvod
+besedilo: »**s prvim odvodom:** če $f'$ v $x_0$ spremeni predznak iz $+$ v $-$, je tam maksimum; iz $-$ v $+$ minimum« -/
+theorem prvi_odvod_test {f : ℝ → ℝ} {b : ℝ} (h : ContinuousAt f b) (hd : ∀ᶠ x in 𝓝[≠] b, DifferentiableAt ℝ f x) :
+    ((∀ᶠ x in 𝓝[<] b, 0 ≤ deriv f x) → (∀ᶠ x in 𝓝[>] b, deriv f x ≤ 0) → IsLocalMax f b) ∧
+    ((∀ᶠ x in 𝓝[<] b, deriv f x ≤ 0) → (∀ᶠ x in 𝓝[>] b, 0 ≤ deriv f x) → IsLocalMin f b) :=
+  ⟨fun h1 h2 => isLocalMax_of_deriv h hd h1 h2, fun h1 h2 => isLocalMin_of_deriv h hd h1 h2⟩
+
+example := (prvi_odvod_test (f := fun _ => 1) (b := 0) (by fun_prop) (Eventually.of_forall fun _ => by fun_prop)).1
+  (Eventually.of_forall fun _ => by simp) (Eventually.of_forall fun _ => by simp)
+example := (prvi_odvod_test (f := fun x : ℝ => x ^ 2) (b := 0) (by fun_prop) (Eventually.of_forall fun _ => by fun_prop)).2
+  (by filter_upwards [self_mem_nhdsWithin] with x hx; have hx : x < 0 := hx; simp; linarith)
+  (by filter_upwards [self_mem_nhdsWithin] with x hx; have hx : 0 < x := hx; simp; linarith)
+
+/-- Desno je f(x) → 0 (asimptota y = 0), za x → −∞ gre f(x) → ∞.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#naloga1-asimptota
+besedilo: »Desno je vodoravna asimptota $y = 0$. Za $x \to -\infty$ gre $f(x) \to \infty$« -/
+theorem naloga1_asimptota : Tendsto n1 atTop (𝓝 0) ∧ Tendsto n1 atBot atTop := by
+  refine ⟨Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 2, ?_⟩
+  have h1 : Tendsto (fun x : ℝ => x ^ 2) atBot atTop := by
+    refine ((tendsto_pow_atTop (α := ℝ) two_ne_zero).comp tendsto_abs_atBot_atTop).congr fun x => ?_
+    simp
+  exact h1.atTop_mul_atTop₀ (Real.tendsto_exp_atTop.comp tendsto_neg_atBot_atTop)
+
+/-- L'Hospitalovo pravilo pri 0/0: blizu a je f(x)/g(x) = f'(ξ)/g'(ξ) za neki ξ med a in x, zato ima f/g isto limito l (končno ali ±∞) kot f'/g'.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#lhopital-nic
+besedilo: »Za L'Hospitalovo pravilo pri $\frac{0}{0}$ definiramo $f(a) = g(a) = 0$ in dobimo $\frac{f(x)}{g(x)} = \frac{f'(\xi_x)}{g'(\xi_x)}$ za $\xi_x$ med $a$ in $x$. Ko gre $x \to a$, gre tudi $\xi_x \to a$.« -/
+theorem lhopital_nic {f g f' g' : ℝ → ℝ} {a : ℝ} (hf : ∀ᶠ x in 𝓝[≠] a, HasDerivAt f (f' x) x)
+    (hg : ∀ᶠ x in 𝓝[≠] a, HasDerivAt g (g' x) x) (h : ∀ᶠ x in 𝓝[≠] a, g' x ≠ 0)
+    (hf0 : Tendsto f (𝓝[≠] a) (𝓝 0)) (hg0 : Tendsto g (𝓝[≠] a) (𝓝 0)) :
+    (f a = 0 → g a = 0 → ∀ᶠ x in 𝓝[≠] a, ∃ ξ ∈ uIoo a x, f x / g x = f' ξ / g' ξ) ∧
+    ∀ l : Filter ℝ, Tendsto (fun x => f' x / g' x) (𝓝[≠] a) l → Tendsto (fun x => f x / g x) (𝓝[≠] a) l := by
+  refine ⟨fun fa ga => ?_, fun l hq => HasDerivAt.lhopital_zero_nhdsNE hf hg h hf0 hg0 hq⟩
+  obtain ⟨r, hr, H⟩ := Metric.mem_nhdsWithin_iff.1 (hf.and (hg.and h))
+  have H : ∀ y, |y - a| < r → y ≠ a → HasDerivAt f (f' y) y ∧ HasDerivAt g (g' y) y ∧ g' y ≠ 0 := fun y h1 h2 => H ⟨h1, h2⟩
+  have cf : ∀ y, |y - a| < r → ContinuousAt f y := fun y hy => by
+    rcases eq_or_ne y a with rfl | hne
+    · exact continuousAt_iff_punctured_nhds.2 (by rwa [fa])
+    · exact (H y hy hne).1.continuousAt
+  have cg : ∀ y, |y - a| < r → ContinuousAt g y := fun y hy => by
+    rcases eq_or_ne y a with rfl | hne
+    · exact continuousAt_iff_punctured_nhds.2 (by rwa [ga])
+    · exact (H y hy hne).2.1.continuousAt
+  have key : ∀ p q, p < q → |p - a| < r → |q - a| < r → a ∉ Ioo p q →
+      ∃ ξ ∈ Ioo p q, (g q - g p) * f' ξ = (f q - f p) * g' ξ ∧ g' ξ ≠ 0 ∧ g q - g p ≠ 0 := fun p q hpq hp hq ha => by
+    have s : ∀ y ∈ Icc p q, |y - a| < r := fun y hy => by
+      rw [abs_lt] at *; constructor <;> linarith [hy.1, hy.2]
+    have s' : ∀ y ∈ Ioo p q, HasDerivAt f (f' y) y ∧ HasDerivAt g (g' y) y ∧ g' y ≠ 0 := fun y hy =>
+      H y (s y (Ioo_subset_Icc_self hy)) fun e => ha (e ▸ hy)
+    have c1 : ContinuousOn f (Icc p q) := fun y hy => (cf y (s y hy)).continuousWithinAt
+    have c2 : ContinuousOn g (Icc p q) := fun y hy => (cg y (s y hy)).continuousWithinAt
+    obtain ⟨ξ, hξ, e⟩ := exists_ratio_hasDerivAt_eq_ratio_slope f f' hpq c1 (fun y hy => (s' y hy).1) g g' c2
+      (fun y hy => (s' y hy).2.1)
+    obtain ⟨c, hc, e'⟩ := exists_hasDerivAt_eq_slope g g' hpq c2 (fun y hy => (s' y hy).2.1)
+    refine ⟨ξ, hξ, e, (s' ξ hξ).2.2, fun h0 => (s' c hc).2.2 ?_⟩
+    rw [e', h0, zero_div]
+  have ha : |a - a| < r := by simpa using hr
+  filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (Metric.ball_mem_nhds a hr)] with x hx hb
+  have hb : |x - a| < r := hb
+  rcases lt_or_gt_of_ne (show x ≠ a from hx) with hlt | hlt
+  · obtain ⟨ξ, hξ, e, h1, h2⟩ := key x a hlt hb ha (fun h => lt_irrefl _ h.2)
+    rw [fa, ga] at e
+    rw [ga] at h2
+    refine ⟨ξ, by rwa [uIoo_of_gt hlt], ?_⟩
+    rw [div_eq_div_iff (fun h0 => h2 (by rw [h0, sub_zero])) h1]; linarith
+  · obtain ⟨ξ, hξ, e, h1, h2⟩ := key a x hlt ha hb (fun h => lt_irrefl _ h.1)
+    rw [fa, ga] at e
+    rw [ga] at h2
+    refine ⟨ξ, by rwa [uIoo_of_lt hlt], ?_⟩
+    rw [div_eq_div_iff (fun h0 => h2 (by rw [h0, sub_zero])) h1]; linarith
+
+example := (lhopital_nic (f := Real.sin) (g := fun x => x) (f' := Real.cos) (g' := fun _ => 1) (a := 0)
+  (Eventually.of_forall Real.hasDerivAt_sin) (Eventually.of_forall hasDerivAt_id') (Eventually.of_forall fun _ => one_ne_zero)
+  (by simpa using (Real.continuous_sin.tendsto 0).mono_left (nhdsWithin_le_nhds (s := {(0 : ℝ)}ᶜ)))
+  (nhdsWithin_le_nhds (s := {(0 : ℝ)}ᶜ))).1 Real.sin_zero rfl
+
+/-- Taylorjeva formula (x₀ je a iz lekcije, f razreda Cⁿ⁺¹): f(x) = Tₙ(x) + Rₙ(x) z Lagrangeovim ostankom za neki ξ med x₀ in x.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#taylor-ostanek
+besedilo: »$$R_n(x) = \frac{f^{(n+1)}(\xi)}{(n + 1)!}(x - a)^{n+1}$$« -/
+theorem taylor_lagrange {f : ℝ → ℝ} {x x₀ : ℝ} (n : ℕ) (hx : x₀ ≠ x) (hf : ContDiff ℝ (n + 1) f) :
+    ∃ ξ ∈ uIoo x₀ x, f x = ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f x₀ / (k.factorial : ℝ) * (x - x₀) ^ k +
+      iteratedDeriv (n + 1) f ξ / ((n + 1).factorial : ℝ) * (x - x₀) ^ (n + 1) := by
+  have us : UniqueDiffOn ℝ (uIcc x₀ x) := uniqueDiffOn_uIcc hx
+  have e (k : ℕ) (hk : k ≤ n + 1) (y : ℝ) (hy : y ∈ uIcc x₀ x) :
+      iteratedDerivWithin k f (uIcc x₀ x) y = iteratedDeriv k f y :=
+    iteratedDerivWithin_eq_iteratedDeriv us (hf.contDiffAt.of_le (by exact_mod_cast hk)) hy
+  obtain ⟨ξ, hξ, h⟩ := taylor_mean_remainder_lagrange (f := f) (n := n) hx (hf.of_le (by exact_mod_cast n.le_succ)).contDiffOn
+    ((hf.contDiffOn.differentiableOn_iteratedDerivWithin (by exact_mod_cast n.lt_succ_self) us).mono uIoo_subset_uIcc_self)
+  refine ⟨ξ, hξ, ?_⟩
+  rw [taylor_within_apply, e (n + 1) le_rfl ξ (uIoo_subset_uIcc_self hξ), sub_eq_iff_eq_add'] at h
+  rw [h]
+  congr 1
+  · refine Finset.sum_congr rfl fun k hk => ?_
+    rw [e k (by have := Finset.mem_range.1 hk; omega) x₀ left_mem_uIcc, smul_eq_mul]; ring
+  · ring
+
+example := taylor_lagrange (f := Real.exp) (x := 1) (x₀ := 0) 2 zero_ne_one Real.contDiff_exp
+
+/-- Ocena napake Tₙ, če je |f⁽ⁿ⁺¹⁾| ≤ M med a in x.
+trditev: UNI-ULFKKT-MAT/uporaba-odvoda#taylor-napaka
+besedilo: »Če je $|f^{(n+1)}| \le M$, je napaka največ $\frac{M}{(n + 1)!}|x - a|^{n+1}$.« -/
+theorem taylor_napaka {f : ℝ → ℝ} {x a M : ℝ} (n : ℕ) (hx : a ≠ x) (hf : ContDiff ℝ (n + 1) f)
+    (hM : ∀ ξ ∈ uIoo a x, |iteratedDeriv (n + 1) f ξ| ≤ M) :
+    |f x - ∑ k ∈ Finset.range (n + 1), iteratedDeriv k f a / (k.factorial : ℝ) * (x - a) ^ k| ≤
+      M / ((n + 1).factorial : ℝ) * |x - a| ^ (n + 1) := by
+  obtain ⟨ξ, hξ, h⟩ := taylor_lagrange n hx hf
+  rw [h, add_sub_cancel_left, abs_mul, abs_pow, abs_div, Nat.abs_cast]
+  have := hM ξ hξ
+  gcongr
+
+example := taylor_napaka (f := Real.sin) (x := 1) (a := 0) (M := 1) 0 zero_ne_one Real.contDiff_sin (fun ξ _ => by
+  rw [zero_add, iteratedDeriv_one, Real.deriv_sin]; exact Real.abs_cos_le_one ξ)
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.UporabaOdvoda

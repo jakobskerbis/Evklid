@@ -5,8 +5,11 @@ Model: vsota vrste je limita delnih vsot, kot v lekciji. Za zaporedje `a : ℕ �
 a₀ + … + a_{n−1} gredo proti S), `V1 a S` pa ∑_{n≥1} aₙ = S (delne vsote a₁ + … + aₙ gredo proti S); `K0 a`, `K1 a` pomenita, da taka
 vrsta konvergira (obstaja S), `¬ K1 a`, da divergira. Zajema tudi pogojno konvergenco (Mathlibov `Summable` pomeni absolutno).
 Enote (mg, h, K, cm⁻¹) so izpuščene; numerični približki so dokazani z mejami.
-Ni v Leanu: Riemannov izrek o prerazporeditvi, Cauchy-Hadamardova formula, enakomerna konvergenca, splošni izrek o členoma odvajanju in
-integriranju, polmer R = 0 ali ∞ v formuli z limito kvocientov (dokazano za 0 < R < ∞), nasveti za izbiro kriterija, spektroskopske konstante, risba.
+Ni v Leanu: Riemannov izrek o prerazporeditvi pogojno konvergentnih vrst (za absolutno konvergentne je neodvisnost vsote dokazana),
+enakomerna konvergenca, splošni izrek o členoma odvajanju in integriranju, polmer R = 0 ali ∞ v formuli z limito kvocientov (dokazano
+za 0 < R < ∞; korenska formula zajame tudi R = ∞, Cauchy-Hadamardova vse primere), delne vsote harmonične vrste 14,4 pri milijonu in 21
+pri milijardi členov ter primerjava z ln n, relativna napaka 0,5 % približka ln(1 − x) ≈ −x, dokaz konvergence ∑ 1/nᵖ za p > 1 z
+združevanjem v skupine (konvergenca sama je dokazana), nasveti za izbiro kriterija, spektroskopske konstante, risba.
 -/
 module
 
@@ -295,7 +298,7 @@ theorem prim {a b : ℕ → ℝ} (h : ∀ᶠ n in atTop, 0 ≤ a n ∧ a n ≤ b
 
 /-- Primerjalni kriterij: 0 ≤ aₙ ≤ bₙ za dovolj velike n.
 trditev: UNI-ULFKKT-MAT/vrste#primerjalni-kriterij
-besedilo: »Naj bo $0 \le a_n \le b_n$ za vse dovolj velike $n$. Če $\sum b_n$ konvergira, konvergira tudi $\sum a_n$. Če $\sum a_n$ divergira, divergira tudi $\sum b_n$. *Dokaz:*« -/
+besedilo: »Naj bo $0 \le a_n \le b_n$ za vse dovolj velike $n$. Če $\sum b_n$ konvergira, konvergira tudi $\sum a_n$. Če $\sum a_n$ divergira, divergira tudi $\sum b_n$.« -/
 theorem primerjalni_kriterij {a b : ℕ → ℝ} (h : ∀ᶠ n in atTop, 0 ≤ a n ∧ a n ≤ b n) :
     (K1 b → K1 a) ∧ (¬ K1 a → ¬ K1 b) := by
   have k : K1 b → K1 a := fun hb => k1_k0.mpr (prim h (k1_k0.mp hb))
@@ -618,7 +621,9 @@ theorem vlog {u : ℝ} (h1 : -1 < u) (h2 : u ≤ 1) : V1 (fun n => (-1) ^ (n + 1
     beta_reduce
     rw [one_pow, pow_succ, pow_succ]; push_cast; ring
 
-/-- pomozno -/
+/-- Vsota alternirajoče harmonične vrste je ln 2.
+trditev: UNI-ULFKKT-MAT/vrste#alternirajoca-harmonicna
+besedilo: »Primer: $1 - \frac12 + \frac13 - \frac14 + \dots$ konvergira (vsota je $\ln 2$).« -/
 theorem alth : V1 (fun n => (-1) ^ (n + 1) / (n : ℝ)) (log 2) := by
   have := vlog (u := 1) (by norm_num) le_rfl
   norm_num at this ⊢
@@ -1468,15 +1473,44 @@ theorem naloga2_stevilo : ((∀ n : ℕ, n ≥ 1 → 0 < 1 / (n : ℝ) ^ 2 ∧ 1
 
 example := naloga2_stevilo.1.1 1 le_rfl
 
-/-- Naloga 2, odgovor: pri 31 členih je napaka največ 1/1024 < 10⁻³.
+/-- Naloga 2, odgovor: vsota je π²/12 ≈ 0,8225, pri 31 členih je napaka strogo manjša od 1/1024 < 10⁻³.
 trditev: UNI-ULFKKT-MAT/vrste#naloga-2
-besedilo: »zadošča $31$ členov (napaka je tedaj manjša od $\frac{1}{1024} < 10^{-3}$« -/
-theorem naloga2 : ∃ S, V1 (fun n => (-1) ^ (n + 1) * (1 / (n : ℝ) ^ 2)) S ∧
-    |S - ∑ k ∈ Finset.range 31, (-1 : ℝ) ^ (k + 1 + 1) * (1 / ((k + 1 : ℕ) : ℝ) ^ 2)| ≤ 1 / 1024 ∧
-    (1 / 1024 : ℝ) < 10⁻¹ ^ 3 := by
-  obtain ⟨S, h1, -, h2⟩ := leib (b := fun n => 1 / (n : ℝ) ^ 2) (fun n hn => (naloga2_stevilo.1.1 n hn).2)
-    naloga2_stevilo.1.2
-  refine ⟨S, h1, (h2 31).trans (by norm_num), by norm_num⟩
+besedilo: »Odgovor: zadošča $31$ členov (napaka je tedaj manjša od $\frac{1}{1024} < 10^{-3}$; prava vsota je $\frac{\pi^2}{12} \approx 0{,}8225$).« -/
+theorem naloga2 : V1 (fun n => (-1) ^ (n + 1) * (1 / (n : ℝ) ^ 2)) (π ^ 2 / 12) ∧
+    |π ^ 2 / 12 - ∑ k ∈ Finset.range 31, (-1 : ℝ) ^ (k + 1 + 1) * (1 / ((k + 1 : ℕ) : ℝ) ^ 2)| < 1 / 1024 ∧
+    (1 / 1024 : ℝ) < 10⁻¹ ^ 3 ∧ |π ^ 2 / 12 - 0.8225| < 0.00005 := by
+  have z := hasSum_zeta_two
+  have e : HasSum (fun n : ℕ => 1 / ((2 * n : ℕ) : ℝ) ^ 2) (1 / 4 * (π ^ 2 / 6)) := by
+    refine (z.mul_left (1 / 4)).congr_fun fun n => ?_
+    push_cast; ring
+  have d : HasSum (fun n : ℕ => if Even n then 1 / (n : ℝ) ^ 2 else 0) (1 / 4 * (π ^ 2 / 6)) := by
+    rw [← Function.Injective.hasSum_iff (g := fun n : ℕ => 2 * n) (fun a b h => by simpa using h)]
+    · simpa [Function.comp_def] using e
+    · intro n hn
+      refine ite_eq_right fun hh => hn ?_
+      obtain ⟨m, rfl⟩ := hh
+      exact ⟨m, by simp only; ring⟩
+  have t : HasSum (fun n : ℕ => (-1 : ℝ) ^ (n + 1) * (1 / (n : ℝ) ^ 2)) (π ^ 2 / 12) := by
+    have := z.sub (d.mul_left 2)
+    rw [show π ^ 2 / 6 - 2 * (1 / 4 * (π ^ 2 / 6)) = π ^ 2 / 12 by ring] at this
+    refine this.congr_fun fun n => ?_
+    rcases Nat.even_or_odd n with h | h
+    · simp only [h, ite_true, pow_succ, h.neg_one_pow]; ring
+    · simp only [Nat.not_even_iff_odd.2 h, ite_false, pow_succ, h.neg_one_pow]; ring
+  have v : V1 (fun n => (-1) ^ (n + 1) * (1 / (n : ℝ) ^ 2)) (π ^ 2 / 12) := v1_v0.2 (by simpa using v0 t)
+  obtain ⟨S, hS, hl, -⟩ := leib (b := fun n => 1 / (n : ℝ) ^ 2) (fun n hn => (naloga2_stevilo.1.1 n hn).2) naloga2_stevilo.1.2
+  obtain rfl : S = π ^ 2 / 12 := tendsto_nhds_unique hS v
+  refine ⟨v, ?_, by norm_num, ?_⟩
+  · have a := (hl 15).2
+    have b := (hl 17).1
+    simp only [Nat.reduceMul, Nat.reduceAdd] at a b
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ] at b
+    generalize ∑ k ∈ Finset.range 31, (-1 : ℝ) ^ (k + 1 + 1) * (1 / ((k + 1 : ℕ) : ℝ) ^ 2) = T at a b ⊢
+    norm_num at b
+    rw [abs_lt]; constructor <;> linarith
+  · have h1 := pi_gt_d6
+    have h2 := pi_lt_d6
+    rw [abs_lt]; constructor <;> nlinarith
 
 /-- pomozno -/
 theorem n3 {a : ℕ → ℝ} (h0 : ∀ n ≥ 1, 0 < a n) (h : K1 a) : (∃ N, ∀ n ≥ N, 0 < a n ∧ a n < 1) ∧ K1 fun n => a n ^ 2 := by
@@ -1813,5 +1847,80 @@ theorem kviz_polmer : (∀ n : ℕ, |1 / (n.factorial : ℝ) / (1 / ((n + 1).fac
   · rw [abs_of_nonneg (by positivity), div_div_eq_mul_div, div_one, one_div, inv_mul_eq_div]
   · have : (n.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
     rw [Nat.factorial_succ]; push_cast; field_simp
+
+/-! ## Dopolnitve -/
+
+/-- Če je ∑ |aₙ| konvergentna, ima vsaka prerazporeditev (permutacija σ) isto vsoto in tudi absolutno konvergira.
+trditev: UNI-ULFKKT-MAT/vrste#prerazporeditev
+besedilo: »Pri absolutno konvergentnih vrstah lahko člene poljubno prerazporedimo in vsota ostane enaka« -/
+theorem prerazporeditev (a : ℕ → ℝ) (σ : Equiv.Perm ℕ) (h : K0 fun n => |a n|) :
+    ∃ S, V0 a S ∧ V0 (fun n => a (σ n)) S ∧ K0 fun n => |a (σ n)| := by
+  have hs : Summable a := ((k0_sum fun n => abs_nonneg _).1 h).of_abs
+  have hp : HasSum (fun n => a (σ n)) (∑' n, a n) := σ.hasSum_iff.2 hs.hasSum
+  exact ⟨_, v0 hs.hasSum, v0 hp, (k0_sum fun n => abs_nonneg _).2 hp.summable.abs⟩
+
+example := prerazporeditev (fun _ => 0) (Equiv.swap 0 1) ⟨0, by simp [V0]⟩
+
+/-- Polmer iz limite korenov: za l·|x − x₀| < 1 absolutna konvergenca, za > 1 divergenca.
+pomozno -/
+theorem polmer_koren {c : ℕ → ℝ} {x₀ l : ℝ} (h : Tendsto (fun n : ℕ => |c n| ^ (1 / (n : ℝ))) atTop (𝓝 l)) (x : ℝ) :
+    (l * |x - x₀| < 1 → K0 fun n => |c n * (x - x₀) ^ n|) ∧ (1 < l * |x - x₀| → ¬ K0 fun n => c n * (x - x₀) ^ n) := by
+  have t : Tendsto (fun n : ℕ => |c n * (x - x₀) ^ n| ^ (1 / (n : ℝ))) atTop (𝓝 (l * |x - x₀|)) := by
+    refine (h.mul_const |x - x₀|).congr' ?_
+    filter_upwards [eventually_ne_atTop 0] with n hn
+    rw [abs_mul, abs_pow, Real.mul_rpow (abs_nonneg _) (by positivity), one_div, Real.pow_rpow_inv_natCast (abs_nonneg _) hn]
+  refine ⟨fun h1 => k1_k0.1 ((koren (fun n => abs_nonneg _) t).1 h1), fun h1 k => ?_⟩
+  have z := (pot k).abs
+  rw [abs_zero] at z
+  have g : ∀ᶠ n : ℕ in atTop, 1 < |c n * (x - x₀) ^ n| := by
+    filter_upwards [t.eventually_const_lt h1, eventually_ne_atTop 0] with n hn h0
+    by_contra hc
+    exact absurd (Real.rpow_le_one (abs_nonneg _) (not_lt.1 hc) (by positivity)) (not_le.2 hn)
+  obtain ⟨n, h2, h3⟩ := (g.and (z.eventually_lt_const one_pos)).exists
+  linarith
+
+/-- Formuli za polmer: iz limite |cₙ/cₙ₊₁| → R (0 < R) in iz limite ⁿ√|cₙ| → l (1/R = l > 0, pri l = 0 vrsta absolutno konvergira povsod, R = ∞).
+trditev: UNI-ULFKKT-MAT/vrste#polmer-formuli
+besedilo: »$$R = \lim_{n \to \infty}\left|\frac{c_n}{c_{n+1}}\right| \qquad \text{ali} \qquad \frac1R = \lim_{n \to \infty}\sqrt[n]{|c_n|},$$« -/
+theorem polmer_formuli {c : ℕ → ℝ} (x₀ : ℝ) :
+    (∀ R : ℝ, (∀ᶠ n in atTop, c n ≠ 0) → 0 < R → Tendsto (fun n => |c n / c (n + 1)|) atTop (𝓝 R) → ∀ x,
+      (|x - x₀| < R → K0 fun n => |c n * (x - x₀) ^ n|) ∧ (R < |x - x₀| → ¬ K0 fun n => c n * (x - x₀) ^ n)) ∧
+    (∀ R : ℝ, 0 < R → Tendsto (fun n : ℕ => |c n| ^ (1 / (n : ℝ))) atTop (𝓝 (1 / R)) → ∀ x,
+      (|x - x₀| < R → K0 fun n => |c n * (x - x₀) ^ n|) ∧ (R < |x - x₀| → ¬ K0 fun n => c n * (x - x₀) ^ n)) ∧
+    (Tendsto (fun n : ℕ => |c n| ^ (1 / (n : ℝ))) atTop (𝓝 0) → ∀ x, K0 fun n => |c n * (x - x₀) ^ n|) := by
+  refine ⟨fun R hc hR h x => (polmer hc hR h x).2, fun R hR h x => ⟨fun hx => ?_, fun hx => ?_⟩,
+    fun h x => (polmer_koren h x).1 (by simp)⟩
+  · exact (polmer_koren h x).1 (by rw [one_div_mul_eq_div]; exact (div_lt_one hR).2 hx)
+  · exact (polmer_koren h x).2 (by rw [one_div_mul_eq_div]; exact (one_lt_div hR).2 hx)
+
+example := (polmer_formuli (c := fun _ => 1) 0).1 1 (Eventually.of_forall fun _ => one_ne_zero) one_pos (by simp) (1 / 2)
+example := (polmer_formuli (c := fun _ => 1) 0).2.1 1 one_pos (by simp) (1 / 2)
+
+open ENNReal in
+/-- Za R z 1/R = limsup ⁿ√|cₙ| (v [0, ∞], 1/0 = ∞, 1/∞ = 0) vrsta absolutno konvergira za |x − x₀| < R in divergira za |x − x₀| > R; brez pogojev o koeficientih.
+trditev: UNI-ULFKKT-MAT/vrste#cauchy-hadamard
+besedilo: »$$\frac{1}{R} = \limsup_{n \to \infty} \sqrt[n]{|c_n|}$$« -/
+theorem cauchy_hadamard (c : ℕ → ℝ) (x₀ : ℝ) : ∃ R : ℝ≥0∞,
+    1 / R = limsup (fun n : ℕ => ENNReal.ofReal (|c n| ^ (1 / (n : ℝ)))) atTop ∧
+    ∀ x : ℝ, (ENNReal.ofReal |x - x₀| < R → K0 fun n => |c n * (x - x₀) ^ n|) ∧
+      (R < ENNReal.ofReal |x - x₀| → ¬ K0 fun n => c n * (x - x₀) ^ n) := by
+  have hn (n : ℕ) : ‖FormalMultilinearSeries.ofScalars ℝ c n‖ = |c n| := FormalMultilinearSeries.ofScalars_norm ℝ c n
+  have ha (x : ℝ) : ENNReal.ofReal |x - x₀| = (Real.nnabs (x - x₀) : ℝ≥0∞) := by
+    rw [← ENNReal.ofReal_coe_nnreal, Real.coe_nnabs]
+  refine ⟨(FormalMultilinearSeries.ofScalars ℝ c).radius, ?_, fun x => ⟨fun h => ?_, fun h hk => ?_⟩⟩
+  · rw [FormalMultilinearSeries.radius_eq_liminf, one_div, ENNReal.inv_liminf]
+    congr 1
+    funext n
+    rw [one_div, inv_inv, ← ENNReal.ofReal_coe_nnreal, NNReal.coe_rpow, coe_nnNorm, hn]
+  · rw [ha] at h
+    refine (k0_sum fun n => abs_nonneg _).2 ?_
+    refine ((FormalMultilinearSeries.ofScalars ℝ c).summable_norm_mul_pow h).congr fun n => ?_
+    rw [hn, Real.coe_nnabs, abs_mul, abs_pow]
+  · rw [ha] at h
+    refine absurd h (not_lt.2 ((FormalMultilinearSeries.ofScalars ℝ c).le_radius_of_tendsto (l := 0) ?_))
+    have := (pot hk).abs
+    rw [abs_zero] at this
+    refine this.congr fun n => ?_
+    rw [hn, Real.coe_nnabs, abs_mul, abs_pow]
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.Vrste

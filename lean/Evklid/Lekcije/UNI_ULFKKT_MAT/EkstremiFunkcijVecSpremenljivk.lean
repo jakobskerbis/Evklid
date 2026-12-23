@@ -9,6 +9,8 @@ Ni v Leanu: zgodbe (Ceres, škatla, izenačevalnik), risbe pokrajine in nivojnic
 Hessejevo matriko (tabela D > 0, D < 0) in Taylorjeva formula z ostankom, Sylvestrov kriterij in obrobljena Hessejeva matrika (v tej obliki
 jih v Mathlibu ni, dokaz bi bil dolg): dokazana je dopolnitev do kvadrata s predznaki forme, v vsakem primeru pa je narava točke dokazana neposredno iz
 definicije. Weierstrassov izrek je v Mathlibu, v nalogi 1 sta največja in najmanjša vrednost dokazani neposredno.
+Prav tako nista v Leanu Lagrangeov izrek z več pogoji in korak 8 primera 3 (utemeljitev, da je kandidat res minimum); da je škatla z x = y = 2z najmanjša, je namesto
+tega dokazano neposredno z neenakostjo med aritmetično in geometrično sredino (`skatla`).
 -/
 module
 
@@ -502,23 +504,42 @@ theorem p3_odgovor : (4 : ℝ) * 4 * 2 = 32 ∧ (4 : ℝ) * 4 + 2 * 4 * 2 + 2 * 
 example := p3_odgovor.2.2.1 4 4 2 four_pos four_pos two_pos (by norm_num)
 example := p3_odgovor.2.2.2 4 4 2 1 four_pos four_pos two_pos
 
-/-- Korak 10: S_min(V) = 12(V/4)^(2/3), dS_min/dV = 2/z pri V = 4z³, pri z = 2 je to 1.
+/-- Pomožno: najmanjša površina odprte škatle s prostornino 4z³ je 12z².
+pomozno -/
+theorem skatla {a b c z : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hz : 0 < z) (h : a * b * c = 4 * z ^ 3) :
+    12 * z ^ 2 ≤ a * b + 2 * a * c + 2 * b * c := by
+  have h1 : (a * b) * (2 * a * c) * (2 * b * c) = (4 * z ^ 2) ^ 3 := by
+    have : (a * b) * (2 * a * c) * (2 * b * c) = 4 * (a * b * c) ^ 2 := by ring
+    rw [this, h]; ring
+  have key : ∀ p q r s : ℝ, 0 < p → 0 < q → 0 < r → 0 < s → p * q * r = s ^ 3 → 3 * s ≤ p + q + r := by
+    intro p q r s hp hq hr hs e
+    have : (3 * s) ^ 3 ≤ (p + q + r) ^ 3 := by
+      nlinarith [mul_nonneg hp.le (sq_nonneg (q - r)), mul_nonneg hq.le (sq_nonneg (p - r)), mul_nonneg hr.le (sq_nonneg (p - q)),
+        mul_nonneg hp.le (sq_nonneg (p - q)), mul_nonneg hp.le (sq_nonneg (p - r)), mul_nonneg hq.le (sq_nonneg (p - q)),
+        mul_nonneg hq.le (sq_nonneg (q - r)), mul_nonneg hr.le (sq_nonneg (p - r)), mul_nonneg hr.le (sq_nonneg (q - r))]
+    exact le_of_pow_le_pow_left₀ (by norm_num) (by positivity) this
+  have := key _ _ _ (4 * z ^ 2) (mul_pos ha hb) (by positivity) (by positivity) (by positivity) h1
+  linarith
+
+/-- Korak 10: S_min(V) = 12(V/4)^(2/3), dS_min/dV = 2/z pri V = 4z³, pri z = 2 je to 1; 12z² je res najmanjša površina pri prostornini 4z³.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#p3-korak10
 besedilo: »Preverimo pomen: za poljuben $V$ je $x = y = 2z$ in $4z^3 = V$, torej $S_{\min} = 12z^2 = 12\left(\frac{V}{4}\right)^{2/3}$ in $\frac{dS_{\min}}{dV} = \frac{2}{z}$, kar je pri $z = 2\,\mathrm{dm}$ ravno $1\,\mathrm{dm^{-1}} = \lambda$.« -/
 theorem p3_korak10 {z : ℝ} (hz : 0 < z) : 2 * z * (2 * z) + 2 * (2 * z) * z + 2 * (2 * z) * z = 12 * z ^ 2 ∧
     12 * z ^ 2 = 12 * (4 * z ^ 3 / 4) ^ (2 / 3 : ℝ) ∧
-    HasDerivAt (fun V : ℝ => 12 * (V / 4) ^ (2 / 3 : ℝ)) (2 / z) (4 * z ^ 3) ∧ (2 : ℝ) / 2 = 1 := by
+    HasDerivAt (fun V : ℝ => 12 * (V / 4) ^ (2 / 3 : ℝ)) (2 / z) (4 * z ^ 3) ∧ (2 : ℝ) / 2 = 1 ∧
+    ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c → a * b * c = 4 * z ^ 3 → 12 * z ^ 2 ≤ a * b + 2 * a * c + 2 * b * c := by
   have e0 : 4 * z ^ 3 / 4 = z ^ 3 := by ring
   have e1 : (z ^ 3 : ℝ) ^ (2 / 3 : ℝ) = z ^ 2 := by
     rw [← rpow_natCast, ← rpow_mul hz.le, ← rpow_natCast]; norm_num
   have e2 : (z ^ 3 : ℝ) ^ (2 / 3 - 1 : ℝ) = z⁻¹ := by
     rw [← rpow_natCast, ← rpow_mul hz.le, ← rpow_neg_one]; norm_num
-  refine ⟨by ring, by rw [e0, e1], ?_, by norm_num⟩
+  refine ⟨by ring, by rw [e0, e1], ?_, by norm_num, fun a b c ha hb hc h => skatla ha hb hc hz h⟩
   have h := (((hasDerivAt_id' (4 * z ^ 3)).div_const 4).rpow_const (p := 2 / 3) (Or.inl (by positivity))).const_mul 12
   refine h.congr_deriv ?_
   rw [e0, e2]; field_simp; norm_num
 
 example := p3_korak10 two_pos
+example := (p3_korak10 two_pos).2.2.2.2 4 4 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Korak 11: 12·8,25^(2/3) ≈ 48,995.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#p3-korak11
@@ -556,13 +577,26 @@ theorem p4_korak3 (x y : ℝ) : HasDerivAt (fun x => 4 * x + 2 * y - 4) 4 x ∧ 
   ⟨pol 0 0 0 4 (2 * y - 4) (fun x => by ring) (by ring), pol 0 0 0 2 (2 * x - 6) (fun x => by ring) (by ring),
     pol 0 0 0 2 (4 * x - 4) (fun x => by ring) (by ring)⟩
 
-/-- Korak 4: D = 4, minimum 10 v (−1, 4) (celo globalni).
+/-- Pomožno: N = (x + 1)² + (x + y − 3)² + 10.
+pomozno -/
+theorem izenacevalnik (x y : ℝ) : 10 ≤ 2 * x ^ 2 + 2 * x * y + y ^ 2 - 4 * x - 6 * y + 20 ∧
+    (2 * x ^ 2 + 2 * x * y + y ^ 2 - 4 * x - 6 * y + 20 = 10 ↔ x = -1 ∧ y = 4) := by
+  have e : 2 * x ^ 2 + 2 * x * y + y ^ 2 - 4 * x - 6 * y + 20 = (x + 1) ^ 2 + (x + y - 3) ^ 2 + 10 := by ring
+  rw [e]
+  refine ⟨by nlinarith [sq_nonneg (x + 1), sq_nonneg (x + y - 3)], fun h => ?_, by rintro ⟨rfl, rfl⟩; norm_num⟩
+  have h1 : x + 1 = 0 := by nlinarith [sq_nonneg (x + 1), sq_nonneg (x + y - 3)]
+  have h2 : x + y - 3 = 0 := by nlinarith [sq_nonneg (x + 1), sq_nonneg (x + y - 3)]
+  constructor <;> linarith
+
+/-- Korak 4: D = 4, minimum 10 v (−1, 4), ki je edini globalni minimum.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#p4-korak4
 besedilo: »$D = 4 \cdot 2 - 2^2 = 4 > 0$ in $N_{xx} = 4 > 0$, zato je v $(-1, 4)$ minimum. Vrednost je $N(-1, 4) = 2 - 8 + 16 + 4 - 24 + 20 = 10$« -/
 theorem p4_korak4 : (4 : ℝ) * 2 - 2 ^ 2 = 4 ∧ (0 : ℝ) < 4 ∧
     IsLocalMin (fun p : ℝ × ℝ => 2 * p.1 ^ 2 + 2 * p.1 * p.2 + p.2 ^ 2 - 4 * p.1 - 6 * p.2 + 20) (-1, 4) ∧
-    (2 : ℝ) * (-1) ^ 2 + 2 * (-1) * 4 + 4 ^ 2 - 4 * (-1) - 6 * 4 + 20 = 2 - 8 + 16 + 4 - 24 + 20 ∧ (2 : ℝ) - 8 + 16 + 4 - 24 + 20 = 10 := by
-  refine ⟨by norm_num, by norm_num, Eventually.of_forall fun p => ?_, by norm_num, by norm_num⟩
+    (2 : ℝ) * (-1) ^ 2 + 2 * (-1) * 4 + 4 ^ 2 - 4 * (-1) - 6 * 4 + 20 = 2 - 8 + 16 + 4 - 24 + 20 ∧ (2 : ℝ) - 8 + 16 + 4 - 24 + 20 = 10 ∧
+    ∀ x y : ℝ, 10 ≤ 2 * x ^ 2 + 2 * x * y + y ^ 2 - 4 * x - 6 * y + 20 ∧
+      (2 * x ^ 2 + 2 * x * y + y ^ 2 - 4 * x - 6 * y + 20 = 10 ↔ x = -1 ∧ y = 4) := by
+  refine ⟨by norm_num, by norm_num, Eventually.of_forall fun p => ?_, by norm_num, by norm_num, izenacevalnik⟩
   norm_num; nlinarith [sq_nonneg (p.1 + 1), sq_nonneg (p.1 + p.2 - 3)]
 
 /-! ## Pogoste napake in povzetek -/
@@ -608,12 +642,18 @@ trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#napaka-deljenje
 besedilo: »Pri $x(x^3 - 1) = 0$ študent deli z $x$ in izgubi $x = 0$« -/
 theorem napaka_deljenje (x : ℝ) : (x * (x ^ 3 - 1) = 0 ↔ x = 0 ∨ x = 1) ∧ (0 : ℝ) ^ 3 - 1 ≠ 0 := ⟨kub_nicle x, by norm_num⟩
 
-/-- V primeru 2 f zavzame poljubno majhne vrednosti.
+/-- Pomožno: funkcija x³ + y³ − 3xy navzgor ni omejena.
+pomozno -/
+theorem brez_maksimuma : ∀ M : ℝ, ∃ p : ℝ × ℝ, M < p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2 := fun M =>
+  ⟨(|M| + 1, 0), by nlinarith [le_abs_self M, abs_nonneg M, sq_nonneg |M|, pow_nonneg (abs_nonneg M) 3]⟩
+
+/-- V primeru 2 f zavzame poljubno majhne (in poljubno velike) vrednosti.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#napaka-globalni
 besedilo: »V Primeru 2 je lokalni minimum $-1$, funkcija pa zavzame poljubno majhne vrednosti« -/
 theorem napaka_globalni : IsLocalMin (fun p : ℝ × ℝ => p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2) (1, 1) ∧ (1 : ℝ) ^ 3 + 1 ^ 3 - 3 * 1 * 1 = -1 ∧
-    ∀ M : ℝ, ∃ p : ℝ × ℝ, p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2 < M := by
-  refine ⟨p2_min, by norm_num, fun M => ?_⟩
+    (∀ M : ℝ, ∃ p : ℝ × ℝ, p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2 < M) ∧
+    ∀ M : ℝ, ∃ p : ℝ × ℝ, M < p.1 ^ 3 + p.2 ^ 3 - 3 * p.1 * p.2 := by
+  refine ⟨p2_min, by norm_num, fun M => ?_, brez_maksimuma⟩
   obtain ⟨x, hx⟩ := (p2_korak7.2.1.eventually (eventually_lt_atBot M)).exists
   exact ⟨(x, 0), by simpa using hx⟩
 
@@ -762,11 +802,38 @@ theorem n2_korak6 : (144 : ℝ) * 0 ^ 2 * 0 ^ 2 - 16 = -16 ∧ Sedlo (fun p : �
 
 /-! ## Uporaba in korak za korakom -/
 
-/-- Umeritvena premica: Hessejeva matrika vsote kvadratov je pozitivno definitna, če niso vsi xᵢ enaki.
+/-- Pomožno: prvi in drugi odvodi vsote kvadratov odstopanj po k in n.
+pomozno -/
+theorem umeritvena_odvodi {m : ℕ} (x y : Fin m → ℝ) (k n : ℝ) :
+    HasDerivAt (fun k => ∑ i, (y i - k * x i - n) ^ 2) (∑ i, -2 * x i * (y i - k * x i - n)) k ∧
+    HasDerivAt (fun n => ∑ i, (y i - k * x i - n) ^ 2) (∑ i, -2 * (y i - k * x i - n)) n ∧
+    HasDerivAt (fun k => ∑ i, -2 * x i * (y i - k * x i - n)) (2 * ∑ i, x i ^ 2) k ∧
+    HasDerivAt (fun n => ∑ i, -2 * x i * (y i - k * x i - n)) (2 * ∑ i, x i) n ∧
+    HasDerivAt (fun n => ∑ i, -2 * (y i - k * x i - n)) (2 * m) n := by
+  have hk : ∀ i, HasDerivAt (fun k => y i - k * x i - n) (-x i) k := fun i => by
+    simpa using (((hasDerivAt_id k).mul_const (x i)).const_sub (y i)).sub_const n
+  have hn : ∀ i, HasDerivAt (fun n => y i - k * x i - n) (-1) n := fun i => by
+    simpa using (hasDerivAt_id n).const_sub (y i - k * x i)
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact HasDerivAt.fun_sum fun i _ => ((hk i).fun_pow 2).congr_deriv (by norm_num; ring)
+  · exact HasDerivAt.fun_sum fun i _ => ((hn i).fun_pow 2).congr_deriv (by norm_num)
+  · rw [Finset.mul_sum]; exact HasDerivAt.fun_sum fun i _ => ((hk i).const_mul (-2 * x i)).congr_deriv (by ring)
+  · rw [Finset.mul_sum]; exact HasDerivAt.fun_sum fun i _ => ((hn i).const_mul (-2 * x i)).congr_deriv (by ring)
+  · have : (2 * m : ℝ) = ∑ _i : Fin m, (2 : ℝ) := by simp [mul_comm]
+    rw [this]; exact HasDerivAt.fun_sum fun i _ => ((hn i).const_mul (-2)).congr_deriv (by norm_num)
+
+/-- Umeritvena premica: Hessejeva matrika vsote kvadratov Σ(yᵢ − kxᵢ − n)² (drugi odvodi po k in n) je pozitivno definitna, če niso vsi xᵢ enaki.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#umeritvena-premica
 besedilo: »Hessejeva matrika $2\begin{bmatrix} \sum x_i^2 & \sum x_i \\ \sum x_i & m \end{bmatrix}$ ($m$ meritev) je pozitivno definitna, če niso vsi $x_i$ enaki« -/
 theorem umeritvena_premica {m : ℕ} (x : Fin m → ℝ) (hx : ∃ i j, x i ≠ x j) (h k : ℝ) (hk : (h, k) ≠ (0, 0)) :
-    0 < 2 * ((∑ i, x i ^ 2) * h ^ 2 + 2 * (∑ i, x i) * h * k + m * k ^ 2) := by
+    0 < 2 * ((∑ i, x i ^ 2) * h ^ 2 + 2 * (∑ i, x i) * h * k + m * k ^ 2) ∧
+    ∀ (y : Fin m → ℝ) (k n : ℝ),
+      HasDerivAt (fun k => ∑ i, (y i - k * x i - n) ^ 2) (∑ i, -2 * x i * (y i - k * x i - n)) k ∧
+      HasDerivAt (fun n => ∑ i, (y i - k * x i - n) ^ 2) (∑ i, -2 * (y i - k * x i - n)) n ∧
+      HasDerivAt (fun k => ∑ i, -2 * x i * (y i - k * x i - n)) (2 * ∑ i, x i ^ 2) k ∧
+      HasDerivAt (fun n => ∑ i, -2 * x i * (y i - k * x i - n)) (2 * ∑ i, x i) n ∧
+      HasDerivAt (fun n => ∑ i, -2 * (y i - k * x i - n)) (2 * m) n := by
+  refine ⟨?_, umeritvena_odvodi x⟩
   have e : (∑ i, x i ^ 2) * h ^ 2 + 2 * (∑ i, x i) * h * k + m * k ^ 2 = ∑ i, (x i * h + k) ^ 2 := by
     have : ∀ i, (x i * h + k) ^ 2 = x i ^ 2 * h ^ 2 + 2 * (x i * (h * k)) + k ^ 2 := fun i => by ring
     simp only [this, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -901,7 +968,9 @@ example := kviz2_predznaka (A := 2) (C := -8) 1 (by norm_num)
 /-- D = −17 < 0: kvadratna forma zavzame oba predznaka.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#kviz2
 besedilo: »$D = 2 \cdot (-8) - 1^2 = -17 < 0$« -/
-theorem kviz2 : (2 : ℝ) * (-8) - 1 ^ 2 = -17 ∧ (-17 : ℝ) < 0 := by norm_num
+theorem kviz2 : (2 : ℝ) * (-8) - 1 ^ 2 = -17 ∧ (-17 : ℝ) < 0 ∧
+    (∃ h k : ℝ, 0 < 2 * h ^ 2 + 2 * 1 * h * k + -8 * k ^ 2) ∧ ∃ h k : ℝ, 2 * h ^ 2 + 2 * 1 * h * k + -8 * k ^ 2 < 0 :=
+  ⟨by norm_num, by norm_num, ⟨1, 0, by norm_num⟩, 0, 1, by norm_num⟩
 
 /-- x⁴ + y⁴ ima v izhodišču minimum in D = 0.
 trditev: UNI-ULFKKT-MAT/ekstremi-funkcij-vec-spremenljivk#kviz3-minimum

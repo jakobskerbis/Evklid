@@ -201,6 +201,16 @@ example := (nicelna_vrstica (!![3, 4; 3, (4 : ℝ)])).2.1 0 1 (by decide) (by ex
 example := (nicelna_vrstica (!![6, 8; 3, (4 : ℝ)])).2.2 0 1 (by decide) 2
   (by ext j; fin_cases j <;> norm_num [Matrix.of_apply])
 
+/-- Determinanta trikotne matrike (zgornje ali spodnje) je produkt diagonale.
+trditev: UNI-ULFKKT-MAT/matrike-in-determinante#det-trikotne
+besedilo: »Determinanta trikotne matrike je produkt diagonalnih elementov.« -/
+theorem det_trikotne {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    ((∀ i j, j < i → A i j = 0) → A.det = ∏ i, A i i) ∧ ((∀ i j, i < j → A i j = 0) → A.det = ∏ i, A i i) :=
+  ⟨fun h => Matrix.det_of_isUpperTriangular fun i j hij => h i j hij, fun h => Matrix.det_of_isLowerTriangular A fun i j hij => h i j hij⟩
+
+example := (det_trikotne (1 : Matrix (Fin 2) (Fin 2) ℝ)).1 (fun _ _ h => Matrix.one_apply_ne h.ne')
+example := (det_trikotne (1 : Matrix (Fin 2) (Fin 2) ℝ)).2 (fun _ _ h => Matrix.one_apply_ne h.ne)
+
 /-- Determinanta produkta; vsota determinant ni determinanta vsote.
 trditev: UNI-ULFKKT-MAT/matrike-in-determinante#det-produkta
 besedilo: »$\det(AB) = \det A \cdot \det B$ (a v splošnem $\det(A + B) \neq \det A + \det B$).« -/

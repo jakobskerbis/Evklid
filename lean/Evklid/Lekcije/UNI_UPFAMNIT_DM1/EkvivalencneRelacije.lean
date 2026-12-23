@@ -5,7 +5,8 @@ Model: relacija na A je R : α → α → Prop, razred [a] je množica {x | R x 
 družina podmnožic (`Razb`). Ekvivalence na {1, …, n} so ekvivalence na `Fin n` (element i lekcije je i − 1); štejemo jih prek
 kanoničnih predstavnikov (`kan_bijekcija`: vsaka ekvivalenca je jedro natanko ene preslikave na najmanjše predstavnike).
 Ulomki Primera 3 so pari celih števil z neničelnim drugim členom; bolnik je predstavljen s svojo skupino (AB0 × Rh).
-Ni v Leanu: splošna rekurzija kot štetje razbitij za poljuben n (dokazane so vrednosti do B₅ in vsota rekurzije), graf relacije in
+Ni v Leanu: da rekurzija B_{n+1} = Σ C(n, k) B_k šteje razbitja za poljuben n (dokazano je ujemanje s številom ekvivalenc za n ≤ 5; citat
+Naloge 1, korak 2, zato zajema le simetrijo binomskih koeficientov in B₀ = 1), graf relacije in
 matrika, program union–find, uporabe v stroki, vprašanja in navodila.
 -/
 module
@@ -416,16 +417,22 @@ trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#primer-2-jedro
 besedilo: »1. $\approx$ je jedro preslikave »bolnik $\mapsto$ krvna skupina«, zato je ekvivalenca.« -/
 theorem primer2_jedro (skupina : α → Skup) : Ekv fun x y => skupina x = skupina y := ekv_jedro skupina
 
-/-- Primer 2, korak 2.
+/-- Primer 2, korak 2: skupin je 8, razredov največ 8; če katere skupine med bolniki ni, jih je manj kot 8.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#primer-2-osem
 besedilo: »2. Skupin je $4 \cdot 2 = 8$, zato ima $\approx$ največ $8$ razredov (manj, če kakšne skupine med bolniki ni).« -/
 theorem primer2_osem (skupina : α → Skup) : Fintype.card (Bool × Bool) = 4 ∧ Fintype.card Skup = 4 * 2 ∧ 4 * 2 = 8 ∧
-    (faktorska fun x y => skupina x = skupina y).ncard ≤ 8 := by
-  refine ⟨by decide, by decide, by norm_num, ?_⟩
+    (faktorska fun x y => skupina x = skupina y).ncard ≤ 8 ∧
+    (¬ Function.Surjective skupina → (faktorska fun x y => skupina x = skupina y).ncard < 8) := by
   obtain ⟨g, -, hg, -⟩ := izrek3 skupina
-  rw [← Nat.card_coe_set_eq, Nat.card_congr (Equiv.ofBijective g hg), Nat.card_coe_set_eq]
-  calc (Set.range skupina).ncard ≤ (Set.univ : Set Skup).ncard := Set.ncard_le_ncard (Set.subset_univ _) Set.finite_univ
-    _ = 8 := by rw [Set.ncard_univ, Nat.card_eq_fintype_card]; decide
+  have h8 : (Set.univ : Set Skup).ncard = 8 := by rw [Set.ncard_univ, Nat.card_eq_fintype_card]; decide
+  refine ⟨by decide, by decide, by norm_num, ?_, fun h => ?_⟩ <;>
+    rw [← Nat.card_coe_set_eq, Nat.card_congr (Equiv.ofBijective g hg), Nat.card_coe_set_eq, ← h8]
+  · exact Set.ncard_le_ncard (Set.subset_univ _) Set.finite_univ
+  · exact Set.ncard_lt_ncard (Set.ssubset_univ_iff.mpr fun e => h (Set.range_eq_univ.mp e)) Set.finite_univ
+
+example := (primer2_osem fun _ : ℕ => (true, true, true)).2.2.2.2 fun h => by
+  obtain ⟨_, h1⟩ := h (false, false, false)
+  simp at h1
 
 /-- Primer 2, korak 3.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#primer-2-predurejenost
@@ -457,14 +464,27 @@ theorem primer2_povezava (skupina : α → Skup) : (∀ x y, (daruje (skupina x)
   have h : ∀ s t : Skup, daruje s t ∧ daruje t s ↔ s = t := by decide +kernel
   exact ⟨fun x y => h _ _, by decide +kernel⟩
 
-/-- Primer 2, odgovor.
+/-- Na faktorski množici A/≈ obstaja relacija L z L([x], [y]) ⟺ x → y, in ta je delna urejenost.
+pomozno -/
+theorem faktorska_urejenost (skupina : α → Skup) :
+    ∃ L : faktorska (fun x y => skupina x = skupina y) → faktorska (fun x y => skupina x = skupina y) → Prop,
+      (∀ x y, L (proj _ x) (proj _ y) ↔ daruje (skupina x) (skupina y)) ∧ Del L := by
+  obtain ⟨g, hg, hb, -⟩ := izrek3 skupina
+  have hd := (primer2_povezava skupina).2
+  refine ⟨fun S T => daruje (g S) (g T), fun x y => by dsimp only; rw [hg, hg], fun _ => hd.1 _, fun S T h => ?_, fun _ _ _ h => hd.2.2 _ _ _ h⟩
+  exact hb.1 (Subtype.ext (hd.2.1 _ _ h))
+
+/-- Primer 2, odgovor: → je na bolnikih predurejenost; na faktorski množici določa relacijo L([x], [y]) ⟺ x → y, ki je delna urejenost.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#primer-2
 besedilo: »7. Odgovor: $\approx$ je ekvivalenca z največ $8$ razredi; $\to$ je predurejenost, ki na faktorski množici postane delna urejenost.« -/
 theorem primer2 (skupina : α → Skup) : Ekv (fun x y => skupina x = skupina y) ∧
     (faktorska fun x y => skupina x = skupina y).ncard ≤ 8 ∧ Ref (fun x y => daruje (skupina x) (skupina y)) ∧
-    Tra (fun x y => daruje (skupina x) (skupina y)) ∧ Del daruje :=
-  ⟨ekv_jedro skupina, (primer2_osem skupina).2.2.2, fun _ => primer2_predurejenost.1 _,
-    fun _ _ _ h => primer2_predurejenost.2 _ _ _ h, (primer2_povezava skupina).2⟩
+    Tra (fun x y => daruje (skupina x) (skupina y)) ∧ Del daruje ∧
+    ∃ L : faktorska (fun x y => skupina x = skupina y) → faktorska (fun x y => skupina x = skupina y) → Prop,
+      (∀ x y, L (proj _ x) (proj _ y) ↔ daruje (skupina x) (skupina y)) ∧ Del L :=
+  ⟨ekv_jedro skupina, (primer2_osem skupina).2.2.2.1, fun _ => primer2_predurejenost.1 _,
+    fun _ _ _ h => primer2_predurejenost.2 _ _ _ h, (primer2_povezava skupina).2,
+    faktorska_urejenost skupina⟩
 
 /-! ## Primer 3 -/
 
@@ -744,9 +764,9 @@ def B : ℕ → ℕ
   | 0 => 1
   | n + 1 => ∑ k : Fin (n + 1), Nat.choose n k * B k
 
-/-- Naloga 1, korak 2: C(n, n − k) = C(n, k); rekurzija z B₀ = 1 da za n ≤ 5 natanko število ekvivalenc na n elementih.
+/-- Naloga 1, korak 2: C(n, n − k) = C(n, k) (j = n − k); poleg tega zaporedje `B`, dano z rekurzijo, za n ≤ 5 šteje ekvivalence na n elementih.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#naloga-1-izbire
-besedilo: »2. Ker je $\binom{n}{j} = \binom{n}{k}$, sledi $B_{n+1} = \sum_{k=0}^{n} \binom{n}{k} B_k$, z $B_0 = 1$ (prazno razbitje).« -/
+besedilo: »2. Ker je $\binom{n}{j} = \binom{n}{k}$« -/
 theorem naloga1_izbire : (∀ n k : ℕ, k ≤ n → Nat.choose n (n - k) = Nat.choose n k) ∧ B 0 = 1 ∧
     (∀ n, B (n + 1) = ∑ k ∈ Finset.range (n + 1), Nat.choose n k * B k) ∧
     ∀ n ∈ Finset.range 6, Nat.card {R : Fin n → Fin n → Prop // Ekv R} = B n := by
@@ -757,6 +777,16 @@ theorem naloga1_izbire : (∀ n k : ℕ, k ≤ n → Nat.choose n (n - k) = Nat.
   interval_cases n <;> simp only [bell, hB]
 
 example := naloga1_izbire.1 5 2 (by norm_num)
+
+/-- Naloga 1, korak 2: na prazni množici je natanko ena ekvivalenca in natanko eno (prazno) razbitje.
+trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#naloga-1-prazno
+besedilo: »z $B_0 = 1$ (prazno razbitje).« -/
+theorem naloga1_prazno : B 0 = 1 ∧ Nat.card {R : Fin 0 → Fin 0 → Prop // Ekv R} = 1 ∧
+    Nat.card {F : Set (Set (Fin 0)) // Razb F} = 1 ∧ Razb (∅ : Set (Set (Fin 0))) := by
+  have h : Nat.card {R : Fin 0 → Fin 0 → Prop // Ekv R} = 1 := by
+    rw [naloga1_izbire.2.2.2 0 (by simp), naloga1_izbire.2.1]
+  exact ⟨naloga1_izbire.2.1, h, by rw [← Nat.card_congr (prireditev (Fin 0)), h], by simp, by simp,
+    Set.eq_univ_of_forall fun a => a.elim0⟩
 
 /-- Naloga 1, korak 3: vrednosti po rekurziji.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#naloga-1-vrednosti
@@ -779,12 +809,52 @@ theorem naloga1_dva : {R : {R : Fin 5 → Fin 5 → Prop // Ekv R} | (faktorska 
     2 ^ 4 - 1 = 15 ∧ ((Finset.Icc 2 5).powerset.erase (Finset.Icc 2 5)).card = 15 := by
   rw [st_z_razredi]; decide +kernel
 
-/-- Naloga 1, korak 6: ekvivalenc na 5 elementih z 1 ∼ 2 je toliko kot vseh na 4 elementih, 15.
+/-- Zlepi elementa 1 in 2 množice {1, …, 5} (tu 0 in 1): 1, 2 ↦ {1, 2}, ostali na svoje mesto. -/
+abbrev zlepi : Fin 5 → Fin 4 := ![0, 0, 1, 2, 3]
+
+/-- Povlek ekvivalence je ekvivalenca.
+pomozno -/
+theorem povlek {S : β → β → Prop} (h : Ekv S) (f : α → β) : Ekv fun a b => S (f a) (f b) :=
+  ⟨fun _ => h.1 _, fun _ _ => h.2.1 _ _, fun _ _ _ => h.2.2 _ _ _⟩
+
+/-- Zlepljena elementa sta v povleku vsake ekvivalence v relaciji.
+pomozno -/
+theorem povlek01 {S : Fin 4 → Fin 4 → Prop} (h : Ekv S) : S (zlepi 0) (zlepi 1) := h.1 _
+
+/-- Razbitju 4-elementne množice priredimo ekvivalenco »zlepljeni sliki sta v istem kosu«; to je bijekcija na ekvivalence z 1 ∼ 2.
+pomozno -/
+theorem zlepi_bijekcija : Function.Bijective fun F : {F : Set (Set (Fin 4)) // Razb F} =>
+      (⟨⟨fun a b => vKosu F.1 (zlepi a) (zlepi b), povlek (vKosu_ekv F.2) zlepi⟩, povlek01 (vKosu_ekv F.2)⟩ :
+        {R : {R : Fin 5 → Fin 5 → Prop // Ekv R} // R.1 0 1}) := by
+  have hs : ∀ a, zlepi (Fin.succ a) = a := by decide
+  refine ⟨fun F G h => ?_, fun ⟨⟨R, hR⟩, h01⟩ => ?_⟩
+  · refine (prireditev (Fin 4)).symm.injective (Subtype.ext (funext₂ fun a b => ?_))
+    have := congrFun₂ (congrArg (fun R => R.1.1) h) a.succ b.succ
+    simp only [hs] at this
+    exact this
+  · have hz : ∀ a, R (zlepi a).succ a := by
+      intro a
+      fin_cases a
+      · exact hR.2.1 _ _ h01
+      all_goals exact hR.1 _
+    have hQ : Ekv fun a b : Fin 4 => R a.succ b.succ :=
+      ⟨fun _ => hR.1 _, fun _ _ => hR.2.1 _ _, fun _ _ _ => hR.2.2 _ _ _⟩
+    refine ⟨⟨faktorska _, faktorska_razb hQ⟩, Subtype.ext (Subtype.ext (funext₂ fun a b => ?_))⟩
+    dsimp only
+    rw [vKosu_faktorska hQ]
+    exact propext ⟨fun h => hR.2.2 _ _ _ ⟨hR.2.1 _ _ (hz a), hR.2.2 _ _ _ ⟨h, hz b⟩⟩,
+      fun h => hR.2.2 _ _ _ ⟨hz a, hR.2.2 _ _ _ ⟨h, hR.2.1 _ _ (hz b)⟩⟩⟩
+
+/-- Naloga 1, korak 6: `zlepi` zlepi natanko 1 in 2; ekvivalence z 1 ∼ 2 so v bijekciji z razbitji 4-elementne množice, obojih je 15.
 trditev: UNI-UPFAMNIT-DM1/ekvivalencne-relacije#naloga-1-zlepi
 besedilo: »6. (c) Če sta $1$ in $2$ v istem razredu, ju lahko »zlepimo« v en element. Ekvivalence take vrste so v bijekciji z razbitji $4$-elementne množice $\{\{1, 2\}, 3, 4, 5\}$: $B_4 = 15$.« -/
 theorem naloga1_zlepi : {R : {R : Fin 5 → Fin 5 → Prop // Ekv R} | R.1 0 1}.ncard = 15 ∧
-    Nat.card {R : Fin 4 → Fin 4 → Prop // Ekv R} = 15 := by
-  refine ⟨?_, primer4.2.2.1⟩
+    Nat.card {R : Fin 4 → Fin 4 → Prop // Ekv R} = 15 ∧ Nat.card {F : Set (Set (Fin 4)) // Razb F} = 15 ∧
+    (∀ a b, zlepi a = zlepi b ↔ a = b ∨ (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0)) ∧
+    Function.Bijective fun F : {F : Set (Set (Fin 4)) // Razb F} =>
+      (⟨⟨fun a b => vKosu F.1 (zlepi a) (zlepi b), povlek (vKosu_ekv F.2) zlepi⟩, povlek01 (vKosu_ekv F.2)⟩ :
+        {R : {R : Fin 5 → Fin 5 → Prop // Ekv R} // R.1 0 1}) := by
+  refine ⟨?_, primer4.2.2.1, by rw [← Nat.card_congr (prireditev (Fin 4)), primer4.2.2.1], by decide, zlepi_bijekcija⟩
   rw [stej 5 (fun R => R 0 1) (fun f => f.1 0 = f.1 1) fun f => Iff.rfl]; decide +kernel
 
 /-- Ekvivalenc z 1 ≁ 2 je 37.

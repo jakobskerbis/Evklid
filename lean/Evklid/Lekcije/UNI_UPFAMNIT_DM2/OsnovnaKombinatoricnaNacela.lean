@@ -4,7 +4,7 @@ sha256: 6abdd8406a79a8ea4dff7422c13dbbf5d3f8e310099bbc3af77c022c37e13ded
 Model: zapis vremena je funkcija dni v simbole (`Fin n → Fin 3`); razporeditev predmetov v predale je preslikava f, vsebina
 predala y pa {x | f x = y}; mreža postaj je `SimpleGraph` (zveza povezuje dve različni postaji, med dvema je največ ena);
 tabela postaja × količina je relacija R; oznaka postaje je beseda petih znakov iz 25 črk (`Sum.inl`) in 10 števk (`Sum.inr`).
-Oznaka brez ponovitev je par injektivnih izborov črk in števk (`naloga1_a_brez` dokaže, da je to enakovredno).
+Oznaka brez ponovitev je beseda s petimi različnimi znaki (`razlicni`); preštete so dejanske oznake, ne le možnosti po korakih.
 Ni v Leanu: zgodba in poročilo o iskanju vzorca, da »načelo ne pove, kateri predal« (nematematično), Petersenov graf kot
 zgled (dokazano je le število zvez), izčrpno besedilo definicij in nasveti za izpit.
 -/
@@ -78,7 +78,7 @@ theorem rokovanje {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad
 
 /-- Dva dneva: 9 zapisov.
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#dva-dneva
-besedilo: »3$ stolpce, torej $3 \cdot 3 = 9$ zapisov.« -/
+besedilo: »Tabela ima $3$ vrstice in $3$ stolpce, torej $3 \cdot 3 = 9$ zapisov.« -/
 theorem dva_dneva : Fintype.card (Fin 3 × Fin 3) = 3 * 3 ∧ 3 * 3 = 9 := by simp
 
 /-- Trije dnevi: 27 zapisov.
@@ -433,33 +433,97 @@ theorem naloga1_vse : (∀ w ∈ tipA, w 2 ∈ stevke) ∧ (∀ w ∈ tipB, w 2 
   rw [card_union_of_disjoint hd, naloga1_tip_a.1, naloga1_tip_b.1]
 example := naloga1_vse.1 zgledA zgledA_ok
 
-/-- Naloga 1, korak 4: oznaka nima ponovitev natanko tedaj, ko se ne ponovita ne črka ne števka; tipa A jih je 432 000.
+/-- Oznaka brez ponovitev: vsi znaki so različni. -/
+abbrev razlicni (w : Fin 5 → Znak) : Prop := ∀ i j, w i = w j → i = j
+
+/-- Pomožno: oznak tipa A brez ponovitev je toliko kot injektivnih izborov 2 črk in 3 števk.
+pomozno -/
+theorem tipA_brez : #(tipA.filter razlicni) = Fintype.card ((Fin 2 ↪ Fin 25) × (Fin 3 ↪ Fin 10)) := by
+  rw [← card_univ]
+  refine Eq.symm ?_
+  refine card_bij (fun p _ => ![.inl (p.1 0), .inl (p.1 1), .inr (p.2 0), .inr (p.2 1), .inr (p.2 2)]) ?_ ?_ ?_
+  · rintro ⟨c, s⟩ -
+    rw [mem_filter, tipA, Fintype.mem_piFinset]
+    refine ⟨fun i => ?_, fun i j h => ?_⟩
+    · fin_cases i <;> simp [crke, stevke]
+    · fin_cases i <;> fin_cases j <;> simp_all
+  · rintro ⟨c, s⟩ - ⟨c', s'⟩ - h
+    have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2; have h3 := congrFun h 3; have h4 := congrFun h 4
+    simp at h0 h1 h2 h3 h4
+    refine Prod.ext (DFunLike.ext _ _ fun i => ?_) (DFunLike.ext _ _ fun i => ?_) <;> fin_cases i <;> assumption
+  · intro w hw
+    obtain ⟨hA, hi⟩ := mem_filter.1 hw
+    rw [tipA, Fintype.mem_piFinset] at hA
+    obtain ⟨a, -, ha⟩ := mem_map.1 (hA 0); obtain ⟨b, -, hb⟩ := mem_map.1 (hA 1)
+    obtain ⟨c, -, hc⟩ := mem_map.1 (hA 2); obtain ⟨d, -, hd⟩ := mem_map.1 (hA 3); obtain ⟨f, -, hf⟩ := mem_map.1 (hA 4)
+    change Sum.inl a = w 0 at ha; change Sum.inl b = w 1 at hb; change Sum.inr c = w 2 at hc
+    change Sum.inr d = w 3 at hd; change Sum.inr f = w 4 at hf
+    have hab : a ≠ b := fun e => absurd (hi 0 1 (by rw [← ha, ← hb, e])) (by decide)
+    have hcd : c ≠ d := fun e => absurd (hi 2 3 (by rw [← hc, ← hd, e])) (by decide)
+    have hcf : c ≠ f := fun e => absurd (hi 2 4 (by rw [← hc, ← hf, e])) (by decide)
+    have hdf : d ≠ f := fun e => absurd (hi 3 4 (by rw [← hd, ← hf, e])) (by decide)
+    refine ⟨(⟨![a, b], ?_⟩, ⟨![c, d, f], ?_⟩), mem_univ _, ?_⟩
+    · intro i j h; fin_cases i <;> fin_cases j <;> simp_all
+    · intro i j h; fin_cases i <;> fin_cases j <;> simp_all
+    · funext i; fin_cases i <;> assumption
+
+/-- Pomožno: oznak tipa B brez ponovitev je toliko kot injektivnih izborov 3 črk in 2 števk.
+pomozno -/
+theorem tipB_brez : #(tipB.filter razlicni) = Fintype.card ((Fin 3 ↪ Fin 25) × (Fin 2 ↪ Fin 10)) := by
+  rw [← card_univ]
+  refine Eq.symm ?_
+  refine card_bij (fun p _ => ![.inl (p.1 0), .inl (p.1 1), .inl (p.1 2), .inr (p.2 0), .inr (p.2 1)]) ?_ ?_ ?_
+  · rintro ⟨c, s⟩ -
+    rw [mem_filter, tipB, Fintype.mem_piFinset]
+    refine ⟨fun i => ?_, fun i j h => ?_⟩
+    · fin_cases i <;> simp [crke, stevke]
+    · fin_cases i <;> fin_cases j <;> simp_all
+  · rintro ⟨c, s⟩ - ⟨c', s'⟩ - h
+    have h0 := congrFun h 0; have h1 := congrFun h 1; have h2 := congrFun h 2; have h3 := congrFun h 3; have h4 := congrFun h 4
+    simp at h0 h1 h2 h3 h4
+    refine Prod.ext (DFunLike.ext _ _ fun i => ?_) (DFunLike.ext _ _ fun i => ?_) <;> fin_cases i <;> assumption
+  · intro w hw
+    obtain ⟨hA, hi⟩ := mem_filter.1 hw
+    rw [tipB, Fintype.mem_piFinset] at hA
+    obtain ⟨a, -, ha⟩ := mem_map.1 (hA 0); obtain ⟨b, -, hb⟩ := mem_map.1 (hA 1)
+    obtain ⟨c, -, hc⟩ := mem_map.1 (hA 2); obtain ⟨d, -, hd⟩ := mem_map.1 (hA 3); obtain ⟨f, -, hf⟩ := mem_map.1 (hA 4)
+    change Sum.inl a = w 0 at ha; change Sum.inl b = w 1 at hb; change Sum.inl c = w 2 at hc
+    change Sum.inr d = w 3 at hd; change Sum.inr f = w 4 at hf
+    have hab : a ≠ b := fun e => absurd (hi 0 1 (by rw [← ha, ← hb, e])) (by decide)
+    have hac : a ≠ c := fun e => absurd (hi 0 2 (by rw [← ha, ← hc, e])) (by decide)
+    have hbc : b ≠ c := fun e => absurd (hi 1 2 (by rw [← hb, ← hc, e])) (by decide)
+    have hdf : d ≠ f := fun e => absurd (hi 3 4 (by rw [← hd, ← hf, e])) (by decide)
+    refine ⟨(⟨![a, b, c], ?_⟩, ⟨![d, f], ?_⟩), mem_univ _, ?_⟩
+    · intro i j h; fin_cases i <;> fin_cases j <;> simp_all
+    · intro i j h; fin_cases i <;> fin_cases j <;> simp_all
+    · funext i; fin_cases i <;> assumption
+
+/-- Naloga 1, korak 4: oznaka nima ponovitev natanko tedaj, ko se ne ponovita ne črka ne števka; dejanskih oznak tipa A brez ponovitev je 432 000.
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga1-a-brez
 besedilo: »Brez ponovitev se črka ne more ponoviti s števko, zato črke in števke izbiramo ločeno. Pri vsakem naslednjem znaku iste vrste je ena možnost manj, ne glede na to, kateri znaki so bili izbrani prej. Tip A: $25 \cdot 24 \cdot 10 \cdot 9 \cdot 8 = 432\,000$.« -/
 theorem naloga1_a_brez : (∀ (c : Fin 2 → Fin 25) (s : Fin 3 → Fin 10),
       Function.Injective (Sum.map c s) ↔ Function.Injective c ∧ Function.Injective s) ∧
-    Fintype.card ((Fin 2 ↪ Fin 25) × (Fin 3 ↪ Fin 10)) = 25 * 24 * 10 * 9 * 8 ∧ 25 * 24 * 10 * 9 * 8 = 432000 := by
+    #(tipA.filter razlicni) = 25 * 24 * 10 * 9 * 8 ∧ 25 * 24 * 10 * 9 * 8 = 432000 := by
   refine ⟨fun c s => Sum.map_injective, ?_, by norm_num⟩
-  rw [Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fin,
+  rw [tipA_brez, Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fin,
     Fintype.card_fin, Fintype.card_fin]
   norm_num [Nat.descFactorial]
 
-/-- Naloga 1, korak 5.
+/-- Naloga 1, korak 5: dejanskih oznak tipa B brez ponovitev je 1 242 000.
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga1-b-brez
 besedilo: »Tip B: $25 \cdot 24 \cdot 23 \cdot 10 \cdot 9 = 1\,242\,000$.« -/
-theorem naloga1_b_brez : Fintype.card ((Fin 3 ↪ Fin 25) × (Fin 2 ↪ Fin 10)) = 25 * 24 * 23 * 10 * 9 ∧
+theorem naloga1_b_brez : #(tipB.filter razlicni) = 25 * 24 * 23 * 10 * 9 ∧
     25 * 24 * 23 * 10 * 9 = 1242000 := by
   refine ⟨?_, by norm_num⟩
-  rw [Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fin,
+  rw [tipB_brez, Fintype.card_prod, Fintype.card_embedding_eq, Fintype.card_embedding_eq, Fintype.card_fin, Fintype.card_fin,
     Fintype.card_fin, Fintype.card_fin]
   norm_num [Nat.descFactorial]
 
-/-- Naloga 1, korak 6.
+/-- Naloga 1, korak 6: med vsemi oznakami obeh tipov jih je brez ponovitev 1 674 000.
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga1-brez
 besedilo: »Skupaj brez ponovitev: $432\,000 + 1\,242\,000 = 1\,674\,000$ oznak.« -/
-theorem naloga1_brez : Fintype.card (((Fin 2 ↪ Fin 25) × (Fin 3 ↪ Fin 10)) ⊕ ((Fin 3 ↪ Fin 25) × (Fin 2 ↪ Fin 10))) =
-    432000 + 1242000 ∧ 432000 + 1242000 = 1674000 := by
-  rw [Fintype.card_sum, naloga1_a_brez.2.1, naloga1_b_brez.1]
+theorem naloga1_brez : #((tipA ∪ tipB).filter razlicni) = 432000 + 1242000 ∧ 432000 + 1242000 = 1674000 := by
+  rw [filter_union, card_union_of_disjoint (disjoint_filter_filter naloga1_vse.2.2.1), naloga1_a_brez.2.1, naloga1_b_brez.1]
   norm_num
 
 /-- Naloga 1, korak 7: prvi znak je črka, zadnji števka; predalov je 250.
@@ -505,7 +569,7 @@ theorem naloga1_751 : ⌈(751 / 250 : ℚ)⌉₊ = 4 ∧ ∀ f : Fin 751 → Fin
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga1-odgovor
 besedilo: »Odgovor: (a) $2\,187\,500$ oznak, (b) $1\,674\,000$ oznak, (c) najmanj $751$ postaj.« -/
 theorem naloga1_odgovor : #(tipA ∪ tipB) = 2187500 ∧
-    Fintype.card (((Fin 2 ↪ Fin 25) × (Fin 3 ↪ Fin 10)) ⊕ ((Fin 3 ↪ Fin 25) × (Fin 2 ↪ Fin 10))) = 1674000 ∧
+    #((tipA ∪ tipB).filter razlicni) = 1674000 ∧
     (∀ f : Fin 751 → Fin 25 × Fin 10, ∃ y, 4 ≤ #(predal f y)) ∧
     ∃ w : Fin 750 → Fin 5 → Znak, Function.Injective w ∧ (∀ i, w i ∈ tipA) ∧
       ∀ (c : Fin 25) (s : Fin 10), #(univ.filter fun i => w i 0 = .inl c ∧ w i 4 = .inr s) ≤ 3 :=
@@ -678,6 +742,52 @@ theorem naloga3_protislovje (n k : ℕ) (hk : 0 < k) : (k : ℚ) * ((⌈(n : ℚ
   linarith
 example := naloga3_protislovje 7 3 (by norm_num)
 
+/-- Pomožno: pri delitvi po vrsti dobi vsak predal ⌊n/k⌋ ali ⌈n/k⌉ predmetov.
+pomozno -/
+theorem delitev (n k : ℕ) (hk : 0 < k) (y : Fin k) :
+    #(predal (fun i : Fin n => (⟨i % k, Nat.mod_lt _ hk⟩ : Fin k)) y) = ⌊(n : ℚ) / k⌋₊ ∨
+      #(predal (fun i : Fin n => (⟨i % k, Nat.mod_lt _ hk⟩ : Fin k)) y) = ⌈(n : ℚ) / k⌉₊ := by
+  have h : #(predal (fun x : Fin n => (⟨x % k, Nat.mod_lt _ hk⟩ : Fin k)) y) = n.count (· ≡ y [MOD k]) := by
+    rw [predal, Nat.count_eq_card_filter_range]
+    refine card_bij (fun x _ => x.1) (fun x hx => ?_) (fun _ _ _ _ e => Fin.ext e) fun m hm => ?_
+    · have := congrArg Fin.val (mem_filter.1 hx).2
+      exact mem_filter.2 ⟨mem_range.2 x.2, by rw [Nat.ModEq, Nat.mod_eq_of_lt y.2]; exact this⟩
+    · obtain ⟨h1, h2⟩ := mem_filter.1 hm
+      rw [Nat.ModEq, Nat.mod_eq_of_lt y.2] at h2
+      exact ⟨⟨m, mem_range.1 h1⟩, mem_filter.2 ⟨Finset.mem_univ _, Fin.ext h2⟩, rfl⟩
+  rw [h]
+  rw [Nat.count_modEq_card _ hk]
+  have hq : (0 : ℚ) < k := by exact_mod_cast hk
+  have hn : (n : ℚ) = k * (n / k : ℕ) + (n % k : ℕ) := by exact_mod_cast (Nat.div_add_mod n k).symm
+  have hm : ((n % k : ℕ) : ℚ) < k := by exact_mod_cast Nat.mod_lt n hk
+  split_ifs with h1
+  · right
+    have h0 : (0 : ℚ) < (n % k : ℕ) := by exact_mod_cast (Nat.zero_le _).trans_lt h1
+    refine ((Nat.ceil_eq_iff (Nat.succ_ne_zero _)).2 ⟨?_, ?_⟩).symm
+    · rw [Nat.succ_eq_add_one, Nat.add_sub_cancel, lt_div_iff₀ hq]; linarith [mul_comm (k : ℚ) (n / k : ℕ)]
+    · rw [div_le_iff₀ hq, Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]; linarith [mul_comm (k : ℚ) (n / k : ℕ)]
+  · left; rw [add_zero, Nat.floor_div_eq_div]
+
+/-- Naloga 3, korak 5: če predmete delimo po vrsti (i-ti gre v predal i mod k), ima vsak predal ⌊n/k⌋ ali ⌈n/k⌉ predmetov, števili v dveh predalih se razlikujeta za največ 1, noben jih nima več kot ⌈n/k⌉; večjega števila zato ni mogoče zagotoviti.
+trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga3-meja
+besedilo: »Števili predmetov v dveh predalih se tedaj razlikujeta za največ $1$, zato ima vsak predal $\left\lfloor \frac{n}{k} \right\rfloor$ ali $\left\lceil \frac{n}{k} \right\rceil$ predmetov. Noben predal jih nima več kot $\left\lceil \frac{n}{k} \right\rceil$, torej večjega števila ne moremo zagotoviti.« -/
+theorem naloga3_meja (n k : ℕ) (hk : 0 < k) : (∃ f : Fin n → Fin k, (∀ i, (f i : ℕ) = i % k) ∧
+      (∀ y z, #(predal f y) ≤ #(predal f z) + 1) ∧
+      (∀ y, (#(predal f y) = ⌊(n : ℚ) / k⌋₊ ∨ #(predal f y) = ⌈(n : ℚ) / k⌉₊)) ∧ ∀ y, #(predal f y) ≤ ⌈(n : ℚ) / k⌉₊) ∧
+    ∀ m, ((∀ f : Fin n → Fin k, ∃ y, m ≤ #(predal f y)) ↔ m ≤ ⌈(n : ℚ) / k⌉₊) := by
+  have h1 := Nat.floor_le_ceil ((n : ℚ) / k)
+  have h2 := Nat.ceil_le_floor_add_one ((n : ℚ) / k)
+  have h3 := delitev n k hk
+  have h4 : ∀ y, #(predal (fun i : Fin n => (⟨i % k, Nat.mod_lt _ hk⟩ : Fin k)) y) ≤ ⌈(n : ℚ) / k⌉₊ := fun y => by
+    rcases h3 y with h | h <;> omega
+  refine ⟨⟨_, fun _ => rfl, fun y z => ?_, h3, h4⟩, fun m => ⟨fun h => ?_, fun h f => ?_⟩⟩
+  · rcases h3 y with h | h <;> rcases h3 z with h' | h' <;> omega
+  · obtain ⟨y, hy⟩ := h fun i => ⟨i % k, Nat.mod_lt _ hk⟩
+    exact hy.trans (h4 y)
+  · obtain ⟨y, hy⟩ := naloga3_izrek n k hk f
+    exact ⟨y, h.trans hy⟩
+example := naloga3_meja 7 3 (by norm_num)
+
 /-- Naloga 3, korak 6: k(r - 1) predmetov lahko razdelimo natanko po r - 1.
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#naloga3-ne-zadosca
 besedilo: »Najmanjši $n$ za $r$ predmetov v nekem predalu: pri $n = k(r - 1)$ lahko damo v vsak predal natanko $r - 1$ predmetov, zato to še ne zadošča.« -/
@@ -782,14 +892,19 @@ theorem natancno_vsota {α : Type*} [DecidableEq α] : (∀ A B : Finset α, Dis
   ⟨fun _ _ h => card_union_of_disjoint h, fun _ _ h => card_biUnion fun i _ j _ hij => h i j hij⟩
 example := (natancno_vsota (α := ℕ)).2 2 ![{0}, {1}] (by decide)
 
-/-- Bolj natančno: dvojno preštevanje relacije in identiteta o odboru s predsednikom.
+/-- Bolj natančno: dvojno preštevanje relacije; parov (odbor velikosti k, predsednik iz odbora) je po prvem štetju k·C(n, k), po drugem n·C(n − 1, k − 1).
 trditev: UNI-UPFAMNIT-DM2/osnovna-kombinatoricna-nacela#natancno-dvojno
 besedilo: »**Dvojno preštevanje.** Za relacijo $R \subseteq X \times Y$ velja $\sum_{x \in X} |\{y : (x, y) \in R\}| = |R| = \sum_{y \in Y} |\{x : (x, y) \in R\}|$. Primer identitete: izbira $k$-članskega odbora s predsednikom iz $n$ ljudi da $k\binom{n}{k} = n\binom{n-1}{k-1}$ (najprej odbor, nato predsednik, ali najprej predsednik, nato ostali člani).« -/
 theorem natancno_dvojno {X Y : Type*} [Fintype X] [Fintype Y] (R : X → Y → Prop) [∀ x y, Decidable (R x y)] :
     (∑ x, #(univ.filter fun y => R x y) = #(univ.filter fun p : X × Y => R p.1 p.2) ∧
       #(univ.filter fun p : X × Y => R p.1 p.2) = ∑ y, #(univ.filter fun x => R x y)) ∧
-    ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → k * n.choose k = n * (n - 1).choose (k - 1) := by
+    ∀ n k : ℕ, 1 ≤ n → 1 ≤ k → #((powersetCard k (univ : Finset (Fin n))).sigma fun S => S) = k * n.choose k ∧
+      #((powersetCard k (univ : Finset (Fin n))).sigma fun S => S) = n * (n - 1).choose (k - 1) ∧
+      k * n.choose k = n * (n - 1).choose (k - 1) := by
   refine ⟨dvojno R, fun n k hn hk => ?_⟩
+  have h : #((powersetCard k (univ : Finset (Fin n))).sigma fun S => S) = k * n.choose k := by
+    rw [card_sigma, sum_congr rfl fun S hS => (mem_powersetCard.1 hS).2]; simp [mul_comm]
+  suffices e : k * n.choose k = n * (n - 1).choose (k - 1) from ⟨h, h.trans e, e⟩
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hn
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hk
   rw [Nat.add_sub_cancel, Nat.add_sub_cancel, mul_comm]

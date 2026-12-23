@@ -1,11 +1,14 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MAT/parcialni-odvodi.md
-sha256: e2e5f662eb5ded43e4f5b4f61da9be9ff9ea0703e2e018682a42b999bec68f62
+sha256: 0277516f14bbeb03aa16fe33c0304004585fd797ef86e317754ca75c0257b4ea
 Model: funkcija dveh spremenljivk je f : ℝ × ℝ → ℝ; parcialni odvod f_x v (a, b) je odvod funkcije x ↦ f (x, b) v a (`HasDerivAt`), drugi
 odvodi so odvodi prvih. Diferenciabilnost s koeficientoma A, B je `Dif f a b A B` (Fréchetov odvod A·h + B·k); izrek `definicija` pokaže,
 da je to natanko definicija iz lekcije z limito E/√(h² + k²). Smerni odvod je odvod funkcije t ↦ f (a + t u₁, b + t u₂) v 0. Enote so
 izpuščene, zaokrožena števila so dokazana kot meje.
-Ni v Leanu: zgodbe, risbe, uporaba v stroki (termodinamika, difuzija, prilagajanje modelov), navodila; splošni izrek o obstoju in
+Pri prenosu napak je Δf največja vrednost linearnega dela |A·dx + B·dy| (prvi približek iz lekcije), tudi pri relativni napaki in gostoti. Prava
+sprememba f je lahko malo večja (pri x² v 1 z Δx = 0,1 je 0,21 > 0,2); `najvecja_napaka` zanjo dokaže mejo z ostankom ε√(dx² + dy²).
+Ni v Leanu: splošna enačba tangentne ravnine z = f + f_x(x − a) + f_y(y − b) kot ravnina s tangentama obeh prerezov (dokazana je definicija z ostankom, ki je
+o(√(h² + k²)), enačbe ravnin so preverjene v primerih); zgodbe, risbe, uporaba v stroki (termodinamika, difuzija, prilagajanje modelov), navodila; splošni izrek o obstoju in
 enoličnosti implicitne funkcije (dokazana je formula za y', v nalogi 1 tudi obstoj), geometrijski opisi.
 -/
 module
@@ -208,19 +211,91 @@ theorem zadosten_pogoj {f fx fy : ℝ × ℝ → ℝ} {a b : ℝ} (hx : ∀ᶠ p
 example := zadosten_pogoj (f := fun _ => 0) (fx := fun _ => 0) (fy := fun _ => 0) (a := 0) (b := 0)
   (Eventually.of_forall fun _ => hasDerivAt_const _ _) (Eventually.of_forall fun _ => hasDerivAt_const _ _) continuousAt_const continuousAt_const
 
-/-- Ocena največje napake linearnega dela.
-trditev: UNI-ULFKKT-MAT/parcialni-odvodi#najvecja-napaka
-besedilo: »$$\Delta f \le |f_x|\,\Delta x + |f_y|\,\Delta y.$$« -/
-theorem najvecja_napaka {A B dx dy X Y : ℝ} (hx : |dx| ≤ X) (hy : |dy| ≤ Y) : |A * dx + B * dy| ≤ |A| * X + |B| * Y := by
+/-- ε-δ oblika definicije.
+trditev: UNI-ULFKKT-MAT/parcialni-odvodi#epsilon-delta
+besedilo: »$f$ je diferenciabilna v $(a, b)$, če obstajata števili $A$, $B$, da za vsak $\varepsilon > 0$ obstaja $\delta > 0$, tako da za $0 < \sqrt{h^2 + k^2} < \delta$ velja $|f(a + h, b + k) - f(a, b) - Ah - Bk| < \varepsilon\sqrt{h^2 + k^2}$. Z izbiro $k = 0$ sledi $A = f_x(a, b)$, z izbiro $h = 0$ pa $B = f_y(a, b)$« -/
+theorem epsilon_delta (f : ℝ × ℝ → ℝ) (a b A B : ℝ) : (Dif f a b A B ↔ ∀ ε > 0, ∃ δ > 0, ∀ h k : ℝ, 0 < √(h ^ 2 + k ^ 2) → √(h ^ 2 + k ^ 2) < δ →
+      |f (a + h, b + k) - f (a, b) - A * h - B * k| < ε * √(h ^ 2 + k ^ 2)) ∧
+    (Dif f a b A B → HasDerivAt (fun x => f (x, b)) A a ∧ HasDerivAt (fun y => f (a, y)) B b) := by
+  refine ⟨?_, fun h => (izrek_zveznost h).2⟩
+  rw [definicija, Metric.tendsto_nhds]
+  refine forall₂_congr fun ε he => ?_
+  have e : ∀ v : ℝ × ℝ, 0 < √(v.1 ^ 2 + v.2 ^ 2) → (dist ((f (a + v.1, b + v.2) - (f (a, b) + A * v.1 + B * v.2)) / √(v.1 ^ 2 + v.2 ^ 2)) 0 < ε ↔
+      |f (a + v.1, b + v.2) - f (a, b) - A * v.1 - B * v.2| < ε * √(v.1 ^ 2 + v.2 ^ 2)) := fun v hv => by
+    rw [dist_zero_right, Real.norm_eq_abs, abs_div, abs_of_pos hv, div_lt_iff₀ hv]
+    rw [show f (a + v.1, b + v.2) - (f (a, b) + A * v.1 + B * v.2) = f (a + v.1, b + v.2) - f (a, b) - A * v.1 - B * v.2 by ring]
+  constructor
+  · intro h
+    obtain ⟨δ, hd, hb⟩ := Metric.eventually_nhds_iff.1 h
+    refine ⟨δ, hd, fun h k h0 h1 => (e (h, k) h0).1 (hb ?_)⟩
+    rw [dist_zero_right, Prod.norm_def]
+    exact max_lt (lt_of_le_of_lt (abs_le_sqrt (by linarith [sq_nonneg k])) h1) (lt_of_le_of_lt (abs_le_sqrt (by linarith [sq_nonneg h])) h1)
+  · rintro ⟨δ, hd, hb⟩
+    have c : Continuous fun v : ℝ × ℝ => √(v.1 ^ 2 + v.2 ^ 2) := by fun_prop
+    have t : ∀ᶠ v : ℝ × ℝ in 𝓝 0, √(v.1 ^ 2 + v.2 ^ 2) < δ := (c.tendsto 0).eventually (gt_mem_nhds (by simpa using hd))
+    filter_upwards [t] with v hv
+    rcases (sqrt_nonneg (v.1 ^ 2 + v.2 ^ 2)).eq_or_lt with h0 | h0
+    · rw [← h0, div_zero, dist_self]; exact he
+    · exact (e v h0).2 (hb v.1 v.2 h0 hv)
+
+example := (epsilon_delta (fun p => p.1) 0 0 1 0).2 (dif_x 0 0)
+
+/-- Pomožno: meja linearnega dela.
+pomozno -/
+theorem linearni_del {A B dx dy X Y : ℝ} (hx : |dx| ≤ X) (hy : |dy| ≤ Y) : |A * dx + B * dy| ≤ |A| * X + |B| * Y := by
   refine (abs_add_le _ _).trans (add_le_add ?_ ?_) <;> rw [abs_mul]
   · exact mul_le_mul_of_nonneg_left hx (abs_nonneg _)
   · exact mul_le_mul_of_nonneg_left hy (abs_nonneg _)
 
-example := najvecja_napaka (A := 1) (B := 1) (dx := 1) (dy := 1) (X := 1) (Y := 1) (by simp) (by simp)
+/-- Pomožno: prava sprememba diferenciabilne funkcije je pod oceno do ostanka, majhnega v primerjavi z odmikom.
+pomozno -/
+theorem prava_napaka {f : ℝ × ℝ → ℝ} {a b A B : ℝ} (hf : Dif f a b A B) : ∀ ε > 0, ∃ δ > 0, ∀ dx dy X Y : ℝ,
+    |dx| ≤ X → |dy| ≤ Y → √(dx ^ 2 + dy ^ 2) < δ →
+    |f (a + dx, b + dy) - f (a, b)| ≤ |A| * X + |B| * Y + ε * √(dx ^ 2 + dy ^ 2) := by
+  intro ε hε
+  obtain ⟨δ, hδ, H⟩ := (epsilon_delta f a b A B).1.1 hf ε hε
+  refine ⟨δ, hδ, fun dx dy X Y hx hy hd => ?_⟩
+  have hl := linearni_del (A := A) (B := B) hx hy
+  rcases (sqrt_nonneg (dx ^ 2 + dy ^ 2)).eq_or_lt with h0 | h0
+  · have h1 : dx ^ 2 + dy ^ 2 = 0 := (sqrt_eq_zero (by positivity)).1 h0.symm
+    have hx0 : dx = 0 := by nlinarith [sq_nonneg dx, sq_nonneg dy]
+    have hy0 : dy = 0 := by nlinarith [sq_nonneg dx, sq_nonneg dy]
+    subst hx0 hy0
+    have := (abs_nonneg _).trans hl
+    simpa using this
+  · have h2 := (H dx dy h0 hd).le
+    calc _ = |(f (a + dx, b + dy) - f (a, b) - A * dx - B * dy) + (A * dx + B * dy)| := by congr 1; ring
+      _ ≤ _ := (abs_add_le _ _).trans (by linarith)
 
-/-- Relativna napaka za f = C x^m y^n.
+/-- Ocena največje napake v prvem približku: linearni del je največ |A|X + |B|Y in ta vrednost je dosežena; prava sprememba f
+jo preseže kvečjemu za ε√(dx² + dy²), brez tega dodatka pa meja za pravo spremembo ne velja (f = x²).
+trditev: UNI-ULFKKT-MAT/parcialni-odvodi#najvecja-napaka
+besedilo: »$$\Delta f \le |f_x|\,\Delta x + |f_y|\,\Delta y.$$« -/
+theorem najvecja_napaka {A B X Y : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
+    IsGreatest {e | ∃ dx dy : ℝ, |dx| ≤ X ∧ |dy| ≤ Y ∧ e = |A * dx + B * dy|} (|A| * X + |B| * Y) ∧
+    (∀ (f : ℝ × ℝ → ℝ) (a b : ℝ), Dif f a b A B → ∀ ε > 0, ∃ δ > 0, ∀ dx dy : ℝ, |dx| ≤ X → |dy| ≤ Y → √(dx ^ 2 + dy ^ 2) < δ →
+      |f (a + dx, b + dy) - f (a, b)| ≤ |A| * X + |B| * Y + ε * √(dx ^ 2 + dy ^ 2)) ∧
+    |(1 + 0.1 : ℝ) ^ 2 - 1 ^ 2| > |2 * 1| * 0.1 := by
+  refine ⟨⟨?_, ?_⟩, fun f a b hf ε hε => ?_, by norm_num [abs_of_pos]⟩
+  · have h : ∀ C Z : ℝ, 0 ≤ Z → ∃ d, |d| ≤ Z ∧ C * d = |C| * Z := fun C Z hZ => by
+      rcases le_total 0 C with hC | hC
+      · exact ⟨Z, (abs_of_nonneg hZ).le, by rw [abs_of_nonneg hC]⟩
+      · exact ⟨-Z, by rw [abs_neg, abs_of_nonneg hZ], by rw [abs_of_nonpos hC]; ring⟩
+    obtain ⟨dx, h1, h2⟩ := h A X hX
+    obtain ⟨dy, h3, h4⟩ := h B Y hY
+    have h5 : 0 ≤ |A| * X + |B| * Y := by positivity
+    exact ⟨dx, dy, h1, h3, by rw [h2, h4, abs_of_nonneg h5]⟩
+  · rintro _ ⟨dx, dy, h1, h2, rfl⟩
+    exact linearni_del h1 h2
+  · obtain ⟨δ, hd, H⟩ := prava_napaka hf ε hε
+    exact ⟨δ, hd, fun dx dy => H dx dy X Y⟩
+
+example := najvecja_napaka (A := 1) (B := 0) (X := 1) (Y := 1) zero_le_one zero_le_one
+example := (najvecja_napaka (A := 1) (B := 0) (X := 1) (Y := 1) zero_le_one zero_le_one).2.1 _ 0 0 (dif_x 0 0) 1 one_pos
+
+/-- Relativna napaka za f = C x^m y^n (prvi približek: Δf je |f_x|Δx + |f_y|Δy).
 trditev: UNI-ULFKKT-MAT/parcialni-odvodi#relativna-napaka
-besedilo: »Za produkte in kvociente potenc, $f = Cx^my^n$, iz tega sledi pravilo za relativne napake: $\frac{\Delta f}{|f|} \le |m|\frac{\Delta x}{|x|} + |n|\frac{\Delta y}{|y|}$.« -/
+besedilo: »Za produkte in kvociente potenc, $f = Cx^my^n$, iz tega v istem približku sledi pravilo za relativne napake: $\frac{\Delta f}{|f|} \le |m|\frac{\Delta x}{|x|} + |n|\frac{\Delta y}{|y|}$.« -/
 theorem relativna_napaka {C x y X Y : ℝ} (m n : ℤ) (hC : C ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0) :
     HasDerivAt (fun x => C * x ^ m * y ^ n) (m * (C * x ^ m * y ^ n) / x) x ∧ HasDerivAt (fun y => C * x ^ m * y ^ n) (n * (C * x ^ m * y ^ n) / y) y ∧
     (|m * (C * x ^ m * y ^ n) / x| * X + |n * (C * x ^ m * y ^ n) / y| * Y) / |C * x ^ m * y ^ n| = |(m : ℝ)| * (X / |x|) + |(n : ℝ)| * (Y / |y|) := by
@@ -809,7 +884,7 @@ example := protiprimer.2.2.2.1 1 one_ne_zero
 
 /-! ## Prostornina valja in gostota -/
 
-/-- Relativna napaka gostote ρ = 6m/(πd³).
+/-- Relativna napaka gostote ρ = 6m/(πd³) v prvem približku (Δρ je |ρ_m|Δm + |ρ_d|Δd).
 trditev: UNI-ULFKKT-MAT/parcialni-odvodi#gostota
 besedilo: »$\rho = 6m/(\pi d^3)$. Po pravilu za relativne napake je $\frac{\Delta\rho}{\rho} \le \frac{\Delta m}{m} + 3\frac{\Delta d}{d}$« -/
 theorem gostota {m d M D : ℝ} (hm : 0 < m) (hd : 0 < d) : HasDerivAt (fun m => 6 * m / (π * d ^ 3)) (6 / (π * d ^ 3)) m ∧
@@ -861,35 +936,6 @@ trditev: UNI-ULFKKT-MAT/parcialni-odvodi#kk-korak6
 besedilo: »Natančna vrednost pri $r = 2{,}02\,\mathrm{cm}$ in $h = 10{,}1\,\mathrm{cm}$ je $129{,}5\,\mathrm{cm^3}$, kar se z oceno $125{,}7 + 3{,}8$ dobro ujema.« -/
 theorem kk_korak6 : |π * 2.02 ^ 2 * 10.1 - 129.5| < 0.05 ∧ (125.7 : ℝ) + 3.8 = 129.5 :=
   ⟨meja (by norm_num; linarith [pi_gt_d4]) (by norm_num; linarith [pi_lt_d4]), by norm_num⟩
-
-/-- ε-δ oblika definicije.
-trditev: UNI-ULFKKT-MAT/parcialni-odvodi#epsilon-delta
-besedilo: »$f$ je diferenciabilna v $(a, b)$, če obstajata števili $A$, $B$, da za vsak $\varepsilon > 0$ obstaja $\delta > 0$, tako da za $0 < \sqrt{h^2 + k^2} < \delta$ velja $|f(a + h, b + k) - f(a, b) - Ah - Bk| < \varepsilon\sqrt{h^2 + k^2}$. Z izbiro $k = 0$ sledi $A = f_x(a, b)$, z izbiro $h = 0$ pa $B = f_y(a, b)$« -/
-theorem epsilon_delta (f : ℝ × ℝ → ℝ) (a b A B : ℝ) : (Dif f a b A B ↔ ∀ ε > 0, ∃ δ > 0, ∀ h k : ℝ, 0 < √(h ^ 2 + k ^ 2) → √(h ^ 2 + k ^ 2) < δ →
-      |f (a + h, b + k) - f (a, b) - A * h - B * k| < ε * √(h ^ 2 + k ^ 2)) ∧
-    (Dif f a b A B → HasDerivAt (fun x => f (x, b)) A a ∧ HasDerivAt (fun y => f (a, y)) B b) := by
-  refine ⟨?_, fun h => (izrek_zveznost h).2⟩
-  rw [definicija, Metric.tendsto_nhds]
-  refine forall₂_congr fun ε he => ?_
-  have e : ∀ v : ℝ × ℝ, 0 < √(v.1 ^ 2 + v.2 ^ 2) → (dist ((f (a + v.1, b + v.2) - (f (a, b) + A * v.1 + B * v.2)) / √(v.1 ^ 2 + v.2 ^ 2)) 0 < ε ↔
-      |f (a + v.1, b + v.2) - f (a, b) - A * v.1 - B * v.2| < ε * √(v.1 ^ 2 + v.2 ^ 2)) := fun v hv => by
-    rw [dist_zero_right, Real.norm_eq_abs, abs_div, abs_of_pos hv, div_lt_iff₀ hv]
-    rw [show f (a + v.1, b + v.2) - (f (a, b) + A * v.1 + B * v.2) = f (a + v.1, b + v.2) - f (a, b) - A * v.1 - B * v.2 by ring]
-  constructor
-  · intro h
-    obtain ⟨δ, hd, hb⟩ := Metric.eventually_nhds_iff.1 h
-    refine ⟨δ, hd, fun h k h0 h1 => (e (h, k) h0).1 (hb ?_)⟩
-    rw [dist_zero_right, Prod.norm_def]
-    exact max_lt (lt_of_le_of_lt (abs_le_sqrt (by linarith [sq_nonneg k])) h1) (lt_of_le_of_lt (abs_le_sqrt (by linarith [sq_nonneg h])) h1)
-  · rintro ⟨δ, hd, hb⟩
-    have c : Continuous fun v : ℝ × ℝ => √(v.1 ^ 2 + v.2 ^ 2) := by fun_prop
-    have t : ∀ᶠ v : ℝ × ℝ in 𝓝 0, √(v.1 ^ 2 + v.2 ^ 2) < δ := (c.tendsto 0).eventually (gt_mem_nhds (by simpa using hd))
-    filter_upwards [t] with v hv
-    rcases (sqrt_nonneg (v.1 ^ 2 + v.2 ^ 2)).eq_or_lt with h0 | h0
-    · rw [← h0, div_zero, dist_self]; exact he
-    · exact (e v h0).2 (hb v.1 v.2 h0 hv)
-
-example := (epsilon_delta (fun p => p.1) 0 0 1 0).2 (dif_x 0 0)
 
 /-- Cauchy-Schwarzeva neenakost za smerni odvod.
 trditev: UNI-ULFKKT-MAT/parcialni-odvodi#cauchy-schwarz

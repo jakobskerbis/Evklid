@@ -273,6 +273,11 @@ trditev: UNI-ULFMF-LOGIKA/izjavni-racun#poenostavitev
 besedilo: »| poenostavitev | $p \wedge q$ | $p$ |« -/
 theorem poenostavitev : Posl [p ∧ₗ q] p := by pokazi
 
+/-- Združitev.
+trditev: UNI-ULFMF-LOGIKA/izjavni-racun#zdruzitev
+besedilo: »| združitev | $p$, $q$ | $p \wedge q$ |« -/
+theorem zdruzitev : Posl [p, q] (p ∧ₗ q) := by pokazi
+
 /-- Napačen sklep: P ⇒ Q, Q ⊭ P.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#zatrjevanje-posledice
 besedilo: »**zatrjevanje posledice**: iz $p \Rightarrow q$ in $q$ sklepamo $p$,« -/
@@ -408,7 +413,7 @@ theorem napaka_predpostavka : Posl [¬ₗp] (p ⇒ₗ q) := by pokazi
 
 /-- Določil treh spremenljivk je 8, ne 6.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#napaka-tabela
-besedilo: »Pri treh spremenljivkah je vrstic $8$, ne $6$. Sistematično zapisuj vrednosti: prvi stolpec štiri enice in štiri ničle, drugi po dve, tretji izmenično.« -/
+besedilo: »Pri treh spremenljivkah je vrstic $8$, ne $6$.« -/
 theorem napaka_tabela : Fintype.card (Fin 3 → Bool) = 8 ∧ Fintype.card (Fin 3 → Bool) ≠ 6 := by simp
 
 /-! ## Povzetek in Za izpit -/
@@ -793,7 +798,7 @@ theorem protislovje_dokaz : Tavt (((p ∧ₗ ¬ₗq) ⇒ₗ (r ∧ₗ ¬ₗr)) �
 
 /-- Število vrstic: 2ⁿ, pri n = 50 več kot 10¹⁵.
 trditev: UNI-ULFMF-LOGIKA/izjavni-racun#zahtevnost
-besedilo: »a ta ima $2^n$ vrstic. Pri $n = 50$ je to več kot $10^{15}$ vrstic. Problem izpolnljivosti (SAT) je prvi znani NP-poln problem; učinkovit algoritem zanj ni znan.« -/
+besedilo: »a ta ima $2^n$ vrstic. Pri $n = 50$ je to več kot $10^{15}$ vrstic.« -/
 theorem zahtevnost : (∀ n : ℕ, Fintype.card (Fin n → Bool) = 2 ^ n) ∧ 10 ^ 15 < 2 ^ 50 := by
   refine ⟨fun n => by simp, by norm_num⟩
 

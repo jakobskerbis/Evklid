@@ -873,13 +873,21 @@ theorem linearni_sistem {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
     ((∀ b, ∃ x, A.mulVec x = b) ↔ Function.Surjective A.mulVec) ∧
     ((∀ b, {x | A.mulVec x = b}.Subsingleton) ↔ Function.Injective A.mulVec) := ⟨Iff.rfl, (injektivna _).2.symm⟩
 
-/-- Bolj natančno: razbitje da ekvivalenco »v istem kosu«, njeni razredi so kosi; ekvivalenc na 3-elementni množici je 5.
+/-- Ekvivalence na α in razbitja α so v bijekciji (razredi, »v istem kosu«). -/
+def prireditev (α : Type*) : {R : α → α → Prop // Ekv R} ≃ {F : Set (Set α) // Razb F} where
+  toFun R := ⟨faktorska R.1, faktorska_razb R.2⟩
+  invFun F := ⟨vKosu F.1, vKosu_ekv F.2⟩
+  left_inv R := Subtype.ext (vKosu_faktorska R.2)
+  right_inv F := Subtype.ext (faktorska_vKosu F.2)
+
+/-- Bolj natančno: razbitje da ekvivalenco »v istem kosu«, njeni razredi so kosi; ekvivalenc je toliko kot razbitij, na 3-elementni množici 5.
 trditev: UNI-ULFMF-LOGIKA/relacije-in-funkcije#razbitje-in-ekvivalenca
 besedilo: »Obratno: če je $\{A_i\}$ razbitje $A$, je $x \sim y \iff \exists i:\ x, y \in A_i$ ekvivalenca, katere razredi so ravno $A_i$. Na množici s $3$ elementi je zato ekvivalenc toliko kot razbitij, to je $5$.« -/
 theorem razbitje_in_ekvivalenca (F : Set (Set α)) (hF : Razb F) : Ekv (vKosu F) ∧ faktorska (vKosu F) = F ∧
-    Nat.card {R : Fin 3 → Fin 3 → Prop // Ekv R} = 5 := by
-  refine ⟨vKosu_ekv hF, faktorska_vKosu hF, ?_⟩
-  rw [← Nat.card_congr (Equiv.ofBijective _ (kan_bijekcija 3)), Nat.card_eq_fintype_card]
+    Nat.card {R : Fin 3 → Fin 3 → Prop // Ekv R} = Nat.card {F : Set (Set (Fin 3)) // Razb F} ∧
+    Nat.card {F : Set (Set (Fin 3)) // Razb F} = 5 := by
+  refine ⟨vKosu_ekv hF, faktorska_vKosu hF, Nat.card_congr (prireditev (Fin 3)), ?_⟩
+  rw [← Nat.card_congr (prireditev (Fin 3)), ← Nat.card_congr (Equiv.ofBijective _ (kan_bijekcija 3)), Nat.card_eq_fintype_card]
   decide +kernel
 
 example := razbitje_in_ekvivalenca (faktorska fun a b : ℕ => a = b) (faktorska_razb (ekv_jedro id))

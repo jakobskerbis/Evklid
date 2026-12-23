@@ -4,9 +4,12 @@ sha256: 7ccde93a8d0b9c21b7798514b0dd943091586b0ae1fdff0e5884268bdf34d0c3
 Model: matrika sistema je `Matrix (Fin m) (Fin n) ℝ`, sistem je `A *ᵥ x = b`, razširjena matrika `raz A b` ima za
 zadnji stolpec b. Rang je Mathlibov `Matrix.rank` (razsežnost prostora stolpcev, enaka razsežnosti prostora vrstic).
 »n − r prostih parametrov« pomeni: rešitve so natanko x_p + t₁v₁ + … z n − r linearno neodvisnimi vektorji vᵢ.
+»Prosti parametri« so zato razsežnost jedra; katere neznanke so proste in katere vezane, izrek ne pove. Vrstične operacije so množenje
+z leve z obrnljivo matriko E (det E ≠ 0), pivoti pa vodilni (prvi neničelni) elementi vrstic stopničaste oblike E · [A | b].
 Enote (g, deleži v %) so izpuščene.
-Ni v Leanu: Gaussova eliminacija kot algoritem in oblika matrik (stopničasta oblika, pivoti, PA = LU), opisi
-operacij, numerični nasveti (pivotiranje, slaba pogojenost), spektrofotometrija kot opis, risbe premic in ravnin,
+Ni v Leanu: Gaussova eliminacija kot algoritem in obstoj stopničaste oblike za poljubno matriko (dokazana je za primera 2 in 3 ter izpitno
+nalogo 1), pravilo »vezane neznanke = stolpci s pivoti«, PA = LU; sovpadajoči premici (oba ranga 1, en prost parameter); da se pri
+a = 2, b ≠ 3 vsak par ravnin iz Primera 3 seka v premici (dokazano je le, da skupne točke ni); opisi operacij, numerični nasveti (pivotiranje, slaba pogojenost), spektrofotometrija kot opis, risbe premic in ravnin,
 vrstice, ki naštevajo, kaj znati za izpit.
 -/
 module
@@ -231,7 +234,7 @@ theorem dokaz_kc {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ
   ext i
   simp [Matrix.mulVec, dotProduct, Matrix.col, Finset.sum_apply, mul_comm]
 
-/-- Protisloven sistem: rang se poveča, obstaja kombinacija vrstic, ki da 0 = c s c ≠ 0.
+/-- Protisloven sistem: če je rang razširjene matrike večji, sistem ni rešljiv (kombinacija vrstic z 0 = c ≠ 0 je v `kviz_protislovje`).
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#protisloven
 besedilo: »Če je $\operatorname{rang}[A \mid \vec{b}] > \operatorname{rang} A$, sistem **ni rešljiv** (protisloven).« -/
 theorem protisloven {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) (h : (raz A b).rank > A.rank) :
@@ -412,10 +415,23 @@ theorem P2_sistem (x y z : ℝ) : P2 *ᵥ ![x, y, z] = ![6, 3, 2] ↔
   simp only [P2, funext_iff, Fin.forall_fin_succ, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   simp [sub_eq_add_neg]
 
-/-- Primer 2, trije pivoti: rang 3.
+/-- Pomožno: E · [P2 | b] je stopničasta, det E ≠ 0.
+pomozno -/
+theorem p2_stop : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+    E * raz P2 ![6, 3, 2] = !![1, 1, 1, 6; 0, 1, -2, -4; 0, 0, -7, -21] := by
+  have h : raz P2 ![6, 3, 2] = !![1, 1, 1, 6; 2, -1, 1, 3; 1, 2, -1, 2] := by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  refine ⟨!![1, 0, 0; -1, 0, 1; -5, 1, 3], by norm_num [det_fin_three], ?_⟩
+  rw [h, ← Matrix.ext_iff]; simp only [Matrix.mul_apply, Fin.sum_univ_three, Fin.forall_fin_succ]
+  simp; norm_num
+
+/-- Primer 2: stopničasta oblika s pivoti 1, 1, −7, rang 3.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#primer-2-rang
 besedilo: »Trije pivoti, zato $\operatorname{rang} A = \operatorname{rang}[A \mid \vec{b}] = 3 = n$.« -/
-theorem primer2_rang : P2.rank = 3 ∧ (raz P2 ![6, 3, 2]).rank = 3 := by
+theorem primer2_rang : (∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+      E * raz P2 ![6, 3, 2] = !![1, 1, 1, 6; 0, 1, -2, -4; 0, 0, -7, -21]) ∧
+    P2.rank = 3 ∧ (raz P2 ![6, 3, 2]).rank = 3 := by
+  refine ⟨p2_stop, ?_⟩
   have h : P2.rank = 3 := (rang P2 P2).2.mpr (by simp [P2, Matrix.det_fin_three]; norm_num)
   exact ⟨h, by rw [(rang_raz _ _).1 ⟨![1, 2, 3], (P2_sistem 1 2 3).mpr (by norm_num)⟩, h]⟩
 
@@ -439,7 +455,7 @@ trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#primer-2-odgovor
 besedilo: »7. Odgovor: rang matrike sistema je $3$, sistem ima natanko eno rešitev $x = 1$, $y = 2$, $z = 3$.« -/
 theorem primer2_odgovor (x y z : ℝ) : P2.rank = 3 ∧
     ((x + y + z = 6 ∧ 2 * x - y + z = 3 ∧ x + 2 * y - z = 2) ↔ (x = 1 ∧ y = 2 ∧ z = 3)) := by
-  refine ⟨primer2_rang.1, ⟨fun ⟨h, k, l⟩ => ⟨by linarith, by linarith, by linarith⟩, ?_⟩⟩
+  refine ⟨primer2_rang.2.1, ⟨fun ⟨h, k, l⟩ => ⟨by linarith, by linarith, by linarith⟩, ?_⟩⟩
   rintro ⟨rfl, rfl, rfl⟩; norm_num
 
 /-! ## Primer 3 -/
@@ -467,28 +483,43 @@ theorem P3_rang_2 : (P3 2).rank = 2 := by
   refine rang_razcep _ _ !![1, 0, 0; -2, 1, 0] !![1, -2; 0, 1; 0, 0] ?_ ?_ <;>
     ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_three]
 
-/-- Primer 3, determinanta.
+/-- Primer 3, determinanta; prištevanje c-kratnika j-te vrstice i-ti determinante ne spremeni.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#primer-3-det
 besedilo: »Uporabili smo le prištevanje večkratnikov vrstic, ki determinante ne spremeni, zato je $\det A = 1 \cdot 1 \cdot (a - 2) = a - 2$.« -/
 theorem primer3_det (a : ℝ) : (P3 a).det = det !![1, 2, -1; 0, 1, 3; 0, 0, a - 2] ∧
-    det !![1, 2, -1; 0, 1, 3; 0, 0, a - 2] = 1 * 1 * (a - 2) ∧ 1 * 1 * (a - 2) = a - 2 := by
-  refine ⟨?_, ?_, by ring⟩ <;> simp [P3, Matrix.det_fin_three]
+    det !![1, 2, -1; 0, 1, 3; 0, 0, a - 2] = 1 * 1 * (a - 2) ∧ 1 * 1 * (a - 2) = a - 2 ∧
+    ∀ (M : Matrix (Fin 3) (Fin 3) ℝ) (i j : Fin 3) (c : ℝ), i ≠ j → (M.updateRow i (M i + c • M j)).det = M.det := by
+  refine ⟨?_, ?_, by ring, fun M i j c h => Matrix.det_updateRow_add_smul_self M h c⟩ <;> simp [P3, Matrix.det_fin_three]
   ring
 
-/-- Primer 3, a ≠ 2.
+example := (primer3_det 1).2.2.2 1 0 1 2 (by decide)
+
+/-- Pomožno: E · [P3 a | b] je stopničasta, det E ≠ 0.
+pomozno -/
+theorem p3_stop (a b : ℝ) : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+    E * raz (P3 a) ![1, 4, b] = !![1, 2, -1, 1; 0, 1, 3, 2; 0, 0, a - 2, b - 3] := by
+  have h : raz (P3 a) ![1, 4, b] = !![1, 2, -1, 1; 2, 5, 1, 4; 1, 3, a, b] := by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  refine ⟨!![1, 0, 0; -2, 1, 0; 1, -1, 1], by norm_num [det_fin_three], ?_⟩
+  rw [h]; ext i j; rw [Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> norm_num [Matrix.of_apply] <;> ring
+
+/-- Primer 3, a ≠ 2: stopničasta oblika s pivoti 1, 1, a − 2 ≠ 0.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#primer-3-splosni
 besedilo: »trije pivoti, $\operatorname{rang} A = \operatorname{rang}[A \mid \vec{b}] = 3 = n$, natanko ena rešitev za vsak $b$. Obratno vstavljanje: $z = \frac{b - 3}{a - 2}$, $y = 2 - 3z$, $x = 1 - 2y + z = 1 - 4 + 6z + z = -3 + 7z$.« -/
 theorem primer3_splosni (a b : ℝ) (ha : a ≠ 2) :
+    ((∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+      E * raz (P3 a) ![1, 4, b] = !![1, 2, -1, 1; 0, 1, 3, 2; 0, 0, a - 2, b - 3]) ∧ a - 2 ≠ 0) ∧
     (P3 a).rank = 3 ∧ (raz (P3 a) ![1, 4, b]).rank = 3 ∧ (∃! v, P3 a *ᵥ v = ![1, 4, b]) ∧
       (∀ x y z : ℝ, (x + 2 * y - z = 1 ∧ 2 * x + 5 * y + z = 4 ∧ x + 3 * y + a * z = b) ↔
         (z = (b - 3) / (a - 2) ∧ y = 2 - 3 * z ∧ x = -3 + 7 * z)) ∧
       ∀ y z : ℝ, y = 2 - 3 * z → 1 - 2 * y + z = 1 - 4 + 6 * z + z ∧ 1 - 4 + 6 * z + z = -3 + 7 * z := by
   have h0 : a - 2 ≠ 0 := sub_ne_zero.mpr ha
   have hd : (P3 a).det ≠ 0 := by
-    rw [(primer3_det a).1, (primer3_det a).2.1, (primer3_det a).2.2]; exact h0
+    rw [(primer3_det a).1, (primer3_det a).2.1, (primer3_det a).2.2.1]; exact h0
   have hr := (rang (P3 a) (P3 a)).2.mpr hd
   have hu := povzetek_kvadratni (P3 a) ![1, 4, b] hd
-  refine ⟨hr, by rw [(rang_raz _ _).1 hu.exists, hr], hu, fun x y z => ?_, fun y z h => ?_⟩
+  refine ⟨⟨p3_stop a b, h0⟩, hr, by rw [(rang_raz _ _).1 hu.exists, hr], hu, fun x y z => ?_, fun y z h => ?_⟩
   · rw [eq_div_iff h0]
     constructor
     · rintro ⟨h, k, l⟩
@@ -500,7 +531,7 @@ theorem primer3_splosni (a b : ℝ) (ha : a ≠ 2) :
   · subst h; constructor <;> ring
 
 example := primer3_splosni 3 4 (by norm_num)
-example := (primer3_splosni 3 4 (by norm_num)).2.2.2.2 (-1) 1 (by norm_num)
+example := (primer3_splosni 3 4 (by norm_num)).2.2.2.2.2 (-1) 1 (by norm_num)
 
 /-- Primer 3, preizkus pri a = 3, b = 4.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#primer-3-preizkus
@@ -560,7 +591,7 @@ theorem primer3_odgovor (a b x y z : ℝ) :
       · rintro (⟨h, -⟩ | ⟨-, h, -⟩)
         · exact absurd rfl h
         · exact absurd h hb
-  · rw [(primer3_splosni a b ha).2.2.2.1]; simp [ha]
+  · rw [(primer3_splosni a b ha).2.2.2.2.1]; simp [ha]
 
 /-! ## Izpitna naloga 1 -/
 
@@ -601,10 +632,22 @@ theorem I1_rang (l : ℝ) (hl : l ≠ 5) : (I1 l).rank = 3 := by
     ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_four] <;> field_simp <;> norm_num
 
-/-- Izpit 1, λ ≠ 5.
+/-- Pomožno: E · [I1 l | b] je stopničasta, det E ≠ 0.
+pomozno -/
+theorem i1_stop (l u : ℝ) : ∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+    E * raz (I1 l) ![2, 5, u] = !![1, 1, 1, 1, 2; 0, 1, 2, 3, 3; 0, 0, 0, l - 5, u - 7] := by
+  have h : raz (I1 l) ![2, 5, u] = !![1, 1, 1, 1, 2; 1, 2, 3, 4, 5; 2, 3, 4, l, u] := by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  refine ⟨!![1, 0, 0; -1, 1, 0; -1, -1, 1], by norm_num [det_fin_three], ?_⟩
+  rw [h]; ext i j; rw [Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.of_apply] <;> ring_nf
+
+/-- Izpit 1, λ ≠ 5: stopničasta oblika s pivoti 1, 1, λ − 5 ≠ 0 v stolpcih 1, 2 in 4.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#izpit-1-splosni
 besedilo: »pivoti so v stolpcih $1$, $2$ in $4$, $\operatorname{rang} A = \operatorname{rang}[A \mid \vec{b}] = 3$ za vsak $\mu$, prost je $4 - 3 = 1$ parameter. Iz zadnje vrstice $x_4 = q$, kjer je $q = \frac{\mu - 7}{\lambda - 5}$; $x_3 = t$; $x_2 = 3 - 2t - 3q$; $x_1 = 2 - (3 - 2t - 3q) - t - q = -1 + t + 2q$.« -/
 theorem izpit1_splosni (l u : ℝ) (hl : l ≠ 5) :
+    ((∃ E : Matrix (Fin 3) (Fin 3) ℝ, E.det ≠ 0 ∧
+      E * raz (I1 l) ![2, 5, u] = !![1, 1, 1, 1, 2; 0, 1, 2, 3, 3; 0, 0, 0, l - 5, u - 7]) ∧ l - 5 ≠ 0) ∧
     (I1 l).rank = 3 ∧ (raz (I1 l) ![2, 5, u]).rank = 3 ∧
       (∀ x1 x2 x3 x4 q : ℝ, q = (u - 7) / (l - 5) →
         ((x1 + x2 + x3 + x4 = 2 ∧ x1 + 2 * x2 + 3 * x3 + 4 * x4 = 5 ∧ 2 * x1 + 3 * x2 + 4 * x3 + l * x4 = u) ↔
@@ -626,12 +669,12 @@ theorem izpit1_splosni (l u : ℝ) (hl : l ≠ 5) :
     · rintro ⟨t, rfl, rfl, rfl, rfl⟩
       exact ⟨by ring, by ring, by linarith⟩
   have hr := I1_rang l hl
-  refine ⟨hr, ?_, hs, fun t q => by ring⟩
+  refine ⟨⟨i1_stop l u, h0⟩, hr, ?_, hs, fun t q => by ring⟩
   rw [(rang_raz _ _).1 ⟨![-1 + 0 + 2 * ((u - 7) / (l - 5)), 3 - 2 * 0 - 3 * ((u - 7) / (l - 5)), 0,
     (u - 7) / (l - 5)], (I1_sistem _ _ _ _ _ _).mpr ((hs _ _ _ _ _ rfl).mpr ⟨0, rfl, rfl, rfl, rfl⟩)⟩, hr]
 
 example := izpit1_splosni 6 8 (by norm_num)
-example := (izpit1_splosni 6 8 (by norm_num)).2.2.1 1 0 0 1 1 (by norm_num)
+example := (izpit1_splosni 6 8 (by norm_num)).2.2.2.1 1 0 0 1 1 (by norm_num)
 
 /-- Izpit 1, preizkus v tretji enačbi.
 trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#izpit-1-preizkus
@@ -705,7 +748,7 @@ theorem izpit1_odgovor (l u x1 x2 x3 x4 : ℝ) :
     ((I1 5 *ᵥ ![x1, x2, x3, x4] = ![2, 5, 7] ∧ x1 = 0 ∧ x2 = 0) ↔ (x1 = 0 ∧ x2 = 0 ∧ x3 = 3 ∧ x4 = -1)) := by
   refine ⟨fun hl => ?_, fun hu => (izpit1_protislovje u hu).2.2.2.2, izpit1_dva_parametra.1,
     izpit1_dva_parametra.2.1, ?_, ?_⟩
-  · obtain ⟨h1, h2, h3, -⟩ := izpit1_splosni l u hl
+  · obtain ⟨-, h1, h2, h3, -⟩ := izpit1_splosni l u hl
     exact ⟨h1, h2, by rw [I1_sistem]; exact h3 _ _ _ _ _ rfl⟩
   · rw [I1_sistem]; exact izpit1_dva_parametra.2.2.1 _ _ _ _
   · rw [I1_sistem]
@@ -825,7 +868,7 @@ trditev: UNI-ULFKKT-MAT/sistemi-linearnih-enacb#tri-ravnine
 besedilo: »V Primeru 3 je pri $a \neq 2$ presečišče treh ravnin ena točka. Pri $a = 2$ je $\operatorname{rang} A = 2$: tri ravnine pri $b = 3$ gredo skozi isto premico« -/
 theorem tri_ravnine (a b : ℝ) : (a ≠ 2 → ∃! v, P3 a *ᵥ v = ![1, 4, b]) ∧ (P3 2).rank = 2 ∧
     ∀ v, P3 2 *ᵥ v = ![1, 4, 3] ↔ ∃ t : ℝ, v = ![-3, 2, 0] + t • ![7, -3, 1] := by
-  refine ⟨fun h => (primer3_splosni a b h).2.2.1, P3_rang_2, fun v => ?_⟩
+  refine ⟨fun h => (primer3_splosni a b h).2.2.2.1, P3_rang_2, fun v => ?_⟩
   rw [vek3 v, P3_sistem, primer3_parameter.2.2.1]
   refine exists_congr fun t => ?_
   constructor

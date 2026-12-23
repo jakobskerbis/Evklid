@@ -8,7 +8,7 @@ G = F + C na I za neki C ∈ ℝ (nedoločeni integral je množica vseh primitiv
 sestavljene funkcije oziroma kot enakost integrandov in enakost integralov. Enote so izpuščene.
 Ni v Leanu: splošni izrek o razcepu na parcialne ulomke (obstoj in enoličnost; v Mathlib ni v tej obliki) in trditev, da ima
 vsaka racionalna funkcija elementarno primitivno funkcijo; Liouvillov izrek (neelementarnost ∫ e^(−x²) dx, ∫ sin x/x dx,
-∫ dx/ln x); nasveti za izbiro metode in faktorja u; zgodbe iz stroke (laboratorij, regresija), risba.
+∫ dx/ln x); rešitev logistične enačbe (dokazan je razcep integranda); nasveti za izbiro metode in faktorja u; zgodbe iz stroke (laboratorij, regresija), risba.
 -/
 module
 
@@ -1493,5 +1493,54 @@ theorem kviz_parcialni : (∀ x : ℝ, x ≠ 0 → x ≠ -1 → 1 / (x * (x + 1)
 
 example := kviz_parcialni.1 1 (by norm_num) (by norm_num)
 example := kviz_parcialni.2 (Ioi 0) ordConnected_Ioi (by simp) (by norm_num)
+
+/-! ## Dopolnitve -/
+
+/-- Rezultati tipičnih primerov integracije po delih: x eˣ, x sin x, ln x (x > 0) in arctan x.
+trditev: UNI-ULFKKT-MAT/nedoloceni-integral#tipicni-primeri
+besedilo: »Tipični primeri: $\int x e^x\, dx$ ($u = x$), $\int x \sin x\, dx$ ($u = x$), $\int \ln x\, dx$ ($u = \ln x$, $dv = dx$), $\int \arctan x\, dx$ ($u = \arctan x$).« -/
+theorem tipicni_primeri : NI univ (fun x => x * exp x) (fun x => (x - 1) * exp x) ∧
+    NI univ (fun x => x * sin x) (fun x => sin x - x * cos x) ∧ NI (Ioi 0) log (fun x => x * log x - x) ∧
+    NI univ arctan (fun x => x * arctan x - 1 / 2 * log (1 + x ^ 2)) := by
+  refine ⟨i1, niU fun x => ?_, niA ordConnected_Ioi fun x hx => xlogx x hx, niU fun x => ?_⟩
+  · exact ((hasDerivAt_sin x).fun_sub ((hasDerivAt_id' x).fun_mul (hasDerivAt_cos x))).congr_deriv (by ring)
+  · have h : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
+    have h1 := (((hasDerivAt_pow 2 x).const_add 1).log h).const_mul (1 / 2)
+    exact (((hasDerivAt_id' x).fun_mul (hasDerivAt_arctan x)).fun_sub h1).congr_deriv (by norm_num; field_simp; ring)
+
+/-- Če je x' = k(a − x)(b − x) za t ≥ 0, x(0) = 0 in x < a, x < b (a, b > 0, a ≠ b), velja integrirani zakon.
+trditev: UNI-ULFKKT-MAT/nedoloceni-integral#kinetika-integrirani-zakon
+besedilo: »in pogojem $x(0) = 0$ dobimo integrirani zakon $kt = \frac{1}{b - a}\ln\frac{a(b - x)}{b(a - x)}$« -/
+theorem kinetika_integrirani_zakon {a b k : ℝ} {x : ℝ → ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) (h0 : x 0 = 0)
+    (hx : ∀ t ∈ Ici (0 : ℝ), x t < a ∧ x t < b)
+    (h : ∀ t ∈ Ici (0 : ℝ), HasDerivWithinAt x (k * (a - x t) * (b - x t)) (Ici 0) t) :
+    ∀ t ∈ Ici (0 : ℝ), k * t = 1 / (b - a) * log (a * (b - x t) / (b * (a - x t))) := by
+  have hba : b - a ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hH : Prim (Ici 0) (fun _ => 0) (fun t => 1 / (b - a) * (log (b - x t) - log (a - x t)) - k * t) := fun t ht => by
+    have h1 : a - x t ≠ 0 := (sub_pos.mpr (hx t ht).1).ne'
+    have h2 : b - x t ≠ 0 := (sub_pos.mpr (hx t ht).2).ne'
+    refine (((((h t ht).const_sub b).log h2).fun_sub (((h t ht).const_sub a).log h1)).const_mul (1 / (b - a))).fun_sub
+      ((hasDerivAt_id' t).const_mul k).hasDerivWithinAt |>.congr_deriv ?_
+    field_simp
+    ring
+  intro t ht
+  have e := konst ordConnected_Ici hH ht (show (0 : ℝ) ∈ Ici 0 from le_rfl)
+  simp only [h0, sub_zero, mul_zero] at e
+  have h1 : a - x t ≠ 0 := (sub_pos.mpr (hx t ht).1).ne'
+  have h2 : b - x t ≠ 0 := (sub_pos.mpr (hx t ht).2).ne'
+  rw [log_div (mul_ne_zero ha.ne' h2) (mul_ne_zero hb.ne' h1), log_mul ha.ne' h2, log_mul hb.ne' h1]
+  linear_combination -e
+
+example := kinetika_integrirani_zakon (a := 1) (b := 2) (k := 1) (x := fun t => 2 * (exp t - 1) / (2 * exp t - 1)) one_pos two_pos
+  (by norm_num) (by simp) (fun t ht => by
+    have h1 : 1 ≤ exp t := one_le_exp ht
+    have h2 : 0 < 2 * exp t - 1 := by linarith
+    constructor <;> rw [div_lt_iff₀ h2] <;> linarith) (fun t ht => by
+    have h1 : 1 ≤ exp t := one_le_exp ht
+    have h2 : 2 * exp t - 1 ≠ 0 := by linarith
+    refine ((((Real.hasDerivAt_exp t).sub_const 1).const_mul 2).fun_div (((Real.hasDerivAt_exp t).const_mul 2).sub_const 1)
+      h2).hasDerivWithinAt.congr_deriv ?_
+    field_simp
+    ring)
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.NedoloceniIntegral

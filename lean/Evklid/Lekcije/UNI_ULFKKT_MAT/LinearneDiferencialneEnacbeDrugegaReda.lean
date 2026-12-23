@@ -7,7 +7,7 @@ povezana množica (`IsOpen I`, `IsPreconnected I`). Wronskijeva determinanta je 
 zaokrožena števila so dokazana kot meje.
 Ni v Leanu: zgodbe in uporaba v stroki (spektroskopija, QCM, RLC, regulacija), risbe, navodila; obstoj rešitve pri splošnih zveznih p, q, f
 (v tej obliki ga v Mathlibu ni; enoličnost je dokazana), splošno pravilo nastavka x^k za poljubne polinome in enačbe višjega reda (dokazani so
-primeri), opisi dušenja (»najhitrejša vrnitev«, »lezenje«) in resonanca pri šibkem dušenju.
+primeri), da rešitve y'' + 5y' + y = 0 osi ne sekajo neskončnokrat (dokazana je njihova oblika C₁e^(lx) + C₂e^(mx)), opisi dušenja (»najhitrejša vrnitev«, »lezenje«) in resonanca pri šibkem dušenju.
 -/
 module
 
@@ -375,17 +375,31 @@ theorem harmonicno {w : ℝ} (hw : w ≠ 0) (y y₁ : ℝ → ℝ) : (((w : ℂ)
 
 example := harmonicno one_ne_zero (fun _ => 0) (fun _ => 0)
 
-/-- Diskriminanti: 1 − 20 < 0 in 25 − 4 > 0.
+/-- Pomožno: splošna rešitev y'' + y' + 5y = 0 so dušena nihanja.
+pomozno -/
+theorem nihanje (y y₁ : ℝ → ℝ) : R 1 5 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x,
+    y x = exp (-1 / 2 * x) * (C₁ * cos (√19 / 2 * x) + C₂ * sin (√19 / 2 * x)) ∧
+    y₁ x = exp (-1 / 2 * x) * ((-1 / 2 * C₁ + √19 / 2 * C₂) * cos (√19 / 2 * x) + (-1 / 2 * C₂ - √19 / 2 * C₁) * sin (√19 / 2 * x)) :=
+  s_kompl (by norm_num) (by have := sq_sqrt (show (0 : ℝ) ≤ 19 by norm_num); linear_combination (-1 / 4) * this) (by positivity) y y₁
+
+/-- Diskriminanti 1 − 20 < 0 in 25 − 4 > 0; prve rešitve so dušena nihanja, druge vsote dveh padajočih eksponentnih funkcij.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#nihanje-diskriminanta
 besedilo: »$D = 1 - 20 < 0$, ničli sta kompleksni, rešitve so dušena nihanja. Druga ne: $D = 25 - 4 > 0$« -/
 theorem nihanje_diskriminanta : (1 : ℝ) ^ 2 - 4 * 5 = 1 - 20 ∧ (1 : ℝ) - 20 < 0 ∧ (5 : ℝ) ^ 2 - 4 * 1 = 25 - 4 ∧ (25 : ℝ) - 4 > 0 ∧
-    (∀ l : ℝ, l ^ 2 + 1 * l + 5 ≠ 0) ∧ ∃ l m : ℝ, l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 := by
+    (∀ l : ℝ, l ^ 2 + 1 * l + 5 ≠ 0) ∧
+    (∀ y y₁ : ℝ → ℝ, R 1 5 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x,
+      y x = exp (-1 / 2 * x) * (C₁ * cos (√19 / 2 * x) + C₂ * sin (√19 / 2 * x)) ∧
+      y₁ x = exp (-1 / 2 * x) * ((-1 / 2 * C₁ + √19 / 2 * C₂) * cos (√19 / 2 * x) + (-1 / 2 * C₂ - √19 / 2 * C₁) * sin (√19 / 2 * x))) ∧
+    ∃ l m : ℝ, l ≠ m ∧ l ^ 2 + 5 * l + 1 = 0 ∧ m ^ 2 + 5 * m + 1 = 0 ∧
+      ∀ y y₁ : ℝ → ℝ, R 5 1 (fun _ => 0) y y₁ ↔ ∃ C₁ C₂, ∀ x, y x = C₁ * exp (l * x) + C₂ * exp (m * x) ∧
+        y₁ x = C₁ * (l * exp (l * x)) + C₂ * (m * exp (m * x)) := by
   have h : √21 ^ 2 = 21 := sq_sqrt (by norm_num)
   have h0 : 0 < √21 := by positivity
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun l => by nlinarith [sq_nonneg (l + 1 / 2)], (-5 + √21) / 2, (-5 - √21) / 2, ?_, ?_, ?_⟩
-  · intro h; linarith
-  · linear_combination h / 4
-  · linear_combination h / 4
+  have h1 : (-5 + √21) / 2 ≠ (-5 - √21) / 2 := by intro h; linarith
+  have h2 : ((-5 + √21) / 2) ^ 2 + 5 * ((-5 + √21) / 2) + 1 = 0 := by linear_combination h / 4
+  have h3 : ((-5 - √21) / 2) ^ 2 + 5 * ((-5 - √21) / 2) + 1 = 0 := by linear_combination h / 4
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun l => by nlinarith [sq_nonneg (l + 1 / 2)], nihanje,
+    (-5 + √21) / 2, (-5 - √21) / 2, h1, h2, h3, s_realni h2 h3 h1⟩
 
 /-- Zgradba nehomogene enačbe: razlika dveh rešitev reši homogeno, vsota y_h + y_p nehomogeno.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#nehomogena
@@ -413,14 +427,14 @@ theorem vsota_desnih {p q f g : ℝ → ℝ} {I : Set ℝ} {y y₁ z z₁ : ℝ 
 
 example := vsota_desnih (r_exp (a := 0) (b := -1) (l := 1) (by norm_num)) (r_exp (a := 0) (b := -1) (l := 1) (by norm_num))
 
-/-- y'' − 4y = e^(2x) + e^(3x): nastavek Axe^(2x) + Be^(3x) uspe (A = 1/4, B = 1/5), Ae^(2x) pa ne.
+/-- y'' − 4y = e^(2x) + e^(3x): nastavek Axe^(2x) + Be^(3x) uspe (A = 1/4, B = 1/5), Ae^(2x) pa reši homogeno enačbo.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#premisli-nastavek
 besedilo: »Ničli sta $\pm 2$. Za $e^{2x}$ je $\mu = 2$ enojna ničla, $k = 1$, nastavek $Axe^{2x}$; za $e^{3x}$ je $k = 0$, nastavek $Be^{3x}$. Skupaj $y_p = Axe^{2x} + Be^{3x}$.« -/
 theorem premisli_nastavek : (∀ l : ℝ, l ^ 2 - 4 = 0 ↔ l = 2 ∨ l = -2) ∧
     R 0 (-4) (fun x => exp (2 * x) + exp (3 * x)) (fun x => 1 / 4 * x * exp (2 * x) + 1 / 5 * exp (3 * x))
       (fun x => (1 / 4 + 1 / 2 * x) * exp (2 * x) + 3 / 5 * exp (3 * x)) ∧
-    ∀ A x : ℝ, 4 * (A * exp (2 * x)) - 4 * (A * exp (2 * x)) = 0 := by
-  refine ⟨fun l => ?_, fun x _ => ⟨?_, ?_⟩, fun A x => sub_self _⟩
+    ∀ A : ℝ, R 0 (-4) (fun _ => 0) (fun x => A * exp (2 * x)) (fun x => A * (2 * exp (2 * x))) := by
+  refine ⟨fun l => ?_, fun x _ => ⟨?_, ?_⟩, fun A x _ => ⟨(hexp 2 x).const_mul A, (((hexp 2 x).const_mul 2).const_mul A).congr_deriv (by ring)⟩⟩
   · rw [show l ^ 2 - 4 = (l - 2) * (l + 2) by ring, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
   · exact ((((hasDerivAt_id' x).const_mul (1 / 4)).mul (hexp 2 x)).add ((hexp 3 x).const_mul (1 / 5))).congr_deriv (by ring)
   · exact (((((hasDerivAt_id' x).const_mul (1 / 2)).const_add (1 / 4)).mul (hexp 2 x)).add ((hexp 3 x).const_mul (3 / 5))).congr_deriv (by ring)
@@ -943,12 +957,12 @@ theorem kviz2 (y y₁ : ℝ → ℝ) : (∀ l : ℂ, l ^ 2 + 9 = 0 ↔ l = 3 * C
   · have := (harmonicno (w := 3) three_ne_zero y y₁).2
     norm_num at this ⊢; exact this
 
-/-- y'' − y = e^x: nastavek Ae^x da 0, Axe^x uspe.
+/-- y'' − y = e^x: nastavek Ae^x reši homogeno enačbo (na levi da 0), Axe^x uspe.
 trditev: UNI-ULFKKT-MAT/linearne-diferencialne-enacbe-drugega-reda#kviz3
 besedilo: »Ničli karakteristične enačbe $\lambda^2 - 1 = 0$ sta $\pm 1$. Število $1$ je enojna ničla, zato pomnožimo z $x^1$. Nastavek $Ae^x$ bi dal $0$.« -/
-theorem kviz3 : (∀ l : ℝ, l ^ 2 - 1 = 0 ↔ l = 1 ∨ l = -1) ∧ (∀ A x : ℝ, A * exp x - A * exp x = 0) ∧
+theorem kviz3 : (∀ l : ℝ, l ^ 2 - 1 = 0 ↔ l = 1 ∨ l = -1) ∧ (∀ A : ℝ, R 0 (-1) (fun _ => 0) (fun x => A * exp x) (fun x => A * exp x)) ∧
     R 0 (-1) (fun x => exp (1 * x)) (fun x => 1 / 2 * x * exp (1 * x)) (fun x => (1 / 2 + 1 / 2 * x) * exp (1 * x)) := by
-  refine ⟨fun l => ?_, fun _ _ => sub_self _, fun x _ => ⟨?_, ?_⟩⟩
+  refine ⟨fun l => ?_, fun A x _ => ⟨(hasDerivAt_exp x).const_mul A, ((hasDerivAt_exp x).const_mul A).congr_deriv (by ring)⟩, fun x _ => ⟨?_, ?_⟩⟩
   · rw [show l ^ 2 - 1 = (l - 1) * (l + 1) by ring, mul_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
   · exact (((hasDerivAt_id' x).const_mul (1 / 2)).mul (hexp 1 x)).congr_deriv (by ring)
   · exact ((((hasDerivAt_id' x).const_mul (1 / 2)).const_add (1 / 2)).mul (hexp 1 x)).congr_deriv (by ring)

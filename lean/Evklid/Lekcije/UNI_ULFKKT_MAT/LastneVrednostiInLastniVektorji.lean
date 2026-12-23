@@ -5,7 +5,8 @@ Model: matrike so `Matrix (Fin n) (Fin n) ℝ` (kjer lekcija govori o kompleksni
 v ≠ 0 in Av = λv, `LV A l`, da tak v obstaja. p_A(λ) je zapisan kot `det (A - l • 1)`. Algebraična večkratnost je
 večkratnost ničle Mathlibovega `charpoly` = det(λI − A), ki ima iste ničle. Diagonalizacija je
 `A = P * diagonal d * P⁻¹` z det P ≠ 0. Odstotki so deleži, enote so izpuščene.
-Ni v Leanu: opisi uporabe (kinetika, kvantna kemija kot zgodba, programi), rešitve sistemov diferencialnih enačb,
+Vsota in produkt lastnih vrednosti reda n sta nad ℂ (ničle `charpoly` z večkratnostmi, `Multiset`).
+Ni v Leanu: izrek »vsota geometričnih večkratnosti je n ↔ diagonalizabilna«, razpad sistema ẋ = Ax v novih spremenljivkah y = P⁻¹x; opisi uporabe (kinetika, kvantna kemija kot zgodba, programi), rešitve sistemov diferencialnih enačb,
 geometrija krožnice in elipse, Gram-Schmidtov postopek, navodila za reševanje, vrstice, ki naštevajo, kaj znati za izpit.
 -/
 module
@@ -151,6 +152,18 @@ theorem viete (A : Matrix (Fin 2) (Fin 2) ℂ) (l1 l2 : ℂ) (h : ∀ l : ℂ, (
 
 example := viete 0 0 0 (fun l => by simp [Matrix.det_fin_two])
 
+/-- Red n: vsota lastnih vrednosti (nad ℂ, z večkratnostmi) je sled, produkt je determinanta.
+trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#sled-produkt
+besedilo: »Splošno velja za matrike reda $n$: vsota lastnih vrednosti (šteto z algebraičnimi večkratnostmi) je enaka sledi, produkt pa determinanti.« -/
+theorem sled_produkt {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
+    A.charpoly.roots.sum = A.trace ∧ A.charpoly.roots.prod = A.det ∧ A.charpoly.roots.card = n ∧
+      ∀ l : ℂ, l ∈ A.charpoly.roots ↔ (A - l • 1).det = 0 := by
+  refine ⟨(trace_eq_sum_roots_charpoly A).symm, (det_eq_prod_roots_charpoly A).symm, ?_, fun l => ?_⟩
+  · rw [← (IsAlgClosed.splits A.charpoly).natDegree_eq_card_roots, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
+  · rw [Polynomial.mem_roots A.charpoly_monic.ne_zero, Polynomial.IsRoot.def, Matrix.eval_charpoly, ← neg_sub, Matrix.det_neg,
+      Matrix.scalar_apply, ← Matrix.smul_one_eq_diagonal]
+    simp
+
 /-- Primer brez reševanja karakteristične enačbe.
 trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#sled-pet
 besedilo: »Determinanta je $4 - 4 = 0$, zato je ena lastna vrednost $0$. Sled je $5$, zato je druga $5 - 0 = 5$.« -/
@@ -204,6 +217,40 @@ theorem veckratnosti {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (l : ℝ) (h : L
 
 example := veckratnosti (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 ⟨fun _ => 1, fun h => by simpa using congrFun h 0, by simp⟩
 
+/-- Trikotna (in diagonalna) matrika: lastne vrednosti so diagonalni elementi.
+trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#trikotna
+besedilo: »Pri **trikotni** (in diagonalni) matriki so lastne vrednosti kar diagonalni elementi, ker je determinanta trikotne matrike produkt diagonale.« -/
+theorem trikotna {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (h : (∀ i j, j < i → A i j = 0) ∨ ∀ i j, i < j → A i j = 0) :
+    A.det = ∏ i, A i i ∧ (∀ l : ℝ, (A - l • 1).det = ∏ i, (A i i - l)) ∧ ∀ l : ℝ, LV A l ↔ ∃ i, l = A i i := by
+  have hd : ∀ B : Matrix (Fin n) (Fin n) ℝ, ((∀ i j, j < i → B i j = 0) ∨ ∀ i j, i < j → B i j = 0) → B.det = ∏ i, B i i := fun B hB =>
+    hB.elim (fun h => det_of_isUpperTriangular fun i j hij => h i j hij) fun h => det_of_isLowerTriangular B fun i j hij => h i j hij
+  have hp : ∀ l : ℝ, (A - l • 1).det = ∏ i, (A i i - l) := fun l => by
+    rw [hd _ (h.imp (fun h i j hij => ?_) fun h i j hij => ?_)]
+    · simp
+    · simp [h i j hij, hij.ne']
+    · simp [h i j hij, hij.ne]
+  refine ⟨hd A h, hp, fun l => ?_⟩
+  rw [izrek_det, hp, Finset.prod_eq_zero_iff]
+  simp [sub_eq_zero, eq_comm]
+
+example := trikotna (!![1, 1; 0, (2 : ℝ)]) (Or.inl fun i j h => by fin_cases i <;> fin_cases j <;> simp at h ⊢)
+
+/-- A + cI ima lastne vrednosti λ + c; v splošnem lastne vrednosti vsote niso vsote (A = (0 1; 0 0), B = (0 0; 1 0): 1 ≠ 0 + 0).
+trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#vsota-matrik
+besedilo: »Lastne vrednosti $A + B$ v splošnem niso vsote lastnih vrednosti matrik $A$ in $B$; to velja le v posebnih primerih (npr. $A + cI$ ima lastne vrednosti $\lambda + c$).« -/
+theorem vsota_matrik : (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (c m : ℝ), LV (A + c • 1) m ↔ ∃ l, LV A l ∧ m = l + c) ∧
+    ∃ A B : Matrix (Fin 2) (Fin 2) ℝ, ∃ m, LV (A + B) m ∧ ¬ ∃ l k, LV A l ∧ LV B k ∧ m = l + k := by
+  refine ⟨fun n A c m => ?_, !![0, 1; 0, 0], !![0, 0; 1, 0], 1, ?_, ?_⟩
+  · have e : A + c • 1 - m • 1 = A - (m - c) • 1 := by rw [sub_smul]; abel
+    rw [izrek_det, e, ← izrek_det]
+    exact ⟨fun h => ⟨m - c, h, by ring⟩, fun ⟨l, h, hm⟩ => by rwa [hm, add_sub_cancel_right]⟩
+  · rw [izrek_det]; norm_num [det_fin_two]
+  · rintro ⟨l, k, hl, hk, h⟩
+    rw [izrek_det, sub2, det_fin_two_of] at hl hk
+    have h1 : l = 0 := by nlinarith
+    have h2 : k = 0 := by nlinarith
+    norm_num [h1, h2] at h
+
 /-- Obrnljivost, potence in inverz na lastnem vektorju.
 trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#posebni-primeri
 besedilo: »Matrika je **obrnljiva** natanko tedaj, ko $0$ ni njena lastna vrednost, ker je $\det A = p_A(0)$. Če je $A\vec{v} = \lambda\vec{v}$, je $A^k\vec{v} = \lambda^k\vec{v}$ za vsak naravni $k$: res je $A^2\vec{v} = A(\lambda\vec{v}) = \lambda A\vec{v} = \lambda^2\vec{v}$, naprej z indukcijo. Za obrnljivo matriko enakost $A\vec{v} = \lambda\vec{v}$ pomnožimo z $A^{-1}$ in dobimo $\vec{v} = \lambda A^{-1}\vec{v}$, torej $A^{-1}\vec{v} = \lambda^{-1}\vec{v}$ (tu je $\lambda \neq 0$).« -/
@@ -235,6 +282,31 @@ theorem posebni_primeri {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
 
 example := (posebni_primeri (1 : Matrix (Fin 2) (Fin 2) ℝ)).2.2 1 ![1, 0] (by simp)
 example := ((posebni_primeri (1 : Matrix (Fin 2) (Fin 2) ℝ)).2.2 1 ![1, 0] (by simp)).2.2.2.2 isUnit_one
+
+/-- Matrika zasuka za φ: lastni vrednosti cos φ ± i sin φ; če sin φ ≠ 0, realnega lastnega vektorja ni.
+trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#vrtenje
+besedilo: »Realna matrika ima lahko kompleksne lastne vrednosti: matrika zasuka ravnine za kot $\varphi$ (ki ni večkratnik $\pi$) nima realnega lastnega vektorja, njeni lastni vrednosti sta $\cos\varphi \pm i\sin\varphi$.« -/
+theorem vrtenje (φ : ℝ) : (∀ l : ℂ, (!![(Real.cos φ : ℂ), -Real.sin φ; (Real.sin φ : ℂ), Real.cos φ] - l • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ↔
+      l = Real.cos φ + Complex.I * Real.sin φ ∨ l = Real.cos φ - Complex.I * Real.sin φ) ∧
+    ((∀ k : ℤ, φ ≠ k * Real.pi) → ∀ l : ℝ, ¬ LV !![Real.cos φ, -Real.sin φ; Real.sin φ, Real.cos φ] l) := by
+  refine ⟨fun l => ?_, fun hk l hl => ?_⟩
+  · rw [← sub_eq_zero (a := l), ← sub_eq_zero (a := l) (b := _ - _), ← mul_eq_zero, det_fin_two]
+    have : ∀ z w : ℂ, z = w → (z = 0 ↔ w = 0) := by rintro z _ rfl; rfl
+    apply this
+    simp
+    linear_combination (Complex.sin φ) ^ 2 * Complex.I_sq
+  · rw [izrek_det, sub2, det_fin_two_of] at hl
+    have h0 : Real.sin φ ^ 2 = 0 := by nlinarith [sq_nonneg (Real.cos φ - l), sq_nonneg (Real.sin φ)]
+    obtain ⟨k, h⟩ := Real.sin_eq_zero_iff.1 (pow_eq_zero_iff two_ne_zero |>.1 h0)
+    exact hk k h.symm
+
+example := (vrtenje 1).2 (fun k h => by
+  have h3 := Real.pi_gt_three
+  rcases lt_or_ge 0 k with hk | hk
+  · have : (1 : ℝ) ≤ k := by exact_mod_cast hk
+    nlinarith
+  · have : (k : ℝ) ≤ 0 := by exact_mod_cast hk
+    nlinarith)
 
 /-! ## Razlaga 7: diagonalizacija -/
 
@@ -376,6 +448,32 @@ theorem pravokotnost {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (u w : Fin n →
 example := pravokotnost (Matrix.diagonal (![1, 2])) (![1, 0]) (![0, 1]) 1 2 (by simp)
   (by ext i; fin_cases i <;> simp [Matrix.mulVec_diagonal]) (by ext i; fin_cases i <;> simp [Matrix.mulVec_diagonal])
   (by norm_num)
+
+/-- Matrika (2 1; 0 2): dvojna lastna vrednost 2, E₂ je premica skozi (1, 0), ni diagonalizabilna.
+trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#ni-diagonalizabilna
+besedilo: »$\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ ima dvojno lastno vrednost $2$, lastni podprostor pa je le premica s smernim vektorjem $(1, 0)$.« -/
+theorem ni_diagonalizabilna : (∀ l : ℝ, (!![2, 1; 0, (2 : ℝ)] - l • 1).det = (l - 2) ^ 2) ∧
+    (∀ v : Fin 2 → ℝ, !![2, 1; 0, (2 : ℝ)] *ᵥ v = (2 : ℝ) • v ↔ ∃ t : ℝ, v = t • ![1, 0]) ∧ ¬ Diag !![2, 1; 0, (2 : ℝ)] := by
+  have hp : ∀ l : ℝ, (!![2, 1; 0, (2 : ℝ)] - l • 1).det = (l - 2) ^ 2 := fun l => by rw [sub2, det_fin_two_of]; ring
+  refine ⟨hp, fun v => ?_, ?_⟩
+  · rw [show v = ![v 0, v 1] by ext i; fin_cases i <;> rfl, mv2]
+    constructor
+    · rintro ⟨h, -⟩
+      have : v 1 = 0 := by linarith
+      exact ⟨v 0, by ext i; fin_cases i <;> simp [this]⟩
+    · rintro ⟨t, h⟩
+      have : v 1 = 0 := by simpa using congrFun h 1
+      rw [this]; constructor <;> ring
+  · rintro ⟨P, d, h, e⟩
+    have hl : ∀ j, d j = 2 := fun j => by
+      have := (izrek_det _ _).1 ⟨_, (povzetek_diagonalizacija _).1 P d h e j⟩
+      rw [hp] at this
+      linarith [pow_eq_zero_iff two_ne_zero |>.1 this]
+    have hD : diagonal d = (2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+      rw [show d = fun _ => 2 from funext hl, Matrix.smul_one_eq_diagonal]
+    rw [hD, mul_smul_comm, mul_one, smul_mul_assoc, Matrix.mul_nonsing_inv P (isUnit_iff_ne_zero.2 h)] at e
+    have := congrFun (congrFun e 0) 1
+    simp at this
 
 /-- Matrika 2I: vsak neničelni vektor je lastni, dim E₂ = 2.
 trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#dva-i
@@ -652,12 +750,18 @@ theorem primer3_j : A3 = (2 : ℝ) • 1 + J ∧ (∀ i j, J i j = 1) ∧ J *ᵥ
 
 example := primer3_j.2.2.2 0 (Submodule.zero_mem _)
 
+/-- Pomožno: matriki, ki se ujemata na bazi, sta enaki.
+pomozno -/
+theorem ujemanje {n : ℕ} (b : Module.Basis (Fin n) ℝ (Fin n → ℝ)) (B C : Matrix (Fin n) (Fin n) ℝ) (h : ∀ i, B *ᵥ b i = C *ᵥ b i) : B = C :=
+  Matrix.toLin'.injective (b.ext fun i => by simpa using h i)
+
 /-- Primer 3, potenca Aⁿ.
 trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#primer-3-potenca
 besedilo: »Torej $\gamma = \frac{5^n - 2^n}{3}$. Matriki, ki se ujemata na bazi iz lastnih vektorjev, sta enaki, zato $A^n = 2^nI + \frac{5^n - 2^n}{3}J$.« -/
 theorem primer3_potenca (n : ℕ) : (∀ g : ℝ, 2 ^ n + 3 * g = 5 ^ n ↔ g = (5 ^ n - 2 ^ n) / 3) ∧
+    (∀ (b : Module.Basis (Fin 3) ℝ (Fin 3 → ℝ)) (B C : Matrix (Fin 3) (Fin 3) ℝ), (∀ i, B *ᵥ b i = C *ᵥ b i) → B = C) ∧
     A3 ^ n = (2 ^ n : ℝ) • 1 + ((5 ^ n - 2 ^ n) / 3 : ℝ) • J := by
-  refine ⟨fun g => ⟨fun h => by linarith, fun h => by linarith⟩, ?_⟩
+  refine ⟨fun g => ⟨fun h => by linarith, fun h => by linarith⟩, ujemanje, ?_⟩
   induction n with
   | zero => simp
   | succ n ih =>
@@ -665,12 +769,14 @@ theorem primer3_potenca (n : ℕ) : (∀ g : ℝ, 2 ^ n + 3 * g = 5 ^ n ↔ g = 
     simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, A3_J.2, smul_smul]
     match_scalars <;> ring
 
+example := (primer3_potenca 2).2.1 (Pi.basisFun ℝ (Fin 3)) 1 1 (fun _ => rfl)
+
 /-- Primer 3, preizkus pri n = 2.
 trditev: UNI-ULFKKT-MAT/lastne-vrednosti-in-lastni-vektorji#primer-3-kvadrat
 besedilo: »formula da $A^2 = 4I + 7J$, torej diagonalne elemente $11$ in ostale $7$. Neposredno: $3 \cdot 3 + 1 \cdot 1 + 1 \cdot 1 = 11$ in $3 \cdot 1 + 1 \cdot 3 + 1 \cdot 1 = 7$« -/
 theorem primer3_kvadrat : A3 ^ 2 = (4 : ℝ) • 1 + (7 : ℝ) • J ∧ A3 ^ 2 = !![11, 7, 7; 7, 11, 7; 7, 7, 11] ∧
     (3 * 3 + 1 * 1 + 1 * 1 : ℝ) = 11 ∧ (3 * 1 + 1 * 3 + 1 * 1 : ℝ) = 7 := by
-  refine ⟨by rw [(primer3_potenca 2).2]; norm_num, ?_, by norm_num, by norm_num⟩
+  refine ⟨by rw [(primer3_potenca 2).2.2]; norm_num, ?_, by norm_num, by norm_num⟩
   rw [sq, A3, Matrix.mul_fin_three]; norm_num
 
 /-- Primer 3, inverz.
@@ -701,7 +807,7 @@ theorem primer3_odgovor : (∀ l : ℝ, (A3 - l • 1).det = -(l - 5) * (l - 2) 
     (∀ n : ℕ, A3 ^ n = (2 ^ n : ℝ) • 1 + ((5 ^ n - 2 ^ n) / 3 : ℝ) • J) ∧
     A3⁻¹ = (1 / 2 : ℝ) • 1 - (1 / 10 : ℝ) • J ∧ ∀ i j, A3⁻¹ i j = if i = j then 2 / 5 else -(1 / 10) := by
   have hi : A3⁻¹ = (1 / 2 : ℝ) • 1 - (1 / 10 : ℝ) • J := primer3_inverz.1.trans primer3_inverz.2.1
-  refine ⟨fun l => by rw [(primer3_lambda l).2.2.1]; ring, ?_, ?_, ?_, fun n => (primer3_potenca n).2, hi, ?_⟩
+  refine ⟨fun l => by rw [(primer3_lambda l).2.2.1]; ring, ?_, ?_, ?_, fun n => (primer3_potenca n).2.2, hi, ?_⟩
   · rw [diag_iff _ _ _ (by norm_num [Matrix.det_fin_three])]
     ext i j; fin_cases i <;> fin_cases j <;> norm_num [A3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal]
   · norm_num [dotProduct, Fin.sum_univ_three]

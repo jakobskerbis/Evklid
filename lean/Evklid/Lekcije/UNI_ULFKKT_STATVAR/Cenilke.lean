@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/cenilke.md
-sha256: c029584be76c67ab47ab90abf990bddb93d08335d416961d3d4cbbe9bd8847b2
+sha256: 6bd62237758535f4535aaf3ad25dfa952133640da24ae27cabd899a2f6b2f2b6
 Model: P je verjetnostna mera, E(T) = ∫ T dP, D(T) = `Var[T; P]`. Enostavni slučajni vzorec je struktura `Vzorec P X μ v`
 (neodvisne X_i s končnim drugim momentom, E(X_i) = μ, D(X_i) = v; v je σ²). `pov` je povprečje, `SK` vsota kvadratov odmikov
 od povprečja; σ̂² = SK/n, s² = SK/(n − 1). Tombola: `izvl N k` so vse k-elementne podmnožice {1, …, N} (enako verjetne),
@@ -603,8 +603,8 @@ theorem tabela_06 : |Pbin 10 0.6 8 - 0.121| < 0.0005 := by
 
 /-- Tabela: p = 0,7.
 trditev: UNI-ULFKKT-STATVAR/cenilke#tabela-07
-besedilo: »| $0{,}7$ | $0{,}234$ |« -/
-theorem tabela_07 : |Pbin 10 0.7 8 - 0.234| < 0.0006 := by
+besedilo: »| $0{,}7$ | $0{,}233$ |« -/
+theorem tabela_07 : |Pbin 10 0.7 8 - 0.233| < 0.0005 := by
   rw [bin, show Nat.choose 10 8 = 45 by decide, abs_lt]; norm_num
 
 /-- Tabela: p = 0,8.

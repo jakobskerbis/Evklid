@@ -4,7 +4,8 @@ sha256: 24be76f716949590ed81cc03160ae3fa890c474a936d0bd58cd2181d06c77948
 Model: splošni zakoni so za množice `Set α` poljubnega tipa α (tip α je univerzalna množica U), moči in konkretni primeri za končne
 množice `Finset`; {a, b, c} je tip `Crka` s tremi različnimi elementi, {x, y, z} prav tako. U = {1, …, 60} je `Finset.Icc 1 60`.
 Kuratowskijev par in Russellov paradoks sta v teoriji množic Mathliba (`ZFSet`). ℕ v lekciji se začne z 1.
-Ni v Leanu: opis množice kot zbirke, risbe (Vennov diagram), opis postopkov (naštevanje, tabela), poizvedbe SQL in statistični
+V zgledu {1} ∈ {1, 2} so možni elementi števila ali množice števil (`ℕ ⊕ Set ℕ`): število 1 in množica {1} sta različna objekta.
+Ni v Leanu: ravnina ℝ × ℝ = ℝ² (oznaka); opis množice kot zbirke, risbe (Vennov diagram), opis postopkov (naštevanje, tabela), poizvedbe SQL in statistični
 modeli kot zgodbe (dokazana so števila), vprašanja nalog in kvizov.
 -/
 module
@@ -36,6 +37,13 @@ besedilo: »$$A \subseteq B \iff \forall x\,(x \in A \Rightarrow x \in B)$$« -/
 theorem podmnozica : A ⊆ B ↔ ∀ x, (x ∈ A → x ∈ B) := Iff.rfl
 
 example := (podmnozica ({1} : Set ℕ) {1, 2}).mp (by simp) 1 rfl
+
+/-- Razlaga 2 (premisli): {1} ni element množice {1, 2} (tu množice z elementoma števili 1 in 2), je pa njena podmnožica.
+trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#element-ali-podmnozica
+besedilo: »Prvo ne velja, drugo velja. Elementa množice $\{1, 2\}$ sta števili $1$ in $2$; množica $\{1\}$ ni med njima. Je pa vsak element množice $\{1\}$ (torej število $1$) tudi v $\{1, 2\}$, zato je $\{1\}$ podmnožica.« -/
+theorem element_ali_podmnozica : (Sum.inr {1} : ℕ ⊕ Set ℕ) ∉ ({.inl 1, .inl 2} : Set (ℕ ⊕ Set ℕ)) ∧
+    ({1} : Set ℕ) ⊆ {1, 2} ∧ ({.inl 1} : Set (ℕ ⊕ Set ℕ)) ⊆ {.inl 1, .inl 2} := by
+  simp
 
 /-- Razlaga 2: {2, 6} ⊆ {1, 2, 3, 6}, A ⊆ A, ∅ ⊆ A.
 trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#podmnozica-primeri
@@ -92,7 +100,7 @@ theorem produkt (B : Set β) : A ×ˢ B = {p | ∃ a ∈ A, ∃ b ∈ B, p = (a,
 
 /-- Razlaga 5: moč kartezičnega produkta.
 trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#moc-produkta
-besedilo: »Zato je $|A \times B| = |A| \cdot |B|$. Ravnina $\mathbb{R} \times \mathbb{R} = \mathbb{R}^2$ je kartezični produkt: točka je par koordinat $(x, y)$.« -/
+besedilo: »Zato je $|A \times B| = |A| \cdot |B|$.« -/
 theorem moc_produkta (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card := Finset.card_product A B
 
 /-! ## Primer 1 -/
@@ -609,6 +617,13 @@ example := kviz_stiri ({1, 2, 3, 4} : Finset ℕ) (by decide)
 trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#kviz-zunaj
 besedilo: »po De Morganu je $A^c \cap B^c = (A \cup B)^c$.« -/
 theorem kviz_zunaj : Aᶜ ∩ Bᶜ = (A ∪ B)ᶜ := (Set.compl_union A B).symm
+
+/-- Kviz: v A ali v B, ne pa v obeh.
+trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#kviz-simetricna-razlika
+besedilo: »Iz unije odstranimo lečo, kjer je $x$ v obeh. Ostaneta $A \setminus B$ in $B \setminus A$.« -/
+theorem kviz_simetricna_razlika : (A ∪ B) \ (A ∩ B) = A \ B ∪ B \ A ∧
+    ∀ x, (x ∈ (A ∪ B) \ (A ∩ B) ↔ (x ∈ A ∨ x ∈ B) ∧ ¬ (x ∈ A ∧ x ∈ B)) :=
+  ⟨by ext x; simp only [Set.mem_sdiff, Set.mem_union, Set.mem_inter_iff]; tauto, fun _ => Iff.rfl⟩
 
 /-- Kviz: 12 parov.
 trditev: UNI-ULFMF-LOGIKA/mnozice-in-operacije#kviz-dvanajst

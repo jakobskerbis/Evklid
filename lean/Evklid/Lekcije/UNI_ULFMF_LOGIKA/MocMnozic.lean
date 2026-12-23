@@ -3,10 +3,10 @@ vir: content/lessons/UNI-ULFMF-LOGIKA/moc-mnozic.md
 sha256: dcc32a0073eb2c063d573ea8b26b08510d5e5b0a3d9a91cf63f2e130654c32fc
 Model: ℕ iz lekcije (od 1) je množica `N1 = {n : ℕ | 1 ≤ n}`; A ∼ B je `EM A B` (obstaja bijekcija A → B), bijekcije so zapisane
 s predpisi in `Set.BijOn`; |A| < |B| in ℵ₀, 𝔠 so kardinalna števila Mathliba. Deljenje v π je celo (števec je vedno sod).
-Neštevnost (0, 1) in ℝ ter izrek Cantor–Schröder–Bernstein sta iz Mathliba; diagonalna konstrukcija je dokazana na ravni
-števk (d k n je n-ta decimalka k-tega števila), brez povezave z decimalnim zapisom realnih števil.
+Neštevnost (0, 1) in ℝ ter izrek Cantor–Schröder–Bernstein sta iz Mathliba; diagonalna konstrukcija je dokazana posebej, za
+poljubno zaporedje realnih števil: `dec x k` je decimalka ⌊x·10ᵏ⁺¹⌋ mod 10 (k šteje od 0; pri dvojnem zapisu je to končni).
 Ni v Leanu: zgodba o stolih, dvojni decimalni zapisi (0,0999… = 0,1), hipoteza kontinuuma (nedokazljivost v ZFC), verjetnost in
-druge uporabe (dokazano je, da ima števna množica mero 0), navodila (razdelek Korak za korakom), vprašanja.
+druge uporabe (dokazano je, da ima števna množica mero 0 in da imajo iracionalna števila v [0, 1] mero 1), navodila (razdelek Korak za korakom), vprašanja.
 -/
 module
 
@@ -155,26 +155,72 @@ trditev: UNI-ULFMF-LOGIKA/moc-mnozic#nestevna
 besedilo: »Cantor je dokazal, da je interval $(0, 1)$ neštevna množica. Dokaz je s protislovjem.« -/
 theorem nestevna : ¬ (Set.Ioo (0 : ℝ) 1).Countable := enotski
 
-/-- Razlaga 7: števka x_k (4 ali 5) se vedno razlikuje od k-te decimalke števila a_k; za tabelo 3, 5, 4, 4 dobimo 5, 4, 5, 5.
+/-- Decimalka števila x na mestu k + 1 (k = 0, 1, …): ⌊x · 10ᵏ⁺¹⌋ mod 10. -/
+noncomputable def dec (x : ℝ) (k : ℕ) : ℕ := (⌊x * 10 ^ (k + 1)⌋₊) % 10
+
+/-- Diagonala na realnih številih: x iz (0, 1), sestavljen po pravilu, ni na seznamu.
+pomozno -/
+theorem diagonala_realna (a : ℕ → ℝ) : ∃ x ∈ Set.Ioo (0 : ℝ) 1,
+    (∀ k, dec x k = if dec (a k) k = 5 then 4 else 5) ∧ ∀ k, x ≠ a k := by
+  let c : ℕ → Fin 10 := fun k => if dec (a k) k = 5 then 4 else 5
+  have hc : ∀ k, c k = 4 ∨ c k = 5 := fun k => by simp only [c]; split_ifs <;> simp
+  have hlt : ∀ b : ℕ → Fin 10, (∀ k, b k = 4 ∨ b k = 5) → Real.ofDigits b ∈ Set.Ioo (0 : ℝ) 1 := by
+    intro b hb
+    have h := Real.ofDigits_eq_sum_add_ofDigits b 1
+    have h0 := Real.ofDigits_nonneg fun i => b (i + 1)
+    have h1 := Real.ofDigits_le_one fun i => b (i + 1)
+    simp only [Finset.sum_range_one, Real.ofDigitsTerm] at h
+    rw [h]
+    rcases hb 0 with e | e <;> rw [e] <;> constructor <;> norm_num <;> linarith
+  have hd : ∀ k, dec (Real.ofDigits c) k = c k := by
+    intro k
+    have h := Real.ofDigits_eq_sum_add_ofDigits c (k + 1)
+    have ht := hlt (fun i => c (i + (k + 1))) fun i => hc _
+    have hN : ∀ m, ∃ N : ℕ, (∑ i ∈ Finset.range m, Real.ofDigitsTerm c i) * 10 ^ m = N := by
+      intro m
+      induction m with
+      | zero => exact ⟨0, by simp⟩
+      | succ m ih =>
+        obtain ⟨N, hN⟩ := ih
+        refine ⟨N * 10 + c m, ?_⟩
+        rw [Finset.sum_range_succ, add_mul, pow_succ, ← mul_assoc, hN, ← pow_succ, Real.ofDigitsTerm]
+        push_cast
+        rw [mul_assoc, inv_mul_cancel₀ (by positivity), mul_one]
+    obtain ⟨N, hN⟩ := hN k
+    have e : Real.ofDigits c * 10 ^ (k + 1) = ((N * 10 + c k : ℕ) : ℝ) + Real.ofDigits fun i => c (i + (k + 1)) := by
+      rw [h, Finset.sum_range_succ, add_mul, add_mul, pow_succ, ← mul_assoc, hN, ← pow_succ, Real.ofDigitsTerm]
+      push_cast
+      field_simp
+    have hf : ⌊Real.ofDigits c * 10 ^ (k + 1)⌋₊ = N * 10 + c k := by
+      rw [Nat.floor_eq_iff (mul_nonneg (Real.ofDigits_nonneg c) (by positivity)), e]
+      constructor <;> linarith [ht.1, ht.2]
+    rw [dec, hf]
+    have := (c k).2
+    omega
+  refine ⟨Real.ofDigits c, hlt c hc, fun k => ?_, fun k e => ?_⟩
+  · rw [hd]; simp only [c]; split_ifs <;> rfl
+  · have h := hd k
+    rw [e] at h
+    simp only [c] at h
+    split_ifs at h with h5
+    · rw [h5] at h; exact absurd h (by decide)
+    · exact h5 h
+
+/-- Razlaga 7: za vsak seznam a₁, a₂, … realnih števil obstaja x iz (0, 1) z decimalkami po pravilu; na k-tem mestu se razlikuje od a_k, zato x ≠ a_k. Za decimalke 3, 5, 4, 4 iz tabele dobimo 5, 4, 5, 5.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#diagonala
 besedilo: »po pravilu: $x_k = 4$, če je $k$-ta decimalka števila $a_k$ enaka $5$, sicer $x_k = 5$.« -/
-theorem diagonala (d : ℕ → ℕ → ℕ) (x : ℕ → ℕ) (hx : ∀ k, x k = if d k k = 5 then 4 else 5) :
-    (∀ k, x k ≠ d k k) ∧ (∀ k, x ≠ d k) ∧ (∀ k, x k = 4 ∨ x k = 5) ∧
+theorem diagonala (a : ℕ → ℝ) : (∃ x ∈ Set.Ioo (0 : ℝ) 1, (∀ k, dec x k = if dec (a k) k = 5 then 4 else 5) ∧
+    (∀ k, dec x k ≠ dec (a k) k) ∧ ∀ k, x ≠ a k) ∧
       [3, 5, 4, 4].map (fun c => if c = 5 then 4 else 5) = [5, 4, 5, 5] := by
-  have h : ∀ k, x k ≠ d k k := fun k => by rw [hx]; split_ifs <;> omega
-  exact ⟨h, fun k e => h k (congrFun e k), fun k => by rw [hx]; split_ifs <;> simp, by decide⟩
-
-example := diagonala (fun _ _ => 5) (fun _ => 4) fun _ => rfl
+  obtain ⟨x, hx, h1, h2⟩ := diagonala_realna a
+  exact ⟨⟨x, hx, h1, fun k => by rw [h1]; split_ifs <;> omega, h2⟩, by decide⟩
 
 /-- Razlaga 7: za vsako zaporedje obstaja število iz (0, 1), ki ga na njem ni.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#ni-zaporedja
 besedilo: »nobeno zaporedje ne zajame vseh števil iz $(0, 1)$.« -/
-theorem ni_zaporedja (a : ℕ → ℝ) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, ∀ k, x ≠ a k := by
-  by_contra h
-  push Not at h
-  refine enotski ((Set.countable_range a).mono fun x hx => ?_)
-  obtain ⟨k, hk⟩ := h x hx
-  exact ⟨k, hk.symm⟩
+theorem ni_zaporedja (a : ℕ → ℝ) : ∃ x ∈ Set.Ioo (0 : ℝ) 1, ∀ k, x ≠ a k :=
+  let ⟨x, hx, _, h⟩ := diagonala_realna a
+  ⟨x, hx, h⟩
 
 /-- Razlaga 7: ℝ je neštevna, njena moč je 𝔠.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#realna
@@ -365,13 +411,39 @@ theorem p_bij : Set.BijOn (fun q : ℕ × ℕ => p q.1 q.2) (N1 ×ˢ N1) N1 := b
         rw [show m + 1 + (n - 1) = m + n by omega]
         omega
 
-/-- Primer 3: na diagonali s je s − 1 parov, pred njo 1 + 2 + … + (s − 2) = (s − 2)(s − 1)/2.
+/-- Parov z m + n < s je (s − 2)(s − 1)/2.
+pomozno -/
+theorem pred_diag (s : ℕ) :
+    ((Finset.Icc 1 s ×ˢ Finset.Icc 1 s).filter fun q => q.1 + q.2 < s).card = (s - 2) * (s - 1) / 2 := by
+  have h : (Finset.Icc 1 s ×ˢ Finset.Icc 1 s).filter (fun q => q.1 + q.2 < s) =
+      (Finset.range (s - 1)).biUnion fun i => (Finset.Icc 1 i).image fun m => (m, i + 1 - m) := by
+    ext ⟨m, n⟩
+    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, Finset.mem_biUnion, Finset.mem_range,
+      Finset.mem_image, Prod.mk.injEq]
+    constructor
+    · intro h; exact ⟨m + n - 1, by omega, m, by omega, rfl, by omega⟩
+    · rintro ⟨i, hi, a, ha, rfl, rfl⟩; omega
+  rw [h, Finset.card_biUnion]
+  · rw [Finset.sum_congr rfl fun i _ => by
+      rw [Finset.card_image_of_injective _ fun a b h => (Prod.mk.inj h).1, Nat.card_Icc, Nat.add_sub_cancel],
+      Finset.sum_range_id, mul_comm]
+    congr 1
+  · intro i _ j _ hij
+    rw [Function.onFun, Finset.disjoint_left]
+    rintro ⟨m, n⟩ h1 h2
+    simp only [Finset.mem_image, Finset.mem_Icc, Prod.mk.injEq] at h1 h2
+    omega
+
+/-- Primer 3: na diagonali s je s − 1 parov, pred njo jih je (preštetih) 1 + 2 + … + (s − 2) = (s − 2)(s − 1)/2.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#primer-3-pred-diagonalo
 besedilo: »Diagonala $s = m + n$ ima $s - 1$ parov. Pred njo je $1 + 2 + \dots + (s - 2) = \dfrac{(s-2)(s-1)}{2}$ parov,« -/
 theorem primer3_pred_diagonalo (s : ℕ) (hs : 2 ≤ s) :
     ((Finset.Icc 1 s ×ˢ Finset.Icc 1 s).filter fun q => q.1 + q.2 = s).card = s - 1 ∧
+    ((Finset.Icc 1 s ×ˢ Finset.Icc 1 s).filter fun q => q.1 + q.2 < s).card = ∑ i ∈ Finset.range (s - 1), i ∧
     ∑ i ∈ Finset.range (s - 1), i = (s - 2) * (s - 1) / 2 := by
-  constructor
+  have hv : ∑ i ∈ Finset.range (s - 1), i = (s - 2) * (s - 1) / 2 := by
+    rw [Finset.sum_range_id, mul_comm]; congr 1
+  refine ⟨?_, (pred_diag s).trans hv.symm, hv⟩
   · have h : (Finset.Icc 1 s ×ˢ Finset.Icc 1 s).filter (fun q => q.1 + q.2 = s) =
         (Finset.Icc 1 (s - 1)).image fun m => (m, s - m) := by
       ext ⟨m, n⟩
@@ -381,7 +453,6 @@ theorem primer3_pred_diagonalo (s : ℕ) (hs : 2 ≤ s) :
       · rintro ⟨a, h1, rfl, rfl⟩; omega
     rw [h, Finset.card_image_of_injective _ fun a b h => (Prod.mk.inj h).1]
     simp
-  · rw [Finset.sum_range_id, mul_comm]; congr 1
 
 example := primer3_pred_diagonalo 7 (by norm_num)
 
@@ -778,6 +849,13 @@ theorem potencna_nestevna : ¬ (Set.univ : Set (Set ℕ)).Countable := fun hc =>
   obtain ⟨f, hf⟩ := hc.exists_eq_range Set.univ_nonempty
   exact Function.cantor_surjective f (Set.range_eq_univ.mp hf.symm)
 
+/-- Naloga 3, korak 1: množica podmnožic množice {1, …, n} je končna in ima 2ⁿ elementov.
+trditev: UNI-ULFMF-LOGIKA/moc-mnozic#naloga-3-potenca
+besedilo: »Za $n \in \mathbb{N}$ naj bo $\mathcal{F}_n$ množica vseh podmnožic množice $\{1, 2, \dots, n\}$. Ta je končna, ima $2^n$ elementov.« -/
+theorem naloga3_potenca (n : ℕ) : {B : Set ℕ | B ⊆ Set.Icc 1 n}.Finite ∧ {B : Set ℕ | B ⊆ Set.Icc 1 n}.ncard = 2 ^ n := by
+  refine ⟨(Set.finite_Icc 1 n).finite_subsets, (Set.ncard_powerset _ (Set.finite_Icc 1 n)).trans ?_⟩
+  rw [← Finset.coe_Icc, Set.ncard_coe_finset, Nat.card_Icc, Nat.add_sub_cancel]
+
 /-- Naloga 3, korak 2: končne podmnožice so unija množic podmnožic {1, …, n} (tu množice {0, …, n}, ker Lean šteje ℕ od 0), števna in neskončna množica.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#naloga-3-koncne
 besedilo: »Torej je $\mathcal{F} = \mathcal{F}_1 \cup \mathcal{F}_2 \cup \dots$ unija števno mnogo končnih (torej števnih) množic in je števna. Ker vsebuje vse enojce $\{n\}$, je neskončna, torej števno neskončna.« -/
@@ -837,6 +915,16 @@ theorem mera (S : Set ℝ) (hS : S.Countable) : MeasureTheory.volume S = 0 := hS
 
 example := mera (Set.range ((↑) : ℚ → ℝ)) (Set.countable_range _)
 
+/-- Uporaba: delež iracionalnih števil v [0, 1] (Lebesguova mera, verjetnost pri enakomerni izbiri) je 1.
+trditev: UNI-ULFMF-LOGIKA/moc-mnozic#mera-iracionalnih
+besedilo: »Zato je naključno izbrano število iz $[0, 1]$ z verjetnostjo $1$ iracionalno.« -/
+theorem mera_iracionalnih : MeasureTheory.volume (Set.Icc (0 : ℝ) 1) = 1 ∧
+    MeasureTheory.volume (Set.Icc (0 : ℝ) 1 ∩ {x | Irrational x}) = 1 := by
+  have h : MeasureTheory.volume (Set.range ((↑) : ℚ → ℝ)) = 0 := (Set.countable_range _).measure_zero _
+  have e : Set.Icc (0 : ℝ) 1 ∩ {x | Irrational x} = Set.Icc 0 1 \ Set.range ((↑) : ℚ → ℝ) := rfl
+  refine ⟨by simp, ?_⟩
+  rw [e, MeasureTheory.measure_sdiff_null h]; simp
+
 /-- Korak za korakom, 4.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#korak-preveri
 besedilo: »v vrsti za $\mathbb{Z}$ je $f(7) = -\frac{7 - 1}{2} = -3$, pri parih je $\pi(2, 3) = \frac{3 \cdot 4}{2} + 2 = 8$. Formulo vedno preveri na majhnem primeru, npr. $\pi(1, 1) = 1$.« -/
@@ -857,16 +945,28 @@ besedilo: »Posledica: $\aleph_0 = |\mathbb{N}| < |\mathcal{P}(\mathbb{N})| < |\
 theorem posledica : ℵ₀ = #ℕ ∧ #ℕ < #(Set ℕ) ∧ #(Set ℕ) < #(Set (Set ℕ)) ∧ (∀ α : Type, #α < #(Set α)) ∧ #(Set ℕ) = 𝔠 :=
   ⟨Cardinal.mk_nat.symm, cantor.1, cantor.1, fun _ => cantor.1, Cardinal.mk_set_nat⟩
 
-/-- Bolj natančno: n ↦ n + 1 je bijekcija ℕ → ℕ \ {1}.
+/-- Bolj natančno: A je neskončna natanko tedaj, ko je enako močna s kakšno svojo pravo podmnožico; n ↦ n + 1 je bijekcija ℕ → ℕ \ {1}.
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#dedekind
-besedilo: »Primer: $\mathbb{N} \sim \mathbb{N} \setminus \{1\}$ prek $n \mapsto n + 1$.« -/
-theorem dedekind : Set.BijOn (fun n : ℕ => n + 1) N1 (N1 \ {1}) := by
-  refine ⟨fun n hn => ?_, fun n _ m _ e => Nat.succ_injective e, fun n hn => ?_⟩
-  · have hn : 1 ≤ n := hn
-    exact ⟨show 1 ≤ n + 1 by omega, show ¬ n + 1 = 1 by omega⟩
-  · have h1 : 1 ≤ n := hn.1
-    have h2 : ¬ n = 1 := hn.2
-    exact ⟨n - 1, show 1 ≤ n - 1 by omega, show n - 1 + 1 = n by omega⟩
+besedilo: »Množica je neskončna natanko tedaj, ko je enako močna s kakšno svojo pravo podmnožico (ob predpostavki izbirnega aksioma). Primer: $\mathbb{N} \sim \mathbb{N} \setminus \{1\}$ prek $n \mapsto n + 1$.« -/
+theorem dedekind : (A.Infinite ↔ ∃ C ⊂ A, EM A C) ∧ Set.BijOn (fun n : ℕ => n + 1) N1 (N1 \ {1}) ∧ EM N1 (N1 \ {1}) := by
+  have hb : Set.BijOn (fun n : ℕ => n + 1) N1 (N1 \ {1}) := by
+    refine ⟨fun n hn => ?_, fun n _ m _ h => Nat.succ_injective h, fun s hs => ?_⟩
+    · have h1 : 1 ≤ n := hn
+      exact ⟨show 1 ≤ n + 1 by omega, show ¬ n + 1 = 1 by omega⟩
+    · have h1 : 1 ≤ s := hs.1
+      have h2 : ¬ s = 1 := hs.2
+      exact ⟨s - 1, show 1 ≤ s - 1 by omega, show s - 1 + 1 = s by omega⟩
+  refine ⟨⟨fun h => ?_, fun ⟨C, hC, hE⟩ hA => ?_⟩, hb, em_bij _ hb⟩
+  · obtain ⟨a, ha⟩ := h.nonempty
+    refine ⟨A \ {a}, ⟨Set.sdiff_subset, fun h1 => (h1 ha).2 rfl⟩, (enako_mocni A _).2.mpr ?_⟩
+    have hi : (A \ {a}).Infinite := h.sdiff (Set.finite_singleton a)
+    have h2 := Cardinal.mk_insert (s := A \ {a}) (a := a) fun h => h.2 rfl
+    rw [Set.insert_sdiff_singleton, Set.insert_eq_of_mem ha, Cardinal.add_one_eq (Cardinal.infinite_iff.mp hi.to_subtype)] at h2
+    exact h2
+  · obtain ⟨g, hg⟩ := hE
+    have h1 := Set.ncard_lt_ncard hC hA
+    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq, Nat.card_congr (Equiv.ofBijective g hg)] at h1
+    exact lt_irrefl _ h1
 
 /-- Bolj natančno: injekciji x ↦ (x + 1)/2 in identiteta dasta [0, 1) ∼ (0, 1).
 trditev: UNI-ULFMF-LOGIKA/moc-mnozic#csb-primer

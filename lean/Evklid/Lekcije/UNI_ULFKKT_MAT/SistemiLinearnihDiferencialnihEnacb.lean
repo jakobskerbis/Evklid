@@ -7,7 +7,9 @@ produkta je `bf k₁ k₂ t = k₁/(k₁ − k₂)·(e^(−k₂t) − e^(−k₁
 števila so dokazana kot meje.
 Ni v Leanu: zgodbe (smola, nosilec, reaktor, posode z vodo, uporaba v stroki), risbe krivulj, navodila za postopek, seznam za izpit,
 splošni izrek o stabilnosti (vsi Re λ < 0) in približek stacionarnega stanja kot opis; formula za nehomogeni sistem in Jordanova oblika
-(dokaz splošne oblike bi bil dolg); klasifikacija faznih portretov kot risb (dokazani so predznaki za primera 1 in 2).
+(dokaz splošne oblike bi bil dolg); klasifikacija faznih portretov kot risb (dokazani so predznaki za primera 1 in 2);
+enakost karakterističnih polinomov enačbe drugega reda in njenega sistema v splošni obliki; da je rešitev pri k₁ = k₂ limita formule iz primera 3, ko
+k₂ → k₁; diagonalizabilnost matrike 4 × 4 v Nalogi 1 (dokazane so lastne vrednosti in eksplicitna rešitev).
 -/
 module
 
@@ -413,7 +415,7 @@ theorem drugi_red_sistem (p q : ℝ) (y y₁ : ℝ → ℝ) : Res !![0, 1; -q, -
 
 /-! ## Primer 1 -/
 
-/-- Rešitev primera 1.
+/-- Eksplicitna rešitev sistema z matriko (1 2; 2 1).
 pomozno -/
 theorem p1 : Res !![1, 2; 2, 1] (fun t => ![2 * exp (3 * t) + exp (-1 * t), 2 * exp (3 * t) - exp (-1 * t)]) := fun t =>
   (d2 (((hexp 3 t).const_mul 2).add (hexp (-1) t)) (((hexp 3 t).const_mul 2).sub (hexp (-1) t))).congr_deriv (by

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/klasicna-verjetnost.md
-sha256: 7d12212f414bbc70edde22753285f7c072c0612a9911d67ddd91ab585e6996ab
+sha256: 57256dec5863c0d8b5b96c54d1d4d34ce575e24399caf701b37211de1f8e9435
 Model: splošna pravila veljajo za poljubno verjetnostno mero μ na merljivem prostoru, P(A) je `μ.real A`, P(A | B) je
 Mathlibova pogojna mera `ProbabilityTheory.cond` (`pog`). Klasična verjetnost je `klas A` = |A|/|Ω|. Naloge s hipotezami
 (bolezen, šarža, obrat) so v modelu `model h t`: hipoteza i ima verjetnost h i, dogodek E ima pri njej verjetnost t i;
@@ -208,6 +208,13 @@ theorem kombinacije (n k : ℕ) (hk : k ≤ n) : #(powersetCard k (univ : Finset
     (n.choose k : ℚ) = (n ! : ℚ) / ((k ! : ℚ) * ((n - k)! : ℚ)) :=
   ⟨by rw [card_powersetCard, card_univ, Fintype.card_fin], Nat.cast_choose ℚ hk⟩
 example := kombinacije 12 5 (by norm_num)
+
+/-- Vrstica tabele »s ponavljanjem«: urejeno n^k, neurejeno (multimnožica velikosti k) C(n + k − 1, k).
+trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#s-ponavljanjem
+besedilo: »| s ponav. | $n^k$ | $\dbinom{n+k-1}{k}$ |« -/
+theorem s_ponavljanjem (n k : ℕ) : Fintype.card (Fin k → Fin n) = n ^ k ∧
+    Fintype.card (Sym (Fin n) k) = (n + k - 1).choose k :=
+  ⟨by simp, by rw [Sym.card_sym_eq_choose, Fintype.card_fin]⟩
 
 /-- Zgleda iz biologije: 4096 zaporedij DNA, 792 izbir miši.
 trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#dna-in-misi
@@ -740,10 +747,9 @@ theorem primer4_odgovor : (univ.filter fun x : Bool × Bool => x.1 ≠ x.2) = he
 
 /-! ## Pogoste napake in povzetek -/
 
-/-- Napaka: pri enako verjetnih izidih velja vsota natanko pri prazni množici skupnih izidov.
-trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#napaka-vsota
-besedilo: »$P(A \cup B) = P(A) + P(B)$ velja le pri $A \cap B = \emptyset$; sicer odštej $P(A \cap B)$« -/
-theorem napaka_vsota {Ω : Type*} [Fintype Ω] [Nonempty Ω] [DecidableEq Ω] (A B : Finset Ω) :
+/-- Klasična verjetnost: pri enako verjetnih izidih velja vsota natanko pri prazni množici skupnih izidov; splošno odštejemo presek.
+pomozno -/
+theorem klas_unija {Ω : Type*} [Fintype Ω] [Nonempty Ω] [DecidableEq Ω] (A B : Finset Ω) :
     (klas (A ∪ B) = klas A + klas B ↔ A ∩ B = ∅) ∧ klas (A ∪ B) = klas A + klas B - klas (A ∩ B) := by
   have h0 : (Fintype.card Ω : ℚ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   have h : (#(A ∪ B) : ℚ) + #(A ∩ B) = #A + #B := by exact_mod_cast card_union_add_card_inter A B
@@ -751,14 +757,28 @@ theorem napaka_vsota {Ω : Type*} [Fintype Ω] [Nonempty Ω] [DecidableEq Ω] (A
     simp only [klas]; rw [← add_div, ← h, ← sub_div, add_sub_cancel_right]
   refine ⟨?_, h2⟩
   rw [h2, sub_eq_self, klas, div_eq_zero_iff, or_iff_left h0, Nat.cast_eq_zero, card_eq_zero]
-example := napaka_vsota ({0, 1} : Finset (Fin 6)) {1, 2}
+
+/-- Napaka: za vsako verjetnost velja vsota natanko tedaj, ko je P(A ∩ B) = 0; A ∩ B = ∅ zadošča, a ni nujen (zgled s presekom verjetnosti 0); sicer odštejemo presek, sama vsota pa je lahko nad 1.
+trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#napaka-vsota
+besedilo: »$P(A \cup B) = P(A) + P(B)$ velja le, če je $P(A \cap B) = 0$, na primer pri $A \cap B = \emptyset$; sicer odštej $P(A \cap B)$, drugače lahko dobiš verjetnost nad $1$.« -/
+theorem napaka_vsota {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (A B : Set Ω)
+    (hB : MeasurableSet B) : (μ.real (A ∪ B) = μ.real A + μ.real B ↔ μ.real (A ∩ B) = 0) ∧
+    (A ∩ B = ∅ → μ.real (A ∩ B) = 0) ∧ μ.real (A ∪ B) = μ.real A + μ.real B - μ.real (A ∩ B) ∧
+    (∃ (ν : Measure Bool) (_ : IsProbabilityMeasure ν) (C D : Set Bool), (C ∩ D).Nonempty ∧
+      ν.real (C ∪ D) = ν.real C + ν.real D) ∧
+    ∃ (ν : Measure Bool) (_ : IsProbabilityMeasure ν) (C D : Set Bool), 1 < ν.real C + ν.real D := by
+  have h := unija μ A B hB
+  refine ⟨by rw [h, sub_eq_self], fun e => by rw [e, measureReal_empty], h,
+    ⟨Measure.dirac true, inferInstance, {false}, {false}, by simp, by simp [measureReal_def]⟩,
+    ⟨kov, inferInstance, Set.univ, {true}, by rw [probReal_univ, kov_stran]; norm_num⟩⟩
+example := (napaka_vsota kov {true} {false} (by simp)).2.1 (by simp)
 
 /-- Povzetek: klasična verjetnost, nasprotni dogodek in unija.
 trditev: UNI-ULFKKT-STATVAR/klasicna-verjetnost#povzetek-klasicna
 besedilo: »Klasična verjetnost: $P(A) = |A|/|\Omega|$ pri enako verjetnih izidih; $P(A^c) = 1 - P(A)$, $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.« -/
 theorem povzetek_klasicna {Ω : Type*} [Fintype Ω] [Nonempty Ω] [DecidableEq Ω] (A B : Finset Ω) :
     klas A = #A / Fintype.card Ω ∧ klas Aᶜ = 1 - klas A ∧ klas (A ∪ B) = klas A + klas B - klas (A ∩ B) := by
-  refine ⟨rfl, ?_, (napaka_vsota A B).2⟩
+  refine ⟨rfl, ?_, (klas_unija A B).2⟩
   have h := (klasicna_aksiomi (Ω := Ω)).2.2 A Aᶜ (inter_compl A)
   rw [union_compl, (klasicna_aksiomi (Ω := Ω)).2.1] at h
   linarith

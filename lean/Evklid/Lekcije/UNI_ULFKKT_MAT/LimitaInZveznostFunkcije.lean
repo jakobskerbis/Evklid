@@ -6,7 +6,11 @@ pri limiti brez pomena: limita vrednosti v točki ne uporablja, `vrednost_ni_pom
 kot v lekciji (`Lim`, `LimL`, `LimR`, `LimInf`, `LimNegInf`) in povezane z Mathlibovim `Tendsto`. Enote so izpuščene.
 Ni v Leanu: ploščinska primerjava v krogu kot risba (neenakosti so dokazane), »vse elementarne funkcije« kot razred,
 razcep polinoma z oklepajem, ki gre proti 1 (Naloga 2, korak 4; posledica v koraku 5 je dokazana), ideja dokaza
-Bolzanovega izreka z bisekcijo, uporaba v stroki kot meritve (fazni prehodi, pH), grafi, navodila in seznami za izpit.
+Bolzanovega izreka z bisekcijo in splošna formula (b − a)/2ⁿ za dolžino intervala po n korakih (v Primeru 3 je uporabljena pri
+štetju korakov), Naloga 1, korak 7 (številski preizkus blizu 0), definicije vrst nezveznosti (odpravljiva, skok, pol) in
+vodoravne/navpične asimptote kot pojmi (dokazane so limite), opozorilo o 1/x na [−1, 1] (menja predznak, a ničle nima), odčitek
+presečišča premice Lineweaver-Burk z osjo (dokazana je enačba premice), uporaba v stroki kot meritve (fazni prehodi, pH), grafi,
+navodila in seznami za izpit.
 -/
 module
 
@@ -281,30 +285,30 @@ theorem lim_zvezna {f : ℝ → ℝ} {a : ℝ} (h : ContinuousAt f a) : Lim f a 
 /-- Polinomi, racionalne, eksponentne, logaritemske in krožne funkcije: limita v točki območja je vrednost; x² + 1 → 5.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#limita-je-vrednost
 besedilo: »Za polinome, racionalne, eksponentne, logaritemske in krožne funkcije je limita v točki iz definicijskega območja kar vrednost funkcije, ker so te funkcije zvezne (točka 4): $\lim_{x \to 2} (x^2 + 1) = 5$.« -/
-theorem limita_je_vrednost (a : ℝ) (p q : Polynomial ℝ) (hq : q.eval a ≠ 0) (c : ℝ) (hc : 0 < c)
-    (b : ℝ) (_hb : 0 < b) (_hb1 : b ≠ 1) (ha : 0 < a) (hcos : Real.cos a ≠ 0) (hsin : Real.sin a ≠ 0) :
-    Lim (fun x => p.eval x) a (p.eval a) ∧ Lim (fun x => p.eval x / q.eval x) a (p.eval a / q.eval a) ∧
-    Lim (fun x => c ^ x) a (c ^ a) ∧ Lim (Real.logb b) a (Real.logb b a) ∧
-    Lim Real.sin a (Real.sin a) ∧ Lim Real.cos a (Real.cos a) ∧ Lim Real.tan a (Real.tan a) ∧
-    Lim Real.cot a (Real.cot a) ∧ Lim (fun x => x ^ 2 + 1) 2 5 := by
-  have hpq : ContinuousAt (fun x => p.eval x / q.eval x) a :=
-    p.continuous.continuousAt.div q.continuous.continuousAt hq
-  have hcot : ContinuousAt Real.cot a := by
-    have : Real.cot = fun x => Real.cos x / Real.sin x := funext Real.cot_eq_cos_div_sin
-    rw [this]
-    exact Real.continuous_cos.continuousAt.div Real.continuous_sin.continuousAt hsin
-  have hlog : ContinuousAt (Real.logb b) a := by
-    unfold Real.logb
+theorem limita_je_vrednost : (∀ (p : Polynomial ℝ) (a : ℝ), Lim (fun x => p.eval x) a (p.eval a)) ∧
+    (∀ (p q : Polynomial ℝ) (a : ℝ), q.eval a ≠ 0 → Lim (fun x => p.eval x / q.eval x) a (p.eval a / q.eval a)) ∧
+    (∀ c a : ℝ, 0 < c → Lim (fun x => c ^ x) a (c ^ a)) ∧
+    (∀ b a : ℝ, 0 < b → b ≠ 1 → 0 < a → Lim (Real.logb b) a (Real.logb b a)) ∧
+    (∀ a, Lim Real.sin a (Real.sin a)) ∧ (∀ a, Lim Real.cos a (Real.cos a)) ∧
+    (∀ a, Real.cos a ≠ 0 → Lim Real.tan a (Real.tan a)) ∧ (∀ a, Real.sin a ≠ 0 → Lim Real.cot a (Real.cot a)) ∧
+    Lim (fun x => x ^ 2 + 1) 2 5 := by
+  refine ⟨fun p a => lim_zvezna p.continuous.continuousAt,
+    fun p q a h => lim_zvezna (f := fun x => p.eval x / q.eval x) (p.continuous.continuousAt.div q.continuous.continuousAt h),
+    fun c a h => lim_zvezna (f := fun x => c ^ x) (Real.continuousAt_const_rpow h.ne'), fun b a _ _ ha => lim_zvezna ?_,
+    fun a => lim_zvezna Real.continuous_sin.continuousAt, fun a => lim_zvezna Real.continuous_cos.continuousAt,
+    fun a h => lim_zvezna (Real.continuousAt_tan.2 h), fun a h => lim_zvezna ?_, ?_⟩
+  · unfold Real.logb
     exact (Real.continuousAt_log ha.ne').div_const _
-  have h5 : Lim (fun x : ℝ => x ^ 2 + 1) 2 ((2 : ℝ) ^ 2 + 1) := lim_zvezna (by fun_prop)
-  refine ⟨lim_zvezna p.continuous.continuousAt, lim_zvezna hpq,
-    lim_zvezna (f := fun x => c ^ x) (Real.continuousAt_const_rpow hc.ne'), lim_zvezna hlog,
-    lim_zvezna Real.continuous_sin.continuousAt, lim_zvezna Real.continuous_cos.continuousAt,
-    lim_zvezna (Real.continuousAt_tan.2 hcos), lim_zvezna hcot, ?_⟩
-  norm_num at h5; exact h5
+  · rw [show Real.cot = fun x => Real.cos x / Real.sin x from funext Real.cot_eq_cos_div_sin]
+    exact Real.continuous_cos.continuousAt.div Real.continuous_sin.continuousAt h
+  · have h5 : Lim (fun x : ℝ => x ^ 2 + 1) 2 ((2 : ℝ) ^ 2 + 1) := lim_zvezna (by fun_prop)
+    norm_num at h5; exact h5
 
-example := limita_je_vrednost 1 0 1 (by simp) 2 (by norm_num) 2 (by norm_num) (by norm_num) one_pos
-  Real.cos_one_pos.ne' (Real.sin_pos_of_pos_of_lt_pi one_pos (by linarith [Real.pi_gt_three])).ne'
+example := limita_je_vrednost.2.1 1 1 0 (by simp)
+example := limita_je_vrednost.2.2.1 2 1 two_pos
+example := limita_je_vrednost.2.2.2.1 2 1 two_pos (by norm_num) one_pos
+example := limita_je_vrednost.2.2.2.2.2.2.1 0 (by simp)
+example := limita_je_vrednost.2.2.2.2.2.2.2.1 (Real.pi / 2) (by simp)
 
 /-! ## Razlaga 3: nedoločeni izrazi -/
 
@@ -349,19 +353,19 @@ theorem znani_ln_e : Lim (fun x => Real.log (1 + x) / x) 0 1 ∧
   have h : HasDerivAt (fun x : ℝ => 1 + x) 1 0 := (hasDerivAt_id 0).const_add 1
   simpa using h.log (by norm_num)
 
-/-- f^g = e^(g ln f) za f > 0; limita eksponenta E da limito e^E.
+/-- f^g = e^(g ln f), kjer je f > 0 (blizu a, razen morda v a); limita eksponenta E da limito e^E.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#potencna-oblika
 besedilo: »zapišemo $f^g = e^{g \ln f}$ in izračunamo limito eksponenta« -/
-theorem potencna_oblika {f g : ℝ → ℝ} {a E : ℝ} (hf : ∀ x, 0 < f x)
+theorem potencna_oblika {f g : ℝ → ℝ} {a E : ℝ} (hf : ∀ᶠ x in 𝓝[≠] a, 0 < f x)
     (h : Lim (fun x => g x * Real.log (f x)) a E) :
-    (∀ x, f x ^ g x = Real.exp (g x * Real.log (f x))) ∧ Lim (fun x => f x ^ g x) a (Real.exp E) := by
-  have k : ∀ x, f x ^ g x = Real.exp (g x * Real.log (f x)) := fun x => by
-    rw [Real.rpow_def_of_pos (hf x), mul_comm]
-  refine ⟨k, ?_⟩
-  simp only [k]
-  exact pravilo_kompozitum h Real.continuous_exp.continuousAt
+    (∀ x, 0 < f x → f x ^ g x = Real.exp (g x * Real.log (f x))) ∧ Lim (fun x => f x ^ g x) a (Real.exp E) := by
+  have k : ∀ x, 0 < f x → f x ^ g x = Real.exp (g x * Real.log (f x)) := fun x hx => by
+    rw [Real.rpow_def_of_pos hx, mul_comm]
+  refine ⟨k, lim_iff.2 ?_⟩
+  refine (lim_iff.1 (pravilo_kompozitum h Real.continuous_exp.continuousAt)).congr' ?_
+  filter_upwards [hf] with x hx using (k x hx).symm
 
-example := potencna_oblika (f := fun _ => 1) (g := fun x => x) (a := 0) (E := 0) (fun _ => one_pos)
+example := potencna_oblika (f := fun _ => 1) (g := fun x => x) (a := 0) (E := 0) (Eventually.of_forall fun _ => one_pos)
   (fun ε hε => ⟨1, one_pos, fun x _ _ => by simpa using hε⟩)
 
 /-- Izrek o sendviču.
@@ -384,24 +388,24 @@ example := sendvic (f := fun _ => 0) (g := fun _ => 0) (h := fun _ => 0) (a := 0
   (fun _ _ _ => ⟨le_rfl, le_rfl⟩) (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
   (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
 
-/-- Dokaz sendviča: pri dovolj majhnem |x − a| > 0 je L − ε < g ≤ f ≤ h < L + ε.
+/-- Dokaz sendviča (neenakosti veljajo v okolici a polmera r, razen morda v a): pri dovolj majhnem |x − a| > 0 je L − ε < g ≤ f ≤ h < L + ε.
 trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#dokaz-sendvica
 besedilo: »Za dani $\varepsilon > 0$ je pri dovolj majhnem $|x - a| > 0$ hkrati $L - \varepsilon < g(x)$ in $h(x) < L + \varepsilon$, torej $L - \varepsilon < f(x) < L + \varepsilon$.« -/
-theorem dokaz_sendvica {f g h : ℝ → ℝ} {a L ε : ℝ} (hε : 0 < ε)
-    (H : ∀ x, x ≠ a → g x ≤ f x ∧ f x ≤ h x) (hg : Lim g a L) (hh : Lim h a L) :
+theorem dokaz_sendvica {f g h : ℝ → ℝ} {a L ε r : ℝ} (hε : 0 < ε) (hr : 0 < r)
+    (H : ∀ x, 0 < |x - a| → |x - a| < r → g x ≤ f x ∧ f x ≤ h x) (hg : Lim g a L) (hh : Lim h a L) :
     ∃ δ > 0, ∀ x, 0 < |x - a| → |x - a| < δ →
       (L - ε < g x ∧ h x < L + ε) ∧ (L - ε < f x ∧ f x < L + ε) := by
   obtain ⟨d, hd, k⟩ := hg ε hε
   obtain ⟨e, he, l⟩ := hh ε hε
-  refine ⟨min d e, by positivity, fun x h0 hx => ?_⟩
+  refine ⟨min r (min d e), by positivity, fun x h0 hx => ?_⟩
   simp only [lt_min_iff] at hx
-  have h1 := abs_lt.1 (k x h0 hx.1)
-  have h2 := abs_lt.1 (l x h0 hx.2)
-  have h3 := H x (sub_ne_zero.1 (abs_pos.1 h0))
+  have h1 := abs_lt.1 (k x h0 hx.2.1)
+  have h2 := abs_lt.1 (l x h0 hx.2.2)
+  have h3 := H x h0 hx.1
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-example := dokaz_sendvica (f := fun _ => 0) (g := fun _ => 0) (h := fun _ => 0) (a := 0) (L := 0) one_pos
-  (fun _ _ => ⟨le_rfl, le_rfl⟩) (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
+example := dokaz_sendvica (f := fun _ => 0) (g := fun _ => 0) (h := fun _ => 0) (a := 0) (L := 0) one_pos one_pos
+  (fun _ _ _ => ⟨le_rfl, le_rfl⟩) (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
   (fun ε hε => ⟨1, one_pos, fun _ _ _ => by simpa using hε⟩)
 
 /-- x·sin(1/x) → 0, ker je −|x| ≤ x sin(1/x) ≤ |x|.
@@ -1321,5 +1325,102 @@ theorem kviz_odpravljiva : (∀ x : ℝ, x ≠ 1 → (x ^ 2 - 1) / (x - 1) = x +
   rw [zveznost, Function.update_self, vrednost_ni_pomembna]; exact k
 
 example := kviz_odpravljiva.1 2 (by norm_num)
+
+/-! ## Dopolnitve -/
+
+/-- Enačba x³ + x − 1 = 0 ima natanko eno realno rešitev, v (0,625; 0,75), ≈ 0,682; najmanjše število korakov za 10⁻³ je 10.
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#primer3-odgovor
+besedilo: »Odgovor: enačba ima natanko eno realno rešitev, ki leži na intervalu $(0{,}625;\ 0{,}75)$ (natančneje $x \approx 0{,}682$); za natančnost $10^{-3}$ je potrebnih $10$ korakov bisekcije.« -/
+theorem primer3_odgovor : (∃! x : ℝ, f3 x = 0) ∧ (∀ x : ℝ, f3 x = 0 → x ∈ Ioo (0.625 : ℝ) 0.75 ∧ |x - 0.682| < 0.0005) ∧
+    IsLeast {n : ℕ | ((1 : ℝ) - 0) / 2 ^ n ≤ 10⁻¹ ^ 3} 10 := by
+  have m := primer3_enolicnost.2.1
+  have key : ∀ x, f3 x = 0 → (0.6815 : ℝ) < x ∧ x < 0.6825 := fun x hx =>
+    ⟨m.lt_iff_lt.1 (by rw [hx]; norm_num [f3]), m.lt_iff_lt.1 (by rw [hx]; norm_num [f3])⟩
+  obtain ⟨c, -, hc⟩ := primer3_korak3.2.2.2.2.1
+  refine ⟨⟨c, hc, fun y hy => m.injective (hy.trans hc.symm)⟩, fun x hx => ?_, primer3_koraki.2.2.2.2.2.2.2⟩
+  obtain ⟨h1, h2⟩ := key x hx
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  rw [abs_lt]; constructor <;> linarith
+
+example : ∃ x, x ∈ Ioo (0.625 : ℝ) 0.75 := primer3_odgovor.1.exists.imp fun x hx => (primer3_odgovor.2.1 x hx).1
+
+/-- Zaporedji 1/(nπ) (tu n + 1 namesto n) in 1/(π/2 + 2nπ) gresta proti 0, vrednosti sin(1/x) so 0 in 1; limite v 0 ni.
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#heine-sinus
+besedilo: »za $f(x) = \sin\frac{1}{x}$ dobimo z zaporedjema $x_n = \frac{1}{n\pi}$ in $y_n = \frac{1}{\pi/2 + 2n\pi}$ limiti $0$ in $1$.« -/
+theorem heine_sin : Tendsto (fun n : ℕ => 1 / (((n : ℝ) + 1) * Real.pi)) atTop (𝓝 0) ∧
+    Tendsto (fun n : ℕ => 1 / (Real.pi / 2 + 2 * n * Real.pi)) atTop (𝓝 0) ∧
+    (∀ n : ℕ, Real.sin (1 / (1 / (((n : ℝ) + 1) * Real.pi))) = 0) ∧
+    (∀ n : ℕ, Real.sin (1 / (1 / (Real.pi / 2 + 2 * n * Real.pi))) = 1) ∧
+    ¬ ∃ L, Lim (fun x => Real.sin (1 / x)) 0 L := by
+  have hp := Real.pi_pos
+  have a : Tendsto (fun n : ℕ => 1 / (((n : ℝ) + 1) * Real.pi)) atTop (𝓝 0) := by
+    simp only [one_div]
+    exact ((tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop).atTop_mul_const hp).inv_tendsto_atTop
+  have b : Tendsto (fun n : ℕ => 1 / (Real.pi / 2 + 2 * n * Real.pi)) atTop (𝓝 0) := by
+    simp only [one_div]
+    exact (tendsto_atTop_add_const_left _ _
+      ((tendsto_natCast_atTop_atTop.const_mul_atTop two_pos).atTop_mul_const hp)).inv_tendsto_atTop
+  have c : ∀ n : ℕ, Real.sin (1 / (1 / (((n : ℝ) + 1) * Real.pi))) = 0 := fun n => by
+    rw [one_div_one_div]; exact_mod_cast Real.sin_nat_mul_pi (n + 1)
+  have d : ∀ n : ℕ, Real.sin (1 / (1 / (Real.pi / 2 + 2 * n * Real.pi))) = 1 := fun n => by
+    rw [one_div_one_div, show Real.pi / 2 + 2 * n * Real.pi = Real.pi / 2 + n * (2 * Real.pi) by ring,
+      Real.sin_add_nat_mul_two_pi, Real.sin_pi_div_two]
+  refine ⟨a, b, c, d, fun ⟨L, hL⟩ => ?_⟩
+  rw [lim_iff] at hL
+  have a' := hL.comp (tendsto_nhdsWithin_iff.2 ⟨a, Eventually.of_forall fun n => (by positivity : (0 : ℝ) < _).ne'⟩)
+  have b' := hL.comp (tendsto_nhdsWithin_iff.2 ⟨b, Eventually.of_forall fun n => (by positivity : (0 : ℝ) < _).ne'⟩)
+  have h0 := tendsto_nhds_unique a' (tendsto_const_nhds.congr fun n => (c n).symm)
+  have h1 := tendsto_nhds_unique b' (tendsto_const_nhds.congr fun n => (d n).symm)
+  linarith
+
+/-- Obratna vrednost hitrosti v(S) je linearna funkcija 1/S.
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#lineweaver-burk
+besedilo: »$\frac{1}{v} = \frac{K_M}{v_{\max}}\cdot\frac{1}{S} + \frac{1}{v_{\max}}$ (Lineweaver-Burk)« -/
+theorem lineweaver_burk {vmax K S : ℝ} (hv : 0 < vmax) (hK : 0 < K) (hS : 0 < S) :
+    1 / (vmax * S / (K + S)) = K / vmax * (1 / S) + 1 / vmax := by field_simp
+
+example := lineweaver_burk (vmax := 2) (K := 1) (S := 3) (by norm_num) one_pos (by norm_num)
+
+/-- Po n razpolovnih časih (ln 2)/k je delež 1 − e^(−kt) enak 1 − 2⁻ⁿ; za n = 4 je ≈ 0,94, za n = 5 ≈ 0,97.
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#razpolovni-casi
+besedilo: »Po štirih razpolovnih časih je dosežen delež $1 - 2^{-4} \approx 94\,\%$, po petih približno $97\,\%$« -/
+theorem razpolovni : (∀ (k : ℝ) (n : ℕ), 0 < k → 1 - Real.exp (-k * (n * (Real.log 2 / k))) = 1 - (1 / 2) ^ n) ∧
+    |(1 : ℝ) - (1 / 2) ^ 4 - 0.94| < 0.005 ∧ |(1 : ℝ) - (1 / 2) ^ 5 - 0.97| < 0.005 := by
+  refine ⟨fun k n hk => ?_, by norm_num [abs_lt], by norm_num [abs_lt]⟩
+  rw [show -k * (n * (Real.log 2 / k)) = n * -Real.log 2 by field_simp, Real.exp_nat_mul, Real.exp_neg,
+    Real.exp_log two_pos, one_div]
+
+example := razpolovni.1 0.1 4 (by norm_num)
+
+/-- (3x² − x)/(2x² + 7) → 3/2, ko gre x → ∞ (vodilna koeficienta 3 in 2).
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#kviz-racionalna
+besedilo: »Stopnji števca in imenovalca sta enaki, zato je limita kvocient vodilnih koeficientov $\frac{3}{2}$.« -/
+theorem kviz_racionalna : LimInf (fun x => (3 * x ^ 2 - x) / (2 * x ^ 2 + 7)) (3 / 2) := by
+  rw [limInf_iff]
+  have h : Tendsto (fun x : ℝ => (3 - x⁻¹) / (2 + 7 * (x⁻¹) ^ 2)) atTop (𝓝 ((3 - 0) / (2 + 7 * 0 ^ 2))) :=
+    (tendsto_const_nhds.sub tendsto_inv_atTop_zero).div
+      (tendsto_const_nhds.add ((tendsto_inv_atTop_zero.pow 2).const_mul 7)) (by norm_num)
+  norm_num at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with x hx
+  field_simp
+
+/-- Limita racionalne funkcije za x → ∞ glede na stopnji; pri višji stopnji števca je +∞ ali −∞ glede na predznak kvocienta vodilnih koeficientov.
+trditev: UNI-ULFKKT-MAT/limita-in-zveznost-funkcije#racionalna-v-neskoncnosti
+besedilo: »za racionalno funkcijo je limita kvocient vodilnih koeficientov, če sta stopnji enaki, $0$, če ima imenovalec višjo stopnjo, in $\pm\infty$, če ima višjo stopnjo števec.« -/
+theorem racionalna_neskoncno (p q : Polynomial ℝ) :
+    (p.degree = q.degree → LimInf (fun x => p.eval x / q.eval x) (p.leadingCoeff / q.leadingCoeff)) ∧
+    (p.degree < q.degree → LimInf (fun x => p.eval x / q.eval x) 0) ∧
+    (q.degree < p.degree → 0 < p.leadingCoeff / q.leadingCoeff → Tendsto (fun x => p.eval x / q.eval x) atTop atTop) ∧
+    (q.degree < p.degree → p.leadingCoeff / q.leadingCoeff < 0 → Tendsto (fun x => p.eval x / q.eval x) atTop atBot) :=
+  ⟨fun h => limInf_iff.2 (Polynomial.div_tendsto_atTop_leadingCoeff_div_of_degree_eq h),
+    fun h => limInf_iff.2 (Polynomial.div_tendsto_atTop_zero_of_degree_lt h),
+    fun h h0 => Polynomial.div_tendsto_atTop_of_degree_gt' h h0,
+    fun h h0 => Polynomial.div_tendsto_atBot_of_degree_gt' h h0⟩
+
+example := (racionalna_neskoncno Polynomial.X Polynomial.X).1 rfl
+example := (racionalna_neskoncno 1 Polynomial.X).2.1 (by simp)
+example := (racionalna_neskoncno Polynomial.X 1).2.2.1 (by simp) (by simp)
+example := (racionalna_neskoncno (-Polynomial.X) 1).2.2.2 (by simp) (by simp)
 
 end Evklid.Lekcije.UNI_ULFKKT_MAT.LimitaInZveznostFunkcije
