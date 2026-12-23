@@ -282,7 +282,7 @@ export function labTitracija(el) {
     const id = rows.at(-1).id, [zadnji, ...drugi] = zadnjiNizi(), ujem = [...drugi, zadnji].filter((niz) => niz.ujema);
     const out = ujem.map(({ ind, use, V }) => {
       const k = use.length, ujema = k === 2 ? "titraciji se ujemata" : k <= 4 ? "titracije se ujemajo" : "titracij se ujema";
-      return `Ujemanje (${VZORCI[id].short}${imeInd(ind) ? `, ${imeInd(ind)}` : ""}): ${k} ${ujema} na 0,10 mL (${use.map((x) => fixed(x, 2)).join(", ")}). Povprečje <b>${mL(V)}</b>.`;
+      return `Ujemanje (${VZORCI[id].short}${imeInd(ind) ? `, ${imeInd(ind)}` : ""}): ${k} ${ujema} na 0,10 mL (${use.map((x) => fixed(x, 2)).join("; ")}). Povprečje <b>${mL(V)}</b>.`;
     });
     if (!zadnji.ujema) out.push(zadnji.n === 1 ? "Prva titracija je pogosto groba (z njo izveš približno porabo). Ponovi jo natančneje: blizu končne točke po kapljicah." : `Titracije vzorca ${VZORCI[id].short}${zInd(zadnji.ind)} se še ne ujemajo na 0,10 mL. Ponovi titracijo.`);
     else out.push(ujem.length > 1 ? "Iz vsakega povprečja izračunaj koncentracijo in rezultate primerjaj." : "Iz njega izračunaj koncentracijo.");

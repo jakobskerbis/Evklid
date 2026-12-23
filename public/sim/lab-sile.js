@@ -76,7 +76,7 @@ function stojalo(svg, xRod, yTop, yBase, xArm, yArm) {
 const tekCls = (id) => `lab-sil-tek lab-sil-${id}`;
 
 // ================================================================ Hookov zakon: vzmet, uteži in ravnilo
-const RAZT = "Vzmet je bila obremenjena prek meje prožnosti in je trajno raztegnjena. Meritev je v tabeli označena z * in ne šteje pri izračunu <i>k</i>. Zamenjaj vzmet z novo.";
+const RAZT = "Vzmet je bila obremenjena prek meje prožnosti in je trajno raztegnjena. Meritev je v tabeli označena z zvezdico (*) in ne šteje pri izračunu <i>k</i>. Zamenjaj vzmet z novo.";
 export function labHooke(el) {
   const zap = shramba(el); // meritve ostanejo ob vrnitvi (lab.js)
   const B = new HookeBench({ seed: zap.seed });
@@ -156,7 +156,7 @@ export function labHooke(el) {
     const razt = x0[id] != null && Math.abs(B.v.set - (set0[id] ?? 0)) > 0.0005;
     if (m === 0) {
       if (x0[id] == null) (x0[id] = r.value), (set0[id] = B.v.set), log.push(`Začetni odčitek: ${fixed(r.value * 100, 1)}${nb}cm. Podaljšek je odčitek z utežmi minus ta odčitek.`, "info");
-      else if (r.value - x0[id] > 0.0025) log.push("Brez uteži kazalec ni več na začetnem mestu: vzmet je trajno raztegnjena, ker si jo obremenil prek meje prožnosti. Zamenjaj jo z novo. Meritev je v tabeli označena z * in ne šteje pri izračunu <i>k</i>.", "bad");
+      else if (r.value - x0[id] > 0.0025) log.push("Brez uteži kazalec ni več na začetnem mestu: vzmet je trajno raztegnjena, ker si jo obremenil prek meje prožnosti. Zamenjaj jo z novo. Meritev je v tabeli označena z zvezdico (*) in ne šteje pri izračunu <i>k</i>.", "bad");
       else if (razt) log.push(RAZT, "warn");
     } else if (x0[id] == null) return log.push("Najprej zapiši odčitek brez uteži (začetno lego kazalca).", "warn");
     else if (razt) log.push(RAZT, "warn");

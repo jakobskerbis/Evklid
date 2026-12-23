@@ -67,7 +67,7 @@ const CM = 30; // 1 cm = 30 px na risbah
 // Drsnik polmera v cm: premika se po 1/10000 cm, kaže in vrne (v px risbe) stotinke, zato izpisani polmer in račun z njim
 // vedno sodita skupaj (prej korak 1 px = 1/30 cm: »π·2² ≈ 12,99«).
 const polmerCm = (label, max, r, onInput) =>
-  slider({ label, min: 1, max, step: 0.1, fino: 1000, digits: 2, value: r / CM, unit: "cm", onInput: (v) => onInput(Math.round(v * 100) / 100 * CM) });
+  slider({ label, min: 1, max, step: 0.1, fino: 1000, digits: 2, value: r / CM, unit: "cm", onInput: (v) => onInput(Number(v.toFixed(2)) * CM) }); // toFixed kot napis drsnika (pri 2,005 da Math.round 2,01, napis pa 2)
 
 // ------------------------------------------------------------ točke, premice, poltraki, daljice
 export function premice(el) {

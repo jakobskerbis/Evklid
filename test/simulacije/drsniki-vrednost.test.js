@@ -70,7 +70,7 @@ sim("AUDIT-297: drugi drsniki z omejitvijo (lestev, intervali, ulomki, trak) ka�
 sim("AUDIT-298: ploščina kroga, izpisani polmer in izračun se ujemata pri vsaki legi drsnika", async () => {
   const { p, errs, daj } = await odpriSim("krog-ploscina");
   assert.equal(await p.evaluate(() => document.querySelector('#m input[aria-label="polmer"]').step), "0.0001");
-  for (const v of [1, 1.2345, 2.0333, 2.0667, 2.4951, 2.5]) {
+  for (const v of [1, 1.045, 1.2345, 2.005, 2.0333, 2.0667, 2.4951, 2.5]) {
     await daj("polmer", v);
     const o = await p.evaluate(() => ({ t: document.querySelector("#m").textContent, d: document.querySelector('#m input[aria-label="polmer"]').parentElement.querySelector("output").textContent }));
     const m = o.t.replace(/\{,\}/g, ",").match(/\\pi\\cdot ([\d,]+)\^2 \\approx ([\d,]+)/), st = (x) => Number(x.replace(",", "."));
