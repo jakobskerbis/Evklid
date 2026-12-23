@@ -10,7 +10,7 @@ import { $, api, escapeHtml, openLesson } from "./app.js";
 // Slogi samo za ta seznam: vstavijo se ob prvem izrisu (brez nove datoteke CSS pred prvim izrisom aplikacije).
 const SLOG = `
 .vrzeli { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
-.vrzel { border: 1.5px solid var(--border, #dde2ea); border-left: 4px solid var(--danger); border-radius: 12px; padding: 10px 12px; }
+.vrzel { border: 1.5px solid var(--border, #dde2ea); border-left: 4px solid var(--danger); border-radius: min(12px, var(--r-max)); padding: 10px 12px; }
 .vrzel-ime { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; overflow-wrap: anywhere; }
 .vrzel-dokaz { margin: 4px 0 0; }
 .vrzel-gumbi { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

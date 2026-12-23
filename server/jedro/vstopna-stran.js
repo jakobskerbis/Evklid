@@ -74,12 +74,13 @@ export function withSlJedro(html, json) {
 const ZADNJI_SLOG = "account.css";
 // Za account.css, a vseeno pred prvim izrisom: touch.css ima pravila za zgornjo vrstico na tablicah na dotik (761–1240 px,
 // znak »Evklid«, višina vrstice); brez njega bi vrstica ob prihodu sloga poskočila (pregled 3, 19. 11. 2026).
-const PRVI_IZRIS = ["touch.css"];
+// videz.css: oblike sloga Čist (gumbi, naslovi, ploskve vstopne strani).
+const PRVI_IZRIS = ["touch.css", "videz.css"];
 // Slogi pred account.css, ki jih pristajalna stran ne uporablja (brez formul): v <template> na svojem mestu kot slogi za
 // druge zaslone (meritev 21. 11. 2026: manj prenosa in razčlenjevanja pred prvim izrisom na telefonu).
 const PRISTAJALNA_POZNEJE = ["vendor/katex/katex.min.css"];
-// Pisavi pristajalne strani (vendor/instrument-sans/index.css): latinica in razširjena latinica (č, š, ž).
-const PISAVE = ["/vendor/instrument-sans/files/instrument-sans-latin-wght-normal.woff2", "/vendor/instrument-sans/files/instrument-sans-latin-ext-wght-normal.woff2"];
+// Pisavi pristajalne strani (besedilo Atkinson Hyperlegible Next, naslovi Jost): latinica in razširjena latinica (č, š, ž).
+const PISAVE = ["atkinson-hyperlegible-next", "jost"].flatMap((p) => ["latin", "latin-ext"].map((s) => `/vendor/${p}/files/${p}-${s}-wght-normal.woff2`));
 
 // Pristajalna stran, izrisana na strežniku (server/jedro/pristajalna-takoj.js landingPage): v <main id="view-auth"> ostane
 // skrita (hidden), dokler public/zacetek.js pred prvim izrisom ne potrdi, da bi jo pokazal tudi app.js. <meta> pove jezik,

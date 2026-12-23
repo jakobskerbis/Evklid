@@ -62,7 +62,7 @@ const CSS = `
 .aio-opomba { display: flex; gap: 6px; align-items: flex-start; margin: 8px 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
 .aio-opomba svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
 .aio-znak { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 20px; padding: 0 5px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); font: 700 0.68rem/1 system-ui, sans-serif; letter-spacing: 0.03em; cursor: default; }
-.aio-uvod { box-sizing: border-box; width: 100%; flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-start; margin: 0 auto 12px; max-width: 640px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
+.aio-uvod { box-sizing: border-box; width: 100%; flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-start; margin: 0 auto 12px; max-width: 640px; padding: 12px 14px; border-radius: min(14px, var(--r-max)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
 .aio-uvod > svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent); margin-top: 2px; }
 .aio-uvod > div { flex: 1 1 200px; min-width: 0; }
 .aio-uvod p { margin: 0; font-size: 0.92rem; line-height: 1.45; }

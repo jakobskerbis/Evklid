@@ -25,22 +25,24 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="vendor/instrument-sans/index.css">
+  <link rel="stylesheet" href="vendor/atkinson-hyperlegible-next/index.css">
+  <link rel="stylesheet" href="vendor/jost/index.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/predstavitev.css">
   <link rel="stylesheet" href="/videz-naprave.css">
   <link rel="stylesheet" href="tipkovnica.css">
+  <link rel="stylesheet" href="videz.css">
   <style>
     body { display: block; }
     .doc { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
     .doc h2 { margin-top: 28px; font-size: 1.15rem; }
     .doc ol li, .doc ul li { margin: 4px 0; }
-    .ask { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; background: var(--surface-2, transparent); }
-    .cta { display: inline-block; margin: 8px 0; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 700; text-decoration: none; }
+    .ask { border: 1px solid var(--border); border-radius: min(14px, var(--r-max)); padding: 14px 16px; background: var(--surface-2, transparent); }
+    .cta { display: inline-block; margin: 8px 0; padding: 12px 22px; border-radius: min(12px, var(--r-max)); background: var(--accent); color: var(--accent-text); font-weight: 700; text-decoration: none; }
     a { color: var(--accent); }
     .doc a.cta { color: var(--accent-text); }
     .faq { display: grid; gap: 10px; }
-    .faq details { border: 1px solid var(--border); border-radius: 14px; padding: 0 16px; background: var(--surface); }
+    .faq details { border: 1px solid var(--border); border-radius: min(14px, var(--r-max)); padding: 0 16px; background: var(--surface); }
     .faq summary { cursor: pointer; font-weight: 700; padding: 14px 0; min-height: 24px; }
     .faq details p { margin: 0 0 14px; line-height: 1.6; }
   </style>

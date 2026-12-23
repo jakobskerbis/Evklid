@@ -11,8 +11,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..", "..");
-// Preliv ploščice: modra poudarka sloga Čist (--hero-a #2353d1), malo razširjena, da je ikona živa tudi majhna.
-const A = "#1f4bc8", B = "#3a6be6";
+// Barva ploščice: modra poudarka sloga Čist (--hero-a), od A do B (enaki = brez preliva).
+const A = "#0b5a93", B = "#0b5a93"; // slog »Elementi«: ploskev brez preliva
 
 // Polni znak v mreži 48 × 48. fg = barva znaka, uid loči maske, kadar je več znakov na isti strani.
 function mark(fg = "#fff", uid = "k") {

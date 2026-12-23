@@ -82,7 +82,7 @@ test("strežnik: obiskovalec brez seje dobi pristajalno stran, enako izrisu v br
       assert.ok((tplSlogi[1] + tplSlogi[2]).includes(`<link rel="stylesheet" href="${f}">`), f);
       assert.equal(head.split(`href="${f}"`).length, 2, `${f} samo v <template>`);
     }
-    assert.match(head, /<link rel="preload" href="\/vendor\/instrument-sans\/files\/instrument-sans-latin-wght-normal\.woff2" as="font" type="font\/woff2" crossorigin>/);
+    assert.match(head, /<link rel="preload" href="\/vendor\/atkinson-hyperlegible-next\/files\/atkinson-hyperlegible-next-latin-wght-normal\.woff2" as="font" type="font\/woff2" crossorigin>/);
     assert.ok(tplSlogi[1].includes("textbook.css") && tplSlogi[2].includes("drsniki.css"), "vrstni red ostane");
 
     // Jedro slovenskih besedil namesto celega slovarja (meritev hitrosti 21. 11. 2026): obrazec za registracijo ne čaka

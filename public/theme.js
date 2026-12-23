@@ -2,7 +2,7 @@
 // Nastavitve so shranjene na tej napravi (localStorage "evklid.theme"):
 //   { style: "cist" | "igriv" | ključ iz ERAS (zgodovinski slogi), mode: "system" | "light" | "dark", accent: "#rrggbb" | null,
 //     light: { bg, surface, menu, text } | null, dark: { … } | null }
-// Slog (docs/oblikovanje.md): Čist (privzeto, Instrument Sans, umirjen), Igriv (Nunito, zaobljen, topel)
+// Slog (docs/oblikovanje.md): Čist (privzeto, Atkinson Hyperlegible in naslovi Jost, videz.css), Igriv (Nunito, zaobljen, topel)
 // in zgodovinski slogi iz tabele ERAS spodaj (Antični,
 // Renesansa, Hiša modrosti, Indija …). Slog nastavi data-style na <html> (pisava, oblike)
 // in osnovne barve; lastne barve uporabnika veljajo nad njimi.
@@ -228,8 +228,8 @@
   // Osnovne barve slogov. Čist je enak privzetim barvam v style.css (brez izračuna).
   const BASES = {
     cist: {
-      light: { bg: "#f6f7f9", surface: "#ffffff", menu: "#ffffff", text: "#141821", accent: "#2353d1" },
-      dark: { bg: "#0d1117", surface: "#151b23", menu: "#151b23", text: "#e6eaf0", accent: "#6e9bff" },
+      light: { bg: "#f0f3f5", surface: "#ffffff", menu: "#ffffff", text: "#111a22", accent: "#0b5a93" },
+      dark: { bg: "#0f171e", surface: "#18232c", menu: "#18232c", text: "#e9eff3", accent: "#7dbdec" },
     },
     igriv: {
       light: { bg: "#fff6ea", surface: "#ffffff", menu: "#ffffff", text: "#1f1a2e", accent: "#6a3bd6" },
@@ -542,6 +542,7 @@
     if (era) {
       root.dataset.era = id;
       iconSet(id);
+      loadFont("instrument-sans"); // besedilo zgodovinskih slogov
       loadFont(era.font[1]);
       root.style.setProperty("--era-font", `"${era.font[0]}"`);
       root.style.setProperty("--band", eraUrl(id, era.band[0]));
@@ -678,7 +679,7 @@
     // Pod service workerjem pisava pride iz predpomnilnika takoj; preload bi jo le prenesel dvakrat in Chromium
     // javi »preloaded but not used« (pregled PR #481 B2 P3-1).
     if (navigator.serviceWorker?.controller) return;
-    const pkg = { igriv: "nunito" }[r.dataset.style] || "instrument-sans";
+    const pkg = { igriv: "nunito" }[r.dataset.style] || "atkinson-hyperlegible-next";
     for (const sub of ["latin", "latin-ext"]) {
       const l = document.createElement("link");
       l.rel = "preload";

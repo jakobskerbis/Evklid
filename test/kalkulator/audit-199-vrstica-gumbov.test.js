@@ -23,7 +23,7 @@ for (const name of ["chromium", "webkit"]) {
 const skip = engines.length ? false : "Playwright ni nameščen";
 
 const PAGE = (drsniki) => `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<link rel="stylesheet" href="/vendor/instrument-sans/index.css"><link rel="stylesheet" href="/vendor/nunito/index.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/graph.css"><script src="/vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="/vendor/atkinson-hyperlegible-next/index.css"><link rel="stylesheet" href="/vendor/nunito/index.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/graph.css"><link rel="stylesheet" href="/videz.css"><script src="/vendor/katex/katex.min.js"></script>
 <body><div id="g" style="height:800px"></div>
 <script type="module">
 import { createCalculator } from "/graph/calc.js";

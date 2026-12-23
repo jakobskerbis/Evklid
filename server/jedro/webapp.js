@@ -72,7 +72,7 @@ export function manifest(lang = "sl", { barva, ozadje } = {}) {
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: hexOr(ozadje, "#f6f7f9"),
+    background_color: hexOr(ozadje, "#f0f3f5"),
     theme_color: hexOr(barva, "#ffffff"),
     categories: ["education"],
     // Klik na ikono, ko je Evklid že odprt, ga prikaže (brez drugega okna).

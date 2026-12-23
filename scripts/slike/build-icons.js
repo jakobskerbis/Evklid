@@ -67,7 +67,33 @@ const P = ${JSON.stringify(out, null, 0).replace(/","/g, '",\n  "')};
 // (scripts/slike/ikone-obdobij.js): { map: { ime: ikona obdobja }, svg: { ikona obdobja: vsebina } }. theme.js jih začne
 // nalagati že v <head>; ko pridejo ali ko se slog zamenja (dogodek evklid:era), se že izrisane ikone zamenjajo same.
 let ERA = null;
-const body = (name) => (ERA && ERA.svg[ERA.map[name]]) || P[name] || "";
+const body = (name) => (ERA && ERA.svg[ERA.map[name]]) || (P[name] ? ploskev(name) + P[name] : "");
+
+// Dvobarvne ikone (slog Čist, public/videz.css → »Ikone«): pod črto leži ploskev, malo zamaknjena kot barvni odtis v
+// Byrnovih Elementih. Številka pove, kateri del risbe je ploskev; »c« je krog, »r« pravokotnik (kjer risba ni sklenjena).
+// Privzeto je nevidna (fill="none"); barvo --ik2 ji da videz.css samo tam, kjer je ikona nosilec pomena.
+const PLOSKVE = {
+  map: 0, compass: 1, "clipboard-check": "r5 5 14 16", zap: 0, "message-circle": "c12 12 9", settings: 1, user: 1, users: 3, star: 0, flame: 0,
+  lock: 0, pencil: 0, camera: 0, lightbulb: "c12 8 6", trophy: 4, target: 1, puzzle: 0, "book-open": 1, sparkles: 0, "graduation-cap": 0,
+  play: 0, gift: 3, award: 1, calendar: "r3 9 18 12", "calendar-days": "r3 9 18 12", "calendar-clock": 5, bot: 1, "flask-conical": "p6.4 15h11.2l2.4 5-1.5 2H5.5L4 20z",
+  medal: 4, timer: 2, flag: 0, layers: 0, "gamepad-2": 4, gem: 1, calculator: "r8 5 8 3", atom: 0, ruler: 0, palette: 4, library: "r4 4 4 16",
+  "file-text": 0, "list-checks": "r3 4 6 6", newspaper: 3, wallet: "r3 7 18 13", "scan-line": "r3 12 18 9", "scan-text": "r6 6 12 12", "chart-spline": "c17 7 3",
+  "chart-column": "r11 5 4 12", table: "r3 3 18 6", box: "p3.3 7 12 12v10l-8-4.6-.7-1.4z", "monitor-play": 3, globe: 0, keyboard: 8, "circle-help": 0, "message-square-heart": 0,
+  repeat: "c12 12 5", heart: 0, image: 1, castle: 6, "square-function": 0, sigma: "p6 4h12v4L12 12z", "notebook-pen": "r5 4 14 16", bell: 1, "trending-up": "p2 17l6.500-6.500 5 5L22 7v12H2z", search: 1,
+};
+function ploskev(name) {
+  const k = PLOSKVE[name];
+  if (k === undefined) return "";
+  let del = "";
+  if (typeof k === "number") del = (P[name].match(/<(?:path|rect|circle|polygon)[^>]*>/g) || [])[k] || "";
+  else {
+    const v = k.slice(1).split(" ");
+    if (k[0] === "c") del = \`<circle cx="\${v[0]}" cy="\${v[1]}" r="\${v[2]}" />\`;
+    else if (k[0] === "r") del = \`<rect x="\${v[0]}" y="\${v[1]}" width="\${v[2]}" height="\${v[3]}" />\`;
+    else del = \`<path d="M\${k.slice(1)}" />\`;
+  }
+  return del && del.replace(/^<(\\w+)/, '<$1 class="i2" stroke="none" fill="none"');
+}
 
 export function icon(name, cls = "") {
   return \`<svg class="i \${cls}" data-i="\${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\${body(name)}</svg>\`;

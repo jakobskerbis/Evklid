@@ -23,7 +23,7 @@ async function pripravi([samo, tema]) {
   document.documentElement.lang = "sl";
   document.documentElement.classList.toggle("dark", tema === "dark");
   document.head.innerHTML = '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    ["vendor/instrument-sans/index.css", "vendor/katex/katex.min.css", "style.css", "ui.css", "textbook.css"].map((h) => `<link rel="stylesheet" href="/${h}">`).join("");
+    ["vendor/atkinson-hyperlegible-next/index.css", "vendor/jost/index.css", "vendor/katex/katex.min.css", "style.css", "ui.css", "textbook.css", "videz.css"].map((h) => `<link rel="stylesheet" href="/${h}">`).join("");
   document.body.innerHTML = '<div class="textbook" style="max-width:none"><div id="box" style="padding:12px;max-width:760px"></div></div>';
   await new Promise((r) => { const c = document.createElement("script"); c.src = "/vendor/katex/katex.min.js"; c.onload = r; document.head.append(c); });
   const { mountSim } = await import("/sim/index.js");

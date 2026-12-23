@@ -5,7 +5,7 @@ import { t } from "./i18n-osnova.js";
 
 const T = window.STEMTheme;
 const ACCENTS = [
-  ["#2353d1", t("ap.blue")], ["#4f46e5", t("ap.indigo")], ["#7c3aed", t("ap.violet")], ["#db2777", t("ap.pink")],
+  ["#0b5a93", t("ap.blue")], ["#4f46e5", t("ap.indigo")], ["#7c3aed", t("ap.violet")], ["#db2777", t("ap.pink")],
   ["#dc2626", t("ap.red")], ["#ea580c", t("ap.orange")], ["#16a34a", t("ap.green")], ["#0d9488", t("ap.teal")],
 ];
 const PARTS = [
@@ -16,7 +16,7 @@ const PARTS = [
 ];
 // Slogi: vzorec barv (ozadje, okno, poudarek) in pisava, v kateri je napisano ime.
 const STYLES = [
-  ["cist", t("ap.styleCist"), t("ap.styleCistText"), ["#f6f7f9", "#ffffff", "#2353d1"], "Instrument Sans Variable"],
+  ["cist", t("ap.styleCist"), t("ap.styleCistText"), ["#f0f3f5", "#ffffff", "#0b5a93"], "Jost Variable"],
   ["igriv", t("ap.styleIgriv"), t("ap.styleIgrivText"), ["#fff6ea", "#ffc56b", "#6a3bd6"], "Nunito Variable"],
 ];
 // Zgodovinski slogi iz tabele v theme.js (ERAS): ime ap.style<Slog>, vzorec iz svetlih barv (ozadje, pas, poudarek), pisava naslovov.

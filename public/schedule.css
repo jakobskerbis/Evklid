@@ -34,7 +34,7 @@
     display: grid; grid-template-columns: 4.6em repeat(var(--sch-dni, 5), minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: minmax(64px, auto); gap: 6px;
   }
 }
-.sch-g-day { grid-row: 1; align-self: end; padding: 0 4px 2px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.sch-g-day { grid-row: 1; align-self: end; padding: 0 4px 2px; font-size: 0.82rem; font-weight: min(700, var(--w-max)); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 .sch-g-day.today { color: var(--accent); }
 .sch-g-corner { grid-row: 1; grid-column: 1; }
 .sch-g-row { grid-column: 1; display: flex; flex-direction: column; justify-content: center; font-variant-numeric: tabular-nums; }
@@ -43,7 +43,7 @@
 .sch-g-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .sch-g-cell .sch-lesson { flex: 1; justify-content: center; }
 button.sch-g-add {
-  display: grid; place-items: center; margin: 0; padding: 0; min-height: 0; border-radius: 10px; cursor: pointer;
+  display: grid; place-items: center; margin: 0; padding: 0; min-height: 0; border-radius: min(10px, var(--r-max)); cursor: pointer;
   border: 1px dashed color-mix(in srgb, var(--muted) 40%, var(--border)); background: color-mix(in srgb, var(--surface) 55%, transparent); color: color-mix(in srgb, var(--muted) 45%, transparent); box-shadow: none;
 }
 button.sch-g-add.today { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
@@ -61,12 +61,12 @@ button.sch-g-add svg.i { width: 20px; height: 20px; }
 .sch-free { margin: 0; }
 button.sch-lesson {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: start; width: 100%; min-height: 44px;
-  padding: 8px 10px !important; border-radius: 10px; background: var(--accent-soft) !important; border: 1px solid transparent !important; color: var(--text); box-shadow: none !important;
+  padding: 8px 10px !important; border-radius: min(10px, var(--r-max)); background: var(--accent-soft) !important; border: 1px solid transparent !important; color: var(--text); box-shadow: none !important;
 }
 button.sch-lesson:hover { border-color: var(--accent) !important; }
 .sch-lesson b { font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
 .sch-lesson small { font-size: 0.78rem; }
-.sch-time { font-size: 0.78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sch-time { font-size: 0.78rem; font-weight: min(800, var(--w-max)); color: var(--accent); font-variant-numeric: tabular-nums; }
 
 /* obrazci in predogled uvoza */
 .sch-form h2, .sch-preview h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; }
@@ -89,7 +89,7 @@ button.sch-lesson:hover { border-color: var(--accent) !important; }
 .sch-card-x { color: var(--muted); }
 button.sch-card-head { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 !important; min-height: 40px; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--muted); }
 .sch-chips { flex-wrap: wrap; }
-.sch-chip { border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 0.9rem; white-space: nowrap; background: var(--surface); }
+.sch-chip { border: 1.5px solid var(--border); border-radius: min(999px, var(--r-max)); padding: 6px 12px; font-size: 0.9rem; white-space: nowrap; background: var(--surface); }
 .sch-chip b { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 2px; }
 .sch-chip.next { border-color: var(--accent); background: var(--accent-soft); }
 .sch-chip.next b { color: var(--accent); }
@@ -97,7 +97,7 @@ button.sch-card-head { display: flex; align-items: center; justify-content: spac
 .sch-next { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.92rem; }
 .sch-next svg.i { width: 16px; height: 16px; flex: none; }
 .sch-remind-row { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1.5px solid var(--accent); }
-.sch-remind-row .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface); color: var(--accent); }
+.sch-remind-row .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: min(12px, var(--r-max)); background: var(--surface); color: var(--accent); }
 .sch-remind-row p { margin: 2px 0 0; font-size: 0.88rem; }
 
 .sch-group-pick { margin: 10px 0 6px; }
@@ -143,7 +143,7 @@ button.sch-lesson { justify-content: flex-start; }
 .stage-exams-box { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--border); }
 .stage-exams { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .stage-exams li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.stage-exams .se-name { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.stage-exams .se-name { font-weight: min(700, var(--w-max)); min-width: 0; overflow-wrap: anywhere; }
 .stage-exams .se-when { flex: none; color: var(--muted); font-weight: 600; font-size: 0.9rem; }
 .stage-note { margin: 0; font-size: 0.92rem; }
 .stage-exams-box > button.secondary { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px !important; }

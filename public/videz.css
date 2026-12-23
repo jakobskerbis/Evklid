@@ -1,0 +1,93 @@
+/* Slog Čist – videz »Elementi« (docs/oblikovanje.md). Po barvni izdaji Evklidovih Elementov (Oliver Byrne, 1847):
+   ploskve v modri, rdeči, rumeni in črni, ostri vogali, brez prelivov in senc. Barve in pisave so v style.css (:root);
+   tu so samo oblike. Naložen je zadnji. Igriv in zgodovinski slogi teh pravil nimajo. Stran brez theme.js (javne strani)
+   nima data-style in dobi ta videz. Barve --lik-* so samo za like, nikoli za besedilo ali edini nosilec pomena. */
+
+/* Števke so povsod iz Josta: Atkinson ima prečrtano ničlo, ki bi jo učenec bral kot prazno množico (∅). */
+@font-face {
+  font-family: "Evklid stevke"; font-weight: 100 900; font-display: swap; unicode-range: U+30-39;
+  src: url("/vendor/jost/files/jost-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ---------- pisava ---------- */
+:root:not([data-style="igriv"], [data-era]) h1, :root:not([data-style="igriv"], [data-era]) h2, :root:not([data-style="igriv"], [data-era]) .unit-title h2, :root:not([data-style="igriv"], [data-era]) .brand-name, :root:not([data-style="igriv"], [data-era]) .auth-brand .brand-name, :root:not([data-style="igriv"], [data-era]) .auth-brand .brand-name span, :root:not([data-style="igriv"], [data-era]) .stats-row b, :root:not([data-style="igriv"], [data-era]) .ring > *,
+:root:not([data-style="igriv"], [data-era]) .big-num, :root:not([data-style="igriv"], [data-era]) dialog h2, :root:not([data-style="igriv"], [data-era]) .land-hero h1 { font-family: var(--font-naslov); font-weight: 600; letter-spacing: -0.005em; }
+:where(:root:not([data-style="igriv"], [data-era])) h1 { font-size: clamp(1.7rem, 1.45rem + 0.9vw, 2.2rem); line-height: 1.15; }
+:where(:root:not([data-style="igriv"], [data-era])) .land-hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.015em; }
+:where(:root:not([data-style="igriv"], [data-era])) .hero h2 { font-size: 1.45rem; line-height: 1.2; }
+:where(:root:not([data-style="igriv"], [data-era])) .unit-title h2 { font-size: 1.3rem; line-height: 1.2; }
+:root:not([data-style="igriv"], [data-era]) .stats-row b { font-size: 1.6rem; line-height: 1.15; }
+:root:not([data-style="igriv"], [data-era]) .brand { font-size: 1.4rem; letter-spacing: 0; }
+:root:not([data-style="igriv"], [data-era]) .brand-name span { color: inherit; }
+:root:not([data-style="igriv"], [data-era]) .ring { font-size: 0.86rem; }
+:root:not([data-style="igriv"], [data-era]) :is(.node-sub, .m-sub, .stats-row span, .legend, .sub, .muted) { font-weight: 450; }
+
+/* ---------- ikone: črta z ravnimi konci; ploskev pod njo je kot barvni odtis malo zamaknjena ---------- */
+:root:not([data-style="igriv"], [data-era]) svg.i { stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 3; }
+:root:not([data-style="igriv"], [data-era]) svg.i .i2 { transform: translate(1.7px, 1.7px); }
+:root:not([data-style="igriv"], [data-era]) :is(.tab.active, .ic, .land-ic, .lc-ic, .stat-ic, .session-icon, .set-row-ic) svg.i .i2 { fill: var(--ik2, var(--lik-z)); }
+:root:not([data-style="igriv"], [data-era]) :is(.modes, .list-row, .set-grp-head, .subj-sw-btn, .qs-row) .ic,
+:root:not([data-style="igriv"], [data-era]) :is(.lab-card-head .ic, .lc-ic, .session-icon), :root:not([data-style="igriv"], [data-era]) .land-ic { background: none; color: var(--text); border-radius: 0; }
+:root:not([data-style="igriv"], [data-era]) :is(.modes, .list-row, .set-grp-head) .ic svg.i, :root:not([data-style="igriv"], [data-era]) :is(.lab-card-head .ic, .lc-ic, .session-icon) svg.i, :root:not([data-style="igriv"], [data-era]) .land-ic svg { width: 30px; height: 30px; stroke-width: 1.6; }
+:root:not([data-style="igriv"], [data-era]) .modes button:nth-child(4n + 2) .ic, :root:not([data-style="igriv"], [data-era]) .list-row:nth-child(4n + 2) .ic, :root:not([data-style="igriv"], [data-era]) .land-grid > :nth-child(3n + 2) .land-ic { --ik2: var(--lik-r); }
+:root:not([data-style="igriv"], [data-era]) .modes button:nth-child(4n + 3) .ic, :root:not([data-style="igriv"], [data-era]) .list-row:nth-child(4n + 3) .ic, :root:not([data-style="igriv"], [data-era]) .land-grid > :nth-child(3n + 3) .land-ic { --ik2: color-mix(in srgb, var(--lik-m) 55%, var(--surface)); }
+:root:not([data-style="igriv"], [data-era]) .modes button:nth-child(4n) .ic, :root:not([data-style="igriv"], [data-era]) .list-row:nth-child(4n) .ic { --ik2: var(--lik-z); }
+
+/* ---------- vrstica in zavihki ---------- */
+:root:not([data-style="igriv"], [data-era]) .logo { border-radius: 0; }
+:root:not([data-style="igriv"], [data-era]) .topbar .tab { position: relative; border-radius: var(--r-max); }
+:root:not([data-style="igriv"], [data-era]) .topbar .tab.active { background: none; color: var(--accent); }
+:root:not([data-style="igriv"], [data-era]) .topbar .tab.active::after { content: ""; position: absolute; inset-inline: 10px; bottom: -4px; height: 3px; background: var(--accent); }
+:root:not([data-style="igriv"], [data-era]) .topbar .tab.active svg.i { color: var(--text); }
+:root:not([data-style="igriv"], [data-era]) .tabbar .tab { position: relative; border-radius: 0; }
+:root:not([data-style="igriv"], [data-era]) .tabbar .tab.active svg.i { background: none; color: var(--text); }
+:root:not([data-style="igriv"], [data-era]) .tabbar .tab.active::before { content: ""; position: absolute; inset-inline: 14%; top: -7px; height: 3px; background: var(--accent); }
+
+/* ---------- kartica dneva (modra ploskev, lik iz Elementov I.47) ---------- */
+:root:not([data-style="igriv"], [data-era]) .hero { position: relative; overflow: hidden; border: 0; background: var(--hero-a); }
+:root:not([data-style="igriv"], [data-era]) .hero::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-end: 0; width: 48px; height: 48px; background: radial-gradient(circle at 100% 0, var(--lik-z) 47.5px, transparent 48px); pointer-events: none; }
+:root[dir="rtl"]:not([data-style="igriv"], [data-era]) .hero::after { background: radial-gradient(circle at 0 0, var(--lik-z) 47.5px, transparent 48px); }
+:root:not([data-style="igriv"], [data-era]) .hero > :not(.hero-icon) { position: relative; z-index: 1; }
+:root:not([data-style="igriv"], [data-era]) .hero-text { padding-inline-end: 22px; }
+:root:not([data-style="igriv"], [data-era]) .hero-icon { width: 76px; height: 76px; margin: -4px 0; border-radius: 0; background: url("/elementi/pitagora.svg") center / contain no-repeat; }
+:root:not([data-style="igriv"], [data-era]) .hero-icon svg.i { display: none; }
+
+/* ---------- učna pot ---------- */
+:root:not([data-style="igriv"], [data-era]) .unit { border-top: 3px solid var(--lik-c); }
+:root:not([data-style="igriv"], [data-era]) .ring::before { inset: 8px; }
+:root:not([data-style="igriv"], [data-era]) .path::before { width: 2px; inset-inline-start: 26px; border-radius: 0; background: var(--border); }
+:root:not([data-style="igriv"], [data-era]) .node { border-radius: var(--r-max); }
+:root:not([data-style="igriv"], [data-era]) .node.new .node-dot { border-width: 0; box-shadow: inset 0 0 0 2px var(--border); color: var(--muted); }
+:root:not([data-style="igriv"], [data-era]) .node.current .node-dot { box-shadow: none; }
+
+/* ---------- izbira: izbrani del je črn (v temni temi svetel) ---------- */
+:root:not([data-style="igriv"], [data-era]) .seg { background: var(--surface); border: 1px solid var(--border); padding: 3px; }
+:root:not([data-style="igriv"], [data-era]) .seg > button { border-radius: 4px !important; }
+:root:not([data-style="igriv"], [data-era]) .seg > button.active { background: var(--text) !important; color: var(--surface); box-shadow: none; }
+:root:not([data-style="igriv"], [data-era]) .seg > button.active svg.i { color: inherit; }
+:root:not([data-style="igriv"], [data-era]) .chip-row > :is(a, button).active { background: var(--text) !important; border-color: var(--text) !important; color: var(--surface); }
+:root:not([data-style="igriv"], [data-era]) .chip-row > :is(a, button).active :is(svg.i, .muted, small) { color: inherit; }
+
+/* ---------- klepet ---------- */
+:root:not([data-style="igriv"], [data-era]) .tutor-avatar, :root:not([data-style="igriv"], [data-era]) .msg.assistant::before { border-radius: 0; background: url("/elementi/instruktor.svg") center / cover no-repeat; }
+:root:not([data-style="igriv"], [data-era]) .tutor-avatar svg.i { visibility: hidden; }
+:root:not([data-style="igriv"], [data-era]) .tutor-avatar.big { border-radius: 0; box-shadow: none; width: 72px; height: 72px; }
+:root:not([data-style="igriv"], [data-era]) .msg.assistant::after { content: none; }
+:root:not([data-style="igriv"], [data-era]) .msg { border-radius: var(--radius); }
+:root:not([data-style="igriv"], [data-era]) .msg.user { border-end-end-radius: 0; font-weight: 500; }
+:root:not([data-style="igriv"], [data-era]) .msg.assistant { border-end-start-radius: 0; }
+
+/* ---------- vstopna stran in prijava ---------- */
+:root:not([data-style="igriv"], [data-era]) .auth-brand { background: var(--hero-a) url("/elementi/kompozicija.svg") right bottom / auto 62% no-repeat; justify-content: flex-start; }
+:root:not([data-style="igriv"], [data-era]) .auth-brand .logo { border-radius: 0; background: none; width: 64px; height: 64px; }
+:root:not([data-style="igriv"], [data-era]) .land-hero { position: relative; overflow: hidden; background: var(--hero-a) url("/elementi/kompozicija.svg") right bottom / auto min(100%, 62vw) no-repeat; }
+:root:not([data-style="igriv"], [data-era]) .land-demo { box-shadow: none; border: 1px solid #111a22; }
+:root:not([data-style="igriv"], [data-era]) .land-gar { background: var(--surface); border-color: var(--border); border-inline-start: 6px solid var(--lik-z); }
+:root:not([data-style="igriv"], [data-era]) .land-gar-ic { background: none; color: var(--text); }
+:root:not([data-style="igriv"], [data-era]) .mkt-name { font-family: var(--font-naslov); font-weight: 600; font-size: 1.4rem; }
+:root:not([data-style="igriv"], [data-era]) .mkt-name span { color: inherit; }
+/* Javne strani nimajo primera pogovora ob naslovu: lik je pod besedilom, na širokem zaslonu desno od njega. */
+@media (max-width: 999px) { :root:not([data-style="igriv"], [data-era]) .about .land-hero { padding-bottom: 172px; background-size: auto 150px; } }
+@media (min-width: 1000px) { :root:not([data-style="igriv"], [data-era]) .about .land-hero-text { max-width: 66%; } }
+:root:not([data-style="igriv"], [data-era]) { accent-color: var(--accent); }
+html.lite:not([data-style="igriv"], [data-era]) { --font-naslov: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; } /* lahki način: brez spletnih pisav */

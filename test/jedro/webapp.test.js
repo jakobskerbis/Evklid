@@ -78,7 +78,7 @@ test("manifest in povezava za Google Play sta dostopna brez gesla", () =>
 test("manifest: barva sistemske vrstice sledi slogu (?barva=, ?ozadje=), neveljavne vrednosti zavrne", async () => {
   const m = manifest("sl");
   assert.equal(m.theme_color, "#ffffff"); // privzeti slog »čist«, ne več modra
-  assert.equal(m.background_color, "#f6f7f9");
+  assert.equal(m.background_color, "#f0f3f5");
   assert.equal(manifest("sl", { barva: "#EAD8BD", ozadje: "#f3ead8" }).theme_color, "#ead8bd");
   assert.equal(manifest("sl", { barva: "red;}", ozadje: ["#000000"] }).theme_color, "#ffffff");
   await withServer(async (base) => {

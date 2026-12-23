@@ -7,18 +7,18 @@
 .contest-head p { margin: 4px 0 0; }
 .contest-card > button.primary { align-self: flex-start; }
 .contest-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.contest-history li { display: grid; grid-template-columns: 7.5em 4.5em 1fr; align-items: center; gap: 10px; font-weight: 700; font-size: 0.92rem; }
-.contest-history .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.contest-history .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #ffd166); border-radius: 99px; }
+.contest-history li { display: grid; grid-template-columns: 7.5em 4.5em 1fr; align-items: center; gap: 10px; font-weight: min(700, var(--w-max)); font-size: 0.92rem; }
+.contest-history .bar { height: 8px; border-radius: min(99px, var(--r-max)); background: var(--surface-2); overflow: hidden; }
+.contest-history .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #ffd166); border-radius: min(99px, var(--r-max)); }
 .comp-topics-title { margin: 22px 0 4px; font-size: 1.2rem; }
 
 /* med tekmovanjem */
-.contest-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 8px 0; margin-top: -6px; background: var(--bg); font-size: 0.86rem; font-weight: 700; }
+.contest-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 8px 0; margin-top: -6px; background: var(--bg); font-size: 0.86rem; font-weight: min(700, var(--w-max)); }
 .comp-hero .hero-icon svg.i { fill: none; }
-.contest-timer { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 900; font-variant-numeric: tabular-nums; font-size: 1.05rem; flex: none; }
+.contest-timer { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: min(999px, var(--r-max)); background: var(--accent-soft); color: var(--accent); font-weight: min(900, var(--w-max)); font-variant-numeric: tabular-nums; font-size: 1.05rem; flex: none; }
 .contest-timer.warn { background: var(--danger-bg); color: var(--danger); }
 .contest-bar > .muted { flex: 1; min-width: 0; line-height: 1.3; }
-.contest-count { flex: none; font-variant-numeric: tabular-nums; font-weight: 900; color: var(--muted); }
+.contest-count { flex: none; font-variant-numeric: tabular-nums; font-weight: min(900, var(--w-max)); color: var(--muted); }
 /* Telefon med testom (j 2026-11-15): ob pomiku navzdol se zgornja vrstica skrije in timer se pripne čisto na vrh;
    ob pomiku navzgor se vrstica vrne (app.js → glavaMedTestom). */
 @media (max-width: 760px), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
@@ -26,14 +26,14 @@
   body.glava-skrita .topbar { margin-top: calc(-1 * var(--glava-h, 64px)); }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 760px), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) { .topbar { transition: none; } }
-.pts { font-size: 0.8rem; font-weight: 800; color: #8a5a00; background: color-mix(in srgb, var(--gold) 22%, transparent); padding: 3px 10px; border-radius: 999px; }
+.pts { font-size: 0.8rem; font-weight: min(800, var(--w-max)); color: #8a5a00; background: color-mix(in srgb, var(--gold) 22%, transparent); padding: 3px 10px; border-radius: min(999px, var(--r-max)); }
 .dark .pts { color: #ffd27a; }
 .contest-actions .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; text-align: start; }
 .contest-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
 
 /* pregled po tekmovanju */
 .review-item { padding: 0; margin-top: 10px; overflow: hidden; }
-.review-item summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; font-weight: 800; list-style: none; }
+.review-item summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; font-weight: min(800, var(--w-max)); list-style: none; }
 .review-item summary::-webkit-details-marker { display: none; }
 .review-item[open] summary { border-bottom: 1px solid var(--border); }
 .review-item > :not(summary) { margin-left: 16px; margin-right: 16px; }
@@ -47,7 +47,7 @@
 
 /* Rezultat tekmovanja: točke se preštejejo, vrstica se napolni, naloge pridrsijo ena za drugo. */
 .score-line .count-up { display: inline-block; min-width: 1.2em; font-variant-numeric: tabular-nums; color: var(--accent); }
-.score-bar { height: 12px; max-width: 360px; margin: 6px auto 12px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.score-bar { height: 12px; max-width: 360px; margin: 6px auto 12px; border-radius: min(99px, var(--r-max)); background: var(--surface-2); overflow: hidden; }
 .score-bar > div { height: 100%; width: var(--pct); border-radius: inherit; background: linear-gradient(90deg, var(--hero-a), var(--hero-b)); transform-origin: left; animation: bar-fill 1s cubic-bezier(.2, .8, .2, 1) 0.15s both; }
 @keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .result .result-icon { animation: pop 0.5s ease, wiggle 0.8s ease 0.5s; }
@@ -106,7 +106,7 @@
 .er-text h2 { margin: 2px 0 0; font-size: 1.15rem; }
 .er-text p { margin: 4px 0 0; }
 .er-date { border-top: 1px solid var(--border); padding-top: 12px; }
-.er-when { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; color: var(--warm); font-weight: 700; }
+.er-when { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0; color: var(--warm); font-weight: min(700, var(--w-max)); }
 .er-when svg.i { flex: none; }
 .er-when span { color: var(--text); }
 .er-when .text-btn { margin-inline-start: auto; }
@@ -257,7 +257,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op-chs { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .op-chs li { margin: 0; }
 .op .op-ch { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 12px; text-align: start; font-size: 1rem; font-weight: 400; color: var(--text); box-shadow: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.op-ch-l { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); font-weight: 700; }
+.op-ch-l { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); font-weight: min(700, var(--w-max)); }
 .op-ch-t { flex: 1; min-width: 0; }
 .op-ch-t > :first-child { margin-top: 0; }
 .op-ch-t > :last-child { margin-bottom: 0; }
@@ -273,7 +273,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op .op-ch.narobe { border-color: var(--danger); background: var(--danger-bg); }
 .op .op-ch.narobe .op-ch-l { background: var(--danger); border-color: var(--danger); color: var(--surface); }
 .op .op-ch.narobe .op-ch-z { color: var(--danger); }
-.op-izid { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 700; color: var(--muted); }
+.op-izid { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: min(700, var(--w-max)); color: var(--muted); }
 .op-izid.prav { color: var(--ok); }
 .op-izid.narobe { color: var(--danger); }
 .op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
@@ -290,7 +290,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op th, .op td { border: 1px solid var(--border); padding: 4px 8px; text-align: center; }
 
 /* Poskusni izpit na naši poli (public/our-paper.js openExamSim) in Tvoje poskusne pole (public/vadnica.js simsHtml). */
-.op-timer { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); unicode-bidi: isolate; }
+.op-timer { font-weight: min(700, var(--w-max)); font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 4px 10px; border-radius: min(99px, var(--r-max)); background: var(--accent-soft); unicode-bidi: isolate; }
 .op-timer.low { background: var(--danger-bg); color: var(--danger); }
 .op-timeup { background: var(--surface-2); }
 .op-sim-polas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
@@ -302,7 +302,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op-sim-end p { margin: 0; text-align: center; }
 .op-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .op-pick > span { font-weight: 600; margin-inline-end: 4px; }
-.op-pt { min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+.op-pt { min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: min(700, var(--w-max)); font-variant-numeric: tabular-nums; cursor: pointer; }
 .op-pt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .op-pt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .op-sim-result { display: flex; align-items: center; gap: 16px; margin: 0; }
@@ -310,8 +310,8 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .op-sim-result p { margin: 0; }
 .op-sim-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .op-sim-topics li { display: grid; grid-template-columns: minmax(0, 1fr) 6em auto auto; align-items: center; gap: 10px; }
-.op-sim-topics .bar, .sim-row .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.op-sim-topics .bar i, .sim-row .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.op-sim-topics .bar, .sim-row .bar { height: 8px; border-radius: min(99px, var(--r-max)); background: var(--surface-2); overflow: hidden; }
+.op-sim-topics .bar i, .sim-row .bar i { display: block; height: 100%; background: var(--accent); border-radius: min(99px, var(--r-max)); }
 .op-sim-topics b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .op-sim-topics button, .sim-weak button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
 @media (max-width: 560px) {
