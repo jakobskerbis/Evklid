@@ -187,7 +187,8 @@ function parseScientific(input, ans = null) {
 const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
 function constNode(n) {
   if (!n || typeof n !== "object") return true;
-  if (n.k === "var") return false;
+  // Vsota, produkt in integral (»∑«, »∫«) niso zapis števila: odgovor je število, ne postopek.
+  if (["var", "sum", "int", "der", "nder", "list"].includes(n.k)) return false;
   if (n.k === "const") return n.name === "π" || n.name === "pi" || n.name === "e";
   return Object.values(n).every((v) => (Array.isArray(v) ? v.every(constNode) : typeof v !== "object" || constNode(v)));
 }
@@ -706,7 +707,10 @@ function constVal(n) {
   n = ungrp(n);
   if (!n) return null;
   if (n.k === "num") return n.v;
-  if (n.k === "neg") return constVal(n.a) === null ? null : -constVal(n.a);
+  if (n.k === "neg") {
+    const v = constVal(n.a);
+    return v === null ? null : -v;
+  }
   if (n.k === "*" || n.k === "/") {
     const a = constVal(n.a);
     const b = constVal(n.b);
