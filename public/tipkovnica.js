@@ -82,7 +82,7 @@ const visible = (el) => !!el && el.isConnected && el.getClientRects().length > 0
 
 // Polje dobi našo tipkovnico samo od sebe (dotik, nastavitev, ni »svoje« tipkovnice, ni telefonove za to polje).
 const isOwn = (f) => !!configFor(f).own || !!f.closest("[data-kb-own]");
-function autoEligible(f) {
+export function autoEligible(f) {
   if (!f || !touch() || f === S.sys || isOwn(f)) return false;
   const cfg = configFor(f);
   return usesOwnKeyboard(f, prefs.mode, { math: !!cfg.math, inputmode: orig(f) });
