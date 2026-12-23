@@ -370,13 +370,16 @@ example := (projekcija 1 one_pos).le
 
 test("zasenčeno ime izreka: let/have/obtain/set, fun in veja v match, ne pa navadna raba", () => {
   const da = ["let t := 1", "have t : P := h", "have\n  t := h", "obtain t := h", "set t := x", "let rec t := 1", "let rec @t := 1", "have @t := h", "fun t => t",
-    "λ t => t", "fun x t y => x", "fun (t : ℝ) => t", "fun t\n  => t", "match x with\n| t => 1", "| .some t => t", "a = b ∧ fun t => t"];
+    "λ t => t", "fun x t y => x", "fun (t : ℝ) => t", "fun t\n  => t", "match x with\n| t => 1", "| .some t => t", "a = b ∧ fun t => t", "fun x\n  t => x", "obtain rec t := h"];
   const ne = ["t 1 h", "exact t h", "have h := t 1", "let x := t", "outlet t", "haves t", "x.let t", "let t' := 1", "let tt := 1", "have h.t := 1", "fun x => t x",
-    "fun x = t => 1", "myfun t => 1", "fun a.t => 1", "| x => t 1", "| t | x => 1", "| x = t => 1", "let rect t", "recs t", "fun t = x", "let 𝓝t := 1", "fun 𝓝t => 1", ""];
+    "fun x = t => 1", "myfun t => 1", "fun a.t => 1", "| x => t 1", "| t | x => 1", "| x = t => 1", "let rect t", "recs t", "fun t = x", "let 𝓝t := 1", "fun 𝓝t => 1", "letrec t := 1", "preobtain t := h", ""];
   for (const k of da) assert.equal(zasenci(k, "t"), true, JSON.stringify(k));
   for (const k of ne) assert.equal(zasenci(k, "t"), false, JSON.stringify(k));
   assert.equal(zasenci("let a.b := 1", "a.b"), true);
   assert.equal(zasenci("let axb := 1", "a.b"), false, "pika v imenu je dobesedna");
+  assert.equal(zasenci("let h? := 1", "h?"), true);
+  assert.equal(zasenci("| a|b => 1", "a|b"), true);
+  assert.equal(zasenci("t = 1", ""), false, "prazno ime");
 });
 
 test("»_izpolnljivo« je izvzet le, če je priča za svoj izrek (ga uporabi, brez lastnih predpostavk)", () => {

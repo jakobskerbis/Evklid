@@ -363,7 +363,7 @@ function konecImena(koda, i, ime) {
   re.lastIndex = i;
   return re.test(koda);
 }
-/** Ali je pred mestom i »let«, »have«, »obtain« ali »set« (lahko še »rec« in »@«). */
+/** Ali je pred mestom i »let«, »have«, »obtain« ali »set« (lahko še »rec« in »@«). Okno 8 = »obtain« in znak pred njim (do 2 enoti). */
 function poVezavi(koda, i) {
   const presledki = (k) => {
     while (k > 0 && /\s/.test(koda[k - 1])) k--;
@@ -381,6 +381,7 @@ function poVezavi(koda, i) {
 /** Ali koda ime izreka na novo veže (»let t := …«, »have t …«, »fun t =>«, »| t =>« v »match«): tedaj pojavitev ni izrek.
  * Pregleda samo okolico pojavitev imena (ne cele kode za vsako ime), da preverjanje vseh lekcij ostane hitro. */
 export function zasenci(koda, ime) {
+  if (!ime) return false;
   for (let i = koda.indexOf(ime); i >= 0; i = koda.indexOf(ime, i + 1)) {
     if (!konecImena(koda, i, ime)) continue;
     if (poVezavi(koda, i)) return true;
@@ -390,7 +391,7 @@ export function zasenci(koda, ime) {
     if (enacaj < 0 || koda[enacaj + 1] !== ">") continue;
     const pred = koda.slice(i > 0 ? koda.lastIndexOf("=", i - 1) + 1 : 0, i);
     if (RE_FUN.test(pred)) return true;
-    if (pred.includes("|") && !koda.slice(i, enacaj).includes("|")) return true;
+    if (pred.includes("|") && !koda.slice(i + ime.length, enacaj).includes("|")) return true;
   }
   return false;
 }
