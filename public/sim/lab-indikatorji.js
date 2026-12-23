@@ -4,7 +4,7 @@ import { h, s, svgBox, select, segmented, button, toggle, layout, label, stage a
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed } from "./lab.js";
 import { fotoPoskus, risiDokaz, OKNA_DOKAZ } from "./foto.js";
 import { risiPh, OKNA_PH, zaslonPh } from "./foto-ph.js";
-import { risiSlina, posodobiSlino, OKNA_SLINA } from "./foto-slina.js";
+import { risiSlina, posodobiSlino, OKNA_SLINA, VISINA_SLINA } from "./foto-slina.js";
 import {
   PhBench, PH_VZORCI, PAPIR, zeljePas, razvrstitevOk, SKUPINE, DokazBench, ZIVILA, PRESKUSI,
   SlinaBench, EPRUVETE, JOD_STOPNJE, POENOSTAVITVE_INDIKATORJI,
@@ -482,6 +482,7 @@ export function labSlina(el) {
     const st = { slina: !!B.tubes, skrob: B.skrob, S: B.tubes?.map((u) => u.S), kapljice: spots, t: B.t, napisi: EPRUVETE.map((e) => KRAT_EP[e.id]) };
     if (foto.pripravljen && posodobiSlino(svg, st)) return;
     svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${W} ${foto.pripravljen ? VISINA_SLINA : H}`); // fotografija je višja: epruvete in povečana ploščica
     if (foto.risi((o, meta) => risiSlina(o, meta, st))) return;
     s("line", { x1: 0, y1: 150, x2: W, y2: 150, class: "lab-tit-bench" }, svg);
     const bath = { 0: "rgb(225 240 252 / 0.8)", 20: "rgb(205 225 240 / 0.6)", 37: "rgb(247 214 190 / 0.6)", 70: "rgb(247 180 150 / 0.7)" };

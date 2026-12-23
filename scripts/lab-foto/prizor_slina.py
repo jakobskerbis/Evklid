@@ -1,7 +1,8 @@
 # Fotorealistični laboratorij: prizor poskusa lab-slina (amilaza iz sline razgrajuje škrob). Registriran v
 # lab_prizori.PRIZORI. Na pultu: šest čaš 100 mL z vodo (kopeli; v prvi je led), v vsaki alkoholni termometer in
-# epruveta 16 × 160 mm s škrobovico, naslonjena na zadnji rob čaše; spredaj porcelanasta ploščica s šestimi
-# vdolbinami in kapljicami jodovice, kapalka in štoparica, desno zadaj kapalna steklenička z jodovico.
+# epruveta 16 × 160 mm s škrobovico, naslonjena na zadnji rob čaše; desno štoparica in kapalna steklenička z jodovico.
+# Pred čašami (tik pod spodnjim robom okna »slina«) leži porcelanasta ploščica s šestimi vdolbinami v vrsti in ob njej
+# kapalka; okno »ploscica« ju pokaže od bliže in bolj od zgoraj, vsaka vdolbina je točno pod svojo epruveto.
 # Iz modela (public/sim/lab-model-indikatorji.js, public/sim/foto-slina.js) aplikacija doda: motnost škrobovice
 # (prelivanje med izrisi s 0, 1 in 5 % škroba), barvo vsake kapljice (Beer–Lambert) in čas na štoparici.
 import math
@@ -15,16 +16,18 @@ from prizor_prevodnost import prozorne_sence
 
 KAMERA = 33.0                                   # ° nad vodoravnico
 TEMPERATURE = (0, 20, 37, 37, 70, 37)           # °C, vrstni red EPRUVETE v modelu
-X = [-190.0 + 58.0 * i for i in range(6)]       # osi čaš
+X = [-182.0 + 58.0 * i for i in range(6)]       # osi čaš
 V_PREJ, V_POTEM = 5.0, 6.0                      # mL: 5 mL škrobovice, nato + 1 mL razredčene sline
 GLADINA_K = 50.0                                # mm vode nad notranjim dnom kopeli (~90 mL)
-MU = 0.09                                      # sipanje 1 % škrobovice [1/mm] (ocena: v epruveti vidno motna)
-# Ploščica: vdolbina Ø 21 × 7 mm (Flinn Scientific, Spot Plates Porcelain); zunanje mere kot plošča
-# 112 × 92 mm (Fisherbrand); razporeditev s 6 vdolbinami (3 × 2) in razmik sta oceni.
-PLOSCICA = dict(sirina=112.0, globina=92.0, visina=12.0, vdolbina=21.0, globinaVdolbine=7.0, razmikX=35.0, razmikY=44.0)
+MU = 0.13                                      # sipanje 1 % škrobovice [1/mm] (ocena: v epruveti vidno motna)
+# Ploščica: vdolbina Ø 21 × 7 mm (Flinn Scientific, Spot Plates Porcelain). Kataloške ploščice imajo vdolbine v več
+# vrstah (npr. 3 × 4); ena vrsta s šestimi, zunanje mere in razmik so ocena, da je vsaka vdolbina pod svojo epruveto.
+MERILO, MERILO_P = 0.9, 1.7                     # enot risbe na mm v oknih »slina« in »ploscica«
+KAMERA_P = 60.0                                 # ° nad vodoravnico, okno »ploscica«
+PLOSCICA = dict(sirina=186.0, globina=41.0, visina=12.0, vdolbina=21.0, globinaVdolbine=7.0, razmikX=round(58.0 * MERILO / MERILO_P, 4))
 V_KAPLJA = 0.6                                  # mL v vdolbini: nekaj kapljic jodovice in vzorec (ocena)
-PX, PY = -104.0, -122.0                          # sredina ploščice
-TERMO = dict(d=6.0, l=156.0, nic=52.0, mmNaK=0.85)   # alkoholni termometer: 0 °C 52 mm od konca bučke (ocena)
+PX, PY = X[0] + 145.0, -122.0                          # sredina ploščice
+TERMO = dict(d=4.6, l=140.0, nic=50.0, mmNaK=0.8)    # tanek alkoholni termometer: 0 °C 50 mm od konca bučke (ocena)
 LCD = (46.0, 20.0)
 Z0 = 2.0                                        # debelina temne silikonske podloge pod čašami (motnost je na njej vidna)
 
@@ -202,17 +205,17 @@ def kos_ledu(ime, a, b, c, kje, zasuk, z_gl, zb):
 
 
 def termometer(ime, T, spodaj, smer, zb):
-    """Alkoholni termometer z belim ozadjem: steklena palica Ø 6 mm, rdeč stolpec sega do temperature kopeli."""
+    """Tanek alkoholni termometer: polprosojna steklena palica, rdeč stolpec sega do temperature kopeli."""
     D = TERMO
     r = D["d"] / 2
     q = mathutils.Vector((0, 0, 1)).rotation_difference(mathutils.Vector(smer).normalized()).to_matrix().to_4x4()
     # zasuk okoli osi, da rdeči stolpec gleda proti kameri
     M4 = mathutils.Matrix.Translation(mathutils.Vector(spodaj) * MM) @ q
-    bela = snov("termo-belo", (0.88, 0.88, 0.86), 0.12, lak=0.8)
+    bela = snov("termo-steklo", (0.80, 0.83, 0.84), 0.10, prosojnost=0.7, ior=1.25)
     rdeca = snov("termo-rdece", (0.62, 0.015, 0.02), 0.25, lak=0.8)
     crna = snov("termo-crno", (0.05, 0.05, 0.06), 0.5)
     deli = [vrtenina(ime, [(0, 9), (r, 9), (r, D["l"] - 1), (r - 1, D["l"]), (0, D["l"])], bela, 40, zb),
-            vrtenina(ime + "-bucka", [(0, 0), (1.4, 0.4), (2.4, 1.6), (2.7, 3.2), (2.7, 7.5), (2.0, 9.2), (0, 9.4)], rdeca, 32, zb)]
+            vrtenina(ime + "-bucka", [(0, 0), (1.2, 0.4), (2.0, 1.6), (2.3, 3.2), (2.3, 7.5), (1.8, 9.2), (0, 9.4)], rdeca, 32, zb)]
     vrh = D["nic"] + D["mmNaK"] * T
 
     def trak(im, z0, z1, pol, dr, mat, kot=-math.pi / 2):
@@ -222,7 +225,7 @@ def termometer(ime, T, spodaj, smer, zb):
             bm.faces.new([bm.verts.new((rr * math.cos(a), rr * math.sin(a), z * MM)) for a, z in ((a0, z0), (a1, z0), (a1, z1), (a0, z1))])
         me = bpy.data.meshes.new(im); bm.to_mesh(me); bm.free()
         return predmet(im, me, mat, zb)
-    deli.append(trak(ime + "-stolpec", 9, vrh, 0.30, 0.04, rdeca))
+    deli.append(trak(ime + "-stolpec", 9, vrh, 0.42, 0.04, rdeca))
     for C in range(-10, 111, 2):
         z = D["nic"] + D["mmNaK"] * C
         if z < D["l"] - 6:
@@ -238,9 +241,9 @@ def ploscica(zb):
     s_, g_, v_ = P["sirina"], P["globina"], P["visina"]
     rv, gv = P["vdolbina"] / 2, P["globinaVdolbine"]
     Rk = (rv * rv + gv * gv) / (2 * gv)
-    sred = [(PX + (i % 3 - 1) * P["razmikX"], PY + (0.5 - i // 3) * P["razmikY"]) for i in range(6)]
+    sred = [(PX + (i - 2.5) * P["razmikX"], PY) for i in range(6)]
     rob = 1.6                       # zaobljen prehod vdolbine v zgornjo ploskev
-    kor = 0.8
+    kor = 0.5
 
     def z_pri(x, y):
         z = v_
@@ -366,7 +369,7 @@ def kapalka(zb, x, y, kot):
 
 # ---------------------------------------------------------------- prizor
 def slina():
-    """Okno 400 × 238 enot (kot risba), 0,9 enote/mm vodoravno, kamera 33° nad vodoravnico."""
+    """Okni »slina« 400 × 182 (0,9 enote/mm vodoravno, kamera 33°) in »ploscica« 400 × 88 (1,7 enote/mm, kamera 60°)."""
     studio(globina=(-420, 190), kljuc=1.0)
     zb = "stalno"
     # materiali z znanimi imeni (steklo, meja, gladina) nastanejo tu, da jih gradniki lab_modeli dobijo s prozornimi sencami
@@ -381,7 +384,7 @@ def slina():
     YC = -11.0
     L = math.atan((Ri + 0.4 - r / math.cos(0.4) - YC) / (m["h"] - dno - r))   # naslon na zadnji rob čaše
     rnd = random.Random(5)
-    kvader("podloga", 372, 176, Z0, snov("podloga", (0.045, 0.058, 0.068), 0.55, zrnatost=0.35, merilo=1500), zb, (X[0] + 145, 50, 0), posnetje=0.6)
+    kvader("podloga", 360, 150, Z0, snov("podloga", (0.045, 0.058, 0.068), 0.55, zrnatost=0.35, merilo=1500), zb, (X[0] + 138, 37, 0), posnetje=0.6)
     emajl = snov("tisk-bel", (0.9, 0.9, 0.88), 0.5)
     termo, lege, gl = [], [], {}
     for i, (x, T) in enumerate(zip(X, TEMPERATURE)):
@@ -394,33 +397,34 @@ def slina():
         _, g, _, _ = casa(f"kopel{i}", GLADINA_K, zb, (x, 0, Z0), mere=m)
         led = []
         if T == 0:
-            for k, (dx, dy, dz, a, b, c) in enumerate(((-13, -8, -3.5, 7.2, 6.6, 6.4), (2.5, -15.5, -3.0, 6.6, 6.2, 6.2), (15.0, -7.5, -4.2, 6.6, 7.0, 6.6), (-14.2, 8.5, -3.6, 6.2, 6.8, 6.4), (16.5, 8.0, -3.0, 5.8, 6.4, 6.2), (-9.5, -11.0, -17.0, 6.4, 6.0, 6.0), (10.5, -12.0, -17.5, 6.6, 6.2, 5.8))):
+            for k, (dx, dy, dz, a, b, c) in enumerate(((-13, -8, -3.5, 7.2, 6.6, 6.4), (2.5, -15.5, -3.0, 6.6, 6.2, 6.2), (15.0, -7.5, -4.2, 6.6, 7.0, 6.6), (-14.2, 8.5, -3.6, 6.2, 6.8, 6.4), (-9.5, -11.0, -17.0, 6.4, 6.0, 6.0), (10.5, -12.0, -17.5, 6.6, 6.2, 5.8))):
                 led.append((kos_ledu(f"led{k}", a, b, c, (x + dx, dy, ZK + dz), (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 1.5)), ZK, zb), (a, b, c)))
         g.data.materials.clear(); g.data.materials.append(gladina_z_luknjami(f"gladina-kopel{i}", eps[0], led))
-        # termometer: bučka na dnu levo spredaj, naslonjen na levi zadnji rob
-        sp = mathutils.Vector((x - 9.0, -6.0 if T else -2.0, Z0 + dno + 0.6)); zgo = mathutils.Vector((x - Ri * math.cos(0.75) + 2.6, Ri * math.sin(0.75) - 2.6, Z0 + m["h"]))
+        # termometer: desno za epruveto, naslonjen na desni zadnji rob (epruveta ga delno zakrije)
+        sp = mathutils.Vector((x + 13.0, 3.0, Z0 + dno + 0.6)); zgo = mathutils.Vector((x + (Ri - 2.5) * math.cos(0.85), (Ri - 2.5) * math.sin(0.85), Z0 + m["h"]))
         termo.append(termometer(f"termo{i}", T, tuple(sp), tuple(zgo - sp), zb))
         for V in (20, 40, 60, 80):   # približne oznake prostornine
             hh = dno + 0.8 + V * 1000 / (math.pi * Ri ** 2)
-            oznake_vrtenine(f"kopel-crta{i}-{V}", [(hh, m["d"] / 2, 8.0 if V % 40 == 0 else 5.0)], emajl, zb, (x, 0, Z0), sredina=-math.pi / 2 + 0.75)
+            oznake_vrtenine(f"kopel-crta{i}-{V}", [(hh, m["d"] / 2, 8.0 if V % 40 == 0 else 5.0)], emajl, zb, (x, 0, Z0), sredina=-math.pi / 2 - 0.75)
     # gladina 5 in 6 mL: luknja v gladini kopeli je za obe enaka (ista lega epruvete)
-    sred, kap = ploscica(zb)
-    steklenicka(zb, 172.0, 8.0)
-    lcd = stoparica(zb, 160.0, -104.0)
-    kapalka(zb, -28.0, -162.0, math.radians(33))
+    sred, kap = ploscica("ploscica")
+    steklenicka(zb, 184.0, 62.0)
+    lcd = stoparica(zb, 184.0, -22.0)
+    kapalka("ploscica", PX + 87.0, PY + 121.0, math.radians(-75))
     prozorne_sence(["steklo", "meja", "gladina", "steklo-voda", "led", "led-voda"], 0.95)
     bpy.context.view_layer.update()
 
-    P = Pogled("slina", 400, 238, 0.9 * math.cos(math.radians(KAMERA)), (0, 0, 0), (200, 146), visina=KAMERA)
-    pr = P.projekcija
-    osn = ["studio", "pult", "stalno", "kaplje"]
+    P = Pogled("slina", 400, 182, MERILO * math.cos(math.radians(KAMERA)), (0, 0, 0), (200, 146), visina=KAMERA)
+    Q = Pogled("ploscica", 400, 88, MERILO_P, (PX, PY, PLOSCICA["visina"]), (200 + MERILO * (X[0] + 145), 39), visina=KAMERA_P)
+    pr, pq = P.projekcija, Q.projekcija
+    osn = ["studio", "pult", "stalno"]
     # izrez epruvet s tekočino: od dna čaš do gladine 6 mL in robov kopeli (lom prikaže tekočino tudi skozi gladino kopeli)
     a, b = pr((X[0] - m["d"] / 2, 0, 0)), pr((X[-1] + m["d"] / 2, 0, 0))
     ok = (math.floor(a[0] - 2), math.floor(pr((0, 25, m["h"]))[1] - 2), math.ceil(b[0] + 2), math.ceil(pr((0, -25, 0))[1] + 3))
     pw, pg = PLOSCICA["sirina"] / 2, PLOSCICA["globina"] / 2
-    kl, kz = pr((PX - pw, PY + pg, PLOSCICA["visina"])), pr((PX + pw, PY - pg, PLOSCICA["visina"]))
-    kw, kg = PLOSCICA["razmikX"] + 13, PLOSCICA["razmikY"] / 2 + 13   # izrez kapljic: samo vdolbine, znotraj ploščice
-    k1, k2 = pr((PX - kw, PY + kg, PLOSCICA["visina"])), pr((PX + kw, PY - kg, PLOSCICA["visina"]))
+    kl, kz = pq((PX - pw, PY + pg, PLOSCICA["visina"])), pq((PX + pw, PY - pg, PLOSCICA["visina"]))
+    kw, kg = 2.5 * PLOSCICA["razmikX"] + 13, 13   # izrez kapljic: samo vdolbine, znotraj ploščice
+    k1, k2 = pq((PX - kw, PY + kg, PLOSCICA["visina"])), pq((PX + kw, PY - kg, PLOSCICA["visina"]))
     ok_k = (math.floor(k1[0]), math.floor(k1[1]), math.ceil(k2[0]), math.ceil(k2[1]))
     sip = 12   # odbojev sipanja v prostornini
     sloji = [
@@ -429,8 +433,9 @@ def slina():
         dict(ime="slina-6-0", pogled=P, vidno=osn + ["epruvete-6"], izrez=ok, odbojiProstornine=sip),
         dict(ime="slina-6-1", pogled=P, vidno=osn + ["epruvete-6", "skrob6-1"], izrez=ok, odbojiProstornine=sip),
         dict(ime="slina-6-5", pogled=P, vidno=osn + ["epruvete-6", "skrob6-5"], izrez=ok, odbojiProstornine=sip),
-        dict(ime="slina-kaplje-debelina", pogled=P, vidno=["debelina-kaplje"], vrsta="debelina", izrez=ok_k),
-        dict(ime="slina-kaplje-odsev", pogled=P, vidno=["studio", "odsev-kaplje"], izrez=ok_k),
+        dict(ime="slina-ploscica", pogled=Q, vidno=["studio", "pult", "ploscica", "kaplje"]),
+        dict(ime="slina-kaplje-debelina", pogled=Q, vidno=["debelina-kaplje"], vrsta="debelina", izrez=ok_k),
+        dict(ime="slina-kaplje-odsev", pogled=Q, vidno=["studio", "odsev-kaplje"], izrez=ok_k),
     ]
     notr = 2 * ri
     meta = dict(
@@ -440,13 +445,13 @@ def slina():
             epruveteDno=[pr(l.svet((0, 0, 0))) for l in lege], epruveteVrh=[pr(l.svet((0, 0, EPRUVETA["l"]))) for l in lege],
             gladina5=[pr(l.svet((0, 0, t + h5))) for l in lege], gladina6=[pr(l.svet((0, 0, t + h6))) for l in lege],
             termometri=[pr(p) for p in termo],
-            vdolbine=[pr((x, y, kap["dno"] + kap["h"])) for x, y in sred], ploscica=[list(kl), list(kz)],
-            lcd=[pr(p) for p in lcd], stoparica=pr((160, -137, 0)), steklenicka=pr((172, -12, 0)), merilo20=[pr((0, 0, 0))[0], pr((20, 0, 0))[0]])},
-        merila=dict(slina=0.9, visinaKamere=dict(slina=KAMERA)),
+            lcd=[pr(p) for p in lcd], stoparica=pr((184, -55, 0)), steklenicka=pr((184, 42, 0)), merilo20=[pr((0, 0, 0))[0], pr((20, 0, 0))[0]]),
+            "ploscica": dict(vdolbine=[pq((x, y, kap["dno"] + kap["h"])) for x, y in sred], ploscica=[list(kl), list(kz)], merilo10=[pq((0, 0, 0))[0], pq((10, 0, 0))[0]])},
+        merila=dict(slina=MERILO, ploscica=MERILO_P, visinaKamere=dict(slina=KAMERA, ploscica=KAMERA_P)),
         kopel=dict(premer=m["d"], visina=m["h"], stena=m["stena"], dno=dno, gladinaMm=GLADINA_K, temperature=list(TEMPERATURE)),
         epruveta=dict(premer=EPRUVETA["d"], dolzina=EPRUVETA["l"], stena=t, V=[V_PREJ, V_POTEM], gladinaMm=[round(h5, 3), round(h6, 3)], nagib=round(math.degrees(L), 2)),
         skrob=dict(mu=MU, premer=round(notr, 2), sloji=[0, 1, 5]),
         ploscica=dict(PLOSCICA), kaplja=kap, termometer=dict(TERMO), zaslon=list(LCD),
         optika=dict(nSteklo=N_STEKLO, nVoda=N_VODA, nLed=1.31, kapilarnaMm=KAPILARNA),
     )
-    return dict(pogledi=[P], sloji=sloji, meta=meta)
+    return dict(pogledi=[P, Q], sloji=sloji, meta=meta)
