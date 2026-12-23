@@ -92,7 +92,7 @@ export function vadnica({ api, ucenec, tema, gen, smem }) {
     prefetch(topicId) {
       const sid = ucenec();
       if (!sid || !topicId || !smem()) return;
-      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true, rok: 30_000 }) };
+      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true, rok: 10_000 }) }; // rok krajši: »Naprej« ga čaka, nato vpraša znova
       e.p.catch(() => naprej === e && (naprej = null));
       naprej = e;
     },
@@ -127,6 +127,13 @@ export function topli({ get, gen, ucenec = () => null }) {
     drop: (url) => m.delete(url),
     clear: () => m.clear(),
   };
+}
+
+// Rok za obljubo, ki že teče brez njega: vnaprej prenesen ali skupen GET, telo odgovora (UX-132). Ob roku velja napaka().
+export function vRoku(p, rok, napaka) {
+  if (!rok) return p;
+  let ura;
+  return Promise.race([p, new Promise((_, ne) => (ura = setTimeout(() => ne(napaka()), rok)))]).finally(() => clearTimeout(ura));
 }
 
 // Verjetne naslednje teme z Učne poti (naslednja, za ponovitev, v učenju): vsebina v mirovanju, nato še izris razlage.
