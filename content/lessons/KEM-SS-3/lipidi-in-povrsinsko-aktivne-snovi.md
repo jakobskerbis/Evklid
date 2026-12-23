@@ -299,7 +299,7 @@ opis: Levo napačna predstava: milo naj bi razrezalo molekule maščobe. Desno p
 |---|---|---|
 | maščoba | 3 | da |
 | vosek | 1 | da |
-| steroidi, vitamini A, D, E, K (prosti) | 0 | ne |
+| steroidi, vitamini A, D, E, K (nezaestreni) | 0 | ne |
 
 - **Umiljenje** maščobe da glicerol in milo:
 

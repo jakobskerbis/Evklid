@@ -1451,7 +1451,7 @@ theorem povzetek_resonanca (m k b F ν : ℝ) (hm : 0 < m) (hk : 0 < k) (hb : 0 
     exact skoraj_vrh (by positivity) (by positivity) hd _
 example := (povzetek_resonanca 1 1 0.1 1 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   (by norm_num)).2 1
-/-- Povzetek: vsiljeno nihanje telesa s šibkim dušenjem se ustali pri frekvenci sile ν: razlika do nihanja z nihajnim časom 1/ν gre proti 0.
+/-- Povzetek: vsiljeno nihanje telesa s šibkim dušenjem (b² < 4mk) se ustali pri frekvenci sile ν: razlika do nihanja z nihajnim časom 1/ν gre proti 0.
 trditev: FIZ-SS-3/duseno-in-vsiljeno-nihanje#povzetek-vsiljeno
 besedilo: »**Vsiljeno nihanje**: zunanja sila stalno vzbuja telo, ki niha s frekvenco vzbujanja $\nu$.« -/
 theorem povzetek_vsiljeno (m k b F ν : ℝ) (x v a : ℝ → ℝ) (hm : 0 < m) (hb : 0 < b) (h4 : b ^ 2 < 4 * m * k) (hF : 0 < F)
@@ -1473,7 +1473,7 @@ example := (povzetek_krivulja 1 0.1 0.2 (by norm_num) (by norm_num) (by norm_num
 
 /-! ## Bolj natančno -/
 
-/-- Bolj natančno: pri uporu, sorazmernem s hitrostjo (m·a = −k·x − b·v, šibko dušenje), se ves potek po vsakem nihajnem času T ponovi, pomnožen z istim q
+/-- Bolj natančno: pri uporu, sorazmernem s hitrostjo (m·a = −k·x − b·v, b² < 4mk), se ves potek po vsakem nihajnem času T ponovi, pomnožen z istim q
 med 0 in 1; po N nihajih s qᴺ.
 trditev: FIZ-SS-3/duseno-in-vsiljeno-nihanje#stalno-razmerje
 besedilo: »Stalno razmerje $q$ velja, kadar je zaviralna sila sorazmerna s hitrostjo.« -/
@@ -1649,7 +1649,7 @@ theorem kviz_polovica (x : ℕ → ℝ) (h : ∀ N, x (N + 1) = 0.9 * x N) (h0 :
     have : (0.9 : ℝ) ^ 6 ≤ 0.9 ^ N := pow_le_pow_of_le_one (by norm_num) (by norm_num) hN
     norm_num at this; nlinarith
 example := kviz_polovica (fun n => 1 * 0.9 ^ n) (geom_prica 1 0.9) (by norm_num)
-/-- Kviz 3: izguba v enem nihaju z amplitudo X raste (pri dvakratni je štirikratna, dovedena energija le dvakratna), izenačita se pri X = F/(b ω); pri dovolj
+/-- Kviz 3: izguba v enem nihaju z amplitudo X raste, z dovedeno energijo se izenači pri X = F/(b ω) in to je tudi ustaljena amplituda pri lastni frekvenci; pri dovolj
 šibkem dušenju (vsak b pod neko mejo) ta amplituda preseže vsako vrednost.
 trditev: FIZ-SS-3/duseno-in-vsiljeno-nihanje#kviz-ravnovesje
 besedilo: »Z večjo amplitudo rastejo izgube. Ko se izenačijo z dovedeno energijo, se amplituda ustali. Pri šibkem dušenju se to zgodi šele pri zelo velikem nihanju« -/
@@ -1658,9 +1658,11 @@ theorem kviz_ravnovesje (b F w : ℝ) (hb : 0 < b) (hF : 0 < F) (hw : 0 < w) :
       ∫ t in (0 : ℝ)..(2 * π / w), b * (Y * w * cos (w * t)) * (Y * w * cos (w * t))) ∧
     (∀ X, 0 < X → ((∫ t in (0 : ℝ)..(2 * π / w), b * (X * w * cos (w * t)) * (X * w * cos (w * t))) =
       (∫ t in (0 : ℝ)..(2 * π / w), F * cos (w * t) * (X * w * cos (w * t))) ↔ X = F / (b * w))) ∧
+    (∀ m, ust m (m * w ^ 2) b F w = F / (b * w)) ∧
     ∀ M, ∃ b₀, 0 < b₀ ∧ ∀ b', 0 < b' → b' < b₀ → M < F / (b' * w) := by
   have hp := pi_pos
-  refine ⟨fun X Y hX hY => ?_, fun X hX => (energijska_bilanca 1 b F w X hb hw hX).2.1, fun M => ?_⟩
+  refine ⟨fun X Y hX hY => ?_, fun X hX => (energijska_bilanca 1 b F w X hb hw hX).2.1,
+    fun m => (energijska_bilanca m b F w 1 hb hw one_pos).2.2, fun M => ?_⟩
   · rw [(bilanca b F w X hw).2, (bilanca b F w Y hw).2]; gcongr
   · refine ⟨F / (w * (|M| + 1)), by positivity, fun b' h0 h => ?_⟩
     rw [lt_div_iff₀ (by positivity)] at h ⊢

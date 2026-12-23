@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi.md
-sha256: 733ac334ccc1f1a760d70eddf9b128f061b134082d15692298649755b1a24002
+sha256: b033c0c25778c5e19a33a18d441c66a927cd3f49344148f23eb083abc55bd776
 Model: delec je preslikava elementov v število atomov (z nabojem `q`; R je veriga maščobne kisline, A ostanek alkohola, na katerega so vezane kisline); enačba je urejena, če ohranja atome in naboj;
 pike pri radikalih (nesparjeni elektroni) niso štete. Molekula lipida je graf težkih atomov (C in O) z vezmi, vodiki zapolnijo proste vezi (C štiri, O dve). Estrska vez je enojna vez med ogljikom
 skupine C=O in kisikom, ki je na drugi strani vezan na ogljik, ki ni karbonilni; lipid je umiljiv, če jo ima. Zgradbe molekul (tudi lege dvojnih vezi v kislinah in zgradbe skvalena, holesterola ter
 vitaminov) so splošno znan podatek, ki ga lekcija ne zapiše; za vsako je preverjena molekulska formula. Vitamine A, D, E in K zastopajo retinol, holekalciferol, α-tokoferol in filokinon, steroide holesterol, maščobe
 štirje trigliceridi. Ogrodje steroida so štirje obroči z ogljiki, oštevilčenimi 1–17. Mase so v g, množine v mol, prostornine v L, energija v J, molske mase (podatki lekcije) v g/mol; enote so izpuščene. Znak ≈ in
 zaokroženi zapisi pomenijo odstopanje, manjše od polovice zadnjega zapisanega mesta.
-Ni v Leanu: da reakcije potečejo (tudi da NaOH cepi prav estrske vezi in da se obori vse milo), topnost, zgradba maščob in tališča, delež nasičenih maščob v prehrani, esencialnost, žarkost in njena hitrost, micele,
+Ni v Leanu: da reakcije potečejo (tudi da NaOH cepi prav estrske vezi in da se oborijo vsi ioni Ca²⁺ in Mg²⁺), topnost, zgradba maščob in tališča, delež nasičenih maščob v prehrani, esencialnost, žarkost in njena hitrost, micele,
 površinska napetost, pranje in emulzija, pH milnice, primerjava topnosti kalcijevih soli mila in detergenta, sinteza mila v čaši, kopičenje vitaminov, biorazgradljivost, molske mase iz relativnih atomskih mas (lekcija jih
 podaja), sklep kviza, da je med ponujenimi lipid z eno estrsko vezjo brez glicerola vosek, risbe, simulacije, zgodbe in vprašanja.
 -/
@@ -195,7 +195,7 @@ instance (m : Molekula) : Decidable m.Umiljiv := by unfold Molekula.Umiljiv; inf
 /-- Število delov po prerezu vseh estrskih vezi. -/
 def Molekula.deli (m : Molekula) : ℕ := kosi m.atomi.length (m.vezi.filter fun v => !m.jeEstrska v)
 
-/-- Poraba NaOH (mol) za cepitev estrskih vezi v `n` mol lipida: ena enota na vez; nevtralizacija prostih kislin ni všteta (utemeljitev v izreku `pravilo_vezi`). -/
+/-- Poraba NaOH (mol) za cepitev estrskih vezi v `n` mol lipida: ena enota na vez (utemeljitev v izreku `pravilo_vezi`); nevtralizacija prostih kislin ni všteta. -/
 noncomputable def poraba (m : Molekula) (n : ℝ) : ℝ := m.estrske * n
 
 /-- Veriga `n` ogljikov od številke `z` naprej; `dv` so lege dvojnih vezi (p pomeni med p-tim in naslednjim ogljikom). -/
@@ -709,7 +709,7 @@ theorem napaka_vsak_lipid : vitaminD.formula = cho 27 44 1 ∧ holesterol.estrsk
 
 /-- Holesterol, retinol, holekalciferol, α-tokoferol in filokinon nimajo estrske vezi, zato niso umiljivi.
 trditev: KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#povzetek-neumiljivi
-besedilo: »steroidi, vitamini A, D, E, K (prosti) | 0 | ne« -/
+besedilo: »steroidi, vitamini A, D, E, K (nezaestreni) | 0 | ne« -/
 theorem povzetek_neumiljivi : ∀ m ∈ [holesterol, vitaminA, vitaminD, vitaminE, vitaminK], m.estrske = 0 ∧ ¬ m.Umiljiv := by decide +kernel
 
 example := povzetek_neumiljivi vitaminD (by simp)
