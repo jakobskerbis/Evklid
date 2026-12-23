@@ -89,9 +89,45 @@ test("AUDIT-304 (7849444145): vrnitev iz lekcije in menjava razreda ohranita mes
     const id = await prva.getAttribute("data-lesson");
     await enter(prva);
     await p.locator(".tb-title").waitFor();
-    await p.locator("#tb-back").focus();
+    await p.waitForFunction(() => document.activeElement === document.body); // odprta tema je izginila
     await p.goBack();
     await fokus(p, `.tb-topic[data-lesson="${id}"]`);
+
+    // Lekcija iz povezave, vrnitev z miško: kazalo ostane na starem položaju, čeprav je tema drugje.
+    const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
+    await p.setViewportSize({ width: 1280, height: 420 });
+    const zadnja = await p.locator("#view-textbook .tb-topic").last().getAttribute("data-lesson");
+    await p.evaluate(() => (document.querySelector("#view-textbook").scrollTop = 60));
+    await p.waitForTimeout(100);
+    const prej = await vrh();
+    assert.ok(prej > 0, "kazalo se da pomakniti");
+    await p.evaluate(() => window.evklid.showView("path"));
+    await p.evaluate((t) => window.evklid.openLesson(t), zadnja);
+    await p.locator(".tb-title").waitFor();
+    await p.locator("#tb-back").click();
+    await fokus(p, `.tb-topic[data-lesson="${zadnja}"]`);
+    assert.equal(await vrh(), prej);
+    await p.setViewportSize({ width: 1280, height: 800 });
+
+    // Počasno kazalo prve izbire ne vzame fokusa drugi.
+    await enter(p.locator("#tb-browse"));
+    const vrata = {};
+    await p.route(/textbook\/toc\?/, async (r) => {
+      await new Promise((ok) => (vrata[/book=(\w+)/.exec(r.request().url())[1]] = ok));
+      await r.continue();
+    });
+    await enter(p.locator('[data-subj="FIZ"]'));
+    while (!vrata.FIZ) await p.waitForTimeout(20);
+    await enter(p.locator('[data-subj="KEM"]'));
+    while (!vrata.KEM) await p.waitForTimeout(20);
+    const odziv = p.waitForResponse(/toc\?book=FIZ/);
+    vrata.FIZ();
+    await odziv;
+    await p.waitForTimeout(500);
+    vrata.KEM();
+    await p.waitForSelector("#view-textbook .tb-topic");
+    await p.waitForTimeout(300);
+    await fokus(p, '[data-subj="KEM"]');
     assert.deepEqual(napake, []);
   } finally {
     await zapri();
@@ -166,6 +202,28 @@ test("AUDIT-304 (7983635096): gumb Kalkulator pri fakultetni kemiji odpre period
     await p.evaluate(() => window.evklid.openTopic("UNI-ULFKKT-KEMIJA/stehiometrija"));
     await p.locator("#view-topic .calc-open").and(p.locator(":visible")).first().click();
     await p.waitForSelector('[data-calc-mode="pse"][aria-selected="true"]', { state: "attached", timeout: 10000 });
+    assert.deepEqual(napake, []);
+  } finally {
+    await zapri();
+  }
+});
+
+test("AUDIT-304: »Pokaži vse« pri virih programa pusti stran na mestu, fokus gre na prvi novi vir", opts, async () => {
+  const { p, napake, zapri } = await zazeni({ educational_track: "UNIVERZA", study_program: "UL-FKKT-KEM", curriculum_level: "1. letnik" });
+  try {
+    await p.evaluate(() => window.evklid.showView("textbook"));
+    await p.locator('#view-textbook [data-mode="refs"]').click();
+    const gumb = p.locator("[data-ref-more]").first();
+    await gumb.scrollIntoViewIfNeeded();
+    const kljuc = await gumb.getAttribute("data-ref-more");
+    const y = () => p.evaluate(() => [scrollY, document.querySelector("#view-textbook").scrollTop]);
+    const prej = await y();
+    await enter(gumb);
+    await p.waitForFunction(() => document.activeElement?.matches(".ref-list > :nth-child(6)"));
+    assert.deepEqual(await y(), prej);
+    await enter(p.locator(`[data-ref-more="${kljuc}"]`));
+    await p.waitForFunction(() => !document.querySelector(".ref-list > :nth-child(6)"));
+    await fokus(p, `[data-ref-more="${kljuc}"]`);
     assert.deepEqual(napake, []);
   } finally {
     await zapri();
