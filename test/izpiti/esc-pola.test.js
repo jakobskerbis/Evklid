@@ -71,10 +71,10 @@ test("naša pola: Esc zapre polo, ko je fokus na body, in ohrani označene točk
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => window.odprta()), false, "Esc s fokusom v poli");
 
-  // Učenec odpre rešitve (na koncu), označi »Imam prav«, fokus nato pristane na body (element s fokusom izgine): Esc vseeno zapre.
+  // Učenec odpre rešitve (na koncu), izbere točke, fokus nato pristane na body (element s fokusom izgine): Esc vseeno zapre.
   await page.evaluate(() => window.odpri());
   await page.click("[data-op-finish]");
-  await page.click("[data-op-got]");
+  await page.click('[data-sim-pt="2"]');
   await page.evaluate(() => document.activeElement.blur());
   assert.equal(await page.evaluate(() => document.activeElement === document.body), true);
   await page.keyboard.press("Escape");
@@ -83,7 +83,7 @@ test("naša pola: Esc zapre polo, ko je fokus na body, in ohrani označene točk
   assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1a", ok: true }], "kot gumb ×: šibke točke");
   // Ob ponovnem odprtju je oznaka še tam.
   await page.evaluate(() => window.odpri());
-  assert.equal(await page.isChecked("[data-op-got]"), true);
+  assert.equal(await page.getAttribute('[data-sim-pt="2"]', "aria-pressed"), "true");
 
   // Polje za pisanje zunaj pole (npr. klepet pod njo) ima fokus: Esc je njegov, pola ostane.
   await page.evaluate(() => {

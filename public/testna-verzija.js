@@ -56,6 +56,12 @@ export function initTestNotice(items, { showView } = {}) {
     list.hidden = !open;
     more.setAttribute("aria-expanded", String(open));
   });
+  // Razprt seznam zavzame pol telefona, zato se ob odhodu na drug pogled zloži.
+  document.addEventListener("click", (e) => {
+    if (list.hidden || !e.target.closest?.("[data-view], [data-goto], .tn-report button")) return;
+    list.hidden = true;
+    more.setAttribute("aria-expanded", "false");
+  });
   box.querySelector(".tn-close")?.addEventListener("click", () => {
     set(sig);
     box.hidden = true;

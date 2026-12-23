@@ -24,7 +24,7 @@ import { refreshBubble } from "./okna.js";
 import { poSliki } from "./kliki.js";
 import { $, COMP_LEVEL_NAMES, EXTRA_SESSIONS, NODE, api, calcMode, calcSubject, choiceHtml, diffBadge, escapeHtml, examMode, extraSession, fbText, fillInput, isCompTopic, keptPaper, loadConversations, localStorageGet, localStorageSet, markFirstTask, markTopic, mayPlot, meBackHtml, offTabbarViews, openCalcOverlay, openConversation, openLesson, openLocalPaper, ourMod, plotFromText, prepBack, pripraviIzris, refreshXp, regionalExams, renderGoal, renderMath, renderRich, send, setActiveMode, setBack, setTaskFx, showView, siExams, state, studentUpdated, toast, topicCache, topicRich, unlockedHtml, withFormulaSubject, currentView, pathData, pathUnitsFor, prefetchPractice, takePractice, topicEntry, kopija } from "./app.js";
 import { LOCILO } from "./datum.js";
-import { CAKAJ_MS, zasedi, napakaZnova, pokaziNapako, klepetIzNaloge, lekcijaIzNaloge, brezPodvojenegaNamiga, pocistiIzid, oznaciIzbiro, naVrhNaloge, pripniNalogo } from "./naloga-ux.js";
+import { CAKAJ_MS, zasedi, napakaZnova, pokaziNapako, klepetIzNaloge, lekcijaIzNaloge, brezPodvojenegaNamiga, pocistiIzid, oznaciIzbiro, naVrhNaloge, pokaziNamig, pripniNalogo } from "./naloga-ux.js";
 
 // Klepet ali lekcija, odprta ob nalogi, se vrneta na isto mesto (naloga-ux.js, UX-121, UX-128).
 const lekcija = (id) => lekcijaIzNaloge({ showView, openTopic, id }, openLesson);
@@ -354,10 +354,8 @@ function renderTask(task, ctx) {
       hintShown = r.steps.length;
       $("#hint-box").innerHTML = r.steps.map((st, i) => hintStepHtml(st, i + 1, r.total)).join("");
       if (hintShown >= r.total) btn.remove();
-      else {
-        btn.disabled = false;
-        btn.querySelector("span").textContent = t("task.hintMore");
-      }
+      else (btn.disabled = false), (btn.querySelector("span").textContent = t("task.hintMore"));
+      pokaziNamig($("#hint-box").lastElementChild);
     } catch (err) {
       btn.disabled = false;
       $("#hint-box .nalozi-napaka")?.remove(); // že odprti namigi ostanejo
