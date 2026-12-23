@@ -45,4 +45,11 @@ test("AUDIT-301: 1e-3 m → mm in kopirani »1 · 10^-9 m« se pretvorita", () =
   ])
     assert.deepEqual(vrednost(s), { v, u }, s);
   assert.equal(vrednost("1e-3").v, 0.001);
+  // presledek ob »· 10^n« ne sme zlepiti števila pred njim z enoto iz menija (pregled #1659)
+  for (const [s, v, u] of [
+    [`2/3 · 10^3 ${token("m")}`, 666.666666667, "m"],
+    [`6 / 3 · 10^2 ${token("s")}`, 200, "s"],
+    [`√2 · 10^3 ${token("m")}`, 1414.21356237, "m"],
+  ])
+    assert.deepEqual(vrednost(s), { v, u }, s);
 });
