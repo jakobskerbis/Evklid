@@ -51,6 +51,15 @@ pomozno -/
 theorem zgled (m : ℝ) (hm : 0 < m) (c : E) : Gibanje (fun t => t • c) (fun _ => c) (fun _ => 0) m :=
   ⟨hm, fun t => by simpa using (hasDerivAt_id t).smul_const c, fun t => by simpa using hasDerivAt_const t c⟩
 
+/-- Stalna sila m·a iz mirovanja ustreza zakonoma.
+pomozno -/
+theorem zgled_sila (m : ℝ) (hm : 0 < m) (a : E) : Gibanje (fun t => (t ^ 2 / 2) • a) (fun t => t • a) (fun _ => m • a) m := by
+  refine ⟨hm, fun t => ?_, fun t => ?_⟩
+  · have h : HasDerivAt (fun t : ℝ => t ^ 2 / 2) t t := by simpa using ((hasDerivAt_id t).pow 2).div_const 2
+    exact h.smul_const a
+  · rw [smul_smul, inv_mul_cancel₀ hm.ne']
+    exact (hasDerivAt_id t).smul_const a
+
 /-! ## Razlaga: prvi zakon -/
 
 /-- 1. zakon iz 2. zakona: brez rezultante je hitrost ves čas enaka (po velikosti in smeri) in lega je r(0) + t·v(0); telo, ki na
@@ -83,7 +92,7 @@ theorem stalna_hitrost (r v F : ℝ → E) (m : ℝ) (h : Gibanje r v F m) :
     have h2 := h1.unique (hasDerivAt_const t (v 0))
     exact (smul_eq_zero.1 h2).resolve_left (inv_ne_zero h.masa.ne')
 
-example := stalna_hitrost _ _ _ 2 (zgled 2 (by norm_num) 0)
+example := stalna_hitrost _ _ _ 2 (zgled 2 (by norm_num) (EuclideanSpace.single 0 3))
 
 /-- Sonda brez rezultante: velikost in smer hitrosti ostaneta enaki, gibanje je enakomerno premo.
 trditev: FIZ-OS-9/newtonovi-zakoni#sonda
@@ -92,7 +101,7 @@ theorem sonda (r v F : ℝ → E) (m : ℝ) (h : Gibanje r v F m) (hF : ∀ t, F
   have := (prvi_zakon r v F m h hF).1 t
   exact ⟨by rw [this], this⟩
 
-example := sonda _ _ _ 2 (zgled 2 (by norm_num) 0) (fun _ => rfl) 1
+example := sonda _ _ _ 2 (zgled 2 (by norm_num) (EuclideanSpace.single 0 3)) (fun _ => rfl) 1
 
 /-! ## Drugi zakon -/
 
@@ -142,7 +151,8 @@ theorem smer_in_enota (m : ℝ) (F a : E) (hm : 0 < m) (h : F = m • a) (kg met
   apply mul_left_cancel₀ hkg.ne'
   linarith
 
-example := smer_in_enota 2 0 0 (by norm_num) (by simp) 1 1 1 1 1 (by norm_num) (by norm_num) (by norm_num)
+example := smer_in_enota 2 ((2 : ℝ) • EuclideanSpace.single 0 5) (EuclideanSpace.single 0 5) (by norm_num) rfl 1 1 1 1 1
+  (by norm_num) (by norm_num) (by norm_num)
 
 /-- Tabela: pospešek a z m·a = F v štirih vrsticah.
 trditev: FIZ-OS-9/newtonovi-zakoni#tabela
@@ -204,8 +214,9 @@ theorem tretji_zakon (v₁ v₂ F₁₂ F₂₁ : ℝ → E) (m₁ m₂ : ℝ) (
   rw [e] at h
   exact eq_neg_of_add_eq_zero_right (h.unique (hasDerivAt_const t C))
 
-example := tretji_zakon (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) 1 1 0 (fun t => by simpa using hasDerivAt_const t (0 : E))
-  (fun t => by simpa using hasDerivAt_const t (0 : E)) (by simp) 1
+example (e : E) := tretji_zakon (fun t => t • (-e)) (fun t => t • e) (fun _ => e) (fun _ => -e) 1 1 0
+  (fun t => by simp only [one_smul]; simpa only [id, one_smul] using (hasDerivAt_id t).smul_const (-e))
+  (fun t => by simp only [one_smul]; simpa only [id, one_smul] using (hasDerivAt_id t).smul_const e) (by simp) 1
 
 /-! ## Primer 1 -/
 
@@ -426,7 +437,7 @@ theorem povzetek_drugi (r v F : ℝ → E) (m : ℝ) (h : Gibanje r v F m) (t kg
   have e : F t = m • deriv v t := by rw [(h.newton t).deriv, smul_smul, mul_inv_cancel₀ h.masa.ne', one_smul]
   exact ⟨e, by rw [e]; exact SameRay.sameRay_pos_smul_left _ h.masa, by rw [hN]; ring⟩
 
-example := povzetek_drugi _ _ _ 2 (zgled 2 (by norm_num) 0) 1 1 1 1 1 (by norm_num)
+example := povzetek_drugi _ _ _ 2 (zgled_sila 2 (by norm_num) (EuclideanSpace.single 0 5)) 1 1 1 1 1 (by norm_num)
 
 /-- Povzetek: teža pada z g = 10 (m ≠ 0) je m·g, teža na enoto mase je 10.
 trditev: FIZ-OS-9/newtonovi-zakoni#povzetek-teza
@@ -490,7 +501,7 @@ besedilo: »Pri stalni hitrosti je rezultanta nič.« -/
 theorem k2_stalna (r v F : ℝ → E) (m : ℝ) (h : Gibanje r v F m) (hc : ∀ t s, v t = v s) (t : ℝ) : F t = 0 :=
   (stalna_hitrost r v F m h).2 hc t
 
-example := k2_stalna _ _ _ 2 (zgled 2 (by norm_num) 0) (fun _ _ => rfl) 1
+example := k2_stalna _ _ _ 2 (zgled 2 (by norm_num) (EuclideanSpace.single 0 3)) (fun _ _ => rfl) 1
 
 /-- Kviz 2: pospešek je rezultanta, deljena z maso, in ima njeno smer.
 trditev: FIZ-OS-9/newtonovi-zakoni#k2
@@ -498,7 +509,7 @@ besedilo: »Iz $F = m \cdot a$: pospešek je rezultanta, deljena z maso, in kaž
 theorem k2 (F a : E) (m : ℝ) (hm : 0 < m) (h : F = m • a) : a = m⁻¹ • F ∧ SameRay ℝ F a :=
   ⟨by rw [h, smul_smul, inv_mul_cancel₀ hm.ne', one_smul], by rw [h]; exact SameRay.sameRay_pos_smul_left a hm⟩
 
-example := k2 0 0 2 (by norm_num) (by simp)
+example := k2 ((2 : ℝ) • EuclideanSpace.single 0 5) (EuclideanSpace.single 0 5) 2 (by norm_num) rfl
 
 /-- Kviz 3: brez zaviranja bi dobil 100/20 = 5, pravi pospešek pa ni 5.
 trditev: FIZ-OS-9/newtonovi-zakoni#k3-brez-zaviranja

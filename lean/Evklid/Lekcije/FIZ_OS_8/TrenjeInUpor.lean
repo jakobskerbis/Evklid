@@ -2,7 +2,8 @@
 vir: content/lessons/FIZ-OS-8/trenje-in-upor.md
 sha256: 7506a71cd431e2f3ecde560afa6cbb5f35cebc7a145af88fba3ffe77ade76a64
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (N = kg = 1, km = 1000 m, h = 3600 s), g = 9,81 N/kg.
-Zakon trenja je privzet: sila trenja pri drsenju je k·F_N, kjer je koeficient k odvisen le od vrste ploskev (`trenje`),
+Zakon trenja je privzet: sila trenja pri drsenju je k·F_N, kjer je koeficient k odvisen le od vrste ploskev (`trenje`;
+v trditvah `zakon` in `plenice_obrazec` je privzeta le sorazmernost trenja s pritisno silo),
 na vodoravnih tleh je pritisna sila enaka teži (telo se navpično ne pospešuje). Enakomerno gibanje pomeni, da je rezultanta
 sil 0. Pritisk na vsak del stične ploskve je F_N/S, trenje na enoto ploščine je k·F_N/S. Zakon upora je privzet:
 F_u = c·S·v², kjer sta S čelna ploskev, c > 0 pa pove obliko in snov okoli telesa (`upor`); v lekciji je opisan z besedami
@@ -106,12 +107,17 @@ theorem kolesar (c S : ℝ) : 30 * (km / h) = 3 * (10 * (km / h)) ∧
     upor c S (30 * (km / h)) = 3 * 3 * upor c S (10 * (km / h)) ∧ (3 : ℝ) * 3 = 9 := by
   refine ⟨by ring, by unfold upor; ring, by norm_num⟩
 
-/-- Simboli: koeficient je razmerje trenja in pritisne sile (F_N ≠ 0); na vodoravnih tleh je F_N = F_g.
+/-- Simboli: če je sila trenja tr sorazmerna s pritisno silo, je z eno meritvijo določeni koeficient k = tr(n₀)/n₀ (n₀ ≠ 0) isti
+pri vsaki pritisni sili.
 trditev: FIZ-OS-8/trenje-in-upor#zakon
 besedilo: »$$F_{tr} = k_{tr} \cdot F_N$$« -/
-theorem zakon (k Ftr Fn : ℝ) (hF : Fn ≠ 0) (hk : k = Ftr / Fn) : Ftr = k * Fn := by rw [hk]; field_simp
+theorem zakon (tr : ℝ → ℝ) (sor : ∀ c n, tr (c * n) = c * tr n) (n₀ Fn k : ℝ) (h₀ : n₀ ≠ 0) (hk : k = tr n₀ / n₀) :
+    tr Fn = k * Fn := by
+  have := sor (Fn / n₀) n₀
+  rw [div_mul_cancel₀ _ h₀] at this
+  rw [this, hk]; ring
 
-example := zakon 0.4 8 20 (by norm_num) (by norm_num)
+example := zakon (fun n => 0.4 * n) (fun c n => by ring) 10 20 0.4 (by norm_num) (by norm_num)
 
 /-- Simboli: na vodoravnih tleh se telo navpično ne giblje, pritisk tal P uravnovesi težo; telo pritiska nasprotno enako.
 trditev: FIZ-OS-8/trenje-in-upor#pritisna-sila
@@ -122,13 +128,14 @@ example := pritisna_sila 90 90 90 (by norm_num) rfl
 
 /-! ## Primer 1: plenice -/
 
-/-- Primer 1, obrazec.
+/-- Primer 1, obrazec: trenje tr je sorazmerno s pritisno silo, koeficient k je določen pri pritisni sili n₀ ≠ 0.
 trditev: FIZ-OS-8/trenje-in-upor#plenice-obrazec
 besedilo: »$F_{tr} = k_{tr} \cdot F_N$, na vodoravnih tleh $F_N = F_g$« -/
-theorem plenice_obrazec (k P Fg Fn Ftr : ℝ) (hF : Fn ≠ 0) (hk : Ftr / Fn = k) (mir : P - Fg = 0) (vzajemno : Fn = P) :
-    Ftr = k * Fn ∧ Fn = Fg := ⟨zakon k Ftr Fn hF hk.symm, pritisna_sila P Fg Fn mir vzajemno⟩
+theorem plenice_obrazec (tr : ℝ → ℝ) (sor : ∀ c n, tr (c * n) = c * tr n) (n₀ k P Fg Fn : ℝ) (h₀ : n₀ ≠ 0) (hk : k = tr n₀ / n₀)
+    (mir : P - Fg = 0) (vzajemno : Fn = P) : tr Fn = k * Fn ∧ Fn = Fg :=
+  ⟨zakon tr sor n₀ Fn k h₀ hk, pritisna_sila P Fg Fn mir vzajemno⟩
 
-example := plenice_obrazec 0.3 90 90 90 27 (by norm_num) (by norm_num) (by norm_num) rfl
+example := plenice_obrazec (fun n => 0.3 * n) (fun c n => by ring) 10 0.3 90 90 90 (by norm_num) (by norm_num) (by norm_num) rfl
 
 /-- Primer 1, 1. korak.
 trditev: FIZ-OS-8/trenje-in-upor#plenice-1

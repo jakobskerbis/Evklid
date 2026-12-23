@@ -184,7 +184,7 @@ theorem votel_prostor (α d : ℝ) (hα : 0 < α) (hd : 0 < d) (H M : Set (Eucli
       abs_of_pos (pow_pos (by linarith) 3)]
   exact ⟨k H, k M, one_lt_pow₀ (by linarith) (by norm_num)⟩
 
-example := votel_prostor 1 1 (by norm_num) (by norm_num) Set.univ ∅
+example := votel_prostor 1 1 (by norm_num) (by norm_num) (Metric.ball 0 1) (Metric.ball 0 2)
 
 /-- Kapljevine iz lekcije (voda, živo srebro, alkohol) proti trdninam iz tabele (3α): največja trdnina je amalgam.
 trditev: FIZ-SS-2/temperatura-in-raztezanje#kapljevine

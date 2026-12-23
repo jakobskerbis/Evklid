@@ -137,7 +137,7 @@ theorem uganka (F : ℝ) (hF : 0 < F) (S : Ravnina) : delo S 0 = 0 ∧ delo !₂
   have : 0 < 2 * m := by norm_num [m, cm, km, s₁, N, kg, gram, J, kJ, g₀]
   positivity
 
-example := uganka 1 (by norm_num) 0
+example := uganka 1 (by norm_num) !₂[5000, 0]
 
 /-- Delo nič pri premiku 0, za vsako silo.
 trditev: FIZ-OS-9/delo#ni-premika
@@ -372,7 +372,7 @@ trditev: FIZ-OS-9/delo#napaka-trud
 besedilo: »na zidu ali veji sila ne opravi dela, ker je $s = 0$.« -/
 theorem napaka_trud (F u : Ravnina) (s : ℝ) (hs : s = 0) : delo F (s • u) = 0 := by rw [hs, zero_smul]; exact ni_premika F
 
-example := napaka_trud 0 0 0 rfl
+example := napaka_trud (!₂[0, 600]) (!₂[1, 0]) 0 rfl
 
 /-- Napaka 4: vedro s težo G > 0: sila roke navzgor, premik 100 m vodoraven; delo je 0 in ne G · 100 m. Šteje komponenta
 premika v smeri sile.
@@ -418,7 +418,8 @@ theorem povzetek_nic (F d : Ravnina) (h : d = 0 ∨ InnerProductGeometry.angle F
   · exact ni_premika F
   · exact InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two F d |>.mpr h
 
-example := povzetek_nic 0 0 (Or.inl rfl)
+example := povzetek_nic (!₂[0, 20]) (!₂[100, 0])
+  (Or.inr ((InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two _ _).1 (by simp [PiLp.inner_apply])))
 
 /-- Povzetek: enakomerno dviganje mase M za višino h.
 trditev: FIZ-OS-9/delo#povzetek-dviganje
@@ -486,7 +487,7 @@ theorem negativno (F s : ℝ) (hF : 0 < F) (hs : 0 < s) (u : Ravnina) (hu : ‖u
   unfold delo
   rw [real_inner_smul_right, ← e, hu]; ring
 
-example := negativno 1 2 (by norm_num) (by norm_num) (EuclideanSpace.single 0 1) (by simp) 0
+example := negativno 1 2 (by norm_num) (by norm_num) (EuclideanSpace.single 0 1) (by simp) !₂[3, 4]
 
 /-- Bolj natančno: pri stalni sili F ≥ 0 je lik pod grafom pravokotnik [0, s] × [0, F] s ploščino F·s, enako integralu sile.
 trditev: FIZ-OS-9/delo#ploscina

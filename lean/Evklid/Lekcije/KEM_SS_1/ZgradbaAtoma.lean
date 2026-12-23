@@ -4,7 +4,7 @@ sha256: 62cbb25ceff0f4f86272b94346c7f8f6a75c1bc9bf9b97b3ba76024efc7be920
 Model: delec (atom ali ion) je trojica števil protonov `p`, nevtronov `n` in elektronov `e`; `Z = p`, `masno = p + n`, naboj je
 `p - e` (celo število, enota je naboj protona), nevtralni atom ima `e = p`. Konfiguracija je seznam podlupin (lupina, vrsta, število
 elektronov); `osnovno k` razporedi `k` elektronov po vrstnem redu polnjenja iz lekcije (1s 2s 2p 3s 3p 4s 3d 4p), v vsako podlupino
-največ `2 · število orbital`. Vrstni red in število orbital sta podatka lekcije. Valenčni elektroni so elektroni v lupini z največjim
+največ `2 · število orbital`. Vrstni red in število orbital sta podatka lekcije; izjemi Cr (24) in Cu (29) nista zajeti. Valenčni elektroni so elektroni v lupini z največjim
 `n`. Masa izotopa je enaka masnemu številu, relativna atomska masa je povprečna masa atoma v vzorcu.
 Ni v Leanu: barve plamena in spektri, masa in lega delcev, vrstni red energij podlupin (3d in 4s), Paulijevo in Hundovo pravilo kot
 zakona, kemijska podobnost izotopov in kalija z natrijem, zgodba o Soncu in heliju, risbe, imena elementov (ime je določeno z `Z`).
@@ -54,7 +54,7 @@ def polni : List (ℕ × Pod) → ℕ → Konf
   | [], _ => []
   | x :: l, k => if k = 0 then [] else (x.1, x.2, min k (kap x.2)) :: polni l (k - kap x.2)
 
-/-- Osnovno stanje s `k` elektroni (do 36). -/
+/-- Razporeditev `k` elektronov po vrstnem redu polnjenja (do 36); izjemi Cr (24) in Cu (29) nista zajeti. -/
 def osnovno (k : ℕ) : Konf := polni vrstniRed k
 
 /-- Število vseh elektronov v konfiguraciji. -/

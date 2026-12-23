@@ -181,7 +181,7 @@ Najdaljša veriga ima $3$ atome C (propan), na C2 visita dve skupini $\mathrm{CH
 ## Povzetek
 
 - Alkani so brez obročev in imajo samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an; so nasičeni.
-- Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so nenasičeni.
+- Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so brez obročev in nenasičeni.
 - Koreni: met-, et-, prop-, but-, pent-, heks-, hept-, okt-, non-, dek- za $1$ do $10$ atomov C.
 - Položaj večkratne vezi označimo s številko; štejemo z bližjega konca (but-1-en, but-2-en).
 - Izomeri imajo enako molekulsko formulo in različno zgradbo; bolj razvejani imajo nižje vrelišče.

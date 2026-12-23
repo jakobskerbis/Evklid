@@ -626,8 +626,9 @@ theorem povzetek_ohranitev (n : ℕ) (m : Fin n → ℝ) (v a : Fin n → ℝ �
     exact HasDerivAt.fun_sum fun i _ => (hv i t).const_mul (m i)
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) t t'
 
-example := povzetek_ohranitev 2 (fun _ => 1) (fun _ _ => 3) (fun _ _ => 0) (fun _ _ _ => 0) (fun _ t => hasDerivAt_const t _)
-  (fun _ _ => by simp) (fun _ _ _ => by simp) 0 1
+example := povzetek_ohranitev 2 (fun _ => 1) (fun i t => t * ![2, -2] i) (fun i _ => ![2, -2] i) (fun i j _ => ![![0, 2], ![-2, 0]] i j)
+  (fun i t => by simpa using (hasDerivAt_id t).mul_const (![(2 : ℝ), -2] i)) (fun i _ => by fin_cases i <;> simp [Fin.sum_univ_two])
+  (fun i j _ => by fin_cases i <;> fin_cases j <;> simp) 0 1
 
 /-- Prožni trk: energija in relativna hitrost.
 trditev: FIZ-TEK-SS/gibalna-kolicina-in-trki#povzetek-prozni
@@ -692,7 +693,9 @@ theorem tezisce (m₁ m₂ v₁ v₂ vT t : ℝ) (x₁ x₂ : ℝ → ℝ) (h1 :
     (hT : HasDerivAt (fun t => (m₁ * x₁ t + m₂ * x₂ t) / (m₁ + m₂)) vT t) : vT = (m₁ * v₁ + m₂ * v₂) / (m₁ + m₂) :=
   hT.unique (((h1.const_mul m₁).add (h2.const_mul m₂)).div_const _)
 
-example := tezisce 1 1 0 0 0 0 (fun _ => 1) (fun _ => 2) (hasDerivAt_const _ _) (hasDerivAt_const _ _) (hasDerivAt_const _ _)
+example := tezisce 1 1 1 3 2 0 (fun t => t * 1) (fun t => t * 3) (by simpa using (hasDerivAt_id (0 : ℝ)).mul_const (1 : ℝ))
+  (by simpa using (hasDerivAt_id (0 : ℝ)).mul_const (3 : ℝ))
+  (((hasDerivAt_id (0 : ℝ)).mul_const (2 : ℝ)).congr_deriv (by norm_num) |>.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => by simp only [id]; ring))
 
 /-- `T` je hitrost težišča; hitrosti v težiščnem sistemu so v − T. Kinetična energija je vsota energije gibanja težišča, ki je po trku enaka, in energije v težiščnem sistemu.
 trditev: FIZ-TEK-SS/gibalna-kolicina-in-trki#tezisni-sistem

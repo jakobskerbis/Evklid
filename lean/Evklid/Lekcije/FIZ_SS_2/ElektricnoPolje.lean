@@ -137,9 +137,9 @@ theorem smer_sile (E : Prostor) (F : ℝ → Prostor) (hF : ∀ q, F q = q • E
     exact SameRay.sameRay_pos_smul_left (-E) (by linarith)
   · rw [hF e₁, smul_smul e₁⁻¹, inv_mul_cancel₀ he, one_smul, hF]
 
-example := (smer_sile 0 (fun q => q • 0) (fun _ => rfl)).1 1 (by norm_num)
-example := (smer_sile 0 (fun q => q • 0) (fun _ => rfl)).2.1 (-1) (by norm_num)
-example := (smer_sile 0 (fun q => q • 0) (fun _ => rfl)).2.2 1 2 (by norm_num)
+example := (smer_sile (EuclideanSpace.single 0 1) (fun q => q • EuclideanSpace.single 0 1) (fun _ => rfl)).1 1 (by norm_num)
+example := (smer_sile (EuclideanSpace.single 0 1) (fun q => q • EuclideanSpace.single 0 1) (fun _ => rfl)).2.1 (-1) (by norm_num)
+example := (smer_sile (EuclideanSpace.single 0 1) (fun q => q • EuclideanSpace.single 0 1) (fun _ => rfl)).2.2 1 2 (by norm_num)
 
 /-! ## Razlaga 3: točkasti naboj -/
 
@@ -249,7 +249,7 @@ theorem ekvipotencialna (E P X Y : Prostor) (q : ℝ) (h : delo E (P - X) = delo
     rw [show Y - X = (P - X) - (P - Y) by abel, inner_sub_right, h, sub_self]
   exact ⟨by rw [delo, real_inner_smul_left, e, mul_zero], e⟩
 
-example := ekvipotencialna 0 0 0 0 1 rfl
+example := ekvipotencialna (EuclideanSpace.single 0 1) 0 0 (EuclideanSpace.single 1 1) 1 (by simp [delo, EuclideanSpace.inner_single_left])
 
 /-- Premisli: razmik s 4 mm na 2 mm pri 12 V; splošno se pri stalni napetosti in pol manjšem razmiku jakost podvoji.
 trditev: FIZ-SS-2/elektricno-polje#primaknjeni
@@ -399,7 +399,7 @@ besedilo: »Elektron je negativen, zato sila nanj kaže nasprotno od smeri polja
 theorem p1_smer {e₀ : ℝ} (h : 0 < e₀) (E : Prostor) : SameRay ℝ ((-e₀) • E) (-E) :=
   (smer_sile E (fun q => q • E) (fun _ => rfl)).2.1 (-e₀) (by linarith)
 
-example := p1_smer (e₀ := 1) (by norm_num) 0
+example := p1_smer (e₀ := 1) (by norm_num) (EuclideanSpace.single 0 1)
 
 /-- Primer 1: odgovor kot vektorja: |E| = 3·10⁵, sila na elektron −e₀E ima velikost 4,8·10⁻¹⁴ in nasprotno smer.
 trditev: FIZ-SS-2/elektricno-polje#p1-odgovor
@@ -643,8 +643,8 @@ theorem povzetek_jakost (E : Prostor) (F : ℝ → Prostor) (hF : ∀ q, F q = q
   refine ⟨(smer_sile E F hF).1, fun q hq => ?_⟩
   rw [hF, smul_smul, inv_mul_cancel₀ hq, one_smul]
 
-example := (povzetek_jakost 0 (fun q => q • 0) (fun _ => rfl)).2 1 (by norm_num)
-example := (povzetek_jakost 0 (fun q => q • 0) (fun _ => rfl)).1 1 (by norm_num)
+example := (povzetek_jakost (EuclideanSpace.single 0 1) (fun q => q • EuclideanSpace.single 0 1) (fun _ => rfl)).2 1 (by norm_num)
+example := (povzetek_jakost (EuclideanSpace.single 0 1) (fun q => q • EuclideanSpace.single 0 1) (fun _ => rfl)).1 1 (by norm_num)
 
 /-- Povzetek: točkasti naboj.
 trditev: FIZ-SS-2/elektricno-polje#povzetek-tockasti
@@ -661,7 +661,7 @@ besedilo: »Napetost med dvema točkama je delo električne sile na enoto naboja
 theorem povzetek_napetost (E s : Prostor) {e : ℝ} (he : e ≠ 0) : delo (e • E) s / e = delo E s := by
   rw [delo, delo, real_inner_smul_left, mul_div_cancel_left₀ _ he]
 
-example := povzetek_napetost 0 0 (e := 1) (by norm_num)
+example := povzetek_napetost (EuclideanSpace.single 0 2) (EuclideanSpace.single 0 3) (e := 1) (by norm_num)
 
 /-- Povzetek: U = Ed in pravokotnost ekvipotencialnih ploskev (premik med točkama z enako napetostjo proti P).
 trditev: FIZ-SS-2/elektricno-polje#povzetek-homogeno
@@ -670,7 +670,8 @@ theorem povzetek_homogeno {e E d U : ℝ} (he : e ≠ 0) (hU : U = (∫ _x in (0
     (h : delo Ev (P - X) = delo Ev (P - Y)) : U = E * d ∧ inner ℝ Ev (Y - X) = 0 :=
   ⟨u_ed he hU, (ekvipotencialna Ev P X Y 1 h).2⟩
 
-example := povzetek_homogeno (e := 1) (E := 2) (d := 3) (by norm_num) rfl 0 0 0 0 rfl
+example := povzetek_homogeno (e := 1) (E := 2) (d := 3) (by norm_num) rfl (EuclideanSpace.single 0 1) 0 0 (EuclideanSpace.single 1 1)
+  (by simp [delo, EuclideanSpace.inner_single_left])
 
 /-- Povzetek: kapaciteta ploščnega kondenzatorja z ε₀ iz lekcije, enaka za vsako napetost U ≠ 0.
 trditev: FIZ-SS-2/elektricno-polje#povzetek-kapaciteta

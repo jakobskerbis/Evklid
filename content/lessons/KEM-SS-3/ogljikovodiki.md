@@ -251,8 +251,8 @@ CH3 - CH - CH3
 ## Povzetek
 
 - Ogljikovodiki so spojine samo iz C in H.
-- Alkani: samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an (nasičeni).
-- Alkeni: ena dvojna vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini: trojna vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in (nenasičeni).
+- Alkani: samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$ (brez obročev), končnica -an (nasičeni).
+- Alkeni: ena dvojna vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini: trojna vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in (nenasičeni); formuli veljata brez obročev.
 - Areni (benzen $\mathrm{C_6H_6}$) imajo obroč z delokaliziranimi elektroni in so bolj obstojni od alkenov.
 - Koreni: met-, et-, prop-, but-, pent-, heks-, hept-, okt-, non-, dek-.
 - Ime: najdaljša veriga (z večkratno vezjo), številčenje za najmanjše številke, alkilne skupine po abecedi, položaj vezi pred končnico (pent-2-en).

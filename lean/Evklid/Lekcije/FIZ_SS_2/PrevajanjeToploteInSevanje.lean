@@ -213,7 +213,7 @@ theorem toplomer_obrazec (j T : ℝ) (hj : 0 ≤ j) (hT : 0 ≤ T) : (j = sig * 
     rw [h4, h]; field_simp [sig_pos.ne']
   · intro h; rw [h, h4]; field_simp [sig_pos.ne']
 
-example := toplomer_obrazec 0 0 le_rfl le_rfl
+example := toplomer_obrazec (sig * 300 ^ 4) 300 (by have := sig_pos; positivity) (by norm_num)
 
 /-- Primer 3, korak 2 (na 10⁷ K⁴).
 trditev: FIZ-SS-2/prevajanje-toplote-in-sevanje#toplomer-potenca

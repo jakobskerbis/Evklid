@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-3/halogenoalkani-in-alkoholi.md
-sha256: 60c2fa9046b2eb40466f0231014eaf268f3a22aa2164a78627456a108ba9707e
+sha256: ad7f471214e5bc702c336765cfbbdd48723295d5a469242124554c274e1b9043
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q` (`R` alkilna skupina, `X` halogen); enačba je urejena, če ohranja atome in naboj. Molske mase so iz zaokroženih
 relativnih atomskih mas (H 1, C 12, O 16, Cl 35,5, Br 80, F 19), s katerimi dobimo natanko molske mase lekcije. Množinska razmerja so razmerja koeficientov urejene enačbe; pri gorenju
 etanola je dokazano, da so (do skupnega faktorja) edina možna. Mase v g, množine v mol, prostornine v L, enote so izpuščene. Vrelišča in energije vezi so podatki lekcije; za

@@ -216,7 +216,7 @@ $m = 0{,}2\,\mathrm{mol} \cdot 60\,\mathrm{g/mol} = 12\,\mathrm{g}$. Število mo
 
 ## Povzetek
 
-- Halogenoalkani imajo namesto vodika halogen X (predpone fluoro-, kloro-, bromo-, jodo-), alkoholi skupino $\mathrm{{-}OH}$ (končnica -ol, $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$).
+- Halogenoalkani imajo namesto vodika halogen X (predpone fluoro-, kloro-, bromo-, jodo-), alkoholi skupino $\mathrm{{-}OH}$ (končnica -ol; nasičeni brez obročev z eno skupino $\mathrm{{-}OH}$: $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$).
 - Vez C–X je polarna: dipol-dipol sile, vrelišče višje kot pri alkanu, v vodi netopni.
 - Alkoholi tvorijo vodikove vezi: visoko vrelišče, kratki se mešajo z vodo; niso baze.
 - Primarni, sekundarni, terciarni: na koliko atomov C je vezan ogljik s skupino.

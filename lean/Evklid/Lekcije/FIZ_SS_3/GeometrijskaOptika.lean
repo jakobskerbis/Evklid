@@ -432,7 +432,7 @@ theorem odbojni_zakon (d n : E3) (hn : ‖n‖ = 1) :
   refine ⟨odbita_kot d n hn, ?_⟩
   unfold odbita
   exact Submodule.sub_mem _ (Submodule.subset_span (by simp)) (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
-example := odbojni_zakon (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) (by simp)
+example := odbojni_zakon (EuclideanSpace.single 0 1 - EuclideanSpace.single 1 1) (EuclideanSpace.single 1 1) (by simp)
 /-- Razlaga 4: iz optično gostejše v redkejšo snov je lomni kot večji od vpadnega.
 trditev: FIZ-SS-3/geometrijska-optika#od-pravokotnice
 besedilo: »Žarek se lomi od pravokotnice, zato je $\beta$ večji od $\alpha$.« -/
@@ -737,7 +737,7 @@ example := napaka_obrnjena 2 3 1.5 6 (-3) (by norm_num) (by norm_num) (by norm_n
 trditev: FIZ-SS-3/geometrijska-optika#povzetek-odboj
 besedilo: »Odbojni zakon: odbojni kot je enak vpadnemu, $\alpha' = \alpha$.« -/
 theorem povzetek_odboj (d n : E3) (hn : ‖n‖ = 1) : angle (odbita d n) n = angle (-d) n := odbita_kot d n hn
-example := povzetek_odboj (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) (by simp)
+example := povzetek_odboj (EuclideanSpace.single 0 1 - EuclideanSpace.single 1 1) (EuclideanSpace.single 1 1) (by simp)
 /-- Povzetek: lomni zakon iz hitrosti; v gostejšo snov k pravokotnici; lomni kot ni sorazmeren vpadnemu (90° → 30°, a 30° ne
 da 10°, za n₂ = 2 n₁).
 trditev: FIZ-SS-3/geometrijska-optika#povzetek-lom

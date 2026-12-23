@@ -754,8 +754,8 @@ theorem povzetek_vijacnica (q B m r v α t h : ℝ) (hk : Krozi |q| B m r (v * s
   obtain ⟨h1, -, h3⟩ := primer4_obrazec |q| B m r _ _ t h hk z hz hh
   exact ⟨by rw [h1]; ring, h3⟩
 
-example := povzetek_vijacnica (-1) 1 1 _ 1 (π / 2) _ _ (krozi_obstaja (by norm_num) one_pos one_pos (by simp)) (fun _ => 0)
-  (fun t => by simpa using hasDerivAt_const t (0 : ℝ)) rfl
+example := povzetek_vijacnica (-1) 1 1 _ 1 (π / 4) _ _ (krozi_obstaja (by norm_num) one_pos one_pos (by rw [sin_pi_div_four]; positivity))
+  (fun t => t * (1 * cos (π / 4))) (fun t => by simpa using (hasDerivAt_id t).mul_const (1 * cos (π / 4))) rfl
 
 /-- Izbiralnik prepusti le hitrost E/B; pri isti hitrosti, naboju in polju je polmer sorazmeren z maso.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#povzetek-izbiralnik
@@ -940,8 +940,8 @@ theorem kviz_nevtralen (m : ℝ) (B : Fin 3 → ℝ) (x v a : ℝ → Fin 3 → 
   have hd : ∀ t, HasDerivAt (fun t => v t i) 0 t := fun t => (h.2.1 t i).congr_deriv (by rw [ha t]; rfl)
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) t 0
 
-example := kviz_nevtralen 1 0 (fun _ => 0) (fun _ => 0) (fun _ => 0) one_pos
-  ⟨fun t _ => hasDerivAt_const t _, fun t _ => hasDerivAt_const t _, fun _ => by simp [sila]⟩
+example := kviz_nevtralen 1 (![0, 0, 1]) (fun t => ![t, 0, 0]) (fun _ => ![1, 0, 0]) (fun _ => 0) one_pos
+  ⟨fun t i => by fin_cases i <;> simp [hasDerivAt_id', hasDerivAt_const], fun t _ => hasDerivAt_const t _, fun _ => by simp [sila]⟩
 
 /-- Ista postavitev: sila na pozitiven naboj ima smer +y; tir zavija navzdol (sila ima smer −y) natanko pri negativnem naboju.
 trditev: FIZ-TEK-SS/magnetno-polje-in-lorentzova-sila#kviz-negativen

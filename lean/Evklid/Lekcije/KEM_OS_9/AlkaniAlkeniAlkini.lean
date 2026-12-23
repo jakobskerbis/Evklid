@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-OS-9/alkani-alkeni-alkini.md
-sha256: 555cbd3fee818547ff93c2d940be8673deb5042baa07c002610b454841dbd778
+sha256: 484645e2522edd05a2f2da93e836c5500ca4c10c1852f16ca137e55faf08aeda
 Model: molekula je povezano ogrodje iz oštevilčenih atomov C (od 0) s seznamom vezi med njimi (enojna, dvojna, trojna = 1, 2, 3 skupni pari). Vsak C ima
 štiri vezi, vsak H eno, zato je na atomu C toliko H, kolikor vezi manjka do 4. Alkan ima same enojne vezi in nobenega obroča (n − 1 vezi), `Vrsta 2`
 (alken) eno dvojno, `Vrsta 3` (alkin) eno trojno, druge enojne; veriga je lahko tudi razvejana. Trditve o formulah veljajo za vse take molekule.
@@ -42,7 +42,7 @@ def pari (v : List Vez) : ℕ := (v.map fun t => t.2.2).sum
 /-- Ogrodje z `n` atomi C (številke 0 … n − 1) je veljavna povezana molekula: vsak naslednji atom je vezan na kakega prejšnjega,
 med dvema atomoma je največ ena (enojna, dvojna ali trojna) vez in noben C nima več kot štirih vezi. -/
 abbrev Molekula (n : ℕ) (v : List Vez) : Prop :=
-  (∀ t ∈ v, t.1 < t.2.1 ∧ t.2.1 < n ∧ 1 ≤ t.2.2) ∧ (v.map fun t => (t.1, t.2.1)).Nodup ∧
+  (∀ t ∈ v, t.1 < t.2.1 ∧ t.2.1 < n ∧ 1 ≤ t.2.2 ∧ t.2.2 ≤ 3) ∧ (v.map fun t => (t.1, t.2.1)).Nodup ∧
     (∀ j < n, 0 < j → ∃ t ∈ v, t.2.1 = j) ∧ ∀ i < n, stopnja v i ≤ 4
 
 /-- Red vezi med atomoma `i` in `j` (0, če nista vezana). -/
@@ -163,7 +163,7 @@ theorem pari_vsaj (n : ℕ) (v : List Vez) (h : Molekula n v) : v.length ≤ par
       have h2 := ih fun s hs => hw s (by simp [hs])
       simp only [pari, List.map_cons, List.sum_cons, List.length_cons] at h2 ⊢
       omega
-  have b := a v fun t ht => (h.1 t ht).2.2
+  have b := a v fun t ht => (h.1 t ht).2.2.1
   have c : (Finset.Ico 1 n).card ≤ (v.map fun t => t.2.1).toFinset.card := by
     apply Finset.card_le_card
     intro j hj
@@ -516,11 +516,18 @@ theorem povzetek_alkani (n : ℕ) (v w : List Vez) (h : Alkan n v) (hw : Molekul
 
 example := povzetek_alkani 4 butan but1en (by decide) (by decide)
 
-/-- Povzetek: alkeni in alkini.
+/-- Povzetek: alkeni in alkini; brez obročev pomeni n − 1 vezi med n atomi C.
 trditev: KEM-OS-9/alkani-alkeni-alkini#povzetek-alkeni
-besedilo: »Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so nenasičeni.« -/
+besedilo: »Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so brez obročev in nenasičeni.« -/
 theorem povzetek_alkeni (n : ℕ) (v w a : List Vez) (hv : Vrsta 2 n v) (hw : Vrsta 3 n w) (ha : Alkan n a) :
-    vodiki n v = 2 * n ∧ vodiki n w = 2 * n - 2 ∧ vodiki n v < vodiki n a ∧ vodiki n w < vodiki n a := alkeni_alkini n v w a hv hw ha
+    vodiki n v = 2 * n ∧ vodiki n w = 2 * n - 2 ∧ (v.length + 1 = n ∧ w.length + 1 = n) ∧
+      vodiki n v < vodiki n a ∧ vodiki n w < vodiki n a := by
+  obtain ⟨h1, h2, h3, h4⟩ := alkeni_alkini n v w a hv hw ha
+  have hn := hv.2.1
+  have lv := hv.2.2.length_eq
+  have lw := hw.2.2.length_eq
+  simp only [List.length_map, List.length_cons, List.length_replicate] at lv lw
+  exact ⟨h1, h2, ⟨by omega, by omega⟩, h3, h4⟩
 
 example := povzetek_alkeni 4 but1en (veriga 4 3) butan (by decide) (by decide) (by decide)
 

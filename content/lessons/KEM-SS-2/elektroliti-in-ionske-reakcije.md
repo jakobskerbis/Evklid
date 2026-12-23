@@ -59,7 +59,7 @@ Kot formulo, ne kot ione, pišemo oborine, pline, vodo in šibke elektrolite. Na
 - Nitrati ($\mathrm{NO_3^-}$) in acetati ($\mathrm{CH_3COO^-}$) so **topni**.
 - Kloridi, bromidi in jodidi so **topni**, razen s srebrom ($\mathrm{Ag^+}$) in svincem ($\mathrm{Pb^{2+}}$).
 - Sulfati so **topni**, razen $\mathrm{BaSO_4}$ in $\mathrm{PbSO_4}$; $\mathrm{CaSO_4}$ je slabo topen.
-- Karbonati, fosfati, sulfidi in hidroksidi so **netopni**, razen s $\mathrm{Na^+}$, $\mathrm{K^+}$ in $\mathrm{NH_4^+}$; topen je tudi $\mathrm{Ba(OH)_2}$.
+- Karbonati, fosfati, sulfidi in hidroksidi so **netopni**, razen s $\mathrm{Na^+}$, $\mathrm{K^+}$ in $\mathrm{NH_4^+}$; topen je tudi $\mathrm{Ba(OH)_2}$, $\mathrm{Ca(OH)_2}$ pa je slabo topen.
 
 Postopek: zapiši ione obeh raztopin, nato »zamenjaj partnerje« in s pravili preveri, ali je katera nova kombinacija netopna.
 

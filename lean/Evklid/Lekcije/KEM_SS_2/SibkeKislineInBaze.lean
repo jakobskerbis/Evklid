@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-2/sibke-kisline-in-baze.md
-sha256: b496dc0dd8f2dd00b3bb9cd1dcf6b1319071bd116e298674b4ea5742843da27b
+sha256: 7a69afa1c46d1a6bb6fe445c8ee52d5893d3fbbb72040d0fa20945c5acca791b
 Model: koncentracije (mol/L) in množine (mol) so realna števila, enote so izpuščene; pH = −log₁₀[H₃O⁺], pKₐ = −log₁₀Kₐ. Predpostavke: zakon o ravnotežju
 `h · a = Kₐ · ha`, iz vsake molekule HA nastaneta po en H₃O⁺ in A⁻ (`a = h`), snov se ohrani (`ha = c − h`), ioni iz vode so zanemarjeni. Poenostavljeni račun lekcije
 vzame `ha = c`; posebej je dokazano, da se pri deležu pod 5 % od natančnega razlikuje za manj kot 3 %. Dodana močna kislina v celoti pretvori acetat v ocetno kislino. »≈«
@@ -1089,7 +1089,7 @@ example := k6_mocna (√(1.8 / 10 ^ 5 * 0.10)) (Real.sqrt_pos.2 (by norm_num)) (
 
 /-- Amonijak 0,10: [OH⁻] ≈ 1,34·10⁻³, pOH ≈ 2,87, pH ≈ 11,13.
 trditev: KEM-SS-2/sibke-kisline-in-baze#k6-razlaga
-besedilo: »$[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} = 14 - 2{,}87 \approx 11{,}13$.« -/
+besedilo: »$[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} \approx 14 - 2{,}87 = 11{,}13$.« -/
 theorem k6_razlaga (h oh : ℝ) (hh : 0 < h) (hK : h * oh = Kw) (ho : oh = √(1.8 / 10 ^ 5 * 0.10)) :
     |oh - 1.34 / 10 ^ 3| < 0.005 / 10 ^ 3 ∧ |pOH oh - 2.87| < 0.005 ∧ pH h = 14 - pOH oh ∧ (14 - 2.87 : ℝ) = 11.13 ∧ |pH h - 11.13| < 0.005 := by
   have r := amonijak hh hK ho

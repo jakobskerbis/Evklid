@@ -882,8 +882,8 @@ theorem primer5_formula (m g l φ₀ h W v₀ : ℝ) (hm : 0 < m) (hg : 0 < g) (
   have h0 : 0 ≤ h := by rw [e]; exact mul_nonneg hl.le (by linarith [cos_le_one φ₀])
   exact ⟨e, hW, (hitrost_v_najnizji_legi m g h v₀ hm hg h0 hv).1 (hW.symm.trans hK)⟩
 
-example := primer5_formula 1 10 1 0 0 0 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by simp [legaNiti]) (by norm_num) (by norm_num)
+example := primer5_formula 1 9 1 (π / 3) (1 / 2) (9 / 2) 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by rw [(dvig 1 (π / 3)).1, cos_pi_div_three]; norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 5, 1. korak: 1 − cos 30° na tisočinko.
 trditev: FIZ-SS-3/nihanje#primer-5-kosinus
@@ -916,7 +916,7 @@ theorem primer5_najnizja_lega (h v₀ : ℝ) (hh : 0 ≤ h) (hv : 0 ≤ v₀) :
     20 * 9.81 * h = 1 / 2 * 20 * v₀ ^ 2 ↔ v₀ = √(2 * 9.81 * h) :=
   hitrost_v_najnizji_legi 20 9.81 h v₀ (by norm_num) (by norm_num) hh hv
 
-example := primer5_najnizja_lega 0 0 le_rfl le_rfl
+example := primer5_najnizja_lega (1 / 19.62) 1 (by norm_num) zero_le_one
 
 /-- Primer 5, 5. korak: hitrost 2,56 m/s (na stotinko).
 trditev: FIZ-SS-3/nihanje#primer-5-hitrost
@@ -1016,8 +1016,8 @@ theorem nitno_nihalo_povzetek (m g l φ₀ v₀ : ℝ) (hm : 0 < m) (hg : 0 < g)
   obtain ⟨h1, -, h3⟩ := primer5_formula m g l φ₀ _ _ v₀ hm hg hl hv rfl rfl hE
   exact ⟨h1, by rw [← h1]; exact h3⟩
 
-example := nitno_nihalo_povzetek 1 10 1 0 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  (by simp [legaNiti])
+example := nitno_nihalo_povzetek 1 9 1 (π / 3) 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by rw [(dvig 1 (π / 3)).1, cos_pi_div_three]; norm_num)
 
 /-! ## Drugače -/
 

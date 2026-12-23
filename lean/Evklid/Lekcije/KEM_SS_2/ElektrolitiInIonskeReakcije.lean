@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-2/elektroliti-in-ionske-reakcije.md
-sha256: 60b9ebdf2312e35a5452a69054b3ead988b4d7442d62cf1ae99be531b40cffbf
+sha256: bfc3fcd001b34afc09ba15036d2879466745cc8fad72892b27a6cf787c9de4ed
 Model: delec je preslikava elementov v število atomov skupaj z nabojem `q`; enačba je urejena, če ohranja atome vsakega elementa in
 skupni naboj; oznake stanj (aq), (s), (g) so izpuščene. Pravila topnosti iz lekcije so tabela `topnost` (kation, anion). Množine so
 v mol, prostornine v L, koncentracije v mol/L, mase v g, konstante brez enote; pOH = −log₁₀[OH⁻], pH = 14 − pOH pri 25 °C. Za raztopino
@@ -173,6 +173,7 @@ def topnost : Kation → Anion → Topnost
   | .Ca, .SO4 => .slabo
   | _, .SO4 => .topna
   | .Ba, .OH => .topna
+  | .Ca, .OH => .slabo
   | _, _ => .netopna
 
 /-- Pri mešanju NaCl in KNO₃ so po pravilih vse štiri možne kombinacije ionov topne, oborine ni.
@@ -492,16 +493,17 @@ theorem napaka_indeks (k : ℤ) : Urejena [(1, CaCl2)] [(1, Ca2), (2, Cl1)] ∧
   · rintro rfl e; cases e <;> rfl
 
 /-- Povzetek pravil: soli Na⁺, K⁺, NH₄⁺ in nitrati topni; AgCl, BaSO₄ ne; karbonati, sulfidi in hidroksidi drugih kationov ne
-(izjema Ba(OH)₂).
+(izjemi: Ba(OH)₂ je topen, Ca(OH)₂ slabo topen).
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#povzetek-topnost
 besedilo: »**Pravila topnosti**: soli $\mathrm{Na^+}$, $\mathrm{K^+}$, $\mathrm{NH_4^+}$ in nitrati so topni; $\mathrm{AgCl}$, $\mathrm{BaSO_4}$, večina karbonatov, sulfidov in hidroksidov ni.« -/
 theorem povzetek_topnost : (∀ a, topnost .Na a = .topna ∧ topnost .K a = .topna ∧ topnost .NH4 a = .topna) ∧
     (∀ k, topnost k .NO3 = .topna) ∧ topnost .Ag .Cl = .netopna ∧ topnost .Ba .SO4 = .netopna ∧
-    ∀ k ∈ [Kation.Ag, .Pb, .Ca, .Fe], topnost k .CO3 = .netopna ∧ topnost k .S = .netopna ∧ topnost k .OH = .netopna := by
+    ∀ k ∈ [Kation.Ag, .Pb, .Ca, .Fe], topnost k .CO3 = .netopna ∧ topnost k .S = .netopna ∧
+      topnost k .OH = match k with | .Ca => .slabo | _ => .netopna := by
   refine ⟨fun a => by cases a <;> exact ⟨rfl, rfl, rfl⟩, fun k => by cases k <;> rfl, rfl, rfl, fun k hk => ?_⟩
   cases k <;> simp at hk <;> exact ⟨rfl, rfl, rfl⟩
 
-example := povzetek_topnost.2.2.2.2 Kation.Ca (by simp)
+example := povzetek_topnost.2.2.2.2 Kation.Fe (by simp)
 
 /-- Masa oborine AB iz `c₁ V₁` ionov A in `c₂ V₂` ionov B (razmerje 1 : 1): `min(c₁ V₁, c₂ V₂) · M`.
 trditev: KEM-SS-2/elektroliti-in-ionske-reakcije#povzetek-masa

@@ -179,7 +179,7 @@ $A_\mathrm{k} = 2\,\mathrm{kW} \cdot 5\,\mathrm{h} = 10\,\mathrm{kWh}$. Število
 
 ## Drugače: Bolj natančno
 
-**GPS.** Tri razdalje bi zadoščale za lego, če bi bila ura v telefonu popolna: ustrezata jim le dve točki, ena od njiju pa je daleč od tal. Ni, zato telefon s četrtim satelitom izračuna še, za koliko se njegova ura zmoti. Ure na satelitih so atomske. Na višini satelitov čas teče malenkost drugače kot na tleh (to razloži teorija relativnosti), zato jih sproti popravljajo.
+**GPS.** Tri razdalje bi zadoščale za lego, če bi bila ura v telefonu popolna: ustrezata jim le dve točki, ena od njiju pa je daleč od tal. Ura v telefonu pa ni popolna, zato telefon s četrtim satelitom izračuna še, za koliko se njegova ura zmoti. Ure na satelitih so atomske. Na višini satelitov čas teče malenkost drugače kot na tleh (to razloži teorija relativnosti), zato jih sproti popravljajo.
 
 **Laser.** Atomi v laserju dobijo energijo (npr. iz električnega toka). Foton, ki gre mimo vzbujenega atoma, ga spodbudi, da izseva še en povsem enak foton: iste barve, v isti smeri, v istem taktu. Zrcali ta proces ponavljata, zato se svetloba krepi. CD bere nevidna infrardeča svetloba, Blu-ray pa modro-vijolična, ki jo lahko zberemo v manjšo piko.
 

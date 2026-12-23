@@ -545,7 +545,7 @@ theorem nihalo_kot_vzmet (m g l x : ℝ) (hm : 0 < m) (hl : 0 < l) :
       T0v m (m * g / l) = T0n l g :=
   ⟨majhen_kot _, by field_simp, T0v_nihalo m l g hm⟩
 
-example := (nihalo_kot_vzmet 1 10 1 0 (by norm_num) (by norm_num)).1 (by rw [st]; simp; positivity)
+example := (nihalo_kot_vzmet 1 10 1 0.1 (by norm_num) (by norm_num)).1 (by rw [st, abs_of_pos (by norm_num)]; linarith [pi_gt_three])
 
 /-- Nihalo pri majhnih kotih: najmanjša perioda.
 pomozno -/

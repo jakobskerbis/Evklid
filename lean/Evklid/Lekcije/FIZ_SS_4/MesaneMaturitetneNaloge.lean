@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/mesane-maturitetne-naloge.md
-sha256: 02f8b4f2a464622584ac931bb490df0fe51da72f8d3caaae183dff18d1b105f6
+sha256: cfb527358712d90e36bcb317c79b81e8f851d990f6ce22b4c657a4301396c70e
 Model: količine so realna števila v enotah, ki jih navaja lekcija (SI, pri Keplerju tudi leta in a.e.); enote so izpuščene. Zakoni so definicije: `nihaj` (nitno
 nihalo 2π√(l/g)), `sila` (gravitacijski zakon GmM/r²), `stefan` (σT⁴), `izsev` (4πR²σT⁴), `tok` (L/(4πd²)), `kepler` (2π√(a³/(GM))), `moc` (U²/R). Obrazec za
 `kepler` je za krožno tirnico izpeljan iz gravitacijskega in 2. Newtonovega zakona. Pri prostem padu je izhodišče h = gt²/2. Sorazmernost y ∝ xⁿ pomeni y = k·xⁿ s stalnim k; ulomljena potenca je realna potenca. Vsa razmerja so izpeljana iz teh definicij za
@@ -251,7 +251,7 @@ besedilo: »$$\frac{y_2}{y_1} = \left(\frac{x_2}{x_1}\right)^{n}$$« -/
 theorem metoda_razmerij (y₁ y₂ k n x₁ x₂ : ℝ) (hk : k ≠ 0) (h₁ : 0 < x₁) (h₂ : 0 < x₂) (e₁ : y₁ = k * x₁ ^ n)
     (e₂ : y₂ = k * x₂ ^ n) : y₂ / y₁ = (x₂ / x₁) ^ n := by rw [e₁, e₂, metoda k n x₁ x₂ hk h₁ h₂]
 
-example := metoda_razmerij 5 5 5 0 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := metoda_razmerij 3 12 3 2 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Razlaga: pri y = k·xⁿ·zᵐ je razmerje produkt razmerij posameznih količin.
 trditev: FIZ-SS-4/mesane-maturitetne-naloge#vec-kolicin

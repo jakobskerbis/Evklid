@@ -221,7 +221,8 @@ besedilo: »delo je nič le, če je sila pravokotna na vsak premik po ploskvi. Z
 theorem pravokotnost (F : EuclideanSpace ℝ (Fin 3)) (W : Submodule ℝ (EuclideanSpace ℝ (Fin 3))) :
     (∀ s ∈ W, inner ℝ s F = 0) ↔ F ∈ Wᗮ := (Submodule.mem_orthogonal W F).symm
 
-example := (pravokotnost 0 ⊥).1 (fun s _ => inner_zero_right s)
+example := (pravokotnost (EuclideanSpace.single 2 1) (Submodule.span ℝ {EuclideanSpace.single 0 1})).1 (fun s hs => by
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hs; simp [inner_smul_left, EuclideanSpace.inner_single_left])
 
 /-- Razlaga 4: v homogenem polju (E ≠ 0) velja ΔU = E·Δx, zato so ploskve pri enakih korakih napetosti enako razmaknjene.
 trditev: FIZ-SS-2/elektricno-polje-in-prevodniki#enak-razmik

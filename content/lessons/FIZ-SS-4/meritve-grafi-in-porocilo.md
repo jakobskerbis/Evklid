@@ -329,7 +329,7 @@ točka: 0,8; 3,2 | (0,8; 3,2) | levo
 ~ 0,25 | To je $\dfrac{1}{k}$; manjka faktor $4\pi^2$.
 > $k = \dfrac{3{,}2\,\mathrm{s^2}}{0{,}8\,\mathrm{m}} = 4{,}0\,\mathrm{s^2/m}$, $g = \dfrac{4\pi^2}{4{,}0} \approx 9{,}87\,\mathrm{m/s^2}$.
 
-? Ana je izmerila $l = (0{,}500 \pm 0{,}002)\,\mathrm{m}$ in $T = (1{,}42 \pm 0{,}02)\,\mathrm{s}$ ter dobila $g = 9{,}79\,\mathrm{m/s^2}$. Napako je računala tako. **Korak 1:** $\delta_l = 0{,}002/0{,}500 = 0{,}4\,\%$. **Korak 2:** $\delta_T = 0{,}02/1{,}42 = 1{,}4\,\%$. **Korak 3:** $\delta_g = \delta_l + \delta_T = 1{,}8\,\%$. **Korak 4:** $\Delta g = 0{,}018 \cdot 9{,}79\,\mathrm{m/s^2} \approx 0{,}2\,\mathrm{m/s^2}$. Kateri korak je napačen?
+? Ana je izmerila $l = (0{,}500 \pm 0{,}002)\,\mathrm{m}$ in $T = (1{,}42 \pm 0{,}02)\,\mathrm{s}$ ter dobila $g \approx 9{,}79\,\mathrm{m/s^2}$. Napako je računala tako. **Korak 1:** $\delta_l = 0{,}002/0{,}500 = 0{,}4\,\%$. **Korak 2:** $\delta_T = 0{,}02/1{,}42 \approx 1{,}4\,\%$. **Korak 3:** $\delta_g = \delta_l + \delta_T = 1{,}8\,\%$. **Korak 4:** $\Delta g = 0{,}018 \cdot 9{,}79\,\mathrm{m/s^2} \approx 0{,}2\,\mathrm{m/s^2}$. Kateri korak je napačen?
 - Korak 1.
 ~ Relativna napaka dolžine je pravilna: absolutna napaka, deljena z izmerjeno vrednostjo.
 - Korak 2.

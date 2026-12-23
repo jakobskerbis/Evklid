@@ -229,7 +229,7 @@ Nov primer: $1{,}2\,\mathrm{g}$ magnezija ($M = 24{,}31\,\mathrm{g/mol}$) v $50\
 + $18\,\mathrm{g}$
 - $9{,}0\,\mathrm{g}$
 ~ To dobiš, če vzameš $n(\mathrm{H_2O}) = n(\mathrm{O_2})$. Po enačbi da en mol kisika dva mola vode.
-> $n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 = 18\,\mathrm{g}$.
+> $n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 \approx 18\,\mathrm{g}$.
 
 ? Kolikšna je masa $2{,}00\,\mathrm{L}$ ogljikovega dioksida ($M = 44{,}01\,\mathrm{g/mol}$) pri $25\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$? ($R = 8{,}314\,\mathrm{kPa\,L/(mol\,K)}$) Rezultat vpiši na stotinko grama.
 = 3,60 g | 0,02

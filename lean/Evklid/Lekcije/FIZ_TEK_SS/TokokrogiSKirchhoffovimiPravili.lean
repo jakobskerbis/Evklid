@@ -128,7 +128,7 @@ theorem zancno_pravilo (I : ℝ) (h : Krog 9.0 60 300 I) {V : Type} (phi : V →
   have e : I = 0.025 := by rw [((tok_pedala I).1).1 h]; norm_num
   subst e; exact ⟨by norm_num, by norm_num, by norm_num, zanka phi p n hp⟩
 
-example := zancno_pravilo 0.025 (((tok_pedala _).1).2 (by norm_num)) (fun i : ℕ => (i : ℝ)) (fun _ => 0) 3 rfl
+example := zancno_pravilo 0.025 (((tok_pedala _).1).2 (by norm_num)) (![0, 9, 7.5] : Fin 3 → ℝ) (fun i => (Fin.ofNat 3 i)) 3 rfl
 
 /-- Postopek 2: vozlišča V, veje E z začetkom s in koncem t; če pravilo vozlišča (vsota pritekajočih = vsota odtekajočih tokov) velja v vseh
 vozliščih razen v₀, velja samodejno tudi v v₀.
@@ -503,7 +503,7 @@ theorem povzetek_zanka {V : Type} (phi : V → ℝ) (p : ℕ → V) (n : ℕ) (h
     ∑ i ∈ Finset.range n, (phi (p (i + 1)) - phi (p i)) = 0 ∧ b - a = -(I * R) :=
   ⟨zanka phi p n hp, by linarith⟩
 
-example := povzetek_zanka (fun i : ℕ => (i : ℝ)) (fun _ => 0) 3 rfl 7.5 0 0.025 300 (by norm_num)
+example := povzetek_zanka (![0, 9, 7.5] : Fin 3 → ℝ) (fun i => (Fin.ofNat 3 i)) 3 rfl 7.5 0 0.025 300 (by norm_num)
 
 /-- Povzetek 5: moč na uporniku, na porabniku, največja moč in izkoristek.
 trditev: FIZ-TEK-SS/tokokrogi-s-kirchhoffovimi-pravili#povzetek-moc

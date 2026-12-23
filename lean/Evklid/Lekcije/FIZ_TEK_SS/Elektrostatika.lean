@@ -245,8 +245,9 @@ theorem tabela_sila (Fg Fe : ℝ → ℝ → ℝ → ℝ) (g1 : ∀ a x y r, Fg 
       ∃ k : ℝ, ∀ q₁ q₂ r, 0 < r → Fe q₁ q₂ r = k * (q₁ * q₂ / r ^ 2) :=
   ⟨(coulomb Fg g1 g2 g3).exists, (coulomb Fe h1 h2 h3).exists⟩
 
-example := tabela_sila (fun _ _ _ => 0) (fun _ _ _ => 0) (fun _ _ _ _ => by simp) (fun _ _ _ _ => by simp)
-  (fun _ _ _ _ _ => by simp) (fun _ _ _ _ => by simp) (fun _ _ _ _ => by simp) (fun _ _ _ _ _ => by simp)
+example := tabela_sila (Coul 5) (Coul 7) (fun a x y r => (sorazmerja 5 x y r a 1 1).1) (fun a x y r => (sorazmerja 5 x y r 1 a 1).2.1)
+  (fun c x y r _ => (sorazmerja 5 x y r 1 1 c).2.2) (fun a x y r => (sorazmerja 7 x y r a 1 1).1) (fun a x y r => (sorazmerja 7 x y r 1 a 1).2.1)
+  (fun c x y r _ => (sorazmerja 7 x y r 1 1 c).2.2)
 
 /-- Električna sila med protonoma je pri vsaki razdalji okoli 10³⁶-krat večja od gravitacijske (G = 6,67·10⁻¹¹).
 trditev: FIZ-TEK-SS/elektrostatika#protona

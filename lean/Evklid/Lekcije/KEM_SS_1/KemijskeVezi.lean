@@ -4,7 +4,8 @@ sha256: b2470bdd289ac4cf17c7172958a8ce381ce88411cdaff4c53c452139f104c260
 Model: `EN` so elektronegativnosti iz lekcije, `dEN a b` = |a − b|, `vez k₁ k₂ d` je merilo lekcije (k = »atom je kovina«): dve kovini
 kovinska vez, sicer ΔEN do 0,4 nepolarna, do 1,7 polarna, nad 1,7 ionska. Okteti: atom z v valenčnimi elektroni in k skupnimi pari ima
 v zunanji lupini v + k elektronov. Naboji ionov so cela števila, enačba nabojev v formuli AₐB_b je a·q₊ + b·q₋ = 0. Polarnost
-molekule: vsota dipolov vezi, ki so vektorji v smereh vezi z enako velikostjo d > 0 (enake vezi); nepolarna molekula ima vsoto 0.
+molekule: vsota dipolov vezi, ki so vektorji v smereh vezi z enako velikostjo d > 0 (enake vezi); nepolarna molekula ima vsoto 0,
+zalomljena ima med smerema vezi kot φ < π.
 Ni v Leanu: zakaj vezi nastanejo in lastnosti snovi (tališče, krhkost, kovnost, prevodnost): izkustvena dejstva in delčne razlage;
 stabilnost okteta; oblike molekul so podatek (zalomljena voda, ravna molekula CO₂, tetraeder CCl₄); meji 0,4 in 1,7 sta dogovor, HF je
 izjema od meje 1,7; simulaciji, zgodbe (popotniki, svetilka) in vrstice z vprašanji.
@@ -16,6 +17,8 @@ public import Mathlib
 public section
 
 namespace Evklid.Lekcije.KEM_SS_1.KemijskeVezi
+
+open InnerProductGeometry RealInnerProductSpace
 
 /-- Elementi iz lekcije. -/
 inductive El | H | C | N | O | Na | Mg | Cl | K | Ca | Br
@@ -73,17 +76,37 @@ theorem dvojna_trojna (b k : ℕ) : (6 + b * 1 = 8 ↔ b = 2) ∧ (6 + k = 8 ↔
 
 /-! ## Razlaga: polarnost molekule -/
 
-/-- Razlaga 6: v zalomljeni molekuli smeri vezi u, v nista nasprotni (v ≠ −u), zato vsota dveh enako velikih dipolov ni 0; na strani
-kisika in vodikov ostane neto dipol.
+/-- Razlaga 6: smeri vezi u, v sta enotska vektorja od vodikov h kisiku, kot med njima je φ. Vsota dipolov ima kvadrat dolžine
+2d²(1 + cos φ); pri zalomljeni molekuli (φ < π) je to več kot 0 in oba dipola kažeta na isto stran, v smer vsote; pri φ = π je vsota 0.
 trditev: KEM-SS-1/kemijske-vezi#voda-polarna
 besedilo: »Molekula je zalomljena, oba vodika sta na isti strani. Zato je ena stran molekule negativna, druga pozitivna in voda je polarna.« -/
-theorem voda_polarna (u v : ℝ × ℝ × ℝ) (d : ℝ) (hd : 0 < d) (zalomljena : v ≠ -u) : d • u + d • v ≠ 0 := by
-  rw [← smul_add]
-  refine smul_ne_zero hd.ne' fun h => zalomljena ?_
-  rw [add_comm] at h
-  exact eq_neg_of_add_eq_zero_left h
+theorem voda_polarna (u v : EuclideanSpace ℝ (Fin 3)) (d : ℝ) (hd : 0 < d) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
+    ‖d • u + d • v‖ ^ 2 = 2 * d ^ 2 * (1 + Real.cos (angle u v)) ∧
+    (angle u v < Real.pi → d • u + d • v ≠ 0 ∧ 0 < ⟪d • u, d • u + d • v⟫ ∧ 0 < ⟪d • v, d • u + d • v⟫) ∧
+    (angle u v = Real.pi → d • u + d • v = 0) := by
+  have c : ⟪u, v⟫ = Real.cos (angle u v) := by rw [cos_angle, hu, hv]; norm_num
+  have n : ‖d • u + d • v‖ ^ 2 = 2 * d ^ 2 * (1 + Real.cos (angle u v)) := by
+    rw [norm_add_sq_real, norm_smul, norm_smul, hu, hv, real_inner_smul_left, real_inner_smul_right, c, mul_one, Real.norm_eq_abs, sq_abs]
+    ring
+  refine ⟨n, fun h => ?_, fun h => ?_⟩
+  · have k : -1 < Real.cos (angle u v) := by
+      rw [← Real.cos_pi]
+      exact Real.strictAntiOn_cos ⟨angle_nonneg u v, angle_le_pi u v⟩ ⟨Real.pi_pos.le, le_rfl⟩ h
+    have p : 0 < d ^ 2 * (1 + Real.cos (angle u v)) := mul_pos (pow_pos hd 2) (by linarith)
+    refine ⟨fun e => ?_, ?_, ?_⟩
+    · rw [e, norm_zero] at n; nlinarith
+    · rw [inner_add_right, real_inner_smul_left, real_inner_smul_right, real_inner_smul_left, real_inner_smul_right,
+        real_inner_self_eq_norm_sq, hu, c]
+      linarith
+    · rw [inner_add_right, real_inner_smul_left, real_inner_smul_right, real_inner_smul_left, real_inner_smul_right,
+        real_inner_self_eq_norm_sq, hv, real_inner_comm, c]
+      linarith
+  · rw [h, Real.cos_pi] at n
+    exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (by rw [n]; ring))
 
-example := voda_polarna (1, 0, 0) (0, 1, 0) 1 (by norm_num) (by simp)
+example := (voda_polarna (EuclideanSpace.single 0 1) (EuclideanSpace.single 1 1) 1 (by norm_num) (by simp) (by simp)).2.1 (by
+  rw [inner_eq_zero_iff_angle_eq_pi_div_two _ _ |>.1 (by simp [EuclideanSpace.inner_single_left])]
+  exact half_lt_self Real.pi_pos)
 
 /-- Razlaga 6: v ravni molekuli O=C=O sta dipola enako velika in nasprotna, vsota je 0 (v poljubni smeri u); polarni vezi z d ≠ 0 torej
 ne zadoščata za polarno molekulo.

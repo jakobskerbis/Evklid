@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/osoncje-in-gibanje-planetov.md
-sha256: c409febe05728c79bf77f6e03d2c1a2a14ab93675a2f6d80416f045e32846776
+sha256: aa4f4611bd5dd66f7ef08576cc6820a29b41fcbbb7ebda7e7f19c0d4197dbf25
 Model: količine so realna števila v osnovnih enotah SI (km = 1000 m, ura = 3600 s), razdalje planetov tudi v a.e. in časi v letih
 (tam sta to enoti razdalje in obhodnega časa Zemlje). `Krozenje G M m r v T`: telo z maso m kroži po krožnici s polmerom r okoli
 mase M; gravitacijska sila (Newtonov zakon) je centripetalna sila, obseg krožnice prevozi v času T. Iz tega je izpeljan tretji
@@ -125,13 +125,36 @@ theorem vrtilna {x y vx vy k : ℝ → ℝ} (C : Centralno x y vx vy k) (s t : �
     (((C.dx t).fun_mul (C.dvy t)).fun_sub ((C.dy t).fun_mul (C.dvx t))).congr_deriv (by ring)
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) s t
 
-/-- Enakomerno kroženje po enotski krožnici je centralno gibanje.
+/-- Faktor nekrožnega tira: razdalja od središča je 1/nG. -/
+noncomputable def nG (t : ℝ) : ℝ := 1 + cos t / 2
+/-- Kot nekrožnega tira; odvod je (8/9)·nG². -/
+noncomputable def nK (t : ℝ) : ℝ := t + 8 / 9 * sin t + 1 / 9 * (sin t * cos t)
+/-- Hitrost nekrožnega tira, prva komponenta. -/
+noncomputable def nVx (t : ℝ) : ℝ := sin t / 2 / nG t ^ 2 * cos (nK t) - 8 / 9 * nG t * sin (nK t)
+/-- Hitrost nekrožnega tira, druga komponenta. -/
+noncomputable def nVy (t : ℝ) : ℝ := sin t / 2 / nG t ^ 2 * sin (nK t) + 8 / 9 * nG t * cos (nK t)
+
+/-- Nekrožno centralno gibanje: pri t = 0 je razdalja od središča 2/3 in hitrost 4/3, pri t = π pa 2 in 4/9.
 pomozno -/
-theorem centralno_je : Centralno cos sin (fun t => -sin t) cos (fun _ => 1) where
-  dx t := hasDerivAt_cos t
-  dy t := hasDerivAt_sin t
-  dvx t := (hasDerivAt_sin t).fun_neg.congr_deriv (by ring)
-  dvy t := (hasDerivAt_cos t).congr_deriv (by ring)
+theorem centralno_nekrozno : Centralno (fun t => cos (nK t) / nG t) (fun t => sin (nK t) / nG t) nVx nVy
+    (fun t => (8 / 9) ^ 2 * nG t ^ 4 - cos t / 2 / nG t - sin t ^ 2 / 2 / nG t ^ 2) := by
+  have g0 : ∀ t, nG t ≠ 0 := fun t => ne_of_gt (by unfold nG; linarith [neg_one_le_cos t])
+  have dg : ∀ t, HasDerivAt nG (-(sin t / 2)) t := fun t =>
+    (((hasDerivAt_cos t).div_const 2).const_add 1).congr_deriv (by ring)
+  have dk : ∀ t, HasDerivAt nK (8 / 9 * nG t ^ 2) t := fun t =>
+    (((hasDerivAt_id' t).fun_add ((hasDerivAt_sin t).const_mul (8 / 9))).fun_add
+      (((hasDerivAt_sin t).fun_mul (hasDerivAt_cos t)).const_mul (1 / 9))).congr_deriv (by
+        unfold nG; linear_combination -(1 / 9) * sin_sq_add_cos_sq t)
+  have dC := fun t => (hasDerivAt_cos _).comp t (dk t)
+  have dS := fun t => (hasDerivAt_sin _).comp t (dk t)
+  have dq := fun t => ((hasDerivAt_sin t).div_const 2).fun_div ((dg t).fun_pow 2) (pow_ne_zero 2 (g0 t))
+  refine ⟨fun t => ((dC t).fun_div (dg t) (g0 t)).congr_deriv ?_, fun t => ((dS t).fun_div (dg t) (g0 t)).congr_deriv ?_,
+    fun t => (((dq t).fun_mul (dC t)).fun_sub (((dg t).const_mul (8 / 9)).fun_mul (dS t))).congr_deriv ?_,
+    fun t => (((dq t).fun_mul (dS t)).fun_add (((dg t).const_mul (8 / 9)).fun_mul (dC t))).congr_deriv ?_⟩ <;>
+  · have := g0 t
+    simp only [Function.comp, nVx, nVy]
+    field_simp
+    ring
 
 /-- V točkah na veliki osi (razdalji r₁, r₂, hitrosti pravokotni na daljico) je r₁·v₁ = r₂·v₂; bližje je hitreje.
 pomozno -/
@@ -212,7 +235,9 @@ theorem enake_ploscine (x y vx vy k : ℝ → ℝ) (C : Centralno x y vx vy k) (
   unfold ploscina
   rw [e]; simp
 
-example := enake_ploscine _ _ _ _ _ centralno_je 0 π 1 1 1 1 (by simp) (by simp) (by simp) (by simp) (by norm_num) (by norm_num)
+example := enake_ploscine _ _ _ _ _ centralno_nekrozno 0 π (2 / 3) 2 (4 / 3) (4 / 9) (by norm_num [nG, nK, nVx, nVy])
+  (by norm_num [nG, nK, nVx, nVy]) (by norm_num [nG, nK, nVx, nVy]) (by norm_num [nG, nK, nVx, nVy])
+  (by norm_num) (by norm_num)
 
 /-- Zemlja: iz enakih ploščin (r₁·v₁ = r₂·v₂) ter razdalj 147,1 in 152,1 milijona km in hitrosti 30,3 km/s sledi hitrost v odsončju.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#odsoncje
@@ -694,7 +719,9 @@ theorem povzetek_drugi (x y vx vy k : ℝ → ℝ) (C : Centralno x y vx vy k) (
   have h := enake_ploscine x y vx vy k C t₁ t₂ r₁ r₂ v₁ v₂ p₁ h₁ p₂ h₂ hr₁ hv₂
   exact ⟨h.1, apsidi C t₁ t₂ r₁ r₂ v₁ v₂ p₁ h₁ p₂ h₂, h.2⟩
 
-example := povzetek_drugi _ _ _ _ _ centralno_je 0 π 1 1 1 1 (by simp) (by simp) (by simp) (by simp) (by norm_num) (by norm_num)
+example := povzetek_drugi _ _ _ _ _ centralno_nekrozno 0 π (2 / 3) 2 (4 / 3) (4 / 9) (by norm_num [nG, nK, nVx, nVy])
+  (by norm_num [nG, nK, nVx, nVy]) (by norm_num [nG, nK, nVx, nVy]) (by norm_num [nG, nK, nVx, nVy])
+  (by norm_num) (by norm_num)
 
 /-- Povzetek: tretji zakon; v enotah, kjer ima Zemlja (r = az, T = Tz) čas 1 in razdaljo 1, je T² = a³.
 trditev: FIZ-SS-4/osoncje-in-gibanje-planetov#povzetek-tretji

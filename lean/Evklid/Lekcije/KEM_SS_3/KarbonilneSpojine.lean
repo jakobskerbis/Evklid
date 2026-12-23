@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-3/karbonilne-spojine.md
-sha256: 64ba643dcf7f2ce37ce09488c3f758fc3aea9bb5a33993101cd44945565ae3b3
+sha256: b9dfed1b14a486dbd162315859fd5068bb3892e4b8a17a1d196aad95bd12f198
 Model: delec ali skupina je preslikava elementov v število atomov (z nabojem `q`; R in R1 sta ostanka verige, Nu poljuben nukleofil, [O] atom kisika iz oksidanta); enačba je urejena, če
 ohranja atome in naboj, pogoji nad njo niso del modela. Nasičena alkilna skupina s k ogljiki je CₖH₂ₖ₊₁. Mase so v g, množine v mol, molske mase (podatki lekcije) v g/mol; enote so izpuščene.
 Ni v Leanu: da reakcije potečejo, preskusa (barve, oborina, ogledalo), vrelišča, medmolekulske sile, topnost, polarnost in reaktivnost, definicije aldehida in ketona, poimenovanje,
@@ -409,7 +409,7 @@ theorem p4_odgovor : (∀ e, x_CH3_2C_OH_CN e = C4H7NO e) ∧ (∀ e, x_CH3_2CNN
 
 /-- Aldehid s k in keton z i in j ogljiki v alkilih imata sestavo CₙH₂ₙO; pri istem skupnem številu ogljikov je formula ista.
 trditev: KEM-SS-3/karbonilne-spojine#povzetek-formula
-besedilo: »Nasičeni aldehidi in ketoni imajo formulo $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$« -/
+besedilo: »Nasičeni aldehidi in ketoni brez obročev imajo formulo $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$« -/
 theorem povzetek_formula (k i j : ℤ) (h : k = i + j) : (∀ e, alkil k e + CHO e = karb (k + 1) e) ∧ ∀ e, alkil i e + CO e + alkil j e = karb (k + 1) e := by
   subst h
   refine ⟨fun e => ?_, fun e => ?_⟩ <;> cases e <;> simp [alkil, karb, CHO, CO] <;> omega

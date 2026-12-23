@@ -41,7 +41,7 @@ def pari (v : List Vez) : ℕ := (v.map fun t => t.2.2).sum
 /-- Ogrodje z `n` atomi C (številke 0 … n − 1) je veljavna povezana molekula: vsak naslednji atom je vezan na kakega prejšnjega,
 med dvema atomoma je največ ena (enojna, dvojna ali trojna) vez in noben C nima več kot štirih vezi. -/
 abbrev Molekula (n : ℕ) (v : List Vez) : Prop :=
-  (∀ t ∈ v, t.1 < t.2.1 ∧ t.2.1 < n ∧ 1 ≤ t.2.2) ∧ (v.map fun t => (t.1, t.2.1)).Nodup ∧
+  (∀ t ∈ v, t.1 < t.2.1 ∧ t.2.1 < n ∧ 1 ≤ t.2.2 ∧ t.2.2 ≤ 3) ∧ (v.map fun t => (t.1, t.2.1)).Nodup ∧
     (∀ j < n, 0 < j → ∃ t ∈ v, t.2.1 = j) ∧ ∀ i < n, stopnja v i ≤ 4
 
 /-- Red vezi med atomoma `i` in `j` (0, če nista vezana). -/

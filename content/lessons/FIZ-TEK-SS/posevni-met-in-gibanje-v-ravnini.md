@@ -230,7 +230,7 @@ točka: 0,9; 0,45 | vrh | nad
 ~ 0,09 | Pozabil si koren: čas do vrha je $\sqrt{\dfrac{2H}{g}}$.
 > $H = 0{,}45\,\mathrm{m}$. Čas do vrha je $\sqrt{\dfrac{2 \cdot 0{,}45}{9{,}81}} \approx 0{,}303$, torej $0{,}30\,\mathrm{s}$, ves let pa dvakrat toliko, $0{,}61\,\mathrm{s}$.
 
-? Kuhar vrže kocko sladkorja s pulta, ki je $0{,}90\,\mathrm{m}$ nad tlemi, s hitrostjo $2{,}0\,\mathrm{m/s}$ pod kotom $30^\circ$ navzgor. Dijak računa, kako daleč od pulta pade na tla: 1) $v_{0x} = 2{,}0 \cdot \cos 30^\circ = 1{,}73\,\mathrm{m/s}$; 2) $v_{0y} = 2{,}0 \cdot \sin 30^\circ = 1{,}0\,\mathrm{m/s}$; 3) $D = \dfrac{v_0^2 \sin 60^\circ}{g} = 0{,}35\,\mathrm{m}$. Kje je napaka?
+? Kuhar vrže kocko sladkorja s pulta, ki je $0{,}90\,\mathrm{m}$ nad tlemi, s hitrostjo $2{,}0\,\mathrm{m/s}$ pod kotom $30^\circ$ navzgor. Dijak računa, kako daleč od pulta pade na tla: 1) $v_{0x} = 2{,}0 \cdot \cos 30^\circ \approx 1{,}73\,\mathrm{m/s}$; 2) $v_{0y} = 2{,}0 \cdot \sin 30^\circ = 1{,}0\,\mathrm{m/s}$; 3) $D = \dfrac{v_0^2 \sin 60^\circ}{g} \approx 0{,}35\,\mathrm{m}$. Kje je napaka?
 - V koraku 1: vodoravna komponenta zahteva sinus.
 ~ Kot merimo od vodoravnice, zato je vodoravna komponenta res s kosinusom. Korak 1 je pravilen.
 - V koraku 2: $\sin 30^\circ$ ni $0{,}5$.

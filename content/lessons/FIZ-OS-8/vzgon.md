@@ -120,7 +120,7 @@ $F_{vz} = \rho_t \cdot g \cdot V$ in $F_g = m \cdot g$; telo ne potone, če je $
 3. Teža: $F_g = 0{,}37 \cdot 9{,}81 \approx 3{,}63\,\mathrm{N}$.
 4. Teža je večja od vzgona, zato pločevinka potone.
 5. Največja masa: vzgon mora biti vsaj enak teži, torej mora biti masa pločevinke največ enaka masi izpodrinjene vode, $m_{max} = 1000\,\mathrm{kg/m^3} \cdot 0{,}00036\,\mathrm{m^3} = 0{,}36\,\mathrm{kg}$.
-6. Odgovor: navadna kola potone. Pločevinka z maso pod $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.
+6. Odgovor: navadna kola potone. Da ne bi potonila, ima lahko pločevinka največ $360\,\mathrm{g}$ (takrat ravno lebdi); dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.
 
 ### Primer 4: zdaj ti
 

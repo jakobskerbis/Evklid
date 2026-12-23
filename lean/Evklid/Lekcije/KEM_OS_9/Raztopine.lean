@@ -1,7 +1,7 @@
 /-
 vir: content/lessons/KEM-OS-9/raztopine.md
 sha256: 66bbf06d53f1e05a190fad4f9afe1df1c1f14fb0db9539965faa4654882459b6
-Model: raztopina je par nenegativnih mas (topljenec, topilo) v gramih, masa raztopine je njuna vsota (masi se ohranita), masni delež je
+Model: raztopina je par mas (topljenec, topilo) v gramih (nenegativnost je predpostavka, kjer je potrebna), masa raztopine je njuna vsota (masi se ohranita), masni delež je
 `m(topljenca) / m(raztopine)`, masna koncentracija `m(topljenca) / V(raztopine)` v g/L. Mase, prostornine in deleži so realna števila,
 odstotek je stotina, mililiter tisočina litra. Dolivanje vode poveča le maso topila; odlivanje homogene raztopine pusti enak del obeh mas.
 »Skoraj natanko 1 g« na mililiter in »blizu 1000 g/L« pomenita odstopanje gostote največ 1 %. Približki so dokazani z mejami, ki
@@ -505,12 +505,13 @@ example := fizioloska_gostota ⟨9, 996⟩ 1 (by norm_num [masa]) (by norm_num [
 razlikuje največ za 1 %, se delež v odstotkih od števila gramov v 100 mL razlikuje največ za 1/99 vrednosti.
 trditev: KEM-OS-9/raztopine#brez-gostote
 besedilo: »Iz enega podatka torej drugega ne moreš izračunati, če ne poznaš gostote. Pri razredčenih vodnih raztopinah je gostota blizu $1000\,\text{g/L}$, zato je masni delež v odstotkih skoraj enak številu gramov topljenca v $100\,\text{mL}$ raztopine.« -/
-theorem brez_gostote : (∃ (r s : Raztopina) (V : ℝ), 0 < V ∧ γ r.topljenec V = γ s.topljenec V ∧ r.delez ≠ s.delez) ∧
-    (∃ (r : Raztopina) (V U : ℝ), 0 < V ∧ 0 < U ∧ γ r.topljenec V ≠ γ r.topljenec U) ∧
+theorem brez_gostote : (∃ (r s : Raztopina) (V : ℝ), (0 < r.topljenec ∧ 0 < r.topilo) ∧ (0 < s.topljenec ∧ 0 < s.topilo) ∧ 0 < V ∧
+      γ r.topljenec V = γ s.topljenec V ∧ r.delez ≠ s.delez) ∧
+    (∃ (r : Raztopina) (V U : ℝ), (0 < r.topljenec ∧ 0 < r.topilo) ∧ 0 < V ∧ 0 < U ∧ γ r.topljenec V ≠ γ r.topljenec U) ∧
     ∀ (r : Raztopina) (V : ℝ), 0 < V → 0 ≤ r.topljenec → |r.masa / V - 1000| ≤ 10 →
       |100 * r.delez - γ r.topljenec V * (100 * mL)| ≤ γ r.topljenec V * (100 * mL) / 99 := by
-  refine ⟨⟨⟨9, 991⟩, ⟨9, 1091⟩, 1, by norm_num, rfl, by norm_num [delez, masa]⟩,
-    ⟨⟨9, 991⟩, 1, 2, by norm_num, by norm_num, by norm_num [γ]⟩, fun r V hV ht hρ => ?_⟩
+  refine ⟨⟨⟨9, 991⟩, ⟨9, 1091⟩, 1, by norm_num, by norm_num, by norm_num, rfl, by norm_num [delez, masa]⟩,
+    ⟨⟨9, 991⟩, 1, 2, by norm_num, by norm_num, by norm_num, by norm_num [γ]⟩, fun r V hV ht hρ => ?_⟩
   rw [abs_le] at hρ
   have hp : 0 < r.masa / V := by linarith [hρ.1]
   have hm : 0 < r.masa := by

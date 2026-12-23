@@ -367,8 +367,8 @@ theorem obrazci_5 (B n : E3) (S x y U dt : ℝ) (hn : ‖n‖ = 1) (h : angle B 
     (hU : U * dt = -(Fi ‖B‖ S y - Fi ‖B‖ S x)) :
     pretok B n S = ‖B‖ * S * cos (st x) ∧ U = -((Fi ‖B‖ S y - Fi ‖B‖ S x) / dt) :=
   ⟨Fi_kot B n S x hn h, by rw [← neg_div, eq_div_iff ht, hU]⟩
-example := obrazci_5 (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) 1 0 0 0 1 enota_e
-  (by rw [angle_e]; simp [st]) (by norm_num) (by simp)
+example := obrazci_5 (EuclideanSpace.single 0 1) (EuclideanSpace.single 0 1) 1 0 60 (1 / 2) 1 enota_e
+  (by rw [angle_e]; simp [st]) (by norm_num) (by simp only [Fi, cos60, cos0, enota_e]; norm_num)
 /-- Primer 5: ploščina kvadrata.
 trditev: FIZ-SS-3/indukcija#zasuk-ploscina
 besedilo: »Ploščina: $S = (0{,}20\,\mathrm{m})^2 = 0{,}04\,\mathrm{m^2}$.« -/

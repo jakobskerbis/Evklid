@@ -264,7 +264,7 @@ napis: 4; 0,12 | NO_2 | pod | oranžna
 kemija: H2 + I2 -> 2 HI
 kemija: N2O4 -> 2 NO2
 kemija: CH3COOH + C2H5OH -> CH3COOC2H5 + H2O
-vrednost: 1.573^2/(0.214*0.214) | 54.0
+vrednost: 1.573^2/(0.2135*0.2135) | 54.3
 vrednost: 0.939^2/(0.531*0.0306) | 54.3
 vrednost: 0.787^2/(0.107*0.107) | 54.1
 vrednost: 0.84/2.0 | 0.42

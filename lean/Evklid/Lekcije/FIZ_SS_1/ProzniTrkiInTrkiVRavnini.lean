@@ -935,7 +935,8 @@ besedilo: »Izrek o gibalni količini je vektorski: $\vec F\,\Delta t = \Delta\v
 theorem povzetek_izrek (m : ℝ) (F a : ℝ × ℝ) (v : ℝ → ℝ × ℝ) (hN : F = m • a) (hv : ∀ t, HasDerivAt v a t) (t dt : ℝ) :
     dt • F = m • v (t + dt) - m • v t := sunek_vektorsko m F a v hN hv t dt
 
-example := povzetek_izrek 2 (2 • (0, 0)) (0, 0) (fun _ => (1, 1)) (by simp) (fun t => hasDerivAt_const t _) 0 1
+example := povzetek_izrek 2 (6, 0) (3, 0) (fun t => (t * 3, 1)) (by ext <;> norm_num) (fun t => by
+  simpa using ((hasDerivAt_id t).mul_const (3 : ℝ)).prodMk (hasDerivAt_const t (1 : ℝ))) 0 1
 
 /-- Povzetek: poševni odboj.
 trditev: FIZ-SS-1/prozni-trki-in-trki-v-ravnini#povzetek-odboj

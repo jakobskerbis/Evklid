@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-SS/posevni-met-in-gibanje-v-ravnini.md
-sha256: d6816df1bdad6e32cfa6add6904e5ab967f66d035f850273fc53829fc6b20b53
+sha256: d097a054ddae07b93319cd663aca04a490bce35ffd0fc492988dda4205d66626
 Model: količine so realna števila v osnovnih enotah SI (m, s, m/s, m/s²); koti v radianih, stopinje `st x` = x·π/180.
 `Met u w g x y vx vy`: gibanje v ravnini brez zračnega upora: hitrost je odvod lege, vodoravni pospešek 0, navpični −g (os y
 navzgor), začetna hitrost (u, w), začetna lega (0, 0). Obrazci za x, y, v so iz tega izpeljani. `MetKot v α g …` je tak met z začetno

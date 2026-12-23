@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-3/ogljikovodiki.md
-sha256: 5e61b535422040491a18da42a9d75446a2f6225c6c2c790b80c8599d4e7018e5
+sha256: c738b6d03e96fa189b65d086926e8d3f154dfafc39b41a5633e5705609669447
 Model: ogljikovodik je graf ogljikov (vozlišča so atomi C, povezave vezi C–C); vsak ogljik ima štiri vezi, zato nosi 4 − (vezi do ogljikov) vodikov. Odprta veriga, tudi razvejana, je
 drevo; dvojna oziroma trojna vez med povezanima ogljikoma doda eno oziroma dve vezi, enojni obroč je graf z enako povezavami kot ogljiki. Za enačbe je delec preslikava elementov v
 število atomov, enačba je urejena, če ohranja atome. A_r(C) = 12, A_r(H) = 1; enote so izpuščene.

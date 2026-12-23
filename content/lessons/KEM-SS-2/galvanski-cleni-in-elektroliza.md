@@ -382,7 +382,7 @@ Elektroni v členu sami od sebe tečejo od leve točke (anoda) proti desni (kato
 ~ 122,5 | Pozabil si deliti z $z = 2$: za eno molekulo $\mathrm{H_2}$ sta potrebna dva elektrona.
 ~ 30,6 | To je prostornina kisika na anodi, kjer je $z = 4$. Vodika je dvakrat več.
 ~ 0,0613 | To je prostornina v litrih. Odgovor vpiši v mililitrih.
-> $Q = 0{,}50 \cdot 965 = 482{,}5\,\mathrm{C}$, $n(e^-) = \dfrac{482{,}5}{96\,500} = 0{,}00500\,\mathrm{mol}$. Za molekulo $\mathrm{H_2}$ sta potrebna dva elektrona, zato $n(\mathrm{H_2}) = 0{,}00250\,\mathrm{mol}$ in $V = 0{,}00250 \cdot 24{,}5 = 0{,}0613\,\mathrm{L} = 61{,}3\,\mathrm{mL}$.
+> $Q = 0{,}50 \cdot 965 = 482{,}5\,\mathrm{C}$, $n(e^-) = \dfrac{482{,}5}{96\,500} = 0{,}00500\,\mathrm{mol}$. Za molekulo $\mathrm{H_2}$ sta potrebna dva elektrona, zato $n(\mathrm{H_2}) = 0{,}00250\,\mathrm{mol}$ in $V = 0{,}00250 \cdot 24{,}5 \approx 0{,}0613\,\mathrm{L} = 61{,}3\,\mathrm{mL}$.
 
 ? Kaj se dogaja v svinčevem akumulatorju, ko poganja zaganjalnik avtomobila?
 - Na anodi se svinčev(IV) oksid reducira v svinec.

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-9/fizika-v-sodobnih-napravah.md
-sha256: ebbac7e95f7063141b5253a178fec7f225ce92a77fe30a34d65073f21dedd549
+sha256: 7f0f54f690bb8a868cb4ee6c63e836509a8ba32bf351e81655a86137830cabeb
 Model: količine so realna števila v osnovnih enotah SI (m, s, V, A, W, J; vse enote 1), pretvorbe so faktorji: `km` = 1000 m, `kW` = 1000 W,
 `MW` = 10⁶ W, `h` = 3600 s, `kWh` = kW·h. Hitrost svetlobe je `c` = 300 000 km/s, hitrost zvoka 340 m/s (vrednosti lekcije). Signal je enakomerno
 gibanje: odvod poti po času je stalna hitrost. Zaporedno vezane celice: napetosti se seštejejo. `Vir U I P`: v času t > 0 je elektrina e = I·t,
@@ -175,7 +175,8 @@ theorem satelit_smiselno (O T S : EuclideanSpace ℝ (Fin 3)) (R : ℝ) (hT : di
   rw [← dist_add_dist_eq_iff, hT, hS]
   constructor <;> intro h <;> linarith
 
-example := satelit_smiselno 0 0 (EuclideanSpace.single 0 (20000 * km)) 0 (by simp) (by simp [km])
+example := satelit_smiselno 0 (EuclideanSpace.single 0 (6400 * km)) (EuclideanSpace.single 0 (26400 * km)) (6400 * km)
+  (by simp [km]) (by simp [km]; norm_num)
 
 /-- Primer 2, odgovor.
 trditev: FIZ-OS-9/fizika-v-sodobnih-napravah#satelit-odgovor

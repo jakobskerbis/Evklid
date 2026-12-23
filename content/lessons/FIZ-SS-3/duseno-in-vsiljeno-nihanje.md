@@ -182,7 +182,7 @@ $$x_0(t) = x_0(0) \cdot e^{-t/\tau}$$
 - **Energija** je sorazmerna s kvadratom amplitude, $W = \frac{1}{2} k x_0^2$: pol amplitude pomeni četrtino energije.
 - **Lastna frekvenca** $\nu_0$ je frekvenca prostega nihala; določa jo nihalo samo ($m$ in $k$, $L$ in $C$).
 - **Vsiljeno nihanje**: nihalo niha s frekvenco vzbujevalnika $\nu$, ne s svojo.
-- **Resonanca**: pri $\nu \approx \nu_0$ je amplituda največja. Šibko dušenje da visok in ozek vrh, močno nizek in širok.
+- **Resonanca**: pri $\nu \approx \nu_0$ je amplituda največja (če dušenje ni zelo močno). Šibko dušenje da visok in ozek vrh, močno nizek in širok.
 - Primeri: gugalnica, brv in most, blažilniki v avtu, nihajni krog v radiu.
 
 ## Drugače: Na sliki

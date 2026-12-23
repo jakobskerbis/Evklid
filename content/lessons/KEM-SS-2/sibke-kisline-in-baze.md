@@ -259,7 +259,7 @@ Beseda pufer prihaja iz nemške besede za **blažilnik**, kakršnega imajo žele
 = 11,13 | 0,02
 ~ 2,87 | To je pOH. pH je $14 - \mathrm{pOH}$.
 ~ 13,00 | Amonijak je šibka baza: $[\mathrm{OH^-}]$ ni enaka koncentraciji baze, ampak $\sqrt{K_\mathrm{b} \cdot c}$.
-> $[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} = 14 - 2{,}87 \approx 11{,}13$.
+> $[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} \approx 14 - 2{,}87 = 11{,}13$.
 
 ? Pufer vsebuje ocetno kislino s koncentracijo $0{,}20\,\mathrm{mol/L}$ in acetatne ione s koncentracijo $0{,}10\,\mathrm{mol/L}$, $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$. Kolikšen je njegov pH?
 = 4,44 | 0,02

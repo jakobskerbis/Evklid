@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-4/meritve-grafi-in-porocilo.md
-sha256: 57004584bf1fc0745bf77983f3c2cdbdcfe8df481450907291673dc100364588
+sha256: 8725d81c7cc2f168d4cbc2ea51e8561ca3bce3b55cadce6cec5ffca2d0293f21
 Model: količine so realna števila v enotah, ki jih navaja vrstica. Absolutna napaka vsote in razlike je največje odstopanje rezultata, ko se merjeni količini neodvisno odmakneta
 za največ Δa in Δb (`AbsNap`). Relativna napaka produkta, količnika in potence je, kot v lekciji (kvadratek v kotu je zanemarljiv), vzeta v prvem redu: `RelNap F a b δa δb d`
 pomeni, da je d največji odvod (pri t = 0) razmerja F/F(a, b), ko se a in b odmakneta za deleža s·δa·t in r·δb·t, |s|, |r| ≤ 1. Nihalo: T = 2π√(l/g) je privzeto. Veljavnost
@@ -231,7 +231,7 @@ theorem relativna_napaka (a b p q d : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hp : 0
   · exact fun h => h.unique (rel_kolicnik a b p q ha hb hp hq)
   · rintro rfl; exact rel_kolicnik a b p q ha hb hp hq
 
-example := relativna_napaka 1 1 0 0 0 one_ne_zero one_ne_zero le_rfl le_rfl
+example := relativna_napaka 1 1 1 1 2 one_ne_zero one_ne_zero zero_le_one zero_le_one
 
 /-- Razlaga: T² = T·T; relativna napaka kvadrata je dvakratna, kuba trikratna.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#kvadrat-kub
@@ -243,7 +243,7 @@ theorem kvadrat_kub (T p : ℝ) (hT : T ≠ 0) (hp : 0 ≤ p) : T ^ 2 = T * T �
   norm_num at a b
   exact ⟨sq T, a, b⟩
 
-example := kvadrat_kub 1 0 one_ne_zero le_rfl
+example := kvadrat_kub 1 1 one_ne_zero zero_le_one
 
 /-- Razlaga: relativna napaka potence aⁿ je natanko n·δa (v prvem redu).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#napaka-potence
@@ -253,7 +253,7 @@ theorem napaka_potence (n : ℕ) (a p d : ℝ) (ha : a ≠ 0) (hp : 0 ≤ p) : R
   · exact fun h => h.unique (rel_potenca n a p ha hp)
   · rintro rfl; exact rel_potenca n a p ha hp
 
-example := napaka_potence 2 1 0 0 one_ne_zero le_rfl
+example := napaka_potence 2 1 1 2 one_ne_zero zero_le_one
 
 /-- Razlaga: za g = 4π²l/T² je δg = δl + 2δT.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#napaka-g
@@ -265,7 +265,7 @@ theorem napaka_g (l g T p q : ℝ) (hl : 0 < l) (hg : 0 < g) (hT : 0 < T) (hp : 
   have := Real.pi_pos
   field_simp
 
-example := napaka_g 1 1 (2 * Real.pi) 0 0 one_pos one_pos (by have := Real.pi_pos; positivity) le_rfl le_rfl (by simp)
+example := napaka_g 1 1 (2 * Real.pi) 1 1 one_pos one_pos (by have := Real.pi_pos; positivity) zero_le_one zero_le_one (by simp)
 
 /-- Razlaga (premisli): čas prispeva 2,2 %, dolžina 0,5 %; z dvajsetimi nihaji se napaka časa (0,2 s deljeno s številom nihajev) prepolovi in δg pade z 2,7 % na 1,6 %; boljši meter
 prihrani največ 0,5 odstotne točke.
@@ -387,7 +387,7 @@ theorem primer1_obrazec (h1 h2 d1 d2 r dr p : ℝ) (hd1 : 0 ≤ d1) (hd2 : 0 ≤
   refine ⟨hr, ?_, by rw [hp]; field_simp⟩
   rw [hdr.unique (abs_razlika h2 h1 d2 d1 hd2 hd1), add_comm]
 
-example := primer1_obrazec 1 2 0 0 1 0 0 le_rfl le_rfl (by norm_num) one_pos (by simpa using abs_razlika 2 1 0 0 le_rfl le_rfl) (by norm_num)
+example := primer1_obrazec 1 2 1 1 1 _ 2 zero_le_one zero_le_one (by norm_num) one_pos (abs_razlika 2 1 1 1 zero_le_one zero_le_one) (by norm_num)
 
 /-- Primer 1, korak 1.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer1-rast
@@ -428,7 +428,7 @@ theorem primer2_obrazec (m h p q d D : ℝ) (hm : 0 < m) (hh : 0 < h) (hp : 0 �
   refine ⟨hd.unique (rel_itm m h p q hm.ne' hh.ne' hp hq), ?_⟩
   rw [hD]; field_simp
 
-example := primer2_obrazec 1 1 0 0 0 0 one_pos one_pos le_rfl le_rfl (by simpa using rel_itm 1 1 0 0 one_ne_zero one_ne_zero le_rfl le_rfl) (by norm_num)
+example := primer2_obrazec 1 1 1 1 _ 3 one_pos one_pos zero_le_one zero_le_one (rel_itm 1 1 1 1 one_ne_zero one_ne_zero zero_le_one zero_le_one) (by norm_num)
 
 /-- Primer 2, korak 1: 21,63 (na stotinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer2-vrednost
@@ -544,8 +544,8 @@ theorem primer4_obrazec (l T g p q d D : ℝ) (hl : 0 < l) (hT : 0 < T) (hg : 0 
     (hd : RelNap gn l T p q d) (hD : d = D / g) : g = 4 * Real.pi ^ 2 * l / T ^ 2 ∧ d = p + 2 * q ∧ D = d * g :=
   ⟨(napaka_g l g T p q hl hg hT hp hq h).1, hd.unique (rel_g l T p q hl.ne' hT.ne' hp hq), by rw [hD]; field_simp⟩
 
-example := primer4_obrazec 1 (2 * Real.pi) 1 0 0 0 0 one_pos (by have := Real.pi_pos; positivity) one_pos le_rfl le_rfl (by simp)
-  (by simpa using rel_g 1 (2 * Real.pi) 0 0 one_ne_zero (by have := Real.pi_pos; positivity) le_rfl le_rfl) (by norm_num)
+example := primer4_obrazec 1 (2 * Real.pi) 1 1 1 _ 3 one_pos (by have := Real.pi_pos; positivity) one_pos zero_le_one zero_le_one (by simp)
+  (rel_g 1 (2 * Real.pi) 1 1 one_ne_zero (by have := Real.pi_pos; positivity) zero_le_one zero_le_one) (by norm_num)
 
 /-- Primer 4, korak 1: 9,857 (na tisočinko).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#primer4-g
@@ -657,7 +657,7 @@ besedilo: »**Produkt ali količnik** (majhne napake): relativni napaki se sešt
 theorem povzetek_produkt (a b p q : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     RelNap (fun x y => x * y) a b p q (p + q) ∧ RelNap (fun x y => x / y) a b p q (p + q) := ⟨rel_produkt a b p q ha hb hp hq, rel_kolicnik a b p q ha hb hp hq⟩
 
-example := povzetek_produkt 1 1 0 0 one_ne_zero one_ne_zero le_rfl le_rfl
+example := povzetek_produkt 1 1 1 1 one_ne_zero one_ne_zero zero_le_one zero_le_one
 
 /-- Povzetek: potenca in nihalo (v prvem redu).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#povzetek-potenca
@@ -665,7 +665,7 @@ besedilo: »**Potenca** $a^n$ (majhne napake): relativna napaka je $n\,\delta_a$
 theorem povzetek_potenca (n : ℕ) (a l T p q : ℝ) (ha : a ≠ 0) (hl : l ≠ 0) (hT : T ≠ 0) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     RelNap (fun x _ => x ^ n) a 1 p 0 (n * p) ∧ RelNap gn l T p q (p + 2 * q) := ⟨rel_potenca n a p ha hp, rel_g l T p q hl hT hp hq⟩
 
-example := povzetek_potenca 2 1 1 1 0 0 one_ne_zero one_ne_zero one_ne_zero le_rfl le_rfl
+example := povzetek_potenca 2 1 1 1 1 1 one_ne_zero one_ne_zero one_ne_zero zero_le_one zero_le_one
 
 /-- Povzetek: naklon grafa T² proti l med poljubnima dolžinama je 4π²/g.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#povzetek-naklon
@@ -710,7 +710,7 @@ besedilo: »odmerek je produkt, zato ima vsaj tako veliko relativno napako kot t
 theorem odmerek (m p q d : ℝ) (hm : 0 < m) (hp : 0 ≤ p) (hq : 0 ≤ q) (h : RelNap (fun x y => x * y) 10 m p q d) : q ≤ d := by
   rw [h.unique (rel_produkt 10 m p q (by norm_num) hm.ne' hp hq)]; linarith
 
-example := odmerek 1 0 0 0 one_pos le_rfl le_rfl (by simpa using rel_produkt 10 1 0 0 (by norm_num) one_ne_zero le_rfl le_rfl)
+example := odmerek 1 1 1 _ one_pos zero_le_one zero_le_one (rel_produkt 10 1 1 1 (by norm_num) one_ne_zero zero_le_one zero_le_one)
 
 /-! ## Preveri se -/
 
@@ -728,7 +728,7 @@ besedilo: »To pravilo drži: tudi pri količniku se relativni napaki seštejeta
 theorem kviz_kolicnik (a b p q : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hp : 0 ≤ p) (hq : 0 ≤ q) :
     RelNap (fun x y => x / y) a b p q (p + q) ∧ RelNap (fun x y => x * y) a b p q (p + q) := ⟨rel_kolicnik a b p q ha hb hp hq, rel_produkt a b p q ha hb hp hq⟩
 
-example := kviz_kolicnik 1 1 0 0 one_ne_zero one_ne_zero le_rfl le_rfl
+example := kviz_kolicnik 1 1 1 1 one_ne_zero one_ne_zero zero_le_one zero_le_one
 
 /-- Kviz 2: kvadrat je produkt enakih faktorjev, relativna napaka je δ + δ (v prvem redu).
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#kviz-kvadrat
@@ -738,7 +738,7 @@ theorem kviz_kvadrat (a p : ℝ) (ha : a ≠ 0) (hp : 0 ≤ p) : a ^ 2 = a * a �
   have := (kvadrat_kub a p ha hp).2.1
   rwa [two_mul] at this
 
-example := kviz_kvadrat 1 0 one_ne_zero le_rfl
+example := kviz_kvadrat 1 1 one_ne_zero zero_le_one
 
 /-- Kviz 2: napaka rasti iz višin z napako 0,2 cm je 0,4 cm in ne 0.
 trditev: FIZ-SS-4/meritve-grafi-in-porocilo#kviz-razlika

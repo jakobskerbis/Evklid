@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-3/duseno-in-vsiljeno-nihanje.md
-sha256: 2283b38d79e04c4404530d02cad0e2ad75a35b17d2133b9364c6f49d00439839
+sha256: db75869bd2c93c7a777ae21d9e90a07ac8382aa566251f550f43aef845992a9a
 Model: količine so realna števila v osnovnih enotah SI (kjer je račun v cm ali mm, je to povedano). Dušeno nihanje opisuje
 amplituda A(t) (`Dusenje A`): zvezna, pozitivna in v enakih časih se zmanjša za enak faktor; iz tega so izpeljani zakon z
 razpolovnim in s karakterističnim časom. Energija nihala je delo pri raztegu vzmeti, k x₀²/2 (`En k x₀`). Lastno nihanje uteži na vzmeti

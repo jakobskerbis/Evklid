@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-TEK-OS/zrcala-in-lece-v-nalogah.md
-sha256: 88fb76aec48c9a999fa09f905a173b7bf1d241cbead233873dac01eefeb89efc
+sha256: 9267165adf2f124a3935b9050317155e064a90ee2e564c62034c2856b69a0bad
 Model: dolžine so realna števila v eni enoti (m ali cm, povedano pri izreku; enote so izpuščene). Ravno zrcalo je premica x = 0; odbojni zakon (kota do
 pravokotnice sta enaka) je predpostavka in določa odbojišče. Slika točke (x, y) je (−x, y). Leča je tanka, v osi x = 0, svetloba gre v desno: žarek, ki pade
 nanjo na višini y s strmino k, gre naprej s strmino `smer f y k` = k − y/f (zakon tanke leče za žarke blizu osi, privzet). Iz njega so izpeljani vsi trije

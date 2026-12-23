@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-TEK-SS/kemijsko-ravnotezje.md
-sha256: fcb218f7134ccaabc87580580d48e368ad2c2138292018ed1e1c4bd45add8f6c
+sha256: 134d3a8d2ee0cb80080f7995a2e3ae3e4d99b6291738e5b00ace51fc07477f92
 Model: koncentracije (mol/L), množine (mol) in delni tlaki (kPa) so realna števila, enote so izpuščene. Stran enačbe je seznam parov (koeficient, koncentracija); `Kv r p` je zmnožek potenc
 produktov, deljen z zmnožkom potenc reaktantov (izraz za K oziroma Q; snovi, ki se v izraz ne pišejo, v seznamu ni). Hitrosti sta po zakonu o učinku mas k₁·(zmnožek reaktantov) in
 k₂·(zmnožek produktov); ravnotežje: hitrosti sta enaki, »teče v desno«: hitrost v desno je večja. Zato je K = k₁/k₂, odvisna le od k₁ in k₂ (temperatura je v dokazih stalna).

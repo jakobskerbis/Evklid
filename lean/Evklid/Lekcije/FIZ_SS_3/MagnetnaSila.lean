@@ -331,7 +331,7 @@ theorem elektron_manjsi_krog (e v B M m k : ℝ) (vv BB : Fin 3 → ℝ) (hm : m
     m * v / (e * B) = M * v / (e * B) / k ∧ silaNaboja (-e) vv BB = -silaNaboja e vv BB := by
   subst hm; exact ⟨by ring, by simp [silaNaboja]⟩
 
-example := elektron_manjsi_krog 1 1 1 1836 1 1836 0 0 (by norm_num)
+example := elektron_manjsi_krog 1 1 1 1836 1 1836 (![1, 0, 0]) (![0, 1, 0]) (by norm_num)
 
 /-- Povzetek: v homogenem polju B pravokotno na ravnino gibanja (2. Newtonov zakon po komponentah: m u' = e w B,
 m w' = −e u B) ostane velikost hitrosti v enaka, tir pa leži na krožnici s polmerom m v/(e B).

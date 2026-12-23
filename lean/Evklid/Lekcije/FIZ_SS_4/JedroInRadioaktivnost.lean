@@ -600,7 +600,7 @@ besedilo: »$\Delta m = 2m_p + 2m_n - m_\mathrm{He}$, nato $W_v = \Delta m \, c^
 theorem primer5_obrazec (mp mn mHe c W : ℝ) (h : mHe * c ^ 2 + W = 2 * (mp * c ^ 2) + 2 * (mn * c ^ 2)) : W = (2 * mp + 2 * mn - mHe) * c ^ 2 := by
   linarith
 
-example := primer5_obrazec 1 1 4 1 0 (by norm_num)
+example := primer5_obrazec 1 1 3 1 1 (by norm_num)
 
 /-- Primer 5, korak 1: vsota mas dveh protonov in dveh nevtronov.
 trditev: FIZ-SS-4/jedro-in-radioaktivnost#primer5-vsota

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-4/kemijsko-racunanje.md
-sha256: e04b70caee0d7075a728cfe9a2a0396f0b90936afe4a9f47cd69ff3bc3ad09f8
+sha256: 8edb67a580ebd0651c6ee414b57fae6c20c522d7636c0cf034da361f865c31b8
 Model: množine so realna števila v mol, mase v g, molske mase v g/mol (vrednosti iz lekcije), prostornine v L, tlak v kPa, temperatura v K;
 enote so izpuščene, `mL` in `°C` sta pretvorbi (1 mL = 1/1000 L, T = t + 273). Zakon v predpostavkah: splošna plinska enačba `Plin p V n T`
 (p V = n R T, R = 8,314) in ohranitev atomov (`Ohranitev`), iz katere sledijo razmerja množin. Formula snovi je preslikava elementov v število
@@ -790,7 +790,7 @@ theorem kviz5_ena_na_ena (a b c : ℝ) (h : Ohranitev [(a, H2), (b, O2)] [(c, H2
 example := kviz5_ena_na_ena 1 0.5 1 ((oh_voda _ _ _).2 (by norm_num)) (by norm_num)
 
 /-- trditev: KEM-SS-4/kemijsko-racunanje#kviz5
-besedilo: »$n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 = 18\,\mathrm{g}$.« -/
+besedilo: »$n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 \approx 18\,\mathrm{g}$.« -/
 theorem kviz5 (a b c nH ξ : ℝ) (h1 : 4.0 = nH * 2.016) (h2 : 16 = b * 32.00) (hξ : IsGreatest (mozni 2 1 nH b) ξ)
     (h : Ohranitev [(a, H2), (b, O2)] [(c, H2O)]) :
     b = 16 / 32.00 ∧ b = 0.50 ∧ b - 1 * ξ = 0 ∧ c = 2 * 0.50 ∧ c = 1.0 ∧ |c * 18.02 - 18| ≤ 0.5 := by

@@ -176,7 +176,11 @@ theorem stefan (f : ℝ → ℝ) (s T : ℝ) (hT : 0 < T) (hs : s = ∫ x in Set
     smul_eq_mul]
   field_simp
 
-example := stefan (fun _ => 0) 0 5800 (by norm_num) (by simp)
+example := stefan (fun x => x ^ 5 * exp (-x)) 1 5800 (by norm_num) (by
+  rw [← integral_exp_neg_Ioi_zero]
+  refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun x hx => ?_
+  have : x ≠ 0 := ne_of_gt hx
+  field_simp)
 
 /-! ## Izsev in gostota toka -/
 

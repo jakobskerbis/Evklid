@@ -17,7 +17,7 @@ Med Marsom in Jupitrom je **asteroidni pas** z ogromno skalnatimi telesi. Za Nep
 
 Po Osončju letijo tudi drobna kamnita ali kovinska telesa, od zrnca prahu do nekaj metrov velika. Imenujemo jih **meteoroidi**; mnogi so drobci asteroidov ali prah, ki ga za sabo pusti komet. Ko meteoroid z veliko hitrostjo prileti v ozračje, zrak pred njim se močno stisne in segreje. Telo zažari in večinoma izpari. Svetlo sled na nebu imenujemo **meteor** ali zvezdni utrinek. Kos, ki pot skozi ozračje preživi in pade na tla, je **meteorit**. Na kratko: meteoroid je telo v vesolju, meteor svetloba v ozračju, meteorit kamen na tleh.
 
-Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je povprečna razdalja med Zemljo in Soncem: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je povprečna razdalja med Zemljo in Soncem: $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 
 **2. Kroženje, ki ga že poznaš.** Kamen na vrvici kroži, ker ga vrvica vleče proti središču. Sila proti središču je **centripetalna sila** $F_\mathrm{c} = \dfrac{m v^2}{r}$. Hitrost kamna je stalna, tir je krožnica, obhodni čas pa izbereš sam: hitreje ko vrtiš, krajši je.
 
@@ -173,7 +173,7 @@ $r_\mathrm{GPS} \approx 26\,600\,\mathrm{km}$ in $h_\mathrm{GPS} \approx 26\,600
 
 ## Povzetek
 
-- Osončje: Sonce ($99{,}86\,\%$ mase), osem planetov (štirje kamniti, štirje velikani), pritlikavi planeti, lune, asteroidi in kometi; $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+- Osončje: Sonce ($99{,}86\,\%$ mase), osem planetov (štirje kamniti, štirje velikani), pritlikavi planeti, lune, asteroidi in kometi; $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 - **Meteoroid** je drobno telo v vesolju, **meteor** njegova svetla sled v ozračju, **meteorit** kos, ki pade na tla.
 - 1. Keplerjev zakon: planeti krožijo po elipsah, Sonce je v enem gorišču.
 - 2. Keplerjev zakon: daljica Sonce–planet v enakih časih opiše enake ploščine; blizu Sonca je planet hitrejši.

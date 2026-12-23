@@ -386,8 +386,9 @@ theorem gibljivi_skripec (y s vy vs ay as : ℝ → ℝ) (m g T : ℝ) (hv : ∀
   have e3 : ay t = as t / 2 := by linarith
   exact ⟨by linarith [hv t], e3, by rw [← e3]; exact hN⟩
 
-example := gibljivi_skripec (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) 1 10 5 (fun _ => by norm_num)
-  (fun t => hasDerivAt_const t _) (fun t => hasDerivAt_const t _) (fun t => hasDerivAt_const t _) (fun t => hasDerivAt_const t _) 0 (by norm_num)
+example := gibljivi_skripec (fun t => t ^ 2) (fun t => 2 * t ^ 2) (fun t => 2 * t) (fun t => 4 * t) (fun _ => 2) (fun _ => 4) 1 10 6
+  (fun t => by ring) (fun t => (hasDerivAt_pow 2 t).congr_deriv (by norm_num)) (fun t => ((hasDerivAt_id' t).const_mul 2).congr_deriv (by norm_num))
+  (fun t => ((hasDerivAt_pow 2 t).const_mul 2).congr_deriv (by norm_num; ring)) (fun t => ((hasDerivAt_id' t).const_mul 4).congr_deriv (by norm_num)) 1 (by norm_num)
 
 /-! ## Primer 1 -/
 
@@ -695,7 +696,9 @@ theorem napaka_lepenje (m g α k N F : ℝ) (hm : 0 < m) (hg : 0 < g) (h0 : 0 �
   have := mul_lt_mul_of_pos_left hk (show 0 < m * g by positivity)
   rw [e2, h2]; linarith
 
-example := (napaka_lepenje 1 1 0 1 1 0 one_pos one_pos le_rfl (by positivity) ((klanec_iff _ _ _ _ _ _).mpr (by simp))).2.2.2 (by simp)
+example := (napaka_lepenje 1 1 (Real.pi / 6) 1 _ (-(1 * 1 * sin (Real.pi / 6))) one_pos one_pos (by positivity) (by linarith [Real.pi_pos])
+  ((klanec_iff _ _ _ _ _ _).mpr ⟨rfl, by ring⟩)).2.2.2 (by
+    rw [Real.tan_pi_div_six, div_lt_one (by positivity)]; exact Real.lt_sqrt_of_sq_lt (by norm_num))
 
 /-- Utež na vrvi s pospeškom a navzdol.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#napaka-vrv
@@ -856,7 +859,9 @@ theorem kviz_najvecja (m g α k N F : ℝ) (hF : |F| ≤ k * N) (h : Klanec m g 
   obtain ⟨h1, h2⟩ := (klanec_iff _ _ _ _ _ _).mp h
   exact ⟨by rw [← h1]; exact hF, by linarith⟩
 
-example := kviz_najvecja 1 1 0 1 1 0 (by simp) ((klanec_iff _ _ _ _ _ _).mpr (by simp))
+example := kviz_najvecja 1 1 (Real.pi / 4) 1 _ (-(1 * 1 * sin (Real.pi / 4)))
+  (by rw [Real.sin_pi_div_four, Real.cos_pi_div_four, abs_neg, abs_of_nonneg (by positivity)]; linarith)
+  ((klanec_iff _ _ _ _ _ _).mpr ⟨rfl, by ring⟩)
 
 /-- Mirovanje: vsota sil vzdolž rampe je nič, sila lepenja je −mg·sin α v smeri navzdol, torej navzgor po rampi.
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kviz-lepenje
@@ -868,7 +873,7 @@ theorem kviz_lepenje (m g α N F : ℝ) (h : Klanec m g α N F 0) :
   refine ⟨h2, ?_⟩
   rw [show F = -(m * g * sin α) by linarith, neg_smul, smul_neg]
 
-example := kviz_lepenje 1 1 0 1 0 ((klanec_iff _ _ _ _ _ _).mpr (by simp))
+example := kviz_lepenje 1 1 1 _ (-(1 * 1 * sin 1)) ((klanec_iff _ _ _ _ _ _).mpr ⟨rfl, by ring⟩)
 
 /-- Pospeški štirih teles (30° brez trenja; 45° in 0,5; 30° in 0,2; 20° in 0,1) na dve decimalki, padajoče; drugi (strm, veliko trenje) je hitrejši od četrtega (položen, malo trenja).
 trditev: FIZ-TEK-SS/newtonovi-zakoni-s-trenjem-in-klanci#kviz-pospeski

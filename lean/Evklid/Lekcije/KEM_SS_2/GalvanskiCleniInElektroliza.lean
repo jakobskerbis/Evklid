@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/KEM-SS-2/galvanski-cleni-in-elektroliza.md
-sha256: 91af0d0c73ac6ab3b1c7bf75980fd8fed9469bbc9eb03dd6ff44c418420cb013
+sha256: c77bfe6e8d57f9159d6ab330c13331696619429d0fba058fcd4944f577b0eb4f
 Model: potenciali in napetosti so realna števila (V), tok v A, čas v s, naboj v C, masa v g, množina v mol, prostornina v L;
 enote so izpuščene, pretvorbe (min → s, L → mL) so faktorji. `Par` so redoks pari iz tabele lekcije, `E` njihovi
 standardni potenciali (podatki tabele), `clen k a` je napetost člena s katodo k in anodo a. Delec je par (atomi, naboj);
@@ -646,7 +646,7 @@ theorem k_hof_kisik : |VmL 4 - 30.6| < 0.05 ∧ VmL 2 = 2 * VmL 4 := by
 
 /-- Kviz Hofmann: 482,5 C, 0,00500 mol elektronov, 0,00250 mol vodika, 61,25 mL (na eno decimalko 61,3; meja vključno).
 trditev: KEM-SS-2/galvanski-cleni-in-elektroliza#k-hof
-besedilo: »$Q = 0{,}50 \cdot 965 = 482{,}5\,\mathrm{C}$, $n(e^-) = \dfrac{482{,}5}{96\,500} = 0{,}00500\,\mathrm{mol}$. Za molekulo $\mathrm{H_2}$ sta potrebna dva elektrona, zato $n(\mathrm{H_2}) = 0{,}00250\,\mathrm{mol}$ in $V = 0{,}00250 \cdot 24{,}5 = 0{,}0613\,\mathrm{L} = 61{,}3\,\mathrm{mL}$.« -/
+besedilo: »$Q = 0{,}50 \cdot 965 = 482{,}5\,\mathrm{C}$, $n(e^-) = \dfrac{482{,}5}{96\,500} = 0{,}00500\,\mathrm{mol}$. Za molekulo $\mathrm{H_2}$ sta potrebna dva elektrona, zato $n(\mathrm{H_2}) = 0{,}00250\,\mathrm{mol}$ in $V = 0{,}00250 \cdot 24{,}5 \approx 0{,}0613\,\mathrm{L} = 61{,}3\,\mathrm{mL}$.« -/
 theorem k_hof (Q ne nH : ℝ) (hQ : Q = 0.50 * 965) (he : ne = Q / 96500) (hn : ne = 2 * nH) :
     Q = 482.5 ∧ ne = 482.5 / 96500 ∧ ne = 0.00500 ∧ nH = 0.00250 ∧ nH * 24.5 = 0.06125 ∧ |nH * 24.5 - 0.0613| ≤ 0.00005 ∧
     |nH * 24.5 * 1000 - 61.3| ≤ 0.05 := by

@@ -229,8 +229,10 @@ theorem ohranitev_sistem {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [Nor
     simp only [h2, Finset.sum_add_distrib, hn, hz, add_zero]
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) t t'
 
-example := ohranitev_sistem (ι := Fin 2) (E := ℝ) (fun _ => 1) (fun _ _ => 5) (fun _ _ => 0) (fun _ _ => 0) (fun _ _ _ => 0)
-  (fun _ t => hasDerivAt_const t 5) (fun _ _ => by simp) (fun _ _ _ => by simp) (fun _ => by simp) 0 1
+example := ohranitev_sistem (ι := Fin 2) (E := ℝ) (fun _ => 1) (fun i t => t * (if i = 0 then -1 else 1))
+  (fun i _ => if i = 0 then -1 else 1) (fun _ _ => 0) (fun i j _ => ((i : ℕ) : ℝ) - ((j : ℕ) : ℝ))
+  (fun i t => by simpa using (hasDerivAt_id t).mul_const (if i = 0 then (-1 : ℝ) else 1))
+  (fun i _ => by fin_cases i <;> simp; norm_num) (fun _ _ _ => by ring) (fun _ => by simp) 0 1
 
 /-- 4. Dve telesi: sili F in −F (3. Newtonov zakon), zunanji sili z₁ + z₂ = 0.
 trditev: FIZ-SS-1/gibalna-kolicina#ohranitev

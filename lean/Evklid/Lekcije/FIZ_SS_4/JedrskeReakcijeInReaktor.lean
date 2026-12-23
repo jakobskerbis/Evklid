@@ -153,7 +153,7 @@ theorem atomske_mase_beta (jC jN me MC MN : ℝ) (hC : MC = jC + 6 * me) (hN : M
     jN + 6 * me + me = MN ∧ jC - (jN + me) = MC - MN ∧ MC - (jN + 6 * me + me) = MC - MN := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [hN] <;> (try rw [hC]) <;> ring
 
-example := atomske_mase_beta 14 14 0 14 14 (by norm_num) (by norm_num)
+example := atomske_mase_beta 8 7 1 14 14 (by norm_num) (by norm_num)
 
 /-- Razlaga: razlika mas (jedro ogljika proti jedru dušika in izsevanemu elektronu) je razlika tabeliranih atomskih mas.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#razlika-ogljik-vstavi
@@ -246,7 +246,7 @@ theorem primer1_obrazca (levo desno : List (ℤ × ℤ)) (hr : Ohrani levo desno
   refine ⟨hr.1, hr.2, e, ?_⟩
   rw [e]; exact enota_u.2.2 _
 
-example := primer1_obrazca [(1, 1)] [(1, 1)] (by simp [Ohrani]) 1 1 0 (by ring)
+example := primer1_obrazca [(10, 5), (1, 0)] [(7, 3), (4, 2)] (by simp [Ohrani]) 2 1 (u * c0 ^ 2) (by ring)
 
 /-- Primer 1, korak 1: masno število neznanega delca.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer1-nukleoni
@@ -521,7 +521,7 @@ trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer4-obrazca
 besedilo: »$\Delta m = m_\mathrm{pred} - m_\mathrm{po}$; $W_\mathrm{r} = \Delta m \cdot 931{,}5\,\mathrm{MeV/u}$« -/
 theorem primer4_obrazca (mpred mpo W : ℝ) (h : mpred * 931.5 = mpo * 931.5 + W) : W = Wr (mpred - mpo) := by unfold Wr; linarith
 
-example := primer4_obrazca 1 1 0 (by norm_num)
+example := primer4_obrazca 2 1 931.5 (by norm_num)
 
 /-- Primer 4, korak 1: neznani delec je proton.
 trditev: FIZ-SS-4/jedrske-reakcije-in-reaktor#primer4-delec

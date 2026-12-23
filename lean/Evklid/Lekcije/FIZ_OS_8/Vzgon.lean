@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-OS-8/vzgon.md
-sha256: 4b3e39d561f028452c825ea1dc23f332561ec064af499efe7bc0f17dee4e3c3a
+sha256: 705128a0aea709a963c5be037b4d2945705078f51eb852aa3aa814f2ee974daa
 Model: količine so realna števila v osnovnih enotah SI, enota je faktor (m = N = kg = 1, cm = m/100, dm = m/10, L = dm³,
 gram = kg/1000, Pa = N/m²), g₀ = 9,81 N/kg. Tlak vode v globini h je ρ·g·h (lekcija o tlaku), sila na ploskev je p·S.
 Za pokončno prizmo (kocko) je vzgon razlika sil na spodnjo in zgornjo ploskev in Arhimedov zakon je iz tega izpeljan; za
@@ -274,18 +274,20 @@ theorem plocevinka_5 (M : ℝ) : (M * g₀ ≤ vzgon 1000 g₀ (360 * cm ^ 3) �
   norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀, vzgon]
   constructor <;> intro h <;> linarith
 
-/-- Primer 3, odgovor: 370 g potone, splava natanko pri masi pod 360 g (pri 360 g lebdi); za več kot 10 g lažja od 370 g splava.
+/-- Primer 3, odgovor: 370 g potone, ne potone natanko pri masi do 360 g (pri 360 g lebdi, pod 360 g splava); za več kot 10 g lažja od 370 g splava.
 trditev: FIZ-OS-8/vzgon#plocevinka-6
-besedilo: »Odgovor: navadna kola potone. Pločevinka z maso pod $360\,\mathrm{g}$ bi plavala; dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.« -/
+besedilo: »Odgovor: navadna kola potone. Da ne bi potonila, ima lahko pločevinka največ $360\,\mathrm{g}$ (takrat ravno lebdi); dietni, ki je brez sladkorja lažja za več kot $10\,\mathrm{g}$, to uspe.« -/
 theorem plocevinka_6 : vzgon 1000 g₀ (360 * cm ^ 3) < 370 * gram * g₀ ∧
+    (∀ M : ℝ, M * g₀ ≤ vzgon 1000 g₀ (360 * cm ^ 3) ↔ M ≤ 360 * gram) ∧
     (∀ M : ℝ, M * g₀ < vzgon 1000 g₀ (360 * cm ^ 3) ↔ M < 360 * gram) ∧
     360 * gram * g₀ = vzgon 1000 g₀ (360 * cm ^ 3) ∧
     ∀ d : ℝ, 10 * gram < d → (370 * gram - d) * g₀ < vzgon 1000 g₀ (360 * cm ^ 3) := by
   norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀, vzgon]
-  exact ⟨fun M => ⟨fun h => by linarith, fun h => by linarith⟩, fun d h => by linarith⟩
+  exact ⟨fun M => ⟨fun h => by linarith, fun h => by linarith⟩, fun M => ⟨fun h => by linarith, fun h => by linarith⟩,
+    fun d h => by linarith⟩
 
-example := (plocevinka_6.2.1 0.35).mpr (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
-example := plocevinka_6.2.2.2 0.03 (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
+example := (plocevinka_6.2.2.1 0.35).mpr (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
+example := plocevinka_6.2.2.2.2 0.03 (by norm_num [m, cm, dm, L, N, Pa, kg, gram, g₀])
 
 /-! ## Primer 4: jajce -/
 

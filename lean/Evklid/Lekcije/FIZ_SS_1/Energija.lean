@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/FIZ-SS-1/energija.md
-sha256: 426a5e3c6a742ffb9bb3c1b43753f500ef2aafddc99d93755f18cd35bba49bdb
+sha256: 59493ef0eb63b22f32ba9058eb0e67ed4abd99dfa3b31f887a3cc140faa051da
 Model: `Wk m v` = m·v²/2, `Wp m g h` = m·g·h, `Wpr k x` = k·x²/2. Da so to res opravljena dela, je izpeljano iz
 2. Newtonovega zakona. Splošno gibanje je `Gibanje`: s(t) je lega vzdolž poti poljubne oblike, H(s) višina te točke, k
 prožnostni koeficient vzmeti z ravnovesno lego c, D(t) druga sila vzdolž poti (trenje, upor); zakon gibanja je

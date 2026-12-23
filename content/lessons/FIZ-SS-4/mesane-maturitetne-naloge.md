@@ -159,7 +159,7 @@ $a = 16\,\mathrm{a.e.}$, ker je $16^3 = 4096$. Komet ima polos šestnajstkrat ve
 
 ## Drugače: Korak za korakom s številkami
 
-Ali metoda razmerij res da isto kot polni račun? Preverimo za Mars, ki je od Sonca oddaljen $1{,}52\,\mathrm{a.e.}$ Vzemimo $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1{,}99\cdot10^{30}\,\mathrm{kg}$ in $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+Ali metoda razmerij res da isto kot polni račun? Preverimo za Mars, ki je od Sonca oddaljen $1{,}52\,\mathrm{a.e.}$ Vzemimo $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1{,}99\cdot10^{30}\,\mathrm{kg}$ in $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 
 **Polni račun** s $T = 2\pi\sqrt{\dfrac{a^3}{G M_S}}$:
 
