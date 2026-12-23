@@ -30,7 +30,7 @@ $$R = \sum_{i=1}^{n} f(\xi_i)\, \Delta x_i.$$
 Vsak člen je ploščina pravokotnika z višino $f(\xi_i)$ in širino $\Delta x_i$. Vsota je približek ploščine pod grafom.
 
 :::premisli
-Funkcija $f$ na $[a, b]$ narašča in za $\xi_i$ vedno vzameš levo krajišče podintervala. Je Riemannova vsota večja ali manjša od prave ploščine?
+Funkcija $f$ na $[a, b]$ strogo narašča in za $\xi_i$ vedno vzameš levo krajišče podintervala. Je Riemannova vsota večja ali manjša od prave ploščine?
 ---
 Manjša. Naraščajoča funkcija ima na vsakem podintervalu najmanjšo vrednost v levem krajišču, zato vsak pravokotnik leži pod grafom.
 :::
