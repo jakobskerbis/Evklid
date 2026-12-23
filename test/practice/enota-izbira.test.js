@@ -12,7 +12,7 @@ import { unitChoices, unitAtEnd, withUnit as putUnit } from "../../public/enote-
 import { withUnit } from "../../public/tipkovnica-data.js";
 import { openDb } from "../../server/db.js";
 import { Progress } from "../../server/napredek/progress.js";
-import { generateTask, publicTask, topicsWithGenerators } from "../../server/practice/index.js";
+import { GENERATORS, generateTask, publicTask, topicsWithGenerators } from "../../server/practice/index.js";
 import { checkAnswer, fmt } from "../../server/practice/check.js";
 import SL from "../../public/i18n/sl.js";
 
@@ -474,16 +474,56 @@ test("AUDIT-281: izbira enote ohrani cel zapis števila (eksponent, potenca, kor
   const celi = [
     "7e+2", "7e2", "1e-3", "1E-3", "1,5·10^(-3)", "1,5·10^{-3}", "1.5 \\cdot 10^{-3}", "7·10²", "7·10⁻³", "2√3", "√2", "√(2)", "\\sqrt{3}", "2\\sqrt{3}",
     "\\frac{1}{2}", "(3)/(4)", "3/4", "1 1/2", "12 300", "2π", "4\\pi", "½", "2^3", "5·ln(2)", "e^2", "-5", "−5", "\\left(\\frac{1}{2}\\right)^2", "10^(3",
+    // zapisi s tipkovnice Evklida: x kot znak za množenje, »p =«, decimalka brez ničle, funkcije, čas
+    "7x10^(2)", "7 x 10^2", "7×10^3", "p = 204", "x = 700", "x=−3,5", ",5", ".5", "2{,}5", "5!", "2·sin(30°)", "2·sin 30°", "∛(8)", "root(8;3)", "logb(8;2)", "2e", "2 h 30", "|−3|", "v ≈ 12,5", "5 milijonov",
   ];
   for (const v of celi) {
     assert.equal(putUnit(v, "cm", offered), `${v} cm`, v);
     assert.equal(putUnit(`${v} m`, "cm", offered), `${v} cm`, `${v} m`); // ponujena enota se zamenja
-    assert.equal(putUnit(`${v} dm`, "cm", offered), v === "10^(3" ? "10 cm" : `${v} cm`, `${v} dm`); // tudi neponujena
+    assert.equal(putUnit(`${v} dm`, "cm", offered), `${v} cm`, `${v} dm`); // tudi neponujena
     assert.equal(putUnit(`${v} m`, "", offered), v, `${v} brez enote`);
   }
   // stara enota se odstrani v celoti, tudi s potenco ali z e na začetku (eV)
   for (const v of ["5 cm^3", "5 cm³", "5°", "5 %", "5 kg m/s", "5eV", "5 eV", "5 s⁻¹", "5\\,\\mathrm{N}"]) assert.equal(putUnit(v, "cm", offered), "5 cm", v);
   assert.equal(putUnit("abc", "cm", offered), "cm");
+  // čas z dvema enotama: zadnja enota se zamenja, števke ostanejo
+  assert.equal(putUnit("2 h 30 min", "s", ["s", "min", "h"]), "2 h 30 s");
+  assert.equal(putUnit("2 h 30", "min", ["s", "min", "h"]), "2 h 30 min");
+  // enota z »1/« ali »/«: enica je del enote le za številom
+  const naMin = ["1/min", "s", "cm"];
+  for (const [vnos, izid] of [["5 1/min", "5 cm"], ["5π 1/min", "5π cm"], ["7·10^2 1/min", "7·10^2 cm"], ["11/min", "11 cm"], ["3 + 1/min", "3 + 1 cm"], ["x = 1/min", "x = 1 cm"], ["5/min", "5 cm"], ["5 obr/min", "5 cm"]])
+    for (const units of [naMin, offered]) assert.equal(putUnit(vnos, "cm", units), izid, vnos);
+  // sestavljene, z besedo in v oklepaju; ob ponujeni »m« se odstrani cela enota »N m«
+  for (const v of ["5 N m", "5 J/(kg K)", "5 mol/(L·min)", "5 mol L-1 s-1", "5 kilometrov", "5 stopinj", "5 obratov na minuto", "5 [m]", "5 KM/H", "5\\,\\mathrm{kg\\,m/s^2}", "30^\\circ", "5 dni", "5 €", "5 cm^"])
+    assert.equal(putUnit(v, "cm", offered), `${v.startsWith("30") ? 30 : 5} cm`, v);
+});
+
+test("AUDIT-281: izbira enote nikoli ne spremeni števila (vse enote nalog, naključni vnosi)", () => {
+  const enote = new Set();
+  for (const g of GENERATORS) for (const l of [1, 2, 3]) for (let s = 1; s <= 8; s++) {
+    const { unit, unitAlternatives = [] } = generateTask(g.topics[0], l, s, "sl", g.minYear ?? g.maxYear ?? null, g.id).answer;
+    for (const u of [unit, ...unitAlternatives]) if (u) enote.add(u);
+  }
+  assert.ok(enote.size > 150, String(enote.size));
+  for (const u of enote) for (const n of ["5", "p = 204", "7x10^(2)", ",5", "2√3", "2π"]) for (const units of [[], ["cm", "m", "s"]]) assert.equal(putUnit(`${n} ${u}`, "cm", units), `${n} cm`, `${n} ${u}`);
+  // naključno sestavljen vnos: ostane začetek vnosa, odstranjeni del pa razen potence in »1/« nima števk
+  const DELI = [..."0123456789", ",", ".", " ", " ", "+", "-", "−", "·", "x", "×", "/", "^", "(", ")", "²", "³", "√", "π", "e", "=", "!", "°", "%", "{,}", "10^", "sin", "ln", " m", " cm", " s", " kg", " min", " h", "/s", " N", " cm²", " m^2", " 1/min", "\\,", "\\mathrm{m}", " p = "];
+  let h = 7;
+  const nak = (n) => ((h = (Math.imul(h, 1103515245) + 12345) & 0x7fffffff), (h >>> 8) % n);
+  let odstranjenih = 0;
+  for (let i = 0; i < 40000; i++) {
+    const v = Array.from({ length: 1 + nak(9) }, () => DELI[nak(DELI.length)]).join("").trim();
+    const ostane = putUnit(v, "", ["cm", "m", "1/min", "°"]);
+    if (!ostane) continue; // brez števila ali sama ponujena enota »1/min«
+    assert.ok(v.startsWith(ostane), `${v} → ${ostane}`);
+    const proc = v.slice(ostane.length).replace(/\^\s*[({]?\s*[-−]?\d+\s*[)}]?|(?<=[a-zA-Z}])[-−]?[1-4](?!\d)|(?<=\s|\\,)1\/|(?<=\s)1\s+\//g, "");
+    assert.doesNotMatch(proc, /\d/, `${v} → ${ostane}`);
+    if (proc) odstranjenih += 1;
+  }
+  assert.ok(odstranjenih > 3000, String(odstranjenih));
+});
+
+test("AUDIT-281: naloge iz prijave ostanejo pravilne po izbiri enote", () => {
   // nalogi iz prijave: po izbiri enote je odgovor še vedno pravilen
   for (const [seme, vnos, enota] of [[6, "7e+2", "cm"], [26, "1e-3", "km"]]) {
     const t = generateTask("MAT-OS-6/merske-enote", 1, seme, "sl", null, "merske-enote");

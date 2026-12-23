@@ -199,43 +199,69 @@ export function unitAtEnd(value, units = []) {
       .find((u) => {
         if (!v.endsWith(u)) return false;
         const rest = v.slice(0, -u.length);
+        if (KOT_FUNKCIJE.test(v)) return false;
+        // »1/min«: v »11/min« in »3 + 1/min« je enica del števila, v »5 1/min« del enote.
+        if (/^\d/.test(u)) return rest === "" || ZA_STEVILOM.test(rest);
         return rest === "" || /\s$/.test(rest) || /[\d)}\]]$/.test(rest);
       }) || ""
   );
 }
 
-// Kje se konča zapis števila na začetku vnosa: »12 300«, »3/4«, »7e+2«, »1,5·10^(-3)«, »7·10²«, »2√3«, »\frac{1}{2}«,
-// »2π«, »ln(2)«. Od tam naprej je stara enota (»30°«, »5 cm^3«). Prej je bil prepoznan le začetek in izbira enote je
-// odrezala eksponent ali koren (»7e+2« → »7 cm«, AUDIT-281).
-const CLENI = [
-  [/\d(?:[\d\s.,]*\d)?(?:[eE][+\-−]?\d+(?![\d.,]))?/y, "clen"],
-  [/[½⅓¼¾⅔⅕⅛]|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|π|\\pi(?![a-zA-Z])|e(?=\s*\^)/y, "clen"],
-  [/\\left(?![a-zA-Z])|\\right(?![a-zA-Z])|\\[,;:! ]|\s+/y, "presledek"],
-  [/[([{]/y, "odpri"],
-  [/[)\]}]/y, "zapri"],
-  [/[+\-−·⋅*×:÷/^√]|\\(?:cdot|times|div|sqrt|[dt]?frac|ln|log|sin|cos|tan)(?![a-zA-Z])|(?:ln|log|sin|cos|tan)(?=[\s(\d])/y, "znak"],
-];
-function konecStevila(v) {
-  let i = 0, konec = 0, globina = 0;
-  while (i < v.length) {
-    const najden = CLENI.find(([re]) => ((re.lastIndex = i), re.test(v)));
-    if (!najden) break;
-    const vrsta = najden[1];
-    i = najden[0].lastIndex;
-    if (vrsta === "odpri") globina++;
-    else if (vrsta === "zapri" && --globina < 0) break;
-    if (globina === 0 && (vrsta === "clen" || vrsta === "zapri")) konec = i;
+// Vpis enote odstrani samo znano staro enoto na KONCU vnosa; vse drugo ostane, kot je učenec napisal. Zapisov števila je
+// preveč, da bi jih naštevali (»7x10^(2)«, »p = 204«, »,5«, »2{,}5«, »∛(8)«, »5!«, »2 h 30«): prej je izbira enote
+// odrezala, česar ni prepoznala (»7e+2« → »7 cm«, AUDIT-281).
+const POTENCA = String.raw`(?:\s*\^\s*(?:\{\s*[-−]?\d+\s*\}|\(\s*[-−]?\d+\s*\)|[-−]?\d+)|[⁺⁻]?[¹²³⁴⁵⁶]+|[-−]?[1-3](?!\d))?`;
+const SIMBOL = [
+  // SI s predpono ali brez; »u« je µ s tipkovnice
+  String.raw`(?:da|[kMGTcdmµμunph]|\\mu\s*)?(?:mol|eV|Pa|Hz|Bq|Wb|Wh|Nm|Ns|As|Ws|Vs|Ah|bar|cal|gm|[mgsVAWJNΩCFTLMKH]|\\Omega)`,
+  String.raw`kg\s*K|m?L(?:min|s)|min|[hdtacu]|ha|rad|sr|lm|lx|Gy|Sv`,
+].join("|");
+const BREZ_POTENCE = [
+  String.raw`kg\s*[°º]\s*C|D|dpt|dB|obr|ae|AU|a\.\s?e\.|\\?%|‰|€|EUR|(?<!\$.*)\$|cent(?:a|i|ov)?|ct`,
+  String.raw`[°º˚]\s*[CFK]?|\^?\s*(?:\\circ|\{\s*\\circ\s*\})\s*(?:C|F|K|\\(?:mathrm|text)\{\s*[CFK]\s*\})?`,
+  // z besedo (tudi sklanjano): »kilometrov«, »minut«, »obratov«
+  String.raw`(?:kilo|mega|centi|deci|mili|mikro|nano)?(?:met(?:er|r)|lit(?:er|r)|gram|joul|vat|watt|volt|amper|newton|pascal|sekund|mol|ohm|om)\p{L}{0,3}`,
+  String.raw`minut\p{L}{0,3}|stopinj\p{L}?|odstot(?:ek|k\p{L}{1,2})|procent\p{L}{0,2}|evr\p{L}{1,2}|euro\p{L}?|dioptrij\p{L}?|obrat\p{L}{0,2}|let[aio]?|dan|dni|dne\p{L}{1,2}|ur[aeio]?|ted(?:en|n\p{L}{1,2})|mesec\p{L}{0,2}`,
+].join("|");
+const MED = String.raw`(?:\s*(?:[/·⋅*×]|\\cdot|\\times)\s*|\s+na\s+|(?:\s|\\[,;:! ])+)`; // med dvema enotama
+const FAKTOR = String.raw`(?:(?:${SIMBOL})(?!(?!π)\p{L})${POTENCA}|(?:${BREZ_POTENCE})(?!(?!π)\p{L}))`;
+const ZNOTRAJ = String.raw`${FAKTOR}(?:${MED}(?:${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR})*\s*\)))*`;
+const V_LATEXU = String.raw`\\(?:mathrm|text|operatorname)\{(?:\s|\\[,;:! ])*${ZNOTRAJ}\s*\}${POTENCA}`;
+const DEL = String.raw`(?:${V_LATEXU}|${FAKTOR}|\(\s*${FAKTOR}(?:${MED}${FAKTOR})*\s*\))`;
+const IZRAZ = String.raw`(?:${V_LATEXU}|${FAKTOR})(?:${MED}${DEL}|${V_LATEXU})*`; // en sam nivo ponavljanja: hitro tudi pri dolgem vnosu
+const ZA = String.raw`(?:[\d)\]}π²³¹⁰⁴⁵⁶⁷⁸⁹½⅓¼¾⅔!|]|\\?pi|e)(?:\s|\\[,;:! ])+`;
+const ZA_STEVILOM = new RegExp(`${ZA}$`, "u");
+const FUNKCIJA = String.raw`(?:sin|cos|tan|tg|ctg|cot)\s*[-−]?[\d.,]+\s*`; // »2·sin 30°«: stopinje so del števila
+const KOT_FUNKCIJE = new RegExp(`${FUNKCIJA}°$`, "i");
+// Enoto začne »1/« le za številom (»5 1/min«) ali »/« (»5/min«), sicer enota sama ali v oklepaju (»5 [m]«).
+// Izraz nastane šele ob prvi izbiri enote: starejši brskalnik brez pogleda nazaj (Safari pred 16.4) modul vseeno naloži
+// in odstrani le ponujene enote.
+let staraEnota;
+const sestaviEnoto = () => new RegExp(
+  String.raw`(?:(?<=${ZA})1\s*/\s*|(?<!(?![πei])\p{L}\s*)/\s*|(?<!(?!π)\p{L}|[/^\\_+\-−=°º˚])(?![°º˚])|(?<!${FUNKCIJA})(?=[°º˚])|(?=[%‰€^\\]))(?:${IZRAZ}|(?<=\s)[(\[]\s*${IZRAZ}\s*[)\]])(?:\s*[/·*^.])?\s*$`,
+  "iu",
+);
+function zacetekEnote(v) {
+  try {
+    return (staraEnota ||= sestaviEnoto()).exec(v)?.index ?? v.length;
+  } catch {
+    return v.length;
   }
-  return globina > 0 && i >= v.length ? i : konec; // nedokončan oklepaj (»10^(3«) ostane
+}
+const JE_STEVILO = /\d|[½⅓¼¾⅔⅕⅛π∞]|(?:^|[^\p{L}])(?:pi|e)(?!\p{L})/u;
+
+function brezEnote(v, units) {
+  const old = unitAtEnd(v, units);
+  const ponujena = old ? v.length - old.length : v.length;
+  const konec = Math.min(ponujena, zacetekEnote(v)); // »5 N m« ob ponujeni »m«: vsa enota
+  const rest = konec < v.length ? v.slice(0, konec).replace(/(?:\s|\\[,;:! ]|~|[·⋅*×]|\\cdot|\\times)+$/, "") : v;
+  return JE_STEVILO.test(rest) ? rest.trim() : ""; // brez števila (»abc«) ostane samo nova enota
 }
 
-// Vpis enote: zamenja ponujeno enoto na koncu (tudi »N s«, »kg m/s«) ali karkoli za zapisom števila (»30°«);
-// prazna enota jo odstrani; prazno število da samo enoto.
+// Vpis enote: zamenja staro enoto na koncu (tudi »N s«, »kg m/s«, »30°«); prazna enota jo odstrani; prazno število da
+// samo enoto. Števila nikoli ne spremeni.
 export function withUnit(value, unit, units = []) {
-  let v = String(value ?? "").trimEnd();
-  const old = unitAtEnd(v, units);
-  if (old) v = v.slice(0, -old.length).trimEnd();
-  else v = v.slice(0, konecStevila(v)).trim();
+  const v = brezEnote(String(value ?? "").trimEnd(), units);
   if (!unit) return v;
   return v ? `${v} ${unit}` : unit;
 }
