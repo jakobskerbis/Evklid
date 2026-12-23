@@ -33,7 +33,9 @@ def deli_telesa(P, M):
 
 def sestavi(d):
     U = smin(d["stena"], d["sarenica"], 0.15); U = smin(U, d["zivec"], 1.5); U = smin(U, d["obroc"], 0.4)
-    mis = np.minimum.reduce([d[k] for k in d if k.startswith(("rectus", "obliquus"))])
+    mis = None
+    for k in d:  # mišice med seboj mehko (SR čez kito SO: brez spodrezane špranje)
+        if k.startswith(("rectus", "obliquus")): mis = d[k] if mis is None else smin(mis, d[k], 0.4)
     U = smin(U, mis, 0.35); U = np.minimum(U, d["troh"]); return np.maximum(U, d["vrh"])
 
 
@@ -54,7 +56,7 @@ def main(m):
     idx = np.argwhere(G < 0.4); lo = lo0 + idx.min(0) * 0.4 - 0.6; hi = lo0 + idx.max(0) * 0.4 + 0.6; print("obseg", lo.round(1), hi.round(1))
     U = mreza_polja(lo, hi, lambda P: polje(P, M)); print("telo", U.shape, round(time.time() - t0, 1), "s")
     loo = np.array([-6.0, -6.0, 3.5]); hio = np.array([6.0, 6.0, 10.0]); L = mreza_polja(loo, hio, leca)
-    los = np.array([-12.6, -12.6, -12.0]); his = np.array([12.6, 12.6, 7.6]); S = mreza_polja(los, his, lambda P: steklovina(P))
+    los = np.array([-12.6, -12.6, -12.0]); his = np.array([12.6, 12.6, 8.1]); S = mreza_polja(los, his, lambda P: steklovina(P))
     np.savez(f"{m}/polja.npz", U=U, lo=lo, L=L, loL=loo, S=S, loS=los, K=K); pickle.dump(M, open(f"{m}/misice.pkl", "wb")); print("polja", round(time.time() - t0, 1), "s")
 
 

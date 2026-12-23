@@ -9,7 +9,7 @@ from mere import *
 from telo import deli_telesa, sestavi
 import os; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "srce56")); import zapri  # popravi: pravilno usmerjena zaprta ploskev
 
-CILJ = {"racunalnik": dict(telo=172000, leca=5000, stekl=7000, rez=0.6, rob=0.12, vlakna=300), "telefon": dict(telo=50000, leca=1600, stekl=2200, rez=1.4, rob=0.3, vlakna=120)}
+CILJ = {"racunalnik": dict(telo=172000, leca=5000, stekl=7000, rez=0.6, rob=0.10, vlakna=5, rv=0.02), "telefon": dict(telo=50000, leca=1600, stekl=2200, rez=1.4, rob=0.3, vlakna=3, rv=0.032)}
 
 
 def vz(F, lo, k, P):
@@ -248,13 +248,16 @@ def oznaka_stene(X, M, d=None):
     return out
 
 
+TH_ZAK, TH_STR, TH_KOR = 25.5, 32.0, 35.6  # od TH_ZAK do korena šarenice (TH_KOR) je notranja stena sprednjega prekata zakotje s trabekli: neprozorno (prej prozorna roženica s črno praznino za njo)
+
+
 def razdeli_telo(Vc, Nc, M):
     """Del in tkivo za trikotnike telesa (težišča Vc, normale Nc)."""
     d = deli_telesa(Vc, M); kl = ["stena", "sarenica", "zivec", "obroc"] + list(M) + ["troh"]; A = np.stack([d[k] for k in kl]); ime = np.array(kl, object)[A.argmin(0)]
     del_ = np.full(len(Vc), "misice", object); tk = np.full(len(Vc), "mišica", object)
     O = zunaj(Vc); ts, tu, tr_, T, th, ph, ap, af = plasti(Vc); zun = O > -T / 2; st = ime == "stena"
-    for m, dl, t in ((st & zun & (th < TH_LIM + 0.4), "rozenica", "roženica"), (st & zun & (th >= TH_LIM + 0.4), "belocnica", "beločnica"), (st & ~zun & (th < 32.6), "rozenica", "roženica"),
-                     (st & ~zun & (th >= 32.6) & (th < ora(ph)), "zilnica", "ciliarnik"), (st & ~zun & (th >= ora(ph)), "mreznica", "mrežnica"), (st & ~zun & (ap < R_PAP + 0.05), "vidni-zivec", "papila"),
+    for m, dl, t in ((st & zun & (th < TH_LIM + 0.4), "rozenica", "roženica"), (st & zun & (th >= TH_LIM + 0.4), "belocnica", "beločnica"), (st & ~zun & (th < TH_ZAK), "rozenica", "roženica-n"), (st & ~zun & (th >= TH_ZAK) & (th < TH_STR), "belocnica", "beločnica"), (st & ~zun & (th >= TH_STR) & (th < TH_KOR), "belocnica", "zakotje"),
+                     (st & ~zun & (th >= TH_KOR) & (th < ora(ph)), "zilnica", "ciliarnik"), (st & ~zun & (th >= ora(ph)), "mreznica", "mrežnica"), (st & ~zun & (ap < R_PAP + 0.05), "vidni-zivec", "papila"),
                      (ime == "sarenica", "sarenica", "šarenica"), (ime == "zivec", "vidni-zivec", "živec")):
         del_[m] = dl; tk[m] = t
     konec = (np.abs(d["vrh"]) < 0.05) & (Nc @ -OS_ORB > 0.85); del_[konec & (ime == "zivec")] = "vidni-zivec"; tk[konec] = "konec"
@@ -264,25 +267,28 @@ def razdeli_telo(Vc, Nc, M):
     return del_, tk
 
 
-def vlakna(Vl, nst, rng):
-    """Zonularna vlakna: od pars plana in dolin med odrastki do kapsule tik pred in za ekvatorjem leče (cevke 4 strani)."""
-    P = []; f = np.linspace(0, 2 * np.pi, nst, endpoint=False) + np.pi / 72
-    for i, ph in enumerate(f):
-        dr = np.array([np.cos(ph), np.sin(ph), 0]); fam = i % 3; th0 = [48.0, 39.6, 44.0][fam]; zl = [7.95, 7.15, 7.55][fam]
-        d = np.r_[np.sin(np.radians(th0)) * dr[:2], np.cos(np.radians(th0))]; t = np.linspace(4, 12, 3201); X = np.outer(t, d); w, O, T = stena(X); A = X[np.argmax(w < 0)] + d * 0.12
-        r = np.linspace(3.0, 5.2, 2201); Y = np.c_[np.outer(r, dr[:2]), np.full(len(r), zl)]; B = Y[np.argmax(leca(Y) > 0)] - dr * 0.08
-        P.append((A + rng.normal(size=3) * 0.04, B))
+def vlakna(na_odr, rng):
+    """Zonularna vlakna: vsako izhaja iz grebena ciliarnega odrastka (72) in se v pahljači pripne na kapsulo leče spredaj,
+    ob ekvatorju in zadaj; nobeno se ne konča prosto nad pars plana. na_odr: vlaken na odrastek."""
+    P = []; DR = [(38.6, 62, 0.0), (39.6, -58, 0.35), (39.2, 8, -0.3), (38.0, 78, 0.45), (40.4, -74, -0.4)][:na_odr]  # (kot sidra na grebenu, kot na zaobljenem ekvatorju, odmik smeri)
+    for i in range(72):
+        for th0, psi, od in DR:
+            ph = 2 * np.pi * (i + 0.05 * rng.normal()) / 72; t = np.radians(th0 + rng.normal() * 0.35); d = e(np.array([np.sin(t) * np.cos(ph), np.sin(t) * np.sin(ph), np.cos(t) * SZ]))
+            q = np.linspace(5, 12, 2801); w, O, T = stena(np.outer(q, d)); A = d * (q[np.argmax(w < 0)] + 0.10)
+            f2 = ph + (od + rng.normal() * 0.12) * 2 * np.pi / 72; ps = np.radians(psi + rng.normal() * 5); rr = R_EKV - 0.05
+            B = np.array([(LECA_H + rr * np.cos(ps)) * np.cos(f2), (LECA_H + rr * np.cos(ps)) * np.sin(f2), LECA_ZE + rr * np.sin(ps)]); P.append((A, B))
     return P
 
 
-def cevke(P, r=0.04):
+def cevke(P, r=0.02):
+    """Vlakna kot tristrane zaprte cevke."""
     V, F = [], []
     for A, B in P:
         t = e(B - A); u = e(np.cross(t, [0.3, 0.2, 0.9])); w = np.cross(t, u); k = len(V)
         for c in (A, B):
-            for j in range(4): a = j * np.pi / 2 + np.pi / 4; V.append(c + r * (np.cos(a) * u + np.sin(a) * w))
-        for j in range(4): j1 = (j + 1) % 4; F += [[k + j, k + j1, k + 4 + j1], [k + j, k + 4 + j1, k + 4 + j]]
-        F += [[k, k + 2, k + 1], [k, k + 3, k + 2], [k + 4, k + 5, k + 6], [k + 4, k + 6, k + 7]]
+            for j in range(3): a = j * 2 * np.pi / 3; V.append(c + r * (np.cos(a) * u + np.sin(a) * w))
+        for j in range(3): j1 = (j + 1) % 3; F += [[k + j, k + j1, k + 3 + j1], [k + j, k + 3 + j1, k + 3 + j]]
+        F += [[k, k + 2, k + 1], [k + 3, k + 4, k + 5]]
     return np.array(V), np.array(F)
 
 
@@ -290,8 +296,11 @@ def main(m, naprava):
     c = CILJ[naprava]; z = np.load(f"{m}/polja.npz"); M = pickle.load(open(f"{m}/misice.pkl", "rb")); k = float(z["K"]); kosi = []; phiF = lambda V: V @ N_REZ - D_REZ
     def telo_kos(Fd, lo, cilj, imena):
         V, F = zaprta(Fd, lo, k, cilj); Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
-        for meja in ((lambda th, ph: th - (TH_LIM + 0.4)), (lambda th, ph: th - ora(ph))) if imena == "telo" else ():  # limbus (stožec) in ora serrata: gladki meji
-            th = meja(*koti(V)); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
+        def meja_misic(X):  # rob mišic in kit na beločnici: razlika polj, da je meja delov gladka (učne barve)
+            d = deli_telesa(X, M); return np.clip(np.minimum.reduce([d[q] for q in list(M) + ["obroc", "troh"]]) - np.minimum(d["stena"], d["zivec"]), -1, 1)
+        kt = lambda g: lambda X: g(*koti(X))
+        for meja in (kt(lambda th, ph: th - (TH_LIM + 0.4)), kt(lambda th, ph: th - ora(ph)), kt(lambda th, ph: th - TH_ZAK), kt(lambda th, ph: th - TH_STR), kt(lambda th, ph: th - TH_KOR), meja_misic) if imena == "telo" else ():  # gladke meje delov: limbus (stožec), ora serrata, zakotje, mišice
+            th = meja(V); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
             Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
         f = phiF(V); m = np.abs(f) < 0.004; V[m] += np.outer(np.where(f[m] >= 0, 0.004, -0.004) - f[m], N_REZ)  # nobeno oglišče ne leži na ravnini
         Vn, Fp, Fn, ip, im, rob = razrezi(V, F, phiF(V))
@@ -305,13 +314,13 @@ def main(m, naprava):
         print(ime, end=""); V, Fp, Fn, ip, im, rob, Nv, _ = telo_kos(Fd, lo, cilj, None); Ft = np.vstack([Fp, Fn]); lid = np.r_[np.ones(len(Fp), bool), np.zeros(len(Fn), bool)]
         kosi.append(dict(vrsta="telo", V=V, F=Ft, N=Nv, del_=np.full(len(Ft), dl, object), tk=np.where(lid, t + "-p", t).astype(object)))
         Vr, Fr = pokrov(V, rob, c["rez"] * 1.6); kosi.append(dict(vrsta="rez", V=Vr, F=Fr, N=np.tile(N_REZ, (len(Vr), 1)), del_=np.full(len(Fr), dl, object), tk=np.full(len(Fr), trez, object)))
-    P = vlakna(None, c["vlakna"], np.random.default_rng(3)); Q = []; lidv = []
+    P = vlakna(c["vlakna"], np.random.default_rng(3)); Q = []; lidv = []
     for A, B in P:  # vlakno, ki seka ravnino, se konča na njej
         a, b = phiF(A), phiF(B)
         if a * b < 0: X = A + (B - A) * a / (a - b); Q += [(A, X - (B - A) * 0.002 * np.sign(a)), (X + (B - A) * 0.002 * np.sign(a), B)]; lidv += [a > 0, b > 0]
         else: Q.append((A, B)); lidv.append(a > 0)
     for s in (True, False):
-        Vv, Fv = cevke([q for q, l in zip(Q, lidv) if l == s]); kosi.append(dict(vrsta="telo", V=Vv, F=Fv, N=normale(Vv, Fv), del_=np.full(len(Fv), "leca", object), tk=np.full(len(Fv), "vlakna-p" if s else "vlakna", object)))
+        Vv, Fv = cevke([q for q, l in zip(Q, lidv) if l == s], c["rv"]); kosi.append(dict(vrsta="telo", V=Vv, F=Fv, N=normale(Vv, Fv), del_=np.full(len(Fv), "leca", object), tk=np.full(len(Fv), "vlakna-p" if s else "vlakna", object)))
     for x in kosi: print(x["vrsta"], len(x["F"]), dict(zip(*np.unique(x["tk"], return_counts=True))))
     pickle.dump(dict(kosi=kosi), open(f"{m}/mreza-{naprava}.pkl", "wb"))
 
