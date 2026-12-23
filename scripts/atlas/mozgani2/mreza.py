@@ -24,7 +24,7 @@ def nalozi(ime, pot):
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
-CILJ = {"racunalnik": dict(telo=145000, rez=1.8), "telefon": dict(telo=48000, rez=3.2)}
+CILJ = {"racunalnik": dict(telo=145000, rez=1.8), "telefon": dict(telo=40000, rez=3.2)}
 
 
 class Srednja:
@@ -83,6 +83,7 @@ def pokrov(V, rob, korak, sr, crte):
 def main(m, naprava):
     t = time.time(); c = CILJ[naprava]; sr = Srednja(m); U = polje(m); X = U.os(); zz, yy = np.meshgrid(X[2], X[1], indexing="ij"); fi = X[0][None, None] - sr(yy, zz)[..., None]
     B2 = Raster(gf(U.D, 7).astype(np.float32), U.o, U.h); BL = Raster(gf(U.D * (fi < 0), 7).astype(np.float32), U.o, U.h)  # odprtost ploskve (σ 2,8 mm): celo telo in samo leva stran (prerez)
+    B3 = Raster(gf(U.D, 4).astype(np.float32), U.o, U.h)
     V, F, _, _ = marching_cubes(U.D, 0.5, method="lewiner"); V = V[:, ::-1] * U.h + U.o; F = F[:, ::-1].astype(np.int64); print("polna", len(F), round(time.time() - t), "s", flush=True)
 
     def w(P):
@@ -93,7 +94,7 @@ def main(m, naprava):
     if np.median((nn * g).sum(1)) > 0: F = F[:, ::-1]
     print("poenostavljena", len(F), "komponent", (n >= 200).sum(), round(time.time() - t), "s", flush=True); N = OK.normale(V, F)
     # meje delov so čiste črte: trikotniki se razdelijo po ničlah polj (režnji: glajene oznake oglišč, sredina: obrisi v ravnini)
-    L = oznake_oglisc(m, V, F); nl = L.shape[1]; X_ = np.c_[V, N, L * 1e-6]
+    L = oznake_oglisc(m, V, F, B3(V)); nl = L.shape[1]; X_ = np.c_[V, N, L * 1e-6]
     for k in range(nl): q = X_[:, 6:]; X_, Fa, Fb, *_ = OK.razrezi(X_, F, (q[:, k] - np.delete(q, k, 1).max(1)) * 1e6); F = np.vstack([Fa, Fb])
     for k in range(len(polja_delov(V[:1], sr))): X_, Fa, Fb, *_ = OK.razrezi(X_, F, polja_delov(X_[:, :3], sr)[k]); F = np.vstack([Fa, Fb])
     phi = X_[:, 0] - sr(X_[:, 1], X_[:, 2]); X_, Fp, Fn, ip, im, rob = OK.razrezi(X_, F, phi); Vn, Nn, L = X_[:, :3], e(X_[:, 3:6]), X_[:, 6:]; print("razdeljena", len(Fp) + len(Fn), flush=True)

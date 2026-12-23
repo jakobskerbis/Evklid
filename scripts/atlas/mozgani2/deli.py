@@ -6,13 +6,17 @@ from orodja import *
 
 IMENA = ["celni", "temenski", "senceni", "zatilni", "limbicni", "otok", "mali", "deblo"]
 px = lambda L: np.array(L, float) * [0.1, -0.1] + [-84.0, 57.0]  # piksli posnetka mid0 → (y, z) mm
-ZULJ = px([(380, 505), (395, 415), (470, 330), (560, 308), (700, 288), (850, 272), (1000, 325), (1130, 420), (1200, 530), (1165, 612), (1080, 625), (1000, 612), (925, 600), (895, 632), (866, 634), (848, 580), (838, 500), (795, 432), (720, 393), (620, 380), (560, 400), (528, 440), (520, 500), (470, 534), (400, 522)])
-TALAM = px([(500, 530), (524, 440), (560, 400), (620, 378), (720, 392), (795, 432), (838, 500), (850, 585), (770, 592), (690, 612), (612, 628), (603, 575), (560, 592), (505, 582)])
+zx = lambda L: np.array(L, float) * [0.05, -0.05] + [-48.0, 32.0]  # povečan izrez sredine (cc: 20 pik/mm) → (y, z) mm
+# zgornji in sprednji rob žuljevega telesa po obrisu na posnetku; spodnji rob teče po temnem razmiku med obokom in stropom 3. prekata
+VRH = [(95, 480), (100, 360), (140, 270), (195, 225), (235, 185), (300, 150), (420, 168), (560, 158), (700, 110), (850, 78), (1000, 88), (1150, 138), (1300, 232), (1480, 348), (1600, 460), (1648, 550), (1628, 645), (1560, 705), (1450, 728), (1370, 700), (1270, 662), (1100, 664), (1062, 668), (1040, 745), (1005, 742), (985, 660), (965, 610)]
+RAZMIK = [(920, 500), (850, 400), (720, 338), (600, 312), (480, 330), (380, 390), (330, 470)]
+ZULJ = zx(VRH + RAZMIK + [(312, 535), (240, 568), (140, 560)])
+PRETIN = zx([(1262, 652), (1330, 625), (1400, 580), (1400, 510), (1330, 420), (1230, 330), (1120, 265), (980, 215), (850, 192), (740, 205), (780, 262), (860, 310), (930, 370), (990, 450), (1035, 550), (1058, 652)])  # prosojni pretin med žuljevim telesom in obokom
+TALAM = np.vstack([zx([(330, 470), (380, 390), (480, 330), (600, 312), (720, 338), (850, 400), (920, 500), (965, 610)]), px([(850, 585), (770, 592), (690, 612), (612, 628), (603, 575), (560, 592), (505, 582), (500, 530)])])
 HIPO = px([(850, 585), (866, 632), (892, 636), (905, 700), (912, 745), (850, 745), (840, 850), (960, 850), (960, 950), (800, 950), (800, 770), (775, 748), (740, 742), (712, 700), (690, 662), (612, 628), (690, 612), (770, 592)])
-KRIZ = px([(848, 738), (985, 738), (1010, 850), (842, 850)])
 MALI = px([(300, 540), (440, 640), (452, 742), (478, 760), (462, 850), (425, 960), (404, 1060), (372, 1110), (372, 1300), (-200, 1300), (-200, 540)])
 RAZR = ["zuljevo", "talamus", "hipotalamus", "krizisce"]
-_v = {k: Path(p) for k, p in dict(zuljevo=ZULJ, talamus=TALAM, hipotalamus=HIPO, krizisce=KRIZ, mali=MALI).items()}
+_v = {k: Path(p) for k, p in dict(zuljevo=ZULJ, talamus=TALAM, hipotalamus=HIPO, mali=MALI).items()}
 TKIVO = dict(zuljevo="bela", talamus="medmozgani", hipotalamus="medmozgani", krizisce="bela", mali="mali", deblo="deblo")
 
 
@@ -39,9 +43,18 @@ def sosednost(V, F):
     E = np.unique(np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1), axis=0); n = len(V); A = coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (n, n)).tocsr(); return diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
 
 
-def oznake_oglisc(m, V, F, krogov=10):
+def po_brazdah(m, V, F, l, odp):
+    """Meje režnjev po dneh brazd: od zanesljivih jeder (verjetnost režnja) se oznaka širi po ploskvi, prehod čez brazdo je drag."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    r = np.load(f"{m}/reznji.npz"); s = np.isin(l, IMENA[:6]); P = np.stack([Raster(r["P"][k].astype(np.float32), r["o"], float(r["h"]))(V) for k in range(6)], 1) / 255.0; j = P.argmax(1); q = np.sort(P, 1); seme = s & (P.max(1) > np.where(j == 5, 0.6, 0.72)) & (q[:, -1] - q[:, -2] > 0.45) & (odp < 0.62)
+    E = np.unique(np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1), axis=0); E = E[s[E].all(1)]; d = np.linalg.norm(V[E[:, 0]] - V[E[:, 1]], axis=1); c = d * (1 + 14 * gl(0.50, 0.80, odp[E].max(1)) ** 1.5) + 1e-4; n = len(V); A = coo_matrix((c, (E[:, 0], E[:, 1])), (n, n)).tocsr(); i = np.flatnonzero(seme)
+    _, _, iz = dijkstra(A, directed=False, indices=i, min_only=True, return_predecessors=True); o = l.copy(); k = s & (iz >= 0); o[k] = np.array(IMENA, object)[j[iz[k]]]; print("  režnji po brazdah: spremenjenih", round(float((o != l).mean()), 3), flush=True); return o
+
+
+def oznake_oglisc(m, V, F, odp=None, krogov=10):
     """Glajena pripadnost oglišč režnjem, malim možganom in deblu (N × 8)."""
-    l = _lobi(m, V); L = np.stack([l == k for k in IMENA], 1).astype(float); A = sosednost(V, F)
+    l = _lobi(m, V); l = l if odp is None else po_brazdah(m, V, F, l, odp); L = np.stack([l == k for k in IMENA], 1).astype(float); A = sosednost(V, F)
     for _ in range(krogov): L = 0.3 * L + 0.7 * (A @ L)
     return L
 
@@ -53,12 +66,18 @@ def _razdalja(p, yz):
     return np.where(Path(p).contains_points(yz), d, -d)
 
 
-GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0, krizisce=11.0)
+GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0)
+
+
+def polje_krizisca(P):
+    """Križišče, vidna živca in začetek trakta: ob telesu cevi iz popravki.py (+ znotraj)."""
+    from popravki import cev, ZIVEC, TRAKT
+    return 0.55 - np.minimum(cev(P, ZIVEC), cev(P, TRAKT))
 
 
 def polja_delov(P, sr):
-    """Polja struktur ob srednji ravnini (+ znotraj): obris v ravnini in globina od nje."""
-    f = np.abs(P[:, 0] - sr(P[:, 1], P[:, 2])); return [np.minimum(_razdalja(p, P[:, 1:]), GLOBINA[k] - f) for k, p in zip(RAZR, (ZULJ, TALAM, HIPO, KRIZ))]
+    """Polja struktur ob srednji ravnini (+ znotraj): obris v ravnini in globina od nje; križišče po svojem telesu."""
+    f = np.abs(P[:, 0] - sr(P[:, 1], P[:, 2])); return [np.minimum(_razdalja(p, P[:, 1:]), GLOBINA[k] - f) for k, p in zip(RAZR, (ZULJ, TALAM, HIPO))] + [polje_krizisca(P)]
 
 
 def deli_ploskve(C, L, sr):
@@ -72,8 +91,8 @@ def deli_reza(C, meje=False):
     """Del za točke rezne ploskve; meje=True: točke na mejah delov (za triangulacijo)."""
     if meje:
         T = []
-        for p in (ZULJ, TALAM, HIPO, KRIZ, MALI): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.7); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
+        for p in (ZULJ, TALAM, HIPO, MALI): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.7); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
         return np.vstack(T)
     yz = C[:, 1:]; d = np.full(len(C), "deblo", object); d[(yz[:, 1] > 2) | (yz[:, 0] > 12)] = "limbicni"; d[_v["mali"].contains_points(yz)] = "mali"
-    for k in RAZR: d[_v[k].contains_points(yz)] = k
-    return d
+    for k in RAZR[:3]: d[_v[k].contains_points(yz)] = k
+    d[polje_krizisca(np.c_[np.zeros(len(yz)), yz]) > 0] = "krizisce"; return d

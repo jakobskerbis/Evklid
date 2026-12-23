@@ -10,7 +10,7 @@ from sumi import rastr, red_ogl
 from telo import vir_kabla
 import slikanje
 
-NAST = {"racunalnik": dict(tex=4096, orm=2048, kv=(70, 58, 62), pad=3), "telefon": dict(tex=2048, orm=1024, kv=(66, 56, 66), pad=2)}
+NAST = {"racunalnik": dict(tex=4096, orm=2048, kv=(70, 58, 62), pad=3), "telefon": dict(tex=2048, orm=1024, kv=(60, 48, 60), pad=2)}
 GOST = {"skorja": 1.0, "mali": 1.25, "deblo": 1.25, "bela": 1.3, "medmozgani": 1.5, "rez": 2.3}
 MERILO = 0.918  # MNI → povprečna velikost (≈ 1300 cm3, dolžina ≈ 17 cm)
 OKN = OK.normale
