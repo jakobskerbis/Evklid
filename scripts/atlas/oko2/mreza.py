@@ -243,7 +243,7 @@ def oznaka_stene(X, M, d=None):
     d = d or deli_telesa(X, M); kl = ["stena", "sarenica", "zivec", "obroc"] + list(M) + ["troh"]; A = np.stack([d[k] for k in kl]); j = A.argmin(0); ime = np.array(kl, object)[j]
     out = np.full(len(X), "misice", object); out[ime == "sarenica"] = "sarenica"; out[ime == "zivec"] = "vidni-zivec"
     st = ime == "stena"; Xs = X[st]; O = zunaj(Xs); ts, tu, tr_, T, th, ph, ap, af = plasti(Xs); g = -O
-    s, rho, _, _ = zivec_koord(Xs); _, jed, _ = r_zivca(s); kan = (s < 0.2) & (rho < np.where(g > ts * 0.35, jed, jed + 0.25))  # papila in kanal beločnice: živec
+    s, rho, _, _ = zivec_koord(Xs); _, jed, _ = r_zivca(s); kan = (np.abs(s + 1.3) < 1.5) & (rho < np.where(g > ts * 0.35, jed, jed + 0.25))  # papila in kanal beločnice: živec
     lab = np.where(th < TH_LIM + 0.2, "rozenica", np.where(g < ts, "belocnica", np.where(g < ts + tu + 0.02, "zilnica", "mreznica"))).astype(object); lab[kan & (g > ts * 0.2)] = "vidni-zivec"; out[st] = lab
     return out
 

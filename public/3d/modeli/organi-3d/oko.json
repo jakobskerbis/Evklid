@@ -15,11 +15,11 @@
   "roženica": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.16,
+   "hrap": 0.08,
    "lak": 0.0,
-   "prosojnost": 0.05,
+   "prosojnost": 0.012,
    "fresnel": 0.3,
-   "spekular": 0.35,
+   "spekular": 0.3,
    "zrcalo": true,
    "rob": 0,
    "ao": 0,
@@ -46,7 +46,8 @@
     ],
     "r0": 0.0049,
     "r1": 0.0061
-   }
+   },
+   "normala": 0
   },
   "šarenica": {
    "barva": "#6f4a2c",
@@ -127,7 +128,8 @@
    "ao": 0.3,
    "zrno": 0,
    "relief": 0,
-   "globina": true
+   "globina": true,
+   "normala": 0
   },
   "steklovina": {
    "barva": "#cfe3ea",
@@ -140,7 +142,8 @@
    "rob": 0,
    "ao": 0,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "normala": 0
   },
   "vlakna": {
    "barva": "#f3efe6",
@@ -150,7 +153,8 @@
    "prosojnost": 0.75,
    "rob": 0.1,
    "ao": 0.3,
-   "zrno": 0
+   "zrno": 0,
+   "normala": 0
   },
   "rez": {
    "barva": "#e9e2d6",
@@ -185,11 +189,11 @@
   "roženica-p": {
    "barva": "#f4fbff",
    "tekstura": false,
-   "hrap": 0.16,
+   "hrap": 0.08,
    "lak": 0.0,
-   "prosojnost": 0.05,
+   "prosojnost": 0.012,
    "fresnel": 0.3,
-   "spekular": 0.35,
+   "spekular": 0.3,
    "zrcalo": true,
    "rob": 0,
    "ao": 0,
@@ -216,7 +220,8 @@
     ],
     "r0": 0.0049,
     "r1": 0.0061
-   }
+   },
+   "normala": 0
   },
   "šarenica-p": {
    "barva": "#6f4a2c",
@@ -297,7 +302,8 @@
    "ao": 0.3,
    "zrno": 0,
    "relief": 0,
-   "globina": true
+   "globina": true,
+   "normala": 0
   },
   "steklovina-p": {
    "barva": "#cfe3ea",
@@ -310,7 +316,8 @@
    "rob": 0,
    "ao": 0,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "normala": 0
   },
   "vlakna-p": {
    "barva": "#f3efe6",
@@ -320,7 +327,8 @@
    "prosojnost": 0.75,
    "rob": 0.1,
    "ao": 0.3,
-   "zrno": 0
+   "zrno": 0,
+   "normala": 0
   }
  },
  "deli": [
@@ -605,14 +613,11 @@
    ],
    "tocke": [
     "rozenica",
-    "sarenica",
     "leca",
     "steklovina",
     "mreznica",
     "zilnica",
-    "belocnica",
-    "vidni-zivec",
-    "misice"
+    "vidni-zivec"
    ],
    "skrijTkiva": [
     "beločnica-p",
@@ -666,8 +671,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 204571,
-  "telefon": 62447
+  "racunalnik": 204527,
+  "telefon": 62443
  },
  "luci": [
   {

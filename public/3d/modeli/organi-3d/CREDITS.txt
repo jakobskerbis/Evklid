@@ -30,17 +30,17 @@ jetra.glb, jetra-telefon.glb
   Z-Anatomy (CC BY-SA 4.0) in lastna geometrija Evklid (režnji, vezi, spodnja votla vena, veje žil in žolčnih vodov;
   scripts/atlas/jetra_geometrija.py). Deljenje pod enakimi pogoji: izpeljane mreže so na voljo pod CC BY-SA 4.0.
 
-oko-foto.webp (fotografska tekstura šarenice in žilic beločnice; projicira jo public/3d/organ.js, tkivo.foto)
+oko-foto.webp (fotografska tekstura šarenice; zapečena v oko.glb in oko-telefon.glb, scripts/atlas/oko2/tekstura.py)
   This work is based on "Realistic Human Eye"
   (https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f) by Alexander Antipov
   (https://sketchfab.com/Dessen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
   Prirejeno: difuzna tekstura pomanjšana na 1024 × 1024 (WebP).
 
 oko.glb, oko-telefon.glb
-  Zrklo: HuBMAP HRA (CC BY 4.0); živec, škripec in kitni obroč: Z-Anatomy (CC BY-SA 4.0); očesne mišice, duralna
-  ovojnica vidnega živca (Dural sheath (lastno)) in vlakna leče (zonule): lastna geometrija Evklid
-  (scripts/atlas/oko_misice.py). Deljenje pod enakimi pogoji: izpeljane mreže so na voljo pod CC BY-SA 4.0; vse vire
-  navaja public/3d/viri.json.
+  Lastna geometrija in teksture Evklid (scripts/atlas/oko2) po merah iz odprte literature: Bekerman I. et al., J Ophthalmol
+  2014:503645 (CC BY); Vurgese S. et al., PLoS ONE 7(1): e29692 (2012, CC BY); Atchison & Smith, Optics of the Human Eye;
+  Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd. Šarenica: fotografija iz oko-foto.webp (zgoraj). Mreže pod CC BY-SA 4.0.
+  Vse vire navaja public/3d/viri.json.
 
 ledvica.glb, ledvica-telefon.glb
   Ledvica: HuBMAP HRA (CC BY 4.0); sečevod (os): Z-Anatomy (CC BY-SA 4.0); ledvični meh s čašicami, ledvična arterija

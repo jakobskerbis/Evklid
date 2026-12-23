@@ -145,7 +145,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         b = mix(b, (0.80, 0.82, 0.86), 0.55 * gl(TH_LIM + 3.0, TH_LIM, th)); b = mix(b, (0.95, 0.88, 0.80), 0.25 * gl(120, 170, th))  # limbus, zadaj rahlo rumenkasta
         w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.4, w) * np.interp(r, [0.03, 0.09], [0.35, 0.8])
         b = mix(b, np.where(vr[:, None] > 0, [0.50, 0.30, 0.42], [0.76, 0.30, 0.27]), 0.8 * w)
-        C[m] = b; h[m] = 0.003 * (s2[m] - 0.5) + 0.004 * (s8[m] - 0.5) + 0.012 * w; R[m] = 0.45
+        C[m] = b; h[m] = 0.003 * (s2[m] - 0.5) + 0.004 * (s8[m] - 0.5) + 0.002 * w; R[m] = 0.45
     # ---- mišice, obroč, škripec
     m = tk == "mišica"
     if m.any():
@@ -211,7 +211,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         fr = np.clip((g - ts - tu) / np.maximum(trr, 1e-3), 0, 1); mr = np.array([0.88, 0.64, 0.60]) * (1 + 0.03 * (s2[m] - 0.5))[:, None]
         for c0, c1, col in ((0.0, 0.08, (0.14, 0.06, 0.04)), (0.18, 0.36, (0.72, 0.46, 0.55)), (0.48, 0.62, (0.76, 0.52, 0.60)), (0.70, 0.80, (0.80, 0.58, 0.64))): mr = mix(mr, col, 0.8 * gl(c0, c0 + 0.02, fr) * gl(c1, c1 - 0.02, fr))
         lay = np.where(th < TH_LIM + 0.2, 0, np.where(g < ts, 1, np.where(g < ts + tu + 0.01, 2, 3))); bw = np.select([(lay == 0)[:, None], (lay == 1)[:, None], (lay == 2)[:, None]], [rozc, bel, uv], mr)
-        kan = (zsm < 0.2) & (zr < jj + np.where(g > ts * 0.35, 0, 0.25)); lam_cr = (zsm > -0.5) & (zsm < -0.05)
+        kan = (np.abs(zsm + 1.3) < 1.5) & (zr < jj + np.where(g > ts * 0.35, 0, 0.25)); lam_cr = (zsm > -0.5) & (zsm < -0.05)
         jedro = np.array([0.92, 0.86, 0.72]) * (1 + 0.03 * (s8[m] - 0.5))[:, None]; pz = vlak(vz_z[m], 0.24, 1); jedro = mix(jedro, (0.80, 0.72, 0.64), 0.45 * np.clip(-pz, 0, 1))
         jedro = mix(jedro, (0.82, 0.76, 0.72), gl(-0.3, -0.8, zsm)); por = celice(Pm, 0.09); jedro = mix(jedro, np.where((por[:, 1] - por[:, 0] < 0.03)[:, None], [0.96, 0.95, 0.92], [0.80, 0.74, 0.66]), 0.8 * lam_cr)
         sgn = np.sign((np.cross(zT[m], N_REZ) * (Pm - ZIVEC[np.clip(zivec_koord(Pm)[3], 0, len(ZIVEC) - 1)])).sum(1))
