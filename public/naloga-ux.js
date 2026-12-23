@@ -161,3 +161,29 @@ export function pripniNalogo(box = document.getElementById("practice")) {
   const ura = setTimeout(konec, 2000);
   DOGODKI.forEach((d) => addEventListener(d, konec, { capture: true, passive: true }));
 }
+
+// Pravkar odprt namig je viden v celoti (UX-116: na telefonu je bil pod robom zaslona ali pod tipkovnico); daljši od
+// zaslona se pokaže od začetka. Klic ob dotiku »Namig« začne spremljati učenca: če medtem (tudi med čakanjem na
+// strežnik) sam premakne pogled, ga ne premikamo. Vrne { pokazi(namig), ustavi() }. Formule se prelomijo šele po izrisu,
+// zato višini sledimo še pol sekunde.
+const PREMIKI = ["touchmove", "wheel", "keydown"];
+export function sledNamigu() {
+  let ro = null;
+  let konec = false;
+  const ustavi = () => {
+    konec = true;
+    ro?.disconnect();
+    for (const d of PREMIKI) removeEventListener(d, ustavi, { capture: true });
+  };
+  for (const d of PREMIKI) addEventListener(d, ustavi, { passive: true, capture: true });
+  const pokazi = (namig) => {
+    if (konec || !namig) return ustavi();
+    const okvir = namig.closest("main");
+    const pomik = () => namig.isConnected && namig.scrollIntoView({ block: namig.offsetHeight > (okvir?.clientHeight ?? innerHeight) ? "start" : "nearest" });
+    ro = new ResizeObserver(pomik); // prvi klic pride takoj po izrisu
+    ro.observe(namig);
+    if (okvir) ro.observe(okvir); // tipkovnica se odpre ali zapre
+    setTimeout(ustavi, 500);
+  };
+  return { pokazi, ustavi };
+}

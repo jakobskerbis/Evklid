@@ -96,7 +96,7 @@ Desna stran je kvadrat, torej ni negativna. Za poljuben $n$ velja **Cauchy-Schwa
 
 $$(a_1 b_1 + \dots + a_n b_n)^2 \le (a_1^2 + \dots + a_n^2)(b_1^2 + \dots + b_n^2)$$
 
-Dokaz: funkcija $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$ ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.
+Dokaz: če so vsi $a_i$ enaki $0$, sta obe strani enaki $0$. Sicer vzemi funkcijo $f(x) = (a_1 x - b_1)^2 + \dots + (a_n x - b_n)^2$, ki ni nikoli negativna. Ko kvadrate razpišeš, je to kvadratna funkcija $Ax^2 + Bx + C$ z $A = a_1^2 + \dots + a_n^2 > 0$, $B = -2(a_1 b_1 + \dots + a_n b_n)$ in $C = b_1^2 + \dots + b_n^2$. Funkcija brez negativnih vrednosti nima dveh različnih ničel, zato $B^2 - 4AC \le 0$; po deljenju s $4$ je to natanko zgornja neenakost. Enakost velja, ko sta zaporedji **sorazmerni**: $b_i = t a_i$ za neko število $t$.
 
 **6. Engelova oblika.** Če v Cauchy-Schwarzu vzameš $a_i = \frac{x_i}{\sqrt{y_i}}$ in $b_i = \sqrt{y_i}$, pri pozitivnih $y_i$ je $a_i b_i = x_i$, $a_i^2 = \frac{x_i^2}{y_i}$ in $b_i^2 = y_i$. Dobiš obliko, ki jo na tekmovanjih uporabljamo najpogosteje:
 
@@ -193,7 +193,7 @@ Leva stran je $3(a^2 + b^2 + c^2)$, zato po deljenju s $3$ dobimo $a^2 + b^2 + c
 
 - **Vsota v danem vrstnem redu je največja.** Kdor zmnoži $a_1 b_1 + \dots$ kar po vrsti, kot so podana, dobi neko vsoto, ne največje. Neenakost urejanja govori o *urejenih* zaporedjih: najprej uredi obe, nato pari.
 - **Pozabljen pogoj o urejenosti.** Čebišev in sklep »$a$ in $a^2$ sta enako urejena« zahtevata, da sta zaporedji res enako urejeni. Pri negativnih številih to ne drži: $a^3 + b^3 \ge a^2 b + a b^2$ pri $a = -1$, $b = 0$ ne velja. Preveri predznake.
-- **Napačen pogoj za enakost.** Pri Cauchy-Schwarzu mnogi takoj vzamejo $x = y = z$. Enakost velja pri sorazmernih zaporedjih, $b_i = t a_i$; ena sama enakost $x = y$ je pravilna le, če so enaki tudi pripadajoči $a_i$. Brez preizkusa meja morda sploh ni dosežena.
+- **Napačen pogoj za enakost.** Pri Cauchy-Schwarzu mnogi takoj vzamejo $x = y = z$. Enakost velja pri sorazmernih zaporedjih, $b_i = t a_i$; pri $t \ne 0$ je enakost $x = y$ pravilna le, če so enaki tudi pripadajoči $a_i$. Brez preizkusa meja morda sploh ni dosežena.
 - **Manjkajoč kvadrat.** Neenakost $a_1 b_1 + \dots + a_n b_n \le (a_1^2 + \dots)(b_1^2 + \dots)$ brez kvadrata na levi ni Cauchy-Schwarz in je pri majhnih številih napačna. Na levi je kvadrat vsote, na desni produkt vsot kvadratov.
 - **Engel z negativnim imenovalcem.** Engelova oblika velja le pri pozitivnih $y_i$. Pri negativnem imenovalcu sklep odpove: za $x_1 = x_2 = 1$, $y_1 = 2$, $y_2 = -1$ je leva stran $-\frac{1}{2}$, desna pa $4$.
 

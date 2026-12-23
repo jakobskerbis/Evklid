@@ -120,7 +120,7 @@ test("Potrdi e-naslov na telefonu: sporočilo »še ni potrjeno«, Pošlji znova
       assert.equal(await state.innerText(), SL["verify.notYet"]);
       // Drugi dotik: sporočilo ostane (bralnik ga prebere znova), zaslon ostane.
       await page.locator("#verify-done").tap();
-      await page.waitForFunction((txt) => document.querySelector("#verify-state")?.textContent === txt && !document.querySelector("#verify-state").hidden, SL["verify.notYet"]);
+      await page.waitForFunction((txt) => document.querySelector("#verify-state")?.textContent === txt && !document.querySelector("#verify-state").hidden && !document.querySelector("#verify-done").disabled, SL["verify.notYet"]); // sicer se vrstica ob izpisu premakne in dotik spodaj zgreši gumb
 
       const resend = page.locator("#verify-resend");
       assert.equal(await resend.getAttribute("aria-describedby"), "verify-resend-hint");

@@ -2,7 +2,7 @@
 // (AI) z enako zgradbo, kot jo ima izvirna pola RIC, nikoli njenega besedila. Odpre se čez cel zaslon kot
 // pregledovalnik prenesene pole (public/paper-viewer.js, isti razredi .pv). Izbirne odgovore učenec označi z dotikom,
 // rešitve (odgovor, razlaga na več načinov, točkovanje, pogosta napaka) so samo na koncu (»Preveri rešitve«); tam
-// si pri delih brez samodejne ocene sam šteje točke (»Imam prav«). »Vprašaj inštruktorja«: nov pogovor z nalogo
+// si pri delih brez samodejne ocene sam da točke (0 … točke dela). »Vprašaj inštruktorja«: nov pogovor z nalogo
 // (rešitev dobi inštruktor kot skrit kontekst).
 import { t, locale } from "./i18n.js";
 import { prilagodiSirino } from "./sirina.js";
@@ -79,22 +79,14 @@ export function izrisPole(paper, rich) {
     const choices = p.format === "choice" && p.choices ? choiceList(p, izb) : "";
     return `<div class="op-q"><span class="op-no">${esc(p.id ? `${p.id})` : `${tk.section || ""}${tk.n}.`)}</span><div class="op-text">${rich(p.text || "")}${fig(p.figure)}${choices}</div><span class="op-pts">${esc(t("pp.oursPoints", { n: p.points }))}</span></div>`;
   };
-  const solution = (tk, p) => {
-    const ways = (p.ways || []).map((w, i) => `<section class="op-way"><h4>${esc(w.title || t("pp.oursWay", { n: i + 1 }))}</h4>${rich(w.text)}</section>`).join("");
-    return `<div class="op-answer"><b>${esc(t("pp.oursAnswer"))}</b> ${rich(p.answer)}</div>
-        ${fig(p.solutionFigure)}
-        ${ways}
-        ${p.scoring ? `<div class="op-note"><b>${esc(t("pp.oursScoring"))}</b> ${rich(p.scoring)}</div>` : ""}
-        ${p.mistake ? `<div class="op-note op-mistake"><b>${esc(t("pp.oursMistake"))}</b> ${rich(p.mistake)}</div>` : ""}`;
-  };
-  // Poskusni izpit (ocena na telefonu): odgovor in točkovanje pred točkami, postopek (načini, pogosta napaka) zložen.
+  // Rešitev: odgovor in točkovanje pred točkami, postopek (načini, pogosta napaka) zložen.
   const kratko = (tk, p) =>
     `<div class="op-answer"><b>${esc(t("pp.oursAnswer"))}</b> ${rich(p.answer)}</div>${fig(p.solutionFigure)}${p.scoring ? `<div class="op-note"><b>${esc(t("pp.oursScoring"))}</b> ${rich(p.scoring)}</div>` : ""}`;
   const postopek = (tk, p) =>
     `${(p.ways || []).map((w, i) => `<section class="op-way"><h4>${esc(w.title || t("pp.oursWay", { n: i + 1 }))}</h4>${rich(w.text)}</section>`).join("")}${p.mistake ? `<div class="op-note op-mistake"><b>${esc(t("pp.oursMistake"))}</b> ${rich(p.mistake)}</div>` : ""}`;
   // Naloga z naslovom, uvodom in sliko; parts = HTML seznama delov.
   const task = (tk, i, parts) => `<article class="op-task" data-op-i="${i}"><h3>${esc(t("pp.oursTask", { n: `${tk.section || ""}${tk.n}` }))}</h3>${tk.intro ? rich(tk.intro) : ""}${fig(tk.figure)}<ol class="op-parts">${parts}</ol></article>`;
-  return { fig, minutes, headings, question, solution, kratko, postopek, task };
+  return { fig, minutes, headings, question, kratko, postopek, task };
 }
 
 // Izbirni del z enim pravilnim odgovorom: točke se štejejo same (izbran pravilni odgovor = vse točke dela). Pri več
@@ -117,6 +109,20 @@ function oznaciIzbiro(li, sel) {
   }
 }
 
+// Izbirnik točk dela 0 … n (pola in poskusni izpit); cur = izbrano število ali undefined, id = oznaka dela za bralnik.
+const izbirnikTock = (n, cur, id) => {
+  let b = "";
+  for (let i = 0; i <= n; i++) b += `<button type="button" class="op-pt${cur === i ? " on" : ""}" data-sim-pt="${i}" aria-pressed="${cur === i}">${i}</button>`;
+  return `<div class="op-pick" role="group" aria-label="${esc(t("pi.pickLabel", { n: id }))}"><span>${esc(t("pi.pick"))}</span>${b}</div>`;
+};
+// Gumbi izbirnika v DOM po izbiri (izbran = pritisnjen gumb ali null).
+const oznaciTocke = (pt, izbran) => {
+  for (const b of pt.parentElement.querySelectorAll("[data-sim-pt]")) {
+    b.classList.toggle("on", b === izbran);
+    b.setAttribute("aria-pressed", String(b === izbran));
+  }
+};
+
 let current = null;
 export const ourPaperOpen = () => !!current;
 // Odprta pola na čas v fazi pisanja (AUDIT-139): nova različica aplikacije takrat strani ne osveži (app.js reloadIfNewer).
@@ -129,18 +135,18 @@ export function closeOurPaper() {
 
 // paper: JSON pole; title: oznaka (»Naša pola v slogu NPZ 9 – Matematika, 2026«); rich(md) → HTML;
 // onTutor(task, part): vprašaj inštruktorja; score: { get() → { "1a": true, _izb: { "1b": [2] }, _konec: true }, set(obj) }
-// (shrani napravo; ključi delov = »Imam prav«, _izb = izbrani odgovori, _konec = rešitve so odprte);
+// (shrani napravo; ključi delov: true = vse točke, število = del točk; _izb = izbrani odgovori, _konec = rešitve so odprte);
 // onChecked([{ key, ok, sel? }]): ob zaprtju (ali »Reši znova«) deli, ki jih je učenec preveril (za šibke točke;
 // ok = prav): ob koncu vsi deli razen izbirnih brez odgovora; izbirni z enim pravilnim pošlje še izbiro (sel). focus: indeks naloge v paper.tasks, pri
 // kateri se pola odpre (klepet, naloga-pole.js).
 // Rešitve so samo na koncu (j, 26. 11. 2026): med reševanjem jih ni, »Preveri rešitve« pod zadnjo nalogo odpre vse
-// hkrati, izbirne dele z enim pravilnim odgovorom oceni sam, pri drugih učenec označi »Imam prav«.
+// hkrati, izbirne dele z enim pravilnim odgovorom oceni sam, pri drugih učenec pod rešitvijo izbere, koliko točk dobi (UX-152).
 export function openOurPaper(paper, { title, rich, onTutor, score = null, onChecked = null, focus = null }) {
   closeOurPaper();
   const back = document.activeElement;
   const saved = score?.get?.() || {};
   const got = {};
-  for (const [k, v] of Object.entries(saved)) if (!k.startsWith("_") && v === true) got[k] = true;
+  for (const [k, v] of Object.entries(saved)) if (!k.startsWith("_") && (v === true || (Number.isInteger(v) && v >= 0))) got[k] = v;
   let izb = saved._izb && typeof saved._izb === "object" && !Array.isArray(saved._izb) ? { ...saved._izb } : {};
   // Prej shranjena pola z označenimi točkami (pred 26. 11. 2026 so bile rešitve pri vsakem delu) se odpre preverjena.
   let konec = !!saved._konec || Object.keys(got).length > 0;
@@ -154,12 +160,16 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   el.setAttribute("aria-modal", "true");
   el.setAttribute("aria-label", title);
   el.tabIndex = -1;
-  const sum = () => Math.min(max, paper.tasks.reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (got[label(tk, p)] ? p.points : 0), 0), 0));
+  // Točke dela: true (samodejno ocenjen izbirni del, polne točke ali stara oznaka »Imam prav«) = vse; brez izbire undefined.
+  const tocke = (p, id) => (got[id] === true ? p.points : got[id] === undefined ? undefined : Math.min(p.points, got[id]));
+  // Za šibke točke je del znan pri vsaj polovici točk, enako kot v poskusnem izpitu (server/izpiti/poskusna-pola.js).
+  const znan = (p, id) => (tocke(p, id) || 0) * 2 >= p.points && !!tocke(p, id);
+  const sum = () => Math.min(max, paper.tasks.reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (tocke(p, label(tk, p)) || 0), 0), 0));
   const save = () => score?.set?.({ ...got, ...(Object.keys(izb).length ? { _izb: izb } : {}), ...(konec ? { _konec: true } : {}) });
   const r = izrisPole(paper, rich);
   const all = paper.tasks.flatMap((tk) => tk.parts.map((p) => ({ tk, p, id: label(tk, p) })));
   const izbirni = all.filter((x) => x.p.format === "choice" && x.p.choices);
-  // Po koncu: izbirni del z enim pravilnim odgovorom pokaže izid, drugi dobijo »Imam prav«.
+  // Po koncu: izbirni del z enim pravilnim odgovorom pokaže izid, drugi dobijo izbirnik točk pod rešitvijo.
   const izid = (p, id) => {
     if (!izb[id]?.length) return `<span class="op-izid">${esc(t("pp.oursNone"))}</span>`;
     const ok = pravilno(p, izb[id]);
@@ -168,13 +178,17 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   const partHtml = (tk, p) => {
     const id = label(tk, p);
     const choice = p.format === "choice" && p.choices;
-    // Stara shranjena pola: izbirni del z »Imam prav« brez izbire ostane s kljukico (da jo učenec lahko odznači).
-    const oceni = konec ? (samodejno(p) && (izb[id]?.length || !got[id]) ? izid(p, id) : `<label class="op-got"><input type="checkbox" data-op-got ${got[id] ? "checked" : ""}><span>${esc(t("pp.oursGot"))}</span></label>`) : "";
+    // Stara shranjena pola: izbirni del z oznako brez izbire obdrži točke in izbirnik (da jih učenec lahko popravi).
+    const sam = konec && samodejno(p) && (izb[id]?.length || !got[id]);
     const tutor = onTutor ? `<button type="button" class="secondary small" data-op-tutor>${icon("message-circle")}<span>${esc(t("pp.oursTutor"))}</span></button>` : "";
+    const izidHtml = sam ? izid(p, id) : "";
+    // Kot v poskusnem izpitu: odgovor s točkovnikom, pod njim točke, postopek zložen.
+    const more = konec ? r.postopek(tk, p) : "";
     return `<li class="op-part" data-op="${esc(id)}">
       ${r.question(tk, p, choice ? { sel: izb[id], konec } : null)}
-      ${tutor || oceni ? `<div class="op-actions">${oceni}${tutor}</div>` : ""}
-      ${konec ? `<div class="op-sol">${r.solution(tk, p)}</div>` : ""}
+      ${tutor || izidHtml ? `<div class="op-actions">${izidHtml}${tutor}</div>` : ""}
+      ${konec ? `<div class="op-sol">${r.kratko(tk, p)}</div>${sam ? "" : izbirnikTock(p.points, tocke(p, id), id)}` : ""}
+      ${more ? `<details class="op-more"><summary>${esc(t("pi.more"))}</summary><div class="op-sol">${more}</div></details>` : ""}
     </li>`;
   };
   const endHtml = () => {
@@ -209,7 +223,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   };
   const oddaj = () => {
     const po = new Map(all.map((x) => [x.id, x.p]));
-    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: !!got[key] })));
+    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(po.get(key), key) })));
     touched.clear();
   };
   const find = (node) => {
@@ -234,10 +248,26 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
       if (rest) rest.textContent = t("pp.oursChosen", { done: izbirni.filter((x) => izb[x.id]?.length).length, all: izbirni.length });
       return;
     }
+    const pt = e.target.closest("[data-sim-pt]");
+    if (pt) {
+      const f = find(pt);
+      if (!f || !konec) return;
+      const id = label(f.tk, f.p);
+      const n = Number(pt.dataset.simPt);
+      touched.add(id);
+      // Drugi dotik na isto število pobriše oceno. Polne točke ostanejo true kot pri stari oznaki.
+      const off = tocke(f.p, id) === n;
+      if (off) delete got[id];
+      else got[id] = n === f.p.points ? true : n;
+      oznaciTocke(pt, off ? null : pt);
+      save();
+      showScore();
+      return;
+    }
     if (e.target.closest("[data-op-finish]")) {
       konec = true;
       // Šibke točke: kot prej odprta rešitev so zdaj odprte vse; neoznačen del je napaka le, če učenec polo res
-      // ocenjuje (strežnik: vsaj en »Imam prav« ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
+      // ocenjuje (strežnik: vsaj en znan del ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
       for (const x of all) {
         if (samodejno(x.p)) {
           if (pravilno(x.p, izb[x.id])) got[x.id] = true;
@@ -270,16 +300,6 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
         onTutor(f.tk, f.p);
       }
     }
-  });
-  el.addEventListener("change", (e) => {
-    const box = e.target.closest("[data-op-got]");
-    const f = box && find(box);
-    if (!f) return;
-    touched.add(label(f.tk, f.p));
-    if (box.checked) got[label(f.tk, f.p)] = true;
-    else delete got[label(f.tk, f.p)];
-    save();
-    showScore();
   });
   el.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -430,12 +450,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     grade(timeUp);
   };
 
-  const picker = (p, key) => {
-    const cur = st.pts[key];
-    let b = "";
-    for (let n = 0; n <= p.points; n++) b += `<button type="button" class="op-pt${cur === n ? " on" : ""}" data-sim-pt="${n}" aria-pressed="${cur === n}">${n}</button>`;
-    return `<div class="op-pick" role="group" aria-label="${esc(t("pi.pickLabel", { n: key.replace(/^\d+-/, "") }))}"><span>${esc(t("pi.pick"))}</span>${b}</div>`;
-  };
+  const picker = (p, key) => izbirnikTock(p.points, st.pts[key], key.replace(/^\d+-/, ""));
   const resetBtn = `<button type="button" class="text-btn" data-sim-reset>${icon("rotate-ccw")}<span>${esc(t("pi.reset"))}</span></button>`;
   const graded = () => partsOf(st.pola).filter((x) => st.pts[x.key] !== undefined).length;
   const gradeHead = () => t("pp.oursScore", { got: sum(), max: info().points });
@@ -565,11 +580,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
       else st.pts[key] = Number(pt.dataset.simPt);
       if (st.auto?.includes(key)) st.auto = st.auto.filter((k) => k !== key); // učenec je del ocenil sam
       save();
-      for (const b of pt.parentElement.querySelectorAll("[data-sim-pt]")) {
-        const on = b === pt && !off;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", String(on));
-      }
+      oznaciTocke(pt, off ? null : pt);
       return updateRest();
     }
     const sv = e.target.closest("[data-sim-save]");

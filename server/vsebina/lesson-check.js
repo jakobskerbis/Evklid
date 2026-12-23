@@ -194,7 +194,7 @@ export function checkLessonSource(src, topicId) {
     if (!line) continue;
     const cur = qs[qs.length - 1];
     if (/^:::/.test(line)) {
-      block = /^:::[ \t]*risba\b/.test(line) ? "risba" : "drugo";
+      block = /^:::[ \t]*(?:risba|skica)\b/.test(line) ? "risba" : "drugo";
       if (block === "risba" && cur && (cur.opts.length || cur.eq.length || cur.items.length)) cur.late = true;
       continue;
     }

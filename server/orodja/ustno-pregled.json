@@ -1052,11 +1052,6 @@
    "h": "260a0395fb75",
    "o": "D"
   },
-  "FIZ-SS-3/duseno-in-vsiljeno-nihanje#p1": {
-   "h": "8b0a309f169d",
-   "o": "D",
-   "r": "Samostojno vprašanje o vsakdanjem pojavu (resonanca pralnega stroja), odgovor ne potrebuje lekcije."
-  },
   "FIZ-SS-3/elektromagnetno-valovanje#p0": {
    "h": "bdf259ae40ed",
    "o": "D"
@@ -1733,12 +1728,19 @@
    "r": "X in Y sta iz naloge v lekciji"
   },
   "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p0": {
-   "h": "fa03c29aa4e6",
-   "o": "I",
-   "r": "sestava odtisa (skvalen, voski, holesterol) je iz zgodbe lekcije"
+   "h": "3f67f5898412",
+   "o": "D"
   },
   "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p1": {
-   "h": "c84d6d5327e7",
+   "h": "689a93d652a6",
+   "o": "D"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p2": {
+   "h": "390fea28c9ae",
+   "o": "D"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3": {
+   "h": "1d3a7ccc992e",
    "o": "D"
   },
   "KEM-SS-3/mehanizmi-organskih-reakcij#p0": {
@@ -1973,7 +1975,7 @@
    "r": "pravokotnik 4 × 3 ni podan"
   },
   "MAT-OS-6/osnovne-konstrukcije#p1": {
-   "h": "07409e6d6892",
+   "h": "d7724349989b",
    "o": "I",
    "r": "sklic na zgodbo, sliko ali korak lekcije"
   },
@@ -2006,11 +2008,11 @@
    "r": "sklic na zgodbo, sliko ali korak lekcije"
   },
   "MAT-OS-6/racunanje-z-decimalnimi-stevili#p0": {
-   "h": "e01b296bc1fa",
+   "h": "f00b5138f64d",
    "o": "D"
   },
   "MAT-OS-6/racunanje-z-decimalnimi-stevili#p1": {
-   "h": "db89d6cd2912",
+   "h": "76616c2ed093",
    "o": "D"
   },
   "MAT-OS-6/simetrija#p1": {
@@ -4181,7 +4183,7 @@
    "r": "sklic na prejšnji korak"
   },
   "MAT-TEK-SS/podobnost-menelaj-in-ceva#p1": {
-   "h": "893c5e6ad3ee",
+   "h": "9f5b5726bd64",
    "o": "D"
   },
   "MAT-TEK-SS/polinomi-in-vietove-formule#p0": {
