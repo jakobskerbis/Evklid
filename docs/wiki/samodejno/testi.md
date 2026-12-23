@@ -18,7 +18,7 @@ Testnih datotek: **840**. Nov test gre k testom istega področja (CLAUDE.md), sk
 | mobile | 8 | 12 | [test/mobile/](https://github.com/jakobskerbis/Evklid/tree/main/test/mobile/) |
 | napredek | 25 | 42 | [test/napredek/](https://github.com/jakobskerbis/Evklid/tree/main/test/napredek/) |
 | orodja | 12 | 36 | [test/orodja/](https://github.com/jakobskerbis/Evklid/tree/main/test/orodja/) |
-| pilot | 44 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
+| pilot | 45 | 225 | [test/pilot/](https://github.com/jakobskerbis/Evklid/tree/main/test/pilot/) |
 | placila | 23 | 96 | [test/placila/](https://github.com/jakobskerbis/Evklid/tree/main/test/placila/) |
 | poraba | 18 | 55 | [test/poraba/](https://github.com/jakobskerbis/Evklid/tree/main/test/poraba/) |
 | practice | 53 | 75 | [test/practice/](https://github.com/jakobskerbis/Evklid/tree/main/test/practice/) |

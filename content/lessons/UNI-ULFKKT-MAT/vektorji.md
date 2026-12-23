@@ -261,7 +261,7 @@ napis: 4,4; 1,65 | ploščina = dolžina a × b
 podnapis: Vektor a × b je pravokoten na paralelogram, napet na a in b (pravilo desne roke).
 :::
 
-- **Skalarni produkt** je dolžina sence vektorja $\vec{a}$ na smeri $\vec{b}$, pomnožena z $|\vec{b}|$. Če svetimo pravokotno na $\vec{b}$ in sence ni, sta vektorja pravokotna.
+- **Skalarni produkt** je dolžina sence vektorja $\vec{a}$ na smeri $\vec{b}$, pomnožena z $|\vec{b}|$ (pri kotu, večjem od $90^\circ$, pade senca na nasprotno stran in je produkt negativen). Če svetimo pravokotno na $\vec{b}$ in sence ni, sta vektorja pravokotna.
 - **Vektorski produkt** je puščica, pravokotna na »list«, na katerem ležita $\vec{a}$ in $\vec{b}$; njena dolžina je ploščina paralelograma. Prste desne roke ukrivi od $\vec{a}$ proti $\vec{b}$, palec kaže smer $\vec{a} \times \vec{b}$.
 - **Mešani produkt**: na paralelogram postavimo še tretji vektor $\vec{c}$. Nastane »poševna škatla«; njena prostornina je ploščina osnovne ploskve krat višina, višina pa je projekcija $\vec{c}$ na normalo $\vec{a} \times \vec{b}$.
 
