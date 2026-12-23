@@ -110,7 +110,12 @@ test("klepet in lekcija iz naloge: ← in Nazaj vrneta na isto nalogo z vnosom i
     await p.waitForSelector("#view-uci:not([hidden]) .tb-main :is(#tb-ask, #tb-ask-topic, [data-step])", { state: "attached" });
     for (let i = 0; i < 40 && !(await p.locator("#tb-ask, #tb-ask-topic").count()); i++) await dom(p, "#tb-next");
     const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
-    await p.waitForFunction(() => ((document.querySelector("#view-textbook").scrollTop = 1e6), document.querySelector("#view-textbook").scrollTop > 50));
+    // Lekcija po »Naprej« še kratek čas sama pomika pogled na začetek koraka: počakamo, da ostane pomaknjena 300 ms.
+    await p.waitForFunction(() => {
+      const v = document.querySelector("#view-textbook");
+      if (v.scrollTop <= 50) (v.scrollTop = 1e6), (window.odKdaj = performance.now());
+      return v.scrollTop > 50 && performance.now() - window.odKdaj > 300;
+    });
     const prej = await vrh();
     assert.ok(prej > 50, `lekcija se pomika (${prej})`);
     const vrnitev = async (kdaj) => {

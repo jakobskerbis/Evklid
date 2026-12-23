@@ -1271,6 +1271,8 @@ export function odpriModel(el, mod, opts = {}) {
       // Postavitev »organ« spremeni višino odra šele ob naslednji postavitvi strani (ResizeObserver): kader ponovimo,
       // da organ pade v ožji zorni kot (pokončen telefon).
       if (model.postavitev === "organ" && !ponastavi) requestAnimationFrame(() => requestAnimationFrame(() => !unicen && model === m && leti()));
+      // Lekcija gradi model v skritem koraku (oder 0×0, razmerje 1): ko korak postane viden, kadriramo še enkrat za pravi zaslon.
+      if (!ponastavi && kit.velikost.w <= 1) obPrvemPrikazu(() => model === m && leti());
     }
     kit.narisi();
     // Senčilniki vseh delov se prevedejo hkrati, preden se model prvič nariše (scena.js pripravi): stran ne zamrzne.
@@ -1289,6 +1291,18 @@ export function odpriModel(el, mod, opts = {}) {
       const cilj = zacetnaIzbira(info.id, model.deli, zacetek.del, Object.fromEntries((SKUPINE[info.id] || []).map((x) => [x.id, [t(`a3.grp.${x.id}`)]])));
       if (cilj) requestAnimationFrame(() => !unicen && model === m && izberi(cilj, { pomakni: false }));
     }
+  }
+
+  // Enkrat, ko oder prvič dobi pravo velikost.
+  function obPrvemPrikazu(f) {
+    const ro = new ResizeObserver(() => {
+      if (unicen || oder.clientWidth <= 1) return;
+      ro.disconnect();
+      kit.posodobiVelikost();
+      f();
+    });
+    ro.observe(oder);
+    pocisti.push(() => ro.disconnect());
   }
 
   zgradiVse(false);

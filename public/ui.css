@@ -895,6 +895,7 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
 .switch[aria-checked="true"] { background: var(--accent) !important; background-clip: padding-box !important; }
 @media (forced-colors: active) { .switch { border-block-width: 0 !important; height: 30px; min-height: 30px !important; margin-block: 5px; } }
 .switch[aria-checked="true"]::after { transform: translateX(22px); }
+#view-path .goal-modes:has(+ .modes) { margin-bottom: 8px; } /* bližnjici po cilju in načini učenja so ena mreža */
 .goal-line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 8px; margin: 0 0 12px; font-weight: 700; line-height: 1.35; }
 .goal-line .gl-ic { color: var(--accent); display: inline-flex; }
 .goal-line .gl-edit { margin: 0; padding: 4px 0; min-height: 40px; font-size: 0.92rem; }
@@ -1069,6 +1070,15 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 @container (max-width: 520px) { .wk:nth-child(even):not(:last-child) small { visibility: hidden; } } /* na telefonu vsak drugi datum */
 .tp-bar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--danger) 70%, transparent); }
 .tp-bar i { display: block; height: 100%; background: var(--ok); }
+/* Ozka kartica (telefon, tretjina računalnika): predmet pod temo namesto v svojem stolpcu, tabela ne drsi vstran. */
+.tp-subj { display: none; color: var(--muted); font-size: 0.8rem; }
+.prog-teme { container-type: inline-size; }
+@container (max-width: 480px) {
+  .prog-teme .table :is(th, td):first-child:not(:only-child) { display: none; }
+  .prog-teme .tp-subj { display: block; }
+  .prog-teme .table :is(th, td) { padding-inline: 6px; }
+  .prog-teme td:nth-child(2) { overflow-wrap: anywhere; } /* dolga beseda (Trigonometrija, Elektromagnetno) se prelomi */
+}
 /* Jaz: pod povezavami koledar aktivnosti čez vso širino, Nadaljuj in testi ob njem. */
 #view-me > .me-overview { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
 .me-overview > .card { flex: 1 1 360px; min-width: 0; margin: 0; }

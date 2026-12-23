@@ -479,7 +479,8 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(entryPage(req, onPage, (p) => e.waitUntil(p)));
     return;
   }
-  if (APP_FILE.test(url.pathname) && req.mode !== "navigate") {
+  // Skice lekcij: slike.html je del istega paketa kot slog.css in skica.js, zato morajo biti iste različice.
+  if ((APP_FILE.test(url.pathname) || /^\/skice-lekcij\/.*\.html$/.test(url.pathname)) && req.mode !== "navigate") {
     e.respondWith(appFile(req, e.clientId));
     return;
   }
