@@ -118,21 +118,30 @@ export function readGoalFields(box) {
 }
 
 // Cilj v Nastavitvah. cela: šola in letnik sta izbrana. Nedokončana izbira šole nima vseh ciljev (OŠ nima mature), zato
-// do konca velja zadnji cilj, vpisan ob celi šoli: vrnitev na isto šolo ga ohrani.
+// do konca velja zadnji cilj, vpisan ob celi šoli: vrnitev na isto šolo ga ohrani. Kar učenec med izbiro sam spremeni
+// (datum, opomnik, cilj, ki ga nova šola ima), ostane.
 let vpisan = {};
-let obCeli = true;
+let izrisan = null; // vrednosti ob zadnjem izrisu, če šola ni bila cela
+let novCilj = "";
 export function ciljVObrazcu(box, f, { ucenec, fresh, cela }) {
   if (!box) return;
-  if (fresh || !box.innerHTML) vpisan = {};
-  else if (obCeli) {
+  if (fresh || !box.innerHTML) (vpisan = {}), (novCilj = "");
+  else {
     const zdaj = readGoalFields(box);
     if (box.querySelector("input[name=goal_date]")?.validity.badInput) delete zdaj.goal_date; // napol vpisan datum ni izbris
+    if (izrisan) {
+      for (const k of Object.keys(zdaj)) if (zdaj[k] === izrisan[k]) delete zdaj[k];
+      if (zdaj.goal) novCilj = zdaj.goal;
+      delete zdaj.goal;
+    } else novCilj = "";
     vpisan = { ...vpisan, ...zdaj };
   }
-  obCeli = cela;
   const s = { ...ucenec.settings, ...vpisan };
-  box.innerHTML = goalFieldsHtml({ ...s, educational_track: f.educational_track.value || s.educational_track, school_system: f.school_system.value || s.school_system }, { withReminder: true, idPrefix: "set-goal" });
+  const sola = { ...s, educational_track: f.educational_track.value || s.educational_track, school_system: f.school_system.value || s.school_system };
+  if (novCilj && goalsFor(sola).includes(novCilj)) sola.goal = novCilj;
+  box.innerHTML = goalFieldsHtml(sola, { withReminder: true, idPrefix: "set-goal" });
   wireGoalFields(box);
+  izrisan = cela ? null : readGoalFields(box);
 }
 
 // Vrstica na Učni poti / v Napredku: »Srednja šola · Matura · 1. 6. 2027 · še 215 dni · Spremeni«.

@@ -359,6 +359,7 @@ const loadLeague = (id) => {
   return leagueMod.load().then((m) => m.loadLeague(id, apiGen)).catch(() => leagueMod.now() || viewNote("#league-content", "off.noConnection", true));
 };
 predOdjavo.add(() => leagueMod.now()?.vnaprejKonec?.());
+predOdjavo.add(() => samoShrani?.poslji()); // neposlana sprememba v Nastavitvah
 // Liga vnaprej (odprt »Jaz«, dotik vrstice Lige).
 const prefetchLeague = () => {
   const id = state.student?.id;
@@ -3330,7 +3331,7 @@ async function fillCourseOptions() {
   courseBusy = true;
   const { y, mine, elect } = await courseChoices(program, f.curriculum_level.value);
   if (req !== courseReq) return; // medtem je bil izbran drug program
-  const s = state.student?.settings || {};
+  const s = (state.student && (samoShrani?.zCakajocim(state.student) ?? state.student).settings) || {}; // tudi še neposlan predmet
   const prev = [...mine, ...elect].some((c) => c.key === sel.value) ? sel.value : currentCourse(mine, elect, s);
   const opt = (c) => `<option value="${c.key}" data-subject="${c.subject}"${c.key === prev ? " selected" : ""}>${escapeHtml(courseName(c))}</option>`;
   sel.innerHTML =

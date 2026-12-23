@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { razlika, telo, samodejno } from "../../public/nastavitve-samodejno.js";
+import { razlika, telo, samodejno, vNapravi } from "../../public/nastavitve-samodejno.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;
@@ -29,7 +29,7 @@ test("razlika: samo spremenjena polja, neveljavna polja se ne pošljejo", () => 
   assert.deepEqual(telo({ manual_weaknesses: "ulomki" }), { manual_weaknesses: "ulomki" });
 });
 
-function primer(odgovori) {
+function primer(odgovori, shramba = vNapravi()) {
   const polja = { name: "Ana", games: "on", xp_goal: 50 };
   const klici = [];
   const stanja = [];
@@ -47,7 +47,8 @@ function primer(odgovori) {
     },
     shranjeno: (x) => shranjeni.push(x.id),
     napolni: () => (stanja.push("napolni"), s.izpolnjen()),
-    stanje: (k) => k !== "tiho" && stanja.push(k),
+    stanje: (k) => (o.vrstica = k) !== "tiho" && stanja.push(k),
+    shramba,
     cakajMs: 10_000_000,
   });
   s.izpolnjen();
@@ -131,6 +132,48 @@ test("novejša sprememba od drugod (inštruktor, meni profila) prevlada nad čak
   a.s.poslji();
   await tik(), await tik();
   assert.deepEqual(a.klici[1], { id: 1, settings: { games: "off" } });
+});
+
+test("začasna napaka (409 druga naprava, 423 zaklep, 401 prijava) sprememb ne zavrže; odjava počaka na klic", async () => {
+  for (const status of [401, 403, 409, 423, 429, 500]) {
+    const a = primer([napaka(status), null]);
+    a.polja.games = "off";
+    a.s.preveri();
+    await tik(), await tik();
+    assert.deepEqual(a.stanja, ["napaka"], String(status));
+    await a.s.poslji(); // »Poskusi znova« ali odjava (app.js predOdjavo)
+    assert.deepEqual(a.klici[1], { id: 1, settings: { games: "off" } }, String(status));
+    assert.deepEqual(a.stanja, ["napaka", "ok"], String(status));
+  }
+});
+
+test("dva zavihka: stara čakajoča vrednost ne prepiše novejše; po enem dnevu ne gre več; po »opusti« ni rdeče vrstice", async () => {
+  const skupna = vNapravi();
+  const a = primer([napaka(0), null], skupna);
+  const b = primer([null], skupna);
+  a.polja.xp_goal = 100;
+  a.s.preveri();
+  await tik(), await tik();
+  b.polja.xp_goal = 150;
+  b.s.preveri();
+  await tik(), await tik();
+  assert.deepEqual(b.klici, [{ id: 1, settings: { xp_goal: 150 } }]);
+  await a.s.poslji();
+  assert.equal(a.klici.length, 1, "v prvem zavihku ni več česa poslati");
+
+  const star = vNapravi();
+  star.pisi(1, { games: { v: "off", t: Date.now() - 90_000_000 }, xp_goal: { v: 100, t: Date.now() } });
+  const c = primer([null], star);
+  await tik(), await tik();
+  assert.deepEqual(c.klici, [{ id: 1, settings: { xp_goal: 100 } }]);
+
+  const d = primer([napaka(0)]);
+  d.polja.xp_goal = 100;
+  d.s.preveri();
+  await tik(), await tik();
+  assert.equal(d.o.vrstica, "napaka");
+  d.s.opusti({ id: 1, settings: { xp_goal: 50 } }, { id: 1, settings: { xp_goal: 150 } });
+  assert.equal(d.o.vrstica, "tiho");
 });
 
 async function nastavitve(settings, fn) {
@@ -227,7 +270,7 @@ test("telefon: izbira, stikalo, cilj, šola in ime se shranijo brez gumba; po iz
 );
 
 test("fakulteta: menjava letnika shrani tudi njegov predmet, samo odprtje Nastavitev ne shrani ničesar", ui, () =>
-  nastavitve({ educational_track: "UNIVERZA", study_program: "UL-FMF-MAT", curriculum_level: "1. letnik" }, async ({ p, cakaj }) => {
+  nastavitve({ educational_track: "UNIVERZA", study_program: "UL-FMF-MAT", curriculum_level: "1. letnik" }, async ({ p, ctx, cakaj }) => {
     const puti = [];
     p.on("request", (r) => r.method() === "PUT" && puti.push(r.postDataJSON()));
     await p.waitForFunction(() => document.querySelector("#settings-form [name=study_course]").options.length);
@@ -241,6 +284,20 @@ test("fakulteta: menjava letnika shrani tudi njegov predmet, samo odprtje Nastav
     await p.locator("#settings-level .lp-crumb").last().tap();
     await p.locator('#settings-level .lp-opt[data-val^="2"]').tap();
     await cakaj((x) => x.settings.curriculum_level === "2. letnik" && x.settings.study_course && x.settings.study_course !== drugi, "letnik");
+
+    // Neposlan predmet je po osvežitvi v obrazcu in gre na strežnik, ne stari.
+    await ctx.route("**/api/students/*", (r) => (r.request().method() === "PUT" ? r.fulfill({ status: 503, json: { error: "x" } }) : r.continue()));
+    const zadnji = await p.$$eval("#settings-form [name=study_course] option", (o) => o.at(-1).value);
+    await p.selectOption("#settings-form [name=study_course]", zadnji);
+    await p.locator("#settings-state.warn").waitFor();
+    await p.reload();
+    await p.waitForFunction(() => window.evklid?.showView && document.querySelector("#student-select")?.options.length && !document.querySelector("main[data-posnetek]"));
+    await p.evaluate(() => window.evklid.showView("settings"));
+    await p.waitForFunction(() => document.querySelector("#settings-form [name=study_course]").options.length);
+    assert.equal(await p.inputValue("#settings-form [name=study_course]"), zadnji);
+    await ctx.unroute("**/api/students/*");
+    await p.evaluate(() => document.querySelector("#settings-state button").click());
+    await cakaj((x) => x.settings.study_course === zadnji, "predmet po osvežitvi");
   }),
 );
 
@@ -261,6 +318,19 @@ test("cilj ostane, ko učenec začne menjavo šole in izbere isto; neposlana spr
     await p.waitForTimeout(300);
     assert.equal(profil().settings.goal, "matura");
     assert.equal(profil().settings.goal_date, "2027-06-01");
+
+    // Datum, spremenjen med nedokončano izbiro šole, ostane; cilj, ki ga ta šola nima, tudi.
+    await p.locator("#settings-level .lp-change").tap();
+    await p.locator('#settings-level [data-val="OSNOVNA_SOLA"]').tap();
+    await p.fill(`${f} [name=goal_date]`, "2027-05-20");
+    await p.locator("#settings-level .lp-crumb").first().tap();
+    await p.locator('#settings-level [data-val="SREDNJA_SOLA"]').tap();
+    for (let i = 0; i < 4 && !(await p.evaluate(() => /shranijo same/.test(document.querySelector("#settings-state").innerText))); i++) {
+      await p.evaluate(() => ['[data-val="GIMNAZIJA"]', '[data-val^="2"]', ""].map((x) => document.querySelector(`#settings-level .lp-opt${x}`)).find(Boolean)?.click());
+      await p.waitForTimeout(150);
+    }
+    await cakaj((x) => x.settings.goal_date === "2027-05-20", "datum med izbiro šole");
+    assert.equal(profil().settings.goal, "matura");
 
     // Neposlana sprememba: vrstica z gumbom je vidna tudi na vrhu obrazca, po osvežitvi strani gre na strežnik.
     await ctx.route("**/api/students/*", (r) => (r.request().method() === "PUT" ? r.fulfill({ status: 503, json: { error: "x" } }) : r.continue()));

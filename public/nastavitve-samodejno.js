@@ -20,91 +20,108 @@ export function telo(polja) {
   return out;
 }
 
-// Strežnik je spremembo zavrnil (npr. neprimerno ime); ponovni poskus ne pomaga. Vse drugo je začasno.
-const zavrnjeno = (err) => err?.status >= 400 && err.status < 500 && ![401, 408, 425, 429].includes(err.status);
+// Strežnik je vrednost zavrnil (npr. neprimerno ime); ponovni poskus ne pomaga. Vse drugo je začasno, tudi 409 (profil
+// je odprt na drugi napravi), 423 (zaklenjen) in 401 (prijava je potekla).
+const zavrnjeno = (err) => [400, 404, 413, 422].includes(err?.status);
 
 const CAKAJ_MS = 10_000; // ponovni poskus po izpadu; vsak naslednji čaka dvakrat dlje, največ 2 min
 
-// Neposlane spremembe profila v napravi: preživijo osvežitev strani, menjavo profila in odhod iz Nastavitev, pošljejo pa
-// se samo v svoj profil in najpozneje v enem dnevu (potem bi lahko prepisale novejše z druge naprave). Odjava in izbris
+// Neposlane spremembe profila v napravi (polje → { v, t }): preživijo osvežitev strani, menjavo profila in odhod iz
+// Nastavitev, pošljejo pa se samo v svoj profil in vsaka najpozneje v enem dnevu (potem bi lahko prepisala novejšo z
+// druge naprave). Berejo se vsakič znova, da stara iz enega zavihka ne prepiše novejše iz drugega. Odjava in izbris
 // profila jih pobrišeta (offline.js PRIVATE_KEYS, clearProfile).
 const DAN = 86_400_000;
-export const kljucCaka = (id) => `evklid.nastavitve.${id}`;
-export const vNapravi = {
-  beri(id) {
-    try {
-      const z = JSON.parse(localStorage.getItem(kljucCaka(id)) || "null");
-      return z?.polja && Date.now() - z.t < DAN ? z.polja : {};
-    } catch {
-      return {};
-    }
-  },
-  pisi(id, polja) {
-    try {
-      if (Object.keys(polja).length) localStorage.setItem(kljucCaka(id), JSON.stringify({ t: Date.now(), polja }));
-      else localStorage.removeItem(kljucCaka(id));
-    } catch {}
-  },
-};
+const kljucCaka = (id) => `evklid.nastavitve.${id}`;
+export function vNapravi() {
+  const spomin = {}; // brez localStorage (zaseben način, polna shramba)
+  return {
+    beri(id) {
+      let c = spomin[id];
+      try {
+        c ||= JSON.parse(localStorage.getItem(kljucCaka(id)) || "{}");
+      } catch {}
+      return Object.fromEntries(Object.entries(c || {}).filter(([, z]) => Date.now() - z?.t < DAN));
+    },
+    pisi(id, c) {
+      try {
+        if (Object.keys(c).length) localStorage.setItem(kljucCaka(id), JSON.stringify(c));
+        else localStorage.removeItem(kljucCaka(id));
+        delete spomin[id];
+      } catch {
+        spomin[id] = c;
+      }
+    },
+  };
+}
+const vrednosti = (c) => Object.fromEntries(Object.entries(c).map(([k, z]) => [k, z.v]));
 
 const enako = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 // beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo) → profil; shranjeno(profil), napolni(): app.js;
 // nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
-export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi, cakajMs = CAKAJ_MS }) {
+export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS }) {
   let osnova = null; // zadnje stanje obrazca, že primerjano
   let profil = null; // profil, iz katerega je obrazec izpolnjen
-  let poteka = false;
+  let poteka = null; // obljuba klica na poti (z vsemi, ki mu sledijo)
   let ura = null;
   let poskus = 0;
   let zavrnitev = false; // sporočila o zavrnjenem imenu »Shranjeno« za druge spremembe ne prekrije
-  const caka = {}; // profil → neposlane spremembe (kopija tega, kar je v napravi; velja tudi brez localStorage)
-  const cakaZa = (id) => (caka[id] ||= shramba.beri(id));
-  const zapisi = (id) => shramba.pisi(id, caka[id]);
+  const caka = (id) => Object.keys(shramba.beri(id)).length > 0;
 
-  async function poslji() {
-    const id = idProfila(); // vedno odprti profil; spremembe drugega počakajo, da je spet odprt
-    if (poteka || !id || !Object.keys(cakaZa(id)).length) return;
+  // Vedno odprti profil; spremembe drugega počakajo, da je spet odprt. Obljuba velja, ko ni več česa poslati ali je klic padel.
+  function poslji() {
+    const id = idProfila();
+    if (poteka) return poteka;
+    if (!id || !caka(id)) return Promise.resolve();
     clearTimeout(ura);
-    poteka = true;
-    const paket = { ...caka[id] };
+    return (poteka = vrsta(id).finally(() => (poteka = null)));
+  }
+
+  async function vrsta(id) {
+    for (; id && caka(id); id = idProfila()) if (!(await posljiPaket(id))) return;
+  }
+
+  // En klic; true = nadaljuj z naslednjim paketom.
+  async function posljiPaket(id) {
+    const paket = shramba.beri(id);
     const opravi = (polja) => {
-      for (const [k, v] of Object.entries(polja)) if (k in caka[id] && enako(caka[id][k], v)) delete caka[id][k]; // medtem spremenjeno ostane
-      zapisi(id);
+      const c = shramba.beri(id);
+      for (const k of polja) if (c[k] && c[k].t === paket[k].t && enako(c[k].v, paket[k].v)) delete c[k]; // medtem spremenjeno ostane
+      shramba.pisi(id, c);
     };
     try {
-      const nov = await shrani(id, telo(paket));
-      poteka = false;
+      const nov = await shrani(id, telo(vrednosti(paket)));
       poskus = 0;
-      opravi(paket);
+      opravi(Object.keys(paket));
       shranjeno(nov);
-      if (id !== idProfila() || Object.keys(caka[id]).length) return poslji();
+      if (id !== idProfila() || caka(id)) return true;
       stanje(zavrnitev ? "tiho" : "ok");
       zavrnitev = false;
+      return true;
     } catch (err) {
-      poteka = false;
-      // Drug (zaklenjen) profil ni razlog za izgubo: 401 ali 403 po menjavi profila ni zavrnjena vrednost.
+      // Drug (zaklenjen) profil ni razlog za izgubo: po menjavi profila je zavrnjena samo neveljavna vrednost.
       const zavrni = zavrnjeno(err) && (err.status === 400 || id === idProfila());
       // Zavrnjeno ime ne sme odnesti drugih sprememb iz istega paketa.
-      if (zavrni) opravi("name" in paket ? { name: paket.name } : paket);
-      if (id !== idProfila()) return poslji();
+      if (zavrni) opravi("name" in paket ? ["name"] : Object.keys(paket));
+      if (id !== idProfila()) return true;
       if (zavrni) {
         zavrnitev = true;
         stanje("zavrnjeno", err);
         napolni();
-        if (Object.keys(caka[id]).length) return poslji();
-        zavrnitev = false;
-      } else {
-        stanje("napaka", err, poskus === 0);
-        ura = setTimeout(poslji, Math.min(cakajMs * 2 ** poskus++, 120_000));
+        if (!caka(id)) zavrnitev = false;
+        return true;
       }
+      stanje("napaka", err, poskus === 0);
+      // Prijava je potekla: samodejni poskusi ne pomagajo, sprememba gre po prijavi (izbira profila v app.js).
+      if (err?.status !== 401) ura = setTimeout(poslji, Math.min(cakajMs * 2 ** poskus++, 120_000));
+      return false;
     }
   }
 
   return {
     // Profil z neposlanimi spremembami: obrazec ob ponovnem odprtju pokaže, kar je učenec izbral, ne starega.
     zCakajocim(st) {
-      const { settings, ...ostalo } = telo(cakaZa(st.id));
+      const { settings, ...ostalo } = telo(vrednosti(shramba.beri(st.id)));
       if (ostalo.manual_weaknesses !== undefined) ostalo.manual_weaknesses = ostalo.manual_weaknesses.split(",").map((x) => x.trim()).filter(Boolean);
       return { ...st, ...ostalo, settings: { ...st.settings, ...settings } };
     },
@@ -130,15 +147,22 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
         else if (sprememba) osnova[k] ??= null;
       }
       if (!sprememba) return;
-      Object.assign(cakaZa(profil), nove);
-      zapisi(profil);
+      const c = shramba.beri(profil);
+      for (const [k, v] of Object.entries(nove)) c[k] = { v, t: Date.now() };
+      shramba.pisi(profil, c);
       poslji();
     },
     // Nastavitev je medtem spremenil inštruktor ali meni profila: velja novejše, čakajoča stara ne gre več čez.
     opusti(prej, nov) {
-      const c = cakaZa(nov.id);
+      const c = shramba.beri(nov.id);
+      const prejCaka = Object.keys(c).length;
       for (const k of Object.keys(c)) if (!V_PROFILU.includes(k) && !enako(prej.settings[k], nov.settings[k])) delete c[k];
-      zapisi(nov.id);
+      shramba.pisi(nov.id, c);
+      if (prejCaka && !Object.keys(c).length && nov.id === idProfila()) {
+        clearTimeout(ura);
+        poskus = 0;
+        stanje("tiho"); // nič več ne čaka: vrstica z napako gre
+      }
     },
     poslji,
   };
@@ -218,13 +242,13 @@ export function initSamodejno(form, d) {
   });
   form.addEventListener("change", (e) => {
     if (e.target === tipka) tipka = null;
-    if (e.target === form.goal_date && e.target.validity.rangeUnderflow) d.toast(e.target.validationMessage); // pretekli datum
     if (e.target.name === "pace") d.toast(d.t("common.saved"), "check");
     else kmalu();
   });
   form.addEventListener("click", kmalu);
   form.addEventListener("focusout", (e) => {
     if (e.target === tipka) tipka = null;
+    if (e.target === form.goal_date && e.target.validity.rangeUnderflow) d.toast(e.target.validationMessage); // pretekli datum, ko je vpisan
     if (e.target === form.elements.name && !e.target.value.trim()) e.target.value = d.ime(); // prazno ime: ostane shranjeno
     kmalu();
   });
