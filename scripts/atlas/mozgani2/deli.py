@@ -52,10 +52,16 @@ def po_brazdah(m, V, F, l, odp):
     _, _, iz = dijkstra(A, directed=False, indices=i, min_only=True, return_predecessors=True); o = l.copy(); k = s & (iz >= 0); o[k] = np.array(IMENA, object)[j[iz[k]]]; print("  režnji po brazdah: spremenjenih", round(float((o != l).mean()), 3), flush=True); return o
 
 
-def oznake_oglisc(m, V, F, odp=None, krogov=60):
+def oznake_oglisc(m, V, F, odp=None, krogov=20):
     """Glajena pripadnost oglišč režnjem, malim možganom in deblu (N × 8)."""
     l = _lobi(m, V); l = l if odp is None else po_brazdah(m, V, F, l, odp); L = np.stack([l == k for k in IMENA], 1).astype(float); A = sosednost(V, F)
     for _ in range(krogov): L = 0.3 * L + 0.7 * (A @ L)
+    # še glajenje po razdalji (σ 2,2 mm), da meja ne sledi robovom redke mreže; nasprotna stena brazde (obrnjena normala) ne šteje
+    from scipy.spatial import cKDTree
+    n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N = np.zeros_like(V); W = np.zeros(len(V))
+    for k in range(3): np.add.at(N, F[:, k], n); np.add.at(W, F[:, k], np.linalg.norm(n, axis=1))
+    N = e(N); d, j = cKDTree(V).query(V, k=80, distance_upper_bound=6.0, workers=-1); m_ = j < len(V); j = np.where(m_, j, 0); w = np.where(m_, np.exp(-((np.where(m_, d, 0) / 2.2) ** 2) / 2), 0) * W[j] * np.clip((N[j] * N[:, None]).sum(-1), 0, 1)
+    for _ in range(3): L = (w[..., None] * L[j]).sum(1) / np.maximum(w.sum(1), 1e-9)[:, None]
     return L
 
 
@@ -72,7 +78,7 @@ GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0)
 def polje_krizisca(P):
     """Križišče, vidna živca in začetek trakta: ob telesu cevi iz popravki.py (+ znotraj)."""
     from popravki import cev, ZIVEC, TRAKT
-    return 1.1 - np.minimum(np.minimum(cev(P, ZIVEC), cev(P, TRAKT)), cev(P, [ZIVEC[-1], ((14.0, 21.5, -31.5), 1.9)]))
+    return 1.1 - np.minimum(np.minimum(cev(P, ZIVEC), cev(P, TRAKT)), cev(P, [ZIVEC[-1], ((18.0, 27.0, -33.0), 2.4)]))
 
 
 def polja_delov(P, sr):

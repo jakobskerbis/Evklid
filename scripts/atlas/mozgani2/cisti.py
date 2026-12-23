@@ -7,7 +7,7 @@ def _robovi(F):
     E = np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]; return np.unique(np.sort(E, 1), axis=0)
 
 
-def strni(X, F, rob, prag=0.05, sledi=False):
+def strni(X, F, rob, prag=0.10, sledi=False):
     """Strne robove, krajše od praga (mm), če stik ostane ploskev (pogoj skupnih sosedov). rob: maska oglišč na robu reza."""
     F = F.copy(); skupaj = 0; ix = np.arange(len(F))
     for _ in range(4):
@@ -37,7 +37,7 @@ def strni(X, F, rob, prag=0.05, sledi=False):
     return (np.c_[F, ix] if sledi else F), skupaj
 
 
-def napni(X, F, prag=0.012, premik=0.02, krogov=12):
+def napni(X, F, prag=0.025, premik=0.035, krogov=12):
     """Ploščatemu trikotniku (višina pod pragom) odmakne oglišče nasproti najdaljšega roba; oglišče je skupno, zato razpoke ni."""
     X = X.copy(); n = 0
     for k in range(krogov):
