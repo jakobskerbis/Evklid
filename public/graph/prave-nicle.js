@@ -145,7 +145,24 @@ export function jeNicla(f, x) {
   }
   if (!(Math.abs(y) < 1e-7 * s)) return false;
   // menjava predznaka ali rob definicijskega območja
-  if (!fin(a) || !fin(b) || Math.sign(a) * Math.sign(b) < 0) return true;
+  if (fin(a) && fin(b) && Math.sign(a) * Math.sign(b) < 0) return true;
+  // rob območja (√x = 0 pri 0, acos x = 0,00001 pri 0,99999999995, √(x² − 2) = 0 pri √2): F na robu in na drugi strani x
+  // imata različna predznaka ali se |F| proti robu manjša; F(x) = 2·10⁻⁸ ob robu, kjer je F večji, ni ničla
+  if (fin(a) !== fin(b)) {
+    let [u, v] = fin(a) ? [x, x - 1e-3] : [x, x + 1e-3];
+    for (let k = 0; k < 80; k++) {
+      const c = (u + v) / 2;
+      if (c === u || c === v) break;
+      if (fin(f(c))) u = c;
+      else v = c;
+    }
+    return (
+      y === 0 ||
+      Math.sign(f(u)) * Math.sign(fin(a) ? a : b) < 0 ||
+      Math.abs(f(u)) <= Math.abs(y)
+    );
+  }
+  if (!fin(a) || !fin(b)) return true;
   // menjava predznaka bliže ali dlje (relativno) od 0,001: par ničel ob polu (e^(6 − 4x) = 1/|3x + 6| pri −2 ± 3·10⁻⁷),
   // e^x − 1 − x = 10⁻⁷ (±0,000447), ničla pri 1,4·10⁸; x mora biti bliže 0 kot obe točki
   for (const e of [1e-9, 1e-7, 1e-5, 1e-3]) {

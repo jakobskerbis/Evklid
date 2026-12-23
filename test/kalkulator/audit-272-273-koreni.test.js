@@ -114,3 +114,58 @@ test("jeNicla: merilo in ravni del", () => {
     true,
   );
 });
+
+// najdbe neodvisnega pregleda 23. 12. (skoki, daleč od 0, rob območja, neenačbe na repu, bližnje ničle, ožje okno)
+test("AUDIT-272/273 pregled: skoki, ploski dotiki, rob območja in tik ob skoku", () => {
+  const ima = (t, x, e = 1e-9) =>
+    assert.ok(
+      resitve(t).some((r) => blizu(r, x, e)),
+      `${t}: ${x} manjka v ${resitve(t)}`,
+    );
+  // ničla ob skoku ali v osamljeni točki
+  ima("floor(x)=x", 2);
+  ima("ceil(cos(x))=cos(x)", Math.PI / 2, 1e-7);
+  ima("floor(e^x)=e^x", Math.LN2, 1e-7);
+  ima("floor(ln(x))=ln(x)", Math.E, 1e-7);
+  ima("x-floor(x)=cos(x)/e^x", 11.0000000739, 1e-10);
+  ima("x-floor(x)=1e-8", 1.00000001, 1e-12);
+  assert.ok(!resitve("x-floor(x)=1").length);
+  // zelo ploski dotik: daleč od 0 in na ravnem delu okoli 0 (ena rešitev, ne cel ravni del)
+  ima("1-cos((x-1e7)/1e7)=0", 1e7);
+  ima("(ln(x)-27.6)^2=0", Math.exp(27.6), 1e-6);
+  assert.deepEqual(resitve("(1-cos(x/1e6))*e^x=0"), [0]);
+  // ožje okno (1000 kritičnih točk) ohrani že najdene rešitve
+  ima("(x+95)/sin(x^2)=0", -95);
+  // bližnji ničli pri velikem merilu
+  ima("1e14*(sin(x)-0.5)*(sin(x)-sin(pi/6+0.001))=0", Math.PI / 6);
+  ima(
+    "1e14*(sin(x)-0.5)*(sin(x)-sin(pi/6+0.001))=0",
+    (5 * Math.PI) / 6 - 0.001,
+  );
+  // rob območja: prava rešitev tik ob robu da, meja, h kateri se F le bliža, ne
+  assert.deepEqual(resitve("sqrt(x)*ln(x)=0"), [1]);
+  ima("sqrt(x-4)=1e-5", 4.0000000001, 1e-12);
+  // »dotik«, ki os zgreši za manj kot 10⁻¹⁵, a je v dvojni natančnosti še ločljiv, ni rešitev
+  assert.ok(
+    resitve("x/sqrt(x^2+9)*sin(x)=1").every((r) => Math.abs(r) > 1e8),
+    "x/√(x² + 9) · sin x = 1",
+  );
+  // ceil x = 0 velja na (−1, 0]: ravni del s skokom ni dotik, ne skrči se na −1/2
+  assert.notDeepEqual(resitve("ceil(x)=0"), [-0.5]);
+  // majhna rešitev se ne izpiše kot »≈ 0«
+  assert.match(solutionTex(analyze("sqrt(x)=0.00001", {})), /10\^\{-10\}/);
+});
+
+test("AUDIT-273 pregled: neenačbe na ravnem repu", () => {
+  const iv = (t) => {
+    const r = analyze(t, {});
+    assert.equal(r.kind, "ineq", t);
+    return r.intervals;
+  };
+  const R = [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }];
+  assert.deepEqual(iv("x/sqrt(x^2+1)>=1"), []);
+  assert.deepEqual(iv("tanh(x)>=1"), []);
+  assert.deepEqual(iv("x/sqrt(x^2+1)<1"), R);
+  assert.deepEqual(iv("tanh(x)<1"), R);
+  assert.deepEqual(iv("e^(-x^2)<=0"), []);
+});
