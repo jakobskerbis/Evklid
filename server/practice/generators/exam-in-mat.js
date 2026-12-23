@@ -1398,7 +1398,7 @@ export const EXAM_IN_MAT = [
         const w = r.pick([5, 6, 8, 10]), dp = r.pick([1.2, 1.5, 2]), sp = r.pick([6, 8, 10, 12]), tmin = r.pick([20, 30, 45, 60]), hc = r.pick([5, 8, 10]);
         const vol = w * dp * sp * 1000 * (tmin / 60), area = vol / (hc / 100);
         return taskL(lang, {
-          text: L(`Water in a canal ${w} m wide and ${en(dp)} m deep is flowing at ${sp} km/h. How much area (in m²) will it irrigate in ${tmin} minutes if ${hc} cm of standing water is needed?`, `${w} m चौड़ी और ${en(dp)} m गहरी एक नहर में पानी ${sp} km/h की चाल से बह रहा है। यदि ${hc} cm खड़े पानी की आवश्यकता हो, तो ${tmin} मिनट में यह कितने क्षेत्रफल (m² में) की सिंचाई करेगी?`),
+          text: L(`Water in a canal ${w} m wide and ${en(dp)} m deep is flowing at ${sp} km/h. How much area (in m²) will it irrigate in ${tmin} minutes if ${hc} cm of standing water is needed?`, `${w} m चौड़ी और ${en(dp)} m गहरी एक नहर में पानी ${sp} km/h की चाल से बह रहा है। यदि ${hc} cm खड़े पानी की आवश्यकता हो, तो ${tmin} मिनट में यह कितने क्षेत्रफल (m² में) की सिंचाई करेगी?`) + rnd(area, lang),
           answer: ansN(area, [
             [vol / hc, L(`Convert ${hc} cm to metres before dividing.`, `भाग देने से पहले ${hc} cm को मीटर में बदलिए।`)],
             [(w * dp * sp * 1000) / (hc / 100), L(`The water flows for ${tmin} minutes, not a full hour.`, `पानी ${tmin} मिनट बहता है, पूरा एक घंटा नहीं।`)],
@@ -1409,7 +1409,7 @@ export const EXAM_IN_MAT = [
           solution: S(
             R`$vt = ${sp * 1000} \times \dfrac{${tmin}}{60} = ${en(sp * 1000 * tmin / 60)}\ \text{m}$`,
             R`$V = ${w} \times ${en(dp)} \times ${en(sp * 1000 * tmin / 60)} = ${en(vol)}\ \text{m}^3$`,
-            R`$A = \dfrac{${en(vol)}}{${en(hc / 100)}} = ${f2(area)}\ \text{m}^2$`,
+            R`$A = \dfrac{${en(vol)}}{${en(hc / 100)}} ${eqs(area)} ${f2(area)}\ \text{m}^2$`,
           ),
         });
       }
@@ -1927,12 +1927,12 @@ export const EXAM_IN_MAT = [
         }
         const C = (SP * g) / 200;
         return taskL(lang, {
-          text: L(`A shop in ${c1} sells a ${item} with marked price ₹${M} to a customer in ${c2} (both in ${st}) at a discount of ${d}%. The GST rate is ${g}%. Find the SGST paid by the customer (in ₹).`, `${c1} की एक दुकान ${c2} के एक ग्राहक को (दोनों ${st} में) एक ${item} ${d}% छूट पर बेचती है, जिसका अंकित मूल्य ₹${M} है। GST की दर ${g}% है। ग्राहक द्वारा चुकाया गया SGST (₹ में) ज्ञात कीजिए।`),
+          text: L(`A shop in ${c1} sells a ${item} with marked price ₹${M} to a customer in ${c2} (both in ${st}) at a discount of ${d}%. The GST rate is ${g}%. Find the SGST paid by the customer (in ₹).`, `${c1} की एक दुकान ${c2} के एक ग्राहक को (दोनों ${st} में) एक ${item} ${d}% छूट पर बेचती है, जिसका अंकित मूल्य ₹${M} है। GST की दर ${g}% है। ग्राहक द्वारा चुकाया गया SGST (₹ में) ज्ञात कीजिए।`) + rnd(C, lang),
           answer: ansN(C, [[(M * g) / 200, L("Tax is charged on the discounted price.", "कर छूट के बाद वाले मूल्य पर लगता है।")], [(SP * g) / 100, L("SGST is half of the GST for an intra-state sale.", "राज्य के अंदर बिक्री में SGST, GST का आधा होता है।")]]),
           data: { given: [R`M = \text{₹}${M}`, `d = ${d}\\%`, `\\text{GST} = ${g}\\%`], find: [R`\text{SGST}`] },
           hint: L("Find the discounted price, then take half the GST rate on it.", "छूट के बाद मूल्य ज्ञात कीजिए, फिर उस पर GST की आधी दर लगाइए।"),
           formula: R`\text{SGST} = \dfrac{g}{2} \% \times SP`,
-          solution: S(R`$SP = ${M} \times \dfrac{${100 - d}}{100} = ${f2(SP)}$`, L(`SGST rate = ${en(g / 2)}%.`, `SGST की दर = ${en(g / 2)}%।`), R`$\text{SGST} = \dfrac{${en(g / 2)}}{100} \times ${f2(SP)} = \text{₹}\,${f2(C)}$`),
+          solution: S(R`$SP = ${M} \times \dfrac{${100 - d}}{100} = ${f2(SP)}$`, L(`SGST rate = ${en(g / 2)}%.`, `SGST की दर = ${en(g / 2)}%।`), R`$\text{SGST} = \dfrac{${en(g / 2)}}{100} \times ${f2(SP)} ${eqs(C)} \text{₹}\,${f2(C)}$`),
         });
       }
       const v = r.int(0, 2);
