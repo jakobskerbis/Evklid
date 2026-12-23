@@ -200,6 +200,7 @@ def main(m, naprava, izhod):
     fi["obroc"] = gladka_st(2.6, 0.6, cKDTree(np.vstack(ro)).query(Pp, distance_upper_bound=6)[0]); fi["glava"] = gladka_st(7.0, 1.0, cKDTree(np.vstack([k["glave"] for k in a["pap"].values()])).query(Pp, distance_upper_bound=9)[0])
     fi["nad"] = np.ones(len(P))
     for C, v in ((a["PV"], a["sin"]["pljucno-deblo"][1]), (a["AV"], a["sin"]["aorta"][1])): fi["nad"] = np.where(np.linalg.norm(Pp - C, axis=1) < (26 if C is a["PV"] else 20), gladka_st(-1.0, 1.0, (Pp - C) @ v), fi["nad"])  # žilna stena se začne pri zaklopki
+    fi["nad"] = np.where(np.isin(dl, ("desno-srcno-uho", "levo-srcno-uho")), 0.0, fi["nad"])  # notranja stena ušesa ob aorti je osrčje, ne žila
     os_ = np.vstack([np.c_[a["osi"][k][:, :3], np.gradient(a["osi"][k][:, :3], axis=0)] for k in ZILE_RED]); im = np.concatenate([[k] * len(a["osi"][k]) for k in ZILE_RED]); rad = np.concatenate([a["osi"][k][:, 3] for k in ZILE_RED]); fi["os"] = np.zeros((len(P), 3)); kz = np.isin(tk, (1, 3, 4)); fi["os"][:] = (0, 1, 0); dz, jz = cKDTree(os_[:, :3]).query(Pp[kz], workers=4); fi["os"][kz] = e(os_[jz, 3:]); fi["konec"] = np.full(len(P), 9.0)
     for k in ZILE_RED: A = a["osi"][k]; u = e(A[-1, :3] - A[-3, :3]); s = (A[-1, :3] - Pp) @ u + 4; bl = np.linalg.norm(Pp - A[-1, :3], axis=1) < A[-1, 3] + 7; fi["konec"] = np.where(bl & (k != "zgornja-votla-vena"), np.minimum(fi["konec"], np.abs(s - 4)), fi["konec"])
     dr = {"art": [], "ven": []}; drr = {"art": [], "ven": []}  # drr: polmeri vej, ki so pretanke za mrežo

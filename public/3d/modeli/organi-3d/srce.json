@@ -654,8 +654,7 @@
    "opisOs": "Žila po spodnji strani srca proti konici.",
    "opisStudij": "Ramus interventricularis posterior: zadnja 1/3 pretina in spodnja stena; izvor določa dominanco obtoka.",
    "vozlisca": [
-    "zadnja-medprekatna-arterija (arterija)",
-    "zadnja-medprekatna-arterija (arterija-p)"
+    "zadnja-medprekatna-arterija (arterija)"
    ]
   },
   {
@@ -929,7 +928,7 @@
    },
    {
     "naslov": "Viri",
-    "besedilo": "Oblika votlin, debelina sten in smer mišičnih vlaken so iz povprečnega srca 20 zdravih odraslih, posnetih s CT: Rodero in sodelavci, PLOS Computational Biology 2021 (CC BY 4.0), prirejeno. Zaklopke, tetive, velike žile, venčne žile, maščobo in barve rezne ploskve smo oblikovali sami po anatomskih merah. Vse vire najdeš v atlasu pod »Viri in licence«."
+    "besedilo": "Oblika votlin in debelina sten sta iz povprečnega srca 20 zdravih odraslih, posnetih s CT; smer mišičnih vlaken je v istih podatkih izračunana: Rodero in sodelavci, PLOS Computational Biology 2021 (CC BY 4.0), prirejeno. Zaklopke, tetive, velike žile, venčne žile, maščobo in barve rezne ploskve smo oblikovali sami po anatomskih merah. Vse vire najdeš v atlasu pod »Viri in licence«."
    }
   ]
  },
@@ -969,8 +968,8 @@
  ],
  "velikost": 0.2,
  "trikotniki": {
-  "racunalnik": 234347,
-  "telefon": 65707
+  "racunalnik": 234610,
+  "telefon": 65889
  },
  "luci": [
   {

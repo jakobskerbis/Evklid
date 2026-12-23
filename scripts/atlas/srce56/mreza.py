@@ -35,7 +35,7 @@ def polja_telesa(m):
     S1 = smin(np.minimum(S0, zap), Oz, 1.5); mb = zap.copy()
     cs = next(x for x in zz["zile"] if x["ime"] == "vencni-sinus"); p0 = cs["P"][0]; RAc = np.array([-38, 8, 2.0]); u = e(RAc - p0); ust = [p0 + u * 3.5, p0 + u * 11]
     cev(B, ust, 3.4, 1.5); P = cs["P"]; s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; i0 = int(np.argmax(np.linalg.norm(P - p0, axis=1) > 9)); G = np.vstack([P[i0:-3:5], P[-1:]]); P2, r2 = krivulja(np.vstack([p0 + u * 6, p0 + u * 2.5, G]), np.r_[3.3, 3.8, cs["r"][i0:-3:5], cs["r"][-1]], 1.0); k = 9; P2[k:] = na_nivo(S1, P2[k:], -0.35 * r2[k:]); P2[k:] = g1(P2[k:], 1.5, axis=0, mode="nearest"); cs["P"], cs["r"] = P2, r2; a["cs"] = (p0, u)
-    for x in zz["zile"]:  # maščobne blazinice ob glavnih vejah
+    for x in (x for x in zz["zile"] if x["glavna"]):  # maščobne blazinice samo v žlebovih (glavne žile)
         r = x["r"]; k = np.flatnonzero(r > 0.8)
         if len(k) < 6: continue
         P = x["P"][k]; n = grad(S0, P, 1.5); q = g1(rng.normal(size=len(k)), 4.0) * 2.6; w = np.clip((r[k] - 0.8) * 1.6, 0, 1); sr = (a["MV"] + a["TV"]) / 2; os_ = a["konLV"] - sr; kn = np.clip(((P - sr) @ e(os_) - 48) / 34, 0, 1)  # ob konici se blazinica izgubi
@@ -197,7 +197,7 @@ def main(m, naprava):
     dv = im[L]; ohrani = tk[im_] != "endokard"  # notranjosti pokrova nikoli ni videti
     kosi.append(dict(vrsta="telo", V=V2, F=np.vstack([Fp, Fn[ohrani]]), N=nor, del_=np.r_[dv[ip], dv[im_][ohrani]], tk=np.r_[tk[ip], np.array([t + "-p" for t in tk[im_][ohrani]], object)])); kosi[-1]["F"] = zapri.po_skupinah(V2, kosi[-1]["F"], kosi[-1]["tk"])
     # rez
-    Vr, Fr, Nr = rezna(f, G, c["rez"], c["rob"], V2[rob_]); robP = zapri.robovi(Fp)[0]; Vr, Fr = zapri.prilepi(Vr, Fr, V2, robP, lambda P: -grad(G, P, 1.0)); Nr = -grad(G, Vr, 1.0); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; ir, Lr = zgladi(Fr, dr, 12, 0.9); dr = ir[Lr]; kosi.append(dict(vrsta="rez", V=Vr, F=zapri.obrni_rezine(Vr, Fr, 2e-3), N=Nr, del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
+    Vr, Fr, Nr = rezna(f, G, c["rez"], c["rob"], V2[rob_]); robP = zapri.robovi(Fp)[0]; Vr, Fr = zapri.prilepi(Vr, Fr, V2, robP, lambda P: -grad(G, P, 1.0)); Nr = -grad(G, Vr, 1.0); qr = opis(Vr[Fr].mean(1), f, a, zp, m); dr, _, _ = razdeli(Vr[Fr].mean(1), dict(qr, B=np.full(len(Fr), 9.0)), a); pr = (np.maximum(qr["cLV"], qr["cRV"]) < 14) & (np.abs(qr["cLV"] - qr["cRV"]) < 12) & (qr["fLV"] < 0.5) & np.isin(dr, ["levi-prekat", "desni-prekat"]); dr[pr] = "medprekatni-pretin"; st = np.array(list(IMENA_ZIL.values()), object)[qr["zila"]]; pz = np.isin(st, ["aorta", "pljucno-deblo"]) & np.isin(dr, ["desno-srcno-uho", "levo-srcno-uho"]) & (qr["zd"] < np.maximum(2.7, np.minimum(qr["uhl"], qr["uhd"]))); dr[pz] = st[pz]; ir, Lr = zgladi(Fr, dr, 12, 0.9); dr = ir[Lr]; kosi.append(dict(vrsta="rez", V=Vr, F=zapri.obrni_rezine(Vr, Fr, 2e-3), N=Nr, del_=dr.astype(str), tk=np.full(len(Fr), "rez", object)))
     # lističi
     Z = zz["zakl"][naprava]; IMENA = {}
     def lista(M, deb, dl, ime, tkv):
@@ -236,7 +236,7 @@ def main(m, naprava):
         if x["ime"] == "vencni-sinus": j = int(np.argmax((vz(f["U"], P) < 0.3) | (vz(f["S"], P) > -1.5))); P, r = P[max(j - 1, 0) :], r[max(j - 1, 0) :]  # ustje v preddvor ostane odprto
         k = r >= min(c["rmin"], r.max()) * 0.8; kon = len(r) - int(np.argmax(k[::-1])); P, r = P[:kon], r[:kon].copy()
         if len(P) < 5: continue
-        nk = min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk); P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2, x["P"]))
+        nk = 1 if x.get("naprej") else min(8, len(r) // 2); r0 = r.copy(); r[-nk:] *= np.linspace(1, 0.35, nk) if nk > 1 else 1; P = P + grad(f["S"], P, 1.2) * ((r0 - r) * 0.8)[:, None]; p2, r2 = redci(P, r, c["tol"]); tet.append(cev_mreza(p2, r2, c["strani"] if r.max() > 0.7 else max(4, c["strani"] - 3)) + (x["ime"], "arterija" if x["vrsta"] == "art" else "vena", p2, x["P"]))
     tet = [y for x in tet for y in (razdvoji(x, G) if x[3] in ("arterija", "vena") else [x])]
     # prevodni sistem (shema)
     MV, TV, AV = a["MV"], a["TV"], a["AV"]; SA = na_nivo(zp["cRA"], [(-50, 40, 4)], 1.2)[0]; AVv = (MV * 0.42 + TV * 0.58) + np.array([-2, 4, -4]); sp = lambda P, r: krivulja(P, r, 1.5); aL, aR = a["konLV"], a["konRV"]; sred = (MV + TV) / 2

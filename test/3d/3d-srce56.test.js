@@ -134,3 +134,37 @@ for (const dat of ["srce.glb", "srce-telefon.glb"]) {
     assert.ok((pretina["medprekatni-pretin|endokard"] || 0) >= 8, `pretin v celem srcu: ${(pretina["medprekatni-pretin|endokard"] || 0).toFixed(1)} cm²`);
   });
 }
+
+// Obseg [mm] mrež dela v koordinatah pregledovalnika: x levo na zaslonu je desno v telesu, y navzgor, z naprej.
+async function obseg(datoteka, del, tkiva) {
+  await MeshoptDecoder.ready;
+  const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder }).read(path.join(ORGANI, datoteka));
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], el = [0, 0, 0];
+  for (const node of doc.getRoot().listNodes()) {
+    const ex = node.getExtras(), M = node.getWorldMatrix();
+    if (!node.getMesh() || ex.del !== del || !tkiva.includes(ex.tkivo)) continue;
+    for (const prim of node.getMesh().listPrimitives()) {
+      const pos = prim.getAttribute("POSITION");
+      for (let i = 0; i < pos.getCount(); i++) {
+        pos.getElement(i, el);
+        for (let c = 0; c < 3; c++) { const w = 1000 * (M[c] * el[0] + M[4 + c] * el[1] + M[8 + c] * el[2] + M[12 + c]); lo[c] = Math.min(lo[c], w); hi[c] = Math.max(hi[c], w); }
+      }
+    }
+  }
+  return { lo, hi };
+}
+for (const dat of ["srce.glb", "srce-telefon.glb"]) {
+  test(`${dat}: imena delov so na pravih mestih (zadnja medprekatna arterija, obrobni veji, zaplata na aorti)`, async () => {
+    const art = ["arterija", "arterija-p"];
+    // od križišča žlebov zadaj (z < −25) po spodnji ploskvi do konice (z > 15), kot srednja srčna vena ob njej
+    const zma = await obseg(dat, "zadnja-medprekatna-arterija", art), ssv = await obseg(dat, "srednja-srcna-vena", ["vena", "vena-p"]);
+    assert.ok(zma.lo[2] < -25 && zma.hi[2] > 15, `zadnja medprekatna arterija z ${zma.lo[2].toFixed(0)}…${zma.hi[2].toFixed(0)} mm`);
+    assert.ok(zma.hi[1] < ssv.hi[1] && zma.hi[1] < 0, "leži na spodnji ploskvi");
+    // ena veja teče ob desnem robu, druga ob levem
+    const ov = await obseg(dat, "obrobni-veji", art);
+    assert.ok(ov.lo[0] < -45 && ov.hi[0] > 45, `obrobni veji x ${ov.lo[0].toFixed(0)}…${ov.hi[0].toFixed(0)} mm`);
+    // rezna ploskev tik ob steni aorte je aorta; desnemu srčnemu ušesu ostane samo rob njegove stene, desno od aorte
+    const uho = await obseg(dat, "desno-srcno-uho", ["rez"]);
+    assert.ok(uho.hi[0] < -30, `rez desnega srčnega ušesa sega do x = ${uho.hi[0].toFixed(0)} mm`);
+  });
+}

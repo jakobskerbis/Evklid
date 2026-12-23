@@ -121,15 +121,22 @@ def vence(z, a, zp):
         if kje == "L":
             if q[0] == lm[0]: return "leva"  # deblo → LAD/Cx, razdeljeno spodaj
             return "obrobni-veji" if tL.query(V[q[0]])[1] >= len(lad) else "sprednja-medprekatna-arterija"
-        i = tR.query(V[q[0]])[1]; return "zadnja-medprekatna-arterija" if i >= len(rca) else "desna-vencna-arterija"
+        i = tR.query(V[q[0]])[1] - len(rca); return "zadnja-medprekatna-arterija" if 0 < i < 0.75 * len(pda) and tP.query(V[q])[0].max() < 25 and np.median(V[q][:, 2]) < 0 else "desna-vencna-arterija"
+    tP = cKDTree(V[pda]); atrij = lambda q: np.median((at - ven)[q]) < 0  # veja po steni preddvora
     for D_, kor, kje, gl in ((D, kLm, "L", set(lm + lad + cx)), (R, kA, "R", set(rca + pda))):
         for q, r in verige_drevesa(D_.st, kor, 0.40, 0.46, 2.0, gl):
             r = np.maximum(r, np.linspace(1.75, 0.95, len(q))) if len(gl & set(q)) > 0.6 * len(q) else np.minimum(r, 0.78)  # glavno deblo je debelejše od vseh stranskih vej
-            zil.append(["art", ime_art(q, kje), q, r])
+            im = ime_art(q, kje); zil.append(["art", {"L": "cirkumfleksna-arterija", "R": "desna-vencna-arterija"}[kje] if im != "leva" and atrij(q) else im, q, r])
+    # obrobni veji: najdaljša veja cirkumfleksne po steni levega prekata in veja desne, ki teče ob ostrem robu navzdol (najbolj spredaj)
+    dolz = lambda q: np.linalg.norm(np.diff(V[q], axis=0), axis=1).sum()
+    levi = max((x for x in zil if x[1] == "obrobni-veji"), key=lambda x: dolz(x[2])); kand = [x for x in zil if x[1] == "desna-vencna-arterija" and not set(x[2]) & set(rca[len(rca) // 2 :] + pda) - {x[2][0]} and dolz(x[2]) > 45 and tR.query(V[x[2][0]])[1] < len(rca) and np.linalg.norm(V[x[2][0]] - desno) < 25 and not atrij(x[2])]
+    desni = max((x for x in kand if V[x[2][-1], 1] < -30), key=lambda x: np.median(V[x[2]][:, 2])); desni[1] = "obrobni-veji"
+    for x in (levi, desni): x[3] = np.maximum(x[3], np.linspace(0.85, 0.5, len(x[3])))
+    print("obrobni veji: leva", V[levi[2][0]].round(), V[levi[2][-1]].round(), "desna", V[desni[2][0]].round(), V[desni[2][-1]].round())
     for q, r in verige_drevesa(X.st, bl(vus), 0.42, 0.50, 1.7, set(cs + gcv)):
         i = q[0] if len(q) < 2 else q[1]; im = "vencni-sinus" if i in cs[:3] and q[-1] in set(gcv + cs) or len(set(q) & set(cs)) > 20 else "srednja-srcna-vena" if i in set(mcv) or cKDTree(V[mcv]).query(V[i])[0] < 6 else "mala-srcna-vena" if cKDTree(V[scv]).query(V[i])[0] < 6 else "velika-srcna-vena"
         zil.append(["ven", im, q, r])
-    izh = []; csd = cKDTree(V[cs[: max(4, int(len(cs) * 0.42))]])
+    GLA, GLV = set(lm + lad + cx + rca + pda), set(cs + gcv + mcv + scv); izh = []; csd = cKDTree(V[cs[: max(4, int(len(cs) * 0.42))]])
     for vr, im, q, r in zil:
         if len(q) < 4: continue
         r = np.asarray(r, float)
@@ -138,13 +145,15 @@ def vence(z, a, zp):
         P, r = gladka(S, V, q, r, 0.35 if vr == "art" else 0.5)
         if q[0] == kA: P[:6] = krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0][np.linspace(0, len(krivulja([C + n * 5 + des * 11.0, oR, P[5]], 1, 1)[0]) - 1, 6).astype(int)]
         if q[0] == kLm: w_ = krivulja([C + n * 5 + lev * 11.0, oL, P[5]], 1, 1)[0]; P[:6] = w_[np.linspace(0, len(w_) - 1, 6).astype(int)]
-        izh.append(dict(vrsta=vr, ime=im, P=P, r=r))
+        izh.append(dict(vrsta=vr, ime=im, P=P, r=r, glavna=len(set(q) & (GLA if vr == "art" else GLV)) > 0.5 * len(q)))
     # leva: razdeli najdaljšo verigo na deblo in nadaljevanje
     pL = cKDTree(V[lad]); pC = cKDTree(V[cx]); nova = []
     for x in izh:
         if x["ime"] == "leva":
             dl = pL.query(x["P"])[0]; dc = pC.query(x["P"])[0]; nad = "sprednja-medprekatna-arterija" if np.median(dl) < np.median(dc) else "cirkumfleksna-arterija"
-            k = int(len(lm) * 0.45 * 1.4) + 2; nova += [dict(x, ime="leva-vencna-arterija", P=x["P"][: k + 1], r=x["r"][: k + 1]), dict(x, ime=nad, P=x["P"][k:], r=x["r"][k:])]
+            k = int(len(lm) * 0.45 * 1.4) + 2; nova += [dict(x, ime="leva-vencna-arterija", P=x["P"][: k + 1], r=x["r"][: k + 1], naprej=True), dict(x, ime=nad, P=x["P"][k:], r=x["r"][k:])]
+        elif x["ime"] == "desna-vencna-arterija" and x["glavna"] and np.linalg.norm(x["P"][0] - oR) < 15 and np.linalg.norm(x["P"] - krx, axis=1).min() < 6 and np.median(tP.query(x["P"][-20:])[0]) < 6:  # za križem srca je to zadnja medprekatna
+            k = int(np.linalg.norm(x["P"] - krx, axis=1).argmin()); nova += [dict(x, P=x["P"][: k + 1], r=x["r"][: k + 1], naprej=True), dict(x, ime="zadnja-medprekatna-arterija", P=x["P"][k:], r=x["r"][k:])]
         elif x["ime"] == "obrobni-veji" and np.median(pC.query(x["P"])[0]) < 2.5: nova.append(dict(x, ime="cirkumfleksna-arterija"))
         elif x["vrsta"] == "ven" and x["ime"] == "vencni-sinus":
             k = int(np.argmax(x["r"] < 2.7)) or len(x["r"]) - 1; nova += [dict(x, P=x["P"][: k + 1], r=x["r"][: k + 1]), dict(x, ime="velika-srcna-vena", P=x["P"][k:], r=x["r"][k:])]
