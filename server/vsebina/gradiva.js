@@ -8,6 +8,7 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import { getTopic, getPath } from "./curriculum.js";
 import { loadLesson } from "./textbook.js";
+import { brezSkic } from "./skice.js";
 import { renderMd, shell } from "./textbook-print.js";
 import { createPageCache, lessonVersion } from "../jedro/tisk-predpomnilnik.js";
 import { generateTask, hasGenerator, optionsAreTex } from "../practice/index.js";
@@ -88,7 +89,7 @@ export function summaryParts(topicId) {
   const t = getTopic(topicId);
   const lesson = t && loadLesson(topicId);
   if (!lesson) return null;
-  const povzetek = sectionMd(lesson, /^povzetek/i);
+  const povzetek = brezSkic(sectionMd(lesson, /^povzetek/i));
   if (!povzetek.trim()) return null;
   const items = bullets(povzetek);
   const authored = authoredMap(topicId);
@@ -99,7 +100,7 @@ export function summaryParts(topicId) {
     povzetek,
     authored: !!authored,
     branches: authored || items.slice(0, 8).map(branchOf),
-    mistakes: bullets(sectionMd(lesson, /^pogoste napake/i)).slice(0, 4),
+    mistakes: bullets(brezSkic(sectionMd(lesson, /^pogoste napake/i))).slice(0, 4),
     formulas: lessonFormulas(lesson),
   };
 }

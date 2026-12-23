@@ -38,7 +38,7 @@ export const GOOD = 0.75;
 // Vprašanja iz lekcije
 
 const THINK_RE = /^[ \t]*:::[ \t]*premisli[ \t]*\n([\s\S]*?)\n[ \t]*:::[ \t]*$/gm;
-const DRAW_RE = /^[ \t]*:::[ \t]*risba\b[^\n]*\n[\s\S]*?\n[ \t]*:::[ \t]*$/gm;
+const DRAW_RE = /^[ \t]*:::[ \t]*(?:risba|skica)\b[^\n]*\n[\s\S]*?\n[ \t]*:::[ \t]*$/gm;
 export const brezOznakeRavni = (md) => String(md || "").replace(/^\(višja raven\) /gm, "").replace(/(, | \()višja raven\)/g, (m, a) => (a === ", " ? ")" : ""));
 const clean = (md) =>
   String(md || "")

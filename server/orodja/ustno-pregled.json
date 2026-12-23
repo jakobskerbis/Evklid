@@ -1052,11 +1052,6 @@
    "h": "260a0395fb75",
    "o": "D"
   },
-  "FIZ-SS-3/duseno-in-vsiljeno-nihanje#p1": {
-   "h": "8b0a309f169d",
-   "o": "D",
-   "r": "Samostojno vprašanje o vsakdanjem pojavu (resonanca pralnega stroja), odgovor ne potrebuje lekcije."
-  },
   "FIZ-SS-3/elektromagnetno-valovanje#p0": {
    "h": "bdf259ae40ed",
    "o": "D"
@@ -1733,12 +1728,19 @@
    "r": "X in Y sta iz naloge v lekciji"
   },
   "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p0": {
-   "h": "fa03c29aa4e6",
-   "o": "I",
-   "r": "sestava odtisa (skvalen, voski, holesterol) je iz zgodbe lekcije"
+   "h": "3f67f5898412",
+   "o": "D"
   },
   "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p1": {
-   "h": "c84d6d5327e7",
+   "h": "689a93d652a6",
+   "o": "D"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p2": {
+   "h": "390fea28c9ae",
+   "o": "D"
+  },
+  "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi#p3": {
+   "h": "1d3a7ccc992e",
    "o": "D"
   },
   "KEM-SS-3/mehanizmi-organskih-reakcij#p0": {

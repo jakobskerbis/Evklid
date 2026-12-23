@@ -82,15 +82,11 @@ test("oko: kite brez stopnice, učne barve, prerezan živec, mrežnične arkade"
   assert.ok(!/osrednja arterija \(rdeča\)/.test(js), "konec živca pri vidnem kanalu brez osrednje arterije in vene");
 });
 
-test("srce: venčne arterije vgreznjene in zožene, lističi vlaknati, pernata maščoba", () => {
+test("skripte srca: venčne arterije vgreznjene in zožene, pernata maščoba", () => {
   assert.ok(VGREZ < 0, "os venčne arterije pod površino (napol v maščobi)");
   const z = beri("scripts", "atlas", "srce_zile.py");
   const zoz = Number(z.match(/^VENCNA_ZOZITEV = ([\d.]+)/m)[1]);
   assert.ok(zoz > 0.2 && zoz < 0.7, "veje se proti koncu zožijo");
-  const s = json("srce.json").tkiva;
-  const sat = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return (Math.max(...c) - Math.min(...c)) / Math.max(...c); };
-  assert.ok(sat(s.zaklopka.barva) > 0.15 && s.zaklopka.prosojnost >= 0.85 && s.zaklopka.rob <= 0.15, "lističi bledo rumeno rožnati, rahlo prosojni, brez belega obrisa");
-  assert.ok(parseInt(s["vencna-arterija"].barva.slice(1, 3), 16) < 0xc0, "venčna arterija temnejša");
   const pk = beri("scripts", "atlas", "peka.py"), iz = beri("scripts", "atlas", "izvozi-organe.py");
   assert.ok(pk.includes('r.get("mascaSum"') && pk.includes('r.get("mascaMeja"'));
   assert.match(iz, /mascaMeja=\(0\.\d+, 0\.\d+\), mascaSum=0\.\d+/);

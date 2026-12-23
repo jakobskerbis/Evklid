@@ -149,7 +149,7 @@ export function landingHtml(t, { name, prices = null, noscript = false, store = 
       <a href="/starsi.html">${esc(t("land.par.t"))}</a>
       <a href="/sole">${esc(t("land.sch.t"))}</a>
       <a href="/prenesi?lang=${esc(jezikStrani(loc))}">${esc(t("land.app.go"))}</a>
-      <p class="land-provider">${esc(t("land.provider", { app: name, name: PROVIDER.name }))} · <span class="land-contact">${esc(t("land.contact"))}: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a></span></p>
+      <p class="land-provider">${esc(t("land.provider", { app: name, name: PROVIDER.name }))} <span class="land-contact">${esc(t("land.contact"))}: <a href="mailto:${PROVIDER.email}">${PROVIDER.email}</a></span></p>
     </footer>
   </div>`;
 }

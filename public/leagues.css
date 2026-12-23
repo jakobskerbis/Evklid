@@ -36,7 +36,7 @@
 .league-board li b { white-space: nowrap; }
 .league-board li .xp-unit { color: var(--muted); font-size: 0.8rem; }
 .league-board .rank { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--surface); font-size: 0.85rem; color: var(--muted); font-weight: 800; }
-.league-board li:nth-child(1) .rank { background: var(--gold); color: #fff; }
+.league-board li:nth-child(1) .rank { background: var(--gold); color: var(--gold-ink); }
 .league-board li.zone-up { background: var(--ok-bg); }
 .league-board li.zone-down { background: var(--danger-bg); }
 .league-board li.me { outline: 2px solid var(--accent); color: var(--text); }
