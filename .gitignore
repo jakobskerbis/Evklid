@@ -14,3 +14,6 @@ glas/model/
 
 # Wiki v Obsidianu (docs/wiki/Obsidian.md): nastavitve trezorja so osebne in ne gredo v repozitorij.
 docs/.obsidian/
+# Osebni zapiski v Obsidianu ostanejo samo na računalniku (repozitorij je javen).
+docs/wiki/zapiski/*
+!docs/wiki/zapiski/README.md
