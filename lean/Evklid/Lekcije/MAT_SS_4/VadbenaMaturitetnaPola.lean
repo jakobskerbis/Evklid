@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/vadbena-maturitetna-pola.md
-sha256: 112d369ecf5696dbf79f4fc14d2c2416ba66f88bd2e24f79256ea787a493d70f
+sha256: ce0079cb405e4fe1e3ec817a42cdbd0f4c0ce44f1db0663b2e8e98f8d4bc1b98
 Model: enote so izpuščene (dolžine v m ali cm, časi v min, h ali letih, kot so v nalogi), koti so v radianih, stopinje so
 `x·180/π` oziroma `x·(π/180)`. »≈« je |vrednost − približek| ≤ pol enote zadnjega mesta, »4,2766…« pa spodnja in zgornja
 meja na zapisano število decimalk. Pri besedilnih nalogah je model tisti iz lekcije: `N(t) = 12 400·aᵗ`, pH `= −log₁₀ c`,
@@ -11,13 +11,13 @@ Presečišča, območja in rešitve enačb so zapisani kot množice. Kot trikotn
 Ni v Leanu: zgradba mature, delež ocene, priloga, vrstni red reševanja, pravilo preskoka, vrstice »Točkovanje« in pravila za
 zapis (organizacija izpita, ne matematične trditve; dokazani so le računi minut in točk); besedila nalog in vprašanj; risbe in
 simulacija razen ničel in temena; zgodba o Neži; ključni besedi »natančno« in »pol« sta dokazani le kot `sin 60°` in kot pol
-racionalne funkcije. Naloga 7: v lekciji piše krajšanje »za x ≠ 3«, dokazano je z dodanim pogojem `x ≠ 0` (tam ulomka nista
-definirana). Naloga 21: da je mnogokotnik iz devetih skladnih trikotnikov, je vzeto kot formula ploščine (dokazani so
+racionalne funkcije. Naloga 21: da je mnogokotnik iz devetih skladnih trikotnikov, je vzeto kot formula ploščine (dokazani so
 polmer, kot in dolžina stranice). Naloga 22: model geometrijske verjetnosti (enakomerna porazdelitev, ploščina
 četrtine kroga kot mera množice); dokazani so nezdružljivost območij in računi ploščin. Naloga 28: verjetnosti so ulomki; vse
 izbire in izbire samih rdečih semen so preštete kot množice, pri `B` so prešteti pari (rumeno seme, trojica rdečih), dogodek
 `C` je izračunan kot `1 − P(A) − P(B)`, ne kot dogodek v verjetnostnem prostoru. Naloga 31: kot med premicama je
-določen s formulo za tangens, splošni izrek o kotu med tangento in tetivo ni dokazan (le za to krožnico).
+določen s formulo za tangens, ploščina odseka je formula
+`r²φ/2 − ploščina trikotnika` (ne mera množice točk), splošni izrek o kotu med tangento in tetivo ni dokazan (le za to krožnico).
 -/
 module
 
@@ -151,10 +151,15 @@ theorem arctan_stopinj (v lo hi : ℝ) (h0 : 0 ≤ lo) (h1 : lo ≤ 57) (h2 : 0 
 def tocke : Fin 4 → ℕ := ![2, 6, 8, 3]
 /-- Čas nalog A, B, C, D v minutah. -/
 def cas : Fin 4 → ℕ := ![3, 10, 18, 4]
+/-- Uganka: C ima največ točk in traja `18` minut; ob njej v `20` minutah ne gre nobena druga naloga.
+trditev: MAT-SS-4/vadbena-maturitetna-pola#uganka-c
+besedilo: »C prinese največ točk, a sama pobere $18$ minut. Nobena druga naloga ne gre več zraven« -/
+theorem uganka_c : (∀ i : Fin 4, i ≠ 2 → tocke i < tocke 2) ∧ cas 2 = 18 ∧ ∀ i : Fin 4, i ≠ 2 → 20 < cas 2 + cas i := by decide
+example := uganka_c.2.2 0 (by decide)
 /-- Uganka: A, B in D vzamejo `3 + 10 + 4 = 17` minut in prinesejo `2 + 6 + 3 = 11` točk; ob C ne gre
 nobena druga naloga (`18 + 3 > 20`); nobena izbira nalog v `20` minutah ne prinese več kot `11` točk.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#uganka
-besedilo: »C prinese največ točk, a sama pobere $18$ minut. Nobena druga naloga ne gre več zraven, pa še ni gotovo, da jo rešiš do konca. A, B in D skupaj vzamejo $3 + 10 + 4 = 17$ minut in prinesejo $2 + 6 + 3 = 11$ točk. Najbogatejša naloga torej ni najboljša izbira.« -/
+besedilo: »A, B in D skupaj vzamejo $3 + 10 + 4 = 17$ minut in prinesejo $2 + 6 + 3 = 11$ točk. Najbogatejša naloga torej ni najboljša izbira.« -/
 theorem uganka : (∑ i ∈ ({0, 1, 3} : Finset (Fin 4)), cas i = 3 + 10 + 4) ∧ 3 + 10 + 4 = 17 ∧
       (∑ i ∈ ({0, 1, 3} : Finset (Fin 4)), tocke i = 2 + 6 + 3) ∧ 2 + 6 + 3 = 11 ∧ (∀ i : Fin 4, i ≠ 2 → cas 2 + cas i > 20) ∧
       ∀ s : Finset (Fin 4), ∑ i ∈ s, cas i ≤ 20 → ∑ i ∈ s, tocke i ≤ 11 := by
@@ -551,17 +556,18 @@ example := naloga5_k1 (fun n => 1 + ((n:ℝ) - 1) * 3) 3 (fun n => by norm_num)
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga5-odgovor
 besedilo: »Odgovor: $a_1 = 1$ in $d = 3$.« -/
 theorem naloga5_odgovor (a₁ d : ℝ) : (a₁ + 2 * d = 7 ∧ a₁ + 7 * d = 22) ↔ (a₁ = 1 ∧ d = 3) := (naloga5 a₁ d).2.1
-/-- Naloga 6: `a⃗·b⃗ = m·m + 2·m + (−1)·8 = m² + 2m − 8 = (m + 4)(m − 2)`; vektorja sta pravokotna
-natanko za `m = −4` ali `m = 2`; preverba `4 + 4 − 8 = 0`.
+/-- Naloga 6: `a⃗·b⃗ = m·m + 2·m + (−1)·8 = m² + 2m − 8 = (m + 4)(m − 2)`; vektorja `(m, 2, −1)` in `(m, m, 8)` sta pravokotna
+(kot `π/2`) natanko za `m = −4` ali `m = 2`; preverba `4 + 4 − 8 = 0`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga6
 besedilo: »Odgovor: vektorja sta pravokotna za $m = -4$ in za $m = 2$.« -/
 theorem naloga6 (m : ℝ) : m * m + 2 * m + (-1) * 8 = m ^ 2 + 2 * m - 8 ∧ m ^ 2 + 2 * m - 8 = (m + 4) * (m - 2) ∧
-      (m * m + 2 * m + (-1) * 8 = 0 ↔ m = -4 ∨ m = 2) ∧ (4:ℝ) + 4 - 8 = 0 := by
-  refine ⟨by ring, by ring, ⟨fun h => ?_, ?_⟩, by norm_num⟩
-  · have : (m + 4) * (m - 2) = 0 := by linear_combination h
-    rcases mul_eq_zero.mp this with h1 | h1
+      (m * m + 2 * m + (-1) * 8 = 0 ↔ m = -4 ∨ m = 2) ∧ (4:ℝ) + 4 - 8 = 0 ∧
+      (InnerProductGeometry.angle (!₂[m, 2, -1] : EuclideanSpace ℝ (Fin 3)) !₂[m, m, 8] = π / 2 ↔ m = -4 ∨ m = 2) := by
+  have e : m * m + 2 * m + (-1) * 8 = 0 ↔ m = -4 ∨ m = 2 := by
+    refine ⟨fun h => ?_, by rintro (rfl | rfl) <;> norm_num⟩
+    rcases mul_eq_zero.mp (show (m + 4) * (m - 2) = 0 by linear_combination h) with h1 | h1
     exacts [.inl (by linarith), .inr (by linarith)]
-  · rintro (rfl | rfl) <;> norm_num
+  exact ⟨by ring, by ring, e, by norm_num, (kljuc_pravokotna _ _).trans e⟩
 /-- Naloga 6, korak 1 (skalarni produkt v prostoru, zapisan z `dotProduct`).
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga6-k1
 besedilo: »Vektorja sta pravokotna natanko tedaj, ko je $\vec a \cdot \vec b = 0$.« -/
@@ -603,7 +609,7 @@ theorem naloga7 : (∀ x : ℝ, x ≠ 3 → x ≠ 0 → (x ^ 2 - 9) / (x ^ 2 - 3
   exact (kr x hx hx0).symm
 /-- Naloga 7, korak 1: pri `x = 3` sta števec in imenovalec `0`; za `x ≠ 3` (in `x ≠ 0`) krajšamo `x − 3`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga7-k1
-besedilo: »Vstavljanje $x = 3$ da $\frac{0}{0}$, zato števec in imenovalec razstavimo: $\dfrac{(x - 3)(x + 3)}{x(x - 3)} = \dfrac{x + 3}{x}$ za $x \neq 3$.« -/
+besedilo: »Vstavljanje $x = 3$ da $\frac{0}{0}$, zato števec in imenovalec razstavimo: $\dfrac{(x - 3)(x + 3)}{x(x - 3)} = \dfrac{x + 3}{x}$ za $x \neq 3$ in $x \neq 0$.« -/
 theorem naloga7_k1 : (3:ℝ) ^ 2 - 9 = 0 ∧ (3:ℝ) ^ 2 - 3 * 3 = 0 ∧ (∀ x : ℝ, x ^ 2 - 9 = (x - 3) * (x + 3) ∧ x ^ 2 - 3 * x = x * (x - 3)) ∧
     ∀ x : ℝ, x ≠ 3 → x ≠ 0 → (x - 3) * (x + 3) / (x * (x - 3)) = (x + 3) / x := by
   refine ⟨by norm_num, by norm_num, fun x => ⟨by ring, by ring⟩, fun x h3 h0 => ?_⟩
@@ -1558,7 +1564,7 @@ theorem naloga20_k4 : |14.75 - √6.9375 - 12.12| ≤ 0.005 ∧ |14.75 + √6.93
 /-- Naloga 21: kot ob središču `360°/9 = 40°`; iz `a/2 = r sin 20°` sledi `a = 10 sin 20°`;
 `S = 9·r² sin 40°/2 = 225 sin 40°/2`; delež je `S/(πr²)`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga21
-besedilo: »Devetkotnik razdelimo na $9$ enakokrakih trikotnikov s krakoma $r = 5\,\text{cm}$ in kotom ob središču $\dfrac{360^\circ}{9} = 40^\circ$ (mnogokotniki in krog + kotne funkcije). 2. Stranica: višina na osnovnico razpolovi trikotnik, zato $\dfrac{a}{2} = r \sin 20^\circ$ in $a = 10 \sin 20^\circ = 3{,}4202\ldots \approx 3{,}42\,\text{cm}$. 3. Ploščina: $S = 9 \cdot \dfrac{r^2 \sin 40^\circ}{2} = \dfrac{225 \sin 40^\circ}{2} = 72{,}3136\ldots \approx 72{,}31\,\text{cm}^2$. 4. Delež: $\dfrac{S}{\pi r^2} = \dfrac{72{,}3136\ldots}{78{,}5398\ldots} = 0{,}920725\ldots \approx 92{,}07\,\%$.« -/
+besedilo: »S = 9 \cdot \dfrac{r^2 \sin 40^\circ}{2} = \dfrac{225 \sin 40^\circ}{2}« -/
 theorem naloga21 (a S : ℝ) : (360:ℝ) / 9 = 40 ∧ (a / 2 = 5 * Real.sin (20 * (π / 180)) → a = 10 * Real.sin (20 * (π / 180))) ∧
       9 * (5 ^ 2 * Real.sin (40 * (π / 180)) / 2) = 225 * Real.sin (40 * (π / 180)) / 2 ∧ (S = 225 * Real.sin (40 * (π / 180)) / 2 →
         S / (π * 5 ^ 2) = 9 * Real.sin (40 * (π / 180)) / (2 * π)) := by
@@ -1814,7 +1820,7 @@ theorem naloga24_k2 : let r := √(500 / (11 * π))
 /-! ## Pola 2, naloge 25–32 -/
 /-- Naloga 25 c), d) (le računi, ki ne potrebujejo `sin 58°`): `S` v arih je `S/100`, višina je `v_a = 2S/a` (ploščina `S = a·v_a/2`).
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga25
-besedilo: »c) $S = \dfrac{b c \sin \alpha}{2} = \dfrac{62 \cdot 85 \cdot \sin 58^\circ}{2} = 2234{,}606\ldots\,\text{m}^2 \approx 22{,}35\,\text{a}$ (ploščina trikotnika + pretvarjanje enot).« -/
+besedilo: »v_a = \dfrac{2S}{a}« -/
 theorem naloga25 (S a v : ℝ) (ha : a ≠ 0) : (2234.606:ℝ) / 100 = 22.34606 ∧ (v = 2 * S / a ↔ S = a * v / 2) := by
   refine ⟨by norm_num, ?_⟩
   constructor <;> [(rintro rfl; field_simp); (intro h; rw [h]; field_simp)]
@@ -1824,7 +1830,7 @@ example := naloga25 2234.6 74.05 60.4 (by norm_num)
 `cos β = (a² + 85² − 62²)/(2·a·85) > 0` in kot `β ∈ (0, π)` je oster, torej `β = arcsin(sin β)`; sinusni izrek
 `a/sin 58° = 62/sin β` ⇔ `sin β = 62·sin 58°/a`; c) `S = b·c·sin α/2 = 62·85·sin 58°/2 = 2635·sin 58°`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga25-simbolno
-besedilo: »a) Kosinusni izrek: $a^2 = 62^2 + 85^2 - 2 \cdot 62 \cdot 85 \cos 58^\circ = 5483{,}65\ldots$, zato $a = |BC| = 74{,}0516\ldots\,\text{m} \approx 74{,}1\,\text{m}$ (sinusni in kosinusni izrek).« -/
+besedilo: »a^2 = 62^2 + 85^2 - 2 \cdot 62 \cdot 85 \cos 58^\circ« -/
 theorem naloga25_simbolno :
     let α : ℝ := 58 * (π / 180)
     let a : ℝ := Real.sqrt (62 ^ 2 + 85 ^ 2 - 2 * 62 * 85 * Real.cos α)
@@ -2024,22 +2030,32 @@ theorem naloga26_odgovor : T₂₆ 0 = 90 ∧ |k₂₆ - 0.0582| ≤ 0.00005 ∧
     HasDerivAt T₂₆ (-68 * k₂₆) 0 ∧ -68 * k₂₆ < 0 ∧ |-68 * k₂₆ - (-3.96)| ≤ 0.005 :=
   ⟨naloga26_k1.1.trans naloga26_k1.2, naloga26_k3.2.2.2.2.2, naloga26_k4.2.1, naloga26_k4.2.2.2.2.2, naloga26_k5.2.1,
     by linarith [naloga26_k5.2.2.2.1], naloga26_k5.2.2.2.2⟩
+/-- Pomožna trditev: `arctan 0,8` je med `38,659°` in `38,660°`.
+pomozno -/
+theorem fi₂₇ : 38.659 < arctan 0.8 * 180 / π ∧ arctan 0.8 * 180 / π < 38.660 := by
+  obtain ⟨⟨a1, a2⟩, a3, a4⟩ := sc_meja 38.659 0.780876 0.780879 0.624682 0.624686 (by norm_num) (by norm_num)
+    (by norm_num [tC, tE]) (by norm_num [tC, tE]) (by norm_num [tS, tE]) (by norm_num [tS, tE])
+  obtain ⟨⟨b1, b2⟩, b3, b4⟩ := sc_meja 38.660 0.780865 0.780868 0.624696 0.624699 (by norm_num) (by norm_num)
+    (by norm_num [tC, tE]) (by norm_num [tC, tE]) (by norm_num [tS, tE]) (by norm_num [tS, tE])
+  exact arctan_stopinj 0.8 38.659 38.660 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by linarith) (by linarith)
 /-- Naloga 27: `0,08x² − 2 = 0` ⇔ `x² = 25` ⇔ `x = ±5`; širina `10 m`, globina `|y(0)| = 2 m`; med ničlama
 je parabola pod osjo; `S = ∫₋₅⁵ (2 − 0,08x²) dx = [2x − 0,08x³/3]₋₅⁵ = 2(10 − 10/3) = 40/3 = 13,333… ≈ 13,33`;
-`V = 250·S = 3333,3… ≈ 3333 m³`; `y' = 0,16x`, `y'(5) = 0,8` (`tan φ = 0,8`), `y'(−5) = −0,8`.
+`V = 250·S = 3333,3… ≈ 3333 m³`; `y' = 0,16x`, `y'(5) = 0,8` (`tan φ = 0,8`, `φ ≈ 38,7°`), `y'(−5) = −0,8`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga27
 besedilo: »Odgovor: širina $10\,\text{m}$, globina $2\,\text{m}$; prerez meri približno $13{,}33\,\text{m}^2$; v kanalu je približno $3333\,\text{m}^3$ vode; brežina oklepa z vodoravnico kot približno $38{,}7^\circ$.« -/
 theorem naloga27 : (∀ x : ℝ, 0.08 * x ^ 2 - 2 = 0 ↔ x = 5 ∨ x = -5) ∧ (5:ℝ) - (-5) = 10 ∧ |0.08 * (0:ℝ) ^ 2 - 2| = 2 ∧
       (∀ x : ℝ, -2 ≤ 0.08 * x ^ 2 - 2) ∧ (∀ x ∈ Ioo (-5:ℝ) 5, 0.08 * x ^ 2 - 2 < 0) ∧
       ∫ x in (-5:ℝ)..5, (2 - 0.08 * x ^ 2) = 2 * (10 - 10 / 3) ∧ (2 * (10 - 10 / 3) : ℝ) = 40 / 3 ∧
       |(40 / 3 : ℝ) - 13.33| ≤ 0.005 ∧ (40 / 3 : ℝ) * 250 = 10000 / 3 ∧ |(10000 / 3 : ℝ) - 3333| ≤ 0.5 ∧
-      (∀ x, HasDerivAt (fun x : ℝ => 0.08 * x ^ 2 - 2) (0.16 * x) x) ∧ (0.16:ℝ) * 5 = 0.8 ∧ (0.16:ℝ) * (-5) = -0.8 := by
+      (∀ x, HasDerivAt (fun x : ℝ => 0.08 * x ^ 2 - 2) (0.16 * x) x) ∧ (0.16:ℝ) * 5 = 0.8 ∧ (0.16:ℝ) * (-5) = -0.8 ∧
+      |arctan 0.8 * 180 / π - 38.7| ≤ 0.05 := by
   have hF : ∀ x, HasDerivAt (fun x : ℝ => 2 * x - 0.08 * x ^ 3 / 3) (2 - 0.08 * x ^ 2) x := by
     intro x; exact (((hasDerivAt_id' x).const_mul 2).sub (((hasDerivAt_pow 3 x).const_mul 0.08).div_const 3))
       |>.congr_deriv (by norm_num; ring)
   refine ⟨fun x => ⟨fun h => ?_, ?_⟩, by norm_num, by norm_num, fun x => by nlinarith [sq_nonneg x],
     fun x hx => by nlinarith [hx.1, hx.2], ?_, by norm_num, blizu (by norm_num) (by norm_num),
-    by norm_num, blizu (by norm_num) (by norm_num), fun x => ?_, by norm_num, by norm_num⟩
+    by norm_num, blizu (by norm_num) (by norm_num), fun x => ?_, by norm_num, by norm_num,
+    blizu (by linarith [fi₂₇.1]) (by linarith [fi₂₇.2])⟩
   · have : (x - 5) * (x + 5) = 0 := by linear_combination h / 0.08
     rcases mul_eq_zero.mp this with h1 | h1
     exacts [.inl (by linarith), .inr (by linarith)]
@@ -2084,13 +2100,7 @@ besedilo: »d) Na robu $x = 5$: $y' = 0{,}16x$ in $y'(5) = 0{,}8$. Naklonski kot
 theorem naloga27_k5 : (∀ x, HasDerivAt (fun x : ℝ => 0.08 * x ^ 2 - 2) (0.16 * x) x) ∧ (0.16:ℝ) * 5 = 0.8 ∧
     tan (arctan 0.8) = 0.8 ∧ 38.659 < arctan 0.8 * 180 / π ∧ arctan 0.8 * 180 / π < 38.660 ∧
     |arctan 0.8 * 180 / π - 38.7| ≤ 0.05 ∧ |arctan (0.16 * (-5))| = arctan 0.8 := by
-  obtain ⟨⟨a1, a2⟩, a3, a4⟩ := sc_meja 38.659 0.780876 0.780879 0.624682 0.624686 (by norm_num) (by norm_num)
-    (by norm_num [tC, tE]) (by norm_num [tC, tE]) (by norm_num [tS, tE]) (by norm_num [tS, tE])
-  obtain ⟨⟨b1, b2⟩, b3, b4⟩ := sc_meja 38.660 0.780865 0.780868 0.624696 0.624699 (by norm_num) (by norm_num)
-    (by norm_num [tC, tE]) (by norm_num [tC, tE]) (by norm_num [tS, tE]) (by norm_num [tS, tE])
-  obtain ⟨x, y⟩ := arctan_stopinj 0.8 38.659 38.660 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by linarith) (by linarith)
-  refine ⟨naloga27.2.2.2.2.2.2.2.2.2.2.1, by norm_num, Real.tan_arctan _, x, y, blizu (by linarith) (by linarith), ?_⟩
+  refine ⟨naloga27.2.2.2.2.2.2.2.2.2.2.1, by norm_num, Real.tan_arctan _, fi₂₇.1, fi₂₇.2, naloga27.2.2.2.2.2.2.2.2.2.2.2.2.2, ?_⟩
   rw [show (0.16:ℝ) * (-5) = -0.8 by norm_num, Real.arctan_neg, abs_neg,
     abs_of_pos (Real.arctan_pos.mpr (by norm_num))]
 /-- Naloga 28: `C(20, 4) = 4845`, `C(14, 4) = 1001`, `C(14, 3) = 364`, `6·364 = 2184`;
@@ -2412,7 +2422,7 @@ theorem naloga31_k4 : (∀ y : ℝ, y ^ 2 - 7 * y + 10 = 0 ↔ y = 5 ∨ y = 2) 
 `k_t = −4/3`, `k_p = 1/3`, `tan δ = |(5/3)/(5/9)| = 3`; kot med tangento in tetivo je polovica središčnega
 kota: `2·arctan 3 = arccos(−0,8)`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga31-cd
-besedilo: »d) Tangenta v $A$ je pravokotna na $\vec{SA} = (4, 3)$: $4(x - 7) + 3(y - 5) = 0$, torej $t\colon 4x + 3y - 43 = 0$. 9. d) Smerna koeficienta: $k_t = -\dfrac{4}{3}$, $k_p = \dfrac{1}{3}$. $\tan \delta = \left|\dfrac{k_p - k_t}{1 + k_p k_t}\right| = \left|\dfrac{\frac{5}{3}}{\frac{5}{9}}\right| = 3$, zato $\delta = 71{,}565\ldots^\circ \approx 71{,}57^\circ$ (kot med premicama). 10. d) $\dfrac{143{,}130\ldots^\circ}{2} = 71{,}565\ldots^\circ$: kot med tangento in tetivo je polovica središčnega kota nad isto tetivo.« -/
+besedilo: »d) Tangenta v $A$ je pravokotna na $\vec{SA} = (4, 3)$: $4(x - 7) + 3(y - 5) = 0$, torej $t\colon 4x + 3y - 43 = 0$. 9. d) Smerna koeficienta: $k_t = -\dfrac{4}{3}$, $k_p = \dfrac{1}{3}$. $\tan \delta = \left|\dfrac{k_p - k_t}{1 + k_p k_t}\right| = \left|\dfrac{\frac{5}{3}}{\frac{5}{9}}\right| = 3$« -/
 theorem naloga31_cd : ((7:ℝ) - 3, (5:ℝ) - 2) = (4, 3) ∧ ((-2:ℝ) - 3, (2:ℝ) - 2) = (-5, 0) ∧
       (4:ℝ) * (-5) + 3 * 0 = -20 ∧ Real.sqrt (4 ^ 2 + 3 ^ 2) = 5 ∧ Real.sqrt ((-5) ^ 2 + 0 ^ 2) = 5 ∧
       (-20:ℝ) / (5 * 5) = -0.8 ∧ Real.sin (Real.arccos (-0.8)) = 0.6 ∧
@@ -2530,7 +2540,8 @@ theorem naloga32_a : (∀ t : ℝ, 10 * Real.exp (-0.5 * t) + 10 * t * (-0.5) * 
       10 * Real.exp (-0.5 * t) * (1 - 0.5 * t)) ∧ (∀ t : ℝ, 10 * Real.exp (-0.5 * t) * (1 - 0.5 * t) = 0 ↔ t = 2) ∧
       (∀ t : ℝ, t < 2 → 0 < 10 * Real.exp (-0.5 * t) * (1 - 0.5 * t)) ∧ (∀ t : ℝ, 2 < t → 10 * Real.exp (-0.5 * t) * (1 - 0.5 * t) < 0) ∧
       (∀ t, c₃₂ t ≤ c₃₂ 2) ∧ c₃₂ 2 = 20 * Real.exp (-1) ∧ (7.3575:ℝ) ≤ 20 * Real.exp (-1) ∧
-      20 * Real.exp (-1) < 7.3576 ∧ |20 * Real.exp (-1) - 7.36| ≤ 0.005 := by
+      20 * Real.exp (-1) < 7.3576 ∧ |20 * Real.exp (-1) - 7.36| ≤ 0.005 ∧
+      ∀ t, HasDerivAt c₃₂ (10 * Real.exp (-0.5 * t) + 10 * t * (-0.5) * Real.exp (-0.5 * t)) t := by
   have e1 := Real.exp_one_gt_d9; have e2 := Real.exp_one_lt_d9; have em : Real.exp (-1) = 1 / Real.exp 1 := by rw [Real.exp_neg, one_div]
   have epos : 0 < Real.exp 1 := Real.exp_pos 1; have v1 : (7.3575:ℝ) ≤ 20 * Real.exp (-1) := by
     rw [em, mul_one_div, le_div_iff₀ epos]; nlinarith
@@ -2538,7 +2549,8 @@ theorem naloga32_a : (∀ t : ℝ, 10 * Real.exp (-0.5 * t) + 10 * t * (-0.5) * 
     rw [em, mul_one_div, div_lt_iff₀ epos]; nlinarith
   refine ⟨fun t => by ring, fun t => ⟨fun h => ?_, fun h => by rw [h]; norm_num⟩,
     fun t h => mul_pos (by positivity) (by linarith), fun t h => mul_neg_of_pos_of_neg (by positivity)
-      (by linarith), fun t => ?_, by unfold c₃₂; norm_num, v1, v2, blizu (by linarith) (by linarith)⟩
+      (by linarith), fun t => ?_, by unfold c₃₂; norm_num, v1, v2, blizu (by linarith) (by linarith),
+      fun t => (c₃₂_odvod t).congr_deriv (by ring)⟩
   · rcases mul_eq_zero.mp h with h1 | h1 <;> [exact absurd h1 (by positivity); linarith]
   · unfold c₃₂; have h := Real.add_one_le_exp (t / 2 - 1); have hE : Real.exp (t / 2 - 1) * Real.exp (-0.5 * t) = Real.exp (-1) := by
       rw [← Real.exp_add]; congr 1; ring
@@ -2638,7 +2650,8 @@ theorem naloga32_k2 : (∀ t : ℝ, 0 < exp (-0.5 * t)) ∧ (∀ t : ℝ, deriv 
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga32-k3
 besedilo: »a) $c(2) = 20e^{-1} = 7{,}3575\ldots \approx 7{,}36\,\text{mg/l}$.« -/
 theorem naloga32_k3 : c₃₂ 2 = 20 * exp (-1) ∧ (7.3575:ℝ) ≤ 20 * exp (-1) ∧ 20 * exp (-1) < 7.3576 ∧
-    |20 * exp (-1) - 7.36| ≤ 0.005 := naloga32_a.2.2.2.2.2
+    |20 * exp (-1) - 7.36| ≤ 0.005 :=
+  have h := naloga32_a.2.2.2.2.2; ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 /-- Naloga 32 b), korak 4: padanje, vrednosti na krajiščih in ničla funkcije `c(t) − 2` na `(7, 8)`.
 trditev: MAT-SS-4/vadbena-maturitetna-pola#naloga32-k4
 besedilo: »b) Za $t > 2$ funkcija pada. $c(7) = 70e^{-3{,}5} \approx 2{,}114 > 2$ in $c(8) = 80e^{-4} \approx 1{,}465 < 2$. Funkcija $c(t) - 2$ je zvezna in na krajiščih $[7, 8]$ zamenja predznak, zato ima vmes ničlo« -/

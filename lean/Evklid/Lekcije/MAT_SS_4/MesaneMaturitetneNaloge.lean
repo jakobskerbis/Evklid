@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/mesane-maturitetne-naloge.md
-sha256: 35f5676aaa05819c9e148eecb61dff0362e461fd65c89c66e1e0df74778408cf
+sha256: 6711fd514a929ef5d42018aa4504ecc614df0902e614f9d17738dbf78205e40c
 Model: čas, višina, hitrost in pot so realna števila (enote so izpuščene). Rojstni dnevi n ljudi so preslikava `Fin n → Fin 365`, vseh 365ⁿ
 je enako verjetnih; `vsajDva n` je delež tistih, pri katerih imata vsaj dva isti dan. Zaporedje n neodvisnih poskusov (meti, žarnice) je
 zaporedje `Fin n → Bool` (`true` = dogodek z verjetnostjo p), `verj p A` je vsota produktov verjetnosti posameznih izidov po vseh
@@ -688,7 +688,7 @@ example := clen_formula (fun n => 2 ^ n) 2 (fun n _ => pow_succ 2 n) 6 (by norm_
 
 /-- Povzetek, Ponovitev: vsota prvih n členov a₁, …, aₙ geometrijskega zaporedja (q ≠ 1).
 trditev: MAT-SS-4/mesane-maturitetne-naloge#vsota-formula
-besedilo: »$S_n = a_1 \frac{q^n - 1}{q - 1}$« -/
+besedilo: »S_n = a_1 \frac{q^n - 1}{q - 1}« -/
 theorem vsota_formula (a₁ q : ℝ) (hq : q ≠ 1) (n : ℕ) :
     ∑ k ∈ Finset.Icc 1 n, clen a₁ q k = a₁ * ((q ^ n - 1) / (q - 1)) := by
   rw [← geom_sum_eq hq, Finset.mul_sum, show Finset.Icc 1 n = Finset.Ico 1 (n + 1) from rfl,
@@ -1246,13 +1246,13 @@ example :=
     ⟨by norm_num, by fun_prop⟩
   maksimum_na_intervalu (hab := w.1) (hf := w.2)
 
-/-- Povzetek: funkcija, zvezna na [a, b], z eno samo stacionarno točko c v notranjosti: največja vrednost je med f(a), f(b) in f(c), torej
-med vrednostma v krajiščih in vrednostjo v točki z f'(x) = 0 (f odvedljiva v notranjosti).
+/-- Povzetek: funkcija, zvezna na [a, b], z eno samo stacionarno točko c v notranjosti: največja in najmanjša vrednost sta med f(a), f(b)
+in f(c), torej med vrednostma v krajiščih in vrednostjo v točki z f'(x) = 0 (f odvedljiva v notranjosti).
 trditev: MAT-SS-4/mesane-maturitetne-naloge#najvec-povzetek
 besedilo: »»Največ, najmanj« → $f'(x) = 0$, nato vrednost funkcije v tej točki« -/
 theorem najvec_povzetek (f : ℝ → ℝ) (a b c : ℝ) (hab : a ≤ b) (hf : ContinuousOn f (Set.Icc a b))
     (hd : ∀ x ∈ Set.Ioo a b, DifferentiableAt ℝ f x) (hc : c ∈ Set.Ioo a b) (h0 : ∀ x ∈ Set.Ioo a b, deriv f x = 0 ↔ x = c) :
-    IsGreatest (f '' Set.Icc a b) (max (f c) (max (f a) (f b))) := by
+    IsGreatest (f '' Set.Icc a b) (max (f c) (max (f a) (f b))) ∧ IsLeast (f '' Set.Icc a b) (min (f c) (min (f a) (f b))) := by
   have hm : ∀ x ∈ Set.Icc a b, f x ≤ max (f c) (max (f a) (f b)) := by
     obtain ⟨m, _, hmax, h⟩ := maksimum_na_intervalu f a b hab hf
     have : f m ≤ max (f c) (max (f a) (f b)) := by
@@ -1261,23 +1261,35 @@ theorem najvec_povzetek (f : ℝ → ℝ) (a b c : ℝ) (hab : a ≤ b) (hf : Co
       · simp
       · rw [(h0 m h1).mp (h2 (hd m h1))]; exact le_max_left _ _
     exact fun x hx => (hmax hx).trans this
-  refine ⟨?_, by rintro _ ⟨x, hx, rfl⟩; exact hm x hx⟩
-  rcases max_choice (f c) (max (f a) (f b)) with h | h
-  · rw [h]; exact ⟨c, ⟨hc.1.le, hc.2.le⟩, rfl⟩
-  · rw [h]
-    rcases max_choice (f a) (f b) with h | h <;> rw [h]
-    · exact ⟨a, ⟨le_rfl, hab⟩, rfl⟩
-    · exact ⟨b, ⟨hab, le_rfl⟩, rfl⟩
+  have hn : ∀ x ∈ Set.Icc a b, min (f c) (min (f a) (f b)) ≤ f x := by
+    obtain ⟨m, hm, hmin⟩ := isCompact_Icc.exists_isMinOn (Set.nonempty_Icc.2 hab) hf
+    have : min (f c) (min (f a) (f b)) ≤ f m := by
+      rcases eq_or_lt_of_le hm.1 with rfl | h1
+      · simp
+      rcases eq_or_lt_of_le hm.2 with rfl | h2
+      · simp
+      rw [(h0 m ⟨h1, h2⟩).1 (hmin.isLocalMin (Icc_mem_nhds h1 h2)).deriv_eq_zero]; exact min_le_left _ _
+    exact fun x hx => this.trans (hmin hx)
+  have fa : f a ∈ f '' Set.Icc a b := ⟨a, ⟨le_rfl, hab⟩, rfl⟩
+  have fb : f b ∈ f '' Set.Icc a b := ⟨b, ⟨hab, le_rfl⟩, rfl⟩
+  have fc : f c ∈ f '' Set.Icc a b := ⟨c, ⟨hc.1.le, hc.2.le⟩, rfl⟩
+  refine ⟨⟨?_, by rintro _ ⟨x, hx, rfl⟩; exact hm x hx⟩, ?_, by rintro _ ⟨x, hx, rfl⟩; exact hn x hx⟩
+  · rcases max_choice (f c) (max (f a) (f b)) with h | h <;> rw [h]
+    · exact fc
+    · rcases max_choice (f a) (f b) with h | h <;> rw [h] <;> assumption
+  · rcases min_choice (f c) (min (f a) (f b)) with h | h <;> rw [h]
+    · exact fc
+    · rcases min_choice (f a) (f b) with h | h <;> rw [h] <;> assumption
 
 /-- Predpostavke trditve `najvec_povzetek` se dajo izpolniti: izrek, uporabljen na hitrosti v₃ na [0, 12]. -/
 example := najvec_povzetek v₃ 0 12 6 (by norm_num) (by unfold v₃; fun_prop) (fun x _ => (primer3_odvod x).differentiableAt)
   ⟨by norm_num, by norm_num⟩ (fun x _ => by rw [(primer3_odvod x).deriv]; exact primer3_maksimum.1 x)
 
-/-- Preveri se 1: naklon tangente na tir `h(t) = −5t² + 10t + 1` v `t = 1` je `h'(1) = 0`.
+/-- Preveri se 1 (tir iz primera 2): `h'(t) = −10t + 10`, ničla odvoda je natanko `t = 1`, naklon tangente v `t = 1` je `h'(1) = 0`.
 trditev: MAT-SS-4/mesane-maturitetne-naloge#kviz1
-besedilo: »Vrh je tam, kjer se žoga neha dvigovati: $-10t + 10 = 0$, torej $t = 1\,\mathrm{s}$.« -/
-theorem kviz1 : HasDerivAt h₂ 0 1 := by
-  simpa using primer2_odvod 1
+besedilo: »$-10t + 10 = 0$, torej $t = 1\,\mathrm{s}$.« -/
+theorem kviz1 : HasDerivAt h₂ 0 1 ∧ (∀ t, HasDerivAt h₂ (-10 * t + 10) t) ∧ ∀ t : ℝ, -10 * t + 10 = 0 ↔ t = 1 :=
+  ⟨by simpa using primer2_odvod 1, primer2_odvod, fun t => ⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩⟩
 
 /-- Preveri se 1: premica skozi (x₀, f(x₀)) z naklonom k se grafu v x₀ prilega kot tangenta (odmik je zanemarljiv v primerjavi z x − x₀)
 natanko tedaj, ko je f v x₀ odvedljiva in k = f'(x₀).

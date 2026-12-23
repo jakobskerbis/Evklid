@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/statistika.md
-sha256: a0cc688c0a4dac39b3beebd923ea6f692b7b9e03135ceb3985d47db8055ff183
+sha256: 6d0405ad89254fa2f6a3f23f31e03c7a6617c9f9208415653092ae53c4cd4b2a
 Model: podatki x₁, …, x_N so funkcija `Fin N → ℝ` ali seznam; `enako N` je verjetnostna mera, pri kateri je vsak podatek
 enako verjeten (1/N), zato je x̄ njena pričakovana vrednost in σ² njena varianca (Mathlib). Mediana je srednji element
 urejene permutacije podatkov. X je normalno porazdeljena slučajna spremenljivka z gostoto f (`Nor μ σ`, Mathlibova
@@ -65,6 +65,29 @@ theorem igrice_4000 : [20, 30, 30, 40, 40, 40, 50, 60, 90, 4000].Pairwise (· �
     [20, 30, 30, 40, 40, 40, 50, 60, 90, 4000].getD 4 0 = 40 ∧
     [20, 30, 30, 40, 40, 40, 50, 60, 90, 4000].getD 5 0 = 40 := by decide
 
+/-- Razlaga 1: za urejene podatke x₀ ≤ x₁ ≤ … ≤ x_{N−1} je mediana povprečje podatkov z indeksoma ⌊(N−1)/2⌋ in ⌊N/2⌋ (pri lihem N je to
+isti, srednji podatek); vsaj N/2 podatkov je ≤ Me in vsaj N/2 podatkov je ≥ Me.
+trditev: MAT-SS-4/statistika#mediana-polovici
+besedilo: »Vsaj polovica podatkov je manjših ali enakih mediani in vsaj polovica večjih ali enakih.« -/
+theorem mediana_polovici (N : ℕ) (hN : 1 ≤ N) (x : ℕ → ℝ) (hx : ∀ i j, i ≤ j → j < N → x i ≤ x j) (Me : ℝ)
+    (hMe : Me = (x ((N - 1) / 2) + x (N / 2)) / 2) :
+    (N : ℝ) / 2 ≤ ((Finset.range N).filter (fun i => x i ≤ Me)).card ∧
+    (N : ℝ) / 2 ≤ ((Finset.range N).filter (fun i => Me ≤ x i)).card := by
+  have h := hx ((N - 1) / 2) (N / 2) (by omega) (by omega)
+  have h1 : Finset.range ((N - 1) / 2 + 1) ⊆ (Finset.range N).filter (fun i => x i ≤ Me) := fun i hi => by
+    have hi := Finset.mem_range.1 hi
+    exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (by omega), by linarith [hx i ((N - 1) / 2) (by omega) (by omega)]⟩
+  have h2 : Finset.Ico (N / 2) N ⊆ (Finset.range N).filter (fun i => Me ≤ x i) := fun i hi => by
+    have hi := Finset.mem_Ico.1 hi
+    exact Finset.mem_filter.2 ⟨Finset.mem_range.2 hi.2, by linarith [hx (N / 2) i hi.1 hi.2]⟩
+  have c1 := Finset.card_le_card h1
+  have c2 := Finset.card_le_card h2
+  rw [Finset.card_range] at c1
+  rw [Nat.card_Ico] at c2
+  constructor <;> rw [div_le_iff₀ (by norm_num)] <;> norm_cast <;> omega
+/-- Predpostavke trditve `mediana_polovici` se dajo izpolniti (podatki 0, 1, 2, 3; Me = 1,5). -/
+example := mediana_polovici 4 (by norm_num) (fun i => (i : ℝ)) (fun _ _ h _ => by exact_mod_cast h) 1.5 (by norm_num)
+
 /-- Razlaga 1, premisli: 400 popravimo na 100: vsota 500, sredina 50, niz ostane urejen, mediana 40.
 trditev: MAT-SS-4/statistika#igrice-100
 besedilo: »Sredina pade z $80$ na $50$ minut (vsota je $500$), mediana ostane $40$. Mediana se ni spremenila, ker je $100$ še vedno največji podatek in vrstni red ostane enak.« -/
@@ -86,14 +109,17 @@ theorem povp (N : ℕ) (g : Fin N → ℝ) : ∫ i, g i ∂(enako N) = (∑ i, g
   simp [div_eq_inv_mul]
 
 /-- Razlaga 2: varianca (povprečni kvadrat odklona od pričakovane vrednosti) za N enako verjetnih podatkov je
-((x₁ − x̄)² + … + (x_N − x̄)²)/N, kjer je x̄ njihova pričakovana vrednost.
+((x₁ − x̄)² + … + (x_N − x̄)²)/N, kjer je x̄ njihova pričakovana vrednost (N ≥ 1, le tedaj je `enako N` verjetnostna mera).
 trditev: MAT-SS-4/statistika#varianca-formula
 besedilo: »$$\sigma^2 = \frac{(x_1 - \bar x)^2 + \dots + (x_N - \bar x)^2}{N}$$« -/
-theorem varianca_formula (N : ℕ) (x : Fin N → ℝ) :
+theorem varianca_formula (N : ℕ) (hN : 1 ≤ N) (x : Fin N → ℝ) :
     (∫ i, x i ∂(enako N)) = (∑ i, x i) / N ∧
-    Var[x; enako N] = (∑ i, (x i - (∑ j, x j) / N) ^ 2) / N := by
-  refine ⟨povp N x, ?_⟩
-  rw [variance_eq_integral (Measurable.of_discrete.aemeasurable), povp N x, povp]
+    Var[x; enako N] = (∑ i, (x i - (∑ j, x j) / N) ^ 2) / N ∧ IsProbabilityMeasure (enako N) := by
+  refine ⟨povp N x, ?_, ⟨?_⟩⟩
+  · rw [variance_eq_integral (Measurable.of_discrete.aemeasurable), povp N x, povp]
+  · have h : (N : ENNReal) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
+    simp [enako, Measure.count_univ, ENNReal.inv_mul_cancel h (ENNReal.natCast_ne_top N)]
+example := varianca_formula 3 (by norm_num) (![1, 2, 6])
 
 /-- Razlaga 2 in Povzetek: standardni odklon je edino nenegativno število, katerega kvadrat je varianca: σ = √σ².
 trditev: MAT-SS-4/statistika#sigma-koren
@@ -110,7 +136,7 @@ theorem varianca_povzetek (N : ℕ) (hN : 1 ≤ N) (x : Fin N → ℝ) :
     Var[x; enako N] = 1 / N * ∑ i, (x i - (∑ j, x j) / N) ^ 2 ∧
     Var[x; enako N] = (∑ i, x i ^ 2) / N - ((∑ i, x i) / N) ^ 2 := by
   have hn : (N : ℝ) ≠ 0 := by positivity
-  rw [(varianca_formula N x).2]
+  rw [(varianca_formula N hN x).2.1]
   refine ⟨by ring, ?_⟩
   set m := (∑ j, x j) / N with hm
   have hs : ∑ j, x j = N * m := by rw [hm]; field_simp
@@ -767,15 +793,15 @@ example := primer1.2.2.2.2.2.1 5 (by decide) (by decide)
 
 /-! ## Primer 2: baterije -/
 
-/-- Primer 2, formula: za N enako verjetnih podatkov je σ² = ((x₁ − x̄)² + … + (x_N − x̄)²)/N in σ = √σ².
+/-- Primer 2, formula: za N ≥ 1 enako verjetnih podatkov je σ² = ((x₁ − x̄)² + … + (x_N − x̄)²)/N in σ = √σ².
 trditev: MAT-SS-4/statistika#primer2-formula
 besedilo: »$\sigma^2 = \dfrac{(x_1 - \bar x)^2 + \dots + (x_N - \bar x)^2}{N}$, $\sigma = \sqrt{\sigma^2}$« -/
-theorem primer2_formula (N : ℕ) (x : Fin N → ℝ) (xm V σ : ℝ) (hx : xm = ∫ i, x i ∂(enako N))
+theorem primer2_formula (N : ℕ) (hN : 1 ≤ N) (x : Fin N → ℝ) (xm V σ : ℝ) (hx : xm = ∫ i, x i ∂(enako N))
     (hV : V = Var[x; enako N]) (h0 : 0 ≤ σ) (hs : σ ^ 2 = V) : σ ^ 2 = (∑ i, (x i - xm) ^ 2) / N ∧ σ = √V := by
-  rw [hx, (varianca_formula N x).1]
-  exact ⟨by rw [hs, hV, (varianca_formula N x).2], by rw [← hs, Real.sqrt_sq h0]⟩
-example := primer2_formula 3 (![1, 1, 1]) _ _ 0 rfl rfl le_rfl
-  (by rw [(varianca_formula 3 _).2]; norm_num [Fin.sum_univ_succ])
+  rw [hx, (varianca_formula N hN x).1]
+  exact ⟨by rw [hs, hV, (varianca_formula N hN x).2.1], by rw [← hs, Real.sqrt_sq h0]⟩
+example := primer2_formula 2 (by norm_num) (![1, 3]) _ _ 1 rfl rfl (by norm_num)
+  (by rw [(varianca_formula 2 (by norm_num) _).2.1]; norm_num [Fin.sum_univ_succ])
 
 /-- Primer 2, korak 1: sredini sta enaki, x̄_A = 100 : 5 = 20 in x̄_B = 100 : 5 = 20.
 trditev: MAT-SS-4/statistika#primer2-korak1
@@ -806,7 +832,7 @@ besedilo: »Vsota kvadratov je $10$, zato $\sigma_A^2 = 10 : 5 = 2$ in $\sigma_A
 theorem primer2_korak3 : ∑ i, ((![18, 20, 22, 19, 21] : Fin 5 → ℝ) i - 20) ^ 2 = 10 ∧
     Var[(![18, 20, 22, 19, 21] : Fin 5 → ℝ); enako 5] = 10 / 5 ∧ (10 : ℝ) / 5 = 2 ∧ |√(2 : ℝ) - 1.41| < 0.005 := by
   refine ⟨by norm_num [Fin.sum_univ_succ], ?_, by norm_num, primer2_sigmaA⟩
-  rw [(varianca_formula 5 _).2]; norm_num [Fin.sum_univ_succ]
+  rw [(varianca_formula 5 (by norm_num) _).2.1]; norm_num [Fin.sum_univ_succ]
 
 /-- Primer 2, B: x̄ = 100 : 5 = 20; odkloni −6, 6, 0, −4, 4; kvadrati 36, 36, 0, 16, 16; vsota 104; σ² = 20,8.
 trditev: MAT-SS-4/statistika#primer2-b
@@ -840,7 +866,7 @@ theorem primer3_korak1 : ((23 : ℝ) - 20) / 2 = 1.5 ∧ (23 : ℝ) = 20 + 1.5 *
 /-- Primer 3, korak 2: pri X z μ = 20 in σ = 2 je P(X > 23) = 0,5 − Φ(1,5), desno od sredine je 0,5; s tabelno vrednostjo
 0,5 − 0,4332 = 0,0668, kar je P(X > 23) na štiri decimalke.
 trditev: MAT-SS-4/statistika#primer3-korak2
-besedilo: »$\Phi(1{,}5)$ je ploščina od sredine do meje. Desno od sredine je $0{,}5$, zato $P(X > 23) = 0{,}5 - 0{,}4332 = 0{,}0668$.« -/
+besedilo: »$\Phi(1{,}5)$ je ploščina od sredine do meje. Desno od sredine je $0{,}5$, zato $P(X > 23) \approx 0{,}5 - 0{,}4332 = 0{,}0668$.« -/
 theorem primer3_korak2 : (Nor 20 2).real (Ioi 20) = 0.5 ∧ (Nor 20 2).real (Ioi 23) = 0.5 - Φ 1.5 ∧
     (0.5 : ℝ) - 0.4332 = 0.0668 ∧ |(Nor 20 2).real (Ioi 23) - 0.0668| < 0.00005 := by
   have h : (Nor 20 2).real (Ioi 23) = 0.5 - Φ 1.5 := x_vec 20 2 23 1.5 (by norm_num) (by norm_num)
@@ -890,15 +916,16 @@ theorem primer4_odgovor : |(Nor 20 2).real (Ioo 18 24) - 0.8185| < 0.0001 ∧
 
 /-- Primer 4: z_a = (18 − 20)/2 = −1, z_b = (24 − 20)/2 = 2; Φ(2) − Φ(−1) = 0,4772 + 0,3413 = 0,8185 ≈ 82 %.
 trditev: MAT-SS-4/statistika#primer4
-besedilo: »$\Phi(2) - \Phi(-1) = 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $82\,\%$ baterij.« -/
+besedilo: »$\Phi(2) - \Phi(-1) \approx 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $82\,\%$ baterij.« -/
 theorem primer4 : ((18 : ℝ) - 20) / 2 = -1 ∧ ((24 : ℝ) - 20) / 2 = 2 ∧
     (0.4772 : ℝ) - (-0.3413) = 0.4772 + 0.3413 ∧ (0.4772 : ℝ) + 0.3413 = 0.8185 ∧
     |(0.8185 : ℝ) * 100 - 82| < 0.5 := by norm_num [abs_lt]
 
-/-- Primer 4: Φ(2) − Φ(−1) = Φ(2) + Φ(1) (iz Φ(−z) = −Φ(z)).
+/-- Primer 4: Φ(2) − Φ(−1) = Φ(2) + Φ(1) (iz Φ(−z) = −Φ(z)); vsota tabelnih vrednosti 0,8185 se od tega razlikuje za manj kot 0,0001.
 trditev: MAT-SS-4/statistika#primer4-2
-besedilo: »$\Phi(2) - \Phi(-1) = 0{,}4772 + 0{,}3413 = 0{,}8185$« -/
-theorem primer4_Φ : Φ 2 - Φ (-1) = Φ 2 + Φ 1 := by rw [Φ_liha]; ring
+besedilo: »$\Phi(2) - \Phi(-1) \approx 0{,}4772 + 0{,}3413 = 0{,}8185$« -/
+theorem primer4_Φ : Φ 2 - Φ (-1) = Φ 2 + Φ 1 ∧ (0.4772 : ℝ) + 0.3413 = 0.8185 ∧ |Φ 2 - Φ (-1) - 0.8185| < 0.0001 :=
+  ⟨by rw [Φ_liha]; ring, by norm_num, by rw [← primer4_korak1.2.2]; exact primer4_odgovor.1⟩
 
 /-! ## Pogoste napake -/
 
@@ -995,7 +1022,7 @@ theorem matura2a_korak3 : Var[mase; enako 6] = 252 / 6 ∧ (252 : ℝ) / 6 = 42 
   have h1 : (6.4807 : ℝ) ≤ √42 := (Real.le_sqrt' (by norm_num)).mpr (by norm_num)
   have h2 : √(42 : ℝ) < 6.4808 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
   refine ⟨?_, by norm_num, h1, h2, by rw [abs_lt]; constructor <;> linarith⟩
-  rw [(varianca_formula 6 _).2]; norm_num [mase, Fin.sum_univ_succ]
+  rw [(varianca_formula 6 (by norm_num) _).2.1]; norm_num [mase, Fin.sum_univ_succ]
 
 /-- Matura 2 a): x̄ = 1080/6 = 180; odkloni −6, 6, −9, 9, 3, −3; kvadrati 36, 36, 81, 81, 9, 9; vsota 252;
 varianca 252 : 6 = 42.
@@ -1027,7 +1054,7 @@ theorem matura2b_korak4 : ((170 : ℝ) - 180) / 8 = -1.25 ∧ (170 : ℝ) = 180 
 /-- Matura 2 b), korak 5: P(X < 170) = 0,5 + Φ(−1,25) = 0,5 − Φ(1,25); račun s tabelno vrednostjo 0,3944 da 0,1056
 (10,56 %), prava verjetnost se od tega razlikuje za manj kot 0,0001.
 trditev: MAT-SS-4/statistika#matura2b-korak5
-besedilo: »$P(X < 170) = 0{,}5 + \Phi(-1{,}25) = 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$« -/
+besedilo: »$P(X < 170) = 0{,}5 + \Phi(-1{,}25) \approx 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$« -/
 theorem matura2b_korak5 : (Nor 180 8).real (Iio 170) = 0.5 + Φ (-1.25) ∧ (0.5 : ℝ) + Φ (-1.25) = 0.5 - Φ 1.25 ∧
     (0.5 : ℝ) - 0.3944 = 0.1056 ∧ (0.1056 : ℝ) * 100 = 10.56 ∧ |(Nor 180 8).real (Iio 170) - 0.1056| < 0.0001 := by
   have h : (Nor 180 8).real (Iio 170) = 0.5 + Φ (-1.25) := x_manj 180 8 170 (-1.25) (by norm_num) (by norm_num)
@@ -1037,7 +1064,7 @@ theorem matura2b_korak5 : (Nor 180 8).real (Iio 170) = 0.5 + Φ (-1.25) ∧ (0.5
 
 /-- Matura 2 b): z = (170 − 180)/8 = −1,25; P(X < 170) = 0,5 + Φ(−1,25) = 0,5 − 0,3944 = 0,1056 = 10,56 %.
 trditev: MAT-SS-4/statistika#matura2b
-besedilo: »b) $P(X < 170) = 0{,}5 + \Phi(-1{,}25) = 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$.« -/
+besedilo: »b) $P(X < 170) = 0{,}5 + \Phi(-1{,}25) \approx 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$.« -/
 theorem matura2b : ((170 : ℝ) - 180) / 8 = -1.25 ∧ (0.5 : ℝ) + (-0.3944) = 0.5 - 0.3944 ∧
     (0.5 : ℝ) - 0.3944 = 0.1056 ∧ (0.1056 : ℝ) * 100 = 10.56 := by norm_num
 
@@ -1049,7 +1076,7 @@ theorem matura2c_korak6 : ((176 : ℝ) - 180) / 8 = -0.5 ∧ ((194 : ℝ) - 180)
 /-- Matura 2 c), korak 7: P(176 < X < 194) = Φ(1,75) − Φ(−0,5) = Φ(1,75) + Φ(0,5); 0,4599 + 0,1915 = 0,6514, kar je
 verjetnost na štiri decimalke.
 trditev: MAT-SS-4/statistika#matura2c-korak7
-besedilo: »c) Meji sta na različnih straneh sredine: $P(176 < X < 194) = \Phi(1{,}75) - \Phi(-0{,}5) = 0{,}4599 + 0{,}1915 = 0{,}6514$.« -/
+besedilo: »c) Meji sta na različnih straneh sredine: $P(176 < X < 194) = \Phi(1{,}75) - \Phi(-0{,}5) \approx 0{,}4599 + 0{,}1915 = 0{,}6514$.« -/
 theorem matura2c_korak7 : (176 : ℝ) < 180 ∧ (180 : ℝ) < 194 ∧ (Nor 180 8).real (Ioo 176 194) = Φ 1.75 - Φ (-0.5) ∧
     Φ 1.75 - Φ (-0.5) = Φ 1.75 + Φ 0.5 ∧ (0.4599 : ℝ) + 0.1915 = 0.6514 ∧
     |(Nor 180 8).real (Ioo 176 194) - 0.6514| < 0.00005 := by

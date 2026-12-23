@@ -1,14 +1,13 @@
 /-
 vir: content/lessons/MAT-SS-4/odvod.md
-sha256: 4881a4b277bd78693fc8c27ee9a438195f50d886b8f23dddbed676281e39dfdf
+sha256: 5fce966c453d0793c7b90acffe33af15330e60836681fd792040eac0b476e3a4
 Model: odvod je Mathlibov `HasDerivAt`/`deriv`; `odvod_definicija` in `odvod_je_limita` povesta, da je to
 limita diferenčnega količnika iz lekcije. Tangenta je premica, h kateri gredo sekante, ko gre h → 0. Hitrost
 je odvod po času; enote (°C, min) so izpuščene, temperature so števila.
 Ni v Leanu: Maticova trditev in pogovor o kuharju (besedilo, ni matematična trditev); ujemanje modela olja z
 meritvami; simulacija »Od sekante do tangente«; opazovanje »vse več ničel« v razdelku Drugače (Lean dokaže le
 izračunane količnike); zgodba o kuharici Mojci; besedila nalog, vprašanja in ponujeni odgovori; navodila
-postopka; točkovanje. Pravilo za potenco z racionalnim eksponentom je dokazano za x > 0 (za x < 0 lekcija
-pogoja ne navaja).
+postopka; točkovanje.
 -/
 module
 
@@ -180,7 +179,7 @@ theorem potenca_naravna (n : ℕ) (x : ℝ) : HasDerivAt (fun x : ℝ => x ^ n) 
 
 /-- Razlaga 3, pravilo za potenco (negativni, celi eksponent) za x ≠ 0: (xⁿ)' = n xⁿ⁻¹.
 trditev: MAT-SS-4/odvod#potenca-cela
-besedilo: »Velja tudi za negativne in racionalne eksponente« -/
+besedilo: »Velja tudi za negativne ($x \ne 0$)« -/
 theorem potenca_cela (n : ℤ) (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt (fun x : ℝ => x ^ n) (n * x ^ (n - 1)) x :=
   hasDerivAt_zpow n x (Or.inl hx)
@@ -192,7 +191,7 @@ example :=
 
 /-- Razlaga 3, pravilo za potenco (realni, tudi racionalni eksponent) za x > 0.
 trditev: MAT-SS-4/odvod#potenca-realna
-besedilo: »Velja tudi za negativne in racionalne eksponente« -/
+besedilo: »racionalne eksponente ($x > 0$)« -/
 theorem potenca_realna (p x : ℝ) (hx : 0 < x) :
     HasDerivAt (fun x : ℝ => x ^ p) (p * x ^ (p - 1)) x :=
   hasDerivAt_rpow_const (Or.inl hx.ne')
@@ -300,7 +299,7 @@ example :=
 
 /-- Razlaga 6: (f/g)' = (f' · g − f · g')/g² (za g(x) ≠ 0).
 trditev: MAT-SS-4/odvod#odvod-kvocienta
-besedilo: »$$\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$$« -/
+besedilo: »$$\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2} \qquad (g(x) \ne 0)$$« -/
 theorem odvod_kvocienta {f g : ℝ → ℝ} {f' g' x : ℝ} (hf : HasDerivAt f f' x) (hg : HasDerivAt g g' x)
     (hx : g x ≠ 0) : HasDerivAt (fun x => f x / g x) ((f' * g x - f x * g') / g x ^ 2) x :=
   hf.div hg hx
@@ -606,7 +605,7 @@ theorem primer2_pada :
 
 /-- Povzetek in Postopek, korak 5: f' > 0 na (notranjosti) intervala ⇒ f tam strogo narašča.
 trditev: MAT-SS-4/odvod#narasca
-besedilo: »$f' > 0$: funkcija narašča« -/
+besedilo: »$f' > 0$ na intervalu: funkcija tam narašča« -/
 theorem narasca {f f' : ℝ → ℝ} {D : Set ℝ} (hd : ∀ x, HasDerivAt f (f' x) x) (hD : Convex ℝ D)
     (hp : ∀ x ∈ interior D, 0 < f' x) : StrictMonoOn f D :=
   strictMonoOn_of_deriv_pos hD (fun x _ => (hd x).continuousAt.continuousWithinAt)
@@ -825,30 +824,35 @@ theorem povzetek_definicija (f : ℝ → ℝ) (a L : ℝ) : HasDerivAt f L a ↔
   simp [Real.dist_eq]
 example := (povzetek_definicija (fun x : ℝ => x ^ 2) 1 2).mp ((hasDerivAt_pow 2 (1:ℝ)).congr_deriv (by norm_num)) 1 one_pos
 
-/-- Povzetek, pravili za konstantni faktor in vsoto kot enakosti funkcij (f in g odvedljivi).
+/-- Povzetek, pravili za konstantni faktor in vsoto v vsaki točki x, v kateri sta f in g odvedljivi.
 trditev: MAT-SS-4/odvod#povzetek-vsota
 besedilo: »$$(c f)' = c f', \quad (f + g)' = f' + g'$$« -/
-theorem povzetek_vsota {f g : ℝ → ℝ} (c : ℝ) (hf : Differentiable ℝ f) (hg : Differentiable ℝ g) :
-    (deriv (fun x => c * f x) = fun x => c * deriv f x) ∧ deriv (fun x => f x + g x) = fun x => deriv f x + deriv g x :=
-  ⟨funext fun x => ((hf x).hasDerivAt.const_mul c).deriv,
-    funext fun x => ((hf x).hasDerivAt.add (hg x).hasDerivAt).deriv⟩
-example := povzetek_vsota 2 differentiable_sin differentiable_cos
+theorem povzetek_vsota {f g : ℝ → ℝ} {x : ℝ} (c : ℝ) (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
+    deriv (fun x => c * f x) x = c * deriv f x ∧ deriv (fun x => f x + g x) x = deriv f x + deriv g x :=
+  ⟨(hf.hasDerivAt.const_mul c).deriv, (hf.hasDerivAt.add hg.hasDerivAt).deriv⟩
+example := povzetek_vsota (x := 1) 2 differentiableAt_sin differentiableAt_cos
 
-/-- Povzetek in Ponovitev, pravilo za produkt kot enakost funkcij (f in g odvedljivi).
+/-- Povzetek in Ponovitev, pravilo za produkt v vsaki točki x, v kateri sta f in g odvedljivi.
 trditev: MAT-SS-4/odvod#povzetek-produkt
 besedilo: »$(f g)' = f' g + f g'$« -/
-theorem povzetek_produkt {f g : ℝ → ℝ} (hf : Differentiable ℝ f) (hg : Differentiable ℝ g) :
-    deriv (fun x => f x * g x) = fun x => deriv f x * g x + f x * deriv g x :=
-  funext fun x => ((hf x).hasDerivAt.mul (hg x).hasDerivAt).deriv
-example := povzetek_produkt differentiable_sin differentiable_cos
+theorem povzetek_produkt {f g : ℝ → ℝ} {x : ℝ} (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
+    deriv (fun x => f x * g x) x = deriv f x * g x + f x * deriv g x := (hf.hasDerivAt.mul hg.hasDerivAt).deriv
+example := povzetek_produkt (x := 1) differentiableAt_sin differentiableAt_cos
 
-/-- Povzetek in Ponovitev, pravilo za kvocient kot enakost funkcij (f in g odvedljivi, g brez ničel).
+/-- Povzetek in Ponovitev, pravilo za kvocient v vsaki točki x, v kateri sta f in g odvedljivi in je g(x) ≠ 0.
 trditev: MAT-SS-4/odvod#povzetek-kvocient
-besedilo: »$\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$« -/
-theorem povzetek_kvocient {f g : ℝ → ℝ} (hf : Differentiable ℝ f) (hg : Differentiable ℝ g) (h0 : ∀ x, g x ≠ 0) :
-    deriv (fun x => f x / g x) = fun x => (deriv f x * g x - f x * deriv g x) / g x ^ 2 :=
-  funext fun x => ((hf x).hasDerivAt.div (hg x).hasDerivAt (h0 x)).deriv
-example := povzetek_kvocient differentiable_sin differentiable_exp fun x => (exp_pos x).ne'
+besedilo: »$$\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}, \quad g(x) \ne 0$$« -/
+theorem povzetek_kvocient {f g : ℝ → ℝ} {x : ℝ} (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (h0 : g x ≠ 0) :
+    deriv (fun x => f x / g x) x = (deriv f x * g x - f x * deriv g x) / g x ^ 2 := (hf.hasDerivAt.div hg.hasDerivAt h0).deriv
+example := povzetek_kvocient (x := 2) differentiableAt_sin differentiableAt_id two_ne_zero
+
+/-- Pogoste napake 2: obrnjen števec uv' − u'v da pri kvocientu (v(x) ≠ 0) nasprotno število od odvoda.
+trditev: MAT-SS-4/odvod#napaka-vrstni-red
+besedilo: »V števcu je $u' v - u v'$; obrnjen vrstni red da nasproten predznak.« -/
+theorem napaka_vrstni_red {u v : ℝ → ℝ} {x : ℝ} (hu : DifferentiableAt ℝ u x) (hv : DifferentiableAt ℝ v x) (h0 : v x ≠ 0) :
+    (u x * deriv v x - deriv u x * v x) / v x ^ 2 = -deriv (fun x => u x / v x) x := by
+  rw [povzetek_kvocient hu hv h0]; ring
+example := napaka_vrstni_red (x := 2) differentiableAt_sin differentiableAt_id two_ne_zero
 
 /-- Povzetek in Ponovitev, verižno pravilo: g odvedljiva v x, f odvedljiva v g(x).
 trditev: MAT-SS-4/odvod#povzetek-verizno
@@ -894,7 +898,7 @@ example := ponovitev_exp_ln.2 2 two_pos
 
 /-- Ponovitev, Postopek 5: če je na (notranjosti) intervala D f' > 0, f tam strogo narašča, če je f' < 0, strogo pada.
 trditev: MAT-SS-4/odvod#postopek-predznak
-besedilo: »Predznak $f'$ pove, kje funkcija narašča ($f' > 0$) in kje pada.« -/
+besedilo: »Predznak $f'$ na intervalu pove, ali funkcija tam narašča ($f' > 0$) ali pada ($f' < 0$).« -/
 theorem postopek_predznak {f : ℝ → ℝ} {D : Set ℝ} (hf : Differentiable ℝ f) (hD : Convex ℝ D) :
     ((∀ x ∈ interior D, 0 < deriv f x) → StrictMonoOn f D) ∧ ((∀ x ∈ interior D, deriv f x < 0) → StrictAntiOn f D) :=
   ⟨narasca (fun x => (hf x).hasDerivAt) hD, pada (fun x => (hf x).hasDerivAt) hD⟩
@@ -979,7 +983,7 @@ theorem matura2a : (4:ℝ) / 1 = 4 ∧ (4:ℝ) / 4 = 1 ∧ ((4:ℝ) / 4 - 4 / 1)
 
 /-- Naloga 2 b): za h ≠ 0, h ≠ −2 je (4/(2 + h) − 2)/h = (4 − 4 − 2h)/(h(2 + h)) = −2/(2 + h).
 trditev: MAT-SS-4/odvod#matura2b-kvocient
-besedilo: »b) $\dfrac{f(2 + h) - f(2)}{h} = \dfrac{\frac{4}{2 + h} - 2}{h} = \dfrac{4 - 4 - 2h}{h(2 + h)} = \dfrac{-2}{2 + h}$ (krajšamo $h \ne 0$).« -/
+besedilo: »b) $\dfrac{f(2 + h) - f(2)}{h} = \dfrac{\frac{4}{2 + h} - 2}{h} = \dfrac{4 - 4 - 2h}{h(2 + h)} = \dfrac{-2}{2 + h}$ (krajšamo $h$; $h \ne 0$ in $h \ne -2$).« -/
 theorem matura2b_kvocient (h : ℝ) (hh : h ≠ 0) (h2 : 2 + h ≠ 0) :
     (4 / (2 + h) - 4 / 2) / h = (4 / (2 + h) - 2) / h ∧
     (4 / (2 + h) - 2) / h = (4 - 4 - 2 * h) / (h * (2 + h)) ∧
@@ -1357,6 +1361,16 @@ theorem kviz4_potenca : (∀ x : ℝ, deriv (fun x : ℝ => x ^ 3) x = 3 * x ^ 2
     deriv (fun x : ℝ => x ^ 3) 0.5 = 0.75 ∧ (1.5:ℝ) ≠ 0.75 :=
   ⟨fun x => (vzorec_pravilo x).2, by norm_num, kviz4.2.1.deriv, by norm_num⟩
 
+/-- Preveri se 4, povratna informacija: odvod x³ je med 0 in 2/3 manjši od odvoda x² (x³ je tam bolj položna), od 2/3 naprej pa večji.
+trditev: MAT-SS-4/odvod#kviz4-polozna
+besedilo: »To velja šele za večje $x$. Pri majhnih $x$ je $x^3$ bolj položna.« -/
+theorem kviz4_polozna : (∀ x : ℝ, 0 < x → x < 2 / 3 → 0 < deriv (fun x : ℝ => x ^ 3) x ∧ deriv (fun x : ℝ => x ^ 3) x < deriv (fun x : ℝ => x ^ 2) x) ∧
+    ∀ x : ℝ, 2 / 3 < x → deriv (fun x : ℝ => x ^ 2) x < deriv (fun x : ℝ => x ^ 3) x := by
+  refine ⟨fun x h0 h => ?_, fun x h => ?_⟩ <;> rw [(vzorec_pravilo x).1, (vzorec_pravilo x).2]
+  · exact ⟨by positivity, by nlinarith⟩
+  · nlinarith
+example := And.intro (kviz4_polozna.1 0.5 (by norm_num) (by norm_num)) (kviz4_polozna.2 1 (by norm_num))
+
 /-- Preveri se 5: T(t) = 10 + 12t − 0,5t² ima T'(t) = 12 − t, T'(4) = 8; T(4) = 50 in povprečje
 (50 − 10)/4 = 10.
 trditev: MAT-SS-4/odvod#kviz5
@@ -1373,6 +1387,13 @@ trditev: MAT-SS-4/odvod#kviz5-temperatura
 besedilo: »To je temperatura $T(4) = 50\,^\circ\mathrm{C}$, ne hitrost.« -/
 theorem kviz5_temperatura : (10:ℝ) + 12 * 4 - 0.5 * 4 ^ 2 = 50 ∧ deriv (fun t : ℝ => 10 + 12 * t - 0.5 * t ^ 2) 4 ≠ 50 := by
   refine ⟨by norm_num, by rw [(kviz5 4).1.deriv]; norm_num⟩
+
+/-- Preveri se 5, povratna informacija: povprečna hitrost od 0 do 4 je (T(4) − T(0))/4 = (50 − 10)/4 = 10, v trenutku t = 4 pa T'(4) ni 10.
+trditev: MAT-SS-4/odvod#kviz5-povprecje
+besedilo: »To je povprečna hitrost od $0$ do $4$ minut: $\frac{50 - 10}{4}$. V trenutku je drugačna.« -/
+theorem kviz5_povprecje : ((10 + 12 * 4 - 0.5 * 4 ^ 2) - (10 + 12 * 0 - 0.5 * 0 ^ 2) : ℝ) / (4 - 0) = (50 - 10) / 4 ∧ ((50:ℝ) - 10) / 4 = 10 ∧
+    deriv (fun t : ℝ => 10 + 12 * t - 0.5 * t ^ 2) 4 ≠ 10 := by
+  refine ⟨by norm_num, by norm_num, by rw [(kviz5 4).1.deriv]; norm_num⟩
 
 /-- Preveri se 6, povratna informacija: pri h = 0 sta števec in imenovalec diferenčnega količnika 0; limita pa vrednosti v h = 0 ne upošteva: tudi če jo količniku
 predpišemo poljubno (c), je limita ista.
@@ -1434,5 +1455,21 @@ theorem kviz7_ulomek : (∀ x : ℝ, 1 / deriv cos x = -(1 / sin x)) ∧ 1 / der
   refine ⟨h, by rw [h, sin_pi_div_six]; norm_num, by rw [kviz7_predznak.2.1]; norm_num,
     fun u v x hu hv h0 => deriv_fun_div hu hv h0⟩
 example := kviz7_ulomek.2.2.2 sin exp 0 differentiableAt_sin differentiableAt_exp (exp_pos 0).ne'
+
+/-- Preveri se 7, odgovor 0,58: sin x/cos x v π/6 je tan(π/6) = 1/√3 ≈ 0,58; odvod ima v imenovalcu cos² x in je 2/3.
+trditev: MAT-SS-4/odvod#kviz7-imenovalec
+besedilo: »To je $\frac{\sin x}{\cos x}$. V imenovalcu je $\cos^2 x$, kvadrat imenovalca.« -/
+theorem kviz7_imenovalec : sin (π / 6) / cos (π / 6) = 1 / √3 ∧ |1 / √3 - 0.58| ≤ 0.005 ∧
+    deriv (fun x => 1 / cos x) (π / 6) = sin (π / 6) / cos (π / 6) ^ 2 ∧ sin (π / 6) / cos (π / 6) ^ 2 ≠ sin (π / 6) / cos (π / 6) := by
+  have hc : cos (π / 6) ≠ 0 := by rw [cos_pi_div_six]; positivity
+  have s0 : 0 < √3 := by positivity
+  have a : 1.73 < √3 := by rw [lt_sqrt (by norm_num)]; norm_num
+  have b : √3 < 1.735 := by rw [sqrt_lt' (by norm_num)]; norm_num
+  have l : 0.575 < 1 / √3 := by rw [lt_div_iff₀ s0]; linarith
+  have u : 1 / √3 < 0.585 := by rw [div_lt_iff₀ s0]; linarith
+  have t : sin (π / 6) / cos (π / 6) = 1 / √3 := by rw [sin_pi_div_six, cos_pi_div_six]; field_simp
+  obtain ⟨h1, h2, h3, h4, -, -⟩ := kviz7 (π / 6) hc
+  refine ⟨t, by rw [abs_le]; constructor <;> linarith, by rw [h1.deriv, h2], ?_⟩
+  rw [t, h3, h4]; intro e; linarith
 
 end Evklid.Lekcije.MAT_SS_4.Odvod

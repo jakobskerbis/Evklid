@@ -5,10 +5,10 @@ Model: variacija k-tega razreda iz n elementov je injektivna funkcija Fin k ↪ 
 poljubna funkcija Fin k → Fin n, kombinacija je podmnožica s k elementi, permutacija bijekcija. Beseda z n črkami je funkcija
 Fin n → Fin r (mesto ↦ vrsta črke), vrsta i nastopi kᵢ-krat (`besede k`). Izbor, ki mu določimo še vrstni red, je par
 (podmnožica, njena oštevilčitev) (`Razporedi`). V nalogi 2 so dijaki 0–13, dekleta 0–5; v primeru 3 so kraji 0–9, obalni 0–5.
-Ulomki iz obrazcev so v ℚ (deljenje brez zaokroževanja).
+Ulomki iz obrazcev so v ℚ ali v ℕ; kjer je deljenje v ℕ, se izide.
 Ni v Leanu: kombinatorično drevo (risba v besedilu), simulacija »Permutacije, variacije in kombinacije«, zgodbi o
-fotografiji in nahrbtniku ter o navigaciji (dokazana so njuna števila), primerjava s številom prebivalcev Slovenije (statistični
-podatek), izbira formule glede na tri vprašanja (postopek), ustni vprašanji 2 in 3 kot besedilo (dokazane so formule),
+fotografiji in nahrbtniku ter o navigaciji (dokazana so njuna števila), primerjava s številom prebivalcev Slovenije in »dovolj za
+vsa večja letališča na svetu« (podatka), izbira formule glede na tri vprašanja (postopek), ustni vprašanji 2 in 3 kot besedilo (dokazane so formule),
 ponujeni odgovori kviza in točkovanje.
 -/
 module

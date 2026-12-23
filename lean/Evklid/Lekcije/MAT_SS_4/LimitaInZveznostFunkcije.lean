@@ -433,7 +433,7 @@ example := elementarne.2.2.2.2.2.2.2 2 two_pos (by norm_num)
 
 /-- Razlaga, blok 8: √x je zvezna na [0, ∞) (v krajišču 0 šteje le desna limita).
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#sqrt-zvezna
-besedilo: »Zato je $\sqrt{x}$ zvezna na $[0, \infty)$, čeprav leva limita v $0$ ne obstaja.« -/
+besedilo: »Zato je $\sqrt{x}$ zvezna na $[0, \infty)$« -/
 theorem sqrt_zvezna : ContinuousOn Real.sqrt (Ici 0) := Real.continuous_sqrt.continuousOn
 
 /-- Razlaga, blok 8, primer (in vrstica `resi: x^2-4=0`): x² − 4 = 0 natanko pri x = ±2;
@@ -917,10 +917,14 @@ example :=
   have w : (0:ℝ) - 2 ≠ 0 ∧ (0:ℝ) + 1 ≠ 0 := by norm_num
   matura2_okrajsano (h1 := w.1) (h2 := w.2)
 
-/-- Matura, naloga 2 b) (in vrstica `limita ... | 2 | 8/3`): lim_{x→2} f(x) = 2 · 4/3 = 8/3 (luknja).
+/-- Matura, naloga 2 b) (in vrstica `limita ... | 2 | 8/3`): lim_{x→2} f(x) = 2 · 4/3 = 8/3; pri x = 2 je
+imenovalec 0 (luknja), z dodatkom f(2) = 8/3 pa je funkcija tam zvezna.
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#matura2b
 besedilo: »b) $\lim\limits_{x \to 2} f(x) = \dfrac{2 \cdot 4}{3} = \dfrac{8}{3}$. Limita obstaja, vrednost $f(2)$ pa ne, zato ima $f$ pri $x = 2$ luknjo; zakrpamo jo z dodatkom $f(2) = \frac{8}{3}$.« -/
-theorem matura2b : Tendsto (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2)) (𝓝[≠] 2) (𝓝 (8 / 3)) := by
+theorem matura2b : Tendsto (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2)) (𝓝[≠] 2) (𝓝 (8 / 3)) ∧
+    (2 * 4 / 3 : ℝ) = 8 / 3 ∧ (2:ℝ) ^ 2 - 2 - 2 = 0 ∧
+    ContinuousAt (Function.update (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2)) 2 (8 / 3)) 2 := by
+  refine and_iff_left_of_imp (fun h => ⟨by norm_num, by norm_num, continuousAt_update_same.2 h⟩) |>.2 ?_
   have hc : ContinuousAt (fun x : ℝ => 2 * (x + 2) / (x + 1)) 2 :=
     ((continuous_const.mul (continuous_id.add continuous_const)).continuousAt).div
       ((continuous_id.add continuous_const).continuousAt) (by norm_num)
@@ -1017,7 +1021,7 @@ theorem matura2_odgovor : {x : ℝ | x ^ 2 - x - 2 ≠ 0} = univ \ {-1, 2} ∧
       Tendsto (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2)) (𝓝[>] (-1)) atTop) ∧
     Tendsto (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2)) atTop (𝓝 2) ∧
     Tendsto (fun x : ℝ => (2 * x ^ 2 - 8) / (x ^ 2 - x - 2) - 2) atTop (𝓝 0) := by
-  refine ⟨?_, ⟨matura2b, fun h => h (by norm_num)⟩, matura2c, matura2d, by simpa using matura2d.sub_const 2⟩
+  refine ⟨?_, ⟨matura2b.1, fun h => h (by norm_num)⟩, matura2c, matura2d, by simpa using matura2d.sub_const 2⟩
   ext x
   have h := (matura2a x).2
   simp only [mem_ofPred_eq, Set.mem_sdiff, mem_univ, true_and, mem_insert_iff, mem_singleton_iff, ne_eq, h]
@@ -1484,7 +1488,7 @@ theorem kviz6_nicla : ((-1:ℝ) + 1) / ((-1) ^ 2 - 4 * (-1)) = 0 ∧
     ContinuousAt (fun x : ℝ => (x + 1) / (x ^ 2 - 4 * x)) (-1) ∧ ∀ x : ℝ, x ^ 2 - 4 * x = 0 ↔ x = 0 ∨ x = 4 :=
   ⟨kviz6.2.2.2.2, kviz6.2.1.continuousAt (Iio_mem_nhds (by norm_num)), kviz6.1⟩
 
-/-- Preveri se, vprašanje 6, druga napačna pot: imenovalec je x(x − 4) in ima dve ničli, tudi x = 0; tam je pol.
+/-- Preveri se, vprašanje 6, druga napačna pot: imenovalec je x(x − 4) in ima dve ničli, tudi x = 0 (tam funkcija ni definirana).
 trditev: MAT-SS-4/limita-in-zveznost-funkcije#kviz6-imenovalec
 besedilo: »Imenovalec je $x(x - 4)$, zato ima dve ničli: tudi pri $x = 0$ funkcija ni definirana.« -/
 theorem kviz6_imenovalec : (∀ x : ℝ, x ^ 2 - 4 * x = x * (x - 4)) ∧ {x : ℝ | x * (x - 4) = 0} = {0, 4} ∧ (0:ℝ) ^ 2 - 4 * 0 = 0 := by

@@ -23,7 +23,7 @@ $$\bar x = \frac{x_1 + x_2 + \dots + x_N}{N}$$
 
 Za igrice: $\bar x = 800 : 10 = 80$ minut. Predstavljaj si, da bi vsi dijaki minute zložili na kup in jih razdelili na enake dele.
 
-**Mediana** $\mathrm{Me}$ je srednji podatek, ko jih uredimo po velikosti. Pri sodem $N$ vzamemo povprečje srednjih dveh. Pri igricah sta na 5. in 6. mestu $40$ in $40$, zato je $\mathrm{Me} = 40$ minut. Polovica podatkov je pod mediano, polovica nad njo. To je trditev, ki jo je Miha pripisal povprečju.
+**Mediana** $\mathrm{Me}$ je srednji podatek, ko jih uredimo po velikosti. Pri sodem $N$ vzamemo povprečje srednjih dveh. Pri igricah sta na 5. in 6. mestu $40$ in $40$, zato je $\mathrm{Me} = 40$ minut. Vsaj polovica podatkov je manjših ali enakih mediani in vsaj polovica večjih ali enakih. Podobno trditev je Miha pripisal povprečju.
 
 Razlika med njima je v tem, kaj gledata. Aritmetična sredina upošteva *velikost* vsakega podatka, zato jo en skrajni podatek močno premakne. Mediana gleda le *vrstni red*: če $400$ zamenjamo s $4000$, ostane $40$.
 
@@ -179,9 +179,9 @@ $\sigma^2 = \dfrac{(x_1 - \bar x)^2 + \dots + (x_N - \bar x)^2}{N}$, $\sigma = \
 
 ### Primer 3 (težji): koliko baterij preseže $23$ ur
 
-Trajanje baterije novega telefona je normalno porazdeljeno z $\mu = 20\,\mathrm{h}$ in $\sigma = 2\,\mathrm{h}$. Prodali so $5000$ telefonov. Približno koliko jih zdrži več kot $23\,\mathrm{h}$? Iz tabele: $\Phi(1{,}5) = 0{,}4332$.
+Trajanje baterije novega telefona je normalno porazdeljeno z $\mu = 20\,\mathrm{h}$ in $\sigma = 2\,\mathrm{h}$. Prodali so $5000$ telefonov. Približno koliko jih zdrži več kot $23\,\mathrm{h}$? Iz tabele: $\Phi(1{,}5) \approx 0{,}4332$.
 
-**Podatki:** $\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$, $x = 23\,\mathrm{h}$, $5000$ telefonov, $\Phi(1{,}5) = 0{,}4332$
+**Podatki:** $\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$, $x = 23\,\mathrm{h}$, $5000$ telefonov, $\Phi(1{,}5) \approx 0{,}4332$
 **Iščemo:** $P(X > 23)$ in število takih telefonov
 
 :::formula
@@ -191,15 +191,15 @@ $z = \dfrac{x - \mu}{\sigma}$, $P(X > x) = 0{,}5 - \Phi(z)$
 **Rešitev:**
 
 1. Standardiziramo: $z = \dfrac{23 - 20}{2} = 1{,}5$. Meja je $1{,}5$ standardnega odklona nad sredino.
-2. $\Phi(1{,}5)$ je ploščina od sredine do meje. Desno od sredine je $0{,}5$, zato $P(X > 23) = 0{,}5 - 0{,}4332 = 0{,}0668$.
+2. $\Phi(1{,}5)$ je ploščina od sredine do meje. Desno od sredine je $0{,}5$, zato $P(X > 23) \approx 0{,}5 - 0{,}4332 = 0{,}0668$.
 3. Delež pretvorimo v število: $0{,}0668 \cdot 5000 = 334$.
 4. Odgovor: približno $334$ telefonov ($6{,}7\,\%$) zdrži več kot $23$ ur.
 
 ### Primer 4 – zdaj ti
 
-Za iste telefone ($\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$) izračunaj verjetnost, da baterija zdrži med $18$ in $24$ ur. Iz tabele: $\Phi(1) = 0{,}3413$, $\Phi(2) = 0{,}4772$.
+Za iste telefone ($\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$) izračunaj verjetnost, da baterija zdrži med $18$ in $24$ ur. Iz tabele: $\Phi(1) \approx 0{,}3413$, $\Phi(2) \approx 0{,}4772$.
 
-**Podatki:** $\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$, $a = 18\,\mathrm{h}$, $b = 24\,\mathrm{h}$, $\Phi(1) = 0{,}3413$, $\Phi(2) = 0{,}4772$
+**Podatki:** $\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$, $a = 18\,\mathrm{h}$, $b = 24\,\mathrm{h}$, $\Phi(1) \approx 0{,}3413$, $\Phi(2) \approx 0{,}4772$
 **Iščemo:** $P(18 < X < 24)$
 
 :::formula
@@ -215,12 +215,12 @@ $z = \dfrac{x - \mu}{\sigma}$, $P(a < X < b) = \Phi(z_b) - \Phi(z_a)$, $\Phi(-z)
 :::premisli
 Koliko je $P(18 < X < 24)$?
 ---
-$\Phi(2) - \Phi(-1) = 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $82\,\%$ baterij.
+$\Phi(2) - \Phi(-1) \approx 0{,}4772 + 0{,}3413 = 0{,}8185$, torej približno $82\,\%$ baterij.
 :::
 
 ## Pogoste napake
 
-- **»Polovica je nad povprečjem.«** To velja za mediano, ne za sredino. Pri nesimetričnih podatkih ali osamelcih sta lahko zelo različni (igrice: $80$ proti $40$). Za »tipičnega« uporabnika pri osamelcih raje navedi mediano.
+- **»Polovica je nad povprečjem.«** To približno velja za mediano, ne za sredino. Pri nesimetričnih podatkih ali osamelcih sta lahko zelo različni (igrice: $80$ proti $40$). Za »tipičnega« uporabnika pri osamelcih raje navedi mediano.
 - **Mediana brez urejanja.** Srednji podatek neurejenega niza je naključen. Najprej podatke uredi po velikosti, šele nato poišči sredino.
 - **Seštevanje odklonov brez kvadriranja.** Vsota odklonov $x_i - \bar x$ je vedno $0$, zato ne meri razpršenosti. Odklone kvadriraj, povpreči, na koncu koreni. Brez korena dobiš varianco, ne standardnega odklona.
 - **$\Phi(z)$ kot končni odgovor.** $\Phi(z)$ je ploščina od sredine do $z$, ne od roba. Za $P(X < x)$ prištej $0{,}5$, za $P(X > x)$ odštej $\Phi(z)$ od $0{,}5$. Nariši krivuljo in pobarvaj iskano ploščino, preden računaš.
@@ -310,7 +310,7 @@ $$174,\ 186,\ 171,\ 189,\ 183,\ 177$$
 
 a) Izračunajte aritmetično sredino in standardni odklon mas teh šestih jabolk. Standardni odklon zaokrožite na dve decimalni mesti. (3 točke)
 
-Na podlagi velikega vzorca sadjar privzame, da je masa jabolka normalno porazdeljena s pričakovano vrednostjo $\mu = 180\,\mathrm{g}$ in standardnim odklonom $\sigma = 8\,\mathrm{g}$. Iz tabele: $\Phi(0{,}5) = 0{,}1915$, $\Phi(1{,}25) = 0{,}3944$, $\Phi(1{,}75) = 0{,}4599$. V delih b) in c) računajte s tem modelom.
+Na podlagi velikega vzorca sadjar privzame, da je masa jabolka normalno porazdeljena s pričakovano vrednostjo $\mu = 180\,\mathrm{g}$ in standardnim odklonom $\sigma = 8\,\mathrm{g}$. Iz tabele: $\Phi(0{,}5) \approx 0{,}1915$, $\Phi(1{,}25) \approx 0{,}3944$, $\Phi(1{,}75) \approx 0{,}4599$. V delih b) in c) računajte s tem modelom.
 
 b) Kolikšen delež jabolk tehta manj kot $170\,\mathrm{g}$? Rezultat zapišite v odstotkih na dve decimalni mesti. (2 točki)
 
@@ -322,9 +322,9 @@ c) Jabolka z maso med $176\,\mathrm{g}$ in $194\,\mathrm{g}$ gredo v prvi razred
 2. a) Odkloni od sredine so $-6, 6, -9, 9, 3, -3$, njihovi kvadrati $36, 36, 81, 81, 9, 9$, vsota kvadratov je $252$.
 3. a) Varianca šestih mas je $252 : 6 = 42$, njihov standardni odklon pa $\sqrt{42} = 6{,}4807\ldots \approx 6{,}48\,\mathrm{g}$.
 4. b) Standardiziramo: $z = \dfrac{170 - 180}{8} = -1{,}25$.
-5. b) $P(X < 170) = 0{,}5 + \Phi(-1{,}25) = 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$.
+5. b) $P(X < 170) = 0{,}5 + \Phi(-1{,}25) \approx 0{,}5 - 0{,}3944 = 0{,}1056$, torej $10{,}56\,\%$.
 6. c) Standardizirani meji: $z_1 = \dfrac{176 - 180}{8} = -0{,}5$ in $z_2 = \dfrac{194 - 180}{8} = 1{,}75$.
-7. c) Meji sta na različnih straneh sredine: $P(176 < X < 194) = \Phi(1{,}75) - \Phi(-0{,}5) = 0{,}4599 + 0{,}1915 = 0{,}6514$.
+7. c) Meji sta na različnih straneh sredine: $P(176 < X < 194) = \Phi(1{,}75) - \Phi(-0{,}5) \approx 0{,}4599 + 0{,}1915 = 0{,}6514$.
 8. c) Pričakovano število: $0{,}6514 \cdot 2000 = 1302{,}8 \approx 1303$.
 9. Odgovor: mase šestih jabolk imajo aritmetično sredino $180\,\mathrm{g}$ in standardni odklon približno $6{,}48\,\mathrm{g}$; manj kot $170\,\mathrm{g}$ tehta $10{,}56\,\%$ jabolk; v prvi razred gre približno $1303$ jabolk.
 
@@ -395,7 +395,7 @@ Pri izdelkih, ki jih tovarna dela v velikih količinah (trajanje baterije, masa 
 ~ 8 | To je aritmetična sredina ($40 : 5$), ne mediana.
 > Urejeno: $4, 7, 7, 9, 13$; na srednjem, 3. mestu je $7$.
 
-? Maja je izračunala delež baterij, ki zdržijo **manj** kot $23\,\mathrm{h}$ ($\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$): »$z = 1{,}5$, $\Phi(1{,}5) = 0{,}4332$, torej $43{,}32\,\%$.« Maja se je zmotila. Kolikšen je pravilni delež? Vpiši ga v odstotkih na dve decimalki.
+? Maja je izračunala delež baterij, ki zdržijo **manj** kot $23\,\mathrm{h}$ ($\mu = 20\,\mathrm{h}$, $\sigma = 2\,\mathrm{h}$): »$z = 1{,}5$, $\Phi(1{,}5) \approx 0{,}4332$, torej $43{,}32\,\%$.« Maja se je zmotila. Kolikšen je pravilni delež? Vpiši ga v odstotkih na dve decimalki.
 = 93,32 % | 0,01
 ~ 0,93 | To je delež kot decimalno število ($0{,}9332$). Vpiši ga v odstotkih: $93{,}32\,\%$.
 ~ 43,32 | To je Majin odgovor. $\Phi(1{,}5)$ šteje le baterije med $20$ in $23\,\mathrm{h}$; pozabila je prišteti levo polovico.
@@ -416,7 +416,7 @@ Pri izdelkih, ki jih tovarna dela v velikih količinah (trajanje baterije, masa 
 + Mediana.
 - Variacijski razmik.
 ~ Razmik meri razpršenost (največji minus najmanjši), ne tipične vrednosti.
-> Mediana gleda le vrstni red, zato je osamelci ne premaknejo; polovica uporabnikov porabi manj od nje.
+> Mediana gleda le vrstni red, zato je osamelci ne premaknejo; vsaj polovica uporabnikov porabi toliko kot mediana ali manj.
 
 :::simboli
 \bar x | aritmetična sredina | \bar x = \frac{x_1 + \dots + x_N}{N} | | povprečje podatkov

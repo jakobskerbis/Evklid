@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/doloceni-integral.md
-sha256: 2f9c79618c8f13ebb55b6bb617841626d13f3c033f65e3a50b1892c72433feb6
+sha256: e5c58ad519adc8d33c097b7e5756f1af4538f7e4b4e07ed9382a3f507c380bc3
 Model: enote so izpuščene (pretvorba 1 L = 1000 cm³ je deljenje s 1000; »m/s · s = m« je račun s poljubnima enotama m in
 s ≠ 0). Določeni integral je Mathlibov (Lebesgueov) `∫ x in a..b, f x`. Ploščina lika je ploščinska mera množice v ravnini
 (`ploscina`), lik med grafoma je `regionBetween f g`, lik med grafom f in osjo x je `lik f a b` (brez robov, ki imajo
@@ -72,17 +72,19 @@ def vrtenina (f : ℝ → ℝ) (a b : ℝ) : Set (ℝ × ℂ) := {p | p.1 ∈ Se
 /-- Prostornina telesa (mera). -/
 noncomputable def prostornina (S : Set (ℝ × ℂ)) : ℝ := (MeasureTheory.volume S).toReal
 
-/-- Formula in povzetek: zvezna f ima primitivno funkcijo in za vsako primitivno funkcijo F je ∫ₐᵇ f(x) dx = F(b) − F(a).
+/-- Formula in povzetek: na ℝ zvezna f ima primitivno funkcijo; če je f zvezna le na [a, b] in F tam njena primitivna
+funkcija, je ∫ₐᵇ f(x) dx = F(b) − F(a).
 trditev: MAT-SS-4/doloceni-integral#newton-leibniz-povzetek
 besedilo: »$\int_a^b f(x)\,dx = F(b) - F(a)$« -/
-theorem newton_leibniz_povzetek (f : ℝ → ℝ) (hf : Continuous f) : (∃ F : ℝ → ℝ, ∀ x, HasDerivAt F (f x) x) ∧
-    ∀ F : ℝ → ℝ, (∀ x, HasDerivAt F (f x) x) → ∀ a b, ∫ x in a..b, f x = F b - F a :=
-  ⟨⟨fun u => ∫ t in (0:ℝ)..u, f t, fun x => (hf.integral_hasStrictDerivAt 0 x).hasDerivAt⟩,
-    fun F hF a b => nl f F a b hF hf⟩
-example := (newton_leibniz_povzetek (fun x => 2 * x) (by fun_prop)).2 (fun x => x ^ 2)
-  (fun x => by simpa using hasDerivAt_pow 2 x)
+theorem newton_leibniz_povzetek (f : ℝ → ℝ) : (Continuous f → ∃ F : ℝ → ℝ, ∀ x, HasDerivAt F (f x) x) ∧
+    ∀ (a b : ℝ) (F : ℝ → ℝ), ContinuousOn f (Set.uIcc a b) → (∀ x ∈ Set.uIcc a b, HasDerivAt F (f x) x) →
+      ∫ x in a..b, f x = F b - F a :=
+  ⟨fun hf => ⟨fun u => ∫ t in (0:ℝ)..u, f t, fun x => (hf.integral_hasStrictDerivAt 0 x).hasDerivAt⟩,
+    fun a b F hf hF => newton_leibniz f F a b hf hF⟩
+example := And.intro ((newton_leibniz_povzetek (fun x => 2 * x)).1 (by fun_prop)) ((newton_leibniz_povzetek (fun x => 2 * x)).2
+  0 1 (fun x => x ^ 2) (by fun_prop) (fun x _ => by simpa using hasDerivAt_pow 2 x))
 
-/-- Povzetek: pot je integral hitrosti; če je s(t) lega in s' = v (v zvezna), je s(t₂) − s(t₁) = ∫ v(t) dt.
+/-- Povzetek: če je s(t) lega in s' = v (v zvezna), je s(t₂) − s(t₁) = ∫ v(t) dt; pri v ≥ 0 je to prevožena pot, sicer premik.
 trditev: MAT-SS-4/doloceni-integral#pot
 besedilo: »$$s = \int_{t_1}^{t_2} v(t)\,dt$$« -/
 theorem pot (s v : ℝ → ℝ) (hs : ∀ t, HasDerivAt s (v t) t) (hv : Continuous v) (t₁ t₂ : ℝ) :
@@ -766,9 +768,12 @@ example := And.intro (primer3_korak5.1 (-1) (by norm_num)) (primer3_korak5.2.1 1
 trditev: MAT-SS-4/doloceni-integral#primer3-korak6
 besedilo: »c) $\int_{-1}^{0} (-x)\,dx = -\frac{x^2}{2}\Big|_{-1}^{0} = 0 + \frac{1}{2} = \frac{1}{2}$ in $\int_0^2 x\,dx = \frac{x^2}{2}\Big|_0^2 = 2$.« -/
 theorem primer3_korak6 : (∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 2 / 2) x x) ∧
+    (∀ x : ℝ, HasDerivAt (fun x : ℝ => -(x ^ 2 / 2)) (-x) x) ∧
     ∫ x in (-1:ℝ)..0, -x = -(0 ^ 2 / 2) - -((-1) ^ 2 / 2) ∧ -((0:ℝ) ^ 2 / 2) - -((-1) ^ 2 / 2) = 0 + 1 / 2 ∧
     (0:ℝ) + 1 / 2 = 1 / 2 ∧ ∫ x in (0:ℝ)..2, x = 2 ^ 2 / 2 - 0 ^ 2 / 2 ∧ (2:ℝ) ^ 2 / 2 - 0 ^ 2 / 2 = 2 := by
-  refine ⟨fun x => ((hasDerivAt_pow 2 x).div_const 2).congr_deriv (by odv), ?_, by norm_num, by norm_num, ?_, by norm_num⟩
+  have h : ∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 2 / 2) x x :=
+    fun x => ((hasDerivAt_pow 2 x).div_const 2).congr_deriv (by odv)
+  refine ⟨h, fun x => (h x).neg, ?_, by norm_num, by norm_num, ?_, by norm_num⟩
   · rw [primer3c.2.1]; norm_num
   · rw [primer3c.2.2.1]; norm_num
 
@@ -1284,13 +1289,19 @@ theorem kviz1_povprecna (v : ℝ → ℝ) (w : ℝ) :
 example := (kviz1_povprecna (fun _ => 1) 1).2.1 (by norm_num)
 example := (kviz1_povprecna (fun _ => 1) 1).2.2 6 2 two_ne_zero
 
-/-- Preveri se, vprašanje 1, tretji napačni odgovor: kjer hitrost v znotraj intervala doseže največjo vrednost, je v' = 0.
+/-- Preveri se, vprašanje 1, tretji napačni odgovor: kjer hitrost v na [0, 60] doseže največjo vrednost, je krajišče ali pa je v' = 0.
 trditev: MAT-SS-4/doloceni-integral#kviz1-najvecja
-besedilo: »Največjo hitrost bi poiskal z odvodom ($v' = 0$« -/
-theorem kviz1_najvecja (v : ℝ → ℝ) (t a : ℝ) (ht : t ∈ Set.Ioo (0:ℝ) 60) (hm : ∀ u ∈ Set.Icc (0:ℝ) 60, v u ≤ v t)
-    (hv : HasDerivAt v a t) : a = 0 :=
-  IsLocalMax.hasDerivAt_eq_zero (Filter.mem_of_superset (Icc_mem_nhds ht.1 ht.2) hm) hv
-example := kviz1_najvecja (fun _ => 1) 1 0 (by norm_num) (fun _ _ => le_rfl) (hasDerivAt_const _ _)
+besedilo: »Največjo hitrost bi poiskal z odvodom ($v' = 0$) in pregledom krajišč.« -/
+theorem kviz1_najvecja (v : ℝ → ℝ) (t a : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 60) (hm : ∀ u ∈ Set.Icc (0:ℝ) 60, v u ≤ v t)
+    (hv : t ∈ Set.Ioo (0:ℝ) 60 → HasDerivAt v a t) : t = 0 ∨ t = 60 ∨ a = 0 := by
+  rcases ht.1.eq_or_lt with h | h
+  · exact Or.inl h.symm
+  rcases ht.2.eq_or_lt with g | g
+  · exact Or.inr (Or.inl g)
+  exact Or.inr (Or.inr (IsLocalMax.hasDerivAt_eq_zero (Filter.mem_of_superset (Icc_mem_nhds h g) hm) (hv ⟨h, g⟩)))
+example := kviz1_najvecja (fun t => -(t - 1) ^ 2) 1 0 (by norm_num) (fun u _ => by nlinarith [sq_nonneg (u - 1)])
+  (fun _ => HasDerivAt.congr_deriv (f := fun t : ℝ => -(t - 1) ^ 2)
+    (((hasDerivAt_id' (1:ℝ)).sub_const 1).pow 2).neg (by norm_num))
 
 /-- Preveri se, vprašanje 1: za hitrost v ≥ 0 je ∫₀⁶⁰ v dt ploščina lika pod grafom in prevožena pot s(60) − s(0);
 enota je (m/s) · s = m.

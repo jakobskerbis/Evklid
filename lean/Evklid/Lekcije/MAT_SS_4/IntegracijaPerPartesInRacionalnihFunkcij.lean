@@ -1,17 +1,20 @@
 /-
 vir: content/lessons/MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij.md
-sha256: a5b24a7401d1c4d8f1ac15a0a86d7d842497b40ecdd41aab3b41250da6c20d72
+sha256: 9136525ad09564d9d217f0d6fe62e82144017e3e280116a576e960e740f421a8
 Model: nedoločeni integral ∫ f(x) dx na množici I je množica VSEH funkcij z odvodom f na I (`nedoloceni I f`); »= F(x) + C«
 pomeni, da so to natanko funkcije F + C (na ℝ ali na odprtem intervalu brez ničel imenovalca), »∫ f dx = w − ∫ g dx« pa,
 da je množica primitivnih funkcij za f enaka množici {w − G : G primitivna za g}. dt = `dif t x dx` je diferencial
-(`fderiv`). Konstanta C velja na vsakem intervalu brez ničle imenovalca posebej. Koti so v radianih (46° = 46π/180), enota
+(`fderiv`). Kjer izrek uporablja `nedoloceni`, je dokazano, da so to natanko funkcije F + C; kjer je zapisan
+le `HasDerivAt (F + C)`, je dokazano, da je vsaka F + C primitivna, obratno pa sledi iz `druzina_na`. Konstanta C velja na
+vsakem intervalu brez ničle imenovalca posebej. Koti so v radianih (46° = 46π/180), enota
 cm je izpuščena.
 Ni v Leanu: zgodovina v uvodu (Mercator, Wright, Barrow) in zgodba »Drugače: Kot zgodba« (dokazani so le odvodi in koraki, ki
 jih opisuje); simulacija »Družina primitivnih funkcij«; nasveti, kako izbrati u (»novi integral je lažji/težji« ni
 matematična trditev; dokazana je enakost pri obeh izbirah); Primer 3: formula za dolžino loka R · φ (uporabljena kot
 definicija), zemljevid in »Grenlandija je videti večja«; besedila nalog in vprašanja, tudi tabela korakov v vprašanju 5 (njeni
 koraki so preverjeni v `kviz5`); Preveri se, vprašanje 1 (vrstni red korakov) in vprašanje 4 (katera izbira u je smiselna) ter
-pri vprašanju 2 trditev, da ∫ x² cos x dx zahteva dva koraka; točkovanje maturitetnih nalog.
+pri vprašanju 2 trditev, da ∫ x² cos x dx zahteva dva koraka; da nastavek s parcialnimi ulomki pri stopnji števca ≥ stopnji
+imenovalca nikoli ne uspe (dokazano le za (x² + 1)/(x² − 1)); točkovanje maturitetnih nalog.
 -/
 module
 
@@ -471,7 +474,7 @@ example := minus_zamenjava 1 0 1 (by norm_num)
 
 /-- Povzetek in ponovitev: na vsakem odprtem intervalu brez točke a so primitivne funkcije za k/(x − a) natanko k ln|x − a| + C.
 trditev: MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij#k-ulomek-druzina
-besedilo: »$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$« -/
+besedilo: »$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ na intervalu, ki ne vsebuje $a$« -/
 theorem k_ulomek_druzina (k a : ℝ) {I : Set ℝ} (hI : IsOpen I) (hp : IsPreconnected I) (ha : a ∉ I)
     (G : ℝ → ℝ) : G ∈ nedoloceni I (fun x => k / (x - a)) ↔ ∃ C, ∀ x ∈ I, G x = k * log |x - a| + C :=
   druzina_na hI hp (fun x hx => (tabela_ulomkov k a x (fun h => ha (by rwa [← sub_eq_zero.1 h]))).1) G
@@ -1277,9 +1280,20 @@ theorem ustno2 (A B : ℝ) :
     rw [show 1 / (x * (x + 1)) = 1 / x - 1 / (x + 1) by field_simp; ring]
     exact ((hl.sub (d_log_add 1 x h2)).add_const C).congr_deriv (by odv)
 
+/-- Ustno vprašanje 2: pri različnih faktorjih x − a in x − b ter števcu stopnje manj kot 2 (px + q) razcep na parcialna ulomka
+vedno obstaja: A = (pa + q)/(a − b), B = −(pb + q)/(a − b).
+trditev: MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij#razcep-splosno
+besedilo: »če sta to različna faktorja $x - a$ in $x - b$, ulomek zapišemo kot vsoto parcialnih ulomkov $\frac{A}{x - a} + \frac{B}{x - b}$« -/
+theorem razcep_splosno (a b p q : ℝ) (hab : a ≠ b) : ∃ A B : ℝ, ∀ x : ℝ, x - a ≠ 0 → x - b ≠ 0 →
+    (p * x + q) / ((x - a) * (x - b)) = A / (x - a) + B / (x - b) := by
+  have h : a - b ≠ 0 := sub_ne_zero.2 hab
+  refine ⟨(p * a + q) / (a - b), -(p * b + q) / (a - b), fun x h1 h2 => ?_⟩
+  field_simp; ring
+example := razcep_splosno 1 (-2) 1 5 (by norm_num)
+
 /-- Drugače, kot zgodba (matematični del): pri ∫ x² eˣ dx sta potrebna dva koraka per partes, pri katerih x² postane 2x in nato 2.
 trditev: MAT-SS-4/integracija-per-partes-in-racionalnih-funkcij#zgodba-menjave
-besedilo: »Pri $\int x\,e^x\,dx$ menjalnica vzame $x$ in vrne $1$; z $e^x$ ni težav, saj se pri integriranju ne spremeni. Nov bankovec $\int e^x\,dx$ sprejmejo povsod. Pri $\int x^2« -/
+besedilo: »mora menjati dvakrat: $x^2$ postane $2x$, nato $2$« -/
 theorem zgodba_menjave : (∀ x : ℝ, HasDerivAt (fun x => x ^ 2) (2 * x) x ∧ HasDerivAt (fun x => 2 * x) 2 x) ∧
     nedoloceni Set.univ (fun x => x ^ 2 * exp x) =
       (fun (G : ℝ → ℝ) (x : ℝ) => x ^ 2 * exp x - G x) '' nedoloceni Set.univ (fun x => 2 * x * exp x) ∧

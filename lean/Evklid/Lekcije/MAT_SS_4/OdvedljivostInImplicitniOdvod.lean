@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/odvedljivost-in-implicitni-odvod.md
-sha256: 0e667799f871b76ead1207d97f6a552c81e1981dc18cc38b5f2ee97cf9ffe0f6
+sha256: 18e44b7361830796b244982bb9e6562e7002fa92176316c90c0c5b54a280be6e
 Model: ∛x je `koren3` (za x < 0 je −∛(−x)), edino realno število s kubom x. »Smerni koeficient z leve/z desne« je
 odvod glede na (−∞, a] oziroma [a, ∞) (`HasDerivWithinAt`). »y je implicitno podana« pomeni: y je v x₀ odvedljiva
 in enačba krivulje velja za (x, y(x)) za vse x blizu x₀. »Navpična tangenta« na krožnico ali K pomeni: navpična
@@ -568,7 +568,7 @@ theorem primer2_tocka : (4:ℝ) ^ 2 / 25 + 1.8 ^ 2 / 9 = 16 / 25 + 3.24 / 9 ∧ 
 /-- Primer 2 (višja raven): če je y odvedljiva v x₀ in blizu x₀ velja x²/25 + y²/9 = 1, je
 2x/25 + 2y y'/9 = 0 in za y ≠ 0 y' = −9x/(25y).
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#elipsa-implicitno
-besedilo: »Odvajamo: $\frac{2x}{25} + \frac{2y y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$.« -/
+besedilo: »Odvajamo: $\frac{2x}{25} + \frac{2y y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$ (za $y \ne 0$).« -/
 theorem elipsa_implicitno {y : ℝ → ℝ} {x₀ y' : ℝ} (hy : HasDerivAt y y' x₀)
     (he : ∀ᶠ x in 𝓝 x₀, x ^ 2 / 25 + y x ^ 2 / 9 = 1) :
     2 * x₀ / 25 + 2 * y x₀ * y' / 9 = 0 ∧ (y x₀ ≠ 0 → y' = -(9 * x₀) / (25 * y x₀)) := by
@@ -610,7 +610,7 @@ theorem primer2_tangenta (x y : ℝ) : y - 1.8 = -0.8 * (x - 4) ↔ y = -0.8 * x
 /-- Primer 2, koraki 1, 3, 4: T(4; 1,8) leži na elipsi (16/25 + 3,24/9 = 0,64 + 0,36 = 1),
 k = −(9 · 4)/(25 · 1,8) = −36/45 = −0,8, tangenta y − 1,8 = −0,8(x − 4) je y = −0,8x + 5.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer2
-besedilo: »Točka leži na elipsi: $\frac{16}{25} + \frac{3{,}24}{9} = 0{,}64 + 0{,}36 = 1$. 2. Odvajamo: $\frac{2x}{25} + \frac{2y\,y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$. 3. Vstavimo $T$: $k = -\frac{9 \cdot 4}{25 \cdot 1{,}8} = -\frac{36}{45} = -0{,}8$. 4. Tangenta: $y - 1{,}8 = -0{,}8(x - 4)$, torej $y = -0{,}8x + 5$.« -/
+besedilo: »Točka leži na elipsi: $\frac{16}{25} + \frac{3{,}24}{9} = 0{,}64 + 0{,}36 = 1$. 2. Odvajamo: $\frac{2x}{25} + \frac{2y\,y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$ (za $y \ne 0$). 3. Vstavimo $T$: $k = -\frac{9 \cdot 4}{25 \cdot 1{,}8} = -\frac{36}{45} = -0{,}8$. 4. Tangenta: $y - 1{,}8 = -0{,}8(x - 4)$, torej $y = -0{,}8x + 5$.« -/
 theorem primer2 (x y : ℝ) :
     (1.8:ℝ) ^ 2 = 3.24 ∧ (16:ℝ) / 25 + 3.24 / 9 = 0.64 + 0.36 ∧ (0.64:ℝ) + 0.36 = 1 ∧
     -(9 * 4 : ℝ) / (25 * 1.8) = -36 / 45 ∧ (-36:ℝ) / 45 = -0.8 ∧
@@ -691,12 +691,16 @@ theorem primer3_resitvi (x y : ℝ) : (x ^ 2 = 225 ∧ y = -(4 / 3) * x) ↔ (x 
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp (h1.trans (by norm_num : (225:ℝ) = 15 ^ 2)) with rfl | rfl <;> norm_num
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 
-/-- Primer 3, korak 5: premica z naklonom 3/4 skozi (15, −20) je y = 3/4 x − 125/4, skozi (−15, 20) y = 3/4 x + 125/4.
+/-- Primer 3, korak 5: premica z naklonom 3/4 skozi (15, −20) je y = 3/4 x − 125/4, skozi (−15, 20) y = 3/4 x + 125/4; vsaka ima s krožnico le to skupno točko.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer3-premici
 besedilo: »Tangenti: skozi $(15, -20)$ je $y = \frac{3}{4}x - \frac{125}{4}$, skozi $(-15, 20)$ je $y = \frac{3}{4}x + \frac{125}{4}$.« -/
 theorem primer3_premici (x y : ℝ) : (y - (-20) = 3 / 4 * (x - 15) ↔ y = 3 / 4 * x - 125 / 4) ∧
-    (y - 20 = 3 / 4 * (x - (-15)) ↔ y = 3 / 4 * x + 125 / 4) := by
-  constructor <;> constructor <;> intro h <;> linarith
+    (y - 20 = 3 / 4 * (x - (-15)) ↔ y = 3 / 4 * x + 125 / 4) ∧
+    ∀ x : ℝ, (x ^ 2 + (3 / 4 * x - 125 / 4) ^ 2 = 625 ↔ x = 15) ∧ (x ^ 2 + (3 / 4 * x + 125 / 4) ^ 2 = 625 ↔ x = -15) := by
+  refine ⟨by constructor <;> intro h <;> linarith, by constructor <;> intro h <;> linarith, fun x =>
+    ⟨⟨fun h => ?_, by rintro rfl; norm_num⟩, ⟨fun h => ?_, by rintro rfl; norm_num⟩⟩⟩
+  · linarith [pow_eq_zero_iff two_ne_zero |>.mp (show (x - 15) ^ 2 = 0 by nlinarith)]
+  · linarith [pow_eq_zero_iff two_ne_zero |>.mp (show (x + 15) ^ 2 = 0 by nlinarith)]
 
 /-- Primer 3, korak 6: premica y = 3/4 x − 125/4 ima v x = 15 vrednost (45 − 125)/4 = −20.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer3-preizkus
@@ -734,7 +738,7 @@ theorem primer4_tocka : (1:ℝ) ^ 2 + 1 * 2 + 2 ^ 2 = 1 + 2 + 4 ∧ (1:ℝ) + 2 
 /-- Primer 4 (višja raven): če je y odvedljiva v x₀ in blizu x₀ velja x² + xy + y² = 7, je
 2x + y + x y' + 2y y' = 0, torej y'(x + 2y) = −(2x + y) in za x + 2y ≠ 0 y' = −(2x + y)/(x + 2y).
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer4-implicitno
-besedilo: »Odvajamo: $2x + y + x\,y' + 2y\,y' = 0$. 3. Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$.« -/
+besedilo: »Odvajamo: $2x + y + x\,y' + 2y\,y' = 0$. 3. Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$ (za $x + 2y \ne 0$).« -/
 theorem primer4_implicitno {y : ℝ → ℝ} {x₀ y' : ℝ} (hy : HasDerivAt y y' x₀)
     (he : ∀ᶠ x in 𝓝 x₀, x ^ 2 + x * y x + y x ^ 2 = 7) :
     2 * x₀ + y x₀ + x₀ * y' + 2 * y x₀ * y' = 0 ∧ y' * (x₀ + 2 * y x₀) = -(2 * x₀ + y x₀) ∧
@@ -773,7 +777,7 @@ example : True :=
 
 /-- Primer 4, korak 3: 2x + y + x y' + 2y y' = 0 je enakovredno y'(x + 2y) = −(2x + y), za x + 2y ≠ 0 pa y' = −(2x + y)/(x + 2y).
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#primer4-izrazi
-besedilo: »Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$.« -/
+besedilo: »Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$ (za $x + 2y \ne 0$).« -/
 theorem primer4_izrazi (x y y' : ℝ) : (2 * x + y + x * y' + 2 * y * y' = 0 ↔ y' * (x + 2 * y) = -(2 * x + y)) ∧
     (x + 2 * y ≠ 0 → (y' * (x + 2 * y) = -(2 * x + y) ↔ y' = -((2 * x + y) / (x + 2 * y)))) := by
   refine ⟨by constructor <;> intro h <;> linarith, fun h => ?_⟩
@@ -962,7 +966,7 @@ theorem matura1 (x : ℝ) :
   · exact ((by fun_prop : DifferentiableAt ℝ (fun x : ℝ => x + 1) x).abs fun h => h1 (by linarith)).add
       ((by fun_prop : DifferentiableAt ℝ (fun x : ℝ => x - 2) x).abs fun h => h2 (by linarith))
 
-/-- Naloga 1, korak 3: f(−1) = f(2) = 3; smerna koeficienta z leve in z desne sta v −1 −2 in 0, v 2 pa 0 in 2, odvoda tam ni; v vseh drugih točkah odvod obstaja.
+/-- Naloga 1, korak 3: f(−1) = f(2) = 3; smerna koeficienta z leve in z desne sta v −1 −2 in 0, v 2 pa 0 in 2, odvoda tam ni; v okolici vsake druge točke je f enaka premici kx + n in odvod obstaja.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#matura1-vogala
 besedilo: »V točkah $(-1, 3)$ in $(2, 3)$ ima graf vogal: v $x = -1$ se smerni koeficient spremeni z $-2$ na $0$, v $x = 2$ pa z $0$ na $2$. Tam tangente ni in odvod ne obstaja; drugod je graf del premice in odvod obstaja.« -/
 theorem matura1_vogala : (|(-1:ℝ) + 1| + |(-1:ℝ) - 2| = 3 ∧ |(2:ℝ) + 1| + |(2:ℝ) - 2| = 3) ∧
@@ -970,9 +974,15 @@ theorem matura1_vogala : (|(-1:ℝ) + 1| + |(-1:ℝ) - 2| = 3 ∧ |(2:ℝ) + 1| 
       HasDerivWithinAt (fun x : ℝ => |x + 1| + |x - 2|) 0 (Ici (-1)) (-1)) ∧
     (HasDerivWithinAt (fun x : ℝ => |x + 1| + |x - 2|) 0 (Iic 2) 2 ∧ HasDerivWithinAt (fun x : ℝ => |x + 1| + |x - 2|) 2 (Ici 2) 2) ∧
     ¬ DifferentiableAt ℝ (fun x : ℝ => |x + 1| + |x - 2|) (-1) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => |x + 1| + |x - 2|) 2 ∧
-    ∀ x : ℝ, x ≠ -1 → x ≠ 2 → DifferentiableAt ℝ (fun x : ℝ => |x + 1| + |x - 2|) x := by
-  exact ⟨by norm_num [abs_of_neg], matura1_strani.1, matura1_strani.2, fun h => ((matura1 _).mp h).1 rfl,
-    fun h => ((matura1 _).mp h).2 rfl, fun x h1 h2 => (matura1 x).mpr ⟨h1, h2⟩⟩
+    ∀ x : ℝ, x ≠ -1 → x ≠ 2 → DifferentiableAt ℝ (fun x : ℝ => |x + 1| + |x - 2|) x ∧
+      ∃ k n : ℝ, ∀ᶠ t in 𝓝 x, |t + 1| + |t - 2| = k * t + n := by
+  refine ⟨by norm_num [abs_of_neg], matura1_strani.1, matura1_strani.2, fun h => ((matura1 _).mp h).1 rfl,
+    fun h => ((matura1 _).mp h).2 rfl, fun x h1 h2 => ⟨(matura1 x).mpr ⟨h1, h2⟩, ?_⟩⟩
+  rcases lt_or_gt_of_ne h1 with h | h
+  · exact ⟨-2, 1, by filter_upwards [Iio_mem_nhds h] with t (ht : t < -1); linarith [((matura1_predpis t).1 ht).1]⟩
+  rcases lt_or_gt_of_ne h2 with g | g
+  · exact ⟨0, 3, by filter_upwards [Ioo_mem_nhds h g] with t ht; linarith [((matura1_predpis t).2.1 ht.1.le ht.2.le).1]⟩
+  · exact ⟨2, -1, by filter_upwards [Ioi_mem_nhds g] with t (ht : 2 < t); linarith [((matura1_predpis t).2.2 ht).1]⟩
 example := matura1_vogala.2.2.2.2.2 0 (by norm_num) (by norm_num)
 
 /-- Naloga 1, odgovor: množica točk, v katerih f ni odvedljiva, je {−1, 2}.
@@ -1103,7 +1113,7 @@ theorem matura2_odgovor : ContinuousAt (fun x : ℝ => (x + 1) * |x - 1|) 1 ∧
 /-- Naloga 3 a): če je y odvedljiva v x₀ in blizu x₀ velja x² − xy + y² = 12, je
 2x − y − x y' + 2y y' = 0, y'(2y − x) = y − 2x in za 2y − x ≠ 0 y' = (y − 2x)/(2y − x).
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#matura3a
-besedilo: »a) Obe strani odvajamo po $x$, pri tem je $(xy)' = y + x\,y'$ in $(y^2)' = 2y\,y'$: $2x - y - x\,y' + 2y\,y' = 0$. 2. a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$.« -/
+besedilo: »a) Obe strani odvajamo po $x$, pri tem je $(xy)' = y + x\,y'$ in $(y^2)' = 2y\,y'$: $2x - y - x\,y' + 2y\,y' = 0$. 2. a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$ (za $2y - x \ne 0$).« -/
 theorem matura3a {y : ℝ → ℝ} {x₀ y' : ℝ} (hy : HasDerivAt y y' x₀)
     (he : ∀ᶠ x in 𝓝 x₀, x ^ 2 - x * y x + y x ^ 2 = 12) :
     2 * x₀ - y x₀ - x₀ * y' + 2 * y x₀ * y' = 0 ∧ y' * (2 * y x₀ - x₀) = y x₀ - 2 * x₀ ∧
@@ -1145,7 +1155,7 @@ example : True :=
 
 /-- Naloga 3 a), korak 2: enačba iz koraka 1 je enakovredna y'(2y − x) = y − 2x, za 2y − x ≠ 0 pa y' = (y − 2x)/(2y − x).
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#matura3a-izrazi
-besedilo: »a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$.« -/
+besedilo: »a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$ (za $2y - x \ne 0$).« -/
 theorem matura3a_izrazi (x y y' : ℝ) : (2 * x - y - x * y' + 2 * y * y' = 0 ↔ y' * (2 * y - x) = y - 2 * x) ∧
     (2 * y - x ≠ 0 → (y' * (2 * y - x) = y - 2 * x ↔ y' = (y - 2 * x) / (2 * y - x))) :=
   ⟨by constructor <;> intro h <;> linarith, fun h => (eq_div_iff h).symm⟩
@@ -1170,11 +1180,17 @@ example : True :=
   have w := K_lok.choose_spec.choose_spec
   (fun _ => trivial) (matura3b_tangenta (hf := w.1) (h2 := w.2.1) (he := w.2.2) (x := 0) (y := 4))
 
-/-- Naloga 3 b), korak 5: normala je pravokotna na tangento z naklonom 1 (produkt naklonov −1), zato ima naklon −1; premica y − 2 = −(x + 2) je y = −x.
+/-- Naloga 3 b), korak 5: za implicitno podano f z f(−2) = 2 je normala pravokotna na tangento z naklonom f'(−2) = 1 (produkt naklonov −1), zato ima naklon −1; premica y − 2 = −(x + 2) je y = −x.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#matura3b-normala
 besedilo: »b) Normala ima smerni koeficient $-1$: $y - 2 = -(x + 2)$, torej $y = -x$.« -/
-theorem matura3b_normala (x y : ℝ) : (∀ m : ℝ, 1 * m = -1 ↔ m = -1) ∧ (y - 2 = -(x + 2) ↔ y = -x) :=
-  ⟨fun m => by rw [one_mul], by constructor <;> intro h <;> linarith⟩
+theorem matura3b_normala {f : ℝ → ℝ} {k : ℝ} (hf : HasDerivAt f k (-2)) (h2 : f (-2) = 2)
+    (he : ∀ᶠ x in 𝓝 (-2:ℝ), x ^ 2 - x * f x + f x ^ 2 = 12) (x y : ℝ) :
+    (∀ m : ℝ, k * m = -1 ↔ m = -1) ∧ (y - 2 = -(x + 2) ↔ y = -x) := by
+  have hk : k = 1 := (matura3b_tangenta hf h2 he 0 0).1.trans (by norm_num)
+  exact ⟨fun m => by rw [hk, one_mul], by constructor <;> intro h <;> linarith⟩
+example : True :=
+  have w := K_lok.choose_spec.choose_spec
+  (fun _ => trivial) (matura3b_normala (hf := w.1) (h2 := w.2.1) (he := w.2.2) (x := 0) (y := 0))
 
 /-- Naloga 3 b): A(−2, 2) leži na K (4 + 4 + 4 = 12), k = (2 + 4)/(4 + 2) = 1, tangenta y − 2 = x + 2 je
 y = x + 4, normala y − 2 = −(x + 2) je y = −x.
@@ -1271,24 +1287,27 @@ theorem matura3d_premica : {p : ℝ × ℝ | p.1 = 4} = {p | ∃ t : ℝ, p = (4
   · rintro ⟨t, h⟩
     simpa using congrArg Prod.fst h
 
-/-- Naloga 3, odgovor: y' = (y − 2x)/(2y − x) (2y − x ≠ 0); y = x + 4 ima s K skupno le točko A, normala y = −x gre skozi A in je pravokotna; y' = 0 na K natanko v (2, 4)
+/-- Naloga 3, odgovor: y' = (y − 2x)/(2y − x) (2y − x ≠ 0); v A je y' = 1, tangenta y = x + 4 ima s K skupno le točko A, normala y = −x gre skozi A in je pravokotna; y' = 0 na K natanko v (2, 4)
 in (−2, −4); x = 4 ima s K skupno le B.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#matura3-odgovor
 besedilo: »Odgovor: $y' = \frac{y - 2x}{2y - x}$; v $A$ je tangenta $y = x + 4$ in normala $y = -x$; vodoravna tangenta je v točkah $(2, 4)$ in $(-2, -4)$; tangenta v $B$ je navpična premica $x = 4$.« -/
 theorem matura3_odgovor : (∀ (y : ℝ → ℝ) (x₀ y' : ℝ), HasDerivAt y y' x₀ → (∀ᶠ x in 𝓝 x₀, x ^ 2 - x * y x + y x ^ 2 = 12) →
       2 * y x₀ - x₀ ≠ 0 → y' = (y x₀ - 2 * x₀) / (2 * y x₀ - x₀)) ∧
-    (∀ x : ℝ, x ^ 2 - x * (x + 4) + (x + 4) ^ 2 = 12 ↔ x = -2) ∧ ((2:ℝ) = -(-2) ∧ (1:ℝ) * (-1) = -1) ∧
+    (∀ x : ℝ, x ^ 2 - x * (x + 4) + (x + 4) ^ 2 = 12 ↔ x = -2) ∧ ((2:ℝ) = -(-2) ∧ ∀ (y : ℝ → ℝ) (y' : ℝ), HasDerivAt y y' (-2) → y (-2) = 2 →
+      (∀ᶠ x in 𝓝 (-2:ℝ), x ^ 2 - x * y x + y x ^ 2 = 12) → y' = 1 ∧ y' * (-1) = -1) ∧
     (∀ x y : ℝ, (x ^ 2 - x * y + y ^ 2 = 12 ∧ 2 * y - x ≠ 0 ∧ (y - 2 * x) / (2 * y - x) = 0) ↔ (x = 2 ∧ y = 4) ∨ (x = -2 ∧ y = -4)) ∧
     ∀ y : ℝ, (4:ℝ) ^ 2 - 4 * y + y ^ 2 = 12 ↔ y = 2 := by
-  refine ⟨fun y x₀ y' hy he h => (matura3a hy he).2.2 h, matura3b_dotik, by norm_num, fun x y => ?_,
+  refine ⟨fun y x₀ y' hy he h => (matura3a hy he).2.2 h, matura3b_dotik, ⟨by norm_num, fun y y' hy h2 he => ?_⟩, fun x y => ?_,
     matura3d.2.2.2.2⟩
+  · have k : y' = 1 := (matura3b_tangenta hy h2 he 0 0).1.trans (by norm_num)
+    exact ⟨k, by rw [k]; norm_num⟩
   rw [← matura3c x y]
   constructor
   · rintro ⟨h1, h2, h3⟩; exact ⟨h1, (matura3c_pogoj x y h2).1.mp h3, h2⟩
   · rintro ⟨h1, h2, h3⟩; exact ⟨h1, h3, (matura3c_pogoj x y h3).1.mpr h2⟩
 example : True :=
   have w := K_lok.choose_spec.choose_spec
-  (fun _ => trivial) (matura3_odgovor.1 _ _ _ w.1 w.2.2 (by rw [w.2.1]; norm_num))
+  (fun _ => trivial) (And.intro (matura3_odgovor.1 _ _ _ w.1 w.2.2 (by rw [w.2.1]; norm_num)) (matura3_odgovor.2.2.1.2 _ _ w.1 w.2.1 w.2.2))
 
 /-- Drugače, avto v krožišču: v točki (15, −20) krožnice x² + y² = 625 je y' = −15/(−20) = 3/4.
 trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#avto-v-kroziscu
@@ -1421,6 +1440,27 @@ besedilo: »Graf je simetričen: vogal je pri $x = 2$ in tudi pri $x = -2$.« -/
 theorem kviz2_simetrija : (∀ x : ℝ, |(-x) ^ 2 - 4| = |x ^ 2 - 4|) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => |x ^ 2 - 4|) 2 ∧
     ¬ DifferentiableAt ℝ (fun x : ℝ => |x ^ 2 - 4|) (-2) :=
   ⟨fun x => by rw [neg_sq], fun h => ((kviz2.2.1 2).mp h).1 rfl, fun h => ((kviz2.2.1 (-2)).mp h).2 rfl⟩
+
+/-- Preveri se 3: če sta limiti f v a z leve in z desne različni (skok), je vsaj z ene strani limita različna od f(a);
+tam razlika f(a + h) − f(a) ne gre proti 0, diferenčni količnik pa po velikosti raste čez vse meje.
+trditev: MAT-SS-4/odvedljivost-in-implicitni-odvod#kviz3-neomejen
+besedilo: »Tudi pri vzporednih kosih $f(a + h) - f(a)$ ne gre proti $0$, zato diferenčni količnik z ene strani raste čez vse meje.« -/
+theorem kviz3_neomejen {f : ℝ → ℝ} {a L₁ L₂ : ℝ} (h₁ : Tendsto (fun h => f (a + h)) (𝓝[<] 0) (𝓝 L₁))
+    (h₂ : Tendsto (fun h => f (a + h)) (𝓝[>] 0) (𝓝 L₂)) (hs : L₁ ≠ L₂) :
+    (¬ Tendsto (fun h => f (a + h) - f a) (𝓝[<] 0) (𝓝 0) ∧ Tendsto (fun h => |(f (a + h) - f a) / h|) (𝓝[<] 0) atTop) ∨
+    (¬ Tendsto (fun h => f (a + h) - f a) (𝓝[>] 0) (𝓝 0) ∧ Tendsto (fun h => |(f (a + h) - f a) / h|) (𝓝[>] 0) atTop) := by
+  have key : ∀ (l : Filter ℝ) [l.NeBot] (L : ℝ), l ≤ 𝓝[≠] 0 → Tendsto (fun h => f (a + h)) l (𝓝 L) → L ≠ f a →
+      ¬ Tendsto (fun h => f (a + h) - f a) l (𝓝 0) ∧ Tendsto (fun h => |(f (a + h) - f a) / h|) l atTop := fun l _ L hl h hL => by
+    have d := h.sub_const (f a)
+    refine ⟨fun e => sub_ne_zero.mpr hL (tendsto_nhds_unique d e), ?_⟩
+    simp only [div_eq_mul_inv, abs_mul, abs_inv]
+    exact d.abs.pos_mul_atTop (abs_pos.mpr (sub_ne_zero.mpr hL)) (tendsto_inv_nhdsGT_zero.comp (tendsto_abs_nhdsNE_zero.mono_left hl))
+  by_cases h : L₁ = f a
+  · exact .inr (key _ L₂ (nhdsWithin_mono _ fun _ hx => ne_of_gt hx) h₂ fun e => hs (h.trans e.symm))
+  · exact .inl (key _ L₁ (nhdsWithin_mono _ fun _ hx => ne_of_lt hx) h₁ h)
+example := kviz3_neomejen (f := fun x : ℝ => if x ≤ 0 then 0 else 1) (a := 0) (L₁ := 0) (L₂ := 1)
+  (tendsto_const_nhds.congr' (by filter_upwards [self_mem_nhdsWithin] with h (hh : h < 0); simp [hh.le]))
+  (tendsto_const_nhds.congr' (by filter_upwards [self_mem_nhdsWithin] with h (hh : 0 < h); simp [hh])) zero_ne_one
 
 /-- Preveri se 4: |x − 2| je zvezna na (0, 5), v 2 pa ni odvedljiva; (x − 2)² je odvedljiva na (0, 5) in
 ima v 2 odvod 0.

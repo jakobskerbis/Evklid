@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/drugi-odvod-prevoj-in-konveksnost.md
-sha256: 5cbd4550920431b31e170a9fd3d758e57577fc1f7a46d4318b8542f6044e2f2b
+sha256: bdb200096305f5072e61cde900bad314a3925d89a7302fec33c5e7d46b386daf
 Model: »konveksna/konkavna na intervalu« je StrictConvexOn/StrictConcaveOn (stroga oblika); »graf nad/pod svojimi
 tangentami« je NadTangentami/PodTangentami (dokazano kot posledica); »prevoj« je Prevoj f x₀: tik levo od x₀ je f
 strogo konkavna in tik desno strogo konveksna ali obratno; »zamenja predznak« je ZamenjaPredznak (strogo: < 0 na eni,
@@ -700,7 +700,7 @@ theorem p3_d2 (t : ℝ) : HasDerivAt (fun t : ℝ => 12 * t - 3 * t ^ 2) (12 - 6
     (by push_cast; ring)
 /-- Primer 3, obrazec: v = h', pospešek h'' = p; če p v c zamenja predznak iz + v −, je v(c) največja hitrost na [a, b] in v c je prevoj grafa h.
 trditev: MAT-SS-4/drugi-odvod-prevoj-in-konveksnost#formula3
-besedilo: »$v(t) = h'(t)$, pospešek je $h''(t)$. Največja hitrost je tam, kjer $h''$ zamenja predznak iz $+$ v $-$: to je prevoj grafa $h$.« -/
+besedilo: »$v(t) = h'(t)$, pospešek je $h''(t)$. Če $h''$ na intervalu zamenja predznak samo enkrat, in sicer iz $+$ v $-$, je tam največja hitrost: to je prevoj grafa $h$.« -/
 theorem formula3 {h v p : ℝ → ℝ} {a b c : ℝ} (hd : Dvakrat h v p) (hac : a < c) (hcb : c < b)
     (hl : ∀ t ∈ Ioo a c, 0 < p t) (hr : ∀ t ∈ Ioo c b, p t < 0) : deriv h = v ∧ deriv^[2] h = p ∧ IsMaxOn v (Icc a b) c ∧ Prevoj h c := by
   have m := (poz hd (convex_Icc a c) (by rwa [interior_Icc])).1; have n := (neg hd (convex_Icc c b) (by rwa [interior_Icc])).1
@@ -1258,16 +1258,15 @@ pomozno -/
 theorem plus_minus {g : ℝ → ℝ} {a c : ℝ} (hd : HasDerivAt g c a) (ha : g a = 0) (hc : c < 0) : PlusMinus g a := by
   obtain ⟨δ, hδ, l, r⟩ := minus_plus hd.neg (by simp [ha]) (neg_pos.mpr hc)
   exact ⟨δ, hδ, fun x hx => by simpa using l x hx, fun x hx => by simpa using r x hx⟩
-/-- Ustno 3: f'(a) = 0, f''(a) > 0 ⇒ f' je tik levo od a negativen, tik desno pozitiven, v a je lokalni minimum; g'(b) = 0, g''(b) < 0 ⇒ g' gre iz + v −, v b je lokalni maksimum; x⁴, −x⁴, x³: test ne odloči.
+/-- Ustno 3: f'(a) = 0, f''(a) > 0 ⇒ f' je tik levo od a negativen, tik desno pozitiven, v a je lokalni minimum; g'(b) = 0, g''(b) < 0 ⇒ g' gre iz + v −, v b je lokalni maksimum; x⁴, −x⁴, x³ (v 0 sta oba odvoda 0): test ne odloči.
 trditev: MAT-SS-4/drugi-odvod-prevoj-in-konveksnost#ustno3
 besedilo: »Če je $f''(a) > 0$, je v $a$ lokalni minimum: $f'$ v $a$ narašča, zato je tik levo od $a$ negativen, tik desno pa pozitiven. Če je $f''(a) < 0$, je v $a$ lokalni maksimum, ker $f'$ tam preide iz pozitivnih v negativne vrednosti. Če je $f''(a) = 0$, test ne odloči: $x^4$, $-x^4$ in $x^3$ imajo v $0$ po vrsti minimum, maksimum in nobenega ekstrema« -/
 theorem ustno3 {f f₁ f₂ g g₁ g₂ : ℝ → ℝ} {a b : ℝ} (hf : Dvakrat f f₁ f₂) (ha : f₁ a = 0) (hp : 0 < f₂ a)
     (hg : Dvakrat g g₁ g₂) (hb : g₁ b = 0) (hn : g₂ b < 0) : IsLocalMin f a ∧ MinusPlus f₁ a ∧ IsLocalMax g b ∧ PlusMinus g₁ b ∧
-    (deriv^[2] (fun x : ℝ => x ^ 4) 0 = 0 ∧ IsLocalMin (fun x : ℝ => x ^ 4) 0) ∧
-    (deriv^[2] (fun x : ℝ => -x ^ 4) 0 = 0 ∧ IsLocalMax (fun x : ℝ => -x ^ 4) 0) ∧
-    (deriv^[2] (fun x : ℝ => x ^ 3) 0 = 0 ∧ ¬ IsLocalExtr (fun x : ℝ => x ^ 3) 0) :=
-  have n := povzetek_ne_odloci
-  ⟨test_minimum hf.1 hf.2 ha hp, minus_plus (hf.2 a) ha hp, test_maksimum hg.1 hg.2 hb hn, plus_minus (hg.2 b) hb hn, n.1.2, n.2.1.2, n.2.2.2⟩
+    (deriv (fun x : ℝ => x ^ 4) 0 = 0 ∧ deriv^[2] (fun x : ℝ => x ^ 4) 0 = 0 ∧ IsLocalMin (fun x : ℝ => x ^ 4) 0) ∧
+    (deriv (fun x : ℝ => -x ^ 4) 0 = 0 ∧ deriv^[2] (fun x : ℝ => -x ^ 4) 0 = 0 ∧ IsLocalMax (fun x : ℝ => -x ^ 4) 0) ∧
+    (deriv (fun x : ℝ => x ^ 3) 0 = 0 ∧ deriv^[2] (fun x : ℝ => x ^ 3) 0 = 0 ∧ ¬ IsLocalExtr (fun x : ℝ => x ^ 3) 0) :=
+  ⟨test_minimum hf.1 hf.2 ha hp, minus_plus (hf.2 a) ha hp, test_maksimum hg.1 hg.2 hb hn, plus_minus (hg.2 b) hb hn, povzetek_ne_odloci⟩
 example := ustno3 (a := 0) (b := 0) kv.1 (by norm_num) (by norm_num) kv.2 (by norm_num) (by norm_num)
 
 /-! ## Drugače in Preveri se -/

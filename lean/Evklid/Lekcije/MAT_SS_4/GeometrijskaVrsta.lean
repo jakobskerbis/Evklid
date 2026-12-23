@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/geometrijska-vrsta.md
-sha256: c87d97cf477bcc001064b99fa760e72438aac2651046ea7d083e1cc22a56afa2
+sha256: bfd9854153bc979392c5c3f80160e7b17143d7166fcf6dc663ec0c418d8bf74a
 Model: S a₁ q n = Sₙ = a₁ + a₁q + … + a₁qⁿ⁻¹; vsota vrste je limita teh delnih vsot. Decimalno število s števkami d₀, d₁, …
   za vejico je limita vsot ∑ dₖ/10ᵏ⁺¹ (`dec`). Enote (m, s) so izpuščene. Kjer lekcija pri »konvergira natanko tedaj, ko
   je |q| < 1« in »sicer divergira« pogoja a₁ ≠ 0 ne ponovi, ga ima izrek v predpostavki.
@@ -643,7 +643,7 @@ theorem napaka_dvojni : (List.range 3).map (fun k => (2 : ℝ) * 0.6 ^ k) = [2, 
 
 /-- Povzetek: vrsta z a₁ ≠ 0 konvergira natanko pri |q| < 1.
 trditev: MAT-SS-4/geometrijska-vrsta#povzetek-konvergira
-besedilo: »Konvergira natanko tedaj, ko je $|q| < 1$.« -/
+besedilo: »Pri $a_1 \ne 0$ konvergira natanko tedaj, ko je $|q| < 1$.« -/
 theorem povzetek_konvergira (a₁ q : ℝ) (ha : a₁ ≠ 0) :
     (|q| < 1 → ∃ L, Tendsto (S a₁ q) atTop (𝓝 L)) ∧ ((∃ L, Tendsto (S a₁ q) atTop (𝓝 L)) → |q| < 1) :=
   ⟨(konvergira_iff a₁ q ha).2, (konvergira_iff a₁ q ha).1⟩
@@ -916,6 +916,9 @@ theorem matura2a (x : ℝ) :
   simp only [S, sub_self]
   rw [sum_range_succ']
   simp
+/-- Predpostavke trditve `matura2a` se dajo izpolniti (x = 9/4 leži na (1, 3); pri x = 2 je S₃ = 3). -/
+example := (matura2a (9 / 4)).1.2 (by norm_num)
+example := (matura2a 2).2.2 3 (by norm_num)
 
 /-- Naloga 2 a), x = 2: členi po prvem so 0, vse delne vsote (n ≥ 1) so 3 in vsota je 3.
 trditev: MAT-SS-4/geometrijska-vrsta#matura2a-dva
@@ -998,6 +1001,9 @@ theorem matura2d :
     have h3 : 3 - x ≠ 0 := by linarith [hI.2]
     rw [eq_div_iff h3] at this
     linarith [hI.1]
+/-- Predpostavke trditve `matura2d` se dajo izpolniti (x = 2). -/
+example := matura2d.2.2.2.1 2 (by norm_num)
+example := (matura2d.1 0 (by norm_num)).2 rfl
 
 /-- Naloga 2, odgovor: vrsta konvergira ⇔ 1 < x < 3; pri x = 3/2 je vsota 2; vsota je 4 ⇔ x = 9/4; vsota ni 1 pri nobenem x.
 trditev: MAT-SS-4/geometrijska-vrsta#matura2-odgovor

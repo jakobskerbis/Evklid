@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/zaporedje-neodvisnih-poskusov.md
-sha256: 841c5450604e429da2262d68a720d48dbe163bcdef214e772bc1484f49c4a7e2
+sha256: 635ed39d316c396ebe61bad2816b230b061085e3725c36fb1b01c5324903fe03
 Model: izid n poskusov je `ω : Fin n → Bool` (true = uspeh); verjetnost poteka je produkt po poskusih (p za uspeh,
 1 − p za neuspeh), to je predpostavka o neodvisnosti in stalnem p. `Ver p E` je vsota verjetnosti potekov v dogodku E,
 `uspehi ω` je število uspehov. Iz tega je izpeljano: vsak poskus uspe z verjetnostjo p, različna poskusa sta neodvisna,

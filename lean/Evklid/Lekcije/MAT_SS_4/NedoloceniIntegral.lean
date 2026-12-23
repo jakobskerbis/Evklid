@@ -1,10 +1,12 @@
 /-
 vir: content/lessons/MAT-SS-4/nedoloceni-integral.md
-sha256: f325620a1940e71709eac1bac095dade8fef02d0017d3ad87e17542d5be5e858
+sha256: 85a73913e71df836814b49d772063f9b1b76595b2df1db8388b09fd3d0b82337
 Model: »primitivna funkcija« za f na množici I je F s `HasDerivAt F (f x) x` za vsak x ∈ I; »nedoločeni integral«
 ∫ f(x) dx na I je množica VSEH takih funkcij (`nedoloceni I f`), zapis »= F(x) + C« pa pomeni, da so na odprtem
 intervalu I to natanko funkcije F + C. Diferencial du = `dif u x dx` je linearni del spremembe (`fderiv`), zato je
-»du = g'(x) dx« izrek, ne dogovor. Pri 1/x velja ena konstanta C na vsakem intervalu brez ničle posebej
+»du = g'(x) dx« izrek, ne dogovor. Kjer izrek uporablja `nedoloceni`, je
+dokazano, da so to natanko funkcije F + C; kjer je zapisan le `HasDerivAt (F + C)`, je dokazano, da je vsaka F + C
+primitivna, obratno pa sledi iz `druzina_interval`. Pri 1/x velja ena konstanta C na vsakem intervalu brez ničle posebej
 (na ℝ∖{0} bi bili konstanti levo in desno lahko različni). Enote (mm, s, udarci, %) so izpuščene.
 Ni v Leanu: zgodbe v uvodu razen računa fade-ina in bobnarja; definicije pojmov (primitivna funkcija, integrand,
 integracijska konstanta; vrstica »Simboli«); besedila nalog in vprašanja; risba premaknjenih parabol in simulacija
@@ -332,9 +334,10 @@ trditev: MAT-SS-4/nedoloceni-integral#n-minus-1
 besedilo: »Ker bi v imenovalcu dobili $n + 1 = 0$.« -/
 theorem n_minus_1 : (-1 : ℝ) + 1 = 0 := by norm_num
 
-/-- Osnovni integrali: ∫ 1/x dx = ln|x| + C za x ≠ 0.
+/-- Osnovni integrali: pri x ≠ 0 je ln|x| + C primitivna funkcija za 1/x; da so na intervalu brez ničle to vse, pove
+`integral_1_x_druzina`.
 trditev: MAT-SS-4/nedoloceni-integral#integral-1-x
-besedilo: »| $\dfrac{1}{x}$ | $\ln\lvert x\rvert + C$ | $x \ne 0$ |« -/
+besedilo: »| $\dfrac{1}{x}$ | $\ln\lvert x\rvert + C$ | na intervalu brez $0$ |« -/
 theorem integral_1_x (C x : ℝ) (hx : x ≠ 0) : HasDerivAt (fun x : ℝ => log |x| + C) (1 / x) x := by
   simpa using (hasDerivAt_log hx).add_const C
 
@@ -348,7 +351,7 @@ example :=
 
 /-- Ponovitev, tretja formula: na vsakem odprtem intervalu brez ničle so primitivne funkcije za 1/x natanko ln|x| + C.
 trditev: MAT-SS-4/nedoloceni-integral#integral-1-x-druzina
-besedilo: »$\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$« -/
+besedilo: »$\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ na intervalu, ki ne vsebuje $0$« -/
 theorem integral_1_x_druzina {I : Set ℝ} (hI : IsOpen I) (hp : IsPreconnected I) (h0 : (0:ℝ) ∉ I)
     (G : ℝ → ℝ) : G ∈ nedoloceni I (fun x => 1 / x) ↔ ∃ C, ∀ x ∈ I, G x = log |x| + C :=
   druzina_interval hI hp
@@ -1075,18 +1078,23 @@ theorem matura3c (C x : ℝ) : HasDerivAt (fun x => sin x ^ 3 / 3 + C) (sin x ^ 
   convert this using 1; simp; ring
 
 /-- Matura, naloga 3 d), korak 6: odvod imenovalca x² + 3x + 5 je števec 2x + 3, zato je (2x + 3)/(x² + 3x + 5) dx = du/u in
-primitivna funkcija ln|u| + C (kjer u ≠ 0).
+primitivna funkcija ln|u| + C (kjer u ≠ 0); ker je u > 0 povsod, so to na ℝ vse.
 trditev: MAT-SS-4/nedoloceni-integral#matura3d-korak6
 besedilo: »d) Števec je odvod imenovalca: $u = x^2 + 3x + 5$, $du = (2x + 3)\,dx$, zato je integral enak $\int \dfrac{du}{u} = \ln\lvert u\rvert + C$.« -/
 theorem matura3d_korak6 (C x dx : ℝ) (hu : x ^ 2 + 3 * x + 5 ≠ 0) :
     HasDerivAt (fun x : ℝ => x ^ 2 + 3 * x + 5) (2 * x + 3) x ∧
     dif (fun x => x ^ 2 + 3 * x + 5) x dx = (2 * x + 3) * dx ∧
     (2 * x + 3) / (x ^ 2 + 3 * x + 5) * dx = dif (fun x => x ^ 2 + 3 * x + 5) x dx / (x ^ 2 + 3 * x + 5) ∧
-    HasDerivAt (fun x : ℝ => log |x ^ 2 + 3 * x + 5| + C) ((2 * x + 3) / (x ^ 2 + 3 * x + 5)) x := by
-  have h : HasDerivAt (fun x : ℝ => x ^ 2 + 3 * x + 5) (2 * x + 3) x :=
+    HasDerivAt (fun x : ℝ => log |x ^ 2 + 3 * x + 5| + C) ((2 * x + 3) / (x ^ 2 + 3 * x + 5)) x ∧
+    nedoloceni Set.univ (fun x => (2 * x + 3) / (x ^ 2 + 3 * x + 5)) =
+      Set.range (fun (C : ℝ) (x : ℝ) => log |x ^ 2 + 3 * x + 5| + C) := by
+  have h : ∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 2 + 3 * x + 5) (2 * x + 3) x := fun x =>
     (((tabela_x2 x).add ((hasDerivAt_id' x).const_mul (3:ℝ))).add_const 5).congr_deriv (by ring)
-  refine ⟨h, dif_eq h dx, by rw [dif_eq h dx]; ring, ?_⟩
-  simp only [log_abs]; exact (h.log hu).add_const C
+  have l : ∀ x : ℝ, x ^ 2 + 3 * x + 5 ≠ 0 →
+      HasDerivAt (fun x : ℝ => log |x ^ 2 + 3 * x + 5|) ((2 * x + 3) / (x ^ 2 + 3 * x + 5)) x := fun x hx => by
+    simp only [log_abs]; exact (h x).log hx
+  exact ⟨h x, dif_eq (h x) dx, by rw [dif_eq (h x) dx]; ring, (l x hu).add_const C,
+    druzina fun x => l x (by nlinarith [sq_nonneg (2 * x + 3)])⟩
 
 /-- Predpostavka trditve `matura3d_korak6` se da izpolniti (x = 0). -/
 example := matura3d_korak6 0 0 1 (by norm_num)
@@ -1197,6 +1205,36 @@ example :=
   have w : (1 : ℝ) ≠ 0 := one_ne_zero
   kviz4 (hx := w)
 
+/-- Preveri se, vprašanje 4, prvi napačni odgovor: 2x − 1/x² + C je odvod integranda x² + 1/x, ni pa njegova primitivna funkcija (pri x = 1).
+trditev: MAT-SS-4/nedoloceni-integral#kviz4-napacno-odvod
+besedilo: »To je odvod integranda, ne integral.« -/
+theorem kviz4_napacno_odvod :
+    (∀ x : ℝ, x ≠ 0 → HasDerivAt (fun x : ℝ => x ^ 2 + 1 / x) (2 * x - 1 / x ^ 2) x) ∧
+    ∀ C : ℝ, ¬ HasDerivAt (fun x : ℝ => 2 * x - 1 / x ^ 2 + C) (1 ^ 2 + 1 / 1) 1 := by
+  refine ⟨fun x hx => ?_, fun C h => ?_⟩
+  · have := (hasDerivAt_pow 2 x).add (hasDerivAt_inv hx)
+    simp only [one_div]
+    exact this.congr_deriv (by push_cast; ring)
+  · have g := (((hasDerivAt_id' (1:ℝ)).const_mul 2).sub ((hasDerivAt_pow 2 (1:ℝ)).inv (by norm_num))).add_const C
+    have g' : HasDerivAt (fun x : ℝ => 2 * x - 1 / x ^ 2 + C) 4 1 := by
+      simp only [one_div]; exact g.congr_deriv (by norm_num)
+    have := h.unique g'; norm_num at this
+example := kviz4_napacno_odvod.1 1 one_ne_zero
+
+/-- Preveri se, vprašanje 4, drugi napačni odgovor: odvod x³ + ln|x| + C je 3x² + 1/x, odvod x³ je 3x² in ne x² (pri x ≠ 0).
+trditev: MAT-SS-4/nedoloceni-integral#kviz4-napacno-x3
+besedilo: »Pri $x^2$ manjka deljenje z novim eksponentom $3$; preverba da $3x^2$ namesto $x^2$.« -/
+theorem kviz4_napacno_x3 : (∀ C x : ℝ, x ≠ 0 → HasDerivAt (fun x : ℝ => x ^ 3 + log |x| + C) (3 * x ^ 2 + 1 / x) x ∧
+    3 * x ^ 2 + 1 / x ≠ x ^ 2 + 1 / x) ∧ ∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 3 / 3) (x ^ 2) x := by
+  refine ⟨fun C x hx => ⟨?_, fun e => ?_⟩, fun x => ?_⟩
+  · have := ((hasDerivAt_pow 3 x).add (integral_1_x 0 x hx)).add_const C
+    simp only [add_zero] at this
+    exact this.congr_deriv (by push_cast; ring)
+  · have := pow_pos (abs_pos.2 hx) 2
+    rw [sq_abs] at this; linarith
+  · exact ((hasDerivAt_pow 3 x).div_const 3).congr_deriv (by push_cast; ring)
+example := kviz4_napacno_x3.1 0 1 one_ne_zero
+
 /-- Preveri se, vprašanje 5: N(t) = 80t + 10t² + C ima odvod 80 + 20t, iz N(0) = 0 je C = 0 in
 N(3) = 240 + 90 = 330 udarcev.
 trditev: MAT-SS-4/nedoloceni-integral#kviz5
@@ -1239,5 +1277,14 @@ besedilo: »To je tempo ob $t = 3$, torej hitrost, ne število udarcev.« -/
 theorem kviz5_napacno_140 : HasDerivAt (fun t : ℝ => 80 * t + 10 * t ^ 2 + 0) 140 3 ∧
     (80 : ℝ) + 20 * 3 = 140 ∧ (80 : ℝ) * 3 + 10 * 3 ^ 2 + 0 ≠ 140 :=
   ⟨(kviz5.1 0 3).congr_deriv (by norm_num), by norm_num, by norm_num⟩
+
+/-- Preveri se, vprašanje 5, napačni odgovor 420: toliko da končni tempo ves čas (140 · 3) in tudi 80t + 20t² brez deljenja z 2;
+pravi tempo je pred t = 3 ves čas manjši od 140, zato je pravo število 330 manjše.
+trditev: MAT-SS-4/nedoloceni-integral#kviz5-napacno-420
+besedilo: »To dobiš, če ves čas računaš s končnim tempom ($140 \cdot 3$) ali pri $20t$ pozabiš deliti z $2$. Tempo je na začetku manjši.« -/
+theorem kviz5_napacno_420 : (140 : ℝ) * 3 = 420 ∧ (80 : ℝ) * 3 + 20 * 3 ^ 2 = 420 ∧
+    (∀ t : ℝ, t < 3 → 80 + 20 * t < 140) ∧ (80 : ℝ) * 3 + 10 * 3 ^ 2 + 0 < 420 :=
+  ⟨by norm_num, by norm_num, fun t ht => by linarith, by norm_num⟩
+example := kviz5_napacno_420.2.2.1 0 (by norm_num)
 
 end Evklid.Lekcije.MAT_SS_4.NedoloceniIntegral

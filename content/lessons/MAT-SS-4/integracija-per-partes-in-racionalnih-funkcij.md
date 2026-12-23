@@ -59,7 +59,7 @@ Popravilo je **razcep na parcialne ulomke**. Imenovalec razcepimo, $x^2 - 1 = (x
 
 $$\frac{1}{x^2 - 1} = \frac{A}{x - 1} + \frac{B}{x + 1}$$
 
-Pomnožimo z $(x - 1)(x + 1)$ in dobimo $1 = A(x + 1) + B(x - 1)$. Pri $x = 1$ ostane $1 = 2A$, torej $A = \frac{1}{2}$. Pri $x = -1$ ostane $1 = -2B$, torej $B = -\frac{1}{2}$. Vsak parcialni ulomek integriramo v logaritem:
+Pomnožimo z $(x - 1)(x + 1)$ in dobimo $1 = A(x + 1) + B(x - 1)$. Pri $x = 1$ ostane $1 = 2A$, torej $A = \frac{1}{2}$. Pri $x = -1$ ostane $1 = -2B$, torej $B = -\frac{1}{2}$. Vsak parcialni ulomek integriramo v logaritem, na vsakem intervalu brez $1$ in $-1$ posebej:
 
 $$\int \frac{dx}{x^2 - 1} = \frac{1}{2} \ln\lvert x - 1\rvert - \frac{1}{2} \ln\lvert x + 1\rvert + C$$
 
@@ -219,7 +219,7 @@ $$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$$
 - $\int u\,v'\,dx = u\,v - \int u'\,v\,dx$ (priloga, višja raven)
 - $\int \ln x\,dx = x\ln x - x + C$ (na pamet)
 - Nastavek: $\frac{A}{x - a} + \frac{B}{x - b}$ (na pamet)
-- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ (na pamet)
+- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ na intervalu, ki ne vsebuje $a$ (na pamet)
 
 **Postopek**
 1. Per partes: za $u$ izberi polinom ali $\ln x$, za $v'$ pa $e^x$, $\sin x$, $\cos x$ ali $1$.

@@ -170,7 +170,7 @@ $$a_1 + a_1 q + a_1 q^2 + \dots$$
 $$S_n = a_1 \cdot \frac{1 - q^n}{1 - q}$$
 
 - Vrsta **konvergira**, če ima zaporedje $S_n$ limito.
-- Konvergira natanko tedaj, ko je $|q| < 1$.
+- Pri $a_1 \ne 0$ konvergira natanko tedaj, ko je $|q| < 1$.
 
 **Vsota** pri $|q| < 1$:
 

@@ -336,6 +336,8 @@ theorem def_limite (a : ℕ → ℝ) (L : ℝ) :
   · intro h ε hε
     obtain ⟨n₀, h0⟩ := h ε hε
     exact ⟨n₀ + 1, fun n hn => h0 n (by omega)⟩
+/-- Predpostavke trditve `def_limite` se dajo izpolniti (aₙ = 1/n, L = 0, ε = 0,1). -/
+example := (def_limite _ 0).1 lim_1_n 0.1 (by norm_num)
 
 /-- Razlaga 7: »zunaj poljubne okolice števila L je le končno mnogo členov« je enakovredno limiti.
 trditev: MAT-SS-4/zaporedja#def-limite-koncno
@@ -344,6 +346,8 @@ theorem def_limite_koncno (a : ℕ → ℝ) (L : ℝ) :
     Tendsto a atTop (𝓝 L) ↔ ∀ ε > 0, {n | ¬ |a n - L| < ε}.Finite := by
   rw [← Nat.cofinite_eq_atTop, Metric.tendsto_nhds]
   simp only [Real.dist_eq, eventually_cofinite]
+/-- Predpostavke trditve `def_limite_koncno` se dajo izpolniti (aₙ = 1/n, L = 0, ε = 0,1). -/
+example := (def_limite_koncno _ 0).1 lim_1_n 0.1 (by norm_num)
 
 /-- Razlaga 7 in pogoste napake: (−1)ⁿ je omejeno (−1 ≤ (−1)ⁿ ≤ 1), a divergentno.
 trditev: MAT-SS-4/zaporedja#minus1-divergira
@@ -401,6 +405,10 @@ theorem monotono_omejeno (a : ℕ → ℝ) :
     (Monotone a → BddAbove (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) ∧
     (Antitone a → BddBelow (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) :=
   ⟨fun hm hb => ⟨_, tendsto_atTop_ciSup hm hb⟩, fun hm hb => ⟨_, tendsto_atTop_ciInf hm hb⟩⟩
+/-- Predpostavke trditve `monotono_omejeno` se dajo izpolniti (aₙ = 1/(n + 1) pada in je navzdol omejeno z 0). -/
+example := (monotono_omejeno (fun n => 1 / ((n : ℝ) + 1))).2
+  (fun m n h => one_div_le_one_div_of_le (by positivity) (by gcongr))
+  ⟨0, by rintro _ ⟨n, rfl⟩; positivity⟩
 
 /-- »Bolj natančno«: limita je ena sama.
 trditev: MAT-SS-4/zaporedja#limita-enolicna
@@ -526,6 +534,8 @@ theorem primer2_limita :
       ((tendsto_const_nhds (x := (2 : ℝ))).add lim_1_n) (by norm_num)
     refine lim_od_1 e ?_
     convert t using 2; norm_num
+/-- Predpostavke trditve `primer2_limita` se dajo izpolniti (n = 3). -/
+example := primer2_limita.1 3 (by norm_num)
 
 /-- Primer 2, koraki 3–6: 100 − vₙ = (100(2n + 1) − 200n)/(2n + 1) = 100/(2n + 1) > 0;
 100/(2n + 1) < 1 ⇔ 2n + 1 > 100 ⇔ n > 49,5, za naravni n torej n ≥ 50; v₄₉ = 9800/99 ≈ 98,99
@@ -757,6 +767,8 @@ theorem primer4 :
   have := ((tendsto_const_nhds (x := (2 : ℝ))).sub lim_1_n).div
     ((tendsto_const_nhds (x := (1 : ℝ))).add t2) (by norm_num)
   convert this using 2; norm_num
+/-- Predpostavke trditve `primer4` se dajo izpolniti (n = 2). -/
+example := primer4.1 2 (by norm_num)
 
 /-- Primer 4, korak 2: po deljenju z n² je (2n² − n)/(n² + 3) = (2 − 1/n)/(1 + 3/n²) za vsak n ≥ 1.
 trditev: MAT-SS-4/zaporedja#primer4-deljenje
@@ -793,6 +805,8 @@ theorem napaka_dosezena : (∀ n : ℕ, 1 ≤ n → 1 / (n : ℝ) ≠ 0) ∧
     Tendsto (fun _ : ℕ => (5 : ℝ)) atTop (𝓝 5) :=
   ⟨fun n hn => by have : (0 : ℝ) < n := by exact_mod_cast hn
                   positivity, tendsto_const_nhds⟩
+/-- Predpostavke trditve `napaka_dosezena` se dajo izpolniti (n = 7). -/
+example := napaka_dosezena.1 7 (by norm_num)
 
 /-- Pogoste napake 4: (n − 3)² da 4, 1, 0, 1, 4, 9 (n = 1, …, 6), zato ni monotono: a₂ < a₁ (ni naraščajoče)
 in a₃ < a₄ (ni padajoče).
@@ -1001,6 +1015,8 @@ theorem matura2c :
     simp only [e]
     simpa using (tendsto_const_nhds (x := (2 : ℝ))).add
       ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 3)
+/-- Predpostavke trditve `matura2c` se dajo izpolniti (n = 3). -/
+example := matura2c.1 3 (by norm_num)
 
 /-- Naloga 2 d): |aₙ − 2| = 3/(n + 1); 3/(n + 1) < 0,05 ⇔ n > 59; a₅₉ = 2 + 3/60 = 2,05 (rob);
 zunaj okolice je natanko 59 členov, a₁, …, a₅₉ (RAČUN: 3/(n+1) = 0,05 ⇔ n = 59).
@@ -1030,6 +1046,9 @@ theorem matura2d :
     simp only [Set.mem_ofPred_eq, Set.mem_Icc, ab, lt]
     omega
   · rw [← Finset.coe_Icc, Set.ncard_coe_finset]; simp
+/-- Predpostavke trditve `matura2d` se dajo izpolniti (x = 59, n = 60). -/
+example := (matura2d.2.2.1 59 (by norm_num)).2 rfl
+example := (matura2d.2.1 60).2 (by norm_num)
 
 /-- Naloga 2 c): 3/(n + 1) > 0, zato aₙ > 2; zaporedje pada, zato aₙ ≤ a₁ = 7/2; skupaj 2 < aₙ ≤ 7/2 (n ≥ 1).
 trditev: MAT-SS-4/zaporedja#matura2c-meji
@@ -1125,6 +1144,9 @@ theorem sodnik_1n :
     rw [sub_zero, abs_of_pos (by positivity), div_lt_iff₀ (by linarith)]; linarith
   · have : (1000 : ℝ) < n := by exact_mod_cast hn
     rw [sub_zero, abs_of_pos (by positivity), div_lt_iff₀ (by linarith)]; linarith
+/-- Predpostavke trditve `sodnik_1n` se dajo izpolniti (n = 11, n = 1001). -/
+example := sodnik_1n.1 11 (by norm_num)
+example := sodnik_1n.2 1001 (by norm_num)
 
 /-- Z analogijo: pri (−1)ⁿ in ε = 1/2 izgubiš za vsak L: ni n₀, da bi bili vsi členi za n > n₀ v pasu.
 trditev: MAT-SS-4/zaporedja#sodnik-minus1
@@ -1189,6 +1211,8 @@ theorem kviz1 : (∀ n : ℕ, 1 ≤ n → 50 - 1 / (n : ℝ) ≤ 50) ∧ (∀ n 
     linarith
   · have : 0 < 1 / (n : ℝ) := by positivity
     intro h; linarith
+/-- Predpostavke trditve `kviz1` se dajo izpolniti (n = 2). -/
+example := kviz1.2 2 (by norm_num)
 
 /-- Preveri se 2: če prvih 1000 členov 1/n zamenjamo s 7, ostane limita 0; zaporedje je (za n ≥ 1) še vedno
 padajoče, le ne strogo (a₁ = a₂ = 7).
@@ -1212,6 +1236,8 @@ theorem kviz2 : Tendsto (fun n : ℕ => if n ≤ 1000 then (7 : ℝ) else 1 / (n
       simp only [h1, h2, ↓reduceIte]
       exact one_div_le_one_div_of_le (by linarith) (by exact_mod_cast hmn)
   · simp only [show 1 ≤ 1000 by norm_num, show 2 ≤ 1000 by norm_num, ↓reduceIte]
+/-- Predpostavke trditve `kviz2` se dajo izpolniti (m = 1000, n = 1001). -/
+example := kviz2.2.1 1000 1001 (by norm_num) (by norm_num)
 
 /-- Preveri se 3: aₙ = (3n − 1)/(n + 4) → 3, bₙ = (n + 1)/(2n) → 1/2, cₙ = (2n² + 6)/(n² + 1) → 2;
 prvi členi a₁ = 0,4, b₁ = 1, c₁ = 4; vrstni red limit b, c, a.
@@ -1295,6 +1321,8 @@ theorem kviz5 :
     omega
   · intro h'; have : (16 : ℝ) ≤ n := by exact_mod_cast h'
     linarith
+/-- Predpostavke trditve `kviz5` se dajo izpolniti (n = 16). -/
+example := (kviz5.2.1 16 (by norm_num)).2 le_rfl
 
 /-- Preveri se 5, napačna pot 15: pri n = 15 je razlika do 90 natanko 30/15 = 2, kar ni manj kot 2; rob ni v okolici
 (88, 92).

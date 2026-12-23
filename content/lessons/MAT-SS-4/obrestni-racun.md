@@ -20,7 +20,7 @@ Z obrestmi se srečaš povsod: pri varčevanju, kreditu za kuhinjsko opremo, liz
 
 $$d = \frac{C \cdot p}{100}$$
 
-Od tod $p = \frac{100 \cdot d}{C}$ in $C = \frac{100 \cdot d}{p}$. Primer: $18$ od $240$ gostov je vegetarijancev. **Relativni delež** je $\frac{d}{C} = \frac{18}{240} = 0{,}075 = 7{,}5\,\%$.
+Od tod $p = \frac{100 \cdot d}{C}$ (če $C \ne 0$) in $C = \frac{100 \cdot d}{p}$ (če $p \ne 0$). Primer: $18$ od $240$ gostov je vegetarijancev. **Relativni delež** je $\frac{d}{C} = \frac{18}{240} = 0{,}075 = 7{,}5\,\%$.
 
 Če se cena $C$ **poveča za** $p\,\%$, je nova cena $C + \frac{C \cdot p}{100} = C\left(1 + \frac{p}{100}\right)$, pri **zmanjšanju** pa $C\left(1 - \frac{p}{100}\right)$. Podražitev za $15\,\%$ je množenje z $1{,}15$, popust $15\,\%$ množenje z $0{,}85$. Osnovo dobimo nazaj z deljenjem: cena $183\,\text{€}$ z $22\,\%$ DDV je brez DDV $183 : 1{,}22 = 150\,\text{€}$.
 
@@ -110,7 +110,7 @@ $$r_m = \sqrt[m]{1 + \frac{p}{100}} = \left(1 + \frac{p}{100}\right)^{1/m}$$
 
 Pri $6\,\%$ in mesečnem pripisu je $r_{12} = \sqrt[12]{1{,}06} \approx 1{,}004868$, torej $p_k \approx 0{,}487\,\%$, malo manj od relativne mere. V enem letu je $1000 \cdot \left(\sqrt[12]{1{,}06}\right)^{12} = 1000 \cdot 1{,}06 = 1060\,\text{€}$, natanko kot pri letnem pripisu.
 
-V $n$ letih je $m \cdot n$ pripisov. Relativna mera da $G = G_0 \left(1 + \frac{p}{100\,m}\right)^{m n}$, več kot letni pripis. Konformna da $G = G_0 \left(\sqrt[m]{r}\right)^{m n} = G_0 \cdot r^n$, enako kot letni pripis.
+V $n$ letih je $m \cdot n$ pripisov. Relativna mera da $G = G_0 \left(1 + \frac{p}{100\,m}\right)^{m n}$, pri $m \ge 2$ več kot letni pripis. Konformna da $G = G_0 \left(\sqrt[m]{r}\right)^{m n} = G_0 \cdot r^n$, enako kot letni pripis.
 
 *Z računalom:* $\sqrt[12]{1{,}06}$ vtipkaš s tipko $\sqrt[x]{y}$ ali kot $1{,}06$ ^ $(1 : 12)$, z oklepajem. Brez njega računalo izračuna $1{,}06^1 : 12 \approx 0{,}088$.
 
@@ -266,7 +266,7 @@ $$G_n = G_0 \cdot r^n, \quad r = 1 + \frac{p}{100}$$
 
 - Pri isti meri sta obe po 1. letu enaki, nato obrestno raste hitreje.
 - **Nazaj:** $G_0 = \frac{G_n}{r^n}$; obrestna mera iz $r^n = \frac{G_n}{G_0}$.
-- **Pripis $m$-krat na leto:** relativna mera $\frac{p}{m}$ da v letu več kot letni pripis.
+- **Pripis $m$-krat na leto:** relativna mera $\frac{p}{m}$ da v letu pri $m \ge 2$ več kot letni pripis.
 - **Konformna** mera da enako:
 
 $$r_m = \sqrt[m]{1 + \frac{p}{100}}$$

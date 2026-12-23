@@ -130,7 +130,7 @@ Višino modela rakete v prvih štirih sekundah leta opisuje poenostavljen model 
 **Iščemo:** čas $t$ največje hitrosti, hitrost $v$, višino $h$ ob tem času, obliko grafa
 
 :::formula
-$v(t) = h'(t)$, pospešek je $h''(t)$. Največja hitrost je tam, kjer $h''$ zamenja predznak iz $+$ v $-$: to je prevoj grafa $h$.
+$v(t) = h'(t)$, pospešek je $h''(t)$. Če $h''$ na intervalu zamenja predznak samo enkrat, in sicer iz $+$ v $-$, je tam največja hitrost: to je prevoj grafa $h$.
 :::
 
 **Rešitev:**

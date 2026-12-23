@@ -1,12 +1,11 @@
 /-
 vir: content/lessons/MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje.md
-sha256: 89389b192efe9931aeb6135303311f826c50fe0c519a60117a0db9b362749d81
+sha256: 4aa7096327f0d1614b336e18f72c9245ddb82d27de4068357660f1d50ee42fed
 Model: zaporedje je funkcija a : ℕ → ℝ, gledana pri n ≥ 1; Sₙ = a₁ + … + aₙ je ∑ k ∈ range n, a (k + 1). Aritmetično:
   aₙ₊₁ − aₙ = d za vsak n ≥ 1; geometrijsko: členi so neničelni in aₙ₊₁/aₙ = q za vsak n ≥ 1. Enote (km, €) so izpuščene;
   odstotek p % je p/100; točka grafa je (n, aₙ).
 Ni v Leanu: definiciji aritmetičnega in geometrijskega zaporedja (vrstici $$…$$ v razlagah 2 in 5), simulacija in risbe;
-  krivulja geometrijskega zaporedja, ki se »vedno strmeje dviga«, (lekcija ne pove pogoja a₁ > 0; dokazano je, da
-  se prirastki množijo s q); navodila (»preveri pri n = 1«, »preveri pri vseh danih parih«), vprašanja in ponujeni odgovori;
+  navodila (»preveri pri n = 1«, »preveri pri vseh danih parih«), vprašanja in ponujeni odgovori;
   induktivno sklepanje kot postopek (»uganemo« pravilo) — dokazano je le, da uganjeni splošni členi
   ustrezajo danim členom in da trije členi zaporedja ne določajo; zgodovinska trditev o Gaussu;
   zgodba o krovcu in kolesarki kot modeliranje (dokazan je račun); točkovanje.
@@ -130,6 +129,7 @@ theorem gauss :
     (∀ k : ℕ, 1 ≤ k → k ≤ 100 → k + (101 - k) = 101) ∧
     ∑ k ∈ Icc 1 100, (k : ℕ) = 100 * 101 / 2 ∧ 100 * 101 / 2 = 5050 := by
   refine ⟨fun k _ h => by omega, by rfl, by norm_num⟩
+example := gauss.1 37 (by norm_num) (by norm_num)
 
 /-- Razlaga 4: v aritmetičnem zaporedju ima vsak od n parov (k-ti člen od spredaj in k-ti od zadaj) vsoto a₁ + aₙ.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#par-vsota
@@ -331,18 +331,19 @@ theorem geom_vsota (a : ℕ → ℝ) (q : ℝ) (h0 : ∀ n, 1 ≤ n → a n ≠ 
     rw [geom_splosni a q h0 h (k + 1) (by omega)]; simp
   rw [sum_congr rfl e, ← mul_sum, geom_sum_eq hq]
 
-/-- Razlaga 6: iz Sₙ − q·Sₙ = a₁ − a₁qⁿ sledi pri q ≠ 1 Sₙ = a₁(1 − qⁿ)/(1 − q) = a₁(qⁿ − 1)/(q − 1).
+/-- Razlaga 6: za q ≠ 1 je Sₙ = a₁ + a₁q + … + a₁qⁿ⁻¹ = a₁(1 − qⁿ)/(1 − q) = a₁(qⁿ − 1)/(q − 1).
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#geom-vsota-izpeljava
 besedilo: »$$S_n = a_1 \cdot \frac{q^n - 1}{q - 1}.$$« -/
-theorem geom_vsota_izpeljava (a₁ q S : ℝ) (n : ℕ) (hq : q ≠ 1) (hS : S - q * S = a₁ - a₁ * q ^ n) :
-    S = a₁ * ((1 - q ^ n) / (1 - q)) ∧ S = a₁ * ((q ^ n - 1) / (q - 1)) := by
+theorem geom_vsota_izpeljava (a₁ q : ℝ) (n : ℕ) (hq : q ≠ 1) :
+    ∑ k ∈ range n, a₁ * q ^ k = a₁ * ((1 - q ^ n) / (1 - q)) ∧ ∑ k ∈ range n, a₁ * q ^ k = a₁ * ((q ^ n - 1) / (q - 1)) := by
+  have hS := geom_odstej a₁ q n
   have h1 : 1 - q ≠ 0 := sub_ne_zero.mpr hq.symm
   have h2 : q - 1 ≠ 0 := sub_ne_zero.mpr hq
   constructor
   · field_simp; linarith
   · field_simp; linarith
-/-- Predpostavke trditve `geom_vsota_izpeljava` se dajo izpolniti (1 + 2 + 4 + 8 + 16 = 31). -/
-example := geom_vsota_izpeljava 1 2 31 5 (by norm_num) (by norm_num)
+/-- Predpostavka trditve `geom_vsota_izpeljava` se da izpolniti (1 + 2 + 4 + 8 + 16). -/
+example := geom_vsota_izpeljava 1 2 5 (by norm_num)
 
 /-- Razlaga 6: pri q = 1 so vsi členi enaki a₁, zato je Sₙ = n·a₁.
 trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#geom-vsota-q1
@@ -974,6 +975,23 @@ theorem slika_naklon (a : ℕ → ℝ) (d : ℝ) (h : ∀ n, 1 ≤ n → a (n + 
 /-- Predpostavke trditve `slika_naklon` se dajo izpolniti (aₙ = 5 + (n − 1)·3). -/
 example := (slika_naklon (fun n : ℕ => 5 + ((n : ℝ) - 1) * 3) 3 (fun n _ => zgledA 5 3 n)).2.2 1 4 (by norm_num)
   (by norm_num) (by norm_num)
+
+/-- Na sliki: pri q > 1 in a₁ > 0 ležijo točke (n, aₙ) na krivulji y = a₁·qˣ⁻¹, ki strogo narašča in ima strogo naraščajoč naklon.
+trditev: MAT-SS-4/aritmeticno-in-geometrijsko-zaporedje#slika-krivulja
+besedilo: »Pri geometrijskem zaporedju s $q > 1$ in $a_1 > 0$ točke ležijo na krivulji, ki se vedno strmeje dviga.« -/
+theorem slika_krivulja (a : ℕ → ℝ) (q : ℝ) (ha : 0 < a 1) (hq : 1 < q) (h : ∀ n, 1 ≤ n → a (n + 1) / a n = q)
+    (h0 : ∀ n, 1 ≤ n → a n ≠ 0) (y : ℝ → ℝ) (hy : ∀ x, y x = a 1 * q ^ (x - 1)) :
+    (∀ n : ℕ, 1 ≤ n → a n = y n) ∧ StrictMono y ∧ (∀ x, DifferentiableAt ℝ y x) ∧ StrictMono (deriv y) := by
+  have m : StrictMono y := fun s t st => by
+    rw [hy, hy]; exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow_of_exponent_lt hq (by linarith)) ha
+  have d : ∀ x, HasDerivAt y (Real.log q * y x) x := fun x => by
+    rw [funext hy]
+    exact ((((hasDerivAt_id' x).sub_const 1).const_rpow (by linarith)).const_mul (a 1)).congr_deriv (by ring)
+  refine ⟨fun n hn => ?_, m, fun x => (d x).differentiableAt, fun s t st => ?_⟩
+  · rw [geom_splosni a q h0 h n hn, hy, ← Nat.cast_pred hn, Real.rpow_natCast]
+  · rw [(d s).deriv, (d t).deriv]; exact mul_lt_mul_of_pos_left (m st) (Real.log_pos hq)
+example := slika_krivulja (fun n => 3 * 2 ^ (n - 1)) 2 (by norm_num) (by norm_num)
+  (zgledG 3 2 (by norm_num) (by norm_num)) (fun n _ => by positivity) _ (fun _ => rfl)
 
 /-- Na sliki: v geometrijskem zaporedju s q > 1 je naslednja višina aₙ₊₁ = q·aₙ; prirastek je delež (q − 1) višine
 aₙ in ni stalen: vsak naslednji je q-krat prejšnji in od njega različen.

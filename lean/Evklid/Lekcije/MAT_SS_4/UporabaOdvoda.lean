@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/uporaba-odvoda.md
-sha256: 7d90d121be68e38e5bf2f260838f2ce733049e0a4c99e5bd8755a78980ab15ba
+sha256: 88aca6b7c327ae5a85b1ca961280f2f8044d7348ce5ff46a92c6a4b23b594ddb
 Model: odvod v točki je HasDerivAt oziroma deriv; tangenta v a je premica y = kx + n skozi (a, f(a)) s k = f'(a)
 (Tangenta f a k n), normala je množica točk premice skozi (a, f(a)), pravokotne na smer (1, f'(a)) (NormalaTocke);
 kot med premicama je manjši od kotov med smernima vektorjema (1, k₁) in (1, k₂) (kotPremic, v radianih; 90° = π/2),
@@ -9,9 +9,9 @@ kot med krivuljama je kot med tangentama (kotKrivulj). »Zamenja predznak« je s
 (€, cm, dm, L) so izpuščene; »≐«/»≈« je odstopanje pod pol enote zadnjega navedenega mesta.
 Ni v Leanu: zgodba o peku in slika grafa (risba, številska premica); simulacija; analogije (pohodnik, temperatura);
 risanje grafa v Nalogi 2 c); definiciji presečnega kota in stacionarne točke; postopek reševanja ekstremalnih problemov
-(navodila); besedila nalog, vprašanja in ponujeni odgovori; točkovanje; Naloga 3, korak 9: seštevanca 0,8788 in 1,7575
-sta dokazana za natančni r = ∛(1/π) (`matura3_stevila`), pri zaokroženem 0,68278 je prvi 0,87874 ≐ 0,8787, zato je
-citiran le končni znesek 2,64.
+(navodila); besedila nalog, vprašanja in ponujeni odgovori; točkovanje. Povzetek »Ekstrem je tam le, če f' zamenja
+predznak«: dokazano je, da menjava predznaka da ekstrem in da ga pri istem strogem predznaku na obeh straneh ni; da bi vsak
+ekstrem imel menjavo, za poljubno odvedljivo funkcijo ne velja (f' lahko ob točki niha) in ni dokazano.
 -/
 module
 
@@ -160,6 +160,19 @@ pomozno -/
 theorem min_iz {f f' : ℝ → ℝ} {a : ℝ} (hd : ∀ x, HasDerivAt f (f' x) x) (h : MinusPlus f' a) : IsLocalMin f a := by
   obtain ⟨δ, hδ, l, r⟩ := h; exact lokalni_minimum hd (a := a - δ) (c := a + δ) (by linarith) (by linarith) (fun x hx => (l x hx).le)
     fun x hx => (r x hx).le
+
+/-- Tangenta na vrhu (Razlaga, Premisli): če f' v a zamenja predznak iz + v −, je f'(a) = 0; pri rogljičkih je R' > 0 levo od 1,25,
+R' < 0 desno in R'(1,25) = 0, zato je tangenta vodoravna premica.
+trditev: MAT-SS-4/uporaba-odvoda#premisli-vrh
+besedilo: »Enak je $0$. Levo od vrha so smerni koeficienti pozitivni, desno negativni. Ko se predznak zamenja, gre koeficient skozi $0$, tangenta je vodoravna.« -/
+theorem premisli_vrh : (∀ (f f' : ℝ → ℝ) (a : ℝ), (∀ x, HasDerivAt f (f' x) x) → PlusMinus f' a → f' a = 0) ∧
+    (∀ x : ℝ, x < 1.25 → 0 < deriv R x) ∧ (∀ x : ℝ, 1.25 < x → deriv R x < 0) ∧ Tangenta R 1.25 0 (R 1.25) := by
+  have d : ∀ x : ℝ, HasDerivAt R (500 - 400 * x) x := fun x =>
+    (((hasDerivAt_id' x).const_mul 500).sub ((hasDerivAt_pow 2 x).const_mul 200)).congr_deriv (by push_cast; ring)
+  refine ⟨fun f f' a hd h => (maks_iz hd h).hasDerivAt_eq_zero (hd a), fun x hx => ?_, fun x hx => ?_,
+    (d 1.25).congr_deriv (by norm_num), by ring⟩ <;> rw [(d x).deriv] <;> linarith
+example := premisli_vrh.1 (fun x => -x ^ 2) (fun x => -(2 * x)) 0 (fun x => ((hasDerivAt_pow 2 x).neg).congr_deriv (by norm_num))
+  ⟨1, one_pos, fun x hx => by linarith [hx.2], fun x hx => by linarith [hx.1]⟩
 
 /-- Pomožno: če je f levo in desno od a strogo pod oziroma nad f(a), v a ni ekstrema.
 pomozno -/
@@ -1197,7 +1210,7 @@ theorem matura3_visina (r₀ : ℝ) (h0 : 0 < r₀) (hπ : π * r₀ ^ 3 = 1) :
 
 /-- Naloga 3 c), korak 9: C(0,68278) = 0,6π · 0,68278² + 1,2/0,68278 ≐ 2,6363, približno 2,64.
 trditev: MAT-SS-4/uporaba-odvoda#matura3-znesek
-besedilo: »torej približno $2{,}64\,€$.« -/
+besedilo: »c) $C(0{,}68278) \doteq 2{,}6363$, torej približno $2{,}64\,€$.« -/
 theorem matura3_znesek : |0.6 * π * 0.68278 ^ 2 + 1.2 / 0.68278 - 2.6363| < 0.00005 ∧ |0.6 * π * 0.68278 ^ 2 + 1.2 / 0.68278 - 2.64| < 0.005 := by
   have p1 := pi_gt_d6; have p2 := pi_lt_d6
   constructor <;> rw [abs_lt] <;> constructor <;> norm_num <;> linarith
@@ -1291,6 +1304,12 @@ theorem kviz4_naklon : (fun x : ℝ => x ^ 2 - 2 * x) 3 = 3 ∧ deriv (fun x : �
     (∀ x : ℝ, 3 + 3 * (x - 3) = 3 * x - 6) ∧ ¬ Tangenta (fun x : ℝ => x ^ 2 - 2 * x) 3 3 (-6) ∧ Tangenta (fun x : ℝ => x ^ 2 - 2 * x) 3 4 (-9) := by
   have h := (kviz4 0).2.1; exact ⟨by norm_num, h.deriv, fun x => by ring, fun t => absurd (t.1.unique h) (by norm_num), h, by norm_num⟩
 
+/-- Preveri se 4 (3): f(3) = 3; y = f(3) + k(x − 3) ima začetno vrednost n = 3 − 4 · 3 = −9 in ne 3.
+trditev: MAT-SS-4/uporaba-odvoda#kviz4-zacetna
+besedilo: »Za začetno vrednost $n$ je vzet $f(3)$, premik $(x - 3)$ pa izpuščen.« -/
+theorem kviz4_zacetna : (fun x : ℝ => x ^ 2 - 2 * x) 3 = 3 ∧ (∀ n : ℝ, Tangenta (fun x : ℝ => x ^ 2 - 2 * x) 3 4 n ↔ n = -9) ∧ (3:ℝ) ≠ -9 :=
+  ⟨by norm_num, fun n => ⟨fun h => by have := h.2; norm_num at this; linarith, fun h => h ▸ kviz4_naklon.2.2.2.2⟩, by norm_num⟩
+
 /-- Preveri se 5: D(x) = −2x² + 120x − 1000, D'(x) = −4x + 120 = 0 ⇔ x = 30,
 D(30) = −1800 + 3600 − 1000 = 800 je največji dobiček.
 trditev: MAT-SS-4/uporaba-odvoda#kviz5
@@ -1303,6 +1322,22 @@ theorem kviz5 (x : ℝ) :
     by nlinarith [sq_nonneg (x - 30)]⟩
   exact ((((hasDerivAt_pow 2 x).const_mul (-2)).add ((hasDerivAt_id' x).const_mul 120)).sub_const
     1000).congr_deriv (by push_cast; ring)
+
+/-- Preveri se 5 (30): dobiček je največji natanko pri x = 30 izdelkih, dobiček D(30) = 800 pa ni 30.
+trditev: MAT-SS-4/uporaba-odvoda#kviz5-izdelki
+besedilo: »$30$ je število izdelkov, pri katerem je dobiček največji, ne dobiček.« -/
+theorem kviz5_izdelki : (∀ x₀ : ℝ, IsMaxOn (fun x : ℝ => -2 * x ^ 2 + 120 * x - 1000) univ x₀ ↔ x₀ = 30) ∧
+    (-2:ℝ) * 30 ^ 2 + 120 * 30 - 1000 ≠ 30 := by
+  refine ⟨fun x₀ => ⟨fun h => ?_, ?_⟩, by norm_num⟩
+  · have h1 : (-2:ℝ) * 30 ^ 2 + 120 * 30 - 1000 ≤ -2 * x₀ ^ 2 + 120 * x₀ - 1000 := h (mem_univ (30:ℝ))
+    linarith [pow_eq_zero_iff two_ne_zero |>.mp (le_antisymm (by nlinarith : (x₀ - 30) ^ 2 ≤ 0) (sq_nonneg _))]
+  · rintro rfl x -; show -2 * x ^ 2 + 120 * x - 1000 ≤ (-2:ℝ) * 30 ^ 2 + 120 * 30 - 1000; nlinarith [sq_nonneg (x - 30)]
+
+/-- Preveri se 5 (0): D'(30) = 0, D(30) = 800.
+trditev: MAT-SS-4/uporaba-odvoda#kviz5-odvod
+besedilo: »To je $D'(30)$. Vrednost dobička dobiš, ko $30$ vstaviš v $D$, ne v $D'$.« -/
+theorem kviz5_odvod : deriv (fun x : ℝ => -2 * x ^ 2 + 120 * x - 1000) 30 = 0 ∧ (-2:ℝ) * 30 ^ 2 + 120 * 30 - 1000 = 800 :=
+  ⟨by rw [(kviz5 30).1.deriv]; norm_num, by norm_num⟩
 
 /-! ## Primeri izpolnljivosti (izrek, uporabljen na konkretnih vrednostih) -/
 

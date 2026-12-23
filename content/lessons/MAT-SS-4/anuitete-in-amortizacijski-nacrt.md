@@ -45,7 +45,7 @@ $$D_2 = (G_0 r - a)\,r - a = G_0 r^2 - a r - a$$
 
 $$D_3 = (G_0 r^2 - a r - a)\,r - a = G_0 r^3 - a r^2 - a r - a$$
 
-Posojilo se je obrestovalo vsa tri leta. Prvi obrok je plačan po enem letu, zato »dela« še dve leti ($a r^2$). Zadnji obrok je plačan na koncu in se ne obrestuje več ($a$). Po $n$ letih je $D_n = G_0 r^n - a\,(r^{n-1} + \dots + r + 1)$. V oklepaju je vsota prvih $n$ členov geometrijskega zaporedja s prvim členom $1$ in količnikom $r$:
+Posojilo se je obrestovalo vsa tri leta. Prvi obrok je plačan po enem letu, zato »dela« še dve leti ($a r^2$). Zadnji obrok je plačan na koncu in se ne obrestuje več ($a$). Po $n$ letih je $D_n = G_0 r^n - a\,(r^{n-1} + \dots + r + 1)$. V oklepaju je vsota prvih $n$ členov geometrijskega zaporedja s prvim členom $1$ in količnikom $r > 1$:
 
 $$D_n = G_0 r^n - a \cdot \frac{r^n - 1}{r - 1}$$
 
@@ -197,7 +197,7 @@ $D_3 = 3811{,}2512 - 2418{,}4854 \approx 1392{,}77$ €. Preizkus: $\dfrac{759{,
 ## Povzetek
 
 - **Glavnica** je znesek ob izbranem trenutku.
-- Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$.
+- Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$ in $p > 0$.
 - **Načelo ekvivalence glavnic**: plačila so enakovredna, če so njihove vrednosti na isti trenutek enake.
 
 **Anuiteta** $a$ je enak obrok ob koncu vsakega obdobja:

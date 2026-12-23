@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/MAT-SS-4/obrestni-racun.md
-sha256: 3607e0e062bc2dc771ada876b065d4f41cbc335a10ff8954a9171b744d5e324a
+sha256: 27015df18456eb17d4952e2d9e62311dbdb43a4c6c737aaa2b183f46e1fd5dce
 Model: zneski so realna števila v evrih (enota je izpuščena), odstotek p je število brez znaka %. `navadnoG G₀ p n` je stanje po n letih
 navadnega obrestovanja: vsako leto se prišteje p % začetne glavnice; `obrestnoG G₀ p n` je stanje po n pripisih obrestnega: vsakič se
 prišteje p % trenutnega stanja. Obrazci Gₙ = G₀(1 + n·p/100) in Gₙ = G₀·rⁿ so zato dokazani, ne predpostavljeni. `povecaj C p` in
 `znizaj C p` sta cena po povečanju oziroma znižanju za p %. m-ti koren je potenca z eksponentom 1/m. »≈« pomeni napako največ pol enote
-zadnjega zapisanega mesta. Pogoji, ki jih lekcija ne zapiše (osnova ≠ 0, p > −100, m ≥ 1), so v izrekih predpostavke.
+zadnjega zapisanega mesta. Pogoji, ki jih lekcija ne zapiše (npr. p > −100, m ≥ 1, G₀ ≠ 0), so v izrekih predpostavke.
 Ni v Leanu: navodila za računalo (tipke %, x^y, Ans, oklepaj pri 1,06^(1:12) – dokazano je le, da je
 1,06/12 ≈ 0,088); simulacija »Navadno in obrestno obrestovanje« in opis grafov (premica, krivulja,
 stolpci, stopnice); vprašanja in napovedi pred `---`, ponujeni odgovori v »Preveri se«, točkovanji; poimenovanji »relativna« in
@@ -109,7 +109,7 @@ example := delez 240 18 7.5 (by norm_num)
 
 /-- Razlaga 1: iz d = C·p/100 sledi p = 100·d/C (C ≠ 0).
 trditev: MAT-SS-4/obrestni-racun#odstotek-iz-deleza
-besedilo: »Od tod $p = \frac{100 \cdot d}{C}$« -/
+besedilo: »Od tod $p = \frac{100 \cdot d}{C}$ (če $C \ne 0$)« -/
 theorem odstotek_iz_deleza (C d p : ℝ) (hC : C ≠ 0) : d = C * p / 100 ↔ p = 100 * d / C := by
   constructor
   · intro h; rw [h]; field_simp
@@ -685,6 +685,13 @@ theorem napaka_relativna (G₀ p : ℝ) (m : ℕ) (hG : 0 < G₀) (hp : 0 < p) (
 example := (napaka_relativna 1000 6 12 (by norm_num) (by norm_num) (by norm_num)).2
   (100 * (fak 6 ^ ((1 : ℝ) / (12 : ℕ)) - 1)) (by ring)
 
+/-- Povzetek (p > 0, G₀ > 0): pri m ≥ 2 pripisih na leto da relativna mera p/m v enem letu več kot letni pripis.
+trditev: MAT-SS-4/obrestni-racun#povzetek-relativna
+besedilo: »relativna mera $\frac{p}{m}$ da v letu pri $m \ge 2$ več kot letni pripis.« -/
+theorem povzetek_relativna (G₀ p : ℝ) (m : ℕ) (hG : 0 < G₀) (hp : 0 < p) (hm : 2 ≤ m) :
+    obrestnoG G₀ p 1 < obrestnoG G₀ (p / m) m := (napaka_relativna G₀ p m hG hp hm).1
+example := povzetek_relativna 1000 6 12 (by norm_num) (by norm_num) (by norm_num)
+
 /-- Bolj natančno: konformna mera je manjša od relativne: ᵐ√(1 + x) < 1 + x/m za x > 0, m ≥ 2.
 trditev: MAT-SS-4/obrestni-racun#konformna-manjsa
 besedilo: »Korenimo: $\sqrt[m]{1 + x} < 1 + \frac{x}{m}$, zato je konformna mera manjša od relativne.« -/
@@ -1031,11 +1038,15 @@ theorem matura2a : |(1.036 : ℝ) ^ 5 - 1.1934350| < 0.00000005 ∧
     |(6000 : ℝ) * 1.036 ^ 5 - 7160.6101| < 0.00005 ∧ |(6000 : ℝ) * 1.036 ^ 5 - 7160.61| < 0.005 := by
   norm_num [abs_lt]
 
-/-- Matura 2 b), prvi del: vse obresti in njihov delež vloge, zaokrožen na 19,34 % oziroma 19,3 %.
+/-- Matura 2 b), prvi del: vse obresti in njihov delež vloge, zaokrožen na 19,34 % oziroma 19,3 %; enako da nezaokroženo stanje
+G₅ po petih letnih pripisih 3,6 %.
 trditev: MAT-SS-4/obrestni-racun#matura2b-delez
 besedilo: »b) Vse obresti: $7160{,}61 - 6000 = 1160{,}61$, torej $1160{,}61\,\text{€}$. Delež vloge: $\dfrac{1160{,}61}{6000} \cdot 100 \approx 19{,}34$, torej približno $19{,}3\,\%$.« -/
 theorem matura2b_delez : (7160.61 : ℝ) - 6000 = 1160.61 ∧ |(1160.61 : ℝ) / 6000 * 100 - 19.34| < 0.005 ∧
-    |(1160.61 : ℝ) / 6000 * 100 - 19.3| < 0.05 := by norm_num [abs_lt]
+    |(1160.61 : ℝ) / 6000 * 100 - 19.3| < 0.05 ∧ |obrestnoG 6000 3.6 5 - 7160.61| < 0.005 ∧
+    |(obrestnoG 6000 3.6 5 - 6000) / 6000 * 100 - 19.34| < 0.005 ∧
+    |(obrestnoG 6000 3.6 5 - 6000) / 6000 * 100 - 19.3| < 0.05 := by
+  rw [obrestnoG_eq]; norm_num [abs_lt]
 
 /-- Matura 2 b), drugi del: navadno obrestovanje vsake vloge G₀ da vsako leto 3,6 % vloge, v petih letih 18 %; razlika do 19,3 % je 1,3.
 trditev: MAT-SS-4/obrestni-racun#matura2b-navadno
@@ -1057,14 +1068,16 @@ trditev: MAT-SS-4/obrestni-racun#matura2c-mera
 besedilo: »c) Relativna mesečna obrestna mera je $\dfrac{3{,}6}{12} = 0{,}3$, torej $0{,}3\,\%$; mesečni faktor je $1{,}003$, pripisov je $12 \cdot 5 = 60$.« -/
 theorem matura2c_mera : (3.6 : ℝ) / 12 = 0.3 ∧ fak 0.3 = 1.003 ∧ 12 * 5 = 60 := by norm_num [fak]
 
-/-- Matura 2 c), drugi del: stanje po 60 mesečnih pripisih in razlika do a).
+/-- Matura 2 c), drugi del: stanje po 60 mesečnih pripisih in razlika do a), tudi med nezaokroženima stanjema.
 trditev: MAT-SS-4/obrestni-racun#matura2c-stanje
 besedilo: »c) $G = 6000 \cdot 1{,}003^{60} \approx 7181{,}3688$, torej $7181{,}37\,\text{€}$. Razlika: $7181{,}37 - 7160{,}61 = 20{,}76$, torej $20{,}76\,\text{€}$.« -/
 theorem matura2c_stanje : obrestnoG 6000 0.3 60 = 6000 * 1.003 ^ 60 ∧
     |(6000 : ℝ) * 1.003 ^ 60 - 7181.3688| < 0.00005 ∧ |(6000 : ℝ) * 1.003 ^ 60 - 7181.37| < 0.005 ∧
-    (7181.37 : ℝ) - 7160.61 = 20.76 := by
-  refine ⟨?_, by norm_num [abs_lt], by norm_num [abs_lt], by norm_num⟩
-  rw [obrestnoG_eq]; norm_num
+    (7181.37 : ℝ) - 7160.61 = 20.76 ∧ |obrestnoG 6000 3.6 5 - 7160.61| < 0.005 ∧
+    |obrestnoG 6000 0.3 60 - obrestnoG 6000 3.6 5 - 20.76| < 0.005 := by
+  refine ⟨?_, by norm_num [abs_lt], by norm_num [abs_lt], by norm_num, matura2b_delez.2.2.2.1, ?_⟩
+  · rw [obrestnoG_eq]; norm_num
+  · rw [obrestnoG_eq, obrestnoG_eq]; norm_num [abs_lt]
 
 /-- Matura 2 c): 3,6/12 = 0,3; faktor 1,003; 12·5 = 60; 6000·1,003⁶⁰ ≈ 7181,3688; 7181,37 − 7160,61 = 20,76.
 trditev: MAT-SS-4/obrestni-racun#matura2c
@@ -1202,13 +1215,15 @@ theorem kviz7 : |(1.08 : ℝ) ^ ((1 : ℝ) / 4) - 1.019427| < 0.0000005 ∧
   obtain ⟨h1, h2⟩ := h
   refine ⟨?_, ?_, by norm_num⟩ <;> rw [abs_lt] <;> constructor <;> linarith
 
-/-- Preveri se 7, preizkus: (⁴√1,08)⁴ = 1,08.
+/-- Preveri se 7: r₄ ≈ 1,019427 in p_k ≈ 1,94 %; preizkus: (⁴√1,08)⁴ = 1,08 in 1,019427⁴ ≈ 1,08.
 trditev: MAT-SS-4/obrestni-racun#kviz7-preizkus
 besedilo: »$r_4 = \sqrt[4]{1{,}08} \approx 1{,}019427$, zato $p_k \approx 1{,}94\,\%$. Preizkus: $1{,}019427^4 \approx 1{,}08$.« -/
-theorem kviz7_preizkus : ((1.08 : ℝ) ^ ((1 : ℝ) / 4)) ^ 4 = 1.08 := by
+theorem kviz7_preizkus : |(1.08 : ℝ) ^ ((1 : ℝ) / 4) - 1.019427| < 0.0000005 ∧
+    |100 * ((1.08 : ℝ) ^ ((1 : ℝ) / 4) - 1) - 1.94| < 0.005 ∧ ((1.08 : ℝ) ^ ((1 : ℝ) / 4)) ^ 4 = 1.08 ∧
+    |(1.019427 : ℝ) ^ 4 - 1.08| < 0.000002 := by
   have := koren_pot (y := (1.08 : ℝ)) (m := 4) (by norm_num) (by norm_num)
   push_cast at this
-  exact this
+  exact ⟨kviz7.1, kviz7.2.1, this, by norm_num [abs_lt]⟩
 
 /-- Preveri se 7, preizkus z zaokroženim faktorjem: 1,019427⁴ ≈ 1,08 (napaka pod 0,000002).
 trditev: MAT-SS-4/obrestni-racun#kviz7-preizkus-faktor

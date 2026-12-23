@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/anuitete-in-amortizacijski-nacrt.md
-sha256: e3d2055a8396077b68ed43bc94459315a445ae60abb57e02e8e853dd7214c335
+sha256: ef22698b7b3ca6c8ee583424f48d0e4b59dbe105a05953aa94f8ef98e1316200
 Model: zneski so realna števila v evrih (enota je izpuščena), p je letna obrestna mera v odstotkih, `faktor p` = r = 1 + p/100.
 `ostanek G₀ p a k` je dolg po k letih: na začetku G₀, vsako leto banka pripiše p % dolga, nato se odšteje obrok a. `obresti … k`
 je znesek, ki ga banka pripiše v k-tem letu, `razdolznina … k` je zmanjšanje dolga v k-tem letu; obrazci o_k = D_{k−1}·p/100 in
@@ -352,7 +352,7 @@ theorem brez_obrokov : (4000 : ℝ) * 1.05 ^ 4 = 4862.025 ∧ |(4862.025 : ℝ) 
 
 /-- Razlaga 4: četrta potenca obrestovalnega faktorja pri 5 %.
 trditev: MAT-SS-4/anuitete-in-amortizacijski-nacrt#teleskop-potenca
-besedilo: »Za teleskop je $r^4 = 1{,}05^4 = 1{,}215506« -/
+besedilo: »Za teleskop je $r^4 = 1{,}05^4 = 1{,}21550625$« -/
 theorem teleskop_potenca : faktor 5 = 1.05 ∧ (1.05 : ℝ) ^ 4 = 1.21550625 := by norm_num [faktor]
 
 /-- Razlaga 4: 4000 € se pri 5 % v štirih letih natanko odplača ⟺ a = 4000·1,21550625·0,05/0,21550625, kar je ≈ 1128,05 €.
@@ -752,7 +752,7 @@ theorem napake : (4000 : ℝ) * 0.05 * 4 = 800 ∧ (4000 : ℝ) / 4 + 200 = 1200
 
 /-- Povzetek: znesek x danes je enakovreden znesku y čez k let (y nastane iz x s k pripisi p %) ⟺ y = x·rᵏ ⟺ x = y : rᵏ (p > −100).
 trditev: MAT-SS-4/anuitete-in-amortizacijski-nacrt#naprej-nazaj-povzetek
-besedilo: »Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$.« -/
+besedilo: »Naprej jo preračunamo z $\cdot r^k$, nazaj z $: r^k$, kjer je $r = 1 + \frac{p}{100}$ in $p > 0$.« -/
 theorem naprej_nazaj_povzetek (p x y : ℝ) (k : ℕ) (hp : -100 < p) :
     (ostanek x p 0 k = y ↔ y = x * (1 + p / 100) ^ k) ∧ (ostanek x p 0 k = y ↔ x = y / (1 + p / 100) ^ k) := by
   have h : ostanek x p 0 k = x * (1 + p / 100) ^ k := by rw [ostanek_vsota]; simp [faktor]

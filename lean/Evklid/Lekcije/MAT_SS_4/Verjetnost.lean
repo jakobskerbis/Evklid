@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/verjetnost.md
-sha256: e327a4ecb7aca2ade4847b5238ee51a138026d34e4aaf52fd1a1351c8389c65e
+sha256: 72c72380f917dd8a046056ea2fb6f809ee41afd1bf4a42e0b0c390f0bc08ac36
 Model: dogodek je podmnožica A končne množice izidov Ω, vsota je unija, produkt presek; klasična verjetnost je
 P(A) = |A|/|Ω|, pogojna Pp(A/B) = P(A·B)/P(B). `klasicna` dokaže, da |A|/|Ω| sledi iz enako verjetnih izidov z vsoto
 verjetnosti 1. Pravila so dokazana tudi za splošno verjetnostno mero (`μ.real`). Jajca, jabolka in dijaki so oštevilčeni,
@@ -11,6 +11,7 @@ relativna frekvenca«, empirična in subjektivna verjetnost kot pojma (dokazani 
 zakon velikih števil (besedni opis; ni formaliziran), razlaga s ploščinami in Galtonova deska kot slika
 (dokazano je število (1/2)³ = 1/8 in 3/8), definicije pojmov (poskus, pogojna verjetnost v Razlagi 5) in ustni odgovori
 kot besedilo, »Preveri se 2« (subjektivna verjetnost ni matematična trditev), povzetek podatkov v 1. koraku Primera 4,
+naslovna vrstica »pogojna verjetnost (pri P(B) > 0)« v Povzetku (pogoj je predpostavka izreka o formuli pod njo),
 besedila nalog, vprašanja, ponujeni odgovori in točkovanje.
 -/
 module
@@ -353,22 +354,34 @@ theorem zozitev_sveta {α : Type*} [DecidableEq α] (Ω A B : Finset α) (hB : 0
   unfold Pp P; rw [div_div_div_cancel_right₀ hn]
 example := zozitev_sveta (Icc 1 6) {2, 4, 6} {4, 5, 6} (by rw [P_iz 3 6 (by decide) (by decide)]; norm_num)
 
-/-- Povzetek (verjetnostna mera): P(A/B) = P(A·B)/P(B).
+/-- Povzetek (verjetnostna mera, P(B) > 0): P(A/B) = P(A·B)/P(B); P(·/B) je spet verjetnost.
 trditev: MAT-SS-4/verjetnost#pogojna-povzetek
 besedilo: »$P(A/B) = \frac{P(A \cdot B)}{P(B)}$« -/
-theorem pogojna_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A B : Set Ω)
-    (hB : MeasurableSet B) : (ProbabilityTheory.cond μ B).real A = μ.real (A ∩ B) / μ.real B := by
+theorem pogojna_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hB : MeasurableSet B) (h0 : 0 < μ.real B) :
+    (ProbabilityTheory.cond μ B).real A = μ.real (A ∩ B) / μ.real B ∧
+    MeasureTheory.IsProbabilityMeasure (ProbabilityTheory.cond μ B) := by
+  refine ⟨?_, ProbabilityTheory.cond_isProbabilityMeasure fun h => by simp [MeasureTheory.measureReal_def, h] at h0⟩
   rw [MeasureTheory.measureReal_def, ProbabilityTheory.cond_apply hB, ENNReal.toReal_mul, ENNReal.toReal_inv,
     Set.inter_comm, div_eq_inv_mul]; rfl
-example := pogojna_povzetek (MeasureTheory.Measure.dirac (0 : ℝ)) Set.univ Set.univ MeasurableSet.univ
+/-- Pomožno: enakomerna verjetnost na izidih dveh metov kovanca (4 enako verjetni pari): P(s) = |s|/4.
+pomozno -/
+theorem kovanca (s : Finset (Fin 2 × Fin 2)) :
+    (ProbabilityTheory.uniformOn (Set.univ : Set (Fin 2 × Fin 2))).real ↑s = (#s : ℝ) / 4 := by
+  rw [MeasureTheory.measureReal_def, ProbabilityTheory.uniformOn_univ, MeasureTheory.Measure.count_apply_finset]
+  simp
+/-- Predpostavke trditve `pogojna_povzetek` se dajo izpolniti (dva meta kovanca, B: v drugem metu grb). -/
+example := pogojna_povzetek (ProbabilityTheory.uniformOn (Set.univ : Set (Fin 2 × Fin 2)))
+  (↑({(0, 0), (0, 1)} : Finset (Fin 2 × Fin 2))) (↑({(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2))) ((Set.toFinite _).measurableSet)
+  (by rw [kovanca, show #({(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2)) = 2 by decide]; norm_num)
 
 /-- Povzetek (verjetnostna mera): P(A·B) = P(B)·P(A/B), če je P(B) > 0.
 trditev: MAT-SS-4/verjetnost#produkt-povzetek
 besedilo: »$P(A \cdot B) = P(B) \cdot P(A/B)$« -/
-theorem produkt_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A B : Set Ω)
-    (hB : MeasurableSet B) (h : 0 < μ.real B) :
+theorem produkt_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hB : MeasurableSet B) (h : 0 < μ.real B) :
     μ.real (A ∩ B) = μ.real B * (ProbabilityTheory.cond μ B).real A := by
-  rw [pogojna_povzetek μ A B hB, mul_div_cancel₀ _ h.ne']
+  rw [(pogojna_povzetek μ A B hB h).1, mul_div_cancel₀ _ h.ne']
 example := produkt_povzetek (MeasureTheory.Measure.dirac (0 : ℝ)) Set.univ Set.univ MeasurableSet.univ (by simp)
 
 /-- Razlaga 6: verjetnost produkta P(A·B) = P(B)·P(A/B) (P(B) > 0).
@@ -390,7 +403,7 @@ example :=
 
 /-- Razlaga 7 in Bolj natančno: P(A/B) = P(A) natanko tedaj, ko P(A·B) = P(A)·P(B) (P(B) > 0).
 trditev: MAT-SS-4/verjetnost#neodvisnost
-besedilo: »Neodvisnost (višja raven).** Dogodka sta neodvisna natanko tedaj, ko je $P(A/B) = P(A)$, kar je po definiciji pogojne verjetnosti ekvivalentno $P(A \cdot B) = P(A) \cdot P(B)$.« -/
+besedilo: »Neodvisnost (višja raven).** Pri $P(B) > 0$ sta dogodka neodvisna natanko tedaj, ko je $P(A/B) = P(A)$, kar je po definiciji pogojne verjetnosti ekvivalentno $P(A \cdot B) = P(A) \cdot P(B)$.« -/
 theorem neodvisnost {α : Type*} [DecidableEq α] (Ω A B : Finset α) (hB : 0 < P Ω B) :
     Pp Ω A B = P Ω A ↔ P Ω (A ∩ B) = P Ω A * P Ω B := by
   unfold Pp; rw [div_eq_iff hB.ne']
@@ -408,7 +421,7 @@ example :=
 /-- Razlaga 7: »informacija o enem ne spremeni verjetnosti drugega«: P(A/B) = P(A) velja natanko tedaj, ko P(B/A) = P(B),
 in natanko tedaj, ko tudi podatek, da se B ni zgodil, verjetnosti A ne spremeni (0 < P(A), 0 < P(B) < 1).
 trditev: MAT-SS-4/verjetnost#neodvisna-informacija
-besedilo: »Dogodka $A$ in $B$ sta **neodvisna**, če informacija o enem ne spremeni verjetnosti drugega, torej $P(A/B) = P(A)$« -/
+besedilo: »Dogodka $A$ in $B$ sta **neodvisna**, če informacija o enem ne spremeni verjetnosti drugega, torej $P(A/B) = P(A)$ (pri $P(B) > 0$).« -/
 theorem neodvisna_informacija {α : Type*} [DecidableEq α] (Ω A B : Finset α) (hAΩ : A ⊆ Ω) (hBΩ : B ⊆ Ω)
     (hA : 0 < P Ω A) (hB : 0 < P Ω B) (hB1 : P Ω B < 1) :
     (Pp Ω A B = P Ω A ↔ Pp Ω B A = P Ω B) ∧ (Pp Ω A B = P Ω A ↔ Pp Ω A (Ω \ B) = P Ω A) := by
@@ -437,14 +450,24 @@ example := neodvisna_produkt (Icc 1 6) {2, 4, 6} {1, 2} (by rw [P_iz 2 6 (by dec
   (by unfold Pp; rw [P_iz 1 6 (by decide) (by decide), P_iz 2 6 (by decide) (by decide),
     P_iz 3 6 (by decide) (by decide)]; norm_num)
 
-/-- Povzetek in Ustno vprašanje 3 (verjetnostna mera): pri neodvisnih dogodkih je P(A·B) = P(A)·P(B).
+/-- Povzetek in Ustno vprašanje 3 (verjetnostna mera): pri neodvisnih dogodkih je P(A·B) = P(A)·P(B). Neodvisnost pomeni P(A/B) = P(A)
+(pri P(B) > 0, kot v lekciji; velja tudi obratno) ali splošno neodvisnost v Mathlibu, ki pogoja P(B) > 0 ne potrebuje.
 trditev: MAT-SS-4/verjetnost#neodvisna-povzetek
 besedilo: »$P(A \cdot B) = P(A) \cdot P(B)$« -/
-theorem neodvisna_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A B : Set Ω)
-    (h : ProbabilityTheory.IndepSet A B μ) : μ.real (A ∩ B) = μ.real A * μ.real B := by
-  simp only [MeasureTheory.measureReal_def, h.measure_inter_eq_mul, ENNReal.toReal_mul]
-example := neodvisna_povzetek (MeasureTheory.Measure.dirac (0 : ℝ)) Set.univ Set.univ
-  ((ProbabilityTheory.indepSet_iff_measure_inter_eq_mul MeasurableSet.univ MeasurableSet.univ _).mpr (by simp))
+theorem neodvisna_povzetek {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    [MeasureTheory.IsProbabilityMeasure μ] (A B : Set Ω) (hB : MeasurableSet B) :
+    (0 < μ.real B → ((ProbabilityTheory.cond μ B).real A = μ.real A ↔ μ.real (A ∩ B) = μ.real A * μ.real B)) ∧
+    (ProbabilityTheory.IndepSet A B μ → μ.real (A ∩ B) = μ.real A * μ.real B) :=
+  ⟨fun h0 => by rw [(pogojna_povzetek μ A B hB h0).1, div_eq_iff h0.ne'],
+    fun h => by simp only [MeasureTheory.measureReal_def, h.measure_inter_eq_mul, ENNReal.toReal_mul]⟩
+/-- Predpostavke trditve `neodvisna_povzetek` se dajo izpolniti (dva meta kovanca, A: v prvem, B: v drugem metu grb; 1/4 = 1/2·1/2). -/
+example := (neodvisna_povzetek (ProbabilityTheory.uniformOn (Set.univ : Set (Fin 2 × Fin 2)))
+  (↑({(0, 0), (0, 1)} : Finset (Fin 2 × Fin 2))) (↑({(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2))) ((Set.toFinite _).measurableSet)).1
+  (by rw [kovanca, show #({(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2)) = 2 by decide]; norm_num) |>.2
+  (by rw [← Finset.coe_inter, kovanca, kovanca, kovanca,
+    show #({(0, 0), (0, 1)} ∩ {(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2)) = 1 by decide,
+    show #({(0, 0), (0, 1)} : Finset (Fin 2 × Fin 2)) = 2 by decide,
+    show #({(0, 0), (1, 0)} : Finset (Fin 2 × Fin 2)) = 2 by decide]; norm_num)
 
 /-- Razlaga 7 in Ustno vprašanje 3: pri dveh metih kovanca (izidi Fin 2 × Fin 2, 0 = grb) sta »v prvem metu
 pade grb« in »v drugem metu pade grb« neodvisna: P(A·B) = 1/4 = 1/2 · 1/2 = P(A)·P(B), torej P(A/B) = P(A).
@@ -1209,23 +1232,30 @@ example :=
     · rw [show #(range 5 ∪ Ico 2 6) = 6 by decide]; simp; norm_num
   kviz3 (pA := w.1) (pB := w.2.1) (pU := w.2.2)
 
-/-- Preveri se 3, »0,2«: P(A)·P(B) = 0,2 bi bila P(A·B) le pri neodvisnih dogodkih; tu je P(A·B) = 0,3, zato A in B nista
-neodvisna.
+/-- Preveri se 3, »0,2«: P(A)·P(B) = 0,2 bi bila P(A·B) natanko pri neodvisnih dogodkih (P(A/B) = P(A)); tu je P(A·B) = 0,3, zato
+A in B nista neodvisna.
 trditev: MAT-SS-4/verjetnost#kviz3-02
 besedilo: »To je $P(A) \cdot P(B)$, kar velja le za neodvisna dogodka.« -/
 theorem kviz3_02 {α : Type*} [DecidableEq α] (Ω A B : Finset α) (pA : P Ω A = 0.5) (pB : P Ω B = 0.4)
-    (pU : P Ω (A ∪ B) = 0.6) : P Ω A * P Ω B = 0.2 ∧ P Ω (A ∩ B) ≠ P Ω A * P Ω B := by
+    (pU : P Ω (A ∪ B) = 0.6) : P Ω A * P Ω B = 0.2 ∧ P Ω (A ∩ B) ≠ P Ω A * P Ω B ∧
+    (P Ω (A ∩ B) = P Ω A * P Ω B ↔ Pp Ω A B = P Ω A) := by
   obtain ⟨h, -⟩ := kviz3 Ω A B pA pB pU
+  rw [← and_assoc]; refine ⟨?_, (neodvisnost Ω A B (by rw [pB]; norm_num)).symm⟩
   rw [h, pA, pB]; norm_num
 example := kviz3_02 (range 10) (range 5) (Ico 2 6) ((P_iz 5 10 (by decide) (by decide)).trans (by norm_num))
   ((P_iz 4 10 (by decide) (by decide)).trans (by norm_num)) ((P_iz 6 10 (by decide) (by decide)).trans (by norm_num))
 
-/-- Preveri se 3, »0,9«: P(A) + P(B) = 0,9, a P(A·B) ≤ P(A) = 0,5 za vsaka dogodka.
+/-- Preveri se 3, »0,9«: P(A) + P(B) = 0,9, a P(A·B) ≤ P(A) = 0,5, zato P(A·B) ne more biti 0,9.
 trditev: MAT-SS-4/verjetnost#kviz3-09
 besedilo: »To je $P(A) + P(B)$. Produkt $A \cdot B$ pomeni »oba hkrati« in ne more biti verjetnejši od $A$ samega.« -/
-theorem kviz3_09 {α : Type*} [DecidableEq α] (Ω A B : Finset α) : (0.5 : ℚ) + 0.4 = 0.9 ∧ (0.5 : ℚ) < 0.9 ∧
-    P Ω (A ∩ B) ≤ P Ω A :=
-  ⟨by norm_num, by norm_num, div_le_div_of_nonneg_right (by exact_mod_cast card_le_card inter_subset_left) (by positivity)⟩
+theorem kviz3_09 {α : Type*} [DecidableEq α] (Ω A B : Finset α) (pA : P Ω A = 0.5) (pB : P Ω B = 0.4) :
+    P Ω A + P Ω B = 0.9 ∧ P Ω (A ∩ B) ≤ P Ω A ∧ P Ω (A ∩ B) ≠ 0.9 := by
+  have h : P Ω (A ∩ B) ≤ P Ω A :=
+    div_le_div_of_nonneg_right (by exact_mod_cast card_le_card inter_subset_left) (by positivity)
+  refine ⟨by rw [pA, pB]; norm_num, h, fun e => ?_⟩
+  rw [e, pA] at h; norm_num at h
+example := kviz3_09 (range 10) (range 5) (Ico 2 6) ((P_iz 5 10 (by decide) (by decide)).trans (by norm_num))
+  ((P_iz 4 10 (by decide) (by decide)).trans (by norm_num))
 
 /-- Preveri se 3, »0,0«: pri P(A) = 0,5, P(B) = 0,4 in P(A·B) = 0 bi bila P(A + B) = 0,9, ne 0,6.
 trditev: MAT-SS-4/verjetnost#kviz3-00

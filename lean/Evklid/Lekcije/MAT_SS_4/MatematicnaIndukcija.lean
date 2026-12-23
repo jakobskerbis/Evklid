@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/matematicna-indukcija.md
-sha256: 1f725cb7fd640f814b7481dc95b5114342591176da6f1f6ca19d5ebbbe900bdc
+sha256: b0dfbc3623045cea14f748fcd81190704798f7f325c48654baeb5bcc9ce6593e
 Model: P : ℕ → Prop, naravna števila lekcije so n ≥ 1; vsota 1 + 2 + … + n je ∑ k ∈ Icc 1 n (ali range n s členom k + 1).
   Hanojski stolpi: lega pove za vsako ploščico (0 = najmanjša), na katerem od treh kolov je; poteza prestavi eno ploščico, če
   manjših ni ne na začetnem ne na ciljnem kolu; H n je najmanjše število potez od lege »vse na kolu 0« do »vse na kolu 2«.
@@ -9,7 +9,8 @@ Ni v Leanu: zgodovina (Maurolico, Pascal); simulaciji (domine, Hanojski stolpi);
   (rekurzivni predpis a₁ = 2, aₙ₊₁ = 3aₙ − 2 in definicija Sₙ sta vzeta kot definiciji, ustno vprašanje 2 je dokazano pri
   odgovoru); navodila o zapisu dokaza (»baza: preverimo P(n₀)«, »korak: izpeljemo P(n + 1)«, »predpostavko res uporabi«);
   razlaga, zakaj dokaza ne začnemo s P(n + 1), je dokazana le s primeroma (1 = −1 ⇒ 1 = 1; neresnična P(n + 1) ⇒ 0 = 0);
-  »sto naključnih primerov ni dokaz« je dokazan s protiprimerom n² + n + 41; vprašanja, ponujeni odgovori in točkovanje.
+  »sto naključnih primerov ni dokaz« je dokazan s protiprimerom n² + n + 41; vprašanja, ponujeni odgovori in točkovanje;
+  korak ustnega vprašanja 3, (n + 1)! > (n + 1)·2ⁿ > 2ⁿ⁺¹, je le v dokazu izreka `ustno3`.
 -/
 module
 
@@ -112,9 +113,10 @@ veljati za vse n.
 trditev: MAT-SS-4/matematicna-indukcija#najmanjsi-protiprimer
 besedilo: »Vsaka neprazna množica naravnih števil ima najmanjši element; označimo ga z $m$. Ker $P(1)$ velja, je $m > 1$, zato je $m - 1$ naravno število in $P(m - 1)$ velja, ker je $m$ najmanjši protiprimer. Po koraku potem velja tudi $P(m)$, kar je protislovje.« -/
 theorem najmanjsi_protiprimer (P : ℕ → Prop) (h1 : P 1) (h : {n | 1 ≤ n ∧ ¬ P n}.Nonempty) :
-    ∃ m, IsLeast {n | 1 ≤ n ∧ ¬ P n} m ∧ 1 < m ∧ 1 ≤ m - 1 ∧ P (m - 1) ∧
+    (∀ s : Set ℕ, s.Nonempty → ∃ m, IsLeast s m) ∧ ∃ m, IsLeast {n | 1 ≤ n ∧ ¬ P n} m ∧ 1 < m ∧ 1 ≤ m - 1 ∧ P (m - 1) ∧
       ¬ ∀ n, 1 ≤ n → P n → P (n + 1) := by
   classical
+  refine ⟨fun s h => ⟨sInf s, Nat.sInf_mem h, fun _ => Nat.sInf_le⟩, ?_⟩
   have hm := Nat.find_spec h
   have hl : ∀ x ∈ {n | 1 ≤ n ∧ ¬ P n}, Nat.find h ≤ x := fun x hx => Nat.find_min' h hx
   generalize Nat.find h = m at hm hl
@@ -451,6 +453,21 @@ theorem primer3_n0 :
   by_contra hc
   have := h 4 (by omega)
   norm_num at this
+
+/-- Povzetek, baza: če P(n₀) drži in od n₀ naprej velja korak, velja P(n) za vse n ≥ n₀; pri 2ⁿ > n² je najmanjši tak n₀ enak 5
+(pri n = 1 trditev drži, a korak iz 1 v 2 odpove; korak velja od 3 naprej, a trditev pri 3 in 4 ne drži).
+trditev: MAT-SS-4/matematicna-indukcija#baza-najmanjsi-n0
+besedilo: »Baza je pri najmanjšem $n_0$, pri katerem trditev drži in od katerega naprej velja korak.« -/
+theorem baza_najmanjsi_n0 :
+    (∀ (P : ℕ → Prop) (n₀ : ℕ), P n₀ → (∀ n, n₀ ≤ n → P n → P (n + 1)) → ∀ n, n₀ ≤ n → P n) ∧
+    IsLeast {n₀ : ℕ | 1 ≤ n₀ ∧ 2 ^ n₀ > n₀ ^ 2 ∧ ∀ n, n₀ ≤ n → 2 ^ n > n ^ 2 → 2 ^ (n + 1) > (n + 1) ^ 2} 5 := by
+  refine ⟨fun P n₀ => nacelo_n0 P n₀, ⟨by norm_num, by norm_num, fun n hn => (primer3_sklep.1 n hn).2.2⟩, ?_⟩
+  rintro n ⟨h1, h2, h3⟩
+  rcases (primer3_predpostavka n).1 h2 with rfl | rfl | h
+  · omega
+  · exact absurd (h3 1 le_rfl (by norm_num)) (by norm_num)
+  · exact h
+example := baza_najmanjsi_n0.1 (fun n => 2 ≤ n) 2 le_rfl (fun n _ h => Nat.le_succ_of_le h) 3 (by norm_num)
 
 /-- Hanojski stolpi, poteza: natanko ena ploščica i zamenja kol; na začetnem in ciljnem kolu ni manjše ploščice j < i. -/
 def Poteza {n : ℕ} (s t : Fin n → Fin 3) : Prop :=

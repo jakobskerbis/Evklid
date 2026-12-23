@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/zvezne-funkcije-in-bisekcija.md
-sha256: d608b9d03bf8a29874fb77d4e8fbf2ecbe2c16e3f12a6d56f23243bdd1396c38
+sha256: 01117c8876b35a429b974e01a3b8f405b2bfbd24ec1f4e3aa6310b77446fedd9
 Model: en korak bisekcije je `korak` (sredina c, obdržana polovica z različnima predznakoma; če je f(c) = 0, obdrži levo
 polovico), interval po n korakih `bisekcija f a b n`; »zaokroži se na« je `zaokrozi k x = ⌊x·10ᵏ + ½⌋`. Približki »≈« so
 dokazani kot |vrednost − približek| ≤ pol enote zadnjega zapisanega mesta. Dolg na obroke je zaporedje `dolg r n`. Funkcija
@@ -652,16 +652,17 @@ theorem primer1_tri_nicle :
 /-- Funkcija iz primera 2. -/
 noncomputable def f₂ (x : ℝ) : ℝ := x ^ 3 + x - 3
 
-/-- Razlaga 5: `f(1) = −1`, `f(2) = 7`, zato je na `[1, 2]` ničla; sredina intervala `[1, 2]` je `1,5`, korak obdrži polovico `[1;
-1,5]`, na kateri se predznak zamenja.
+/-- Razlaga 5: `f(1) = −1`, `f(2) = 7`, zato je na `[1, 2]` ničla; prvi korak s sredino `1,5` obdrži polovico `[1;
+1,5]`, vsak korak pa z `f(c) = 0` najde ničlo ali obdrži polovico, na kateri se predznak zamenja.
 trditev: MAT-SS-4/zvezne-funkcije-in-bisekcija#bisekcija-nacrt
-besedilo: »Velja $f(1) = -1 < 0$ in $f(2) = 7 > 0$, torej je ničla na $[1, 2]$. Interval razpoloviš v sredini $c = \frac{a + b}{2}$ in izračunaš $f(c)$. Obdržiš tisto polovico, na kateri se predznak zamenja.« -/
-theorem bisekcija_nacrt : f₂ 1 = -1 ∧ f₂ 2 = 7 ∧ (∃ x ∈ Icc (1:ℝ) 2, f₂ x = 0) ∧
-    ∀ a b c : ℝ, c = (a + b) / 2 → f₂ a * f₂ b < 0 → f₂ c ≠ 0 →
+besedilo: »Velja $f(1) = -1 < 0$ in $f(2) = 7 > 0$, torej je ničla na $[1, 2]$. Interval razpoloviš v sredini $c = \frac{a + b}{2}$ in izračunaš $f(c)$. Če je $f(c) = 0$, je $c$ ničla in si končal. Sicer obdržiš tisto polovico, na kateri se predznak zamenja.« -/
+theorem bisekcija_nacrt : f₂ 1 = -1 ∧ f₂ 2 = 7 ∧ (∃ x ∈ Icc (1:ℝ) 2, f₂ x = 0) ∧ korak f₂ (1, 2) = (1, 1.5) ∧
+    ∀ a b c : ℝ, c = (a + b) / 2 → f₂ a * f₂ b < 0 → f₂ c = 0 ∨
       (korak f₂ (a, b) = (a, c) ∧ f₂ a * f₂ c < 0) ∨ (korak f₂ (a, b) = (c, b) ∧ f₂ c * f₂ b < 0) := by
   obtain ⟨x, hx, h⟩ := izrek_o_nicli f₂ 1 2 (by norm_num) (by unfold f₂; fun_prop) (by norm_num [f₂])
-  exact ⟨by norm_num [f₂], by norm_num [f₂], ⟨x, Ioo_subset_Icc_self hx, h⟩, obdrzi_polovico f₂⟩
-example := bisekcija_nacrt.2.2.2 1 2 1.5 (by norm_num) (by norm_num [f₂]) (by norm_num [f₂])
+  exact ⟨by norm_num [f₂], by norm_num [f₂], ⟨x, Ioo_subset_Icc_self hx, h⟩, (zamenjava_rastoca f₂ 1 2 1.5 (by norm_num) (by norm_num [f₂])
+    (by norm_num [f₂])).1 (by norm_num [f₂]), fun a b c hc hab => or_iff_not_imp_left.2 (obdrzi_polovico f₂ a b c hc hab)⟩
+example := bisekcija_nacrt.2.2.2.2 1 2 1.5 (by norm_num) (by norm_num [f₂])
 
 /-- Primer 2, korak 1: `f(1) = −1 < 0`, `f(2) = 7 > 0`.
 trditev: MAT-SS-4/zvezne-funkcije-in-bisekcija#primer2-pogoj

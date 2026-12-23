@@ -125,7 +125,7 @@ Pravilo sosedov v simbolih je $\binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}$
 
 V simulaciji spodaj (»Kombinacije in binomski simbol«) nastavi n = 5 in k = 2 ter izklopi »vrstni red je pomemben«: simulacija našteje vseh $\binom{5}{2} = 10$ izborov. Nato nastavi k = 3 in opazuj, da jih je spet $10$. To je simetrija $\binom{5}{2} = \binom{5}{3}$ v Pascalovem trikotniku: vsak izbor dveh črk hkrati določa tri neizbrane.
 
-**6. Dvočlenik z minusom.** $(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je negativna, soda pozitivna, zato se predznaki izmenjujejo:
+**6. Dvočlenik z minusom.** $(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna, zato se predznaki izmenjujejo:
 
 $$(a-b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$$
 
@@ -264,7 +264,7 @@ $$T_{k+1} = \binom{n}{k}a^{n-k}b^k$$
 4. Vstavi $k$ in izračunaj koeficient, skupaj s potenco števila.
 
 **Pazi na**
-- $(a+b)^n \ne a^n + b^n$: razvoj ima $n + 1$ členov.
+- Za $n \ge 2$ je v splošnem $(a+b)^n \ne a^n + b^n$: razvoj ima $n + 1$ členov.
 - Potenciraj cel člen: $(2x)^3 = 8x^3$; pri $(a-b)^n$ piši $(a+(-b))^n$.
 - Člen z $\binom{n}{k}$ je $(k+1)$-ti, vrstice štejemo od $0$.
 
@@ -379,9 +379,9 @@ napis: 2,6; 2,5 | C | desno
 
 ? Kaj se zgodi z razvojem $(a+b)^6$, če $b$ zamenjamo z $-b$?
 - Vsi členi postanejo negativni.
-~ Soda potenca $-b$ je pozitivna, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo pozitivni.
+~ Pri $a, b > 0$ je soda potenca $-b$ pozitivna, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo pozitivni.
 - Spremeni se le predznak zadnjega člena.
-~ Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Negativni so členi z liho potenco $b$.
+~ Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Pri $a, b > 0$ so negativni členi z liho potenco $b$.
 + Koeficienti po absolutni vrednosti ostanejo enaki, negativni postanejo členi z liho potenco $b$.
 > $(a-b)^6 = a^6 - 6a^5b + 15a^4b^2 - 20a^3b^3 + 15a^2b^4 - 6ab^5 + b^6$: predznaki se izmenjujejo.
 

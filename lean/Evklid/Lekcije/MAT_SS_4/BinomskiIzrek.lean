@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-4/binomski-izrek.md
-sha256: a9d1ca3cfbf6a6978b579e6bae0017bed6cf48c24b211738c402b79225fbf448
+sha256: 4183a038b00c33542c08025989b06d032030001a416e364b1894b8975b0b453b
 Model: a in b sta elementa poljubnega komutativnega kolobarja. Kjer gre za člene in koeficiente razvoja, je (a + b)ⁿ polinom
 `razvoj n` v dveh spremenljivkah s celimi koeficienti, člen aⁿ⁻ᵏbᵏ pa eksponenta `eksp n k`; »razvoj ima n + 1 členov« pomeni
 n + 1 neničelnih koeficientov. Potence dvočlenikov z x so polinomi v ℤ[X] (`coeff` = koeficient, `support` = eksponenti
@@ -252,14 +252,39 @@ theorem ustno1 (n : ℕ) :
 /-- Predpostavka trditve `ustno1` se da izpolniti (n = 4, k = 1). -/
 example := (ustno1 4).2.2.2 1 (by decide)
 
+/-- pomozno
+Razvoj je vsota zmnožkov izbir (iz vsakega oklepaja a ali b), zmnožek izbire je aⁿ⁻ᵏbᵏ natanko pri k izbranih b. -/
+theorem izbire (n k : ℕ) :
+    (razvoj n = ∑ s ∈ (range n).powerset, ∏ i ∈ range n, if i ∈ s then MvPolynomial.X 1 else MvPolynomial.X 0) ∧
+    ∀ s ∈ (range n).powerset, (∏ i ∈ range n, if i ∈ s then MvPolynomial.X 1 else MvPolynomial.X 0 : MvPolynomial (Fin 2) ℤ) =
+      MvPolynomial.X 0 ^ (n - k) * MvPolynomial.X 1 ^ k ↔ #s = k := by
+  have p : ∀ s ∈ (range n).powerset, (∏ i ∈ range n, if i ∈ s then MvPolynomial.X 1 else MvPolynomial.X 0 :
+      MvPolynomial (Fin 2) ℤ) = MvPolynomial.X 0 ^ (n - #s) * MvPolynomial.X 1 ^ #s := by
+    intro s hs
+    rw [mem_powerset] at hs
+    rw [prod_ite, prod_const, prod_const, filter_mem_eq_inter, inter_eq_right.2 hs, filter_notMem_eq_sdiff,
+      card_sdiff_of_subset hs, card_range, mul_comm]
+  refine ⟨?_, fun s hs => ⟨fun h => ?_, fun h => by rw [p s hs, h]⟩⟩
+  · rw [sum_congr rfl p, razvoj, add_comm]
+    have h := sum_pow_mul_eq_add_pow (MvPolynomial.X 1 : MvPolynomial (Fin 2) ℤ) (MvPolynomial.X 0) (range n)
+    rw [card_range] at h
+    rw [← h]; exact sum_congr rfl fun s _ => mul_comm _ _
+  · rw [p s hs] at h
+    have e := congrArg (MvPolynomial.eval ![1, 2]) h
+    simp at e
+    exact e
+
 /-- Ustno vprašanje 2: vsaka izbira oklepajev s, iz katerih vzamemo b, da zmnožek a^(n − #s)·b^#s, vsota vseh je (a + b)ⁿ; izbir s
 k oklepaji je n nad k in toliko je koeficient pri aⁿ⁻ᵏbᵏ.
 trditev: MAT-SS-4/binomski-izrek#ustno2
 besedilo: »Zmnožek $a^{n-k}b^k$ dobimo natanko takrat, ko iz $k$ oklepajev vzamemo $b$, iz preostalih $n - k$ pa $a$. Teh $k$ oklepajev lahko izmed $n$ izberemo na $\binom{n}{k}$ načinov, zato se $\binom{n}{k}$ enakih zmnožkov sešteje v koeficient $\binom{n}{k}$.« -/
 theorem ustno2 (n k : ℕ) (hk : k ≤ n) :
     (∀ a b : ℝ, (a + b) ^ n = ∑ s ∈ (range n).powerset, a ^ (n - #s) * b ^ #s) ∧
-    #{s ∈ (range n).powerset | #s = k} = Nat.choose n k ∧ (razvoj n).coeff (eksp n k) = Nat.choose n k := by
-  refine ⟨fun a b => ?_, ?_, razvoj_koef n k hk⟩
+    #{s ∈ (range n).powerset | #s = k} = Nat.choose n k ∧ (razvoj n).coeff (eksp n k) = Nat.choose n k ∧
+    (razvoj n = ∑ s ∈ (range n).powerset, ∏ i ∈ range n, if i ∈ s then MvPolynomial.X 1 else MvPolynomial.X 0) ∧
+    ∀ s ∈ (range n).powerset, (∏ i ∈ range n, if i ∈ s then MvPolynomial.X 1 else MvPolynomial.X 0 : MvPolynomial (Fin 2) ℤ) =
+      MvPolynomial.X 0 ^ (n - k) * MvPolynomial.X 1 ^ k ↔ #s = k := by
+  refine ⟨fun a b => ?_, ?_, razvoj_koef n k hk, izbire n k⟩
   · have h := sum_pow_mul_eq_add_pow b a (range n)
     rw [card_range] at h
     rw [add_comm a b, ← h]
@@ -271,7 +296,7 @@ example := ustno2 4 2 (by norm_num)
 /-- Pazi na: (a+b)ⁿ in aⁿ + bⁿ sta za n ≥ 2 različna polinoma, za pozitivna a in b je (a+b)ⁿ celo vedno večje; razvoj ima
 n + 1 členov. Pri n = 1 sta enaka.
 trditev: MAT-SS-4/binomski-izrek#ne-razdeli-se
-besedilo: »$(a+b)^n \ne a^n + b^n$: razvoj ima $n + 1$ členov.« -/
+besedilo: »Za $n \ge 2$ je v splošnem $(a+b)^n \ne a^n + b^n$: razvoj ima $n + 1$ členov.« -/
 theorem ne_razdeli_se (n : ℕ) (hn : 2 ≤ n) : razvoj n ≠ MvPolynomial.X 0 ^ n + MvPolynomial.X 1 ^ n ∧
     (∀ a b : ℝ, 0 < a → 0 < b → a ^ n + b ^ n < (a + b) ^ n) ∧ #(razvoj n).support = n + 1 := by
   have p : ∀ a b : ℝ, 0 < a → 0 < b → a ^ n + b ^ n < (a + b) ^ n := by
@@ -371,12 +396,19 @@ theorem simulacija_5_2 : Nat.choose 5 2 = 10 ∧ Nat.choose 5 3 = 10 := by decid
 
 /-- Razlaga 6: `(a−b)ⁿ = (a+(−b))ⁿ = Σ (−1)^k·C(n,k)·a^(n−k)·b^k` (predznaki se izmenjujejo).
 trditev: MAT-SS-4/binomski-izrek#binomski-izrek-minus
-besedilo: »$(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je negativna, soda pozitivna, zato se predznaki izmenjujejo« -/
+besedilo: »$(a-b)^n$ zapišemo kot $(a+(-b))^n$. Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna, zato se predznaki izmenjujejo« -/
 theorem binomski_izrek_minus {R : Type*} [CommRing R] (a b : R) (n : ℕ) :
     (a - b) ^ n = ∑ k ∈ range (n + 1), (-1) ^ k * (Nat.choose n k : R) * a ^ (n - k) * b ^ k := by
   rw [sub_eq_add_neg, binomski_izrek]
   refine sum_congr rfl fun k _ => ?_
   rw [neg_pow]; ring
+
+/-- Razlaga 6: za b > 0 je liha potenca števila −b negativna, soda pozitivna.
+trditev: MAT-SS-4/binomski-izrek#predznak-potence
+besedilo: »Liha potenca števila $-b$ je za $b > 0$ negativna, soda pozitivna« -/
+theorem predznak_potence (b : ℝ) (hb : 0 < b) (k : ℕ) : (Odd k → (-b) ^ k < 0) ∧ (Even k → 0 < (-b) ^ k) :=
+  ⟨fun h => h.pow_neg (by linarith), fun h => h.pow_pos (by linarith)⟩
+example := And.intro ((predznak_potence 2 (by norm_num) 3).1 (by decide)) ((predznak_potence 2 (by norm_num) 2).2 (by decide))
 
 /-- Pazi na: (2x)³ = 8x³ (potenciramo cel člen, 2x³ je premalo); (a − b)ⁿ = (a + (−b))ⁿ.
 trditev: MAT-SS-4/binomski-izrek#potenciraj-cel-clen
@@ -828,15 +860,30 @@ theorem kviz3 {R : Type*} [CommRing R] (a b : R) :
     (a - b) ^ 6 = a ^ 6 - 6 * a ^ 5 * b + 15 * a ^ 4 * b ^ 2 - 20 * a ^ 3 * b ^ 3 + 15 * a ^ 2 * b ^ 4 -
       6 * a * b ^ 5 + b ^ 6 := by ring
 
-/-- Preveri se 3: (−b)⁶ = b⁶; členi z liho potenco −b so nasprotni, s sodo potenco enaki.
+/-- Preveri se 3: (−b)⁶ = b⁶; členi z liho potenco −b so nasprotni, s sodo potenco enaki; pri realnih a, b > 0 so torej členi z
+liho potenco b negativni.
 trditev: MAT-SS-4/binomski-izrek#kviz3-zadnji
-besedilo: »Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Negativni so členi z liho potenco $b$.« -/
+besedilo: »Zadnji člen je $(-b)^6 = b^6$, torej celo ostane pozitiven. Pri $a, b > 0$ so negativni členi z liho potenco $b$.« -/
 theorem kviz3_zadnji {R : Type*} [CommRing R] (a b : R) : (-b) ^ 6 = b ^ 6 ∧
     (∀ k, Odd k → a ^ (6 - k) * (-b) ^ k = -(a ^ (6 - k) * b ^ k)) ∧
-    ∀ k, Even k → a ^ (6 - k) * (-b) ^ k = a ^ (6 - k) * b ^ k :=
-  ⟨by ring, fun k hk => by rw [hk.neg_pow]; ring, fun k hk => by rw [hk.neg_pow]⟩
-/-- Predpostavki trditve `kviz3_zadnji` se dasta izpolniti (k = 1 in k = 2). -/
-example := And.intro ((kviz3_zadnji (1 : ℤ) 2).2.1 1 (by decide)) ((kviz3_zadnji (1 : ℤ) 2).2.2 2 (by decide))
+    (∀ k, Even k → a ^ (6 - k) * (-b) ^ k = a ^ (6 - k) * b ^ k) ∧
+    ∀ x y : ℝ, 0 < x → 0 < y → ∀ k, Odd k → x ^ (6 - k) * (-y) ^ k < 0 :=
+  ⟨by ring, fun k hk => by rw [hk.neg_pow]; ring, fun k hk => by rw [hk.neg_pow],
+    fun _ y hx hy k hk => mul_neg_of_pos_of_neg (pow_pos hx _) ((predznak_potence y hy k).1 hk)⟩
+/-- Predpostavke trditve `kviz3_zadnji` se dajo izpolniti (k = 1 in k = 2; x = 1, y = 2). -/
+example := And.intro ((kviz3_zadnji (1 : ℤ) 2).2.1 1 (by decide)) (And.intro ((kviz3_zadnji (1 : ℤ) 2).2.2.1 2 (by decide))
+  ((kviz3_zadnji (1 : ℤ) 2).2.2.2 1 2 (by norm_num) (by norm_num) 1 (by decide)))
+
+/-- Preveri se 3, prvi napačni odgovor: pri a, b > 0 je soda potenca −b pozitivna, zato so členi z b⁰, b², b⁴, b⁶ v (a−b)⁶ pozitivni.
+trditev: MAT-SS-4/binomski-izrek#kviz3-sodi
+besedilo: »Pri $a, b > 0$ je soda potenca $-b$ pozitivna, zato členi z $b^0$, $b^2$, $b^4$, $b^6$ ostanejo pozitivni.« -/
+theorem kviz3_sodi (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : (∀ k, Even k → 0 < (-b) ^ k) ∧
+    ∀ k ∈ ({0, 2, 4, 6} : Finset ℕ), 0 < (Nat.choose 6 k : ℝ) * a ^ (6 - k) * (-b) ^ k := by
+  have h : ∀ k, Even k → 0 < (-b) ^ k := fun k => (predznak_potence b hb k).2
+  refine ⟨h, fun k hk => ?_⟩
+  have hk' : Even k ∧ k ≤ 6 := by revert k; decide
+  exact mul_pos (mul_pos (by exact_mod_cast Nat.choose_pos hk'.2) (pow_pos ha _)) (h k hk'.1)
+example := (kviz3_sodi 1 2 (by norm_num) (by norm_num)).2 4 (by decide)
 
 /-- Koeficient polinoma (x + 3)⁵ pri x³ je 90.
 pomozno -/
