@@ -37,7 +37,7 @@ import { initFeedback, showFeedback, renderFeedbackCard } from "./feedback.js";
 import { initInstall, installSheetOpen, closeInstallSheet } from "./install.js";
 // Igre (games/, ~0,7 MB kode; naloge predmetov še ~0,1–0,4 MB na predmet, games/subjects/) se naložijo šele, ko jih učenec odpre, ali v mirnem trenutku po
 // zagonu: prvo odprtje Evklida mora prenesti in zagnati pol manj kode (j, 2026-11-04: »stran deluje počasi«).
-import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
+import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl, vRoku } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
 let gamesMod = null;
 let gamesCtx = null;
 let gamesP = null;
@@ -72,12 +72,12 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, lessonFromTopic, izNaloge, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
-import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
+import { ciljVObrazcu, ciljVmes, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
 import { goalTabbarView, datumCilja } from "./goal-data.js";
 import { loadPapers, paperLabel, fileText, examName as siExamName, SI_EXAMS } from "./exam-papers.js";
 // Zasloni, ki niso Učna pot (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2): skener z
@@ -176,6 +176,7 @@ const openTopic = (id, ...a) => {
   return vad("openTopic")(id, ...a);
 };
 const nextPractice = vad("nextPractice");
+const vadiTemo = vad("vadiTemo"); // tema z nalogo ali testom predznanja na vrhu (»Vadi«)
 const learnWithTutor = vad("learnWithTutor");
 const startSession = vad("startSession");
 const loadCompetition = (...a) => {
@@ -358,6 +359,7 @@ const loadLeague = (id) => {
   return leagueMod.load().then((m) => m.loadLeague(id, apiGen)).catch(() => leagueMod.now() || viewNote("#league-content", "off.noConnection", true));
 };
 predOdjavo.add(() => leagueMod.now()?.vnaprejKonec?.());
+predOdjavo.add(() => samoShrani?.odjava()); // neposlana sprememba v Nastavitvah
 // Liga vnaprej (odprt »Jaz«, dotik vrstice Lige).
 const prefetchLeague = () => {
   const id = state.student?.id;
@@ -476,7 +478,7 @@ const fromPack = (url, opts, napaka) => {
     () => Promise.reject(napaka()),
   );
 };
-const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true });
+const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true }), prepozno = brezPovezave(() => t("off.serverBusy"));
 // Računalnik z Evklidom je ugasnjen ali okno ni odprto: ngrok ali Cloudflare vrneta
 // svojo napako. Takrat delamo kot brez povezave (vaje iz shranjenega paketa).
 // Napaka v JSON pride od našega strežnika (npr. 502, ko branje rokopisa ne uspe):
@@ -502,9 +504,9 @@ function setUpdating(on) {
   serverUpdating = on;
   setTimeout(() => syncOfflineBanner(), 0);
 }
-async function fetchThroughRestart(url, init) {
+async function fetchThroughRestart(url, init, rok = 0) {
   try {
-    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)) });
+    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)), rok: rok || (/\/messages$/.test(url) && init.body.length < 2e5 ? 60000 : 0) }); // slika na počasni povezavi potuje dlje
   } finally {
     setUpdating(false);
   }
@@ -518,7 +520,7 @@ const ERROR_CODE = /^(block|gr|kv|comp|chk)\.[A-Za-z]+$/;
 // hint: neobvezen drugi ključ (npr. »block.hintGuest«), ki ga dodamo za razlogom, kako do več vprašanj.
 const serverError = (err, status) => {
   const own = typeof err?.code === "string" && ERROR_CODE.test(err.code) ? t(err.code, err.params || {}) : null;
-  if (!own || own === err.code) return err?.error || t("common.error", { status });
+  if (!own || own === err.code) return err?.error || (status >= 500 ? t("off.serverBusy") : t("common.error", { status }));
   const hint = typeof err.hint === "string" && ERROR_CODE.test(err.hint) ? t(err.hint) : "";
   return hint && hint !== err.hint ? `${own} ${hint}` : own;
 };
@@ -559,8 +561,8 @@ const api = (url, opts = {}) => {
   // ohrani: klic, ki ne spremeni ničesar, kar je shranjeno (naloga vadnice vnaprej, prefetchPractice).
   if (!get && !opts.ohrani) sprememba();
   const w = get && apiWarm.take(url);
-  if (w) return w.catch(() => api(url));
-  if (get && apiInFlight.has(url)) return apiInFlight.get(url).then(kopija);
+  const skupen = w ? w.catch(() => api(url, opts)) : get && apiInFlight.get(url)?.then(kopija);
+  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno()), () => serverUpdating); // »Poskusi znova« vpraša na novo
   const p = (async () => {
     const id = ++apiSeq;
     if (!opts.ozadje) apiOpen.add(id); // klic v ozadju (paket za vaje brez povezave) ne zadrži konca zagona
@@ -591,18 +593,18 @@ const apiCall = async (url, opts = {}) => {
     if (local !== undefined) return local;
     throw napaka();
   }
-  const { ozadje, ohrani, ...init } = opts;
+  const { ozadje, ohrani, rok, ...init } = opts; // rok: najdaljše čakanje na odgovor strežnika (naloga-ux.js CAKAJ_MS)
   const res = await fetchThroughRestart(url, {
     ...init,
     headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
-  });
+  }, rok);
   if (!res || (res.status === 503 && res.headers.get("X-Offline")) || serverDown(res)) {
     // Gostitelj odgovori, naš strežnik pa ne (npr. med objavo nove različice): ne pišemo »Ni povezave z internetom«.
     // offline: sporočilo je že prevedeno in pove, ali manjka povezava ali odgovor strežnika (npr. 502 med objavo).
     // Brez odgovora ob delujočem internetu (navigator.onLine) ne dela Evklid, ne učenčeva povezava (UX maturanta 11).
     const napaka = brezPovezave(() => (navigator.onLine === false ? t("off.noConnection") : t("off.serverBusy")));
-    const local = fromPack(url, opts, napaka);
+    const local = res === undefined && navigator.onLine !== false ? res : fromPack(url, opts, napaka); // prepozno ni »brez povezave«
     if (local !== undefined) return local;
     throw napaka();
   }
@@ -611,7 +613,7 @@ const apiCall = async (url, opts = {}) => {
     // status: strežnik je odgovoril (napaka ni v povezavi); body: dodatni podatki (npr. unavailable).
     throw Object.assign(new Error(serverError(err, res.status)), { status: res.status, body: err });
   }
-  return res.json();
+  return vRoku(res.json(), rok, prepozno);
 };
 
 const MODE_NAMES = { A: t("chatMode.A"), B: t("chatMode.B") };
@@ -1046,6 +1048,7 @@ function initView(name, notes = false) {
   odprto(DEL_POGLEDA[name]);
   if (name === "chat") {
     freshChatIfStale();
+    requestAnimationFrame(() => autoGrow()); // osnutek, vrnjen med skritim klepetom, dobi pravo višino
     zgodovinaVidna();
     pripraviZaznavalnik();
     prefetchConversations(); // računalnik: seznam pogovorov je ob klepetu
@@ -1537,7 +1540,7 @@ function odpriNastavitev(el) {
   });
   // Neveljavno polje v zaprti skupini (npr. prazno ime): skupina se odpre, da brskalnik lahko pokaže napako.
   $("#settings-form").addEventListener("invalid", (e) => odpriNastavitev(e.target), true);
-  // Stikalo »Podrobna razlaga« (j, 27. 11. 2026): shrani se z gumbom Shrani kot druge nastavitve.
+  // Stikalo »Podrobna razlaga« (j, 27. 11. 2026): shrani se takoj kot druge nastavitve.
   $("#settings-form").addEventListener("click", (e) => {
     const sw = e.target.closest("[data-detailed]");
     if (!sw) return;
@@ -1714,6 +1717,7 @@ async function selectStudent(id) {
     showGames();
   }
   sendOffline();
+  if (localStorageGet(`evklid.nastavitve.${state.student.id}`)) samoMod.load().then(() => samoShrani.poslji(), () => {}); // spremembe iz Nastavitev, ki še čakajo
   state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: odprtje prejšnjega profila ne velja
   // Učna pot novega profila takoj, hkrati s seznamom pogovorov (prej šele za njim: dva čakanja strežnika zapored).
   state.pathKey = null;
@@ -2601,24 +2605,21 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
       bubble.classList.remove("typing");
       bubble.removeEventListener("click", skip);
       bubble.removeAttribute("title");
+      // Gumbi pridejo po izpisu: če je bil učenec na dnu, jih pokažemo (na telefonu bi bili pod robom, UX-160).
+      const mBox = $("#messages"), naDnu = mBox.scrollHeight - mBox.scrollTop - mBox.clientHeight < 80;
       // Odgovor, ki samo spremeni nastavitve, ne potrebuje »Razloži podrobneje«.
       if (doneData && !doneData.settings) addDeepButton(bubble, doneData.deep);
       // Ne, če je učenec med počasnim izpisom že poslal novo sporočilo (gumb samo pri zadnjem odgovoru).
       // bubble.isConnected: učenec je med izpisom morda odprl drug pogovor.
       if (doneData?.full_offer && bubble.isConnected && !bubble.nextElementSibling) addFullButton(bubble);
-      if (doneData?.choices && bubble.isConnected && !bubble.nextElementSibling) {
-        // Gumbi pridejo po izpisu: če je bil učenec na dnu, jih pokažemo (na telefonu bi bili pod robom).
-        const box = $("#messages");
-        const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-        addChoices(bubble, doneData.choices);
-        if (atBottom) requestAnimationFrame(() => (box.scrollTop = box.scrollHeight));
-      }
+      if (doneData?.choices && bubble.isConnected && !bubble.nextElementSibling) addChoices(bubble, doneData.choices);
       if (doneData?.open) addOpen(bubble, doneData.open);
       if (doneData?.text && !doneData.open?.some((x) => x.kind === "graph")) addGraphButton(bubble, doneData.text);
       if (cardsData) addCardsNote(bubble, cardsData);
       if (allowanceData) addAllowanceNote(bubble, allowanceData);
       if (doneData?.id) addMsgFoot(bubble, doneData);
       if (proposal) addProposal(bubble, proposal, { onConfirm: confirmChatProposal });
+      if (naDnu && bubble.isConnected) requestAnimationFrame(() => (mBox.scrollTop = mBox.scrollHeight));
       checkReplyFits(bubble, doneData?.id);
       if (state.pacer === pacer) state.pacer = null;
       // Nov jezik: vmesnik se naloži znova v njem (ko je odgovor izpisan).
@@ -2853,11 +2854,12 @@ const input = $("#input");
 // Če besedilo ne gre več v polje, se samodejno pokaže v večjem oknu (public/razpri.js). Zadnja sporočila
 // ostanejo vidna nad poljem.
 function autoGrow(stick, again) {
+  if (!input.offsetParent) return; // skrito polje se ne da izmeriti (UX-145); izmeri ga prikaz klepeta (initView)
   const box = $("#messages");
   const atBottom = typeof stick === "boolean" ? stick : box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   // Ležeč telefon (UX PR 2): dolgo vprašanje (npr. iz 3D sveta ali poskusa) ne vzame sporočil, polje največ tri vrstice.
   const lezece = matchMedia("(orientation: landscape) and (max-height: 500px)").matches;
-  const max = lezece ? 72 : Math.max(80, Math.round((window.visualViewport?.height || window.innerHeight) * 0.4));
+  const max = lezece ? 72 : Math.max(80, Math.round(((window.visualViewport?.height || window.innerHeight) - (parseFloat(document.documentElement.style.getPropertyValue("--tk-h")) || 0)) * 0.4)); // nad Evklidovo tipkovnico (UX-146)
   input.style.maxHeight = `${max}px`;
   input.style.height = "auto";
   // Formule (ulomek, koren …) se izrišejo kar v polju (public/predogled-vnosa.js): višina po izrisu, ne po surovem zapisu.
@@ -3260,6 +3262,7 @@ function fillSubjectOptions() {
 
 const courseCache = new Map(); // program → predmeti po letnikih (/api/paths?program=)
 let courseReq = 0;
+let courseBusy = false; // predmeti programa so na poti: izbira v obrazcu je še stara
 // Predmeti študijskega programa za letnik: predmeti letnika in izbirni predmeti (Nastavitve in meni profila).
 async function courseChoices(program, level) {
   if (!courseCache.has(program)) courseCache.set(program, await api(`/api/paths?program=${encodeURIComponent(program)}`).catch(() => []));
@@ -3325,14 +3328,17 @@ async function fillCourseOptions() {
   const sel = f.study_course;
   if (!program) return (sel.innerHTML = "");
   const req = ++courseReq;
+  courseBusy = true;
   const { y, mine, elect } = await courseChoices(program, f.curriculum_level.value);
   if (req !== courseReq) return; // medtem je bil izbran drug program
-  const s = state.student?.settings || {};
+  const s = (state.student && (samoShrani?.zCakajocim(state.student) ?? state.student).settings) || {}; // tudi še neposlan predmet
   const prev = [...mine, ...elect].some((c) => c.key === sel.value) ? sel.value : currentCourse(mine, elect, s);
   const opt = (c) => `<option value="${c.key}" data-subject="${c.subject}"${c.key === prev ? " selected" : ""}>${escapeHtml(courseName(c))}</option>`;
   sel.innerHTML =
     (mine.length ? `<optgroup label="${escapeHtml(t("path.year", { n: y }))}">${mine.map(opt).join("")}</optgroup>` : "") +
     (elect.length ? `<optgroup label="${escapeHtml(t("path.electives"))}">${elect.map(opt).join("")}</optgroup>` : "");
+  courseBusy = false;
+  samoShrani?.preveri();
 }
 
 // Narečje inštruktorja: možnosti za jezik pogovora; brez možnosti je vrstica skrita.
@@ -3347,18 +3353,28 @@ function fillLevelOptions() {
   fillSubjectOptions();
   fillGoalFields();
 }
-// Cilj, datum in dnevni opomnik (cilji so odvisni od šole: NPZ v OŠ, matura v SŠ, izpit na fakulteti).
-function fillGoalFields(fresh = false) {
-  const box = $("#settings-goal");
-  const f = $("#settings-form");
-  if (!box || !state.student) return;
-  const base = fresh || !box.innerHTML ? state.student.settings : { ...state.student.settings, ...readGoalFields(box) };
-  box.innerHTML = goalFieldsHtml({ ...base, educational_track: f.educational_track.value || base.educational_track, school_system: f.school_system.value || base.school_system }, { withReminder: true, idPrefix: "set-goal" });
-  wireGoalFields(box);
-}
+// Cilj, datum in dnevni opomnik (cilji so odvisni od šole: NPZ v OŠ, matura v SŠ, izpit na fakulteti; goal.js).
+const fillGoalFields = (fresh = null) =>
+  state.student && ciljVObrazcu($("#settings-goal"), $("#settings-form"), { ucenec: fresh || state.student, fresh: !!fresh, cela: !levelPicker || levelPicker.complete() });
 
 // Izbira šole po korakih (OŠ/SŠ/fakulteta → … → letnik).
 let levelPicker = null;
+let samoShrani = null; // vsaka sprememba v obrazcu se shrani sama (UX-135)
+const samoMod = lenModul("./nastavitve-samodejno.js", (m) => {
+  samoShrani = m.initSamodejno($("#settings-form"), {
+    t,
+    toast,
+    ime: () => state.student?.name || "",
+    idProfila: () => state.student?.id,
+    solaIzbrana: () => !!levelPicker?.complete(),
+    nalaga: () => courseBusy,
+    cilj: () => readGoalFields($("#settings-goal")),
+    ciljVmes: () => ciljVmes($("#settings-goal")),
+    shrani: (id, body) => api(`/api/students/${id}`, { method: "PUT", body, rok: 15_000 }),
+    shranjeno: nastavitveShranjene,
+    napolni: () => fillSettingsForm(),
+  });
+});
 
 // Kartica »Izbriši profil« nosi ime trenutnega profila (tudi po preimenovanju v Nastavitvah).
 function fillDeleteCard() {
@@ -3369,11 +3385,15 @@ function fillDeleteCard() {
 
 async function fillSettingsForm() {
   const f = $("#settings-form");
-  const s = state.student.settings;
+  const id = state.student.id;
   fillCornerSummary();
-  f.name.value = state.student.name;
   fillDeleteCard();
-  const programs = await loadPrograms(api);
+  // Modul za shranjevanje se ne naloži (brez povezave): obrazec je izpolnjen, vrstica pove, da se ne shranjuje.
+  const [programs] = await Promise.all([loadPrograms(api), samoMod.load().catch(() => null)]);
+  if (state.student?.id !== id) return; // medtem je bil izbran drug profil
+  const ucenec = samoShrani?.zCakajocim(state.student) ?? state.student;
+  const s = ucenec.settings;
+  f.name.value = ucenec.name;
   f.personality_setting.value = s.personality_setting;
   f.gender.value = s.gender || "";
   f.data_mode.value = s.data_mode || "auto";
@@ -3390,9 +3410,15 @@ async function fillSettingsForm() {
     f.school_system.addEventListener("change", () => levelPicker.setSystem(f.school_system.value));
   } else levelPicker.set(s);
   f.querySelector(`input[name=solving_mode][value=${s.solving_mode}]`).checked = true;
-  f.manual_weaknesses.value = state.student.manual_weaknesses.join(", ");
-  fillGoalFields(true);
+  f.manual_weaknesses.value = ucenec.manual_weaknesses.join(", ");
+  fillGoalFields(ucenec);
   fillLevelOptions();
+  if (samoShrani) samoShrani.izpolnjen();
+  else {
+    $("#settings-state").classList.add("warn");
+    $("#settings-state span").textContent = t("off.noConnection");
+    Object.assign($("#settings-state button"), { hidden: false, onclick: () => !samoShrani && fillSettingsForm() });
+  }
   if (state.pickUniversity) {
     state.pickUniversity = false;
     levelPicker.set({ ...s, educational_track: "UNIVERZA", study_program: "", curriculum_level: "" });
@@ -3418,41 +3444,13 @@ $("#lang-note").hidden = currentLang() === "sl";
   sel.addEventListener("change", () => localStorageSet("pace", sel.value));
 }
 
-$("#settings-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target;
-  const before = state.student.settings;
-  if (levelPicker && !levelPicker.complete()) {
-    alert(t("set.finishSchool"));
-    return;
-  }
-  const updated = await api(`/api/students/${state.student.id}`, {
-    method: "PUT",
-    body: {
-      name: f.name.value,
-      manual_weaknesses: f.manual_weaknesses.value,
-      settings: {
-        school_system: f.school_system.value,
-        ...(f.educational_track.value === "UNIVERZA"
-          ? { study_course: f.study_course.value, subject: f.study_course.selectedOptions[0]?.dataset.subject || state.student.settings.subject }
-          : { subject: f.subject.value, study_course: "" }),
-        educational_track: f.educational_track.value,
-        study_program: f.educational_track.value === "UNIVERZA" ? f.study_program.value : "",
-        curriculum_level: f.curriculum_level.value,
-        solving_mode: f.querySelector("input[name=solving_mode]:checked").value,
-        personality_setting: f.personality_setting.value,
-        gender: f.gender.value,
-        dialect: f.dialect.value,
-        data_mode: f.data_mode.value,
-        games: f.games.checked ? "off" : "on",
-        detailed: f.detailed.value === "1",
-        xp_goal: Number(f.xp_goal.value),
-        ...readGoalFields($("#settings-goal")),
-      },
-    },
-  });
+$("#settings-form").addEventListener("submit", (e) => e.preventDefault()); // Enter: polja se shranijo sama
+// Shranjena sprememba iz obrazca (public/nastavitve-samodejno.js). Obrazca ne izpolnimo znova: učenec ga lahko še ureja.
+function nastavitveShranjene(updated) {
   const i = state.students.findIndex((s) => s.id === updated.id);
-  state.students[i] = updated;
+  if (i >= 0) state.students[i] = updated;
+  if (state.student?.id !== updated.id) return; // med shranjevanjem je bil izbran drug profil
+  const before = state.student.settings;
   state.student = updated;
   if (before.xp_goal !== updated.settings.xp_goal) refreshXp().catch(() => null);
   syncCompetitionTab();
@@ -3467,16 +3465,10 @@ $("#settings-form").addEventListener("submit", async (e) => {
     state.pathKey = null; // Ponavljanje in Kartice (state.pathKey) za novi predmet, ne za prejšnjega
     refreshModes();
   }
-  // Prehod OŠ → SŠ ali SŠ → fakulteta: na Učni poti pokažemo, kaj je novega.
+  // Prehod OŠ → SŠ ali SŠ → fakulteta: Učna pot ob naslednjem odprtju pokaže, kaj je novega.
   const up = stageUp(before, updated.settings);
-  if (up) {
-    state.welcome = { stage: up };
-    return showView("path");
-  }
-  const ok = $("#settings-saved");
-  ok.hidden = false;
-  setTimeout(() => (ok.hidden = true), 2000);
-});
+  if (up || levelChanged(before, updated.settings)) state.welcome = up ? { stage: up } : null; // vrnitev na prejšnjo šolo: brez dobrodošlice
+}
 
 // ---------- nastavitve, ki jih spremeni inštruktor ----------
 
@@ -3484,6 +3476,7 @@ $("#settings-form").addEventListener("submit", async (e) => {
 function studentUpdated(updated) {
   if (!updated || updated.id !== state.student?.id) return;
   const before = state.student.settings;
+  samoShrani?.opusti(state.student, updated);
   const i = state.students.findIndex((s) => s.id === updated.id);
   if (i >= 0) state.students[i] = updated;
   state.student = updated;
@@ -3565,6 +3558,7 @@ async function showLevelCard() {
 async function applyLevel(settings) {
   const before = state.student.settings;
   const updated = await api(`/api/students/${state.student.id}`, { method: "PUT", body: { settings } });
+  samoShrani?.opusti(state.student, updated);
   state.students[state.students.findIndex((s) => s.id === updated.id)] = updated;
   state.student = updated;
   syncCompetitionTab();
@@ -3686,7 +3680,7 @@ document.addEventListener("click", (e) => {
 wireDanes({
   state,
   start: startSession,
-  topic: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())),
+  topic: (id) => (setBack("path"), vadiTemo(id)),
   save: (st, settings, yes) =>
     api(`/api/students/${st.id}`, { method: "PUT", body: { settings } })
       .then((u) => (studentUpdated(u), yes && currentView === "path" && loadPath()))
@@ -3710,7 +3704,7 @@ async function loadProgress() {
       st.settings.goal_reminder && st.settings.goal_date ? `<div class="goal-reminder preview">${reminderCardHtml(st, { preview: true })}</div>` : ""
     }`;
   const p = await api(`/api/students/${state.student.id}/progress`);
-  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
+  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), vadiTemo(id)) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
   // Delovni list za doma iz šibkih tem (iz nalog v Vadnici; strežnik pove, če je zaklenjen).
   const sheetBtn = $("#weak-sheet");
   $("#weak-sheet-msg").hidden = true;
@@ -4044,7 +4038,7 @@ function showTestPrep(edit = false) {
     (m) =>
       m.odpri(
         {
-          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, nextPractice, learnWithTutor, openLesson,
+          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, vadiTemo, nextPractice, learnWithTutor, openLesson,
           getStudent: () => state.student,
           pathKey: () => state.pathKey,
           box: () => $("#topic-content"),
@@ -4619,6 +4613,7 @@ async function openFromTutor({ view, mode } = {}) {
 initObrat(); // bralni položaj ob obratu zaslona (UX PR 2)
 initOkna({
   showView,
+  klepetCez: (view = currentView, n = izNaloge()) => (showView("chat"), view !== "chat" && (state.chatReturn = { view, open: () => view === "uci" && lessonFromTopic(n), conv: state.conversationId })),
   initView: (name) => (name === "account" ? renderAccount() : initView(name)),
   leaveView: (name) => {
     if (name === "chat" && currentView !== "chat") leaveChat(); // zaprto okno inštruktorja: od tu teče 10 min
@@ -4808,7 +4803,7 @@ initTextbook({
   renderMath,
   escapeHtml,
   getStudent: () => state.student,
-  openTopic,
+  openTopic, vadiTemo,
   nextPractice,
   learnWithTutor,
   showView,
@@ -4848,7 +4843,7 @@ initOpen({
   },
   openFormulas: () => openFromTutor({ view: "graph", mode: "formulas" }),
   openGraph: (exprs) => openGraphOverlay(exprs, t("nav.chat")),
-  openPractice: (id) => (setBack("path"), openTopic(id).then((x) => !x && currentView === "topic" && state.topic?.id === id && $("#t-practice") && nextPractice())), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
+  openPractice: (id) => (setBack("path"), vadiTemo(id)), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
   openCalc: (mode) => openFromTutor({ view: "graph", mode: mode || (calcSubject() === "KEM" ? "pse" : null) }), // kalkulator iz pogovora (P1-9 A); brez načina kot gumb v glavi
 });
 

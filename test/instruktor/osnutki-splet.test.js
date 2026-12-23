@@ -56,6 +56,8 @@ test("osnutek vprašanja preživi osvežitev, po pošiljanju ga ni; odgovor nalo
     await p.reload();
     await p.waitForSelector("#xp-card [data-danes-topic]", { state: "attached", timeout: 20000 });
     assert.equal(await shranjen(id), "42", "osnutek preživi osvežitev");
+    // Do konca zagona je na zaslonu še posnetek prejšnjega (public/zacetek.js) z istim #answer in brez vpisanega.
+    await p.waitForSelector("main[data-posnetek]", { state: "detached", timeout: 20000 });
     // Po »Preveri« osnutka ni več.
     if (await p.locator("#practice .card.task").getAttribute("data-task-id").catch(() => null) !== id) await naNalogo();
     if ((await p.getAttribute("#practice .card.task", "data-task-id")) === id) {

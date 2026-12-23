@@ -43,7 +43,7 @@ Ne more. Vsak ostanek je manjši od svojega delitelja, zato ostanki strogo padaj
 
 $$D(a, b) = D(b, r)$$
 
-Par $(a, b)$ zamenjamo s parom $(b, r)$ in ponavljamo. **Zadnji neničelni ostanek** je $D(a, b)$.
+Par $(a, b)$ zamenjamo s parom $(b, r)$ in ponavljamo. **Zadnji neničelni ostanek** je $D(a, b)$. Če je že prvi ostanek $0$, je $D(a, b) = b$.
 
 V simulaciji »Evklidov algoritem« spodaj nastavi $a = 55$ in $b = 34$. Iz pravokotnika $55 \times 34$ se zaporedoma odrežejo čim večji kvadrati: število enakih kvadratov je količnik, stranica zadnjih kvadratov pa $D(a, b)$. Preštej korake: skoraj vsi količniki so $1$, zato je takih korakov veliko, čeprav sta števili majhni.
 
@@ -169,14 +169,14 @@ $3(5n + 3) - 5(3n + 2) = 15n + 9 - 15n - 10 = -1$. Torej $d \mid -1$, zato je $d
 
 - **D je zadnji ostanek ali zadnji količnik.** Pri $147 = 7 \cdot 21 + 0$ nekdo zapiše $D = 0$ ali $D = 7$. Ostanek $0$ samo pove, da se je algoritem končal. $D$ je zadnji **neničelni** ostanek, tukaj $21$.
 - **Bézoutova koeficienta sta enolična in pozitivna.** Iz $7 \cdot (-5) + 12 \cdot 3 = 1$ dobimo neskončno parov: $x$ povečamo za $12$, $y$ zmanjšamo za $7$. Pri naravnih $a$ in $b$ je vsaj en koeficient negativen ali $0$, sicer bi bilo $ax + by \geq a + b > D(a, b)$.
-- **»Če $d \mid ab$, potem $d \mid a$ ali $d \mid b$.«** To velja le za praštevilo $d$. Protiprimer: $6 \mid 4 \cdot 9$, a $6 \nmid 4$ in $6 \nmid 9$. Pravilno: Evklidova lema zahteva $D(d, a) = 1$.
-- **$D \cdot v = $ produkt tudi za tri števila.** Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. Zveza velja le za dve števili.
+- **»Če $d \mid ab$, potem $d \mid a$ ali $d \mid b$.«** Med števili $d > 1$ to vedno velja le za praštevila. Protiprimer: $6 \mid 4 \cdot 9$, a $6 \nmid 4$ in $6 \nmid 9$. Pravilno: Evklidova lema zahteva $D(d, a) = 1$.
+- **$D \cdot v = $ produkt tudi za tri števila.** Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. V splošnem velja zveza le za dve števili.
 - **Enačba $ax + by = c$ ima vedno cele rešitve.** Pri $6x + 9y = 10$ je leva stran vedno deljiva s $3$, desna pa ne. Najprej preveri, ali $D(a, b) \mid c$.
 
 ## Povzetek
 
 - $a \mid b$ pomeni $b = ka$ za celi $k$. Če $d$ deli $a$ in $b$, deli tudi vsako $ax + by$.
-- Evklidov algoritem: $a = qb + r$, $D(a, b) = D(b, r)$; zadnji neničelni ostanek je $D(a, b)$.
+- Evklidov algoritem: $a = qb + r$, $D(a, b) = D(b, r)$; zadnji neničelni ostanek je $D(a, b)$ (če je že prvi ostanek $0$, je $D(a, b) = b$).
 - Bézout: obstajata celi $x$, $y$ z $ax + by = D(a, b)$; najdemo ju z vstavljanjem ostankov od spodaj navzgor.
 - $ax + by = c$ ima cele rešitve natanko tedaj, ko $D(a, b) \mid c$; vse rešitve: $x = x_0 + \frac{b}{d}t$, $y = y_0 - \frac{a}{d}t$, kjer je $d = D(a, b)$.
 - Evklidova lema: $a \mid bc$ in $D(a, b) = 1$ da $a \mid c$. Za dve naravni števili $D \cdot v = a \cdot b$.
@@ -213,7 +213,7 @@ Delimo $a$ s $s$: $a = qs + r$, $0 \leq r < s$. Potem je $r = a(1 - qx_0) + b(-q
 
 ? Razvrsti korake, s katerimi najdeš celi $x$, $y$, da je $ax + by = D(a, b)$.
 1. Delimo z ostankom $a = qb + r$ in ponavljamo s parom $(b, r)$, dokler ostanek ni $0$.
-2. Zadnji neničelni ostanek je $D(a, b)$.
+2. Zadnji neničelni ostanek je $D(a, b)$ (če je že prvi ostanek $0$, je to $b$).
 3. Iz predzadnje enačbe izrazimo $D(a, b)$ z deljencem in deliteljem te vrstice.
 4. Zaporedoma vstavljamo ostanke iz višjih vrstic, dokler ne ostaneta le $a$ in $b$.
 5. Preverimo, ali je $ax + by$ res enako $D(a, b)$.

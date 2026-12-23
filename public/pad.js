@@ -216,7 +216,7 @@ function startLayer(task, subject) {
 /**
  * Poveži ploščo in tipkovnico z nalogo. Na napravah na dotik se tipkovnica (ali plošča Piši, če jo je
  * učenec izbral nazadnje) odpre sama, razen če jo je učenec zaprl.
- * @param {{task, input: HTMLInputElement, form: HTMLFormElement, readFn: (dataUrl) => Promise<{text, message}>, opener: HTMLElement, subject?: string, stay?: boolean}} opts
+ * @param {{task, input: HTMLInputElement, form: HTMLFormElement, readFn: (dataUrl) => Promise<{text, message}>, opener: HTMLElement, subject?: string, stay?: boolean, enterText?: string}} opts
  */
 export function attachPad(opts) {
   if (!pad) build();
@@ -238,6 +238,7 @@ export function attachPad(opts) {
     layers: kem ? ["num", "kem", "abc", "sym"] : ["num", "abc", "fx", "sym"],
     start: startLayer(opts.task, opts.subject),
     enter: "check",
+    enterText: opts.enterText || undefined, // poskusni izpit: »Oddaj« (odgovor se ne preveri takoj, UX-154)
     ctx: units.map((u) => ({ label: u, ins: u, unit: true })),
   });
   opts.input.addEventListener("input", syncValue);

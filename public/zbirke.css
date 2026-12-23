@@ -67,6 +67,8 @@ button.ghost.zb-x { position: absolute; inset-inline-end: 4px; top: 4px; min-wid
 
 /* Jaz: kartica z avatarjem, vitrino in passom */
 .zb-me-card { width: 100%; padding: 10px 14px; gap: 12px; }
+#view-me > .zb-me-card { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important; } /* kartica kot ostale, ne gola vrstica seznama */
+#view-me > .zb-me-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)) !important; }
 .zb-me-av .avatar-svg { display: block; border-radius: 14px; }
 .zb-me-show { display: flex; gap: 4px; margin-left: auto; }
 .zb-me-show .avatar-svg, .zb-me-show .zb-tile { display: block; border-radius: 8px; }

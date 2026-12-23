@@ -25,6 +25,8 @@ const pretestTier = (known) => (known >= 3 ? "višja" : known === 2 ? "srednja" 
 
 // Naloge z enim poskusom in brez namigov (preizkusi, tekmovanja, test predznanja).
 export const ONE_SHOT = ["placement", "contest", "pretest"];
+// Rešitev po zaključeni nalogi; pri izbiri še številka pravilne možnosti, da jo zaslon označi (UX-157).
+const solutionOf = (p) => ({ solution: p.solution, ...(p.answer?.type === "choice" && { correctIndex: p.answer.index }) });
 // Natipkan odgovor, ki gre s koncem tekmovanja ali izpita (finishContestWithAnswer, AUDIT-136), velja še toliko po
 // roku: ura v brskalniku izpit konča ob roku, zahteva pride na strežnik malo pozneje (omrežje, ura naprave).
 export const CONTEST_END_GRACE_MS = 15 * 1000;
@@ -1195,7 +1197,7 @@ export class Progress {
     const s = this.state(studentId, row.topic_id);
     if (correct) {
       out.correct = true;
-      out.solution = task.solution;
+      Object.assign(out, solutionOf(task));
       const helped = row.hint_used || attempts > 1;
       const xp = taskXp(row.level, helped, 1);
       const reasons = [[xp, helped ? "pravilno (s pomočjo)" : "pravilno"]];
@@ -1256,7 +1258,7 @@ export class Progress {
     out.attemptsLeft = maxAttempts - attempts;
     if (out.attemptsLeft <= 0) {
       // Po treh poskusih: rešen zgled (učenje iz zgleda), nato nova naloga.
-      out.solution = task.solution;
+      Object.assign(out, solutionOf(task));
       Object.assign(out, { message: "Poglejva rešen zgled, nato poskusiš podobno nalogo.", code: "chk.example", params: {} });
     }
     if (row.session_id && out.attemptsLeft <= 0) out.next = this.sessionNext(row.session_id);
@@ -1269,7 +1271,7 @@ export class Progress {
   closedAnswer(studentId, row) {
     const out = { closed: true, kind: row.solved ? "correct" : "wrong", correct: !!row.solved };
     if (row.mode === "contest") out.saved = true;
-    if (!ONE_SHOT.includes(row.mode)) out.solution = row.payload.solution;
+    if (!ONE_SHOT.includes(row.mode)) Object.assign(out, solutionOf(row.payload));
     if (row.session_id) {
       out.next = this.sessionNext(row.session_id);
       if (out.next.contest) out.contest = out.next.contest;

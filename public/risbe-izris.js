@@ -14,7 +14,7 @@ export const DRAW_RE = /^[ \t]*:::[ \t]*risba(?:[ \t]+([^\n]*?))?[ \t]*\n([\s\S]
 
 const W = 320; // širina risbe v enotah viewBox; na telefonu (360 px) je ena enota približno 1 px
 const FS = 14; // velikost napisov; pri širini 320 enot ostane na telefonu vsaj 12 px
-const ZOOM = 1.25; // na širokem zaslonu se risba poveča največ toliko
+const ZOOM = 1.25; // na širokem zaslonu se risba poveča največ toliko (širina v atributu: rich.js atribut style odstrani)
 
 // | in $ bi v Markdownu pomenila tabelo oziroma formulo, zato ju zapišemo s kodo.
 const esc = (s) =>
@@ -673,7 +673,7 @@ export function renderDrawing(kind, body, { vrednosti = null, popustljivo = fals
     .replace(/ class="rs-g"/g, ' class="rs-g" stroke-opacity="0.14"');
   const inner = `<title>${esc(opis)}</title>${bare}`;
   const ziva = list.length && podatki ? ` risba-ziva" data-risba="${kodiraj(body)}` : "";
-  const html = `<figure class="risba${ziva}"><svg class="rs" fill="none" stroke="currentColor" viewBox="0 0 ${r2(w)} ${r2(h)}" width="${r2(w)}" height="${r2(h)}" style="max-width:${Math.round(w * ZOOM)}px" role="img" aria-label="${esc(opis)}">${inner}</svg>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
+  const html = `<figure class="risba${ziva}"><svg class="rs" fill="none" stroke="currentColor" viewBox="0 0 ${r2(w)} ${r2(h)}" width="${r2(w * ZOOM)}" height="${r2(h * ZOOM)}" role="img" aria-label="${esc(opis)}">${inner}</svg>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
   if (!list.length) return { html, opis };
   return { html, opis, svg: inner, podnapis: cap, drsniki: list.map((d) => ({ ...d, value: P.vals[d.name] })) };
 }

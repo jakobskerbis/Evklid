@@ -320,7 +320,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
 // | null, set(stanje), clear() } (naprava); onSave({ pola, points, izbira?, seconds }) → Promise<{ points, maxPoints, percent,
 // topics, weak }>; onPractice(topicId); fokusPo() → element za fokus po zaprtju, če gumba, ki je polo odprl, ni več;
 // onClose(): pola je zaprta (×, Esc, Nazaj, druga pola), ne ob osvežitvi strani.
-// Stanje: { pola, start (ms), phase: "write" | "grade", pts: { ključ: točke }, izb: { ključ: [izbrani odgovori] },
+// Stanje: { pola, start (ms), konec (ms), phase: "write" | "grade", pts: { ključ: točke }, izb: { ključ: [izbrani odgovori] },
 // auto: [ključi delov, ki jih je ocenila aplikacija in jih učenec ni spremenil], izbira: [označene izbirne naloge, taskKey],
 // spent (s, ob koncu pisanja) }.
 export function openExamSim(paper, { title, rich, store, onSave, onPractice, fokusPo = null, onClose = null }) {
@@ -508,6 +508,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     if (start) {
       const v = start.dataset.simStart;
       st = { pola: v === "" ? null : Number(v), start: Date.now(), phase: "write", pts: {} };
+      st.konec = st.start + info().minutes * 60_000; // gumb pole ve, da je čas potekel (exam-papers.js simNapis)
       save();
       return write();
     }
@@ -573,7 +574,11 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
     }
     const sv = e.target.closest("[data-sim-save]");
     if (sv && !saving) {
-      if (!graded()) return el.querySelector("[data-sim-pt]")?.focus();
+      if (!graded()) {
+        // Brez ene same ocene rezultata ni: razlog je ob gumbu, pogled ostane na mestu (UX-148).
+        el.querySelector("[data-sim-rest]").textContent = t("pi.gradeFirst");
+        return;
+      }
       saving = true;
       sv.disabled = true;
       try {
