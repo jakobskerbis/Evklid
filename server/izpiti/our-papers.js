@@ -16,6 +16,7 @@ import path from "node:path";
 import katex from "katex";
 import { napakaIzraza } from "../../public/mat/izris.js";
 import { checkArithmetic } from "../lesson-math.js";
+import { PAPER_STRUCTURES } from "./our-paper-structures.js";
 
 export const OUR_PAPERS_DIR = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "content", "exam-papers");
 const FORMATS = ["open", "choice", "fill", "construct", "table"];
@@ -142,7 +143,11 @@ export function ourPaperIds() {
 export function loadOurPaper(id) {
   const file = ourPaperIds().get(String(id));
   if (!file) return null;
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  const paper = JSON.parse(fs.readFileSync(file, "utf8"));
+  // Pravilo izbire iz zgradbe izvirne pole (choose: { pola?, section?, solve } ali seznam takih), da poskusni izpit
+  // (public/our-paper-key.js simScope) ve, katere naloge so izbirne (AUDIT-198).
+  const choose = PAPER_STRUCTURES[String(id)]?.choose;
+  return choose ? { ...paper, choose } : paper;
 }
 
 // Teme delov nalog (content/exam-papers/teme/<id>.json: { paper, parts: { "1-A3b": "MAT-SS-2/…" | null } }; označil

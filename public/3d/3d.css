@@ -124,10 +124,11 @@ html { -webkit-tap-highlight-color: transparent; }
 .k3 .seg.k3-seg { flex-wrap: wrap; overflow: visible; border-radius: 22px; }
 .k3 .seg.k3-seg > button { flex: 1 1 auto; padding: 0 10px; }
 .k3 .switch { flex: none; position: relative; width: 52px; height: 30px; min-height: 30px; padding: 0; border: 0; border-radius: 999px; background: var(--k3-rob); cursor: pointer; transition: background 0.2s; }
+.k3 .switch::before { content: ""; position: absolute; inset: -7px 0; } /* cilj dotika 44 px, videz ostane 30 px */
 .k3 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
 .k3 .switch[aria-checked="true"] { background: var(--k3-accent); }
 .k3 .switch[aria-checked="true"]::after { transform: translateX(22px); }
-.k3 input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--k3-accent); background: transparent; cursor: pointer; touch-action: pan-y; }
+.k3 input[type="range"] { width: 100%; height: 44px; margin: -7px 0; accent-color: var(--k3-accent); background: transparent; cursor: pointer; touch-action: pan-y; }
 
 /* ---------- pregledovalnik (modeli iz kode) ---------- */
 .k3-pregled { display: flex; flex-direction: column; background: var(--k3-bg); border-radius: 18px; overflow: hidden; border: 1px solid var(--k3-rob); }
@@ -169,6 +170,9 @@ html { -webkit-tap-highlight-color: transparent; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e9bff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / contain; }
 .k3-izbira-oznaka, .k3-izpis > span:first-child { font-size: 0.92rem; color: var(--k3-muted); }
 .k3-stikalo { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+/* model.vlozek na ozkem odru (telefon): slika pod odrom namesto čez model */
+.k3-vlozek { flex: none; display: flex; justify-content: center; }
+.k3-vlozek canvas { display: block; height: auto; width: auto; max-width: 100%; max-height: 190px; } /* drsnik pod sliko ostane viden */
 .k3-izpis { flex: 1 1 100%; display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--k3-povrsina); font-variant-numeric: tabular-nums; }
 .k3-izpis output { font-weight: 600; }
 /* Izpis s formulami (tex: true): formule gredo pod oznako, ko ob njej niso cele (vsaka v svoji vrstici, prelom le pri =). */
@@ -270,6 +274,9 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-veja-ime { font-weight: 600; font-size: 1rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .k3-veja-ikona { transition: none; } .k3-veja:hover .k3-veja-ikona, .k3-veja:active .k3-veja-ikona { transform: none; } }
 .k3-hub-vsebina { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+/* deli telesa iz atlasa med zadetki (povezave na #atlas?izberi=…) */
+.k3-deli-telesa { display: flex; flex-wrap: wrap; gap: 8px; }
+.k3 .k3-deli-telesa .a3-pill, .k3-stran .k3-deli-telesa .a3-pill { text-decoration: none; white-space: normal; text-align: start; }
 .k3-zadetki { margin: 0; color: var(--k3-muted); }
 .k3-podrocje { min-width: 0; }
 .k3-podrocje h2 { display: flex; align-items: baseline; gap: 8px; font-size: 1.1rem; margin: 0 0 12px; }
@@ -409,8 +416,8 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .a3.a3-info-odprta .a3-kartica { background: var(--k3-povrsina); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; max-height: 38vh; }
 .a3.a3-info-odprta .a3-namig { display: none; }
 .a3.a3-info-odprta .a3-namig-vrsta { justify-content: flex-end; padding: 0; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.a3-pot { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--k3-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline-end: 44px; }
-.a3-pot::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--barva); }
+.a3-pot { display: block; font-size: 0.8rem; color: var(--k3-muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline-end: 44px; }
+.a3-pot::before { content: ""; display: inline-block; margin-inline-end: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--barva); }
 .a3-kartica { position: relative; }
 .a3-k-vrh { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 2px; }
 .a3-k-vrh .a3-krog { position: absolute; top: 10px; inset-inline-end: 10px; }
@@ -589,7 +596,12 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
 .k3-stikalo { cursor: pointer; }
 .k3-deli-vsi { display: none; font-weight: 600; }
 /* stikala organa v plošči pod odrom (telefon): brez lebdenja */
-.k3-organ .k3-plosca > .k3-nadzor { position: static; align-self: flex-start; }
+.k3-organ :is(.k3-plosca, .k3-spodaj) > .k3-nadzor { position: static; align-self: flex-start; }
+/* organ v lekciji: na ozkem odru bi pas s stikali prekril okrogle gumbe, zato so ti pod njim ob desnem robu, kjer ne prekrijejo organa */
+.k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj { container: k3oder / inline-size; }
+@container k3oder (max-width: 600px) {
+  .k3-organ:not(.k3-stran-pregled) .k3-oder-ovoj:has(> .k3-nadzor) .k3-orodja { top: 72px; flex-direction: column; }
+}
 .k3 .k3-podrobnosti-gumb { width: 100%; min-height: 52px; justify-content: center; gap: 10px; font-size: 1rem; font-weight: 600; background: var(--k3-povrsina); }
 .k3-nalaganje {
   position: absolute; z-index: 3; left: 50%; top: 50%; translate: -50% -50%; width: min(300px, calc(100% - 32px)); padding: 18px 20px;
@@ -636,6 +648,8 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
   font-size: 0.84rem; line-height: 1.35; text-align: center; pointer-events: none; transition: opacity 0.4s; animation: k3-pojav 0.4s 0.6s both;
 }
 .k3-namig.skrit { opacity: 0; }
+/* telefon: prva vrstica plošče pod odrom, ne čez spodnji del organa (pregledovalnik.js) */
+.k3-namig.k3-namig-plosca { position: static; order: -2; translate: none; width: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: none; text-align: start; }
 @keyframes k3-pojav { from { opacity: 0; } }
 .k3-stran-pregled .k3-orodja { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 24px); }
 .k3-organ.k3-stran-pregled .k3-oder-ovoj { min-height: 300px; }
@@ -649,7 +663,6 @@ body.tk-open .k3-glavni, body.tk-open .k3-model, body.tk-open .a3 { bottom: var(
   .k3-organ .k3-del { flex: 0 1 auto; max-width: 100%; }
   .k3-organ .k3-deli:not(.k3-deli-odprti) .k3-deli-vsi { display: inline-flex; }
   .k3-namig { max-width: calc(100% - 32px); bottom: 10px; }
-  .k3-namig-viden .k3-merilo { bottom: 62px; }
 }
 @media (min-width: 900px), (orientation: landscape) and (max-height: 560px) {
   .k3-model-telo > .k3-stran-pregled { flex-direction: row; }

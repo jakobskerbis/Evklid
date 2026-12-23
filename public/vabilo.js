@@ -23,7 +23,7 @@ const btn = form.querySelector("button");
 document.title = t("vab.docTitle");
 if (document.documentElement.dir === "rtl") $("#vab-home").textContent = "→ Evklid";
 
-const fmtDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale(), { day: "numeric", month: "numeric", year: "numeric" });
+const fmtDay = (d) => new Date(`${d}T12:00:00`).toLocaleDateString(locale(), { day: "numeric", month: "numeric", year: "numeric" }).replace(/ /g, "\u00a0"); // datum se ne prelomi (UX-163)
 const remember = (code) => {
   try {
     localStorage.setItem(KEY, code);
@@ -110,7 +110,13 @@ async function check(code) {
     // tooMany: preveč napačnih kod s tega naslova (15 min); busy: skupna meja napačnih kod, brez obljube časa.
     if (res.status === 429) return showBad(r.busy ? "vab.busy" : "vab.tooMany");
     if (!res.ok) return showBad("vab.error");
-    if (!r.ok) return showBad(r.used ? "vab.usedText" : "vab.badText");
+    if (!r.ok) {
+      try {
+        // Shranjena koda, ki ne velja več, se ob naslednjem obisku ne preverja znova (šteje med napačne kode naslova).
+        if (localStorage.getItem(KEY)?.toLowerCase() === code.toLowerCase()) localStorage.removeItem(KEY);
+      } catch {}
+      return showBad(r.used ? "vab.usedText" : "vab.badText");
+    }
     remember(code.toLowerCase());
     await showOk(r.do, code);
   } catch {
@@ -134,4 +140,11 @@ if (fromLink) {
   history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : "") + location.hash);
   input.value = fromLink;
   check(fromLink);
+} else {
+  // Nazaj z registracije: naslov je že brez kode, shranjena pa še velja (po registraciji jo account.js pobriše) (UX-162).
+  let saved = "";
+  try {
+    saved = localStorage.getItem(KEY) || "";
+  } catch {}
+  if (saved) (input.value = saved), check(saved);
 }

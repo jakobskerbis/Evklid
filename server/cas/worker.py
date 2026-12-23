@@ -79,6 +79,12 @@ def _rank(m):
     return sp.Integer(sp.Matrix(m).rank())
 
 
+def _acot(x, **_):
+    """AUDIT-210: šolski arkus kotangens z zalogo vrednosti (0, π), kot kalkulator (public/graph/math.js): arccot(−1) = 3π/4.
+    sp.acot ima vejo (−π/2, π/2] in bi dal −π/4."""
+    return sp.pi / 2 - sp.atan(x)
+
+
 def _logb(x, b=None, **_):
     if b is not None and getattr(b, "is_number", False) and b.is_extended_real and (b <= 0 or b == 1):
         raise Unsure("osnova logaritma mora biti pozitivna in različna od 1")  # log(5, 0) bi SymPy izračunal kot 0
@@ -88,9 +94,9 @@ def _logb(x, b=None, **_):
 FUNCS = {
     "sqrt": sp.sqrt, "root": sp.root, "cbrt": sp.cbrt, "exp": sp.exp, "ln": sp.log, "log": _logb,
     "lg": lambda x, **_: sp.log(x, 10), "log10": lambda x, **_: sp.log(x, 10), "log2": lambda x, **_: sp.log(x, 2),
-    "sin": sp.sin, "cos": sp.cos, "tan": sp.tan, "cot": sp.cot, "sec": sp.sec, "csc": sp.csc,
-    "asin": sp.asin, "acos": sp.acos, "atan": sp.atan, "acot": sp.acot, "arcsin": sp.asin, "arccos": sp.acos,
-    "arctan": sp.atan, "arccot": sp.acot, "atan2": sp.atan2,
+    "sin": sp.sin, "cos": sp.cos, "tan": sp.tan, "tg": sp.tan, "cot": sp.cot, "ctg": sp.cot, "sec": sp.sec, "csc": sp.csc,
+    "asin": sp.asin, "acos": sp.acos, "atan": sp.atan, "acot": _acot, "arcsin": sp.asin, "arccos": sp.acos,
+    "arctan": sp.atan, "arctg": sp.atan, "arccot": _acot, "arcctg": _acot, "atan2": sp.atan2,
     "sinh": sp.sinh, "cosh": sp.cosh, "tanh": sp.tanh, "coth": sp.coth, "asinh": sp.asinh, "acosh": sp.acosh, "atanh": sp.atanh,
     "abs": sp.Abs, "Abs": sp.Abs, "sign": sp.sign, "floor": sp.floor, "ceil": sp.ceiling, "ceiling": sp.ceiling,
     "factorial": sp.factorial, "binomial": sp.binomial, "gcd": sp.gcd, "lcm": sp.lcm,
@@ -363,17 +369,41 @@ def lead_number(text):
 
 
 def decimals_tol(text):
-    """Dovoljeno odstopanje zaradi zaokroževanja: pol enote zadnjega zapisanega mesta (tudi »≈ 1629«)."""
+    """Pol enote zadnjega zapisanega mesta (tudi »≈ 1629«); kaj je na sami meji, odloči _zaokrozeno."""
     m = NUM_RE.search(clean(text))
     if not m or not (APPROX.match(str(text)) or re.search(r"\d\.\d|\d[eE]|\*\s*10\s*\^", clean(text))):
         return None
     dec = len(m.group(2) or "")
     exp = int(m.group(3) or m.group(4) or 0)
-    return 0.5 * 10 ** (exp - dec) * 1.0001
+    return 0.5 * 10 ** (exp - dec)
 
 
-def same_value(exact, claimed_text, variables=None):
+def _zaokrozeno(tocna, trditev, h):
+    """Ali je trditev točna vrednost, zaokrožena s polovico enote h. AUDIT-212: polovico zaokrožimo navzgor (stran od 0:
+    0,75 → 0,8, −0,75 → −0,8); sosed na drugi strani polovice (0,7 za 6/8) ni pravilen. Meja je prej veljala za oba
+    soseda (h · 1,0001). Decimalke računamo kot ulomke svojega zapisa na 30 mest; pas 10^(−12) ostane le za vrednosti
+    iz 53-bitnih števil (Float iz funkcij), kjer polovice ne moremo ločiti natančneje."""
+    t, c = sp.sympify(tocna), sp.sympify(trditev)
+    rob = 1e-12 if t.atoms(sp.Float) or c.atoms(sp.Float) else 1e-25
+    t, c = _racionalno(t), _racionalno(c)
+    d, at = float(sp.N(sp.Abs(t - c), 30)), float(sp.N(sp.Abs(t), 30))
+    sum_ = rob * max(1, at)
+    if sum_ >= h / 2:  # natančnost slabša od pol enote: kot prej, v pasu sprejmemo
+        return d <= h + sum_
+    if d < h - sum_:
+        return True
+    if d > h + sum_:
+        return False
+    return bool(sp.N(sp.Abs(c) - sp.Abs(t), 30) > 0)
+
+
+def same_value(exact, claimed_text, variables=None, realna=False):
     claimed = parse(claimed_text, variables)
+    if realna:
+        try:
+            claimed = realno(claimed_text, claimed)  # AUDIT-209: tudi trditev »(-8)^(1/3)« je v ℝ −2
+        except NiVR:
+            return False
     d = is_zero(exact - claimed)
     if d:
         return True
@@ -391,7 +421,12 @@ def same_value(exact, claimed_text, variables=None):
         if abs(ev - cv) <= 0.5 and abs(cv.imag) < 1e-12 and float(cv.real).is_integer() and abs(ev) >= 10:
             return None
         return False
-    return abs(ev - cv) <= tol + 1e-12 * max(1, abs(ev))
+    try:  # trditev s 16 ali 17 mesti (1.2193263111263526*10^17) Float okrne: zapis preberemo kot ulomek
+        claimed = parse(DECIMALKA.sub(lambda m: "(" + str(sp.Rational(m.group(0))) + ")", _vejica(claimed_text)), variables)
+        claimed = realno(claimed_text, claimed) if realna else claimed
+    except Exception:
+        pass
+    return _zaokrozeno(exact, claimed, tol)
 
 
 # ---------------------------------------------------------------------------
@@ -495,6 +530,8 @@ def solve_one(e, x, claim_text, names):
         claimed = []
     elif ALL.match(claim_text):
         s = sp.solveset(e, x, domain)
+        if s.has(sp.ConditionSet):
+            raise Unsure("reševalnik ne najde vseh rešitev")
         if s == domain:
             return True, ""
         return False, f"ni vsako število rešitev ({s})"
@@ -527,7 +564,7 @@ def solve_one(e, x, claim_text, names):
     def near(f, ex, tol):
         try:
             fv = complex(sp.N(f))
-            return any(abs(fv - complex(sp.N(ex.subs(k, kv)))) <= tol + 1e-12 for kv in (range(-12, 13) if ex.has(k) else [0]))
+            return any(_zaokrozeno(f, ex.subs(k, kv), tol) for kv in (_k_kandidati(ex, k, fv) if ex.has(k) else [0]))
         except Exception:
             return False
 
@@ -552,7 +589,7 @@ def solve_one(e, x, claim_text, names):
 
     # 2. nobena rešitev ne sme manjkati
     s = _solutions(e, x, domain)
-    if s is None or isinstance(s, (sp.ConditionSet,)):
+    if s is None or s.has(sp.ConditionSet):
         raise Unsure("reševalnik ne najde vseh rešitev")
     if s.is_FiniteSet or s == sp.S.EmptySet:
         found = [f for f in s if ok_found(f)]
@@ -583,10 +620,28 @@ def solve_one(e, x, claim_text, names):
     return True, ""
 
 
+def _k_kandidati(ex, k, fv):
+    # k = −12 … 12 in, pri družini, linearni v k (»π/4 + kπ/2«, »k·60°«), še celi k ob (f − ex(0)) / korak: kratka perioda
+    # (49. pregled) potrebuje |k| > 12, da pokrije okno [−20, 20]
+    ks = set(range(-12, 13))
+    try:
+        d = sp.diff(ex, k)
+        if not d.has(k):
+            dv = complex(sp.N(d))
+            if abs(dv) > 1e-12:
+                kr = (fv - complex(sp.N(ex.subs(k, 0)))) / dv
+                if abs(kr.imag) < 1e-6 and abs(kr.real) < 10**6:
+                    c = int(round(kr.real))
+                    ks.update((c - 1, c, c + 1))
+    except Exception:
+        pass
+    return sorted(ks)
+
+
 def _in_family(f, ex, k):
-    oslabi("numeric")  # član družine iščemo s števili (k = −12 … 12)
+    oslabi("numeric")  # član družine iščemo s števili (k = −12 … 12 in k ob korak družine)
     fv = complex(sp.N(f))
-    for kv in range(-12, 13):
+    for kv in _k_kandidati(ex, k, fv):
         try:
             if abs(complex(sp.N(ex.subs(k, kv))) - fv) < 1e-9:
                 return True
@@ -656,7 +711,13 @@ def solve_system(eqs, vs, claim_text, names):
 
     def close(s, pt, tol):
         try:
-            return all(abs(complex(sp.N(s[v])) - complex(sp.N(pt[v]))) <= (tol[v] or 1e-9) + 1e-12 for v in vs)
+            for v in vs:
+                if tol[v] is not None:
+                    if not _zaokrozeno(s[v], pt[v], tol[v]):
+                        return False
+                elif abs(complex(sp.N(s[v])) - complex(sp.N(pt[v]))) > 1e-9 + 1e-12:
+                    return False
+            return True
         except Exception:
             return False
 
@@ -673,6 +734,25 @@ def solve_system(eqs, vs, claim_text, names):
 
 def op_equal(a, b, *rest):
     ea, eb = parse(a), parse(b)
+    if not isinstance(ea, sp.MatrixBase) and not isinstance(eb, sp.MatrixBase):
+        # AUDIT-209: (-8)^(1/3) = -2 v ℝ (skener primerja točne račune z »equal«). Stran z imaginarno enoto ostane v ℂ;
+        # stran, ki v ℝ ni definirana, primerjamo z glavno vrednostjo (enotna-semantika.md § 1.1)
+        strani, nedef, kompleks = [], False, False
+        for t, ex in ((a, ea), (b, eb)):
+            try:
+                ex, c = _v_r(t, ex)
+                kompleks = kompleks or c
+            except NiVR:
+                nedef = True
+            strani.append(ex)
+        ea, eb = strani
+        if nedef:
+            r = is_zero(ea - eb)
+            if r is False:
+                return False, "izraz v ℝ ni definiran"
+            if r and kompleks:
+                return True, ""
+            raise Unsure("v ℝ ni definirano; v ℂ je to glavna vrednost")
     r = is_zero(ea - eb)
     if r is None:
         raise Unsure("enakosti ne znam potrditi")
@@ -785,8 +865,118 @@ def rounded_operands_ok(e, expr, claimed):
     return diff <= base + slack and diff - base <= EXCESS_MAX_REL * abs(ev)
 
 
-def op_value(expr, claimed):
+# AUDIT-209: potenca z negativno osnovo v ℝ (šolski pomen). SymPy vzame glavno kompleksno vejo ((-8)^(1/3) = 1 + √3·i);
+# v ℝ je pri okrajšanem eksponentu p/q z lihim q to realni koren (−2), pri sodem q ali iracionalnem eksponentu potenca ni
+# definirana. Eksponent beremo točno (decimalka je ulomek svojega zapisa), nikoli s toleranco: (-1)^(1/10^13) in
+# (-1)^(333333333333/10^12) nista definirana. Kompleksno ostane, kadar je v razčlenjenem izrazu imaginarna enota (»2i«,
+# »3*I«; pregled PR #1533: ne iščemo je v besedilu) ali območje »C«. Pravilo je v docs/preverjanje/enotna-semantika.md § 1.1.
+class NiVR(Exception):
+    pass
+
+
+OBMOCJA = {"": None, "R": False, "ℝ": False, "C": True, "ℂ": True}
+POTENCA = re.compile(r"\^|\*\*|sqrt|root|cbrt")
+
+
+def _obmocje(obmocje):
+    o = obmocje.strip()
+    if o not in OBMOCJA:
+        raise Unsure("območje je R ali C")
+    return OBMOCJA[o]
+
+
+def _negativna_osnova(e):
+    """Ali ima izračunan izraz imaginarno enoto ali potenco negativnega števila z necelim eksponentom (cos(π)^(1/3))."""
+    try:
+        return e.has(sp.I) or any(p.base.is_number and p.base.is_extended_negative and p.exp.is_integer is not True
+                                  for p in e.atoms(sp.Pow))
+    except Exception:
+        return False
+
+
+def _ima_i(text):
+    """Ali je v razčlenjenem (neizračunanem) zapisu imaginarna enota; √(−4) je nima, »2i« in »2+3*I« jo imata."""
+    try:
+        return parse(text, evaluate=False).has(sp.I)
+    except Exception:
+        return False
+
+
+def _realna_potenca(b, x):
+    """Vrednost b^x v ℝ za število b < 0 in necel eksponent; None, kadar pravilo ne velja (ostane SymPy)."""
+    if not (b.is_number and x.is_number) or x.is_integer is not False or b.is_extended_negative is not True:
+        return None
+    x = _racionalno(x)
+    if x.is_Rational:
+        if x.q % 2 == 0:
+            raise NiVR()
+        return sp.Integer(-1) ** x.p * sp.Pow(-b, x)
+    if x.is_rational is False and x.is_extended_real:
+        raise NiVR()
+    return None
+
+
+def _realno(e, zamenjave):
+    if isinstance(e, sp.MatrixBase) or not isinstance(e, sp.Basic) or not e.args:
+        return e
+    args = [_realno(a, zamenjave) for a in e.args]
+    if isinstance(e, sp.Pow):
+        r = _realna_potenca(*args)
+        if r is not None:
+            zamenjave.append(e)
+            return r
+    return e.func(*args)
+
+
+def _v_r(text, e, i_je_c=True):
+    """(vrednost, kompleksno): izraz e (parse(text)) z realnimi potencami negativnih osnov; kompleksno = True in e
+    nespremenjen, kadar je v zapisu imaginarna enota (i_je_c). NiVR: v ℝ ni definiran."""
+    t = clean(text)
+    # hitri izhod: brez »-« v zapisu in brez negativne osnove ali i v izračunanem izrazu ni česa popraviti
+    if "-" not in t and not _negativna_osnova(e):
+        return e, False
+    try:
+        u = parse(text, evaluate=False)
+    except Exception:
+        return e, False
+    if i_je_c and u.has(sp.I):
+        return e, True
+    if not POTENCA.search(t):
+        return e, False
+    zamenjave = []
+    try:
+        r = _realno(u, zamenjave)
+    except (NiVR, Unsure):
+        raise
+    except Exception:
+        return e, False
+    return (r if zamenjave else e), False
+
+
+def realno(text, e):
+    """Izraz e (parse(text)) z realnimi potencami negativnih osnov; e, kadar jih ni ali je v zapisu i. NiVR: ni v ℝ."""
+    return _v_r(text, e)[0]
+
+
+def op_value(expr, claimed, obmocje=""):
     e = parse(expr)
+    o = _obmocje(obmocje)
+    kompleks = o is True
+    if not kompleks and not isinstance(e, sp.MatrixBase):
+        try:
+            e, kompleks = _v_r(expr, e, i_je_c=o is None)
+        except NiVR:
+            # brez območja ne vemo, ali računa v ℂ: glavna vrednost z i v trditvi (√(−4) = 2i) je pravilna, ista
+            # vrednost brez i (√(−4)·√(−9) = −6) ostane brez sodbe, drugačna vrednost je napačna tudi v ℂ
+            if o is None:
+                nacin = _nacin[0]
+                r = same_value(e, claimed)
+                if r is True and _ima_i(claimed):
+                    return True, ""
+                if r is not False:
+                    raise Unsure("v ℝ ni definirano; v ℂ je to glavna vrednost")
+                _nacin[0] = nacin  # sodba »ni definiran« ne sloni na številski primerjavi
+            return False, "izraz v ℝ ni definiran"
     if isinstance(e, sp.MatrixBase) or clean(claimed).startswith("Matrix"):
         c = parse(claimed)
         r = is_zero(sp.Matrix(e) - sp.Matrix(c))
@@ -795,11 +985,22 @@ def op_value(expr, claimed):
         return r, "" if r else f"pravilno je {sp.sstr(e)}"
     if e.free_symbols:
         raise Unsure("izraz ima neznanke")
-    ok = same_value(e, claimed)
+    ok = same_value(e, claimed, realna=not kompleks)
     # Zaokroženi vmesni rezultati samo v mejah SLACK_MAX_REL in EXCESS_MAX_REL; zunaj njih ostane stroga sodba.
     if ok is not True and rounded_operands_ok(e, expr, claimed):
         oslabi("numeric")
         ok = True
+    if ok is False and o is None and not kompleks:
+        # trditev, ki v ℝ ni definirana (−6 | √(−4)·√(−9)): kot pri »equal« glavna vrednost
+        try:
+            _v_r(claimed, parse(claimed))
+        except NiVR:
+            nacin = _nacin[0]
+            if same_value(e, claimed) is not False:
+                raise Unsure("trditev v ℝ ni definirana; v ℂ je to glavna vrednost")
+            _nacin[0] = nacin
+        except Exception:
+            pass  # trditev, ki je ne razčlenimo drugače, ostane pri sodbi same_value
     if ok is None:
         raise Unsure("vrednosti ne znam primerjati")
     return ok, "" if ok else f"pravilno je {sp.sstr(sp.nsimplify(e) if e.is_Float else e)} ≈ {complex(sp.N(e)).real:.6g}"
@@ -814,10 +1015,38 @@ def op_ineq(text, var, claimed):
     rel = {"<": sp.Lt, ">": sp.Gt, "<=": sp.Le, ">=": sp.Ge}[m.group(2)]
     ineq = rel(_racionalno(parse(m.group(1), [str(x)])), _racionalno(parse(m.group(3), [str(x)])))
     truth = sp.solveset(ineq, x, sp.S.Reals)
+    if truth.has(sp.ConditionSet):
+        # Le racionalne afine kombinacije afinih absolutnih vrednosti na R.
+        # Splošni reduce_inequalities ni varen nadomestek (npr. periodičnost).
+        atoms = sorted(ineq.atoms(sp.Abs), key=sp.default_sort_key)
+        if not x.is_real or not atoms or len(atoms) > 6 or ineq.free_symbols - {x}:  # več |…| je eksponentno počasno (pregled #1574)
+            raise Unsure("reševalnik ne najde vseh rešitev")
+        if set(IDENT.findall(s)) - {str(x), "abs", "Abs"} or "^" in s or "**" in s:
+            raise Unsure("reševalnik ne najde vseh rešitev")
+        if any(_pogoji(m.group(i), [str(x)]) for i in (1, 3)):
+            raise Unsure("reševalnik ne najde vseh rešitev na definicijskem območju")
+        try:
+            if any(sp.Poly(a.args[0], x, domain=sp.QQ).total_degree() > 1 for a in atoms):
+                raise Unsure("reševalnik ne najde vseh rešitev")
+            if sp.Poly(ineq.lhs - ineq.rhs, x, *atoms, domain=sp.QQ).total_degree() > 1:
+                raise Unsure("reševalnik ne najde vseh rešitev")
+            truth = sp.Intersection(sp.S.Reals, sp.reduce_inequalities([ineq], x).as_set())
+        except (sp.PolynomialError, sp.CoercionFailed, NotImplementedError, ValueError):
+            raise Unsure("reševalnik ne najde vseh rešitev")
     claim = parse_set(claimed, x)
     claim = _racionalno(claim)  # decimalke kot ulomki: meje intervalov primerjamo točno
-    ok = truth == claim or sp.simplify(sp.Complement(truth, claim)) == sp.S.EmptySet and sp.simplify(sp.Complement(claim, truth)) == sp.S.EmptySet
-    return ok, "" if ok else f"rešitev je {sp.sstr(truth)}"
+    if truth.has(sp.ConditionSet) or claim.has(sp.ConditionSet) or truth.free_symbols or claim.free_symbols:
+        raise Unsure("reševalnik ne najde vseh rešitev")
+    if truth == claim:
+        return True, ""
+    diff = [sp.simplify(sp.Complement(a, b)) for a, b in ((truth, claim), (claim, truth))]
+    if any(d.has(sp.ConditionSet) for d in diff):
+        raise Unsure("množic rešitev ne znam primerjati")
+    if all(d.is_empty is True for d in diff):
+        return True, ""
+    if any(d.is_empty is False for d in diff):
+        return False, f"rešitev je {sp.sstr(truth)}"
+    raise Unsure("množic rešitev ne znam primerjati")
 
 
 def parse_set(text, x):
@@ -875,7 +1104,7 @@ def op_units(expr, claimed):
         if not ok and cval >= 10 and float(cval).is_integer() and abs(rv - 1) * cval <= 0.5:
             raise Unsure("zaokroženo na celo brez »≈«")
     else:
-        ok = cval > 0 and abs(rv - 1) * cval <= tol * 1.0001 + 1e-12
+        ok = cval > 0 and _zaokrozeno(rv * cval, cval, tol)
     return ok, "" if ok else f"vrednost se ne ujema (razmerje {rv:.6g})"
 
 

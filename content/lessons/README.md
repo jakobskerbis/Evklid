@@ -91,12 +91,12 @@ t | čas | | s
 | `stanje:` | Kdaj | Kaj vidi učenec (oznaka, `server/vsebina/oznake-vsebine.js`) |
 |---|---|---|
 | `osnutek` | lekcija je napisana, pregledi še niso končani | »Osnutek« |
-| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Strojno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
+| `preverjeno` | `check-lesson.js` je brez napak (preračunani računi) in pregledovalci AI so lekcijo pregledali | »Delno preverjeno«, če program ob prikazu preračuna vsaj en račun ali identiteto brez napake; »Pregledal AI«, če nima česa preračunati; »Osnutek«, če najde napako |
 | `pregledano` | lekcijo je pregledal učitelj (človek) | poleg tega »Strokovno pregledano« |
 
 Oznake so poštene (N-03): vsaka ima dokaz v podatkih. Program lekcijo preveri na besedilu, ki ga učenec vidi, zato
-lekcija z napako v računu nikoli ne dobi »Strojno preverjeno«. Dokler lekcija nima »Strokovno pregledano«, učenec vidi,
-da je učitelj še ni pregledal. »Formalno dokazano: N« pokaže, ko ima lekcija dokaze Lean (`lean/Evklid/Lekcije/…`,
+lekcija z napako v računu nikoli ne dobi »Delno preverjeno«. Dokler lekcija nima »Strokovno pregledano«, učenec vidi,
+da je učitelj še ni pregledal. Razlaga »Kaj to pomeni?« pove število dokazov Lean, ko jih lekcija ima (`lean/Evklid/Lekcije/…`,
 `docs/lean.md`) in se po dokazu ni spremenila (sha256 v glavi dokaza); vedno s številom trditev, nikoli za celo lekcijo.
 
 `pregledano` je samo za lekcije, ki jih je pregledal človek: v glavi morata biti `pregledal: <ime učitelja>` (učencu
@@ -124,8 +124,9 @@ prvim odgovorom. Vrsta vprašanja sledi iz odgovorov; v enem vprašanju je samo 
 
 - Vrednost z decimalno vejico, brez `$`; potenca kot `1,5·10^-3`. Za vrednostjo sme stati enota (`= 2,5 m/s | 0,1`), ki se izpiše ob polju za vnos (enoto lahko zapišeš tudi v `$…$`).
 - Toleranca je neobvezna; brez nje velja natančno na izpisane decimalke (`= 2,30` sprejme 2,295 do 2,305, tudi »2,3«).
+- Zaokroženi podatki (povprečja na desetinke, meritve na milimeter): namesto tolerance zapiši razpon odgovorov, ki jih dajo prave vrednosti podatkov, zaokrožen kot zahteva naloga: `= 3,78 | 3,73 do 3,83` (25 dijakov s povprečjem 3,4 in 23 s povprečjem 4,2; pravo skupno povprečje je v [3,7333; 3,8333)). Pravilen je vsak odgovor v razponu (j, 20. 12. 2026; `docs/preverjanje/enotna-semantika.md` § 10). Razpon mora vsebovati vrednost; napačna vrednost `~` ne sme biti v njem.
 - `~ vrednost | zakaj`: tipična napačna vrednost in razlaga, ki se pokaže ob njej. Ujema se na svoje izpisane decimalke (`~ 501` sprejme 501,19; `~ 1·10^-10` le vrednosti okoli 10⁻¹⁰), zato jo zapiši tako natančno, kot jo dijak res vpiše. Napačna vrednost ne sme biti znotraj tolerance pravilne.
-- Učenec sme pisati vejico ali piko, katerikoli minus (−, -), potenco tudi brez množitelja (»10^-4«) in enoto (se ne upošteva).
+- Učenec sme pisati vejico ali piko, katerikoli minus (−, -), potenco tudi brez množitelja (»10^-4«), ulomek (»7/20«) in enoto. Znak % je število (»35 %« = 0,35, »0,35 %« = 0,0035; AUDIT-214); pri odgovoru v odstotkih (enota `%` ali »v odstotkih« v vprašanju) je vnos brez znaka v odstotkih. Druga enota iste količine se pretvori (»9 km/h« = 2,5 m/s); neznana ali neskladna enota dobi opombo brez sodbe (AUDIT-227). Opombo brez sodbe (»zapiši v enoti …«) dobi tudi druga enota pri nalogi, ki sprašuje po pretvorbi ali izrecno po enoti (»Koliko minut je to?«, »v osnovni enoti SI«, »Pretvori … v …«), dana količina, prepisana iz vprašanja (»6500 g«), in druga temperaturna lestvica (K pri °C: razlika ali temperatura); pri °C sta »stopinj (Celzija)« in »°« stopinje Celzija. Prava vrednost v napačnem zapisu dobi opombo, preden jo ujame vrstica »~«. Pri nalogi brez enote se druge enote in besede za številom ne upoštevajo. Če vprašanje zahteva zapis (»Vpiši kot decimalno število«, »na dve decimalki«, »v odstotkih«, »kot ulomek«), prava vrednost v drugem zapisu dobi opombo o zapisu, ne napačne sodbe (`public/preveri-se.js` `demands`).
 
 **Razvrsti:** 3 do 6 vrstic `1.`, `2.` … v pravilnem vrstnem redu; aplikacija jih pokaže premešane (ob vsakem
 nalaganju enako), učenec jih postavi po vrsti z dotikom ali puščicama. Razlaga je v `>`, vrstic `~` ni.

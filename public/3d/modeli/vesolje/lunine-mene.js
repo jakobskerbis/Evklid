@@ -434,7 +434,8 @@ function orodja(THREE, ctx) {
     s.center.set(sredina[0], sredina[1]); s.scale.set((h * Wc) / H, h, 1); s.renderOrder = 20;
     return s;
   }
-  // Inset panel drawn on a canvas (2× for sharpness), kept at the top left of the screen below the title.
+  // Inset panel drawn on a canvas (2× for sharpness), kept at the top left of the screen below the title. On a narrow
+  // stage (phone) the viewer hides the sprite and shows the same canvas in the panel under the stage (model.vlozek).
   const sz = new THREE.Vector2(), hv = new THREE.Vector3(), hc = new THREE.Vector3(), hInv = new THREE.Matrix4();
   function vlozek(group, w, h, sirina = 250) {
     const cv = document.createElement("canvas"); cv.width = w * 2; cv.height = h * 2;
@@ -457,7 +458,7 @@ function orodja(THREE, ctx) {
       s.updateMatrixWorld();
     };
     group.add(s);
-    return { s, c2, t, w, h };
+    return { s, c2, t, w, h, platno: cv };
   }
   // Per frame (call from any object's onBeforeRender): labels with userData.tocka sit above their point when the point
   // is farther from the camera than userData.sredisce (world), below it otherwise; every label stays on the screen.
@@ -807,9 +808,13 @@ export function zgradi(THREE, ctx) {
 
   return {
     group,
+    // telefon: bolj od zgoraj (tir je širša elipsa, telesa so večja); računalnik: prizor desno pod okvirom levo zgoraj
+    pogled: ({ pokoncno }) => (pokoncno ? [0.3, 0.9, 1] : [0.35, 0.3, 1]),
+    okvir: ({ pokoncno }) => (pokoncno ? { sredisce: [0, 0, 0], polmer: 0.9 } : { sredisce: [-0.15, 0.2, 0], polmer: 0.9 }),
     deli,
     nadzor,
     merilo: () => null,
+    vlozek: { platno: V.platno, sprite: V.s },
     luci: false,
     korak(t, dt) {
       if (!gib || !tece) return;

@@ -350,10 +350,10 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 0.92rem; }
-.form input, .form select, input[type="date"], .inline input {
+.form input, .form select, input[type="date"], .inline input, .fc-form textarea {
   font-weight: 600; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); min-height: 44px;
 }
-.form input:focus, .form select:focus { border-color: var(--accent); outline: none; }
+.form input:focus, .form select:focus, .fc-form textarea:focus { border-color: var(--accent); outline: none; }
 /* Izbire in potrditvena polja nimajo roba, ki bi pokazal fokus: obroba ostane (»Za koga je profil?«, pregled 1. 12.). */
 .form input:is([type="radio"], [type="checkbox"]):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* Brez min-height polj obrazca: obroba fokusa objame izbiro, ne visokega ozkega pravokotnika (cilj dotika je vrstica oznake). */
@@ -764,7 +764,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .unit-actions:empty { display: none; }
 
 /* ---------- tema in naloge ---------- */
-.back { margin: -6px 0 10px -6px; }
+.back { margin: -6px 0 10px -6px; text-align: start; }
 .topic-head .goals { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-weight: 600; margin: 4px 0 0; }
 .topic-head .goals svg.i { color: var(--accent); margin-top: 3px; }
 .topic-head .ahead-hint { margin: 12px 0 0; }
@@ -810,12 +810,21 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .choice .katex { white-space: nowrap; }
 .choice { min-height: 56px; font-size: 1.08rem; font-weight: 700; border: 2px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); box-shadow: 0 var(--press) 0 var(--border); transition: transform 0.08s; }
 .choice:hover { border-color: var(--accent); }
+/* Izbrana napačna in pravilna možnost po »Preveri« (naloga-ux.js oznaciIzbiro): barva in znak, ne samo barva. */
+.choices .choice:is(.bad, .right, .izbrana) { opacity: 1; }
+.choices .choice.izbrana { border-color: var(--accent); }
+.choices .choice.bad { border-color: var(--danger); background: var(--danger-bg); }
+.choices .choice.right { border-color: var(--ok); background: var(--ok-bg); }
+.choices .choice.bad::after { content: "\00a0✕"; color: var(--danger); }
+.choices .choice.right::after { content: "\00a0✓"; color: var(--ok); }
+.nalozi-napaka { scroll-margin-block: 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.nalozi-napaka .actions { margin: 0; }
 .choice:active { transform: translateY(calc(var(--press) * 0.66)); box-shadow: 0 calc(var(--press) / 3) 0 var(--border); }
 .feedback { scroll-margin-bottom: calc(var(--pad-h, 0px) + 16px); margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
 .feedback:empty { display: none; }
 .fb { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--radius-sm); padding: 12px 14px; font-weight: 600; }
 .fb > svg.i { width: 22px; height: 22px; margin-top: 1px; }
-.fb > span, .fb > div { flex: 1; }
+.fb > span, .fb > div { flex: 1; min-width: 0; }
 .check-wait > div { display: grid; gap: 8px; }
 /* Vrstica napredka pri preverjanju nad 2 s (app.js checkBar); enako v aplikaciji (practice.tsx). */
 .check-bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden; }
@@ -1327,10 +1336,11 @@ body.onboarding .tabs, body.onboarding .tabbar, body.onboarding #modebar, body.o
 /* Lestev namigov in prepoznana napaka pri nalogi */
 .hint-row { display: flex; margin-top: 8px; }
 .hint-box:empty { display: none; }
-.hint-box { display: grid; gap: 8px; margin-top: 10px; }
+.hint-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
 .hint-box .task-data { margin-top: 8px; }
 .hint-box .formula-body { margin-top: 6px; }
 .fb.mistake > svg.i { color: var(--accent); }
+.fb.hint > div > p { margin: 4px 0 0; }
 
 /* ---------- števec porabe AI (samo skrbnik, public/usage-meter.js) ---------- */
 .stat.usage-meter { border: 0; cursor: pointer; color: var(--text); font: inherit; font-weight: 800; font-size: 0.92rem; }

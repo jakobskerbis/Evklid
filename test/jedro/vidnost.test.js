@@ -171,8 +171,8 @@ test("stran /o-evklidu: brez JavaScripta, cene iz cenika, pogosta vprašanja", (
   // Vikanje (docs/besedila.md): na strani za obiskovalce ni tikanja.
   const text = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, " ");
   assert.ok(!/\b(tvoj\w*|tebe|moraš|lahko\s+(fotografiraš|izbereš)|vprašaš)\b/i.test(text), "brez tikanja");
-  // Notranje povezave kažejo na javne strani.
-  for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)) assert.ok(PUBLIC_PAGES.includes(href.split("?")[0]) || DRAFT_PAGES.includes(href.split("?")[0]) || NOINDEX_PAGES.includes(href.split("?")[0]), href);
+  // Notranje povezave kažejo na javne strani (in na javna kazala učbenika, AUDIT-193 in AUDIT-234; da se odprejo brez prijave, preverita testa AUDIT-193 in AUDIT-234).
+  for (const [, href] of html.matchAll(/<a [^>]*href="(\/[^"#]*)"/g)) assert.ok(PUBLIC_PAGES.includes(href.split("?")[0]) || DRAFT_PAGES.includes(href.split("?")[0]) || NOINDEX_PAGES.includes(href.split("?")[0]) || /^\/ucbenik\/[A-Z]+-SS(-\d)?$/.test(href), href);
 });
 
 test("stran /zakaj-evklid (predloga z meritvijo, podano izrecno): številke iz docs/meritve, cene iz cenika, brez imen in cen tekmecev", () => {
@@ -571,4 +571,67 @@ test("llms.txt: povezave na izpite RIC in naši izpiti v slogu preteklih, s prav
   assert.match(t, new RegExp(`links to ${PAPERS_SI.length} past national exams by RIC`));
   // Naši izpiti niso pretekli izpiti (naloge so lastne, server/izpiti/our-papers.js).
   assert.doesNotMatch(t, /preteklimi izpitnimi polami \(\d/);
+});
+
+// AUDIT-193 (ChatGPT, 13. 12. 2026): razdelek »Priprava na maturo« je navajal ročno vpisano število lekcij za 4. letnik
+// (fizika 6, kemija 3), objavljenih pa je bilo 8 in 5. Namesto števil vodi na javni kazali, ki se ne razhajata z učbenikom.
+// Fizika od AUDIT-234 vodi na kazalo vseh letnikov /ucbenik/FIZ-SS (glej test AUDIT-234), zato tu ostane le kemija.
+test("AUDIT-193: /o-evklidu, priprava na maturo: povezava na kazalo KEM-SS-4, brez ročnega števila lekcij", async () => {
+  const section = (html) => html.match(/<section class="land-sec about-matura"[\s\S]*?<\/section>/)?.[0] || "";
+  const kazala = ["/ucbenik/KEM-SS-4"];
+  for (const html of [readFileSync(new URL("../../public/o-evklidu.html", import.meta.url), "utf8"), aboutPage()]) {
+    const sec = section(html);
+    assert.ok(sec, "razdelek about-matura obstaja");
+    for (const href of kazala) assert.ok(sec.includes(`<a href="${href}">`), href);
+    assert.doesNotMatch(textOf(sec).replace(/&nbsp;/g, " "), /\d+\s+lekcij/, "brez ročnega števila lekcij");
+    // Pojasnilo o delni pokritosti ostane; brez obljube o celotnem katalogu ali učiteljskem pregledu.
+    assert.match(textOf(sec), /še delne/);
+    assert.doesNotMatch(textOf(sec), /ves katalog|celoten katalog|pregledal\w* učitelj|učiteljsk\w* pregled/i);
+  }
+  // Kazali sta javni: odpreta se brez prijave (tudi ko so računi vklopljeni).
+  const store = openDb(":memory:");
+  const app = createApp(store, { accounts: true, scheduler: false, log: { error() {} } });
+  const server = app.listen(0);
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    for (const href of kazala) {
+      const res = await fetch(base + href, { redirect: "manual" });
+      assert.equal(res.status, 200, href);
+      assert.match(await res.text(), /4\. letnik · učbenik/, href);
+    }
+  } finally {
+    server.close();
+    store.db.close();
+  }
+});
+
+// AUDIT-234 (ChatGPT, 17. 12. 2026): pri fiziki je razdelek »Priprava na maturo« vodil le na kazalo 4. letnika,
+// nove lekcije za maturo iz 1.–3. letnika (#1517) pa so v javnem kazalu vseh letnikov /ucbenik/FIZ-SS.
+test("AUDIT-234: /o-evklidu, priprava na maturo: fizika vodi na kazalo vseh letnikov FIZ-SS, ki ima tudi nove lekcije 1.–3. letnika", async () => {
+  const section = (html) => html.match(/<section class="land-sec about-matura"[\s\S]*?<\/section>/)?.[0] || "";
+  for (const html of [readFileSync(new URL("../../public/o-evklidu.html", import.meta.url), "utf8"), aboutPage()]) {
+    const sec = section(html);
+    const text = textOf(sec).replace(/&nbsp;/g, " ");
+    assert.ok(sec.includes('<a href="/ucbenik/FIZ-SS">'), "povezava na kazalo vseh letnikov fizike");
+    assert.ok(!sec.includes('href="/ucbenik/FIZ-SS-4"'), "ne le na 4. letnik");
+    assert.match(text, /Pri fiziki so lekcije za ponavljanje razporejene od 1\. do 4\. letnika/);
+    // Brez obljube o celotnem izpitu: laboratorijske vaje so ločen praktični del. Kemija ostane opisana posebej.
+    assert.match(text, /laboratorijske vaje so pri maturi ločen praktični del/);
+    assert.doesNotMatch(text, /celotn\w* (izpit|matur)|vso snov mature iz fizike/i);
+    assert.match(text, /Pri kemiji so lekcije za 3\. in 4\. letnik še delne/);
+  }
+  // Kazalo je javno (brez prijave, tudi ko so računi vklopljeni) in ima nove lekcije iz 1., 2. in 3. letnika.
+  const store = openDb(":memory:");
+  const app = createApp(store, { accounts: true, scheduler: false, log: { error() {} } });
+  const server = app.listen(0);
+  try {
+    const res = await fetch(`http://127.0.0.1:${server.address().port}/ucbenik/FIZ-SS`, { redirect: "manual" });
+    assert.equal(res.status, 200);
+    const page = await res.text();
+    assert.match(page, /Fizika · srednja šola · učbenik/);
+    for (const title of ["Prožni trki in trki v ravnini", "Električno polje in prevodniki", "Zrcala in oko"]) assert.ok(page.includes(title), title);
+  } finally {
+    server.close();
+    store.db.close();
+  }
 });

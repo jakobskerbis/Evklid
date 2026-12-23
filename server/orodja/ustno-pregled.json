@@ -985,6 +985,20 @@
     "Vsako ima enako pozitivnega in negativnega naboja, zato se privlačne in odbojne sile med vsemi delci skoraj popolnoma izničijo"
    ]
   },
+  "FIZ-SS-2/elektricno-polje-in-prevodniki#p0": {
+   "h": "80b57f96e0a4",
+   "o": "I",
+   "r": "točka M in naboja sta iz razdelka lekcije"
+  },
+  "FIZ-SS-2/elektricno-polje-in-prevodniki#p1": {
+   "h": "5fc120e9ace6",
+   "o": "D",
+   "r": "umik palice ni vprašan",
+   "k": [
+    "Razmakneta se in sta negativna",
+    "Palica odrine proste elektrone iz gumba navzdol, gumb je pozitiven"
+   ]
+  },
   "FIZ-SS-2/enakomerno-krozenje#p0": {
    "h": "c64df579b7bf",
    "o": "D",
@@ -1002,6 +1016,15 @@
    "h": "2dd6129e3372",
    "o": "D",
    "r": "samostojno"
+  },
+  "FIZ-SS-2/kineticna-teorija-plinov#p1": {
+   "h": "c417615c4f2f",
+   "o": "D",
+   "r": "sklic na lekcijo ni vprašan",
+   "k": [
+    "Ne. Notranja energija idealnega plina je odvisna samo od temperature, ta pa se ni spremenila, zato je $\\Delta W_n = 0$",
+    "Energija, ki smo jo plinu dali z delom, je odtekla v okolico kot toplota"
+   ]
   },
   "FIZ-SS-2/notranja-energija-in-toplota#p0": {
    "h": "1a68e7e2bbad",
@@ -1109,6 +1132,11 @@
   "FIZ-SS-3/valovna-optika#p1": {
    "h": "fc7176ed8885",
    "o": "D"
+  },
+  "FIZ-SS-3/zrcala-in-oko#p0": {
+   "h": "ff9b3f8ff312",
+   "o": "D",
+   "r": "samostojno"
   },
   "FIZ-SS-3/zvok#p0": {
    "h": "dee60c8e398d",
@@ -1945,7 +1973,7 @@
    "r": "pravokotnik 4 × 3 ni podan"
   },
   "MAT-OS-6/osnovne-konstrukcije#p1": {
-   "h": "07409e6d6892",
+   "h": "d7724349989b",
    "o": "I",
    "r": "sklic na zgodbo, sliko ali korak lekcije"
   },
@@ -1978,11 +2006,11 @@
    "r": "sklic na zgodbo, sliko ali korak lekcije"
   },
   "MAT-OS-6/racunanje-z-decimalnimi-stevili#p0": {
-   "h": "e01b296bc1fa",
+   "h": "f00b5138f64d",
    "o": "D"
   },
   "MAT-OS-6/racunanje-z-decimalnimi-stevili#p1": {
-   "h": "db89d6cd2912",
+   "h": "76616c2ed093",
    "o": "D"
   },
   "MAT-OS-6/simetrija#p1": {
@@ -4153,7 +4181,7 @@
    "r": "sklic na prejšnji korak"
   },
   "MAT-TEK-SS/podobnost-menelaj-in-ceva#p1": {
-   "h": "893c5e6ad3ee",
+   "h": "9f5b5726bd64",
    "o": "D"
   },
   "MAT-TEK-SS/polinomi-in-vietove-formule#p0": {

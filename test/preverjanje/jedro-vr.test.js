@@ -118,8 +118,10 @@ test("stikalo izklopljeno: ovoj ne spremeni ničesar", async () => {
   assert.equal(zJedrom(cas, ""), cas);
   assert.equal(zJedrom(cas, "kaj"), cas);
   const old = process.env.EVKLID_JEDRO_VR;
-  delete process.env.EVKLID_JEDRO_VR;
+  process.env.EVKLID_JEDRO_VR = "0";
   assert.equal(jedroVrOn(), false);
+  delete process.env.EVKLID_JEDRO_VR;
+  assert.equal(jedroVrOn(), true); // privzeto vklopljeno (j 22. 12. 2026)
   if (old !== undefined) process.env.EVKLID_JEDRO_VR = old;
 });
 
@@ -528,7 +530,7 @@ test("stožnice: enakovredne enačbe krožnice, elipse in tangente", async () =>
 
 test("razvrsti: naloga gre k enemu delu jedra, dvoumne in posebne naloge ostanejo brez sodbe", async () => {
   const { sodbaBesedila, jedroBesediloOn, vecVprasanj } = await import("../../server/preverjanje/jedro/razvrsti.js");
-  assert.equal(jedroBesediloOn(), process.env.EVKLID_JEDRO_BESEDILO === "1");
+  assert.equal(jedroBesediloOn(), process.env.EVKLID_JEDRO_BESEDILO !== "0");
   const P = [
     ["Zapiši enačbo krožnice s središčem S(1, -2) in polmerom r = 3.", "x^2 + y^2 - 2x + 4y - 4 = 0", "stoznice", "enako"],
     ["Odvajaj f(x) = x^3 - 2x.", "3x^2", "analiza", "napaka"],

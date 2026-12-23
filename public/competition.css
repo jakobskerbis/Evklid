@@ -17,7 +17,7 @@
 .comp-hero .hero-icon svg.i { fill: none; }
 .contest-timer { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 900; font-variant-numeric: tabular-nums; font-size: 1.05rem; flex: none; }
 .contest-timer.warn { background: var(--danger-bg); color: var(--danger); }
-.contest-bar > .muted { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contest-bar > .muted { flex: 1; min-width: 0; line-height: 1.3; }
 .contest-count { flex: none; font-variant-numeric: tabular-nums; font-weight: 900; color: var(--muted); }
 /* Telefon med testom (j 2026-11-15): ob pomiku navzdol se zgornja vrstica skrije in timer se pripne čisto na vrh;
    ob pomiku navzgor se vrstica vrne (app.js → glavaMedTestom). */
@@ -28,6 +28,7 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 760px), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (orientation: portrait), (prefers-reduced-motion: reduce) and (max-width: 1240px) and (hover: none) and (pointer: coarse) and (max-height: 600px) { .topbar { transition: none; } }
 .pts { font-size: 0.8rem; font-weight: 800; color: #8a5a00; background: color-mix(in srgb, var(--gold) 22%, transparent); padding: 3px 10px; border-radius: 999px; }
 .dark .pts { color: #ffd27a; }
+.contest-actions .text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 0; text-align: start; }
 .contest-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
 
 /* pregled po tekmovanju */
@@ -79,10 +80,12 @@
 /* Izpiti: negativne točke, opis izpita, izbira drugih izpitov */
 .pts.neg { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 .dark .pts.neg { color: var(--danger); }
-.exam-about summary { cursor: pointer; display: flex; align-items: flex-start; gap: 10px; list-style: none; }
+.exam-about { padding-block: 0; }
+@media (max-width: 760px) { .exam-about { --rob: 16px; } }
+.exam-about summary { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 56px; margin-inline: calc(-1 * var(--rob, 20px)); padding: 10px var(--rob, 20px); list-style: none; outline-offset: -3px; } /* dotik: cela kartica */
 .exam-about summary::-webkit-details-marker { display: none; }
-.exam-about summary svg.i { flex: none; margin-top: 2px; color: var(--accent); }
-.exam-about p { margin: 10px 0 0; color: var(--muted); line-height: 1.5; }
+.exam-about summary svg.i { flex: none; color: var(--accent); }
+.exam-about p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
 .exam-official h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
 .exam-official h2 svg.i { flex: none; color: var(--accent); }
 .exam-official p { margin: 0 0 12px; line-height: 1.5; }
@@ -136,9 +139,19 @@
 .pp-expl { grid-column: 2; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.84rem; }
 .pp-expl svg.i { width: 15px; height: 15px; flex: none; }
 .pp-more, .pp-other { align-self: flex-start; } /* besedilni povezavi pod polami: poravnani na začetek, ne raztegnjeni čez kartico */
-@media (max-width: 560px) {
+/* Ozka kartica (telefon ali stolpec na računalniku): leto nad gumbi, gumbi v dveh enakih stolpcih, glavni čez oba. */
+#exam-papers { container-type: inline-size; }
+@container (max-width: 520px) {
   .pp-row { grid-template-columns: 1fr; }
   .pp-expl { grid-column: 1; }
+  .pp-files { display: grid; grid-template-columns: 1fr 1fr; }
+  .pp-files > :is(a, button, label) { display: flex; justify-content: flex-start; min-width: 0; margin: 0; padding-inline: 10px !important; text-align: start; white-space: normal; text-wrap: balance; }
+  .pp-files > .pp-ours { grid-column: 1 / -1; }
+  .pp-files > * > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* de: »Bewertungsrichtlinien« */
+  .pp-file > svg.i { flex: none; }
+  .pp-file > svg.i:last-child { margin-inline-start: auto; }
+}
+@media (max-width: 560px) {
   .pp-file { padding-inline: 10px; }
   .comp-pickers .seg > button { padding-inline: 6px !important; font-size: 0.95rem; }
   .er-weak li { flex-wrap: wrap; }
@@ -207,6 +220,8 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 [dir="rtl"] .op :is(.op-tools, .op-q, .op-way, .op-answer, .op-note), [dir="rtl"] .op-task > :not(h3, .op-parts, .op-fig) { direction: ltr; text-align: left; }
 [dir="rtl"] .op :is(.op-section, .op-fig) { direction: ltr; } /* ime dela in napisi na sliki so v jeziku pole */
 [dir="rtl"] .op .op-section { text-align: left; }
+@media (max-width: 560px) { .pv-title b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 0.9rem; line-height: 1.2; } } /* leto in rok sta na koncu naslova (UX-156) */
+@media (max-width: 380px) { .pv-title b { -webkit-line-clamp: 4; } } /* de, hu ob uri */
 @media (max-width: 560px) { .op .pv-title { flex-basis: 0; } } /* telefon: točke ostanejo v vrstici z naslovom (pregledovalnik pole jih prelomi) */
 /* Naloge pole v stolpcih, kolikor jih gre v širino (vrstni red po vrsticah: 1 2 / 3 4). */
 .op-body { margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 16px; align-items: start; }

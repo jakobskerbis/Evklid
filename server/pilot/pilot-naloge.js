@@ -23,8 +23,9 @@ import { ensureKnowledgeTables } from "../igre/zbirke.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "../accounts/age.js";
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
-import { pilotMetricsWeekly, pilotCohortSize, PRAG } from "./pilot-meritve.js";
+import { pilotMetricsWeekly, pilotCohortIds, PRAG } from "./pilot-meritve.js";
 import { isPilotAccount } from "../accounts/pilot-meja.js";
+import { clanstvoZacetek, clanstvoKonec, clanMeritve } from "./pilot-clanstvo.js";
 
 export const SCAN_CONDITIONS = ["light", "dark", "tilted", "handwritten", "printed", "board", "screen", "crumpled", "many", "notation"];
 // Pet delov aplikacije za preizkus; »exams« (NPZ in matura) ima, kdor ima ta zavihek, drugi »3d«.
@@ -205,6 +206,9 @@ export function photoAllowed(db, studentId, now = new Date()) {
 export function endAccountPilot(db, parentId) {
   const run = () => {
     db.prepare("UPDATE parents SET pilot_at = NULL WHERE id = ?").run(parentId);
+    // Zgodovina članstva za poročilo o učinku (AUDIT-250): konec, razen če je račun še član s seznama EVKLID_PILOT_EMAILS
+    // (mladoletni s seznama ni član meritve, pilot-clanstvo.js clanMeritve).
+    if (!clanMeritve(db.prepare("SELECT * FROM parents WHERE id = ?").get(parentId))) clanstvoKonec(db, parentId);
     if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'pilot_photos'").get()) return 0;
     return Number(db.prepare("DELETE FROM pilot_photos WHERE student_id IN (SELECT id FROM students WHERE parent_id = ?)").run(parentId).changes);
   };
@@ -323,6 +327,17 @@ const note = (v, name) => {
 // Proti razlikovanju (pregled B3, j 6. 11.): vsote se računajo samo iz prvih ⌊n/3⌋·3 odgovorov po vrsti vnosa, zato se
 // spremenijo šele, ko pridejo vsaj 3 novi (iz dveh zaporednih poročil se odgovor enega ne da izračunati); število pod
 // pragom je »< 3«. E-naslovi članov niso na isti strani kot vsote (/api/admin/pilot-naloge/clani).
+// Povabljeni: trenutni člani pilota in vsi, ki so začeli preizkus znanja (tudi če zdaj niso več člani, npr. po izteku
+// šolske licence). Tako je število vedno zgornja meja začetih, kar predpostavlja preverba prikrivanja (AUDIT-247):
+// samo trenutni člani bi bili lahko manj kot začeti in preverba bi spregledala pravo stanje.
+function invitedCount(db) {
+  const ids = new Set(pilotCohortIds(db, (id) => !!pilotMember(db, id)));
+  try {
+    for (const r of db.prepare("SELECT student_id AS id FROM pilot_quiz WHERE phase = 'pre' AND form IS NOT NULL").all()) ids.add(r.id);
+  } catch {}
+  return ids.size;
+}
+
 export function pilotTasksReport(db) {
   migratePilotTasks(db);
   const few = (n) => n < MIN_GROUP;
@@ -379,7 +394,7 @@ export function pilotTasksReport(db) {
     members,
     minGroup: MIN_GROUP,
     // Preizkus znanja in meritve pilota (N-09, N-10): šele od PRAG (5) učencev naprej.
-    impact: impactReport(db, PRAG, { invited: pilotCohortSize(db, (id) => !!pilotMember(db, id)) }),
+    impact: impactReport(db, PRAG, { invited: invitedCount(db) }),
     meritve: pilotMetricsWeekly(db, { isMember: (id) => !!pilotMember(db, id) }),
     scans,
     features,
@@ -410,11 +425,19 @@ export function pilotTasksMarkdown(r) {
       ``,
       `## Preizkus znanja (matura MAT, ${q.total} nalog, obliki A in B)`,
       ``,
-      `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}`,
-      `- začetni preizkusi skupaj: ${q.nPre}; povprečje ${pc(q.pre)}`,
-      `- oba preizkusa (isti učenci) skupaj: ${q.nPaired}; prej ${pc(q.pairedPre)}, po 14 dneh ${pc(q.pairedPost)}, razlika ${pp(q.diff)}${q.ci95 ? ` (95 % interval ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
+      `- potek: povabljeni ${q.invited ?? "–"}, začeli prvi preizkus ${q.started}, končali prvega ${q.nPre}, končali oba ${q.nPaired}, odpadli ${q.dropped} (drugega niso končali v ${q.dropDays} dneh po odprtju), še lahko končajo ${q.waiting}, okno skrajšano ali zaprto zaradi konca članstva (pilota ali šolske licence) ${q.cutByEnd ?? "–"} (niso odpadli)${q.flowLevel > 0 ? "; »–« je skrito, ker bi se iz tega dala izračunati skupina z manj kot 5 udeleženci (AUDIT-247)" : ""}`,
+      // Končali (vsi) in v prikazani analizi (zaprti paketi, brez samo »Ne vem«) ločeno: povprečja, razlika in interval
+      // veljajo samo za prikazano analizo (AUDIT-201). Razlika in interval sta skupna za vse pare (brez uteži po vrstnem
+      // redu); povprečje obeh vrstnih redov je v svoji vrstici. »Ob drugem preizkusu«, ne »po 14 dneh«: 14 dni je samo
+      // prag odprtja, drugi preizkus je lahko končan pozneje.
+      `- začetni preizkus: končali ${q.nPre}, v prikazani analizi ${q.shownPre ?? "–"}; povprečje (samo prikazana analiza) ${pc(q.pre)}`,
+      `- oba preizkusa (isti učenci): končali ${q.nPaired}, v prikazani analizi ${q.shownPaired ?? "–"}; v tej analizi prej ${pc(q.pairedPre)}, ob drugem preizkusu ${pc(q.pairedPost)}, skupna razlika vseh parov ${pp(q.diff)}${q.ci95 ? ` (95 % interval skupne razlike ${pp(q.ci95[0])} do ${pp(q.ci95[1])})` : ""}`,
     );
     if (q.diffBalanced != null) lines.push(`- razlika kot povprečje obeh vrstnih redov (izravna razliko med oblikama): ${pp(q.diffBalanced)}`);
+    else if (q.shownPaired) {
+      const miss = Object.keys(q.byOrder || {}).filter((k) => !q.byOrder[k]).map((k) => `${k[0]} nato ${k[1]}`).join(", ");
+      lines.push(`- razlika kot povprečje obeh vrstnih redov (izravna razliko med oblikama): še ni na voljo${miss ? ` (vrstni red ${miss} še nima poročljivega paketa)` : ""}; razlika zgoraj velja samo za prikazano analizo`);
+    }
     lines.push(`- to je napredek udeležencev (vaja v aplikaciji, priprava na maturo, ponovljen preizkus skupaj), brez primerjalne skupine ni učinek samega Evklida; deleži po sklopih so samo opisni`);
     for (const f of Object.keys(q.byForm || {})) if (q.byForm[f]) lines.push(`- začetni preizkus z obliko ${f}: ${q.byForm[f].n}, povprečje ${pc(q.byForm[f].avg)}`);
     for (const k of Object.keys(q.byOrder || {})) if (q.byOrder[k]) lines.push(`- vrstni red ${k[0]} nato ${k[1]}: ${q.byOrder[k].n}, prej ${pc(q.byOrder[k].pre)}, po ${pc(q.byOrder[k].post)}, razlika ${pp(q.byOrder[k].diff)}`);
@@ -678,8 +701,18 @@ export function mountPilotTasks(app, store, { loadStudent, progress = null, acco
       audit(db, { req, parentId: req.parent?.id ?? null, actor: "admin", action: "pilot_add_minor", ok: false, target: `parent:${p.id}` });
       return res.status(400).json({ error: p.birth_date ? "Imetnik računa je mlajši od 18 let. Pilot je samo za polnoletne." : "Račun nima datuma rojstva. Pilot je samo za polnoletne: imetnik naj datum vpiše v zavihku Račun.", minor: true });
     }
-    if (on) db.prepare("UPDATE parents SET pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(p.id);
-    else endAccountPilot(db, p.id); // tudi član iz kode vabila izgubi mejo pilota (pilot-meja.js isPilotParent, #819)
+    if (on) {
+      // Oznaka in začetek zgodovine članstva (AUDIT-250) skupaj ali nič.
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        db.prepare("UPDATE parents SET pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(p.id);
+        clanstvoZacetek(db, p.id);
+        db.exec("COMMIT");
+      } catch (err) {
+        db.exec("ROLLBACK");
+        throw err;
+      }
+    } else endAccountPilot(db, p.id); // tudi član iz kode vabila izgubi mejo pilota (pilot-meja.js isPilotParent, #819)
     audit(db, { req, parentId: req.parent?.id ?? null, actor: "admin", action: on ? "pilot_add" : "pilot_remove", target: `parent:${p.id}` });
     res.json({ ok: true });
   });

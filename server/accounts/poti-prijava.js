@@ -3,6 +3,7 @@ import { isLocalRequest } from "../pilot/feedback.js";
 import { hashPassword, verifyPassword, needsRehash, rehashPassword, fakeVerify, unusablePasswordHash, randomToken, sha256, readCookie, setSessionCookie, clearSessionCookie } from "./auth.js";
 import { audit, detachAudit } from "../varnost/dnevnik-dostopov.js";
 import { adultParent } from "../pilot/pilot-naloge.js";
+import { clanstvoZacetek } from "../pilot/pilot-clanstvo.js";
 import { isoIn, TRIAL_DAYS, PRIVACY_VERSION } from "./plans.js";
 import { pilotEndMs, pilotLastDay } from "./pilot-meja.js";
 import { resetEmail, parentInviteEmail } from "./email.js";
@@ -458,6 +459,7 @@ export function namestiPrijavo(app, ctx) {
     const claimed = inTx(() => {
       if (!claimInvite(db, p.pilot_invite_hash, parentId)) return false;
       db.prepare("UPDATE parents SET pilot_invite_at = datetime('now'), pilot_at = COALESCE(pilot_at, datetime('now')) WHERE id = ?").run(parentId);
+      clanstvoZacetek(db, parentId); // AUDIT-250
       return true;
     });
     if (!claimed) return drop("pilot_invite_taken");
@@ -571,14 +573,41 @@ export function namestiPrijavo(app, ctx) {
       res.set("Retry-After", String(retry));
       // Meja omrežja (šola, skupna povezava): nevtralno besedilo, ne »smo ti poslali« (#747 pregled 3).
       if (!own) return res.status(429).json({ error: `Iz tega omrežja je bilo poslanih veliko povezav. Poskusi znova čez ${min} min.`, code: "verify.tooManyNet", retry_after: retry, net: true });
-      return res.status(429).json({ error: `Povezavo smo poslali že večkrat. Poišči jo v e-pošti (tudi v mapah Promocije in Vsiljena pošta) ali poskusi znova čez ${min} min.`, retry_after: retry });
+      // Meja šteje tudi neuspela pošiljanja (AUDIT-196): besedilo ne trdi, da je sporočilo prišlo.
+      return res.status(429).json({ error: `Za povezavo je bilo v kratkem že več zahtev. Če je sporočilo prišlo, ga poišči v e-pošti (tudi v mapah Promocije in Vsiljena pošta), sicer poskusi znova čez ${min} min.`, retry_after: retry });
     }
+    // Neuspelo pošiljanje tudi šteje v mejo: skript ob izpadu ponudnika ne kliče Resend brez konca.
     resendThrottle.fail(acct);
     resendNetThrottle.fail(net);
     const token = randomToken();
-    update(p.id, { verify_token_hash: sha256(token), verify_expires_at: isoIn(VERIFY_DAYS) });
     const url = `${baseUrl(req)}/api/auth/verify?token=${token}`;
-    await sendMail(p.email, pismoPotrditve(p, url));
+    // AUDIT-196: nov žeton zamenja starega šele, ko ponudnik sporočilo sprejme; ob napaki prejšnja povezava velja naprej.
+    // (Brez ključa Resend, lokalni razvoj: mailer sporočilo izpiše v dnevnik in to šteje kot poslano.)
+    if (!(await sendMail(p.email, pismoPotrditve(p, url)))) {
+      const kvota = mailer.kvota?.dovoli(true);
+      if (kvota && !kvota.ok) {
+        // Kvota pošte (naša ali Resend): nova pošta gre ven šele naslednji dan oz. mesec UTC.
+        const zdaj = new Date();
+        const naprej = /mesečn/.test(kvota.razlog) ? Date.UTC(zdaj.getUTCFullYear(), zdaj.getUTCMonth() + 1, 1) : Date.UTC(zdaj.getUTCFullYear(), zdaj.getUTCMonth(), zdaj.getUTCDate() + 1);
+        const retry = Math.max(60, Math.ceil((naprej - zdaj.getTime()) / 1000));
+        const h = Math.ceil(retry / 3600);
+        const d = Math.ceil(retry / 86400); // mesečna kvota: do ~744 h, nad 48 h v dneh (vsaj 3)
+        const cez = h > 48 ? { code: "verify.mailQuotaDays", params: { d }, text: `${d} dni` } : { code: "verify.mailQuota", params: { h }, text: `${h} h` };
+        res.set("Retry-After", String(retry));
+        return res.status(429).json({ error: `Dosežena je meja pošiljanja e-pošte. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez ${cez.text}.`, code: cez.code, params: cez.params, retry_after: retry });
+      }
+      res.set("Retry-After", "60");
+      return res.status(503).json({ error: "Pošiljanje e-pošte trenutno ne deluje. Nove povezave nismo poslali, zato prejšnja še velja (če ni potekla). Poskusi znova čez nekaj minut.", code: "verify.mailDown", retry_after: 60 });
+    }
+    // Velja zadnje uspešno poslano sporočilo (hkratni »Pošlji znova« v dveh zavihkih, kot pred AUDIT-196). Ne pišemo, če
+    // je bil e-naslov med pošiljanjem potrjen (potrditev, nova gesla, Apple: vsi ti tokovi žeton počistijo in naslov
+    // potrdijo) ali zamenjan (pošta je šla na star naslov).
+    const zapis = db.prepare("UPDATE parents SET verify_token_hash = ?, verify_expires_at = ? WHERE id = ? AND email_verified_at IS NULL AND email = ?")
+      .run(sha256(token), isoIn(VERIFY_DAYS), p.id, p.email);
+    if (!zapis.changes) {
+      if (getParent(p.id)?.email_verified_at) return res.json({ ok: true, verified: true });
+      return res.status(409).json({ error: "Račun se je medtem spremenil. Osveži stran in poskusi znova." });
+    }
     res.json({ ok: true, ...(devLinks(req, p.email) ? { dev_verify_url: url } : {}) });
   });
 

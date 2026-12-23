@@ -682,7 +682,7 @@ export const EXAM_GAP_MAT = [
             [(m + q) / p, L("Sign error when moving the constant to the other side.", "अचर पद को दूसरी ओर ले जाते समय चिह्न की त्रुटि।")],
           ]),
           hint: L(`Write ${N} as a power of ${b}, then equate the indices.`, `${N} को ${b} की घात के रूप में लिखिए, फिर घातांकों की तुलना कीजिए।`),
-          formula: R`a^m = a^n \Rightarrow m = n`,
+          formula: R`a^m = a^n \Rightarrow m = n \quad (a > 0,\ a \ne 1)`,
           solution: S(R`$${N} = ${b}^{${m}}$`, R`$${ex} = ${m}$`, R`$x = ${x}$`, L(`So x = ${x}.`, `अतः x = ${x}।`)),
         });
       }
@@ -747,7 +747,7 @@ export const EXAM_GAP_MAT = [
               [k1 * k1 + k2 * k2 - k3 * k3, L("Take the square root of each square factor.", "प्रत्येक वर्ग गुणनखंड का वर्गमूल लीजिए।")],
             ]),
             hint: L(`Write each surd as a multiple of $\\sqrt{${m}}$, then add like surds.`, `प्रत्येक करणी को $\\sqrt{${m}}$ के गुणज के रूप में लिखिए, फिर समान करणियाँ जोड़िए।`),
-            formula: R`\sqrt{k^2 m} = k\sqrt{m}`,
+            formula: R`\sqrt{k^2 m} = k\sqrt{m} \quad (k \ge 0)`,
             solution: S(
               R`$\sqrt{${k1 * k1 * m}} = ${k1}\sqrt{${m}}$, $\sqrt{${k2 * k2 * m}} = ${k2}\sqrt{${m}}$, $\sqrt{${k3 * k3 * m}} = ${k3}\sqrt{${m}}$`,
               R`$${k1}\sqrt{${m}} + ${k2}\sqrt{${m}} - ${k3}\sqrt{${m}} = ${K}\sqrt{${m}}$`,

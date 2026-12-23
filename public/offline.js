@@ -86,8 +86,21 @@ export class OfflineError extends Error {
   }
 }
 
+// AUDIT-229: ob menjavi poti med prenosom se prenosa za isti profil prekrivata. Shrani se le odgovor za pot, ki jo profil
+// zadnjo zahteva (tudi če je bila takrat že v svežem paketu); pozni odgovor za prejšnjo pot ne prepiše paketa. Starejši
+// odgovor za to pot se shrani (bolje kot paket druge poti), razen če je že shranjen odgovor novejše zahteve iste poti.
+// Izbris profila in odjava pozabita profil: pozni odgovor ne zapiše ničesar.
+const packWant = new Map(); // profil → zadnja zahtevana pot
+const packSaved = new Map(); // profil → { path, n } zadnji shranjeni odgovor
+let packN = 0, packFloor = 0; // odjava: zahteve do packFloor ne zapišejo ničesar
+const packWipe = new Map(); // profil → zadnja zahteva pred izbrisom profila
+const pozno = (id, n) => n <= Math.max(packFloor, packWipe.get(id) || 0);
+
 // Prenese nov paket, če je stari starejši od dneva ali za drugo pot.
 export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
+  const id = String(sid);
+  const n = ++packN;
+  packWant.set(id, pathKey);
   if (!navigator.onLine) return getPack(sid);
   const old = getPack(sid);
   // Paket iz različice pred PR 786 (enota brez hasUnit) je zastarel tudi, če je mlajši od dneva.
@@ -96,11 +109,14 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
   if (limitAt && Date.now() - limitAt < LIMIT_MS && Date.now() >= limitAt) return old;
   try {
     const pack = await api(`/api/students/${sid}/offline-pack?path=${encodeURIComponent(pathKey)}`);
+    const last = packSaved.get(id);
+    if (pozno(id, n) || packWant.get(id) !== pathKey || (last?.path === pathKey && last.n > n)) return getPack(sid);
     // Če ni prostora (zasebno okno, poln pomnilnik), paket preprosto ni na voljo.
     if (!write(PACK(sid), pack)) return old;
+    packSaved.set(id, { path: pathKey, n });
     return pack;
   } catch (err) {
-    if (err?.status === 429) write(LIMIT(sid), Date.now());
+    if (err?.status === 429 && packWant.has(id) && !pozno(id, n)) write(LIMIT(sid), Date.now());
     return old;
   }
 }
@@ -141,9 +157,9 @@ export function offlineApi(sid, url, opts = {}) {
   if (p === `/api/students/${sid}/practice/next`) {
     const list = pack.tasks[body.topic_id];
     if (!list?.length) return undefined;
-    // Po vrsti, da se naloge ne ponavljajo; ko zmanjka, začnemo znova.
+    // Po vrsti, da se naloge ne ponavljajo; ko zmanjka, gremo v krog (ista naloga nikoli dvakrat zapored).
     const done = new Set(read(QUEUE(sid), []).map((r) => `${r.topic_id}:${r.seed}`));
-    const item = list.find((x) => !done.has(`${body.topic_id}:${x.seed}`)) || list[Math.floor(Math.random() * list.length)];
+    const item = list.find((x) => !done.has(`${body.topic_id}:${x.seed}`)) || list[(list.findIndex((x) => x.seed === lastTask?.seed) + 1) % list.length];
     lastTask = { ...item, topic_id: body.topic_id, attempts: 0, id: `off-${item.seed}` };
     return { task: { id: lastTask.id, mode: "practice", ...offlineTask(item.task, item.answer, checkAnswer) }, state: { level: item.level, streak: 0 }, offline: true };
   }
@@ -165,7 +181,7 @@ export function offlineApi(sid, url, opts = {}) {
       write(QUEUE(sid), queue);
     }
     if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution };
-    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(lastTask.attempts >= 3 ? { solution: lastTask.solution, final: true } : {}) };
+    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(lastTask.attempts >= 3 ? { solution: lastTask.solution, final: true, ...(lastTask.answer?.type === "choice" && { correctIndex: lastTask.answer.index }) } : {}) };
   }
   return undefined;
 }
@@ -185,7 +201,7 @@ const CONFIG = "evklid.config";
 // zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js),
 // meritve v laboratoriju (lab.meritve.<profil>.<poskus>, public/sim/lab.js → shramba) in najboljši rezultati
 // maturitetnega poskusa (lab.matura.<profil>, public/sim/lab-matura.js).
-const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|schedule|ours\.|levelup\.|lab\.meritve\.|lab\.matura\.|zadnji-zaslon$|zadnji-posnetek$)/;
+const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|nastavitve\.|schedule|ours\.|levelup\.|lab\.meritve\.|lab\.matura\.|zadnji-zaslon$|zadnji-posnetek$)/;
 // Posamezni ključi: učiteljev ključ razreda (dostop do razreda!), ime otroka iz povabila, darilna in
 // priporočilna koda iz povezave, koda vabila v pilot (public/vabilo.js), izbrani profil.
 const LINK_KEYS = new Set(["evklid_invite_name", "evklid_koda", "evklid_ref", "evklid.vabilo"]);
@@ -250,12 +266,15 @@ export async function clearPrivate() {
   try {
     globalThis.evklidZacetek?.pozabi?.();
   } catch {}
+  packWant.clear(); // AUDIT-229: prenos paketa, ki še teče, po odjavi ne zapiše ničesar (tudi po ponovni prijavi)
+  packFloor = packN;
+  packSaved.clear();
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     for (const k of keys) if (isPrivateKey(k)) localStorage.removeItem(k);
   } catch {}
-  dropDrafts(/^evklid\.(osnutek|odgovor)\./); // osnutki vprašanj in odgovorov v tem zavihku (app.js, vadnica.js)
+  dropDrafts(/^evklid\.((osnutek|odgovor)\.|registracija$)/); // osnutki v tem zavihku (app.js, vadnica.js, racun-ux.js)
   // Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik.
   try {
     globalThis.indexedDB?.deleteDatabase("evklid-zvezek");
@@ -284,7 +303,10 @@ function dropDrafts(re) {
 // Izbris enega profila: pobrišejo se njegovi podatki na napravi (paket, vrsta, skener, kalkulator, cilji, meritve v laboratoriju …).
 export function clearProfile(sid) {
   const id = String(sid);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
+  packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
+  packWipe.set(id, packN);
+  packSaved.delete(id);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));

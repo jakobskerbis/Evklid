@@ -3,7 +3,7 @@
 // public/offline.js clearPrivate bazo izbriše ob odjavi; pred tem jo odjava pošlje na strežnik (posljiPredOdjavo).
 // Brez IndexedDB (zasebno okno) ostane vrsta v pomnilniku.
 import { cistJezicek } from "./kazalo.js";
-import { vZapis, MAX_POTEZ, STRAN_B } from "./poteza.js";
+import { vZapis, MAX_POTEZ, STRAN_B, mejeVsebine, obsegVsebine, jeNeskoncna, obseg, pokrijVsebino, PF } from "./poteza.js";
 import { predmetIzZapisa } from "./evklid.js";
 
 const ZAMIK = 1200; // ms po zadnji spremembi
@@ -49,9 +49,10 @@ async function idb(nacin, fn) {
     }
   });
 }
-const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
-const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
-async function vrstaVse(predpona) {
+// Tabla iz kosov (shramba-kosi.js) uporablja isto vrsto: en vnos na kos, ključ »profil:zvezek:stran:kx,ky«, polje kos.
+export const vrstaZapisi = (kljuc, v) => idb("readwrite", (s) => (s ? s.put(v, kljuc) : void spomin.set(kljuc, v)));
+export const vrstaBrisi = (kljuc) => idb("readwrite", (s) => (s ? s.delete(kljuc) : void spomin.delete(kljuc)));
+export async function vrstaVse(predpona) {
   const db = await baza();
   if (!db) return [...spomin].filter(([k]) => k.startsWith(predpona)).map(([kljuc, v]) => ({ kljuc, ...v }));
   return new Promise((ok) => {
@@ -78,6 +79,7 @@ async function vrstaVse(predpona) {
 // na napravi (vseh profilov, ključ »profil:zvezek:stran«). Vrne { ostale: strani, ki jih strežnik ni sprejel (odjava
 // bi jih z napravo izbrisala), mreza: vse neuspele zaradi povezave }. Največ »rok« ms, polovica za odprte strani.
 const odprte = new Set(); // { predOdjavo, kljuci, mreza(kljuc) } vsake odprte shrambe
+export const prijaviOdprto = (o) => (odprte.add(o), () => odprte.delete(o)); // tudi shramba-kosi.js
 export async function posljiPredOdjavo(rok = 8000) {
   const konec = Date.now() + rok;
   const ostane = () => Math.max(1, konec - Date.now());
@@ -87,8 +89,13 @@ export async function posljiPredOdjavo(rok = 8000) {
   const odprtiKljuci = new Set(shrambe.flatMap((o) => o.kljuci()));
   const mreza = new Set(); // ključi, ki niso šli zaradi povezave
   const poslani = new Set(); // ključi, ki jih je poslala ta zanka (njen izid velja, ne stanje shrambe)
+  const kosi = []; // kosi zaprtih tabel iz kosov gredo po svoji poti (shramba-kosi.js posljiKose)
   for (const v of (await pocakaj(vrstaVse(""), ostane())) || []) {
     if (odprtiKljuci.has(v.kljuc) || Date.now() >= konec) continue;
+    if (v.kos) {
+      kosi.push(v);
+      continue;
+    }
     const [profil, zid, sid] = String(v.kljuc).split(":");
     poslani.add(v.kljuc);
     try {
@@ -100,6 +107,11 @@ export async function posljiPredOdjavo(rok = 8000) {
       mreza.add(v.kljuc);
     }
   }
+  if (kosi.length && Date.now() < konec) {
+    for (const v of kosi) poslani.add(v.kljuc);
+    const r = await pocakaj(import("./shramba-kosi.js").then((m) => m.posljiKose(kosi, { konec, odhod: true })).catch(() => null), ostane());
+    for (const v of kosi) if (!r || r.mreza.has(v.kljuc)) mreza.add(v.kljuc);
+  }
   const ostale = (await pocakaj(vrstaVse(""), 2000)) || [];
   const zaradiMreze = (k) => (poslani.has(k) ? mreza.has(k) : shrambe.some((o) => o.mreza(k)));
   return { ostale: ostale.length, mreza: ostale.length > 0 && ostale.every((v) => zaradiMreze(v.kljuc)) };
@@ -107,7 +119,7 @@ export async function posljiPredOdjavo(rok = 8000) {
 globalThis.evklidZvezekPredOdjavo = posljiPredOdjavo;
 
 // Napaka API z oznako (code) iz strežnika; mreza = ni povezave.
-class NapakaZvezka extends Error {
+export class NapakaZvezka extends Error {
   constructor(status, body, mreza = false) {
     super(body?.error || `HTTP ${status}`);
     this.status = status;
@@ -145,7 +157,24 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   let vTeku = 0;
   const stanje = () => obStanju(zavrnjene.size ? "error" : caka.size ? "offline" : cakajo.size || vTeku ? "saving" : "saved", [...zavrnjene.values()][0] || null);
   const kljuc = (zid, sid) => `${studentId}:${zid}:${sid}`;
-  const zapis = (stran) => ({ v: 1, poteze: stran.poteze.map(vZapis), predmeti: (stran.predmeti || []).map(predmetIzZapisa).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: 1, pt: 1 });
+  // pf: neskončna tabla PF (3: pozna velikost strani, tablo in neskončno tablo) in obseg ob (server/zvezek.js), druge
+  // strani pf: 2 kot doslej: starejši strežnik (vrnitev na prejšnjo različico) pf preveri z ===, pf: 3 bi zavrnil.
+  // Neskončna tabla: obseg se pred kodiranjem razširi na vso vsebino (pokrijVsebino; tudi obseg strani v pomnilniku),
+  // zato kodiraj nobene točke ne premakne in noben predmet ne izpade. cez: vsebina sega čez ±OB_MAX (ne bi se smelo
+  // zgoditi): kopija na napravi ostane nespremenjena, strežniku se ne pošlje (izvedi: kot polna stran, obPolno).
+  const zapisZ = (stran) => {
+    const nesk = jeNeskoncna(stran);
+    let meje = obsegVsebine(stran), cez = false;
+    if (nesk) {
+      const p = pokrijVsebino(obseg(stran), stran.poteze, stran.predmeti || []);
+      if (!stran.ob || p.ob.some((v, i) => v !== stran.ob[i])) stran.ob = p.ob.slice();
+      meje = p.meje;
+      cez = p.cez;
+    }
+    const vsebina = { v: 1, ...(nesk ? { ob: obseg(stran) } : {}), poteze: stran.poteze.map((s) => vZapis(s, meje)), predmeti: (stran.predmeti || []).map((p) => predmetIzZapisa(p, mejeVsebine(stran.format), meje)).filter(Boolean), ...(cistJezicek(stran.jz) ? { jz: cistJezicek(stran.jz) } : {}), pr: 1, pj: 1, pf: nesk ? PF : 2, pt: 1 };
+    return { vsebina, cez };
+  };
+  const zapis = (stran) => zapisZ(stran).vsebina;
   const zaPonovno = (e) => e.mreza || !e.status || e.status >= 500;
 
   // Zapisi iste strani gredo po vrsti: naslednji počaka na odgovor prejšnjega (nova različica), sicer bi strežnik
@@ -169,13 +198,15 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     return p;
   }
   async function izvedi(zid, stran) {
-    const vsebina = zapis(stran);
+    const { vsebina, cez } = zapisZ(stran);
     const k = kljuc(zid, stran.id);
     try {
       // Najprej na napravo: ob zaprtju zavihka ali izpadu povezave stran ne izgine.
       await vrstaZapisi(k, { vsebina, razlicica: stran.razlicica, zid, sid: stran.id });
       // Polna stran (meja strežnika): ne pošljemo, ponudimo novo stran; kopija ostane na napravi.
-      if (vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
+      // Neskončna tabla z vsebino čez ±OB_MAX (cez) je prav tako polna: strežnik bi jo zavrnil (400), tiho vpenjanje
+      // pa bi vsebino premaknilo.
+      if (cez || vsebina.poteze.length > MAX_POTEZ || JSON.stringify(vsebina).length > STRAN_B) {
         zavrnjene.set(stran.id, "zvezek_stran_velika");
         caka.delete(stran.id);
         obPolno(zid, stran);
@@ -230,7 +261,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
   // Strani tega zvezka, ki so ostale na napravi (zaprt zavihek, brez povezave): { id strani: { vsebina, razlicica } }.
   async function naNapravi(zid) {
     const out = {};
-    for (const v of await vrstaVse(`${studentId}:${zid}:`)) out[v.sid] = v;
+    for (const v of await vrstaVse(`${studentId}:${zid}:`)) if (!v.kos) out[v.sid] = v; // kosi: shramba-kosi.js
     return out;
   }
   // Ponovni poskus, ko se povezava vrne (in vsakih 15 s): samo strani, ki čakajo na povezavo.
@@ -240,7 +271,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     if (!caka.size || poskusTece) return;
     poskusTece = true;
     try {
-      const naprava = new Map((await vrstaVse(`${studentId}:`)).map((v) => [v.sid, v]));
+      const naprava = new Map((await vrstaVse(`${studentId}:`)).filter((v) => !v.kos).map((v) => [v.sid, v]));
       for (const [sid, zid] of [...caka]) {
         if (cakajo.has(sid)) continue;
         // Odprta stran: zapis z njeno trenutno vsebino in različico (sicer bi naslednji zapis veljal za spor).
@@ -287,7 +318,8 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
 
   return {
     seznam: () => klic(""),
-    ustvari: (naslov, predloga, rezultat, format) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}), ...(format ? { format } : {}) } }),
+    // kosi: 1: nova neskončna tabla je takoj tabla iz kosov (strežnik velja le za neskončno tablo; zvezek-kosi.js)
+    ustvari: (naslov, predloga, rezultat, format) => klic("", { method: "POST", body: { naslov, predloga, ...(rezultat ? { rezultat } : {}), ...(format ? { format } : {}), kosi: 1 } }),
     preimenuj: (zid, naslov, rezultat) => klic(`/${zid}`, { method: "PATCH", body: { naslov, ...(rezultat ? { rezultat } : {}) } }),
     izbrisi: (zid) => klic(`/${zid}`, { method: "DELETE" }),
     odpri: (zid) => klic(`/${zid}`),
@@ -303,7 +335,7 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shraniElement: (ime, vsebina) => klic("/elementi", { method: "POST", body: { ime, vsebina } }),
     izbrisiElement: (eid) => klic(`/elementi/${eid}`, { method: "DELETE" }),
     // format (funkcija 30): velikost in lega strani; brez: kot stran za, sicer kot zvezek (strežnik)
-    novaStran: (zid, { za = null, predloga, format } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}), ...(format ? { format } : {}) } }),
+    novaStran: (zid, { za = null, predloga, format } = {}) => klic(`/${zid}/strani`, { method: "POST", body: { ...(za ? { za } : {}), ...(predloga ? { predloga } : {}), ...(format ? { format } : {}), kosi: 1 } }),
     // funkcija 9: prerazporedi; podvoji ali kopiraj (najprej se shrani čakajoči zapis, da kopija dobi zadnjo različico)
     premakniStran: (zid, sid, na) => klic(`/${zid}/strani/${sid}/premakni`, { method: "POST", body: { na } }),
     kopirajStran: async (zid, sid, v = null) => {
@@ -368,9 +400,13 @@ export function ustvariShrambo(studentId, { obStanju = () => {}, obSporu = async
     shranjena: (sid) => !cakajo.has(sid) && !veriga.has(sid) && !caka.has(sid) && !zavrnjene.has(sid),
     // iskanje po rokopisu (ideja 15): prepisi strani zvezka in prepis ene strani (slika rokopisa)
     prepisi: (zid) => klic(`/${zid}/prepisi`),
-    prepisStrani: (zid, sid, razlicica, image) => klic("/prepis", { method: "POST", body: { zid, sid, razlicica, image } }),
+    // slike: ena slika strani (image, kot doslej) ali izrezi neskončne table (slike, vsak izrez en klic AI)
+    prepisStrani: (zid, sid, razlicica, slike) =>
+      klic("/prepis", { method: "POST", body: { zid, sid, razlicica, ...(slike.length > 1 ? { slike } : { image: slike[0] }) } }),
     naNapravi,
     pozabiNaNapravi: (zid, sid) => vrstaBrisi(kljuc(zid, sid)),
+    // le kopija na napravi, brez zapisa na strežnik (tabla v enem zapisu med pretvorbo v kose, zvezek-kosi.js)
+    naNapravo: (zid, stran) => vrstaZapisi(kljuc(zid, stran.id), { vsebina: zapis(stran), razlicica: stran.razlicica, zid, sid: stran.id }),
     // »Poskusi znova« (gumb stanja): zavrnjene in čakajoče odprte strani takoj znova.
     poskusiZnova() {
       for (const sid of [...zavrnjene.keys(), ...caka.keys()]) {

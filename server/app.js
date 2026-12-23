@@ -83,7 +83,7 @@ import { checkNoteFor } from "./instruktor/opomba-preverjanja.js";
 import { replyReserveUsd, checkReserveUsd, summaryReserveUsd, callMaxUsd, imageCallReserveUsd, FALLBACK_MODES, fitLongPrompt } from "./poraba/meje-ai.js";
 import { liveCheckOn, presolve, withNote, codeFindings, needsReview, reviewAnswer, correction, fixModeFor, insertFix, applyFix, fixKeepsChoices, isClaim, needsVerdictReview, reviewVerdict, verdictNote, looksLikeTask, hasClaims, claimReviewFor, reviewCalls, reviewBlock, reviewPoolCaps, reviewKindFor, noteReviewSkip, REVIEW_KINDS, LIVE_REVIEW_POOL_RESERVE_USD, SKIP_KV } from "./live-check.js";
 import { stepVerdict, verdictIgnored, verdictNoteSafe, taskCloser } from "./sodba-koraka.js";
-import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-cas.js";
+import { sodbaCasOn, sodbaKlepeta, zabeleziSodbo } from "./preverjanje/sodba-klepeta.js";
 import { mountGraphs } from "./orodja/graphs.js";
 import { mountGames, notePathActivity, schoolYear } from "./igre/games.js";
 import { mountDailyPuzzle } from "./igre/daily-puzzle.js";
@@ -447,7 +447,9 @@ export function createApp(store, opts = {}) {
     // skener, zapiski, urnik s fotografije, zapis s prstom, fotografija naloge v pilotu
     [/^\/api\/students\/[^/]+\/(scan\/read(?:-task)?|zapiski\/preberi|schedule\/photo|tasks\/[^/]+\/read|pilot\/scan)$/i, "10mb"],
     [/^\/api\/students\/[^/]+\/calc\/read$/i, "3mb"], // okno »Piši« kalkulatorja (slika do 2 MB base64)
-    [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|prepis)$/i, "3mb"], // Namig v robu, Preveri skico in prepis strani v Zvezku (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/(namig|skica|crkovanje)$/i, "3mb"], // Namig v robu, Preveri skico in Preveri črkovanje v Zvezku (slika do 2 MB base64)
+    [/^\/api\/students\/[^/]+\/zvezek\/[^/]+\/strani\/[^/]+\/kosi$/i, "2mb"], // tabla iz kosov: premik med dvema polnima kosoma (2 × 512 KB) v enem paketu
+    [/^\/api\/students\/[^/]+\/zvezek\/prepis$/i, "9mb"], // prepis strani v Zvezku: neskončna tabla do 4 izrezi (server/zvezek.js PREPIS_IZREZOV), vsak do 2 MB base64
     [/^\/api\/students\/[^/]+\/schedule\/ics$/i, "4mb"], // vsebina datoteke .ics (do 3 MB)
     [/^\/api\/students\/[^/]+\/graphs(\/[^/]+)?$/i, "1mb"], // graf s sličico (MAX_DATA + MAX_THUMB)
     [/^\/api\/conversations\/[^/]+\/messages\/[^/]+\/report$/i, "1mb"], // prijava odgovora z izrisanim HTML (SHOWN_MAX)
@@ -1610,7 +1612,7 @@ export function createApp(store, opts = {}) {
         const earlier = claimAsked ? fullHistory.filter((m) => m.role === "user").slice(0, -1).map(ownText) : [];
         try {
           const k = await sodbaKlepeta({ text, isFirst, claimAsked, earlier, zgodovina: fullHistory, textOf, taskMsg, firstPre, prevTutorText, stepVerdict, presolve, looksLikeTask: closer === null ? looksLikeTask : (m) => m === closer || looksLikeTask(m) });
-          if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
+          if (k?.meritev || k?.verdict) zabeleziSodbo(store.db, { vir: k.verdict?.izvor === "jedro" ? "jedro" : k.prvo ? "prvo" : "korak", status: k.verdict ? (k.verdict.status || (k.verdict.wrong ? "napaka" : k.verdict.partial ? "delno" : "pravilno")) : k.meritev?.status || "nepreverjeno", ms: k.meritev?.ms || 0 });
           if (k?.verdict) {
             codeVerdict = k.verdict;
             taskMsg = k.taskMsg; // AUDIT-188: tudi naloga, ki jo SymPy prepozna med pogovorom (opomba, verdictNoteSafe)
@@ -2689,7 +2691,7 @@ export function createApp(store, opts = {}) {
   ustno = mountUstno(app, store, { loadStudent, usage, progress, accounts, createFn: opts.ustnoFn, glasFn: opts.glasFn }); // ustno spraševanje »Vprašaj me« (server/orodja/ustno.js)
   // Uči se iz svojih zapiskov (korak 1): meja strani po paketu, vsak klic skozi trdo mejo AI.
   // Zvezek (server/zvezek.js): samo računi s potrjenim e-naslovom (vsi ob EVKLID_ZVEZEK_VSEM=1, sicer seznam EVKLID_ZVEZEK_EMAILS), za ostale poti ne obstajajo.
-  mountZvezek(app, store, { loadStudent, usage, accounts, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}) });
+  mountZvezek(app, store, { loadStudent, usage, accounts, ...(opts.zvezekNamigFn ? { namigFn: opts.zvezekNamigFn } : {}), ...(opts.zvezekSkicaFn ? { skicaFn: opts.zvezekSkicaFn } : {}), ...(opts.zvezekPrepisFn ? { prepisFn: opts.zvezekPrepisFn } : {}), ...(opts.zvezekCrkovanjeFn ? { crkovanjeFn: opts.zvezekCrkovanjeFn } : {}) });
   mountZapiski(app, store, { loadStudent, usage, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, readFn: opts.zapiskiReadFn, cardsFn: opts.zapiskiCardsFn });
   // Vaja iz testa ali domače naloge (faza 1): veščine nalog → naše naloge iz Vadnice; strani iz iste meje kot zapiski.
   mountVajaIzLista(app, store, { loadStudent, usage, progress, rightsFor: opts.zapiskiRights || accounts?.rightsFor || null, ...(opts.vajaPickFn ? { pickFn: opts.vajaPickFn } : {}) });

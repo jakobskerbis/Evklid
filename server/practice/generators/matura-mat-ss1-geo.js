@@ -268,7 +268,7 @@ function premicaL2(r) {
   const ms = [];
   if (s < 0) {
     ms.push({ value: -e.base, why: "Naklonski kot je med $0^\\circ$ in $180^\\circ$. Pri negativnem $k$ je top." });
-    ms.push({ value: e.base, why: "Premica s negativnim smernim koeficientom pada, zato je naklonski kot top." });
+    ms.push({ value: e.base, why: "Premica z negativnim smernim koeficientom pada, zato je naklonski kot top." });
   }
   if (e.dual) ms.push({ value: s > 0 ? e.dual : 180 - e.dual, why: "Zamenjal si $30^\\circ$ in $60^\\circ$: $\\tan 60^\\circ = \\sqrt{3}$, $\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}$." });
   else ms.push({ value: s > 0 ? 135 : 45, why: "$\\tan 45^\\circ = 1$; pri $k = -1$ je kot top." });
@@ -880,12 +880,12 @@ function heronL3(r) {
   return {
     text: `Stranice trikotnika merijo ${sidesT(tr.sides)}. Izračunaj višino na najdaljšo stranico. Zaokroži na dve decimalki.`,
     answer: lenA(h, [
-      { value: tr.S / L, why: "Iz $S = \\frac{c \\cdot v_c}{2}$ dobiš $v_c = \\frac{2S}{c}$: pozabil si na faktor $2$." },
+      { value: tr.S / L, why: "Iz $S = \\frac{d \\cdot v}{2}$ ($d$ je najdaljša stranica) dobiš $v = \\frac{2S}{d}$: pozabil si na faktor $2$." },
       { value: (2 * tr.S) / sorted[0], why: "Višina na najdaljšo stranico: deli z najdaljšo stranico, ne z najkrajšo." },
     ]),
     hint: "Ploščino izračunaj s Heronovo formulo, nato jo izrazi še z najdaljšo stranico in višino nanjo.",
     data: { given: sidesG(tr.sides), find: ["v"] },
-    formula: [HERON, "S = \\frac{c \\cdot v_c}{2}"],
+    formula: [HERON, "v = \\frac{2S}{d}\\ (d\\ \\text{najdaljša})"],
     solution: [...heronSteps(tr), `Najdaljša stranica je $${cm(L)}$.`, `$v = \\frac{2S}{${L}} = \\frac{${2 * tr.S}}{${L}} ${ap(h, 2)} ${cm(rd(h, 2))}$`].join("\n"),
   };
 }

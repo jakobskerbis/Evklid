@@ -88,6 +88,30 @@ test("worksheet: printable tasks, no tap-only figures, solutions with data and a
   assert.equal(answerHtml({ answer: { type: "coefficients", values: [2, 1, 2] } }), "2, 1, 2");
 });
 
+test("AUDIT-265: rešitve lista zaokrožijo pol navzgor kot Vadnica, brez predpisanih decimalk točno", async () => {
+  const { checkAnswer } = await import("../../server/practice/check.js");
+  const num = (value, decimals, unit) => answerHtml({ answer: { type: "number", value, decimals, unit } });
+  // toFixed je dal 19,9 / 0,367 / 109,00 / 1,87 (dvojiško malo pod polovico)
+  assert.equal(num(19.95, 1), "20,0");
+  assert.equal(num(0.3675, 3), "0,368");
+  assert.equal(num(109.005, 2, "cm²"), "109,01 cm²");
+  assert.equal(num(15 / 8, 2), "1,88");
+  assert.equal(num(20, 1), "20,0");
+  // brez decimalk: točna vrednost (prej 104,3 in 0,005 m), le neskončne decimalke skrajšane
+  assert.equal(num(74.7 + 29.62), "104,32");
+  assert.equal(num(0.004551, undefined, "m"), "0,004551 m");
+  assert.equal(num(12.6, undefined, "V"), "12,6 V");
+  assert.equal(num(0.0000632, undefined, "m³"), "0,0000632 m³"); // prej »0 m³« (pregled #1600)
+  assert.equal(num(1234567.89), "1234567,89");
+  assert.equal(num(1 / 3), "0,333");
+  assert.equal(num(200 / 3), "66,67");
+  // natisnjeni odgovor Vadnica sprejme
+  for (const [value, decimals] of [[19.95, 1], [0.3675, 3], [109.005, 2], [74.7 + 29.62], [0.004551], [0.0000632]]) {
+    const answer = { type: "number", value, ...(decimals === undefined ? {} : { decimals }) };
+    assert.equal(checkAnswer(answer, num(value, decimals)).kind, "correct", String(value));
+  }
+});
+
 test("past papers link to RIC, not copied", () => {
   assert.match(officialPapers("NPZ9", "MAT").url, /^https:\/\/www\.ric\.si\/nacionalno-preverjanje-znanja\//);
   assert.equal(officialPapers("MATURA", "KEM").url, "https://www.ric.si/splosna-matura/predmeti/kemija/");

@@ -1,0 +1,4 @@
+{
+  "opis": "Znane napake na main (izhodišče 17. 12. 2026): primer × izvedba, ki se danes ne ujema s specifikacijo. test/preverjanje/semantika.test.js jih teče kot todo in pade, ko kateri začne veljati: takrat ga odstrani s seznama.",
+  "napake": []
+}

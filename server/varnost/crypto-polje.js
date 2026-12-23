@@ -279,6 +279,8 @@ export const SEALED = [
   { table: "zvezek_prepisi", cols: ["besedilo"] },
   { table: "zvezek_elementi", cols: ["ime", "vsebina"] },
   { table: "zvezek_razlicice", cols: ["vsebina"] },
+  // tabla iz kosov (server/zvezek-kosi.js): vsebina kosa neskončne table
+  { table: "zvezek_kosi", cols: ["vsebina"] },
   // Priprava na test iz zapiskov (server/priprava/): naslov priprave in ime naložene datoteke. Izvirniki so šifrirani
   // binarno (sealBytes) v priprava_izvirniki in jih ta seznam ne zajame.
   { table: "priprave", cols: ["naslov"] },

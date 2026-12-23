@@ -14,6 +14,7 @@
 .pr-koraki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .pr-koraki span { height: 4px; border-radius: 2px; background: var(--border); }
 .pr-koraki span.on { background: var(--accent); }
+.pr-form { display: flex; flex-direction: column; gap: 14px; }
 .pr-uvod { display: flex; flex-direction: column; gap: 4px; }
 .pr-uvod h2 { font-size: 1.35rem; font-weight: 700; }
 .pr-uvod p { line-height: 1.45; }
@@ -174,7 +175,6 @@ mark.pr-neg { background: color-mix(in srgb, var(--warm) 22%, transparent); colo
   .pr-tema-mreza { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
   .pr-tema-dej { position: sticky; top: 0; }
   .pr-form, .pr > .pr-uvod, .pr > .pr-dodaj, .pr > .pr-prilepi, .pr > .pr-viri, .pr > .pr-seznam, .pr > .pr-datum, .pr > .pr-dno, .pr > .pr-koraki, .pr > .pr-err, .pr > .pr-mala, .pr:not(:has(.pr-mreza, .pr-tema-mreza)) > .pr-head { width: 100%; max-width: 640px; margin-inline: auto; box-sizing: border-box; }
-  .pr-form { display: flex; flex-direction: column; gap: 14px; }
 }
 /* računalnik: trije stolpci */
 @media (min-width: 1200px) {

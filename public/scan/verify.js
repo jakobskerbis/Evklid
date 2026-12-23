@@ -7,6 +7,7 @@ import { parse, compile, integrate } from "../graph/math.js";
 import { prep, splitSystem, satisfies, equalNumerically, bigLiteral, kombinatorika, argumentiKlica } from "./solvecore.js";
 import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, constQ, P, Q } from "./algebra.js";
 import { statusOf } from "./status.js";
+import { tocnoVPlavajoci, tocnoResi, imenovalecTocnoNic, mesaneVelikosti, negotovoBlizu, negotovaPotenca, stopinjeNeznanke } from "./natancnost.js";
 
 const fin = Number.isFinite;
 
@@ -238,6 +239,13 @@ function manjkajoceDruzine(problemText, v, druzine) {
 
 // Ničle L − D (za rešitve, ki jih AI morda ni našel): gosta mreža na [−50, 50], redkejša (geometrijska) do ±10⁶,
 // predznak se zamenja → bisekcija; dotikalne ničle (|L − D| ima lokalni minimum ≈ 0, npr. |x − 1,1| = 0) → zlati rez.
+// Ali sta bližnji točki a in b dve različni ničli funkcije g? Da, kadar je na sredini med njima pol (1 ± 10⁻¹⁰ pri
+// 1/(x − 1)² = 10²⁰; MAT-04). Grbe (|x − 100| = 10⁻¹⁰) ne iščemo: tam je g zaradi odštevanja šumno in bi šum ločil
+// približka iste ničle (pravilen odgovor bi bil »nepopoln«).
+function locena(g, a, b) {
+  return a !== b && !fin(g((a + b) / 2));
+}
+
 function scanRoots(eqText, v, meja = 50) {
   let ast;
   try {
@@ -259,11 +267,12 @@ function scanRoots(eqText, v, meja = 50) {
     xs.push(x, -x);
   }
   // Pol točno na mreži (1/(x − 1) = 1000 pri x = 1): ničla 1,001 leži v istem koraku kot pol in bi ostala skrita.
-  // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁰.
+  // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁵
+  // (1/x² = 10²⁰ ima ničli ±10⁻¹⁰ tik ob polu 0; MAT-04).
   xs.sort((a, b) => a - b);
   const fx = xs.map((t) => fin(g(t)));
   const poli = xs.filter((t, i) => !fx[i] && fx[i - 1] !== false && fx[i + 1] !== false);
-  for (const x of poli) for (let k = 2; k <= 10; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
+  for (const x of poli) for (let k = 2; k <= 15; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
   xs.sort((a, b) => a - b);
   const ys = xs.map(g);
   const roots = [];
@@ -275,9 +284,10 @@ function scanRoots(eqText, v, meja = 50) {
       const h = 1e-6 * Math.max(1, Math.abs(s));
       return Math.abs(r - s) <= 1e-6 * Math.max(1, Math.abs(s)) && !fin(g(s)) && [s - h, s + h].every((t) => fin(g(t)) && Math.abs(g(t)) <= 1e-3);
     });
-  const add = (r) => {
+  const add = (r, rob = false) => {
     if (hole(r)) return;
-    if (fin(g(r)) && Math.abs(g(r)) <= tol(r) && !roots.some((q) => Math.abs(q - r) < 1e-6 * Math.max(1, Math.abs(r)))) roots.push(r);
+    // ničli na nasprotnih straneh pola (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰) sta dve, čeprav sta zelo blizu (MAT-04)
+    if (fin(g(r)) && (Math.abs(g(r)) <= tol(r) || rob) && !roots.some((q) => Math.abs(q - r) < 1e-6 * Math.max(1, Math.abs(r)) && !locena(g, q, r))) roots.push(r);
   };
   for (let i = 1; i < xs.length; i++) {
     const [px, x, py, y] = [xs[i - 1], xs[i], ys[i - 1], ys[i]];
@@ -303,7 +313,19 @@ function scanRoots(eqText, v, meja = 50) {
         if (g(lo) * g(m) <= 0) hi = m;
         else lo = m;
       }
-      add((lo + hi) / 2);
+      // Ničla na meji natančnosti (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰): sosednji števili z nasprotnim predznakom, L − D
+      // majhen glede na strani. Pri polu (1/(x − ⅓)) je L − D tam ogromen in to ni ničla (MAT-04).
+      // Skok (floor(x) + 10⁵·x = 300002,5) ni ničla: sprememba med sosednjima številoma mora ustrezati naklonu z obeh strani.
+      const majhna = (t) => fin(g(t)) && Math.abs(g(t)) <= 1e-3 * Math.max(1, Math.abs(L({ [v]: t })), Math.abs(R({ [v]: t })));
+      const gladka = () => {
+        const w = hi - lo;
+        const h = 1000 * w;
+        const sl = (g(lo) - g(lo - h)) / h;
+        const sr = (g(hi + h) - g(hi)) / h;
+        const sum = 1e-12 * Math.max(1, Math.abs(L({ [v]: lo })), Math.abs(R({ [v]: lo })));
+        return fin(sl) && fin(sr) && Math.abs(g(hi) - g(lo)) <= 10 * Math.max(Math.abs(sl), Math.abs(sr)) * w + sum;
+      };
+      add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && gladka());
     } else if (i + 1 < xs.length && fin(ys[i + 1]) && Math.abs(y) <= Math.abs(py) && Math.abs(y) <= Math.abs(ys[i + 1]) && y * ys[i + 1] > 0) {
       let a = px;
       let b = xs[i + 1];
@@ -548,13 +570,16 @@ function neizracunljivo(t, { identiteta = false, resitev = false } = {}) {
   return false;
 }
 
-export function verifyAi(problemText0, ai0) {
+export function verifyAi(problemText0, ai1) {
   const problemText = kombinatorika(problemText0);
+  const ai0 = ai1 && stopinjeNeznanke(problemText0, ai1);
   const ai = ai0 && { ...ai0, value: kombinatorika(ai0.value), ...(Array.isArray(ai0.solutions) ? { solutions: ai0.solutions.map(kombinatorika) } : {}) };
   const identiteta = ai?.kind === "expression" || ai?.kind === "arith";
   // rešitev (in vrednost pri neenačbi) je lahko interval »(0,1)«
   const resitve = [...(ai?.kind === "inequality" ? [ai?.value] : []), ...(Array.isArray(ai?.solutions) ? ai.solutions : [])];
   if (neizracunljivo(problemText, { identiteta }) || (ai?.kind !== "inequality" && neizracunljivo(ai?.value, { identiteta })) || resitve.some((t) => neizracunljivo(t, { identiteta, resitev: true }))) return { verified: false, reason: "parse", status: "unverified" };
+  // vrednost, ki v ℝ ni definirana ali je kalkulator ne zna zanesljivo ((−1)^(1/10¹³)): brez sodbe, tudi s SymPy (MAT-04)
+  if ([problemText, ai?.value, ...resitve].some(negotovaPotenca)) return { verified: false, reason: "parse", neberljivo: true, status: "unverified" };
   // prevelika števila: prebrana vrednost ni vrednost iz naloge, odloči SymPy (status »unverified«)
   if (bigLiteral(problemText) || [...(ai?.solutions || []), ai?.value].some((x) => bigLiteral(x))) return { verified: false, reason: "big", status: "unverified" };
   const r = check(problemText, ai);
@@ -713,7 +738,11 @@ function check(problemText, ai) {
       for (const raw of surove) {
         if (periodicna(raw) || decimalTol(raw) !== 0 || /\d,\d/.test(raw)) continue;
         const x = values(raw)[0];
-        if (fin(x) && ims.some((d) => d({ [v]: x }) === 0)) return { verified: false, reason: "wrong", zunajObmocja: true, evidence: { holds: false, how: "exact" } };
+        // točno, kjer znamo (polinomski imenovalec, racionalna vrednost); sicer v plavajoči vejici le, ko je x tam točno
+        // zapisano število (»1000 + 10^(-30)« je tam 1000: MAT-04)
+        const tocno = imenovalecTocnoNic(problemText, v, raw);
+        const izgubljeno = mesaneVelikosti(raw) || tocnoVPlavajoci(raw, x) === false;
+        if (tocno === true || (tocno === null && fin(x) && ims.some((d) => d({ [v]: x }) === 0) && !izgubljeno)) return { verified: false, reason: "wrong", zunajObmocja: true, evidence: { holds: false, how: "exact" } };
       }
       // »2kπ« (k ob števki) je periodična rešitev kot »2*k*pi«; isti vzorec kot periodicClaim v server/scan.js. Zapis s k,
       // ki ne da periode (»30 + 0k«), gre po neperiodični poti (iskanje do ±10⁶ in Sturm).
@@ -757,13 +786,38 @@ function check(problemText, ai) {
         return values(raw).map(() => tolResitve(raw));
       });
       const tolOf = (i) => (tols.length === sols.length ? tols[i] : 0);
+      // L − D za presojo natančnosti: ničla ali pol tik ob rešitvi (relativno 10⁻¹²) pomeni, da »ne drži« v plavajoči
+      // vejici ni dokaz (1/(x − 1000) = 10³⁰ z x = 1000 + 10⁻³⁰; MAT-04): brez sodbe
+      // (samo za zapise, ki seštevajo števila zelo različnih velikosti: tan(x) = 1 z π/2 ostane »Napačno«)
+      const razlika = ast.terms.length === 2 ? ((L, R) => (x) => L({ [v]: x }) - R({ [v]: x }))(compile(ast.terms[0]), compile(ast.terms[1])) : null;
+      const surovi = (ai.solutions || []).flatMap((s) => {
+        const raw = String(s).replace(/^\s*[a-zA-Z](?:_\{?\d+\}?)?\s*=(?!=)/, "");
+        return values(raw).map(() => raw);
+      });
+      const tocne = []; // rešitve, ki držijo le po točnem izračunu (plavajoča vejica jih ne vidi)
       for (let i = 0; i < sols.length; i++) {
         if (satisfies(problemText, { [v]: sols[i] }) === true) continue;
-        if (!(tolOf(i) > 1e-12 && rootNear(ast, v, sols[i], tolOf(i)))) return { verified: false, reason: "wrong" };
+        if (tolOf(i) > 1e-12 && rootNear(ast, v, sols[i], tolOf(i))) continue;
+        // točen racionalen izračun strani (SEM-132: 1/(x − 1) = 10¹² z 1 + 10⁻¹²): dokaz, kjer plavajoča vejica odpove
+        if (surovi.length === sols.length && tocnoResi(ast, v, surovi[i]) === true) {
+          tocne.push(i);
+          continue;
+        }
+        if (razlika && surovi.length === sols.length && mesaneVelikosti(surovi[i]) && negotovoBlizu(razlika, sols[i])) return { verified: false, reason: "unknown", negotovo: true };
+        return { verified: false, reason: "wrong" };
       }
       if (!periodic) {
-        const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001)));
+        // nasprotna predznaka (−10⁻¹⁰ in 10⁻¹⁰) nista ista rešitev, tudi kadar sta po absolutni meri blizu, prav tako ne
+        // točki, med katerima je pol (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰; MAT-04)
+        const polMed = (s, r) => razlika !== null && locena(razlika, s, r);
+        const ista = (s, r, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001) && !(s * r < 0 && Math.min(Math.abs(s), Math.abs(r)) > 1e-200) && !polMed(s, r);
+        const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => ista(s, r, i)));
         if (missing.length) return { verified: false, reason: "missing", missing };
+      }
+      // Rešitev, ki drži le po točnem izračunu, leži tam, kjer plavajoča vejica ne loči ničel (1/(x − 100)² = 10¹⁶ le s
+      // 100 + 10⁻⁸: druga ničla 100 − 10⁻⁸ je iskanju skrita). Popolnosti ne vidimo: brez sodbe, ne »Preverjeno«.
+      if (tocne.length) {
+        return { verified: false, reason: "unknown", negotovo: true };
       }
       // Periodične rešitve (k): manjkajoča veja (cos x = 1/2 le z π/3 + 2kπ, brez −π/3 + 2kπ) ali predolga perioda je
       // napaka »manjka« s seznamom ničel, ki jih nobena družina ne zajame (revizija 26. 11.: prej »delno preverjeno«).

@@ -27,11 +27,11 @@ test("neenačbe z mejo nad 100 (AUDIT-015)", () => {
   assert.deepEqual(iv("x+100>0"), [[-100, null]]);
 });
 
-test("brez rešitve: »na intervalu ni rešitve«, ne »∅« (AUDIT-015)", () => {
+test("brez najdene rešitve je izid neopredeljen (AUDIT-015)", () => {
   const a = an("e^x=-1");
   assert.deepEqual(a.roots, []);
   assert.ok(a.searched);
-  assert.match(solutionTex(a), /\\notin/);
+  assert.match(solutionTex(a), /\?/);
   // polinom brez realnih rešitev ostane, kot je bil (dokazano)
   assert.ok(!an("x^2+1=0").searched);
 });

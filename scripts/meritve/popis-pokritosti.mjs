@@ -288,10 +288,10 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
   const vse = sum((s) => s.vse), s = sum(sStatusom), p = sum(polno), d = sum((s) => s.delno), n = sum((s) => s.nepreverjeno), e = sum((s) => s.napaka);
   const r = m.racun;
   const v = [`# Pokritost matematičnih trditev po delih aplikacije (${datum})`, "", "## Povzetek"];
-  v.push(`- Glavna številka: ${trditev(p)} od ${st(vse)} v vsebini, ki jo učenec vidi (${odst(p, vse)}), je program v celoti preračunal (izračunano ali numerično). Delno (le del verige): ${st(d)} (${odst(d, vse)}). Brez statusa (»Nepreverjeno«): ${st(n)} (${odst(n, vse)}). Cilj: višje je bolje. Štetje celote, ne vzorec, zato brez intervala.`);
+  v.push(`- Glavna številka: ${trditev(p)} od ${st(vse)} v vsebini, ki jo učenec vidi (${odst(p, vse)}), je program v celoti preračunal (izračunano ali numerično; numerično je za učenca »Delno preverjeno«). Delno (le del verige): ${st(d)} (${odst(d, vse)}). Brez statusa (»Ni preverjeno«): ${st(n)} (${odst(n, vse)}). Cilj: višje je bolje. Štetje celote, ne vzorec, zato brez intervala.`);
   v.push(r.neizmerjeno ? `- Strojni bloki RACUN (${trditev(r.vse)}) niso izmerjeni (brez SymPy).` : `- Strojni bloki RACUN, ločeno: ${trditev(polno(r))} od ${st(r.vse)} (${odst(polno(r), r.vse)}) v celoti preveri SymPy ali kemijski preizkus. Ponovijo rezultate vidne vsebine, zato niso v glavni številki.`);
   v.push(`- Pomeni: koliko formul z relacijo v lekcijah, rešenih primerih, polah in rešitvah generatorjev dobi status, ko obstoječe preverjevalnike (lesson-math, preizkus identitet, SymPy) uporabimo na vsaki formuli posebej. Zaznanih napak: ${e}.`);
-  v.push("- Ne pomeni: da so formule brez statusa napačne, niti da je »numerično« dokaz. Tudi ne, da vse te statuse danes izračuna CI ali vidi učenec: stolpec »Preverjanje danes« pove, kaj se preračuna ob vsaki spremembi (koraki rešitev generatorjev in računi v »Preveri se« se ne). Oznaka lekcije »Strojno preverjeno« pomeni, da program preračuna vsaj en račun brez napake, ne da ima vsaka trditev status.");
+  v.push("- Ne pomeni: da so formule brez statusa napačne, niti da je »numerično« dokaz. Tudi ne, da vse te statuse danes izračuna CI ali vidi učenec: stolpec »Preverjanje danes« pove, kaj se preračuna ob vsaki spremembi (koraki rešitev generatorjev in računi v »Preveri se« se ne). Oznaka lekcije »Delno preverjeno« pomeni, da program preračuna vsaj en račun brez napake, ne da ima vsaka trditev status.");
   v.push("", "## Nabor");
   v.push("- Vir: vsa vsebina v repozitoriju na spodnjem commitu (content/lessons, content/exam-papers, server/practice/generators); generatorji: seme 1 na ravneh 1–3. Fakultetne zbirke v server/university-*.js niso zajete.");
   v.push("- Pričakovani izid: ni ga (popis ne meri pravilnosti, le ali ima trditev status). Uradnih virov: ne velja. Predloga docs/meritve/README.md je za vzorce; tu sta »Sestava« in »Skriti kontrolni del« brez pomena (štetje celote), stolpca n in interval pa nadomesti štetje.");
@@ -300,7 +300,7 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
   v.push(`- Commit: \`${commit}\` (veja PR; vsebina je enaka kot na \`main\` po združitvi); skripta ne kliče modela AI${okolje ? `; ${okolje}` : ""}${m.izpadi_cas ? `; zahtev SymPy brez odgovora: ${m.izpadi_cas}` : ""}`);
   v.push("- Trditev = formula $…$ ali $$…$$ z relacijo (=, ≈, <, >, ≤, ≥, ≠, ∈, ⇒ …); vrstica RACUN = ena trditev. Status: preračun server/lesson-math.js (numerično, delno, napaka); simbolna enakost, ki jo potrdi preizkus z naključnimi števili server/preverjanje/lesson-identity.js, je numerično (neujemanje brez okolice lekcije ne šteje kot napaka, ker je lahko enačba); RACUN: SymPy z načinom (izračunano ali numerično), uravnotežena enačba izračunano, molska masa z dopustom numerično.");
   v.push("- Izločeno in našteto posebej: namerno napačne (»Pogoste napake« v celoti, napačne možnosti v »Preveri se« in njihova pojasnila ~, »mistake« in napačne izbire na polah) in vprašanja (? v »Preveri se«: podatek naloge, ne trditev).");
-  v.push("", "## Izidi", "", "| # | Mesto | Enota trditve | Trditev | V celoti | Delno | Napaka | Nepreverjeno | Izračunano / numerično | Izločene: namerno napačne / vprašanja | Preverjanje danes | Obseg |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
+  v.push("", "## Izidi", "", "| # | Mesto | Enota trditve | Trditev | V celoti | Delno | Napačno | Ni preverjeno | Izračunano / numerično | Izločene: namerno napačne / vprašanja | Preverjanje danes | Obseg |", "|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const x of MESTA) {
     if (!x.staticno) {
       v.push(`| ${x.st} | ${x.mesto} | ${x.enota} | ob uporabi | – | – | – | – | – | – | ${x.poTrditvi} | lastnik ${x.lastnik} |`);
@@ -322,13 +322,13 @@ export function porocilo(m, { datum, commit, ukaz = "", okolje = "", dodatek = "
       v.push(`- ${x.mesto}: ${trditev(a.napaka)}, kjer preračun ne izide${a.primeri.length ? ` (${a.primeri.join("; ")})` : ""}`);
     }
   }
-  if (nic) v.push("- Nobena trditev s statusom »Zaznana napaka«.");
-  if (m.izpadi_cas) v.push(`- SymPy ni odgovoril na ${m.izpadi_cas} zahtev: te trditve RACUN so »Nepreverjeno«, meritev RACUN ni veljavna.`);
+  if (nic) v.push("- Nobena trditev s stopnjo »Napačno«.");
+  if (m.izpadi_cas) v.push(`- SymPy ni odgovoril na ${m.izpadi_cas} zahtev: te trditve RACUN so »Ni preverjeno«, meritev RACUN ni veljavna.`);
   if (dodatek) v.push("", dodatek.trim());
   v.push("", "## Omejitve");
   v.push("- Trditev je formula z relacijo: besedne trditve (»funkcija je naraščajoča«) in formule brez relacije niso štete, zato je pravo število trditev večje.");
   v.push("- Ena formula z več relacijami je ena trditev; »delno« pomeni, da je program preračunal le del verige.");
-  v.push("- Popis uporabi preverjevalnike na vsaki formuli posebej, tudi tam, kjer jih CI ne (generatorji, računi v »Preveri se«); brez okolice lekcije preizkus identitet le potrjuje, zato je del simbolnih trditev, ki jih CI lekcij preizkusi, tu »Nepreverjeno«.");
+  v.push("- Popis uporabi preverjevalnike na vsaki formuli posebej, tudi tam, kjer jih CI ne (generatorji, računi v »Preveri se«); brez okolice lekcije preizkus identitet le potrjuje, zato je del simbolnih trditev, ki jih CI lekcij preizkusi, tu »Ni preverjeno«.");
   v.push("- »Numerično« je preračun s plavajočo vejico ali preizkus z naključnimi števili, ne dokaz; »napaka« je lahko tudi pretvorba enote, zapis ure ali ocena reda velikosti, ki je lesson-math ne prepozna (glej pregled zgoraj).");
   v.push("- Izločene skupine niso vse napačne: »Pogoste napake« vsebujejo tudi pravilne različice, pojasnila ~ tudi pravilne račune.");
   v.push("- Bloki RACUN ponovijo rezultate vidne vsebine (content/lessons/README.md), zato so ločeni od glavne številke.");

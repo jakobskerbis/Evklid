@@ -21,6 +21,8 @@ Da ju najde, mora vedeti, kam kri potuje, kaj vozi in kako je zgrajeno »omrežj
 
 **Srce.** Srce je votla mišica s štirimi votlinami. Zgoraj sta **preddvora**, ki kri sprejemata, spodaj **prekata**, ki kri potiskata v arterije. Desna in leva polovica srca sta popolnoma ločeni. **Srčne zaklopke** med preddvorom in prekatom ter na izhodu v arteriji se odpirajo le v eno smer, zato kri ne teče nazaj. Krčenje imenujemo **sistola**, sproščanje **diastola**. Ritem daje **sinusni vozel** v steni desnega preddvora, zato srce bije samo od sebe, tudi brez ukaza živcev.
 
+V simulaciji spodaj »3D: Srce« vklopi »Prerez« in poišči zaklopki med preddvoroma in prekatoma. Primerjaj še steni prekatov. Leva je debelejša, ker levi prekat potiska kri po vsem telesu, desni pa le skozi pljuča.
+
 **Dvojni krvni obtok.** Ko kri enkrat obide celo telo, gre dvakrat skozi srce, zato govorimo o dveh krogih:
 
 - **mali (pljučni) obtok**: desni prekat → pljučna arterija → kapilare v pljučih → pljučne vene → levi preddvor;

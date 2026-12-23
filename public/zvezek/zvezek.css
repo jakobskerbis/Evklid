@@ -137,6 +137,7 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-format-ikona { box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 2px; background: var(--zv-papir, #fffefb); }
 .zv-format:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
 .zv-format-opomba { grid-column: 1 / -1; }
+.zv-format-opis { display: block; font-size: 0.8em; line-height: 1.2; }
 
 /* --- urejevalnik --- */
 .zv-urejevalnik { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -172,19 +173,24 @@ body.zv-epapir .zv-skrit-rez { color: #000; border-color: #000; background: #fff
 .zv-slog { display: flex; gap: 6px; }
 .zv-gumb.zv-slog-gumb, .zv-gumb.zv-prip-gumb { display: none; gap: 3px; flex-direction: column; }
 .zv-slog-gumb .zv-crta { width: 18px; }
-/* pripomočki pod enim gumbom do 1023 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
-   povečavo, funkcija 17, so štirje in vrstica pri 800–1023 px, iPad pokonci, ne gre več v zaslon: pri 900 px 918 px) */
-@media (max-width: 1023px) {
+/* pripomočki pod enim gumbom do 1099 px (trije gumbi v vrstici bi jo pri 600–630 px raztegnili čez zaslon; z oknom za
+   povečavo, funkcija 17, so štirje in vrstica pri 800–1023 px, iPad pokonci, ne gre več v zaslon: pri 900 px 918 px;
+   s plastjo svinčnika, ideja 49, in gumbom nastavitev zvezka je pri 1024 px, iPad ležeče, 1056 px) */
+@media (max-width: 1099px) {
+  /* okence pripomočkov se odpre pod vrstico orodij (ne pod celim urejevalnikom, kjer bi bilo pod zaslonom) */
+  .zv-orodja { position: relative; overflow: visible; }
   .zv-gumb.zv-prip-gumb { display: inline-flex; }
   .zv-prip {
     display: none; position: absolute; top: calc(100% + 4px); inset-inline-end: 56px; z-index: 2; gap: 6px; padding: 8px;
+    /* sedem pripomočkov (ideja 49) na telefonu v dveh vrsticah, levi rob ostane v zaslonu (desni je 56 px od roba) */
+    flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 72px); box-sizing: border-box;
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
   }
   .zv-orodja.zv-prip-odprt .zv-prip { display: flex; }
   .zv-skupina.zv-prip + .zv-skupina, .zv-skupina + .zv-skupina.zv-prip { border: 0; padding-inline-start: 8px; }
 }
-/* 800–1023 px: okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
-@media (min-width: 800px) and (max-width: 1023px) {
+/* 800–1099 px: okence pripomočkov se odpre pod vrstico (brez tega ga vrstica odreže) */
+@media (min-width: 800px) and (max-width: 1099px) {
   .zv-orodja { position: relative; overflow: visible; }
 }
 /* 800–899 px (iPad pokonci): z gumbom »Paleta« (funkcija 7) gre vrstica v zaslon le z ožjimi presledki med skupinami */
@@ -521,12 +527,17 @@ body.tk-open .zv-prepis { bottom: calc(var(--tk-h, 0px) + var(--tk-vv, 0px) + 8p
 .zv-tisk-stran[data-format="a5l"] .zv-tisk-list { width: 800px; height: 560px; }
 .zv-tisk-stran[data-format="siroka"] { page: zvezek-a4l; width: 252mm; height: 157.5mm; }
 .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { width: 1280px; height: 800px; transform: scale(0.74409); }
+/* tabla (ideja 44): 3200 × 2400 pomanjšana na A4 ležeče (240 × 180 mm) */
+.zv-tisk-stran[data-format="tabla"] { page: zvezek-a4l; width: 240mm; height: 180mm; }
+.zv-tisk-stran[data-format="tabla"] .zv-tisk-list { width: 3200px; height: 2400px; transform: scale(0.283465); }
 /* brskalnik brez listov z imenom (Safari: lastnost page ne deluje, vsi listi so A4 pokončno): ležeča in široka stran
    pomanjšani na širino 180 mm, da nič ni odrezano (tisk.js natisni doda razred) */
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] { width: 180mm; height: 128.57mm; }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="a4l"] .zv-tisk-list { transform: scale(0.60742); }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] { width: 180mm; height: 112.5mm; }
 .zv-tisk-brez-listov .zv-tisk-stran[data-format="siroka"] .zv-tisk-list { transform: scale(0.53149); }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] { width: 180mm; height: 135mm; }
+.zv-tisk-brez-listov .zv-tisk-stran[data-format="tabla"] .zv-tisk-list { transform: scale(0.212598); }
 .zv-tisk .zv-predmet { --zv-evklid: #1E7F4F; }
 .zv-tisk :is(.zv-n-gumb, .zv-drsniki) { display: none; }
 @media print {
@@ -642,6 +653,9 @@ body.zv-epapir .zv-vzorec[aria-pressed="true"] span { outline: 3px solid #000; o
 
 /* možnosti strani (funkcija 9) */
 .zv-moznosti { display: grid; gap: 4px; }
+/* možnosti strani na majhnem telefonu (320 × 568): Zapri ostane dosegljiv */
+.zv-moznosti-okence { max-height: calc(100dvh - 24px); overflow-y: auto; }
+@media (max-height: 600px) { .zv-moznosti { gap: 0; } }
 .zv-moznost { display: flex; align-items: center; gap: 10px; min-height: 44px; justify-content: flex-start; text-align: start; width: 100%; }
 .zv-moznost .zv-ikona { display: inline-flex; flex: none; }
 .zv-zrcalno { transform: scaleX(-1); }
@@ -808,7 +822,7 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 /* Elementi (funkcija 28): sličice pripravljenih in shranjenih narisov; dotik vstavi */
 .zv-elementi { border: 0; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
 .zv-elementi legend { grid-column: 1 / -1; font-weight: 700; margin-bottom: 4px; padding: 0; }
-.zv-elementi-prazno { grid-column: 1 / -1; margin: 0; }
+.zv-elementi-prazno, .zv-elementi-opomba { grid-column: 1 / -1; margin: 0; }
 .zv-element { position: relative; display: flex; }
 .zv-element-izbira { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; text-align: center; font-size: 0.85rem; line-height: 1.2; border-radius: var(--radius-sm); border: 1.5px solid var(--border); cursor: pointer; min-width: 0; }
 .zv-element-izbira span { overflow-wrap: anywhere; }
@@ -817,6 +831,10 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-element-izbira:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .zv-element-izbira canvas { width: 100%; max-width: 112px; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; }
 .zv-element-brisi { position: absolute; top: 2px; inset-inline-end: 2px; background: var(--surface, #fff); border-radius: 999px; }
+/* Besedilo v pisavi (ideja 50): polje čez vso širino mreže elementov */
+.zv-elementi-besedilo .zv-polje { grid-column: 1 / -1; }
+.zv-elementi-besedilo.zv-neizbrano textarea { opacity: 0.5; }
+.zv-elementi-besedilo textarea { padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: inherit; font: inherit; font-weight: 400; resize: vertical; min-height: 64px; }
 .zv-okence-elementi { max-height: min(86vh, 720px); overflow-y: auto; }
 .zv-element-predogled { display: block; width: 160px; height: 110px; margin: 8px auto 4px; border-radius: 4px; border: 1px solid var(--border); }
 /* Zgodovina različic strani (funkcija 35): seznam časov in predogled izbrane različice ob njem; na ozkem zaslonu je
@@ -832,3 +850,40 @@ body.zv-epapir .zv-oznaka-vnos { border-inline-start-color: #000; }
 .zv-razlicica-predogled { flex: none; width: 160px; height: 224px; border: 1px solid var(--border); border-radius: 3px; background: var(--zv-papir); }
 .zv-razlicica-predogled[data-format] { border-color: transparent; background: none; }
 .zv-razlicice-opis { margin: 0 0 10px; }
+
+/* Bralnik strani (ideja 40): velika pisava z ohlapnimi vrsticami, del, ki se bere, je označen */
+/* orodja in Zapri ostanejo na zaslonu, pomika se le besedilo */
+.zv-bralnik-okence { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+.zv-bralnik-okence > form { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); min-height: 0; }
+.zv-bralnik-okence > form > :not(.zv-bralnik-besedilo) { flex: none; }
+.zv-bralnik-orodja { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.zv-bralnik-orodja [data-bralnik="manj"], .zv-bralnik-orodja [data-bralnik="vec"] { min-width: 48px; font-weight: 700; }
+.zv-bralnik-orodja [data-bralnik="glas"] { display: inline-flex; align-items: center; gap: 6px; }
+.zv-bralnik-stanje:empty { display: none; }
+.zv-bralnik-besedilo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; line-height: 1.6; letter-spacing: 0.02em; word-spacing: 0.08em; overflow-wrap: anywhere; }
+.zv-bralnik-del .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.zv-bralnik-besedilo p { margin: 0 0 0.6em; padding: 2px 6px; border-inline-start: 4px solid transparent; border-radius: var(--radius-sm); white-space: pre-line; }
+/* del, ki se bere: črta ob robu (vidna tudi brez barv) in rahlo ozadje */
+.zv-bralnik-besedilo p[aria-current] { border-inline-start-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+body.zv-epapir .zv-bralnik-besedilo p[aria-current] { background: none; border-inline-start-color: #000; outline: 2px solid #000; }
+.zv-bralnik-vir { display: block; font-size: max(0.55em, 0.8rem); font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+/* Predstavitev (ideja 42): le stran čez cel zaslon na temni podlagi; laserski kazalec v plasti nad stranjo */
+.zv-urejevalnik.zv-predstavitev { position: fixed; inset: 0; z-index: 60; background: #15181d; }
+.zv-predstavitev :is(.zv-glava, .zv-orodja, .zv-trak, .zv-opomba, .zv-jezicki, .zv-zgodovina, .zv-ravnilo, .zv-sestilo, .zv-kotomer) { display: none !important; }
+.zv-predstavitev .zv-platno-ovoj { position: absolute; inset: 0; }
+.zv-predstavitev .zv-drsniki { display: none; }
+.zv-predstavitev-plast { position: absolute; inset: 0; z-index: 5; }
+.zv-laser { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.zv-predstavitev-gumbi { position: absolute; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + var(--varno-sp, env(safe-area-inset-bottom, 0px))); display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 999px; background: rgba(21, 24, 29, 0.72); color: #fff; opacity: 0.55; transition: opacity 0.2s; }
+.zv-predstavitev-gumbi:is(:hover, :focus-within) { opacity: 1; }
+.zv-predstavitev-gumbi .zv-gumb { color: #fff; }
+.zv-predstavitev-gumbi .zv-gumb:hover { background: rgb(255 255 255 / 0.16); }
+/* e-papir: bel rob, poln trak gumbov (brez prosojnosti in prehodov) */
+body.zv-epapir .zv-urejevalnik.zv-predstavitev { background: #fff; }
+body.zv-epapir .zv-predstavitev-gumbi { background: #fff; color: #000; border: 2px solid #000; opacity: 1; transition: none; }
+body.zv-epapir .zv-predstavitev-gumbi .zv-gumb { color: #000; }
+body.zv-epapir .zv-predstavitev-gumbi .zv-gumb:hover { background: none; }
+.zv-predstavitev-gumbi .zv-gumb:disabled { opacity: 0.35; }
+.zv-predstavitev-stran { min-width: 3.5em; text-align: center; font: 600 14px var(--font); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .zv-predstavitev-gumbi { transition: none; } }

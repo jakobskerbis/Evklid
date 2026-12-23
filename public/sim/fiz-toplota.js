@@ -34,12 +34,13 @@ export function delci(el, { mode = "temperatura" } = {}) {
     P.forEach((p, i) => dots.push(s("circle", { cx: p.x, cy: p.y, r: 7, class: `particle fill-${i === 0 ? "c" : snovi ? "b" : "a"}` }, svg)));
     if (!snovi) {
       // termometer in porazdelitev hitrosti
-      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 50) / 250, 0, 1) * (ty1 - ty0);
+      const tx = 270, ty0 = 30, ty1 = 200, hT = clamp((Tc + 200) / 400, 0, 1) * (ty1 - ty0);
       s("rect", { x: tx - 7, y: ty0, width: 14, height: ty1 - ty0, rx: 7, class: "box" }, svg);
       s("rect", { x: tx - 4, y: ty1 - hT, width: 8, height: hT, rx: 4, class: "fill-danger" }, svg);
       s("circle", { cx: tx, cy: ty1 + 10, r: 11, class: "fill-danger" }, svg);
-      [-50, 0, 50, 100, 150, 200].forEach((c) => {
-        const y = ty1 - ((c + 50) / 250) * (ty1 - ty0);
+      // Lestvica pokrije ves razpon drsnika (−200 do 200 °C).
+      [-200, -100, 0, 100, 200].forEach((c) => {
+        const y = ty1 - ((c + 200) / 400) * (ty1 - ty0);
         s("line", { x1: tx + 8, y1: y, x2: tx + 14, y2: y, class: "axis thin" }, svg);
         label(svg, tx + 17, y, `${c} °C`, "tick small", "start");
       });
@@ -85,7 +86,7 @@ export function delci(el, { mode = "temperatura" } = {}) {
   if (snovi) ctl.push(segmented({ options: [["trdno", "trdno"], ["tekoce", "kapljevina"], ["plin", "plin"]], value: state, onChange: (v) => ((state = v), place(), draw(), info()) }));
   ctl.push(slider({ label: "temperatura", min: snovi ? -20 : -200, max: snovi ? 120 : 200, step: 10, value: Tc, unit: "°C", onInput: (v) => ((Tc = v), info(), snovi || draw()) }));
   ctl.push(buttons(playButton(anim, { play: "Predvajaj", pause: "Ustavi" })));
-  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča povprečna hitrost delcev?" });
+  layout(el, { stage: [svg], controls: ctl, out, tryText: snovi ? "Primerjaj, kako daleč narazen so delci v trdni snovi, kapljevini in plinu." : "Ohladi na −200 °C in segrej na 200 °C. Kolikokrat se poveča značilna hitrost delcev?" });
   place();
   draw();
   info();
@@ -280,30 +281,46 @@ export function prenos(el) {
 // ------------------------------------------------------------ temperaturno raztezanje
 const ALPHA = [["aluminij", "aluminij", 23e-6], ["baker", "baker", 17e-6], ["zelezo", "železo", 12e-6], ["steklo", "steklo", 9e-6], ["invar", "invar", 1.2e-6]];
 export function raztezanje(el) {
-  const svg = svgBox(340, 230);
+  const svg = svgBox(340, 256);
   const out = readout();
-  let mat = "aluminij", L0 = 1, dT = 80, bimetal = false;
+  let mat = "aluminij", L0 = 2, dT = 80, bimetal = false, cas = 0, delci = [];
   const draw = () => {
     svg.replaceChildren();
     const a = ALPHA.find((q) => q[0] === mat)[2], dL = a * L0 * dT;
     if (!bimetal) {
-      // palica v merilu (25 px na meter), raztezek povečan 500-krat
-      const x0 = 20, px = L0 * 25, ex = 500, xmax = 332;
-      s("rect", { x: x0, y: 50, width: px, height: 16, class: "fill-muted", opacity: 0.4 }, svg);
-      label(svg, x0, 40, `pri 20 °C: ${fmt(L0, 1)} m`, "tick", "start");
-      const wFull = px + dL * ex * 25, w = Math.min(wFull, xmax - x0), cut = wFull > w;
-      s("rect", { x: x0, y: 110, width: Math.max(1, w), height: 16, fill: `hsl(${clamp(200 - dT, 0, 200)} 80% 55%)`, ...(cut ? { "stroke-dasharray": "4 3", stroke: "var(--text)" } : {}) }, svg);
-      label(svg, x0, 100, `pri ${20 + dT} °C${cut ? " (palica sega čez rob slike)" : ""}`, "tick", "start");
-      s("line", { x1: x0 + px, y1: 40, x2: x0 + px, y2: 150, class: "guide" }, svg);
-      if (Math.abs(dL) > 0) {
-        arrow(svg, x0 + px, 145, x0 + w, 145, "a", 2);
-        label(svg, Math.min(x0 + px, 320), 165, `ΔL = ${fmt(dL * 1000, 2)} mm`, "lbl small", dL > 0 ? "end" : "start");
+      // palica v merilu (36 px na meter), raztezek povečan 150-krat: tudi 5 m aluminija pri +200 K ostane na sliki
+      const x0 = 16, px = L0 * 36, w = px + dL * 150 * 36;
+      const barva = (t) => `color-mix(in srgb, ${t < 0 ? "#3b82f6" : "#ef4444"} ${Math.round(Math.min(1, Math.abs(t) / (t < 0 ? 60 : 200)) * 90)}%, #9aa7b8)`;
+      const palica = (y, d, t) => {
+        s("rect", { x: x0, y, width: d, height: 22, rx: 3, style: `fill:${barva(t)}`, class: "palica" }, svg);
+        s("rect", { x: x0 + 2, y: y + 3, width: Math.max(0, d - 4), height: 4, rx: 2, class: "palica-sij" }, svg);
+      };
+      label(svg, x0, 12, `pri 20 °C: ${fmt(L0, 1)} m`, "tick b", "start");
+      palica(22, px, 0);
+      label(svg, x0, 62, `pri ${fmt(20 + dT)} °C`, "tick b", "start");
+      palica(72, w, dT);
+      s("line", { x1: x0 + px, y1: 16, x2: x0 + px, y2: 112, class: "guide" }, svg);
+      if (dL) {
+        arrow(svg, x0 + px, 104, x0 + w, 104, "a", 2);
+        label(svg, clamp(x0 + px + 6, 60, 250), 120, `ΔL = ${fmt(dL * 1000, 2)} mm`, "lbl small", "start");
       }
-      label(svg, 170, 210, "(dolžina v merilu 25 px/m, raztezek povečan 500-krat)", "tick");
+      label(svg, x0, 136, "raztezek je na sliki povečan 150-krat", "tick", "start");
+      // delci kovine: pri višji temperaturi bolj nihajo in so v povprečju bolj narazen
+      delci = [];
+      [[12, 0, "delci pri 20 °C"], [176, dT, `delci pri ${fmt(20 + dT)} °C`]].forEach(([x, t, ime]) => {
+        const d = 20 * (1 + 40 * a * t); // razmik sledi raztezku snovi (invar skoraj nič), 40-krat pretirano
+        label(svg, x + 76, 158, ime, "tick");
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) {
+          const k = s("circle", { r: 7, style: `fill:${barva(t)}`, class: "palica" }, svg);
+          delci.push([k, x + 76 + (i - 2.5) * d, 200 + (j - 1) * d, 0.7 + Math.max(0, t + 40) / 90, i * 2.4 + j * 1.7]);
+        }
+      });
+      label(svg, x0, 246, "razmiki in nihanje delcev so močno pretirani", "tick", "start");
+      zanihaj();
     } else {
       // bimetalni trak: zgoraj aluminij, spodaj železo
-      const k = (23e-6 - 12e-6) * dT * 900;
-      const len = 220, R = k ? len / k : Infinity, x0 = 60, y0 = 120;
+      const k = (23e-6 - 12e-6) * dT * 500;
+      const len = 220, R = k ? len / k : Infinity, x0 = 60, y0 = 100;
       const pts = [];
       for (let i = 0; i <= 40; i++) {
         const sArc = (len * i) / 40, th = Number.isFinite(R) ? sArc / R : 0;
@@ -313,23 +330,36 @@ export function raztezanje(el) {
         const q = pts[Math.min(i + 1, 40)], r = pts[Math.max(i - 1, 0)], dx = q[0] - r[0], dy = q[1] - r[1], L = Math.hypot(dx, dy) || 1;
         return `${i ? "L" : "M"}${(p[0] - (dy / L) * off).toFixed(1)},${(p[1] + (dx / L) * off).toFixed(1)}`;
       }).join("");
-      s("path", { d: path(-4), class: "graph-line stroke-c", "stroke-width": 7, fill: "none" }, svg);
-      s("path", { d: path(4), class: "graph-line stroke-muted", "stroke-width": 7, fill: "none" }, svg);
+      s("path", { d: path(-4), class: "graph-line stroke-c", style: "stroke-width:8", fill: "none" }, svg);
+      s("path", { d: path(4), class: "graph-line stroke-muted", style: "stroke-width:8", fill: "none" }, svg);
       s("rect", { x: x0 - 20, y: y0 - 20, width: 20, height: 40, class: "wall" }, svg);
       label(svg, 60, 30, "zgoraj aluminij (vijolično), spodaj železo", "tick", "start");
-      html2 = `<p><b>Bimetal</b> sta zvarjena trakova iz kovin z različnim α. Ko ga segrejemo, se aluminij raztegne bolj, zato se trak <b>ukrivi proti železu</b>. Uporaba: termostati, varovalke v likalnikih.</p>`;
+      label(svg, 60, 232, "ukrivljenost je močno pretirana", "tick", "start");
+      html2 = `<p><b>Bimetal</b> sta zvarjena trakova iz kovin z različnim α. Ko ga segrejemo, se aluminij raztegne bolj, zato se trak <b>ukrivi proti železu</b>, pri ohlajanju pa proti aluminiju. Uporaba: termostati, varovalke v likalnikih.</p>`;
     }
-    out.innerHTML = texBlock(`\\Delta L = \\alpha L_0 \\Delta T = ${T(a * 1e6, 1)}\\cdot 10^{-6}\\ \\text{K}^{-1}\\cdot ${T(L0, 1)}\\ \\text{m}\\cdot ${dT}\\ \\text{K} = ${T(dL * 1000, 2)}\\ \\text{mm}`) +
-      (bimetal ? html2 : `<p>Pri segrevanju se delci gibljejo močneje in so v povprečju bolj narazen, zato se telo raztegne. Raztezek je sorazmeren z dolžino in spremembo temperature.</p><p class="muted">Zato imajo mostovi in tirnice dilatacijske reže. Invar se skoraj ne razteza (ure, merila).</p>`);
+    out.innerHTML = bimetal ? html2 : texBlock(`\\Delta L = \\alpha L_0 \\Delta T = ${T(a * 1e6, 1)}\\cdot 10^{-6}\\ \\text{K}^{-1}\\cdot ${T(L0, 1)}\\ \\text{m}\\cdot ${dT}\\ \\text{K} = ${T(dL * 1000, 2)}\\ \\text{mm}`) +
+      `<p>Pri segrevanju se delci gibljejo močneje in so v povprečju bolj narazen, zato se telo raztegne. Raztezek je sorazmeren z dolžino in spremembo temperature.</p><p class="muted">Zato imajo mostovi in tirnice dilatacijske reže. Invar se skoraj ne razteza (ure, merila).</p>`;
   };
   let html2 = "";
+  const zanihaj = () => delci.forEach(([k, x, y, A, f]) => {
+    k.setAttribute("cx", (x + A * Math.sin(cas * 9 + f)).toFixed(1));
+    k.setAttribute("cy", (y + A * Math.cos(cas * 7.3 + 2 * f)).toFixed(1));
+  });
+  const anim = animate(el, (dt) => ((cas += dt), bimetal || zanihaj()), { naSekundo: 30 });
+  // snov, dolžina in nihanje delcev veljajo samo za eno palico
+  const samoPalica = [
+    select({ label: "snov", options: ALPHA.map((q) => [q[0], `${q[1]} (α = ${fmt(q[2] * 1e6, 1)}·10⁻⁶ /K)`]), value: mat, onChange: (v) => ((mat = v), draw()) }),
+    slider({ label: "dolžina L₀", min: 0.5, max: 5, step: 0.5, value: L0, unit: "m", onInput: (v) => ((L0 = v), draw()) }),
+    buttons(playButton(anim)),
+  ];
   layout(el, {
     stage: [svg],
     controls: [
-      select({ label: "snov", options: ALPHA.map((q) => [q[0], `${q[1]} (α = ${fmt(q[2] * 1e6, 1)}·10⁻⁶ /K)`]), value: mat, onChange: (v) => ((mat = v), draw()) }),
-      slider({ label: "dolžina L₀", min: 0.5, max: 10, step: 0.5, value: L0, unit: "m", onInput: (v) => ((L0 = v), draw()) }),
+      samoPalica[0],
+      samoPalica[1],
       slider({ label: "segrevanje ΔT", min: -40, max: 200, step: 10, value: dT, unit: "K", onInput: (v) => ((dT = v), draw()) }),
-      toggle("bimetalni trak", bimetal, (v) => ((bimetal = v), draw())),
+      toggle("bimetalni trak", bimetal, (v) => ((bimetal = v), samoPalica.forEach((k) => (k.hidden = v)), draw())),
+      samoPalica[2],
     ],
     out,
     tryText: "Koliko se poleti (ΔT = 40 K) podaljša 1 km dolga jeklena tirnica?",

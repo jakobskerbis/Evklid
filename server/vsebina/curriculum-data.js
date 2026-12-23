@@ -607,6 +607,7 @@ export const PATHS = {
       ["Delo in energija", [
         "Delo in moč | delo sile, moč",
         "Energija | kinetična, potencialna, prožnostna, ohranitev energije",
+        "Prožni trki in trki v ravnini | sunek sile v vektorski obliki, poševni odboj od stene, prožni trk, ohranitev kinetične energije, relativna hitrost pred trkom in po njem, izrek o gibalni količini v ravnini, ohranitev gibalne količine po komponentah",
       ]],
       ["Tekočine", [
         "Tlak in vzgon | hidrostatični tlak, Arhimedov zakon",
@@ -626,10 +627,12 @@ export const PATHS = {
         "Notranja energija in toplota | specifična toplota, fazni prehodi",
         "Prevajanje toplote in sevanje | toplotni tok, toplotna prevodnost, Stefanov zakon sevanja",
         "Termodinamika | prvi zakon, toplotni stroji, izkoristek",
+        "Kinetična teorija plinov | molekule, velikost atoma, število molekul v dani masi, povprečna kinetična energija molekul, Boltzmannova konstanta, notranja energija idealnega plina, izotermna sprememba in prvi zakon, specifični toploti plina pri stalnem tlaku in stalni prostornini",
       ]],
       ["Elektrika", [
         "Električni naboj in Coulombov zakon | sila med naboji",
         "Električno polje | jakost polja, napetost, kondenzator",
+        "Električno polje in prevodniki | polje več nabojev, vektorska vsota jakosti polja, polje enakomerno nabite plošče, ekvipotencialne ploskve, prevodniki in izolatorji, influenca, polje v prevodniku, Faradayeva kletka, elektroskop, polarizacija dielektrika",
         "Električni tok | tok, upor, Ohmov zakon",
         "Električna vezja | Kirchhoffova zakona, zaporedna in vzporedna vezava, moč",
       ]],
@@ -654,6 +657,7 @@ export const PATHS = {
       ["Optika", [
         "Elektromagnetno valovanje | nastanek, spekter, hitrost svetlobe, c = λν",
         "Geometrijska optika | odboj, lom, popolni odboj, leče",
+        "Zrcala in oko | ravno zrcalo, vbočeno in izbočeno zrcalo, gorišče in središče ukrivljenosti, f = r/2, konstrukcija slike pri zrcalu, enačba zrcala, dogovor o predznakih, povečava, konstrukcija slike pri razpršilni leči, fotoaparat, človeško oko, akomodacija, bližnja točka, kratkovidnost in daljnovidnost, očala, dioptrija",
         "Valovna optika | uklon, interferenca, polarizacija",
       ]],
     ],

@@ -1575,15 +1575,14 @@ async function settingsChange(p) {
   await odpriSkupino(p, '#settings-form select[name="data_mode"]');
   const sel = p.locator('#settings-form select[name="data_mode"]');
   await sel.selectOption("lite");
-  await click(p, '#settings-form button[type="submit"]', { wait: 300 });
-  await expectVisible(p, "#settings-saved", "»Shranjeno«");
+  await expectVisible(p, "#toast", "»Shranjeno«"); // brez gumba: sprememba se shrani sama
   const saved = await p.evaluate(async () => {
     const id = localStorage.getItem("studentId");
     return (await (await fetch(`/api/students/${id}`)).json()).settings.data_mode;
   });
   if (saved !== "lite") throw new Error(`nastavitev ni shranjena (${saved})`);
   await sel.selectOption("auto");
-  await click(p, '#settings-form button[type="submit"]', { wait: 300 });
+  await settle(p, 300);
 }
 
 // Nastavitve na telefonu (j 25. 11. 2026: bile so 8,9 zaslona): skupine, privzeto odprta le Učenje, so skupaj največ

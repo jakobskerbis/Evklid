@@ -4,6 +4,7 @@
 import { NAMES, choices, g } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
+import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
 
 const P = "dod-mat-ss34-";
 const T = (y, s) => `MAT-SS-${y}/${s}`;
@@ -1533,7 +1534,7 @@ const GENS = [
             answer: frAns(a, c),
             hint: "Števec in imenovalec imata enako stopnjo: asimptota je količnik vodilnih koeficientov.",
             data: { given: [`f(x) = ${f}`], find: ["k"] },
-            formula: "y = \\dfrac{a_n}{b_n}",
+            formula: "\\text{st}(p) = \\text{st}(q):\\ y = \\dfrac{a_n}{b_n}",
             solution: `Stopnji števca in imenovalca sta enaki (1).\n$k = \\dfrac{${a}}{${c}} = ${ft(a, c)}$`,
           };
         }
@@ -1619,7 +1620,7 @@ const GENS = [
         answer: frAns(xn, xd),
         hint: "Najprej določi vodoravno asimptoto $y = k$, nato reši enačbo $f(x) = k$.",
         data: { given: [`f(x) = ${f}`], find: ["x"] },
-        formula: ["y = \\dfrac{a_n}{b_n}", "f(x) = k"],
+        formula: ["\\text{st}(p) = \\text{st}(q):\\ y = \\dfrac{a_n}{b_n}", "f(x) = k"],
         solution: `Asimptota: $y = ${a}$.\n$${poly([a, b, c])} = ${a}(${poly([1, d, e])})$\n$${tm(b - a * d, "x", true)} = ${a * e - c}$\n$x = ${ft(xn, xd)}$`,
       };
     },
@@ -2260,7 +2261,7 @@ const GENS = [
             answer: frAns(n, d, ms),
             hint: "Razpiši število kot vsoto: vsaka ponovitev periode je naslednji člen geometrijske vrste.",
             data: { given: [`x = ${tex}`], find: ["x \\text{ kot ulomek}"] },
-            formula: "s = \\dfrac{a_1}{1 - q}",
+            formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
             solution: steps,
           };
         }
@@ -2277,7 +2278,7 @@ const GENS = [
             ]),
             hint: "V formulo za vsoto vstavi znani količini in izrazi $q$.",
             data: { given: [`s = ${S}`, `a_1 = ${a1}`], find: ["q"] },
-            formula: "s = \\dfrac{a_1}{1 - q}",
+            formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
             solution: `$${S} = \\dfrac{${a1}}{1 - q}$\n$1 - q = ${ft(a1, S)}$\n$q = ${ft(qn, qd)}$`,
           };
         }
@@ -2286,7 +2287,7 @@ const GENS = [
           answer: num(a1, null, [{ value: S * (1 + qn / qd), why: "Iz $s = \\frac{a_1}{1 - q}$ sledi $a_1 = s(1 - q)$." }, { value: S / (1 - qn / qd), why: "Izraziti moraš $a_1$: pomnoži, ne deli." }]),
           hint: "Iz formule za vsoto izrazi $a_1$.",
           data: { given: [`q = ${ft(qn, qd)}`, `s = ${S}`], find: ["a_1"] },
-          formula: "s = \\dfrac{a_1}{1 - q}",
+          formula: "s = \\dfrac{a_1}{1 - q},\\ |q| < 1",
           solution: `$a_1 = s(1 - q) = ${S} \\cdot \\left(1 - ${ft(qn, qd)}\\right)$\n$a_1 = ${S} \\cdot ${ft(qd - qn, qd)} = ${a1}$`,
         };
       }
@@ -2304,7 +2305,7 @@ const GENS = [
           ], "m"),
           hint: "Pot = prvi padec + 2-krat (vsota vseh višin po odbojih). Višine po odbojih tvorijo geometrijsko vrsto.",
           data: { given: [`h = ${tx(h)}\\ \\mathrm{m}`, `q = ${tx(q * 100)}\\ \\%`], find: ["s"] },
-          formula: ["s = h + 2 \\cdot \\dfrac{hq}{1 - q}", "\\text{vsota} = \\dfrac{a_1}{1 - q}"],
+          formula: ["s = h + 2 \\cdot \\dfrac{hq}{1 - q}", "\\text{vsota} = \\dfrac{a_1}{1 - q},\\ |q| < 1"],
           solution: `Višine po odbojih: $${tx(h * q)}, ${tx(h * q * q)}, \\ldots$ z vsoto $\\dfrac{${tx(h * q)}}{1 - ${tx(q)}} = ${tx((h * q) / (1 - q), 3)}\\ \\mathrm{m}$\n$s = ${tx(h)} + 2 \\cdot ${tx((h * q) / (1 - q), 3)}$\n$s ${Math.abs(tot - roundHalfUp(tot, 2)) < 1e-9 ? "=" : "\\approx"} ${tx(tot, 2)}\\ \\mathrm{m}$`,
         };
       }
@@ -2317,7 +2318,7 @@ const GENS = [
             answer: num(2 * a * a, null, [{ value: (a * a) / (1 - Math.SQRT1_2), why: "Stranice se zmanjšujejo s faktorjem $\\frac{\\sqrt{2}}{2}$, ploščine pa s kvadratom tega faktorja." }, { value: (4 / 3) * a * a, why: "Nova ploščina je polovica prejšnje, ne četrtina." }], "cm^2"),
             hint: "Kolikšna je ploščina drugega kvadrata v primerjavi s prvim? To je kvocient vrste.",
             data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["S"] },
-            formula: ["q = \\dfrac{S_2}{S_1}", "S = \\dfrac{S_1}{1 - q}"],
+            formula: ["q = \\dfrac{S_2}{S_1}", "S = \\dfrac{S_1}{1 - q},\\ |q| < 1"],
             solution: `Stranica včrtanega kvadrata je $\\dfrac{a\\sqrt{2}}{2}$, ploščina $\\dfrac{a^2}{2}$, torej $q = \\dfrac{1}{2}$.\n$S = \\dfrac{${a * a}}{1 - \\frac{1}{2}} = ${2 * a * a}\\ \\mathrm{cm^2}$`,
           };
         }
@@ -2328,7 +2329,7 @@ const GENS = [
             answer: num(v, 2, [{ value: 8 * a, why: "Obsegi se zmanjšujejo s faktorjem $\\frac{\\sqrt{2}}{2}$, ne $\\frac{1}{2}$ (to velja za ploščine)." }, { value: 4 * a / (1 - 0.5) / 2, why: "Preveri kvocient: razmerje stranic dveh zaporednih kvadratov." }], "cm"),
             hint: "Kolikšna je stranica drugega kvadrata? Razmerje stranic je kvocient vrste.",
             data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["o"] },
-            formula: ["q = \\dfrac{\\sqrt{2}}{2}", "o = \\dfrac{o_1}{1 - q}"],
+            formula: ["q = \\dfrac{\\sqrt{2}}{2}", "o = \\dfrac{o_1}{1 - q},\\ |q| < 1"],
             solution: `Stranica včrtanega kvadrata je $\\dfrac{a\\sqrt{2}}{2}$, zato je $q = \\dfrac{\\sqrt{2}}{2}$.\n$o = \\dfrac{${4 * a}}{1 - \\frac{\\sqrt{2}}{2}}$\n$o \\approx ${tx(v, 2)}\\ \\mathrm{cm}$`,
           };
         }
@@ -2339,7 +2340,7 @@ const GENS = [
           answer: num(v, 2, [{ value: S1 / 0.5, why: "Stranica se razpolovi, ploščina pa se zmanjša na četrtino." }, { value: (a * a) / 0.75, why: "Ploščina enakostraničnega trikotnika je $\\frac{a^2\\sqrt{3}}{4}$." }], "cm^2"),
           hint: "Srednjice razdelijo trikotnik na 4 skladne trikotnike. Kolikšen je torej kvocient ploščin?",
           data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["S"] },
-          formula: ["S_1 = \\dfrac{a^2\\sqrt{3}}{4}", "S = \\dfrac{S_1}{1 - q}"],
+          formula: ["S_1 = \\dfrac{a^2\\sqrt{3}}{4}", "S = \\dfrac{S_1}{1 - q},\\ |q| < 1"],
           solution: `$S_1 = \\dfrac{${a * a}\\sqrt{3}}{4} \\approx ${tx(S1, 3)}\\ \\mathrm{cm^2}$, $q = \\dfrac{1}{4}$\n$S = \\dfrac{S_1}{1 - \\frac{1}{4}} = \\dfrac{4}{3}S_1$\n$S \\approx ${tx(v, 2)}\\ \\mathrm{cm^2}$`,
         };
       }
@@ -2350,7 +2351,7 @@ const GENS = [
       return {
         text: `Za katero število $x$ je vsota vrste $1 + \\dfrac{x}{${k}} + \\dfrac{x^2}{${k * k}} + \\dfrac{x^3}{${k ** 3}} + \\ldots$ enaka $${ft(sn, sd)}$? Vpiši ulomek ali celo število.`,
         answer: frAns(xn, xd, [
-          { value: (sn - sd) / sn, why: `To je kvocient $q$, ne $x$. Poveži ju z $q = \\frac{x}{${k}}$.` },
+          { value: (sn - sd) / sn, why: `To je kvocient $q$, ne $x$. Poveži ju s $q = \\frac{x}{${k}}$.` },
           { value: (k * (sd - sn)) / sd, why: "Iz $\\frac{1}{1 - q} = s$ sledi $1 - q = \\frac{1}{s}$, ne $1 - q = s$." },
         ]),
         hint: "Kvocient vrste je $\\frac{x}{" + k + "}$. Zapiši vsoto in reši enačbo; preveri še pogoj $|q| < 1$.",
@@ -3467,22 +3468,20 @@ const GENS = [
           };
         }
         if (t === 1) {
-          const n1 = r.int(12, 30);
-          let n2;
-          do n2 = r.int(10, 32);
-          while (n2 === n1);
-          const m1 = r.dec(2.5, 4.6, 1);
-          let m2;
-          do m2 = r.dec(2.5, 4.6, 1);
-          while (Math.abs(m2 - m1) < 0.2);
-          const M = (n1 * m1 + n2 * m2) / (n1 + n2);
+          // AUDIT-215: točni povprečji (cela vsota ocen), izpisani na dve decimalki; neuteženo povprečje (m1 + m2)/2
+          // se od pravega loči vsaj za 0,05
+          const A = tocnaSkupina(r, 15, 32, 2.6, 4.6);
+          const B = A && tocnaSkupina(r, 15, 32, 2.6, 4.6, (n, S) => n !== A.n && Math.abs((100 * S) / n - Math.round(100 * A.m)) >= 20 && !naPolovici(A.S + S, A.n + n) && !neutezenoBlizu(A, { n, S, m: S / n }));
+          if (!B) return null;
+          const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
+          const M = S / N;
           return {
-            text: `V razredu 4.a je $${n1}$ dijakov s povprečno oceno $${tx(m1)}$, v razredu 4.b pa $${n2}$ dijakov s povprečno oceno $${tx(m2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+            text: `V razredu 4.a je $${n1}$ dijakov s povprečno oceno $${tx(m1, 2)}$, v razredu 4.b pa $${n2}$ dijakov s povprečno oceno $${tx(m2, 2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
             answer: num(M, 2, [{ value: (m1 + m2) / 2, why: "Razreda nista enako velika: povprečji moraš utežiti s številom dijakov." }]),
             hint: "Izračunaj vsoto vseh ocen v vsakem razredu (povprečje · število), nato deli s skupnim številom dijakov.",
-            data: { given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${tx(m1)}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${tx(m2)}`], find: ["\\bar{x}"] },
+            data: { given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${tx(m1, 2)}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
             formula: "\\bar{x} = \\dfrac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}",
-            solution: `Vsota ocen: $${n1} \\cdot ${tx(m1)} + ${n2} \\cdot ${tx(m2)} = ${tx(roundHalfUp(n1 * m1 + n2 * m2, 2))}$\n$\\bar{x} = \\dfrac{${tx(roundHalfUp(n1 * m1 + n2 * m2, 2))}}{${n1 + n2}} ${ap(M, 2)} ${tx(M, 2)}$`,
+            solution: `Vsota ocen: $${n1} \\cdot ${tx(m1, 2)} + ${n2} \\cdot ${tx(m2, 2)} = ${A.S} + ${B.S} = ${S}$\n$\\bar{x} = \\dfrac{${S}}{${N}} ${ap(M, 2)} ${tx(M, 2)}$`,
           };
         }
         if (t === 2) {
@@ -3539,7 +3538,7 @@ const GENS = [
         const above = r.next() < 0.5;
         const p = above ? 0.5 - ph : 0.5 + ph;
         return {
-          text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti je ${above ? "večjih" : "manjših"} od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$, kjer je $${PH}$. Zaokroži na dve decimalki.`,
+          text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti je ${above ? "večjih" : "manjših"} od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$, kjer je $${PH}$. Zaokroži na dve decimalki.`,
           answer: num(p * 100, 2, [{ value: ph * 100, why: "$\\Phi(z)$ je verjetnost le med 0 in $z$; prištej ali odštej polovico (0,5)." }, { value: (above ? 0.5 + ph : 0.5 - ph) * 100, why: "Preveri, ali iščeš del nad ali pod vrednostjo $x$." }], "%"),
           hint: "Izračunaj $z = \\frac{x - \\mu}{\\sigma}$. Polovica vseh vrednosti je pod $\\mu$, polovica nad njo.",
           data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x = ${tx(x)}${uT}`, `\\Phi(${tx(z)}) = ${tx(ph)}`], find: ["P"] },
@@ -3558,7 +3557,7 @@ const GENS = [
         const p2 = Phi(z2);
         const p = p1 + p2;
         return {
-          text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti leži med $${tx(x1)}$ in $${tx(x2)}${uT}$? Uporabi $\\Phi(${tx(z1)}) = ${tx(p1)}$ in $\\Phi(${tx(z2)}) = ${tx(p2)}$ ($${PH}$). Zaokroži na dve decimalki.`,
+          text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Kolikšen odstotek vrednosti leži med $${tx(x1)}$ in $${tx(x2)}${uT}$? Uporabi $\\Phi(${tx(z1)}) = ${tx(p1)}$ in $\\Phi(${tx(z2)}) = ${tx(p2)}$ ($${PH}$). Zaokroži na dve decimalki.`,
           answer: num(p * 100, 2, [{ value: Math.abs(p2 - p1) * 100, why: "Meji ležita na različnih straneh $\\mu$: verjetnosti seštej." }, { value: (1 - p) * 100, why: "Iščeš del med mejama, ne zunaj njiju." }], "%"),
           hint: "Izračunaj $z_1$ in $z_2$. Ker ležita na nasprotnih straneh $\\mu$, uporabi simetrijo: $\\Phi(-z) = -\\Phi(z)$.",
           data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x_1 = ${tx(x1)}`, `x_2 = ${tx(x2)}${uT}`, `\\Phi(${tx(z1)}) = ${tx(p1)}`, `\\Phi(${tx(z2)}) = ${tx(p2)}`], find: ["P"] },
@@ -3572,7 +3571,7 @@ const GENS = [
       const ph = Phi(z);
       const cnt = N * (0.5 - ph);
       return {
-        text: `${lead} s $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Pri koliko od $${N}$ primerov pričakujemo vrednost, manjšo od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$ ($${PH}$). Zaokroži na celo število.`,
+        text: `${lead} z $\\mu = ${mu}${uT}$ in $\\sigma = ${sd}${uT}$. Pri koliko od $${N}$ primerov pričakujemo vrednost, manjšo od $${tx(x)}${uT}$? Uporabi $\\Phi(${tx(z)}) = ${tx(ph)}$ ($${PH}$). Zaokroži na celo število.`,
         answer: num(cnt, 0, [{ value: N * (0.5 + ph), why: "Vrednost je pod $\\mu$, zato je $P(X < x) = 0{,}5 - \\Phi(|z|)$." }, { value: N * ph, why: "$\\Phi(z)$ je verjetnost med $\\mu$ in $x$; iščeš del pod $x$." }]),
         hint: "Izračunaj $z$ (negativen je), nato verjetnost $P(X < x)$ in jo pomnoži s številom primerov.",
         data: { given: [`\\mu = ${mu}${uT}`, `\\sigma = ${sd}${uT}`, `x = ${tx(x)}${uT}`, `N = ${N}`, `\\Phi(${tx(z)}) = ${tx(ph)}`], find: ["n"] },

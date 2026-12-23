@@ -16,11 +16,13 @@ export const sirinaZnacke = (ime, meri = null) => Math.ceil((meri ? meri(ime) : 
 // Mesto značke širine w za izbor z okvirjem ok (točke strani), ki ne prekrije ovir (okvirji potez in drugih predmetov,
 // [{ x0, y0, x1, y1 }]): nad izborom (desno od značk, ki so tam že), levo ob prvi vrstici, desno ob njej, pod izborom.
 // Brez prostega mesta gre nad izbor. ob = označeni del strani (izrez v kazalu, premik z izborom).
-export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 1120 } = {}) {
+// obseg: [x0, y0, x1, y1] strani (privzeto [0, 0, sirina, visina]; neskončna tabla ima lahko negativno izhodišče).
+export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 1120, obseg = [0, 0, sirina, visina] } = {}) {
   const v = V_OZNAKE;
   const z = (n) => Math.round(n * 10) / 10;
+  const [X0, Y0, X1, Y1] = obseg;
   const prosto = (x, y) =>
-    x >= 2 && x + w <= sirina - 2 && y - v / 2 >= 2 && y + v / 2 <= visina - 2 && !ovire.some((o) => x < o.x1 - 1 && x + w > o.x0 + 1 && y - v / 2 < o.y1 - 1 && y + v / 2 > o.y0 + 1);
+    x >= X0 + 2 && x + w <= X1 - 2 && y - v / 2 >= Y0 + 2 && y + v / 2 <= Y1 - 2 && !ovire.some((o) => x < o.x1 - 1 && x + w > o.x0 + 1 && y - v / 2 < o.y1 - 1 && y + v / 2 > o.y0 + 1);
   // v vrstici y od x naprej: prvo prosto mesto desno od ovir, ki ga zaprejo (do desnega roba izbora)
   const vVrstici = (x, y, doX) => {
     for (let k = 0; k < 12 && x <= doX; k++) {
@@ -31,7 +33,7 @@ export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 11
     }
     return null;
   };
-  const x0 = Math.max(2, ok.x0);
+  const x0 = Math.max(X0 + 2, ok.x0);
   const doX = Math.max(x0, ok.x1 + 60); // druga značka gre nad izbor desno od prve, tudi malo čez rob izbora
   const nad = ok.y0 - v / 2 - 3;
   const pod = ok.y1 + v / 2 + 3;
@@ -42,7 +44,7 @@ export function mestoOznake(ok, { w = 100, ovire = [], sirina = 800, visina = 11
   else if (prosto(ok.x0 - w - 6, prva)) m = { x: ok.x0 - w - 6, y: prva };
   else if (prosto(ok.x1 + 6, prva)) m = { x: ok.x1 + 6, y: prva };
   else if ((x = vVrstici(x0, pod, doX)) != null) m = { x, y: pod };
-  else m = { x: Math.min(x0, sirina - w - 2), y: nad >= v / 2 + 2 ? nad : pod };
+  else m = { x: Math.min(x0, X1 - w - 2), y: nad >= Y0 + v / 2 + 2 ? nad : pod };
   return { x: z(m.x), y: z(m.y), v, ob: [z(ok.x0), z(ok.y0), z(ok.x1), z(ok.y1)] };
 }
 

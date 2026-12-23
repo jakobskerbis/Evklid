@@ -12,6 +12,7 @@ import { predmetiNaRavni, knjigaNaRavni } from "./ucbenik-ravni.js";
 import { isStoreApp } from "./pay-ui.js"; // aplikacija iz trgovine: brez ponudbe paketov mimo trgovine
 import { LOCILO, zdruzi } from "./datum.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
+import { vrnitevLekcije, nazajNaNalogo } from "./uci-se.js";
 
 // Povezava na učbenik za tisk/PDF (server/vsebina/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
 // učbenik …«, navodilo za brskalnike brez tiskanja); ?poglavje= samo en sklop poti (manjši in hitrejši PDF).
@@ -82,7 +83,9 @@ export function initTextbook(c) {
   $("#view-textbook")?.addEventListener(
     "scroll",
     (e) => {
-      if (!current && !tb.topicId && e.target.id === "view-textbook") tb.homeY = { k: homeKey(), y: e.target.scrollTop };
+      if (e.target.id !== "view-textbook") return;
+      if (!current && !tb.topicId) tb.homeY = { k: homeKey(), y: e.target.scrollTop };
+      else if (current?.id === tb.topicId) tb.lessonY = { id: current.id, y: e.target.scrollTop };
     },
     { passive: true },
   );
@@ -237,7 +240,8 @@ export async function showTextbook() {
   const box = $("#view-textbook");
   if (!box) return;
   syncProfile();
-  if (tb.topicId) return renderLesson(tb.topicId);
+  // Vrnitev iz klepeta, naloge ali z drugega zavihka: lekcija se izriše znova in ostane na istem mestu (korak se ohrani sam).
+  if (tb.topicId) return renderLesson(tb.topicId, "", tb.lessonY?.id === tb.topicId && current?.id === tb.topicId ? tb.lessonY.y : 0);
   await renderHomeKeep();
 }
 
@@ -268,6 +272,7 @@ WIDE.addEventListener?.("change", () => placeDemos());
 export async function openLesson(topicId) {
   syncProfile();
   tb.topicId = topicId;
+  tb.lessonY = null; // odprta na novo se začne na vrhu; na istem mestu je le ob vrnitvi (showTextbook)
   ctx.showView("textbook");
 }
 
@@ -609,7 +614,7 @@ function wireFormulas(root) {
   );
 }
 
-async function renderLesson(topicId, name = "") {
+async function renderLesson(topicId, name = "", y = 0) {
   const my = ++navSeq;
   stopReading();
   const box = $("#view-textbook");
@@ -620,11 +625,12 @@ async function renderLesson(topicId, name = "") {
   // Ista lekcija znova (vrnitev na zavihek, menjava jezika): ostane na zaslonu, dokler nova kopija ne pride.
   if (!ahead?.done && box && current?.id !== topicId) {
     box.innerHTML = `<div class="tb-lesson-grid"><div class="tb-main">
-      <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(t("nav.textbook"))}</button>
+      <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(vrnitevLekcije(topicId) || t("nav.textbook"))}</button>
       <p class="muted tb-crumb">&nbsp;</p>
       ${name ? `<h1 class="tb-title">${esc(name)}</h1>` : ""}
       <p class="muted tb-loading" role="status">${esc(t("common.loading"))}</p></div></div>`;
     $("#tb-back")?.addEventListener("click", () => {
+      if (nazajNaNalogo(topicId)) return;
       tb.topicId = null;
       renderHome();
     });
@@ -798,7 +804,7 @@ async function renderLesson(topicId, name = "") {
     </div>
   </section>`;
   box.innerHTML = `<div class="tb-lesson-grid${demoHtml ? " has-side" : ""}"><div class="tb-main">
-    <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(t("nav.textbook"))}</button>
+    <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(vrnitevLekcije(topicId) || t("nav.textbook"))}</button>
     <p class="muted tb-crumb">${esc(L.pathLabel)}${LOCILO}${esc(L.unit)}</p>
     <h1 class="tb-title">${esc(L.name)}</h1>
     <div class="tb-tools">${lesson ? gradivaMenu : ""}${reportBtn}</div>
@@ -830,6 +836,7 @@ async function renderLesson(topicId, name = "") {
   if (L.next?.id) setTimeout(() => current?.id === L.id && prefetchLesson(L.next.id), 1500);
 
   $("#tb-back").addEventListener("click", () => {
+    if (nazajNaNalogo(L.id)) return;
     tb.topicId = null;
     renderHomeKeep();
   });
@@ -941,10 +948,10 @@ async function renderLesson(topicId, name = "") {
     wireSteps(box, L.id, steps.length, ensureStep);
     renderRest(box, ensureStep);
   }
-  $("#tb-practice")?.addEventListener("click", async () => {
-    if (!(await ctx.openTopic(L.id))) ctx.nextPractice();
-  });
-  $("#tb-pretest")?.addEventListener("click", () => ctx.openTopic(L.id));
+  if (y) box.scrollTop = y;
+  tb.lessonY = { id: L.id, y }; // brisanje zaslona med izrisom sproži scroll z 0; vrnitev pred prvim pomikom velja za to mesto
+  // Naloga ali test predznanja na vrhu pogleda, ne pod razlago teme (UX-129).
+  for (const g of box.querySelectorAll("#tb-practice, #tb-pretest")) g.addEventListener("click", () => ctx.vadiTemo(L.id));
   $("#tb-ask")?.addEventListener("click", () =>
     ctx.learnWithTutor({ id: L.id, name: L.name }, `Prebral sem lekcijo »${L.name}«, pa mi še ni čisto jasno. Mi razložiš na drug način?`),
   );

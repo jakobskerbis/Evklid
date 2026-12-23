@@ -410,6 +410,79 @@ export const TUTOR_NEVTRALNE = new Set(("kaj dobiš dobite dobil dobila dobimo d
   "pravilno ok okej no torej res kajne tvoj tvoja tvoje rešitev rešitve celotno do konca in pa kakšen kakšna kakšno kakšne " +
   "kakšni gremo še koliko ga jo sedaj ti postopek nalogo so razstavi razstaviti razstaviš izračunati rešiti " +
   "poenostavi poenostaviti odvajaj odvajati integriraj integrirati").split(/\s+/));
+// Inštruktorjevo sporočilo pred sodbo na poznejšem sporočilu: le nevtralne besede, besede koraka in besede naloge.
+// »Podvoji desno stran.«, »Tista z minusom?«, »Which solution is positive?«: drugo vprašanje, brez sodbe (43. pregled)
+const KORAK_BESEDE = /^(?:prenesi|preneseš|prenesemo|deli|deliš|delimo|pomnoži|pomnožiš|množi|odštej|odšteješ|prištej|prišteješ|razširi|razširiš|zapiši|zapišeš|izpostavi|izpostaviš|uredi|urediš|združi|združiš|seštej|sešteješ|odpravi|odpraviš|vstavi|vstaviš|uporabi|uporabiš|preveri|preveriš|nadaljuj|poglej|razmisli|kateri|katero|katerega|pravil[oa]|obrazec|obrazca|formul[oa]|obe|oba|strani|stran|levo|desno|levi|desni|enačb[aeo]|neenačb[aeo]|izraz|izraza|člen|člene|členov|neznank[aeo]|na|z|s|v|iz|za|po|pri|od|do|ga|jo|jih|tega|tem|najprej|potem|nato|sedaj|bo|ki|moraš|bravo|skoraj|korak|koraku|naslednji|dalje|ulomek|ulomke|ulomka|imenovalec|imenovalcem|imenovalca|števec|števca|oklepaj|oklepaje|oklepajev|odpri|skupni|skupnim|odvod|odvoda|pravilu|verižno|kvocienta|produkta|substitucijo|vietovo|vietovi|diskriminanto|obrazcu|kvadratno|kot|ko|se|sta|ima|imata|pod|kje|tam|o|te|ter|velja|veljati|mora|pomeni|glasi|enak|isti|istega|sam|vsak|vsakim|glede|narediš|potenc\p{L}*|pravil\p{L}*|obrazc\p{L}*|odvod\p{L}*|integral\p{L}*|stranema|obema|obeh|skupn\p{L}*|števil[ao]?|podatk\p{L}*|člen\p{L}*|katerem|sestavljen\p{L}*|funkcij\p{L}*|komponent\p{L}*|imenoval\p{L}*|števc\p{L}*|kvadratom|binoma|okrajšaš|okrajšaj|diskriminant\p{L}*|vietov\p{L}*|zmnožek|zmnoži|koordinat\p{L}*|temen\p{L}*|parabol\p{L}*|logaritm\p{L}*|osnov\p{L}*|kvadrant\p{L}*|sinus\p{L}*|kosinus\p{L}*|izrek\p{L}*|predznak\p{L}*|tangens\p{L}*|izenači|izenačiš|uvedi|spremenljivk\p{L}*|splošn\p{L}*|aritmetičn\p{L}*|geometrijsk\p{L}*|zaporedj\p{L}*|izraziš|izrazi|pretvori|pretvoriš|ploščin\p{L}*|stranic\p{L}*|vmesni|smerni|koeficient\p{L}*|dopolni|popoln\p{L}*|sredin\p{L}*|absolutn\p{L}*|vrednost\p{L}*|konjugiran\p{L}*|potencira\p{L}*|eksponent\p{L}*|dogod\p{L}*|izid\p{L}*|ugodn\p{L}*|kvadra|kocke|prostornin\p{L}*|enot[ia]|dolžin\p{L}*|obrestovanj\p{L}*|obrestn\p{L}*|zaporedja|desetišk\p{L}*|logaritmiraj|lotil|pomagal|ulomljen\p{L}*|eksponentom|prehod|kotu|osjo|ni|ne|čisto|napaka|napako|napak|narobe|enkrat|spet|preden|nadaljujeva|nadaljujmo|tudi|vedno|ju|si|sem|smo|mi|me|nam|zakaj|imaš|imamo|veš|vidiš|opaziš|misliš|meniš|sledi|pravilen|pravilna|zdi|poskusiva|poskusimo|dajva|daj|pomisli|spomni|spomnimo|pozorno|natančno|pazljivo|naredil|naredila|izračunal|izračunala|zapisal|zapisala|dobil|dobila|vstavljanjem|zbereš|zberi|preoblikuj|preoblikuješ|izrazimo|računaj|računaš|izračunajmo|rešimo|rešujeva|poglejva|poglejmo|uredimo|delimo)$/iu;
+// vprašanje (»Kateri x ni rešitev?«, »Kaj dobiš na desni?«, »Kaj mora veljati za x?«, »Kaj dobiš z obrazcem?«): brez besed, ki
+// izberejo del ali drugo količino; gol ukaz z eno besedo (»Zmnoži.«) je lahko le del računa (44. pregled)
+const NEVARNE_V_VPRASANJU = /^(?:velja|veljati|mora|moraš|absolutn\p{L}*|konjugiran\p{L}*|levi|desni|levo|desno|stran|strani|stranema|kateri|katera|katero|katerega|obrazec|obrazca|obrazcem|obrazcu|formul\p{L}*|odvod\p{L}*|integral\p{L}*|vrednost\p{L}*|ni|ne|narobe|pravilen|pravilna|člen\p{L}*|izraz\p{L}*|del)$/iu;
+// Matematika inštruktorja zunaj $…$ (»Koliko je \\(\\sqrt{64}\\)?«, »Koliko je x₁?«, »Reši 3x = 6.«, »z »+««): brez sodbe,
+// ker vprašanja po delu ali drugi enačbi beremo le v $…$ (45. pregled)
+export const matematikaZunaj = (t) => /[0-9=+\-−/^√∛²³¹⁰-⁹₀-₉₊₋½⅓⅔¼¾⅛π°∫∑∏≤≥<>±·×÷\\|]/u.test(String(t || "").replace(/\$\$[^$]*\$\$|\$[^$]*\$/g, " "));
+// Več vrednosti brez enačaja pri nalogi brez enačbe (»9/12 in 2/12« pri »Izračunaj 3/4 + 1/6«): vmesni korak, ne odgovor (45. pregled)
+export const vecVrednosti = (text, naloga) => {
+  const t = izTeX(String(text || "")).replace(/\$/g, " ");
+  return !/[=<>≤≥]|reši|ničl|rešitv/iu.test(String(naloga || "")) && !/[=<>≤≥]/.test(t) &&
+    (/\d[^,;]*?(?:\s+(?:in|ter|pa|oziroma|ozr|ali|nato|potem)\s+|,\s+|;\s*|\s*[→⇒]\s*|\s*\n\s*)[^,;]*?\d/iu.test(t) || /\d\s*\/\s*\d+(?:,|\s+\/\s+)\d+\s*\//.test(t)) &&
+    (t.match(/\p{L}{2,}/gu) || []).every((w) => /^(?:in|ter|pa|oziroma|ozr|ali|nato|potem|prv\p{L}*|drug\p{L}*|dobim|dobimo|je|sta)$/iu.test(w));
+};
+// Sestavljena računska naloga (vsota ali razlika več členov, koeficient pred funkcijo, oklepajem ali |…|: »|3 - 4i| + 2«,
+// »2 tg 45°«, »12/18 + 1/6«, »∫ (3x^2 + 2x) dx«, »f(x) = x^2 sin x + 3x«): namig ali ukaz inštruktorja je lahko za en člen,
+// zato sodimo le po splošnem vprašanju (46. pregled)
+export function sestavljena(besedilo) {
+  let t = izTeX(String(besedilo || "")).replace(/\$/g, " ");
+  const f = /(?:^|[^<>≤≥=])\b[a-z]\s*\(\s*x\s*\)\s*=\s*([^.;]+)/u.exec(t);
+  t = f ? f[1] : t.replace(/^\s*(?:(?!(?:tg|tan|sin|cos|ctg|cot|ln|lg|log)(?!\p{L}))\p{L}{2,}[\s:,]*)+/u, "");
+  t = t.replace(/∫(?:_\S+\s*\^?\S*)?/g, " ").replace(/\bd[x-z]\b/g, " ").replace(/^\s*od\s+\S+\s+do\s+\S+/u, " ").replace(/[.\s]+$/u, "").trim();
+  for (let i = 0, g = 0; t[0] === "(" && i < t.length; i++) {
+    g += t[i] === "(" ? 1 : t[i] === ")" ? -1 : 0;
+    if (g === 0) { if (i === t.length - 1) { t = t.slice(1, -1).trim(); i = -1; } else break; }
+  }
+  if (/^-?\d+(?:[.,]\d+)?\s*(?:\|[^|]*\||(?:tg|tan|sin|cos|ctg|ln|lg|log\S*)\s*\S+|√\s*\S+|\([^()]*\))$/u.test(t)) return true;
+  // vsota ali razlika, dve ali več računskih operacij (»12/18 · 3/4«, »(1+i)/(1-i) · 2«) ali |…| ob čem drugem (»|3-4i| · 2«, »|3-4i|^2«)
+  let g = 0, abs = false, prej = false, ops = 0;
+  for (const c of t) {
+    if (c === "(" || c === "[" || c === "{") g++;
+    else if (c === ")" || c === "]" || c === "}") g--;
+    else if (c === "|") abs = !abs;
+    else if (/[+\-−]/.test(c) && g === 0 && !abs && prej) return true;
+    else if (/[*/·:×÷]/.test(c) && g === 0 && !abs) ops++;
+    if (!/\s/.test(c)) prej = !/[+\-−*/^·:×÷(]/.test(c);
+  }
+  return ops >= 2 || /[*·:×÷]/.test(t.replace(/\([^()]*\)/g, "")) || (/\|/.test(t) && !/^\|[^|]*\|$/.test(t));
+}
+// Splošno vprašanje: le nevtralne besede, besede naloge in imena cele naloge (»Zapiši odvod.«, »Kako zdaj izračunaš določeni
+// integral?«, »Odvajaj člen za členom.«)
+const CELOTA = /^(?:zapiši|zapišeš|odvod|odvoda|integral|določen\p{L}*|nedoločen\p{L}*|izraz|izraza|vrednost)$/iu;
+export const splosenTutor = (t, besediloNaloge) => {
+  const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
+  const r = String(t || "").replace(/\$[^$]*\$/g, " ").replace(/člen\p{L}*\s+za\s+člen\p{L}*/giu, " ");
+  return !matematikaZunaj(t) && (r.match(/\p{L}+/gu) || []).every((w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || nal.has(w.toLowerCase()) || CELOTA.test(w));
+};
+// Ukaz za podoperacijo (»Zmnoži ulomka.«, »Izračunaj absolutno vrednost.«, »Odvajaj odvod.«): le del računa, razen če je beseda
+// v nalogi (45. pregled)
+const PODOPERACIJA = /^(?:zmnož\p{L}*|množ\p{L}*|pomnož\p{L}*|sešte\p{L}*|seštej|odšte\p{L}*|odštej|prište\p{L}*|prištej|absolutn\p{L}*|konjugiran\p{L}*|vsot\p{L}*|razlik\p{L}*)$/iu;
+// »Zmnoži vsak člen z vsakim.« pri nalogi, ki je le zmnožek oklepajev, je cela naloga
+const celZmnozek = (t, nal) => /vsak\p{L}*\s+člen\p{L}*\s+z\s+vsakim/iu.test(t) && /^(?:\([^()]*\))+\.?$/u.test(String(nal).replace(/^[^(]*/u, "").replace(/\s+/g, ""));
+// tudi v namigu o metodi (»Kako izračunaš absolutno vrednost?«, »Uporabi obrazec za absolutno vrednost.«)
+export function podoperacija(t, besediloNaloge) {
+  const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
+  const zmnozek = celZmnozek(String(t || ""), besediloNaloge);
+  return /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t)) || (String(t || "").replace(/\$[^$]*\$/g, " ").match(/\p{L}+/gu) || [])
+    .some((w) => PODOPERACIJA.test(w) && !nal.has(w.toLowerCase()) && !(zmnozek && /^(?:zmnož|množ|pomnož)/iu.test(w)) &&
+      !(/^absolutn/iu.test(w) && /\|/.test(besediloNaloge)) && !(/^konjugiran/iu.test(w) && /[/÷]|[\d)]\s*:\s*[\d(]/.test(besediloNaloge)));
+}
+export function zaprtTutor(t, besediloNaloge) {
+  if (matematikaZunaj(t) || /odvod\p{L}*\s+odvod|odvaj\p{L}*\s+odvod/iu.test(String(t))) return false;
+  const zmnozek = celZmnozek(String(t || ""), besediloNaloge);
+  const nal = new Set((izTeX(String(besediloNaloge || "")).match(/\p{L}+/gu) || []).map((w) => w.toLowerCase()));
+  const proza = String(t || "").replace(/\$[^$]*\$/g, " ").replace(/\\\(.*?\\\)/g, " ");
+  const vprasanje = /\?/.test(proza) || /^\s*(?:\p{L}+[.!,]\s+){0,2}(?:kaj|kateri|katera|katero|kako|kje|koliko|kolikšn\p{L}*|kakšn\p{L}*|ali|zakaj|kdaj)(?!\p{L})/iu.test(proza);
+  const besede = proza.match(/\p{L}+/gu) || [];
+  if (besede.length === 1 && !/\$/.test(String(t)) && !TUTOR_NEVTRALNE.has(besede[0].toLowerCase())) return false;
+  const sme = (w) => TUTOR_NEVTRALNE.has(w.toLowerCase()) || nal.has(w.toLowerCase()) || (KORAK_BESEDE.test(w) && !(PODOPERACIJA.test(w) && !(zmnozek && /^(?:zmnož|množ|pomnož)/iu.test(w))) && !(vprasanje && NEVARNE_V_VPRASANJU.test(w)));
+  return besede.every(sme);
+}
 // »Na dve decimalki natančno, koliko je $…$?«: besedilo pred »koliko je« v isti povedi mora biti iz zaprtega seznama
 // (osemindvajseti pregled)
 export function neutralnaPredpona(prevTutor, re) {

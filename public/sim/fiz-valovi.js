@@ -102,8 +102,8 @@ export function zarki(el, { mode = "lom" } = {}) {
         s("line", { x1: cx, y1: cy, x2: B[0], y2: B[1], class: "ray b" }, svg);
         arrow(svg, cx, cy, (cx + B[0]) / 2, (cy + B[1]) / 2, "b", 2);
         ang(40, 1, a, false, "b");
-        label(svg, cx - 50 * Math.sin(rad(a / 2)), cy - 54 * Math.cos(rad(a / 2)), "α", "lbl");
-        label(svg, cx + 50 * Math.sin(rad(a / 2)), cy - 54 * Math.cos(rad(a / 2)), "β", "lbl");
+        label(svg, cx - Math.max(10, 50 * Math.sin(rad(a / 2))), cy - 54 * Math.cos(rad(a / 2)), "α", "lbl");
+        label(svg, cx + Math.max(10, 50 * Math.sin(rad(a / 2))), cy - 54 * Math.cos(rad(a / 2)), "β", "lbl");
         html = `<p><b>Odbojni zakon:</b> odbojni kot je enak vpadnemu, β = α = ${a}°. Vpadni žarek, odbiti žarek in vpadna pravokotnica ležijo v isti ravnini.</p><p class="muted">Ravno zrcalo odbija vzporedne žarke vzporedno, zato v njem vidimo sliko.</p>`;
       } else {
         for (let k = -3; k <= 3; k++) {
@@ -125,8 +125,8 @@ export function zarki(el, { mode = "lom" } = {}) {
         ang(40, 1, deg(b), true, "c");
         html = texBlock(`n_1 \\sin\\alpha = n_2\\sin\\beta \\Rightarrow ${T(na, 2)}\\sin ${a}^\\circ = ${T(nb, 2)}\\sin\\beta \\Rightarrow \\beta = ${T(deg(b), 1)}^\\circ`) +
           `<p>${nb > na ? "Svetloba prehaja v optično gostejšo snov in se lomi <b>proti</b> vpadni pravokotnici (β < α)." : nb < na ? "Svetloba prehaja v optično redkejšo snov in se lomi <b>stran od</b> vpadne pravokotnice (β > α)." : "Snovi sta enaki: svetloba se ne lomi."} Del svetlobe se vedno tudi odbije (bledi žarek).</p>`;
-      } else html = `<p><b>Popolni odboj!</b> Vpadni kot ${a}° je večji od mejnega kota α_m = ${fmt(crit, 1)}°, zato svetloba sploh ne preide v drugo snov in se vsa odbije.</p>`;
-      html += `<p class="muted">${crit ? `Mejni kot za prehod ${MED.find((m) => m[0] === n1)[1]} → ${MED.find((m) => m[0] === n2)[1]}: sin α_m = n₂/n₁, α_m = ${fmt(crit, 1)}°. Na tem temeljijo optična vlakna.` : "Za popolni odboj mora svetloba prehajati iz gostejše v redkejšo snov (zamenjaj snovi)."}</p>`;
+      } else html = `<p><b>Popolni odboj!</b> Vpadni kot ${a}° je večji od mejnega kota α<sub>m</sub> = ${fmt(crit, 1)}°, zato svetloba sploh ne preide v drugo snov in se vsa odbije.</p>`;
+      html += `<p class="muted">${crit ? `Mejni kot za prehod ${MED.find((m) => m[0] === n1)[1]} → ${MED.find((m) => m[0] === n2)[1]}: sin α<sub>m</sub> = n₂/n₁, α<sub>m</sub> = ${fmt(crit, 1)}°. Na tem temeljijo optična vlakna.` : "Za popolni odboj mora svetloba prehajati iz gostejše v redkejšo snov (zamenjaj snovi)."}</p>`;
     }
     out.innerHTML = html;
   };
@@ -369,14 +369,14 @@ export function lece(el) {
     out.innerHTML = (dg ? `<p>Predmet je v gorišču: žarki za lečo so vzporedni, slike ni (nastane v neskončnosti).</p>` :
       texBlock(`\\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b} \\Rightarrow b = ${T(b / 10, 1)}\\ \\text{cm},\\quad \\frac{S}{P} = \\frac{|b|}{a} = ${T(Math.abs(m), 2)}`) +
       `<p>Slika je <b>${virtual ? "navidezna, pokončna" : "realna, obrnjena"}</b> in ${Math.abs(m) > 1.02 ? "povečana" : Math.abs(m) < 0.98 ? "pomanjšana" : "enako velika"}. ${virtual ? "Žarki se za lečo razhajajo; njihova podaljška (črtkano) se sekata na isti strani kot predmet." : "Žarki se za lečo zberejo v točki slike (zaslon jo pokaže)."}</p>`) +
-      `<p class="muted">Gorišče f = ${f / 10} cm. ${kind === "zbiralna" ? "Zbiralna leča: lupa (a < f), fotoaparat (a > 2f), projektor (f < a < 2f)." : "Razpršilna leča da vedno navidezno, pokončno, pomanjšano sliko (očala za kratkovidne)."}</p>`;
+      `<p class="muted">Goriščna razdalja f = ${fmt(F / 10, 1)} cm${kind === "zbiralna" ? "" : " (pri razpršilni leči je f negativna)"}. ${kind === "zbiralna" ? "Zbiralna leča: lupa (a < f), fotoaparat (a > 2f), projektor (f < a < 2f)." : "Razpršilna leča da vedno navidezno, pokončno, pomanjšano sliko (očala za kratkovidne)."}</p>`;
   };
   layout(el, {
     stage: [svg],
     controls: [
       segmented({ options: [["zbiralna", "zbiralna leča"], ["razprsilna", "razpršilna leča"]], value: kind, onChange: (v) => ((kind = v), draw()) }),
       slider({ label: "razdalja predmeta a", min: 20, max: 165, step: 5, value: a, onInput: (v) => ((a = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
-      slider({ label: "goriščna razdalja f", min: 30, max: 80, step: 5, value: f, onInput: (v) => ((f = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
+      slider({ label: "velikost goriščne razdalje |f|", min: 30, max: 80, step: 5, value: f, onInput: (v) => ((f = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
       slider({ label: "velikost predmeta", min: 20, max: 60, step: 5, value: hgt, onInput: (v) => ((hgt = v), draw()), format: (v) => `${fmt(v / 10, 1)} cm` }),
     ],
     out,
@@ -472,7 +472,7 @@ export function fotoefekt(el) {
     controls: [
       slider({ label: "valovna dolžina", min: 200, max: 700, step: 10, value: lam, unit: "nm", onInput: (v) => ((lam = v), draw()) }),
       slider({ label: "jakost svetlobe", min: 0, max: 100, step: 10, value: I, unit: "%", onInput: (v) => ((I = v), draw()) }),
-      select({ label: "kovina", options: METAL.map((m) => [m[0], `${m[1]} (A_i = ${fmt(m[2], 2)} eV)`]), value: met, onChange: (v) => ((met = v), draw()) }),
+      select({ label: "kovina", options: METAL.map((m) => [m[0], `${m[1]} (Aᵢ = ${fmt(m[2], 2)} eV)`]), value: met, onChange: (v) => ((met = v), draw()) }),
       buttons(playButton(anim, { play: "Predvajaj", pause: "Ustavi" })),
     ],
     out,
@@ -489,13 +489,15 @@ export function spektri(el) {
   const En = (n) => -13.6 / (n * n);
   const draw = () => {
     svg.replaceChildren();
-    const Y = (E) => 30 + ((E + 13.6) / 13.6) * -1 * -200 * 1, base = 230;
-    void Y;
+    const base = 230;
     const yE = (E) => base - ((E + 13.6) / 13.6) * 200;
     for (let n = 1; n <= 6; n++) {
       s("line", { x1: 30, y1: yE(En(n)), x2: 200, y2: yE(En(n)), class: "graph-line stroke-muted thin-line" }, svg);
-      label(svg, 26, yE(En(n)), `n=${n}`, "tick small", "end");
-      if (n <= 4) label(svg, 204, yE(En(n)), `${fmt(En(n), 2)} eV`, "tick small", "start");
+      // višji nivoji so vse bolj skupaj: oznake razmaknemo in jih s črtico povežemo z nivojem
+      const yL = n < 3 ? yE(En(n)) : yE(En(3)) + 4 - (n - 3) * 12;
+      if (n > 2) for (const [xa, xb] of n <= 4 ? [[24, 30], [206, 200]] : [[24, 30]]) s("line", { x1: xa, y1: yL, x2: xb, y2: yE(En(n)), class: "thin-line stroke-muted" }, svg);
+      label(svg, 22, yL, `n=${n}`, "tick small", "end");
+      if (n <= 4) label(svg, 208, yL, `${fmt(En(n), 2)} eV`, "tick small", "start");
     }
     const dE = En(ni) - En(nf), lam = 1240 / Math.abs(dE), col = wlColor(lam);
     arrow(svg, 110, yE(En(ni)), 110, yE(En(nf)), ni > nf ? "c" : "a", 3);

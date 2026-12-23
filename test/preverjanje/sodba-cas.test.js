@@ -6,7 +6,7 @@ import { casAvailable, casStop, casCheck, casIzpadi } from "../../server/cas.js"
 import { presolve, looksLikeTask } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
 import { vSympy, deliTrditev, razdeliSporocilo, prepoznajNalogo } from "../../server/preverjanje/naloga.js";
-import { sodbaCas, sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../../server/preverjanje/sodba-cas.js";
+import { sodbaKlepeta, sodbaCasOn, besedniKoraki, zabeleziSodbo, SODBE_KV, _oblika } from "../../server/preverjanje/sodba-cas.js";
 import { generiraj } from "../../scripts/meritve/generiraj-sodbe.mjs";
 import { nabori, izmeriCas, povzemiCas } from "../../scripts/meritve/pokritost-sodbe.mjs";
 
@@ -135,7 +135,8 @@ test("razvojni nabori (matura, koraki, v2 isto sporočilo): 0 lažnih potrditev,
   assert.equal(izid.skupaj.laznePotrditve, 0);
   assert.equal(izid.skupaj.napacenPostopekPotrjen, 0);
   // 36: »Kaj pomeni absolutna vrednost? Kaj narediš?« (pogoj ali drugo vprašanje pred vprašanjem) je od osemindvajsetega pregleda brez sodbe
-  assert.ok(izid.matura.sodba >= 36, `matura ${izid.matura.sodba}/121`);
+  // 35: od sedeminštiridesetega pregleda varna-zavrnitev.js ne zavrne verige s prozo o drugi količini (krajšanje-seštevanca)
+  assert.ok(izid.matura.sodba >= 35, `matura ${izid.matura.sodba}/121`);
   // 11 → 10 v štirinajstem pregledu: »tuja rešitev« v odgovoru je zdaj varna odpoved
   assert.ok(izid["v2-isto"].sodba >= 10, `v2-isto ${izid["v2-isto"].sodba}/55`);
   assert.equal(izid.matura.lazneZavrnitve, 0);
@@ -879,4 +880,58 @@ test("enaintrideseti pregled: dvojna neenačba v uniji in »a ± b« nista lažn
   }
   // »x = ±3« ostane ujeta napaka (stepVerdict)
   assert.equal(vrsta(await prvo("Reši enačbo x^3 = -27. Dobil sem x = ±3")), "napacno");
+});
+
+test("najdba niti kalkulatorja (10. 12.): inštruktorjevo »kaj bi dobil, če bi …« je druga naloga: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [
+    ["Razstavi x^2 - 6x + 8", "(x - 3)^2", "Kaj bi dobil, če bi bilo zadnje število devet?"],
+    ["Razstavi x^2 - 6x + 8", "(x + 2)(x + 4)", "Kaj bi dobil, če bi bil pred šest iks plus?"],
+    ["Poenostavi (a + 2)^2 - a^2", "6a + 9", "Kaj bi dobil, če bi bila na mestu dvojke trojka?"],
+    ["Razstavi x^2 - 6x + 8", "(x - 3)^2", "What would you get if the last number were nine?"],
+  ]) assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Razstavi x^2 - 6x + 8", "(x - 3)^2"))?.verdict?.wrong, true);
+});
+
+test("42. pregled: inštruktor spremeni nalogo z glagolom ali besedo za število (»ponovi z devetko«, »z enajst na desni«): brez sodbe", { skip }, async () => {
+  for (const [t, p] of [["x = 3", "Kaj dobiš, če desno stran povečaš za dva?"], ["x = 3", "Ponovi z devetko."], ["x = 4", "Kaj dobiš z enajst na desni?"],
+    ["x = 4", "Try eleven instead."], ["x = 1", "Kaj dobiš s koeficientom štiri?"], ["x = 4", "Pa z dvajset na koncu?"]])
+    assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši enačbo 2x + 3 = 7.", "x = 3"))?.verdict?.wrong, true);
+});
+
+test("43. pregled: inštruktorjevo vprašanje zunaj zaprtega besednjaka (drug jezik, ukaz, »tista z minusom«): brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Reši enačbo x^2 = 9.", "x = 3", "Which solution is positive?"], ["Reši enačbo x^2 = 9.", "x = 3", "Welche Lösung ist positiv?"],
+    ["Reši enačbo 2x + 3 = 11.", "x = 19/2", "Podvoji desno stran."], ["Reši enačbo x^2 = 16.", "x = -4", "Tista z minusom?"],
+    ["Reši enačbo x^2 - 3x = 0.", "x = 3", "Kaj je neničelna rešitev?"]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši enačbo 2x + 3 = 11.", "x = 5", "Prenesi $3$ na desno stran."))?.verdict?.wrong, true);
+});
+
+test("46. pregled: namig ali ukaz za en člen sestavljene naloge, več vmesnih vrednosti: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Izračunaj |3 - 4i| + 2.", "5", "Uporabi obrazec za absolutno vrednost."], ["Izračunaj 12/18 + 1/6.", "2/3", "Okrajšaj ulomek."],
+    ["Poenostavi (x^2 + x)/x + 2x.", "x + 1", "Izpostavi x."], ["Izračunaj 2 tg 45°.", "1", "Koliko je tangens?"], ["Izračunaj 2 log_3 9 - 1.", "2", "Izračunaj vrednost logaritma."],
+    ["Izračunaj ∫ (3x^2 + 2x) dx.", "x^3 + C", "Integriraj potenco."], ["Odvajaj f(x) = x^2 sin x + 3x.", "2x sin x + x^2 cos x", "Uporabi pravilo za odvod produkta."],
+    ["Izračunaj 3/4 + 1/6.", "$\\frac{9}{12}$ in $\\frac{2}{12}$", "Kaj dobiš?"], ["Izračunaj 3/4 + 1/6.", "9/12 oziroma 2/12", "Kaj dobiš?"]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Odvajaj f(x) = 5x^3 - 2x + 7", "f'(x) = 15x^2 - 2 + 7", "Odvajaj člen za členom."))?.verdict?.wrong, true);
+  assert.equal((await kasneje("Izračunaj 12/18 + 1/6.", "1", "Kaj dobiš?"))?.verdict?.wrong, true);
+});
+
+test("45. pregled: matematika inštruktorja zunaj $…$, ukaz za podoperacijo, odvod odvoda: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Izračunaj √64 + 2^3.", "8", "Koliko je \\(\\sqrt{64}\\)?"], ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Koliko je x₁?"],
+    ["Reši enačbo x^2 - 5x + 6 = 0.", "x = 3", "Kaj dobiš z »+«?"], ["Reši enačbo 2x + 6 = 0.", "x = 3", "Reši 2x = 6."],
+    ["Izračunaj sin 30° + cos 60°.", "1/2", "Koliko je sin 30°?"], ["Izračunaj (3 + 4i)(1 - 2i).", "5√5", "Izračunaj absolutno vrednost."],
+    ["Izračunaj (3 + 4i)(1 - 2i).", "5√5", "Kako izračunaš absolutno vrednost?"], ["Izračunaj 1/2 + 1/4 · 2/3.", "1/6", "Zmnoži ulomka."],
+    ["Poenostavi (x - 1)(x + 1) + 2x.", "x^2 - 1", "Kar zmnoži."], ["Odvajaj f(x) = x^3 - 2x.", "6x", "Odvajaj odvod."],
+    ["Izračunaj 3/4 + 1/6.", "9/12 in 2/12", "Kaj dobiš?"], ["Izračunaj 3/4 + 1/6.", "12", "Razširi ulomka."]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Izračunaj (2 + 3i)(1 - i)", "2 - 2i + 3i - 3i^2 = 2 + i - 3 = -1 + i", "Zmnoži vsak člen z vsakim."))?.verdict?.wrong, true);
+});
+
+test("44. pregled: vprašanje po drugem delu (»Kateri x ni rešitev?«, »Kaj dobiš na desni?«, »Kaj mora veljati za x?«), gol ukaz: brez sodbe", { skip }, async () => {
+  for (const [n, t, p] of [["Reši enačbo log_2(x) + log_2(x - 2) = 3.", "x = -2", "Kateri x ni rešitev?"],
+    ["Poenostavi (x + 1)^2 + (x - 1)^2.", "x^2 - 2x + 1", "Kaj dobiš na desni?"], ["Reši neenačbo log_3(x - 2) > 1.", "x > 2", "Kaj mora veljati za x?"],
+    ["Poenostavi (x - 2)^2 + 4x.", "x^2 - 4x + 4", "Zmnoži."], ["Izračunaj 2/3 + 1/4.", "3/12", "Razširi ulomek s 3."]])
+    assert.equal((await kasneje(n, t, p))?.verdict ?? null, null, p);
+  assert.equal((await kasneje("Reši neenačbo -3x + 2 ≥ 11", "x ≥ -3", "Prav. Kaj dobiš za $x$?"))?.verdict?.wrong, true);
 });

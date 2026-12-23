@@ -68,3 +68,32 @@ test("povečava na strani druge velikosti (funkcija 30): meje ležeče in A5 str
   // brez mer A4 pokončno kot prej
   assert.equal(zadnjaVrsta(), zadnjaVrsta(VISINA, STRAN_H));
 });
+
+test("neskončna tabla (korak 7): okvir pri negativnih koordinatah, vrstice v stolpcu širine A4 od mesta okvirja, pod obsegom naprej navzdol", async () => {
+  const { STOLPEC } = await import("../public/zvezek/povecava.js");
+  const { OB_MAX } = await import("../public/zvezek/poteza.js");
+  const { KARO } = await import("../public/zvezek/oblike.js");
+  const ob = [-1600, -800, 3200, 2400];
+  const mere = () => ob;
+  // okvir sme levo od 0 (prej vpet na ROB), stolpec se začne pri okvirju
+  const b = okvirZa(0, -1213, -507, 330, 180, mere);
+  assert.deepEqual(b, { i: 0, x: -1220, y: -500, w: 110, h: VISINA, f: 3, s0: -1220 - ROB });
+  // naprej do desnega roba stolpca (A4 od mesta okvirja), nato nova vrsta na začetku stolpca
+  let a = b;
+  const xs = [];
+  while (a.y === b.y) xs.push((a = naprej(a, a.w / 2, 1, mere)).x);
+  assert.equal(Math.max(...xs.slice(0, -1)), b.s0 + STOLPEC - ROB - b.w);
+  assert.deepEqual([a.x, a.y, a.s0], [b.x, b.y + VISINA, b.s0]);
+  assert.equal(nazaj(a).x, b.s0 + ROB, "nazaj ne čez levi rob stolpca");
+  // pod spodnjim robom obsega: naprej navzdol (tabla zraste), ne na naslednjo stran
+  const dno = { ...b, y: ob[3] - VISINA };
+  assert.deepEqual(novaVrsta(dno, 3, mere), { ...dno, x: b.s0 + ROB, y: ob[3] });
+  assert.equal(novaVrsta({ ...b, y: OB_MAX - VISINA }, 3, mere), null, "do OB_MAX");
+  // vpeto na OB_MAX
+  const dalec = okvirZa(0, -40000, 40000, 330, 180, mere);
+  assert.ok(dalec.x >= -OB_MAX + ROB && dalec.y + VISINA <= OB_MAX, JSON.stringify(dalec));
+  // s strani A4 na naslednjo stran, ki je neskončna tabla: levi zgornji rob obsega, stolpec od tam
+  const m2 = (i) => (i === 0 ? [800, 1120] : ob);
+  const s = { ...okvirZa(0, 20, 0, 330, 180, m2), y: zadnjaVrsta() };
+  assert.deepEqual(novaVrsta(s, 2, m2), { ...s, i: 1, x: ob[0] + ROB, y: ob[1] + KARO, s0: ob[0] });
+});

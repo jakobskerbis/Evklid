@@ -7,7 +7,7 @@ import { analyze, solutionTex, polyCoeffs } from "./scisolve.js";
 import { evaluate, compileLine, formatNumber, primeFactors, factorsTex, exactTex, mixedTex, usesAngles } from "./scicore.js";
 import { molarMass } from "./toolscore.js";
 import { MASSES } from "./pse-data.js";
-import { siUnit, unitTexInner, OFFSET_TEMP } from "./enote.js";
+import { siUnit, unitTexInner, isOffsetTemp } from "./enote.js";
 import { divergesAt } from "./divergenca.js";
 
 export { divergesAt };
@@ -196,7 +196,7 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
   // vrednost z enoto: najprej v enotah SI (72 km/h → 20 m/s), nato s predpono, pogosta enota, znanstveni zapis
   if (r.kind === "value" && r.unit && Number.isFinite(r.value)) {
     const u = r.unit;
-    if (!u.d || !Number.isFinite(u.f) || u.sym in OFFSET_TEMP) return null;
+    if (!u.d || !Number.isFinite(u.f) || isOffsetTemp(u.sym)) return null;
     const si = siUnit(u.d);
     const v = r.value * u.f;
     const uTex = (sym) => (sym ? `\\,\\mathrm{${unitTexInner(sym)}}` : "");
@@ -253,7 +253,8 @@ export function infoFor(text, r, { profile = null, comma = true, env: base = nul
     const bad = roots.length !== (r.roots || []).filter(Number.isFinite).length;
     if (!roots.length && !r.all) rows.push({ key: "sc.infoSolutions", text: "sc.infoNoRoots" });
     else if (!r.all) add("sc.infoSolutions", P ? periodicTex(roots, P, env, nt, num) : roots.length > 4 || bad ? rootsTex(roots, nt) : safe(() => solutionTex(solved, comma)));
-    const p = r.poly || safe(() => polyCoeffs(F));
+    // racionalna enačba (AUDIT-190) ni polinom: brez diskriminante, Viete in temena iz vzorcev
+    const p = r.rational ? null : r.poly || safe(() => polyCoeffs(F));
     if (p && p.length === 3 && p[0]) {
       const [a, b, c] = p;
       add("sc.infoDisc", `D = ${nt(b * b - 4 * a * c)}`);

@@ -739,8 +739,10 @@ export const MAT_GENERATORS = [
           solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, qty(tx(part), EUR)),
         };
       if (kind === "popust") {
-        const price = Math.round((base - part) * 100) / 100;
-        const rounded = needsRounding((base * p) / 100, 2); // popust je zaokrožen na cente
+        // AUDIT-267: vmesnih rezultatov ne zaokrožujemo (pravilo mature); zaokrožimo samo končno ceno,
+        // kot jo zahteva Vadnica (prej je rešitev popust zaokrožila na cente: 75,72 € namesto 75,73 €).
+        const dTocno = Number(((base * p) / 100).toFixed(4));
+        const cTocno = Number((base - dTocno).toFixed(4));
         return {
           text: `${name} kupi jakno, ki stane $${tx(base)}$ €. V trgovini imajo $${p}\\ \\%$ popusta. Koliko plača? Rezultat zaokroži na cente.`,
           answer: withMistakes({ type: "number", value: base * (1 - p / 100), unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
@@ -751,7 +753,7 @@ export const MAT_GENERATORS = [
           hint: "Po popustu plača $(100 - p)\\ \\%$ prvotne cene.",
           data: { given: [cDat, pDat], find: ["c_{\\text{nova}}"] },
           formula: [partFormula, "c_{\\text{nova}} = c - d"],
-          solution: `$d = \\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)} = ${tx(p / 100)} \\cdot ${qty(tx(base), EUR)} ${rounded ? "\\approx" : "="} ${qty(tx(part, 2), EUR)}$\n$c_{\\text{nova}} = c - d = ${qty(tx(base), EUR)} - ${qty(tx(part, 2), EUR)} ${rounded ? "\\approx" : "="} ${qty(tx(price, 2), EUR)}$`,
+          solution: `$d = \\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)} = ${tx(p / 100)} \\cdot ${qty(tx(base), EUR)} = ${qty(tx(dTocno), EUR)}$\n$c_{\\text{nova}} = c - d = ${qty(tx(base), EUR)} - ${qty(tx(dTocno), EUR)} ${needsRounding(cTocno, 2) ? `= ${qty(tx(cTocno), EUR)} ` : ""}${res(cTocno, 2, EUR)}$`,
         };
       }
       if (kind === "osnova") {
@@ -1059,7 +1061,7 @@ export const MAT_GENERATORS = [
           answer: withMistakes({ type: "number", value: sq ? n * n : n }, sq ? [[2 * n, "Kvadrat ni podvojitev: število pomnoži samo s sabo."]] : [[(n * n) / 2, "Koren ni polovica števila: iščeš število, ki pomnoženo samo s sabo da to število."]]),
           hint: sq ? "Število pomnoži samo s sabo." : "Katero število, pomnoženo samo s sabo, da to število?",
           data: false,
-          formula: sq ? "a^2 = a \\cdot a" : "\\sqrt{a^2} = a",
+          formula: sq ? "a^2 = a \\cdot a" : "\\sqrt{a^2} = a \\quad (a \\ge 0)",
           solution: sq ? `$${n}^2 = ${n} \\cdot ${n}$\n$${n}^2 = ${n * n}$` : `$${n} \\cdot ${n} = ${n * n}$, torej je $${n * n} = ${n}^2$.\n$\\sqrt{${n * n}} = \\sqrt{${n}^2} = ${n}$`,
         };
       }
@@ -1147,7 +1149,7 @@ export const MAT_GENERATORS = [
             [c - a, "Dolžin ne odštevaš neposredno: odštej kvadrata in koreni."],
             [c * c - a * a, "Pozabil si koreniti razliko kvadratov."],
           ]),
-          hint: "Lestev je hipotenuza. Kateto izračunaš s $b^2 = c^2 - a^2$.",
+          hint: "Lestev je hipotenuza. Kateto izračunaš z $b^2 = c^2 - a^2$.",
           data: { given: [dat("c", `${c}`, "dm"), dat("a", `${a}`, "dm")], find: ["b"] },
           formula: ["c^2 = a^2 + b^2", "b = \\sqrt{c^2 - a^2}"],
           solution: `Lestev je hipotenuza $c$, razdalja od stene in višina sta kateti.\n${eqs("b", "\\sqrt{c^2 - a^2}", `\\sqrt{(${qty(c, "dm")})^2 - (${qty(a, "dm")})^2}`, `\\sqrt{${qty(c * c, "dm²")} - ${qty(a * a, "dm²")}}`, `\\sqrt{${qty(c * c - a * a, "dm²")}}`, res(b, 2, "dm"))}`,
@@ -1246,7 +1248,7 @@ export const MAT_GENERATORS = [
       return {
         text: `Reši enačbo: $${eq}$`,
         answer: withMistakes({ type: "number", value: x }, [
-          [(c - b + m) / k, "Pri odpravi oklepaja z številom pomnoži vsak člen v oklepaju."],
+          [(c - b + m) / k, "Pri odpravi oklepaja s številom pomnoži vsak člen v oklepaju."],
           [(c - b) / k - m, "Ko število preneseš na drugo stran, mu spremeniš predznak."],
         ]),
         hint: "Najprej odpravi oklepaj (vsak člen v oklepaju pomnoži s številom pred njim).",
@@ -1576,7 +1578,7 @@ export const MAT_GENERATORS = [
             [-k, "Preveri predznak: ali premica narašča ali pada?"],
             [n, "To je začetna vrednost (presečišče z osjo y), ne naklon."],
           ]),
-          hint: "Poišči dve točki na premici z celimi koordinatami. Za koliko se spremeni $y$, ko se $x$ poveča za 1?",
+          hint: "Poišči dve točki na premici s celimi koordinatami. Za koliko se spremeni $y$, ko se $x$ poveča za 1?",
           data: { given: ["f(x) = kx + n\\ (\\text{graf na sliki})"], find: ["k"] },
           formula: "k = \\dfrac{\\Delta y}{\\Delta x}",
           solution: `Premica gre skozi $(${x0}, ${f(x0)})$ in $(${x0 + 1}, ${f(x0 + 1)})$: ko se $x$ poveča za $1$, se $y$ spremeni za $${k}$.\n$k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{${f(x0 + 1)} - ${par(f(x0))}}{${x0 + 1} - ${par(x0)}} = \\dfrac{${k}}{1} = ${k}$`,

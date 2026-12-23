@@ -6,6 +6,7 @@ import { sha256 } from "./auth.js";
 import { audit } from "../varnost/dnevnik-dostopov.js";
 import { auditSecret } from "../varnost/crypto-polje.js";
 import { endAccountPilot, adultParent } from "../pilot/pilot-naloge.js";
+import { uskladiClanstvo } from "../pilot/pilot-clanstvo.js";
 import { aiCapFromNetEur, vatRateFor, eurVatFor, planByKey, monthlyAmount, accessFor, isPremiumChild, isSchoolPlan, planLevel, guaranteeUsd, planGuarantee, giftGuarantee, subscriptionCeiling, MIN_CEILING_USD, upgradeMonthUsd, familyPlanFor, passLevel, freeDailyQuestions, freeMonthlyPoolUsd, freeStudentMonthlyUsd, unverifiedDayUsd, passCapUsd, TRIAL_DAYS, REFERRAL_DAYS, MAX_CHILDREN } from "./plans.js";
 import { isPilotParent, isOwnerParent, pilotEndMs, PILOT_PROFILES, PILOT_LOCK_PROFILES } from "./pilot-meja.js";
 import { BLOCK_TEXT } from "../poraba/usage.js";
@@ -131,6 +132,12 @@ export function pripraviMeje(ctx) {
   // Brisanje zapisov pilota: preteklih mesecev vedno, po koncu pilota vseh (tudi porabljenih kod vabila in kod na
   // računih, #751/#819: po koncu pilota nimajo več namena). Med pilotom konča članstvo iz umaknjenih kod.
   function purgePilotKv(now = Date.now()) {
+    // Zgodovina članstva (AUDIT-250): spremembe brez dogodka (seznam EVKLID_PILOT_EMAILS, konec pilota), na 30 min.
+    try {
+      uskladiClanstvo(db, now);
+    } catch (e) {
+      log.error?.("[evklid] usklajevanje članstva pilota:", e.message);
+    }
     const like = "(key LIKE 'pilot\\_prej\\_%' ESCAPE '\\' OR key LIKE 'pilot\\_stopnja\\_%' ESCAPE '\\')";
     if (now >= pilotEndMs()) {
       inTx(() => {
@@ -344,29 +351,79 @@ export function pripraviMeje(ctx) {
   // mesec (ai_window_<račun>); takrat se začne novo okno ob preteku meseca.
   function paidWindow(p, now = Date.now()) {
     if (!p) return null;
+    const end = Date.parse(p.sub_period_end || "");
+    if (!Number.isFinite(end)) return null;
     const failed = p.sub_status === "past_due" && Date.parse(p.past_due_since || "");
-    const iso = monthWindowStart(p.sub_period_end, failed ? failed - DAY : now);
-    if (!iso) return null;
-    let start = Date.parse(iso);
+    const key = `ai_window_${p.id}`;
+    const prev = p.sub_id ? JSON.parse(kv.get(key) || "null") : null;
+    const same = !!(prev && prev.sub === p.sub_id);
+    // Meje oken: konec obdobja − k mesecev na dan sidra (AUDIT-257, sidro 31. → 30. 9., 31. 10., 30. 11.).
+    const dan = anchorDay(p, end, same ? prev.dan : null);
+    const meja = (k) => monthsBackOnDay(end, k, dan);
+    // Mesec naprej in nazaj od začetka okna na dan mreže d; začetek na zadnji dan meseca (omejen) na dan sidra.
+    const danOd = (t, d) => (new Date(t).getUTCDate() === zadnjiDan(t) ? Math.max(zadnjiDan(t), d) : new Date(t).getUTCDate());
+    const after = (t, d) => monthsBackOnDay(t, -1, danOd(t, d));
+    const ref = failed ? failed - DAY : now;
+    let start = null;
+    for (let k = 1; k <= 240 && start == null; k++) if (meja(k) <= ref) start = meja(k);
+    if (start == null) return null;
+    let mreza = dan; // dan mreže okna, ki velja (ob preklopu paketa ostane dan starega okna)
     if (p.sub_id) {
-      const key = `ai_window_${p.id}`;
-      const prev = JSON.parse(kv.get(key) || "null");
-      if (prev && prev.sub === p.sub_id && start !== prev.start) {
-        const next = addMonthsUtc(prev.start, 1);
-        if (start < next) start = now < next ? prev.start : next;
+      // Staro okno po preklopu velja do svojega konca (sidro 31.: 30. 9. – 31. 10., ne 30. 10., AUDIT-268); novo obdobje, ki
+      // se začne vsaj koledarski mesec po njem (preklop 30. 10.), odpre svoje okno.
+      if (same && start !== prev.start && start < after(prev.start, 1)) {
+        mreza = prev.dan ?? dan;
+        const next = after(prev.start, mreza);
+        start = ref < next ? prev.start : next; // ref: tudi staro okno se ob neuspelem plačilu ne zamenja
       }
-      if (!prev || prev.sub !== p.sub_id || prev.start !== start) kv.set(key, JSON.stringify({ sub: p.sub_id, start }));
+      if (!same || prev.start !== start || prev.dan !== mreza) kv.set(key, JSON.stringify({ sub: p.sub_id, start, dan: mreza }));
       // Obnovitev (ali konec preizkusa) pred invoice.paid: Stripe premakne konec obdobja takoj, račun pa je plačan šele
       // čez uro (SEPA dneve, ali nikoli). Dokler za novo okno ni plačila, velja zadnje plačano okno (pregled #462
       // H1/K3-1); naročnine brez kakršnega koli zapisa (pred to spremembo) ostanejo na ceniku.
-      if (paidPeriods.has(p.id, p.sub_id) && !paidPeriods.eurIn(p.id, p.sub_id, start, addMonthsUtc(start, 1)).rows) {
+      if (paidPeriods.has(p.id, p.sub_id) && !paidPeriods.eurIn(p.id, p.sub_id, start, after(start, mreza)).rows) {
         const last = paidPeriods.lastEnd(p.id, p.sub_id);
         if (last > 0 && last <= start) {
-          for (let k = 0; k < 24 && start >= last; k++) start = addMonthsUtc(start, -1);
+          for (let k = 0; k < 24 && start >= last; k++) start = monthsBackOnDay(start, 1, danOd(start, mreza));
         }
       }
     }
-    return { start, end: addMonthsUtc(start, 1) };
+    // Konec: mesec po začetku ali prej, če se po koledarskem mesecu začne okno nove mreže (preklop 28. 2. ob sidru 31.:
+    // naslednje okno se odpre 28. 3., ne 31. 3.).
+    let konec = after(start, mreza);
+    for (let k = 0; k <= 240 && meja(k) >= after(start, 1); k++) konec = Math.min(konec, meja(k));
+    return { start, end: konec };
+  }
+  // Dan sidra mesečnih oken naročnine (AUDIT-257): Stripe konec obdobja omeji na zadnji dan meseca (sidro 31. → 30. 11.),
+  // zato tak konec ne pove pravega dne. Velja dan konca; kadar je ta zadnji dan meseca, večji od dneva konca in dneva
+  // iz zapisa plačil (začetek obdobja s tem koncem ali konec prejšnjega), brez zapisa pa zapomnjenega dne naročnine.
+  function anchorDay(p, end, known) {
+    let dan = new Date(end).getUTCDate();
+    if (dan !== zadnjiDan(end)) return dan;
+    // Plačano obdobje odloči, kadar je (po preklopu paketa Stripe sidro ponastavi, zapomnjeni dan bi bil prevelik); brez
+    // njega (obnovitev še ni plačana, past_due) konec zadnjega plačanega obdobja mesec prej; zapomnjeni dan samo brez
+    // obojega. Šteje samo čas ob isti uri kot konec: Stripe uro sidra ohrani, začetek preizkusa ali proracije pa ne.
+    const ura = (t) => t > 0 && (t - end) % 86400000 === 0;
+    const s0 = p.sub_id ? paidPeriods?.periodStart?.(p.id, p.sub_id, end) || 0 : 0;
+    const le = p.sub_id ? paidPeriods?.lastEnd?.(p.id, p.sub_id) || 0 : 0;
+    const t = ura(s0) ? s0 : le < end && end - le <= 32 * 86400000 && ura(le) ? le : 0;
+    // Letna naročnina z 29. 2.: v navadnih letih sta začetek in konec 28. 2., dan 29 pove samo zapomnjeni dan (AUDIT-268).
+    if (t && known === 29 && new Date(t).getUTCMonth() === 1 && t === s0 && new Date(t).getUTCDate() === zadnjiDan(t)) return Math.max(dan, 29);
+    if (t) dan = Math.max(dan, new Date(t).getUTCDate());
+    else if (Number.isInteger(known) && known >= 1 && known <= 31) dan = Math.max(dan, known);
+    return dan;
+  }
+  function zadnjiDan(t) {
+    const d = new Date(t);
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  }
+  // t − k mesecev na dan `dan` (omejen na zadnji dan meseca), ura od t.
+  function monthsBackOnDay(t, k, dan) {
+    const d = new Date(t);
+    d.setUTCDate(1);
+    d.setUTCMonth(d.getUTCMonth() - k);
+    const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    d.setUTCDate(Math.min(dan, last));
+    return d.getTime();
   }
   // Meja iz dejanskega plačila obdobja (j 2026-11-06 12:53, pregled #462 A2): promocijske kode Stripa, proracije in
   // vračila znižajo plačilo, zato meja ni nikoli nad 25 % tega, kar je kupec za to okno res plačal brez DDV
@@ -454,15 +511,19 @@ export function pripraviMeje(ctx) {
     const r = rightsFor(studentId);
     const p = getParent(ownerOf(studentId));
     const tier = r.personalTier === "paid" ? unpaidTier(p) || "paid" : r.personalTier;
+    // Plačana naročnina: konec istega okna kot začetek (dan sidra 29.–31. in okno po preklopu paketa, AUDIT-268).
+    if (tier === "paid") {
+      const w = paidWindow(p);
+      return w ? new Date(w.end).toISOString() : null;
+    }
     const until = tier === "trial" && Date.parse(p?.trial_ends_at || "") > Date.now() ? p.trial_ends_at : tier === "bonus" ? p?.bonus_until : null;
     const end = Date.parse(until || "");
     if (Number.isFinite(end) && end > start) return new Date(end).toISOString();
     // Mesečna okna, sidrana na obnovitev (konec obdobja, darila, kode): konec okna je prvi datum sidra, štet nazaj, ki je
     // za začetkom (obnovitev 31.: okno 28. 2. – 31. 3., ne do 28. 3.; pregled #821). Datum sidra velja le blizu meseca od
-    // začetka (± 3 dni) in v prihodnosti; okno zunaj mreže (preklop mesečno ↔ letno premakne sidro, paidWindow obdrži
-    // staro okno, npr. 1. 11. – 1. 12. s sidrom 10.): mesec od začetka, ne 10. 11. (sicer ves rep v enem dnevu).
+    // začetka (± 3 dni) in v prihodnosti.
     const month = addMonthsUtc(start, 1);
-    const anchor = Date.parse((tier === "paid" ? p?.sub_period_end : tier === "gift" ? p?.gift_until : tier === "promo" ? p?.promo_until : null) || "");
+    const anchor = Date.parse((tier === "gift" ? p?.gift_until : tier === "promo" ? p?.promo_until : null) || "");
     if (Number.isFinite(anchor)) {
       for (let k = 240; k >= 0; k--) {
         const t = addMonthsUtc(anchor, -k);

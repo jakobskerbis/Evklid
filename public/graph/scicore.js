@@ -1,7 +1,7 @@
 // Jedro znanstvenega kalkulatorja in pretvornika enot: brez DOM, zato ga lahko preizkusimo v Node.
 // Izraze razčleni in izračuna isti razčlenjevalnik kot grafični kalkulator (math.js).
 import { precise } from "./natancnost.js";
-import { hasUnits, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
+import { hasUnits, isOffsetTemp, tipkanaPretvorba, unitTokens, parseUnit, knownUnit, unitParts, unitPieces, composeUnit, siUnit, sameDims, dimless, unitTex, OFFSET_TEMP, DIMS, OPEN, CLOSE } from "./enote.js";
 import { parse, compile, toTex, freeVars, diff, simplify, substitute, BUILTINS, MathError, calcText, calcRewrite, splitTop, integrateInfo, walk, withIntegralBudget, integralTrace, withIntegralValues } from "./math.js";
 
 const ANS = "A_{ans}"; // »Ans« v izrazu; razčlenjevalnik bi »ans« razbil v a·n·s
@@ -317,6 +317,10 @@ export function unknownsOf(node, vars = {}) {
  * @returns {{ value:number, tex:string, assign?:string } | { error:{code, info} } | null}
  */
 export function evaluate(text, env = {}) {
+  // »72 km/h → m/s« natipkano ali prilepljeno (AUDIT-248): kot iz menija Enote, ob nejasnem zapisu navodilo
+  const tp = tipkanaPretvorba(text);
+  if (tp?.hint) return unitErr("unitTarget", { typed: true });
+  if (tp) text = tp.text;
   if (hasUnits(text) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(String(text ?? "")))) return evaluateUnits(String(text ?? ""), env);
   return evaluatePlain(text, env);
 }
@@ -491,7 +495,7 @@ function evaluateUnits(text, env) {
     target = m[1];
   }
   const usesAns = !!env.ansUnit && ANS_RE.test(left);
-  const temp = toks.some((t) => t.sym in OFFSET_TEMP) || target in OFFSET_TEMP || (usesAns && env.ansUnit in OFFSET_TEMP);
+  const temp = toks.some((t) => isOffsetTemp(t.sym)) || isOffsetTemp(target) || (usesAns && isOffsetTemp(env.ansUnit));
   if (temp) return temperature(left, target, env);
   const ansU = usesAns ? parseUnit(env.ansUnit) : null;
   if (usesAns && !ansU) return unitErr("unitTemp");
@@ -596,7 +600,7 @@ function cleanValue(x) {
 // 20 °C → K, 68 °F → °C, 300 K → °C: le število (ali račun brez enot) z eno enoto temperature in pretvorba.
 // Tudi Ans → °F, ko je bil prejšnji rezultat temperatura.
 function temperature(left, target, env) {
-  const tempOk = (u) => u === "K" || u in OFFSET_TEMP;
+  const tempOk = (u) => u === "K" || isOffsetTemp(u);
   let r;
   let from;
   let inner;
@@ -716,6 +720,17 @@ function evaluatePlain(text, env = {}) {
     const tex = lineTex(ast, comma);
     const out = name ? { value, tex, assign: name } : { value, tex };
     // est: številski približek, v vmesniku z »≈« namesto »=« (in samo decimalno, ne ulomek)
+    // AUDIT-190: točna vrednost je ulomek, ki ga prikaz ne zapiše (1/20! + 1 bi bilo »= 1«, 1/7 + 1/20! »= 1/7«):
+    // prikazano celo število ali ulomek, ki ni enak točnemu, je le približek
+    if (!est && hp?.exact && hp.q && Number.isFinite(value)) {
+      const [n, d] = hp.q;
+      // prikaz (sci.js valueTex): točna oblika (exactTex) z »=«, sicer decimalni zapis (formatNumber) z »=«
+      const f = exactTex(value) ? toFraction(value, 1000) : null;
+      const s = exactTex(value) ? (f ? [BigInt(f.p), BigInt(f.q)] : null) : shownRational(value);
+      if (!s || s[0] * d !== n * s[1]) est = true;
+    }
+    // Ans je približek rešitve (1000 + 10⁻³⁰ kot double 1000,0000000000001): račun z njim ni »=« (AUDIT-190)
+    if (!est && env.ansPribl && ANS_RE.test(String(text ?? ""))) est = true;
     if (est) Object.assign(out, { approx: true, est: true });
     if (precision) out.precision = true;
     // Celo število nad 2⁵³ ima v plavajoči vejici le ~16 mest (AUDIT-050): nCr(100; 50) = 1,0089…·10²⁹ ni »=«.
@@ -737,6 +752,15 @@ function evaluatePlain(text, env = {}) {
     if (e instanceof MathError) return { error: { code: e.code, info: e.info || {} } };
     return { error: { code: "other", info: {} } };
   }
+}
+
+// prikazani decimalni zapis (formatNumber) kot točen ulomek [N, D] (BigInt) ali null
+function shownRational(v) {
+  const m = /^([−-])?(\d+)(?:,(\d+))?(?: · 10\^([−-])?(\d+))?$/.exec(formatNumber(v).text);
+  if (!m) return null;
+  const e = (m[5] ? (m[4] ? -1 : 1) * Number(m[5]) : 0) - (m[3] || "").length;
+  const N = (m[1] ? -1n : 1n) * BigInt(m[2] + (m[3] || ""));
+  return e >= 0 ? [N * 10n ** BigInt(e), 1n] : [N, 10n ** BigInt(-e)];
 }
 
 // ---------- točna oblika: ulomek, koren, večkratnik π ----------
@@ -934,9 +958,9 @@ export const CONSTANTS = [
   { id: "p0", sym: "p_0", value: 101325, unit: "Pa" },
 ];
 
-/** Konstanta kot besedilo za vnos (npr. »6,62607015E-34«). */
+/** Konstanta kot besedilo za vnos (npr. »6,62607015·10^(-34)«; MAT-12: ne »E-34«, ker je E lahko shranjena spremenljivka). */
 export function constantText(c, comma = true) {
-  const s = Math.abs(c.value) >= 1e6 || Math.abs(c.value) < 1e-3 ? c.value.toExponential().replace("e+", "E").replace("e", "E") : String(c.value);
+  const s = Math.abs(c.value) >= 1e6 || Math.abs(c.value) < 1e-3 ? c.value.toExponential().replace(/e\+?(-?\d+)$/, "·10^($1)") : String(c.value);
   return comma ? s.replace(".", ",") : s;
 }
 
@@ -967,7 +991,7 @@ const fromKelvin = { "°C": (v) => v - 273.15, K: (v) => v, "°F": (v) => ((v - 
 export function convert(value, quantity, from, to) {
   const q = QUANTITIES.find((x) => x.id === quantity);
   if (!q || !Number.isFinite(value)) return NaN;
-  if (quantity === "temperature") return toKelvin[from] && fromKelvin[to] ? fromKelvin[to](toKelvin[from](value)) : NaN;
+  if (quantity === "temperature") return Object.hasOwn(toKelvin, from) && Object.hasOwn(fromKelvin, to) ? fromKelvin[to](toKelvin[from](value)) : NaN;
   const a = q.units.find((u) => u[0] === from);
   const b = q.units.find((u) => u[0] === to);
   if (!a || !b) return NaN;

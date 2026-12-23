@@ -456,6 +456,9 @@ export function zgradi(THREE, ctx = {}) {
   const delSkupine = (k) => ({ id: k.id, ime: k.ime, opis: k.opis, barva: k.barva, meshes: [mreze.get(k.id)], tocka: [0, 0, 0] });
   const m = {
     group, merilo: null,
+    // tabela je široka in ploska: na telefonu skoraj od spredaj in čez vso širino
+    pogled: ({ pokoncno }) => (pokoncno ? [0.1, 0.12, 1] : [0.25, 0.22, 1]),
+    okvir: ({ pokoncno }) => ({ sredisce: [0, 0, 0], polmer: pokoncno ? 0.8 : 0.68 }),
     deli: [
       ...skupine.map(delSkupine),
       { id: "izbrani", ime: "Izbrani element", opis: "Izbrani element.", meshes: [izbrPlosc, jedro, obroci, elNotr, elZun], tocka: [0, 0, 0] },

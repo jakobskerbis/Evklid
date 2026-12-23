@@ -43,10 +43,10 @@ function dotKey(d) {
   const m = /var\((--[\w-]+)\)/.exec(d.getAttribute("style") || "");
   return m ? VAR[m[1]] : null;
 }
-// Besedilo za piko: sosednja besedilna vozlišča do naslednjega elementa (KaTeX ipd. ne štejemo).
+// Besedilo za piko: sosednja besedilna vozlišča in krepko ime (<b>) do naslednjega elementa (KaTeX ipd. ne štejemo).
 function textAfter(d) {
   let s = "";
-  for (let n = d.nextSibling; n && n.nodeType === 3; n = n.nextSibling) s += n.textContent;
+  for (let n = d.nextSibling; n && (n.nodeType === 3 || (n.nodeName === "B" && !n.firstElementChild)); n = n.nextSibling) s += n.textContent;
   return s;
 }
 
@@ -74,7 +74,8 @@ export function layerToggles(root, t = (k) => k) {
     for (const [k, sel, cssVar] of LAYERS) {
       const els = svgs.flatMap((g) => [...g.querySelectorAll(sel)].filter(outside));
       if (!els.length && !off.has(k)) continue;
-      let name = els.map((e) => e.getAttribute("data-name")).find(Boolean) || "";
+      const imena = typeof root._imena === "function" ? root._imena() : root._imena;
+      let name = els.map((e) => e.getAttribute("data-name")).find(Boolean) || imena?.[k] || "";
       if (!name && cssVar) {
         const d = [...root.querySelectorAll(".dot")].find((x) => !x.closest(".demo-slider, .demo-layers") && dotKey(x) === k);
         name = d ? legendName(textAfter(d)) : "";
@@ -111,6 +112,7 @@ export function layerToggles(root, t = (k) => k) {
         else off.delete(f.k);
         root.classList.toggle(`tg-off-${f.k}`, now);
         b.setAttribute("aria-pressed", String(!now));
+        root._oznake?.(); // skriti napisi ne prekrivajo več številk na oseh (oznake.js)
         sig = sig.replace(/\/.*$/, `/${[...off].join()}`);
       });
       row.append(b);

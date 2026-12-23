@@ -35,6 +35,8 @@ napis: 9,2; 1,1 | vidni živec | pod
 
 Na mrežnici sta dve vrsti čutilnih celic. **Paličice** delujejo že pri šibki svetlobi, a barv ne ločijo. **Čepki** potrebujejo več svetlobe in zaznavajo barve. Največ čepkov je v **rumeni pegi**, kjer vidimo najostreje. Kjer **vidni živec** zapusti oko, čutilnih celic ni; tam je **slepa pega**. Vidni živec nese signale v zatilni del velikih možganov. Šele tam iz njih nastane slika, ki jo »vidimo«.
 
+V simulaciji spodaj »3D: Oko« vklopi »Prerez« in pojdi po poti svetlobe: roženica, zenica, leča, steklovina, mrežnica. Nato v simulaciji »3D: Mrežnica pod povečavo« izberi »Jamica rumene pege« in opazi, katere čutilne celice so tam.
+
 **Kje gre pri Luku narobe.** Očesna zdravnica ugotovi, da je Lukovo zrklo nekoliko predolgo. Žarki z oddaljene žoge se zato sekajo že pred mrežnico. Do mrežnice se spet razmaknejo, zato je slika zamegljena. Pri predmetih od blizu ta napaka ne moti, zato telefon vidi ostro. Takemu očesu rečemo **kratkovidno**.
 
 Pomaga **razpršilna leča**, ki je na sredini tanjša kot na robu. Žarke nekoliko razmakne, da se sekajo kasneje, natanko na mrežnici. Njeno nasprotje je **zbiralna leča**, ki je na sredini debelejša in žarke zbere močneje.

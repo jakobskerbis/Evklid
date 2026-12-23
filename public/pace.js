@@ -61,6 +61,19 @@ export function nextChunk(text, pos, final = false) {
   return { end: i, pause };
 }
 
+// Dolžina, kot jo učenec bere: zapis formule je precej daljši od izrisa (»\\frac{3n+1}{2n+1}« → »3n+12n+1«), zato je
+// izpis po formuli prej miroval do 15 s (UX-122). Formula čaka največ sekundo.
+const FORMULA_MS = 1000;
+export function beriDolzina(kos, cps) {
+  let formule = 0;
+  const besedilo = kos.replace(/\$\$?([^$]*)\$\$?/g, (_, tex) => {
+    const izris = tex.replace(/\\(?:left|right|displaystyle|quad|qquad|,|;|!|text|mathrm|frac|dfrac|tfrac|sqrt)/g, "").replace(/\\[a-zA-Z]+/g, "x").replace(/[{}^_\\\s&]/g, "");
+    formule += Math.min(izris.length, (cps * FORMULA_MS) / 1000);
+    return "";
+  });
+  return Math.round(besedilo.replace(/[*_`#]+|\s+(?=\s)|-{3,}/g, "").length + formule);
+}
+
 /** Zamik (ms) po prikazu kosa dolžine `len` z danim premorom. */
 export function chunkDelay(pace, len, pause) {
   if (!pace.cps) return 0;
@@ -102,7 +115,7 @@ export function createPacer(pace, paint, { setTimer = setTimeout, clearTimer = c
       finishIfDone();
       return; // počakamo na nove znake
     }
-    const len = c.end - shown;
+    const len = beriDolzina(raw.slice(shown, c.end), pace.cps);
     shown = c.end;
     paint(raw.slice(0, shown));
     if (finishIfDone()) return;

@@ -7,28 +7,36 @@
 import { randomUUID } from "node:crypto";
 import { loadOurPaper } from "./our-papers.js";
 import { paperTopics, recordSkill, firstTime, PAPER_MAX } from "../napredek/weaknesses.js";
-import { partKey, simScope } from "../../public/our-paper-key.js";
+import { partKey, simScope, simCounted, simIzbiraError } from "../../public/our-paper-key.js";
 import { getTopic } from "../vsebina/curriculum.js";
 
 export const SIM_PER_DAY = 20; // varovalka pred zlorabo (pola traja vsaj 45 minut)
 
-// Rezultat: { points, maxPoints, percent, topics: [{ id, name, got, max }], parts (ocenjeni deli) } (šibkejše teme
-// najprej, »Drugo« na koncu). Točke so cela števila (JSON number), ne besedilo.
-export function gradeSim(paperId, paper, pola, given) {
+// Rezultat: { points, maxPoints, percent, topics: [{ id, name, got, max }], parts (ocenjeni deli), open (nerešene
+// izbirne naloge: 0 točk, brez teme) } (šibkejše teme najprej, »Drugo« na koncu). Točke so cela števila (JSON number), ne besedilo.
+// izbira: neobvezen seznam izbirnih nalog, ki jih je učenec označil (ključi taskKey, npr. ["B1", "B3"]; AUDIT-198).
+export function gradeSim(paperId, paper, pola, given, izbira = null) {
   const scope = simScope(paper, pola);
   if (!scope) return null;
+  const izbiraError = simIzbiraError(scope, izbira);
+  if (izbiraError) return { error: izbiraError };
   const map = paperTopics(paperId, paper);
   const byTopic = new Map();
   const parts = [];
   let points = 0;
   for (const tk of scope.tasks)
     for (const p of tk.parts) {
+      const raw = given?.[partKey(tk, p)];
+      if (raw !== undefined && raw !== null && (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw > p.points)) return { error: `Neveljavne točke pri ${partKey(tk, p)}.` };
+    }
+  // Štejejo obvezne naloge in izbrane izbirne (simCounted); neizbrana izbirna naloga ne šteje ne pri rezultatu ne pri
+  // temah in šibkih točkah. Neocenjen del štete naloge je 0 točk, tudi pri temi. Nerešena izbirna naloga (prosto mesto)
+  // je 0 točk pri rezultatu (največ ostane), ni pa pripisana nobeni temi (AUDIT-198).
+  const { tasks, open } = simCounted(scope, given, null, izbira);
+  for (const tk of tasks)
+    for (const p of tk.parts) {
       const key = partKey(tk, p);
       const raw = given?.[key];
-      // Neocenjen del: pri izbirnih nalogah ga učenec ni izbral (ne šteje nikamor), sicer šteje 0 točk tudi pri temi.
-      if (raw === undefined || raw === null) {
-        if (scope.choice) continue;
-      } else if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw > p.points) return { error: `Neveljavne točke pri ${key}.` };
       const got = raw ?? 0;
       points += got;
       if (raw !== undefined && raw !== null) parts.push({ key, got, max: p.points });
@@ -43,7 +51,7 @@ export function gradeSim(paperId, paper, pola, given) {
   const topics = [...byTopic.values()]
     .map((r) => ({ ...r, name: r.id ? getTopic(r.id)?.name || "" : "" }))
     .sort((a, b) => !a.id - !b.id || a.got / a.max - b.got / b.max || b.max - a.max);
-  return { points, maxPoints: scope.maxPoints, percent: Math.round((100 * points) / scope.maxPoints), topics, parts };
+  return { points, maxPoints: scope.maxPoints, percent: Math.round((100 * points) / scope.maxPoints), topics, parts, open };
 }
 
 // Zadnji rezultati poskusnih pol za izpit in predmet (stran »NPZ in matura«).
@@ -66,7 +74,7 @@ const weakOf = (topics = []) =>
 
 export function mountPoskusnaPola(app, store, { loadStudent }) {
   const db = store.db;
-  // Telo: { paper, pola (številka izpitne pole ali null), points: { "1-A3b": 2, … }, seconds }.
+  // Telo: { paper, pola (številka izpitne pole ali null), points: { "1-A3b": 2, … }, izbira?: ["B1", "B3"], seconds }.
   app.post("/api/students/:id/exam-sim", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
@@ -76,7 +84,7 @@ export function mountPoskusnaPola(app, store, { loadStudent }) {
     const pola = req.body?.pola === null || req.body?.pola === undefined ? null : Number(req.body.pola);
     const given = req.body?.points;
     if (!given || typeof given !== "object" || Array.isArray(given) || Object.keys(given).length > 200) return res.status(400).json({ error: "Manjkajo točke." });
-    const r = gradeSim(id, paper, pola, given);
+    const r = gradeSim(id, paper, pola, given, req.body?.izbira);
     if (!r) return res.status(400).json({ error: "Ta pola nima te izpitne pole." });
     if (r.error) return res.status(400).json({ error: r.error });
     const today = db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE student_id = ? AND kind = 'pola' AND date(created_at) = date('now')").get(s.id).n;
@@ -93,6 +101,6 @@ export function mountPoskusnaPola(app, store, { loadStudent }) {
       perTopic.set(topicId, (perTopic.get(topicId) || 0) + 1);
       recordSkill(db, s.id, { source: "paper", topicId, n: 1, wrong: 2 * p.got < p.max ? 1 : 0 });
     }
-    res.json({ points: r.points, maxPoints: r.maxPoints, percent: r.percent, topics: r.topics, weak: weakOf(r.topics) });
+    res.json({ points: r.points, maxPoints: r.maxPoints, percent: r.percent, topics: r.topics, weak: weakOf(r.topics), open: r.open });
   });
 }

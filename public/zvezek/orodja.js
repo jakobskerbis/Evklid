@@ -8,6 +8,8 @@ const KLJUC = "evklid.zvezek.orodja";
 const LASO_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M7 16.93c.96.43 1.96.74 2.99.91"/><path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2"/><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z"/></svg>`;
 // Šestilo (Lucide »drafting-compass«) in kotomer: nista v naboru aplikacije, lastni risbi v istem slogu.
 // E-papir (j 3. 12. 2026): e-bralnik (Lucide »tablet« s črtami besedila).
+// plasti (ideja 49): lucide »layers«
+const PLAST_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m2 12 9.17 4.17a2 2 0 0 0 1.66 0L22 12" stroke-dasharray="2 2.5"/><path d="m2 17 9.17 4.17a2 2 0 0 0 1.66 0L22 17"/></svg>`;
 const EPAPIR_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`;
 // Radirka (funkcija 2): briši le del poteze (črta s presledkom pod krogom radirke).
 const DEL_IKONA = `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2-3 4-4 6-4"/><path d="M16 12c2 0 4 1 6 4"/><circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/></svg>`;
@@ -58,9 +60,10 @@ function preberi() {
 }
 
 // el: orodja in barve; elZ: razveljavi in ponovi (v glavi, da vrstica orodij na telefonu ostane v eni vrsti).
-export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null, elementi = null }) {
+export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi, obPonovi, obRavnilo, obSestilo = () => false, obKotomer = () => false, obOrodje = () => {}, obEvklid = () => false, obSvincnik = null, laso = true, nastavitve = null, epapir = null, okence = null, obKapalka = null, povecava = null, lekcija = null, papir = null, elementi = null }) {
   const st = preberi();
   let ravnilo = false, sestilo = false, kotomer = false;
+  let brezSvincnika = false; // plast »svinčnik« skrita (ideja 49); ne zapomni se
   let skrito = false; // Evklidovi zapisi skriti (samopreverjanje); ne zapomni se, ob odprtju so vidni
   const shrani = () => {
     try {
@@ -83,6 +86,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
         ${gumb("data-ravnilo", icon("ruler"), t("zv.ruler"))}
         ${gumb("data-sestilo", SESTILO_IKONA, t("zv.compass"))}
         ${gumb("data-kotomer", KOTOMER_IKONA, t("zv.protractor"))}
+        ${obSvincnik ? gumb("data-plast-svincnik", PLAST_IKONA, t("zv.hidePencil")) : ""}
         ${povecava ? gumb("data-povecava", icon("zoom-in"), t("zv.zoomWin")) : ""}
         ${lekcija ? gumb("data-lekcija", icon("graduation-cap"), t("zv.lesson")) : ""}
         ${elementi ? gumb('data-elementi aria-haspopup="dialog"', ELEMENTI_IKONA, t("zv.elements")) : ""}
@@ -142,8 +146,10 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     el.querySelector("[data-epapir]")?.setAttribute("aria-pressed", String(!!epapir?.je()));
     el.querySelector("[data-sestilo]")?.setAttribute("aria-pressed", String(sestilo));
     el.querySelector("[data-kotomer]")?.setAttribute("aria-pressed", String(kotomer));
+    const plast = el.querySelector("[data-plast-svincnik]");
+    if (plast) (plast.setAttribute("aria-pressed", String(brezSvincnika)), (plast.title = t(brezSvincnika ? "zv.showPencil" : "zv.hidePencil")));
     // gumb okenca je razkritje (aria-expanded); prižgan pripomoček pokaže le barva
-    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer || !!povecava?.je());
+    el.querySelector("[data-prip]")?.classList.toggle("zv-vklopljen", ravnilo || sestilo || kotomer || brezSvincnika || !!povecava?.je());
     const ev = el.querySelector("[data-evklid]");
     if (ev) {
       // stalno ime gumba, stanje v aria-pressed (vzorec preklopnega gumba); namig pove, kaj naredi dotik
@@ -177,7 +183,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     if (da) odpriPrip(false);
   };
   // Telefon: ravnilo, šestilo in kotomer pod enim gumbom (okence kot pri barvah).
-  // 800–1023 px: slog je v vrstici, okence pripomočkov se odpre pod svojim gumbom (ne ob desnem robu kot na telefonu)
+  // 800–1099 px: slog je v vrstici, okence pripomočkov se odpre pod svojim gumbom (ne ob desnem robu kot na telefonu)
   const odpriPrip = (da) => {
     el.classList.toggle("zv-prip-odprt", da);
     const g = el.querySelector("[data-prip]");
@@ -243,6 +249,7 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     else if (b.hasAttribute("data-sestilo")) (sestilo = obSestilo()), zapriPrip(b);
     else if (b.hasAttribute("data-kotomer")) (kotomer = obKotomer()), zapriPrip(b);
     else if (b.hasAttribute("data-evklid")) skrito = obEvklid(!skrito);
+    else if (b.hasAttribute("data-plast-svincnik")) (brezSvincnika = obSvincnik(!brezSvincnika)), zapriPrip(b);
     else if (b.hasAttribute("data-nastavitve")) {
       // Nastavitve zvezka (j 5. 12. 2026: pisanje s prstom ali pisalom): okence; »Slog« se zapre, fokus se po okencu
       // vrne na gumb »Slog« (na ozkem zaslonu je gumb v njem)
@@ -375,6 +382,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
   return {
     // debelina z drsnika: še najbližji gumb (d), da jo starejša aplikacija nariše podobno
     nastavitve: () => ({ orodje: st.orodje, barva: st.barva, debelina: sir() ? (sir() >= (DEBELINE[st.orodje][0] + DEBELINE[st.orodje][1]) / 2 ? 1 : 0) : deb(), sirina: sir(), vrsta: st.vrsta, radirkaDel: st.radirkaDel, radirkaV: st.radirkaV, radirkaOzn: st.radirkaOzn }),
+    // nastavitve peresa ne glede na izbrano orodje (besedilo v pisavi, ideja 50: označevalnik ali trak nista pero)
+    nastavitvePeresa: () => {
+      const w = st.sirina?.pero || null;
+      return { barva: st.barva, debelina: w ? (w >= (DEBELINE.pero[0] + DEBELINE.pero[1]) / 2 ? 1 : 0) : st.debelina, sirina: w, vrsta: st.vrsta };
+    },
     zgodovina(lahkoR, lahkoP) {
       const r = elZ.querySelector("[data-razveljavi]");
       const p = elZ.querySelector("[data-ponovi]");
@@ -394,6 +406,11 @@ export function ustvariOrodja(el, elZ, { t, icon, esc, samoBranje, obRazveljavi,
     pokaziEvklida() {
       if (!skrito) return;
       skrito = obEvklid(false);
+      osvezi();
+    },
+    // Nova poteza s svinčnikom je plast spet pokazala (ideja 49).
+    pokaziSvincnik() {
+      brezSvincnika = false;
       osvezi();
     },
     // Po vstavljenem predmetu nazaj na pero (učenec piše naprej).

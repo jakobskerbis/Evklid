@@ -334,7 +334,7 @@ Pri kovancih iz primera 1: korak spremeni $g$ za $-2$, $0$ ali $+2$; začetek $g
 
 Parnost je ostanek pri deljenju z $2$. Včasih ta ne zadošča in pomaga ostanek pri deljenju s $3$ ali $4$. Primer: tablo $10 \times 10$ bi radi pokrili s ploščicami $1 \times 4$. Šahovsko barvanje tu ne pomaga, ker ploščica pokrije dve temni in dve beli polji. Pomaga pa barvanje s štirimi barvami po diagonalah (barva polja je ostanek vsote $r + s$ pri deljenju s $4$, kjer sta $r$ in $s$ številki vrstice in stolpca). Vsaka ploščica pokrije po eno polje vsake barve, polj posameznih barv na tabli pa ni enako. To boš podrobneje spoznal pri deljivosti in ostankih.
 
-Sorodno orodje je **monovarianta**: količina, ki se pri vsakem koraku samo poveča (ali samo zmanjša). Z njo dokažeš, da se postopek nekoč ustavi.
+Sorodno orodje je **monovarianta**: količina, ki se pri vsakem koraku samo poveča (ali samo zmanjša). Če ima samo cele vrednosti in ne more čez neko mejo (npr. pada, a nikoli ni negativna), se postopek nekoč ustavi.
 
 ## Preveri se
 
@@ -354,9 +354,9 @@ Sorodno orodje je **monovarianta**: količina, ki se pri vsakem koraku samo pove
 ~ Parnost vsote je odvisna le od števila lihih sumandov, ne od velikosti števil.
 > Vsota je liha natanko takrat, ko ima liho število lihih sumandov. Pet je liho število.
 
-? Pri tabli z nekaj izrezanimi polji šahovsko barvanje pokaže $31$ temnih in $31$ belih polj. Kaj sledi?
+? Iz table $8 \times 9$ je izrezanih $10$ polj. Šahovsko barvanje pokaže, da je ostalo $31$ temnih in $31$ belih polj. Kaj sledi?
 - Pokritje z dominami gotovo obstaja.
-~ Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš.
+~ Enako število polj obeh barv je le pogoj. Polja so lahko razporejena tako, da domin vseeno ne položiš, npr. če sta izrezani obe polji ob kotnem polju, kotno polje pa ostane: nima več soseda.
 - Pokritje z dominami ni mogoče.
 ~ Barvanje prepove pokritje le, če je polj ene barve več kot polj druge. Tu ne prepove ničesar.
 + Barvanje ne odloči; pokritje moramo pokazati ali najti drug razlog, da ga ni.

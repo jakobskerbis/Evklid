@@ -3,6 +3,7 @@
 import { NAMES, g, makeRng } from "../rng.js";
 import { roundHalfUp, fmt } from "../check.js";
 import { tx } from "./mat.js";
+import { sz } from "./tek-util.js";
 
 const GZ = 9.81; // težni pospešek
 const G_TEX = "9{,}81";
@@ -663,8 +664,8 @@ export const DODATNE_FIZ_SS = [
       const n = ime(r);
       const PAR = [
         { what: "lesen zaboj", acc: "lesen zaboj", on: "lesenih tleh", kl: 0.5, kt: 0.3 },
-        { what: "kovinska omara", acc: "kovinsko omaro", on: "betonskih tleh", kl: 0.6, kt: 0.45 },
-        { what: "kartonska škatla", acc: "kartonsko škatlo", on: "linoleju", kl: 0.4, kt: 0.3 },
+        { what: "kovinska omara", acc: "kovinsko omaro", on: "betonskih tleh", kl: 0.6, kt: 0.45, z: true },
+        { what: "kartonska škatla", acc: "kartonsko škatlo", on: "linoleju", kl: 0.4, kt: 0.3, z: true },
         { what: "zaboj s knjigami", acc: "zaboj s knjigami", on: "parketu", kl: 0.45, kt: 0.35 },
         { what: "pralni stroj", acc: "pralni stroj", on: "keramičnih ploščicah", kl: 0.55, kt: 0.4 },
       ];
@@ -675,7 +676,7 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.5) {
           const F = P.kt * Fg;
           return T(
-            `${P.acc[0].toUpperCase() + P.acc.slice(1)} z maso $${m}\\ \\mathrm{kg}$ potiskamo po ${P.on} s stalno hitrostjo. Koeficient trenja je $${tx(P.kt)}$. S kolikšno vodoravno silo ga potiskamo? Zaokroži na celo število.`,
+            `${P.acc[0].toUpperCase() + P.acc.slice(1)} z maso $${m}\\ \\mathrm{kg}$ potiskamo po ${P.on} s stalno hitrostjo. Koeficient trenja je $${tx(P.kt)}$. S kolikšno vodoravno silo ${P.z ? "jo" : "ga"} potiskamo? Zaokroži na celo število.`,
             num(F, "N", 0, [M(P.kt * m, "Sila trenja je sorazmerna sili podlage (teži), ne masi; pomnoži še z $g$."), M(Fg, "Pri stalni hitrosti je potisna sila enaka sili trenja, ne teži.")]),
             "Pri stalni hitrosti je vsota sil nič, zato je potisna sila enaka sili trenja.",
             [dat("m", m, "kg"), `k_{tr} = ${tx(P.kt)}`, K.g],
@@ -703,13 +704,13 @@ export const DODATNE_FIZ_SS = [
           const Fmax = P.kl * Fg;
           const F = r.int(Math.ceil(0.25 * Fmax), Math.floor(0.9 * Fmax));
           return T(
-            `${n} z vodoravno silo $${F}\\ \\mathrm{N}$ potiska ${P.acc} z maso $${m}\\ \\mathrm{kg}$ po ${P.on}, a se ta ne premakne. Koeficient lepenja je $${tx(P.kl)}$. Kolikšna je sila lepenja na zaboj?`,
+            `${n} z vodoravno silo $${F}\\ \\mathrm{N}$ potiska ${P.acc} z maso $${m}\\ \\mathrm{kg}$ po ${P.on}, a se ta ne premakne. Koeficient lepenja je $${tx(P.kl)}$. Kolikšna je sila lepenja na predmet?`,
             num(F, "N", null, [M(Fmax, "To je največja možna sila lepenja; dejanska je le tolikšna, da uravnovesi potisno silo."), M(P.kt * Fg, "Telo miruje, zato ne gre za trenje pri drsenju.")], { tolerance: 1e-9 }),
-            "Najprej izračunaj največjo možno silo lepenja in jo primerjaj s potisno silo. Ker zaboj miruje, je vsota sil nič.",
+            "Najprej izračunaj največjo možno silo lepenja in jo primerjaj s potisno silo. Ker predmet miruje, je vsota sil nič.",
             [dat("F", F, "N"), dat("m", m, "kg"), `k_l = ${tx(P.kl)}`, K.g],
             ["F_l"],
             ["F_{l,max} = k_l\\, m g", "F_l = F \\ \\text{(če } F < F_{l,max})"],
-            [`$F_{l,max} = ${tx(P.kl)} \\cdot ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Fmax, 1, "N")}$`, `$F = ${qty(F, "N")} < F_{l,max}$, zato zaboj miruje.`, `Vsota sil je nič: $F_l = F = ${qty(F, "N")}$`],
+            [`$F_{l,max} = ${tx(P.kl)} \\cdot ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Fmax, 1, "N")}$`, `$F = ${qty(F, "N")} < F_{l,max}$, zato predmet miruje.`, `Vsota sil je nič: $F_l = F = ${qty(F, "N")}$`],
           );
         }
         if (kind === "pospesek") {
@@ -829,18 +830,18 @@ export const DODATNE_FIZ_SS = [
       if (level === 2) {
         const kind = r.pick(["odboj", "zaviranje", "brca"]);
         if (kind === "odboj") {
-          const [what, m] = r.pick([
+          const [what, m, nanjo = "nanjo"] = r.pick([
             ["Košarkarska žoga", r.dec(0.58, 0.62, 2)],
             ["Teniška žogica", r.dec(0.056, 0.059, 3)],
             ["Gumijasta žoga", r.dec(0.1, 0.3, 2)],
-            ["Hokejski plošček", r.dec(0.16, 0.17, 3)],
+            ["Hokejski plošček", r.dec(0.16, 0.17, 3), "nanj"],
             ["Odbojkarska žoga", r.dec(0.26, 0.28, 2)],
           ]);
           const v = r.int(5, 25);
           const tms = r.int(5, 40);
           const F = (2 * m * v) / (tms / 1000);
           return T(
-            `${what} z maso $${qty(tx(m), "kg")}$ prileti pravokotno na steno s hitrostjo $${v}\\ \\mathrm{m/s}$ in se odbije z enako veliko hitrostjo. Stik traja $${tms}\\ \\mathrm{ms}$. Kolikšna je povprečna sila stene na žogo? Zaokroži na celo število.`,
+            `${what} z maso $${qty(tx(m), "kg")}$ prileti pravokotno na steno s hitrostjo $${v}\\ \\mathrm{m/s}$ in se odbije z enako veliko hitrostjo. Stik traja $${tms}\\ \\mathrm{ms}$. S kolikšno povprečno silo deluje stena ${nanjo}? Zaokroži na celo število.`,
             num(F, "N", 0, [M((m * v) / (tms / 1000), "Hitrost se obrne, zato je sprememba gibalne količine $2mv$, ne $mv$."), M(0, "Velikost hitrosti je enaka, a smer se obrne – sprememba gibalne količine ni nič.")]),
             "Izrek o gibalni količini: $F \\Delta t = \\Delta G$. Pazi: hitrost spremeni smer.",
             [dat("m", tx(m), "kg"), dat("v", v, "m/s"), dat("\\Delta t", tms, "ms")],
@@ -2500,7 +2501,7 @@ export const DODATNE_FIZ_SS = [
           const T0 = r.dec(0.8, 4, 1);
           const l = (GZ * T0 * T0) / (4 * Math.PI * Math.PI) * 100;
           return T(
-            `Kako dolgo mora biti matematično nihalo, da je njegov nihajni čas $${qty(tx(T0), "s")}$? Rezultat zapiši v cm in zaokroži na eno decimalko.`,
+            `Kako dolgo mora biti matematično nihalo, da je njegov nihajni čas pri majhnih odmikih $${qty(tx(T0), "s")}$? Rezultat zapiši v cm in zaokroži na eno decimalko.`,
             num(l, "cm", 1, [M((GZ * T0) / (4 * Math.PI * Math.PI) * 100, "Nihajni čas je treba kvadrirati."), M((GZ * T0 * T0) / (2 * Math.PI) * 100, "Ko kvadriraš $2\\pi$, dobiš $4\\pi^2$."), M(l / 100, "Rezultat pretvori v centimetre.")]),
             "Enačbo za nihajni čas kvadriraj in izrazi dolžino.",
             [dat("t_0", tx(T0), "s"), K.g],
@@ -2532,7 +2533,7 @@ export const DODATNE_FIZ_SS = [
         ]);
         const T0 = 2 * Math.PI * Math.sqrt(lcm / 100 / P.g);
         return T(
-          `Kolikšen bi bil nihajni čas nihala z dolžino $${lcm}\\ \\mathrm{cm}$ ${P.name}, kjer je težni pospešek $${P.gt}\\ \\mathrm{m/s^2}$? Zaokroži na dve decimalki.`,
+          `Kolikšen bi bil pri majhnih odmikih nihajni čas nihala z dolžino $${lcm}\\ \\mathrm{cm}$ ${P.name}, kjer je težni pospešek $${P.gt}\\ \\mathrm{m/s^2}$? Zaokroži na dve decimalki.`,
           num(T0, "s", 2, [M(2 * Math.PI * Math.sqrt(lcm / 100 / GZ), "Uporabi težni pospešek na drugem nebesnem telesu, ne na Zemlji."), M(2 * Math.PI * Math.sqrt(lcm / P.g), "Dolžino pretvori v metre.")]),
           "Dolžino pretvori v metre in uporabi formulo za matematično nihalo s pravim težnim pospeškom.",
           [dat("l", lcm, "cm"), dat("g", P.gt, "m/s^2")],
@@ -2636,7 +2637,7 @@ export const DODATNE_FIZ_SS = [
           const l = crest ? d : 2 * d;
           const c = (l * N) / t;
           return T(
-            `${n} na pomolu opazuje valove: razdalja med ${crest ? "sosednjima grebenoma" : "grebenom in sosednjo dolino"} je $${qty(tx(d), "m")}$, mimo stebra pa v $${t}\\ \\mathrm{s}$ pride $${N}$ grebenov. Kolikšna je hitrost valov? Zaokroži na dve decimalki.`,
+            `${n} na pomolu opazuje valove: razdalja med ${crest ? "sosednjima grebenoma" : "grebenom in sosednjo dolino"} je $${qty(tx(d), "m")}$, mimo stebra pa v $${t}\\ \\mathrm{s}$ ${N === 4 ? "gredo" : "gre"} $${N}$ ${N === 4 ? "celi valovi" : "celih valov"}. Kolikšna je hitrost valov? Zaokroži na dve decimalki.`,
             num(c, "m/s", 2, crest ? [M((d * t) / N, "Frekvenca je število valov na časovno enoto: $\\nu = N/t$."), M((d / 2) * (N / t), "Razdalja med sosednjima grebenoma je cela valovna dolžina.")] : [M((d * N) / t, "Razdalja med grebenom in dolino je polovica valovne dolžine."), M((2 * d * t) / N, "Frekvenca je $\\nu = N/t$.")]),
             "Iz opisa najprej določi valovno dolžino in frekvenco, nato hitrost.",
             [dat(crest ? "d_{greben-greben}" : "d_{greben-dolina}", tx(d), "m"), `N = ${N}`, dat("t", t, "s")],
@@ -2651,7 +2652,7 @@ export const DODATNE_FIZ_SS = [
         const l = (2 * L) / k;
         const nu = c / l;
         return T(
-          `Struna dolžine $${qty(tx(L), "m")}$ je vpeta na obeh koncih. Na njej nastane stoječe valovanje s $${k}$ ${k === 1 ? "hrbtom" : "hrbti"}. Hitrost valovanja na struni je $${c}\\ \\mathrm{m/s}$. Kolikšna je frekvenca nihanja? Zaokroži na eno decimalko.`,
+          `Struna dolžine $${qty(tx(L), "m")}$ je vpeta na obeh koncih. Na njej nastane stoječe valovanje ${sz(k)} $${k}$ ${k === 1 ? "hrbtom" : k === 2 ? "hrbtoma" : "hrbti"}. Hitrost valovanja na struni je $${c}\\ \\mathrm{m/s}$. Kolikšna je frekvenca nihanja? Zaokroži na eno decimalko.`,
           num(nu, "Hz", 1, [M((c * k) / L, "Med sosednjima vozloma je polovica valovne dolžine, zato je $\\lambda = 2L/k$."), M((c * k) / (4 * L), "Na struni, vpeti na obeh koncih, je $L = k\\lambda/2$.")]),
           "Med sosednjima vozloma je pol valovne dolžine. Najprej izrazi $\\lambda$ z dolžino strune.",
           [dat("L", tx(L), "m"), `k = ${k}`, dat("c", c, "m/s")],
@@ -2849,7 +2850,7 @@ export const DODATNE_FIZ_SS = [
         const toward = r.next() < 0.5;
         const nup = toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK);
         return T(
-          `${S.what} se s hitrostjo $${v}\\ \\mathrm{m/s}$ ${toward ? "približuje" : "oddaljuje od"} opazovalcu, ki stoji ob cesti. Njegova ${S.sound} oddaja zvok s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši opazovalec? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
+          `${S.what} se s hitrostjo $${v}\\ \\mathrm{m/s}$ ${toward ? "približuje opazovalcu" : "oddaljuje od opazovalca"}, ki stoji ob ${S.what === "Vlak" ? "progi" : "cesti"}. Njegova ${S.sound} oddaja zvok s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši opazovalec? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
           num(nup, "Hz", 0, [M(toward ? nu / (1 + v / C_ZVOK) : nu / (1 - v / C_ZVOK), toward ? "Ko se izvor približuje, sliši opazovalec višjo frekvenco." : "Ko se izvor oddaljuje, sliši opazovalec nižjo frekvenco."), M(toward ? nu * (1 + v / C_ZVOK) : nu * (1 - v / C_ZVOK), "To je formula za gibajočega se opazovalca; tu se giblje izvor.")]),
           "Giblje se izvor, opazovalec miruje. Pri približevanju se valovne dolžine skrajšajo, frekvenca naraste.",
           [dat("\\nu", nu, "Hz"), dat("v", v, "m/s"), cz],
@@ -2865,7 +2866,7 @@ export const DODATNE_FIZ_SS = [
           const toward = r.next() < 0.5;
           const nup = toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK);
           return T(
-            `${S.what} vozi s hitrostjo $${vk}\\ \\mathrm{km/h}$ in ${toward ? "se približuje" : "se že oddaljuje od"} križišča, kjer stoji ${n}. ${S.sound[0].toUpperCase() + S.sound.slice(1)} oddaja $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši ${n}? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
+            `${S.what} vozi s hitrostjo $${vk}\\ \\mathrm{km/h}$ in ${toward ? "se približuje križišču" : "se že oddaljuje od križišča"}, kjer stoji ${n}. ${S.sound[0].toUpperCase() + S.sound.slice(1)} oddaja $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši ${n}? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
             num(nup, "Hz", 0, [M(toward ? nu / (1 - vk / C_ZVOK) : nu / (1 + vk / C_ZVOK), "Hitrost pretvori v m/s."), M(toward ? nu / (1 + v / C_ZVOK) : nu / (1 - v / C_ZVOK), "Preveri predznak: pri približevanju je frekvenca višja, pri oddaljevanju nižja.")]),
             "Hitrost izvora pretvori v m/s, nato uporabi Dopplerjevo formulo za gibajoči se izvor.",
             [dat("v", vk, "km/h"), dat("\\nu", nu, "Hz"), cz],
@@ -2877,7 +2878,7 @@ export const DODATNE_FIZ_SS = [
         const toward = r.next() < 0.5;
         const nup = nu * (1 + ((toward ? 1 : -1) * v) / C_ZVOK);
         return T(
-          `${n} se pelje z avtom s hitrostjo $${vk}\\ \\mathrm{km/h}$ ${toward ? "proti mirujočemu" : "stran od mirujočega"} zvonika, katerega zvon zveni s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši ${n}? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
+          `${n} se pelje z avtom s hitrostjo $${vk}\\ \\mathrm{km/h}$ ${toward ? "proti mirujočemu zvoniku" : "stran od mirujočega zvonika"}, katerega zvon zveni s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši ${n}? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
           num(nup, "Hz", 0, [M(toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK), "To je formula za gibajoči se izvor; tu se giblje opazovalec."), M(nu * (1 + ((toward ? 1 : -1) * vk) / C_ZVOK), "Hitrost pretvori v m/s.")]),
           "Giblje se opazovalec, izvor miruje. Opazovalec v sekundi sreča več (ali manj) valov.",
           [dat("v", vk, "km/h"), dat("\\nu", nu, "Hz"), cz],
@@ -2922,7 +2923,7 @@ export const DODATNE_FIZ_SS = [
       const who = r.pick(["Netopir leti", "Dron z ultrazvočnim senzorjem leti", "Avto s parkirnim senzorjem pelje"]);
       return T(
         `${who} s hitrostjo $${qty(tx(v), "m/s")}$ proti steni in oddaja ultrazvok s frekvenco $${nb / 1000}\\ \\mathrm{kHz}$. Kolikšno frekvenco ima odbiti zvok, ki ga zazna sam? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Rezultat zapiši v Hz in zaokroži na celo število.`,
-        num(nr, "Hz", 0, [M(nb / (1 - v / C_ZVOK), "Upoštevaj dva Dopplerjeva pojava: stena »sliši« premaknjeno frekvenco, netopir pa se ji kot opazovalec še približuje."), M(nb * (1 + v / C_ZVOK), "Upoštevaj oba pojava – najprej se giblje izvor, nato opazovalec.")]),
+        num(nr, "Hz", 0, [M(nb / (1 - v / C_ZVOK), "Upoštevaj dva Dopplerjeva pojava: stena »sliši« premaknjeno frekvenco, oddajnik pa se ji kot opazovalec odbitega zvoka še približuje."), M(nb * (1 + v / C_ZVOK), "Upoštevaj oba pojava – najprej se giblje izvor, nato opazovalec.")]),
         "Stena kot mirujoči opazovalec prejme frekvenco gibajočega izvora; odbiti zvok nato prestreže gibajoči se opazovalec.",
         [dat("v", tx(v), "m/s"), dat("\\nu", nb / 1000, "kHz"), cz],
         ["\\nu''"],
@@ -4234,7 +4235,7 @@ export const DODATNE_FIZ_SS = [
           const l = r.dec(1.5, 3, 1);
           const t0 = 2 * Math.PI * Math.sqrt(l / GZ);
           return T(
-            `${nm} potiska prijatelja na gugalnici z vrvmi dolžine $${qty(tx(l), "m")}$. Na koliko sekund mora potiskati, da gugalnico poganja v resonanci z enim potiskom na nihaj? Gugalnico obravnavaj kot matematično nihalo. Zaokroži na dve decimalki.`,
+            `${nm} potiska prijatelja na gugalnici z vrvmi dolžine $${qty(tx(l), "m")}$. Na koliko sekund mora potiskati, da gugalnico poganja v resonanci z enim potiskom na nihaj? Gugalnico obravnavaj kot matematično nihalo z majhnimi odmiki. Zaokroži na dve decimalki.`,
             num(t0, "s", 2, [M(t0 / 2, "En nihaj je gibanje tja in nazaj; potiskaš enkrat na cel nihaj."), M(1 / t0, "To je frekvenca; vprašanje sprašuje po času med potiski."), M(2 * Math.PI * Math.sqrt(GZ / l), "Pod korenom je $l/g$, ne $g/l$.")]),
             "V resonanci je frekvenca potiskanja enaka lastni frekvenci gugalnice, torej je čas med potiski enak njenemu nihajnemu času.",
             [dat("l", tx(l), "m"), K.g],
@@ -4248,7 +4249,7 @@ export const DODATNE_FIZ_SS = [
           const a0 = r.int(4, 12) * 2;
           const o = (x) => `${plain(x, 2)} s`;
           return T(
-            `${nm} meri nihajni čas dušenega nihala. Ko je amplituda $${a0}\\ \\mathrm{cm}$, je nihajni čas $${qty(tx(t0), "s")}$. Kolikšen je nihajni čas, ko amplituda zaradi dušenja pade na $${a0 / 2}\\ \\mathrm{cm}$?`,
+            `${nm} meri nihajni čas šibko dušenega nihala. Ko je amplituda $${a0}\\ \\mathrm{cm}$, je nihajni čas $${qty(tx(t0), "s")}$. Kolikšen je nihajni čas, ko amplituda zaradi dušenja pade na $${a0 / 2}\\ \\mathrm{cm}$?`,
             choice(r, `Približno ${o(t0)}`, [
               [`Približno ${o(t0 / 2)}`, "Nihajni čas harmoničnega nihala ni odvisen od amplitude; dušeno nihalo niha z manjšim odmikom, a skoraj v istem ritmu."],
               [`Približno ${o(t0 * 2)}`, "Ko amplituda pada, se nihanje ne upočasni; nihajni čas ostane skoraj enak."],
@@ -4271,7 +4272,7 @@ export const DODATNE_FIZ_SS = [
             [o(W - W / f ** 2), "To je energija, ki se je spremenila v toploto; vprašanje sprašuje, koliko je ostane."],
             [o(W / f ** 3), "Energija nihala je $\\frac{1}{2} k x_0^2$: amplituda je na kvadrat, ne na tretjo potenco."],
           ]),
-          "Zapiši energijo nihala z amplitudo in pomisli, kaj se zgodi, ko amplitudo deliš s $" + f + "$.",
+          "Zapiši energijo nihala z amplitudo in pomisli, kaj se zgodi, ko amplitudo deliš " + sz(f) + " $" + f + "$.",
           [dat("W", tx(W), "J"), `x_0' = x_0 / ${f}`],
           ["W'"],
           ["W = \\dfrac{1}{2} k x_0^2", "\\dfrac{W'}{W} = \\left(\\dfrac{x_0'}{x_0}\\right)^2"],
@@ -5390,7 +5391,7 @@ export const DODATNE_FIZ_SS = [
           const dT = dt / N;
           return T(
             `${nm} z ročno štoparico izmeri čas $${N}$ nihajev nihala: $t = (${tx(t, 1)} \\pm ${tx(dt)})\\ \\mathrm{s}$. Kolikšna je absolutna napaka nihajnega časa $T = t/${N}$? Zaokroži na tri decimalke.`,
-            num(dT, "s", 3, [M(dt, `Napaka se razdeli na vse nihaje: deli jo s ${N}.`), M(dt * N, "Napako deliš s številom nihajev, ne množiš."), M(t / N, "To je nihajni čas, ne njegova napaka.")]),
+            num(dT, "s", 3, [M(dt, `Napaka se razdeli na vse nihaje: deli jo ${sz(N)} ${N}.`), M(dt * N, "Napako deliš s številom nihajev, ne množiš."), M(t / N, "To je nihajni čas, ne njegova napaka.")]),
             "Število nihajev je natančno; z njim deliš čas in tudi njegovo napako.",
             [dat("t", tx(t, 1), "s"), dat("\\Delta t", tx(dt), "s"), `N = ${N}`],
             ["\\Delta T"],
@@ -5443,7 +5444,7 @@ export const DODATNE_FIZ_SS = [
         const rel = (dt / t) * 100;
         return T(
           `${nm} izmeri čas $${N}$ nihajev $t = (${tx(t, 1)} \\pm ${tx(dt)})\\ \\mathrm{s}$ in iz njega izračuna nihajni čas $T = t/${N}$. Kolikšna je relativna napaka nihajnega časa v odstotkih? Zaokroži na dve decimalki.`,
-          num(rel, "%", 2, [M((dt / N / t) * 100, `Napako $\\Delta T = \\Delta t/${N}$ deli z nihajnim časom $T$, ne s celim časom $t$.`), M((dt / (t / N)) * 100, `Pri $\\Delta T$ deli tudi napako s ${N}.`), M(dt / t, "Količnik pretvori v odstotke.")]),
+          num(rel, "%", 2, [M((dt / N / t) * 100, `Napako $\\Delta T = \\Delta t/${N}$ deli z nihajnim časom $T$, ne s celim časom $t$.`), M((dt / (t / N)) * 100, `Pri $\\Delta T$ deli tudi napako ${sz(N)} ${N}.`), M(dt / t, "Količnik pretvori v odstotke.")]),
           "Izračunaj $T$ in $\\Delta T$; obe deliš z istim natančnim številom nihajev.",
           [dat("t", tx(t, 1), "s"), dat("\\Delta t", tx(dt), "s"), `N = ${N}`],
           ["\\delta_T"],
@@ -5480,7 +5481,7 @@ export const DODATNE_FIZ_SS = [
           wrong: [["Ker se nihalo po desetih nihajih ustavi.", "Število nihajev izbereš ti; nihalo niha še dolgo."], ["Ker je nihajni čas pri več nihajih daljši.", "Nihajni čas je za vsak nihaj enak."], ["Da je relativna napaka dolžine manjša.", "Število nihajev ne vpliva na meritev dolžine."]],
         },
         {
-          q: "Dolžino nihala je meril do vrha kroglice, ne do središča. Kako bo videti premica na grafu $T^2(l)$?",
+          q: `Dolžino nihala je ${g(nm, "meril", "merila")} do vrha kroglice, ne do središča. Kako bo videti premica na grafu $T^2(l)$?`,
           ok: "Sekala bo navpično os nad izhodiščem; naklon in s tem $g$ ostaneta pravilna.",
           wrong: [["Šla bo skozi izhodišče, a bo imela večji naklon.", "Vse dolžine so prekratke za isti polmer: premica se premakne, naklon se ne spremeni."], ["Točke ne bodo več ležale na premici.", "Zveza $T^2 = k(l + r)$ je še vedno linearna."], ["Izračunani $g$ bo dvakrat prevelik.", "Naklon ostane $4\\pi^2/g$; sistematična napaka premakne le presečišče."]],
         },
@@ -5496,6 +5497,1918 @@ export const DODATNE_FIZ_SS = [
         },
       ]);
       return T(`${nm} piše poročilo o merjenju $g$ z nihalom. ${Q.q}`, choice(r, Q.ok, Q.wrong), "Spomni se pravil za graf in sedmih delov poročila: namen, pripomočki, potek, tabela, graf, izračun z napako, sklep.", ["\\text{meritev} = g \\text{ z nitnim nihalom}"], ["\\text{pravilen odgovor}"], ["T^2 = \\dfrac{4\\pi^2}{g}\\, l"], [`Pravilno: ${Q.ok}`, "Graf: spreminjana količina vodoravno, merjena navpično; naklon iz dveh točk na premici; sklep primerja rezultat s pričakovanim."]);
+    },
+  },
+  {
+    // Kinetična teorija plinov (lekcija FIZ-SS-2/kineticna-teorija-plinov): kilomoli, N_A = 6,02·10²⁶ kmol⁻¹,
+    // R = 8,31·10³ J/(kmol K), k = 1,38·10⁻²³ J/K, A + Q = ΔW_n z A = −pΔV. Točke 3–6 lekcije so višja raven (2. in 3. stopnja).
+    id: "dod-fiz-ss-kineticna-teorija",
+    topics: ["FIZ-SS-2/kineticna-teorija-plinov"],
+    gen(level, r0) {
+      // T = t + 273 K ali t + 273,15 K: obe računanji sta pravilni (meritev K-08).
+      const seme = r0.int(0, 2147483646);
+      return obaKelvina((KEL) => {
+        const r = makeRng(seme);
+        const NA = 6.02e26;
+        const RK = 8.31e3;
+        const KB = 1.38e-23;
+        const cNA = "N_A = 6{,}02 \\cdot 10^{26}\\ \\mathrm{kmol^{-1}}";
+        const cR = "R = 8{,}31 \\cdot 10^3\\ \\mathrm{J/(kmol\\,K)}";
+        const cK = "k = 1{,}38 \\cdot 10^{-23}\\ \\mathrm{J/K}";
+        const KT = (t) => t + KEL;
+        // decimalke za s veljavnih mest; eksponent za x · 10^ex (1 ≤ x < 10 po zaokrožitvi na d decimalk)
+        const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+        const mant = (x, d = 2) => {
+          let ex = Math.floor(Math.log10(Math.abs(x)));
+          if (Math.abs(roundHalfUp(x / 10 ** ex, d)) >= 10) ex++;
+          return ex;
+        };
+        const vpisi = (ex, unit = "") => `Rezultat zapiši kot $x \\cdot 10^{${ex}}${unit ? `\\ \\mathrm{${unit}}` : ""}$ in vpiši $x$, zaokrožen na dve decimalki.`;
+        // 19300 → 19\,300 (kot v lekciji); enako v besedilu in podatkih
+        const big4 = (s) => s.replace(/^(\d{2,})(\d{3})(?=$|\{)/, "$1\\,$2"); // 14543 → 14\,543 (TeX niz)
+        const big = (v) => (Math.abs(v) >= 10000 ? String(v).replace(/(\d)(?=(\d{3})+$)/, "$1\\,") : `${v}`);
+        const par = (v) => (v < 0 ? `(${tx(v)})` : tx(v));
+        const fDel = (at) => (at === 1 ? 3 : 5);
+        const PLINI = [
+          { ime: "helij", rod: "helija", f: "He", M: 4, at: 1 },
+          { ime: "neon", rod: "neona", f: "Ne", M: 20, at: 1 },
+          { ime: "argon", rod: "argona", f: "Ar", M: 40, at: 1 },
+          { ime: "dušik", rod: "dušika", f: "N_2", M: 28, at: 2 },
+          { ime: "kisik", rod: "kisika", f: "O_2", M: 32, at: 2 },
+          { ime: "vodik", rod: "vodika", f: "H_2", M: 2, at: 2 },
+          { ime: "zrak", rod: "zraka", f: null, M: 29, at: 2 },
+        ];
+        const opis = (G) => `${G.rod} (${G.f ? `$\\mathrm{${G.f}}$, ` : ""}$M = ${G.M}\\ \\mathrm{kg/kmol}$, ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin)`;
+        const SNOVI = [
+          { rod: "železa", pred: "Železen žebelj", M: 56, rho: 7870, m: [2, 15, 1] },
+          { rod: "aluminija", pred: "Aluminijasta pločevinka", M: 27, rho: 2700, m: [10, 20, 1] },
+          { rod: "bakra", pred: "Kos bakrene žice", M: 64, rho: 8960, m: [5, 50, 0] },
+          { rod: "zlata", pred: "Zlat prstan", M: 197, rho: 19300, m: [2, 12, 1] },
+          { rod: "srebra", pred: "Srebrna verižica", M: 108, rho: 10500, m: [3, 25, 1] },
+          { rod: "svinca", pred: "Svinčena utež za ribiško vrvico", M: 207, rho: 11300, m: [5, 60, 0] },
+          { rod: "titana", pred: "Titanov vijak", M: 48, rho: 4510, m: [1, 10, 1] },
+          { rod: "živega srebra", pred: "Kapljica živega srebra", M: 201, rho: 13600, m: [0.5, 5, 1] },
+          { rod: "vode", pred: "Voda v kozarcu", M: 18, rho: 1000, m: [150, 250, 0], mol: true },
+          { rod: "silicija", pred: "Silicijeva rezina", M: 28, rho: 2330, m: [5, 40, 1] },
+        ];
+        // Temperatura v besedilu: v kelvinih ali v °C (T = t + 273 K).
+        const temp = (lo, hi) => {
+          if (r.next() < 0.5) {
+            const T0 = r.int(lo, hi);
+            return { T: T0, tex: `${T0}\\ \\mathrm{K}`, g: dat("T", T0, "K"), t: null, korak: [], form: [] };
+          }
+          const t = r.int(lo - 273, hi - 273);
+          return { T: KT(t), tex: `${t}\\ ^\\circ\\mathrm{C}`, g: `t = ${t}\\ ^\\circ\\mathrm{C}`, t, korak: [`$T = t + 273\\ \\mathrm{K} = ${KT(t)}\\ \\mathrm{K}$`], form: ["T = t + 273\\ \\mathrm{K}"] };
+        };
+        const ZA_KMOL = "Z molsko maso v kg/kmol vzemi R = 8,31·10³ J/(kmol K), na kilomol in ne na mol.";
+
+        if (level === 1) {
+          const kind = r.pick(["stevilo", "stevilo", "masa", "velikost", "velikost"]);
+          if (kind === "stevilo") {
+            let S;
+            if (r.next() < 0.3) {
+              const G = r.pick(PLINI.filter((p) => p.f));
+              const m = r.dec(0.5, 20, 1);
+              S = { M: G.M, m, delec: G.at === 1 ? "atomov" : "molekul", uvod: `V ${G.ime === "helij" ? "balonu za zabavo" : "majhni jeklenki"} je $${qty(tx(m), "g")}$ ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$).` };
+            } else {
+              const s = r.pick(SNOVI);
+              const m = r.dec(s.m[0], s.m[1], s.m[2]);
+              S = { M: s.M, m, delec: s.mol ? "molekul" : "atomov", uvod: `${s.pred} ima maso $${qty(tx(m), "g")}$. Molska masa ${s.rod} je $${s.M}\\ \\mathrm{kg/kmol}$.` };
+            }
+            const mkg = S.m / 1000;
+            const N = (mkg * NA) / S.M;
+            const ex = mant(N);
+            const x = N / 10 ** ex;
+            return T(
+              `${S.uvod} Koliko ${S.delec} vsebuje? ${vpisi(ex)}`,
+              num(x, "", 2, [M(x * 1000, "Maso pretvori v kilograme, ker je molska masa v kg/kmol."), M(x / 1000, "Z molsko maso v kg/kmol uporabi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹.")]),
+              "Najprej izračunaj, koliko kilomolov snovi je v telesu ($n = m/M$), nato to pomnoži z Avogadrovo konstanto. Maso zapiši v kilogramih.",
+              [dat("m", tx(S.m), "g"), dat("M", S.M, "kg/kmol"), cNA],
+              ["N"],
+              ["N = \\frac{m N_A}{M}"],
+              [`$m = ${qty(tx(S.m), "g")} = ${qty(tx(mkg), "kg")}$`, `$N = \\frac{m N_A}{M} = \\frac{${tx(mkg)} \\cdot 6{,}02 \\cdot 10^{26}}{${S.M}} \\approx ${sci(N, 2)}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          if (kind === "masa") {
+            const plin = r.next() < 0.5;
+            const G = plin ? r.pick(PLINI.filter((p) => p.f)) : r.pick(SNOVI);
+            const delec = plin ? (G.at === 1 ? "atomov" : "molekul") : G.mol ? "molekul" : "atomov";
+            const xn = r.dec(1.01, 9.99, 2);
+            const e = r.int(22, 24);
+            const N = xn * 10 ** e;
+            const mg = ((N * G.M) / NA) * 1000;
+            const d = sigd(mg);
+            const nk = N / NA;
+            return T(
+              `Vzorec ${G.rod} vsebuje $${tx(xn, 2)} \\cdot 10^{${e}}$ ${delec}. Molska masa ${G.rod} je $${G.M}\\ \\mathrm{kg/kmol}$. Kolikšna je masa vzorca? Rezultat zapiši v gramih in zaokroži ${dw(d)}.`,
+              num(mg, "g", d, [M(mg / 1000, "To je masa v kilogramih; pretvori jo v grame."), M(mg * 1000, "Z molsko maso v kg/kmol uporabi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹."), M((nk / G.M) * 1000, "Množino snovi pomnoži z molsko maso, ne deli z njo: m = n M.")]),
+              "Iz števila delcev izračunaj množino snovi v kilomolih ($n = N/N_A$), nato maso $m = nM$.",
+              [`N = ${tx(xn, 2)} \\cdot 10^{${e}}`, dat("M", G.M, "kg/kmol"), cNA],
+              ["m"],
+              ["n = \\frac{N}{N_A}", "m = n M"],
+              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} \\approx ${qty(sci(nk, 2), "kmol")}$`, `$m = n M \\approx ${qty(mg >= 10 ? tx(mg / 1000, sigd(mg / 1000)) : sci(mg / 1000, 2), "kg")}$`, `$m ${res(mg, d, "g")}$`],
+            );
+          }
+          const s = r.pick(SNOVI);
+          const V0 = s.M / (s.rho * NA);
+          const uvod = `Gostota ${s.rod} je $${big(s.rho)}\\ \\mathrm{kg/m^3}$, molska masa pa $${s.M}\\ \\mathrm{kg/kmol}$.`;
+          const gi = [dat("\\rho", big(s.rho), "kg/m^3"), dat("M", s.M, "kg/kmol"), cNA];
+          const korakV = `$V_0 = \\frac{M}{\\rho N_A} = \\frac{${s.M}}{${big(s.rho)} \\cdot 6{,}02 \\cdot 10^{26}}\\ \\mathrm{m^3} \\approx ${qty(sci(V0, 2), "m^3")}$`;
+          if (r.next() < 0.4) {
+            const ex = mant(V0);
+            const x = V0 / 10 ** ex;
+            return T(
+              `${uvod} Kolikšna prostornina pride na ${s.mol ? "eno molekulo" : "en atom"}? ${vpisi(ex, "m^3")}`,
+              num(x, "", 2, [M(x / 1000, "Prostornina je tisočkrat premajhna: molsko maso pusti v kg/kmol, ker je Avogadrova konstanta na kilomol."), M(x * 1000, "Prostornina je tisočkrat prevelika: z molsko maso v kg/kmol vzemi Avogadrovo konstanto na kilomol, 6,02·10²⁶ kmol⁻¹.")]),
+              "En kilomol ima maso $M$ in zavzame prostornino $M/\\rho$. Razdeli jo na $N_A$ delcev.",
+              gi,
+              ["V_0"],
+              ["V_0 = \\frac{M}{\\rho N_A}"],
+              [korakV, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          const d = Math.cbrt(V0);
+          const ex = mant(d);
+          const x = d / 10 ** ex;
+          return T(
+            `${uvod} Oceni premer ${s.mol ? "molekule" : "atoma"} ${s.rod}: vsak delec si predstavljaj v kocki, ki jo zapolni. ${vpisi(ex, "m")}`,
+            num(x, "", 2, [M(x / 10, "Prostornina na delec je tisočkrat premajhna, ker si molsko maso vzel v kg/mol, Avogadrovo konstanto pa na kilomol."), M(x * 10, "Prostornina na delec je tisočkrat prevelika: Avogadrovo konstanto vzemi na kilomol in gostoto v kg/m³.")]),
+            "Najprej izračunaj prostornino, ki pride na en delec, nato stranico kocke s to prostornino (tretji koren).",
+            gi,
+            ["d"],
+            ["V_0 = \\frac{M}{\\rho N_A}", "d \\approx \\sqrt[3]{V_0}"],
+            [korakV, `$d \\approx \\sqrt[3]{V_0} \\approx ${qty(sci(d, 2), "m")}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`, `Delci snovi so veliki okoli $10^{-10}\\ \\mathrm{m}$.`],
+          );
+        }
+
+        if (level === 2) {
+          const kind = r.pick(["wk", "wk", "temperatura", "wn", "dwn", "pojmi"]);
+          if (kind === "wk") {
+            const C = r.pick([
+              { c: "Zrak v učilnici", lo: 288, hi: 298 },
+              { c: "Ogljikov dioksid v ozračju Marsa", lo: 150, hi: 270 },
+              { c: "Dušikova para nad tekočim dušikom", lo: 77, hi: 90 },
+              { c: "Zrak v vroči pečici", lo: 420, hi: 473 },
+              { c: "Zrak v zamrzovalniku", lo: 250, hi: 258 },
+              { c: "Helij v balonu na vrtu", lo: 278, hi: 305, del: "enega atoma helija" },
+              { c: "Plin v zaprti posodi", lo: 60, hi: 473 },
+            ]);
+            const Tm = temp(C.lo, C.hi);
+            const Wk = 1.5 * KB * Tm.T;
+            const x = Wk / 1e-21;
+            return T(
+              `${C.c} ima temperaturo $${Tm.tex}$. Kolikšna je povprečna kinetična energija premega gibanja ${C.del || "ene molekule"}? ${vpisi(-21, "J")}`,
+              num(x, "", 2, [M(Tm.t ? (1.5 * KB * Tm.t) / 1e-21 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih, ne v stopinjah Celzija."), M((KB * Tm.T) / 1e-21, "Povprečna kinetična energija premega gibanja je 1,5-krat kT, ne samo kT."), M((3 * KB * Tm.T) / 1e-21, "Zmnožek 3kT deli še z 2.")]),
+              "Povprečna kinetična energija premega gibanja molekule je odvisna le od absolutne temperature: $\\overline{W}_k = \\frac{3}{2} k T$.",
+              [Tm.g, cK],
+              ["\\overline{W}_k"],
+              ["\\overline{W}_k = \\frac{3}{2} k T", ...Tm.form],
+              [...Tm.korak, `$\\overline{W}_k = \\frac{3}{2} k T = 1{,}5 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(Wk, 2), "J")}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+            );
+          }
+          if (kind === "temperatura") {
+            const [kaj, lo, hi] = r.pick([["molekul plina v zaprti posodi", 100, 470], ["atomov helija v balonu", 250, 310], ["molekul dušika v jeklenki", 250, 320], ["atomov argona v žarnici", 300, 470]]);
+            const T0i = r.int(lo, hi);
+            const T0 = Math.abs(T0i - 273) <= 1 ? T0i + 5 : T0i; // brez 0 °C (odgovor se ne sme zaokrožiti na 0)
+            const xw = roundHalfUp((1.5 * KB * T0) / 1e-21, 2);
+            const Wk = xw * 1e-21;
+            const Tx = (2 * Wk) / (3 * KB);
+            const vC = r.next() < 0.4;
+            return T(
+              `Povprečna kinetična energija premega gibanja ${kaj} je $${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}$. Kolikšna je temperatura plina${vC ? " v stopinjah Celzija" : ""}? Zaokroži na celo število.`,
+              vC
+                ? num(Tx - KEL, "°C", 0, [M(Tx, "To je absolutna temperatura v kelvinih; vprašanje sprašuje po temperaturi v stopinjah Celzija."), M(Wk / KB - KEL, "Povprečna kinetična energija premega gibanja je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB) - KEL, "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k.")])
+                : num(Tx, "K", 0, [M(Wk / KB, "Povprečna kinetična energija premega gibanja je 1,5-krat kT: deli z 1,5-krat k, ne samo s k."), M((3 * Wk) / (2 * KB), "Pri obračanju enačbe energijo pomnoži z 2 in deli s 3k."), M(Tx - KEL, "To je temperatura v stopinjah Celzija; vprašanje sprašuje po absolutni temperaturi.")]),
+              "Iz $\\overline{W}_k = \\frac{3}{2} k T$ izrazi absolutno temperaturo.",
+              [`\\overline{W}_k = ${tx(xw, 2)} \\cdot 10^{-21}\\ \\mathrm{J}`, cK],
+              [vC ? "t" : "T"],
+              ["T = \\frac{2 \\overline{W}_k}{3 k}", ...(vC ? ["t = T - 273\\ \\mathrm{K}"] : [])],
+              [`$T = \\frac{2 \\overline{W}_k}{3 k} = \\frac{2 \\cdot ${tx(xw, 2)} \\cdot 10^{-21}}{3 \\cdot 1{,}38 \\cdot 10^{-23}}\\ \\mathrm{K} ${res(Tx, vC ? 1 : 0, "K")}$`, ...(vC ? [`$t = T - 273\\ \\mathrm{K} ${eq(Tx - KEL, 0)} ${tx(Tx - KEL, 0)}\\ ^\\circ\\mathrm{C}$`] : [])],
+            );
+          }
+          if (kind === "wn") {
+            const G = r.pick(PLINI);
+            const f = fDel(G.at);
+            const m = r.dec(0.2, 3, 1);
+            const Tm = temp(250, 400);
+            const nk = m / G.M;
+            const W = (f / 2) * nk * RK * Tm.T;
+            const Wk = W / 1000;
+            const d = sigd(Wk);
+            const posoda = r.pick(["V jeklenki", "V zaprti posodi", "V togem rezervoarju"]);
+            return T(
+              `${posoda} je $${qty(tx(m), "kg")}$ ${opis(G)} pri temperaturi $${Tm.tex}$. Kolikšna je notranja energija plina? Plin obravnavaj kot idealni plin. Rezultat zapiši v kJ in zaokroži ${dw(d)}.`,
+              num(Wk, "kJ", d, [M(Tm.t ? ((f / 2) * nk * RK * Tm.t) / 1000 : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(((8 - f) / 2) * nk * RK * Tm.T / 1000, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M((nk * RK * Tm.T) / 1000, `To je n R T; notranja energija ${G.at === 1 ? "enoatomnega" : "dvoatomnega"} plina je še ${G.at === 1 ? "1,5" : "2,5"}-krat večja.`), M(Wk / 1000, ZA_KMOL)]),
+              `Notranja energija idealnega plina je odvisna le od temperature in količine plina. ${G.at === 1 ? "Enoatomni" : "Dvoatomni"} plin: $W_n = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R T$.`,
+              [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), Tm.g, cR],
+              ["W_n"],
+              [`W_n = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R T`, ...Tm.form],
+              [...Tm.korak, `$n = \\frac{m}{M} = \\frac{${tx(m)}}{${G.M}}\\ \\mathrm{kmol} ${res(nk, sigd(nk), "kmol")}$`, `$W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, `$W_n ${res(Wk, d, "kJ")}$`],
+            );
+          }
+          if (kind === "dwn") {
+            const G = r.pick(PLINI);
+            const f = fDel(G.at);
+            const m = r.dec(0.2, 3, 1);
+            const t1 = r.int(-10, 40);
+            const dT = r.int(2, 12) * 10 * (r.next() < 0.7 ? 1 : -1);
+            const t2 = t1 + dT;
+            const stP = r.next() < 0.65;
+            const nk = m / G.M;
+            const W = (f / 2) * nk * RK * dT;
+            const kJ = Math.abs(W) >= 10000;
+            const u = kJ ? "kJ" : "J";
+            const v = kJ ? W / 1000 : W;
+            const d = sigd(v);
+            const ctx = stP
+              ? `V valju z bremenjenim batom je $${qty(tx(m), "kg")}$ ${opis(G)}. Pri stalnem tlaku ga ${dT > 0 ? "segrejemo" : "ohladimo"} od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$.`
+              : `V zaprti jeklenki je $${qty(tx(m), "kg")}$ ${opis(G)}. Plin ${dT > 0 ? "segrejemo" : "ohladimo"} od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$.`;
+            const k = kJ ? 1000 : 1;
+            return T(
+              `${ctx} Za koliko se spremeni notranja energija plina? Zmanjšanje zapiši z negativnim predznakom. Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`,
+              num(v, u, d, [M(((f + 2) / 2) * nk * RK * dT / k, stP ? "To je toplota pri stalnem tlaku. Notranja energija se pri vsaki spremembi spremeni za m krat specifična toplota pri stalni prostornini krat ΔT; razliko odnese delo." : "Specifična toplota pri stalnem tlaku tu ne velja: notranja energija se spremeni za m krat specifična toplota pri stalni prostornini krat ΔT."), dT < 0 ? M(-v, "Plin se ohladi, zato se notranja energija zmanjša; zapiši negativen predznak.") : null, M(((8 - f) / 2) * nk * RK * dT / k, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M(v / 1000, ZA_KMOL)]),
+              "Notranja energija idealnega plina je odvisna le od temperature, zato se pri vsaki spremembi spremeni za $\\Delta W_n = m c_v \\Delta T$, tudi pri stalnem tlaku.",
+              [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), `t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`, cR],
+              ["\\Delta W_n"],
+              [`\\Delta W_n = m c_v \\Delta T = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R\\,\\Delta T`],
+              [`$\\Delta T = t_2 - t_1 = ${dT}\\ \\mathrm{K}$`, `$\\Delta W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${par(dT)}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, ...(kJ ? [`$\\Delta W_n ${res(v, d, "kJ")}$`] : [`$\\Delta W_n ${res(v, d, "J")}$`]), stP ? "Pri stalnem tlaku plin še izmenja delo, a to ne spremeni zveze $\\Delta W_n = m c_v \\Delta T$." : "V zaprti jeklenki plin ne izmenja dela, vsa toplota gre v notranjo energijo."],
+            );
+          }
+          // pojmi: pomen temperature, enaka povprečna energija, razmerja
+          const Q = r.pick(["pomen", "mesanica", "razmerje", "hitrost", "odvisnost"]);
+          const giP = ["\\text{model} = \\text{idealni plin}"];
+          const fP = ["\\overline{W}_k = \\frac{3}{2} k T"];
+          if (Q === "razmerje") {
+            const [T1, c] = r.pick([[300, 2], [300, 1.5], [350, 2], [400, 2], [400, 1.5], [500, 2], [300, 3], [350, 3]]);
+            const t1 = T1 - 273;
+            const t2 = T1 * c - 273;
+            const o = (x) => `${fmt(x)}-krat`;
+            const wrongs = [[`približno ${o(roundHalfUp(t2 / t1, 1))}`, "Razmerje temperatur v stopinjah Celzija nima pomena; vzemi absolutni temperaturi."], [`približno ${o(roundHalfUp(Math.sqrt(c), 2))}`,"Tolikokrat se poveča značilna hitrost; energija je sorazmerna s kvadratom hitrosti."], ["Ostane enaka.", "Povprečna kinetična energija je sorazmerna z absolutno temperaturo."]];
+            return T(
+              `Plin segrejemo od $${t1}\\ ^\\circ\\mathrm{C}$ do $${t2}\\ ^\\circ\\mathrm{C}$. Kolikokrat se poveča povprečna kinetična energija premega gibanja njegovih molekul?`,
+              choice(r, o(c), wrongs.filter((w) => w[0] !== o(c))),
+              "Povprečna kinetična energija je sorazmerna z absolutno temperaturo. Obe temperaturi pretvori v kelvine.",
+              [`t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`],
+              ["\\frac{\\overline{W}_{k2}}{\\overline{W}_{k1}}"],
+              fP,
+              [`$T_1 = ${T1}\\ \\mathrm{K}$, $T_2 = ${T1 * c}\\ \\mathrm{K}$`, `$\\frac{\\overline{W}_{k2}}{\\overline{W}_{k1}} = \\frac{T_2}{T_1} = ${tx(c)}$`],
+            );
+          }
+          if (Q === "hitrost") {
+            const c = r.pick([4, 9, 16]);
+            const s = Math.sqrt(c);
+            return T(
+              `Absolutna temperatura plina se poveča ${c}-krat. Kolikokrat se poveča značilna hitrost njegovih molekul?`,
+              choice(r, `${s}-krat`, [[`${c}-krat`, "Tolikokrat se poveča povprečna kinetična energija; ta je sorazmerna s kvadratom hitrosti."], [`${c * c}-krat`, "Hitrost raste počasneje od temperature, ne hitreje."], ["Ostane enaka.", "Pri višji temperaturi se molekule v povprečju gibljejo hitreje."]]),
+              "Povprečna kinetična energija $\\frac{1}{2} m_0 v^2$ je sorazmerna z absolutno temperaturo.",
+              [`\\frac{T_2}{T_1} = ${c}`],
+              ["\\frac{v_2}{v_1}"],
+              ["\\frac{1}{2} m_0 v^2 = \\frac{3}{2} k T"],
+              [`$v^2 \\propto T$, zato $\\frac{v_2}{v_1} = \\sqrt{\\frac{T_2}{T_1}} = \\sqrt{${c}} = ${s}$`],
+            );
+          }
+          const P = {
+            pomen: {
+              q: "Kaj pove absolutna temperatura plina o njegovih molekulah?",
+              ok: "Sorazmerna je s povprečno kinetično energijo premega gibanja molekul.",
+              w: [["Pove, kako hitro se giblje vsaka posamezna molekula.", "Molekule imajo različne hitrosti; temperatura je povezana s povprečno kinetično energijo."], ["Pove, koliko molekul je v posodi.", "Število molekul je odvisno od količine plina, ne od temperature."], ["Sorazmerna je z maso ene molekule.", "Pri isti temperaturi imajo lahke in težke molekule enako povprečno kinetično energijo."], ["Sorazmerna je s potencialno energijo med molekulami.", "V idealnem plinu molekule med seboj ne delujejo; temperatura je povezana s kinetično energijo."]],
+              s: "Povprečna kinetična energija premega gibanja molekule je $\\overline{W}_k = \\frac{3}{2} k T$: temperatura je mera za to energijo.",
+            },
+            mesanica: {
+              q: "V posodi sta pomešana helij in dušik pri isti temperaturi. Kaj velja za povprečni kinetični energiji premega gibanja njunih molekul?",
+              ok: "Enaki sta; helijevi atomi so zato hitrejši.",
+              w: [["Dušikove molekule imajo večjo, ker so težje.", "Večja masa pri isti energiji pomeni manjšo hitrost; energijo določa le temperatura."], ["Helijevi atomi imajo večjo, ker so hitrejši.", "Helij je res hitrejši, a njegovi atomi so lažji; pri isti temperaturi je povprečna kinetična energija enaka."], ["Enaki sta; zato so dušikove molekule hitrejše.", "Pri enaki energiji je hitrejša lažja molekula, to je helij."]],
+              s: "$\\overline{W}_k = \\frac{3}{2} k T$ je odvisna le od temperature. Lažji helijev atom ima pri enaki energiji večjo hitrost.",
+            },
+            odvisnost: {
+              q: "Od česa je odvisna notranja energija dane količine idealnega plina?",
+              ok: "Samo od temperature.",
+              w: [["Samo od tlaka.", "Pri izotermni spremembi se tlak spremeni, notranja energija pa ne."], ["Samo od prostornine.", "Molekule idealnega plina med seboj ne delujejo, zato razdalje med njimi ne vplivajo na energijo."], ["Od oblike posode.", "Notranja energija je vsota kinetičnih energij molekul; oblika posode nanjo ne vpliva."]],
+              s: "Molekule idealnega plina med seboj ne delujejo, zato je notranja energija vsota njihovih kinetičnih energij in je odvisna samo od temperature: $W_n = \\frac{3}{2} N k T$ za enoatomni plin.",
+            },
+          }[Q];
+          return T(P.q, choice(r, P.ok, P.w), "Spomni se, kaj določa povprečno kinetično energijo premega gibanja molekule.", giP, ["\\text{pravilna trditev}"], Q === "odvisnost" ? ["W_n = \\frac{3}{2} N k T"] : fP, [`Pravilno: ${P.ok}`, P.s]);
+        }
+
+        // level 3 (višja raven): izotermna sprememba, specifični toploti, toplota pri stalnem V in p, hitrost molekul
+        const kind = r.pick(["izoterma", "izoterma", "cv", "toplota", "hitrost", "pojmi"]);
+        if (kind === "izoterma") {
+          const p1 = r.int(8, 30) * 10;
+          const V1 = r.dec(1, 6, 1);
+          const stisk = r.next() < 0.5;
+          const V2 = stisk ? Math.max(0.2, r.dec(0.3 * V1, 0.8 * V1, 1)) : r.dec(1.3 * V1, 3 * V1, 1);
+          const Tt = r.int(280, 310);
+          const Aabs = roundHalfUp(Math.abs(p1 * V1 * Math.log(V1 / V2)), 0); // kPa · L = J
+          const ask = r.pick(["Q", "Q", "p2", "A"]);
+          const zac = stisk
+            ? `V valju je $${qty(tx(V1), "L")}$ zraka pri tlaku $${p1}\\ \\mathrm{kPa}$ in temperaturi $${Tt}\\ \\mathrm{K}$. Bat počasi potisnemo, da ima zrak le še $${qty(tx(V2), "L")}$, temperatura pa ostane enaka.`
+            : `V valju s prostim batom je $${qty(tx(V1), "L")}$ plina pri tlaku $${p1}\\ \\mathrm{kPa}$ in temperaturi $${Tt}\\ \\mathrm{K}$. Plin se počasi razširi na $${qty(tx(V2), "L")}$, njegova temperatura pa ostane enaka.`;
+          const gi = [dat("V_1", tx(V1), "L"), dat("p_1", p1, "kPa"), dat("V_2", tx(V2), "L"), dat("T", Tt, "K")];
+          const kdo = stisk ? "Zrak" : "Plin";
+          if (ask === "p2") {
+            const p2 = (p1 * V1) / V2;
+            const d = sigd(p2);
+            return T(
+              `${zac} Kolikšen je tlak na koncu? Zaokroži ${dw(d)}.`,
+              num(p2, "kPa", d, [M((p1 * V2) / V1, `Pri stalni temperaturi je zmnožek tlaka in prostornine stalen: ${stisk ? "manjša prostornina, večji tlak" : "večja prostornina, manjši tlak"}.`), M(p1, "Tlak se spremeni: pri izotermni spremembi je stalen zmnožek tlaka in prostornine.")]),
+              "Pri izotermni spremembi je zmnožek tlaka in prostornine stalen.",
+              gi,
+              ["p_2"],
+              ["p_1 V_1 = p_2 V_2"],
+              [`$p_2 = \\frac{p_1 V_1}{V_2} = \\frac{${p1} \\cdot ${tx(V1)}}{${tx(V2)}}\\ \\mathrm{kPa} ${res(p2, d, "kPa")}$`],
+            );
+          }
+          const A = stisk ? Aabs : -Aabs;
+          const Qv = -A;
+          if (ask === "Q") {
+            return T(
+              `${zac} Pri tem ${stisk ? `zrak prejme $${Aabs}\\ \\mathrm{J}$ dela` : `plin opravi $${Aabs}\\ \\mathrm{J}$ dela`}. Koliko toplote ${stisk ? "zrak" : "plin"} prejme od okolice? Če toploto odda, jo zapiši z negativnim predznakom.`,
+              num(Qv, "J", null, [M(A, "Pri izotermni spremembi ima toplota nasprotni predznak kot delo, ki ga plin prejme: Q = −A."), M(0, "Izotermno ne pomeni brez toplote. Brez toplote je adiabatna sprememba; pri izotermni se ne spremeni notranja energija.")], { tolerance: 1e-9 }),
+              "Temperatura idealnega plina se ne spremeni, zato se ne spremeni niti notranja energija. Uporabi prvi zakon $A + Q = \\Delta W_n$.",
+              [...gi, stisk ? dat("A", Aabs, "J") : dat("A'", Aabs, "J")],
+              ["Q"],
+              ["A + Q = \\Delta W_n", "\\Delta W_n = 0", "Q = -A"],
+              ["Temperatura je stalna, zato je $\\Delta W_n = 0$.", stisk ? `${kdo} prejme delo: $A = ${qty(Aabs, "J")}$.` : `Plin delo opravi, zato je delo, ki ga prejme, negativno: $A = -A' = ${qty(-Aabs, "J")}$.`, `$Q = -A = ${qty(tx(Qv), "J")}$`, stisk ? `Zrak odda okolici $${Aabs}\\ \\mathrm{J}$ toplote, prav toliko, kot je prejel dela; zato se ne segreje.` : `Plin prejme iz okolice $${Aabs}\\ \\mathrm{J}$ toplote, prav toliko, kot odda dela; zato se ne ohladi.`],
+            );
+          }
+          return T(
+            `${zac} Pri tem ${stisk ? `zrak odda okolici $${Aabs}\\ \\mathrm{J}$ toplote` : `plin prejme iz okolice $${Aabs}\\ \\mathrm{J}$ toplote`}. Koliko dela $A$ prejme ${stisk ? "zrak" : "plin"}? Če ${stisk ? "zrak" : "plin"} delo opravi, zapiši $A$ z negativnim predznakom.`,
+            num(A, "J", null, [M(-A, "Pri izotermni spremembi ima delo nasprotni predznak kot toplota: A = −Q."), M(0, "Temperatura je stalna, zato se ne spremeni notranja energija; vsa izmenjana toplota je enaka delu z nasprotnim predznakom.")], { tolerance: 1e-9 }),
+            "Temperatura idealnega plina se ne spremeni, zato se ne spremeni niti notranja energija. Uporabi prvi zakon $A + Q = \\Delta W_n$.",
+            [...gi, stisk ? dat("Q_{odd}", Aabs, "J") : dat("Q", Aabs, "J")],
+            ["A"],
+            ["A + Q = \\Delta W_n", "\\Delta W_n = 0", "A = -Q"],
+            ["Temperatura je stalna, zato je $\\Delta W_n = 0$.", `$Q = ${qty(tx(Qv), "J")}$ (${stisk ? "zrak toploto odda" : "plin toploto prejme"})`, `$A = -Q = ${qty(tx(A), "J")}$`, stisk ? "Zrak prejme delo, ker ga stisnemo." : "Plin delo opravi, ker se razširi."],
+          );
+        }
+        if (kind === "cv") {
+          const G = r.pick(PLINI);
+          const f = fDel(G.at);
+          const cv = ((f / 2) * RK) / G.M;
+          const cp = (((f + 2) / 2) * RK) / G.M;
+          const UA = { unitAlternatives: ["J/kgK", "J/(kg°C)"] };
+          const sw = G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5.";
+          const sub = r.pick(["cv", "cp", "M"]);
+          if (sub === "M") {
+            // 4 veljavna mesta: razlika da M plina tudi na eno decimalko (argon 519,4 − 311,6 → 40,0, ne 40,1)
+            const cvR = roundHalfUp(cv, sigd(cv, 4));
+            const cpR = roundHalfUp(cp, sigd(cp, 4));
+            const cTx = (v) => big4(tx(v, sigd(v, 4)));
+            const Mx = RK / (cpR - cvR);
+            return T(
+              `Za neki ${G.at === 1 ? "enoatomni" : "dvoatomni"} plin izmerimo specifični toploti $c_p = ${cTx(cpR)}\\ \\mathrm{J/(kg\\,K)}$ in $c_v = ${cTx(cvR)}\\ \\mathrm{J/(kg\\,K)}$. Kolikšna je njegova molska masa? Zaokroži na eno decimalko.`,
+              num(Mx, "kg/kmol", 1, [M(RK / cpR, "Molsko maso da razlika specifičnih toplot: M = R/(cp − cv), ne R/cp."), M(RK / cvR, "Uporabi razliko obeh specifičnih toplot, ne samo specifične toplote pri stalni prostornini."), M(8.31 / (cpR - cvR), ZA_KMOL)], { unitAlternatives: ["g/mol"] }),
+              "Razlika specifičnih toplot plina je $c_p - c_v = \\frac{R}{M}$.",
+              [dat("c_p", cTx(cpR), "J/(kg\\,K)"), dat("c_v", cTx(cvR), "J/(kg\\,K)"), cR],
+              ["M"],
+              ["c_p - c_v = \\frac{R}{M}", "M = \\frac{R}{c_p - c_v}"],
+              [`$c_p - c_v = ${qty(big4(tx(roundHalfUp(cpR - cvR, 1))), "J/(kg\\,K)")}$`, `$M = \\frac{8{,}31 \\cdot 10^3}{${big4(tx(roundHalfUp(cpR - cvR, 1)))}}\\ \\mathrm{kg/kmol} ${res(Mx, 1, "kg/kmol")}$`, `To se ujema z molsko maso ${G.rod} (${G.M} kg/kmol).`],
+            );
+          }
+          const isV = sub === "cv";
+          const val = isV ? cv : cp;
+          const fx = isV ? f : f + 2;
+          return T(
+            `Kolikšna je specifična toplota ${opis(G)} pri ${isV ? "stalni prostornini" : "stalnem tlaku"}? Zaokroži na celo število.`,
+            num(val, "J/(kg K)", 0, [isV ? M(cp, "To je specifična toplota pri stalnem tlaku; pri stalni prostornini plin ne opravi dela, zato je manjša.") : M(cv, "To je specifična toplota pri stalni prostornini; pri stalnem tlaku toplota pokrije še delo, zato prištej R/M."), M(val / 1000, ZA_KMOL), M(isV ? (((8 - f) / 2) * RK) / G.M : ((((8 - f) + 2) / 2) * RK) / G.M, isV ? sw : G.at === 1 ? "Faktor 3,5 velja za dvoatomne pline; za enoatomni plin je specifična toplota pri stalnem tlaku 2,5 R/M." : "Faktor 2,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato je pri stalnem tlaku faktor 3,5.")], UA),
+            isV ? "Pri stalni prostornini gre vsa toplota v notranjo energijo." : "Pri stalnem tlaku je specifična toplota za $R/M$ večja kot pri stalni prostornini.",
+            [dat("M", G.M, "kg/kmol"), cR],
+            [isV ? "c_v" : "c_p"],
+            isV ? [`c_v = \\frac{${f}R}{2M}`] : [`c_v = \\frac{${f}R}{2M}`, "c_p = c_v + \\frac{R}{M}"],
+            [...(isV ? [] : [`$c_v = \\frac{${f} \\cdot 8{,}31 \\cdot 10^3}{2 \\cdot ${G.M}}\\ \\mathrm{J/(kg\\,K)} ${res(cv, 1, "J/(kg\\,K)")}$`]), `$${isV ? "c_v" : "c_p"} = \\frac{${fx} \\cdot 8{,}31 \\cdot 10^3}{2 \\cdot ${G.M}}\\ \\mathrm{J/(kg\\,K)} ${res(val, 0, "J/(kg\\,K)")}$`],
+          );
+        }
+        if (kind === "toplota") {
+          const G = r.pick(PLINI);
+          const f = fDel(G.at);
+          const m = r.dec(0.2, 2, 1);
+          const dT = r.int(1, 8) * 10;
+          const nk = m / G.M;
+          const Qv = (f / 2) * nk * RK * dT;
+          const Qp = ((f + 2) / 2) * nk * RK * dT;
+          const Ad = nk * RK * dT;
+          const sub = r.pick(["Qp", "Qv", "razlika"]);
+          const val = sub === "Qp" ? Qp : sub === "Qv" ? Qv : Ad;
+          const kJ = Math.abs(val) >= 10000;
+          const u = kJ ? "kJ" : "J";
+          const k = kJ ? 1000 : 1;
+          const v = val / k;
+          const d = sigd(v);
+          const uvod = {
+            Qp: `V balonu je $${qty(tx(m), "kg")}$ ${opis(G)}. Pri stalnem tlaku ga segrejemo za $${dT}\\ \\mathrm{K}$. Koliko toplote za to potrebujemo?`,
+            Qv: `V togi jeklenki je $${qty(tx(m), "kg")}$ ${opis(G)}. Koliko toplote potrebujemo, da ga segrejemo za $${dT}\\ \\mathrm{K}$?`,
+            razlika: `$${qty(tx(m), "kg")}$ ${opis(G)} segrejemo za $${dT}\\ \\mathrm{K}$ enkrat v togi posodi, drugič v valju z bremenjenim batom pri stalnem tlaku. Koliko več toplote potrebujemo pri stalnem tlaku?`,
+          }[sub];
+          const mist = {
+            Qp: [M(Qv / k, "To je toplota pri stalni prostornini; pri stalnem tlaku mora toplota pokriti še delo pri razpenjanju."), M(Ad / k, "To je le delo pri razpenjanju; dodaj še spremembo notranje energije."), M(v / 1000, ZA_KMOL)],
+            Qv: [M(Qp / k, "Pri stalni prostornini plin ne opravi dela, zato potrebuje manj toplote kot pri stalnem tlaku."), M(((8 - f) / 2) * nk * RK * dT / k, G.at === 1 ? "Faktor 2,5 velja za dvoatomne pline; ta plin je enoatomen, zato vzemi 1,5." : "Faktor 1,5 velja za enoatomne pline; dvoatomne molekule se še vrtijo, zato vzemi 2,5."), M(v / 1000, ZA_KMOL)],
+            razlika: [M(Qp / k, "To je vsa toplota pri stalnem tlaku; vprašanje sprašuje po razliki med obema toplotama."), M(Qv / k, "To je toplota pri stalni prostornini; razlika med toplotama je delo, ki ga plin odda pri razpenjanju."), M(v / 1000, ZA_KMOL)],
+          }[sub];
+          const fs = { Qp: [`c_p = \\frac{${f + 2}R}{2M}`, "Q = m c_p \\Delta T"], Qv: [`c_v = \\frac{${f}R}{2M}`, "Q = m c_v \\Delta T"], razlika: ["c_p - c_v = \\frac{R}{M}", "Q_p - Q_v = m (c_p - c_v) \\Delta T"] }[sub];
+          const korak = {
+            Qp: `$Q = m c_p \\Delta T = \\frac{${f + 2}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+            Qv: `$Q = m c_v \\Delta T = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+            razlika: `$Q_p - Q_v = \\frac{m}{M} R \\Delta T = \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${dT}\\ \\mathrm{J} ${res(v, d, u)}$`,
+          }[sub];
+          return T(
+            `${uvod[0].toUpperCase()}${uvod.slice(1)} Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`,
+            num(v, u, d, mist),
+            sub === "razlika" ? "Pri stalnem tlaku toplota pokrije še delo pri razpenjanju: $c_p - c_v = \\frac{R}{M}$." : "Specifična toplota plina je odvisna od tega, ali se plin pri segrevanju razpenja.",
+            [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), dat("\\Delta T", dT, "K"), cR],
+            [sub === "razlika" ? "Q_p - Q_v" : "Q"],
+            fs,
+            [korak, sub === "Qv" ? "Plin ne opravi dela, vsa toplota gre v notranjo energijo." : `Delo, ki ga plin odda pri razpenjanju, je $\\frac{m}{M} R \\Delta T$; ${sub === "Qp" ? "toplota ga pokrije poleg spremembe notranje energije" : "za toliko več toplote potrebujemo"}.`],
+          );
+        }
+        if (kind === "hitrost") {
+          const G = r.pick(PLINI.filter((p) => p.f));
+          const Tm = temp(150, 600);
+          const Wk = 1.5 * KB * Tm.T;
+          const m0 = G.M / NA;
+          const delec = /^(He|Ne|Ar|Kr|Xe)$/.test(G.f) ? "atoma" : "molekule";
+          const v = Math.sqrt((2 * Wk) / m0);
+          // drugi pravilni poti: s 3RT/M ali z vmesnima rezultatoma na tri mesta (kot v lekciji)
+          const W3 = Number(Wk.toPrecision(3));
+          const m3 = Number(m0.toPrecision(3));
+          const alt = [Math.sqrt((3 * RK * Tm.T) / G.M), Math.sqrt((2 * W3) / m3)].filter((a) => roundHalfUp(a, 0) !== roundHalfUp(v, 0));
+          return T(
+            `Kolikšna je značilna hitrost ${delec} ${G.rod} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{kg/kmol}$) pri temperaturi $${Tm.tex}$? Izračunaj jo iz povprečne kinetične energije premega gibanja ${delec}. Zaokroži na celo število.`,
+            num(v, "m/s", 0, [M(Tm.t && Tm.t > 0 ? Math.sqrt((3 * KB * Tm.t) / m0) : NaN, "V enačbo vstavi absolutno temperaturo v kelvinih."), M(Math.sqrt((2 * KB * Tm.T) / m0), "Povprečna kinetična energija premega gibanja je 1,5-krat kT, ne samo kT."), M(Math.sqrt((2 * Wk) / (G.M / 6.02e23)), "Masa ene molekule je molska masa, deljena z Avogadrovo konstanto na kilomol (6,02·10²⁶ kmol⁻¹), ker je molska masa v kg/kmol.")], alt.length ? { alsoAccept: [...new Set(alt.map((a) => roundHalfUp(a, 0)))] } : {}),
+            "Izračunaj povprečno kinetično energijo molekule in maso ene molekule $m_0 = M/N_A$, nato iz $\\overline{W}_k = \\frac{1}{2} m_0 v^2$ hitrost.",
+            [dat("M", G.M, "kg/kmol"), Tm.g, cK, cNA],
+            ["v"],
+            ["\\overline{W}_k = \\frac{3}{2} k T", "m_0 = \\frac{M}{N_A}", "v = \\sqrt{\\frac{2 \\overline{W}_k}{m_0}}", ...Tm.form],
+            [...Tm.korak, `$\\overline{W}_k = 1{,}5 \\cdot 1{,}38 \\cdot 10^{-23} \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(Wk, 2), "J")}$`, `$m_0 = \\frac{${G.M}\\ \\mathrm{kg}}{6{,}02 \\cdot 10^{26}} \\approx ${qty(sci(m0, 2), "kg")}$`, `$v = \\sqrt{\\frac{2 \\overline{W}_k}{m_0}} ${res(v, 0, "m/s")}$`],
+          );
+        }
+        // pojmi višje ravni: c_p > c_v, izotermna sprememba, delež dela, vrtenje dvoatomnih molekul
+        const Q = r.pick(["cpcv", "izoterm", "delez", "dvoatomni", "katera"]);
+        const giP = ["\\text{model} = \\text{idealni plin}"];
+        if (Q === "delez") {
+          const G = r.pick(PLINI.filter((p) => p.f));
+          const mono = G.at === 1;
+          const ok = mono ? "40 %" : "približno 29 %";
+          const w = mono
+            ? [["60 %", "To je delež, ki ostane v notranji energiji: razmerje 3 proti 5."], ["0 %", "Pri stalnem tlaku se plin razširi in opravi delo."], ["100 %", "Vsa toplota gre v delo le pri izotermni spremembi; tu se plin segreva."]]
+            : [["približno 71 %", "To je delež, ki ostane v notranji energiji: razmerje 5 proti 7."], ["40 %", "Ta delež velja za enoatomni plin; dvoatomni plin ima večjo specifično toploto."], ["0 %", "Pri stalnem tlaku se plin razširi in opravi delo."]];
+          return T(
+            `${G.ime[0].toUpperCase()}${G.ime.slice(1)} ($\\mathrm{${G.f}}$, ${mono ? "enoatomni" : "dvoatomni"} plin) segrevamo pri stalnem tlaku. Kolikšen del dovedene toplote odda plin kot delo pri razpenjanju?`,
+            choice(r, ok, w),
+            "Primerjaj delo pri razpenjanju $\\frac{m}{M} R \\Delta T$ z vso toploto $m c_p \\Delta T$.",
+            giP,
+            ["\\frac{A'}{Q}"],
+            ["A' = \\frac{m}{M} R \\Delta T", `Q = m c_p \\Delta T = \\frac{${mono ? 5 : 7}}{2}\\,\\frac{m}{M} R \\Delta T`],
+            [`$\\frac{A'}{Q} = \\frac{2}{${mono ? 5 : 7}} ${mono ? "= 0{,}40" : "\\approx 0{,}29"}$`, `Ostanek, $\\frac{${mono ? 3 : 5}}{${mono ? 5 : 7}}$ toplote, poveča notranjo energijo.`],
+          );
+        }
+        const P = {
+          cpcv: {
+            q: "Zakaj je specifična toplota plina pri stalnem tlaku večja kot pri stalni prostornini?",
+            ok: "Pri stalnem tlaku se plin razširi in opravi delo, zato potrebuje za isto segrevanje več toplote.",
+            w: [["Pri stalnem tlaku se molekule ob istem segrevanju gibljejo hitreje.", "Pri isti spremembi temperature se notranja energija spremeni enako; razlika je delo."], ["Pri stalni prostornini plin odda del toplote skozi stene.", "Pri stalni prostornini gre vsa toplota v notranjo energijo."], ["Pri stalni prostornini plin opravi več dela.", "Pri stalni prostornini plin dela sploh ne opravi."]],
+            s: "Pri stalni prostornini je $A = 0$ in gre vsa toplota v notranjo energijo. Pri stalnem tlaku plin odda še delo $\\frac{m}{M} R \\Delta T$, zato je $c_p - c_v = \\frac{R}{M}$.",
+            f: ["c_p - c_v = \\frac{R}{M}"],
+          },
+          izoterm: {
+            q: "Plin v valju počasi stisnemo, da njegova temperatura ostane enaka. Kaj velja?",
+            ok: "Notranja energija se ne spremeni; plin odda toliko toplote, kolikor dela prejme.",
+            w: [["Notranja energija se poveča za prejeto delo.", "Notranja energija idealnega plina je odvisna le od temperature, ta pa je stalna."], ["Plin ne izmenja toplote z okolico.", "To bi bila adiabatna sprememba; pri izotermni toplota teče, Q = −A."], ["Plin prejme toploto iz okolice.", "Plin pri stiskanju prejme delo, zato mora toploto oddati."]],
+            s: "Pri stalni temperaturi je $\\Delta W_n = 0$, zato iz $A + Q = \\Delta W_n$ sledi $Q = -A$: pri stiskanju je $A > 0$ in $Q < 0$.",
+            f: ["A + Q = \\Delta W_n", "Q = -A"],
+          },
+          dvoatomni: {
+            q: "Zakaj ima dvoatomni plin pri isti temperaturi in enaki količini več notranje energije kot enoatomni plin?",
+            ok: "Ker se dvoatomne molekule poleg premega gibanja še vrtijo.",
+            w: [["Ker so dvoatomne molekule težje.", "Povprečna kinetična energija premega gibanja je pri isti temperaturi enaka ne glede na maso."], ["Ker se dvoatomne molekule med seboj privlačijo.", "V idealnem plinu molekule med seboj ne delujejo."], ["Ker imajo dvoatomne molekule pri isti temperaturi večjo hitrost.", "Pri isti temperaturi imajo težje molekule manjšo hitrost premega gibanja."]],
+            s: "Premo gibanje da vsaki molekuli $\\frac{3}{2} k T$, vrtenje okoli dveh osi še $k T$. Zato je za dvoatomni plin $W_n = \\frac{5}{2}\\,\\frac{m}{M}\\,R T$.",
+            f: ["W_n = \\frac{5}{2}\\,\\frac{m}{M}\\,R T"],
+          },
+          katera: {
+            q: "Pri kateri spremembi idealnega plina se notranja energija ne spremeni, plin pa vseeno izmenja toploto z okolico?",
+            ok: "Pri izotermni spremembi.",
+            w: [["Pri izobarni spremembi.", "Pri stalnem tlaku se temperatura spremeni, zato tudi notranja energija."], ["Pri izohorni spremembi.", "Pri stalni prostornini gre vsa toplota v notranjo energijo, ta se spremeni."], ["Pri adiabatni spremembi.", "Pri adiabatni spremembi plin toplote ne izmenja, notranja energija pa se spremeni za delo."]],
+            s: "Notranja energija idealnega plina je odvisna le od temperature. Pri izotermni spremembi je $\\Delta W_n = 0$ in $Q = -A$.",
+            f: ["\\Delta W_n = 0", "Q = -A"],
+          },
+        }[Q];
+        return T(P.q, choice(r, P.ok, P.w), "Uporabi prvi zakon termodinamike $A + Q = \\Delta W_n$ in dejstvo, da je notranja energija idealnega plina odvisna le od temperature.", giP, ["\\text{pravilna trditev}"], P.f, [`Pravilno: ${P.ok}`, P.s]);
+      });
+    },
+  },
+  {
+    // Zrcala in oko (lekcija FIZ-SS-3/zrcala-in-oko): f = r/2 pri vbočenem (zbiralnem), f = −r/2 pri izbočenem (razpršilnem)
+    // zrcalu, razpršilna leča f < 0; 1/f = 1/a + 1/b, b < 0 pri navidezni sliki, S/P = |b|/a; lomnost D = 1/f (f v metrih).
+    id: "dod-fiz-ss-zrcala-oko",
+    topics: ["FIZ-SS-3/zrcala-in-oko"],
+    gen(level, r) {
+      const n = ime(r);
+      const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+      const dec = (x) => Math.min(2, sigd(x)); // 2–3 veljavna mesta, največ dve decimalki
+      const bOf = (f, a) => 1 / (1 / f - 1 / a);
+      const ul = (x, u) => `\\frac{1}{${qty(tx(x), u)}}`; // 1/x z enoto
+      const ulS = (x, u) => (x < 0 ? `-${ul(-x, u)}` : ul(x, u)); // predznak pred ulomkom
+      const ENACBA = "\\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b}";
+      const POV = "\\frac{S}{P} = \\frac{|b|}{a}";
+      const UA = { unitAlternatives: ["D", "1/m", "m-1", "m^-1", "dioptrij"] };
+      const kind = r.pick(["zbiralno", "zbiralno", "izboceno", "leca", "oko", "oko"]);
+
+      if (kind === "oko") {
+        const sub = r.pick(level === 1 ? ["kratko", "recept"] : level === 2 ? ["kratko", "daljno", "recept"] : ["daljno", "daljno", "bliznja"]);
+        const FO = [ENACBA, "D = \\frac{1}{f}"];
+        const BERE = ["knjigo", "časopis", "zemljevid", "recept za kosilo"];
+        if (sub === "kratko") {
+          const d = r.int(4, 40) * 5; // daljna točka v cm (20 … 200)
+          const dm = d / 100;
+          const D = -1 / dm;
+          return T(
+            `${n} ima kratkovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni največ $${d}\\ \\mathrm{cm}$ (daljna točka). Kolikšno lomnost morajo imeti očala, s katerimi bodo ostri tudi zelo oddaljeni predmeti? Razdaljo med očali in očesom zanemari. Zaokroži na dve decimalki.`,
+            num(D, "dpt", 2, [M(-D, "Kratkovidno oko lomi premočno, zato potrebuje razpršilno lečo z negativno lomnostjo."), M(-1 / d, "Razdaljo pretvori v metre, ker je dioptrija enaka 1/m."), M(-dm, "Lomnost je obratna vrednost goriščne razdalje: D = 1/f.")], UA),
+            "Očala morajo zelo oddaljen predmet preslikati v navidezno sliko v daljni točki, na strani predmeta. Razdalje zapiši v metrih.",
+            [`\\text{daljna točka} = ${d}\\ \\mathrm{cm}`],
+            ["D"],
+            FO,
+            [
+              "Očala morajo zelo oddaljen predmet preslikati v daljno točko, na isto stran, kjer je predmet; ta slika je navidezna.",
+              `$\\frac{1}{a} \\approx 0$, $b = ${qty(tx(-dm), "m")}$`,
+              `$D = \\frac{1}{f} = \\frac{1}{a} + \\frac{1}{b} = 0 - ${ul(dm, "m")} ${res(D, 2, "dpt")}$`,
+              "Lomnost je negativna: očala so razpršilna leča.",
+            ],
+          );
+        }
+        if (sub === "recept") {
+          const Dv = -r.int(2, 16) / 4; // −0,5 … −4 dpt
+          const fm = 1 / Dv;
+          const far = -100 / Dv; // cm
+          const alt = roundHalfUp(roundHalfUp(-fm, 2) * 100, 0);
+          return T(
+            `Očala, ki jih nosi ${n}, imajo lomnost $${tx(Dv)}\\ \\mathrm{dpt}$ in so ravno prava za gledanje v daljavo. Kako daleč je daljna točka očesa, torej do katere razdalje so predmeti brez očal še ostri? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
+            num(far, "cm", 0, [M(far / 100, "Rezultat pretvori v centimetre."), M(-far, "Razdalja do daljne točke je pozitivna; negativen je le b navidezne slike."), M(-Dv * 100, "Goriščna razdalja je obratna vrednost lomnosti: f = 1/D, ne D.")], alt !== roundHalfUp(far, 0) ? { alsoAccept: [alt] } : {}),
+            "Očala oddaljen predmet preslikajo v navidezno sliko v daljni točki. Iz lomnosti izračunaj goriščno razdaljo.",
+            [dat("D", tx(Dv), "dpt")],
+            ["\\text{daljna točka}"],
+            FO,
+            [
+              `$f = \\frac{1}{D} = \\frac{1}{${qty(tx(Dv), "m^{-1}")}} ${res(fm, 2, "m")}$`,
+              "Oddaljen predmet ima $\\frac{1}{a} \\approx 0$, zato je $b = f$: navidezna slika na strani predmeta.",
+              `Daljna točka je $|b| ${res(far, 0, "cm")}$ od očesa.`,
+            ],
+          );
+        }
+        if (sub === "daljno") {
+          const dB = r.int(5, 30) * 10; // bližnja točka v cm (50 … 300)
+          let aR = r.pick([25, 25, 25, 30, 35, 40]);
+          if (aR > dB - 20) aR = 25;
+          const D = 100 / aR - 100 / dB;
+          const alt = roundHalfUp(100 / aR, 2) - roundHalfUp(100 / dB, 2);
+          const kaj = r.pick(BERE);
+          const uvod = r.next() < 0.5 ? `${n} ima daljnovidne oči: brez očal ostro vidi le predmete, ki so od oči oddaljeni vsaj $${dB}\\ \\mathrm{cm}$ (bližnja točka).` : `Babica z leti ne vidi več ostro od blizu: njena bližnja točka je $${dB}\\ \\mathrm{cm}$ od oči.`;
+          return T(
+            `${uvod} ${kaj[0].toUpperCase()}${kaj.slice(1)} želi brati na razdalji $${aR}\\ \\mathrm{cm}$. Kolikšno lomnost morajo imeti očala za branje? Razdaljo med očali in očesom zanemari. Zaokroži na dve decimalki.`,
+            num(D, "dpt", 2, [M(100 / aR + 100 / dB, "Slika v bližnji točki je navidezna, zato je b negativen: 1/b odštej."), M(100 / aR, "Očala ne preslikajo besedila v neskončnost, ampak v bližnjo točko."), M(-D, "Daljnovidno oko lomi prešibko, zato potrebuje zbiralno lečo s pozitivno lomnostjo.")], { ...UA, ...(roundHalfUp(alt, 2) !== roundHalfUp(D, 2) ? { alsoAccept: [roundHalfUp(alt, 2)] } : {}) }),
+            "Očala morajo besedilo preslikati v navidezno sliko v bližnji točki, na strani besedila. Razdalje zapiši v metrih.",
+            [`\\text{bližnja točka} = ${dB}\\ \\mathrm{cm}`, dat("a", aR, "cm")],
+            ["D"],
+            FO,
+            [
+              "Očala morajo besedilo preslikati v bližnjo točko, na isto stran, kjer je besedilo; slika je navidezna.",
+              `$a = ${qty(tx(aR / 100), "m")}$, $b = ${qty(tx(-dB / 100), "m")}$`,
+              `$D = \\frac{1}{a} + \\frac{1}{b} = ${ul(aR / 100, "m")} - ${ul(dB / 100, "m")} ${res(D, 2, "dpt")}$`,
+              "Lomnost je pozitivna: očala so zbiralna leča.",
+            ],
+          );
+        }
+        // bliznja: iz lomnosti očal za branje in razdalje branja izračunaj bližnjo točko
+        const aR = r.pick([25, 25, 30, 40]);
+        const Dv = r.int(Math.ceil((100 / aR - 2) * 4), Math.floor((100 / aR - 0.5) * 4)) / 4;
+        const inv = Dv - 100 / aR; // 1/b v m^-1 (< 0)
+        const bm = 1 / inv;
+        const dB = -100 * bm;
+        const alt = roundHalfUp(-100 / roundHalfUp(inv, 2), 0);
+        const kaj = r.pick(BERE);
+        return T(
+          `${n} nosi očala za branje z lomnostjo $${tx(Dv)}\\ \\mathrm{dpt}$. Z njimi ostro bere ${kaj} na razdalji $${aR}\\ \\mathrm{cm}$: očala ${kaj === "knjigo" ? "jo" : "ga"} preslikajo ravno v bližnjo točko očesa. Kako daleč od očesa je bližnja točka brez očal? Razdaljo med očali in očesom zanemari. Rezultat zapiši v cm in zaokroži na celo število.`,
+          num(dB, "cm", 0, [M(100 / (Dv + 100 / aR), "Iz 1/f = 1/a + 1/b sledi 1/b = D - 1/a: 1/a odštej od lomnosti."), M(100 / Dv, "Bližnja točka ni goriščna razdalja očal; uporabi enačbo leče z navidezno sliko."), M(dB / 100, "Rezultat pretvori v centimetre.")], alt !== roundHalfUp(dB, 0) ? { alsoAccept: [alt] } : {}),
+          "Očala preslikajo besedilo v navidezno sliko v bližnji točki. Iz enačbe leče izrazi $\\frac{1}{b}$; razdalje zapiši v metrih.",
+          [dat("D", tx(Dv), "dpt"), dat("a", aR, "cm")],
+          ["\\text{bližnja točka}"],
+          [...FO, "\\frac{1}{b} = D - \\frac{1}{a}"],
+          [
+            `$\\frac{1}{b} = D - \\frac{1}{a} = ${qty(tx(Dv), "m^{-1}")} - ${ul(aR / 100, "m")} ${res(inv, 2, "m^{-1}")}$`,
+            `$b ${res(bm, 2, "m")}$: slika je navidezna, na strani besedila.`,
+            `Bližnja točka je $|b| ${res(dB, 0, "cm")}$ od očesa.`,
+          ],
+        );
+      }
+
+      // Zrcala in razpršilna leča: razdalja slike b, višina slike S ali vrsta slike
+      const VZOR = {
+        zbiralno: [
+          { f: [8, 30], real: true, virt: true, P: [2, 8, 0], t: (z, a, P) => `Pri vaji iz optike postavimo svečo${P ? `, visoko $${P}$,` : ""} $${a}$ pred vbočeno (zbiralno) zrcalo ${z}.` },
+          { f: [15, 40], real: false, virt: true, P: [2, 3, 1], t: (z, a, P) => `Kozmetično zrcalo je vbočeno (zbiralno) zrcalo ${z}. ${n} si v njem ogleduje oko${P ? `, visoko $${P}$` : ""}, ki je $${a}$ pred zrcalom.` },
+          { f: [2, 5], real: true, virt: false, aR: [12, 35], P: [18, 24, 0], t: (z, a, P) => `Notranja stran žlice je vbočeno (zbiralno) zrcalo ${z}. Obraz${P ? `, visok $${P}$,` : ""} je $${a}$ pred žlico.` },
+          { f: [20, 60], real: true, virt: false, aR: [150, 400], P: [10, 40, 0], t: (z, a, P) => `Na mizi stoji vbočeno (zbiralno) zrcalo ${z}. Vaza z rožo na drugem koncu sobe${P ? `, visoka $${P}$,` : ""} je $${a}$ pred zrcalom.` },
+        ],
+        izboceno: [
+          { u: "m", R: [1.5, 3, 1], a: [5, 25, 0], P: [1.4, 1.6, 1], t: (z, a, P) => `Na nepreglednem ovinku stoji izbočeno (razpršilno) prometno zrcalo ${z}. Avto${P ? `, visok $${P}$,` : ""} je $${a}$ pred zrcalom.` },
+          { u: "cm", R: [3, 5, 0], a: [20, 100, 0], P: [20, 24, 0], t: (z, a, P) => `Zrcalna novoletna kroglica je izbočeno (razpršilno) zrcalo ${z}. Obraz${P ? `, visok $${P}$,` : ""} je $${a}$ pred kroglico.` },
+          { u: "m", R: [0.8, 2, 1], a: [3, 12, 0], P: [1.6, 1.9, 2], t: (z, a, P) => `V trgovini visi varnostno izbočeno (razpršilno) zrcalo ${z}. Kupec${P ? `, visok $${P}$,` : ""} stoji $${a}$ pred zrcalom.` },
+          { u: "m", R: [1.2, 2.5, 1], a: [8, 40, 0], P: [1.4, 1.6, 1], t: (z, a, P) => `Bočno ogledalo avtomobila je izbočeno (razpršilno) zrcalo ${z}. Avto za nami${P ? `, visok $${P}$,` : ""} je $${a}$ od ogledala.` },
+        ],
+        leca: [
+          { f: () => -r.int(8, 30), a: [5, 60, 0], P: [2, 8, 0], t: (z, a, P) => `Pri vaji iz optike postavimo puščico${P ? `, visoko $${P}$,` : ""} $${a}$ pred razpršilno lečo ${z}.` },
+          { f: () => -r.int(5, 20) * 5, a: [20, 150, 0], P: [2, 6, 0], t: (z, a, P) => `Leča kratkovidnih očal je razpršilna, ${z}. ${n} skozi lečo gleda napis${P ? `, visok $${P}$` : ""}, ki je $${a}$ pred lečo.` },
+          { f: () => -r.dec(1, 3, 1), a: [80, 250, 0], P: [160, 190, 0], t: (z, a, P) => `V preprostem modelu je kukalo na vratih ena sama razpršilna leča ${z}. Obiskovalec${P ? `, visok $${P}$,` : ""} stoji $${a}$ pred kukalom.` },
+        ],
+      }[kind];
+      const V = r.pick(VZOR);
+      let ask = r.pick(
+        kind === "zbiralno"
+          ? level === 1 ? ["b", "b", "vrsta"] : level === 2 ? ["b", "S", "vrsta"] : ["S", "S", "vrsta"]
+          : level === 1 ? ["b"] : level === 2 ? ["b", "S"] : ["S"],
+      );
+      const u = V.u || "cm";
+      const zrcalo = kind !== "leca";
+      let f, R, a, z, gF, fKorak, fForm, fAlt, fHint;
+      if (kind === "zbiralno") {
+        f = r.int(V.f[0], V.f[1]);
+        const zR = r.next() < (level === 1 ? 0.5 : level === 2 ? 0.7 : 1);
+        R = 2 * f;
+        const real = V.real && (!V.virt || r.next() < 0.65);
+        for (let i = 0; i < 30; i++) {
+          a = real ? (V.aR ? r.int(V.aR[0], V.aR[1]) : r.int(Math.ceil(1.3 * f), Math.max(Math.ceil(1.3 * f) + 2, Math.round(5 * f)))) : r.int(Math.max(2, Math.ceil(0.3 * f)), Math.floor(0.75 * f));
+          if (Math.abs(a - 2 * f) >= 0.2 * f) break; // brez slike, enako velike kot predmet (vrsta slike)
+        }
+        z = zR ? `s polmerom ukrivljenosti $${qty(tx(R), u)}$` : `z goriščno razdaljo $${qty(tx(f), u)}$`;
+        gF = [zR ? dat("r", tx(R), u) : dat("f", tx(f), u)];
+        fKorak = zR ? [`$f = \\frac{r}{2} = \\frac{${tx(R)}}{2}\\ \\mathrm{${u}} = ${qty(tx(f), u)}$`] : [];
+        fForm = zR ? ["f = \\frac{r}{2}"] : [];
+        fAlt = zR ? [{ f: R, why: "Goriščna razdalja zrcala je polovica polmera ukrivljenosti: f = r/2." }] : [];
+        fHint = zR ? "Najprej izračunaj goriščno razdaljo zrcala iz polmera ukrivljenosti. " : "";
+      } else if (kind === "izboceno") {
+        R = r.dec(V.R[0], V.R[1], V.R[2]);
+        f = -R / 2;
+        a = r.int(V.a[0], V.a[1]);
+        z = `s polmerom ukrivljenosti $${qty(tx(R), u)}$`;
+        gF = [dat("r", tx(R), u)];
+        fKorak = [`Zrcalo je izbočeno (razpršilno), zato je goriščna razdalja negativna: $f = -\\frac{r}{2} = -\\frac{${tx(R)}}{2}\\ \\mathrm{${u}} = ${qty(tx(f), u)}$`];
+        fForm = ["f = -\\frac{r}{2}"];
+        fAlt = [{ f: R / 2, why: "Izbočeno zrcalo je razpršilno, zato ima negativno goriščno razdaljo: f = -r/2." }, { f: -R, why: "Goriščna razdalja je polovica polmera ukrivljenosti: f = -r/2, ne -r." }];
+        fHint = "Najprej izračunaj goriščno razdaljo; izbočeno zrcalo je razpršilno, zato je $f < 0$. ";
+      } else {
+        f = V.f();
+        for (let i = 0; i < 30; i++) {
+          a = r.int(V.a[0], V.a[1]);
+          if (Math.abs(a + f) >= 0.15 * -f) break; // a ni blizu |f| (smiselna tipična napaka s pozitivnim f)
+        }
+        z = `z goriščno razdaljo $${qty(tx(f), u)}$`;
+        gF = [dat("f", tx(f), u)];
+        fKorak = [];
+        fForm = [];
+        fAlt = [{ f: -f, why: "Razpršilna leča ima negativno goriščno razdaljo; vstavi f z negativnim predznakom." }];
+        fHint = "Razpršilna leča ima negativno goriščno razdaljo. ";
+      }
+      const b = bOf(f, a);
+      const db = dec(b);
+      const bR = roundHalfUp(b, db);
+      const m = Math.abs(b) / a;
+      const real = b > 0;
+      if (ask === "vrsta" && Math.abs(m - 1) < 0.05) ask = "b"; // skoraj enako velika slika: brez vprašanja o velikosti
+      const vel = Math.abs(m - 1) < 1e-9 ? "enako velika" : m > 1 ? "povečana" : "pomanjšana";
+      const opis = `${real ? "realna, obrnjena" : "navidezna, pokončna"}, ${vel}`;
+      const lega = real ? "pred zrcalom" : zrcalo ? "za zrcalom" : "pred lečo, na strani predmeta";
+      const kje = zrcalo ? "zrcala" : "leče";
+      const korakB = [
+        ...fKorak,
+        `$\\frac{1}{b} = \\frac{1}{f} - \\frac{1}{a} = ${ulS(f, u)} - ${ul(a, u)}$`,
+        `$b ${res(b, db, u)}$`,
+        `$b ${real ? ">" : "<"} 0$: slika je ${real ? "realna" : "navidezna"}, ${lega}.`,
+      ];
+      const znakWhy =
+        kind === "zbiralno"
+          ? real
+            ? "Realna slika zrcala nastane pred zrcalom, zato je b pozitiven."
+            : "Predmet je bližje od gorišča, zato je slika navidezna, za zrcalom, in b je negativen."
+          : kind === "izboceno"
+            ? "Izbočeno zrcalo da navidezno sliko za zrcalom, zato je b negativen."
+            : "Razpršilna leča da navidezno sliko na strani predmeta, zato je b negativen.";
+      const plusWhy = "Iz 1/f = 1/a + 1/b sledi 1/b = 1/f - 1/a: 1/a odštej, ne prištej.";
+      const bPlus = 1 / (1 / f + 1 / a);
+      const zac = (P) => V.t(z, qty(tx(a), u), P);
+      const baseHint = `${fHint}Iz enačbe ${kje} izrazi $\\frac{1}{b}$`;
+
+      if (ask === "b") {
+        return T(
+          `${zac("")} Kje nastane slika? Izračunaj razdaljo slike $b$ od ${zrcalo ? "temena zrcala" : "leče"}; pri navidezni sliki zapiši $b$ z negativnim predznakom. Rezultat zapiši v ${u} in zaokroži ${dw(db)}.`,
+          num(b, u, db, [...fAlt.map((x) => M(bOf(x.f, a), x.why)), M(-b, znakWhy), M(bPlus, plusWhy)]),
+          `${baseHint}. Pazi na predznake: $f < 0$ pri razpršilni napravi, $b < 0$ pri navidezni sliki.`,
+          [...gF, dat("a", tx(a), u)],
+          ["b"],
+          [...fForm, ENACBA],
+          [...korakB, `Slika je ${opis}.`],
+        );
+      }
+      if (ask === "vrsta") {
+        const OPC = ["realna, obrnjena, pomanjšana", "realna, obrnjena, povečana", "navidezna, pokončna, povečana", "navidezna, pokončna, pomanjšana"];
+        const ok = `${opis[0].toUpperCase()}${opis.slice(1)}`;
+        const zakaj = (o) => {
+          if (o.startsWith("navidezna") && real) return "Predmet je dlje od gorišča, zato se odbiti žarki sekajo pred zrcalom: slika je realna in obrnjena.";
+          if (o.startsWith("realna") && !real) return "Predmet je bližje od gorišča, zato se odbiti žarki razhajajo; sekajo se le njihovi podaljški za zrcalom: slika je navidezna in pokončna.";
+          if (!real) return "Navidezno pomanjšano sliko da izbočeno zrcalo; navidezna slika vbočenega zrcala je povečana.";
+          return m < 1 ? "Predmet je dlje od središča ukrivljenosti (a > r), zato je slika bližje zrcalu in manjša od predmeta." : "Predmet je med goriščem in središčem ukrivljenosti, zato je slika dlje od zrcala kot predmet in večja od njega.";
+        };
+        const wrong = OPC.filter((o) => o !== opis).map((o) => [`${o[0].toUpperCase()}${o.slice(1)}`, zakaj(o)]);
+        return T(
+          `${zac("")} Kakšna je slika?`,
+          choice(r, ok, wrong),
+          `${baseHint}, nato primerjaj $|b|$ z $a$.`,
+          [...gF, dat("a", tx(a), u)],
+          ["\\text{vrsta slike}"],
+          [...fForm, ENACBA, POV],
+          [...korakB, `$\\frac{S}{P} = \\frac{|b|}{a} ${res(m, 2)}$`, `Slika je ${opis}.`],
+        );
+      }
+      // ask === "S": višina slike (v cm)
+      const P = V.P[2] ? r.dec(V.P[0], V.P[1], V.P[2]) : r.int(V.P[0], V.P[1]);
+      const k = u === "m" ? 100 : 1;
+      const SofB = (bb) => ((P * Math.abs(bb)) / a) * k;
+      const S = SofB(b);
+      const dS = dec(S);
+      const S2 = SofB(bR);
+      const extra = roundHalfUp(S2, dS) !== roundHalfUp(S, dS) ? { alsoAccept: [roundHalfUp(S2, dS)] } : {};
+      return T(
+        `${zac(qty(tx(P), u))} Kolikšna je višina slike? Rezultat zapiši v cm in zaokroži ${dw(dS)}.`,
+        num(S, "cm", dS, [M(((P * a) / Math.abs(b)) * k, "Razmerje velikosti je obrnjeno: S/P = |b|/a, ne a/|b|."), ...fAlt.map((x) => M(SofB(bOf(x.f, a)), x.why)), M(SofB(bPlus), plusWhy)], extra),
+        `${baseHint}, nato višino slike iz povečave.`,
+        [...gF, dat("a", tx(a), u), dat("P", tx(P), u)],
+        ["S"],
+        [...fForm, ENACBA, POV],
+        [
+          ...korakB,
+          `$S = P \\cdot \\frac{|b|}{a} = ${tx(P)} \\cdot \\frac{${tx(Math.abs(bR), db)}}{${tx(a)}}\\ \\mathrm{${u}} ${u === "m" ? `${res(S / 100, dS + 2, "m")} = ${qty(tx(roundHalfUp(S, dS), dS), "cm")}` : res(S, dS, "cm")}$`,
+          `Slika je ${opis}.`,
+        ],
+      );
+    },
+  },
+  {
+    // Električno polje in prevodniki (lekcija FIZ-SS-2/elektricno-polje-in-prevodniki): naboj e, 1/(4πε₀) = 9,0·10⁹ V m/As,
+    // ε₀ = 8,85·10⁻¹² As/(V m), E v N/As = V/m. Točkasti naboj E = e/(4πε₀r²), vsota po komponentah; ena velika plošča
+    // E = e/(2ε₀S), dve nasprotno nabiti plošči e/(ε₀S) vmes in 0 zunaj, U = E d; prevodniki, elektroskop, ekvipotencialne ploskve.
+    id: "dod-fiz-ss-polje-prevodniki",
+    topics: ["FIZ-SS-2/elektricno-polje-in-prevodniki"],
+    gen(level, r) {
+      const KC = 9.0e9;
+      const cK = "\\frac{1}{4\\pi\\varepsilon_0} = 9{,}0 \\cdot 10^9\\ \\mathrm{V\\,m/As}";
+      const cE = "\\varepsilon_0 = 8{,}85 \\cdot 10^{-12}\\ \\mathrm{As/(V\\,m)}";
+      const sigd = (x, s = 3) => Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x))));
+      const dec = (x) => Math.min(2, sigd(x)); // 3 veljavna mesta, največ dve decimalki
+      // zaokrožitev na s veljavnih mest (vmesni rezultat, kot ga zapiše učenec): 56483 → 56500
+      const rsig = (x, s = 3) => {
+        const p = 10 ** (Math.floor(Math.log10(Math.abs(x))) - s + 1);
+        return roundHalfUp(x / p, 0) * p;
+      };
+      const nab = (q) => (q > 0 ? `+${tx(q)}` : tx(q));
+      const zn = (q) => (q > 0 ? "pozitiven" : "negativen");
+      const par = (v, d = null) => (v < 0 ? `(${tx(v, d)})` : tx(v, d));
+      const nAs = (v) => qty(nab(v), "nAs");
+      const UE_K = { unitAlternatives: ["kV/m", "kN/C"] };
+      const UE_V = { unitAlternatives: ["N/As", "N/C"] };
+      const UE_kV = { unitAlternatives: ["kN/As", "kN/C"] };
+      const UQ = { unitAlternatives: ["nC"] };
+      const FE = "E_i = \\frac{e_i}{4\\pi\\varepsilon_0 r_i^2}";
+      const KVAD = "Razdaljo v formuli kvadriraj: polje točkastega naboja pada s kvadratom razdalje.";
+      const CM2 = "Ploščino pretvori v kvadratne metre: 1 cm² = 0,0001 m².";
+      const MM = "Razmik pretvori v metre: 1 mm = 0,001 m.";
+      // alsoAccept, če učenec vmesna rezultata zaokroži na 3 veljavna mesta in dobi drugo zaokroženo vrednost
+      const alt = (exact, approx, d) => (Number.isFinite(approx) && roundHalfUp(approx, d) !== roundHalfUp(exact, d) ? { alsoAccept: [roundHalfUp(approx, d)] } : {});
+      // tipična napaka, ki se zaokroži v vrednost iz alsoAccept, bi bila sprejeta: izpustimo jo
+      const numX = (value, unit, d, mistakes, extra = {}) => num(value, unit, d, mistakes.filter((m) => !m || !(extra.alsoAccept || []).includes(roundHalfUp(m.value, d))), extra);
+      const vpis = (u, d) => `Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`;
+      // decimalke vmesnih vrednosti v rešitvi: vsaj dec(x), a toliko, da račun z zapisanimi vmesnimi vrednostmi da zapisani rezultat
+      const prikaz = (parts, f, total, dT) => {
+        for (let k = 0; k < 6; k++) {
+          const ds = parts.map((c) => dec(c) + k);
+          if (Math.abs(roundHalfUp(f(parts.map((c, i) => roundHalfUp(c, ds[i]))), dT) - roundHalfUp(total, dT)) < 1e-9) return ds;
+        }
+        return parts.map((c) => dec(c) + 6);
+      };
+      const pick = level === 1 ? ["os", "os", "plosca", "plosca", "pojmi"] : level === 2 ? ["os", "os", "pravi", "plosca", "dve", "dve", "pojmi"] : ["os", "trikotnik", "trikotnik", "pravi", "plosca", "dve", "dve", "pojmi"];
+      const kind = r.pick(pick);
+
+      // (1) dva naboja na premici, točka P na zveznici (med nabojema ali zunaj)
+      if (kind === "os") {
+        const lega = level === 1 ? "med" : r.pick(level === 2 ? ["med", "zunaj"] : ["med", "zunaj", "zunaj"]);
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const d = r.int(3, 10) * 2;
+          const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const q2 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          let xp;
+          let opisP;
+          if (lega === "med") {
+            const sredina = r.next() < 0.5;
+            xp = sredina ? d / 2 : r.int(2, d - 2);
+            opisP = sredina ? "na sredini daljice AB" : `na daljici AB, $${xp}\\ \\mathrm{cm}$ desno od A`;
+            if (!sredina && xp === d / 2) opisP = "na sredini daljice AB";
+          } else {
+            const b = r.int(2, 10);
+            const desno = r.next() < 0.5;
+            xp = desno ? d + b : -b;
+            opisP = desno ? `na podaljšku zveznice, $${b}\\ \\mathrm{cm}$ desno od B` : `na podaljšku zveznice, $${b}\\ \\mathrm{cm}$ levo od A`;
+          }
+          const r1 = Math.abs(xp);
+          const r2 = Math.abs(xp - d);
+          // prispevka v kN/As s predznakom (os x v desno)
+          const c1 = (KC * q1 * 1e-9 * Math.sign(xp)) / (r1 / 100) ** 2 / 1000;
+          const c2 = (KC * q2 * 1e-9 * Math.sign(xp - d)) / (r2 / 100) ** 2 / 1000;
+          const Ex = c1 + c2;
+          const [lo, hi] = [Math.min(Math.abs(c1), Math.abs(c2)), Math.max(Math.abs(c1), Math.abs(c2))];
+          if (Math.abs(Ex) < 1 || Math.abs(Ex) < 0.2 * hi || lo < 0.1 * hi) continue; // oba prispevka štejeta, vsota ni skoraj nič
+          s = { d, q1, q2, xp, opisP, r1, r2, c1, c2, Ex };
+        }
+        if (!s) s = { d: 10, q1: 4, q2: -4, xp: 5, opisP: "na sredini daljice AB", r1: 5, r2: 5, c1: 14.4, c2: 14.4, Ex: 28.8 };
+        const { d, q1, q2, xp, opisP, r1, r2, c1, c2, Ex } = s;
+        const E = Math.abs(Ex);
+        const dE = dec(E);
+        const smer = (c) => (c > 0 ? "v desno" : "v levo");
+        const istaSmer = Math.sign(c1) === Math.sign(c2);
+        const given = [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AB}", d, "cm"), ...(lega === "med" && xp !== d / 2 ? [dat("\\overline{AP}", xp, "cm")] : []), ...(lega === "zunaj" ? [dat(xp > d ? "\\overline{BP}" : "\\overline{AP}", xp > d ? xp - d : -xp, "cm")] : []), cK];
+        const uvod = `Naboj $e_1 = ${nAs(q1)}$ je v točki A, naboj $e_2 = ${nAs(q2)}$ pa v točki B, $${d}\\ \\mathrm{cm}$ desno od A. Točka P leži ${opisP}.`;
+        const E1 = Math.abs(c1);
+        const E2 = Math.abs(c2);
+        const [d1, d2] = prikaz([c1, c2], ([a, b]) => Math.abs(a + b), E, dE);
+        const korakE = (i, q, rr, Ei, c, di) => `$E_${i} = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q))} \\cdot 10^{-9}}{${tx(rr / 100)}^2}\\ \\mathrm{N/As} ${res(Ei, di, "kN/As")}$; naboj $e_${i}$ je ${zn(q)}, zato $E_${i}$ kaže ${q > 0 ? "stran od njega" : "proti njemu"}, ${smer(c)}.`;
+        const koraki = [
+          `Razdalji do P: $r_1 = ${qty(tx(r1 / 100), "m")}$, $r_2 = ${qty(tx(r2 / 100), "m")}$.`,
+          korakE(1, q1, r1, E1, c1, d1),
+          korakE(2, q2, r2, E2, c2, d2),
+          `Os $x$ v desno, prispevka seštejemo s predznakoma: $E_x = ${tx(c1, d1)} + ${par(c2, d2)} ${res(Ex, dE, "kN/As")}$.`,
+        ];
+        const smerTxt = Ex > 0 ? "V desno (v smeri od A proti B)." : "V levo (v smeri od B proti A).";
+        if (level >= 2 && r.next() < 0.35) {
+          const nasprotna = Ex > 0 ? "V levo (v smeri od B proti A)." : "V desno (v smeri od A proti B).";
+          const [dom, oth, Ed, Eo] = E1 > E2 ? [1, 2, E1, E2] : [2, 1, E2, E1];
+          const zakajNasp = istaSmer
+            ? `Oba prispevka v P kažeta ${smer(Ex)}: polje pozitivnega naboja kaže stran od njega, polje negativnega proti njemu.`
+            : `Prispevka sta nasprotna in prevlada večji, E${dom === 1 ? "₁" : "₂"} ≈ ${plain(Ed, dec(Ed))} kN/As proti E${oth === 1 ? "₁" : "₂"} ≈ ${plain(Eo, dec(Eo))} kN/As; ta kaže ${smer(Ex)}.`;
+          return T(
+            `${uvod} Kam kaže jakost električnega polja v P?`,
+            choice(r, smerTxt, [
+              [nasprotna, zakajNasp],
+              ["Polje v P je nič.", istaSmer ? "Prispevka se ne izničita, ker kažeta v isto smer." : "Prispevka sta nasprotna, a nista enako velika, zato se ne izničita."],
+              ["Pravokotno na zveznico AB.", "Točka P leži na zveznici, zato oba prispevka ležita na tej premici; tudi njuna vsota je vzdolž zveznice."],
+            ]),
+            "Za vsak naboj posebej določi smer njegovega polja v P (stran od pozitivnega, proti negativnemu naboju) in primerjaj velikosti prispevkov.",
+            given,
+            ["\\text{smer } \\vec{E}"],
+            [FE, "E_x = E_{1x} + E_{2x}"],
+            [...koraki, `Pravilno: ${smerTxt}`],
+          );
+        }
+        const narobeVsota = istaSmer ? M(Math.abs(E1 - E2), "Prispevka v P kažeta v isto smer, zato ju seštej. Smer vsakega določi s skico (stran od pozitivnega, proti negativnemu naboju), ne s predznakom naboja v formuli.") : M(E1 + E2, "Prispevka v P kažeta v nasprotni smeri, zato ju odštej, ne seštej.");
+        const nek = (rr) => (KC * 1e-9) / (rr / 100) / 1000;
+        const bk = (a, b) => Math.abs(Math.sign(c1) * a + Math.sign(c2) * b);
+        const napake = [narobeVsota, M(bk(nek(r1) * Math.abs(q1), nek(r2) * Math.abs(q2)), KVAD)];
+        if (lega === "zunaj") {
+          const blizu = Math.min(r1, r2);
+          const dalec = (rr) => (rr === blizu ? rr : d); // do oddaljenega naboja vzame le AB
+          napake.push(M(bk((KC * Math.abs(q1) * 1e-9) / (dalec(r1) / 100) ** 2 / 1000, (KC * Math.abs(q2) * 1e-9) / (dalec(r2) / 100) ** 2 / 1000), "Do bolj oddaljenega naboja je razdalja vsota razdalje AB in razdalje od bližjega naboja do P, ne samo AB."));
+        } else if (r1 !== r2) {
+          napake.push(M(bk((KC * Math.abs(q1) * 1e-9) / (r1 / 100) ** 2 / 1000, (KC * Math.abs(q2) * 1e-9) / (r1 / 100) ** 2 / 1000), "Naboja sta od P različno oddaljena: do A je razdalja AP, do B pa AB − AP."));
+        }
+        return T(
+          `${uvod} Kolikšna je jakost električnega polja v P? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, napake.filter((m) => m.value > 1e-9), { ...UE_K, ...alt(E, Math.abs(Math.sign(c1) * rsig(E1) + Math.sign(c2) * rsig(E2)), dE) }),
+          "Izračunaj prispevek vsakega naboja posebej, nato na skici določi, kam v P kaže vsak od njiju, in ju seštej s predznakoma.",
+          given,
+          ["E"],
+          [FE, "E_x = E_{1x} + E_{2x}"],
+          [...koraki, `Jakost polja v P je $E ${res(E, dE, "kN/As")}$, ${smer(Ex)}${istaSmer ? "" : `, v smeri večjega prispevka`}.`],
+        );
+      }
+
+      // (2a) pravokotni trikotnik: naboja v A in B, točka C pri pravem kotu
+      if (kind === "pravi") {
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const a = r.int(2, 12);
+          const b = r.int(2, 12);
+          if (a === b) continue;
+          const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const q2 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+          const E1 = (KC * Math.abs(q1) * 1e-9) / (a / 100) ** 2 / 1000;
+          const E2 = (KC * Math.abs(q2) * 1e-9) / (b / 100) ** 2 / 1000;
+          if (Math.hypot(E1, E2) < 1 || Math.min(E1, E2) < 0.15 * Math.max(E1, E2)) continue;
+          s = { a, b, q1, q2, E1, E2 };
+        }
+        if (!s) s = { a: 4, b: 6, q1: 4, q2: -6, E1: 22.5, E2: 15 };
+        const { a, b, q1, q2, E1, E2 } = s;
+        const E = Math.hypot(E1, E2);
+        const dE = dec(E);
+        const [d1, d2] = prikaz([E1, E2], ([x, y]) => Math.hypot(x, y), E, dE);
+        return T(
+          `V oglišču A pravokotnega trikotnika ABC s pravim kotom pri C je naboj $e_1 = ${nAs(q1)}$, v oglišču B pa naboj $e_2 = ${nAs(q2)}$. Kateti merita $\\overline{AC} = ${a}\\ \\mathrm{cm}$ in $\\overline{BC} = ${b}\\ \\mathrm{cm}$. Kolikšna je jakost električnega polja v oglišču C? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, [M(E1 + E2, "Prispevka sta pravokotna drug na drugega, zato velikosti vsote ne dobiš z navadnim seštevanjem, ampak po Pitagorovem izreku."), M(Math.abs(E1 - E2), "Odštevanje velja le za nasprotna prispevka na isti premici; ta prispevka sta pravokotna."), M(Math.hypot((KC * Math.abs(q1) * 1e-9) / (a / 100) / 1000, (KC * Math.abs(q2) * 1e-9) / (b / 100) / 1000), KVAD)], { ...UE_K, ...alt(E, Math.hypot(rsig(E1), rsig(E2)), dE) }),
+          "Izračunaj prispevek vsakega naboja v C. Premisli, kakšen kot oklepata, preden ju sešteješ.",
+          [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AC}", a, "cm"), dat("\\overline{BC}", b, "cm"), cK],
+          ["E"],
+          [FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+          [
+            `$E_1 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q1))} \\cdot 10^{-9}}{${tx(a / 100)}^2}\\ \\mathrm{N/As} ${res(E1, d1, "kN/As")}$, vzdolž CA ${q1 > 0 ? "stran od A" : "proti A"}.`,
+            `$E_2 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q2))} \\cdot 10^{-9}}{${tx(b / 100)}^2}\\ \\mathrm{N/As} ${res(E2, d2, "kN/As")}$, vzdolž CB ${q2 > 0 ? "stran od B" : "proti B"}.`,
+            "Kateti sta pravokotni, zato sta prispevka komponenti vsote v smereh CA in CB.",
+            `$E = \\sqrt{E_1^2 + E_2^2} = \\sqrt{${tx(E1, d1)}^2 + ${tx(E2, d2)}^2}\\ \\mathrm{kN/As} ${res(E, dE, "kN/As")}$`,
+          ],
+        );
+      }
+
+      // (2b) točka P nad sredino daljice AB, geometrija 3-4-5
+      if (kind === "trikotnik") {
+        const k = r.pick([1, 1.5, 2, 2.5, 3]);
+        const [p, h0] = r.pick([[3, 4], [4, 3]]);
+        const a = p * k; // pol razdalje AB v cm
+        const h = h0 * k;
+        const rr = 5 * k;
+        const enaka = r.next() < 0.45;
+        const q1 = r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+        const q2 = enaka ? Math.abs(q1) * (r.next() < 0.5 ? 1 : -1) : r.int(1, 12) * (r.next() < 0.5 ? 1 : -1);
+        const E1 = (KC * Math.abs(q1) * 1e-9) / (rr / 100) ** 2 / 1000;
+        const E2 = (KC * Math.abs(q2) * 1e-9) / (rr / 100) ** 2 / 1000;
+        const cx = a / rr;
+        const cy = h / rr;
+        // A(−a, 0), B(a, 0), P(0, h): vektor od A do P (a, h), od B do P (−a, h)
+        const E1x = Math.sign(q1) * E1 * cx;
+        const E1y = Math.sign(q1) * E1 * cy;
+        const E2x = -Math.sign(q2) * E2 * cx;
+        const E2y = Math.sign(q2) * E2 * cy;
+        const Ex = E1x + E2x;
+        const Ey = E1y + E2y;
+        const E = Math.hypot(Ex, Ey);
+        const dE = dec(E);
+        const AB = 2 * a;
+        const given = [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AB}", tx(AB), "cm"), dat("h", tx(h), "cm"), cK];
+        const uvod = `Naboj $e_1 = ${nAs(q1)}$ je v točki A, naboj $e_2 = ${nAs(q2)}$ v točki B, $${qty(tx(AB), "cm")}$ desno od A. Točka P leži $${qty(tx(h), "cm")}$ nad sredino daljice AB.`;
+        const f2 = (x) => tx(x, 2);
+        const koraki = [
+          `Izhodišče v sredini AB, os $x$ v desno, $y$ navzgor: A $(${tx(-a)}; 0)$, B $(${tx(a)}; 0)$, P $(0; ${tx(h)})$, v centimetrih.`,
+          `$r = \\sqrt{${tx(a)}^2 + ${tx(h)}^2}\\ \\mathrm{cm} = ${qty(tx(rr), "cm")}$`,
+          `$E_1 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q1))} \\cdot 10^{-9}}{${tx(rr / 100)}^2}\\ \\mathrm{N/As} ${res(E1, dec(E1), "kN/As")}$, $E_2 ${res(E2, dec(E2), "kN/As")}$`,
+          `Deleža smeri sta $${tx(a)}/${tx(rr)} = ${f2(cx)}$ vodoravno in $${tx(h)}/${tx(rr)} = ${f2(cy)}$ navpično. $E_1$ kaže ${q1 > 0 ? "stran od A" : "proti A"}: $E_{1x} ${res(E1x, dec(E1x), "kN/As")}$, $E_{1y} ${res(E1y, dec(E1y), "kN/As")}$.`,
+          `$E_2$ kaže ${q2 > 0 ? "stran od B" : "proti B"}: $E_{2x} ${res(E2x, dec(E2x), "kN/As")}$, $E_{2y} ${res(E2y, dec(E2y), "kN/As")}$.`,
+          `$E_x = E_{1x} + E_{2x} ${Math.abs(Ex) < 1e-9 ? "= 0" : res(Ex, dec(Ex), "kN/As")}$, $E_y = E_{1y} + E_{2y} ${Math.abs(Ey) < 1e-9 ? "= 0" : res(Ey, dec(Ey), "kN/As")}$`,
+        ];
+        const H_AB = "Vzporedno z AB, v smeri od A proti B.";
+        const H_BA = "Vzporedno z AB, v smeri od B proti A.";
+        const V_OUT = "Pravokotno na AB, stran od daljice AB.";
+        const V_IN = "Pravokotno na AB, proti daljici AB.";
+        if (enaka && r.next() < 0.4) {
+          let ok;
+          let wrong;
+          if (q1 * q2 < 0) {
+            const [pos, neg] = q1 > 0 ? ["A", "B"] : ["B", "A"];
+            ok = q1 > 0 ? H_AB : H_BA;
+            const navp = "Naboja sta nasprotna, zato ena navpična komponenta kaže stran od AB, druga proti AB; enako veliki sta, zato se izničita.";
+            wrong = [[q1 > 0 ? H_BA : H_AB, `Polje kaže stran od pozitivnega naboja in proti negativnemu, zato vodoravni komponenti obeh prispevkov kažeta od ${pos} proti ${neg}.`], [V_OUT, navp], [V_IN, navp]];
+          } else {
+            ok = q1 > 0 ? V_OUT : V_IN;
+            const vod = "Vodoravni komponenti prispevkov sta enako veliki in nasprotni, zato se izničita.";
+            wrong = [[H_AB, vod], [H_BA, vod], [q1 > 0 ? V_IN : V_OUT, q1 > 0 ? "Polje pozitivnih nabojev kaže stran od njiju, zato navpični komponenti kažeta stran od AB." : "Polje negativnih nabojev kaže proti njima, zato navpični komponenti kažeta proti AB."]];
+          }
+          return T(
+            `${uvod} Kam kaže jakost električnega polja v P?`,
+            choice(r, ok, wrong),
+            "Nariši oba prispevka v P (stran od pozitivnega, proti negativnemu naboju) in ju razstavi na vodoravno in navpično komponento.",
+            given,
+            ["\\text{smer } \\vec{E}"],
+            [FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+            [...koraki, `Pravilno: ${ok}`],
+          );
+        }
+        const ra = a / 100;
+        const Ea = (q) => (KC * Math.abs(q) * 1e-9) / ra ** 2 / 1000;
+        const Exa = Math.sign(q1) * Ea(q1) * cx - Math.sign(q2) * Ea(q2) * cx;
+        const Eya = Math.sign(q1) * Ea(q1) * cy + Math.sign(q2) * Ea(q2) * cy;
+        const smerOpis = Math.abs(Ey) < 1e-9 ? `, vzporedno z AB, ${Ex > 0 ? "od A proti B" : "od B proti A"}` : Math.abs(Ex) < 1e-9 ? `, pravokotno na AB, ${Ey > 0 ? "stran od daljice AB" : "proti daljici AB"}` : "";
+        const altE = Math.hypot(Math.sign(q1) * rsig(E1) * cx - Math.sign(q2) * rsig(E2) * cx, Math.sign(q1) * rsig(E1) * cy + Math.sign(q2) * rsig(E2) * cy);
+        return T(
+          `${uvod} Kolikšna je jakost električnega polja v P? ${vpis("kN/As", dE)}`,
+          numX(E, "kN/As", dE, [M(E1 + E2, "Prispevka nista vzporedna: razstavi ju na komponenti x in y, ju posebej seštej in šele nato izračunaj velikost."), M(Math.hypot(Exa, Eya), "Razdalja od naboja do P je hipotenuza pravokotnega trikotnika s katetama AB/2 in h, ne polovica AB."), Math.abs(Ex) > 1e-9 && Math.abs(Ey) > 1e-9 ? M(Math.abs(Ex), "Upoštevaj obe komponenti vsote: velikost je koren vsote kvadratov komponent x in y.") : null], { ...UE_K, ...alt(E, altE, dE) }),
+          "Postavi koordinatni sistem s središčem v sredini AB. Za vsak naboj izračunaj razdaljo do P in velikost prispevka, nato prispevka razstavi na komponenti.",
+          given,
+          ["E"],
+          ["r = \\sqrt{(\\overline{AB}/2)^2 + h^2}", FE, "E = \\sqrt{E_x^2 + E_y^2}"],
+          [...koraki, `$E = \\sqrt{E_x^2 + E_y^2} ${res(E, dE, "kN/As")}$${smerOpis}.`],
+        );
+      }
+
+      // (3) ena velika enakomerno nabita plošča
+      if (kind === "plosca") {
+        // AUDIT-230: račun velja za neskončno ploščo, zato besedilo približek pove (pri končni foliji in točki x pred njo je točna vrednost nekaj odstotkov nižja)
+        const prib = "Uporabi približek neskončne enakomerno nabite plošče; zanemari robne učinke.";
+        const folija = r.next() < 0.4;
+        let S; // m²
+        let uvodS;
+        let gS;
+        let korS = [];
+        let stranMin; // m, krajša stranica (pri plošči stranica kvadrata z isto ploščino)
+        if (folija) {
+          const fa = r.dec(0.5, 2.5, 1);
+          const fb = r.dec(0.5, 2.0, 1);
+          S = fa * fb;
+          stranMin = Math.min(fa, fb);
+          uvodS = r.pick([`Plast plastične folije velikosti $${qty(tx(fa, 1), "m")} \\times ${qty(tx(fb, 1), "m")}$`, `Velik list folije za prekrivanje pohištva velikosti $${qty(tx(fa, 1), "m")} \\times ${qty(tx(fb, 1), "m")}$`]);
+          gS = [dat("a", tx(fa, 1), "m"), dat("b", tx(fb, 1), "m")];
+          korS = [`$S = ${tx(fa, 1)} \\cdot ${tx(fb, 1)}\\ \\mathrm{m^2} = ${qty(tx(S), "m^2")}$`];
+        } else {
+          const Scm = r.int(8, 50) * 50; // od 20 cm × 20 cm naprej
+          S = Scm / 1e4;
+          stranMin = Math.sqrt(S);
+          uvodS = r.pick([`Tanka kovinska plošča s ploščino $${Scm}\\ \\mathrm{cm^2}$`, `Velika ravna plošča s ploščino $${Scm}\\ \\mathrm{cm^2}$`]);
+          gS = [dat("S", Scm, "cm^2")];
+          korS = [`$S = ${Scm}\\ \\mathrm{cm^2} = ${qty(tx(S), "m^2")}$`];
+        }
+        const ScmV = S * 1e4; // za napako »ploščina v cm²«
+        if (level >= 2 && r.next() < 0.4) {
+          // naboj iz izmerjene jakosti
+          const Ev = r.int(5, 90) * 100;
+          const q = 2 * EPS0 * S * Ev * 1e9; // nAs
+          const dq = dec(q);
+          return T(
+            `${uvodS} ima enakomerno razporejen naboj. Blizu sredine ${folija ? "folije" : "plošče"} izmerimo jakost električnega polja $${Ev}\\ \\mathrm{V/m}$. ${prib} Kolikšen je naboj ${folija ? "folije" : "plošče"}? ${vpis("nAs", dq)}`,
+            numX(q, "nAs", dq, [M(q / 2, "Ena plošča pošilja silnice na obe strani, zato je naboj e = 2 ε₀ S E, ne ε₀ S E."), folija ? null : M(q * 1e4, CM2), M(q / 4, "Pri izražanju naboja faktor 2 iz imenovalca preide v števec: e = 2 ε₀ S E, ne ε₀ S E/2.")], UQ),
+            "Iz formule za jakost polja ene razsežne plošče izrazi naboj. Ploščino zapiši v m².",
+            [...gS, dat("E", Ev, "V/m"), cE],
+            ["e"],
+            ["E = \\frac{e}{2\\varepsilon_0 S}"],
+            [...korS, `$e = 2 \\varepsilon_0 S E = 2 \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)} \\cdot ${Ev}\\ \\mathrm{As} ${res(q, dq, "nAs")}$`],
+          );
+        }
+        const qn = folija ? r.dec(0.1, 1.5, 2) * 1000 : r.int(2, 40); // nAs
+        const qGiven = folija ? qty(tx(qn / 1000, 2), "\\mathrm{\\mu As}") : qty(qn, "nAs");
+        const gQ = folija ? dat("e", tx(qn / 1000, 2), "\\mathrm{\\mu As}") : dat("e", qn, "nAs");
+        const Ev = (qn * 1e-9) / (2 * EPS0 * S);
+        const kV = Ev >= 1e4;
+        const u = kV ? "kV/m" : "V/m";
+        const v = kV ? Ev / 1000 : Ev;
+        const dv = dec(v);
+        // razdalja v mm, največ 2,5 % krajše stranice: tam se polje končne plošče od e/(2ε₀S) razlikuje le za nekaj odstotkov;
+        // ker ocenjevalnik sprejme le e/(2ε₀S), besedilo zahteva približek neskončne plošče (AUDIT-230)
+        const x = r.next() < 0.5 ? r.int(2, Math.max(3, Math.floor(25 * stranMin))) : null;
+        const tocka = x ? `v točki $${x}\\ \\mathrm{mm}$ pred sredino ${folija ? "folije" : "plošče"}` : `blizu sredine ${folija ? "folije" : "plošče"}`;
+        const fk = kV ? 1000 : 1;
+        return T(
+          `${uvodS} ima enakomerno razporejen naboj $${qGiven}$. ${prib} Kolikšna je jakost električnega polja ${tocka}? ${vpis(u, dv)}`,
+          numX(v, u, dv, [M(2 * v, "To je polje med ploščama kondenzatorja. Ena plošča pošilja silnice na obe strani, zato deli še z 2."), folija ? null : M((qn * 1e-9) / (2 * EPS0 * ScmV) / fk, CM2), x ? M((KC * qn * 1e-9) / (x / 1000) ** 2 / fk, "V približku neskončne plošče polje ni odvisno od razdalje, ker so silnice vzporedne; formula za točkasti naboj tu ne velja.") : null], kV ? UE_kV : UE_V),
+          "V približku neskončne plošče je polje homogeno; ena plošča pošilja silnice na obe strani. Naboj zapiši v As, ploščino v m².",
+          [...gS, gQ, ...(x ? [dat("x", x, "mm")] : []), cE],
+          ["E"],
+          ["E = \\frac{e}{2\\varepsilon_0 S}"],
+          [
+            ...korS,
+            `$E = \\frac{e}{2 \\varepsilon_0 S} = \\frac{${sci(qn * 1e-9, 2)}}{2 \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)}}\\ \\mathrm{V/m} ${res(v, dv, u)}$`,
+            ...(x ? ["V približku neskončne plošče razdalja v formuli ne nastopa: blizu sredine velike plošče je polje skoraj homogeno."] : []),
+          ],
+        );
+      }
+
+      // (4) dve nasprotno nabiti vzporedni plošči
+      if (kind === "dve") {
+        const Scm = r.int(10, 90) * 10;
+        const S = Scm / 1e4;
+        const dmm = r.int(2, 15);
+        const ask = r.pick(level === 2 ? ["E", "U", "U", "zunaj"] : ["U", "e", "e", "zunaj"]);
+        const uvod = (z) => `Vzporedni kovinski plošči s ploščino $${Scm}\\ \\mathrm{cm^2}$${z}`;
+        const prib = "Uporabi približek dveh neskončnih enakomerno nabitih plošč; zanemari robne učinke."; // AUDIT-230
+        if (ask === "e") {
+          const U = r.int(5, 200) * 10;
+          const q = (EPS0 * S * U) / (dmm / 1000) * 1e9;
+          const dq = dec(q);
+          const Eu = U / (dmm / 1000);
+          const [dEu] = prikaz([Eu], ([x]) => EPS0 * S * x * 1e9, q, dq);
+          return T(
+            `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen, med njima je zrak.`)} Napetost med njima je $${U}\\ \\mathrm{V}$. ${prib} Kolikšen naboj je na pozitivni plošči? ${vpis("nAs", dq)}`,
+            numX(q, "nAs", dq, [M(2 * q, "Formula z 2 v imenovalcu velja za eno samo ploščo. Med ploščama se polji obeh plošč seštejeta: E = e/(ε₀S)."), M(q / 1000, MM), M(q * 1e4, CM2)], { ...UQ, ...alt(q, EPS0 * S * rsig(U / (dmm / 1000)) * 1e9, dq) }),
+            "Polje med ploščama je v približku neskončnih plošč homogeno. Iz napetosti in razmika izračunaj njegovo jakost, nato naboj.",
+            [dat("S", Scm, "cm^2"), dat("d", dmm, "mm"), dat("U", U, "V"), cE],
+            ["e"],
+            ["U = E d", "E = \\frac{e}{\\varepsilon_0 S}"],
+            [`$E = \\frac{U}{d} = \\frac{${U}}{${tx(dmm / 1000)}}\\ \\mathrm{V/m} ${res(Eu, dEu, "V/m")}$`, `$e = \\varepsilon_0 S E = 8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)} \\cdot ${tx(Eu, dEu)}\\ \\mathrm{As} ${res(q, dq, "nAs")}$`],
+          );
+        }
+        const qn = r.int(2, 30);
+        const Ev = (qn * 1e-9) / (EPS0 * S);
+        const Ek = Ev / 1000;
+        const gi = [dat("S", Scm, "cm^2"), dat("e", qn, "nAs")];
+        const naboja = `$+${qn}\\ \\mathrm{nAs}$ in $-${qn}\\ \\mathrm{nAs}$`;
+        const korE = (dd = dec(Ek)) => `$E = \\frac{e}{\\varepsilon_0 S} = \\frac{${qn} \\cdot 10^{-9}}{8{,}85 \\cdot 10^{-12} \\cdot ${tx(S)}}\\ \\mathrm{V/m} ${res(Ek, dd, "kV/m")}$`;
+        if (ask === "zunaj") {
+          const E1 = Ek / 2;
+          return T(
+            `${uvod(` imata naboja ${naboja} in sta postavljeni blizu skupaj.`)} ${prib} Kolikšna je jakost električnega polja zunaj plošč, blizu sredine ene od njiju?`,
+            choice(r, "Nič.", [
+              [`Približno ${plain(E1, dec(E1))} kV/m, kot ob eni sami plošči.`, "Ena plošča res da tolikšno polje, a zunaj kaže polje druge plošče v nasprotno smer in ga izniči."],
+              [`Približno ${plain(Ek, dec(Ek))} kV/m, enako kot med ploščama.`, "Prispevka plošč kažeta v isto smer le med ploščama; zunaj sta nasprotna in se izničita."],
+              ["Ni nič, ampak pada s kvadratom razdalje od plošč.", "V približku neskončnih plošč je polje vsake plošče homogeno in z razdaljo ne slabi, zato se zunaj prispevka izničita na vsaki razdalji."],
+            ]),
+            "Nariši polje vsake plošče posebej: pozitivna ga pošilja stran od sebe na obe strani, negativna proti sebi z obeh strani.",
+            [...gi, cE],
+            ["E_{\\text{zunaj}}"],
+            ["E_1 = \\frac{e}{2\\varepsilon_0 S}"],
+            [`Ena plošča da $E_1 = \\frac{e}{2\\varepsilon_0 S} ${res(E1, dec(E1), "kV/m")}$ na obeh straneh.`, "Med ploščama kažeta prispevka v isto smer in se seštejeta, zunaj sta nasprotna in se izničita.", "Pravilno: Nič."],
+          );
+        }
+        if (ask === "E") {
+          const dE = dec(Ek);
+          return T(
+            `${uvod(` sta blizu skupaj in imata naboja ${naboja}.`)} ${prib} Kolikšna je jakost električnega polja med ploščama? ${vpis("kV/m", dE)}`,
+            numX(Ek, "kV/m", dE, [M(Ek / 2, "To je polje ene same plošče. Med ploščama kažeta polji obeh plošč v isto smer, zato se seštejeta."), M(Ek * 1e-4, CM2), M(2 * Ek, "Vsaka plošča ima naboj e; ne seštevaj nabojev obeh plošč, ampak polji.")], UE_kV),
+            "Med ploščama se polji obeh plošč seštejeta. Ploščino zapiši v m², naboj v As.",
+            [...gi, cE],
+            ["E"],
+            ["E = \\frac{e}{\\varepsilon_0 S}"],
+            [`$S = ${Scm}\\ \\mathrm{cm^2} = ${qty(tx(S), "m^2")}$`, korE()],
+          );
+        }
+        const U = Ev * (dmm / 1000);
+        const dU = dec(U);
+        const [dEk] = prikaz([Ek], ([x]) => x * dmm, U, dU); // E v kV/m, d v mm: U = E d v V
+        return T(
+          `${uvod(` sta $${dmm}\\ \\mathrm{mm}$ narazen in imata naboja ${naboja}.`)} ${prib} Kolikšna je napetost med ploščama? ${vpis("V", dU)}`,
+          numX(U, "V", dU, [M(U / 2, "Med ploščama je jakost e/(ε₀S), ne polje ene same plošče; polje druge plošče kaže v isto smer."), M(U * 1000, MM), M(U * 1e-4, CM2)], alt(U, rsig(Ev) * (dmm / 1000), dU)),
+          "Polje med ploščama je v približku neskončnih plošč homogeno. Najprej izračunaj njegovo jakost, nato napetost.",
+          [...gi, dat("d", dmm, "mm"), cE],
+          ["U"],
+          ["E = \\frac{e}{\\varepsilon_0 S}", "U = E d"],
+          [`$S = ${qty(tx(S), "m^2")}$, $d = ${qty(tx(dmm / 1000), "m")}$`, korE(dEk), `$U = E d = ${tx(roundHalfUp(Ek, dEk) * 1000, Math.max(0, dEk - 3))} \\cdot ${tx(dmm / 1000)}\\ \\mathrm{V} ${res(U, dU, "V")}$`],
+        );
+      }
+
+      // (5) pojmi: prevodnik v ravnovesju, odvečni naboj, kletka, elektroskop, ekvipotencialne ploskve
+      const Q = r.pick(level === 1 ? ["notranjost", "povrsina", "kletka", "influenca"] : level === 2 ? ["notranjost", "povrsina", "influenca", "ozemljitev", "silnice", "ekvi"] : ["ozemljitev", "ozemljitev", "ekvi", "silnice", "notranjost"]);
+      const FS = ["\\vec{F} = e\\,\\vec{E}"];
+      if (Q === "ekvi") {
+        const U1 = r.int(2, 24) * 5;
+        const q = r.int(2, 30);
+        const sp = r.int(2, 15);
+        return T(
+          `Drobno kroglico z nabojem $${q}\\ \\mathrm{nAs}$ počasi premakneš po ekvipotencialni ploskvi, ki ima proti zemlji napetost $${U1}\\ \\mathrm{V}$, za $${sp}\\ \\mathrm{cm}$. Koliko dela pri tem opravi električno polje?`,
+          choice(r, "Nič.", [
+            [`${plain(q * U1)} nJ`, "Zmnožek naboja in napetosti proti zemlji bi bil delo pri premiku do zemlje; med dvema točkama iste ekvipotencialne ploskve je napetost nič."],
+            [`${plain((q * U1 * sp) / 100)} nJ`, "Delo polja je naboj krat napetost med začetno in končno točko, ne krat dolžina poti; na ekvipotencialni ploskvi je ta napetost nič."],
+            ["Brez jakosti polja ga ni mogoče izračunati.", "Jakost ni potrebna: med točkama iste ekvipotencialne ploskve je napetost nič, zato je delo nič."],
+          ]),
+          "Delo polja je odvisno le od napetosti med začetno in končno točko premika.",
+          [dat("e", q, "nAs"), dat("U_1", U1, "V"), dat("s", sp, "cm")],
+          ["A_e"],
+          ["A_e = e U_{AB}"],
+          ["Začetna in končna točka sta na isti ekvipotencialni ploskvi, zato je napetost med njima $U_{AB} = 0$.", "$A_e = e U_{AB} = 0$; sila polja je pravokotna na ploskev in na vsak premik po njej.", "Pravilno: Nič."],
+        );
+      }
+      if (Q === "ozemljitev" || Q === "influenca") {
+        const poz = r.next() < 0.5;
+        const palica = poz ? "pozitivno" : "negativno";
+        if (Q === "influenca") {
+          const ok = "Ob palici se razmakneta, ker imata naboj istega predznaka kot palica; ko palico odmakneš, se sesedeta.";
+          return T(
+            `Gumbu nevtralnega elektroskopa približaš ${palica} nabito palico, ne da bi se ga dotaknila, nato palico spet odmakneš. Kaj se dogaja z lističema?`,
+            choice(r, ok, [
+              ["Ob palici se razmakneta in ostaneta razmaknjena tudi, ko palico odmakneš.", "S palice ne preide noben naboj; ko jo odmakneš, se elektroni vrnejo in elektroskop je spet nevtralen."],
+              ["Ves čas ostaneta skupaj, ker se palica gumba ne dotakne.", "Palica s svojim poljem premakne proste elektrone v kovini (influenca), zato lističa dobita naboj istega predznaka in se odbijata."],
+              ["Ob palici se razmakneta, ker imata naboj nasprotnega predznaka kot palica; ko palico odmakneš, se sesedeta.", poz ? "Pozitivna palica pritegne elektrone v gumb, zato lističema elektroni manjkajo in sta pozitivna kot palica." : "Negativna palica odrine elektrone iz gumba v lističa, zato sta negativna kot palica."],
+            ]),
+            "Palica s poljem premakne proste elektrone v kovini elektroskopa. Kam se premaknejo in ali kaj naboja preide nanj?",
+            [`\\text{palica} = \\text{${poz ? "pozitivna" : "negativna"}}`],
+            ["\\text{lističa}"],
+            FS,
+            [poz ? "Pozitivna palica pritegne proste elektrone v gumb, lističa ostaneta pozitivna in se odbijata." : "Negativna palica odrine proste elektrone iz gumba v lističa, ta sta negativna in se odbijata.", "Naboj ne preide, zato se po odmiku palice elektroni vrnejo in lističa se sesedeta.", `Pravilno: ${ok}`],
+          );
+        }
+        const ok = poz ? "Negativen." : "Pozitiven.";
+        return T(
+          `Elektroskop nabiješ z influenco: gumbu približaš ${palica} nabito palico, s prstom se za hip dotakneš gumba, umakneš prst in šele nato odmakneš palico. Kakšen naboj ima elektroskop na koncu?`,
+          choice(r, ok, [
+            [poz ? "Pozitiven." : "Negativen.", `Naboj istega predznaka kot palica dobi elektroskop z dotikom palice. Pri ozemljitvi ob palici ${poz ? "iz tal pritečejo elektroni, ki jih palica privlači" : "v tla odtečejo elektroni, ki jih palica odbija"}, zato je naboj nasproten.`],
+            ["Nevtralen, ker se ga palica ni dotaknila.", poz ? "Prek prsta so v elektroskop pritekli elektroni; ker prst umakneš pred palico, ostanejo na njem." : "Prek prsta so elektroni odtekli v tla; ker prst umakneš pred palico, se ne morejo vrniti."],
+            ["Gumb ima naboj nasprotnega predznaka kot lističa.", "Ko palico odmakneš, se naboj razporedi po vsej kovini, zato imajo gumb in lističa naboj istega predznaka."],
+          ]),
+          "Premisli, v katero smer tečejo elektroni skozi prst, ko je palica ob gumbu, in zakaj je pomembno, da prst umakneš pred palico.",
+          [`\\text{palica} = \\text{${poz ? "pozitivna" : "negativna"}}`],
+          ["\\text{naboj elektroskopa}"],
+          FS,
+          [poz ? "Pozitivna palica privlači elektrone: ob dotiku s prstom pritečejo iz tal v elektroskop." : "Negativna palica odbija elektrone: ob dotiku s prstom odtečejo iz elektroskopa v tla.", "Prst umakneš pred palico, zato se naboj ne more več izravnati; po odmiku palice se razporedi tudi po lističih.", `Pravilno: ${ok} Elektroskop je nabit nasprotno od palice.`],
+        );
+      }
+      const P = {
+        notranjost: {
+          q: r.pick(["Nevtralno kovinsko kroglo postaviš med plošči nabitega kondenzatorja in počakaš, da se naboji umirijo.", "Kovinski kvader na izolirnem stojalu približaš nabiti palici in počakaš, da se naboji umirijo.", "Kovinsko kroglo na izolirnem stojalu naelektriš in počakaš, da se naboj umiri."]) + " Kolikšna je jakost električnega polja v notranjosti kovine?",
+          ok: "Nič.",
+          w: [["Enaka kot zunaj kovine, ker kovina polja ne ovira.", "Prosti elektroni se v kovini premikajo, dokler nanje deluje sila; ustavijo se šele, ko je polje v kovini nič."], ["Manjša kot zunaj kovine, a ne nič, kot v izolatorju.", "Oslabitev, a ne na nič, velja za polariziran izolator; v prevodniku elektroni tečejo, dokler polje ni nič."], ["Največja je v sredini kovine.", "Če bi bilo v kovini kjerkoli polje, bi prosti elektroni še tekli; v ravnovesju je polje povsod v kovini nič."]],
+          s: "Prosti elektroni se premikajo, dokler nanje deluje sila. V ravnovesju zato v notranjosti prevodnika velja $E = 0$.",
+          g: "\\text{prevodnik} = \\text{v ravnovesju}",
+          h: "Na proste elektrone v kovini deluje sila, dokler je v kovini polje.",
+        },
+        povrsina: {
+          q: r.pick(["Kovinsko kroglo na izolirnem stojalu naelektriš z odvečnim nabojem.", "Votlo kovinsko kroglo na izolirnem stojalu naelektriš z odvečnim nabojem."]) + " Kje je odvečni naboj, ko se umiri?",
+          ok: "Na zunanji površini krogle.",
+          w: [["Enakomerno po vsej prostornini kovine.", "Istoimenski naboji se odbijajo in se razmaknejo, kolikor se le da; v prevodniku je to površina."], ["Zbran v središču krogle.", "Odbojne sile naboje razženejo narazen, ne skupaj; zberejo se na površini."], ["Ostane na mestu, kjer se je krogle dotaknila nabita palica.", "Tako se obnaša izolator; v kovini se naboj prosto premika in razporedi po površini."]],
+          s: "Odvečni naboj se v prevodniku odbija sam s seboj in se razmakne, kolikor se le more: zbere se na površini, v kovini je polje nič.",
+          g: "\\text{telo} = \\text{prevodnik}",
+          h: "Istoimenski naboji se odbijajo, v kovini pa se lahko prosto premikajo.",
+        },
+        kletka: {
+          q: "Med nevihto sediš v avtomobilu s kovinsko karoserijo. Zakaj te ta ščiti pred zunanjim električnim poljem?",
+          ok: "Prosti elektroni v kovini se prerazporedijo tako, da je polje v notranjosti nič.",
+          w: [["Gume avto izolirajo od tal.", "Ščiti kovinska lupina: v zaprti kovinski lupini je polje nič ne glede na to, ali se dotika tal."], ["Kovina ne prepušča električnih nabojev.", "Kovina je prevodnik in naboje dobro prevaja; ščiti prav zato, ker se elektroni v njej prosto premikajo."], ["Steklo oken polje popolnoma ustavi.", "Steklo je izolator; v njem se polje zaradi polarizacije le oslabi, ne izniči."]],
+          s: "Kovinska karoserija deluje kot Faradayeva kletka: inducirani naboji na njej izničijo zunanje polje v notranjosti.",
+          g: "\\text{lupina} = \\text{kovinska}",
+          h: "Spomni se, kaj se zgodi s prostimi elektroni v kovini, ko je ta v zunanjem polju.",
+        },
+        silnice: {
+          q: r.pick(["Kako so silnice električnega polja usmerjene glede na ekvipotencialne ploskve?", "Kako so silnice ob površini nabitega prevodnika v ravnovesju usmerjene glede na površino?"]),
+          ok: "Povsod so pravokotne nanje.",
+          w: [["Vzporedne so z njimi.", "Potem bi polje pri premiku naboja po ploskvi opravljalo delo, med točkami ekvipotencialne ploskve pa ni napetosti."], ["Z njimi oklepajo kot 45 stopinj.", "Vsaka komponenta polja vzdolž ploskve bi pri premiku po njej opravila delo; ker ga ne, take komponente ni."], ["Odvisno od predznaka naboja, ki ustvarja polje.", "Predznak obrne smer silnic, kot med silnico in ploskvijo pa ostane pravi."]],
+          s: "Med točkami ekvipotencialne ploskve (tudi površine prevodnika v ravnovesju) ni napetosti, zato polje pri premiku po njej ne opravi dela; sila mora biti pravokotna na vsak tak premik.",
+          g: "\\text{ploskev} = \\text{ekvipotencialna}",
+          h: "Koliko dela opravi polje pri premiku naboja po ekvipotencialni ploskvi?",
+        },
+      }[Q];
+      return T(P.q, choice(r, P.ok, P.w), P.h, [P.g], ["\\text{pravilna trditev}"], Q === "silnice" ? ["A_e = e U_{AB}"] : FS, [`Pravilno: ${P.ok}`, P.s]);
+    },
+  },
+  {
+    id: "dod-fiz-ss-prozni-trki",
+    topics: ["FIZ-SS-1/prozni-trki-in-trki-v-ravnini"],
+    gen(level, r) {
+      const sigd = (x, s = 3) => (x === 0 ? 2 : Math.max(0, s - 1 - Math.floor(Math.log10(Math.abs(x)))));
+      const dec = (x) => Math.min(2, sigd(x)); // 3 veljavna mesta, največ dve decimalki
+      const sig3 = (x) => sigd(x); // vmesne gibalne količine: 3 veljavna mesta (0,036 ostane 0,036)
+      const d2 = () => 2; // hitrosti na premici: dve decimalki
+      // zaokrožitev na s veljavnih mest (vmesni rezultat, kot ga zapiše učenec): 0,1846 → 0,185
+      const rsig = (x, s = 3) => {
+        if (!x) return 0;
+        const p = 10 ** (Math.floor(Math.log10(Math.abs(x))) - s + 1);
+        return roundHalfUp(x / p, 0) * p;
+      };
+      const par = (v, d = null) => (v < 0 ? `(${tx(v, d)})` : tx(v, d));
+      const UP = { unitAlternatives: ["kg m/s", "Ns", "kgm/s"] };
+      // alsoAccept: vrednosti, ki jih učenec dobi, če vmesne rezultate zaokroži (3 veljavna mesta), a se zaokrožijo drugače
+      const alt = (exact, approx, d) => {
+        const ok = roundHalfUp(exact, d);
+        const v = [...new Set([].concat(approx).filter(Number.isFinite).map((a) => roundHalfUp(a, d)))].filter((a) => Math.abs(a - ok) > 1e-9);
+        return v.length ? { alsoAccept: v } : {};
+      };
+      // tipična napaka, ki se zaokroži v vrednost iz alsoAccept, bi bila sprejeta: izpustimo jo
+      const numX = (value, unit, d, mistakes, extra = {}) => num(value, unit, d, mistakes.filter((m) => m && !(extra.alsoAccept || []).some((a) => Math.abs(roundHalfUp(m.value, d) - a) < 1e-9)), extra);
+      const vpis = (u, d) => `Rezultat zapiši v ${u} in zaokroži ${dw(d)}.`;
+      // decimalke vmesnih vrednosti v rešitvi: vsaj base(x), a toliko, da račun z zapisanimi vmesnimi vrednostmi da zapisani rezultat
+      const prikaz = (parts, f, total, dT, base = dec) => {
+        for (let k = 0; k < 6; k++) {
+          const ds = parts.map((c) => base(c) + k);
+          if (Math.abs(roundHalfUp(f(parts.map((c, i) => roundHalfUp(c, ds[i]))), dT) - roundHalfUp(total, dT)) < 1e-9) return ds;
+        }
+        return parts.map((c) => base(c) + 6);
+      };
+      // izbirni odgovor brez podvojenih možnosti
+      const choiceU = (ok, wrong) => choice(r, ok, wrong.filter((w, i, arr) => w[0] !== ok && arr.findIndex((x) => x[0] === w[0]) === i));
+      const IZREK = "\\vec F\\,\\Delta t = \\Delta\\vec p";
+      const OHR = "m_1 v_1 + m_2 v_2 = m_1 v_1' + m_2 v_2'";
+      const REL = "v_1 - v_2 = v_2' - v_1'";
+      const pick = level === 1 ? ["odboj", "odboj", "prozni", "prozni", "ravnina", "pojmi"] : level === 2 ? ["odboj", "odboj", "prozni", "prozni", "ravnina", "ravnina", "pojmi"] : ["odboj", "prozni", "oba", "oba", "ravnina", "ravnina", "pojmi"];
+      const kind = r.pick(pick);
+
+      // (1) poševni odboj od stene ali tal: |Δp| = 2 m v⊥ pravokotno od podlage, povprečna sila F = Δp/Δt
+      if (kind === "odboj") {
+        const POD = {
+          stena: { v: "v steno", na: "steno", z: "steno", rod: "stene", norm: "pravokotnico na steno", normRod: "pravokotnice na steno", od: "pravokotno od stene", proti: "pravokotno proti steni", vzp: "vzporedno s steno" },
+          tla: { v: "na tla", na: "tla", z: "tlemi", rod: "tal", norm: "navpičnico", normRod: "navpičnice", od: "navpično navzgor, od tal", proti: "navpično navzdol, proti tlom", vzp: "vodoravno, vzporedno s tlemi" },
+          ograda: { v: "v ogrado drsališča", na: "ogrado", z: "ogrado", rod: "ograde", norm: "pravokotnico na ogrado", normRod: "pravokotnice na ogrado", od: "pravokotno od ograde", proti: "pravokotno proti ogradi", vzp: "vzporedno z ogrado" },
+          tabla: { v: "v tablo koša", na: "tablo", z: "tablo", rod: "table", norm: "pravokotnico na tablo", normRod: "pravokotnice na tablo", od: "pravokotno od table", proti: "pravokotno proti tabli", vzp: "vzporedno s tablo" },
+          rob: { v: "v rob biljardne mize", na: "rob mize", z: "robom mize", rod: "roba mize", norm: "pravokotnico na rob mize", normRod: "pravokotnice na rob mize", od: "pravokotno od roba mize", proti: "pravokotno proti robu mize", vzp: "vzporedno z robom mize" },
+        };
+        const TEL = [
+          { opis: "Teniška žogica", rod: "žogice", z: "žogico", g: 57, v: [15, 32], dt: [3, 6], pod: ["stena", "tla"] },
+          { opis: "Žogica za squash", rod: "žogice", z: "žogico", g: 24, v: [12, 30], dt: [3, 5], pod: ["stena"] },
+          { opis: "Nogometna žoga", rod: "žoge", z: "žogo", kg: 0.43, v: [8, 25], dt: [8, 12], pod: ["stena", "tla"] },
+          { opis: "Košarkarska žoga", rod: "žoge", z: "žogo", kg: 0.62, v: [4, 10], dt: [10, 16], pod: ["tla", "tabla"] },
+          { opis: "Odbojkarska žoga", rod: "žoge", z: "žogo", kg: 0.27, v: [8, 20], dt: [6, 12], pod: ["tla", "stena"] },
+          { opis: "Hokejski plošček", rod: "ploščka", z: "ploščkom", g: 165, v: [10, 30], dt: [4, 9], pod: ["ograda"] },
+          { opis: "Biljardna krogla", rod: "krogle", z: "kroglo", g: 170, v: [1, 4], dt: [3, 8], pod: ["rob"] },
+        ];
+        const B = r.pick(TEL);
+        const pk = r.pick(B.pod);
+        const P = POD[pk];
+        const norm = level >= 2 && r.next() < 0.45; // kot glede na pravokotnico (navpičnico) namesto glede na podlago
+        const a = norm ? r.pick([15, 20, 25, 30, 35, 40, 50, 55, 60]) : r.pick([20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]);
+        const v = r.int(B.v[0], B.v[1]);
+        const m = B.g ? B.g / 1000 : B.kg;
+        const mTxt = B.g ? qty(B.g, "g") : qty(tx(B.kg), "kg");
+        const trig = norm ? Math.cos(rad(a)) : Math.sin(rad(a));
+        const trigN = norm ? Math.sin(rad(a)) : Math.cos(rad(a));
+        const trigT = norm ? "\\cos" : "\\sin";
+        const vp = v * trig;
+        const dp = 2 * m * vp;
+        const ask = r.pick(level === 1 ? ["dp", "dp", "F"] : level === 2 ? ["dp", "F", "F", "smer"] : ["F", "F", "dp", "smer"]);
+        const uvod = `${B.opis} z maso $${mTxt}$ prileti ${P.v} s hitrostjo $${v}\\ \\mathrm{m/s}$ pod kotom $${deg(a)}$ glede na ${norm ? P.norm : P.na} in se odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari${pk === "tla" ? ", prav tako težo med kratkim stikom" : ""}.`;
+        const given = [B.g ? dat("m", B.g, "g") : dat("m", tx(B.kg), "kg"), dat("v", v, "m/s"), dat("\\alpha", deg(a))];
+        const korM = B.g ? [`$m = ${qty(B.g, "g")} = ${qty(tx(m), "kg")}$`] : [];
+        const korKomp = `Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne. Kot je merjen od ${norm ? P.normRod : P.rod}, zato je pravokotna komponenta`;
+        // Δp iz zapisane v⊥; če bi skladen račun zahteval predolgo v⊥, Δp računamo kar iz v in kota
+        const korDp = (dv, ddp) => {
+          const kratka = dv <= dec(vp) + 1;
+          const dvz = kratka ? dv : dec(vp);
+          const vstavi = kratka ? `2 \\cdot ${tx(m)} \\cdot ${tx(vp, dv)}` : `2 m v ${trigT}\\alpha = 2 \\cdot ${tx(m)} \\cdot ${v} \\cdot ${trigT} ${deg(a)}`;
+          return [`${korKomp} $v_\\perp = v ${trigT}\\alpha = ${v} \\cdot ${trigT} ${deg(a)}\\ \\mathrm{m/s} ${res(vp, dvz, "m/s")}$.`, `$\\Delta p = 2 m v_\\perp = ${vstavi}\\ \\mathrm{N\\,s} ${res(dp, ddp, "N\\,s")}$, ${P.od}.`];
+        };
+        const FORM_DP = ["\\Delta\\vec p = m\\,\\vec v' - m\\,\\vec v", "\\Delta p = 2 m v_\\perp"];
+        const zakajTrig = `Kot je merjen od ${norm ? P.normRod : P.rod}, zato je pravokotna komponenta v ${norm ? "cos α, ne v sin α" : "sin α, ne v cos α"}.`;
+        if (ask === "smer") {
+          const ddp = dec(dp);
+          const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+          const val = plain(dp, ddp);
+          const ok = `${val} N s, ${P.od}.`;
+          const wrong = [
+            [`${val} N s, v smeri gibanja ${B.rod} pred odbojem.`, `Sprememba gibalne količine ima smer sunka sile, ne smer gibanja. Podlaga deluje le pravokotno nanjo, zato Δp kaže ${P.od}.`],
+            [`${val} N s, ${P.proti}.`, "Proti podlagi je kazala pravokotna komponenta gibalne količine pred odbojem. Sprememba gre od p do p′, zato kaže stran od podlage."],
+            [`${val} N s, ${P.vzp}.`, "Vzporedna komponenta hitrosti se pri odboju ne spremeni, zato v tej smeri ni spremembe gibalne količine."],
+            ["0 N s, ker se velikost hitrosti ne spremeni.", "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."],
+            [`${plain(2 * m * v, dec(2 * m * v))} N s, ${P.od}.`, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."],
+          ]
+          return T(
+            `${uvod} Kolikšna je sprememba gibalne količine ${B.rod} in kam kaže?`,
+            choiceU(ok, wrong),
+            "Hitrost razstavi na komponento vzporedno s podlago in komponento pravokotno nanjo. Katera se pri odboju spremeni?",
+            given,
+            ["\\Delta\\vec p"],
+            [IZREK, ...FORM_DP],
+            [...korM, ...korDp(dv, ddp), `Pravilno: ${ok}`],
+          );
+        }
+        const dt = r.int(B.dt[0], B.dt[1]);
+        const napTrig = M(2 * m * v * trigN, zakajTrig);
+        if (ask === "dp") {
+          const ddp = dec(dp);
+          const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+          const napake = [
+            M(m * vp, "Pravokotna komponenta gibalne količine se obrne: iz m v⊥ proti podlagi v m v⊥ od nje. Sprememba je zato 2 m v⊥."),
+            M(2 * m * v, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
+            napTrig,
+            M(0, "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."),
+            B.g ? M(dp * 1000, "Maso pretvori v kilograme: 1 g = 0,001 kg.") : null,
+          ];
+          return T(
+            `${uvod} Kolikšna je sprememba gibalne količine ${B.rod}? ${vpis("N s", ddp)}`,
+            numX(dp, "N s", ddp, napake, { ...UP, ...alt(dp, [2 * m * rsig(vp), 2 * m * v * rsig(trig)], ddp) }),
+            "Hitrost razstavi na komponento vzporedno s podlago in komponento pravokotno nanjo. Premisli, katera se pri odboju obrne.",
+            given,
+            ["\\Delta p"],
+            FORM_DP,
+            [...korM, ...korDp(dv, ddp)],
+          );
+        }
+        const tq = dt / 1000;
+        const F = dp / tq;
+        // nad 1000 N v kN: tri veljavna mesta kot pri podatkih (v N bi bila štiri in vmesno zaokroževanje bi dalo raztresene vrednosti)
+        const kN = F >= 1000;
+        const fu = kN ? 1e-3 : 1;
+        const uF = kN ? "kN" : "N";
+        const Fu = F * fu;
+        const dF = dec(Fu);
+        const [ddp] = prikaz([dp], ([x]) => (x / tq) * fu, Fu, dF);
+        const [dv] = prikaz([vp], ([x]) => 2 * m * x, dp, ddp);
+        const napake = [
+          M(Fu / 2, "Pravokotna komponenta gibalne količine se obrne, zato je sprememba 2 m v⊥, ne m v⊥."),
+          M(((2 * m * v) / tq) * fu, "Obrne se le pravokotna komponenta hitrosti, vzporedna ostane enaka. V račun zato vstavi v⊥, ne cele hitrosti."),
+          M(((2 * m * v * trigN) / tq) * fu, zakajTrig),
+          kN ? null : M(F / 1000, "Čas pretvori v sekunde: 1 ms = 0,001 s."), // N s / ms = kN: deljenje z ms da pravilen rezultat v kN
+        ];
+        const Fkor = kN ? `\\ \\mathrm{N} ${res(F, 0, "N")} ${res(Fu, dF, "kN")}` : `\\ \\mathrm{N} ${res(F, dF, "N")}`;
+        return T(
+          `${uvod} Stik traja $${dt}\\ \\mathrm{ms}$. Kolikšna je povprečna sila med ${B.z} in ${P.z}? ${vpis(uF, dF)}`,
+          numX(Fu, uF, dF, napake, alt(Fu, [(2 * m * rsig(vp) * fu) / tq, (rsig(dp) * fu) / tq, (rsig(2 * m * rsig(vp)) * fu) / tq], dF)),
+          "Najprej izračunaj spremembo gibalne količine: pri odboju se spremeni le komponenta pravokotno na podlago. Čas zapiši v sekundah.",
+          [...given, dat("\\Delta t", dt, "ms")],
+          ["F"],
+          [...FORM_DP, "F = \\frac{\\Delta p}{\\Delta t}"],
+          [...korM, ...korDp(dv, ddp), `$F = \\frac{\\Delta p}{\\Delta t} = \\frac{${tx(dp, ddp)}}{${tx(tq)}}${Fkor}$, prav tako ${P.od}.`],
+        );
+      }
+
+      // (2) prožni trk na premici, drugo telo miruje (in preizkus z energijo)
+      if (kind === "prozni") {
+        const SC = [
+          { t: "drsnik", t2: "drsnik", mir: "mirujoči drsnik", prvi: "prvi drsnik", rod: "drsnika", uvod: "Na vodoravni zračni drči", g: true, m: () => r.int(2, 12) * 50, v: () => r.int(20, 120) / 100 },
+          { t: "voziček", t2: "voziček", mir: "mirujoči voziček", prvi: "prvi voziček", rod: "vozička", uvod: "Na vodoravni tirnici", g: false, m: () => r.int(5, 40) / 10, v: () => r.int(3, 25) / 10 },
+          { t: "jeklena kroglica", t2: "kroglica", mir: "mirujočo kroglico", prvi: "prva kroglica", rod: "kroglice", uvod: "V vodoravnem žlebu", g: true, m: () => r.int(1, 10) * 10, v: () => r.int(5, 30) / 10 },
+        ];
+        const S = r.pick(SC);
+        const ask = r.pick(level === 1 ? ["v2", "v1", "smer"] : level === 2 ? ["v1", "v2", "W", "smer", "energija"] : ["v1", "W", "energija", "v2"]);
+        const kg = (x) => (S.g ? x / 1000 : x);
+        const mq = (x) => (S.g ? qty(x, "g") : qty(tx(x), "kg"));
+        const mD = (sym, x) => (S.g ? dat(sym, x, "g") : dat(sym, tx(x), "kg"));
+        const smerB = (x) => (x > 0 ? "v desno" : "v levo");
+        if (ask === "energija") {
+          // izmerjeni hitrosti po trku (prožen trk ali delno prožen s koeficientom e); vrednosti so točne na dve decimalki
+          const drsS = SC[0];
+          const ex = (x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+          const prozenT = r.next() < 0.5;
+          let s = null;
+          for (let i = 0; i < 3000 && !s; i++) {
+            const m1 = r.int(2, 10) * 50;
+            const m2 = r.int(2, 10) * 50;
+            const v1 = r.int(20, 120) / 100;
+            const e = prozenT ? 1 : r.pick([0.4, 0.5, 0.6, 0.7, 0.8]); // e: razmerje hitrosti razmikanja in približevanja
+            if (m1 === m2 && r.next() < 0.8) continue; // enaki masi (izmenjava hitrosti) le redko
+            const w1 = ((m1 - e * m2) * v1) / (m1 + m2);
+            const w2 = ((1 + e) * m1 * v1) / (m1 + m2);
+            if (!ex(w1) || !ex(w2) || w2 < 0.05) continue;
+            const W0 = (m1 * v1 * v1) / 2; // mJ (masa v g)
+            const W1 = (m1 * w1 * w1 + m2 * w2 * w2) / 2;
+            if (e < 1 && plain(W0, dec(W0)) === plain(W1, dec(W1))) continue;
+            s = { m1, m2, v1, e, w1: Math.round(w1 * 100) / 100, w2: Math.round(w2 * 100) / 100, W0, W1 };
+          }
+          if (!s) s = { m1: 200, m2: 600, v1: 0.6, e: 1, w1: -0.3, w2: 0.3, W0: 36, W1: 36 };
+          const { m1, m2, v1, e, w1, w2, W0, W1 } = s;
+          const prozen = e === 1;
+          const fW = (x) => plain(x, dec(x));
+          const opis1 = w1 === 0 ? "prvi drsnik obmiruje ($v_1' = 0$)" : `prvi drsnik se giblje ${smerB(w1)} s hitrostjo $${qty(tx(Math.abs(w1)), "m/s")}$`;
+          const p0 = (m1 / 1000) * v1;
+          const ok = prozen ? `Da: kinetična energija je pred trkom in po njem ${fW(W0)} mJ.` : `Ne: pred trkom je kinetična energija ${fW(W0)} mJ, po trku le ${fW(W1)} mJ.`;
+          const wrong = prozen
+            ? [
+                ["Ne: po trku je kinetične energije manj kot pred trkom.", `Vsota m v²/2 obeh drsnikov po trku je ${fW(W1)} mJ, prav toliko kot pred trkom.`],
+                ["Ne, ker se je prvi drsnik po trku upočasnil ali obrnil.", "Hitrosti teles se spremenita pri vsakem trku, tudi pri prožnem. O prožnosti odloča primerjava kinetičnih energij."],
+                ["Tega ni mogoče ugotoviti, ker se gibalna količina ohrani pri vsakem trku.", "Ohranitev gibalne količine res ne loči prožnega trka od neprožnega, zato primerjaj kinetično energijo pred trkom in po njem."],
+              ]
+            : [
+                ["Da, ker se gibalna količina ohrani.", "Gibalna količina se ohrani pri vsakem trku. Prožen je trk, pri katerem se ohrani tudi kinetična energija, ta pa se je zmanjšala."],
+                ["Da, ker se drsnika po trku gibljeta z različnima hitrostma.", `Drsnika se razideta tudi pri delno prožnem trku. Odloči primerjava kinetičnih energij: ${fW(W0)} mJ pred trkom in ${fW(W1)} mJ po njem.`],
+                ["Ne, ker se gibalna količina ni ohranila.", `Gibalna količina se je ohranila: pred trkom in po njem je ${plain(p0)} kg m/s. Zmanjšala se je kinetična energija.`],
+              ];
+          return T(
+            `${drsS.uvod} drsnik z maso $${qty(m1, "g")}$ s hitrostjo $${qty(tx(v1), "m/s")}$ v desno zadene mirujoči drsnik z maso $${qty(m2, "g")}$. Po trku izmerijo: ${opis1}, drugi pa se giblje v desno s hitrostjo $${qty(tx(w2), "m/s")}$. Je bil trk prožen?`,
+            choiceU(ok, wrong),
+            "Prožen je trk, pri katerem se ohrani kinetična energija. Izračunaj vsoto kinetičnih energij obeh drsnikov pred trkom in po njem.",
+            [dat("m_1", m1, "g"), dat("m_2", m2, "g"), dat("v_1", tx(v1), "m/s"), ...(w1 === 0 ? ["v_1' = 0"] : [`${dat("v_1'", tx(Math.abs(w1)), "m/s")}\\ \\text{${smerB(w1)}}`]), dat("v_2'", tx(w2), "m/s")],
+            ["\\text{ali je trk prožen}"],
+            ["W_k = \\frac{m v^2}{2}"],
+            [
+              "Maso v gramih in hitrost v m/s dasta kinetično energijo v mJ.",
+              `Pred trkom: $W_k = \\frac{${m1} \\cdot ${tx(v1)}^2}{2}\\ \\mathrm{mJ} ${res(W0, dec(W0), "mJ")}$`,
+              `Po trku: $W_k' = \\frac{${m1} \\cdot ${tx(Math.abs(w1))}^2}{2} + \\frac{${m2} \\cdot ${tx(w2)}^2}{2}\\ \\mathrm{mJ} ${res(W1, dec(W1), "mJ")}$`,
+              prozen ? "Kinetična energija se ohrani, zato je trk prožen." : `Manjka${needsRounding(W0, dec(W0)) || needsRounding(W1, dec(W1)) ? " približno" : ""} $${qty(tx(roundHalfUp(roundHalfUp(W0, dec(W0)) - roundHalfUp(W1, dec(W1)), 6)), "mJ")}$: ta del se je pretvoril v notranjo energijo, zato trk ni prožen.`,
+              `Pravilno: ${ok}`,
+            ],
+          );
+        }
+        let s = null;
+        for (let i = 0; i < 200 && !s; i++) {
+          const m1 = S.m();
+          const m2 = S.m();
+          const v1 = S.v();
+          if (m1 === m2) continue;
+          const w1 = ((m1 - m2) / (m1 + m2)) * v1;
+          const w2 = ((2 * m1) / (m1 + m2)) * v1;
+          if (Math.abs(w1) < Math.max(0.05, 0.1 * v1) || Math.abs(roundHalfUp(Math.abs(w1), 2) - roundHalfUp(w2, 2)) < 1e-9) continue;
+          s = { m1, m2, v1, w1, w2 };
+        }
+        if (!s) s = S.g ? { m1: 300, m2: 500, v1: 0.8, w1: -0.2, w2: 0.6 } : { m1: 1.5, m2: 0.5, v1: 1.2, w1: 0.6, w2: 1.8 };
+        const { m1, m2, v1, w1, w2 } = s;
+        const lazje = m1 < m2;
+        const uvod = `${S.uvod} ${S.t} z maso $${mq(m1)}$ s hitrostjo $${qty(tx(v1), "m/s")}$ prožno in čelno zadene ${S.mir} z maso $${mq(m2)}$. Gibanje je na premici, smer v desno (smer gibanja prvega telesa pred trkom) je pozitivna.`;
+        const given = [mD("m_1", m1), mD("m_2", m2), dat("v_1", tx(v1), "m/s")];
+        const enMas = S.g ? "Masi lahko vstavimo kar v gramih, ker se enota v ulomku krajša." : null;
+        const kor1 = (dd = 2) => `$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1 = \\frac{${tx(m1)} - ${tx(m2)}}{${tx(m1)} + ${tx(m2)}} \\cdot ${tx(v1)}\\ \\mathrm{m/s} ${res(w1, dd, "m/s")}$`;
+        const kor2 = (dd = 2) => `$v_2' = \\frac{2 m_1}{m_1 + m_2}\\,v_1 = \\frac{2 \\cdot ${tx(m1)}}{${tx(m1)} + ${tx(m2)}} \\cdot ${tx(v1)}\\ \\mathrm{m/s} ${res(w2, dd, "m/s")}$`;
+        const besede1 = lazje ? `Predznak je negativen: prvo telo se odbije nazaj, v levo, s hitrostjo $${qty(tx(Math.abs(w1), 2), "m/s")}$.` : `Predznak je pozitiven: prvo telo nadaljuje v desno, počasneje kot pred trkom.`;
+        const FORM = ["v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1", "v_2' = \\frac{2 m_1}{m_1 + m_2}\\,v_1"];
+        const zakajZnak = lazje ? "Prvo telo je lažje od drugega, zato se odbije nazaj: hitrost po trku je negativna." : "Prvo telo je težje od drugega, zato po trku nadaljuje v isto smer: hitrost po trku je pozitivna.";
+        const lepi = (m1 * v1) / (m1 + m2);
+        if (ask === "smer") {
+          const val = plain(Math.abs(w1), 2);
+          const ok = lazje ? `V levo (nazaj) s hitrostjo ${val} m/s.` : `V desno (naprej) s hitrostjo ${val} m/s.`;
+          const wrong = [
+            [lazje ? `V desno (naprej) s hitrostjo ${val} m/s.` : `V levo (nazaj) s hitrostjo ${val} m/s.`, zakajZnak],
+            ["Obmiruje.", "Prvo telo obmiruje le, če sta masi enaki. Tu sta različni."],
+            [`V desno s hitrostjo ${plain(lepi, 2)} m/s, skupaj z drugim telesom.`, "Skupaj se telesi gibljeta le, če se sprimeta. Pri prožnem trku se razideta."],
+            lazje
+              ? [`V levo (nazaj) s hitrostjo ${plain(v1, 2)} m/s, kot od stene.`, "S polno hitrostjo se telo odbije le od zelo težkega telesa. Tu drugo telo ni dosti težje in odnese del energije."]
+              : [`V desno (naprej) s hitrostjo ${plain(v1, 2)} m/s, kot da trka ne bi bilo.`, "Drugo telo dobi del gibalne količine, zato se prvo telo pri trku upočasni."],
+          ]
+          return T(
+            `${uvod} Kam in s kolikšno hitrostjo se giblje ${S.prvi} po trku?`,
+            choiceU(ok, wrong),
+            "Uporabi izraz za hitrost prvega telesa po prožnem trku z mirujočim telesom in premisli, kaj pomeni predznak.",
+            given,
+            ["v_1'"],
+            [FORM[0]],
+            [...(enMas ? [enMas] : []), kor1(), besede1, `Pravilno: ${ok}`],
+          );
+        }
+        if (ask === "v1") {
+          return T(
+            `${uvod} Kolikšna je hitrost prvega telesa po trku? Rezultat zapiši s predznakom v m/s in zaokroži na dve decimalki.`,
+            numX(w1, "m/s", 2, [M(-w1, zakajZnak), M(0, "Prvo telo se ustavi le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), lazje ? M(-v1, "S polno hitrostjo nazaj se telo odbije le od zelo težkega telesa. Tu drugo telo odnese del energije.") : null], alt(w1, ((m1 - m2) / (m1 + m2)) * v1, 2)),
+            "Pri prožnem trku se ohranita gibalna količina in kinetična energija. Za mirujoče drugo telo uporabi izraz za hitrost prvega telesa po trku in pazi na predznak.",
+            given,
+            ["v_1'"],
+            [OHR, REL],
+            [...(enMas ? [enMas] : []), kor1(), besede1],
+          );
+        }
+        if (ask === "v2") {
+          return T(
+            `${uvod} Kolikšna je hitrost drugega telesa po trku? Rezultat zapiši v m/s in zaokroži na dve decimalki.`,
+            numX(w2, "m/s", 2, [M(v1, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M((m1 * v1) / m2, "Prvo telo se po trku ne ustavi, ker masi nista enaki. Poleg ohranitve gibalne količine uporabi še pravilo relativne hitrosti."), M(Math.abs(w1), "To je velikost hitrosti prvega telesa po trku, ne drugega.")], {}),
+            "Pri prožnem trku se ohranita gibalna količina in kinetična energija. Za mirujoče drugo telo uporabi izraz za hitrost drugega telesa po trku.",
+            given,
+            ["v_2'"],
+            [OHR, REL],
+            [...(enMas ? [enMas] : []), kor2(), `Drugo telo se giblje v desno, v smeri prvega pred trkom. Preizkus: hitrost razmikanja $v_2' - v_1'$ je enaka hitrosti približevanja $${qty(tx(v1), "m/s")}$.`],
+          );
+        }
+        // ask === "W": kinetična energija drugega telesa po trku
+        const m2k = kg(m2);
+        const W = (m2k * w2 * w2) / 2; // J
+        const mJ = W < 1;
+        const Wu = mJ ? W * 1000 : W;
+        const u = mJ ? "mJ" : "J";
+        const fk = mJ ? 1000 : 1;
+        const dW = dec(Wu);
+        const [dv2] = prikaz([w2], ([x]) => (m2k * x * x * fk) / 2, Wu, dW, d2);
+        const W0 = (kg(m1) * v1 * v1 * fk) / 2;
+        return T(
+          `${uvod} Kolikšna je kinetična energija drugega telesa po trku? ${vpis(u, dW)}`,
+          numX(Wu, u, dW, [M(W0, "Vso kinetično energijo prejme drugo telo le, če sta masi enaki. Tu prvo telo obdrži del energije."), M((m2k * v1 * v1 * fk) / 2, "Drugo telo po trku nima hitrosti v₁. Najprej izračunaj njegovo hitrost po trku."), M((m2k * w2 * fk) / 2, "Hitrost v izrazu za kinetično energijo kvadriraj.")], alt(Wu, (m2k * rsig(w2) ** 2 * fk) / 2, dW)),
+          "Najprej izračunaj hitrost drugega telesa po prožnem trku, nato njegovo kinetično energijo. Maso zapiši v kilogramih.",
+          given,
+          ["W_{k2}'"],
+          [FORM[1], "W_k = \\frac{m v^2}{2}"],
+          [...(enMas ? [enMas] : []), kor2(dv2), `$W_{k2}' = \\frac{m_2 v_2'^2}{2} = \\frac{${tx(m2k)} \\cdot ${tx(w2, dv2)}^2}{2}\\ \\mathrm{J} ${mJ ? `${res(W, dW + 3, "J")} = ${qty(tx(roundHalfUp(Wu, dW), dW), "mJ")}` : res(Wu, dW, u)}$`],
+        );
+      }
+
+      // (3) prožni trk na premici, gibljeta se obe telesi (gibalna količina + pravilo relativne hitrosti)
+      if (kind === "oba") {
+        const vozicka = r.next() < 0.6;
+        const naproti = r.next() < 0.6;
+        let s = null;
+        for (let i = 0; i < 300 && !s; i++) {
+          const m1 = vozicka ? r.int(5, 30) / 10 : r.int(2, 12) * 50;
+          const m2 = vozicka ? r.int(5, 30) / 10 : r.int(2, 12) * 50;
+          const a1 = r.int(3, 15) / 10;
+          const a2 = r.int(1, 12) / 10;
+          if (m1 === m2 || (!naproti && a2 >= a1 - 0.1)) continue;
+          const v1 = a1;
+          const v2 = naproti ? -a2 : a2;
+          const M1 = vozicka ? m1 : m1 / 1000;
+          const M2 = vozicka ? m2 : m2 / 1000;
+          const p = roundHalfUp(M1 * v1 + M2 * v2, 8);
+          const u = roundHalfUp(v1 - v2, 8);
+          const w1 = (p - M2 * u) / (M1 + M2);
+          const w2 = w1 + u;
+          if (Math.abs(w1) < 0.05 || Math.abs(w2) < 0.05) continue;
+          s = { m1, m2, M1, M2, v1, v2, a2, p, u, w1, w2 };
+        }
+        if (!s) s = { m1: 0.3, m2: 0.2, M1: 0.3, M2: 0.2, v1: 0.5, v2: -0.3, a2: 0.3, p: 0.09, u: 0.8, w1: -0.14, w2: 0.66 };
+        const { m1, m2, M1, M2, v1, v2, a2, p, u, w1, w2 } = s;
+        const t = vozicka ? "voziček" : "drsnik";
+        const rod = vozicka ? "vozička" : "drsnika";
+        const mq = (x) => (vozicka ? qty(tx(x), "kg") : qty(x, "g"));
+        const drugo = naproti ? `Naproti mu prihaja ${t} z maso $${mq(m2)}$ s hitrostjo $${qty(tx(a2), "m/s")}$ v levo.` : `Pred njim se v isto smer giblje ${t} z maso $${mq(m2)}$ s hitrostjo $${qty(tx(a2), "m/s")}$; prvi ga dohiti.`;
+        const kje = vozicka ? "Na vodoravni tirnici se" : "Na vodoravni zračni drči se";
+        const askV1 = r.next() < 0.5;
+        const uvod = `${kje} ${t} z maso $${mq(m1)}$ giblje v desno s hitrostjo $${qty(tx(v1), "m/s")}$. ${drugo} Odbijača sta prožna, zato je trk prožen. Smer v desno je pozitivna.`;
+        const given = [vozicka ? dat("m_1", tx(m1), "kg") : dat("m_1", m1, "g"), vozicka ? dat("m_2", tx(m2), "kg") : dat("m_2", m2, "g"), dat("v_1", tx(v1), "m/s"), `${dat("v_2", tx(a2), "m/s")}\\ \\text{${naproti ? "v levo" : "v desno"}}`];
+        const [dw1] = prikaz([w1], ([x]) => x + u, w2, 2, d2);
+        const mm = M1 + M2;
+        const desna = roundHalfUp(p - M2 * u, 8);
+        const smerB = (x) => (x > 0 ? "v desno" : "v levo");
+        const koraki = [
+          ...(vozicka ? [] : [`Masi v kilogramih: $m_1 = ${qty(tx(M1), "kg")}$, $m_2 = ${qty(tx(M2), "kg")}$.`]),
+          `Hitrosti s predznakom: $v_1 = ${qty(tx(v1), "m/s")}$, $v_2 = ${qty(tx(v2), "m/s")}$.`,
+          `Gibalna količina pred trkom: $p = m_1 v_1 + m_2 v_2 = ${tx(M1)} \\cdot ${tx(v1)} + ${tx(M2)} \\cdot ${par(v2)}\\ \\mathrm{kg\\,m/s} = ${qty(tx(p), "kg\\,m/s")}$`,
+          `Hitrost približevanja: $v_1 - v_2 = ${tx(v1)} - ${par(v2)}\\ \\mathrm{m/s} = ${qty(tx(u), "m/s")}$, zato je po trku $v_2' = v_1' + ${qty(tx(u), "m/s")}$.`,
+          `Vstavimo v ohranitev gibalne količine: $${tx(M1)}\\,v_1' + ${tx(M2)}\\,(v_1' + ${tx(u)}) = ${tx(p)}$, torej $${tx(mm)}\\,v_1' = ${tx(desna)}$.`,
+          `$v_1' = \\frac{${tx(desna)}}{${tx(mm)}}\\ \\mathrm{m/s} ${res(w1, askV1 ? 2 : dw1, "m/s")}$`,
+          ...(askV1 ? [] : [`$v_2' = v_1' + ${tx(u)}\\ \\mathrm{m/s} = ${par(w1, dw1)} + ${tx(u)}\\ \\mathrm{m/s} ${res(w2, 2, "m/s")}$`]),
+          askV1 ? `Prvi ${t} se po trku giblje ${smerB(w1)}.` : `Drugi ${t} se po trku giblje ${smerB(w2)}.`,
+        ];
+        // napačni predznak druge hitrosti: v2 → −v2
+        const z = (vv2) => {
+          const pp = M1 * v1 + M2 * vv2;
+          const uu = v1 - vv2;
+          const x1 = (pp - M2 * uu) / mm;
+          return [x1, x1 + uu];
+        };
+        const [z1, z2] = z(-v2);
+        const zakajZ = naproti ? `Drugi ${t} se giblje v levo, zato je njegova hitrost negativna: v₂ = −${plain(a2)} m/s.` : `Oba ${rod} se gibljeta v desno, zato sta obe hitrosti pozitivni.`;
+        const lepi = p / mm;
+        const r1 = (p + M2 * u) / mm; // obrnjeno pravilo relativne hitrosti
+        const napake = askV1
+          ? [M(z1, zakajZ), M(v2, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M(r1, "Po prožnem trku se telesi razmikata: v₂′ − v₁′ = v₁ − v₂, zato je v₂′ = v₁′ + (v₁ − v₂), ne v₁′ − (v₁ − v₂).")]
+          : [M(z2, zakajZ), M(v1, "Telesi si izmenjata hitrosti le, če sta masi enaki. Tu sta različni."), M(lepi, "To je skupna hitrost po neprožnem trku, ko se telesi sprimeta. Pri prožnem trku se razideta."), M(r1 - u, "Po prožnem trku se telesi razmikata: v₂′ − v₁′ = v₁ − v₂, zato je v₂′ = v₁′ + (v₁ − v₂), ne v₁′ − (v₁ − v₂).")];
+        const ans = askV1 ? w1 : w2;
+        return T(
+          `${uvod} Kolikšna je hitrost ${askV1 ? "prvega" : "drugega"} ${rod} po trku? Rezultat zapiši s predznakom v m/s in zaokroži na dve decimalki.`,
+          numX(ans, "m/s", 2, napake, askV1 ? {} : alt(w2, [roundHalfUp(w1, 2) + u, rsig(w1) + u], 2)),
+          "Zapiši ohranitev gibalne količine s predznaki hitrosti in pravilo, da je hitrost razmikanja po trku enaka hitrosti približevanja pred njim. Iz teh dveh enačb izračunaj neznani hitrosti.",
+          given,
+          [askV1 ? "v_1'" : "v_2'"],
+          [OHR, REL],
+          koraki,
+        );
+      }
+
+      // (4) popolnoma neprožen trk v ravnini pod pravim kotom (telesi se sprimeta)
+      if (kind === "ravnina") {
+        const ask = r.pick(level === 1 ? ["v", "v"] : level === 2 ? ["v", "kot", "obratno"] : ["obratno", "obratno", "kot", "v"]);
+        if (ask === "obratno") {
+          // iz sledi razbitine (hitrost in smer tik po trku) nazaj do hitrosti enega vozila pred trkom
+          const vozilo = r.next() < 0.5 ? "A" : "B";
+          let s = null;
+          for (let i = 0; i < 300 && !s; i++) {
+            const mA = r.int(18, 30) * 50;
+            const mB = r.int(30, 50) * 50;
+            const vp = r.int(40, 150) / 10;
+            const al = r.int(20, 70);
+            const pp = (mA + mB) * vp;
+            const vA = (pp * Math.cos(rad(al))) / mA;
+            const vB = (pp * Math.sin(rad(al))) / mB;
+            if (vA * 3.6 < 25 || vA * 3.6 > 110 || vB * 3.6 < 20 || vB * 3.6 > 90) continue;
+            s = { mA, mB, vp, al, pp, vA, vB };
+          }
+          if (!s) s = { mA: 1100, mB: 2000, vp: 8, al: 50, pp: 24800, vA: (24800 * Math.cos(rad(50))) / 1100, vB: (24800 * Math.sin(rad(50))) / 2000 };
+          const { mA, mB, vp, al, pp } = s;
+          const jeA = vozilo === "A";
+          const mi = jeA ? mA : mB;
+          const fT = jeA ? Math.cos(rad(al)) : Math.sin(rad(al));
+          const fN = jeA ? Math.sin(rad(al)) : Math.cos(rad(al));
+          const pk = pp * fT;
+          const vms = pk / mi;
+          const vkmh = vms * 3.6;
+          const [dvms] = prikaz([vms], ([x]) => x * 3.6, vkmh, 0, d2);
+          const [dpk] = prikaz([pk], ([x]) => x / mi, vms, dvms, () => 0);
+          const imeV = jeA ? "osebnega avta" : "kombija";
+          const smerK = jeA ? "proti vzhodu" : "proti severu";
+          return T(
+            `Na križišču osebni avto z maso $${mA}\\ \\mathrm{kg}$, ki vozi proti vzhodu, trči v kombi z maso $${mB}\\ \\mathrm{kg}$, ki vozi proti severu. Vozili se zagozdita. Iz sledi na cesti izračunajo, da se je razbitina tik po trku gibala s hitrostjo $${qty(tx(vp), "m/s")}$ pod kotom $${deg(al)}$ severno od vzhoda. Zunanje sile med kratkim trkom zanemari. Kolikšna je bila hitrost ${imeV} pred trkom? Rezultat zapiši v km/h in zaokroži na celo število.`,
+            numX(vkmh, "km/h", 0, [M((pp * fN * 3.6) / mi, `Kot je merjen od vzhoda, zato je komponenta ${smerK} p′ ${jeA ? "cos α" : "sin α"}, ne p′ ${jeA ? "sin α" : "cos α"}.`), M(vp * fT * 3.6, `Pred trkom je imel gibalno količino ${smerK} le ${jeA ? "avto" : "kombi"}, zato deli z njegovo maso, ne z vsoto mas.`), M(vms, "Rezultat pretvori v km/h: 1 m/s = 3,6 km/h."), M(vp * 3.6 * ((mA + mB) / mi), `Gibalno količino razbitine razstavi na komponenti; ${jeA ? "avtu" : "kombiju"} pripada le komponenta ${smerK}.`)], alt(vkmh, [(rsig(pk) / mi) * 3.6, rsig(vms) * 3.6, roundHalfUp(vms, 2) * 3.6, (pp * rsig(fT) * 3.6) / mi], 0)),
+            `Gibalna količina se ohrani po komponentah. Pred trkom je imel komponento ${smerK} le ${jeA ? "avto" : "kombi"}.`,
+            [dat("m_A", mA, "kg"), dat("m_B", mB, "kg"), dat("v'", tx(vp), "m/s"), dat("\\alpha", deg(al))],
+            [jeA ? "v_A" : "v_B"],
+            [jeA ? "m_A v_A = (m_A + m_B)\\,v'\\cos\\alpha" : "m_B v_B = (m_A + m_B)\\,v'\\sin\\alpha"],
+            [
+              `Gibalna količina razbitine: $p' = (m_A + m_B)\\,v' = ${mA + mB} \\cdot ${tx(vp)}\\ \\mathrm{N\\,s} = ${qty(tx(pp), "N\\,s")}$`,
+              `Komponenta ${smerK}: $p' ${jeA ? "\\cos" : "\\sin"}\\alpha = ${tx(pp)} \\cdot ${jeA ? "\\cos" : "\\sin"} ${deg(al)}\\ \\mathrm{N\\,s} ${res(pk, dpk, "N\\,s")}$. Pred trkom jo je imel le ${jeA ? "avto" : "kombi"}.`,
+              `$v_${vozilo} = \\frac{${tx(pk, dpk)}}{${mi}}\\ \\mathrm{m/s} ${res(vms, dvms, "m/s")}$`,
+              `$v_${vozilo} ${eq(vms, dvms)} ${tx(vms, dvms)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(vkmh, 0, "km/h")}$`,
+            ],
+          );
+        }
+        const avta = r.next() < 0.55;
+        let mA, mB, vA, vB, uv, uvod, osA, osB, kotTxt;
+        if (avta) {
+          mA = r.int(18, 30) * 50;
+          mB = r.int(30, 50) * 50;
+          vA = r.int(20, 70);
+          vB = r.int(20, 70);
+          uv = "km/h";
+          uvod = `Na križišču osebni avto z maso $${mA}\\ \\mathrm{kg}$, ki vozi proti vzhodu s hitrostjo $${vA}\\ \\mathrm{km/h}$, trči v kombi z maso $${mB}\\ \\mathrm{kg}$, ki vozi proti severu s hitrostjo $${vB}\\ \\mathrm{km/h}$. Vozili se zagozdita in po trku drsita skupaj. Zunanje sile med kratkim trkom zanemari.`;
+          osA = "proti vzhodu";
+          osB = "proti severu";
+          kotTxt = "severno od vzhoda";
+        } else {
+          mA = r.int(4, 18) * 5;
+          mB = r.int(4, 18) * 5;
+          vA = r.int(3, 15) / 10;
+          vB = r.int(3, 15) / 10;
+          uv = "m/s";
+          uvod = `Na zračni mizi drsi kepa plastelina z maso $${mA}\\ \\mathrm{g}$ v smeri osi $x$ s hitrostjo $${qty(tx(vA), "m/s")}$. Zadene kepo plastelina z maso $${mB}\\ \\mathrm{g}$, ki drsi v smeri osi $y$ s hitrostjo $${qty(tx(vB), "m/s")}$. Kepi se sprimeta.`;
+          osA = "v smeri osi x";
+          osB = "v smeri osi y";
+          kotTxt = "glede na os $x$, proti osi $y$";
+        }
+        const MA = avta ? mA : mA / 1000;
+        const MB = avta ? mB : mB / 1000;
+        // računamo v SI: pri avtih hitrosti delimo s 3,6 (gibalne količine v kg m/s), rezultat pa spet v km/h
+        const fk = avta ? 3.6 : 1;
+        const pA = avta ? (MA * vA) / fk : roundHalfUp(MA * vA, 8);
+        const pB = avta ? (MB * vB) / fk : roundHalfUp(MB * vB, 8);
+        const pp = Math.hypot(pA, pB);
+        const Mt = MA + MB;
+        const vms = pp / Mt; // m/s
+        const v = vms * fk; // v enoti odgovora
+        const beta = todeg(Math.atan2(pB, pA));
+        const up = "kg\\,m/s";
+        const given = [avta ? dat("m_A", mA, "kg") : dat("m_A", mA, "g"), avta ? dat("m_B", mB, "kg") : dat("m_B", mB, "g"), dat("v_A", tx(vA), uv), dat("v_B", tx(vB), uv)];
+        const tanb = pB / pA;
+        const [tA, tB, tel, telR, telS] = avta ? ["le avto", "le kombi", "vozili", "razbitine", "vozili"] : ["le prva kepa", "le druga kepa", "kepi", "sprijetih kep", "kepi"];
+        // zapis vmesnih gibalnih količin: avta na cele kg m/s (ali več, če je treba za skladen račun); pri kepah sta točni
+        const pBase = avta ? () => 0 : sig3;
+        const vIn = (x) => (avta ? `\\frac{${x}}{3{,}6}` : tx(x));
+        const korP = (dA, dB) => [
+          avta ? "Hitrosti pretvorimo v m/s (delimo s 3,6), da dobimo gibalne količine v kg m/s." : `Masi v kilogramih: $m_A = ${qty(tx(MA), "kg")}$, $m_B = ${qty(tx(MB), "kg")}$.`,
+          `Komponenta ${osA} (ima jo ${tA}): $p_A = m_A v_A = ${tx(MA)} \\cdot ${vIn(vA)}\\ \\mathrm{${up}} ${res(pA, dA, up)}$`,
+          `Komponenta ${osB} (ima jo ${tB}): $p_B = m_B v_B = ${tx(MB)} \\cdot ${vIn(vB)}\\ \\mathrm{${up}} ${res(pB, dB, up)}$`,
+        ];
+        const [dtan] = prikaz([tanb], ([x]) => todeg(Math.atan(x)), beta, 0, sig3);
+        if (ask === "kot") {
+          const [dA, dB] = avta ? prikaz([pA, pB], ([a, b]) => b / a, tanb, dtan, pBase) : [null, null];
+          return T(
+            `${uvod} V kateri smeri se ${tel} gibljeta tik po trku? Izračunaj kot $\\beta$ ${kotTxt} v stopinjah in ga zaokroži na celo število.`,
+            numX(beta, "°", 0, [M(90 - beta, `Kot je merjen od smeri ${avta ? "vzhoda" : "osi x"}, zato je tangens kota komponenta ${osB} deljena s komponento ${osA}, ne obratno.`), M(todeg(Math.atan2(vB, vA)), `V tangens vstavi komponenti gibalne količine, ne hitrosti: masi ${avta ? "vozil" : "kep"} sta različni.`)], { unitAlternatives: ["stopinj", "stopinje"], ...alt(beta, [todeg(Math.atan(rsig(tanb))), todeg(Math.atan(roundHalfUp(tanb, 2)))], 0) }),
+            "Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento. Smer skupne gibalne količine določi s tangensom.",
+            given,
+            ["\\beta"],
+            ["p_A = m_A v_A", "\\tan\\beta = \\frac{p_B}{p_A}"],
+            [...korP(dA, dB), `Smer: $\\tan\\beta = \\frac{p_B}{p_A} = \\frac{${tx(pB, dB)}}{${tx(pA, dA)}} ${res(tanb, dtan)}$, torej $\\beta ${resd(beta, 0)}$ ${kotTxt}.`],
+          );
+        }
+        const dv = avta ? 0 : dec(v); // hitrosti avtov so podane na cele km/h
+        const [dvms] = avta ? prikaz([vms], ([x]) => x * 3.6, v, dv, d2) : [dv];
+        const [dpp] = prikaz([pp], ([x]) => x / Mt, vms, dvms, pBase);
+        const [dA, dB] = avta ? prikaz([pA, pB], ([a, b]) => Math.hypot(a, b), pp, dpp, pBase) : [null, null];
+        const r2 = (x) => roundHalfUp(x, 2);
+        const varA = avta ? [Math.hypot(MA * r2(vA / 3.6), MB * r2(vB / 3.6)) / Mt, Math.hypot(MA * rsig(vA / 3.6), MB * rsig(vB / 3.6)) / Mt, rsig(vms), r2(vms)] : [];
+        const napV = [
+          M(((pA + pB) / Mt) * fk, "Gibalni količini sta pravokotni, zato ju sestaviš s Pitagorovim izrekom, ne seštevaš kot števili."),
+          M(Math.hypot(vA, vB), "Sestaviti moraš gibalni količini, ne hitrosti, in nato deliti s skupno maso."),
+          M((pp / Math.max(MA, MB)) * fk, "Po trku se giblje skupna masa obeh teles, zato deli z vsoto mas."),
+          avta ? M(vms, "To je hitrost v m/s. Rezultat pretvori v km/h: 1 m/s = 3,6 km/h.") : null,
+        ];
+        return T(
+          `${uvod} Kolikšna je hitrost ${telR} tik po trku? ${vpis(uv, dv)}`,
+          numX(v, uv, dv, napV, alt(v, [rsig(pp) / Mt, Math.hypot(rsig(pA), rsig(pB)) / Mt, ...varA].map((x) => x * fk), dv)),
+          `Gibalna količina se ohrani po komponentah. Pred trkom je imelo vsako telo le eno komponento; po trku se ${telS} gibljeta skupaj.`,
+          given,
+          ["v'"],
+          ["p_A = m_A v_A", "p' = \\sqrt{p_A^2 + p_B^2}", "v' = \\frac{p'}{m_A + m_B}"],
+          [
+            ...korP(dA, dB),
+            `Velikost skupne gibalne količine: $p' = \\sqrt{p_A^2 + p_B^2} = \\sqrt{${tx(pA, dA)}^2 + ${tx(pB, dB)}^2}\\ \\mathrm{${up}} ${res(pp, dpp, up)}$`,
+            `$v' = \\frac{p'}{m_A + m_B} = \\frac{${tx(pp, dpp)}}{${tx(Mt)}}\\ \\mathrm{m/s} ${res(vms, dvms, "m/s")}$`,
+            ...(avta ? [`$v' ${eq(vms, dvms)} ${tx(vms, dvms)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v, dv, "km/h")}$`] : []),
+          ],
+        );
+      }
+
+      // (5) pojmi: izmenjava hitrosti, lahko telo od težkega, ohranjene količine, smer Δp, pravi kot pri enakih masah, relativna hitrost
+      const Q = r.pick(level === 1 ? ["izmenjava", "ohranjene", "smerdp", "stena"] : level === 2 ? ["izmenjava", "ohranjene", "smerdp", "stena", "kot90", "relativna"] : ["kot90", "kot90", "relativna", "stena", "ohranjene", "smerdp"]);
+      if (Q === "izmenjava") {
+        const krogla = r.next() < 0.5;
+        const v = krogla ? r.int(5, 30) / 10 : r.int(2, 9) / 10;
+        const tel = krogla ? "Biljardna krogla" : "Kovanec za 1 evro";
+        // oblike: [prvi, drugi, oba] za kroglo (ženski spol) in kovanec (moški spol)
+        const [P1, D2, OB, pr] = krogla ? ["Prva krogla", "druga", "Obe krogli", "prve"] : ["Prvi kovanec", "drugi", "Oba kovanca", "prvega"];
+        const ok = `${P1} obmiruje, ${D2} se giblje s hitrostjo ${plain(v)} m/s v smeri ${pr}.`;
+        return T(
+          `${tel} s hitrostjo $${qty(tx(v), "m/s")}$ čelno in prožno zadene ${krogla ? "mirujočo enako kroglo" : "mirujoč enak kovanec"}. Kaj se zgodi tik po trku?`,
+          choiceU(ok, [
+            [`${OB} se gibljeta skupaj s hitrostjo ${plain(v / 2)} m/s.`, "Tako bi bilo, če bi se telesi sprimeli. Gibalna količina bi se ohranila, polovica kinetične energije pa bi se izgubila, zato tak trk ni prožen."],
+            [`${P1} se odbije nazaj s hitrostjo ${plain(v)} m/s, ${D2} ostane na mestu.`, "Tako se lahko telo odbije od zelo težkega. Pri enakih masah bi se gibalna količina obrnila, torej se ne bi ohranila."],
+            [`${OB} se gibljeta naprej, ${krogla ? "prva" : "prvi"} počasneje od ${krogla ? "druge" : "drugega"}.`, "To velja, ko je prvo telo težje od drugega. Pri enakih masah iz ohranitve gibalne količine in kinetične energije sledi, da se prvo telo ustavi."],
+            [`${P1} obmiruje, ${D2} se giblje s hitrostjo ${plain(2 * v)} m/s.`, "Potem bi imelo drugo telo dvakrat večjo gibalno količino, kot jo je imelo prvo pred trkom; gibalna količina se ne bi ohranila."],
+          ]),
+          "Zapiši ohranitev gibalne količine in pravilo relativne hitrosti za enaki masi, ko drugo telo miruje.",
+          [dat("v_1", tx(v), "m/s"), "\\text{masi} = \\text{enaki}"],
+          ["v_1'", "v_2'"],
+          [OHR, REL],
+          ["Ohranitev gibalne količine pri enakih masah: $v_1 = v_1' + v_2'$.", "Pravilo relativne hitrosti: $v_1 = v_2' - v_1'$.", "Seštejemo: $v_2' = v_1$, zato je $v_1' = 0$. Telesi si izmenjata hitrosti.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "stena") {
+        const v = r.int(3, 12);
+        const mk = r.pick([5, 6, 7]);
+        const ok = `Odbije se nazaj s skoraj enako veliko hitrostjo, približno ${plain(v)} m/s; krogla se skoraj ne premakne.`;
+        const w1 = ((0.0027 - mk) / (0.0027 + mk)) * v;
+        return T(
+          `Žogica za namizni tenis z maso $2{,}7\\ \\mathrm{g}$ s hitrostjo $${v}\\ \\mathrm{m/s}$ čelno in prožno zadene mirujočo kroglo za kegljanje z maso $${mk}\\ \\mathrm{kg}$. Kaj se zgodi z žogico?`,
+          choiceU(ok, [
+            [`Obmiruje, krogla pa se začne gibati s hitrostjo ${plain(v)} m/s.`, "Telesi si izmenjata hitrosti le pri enakih masah. Krogla s tako hitrostjo bi imela več tisočkrat večjo gibalno količino, kot jo je imela žogica."],
+            ["Nadaljuje naprej s skoraj enako hitrostjo, krogla pa odleti s skoraj dvojno hitrostjo žogice.", "To se zgodi, ko težko telo zadene lahko. Tu je obratno: lahka žogica zadene težko kroglo."],
+            ["Žogica in krogla se gibljeta naprej skupaj z zelo majhno hitrostjo.", "Skupaj se telesi gibljeta le, če se sprimeta. Pri prožnem trku se razideta in žogica se odbije."],
+            ["Odbije se nazaj s polovično hitrostjo, ker polovico kinetične energije prejme krogla.", "Zelo težka krogla dobi le majhno hitrost in zato skoraj nič kinetične energije. Žogica obdrži skoraj vso energijo."],
+          ]),
+          "Uporabi izraz za hitrost prvega telesa po prožnem trku z mirujočim telesom in premisli, kaj se zgodi, ko je drugo telo veliko težje.",
+          [dat("m_1", "2{,}7", "g"), dat("m_2", mk, "kg"), dat("v_1", v, "m/s")],
+          ["v_1'"],
+          ["v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1"],
+          [`$v_1' = \\frac{0{,}0027 - ${mk}}{0{,}0027 + ${mk}} \\cdot ${v}\\ \\mathrm{m/s} ${res(w1, 2, "m/s")}$`, "Žogica se odbije skoraj kot od stene; krogla dobi zelo majhno hitrost.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "ohranjene") {
+        const vag = r.next() < 0.5;
+        if (vag) {
+          const ok = "Gibalna količina se ohrani, del kinetične energije pa se pretvori v notranjo energijo.";
+          return T(
+            "Vagon zapelje v mirujoč vagon na vodoravnem tiru, sklopki se zaskočita in vagona nadaljujeta skupaj. Kaj velja za ta trk? Trenje med kratkim trkom zanemari.",
+            choiceU(ok, [
+              ["Ohranita se gibalna količina in kinetična energija.", "Kinetična energija se ohrani le pri prožnem trku. Ko se vagona speta, se del energije porabi za deformacijo in segrevanje."],
+              ["Ohrani se kinetična energija, gibalna količina pa ne.", "Obratno: gibalna količina se ohrani pri vsakem trku, kinetična energija pri sprijetju ne."],
+              ["Ne ohrani se nobena, ker se vagona po trku gibljeta skupaj.", "Med trkom delujejo le notranje sile med vagonoma, zato se gibalna količina ohrani tudi pri sprijetju."],
+            ]),
+            "Katera količina se ohrani pri vsakem trku in katera le pri prožnem?",
+            ["\\text{trk} = \\text{vagona se speta}"],
+            ["\\text{ohranjene količine}"],
+            [OHR, "W_k = \\frac{m v^2}{2}"],
+            ["Med trkom delujeta le nasprotno enaki notranji sili, zato se gibalna količina ohrani.", "Trk, pri katerem se telesi sprimeta, je neprožen: del kinetične energije se pretvori v notranjo.", `Pravilno: ${ok}`],
+          );
+        }
+        const ok = "Gibalna količina se ohrani pri vsakem trku, kinetična energija pa le pri prožnem.";
+        return T(
+          "Dve telesi trčita, zunanje sile med kratkim trkom lahko zanemarimo. Katera trditev je pravilna?",
+          choiceU(ok, [
+            ["Kinetična energija se ohrani pri vsakem trku, gibalna količina pa le pri prožnem.", "Obratno: sili med telesoma sta nasprotno enaki, zato se gibalna količina ohrani vedno; kinetična energija se pri neprožnem trku delno pretvori v notranjo."],
+            ["Pri prožnem trku se ohrani hitrost vsakega telesa posebej.", "Hitrosti teles se pri trku spremenita. Ohranita se vsota gibalnih količin in vsota kinetičnih energij."],
+            ["Pri neprožnem trku se ne ohrani nobena od obeh količin.", "Gibalna količina se ohrani pri vsakem trku, ker med trkom delujejo le notranje sile med telesoma."],
+            ["Pri prožnem trku se ohrani le kinetična energija, gibalna količina pa ne.", "Gibalna količina se ohrani pri vsakem trku, tudi pri prožnem; prožni trk ohrani še kinetično energijo."],
+          ]),
+          "Premisli, kakšni sta sili, s katerima telesi delujeta drugo na drugo, in kam gre energija pri deformaciji.",
+          ["\\text{zunanje sile} = \\text{zanemarljive}"],
+          ["\\text{ohranjene količine}"],
+          [OHR, "W_k = \\frac{m v^2}{2}"],
+          ["Sili med telesoma sta po 3. Newtonovem zakonu nasprotno enaki, zato se gibalna količina ohrani pri vsakem trku.", "Kinetična energija se ohrani le pri prožnem trku; pri neprožnem se del pretvori v notranjo energijo.", `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "smerdp") {
+        const tla = r.next() < 0.5;
+        const a = r.pick([25, 30, 35, 40, 50, 55, 60]);
+        const ok = tla ? "Navpično navzgor, pravokotno od tal." : "Pravokotno od stene.";
+        return T(
+          tla
+            ? `Žoga prileti na tla pod kotom $${deg(a)}$ glede na tla in se prožno odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari. Kam kaže sprememba gibalne količine žoge?`
+            : `Žoga prileti v steno pod kotom $${deg(a)}$ glede na steno in se prožno odbije z enako veliko hitrostjo pod enakim kotom. Trenje zanemari. Kam kaže sprememba gibalne količine žoge?`,
+          choiceU(ok, [
+            ["V smeri gibanja žoge pred odbojem.", "Sprememba gibalne količine ima smer sunka sile, ne smer gibanja. Podlaga deluje na žogo le pravokotno nanjo."],
+            ["V smeri gibanja žoge po odboju.", "To je smer p′, ne razlike p′ − p."],
+            [tla ? "Navpično navzdol, proti tlom." : "Pravokotno proti steni.", "Proti podlagi je kazala pravokotna komponenta pred odbojem. Sprememba gre od p do p′, torej stran od podlage."],
+            [tla ? "Vodoravno, vzporedno s tlemi." : "Vzporedno s steno.", "Vzporedna komponenta hitrosti se pri odboju ne spremeni, zato v tej smeri ni spremembe gibalne količine."],
+            ["Nikamor, ker je sprememba nič.", "Velikost hitrosti ostane enaka, smer pa se spremeni; razlika vektorjev p′ − p zato ni nič."],
+          ]),
+          "Nariši p in p′ iz iste točke. Sprememba gre od konice p do konice p′.",
+          [dat("\\alpha", deg(a)), "\\text{odboj} = \\text{prožen}"],
+          ["\\text{smer } \\Delta\\vec p"],
+          [IZREK, "\\Delta\\vec p = m\\,\\vec v' - m\\,\\vec v"],
+          ["Vzporedna komponenta hitrosti se ne spremeni, pravokotna se obrne.", `Zato $\\Delta\\vec p$ kaže pravokotno na podlago, stran od nje; v to smer deluje tudi sila ${tla ? "tal" : "stene"}.`, `Pravilno: ${ok}`],
+        );
+      }
+      if (Q === "kot90") {
+        if (level === 3) {
+          const th = r.pick([20, 25, 30, 35, 40, 50, 55, 60, 65, 70]);
+          const ok = `Pod kotom ${90 - th}° na drugo stran prvotne smeri.`;
+          return T(
+            `Biljardna krogla poševno (ne čelno) in prožno zadene mirujočo enako kroglo. Prva krogla po trku nadaljuje pod kotom $${deg(th)}$ glede na prvotno smer. Pod kolikšnim kotom glede na prvotno smer odleti druga krogla? Vrtenje krogel zanemari.`,
+            choiceU(ok, [
+              [`Pod kotom ${90 - th}° na isto stran prvotne smeri kot prva krogla.`, "Pravokotno na prvotno smer je bila gibalna količina pred trkom nič, zato imata krogli po trku nasprotni pravokotni komponenti in odletita na nasprotni strani."],
+              [`Pod kotom ${th}° na drugo stran prvotne smeri.`, `Enaka odklona bi dala med potema kot ${2 * th}°. Pri prožnem trku enakih mas poti oklepata pravi kot, zato je odklon druge krogle 90° − ${th}°.`],
+              [`Pod kotom ${180 - th}° na drugo stran prvotne smeri.`, "Pri tem kotu bi druga krogla letela nazaj, med potema pa bi bil kot 180°. Poti oklepata pravi kot, zato krogla odleti naprej."],
+            ]),
+            "Pri prožnem trku enakih mas, ko druga krogla miruje, poti po trku oklepata poseben kot. Pomisli tudi, na kateri strani prvotne smeri mora biti druga krogla.",
+            [dat("\\alpha_1", deg(th)), "\\text{masi} = \\text{enaki}"],
+            ["\\alpha_2"],
+            ["\\vec v_1 = \\vec v_1' + \\vec v_2'", "v_1^2 = v_1'^2 + v_2'^2"],
+            ["Pri enakih masah velja vektorsko $\\vec v_1 = \\vec v_1' + \\vec v_2'$, iz ohranitve energije pa $v_1^2 = v_1'^2 + v_2'^2$.", "Trikotnik hitrosti izpolnjuje Pitagorov izrek, zato sta $\\vec v_1'$ in $\\vec v_2'$ pravokotna.", `Druga krogla odleti pod kotom $90^\\circ - ${deg(th)} = ${deg(90 - th)}$ na drugo stran prvotne smeri, da se pravokotni komponenti gibalne količine izničita.`, `Pravilno: ${ok}`],
+          );
+        }
+        const v = r.int(5, 25) / 10;
+        const ok = "90°";
+        const PIT = "Pri enakih masah iz ohranitve gibalne količine in kinetične energije sledi v₁² = v₁′² + v₂′². To je Pitagorov izrek, zato sta hitrosti po trku pravokotni.";
+        return T(
+          `Biljardna krogla s hitrostjo $${qty(tx(v), "m/s")}$ poševno (ne čelno) in prožno zadene mirujočo enako kroglo. Kolikšen kot oklepata poti krogel tik po trku? Vrtenje krogel zanemari.`,
+          choiceU(ok, [
+            ["0°, krogli se gibljeta skupaj.", "Skupaj se krogli gibljeta le, če se sprimeta; tak trk ni prožen."],
+            ["45°", PIT],
+            ["180°, krogli odletita v nasprotnih smereh.", PIT],
+            ["Odvisno od hitrosti prve krogle.", "Pravi kot sledi iz enakih mas, prožnosti in mirovanja druge krogle, ne glede na hitrost."],
+          ]),
+          "Zapiši ohranitev gibalne količine kot vektorsko vsoto hitrosti (masi sta enaki) in ohranitev kinetične energije. Kateri izrek iz geometrije opisuje tak trikotnik?",
+          [dat("v_1", tx(v), "m/s"), "\\text{masi} = \\text{enaki}"],
+          ["\\text{kot med potema}"],
+          ["\\vec v_1 = \\vec v_1' + \\vec v_2'", "v_1^2 = v_1'^2 + v_2'^2"],
+          ["Masi sta enaki, zato se pri gibalni količini krajšata: $\\vec v_1 = \\vec v_1' + \\vec v_2'$.", "Iz kinetične energije: $v_1^2 = v_1'^2 + v_2'^2$.", "Trikotnik hitrosti izpolnjuje Pitagorov izrek, zato je kot med $\\vec v_1'$ in $\\vec v_2'$ pravi.", `Pravilno: ${ok}`],
+        );
+      }
+      // relativna hitrost: hitrost razmikanja po prožnem trku je enaka hitrosti približevanja
+      const a1 = r.int(2, 9) / 10;
+      let a2 = r.int(1, 8) / 10;
+      if (a1 === a2) a2 = a2 + 0.1 > 0.9 ? a2 - 0.1 : a2 + 0.1;
+      a2 = roundHalfUp(a2, 1);
+      const vs = roundHalfUp(a1 + a2, 1);
+      const ok = `${plain(vs)} m/s`;
+      return T(
+        `Na zračni drči se drsnik A giblje v desno s hitrostjo $${qty(tx(a1), "m/s")}$, naproti mu prihaja drsnik B s hitrostjo $${qty(tx(a2), "m/s")}$. Drsnika trčita prožno. S kolikšno hitrostjo se razmikata po trku? Mas drsnikov ne poznaš.`,
+        choiceU(ok, [
+          [`${plain(roundHalfUp(Math.abs(a1 - a2), 1))} m/s`, "Drsnika se gibljeta drug proti drugemu, zato se hitrosti pri približevanju seštejeta: hitrost drsnika B je negativna, zato je v₁ − v₂ vsota obeh velikosti."],
+          ["0 m/s, ker se po trku gibljeta skupaj.", "Skupaj se telesi gibljeta le po neprožnem trku, ko se sprimeta. Pri prožnem trku se razmikata."],
+          ["Brez mas drsnikov tega ni mogoče izračunati.", "Pravilo relativne hitrosti velja za vsak prožni trk na premici, ne glede na masi: hitrost razmikanja je enaka hitrosti približevanja."],
+          [`${plain(roundHalfUp(vs / 2, 2))} m/s`, "Hitrost razmikanja ni polovica hitrosti približevanja. Pri prožnem trku sta enaki."],
+        ]),
+        "Pri prožnem trku na premici velja preprosto pravilo, ki povezuje hitrost približevanja pred trkom in hitrost razmikanja po njem.",
+        [`${dat("v_A", tx(a1), "m/s")}\\ \\text{v desno}`, `${dat("v_B", tx(a2), "m/s")}\\ \\text{v levo}`],
+        ["v_2' - v_1'"],
+        [REL],
+        [`Desno je pozitivno; drsnik A je telo 1, drsnik B telo 2: $v_1 = ${qty(tx(a1), "m/s")}$, $v_2 = ${qty(tx(-a2), "m/s")}$.`, `Hitrost približevanja: $v_1 - v_2 = ${tx(a1)} - (${tx(-a2)})\\ \\mathrm{m/s} = ${qty(tx(vs), "m/s")}$`, "Pri prožnem trku je hitrost razmikanja enaka hitrosti približevanja.", `Pravilno: ${ok}`],
+      );
     },
   },
 ];

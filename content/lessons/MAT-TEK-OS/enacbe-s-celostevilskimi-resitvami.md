@@ -171,7 +171,7 @@ Enako velja na zemljevidu: $5$ odsekov po $3\,\mathrm{km}$ je enako dolgih kot $
 
 Naj bo $D$ največji skupni delitelj števil $a$ in $b$. Enačba $ax + by = c$ ima celoštevilske rešitve natanko tedaj, ko $D$ deli $c$. Če je $(x_0, y_0)$ ena rešitev, so vse rešitve
 $$x = x_0 + \frac{b}{D}\,t, \qquad y = y_0 - \frac{a}{D}\,t,$$
-kjer je $t$ poljubno celo število. Pogoj $x \ge 0$, $y \ge 0$ omeji $t$ na končno mnogo vrednosti. Pri $D = 1$ je nenegativnih rešitev približno $\dfrac{c}{ab}$, pri $3x + 5y = 31$ torej približno $2$.
+kjer je $t$ poljubno celo število. Če so $a$, $b$ in $c$ pozitivni, pogoj $x \ge 0$, $y \ge 0$ omeji $t$ na končno mnogo vrednosti. Pri $D = 1$ je takrat nenegativnih rešitev približno $\dfrac{c}{ab}$, pri $3x + 5y = 31$ torej približno $2$.
 
 Enačbo iz Primera 3 lahko rešiš tudi z razcepom. Iz $xy - 2x - 2y = 0$ dobiš, ko obema stranema prišteješ $4$:
 $$(x - 2)(y - 2) = 4.$$

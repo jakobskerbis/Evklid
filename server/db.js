@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { DEFAULT_SETTINGS, normalizeSettings, mergeSettings, normalizeWeaknessList } from "./accounts/settings.js";
-import { privzetiCilj } from "../public/goal-data.js";
+import { privzetiCilj, samodejniDatum, datumCilja } from "../public/goal-data.js";
 import { Flashcards } from "./instruktor/flashcards.js";
 import { seal, unseal, sealJson, unsealJson, UNREADABLE, sealFlag, openFlag, sealPregled } from "./varnost/crypto-polje.js";
 import { migratePriprava } from "./priprava/shema.js";
@@ -168,6 +168,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
       seed INTEGER NOT NULL,
       level INTEGER NOT NULL,
       year INTEGER,
+      generator TEXT,
+      odtis TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       PRIMARY KEY (student_id, topic_id, seed)
     );
@@ -324,6 +326,8 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // vprašal inštruktorja). Starejše naloge ga nimajo in v meritvi ne štejejo.
   const taskCols = db.prepare("PRAGMA table_info(tasks)").all().map((c) => c.name);
   if (!taskCols.includes("answered_at")) db.exec("ALTER TABLE tasks ADD COLUMN answered_at TEXT");
+  if (!taskCols.includes("answer_order")) db.exec("ALTER TABLE tasks ADD COLUMN answer_order INTEGER");
+  db.exec("CREATE INDEX IF NOT EXISTS idx_tasks_answer_order ON tasks(answer_order) WHERE answer_order IS NOT NULL");
   // Začetni test predznanja teme: koliko stopenj (0–3) je učenec rešil zapored od lažje proti težji.
   const stateCols = db.prepare("PRAGMA table_info(topic_state)").all().map((c) => c.name);
   if (!stateCols.includes("pretest")) db.exec("ALTER TABLE topic_state ADD COLUMN pretest INTEGER");
@@ -333,6 +337,9 @@ export function openDb(file = process.env.EVKLID_DB || `data/${BRAND.slug}.db`) 
   // Razred ob izdaji paketa brez povezave: sinhronizacija nalogo iz semena ustvari z istim razredom (tek-mladi-*).
   const issuedCols = db.prepare("PRAGMA table_info(offline_issued)").all().map((c) => c.name);
   if (!issuedCols.includes("year")) db.exec("ALTER TABLE offline_issued ADD COLUMN year INTEGER");
+  // Generator in odtis izdane naloge (AUDIT-263, server/practice/odtis.js); NULL = paket, izdan pred tem.
+  if (!issuedCols.includes("generator")) db.exec("ALTER TABLE offline_issued ADD COLUMN generator TEXT");
+  if (!issuedCols.includes("odtis")) db.exec("ALTER TABLE offline_issued ADD COLUMN odtis TEXT");
   if (!convCols.includes("path_topic")) db.exec("ALTER TABLE conversations ADD COLUMN path_topic TEXT");
   if (!convCols.includes("deep")) db.exec("ALTER TABLE conversations ADD COLUMN deep INTEGER NOT NULL DEFAULT 0");
   // Način (A/B), s katerim je inštruktor nazadnje odgovoril v tem pogovoru: ob zamenjavi v glavi dobi opombo (server/instruktor/nacin.js).
@@ -484,7 +491,7 @@ export class Store {
     return row ? parseStudent(row) : null;
   }
   createStudent(name, settings = DEFAULT_SETTINGS) {
-    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z datumom roka (public/goal-data.js);
+    // Maturant (4. letnik SŠ, matematika): brez izbranega cilja dobi cilj matura z dnem pisne matematike (public/goal-data.js);
     // z izbranim ciljem je odločitev že sprejeta, zato mu Učna pot ponudbe ne pokaže.
     const izbran = settings?.goal !== undefined;
     let s = normalizeSettings(settings || {});
@@ -498,7 +505,12 @@ export class Store {
   updateStudent(id, { name, settings, manual_weaknesses }) {
     const cur = this.getStudent(id);
     if (!cur) return null;
-    const next = mergeSettings(cur.settings, settings || {});
+    // Samodejni cilj maturanta (tudi star 29. 5. z izklopljenim opomnikom): sprememba cilja ali opomnika brez datuma
+    // (orodje inštruktorja, katera koli zahteva) shrani prikazani uradni dan (datumCilja, kot obrazec in get_settings),
+    // da star 29. 5. ne postane tiho učenčev lasten datum (AUDIT-194).
+    const p = settings || {};
+    const cilj = p.goal_date === undefined && (p.goal !== undefined || p.goal_reminder !== undefined) && samodejniDatum(cur.settings);
+    const next = mergeSettings(cur.settings, cilj ? { ...p, goal_date: datumCilja(cur.settings) } : p);
     const levelChanged = ["educational_track", "curriculum_level", "study_program", "school_system"].some((k) => next[k] !== cur.settings[k]);
     this.db
       .prepare(

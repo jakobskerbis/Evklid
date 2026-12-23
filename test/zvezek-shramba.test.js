@@ -256,3 +256,69 @@ test("pred odjavo (AUDIT-179): sprememba v zamiku in stran brez povezave gresta 
   streznik([[200, { razlicica: 2 }]]);
   assert.equal((await posljiPredOdjavo(2000)).ostale, 0);
 });
+
+test("neskončna tabla (načrt, korak 1): zapis pošlje pf: 3 in obseg ob, negativne koordinate ostanejo; drugje pf: 2 brez ob", async () => {
+  const klici = streznik([[200, { razlicica: 2 }]]);
+  const { s, zadnje } = shramba();
+  const ob = [-1600, -800, 4000, 2400];
+  const st = { id: 300, format: "neskoncna", ob, razlicica: 1, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[-1500, -700, 0.5], [-1490, -690, 0.5]] }], predmeti: [{ vrsta: "racun", id: "r1", x: -1500, y: -700, v: 20, vnos: "1+1", c: 0 }] };
+  await s.shraniZdaj(1, st);
+  assert.equal(zadnje(), "saved");
+  const v = klici.at(-1).body.vsebina;
+  assert.equal(v.pf, 3);
+  assert.deepEqual(v.ob, ob);
+  assert.deepEqual(v.poteze[0].t.slice(0, 2), [-6000, -2800]);
+  assert.deepEqual([v.predmeti[0].x, v.predmeti[0].y], [-1500, -700]);
+  // brez ob na strani: začetni obseg
+  await s.shraniZdaj(1, { ...st, id: 301, ob: undefined, poteze: [], predmeti: [] });
+  assert.deepEqual(klici.at(-1).body.vsebina.ob, [0, 0, 3200, 2400]);
+  // druge strani: pf 2 (starejši strežnik pf preveri z ===), brez ob, meje kot doslej (vpeto na rob največje strani)
+  await s.shraniZdaj(1, { ...st, id: 302, format: undefined });
+  const a4 = klici.at(-1).body.vsebina;
+  assert.equal(a4.pf, 2);
+  assert.equal(a4.ob, undefined);
+  assert.deepEqual(a4.poteze[0].t.slice(0, 2), [-360, -360]);
+  assert.deepEqual(a4.predmeti, [], "predmet čez rob navadne strani se ne pošlje");
+  s.zapri();
+});
+
+test("neskončna tabla (pregled koraka 1): zapis razširi obseg na vso vsebino (brez vpenjanja), drugje pf: 2; čez OB_MAX se ne pošlje", async () => {
+  const klici = streznik([[200, { razlicica: 2 }]]);
+  const polne = [];
+  const { s, zadnje } = shramba({ obPolno: (zid, st) => polne.push(st.id) });
+  // poteza levo zgoraj in predmet desno spodaj zunaj obsega strani
+  const ob = [0, 0, 3200, 2400];
+  const st = { id: 310, format: "neskoncna", ob, razlicica: 1, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[-1234.5, -567.25, 0.5], [-1200, -560, 0.5]] }], predmeti: [{ vrsta: "racun", id: "r1", x: 5011, y: 3333, v: 20, vnos: "1+1", c: 0 }, { vrsta: "oznaka", id: "o1", x: 100, y: 100, v: 20, vnos: "ponovi", c: 0, ob: [90, 90, 6010, 200] }] };
+  await s.shraniZdaj(1, st);
+  assert.equal(zadnje(), "saved");
+  const v = klici.at(-1).body.vsebina;
+  assert.equal(v.pf, 3);
+  // okvir vsebine navzven na mrežo 20: x od -1240 do 6020, y od -580 do 3340; nikoli manjši od prejšnjega
+  assert.deepEqual(v.ob, [-1240, -580, 6020, 3340]);
+  assert.deepEqual(st.ob, v.ob, "tudi obseg strani v pomnilniku");
+  assert.deepEqual(ob, [0, 0, 3200, 2400], "prejšnji obseg ni spremenjen na mestu");
+  assert.deepEqual(v.poteze[0].t.slice(0, 2), [-4938, -2269], "točke niso premaknjene");
+  assert.deepEqual(v.predmeti.map((p) => [p.id, p.x, p.y, p.ob]), [["r1", 5011, 3333, undefined], ["o1", 100, 100, [90, 90, 6010, 200]]], "noben predmet ne izpade");
+  // ponovni zapis z isto vsebino: obseg ostane
+  await s.shraniZdaj(1, st);
+  assert.deepEqual(klici.at(-1).body.vsebina.ob, [-1240, -580, 6020, 3340]);
+  // A4 (in druge strani): pf 2, brez ob, obseg strani ostane brez ob
+  const a4 = { id: 311, razlicica: 1, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[10, 10, 0.5], [20, 12, 0.5]] }] };
+  await s.shraniZdaj(1, a4);
+  assert.equal(klici.at(-1).body.vsebina.pf, 2);
+  assert.equal(klici.at(-1).body.vsebina.ob, undefined);
+  assert.equal(a4.ob, undefined);
+  await s.shraniZdaj(1, { ...a4, id: 312, format: "tabla" });
+  assert.equal(klici.at(-1).body.vsebina.pf, 2);
+  // vsebina čez ±OB_MAX (ne bi se smela zgoditi): ne pošlje se (kot polna stran), kopija na napravi je nespremenjena
+  const n = klici.length;
+  const cez = { id: 313, format: "neskoncna", razlicica: 1, poteze: [{ o: "pero", b: "modra", d: 0, pts: [[16500, 10, 0.5], [16510, 12, 0.5]] }], predmeti: [] };
+  await s.shraniZdaj(1, cez);
+  assert.equal(klici.length, n, "zapis ni poslan");
+  assert.deepEqual(polne, [313]);
+  assert.equal(zadnje(), "error");
+  const kopija = (await s.naNapravi(1))[313].vsebina;
+  assert.deepEqual(kopija.ob, [0, 0, 16000, 2400]);
+  assert.deepEqual(kopija.poteze[0].t.slice(0, 2), [66000, 40], "točka ni vpeta");
+  s.zapri();
+});
