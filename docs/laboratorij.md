@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Eight experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`), **on by default for everyone** (j, 2026-11-24:
+Nine experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -93,6 +93,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_plamenska.py` | scene of `lab-plamenska` |
 | `scripts/lab-foto/prizor_co2.py` | scene of `lab-co2` |
 | `scripts/lab-foto/prizor_kovine.py` | scene of `lab-kovine` |
+| `scripts/lab-foto/prizor_galvanski.py` | scene of `lab-galvanski` (own crocodile clip `sponka`, C² cable spline `zlepek` with a checked bend radius) |
 | `scripts/lab-foto/prizor_ph.py` | scene of `lab-ph` (one file per experiment from now on, registered in `PRIZORI` with one line; `paket.py` packs every `prizor_*.py`) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
@@ -104,6 +105,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-co2.js` | `risiCo2`, `OKNA_CO2`, `BARVE_TEKOCIN`, `visinaPene`, `meriloKupcka` for `lab-co2` |
 | `scripts/lab-foto/prizor_prevodnost.py`, `public/sim/foto-prevodnost.js` | scene and overlay of `lab-prevodnost` (one file each per experiment from now on; registered with one line in `PRIZORI`, `paket.py` packs every `prizor_*.py`) |
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
+| `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
 | `test/laboratorij/lab-foto.test.js` | switch off by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
@@ -266,6 +268,26 @@ floats in reality); shavings (»ostružki« for Mg granules in the engine) are s
 not per metal; the coating is a uniform colour (no copper sponge or silver needles as in the drawing's magnifier); the
 syringe scale in the magnifier at 0–4 mL ignores the barrel's end wall; the stopper's holes and the clamp's screw are
 not modelled; no balance on the bench (the balance and stopwatch are the LCDs under the picture, as in the drawing).
+
+`lab-galvanski` (window 400 × 346 at 1,1 units/mm as the drawing, camera 28°): two low beakers 100 mL (ISO 3819, Ø 50 × 70 mm, wall
+1,2 mm; `CASA100`) 95 mm apart, level 39 mm above the inner bottom (the drawing's 4,1 cm above the bench); strips 15 × 90 × 1 mm (size from the
+drawing, thickness ocena) standing on the bottom and leaning on the back rim (25,6°); salt bridge = filter-paper strip 10 × 0,3 mm (wet or dry)
+or agar U-tube Ø 8 mm (ocena); voltmeter and ammeter = the multimeter of `lab-ohm` on its rear stand (45°), the dial on 2/20 V and 20/200 mA; load
+on an 80 × 44 × 12 mm base: resistor 0,5 W 9,0 × Ø 3,3 mm (as `lab-ohm`) with IEC 60062 bands, 5 mm LED or a Ø 24 × 30 mm motor with a fan (ocena); 50 mm
+crocodile clips (ocena), leads Ø 3 mm as clamped cubic splines with a bend radius ≥ 13 mm (in `meta.vodniki`, tested). The right electrode
+is the left one's layer shifted by `premikD` (same position in the beaker, orthographic camera). From the model only: metal and oxide film
+(polished or not: twelve layers), solution colour `barvaRaztopine(c, 5 cm)` at Lref = 50 mm, bridge, wiring, dial positions, both readings
+(refreshed every 0,3 s, so the last digit can differ from the meters below), LED light and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
+the immersed part, opacity 0,92·dep). The colour in front of the electrode and the bridge uses its own thickness layers (`el-pot`,
+`pot-trak`, `pot-ucev`): length of the last ray segment from the liquid boundary to the object, with refraction, so the metal is tinted
+less near the surface and near the front wall. Polarity: V is on the red electrode, COM on the black one; the current from the red electrode enters the
+ammeter at mA and leaves at COM, so both readings have the same sign (`vodnikiGalvanski`, tested for every bridge, load and polarity).
+Metal colours: F0 of Fe, Pb, Cu, Ag from physicallybased.info; Mg and Zn ocena; oxide films ocena from photos of school strips. FeSO₄ 1 mol/L is a more saturated
+green than real pale green solutions because the photo keeps the model's absorptivities (ocena in the model).
+Simplifications: the solution colour behind the objects ignores refraction (straight rays); all solutions share n = 1,333; the strips cast no shadow (the soft
+studio light gives none measurable); the glass reflection in front of electrode and bridge is a separate layer (`odsev`), not traced with them; the deposit
+is an even colour without crystals; the two clips on one strip do not touch; leads hang as elastic curves, their weight is not computed; bubbles are drawn.
+Samples: 128 (el-Zn, U-tube, base plate and one lead 256, other load leads 96, voltmeter leads 64), denoised, 3×.
 
 ## Experiments
 

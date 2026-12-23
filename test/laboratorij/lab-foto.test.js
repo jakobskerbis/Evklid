@@ -19,13 +19,14 @@ import { OKNA_PLAMENSKA, SPEKTROSKOP_FOTO, oblikaPlamena, barvaVzorca as barvaSo
 import { PlamenBench, VZORCI, imeBarve, barvaSpektra, spekterPlamena, spekterSoli } from "../../public/sim/lab-model-reakcije.js";
 import { OKNA_CO2, BARVE_TEKOCIN, meriloKupcka, visinaPene, zaslon } from "../../public/sim/foto-co2.js";
 import { OKNA_KOVINE, F0, prikazKovine } from "../../public/sim/foto-kovine.js";
-import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench } from "../../public/sim/lab-model-elektrokemija.js";
+import { OKNA_GALVANSKI, elektrodaSloj, siceVrsta, vodnikiGalvanski } from "../../public/sim/foto-galvanski.js";
+import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench, GalvanBench, BREME, SOLI, barvaRaztopine } from "../../public/sim/lab-model-elektrokemija.js";
 
 import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
 const FOTO = path.resolve("public/sim/foto");
 const meta = (p) => JSON.parse(fs.readFileSync(path.join(FOTO, p, "meta.json"), "utf8"));
-const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine"];
+const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine", "galvanski"];
 
 test("stikalo je privzeto vklopljeno (j, 2026-11-24) in prevedeno v vse jezike", () => {
   assert.equal(fotoIzbran(), true);
@@ -33,7 +34,7 @@ test("stikalo je privzeto vklopljeno (j, 2026-11-24) in prevedeno v vse jezike",
   assert.ok(SL["sim.lab.foto"]);
   for (const f of fs.readdirSync("public/i18n/ui")) assert.ok(JSON.parse(fs.readFileSync(`public/i18n/ui/${f}`, "utf8"))["sim.lab.foto"], `${f}: sim.lab.foto`);
   // motorji narišejo risbo, kadar risi() vrne false (rezerva brez povezave in pri »manj podatkov«)
-  for (const [f, klic] of [["lab-titracija.js", "risiTitracijo"], ["lab-indikatorji.js", "risiDokaz"], ["lab-fiz.js", "risiKrog"], ["lab-elektrika.js", "risiPrevodnost"], ["lab-indikatorji.js", "risiPh"], ["lab-reakcije.js", "risiPlamensko"], ["lab-kem.js", "risiCo2"], ["lab-elektrokemija.js", "risiKovine"]]) {
+  for (const [f, klic] of [["lab-titracija.js", "risiTitracijo"], ["lab-indikatorji.js", "risiDokaz"], ["lab-fiz.js", "risiKrog"], ["lab-elektrika.js", "risiPrevodnost"], ["lab-indikatorji.js", "risiPh"], ["lab-reakcije.js", "risiPlamensko"], ["lab-kem.js", "risiCo2"], ["lab-elektrokemija.js", "risiKovine"], ["lab-elektrokemija.js", "risiGalvanski"]]) {
     const src = fs.readFileSync(`public/sim/${f}`, "utf8");
     assert.match(src, new RegExp(`foto\\.risi\\(\\(o, meta\\) => ${klic}\\(`), f);
   }
@@ -494,6 +495,95 @@ test("kovine: brizga, posodi in kovina v merilu; bat, barve in količina kovine 
   }
 });
 
+test("galvanski člen: čaši, elektrodi in merilnika v merilu; vezava in polariteta vodnikov za vse kombinacije mostu, porabnika in polaritete", () => {
+  const m = meta("galvanski"), S = m.sidra.galvanski, k = m.merila.galvanski, a = (m.merila.visinaKamere.galvanski * Math.PI) / 180, kz = k * Math.cos(a), E = m.elektroda, C = m.casa;
+  assert.deepEqual(OKNA_GALVANSKI.galvanski, [0, 0, 400, 346]);
+  // čaša 100 mL (ISO 3819: Ø 50 × 70 mm), gladina 39 mm nad dnom; ortografska kamera 28°: vodoravno k, navpično k·cos 28° na mm
+  assert.deepEqual([C.premer, C.visina], [50, 70]);
+  assert.ok(Math.abs(S.merilo20[1] - S.merilo20[0] - 20 * k) < 0.05, "merilo 2 cm");
+  assert.ok(Math.abs(S.dnoL[1] - S.casaVrh[1] - (C.visina - C.dno) * kz) < 0.05, "višina čaše");
+  assert.ok(Math.abs(S.dnoL[1] - S.gladinaL[1] - C.gladinaMm * kz) < 0.05, "gladina");
+  assert.ok(Math.abs(C.gladinaMm - 39) <= 1, "gladina kot v risbi: 4,1 cm nad pultom, z dnom 2 mm");
+  assert.ok(Math.abs(S.casaD[0] - S.casaL[0] - m.premikD) < 0.01, "desna čaša je leva, premaknjena za premikD");
+  assert.equal(C.lref, 50, "Beer–Lambert: referenčna debelina sloja je pot 5 cm iz motorja");
+  assert.match(fs.readFileSync("public/sim/lab-elektrokemija.js", "utf8"), /barvaRaztopine\(SOLI\[b\.sol\]\.ion === "Cu" \? \{ Cu: b\.c \} : SOLI\[b\.sol\]\.ion === "Fe" \? \{ Fe: b\.c \} : \{\}, 5\)/);
+  // elektroda 1,5 × 9 cm kot v risbi: stoji na dnu, naslonjena na zadnji rob, spodnji del je v raztopini
+  assert.deepEqual([E.w, E.l], [15, 90]);
+  assert.ok(Math.abs(S.elDesno - S.elLevo - E.w * k) < 0.05);
+  const ny = E.y0 + E.l * Math.sin((E.nagib * Math.PI) / 180), nz = E.l * Math.cos((E.nagib * Math.PI) / 180);
+  assert.ok(nz > C.visina && ny < C.premer, "vrh elektrode gleda iz čaše");
+  const robT = (C.visina - C.dno) / Math.cos((E.nagib * Math.PI) / 180), robY = E.y0 + robT * Math.sin((E.nagib * Math.PI) / 180);
+  assert.ok(Math.abs(robY - (C.premer / 2 - C.stena)) < 1.5, `naslon na rob čaše: y = ${robY.toFixed(1)} mm`);
+  assert.ok(S.elL[1] < S.casaVrh[1] && S.elGladinaL[1] < S.elDnoL[1]);
+  assert.ok(Math.abs(S.elD[0] - S.elL[0] - m.premikD) < 0.01);
+  // vsaka kovina modela ima obrušen in neobrušen sloj, vsak most svoj sloj, masko potopljenega dela in pot svetlobe
+  assert.deepEqual([...m.kovine].sort(), Object.keys(KOVINE).sort());
+  for (const kov of Object.keys(KOVINE)) for (const o of [true, false]) assert.ok(m.sloji[elektrodaSloj(kov, o)], elektrodaSloj(kov, o));
+  for (const sloj of ["debelina", "el-potop", "el-pot"]) assert.ok(m.sloji[sloj].brezIzgub, `${sloj} brez izgub`);
+  // raztopine: brezbarvne razen Cu²⁺ in Fe²⁺, barva iz modela; v izrisu tekočina ni obarvana
+  for (const v of Object.values(SOLI)) {
+    const c = barvaRaztopine({ [v.ion]: 1 }, 5);
+    assert.equal(Math.min(...c) < 200, ["Cu", "Fe"].includes(v.ion), v.formula);
+  }
+  assert.doesNotMatch(fs.readFileSync("scripts/lab-foto/prizor_galvanski.py", "utf8"), /steklo\("[^"]*", [^)]*barva=/);
+  // upori: barvne kode IEC 60062 iz imena bremena
+  for (const [id, [d1, d2, e, tol]] of Object.entries(m.upornik.kode)) {
+    assert.equal((d1 * 10 + d2) * 10 ** e, BREME[id].R, id);
+    assert.equal(tol, "zlata");
+  }
+  // zaslona obeh merilnikov: širina 52 mm v merilu
+  for (const z of [S.vmLcd, S.amLcd]) assert.ok(Math.abs(z[1][0] - z[0][0] - m.zasloni.vm[0] * k) < 0.05);
+  // vezava: preveri graf in smer toka za vsak most, porabnik in lego rdečega vodnika; odčitka morata imeti isti predznak
+  let n = 0;
+  for (const most of ["brez", "papir", "suh", "ucev"]) for (const breme of Object.keys(BREME)) for (const rdeca of [0, 1]) {
+    const v = vodnikiGalvanski(rdeca, breme), kje = `${most}/${breme}/rdeči ${rdeca ? "desno" : "levo"}`;
+    n++;
+    for (const ime of v) {
+      assert.ok(m.sloji[`vod-${ime}`], `${kje}: manjka vod-${ime}`);
+      assert.equal(m.vodniki[ime].barva, ime.split("-")[2], ime);
+    }
+    const plus = "LD"[rdeca], minus = "LD"[1 - rdeca];
+    assert.deepEqual(v.filter((x) => x.startsWith("vm")).sort(), [`vm-${plus}-rdeca`, `vm-${minus}-crna`].sort(), `${kje}: voltmeter V na rdeči, COM na črni elektrodi`);
+    const br = v.filter((x) => x.startsWith("br"));
+    if (breme === "brez") assert.equal(br.length, 0, kje);
+    else {
+      assert.equal(br.length, 3, kje);
+      // sledi toku od rdeče elektrode: levi vodnik gre na porabnik, desni na ampermeter; rdeč vtič je v mA, črn v COM
+      const konca = br.map((x) => { const [, d, b] = x.split("-"), A = b === "rdeca" ? "mA" : "COM"; return d === "L" ? ["L", "R1"] : d === "am" ? ["R2", A] : ["D", A]; });
+      const pot = [plus], notranje = { R1: "R2", R2: "R1", mA: "COM", COM: "mA" }, ost = [...konca];
+      while (ost.length) {
+        const zadnji = pot.at(-1), i = ost.findIndex((q) => q.includes(zadnji));
+        assert.ok(i >= 0, `${kje}: krog je prekinjen pri ${zadnji}`);
+        const q = ost.splice(i, 1)[0], dr = q[0] === zadnji ? q[1] : q[0];
+        pot.push(dr);
+        if (notranje[dr]) pot.push(notranje[dr]);
+      }
+      assert.equal(pot.at(-1), minus, `${kje}: tok konča na črni elektrodi (${pot})`);
+      assert.equal(pot.indexOf("COM"), pot.indexOf("mA") + 1, `${kje}: tok vstopi v mA in izstopi iz COM (${pot})`);
+      assert.ok(m.sloji[`br-${breme}`] && m.sloji.porabnik && m.sloji.am, kje);
+    }
+    // predznak v modelu: rdeči na bakru pozitivno, na cinku negativno, tok ima isti predznak
+    if (most === "ucev" && ["brez", "R1k"].includes(breme)) {
+      const B = new GalvanBench({ seed: 5 });
+      B.obrusi(0); B.obrusi(1); B.most = most; B.breme = breme; B.rdeca = rdeca; B.step(1);
+      assert.equal(Math.sign(B.readV().value), rdeca ? 1 : -1, kje);
+      if (breme !== "brez") assert.equal(Math.sign(parseFloat(B.readA().text)), rdeca ? 1 : -1, kje);
+    }
+    if (most !== "brez") for (const sloj of [`most-${most}`, `potop-${siceVrsta(most)}`, `pot-${siceVrsta(most)}`]) assert.ok(m.sloji[sloj], sloj);
+  }
+  assert.equal(n, 4 * Object.keys(BREME).length * 2);
+  // vodniki nimajo kolen (polmer krivine ≥ 13 mm) in ne prekrijejo zaslonov merilnikov
+  for (const [ime, d] of Object.entries(m.vodniki)) {
+    assert.ok(d.polmer >= 13, `${ime}: ${d.polmer} mm`);
+    const s = m.sloji[`vod-${ime}`];
+    assert.ok(s.y > S.amLcd[2][1] || s.x > S.amLcd[1][0], `${ime} ne sega na zaslon ampermetra`);
+  }
+  for (const r of ["2", "20"]) assert.ok(m.sloji[`vm-${r}`]);
+  for (const r of ["20m", "200m"]) assert.ok(m.sloji[`am-${r}`]);
+  // napisa pod čašama sta v oknu
+  assert.ok(S.casaL[1] + 25 < 346);
+});
+
 test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotografije, vklop jo naloži znova", { timeout: 120000 }, async (t) => {
   let chromium;
   try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { return t.skip("Playwright ni nameščen"); }
@@ -510,7 +600,7 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   t.after(async () => { await b.close(); srv.close(); });
   // sloj, ki manjka: pri plamenski ga stanje potrebuje takoj, pri kovinah je v osnovnem prikazu
-  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"]]) {
+  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"]]) {
     const p = await b.newPage();
     await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
     await p.evaluate(async (e) => { const { mountSim } = await import("/sim/index.js"); await mountSim(e, document.getElementById("m"), {}); }, id);

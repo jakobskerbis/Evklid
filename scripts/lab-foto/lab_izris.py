@@ -129,7 +129,7 @@ def main():
         r.use_border = True; r.use_crop_to_border = True
         r.border_min_x = x0 / Pg.W; r.border_max_x = x1 / Pg.W; r.border_min_y = 1 - y1 / Pg.H; r.border_max_y = 1 - y0 / Pg.H
         if vrsta == "debelina":
-            scene.world = bel; scene.cycles.samples = 16; scene.cycles.use_denoising = False
+            scene.world = crn if s.get("crno") else bel; scene.cycles.samples = 32 if s.get("crno") else 16; scene.cycles.use_denoising = False
             scene.view_settings.view_transform = "Raw"; r.film_transparent = False
         else:
             scene.world = svet; scene.cycles.samples = max(16, int(vzorci * s.get("vzorci", 1.0))); scene.cycles.use_denoising = True
