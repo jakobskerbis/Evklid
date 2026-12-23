@@ -1387,6 +1387,7 @@ const GENS = [
           const n = r.int(3, 8);
           const val = 1 - (1 - p) ** n;
           if (val > 0.9995) return null;
+          const dv = decimalke(1 - val, 6, (x) => 1 - x, 4);
           return {
             text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} vsaj $1$? Zaokroži na štiri decimalke.`,
             answer: num(val, 4, [
@@ -1397,7 +1398,7 @@ const GENS = [
             hint: "Uporabi nasprotni dogodek: nobenega uspeha.",
             data: { given: [`n = ${n}`, `p = ${tx(p)}`], find: ["P(X \\ge 1)"] },
             formula: "P(X \\ge 1) = 1 - q^n",
-            solution: `$q = ${tx(1 - p)}$\n$P(X = 0) = ${tx(1 - p)}^{${n}} ${ap((1 - p) ** n, 6)} ${txr((1 - p) ** n, 6)}$\n$P(X \\ge 1) = 1 - ${txr((1 - p) ** n, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+            solution: `$q = ${tx(1 - p)}$\n$P(X = 0) = ${tx(1 - p)}^{${n}} ${ap((1 - p) ** n, dv)} ${txr((1 - p) ** n, dv)}$\n$P(X \\ge 1) = 1 - ${txr((1 - p) ** n, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
           };
         }
         if (r.next() < 0.5) {
@@ -1439,6 +1440,7 @@ const GENS = [
           const terms = Array.from({ length: k + 1 }, (_, j) => Pn(n, j, p));
           const val = terms.reduce((s, x) => s + x, 0);
           if (val < 0.0005 || val > 0.9995) return null;
+          const dv = decimalke(terms, 6, (...x) => x.reduce((a, b) => a + b, 0), 4);
           return {
             text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} največ $${k}$? Zaokroži na štiri decimalke.`,
             answer: num(val, 4, [
@@ -1449,7 +1451,7 @@ const GENS = [
             hint: `Seštej verjetnosti za $0$ do $${k}$ uspehov.`,
             data: { given: [`n = ${n}`, `p = ${tx(p)}`, `k = ${k}`], find: [`P(X \\le ${k})`] },
             formula: "P_n(k) = \\dbinom{n}{k} p^k q^{n-k}",
-            solution: `${terms.map((x, j) => `$P_{${n}}(${j}) ${ap(x, 6)} ${txr(x, 6)}$`).join(", ")}\n$P(X \\le ${k}) ${ap(val, 4)} ${tx(val, 4)}$`,
+            solution: `${terms.map((x, j) => `$P_{${n}}(${j}) ${ap(x, dv)} ${txr(x, dv)}$`).join(", ")}\n$P(X \\le ${k}) ${ap(val, 4)} ${tx(val, 4)}$`,
           };
         }
         if (t === 1) {
@@ -1520,6 +1522,7 @@ const GENS = [
         const p1 = n * p * q ** (n - 1);
         const val = 1 - p0 - p1;
         if (val < 0.0005 || val > 0.9995) return null;
+        const dv = decimalke([p0, p1], 6, (x, y) => 1 - x - y, 4);
         return {
           text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} vsaj $2$? Zaokroži na štiri decimalke.`,
           answer: num(val, 4, [
@@ -1530,7 +1533,7 @@ const GENS = [
           hint: "Uporabi nasprotni dogodek: $0$ ali $1$ uspeh.",
           data: { given: [`n = ${n}`, `p = ${tx(p)}`], find: ["P(X \\ge 2)"] },
           formula: ["P(X \\ge 2) = 1 - P_n(0) - P_n(1)", "P_n(k) = \\dbinom{n}{k} p^k q^{n-k}"],
-          solution: `$P_{${n}}(0) = ${tx(q)}^{${n}} ${ap(p0, 6)} ${txr(p0, 6)}$\n$P_{${n}}(1) = ${n} \\cdot ${tx(p)} \\cdot ${tx(q)}^{${n - 1}} ${ap(p1, 6)} ${txr(p1, 6)}$\n$P(X \\ge 2) = 1 - ${txr(p0, 6)} - ${txr(p1, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+          solution: `$P_{${n}}(0) = ${tx(q)}^{${n}} ${ap(p0, dv)} ${txr(p0, dv)}$\n$P_{${n}}(1) = ${n} \\cdot ${tx(p)} \\cdot ${tx(q)}^{${n - 1}} ${ap(p1, dv)} ${txr(p1, dv)}$\n$P(X \\ge 2) = 1 - ${txr(p0, dv)} - ${txr(p1, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
         };
       }
       const n = r.int(5, 10);
@@ -1541,8 +1544,9 @@ const GENS = [
       for (let j = kmin; j <= n; j++) terms.push(Pn(n, j, p));
       const val = terms.reduce((s, x) => s + x, 0);
       if (val < 0.0005) return null;
+      const dv = decimalke(1 - val, 6, (x) => 1 - x, 4);
       return {
-        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ vprašanj? Zaokroži na štiri decimalke.`,
+        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ ${verbOf(kmin, "vprašanje", "vprašanji", "vprašanja", "vprašanj")}? Zaokroži na štiri decimalke.`,
         answer: num(val, 4, [
           { value: Pn(n, kmin, p), why: "»Vsaj« pomeni: seštej vse verjetnosti od $k$ do $n$." },
           { value: val - Pn(n, kmin, p), why: "»Vsaj $k$« vključuje tudi natanko $k$." },
@@ -1551,7 +1555,7 @@ const GENS = [
         hint: `Uspeh je pravilen odgovor, $p = \\frac{1}{${m}}$. Razmisli, ali je krajša pot neposredna vsota ali nasprotni dogodek.`,
         data: { given: [`n = ${n}`, `m = ${m}`, `k = ${kmin}`], find: [`P(X \\ge ${kmin})`] },
         formula: ["P_n(k) = \\dbinom{n}{k} p^k q^{n-k}", "P(X \\ge k) = 1 - P(X \\le k - 1)"],
-        solution: `$p = ${ft(1, m)}$, $q = ${ft(m - 1, m)}$\n$P(X \\le ${kmin - 1}) = ${Array.from({ length: kmin }, (_, j) => `P_{${n}}(${j})`).join(" + ")} ${ap(1 - val, 6)} ${txr(1 - val, 6)}$\n$P(X \\ge ${kmin}) = 1 - ${txr(1 - val, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+        solution: `$p = ${ft(1, m)}$, $q = ${ft(m - 1, m)}$\n$P(X \\le ${kmin - 1}) = ${Array.from({ length: kmin }, (_, j) => `P_{${n}}(${j})`).join(" + ")} ${ap(1 - val, dv)} ${txr(1 - val, dv)}$\n$P(X \\ge ${kmin}) = 1 - ${txr(1 - val, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
       };
     },
   },

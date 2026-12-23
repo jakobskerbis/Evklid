@@ -330,12 +330,18 @@ function enhance(root) {
     el.setAttribute("aria-expanded", "false");
     el.setAttribute("aria-label", card.label);
     fit(el);
-    const html = el.closest(".katex-html");
-    if (html && html.getAttribute("aria-hidden") === "true") {
-      html.removeAttribute("aria-hidden");
-      html.parentElement?.querySelector(".katex-mathml")?.setAttribute("aria-hidden", "true");
-    }
+    zgradbaZaBralnik(el.closest(".katex-html"), true);
   }
+}
+
+// Formula z gumbi: bralnik zaslona bere vidni izris (da gumbe doseže). Brez njih spet MathML, ki ohrani zgradbo
+// (ulomek, potenca; AUDIT-304).
+function zgradbaZaBralnik(html, gumbi) {
+  const mathml = html?.parentElement?.querySelector(".katex-mathml");
+  if (!mathml) return;
+  const [skrij, pokazi] = gumbi ? [mathml, html] : [html, mathml];
+  skrij.setAttribute("aria-hidden", "true");
+  pokazi.removeAttribute("aria-hidden");
 }
 
 // Na strani (pogled, okno, razdelek lista formul, sporočilo v klepetu) je klikljiva le prva vidna pojavitev
@@ -402,6 +408,7 @@ function refreshMarks() {
     pruneTones(page);
     plans.push([els, new Map(shown.map((el, i) => [el, plan[i]])), skipped]);
   }
+  const spremenjene = new Set(); // izrisi formul, kjer je kakšna črka dobila ali izgubila vlogo gumba
   for (const [els, plan] of plans) {
     for (const el of els) {
       const p = plan.get(el) || { dup: false, tone: 0 };
@@ -409,6 +416,7 @@ function refreshMarks() {
       if (el.classList.contains("fx-dup") !== dup) {
         el.classList.toggle("fx-dup", dup);
         fitDirty = true;
+        spremenjene.add(el.closest(".katex-html"));
         // Ponovljena črka je navadno besedilo: brez vloge tudi brez aria-label in aria-expanded (WCAG 4.1.2, axe
         // aria-allowed-attr; bralnik prebere samo črko). Oznako hranimo v data-fx-label za vrnitev v gumb.
         if (dup) {
@@ -431,6 +439,7 @@ function refreshMarks() {
       }
     }
   }
+  for (const html of spremenjene) if (html) zgradbaZaBralnik(html, !!html.querySelector("[role=button]"));
   // Okvir dotika za vse vidne klikljive oznake (ne le na zaslonu: drsenje ga ne sme spremeniti).
   const live = [];
   // Preskočena kartica (content-visibility) ostane brez merjenja: branje okvirja bi prisililo njeno postavitev.

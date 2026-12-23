@@ -308,9 +308,9 @@ export function mountSkillChecks(app, store, { loadStudent }) {
     const izbira = (p, sel) =>
       p?.format === "choice" && Array.isArray(p.correct) && p.correct.length === 1 && Array.isArray(sel) && sel.length === 1 && Number.isInteger(sel[0]) ? sel[0] === p.correct[0] : null;
     const topics = paperTopics(id, paper);
-    // Odprta rešitev brez »Imam prav« je napaka le, če je učenec v tem odpiranju označil vsaj en del
-    // (torej pole res rešuje in si šteje točke); kdor le bere rešitve, nima napak.
-    const grading = parts.some((p) => p?.ok === true || izbira(byKey.get(String(p?.key || "")), p?.sel) !== null);
+    // Odprta rešitev brez izbranih točk je napaka le, če je učenec v tem odpiranju ocenil vsaj en del, tudi z 0 točkami
+    // (ocenjen; UX-191), torej pole res rešuje; kdor le bere rešitve, nima napak.
+    const grading = parts.some((p) => p?.ok === true || (p?.ocenjen === true && byKey.has(String(p.key || ""))) || izbira(byKey.get(String(p?.key || "")), p?.sel) !== null);
     const perTopic = new Map();
     let counted = 0;
     for (const part of parts) {

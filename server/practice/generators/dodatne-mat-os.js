@@ -1,6 +1,6 @@
 // Generatorji za teme, ki prej niso imele nalog (mat-os). Merila: docs/kakovost.md §2.
 // Vsak generator izračuna števila in pravilen odgovor v kodi iz istih (zaokroženih) števil, kot so v besedilu.
-import { NAMES, g, nOf } from "../rng.js";
+import { NAMES, g, nOf, verbOf } from "../rng.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
 
@@ -1890,7 +1890,7 @@ export const DODATNE_MAT_OS = [
         const h = r.int(5, 25);
         const X = (a * b * h) / 1000;
         return T({
-          text: `V prazen akvarij z dnom $${a}\\ \\mathrm{cm} \\times ${b}\\ \\mathrm{cm}$ ${name} nalije $${tx(X)}$ litrov vode. Do katere višine (v cm) seže voda?`,
+          text: `V prazen akvarij z dnom $${a}\\ \\mathrm{cm} \\times ${b}\\ \\mathrm{cm}$ ${name} nalije $${tx(X)}$ ${Number.isInteger(X) ? verbOf(X, "liter", "litra", "litre", "litrov") : "litra"} vode. Do katere višine (v cm) seže voda?`,
           answer: num(h, "cm", null, [
             [(X * 100) / (a * b), "1 L = 1000 cm³ (ne 100 cm³)."],
             [X / (a * b), "Litre najprej pretvori v cm³."],
@@ -3899,14 +3899,14 @@ export const DODATNE_MAT_OS = [
           return T({
             text: `Kolikšna je vsota notranjih kotov ${nm(n).replace(/k$/, "ka")}?`,
             answer: num((n - 2) * 180, "°", null, [
-              [n * 180, "Iz enega oglišča večkotnik razdelimo na n − 2 trikotnikov, ne na n."],
+              [n * 180, "Večkotnik z diagonalami razdelimo na n − 2 trikotnikov, ne na n."],
               [(n - 2) * 360, "Vsota kotov trikotnika je 180°."],
             ]),
-            hint: "Z diagonalami iz enega oglišča razdeli večkotnik na trikotnike. Koliko jih je?",
+            hint: "Večkotnik z diagonalami razdeli na trikotnike. Pri konveksnem večkotniku lahko vse te diagonale narišeš iz enega oglišča. Koliko trikotnikov dobiš?",
             given: [`\\text{lik} = \\text{${nm(n)}}`],
             find: ["\\text{vsota notranjih kotov}"],
             formula: "S = (n - 2) \\cdot 180^\\circ",
-            steps: [`$n - 2 = ${n - 2}$ trikotnikov`, `$S = ${n - 2} \\cdot 180^\\circ = ${(n - 2) * 180}^\\circ$`],
+            steps: [`$n - 2 = ${n - 2}$ ${verbOf(n - 2, "trikotnik", "trikotnika", "trikotniki", "trikotnikov")}`, `$S = ${n - 2} \\cdot 180^\\circ = ${(n - 2) * 180}^\\circ$`],
           });
         }
         return T({

@@ -709,6 +709,7 @@ async function checkTask(task, ctx, value) {
     naVrhNaloge(); // polje ali izbire so nad odprtimi namigi
     $("#answer")?.focus(); // na dotik odpre tudi Evklidovo tipkovnico (UX-127)
     $("#answer")?.select();
+    fb.closest(".card.task")?.querySelector(`.choice[data-i="${CSS.escape(value)}"]`)?.focus({ preventScroll: true }); // izbira nima polja (AUDIT-304)
   });
   const done = !r.retry && (r.closed || r.correct || !!r.solution || ctx.mode === "placement");
   $("#fb-help")?.addEventListener("click", (e) => askTutorAbout(task.id).finally(zasedi(e.currentTarget)));

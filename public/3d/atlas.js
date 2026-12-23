@@ -14,6 +14,7 @@ import { t, currentLang } from "/i18n.js";
 import { icon } from "/icons.js";
 import { vprasajInstruktorja } from "./vgrajeno.js";
 import { skoziLupino } from "./izbira.js";
+import { tipkeIzbire } from "./izbira-tipke.js";
 import { ravenProfila, razlaga } from "./raven.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarvaTkiva } from "./barve.js";
 import { preparatAtlasa } from "/mikroskop/mapa.js";
@@ -1330,6 +1331,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         });
         s.append(b);
       }
+      tipkeIzbire(s);
       return s;
     };
     box.append(
