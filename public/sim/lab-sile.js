@@ -16,10 +16,14 @@ const seg = (name, options, value, onChange) => {
 const hint = (text) => h("p", { class: "lab-tit-hint", html: text });
 const tekOpts = Object.entries(TEKOCINE).map(([id, t]) => [id, t.name]);
 
+// Meritve, pri katerih zakon ne velja (raztegnjena vzmet, valj na dnu), imajo izl: true: v tabeli in na grafu so označene
+// kot svoja skupina, v premico in izračun ne gredo. Oznaka je v shranjeni meritvi, zato ostane tudi ob ponovnem odprtju.
+const veljavne = (list) => list.filter((r) => !r.izl);
 // Serije za graf po skupinah (snov, vzmet, tekočina): barva in oblika po vrstnem redu, premica skozi izhodišče z naklonom k.
-function serije(skupine) {
-  return [...skupine.entries()].map(([name, pts], i) => {
-    const k = pts.some(([x]) => x > 0) ? naklonSkoziIzhodisce(pts) : null;
+function serije(list) {
+  const brez = new Set(list.filter((r) => r.izl).map((r) => r.g));
+  return [...skupaj(list, "g").entries()].map(([name, pts], i) => {
+    const k = !brez.has(name) && pts.some(([x]) => x > 0) ? naklonSkoziIzhodisce(pts) : null;
     return { id: name, pts, cls: "abc"[i % 3], shape: i % 6 < 3 ? "o" : "^", label: name, line: k == null ? undefined : (x) => k * x };
   });
 }
@@ -72,6 +76,7 @@ function stojalo(svg, xRod, yTop, yBase, xArm, yArm) {
 const tekCls = (id) => `lab-sil-tek lab-sil-${id}`;
 
 // ================================================================ Hookov zakon: vzmet, uteži in ravnilo
+const RAZT = "Vzmet je bila obremenjena prek meje prožnosti in je trajno raztegnjena. Meritev je v tabeli označena z * in ne šteje pri izračunu <i>k</i>. Zamenjaj vzmet z novo.";
 export function labHooke(el) {
   const zap = shramba(el); // meritve ostanejo ob vrnitvi (lab.js)
   const B = new HookeBench({ seed: zap.seed });
@@ -90,8 +95,8 @@ export function labHooke(el) {
   const graph = dataGraph({ x: [0, 40], y: [0, 4], xStep: 5, yStep: 0.5, xLabel: "x [cm]", yLabel: "F [N]", title: "Sila v odvisnosti od podaljška vzmeti", formula: "<i>F</i> = <i>k</i> · <i>x</i>" });
   const calc = h("div", { class: "lab-top-calc", "aria-live": "polite" });
   const qBox = h("div");
-  const meas = []; // { g: ime vzmeti, x [cm], y = F [N] }
-  const x0 = {};
+  const meas = []; // { g: ime vzmeti, x [cm], y = F [N], izl: trajno raztegnjena }
+  const x0 = {}, set0 = {}; // začetni odčitek in trajni podaljšek vzmeti (m), ko je bil zapisan
   let pogled = 0, asked = false;
 
   const vzSeg = seg("vzmet", Object.entries(VZMETI).map(([id, v]) => [id, v.name.replace(" vzmet", "")]), B.izbrana, (v) => {
@@ -103,7 +108,7 @@ export function labHooke(el) {
   const novaBtn = button("Zamenjaj z novo vzmetjo", () => {
     B.novaVzmet(B.izbrana);
     B.izberi(B.izbrana);
-    delete x0[B.izbrana];
+    delete x0[B.izbrana], delete set0[B.izbrana];
     syncUt();
     log.push("Nova vzmet je na stojalu. Znova zapiši odčitek brez uteži.", "ok");
     draw();
@@ -147,27 +152,32 @@ export function labHooke(el) {
     const m = B.obesene.reduce((s, i) => s + B.utezi[i].n, 0);
     if (!r.mirna) log.push("Vzmet še niha: kazalec se premika, odčitek ni zanesljiv. Počakaj ali jo umiri z roko.", "warn");
     if (pogled) log.push(`Gledal si ${pogled > 0 ? "od zgoraj" : "od spodaj"}: zaradi paralakse je odčitek za ~2 mm ${pogled > 0 ? "prevelik" : "premajhen"}.`, "warn");
+    // Trajni podaljšek po začetnem odčitku (> 0,5 mm): x ni več F/k, meritev ne gre v premico.
+    const razt = x0[id] != null && Math.abs(B.v.set - (set0[id] ?? 0)) > 0.0005;
     if (m === 0) {
-      if (x0[id] == null) (x0[id] = r.value), log.push(`Začetni odčitek: ${fixed(r.value * 100, 1)}${nb}cm. Podaljšek je odčitek z utežmi minus ta odčitek.`, "info");
-      else if (r.value - x0[id] > 0.0025) log.push("Brez uteži kazalec ni več na začetnem mestu: vzmet je trajno raztegnjena, ker si jo obremenil prek meje prožnosti. Zamenjaj jo z novo.", "bad");
+      if (x0[id] == null) (x0[id] = r.value), (set0[id] = B.v.set), log.push(`Začetni odčitek: ${fixed(r.value * 100, 1)}${nb}cm. Podaljšek je odčitek z utežmi minus ta odčitek.`, "info");
+      else if (r.value - x0[id] > 0.0025) log.push("Brez uteži kazalec ni več na začetnem mestu: vzmet je trajno raztegnjena, ker si jo obremenil prek meje prožnosti. Zamenjaj jo z novo. Meritev je v tabeli označena z * in ne šteje pri izračunu <i>k</i>.", "bad");
+      else if (razt) log.push(RAZT, "warn");
     } else if (x0[id] == null) return log.push("Najprej zapiši odčitek brez uteži (začetno lego kazalca).", "warn");
+    else if (razt) log.push(RAZT, "warn");
     const x = (r.value - x0[id]) * 100, F = (m / 1000) * G_SOLA;
-    table.add({ vz: ime, m: String(m), F: fixed(F, 2), r: fixed(r.value * 100, 1), x: fixed(x, 1) });
-    meas.push({ g: ime, x, y: F, id });
+    table.add({ vz: razt ? `${ime} *` : ime, m: String(m), F: fixed(F, 2), r: fixed(r.value * 100, 1), x: fixed(x, 1) });
+    meas.push(razt ? { g: `${ime}, raztegnjena`, x, y: F, id, izl: true } : { g: ime, x, y: F, id });
     redraw(), sync();
   }
   function sync() {
     const out = [];
     const cilji = []; // kaj učenec izračuna sam (Rr)
-    for (const [name, pts] of skupaj(meas, "g")) {
+    for (const [name, pts] of skupaj(veljavne(meas), "g")) {
       if (pts.filter(([x]) => x > 0.05).length < 2) continue;
       const k = naklonSkoziIzhodisce(pts), id = Object.keys(VZMETI).find((i) => VZMETI[i].name.startsWith(name));
       cilji.push({ key: name, ime: `${name} vzmet`, kaj: `Iz naklona premice <i>F</i>(<i>x</i>) izračunaj prožnostni koeficient <i>k</i> (${name} vzmet).`, vrednost: k * 100 });
       out.push(Rr.odkrito(name) ? `<p><b>${name} vzmet</b>: ${tex(String.raw`k = \frac{F}{x} \approx ${fixed(k, 3)}${en("N/cm")} = ${rez(fixed(k * 100, 1), "N/m")}`)} (naklon premice skozi izhodišče; na vzmeti piše ${VZMETI[id].k}${nb}N/m ±${nb}5${nb}%).</p>` : `<p><b>${name} vzmet</b>: izračunaj <i>k</i> iz naklona premice in ga preveri spodaj.</p>`);
     }
+    if (meas.some((r) => r.izl)) out.push(`<p class="muted">Meritve z oznako * niso v premici: vzmet je bila obremenjena prek meje prožnosti in je trajno raztegnjena. <i>k</i> izračunaj iz drugih meritev.</p>`);
     calc.innerHTML = out.join("");
     Rr.nastavi(cilji);
-    const max = Math.max(0, ...[...skupaj(meas, "g").values()].map((p) => p.filter(([x]) => x > 0.05).length));
+    const max = Math.max(0, ...[...skupaj(veljavne(meas), "g").values()].map((p) => p.filter(([x]) => x > 0.05).length));
     if (max >= 4 && !asked) {
       asked = true;
       qBox.append(conclusion({
@@ -182,7 +192,7 @@ export function labHooke(el) {
     }
   }
   function redraw() {
-    graph.draw(serije(skupaj(meas, "g")));
+    graph.draw(serije(meas));
   }
   ticker(el, (dt) => {
     B.step(dt);
@@ -228,11 +238,11 @@ export function labHooke(el) {
   redraw();
   draw();
   zap.vezi(table, {
-    get: () => ({ racun: Rr.stanje(), meas, x0 }),
+    get: () => ({ racun: Rr.stanje(), meas, x0, set0 }),
     set: (d) => {
       Rr.obnovi(d?.racun);
       meas.push(...(Array.isArray(d?.meas) ? d.meas : []).filter((m) => m && typeof m === "object"));
-      if (d?.x0 && typeof d.x0 === "object") for (const [k, v] of Object.entries(d.x0)) if (k in VZMETI && Number.isFinite(v)) x0[k] = v;
+      if (d?.x0 && typeof d.x0 === "object") for (const [k, v] of Object.entries(d.x0)) if (k in VZMETI && Number.isFinite(v) && !(d.set0?.[k] > 0.0005)) x0[k] = v; // na stojalu je spet nova vzmet: začetni odčitek raztegnjene ne velja
       redraw(), sync();
     },
   });
@@ -393,7 +403,7 @@ export function labGostota(el) {
   function redraw() {
     const xm = Math.max(40, ...meas.map((p) => Math.ceil(p.x / 10) * 10)), ym = Math.max(150, ...meas.map((p) => Math.ceil(p.y / 50) * 50));
     graph.setAxes({ x: [0, xm], y: [0, ym], yStep: ym > 150 ? 50 : 25 });
-    graph.draw(serije(skupaj(meas, "g")));
+    graph.draw(serije(meas));
   }
 
   function draw() {
@@ -484,7 +494,7 @@ export function labVzgon(el) {
   const graph = dataGraph({ x: [0, 100], y: [0, 1.2], xStep: 20, yStep: 0.2, xLabel: "V izp [cm³]", yLabel: "F vzg [N]", title: "Vzgon v odvisnosti od prostornine potopljenega dela", formula: "<i>F</i><sub>vzg</sub> = ρ<sub>tek</sub> · <i>g</i> · <i>V</i><sub>izp</sub>" });
   const calc = h("div", { class: "lab-top-calc", "aria-live": "polite" });
   const qBox = h("div");
-  const meas = []; // { g: tekočina, x: Vizp, y: Fvzg }
+  const meas = []; // { g: tekočina, x: Vizp, y: Fvzg, izl: valj na dnu }
   const zrak = {}; // sila v zraku za vsak valj
   let asked = false, dnoRekel = false;
 
@@ -538,20 +548,23 @@ export function labVzgon(el) {
     }
     if (zrak[B.valj] == null) return log.push("Najprej zapiši silo, ko valj visi v zraku (dvigni ga nad gladino).", "warn");
     const Fv = zrak[B.valj] - r.value, Fa = TEKOCINE[B.tek].rho * G_SOLA * Vi * 1e-3;
-    table.add({ vj, tek: TEKOCINE[B.tek].name, d: fixed(d, 1), Vi: fixed(Vi, 0), F: decZapis(r.text), Fv: fixed(Fv, 3), Fa: fixed(Fa, 3) });
-    meas.push({ g: TEKOCINE[B.tek].name, x: Vi, y: Fv });
-    if (B.dno()) log.push("Valj stoji na dnu čaše: del teže nosi dno, zato silomer kaže premalo in je »vzgon« prevelik. Valj dvigni, da prosto visi.", "bad");
+    // Na dnu nosi del teže dno: razlika odčitkov ni vzgon, zato točka ne gre v premico.
+    const dno = B.dno(), tek = TEKOCINE[B.tek].name;
+    table.add({ vj, tek: dno ? `${tek} (valj na dnu)` : tek, d: fixed(d, 1), Vi: fixed(Vi, 0), F: decZapis(r.text), Fv: fixed(Fv, 3), Fa: fixed(Fa, 3) });
+    meas.push(dno ? { g: `${tek}, valj na dnu`, x: Vi, y: Fv, izl: true } : { g: tek, x: Vi, y: Fv });
+    if (dno) log.push("Valj stoji na dnu čaše: del teže nosi dno, zato silomer kaže premalo in je »vzgon« prevelik. Ta meritev ne šteje pri izračunu gostote. Valj dvigni, da prosto visi.", "bad");
     redraw(), sync();
   }
   function sync() {
     const out = [];
-    for (const [name, pts] of skupaj(meas, "g")) {
+    for (const [name, pts] of skupaj(veljavne(meas), "g")) {
       if (!pts.some(([x]) => x > 5)) continue;
       const k = naklonSkoziIzhodisce(pts);
       out.push(`<li>${name}: naklon ${fixed(k * 1000, 2)}${nb}N na 1000 cm³ → ρ = naklon/<i>g</i> ≈ <b>${fixed((k * 1000) / G_SOLA, 2)}${nb}g/cm³</b></li>`);
     }
     calc.innerHTML = out.length ? `<p>Iz naklona premice <i>F</i><sub>vzg</sub>(<i>V</i><sub>izp</sub>) dobiš gostoto tekočine:</p><ul>${out.join("")}</ul>` : "";
-    if (meas.length >= 4 && !asked) {
+    if (meas.some((r) => r.izl)) calc.innerHTML += `<p class="muted">Meritve z oznako »valj na dnu« niso v premici: del teže nosi dno čaše, zato silomer kaže premalo in razlika sil ni vzgon.</p>`;
+    if (veljavne(meas).length >= 4 && !asked) {
       asked = true;
       qBox.append(conclusion({
         text: "Od česa je odvisen vzgon na valj?",
@@ -565,7 +578,7 @@ export function labVzgon(el) {
     }
   }
   function redraw() {
-    graph.draw(serije(skupaj(meas, "g")));
+    graph.draw(serije(meas));
   }
   ticker(el, () => {
     const r = B.odcitek();
@@ -712,7 +725,7 @@ export function labTlak(el) {
     }
   }
   function redraw() {
-    graph.draw(serije(skupaj(meas, "g")));
+    graph.draw(serije(meas));
   }
   ticker(el, (dt) => {
     B.step(dt);

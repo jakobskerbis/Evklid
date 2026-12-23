@@ -34,6 +34,31 @@ export function indikatorIzMeritev(rs) {
   return null;
 }
 
+// Titracije enega vzorca po indikatorjih: { ind, n, ujema, V (povprečje), use (porabe v povprečju), rs (njihove vrstice) }.
+// Šibka kislina: vsak indikator ima svojo končno točko (metiloranž pri ~30 % porabe), zato se titracije primerjajo le med
+// seboj z istim indikatorjem. Močna kislina: skok pH zajame vse tri indikatorje (razlika ~0,02 mL), zato je niz en sam (ind: null).
+// V niz gre največ titracij v oknu 0,10 mL; če se nobeni dve ne ujemata, šteje zadnja.
+export function nizTitracij(rows, id) {
+  const po = new Map();
+  for (const r of rows.filter((r) => r.id === id)) {
+    const k = VZORCI[id]?.mocna ? null : r.indId;
+    po.set(k, [...(po.get(k) || []), r]);
+  }
+  return [...po].map(([ind, vse]) => {
+    let rs = [];
+    for (const a of vse) {
+      const g = vse.filter((r) => r.V >= a.V - 1e-9 && r.V <= a.V + 0.1 + 1e-9);
+      if (g.length > rs.length || (g.length === rs.length && a.V < Math.min(...rs.map((r) => r.V)))) rs = g;
+    }
+    const ujema = rs.length >= 2;
+    if (!ujema) rs = [vse.at(-1)];
+    const use = rs.map((r) => r.V).sort((a, b) => a - b);
+    return { ind, n: vse.length, ujema, use, V: use.reduce((a, b) => a + b, 0) / use.length, rs };
+  });
+}
+const imeInd = (ind) => INDIKATORJI[ind]?.name ?? "";
+const zInd = (ind) => (!imeInd(ind) ? "" : ind === "brez" ? " (brez indikatorja)" : ` (indikator: ${imeInd(ind)})`);
+
 export function labTitracija(el) {
   const zap = shramba(el); // titracije in krivulja ostanejo ob vrnitvi (lab.js); isto seme: ista neznana koncentracija
   const B = new TitrBench({ seed: zap.seed });
@@ -248,37 +273,33 @@ export function labTitracija(el) {
     }
     sync();
   }
-  // Titracije istega vzorca, ki se ujemajo na 0,10 mL (največ jih v oknu 0,10 mL).
-  function concordant(id) {
-    const V = rows.filter((r) => r.id === id).map((r) => r.V).sort((a, b) => a - b);
-    let best = [];
-    for (let i = 0; i < V.length; i++) {
-      const g = V.filter((x) => x >= V[i] - 1e-9 && x <= V[i] + 0.1 + 1e-9);
-      if (g.length > best.length) best = g;
-    }
-    return best;
+  // Nizi zadnjega vzorca; prvi je tisti, v katerem je zadnja titracija.
+  function zadnjiNizi() {
+    const z = rows.at(-1), vsi = nizTitracij(rows, z.id), prvi = vsi.find((niz) => niz.ind === null || niz.ind === z.indId);
+    return [prvi, ...vsi.filter((niz) => niz !== prvi)];
   }
   function summarize() {
-    const id = rows.at(-1).id, set = concordant(id), n = rows.filter((r) => r.id === id).length;
-    if (set.length >= 2) {
-      const mean = set.reduce((a, b) => a + b, 0) / set.length;
-      const k = set.length, ujema = k === 2 ? "titraciji se ujemata" : k <= 4 ? "titracije se ujemajo" : "titracij se ujema";
-      summary.innerHTML = `Ujemanje (${VZORCI[id].short}): ${k} ${ujema} na 0,10 mL (${set.map((x) => fixed(x, 2)).join(", ")}). Povprečje <b>${mL(mean)}</b>. Iz njega izračunaj koncentracijo.`;
-    } else summary.textContent = n === 1 ? "Prva titracija je pogosto groba (z njo izveš približno porabo). Ponovi jo natančneje: blizu končne točke po kapljicah." : `Titracije vzorca ${VZORCI[id].short} se še ne ujemajo na 0,10 mL. Ponovi titracijo.`;
+    const id = rows.at(-1).id, [zadnji, ...drugi] = zadnjiNizi(), ujem = [...drugi, zadnji].filter((niz) => niz.ujema);
+    const out = ujem.map(({ ind, use, V }) => {
+      const k = use.length, ujema = k === 2 ? "titraciji se ujemata" : k <= 4 ? "titracije se ujemajo" : "titracij se ujema";
+      return `Ujemanje (${VZORCI[id].short}${imeInd(ind) ? `, ${imeInd(ind)}` : ""}): ${k} ${ujema} na 0,10 mL (${use.map((x) => fixed(x, 2)).join(", ")}). Povprečje <b>${mL(V)}</b>.`;
+    });
+    if (!zadnji.ujema) out.push(zadnji.n === 1 ? "Prva titracija je pogosto groba (z njo izveš približno porabo). Ponovi jo natančneje: blizu končne točke po kapljicah." : `Titracije vzorca ${VZORCI[id].short}${zInd(zadnji.ind)} se še ne ujemajo na 0,10 mL. Ponovi titracijo.`);
+    else out.push(ujem.length > 1 ? "Iz vsakega povprečja izračunaj koncentracijo in rezultate primerjaj." : "Iz njega izračunaj koncentracijo.");
+    summary.innerHTML = out.join(" ");
   }
   function checkC() {
     const v = parse(cIn.value);
     if (!rows.length) return;
     if (v == null || v <= 0) return log.push("Vpiši koncentracijo v mol/L (npr. 0,0962).", "warn");
-    const id = rows.at(-1).id, set = concordant(id);
-    const use = set.length >= 2 ? set : [rows.at(-1).V];
-    const Vm = use.reduce((a, b) => a + b, 0) / use.length;
-    const cExp = (B.cNaOH * Vm) / PIPETA.V, cTrue = B.c[id];
-    if (Math.abs(v / cExp - 1) > 0.005)
-      return log.push(`Račun ne drži: iz povprečne porabe ${mL(Vm)} dobiš c = 0,1000 mol/L · ${fixed(Vm, 2)} mL / 25,00 mL. Preveri račun in enote.`, "warn");
+    // Šibka kislina z več indikatorji: učenec lahko računa iz kateregakoli niza (po zadnji titraciji je to najprej njen).
+    const id = rows.at(-1).id, cTrue = B.c[id], nizi = zadnjiNizi();
+    const drzi = nizi.find((niz) => Math.abs(v / ((B.cNaOH * niz.V) / PIPETA.V) - 1) <= 0.005);
+    const { ind, V: Vm, rs } = drzi || nizi[0];
+    if (!drzi)
+      return log.push(`Račun ne drži: iz povprečne porabe ${mL(Vm)}${zInd(ind)} dobiš c = 0,1000 mol/L · ${fixed(Vm, 2)} mL / 25,00 mL. Preveri račun in enote.`, "warn");
     const err = v / cTrue - 1;
     const why = [];
-    const rs = rows.filter((r) => r.id === id && use.some((x) => Math.abs(x - r.V) < 1e-9));
     if (rs.some((r) => r.indId === "brez")) why.push("titracija brez indikatorja (končne točke ni videti)");
     if (rs.some((r) => r.indId === "metiloranz" && !VZORCI[id].mocna)) why.push("metiloranž pri šibki kislini spremeni barvo, ko je nevtralizirane šele okoli 30 % kisline");
     if (rs.some((r) => r.over > 0.15 && r.indId !== "brez")) why.push("preveč NaOH: končno točko si prešel (pipa je bila predolgo odprta)");
@@ -288,7 +309,7 @@ export function labTitracija(el) {
     if (rs.some((r) => r.pipeta === "mokra")) why.push("pipeta ni bila sprana z vzorcem: voda v njej je vzorec razredčila, zato je v erlenmajerici manj kisline in porabiš manj NaOH");
     if (rs.some((r) => r.erlenmajerica === "vzorec")) why.push("erlenmajerica je bila sprana z vzorcem: ostanek vzorca doda kislino, zato porabiš več NaOH");
     if (rs.some((r) => r.read)) why.push("nenatančen odčitek birete");
-    let t = `Račun je pravilen: c = ${fixed(v, 4)} mol/L. Prava koncentracija vzorca je ${fixed(cTrue, 4)} mol/L, tvoj rezultat odstopa za ${err >= 0 ? "+" : "−"}${fixed(Math.abs(err) * 100, 1)} %.`;
+    let t = `Račun je pravilen: c = ${fixed(v, 4)} mol/L${zInd(ind)}. Prava koncentracija vzorca je ${fixed(cTrue, 4)} mol/L, tvoj rezultat odstopa za ${err >= 0 ? "+" : "−"}${fixed(Math.abs(err) * 100, 1)} %.`;
     if (Math.abs(err) <= 0.005) t += " Odlično: natančnost dobre titracije je nekaj desetink odstotka.";
     else if (why.length) t += ` Vzrok: ${why.join("; ")}.`;
     else t += " Odstopanje je večje od natančnosti pripomočkov. Ponovi titracijo skrbneje (po kapljicah blizu končne točke).";
