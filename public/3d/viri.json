@@ -30,26 +30,25 @@
       ]
     },
     {
-      "id": "openneuro-ds000001",
-      "ime": "OpenNeuro ds000001 (fMRIPrep, FreeSurfer)",
-      "avtor": "OpenNeuro Preprocessing Team; izvorni podatki: ds000001 (Balloon Analog Risk-taking Task)",
-      "opis": "Površina možganske skorje (pialna površina obeh polobel) in globina brazd iz MRI ene anonimne prostovoljke ali prostovoljca (sub-01). Iz nje so vijuge in brazde v Organih v 3D: možgani; režnji po parcelaciji Desikan-Killiany. Mali možgani in možgansko deblo so iz segmentacije istega MRI (aseg: oblika polobel, črva, tonzil in debla). Rezna ploskev sredinskega prereza je obarvana rezina iste preiskave (brain.mgz z oznakami aseg: siva in bela možganovina, prekati, talamus, drevo življenja).",
-      "url": "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000001-fmriprep/dataset_description.json",
+      "id": "openneuro-ds002179",
+      "ime": "7 Tesla MRI of the ex vivo human brain at 100 micron resolution (OpenNeuro ds002179)",
+      "avtor": "Edlow B. L., Mareyam A., Horn A., Polimeni J. R. in sod., Scientific Data 6:244 (2019)",
+      "opis": "Možgani v Organih v 3D: skorja z vijugami in brazdami, mali možgani, možgansko deblo, medmožgani, žuljevo telo in barva rezne ploskve iz posnetka celih človeških možganov po smrti (posnetek je brez osebnih podatkov). Lastna razčlenitev, mreža in barve (scripts/atlas/mozgani2); po anatomskih merah dodani ravna vratna hrbtenjača, češerika in hipofiza, vidna živca dopolnjena, površinske žilice so narisane.",
+      "url": "https://openneuro.org/datasets/ds002179",
       "licenca": "CC0 1.0",
       "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "datoteke": [
-        "organi-3d/mozgani*.glb",
-        "organi-3d/mozgani-rez*.webp"
+        "organi-3d/mozgani*.glb"
       ]
     },
     {
-      "id": "hubmap-hra-mozgani",
-      "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Možgani (Allen Human Reference Atlas – 3D, 2020)",
-      "avtor": "Allen Institute for Brain Science (Allen Human Reference Atlas – 3D, 2020; Ding in sod. 2016); HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University)",
-      "opis": "Sredinske strukture možganov v Organih v 3D: sprednja komisura, žuljevo telo, svod (forniks) in križišče vidnih živcev (HRA brain v1.4, 3d-allen-m-brain.glb), poravnani na skorjo iz MRI.",
-      "url": "https://lod.humanatlas.io/ref-organ/brain-male",
-      "licenca": "CC BY 4.0",
-      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "id": "openneuro-ds000001",
+      "ime": "OpenNeuro ds000001 (fMRIPrep, FreeSurfer)",
+      "avtor": "OpenNeuro Preprocessing Team; izvorni podatki: ds000001 (Balloon Analog Risk-taking Task)",
+      "opis": "Meje režnjev na možganih v Organih v 3D: povprečna lega režnjev po oznakah Desikan-Killiany pri 16 anonimnih osebah (prostor MNI), prenesena na brazde posnetka 7T.",
+      "url": "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000001-fmriprep/dataset_description.json",
+      "licenca": "CC0 1.0",
+      "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "datoteke": [
         "organi-3d/mozgani*.glb"
       ]

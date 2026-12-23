@@ -14,17 +14,12 @@ pljuca.glb, pljuca-telefon.glb (površine pljučnih režnjev s špranjami)
   enakimi pogoji (izpeljane mreže pod CC BY-SA 4.0). Oblika kril n5: scripts/atlas/drevesa.py (oblika_kril). Podaljšek pljučnega debla
   (Pulmonary trunk (lastno)): lastna geometrija Evklid.
 
-mozgani.glb, mozgani-telefon.glb (skorja, mali možgani, bele sredinske strukture)
-  OpenNeuro ds000001, fMRIPrep/FreeSurfer, sub-01 (CC0 1.0): pialna površina (lh/rh.pial, sulc, aparc) in segmentacija
-  aseg.mgz (mali možgani, oznake 7/8/46/47; možgansko deblo, oznaka 16); izdelava scripts/atlas/mali-mozgani-mri.py in
-  izvozi-organe.py. Prirejeno (poravnava, glajenje, poenostavitev, odprta Silvijeva brazda).
-  mozgani-rez.webp, mozgani-rez-ucne.webp (rezna ploskev sredinskega prereza): rezina brain.mgz iste preiskave, obarvana
-  po oznakah aseg.mgz (CC0 1.0); izdelava scripts/atlas/mozgani-rez-mri.py.
-  Žuljevo telo, forniks, sprednja komisura in vidno križišče: Human Reference Atlas (HuBMAP), »Allen Human Reference
-  Atlas – 3D, 2020«, Brain v1.4 (Ding S.-L. et al., Allen Institute), https://doi.org/10.48539/HBM845.PKWL.756, CC BY 4.0.
-  Prirejeno (poravnava na skorjo FreeSurfer, združevanje struktur, glajenje, poenostavitev); izdelava
-  scripts/atlas/mozgani_hra.py.
-  Medmožgani (talamus, hipotalamus, kolenčasta telesa): Z-Anatomy (CC BY-SA 4.0); deljenje pod enakimi pogoji.
+mozgani.glb, mozgani-telefon.glb
+  Oblika in barva reza: Edlow B. L. et al., »7 Tesla MRI of the ex vivo human brain at 100 micron resolution«, Scientific
+  Data 6:244 (2019), https://doi.org/10.1038/s41597-019-0254-8; podatki OpenNeuro ds002179, CC0 1.0. Meje režnjev: oznake
+  aparc+aseg 16 oseb, OpenNeuro ds000001 (fMRIPrep/FreeSurfer), CC0 1.0. Prirejeno: razčlenitev, zaprta mreža, razrez po
+  sredini, deli in teksture; lastna geometrija Evklid po anatomskih merah: ravna vratna hrbtenjača, češerika, hipofiza s
+  pecljem, dopolnjena vidna živca, narisane površinske žilice (scripts/atlas/mozgani2).
 
 jetra.glb, jetra-telefon.glb
   Z-Anatomy (CC BY-SA 4.0) in lastna geometrija Evklid (režnji, vezi, spodnja votla vena, veje žil in žolčnih vodov;

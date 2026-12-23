@@ -151,6 +151,18 @@ test("medialna ploskev je prava ploskev: brazde ob sredini so globoke vsaj 4 mm 
   assert.ok(globoko > 0.35 * plitvo, `stene brazd ${(globoko / 100).toFixed(0)} cm², ploskev ob sredini ${(plitvo / 100).toFixed(0)} cm²`);
 });
 
+test("mali možgani: drobni prečni lističi so pravi relief (polobla in črv, tudi na telefonu)", async () => {
+  for (const [f, meja] of [["mozgani.glb", 1.35], ["mozgani-telefon.glb", 1.15]]) {
+    // razgibanost: ploščina ploskve proti ploščini njene ovojne elipse (gladka polobla ≈ 1)
+    const deli = (await beri(f)).filter((d) => d.del === "mali" && d.tkivo !== "rez");
+    const T = tocke(deli), [a, b, c] = [0, 1, 2].map((k) => razpon(T, k) / 2);
+    let S = 0;
+    for (const d of deli) trikotniki(d, (_, n) => { S += Math.hypot(...n) / 2; });
+    const p = 1.6075, E = 4 * Math.PI * (((a * b) ** p + (a * c) ** p + (b * c) ** p) / 3) ** (1 / p);
+    assert.ok(S / E > meja, `${f}: ploskev ${(S / 100).toFixed(0)} cm² proti elipsoidu ${(E / 100).toFixed(0)} cm² (${(S / E).toFixed(2)})`);
+  }
+});
+
 test("režnji: čelni spredaj, zatilni zadaj, temenski zgoraj, senčni ob strani spodaj; otok globoko v stranski brazdi", async () => {
   const deli = await beri("mozgani.glb");
   const t = Object.fromEntries(REZNJI.map((id) => { const T = tocke(deli, (d) => leva(d) && d.del === id); return [id, [0, 1, 2].map((c) => T.reduce((s, p) => s + p[c], 0) / T.length)]; }));

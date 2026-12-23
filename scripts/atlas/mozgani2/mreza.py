@@ -5,6 +5,7 @@ import sys, os, time, pickle, importlib.util, numpy as np, fast_simplification a
 from scipy.ndimage import gaussian_filter as gf, map_coordinates
 from skimage.measure import marching_cubes
 from orodja import *
+from cisti import strni, napni, odprti, odpleti, porocilo
 from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -76,8 +77,13 @@ def pokrov(V, rob, korak, sr, crte):
         Q = Q[q]
     if len(manj): F = OK.vsili_robove(X, F0, [(k // 10**7, k % 10**7) for k in manj.tolist()]); F = F[notri_t(X[F].mean(1))]; manj = np.setdiff1d(rk, ek(F))
     F = OK.vstavi_izpuscene(F, seg, nb); print("  rez", len(F), "trikotnikov, manjka robov", len(manj), flush=True)
-    X3 = np.c_[np.zeros(len(X)), X]; F = OK.brez_ploscatih(X3, F); k = np.cross(X3[F[:, 1]] - X3[F[:, 0]], X3[F[:, 2]] - X3[F[:, 0]])[:, 0]; F = np.where((k < 0)[:, None], F[:, ::-1], F)
-    X3[:, 0] = sr(X[:, 0], X[:, 1]); X3[:nb] = V[u]; k, i = np.unique(F, return_inverse=True); return X3[k], i.reshape(-1, 3)
+    X3 = np.c_[np.zeros(len(X)), X]; F = OK.brez_ploscatih(X3 * 0.1, F); k = np.cross(X3[F[:, 1]] - X3[F[:, 0]], X3[F[:, 2]] - X3[F[:, 0]])[:, 0]; F = np.where((k < 0)[:, None], F[:, ::-1], F)
+    X3[:, 0] = sr(X[:, 0], X[:, 1]); X3[:nb] = V[u]; k, i = np.unique(F, return_inverse=True); return X3[k], i.reshape(-1, 3), np.sort(u[np.stack([manj // 10**7, manj % 10**7], 1)], 1) if len(manj) else np.zeros((0, 2), int)
+
+
+def strni_oznacene(X, F, st, jeR):
+    """strni() z oznako strani: trikotniki ohranijo stran, ker se po strnjenju ujemajo po vrstnem redu."""
+    ix = np.arange(len(F)); G = np.c_[F, ix]; Fs, n = strni(X, G[:, :3], jeR, sledi=True); return Fs[:, :3], st[Fs[:, 3]], n
 
 
 def main(m, naprava):
@@ -97,13 +103,21 @@ def main(m, naprava):
     L = oznake_oglisc(m, V, F, B3(V)); nl = L.shape[1]; X_ = np.c_[V, N, L * 1e-6]
     for k in range(nl): q = X_[:, 6:]; X_, Fa, Fb, *_ = OK.razrezi(X_, F, (q[:, k] - np.delete(q, k, 1).max(1)) * 1e6); F = np.vstack([Fa, Fb])
     for k in range(len(polja_delov(V[:1], sr))): X_, Fa, Fb, *_ = OK.razrezi(X_, F, polja_delov(X_[:, :3], sr)[k]); F = np.vstack([Fa, Fb])
-    phi = X_[:, 0] - sr(X_[:, 1], X_[:, 2]); X_, Fp, Fn, ip, im, rob = OK.razrezi(X_, F, phi); Vn, Nn, L = X_[:, :3], e(X_[:, 3:6]), X_[:, 6:]; print("razdeljena", len(Fp) + len(Fn), flush=True)
-    crte = deli_reza(None, meje=True); Vr, Fr = pokrov(Vn, rob, c["rez"], sr, crte if naprava == "racunalnik" else crte[::2])
+    phi = X_[:, 0] - sr(X_[:, 1], X_[:, 2]); X_, Fp, Fn, ip, im, rob = OK.razrezi(X_, F, phi)
+    # čiščenje: strana se ločita po trikotnikih (rob reza je skupen), zato se čisti cela mreža naenkrat
+    st = np.r_[np.zeros(len(Fn), bool), np.ones(len(Fp), bool)]; F = np.vstack([Fn, Fp]); jeR = np.zeros(len(X_), bool); jeR[rob] = True; F, st, n1 = strni_oznacene(X_, F, st, jeR); X_, n2, ost = napni(X_, F); Fn, Fp = F[~st], F[st]; print("razdeljena", len(F), "strnjenih", n1, "napetih", n2, "ploščatih ostane", ost, flush=True)
+    crte = deli_reza(None, meje=True); crte = crte if naprava == "racunalnik" else crte[::2]
+    for krog in range(8):  # rob telesa, ki ga triangulacija ne zajame, se razpolovi (tudi v telesu)
+        rob = odprti(Fn)[:, ::-1]; X_, k0, k1 = odpleti(X_, rob, sr); print("  križanj roba", k0, "→", k1, flush=True); Vr, Fr, manj = pokrov(X_[:, :3], rob, c["rez"], sr, crte)
+        if not len(manj) or krog == 7: break
+        X2, Fn = OK.razpolovi(X_, Fn, manj[:, 0] * len(X_) + manj[:, 1]); _, Fp = OK.razpolovi(X_, Fp, manj[:, 0] * len(X_) + manj[:, 1]); X_ = X2
+    Vn, Nn, L = X_[:, :3], e(X_[:, 3:6]), X_[:, 6:]
     e1 = 0.4; Nr = e(np.c_[np.ones(len(Vr)), -(sr(Vr[:, 1] + e1, Vr[:, 2]) - sr(Vr[:, 1] - e1, Vr[:, 2])) / (2 * e1), -(sr(Vr[:, 1], Vr[:, 2] + e1) - sr(Vr[:, 1], Vr[:, 2] - e1)) / (2 * e1)])
     K = []
     for Fk, prip in ((Fn, ""), (Fp, "-p")):
         d, tk = deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
     K.append(dict(V=Vr, N=Nr, F=Fr, del_=deli_reza(Vr[Fr].mean(1)), tk=np.full(len(Fr), "rez", object)))
+    vsi = np.vstack([k["V"] for k in K]); sre = (vsi.max(0) + vsi.min(0)) / 2; porocilo([dict(k, V=k["V"] - sre) for k in K], float(np.abs(vsi - sre).max()) * 1.0001)
     pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
     for k in K:
         for x in np.unique(k["del_"].astype(str)): print("  ", x, (k["del_"] == x).sum(), sorted(set(k["tk"][k["del_"] == x])))

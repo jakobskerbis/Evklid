@@ -26,8 +26,6 @@ test("r1: hrbtenjača – os navzdol, zožitev na 11 × 8,5 mm, zaprta cev", () 
   // pokrova imata svoja oglišča: zvari po položaju
   const kl = new Map(), id = c.P.map((p) => { const k = p.map((x) => Math.round(x * 1e7)).join(); if (!kl.has(k)) kl.set(k, kl.size); return kl.get(k); });
   assert.ok(zaprtaUsmerjena(c.F.map((i) => id[i])), "cev zaprta in enotno navita");
-  const m = json("mozgani");
-  assert.ok(m.prerez.hrbtenjaca.os.length > 5 && m.prerez.slika.lo[1] < m.prerez.hrbtenjaca.os.at(-1)[1], "risba reza sega do konca hrbtenjače");
 });
 
 test("r1: oko – živec se reže, ovojnica votla in zaprta, črte osrednjih žil na prerezu", async () => {
