@@ -25,7 +25,7 @@ def nalozi(ime, pot):
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
-CILJ = {"racunalnik": dict(telo=158000, rez=1.8), "telefon": dict(telo=42500, rez=3.2)}
+CILJ = {"racunalnik": dict(telo=156000, rez=1.8, jedro=3000), "telefon": dict(telo=41500, rez=3.2, jedro=700)}
 
 
 class Srednja:
@@ -92,9 +92,36 @@ def pokrov(V, rob, korak, sr, crte):
     X3[:, 0] = sr(X[:, 0], X[:, 1]); X3[:nb] = V[u]; k, i = np.unique(F, return_inverse=True); return X3[k], i.reshape(-1, 3), np.sort(u[np.stack([manj // 10**7, manj % 10**7], 1)], 1) if len(manj) else np.zeros((0, 2), int)
 
 
+def usmeri(Vr, Fr, V, F):
+    """Kos rezne ploskve, ki teče v isti smeri kot rob telesa (drobna guba ob robu), se obrne, da je telo povsod zaprto navzven."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    R = odprti(F); k = lambda A, B: [(*p, *q) for p, q in zip(np.round(A, 5).tolist(), np.round(B, 5).tolist())]; rob = set(k(V[R[:, 0]], V[R[:, 1]])); E = np.vstack([Fr[:, [0, 1]], Fr[:, [1, 2]], Fr[:, [2, 0]]]); isti = np.array([q in rob for q in k(Vr[E[:, 0]], Vr[E[:, 1]])]); nas = np.array([q in rob for q in k(Vr[E[:, 1]], Vr[E[:, 0]])]); t = np.tile(np.arange(len(Fr)), 3)
+    q = np.sort(E, 1); q = q[:, 0] * 10**8 + q[:, 1]; j = np.argsort(q, kind="stable"); q, tj = q[j], t[j]; p = q[1:] == q[:-1]; l = connected_components(coo_matrix((np.ones(p.sum()), (tj[:-1][p], tj[1:][p])), (len(Fr),) * 2), directed=False)[1]; obrni = np.bincount(l, np.bincount(t, isti)) > np.bincount(l, np.bincount(t, nas)); print("  obrnjenih kosov reza", int(obrni.sum()), flush=True); return np.where(obrni[l][:, None], Fr[:, ::-1], Fr)
+
+
 def strni_oznacene(X, F, st, jeR):
     """strni() z oznako strani: trikotniki ohranijo stran, ker se po strnjenju ujemajo po vrstnem redu."""
     ix = np.arange(len(F)); G = np.c_[F, ix]; Fs, n = strni(X, G[:, :3], jeR, sledi=True); return Fs[:, :3], st[Fs[:, 3]], n
+
+
+def jedro(m, U, sr, cilj):
+    """Bela snov v notranjosti vsake poloble: zaprto telo, ki leži ves čas ≥ 2,4 mm pod površino in je zato vidno samo, kadar so
+    prikazani le režnji (skupina »Režnji« v prerezu). Brez njega se je skozi odprtino žuljevega telesa in debla videlo v votlo
+    lupino, v kateri so plavale stene stranske brazde. Vrne (V, F, oznake, stran) za levo in desno."""
+    from scipy.ndimage import distance_transform_edt as edt, label
+    from scipy.spatial import cKDTree
+    from deli import _razdalja, _lobi, ZULJ, SVOD, TALAM, HIPO, REZNJI4
+    k = 2; D = U.D[: U.D.shape[0] // k * k, : U.D.shape[1] // k * k, : U.D.shape[2] // k * k]; D = sum(D[a::k, b::k, c::k] for a in (0, 1) for b in (0, 1) for c in (0, 1)) / 8; h = U.h * k; o = U.o + U.h / 2; X = [o[c] + h * np.arange(D.shape[2 - c]) for c in range(3)]; zz, yy = np.meshgrid(X[2], X[1], indexing="ij"); fi = X[0][None, None] - sr(yy, zz)[..., None]
+    L = np.load(f"{m}/deli04.npy", mmap_mode="r"); lo = np.load(f"{m}/polja-a.npz")["o"]; i = [np.clip(((X[c] - lo[c]) / 0.4).round().astype(int), 0, L.shape[2 - c] - 1) for c in range(3)]; L = np.asarray(L[np.ix_(i[2], i[1], i[0])]); globoko = edt(D > 0.5, sampling=h).astype(np.float32); proc = edt((L != 7) & (L != 8), sampling=h) > 2.5
+    yz = np.c_[yy.ravel(), zz.ravel()]; r = np.max([_razdalja(q, yz) for q in (ZULJ, SVOD, TALAM, HIPO)], 0).reshape(yy.shape)[..., None]; r = np.maximum(r, np.where((yy > -34) & (yy < 7) & (zz > -22) & (zz < 14), 2.0, -9)[..., None]); f = np.abs(fi); S = (globoko > 2.9) & proc & (f > 2.9) & (f > 2.9 + 11 * gl(-4.0, 1.0, r)); izh = []
+    for s in (-1, 1):
+        A = S & (s * fi > 0); A = edt(A, sampling=h) > 3.6; l, _ = label(A); n = np.bincount(l.ravel()); n[0] = 0; A = l == n.argmax(); A = edt(edt(~A, sampling=h) <= 3.0, sampling=h) > 3.0; G = gf((edt(~A, sampling=h) <= 3.4).astype(np.float32), 1.8); V, F, _, _ = marching_cubes(G, 0.5, method="lewiner"); V = V[:, ::-1] * h + o; F = F[:, ::-1].astype(np.int64); V, F = poenostavi(V, F, lambda q: 0.5 + 0.5 * (np.arange(len(q)) % 2), cilj)  # enaka utež povsod bi dala deljenje z 0
+        st = zapri.zvari(V, 0.02); F = zapri.popravi(V, st[F]); u, i = np.unique(F, return_inverse=True); V, F = V[u], i.reshape(-1, 3); X_, _, _ = napni(np.c_[V, V], F); V = X_[:, :3]; c = V[F].mean(1); q = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+        if (q * c).sum() < 0: F = F[:, ::-1]
+        w = np.argwhere(np.isin(L, REZNJI4)); w = w[:: max(len(w) // 400000, 1)]; d = np.array(["celni", "temenski", "senceni", "zatilni"], object)[L[tuple(w[cKDTree(w[:, ::-1] * h + o).query(c)[1]].T)].astype(int) - 1]; d = otocki(V, F, zgladi(d, V, F, 10), 200.0)
+        print("  jedro bele snovi", s, len(F), "trikotnikov, najmanjša globina", round(float(Raster(globoko, o, h)(V).min()), 2), {x: int((d == x).sum()) for x in np.unique(d.astype(str))}, flush=True); izh.append((V, F, d))
+    return izh
 
 
 def main(m, naprava):
@@ -127,7 +154,11 @@ def main(m, naprava):
     K = []
     for Fk, prip in ((Fn, ""), (Fp, "-p")):
         d = otocki(Vn, Fk, deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr)); tk = [TKIVO.get(x, "skorja") for x in d]; K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
-    dr = reza_iz_ploskve(Vr, Fr, otocki(Vr, Fr, zgladi(deli_reza(Vr[Fr].mean(1)), Vr, Fr, 2), 12.0), Vn, Fn, K[0]["del_"]); K.append(dict(V=Vr, N=Nr, F=Fr, del_=dr, tk=np.full(len(Fr), "rez", object)))
+    Fr = usmeri(Vr, Fr, Vn, Fn)
+    dr = reza_iz_ploskve(Vr, Fr, otocki(Vr, Fr, zgladi(deli_reza(Vr[Fr].mean(1)), Vr, Fr, 2), 12.0, False), Vn, Fn, K[0]["del_"]); K.append(dict(V=Vr, N=Nr, F=Fr, del_=dr, tk=np.full(len(Fr), "rez", object)))
+    J = jedro(m, U, sr, c["jedro"]); oj = len(Vn)  # jedri: oglišča za skupnimi oglišči obeh strani
+    Vj = np.vstack([Vn, J[0][0], J[1][0]]); Nj = np.vstack([Nn, OK.normale(*J[0][:2]), OK.normale(*J[1][:2])])
+    for k, (V_, F_, d_), prip in zip(K, J, ("", "-p")): k.update(V=Vj, N=Nj, F=np.vstack([k["F"], F_ + oj]), del_=np.r_[k["del_"], d_].astype(object), tk=np.r_[k["tk"], np.full(len(F_), "bela" + prip, object)]); oj += len(V_)
     vsi = np.vstack([k["V"] for k in K]); sre = (vsi.max(0) + vsi.min(0)) / 2; porocilo([dict(k, V=k["V"] - sre) for k in K], float(np.abs(vsi - sre).max()) * 1.0001)
     pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
     for k in K:

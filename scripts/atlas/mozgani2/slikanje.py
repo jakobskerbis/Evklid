@@ -44,6 +44,10 @@ def rez_barva(m, P, dl):
             q = P0[:, 1] - 0.4 - 0.10 * (P0[:, 2] + 31.4) ** 2 + 0.9 * z3; B = mix(B, np.array([0.86, 0.73, 0.65]) * (1 + 0.08 * z1[:, None]), gl(0.35, -0.35, q)); B = mix(B, (0.56, 0.35, 0.31), 0.55 * np.exp(-((q / 0.16) ** 2))); B = mix(B, (0.83, 0.70, 0.63), 0.8 * gl(-0.45, -0.10, elipsoid(P0, *HIPOFIZA)))
         if ime == "ceserika": B = mix(B, (0.90, 0.85, 0.77), 0.8 * gl(0.17, 0.27, z2 + 0.4 * z1)); B = mix(B, (0.55, 0.37, 0.33), 0.5 * gl(0.14, 0.26, -z2)); B = mix(B, (0.82, 0.67, 0.60), 0.8 * gl(-0.5, -0.1, d[ime]))  # drobna apnena zrna, režnjiči, ovojnica
         C[w] = (B * sum_)[w]; pot = np.where(w, 0, pot); r = np.where(w, 0, r); t = np.where(w, 0.5, t)
+    # zapolnjena slepa jamica med mostom in srednjimi možgani (popravki.zapri): na posnetku so tam žile in ovojnice, zato enakomerna barva
+    w = (dl == "deblo") & (P0[:, 1] > -25.5) & (P0[:, 1] < -15.5) & (P0[:, 2] > -25) & (P0[:, 2] < -14.5)
+    if w.any():
+        T0 = np.load(f"{m}/telo200.npy", mmap_mode="r"); q = np.load(f"{m}/polja-a.npz"); lo = [int((v - c) / 0.2) for v, c in zip((-3, -30, -30), q["o"])]; T0 = Raster(gf(np.asarray(T0[lo[2] : lo[2] + 100, lo[1] : lo[1] + 100, lo[0] : lo[0] + 30]).astype(np.float32), 2.5), q["o"] + 0.2 * np.array(lo), 0.2); u = np.zeros(len(P)); u[w] = gl(0.93, 0.80, T0(P0[w])); C = C + (np.array([0.845, 0.715, 0.62]) * (1 + 0.08 * (s8[:, None] - 0.5)) - C) * u[:, None]; pot = pot * (1 - u); r = r * (1 - u)
     return C, 0.05 * (1 - np.clip(t, 0, 1)) - 0.10 * pot + 0.05 * -r - 0.12 * zleb, I
 
 
@@ -70,7 +74,7 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
     if q.any():
         Q, s = vir_kabla(P[q]); a = I(Q - 0.8 * N[q]); mst = gl(-49, -45, P[q][:, 2]) * gl(-17, -21, P[q][:, 2]) * gl(-34, -28, P[q][:, 1]); vl = sum3(SUM, P[q] * [1, 1, 0.12], 0.5, 3) * (1 - mst) + sum3(SUM, P[q] * [0.10, 1, 1] + [0, 0, 0.012] * P[q][:, :1] ** 2, 0.8, 3) * mst  # vlakna: na mostu prečno, drugod po dolžini
         c = np.tile([0.83, 0.66, 0.585], (q.sum(), 1)); c = mix(c, (0.88, 0.755, 0.68), 0.6 * gl(100, 70, a)); c = mix(c, (0.74, 0.55, 0.48), 0.5 * gl(100, 150, a) * gl(1, 0, s)); c = mix(c, (0.52, 0.31, 0.27), 0.75 * br[q]); c *= (1 + (0.08 + 0.10 * mst) * (vl - 0.5) + 0.10 * (s3[q] - 0.5))[:, None]; konec(c, P[q]); C[q] = c; h[q] = (0.05 + 0.10 * mst) * (vl - 0.5); R[q] = 0.48
-    q = tk == "bela"
+    q = tk == "bela"; br = np.where(q & np.isin(dl, REZNJI), 0, br)  # jedro bele snovi (mreza.py): v notranjosti ni brazd
     if q.any(): c = np.tile([0.90, 0.825, 0.74], (q.sum(), 1)); c = mix(c, (0.58, 0.36, 0.31), 0.75 * br[q]); c *= (1 + 0.08 * (s3[q] - 0.5))[:, None]; C[q] = c; R[q] = 0.45
     q = tk == "medmozgani"
     if q.any():
@@ -78,11 +82,11 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
     q = (tk == "rez") & ~np.isin(dl, REZNJI)
     if q.any(): C[q], h[q], _ = rez_barva(m, P[q], dl[q]); R[q] = 0.55
     bela = np.array([0.915, 0.85, 0.77]); r = (1 + 0.07 * (s3 - 0.5))[:, None]; V = np.load(f"{m}/vohalni.npy"); q = (P[:, 1] > 6) & (P[:, 1] < 52) & (np.abs(P[:, 0]) < 14) & (P[:, 2] < -14) & (tk != "rez")  # vohalni progi in betiča, mamilarni telesci
-    if q.any(): w = np.zeros(n); w[q] = gl(0.35, 0.05, np.minimum(*(cev1(P[q], [(c[:3], c[3]) for c in L]) for L in V))); C = C + (bela * r - C) * (w * (1 - 0.25 * gl(36, 39, P[:, 1])))[:, None]; h *= 1 - w
+    if q.any(): w = np.zeros(n); w[q] = 0.92 * gl(0.45, 0.20, np.minimum(*(cev1(P[q], [(c[:3], c[3]) for c in L]) for L in V))); C = C + (np.array([0.90, 0.80, 0.70]) * r - C) * (w * (1 - 0.2 * gl(36, 39, P[:, 1])))[:, None]; h *= 1 - w
     q = (tk == "medmozgani") & (P[:, 2] < -12)
     if q.any(): w = np.zeros(n); w[q] = gl(0.6, 0.0, dodano(P[q])["mamilarno"]); C = C + (bela * r - C) * 0.85 * w[:, None]
     # stene prekatov (ependim): hladnejši, temnejši odtenek, da se votlina loči od rezne ploskve (barva je risba, ne posnetek)
     q = (tk != "rez") & (np.abs(P[:, 0]) < 13) & (P[:, 1] > -54) & (P[:, 1] < 8) & (P[:, 2] > -50) & (P[:, 2] < 16)
-    if q.any(): w = np.zeros(n); a3, a4 = _razdalja(TRETJI, P[q][:, 1:]), _razdalja(np.array(VODOVOD, float), P[q][:, 1:]); x = np.abs(P[q][:, 0]); w[q] = np.maximum(gl(-0.6, 0.5, a3) * gl(7, 4.5, x), gl(-0.8, 0.4, a4) * gl(12.5, 9, x)); C = C + (np.array([0.44, 0.44, 0.55]) * r - C) * 0.62 * w[:, None]; R = R - 0.10 * w
+    if q.any(): w = np.zeros(n); a3, a4 = _razdalja(TRETJI, P[q][:, 1:]), _razdalja(np.array(VODOVOD, float), P[q][:, 1:]); x = np.abs(P[q][:, 0]); w[q] = np.maximum(gl(-0.6, 0.5, a3) * gl(7, 4.5, x), gl(-0.8, 0.4, a4) * gl(12.5, 9, x)); C = C + (np.array([0.45, 0.46, 0.55]) * r - C) * 0.54 * w[:, None]; R = R - 0.10 * w
     if os.path.exists(f"{m}/zile.npz") and not os.environ.get("BREZ_ZIL"): import zile; zile.narisi(m, P, tk, leva, C, h, R, naprava)
     return np.clip(C, 0, 1), h, np.clip(R, 0.08, 1), ao

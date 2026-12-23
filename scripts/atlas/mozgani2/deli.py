@@ -4,6 +4,7 @@ import numpy as np
 from matplotlib.path import Path
 from orodja import *
 
+REZNJI4 = (1, 2, 3, 4)  # oznake štirih režnjev v deli04.npy (IMENA + 1)
 IMENA = ["celni", "temenski", "senceni", "zatilni", "limbicni", "otok", "mali", "deblo"]
 px = lambda L: np.array(L, float) * [0.1, -0.1] + [-84.0, 57.0]  # piksli posnetka mid0 → (y, z) mm
 zx = lambda L: np.array(L, float) * [0.05, -0.05] + [-48.0, 32.0]  # povečan izrez sredine (cc: 20 pik/mm) → (y, z) mm
@@ -110,13 +111,13 @@ def deli_reza(C, meje=False):
         T = []
         for p in (ZULJ, SVOD, TALAM, HIPO, MALI, np.array([[-2.5, PECELJ_Z], [1.5, PECELJ_Z]])): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.45); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
         return np.vstack(T)
-    yz = C[:, 1:]; d = np.full(len(C), "deblo", object); d[(yz[:, 1] > 2) | (yz[:, 0] > 8.8)] = "limbicni"; d[(yz[:, 0] > -2.5) & (yz[:, 0] <= 8.8) & (yz[:, 1] <= 2)] = "hipotalamus"; d[_v["mali"].contains_points(yz)] = "mali"
+    yz = C[:, 1:]; d = np.full(len(C), "deblo", object); ob = np.where(yz[:, 1] > -9, 6.3, 8.8); d[(yz[:, 1] > 2) | (yz[:, 0] > ob)] = "limbicni"; d[(yz[:, 0] > -2.5) & (yz[:, 0] <= ob) & (yz[:, 1] <= 2)] = "hipotalamus"; d[_v["mali"].contains_points(yz)] = "mali"
     for k in RAZR[:4]: d[_v[k].contains_points(yz)] = k
     for k, f in zip(("hipofiza", "cesarika"), polja_zlez(np.c_[np.zeros(len(yz)), yz])): d[f > 0] = k
     d[polje_krizisca(np.c_[np.zeros(len(yz)), yz]) > 0] = "krizisce"; return d
 
 
-def otocki(V, F, d, meja=130.0):
+def otocki(V, F, d, meja=130.0, najblizji=True):
     """Povezani kosi iste oznake (po skupnih robovih), manjši od meje (mm²), dobijo oznako soseda z najdaljšim stikom; največji
     kos vsakega dela vedno ostane. Tako izbrani del ali skupina v prerezu nima plavajočih krp."""
     from scipy.sparse import coo_matrix
@@ -134,7 +135,11 @@ def otocki(V, F, d, meja=130.0):
             if i in zas or c in zas: continue
             d[l == i] = im[c]; zas |= {i, c}; n += 1
         if n == m0 and not opuscene: break
-    print("  otočki oznak: preimenovanih", n, "brez soseda", len(opuscene), flush=True); return d
+    # kos, ki ga obdaja samo rob reza (soseda po robu nima): oznaka najbližjega trikotnika drugega dela
+    from scipy.spatial import cKDTree
+    C = V[F].mean(1); osami = np.zeros(len(S), bool); osami[[l[p] for p in opuscene]] = True; osami &= S < meja
+    for i in np.flatnonzero(osami) if najblizji else (): r = np.flatnonzero((d.astype(str) != str(d[l == i][0])) & ~osami[l]); d[l == i] = d[r[cKDTree(C[r]).query(C[l == i].mean(0))[1]]]
+    print("  otočki oznak: preimenovanih", n, "brez soseda", int(osami.sum()), flush=True); return d
 
 
 def reza_iz_ploskve(V, F, d, Vn, Fn, dn):

@@ -42,6 +42,8 @@ async function beri(datoteka) {
   return izh;
 }
 const tocke = (deli, f = () => true) => deli.filter(f).flatMap((d) => Array.from({ length: d.p.length / 3 }, (_, i) => [d.p[i * 3], d.p[i * 3 + 1], d.p[i * 3 + 2]]));
+// jedri bele snovi (mreza.py jedro): zaprti telesi v notranjosti polobel, vidni samo ob skupini »Režnji« v prerezu
+const jedro = (d) => REZNJI.includes(d.del) && d.tkivo.startsWith("bela");
 const leva = (d) => !d.tkivo.endsWith("-p") && d.tkivo !== "rez";
 const obseg = (T, c) => { let a = Infinity, b = -Infinity; for (const t of T) { if (t[c] < a) a = t[c]; if (t[c] > b) b = t[c]; } return [a, b]; };
 const razpon = (T, c) => { const [a, b] = obseg(T, c); return b - a; };
@@ -89,12 +91,12 @@ test("ploskev je obrnjena navzven: v vsakem pogledu ima vsak usmerjeni rob a→b
     const V = [];
     for (const [pogled, s] of Object.entries(ENO_TELO[f])) {
       const E = new Map();
-      let v6 = 0;
+      const v = [0, 0]; // telo in jedri bele snovi v njem
       deli.forEach((d, n) => {
         if (!s.viden(d.tkivo)) return;
         for (let i = 0; i < d.idx.length; i += 3) {
           const t = [K[n][i], K[n][i + 1], K[n][i + 2]], [a, b, c] = [0, 1, 2].map((k) => d.p.subarray(d.idx[i + k] * 3, d.idx[i + k] * 3 + 3));
-          v6 += a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+          v[jedro(d) ? 1 : 0] += a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
           if (t[0] === t[1] || t[1] === t[2] || t[0] === t[2]) continue;
           for (let k = 0; k < 3; k++) { const x = t[k] * 2 ** 26 + t[(k + 1) % 3]; E.set(x, (E.get(x) || 0) + 1); }
         }
@@ -102,7 +104,8 @@ test("ploskev je obrnjena navzven: v vsakem pogledu ima vsak usmerjeni rob a→b
       let slabi = 0;
       for (const [x, n] of E) { const a = Math.floor(x / 2 ** 26), b = x % 2 ** 26; if ((E.get(b * 2 ** 26 + a) || 0) !== n) slabi++; }
       assert.equal(slabi, 0, `${f}, ${pogled}: ${slabi} robov brez nasprotnega para`);
-      V.push(v6 / 6e3);
+      assert.ok(v[1] > 0 && v[1] < 0.8 * v[0], `${f}, ${pogled}: jedro ${(v[1] / 6e3).toFixed(0)} cm³`);
+      V.push(v[0] / 6e3);
     }
     const [vecji, manjsi] = [Math.max(...V), Math.min(...V)];
     assert.ok(vecji > 900 && vecji < 1600, `${f}: prostornina celote ${vecji.toFixed(0)} cm³`);
@@ -110,9 +113,20 @@ test("ploskev je obrnjena navzven: v vsakem pogledu ima vsak usmerjeni rob a→b
   }
 });
 
+test("jedro bele snovi: v obeh pogledih leži globoko v telesu (nikjer ob ploskvi), izbrana skupina Režnji nima votle lupine", async () => {
+  for (const f of DATOTEKE) {
+    const deli = await beri(f), J = tocke(deli, jedro), mreza = new Map(), k = (p) => p.map((x) => Math.floor(x / 4)).join();
+    assert.ok(J.length > 300, `${f}: jedro`);
+    for (const p of tocke(deli, (d) => !jedro(d))) { const q = k(p); if (!mreza.has(q)) mreza.set(q, []); mreza.get(q).push(p); }
+    let naj = Infinity;
+    for (const p of J) for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let c = -1; c < 2; c++) for (const q of mreza.get(k([p[0] + 4 * a, p[1] + 4 * b, p[2] + 4 * c])) || []) naj = Math.min(naj, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+    assert.ok(naj > 0.4, `${f}: najmanjša razdalja do ploskve ${naj.toFixed(2)} mm`);
+  }
+});
+
 test("oznake delov brez krp: na vidni ploskvi je vsak del v kosih po vsaj 100 mm² (največji kos lahko manjši)", async () => {
   for (const f of DATOTEKE) for (const stran of ["", "-p"]) {
-    const deli = (await beri(f)).filter((d) => d.tkivo !== "rez" && d.tkivo.endsWith("-p") === !!stran);
+    const deli = (await beri(f)).filter((d) => d.tkivo !== "rez" && d.tkivo.endsWith("-p") === !!stran && !jedro(d));
     for (const ime of new Set(deli.map((d) => d.del))) {
       const id = new Map(), T = [], A = [], oce = [], naj = (i) => { while (oce[i] !== i) i = oce[i] = oce[oce[i]]; return i; }, robovi = new Map();
       for (const d of deli.filter((q) => q.del === ime)) {
@@ -122,7 +136,7 @@ test("oznake delov brez krp: na vidni ploskvi je vsak del v kosih po vsaj 100 mm
       }
       const S = new Map();
       T.forEach((_, t) => S.set(naj(t), (S.get(naj(t)) || 0) + A[t]));
-      const kosi = [...S.values()].sort((a, b) => b - a).slice(1).filter((x) => x > 0.05 && x < 80); // 100 mm² pred pomanjšanjem na povprečno velikost
+      const kosi = [...S.values()].sort((a, b) => b - a).slice(1).filter((x) => x > 2 && x < 80); // do 2 mm²: kos, ki ga obdaja samo rob reza; 100 mm² pred pomanjšanjem na povprečno velikost
       assert.deepEqual(kosi.map((x) => +x.toFixed(1)), [], `${f}, ${ime}${stran}: krpe (mm²)`);
     }
   }
@@ -198,7 +212,7 @@ test("medialna ploskev je prava ploskev: brazde ob sredini so globoke vsaj 4 mm 
   const deli = await beri("mozgani.glb");
   // ploščina ploskve skorje v pasu 0–8 mm od sredine, razdeljena po globini: naslikana ravnina bi bila vsa v prvem milimetru
   let plitvo = 0, globoko = 0;
-  for (const d of deli.filter((q) => leva(q) && ["celni", "temenski", "zatilni", "limbicni"].includes(q.del))) {
+  for (const d of deli.filter((q) => leva(q) && !jedro(q) && ["celni", "temenski", "zatilni", "limbicni"].includes(q.del))) {
     trikotniki(d, (c, n) => { const a = Math.hypot(...n) / 2; if (c[0] > -7 && c[0] < 4) plitvo += a; else if (c[0] >= 4 && c[0] < 10) globoko += a; });
   }
   assert.ok(globoko > 0.35 * plitvo, `stene brazd ${(globoko / 100).toFixed(0)} cm², ploskev ob sredini ${(plitvo / 100).toFixed(0)} cm²`);

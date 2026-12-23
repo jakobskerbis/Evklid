@@ -78,7 +78,7 @@ def vohalni(T, o, h, P=None):
     izh = []
     for s in (-1, 1):
         L = []
-        for y, x, r, d in ((9.5, 10.4, 1.0, 0.2), (13, 9.6, 1.0, 0.3), (18, 8.9, 1.0, 0.3), (24, 8.0, 1.0, 0.3), (30, 7.2, 1.05, 0.3), (35, 6.6, 1.15, 0.3), (38, 6.3, 1.7, 0.4), (42, 6.0, 2.0, 0.5), (46, 5.8, 1.8, 0.5), (48.5, 5.8, 1.1, 0.4)):
+        for y, x, r, d in ((9.5, 10.4, 1.1, 0.1), (13, 9.6, 1.1, 0.0), (18, 8.9, 1.1, 0.0), (24, 8.0, 1.1, 0.0), (30, 7.2, 1.15, 0.0), (35, 6.6, 1.25, 0.0), (38, 6.3, 1.9, 0.1), (42, 6.0, 2.2, 0.2), (46, 5.8, 2.0, 0.2), (48.5, 5.8, 1.2, 0.2)):
             j, i0, i1 = int((y - o[1]) / h), int((s * x - 2.2 - o[0]) / h), int((s * x + 2.2 - o[0]) / h); q = np.asarray(T[:, j - 2 : j + 3, i0:i1]).any(1); z = o[2] + h * np.where(q.any(0), q.argmax(0), 10**6); L.append((s * x, y, float(np.median(z[z < 0])), r, d))
         z = np.interp([l[1] for l in L], [l[1] for l in L], np.convolve(np.pad([l[2] for l in L], 1, mode="edge"), [0.25, 0.5, 0.25], "valid")); izh.append([((l[0], l[1], w + l[4]), l[3]) for l, w in zip(L, z)])
     return izh
@@ -99,6 +99,21 @@ def most(T, o, h, M):
     O = edt(~(edt(B2, sampling=h) > 1.2), sampling=h) <= 1.3; q = (np.abs(x) < 11) & (y > -21) & (y < -5.5) & (z < -8.5) & (z > -24); B2 &= O | ~q; print("  most in kotanja, spremenjenih", round((B2 != B).sum() * h**3), "mm3", flush=True); T[ix] = B2; return T
 
 
+def zapri(T, o, h, lo, hi, r):
+    """Zaprtje jamic, ožjih od 2r, v oknu lo–hi (mm)."""
+    ix = okno(o, h, T.shape, np.array(lo) - r - 1, np.array(hi) + r + 1); B = T[ix]; Q = tocke(o, h, ix); q = np.all((Q > lo) & (Q < hi), 1).reshape(B.shape); T[ix] |= q & (edt(edt(~B, sampling=h) <= r, sampling=h) > r); return T
+
+
+def razpoka(T, o, h, m):
+    """Medpolobelna razpoka: kjer se polobli dotikata, dobi srednja ploskev 0,55 mm prostora na vsako stran, da rez ne pusti drobnih
+    krp skorje (temne pike na medialni ploskvi). Komisure, deblo in črv ostanejo celi."""
+    from mreza import Srednja
+    from sredina import ravno
+    n = T.shape; i0, i1 = int((-9 - o[0]) / h), int((9 - o[0]) / h); x = o[0] + h * np.arange(i0, i1); zz, yy = np.meshgrid(o[2] + h * np.arange(n[0]), o[1] + h * np.arange(n[1]), indexing="ij"); R = gf(ravno(yy, zz).astype(np.float32), 5) > 0.03; s = Srednja(m)(yy, zz); k = 0
+    for j in range(n[0]): d = np.abs(x[None] - s[j][:, None]) < 0.55; d &= ~R[j][:, None]; B = T[j, :, i0:i1]; k += int((B & d).sum()); B &= ~d
+    print("  razpoka", round(k * h**3), "mm3", flush=True); return T
+
+
 def ostri(T, o, h, M):
     """Spodnji bočni del čelnih režnjev je bil pritisnjen ob posodo, zato so brazde na površini plitve in vijuge zlite: plitev
     relief se ojača (predznačena razdalja σ 0,7 mm proti σ 3 mm), premik ploskve največ ≈ 0,9 mm."""
@@ -116,13 +131,13 @@ def main(m):
     ix = okno(o, h, n, (-7, -40, -8), (7, -20, 10)); B = T[ix]; Q = tocke(o, h, ix); c = ceserika(Q).reshape(B.shape); O = edt(~(edt(B, sampling=h) > 1.3), sampling=h) <= 1.4; B &= O | (c > 3.2) | (Q[:, 1].reshape(B.shape) > -26.5); B |= c < 0
     # ostanki ven za streho srednjih možganov in ovojnic pred sprednjo steno tretjega prekata
     ix = okno(o, h, n, (-10, -50, -17), (10, -36, -2)); B = T[ix]; O = edt(~(edt(B, sampling=h) > 1.2), sampling=h) <= 1.3; Q = tocke(o, h, ix); q = (Q[:, 1] > -45.8) & (Q[:, 1] < -39.8) & (np.abs(Q[:, 0]) < 8) & (Q[:, 2] < -4); B &= O | ~q.reshape(B.shape)
-    ix = okno(o, h, n, (-3, 5, -21), (3, 10, -2)); B = T[ix]; Q = tocke(o, h, ix); q = (np.abs(Q[:, 0]) < 2.4) & (Q[:, 1] > np.interp(Q[:, 2], [-18, -4], [6.6, 5.6])) & (Q[:, 1] < 8.8) & (Q[:, 2] < -3.4) & (Q[:, 2] > -18.5); B &= ~q.reshape(B.shape)
+    ix = okno(o, h, n, (-3, 5, -21), (3, 10, -2)); B = T[ix]; Q = tocke(o, h, ix); q = (np.abs(Q[:, 0]) < 1.6 + 0.8 * np.clip((Q[:, 1] - 6) / 2, 0, 1)) & (Q[:, 1] > np.interp(Q[:, 2], [-18, -4], [6.6, 5.6])) & (Q[:, 1] < 8.8) & (Q[:, 2] < -3.4) & (Q[:, 2] > -18.5); B &= ~q.reshape(B.shape); w = gl(4.2, 3.2, np.abs(Q[:, 0])) * gl(5.4, 6.2, Q[:, 1]); T[ix] = np.where(w.reshape(B.shape) > 0.5, gf(B.astype(np.float32), 2.5) > 0.5, B)
     # dno četrtega prekata: ependim in siva snov tik pod njim, ki ju je maska izpustila (špranja ob dnu)
     ix = okno(o, h, n, (-8, -43.5, -52), (8, -33, -18)); T[ix] |= gf(np.asarray(np.load(f"{m}/i200.npy", mmap_mode="r")[ix]).astype(np.float32), 0.6) > 102
-    T = most(T, o, h, M)
+    T = zapri(zapri(most(T, o, h, M), o, h, (-5, -24.5, -24), (5, -16.5, -15.5), 2.6), o, h, (-2.5, -32, 11), (2.5, -8, 24), 0.9)  # slepa jamica nad mostom; špranja med žuljevim telesom in forniksom
     ix = okno(o, h, n, (-13, -13, -37), (13, 19, -2)); d = dodano(tocke(o, h, ix)); s = np.minimum(gladko(gladko(d["krizisce"], d["stena"]), gladko(d["pecelj"], d["hipofiza"], 1.0)), d["mamilarno"]); T[ix] |= (s < 0).reshape(T[ix].shape); T = najvecja(T)
     T = ostri(zgladi_dno(ocisti(T, o, h, M), o, h, M), o, h, M)
-    V = vohalni(T, o, h); np.save(f"{m}/vohalni.npy", np.array([[(*c, r) for c, r in L] for L in V]))
+    T = razpoka(T, o, h, m); V = vohalni(T, o, h); np.save(f"{m}/vohalni.npy", np.array([[(*c, r) for c, r in L] for L in V]))
     ix = okno(o, h, n, (-15, 6, -40), (15, 52, -14)); Q = tocke(o, h, ix); T[ix] |= (np.minimum(cev1(Q, V[0]), cev1(Q, V[1])) < 0).reshape(T[ix].shape)
     # tretji prekat, vodovod in četrti prekat: kjer je v ravnini votlina, je široka vsaj 1,8 mm, da je redkejša mreža (telefon) ne zapre
     from mreza import Srednja
