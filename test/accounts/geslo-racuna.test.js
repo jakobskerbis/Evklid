@@ -7,6 +7,14 @@ import { createApp } from "../../server/app.js";
 import { sha256 } from "../../server/accounts/auth.js";
 import SL from "../../public/i18n/sl.js";
 
+// Brskalnik pred prvim testom: čakanje med testi bi z --test-force-exit končalo datoteko prej.
+const require = createRequire(import.meta.url);
+let chromium = null;
+try {
+  chromium = await require("playwright").chromium.launch();
+} catch {}
+test.after(() => chromium?.close());
+
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 async function strezi(fn) {
   const store = openDb(":memory:");
@@ -67,13 +75,6 @@ test("ugibanje sedanjega gesla ustavi meja poskusov; račun brez gesla (Apple) g
     const r = await call("/api/account/password", { password: "", new_password: "novogeslo1" });
     assert.deepEqual([r.status, r.body.no_password], [400, true]);
   }));
-
-const require = createRequire(import.meta.url);
-let chromium = null;
-try {
-  chromium = await require("playwright").chromium.launch();
-} catch {}
-test.after(() => chromium?.close());
 
 test("Račun na telefonu: obrazec pove napako in uspeh; »Spremeni geslo profila« pri enem profilu brez gesla ne zavaja", { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 120000 }, () =>
   strezi(async ({ base, naprava }) => {
