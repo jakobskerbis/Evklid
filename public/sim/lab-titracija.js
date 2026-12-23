@@ -284,7 +284,7 @@ export function labTitracija(el) {
       const k = use.length, ujema = k === 2 ? "titraciji se ujemata" : k <= 4 ? "titracije se ujemajo" : "titracij se ujema";
       return `Ujemanje (${VZORCI[id].short}${imeInd(ind) ? `, ${imeInd(ind)}` : ""}): ${k} ${ujema} na 0,10 mL (${use.map((x) => fixed(x, 2)).join("; ")}). Povprečje <b>${mL(V)}</b>.`;
     });
-    if (!zadnji.ujema) out.push(zadnji.n === 1 ? "Prva titracija je pogosto groba (z njo izveš približno porabo). Ponovi jo natančneje: blizu končne točke po kapljicah." : `Titracije vzorca ${VZORCI[id].short}${zInd(zadnji.ind)} se še ne ujemajo na 0,10 mL. Ponovi titracijo.`);
+    if (!zadnji.ujema) out.push(zadnji.n === 1 ? `Prva titracija${drugi.length ? zInd(zadnji.ind) : ""} je pogosto groba (z njo izveš približno porabo). Ponovi jo natančneje: blizu končne točke po kapljicah.` : `Titracije vzorca ${VZORCI[id].short}${zInd(zadnji.ind)} se še ne ujemajo na 0,10 mL. Ponovi titracijo.`);
     else out.push(ujem.length > 1 ? "Iz vsakega povprečja izračunaj koncentracijo in rezultate primerjaj." : "Iz njega izračunaj koncentracijo.");
     summary.innerHTML = out.join(" ");
   }
@@ -294,8 +294,11 @@ export function labTitracija(el) {
     if (v == null || v <= 0) return log.push("Vpiši koncentracijo v mol/L (npr. 0,0962).", "warn");
     // Šibka kislina z več indikatorji: učenec lahko računa iz kateregakoli niza (po zadnji titraciji je to najprej njen).
     const id = rows.at(-1).id, cTrue = B.c[id], nizi = zadnjiNizi();
-    const drzi = nizi.find((niz) => Math.abs(v / ((B.cNaOH * niz.V) / PIPETA.V) - 1) <= 0.005);
-    const { ind, V: Vm, rs } = drzi || nizi[0];
+    const odmik = (niz) => Math.abs(v / ((B.cNaOH * niz.V) / PIPETA.V) - 1);
+    const drzi = nizi.find((niz) => odmik(niz) <= 0.005);
+    // Ob napačnem računu pokažemo ujemajoči se niz, ki je vpisu najbližji (najverjetneje je učenec računal iz njega).
+    const ujem = nizi.filter((niz) => niz.ujema);
+    const { ind, V: Vm, rs } = drzi || (ujem.length ? ujem.reduce((a, b) => (odmik(b) < odmik(a) ? b : a)) : nizi[0]);
     if (!drzi)
       return log.push(`Račun ne drži: iz povprečne porabe ${mL(Vm)}${zInd(ind)} dobiš c = 0,1000 mol/L · ${fixed(Vm, 2)} mL / 25,00 mL. Preveri račun in enote.`, "warn");
     const err = v / cTrue - 1;

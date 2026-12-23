@@ -134,7 +134,9 @@ vBrskalniku("AUDIT-294: ocetna kislina z dvema indikatorjema, koncentracija iz z
     return dn();
   };
   for (const i of ["metiloranž", "metiloranž", "fenolftalein"]) await titriraj(i);
-  assert.match(await txt(".lab-tit-sum"), /Ujemanje \(CH₃COOH, metiloranž\).*Prva titracija je pogosto groba/);
+  assert.match(await txt(".lab-tit-sum"), /Ujemanje \(CH₃COOH, metiloranž\).*Prva titracija \(indikator: fenolftalein\) je pogosto groba/);
+  const V0 = (await vrstice()).map((r) => st(r.at(-1)));
+  assert.match(await preveri(((V0[0] + V0[1]) / 2) * 1.05), /Račun ne drži: .*\(indikator: metiloranž\)/, "napačen račun: sporočilo o nizu, ki je vpisu najbližji");
   await titriraj("fenolftalein");
   const V = (await vrstice()).map((r) => st(r.at(-1))), mean = (a, b) => (a + b) / 2;
   assert.ok(V[2] > 2 * V[0], `poraba s fenolftaleinom je veliko večja: ${V}`);
