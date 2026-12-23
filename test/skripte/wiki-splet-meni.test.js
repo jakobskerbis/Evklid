@@ -27,10 +27,11 @@ test("AUDIT-307: med tipkanjem meni ostane odprt, zaprt meni ne ujame fokusa (ko
   assert.equal(await viden(), false);
 
   await page.click("#odpri");
-  await page.locator("#isci").pressSequentially("n"); // en znak še ni iskanje
+  await page.locator("#isci").click(); // klik počaka, da se meni odpre; pressSequentially bi pisal v še skrito polje
+  await page.keyboard.type("n"); // en znak še ni iskanje
   await page.waitForTimeout(400);
   assert.equal(await odprt(), true);
-  await page.locator("#isci").pressSequentially("a");
+  await page.keyboard.type("a");
   await page.locator("#vsebina h1", { hasText: "Iskanje: na" }).waitFor();
   assert.equal(await odprt(), true);
   assert.equal(await fokus(), "isci");
@@ -41,7 +42,7 @@ test("AUDIT-307: med tipkanjem meni ostane odprt, zaprt meni ne ujame fokusa (ko
   assert.match(await page.textContent("#vsebina h1"), /^Iskanje: na/);
 
   await page.click("#odpri");
-  await page.focus("#isci");
+  await page.locator("#isci").click();
   await page.keyboard.press("Escape");
   assert.equal(await odprt(), false);
   assert.equal(await fokus(), "odpri");
