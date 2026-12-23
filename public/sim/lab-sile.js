@@ -639,7 +639,7 @@ export function labVzgon(el) {
         B.nicla = d.nicla;
         if (d.zrak && typeof d.zrak === "object") for (const [k, v] of Object.entries(d.zrak)) if (Number.isFinite(v)) zrak[k] = v;
         draw();
-      }
+      } else if (Object.keys(d?.zrak || {}).length) log.push("Shranjena sila v zraku nima podatka o ničli silomera. Valj dvigni nad gladino in silo v zraku zapiši znova.", "warn");
       redraw(), sync();
     },
   });

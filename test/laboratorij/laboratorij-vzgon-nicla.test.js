@@ -54,6 +54,7 @@ test("AUDIT-313: po »Naravnaj ničlo« stara teža v zraku ne šteje, tudi po p
     localStorage.setItem(k, JSON.stringify(d));
     return window.mount("lab-vzgon");
   });
+  assert.match(await p.textContent("#m"), /nima podatka o ničli silomera/);
   await zapisi(4);
   assert.equal((await rows()).length, 5);
   assert.match(await p.textContent("#m"), /Najprej zapiši silo/);

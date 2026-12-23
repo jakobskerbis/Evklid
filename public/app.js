@@ -1752,7 +1752,7 @@ async function selectStudent(id) {
   // Drugi pogledi v premičnih oknih pokažejo podatke novega profila (zgornji so se že osvežili).
   for (const v of floatingViews()) if (!["settings", "progress", "league", "scan", "path", "exams", "competition", "games"].includes(v)) v === "account" ? renderAccount() : initView(v);
   refreshProfileButton();
-  refreshXp();
+  refreshXp().catch(() => null);
   loadPilot(); // naloge za člane pilota (vrstica v Jaz, obvestilo ob prvi prijavi)
   // Vprašalnik zanimanj in vodič prideta šele po prvi rešeni nalogi, na Učni poti (maybeIntro, j 15. 11. 2026).
   state.interestsAsk = null;
@@ -3751,7 +3751,7 @@ async function loadProgress() {
   const FLAG_NAMES = { distress: t("flag.distress"), unsafe: t("flag.unsafe"), injection: t("flag.injection"), offtopic: t("flag.offtopic") };
   const flags = p.flags.filter((f) => f.flag !== "offtopic" && f.flag !== "photo"); // zavrnjena fotografija ni opozorilo za starše
   $("#flags-card").hidden = !flags.length;
-  refreshXp();
+  refreshXp().catch(() => null);
   $("#flag-list").innerHTML = flags
     .map((f) => `<li>${t("prog.flagIn", { when: f.created_at.slice(0, 16), flag: FLAG_NAMES[f.flag] ?? f.flag, title: escapeHtml(f.title) })}</li>`)
     .join("");
