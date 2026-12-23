@@ -71,28 +71,6 @@ const delezPred = (tocke, r) => {
   return tocke.filter((p) => (r.n[0] * p[0] + r.n[1] * p[1] + r.n[2] * p[2] + (r.d || 0)) / l > 0).length / tocke.length;
 };
 
-test("srce: ravnina prereza v koordinatah GLB odpre oba prekata (računalnik in telefon)", async () => {
-  const srce = JSON.parse(fs.readFileSync(path.join(ORGANI, "srce.json"), "utf8"));
-  const r = srce.prerez.ravnine[0];
-  for (const dat of ["srce.glb", "srce-telefon.glb"]) {
-    const lv = await oglisca(path.join(ORGANI, dat), ["Left ventricle"]);
-    const dl = delezPred(lv, r);
-    assert.ok(lv.length > 100 && dl > 0.2 && dl < 0.8, `${dat}: prerez ne gre skozi levi prekat (delež oglišč pred ravnino ${dl.toFixed(2)})`);
-    // Desni prekat leži spredaj: za ravnino mora ostati vsaj 10 mm njegove votline. Srce iz CT (#567) ima desni prekat
-    // širši in bolj spredaj kot prejšnje (33 mm namesto 11,6 mm), zato je zgornja meja 40 mm; da je rez še vedno pogled
-    // na vse štiri votline, preverimo še oba preddvora.
-    const rv = await oglisca(path.join(ORGANI, dat), ["Right ventricle"]);
-    const l = Math.hypot(...r.n);
-    const globina = Math.max(...rv.map((p) => (r.n[0] * p[0] + r.n[1] * p[1] + r.n[2] * p[2] + (r.d || 0)) / l));
-    assert.ok(rv.length > 100 && globina > 0.01 && globina < 0.04, `${dat}: prerez ne odpre desnega prekata (za ravnino ostane ${(globina * 1000).toFixed(1)} mm)`);
-    for (const ime of ["Left atrium", "Right atrium"]) {
-      const a = await oglisca(path.join(ORGANI, dat), [ime]);
-      const da = delezPred(a, r);
-      assert.ok(a.length > 100 && da > 0.1 && da < 0.9, `${dat}: prerez ne gre skozi ${ime} (delež oglišč pred ravnino ${da.toFixed(2)})`);
-    }
-  }
-});
-
 test("vsak organ s prerezom: ravnina gre skozi model", async () => {
   for (const f of fs.readdirSync(ORGANI).filter((x) => x.endsWith(".json"))) {
     const j = JSON.parse(fs.readFileSync(path.join(ORGANI, f), "utf8"));
@@ -117,54 +95,4 @@ test("pregrada na stiku: par nasprotno navitih trikotnikov z istimi oglišči od
   // enako navit dvojnik (ista ploskev dvakrat) ni pregrada
   assert.equal(brezPregrad(p.slice(0, 12), Uint32Array.from([0, 1, 2, 0, 1, 2])), null);
   assert.equal(brezPregrad(p.slice(0, 12), idx.slice(0, 12)), null);
-});
-
-// Srce iz CT (#567): aorta in pljučno deblo nista več razrezana na dele z istim obročem. Korena sta dela stene srca
-// (prerez.volumen.stenaVozlisca: odprta krpa zaprte unije stene), druge žile so vsaka zase zaprte cevi z debelino stene.
-// Skupine »stik« zato niso več obvezne; če so, zanje velja isto kot prej, sicer mora biti zaprta vsaka žila zase.
-test("srce: žile so zaprte; deli iste žile (extras »stik«) imajo skupno mrežo oglišč in so brez pregrad zaprti", async () => {
-  await MeshoptDecoder.ready;
-  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder });
-  const stena = new Set(JSON.parse(fs.readFileSync(path.join(ORGANI, "srce.json"), "utf8")).prerez.volumen.stenaVozlisca || []);
-  for (const dat of ["srce.glb", "srce-telefon.glb"]) {
-    const doc = await io.read(path.join(ORGANI, dat));
-    const skupine = new Map();
-    let zil = 0;
-    for (const node of doc.getRoot().listNodes()) {
-      const ex = node.getExtras() || {};
-      if (!ex.stik) {
-        if (!node.getMesh() || stena.has(node.getName()) || !/^(aorta|arterija|pljucna|vena|pljucna-vena|vencna-arterija|vencna-vena)$/.test(ex.tkivo)) continue;
-        const prim = node.getMesh().listPrimitives()[0];
-        const pos = prim.getAttribute("POSITION");
-        const p = new Float64Array(pos.getCount() * 3);
-        const el = [0, 0, 0];
-        for (let i = 0; i < pos.getCount(); i++) { pos.getElement(i, el); p.set(el, i * 3); }
-        assert.equal(analiziraj(p, Uint32Array.from(prim.getIndices().getArray())).odprtiRobovi, 0, `${dat} ${node.getName()}: žila ni zaprta`);
-        zil++;
-        continue;
-      }
-      assert.equal(node.getParentNode(), null);
-      const k = `${ex.del}|${ex.tkivo}`;
-      if (!skupine.has(k)) skupine.set(k, { premik: node.getTranslation(), merilo: node.getScale(), p: [], idx: [], imena: [] });
-      const s = skupine.get(k);
-      assert.deepEqual([node.getTranslation(), node.getScale()], [s.premik, s.merilo], `${dat} ${node.getName()}: deli žile nimajo iste mreže oglišč`);
-      const prim = node.getMesh().listPrimitives()[0];
-      const pos = prim.getAttribute("POSITION");
-      const odmik = s.p.length / 3;
-      const el = [0, 0, 0];
-      // kot pregledovalnik: normalizirano celo število → float32, nato premik in merilo → float32
-      for (let i = 0; i < pos.getCount(); i++) { pos.getElement(i, el); for (let c = 0; c < 3; c++) s.p.push(Math.fround(Math.fround(el[c]) * s.merilo[c] + s.premik[c])); }
-      for (const i of prim.getIndices().getArray()) s.idx.push(i + odmik);
-      s.imena.push(node.getName());
-    }
-    assert.ok(zil >= 20, `${dat}: premalo samostojnih žil (${zil})`);
-    for (const k of skupine.keys()) assert.ok(["aorta|arterija", "pljucno-deblo|pljucna"].includes(k), `${dat}: nepričakovana skupina ${k}`);
-    for (const [k, s] of skupine) {
-      const idx = Uint32Array.from(s.idx);
-      const nov = brezPregrad(Float32Array.from(s.p), idx);
-      assert.ok(nov && idx.length - nov.length >= 2 * 3 * 24 * (s.imena.length - 1), `${dat} ${k}: pregrade na stikih niso bile odstranjene`);
-      const r = analiziraj(Float64Array.from(s.p), nov);
-      assert.equal(r.odprtiRobovi, 0, `${dat} ${k}: združena žila brez pregrad ni zaprta`);
-    }
-  }
 });

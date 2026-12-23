@@ -61,7 +61,7 @@ print(float(m[m0 < 0.5].max()) == 0.0, float(m[np.abs(Vm[:, 0] - 0.008) < 0.0015
   assert.equal(v[5], "True True True", "mascoba: nič zunaj pasu CT, polna ob žili");
 });
 
-test("srce HH229: izvoz, dodelava in srce.json ga uporabljajo; vir je naveden", () => {
+test("srce HH229: izvoz in dodelava ga podpirata, srce v aplikaciji ga ne uporablja", () => {
   const ct = beri("scripts", "atlas", "srce_ct.py"), izv = beri("scripts", "atlas", "izvozi-organe.py"), dod = beri("scripts", "atlas", "srce-dodelava.mjs");
   for (const k of ["srce_hh229.stena(", "srce_hh229.ustje(", "deli=srce_hh229.DELI"]) assert.ok(ct.includes(k), k);
   assert.match(izv, /cfg\["_hh229"\] = /);
@@ -76,8 +76,7 @@ test("srce HH229: izvoz, dodelava in srce.json ga uporabljajo; vir je naveden", 
   assert.match(izv, /os\.environ\.get\("ORGANI_HH229"\) == "1"/);
   assert.match(beri("scripts", "atlas", "organi.mjs"), /process\.env\.ORGANI_HH229 === "1" \? 96 : -96/);
   const j = JSON.parse(beri("public", "3d", "modeli", "organi-3d", "srce.json"));
-  assert.ok(!j.prerez.volumen.epikardPravi, "privzeto srce ni HH229");
-  assert.ok(j.pogledi.prerez.skrijDele.includes("levo-srcno-uho"));
+  assert.ok(!j.prerez?.volumen?.epikardPravi && /Rodero/.test(j.vir), "srce v aplikaciji ni HH229");
   // privzeti modeli ne vsebujejo HH229: vir ni v seznamu virov, vrstice za navedbo so v docs/3d.md (za možnost)
   const viri = JSON.parse(beri("public", "3d", "viri.json")).viri;
   assert.ok(!viri.some((x) => /HH229/.test(x.ime)));
