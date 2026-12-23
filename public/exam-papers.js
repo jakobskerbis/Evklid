@@ -71,6 +71,12 @@ export function paperLabel(e, subjectName = (s) => s) {
   return `${examName(e.exam)} – ${subjectName(e.subject)}${level}, ${e.year}, ${termText(e)}`;
 }
 
+// Začeta pola na čas (UX-151): gumb pove, da se nadaljuje oziroma da čaka na oceno, tudi ko čas poteče ob zaprti poli.
+// st: stanje pole v napravi (our-paper.js openExamSim: phase, konec) ali null.
+const simNapis = (st) => t(!st?.phase ? "pi.open" : st.phase === "grade" || Date.now() >= st.konec ? "pi.toGrade" : "pi.continue");
+/** Po zaprtju pole osveži napis na njenem gumbu, brez ponovnega izrisa seznama. */
+export const osveziSim = (id, st) => document.querySelectorAll("[data-sim-id]").forEach((b) => b.dataset.simId === id && (b.querySelector("span").textContent = simNapis(st)));
+
 function rowHtml(e, i, tutor, local, ours, sim) {
   const files = e.files
     .map((f) => `<a class="btn-secondary small pp-file" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer" title="${esc(t("pp.opens"))}">${icon("file-text")}<span>${esc(fileText(f, e))}</span>${icon("external-link")}</a>`)
@@ -81,7 +87,7 @@ function rowHtml(e, i, tutor, local, ours, sim) {
   const expl = e.ours ? "" : `<span class="pp-expl">${icon("notebook-pen")}${esc(t("pp.oursSoon"))}</span>`;
   const oursBtn = e.ours && ours ? `<button type="button" class="secondary small pp-ours" data-pp-ours="${i}">${icon("notebook-pen")}<span>${esc(t("pp.oursOpen"))}</span></button>` : "";
   // »Poskusni izpit«: ista naša pola s pravim časom, brez rešitev, nato ocena po točkovniku (public/our-paper.js openExamSim).
-  const simBtn = e.ours && sim ? `<button type="button" class="secondary small pp-sim" data-pp-sim="${i}">${icon("timer")}<span>${esc(t("pi.open"))}</span></button>` : "";
+  const simBtn = e.ours && sim ? `<button type="button" class="secondary small pp-sim" data-pp-sim="${i}" data-sim-id="${esc(e.id)}">${icon("timer")}<span>${esc(simNapis(sim(e.id)))}</span></button>` : "";
   // »Rešuj z inštruktorjem«: pogovor z inštruktorjem, ki ve, katero polo učenec rešuje (nalogo pošlje s fotografijo ali prepisom).
   const help = tutor ? `<button type="button" class="secondary small pp-tutor" data-pp-tutor="${i}">${icon("message-circle")}<span>${esc(t("pp.tutor"))}</span></button>` : "";
   // »Odpri preneseno polo«: PDF, ki ga je učenec prenesel z ric.si, ostane v napravi (public/paper-viewer.js).
@@ -91,7 +97,7 @@ function rowHtml(e, i, tutor, local, ours, sim) {
 
 // Namesti izbirnik v `box`. start: { track, exam, subject, level } (privzeto učenčeva raven).
 // onLevel(raven): učenec je izbral drugo raven (OR/VR) matematike na maturi.
-export function mountPapers(box, papers, start, { subjectName = (s) => s, onTutor = null, onLocal = null, onReopen = null, onOurs = null, onSim = null, onLevel = null, follow = false } = {}) {
+export function mountPapers(box, papers, start, { subjectName = (s) => s, onTutor = null, onLocal = null, onReopen = null, onOurs = null, onSim = null, simStanje = () => null, onLevel = null, follow = false } = {}) {
   const v = { ...start };
   // Neveljavna začetna izbira (npr. predmet, ki ga izpit nima) se izbriše od tam naprej.
   let cleared = null;
@@ -134,7 +140,7 @@ export function mountPapers(box, papers, start, { subjectName = (s) => s, onTuto
           .map(([val, label, sub]) => `<button type="button" class="choice lp-opt ${val === v[current[0]] ? "on" : ""}" data-pp-key="${current[0]}" data-pp-val="${esc(val)}"><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</button>`)
           .join("")}</div>`
           : entries.length
-            ? `${onLocal ? `<p class="pp-local-hint">${esc(t("pp.openLocalHint", { file: firstFile(shown[0]) }))}</p>` : ""}<ul class="pp-list">${shown.map((e, i) => rowHtml(e, i, !!onTutor, !!onLocal, !!onOurs, !!onSim)).join("")}</ul>${entries.length > shown.length ? `<button type="button" class="text-btn pp-more" data-pp-more>${esc(t("pp.more", { n: entries.length - shown.length }))}</button>` : ""}`
+            ? `${onLocal ? `<p class="pp-local-hint">${esc(t("pp.openLocalHint", { file: firstFile(shown[0]) }))}</p>` : ""}<ul class="pp-list">${shown.map((e, i) => rowHtml(e, i, !!onTutor, !!onLocal, !!onOurs, onSim && simStanje)).join("")}</ul>${entries.length > shown.length ? `<button type="button" class="text-btn pp-more" data-pp-more>${esc(t("pp.more", { n: entries.length - shown.length }))}</button>` : ""}`
             : `<p class="muted">${esc(t("pp.empty"))}</p>`
       }${other}`;
   };
