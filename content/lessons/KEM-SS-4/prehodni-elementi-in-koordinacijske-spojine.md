@@ -183,8 +183,8 @@ $n = \dfrac{m}{M}$; število prostih kloridov $= \dfrac{n(\mathrm{AgCl})}{n(\mat
 
 **Rešitev:**
 
-1. $n(\mathrm{spojina}) = \dfrac{2{,}50\,\mathrm{g}}{250{,}4\,\mathrm{g/mol}} = 9{,}98 \cdot 10^{-3}\,\mathrm{mol}$.
-2. $n(\mathrm{AgCl}) = \dfrac{2{,}86\,\mathrm{g}}{143{,}3\,\mathrm{g/mol}} = 2{,}00 \cdot 10^{-2}\,\mathrm{mol}$.
+1. $n(\mathrm{spojina}) = \dfrac{2{,}50\,\mathrm{g}}{250{,}4\,\mathrm{g/mol}} \approx 9{,}98 \cdot 10^{-3}\,\mathrm{mol}$.
+2. $n(\mathrm{AgCl}) = \dfrac{2{,}86\,\mathrm{g}}{143{,}3\,\mathrm{g/mol}} \approx 2{,}00 \cdot 10^{-2}\,\mathrm{mol}$.
 3. Razmerje je $\dfrac{2{,}00 \cdot 10^{-2}}{9{,}98 \cdot 10^{-3}} \approx 2$: vsak $\mathrm{Ag^+}$ ujame en prost $\mathrm{Cl^-}$, zato sta zunaj oklepaja dva klorida.
 4. Tretji klorid in pet $\mathrm{NH_3}$ so ligandi. Zapiši formulo kompleksa, njegov naboj in oksidacijsko število kobalta, nato preveri:
 

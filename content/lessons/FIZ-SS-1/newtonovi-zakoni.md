@@ -13,7 +13,7 @@ Odgovor dajo **Newtonovi zakoni**. Povezujejo silo, maso in pospešek, zato lahk
 
 ## Razlaga
 
-**1. Spomni se: sile in rezultanta.** Sila $F$ je vektor z velikostjo in smerjo, enota je newton ($\mathrm{N}$). Teža je $F_\mathrm{g} = m\,g$ z $g \approx 9{,}8\,\mathrm{m/s^2}$, sila podlage je pravokotna na podlago, trenje nasprotuje gibanju (v tej lekciji je vedno podano). Telo v teh nalogah obravnavamo kot točko, zato vse sile nanj rišemo iz njegovega središča. Njihova vsota je **rezultanta** $F_\mathrm{r}$: sile v isti smeri seštejemo, v nasprotni odštejemo.
+**1. Spomni se: sile in rezultanta.** Sila $F$ je vektor z velikostjo in smerjo, enota je newton ($\mathrm{N}$). Teža je $F_\mathrm{g} = m\,g$ z $g \approx 9{,}8\,\mathrm{m/s^2}$, sila podlage je pravokotna na podlago, trenje nasprotuje drsenju (v tej lekciji je vedno podano). Telo v teh nalogah obravnavamo kot točko, zato vse sile nanj rišemo iz njegovega središča. Njihova vsota je **rezultanta** $F_\mathrm{r}$: sile v isti smeri seštejemo, v nasprotni odštejemo.
 
 :::risba skica
 opis: Škatla na vodoravni podlagi in štiri sile nanjo. Teža 98 N kaže navzdol, sila podlage 98 N navzgor, vlečna sila 50 N v desno, trenje 20 N v levo. Dolžine puščic so sorazmerne s silami: navpični sta enako dolgi, desna je dva in pol krat daljša od leve. Rezultanta je 30 N v desno.
@@ -265,7 +265,7 @@ Sistem oba vozička: $F = (m_1 + m_2)\,a$; sistem samo zadnji voziček: $F_\math
 - **1. zakon:** če je $F_\mathrm{r} = 0$, telo miruje ali se enakomerno giblje po premici.
 - **2. zakon:** $F_\mathrm{r} = m\,a$; pospešek ima smer rezultante.
 - **3. zakon:** sili vzajemnega delovanja sta enako veliki, nasprotno usmerjeni in delujeta na različni telesi.
-- Teža: $F_\mathrm{g} = m\,g$; trenje kaže nasprotno od gibanja.
+- Teža: $F_\mathrm{g} = m\,g$; trenje nasprotuje drsenju.
 - Pri nalogah: skica, vse sile, izbira smeri, $F_\mathrm{r} = m\,a$ s predznaki.
 - **Notranje sile** (med telesi sistema) se v vsoti izničijo; pospešek sistema določajo **zunanje sile** in skupna masa.
 

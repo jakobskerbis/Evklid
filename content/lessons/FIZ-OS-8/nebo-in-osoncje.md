@@ -238,7 +238,7 @@ Poskusi v temni kuhinji: prižgi le luč nad štedilnikom, jabolko na vilici dr�
 
 ? Po zahodu Sonca med pomivanjem posode vidiš skozi okno nizko na zahodu ozek srp Lune. Kakšna bo Luna čez približno teden dni?
 - Ščip, ker srp vedno raste v polno Luno v enem tednu.
-~ Od mlaja do ščipa mineta dva tedna. Srp zvečer je nekaj dni po mlaju, čez teden bo šele polovica.
+~ Od mlaja do ščipa mineta približno dva tedna. Srp zvečer je nekaj dni po mlaju, čez teden bo šele polovica.
 + Prvi krajec, ker je zvečerni srp na zahodu rastoča Luna nekaj dni po mlaju.
 - Mlaj, ker srp pojema.
 ~ Pojemajoči srp vidiš zjutraj na vzhodu pred sončnim vzhodom. Zvečer na zahodu, blizu zašlega Sonca, je rastoči srp.

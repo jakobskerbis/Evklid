@@ -49,7 +49,7 @@ Indeks $1$ pomeni raztopino pred redčenjem, indeks $2$ po njem. Obe strani sta 
 
 $$w_1 m_1 + w_2 m_2 = w\,(m_1 + m_2)$$
 
-Primer: $100\,\mathrm{g}$ raztopine z $10\,\%$ in $100\,\mathrm{g}$ raztopine s $30\,\%$ imata skupaj $10\,\mathrm{g} + 30\,\mathrm{g} = 40\,\mathrm{g}$ topljenca v $200\,\mathrm{g}$, torej $20\,\%$. Pri enakih masah dobimo povprečje. Pri različnih masah ne.
+Primer: $100\,\mathrm{g}$ raztopine z $10\,\%$ in $100\,\mathrm{g}$ raztopine s $30\,\%$ imata skupaj $10\,\mathrm{g} + 30\,\mathrm{g} = 40\,\mathrm{g}$ topljenca v $200\,\mathrm{g}$, torej $20\,\%$. Pri enakih masah dobimo povprečje. Pri različnih masah in različnih deležih ne.
 
 :::premisli
 Zmešaš $10$-odstotno in $30$-odstotno raztopino v poljubnem razmerju. Ali lahko dobiš $35\,\%$? Zakaj? In kam se pomakne delež zmesi, če vzameš več $30$-odstotne?
@@ -162,7 +162,7 @@ $w = \dfrac{16\,\mathrm{g}}{100\,\mathrm{g}} = 0{,}16 = 16\,\%$. Kdor vzame za t
 ## Pogoste napake
 
 - **Delitev z maso vode.** $12\,\mathrm{g}$ soli v $228\,\mathrm{g}$ vode ni $\dfrac{12}{228}$. V imenovalec sodi raztopina: $\dfrac{12}{240} = 5\,\%$. Najprej seštej topljenec in topilo.
-- **Povprečje odstotkov pri mešanju.** $100\,\mathrm{g}$ raztopine z $20\,\%$ in $300\,\mathrm{g}$ s $4\,\%$ ne dasta $12\,\%$. Povprečje velja le pri enakih masah. Seštej mase topljenca ($20\,\mathrm{g} + 12\,\mathrm{g}$) in deli s skupno maso ($400\,\mathrm{g}$): $8\,\%$.
+- **Povprečje odstotkov pri mešanju.** $100\,\mathrm{g}$ raztopine z $20\,\%$ in $300\,\mathrm{g}$ s $4\,\%$ ne dasta $12\,\%$. Povprečje pri različnih deležih velja le, če sta masi enaki. Seštej mase topljenca ($20\,\mathrm{g} + 12\,\mathrm{g}$) in deli s skupno maso ($400\,\mathrm{g}$): $8\,\%$.
 - **Končna masa namesto dolite vode.** Pri redčenju iz $6\,\%$ na $1{,}5\,\%$ je $800\,\mathrm{g}$ masa *končne* raztopine. Doliti je treba le $600\,\mathrm{g}$. Vedno preberi, kaj naloga sprašuje.
 - **Napačno pretvorjen odstotek.** $3{,}5\,\%$ je $0{,}035$, ne $0{,}35$. Pred množenjem deli s $100$.
 - **Hidrat kot topljenec.** Pri modri galici topljenec ni cel kristal. Kristalna voda postane del topila, zato je $w(\mathrm{CuSO_4})$ manjši, kot bi bil iz mase galice.
@@ -228,7 +228,7 @@ korak: 40
 + Ker redkejša raztopina gostejšo vedno nekoliko razredči, je delež zmesi med $10\,\%$ in $30\,\%$.
 - Ker se pri mešanju del topljenca izloči.
 ~ Topljenec se pri mešanju ne izgublja. Njegova masa je vsota obeh.
-> $w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$ je vedno med $w_1$ in $w_2$, bližje tistemu z večjo maso.
+> $w = \dfrac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$ je pri različnih deležih vedno med $w_1$ in $w_2$, bližje tistemu z večjo maso.
 
 ? Koliko gramov vode moraš izpariti iz $300\,\mathrm{g}$ raztopine s $4\,\%$, da dobiš raztopino z $10\,\%$?
 = 180 g | 1
