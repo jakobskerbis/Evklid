@@ -1,6 +1,7 @@
 // Tekmovalne naloge iz fizike (Stefanovo priznanje, fizikalna olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi.
-import { NAMES, g, nOf } from "../rng.js";
+import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { tx, qty, dat, res, korak, num, roundHalfUp, withMistakes, zaokrozi } from "./tek-util.js";
 
 const OS = (slug) => `FIZ-TEK-OS/${slug}`;
@@ -93,13 +94,14 @@ export const TEK_FIZ = [
       }
       const m = r.int(50, 500), dm = r.pick([1, 2, 5]), V = r.int(20, 200), dV = r.pick([1, 2, 5]);
       const rel = (dm / m + dV / V) * 100;
+      const k = 4 + dodatnaMesta((e) => [rel / 100, roundHalfUp(dm / m, 4 + e) + roundHalfUp(dV / V, 4 + e)].map((x) => roundHalfUp(x, 4 + e) * 100), rel, 1);
       return {
         text: `Gostoto kamna določimo iz mase ${Q(m, "g")} (z napako ${Q(dm, "g")}) in prostornine ${Q(V, "cm^3")} (z napako ${Q(dV, "cm^3")}). Kolikšna je relativna napaka gostote v odstotkih? Zaokroži na eno decimalko.`,
         answer: num(rel, "%", 1),
         hint: "Pri deljenju (ali množenju) količin se relativni napaki seštejeta.",
         data: { given: [dat("m", m, "g"), dat("\\Delta m", dm, "g"), dat("V", V, "cm^3"), dat("\\Delta V", dV, "cm^3")], find: ["\\delta_\\rho"] },
         formula: "\\delta_\\rho = \\dfrac{\\Delta m}{m} + \\dfrac{\\Delta V}{V}",
-        solution: `$\\delta_\\rho = \\dfrac{${dm}}{${m}} + \\dfrac{${dV}}{${V}} \\approx ${tx(dm / m, 4)} + ${tx(dV / V, 4)} \\approx ${tx(rel / 100, 4)}$, to je $${tx(rel, 1)}\\,\\%$.`,
+        solution: `$\\delta_\\rho = \\dfrac{${dm}}{${m}} + \\dfrac{${dV}}{${V}} \\approx ${tx(dm / m, k)} + ${tx(dV / V, k)} \\approx ${tx(rel / 100, k)}$\n$\\delta_\\rho = ${tx(rel / 100, k)} \\cdot 100\\,\\% ${res(rel, 1, "\\%")}$.`,
       };
     },
   },
@@ -110,13 +112,14 @@ export const TEK_FIZ = [
       if (level === 1) {
         const s1 = r.int(5, 60), v1 = r.int(30, 90), s2 = r.int(5, 60), v2 = r.int(30, 130);
         const t = s1 / v1 + s2 / v2, vp = (s1 + s2) / t;
+        const k = mestaZa(t, 4, (x) => (s1 + s2) / x, 1);
         return {
           text: `Avto prevozi ${s1} km s hitrostjo ${v1} km/h, nato ${s2} km s hitrostjo ${v2} km/h. Kolikšna je povprečna hitrost na celi poti? Zaokroži na eno decimalko.`,
           answer: num(vp, "km/h", 1),
           hint: "Izračunaj čas za vsak odsek posebej. Povprečna hitrost = celotna pot / celotni čas.",
           data: { given: [dat("s_1", s1, "km"), dat("v_1", v1, "km/h"), dat("s_2", s2, "km"), dat("v_2", v2, "km/h")], find: ["\\bar{v}"] },
           formula: ["t = \\dfrac{s}{v}", "\\bar{v} = \\dfrac{s_1 + s_2}{t_1 + t_2}"],
-          solution: `$t_1 = \\dfrac{${s1}}{${v1}} = ${tx(s1 / v1, 4)}$ h, $t_2 = \\dfrac{${s2}}{${v2}} = ${tx(s2 / v2, 4)}$ h.\n$\\bar{v} = \\dfrac{${s1 + s2}}{${tx(t, 4)}} ${res(vp, 1, "km/h")}$.`,
+          solution: `$t_1 = \\dfrac{${s1}}{${v1}} = ${tx(s1 / v1, k)}$ h, $t_2 = \\dfrac{${s2}}{${v2}} = ${tx(s2 / v2, k)}$ h.\n$\\bar{v} = \\dfrac{${s1 + s2}}{${tx(t, k)}} ${res(vp, 1, "km/h")}$.`,
         };
       }
       if (level === 2) {
@@ -124,26 +127,28 @@ export const TEK_FIZ = [
         // Prvi odpelje iz A ob 0, drugi iz B proti A čez dt.
         const t = (d + v2 * dt) / (v1 + v2);
         if (t <= dt) return null;
+        const k = mestaZa(t, 3, (x) => v1 * x, 1);
         return {
           text: `Kraja A in B sta ${d} km narazen. Iz A proti B odpelje avto s hitrostjo ${v1} km/h. ${tx(dt)} h pozneje odpelje iz B proti A tovornjak s hitrostjo ${v2} km/h. Koliko kilometrov od A se srečata? Zaokroži na eno decimalko.`,
           answer: num(v1 * t, "km", 1),
           hint: "Ko tovornjak štarta, je avto že prevozil del poti. Nato se razdalja med njima zmanjšuje s hitrostjo $v_1 + v_2$.",
           data: { given: [dat("d", d, "km"), dat("v_1", v1, "km/h"), dat("v_2", v2, "km/h"), dat("\\Delta t", tx(dt), "h")], find: ["x"] },
           formula: ["v_1 t + v_2 (t - \\Delta t) = d", "x = v_1 t"],
-          solution: `$${v1}t + ${v2}(t - ${tx(dt)}) = ${d}$, torej $t = \\dfrac{${d} + ${v2} \\cdot ${tx(dt)}}{${v1} + ${v2}} ${res(t, 3, "h")}$.\n$x = ${v1} \\cdot t ${res(v1 * t, 1, "km")}$.`,
+          solution: `$${v1}t + ${v2}(t - ${tx(dt)}) = ${d}$, torej $t = \\dfrac{${d} + ${v2} \\cdot ${tx(dt)}}{${v1} + ${v2}} ${res(t, k, "h")}$.\n$x = v_1 t = ${v1} \\cdot ${tx(t, Math.abs(t - roundHalfUp(t, k)) < 1e-9 ? null : k)} ${res(v1 * t, 1, "km")}$.`,
         };
       }
       const d = r.int(6, 30), t1 = r.dec(0.5, 2, 1), vr = r.dec(0.5, 3, 1);
       const vc = d / t1 - vr;
       if (vc <= vr + 1) return null;
       const t2 = d / (vc - vr);
+      const k = mestaZa(vc, 3, (x) => d / (x - vr), 2);
       return {
         text: `Čoln pluje ${d} km po reki navzdol in za to porabi ${tx(t1)} h. Reka teče s hitrostjo ${Q(vr, "km/h")}. Koliko časa potrebuje za pot nazaj (proti toku) z enako hitrostjo glede na vodo? Zaokroži na dve decimalki.`,
         answer: num(t2, "h", 2),
         hint: "Po toku je hitrost glede na breg $v_c + v_r$, proti toku $v_c - v_r$. Iz prve vožnje izračunaj $v_c$.",
         data: { given: [dat("d", d, "km"), dat("t_1", tx(t1), "h"), dat("v_r", tx(vr), "km/h")], find: ["t_2"] },
         formula: ["v_c + v_r = \\dfrac{d}{t_1}", "t_2 = \\dfrac{d}{v_c - v_r}"],
-        solution: `$v_c + v_r = \\dfrac{${d}}{${tx(t1)}} = ${tx(d / t1, 3)}$ km/h, $v_c = ${tx(vc, 3)}$ km/h.\n$t_2 = \\dfrac{${d}}{${tx(vc, 3)} - ${tx(vr)}} ${res(t2, 2, "h")}$.`,
+        solution: `$v_c + v_r = \\dfrac{${d}}{${tx(t1)}} = ${tx(d / t1, k)}$ km/h, $v_c = ${tx(vc, k)}$ km/h.\n$t_2 = \\dfrac{${d}}{${tx(vc, k)} - ${tx(vr)}} ${res(t2, 2, "h")}$.`,
       };
     },
   },
@@ -180,13 +185,14 @@ export const TEK_FIZ = [
       }
       const m = r.int(20, 200), n = r.int(1, 3), eta = r.int(70, 95);
       const F = (m * G) / 2 ** n / (eta / 100);
+      const k = mestaZa((m * G) / 2 ** n, 2, (x) => x / (eta / 100), 1);
       return {
         text: `Breme z maso ${m} kg dvigujemo s sistemom ${n === 1 ? "enega gibljivega škripca" : `${n} gibljivih škripcev, zaporedno vezanih (vsak razpolovi silo)`}. Izkoristek sistema je ${eta} %. S kolikšno silo moramo vleči vrv? (${GTXT}) Zaokroži na eno decimalko.`,
         answer: num(F, "N", 1),
         hint: `Vsak gibljivi škripec idealno razpolovi potrebno silo. Zaradi trenja je sila večja: deli z izkoristkom.`,
         data: { given: [dat("m", m, "kg"), `n = ${n}`, `\\eta = ${eta}\\ \\%`, GDAT], find: ["F"] },
         formula: "F = \\dfrac{m g}{2^n \\, \\eta}",
-        solution: `$F_g = ${m} \\cdot 9{,}81 = ${tx(m * G, 1)}$ N, idealno $F_0 = \\dfrac{F_g}{${2 ** n}} = ${tx((m * G) / 2 ** n, 2)}$ N.\n$F = \\dfrac{F_0}{${tx(eta / 100)}} ${res(F, 1, "N")}$.`,
+        solution: `$F_g = ${m} \\cdot 9{,}81 = ${tx(m * G, 2)}$ N, idealno $F_0 = \\dfrac{F_g}{${2 ** n}} = ${tx((m * G) / 2 ** n, k)}$ N.\n$F = \\dfrac{F_0}{\\eta} = \\dfrac{${tx((m * G) / 2 ** n, k)}}{${tx(eta / 100)}} ${res(F, 1, "N")}$.`,
       };
     },
   },
@@ -204,20 +210,21 @@ export const TEK_FIZ = [
           hint: "$p = \\rho g h$. Rezultat v Pa deli s 1000.",
           data: { given: [dat("\\rho", rho, "kg/m^3"), dat("h", tx(h), "m"), GDAT], find: ["p"] },
           formula: "p = \\rho g h",
-          solution: `$p = ${rho} \\cdot 9{,}81 \\cdot ${tx(h)} = ${tx(rho * G * h, 0)}\\ \\mathrm{Pa} ${res(p, 1, "kPa")}$.`,
+          solution: `$p = ${rho} \\cdot 9{,}81 \\cdot ${tx(h)} = ${tx(rho * G * h, mestaZa(rho * G * h, 0, (x) => x / 1000, 1))}\\ \\mathrm{Pa} ${res(p, 1, "kPa")}$.`,
         };
       }
       if (level === 2) {
         const [mat, rt] = r.pick([["smrekovega lesa", 450], ["hrastovega lesa", 700], ["ledu", 920], ["plute", 240]]);
         const H = r.int(10, 50);
         const above = H * (1 - rt / 1000);
+        const k = mestaZa((H * rt) / 1000, 2, (x) => H - x, 1);
         return {
           text: `Kocka iz ${mat} (${Q(rt, "kg/m^3")}) z robom ${H} cm plava v vodi (${Q(1000, "kg/m^3")}). Koliko centimetrov kocke gleda iz vode? Zaokroži na eno decimalko.`,
           answer: num(above, "cm", 1),
           hint: "Pri plavanju je vzgon enak teži. Potopljeni del prostornine je razmerje gostot $\\rho_t / \\rho_v$.",
           data: { given: [dat("\\rho_t", rt, "kg/m^3"), dat("a", H, "cm"), dat("\\rho_v", 1000, "kg/m^3")], find: ["h_{zunaj}"] },
           formula: ["\\rho_v g V_{pot} = \\rho_t g V", "\\dfrac{h_{pot}}{a} = \\dfrac{\\rho_t}{\\rho_v}"],
-          solution: `$h_{pot} = ${H} \\cdot \\dfrac{${rt}}{1000} = ${tx((H * rt) / 1000, 2)}$ cm.\n$h_{zunaj} = ${H} - ${tx((H * rt) / 1000, 2)} ${res(above, 1, "cm")}$.`,
+          solution: `$h_{pot} = ${H} \\cdot \\dfrac{${rt}}{1000} = ${tx((H * rt) / 1000, k)}$ cm.\n$h_{zunaj} = ${H} - ${tx((H * rt) / 1000, k)} ${res(above, 1, "cm")}$.`,
         };
       }
       const Fa = r.dec(5, 50, 1), ratio = r.pick([2.7, 7.9, 8.9, 11.3, 2.5, 4.5]);
@@ -239,14 +246,15 @@ export const TEK_FIZ = [
     gen(level, r) {
       if (level === 1) {
         const m = r.int(50, 800), h = r.int(3, 30), t = r.int(10, 120), eta = r.int(50, 90);
-        const P = (m * G * h) / t / (eta / 100);
+        const Pk = (m * G * h) / t, P = Pk / (eta / 100);
+        const k = mestaZa(Pk, 1, (x) => x / (eta / 100), 0);
         return {
           text: `Dvigalo dvigne breme z maso ${m} kg za ${h} m v ${t} s. Izkoristek motorja je ${eta} %. Kolikšno električno moč porablja motor? (${GTXT}) Zaokroži na celo število.`,
           answer: num(P, "W", 0),
           hint: "Koristna moč je $\\dfrac{mgh}{t}$. Porabljena moč je večja: deli z izkoristkom.",
           data: { given: [dat("m", m, "kg"), dat("h", h, "m"), dat("t", t, "s"), `\\eta = ${eta}\\ \\%`, GDAT], find: ["P_{el}"] },
           formula: ["P_k = \\dfrac{m g h}{t}", "P_{el} = \\dfrac{P_k}{\\eta}"],
-          solution: `$P_k = \\dfrac{${m} \\cdot 9{,}81 \\cdot ${h}}{${t}} = ${tx((m * G * h) / t, 1)}$ W.\n$P_{el} = \\dfrac{${tx((m * G * h) / t, 1)}}{${tx(eta / 100)}} ${res(P, 0, "W")}$.`,
+          solution: `$P_k = \\dfrac{${m} \\cdot 9{,}81 \\cdot ${h}}{${t}} = ${tx(Pk, k)}$ W.\n$P_{el} = \\dfrac{${tx(Pk, k)}}{${tx(eta / 100)}} ${res(P, 0, "W")}$.`,
         };
       }
       if (level === 2) {
@@ -263,13 +271,14 @@ export const TEK_FIZ = [
       }
       const V = r.int(20, 300), h = r.int(5, 50), eta = r.int(50, 85);
       const P = (V * G * h) / 60 / (eta / 100);
+      const k = mestaZa(V * G * h, 0, (x) => x / 60 / (eta / 100), 0);
       return {
         text: `Črpalka vsako minuto načrpa ${nOf(V, "liter", "litra", "litre", "litrov")} vode v ${h} m višji rezervoar. Izkoristek črpalke je ${eta} %. Kolikšno moč porablja? (${GTXT}, 1 liter vode ima maso 1 kg) Zaokroži na celo število.`,
         answer: num(P, "W", 0),
         hint: "V eni minuti dvigne $V$ kg vode za $h$. Koristno delo deli s 60 s in z izkoristkom.",
         data: { given: [dat("V", V, "l"), dat("h", h, "m"), `\\eta = ${eta}\\ \\%`, GDAT], find: ["P"] },
         formula: ["A = m g h", "P = \\dfrac{A}{t \\, \\eta}"],
-        solution: `$A = ${V} \\cdot 9{,}81 \\cdot ${h} = ${tx(V * G * h, 0)}$ J v 60 s.\n$P = \\dfrac{${tx(V * G * h, 0)}}{60 \\cdot ${tx(eta / 100)}} ${res(P, 0, "W")}$.`,
+        solution: `$A = ${V} \\cdot 9{,}81 \\cdot ${h} = ${tx(V * G * h, k)}$ J v 60 s.\n$P = \\dfrac{${tx(V * G * h, k)}}{60 \\cdot ${tx(eta / 100)}} ${res(P, 0, "W")}$.`,
       };
     },
   },
@@ -369,13 +378,14 @@ export const TEK_FIZ = [
       }
       const P = r.dec(1, 8, 1);
       const S = (P * b) / a;
+      const k = mestaZa(b, 3, (x) => (P * x) / a, 2);
       return {
         text: `Predmet z višino ${Q(P, "cm")} stoji ${a} cm pred zbiralno lečo z goriščno razdaljo ${f} cm. Kako visoka je slika? Zaokroži na dve decimalki.`,
         answer: num(S, "cm", 2),
         hint: "Najprej z enačbo leče izračunaj razdaljo slike $b$, nato povečavo $\\dfrac{S}{P} = \\dfrac{b}{a}$.",
         data: { given: [dat("P", tx(P), "cm"), dat("a", a, "cm"), dat("f", f, "cm")], find: ["S"] },
         formula: ["\\dfrac{1}{f} = \\dfrac{1}{a} + \\dfrac{1}{b}", "\\dfrac{S}{P} = \\dfrac{b}{a}"],
-        solution: `$b = \\dfrac{${a} \\cdot ${f}}{${a - f}} = ${tx(b, 3)}$ cm.\n$S = P \\cdot \\dfrac{b}{a} = ${tx(P)} \\cdot \\dfrac{${tx(b, 3)}}{${a}} ${res(S, 2, "cm")}$.`,
+        solution: `$b = \\dfrac{${a} \\cdot ${f}}{${a - f}} = ${tx(b, k)}$ cm.\n$S = P \\cdot \\dfrac{b}{a} = ${tx(P)} \\cdot \\dfrac{${tx(b, k)}}{${a}} ${res(S, 2, "cm")}$.`,
       };
     },
   },
@@ -387,36 +397,43 @@ export const TEK_FIZ = [
       const Rp = (R2 * R3) / (R2 + R3), R = R1 + Rp, I = U / R, U23 = I * Rp;
       const text = `Upornik $R_1 = ${R1}\\ \\Omega$ je zaporedno vezan z vzporedno vezavo upornikov $R_2 = ${R2}\\ \\Omega$ in $R_3 = ${R3}\\ \\Omega$. Vezje je priključeno na napetost ${Q(U, "V")}.`;
       const given = [dat("R_1", R1, "\\Omega"), dat("R_2", R2, "\\Omega"), dat("R_3", R3, "\\Omega"), dat("U", tx(U), "V")];
-      const base = `$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}} = ${tx(Rp, 3)}\\ \\Omega$, $R = ${R1} + ${tx(Rp, 3)} = ${tx(R, 3)}\\ \\Omega$, $I = \\dfrac{${tx(U)}}{${tx(R, 3)}} = ${tx(I, 4)}$ A`;
+      // k: mesta za R, m: mesta za tok in napetost
+      const upor = (k) => `$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}} = ${tx(Rp, k)}\\ \\Omega$, $R = ${R1} + ${tx(Rp, k)} = ${tx(R, k)}\\ \\Omega$`;
+      const base = (e) => `${upor(3 + e)}, $I = \\dfrac{${tx(U)}}{${tx(R, 3 + e)}} = ${tx(I, 4 + e)}$ A`;
+      // napetost U_23 iz izpisanih I in R_23 ali kar izpisana
+      const napetosti = (e) => [U23, roundHalfUp(I, 4 + e) * roundHalfUp(Rp, 3 + e)].map((x) => roundHalfUp(x, 3 + e));
       if (level === 1) {
+        const k = mestaZa(R, 3, (x) => U / x, 3);
         return {
           text: `${text} Kolikšen tok teče iz vira? Zaokroži na tri decimalke.`,
           answer: num(I, "A", 3),
           hint: "Najprej nadomesti vzporedna upornika z enim, nato prištej zaporednega.",
           data: { given, find: ["I"] },
           formula: ["R_{23} = \\dfrac{R_2 R_3}{R_2 + R_3}", "I = \\dfrac{U}{R_1 + R_{23}}"],
-          solution: `$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}} = ${tx(Rp, 3)}\\ \\Omega$, $R = ${R1} + ${tx(Rp, 3)} = ${tx(R, 3)}\\ \\Omega$.\n$I = \\dfrac{${tx(U)}}{${tx(R, 3)}} ${res(I, 3, "A")}$.`,
+          solution: `${upor(k)}.\n$I = \\dfrac{${tx(U)}}{${tx(R, k)}} ${res(I, 3, "A")}$.`,
         };
       }
       const I2 = U23 / R2;
       if (level === 2) {
+        const e = dodatnaMesta((x) => napetosti(x).map((u) => u / R2), I2, 3);
         return {
           text: `${text} Kolikšen tok teče skozi upornik $R_2$? Zaokroži na tri decimalke.`,
           answer: num(I2, "A", 3),
           hint: "Izračunaj skupni tok, nato napetost na vzporedni vezavi $U_{23} = I R_{23}$ in tok $I_2 = U_{23} / R_2$.",
           data: { given, find: ["I_2"] },
           formula: ["I = \\dfrac{U}{R_1 + R_{23}}", "U_{23} = I R_{23}", "I_2 = \\dfrac{U_{23}}{R_2}"],
-          solution: `${base}.\n$U_{23} = I R_{23} = ${tx(U23, 3)}$ V, $I_2 = \\dfrac{${tx(U23, 3)}}{${R2}} ${res(I2, 3, "A")}$.`,
+          solution: `${base(e)}.\n$U_{23} = I R_{23} = ${tx(U23, 3 + e)}$ V, $I_2 = \\dfrac{${tx(U23, 3 + e)}}{${R2}} ${res(I2, 3, "A")}$.`,
         };
       }
       const P3 = (U23 * U23) / R3;
+      const e = dodatnaMesta((x) => napetosti(x).map((u) => (u * u) / R3), P3, 2);
       return {
         text: `${text} Kolikšna moč se troši na uporniku $R_3$? Zaokroži na dve decimalki.`,
         answer: num(P3, "W", 2),
         hint: "Poišči napetost na vzporedni vezavi, nato $P_3 = \\dfrac{U_{23}^2}{R_3}$.",
         data: { given, find: ["P_3"] },
         formula: ["U_{23} = U \\dfrac{R_{23}}{R_1 + R_{23}}", "P_3 = \\dfrac{U_{23}^2}{R_3}"],
-        solution: `${base}.\n$U_{23} = ${tx(U23, 3)}$ V, $P_3 = \\dfrac{${tx(U23, 3)}^2}{${R3}} ${res(P3, 2, "W")}$.`,
+        solution: `${base(e)}.\n$U_{23} = ${tx(U23, 3 + e)}$ V, $P_3 = \\dfrac{${tx(U23, 3 + e)}^2}{${R3}} ${res(P3, 2, "W")}$.`,
       };
     },
   },
@@ -502,7 +519,7 @@ export const TEK_FIZ = [
             hint: "Najprej izračunaj energijo za en dan v kWh (minute → ure, W → kW), nato za vse dni.",
             data: { given: [dat("P", P, "W"), dat("t_1", min, "min"), dat("N", days, ""), dat("\\text{cena}", tx(price), "€/kWh")], find: ["\\text{strošek}"] },
             formula: ["W = P \\cdot t", "\\text{strošek} = W \\cdot \\text{cena}"],
-            solution: `En dan: $${tx(P / 1000)}\\ \\mathrm{kW} \\cdot ${tx(min / 60, 4)}\\ \\mathrm{h} ${res((P / 1000) * (min / 60), 4, "kWh")}$\n${days} dni: $W ${res(W, 3, "kWh")}$\nStrošek: $${tx(W, 3)} \\cdot ${tx(price)} ${res(cost, 2, "€")}$`,
+            solution: `En dan: $${tx(P / 1000)}\\ \\mathrm{kW} \\cdot ${tx(min / 60, 4)}\\ \\mathrm{h} ${res((P / 1000) * (min / 60), 4, "kWh")}$\nV ${days} dneh: $W ${res(W, 3, "kWh")}$\nStrošek: $${tx(P / 1000)} \\cdot \\frac{${min}}{60} \\cdot ${days} \\cdot ${tx(price)} ${res(cost, 2, "€")}$`,
           };
         }
         if (v === 1) {
@@ -544,7 +561,7 @@ export const TEK_FIZ = [
         const Pk = r.pick([1800, 2000, 2200, 2400]), t = r.pick([2, 3, 4, 5]);
         const c = (Pk / 1000) * (t / 60) * price * 100;
         return {
-          text: `Kuhalnik vode z močjo ${Pk} W segreva vodo ${t} minute. Koliko stane eno kuhanje pri ceni $${tx(price)}$ €/kWh? Rezultat zapiši v centih in zaokroži na dve decimalki.`,
+          text: `Kuhalnik vode z močjo ${Pk} W segreva vodo ${nOf(t, "minuto", "minuti", "minute", "minut")}. Koliko stane eno kuhanje pri ceni $${tx(price)}$ €/kWh? Rezultat zapiši v centih in zaokroži na dve decimalki.`,
           answer: withMistakes(num(c, "c", 2, { unitAlternatives: ["centov", "cent", "ct"] }), [[c * 60, "Minute pretvori v ure (deli s 60)."], [c / 100, "Rezultat je v evrih; zapiši ga v centih."]]),
           hint: "Energija v kWh: moč v kW krat čas v urah. Strošek v evrih pretvori v cente.",
           data: { given: [dat("P", Pk, "W"), dat("t", t, "min"), dat("\\text{cena}", tx(price), "€/kWh")], find: ["\\text{strošek}"] },
@@ -583,26 +600,29 @@ export const TEK_FIZ = [
         const P1 = r.pick([40, 60, 75, 100]), P2 = r.pick([5, 7, 9, 12]), h = r.pick([2, 3, 4, 5, 6]), cost = r.pick([3, 4, 5, 6, 8]);
         const save = ((P1 - P2) * h * price) / 1000;
         const days = Math.ceil(cost / save - 1e-9);
+        const k = mestaZa(save, 4, (x) => cost / x, 1);
         return {
           text: `${ime} zamenja navadno žarnico (${P1} W) z LED žarnico (${P2} W), ki enako sveti. Žarnica sveti ${h} h na dan, 1 kWh stane $${tx(price)}$ €, LED žarnica stane ${cost} €. Po koliko dneh se nakup povrne? Zaokroži navzgor na cel dan.`,
           answer: withMistakes(num(days), [[Math.ceil(cost / ((P1 * h * price) / 1000) - 1e-9), "Prihranek je razlika moči obeh žarnic, ne vsa moč stare žarnice."], [Math.floor(cost / save), "Zaokrožiti moraš navzgor: v zadnjem delnem dnevu se nakup šele povrne."]]),
           hint: "Najprej izračunaj, koliko energije in denarja prihraniš v enem dnevu (razlika moči), nato deli ceno LED žarnice s tem prihrankom.",
           data: { given: [dat("P_1", P1, "W"), dat("P_2", P2, "W"), dat("t", h, "h"), dat("\\text{cena}", tx(price), "€/kWh"), dat("C", cost, "€")], find: ["N"] },
           formula: ["\\Delta W = (P_1 - P_2) \\cdot t", "N = \\dfrac{C}{\\Delta W \\cdot \\text{cena}}"],
-          solution: `Prihranek moči: $${P1} - ${P2} = ${P1 - P2}\\ \\mathrm{W}$\nNa dan: $${tx((P1 - P2) / 1000)}\\ \\mathrm{kW} \\cdot ${h}\\ \\mathrm{h} = ${tx(((P1 - P2) * h) / 1000)}\\ \\mathrm{kWh}$, kar je $${tx(save, 4)}$ €\n$N = \\dfrac{${cost}}{${tx(save, 4)}} ${res(cost / save, 1)}$, zato $N = ${days}$ dni.`,
+          solution: `Prihranek moči: $${P1} - ${P2} = ${P1 - P2}\\ \\mathrm{W}$\nNa dan: $${tx((P1 - P2) / 1000)}\\ \\mathrm{kW} \\cdot ${h}\\ \\mathrm{h} = ${tx(((P1 - P2) * h) / 1000)}\\ \\mathrm{kWh}$, kar je $${tx(save, k)}$ €\n$N = \\dfrac{${cost}}{${tx(save, k)}} ${res(cost / save, 1)}$, zato $N = ${nOf(days, "$ dan", "$ dneva", "$ dni", "$ dni").replace(" ", "")}.`,
         };
       }
       if (v === 3) {
         const Pr = r.pick([150, 200, 250, 300, 400]), h0 = r.int(2, 9), days = 30;
         const C = roundHalfUp((Pr / 1000) * h0 * days * price, 2);
         const h = C / price / (Pr / 1000) / days;
+        const tm = C / price / (Pr / 1000);
+        const k = 2 + dodatnaMesta((e) => [C / price, roundHalfUp(C / price, 3 + e)].map((x) => roundHalfUp(x / (Pr / 1000), 2 + e) / days), h, 1);
         return {
           text: `Računalnik z močjo ${Pr} W je bil v mesecu s ${days} dnevi vsak dan prižgan enako dolgo. Zanj je ${ime} plačal${g(ime, "", "a")} $${tx(C)}$ € pri ceni $${tx(price)}$ €/kWh. Koliko ur na dan je bil prižgan? Zaokroži na eno decimalko.`,
           answer: withMistakes(num(h, "h", 1, { unitAlternatives: ["ur", "ure", "uri"] }), [[h * days, "To je čas za cel mesec; deli ga s številom dni."], [h / 1000, "Moč pretvori v kW, preden računaš čas."]]),
           hint: "Iz zneska in cene izračunaj porabljeno energijo, nato čas delovanja v mesecu in na dan.",
           data: { given: [dat("P", Pr, "W"), dat("N", days, ""), dat("C", tx(C), "€"), dat("\\text{cena}", tx(price), "€/kWh")], find: ["t_1"] },
           formula: ["W = \\dfrac{C}{\\text{cena}}", "t = \\dfrac{W}{P}"],
-          solution: `$W = \\dfrac{${tx(C)}}{${tx(price)}} ${res(C / price, 3, "kWh")}$\nV mesecu: $t = \\dfrac{${tx(C / price, 3)}}{${tx(Pr / 1000)}} ${res(C / price / (Pr / 1000), 2, "h")}$\nNa dan: $t_1 = \\dfrac{${tx(C / price / (Pr / 1000), 2)}}{${days}} ${res(h, 1, "h")}$`,
+          solution: `$W = \\dfrac{${tx(C)}}{${tx(price)}} ${res(C / price, k + 1, "kWh")}$\nV mesecu: $t = \\dfrac{${tx(C / price, k + 1)}}{${tx(Pr / 1000)}} ${res(tm, k, "h")}$\nNa dan: $t_1 = \\dfrac{${tx(tm, k)}}{${days}} ${res(h, 1, "h")}$`,
         };
       }
       if (v === 4) {
@@ -626,7 +646,7 @@ export const TEK_FIZ = [
         hint: "Najprej izračunaj toploto za segretje vode, nato koristno moč kuhalnika ($\\eta P$).",
         data: { given: [dat("P", Pk, "W"), dat("m", tx(V), "kg"), dat("T_1", T1, "°C"), dat("T_2", 100, "°C"), dat("\\eta", eta, "\\%"), "c = 4200\\ \\mathrm{J/(kg\\,K)}"], find: ["t"] },
         formula: ["Q = m c \\Delta T", "\\eta P t = Q"],
-        solution: `$Q = ${tx(V)} \\cdot 4200 \\cdot ${100 - T1} = ${tx(Qw)}\\ \\mathrm{J}$\nKoristna moč: $${tx(eta / 100)} \\cdot ${Pk} = ${tx((eta / 100) * Pk)}\\ \\mathrm{W}$\n$t = \\dfrac{${tx(Qw)}}{${tx((eta / 100) * Pk)}} ${res(Qw / ((eta / 100) * Pk), 0, "s")} ${res(tmin, 1, "min")}$`,
+        solution: `$Q = ${tx(V)} \\cdot 4200 \\cdot ${100 - T1} = ${tx(Qw)}\\ \\mathrm{J}$\nKoristna moč: $${tx(eta / 100)} \\cdot ${Pk} = ${tx((eta / 100) * Pk)}\\ \\mathrm{W}$\n$t = \\dfrac{${tx(Qw)}}{${tx((eta / 100) * Pk)}} ${res(tmin * 60, mestaZa(tmin * 60, 0, (x) => x / 60, 1), "s")} ${res(tmin, 1, "min")}$`,
       };
     },
   },
@@ -674,13 +694,14 @@ export const TEK_FIZ = [
       if (level === 1) {
         const h = r.dec(1, 50, 1), v = r.int(2, 30);
         const t = Math.sqrt((2 * h) / G), x = v * t;
+        const k = mestaZa(t, 3, (y) => v * y, 2);
         return {
           text: `Žogo vržemo vodoravno s hitrostjo ${Q(v, "m/s")} z višine ${Q(h, "m")}. Kako daleč od mesta pod točko meta pade na tla? Zračni upor zanemarimo. (${GTXT}) Zaokroži na dve decimalki.`,
           answer: num(x, "m", 2),
           hint: "Navpično gibanje je prosti pad, vodoravno enakomerno. Čas padanja je odvisen le od višine.",
           data: { given: [dat("v_0", v, "m/s"), dat("h", tx(h), "m"), GDAT], find: ["x"] },
           formula: ["t = \\sqrt{\\dfrac{2h}{g}}", "x = v_0 t"],
-          solution: `$t = \\sqrt{\\dfrac{2 \\cdot ${tx(h)}}{9{,}81}} = ${tx(t, 3)}$ s.\n$x = ${v} \\cdot ${tx(t, 3)} ${res(x, 2, "m")}$.`,
+          solution: `$t = \\sqrt{\\dfrac{2 \\cdot ${tx(h)}}{9{,}81}} = ${tx(t, k)}$ s.\n$x = ${v} \\cdot ${tx(t, k)} ${res(x, 2, "m")}$.`,
         };
       }
       const v = r.int(5, 40), a = r.int(15, 75);
@@ -701,13 +722,14 @@ export const TEK_FIZ = [
       const h = r.dec(1, 30, 1);
       const vy = v * Math.sin(deg(a)), vx = v * Math.cos(deg(a));
       const t = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;
+      const k = 3 + dodatnaMesta((e) => roundHalfUp(vx, 3 + e) * roundHalfUp(t, 3 + e), vx * t, 2);
       return {
         text: `S stolpa, visokega ${Q(h, "m")}, vržemo kamen s hitrostjo ${Q(v, "m/s")} pod kotom ${a}° navzgor glede na vodoravnico. Kako daleč od vznožja stolpa pade? Zračni upor zanemarimo. (${GTXT}) Zaokroži na dve decimalki.`,
         answer: num(vx * t, "m", 2),
         hint: "Čas leta dobiš iz navpične enačbe $0 = h + v_0 \\sin\\alpha \\, t - \\tfrac{1}{2} g t^2$ (pozitivna rešitev).",
         data: { given: [dat("h", tx(h), "m"), dat("v_0", v, "m/s"), `\\alpha = ${a}^\\circ`, GDAT], find: ["D"] },
         formula: ["0 = h + v_0 \\sin\\alpha \\, t - \\tfrac{1}{2} g t^2", "D = v_0 \\cos\\alpha \\, t"],
-        solution: `$v_y = ${tx(vy, 3)}$ m/s, $v_x = ${tx(vx, 3)}$ m/s.\n$t = \\dfrac{v_y + \\sqrt{v_y^2 + 2gh}}{g} = ${tx(t, 3)}$ s.\n$D = v_x t ${res(vx * t, 2, "m")}$.`,
+        solution: `$v_y = ${tx(vy, k)}$ m/s, $v_x = ${tx(vx, k)}$ m/s.\n$t = \\dfrac{v_y + \\sqrt{v_y^2 + 2gh}}{g} = ${tx(t, k)}$ s.\n$D = v_x t = ${tx(vx, k)} \\cdot ${tx(t, k)} ${res(vx * t, 2, "m")}$.`,
       };
     },
   },
@@ -733,13 +755,14 @@ export const TEK_FIZ = [
         if (m1 === m2) return null;
         const [M, m] = m1 > m2 ? [m1, m2] : [m2, m1];
         const T = (2 * M * m * G) / (M + m);
+        const k = mestaZa(((M - m) * G) / (M + m), 3, (a) => m * (G + a), 2);
         return {
           text: `Čez lahek škripec brez trenja je napeljana vrv, na kateri visita uteži z masama ${Q(M, "kg")} in ${Q(m, "kg")}. Kolikšna je sila v vrvi med gibanjem? (${GTXT}) Zaokroži na dve decimalki.`,
           answer: num(T, "N", 2),
           hint: "Zapiši Newtonov zakon za vsako utež posebej; pospešek je za obe enak.",
           data: { given: [dat("m_1", tx(M), "kg"), dat("m_2", tx(m), "kg"), GDAT], find: ["F_v"] },
           formula: ["a = \\dfrac{(m_1 - m_2) g}{m_1 + m_2}", "F_v = m_2 (g + a) = \\dfrac{2 m_1 m_2 g}{m_1 + m_2}"],
-          solution: `$a = \\dfrac{(${tx(M)} - ${tx(m)}) \\cdot 9{,}81}{${tx(M + m)}} = ${tx(((M - m) * G) / (M + m), 3)}$ m/s².\n$F_v = ${tx(m)} \\cdot (9{,}81 + ${tx(((M - m) * G) / (M + m), 3)}) ${res(T, 2, "N")}$.`,
+          solution: `$a = \\dfrac{(${tx(M)} - ${tx(m)}) \\cdot 9{,}81}{${tx(M + m)}} = ${tx(((M - m) * G) / (M + m), k)}$ m/s².\n$F_v = ${tx(m)} \\cdot (9{,}81 + ${tx(((M - m) * G) / (M + m), k)}) ${res(T, 2, "N")}$.`,
         };
       }
       let m1, m2, mu, acc;
@@ -777,24 +800,27 @@ export const TEK_FIZ = [
           };
         }
         const dE = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2 - 0.5 * (m1 + m2) * u * u;
+        const W1 = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2, W2 = W1 - dE;
+        const k = dodatnaMesta((e) => [dE, roundHalfUp(W1, e) - roundHalfUp(W2, e)].map((x) => roundHalfUp(x, e) / 1000), dE / 1000, 1);
         return {
           text: `${text} Koliko kinetične energije se pri trku pretvori v druge oblike? Izrazi v kJ in zaokroži na eno decimalko.`,
           answer: num(dE / 1000, "kJ", 1),
           hint: "Iz ohranitve gibalne količine izračunaj skupno hitrost, nato primerjaj kinetično energijo pred trkom in po njem.",
           data: { given: v2 ? given : given.slice(0, 3), find: ["\\Delta W_k"] },
           formula: ["m_1 v_1 + m_2 v_2 = (m_1 + m_2) u", "\\Delta W_k = \\tfrac{1}{2} m_1 v_1^2 + \\tfrac{1}{2} m_2 v_2^2 - \\tfrac{1}{2}(m_1 + m_2) u^2"],
-          solution: `$u = ${tx(u, 3)}$ m/s.\n$\\Delta W_k = ${tx(0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2, 0)} - ${tx(0.5 * (m1 + m2) * u * u, 0)} = ${tx(dE, 0)}\\ \\mathrm{J} ${res(dE / 1000, 1, "kJ")}$.`,
+          solution: `$u = ${tx(u, 3)}$ m/s.\n$\\Delta W_k = ${tx(W1, k)} - ${tx(W2, k)} = ${tx(dE, k)}\\ \\mathrm{J} ${res(dE / 1000, 1, "kJ")}$.`,
         };
       }
       const m = r.int(5, 30), v = r.int(200, 800), M = r.dec(1, 5, 1);
       const u = ((m / 1000) * v) / (m / 1000 + M), h = (u * u) / (2 * G);
+      const k = 3 + dodatnaMesta((e) => [h, roundHalfUp(u, 3 + e) ** 2 / (2 * G)].flatMap((x) => [x * 100, roundHalfUp(x, 4 + e) * 100]), h * 100, 1);
       return {
         text: `Izstrelek z maso ${m} g in hitrostjo ${Q(v, "m/s")} se zarije v leseno klado z maso ${Q(M, "kg")}, ki visi na dolgi vrvi (balistično nihalo). Za koliko centimetrov se klada dvigne? (${GTXT}) Zaokroži na eno decimalko.`,
         answer: num(h * 100, "cm", 1),
         hint: "Trk je neprožen: ohrani se gibalna količina. Nato se ohrani energija: $\\tfrac{1}{2}(m+M)u^2 = (m+M) g h$.",
         data: { given: [dat("m", m, "g"), dat("v", v, "m/s"), dat("M", tx(M), "kg"), GDAT], find: ["h"] },
         formula: ["m v = (m + M) u", "h = \\dfrac{u^2}{2g}"],
-        solution: `$u = \\dfrac{${tx(m / 1000)} \\cdot ${v}}{${tx(m / 1000)} + ${tx(M)}} = ${tx(u, 3)}$ m/s.\n$h = \\dfrac{${tx(u, 3)}^2}{2 \\cdot 9{,}81} = ${tx(h, 4)}\\ \\mathrm{m} ${res(h * 100, 1, "cm")}$.`,
+        solution: `$u = \\dfrac{${tx(m / 1000)} \\cdot ${v}}{${tx(m / 1000)} + ${tx(M)}} = ${tx(u, k)}$ m/s.\n$h = \\dfrac{${tx(u, k)}^2}{2 \\cdot 9{,}81} = ${tx(h, k + 1)}\\ \\mathrm{m} ${res(h * 100, 1, "cm")}$.`,
       };
     },
   },
@@ -825,7 +851,7 @@ export const TEK_FIZ = [
           hint: "Potencialna energija se pretvori v translacijsko in rotacijsko kinetično energijo; pri kotaljenju je $v = \\omega r$.",
           data: { given: [dat("h", tx(h), "m"), GDAT], find: ["v"] },
           formula: ["m g h = \\tfrac{1}{2} m v^2 + \\tfrac{1}{2} J \\omega^2", "v = \\sqrt{\\dfrac{2 g h}{1 + J/(m r^2)}}"],
-          solution: `$v = \\sqrt{\\dfrac{2 \\cdot 9{,}81 \\cdot ${tx(h)}}{1 + ${tx(k, 3)}}} ${res(v, 2, "m/s")}$.`,
+          solution: `$v = \\sqrt{\\dfrac{2 \\cdot 9{,}81 \\cdot ${tx(h)}}{1 + ${k === 2 / 3 ? "\\tfrac{2}{3}" : tx(k)}}} ${res(v, 2, "m/s")}$.`,
         };
       }
       const L = r.dec(1, 4, 1), M = r.int(5, 40), m = r.int(0, 50), a = r.int(20, 60);
@@ -853,7 +879,7 @@ export const TEK_FIZ = [
           hint: "Centripetalno silo zagotavlja sila lepenja: $\\dfrac{mv^2}{r} \\le \\mu m g$.",
           data: { given: [dat("r", R, "m"), `\\mu = ${tx(mu)}`, GDAT], find: ["v_{\\max}"] },
           formula: "v_{\\max} = \\sqrt{\\mu g r}",
-          solution: `$v_{\\max} = \\sqrt{${tx(mu)} \\cdot 9{,}81 \\cdot ${R}} = ${tx(v / 3.6, 3)}\\ \\mathrm{m/s} ${res(v, 1, "km/h")}$.`,
+          solution: `$v_{\\max} = \\sqrt{${tx(mu)} \\cdot 9{,}81 \\cdot ${R}} = ${tx(v / 3.6, mestaZa(v / 3.6, 3, (x) => x * 3.6, 1))}\\ \\mathrm{m/s} ${res(v, 1, "km/h")}$.`,
         };
       }
       if (level === 2) {
@@ -866,13 +892,13 @@ export const TEK_FIZ = [
           hint: "Gravitacija je centripetalna sila: $\\dfrac{GMm}{r^2} = m \\dfrac{4\\pi^2}{T^2} r$, pri čemer je $GM = g R^2$.",
           data: { given: [dat("h", h, "km"), dat("R", R, "km"), GDAT], find: ["T"] },
           formula: ["GM = g R^2", "T = 2\\pi \\sqrt{\\dfrac{r^3}{g R^2}}, \\; r = R + h"],
-          solution: `$r = ${R} + ${h} = ${R + h}$ km.\n$T = 2\\pi \\sqrt{\\dfrac{(${R + h} \\cdot 10^3)^3}{9{,}81 \\cdot (${R} \\cdot 10^3)^2}} = ${tx(T * 60, 0)}\\ \\mathrm{s} ${res(T, 1, "min")}$.`,
+          solution: `$r = ${R} + ${h} = ${R + h}$ km.\n$T = 2\\pi \\sqrt{\\dfrac{(${R + h} \\cdot 10^3)^3}{9{,}81 \\cdot (${R} \\cdot 10^3)^2}} = ${tx(T * 60, mestaZa(T * 60, 0, (x) => x / 60, 1))}\\ \\mathrm{s} ${res(T, 1, "min")}$.`,
         };
       }
       const r1 = r.dec(0.4, 2, 2), T1 = r.dec(0.2, 3, 2), r2 = r.dec(2, 30, 1);
       const T2 = T1 * (r2 / r1) ** 1.5;
       return {
-        text: `Planet A kroži okoli zvezde v povprečni razdalji ${tx(r1)} a.e. z obhodnim časom ${tx(T1)} leta. Planet B kroži okoli iste zvezde v razdalji ${tx(r2)} a.e. Kolikšen je njegov obhodni čas v letih? Zaokroži na dve decimalki.`,
+        text: `Planet A kroži okoli zvezde v povprečni razdalji ${tx(r1)} a.e. z obhodnim časom ${tx(T1)} ${Number.isInteger(T1) ? verbOf(T1, "leto", "leti", "leta", "let") : "leta"}. Planet B kroži okoli iste zvezde v razdalji ${tx(r2)} a.e. Kolikšen je njegov obhodni čas v letih? Zaokroži na dve decimalki.`,
         answer: num(T2, "let", 2, { unitAlternatives: ["leta", "let", "leti", "leto"] }),
         hint: "Tretji Keplerjev zakon: $\\dfrac{T^2}{a^3}$ je za vse planete iste zvezde enak.",
         data: { given: [`a_1 = ${tx(r1)}\\ \\text{a.e.}`, `T_1 = ${tx(T1)}\\ \\text{let}`, `a_2 = ${tx(r2)}\\ \\text{a.e.}`], find: ["T_2"] },
@@ -900,24 +926,26 @@ export const TEK_FIZ = [
       if (level === 2) {
         const m = r.dec(0.1, 3, 2), k = r.int(10, 500), add = r.dec(0.1, 2, 2);
         const T1 = 2 * Math.PI * Math.sqrt(m / k), T2 = 2 * Math.PI * Math.sqrt((m + add) / k);
+        const mest = 4 + dodatnaMesta((e) => roundHalfUp(T2, 4 + e) - roundHalfUp(T1, 4 + e), T2 - T1, 3);
         return {
           text: `Utež z maso ${Q(m, "kg")} niha na vzmeti s koeficientom ${Q(k, "N/m")}. Za koliko sekund se podaljša nihajni čas, če dodamo še ${Q(add, "kg")}? Zaokroži na tri decimalke.`,
           answer: num(T2 - T1, "s", 3),
           hint: "Nihajni čas vzmetnega nihala: $t_0 = 2\\pi\\sqrt{m/k}$. Izračunaj oba in odštej.",
           data: { given: [dat("m", tx(m), "kg"), dat("k", k, "N/m"), dat("\\Delta m", tx(add), "kg")], find: ["\\Delta t_0"] },
           formula: "t_0 = 2\\pi\\sqrt{\\dfrac{m}{k}}",
-          solution: `$t_1 = 2\\pi\\sqrt{\\dfrac{${tx(m)}}{${k}}} = ${tx(T1, 4)}$ s, $t_2 = 2\\pi\\sqrt{\\dfrac{${tx(m + add)}}{${k}}} = ${tx(T2, 4)}$ s.\n$\\Delta t_0 ${res(T2 - T1, 3, "s")}$.`,
+          solution: `$t_1 = 2\\pi\\sqrt{\\dfrac{${tx(m)}}{${k}}} = ${tx(T1, mest)}$ s, $t_2 = 2\\pi\\sqrt{\\dfrac{${tx(m + add)}}{${k}}} = ${tx(T2, mest)}$ s.\n$\\Delta t_0 = ${tx(T2, mest)} - ${tx(T1, mest)} ${res(T2 - T1, 3, "s")}$.`,
         };
       }
       const L = r.dec(0.3, 1.5, 2), F = r.int(20, 300), mu = r.dec(0.5, 10, 1), n = r.int(1, 4);
-      const f = (n / (2 * L)) * Math.sqrt(F / (mu / 1000));
+      const c = Math.sqrt(F / (mu / 1000)), f = (n / (2 * L)) * c;
+      const k = mestaZa(c, 2, (x) => (n * x) / (2 * L), 1);
       return {
         text: `Struna z dolžino ${Q(L, "m")} in dolžinsko gostoto ${Q(mu, "g/m")} je napeta s silo ${Q(F, "N")}. Kolikšna je frekvenca ${n === 1 ? "osnovnega lastnega nihanja" : `${n}. lastnega nihanja (${n}. harmonika)`}? Zaokroži na eno decimalko.`,
         answer: num(f, "Hz", 1),
         hint: "Hitrost valovanja na struni je $c = \\sqrt{F/\\mu}$. Pri stoječem valovanju z vozli na koncih je $L = n \\tfrac{\\lambda}{2}$.",
         data: { given: [dat("L", tx(L), "m"), dat("\\mu", tx(mu), "g/m"), dat("F", F, "N"), `n = ${n}`], find: ["\\nu_n"] },
         formula: ["c = \\sqrt{\\dfrac{F}{\\mu}}", "\\nu_n = \\dfrac{n c}{2L}"],
-        solution: `$c = \\sqrt{\\dfrac{${F}}{${tx(mu / 1000)}}} = ${tx(Math.sqrt(F / (mu / 1000)), 2)}$ m/s.\n$\\nu_{${n}} = \\dfrac{${n} \\cdot ${tx(Math.sqrt(F / (mu / 1000)), 2)}}{2 \\cdot ${tx(L)}} ${res(f, 1, "Hz")}$.`,
+        solution: `$c = \\sqrt{\\dfrac{${F}}{${tx(mu / 1000)}}} = ${tx(c, k)}$ m/s.\n$\\nu_{${n}} = \\dfrac{${n} \\cdot ${tx(c, k)}}{2 \\cdot ${tx(L)}} ${res(f, 1, "Hz")}$.`,
       };
     },
   },
@@ -942,13 +970,14 @@ export const TEK_FIZ = [
         const n = r.dec(0.2, 3, 1), dT = r.int(10, 200);
         const Q = 2.5 * n * R * dT, W = n * R * dT;
         const askW = r.next() < 0.5;
+        const k = 1 + dodatnaMesta((e) => [1.5 * W, 1.5 * roundHalfUp(W, 1 + e)].map((x) => roundHalfUp(x, 1 + e) + roundHalfUp(W, 1 + e)), Q, 0);
         return {
           text: `${tx(n)} mol enoatomnega idealnega plina segrevamo pri stalnem tlaku, da se mu temperatura poveča za ${dT} K. ${askW ? "Koliko dela opravi plin?" : "Koliko toplote mu dovedemo?"} ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$, za enoatomni plin je $W_n = \\tfrac{3}{2} nRT$) Zaokroži na celo število.`,
           answer: num(askW ? W : Q, "J", 0),
           hint: "Pri stalnem tlaku je delo $A = p\\Delta V = nR\\Delta T$. Prvi zakon: $Q = \\Delta W_n + A$.",
           data: { given: [`n = ${tx(n)}\\ \\mathrm{mol}`, dat("\\Delta T", dT, "K"), dat("R", "8{,}31", "J/(mol\\,K)")], find: [askW ? "A" : "Q"] },
           formula: ["A = p \\Delta V = n R \\Delta T", "\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "Q = \\Delta W_n + A"],
-          solution: `$A = ${tx(n)} \\cdot 8{,}31 \\cdot ${dT} = ${tx(W, 1)}$ J, $\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(W, 1)} = ${tx(1.5 * W, 1)}$ J.\n${askW ? `$A ${res(W, 0, "J")}$` : `$Q = ${tx(1.5 * W, 1)} + ${tx(W, 1)} ${res(Q, 0, "J")}$`}.`,
+          solution: `$A = ${tx(n)} \\cdot 8{,}31 \\cdot ${dT} = ${tx(W, k)}$ J, $\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(W, k)} = ${tx(1.5 * W, k)}$ J.\n${askW ? `$A ${res(W, 0, "J")}$` : `$Q = ${tx(1.5 * W, k)} + ${tx(W, k)} ${res(Q, 0, "J")}$`}.`,
         };
       }
       const T1 = r.int(400, 900), T2 = r.int(270, 350), Q1 = r.int(1, 50);
@@ -983,13 +1012,14 @@ export const TEK_FIZ = [
       if (level === 2) {
         const q1 = r.int(1, 9), q2 = r.int(1, 16), d = r.int(10, 100);
         const x = d / (1 + Math.sqrt(q2 / q1));
+        const k = mestaZa(Math.sqrt(q2 / q1), 4, (y) => d / (1 + y), 2);
         return {
           text: `Naboja $q_1 = ${q1}\\ \\mathrm{\\mu C}$ in $q_2 = ${q2}\\ \\mathrm{\\mu C}$ sta ${d} cm narazen. Na kateri razdalji od $q_1$ na zveznici med njima je električna poljska jakost enaka nič? Zaokroži na dve decimalki.`,
           answer: num(x, "cm", 2),
           hint: "Polji istoimenskih nabojev sta med njima nasprotni. Postavi $k\\dfrac{q_1}{x^2} = k\\dfrac{q_2}{(d - x)^2}$.",
           data: { given: [dat("q_1", q1, "\\mu C"), dat("q_2", q2, "\\mu C"), dat("d", d, "cm")], find: ["x"] },
           formula: ["\\dfrac{q_1}{x^2} = \\dfrac{q_2}{(d - x)^2}", "x = \\dfrac{d}{1 + \\sqrt{q_2/q_1}}"],
-          solution: `$\\dfrac{d - x}{x} = \\sqrt{\\dfrac{${q2}}{${q1}}} = ${tx(Math.sqrt(q2 / q1), 4)}$, torej $x = \\dfrac{${d}}{1 + ${tx(Math.sqrt(q2 / q1), 4)}} ${res(x, 2, "cm")}$.`,
+          solution: `$\\dfrac{d - x}{x} = \\sqrt{\\dfrac{${q2}}{${q1}}} = ${tx(Math.sqrt(q2 / q1), k)}$, torej $x = \\dfrac{${d}}{1 + ${tx(Math.sqrt(q2 / q1), k)}} ${res(x, 2, "cm")}$.`,
         };
       }
       const S = r.int(50, 500), d = r.dec(0.5, 5, 1), U = r.int(10, 500);
@@ -1011,13 +1041,14 @@ export const TEK_FIZ = [
       if (level === 1) {
         const e = r.dec(1.5, 24, 1), ri = r.dec(0.1, 3, 1), R = r.int(1, 50);
         const I = e / (R + ri), U = e - I * ri;
+        const k = mestaZa(I, 4, (x) => e - x * ri, 2);
         return {
           text: `Baterija z gonilno napetostjo ${Q(e, "V")} in notranjim uporom ${Q(ri, "\\Omega")} je priključena na upornik ${Q(R, "\\Omega")}. Kolikšna je napetost med poloma baterije? Zaokroži na dve decimalki.`,
           answer: num(U, "V", 2),
           hint: "Tok je $I = \\dfrac{U_g}{R + R_n}$. Napetost na polih je manjša od gonilne za padec na notranjem uporu.",
           data: { given: [dat("U_g", tx(e), "V"), dat("R_n", tx(ri), "\\Omega"), dat("R", R, "\\Omega")], find: ["U"] },
           formula: ["I = \\dfrac{U_g}{R + R_n}", "U = U_g - I R_n"],
-          solution: `$I = \\dfrac{${tx(e)}}{${R} + ${tx(ri)}} = ${tx(I, 4)}$ A.\n$U = ${tx(e)} - ${tx(I, 4)} \\cdot ${tx(ri)} ${res(U, 2, "V")}$.`,
+          solution: `$I = \\dfrac{${tx(e)}}{${R} + ${tx(ri)}} = ${tx(I, k)}$ A.\n$U = ${tx(e)} - ${tx(I, k)} \\cdot ${tx(ri)} ${res(U, 2, "V")}$.`,
         };
       }
       if (level === 2) {
@@ -1035,13 +1066,14 @@ export const TEK_FIZ = [
       const e1 = r.int(2, 24), e2 = r.int(2, 24), R1 = r.int(1, 20), R2 = r.int(1, 20), R3 = r.int(1, 30);
       const V = (e1 / R1 + e2 / R2) / (1 / R1 + 1 / R2 + 1 / R3);
       const I3 = V / R3;
+      const k = mestaZa(V, 4, (x) => x / R3, 3);
       return {
         text: `Dva vira sta vezana vzporedno na upornik $R_3 = ${R3}\\ \\Omega$: prvi z gonilno napetostjo ${Q(e1, "V")} prek upornika $R_1 = ${R1}\\ \\Omega$, drugi z gonilno napetostjo ${Q(e2, "V")} prek upornika $R_2 = ${R2}\\ \\Omega$ (pozitivna pola obeh virov sta na isti strani). Kolikšen tok teče skozi $R_3$? Zaokroži na tri decimalke.`,
         answer: num(I3, "A", 3),
         hint: "Naj bo $U$ napetost na $R_3$. Za vozlišče velja $\\dfrac{U_1 - U}{R_1} + \\dfrac{U_2 - U}{R_2} = \\dfrac{U}{R_3}$ (Kirchhoffovo pravilo za tokove).",
         data: { given: [dat("U_1", e1, "V"), dat("R_1", R1, "\\Omega"), dat("U_2", e2, "V"), dat("R_2", R2, "\\Omega"), dat("R_3", R3, "\\Omega")], find: ["I_3"] },
         formula: ["\\dfrac{U_1 - U}{R_1} + \\dfrac{U_2 - U}{R_2} = \\dfrac{U}{R_3}", "I_3 = \\dfrac{U}{R_3}"],
-        solution: `$U = \\dfrac{${e1}/${R1} + ${e2}/${R2}}{1/${R1} + 1/${R2} + 1/${R3}} = ${tx(V, 4)}$ V.\n$I_3 = \\dfrac{${tx(V, 4)}}{${R3}} ${res(I3, 3, "A")}$.`,
+        solution: `$U = \\dfrac{${e1}/${R1} + ${e2}/${R2}}{1/${R1} + 1/${R2} + 1/${R3}} = ${tx(V, k)}$ V.\n$I_3 = \\dfrac{${tx(V, k)}}{${R3}} ${res(I3, 3, "A")}$.`,
       };
     },
   },
@@ -1078,7 +1110,7 @@ export const TEK_FIZ = [
           hint: "Lorentzova sila je centripetalna: $evB = \\dfrac{mv^2}{r}$.",
           data: { given: [`m = ${mTex}\\ \\mathrm{kg}`, "e = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}", `v = ${vE} \\cdot 10^{${pn === "proton" ? 5 : 6}}\\ \\mathrm{m/s}`, Bdat], find: ["r"] },
           formula: "r = \\dfrac{m v}{e B}",
-          solution: `$r = \\dfrac{${mTex} \\cdot ${vE} \\cdot 10^{${pn === "proton" ? 5 : 6}}}{1{,}6 \\cdot 10^{-19} \\cdot ${Bsol}} = ${tx(rad, 5)}\\ \\mathrm{m} ${res(rad * scale[0], 2, scale[1])}$.`,
+          solution: `$r = \\dfrac{${mTex} \\cdot ${vE} \\cdot 10^{${pn === "proton" ? 5 : 6}}}{1{,}6 \\cdot 10^{-19} \\cdot ${Bsol}} = ${tx(rad, mestaZa(rad, 5, (x) => x * scale[0], 2))}\\ \\mathrm{m} ${res(rad * scale[0], 2, scale[1])}$.`,
         };
       }
       const B = r.dec(0.05, 2, 2);
@@ -1108,13 +1140,14 @@ export const TEK_FIZ = [
         if (v === 0) {
           const a = r.int(10, 80);
           const b = toDeg(Math.asin(Math.sin(deg(a)) / n));
+          const k = 4 + dodatnaMesta((e) => [Math.sin(deg(a)), roundHalfUp(Math.sin(deg(a)), 4 + e)].map((x) => toDeg(Math.asin(roundHalfUp(x / n, 4 + e)))), b, 1);
           return {
             text: `Žarek pade iz zraka na gladko ploskev ${mn} (lomni količnik $${tx(n)}$) pod vpadnim kotom ${a}°. Kolikšen je lomni kot? Zaokroži na eno decimalko.`,
             answer: withMistakes(num(b, "°", 1, DEG), [[a / n, "Lomni zakon velja za sinuse kotov, ne za kote same."], [90 - b, "To je kot med žarkom in ploskvijo; kote merimo od vpadne pravokotnice."]]),
             hint: "Lomni zakon: $\\sin\\alpha = n \\sin\\beta$.",
             data: { given: [`\\alpha = ${a}^\\circ`, `n = ${tx(n)}`], find: ["\\beta"] },
             formula: "\\sin\\alpha = n \\sin\\beta",
-            solution: `$\\sin\\beta = \\dfrac{\\sin ${a}^\\circ}{${tx(n)}} = \\dfrac{${tx(Math.sin(deg(a)), 4)}}{${tx(n)}} = ${tx(Math.sin(deg(a)) / n, 4)}$\n$\\beta ${res(b, 1, "^\\circ")}$`,
+            solution: `$\\sin\\beta = \\dfrac{\\sin ${a}^\\circ}{${tx(n)}} = \\dfrac{${tx(Math.sin(deg(a)), k)}}{${tx(n)}} = ${tx(Math.sin(deg(a)) / n, k)}$\n$\\beta ${res(b, 1, "^\\circ")}$`,
           };
         }
         if (v === 1) {
@@ -1132,13 +1165,14 @@ export const TEK_FIZ = [
           const a = r.int(25, 75);
           const b = Math.round(toDeg(Math.asin(Math.sin(deg(a)) / n)) * 10) / 10;
           const nn = Math.sin(deg(a)) / Math.sin(deg(b));
+          const k = 4 + dodatnaMesta((e) => roundHalfUp(Math.sin(deg(a)), 4 + e) / roundHalfUp(Math.sin(deg(b)), 4 + e), nn, 2);
           return {
             text: `Pri poskusu žarek pade iz zraka v neznano prozorno snov pod vpadnim kotom ${a}°, lomni kot pa izmerimo $${tx(b)}$°. Kolikšen je lomni količnik snovi? Zaokroži na dve decimalki.`,
             answer: withMistakes(num(nn, null, 2), [[1 / nn, "Ulomek si obrnil: v optično gostejši snovi je lomni kot manjši, zato je $n > 1$."], [a / b, "Lomni količnik je razmerje sinusov, ne kotov."]]),
             hint: "Iz lomnega zakona izrazi $n$.",
             data: { given: [`\\alpha = ${a}^\\circ`, `\\beta = ${tx(b)}^\\circ`], find: ["n"] },
             formula: "n = \\dfrac{\\sin\\alpha}{\\sin\\beta}",
-            solution: `$n = \\dfrac{\\sin ${a}^\\circ}{\\sin ${tx(b)}^\\circ} = \\dfrac{${tx(Math.sin(deg(a)), 4)}}{${tx(Math.sin(deg(b)), 4)}}$\n$n ${res(nn, 2)}$`,
+            solution: `$n = \\dfrac{\\sin ${a}^\\circ}{\\sin ${tx(b)}^\\circ} = \\dfrac{${tx(Math.sin(deg(a)), k)}}{${tx(Math.sin(deg(b)), k)}}$\n$n ${res(nn, 2)}$`,
           };
         }
         if (v === 3) {
@@ -1176,19 +1210,20 @@ export const TEK_FIZ = [
             hint: "Pri mejnem kotu je lomni kot v drugi snovi $90^\\circ$; uporabi lomni zakon $n_1 \\sin\\alpha = n_2 \\sin\\beta$.",
             data: { given: [`n_1 = ${tx(n1)}`, `n_2 = ${tx(n2)}`], find: ["\\alpha_m"] },
             formula: "n_1 \\sin\\alpha_m = n_2 \\sin 90^\\circ",
-            solution: `$\\sin\\alpha_m = \\dfrac{n_2}{n_1} = \\dfrac{${tx(n2)}}{${tx(n1)}} = ${tx(n2 / n1, 4)}$\n$\\alpha_m ${res(c, 1, "^\\circ")}$`,
+            solution: `$\\sin\\alpha_m = \\dfrac{n_2}{n_1} = \\dfrac{${tx(n2)}}{${tx(n1)}} = ${tx(n2 / n1, mestaZa(n2 / n1, 4, (x) => toDeg(Math.asin(x)), 1))}$\n$\\alpha_m ${res(c, 1, "^\\circ")}$`,
           };
         }
         if (v === 1) {
           const f = r.pick([5, 8, 10, 12, 15, 20]), a = f + r.pick([2, 4, 5, 6, 10, 15, 20]), y = r.pick([1, 1.5, 2, 3, 4, 5]);
           const b = (a * f) / (a - f), y2 = (y * b) / a;
+          const k = mestaZa(b, 2, (x) => (y * x) / a, 2);
           return {
             text: `Predmet, visok $${tx(y)}$ cm, stoji ${a} cm pred zbiralno lečo z goriščno razdaljo ${f} cm. Kako visoka je ostra slika na zaslonu? Zaokroži na dve decimalki.`,
             answer: withMistakes(num(y2, "cm", 2), [[(y * a) / b, "Povečava je $b/a$ (slika proti predmetu), ne $a/b$."], [b, "To je razdalja slike od leče; iščemo velikost slike."]]),
             hint: "Najprej z enačbo leče izračunaj oddaljenost slike $b$, nato povečavo $b/a$.",
             data: { given: [dat("y", tx(y), "cm"), dat("a", a, "cm"), dat("f", f, "cm")], find: ["y'"] },
             formula: ["\\dfrac{1}{f} = \\dfrac{1}{a} + \\dfrac{1}{b}", "\\dfrac{y'}{y} = \\dfrac{b}{a}"],
-            solution: `$b = \\dfrac{a f}{a - f} = \\dfrac{${a} \\cdot ${f}}{${a - f}} ${res(b, 2, "cm")}$\n$y' = y \\cdot \\dfrac{b}{a} = ${tx(y)} \\cdot \\dfrac{${tx(b, 2)}}{${a}} ${res(y2, 2, "cm")}$`,
+            solution: `$b = \\dfrac{a f}{a - f} = \\dfrac{${a} \\cdot ${f}}{${a - f}} ${res(b, k, "cm")}$\n$y' = y \\cdot \\dfrac{b}{a} = ${tx(y)} \\cdot \\dfrac{${tx(b, k)}}{${a}} ${res(y2, 2, "cm")}$`,
           };
         }
         if (v === 2) {
@@ -1196,13 +1231,14 @@ export const TEK_FIZ = [
           const [a1, n1, a2, n2] = r.pick(pairs);
           const al = r.int(15, 75);
           const b = toDeg(Math.asin((n1 * Math.sin(deg(al))) / n2));
+          const k = 4 + dodatnaMesta((e) => [Math.sin(deg(al)), roundHalfUp(Math.sin(deg(al)), 4 + e)].map((x) => toDeg(Math.asin(roundHalfUp((n1 * x) / n2, 4 + e)))), b, 1);
           return {
             text: `Žarek prehaja iz ${a1} (lomni količnik $${tx(n1)}$) v ${a2} (lomni količnik $${tx(n2)}$); vpadni kot je ${al}°. Kolikšen je lomni kot? Zaokroži na eno decimalko.`,
             answer: withMistakes(num(b, "°", 1, DEG), [[toDeg(Math.asin(Math.sin(deg(al)) / n2)), "Žarek ne prihaja iz zraka: upoštevaj tudi $n_1$."], [(al * n1) / n2, "Lomni zakon velja za sinuse kotov, ne za kote."]]),
             hint: "Uporabi splošni lomni zakon z obema lomnima količnikoma.",
             data: { given: [`n_1 = ${tx(n1)}`, `n_2 = ${tx(n2)}`, `\\alpha = ${al}^\\circ`], find: ["\\beta"] },
             formula: "n_1 \\sin\\alpha = n_2 \\sin\\beta",
-            solution: `$\\sin\\beta = \\dfrac{n_1 \\sin\\alpha}{n_2} = \\dfrac{${tx(n1)} \\cdot ${tx(Math.sin(deg(al)), 4)}}{${tx(n2)}} = ${tx((n1 * Math.sin(deg(al))) / n2, 4)}$\n$\\beta ${res(b, 1, "^\\circ")}$`,
+            solution: `$\\sin\\beta = \\dfrac{n_1 \\sin\\alpha}{n_2} = \\dfrac{${tx(n1)} \\cdot ${tx(Math.sin(deg(al)), k)}}{${tx(n2)}} = ${tx((n1 * Math.sin(deg(al))) / n2, k)}$\n$\\beta ${res(b, 1, "^\\circ")}$`,
           };
         }
         if (v === 3) {
@@ -1219,13 +1255,14 @@ export const TEK_FIZ = [
         }
         const d = r.pick([2, 4, 5, 8, 10, 12, 20]);
         const t = (d * 1e-3 * n) / 3e8 / 1e-12;
+        const k = mestaZa(3 / n, 3, (x) => (d * 10) / x, 1);
         return {
           text: `Koliko časa potrebuje svetloba, da pravokotno preide ploščo iz ${mn}, debelo ${d} mm (lomni količnik $${tx(n)}$)? Hitrost svetlobe v vakuumu je $3 \\cdot 10^8$ m/s. Rezultat zapiši v pikosekundah (1 ps = $10^{-12}$ s) in zaokroži na eno decimalko.`,
           answer: withMistakes(num(t, "ps", 1), [[t / n, "V snovi je svetloba počasnejša: upoštevaj lomni količnik."], [t / (n * n), "Hitrost v snovi je $c/n$, zato je čas $n$-krat daljši, ne krajši."]]),
           hint: "Najprej izračunaj hitrost svetlobe v snovi, nato čas $t = d / v$.",
           data: { given: [dat("d", d, "mm"), `n = ${tx(n)}`, "c = 3 \\cdot 10^8\\ \\mathrm{m/s}"], find: ["t"] },
           formula: ["v = \\dfrac{c}{n}", "t = \\dfrac{d}{v}"],
-          solution: `$v = \\dfrac{3 \\cdot 10^8}{${tx(n)}} ${res(3e8 / n / 1e8, 3, "")} \\cdot 10^8\\ \\mathrm{m/s}$\n$t = \\dfrac{${tx(d / 1000)}\\ \\mathrm{m}}{${tx(3 / n, 3)} \\cdot 10^8\\ \\mathrm{m/s}} ${res(t, 1, "ps")}$`,
+          solution: `$v = \\dfrac{3 \\cdot 10^8}{${tx(n)}} ${res(3 / n, k, "")} \\cdot 10^8\\ \\mathrm{m/s}$\n$t = \\dfrac{${tx(d / 1000)}\\ \\mathrm{m}}{${tx(3 / n, k)} \\cdot 10^8\\ \\mathrm{m/s}} ${res(t, 1, "ps")}$`,
         };
       }
       const v = r.int(0, 4);
@@ -1248,13 +1285,14 @@ export const TEK_FIZ = [
         const h = r.dec(0.5, 5, 1);
         const hp = h / nn;
         const ask = kind === 0 ? hp : h - hp;
+        const k = mestaZa(hp, 3, (x) => (kind === 0 ? x : h - x), 2);
         return {
           text: `Bazen je globok ${Q(h, "m")} in poln ${liq}. ${kind === 0 ? "Kako globok se zdi opazovalcu, ki gleda navpično navzdol?" : "Za koliko se opazovalcu, ki gleda navpično navzdol, zdi plitvejši, kot je v resnici?"} Zaokroži na dve decimalki.`,
           answer: withMistakes(num(ask, "m", 2), [[h * nn, "Dno se zdi bližje, ne dlje: deli z lomnim količnikom."], kind === 0 ? [h - hp, "Izračunal si razliko globin; iščemo navidezno globino."] : [hp, "To je navidezna globina; iščemo razliko med pravo in navidezno."]]),
           hint: "Za majhne kote je $\\tan \\approx \\sin$, zato je navidezna globina $h' = h/n$.",
           data: { given: [dat("h", tx(h), "m"), `n = ${tx(nn)}`], find: [kind === 0 ? "h'" : "\\Delta h"] },
           formula: kind === 0 ? "h' = \\dfrac{h}{n}" : ["h' = \\dfrac{h}{n}", "\\Delta h = h - h'"],
-          solution: `Za majhne kote je $\\dfrac{h'}{h} \\approx \\dfrac{\\sin\\beta}{\\sin\\alpha} = \\dfrac{1}{n}$\n$h' = \\dfrac{${tx(h)}}{${tx(nn)}} ${res(hp, 3, "m")}$${kind === 2 ? `\n$\\Delta h = ${tx(h)} - ${tx(hp, 3)} ${res(h - hp, 2, "m")}$` : ""}`,
+          solution: `Za majhne kote je $\\dfrac{h'}{h} \\approx \\dfrac{\\sin\\beta}{\\sin\\alpha} = \\dfrac{1}{n}$\n$h' = \\dfrac{${tx(h)}}{${tx(nn)}} ${res(hp, k, "m")}$${kind === 2 ? `\n$\\Delta h = ${tx(h)} - ${tx(hp, k)} ${res(h - hp, 2, "m")}$` : ""}`,
         };
       }
       if (v === 1) {
@@ -1266,19 +1304,20 @@ export const TEK_FIZ = [
           hint: "Zunaj kroga se žarki popolnoma odbijejo. Izračunaj mejni kot, nato iz pravokotnega trikotnika polmer.",
           data: { given: [dat("h", tx(h), "m"), `n = ${tx(nn)}`], find: ["R"] },
           formula: ["\\sin\\alpha_m = \\dfrac{1}{n}", "R = h \\tan\\alpha_m"],
-          solution: `$\\sin\\alpha_m = \\dfrac{1}{${tx(nn)}} = ${tx(1 / nn, 4)}$, $\\alpha_m ${res(toDeg(am), 2, "^\\circ")}$\n$R = h \\tan\\alpha_m = ${tx(h)} \\cdot ${tx(Math.tan(am), 4)} ${res(R, 2, "m")}$`,
+          solution: `$\\sin\\alpha_m = \\dfrac{1}{${tx(nn)}} = ${tx(1 / nn, 4)}$, $\\alpha_m ${res(toDeg(am), 2, "^\\circ")}$\n$R = h \\tan\\alpha_m = ${tx(h)} \\cdot ${tx(Math.tan(am), mestaZa(Math.tan(am), 4, (x) => h * x, 2))} ${res(R, 2, "m")}$`,
         };
       }
       if (v === 2) {
         const L = r.pick([60, 80, 90, 100, 120, 150]), k = r.pick([2, 3, 4, 5]);
         const a = L / (k + 1), b = (k * L) / (k + 1), f = (a * b) / L;
+        const mest = 2 + dodatnaMesta((e) => [b, k * roundHalfUp(a, 2 + e)].map((x) => (roundHalfUp(a, 2 + e) * roundHalfUp(x, 2 + e)) / L), f, 1);
         return {
           text: `Zaslon je od predmeta oddaljen ${L} cm. Med njiju postavimo zbiralno lečo tako, da na zaslonu nastane ostra ${k}-krat povečana slika. Kolikšna je goriščna razdalja leče? Zaokroži na eno decimalko.`,
           answer: withMistakes(num(f, "cm", 1), [[a, "To je oddaljenost predmeta od leče, ne goriščna razdalja."], [L / k, "Povečava je razmerje $b/a$, vsota $a + b$ pa je razdalja do zaslona."], [L / 4, "$f = L/4$ velja le, ko je slika enako velika kot predmet."]]),
           hint: "Velja $a + b = L$ in $b = k a$. Iz tega izračunaj $a$ in $b$, nato uporabi enačbo leče.",
           data: { given: [dat("L", L, "cm"), `k = ${k}`], find: ["f"] },
           formula: ["a + b = L", "\\dfrac{b}{a} = k", "\\dfrac{1}{f} = \\dfrac{1}{a} + \\dfrac{1}{b}"],
-          solution: `$a + ${k}a = ${L}$, torej $a = \\dfrac{${L}}{${k + 1}} ${res(a, 2, "cm")}$\n$b = ${k} a ${res(b, 2, "cm")}$\n$f = \\dfrac{a b}{a + b} = \\dfrac{${tx(a, 2)} \\cdot ${tx(b, 2)}}{${L}} ${res(f, 1, "cm")}$`,
+          solution: `$a + ${k}a = ${L}$, torej $a = \\dfrac{${L}}{${k + 1}} ${res(a, mest, "cm")}$\n$b = ${k} a ${res(b, mest, "cm")}$\n$f = \\dfrac{a b}{a + b} = \\dfrac{${tx(a, mest)} \\cdot ${tx(b, mest)}}{${L}} ${res(f, 1, "cm")}$`,
         };
       }
       if (v === 3) {
@@ -1286,24 +1325,26 @@ export const TEK_FIZ = [
         const be = Math.asin(Math.sin(deg(al)) / np);
         const s = (d * Math.sin(deg(al) - be)) / Math.cos(be);
         const x = d * (Math.tan(deg(al)) - Math.tan(be));
+        const k = 2 + dodatnaMesta((e) => roundHalfUp(d / Math.cos(be), 3 + e) * Math.sin(deg(al - roundHalfUp(toDeg(be), 2 + e))), s, 2);
         return {
           text: `Žarek pade iz zraka pod vpadnim kotom ${al}° na planparalelno stekleno ploščo, debelo ${d} mm (lomni količnik $${tx(np)}$). Za koliko je izstopni žarek vzporedno premaknjen glede na vpadnega (pravokotna razdalja med njima)? Zaokroži na dve decimalki.`,
           answer: withMistakes(num(s, "mm", 2), [[x, "To je premik vzdolž ploskve plošče; pravokotna razdalja med žarkoma je $x \\cos\\alpha$."], [d * Math.sin(deg(al) - be), "Pot žarka v plošči je $d / \\cos\\beta$, ne $d$."]]),
           hint: "Izračunaj lomni kot in pot žarka v plošči $d/\\cos\\beta$; premik je ta pot krat $\\sin(\\alpha - \\beta)$.",
           data: { given: [dat("d", d, "mm"), `\\alpha = ${al}^\\circ`, `n = ${tx(np)}`], find: ["s"] },
           formula: ["\\sin\\alpha = n \\sin\\beta", "s = \\dfrac{d \\sin(\\alpha - \\beta)}{\\cos\\beta}"],
-          solution: `$\\sin\\beta = \\dfrac{\\sin ${al}^\\circ}{${tx(np)}} = ${tx(Math.sin(deg(al)) / np, 4)}$, $\\beta ${res(toDeg(be), 2, "^\\circ")}$\nPot v plošči: $\\dfrac{${d}}{\\cos\\beta} ${res(d / Math.cos(be), 3, "mm")}$\n$s = ${tx(d / Math.cos(be), 3)} \\cdot \\sin(${al}^\\circ - ${tx(toDeg(be), 2)}^\\circ) ${res(s, 2, "mm")}$`,
+          solution: `$\\sin\\beta = \\dfrac{\\sin ${al}^\\circ}{${tx(np)}} = ${tx(Math.sin(deg(al)) / np, 4)}$, $\\beta ${res(toDeg(be), k, "^\\circ")}$\nPot v plošči: $\\dfrac{${d}}{\\cos\\beta} ${res(d / Math.cos(be), k + 1, "mm")}$\n$s = ${tx(d / Math.cos(be), k + 1)} \\cdot \\sin(${al}^\\circ - ${tx(toDeg(be), k)}^\\circ) ${res(s, 2, "mm")}$`,
         };
       }
       const phi = r.pick([30, 45, 60]), np = r.pick([1.5, 1.52, 1.62, 1.33, 1.46]);
-      const dmin = 2 * toDeg(Math.asin(np * Math.sin(deg(phi / 2)))) - phi;
+      const vpad = toDeg(Math.asin(np * Math.sin(deg(phi / 2)))), dmin = 2 * vpad - phi;
+      const k = mestaZa(vpad, 2, (x) => 2 * x - phi, 1);
       return {
         text: `Prizma z lomnim kotom ${phi}° je iz snovi z lomnim količnikom $${tx(np)}$. Žarek gre skozi prizmo simetrično (pri najmanjšem odklonu). Kolikšen je najmanjši kot odklona? Zaokroži na eno decimalko.`,
         answer: withMistakes(num(dmin, "°", 1, DEG), [[(np - 1) * phi, "Približek $(n-1)\\varphi$ velja le za tanke prizme; tu računaj natančno."], [toDeg(Math.asin(np * Math.sin(deg(phi / 2)))), "To je vpadni kot; odklon je $2\\alpha - \\varphi$."]]),
         hint: "Pri simetričnem prehodu je lomni kot v prizmi $\\varphi/2$. Izračunaj vpadni kot, nato odklon $\\delta = 2\\alpha - \\varphi$.",
         data: { given: [`\\varphi = ${phi}^\\circ`, `n = ${tx(np)}`], find: ["\\delta_{min}"] },
         formula: ["\\sin\\alpha = n \\sin\\dfrac{\\varphi}{2}", "\\delta_{min} = 2\\alpha - \\varphi"],
-        solution: `Lomni kot v prizmi: $\\beta = ${phi / 2}^\\circ$\n$\\sin\\alpha = ${tx(np)} \\cdot \\sin ${phi / 2}^\\circ = ${tx(np * Math.sin(deg(phi / 2)), 4)}$, $\\alpha ${res(toDeg(Math.asin(np * Math.sin(deg(phi / 2)))), 2, "^\\circ")}$\n$\\delta_{min} = 2\\alpha - ${phi}^\\circ ${res(dmin, 1, "^\\circ")}$`,
+        solution: `Lomni kot v prizmi: $\\beta = ${phi / 2}^\\circ$\n$\\sin\\alpha = ${tx(np)} \\cdot \\sin ${phi / 2}^\\circ = ${tx(np * Math.sin(deg(phi / 2)), 4)}$, $\\alpha ${res(vpad, k, "^\\circ")}$\n$\\delta_{min} = 2\\alpha - ${phi}^\\circ = 2 \\cdot ${tx(vpad, k)}^\\circ - ${phi}^\\circ ${res(dmin, 1, "^\\circ")}$`,
       };
     },
   },
@@ -1414,13 +1455,14 @@ export const TEK_FIZ = [
       const c = r.pick(cases)();
       if (Math.abs(c.x2 - c.x1) < 1e-9) return null;
       const k = c.x2 / c.x1, y2 = c.y1 * k ** c.e;
+      const mest = 4 + dodatnaMesta((e) => [k, roundHalfUp(k, 4 + e)].map((x) => c.y1 * roundHalfUp(x ** c.e, 4 + e)), y2, c.d);
       return {
         text: c.text,
         answer: withMistakes(num(y2, c.unit, c.d, c.unit === "let" ? { unitAlternatives: ["leta", "leti", "leto", "a"] } : {}), [[c.y1 * k, c.lin], [c.y1 * k ** -c.e, "Eksponent ima napačen predznak: preveri, ali količina z večjim vzrokom raste ali pada."], Math.abs(c.e) < 1 ? [c.y1 * k ** (2 * c.e), `Pozabil si na koren: eksponent je $${tx(c.e)}$, ne $${tx(2 * c.e)}$.`] : [NaN, ""]]),
         hint: "Ostale količine so enake, zato se pri razmerju okrajšajo. Izračunaj razmerje vzrokov in ga potenciraj z eksponentom.",
         data: { given: c.given, find: [c.find] },
         formula: c.f,
-        solution: `Razmerje: $\\dfrac{${c.given[2].split(" = ")[1]}}{${c.given[0].split(" = ")[1]}} ${res(k, 4)}$\nFaktor: $${tx(k, 4)}^{${tx(c.e)}} ${res(k ** c.e, 4)}$\n$${c.find} = ${tx(c.y1)} \\cdot ${tx(k ** c.e, 4)} ${res(y2, c.d, c.unit === "let" ? "\\text{let}" : c.unit)}$`,
+        solution: `Razmerje: $\\dfrac{${c.given[2].split(" = ")[1]}}{${c.given[0].split(" = ")[1]}} ${res(k, mest)}$\nFaktor: $${tx(k, mest)}^{${tx(c.e)}} ${res(k ** c.e, mest)}$\n$${c.find} = ${tx(c.y1)} \\cdot ${tx(k ** c.e, mest)} ${res(y2, c.d, c.unit === "let" ? "\\text{let}" : c.unit)}$`,
       };
     },
   },

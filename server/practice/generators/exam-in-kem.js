@@ -4,6 +4,7 @@
 // iz VSEPR (H = ½(V + M − C + A)), vezni red iz zaporedja MO, nesparjeni elektroni iz števila d-elektronov,
 // vrstni redi iz tabel NCERT. Možnosti in razlage napak so navadno besedilo (Unicode), brez $…$.
 import { en, numM as numM0, task, choiceWhy, bi, roundToL } from "./exam-util.js";
+import { mestaZa } from "../mesta.js";
 import { gcd } from "../check.js";
 
 // numM brez šuma plavajoče vejice (22.400000000000002 → 22.4).
@@ -2902,7 +2903,7 @@ export const EXAM_IN_KEM = [
         const tC = { 17.54: 20, 23.76: 25, 31.82: 30 }[p0];
         const n1 = W / 18,
           n2 = w / M;
-        const p = (p0 * n1) / (n1 + n2);
+        const p = (p0 * n1) / (n1 + n2), x1 = en(n1 / (n1 + n2), mestaZa(n1 / (n1 + n2), 4, (x) => x * p0, 2));
         return task({
           text: L(
             `${en(w)} g of ${sEn} (M = ${M} g/mol, non-volatile) is dissolved in ${W} g of water at ${tC} °C, where the vapour pressure of pure water is ${en(p0)} mm Hg. Find the vapour pressure of the solution in mm Hg. (H₂O = 18 g/mol)${roundToL(2, lang)}`,
@@ -2916,8 +2917,8 @@ export const EXAM_IN_KEM = [
           hint: L("Raoult's law: p = x₁·p°, with x₁ the mole fraction of water.", "राउल्ट नियम: p = x₁·p°, जहाँ x₁ जल का मोल अंश है।"),
           formula: "p = x_1 p^\\circ = \\dfrac{n_1}{n_1 + n_2} p^\\circ",
           solution: L(
-            `$n_1 = ${W}/18 = ${en(n1, 4)}\\ \\mathrm{mol}$, $n_2 = ${en(w)}/${M} = ${en(n2, 4)}\\ \\mathrm{mol}$\n$x_1 = \\dfrac{${en(n1, 4)}}{${en(n1 + n2, 4)}} = ${en(n1 / (n1 + n2), 4)}$\n$p = ${en(n1 / (n1 + n2), 4)} \\cdot ${en(p0)} \\approx ${en(p, 2)}\\ \\mathrm{mm\\,Hg}$`,
-            `$n_1 = ${W}/18 = ${en(n1, 4)}\\ \\mathrm{mol}$, $n_2 = ${en(w)}/${M} = ${en(n2, 4)}\\ \\mathrm{mol}$\n$x_1 = \\dfrac{${en(n1, 4)}}{${en(n1 + n2, 4)}} = ${en(n1 / (n1 + n2), 4)}$ (जल का मोल अंश)\n$p = ${en(n1 / (n1 + n2), 4)} \\cdot ${en(p0)} \\approx ${en(p, 2)}\\ \\mathrm{mm\\,Hg}$`,
+            `$n_1 = ${W}/18 = ${en(n1, 4)}\\ \\mathrm{mol}$, $n_2 = ${en(w)}/${M} = ${en(n2, 4)}\\ \\mathrm{mol}$\n$x_1 = \\dfrac{${en(n1, 4)}}{${en(n1 + n2, 4)}} = ${x1}$\n$p = ${x1} \\cdot ${en(p0)} \\approx ${en(p, 2)}\\ \\mathrm{mm\\,Hg}$`,
+            `$n_1 = ${W}/18 = ${en(n1, 4)}\\ \\mathrm{mol}$, $n_2 = ${en(w)}/${M} = ${en(n2, 4)}\\ \\mathrm{mol}$\n$x_1 = \\dfrac{${en(n1, 4)}}{${en(n1 + n2, 4)}} = ${x1}$ (जल का मोल अंश)\n$p = ${x1} \\cdot ${en(p0)} \\approx ${en(p, 2)}\\ \\mathrm{mm\\,Hg}$`,
           ),
         });
       }
@@ -2945,8 +2946,8 @@ export const EXAM_IN_KEM = [
           hint: L("Start from ΔTf = Kf·m with m = (w/M)/(W/1000) and solve for M.", "ΔTf = Kf·m से शुरू कीजिए, जहाँ m = (w/M)/(W/1000), और M के लिए हल कीजिए।"),
           formula: "M = \\dfrac{K_f \\cdot w \\cdot 1000}{\\Delta T_f \\cdot W}",
           solution: L(
-            `$M = \\dfrac{${en(Kf)} \\cdot ${en(w)} \\cdot 1000}{${en(dT)} \\cdot ${W}}$\n$M \\approx ${en(M, 1)} \\approx ${en(M, 0)}\\ \\mathrm{g/mol}$`,
-            `$M = \\dfrac{${en(Kf)} \\cdot ${en(w)} \\cdot 1000}{${en(dT)} \\cdot ${W}}$\n$M \\approx ${en(M, 1)} \\approx ${en(M, 0)}\\ \\mathrm{g/mol}$ (मोलर द्रव्यमान)`,
+            `$M = \\dfrac{${en(Kf)} \\cdot ${en(w)} \\cdot 1000}{${en(dT)} \\cdot ${W}}$\n$M \\approx ${en(M, mestaZa(M, 1, (x) => x, 0))} \\approx ${en(M, 0)}\\ \\mathrm{g/mol}$`,
+            `$M = \\dfrac{${en(Kf)} \\cdot ${en(w)} \\cdot 1000}{${en(dT)} \\cdot ${W}}$\n$M \\approx ${en(M, mestaZa(M, 1, (x) => x, 0))} \\approx ${en(M, 0)}\\ \\mathrm{g/mol}$ (मोलर द्रव्यमान)`,
           ),
         });
       }
@@ -3263,7 +3264,7 @@ export const EXAM_IN_KEM = [
         // Volumen plina pri STP iz toka in časa.
         const h2 = r.int(0, 1) === 1;
         const per = h2 ? 2 : 4;
-        const Vml = (neQ / per) * 22400;
+        const Vml = (neQ / per) * 22400, k = mestaZa(neQ / per, 6, (x) => x * 22400, 1);
         const g = h2 ? ["hydrogen", "हाइड्रोजन", "H_2", "cathode", "कैथोड"] : ["oxygen", "ऑक्सीजन", "O_2", "anode", "ऐनोड"];
         return task({
           text: L(
@@ -3279,14 +3280,14 @@ export const EXAM_IN_KEM = [
           hint: L("Find the charge Q = I·t (t in s), the moles of electrons Q/F, then use the half-equation.", "आवेश Q = I·t (t सेकंड में), इलेक्ट्रॉनों के मोल Q/F ज्ञात कीजिए, फिर अर्ध-समीकरण का उपयोग कीजिए।"),
           formula: `V = \\dfrac{I t}{${per} F} \\cdot 22400`,
           solution: L(
-            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$\n$n(e^-) = ${en(Q)} / 96500 = ${en(neQ, 5)}\\ \\mathrm{mol}$\n$\\mathrm{${h2 ? "2H^+ + 2e^- \\rightarrow H_2" : "4OH^- \\rightarrow 2H_2O + O_2 + 4e^-"}}$, so $n(\\mathrm{${g[2]}}) = n(e^-)/${per}$\n$V = ${en(neQ / per, 6)} \\cdot 22400 \\approx ${en(Vml, 1)}\\ \\mathrm{mL}$`,
-            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$ (आवेश)\n$n(e^-) = ${en(Q)} / 96500 = ${en(neQ, 5)}\\ \\mathrm{mol}$\n$\\mathrm{${h2 ? "2H^+ + 2e^- \\rightarrow H_2" : "4OH^- \\rightarrow 2H_2O + O_2 + 4e^-"}}$, अतः $n(\\mathrm{${g[2]}}) = n(e^-)/${per}$\n$V = ${en(neQ / per, 6)} \\cdot 22400 \\approx ${en(Vml, 1)}\\ \\mathrm{mL}$`,
+            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$\n$n(e^-) = ${en(Q)} / 96500 = ${en(neQ, k - 1)}\\ \\mathrm{mol}$\n$\\mathrm{${h2 ? "2H^+ + 2e^- \\rightarrow H_2" : "4OH^- \\rightarrow 2H_2O + O_2 + 4e^-"}}$, so $n(\\mathrm{${g[2]}}) = n(e^-)/${per}$\n$V = ${en(neQ / per, k)} \\cdot 22400 \\approx ${en(Vml, 1)}\\ \\mathrm{mL}$`,
+            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$ (आवेश)\n$n(e^-) = ${en(Q)} / 96500 = ${en(neQ, k - 1)}\\ \\mathrm{mol}$\n$\\mathrm{${h2 ? "2H^+ + 2e^- \\rightarrow H_2" : "4OH^- \\rightarrow 2H_2O + O_2 + 4e^-"}}$, अतः $n(\\mathrm{${g[2]}}) = n(e^-)/${per}$\n$V = ${en(neQ / per, k)} \\cdot 22400 \\approx ${en(Vml, 1)}\\ \\mathrm{mL}$`,
           ),
         });
       }
       // Masa izločenega bakra ali čas za izločitev (obratna naloga).
       const rev = r.int(0, 1) === 1;
-      const mCu = (neQ / 2) * 63.5;
+      const mCu = (neQ / 2) * 63.5, nCu = en(neQ / 2, mestaZa(neQ / 2, 6, (x) => x * 63.5, 3));
       if (!rev) {
         return task({
           text: L(
@@ -3301,8 +3302,8 @@ export const EXAM_IN_KEM = [
           hint: L("Charge Q = I·t with t in seconds; Cu²⁺ + 2e⁻ → Cu.", "आवेश Q = I·t (t सेकंड में); Cu²⁺ + 2e⁻ → Cu।"),
           formula: "m = \\dfrac{I t}{2F} \\cdot M",
           solution: L(
-            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$\n$n(\\mathrm{Cu}) = \\dfrac{${en(Q)}}{2 \\cdot 96500} = ${en(neQ / 2, 6)}\\ \\mathrm{mol}$\n$m = ${en(neQ / 2, 6)} \\cdot 63.5 \\approx ${en(mCu, 3)}\\ \\mathrm{g}$`,
-            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$ (आवेश)\n$n(\\mathrm{Cu}) = \\dfrac{${en(Q)}}{2 \\cdot 96500} = ${en(neQ / 2, 6)}\\ \\mathrm{mol}$\n$m = ${en(neQ / 2, 6)} \\cdot 63.5 \\approx ${en(mCu, 3)}\\ \\mathrm{g}$`,
+            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$\n$n(\\mathrm{Cu}) = \\dfrac{${en(Q)}}{2 \\cdot 96500} = ${nCu}\\ \\mathrm{mol}$\n$m = ${nCu} \\cdot 63.5 \\approx ${en(mCu, 3)}\\ \\mathrm{g}$`,
+            `$Q = ${en(I)} \\cdot ${tm * 60} = ${en(Q)}\\ \\mathrm{C}$ (आवेश)\n$n(\\mathrm{Cu}) = \\dfrac{${en(Q)}}{2 \\cdot 96500} = ${nCu}\\ \\mathrm{mol}$\n$m = ${nCu} \\cdot 63.5 \\approx ${en(mCu, 3)}\\ \\mathrm{g}$`,
           ),
         });
       }

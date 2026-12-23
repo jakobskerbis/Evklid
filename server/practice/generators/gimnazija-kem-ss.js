@@ -3,6 +3,7 @@
 // Na 22,99, Cl 35,45 ...); molske mase snovi so vsota, zaokrožena na dve decimalki, in so navedene v besedilu.
 // Vse naloge s pH veljajo pri 25 °C (pH + pOH = 14).
 import { NAMES, g } from "../rng.js";
+import { mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, wrapGens } from "./matura-util.js";
@@ -419,6 +420,7 @@ function stehiometrija(level, r) {
     const theo = ((mA / MA) * P.nu * MP) / A.nu;
     const mD = roundHalfUp((theo * r.int(60, 95)) / 100, 2);
     const eta = (mD / theo) * 100;
+    const mest = mestaZa(theo, 2, (x) => (mD / x) * 100, 1);
     const who = name(r);
     return task(
       `${R.ctx}: $${R.tex}$. ${who} je iz $${q(tx(mA), "g")}$ ${SP_GEN[A.f]}${R.re.length > 1 ? ` in prebitka ${SP_GEN[R.re[1].f]}` : ""} ${g(who, "dobil", "dobila")} $${q(tx(mD, 2), "g")}$ ${SP_GEN[P.f]}. Kolikšen je izkoristek reakcije? ${Mtxt(A.f)}, ${Mtxt(P.f)}. Rezultat v odstotkih zaokroži ${ROUND[1]}.`,
@@ -430,8 +432,8 @@ function stehiometrija(level, r) {
       [
         `$${nT(A)} = \\dfrac{${q(tx(mA), "g")}}{${q(Mtx(A.f), "g/mol")}} ${res(mA / MA, 4, "mol")}$`,
         `$${nT(P)} = ${nT(A)} \\cdot ${ratioTex(P, A)} ${res((mA / MA) * P.nu / A.nu, 4, "mol")}$`,
-        `$m_{teor} = ${nT(P)} \\cdot M ${res(theo, 2, "g")}$`,
-        `$\\eta = \\dfrac{${tx(mD, 2)}\\ \\mathrm{g}}{${tx(roundHalfUp(theo, 2), 2)}\\ \\mathrm{g}} \\cdot 100\\ \\% ${res(eta, 1, "\\%").replace("\\mathrm{\\%}", "\\%")}$`,
+        `$m_{teor} = ${nT(P)} \\cdot M ${res(theo, mest, "g")}$`,
+        `$\\eta = \\dfrac{${tx(mD, 2)}\\ \\mathrm{g}}{${tx(roundHalfUp(theo, mest), mest)}\\ \\mathrm{g}} \\cdot 100\\ \\% ${res(eta, 1, "\\%").replace("\\mathrm{\\%}", "\\%")}$`,
       ],
     );
   }
@@ -448,10 +450,11 @@ function stehiometrija(level, r) {
   const n2 = m2 / M2;
   const [L, E, nL, nE, ML, ME, mE] = n1 / A1.nu <= n2 / A2.nu ? [A1, A2, n1, n2, M1, M2, m2] : [A2, A1, n2, n1, M2, M1, m1];
   const xi = nL / L.nu;
+  const k = v === 0 ? 4 : mestaZa(xi * E.nu, 4, (x) => mE - x * ME, 2);
   const head = `${R.ctx}: $${R.tex}$. Za reakcijo imamo $${q(tx(m1), "g")}$ ${SP_GEN[A1.f]} in $${q(tx(m2), "g")}$ ${SP_GEN[A2.f]}.`;
   const sol = [
     `$${nT(A1)} = \\dfrac{${q(tx(m1), "g")}}{${q(Mtx(A1.f), "g/mol")}} ${res(n1, 4, "mol")}$, $${nT(A2)} = \\dfrac{${q(tx(m2), "g")}}{${q(Mtx(A2.f), "g/mol")}} ${res(n2, 4, "mol")}$`,
-    `Za $${nT(L)} ${res(nL, 4, "mol")}$ bi potrebovali $${nT(E)} = ${nT(L)} \\cdot ${ratioTex(E, L)} ${res(xi * E.nu, 4, "mol")}$; imamo je $${tx(roundHalfUp(nE, 4), 4)}\\ \\mathrm{mol}$, zato je $${sp(E.f)}$ v prebitku, $${sp(L.f)}$ pa omejitveni reaktant.`,
+    `Za $${nT(L)} ${res(nL, 4, "mol")}$ bi potrebovali $${nT(E)} = ${nT(L)} \\cdot ${ratioTex(E, L)} ${res(xi * E.nu, k, "mol")}$; imamo je $${tx(roundHalfUp(nE, 4), 4)}\\ \\mathrm{mol}$, zato je $${sp(E.f)}$ v prebitku, $${sp(L.f)}$ pa omejitveni reaktant.`,
   ];
   const given = [`m(${sp(A1.f)}) = ${q(tx(m1), "g")}`, `m(${sp(A2.f)}) = ${q(tx(m2), "g")}`, Mdat(A1.f), Mdat(A2.f)];
   if (v === 0) {
@@ -471,6 +474,7 @@ function stehiometrija(level, r) {
   }
   const used = xi * E.nu * ME;
   const left = mE - used;
+  const mest = mestaZa(used, 2, (x) => mE - x, 2);
   return task(
     `${head} Koliko gramov reaktanta v prebitku ostane po reakciji? ${Mtxt(A1.f)}, ${Mtxt(A2.f)}. ${zaokr(2)}`,
     ans(left, 2, "g", [[used, "To je masa, ki je zreagirala; vprašanje je, koliko je ostane."], [mE - nL * ME, "Pri porabi reaktanta v prebitku upoštevaj razmerje koeficientov."]], [mE - (roundHalfUp(nL, 3) / L.nu) * E.nu * ME, mE - (roundHalfUp(nL, 4) / L.nu) * E.nu * ME]),
@@ -478,7 +482,7 @@ function stehiometrija(level, r) {
     given,
     ["m_{ostane}"],
     ["n = \\dfrac{m}{M}", `\\dfrac{${nT(E)}}{${nT(L)}} = ${ratioTex(E, L)}`, "m_{ostane} = m_{začetna} - m_{porabljena}"],
-    [...sol, `$m_{porabljena}(${sp(E.f)}) = ${tx(roundHalfUp(xi * E.nu, 4), 4)}\\ \\mathrm{mol} \\cdot ${q(Mtx(E.f), "g/mol")} ${res(used, 2, "g")}$`, `$m_{ostane} = ${q(tx(mE), "g")} - ${q(tx(roundHalfUp(used, 2), 2), "g")} ${res(left, 2, "g")}$`],
+    [...sol, `$m_{porabljena}(${sp(E.f)}) = ${tx(roundHalfUp(xi * E.nu, k), k)}\\ \\mathrm{mol} \\cdot ${q(Mtx(E.f), "g/mol")} ${res(used, mest, "g")}$`, `$m_{ostane} = ${q(tx(mE), "g")} - ${q(tx(roundHalfUp(used, mest), mest), "g")} ${res(left, 2, "g")}$`],
   );
 }
 
@@ -849,6 +853,7 @@ function ph(level, r) {
     const ex = Math.abs(na - nb);
     const cex = ex / Vt;
     const pH = acid ? -lg(cex) : 14 + lg(cex);
+    const k = mestaZa(cex, 5, (x) => (acid ? -lg(x) : 14 + lg(x)), 2);
     return task(
       `Zmešamo $${q(Va, "mL")}$ ${agen} ($${sp(af)}$, $c = ${q(tx(ca), "mol/L")}$) in $${q(Vb, "mL")}$ raztopine ${bgen} ($${sp(bf)}$, $c = ${q(tx(cb), "mol/L")}$). Kolikšen je pH zmesi pri $25\\ {}^\\circ\\mathrm{C}$? Prostornini se seštejeta. ${zaokr(2)}`,
       ans(pH, 2, null, [[acid ? -lg(ex / Va) : 14 + lg(ex / Vb), "Prebitek se razporedi po celotni prostornini zmesi."], [acid ? 14 + lg(cex) : -lg(cex), acid ? "V prebitku je kislina, zato je zmes kisla." : "To je pOH; v prebitku je baza, pH dobiš iz pH + pOH = 14."], [acid ? -lg(ca) : 14 + lg(cb), "Upoštevaj, da se del kisline in baze nevtralizira."]]),
@@ -860,8 +865,8 @@ function ph(level, r) {
         `$n(\\mathrm{H_3O^+}) = ${q(tx(ca), "mol/L")} \\cdot ${q(Va, "mL")} = ${q(tx(roundHalfUp(na, 4)), "mmol")}$`,
         `$n(\\mathrm{OH^-}) = ${q(tx(cb), "mol/L")} \\cdot ${q(Vb, "mL")} = ${q(tx(roundHalfUp(nb, 4)), "mmol")}$`,
         `V prebitku je ${acid ? "$\\mathrm{H_3O^+}$" : "$\\mathrm{OH^-}$"}: $${q(tx(roundHalfUp(ex, 4)), "mmol")}$ v $${q(Vt, "mL")}$`,
-        `$[${acid ? "\\mathrm{H_3O^+}" : "\\mathrm{OH^-}"}] = \\dfrac{${tx(roundHalfUp(ex, 4))}\\ \\mathrm{mmol}}{${q(Vt, "mL")}} ${res(cex, 5, "mol/L")}$`,
-        acid ? `$\\mathrm{pH} = -\\log(${tx(roundHalfUp(cex, 5))}) ${res(pH, 2)}$` : `$\\mathrm{pOH} = -\\log(${tx(roundHalfUp(cex, 5))}) ${res(-lg(cex), 2)}$, $\\mathrm{pH} = 14 - \\mathrm{pOH} ${res(pH, 2)}$`,
+        `$[${acid ? "\\mathrm{H_3O^+}" : "\\mathrm{OH^-}"}] = \\dfrac{${tx(roundHalfUp(ex, 4))}\\ \\mathrm{mmol}}{${q(Vt, "mL")}} ${res(cex, k, "mol/L")}$`,
+        acid ? `$\\mathrm{pH} = -\\log(${tx(roundHalfUp(cex, k), k)}) ${res(pH, 2)}$` : `$\\mathrm{pOH} = -\\log(${tx(roundHalfUp(cex, k), k)}) ${res(-lg(cex), 2)}$, $\\mathrm{pH} = 14 - \\mathrm{pOH} ${res(pH, 2)}$`,
       ],
     );
   }

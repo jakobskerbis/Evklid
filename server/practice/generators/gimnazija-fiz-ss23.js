@@ -2,6 +2,7 @@
 // Merila: docs/kakovost.md §2. Vsak rezultat je izračunan v kodi iz istih (zaokroženih) števil,
 // ki jih dijak vidi v besedilu. Slog sledi dodatne-fiz-ss.js.
 import { NAMES } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { wrapGens } from "./matura-util.js";
@@ -98,6 +99,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           const askNu = r.next() < 0.4;
           if (askNu) {
             const nu = 1 / t0;
+            const mest = mestaZa(2 * Math.PI * rr, 3, (x) => v / x, 3);
             return T(
               `${O.what} kroži po krožnici s polmerom $${qty(tx(rr), "m")}$ z obodno hitrostjo $${qty(tx(v), "m/s")}$. Kolikšna je frekvenca kroženja? Zaokroži na tri decimalke.`,
               num(nu, "Hz", 3, [M(t0, "To je obhodni čas; frekvenca je njegova obratna vrednost."), M(v / rr, "Hitrost deli z obsegom krožnice $2\\pi r$, ne s polmerom.")], { unitAlternatives: ["s^-1", "1/s", "/s"] }),
@@ -105,9 +107,10 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
               [dat("r", tx(rr), "m"), dat("v", tx(v), "m/s")],
               ["\\nu"],
               ["v = 2\\pi r \\nu", "\\nu = \\dfrac{v}{2\\pi r}"],
-              [`$2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, 3, "m")}$`, `$\\nu = \\dfrac{v}{2\\pi r} = \\dfrac{${tx(v)}}{${tx(2 * Math.PI * rr, 3)}}\\ \\mathrm{s^{-1}} ${res(nu, 3, "Hz")}$`],
+              [`$2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, mest, "m")}$`, `$\\nu = \\dfrac{v}{2\\pi r} = \\dfrac{${tx(v)}}{${tx(2 * Math.PI * rr, mest)}}\\ \\mathrm{s^{-1}} ${res(nu, 3, "Hz")}$`],
             );
           }
+          const mest = mestaZa(2 * Math.PI * rr, 3, (x) => x / v, 2);
           return T(
             `${O.what} kroži po krožnici s polmerom $${qty(tx(rr), "m")}$ z obodno hitrostjo $${qty(tx(v), "m/s")}$. Koliko časa traja en obhod? Zaokroži na dve decimalki.`,
             num(t0, "s", 2, [M(rr / v, "V enem obhodu telo prepotuje obseg $2\\pi r$, ne polmera."), M((Math.PI * rr) / v, "Obseg krožnice je $2\\pi r$."), M(v / (2 * Math.PI * rr), "To je frekvenca; obhodni čas je njena obratna vrednost.")]),
@@ -115,7 +118,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [dat("r", tx(rr), "m"), dat("v", tx(v), "m/s")],
             ["t_0"],
             ["v = \\dfrac{2\\pi r}{t_0}", "t_0 = \\dfrac{2\\pi r}{v}"],
-            [`$2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, 3, "m")}$`, `$t_0 = \\dfrac{2\\pi r}{v} = \\dfrac{${tx(2 * Math.PI * rr, 3)}}{${tx(v)}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`],
+            [`$2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, mest, "m")}$`, `$t_0 = \\dfrac{2\\pi r}{v} = \\dfrac{${tx(2 * Math.PI * rr, mest)}}{${tx(v)}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`],
           );
         }
         const q = r.int(0, 2);
@@ -227,6 +230,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           }
           const m = r.int(40, 80);
           const F = m * a;
+          const k = mestaZa(v, 3, (x) => (m * x * x) / rr, 0);
           return T(
             `${intro} S kolikšno silo stena pritiska na ${n === "Žan" ? "Žana" : n.endsWith("a") ? n.slice(0, -1) + "o" : n + "a"}, ki ima maso $${m}\\ \\mathrm{kg}$? Zaokroži na celo število.`,
             num(F, "N", 0, [M(m * GZ, "To je teža; stena daje centripetalno silo $m v^2/r$."), M(m * v, "To je gibalna količina; sila je $m v^2 / r$."), M((m * v * v) / (2 * rr), "Formula za centripetalno silo nima faktorja ½.")]),
@@ -234,7 +238,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [dat("r", tx(rr), "m"), dat("t_0", tx(t0), "s"), dat("m", m, "kg")],
             ["F"],
             ["v = \\dfrac{2\\pi r}{t_0}", "F_r = \\dfrac{m v^2}{r}"],
-            [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res(v, 3, "m/s")}$`, `$F_r = \\dfrac{m v^2}{r} = \\dfrac{${m} \\cdot (${tx(v, 3)})^2}{${tx(rr)}}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
+            [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res(v, k, "m/s")}$`, `$F_r = \\dfrac{m v^2}{r} = \\dfrac{${m} \\cdot (${tx(v, k)})^2}{${tx(rr)}}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
           );
         }
         // Najmanjša hitrost na vrhu navpične krožnice: teža sama da centripetalno silo.
@@ -270,6 +274,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const rr = r.dec(4, 9, 1);
         const t0 = 2 * Math.PI * Math.sqrt(rr / (GZ * Math.tan(rad(a))));
         const ar = GZ * Math.tan(rad(a));
+        const k = mestaZa(ar, 3, (x) => 2 * Math.PI * Math.sqrt(rr / x), 2);
         return T(
           `Na verižnem vrtiljaku sedeži krožijo po vodoravni krožnici s polmerom $${qty(tx(rr), "m")}$, verige pa so odklonjene za $${a}^\\circ$ od navpičnice. Kolikšen je obhodni čas vrtiljaka? Zaokroži na dve decimalki.`,
           num(t0, "s", 2, [M(2 * Math.PI * Math.sqrt(rr / (GZ * Math.sin(rad(a)))), "Razmerje vodoravne in navpične komponente sile verige je $\\tan\\alpha$, ne $\\sin\\alpha$."), M(2 * Math.PI * Math.sqrt((rr * Math.tan(rad(a))) / GZ), "Iz $\\tan\\alpha = a_r / g$ sledi $a_r = g \\tan\\alpha$, ne $g / \\tan\\alpha$."), M(Math.sqrt(rr / ar), "Iz $a_r = 4\\pi^2 r / t_0^2$ ne pozabi faktorja $2\\pi$.")]),
@@ -277,7 +282,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           [dat("r", tx(rr), "m"), `\\alpha = ${a}^\\circ`, K.g],
           ["t_0"],
           ["\\tan\\alpha = \\dfrac{a_r}{g}", "a_r = \\dfrac{4\\pi^2 r}{t_0^2}"],
-          [`$F\\cos\\alpha = m g,\\ F\\sin\\alpha = m a_r \\Rightarrow a_r = g\\tan\\alpha$`, `$a_r = ${G_TEX} \\cdot \\tan ${a}^\\circ\\ \\mathrm{m/s^2} ${res(ar, 3, "m/s^2")}$`, `$t_0 = 2\\pi\\sqrt{\\dfrac{r}{a_r}} = 2\\pi\\sqrt{\\dfrac{${tx(rr)}}{${tx(ar, 3)}}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`],
+          [`$F\\cos\\alpha = m g,\\ F\\sin\\alpha = m a_r \\Rightarrow a_r = g\\tan\\alpha$`, `$a_r = ${G_TEX} \\cdot \\tan ${a}^\\circ\\ \\mathrm{m/s^2} ${res(ar, k, "m/s^2")}$`, `$t_0 = 2\\pi\\sqrt{\\dfrac{r}{a_r}} = 2\\pi\\sqrt{\\dfrac{${tx(rr)}}{${tx(ar, k)}}}\\ \\mathrm{s} ${res(t0, 2, "s")}$`],
         );
       }
       if (kind === 1) {
@@ -302,6 +307,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
       const l = r.dec(1.8, 3.5, 1);
       const v = r.dec(2, 5, 1);
       const F = m * (GZ + (v * v) / l);
+      const mest = mestaZa((v * v) / l, 3, (x) => m * (GZ + x), 0);
       return T(
         `${n} z maso $${m}\\ \\mathrm{kg}$ se guga na gugalnici z verigama dolžine $${qty(tx(l), "m")}$. V najnižji točki ima hitrost $${qty(tx(v), "m/s")}$. S kolikšno skupno silo vlečeta verigi? Maso sedeža zanemari. Zaokroži na celo število.`,
         num(F, "N", 0, [M((m * v * v) / l, "Verigi morata poleg centripetalne sile uravnovesiti še težo."), M(m * GZ, "To je le teža; v najnižji točki je potrebna še centripetalna sila."), M(m * GZ - (m * v * v) / l, "Rezultanta sil kaže proti središču, torej navzgor: sila verig je večja od teže.")]),
@@ -309,7 +315,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         [dat("m", m, "kg"), dat("l", tx(l), "m"), dat("v", tx(v), "m/s"), K.g],
         ["F"],
         ["F - m g = \\dfrac{m v^2}{l}", "F = m\\left(g + \\dfrac{v^2}{l}\\right)"],
-        [`$F - m g = \\dfrac{m v^2}{l}$`, `$\\dfrac{v^2}{l} = \\dfrac{(${tx(v)})^2}{${tx(l)}}\\ \\mathrm{m/s^2} ${res((v * v) / l, 3, "m/s^2")}$`, `$F = ${m} \\cdot (${G_TEX} + ${tx((v * v) / l, 3)})\\ \\mathrm{N} ${res(F, 0, "N")}$`],
+        [`$F - m g = \\dfrac{m v^2}{l}$`, `$\\dfrac{v^2}{l} = \\dfrac{(${tx(v)})^2}{${tx(l)}}\\ \\mathrm{m/s^2} ${res((v * v) / l, mest, "m/s^2")}$`, `$F = ${m} \\cdot (${G_TEX} + ${tx((v * v) / l, mest)})\\ \\mathrm{N} ${res(F, 0, "N")}$`],
       );
     },
   },
@@ -428,7 +434,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [cel("t_1", t1), dat("p_1", tx(p1), "bar"), dat("p_2", tx(pm), "bar")],
             ["t_2"],
             ["\\dfrac{p_1}{T_1} = \\dfrac{p_2}{T_2}", "T = t + 273\\ \\mathrm{K}"],
-            [`$T_1 = ${KT(t1)}\\ \\mathrm{K}$`, `$T_2 = T_1 \\cdot \\dfrac{p_2}{p_1} = ${KT(t1)} \\cdot \\dfrac{${tx(pm)}}{${tx(p1)}}\\ \\mathrm{K} ${res(T2, 1, "K")}$`, `$t_2 = T_2 - 273 ${eq(t2, 0)} ${tx(t2, 0)}\\ ^\\circ\\mathrm{C}$`],
+            [`$T_1 = ${KT(t1)}\\ \\mathrm{K}$`, `$T_2 = T_1 \\cdot \\dfrac{p_2}{p_1} = ${KT(t1)} \\cdot \\dfrac{${tx(pm)}}{${tx(p1)}}\\ \\mathrm{K} ${res(T2, mestaZa(T2, 1, (x) => x - 273, 0), "K")}$`, `$t_2 = T_2 - 273 ${eq(t2, 0)} ${tx(t2, 0)}\\ ^\\circ\\mathrm{C}$`],
           );
         }
         if (kind === 1) {
@@ -627,7 +633,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [dat("R_1", R1, "\\Omega"), dat("R_2", R2, "\\Omega"), dat("R_3", R3, "\\Omega"), dat("U", U, "V")],
             ["I"],
             ["R_{23} = \\dfrac{R_2 R_3}{R_2 + R_3}", "R = R_1 + R_{23}", "I = \\dfrac{U}{R}"],
-            [`$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}}\\ \\Omega ${res(R23, 2, "\\Omega")}$`, `$R = R_1 + R_{23} ${res(Rn, 2, "\\Omega")}$`, `$I = \\dfrac{U}{R} = \\dfrac{${U}}{${tx(Rn, 2)}}\\ \\mathrm{A} ${res(I, 3, "A")}$`],
+            [`$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}}\\ \\Omega ${res(R23, 2, "\\Omega")}$`, `$R = R_1 + R_{23} ${res(Rn, 2, "\\Omega")}$`, `$I = \\dfrac{U}{R} = \\dfrac{${U}}{${R1} + \\frac{${R2} \\cdot ${R3}}{${R2 + R3}}}\\ \\mathrm{A} ${res(I, 3, "A")}$`],
           );
         }
         if (kind === 1) {
@@ -676,6 +682,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const askP = r.next() < 0.5;
         const I3 = U23 / R3;
         const P2 = (U23 * U23) / R2;
+        const e = dodatnaMesta((i) => (askP ? roundHalfUp(U23, 3 + i) ** 2 / R2 : roundHalfUp(U23, 3 + i) / R3), askP ? P2 : I3, 3);
         return T(
           `Upornik $R_1 = ${R1}\\ \\Omega$ je zaporedno vezan z vzporedno vezanima upornikoma $R_2 = ${R2}\\ \\Omega$ in $R_3 = ${R3}\\ \\Omega$; vezje je priključeno na $${U}\\ \\mathrm{V}$. ${askP ? "Kolikšna moč se troši na uporniku $R_2$? Rezultat v W" : "Kolikšen tok teče skozi upornik $R_3$? Rezultat v A"} zaokroži na tri decimalke.`,
           askP
@@ -686,10 +693,10 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           [askP ? "P_2" : "I_3"],
           ["R = R_1 + \\dfrac{R_2 R_3}{R_2 + R_3}", "U_{23} = U - I R_1", askP ? "P_2 = \\dfrac{U_{23}^2}{R_2}" : "I_3 = \\dfrac{U_{23}}{R_3}"],
           [
-            `$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}}\\ \\Omega ${res(R23, 3, "\\Omega")}$, $R = ${R1} + ${tx(R23, 3)}\\ \\Omega ${res(R1 + R23, 3, "\\Omega")}$`,
-            `$I = \\dfrac{U}{R} = \\dfrac{${U}}{${tx(R1 + R23, 3)}}\\ \\mathrm{A} ${res(I, 4, "A")}$`,
-            `$U_{23} = U - I R_1 = ${U} - ${tx(I, 4)} \\cdot ${R1}\\ \\mathrm{V} ${res(U23, 3, "V")}$`,
-            askP ? `$P_2 = \\dfrac{U_{23}^2}{R_2} = \\dfrac{(${tx(U23, 3)})^2}{${R2}}\\ \\mathrm{W} ${res(P2, 3, "W")}$` : `$I_3 = \\dfrac{U_{23}}{R_3} = \\dfrac{${tx(U23, 3)}}{${R3}}\\ \\mathrm{A} ${res(I3, 3, "A")}$`,
+            `$R_{23} = \\dfrac{${R2} \\cdot ${R3}}{${R2} + ${R3}}\\ \\Omega ${res(R23, 3 + e, "\\Omega")}$, $R = ${R1} + ${tx(R23, 3 + e)}\\ \\Omega ${res(R1 + R23, 3 + e, "\\Omega")}$`,
+            `$I = \\dfrac{U}{R} = \\dfrac{${U}}{${tx(R1 + R23, 3 + e)}}\\ \\mathrm{A} ${res(I, 4 + e, "A")}$`,
+            `$U_{23} = U - I R_1 = ${U} - ${tx(I, 4 + e)} \\cdot ${R1}\\ \\mathrm{V} ${res(U23, 3 + e, "V")}$`,
+            askP ? `$P_2 = \\dfrac{U_{23}^2}{R_2} = \\dfrac{(${tx(U23, 3 + e)})^2}{${R2}}\\ \\mathrm{W} ${res(P2, 3, "W")}$` : `$I_3 = \\dfrac{U_{23}}{R_3} = \\dfrac{${tx(U23, 3 + e)}}{${R3}}\\ \\mathrm{A} ${res(I3, 3, "A")}$`,
           ],
         );
       }
@@ -717,6 +724,8 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
       const Rb = 52900 / Pb;
       const I = 230 / (Ra + Rb);
       const P = I * I * Ra;
+      // moč iz izpisanega toka in upora: tok na več mest, če štiri decimalke ne dajo pravega rezultata
+      const mest = mestaZa(I, 4, (x) => x * x * roundHalfUp(Ra, 1), 1);
       return T(
         `Žarnici z oznakama $${Pa}\\ \\mathrm{W}$ in $${Pb}\\ \\mathrm{W}$ (obe za $230\\ \\mathrm{V}$) vežemo zaporedno na napetost $230\\ \\mathrm{V}$. Kolikšna je moč žarnice z oznako $${Pa}\\ \\mathrm{W}$? Upor žarnic naj bo stalen. Zaokroži na eno decimalko.`,
         num(P, "W", 1, [M(Pa, "Nazivno moč ima žarnica le pri polni napetosti 230 V; tu si napetost deli z drugo."), M((Pa * Pb) / (Pa + Pb), "To je skupna moč obeh žarnic, ne moč ene."), M(I * I * Rb, "To je moč druge žarnice.")]),
@@ -724,7 +733,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         [dat("P_1", Pa, "W"), dat("P_2", Pb, "W"), dat("U", 230, "V")],
         ["P_1'"],
         ["R = \\dfrac{U^2}{P}", "I = \\dfrac{U}{R_1 + R_2}", "P = I^2 R"],
-        [`$R_1 = \\dfrac{230^2}{${Pa}}\\ \\Omega ${res(Ra, 1, "\\Omega")},\\ R_2 = \\dfrac{230^2}{${Pb}}\\ \\Omega ${res(Rb, 1, "\\Omega")}$`, `$I = \\dfrac{230}{${tx(Ra, 1)} + ${tx(Rb, 1)}}\\ \\mathrm{A} ${res(I, 4, "A")}$`, `$P_1' = I^2 R_1 = (${tx(I, 4)})^2 \\cdot ${tx(Ra, 1)}\\ \\mathrm{W} ${res(P, 1, "W")}$`],
+        [`$R_1 = \\dfrac{230^2}{${Pa}}\\ \\Omega ${res(Ra, 1, "\\Omega")},\\ R_2 = \\dfrac{230^2}{${Pb}}\\ \\Omega ${res(Rb, 1, "\\Omega")}$`, `$I = \\dfrac{230}{${tx(Ra, 1)} + ${tx(Rb, 1)}}\\ \\mathrm{A} ${res(I, mest, "A")}$`, `$P_1' = I^2 R_1 = (${tx(I, mest)})^2 \\cdot ${tx(Ra, 1)}\\ \\mathrm{W} ${res(P, 1, "W")}$`],
       );
     },
   },
@@ -807,6 +816,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           const askA = r.next() < 0.5;
           const v0 = om * (x0 / 100);
           const a0 = om * om * (x0 / 100);
+          const k = mestaZa(om, 3, (x) => (askA ? x * x : x) * (x0 / 100), 2);
           const what = r.pick(["Utež na vzmeti", "Karoserija avtomobila na vzmeteh", "Plovec na vodi"]);
           return T(
             `${what} harmonično niha z nihajnim časom $${qty(tx(t0), "s")}$ in amplitudo $${x0}\\ \\mathrm{cm}$. Kolikšna je ${askA ? "največja velikost pospeška" : "največja hitrost"}? Zaokroži na dve decimalki.`,
@@ -817,7 +827,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
             [dat("t_0", tx(t0), "s"), dat("x_0", x0, "cm")],
             [askA ? "a_0" : "v_0"],
             ["\\omega = \\dfrac{2\\pi}{t_0}", askA ? "a_0 = \\omega^2 x_0" : "v_0 = \\omega x_0"],
-            [`$\\omega = \\dfrac{2\\pi}{${tx(t0)}\\ \\mathrm{s}} ${res(om, 3, "s^{-1}")}$, $x_0 = ${qty(tx(x0 / 100), "m")}$`, askA ? `$a_0 = \\omega^2 x_0 = (${tx(om, 3)})^2 \\cdot ${tx(x0 / 100)}\\ \\mathrm{m/s^2} ${res(a0, 2, "m/s^2")}$` : `$v_0 = \\omega x_0 = ${tx(om, 3)} \\cdot ${tx(x0 / 100)}\\ \\mathrm{m/s} ${res(v0, 2, "m/s")}$`],
+            [`$\\omega = \\dfrac{2\\pi}{${tx(t0)}\\ \\mathrm{s}} ${res(om, k, "s^{-1}")}$, $x_0 = ${qty(tx(x0 / 100), "m")}$`, askA ? `$a_0 = \\omega^2 x_0 = (${tx(om, k)})^2 \\cdot ${tx(x0 / 100)}\\ \\mathrm{m/s^2} ${res(a0, 2, "m/s^2")}$` : `$v_0 = \\omega x_0 = ${tx(om, k)} \\cdot ${tx(x0 / 100)}\\ \\mathrm{m/s} ${res(v0, 2, "m/s")}$`],
           );
         }
         if (kind === 1) {
@@ -858,6 +868,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
         const dl = r.dec(0.1, 0.5, 2);
         const ratio = Math.sqrt(lcm / (lcm + dl / 10));
         const lost = 86400 * (1 - ratio);
+        const k = mestaZa(ratio, 7, (x) => 86400 * (1 - x), 1);
         return T(
           `Stenska ura z nihalom gre točno, ko je nihalo dolgo $${qty(tx(lcm), "cm")}$. Poleti se nihalo zaradi toplote podaljša za $${qty(tx(dl), "mm")}$. Koliko sekund ura zaostane v enem dnevu? Zaokroži na eno decimalko.`,
           num(lost, "s", 1, [M((86400 * dl) / 10 / lcm, "Nihajni čas je sorazmeren s korenom dolžine, ne z dolžino."), M(86400 * (1 - Math.sqrt(lcm / (lcm + dl))), "Podaljšek pretvori iz mm v cm."), M(24 * (1 - ratio) * 60, "En dan ima 86 400 s.")]),
@@ -865,7 +876,7 @@ export const GIMNAZIJA_FIZ_SS23 = wrapGens([
           [dat("l", tx(lcm), "cm"), dat("\\Delta l", tx(dl), "mm")],
           ["\\Delta t"],
           ["t_0 = 2\\pi\\sqrt{\\dfrac{l}{g}}", "\\Delta t = 86\\,400\\ \\mathrm{s} \\cdot \\left(1 - \\dfrac{t_0}{t_0'}\\right)"],
-          [`$l' = ${tx(lcm)}\\ \\mathrm{cm} + ${tx(dl / 10, 3)}\\ \\mathrm{cm} = ${qty(tx(lcm + dl / 10, 3), "cm")}$`, `$\\dfrac{t_0}{t_0'} = \\sqrt{\\dfrac{l}{l'}} = \\sqrt{\\dfrac{${tx(lcm)}}{${tx(lcm + dl / 10, 3)}}} ${eq(ratio, 7)} ${tx(ratio, 7)}$`, "V dnevu nihalo naredi $86\\,400\\ \\mathrm{s} / t_0'$ nihajev, ura pa pokaže $86\\,400\\ \\mathrm{s} \\cdot t_0 / t_0'$.", `$\\Delta t = 86\\,400\\ \\mathrm{s} \\cdot (1 - ${tx(ratio, 7)}) ${res(lost, 1, "s")}$`],
+          [`$l' = ${tx(lcm)}\\ \\mathrm{cm} + ${tx(dl / 10, 3)}\\ \\mathrm{cm} = ${qty(tx(lcm + dl / 10, 3), "cm")}$`, `$\\dfrac{t_0}{t_0'} = \\sqrt{\\dfrac{l}{l'}} = \\sqrt{\\dfrac{${tx(lcm)}}{${tx(lcm + dl / 10, 3)}}} ${eq(ratio, k)} ${tx(ratio, k)}$`, "V dnevu nihalo naredi $86\\,400\\ \\mathrm{s} / t_0'$ nihajev, ura pa pokaže $86\\,400\\ \\mathrm{s} \\cdot t_0 / t_0'$.", `$\\Delta t = 86\\,400\\ \\mathrm{s} \\cdot (1 - ${tx(ratio, k)}) ${res(lost, 1, "s")}$`],
         );
       }
       if (kind === 1) {

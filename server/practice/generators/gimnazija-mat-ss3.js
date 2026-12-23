@@ -2,7 +2,8 @@
 // Prvi tip je v dodatne-mat-ss34.js (dod-mat-ss34-*); tu so modeli iz življenja, obratne naloge,
 // pojmovna izbira in večkoračne naloge. Merila: docs/kakovost.md §2. Vsi rezultati so izračunani
 // v kodi iz istih (zaokroženih) števil, ki jih vidi dijak. Koti: stopinje (°) ali radiani, kot piše.
-import { g } from "../rng.js";
+import { g, verbOf } from "../rng.js";
+import { mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, fr, sg, pickAns, name, wrapGens } from "./matura-util.js";
@@ -283,7 +284,7 @@ const trig = {
         hint: usesSin2 ? "Uporabi $\\sin 2x = 2\\sin x\\cos x$, vse prenesi na eno stran in izpostavi skupni faktor. Ne deli z izrazom, ki je lahko 0." : "Izrazi $\\cos 2x$ z eno samo kotno funkcijo in reši kvadratno enačbo.",
         data: { given: [e.eq], find: [ask === "count" ? "\\text{število rešitev}" : ask === "sum" ? "\\text{vsota rešitev}" : "x_{\\max}"] },
         formula: usesSin2 ? ["\\sin 2x = 2\\sin x\\cos x", "A \\cdot B = 0 \\iff A = 0 \\lor B = 0"] : ["\\cos 2x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x"],
-        solution: `${e.steps.join("\n")}\n$${e.Aeq}$: $x = ${e.A.map((x) => `${x}^\\circ`).join(",\\ ")}$\n$${e.Beq}$: $x = ${e.B.map((x) => `${x}^\\circ`).join(",\\ ")}$\n${ask === "count" ? `Skupaj $${all.length}$ rešitve.` : ask === "sum" ? `Vsota: $${all.join(" + ")} = ${sum(all)}$` : `Največja rešitev: $${Math.max(...all)}^\\circ$`}`,
+        solution: `${e.steps.join("\n")}\n$${e.Aeq}$: $x = ${e.A.map((x) => `${x}^\\circ`).join(",\\ ")}$\n$${e.Beq}$: $x = ${e.B.map((x) => `${x}^\\circ`).join(",\\ ")}$\n${ask === "count" ? `Skupaj $${all.length}$ ${verbOf(all.length, "rešitev", "rešitvi", "rešitve", "rešitev")}.` : ask === "sum" ? `Vsota: $${all.join(" + ")} = ${sum(all)}$` : `Največja rešitev: $${Math.max(...all)}^\\circ$`}`,
       };
     }
     if (t === 1) {
@@ -511,6 +512,7 @@ const sinkos = {
       const sa = (2 * Sv) / (b * c);
       if (sa >= 1) return null;
       const al = asinD(sa);
+      const k = mestaZa(sa, 4, (x) => asinD(x), 1);
       const ctx = r.pick(["Trikotna njiva", "Trikotno parkirišče", "Trikotna trata"]);
       return {
         text: `${ctx} ima ploščino $${tx(Sv)}\\ \\mathrm{m^2}$. Stranici ob oglišču $A$ merita $b = ${b}\\ \\mathrm{m}$ in $c = ${c}\\ \\mathrm{m}$, kot $\\alpha$ med njima je oster. Kolikšen je $\\alpha$ v stopinjah? Zaokroži na eno decimalko.`,
@@ -522,7 +524,7 @@ const sinkos = {
         hint: "V obrazec za ploščino vstavi znane količine in izrazi $\\sin\\alpha$.",
         data: { given: [`S = ${tx(Sv)}\\ \\mathrm{m^2}`, `b = ${b}\\ \\mathrm{m}`, `c = ${c}\\ \\mathrm{m}`], find: ["\\alpha"] },
         formula: ["S = \\dfrac{1}{2}bc\\sin\\alpha", "\\sin\\alpha = \\dfrac{2S}{bc}"],
-        solution: `$\\sin\\alpha = \\dfrac{2 \\cdot ${tx(Sv)}}{${b} \\cdot ${c}} \\approx ${tx(sa, 4)}$\nKot je oster: $\\alpha = \\arcsin(${tx(sa, 4)})$\n$\\alpha \\approx ${deg(al)}$`,
+        solution: `$\\sin\\alpha = \\dfrac{2 \\cdot ${tx(Sv)}}{${b} \\cdot ${c}} \\approx ${tx(sa, k)}$\nKot je oster: $\\alpha = \\arcsin(${tx(sa, k)})$\n$\\alpha \\approx ${deg(al)}$`,
       };
     }
     // ---------- raven 3 ----------
@@ -1192,7 +1194,7 @@ const racio = {
           hint: `Reši ${strict ? "neenačbo" : "enačbo"} $c(x) ${strict ? "<" : "="} ${tx(c0, 2)}$; pomnoži z $x > 0$.`,
           data: { given: [`F = ${F}\\ \\text{€}`, `v = ${tx(v, 2)}\\ \\text{€}`, `c = ${tx(c0, 2)}\\ \\text{€}`], find: ["x"] },
           formula: ["c(x) = \\dfrac{F + vx}{x} = \\dfrac{F}{x} + v", "x = \\dfrac{F}{c - v}"],
-          solution: `$${F} + ${tx(v, 2)}x ${strict ? "<" : "="} ${tx(c0, 2)}x$\n$${F} ${strict ? "<" : "="} ${tx(c0 - v, 2)}x$\n$x ${strict ? ">" : "="} \\dfrac{${F}}{${tx(c0 - v, 2)}} = ${tx(xx)}$\n${strict ? `Najmanjše celo število, večje od $${tx(xx)}$: $${ans}$` : `$x = ${ans}$ izdelkov`}`,
+          solution: `$${F} + ${tx(v, 2)}x ${strict ? "<" : "="} ${tx(c0, 2)}x$\n$${F} ${strict ? "<" : "="} ${tx(c0 - v, 2)}x$\n$x ${strict ? ">" : "="} \\dfrac{${F}}{${tx(c0 - v, 2)}} = ${tx(xx)}$\n${strict ? `Najmanjše celo število, večje od $${tx(xx)}$: $${ans}$` : `$x = ${ans}$ ${verbOf(ans, "izdelek", "izdelka", "izdelki", "izdelkov")}`}`,
         };
       }
       if (t === 1) {

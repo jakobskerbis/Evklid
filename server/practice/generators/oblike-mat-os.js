@@ -2,7 +2,7 @@
 // odstotki, koti-trikotnika, potence, kvadratni-koren, telesa, podobnost v mat.js), dobijo poleg obstoječega
 // generatorja še »…-oblike« z drugačnimi nalogami iste teme in ravni: učenec pri vaji ne vidi vedno iste vrste naloge.
 // Račun izvede koda; vsaka rešitev prikaže račun, ki ga preverita lesson-math in SymPy (status generatorjev).
-import { NAMES, g } from "../rng.js";
+import { NAMES, g, verbOf } from "../rng.js";
 import { stevilo, izbira, izberi, tx, eqs, qty, dat, res, deg, EUR } from "./oblike-pomocniki.js";
 
 const PCT = "\\%";
@@ -38,7 +38,7 @@ const ODSTOTKI = {
       const p = r.pick([10, 20, 25, 40, 50, 60, 75].filter((x) => (n * x) % 100 === 0));
       const m = (n * p) / 100;
       return stevilo({
-        text: `V razredu je $${n}$ učencev. Telovadbo je izpustilo $${m}$ učencev. Koliko odstotkov razreda je to?`,
+        text: `V razredu ${verbOf(n, "je", "sta", "so")} $${n}$ ${verbOf(n, "učenec", "učenca", "učenci", "učencev")}. Telovadbo ${verbOf(m, "je izpustil", "sta izpustila", "so izpustili", "je izpustilo")} $${m}$ ${verbOf(m, "učenec", "učenca", "učenci", "učencev")}. Koliko odstotkov razreda je to?`,
         value: p,
         unit: "%",
         mistakes: [
@@ -204,7 +204,7 @@ const KOTI = {
           [(z / s) * 360, "Vsota notranjih kotov trikotnika je 180°, ne 360°."],
           [(z / s) * 100, "To je odstotek vsote, ne kot v stopinjah."],
         ],
-        hint: `Razmerje ima skupaj $${s}$ delov, kar je $180^\\circ$. Najprej izračunaj, koliko stopinj je en del.`,
+        hint: `Razmerje ima skupaj $${s}$ ${verbOf(s, "del", "dela", "dele", "delov")}, kar je $180^\\circ$. Najprej izračunaj, koliko stopinj je en del.`,
         given: [`\\text{razmerje} = ${x} : ${y} : ${z}`],
         find: ["\\gamma"],
         formula: ["\\alpha + \\beta + \\gamma = 180^\\circ", "1\\ \\text{del} = \\dfrac{180^\\circ}{\\text{vsota delov}}"],

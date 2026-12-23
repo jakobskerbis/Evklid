@@ -1,5 +1,7 @@
 // Tekmovalne naloge iz kemije (Preglovo priznanje, kemijska olimpijada), OŠ in SŠ.
 // Vse količine in odgovori so izračunani v kodi; molske mase so vedno navedene v besedilu.
+import { nOf } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { tx, dat, res, korak, num, roundHalfUp, gcd, choiceAns } from "./tek-util.js";
 
 const OS = (slug) => `KEM-TEK-OS/${slug}`;
@@ -218,7 +220,7 @@ export const TEK_KEM = [
           };
         }
         return {
-          text: `Ion elementa ${FT(s)} ima naboj $${q > 0 ? "+" : "-"}${Math.abs(q)}$, ${e} elektronov in ${N} nevtronov. Kolikšno je masno število tega iona?`,
+          text: `Ion elementa ${FT(s)} ima naboj $${q > 0 ? "+" : "-"}${Math.abs(q)}$, ${nOf(e, "elektron", "elektrona", "elektrone", "elektronov")} in ${nOf(N, "nevtron", "nevtrona", "nevtrone", "nevtronov")}. Kolikšno je masno število tega iona?`,
           answer: num(A),
           hint: "Iz števila elektronov in naboja najprej izračunaj število protonov.",
           data: { given: [`e^- = ${e}`, `N = ${N}`], find: ["A"] },
@@ -282,13 +284,14 @@ export const TEK_KEM = [
         const m = r.dec(2, 80, 1);
         const M = molar(f);
         const n = (m / M) * comp[e];
+        const k = mestaZa(m / M, 5, (x) => comp[e] * x, 3);
         return {
           text: `Koliko molov atomov elementa ${FT(e)} je v ${tx(m)} g snovi ${FT(f)}? ${Mx([f])}. ${RND(3)}`,
           answer: num(n, "mol", 3),
           hint: "Najprej izračunaj množino snovi, nato upoštevaj, koliko atomov tega elementa je v eni formulski enoti.",
           data: { given: [dat("m", tx(m), "g"), Md(f)], find: [`n(\\mathrm{${e}})`] },
           formula: ["n = \\dfrac{m}{M}", `n(\\mathrm{${e}}) = ${comp[e]} \\cdot n`],
-          solution: `$n = \\dfrac{${tx(m)}}{${tx(M, 2)}} = ${tx(m / M, 5)}$ mol; v formulski enoti ${comp[e] === 1 ? "je 1 atom" : comp[e] === 2 ? "sta 2 atoma" : comp[e] <= 4 ? `so ${comp[e]} atomi` : `je ${comp[e]} atomov`} ${e}.\n$n(\\mathrm{${e}}) = ${comp[e]} \\cdot ${tx(m / M, 5)} ${res(n, 3, "mol")}$.`,
+          solution: `$n = \\dfrac{${tx(m)}}{${tx(M, 2)}} = ${tx(m / M, k)}$ mol; v formulski enoti ${comp[e] === 1 ? "je 1 atom" : comp[e] === 2 ? "sta 2 atoma" : comp[e] <= 4 ? `so ${comp[e]} atomi` : `je ${comp[e]} atomov`} ${e}.\n$n(\\mathrm{${e}}) = ${comp[e]} \\cdot ${tx(m / M, k)} ${res(n, 3, "mol")}$.`,
         };
       }
       const OX = [["Fe", ["FeO", "Fe2O3", "Fe3O4"]], ["Cu", ["Cu2O", "CuO"]], ["S", ["SO2", "SO3"]], ["N", ["N2O", "NO", "NO2", "N2O3", "N2O5"]], ["P", ["P2O3", "P2O5"]], ["Mn", ["MnO", "MnO2", "Mn2O7"]], ["Cr", ["Cr2O3", "CrO3"]], ["Pb", ["PbO", "PbO2"]]];
@@ -318,27 +321,30 @@ export const TEK_KEM = [
           const [a, b] = r.shuffle(els).slice(0, 2);
           const m = r.dec(2, 50, 1);
           const x = (m / AR[b]) * AR[a];
+          const k = mestaZa(m / AR[b], 4, (n) => n * AR[a], 2);
           return {
             text: `Koliko gramov ${FT(a)} vsebuje enako število atomov kot ${tx(m)} g ${FT(b)}? ${Ax([a, b])}. ${RND(2)}`,
             answer: num(x, "g", 2),
             hint: "Enako število atomov pomeni enako množino snovi (mol).",
             data: { given: [dat(`m(\\mathrm{${b}})`, tx(m), "g"), Ad(a), Ad(b)], find: [`m(\\mathrm{${a}})`] },
             formula: ["n = \\dfrac{m}{M}", `m(\\mathrm{${a}}) = n \\cdot M(\\mathrm{${a}})`],
-            solution: `$n = \\dfrac{${tx(m)}}{${tx(AR[b])}} = ${tx(m / AR[b], 4)}$ mol.\n$m(\\mathrm{${a}}) = ${tx(m / AR[b], 4)} \\cdot ${tx(AR[a])} ${res(x, 2, "g")}$.`,
+            solution: `$n = \\dfrac{${tx(m)}}{${tx(AR[b])}} = ${tx(m / AR[b], k)}$ mol.\n$m(\\mathrm{${a}}) = ${tx(m / AR[b], k)} \\cdot ${tx(AR[a])} ${res(x, 2, "g")}$.`,
           };
         }
         const pool = ["H2O", "CO2", "NH3", "CH4", "O2", "N2", "SO2", "C2H6", "HCl", "Cl2"];
         const [a, b] = r.shuffle(pool).slice(0, 2);
         const m = r.dec(2, 80, 1);
         const ca = Object.values(parseF(a)).reduce((s, x) => s + x, 0), cb = Object.values(parseF(b)).reduce((s, x) => s + x, 0);
-        const x = ((m / molar(b)) * cb * molar(a)) / ca;
+        const nAt = (m / molar(b)) * cb;
+        const x = (nAt * molar(a)) / ca;
+        const k = 4 + dodatnaMesta((e) => [nAt, roundHalfUp(nAt, 4 + e)].map((v) => roundHalfUp(v / ca, 4 + e) * molar(a)), x, 2);
         return {
           text: `Koliko gramov ${FT(a)} vsebuje enako skupno število atomov kot ${tx(m)} g ${FT(b)}? ${Mx([a, b])}. ${RND(2)}`,
           answer: num(x, "g", 2),
           hint: `Ena molekula ${uf(b)} ima ${cb} ${cb === 2 ? "atoma" : cb <= 4 ? "atome" : "atomov"}, ena molekula ${uf(a)} pa ${ca}. Primerjaj množine atomov.`,
           data: { given: [dat(`m(${ft(b)})`, tx(m), "g"), Md(a), Md(b)], find: [`m(${ft(a)})`] },
           formula: ["n_{atomov} = n \\cdot \\text{št. atomov v molekuli}", "m = n \\cdot M"],
-          solution: `Atomov v ${uf(b)}: $${cb} \\cdot \\dfrac{${tx(m)}}{${tx(molar(b), 2)}} = ${tx((m / molar(b)) * cb, 4)}$ mol.\nMolekul ${uf(a)}: $\\dfrac{${tx((m / molar(b)) * cb, 4)}}{${ca}} = ${tx(((m / molar(b)) * cb) / ca, 4)}$ mol, masa $${res(x, 2, "g").replace(/^= /, "= ")}$.`,
+          solution: `Atomov v ${uf(b)}: $${cb} \\cdot \\dfrac{${tx(m)}}{${tx(molar(b), 2)}} = ${tx(nAt, k)}$ mol.\nMolekul ${uf(a)}: $\\dfrac{${tx(nAt, k)}}{${ca}} = ${tx(nAt / ca, k)}$ mol.\n$m(${ft(a)}) = ${tx(nAt / ca, k)} \\cdot ${tx(molar(a), 2)} ${res(x, 2, "g")}$.`,
         };
       }
       const EQ = level === 1
@@ -384,27 +390,30 @@ export const TEK_KEM = [
         const [ca, fa] = r.pick(R.L);
         const [cb, fb] = r.pick(R.R);
         const m = r.dec(2, 120, 1);
-        const x = ((m / molar(fa)) * cb * molar(fb)) / ca;
+        const na = m / molar(fa), nb = (na * cb) / ca;
+        const x = (na * cb * molar(fb)) / ca;
+        const k = 4 + dodatnaMesta((e) => [na, roundHalfUp(na, 4 + e)].map((v) => roundHalfUp((v * cb) / ca, 4 + e) * molar(fb)), x, 2);
         return {
           text: `Poteka reakcija $${eqT(R.L, R.R)}$. Koliko gramov ${FT(fb)} nastane iz ${tx(m)} g ${FT(fa)}? ${Mx([fa, fb])}. ${RND(2)}`,
           answer: num(x, "g", 2),
           hint: "Masa → množina snovi, razmerje koeficientov iz enačbe, množina → masa.",
           data: { given: [dat(`m(${ft(fa)})`, tx(m), "g"), Md(fa), Md(fb)], find: [`m(${ft(fb)})`] },
           formula: ["n = \\dfrac{m}{M}", `n(${ft(fb)}) = \\dfrac{${cb}}{${ca}}\\, n(${ft(fa)})`],
-          solution: `$n(${ft(fa)}) = \\dfrac{${tx(m)}}{${tx(molar(fa), 2)}} = ${tx(m / molar(fa), 4)}$ mol, $n(${ft(fb)}) = \\dfrac{${cb}}{${ca}} \\cdot ${tx(m / molar(fa), 4)} = ${tx(((m / molar(fa)) * cb) / ca, 4)}$ mol.\n$m = ${tx(((m / molar(fa)) * cb) / ca, 4)} \\cdot ${tx(molar(fb), 2)} ${res(x, 2, "g")}$.`,
+          solution: `$n(${ft(fa)}) = \\dfrac{${tx(m)}}{${tx(molar(fa), 2)}} = ${tx(na, k)}$ mol, $n(${ft(fb)}) = \\dfrac{${cb}}{${ca}} \\cdot ${tx(na, k)} = ${tx(nb, k)}$ mol.\n$m = ${tx(nb, k)} \\cdot ${tx(molar(fb), 2)} ${res(x, 2, "g")}$.`,
         };
       }
       if (level === 2) {
         const R = r.pick(TWO.filter((x) => x.L.every(([, f]) => f !== "O2" && f !== "H2" && f !== "CO")) .concat(TWO.slice(0, 2)));
         const L = limiting(r, R);
         const limF = L.lim === 0 ? L.f1 : L.f2, exF = L.lim === 0 ? L.f2 : L.f1;
+        const k = mestaZa(L.xi, 4, (x) => L.cp * x * molar(L.fp), 2);
         return {
           text: `Zmešamo ${tx(L.m1)} g ${FT(L.f1)} in ${tx(L.m2)} g ${FT(L.f2)}, ki reagirata po enačbi $${eqT(R.L, R.R)}$. Koliko gramov ${FT(L.fp)} lahko največ nastane? ${Mx([L.f1, L.f2, L.fp])}. ${RND(2)}`,
           answer: num(L.mp, "g", 2),
           hint: "Najprej ugotovi, kateri reaktant porabimo prej (omejitveni reaktant): primerjaj množini, deljeni s koeficientoma.",
           data: { given: [dat(`m(${ft(L.f1)})`, tx(L.m1), "g"), dat(`m(${ft(L.f2)})`, tx(L.m2), "g"), Md(L.f1), Md(L.f2), Md(L.fp)], find: [`m(${ft(L.fp)})`] },
           formula: ["n = \\dfrac{m}{M}", "\\text{omejitveni reaktant: najmanjši } \\dfrac{n}{\\text{koeficient}}"],
-          solution: `$\\dfrac{n(${ft(L.f1)})}{${L.c1}} = ${tx(L.n1 / L.c1, 4)}$ mol, $\\dfrac{n(${ft(L.f2)})}{${L.c2}} = ${tx(L.n2 / L.c2, 4)}$ mol, zato je omejitveni reaktant ${uf(limF)}, ${uf(exF)} je v prebitku.\n$m(${ft(L.fp)}) = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, 4)} \\cdot ${tx(molar(L.fp), 2)} ${res(L.mp, 2, "g")}$.`,
+          solution: `$\\dfrac{n(${ft(L.f1)})}{${L.c1}} = ${tx(L.n1 / L.c1, k)}$ mol, $\\dfrac{n(${ft(L.f2)})}{${L.c2}} = ${tx(L.n2 / L.c2, k)}$ mol, zato je omejitveni reaktant ${uf(limF)}, ${uf(exF)} je v prebitku.\n$m(${ft(L.fp)}) = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, k)} \\cdot ${tx(molar(L.fp), 2)} ${res(L.mp, 2, "g")}$.`,
         };
       }
       const CARB = [
@@ -417,7 +426,9 @@ export const TEK_KEM = [
       const w0 = r.dec(60, 98, 1) / 100;
       const lossM = C.loss.reduce((s, f) => s + molar(f), 0);
       const dm = roundHalfUp(((m * w0) / molar(C.main)) * C.perMol * lossM, 2);
-      const w = (((dm / lossM / C.perMol) * molar(C.main)) / m) * 100;
+      const nM = dm / lossM / C.perMol, mM = nM * molar(C.main);
+      const w = (mM / m) * 100;
+      const k = 2 + dodatnaMesta((e) => [nM, roundHalfUp(nM, 4 + e)].map((v) => (roundHalfUp(v * molar(C.main), 2 + e) / m) * 100), w, 1);
       const eqTxt = C.f === "NaHCO3" ? eqT([[2, "NaHCO3"]], [[1, "Na2CO3"], [1, "H2O"], [1, "CO2"]]) : eqT([[1, C.f]], [[1, C.f.replace("CO3", "O")], [1, "CO2"]]);
       return {
         text: `Vzorec ${C.name} z maso ${tx(m)} g vsebuje primesi, ki pri segrevanju ne razpadejo. Pri žarjenju poteče reakcija $${eqTxt}$ in plinasti produkti uidejo, zato se masa vzorca zmanjša za ${tx(dm)} g. Kolikšen je masni delež ${FT(C.main)} v vzorcu? ${Mx([C.main, ...C.loss])}. ${RND(1)}`,
@@ -425,7 +436,7 @@ export const TEK_KEM = [
         hint: "Zmanjšanje mase je masa plinov, ki uidejo. Iz nje izračunaj množino razpadle snovi.",
         data: { given: [dat("m_{vzorec}", tx(m), "g"), dat("\\Delta m", tx(dm), "g"), Md(C.main), ...C.loss.map(Md)], find: [`w(${ft(C.main)})`] },
         formula: ["n = \\dfrac{\\Delta m}{M_{plin}}", "w = \\dfrac{m(\\text{snov})}{m_{vzorec}} \\cdot 100\\,\\%"],
-        solution: `${C.perMol === 1 ? `Na mol ${uf(C.main)} uide mol CO₂, to je` : "Na dva mola NaHCO₃ uideta mol vode in mol CO₂, skupaj"} $${tx(lossM, 2)}$ g plinov.\n$n(${ft(C.main)}) = ${C.perMol === 1 ? "" : "2 \\cdot "}\\dfrac{${tx(dm)}}{${tx(lossM, 2)}} = ${tx(dm / lossM / C.perMol, 4)}$ mol, $m = ${tx(((dm / lossM / C.perMol) * molar(C.main)), 2)}$ g.\n$w = \\dfrac{${tx(((dm / lossM / C.perMol) * molar(C.main)), 2)}}{${tx(m)}} \\cdot 100\\,\\% ${res(w, 1, "\\%")}$.`,
+        solution: `${C.perMol === 1 ? `Na mol ${uf(C.main)} uide mol CO₂, to je` : "Na dva mola NaHCO₃ uideta mol vode in mol CO₂, skupaj"} $${tx(lossM, 2)}$ g plinov.\n$n(${ft(C.main)}) = ${C.perMol === 1 ? "" : "2 \\cdot "}\\dfrac{${tx(dm)}}{${tx(lossM, 2)}} = ${tx(nM, k + 2)}$ mol, $m = ${tx(nM, k + 2)} \\cdot ${tx(molar(C.main), 2)} = ${tx(mM, k)}$ g.\n$w = \\dfrac{${tx(mM, k)}}{${tx(m)}} \\cdot 100\\,\\% ${res(w, 1, "\\%")}$.`,
       };
     },
   },
@@ -452,24 +463,26 @@ export const TEK_KEM = [
         if (r.next() < 0.5) {
           const w2 = r.int(1, w1 - 2);
           const x = (m * w1) / w2 - m;
+          const k = mestaZa((m * w1) / w2, 2, (m2) => m2 - m, 1);
           return {
             text: `Koliko gramov vode moramo doliti k ${m} g ${w1}-odstotne raztopine, da dobimo ${w2}-odstotno raztopino? ${RND(1)}`,
             answer: num(x, "g", 1),
             hint: "Masa topljenca se pri redčenju ne spremeni.",
             data: { given: [dat("m_1", m, "g"), `w_1 = ${w1}\\,\\%`, `w_2 = ${w2}\\,\\%`], find: ["m_{voda}"] },
             formula: ["m_1 w_1 = m_2 w_2", "m_{voda} = m_2 - m_1"],
-            solution: `$m_{topljenec} = ${tx((m * w1) / 100)}$ g, $m_2 = \\dfrac{${tx((m * w1) / 100)}}{${tx(w2 / 100)}} = ${tx((m * w1) / w2, 2)}$ g.\n$m_{voda} = ${tx((m * w1) / w2, 2)} - ${m} ${res(x, 1, "g")}$.`,
+            solution: `$m_{topljenec} = ${tx((m * w1) / 100)}$ g, $m_2 = \\dfrac{${tx((m * w1) / 100)}}{${tx(w2 / 100)}} = ${tx((m * w1) / w2, k)}$ g.\n$m_{voda} = ${tx((m * w1) / w2, k)} - ${m} ${res(x, 1, "g")}$.`,
           };
         }
         const w2 = r.int(w1 + 3, Math.min(60, w1 + 30));
         const x = m - (m * w1) / w2;
+        const k = mestaZa((m * w1) / w2, 2, (m2) => m - m2, 1);
         return {
           text: `Koliko gramov vode moramo izpariti iz ${m} g ${w1}-odstotne raztopine, da dobimo ${w2}-odstotno raztopino? ${RND(1)}`,
           answer: num(x, "g", 1),
           hint: "Masa topljenca se pri izparevanju ne spremeni; zmanjša se le masa raztopine.",
           data: { given: [dat("m_1", m, "g"), `w_1 = ${w1}\\,\\%`, `w_2 = ${w2}\\,\\%`], find: ["m_{voda}"] },
           formula: ["m_1 w_1 = m_2 w_2", "m_{voda} = m_1 - m_2"],
-          solution: `$m_{topljenec} = ${tx((m * w1) / 100)}$ g, $m_2 = \\dfrac{${tx((m * w1) / 100)}}{${tx(w2 / 100)}} = ${tx((m * w1) / w2, 2)}$ g.\n$m_{voda} = ${m} - ${tx((m * w1) / w2, 2)} ${res(x, 1, "g")}$.`,
+          solution: `$m_{topljenec} = ${tx((m * w1) / 100)}$ g, $m_2 = \\dfrac{${tx((m * w1) / 100)}}{${tx(w2 / 100)}} = ${tx((m * w1) / w2, k)}$ g.\n$m_{voda} = ${m} - ${tx((m * w1) / w2, k)} ${res(x, 1, "g")}$.`,
         };
       }
       const [hyd, anh, name] = r.pick([["CuSO4·5H2O", "CuSO4", "modre galice"], ["Na2CO3·10H2O", "Na2CO3", "kristalne sode"], ["MgSO4·7H2O", "MgSO4", "grenke soli"], ["FeSO4·7H2O", "FeSO4", "zelene galice"]]);
@@ -513,24 +526,26 @@ export const TEK_KEM = [
       const eq = eqT([[1, af], [qa, bf]], [[1, saltFormula(bf.replace("OH", ""), 1, af.replace(/^H\d?/, ""), qa)], [qa, "H2O"]]);
       if (level === 2) {
         const x = nB * molar(bf);
+        const k = 4 + dodatnaMesta((e) => [nA, roundHalfUp(nA, 4 + e)].map((v) => roundHalfUp(v * (qa / qb), 4 + e) * molar(bf)), x, 2);
         return {
           text: `Koliko gramov ${FT(bf)} potrebujemo za nevtralizacijo ${m} g ${w1}-odstotne raztopine ${FT(af)}? ${Mx([af, bf])}. ${RND(2)}`,
           answer: num(x, "g", 2),
           hint: "Zapiši urejeno enačbo nevtralizacije in iz nje razmerje množin kisline in baze.",
           data: { given: [dat("m_{raztopina}", m, "g"), `w = ${w1}\\,\\%`, Md(af), Md(bf)], find: [`m(${ft(bf)})`] },
           formula: ["n = \\dfrac{w \\cdot m_{raztopina}}{M}", `n(${ft(bf)}) = ${qa}\\, n(${ft(af)})`],
-          solution: `$${eq}$\n$n(${ft(af)}) = \\dfrac{${tx((m * w1) / 100)}}{${tx(molar(af), 2)}} = ${tx(nA, 4)}$ mol, $n(${ft(bf)}) = ${tx(nB, 4)}$ mol.\n$m = ${tx(nB, 4)} \\cdot ${tx(molar(bf), 2)} ${res(x, 2, "g")}$.`,
+          solution: `$${eq}$\n$n(${ft(af)}) = \\dfrac{${tx((m * w1) / 100)}}{${tx(molar(af), 2)}} = ${tx(nA, k)}$ mol, $n(${ft(bf)}) = ${tx(nB, k)}$ mol.\n$m = ${tx(nB, k)} \\cdot ${tx(molar(bf), 2)} ${res(x, 2, "g")}$.`,
         };
       }
       const w2 = r.int(2, 20);
       const x = (nB * molar(bf)) / (w2 / 100);
+      const k = 3 + dodatnaMesta((e) => [nB, roundHalfUp(nB, 4 + e)].map((v) => roundHalfUp(v * molar(bf), 3 + e) / (w2 / 100)), x, 1);
       return {
         text: `Koliko gramov ${w2}-odstotne raztopine ${FT(bf)} potrebujemo za nevtralizacijo ${m} g ${w1}-odstotne raztopine ${FT(af)}? ${Mx([af, bf])}. ${RND(1)}`,
         answer: num(x, "g", 1),
         hint: "Izračunaj množino kisline, iz enačbe množino baze, nato maso čiste baze in na koncu maso njene raztopine.",
         data: { given: [dat("m_1", m, "g"), `w_1 = ${w1}\\,\\%`, `w_2 = ${w2}\\,\\%`, Md(af), Md(bf)], find: ["m_2"] },
         formula: ["n = \\dfrac{w \\cdot m}{M}", "m_2 = \\dfrac{n(\\text{baza}) \\cdot M(\\text{baza})}{w_2}"],
-        solution: `$${eq}$\n$n(${ft(af)}) = ${tx(nA, 4)}$ mol, $n(${ft(bf)}) = ${tx(nB, 4)}$ mol, $m(${ft(bf)}) = ${tx(nB * molar(bf), 3)}$ g.\n$m_2 = \\dfrac{${tx(nB * molar(bf), 3)}}{${tx(w2 / 100)}} ${res(x, 1, "g")}$.`,
+        solution: `$${eq}$\n$n(${ft(af)}) = ${tx(nA, k + 1)}$ mol, $n(${ft(bf)}) = ${tx(nB, k + 1)}$ mol, $m(${ft(bf)}) = ${tx(nB, k + 1)} \\cdot ${tx(molar(bf), 2)} = ${tx(nB * molar(bf), k)}$ g.\n$m_2 = \\dfrac{${tx(nB * molar(bf), k)}}{${tx(w2 / 100)}} ${res(x, 1, "g")}$.`,
       };
     },
   },
@@ -548,7 +563,7 @@ export const TEK_KEM = [
             hint: "Sistematično nariši najdaljšo verigo, nato verige, krajše za en ogljikov atom (metilna skupina na različnih mestih), in tako naprej. Pazi na ponovitve.",
             data: false,
             formula: false,
-            solution: `Alkan z ${n} ogljikovimi atomi ima ${iso} strukturnih izomerov${n === 4 ? " (butan in 2-metilpropan)" : n === 5 ? " (pentan, 2-metilbutan, 2,2-dimetilpropan)" : ""}.`,
+            solution: `Alkan z ${n} ogljikovimi atomi ima ${nOf(iso, "strukturni izomer", "strukturna izomera", "strukturne izomere", "strukturnih izomerov")}${n === 4 ? " (butan in 2-metilpropan)" : n === 5 ? " (pentan, 2-metilbutan, 2,2-dimetilpropan)" : ""}.`,
           };
         }
         const n = r.int(3, 12);
@@ -573,7 +588,7 @@ export const TEK_KEM = [
           hint: "Vsak ogljikov atom iz goriva se pri popolnem gorenju pretvori v eno molekulo $\\mathrm{CO_2}$.",
           data: { given: [dat("m", tx(m), "g"), Md(f), Md("CO2")], find: ["m(\\mathrm{CO_2})"] },
           formula: ["n(\\mathrm{CO_2}) = x \\cdot n(\\text{gorivo})", "m = n \\cdot M"],
-          solution: `$n(${ft(f)}) = \\dfrac{${tx(m)}}{${tx(molar(f), 2)}} = ${tx(m / molar(f), 4)}$ mol, iz ene molekule nastane ${x} ${x === 1 ? "molekula" : x === 2 ? "molekuli" : x <= 4 ? "molekule" : "molekul"} CO₂.\n$m(\\mathrm{CO_2}) = ${x} \\cdot ${tx(m / molar(f), 4)} \\cdot 44{,}01 ${res(out, 1, "g")}$.`,
+          solution: `$n(${ft(f)}) = \\dfrac{${tx(m)}}{${tx(molar(f), 2)}} \\approx ${tx(m / molar(f), 4)}$ mol, iz ene molekule ${x === 1 || x > 4 ? "nastane" : x === 2 ? "nastaneta" : "nastanejo"} ${x} ${x === 1 ? "molekula" : x === 2 ? "molekuli" : x <= 4 ? "molekule" : "molekul"} CO₂.\n$m(\\mathrm{CO_2}) = ${x} \\cdot \\dfrac{${tx(m)}}{${tx(molar(f), 2)}} \\cdot 44{,}01 ${res(out, 1, "g")}$.`,
         };
       }
       const HC = ["CH4", "C2H6", "C2H4", "C2H2", "C3H8", "C3H6", "C3H4", "C4H10", "C4H8", "C5H12", "C6H6", "C6H12", "C6H14", "C7H16", "C7H8"];
@@ -625,27 +640,29 @@ export const TEK_KEM = [
       if (level === 2) {
         const m = r.dec(2, 30, 1);
         const dm = (m / molar("CaCO3")) * molar("CO2");
+        const k = mestaZa(m / molar("CaCO3"), 4, (n) => n * molar("CO2"), 2);
         return {
           text: `Na tehtnici stoji odprta čaša s prebitkom klorovodikove kisline. Vanjo stresemo ${tx(m)} g marmorja (čisti $\\mathrm{CaCO_3}$). Za koliko gramov se zmanjša masa na tehtnici, ko se reakcija konča? ${Mx(["CaCO3", "CO2"])}. ${RND(2)}`,
           answer: num(dm, "g", 2),
           hint: "Masa se zmanjša, ker iz odprte čaše uide plin. Kateri?",
           data: { given: [dat("m(\\mathrm{CaCO_3})", tx(m), "g"), Md("CaCO3"), Md("CO2")], find: ["\\Delta m"] },
           formula: ["\\mathrm{CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2}", "\\Delta m = m(\\mathrm{CO_2})"],
-          solution: `$n(\\mathrm{CaCO_3}) = \\dfrac{${tx(m)}}{100{,}09} = ${tx(m / molar("CaCO3"), 4)}$ mol $= n(\\mathrm{CO_2})$.\n$\\Delta m = ${tx(m / molar("CaCO3"), 4)} \\cdot 44{,}01 ${res(dm, 2, "g")}$.`,
+          solution: `$n(\\mathrm{CaCO_3}) = \\dfrac{${tx(m)}}{100{,}09} = ${tx(m / molar("CaCO3"), k)}$ mol $= n(\\mathrm{CO_2})$.\n$\\Delta m = ${tx(m / molar("CaCO3"), k)} \\cdot 44{,}01 ${res(dm, 2, "g")}$.`,
         };
       }
       const [anh, hx, name] = r.pick([["CuSO4", [5], "modre galice"], ["MgSO4", [7], "magnezijevega sulfata"], ["Na2CO3", [10, 7, 1], "natrijevega karbonata"], ["CaSO4", [2], "sadre"], ["BaCl2", [2], "barijevega klorida"]]);
       const x = r.pick(hx);
       const m1 = r.dec(2, 20, 2);
       const m2 = roundHalfUp((m1 * molar(anh)) / (molar(anh) + x * molar("H2O")), 2);
-      const xr = ((m1 - m2) / molar("H2O")) / (m2 / molar(anh));
+      const nW = (m1 - m2) / molar("H2O"), nS = m2 / molar(anh), xr = nW / nS;
+      const k = 4 + dodatnaMesta((e) => roundHalfUp(nW, 4 + e) / roundHalfUp(nS, 4 + e), xr, 2);
       return {
         text: `Kristalohidrat ${name} ($${ft(anh)} \\cdot x\\,\\mathrm{H_2O}$) z maso ${tx(m1)} g segrevamo do stalne mase. Ostane ${tx(m2)} g brezvodne soli. Koliko je $x$? ${Mx([anh, "H2O"])}.`,
         answer: num(Math.round(xr)),
         hint: "Razlika mas je izparela voda. Primerjaj množino vode z množino brezvodne soli.",
         data: { given: [dat("m_1", tx(m1), "g"), dat("m_2", tx(m2), "g"), Md(anh), Md("H2O")], find: ["x"] },
         formula: "x = \\dfrac{n(\\mathrm{H_2O})}{n(\\text{sol})}",
-        solution: `$m(\\mathrm{H_2O}) = ${tx(m1)} - ${tx(m2)} = ${tx(roundHalfUp(m1 - m2, 2))}$ g, $n(\\mathrm{H_2O}) = ${tx((m1 - m2) / molar("H2O"), 4)}$ mol, $n(\\text{sol}) = ${tx(m2 / molar(anh), 4)}$ mol.\n$x = ${tx(xr, 2)} \\approx ${Math.round(xr)}$.`,
+        solution: `$m(\\mathrm{H_2O}) = ${tx(m1)} - ${tx(m2)} = ${tx(roundHalfUp(m1 - m2, 2))}$ g, $n(\\mathrm{H_2O}) = ${tx(nW, k)}$ mol, $n(\\text{sol}) = ${tx(nS, k)}$ mol.\n$x = ${tx(xr, 2)} \\approx ${Math.round(xr)}$.`,
       };
     },
   },
@@ -675,24 +692,26 @@ export const TEK_KEM = [
         const eta = r.int(55, 95);
         const mAct = roundHalfUp((L.mp * eta) / 100, 2);
         const y = (mAct / L.mp) * 100;
+        const k = 2 + dodatnaMesta((e) => [L.xi, roundHalfUp(L.xi, 4 + e)].map((v) => (mAct / roundHalfUp(L.cp * v * molar(L.fp), 2 + e)) * 100), y, 1);
         return {
           text: `Zmešamo ${tx(L.m1)} g ${FT(L.f1)} in ${tx(L.m2)} g ${FT(L.f2)}, ki reagirata po enačbi $${eqT(R.L, R.R)}$. Dobimo ${tx(mAct)} g ${FT(L.fp)}. Kolikšen je izkoristek reakcije? ${Mx([L.f1, L.f2, L.fp])}. ${RND(1)}`,
           answer: num(y, "%", 1),
           hint: "Teoretično maso produkta izračunaj iz omejitvenega reaktanta; izkoristek je dejanska masa, deljena s teoretično.",
           data: { given: [dat(`m(${ft(L.f1)})`, tx(L.m1), "g"), dat(`m(${ft(L.f2)})`, tx(L.m2), "g"), dat("m_{dejanska}", tx(mAct), "g"), Md(L.f1), Md(L.f2), Md(L.fp)], find: ["\\eta"] },
           formula: ["\\text{omejitveni reaktant: najmanjši } \\dfrac{n}{\\text{koeficient}}", "\\eta = \\dfrac{m_{dejanska}}{m_{teoretična}} \\cdot 100\\,\\%"],
-          solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, 4)}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, 4)}$ mol; omejitveni reaktant je ${uf(L.lim === 0 ? L.f1 : L.f2)}.\n$m_{teoretična} = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, 4)} \\cdot ${tx(molar(L.fp), 2)} = ${tx(L.mp, 2)}$ g, $\\eta = \\dfrac{${tx(mAct)}}{${tx(L.mp, 2)}} \\cdot 100\\,\\% ${res(y, 1, "\\%")}$.`,
+          solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, k + 2)}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, k + 2)}$ mol; omejitveni reaktant je ${uf(L.lim === 0 ? L.f1 : L.f2)}.\n$m_{teoretična} = ${L.cp === 1 ? "" : `${L.cp} \\cdot `}${tx(L.xi, k + 2)} \\cdot ${tx(molar(L.fp), 2)} = ${tx(L.mp, k)}$ g, $\\eta = \\dfrac{${tx(mAct)}}{${tx(L.mp, k)}} \\cdot 100\\,\\% ${res(y, 1, "\\%")}$.`,
         };
       }
       const [ce, fe, ne] = L.lim === 0 ? [L.c2, L.f2, L.n2] : [L.c1, L.f1, L.n1];
       const mEx = (ne - L.xi * ce) * molar(fe);
+      const k = 4 + dodatnaMesta((e) => [ne - L.xi * ce, roundHalfUp(ne, 4 + e) - roundHalfUp(L.xi * ce, 4 + e)].map((n) => roundHalfUp(n, 4 + e) * molar(fe)), mEx, 2);
       return {
         text: `Zmešamo ${tx(L.m1)} g ${FT(L.f1)} in ${tx(L.m2)} g ${FT(L.f2)}, ki reagirata po enačbi $${eqT(R.L, R.R)}$. Koliko gramov reaktanta v prebitku ostane po popolni reakciji? ${Mx([L.f1, L.f2])}. ${RND(2)}`,
         answer: num(mEx, "g", 2),
         hint: "Določi omejitveni reaktant, izračunaj, koliko drugega reaktanta se porabi, in odštej od začetne množine.",
         data: { given: [dat(`m(${ft(L.f1)})`, tx(L.m1), "g"), dat(`m(${ft(L.f2)})`, tx(L.m2), "g"), Md(L.f1), Md(L.f2)], find: ["m_{ostanek}"] },
         formula: ["n_{porabljeno} = \\text{koeficient} \\cdot \\xi", "m_{ostanek} = (n_0 - n_{porabljeno}) M"],
-        solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, 4)}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, 4)}$ mol; v prebitku je ${uf(fe)}.\nPorabi se $${ce} \\cdot ${tx(L.xi, 4)} = ${tx(L.xi * ce, 4)}$ mol, ostane $${tx(ne - L.xi * ce, 4)}$ mol, to je $${res(mEx, 2, "g").replace(/^= /, "")}$.`,
+        solution: `$\\dfrac{n_1}{${L.c1}} = ${tx(L.n1 / L.c1, k)}$ mol, $\\dfrac{n_2}{${L.c2}} = ${tx(L.n2 / L.c2, k)}$ mol; v prebitku je ${uf(fe)}.\nPorabi se $${ce} \\cdot ${tx(L.xi, k)} = ${tx(L.xi * ce, k)}$ mol, ostane $${tx(ne - L.xi * ce, k)}$ mol.\n$m_{ostanek} = ${tx(ne - L.xi * ce, k)} \\cdot ${tx(molar(fe), 2)} ${res(mEx, 2, "g")}$.`,
       };
     },
   },
@@ -715,13 +734,14 @@ export const TEK_KEM = [
         const Msrc = AR[src] ? AR[src] : molar(src);
         const n = (m / Msrc) * k;
         const V = ((n * R_GAS * T) / (p * 1000)) * 1000;
+        const mest = mestaZa(n, 5, (x) => ((x * R_GAS * T) / (p * 1000)) * 1000, 3);
         return {
           text: `${tx(m)} g ${FT(src)} raztopimo v prebitku klorovodikove kisline: $${eq}$. Kolikšna prostornina ${FT(gas)} nastane ${cond}? ${AR[src] ? `$${Ad(src)}$` : Mx([src])}, ${RT}. Izrazi v litrih in ${DW(3)}.`,
           answer: num(V, "L", 3, { unitAlternatives: ["l", "dm3", "dm³"] }),
           hint: "Iz mase izračunaj množino plina, nato uporabi splošno plinsko enačbo $pV = nRT$ (temperatura v kelvinih, tlak v pascalih).",
           data: { given: [dat("m", tx(m), "g"), dat("t", t, "°C"), dat("p", tx(p), "kPa"), AR[src] ? Ad(src) : Md(src), "R = 8{,}314\\ \\mathrm{J/(mol\\,K)}"], find: [`V(${ft(gas)})`] },
           formula: ["pV = nRT", "V = \\dfrac{nRT}{p}"],
-          solution: `$n(${ft(gas)}) = ${k === 1 ? "" : "\\tfrac{3}{2} \\cdot "}\\dfrac{${tx(m)}}{${tx(Msrc, 2)}} = ${tx(n, 5)}$ mol, $T = ${tx(T)}$ K.\n$V = \\dfrac{${tx(n, 5)} \\cdot 8{,}314 \\cdot ${tx(T)}}{${tx(p * 1000)}}\\ \\mathrm{m^3} ${res(V, 3, "L")}$.`,
+          solution: `$n(${ft(gas)}) = ${k === 1 ? "" : "\\tfrac{3}{2} \\cdot "}\\dfrac{${tx(m)}}{${tx(Msrc, 2)}} = ${tx(n, mest)}$ mol, $T = ${tx(T)}$ K.\n$V = \\dfrac{${tx(n, mest)} \\cdot 8{,}314 \\cdot ${tx(T)}}{${tx(p * 1000)}}\\ \\mathrm{m^3} ${res(V, 3, "L")}$.`,
         };
       }
       if (level === 2) {
@@ -743,13 +763,14 @@ export const TEK_KEM = [
       const m1 = r.dec(1, 20, 1), m2 = r.dec(1, 20, 1), V = r.dec(2, 30, 1);
       const n1 = m1 / M1, n2 = m2 / M2;
       const p1 = (n1 * R_GAS * T) / (V / 1000) / 1000;
-            return {
+      const k = mestaZa(n1, 4, (n) => (n * R_GAS * T) / (V / 1000) / 1000, 1);
+      return {
         text: `V posodi s prostornino ${tx(V)} L je pri ${t} °C zmes ${tx(m1)} g ${FT(g1)} in ${tx(m2)} g ${FT(g2)}. Kolikšen je delni (parcialni) tlak ${FT(g1)}? ${Mx([g1, g2])}, ${RT}. Izrazi v kPa in ${DW(1)}.`,
         answer: num(p1, "kPa", 1),
         hint: "Delni tlak plina je tlak, ki bi ga plin imel, če bi bil v posodi sam: $p_i = \\dfrac{n_i R T}{V}$.",
         data: { given: [dat("V", tx(V), "L"), dat("t", t, "°C"), dat("m_1", tx(m1), "g"), dat("m_2", tx(m2), "g"), Md(g1), Md(g2), "R = 8{,}314\\ \\mathrm{J/(mol\\,K)}"], find: ["p_1"] },
         formula: ["p_i = \\dfrac{n_i R T}{V}", "p = p_1 + p_2"],
-        solution: `$n_1 = \\dfrac{${tx(m1)}}{${tx(M1, 2)}} = ${tx(n1, 4)}$ mol, $T = ${tx(T)}$ K.\n$p_1 = \\dfrac{${tx(n1, 4)} \\cdot 8{,}314 \\cdot ${tx(T)}}{${tx(V / 1000)}}\\ \\mathrm{Pa} ${res(p1, 1, "kPa")}$ (skupni tlak je $${tx(((n1 + n2) * R_GAS * T) / (V / 1000) / 1000, 1)}$ kPa).`,
+        solution: `$n_1 = \\dfrac{${tx(m1)}}{${tx(M1, 2)}} = ${tx(n1, k)}$ mol, $T = ${tx(T)}$ K.\n$p_1 = \\dfrac{${tx(n1, k)} \\cdot 8{,}314 \\cdot ${tx(T)}}{${tx(V / 1000)}}\\ \\mathrm{Pa} ${res(p1, 1, "kPa")}$ (skupni tlak je $${tx(((n1 + n2) * R_GAS * T) / (V / 1000) / 1000, 1)}$ kPa).`,
       };
     },
   },
@@ -762,14 +783,17 @@ export const TEK_KEM = [
         const m = r.dec(2, 12, 1), mw = r.int(5, 20) * 10;
         const n = m / molar(f);
         const dT = roundHalfUp((-dH * 1000 * n) / ((m + mw) * 4.18), 1);
-        const H = (-(m + mw) * 4.18 * dT) / n / 1000;
+        const Q = (m + mw) * 4.18 * dT;
+        const H = -Q / n / 1000;
+        const mQ = (e) => 1 + Math.max(0, e - 2); // Q dobi dodatno mesto šele, če ga množina ne reši
+        const k = dodatnaMesta((e) => -roundHalfUp(Q, mQ(e)) / roundHalfUp(n, 4 + e) / 1000, H, 1);
         return {
           text: `V kalorimetru raztopimo ${tx(m)} g ${name} (${FT(f)}) v ${mw} g vode. Temperatura raztopine se ${dT > 0 ? "dvigne" : "zniža"} za ${tx(Math.abs(dT))} °C. Specifična toplota raztopine je $4{,}18\\ \\mathrm{J/(g\\,K)}$, toplotna kapaciteta kalorimetra je zanemarljiva. Kolikšna je molska entalpija raztapljanja v kJ/mol? ${Mx([f])}. ${RND(1)}`,
           answer: num(H, "kJ/mol", 1),
           hint: "Toplota $Q = m c \\Delta T$ (masa raztopine je masa vode in soli). Če se raztopina segreje, je proces eksotermen in $\\Delta H < 0$.",
           data: { given: [dat("m", tx(m), "g"), dat("m_{voda}", mw, "g"), `\\Delta T = ${tx(Math.abs(dT))}\\ \\mathrm{K}`, "c = 4{,}18\\ \\mathrm{J/(g\\,K)}", Md(f)], find: ["\\Delta H"] },
           formula: ["Q = m c \\Delta T", "\\Delta H = -\\dfrac{Q}{n}"],
-          solution: `$Q = ${tx(m + mw)} \\cdot 4{,}18 \\cdot ${tx(Math.abs(dT))} ${korak((m + mw) * 4.18 * Math.abs(dT), 1)}\\ \\mathrm{J}$ (toplota se ${dT > 0 ? "sprosti" : "porabi"}), $n = ${tx(n, 4)}$ mol.\n$\\Delta H ${res(H, 1, "kJ/mol")}$.`,
+          solution: `$Q = ${tx(m + mw)} \\cdot 4{,}18 \\cdot ${tx(Math.abs(dT))} ${korak(Math.abs(Q), mQ(k))}\\ \\mathrm{J}$ (toplota se ${dT > 0 ? "sprosti" : "porabi"}), $n = ${tx(n, 4 + k)}$ mol.\n$\\Delta H = -\\dfrac{Q}{n} ${res(H, 1, "kJ/mol")}$.`,
         };
       }
       const FUEL = [["CH4", -74.8, "metana"], ["C2H6", -84.7, "etana"], ["C3H8", -103.8, "propana"], ["C4H10", -125.6, "butana"], ["C2H4", 52.3, "etena"], ["C2H2", 226.7, "etina"], ["CH3OH", -238.7, "metanola"], ["C2H5OH", -277.7, "etanola"], ["C6H12O6", -1273.3, "glukoze"]];
@@ -839,39 +863,42 @@ export const TEK_KEM = [
         const c0 = r.dec(0.1, 2, 2), K = r.pick([25, 36, 49, 50, 54, 64, 81, 100]);
         const s = Math.sqrt(K);
         const x = (s * c0) / (2 + s);
+        const k = 3 + dodatnaMesta((e) => [s, roundHalfUp(s, 3 + e)].map((v) => 2 * roundHalfUp((v * c0) / (2 + v), 4 + e)), 2 * x, 3);
         return {
           text: `V posodo damo vodik in jod, oba s koncentracijo ${tx(c0)} mol/L. Vzpostavi se ravnotežje $\\mathrm{H_2 + I_2 \\rightleftharpoons 2HI}$ s konstanto $K_c = ${K}$. Kolikšna je ravnotežna koncentracija HI v mol/L? ${RND(3)}`,
           answer: num(2 * x, "mol/L", 3, { unitAlternatives: ["mol/l", "M", "mol/dm3"] }),
           hint: "Tabela začetno–sprememba–ravnotežje: $[\\mathrm{H_2}] = [\\mathrm{I_2}] = c_0 - x$, $[\\mathrm{HI}] = 2x$. Ker sta imenovalca enaka, enačbo koreniš.",
           data: { given: [dat("c_0", tx(c0), "mol/L"), `K_c = ${K}`], find: ["[\\mathrm{HI}]"] },
           formula: ["K_c = \\dfrac{(2x)^2}{(c_0 - x)^2}", "\\sqrt{K_c} = \\dfrac{2x}{c_0 - x}"],
-          solution: `$\\sqrt{${K}} = ${tx(s, 3)} = \\dfrac{2x}{${tx(c0)} - x}$, torej $x = \\dfrac{${tx(s, 3)} \\cdot ${tx(c0)}}{2 + ${tx(s, 3)}} = ${tx(x, 4)}$ mol/L.\n$[\\mathrm{HI}] = 2x ${res(2 * x, 3, "mol/L")}$.`,
+          solution: `$\\sqrt{${K}} = ${tx(s, k)} = \\dfrac{2x}{${tx(c0)} - x}$, torej $x = \\dfrac{${tx(s, k)} \\cdot ${tx(c0)}}{2 + ${tx(s, k)}} = ${tx(x, k + 1)}$ mol/L.\n$[\\mathrm{HI}] = 2x = 2 \\cdot ${tx(x, k + 1)} ${res(2 * x, 3, "mol/L")}$.`,
         };
       }
       if (r.next() < 0.5) {
         const c0 = r.dec(0.1, 2, 2), K = r.dec(0.02, 1.5, 2);
         const x = (-K + Math.sqrt(K * K + 4 * K * c0)) / 2;
         const a = (x / c0) * 100;
+        const k = mestaZa(x, 4, (v) => (v / c0) * 100, 1);
         return {
           text: `V posodo damo $\\mathrm{PCl_5}$ z začetno koncentracijo ${tx(c0)} mol/L. Pri dani temperaturi razpada po enačbi $\\mathrm{PCl_5 \\rightleftharpoons PCl_3 + Cl_2}$ s konstanto $K_c = ${tx(K)}$. Kolikšen odstotek $\\mathrm{PCl_5}$ razpade (stopnja disociacije)? ${RND(1)}`,
           answer: num(a, "%", 1),
           hint: "Z $x$ označi koncentracijo razpadlega $\\mathrm{PCl_5}$. Dobiš kvadratno enačbo $x^2 = K_c (c_0 - x)$.",
           data: { given: [dat("c_0", tx(c0), "mol/L"), `K_c = ${tx(K)}`], find: ["\\alpha"] },
           formula: ["K_c = \\dfrac{x^2}{c_0 - x}", "\\alpha = \\dfrac{x}{c_0}"],
-          solution: `$x^2 + ${tx(K)}x - ${tx(K * c0, 4)} = 0$, $x = ${tx(x, 4)}$ mol/L.\n$\\alpha = \\dfrac{${tx(x, 4)}}{${tx(c0)}} ${res(a, 1, "\\%")}$.`,
+          solution: `$x^2 + ${tx(K)}x - ${tx(K * c0, 4)} = 0$, $x = ${tx(x, k)}$ mol/L.\n$\\alpha = \\dfrac{${tx(x, k)}}{${tx(c0)}} \\cdot 100\\,\\% ${res(a, 1, "\\%")}$.`,
         };
       }
       const a0 = r.dec(0.2, 2, 2), b0 = r.dec(0.2, 2, 2), K = r.pick([20, 30, 45, 50, 60]);
       // (K-4)x² - K(a+b)x + K ab = 0
       const A = K - 4, B = -K * (a0 + b0), Cc = K * a0 * b0;
       const x = (-B - Math.sqrt(B * B - 4 * A * Cc)) / (2 * A);
+      const k = mestaZa(x, 4, (v) => 2 * v, 3);
       return {
         text: `V posodo damo vodik s koncentracijo ${tx(a0)} mol/L in jod s koncentracijo ${tx(b0)} mol/L. Vzpostavi se ravnotežje $\\mathrm{H_2 + I_2 \\rightleftharpoons 2HI}$ s konstanto $K_c = ${K}$. Kolikšna je ravnotežna koncentracija HI v mol/L? ${RND(3)}`,
         answer: num(2 * x, "mol/L", 3, { unitAlternatives: ["mol/l", "M", "mol/dm3"] }),
         hint: "Tabela: $[\\mathrm{H_2}] = a - x$, $[\\mathrm{I_2}] = b - x$, $[\\mathrm{HI}] = 2x$. Dobiš kvadratno enačbo; smiselna rešitev je manjša od $a$ in $b$.",
         data: { given: [dat("[\\mathrm{H_2}]_0", tx(a0), "mol/L"), dat("[\\mathrm{I_2}]_0", tx(b0), "mol/L"), `K_c = ${K}`], find: ["[\\mathrm{HI}]"] },
         formula: "K_c = \\dfrac{(2x)^2}{(a - x)(b - x)}",
-        solution: `$${A}x^2 - ${tx(-B, 2)}x + ${tx(Cc, 4)} = 0$, smiselna rešitev $x = ${tx(x, 4)}$ mol/L.\n$[\\mathrm{HI}] = 2x ${res(2 * x, 3, "mol/L")}$.`,
+        solution: `$${A}x^2 - ${tx(-B, 2)}x + ${tx(Cc, 4)} = 0$, smiselna rešitev $x = ${tx(x, k)}$ mol/L.\n$[\\mathrm{HI}] = 2x = 2 \\cdot ${tx(x, k)} ${res(2 * x, 3, "mol/L")}$.`,
       };
     },
   },
@@ -888,13 +915,15 @@ export const TEK_KEM = [
         } while (Math.abs(nA - nB) / Math.max(nA, nB) < 0.05);
         const Vt = V1 + V2;
         const pH = nA > nB ? -lg((nA - nB) / Vt) : 14 + lg((nB - nA) / Vt);
+        const cP = Math.abs(nA - nB) / Vt;
+        const k = mestaZa(cP, 5, (c) => (nA > nB ? -lg(c) : 14 + lg(c)), 2);
         return {
           text: `Zmešamo ${V1} mL klorovodikove kisline s koncentracijo ${tx(c1)} mol/L in ${V2} mL raztopine NaOH s koncentracijo ${tx(c2)} mol/L. Kolikšen je pH nastale raztopine (25 °C)? ${RND(2)}`,
           answer: num(pH, null, 2),
           hint: "Najprej izračunaj, česa je v prebitku ($\\mathrm{H^+}$ ali $\\mathrm{OH^-}$), nato koncentracijo prebitka v skupni prostornini.",
           data: { given: [dat("V_1", V1, "mL"), dat("c_1", tx(c1), "mol/L"), dat("V_2", V2, "mL"), dat("c_2", tx(c2), "mol/L")], find: ["\\mathrm{pH}"] },
           formula: ["\\mathrm{pH} = -\\log [\\mathrm{H^+}]", "\\mathrm{pH} = 14 + \\log [\\mathrm{OH^-}]"],
-          solution: `$n(\\mathrm{H^+}) = ${tx(nA, 3)}$ mmol, $n(\\mathrm{OH^-}) = ${tx(nB, 3)}$ mmol; v prebitku je ${nA > nB ? "kislina" : "baza"}: $${tx(Math.abs(nA - nB), 3)}$ mmol v ${Vt} mL.\n$[\\mathrm{${nA > nB ? "H^+" : "OH^-"}}] = ${tx(Math.abs(nA - nB) / Vt, 5)}$ mol/L, $\\mathrm{pH} ${res(pH, 2)}$.`,
+          solution: `$n(\\mathrm{H^+}) = ${tx(nA, 3)}$ mmol, $n(\\mathrm{OH^-}) = ${tx(nB, 3)}$ mmol; v prebitku je ${nA > nB ? "kislina" : "baza"}: $${tx(Math.abs(nA - nB), 3)}$ mmol v ${Vt} mL.\n$[\\mathrm{${nA > nB ? "H^+" : "OH^-"}}] = ${tx(cP, k)}$ mol/L, $\\mathrm{pH} = ${nA > nB ? "-" : "14 + "}\\log ${tx(cP, k)} ${res(pH, 2)}$.`,
         };
       }
       const ACID = [["ocetna kislina", "CH3COOH", 1.8e-5, "1{,}8 \\cdot 10^{-5}", "ocetne kisline"], ["mravljična kislina", "HCOOH", 1.8e-4, "1{,}8 \\cdot 10^{-4}", "mravljične kisline"], ["fluorovodikova kislina", "HF", 6.8e-4, "6{,}8 \\cdot 10^{-4}", "fluorovodikove kisline"], ["dušikova(III) kislina", "HNO2", 4.5e-4, "4{,}5 \\cdot 10^{-4}", "dušikove(III) kisline"], ["benzojska kislina", "C6H5COOH", 6.3e-5, "6{,}3 \\cdot 10^{-5}", "benzojske kisline"]];
@@ -908,13 +937,14 @@ export const TEK_KEM = [
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -lg(x);
         const approx = -lg(Math.sqrt(Ka * c));
+        const k = mestaZa(x * 1e4, 3, (v) => -lg(v * 1e-4), 2);
         return {
           text: `Kolikšen je pH raztopine, v kateri je ${an} (${FT(af)}) s koncentracijo ${tx(c)} mol/L? $K_a = ${KaT}$. Računaj natančno (s kvadratno enačbo). ${RND(2)}`,
           answer: num(pH, null, 2, { alsoAccept: Math.abs(pH - approx) < 0.02 ? [approx] : [] }),
           hint: "Za šibko kislino: $K_a = \\dfrac{x^2}{c - x}$, kjer je $x = [\\mathrm{H^+}]$.",
           data: { given: [dat("c", tx(c), "mol/L"), `K_a = ${KaT}`], find: ["\\mathrm{pH}"] },
           formula: ["K_a = \\dfrac{x^2}{c - x}", "\\mathrm{pH} = -\\log x"],
-          solution: `$x^2 + K_a x - K_a c = 0$, $x = [\\mathrm{H^+}] = ${tx(x * 1e4, 3)} \\cdot 10^{-4}$ mol/L.\n$\\mathrm{pH} ${res(pH, 2)}$ (približek $\\sqrt{K_a c}$ bi dal ${tx(approx, 2)}).`,
+          solution: `$x^2 + K_a x - K_a c = 0$, $x = [\\mathrm{H^+}] = ${tx(x * 1e4, k)} \\cdot 10^{-4}$ mol/L.\n$\\mathrm{pH} = -\\log x ${res(pH, 2)}$ (približek $\\sqrt{K_a c}$ bi dal ${tx(approx, 2)}).`,
         };
       }
       let V1, c1, V2, c2, nA, nB;
@@ -924,13 +954,14 @@ export const TEK_KEM = [
       } while (nB >= nA * 0.9 || nB <= nA * 0.1);
       const pKa = -lg(Ka);
       const pH = pKa + lg(nB / (nA - nB));
+      const k = mestaZa(pKa, 3, (v) => v + lg(roundHalfUp(nB, 2) / roundHalfUp(nA - nB, 2)), 2);
       return {
         text: `Zmešamo ${V1} mL raztopine ${aGen} (${FT(af)}) s koncentracijo ${tx(c1)} mol/L in ${V2} mL raztopine NaOH s koncentracijo ${tx(c2)} mol/L. Kolikšen je pH nastalega pufra? $K_a = ${KaT}$. ${RND(2)}`,
         answer: num(pH, null, 2),
         hint: "NaOH pretvori del kisline v njeno konjugirano bazo. Uporabi Henderson–Hasselbalchovo enačbo z množinama.",
         data: { given: [dat("V_1", V1, "mL"), dat("c_1", tx(c1), "mol/L"), dat("V_2", V2, "mL"), dat("c_2", tx(c2), "mol/L"), `K_a = ${KaT}`], find: ["\\mathrm{pH}"] },
         formula: "\\mathrm{pH} = \\mathrm{p}K_a + \\log \\dfrac{n(\\mathrm{A^-})}{n(\\mathrm{HA})}",
-        solution: `$n(\\mathrm{HA})_0 = ${tx(nA, 2)}$ mmol, $n(\\mathrm{OH^-}) = ${tx(nB, 2)}$ mmol. Po reakciji: $n(\\mathrm{A^-}) = ${tx(nB, 2)}$ mmol, $n(\\mathrm{HA}) = ${tx(nA - nB, 2)}$ mmol.\n$\\mathrm{p}K_a = ${tx(pKa, 3)}$, $\\mathrm{pH} = ${tx(pKa, 3)} + \\log \\dfrac{${tx(nB, 2)}}{${tx(nA - nB, 2)}} ${res(pH, 2)}$.`,
+        solution: `$n(\\mathrm{HA})_0 = ${tx(nA, 2)}$ mmol, $n(\\mathrm{OH^-}) = ${tx(nB, 2)}$ mmol. Po reakciji: $n(\\mathrm{A^-}) = ${tx(nB, 2)}$ mmol, $n(\\mathrm{HA}) = ${tx(nA - nB, 2)}$ mmol.\n$\\mathrm{p}K_a = ${tx(pKa, k)}$, $\\mathrm{pH} = ${tx(pKa, k)} + \\log \\dfrac{${tx(nB, 2)}}{${tx(nA - nB, 2)}} ${res(pH, 2)}$.`,
       };
     },
   },
@@ -969,7 +1000,7 @@ export const TEK_KEM = [
         const I = r.dec(0.2, 5, 1), t = r.int(5, 120);
         const m = (I * t * 60 * AR[s]) / (z * FARADAY);
         return {
-          text: `Skozi raztopino soli $\\mathrm{${s}^{${z === 1 ? "" : z}+}}$ teče ${t} minut električni tok ${tx(I)} A. Koliko gramov kovine ${FT(s)} se izloči na katodi? $${Ad(s)}$, $F = 96485\\ \\mathrm{As/mol}$. ${RND(3)}`,
+          text: `Skozi raztopino soli $\\mathrm{${s}^{${z === 1 ? "" : z}+}}$ teče ${nOf(t, "minuto", "minuti", "minute", "minut")} električni tok ${tx(I)} A. Koliko gramov kovine ${FT(s)} se izloči na katodi? $${Ad(s)}$, $F = 96485\\ \\mathrm{As/mol}$. ${RND(3)}`,
           answer: num(m, "g", 3),
           hint: "Naboj $Q = I t$; za izločitev 1 mol kovine z nabojem iona $z$ potrebujemo $z F$ naboja.",
           data: { given: [dat("I", tx(I), "A"), dat("t", t, "min"), `z = ${z}`, Ad(s), "F = 96485\\ \\mathrm{As/mol}"], find: ["m"] },
@@ -1215,14 +1246,16 @@ export const TEK_KEM = [
         const c = r.pick([0.01, 0.02, 0.05]), V = r.dec(10, 45, 2);
         const w0 = r.dec(30, 95, 1);
         const m = roundHalfUp(((V / 1000) * c * 5 * AR.Fe) / (w0 / 100), 3);
-        const w = ((V / 1000) * c * 5 * AR.Fe * 100) / m;
+        const mFe = (V / 1000) * c * 5 * AR.Fe;
+        const w = (mFe * 100) / m;
+        const k = mestaZa(mFe, 4, (v) => (v * 100) / m, 1);
         return {
           text: `Vzorec železove rude z maso ${tx(m)} g raztopimo in vse železo pretvorimo v $\\mathrm{Fe^{2+}}$. Za titracijo porabimo ${tx(V)} mL raztopine $\\mathrm{KMnO_4}$ s koncentracijo ${tx(c)} mol/L: $\\mathrm{MnO_4^- + 5Fe^{2+} + 8H^+ \\rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O}$. Kolikšen je masni delež železa v rudi? $${Ad("Fe")}$. ${RND(1)}`,
           answer: num(w, "%", 1),
           hint: "En ion permanganata oksidira pet ionov $\\mathrm{Fe^{2+}}$.",
           data: { given: [dat("m", tx(m), "g"), dat("V", tx(V), "mL"), dat("c", tx(c), "mol/L"), Ad("Fe")], find: ["w(\\mathrm{Fe})"] },
           formula: ["n(\\mathrm{Fe^{2+}}) = 5\\, c V", "w = \\dfrac{n(\\mathrm{Fe}) A_r(\\mathrm{Fe})}{m} \\cdot 100\\,\\%"],
-          solution: `$n(\\mathrm{MnO_4^-}) = ${tx(c)} \\cdot ${tx(V / 1000, 5)} = ${tx((V / 1000) * c, 6)}$ mol, $n(\\mathrm{Fe}) = ${tx((V / 1000) * c * 5, 6)}$ mol.\n$m(\\mathrm{Fe}) = ${tx((V / 1000) * c * 5 * AR.Fe, 4)}$ g, $w ${res(w, 1, "\\%")}$.`,
+          solution: `$n(\\mathrm{MnO_4^-}) = ${tx(c)} \\cdot ${tx(V / 1000, 5)} = ${tx((V / 1000) * c, 6)}$ mol, $n(\\mathrm{Fe}) = ${tx((V / 1000) * c * 5, 6)}$ mol.\n$m(\\mathrm{Fe}) = ${tx(mFe, k)}$ g, $w = \\dfrac{${tx(mFe, k)}}{${tx(m)}} \\cdot 100\\,\\% ${res(w, 1, "\\%")}$.`,
         };
       }
       const V1 = r.pick([25, 50]), c1 = r.pick([0.5, 1]), c2 = r.pick([0.1, 0.2, 0.5]);
@@ -1231,14 +1264,16 @@ export const TEK_KEM = [
       const n = (nHCl - V2 * c2) / 2; // mmol CaCO3
       const w0 = r.dec(50, 98, 1);
       const m = roundHalfUp((n * molar("CaCO3")) / 1000 / (w0 / 100), 3);
-      const w = ((n * molar("CaCO3")) / 1000 / m) * 100;
+      const mC = (n * molar("CaCO3")) / 1000;
+      const w = (mC / m) * 100;
+      const k = mestaZa(mC, 4, (v) => (v / m) * 100, 1);
       return {
         text: `Vzorec apnenca z maso ${tx(m)} g raztopimo v ${V1} mL klorovodikove kisline s koncentracijo ${tx(c1)} mol/L (kislina je v prebitku). Prebitek kisline titriramo z raztopino NaOH s koncentracijo ${tx(c2)} mol/L in porabimo ${tx(V2)} mL. Kolikšen je masni delež $\\mathrm{CaCO_3}$ v vzorcu? ${Mx(["CaCO3"])}. ${RND(1)}`,
         answer: num(w, "%", 1),
         hint: "Povratna titracija: od vse dodane kisline odštej tisto, ki je ostala (titrirana z NaOH). Razlika je reagirala s $\\mathrm{CaCO_3}$ v razmerju 2 : 1.",
         data: { given: [dat("m", tx(m), "g"), dat("V_1", V1, "mL"), dat("c_1", tx(c1), "mol/L"), dat("V_2", tx(V2), "mL"), dat("c_2", tx(c2), "mol/L"), Md("CaCO3")], find: ["w(\\mathrm{CaCO_3})"] },
         formula: ["\\mathrm{CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2}", "n(\\mathrm{CaCO_3}) = \\tfrac{1}{2}(c_1 V_1 - c_2 V_2)"],
-        solution: `Vsa kislina: $${tx(nHCl)}$ mmol, prebitek: $${tx(c2)} \\cdot ${tx(V2)} = ${tx(V2 * c2, 3)}$ mmol, reagiralo je $${tx(nHCl - V2 * c2, 3)}$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ${tx(n, 4)}$ mmol, $m = ${tx((n * molar("CaCO3")) / 1000, 4)}$ g, $w ${res(w, 1, "\\%")}$.`,
+        solution: `Vsa kislina: $${tx(nHCl)}$ mmol, prebitek: $${tx(c2)} \\cdot ${tx(V2)} = ${tx(V2 * c2, 3)}$ mmol, reagiralo je $${tx(nHCl - V2 * c2, 3)}$ mmol HCl.\n$n(\\mathrm{CaCO_3}) = ${tx(n, 4)}$ mmol, $m = ${tx(mC, k)}$ g, $w = \\dfrac{${tx(mC, k)}}{${tx(m)}} \\cdot 100\\,\\% ${res(w, 1, "\\%")}$.`,
       };
     },
   },

@@ -1,7 +1,8 @@
 // Generatorji za teme, ki prej niso imele nalog (mat-ss12: gimnazija, 1. in 2. letnik). Merila: docs/kakovost.md §2.
 // Vsak generator izračuna števila in pravilen odgovor v kodi iz istih (zaokroženih) števil, kot so v besedilu.
 // Kadar je rezultat izraz, ga vprašamo kot število (koeficient, vrednost pri danem x, eksponent) ali kot izbiro (options_tex).
-import { NAMES, g } from "../rng.js";
+import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
 import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
@@ -332,12 +333,12 @@ export const DODATNE_MAT_SS12 = [
         const small = Math.min(a, b);
         const big = Math.max(a, b);
         return T({
-          text: `Zobnika v menjalniku imata $${big}$ in $${small}$ zob. Označena zoba se ravno dotikata. Po koliko obratih manjšega zobnika se bosta prvič spet dotikala?`,
+          text: `Zobnika v menjalniku imata $${big}$ in $${small}$ ${verbOf(small, "zob", "zoba", "zobe", "zob")}. Označena zoba se ravno dotikata. Po koliko obratih manjšega zobnika se bosta prvič spet dotikala?`,
           answer: num(v / small, null, null, [[v, "To je število zob, ki gredo mimo stika – deli ga s številom zob manjšega zobnika."], [v / big, "To je število obratov večjega zobnika."]]),
           hint: "Število zob, ki gredo mimo stika, mora biti večkratnik obeh števil zob.",
           data: { given: [dat("z_1", big), dat("z_2", small)], find: ["\\text{število obratov}"] },
           formula: [DV[1], "\\text{obrati} = \\dfrac{v(z_1, z_2)}{z_2}"],
-          solution: [`$v(${big}, ${small}) = ${v}$ zob gre mimo stika`, `Manjši zobnik: $${v} : ${small} = ${v / small}$ obratov`],
+          solution: [`$v(${big}, ${small}) = ${v}$; toliko zob gre mimo stika`, `Manjši zobnik: $${v} : ${small} = ${v / small}$ ${verbOf(v / small, "obrat", "obrata", "obrati", "obratov")}`],
         });
       }
       const t = r.int(0, 2);
@@ -1354,12 +1355,12 @@ export const DODATNE_MAT_SS12 = [
         const S = A * ad + C * ch;
         const place = r.pick(["V gledališče", "V kino", "Na koncert", "V živalski vrt"]);
         return T({
-          text: `${place} je prišlo $${N}$ obiskovalcev. Vstopnica za odraslega stane $${A}\\ \\text{€}$, za otroka $${C}\\ \\text{€}$. Skupaj so plačali $${S}\\ \\text{€}$. Koliko je bilo otrok?`,
+          text: `${place} ${verbOf(N, "je prišel", "sta prišla", "so prišli", "je prišlo")} $${N}$ ${verbOf(N, "obiskovalec", "obiskovalca", "obiskovalci", "obiskovalcev")}. Vstopnica za odraslega stane $${A}\\ \\text{€}$, za otroka $${C}\\ \\text{€}$. Skupaj so plačali $${S}\\ \\text{€}$. Koliko je bilo otrok?`,
           answer: num(ch, null, null, [[ad, "To je število odraslih."], [S / A, "Upoštevaj, da imata vstopnici različni ceni – postavi sistem dveh enačb."]]),
           hint: "Naj bo $x$ število odraslih in $y$ število otrok. Zapiši enačbo za število oseb in enačbo za denar.",
           data: { given: [`N = ${N}`, `c_1 = ${A}\\ \\text{€}`, `c_2 = ${C}\\ \\text{€}`, `S = ${S}\\ \\text{€}`], find: ["y"] },
           formula: ["x + y = N", "c_1 x + c_2 y = S"],
-          solution: [`$x + y = ${N}$, $${A}x + ${C}y = ${S}$`, `$x = ${N} - y$ vstavimo: $${A}(${N} - y) + ${C}y = ${S}$`, `$${A * N} - ${A - C}y = ${S}$, $${A - C}y = ${A * N - S}$`, `$y = ${ch}$ otrok (in $x = ${ad}$ odraslih)`],
+          solution: [`$x + y = ${N}$, $${A}x + ${C}y = ${S}$`, `$x = ${N} - y$ vstavimo: $${A}(${N} - y) + ${C}y = ${S}$`, `$${A * N} - ${A - C}y = ${S}$, $${A - C}y = ${A * N - S}$`, `$y = ${ch}$ ${verbOf(ch, "otrok", "otroka", "otroci", "otrok")} (in $x = ${ad}$ ${verbOf(ad, "odrasel", "odrasla", "odrasli", "odraslih")})`],
         });
       }
       if (t === 1) {
@@ -1369,7 +1370,7 @@ export const DODATNE_MAT_SS12 = [
         const L = 2 * d + 3 * tr;
         const askT = r.next() < 0.5;
         return T({
-          text: `Hotel ima $${R}$ sob, nekaj dvoposteljnih in nekaj triposteljnih, skupaj $${L}$ ležišč. Koliko je ${askT ? "triposteljnih" : "dvoposteljnih"} sob?`,
+          text: `Hotel ima $${R}$ ${verbOf(R, "sobo", "sobi", "sobe", "sob")}, nekaj dvoposteljnih in nekaj triposteljnih, skupaj $${L}$ ${verbOf(L, "ležišče", "ležišči", "ležišča", "ležišč")}. Koliko je ${askT ? "triposteljnih" : "dvoposteljnih"} sob?`,
           answer: num(askT ? tr : d, null, null, [[askT ? d : tr, `To je število ${askT ? "dvoposteljnih" : "triposteljnih"} sob.`], [L / 2.5, "Ne deli ležišč s povprečjem – postavi sistem dveh enačb."]]),
           hint: "Naj bo $x$ število dvoposteljnih in $y$ število triposteljnih sob. Ena enačba šteje sobe, druga ležišča.",
           data: { given: [`R = ${R}`, `L = ${L}`], find: [askT ? "y" : "x"] },
@@ -1384,7 +1385,7 @@ export const DODATNE_MAT_SS12 = [
         const S = n1 + 2 * n2;
         const who = r.pick(NAMES);
         return T({
-          text: `${who} ima v hranilniku $${N}$ kovancev po $1\\ \\text{€}$ in po $2\\ \\text{€}$, skupaj $${S}\\ \\text{€}$. Koliko kovancev po $2\\ \\text{€}$ ima?`,
+          text: `${who} ima v hranilniku $${N}$ ${verbOf(N, "kovanec", "kovanca", "kovance", "kovancev")} po $1\\ \\text{€}$ in po $2\\ \\text{€}$, skupaj $${S}\\ \\text{€}$. Koliko kovancev po $2\\ \\text{€}$ ima?`,
           answer: num(n2, null, null, [[n1, "To je število kovancev po 1 €."], [S / 2, "Niso vsi kovanci po 2 € – postavi sistem."]]),
           hint: "Naj bo $x$ število kovancev po $1\\ \\text{€}$ in $y$ po $2\\ \\text{€}$. Zapiši enačbo za število kovancev in za vrednost.",
           data: { given: [`N = ${N}`, `S = ${S}\\ \\text{€}`], find: ["y"] },
@@ -1807,7 +1808,7 @@ export const DODATNE_MAT_SS12 = [
           hint: "Iz obsega najprej izračunaj polmer, nato ploščino.",
           data: { given: [dat("o", tx(o), "cm")], find: ["S"] },
           formula: ["o = 2\\pi r", "S = \\pi r^2"],
-          solution: [`$r = \\dfrac{o}{2\\pi} = \\dfrac{${tx(o)}}{2\\pi} \\approx ${tx(o / (2 * Math.PI), 4)}\\ \\mathrm{cm}$`, `$S = \\pi r^2 ${eq(S, 2)} ${qty(tx(S, 2), U)}$`],
+          solution: [`$r = \\dfrac{o}{2\\pi} = \\dfrac{${tx(o)}}{2\\pi} \\approx ${tx(o / (2 * Math.PI), mestaZa(o / (2 * Math.PI), 4, (x) => Math.PI * x * x, 2))}\\ \\mathrm{cm}$`, `$S = \\pi r^2 ${eq(S, 2)} ${qty(tx(S, 2), U)}$`],
         });
       }
       if (t === 2) {
@@ -1946,10 +1947,10 @@ export const DODATNE_MAT_SS12 = [
         }
         const N = r.pick([20, 24, 25, 30, 36, 40, 48, 50, 60, 80, 120]);
         const k = r.int(2, Math.floor(N / 2));
-        const cat = r.pick([["v šolo hodi peš", "anketiranih dijakov"], ["ima rado matematiko", "anketiranih dijakov"], ["zjutraj pije kavo", "anketiranih odraslih"], ["ima doma mačko", "anketiranih družin"]]);
+        const cat = r.pick([[["v šolo hodi peš", "v šolo hodita peš", "v šolo hodijo peš"], "anketiranih dijakov"], [["ima rad matematiko", "imata rada matematiko", "imajo radi matematiko", "ima rado matematiko"], "anketiranih dijakov"], [["zjutraj pije kavo", "zjutraj pijeta kavo", "zjutraj pijejo kavo"], "anketiranih odraslih"], [["ima doma mačko", "imata doma mačko", "imajo doma mačko"], "anketiranih družin"]]);
         const ang = (k / N) * 360;
         return T({
-          text: `Od $${N}$ ${cat[1]} jih $${k}$ ${cat[0]}. Kolikšen središčni kot pripada tej skupini v strukturnem krogu? Zaokroži na eno decimalko.`,
+          text: `Od $${N}$ ${cat[1]} ${k < 5 ? "" : "jih "}$${k}$ ${verbOf(k, ...cat[0])}. Kolikšen središčni kot pripada tej skupini v strukturnem krogu? Zaokroži na eno decimalko.`,
           answer: num(ang, "°", 1, [[(k / N) * 100, "To je delež v odstotkih; v strukturnem krogu ga pretvori v kot (cel krog je 360°)."], [(k / N) * 180, "Cel krog meri 360°, ne 180°."]]),
           hint: "Delež skupine pomnoži s $360^\\circ$.",
           data: { given: [`N = ${N}`, `k = ${k}`], find: ["\\alpha"] },
@@ -2003,12 +2004,12 @@ export const DODATNE_MAT_SS12 = [
       const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
       const m = S / N;
       return T({
-        text: `Razred A ima $${n1}$ dijakov s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ dijakov s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečno število točk vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+        text: `Razred A ima $${n1}$ ${verbOf(n1, "dijaka", "dijaka", "dijake", "dijakov")} s povprečjem $${tx(m1, 2)}$ točke, razred B pa $${n2}$ ${verbOf(n2, "dijaka", "dijaka", "dijake", "dijakov")} s povprečjem $${tx(m2, 2)}$ točke. Kolikšno je povprečno število točk vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
         answer: num(m, null, 2, [[(m1 + m2) / 2, "Razreda sta različno velika – izračunaj skupno vsoto točk in jo deli s številom vseh dijakov."], [S / 2, "Deliti moraš s številom vseh dijakov."]]),
         hint: "Za vsak razred izračunaj vsoto točk (povprečje krat število dijakov).",
         data: { given: [`n_A = ${n1}`, `\\bar{x}_A = ${tx(m1, 2)}`, `n_B = ${n2}`, `\\bar{x}_B = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
         formula: "\\bar{x} = \\dfrac{n_A \\bar{x}_A + n_B \\bar{x}_B}{n_A + n_B}",
-        solution: [`Vsota A: $${n1} \\cdot ${tx(m1, 2)} = ${A.S}$, vsota B: $${n2} \\cdot ${tx(m2, 2)} = ${B.S}$`, `Skupaj: $${S}$ točk, $${N}$ dijakov`, `$\\bar{x} = \\dfrac{${S}}{${N}} ${eq(m, 2)} ${tx(m, 2)}$`],
+        solution: [`Vsota A: $${n1} \\cdot ${tx(m1, 2)} = ${A.S}$, vsota B: $${n2} \\cdot ${tx(m2, 2)} = ${B.S}$`, `Skupaj: $${S}$ ${verbOf(S, "točka", "točki", "točke", "točk")}, $${N}$ ${verbOf(N, "dijak", "dijaka", "dijaki", "dijakov")}`, `$\\bar{x} = \\dfrac{${S}}{${N}} ${eq(m, 2)} ${tx(m, 2)}$`],
       });
     },
   },
@@ -2468,9 +2469,9 @@ export const DODATNE_MAT_SS12 = [
       const n0 = k * (2 * xs + c0);
       const R = k * (c0 + xs) ** 2;
       const askR = r.next() < 0.5;
-      const what = r.pick(["sladoledov", "vstopnic", "majic", "kosov peciva"]);
+      const what = r.pick([["sladoled", "sladoleda", "sladolede", "sladoledov"], ["vstopnico", "vstopnici", "vstopnice", "vstopnic"], ["majico", "majici", "majice", "majic"], ["kos peciva", "kosa peciva", "kose peciva", "kosov peciva"]]);
       return T({
-        text: `Pri ceni $${c0}\\ \\text{€}$ prodajo na dan $${n0}$ ${what}. Za vsak evro podražitve prodajo $${k}$ manj. Pri kateri ceni je prihodek največji${askR ? " in koliko znaša? Vpiši največji prihodek v €." : "? Vpiši ceno v €."}`,
+        text: `Pri ceni $${c0}\\ \\text{€}$ prodajo na dan $${n0}$ ${verbOf(n0, ...what)}. Za vsak evro podražitve prodajo $${k}$ manj. Pri kateri ceni je prihodek največji${askR ? " in koliko znaša? Vpiši največji prihodek v €." : "? Vpiši ceno v €."}`,
         answer: askR ? num(R, "€", null, [[c0 * n0, "To je sedanji prihodek – poišči teme parabole."]], { unitAlternatives: ["eur", "evrov"] }) : num(c0 + xs, "€", null, [[xs, "To je podražitev; vprašanje je po novi ceni."], [n0 / (2 * k), "Pri računu temena upoštevaj tudi sedanjo ceno."]], { unitAlternatives: ["eur", "evrov"] }),
         hint: "Naj bo $x$ podražitev v evrih. Prihodek je $R(x) = (c + x)(n - kx)$ – poišči teme.",
         data: { given: [`c = ${c0}\\ \\text{€}`, `n = ${n0}`, `k = ${k}`], find: [askR ? "R_{\\max}" : "c + x"] },
@@ -3042,13 +3043,14 @@ export const DODATNE_MAT_SS12 = [
         do N = r.int(2, 200);
         while (isPow(N, b));
         const v = Math.log(N) / Math.log(b);
+        const mest = 5 + dodatnaMesta((e) => roundHalfUp(Math.log10(N), 5 + e) / roundHalfUp(Math.log10(b), 5 + e), v, 3);
         return T({
           text: `Izračunaj $\\log_{${b}} ${N}$ na tri decimalke. Uporabi prehod na desetiški ali naravni logaritem.`,
           answer: num(v, null, 3, [[Math.log10(N), `Logaritem števila ${N} moraš deliti še z logaritmom osnove.`], [Math.log10(N) - Math.log10(b), "Prehod na novo osnovo je količnik logaritmov, ne razlika."]]),
           hint: "Uporabi formulo za prehod na novo osnovo.",
           data: { given: [`x = \\log_{${b}} ${N}`], find: ["x"] },
           formula: "\\log_a b = \\dfrac{\\log b}{\\log a}",
-          solution: [`$\\log_{${b}} ${N} = \\dfrac{\\log ${N}}{\\log ${b}}$`, `$= \\dfrac{${tx(Math.log10(N), 5)}}{${tx(Math.log10(b), 5)}} ${eq(v, 3)} ${tx(v, 3)}$`],
+          solution: [`$\\log_{${b}} ${N} = \\dfrac{\\log ${N}}{\\log ${b}}$`, `$= \\dfrac{${tx(Math.log10(N), mest)}}{${tx(Math.log10(b), mest)}} ${eq(v, 3)} ${tx(v, 3)}$`],
         });
       }
       if (t === 1) {
@@ -3346,6 +3348,7 @@ export const DODATNE_MAT_SS12 = [
         const al = r.int(15, 35);
         const be = al + r.int(10, 30);
         const h = d / (1 / tan(al) - 1 / tan(be));
+        const x = (d * tan(al)) / (tan(be) - tan(al));
         const what = r.pick(["stolpa", "cerkvenega zvonika", "dimnika", "skale"]);
         return T({
           text: `Vrh ${what} vidimo pod kotom $${al}^\\circ$. Ko se mu po ravnem približamo za $${d}\\ \\mathrm{m}$, ga vidimo pod kotom $${be}^\\circ$. Kako visok je? Zaokroži na eno decimalko.`,
@@ -3353,33 +3356,35 @@ export const DODATNE_MAT_SS12 = [
           hint: "Naj bo $x$ razdalja od bližje točke do vznožja. Iz obeh pravokotnih trikotnikov zapiši višino: $h = x \\tan \\beta = (x + d)\\tan \\alpha$.",
           data: { given: [dat("d", d, "m"), `\\alpha = ${al}^\\circ`, `\\beta = ${be}^\\circ`], find: ["h"] },
           formula: ["h = x \\cdot \\tan \\beta", "h = (x + d) \\cdot \\tan \\alpha"],
-          solution: [`$x \\tan ${be}^\\circ = (x + ${d}) \\tan ${al}^\\circ$`, `$x = \\dfrac{${d} \\tan ${al}^\\circ}{\\tan ${be}^\\circ - \\tan ${al}^\\circ} \\approx ${tx((d * tan(al)) / (tan(be) - tan(al)), 2)}\\ \\mathrm{m}$`, `$h = x \\tan ${be}^\\circ ${eq(h, 1)} ${qty(tx(h, 1), "m")}$`],
+          solution: [`$x \\tan ${be}^\\circ = (x + ${d}) \\tan ${al}^\\circ$`, `$x = \\dfrac{${d} \\tan ${al}^\\circ}{\\tan ${be}^\\circ - \\tan ${al}^\\circ} \\approx ${tx(x, mestaZa(x, 2, (v) => v * tan(be), 1))}\\ \\mathrm{m}$`, `$h = x \\tan ${be}^\\circ ${eq(h, 1)} ${qty(tx(h, 1), "m")}$`],
         });
       }
       if (t === 1) {
         const b = r.dec(4, 20, 1);
         const al = r.int(25, 75);
         const S = b * b * sin(al) * cos(al);
+        const k = 3 + dodatnaMesta((e) => (roundHalfUp(b * sin(al), 3 + e) * roundHalfUp(2 * b * cos(al), 3 + e)) / 2, S, 2);
         return T({
           text: `Enakokraki trikotnik ima krak $b = ${tx(b)}\\ \\mathrm{cm}$ in kot ob osnovnici $\\alpha = ${al}^\\circ$. Izračunaj njegovo ploščino. Zaokroži na dve decimalki.`,
           answer: num(S, "cm²", 2, [[2 * S, "Ploščina trikotnika je (osnovnica · višina) : 2."], [(b * b * sin(al)) / 2, "Osnovnica je 2b · cos α, višina b · sin α."]], { unitAlternatives: ["cm2"] }),
           hint: "Višina na osnovnico razdeli trikotnik na dva pravokotna trikotnika s hipotenuzo $b$.",
           data: { given: [dat("b", tx(b), "cm"), `\\alpha = ${al}^\\circ`], find: ["S"] },
           formula: ["v = b \\cdot \\sin \\alpha", "\\dfrac{a}{2} = b \\cdot \\cos \\alpha", "S = \\dfrac{a \\cdot v}{2}"],
-          solution: [`$v = ${tx(b)} \\cdot \\sin ${al}^\\circ \\approx ${tx(b * sin(al), 3)}\\ \\mathrm{cm}$`, `$a = 2 \\cdot ${tx(b)} \\cdot \\cos ${al}^\\circ \\approx ${tx(2 * b * cos(al), 3)}\\ \\mathrm{cm}$`, `$S = \\dfrac{a \\cdot v}{2} ${eq(S, 2)} ${qty(tx(S, 2), "cm^2")}$`],
+          solution: [`$v = ${tx(b)} \\cdot \\sin ${al}^\\circ \\approx ${tx(b * sin(al), k)}\\ \\mathrm{cm}$`, `$a = 2 \\cdot ${tx(b)} \\cdot \\cos ${al}^\\circ \\approx ${tx(2 * b * cos(al), k)}\\ \\mathrm{cm}$`, `$S = \\dfrac{a \\cdot v}{2} ${eq(S, 2)} ${qty(tx(S, 2), "cm^2")}$`],
         });
       }
       const p = r.pick([5, 6, 8, 10, 12]);
       const h = r.dec(0.3, 1.2, 2);
       const ang = atan(p / 100);
       const L = h / sin(ang);
+      const mest = mestaZa(ang, 3, (x) => h / sin(x), 2);
       return T({
         text: `Klančina za invalidski voziček ima naklon $${p}\\ \\%$ (na $100\\ \\mathrm{m}$ vodoravne razdalje se dvigne za $${p}\\ \\mathrm{m}$). Premagati mora višino $${tx(h)}\\ \\mathrm{m}$. Kako dolga je klančina (poševna dolžina)? Zaokroži na dve decimalki.`,
         answer: num(L, "m", 2, [[h / (p / 100), "To je vodoravna dolžina; klančina je poševna (hipotenuza)."], [h / sin(p), `Naklon ${p} % ni kot ${p}°; kot izračunaj iz tan α = ${p}/100.`]]),
         hint: "Naklon v odstotkih je $\\tan \\alpha = \\dfrac{p}{100}$. Iz tega izračunaj kot, nato dolžino klančine s sinusom.",
         data: { given: [`p = ${p}\\ \\%`, dat("h", tx(h), "m")], find: ["L"] },
         formula: ["\\tan \\alpha = \\dfrac{p}{100}", "\\sin \\alpha = \\dfrac{h}{L}"],
-        solution: [`$\\tan \\alpha = ${tx(p / 100)}$, $\\alpha \\approx ${tx(ang, 3)}^\\circ$`, `$L = \\dfrac{h}{\\sin \\alpha} = \\dfrac{${tx(h)}}{\\sin ${tx(ang, 3)}^\\circ} ${eq(L, 2)} ${qty(tx(L, 2), "m")}$`],
+        solution: [`$\\tan \\alpha = ${tx(p / 100)}$, $\\alpha \\approx ${tx(ang, mest)}^\\circ$`, `$L = \\dfrac{h}{\\sin \\alpha} = \\dfrac{${tx(h)}}{\\sin ${tx(ang, mest)}^\\circ} ${eq(L, 2)} ${qty(tx(L, 2), "m")}$`],
       });
     },
   },

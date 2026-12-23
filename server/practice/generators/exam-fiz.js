@@ -4,10 +4,15 @@
 // Dvojezično: gen(level, r, _topic, lang), L = bi(lang); vse naključne izbire so pred izbiro besedil,
 // zato isto seme v obeh jezikih da isto nalogo. Angleško besedilo je nespremenjeno.
 import { en, num, numM, dq, roundToL, bi, task as baseTask } from "./exam-util.js";
+import { mestaZa } from "../mesta.js";
+import { roundHalfUp } from "../check.js";
 import { decimalke } from "./matura-util.js";
 
 const T = (slug) => `FIZ-EXB/${slug}`;
 const G = 10;
+// »≈« le, kadar je vrednost res zaokrožena: 200/8 = 25.0, 100/7 ≈ 14.3.
+const znak = (x, d) => (Math.abs(x - roundHalfUp(x, d)) > 1e-9 ? "\\approx" : "=");
+const pr = (x, d) => `${znak(x, d)} ${en(x, d)}`;
 const rad = (deg) => (deg * Math.PI) / 180;
 // Hindijska rešitev: zadnja vrstica, ki je samo račun, dobi »उत्तर:« (angleška ostane nespremenjena).
 const DEV = /[\u0900-\u097F]/;
@@ -235,7 +240,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("W", W, "J"), dq("t", t, "s")], find: ["P"] },
             hint: L("Power is the rate of doing work.", "कार्य करने की दर को शक्ति कहते हैं।"),
             formula: "P = \\dfrac{W}{t}",
-            solution: `$P = \\dfrac{${W}}{${t}}$\n$P \\approx ${en(W / t, 1)}\\ \\text{W}$`,
+            solution: `$P = \\dfrac{${W}}{${t}}$\n$P ${pr(W / t, 1)}\\ \\text{W}$`,
           });
         }
         const k = r.pick([50, 100, 200, 400, 500, 800]), x = r.pick([0.02, 0.05, 0.1, 0.15, 0.2]);
@@ -249,7 +254,7 @@ export const EXAM_FIZ = [
           data: { given: [dq("k", k, "N/m"), dq("x", x, "m")], find: ["E_{el}"] },
           hint: L("Elastic energy depends on the square of the compression.", "प्रत्यास्थ ऊर्जा संपीडन के वर्ग पर निर्भर करती है।"),
           formula: "E_{el} = \\tfrac12 k x^2",
-          solution: `$E_{el} = \\tfrac12 \\cdot ${k} \\cdot ${en(x)}^2$\n$E_{el} \\approx ${en(E, 3)}\\ \\text{J}$`,
+          solution: `$E_{el} = \\tfrac12 \\cdot ${k} \\cdot ${en(x)}^2$\n$E_{el} ${pr(E, 3)}\\ \\text{J}$`,
         });
       }
       if (level === 2) {
@@ -281,7 +286,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("m", m, "kg"), dq("v", kmh, "km/h"), dq("F", F, "N")], find: ["s"] },
             hint: L("The braking force does work equal to the car's kinetic energy.", "ब्रेक बल द्वारा किया गया कार्य कार की गतिज ऊर्जा के बराबर होता है।"),
             formula: "F s = \\tfrac12 m v^2",
-            solution: `$v = ${kmh} / 3.6 = ${en(vv)}\\ \\text{m/s}$\n$E_k = \\tfrac12 \\cdot ${m} \\cdot ${en(vv)}^2 = ${en(0.5 * m * vv * vv)}\\ \\text{J}$\n$s = \\dfrac{${en(0.5 * m * vv * vv)}}{${F}} \\approx ${en(d, 1)}\\ \\text{m}$`,
+            solution: `$v = ${kmh} / 3.6 = ${en(vv)}\\ \\text{m/s}$\n$E_k = \\tfrac12 \\cdot ${m} \\cdot ${en(vv)}^2 = ${en(0.5 * m * vv * vv)}\\ \\text{J}$\n$s = \\dfrac{${en(0.5 * m * vv * vv)}}{${F}} ${pr(d, 1)}\\ \\text{m}$`,
           });
         }
         if (v === 2) {
@@ -296,7 +301,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("k", k, "N/m"), dq("x", x, "m"), dq("m", m, "kg")], find: ["v"] },
             hint: L("Elastic energy of the spring becomes kinetic energy of the block.", "स्प्रिंग की प्रत्यास्थ ऊर्जा गुटके की गतिज ऊर्जा में बदल जाती है।"),
             formula: "\\tfrac12 k x^2 = \\tfrac12 m v^2",
-            solution: `$E = \\tfrac12 \\cdot ${k} \\cdot ${en(x)}^2 = ${en(0.5 * k * x * x)}\\ \\text{J}$\n$v = \\sqrt{\\dfrac{2E}{m}} = \\sqrt{\\dfrac{${en(k * x * x)}}{${en(m)}}} \\approx ${en(vv, 2)}\\ \\text{m/s}$`,
+            solution: `$E = \\tfrac12 \\cdot ${k} \\cdot ${en(x)}^2 = ${en(0.5 * k * x * x)}\\ \\text{J}$\n$v = \\sqrt{\\dfrac{2E}{m}} = \\sqrt{\\dfrac{${en(k * x * x)}}{${en(m)}}} ${pr(vv, 2)}\\ \\text{m/s}$`,
           });
         }
         const V = r.pick([200, 500, 1000, 1500, 2000]), h = r.pick([5, 8, 10, 15, 20]), t = r.pick([60, 120, 300, 600]);
@@ -310,7 +315,7 @@ export const EXAM_FIZ = [
           data: { given: [dq("V", V, "L"), dq("h", h, "m"), dq("t", t, "s"), dq("g", 10, "m/s^2")], find: ["P"] },
           hint: L("Find the mass of water, the work $mgh$ done on it, and divide by the time.", "पानी का द्रव्यमान और उस पर किया गया कार्य $mgh$ ज्ञात कीजिए, फिर समय से भाग दीजिए।"),
           formula: "P = \\dfrac{mgh}{t}",
-          solution: `$m = ${V}\\ \\text{kg}$\n$W = ${V} \\cdot 10 \\cdot ${h} = ${V * G * h}\\ \\text{J}$\n$P = \\dfrac{${V * G * h}}{${t}} \\approx ${en(P, 1)}\\ \\text{W}$`,
+          solution: `$m = ${V}\\ \\text{kg}$\n$W = ${V} \\cdot 10 \\cdot ${h} = ${V * G * h}\\ \\text{J}$\n$P = \\dfrac{${V * G * h}}{${t}} ${pr(P, 1)}\\ \\text{W}$`,
         });
       }
       const v = r.int(0, 3);
@@ -326,7 +331,7 @@ export const EXAM_FIZ = [
           data: { given: [dq("m", m, "kg"), dq("h", h, "m"), dq("t", t, "s"), `\\eta = ${en(eta * 100)}\\%`, dq("g", 10, "m/s^2")], find: ["P_{in}"] },
           hint: L("Find the useful power $mgh/t$, then the input power from the efficiency.", "पहले उपयोगी शक्ति $mgh/t$ ज्ञात कीजिए, फिर दक्षता से निवेशी शक्ति ज्ञात कीजिए।"),
           formula: ["P = \\dfrac{mgh}{t}", "\\eta = \\dfrac{P}{P_{in}}"],
-          solution: `$W = ${m} \\cdot 10 \\cdot ${h} = ${m * G * h}\\ \\text{J}$\n$P = ${m * G * h} / ${t} \\approx ${en(P, 2)}\\ \\text{W}$\n$P_{in} = P / ${en(eta)} \\approx ${en(P / eta, 1)}\\ \\text{W}$`,
+          solution: `$W = ${m} \\cdot 10 \\cdot ${h} = ${m * G * h}\\ \\text{J}$\n$P = ${m * G * h} / ${t} ${pr(P, mestaZa(P, 2, (x) => x / eta, 1))}\\ \\text{W}$\n$P_{in} = P / ${en(eta)} ${pr(P / eta, 1)}\\ \\text{W}$`,
         });
       }
       if (v === 1) {
@@ -348,6 +353,7 @@ export const EXAM_FIZ = [
       if (v === 2) {
         const len = r.pick([0.4, 0.8, 1, 1.6, 2, 2.5]), th = r.pick([30, 45, 60, 90]);
         const vv = Math.sqrt(2 * G * len * (1 - Math.cos((th * Math.PI) / 180)));
+        const hh = len * (1 - Math.cos((th * Math.PI) / 180)), dh = mestaZa(hh, 3, (x) => Math.sqrt(2 * G * x), 2);
         return task({
           text: L(
             `A pendulum of length ${en(len)} m is released from rest with the string at ${th}° to the vertical. What is the speed of the bob at the lowest point, in m/s?${roundToL(2, lang)}${gtxt}`,
@@ -357,7 +363,7 @@ export const EXAM_FIZ = [
           data: { given: [dq("L", len, "m"), `\\theta = ${th}^\\circ`, dq("g", 10, "m/s^2")], find: ["v"] },
           hint: L("Find how far the bob drops vertically, then use conservation of energy.", "ज्ञात कीजिए कि गोलक ऊर्ध्वाधर दिशा में कितना नीचे आता है, फिर ऊर्जा संरक्षण का प्रयोग कीजिए।"),
           formula: ["h = L(1 - \\cos\\theta)", "v = \\sqrt{2gh}"],
-          solution: `$h = ${en(len)}(1 - \\cos ${th}^\\circ) \\approx ${en(len * (1 - Math.cos((th * Math.PI) / 180)), 3)}\\ \\text{m}$\n$v = \\sqrt{2 \\cdot 10 \\cdot ${en(len * (1 - Math.cos((th * Math.PI) / 180)), 3)}} \\approx ${en(vv, 2)}\\ \\text{m/s}$`,
+          solution: `$h = ${en(len)}(1 - \\cos ${th}^\\circ) \\approx ${en(hh, dh)}\\ \\text{m}$\n$v = \\sqrt{2 \\cdot 10 \\cdot ${en(hh, dh)}} \\approx ${en(vv, 2)}\\ \\text{m/s}$`,
         });
       }
       const Pw = r.pick([20, 30, 40, 60, 75]), kmh = r.pick([72, 90, 108, 126]), dist = r.pick([10, 20, 50, 100]);
@@ -372,7 +378,7 @@ export const EXAM_FIZ = [
         data: { given: [dq("P", Pw, "kW"), dq("v", kmh, "km/h"), dq("s", dist, "km")], find: ["W"] },
         hint: L("At constant speed the engine force equals the resistance: $F = P/v$. Then $W = Fs$.", "नियत चाल पर इंजन का बल प्रतिरोधी बल के बराबर होता है: $F = P/v$। फिर $W = Fs$।"),
         formula: ["P = F v", "W = F s"],
-        solution: `$v = ${kmh}/3.6 = ${en(vv)}\\ \\text{m/s}$\n$F = \\dfrac{${Pw * 1000}}{${en(vv)}} \\approx ${en(F, dF)}\\ \\text{N}$\n$W = ${en(F, dF)} \\cdot ${dist * 1000} \\approx ${en(W / 1e6, 1)} \\times 10^6\\ \\text{J} = ${en(W / 1e6, 1)}\\ \\text{MJ}$`,
+        solution: `$v = ${kmh}/3.6 = ${en(vv)}\\ \\text{m/s}$\n$F = \\dfrac{${Pw * 1000}}{${en(vv)}} ${pr(F, dF)}\\ \\text{N}$\n$W = ${en(F, dF)} \\cdot ${dist * 1000} ${znak(F, dF) === "=" ? znak(W / 1e6, 1) : "\\approx"} ${en(W / 1e6, 1)} \\times 10^6\\ \\text{J} = ${en(W / 1e6, 1)}\\ \\text{MJ}$`,
       });
     },
   },
@@ -631,7 +637,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("L", len, "m"), dq("g", 10, "m/s^2")], find: ["T"] },
             hint: L("The period depends only on the length and $g$.", "आवर्तकाल केवल लंबाई और $g$ पर निर्भर करता है।"),
             formula: "T = 2\\pi\\sqrt{\\dfrac{L}{g}}",
-            solution: `$T = 2\\pi\\sqrt{${en(len)}/10} = 2\\pi \\cdot ${en(Math.sqrt(len / G), 4)}$\n$T \\approx ${en(T, 2)}\\ \\text{s}$`,
+            solution: `$T = 2\\pi\\sqrt{${en(len)}/10} = 2\\pi \\cdot ${en(Math.sqrt(len / G), mestaZa(Math.sqrt(len / G), 4, (x) => TP * x, 2))}$\n$T \\approx ${en(T, 2)}\\ \\text{s}$`,
           });
         }
         if (v === 1) {
@@ -646,7 +652,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("m", m, "kg"), dq("k", k, "N/m")], find: ["T"] },
             hint: L("A heavier mass oscillates more slowly, a stiffer spring faster.", "भारी द्रव्यमान धीमे दोलन करता है, कठोर स्प्रिंग तेज़।"),
             formula: "T = 2\\pi\\sqrt{\\dfrac{m}{k}}",
-            solution: `$T = 2\\pi\\sqrt{${en(m)}/${k}} = 2\\pi \\cdot ${en(Math.sqrt(m / k), 4)}$\n$T \\approx ${en(T, 3)}\\ \\text{s}$`,
+            solution: `$T = 2\\pi\\sqrt{${en(m)}/${k}} = 2\\pi \\cdot ${en(Math.sqrt(m / k), mestaZa(Math.sqrt(m / k), 4, (x) => TP * x, 3))}$\n$T \\approx ${en(T, 3)}\\ \\text{s}$`,
           });
         }
         if (v === 2) {
@@ -710,7 +716,7 @@ export const EXAM_FIZ = [
         }
         if (v === 2) {
           const m = r.pick([0.1, 0.2, 0.5, 1, 2]), k = r.pick([20, 50, 80, 200, 500]), A = r.pick([0.02, 0.05, 0.1]);
-          const vm = A * Math.sqrt(k / m);
+          const vm = A * Math.sqrt(k / m), w = Math.sqrt(k / m), dw = mestaZa(w, 3, (x) => A * x, 3);
           return task({
             text: L(
               `A ${en(m)} kg block on a spring (k = ${k} N/m) oscillates with amplitude ${en(A)} m. What is its maximum speed, in m/s?${roundToL(3, lang)}`,
@@ -720,7 +726,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("m", m, "kg"), dq("k", k, "N/m"), dq("A", A, "m")], find: ["v_{max}"] },
             hint: L("Find $\\omega$ from $k$ and $m$ first, then $v_{max} = A\\omega$.", "पहले $k$ और $m$ से $\\omega$ ज्ञात कीजिए, फिर $v_{max} = A\\omega$।"),
             formula: ["\\omega = \\sqrt{\\dfrac{k}{m}}", "v_{max} = A\\omega"],
-            solution: `$\\omega = \\sqrt{${k}/${en(m)}} \\approx ${en(Math.sqrt(k / m), 3)}\\ \\text{rad/s}$\n$v_{max} = ${en(A)} \\cdot ${en(Math.sqrt(k / m), 3)} \\approx ${en(vm, 3)}\\ \\text{m/s}$`,
+            solution: `$\\omega = \\sqrt{${k}/${en(m)}} \\approx ${en(w, dw)}\\ \\text{rad/s}$\n$v_{max} = ${en(A)} \\cdot ${en(w, dw)} \\approx ${en(vm, 3)}\\ \\text{m/s}$`,
           });
         }
         const m = r.pick([0.2, 0.5, 1, 2]), f = r.pick([0.5, 1, 2, 2.5, 5]);
@@ -741,6 +747,7 @@ export const EXAM_FIZ = [
       if (v === 0) {
         const A = r.pick([0.05, 0.1, 0.2]), w = r.int(2, 10), fr = r.pick([0.25, 0.4, 0.5, 0.6, 0.8]);
         const x = A * fr, vv = w * Math.sqrt(A * A - x * x);
+        const kor = en(vv / w, mestaZa(vv / w, 4, (y) => w * y, 3));
         return task({
           text: L(
             `A particle in SHM has amplitude ${en(A)} m and angular frequency ${w} rad/s. What is its speed when it is ${en(x)} m from equilibrium, in m/s?${roundToL(3, lang)}`,
@@ -750,7 +757,7 @@ export const EXAM_FIZ = [
           data: { given: [dq("A", A, "m"), dq("\\omega", w, "rad/s"), dq("x", x, "m")], find: ["v"] },
           hint: L("Use energy conservation: $\\tfrac12 kA^2 = \\tfrac12 kx^2 + \\tfrac12 mv^2$, which gives $v = \\omega\\sqrt{A^2 - x^2}$.", "ऊर्जा संरक्षण का प्रयोग कीजिए: $\\tfrac12 kA^2 = \\tfrac12 kx^2 + \\tfrac12 mv^2$, जिससे $v = \\omega\\sqrt{A^2 - x^2}$ मिलता है।"),
           formula: "v = \\omega\\sqrt{A^2 - x^2}",
-          solution: `$A^2 - x^2 = ${en(A * A)} - ${en(x * x)} = ${en(A * A - x * x)}$\n$\\sqrt{${en(A * A - x * x)}} \\approx ${en(Math.sqrt(A * A - x * x), 4)}$\n$v = ${w} \\cdot ${en(Math.sqrt(A * A - x * x), 4)} \\approx ${en(vv, 3)}\\ \\text{m/s}$`,
+          solution: `$A^2 - x^2 = ${en(A * A)} - ${en(x * x)} = ${en(A * A - x * x)}$\n$\\sqrt{${en(A * A - x * x)}} \\approx ${kor}$\n$v = ${w} \\cdot ${kor} \\approx ${en(vv, 3)}\\ \\text{m/s}$`,
         });
       }
       if (v === 1) {
@@ -1129,7 +1136,7 @@ export const EXAM_FIZ = [
         }
         if (v === 1) {
           const f = r.pick([10, 15, 20]), u = f + r.pick([5, 10, 20, 30]), h = r.pick([1, 2, 3, 4, 5]);
-          const vv = (u * f) / (u - f), hi = (h * vv) / u;
+          const vv = (u * f) / (u - f), hi = (h * vv) / u, pov = en(vv / u, mestaZa(vv / u, 3, (x) => h * x, 2));
           return task({
             text: L(
               `A ${h} cm tall object stands ${u} cm in front of a converging lens of focal length ${f} cm. How tall is the real image, in cm?${roundToL(2, lang)}`,
@@ -1139,7 +1146,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("h", h, "cm"), dq("u", u, "cm"), dq("f", f, "cm")], find: ["h'"] },
             hint: L("Find the image distance $v$ first, then the magnification $v/u$.", "पहले प्रतिबिंब की दूरी $v$ ज्ञात कीजिए, फिर आवर्धन $v/u$।"),
             formula: ["\\dfrac{1}{f} = \\dfrac{1}{u} + \\dfrac{1}{v}", "\\dfrac{h'}{h} = \\dfrac{v}{u}"],
-            solution: `$v = \\dfrac{${u} \\cdot ${f}}{${u} - ${f}} \\approx ${en(vv, 2)}\\ \\text{cm}$\n$m = \\dfrac{v}{u} \\approx ${en(vv / u, 3)}$\n$h' = ${h} \\cdot ${en(vv / u, 3)} \\approx ${en(hi, 2)}\\ \\text{cm}$`,
+            solution: `$v = \\dfrac{${u} \\cdot ${f}}{${u} - ${f}} \\approx ${en(vv, 2)}\\ \\text{cm}$\n$m = \\dfrac{v}{u} \\approx ${pov}$\n$h' = ${h} \\cdot ${pov} \\approx ${en(hi, 2)}\\ \\text{cm}$`,
           });
         }
         if (v === 2) {
@@ -1322,7 +1329,7 @@ export const EXAM_FIZ = [
         if (v === 1) {
           const T = r.pick([4, 5, 6, 8, 10]), t = r.pick([3, 7, 9, 12, 15]), N0 = r.pick([1000, 2000, 5000]);
           if (t % T === 0) return null;
-          const N = N0 * 2 ** (-t / T);
+          const N = N0 * 2 ** (-t / T), del = en(2 ** (-t / T), mestaZa(2 ** (-t / T), 4, (x) => N0 * x, 0));
           return task({
             text: L(
               `A sample contains ${N0} radioactive nuclei with a half-life of ${T} h. How many remain after ${t} h?${roundToL(0, lang)}`,
@@ -1332,7 +1339,7 @@ export const EXAM_FIZ = [
             data: { given: [dq("N_0", N0), dq("T_{1/2}", T, "h"), dq("t", t, "h")], find: ["N"] },
             hint: L("Find the (non-integer) number of half-lives $t/T$, then use $N = N_0 \\cdot 2^{-t/T}$.", "अर्धायुओं की (भिन्नात्मक) संख्या $t/T$ ज्ञात कीजिए, फिर $N = N_0 \\cdot 2^{-t/T}$ का प्रयोग कीजिए।"),
             formula: "N = N_0 \\cdot 2^{-t/T_{1/2}}",
-            solution: `$t/T_{1/2} = ${t}/${T} = ${en(t / T, 3)}$\n$2^{-${en(t / T, 3)}} \\approx ${en(2 ** (-t / T), 4)}$\n$N = ${N0} \\cdot ${en(2 ** (-t / T), 4)} \\approx ${en(N, 0)}$`,
+            solution: `$t/T_{1/2} = ${t}/${T} = ${en(t / T, 3)}$\n$2^{-${en(t / T, 3)}} \\approx ${del}$\n$N = ${N0} \\cdot ${del} \\approx ${en(N, 0)}$`,
           });
         }
         if (v === 2) {
@@ -1413,7 +1420,7 @@ export const EXAM_FIZ = [
       }
       const [nuc, Z, A, mass] = r.pick([["^{4}_{2}\\mathrm{He}", 2, 4, 4.0026], ["^{12}_{6}\\mathrm{C}", 6, 12, 12], ["^{16}_{8}\\mathrm{O}", 8, 16, 15.9949], ["^{7}_{3}\\mathrm{Li}", 3, 7, 7.016], ["^{56}_{26}\\mathrm{Fe}", 26, 56, 55.9349]]);
       const mH = 1.0078, mn = 1.0087;
-      const dm = Z * mH + (A - Z) * mn - mass, Eb = dm * 931.5, per = Eb / A;
+      const dm = Z * mH + (A - Z) * mn - mass, Eb = dm * 931.5, per = Eb / A, dE = mestaZa(Eb, 1, (x) => x / A, 2);
       return task({
         text: L(
           `The atomic mass of $${nuc}$ is ${en(mass)} u. Using $m(^1\\mathrm{H}) = 1.0078$ u, $m_n = 1.0087$ u and 1 u = 931.5 MeV, what is the binding energy per nucleon, in MeV?${roundToL(2, lang)}`,
@@ -1423,7 +1430,7 @@ export const EXAM_FIZ = [
         data: { given: [dq("m", mass, "u"), dq("m_H", 1.0078, "u"), dq("m_n", 1.0087, "u"), `Z = ${Z}`, `A = ${A}`, "1\\ \\mathrm{u} = 931.5\\ \\mathrm{MeV}"], find: ["E_b/A"] },
         hint: L("Find the mass defect (mass of separate nucleons minus the atom's mass), convert it to energy, then divide by $A$.", "द्रव्यमान क्षति (अलग-अलग न्यूक्लिऑनों का कुल द्रव्यमान − परमाणु का द्रव्यमान) ज्ञात कीजिए, उसे ऊर्जा में बदलिए, फिर $A$ से भाग दीजिए।"),
         formula: ["\\Delta m = Z m_H + (A - Z) m_n - m", "E_b = \\Delta m \\cdot 931.5\\ \\text{MeV/u}"],
-        solution: `$\\Delta m = ${Z} \\cdot 1.0078 + ${A - Z} \\cdot 1.0087 - ${en(mass)} = ${en(dm, 4)}\\ \\text{u}$\n$E_b = ${en(dm, 4)} \\cdot 931.5 \\approx ${en(Eb, 1)}\\ \\text{MeV}$\n$E_b/A = ${en(Eb, 1)}/${A} \\approx ${en(per, 2)}\\ \\text{MeV}$`,
+        solution: `$\\Delta m = ${Z} \\cdot 1.0078 + ${A - Z} \\cdot 1.0087 - ${en(mass)} = ${en(dm, 4)}\\ \\text{u}$\n$E_b = ${en(dm, 4)} \\cdot 931.5 \\approx ${en(Eb, dE)}\\ \\text{MeV}$\n$E_b/A = ${en(Eb, dE)}/${A} \\approx ${en(per, 2)}\\ \\text{MeV}$`,
       });
     },
   },

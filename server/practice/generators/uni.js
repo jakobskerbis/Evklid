@@ -1,7 +1,9 @@
 // Generatorji nalog za fakultetne predmete (1. stopnja).
 // Teme so določene po naslovu (glej server/vsebina/university-data.js), zato isti
 // generator velja za vse predmete in fakultete, ki imajo to temo.
+import { verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
+import { mestaZa } from "../mesta.js";
 import { tx } from "./mat.js";
 import { uniTopicIds } from "../../vsebina/curriculum.js";
 
@@ -357,7 +359,7 @@ export const UNI_GENERATORS = [
       for (let i = 0; i < k; i++) C = (C * (n - i)) / (i + 1);
       const v = C * p ** k * (1 - p) ** (n - k);
       return {
-        text: `Izdelek je pokvarjen z verjetnostjo $${tx(p)}$, neodvisno od drugih. Kolikšna je verjetnost, da je med $${n}$ izdelki natanko $${k}$ ${k === 1 ? "pokvarjen" : k === 2 ? "pokvarjena" : k <= 4 ? "pokvarjeni" : "pokvarjenih"}? Zaokroži ${decWord(4)}.`,
+        text: `Izdelek je pokvarjen z verjetnostjo $${tx(p)}$, neodvisno od drugih. Kolikšna je verjetnost, da ${verbOf(k, "je", "sta", "so")} med $${n}$ izdelki natanko $${k}$ ${k === 1 ? "pokvarjen" : k === 2 ? "pokvarjena" : k <= 4 ? "pokvarjeni" : "pokvarjenih"}? Zaokroži ${decWord(4)}.`,
         answer: num(v, null, 4),
         hint: "Binomska porazdelitev: $P(X = k) = \\binom{n}{k}p^k(1 - p)^{n-k}$.",
         solution: `$\\binom{${n}}{${k}}\\cdot ${tx(p)}^{${k}}\\cdot ${tx(1 - p)}^{${n - k}} \\approx ${r2(v, 4)}$`,
@@ -806,7 +808,7 @@ export const UNI_GENERATORS = [
         text: `Jeklena palica ($E = 210\\ \\mathrm{GPa}$) dolžine $${tx(L)}\\ \\mathrm{m}$ in premera $${d}\\ \\mathrm{mm}$ je obremenjena z natezno silo $${F}\\ \\mathrm{kN}$. Za koliko se podaljša? Rezultat v mm zaokroži ${decWord(3)}.`,
         answer: num(dl, "mm", 3),
         hint: "$\\Delta l = \\dfrac{F l}{E A}$; pazi na enote (N, mm, MPa).",
-        solution: `$\\Delta l = \\dfrac{${F * 1000}\\cdot ${L * 1000}}{210000\\cdot ${r2(A, 2)}} \\approx ${r2(dl, 3)}\\ \\mathrm{mm}$`,
+        solution: `$\\Delta l = \\dfrac{${F * 1000}\\cdot ${L * 1000}}{210000\\cdot ${r2(A, mestaZa(A, 2, (x) => (F * L * 1e6) / (210000 * x), 3))}} \\approx ${r2(dl, 3)}\\ \\mathrm{mm}$`,
       };
     },
   },
@@ -921,7 +923,7 @@ export const UNI_GENERATORS = [
         text: `Pufer vsebuje $${tx(ca)}\\ \\mathrm{mol/L}$ ${name} ($K_a = ${tx(Ka * 10 ** -Math.floor(Math.log10(Ka)))}\\cdot 10^{${Math.floor(Math.log10(Ka))}}$) in $${tx(cb)}\\ \\mathrm{mol/L}$ njene konjugirane baze (natrijeve soli). Izračunaj pH. Zaokroži ${decWord(2)}.`,
         answer: num(pH, null, 2),
         hint: "Henderson-Hasselbalchova enačba: $\\mathrm{pH} = \\mathrm{p}K_a + \\log\\dfrac{c_b}{c_a}$.",
-        solution: `$\\mathrm{pH} = ${r2(-Math.log10(Ka), 2)} + \\log\\dfrac{${tx(cb)}}{${tx(ca)}} \\approx ${r2(pH, 2)}$`,
+        solution: `$\\mathrm{pH} = ${r2(-Math.log10(Ka), mestaZa(-Math.log10(Ka), 2, (x) => x + Math.log10(cb / ca), 2))} + \\log\\dfrac{${tx(cb)}}{${tx(ca)}} \\approx ${r2(pH, 2)}$`,
       };
     },
   },
@@ -1287,7 +1289,7 @@ export const UNI_GENERATORS = [
       return {
         text: `${name[0].toUpperCase() + name.slice(1)} ($M = ${tx(M)}\\ \\mathrm{g/mol}$) kristalizira v ${isFcc ? "ploskovno" : "prostorsko"} centrirani kubični mreži z mrežnim parametrom $a = ${tx(a)}\\ \\mathrm{pm}$. Izračunaj gostoto v $\\mathrm{g/cm^3}$. $N_A = 6{,}022\\cdot 10^{23}\\ \\mathrm{mol^{-1}}$. Zaokroži ${decWord(2)}.`,
         answer: num(rho, "g/cm³", 2, { unitAlternatives: ["g/cm3", "g cm-3"] }),
-        hint: `V osnovni celici sta ${isFcc ? "4 atomi" : "2 atoma"}: $\\rho = \\dfrac{Z M}{N_A a^3}$ ($1\\ \\mathrm{pm} = 10^{-10}\\ \\mathrm{cm}$).`,
+        hint: `V osnovni celici ${isFcc ? "so 4 atomi" : "sta 2 atoma"}: $\\rho = \\dfrac{Z M}{N_A a^3}$ ($1\\ \\mathrm{pm} = 10^{-10}\\ \\mathrm{cm}$).`,
         solution: `$\\rho = \\dfrac{${Z}\\cdot ${tx(M)}}{6{,}022\\cdot 10^{23}\\cdot (${tx(a)}\\cdot 10^{-10})^3} \\approx ${r2(rho, 2)}\\ \\mathrm{g/cm^3}$`,
       };
     },
@@ -1457,7 +1459,7 @@ export const UNI_GENERATORS = [
       const n = r.int(8, 14), m = r.int(4, n - 3), k = r.int(3, 5);
       const v = binom(n, k) - binom(n - m, k);
       return {
-        text: `V skupini je $${n}$ študentov, od tega $${m}$ kemikov. Koliko je $${k}$-članskih skupin, v katerih je vsaj en kemik?`,
+        text: `V skupini je $${n}$ študentov, od tega $${m}$ ${verbOf(m, "kemik", "kemika", "kemiki", "kemikov")}. Koliko je $${k}$-članskih skupin, v katerih je vsaj en kemik?`,
         answer: num(v, null, 0),
         hint: "Od vseh izborov odštej tiste brez kemika.",
         solution: `$\\binom{${n}}{${k}} - \\binom{${n - m}}{${k}} = ${binom(n, k)} - ${binom(n - m, k)} = ${v}$`,
@@ -1535,12 +1537,13 @@ export const UNI_GENERATORS = [
     topics: uniTopicIds("Jedrska fizika"),
     gen(level, r) {
       const [iso, T, unit] = r.pick([["^{131}\\mathrm{I}", 8.02, "dni"], ["^{60}\\mathrm{Co}", 5.27, "let"], ["^{99m}\\mathrm{Tc}", 6.01, "ur"], ["^{32}\\mathrm{P}", 14.3, "dni"], ["^{137}\\mathrm{Cs}", 30.1, "let"]]);
+      const del = unit === "let" ? "leta" : unit === "dni" ? "dneva" : "ure"; // ob decimalnem številu: 8,02 dneva
       const A0 = r.int(10, 900), t = r.dec(0.5, 4, 1) * T;
       const tt = roundHalfUp(t, 1);
       if (level <= 2) {
         const A = A0 * 2 ** (-tt / T);
         return {
-          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${unit}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"}? Zaokroži ${decWord(2)}.`,
+          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${!Number.isInteger(tt) ? del : unit === "let" ? verbOf(tt, "letu", "letih", "letih") : unit === "dni" ? verbOf(tt, "dnevu", "dneh", "dneh") : verbOf(tt, "uri", "urah", "urah")}? Zaokroži ${decWord(2)}.`,
           answer: num(A, "MBq", 2),
           hint: "$A(t) = A_0\\,2^{-t/t_{1/2}} = A_0 e^{-\\lambda t}$, $\\lambda = \\ln 2 / t_{1/2}$.",
           solution: `$A = ${A0}\\cdot 2^{-${tx(tt)}/${tx(T)}} \\approx ${r2(A, 2)}\\ \\mathrm{MBq}$`,
@@ -1549,7 +1552,7 @@ export const UNI_GENERATORS = [
       const f = r.pick([0.5, 0.25, 0.1, 0.05, 0.01]);
       const tx_ = (-T * Math.log(f)) / Math.log(2);
       return {
-        text: `Po kolikšnem času pade aktivnost izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${unit}) na $${tx(f * 100)}\\ \\%$ začetne? Rezultat v ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"} zaokroži ${decWord(1)} (vpiši samo število).`,
+        text: `Po kolikšnem času pade aktivnost izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) na $${tx(f * 100)}\\ \\%$ začetne? Rezultat v ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"} zaokroži ${decWord(1)} (vpiši samo število).`,
         answer: num(tx_, null, 1),
         hint: "Iz $A/A_0 = 2^{-t/t_{1/2}}$ sledi $t = t_{1/2}\\dfrac{\\ln(A_0/A)}{\\ln 2}$.",
         solution: `$t = ${tx(T)}\\cdot\\dfrac{\\ln ${tx(1 / f)}}{\\ln 2} \\approx ${r2(tx_, 1)}$ ${unit}`,
@@ -1597,11 +1600,12 @@ export const UNI_GENERATORS = [
       const x = Math.exp(-dE / (kB * T));
       if (topicId.endsWith("particijska-funkcija") || level === 3) {
         const p1 = x / (1 + x);
+        const k = mestaZa(x, 4, (y) => y / (1 + y), 4);
         return {
           text: `Sistem ima dve stanji z energijama $0$ in $${tx(dE)}\\ \\mathrm{eV}$ (brez degeneracije). Kolikšna je verjetnost, da je pri $${T}\\ \\mathrm{K}$ v višjem stanju? $k_B = 8{,}617\\cdot 10^{-5}\\ \\mathrm{eV/K}$. Zaokroži ${decWord(4)}.`,
           answer: num(p1, null, 4),
           hint: "Particijska funkcija $Z = 1 + e^{-\\Delta E/k_BT}$, verjetnost stanja $p_i = e^{-E_i/k_BT}/Z$.",
-          solution: `$e^{-\\Delta E/k_BT} \\approx ${r2(x, 4)}$, $p = \\dfrac{${r2(x, 4)}}{1 + ${r2(x, 4)}} \\approx ${r2(p1, 4)}$`,
+          solution: `$e^{-\\Delta E/k_BT} \\approx ${r2(x, k)}$, $p = \\dfrac{${r2(x, k)}}{1 + ${r2(x, k)}} \\approx ${r2(p1, 4)}$`,
         };
       }
       return {

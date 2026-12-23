@@ -4,6 +4,8 @@
 // 2) Računske naloge: križanje, spolno vezano dedovanje, krvne skupine, Hardy-Weinberg,
 //    energijska piramida, populacije, mikroskop, DNA, površina in prostornina celice, statistika.
 import { SIM_TOPICS } from "../../../public/sim/katalog.js";
+import { mestaZa } from "../mesta.js";
+import { nOf, verbOf } from "../rng.js";
 import { cross } from "../../../public/sim/bio.js";
 import { sortTask } from "./nar.js";
 import { withMistakes, choicesWhy } from "./mat.js";
@@ -247,7 +249,7 @@ function piramida(level, r) {
     const need = top / (eff / 100) ** steps;
     const who = steps === 2 ? "mesojedec (drugi potrošnik)" : "končni plenilec (tretji potrošnik)";
     return {
-      text: `${who[0].toUpperCase() + who.slice(1)} v enem letu s hrano prejme ${top} kJ energije. Na vsako višjo trofično raven preide ${eff} % energije, od proizvajalcev do njega so ${steps} ${steps === 2 ? "koraka" : "koraki"} prenosa. Koliko energije morajo v tem času vezati proizvajalci?`,
+      text: `${who[0].toUpperCase() + who.slice(1)} v enem letu s hrano prejme ${top} kJ energije. Na vsako višjo trofično raven preide ${eff} % energije, od proizvajalcev do njega ${verbOf(steps, "je", "sta", "so")} ${nOf(steps, "korak", "koraka", "koraki", "korakov")} prenosa. Koliko energije morajo v tem času vezati proizvajalci?`,
       answer: num(need, "kJ", 0, [[top * (100 / eff) * steps, "Pri vsakem koraku se energija deli z deležem: množi s 100/" + eff + " tolikokrat, kolikor je korakov."], [top * (100 / eff), "Med proizvajalci in tem potrošnikom je več kot en korak."]]),
       hint: "Pojdi po verigi navzdol: vsaka nižja raven ima 100/" + eff + "-krat več energije.",
       data: { given: [`E_{\\text{potrošnik}} = ${top}\\ \\mathrm{kJ}`, `\\eta = ${eff}\\ \\%`, `n = ${steps}`], find: ["E_{\\text{proizvajalci}}"] },
@@ -277,35 +279,35 @@ function populacije(level, r) {
     const N = r.int(12, 90), A = r.pick([2, 4, 5, 8, 10]);
     const d = tocneDecimalke(N / A, 1);
     return {
-      text: `Na ${A} hektarjih travnika so našteli ${N} poljskih zajcev. Kolikšna je gostota populacije (osebkov na hektar)?`,
+      text: `Na ${A} hektarjih travnika so našteli ${nOf(N, "poljskega zajca", "poljska zajca", "poljske zajce", "poljskih zajcev")}. Kolikšna je gostota populacije (osebkov na hektar)?`,
       answer: num(N / A, "", d, [[A / N, "Gostota je število osebkov deljeno s površino, ne obratno."]]),
       hint: "Gostota = število osebkov / površina.",
       data: { given: [`N = ${N}`, `S = ${A}\\ \\mathrm{ha}`], find: ["g"] },
       formula: "g = \\frac{N}{S}",
-      solution: `Gostota pove, koliko osebkov živi na enoti površine.\n$g = \\frac{${N}}{${A}\\ \\mathrm{ha}} = ${fmtN(N / A, d)}$ osebka na hektar`,
+      solution: `Gostota pove, koliko osebkov živi na enoti površine.\n$g = \\frac{${N}}{${A}\\ \\mathrm{ha}} = ${fmtN(N / A, d)}$ ${Number.isInteger(N / A) ? verbOf(N / A, "osebek", "osebka", "osebki", "osebkov") : "osebka"} na hektar`,
     };
   }
   if (L === 2) {
     const N0 = r.int(200, 600), b = r.int(40, 160), d = r.int(30, 140), im = r.int(0, 30), em = r.int(0, 30);
     const N1 = N0 + b - d + im - em;
     return {
-      text: `Na začetku leta je v populaciji srnjadi ${N0} osebkov. Med letom se rodi ${b} mladičev, pogine ${d} živali, ${im} se jih priseli in ${em} odseli. Koliko osebkov je na koncu leta?`,
+      text: `Na začetku leta ${verbOf(N0, "je", "sta", "so")} v populaciji srnjadi ${nOf(N0, "osebek", "osebka", "osebki", "osebkov")}. Med letom se ${verbOf(b, "rodi", "rodita", "rodijo")} ${nOf(b, "mladič", "mladiča", "mladiči", "mladičev")}, ${verbOf(d, "pogine", "pogineta", "poginejo")} ${nOf(d, "žival", "živali", "živali", "živali")}, ${im} se jih ${verbOf(im, "priseli", "priselita", "priselijo")} in ${em} ${verbOf(em, "odseli", "odselita", "odselijo")}. Koliko osebkov je na koncu leta?`,
       answer: num(N1, "", 0, [[N0 + b - d, "Upoštevaj še priseljene in odseljene živali."], [N0 + b + d + im + em, "Smrti in odselitve populacijo zmanjšajo."]]),
       hint: "Rojstva in priselitve populacijo povečajo, smrti in odselitve jo zmanjšajo.",
       data: { given: [`N_0 = ${N0}`, `R = ${b}`, `S = ${d}`, `P = ${im}`, `O = ${em}`], find: ["N_1"] },
       formula: "N_1 = N_0 + R - S + P - O",
-      solution: `Rojstva in priselitve prištejemo, smrti in odselitve odštejemo.\n$N_1 = ${N0} + ${b} - ${d} + ${im} - ${em} = ${N1}$ osebkov\nPopulacija se je ${N1 > N0 ? "povečala" : N1 < N0 ? "zmanjšala" : "ohranila"}.`,
+      solution: `Rojstva in priselitve prištejemo, smrti in odselitve odštejemo.\n$N_1 = ${N0} + ${b} - ${d} + ${im} - ${em} = ${N1}$ ${verbOf(N1, "osebek", "osebka", "osebki", "osebkov")}\nPopulacija se je ${N1 > N0 ? "povečala" : N1 < N0 ? "zmanjšala" : "ohranila"}.`,
     };
   }
   const R = r.int(4, 15), C = R * r.int(3, 8) + r.int(0, 3), M = r.int(30, 120);
   const N = (M * C) / R;
   return {
-    text: `Biologi so v ribniku ujeli ${M} krapov, jih označili in izpustili. Teden pozneje so ujeli ${C} krapov, med njimi je bilo ${R} označenih. Oceni velikost populacije z metodo ponovnega ulova (zaokroži na celo število).`,
+    text: `Biologi so v ribniku ujeli ${nOf(M, "krapa", "krapa", "krape", "krapov")}, jih označili in izpustili. Teden pozneje so ujeli ${nOf(C, "krapa", "krapa", "krape", "krapov")}, med njimi ${verbOf(R, "je bil", "sta bila", "so bili", "je bilo")} ${nOf(R, "označen", "označena", "označeni", "označenih")}. Oceni velikost populacije z metodo ponovnega ulova (zaokroži na celo število).`,
     answer: num(N, "", 0, [[(M * R) / C, "Delež označenih v drugem ulovu (R/C) je enak deležu označenih v populaciji (M/N): N = M·C/R."], [M + C, "Velikosti ne dobimo s seštevanjem ulovov."], [M + C - R, "To je le število različnih ujetih rib, ne ocena populacije."]]),
     hint: "Delež označenih v drugem ulovu je približno enak deležu označenih v celi populaciji.",
     data: { given: [`M = ${M}`, `C = ${C}`, `R = ${R}`], find: ["N"] },
     formula: "\\frac{R}{C} = \\frac{M}{N} \\Rightarrow N = \\frac{M \\cdot C}{R}",
-    solution: `$N = \\frac{${M} \\cdot ${C}}{${R}} = ${fmtN(N, 1)} \\approx ${Math.round(N)}$ krapov`,
+    solution: `$N = \\frac{${M} \\cdot ${C}}{${R}} = ${fmtN(N, mestaZa(N, 1, (x) => x, 0))} \\approx ${Math.round(N)}$ ${verbOf(Math.round(N), "krap", "krapa", "krapi", "krapov")}`,
   };
 }
 
@@ -384,12 +386,12 @@ function dnaTask(level, r) {
   const withStop = r.int(0, 1);
   const nt = 3 * n + (withStop ? 3 : 0);
   return {
-    text: `Beljakovina ima ${n} aminokislin. Najmanj koliko nukleotidov ima del mRNA, ki jo kodira${withStop ? ", če štejemo še stop kodon" : " (brez stop kodona)"}?`,
+    text: `Beljakovina ima ${nOf(n, "aminokislino", "aminokislini", "aminokisline", "aminokislin")}. Najmanj koliko nukleotidov ima del mRNA, ki jo kodira${withStop ? ", če štejemo še stop kodon" : " (brez stop kodona)"}?`,
     answer: num(nt, "", 0, [[n, "Vsako aminokislino določa trojček (kodon) treh nukleotidov."], [withStop ? 3 * n : 3 * n + 3, withStop ? "Prištej še tri nukleotide stop kodona." : "Stop kodona tokrat ne štejemo."], [2 * nt, "mRNA je enoverižna."]]),
     hint: "En kodon = 3 nukleotidi = 1 aminokislina. Stop kodon ne določa aminokisline.",
     data: { given: [`n(\\text{AK}) = ${n}`], find: ["n(\\text{nukleotidov})"] },
     formula: "n(\\text{nukleotidov}) = 3 \\cdot n(\\text{AK})" + (withStop ? " + 3" : ""),
-    solution: `$3 \\cdot ${n}${withStop ? " + 3" : ""} = ${nt}$ nukleotidov`,
+    solution: `$3 \\cdot ${n}${withStop ? " + 3" : ""} = ${nt}$ ${verbOf(nt, "nukleotid", "nukleotida", "nukleotidi", "nukleotidov")}`,
   };
 }
 

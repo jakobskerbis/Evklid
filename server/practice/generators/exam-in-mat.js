@@ -3018,7 +3018,7 @@ export const EXAM_IN_MAT = [
         const D = r.int(1, 4), s = a * ptP[0] + b * ptP[1] + c * ptP[2];
         const k1 = s + D * N, k2 = s - D * N;
         return taskL(lang, {
-          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} units. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
+          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} ${D === 1 ? "unit" : "units"}. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
           answer: numM(k1, null, [[k2, L("|s − k| = D·|n| has two solutions; take the larger one.", "|s − k| = D·|n| के दो हल हैं; बड़ा वाला लीजिए।")], [s + D, L("Multiply D by √(a² + b² + c²).", "D को √(a² + b² + c²) से गुणा कीजिए।")]]),
           data: { given: [`P(${ptP.join(", ")})`, `d = ${D}`], find: ["k"] },
           hint: L("Write the distance formula with k and remove the modulus: two cases.", "k सहित दूरी सूत्र लिखिए और मापांक हटाइए: दो स्थितियाँ बनती हैं।"),
