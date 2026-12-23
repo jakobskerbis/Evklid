@@ -22,6 +22,16 @@ export const LEAN_ANALIZA = Object.freeze({
 
 const drevo = (s, x = "x") => razcleni(zetoni(String(s).replace(/·/g, "*")), [x]);
 const izraz = (s, x = "x") => vRf(drevo(s, x), x);
+// zapis odgovora z deljenjem v imenovalcu (»2/(1/x)«) se okrajša in skrije luknjo: brez sodbe
+const deliZX = (n) => (n.t === "op" && ((n.op === "div" && imaX(n.b)) || (n.op === "pow" && n.b.t === "neg" && imaX(n.a)))) || otroci(n).some(deliZX);
+const imaX = (n) => n.t === "var" || otroci(n).some(imaX);
+const otroci = (n) => [n.a, n.b, ...(n.args || [])].filter((u) => u && typeof u === "object");
+const skriteLuknje = (n) => (n.t === "op" && ((n.op === "div" && deliZX(n.b)) || (n.op === "pow" && n.b.t === "neg" && deliZX(n.a)))) || otroci(n).some(skriteLuknje);
+function izrazOdgovora(s) {
+  const n = drevo(s);
+  if (skriteLuknje(n)) throw Error("zapis odgovora skrije definicijsko območje");
+  return vRf(n, "x");
+}
 const pod = (p) => pocisti(p.slice(1).map((c, i) => [c[0] * BigInt(i + 1), c[1]]).map((c) => Q(c[0], c[1])));
 const odvod = (f) => rf(psub(pmul(pod(f.n), f.d), pmul(f.n, pod(f.d))), pmul(f.d, f.d));
 const enaki = (u, v) => !psub(pmul(u.n, v.d), pmul(v.n, u.d)).length;
@@ -78,14 +88,14 @@ export function primerjajAnalizo(besedilo, odgovor) {
   const o = String(odgovor).trim().replace(/[.!]+$/, "");
   switch (n.vrsta) {
     case "odvod": {
-      const g = izraz(o.replace(/^(?:f'\s*\(\s*x\s*\)|y'|f')\s*=\s*/, ""));
+      const g = izrazOdgovora(o.replace(/^(?:f'\s*\(\s*x\s*\)|y'|f')\s*=\s*/, ""));
       obmocjeKot(g, n.f);
       return { izid: enaki(g, odvod(n.f)) ? "enako" : "napaka", lean };
     }
     case "integral": {
       const s = o.replace(/^F\s*\(\s*x\s*\)\s*=\s*/, "").replace(/\s*\+\s*C\s*$/, "");
       if (/\bC\b/.test(s)) throw Error("konstanta");
-      const F = izraz(s);
+      const F = izrazOdgovora(s);
       obmocjeKot(F, n.f);
       return { izid: enaki(odvod(F), n.f) ? "enako" : "napaka", lean };
     }

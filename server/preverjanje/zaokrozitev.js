@@ -15,6 +15,8 @@ const decimalke = (zapis) => /[.,](\d+)\s*$/.exec(String(zapis))?.[1].length ?? 
 export function zaokrozitev(x, zapis, y) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return "ne";
   // AUDIT-289: prag je relativen, sicer je pri zelo majhnem rezultatu (10^(-11)) »točna« tudi 0 ali desetkratnik
+  // velika cela števila se primerjajo točno: 6000000002 ni 6000000001
+  if (Number.isSafeInteger(x) && Number.isSafeInteger(y)) return x === y ? "da" : "ne";
   if (x === y || Math.abs(x - y) <= 1e-9 * Math.abs(y)) return "da";
   // 0 proti skoraj 0: morda le računska napaka pri izračunu y, zato koda ne sodi
   if (x === 0 && Math.abs(y) < 1e-12) return "nejasno";

@@ -9,7 +9,7 @@ import { stepVerdict } from "../../server/sodba-koraka.js";
 import { zaokrozitev, zaokrozitevResitve } from "../../server/preverjanje/zaokrozitev.js";
 import { jedroKlepet } from "../../server/preverjanje/jedro-klepet.js";
 import { sodbaBesedila } from "../../server/preverjanje/jedro/razvrsti.js";
-import { sodbaKlepeta } from "../../server/preverjanje/sodba-cas.js";
+import { sodbaKlepeta } from "../../server/preverjanje/sodba-klepeta.js";
 
 const izid = (v) => (v ? (v.wrong ? "napačno" : "pravilno") : null);
 const korak = (naloga, k) => izid(stepVerdict(k, { pre: presolve(naloga, { first: true }), prevTutor: "", seen: naloga, turns: 1 }));
@@ -47,17 +47,20 @@ test("AUDIT-289: zaokrozitev meri relativno; 0 proti skoraj 0 ne sodi", () => {
   assert.equal(zaokrozitev(0, "0,00", 4e-10), "nejasno");
   assert.equal(zaokrozitev(4e-10, "0,0000000004", 4e-10 * (1 + 1e-15)), "da");
   assert.equal(zaokrozitev(1e-10, "1e-10", 1e-11), "ne");
+  assert.equal(zaokrozitev(6000000002, "6000000002", 6000000001), "ne");
+  assert.equal(zaokrozitev(6000000001, "6000000001,0", 6000000001), "da");
   assert.equal(zaokrozitev(0.1 + 0.2, "0,3", 0.3), "da");
   assert.equal(zaokrozitevResitve("x", 8e-10, "0,0000000008", [{ v: "x", x: 4e-10 }]), "ne");
 });
 
 test("AUDIT-303: število s klicajem pri kombinatoriki ni potrjeno (4! = 24)", async () => {
   const komisija = "Na koliko načinov lahko iz 4 dijakov izberemo 1-člansko komisijo?";
+  const klepet = async (text) => izid((await sodbaKlepeta({ text, isFirst: false, claimAsked: true, earlier: [komisija], zgodovina: [], textOf: String, taskMsg: komisija, firstPre: presolve(komisija, { first: true, narrow: false }), prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask }))?.verdict);
   for (const k of ["4!", "$4!$", "4 !", "4!.", "(4)!"]) {
     assert.equal(jedro(komisija, k), null, k);
-    const v = await sodbaKlepeta({ text: k, isFirst: false, claimAsked: true, earlier: [komisija], taskMsg: komisija, firstPre: presolve(komisija, { first: true, narrow: false }), prevTutorText: "Kaj dobiš?", stepVerdict, presolve, looksLikeTask });
-    assert.notEqual(izid(v?.verdict ?? v), "pravilno", `${k} (klepet)`);
+    assert.equal(await klepet(k), null, `${k} (klepet)`);
   }
+  assert.equal(await klepet("4"), "pravilno");
   assert.equal(jedro("Na koliko načinov lahko iz 6 dijakov izberemo 3-člansko komisijo?", "20!"), null);
   assert.equal(jedro(komisija, "4"), "pravilno");
   assert.equal(jedro(komisija, "4."), "pravilno");
@@ -72,4 +75,11 @@ test("AUDIT-303: tangenta in stacionarna točka zunaj definicijskega območja dv
   // x/(1/x) = x^2 z luknjo v 0: »x = 0« ni stacionarna točka
   assert.notEqual(sodbaBesedila("Določi stacionarne točke funkcije f(x) = x/(1/x).", "x = 0")?.izid, "enako");
   assert.equal(sodbaBesedila("Določi stacionarne točke funkcije f(x) = x^2.", "x = 0")?.izid, "enako");
+});
+
+test("AUDIT-303: odgovor z dvojnim ulomkom skrije luknjo, zato ni potrjen", () => {
+  assert.equal(jedro("Odvajaj f(x) = x^2.", "f'(x) = 2/(1/x)"), null);
+  assert.equal(jedro("Odvajaj f(x) = x^2.", "f'(x) = 2x"), "pravilno");
+  assert.equal(jedro("Odvajaj f(x) = 1/x.", "f'(x) = -1/x^2"), "pravilno");
+  assert.equal(jedro("Odvajaj f(x) = 1/x.", "f'(x) = -x^(-2)"), "pravilno");
 });
