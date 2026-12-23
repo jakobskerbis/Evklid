@@ -116,13 +116,28 @@ function moc(el) {
 }
 
 // ------------------------------------------------------------ skejter: ohranitev energije
+// Skejter, visok približno 1,7 m (34 px v merilu proge): stoji pravokotno na progo in pri večji hitrosti bolj počepne.
+function skejter(svg, x, y, kot, smer, hitro) {
+  const g = s("g", { transform: `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${((kot * 180) / Math.PI).toFixed(1)}) scale(${smer},1)` }, svg);
+  const p = 3.5 * hitro, bok = -17 + p, ram = -28 + p * 1.5; // počep zniža boke in ramena
+  const ud = (d, barva) => s("path", { d, class: `skejt-ud skejt-${barva}` }, g);
+  s("path", { d: "M-13,-7 L-10,-4.5 H10 L13,-7", class: "skejt-ud skejt-deska" }, g);
+  [-7, 7].forEach((kx) => s("circle", { cx: kx, cy: -2, r: 2.4, class: "skejt-kolo" }, g));
+  ud(`M-6,-7 L${-3 - p},${(bok - 7) / 2 - 1} L-1,${bok}`, "hlace");
+  ud(`M6,-7 L${6 + p},${(bok - 7) / 2 - 1} L-1,${bok}`, "hlace");
+  ud(`M-1,${bok} L${2 + p * 0.6},${ram}`, "majica");
+  ud(`M${2 + p * 0.6},${ram + 1} L${10 + p},${ram + 6 - p * 0.4}`, "majica");
+  ud(`M${2 + p * 0.6},${ram + 1} L${-7},${ram + 6}`, "majica");
+  s("circle", { cx: 3.5 + p * 0.8, cy: ram - 6, r: 4.4, class: "skejt-celada" }, g);
+}
+
 export function skejt(el) {
-  const svg = svgBox(340, 260);
+  const svg = svgBox(340, 224), DNO = 196;
   const out = readout();
   const m = 50, k = 0.3, Lx = 5;
   let h0 = 6, mu = 0, x = -Math.sqrt(6 / k), dir = 1, E = m * G * 6, Q = 0;
   const yOf = (xx) => k * xx * xx;
-  const X = (xx) => 30 + ((xx + Lx) / (2 * Lx)) * 200, Y = (yy) => 230 - yy * 20; // 20 px na meter v obeh smereh
+  const X = (xx) => 30 + ((xx + Lx) / (2 * Lx)) * 200, Y = (yy) => DNO - yy * 20; // 20 px na meter v obeh smereh
   const reset = () => {
     x = -Math.min(Lx, Math.sqrt(h0 / k));
     dir = 1;
@@ -131,31 +146,32 @@ export function skejt(el) {
   };
   const draw = () => {
     svg.replaceChildren();
-    let d = "";
-    for (let i = 0; i <= 80; i++) {
-      const xx = -Lx + (2 * Lx * i) / 80;
-      d += `${i ? "L" : "M"}${X(xx).toFixed(1)},${Y(Math.min(yOf(xx), 8.4)).toFixed(1)}`;
-    }
-    s("path", { d, class: "graph-line stroke-muted", "stroke-width": 5, fill: "none" }, svg);
     for (let hh = 0; hh <= 8; hh += 2) {
       s("line", { x1: 26, y1: Y(hh), x2: 234, y2: Y(hh), class: "grid" }, svg);
       label(svg, 22, Y(hh), `${hh} m`, "tick small", "end");
     }
+    let d = `M${X(-Lx)},${Y(0) + 14}`;
+    for (let i = 0; i <= 80; i++) {
+      const xx = -Lx + (2 * Lx * i) / 80;
+      d += `L${X(xx).toFixed(1)},${Y(yOf(xx)).toFixed(1)}`;
+    }
+    s("path", { d: d + `L${X(Lx)},${Y(0) + 14}Z`, class: "rampa" }, svg);
+    s("line", { x1: 26, y1: Y(h0), x2: 234, y2: Y(h0), class: "guide" }, svg);
+    label(svg, X(0), Y(h0) - 8, "h₀", "tick");
     const y = yOf(x), Ep = m * G * y, Ek = Math.max(0, E - Ep);
     const slope = 2 * k * x;
-    s("circle", { cx: X(x) - (slope / Math.hypot(1, slope)) * 10, cy: Y(y) - 12, r: 9, class: "ball" }, svg);
-    s("line", { x1: X(x) - 14, y1: Y(y) - 3 + slope * 3, x2: X(x) + 14, y2: Y(y) - 3 - slope * 3, class: "ray-line" }, svg);
+    skejter(svg, X(x), Y(y) - 2, -Math.atan(slope), dir, Math.min(1, Ek / (m * G * 6)));
     // stolpci energije
-    const Etot = m * G * h0, sc = 190 / (m * G * 8.4);
+    const Etot = m * G * h0, sc = 176 / (m * G * 7.5);
     const bars = [["E_p", Ep, "b"], ["E_k", Ek, "a"], ["Q", Q, "danger"], ["skupaj", Ep + Ek + Q, "c"]];
     bars.forEach(([nm, v, col], i) => {
       const bx = 248 + i * 23;
-      s("rect", { x: bx, y: 230 - v * sc, width: 18, height: v * sc, class: `bar fill-${col}` }, svg);
-      label(svg, bx + 9, 242, nm, "tick small");
+      s("rect", { x: bx, y: DNO - v * sc, width: 18, height: v * sc, class: `bar fill-${col}` }, svg);
+      label(svg, bx + 9, DNO + 12, nm, "tick small");
     });
-    s("line", { x1: 244, y1: 230, x2: 340, y2: 230, class: "axis" }, svg);
-    s("line", { x1: 244, y1: 230 - Etot * sc, x2: 340, y2: 230 - Etot * sc, class: "guide" }, svg);
-    label(svg, 292, 18, "energija [kJ]", "tick b");
+    s("line", { x1: 244, y1: DNO, x2: 340, y2: DNO, class: "axis" }, svg);
+    s("line", { x1: 244, y1: DNO - Etot * sc, x2: 340, y2: DNO - Etot * sc, class: "guide" }, svg);
+    label(svg, 292, 10, "energija [kJ]", "tick b");
     const v = Math.sqrt((2 * Ek) / m);
     out.innerHTML = `<p>Višina ${fmt(y, 2)} m, hitrost ${fmt(v, 2)} m/s.</p>` +
       texBlock(`E_p + E_k${mu ? " + Q" : ""} = ${T(Ep / 1000, 2)} + ${T(Ek / 1000, 2)}${mu ? ` + ${T(Q / 1000, 2)}` : ""} = ${T((Ep + Ek + Q) / 1000, 2)}\\ \\text{kJ}`) +
@@ -579,7 +595,7 @@ export function orbita(el) {
   const svg = svgBox(340, 320);
   const out = readout();
   let kv = 1, areas = false, st, trail, t, sectors;
-  const r0 = 1, sc = 75, cx = 210, cy = 160;
+  const r0 = 1, sc = 75, cx = 210, cy = 160, RZ = 9; // RZ: polmer zvezde (najtesnejši tir gre 10,7 px od središča)
   const reset = () => {
     st = { x: r0, y: 0, vx: 0, vy: kv };
     trail = [];
@@ -590,16 +606,37 @@ export function orbita(el) {
     const r3 = Math.pow(x * x + y * y, 1.5);
     return [-x / r3, -y / r3];
   };
+  // Celoten tir pri izbrani začetni hitrosti (stožnica z goriščem v zvezdi): r = p / (1 + e cos φ).
+  const napoved = () => {
+    const p = kv * kv, e = p - 1; // v enotah r₀; pri φ = 0 je planet na začetku
+    const meja = e >= 1 ? Math.acos(-1 / e) - 0.02 : Math.PI, tocke = [];
+    for (let i = -180; i <= 180; i++) {
+      const fi = (meja * i) / 180, r = p / (1 + e * Math.cos(fi));
+      if (r > 0 && r < 8) tocke.push([cx + r * Math.cos(fi) * sc, cy - r * Math.sin(fi) * sc]);
+    }
+    return tocke.map((q, i) => `${i ? "L" : "M"}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join("");
+  };
+  const ozadje = Array.from({ length: 34 }, (_, i) => [(i * 0.7548776662) % 1, (i * 0.5698402909) % 1]);
   const draw = () => {
     svg.replaceChildren();
+    ozadje.forEach(([u, w], i) => s("circle", { cx: u * 340, cy: w * 320, r: i % 5 ? 0.8 : 1.3, class: "fill-muted", opacity: 0.5 }, svg));
+    s("path", { d: napoved(), class: "graph-line stroke-muted thin-line", "stroke-dasharray": "5 5", opacity: 0.7, fill: "none" }, svg);
     if (areas) sectors.forEach((sec, i) => s("path", { d: `M${cx},${cy} ` + sec.map((p, j) => `${j ? "L" : "L"}${(cx + p[0] * sc).toFixed(1)},${(cy - p[1] * sc).toFixed(1)}`).join(" ") + " Z", class: `fill-${i % 2 ? "b" : "a"}`, opacity: 0.35 }, svg));
     if (trail.length > 1) s("path", { d: trail.map((p, i) => `${i ? "L" : "M"}${(cx + p[0] * sc).toFixed(1)},${(cy - p[1] * sc).toFixed(1)}`).join(""), class: "graph-line stroke-c thin-line", fill: "none" }, svg);
-    s("circle", { cx, cy, r: 14, class: "fill-a" }, svg);
+    [20, 14].forEach((r) => s("circle", { cx, cy, r, class: "fill-a", opacity: 0.18 }, svg));
+    s("circle", { cx, cy, r: RZ, class: "fill-a" }, svg);
     s("circle", { cx: cx + st.x * sc, cy: cy - st.y * sc, r: 7, class: "fill-b" }, svg);
     const r = Math.hypot(st.x, st.y), v = Math.hypot(st.vx, st.vy);
     arrow(svg, cx + st.x * sc, cy - st.y * sc, cx + (st.x + st.vx * 0.5) * sc, cy - (st.y + st.vy * 0.5) * sc, "b", 2.5);
+    const naSliki = Math.abs(cx + st.x * sc - 170) < 165 && Math.abs(st.y * sc) < 155;
+    // oznaka 11 px za konico puščice
+    const oznaka = (dx, dy, ime) => naSliki && label(svg, cx + st.x * sc + dx + (11 * dx) / Math.hypot(dx, dy), cy - st.y * sc - dy - (11 * dy) / Math.hypot(dx, dy), ime, "lbl");
+    oznaka(st.vx * 0.5 * sc, st.vy * 0.5 * sc, "v");
     const [ax, ay] = acc(st.x, st.y);
-    arrow(svg, cx + st.x * sc, cy - st.y * sc, cx + (st.x + ax * 0.25) * sc, cy - (st.y + ay * 0.25) * sc, "c", 2.5);
+    // sila kaže k zvezdi in se konča ob njenem robu; prekratko narisana je črtkana
+    const Lf = Math.hypot(ax, ay) * 0.25 * sc, najv = Math.max(6, r * sc - RZ - 2), fl = Math.min(1, najv / Lf) * 0.25;
+    arrow(svg, cx + st.x * sc, cy - st.y * sc, cx + (st.x + ax * fl) * sc, cy - (st.y + ay * fl) * sc, "c", 2.5, Lf > najv ? { "stroke-dasharray": "4 3" } : {});
+    if (Lf <= najv) oznaka(ax * fl * sc, ay * fl * sc, "F");
     const E = (kv * kv) / 2 - 1;
     const type = kv >= Math.SQRT2 - 1e-9 ? "Planet <b>uide</b> (ubežna hitrost: √2-kratnik krožne). Tir ni več zaprt." : Math.abs(kv - 1) < 1e-9 ? "Tir je <b>krožnica</b>: gravitacija daje ravno pravo centripetalno silo." : `Tir je <b>elipsa</b>; zvezda je v enem gorišču. Začetna točka je ${kv < 1 ? "najbolj oddaljena (afelij)" : "najbližja (perihelij)"}.`;
     const a = E < 0 ? -1 / (2 * E) : Infinity;
@@ -619,9 +656,9 @@ export function orbita(el) {
       st.vx += (bx * h) / 2;
       st.vy += (by * h) / 2;
       t += h;
-      const k = Math.floor(t / 0.4);
-      if (!sectors[k]) sectors[k] = [];
-      if (sectors.length <= 24) sectors[k].push([st.x, st.y]);
+      // ploskve v enakih časih samo za prvi obhod, da se ne prekrivajo; zadnja, nepopolna, odpade
+      const k = Math.floor(t / 0.4), E = (kv * kv) / 2 - 1, obhod = E < -1e-9 ? 2 * Math.PI * (-1 / (2 * E)) ** 1.5 : Infinity;
+      if (k < Math.min(60, Math.floor(obhod / 0.4))) (sectors[k] ||= []).push([st.x, st.y]);
     }
     trail.push([st.x, st.y]);
     if (trail.length > 1500) trail.shift();
