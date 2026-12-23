@@ -732,7 +732,7 @@
    "la": "Corpus adiposum sinus renalis",
    "barva": "#9fbf7a",
    "opisOs": "Mehka maščoba, ki obdaja žile in čašice v ledvici.",
-   "opis": "Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiski.",
+   "opis": "Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiskom.",
    "opisStudij": "Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).",
    "vozlisca": [
     "Renal sinus fat (lastno)",
@@ -907,8 +907,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 237890,
-  "telefon": 71316
+  "racunalnik": 237904,
+  "telefon": 71166
  },
  "luci": [
   {

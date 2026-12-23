@@ -28,7 +28,7 @@ def main(pc, tel, pot):
     D = j["deli"]
     if not any(d["id"] == "mascoba-sinusa" for d in D):
         i = next(i for i, d in enumerate(D) if d["id"] == "secevod") + 1
-        D.insert(i, dict(id="mascoba-sinusa", ime="Maščevje ledvičnega sinusa", la="Corpus adiposum sinus renalis", barva="#9fbf7a", ovoj=False, opisOs="Mehka maščoba, ki obdaja žile in čašice v ledvici.", opis="Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiski.", opisStudij="Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).", vozlisca=[]))
+        D.insert(i, dict(id="mascoba-sinusa", ime="Maščevje ledvičnega sinusa", la="Corpus adiposum sinus renalis", barva="#9fbf7a", ovoj=False, opisOs="Mehka maščoba, ki obdaja žile in čašice v ledvici.", opis="Maščobno tkivo v ledvičnem sinusu; obdaja čašice, meh in žile ter jih varuje pred pritiskom.", opisStudij="Izpolnjuje sinus renalis med čašicami, mehom ter vejami ledvične arterije in vene; skozi hilus prehaja v capsula adiposa (perirenalno maščobo). S starostjo in ob krčenju ledvice se pomnoži (lipomatoza sinusa).", vozlisca=[]))
     for d in D:
         if d["id"] in ("meh", "ovojnica", "skorja", "mascoba-sinusa"): d["ovoj"] = False  # ovojnice nikoli ne skrije izbira drugega dela (npr. nadledvične žleze)
         if d["id"] in ("meh", "ledvicna-arterija", "ledvicna-vena"): d["sencaOd"] = "ovojnica"  # skupine brez ledvice: brez njene pečene sence
