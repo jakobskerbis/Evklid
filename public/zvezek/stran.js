@@ -755,7 +755,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     // Dotik s peresom na obkrožen zapis (sklenjena poteza): krog postane laso in izbere, kar je v njem; pika ostane
     // nenarisana, krog izgine (razveljavi ga vrne).
     if (s.o === "pero" && !s.r && tapPeresa(a)) {
-      const z = zankaPri(st.poteze, s.pts[0][0], s.pts[0][1], 10 / kam.s);
+      const z = zankaPri(st.poteze, s.pts[0][0], s.pts[0][1], 10 / kam.s, skrita);
       if (z) z.kateri = z.kateri.filter((k) => !skrita(st.poteze[k]));
       if (z?.kateri.length && !skrita(st.poteze[z.k])) {
         const krog = st.poteze[z.k];
@@ -1403,6 +1403,7 @@ export function ustvariPogon(oder, { strani, samoBranje = false, nastavitve, obS
     },
     // Preveri črkovanje (ideja 48): oznake [{ poteze, popravek }] na strani i; prazen seznam ali null jih pobriše
     oznaciCrkovanje: (i, oznake) => crk.oznaciCrkovanje(i, oznake),
+    stejVBesedah: (i, besede) => crk.stejVBesedah(i, besede),
     // Zravnaj rokopis (ideja 47): vrstice izbora vodoravno in na črto papirja; en korak zgodovine. Vrne število
     // spremenjenih potez (0: izbor je že raven).
     izborZravnaj: () => izborZravnaj(),
