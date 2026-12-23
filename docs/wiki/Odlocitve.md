@@ -19,6 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 23. 12. 2026 | Lekcije z več ilustracijami in interaktivnimi skicami: najprej Nihanje in Lipidi, vsaka združitev na svoji kartici. Slepa primerjava različic pred tem: j je v krogu z ilustracijami trikrat izbral različico A | nova oblika `:::skica`, [README lekcij](../../content/lessons/README.md) »Skice« |
 | 22. 12. 2026 | Matematično jedro povezano s klepetom: druga kontrola ob SymPy v osrednji sodbi (`sodba-cas.js`) in sodba besedilnih nalog; vklop ob združitvi na svoji kartici. Lean se nadaljuje za vse dele Evklida, kjer je smiselno (najprej lekcije matematike, nato fakulteta, fizika, kemija) | [Lean](../lean.md) |
 | 22. 12. 2026 | Laboratorij odmrznjen za koraka 1 in 2 načrta boljših modelov: organi v 15 lekcij in dokončanje petih fotografskih kemijskih poskusov; vsaka združitev na svoji kartici | #994, [Laboratorij](../laboratorij.md) |
 | 22. 12. 2026 | Dovoljenje, da Claude izboljšave v kodi, ki jih najde sam, popravi in združi; po izbiri j zapisano samo v wikiju, skupna pravila niti ostanejo nespremenjena, združitev ostane na kartici | klepet projekta in kartica, [Navodila](Navodila.md) |
