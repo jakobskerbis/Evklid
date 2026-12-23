@@ -55,12 +55,11 @@
     },
     {
       "id": "oko-mere-literatura",
-      "ime": "Mere očesa odraslega iz odprte literature (lastna gradnja zrkla, mišic in vidnega živca)",
+      "ime": "Mere očesa odraslega iz strokovne literature (lastna gradnja zrkla, mišic in vidnega živca)",
       "avtor": "Bekerman, Gottlieb, Vaiman: Variations in eyeball diameters of the healthy adults, J Ophthalmol 2014:503645; Vurgese, Panda-Jonas, Jonas: Scleral thickness in human eyes, PLoS ONE 7(1):e29692, 2012; Atchison & Smith: Optics of the Human Eye (Le Grandovo shematsko oko); Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd.",
-      "opis": "Zrklo v Organih v 3D (beločnica, roženica, žilnica s ciliarnikom in odrastki, mrežnica s papilo in rumeno pego, šarenica, leča, zonularna vlakna, steklovina), vidni živec z ovojnicami, kitni obroč, šest očesnih mišic in škripec so naša geometrija (scripts/atlas/oko2) po merah iz teh člankov in učbenikov; iz njih je samo velikost, oblika je naša.",
+      "opis": "Zrklo v Organih v 3D (beločnica, roženica, žilnica s ciliarnikom in odrastki, mrežnica s papilo in rumeno pego, šarenica, leča, zonularna vlakna, steklovina), vidni živec z ovojnicami, kitni obroč, šest očesnih mišic in škripec so naša geometrija (scripts/atlas/oko2) po merah iz teh člankov in učbenikov. Iz njih so prevzete samo izmerjene vrednosti (dejstva), nobena slika ali besedilo; oblika je naša. Članka sta prosto dostopna (Bekerman in sod. pod CC BY 3.0, Vurgese in sod. pod CC BY 4.0), učbenika in Apt 1980 nista.",
       "url": "https://doi.org/10.1155/2014/503645",
-      "licenca": "CC BY 4.0",
-      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenca": "znanstveni podatki (dejstva)",
       "datoteke": [
         "organi-3d/oko*.glb"
       ]
@@ -74,7 +73,8 @@
       "licenca": "CC BY 4.0",
       "licencaUrl": "http://creativecommons.org/licenses/by/4.0/",
       "datoteke": [
-        "organi-3d/oko-foto.webp"
+        "organi-3d/oko-foto.webp",
+        "organi-3d/oko*.glb"
       ]
     },
     {

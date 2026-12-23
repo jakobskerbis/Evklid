@@ -1,6 +1,6 @@
 {
  "organ": "oko",
- "vir": "Lastna gradnja (scripts/atlas/oko2): eno telo iz predznačenih razdalj po merah iz odprte literature – zrklo Bekerman in sod. 2014 (J Ophthalmol, CC BY), roženica in leča Atchison & Smith 2000 (Le Grandovo oko), debelina beločnice Vurgese in sod. 2012 (PLoS ONE, CC BY), žilnica in mrežnica iz OCT (Margolis & Spaide 2009; Chan in sod. 2006), narastišča premih mišic po Tillauxovi spirali (Apt 1980), mišice, kitni obroč, škripec in ovojnice vidnega živca po Gray's Anatomy (42. izd.) in Hayreh (vidni živec); fotografska tekstura šarenice »Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0); levo oko",
+ "vir": "Lastna gradnja (scripts/atlas/oko2): eno telo iz predznačenih razdalj po merah iz strokovne literature (samo dejstva) – zrklo Bekerman in sod. 2014 (J Ophthalmol), roženica in leča Atchison & Smith 2000 (Le Grandovo oko), debelina beločnice Vurgese in sod. 2012 (PLoS ONE), žilnica in mrežnica iz OCT (Margolis & Spaide 2009; Chan in sod. 2006), narastišča premih mišic po Tillauxovi spirali (Apt 1980), mišice, kitni obroč, škripec in ovojnice vidnega živca po Gray's Anatomy (42. izd.) in Hayreh (vidni živec); fotografska tekstura šarenice »Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0); levo oko",
  "tkiva": {
   "beločnica": {
    "barva": "#efe9e1",
@@ -10,7 +10,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "roženica": {
    "barva": "#f4fbff",
@@ -48,7 +49,8 @@
     "r0": 0.0052,
     "r1": 0.00585
    },
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "zakotje": {
    "barva": "#8d8174",
@@ -59,7 +61,31 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "podloga": {
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "zamik": 2,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "stik": {
+   "barva": "#d9d2c8",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "roženica-n": {
    "barva": "#f4fbff",
@@ -72,7 +98,8 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "šarenica": {
    "barva": "#6f4a2c",
@@ -82,7 +109,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "ciliarnik": {
    "barva": "#4b231e",
@@ -91,7 +119,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "mrežnica": {
    "barva": "#d9835e",
@@ -100,7 +129,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "papila": {
    "barva": "#f0d3a4",
@@ -109,7 +139,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "živec": {
    "barva": "#e6dccb",
@@ -118,7 +149,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "mišica": {
    "barva": "#a8443a",
@@ -129,7 +161,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "konec": {
    "barva": "#e9dfc8",
@@ -138,7 +171,8 @@
    "sijaj": 0.04,
    "rob": 0.0,
    "aoPbr": 0.0,
-   "aoTekstura": 0.6
+   "aoTekstura": 0.6,
+   "naRezu": true
   },
   "leča": {
    "barva": "#f3e4b6",
@@ -154,7 +188,8 @@
    "zrno": 0,
    "relief": 0,
    "globina": true,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "steklovina": {
    "barva": "#cfe3ea",
@@ -168,7 +203,8 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "vlakna": {
    "barva": "#efe9dc",
@@ -179,7 +215,8 @@
    "rob": 0.05,
    "ao": 0.3,
    "zrno": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "rez": {
    "barva": "#e9e2d6",
@@ -188,19 +225,22 @@
    "sijaj": 0.03,
    "rob": 0.0,
    "aoPbr": 0.0,
-   "aoTekstura": 0.0
+   "aoTekstura": 0.0,
+   "naRezu": true
   },
   "rez-steklovina": {
-   "barva": "#d4e4ea",
+   "barva": "#dcecf2",
    "lak": 0.35,
    "lakHrap": 1.2,
-   "prosojnost": 0.135,
-   "fresnel": 0.1,
+   "prosojnost": 0.145,
+   "ucnaProsojnost": 0.34,
+   "fresnel": 0.45,
    "spekular": 0.3,
    "sijaj": 0,
    "rob": 0,
    "aoPbr": 0,
-   "aoTekstura": 0
+   "aoTekstura": 0,
+   "naRezu": true
   },
   "beločnica-p": {
    "barva": "#efe9e1",
@@ -210,7 +250,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "zakotje-p": {
    "barva": "#8d8174",
@@ -221,7 +262,31 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "podloga-p": {
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "zamik": 2,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "stik-p": {
+   "barva": "#d9d2c8",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "roženica-p": {
    "barva": "#f4fbff",
@@ -259,7 +324,8 @@
     "r0": 0.0052,
     "r1": 0.00585
    },
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "roženica-n-p": {
    "barva": "#f4fbff",
@@ -272,7 +338,8 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "šarenica-p": {
    "barva": "#6f4a2c",
@@ -282,7 +349,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "ciliarnik-p": {
    "barva": "#4b231e",
@@ -291,7 +359,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "mrežnica-p": {
    "barva": "#d9835e",
@@ -300,7 +369,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "papila-p": {
    "barva": "#f0d3a4",
@@ -309,7 +379,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "živec-p": {
    "barva": "#e6dccb",
@@ -318,7 +389,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "mišica-p": {
    "barva": "#a8443a",
@@ -329,7 +401,8 @@
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
-   "aoTekstura": 0.85
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "konec-p": {
    "barva": "#e9dfc8",
@@ -338,7 +411,8 @@
    "sijaj": 0.04,
    "rob": 0.0,
    "aoPbr": 0.0,
-   "aoTekstura": 0.6
+   "aoTekstura": 0.6,
+   "naRezu": true
   },
   "leča-p": {
    "barva": "#f3e4b6",
@@ -354,7 +428,8 @@
    "zrno": 0,
    "relief": 0,
    "globina": true,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "steklovina-p": {
    "barva": "#cfe3ea",
@@ -368,7 +443,8 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   },
   "vlakna-p": {
    "barva": "#efe9dc",
@@ -379,7 +455,8 @@
    "rob": 0.05,
    "ao": 0.3,
    "zrno": 0,
-   "normala": 0
+   "normala": 0,
+   "naRezu": true
   }
  },
  "deli": [
@@ -395,7 +472,11 @@
    "vozlisca": [
     "belocnica (beločnica)",
     "belocnica (beločnica-p)",
+    "belocnica (podloga)",
+    "belocnica (podloga-p)",
     "belocnica (rez)",
+    "belocnica (stik)",
+    "belocnica (stik-p)",
     "belocnica (zakotje)",
     "belocnica (zakotje-p)"
    ],
@@ -460,9 +541,9 @@
      0.00951
     ],
     "prerez": [
-     3.32738,
-     -0.46905,
-     9.36621
+     0.00332,
+     -0.00053,
+     0.00937
     ]
    }
   },
@@ -483,9 +564,9 @@
    ],
    "tocke": {
     "prerez": [
-     1.17765,
-     -0.14436,
-     7.7146
+     0.00117,
+     -0.00021,
+     0.00771
     ]
    }
   },
@@ -504,9 +585,9 @@
    ],
    "tocke": {
     "prerez": [
-     0.97509,
-     -0.16089,
-     -1.99921
+     0.00097,
+     -0.00022,
+     -0.002
     ]
    }
   },
@@ -561,11 +642,18 @@
    "opisOs": "Živec, ki pelje sliko iz očesa v možgane.",
    "opis": "Prenaša signale z mrežnice v možgane, kjer nastane slika.",
    "opisStudij": "Okoli 1,2 milijona aksonov ganglijskih celic; dolg okoli 5 cm, deli: intraokularni, orbitni, kanalni, intrakranialni. Obdan z možganskimi ovojnicami, zato se zvišan intrakranialni tlak vidi kot edem papile. Ni pravi periferni živec (mielin oligodendrocitov).",
+   "smer": [
+    -0.55,
+    0.35,
+    -1
+   ],
    "vozlisca": [
     "vidni-zivec (konec)",
     "vidni-zivec (konec-p)",
     "vidni-zivec (papila)",
     "vidni-zivec (papila-p)",
+    "vidni-zivec (podloga)",
+    "vidni-zivec (podloga-p)",
     "vidni-zivec (rez)",
     "vidni-zivec (živec)",
     "vidni-zivec (živec-p)"
@@ -648,16 +736,6 @@
      "sijaj": 0,
      "lak": 0,
      "ucnaBarva": "#050303"
-    },
-    "ciliarnik": {
-     "dvostransko": true,
-     "barva": "#6b5d55",
-     "ucnaBarva": "#d9dee6"
-    },
-    "ciliarnik-p": {
-     "dvostransko": true,
-     "barva": "#6b5d55",
-     "ucnaBarva": "#d9dee6"
     }
    },
    "okvir": {
@@ -674,7 +752,7 @@
    "pogled": [
     0.62,
     1.0,
-    0.36
+    0.17
    ],
    "tocke": [
     "rozenica",
@@ -687,6 +765,8 @@
    "skrijTkiva": [
     "beločnica-p",
     "zakotje-p",
+    "podloga-p",
+    "stik-p",
     "roženica-p",
     "roženica-n-p",
     "šarenica-p",
@@ -700,14 +780,20 @@
     "steklovina-p",
     "vlakna-p"
    ],
+   "tkiva": {
+    "roženica-n": {
+     "barva": "#d8e8f0",
+     "prosojnost": 0.12
+    }
+   },
    "okvir": {
     "sredisce": [
-     -0.0015,
+     -0.001,
      0.0,
-     -0.0105
+     -0.0035
     ],
     "polmer": 0.95,
-    "polmerTelefon": 1.0
+    "polmerTelefon": 1.02
    }
   }
  },
@@ -738,8 +824,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 215190,
-  "telefon": 67405
+  "racunalnik": 229563,
+  "telefon": 67277
  },
  "luci": [
   {

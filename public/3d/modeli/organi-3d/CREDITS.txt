@@ -30,9 +30,9 @@ oko-foto.webp (fotografska tekstura šarenice; zapečena v oko.glb in oko-telefo
   Prirejeno: difuzna tekstura pomanjšana na 1024 × 1024 (WebP).
 
 oko.glb, oko-telefon.glb
-  Lastna geometrija in teksture Evklid (scripts/atlas/oko2) po merah iz odprte literature: Bekerman I. et al., J Ophthalmol
-  2014:503645 (CC BY); Vurgese S. et al., PLoS ONE 7(1): e29692 (2012, CC BY); Atchison & Smith, Optics of the Human Eye;
-  Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd. Šarenica: fotografija iz oko-foto.webp (zgoraj). Mreže pod CC BY-SA 4.0.
+  Lastna geometrija in teksture Evklid (scripts/atlas/oko2) po izmerjenih vrednostih (dejstva, brez slik in besedil) iz
+  literature: Bekerman I. et al., J Ophthalmol 2014:503645; Vurgese S. et al., PLoS ONE 7(1): e29692 (2012); Atchison &
+  Smith, Optics of the Human Eye; Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd. Šarenica: fotografija iz oko-foto.webp (zgoraj). Mreže pod CC BY-SA 4.0.
   Vse vire navaja public/3d/viri.json.
 
 ledvica.glb, ledvica-telefon.glb

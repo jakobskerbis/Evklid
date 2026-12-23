@@ -4,8 +4,8 @@ Raba: python podatki.py <oko.json> <oko.glb> <oko-telefon.glb>"""
 import json, struct, sys, numpy as np
 from mere import *
 
-VIR = ("Lastna gradnja (scripts/atlas/oko2): eno telo iz predznačenih razdalj po merah iz odprte literature – zrklo Bekerman in sod. 2014 "
-       "(J Ophthalmol, CC BY), roženica in leča Atchison & Smith 2000 (Le Grandovo oko), debelina beločnice Vurgese in sod. 2012 (PLoS ONE, CC BY), "
+VIR = ("Lastna gradnja (scripts/atlas/oko2): eno telo iz predznačenih razdalj po merah iz strokovne literature (samo dejstva) – zrklo Bekerman in sod. 2014 "
+       "(J Ophthalmol), roženica in leča Atchison & Smith 2000 (Le Grandovo oko), debelina beločnice Vurgese in sod. 2012 (PLoS ONE), "
        "žilnica in mrežnica iz OCT (Margolis & Spaide 2009; Chan in sod. 2006), narastišča premih mišic po Tillauxovi spirali (Apt 1980), "
        "mišice, kitni obroč, škripec in ovojnice vidnega živca po Gray's Anatomy (42. izd.) in Hayreh (vidni živec); fotografska tekstura šarenice "
        "»Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0); levo oko")
@@ -28,20 +28,21 @@ if __name__ == "__main__":
     tri = lambda g: sum(a["count"] for a in g["accessors"] if a["type"] == "SCALAR") // 3
     deli = []
     for p in d["deli"]:
-        q = {k: v for k, v in p.items() if k in ("id", "ime", "la", "barva", "ucnaBarva", "opis", "opisOs", "opisStudij", "skupina", "sinonimi", "povecava", "sencaOd")}; q["vozlisca"] = sorted(voz.get(p["id"], []))
+        q = {k: v for k, v in p.items() if k in ("id", "ime", "la", "barva", "ucnaBarva", "opis", "opisOs", "opisStudij", "skupina", "sinonimi", "povecava", "sencaOd", "smer")}; q["vozlisca"] = sorted(voz.get(p["id"], []))
         deli.append(q)
     # točke za oznake (metri, koordinate GLB = mm/1000 okoli središča zrkla)
-    nr = lambda p: na_rez(np.asarray(p, float) * 1000) / 1000
+    nr = lambda p: na_rez(np.asarray(p, float) * 1000) / 1000  # metri → metri
     ins = {x[0]: narastisce(x[1], x[2])[0] for x in RECTI}
     T = {"rozenica": dict(celota=m2(np.array([0, 0, ZC + R_ROZ]) / 1000), prerez=m2(nr(tocka([0.6, 0, 1], 0.3)))),
-         "sarenica": dict(celota=m2(np.array([2.6, 1.6, 9.1 + DZ]) / 1000), prerez=m2(nr([3.4, 0, 8.95 + DZ]))),
-         "leca": dict(prerez=m2(nr([1.2, 0, 7.3 + DZ]))), "steklovina": dict(prerez=m2(nr([1.0, 0, -2.0]))),
+         "sarenica": dict(celota=m2(np.array([2.6, 1.6, 9.1 + DZ]) / 1000), prerez=m2(nr(np.array([3.4, 0, 8.95 + DZ]) / 1000))),
+         "leca": dict(prerez=m2(nr(np.array([1.2, 0, 7.3 + DZ]) / 1000))), "steklovina": dict(prerez=m2(nr(np.array([1.0, 0, -2.0]) / 1000))),
          "mreznica": dict(prerez=m2(nr(tocka([0.55, 0, -1], 1.35)))), "zilnica": dict(prerez=m2(nr(tocka([-0.75, 0, -0.6], 0.6)))),
          "belocnica": dict(celota=m2(tocka([0.55, 0.45, 0.75], 0)), prerez=m2(nr(tocka([0.95, 0, -0.35], 0.2)))),
          "vidni-zivec": dict(celota=m2(ZIVEC[len(ZIVEC) // 2] / 1000), prerez=m2(nr(ZIVEC[len(ZIVEC) // 2] / 1000))),
          "misice": dict(celota=m2((ins["rectus-lateralis"] + [1.2, 0, -6]) / 1000), prerez=m2(nr((ins["rectus-lateralis"] + [0.8, 0, -5.0]) / 1000)))}
     for q in deli:
         if q["id"] in T: q["tocke"] = T[q["id"]]
+        if q["id"] == "vidni-zivec": q["smer"] = [-0.55, 0.35, -1]  # od zadaj med mišicami: od spredaj je v celoti zakrit
     moker = dict(sijaj=0.05, rob=0.04, aoPbr=0.45, aoTekstura=0.85)
     TK = {"beločnica": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", **moker),
           "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.06, lak=0.5, lakHrap=0.04, prosojnost=0.012, fresnel=0.22, spekular=0.5, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
@@ -49,6 +50,8 @@ if __name__ == "__main__":
           # notranja ploskev roženice: v mreži ostane (zaprto telo), vidna je samo ena lupina z odsevom
           # zakotje sprednjega prekata: dvostransko, da poševen pogled skozi rob roženice vidi steno in ne praznine
           "zakotje": dict(barva="#8d8174", lak=0.0, dvostransko=True, presevnost=0, spekular=0.3, **moker),
+          # podloga: beločnica pod narastišči mišic in živec pod kitnim obročem (vidna, ko so mišice skrite); stik: meja roženice z beločnico
+          "podloga": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", zamik=2, **moker), "stik": dict(barva="#d9d2c8", lak=0.0, dvostransko=True, presevnost=0, **moker),
           "roženica-n": dict(barva="#f4fbff", tekstura=False, hrap=1, lak=0, prosojnost=0.004, spekular=0, rob=0, ao=0, zrno=0, relief=0),
           "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
           "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
@@ -58,19 +61,19 @@ if __name__ == "__main__":
           "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.05, fresnel=0.22, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#efe9dc", tekstura=False, hrap=0.5, lak=0.1, prosojnost=0.6, rob=0.05, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#d4e4ea", lak=0.35, lakHrap=1.2, prosojnost=0.135, fresnel=0.10, spekular=0.3, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
+          "rez-steklovina": dict(barva="#dcecf2", lak=0.35, lakHrap=1.2, prosojnost=0.145, ucnaProsojnost=0.34, fresnel=0.45, spekular=0.3, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("roženica", "roženica-n", "leča", "steklovina", "vlakna"): TK[k]["normala"] = 0  # brez UV: v učnih barvah brez mape normal
-    for k in ("beločnica", "zakotje", "roženica", "roženica-n", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
+    for k in ("beločnica", "zakotje", "podloga", "stik", "roženica", "roženica-n", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
+    for t in TK.values(): t["naRezu"] = True  # tap po pravi mreži (tanke plasti: groba mreža je zamenjala šarenico z beločnico)
     for q in deli:
         if q["id"] == "sarenica": q["barva"] = "#c8702a"  # rjavooranžna: v učnih barvah jasno drugačna od svetlo rumene leče
     crna = dict(barva="#050303", prosojnost=1, sijaj=0, lak=0, ucnaBarva="#050303")
-    temen = dict(dvostransko=True, barva="#6b5d55", ucnaBarva="#d9dee6")  # ciliarnik skozi rob roženice: temna notranjost brez svetlih prog odrastkov
     skrij_c = ["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]
     izh = dict(organ="oko", vir=VIR, tkiva=TK, deli=deli, prerezBrezRavnine=True,
-               pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna, "ciliarnik": temen, "ciliarnik-p": temen},
+               pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna},
                                         okvir=dict(sredisce=[-0.001, 0.0, -0.0095], polmer=0.97, polmerTelefon=1.06)),
-                            prerez=dict(pogled=[0.62, 1.0, 0.36], tocke=["rozenica", "leca", "steklovina", "mreznica", "zilnica", "vidni-zivec"],
-                                        skrijTkiva=[k for k in TK if k.endswith("-p")], okvir=dict(sredisce=[-0.0015, 0.0, -0.0105], polmer=0.95, polmerTelefon=1.0))),
+                            prerez=dict(pogled=[0.62, 1.0, 0.17], tocke=["rozenica", "leca", "steklovina", "mreznica", "zilnica", "vidni-zivec"],
+                                        skrijTkiva=[k for k in TK if k.endswith("-p")], tkiva={"roženica-n": dict(barva="#d8e8f0", prosojnost=0.12)}, okvir=dict(sredisce=[-0.001, 0.0, -0.0035], polmer=0.95, polmerTelefon=1.02))),
                podrobnosti=d["podrobnosti"], velikost=0.046, trikotniki=dict(racunalnik=tri(glb(rac)), telefon=tri(glb(tel))), luci=d["luci"], mere=d["mere"], pbr=True)
     izh.pop("prerezBrezRavnine")
     json.dump(izh, open(izhod, "w"), ensure_ascii=False, indent=1); open(izhod, "a").write("\n"); print("deli", len(deli), "brez vozlišč", [q["id"] for q in deli if not q["vozlisca"]])

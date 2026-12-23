@@ -1,5 +1,5 @@
 // Oko v »Organih v 3D« (scripts/atlas/oko2): eno zaprto telo iz predznačenih razdalj, razrezano na dele. Nadomešča teste
-// starega popravljanega očesa (3d-oko-misice), ki so merili staro mrežo. Preverja iste dele in
+// starega popravljanega očesa, ki so merili staro mrežo. Preverja iste dele in
 // besedila, zaprtost v obeh pogledih (preveri-sive.mjs), anatomske mere na sami mreži (debelina roženice in stene zadaj,
 // dolžina zrkla, papila nazalno od zadnjega pola, narastišča premih mišic po Tillauxovi spirali, prerezan živec na vrhu
 // očnice) in velikost datotek. Zagon: node --test test/3d/3d-oko2.test.js
@@ -66,6 +66,9 @@ test("pogledi: pokrov (-p) skrit v prerezu, rezni ploskvi in leča skriti v celo
   }
   assert.equal(j.prerez, undefined, "brez ravnine rezanja: pokrov je svoje telo");
   assert.ok(j.pogledi.celota.tkiva.steklovina.barva === "#050303", "zenica črna (steklovina v celoti temna)");
+  for (const [t, x] of Object.entries(j.tkiva)) assert.equal(x.naRezu, true, `${t}: tap po pravi mreži`);
+  const smer = j.deli.find((d) => d.id === "vidni-zivec").smer;
+  assert.ok(smer[2] < 0, "vidni živec v celoti pokaže pogled od zadaj");
 });
 
 test("eno zaprto telo: v nobenem pogledu ni odprtega roba ali luknje (računalnik in telefon)", async () => {
@@ -75,6 +78,100 @@ test("eno zaprto telo: v nobenem pogledu ni odprtega roba ali luknje (računalni
     const slabi = izid.map((r, i) => [deli[i].ime, r.odprtiRobovi, r.luknje]).filter((x) => x[1] || x[2]);
     assert.deepEqual(slabi, [], f);
   }
+});
+
+// Zvarjena ploskev: oglišča na istem mestu (zrno 2 µm) dobijo isti ključ, izrojeni trikotniki odpadejo.
+function zvari(deli) {
+  const kl = new Map(), P = [], F = [];
+  for (const d of deli) {
+    const id = Array.from({ length: d.p.length / 3 }, (_, i) => {
+      const q = [d.p[i * 3], d.p[i * 3 + 1], d.p[i * 3 + 2]], k = q.map((x) => Math.round(x * 500)).join();
+      if (!kl.has(k)) kl.set(k, P.push(q) - 1);
+      return kl.get(k);
+    });
+    for (let i = 0; i < d.idx.length; i += 3) {
+      const t = [id[d.idx[i]], id[d.idx[i + 1]], id[d.idx[i + 2]]];
+      if (t[0] !== t[1] && t[1] !== t[2] && t[0] !== t[2]) F.push(t);
+    }
+  }
+  return { P, F };
+}
+// Usmerjeni robovi a→b brez nasprotnega b→a (obrnjen trikotnik ali luknja).
+function robBrezPara({ F }) {
+  const r = new Map();
+  for (const t of F) for (let i = 0; i < 3; i++) { const k = `${t[i]},${t[(i + 1) % 3]}`; r.set(k, (r.get(k) || 0) + 1); }
+  return [...r].filter(([k, n]) => (r.get(k.split(",").reverse().join()) || 0) !== n).length;
+}
+// Predznačena prostornina (mm³) povezanih kosov ploskve.
+function prostornine({ P, F }) {
+  const oce = P.map((_, i) => i), koren = (i) => { while (oce[i] !== i) i = oce[i] = oce[oce[i]]; return i; };
+  for (const [a, b, c] of F) { oce[koren(a)] = koren(b); oce[koren(b)] = koren(c); }
+  const v = new Map();
+  for (const [a, b, c] of F) {
+    const [x, y, z] = [P[a], P[b], P[c]], k = koren(a);
+    v.set(k, (v.get(k) || 0) + (x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0]) + x[2] * (y[0] * z[1] - y[1] * z[0])) / 6);
+  }
+  return [...v.values()].sort((a, b) => a - b);
+}
+// Podlage (podloga, stik) ležijo pod drugim delom na istih robovih, zato niso del ploskve telesa in se preverijo posebej.
+const podlaga = (d) => /^(podloga|stik)/.test(d.tkivo);
+
+test("navitje: v vsakem pogledu ima vsak rob a→b svoj b→a, nobeno telo ni obrnjeno navznoter (računalnik in telefon)", async () => {
+  for (const f of ["oko.glb", "oko-telefon.glb"]) {
+    const vsi = (await beri(f)).filter((d) => !podlaga(d));
+    for (const pogled of ["celota", "prerez"]) {
+      const skrita = new Set(j.pogledi[pogled].skrijTkiva), vidni = vsi.filter((d) => !skrita.has(d.tkivo));
+      const steklovina = (d) => /steklovina/.test(d.tkivo), vlakna = (d) => /^vlakna/.test(d.tkivo), leca = (d) => d.del === "leca" && !vlakna(d);
+      const telesa = { stena: (d) => !steklovina(d) && d.del !== "leca", steklovina, leca, vlakna };
+      for (const [ime, izb] of Object.entries(telesa)) {
+        const kosi = vidni.filter(izb);
+        if (!kosi.length) { assert.ok(pogled === "celota" && (ime === "leca" || ime === "vlakna"), ime); continue; }
+        const m = zvari(kosi), v = prostornine(m), oz = `${f}, ${pogled}, ${ime}`;
+        assert.equal(robBrezPara(m), 0, `${oz}: robovi brez nasprotnega`);
+        // zaprto oko ima votlino zrkla (≈ −6 cm³ … navznoter obrnjena ploskev je tam prava); vse drugo je pozitivno
+        const votline = v.filter((x) => x < -1e-3);
+        assert.equal(votline.length, ime === "stena" && pogled === "celota" ? 1 : 0, `${oz}: navznoter obrnjena telesa ${votline.map((x) => x.toFixed(1))}`);
+        assert.ok(v.reduce((a, b) => a + b, 0) > (ime === "vlakna" ? 0.1 : 50), `${oz}: prostornina ${v.reduce((a, b) => a + b, 0).toFixed(1)} mm³`);
+      }
+    }
+  }
+});
+
+test("beločnica in živec sta cela tudi brez mišic (skupina »Ovojnice zrkla«): v obeh pogledih brez odprtega roba", async () => {
+  for (const f of ["oko.glb", "oko-telefon.glb"]) {
+    const vsi = await beri(f);
+    for (const pogled of ["celota", "prerez"]) {
+      const skrita = new Set(j.pogledi[pogled].skrijTkiva);
+      const deli = vsi.filter((d) => !skrita.has(d.tkivo) && d.del !== "misice" && d.del !== "leca" && d.del !== "steklovina" && !d.tkivo.startsWith("stik"));
+      assert.equal(robBrezPara(zvari(deli)), 0, `${f}, ${pogled}`);
+    }
+    for (const t of ["podloga", "podloga-p", "stik", "stik-p"]) assert.ok(vsi.some((d) => d.tkivo === t && d.del === "belocnica"), `${f}: ${t}`);
+  }
+  for (const t of ["podloga", "stik"]) for (const [k, p] of Object.entries(j.pogledi)) assert.ok(!p.skrijTkiva.includes(t), `${k}: ${t}`);
+});
+
+test("točke za oznake: vsaka leži v okviru modela (metri) in v bližini svojega dela", async () => {
+  const deli = await beri("oko.glb");
+  const okvir = (kosi) => [0, 1, 2].map((c) => kosi.reduce(([a, b], d) => { for (let i = c; i < d.p.length; i += 3) { a = Math.min(a, d.p[i]); b = Math.max(b, d.p[i]); } return [a, b]; }, [Infinity, -Infinity]));
+  for (const d of j.deli) {
+    assert.ok(Object.keys(d.tocke || {}).length, `${d.id}: brez točk`);
+    const o = okvir(deli.filter((x) => x.del === d.id));
+    for (const [pogled, t] of Object.entries(d.tocke)) for (let c = 0; c < 3; c++) assert.ok(t[c] * 1000 > o[c][0] - 0.5 && t[c] * 1000 < o[c][1] + 0.5, `${d.id}, ${pogled}: ${t} m, okvir ${o.map((x) => x.map((y) => y.toFixed(1)))} mm`);
+  }
+});
+
+test("viri: fotografija šarenice (Alexander Antipov, CC BY 4.0) je navedena v viri.json, CREDITS.txt in oko.json; mere so dejstva", () => {
+  const viri = JSON.parse(fs.readFileSync(path.join(ORGANI, "..", "..", "viri.json"), "utf8"));
+  const seznam = Array.isArray(viri) ? viri : Object.values(viri).find(Array.isArray);
+  const foto = seznam.find((v) => v.id === "sketchfab-realistic-human-eye"), mere = seznam.find((v) => v.id === "oko-mere-literatura");
+  assert.match(foto.avtor, /Alexander Antipov/);
+  assert.equal(foto.licenca, "CC BY 4.0");
+  for (const d of ["organi-3d/oko-foto.webp", "organi-3d/oko*.glb"]) assert.ok(foto.datoteke.includes(d), d);
+  assert.equal(mere.licenca, "znanstveni podatki (dejstva)");
+  const zasluge = fs.readFileSync(path.join(ORGANI, "CREDITS.txt"), "utf8");
+  assert.match(zasluge, /oko-foto\.webp[\s\S]{0,300}Alexander Antipov[\s\S]{0,120}CC-BY-4\.0/);
+  assert.match(j.vir, /Alexander Antipov, Sketchfab, CC BY 4\.0/);
+  for (const t of [j.vir, mere.ime, zasluge.slice(zasluge.indexOf("oko.glb, oko-telefon.glb"), zasluge.indexOf("ledvica.glb"))]) assert.doesNotMatch(t, /odprte literature/);
 });
 
 test("mere na mreži: roženica 0,55 mm, stena zadaj, dolžina zrkla, papila 3 mm nazalno od zadnjega pola", async () => {
