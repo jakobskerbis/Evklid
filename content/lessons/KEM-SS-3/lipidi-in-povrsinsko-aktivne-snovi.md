@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -15,7 +15,7 @@ Kapljica, ki je bila prej izbočena, se razleze. Vode nisi dodal, sprememba pa j
 
 ## Razlaga
 
-**1. Maščoba in vosek: oba estra, različen alkohol.** Snovem iz živih bitij, ki se ne topijo v vodi, rečemo **lipidi**. Enega od njih, maščobo, že poznaš: glicerol je z estrskimi vezmi vezan na tri maščobne kisline, zato ji rečemo **triglicerid**. **Vosek** je njen bližnji sorodnik. Tudi on je ester maščobne kisline, le da je alkohol dolg in ima eno samo skupino $\mathrm{{-}OH}$. V čebeljem vosku je na primer ester $\mathrm{C_{15}H_{31}COOC_{30}H_{61}}$.
+**1. Maščoba in vosek: oba estra, različen alkohol.** Snovem iz živih bitij, ki se ne topijo v vodi, topijo pa se v nepolarnih topilih, rečemo **lipidi**. Enega od njih, maščobo, že poznaš: glicerol je z estrskimi vezmi vezan na tri maščobne kisline, zato ji rečemo **triglicerid**. Kisline so lahko enake (tripalmitin) ali različne (mešani triglicerid). **Vosek** je njen bližnji sorodnik. Tudi on je ester maščobne kisline, le da je alkohol dolg in ima eno samo skupino $\mathrm{{-}OH}$. V čebeljem vosku je na primer ester $\mathrm{C_{15}H_{31}COOC_{30}H_{61}}$.
 
 Dve dolgi nepolarni verigi in ena sama estrska vez: vosek vodo odbija. Rastline z njim zaščitijo liste in plodove, ptice perje.
 
@@ -45,7 +45,7 @@ Maščobo in vosek ločeno segrevaš z raztopino $\mathrm{NaOH}$. V eni od obeh 
 V zmesi z voskom. Umiljenje sprosti tisti alkohol, ki je bil v estru. Pri maščobi je to glicerol, pri vosku pa alkohol z dolgo verigo.
 :::
 
-**3. Neumiljivi lipidi.** Steroidi so prav tako netopni v vodi, estrske vezi pa nimajo. Baza nima česa cepiti, zato so **neumiljivi**. Skupno jim je ogrodje iz štirih zlitih obročev: trije so šestčlenski, eden petčlenski. Najbolj znan **steroid** je holesterol. Telo ga izdela samo in ga potrebuje za celične membrane, žolčne kisline in steroidne hormone, kot sta testosteron in kortizol.
+**3. Neumiljivi lipidi.** Steroidi so prav tako netopni v vodi, estrske vezi pa nimajo. Baza nima česa cepiti, zato so **neumiljivi**. Skupno jim je ogrodje iz štirih zlitih obročev: trije so šestčlenski, eden petčlenski. Sosednja obroča imata skupna dva ogljika, zato je v ogrodju $17$ ogljikov. Najbolj znan **steroid** je holesterol. Telo ga izdela samo in ga potrebuje za celične membrane, žolčne kisline in steroidne hormone, kot sta testosteron in kortizol.
 
 :::skica lipidi/umiljenje
 opis: Interaktivna skica. Izbrani molekuli lipida učenec dodaja enote NaOH. Maščoba ima tri estrske vezi in porabi tri enote, vosek ima eno in porabi eno, holesterol nima nobene in NaOH ne porabi.
@@ -80,7 +80,11 @@ Večino maščobnih kislin telo sestavi samo. Dveh ne zna, ker ne more narediti 
 opis: Interaktivna skica. Veriga maščobne kisline z 18 ogljiki. Učenec s krogom šteje ogljike od konca CH₃: pri linolni kislini je prva dvojna vez pri šestem ogljiku (omega 6), pri α-linolenski pri tretjem (omega 3).
 :::
 
-**5. Sveže in žarko.** Star oreh ima neprijeten vonj in grenak okus: postal je **žarek**. Do tega vodita dve poti. Pri *oksidaciji* kisik iz zraka napada verige ob dvojnih vezeh; reakcija teče prek radikalov (delcev z nesparjenim elektronom), nastajajo pa smrdeči aldehidi in ketoni. Pri *hidrolizi* voda (pogosto s pomočjo encimov) cepi estrske vezi. Iz masla se tako sprosti butanojska kislina.
+**5. Sveže in žarko.** Star oreh ima neprijeten vonj in grenak okus: postal je **žarek**. Do tega vodita dve poti. Pri *oksidaciji* kisik iz zraka napada verige ob dvojnih vezeh. Reakcija teče prek radikalov (delcev z nesparjenim elektronom). Radikal $\mathrm{R\cdot}$ veže kisik, novi radikal $\mathrm{ROO\cdot}$ odtrga vodik naslednji verigi ($\mathrm{RH}$) in reakcija se nadaljuje sama:
+
+$$\begin{aligned}&\mathrm{R\cdot + O_2 \to ROO\cdot}\\&\mathrm{ROO\cdot + RH \to ROOH + R\cdot}\end{aligned}$$
+
+Peroksidi $\mathrm{ROOH}$ nato razpadejo v smrdeče aldehide in ketone. Pri *hidrolizi* voda (pogosto s pomočjo encimov) cepi estrske vezi. Iz masla se tako sprosti butanojska kislina.
 
 :::skica lipidi/zarkost
 opis: Molekula maščobe z glicerolom in tremi verigami. Kisik napade srednjo verigo ob dvojni vezi: to je oksidacija. Voda cepi estrsko vez ob kratki spodnji verigi: to je hidroliza, pri kateri se sprosti butanojska kislina.
@@ -88,14 +92,20 @@ opis: Molekula maščobe z glicerolom in tremi verigami. Kisik napade srednjo ve
 
 Več dvojnih vezi pomeni hitrejšo oksidacijo. Svetloba in toplota jo pospešita, antioksidanti, na primer vitamin E, jo zavirajo. Olje zato hrani zaprto, v temi in na hladnem.
 
+:::premisli
+Laneno olje in goveji loj pustiš odprta na sončni polici. Kaj postane prej žarko zaradi oksidacije in zakaj?
+---
+Laneno olje. V njegovih verigah je veliko dvojnih vezi, ob njih pa kisik najlaže napade. Loj ima predvsem nasičene verige in verige z eno samo dvojno vezjo, zato se oksidira počasneje.
+:::
+
 :::skica lipidi/shranjevanje
 opis: Levo odprta prozorna steklenica olja na soncu: hitro postane žarko, ker nanj delujejo kisik, svetloba in toplota. Desno zaprta temna steklenica v hladni omari: olje dolgo ostane sveže.
 :::
 
 **6. Milo ob maščobni kislini.** Zamenjaj $\mathrm{H}$ v skupini $\mathrm{{-}COOH}$ z $\mathrm{Na}$ in iz netopne stearinske kisline dobiš milo, natrijev stearat. V vodi nastane ion $\mathrm{C_{17}H_{35}COO^-}$ z dvema različnima koncema:
 
-- **glava** $\mathrm{{-}COO^-}$ je nabita in se dobro obda z vodo;
-- **rep** iz ogljikovodikove verige je nepolaren in se druži z maščobo.
+- **glava** $\mathrm{{-}COO^-}$ je nabita in se dobro obda z vodo, je **hidrofilna**;
+- **rep** iz ogljikovodikove verige je nepolaren in se druži z maščobo, z vodo pa ne; je **hidrofoben**.
 
 :::skica lipidi/milo
 opis: Zgoraj stearinska kislina: veriga ogljikov s skupino COOH na koncu. Spodaj natrijev stearat: enaka veriga, namesto vodika je ob nabiti glavi natrijev ion. Veriga je nepolarni rep, skupina COO minus je nabita glava.
@@ -106,14 +116,14 @@ Snov, ki se zaradi take zgradbe nabira na meji med vodo in zrakom ali maščobo,
 Molekule vode se med seboj močno privlačijo, zato kapljica drži skupaj in ostane izbočena. Temu pojavu na gladini pravimo **površinska napetost**. Tenzid jo zniža, zato se kapljica v tvojem poskusu razleze.
 
 :::skica lipidi/kapljica
-opis: Interaktivna skica. Izbočena vodna kapljica na mastnem steklu, pod njo je ravnilo v milimetrih. Ko se je učenec dotakne z zobotrebcem z detergentom, se kapljica razleze: premer se poveča, višina zmanjša, prostornina 0,02 mL ostane enaka.
+opis: Interaktivna skica. Izbočena vodna kapljica na mastnem steklu, pod njo je ravnilo v milimetrih. Ko se je učenec dotakne z zobotrebcem z detergentom, se kapljica razleze: premer se poveča, višina zmanjša, prostornina 0,05 mL ostane enaka.
 :::
 
 :::skica lipidi/gladina
 opis: Gladina vode. Na njej stoji pet ionov mila: glava vsakega je v vodi, rep moli v zrak. V vodi je micela, krog desetih ionov z glavami navzven in repi navznoter.
 :::
 
-Ko je mila dovolj, se ioni v vodi združijo v kroglice, **micele**: repi so skriti v notranjosti, glave gledajo v vodo. Pri pranju repi prodrejo v mastno umazanijo, drgnjenje jo razbije na kapljice, voda pa jih odnese. Enako nabite glave se odbijajo, zato se kapljice ne zlijejo nazaj. Maščoba se pri tem *ne* razgradi, samo razprši se.
+Ko je mila dovolj, se ioni v vodi združijo v kroglice, **micele**: repi so skriti v notranjosti, glave gledajo v vodo. Pri pranju repi prodrejo v mastno umazanijo, drgnjenje jo razbije na kapljice, voda pa jih odnese. Enako nabite glave se odbijajo, zato se kapljice ne zlijejo nazaj. Maščoba se pri tem *ne* razgradi in *ne* raztopi, samo razprši se. Taki zmesi drobnih kapljic v vodi pravimo **emulzija**.
 
 :::skica lipidi/micele
 opis: Interaktivna skica. Posoda z vodo v prerezu, v katero učenec dodaja ione mila. Najprej napolnijo gladino z glavami v vodi in repi v zraku, nato jih je nekaj prostih v vodi, ob nadaljnjem dodajanju pa se združujejo v micele.
@@ -142,16 +152,31 @@ $$\begin{aligned}&\mathrm{2\,C_{17}H_{35}COO^- + Ca^{2+}}\\&\quad\to \mathrm{(C_
 | | Milo | Detergent (anionski) |
 |---|---|---|
 | Glava | $\mathrm{{-}COO^-}$ | $\mathrm{{-}SO_3^-}$, $\mathrm{{-}OSO_3^-}$ |
-| Trda voda | obori se | ostane raztopljen |
+| Trda voda | obori se | obori se precej manj |
 | Raztopina | bazična | lahko nevtralna |
 
-Kalcijeve soli detergentov so namreč precej bolje topne kot kalcijeve soli maščobnih kislin.
+Kalcijeve soli detergentov so namreč precej bolje topne kot kalcijeve soli maščobnih kislin. Popolnoma topne niso, zato pralnim praškom dodajo še mehčalce vode.
 
 :::skica lipidi/milo-in-detergent
-opis: Levo milo v trdi vodi: en kalcijev ion veže dve glavi mila, netopna sol pade na dno kot siva obloga. Desno anionski detergent v isti vodi: ioni detergenta in kalcijevi ioni ostanejo raztopljeni.
+opis: Levo milo v trdi vodi: en kalcijev ion veže dve glavi mila, netopna sol pade na dno kot siva obloga. Desno anionski detergent v isti vodi: večina ionov detergenta in kalcijevih ionov ostane raztopljena, obori se jih malo.
 :::
 
-**8. Kaj se zgodi v reki.** Snov je **biorazgradljiva**, če jo mikroorganizmi razgradijo v preproste snovi, na koncu v $\mathrm{CO_2}$ in vodo. Ravne verige mil in sodobnih detergentov bakterije razgrajujejo zlahka. Prvi množični detergenti so imeli močno razvejane verige, ki so se razgrajevale zelo počasi, zato so se reke penile. Danes morajo biti tenzidi v detergentih v EU biorazgradljivi. Neškodljivi zato še niso: dokler se ne razgradijo, poškodujejo ribje škrge, zato čistila odmeri po navodilih.
+Tudi v kislem detergent pere naprej. Milo sprejme $\mathrm{H^+}$ in neha čistiti, glava detergenta pa je anion močne kisline in protona ne sprejme. Zato je raztopina samega detergenta skoraj nevtralna. Pralni praški so vseeno bazični, ker so jim dodane baze.
+
+:::premisli
+V trdi vodi najprej pereš z milom, nato z detergentom. Kje opaziš sivo oblogo in zakaj?
+---
+Pri milu. Ioni $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$ z ioni mila tvorijo netopno sol, ki se izloči kot siva obloga. Kalcijeve soli detergenta so precej bolje topne, zato obloge skoraj ni.
+:::
+
+**8. Vaja za maturo: sinteza mila.** Milo narediš iz maščobe v čaši. Ob vsakem koraku je razlaga, zakaj ga narediš:
+
+- Maščobo segrevaš z raztopino $\mathrm{NaOH}$ in malo etanola. Etanol pomaga, da se maščoba in raztopina bolje pomešata. $\mathrm{NaOH}$ je jedek, zato delaš z očali in rokavicami. Etanol je vnetljiv, zato zmes segrevaš na vodni kopeli, ne nad plamenom.
+- Zmesi dodaš nasičeno raztopino $\mathrm{NaCl}$. V njej se milo slabo topi, zato se izloči na površini. Postopku rečemo **izsoljevanje**.
+- Del mila raztopiš v destilirani vodi in stresaš: nastane pena. V trdi vodi nastane oborina.
+- Raztopini mila v destilirani vodi dodaš fenolftalein: obarva se rožnato, ker je milnica bazična.
+
+**9. Kaj se zgodi v reki.** Snov je **biorazgradljiva**, če jo mikroorganizmi razgradijo v preproste snovi, na koncu v $\mathrm{CO_2}$ in vodo. Ravne verige mil in sodobnih detergentov bakterije razgrajujejo zlahka. Prvi množični detergenti so imeli močno razvejane verige, ki so se razgrajevale zelo počasi, zato so se reke penile. Danes morajo biti tenzidi v detergentih v EU biorazgradljivi. Neškodljivi zato še niso: dokler se ne razgradijo, poškodujejo ribje škrge, zato čistila odmeri po navodilih.
 
 :::skica lipidi/reka
 opis: Levo reka nekoč: tenzid z močno razvejano verigo, ki je bakterije skoraj ne načnejo, na gladini je pena. Desno reka danes: ravno verigo bakterije razrežejo kos za kosom, na koncu ostaneta CO₂ in voda.
@@ -222,10 +247,10 @@ $n_i = c \cdot V$, $n_o = 2 \cdot n_i$, $m_o = n_o \cdot M$, $m_p = m_0 - m_o$
 2. Ion z nabojem $2+$ veže dva iona mila, zato se obori $n_o = 2 \cdot 0{,}010\,\mathrm{mol} = 0{,}020\,\mathrm{mol}$ mila.
 3. Masa oborjenega mila: $m_o = 0{,}020\,\mathrm{mol} \cdot 306{,}5\,\mathrm{g/mol} = 6{,}13\,\mathrm{g}$.
 4. Ostane razlika: $m_p = 10{,}0\,\mathrm{g} - 6{,}13\,\mathrm{g} = 3{,}87\,\mathrm{g} \approx 3{,}9\,\mathrm{g}$.
-5. Odgovor: za čiščenje ostane le približno $3{,}9\,\mathrm{g}$ mila, več kot polovica je postala obloga. Detergent se v tej vodi ne bi oboril.
+5. Odgovor: za čiščenje ostane le približno $3{,}9\,\mathrm{g}$ mila, več kot polovica je postala obloga. Detergenta bi se v tej vodi oborilo precej manj.
 
 :::skica lipidi/trda-voda
-opis: Interaktivna skica. Umivalnik s 5,0 L vode in 10,0 g mila, zgoraj trak, ki kaže, koliko mila se obori. Pri 2,0 mmol/L kalcijevih in magnezijevih ionov se obori 6,1 g, za čiščenje ostane 3,9 g. Učenec spreminja trdoto vode in zamenja milo z detergentom, ki se ne obori.
+opis: Interaktivna skica. Umivalnik s 5,0 L vode in 10,0 g mila, zgoraj trak, ki kaže, koliko mila se obori. Pri 2,0 mmol/L kalcijevih in magnezijevih ionov se obori 6,1 g, za čiščenje ostane 3,9 g. Učenec spreminja trdoto vode in zamenja milo z detergentom, ki se obori precej manj; skica tega dela ne šteje.
 :::
 
 ### Primer 4 – zdaj ti: katera maščoba je v vzorcu
@@ -257,7 +282,7 @@ $n_1 = \dfrac{0{,}0300\,\mathrm{mol}}{3} = 0{,}0100\,\mathrm{mol}$, zato $M_1 = 
 ## Pogoste napake
 
 - **»Maščoba je ester, torej ena molekula porabi en $\mathrm{NaOH}$.«** En $\mathrm{NaOH}$ porabi ena estrska *vez*, maščoba pa ima tri. Najprej preštej vezi, nato zapiši razmerje množin.
-- **»Vsak lipid se da umiliti.«** Skupna lastnost lipidov je netopnost v vodi, ne estrska vez. Holesterol in vitamin D je nimata, zato z $\mathrm{NaOH}$ ne dasta mila.
+- **»Vsak lipid se da umiliti.«** Skupna lastnost lipidov je, da se topijo v nepolarnih topilih in ne v vodi. Estrske vezi pa nimajo vsi. Holesterol in vitamin D je nimata, zato z $\mathrm{NaOH}$ ne dasta mila.
 - **»Milo maščobo razgradi.«** Razcepi jo $\mathrm{NaOH}$ pri izdelavi mila. Pri umivanju milo maščobo le obda in razprši, njene vezi ostanejo cele.
 - **»Detergent v trdi vodi deluje, ker nima naboja.«** Anionski detergent ima nabito glavo tako kot milo. Pomembno je, da so njegove kalcijeve soli bolje topne.
 - **»Esencialno pomeni: čim več, tem bolje.«** Beseda pove le, da snovi telo ne izdela samo. Potrebna količina je majhna.
@@ -284,7 +309,7 @@ $$n_{\mathrm{NaOH}} = 3 \cdot n_{\mathrm{m}}$$
 - **Žarkost** povzročita oksidacija ob dvojnih vezeh in hidroliza estrskih vezi.
 - **Površinsko aktivna snov** ima polarno glavo in nepolaren rep.
 - **Micela** ima repe v notranjosti in glave v vodi.
-- **Trda voda** vsebuje ione $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$; milo se v njej obori, detergent ne.
+- **Trda voda** vsebuje ione $\mathrm{Ca^{2+}}$ in $\mathrm{Mg^{2+}}$; milo se v njej obori, detergent precej manj.
 - **Biorazgradljivi** so tenzidi z ravnimi verigami; močno razvejane se razgrajujejo počasi.
 
 ## Drugače: Na sliki
@@ -304,7 +329,7 @@ opis: Kabel z dvema različnima koncema. Modri konec, glava, je vtaknjen v kaplj
 :::
 
 - V trdi vodi kalcijev ion zasede vodna konca dveh kablov hkrati. Kabla obležita kot obloga na umivalniku.
-- Detergent ima drugačen vodni konec. Kalcij ga ne onesposobi, zato povezava dela tudi v trdi vodi.
+- Detergent ima drugačen vodni konec. Kalcij se nanj veže precej slabše, zato povezava dela tudi v trdi vodi.
 - Biorazgradljiv kabel po uporabi razpade; nerazgradljivi se kopičijo v reki.
 
 Primerjava ima mejo: ob mastni kapljici ni enega samega kabla, ampak jo obda na tisoče ionov.
@@ -334,7 +359,7 @@ opis: Kapljica maščobe v vodi. Okoli nje je osem enakih delcev iz krogca in č
 - Detergent maščobo kemijsko razgradi, zato trdota vode ni pomembna.
 ~ Detergent maščobo samo razprši, tako kot milo. Estrskih vezi pri pranju ne cepi.
 + Kalcijeve soli detergenta so bolje topne kot kalcijeve soli mila.
-> Ioni $\mathrm{Ca^{2+}}$ milo oborijo, zato ga za čiščenje zmanjka. Detergent ostane raztopljen in lahko tvori micele.
+> Ioni $\mathrm{Ca^{2+}}$ milo oborijo, zato ga za čiščenje zmanjka. Detergenta se obori precej manj, zato ga ostane dovolj za micele.
 
 ? Pri popolnem umiljenju $0{,}02\,\mathrm{mol}$ neznanega lipida se porabi $0{,}02\,\mathrm{mol}$ $\mathrm{NaOH}$, glicerola med produkti ni. Kaj je bil lipid?
 - maščoba

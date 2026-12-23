@@ -47,7 +47,12 @@ async function ozivi(fig) {
   const koren = fig.attachShadow({ mode: "open" });
   koren.innerHTML = html;
   koren.addEventListener("touchstart", mimoStrani, { passive: true });
-  if (priklop) priklop(koren);
+  try {
+    if (priklop) priklop(koren);
+  } catch (e) {
+    koren.innerHTML = "<slot></slot>"; // koda skice je odpovedala: spet se vidi opis
+    throw e;
+  }
   fig.dataset.ziva = "1";
 }
 

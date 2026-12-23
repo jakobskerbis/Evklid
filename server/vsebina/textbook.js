@@ -16,6 +16,7 @@ import { SCHOOL_SYSTEMS, isRegional } from "../../public/regions.js";
 import { SUBJECT_EN } from "./region-curricula.js";
 import { hasEngine } from "../../public/sim/index.js";
 import { expandDrawings } from "./risbe.js";
+import { brezSkic } from "./skice.js";
 import { SYMBOLS_BLOCK_RE, parseSymbolsBlock } from "../../public/formula-data.js";
 import { parseAnswerLine, shuffled } from "../../public/preveri-se.js";
 
@@ -707,7 +708,8 @@ function snippet(lesson, words) {
 export function lessonExplanation(topicId) {
   const lesson = loadLesson(topicId);
   if (!lesson) return null;
-  const pick = (re) => expandFormulaBlocks(lesson.sections.find((s) => re.test(s.title))?.md ?? "", "html").trim();
+  // Kartica teme ni bralnik lekcije: skice (:::skica) tam ne oživijo in ostal bi samo njihov opis.
+  const pick = (re) => expandFormulaBlocks(brezSkic(lesson.sections.find((s) => re.test(s.title))?.md ?? ""), "html").trim();
   const why = pick(/^zakaj/i);
   const sum = pick(/^povzetek/i);
   if (!why && !sum) return null;

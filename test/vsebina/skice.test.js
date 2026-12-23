@@ -4,11 +4,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { marked } from "marked";
-import { SKICE_DIR, SKICA_RE, expandSketches, sketchErrors, sketchVersion } from "../../server/vsebina/skice.js";
+import { SKICE_DIR, SKICA_RE, brezSkic, expandSketches, sketchErrors, sketchVersion } from "../../server/vsebina/skice.js";
 import { DRAW_RE, drawingErrors, expandDrawings } from "../../server/vsebina/risbe.js";
 import { enaBarva, kljucSkice, razcleniPaket } from "../../public/skice-lekcij/paket.js";
-import { LESSONS_DIR, loadLesson, checkPlain, viewCheck } from "../../server/vsebina/textbook.js";
+import { LESSONS_DIR, loadLesson, checkPlain, lessonExplanation, viewCheck } from "../../server/vsebina/textbook.js";
 import { lessonHtml } from "../../server/vsebina/textbook-print.js";
 import { getTopic } from "../../server/vsebina/curriculum.js";
 import { speakMarkdown } from "../../server/vsebina/govor.js";
@@ -136,4 +137,51 @@ test("odtis PDF-ja se spremeni s slikami, lekcije brez skic ostanejo pri starem"
   const [b] = sketchVersion(lekcija(blok("lipidi/uvod")));
   assert.match(a, /^[0-9a-f]{64}$/);
   assert.notEqual(a, b);
+});
+
+test("kartica teme in povzetek za tisk ostaneta brez opisov skic", () => {
+  assert.equal(brezSkic(`Prej.\n\n${blok("nihanje/deska")}\n\nPotem.`), "Prej.\n\nPotem.");
+  for (const id of ["FIZ-SS-3/duseno-in-vsiljeno-nihanje", "KEM-SS-3/lipidi-in-povrsinsko-aktivne-snovi"]) {
+    const besedilo = lessonExplanation(id);
+    assert.ok(besedilo.length > 300);
+    assert.doesNotMatch(besedilo, /skica-lekcije|risba-opis|:::/);
+  }
+});
+
+test("brskalnik: vse slike in skice obeh lekcij oživijo; ob napaki v kodi skice ostane opis", async (t) => {
+  let chromium;
+  try {
+    chromium = await createRequire(import.meta.url)("playwright").chromium.launch();
+  } catch {
+    return t.skip("brez brskalnika");
+  }
+  t.after(() => chromium.close());
+  const page = await chromium.newPage({ viewport: { width: 360, height: 800 } });
+  const vrste = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html" };
+  let pokvari = false;
+  await page.route("**/*", (r) => {
+    const pot = new URL(r.request().url()).pathname;
+    if (pot === "/") return r.fulfill({ contentType: "text/html", body: "<!doctype html><meta charset=utf-8>" });
+    const f = path.join(SKICE_DIR, "..", pot);
+    if (!fs.existsSync(f)) return r.fulfill({ status: 404 });
+    let body = fs.readFileSync(f, "utf8");
+    if (pokvari && pot.endsWith("/nihanje/skica.js")) body += '\nSKICE.deska = () => { throw new Error("poskus"); };';
+    return r.fulfill({ contentType: vrste[path.extname(f)], body });
+  });
+  const ozivi = async (kljuci) => {
+    await page.goto("http://skice.test/");
+    return page.evaluate(async (kljuci) => {
+      document.body.innerHTML = kljuci.map((k) => `<div class="skica-lekcije" data-skica="${k}"><p>opis</p></div>`).join("");
+      await (await import("/skice-lekcij/nalozi.js")).oziviSkice(document);
+      return [...document.querySelectorAll(".skica-lekcije")].map((f) => ({ k: f.dataset.skica, ziva: f.dataset.ziva === "1", opis: f.firstChild.getBoundingClientRect().height > 0 }));
+    }, kljuci);
+  };
+  const vsi = paketi.flatMap((p) => [...razcleniPaket(beri(p, "slike.html")).slike.keys()].map((i) => `${p}/${i}`));
+  assert.ok(vsi.length > 40);
+  assert.deepEqual((await ozivi(vsi)).filter((f) => !f.ziva || f.opis), []);
+  pokvari = true;
+  assert.deepEqual(await ozivi(["nihanje/deska", "nihanje/vedri"]), [
+    { k: "nihanje/deska", ziva: false, opis: true },
+    { k: "nihanje/vedri", ziva: true, opis: false },
+  ]);
 });

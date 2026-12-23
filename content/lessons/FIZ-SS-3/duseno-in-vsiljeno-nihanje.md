@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -18,7 +18,7 @@ Tvoji koraki niso bili močnejši. Odločil je **ritem**: voda v tako velikem ve
 **1. Znano nihanje in novo nihanje.** Doslej je imelo nihalo stalno amplitudo. Tako **nedušeno nihanje** je poenostavitev brez trenja in upora. Deska na gradbenem odru se obnaša drugače. Ko skočiš z nje, zaniha $4$-krat na sekundo, vendar vsak nihaj seže manj daleč kot prejšnji.
 
 :::skica nihanje/deska
-opis: Interaktivna skica. Desko na gradbenem odru odmaknemo in spustimo; ob njej se riše graf odmika v milimetrih v odvisnosti od časa. Pri začetnem odmiku 10 mm in q = 0,80 so vrhovi 10; 8; 6,4; 5,1 in 4,1 mm, razmik med njimi je ves čas 0,25 s. Črtkana krivulja je nedušeno nihanje. Učenec spreminja odmik in razmerje q.
+opis: Interaktivna skica. Desko na gradbenem odru odmaknemo in spustimo; ob njej se riše graf odmika v milimetrih v odvisnosti od časa. Pri začetnem odmiku 10 mm in q = 0,80 so vrhovi 10; 8; 6,4; 5,1 in 4,1 mm, razmik med njimi je ves čas 0,25 s. Tanki sivi ovojnici povezujeta vrhove zgoraj in spodaj, črtkana krivulja je nedušeno nihanje. Učenec spreminja odmik in razmerje q.
 :::
 
 :::premisli
@@ -27,7 +27,7 @@ Po treh nihajih je amplituda deske le še približno polovica začetne. Kaj misl
 Skoraj enako dolgo. Vrhovi si sledijo vsakih $0{,}25\,\mathrm{s}$. Pot je krajša, a deska jo opravi tudi počasneje. Nihajni čas že pri nedušenem nihanju ni bil odvisen od amplitude.
 :::
 
-Nihanje, pri katerem se amplituda zaradi trenja in upora zmanjšuje, je **dušeno nihanje**. Zmanjševanju amplitude rečemo **pojemanje**.
+Nihanje, pri katerem se amplituda zaradi trenja in upora zmanjšuje, je **dušeno nihanje**. Zmanjševanju amplitude rečemo **pojemanje**. Vzrok so sile, ki nasprotujejo gibanju: zračni upor, trenje v ležajih, notranje trenje v snovi, ki se upogiba. V nihajnem krogu energijo odnaša električni upor žic.
 
 **2. Kako amplituda pojema.** Zapišimo vrhove z grafa. Zadnji stolpec bo pojasnila točka 3.
 
@@ -42,7 +42,15 @@ Razlike med vrsticami niso enake: $2\,\mathrm{mm}$; $1{,}6\,\mathrm{mm}$; $1{,}3
 
 $$x_N = x_0\, q^N$$
 
-Manjši $q$ pomeni močnejše dušenje. Če je dušenje zelo močno, telo sploh ne zaniha, ampak se počasi vrne v ravnovesno lego. Tako deluje samozapiralo na vratih.
+Tako pojemanje je **eksponentno**: v enako dolgih časih se amplituda zmanjša za enak *faktor*, ne za enako število milimetrov. Tanki sivi krivulji na grafu deske, ki povezujeta vrhove zgoraj in spodaj, sta **ovojnici**. Ničli se vse bolj približujeta.
+
+Čas, v katerem se amplituda razpolovi, je **razpolovni čas** $t_{1/2}$. Z njim izračunamo amplitudo ob poljubnem času $t$; $x_0(0)$ je začetna amplituda:
+
+$$x_0(t) = x_0(0) \cdot \left(\frac{1}{2}\right)^{t/t_{1/2}}$$
+
+Deski se amplituda razpolovi v približno $0{,}78\,\mathrm{s}$, to je v dobrih treh nihajih. Po $1{,}55\,\mathrm{s}$ ostane še četrtina začetne amplitude.
+
+Manjši $q$ pomeni močnejše dušenje, zato je tudi razpolovni čas krajši. Če je dušenje zelo močno, telo sploh ne zaniha, ampak se počasi vrne v ravnovesno lego. Tako deluje samozapiralo na vratih.
 
 :::skica nihanje/samozapiralo
 opis: Priprta vrata s samozapiralom ob zgornjem robu. V prerezu valja vzmet potiska bat, olje pa se počasi pretaka skozi ozko odprtino v batu. Graf odmika v odvisnosti od časa. Pri šibkem dušenju telo večkrat zaniha okrog ravnovesne lege, pri zelo močnem se počasi približa ravnovesni legi in je ne prečka.
@@ -56,6 +64,14 @@ $$\frac{W_N}{W_0} = \left(\frac{x_N}{x_0}\right)^2$$
 
 :::skica nihanje/energija
 opis: Štiri zaporedne skrajne lege deske z amplitudami 10; 8; 6,4 in 5,1 mm. Pod vsako je kvadrat s stranico, sorazmerno amplitudi. Ploščine kvadratov so 100, 64, 41 in 26 odstotkov prve.
+:::
+
+Pri šibkem dušenju je odstotek izgubljene energije skoraj dvakrat večji od odstotka, za katerega pade amplituda. Če amplituda v enem nihaju pade za $10\,\%$, ostane $0{,}9^2 = 0{,}81$ energije, izgubi pa se $19\,\%$ energije.
+
+:::premisli
+Nihalu se amplituda razpolovi vsake $3\,\mathrm{s}$. Kolikšen del začetne amplitude in kolikšen del začetne energije ima po $9\,\mathrm{s}$?
+---
+V $9\,\mathrm{s}$ minejo trije razpolovni časi. Amplituda je $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ začetne. Energija gre s kvadratom amplitude: $\left(\frac{1}{8}\right)^2 = \frac{1}{64}$, to je približno $1{,}6\,\%$ začetne.
 :::
 
 **4. En sunek ali stalno potiskanje.** Po skoku je deska prepuščena sama sebi. Niha s frekvenco, ki jo določata njena masa in prožnost. To je **lastna frekvenca** $\nu_0$, ki jo že poznaš iz nihajnega kroga. Pri nihalu na vzmeti jo dobiš iz nihajnega časa $t_0 = 2\pi\sqrt{\frac{m}{k}}$, saj je $\nu_0 = \frac{1}{t_0}$:
@@ -106,7 +122,9 @@ V skici spodaj (»Utež na vzmeti«) je najprej $k = 40\,\mathrm{N/m}$ in $m = 1
 opis: Interaktivna skica. Utež na vzmeti niha brez dušenja, ob njej je sled odmika v času. Pri 40 N/m in 1 kg je lastna frekvenca 1,01 Hz, pri 2 kg 0,71 Hz. Učenec dodaja uteži in spreminja koeficient prožnosti.
 :::
 
-Resonanca je včasih zaželena: radijski sprejemnik z njo izbere postajo, saj lastno frekvenco nihajnega kroga nastavi na frekvenco oddajnika. Pri strojih, mostovih in stavbah se ji izogibamo tako, da spremenimo $\nu$ ali $\nu_0$ ali pa povečamo dušenje.
+Resonanca je včasih zaželena: radijski sprejemnik z njo izbere postajo, saj lastno frekvenco nihajnega kroga nastavi na frekvenco oddajnika. Upor kroga mora biti majhen: vrh je tedaj visok in ozek, zato sprejemnik loči postaji z bližnjima frekvencama.
+
+Pri strojih, mostovih in stavbah se resonanci izogibamo tako, da spremenimo $\nu$ ali $\nu_0$ ali pa povečamo dušenje. Avto ima zato ob vzmeteh **blažilnike**: po grbini se karoserija umiri v enem ali dveh nihajih. Z obrabljenimi blažilniki poskakuje še dolgo.
 
 ## Rešeni primeri
 
@@ -233,7 +251,7 @@ $t_0 = 2\pi\sqrt{\dfrac{16}{9{,}81}}\,\mathrm{s} \approx 8{,}0\,\mathrm{s}$. Sun
   :::
 
 - **»Telo vedno niha s svojo lastno frekvenco.«** To drži, ko ga po sunku pustiš pri miru. Dokler ga nekaj stalno potiska, prevzame frekvenco vzbujanja $\nu$. Lastna frekvenca pove le, pri katerem $\nu$ bo odziv največji.
-- **»Močno nihanje pomeni močno silo.«** Sklep spregleda frekvenco. Šibka sila v pravem ritmu zaniha telo bolj kot velika v napačnem. Najprej primerjaj $\nu$ in $\nu_0$, šele nato velikost sile.
+- **»Močno nihanje pomeni močno silo.«** Sklep spregleda frekvenco. Šibka sila v pravem ritmu lahko telo zaniha bolj kot velika v napačnem. Najprej primerjaj $\nu$ in $\nu_0$, šele nato velikost sile.
 
 ## Povzetek
 
@@ -242,6 +260,7 @@ $t_0 = 2\pi\sqrt{\dfrac{16}{9{,}81}}\,\mathrm{s} \approx 8{,}0\,\mathrm{s}$. Sun
 
 $$x_N = x_0\, q^N$$
 
+- Pojemanje je **eksponentno**: v vsakem razpolovnem času $t_{1/2}$ se amplituda razpolovi.
 - Energija je sorazmerna s kvadratom amplitude; odteka v notranjo energijo.
 - **Lastna frekvenca** $\nu_0$ je frekvenca, s katero telo niha, ko je prepuščeno samo sebi.
 - **Vsiljeno nihanje**: zunanja sila stalno vzbuja telo, ki niha s frekvenco vzbujanja $\nu$.
@@ -293,6 +312,12 @@ In zakaj bratec ne odleti vedno višje? Pri višjih zamahih je hitrejši in zrak
 
 Stalno razmerje $q$ velja, kadar je zaviralna sila sorazmerna s hitrostjo. Pri suhem drsnem trenju se amplituda vsak nihaj zmanjša za enako **razliko**, zato vrhovi padajo po premici in nihanje se res ustavi po končnem številu nihajev.
 
+Eksponentno pojemanje v fiziki pogosto zapišemo z osnovo $e$:
+
+$$x_0(t) = x_0(0) \cdot e^{-t/\tau}$$
+
+Tu je $\tau$ **karakteristični čas**: v njem amplituda pade na $\frac{1}{e} \approx 37\,\%$ začetne. To je isti zakon kot z razpolovnim časom, saj je $t_{1/2} = \tau \ln 2 \approx 0{,}69\,\tau$. Pri deski je $\tau \approx 1{,}1\,\mathrm{s}$.
+
 Dušenje nihajni čas malenkost podaljša: pri deski s $q = 0{,}8$ le za približno $0{,}06\,\%$. Pri močnem dušenju se tudi vrh resonančne krivulje pomakne nekoliko pod $\nu_0$. Pri šibkem je razlika premajhna, da bi jo opazil.
 
 ## Preveri se
@@ -340,10 +365,14 @@ f: 1/sqrt((1-(x/6)^2)^2+(x/54)^2) | modra debelo | 0 .. 9
 > Resonanca je pri $\nu = \nu_0$. Ko motor pospeši, se $\nu$ oddalji od $\nu_0$ in amplituda šipe močno upade.
 
 :::simboli
-x_0 | začetna amplituda | | m
+x_0 | začetna amplituda | | m | $x_0(t)$ je amplituda ob času $t$
 x_N | amplituda po $N$ nihajih | x_N = x_0\, q^N | m
 q | razmerje zaporednih amplitud | q = \frac{x_1}{x_0} | – | število med 0 in 1
 N | število nihajev | | –
+t | čas | | s
+t_{1/2} | razpolovni čas amplitude | t_{1/2} = \tau \ln 2 | s
+\tau | karakteristični čas dušenja | | s | amplituda pade na $\frac{1}{e}$
+e | Eulerjevo število | | – | $e \approx 2{,}718$
 W_0 | začetna energija nihanja | W_0 = \frac{1}{2} k x_0^2 | J
 W_N | energija po $N$ nihajih | W_N = W_0 \left(\frac{x_N}{x_0}\right)^2 | J
 \nu | frekvenca vzbujanja | | Hz | s to frekvenco deluje zunanja sila
@@ -364,6 +393,11 @@ g | težni pospešek | | m/s^2
 <<RACUN
 vrednost: 10*0.8^3 | 5.1
 vrednost: 0.8^6 | 0.26
+vrednost: 0.25*ln(0.5)/ln(0.8) | 0.78
+vrednost: 2*0.25*ln(0.5)/ln(0.8) | 1.55
+vrednost: -0.25/ln(0.8) | 1.1
+vrednost: 100*(1/2)^6 | 1.6
+vrednost: 100-100*0.9^2 | 19
 vrednost: sqrt(40/1)/(2*pi) | 1.01
 vrednost: sqrt(40/2)/(2*pi) | 0.71
 vrednost: 40*0.7^3 | 13.72

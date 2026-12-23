@@ -79,13 +79,13 @@ const minusRaven = (g, kot) => g.lastChild.setAttribute("transform", `rotate(${-
 // Skica v bloku »:::skica lipidi/<ime>« → priklop na njen senčni koren (public/skice-lekcij/nalozi.js).
 export const SKICE = {};
 
-/* 1. Kapljica: odsek krogle s prostornino 20 mm³ */
+/* 1. Kapljica: odsek krogle s prostornino 50 mm³ */
 SKICE.kapljica = (root) => {
   const s = ses(root.querySelector(".skica")),
     MM = 20,
     X = 170,
     Y = 118,
-    V = 20;
+    V = 50;
   const zob = s.$(".zob"),
     kap = s.$(".kap"),
     blesk = s.$(".blesk"),
@@ -93,7 +93,7 @@ SKICE.kapljica = (root) => {
     gel = s.$(".gel");
   const ioni = Array.from({ length: 13 }, () => ion(s.$(".ioni"), { L: 15, r: 4, n: 5, w: 1.6 }));
   let q = 0,
-    tip = { x: 236, y: 66 },
+    tip = { x: 262, y: 56 },
     id = 0,
     prej = 0,
     dotik = false,
@@ -212,7 +212,7 @@ SKICE.kapljica = (root) => {
     prej = 0;
     dotik = false;
     q = 0;
-    tip = { x: 236, y: 66 };
+    tip = { x: 262, y: 56 };
     risi();
   };
   risi();
@@ -898,20 +898,23 @@ SKICE["trda-voda"] = (root) => {
       prostih = m ? ni : ni - (mo / M / 2) * 1000;
     s.o("c", `${st(c, 1)} mmol/L`);
     s.o("n", st(ni, 1));
-    s.o("o", `${st(mo, 1)} g`);
-    s.o("p", `${st(mp, 1)} g`);
+    // Detergenta se obori malo; koliko, je odvisno od njegove vrste, zato skica te mase ne računa.
+    s.o("ko", m ? "detergenta se obori" : "mila se obori");
+    s.o("kp", m ? "detergenta ostane" : "mila ostane");
+    s.o("o", m && c ? "malo" : `${st(mo, 1)} g`);
+    s.o("p", m && c ? "skoraj vse" : `${st(mp, 1)} g`);
     s.$(".ost").setAttribute("width", (262 * mp) / M0);
     s.$(".lo").textContent = mp > 0.05 ? "ostane za čiščenje" : "";
     s.$(".ln").textContent = mo > 0.05 ? "siva obloga" : "";
     kaz(ca, prostih > 0.05 ? prostih : 0);
     kaz(kos, mo * 4);
     kaz(pena, mp * 4.6);
-    dr.setAttribute("aria-valuetext", `${st(c, 1)} milimola na liter, ostane ${st(mp, 1)} grama`);
+    dr.setAttribute("aria-valuetext", `${st(c, 1)} milimola na liter, ostane ${m && c ? "skoraj ves detergent" : `${st(mp, 1)} grama`}`);
     s.o(
       "op",
       m
         ? c
-          ? "<b>Opazi:</b> ioni (zeleno) so v vodi, a detergenta ne oborijo. Vseh 10,0 g ostane za čiščenje."
+          ? "<b>Opazi:</b> ioni (zeleno) ostanejo večinoma v vodi. Kalcijeva sol detergenta je precej bolj topna, zato se ga obori malo in skoraj ves ostane za čiščenje."
           : "Mehka voda: detergent in milo se tu ne razlikujeta."
         : c === 0
           ? "Mehka voda: vse milo ostane za čiščenje."

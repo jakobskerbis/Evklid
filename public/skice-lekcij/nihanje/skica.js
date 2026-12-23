@@ -287,7 +287,8 @@ SKICE.deska = (root) => {
     const v = x(t),
       F = (u) => [z.X(u), z.Y(x(u))],
       teka = o.tece || t > 0;
-    let a = kr((u) => [z.X(u), z.Y(x0 * cos((TAU * u) / T0))], 0, 1, 200, "kt") + kr(F, 0, 1, 240, "kr", teka ? 'opacity=".35"' : "");
+    const ovoj = (s) => kr((u) => [z.X(u), z.Y(s * abs(x0) * q ** (u / T0))], 0, 1, 60, "ov");
+    let a = ovoj(1) + ovoj(-1) + kr((u) => [z.X(u), z.Y(x0 * cos((TAU * u) / T0))], 0, 1, 200, "kt") + kr(F, 0, 1, 240, "kr", teka ? 'opacity=".35"' : "");
     if (teka && t > 0) a += kr(F, 0, t, max(2, Math.round(240 * t)));
     for (let N = 0; N <= 4; N++) {
       const p = x0 * q ** N;
@@ -393,7 +394,7 @@ SKICE.resonanca = (root) => {
     z,
     y;
   o.risi = (W) => {
-    const H = o.el.clientWidth > 640 ? 262 : 232,
+    const H = o.el.clientWidth > 560 ? 262 : 232,
       x = 40,
       l = W - x - 62,
       y0 = 92;
@@ -754,7 +755,7 @@ SKICE.vedro = (root) => {
     o.m("v", st(min(val, ROB * 1.12)) + " cm");
     o.m("r", "5,0 cm");
     o.s(
-      t - polito < 1.2 && polito
+      (hod || vlece) && t - polito < 1.2 && polito
         ? "Pljusk! Voda gre čez rob."
         : hod || vlece
           ? fr
@@ -848,6 +849,8 @@ SKICE.vedro = (root) => {
   o.b("0").onclick = () => {
     hod = 0;
     cilj = 0;
+    obr = [];
+    smer = 0;
     if (o.tece) slika();
   };
   o.zacni();
@@ -1129,7 +1132,8 @@ SKICE["kompresor-zagon"] = (root) => {
   };
   o.korak = (dt) => {
     if (N !== cilj) {
-      N = cilj > N ? min(cilj, N + dt * 250) : max(cilj, N - dt * 250);
+      const hitrost = N > 450 && N < 800 ? 80 : 250; // skozi resonanco počasneje, da se vidi
+      N = cilj > N ? min(cilj, N + dt * hitrost) : max(cilj, N - dt * hitrost);
     } else delete o.el.dataset.teka;
     f += (TAU * (N / 60) * dt) / 5;
     if (!N && !cilj) o.ustavi();
@@ -1272,6 +1276,7 @@ SKICE.gugalnica = (root) => {
     o.m("r", r ? "vsake " + st(r) + " s" : "–");
     o.s(izid || "Gugalnica miruje. Porini in opazuj, kdaj se začne bratec gibati stran od tebe.");
     for (const b of ["prav", "narobe"]) o.b(b).setAttribute("aria-pressed", nacin === b);
+    o.el.querySelector(".stanje").setAttribute("aria-live", nacin ? "off" : "polite"); // samodejni potiski: bralnik ne bere vsakega
   };
   const porini = () => {
     if (sunek) return;
@@ -1283,7 +1288,7 @@ SKICE.gugalnica = (root) => {
     zad = t;
     delo = 0;
     sunek = true;
-    izid = "Potiskaš.";
+    if (!nacin || !izid) izid = "Potiskaš.";
     pot++;
     casi.push(t);
     if (casi.length > 5) casi.shift();
@@ -1335,6 +1340,7 @@ SKICE.gugalnica = (root) => {
     nacin = b;
     nasl = t + 0.1;
     casi = [];
+    izid = "";
     pot = pom = 0;
     o.zazeni();
     if (b === "prav" && amp < 0.05) porini();

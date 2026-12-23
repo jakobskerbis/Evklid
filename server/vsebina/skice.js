@@ -54,6 +54,9 @@ function zaTisk({ paket: p, ime }) {
   return vVrstico(enaBarva(senca(slog, slike.skupno, telo)));
 }
 
+/** Besedilo brez skic, za mesta zunaj bralnika lekcije (kartica teme, povzetek za tisk). */
+export const brezSkic = (md) => md.replace(SKICA_RE, "").replace(/\n{3,}/g, "\n\n");
+
 /** Bloke »:::skica« zamenja z okvirjem in opisom (html), s sliko (print) ali z »[Slika: opis]« (plain). */
 export function expandSketches(md, mode = "html") {
   if (!md || !md.includes(":::")) return md;
