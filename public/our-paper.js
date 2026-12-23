@@ -598,7 +598,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const points = Object.fromEntries(countedParts().filter((x) => st.pts[x.key] !== undefined).map((x) => [x.key, st.pts[x.key]]));
         const extra = notCounted();
         const izbira = (st.izbira || []).filter((k) => tasksOf(st.pola).some((tk) => taskKey(tk) === k && groupOf(tk)));
-        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0 });
+        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0, zacetek: st.start }); // začetek označi pisanje (AUDIT-304)
         store.clear();
         if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {

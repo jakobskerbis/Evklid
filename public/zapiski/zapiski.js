@@ -344,6 +344,7 @@ function renderResult() {
     }
   });
   const score = { ok: 0, done: 0 };
+  const izid = el.querySelector(".zap-score"); // tega izrisa: pozen odgovor starega kviza ne piše v novega (AUDIT-270)
   el.querySelector(".zap-quiz")?.addEventListener("click", async (e) => {
     const b = e.target.closest(".zap-opt");
     const li = b?.closest(".zap-q");
@@ -361,7 +362,7 @@ function renderResult() {
       li.querySelector(".zap-fb").textContent = r.ok ? t("zap.right") : t("zap.wrong");
       score.done++;
       if (r.ok) score.ok++;
-      if (score.done === quiz.length) el.querySelector(".zap-score").textContent = t("zap.quizDone", { ok: score.ok, n: quiz.length });
+      if (score.done === quiz.length) izid.textContent = t("zap.quizDone", { ok: score.ok, n: quiz.length });
     } catch (err) {
       const fb = li.querySelector(".zap-fb");
       fb.textContent = errText(err);
