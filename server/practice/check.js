@@ -100,9 +100,11 @@ export function westernDigits(s) {
 // Skupina tisočic ima natanko 3 števke: "1.1484" je decimalno število, ne 1.148 z enoto "4".
 export function parseNumberWithUnit(input, { dot = false } = {}) {
   const s = westernDigits(String(input).trim()).replace(/−/g, "-");
-  const m = s.match(/^([+-]?\s*(?:\d{1,3}(?:[ .]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?)\s*(.*)$/);
-  if (!m || !/\d/.test(m[1])) return null;
-  let num = m[1].replace(/\s/g, "");
+  // Število in ostanek ločeno: en sam izraz za oba je bil pri dolgem vnosu s presledki počasen.
+  const st = /^[+-]?\s*(?:\d{1,3}(?:[ .]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?/.exec(s)[0];
+  const ostanek = s.slice(st.length).trimStart();
+  if (!/\d/.test(st) || /[\n\r\u2028\u2029]/.test(ostanek)) return null;
+  let num = st.replace(/\s/g, "");
   // "1.200", "-1.200" in "1.200,5" s piko kot ločilom tisočic (natanko 3 števke po vsaki piki).
   // Z vodilno ničlo (»0.500«, »-0.250«) je zapis vedno decimalen: tisočice se ne začnejo z 0.
   if (!dot && /^[+-]?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(num)) num = num.replace(/\./g, "");
@@ -110,7 +112,7 @@ export function parseNumberWithUnit(input, { dot = false } = {}) {
   const value = Number(num);
   if (!Number.isFinite(value)) return null;
   const decimals = (num.split(".")[1] || "").length;
-  return { value, decimals, unit: m[2].trim() };
+  return { value, decimals, unit: ostanek.trim() };
 }
 
 // ---------- preverjanje ----------
@@ -923,10 +925,13 @@ const VULGAR = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/
 // Največ dva presledka med števko in ulomkom: »\s*« je bil na dolgem nizu presledkov kvadraten (CI #1255, cel-zapis).
 const VULGAR_RE = new RegExp(`(\\d)?[ \\t]{0,2}([${Object.keys(VULGAR).join("")}])`, "g");
 
+// Odgovor na nalogo je kratek zapis; daljšega besedila ne razčlenjujemo (ni poskus, učenec popravi vnos).
+const NAJDALJSI_VNOS = 300;
 export function checkAnswer(answer, input, opts = {}) {
   if (input === undefined || input === null || String(input).trim() === "") {
     return { kind: "format", code: "chk.empty", message: "Najprej vpiši odgovor." };
   }
+  if (String(input).length > NAJDALJSI_VNOS) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (answer.type === "number" || answer.type === "fraction") {
     // »4½«, »¾«: znak za ulomek je mešano število oziroma ulomek (»4 1/2«, »3/4«; AUDIT-109), prej »napačno«
     input = String(input).replace(VULGAR_RE, (m, d, v) => `${d ? `${d} ` : ""}${VULGAR[v]}`);
