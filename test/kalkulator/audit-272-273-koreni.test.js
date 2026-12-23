@@ -189,4 +189,17 @@ test("AUDIT-273 pregled: neenačbe na ravnem repu", () => {
   assert.deepEqual(iv("x/sqrt(x^2+1)<1"), R);
   assert.deepEqual(iv("tanh(x)<1"), R);
   assert.deepEqual(iv("e^(-x^2)<=0"), []);
+  // ravni del zaradi podkoračitve (e^(−x²) = 0 za |x| > 27) ne ustavi iskanja pri −90
+  assert.deepEqual(iv("x*e^(-x^2)>0"), [
+    { lo: 0, loIn: false, hi: Infinity, hiIn: false },
+  ]);
+  assert.deepEqual(iv("e^(-x^2)*tanh(-4x-4)>0"), [
+    { lo: -Infinity, loIn: false, hi: -1, hiIn: false },
+  ]);
+  assert.deepEqual(iv("x^2*e^(-x^2)<=0"), [
+    { lo: 0, loIn: true, hi: 0, hiIn: true },
+  ]);
+  // e^(5 − x) − x·e^(−x) je med 745 in 750 pozitivna le zaradi podkoračitve: rešitev ostane [e⁵, ∞), 745 ni ničla
+  assert.equal(iv("e^(-x+5)<=x*e^(-x)")[0].hi, Infinity);
+  assert.equal(resitve("e^(-x+5)=x*e^(-x)").length, 1);
 });

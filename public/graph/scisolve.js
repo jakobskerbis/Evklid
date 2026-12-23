@@ -998,7 +998,9 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       }
     if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
     else {
-      const near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
+      let near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
+      // ravni del (e^(−x²) = 0 za |x| > 27): 1000 ničel z leve ne seže do 0; manjše okno, rep presodi znakRepa (AUDIT-273)
+      for (let w = RANGE / 4; near0.length > 1000 && near0.filter((x, i) => F(x) === 0 && F((x + near0[i - 1]) / 2) === 0).length > 500 && w > 1e-6; w /= 4) near0 = criticalPoints(F, -w, w, SAMPLES, poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }

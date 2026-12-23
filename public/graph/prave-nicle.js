@@ -85,7 +85,11 @@ function rep(f, x) {
     meje[i] = z;
     rob[i] = fin(y) && y !== 0 ? Math.abs(f(t)) : NaN; // |F| tik za robom: pri skoku (ceil x = 0) velik, pri dotiku droben
     if (!fin(y) || y === 0) continue;
-    const w = f(z + s * 1e-3 * Math.max(1, Math.abs(z)));
+    // predznak tik ob ravnem delu, a ne iz podkoračitve: pri e^(5 − x) − x·e^(−x) je F med 745 in 750 drobno pozitivna le,
+    // ker x·e^(−x) podkorači prej; dlje (pod 10⁻²⁹⁰ ne štejemo) je negativna
+    let w = f(z + s * 1e-3 * Math.max(1, Math.abs(z)));
+    for (let k = 1; k <= 40 && fin(w) && w !== 0 && Math.abs(w) < 1e-290; k++)
+      w = f(z + s * 1e-3 * Math.max(1, Math.abs(z)) * 2 ** k);
     if (!fin(w)) continue;
     if (Math.abs(w) > 1e-12 * S) sum = false;
     else if (sum === null) [sum, znak] = [true, Math.sign(w) || Math.sign(y)];
@@ -151,6 +155,8 @@ export function jeNicla(f, x) {
     if (nb.length) s = Math.max(s, Math.min(...nb));
   }
   if (!(Math.abs(y) < 1e-7 * s)) return false;
+  // podkoračitev: F in sosednji vrednosti pod 10⁻²⁹⁰ (e^(5 − x) − x·e^(−x) pri 745) ne povedo ničesar o ničli
+  if (y !== 0 && Math.max(Math.abs(a), Math.abs(b)) < 1e-290) return false;
   // menjava predznaka ali rob definicijskega območja
   if (fin(a) && fin(b) && Math.sign(a) * Math.sign(b) < 0 && zvezna(f, x, 1e-3))
     return true;
