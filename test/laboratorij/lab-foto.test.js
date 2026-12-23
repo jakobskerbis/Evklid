@@ -584,6 +584,7 @@ test("galvanski člen: čaši, elektrodi in merilnika v merilu; vezava in polari
   for (const r of ["20m", "200m"]) assert.ok(m.sloji[`am-${r}`]);
   // napisa pod čašama sta v oknu
   assert.ok(S.casaL[1] + 25 < 346);
+});
 
 test("slina: kopeli, epruvete, termometri in ploščica v merilu; vsaka vdolbina je pod svojo epruveto", () => {
   const m = meta("slina"), S = m.sidra.slina, P = m.sidra.ploscica, k = m.merila.slina, kp = m.merila.ploscica;
@@ -673,9 +674,7 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   t.after(async () => { await b.close(); srv.close(); });
   // sloj, ki manjka: pri plamenski ga stanje potrebuje takoj, pri kovinah je v osnovnem prikazu
-  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"]]) {
-
-  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-slina", "slina-ploscica"]]) {
+  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"], ["lab-slina", "slina-ploscica"]]) {
     const p = await b.newPage();
     await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
     await p.evaluate(async (e) => { const { mountSim } = await import("/sim/index.js"); await mountSim(e, document.getElementById("m"), {}); }, id);
@@ -684,6 +683,10 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     await slike(1);
     const okno = () => p.locator(".demo-svg.lab-ind-sl").getAttribute("viewBox"); // fotografija sline je višja od risbe
     if (id === "lab-slina") assert.equal(await okno(), `0 0 400 ${VISINA_SLINA}`);
+    if (id === "lab-galvanski") { // zaslon na sliki in prikazovalnik pod njo kažeta isti odčitek
+      const par = () => p.evaluate(() => [document.querySelector("g.lab-gal-lcd, .lab-gal-lcd").textContent, document.querySelector(".lab-lcd-v, .lab-lcd").textContent].map((x) => (x.replace(/−/g, "-").replace(".", ",").match(/-?\d+[,.]\d+/) || [""])[0]));
+      for (let i = 0; i < 12; i++) { const [slika, spodaj] = await par(); assert.ok(slika); assert.equal(slika, spodaj); await p.waitForTimeout(130); }
+    }
     await gumb.evaluate((e) => e.click());
     await slike(0);
     if (id === "lab-slina") assert.equal(await okno(), "0 0 400 238");

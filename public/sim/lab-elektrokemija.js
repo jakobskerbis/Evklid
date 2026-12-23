@@ -704,10 +704,6 @@ export function labGalvanski(el) {
 
   ticker(el, (dt) => {
     B.step(dt);
-    const v = B.readV(), r = VM_RANGES[B.vmRange];
-    vmL.set(v.over ? "OL" : v.text, "V", `območje ${r.max} V`);
-    const a = B.readA(), Ir = AM_RANGES[B.amRange];
-    amL.set(a ? (a.over ? "OL" : a.text) : "", Ir.unit, a ? BREME[B.breme].name : "ni porabnika");
     thL.set(num(B.lab.T, 1), "°C");
     if (B.breme === "led" && B.last.sveti) once("led", "LED komaj opazno sveti: člen ima veliko napetost, a velik notranji upor, zato je tok le desetinka miliampera.", "info");
     if (B.breme === "led" && !B.last.sveti && Math.abs(B.last.E) > 0.2) once("ledne", "LED ne sveti: potrebuje vsaj ~1,8 V in nekaj miliamperov, člen pa da premalo.", "info");
@@ -722,7 +718,10 @@ export function labGalvanski(el) {
   const foto = fotoPoskus("galvanski", svg, el, () => draw(), OKNA_GALVANSKI);
   const barva = (b) => barvaRaztopine(SOLI[b.sol].ion === "Cu" ? { Cu: b.c } : SOLI[b.sol].ion === "Fe" ? { Fe: b.c } : {}, 5); // pot svetlobe skozi čašo 5 cm
   function draw() {
+    // Prikazovalnika pod sliko in zaslona merilnikov na sliki kažejo isti odčitek (osvežen na 0,3 s, kot pri pravem multimetru).
     const v = B.readV(), a = B.readA();
+    vmL.set(v.over ? "OL" : v.text, "V", `območje ${VM_RANGES[B.vmRange].max} V`);
+    amL.set(a ? (a.over ? "OL" : a.text) : "", AM_RANGES[B.amRange].unit, a ? BREME[B.breme].name : "ni porabnika");
     svg.setAttribute("aria-label", `Galvanski člen: levo ${opis(B.casi[0])}, desno ${opis(B.casi[1])}, ${MOST_OPTS.find((m) => m[0] === B.most)[1]}. Voltmeter kaže ${v.over ? "OL" : v.text.replace(".", ",") + " V"}.`);
     // Fotografski prikaz (foto-galvanski.js, privzeto vklopljen): kovini, raztopini, most, vezava in odčitka iz modela.
     const st = {

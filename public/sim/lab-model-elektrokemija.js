@@ -511,7 +511,7 @@ export class GalvanBench {
     const old = this.casi[i];
     kovina ??= old.kovina;
     c ??= old.c;
-    sol ??= KOVINE[kovina].sol;
+    sol ??= kovina === old.kovina ? old.sol : KOVINE[kovina].sol; // nova koncentracija ne zamenja izbrane soli
     const n = this._casa(kovina, c, sol);
     if (kovina === old.kovina) n.obrusen = old.obrusen;
     this.casi[i] = n;

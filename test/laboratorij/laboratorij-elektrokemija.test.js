@@ -295,6 +295,17 @@ test("metal in a foreign salt: Zn in CuSO₄ gets coated and drifts to the coppe
   assert.ok(G.E0pol(0) > E0 + 0.9, "potencial zdrsne k bakru");
 });
 
+test("changing the concentration keeps the chosen salt; changing the metal picks its own salt", () => {
+  const G = new GalvanBench({ seed: 3, T: 25 });
+  G.postavi(0, { kovina: "Zn", c: 1, sol: "CuSO4" });
+  G.postavi(0, { c: 0.1 });
+  assert.equal(G.casi[0].sol, "CuSO4", "sol ostane");
+  assert.equal(G.casi[0].c, 0.1);
+  G.postavi(0, { kovina: "Fe" });
+  assert.equal(G.casi[0].sol, KOVINE.Fe.sol, "nova kovina dobi svojo sol");
+  assert.equal(G.casi[0].c, 0.1, "koncentracija ostane");
+});
+
 test("voltmeter readings within the datasheet spec (500 seeds)", () => {
   for (let seed = 1; seed <= 500; seed++) {
     const G = clen("Zn", 1, "Cu", 0.1, { seed });

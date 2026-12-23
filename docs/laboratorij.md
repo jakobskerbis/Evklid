@@ -279,7 +279,7 @@ on an 80 × 44 × 12 mm base: resistor 0,5 W 9,0 × Ø 3,3 mm (as `lab-ohm`) wit
 crocodile clips (ocena), leads Ø 3 mm as clamped cubic splines with a bend radius ≥ 13 mm (in `meta.vodniki`, tested). The right electrode
 is the left one's layer shifted by `premikD` (same position in the beaker, orthographic camera). From the model only: metal and oxide film
 (polished or not: twelve layers), solution colour `barvaRaztopine(c, 5 cm)` at Lref = 50 mm, bridge, wiring, dial positions, both readings
-(refreshed every 0,3 s, so the last digit can differ from the meters below), LED light and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
+(refreshed every 0,3 s together with the meters below: one reading for both), LED light and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
 the immersed part, opacity 0,92·dep). The colour in front of the electrode and the bridge uses its own thickness layers (`el-pot`,
 `pot-trak`, `pot-ucev`): length of the last ray segment from the liquid boundary to the object, with refraction, so the metal is tinted
 less near the surface and near the front wall. Polarity: V is on the red electrode, COM on the black one; the current from the red electrode enters the
