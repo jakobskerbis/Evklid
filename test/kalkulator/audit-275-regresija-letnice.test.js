@@ -59,6 +59,44 @@ test("AUDIT-275: polinomska regresija z letnicami da pravo napoved in R² = 1", 
   blizu(xh[1], 2025, "x̂₂");
 });
 
+test("AUDIT-275: šum zaokroževanja ne pokvari x̂ in izpisa (pregled #1660)", () => {
+  // premica s kvadratnim modelom: a = 0 (ne 10⁻¹⁵), x̂ ena sama prava vrednost
+  for (const [xs, ys, y, x] of [
+    [[2016, 2017, 2018, 2019], [3, 6, 9, 12], 4.5, 2016.5],
+    [[2016, 2017, 2018, 2019, 2020, 2021], [1, 2, 3, 4, 5, 6], 1.5, 2016.5],
+    [[1, 2, 3, 4], [2, 3, 4, 5], 2.5, 1.5],
+  ]) {
+    const f = regression(xs, ys, "quad");
+    assert.equal(f.p[0], 0, `a pri ${xs[0]}`);
+    const xh = regressionX(f, y);
+    assert.equal(xh.length, 1);
+    blizu(xh[0], x, "x̂");
+  }
+  // konstanten y: y = 7, brez x̂ za y = 8
+  const k = regression([2010, 2005, 2006], [7, 7, 7], "quad");
+  assert.equal(regressionTex(k), "y = 7");
+  assert.deepEqual(regressionX(k, 8), []);
+  assert.equal(
+    regressionTex(
+      regression(
+        [1e6, 1e6 + 1, 1e6 + 2, 1e6 + 3, 1e6 + 4, 1e6 + 5],
+        [7, 7, 7, 7, 7, 7],
+        "quart",
+      ),
+    ),
+    "y = 7",
+  );
+  // velik y z majhnim naklonom: naklon ostane
+  const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const l = regression(
+    xs,
+    xs.map((x) => 1e13 + x),
+    "lin",
+  );
+  assert.equal(regressionTex(l), "y = x+10000000000000");
+  blizu(regressionX(l, 1e13 + 5)[0], 5, "x̂");
+});
+
 test("AUDIT-275: eksponentna in potenčna z letnicami (a zunaj obsega števil)", () => {
   const xs = leta(2015, 2025);
   for (const model of ["exp", "expe"]) {

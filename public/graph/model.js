@@ -915,26 +915,25 @@ function polyfit(xs, ys, deg) {
   const m = xs.reduce((a, x) => a + x, 0) / xs.length;
   const s = Math.max(...xs.map((x) => Math.abs(x - m))) || 1;
   const ts = xs.map((x) => (x - m) / s);
+  const my = ys.reduce((a, y) => a + y, 0) / ys.length; // tudi y okoli sredine: y = 10¹³ + x ohrani naklon
   const A = [];
   const b = [];
   for (let i = 0; i <= deg; i++) {
     A.push([]);
     for (let j = 0; j <= deg; j++) A[i].push(ts.reduce((a, t) => a + t ** (i + j), 0));
-    b.push(ts.reduce((a, t, k) => a + ys[k] * t ** i, 0));
+    b.push(ts.reduce((a, t, k) => a + (ys[k] - my) * t ** i, 0));
   }
   const ct = solve(A, b);
   if (!ct || !ct.every(Number.isFinite)) return null;
+  // šum zaokroževanja (pod 10⁻¹² razpona y) → 0: premica s kvadratno da a = 0 (ne 10⁻¹⁵ in x̂ ~10¹⁵), konstanten y da y = 7
+  const dy = Math.max(...ys.map((y) => Math.abs(y - my)));
+  for (let k = 1; k <= deg; k++) if (Math.abs(ct[k]) <= 1e-12 * dy) ct[k] = 0;
+  ct[0] += my;
   // nazaj v x: Σₖ ctₖ·((x − m)/s)ᵏ = Σⱼ xʲ · Σₖ₌ⱼ ctₖ·s⁻ᵏ·C(k, j)·(−m)ᵏ⁻ʲ
   const c = ct.map((_, j) => {
     let v = 0;
     for (let k = j, bin = 1; k <= deg; k++, bin = (bin * k) / (k - j)) v += (ct[k] / s ** k) * bin * (-m) ** (k - j);
     return v;
-  });
-  // šum zaokroževanja (prispevek pod 10⁻¹¹ celote) → 0, sicer x = 10⁻⁶: »−490300000x⁴« namesto 0
-  const R = Math.max(...xs.map(Math.abs));
-  const vel = ct.reduce((a, ci) => a + Math.abs(ci), 0);
-  c.forEach((v, j) => {
-    if (Math.abs(v) * R ** j < 1e-11 * vel) c[j] = 0;
   });
   const ev = (x) => ct.reduceRight((a, ci) => a * ((x - m) / s) + ci); // Horner od najvišje (brez 0·∞ pri ln 0)
   return Object.assign(c, { ev, m, s, ct });
@@ -1141,7 +1140,9 @@ export function regressionX(fit, y) {
       if (a === 0) return b === 0 ? [] : [(y - c) / b];
       const D = b * b - 4 * a * (c - y);
       if (D < 0) return [];
-      const r = [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((u, v) => u - v);
+      // stabilna oblika: q = −(b + sgn b·√D)/2, x = q/a in (c − y)/q (brez odštevanja skoraj enakih števil)
+      const q = -(b + (b < 0 ? -1 : 1) * Math.sqrt(D)) / 2;
+      const r = (q === 0 ? [0, 0] : [q / a, (c - y) / q]).sort((u, v) => u - v);
       return D === 0 ? [r[0]] : r;
     }
     case "exp":
