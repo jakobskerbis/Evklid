@@ -17,7 +17,7 @@ import { chapterProfile, fxGroupFor } from "./graph/tipke-poglavja.js";
 import { brisiNazaj } from "./vnos-formul.js";
 import {
   layoutFor, FX_GROUPS, CAS_SL, KEM_GROUPS, KEM_LETTERS, KEM_CHARGE, NUM_TOP_MATH, NUM_TOP_TEXT, EMAIL_CHIPS, URL_CHIPS, isUrlField,
-  fieldKind, usesOwnKeyboard, applyTemplate, steviloVStevec, prettyIns, digitFor, autoCapNeeded, doubleSpaceAt, wordsBack, autocorrect, deleteBack, stepCaret, withUnit, PREF_KEY, MODES, parsePrefs, suggest, glideDecode, MOJE_KEY, parseMoje, mojeAdd, mojeDel, mojeFrom,
+  fieldKind, usesOwnKeyboard, applyTemplate, steviloVStevec, steviloIzUlomka, prettyIns, digitFor, autoCapNeeded, doubleSpaceAt, wordsBack, autocorrect, deleteBack, stepCaret, withUnit, PREF_KEY, MODES, parsePrefs, suggest, glideDecode, MOJE_KEY, parseMoje, mojeAdd, mojeDel, mojeFrom,
 } from "./tipkovnica-data.js";
 
 const touch = () => typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
@@ -833,18 +833,18 @@ function backspace(f) {
     return fire(f, "deleteContentBackward");
   }
   const [s, e] = r;
+  const n = s === e && !S.cfg.parsed ? steviloIzUlomka(f.value, s) : null;
+  if (n) return f.setRangeText(n.text, n.start, n.end, "end"), fire(f, "deleteContentBackward");
   // Polje, ki zapis pokaže kot formulo: ⌫ na »)/(« ne razbije ulomka (prazen ulomek izgine cel, sicer skok v števec).
   const z = s === e && f.classList.contains("vnos-izrisan") ? brisiNazaj(f.value, s) : null;
   if (z) {
     if (z.value === f.value) return f.setSelectionRange(z.caret, z.caret);
     f.setRangeText("", z.caret, z.caret + f.value.length - z.value.length, "end");
-    f.setSelectionRange(z.caret, z.caret);
     return fire(f, "deleteContentBackward");
   }
   const out = deleteBack(f.value, s, e);
   if (out.value === f.value) return;
   f.setRangeText("", out.caret, e > s ? e : s, "end");
-  f.setSelectionRange(out.caret, out.caret);
   fire(f, "deleteContentBackward");
 }
 

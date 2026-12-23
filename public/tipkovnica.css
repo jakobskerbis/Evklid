@@ -32,7 +32,7 @@
 .tk-k.go { background: var(--menu-accent, var(--accent)); color: var(--menu-accent-text, var(--accent-text)); box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--menu-accent, var(--accent)) 60%, var(--text)); }
 /* temni zgodovinski slogi: okno in meni sta skoraj enake barve, tipke malo svetlejše od plošče */
 :root.dark[data-era] .tk { --tk-key: color-mix(in srgb, var(--surface) 90%, var(--text)); }
-.tk-in { position: relative; max-width: 640px; margin: 0 auto; display: grid; gap: 6px; }
+.tk-in { position: relative; max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } /* ne širše od zaslona, tudi ko so zavihki z dejanji širši (UX-195) */
 /* Gumbi kartice naloge, ki jih tipkovnica prekrije (tipkovnica.js dejanjaHtml, UX-110): v vrstici zavihkov pred ⌄, brez
    dodatne višine. Napis se ob ozkem zaslonu skrajša, ikona ostane. */
 .tk-dejanja { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; }

@@ -23,6 +23,10 @@ test("klepet na telefonu: 5, a/b, 12 da pet dvanajstin, prazno polje pa prazen u
     await tipka(/^5$/);
     await tipka(/^a\/b$/);
     await jePolje("(5)/()", 5);
+    await p.locator("body > .tk button[aria-label='Briši znak']").first().tap(); // a/b po pomoti: ⌫ vrne 5
+    await jePolje("5", 1);
+    await tipka(/^a\/b$/);
+    await jePolje("(5)/()", 5);
     await tipka(/^1$/);
     await tipka(/^2$/);
     await jePolje("(5)/(12)", 7);

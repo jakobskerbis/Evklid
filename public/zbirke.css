@@ -45,6 +45,7 @@
 .zb-card small { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
 .zb-thumb { position: relative; display: block; }
 .zb-thumb .avatar-svg, .zb-thumb .zb-tile { display: block; border-radius: 12px; }
+.zb-tile { direction: ltr; } /* vrstno število in simbol v RTL ne gresta čez rob */
 .zb-locked .zb-thumb .avatar-svg, .zb-locked .zb-thumb .zb-tile { filter: grayscale(0.85); opacity: 0.62; }
 .zb-lock, .zb-star { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
 .zb-lock { right: -4px; top: -4px; background: var(--surface); border: 2px solid var(--border); color: var(--muted); }
