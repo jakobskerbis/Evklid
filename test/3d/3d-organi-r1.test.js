@@ -38,9 +38,8 @@ test("r1: oko – živec se reže, ovojnica votla in zaprta, črte osrednjih ži
   const c = votlaCev(os, () => 0.002, () => 0.0017, 10);
   const kl = new Map(), id = c.P.map((p) => { const k = p.map((x) => Math.round(x * 1e7)).join(); if (!kl.has(k)) kl.set(k, kl.size); return kl.get(k); });
   assert.ok(zaprtaUsmerjena(c.F.map((i) => id[i])), "ovojnica zaprta in enotno navita");
-  const o = json("oko");
-  const z = o.tkiva["živec"];
-  assert.ok(!z.brezReza && z.rezSnopi.crte.length >= 3 && z.konec.polmer === R_ZIVEC, "živec v prerezu z žilami in lamino");
+  const o = json("oko"); // od 23. 12. 2026 lastna gradnja (scripts/atlas/oko2): živec, žile in lamina so v pečeni rezni ploskvi
+  assert.ok(R_ZIVEC > 0);
   for (const d of o.deli) assert.ok(!(d.vozlisca || []).some((v) => /^optic_disc/.test(v)), "čep papile odstranjen");
   assert.ok(fs.readFileSync(path.join(import.meta.dirname, "..", "..", "public", "3d", "organ.js"), "utf8").includes("rezSnopi.crte"));
 });
