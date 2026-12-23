@@ -7,7 +7,7 @@ import { dateText } from "./datum.js";
 import { openProfileMenu } from "./profile-menu.js";
 import { vRoku } from "./kliki.js";
 import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay-ui.js";
-import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
+import { clearPrivate, checkOwner, endedSession, odgovoriPredOdjavo, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
 import { soglasjeHtml, zaKogaHtml } from "./soglasje-profila.js";
@@ -327,7 +327,7 @@ export function openProfileLock(student, students = []) {
     // (sicer bi aplikacija iz shranjene kopije spet pokazala isto okno in gumb bi bil videti mrtev).
     const out = $(".lock-logout", box);
     submit(out, async () => {
-      await sendQueued();
+      await poslji();
       if (!(await zvezekPredOdjavo())) return;
       await logoutRequest();
       await finishLogout();
@@ -1431,23 +1431,6 @@ async function logoutRequest() {
   await Promise.race([api("/api/auth/logout", { method: "POST" }), timeout]);
 }
 
-// Pošlje neposlane odgovore vaj brez povezave vseh profilov na tej napravi (napaka ne ustavi odjave).
-// Največ 6 s (kot logoutRequest), da odjava ob počasni povezavi ne obvisi.
-async function sendQueued() {
-  const ids = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const m = /^evklid\.offline\.queue\.(\d+)$/.exec(localStorage.key(i));
-      if (m) ids.push(Number(m[1]));
-    }
-  } catch {}
-  if (!ids.length) return;
-  const send = (async () => {
-    for (const id of ids) await syncOffline(api, id).catch(() => null);
-  })();
-  await Promise.race([send, new Promise((r) => setTimeout(r, 6000))]);
-}
-
 // Zvezek: strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179, public/offline.js). true = odjava sme
 // naprej; brez povezave obvestilo in ne; strani, ki jih strežnik ni sprejel, izgubi le s potrditvijo.
 async function zvezekPredOdjavo() {
@@ -1456,6 +1439,10 @@ async function zvezekPredOdjavo() {
   if (r.mreza) return (toast(t("lock.offline")), false);
   return confirm(t("logout.zvezekUnsaved", { n: r.ostale }));
 }
+
+// Neposlani odgovori vaj brez povezave; tisti, ki ne štejejo, z obvestilom kot ob povezavi (AUDIT-304). Okno, ker bi se
+// obvestilce ob preusmeritvi takoj izgubilo.
+const poslji = () => odgovoriPredOdjavo(api, (n) => alert(t("off.skipped", { n })));
 
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
 async function finishLogout() {
@@ -1473,7 +1460,7 @@ export async function logout() {
   if (status?.parent?.guest && !confirm(t("guest.logoutConfirm"))) return;
   odjavaTece = true;
   // Neposlani odgovori vaj brez povezave gredo pred odjavo na strežnik (nato se pobrišejo z napravo).
-  await sendQueued();
+  await poslji();
   // Strani zvezka, ki jih strežnik ni sprejel: brez potrditve odjava ne izbriše ničesar.
   if (!(await zvezekPredOdjavo())) {
     odjavaTece = false;
