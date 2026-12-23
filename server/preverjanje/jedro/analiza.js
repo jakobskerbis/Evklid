@@ -9,7 +9,7 @@
 import { Q, NIC, qsub, qmul, qdiv, R, jeRac, sjeEnak } from "./stevila.js";
 import { pocisti, psub, pmul, pvred, rf, rfvred, nicle, stopnja } from "./polinomi.js";
 import { zetoni, razcleni } from "./zapis.js";
-import { vRf } from "./resi.js";
+import { vRf, pogoji, vObmocju } from "./resi.js";
 import { vrednost, enakaVrednost } from "./vrednosti.js";
 
 export const LEAN_ANALIZA = Object.freeze({
@@ -20,7 +20,8 @@ export const LEAN_ANALIZA = Object.freeze({
   dolocen: ["int_002", "int_014"],
 });
 
-const izraz = (s, x = "x") => vRf(razcleni(zetoni(String(s).replace(/·/g, "*")), [x]), x);
+const drevo = (s, x = "x") => razcleni(zetoni(String(s).replace(/·/g, "*")), [x]);
+const izraz = (s, x = "x") => vRf(drevo(s, x), x);
 const pod = (p) => pocisti(p.slice(1).map((c, i) => [c[0] * BigInt(i + 1), c[1]]).map((c) => Q(c[0], c[1])));
 const odvod = (f) => rf(psub(pmul(pod(f.n), f.d), pmul(f.n, pod(f.d))), pmul(f.d, f.d));
 const enaki = (u, v) => !psub(pmul(u.n, v.d), pmul(v.n, u.d)).length;
@@ -42,15 +43,17 @@ function naloga(s) {
   const mf = /f\s*\(\s*x\s*\)\s*=\s*(.+?)(?=\s+v točki|\s*\.?\s*$)/.exec(s);
   if (!mf) throw Error("funkcija");
   const f = izraz(mf[1]);
+  // AUDIT-303: dvojni ulomek (»1/(1/x)«) se okrajša v x, v 0 pa ni definiran, zato pogoje bere z zapisa
+  const pogs = pogoji(drevo(mf[1]), "x");
   if (/tangent/i.test(s)) {
     // celo število, decimalno (vejica ali pika) ali ulomek; za njim konec naloge
     const m = /x_?0\s*=\s*(-?\d+(?:[.,]\d+)?(?:\/\d+)?)\s*\.?\s*$/.exec(s);
     if (!m) throw Error("točka");
-    return { vrsta: "tangenta", f, x0: vrednost(m[1].replace(",", ".")) };
+    return { vrsta: "tangenta", f, pogs, x0: vrednost(m[1].replace(",", ".")) };
   }
   // ekstremi niso isto kot stacionarne točke (x^3 ima stacionarno točko 0, ekstrema pa ne): brez sodbe
   if (/ekstrem|maksim|minim|nara[šs][čc]|pada/i.test(s)) throw Error("ekstremi");
-  if (/stacionarn/i.test(s)) return { vrsta: "stacionarne", f };
+  if (/stacionarn/i.test(s)) return { vrsta: "stacionarne", f, pogs };
   // odvod v točki je število, ne funkcija: tega ta del ne presoja
   if (/v točki|\bpri\s+x|f\s*['′]\s*\(\s*[-\d]/i.test(s)) throw Error("odvod v točki");
   if (/odvaj|odvod/i.test(s)) return { vrsta: "odvod", f };
@@ -99,7 +102,7 @@ export function primerjajAnalizo(besedilo, odgovor) {
       const x0 = R(racionalno(n.x0));
       const y0 = rfvred(n.f, x0);
       const k = rfvred(odvod(n.f), x0);
-      if (y0 === null || k === null) throw Error("točka zunaj območja");
+      if (y0 === null || k === null || !vObmocju(n.pogs, x0)) throw Error("točka zunaj območja");
       // y = k(x − x0) + y0 → kot racionalna funkcija
       const m = /^y\s*=\s*(.+)$/.exec(o);
       if (!m) throw Error("odgovor");
@@ -116,10 +119,7 @@ export function primerjajAnalizo(besedilo, odgovor) {
       const d = odvod(n.f);
       // konstantna funkcija: stacionarna je vsaka točka, odgovora s točkami ne presojamo
       if (stopnja(d.n) < 0) throw Error("konstanta");
-      const tocke = (stopnja(d.n) >= 1 ? nicle(d.n) : []).filter((t) => {
-        const v = rfvred(n.f, t);
-        return v !== null;
-      });
+      const tocke = (stopnja(d.n) >= 1 ? nicle(d.n) : []).filter((t) => rfvred(n.f, t) !== null && vObmocju(n.pogs, t));
       const trdi = o.split(/\s*[,;]\s*|\s+ali\s+|\s+in\s+/).map((d0) => {
         const mm = /^x_?\d?\s*=\s*(.+)$/.exec(d0.trim());
         if (!mm) throw Error("odgovor");

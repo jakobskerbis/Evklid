@@ -14,12 +14,14 @@ const decimalke = (zapis) => /[.,](\d+)\s*$/.exec(String(zapis))?.[1].length ?? 
 /** x: prebrana vrednost, zapis: kot jo je učenec napisal (»2,4«), y: točna vrednost. */
 export function zaokrozitev(x, zapis, y) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return "ne";
-  const tocno = 1e-9 * Math.max(1, Math.abs(y));
-  if (Math.abs(x - y) <= tocno) return "da";
+  // AUDIT-289: prag je relativen, sicer je pri zelo majhnem rezultatu (10^(-11)) »točna« tudi 0 ali desetkratnik
+  if (x === y || Math.abs(x - y) <= 1e-9 * Math.abs(y)) return "da";
+  // 0 proti skoraj 0: morda le računska napaka pri izračunu y, zato koda ne sodi
+  if (x === 0 && Math.abs(y) < 1e-12) return "nejasno";
   const dec = decimalke(zapis);
   if (!dec) return "ne";
   const enota = 10 ** -dec;
-  const rob = 1e-9 * enota + 4 * Number.EPSILON * Math.max(1, Math.abs(y));
+  const rob = 1e-9 * enota + 4 * Number.EPSILON * Math.abs(y);
   const razlika = Math.abs(x - y);
   if (razlika > 1.01 * enota) return "ne";
   // točna vrednost ima končen zapis s toliko decimalkami: druga vrednost ni zaokrožitev
