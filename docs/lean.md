@@ -63,6 +63,11 @@ Brez Leana na stroju preverjanje teče samo v GitHubu (`lean.yml`, ob spremembi 
 in pole). elan je zaklenjen na v4.4.0 s preverjenim sha256.
 Ne zadrži objave na evklid.app.
 
+Dokazov je preveč za en tek (23. 12. 2026: meja 40 minut presežena), zato v GitHubu šest vzporednih poslov `deli`
+prevede vsak svojo šestino datotek, posel `lean` pa njihove izide prevzame in požene isti `lake build --wfail` nad
+celoto ter ista varovala kot prej. Lake izid sprejme samo, če se ujemajo zgoščene vrednosti vira, uvozov in orodne
+verige; kar manjka ali se ne ujema, prevede znova. Velja samo izid posla `lean`.
+
 ## Obrazci generatorjev (L4, j 10. 12. 2026)
 
 j: »Naj pokriva vse matematične trditve mogoče in smiselno«. Splošni obrazci, ki jih generatorji Vadnice pokažejo

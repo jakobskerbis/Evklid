@@ -18,8 +18,55 @@ concurrency:
   group: lean-${{ github.ref }}
   cancel-in-progress: true
 
+# Vseh dokazov je preveč za en tek (23. 12. 2026: meja 40 minut presežena), zato jih šest vzporednih poslov »deli« prevede
+# vnaprej. Sodbo da samo posel »lean«: ta požene isti »lake build --wfail« nad celoto in ista varovala kot prej. Lake
+# ob tem za vsako datoteko primerja zgoščeno vrednost vira, uvozov in orodne verige; kar se ne ujema ali manjka, prevede
+# sam. Napaka v delu »deli« zato ne more postati zelen »lean«, vzame mu le prihranjeni čas.
 jobs:
+  deli:
+    name: deli (${{ matrix.del }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        del: [1, 2, 3, 4, 5, 6]
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Namesti elan v4.4.0 (preverjen sha256; Lean iz lean/lean-toolchain)
+        run: |
+          curl -sSfL -o /tmp/elan.tgz https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  /tmp/elan.tgz" | sha256sum -c -
+          tar xzf /tmp/elan.tgz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prenesi prevedeno knjižnico Mathlib
+        run: lake exe cache get
+      # Evklid/Jedro uvozi skoraj vse lekcije, zato ga prevede šele posel »lean«.
+      - name: Prevedi svojo šestino datotek
+        env:
+          DEL: ${{ matrix.del }}
+        run: |
+          set -o pipefail
+          moduli=$(find Evklid -name '*.lean' -not -path 'Evklid/Jedro/*' | LC_ALL=C sort | awk -v d="$DEL" 'NR % 6 == d % 6' | sed 's/\.lean$//' | tr / .)
+          test -n "$moduli"
+          lake build --wfail $moduli
+      - name: Zapakiraj prevedeno
+        run: tar -I 'zstd -3 -T0' -cf "$RUNNER_TEMP/lean-del-${{ matrix.del }}.tar.zst" .lake/build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-del-${{ matrix.del }}
+          path: ${{ runner.temp }}/lean-del-${{ matrix.del }}.tar.zst
+          retention-days: 1
+          compression-level: 0
+          overwrite: true
+
   lean:
+    needs: deli
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     defaults:
@@ -49,6 +96,16 @@ jobs:
         run: |
           PYTHONPATH=../.pylib node jedro-matura-vr-kombinatorika-cas.mjs
           PYTHONPATH=../.pylib node jedro-matura-vr-verjetnost-statistika-cas.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: lean-del-*
+          path: ${{ runner.temp }}/lean-deli
+          merge-multiple: true
+      - name: Razpakiraj prevedene dele (manjkajoči del se spodaj prevede znova)
+        run: |
+          for t in "$RUNNER_TEMP"/lean-deli/*.tar.zst; do
+            if [ -e "$t" ]; then tar -I zstd -xf "$t"; fi
+          done
       - name: Preveri vse dokaze (opozorilo, npr. »declaration uses 'sorry'«, je napaka)
         run: lake build --wfail
       - name: Vsak dokaz stoji samo na propext, Classical.choice in Quot.sound
