@@ -1,5 +1,5 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
-import { blizjiKandidat, jeNicla } from "./prave-nicle.js";
+import { blizjiKandidat, jeNicla, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
@@ -577,7 +577,7 @@ function farPoints(f, R, perDecade = 200) {
           if (cls(yv) === c0) lo = m;
           else hi = m;
         }
-        side.push(clean((lo + hi) / 2));
+        side.push(blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2))); // nezaokrožen, če zaokroženi ni ničla
       } else if (Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1) && Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1)) {
         // morda dotik (dvojna ničla) daleč od 0: (x − 5000)² = 0
         let lo = Math.min(xm, x1);
@@ -589,7 +589,7 @@ function farPoints(f, R, perDecade = 200) {
           if (g(m1) < g(m2)) hi = m2;
           else lo = m1;
         }
-        const r = clean((lo + hi) / 2);
+        const r = blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2));
         if (isRoot(f, r)) side.push(r);
       }
       [xm, ym, x0, y0] = [x0, y0, x1, y1];
@@ -834,6 +834,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
   // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
   if (roots.length > 12 || near0.length > 1000) {
+    const r0 = roots.length > 12 ? [] : roots; // mreža prekinjena (e^(−x²) = 0 pri |x| > 27): najdene rešitve ostanejo
     const lim = unit === "rad" ? 20 : (20 * PERIOD[unit]) / (2 * Math.PI);
     // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
     // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
@@ -841,7 +842,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
       pts = criticalPoints(F, -w, w);
       roots = pts.length > 1000 ? [] : withoutHoles(F, pts, (4 * w) / SAMPLES).roots;
     }
-    roots = roots.filter((x) => Math.abs(x) <= lim).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
+    roots = uniq([...r0, ...roots.filter((x) => Math.abs(x) <= lim)]).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
   }
   // zunaj ±R iščemo samo, kjer funkcija blizu 0 ne niha (sin x = x/1000 ima stotine rešitev: ostane, kot je bilo)
   else if (near0.length <= 12) {
@@ -1028,10 +1029,11 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
         const b = R(x);
         if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b)) return false;
         let d = a - b;
+        if (!point && d === 0) d = znakRepa(Fs[i], x); // a = b le zaradi zaokrožitve (x/√(x² + 1) ≥ 1 pri 10⁸)
         if (point && zeros[i].includes(x)) d = 0;
         else if (point) {
           const s = Math.max(1, Math.abs(a), Math.abs(b));
-          if (Math.abs(d) <= 1e-9 * s) d = 0;
+          if (Math.abs(d) <= 1e-9 * s) d = jeNicla(Fs[i], x) ? 0 : d || znakRepa(Fs[i], x); // šum ni ničla (tanh x ≥ 1 pri 17)
           else if (Math.abs(d) > 1e9 * Math.max(1, Math.min(Math.abs(a), Math.abs(b)))) return false;
         }
         return CMP_OK[ops[i]]?.(d) === true;
