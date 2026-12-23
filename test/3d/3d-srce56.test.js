@@ -56,7 +56,7 @@ test("srce.json: pokrov (tkiva -p) je v prerezu skrit, rezna ploskev v celem src
 });
 
 // Kar se vidi iz smeri kamere: globinska slika 1 mm vidnih mrež (samo delov iz `deli`, če so podani); vrne površino [cm²]
-// po delu in tkivu ter »luknje« (ozadje, ki ga mreže z vseh strani obdajajo).
+// po delu in tkivu.
 async function vidno(datoteka, pogled, deli = null) {
   await MeshoptDecoder.ready;
   const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder }).read(path.join(ORGANI, datoteka));
@@ -93,13 +93,7 @@ async function vidno(datoteka, pogled, deli = null) {
   }
   const S = {};
   for (const k of kdo) if (k) S[k] = (S[k] || 0) + 0.01;
-  const zunaj = new Uint8Array(N * N), vrsta = [0]; // slika je večja od srca: ogel je vedno ozadje
-  zunaj[0] = 1;
-  while (vrsta.length) {
-    const i = vrsta.pop(), u = i % N;
-    for (const n of [u > 0 ? i - 1 : -1, u < N - 1 ? i + 1 : -1, i - N, i + N]) if (n >= 0 && n < N * N && !zunaj[n] && !kdo[n]) { zunaj[n] = 1; vrsta.push(n); }
-  }
-  S.luknje = kdo.reduce((n, k, i) => n + (!k && !zunaj[i] ? 0.01 : 0), 0);
+  Object.defineProperty(S, "slika", { value: kdo }); // kateri del je v posamezni piki
   return S;
 }
 
@@ -129,10 +123,13 @@ const clani = (id) => {
 };
 for (const dat of ["srce.glb", "srce-telefon.glb"]) {
   test(`${dat}: skupina »Prekata« ima v prerezu cele stene, »Pretina« pokaže pretin tudi v celem srcu`, async () => {
-    const prekata = await vidno(dat, j.pogledi.prerez, clani("prekata"));
-    assert.ok(prekata.luknje < 1.5, `prekata: ${prekata.luknje.toFixed(1)} cm² lukenj v stenah`);
-    const brez = await vidno(dat, j.pogledi.prerez, new Set(["desni-prekat", "levi-prekat", "conus-arteriosus"]));
-    assert.ok(brez.luknje > 1.5, `kontrola: brez trabekul in pretina so luknje (${brez.luknje.toFixed(1)} cm²)`);
+    // kjer je v prerezu vidna stena prekatov, mora biti tudi v pogledu skupine nekaj narisano
+    const celo = (await vidno(dat, j.pogledi.prerez)).slika;
+    const stena = /^(levi-prekat|desni-prekat|conus-arteriosus|medprekatni-pretin|trabekule|papilarne)/;
+    const manjka = async (deli) => { const g = (await vidno(dat, j.pogledi.prerez, deli)).slika; return celo.filter((k, i) => stena.test(k || "") && !g[i]).length * 0.01; };
+    const prekata = await manjka(clani("prekata")), brez = await manjka(new Set(["desni-prekat", "levi-prekat", "conus-arteriosus"]));
+    assert.ok(prekata < 0.3, `prekata: ${prekata.toFixed(1)} cm² lukenj v stenah`);
+    assert.ok(brez > 5, `kontrola: brez trabekul, papilarnih mišic in pretina zazijajo luknje (${brez.toFixed(1)} cm²)`);
     const pretina = await vidno(dat, j.pogledi.celota, clani("pretina"));
     assert.ok((pretina["medprekatni-pretin|endokard"] || 0) >= 8, `pretin v celem srcu: ${(pretina["medprekatni-pretin|endokard"] || 0).toFixed(1)} cm²`);
   });

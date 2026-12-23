@@ -409,3 +409,22 @@ test("AUDIT-229: izbris profila ali odjava med prenosom paketa ne ustvari znova 
     calls[7].ok();
     await h;
   }));
+
+test("vaje brez povezave: po zadnji nalogi krog brez iste naloge zapored; ob rešitvi pride pravilna možnost (UX-157)", () => {
+  ls.clear();
+  const naloga = (seed, index) => ({ seed, level: 1, hint: "Namig.", solution: "Rešitev.", answer: { type: "choice", index }, task: { text: "Izberi.", answerType: "choice", options: ["a", "b", "c"] } });
+  ls.setItem("evklid.offline.pack.7", JSON.stringify({ path: "MAT-OS-8", tasks: { t: [naloga("s1", 1), naloga("s2", 2), naloga("s3", 0)] } }));
+  const klic = (pot, body) => off.offlineApi(7, `/api/students/7/${pot}`, { method: "POST", body });
+  const videno = [];
+  for (let i = 0; i < 7; i++) {
+    const { task } = klic("practice/next", { topic_id: "t" });
+    videno.push(task.id);
+    const izid = klic(`tasks/${task.id}/answer`, { answer: "9" });
+    assert.equal(izid.correct, false);
+  }
+  assert.deepEqual(videno, ["off-s1", "off-s2", "off-s3", "off-s1", "off-s2", "off-s3", "off-s1"]);
+  klic("tasks/off-s1/answer", { answer: "0" });
+  const zadnji = klic("tasks/off-s1/answer", { answer: "0" });
+  assert.equal(zadnji.final, true);
+  assert.equal(zadnji.correctIndex, 1);
+});

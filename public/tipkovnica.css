@@ -104,6 +104,7 @@
 .tk-sub2 .tk-subtab { min-height: 30px; padding-block: 2px; font-size: 0.76rem; }
 .tk-k.go { background: var(--accent); color: var(--accent-text); font-size: 0.95rem; font-weight: 800; box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--accent) 60%, var(--text)); }
 .tk-k.go.txt { padding: 0 6px; }
+@media (max-width: 500px) { .tk-k.go.txt.dolg { padding: 0 2px; font-size: 0.72rem; letter-spacing: -0.02em; } } /* »Absenden« na 360 px */
 .tk-k.shift.on { background: var(--surface); color: var(--accent); }
 .tk-k.shift.lock { box-shadow: inset 0 -3px 0 var(--accent); }
 /* prazen rob krajše vrste črk (a–l kot Gboard); flex-grow je v slogu elementa (pol tipke na vsaki strani) */

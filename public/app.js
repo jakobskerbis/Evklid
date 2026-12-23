@@ -37,7 +37,7 @@ import { initFeedback, showFeedback, renderFeedbackCard } from "./feedback.js";
 import { initInstall, installSheetOpen, closeInstallSheet } from "./install.js";
 // Igre (games/, ~0,7 MB kode; naloge predmetov še ~0,1–0,4 MB na predmet, games/subjects/) se naložijo šele, ko jih učenec odpre, ali v mirnem trenutku po
 // zagonu: prvo odprtje Evklida mora prenesti in zagnati pol manj kode (j, 2026-11-04: »stran deluje počasi«).
-import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
+import { vzporedno, teme, zapomni, vadnica, topli, temeVnaprej, pathUrl, vRoku } from "./kliki.js"; // kliki brez čakanja (pomnilniki, vnaprej)
 let gamesMod = null;
 let gamesCtx = null;
 let gamesP = null;
@@ -72,7 +72,7 @@ import { initFullscreen } from "./fullscreen.js";
 import { initSchedule, renderScheduleCard, lastSchedule } from "./urnik-kartica.js";
 import { stageCardHtml, vrstniRed, uvrstiKartice } from "./zacetna.js";
 import { initAnketa, preveriAnketo } from "./anketa-teden.js";
-import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, UCI_TABS } from "./uci-se.js";
+import { initUci, showUci, setUciTab, odpriUci, UCI_ODPRI_UCBENIK, uciTab, uciBack, leaveUci, open3d, isOpen3d, labFromLesson, labIsFromLesson, lessonFromLab, lessonFromTopic, izNaloge, UCI_TABS } from "./uci-se.js";
 import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
@@ -176,6 +176,7 @@ const openTopic = (id, ...a) => {
   return vad("openTopic")(id, ...a);
 };
 const nextPractice = vad("nextPractice");
+const vadiTemo = vad("vadiTemo"); // tema z nalogo ali testom predznanja na vrhu (»Vadi«)
 const learnWithTutor = vad("learnWithTutor");
 const startSession = vad("startSession");
 const loadCompetition = (...a) => {
@@ -476,7 +477,7 @@ const fromPack = (url, opts, napaka) => {
     () => Promise.reject(napaka()),
   );
 };
-const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true });
+const brezPovezave = (msg) => () => Object.assign(new Error(msg()), { offline: true }), prepozno = brezPovezave(() => t("off.serverBusy"));
 // Računalnik z Evklidom je ugasnjen ali okno ni odprto: ngrok ali Cloudflare vrneta
 // svojo napako. Takrat delamo kot brez povezave (vaje iz shranjenega paketa).
 // Napaka v JSON pride od našega strežnika (npr. 502, ko branje rokopisa ne uspe):
@@ -502,9 +503,9 @@ function setUpdating(on) {
   serverUpdating = on;
   setTimeout(() => syncOfflineBanner(), 0);
 }
-async function fetchThroughRestart(url, init) {
+async function fetchThroughRestart(url, init, rok = 0) {
   try {
-    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)) });
+    return await fetchRetry(url, init, { busy: (r) => (restarting(r) && (setUpdating(true), true)), rok: rok || (/\/messages$/.test(url) && init.body.length < 2e5 ? 60000 : 0) }); // slika na počasni povezavi potuje dlje
   } finally {
     setUpdating(false);
   }
@@ -518,7 +519,7 @@ const ERROR_CODE = /^(block|gr|kv|comp|chk)\.[A-Za-z]+$/;
 // hint: neobvezen drugi ključ (npr. »block.hintGuest«), ki ga dodamo za razlogom, kako do več vprašanj.
 const serverError = (err, status) => {
   const own = typeof err?.code === "string" && ERROR_CODE.test(err.code) ? t(err.code, err.params || {}) : null;
-  if (!own || own === err.code) return err?.error || t("common.error", { status });
+  if (!own || own === err.code) return err?.error || (status >= 500 ? t("off.serverBusy") : t("common.error", { status }));
   const hint = typeof err.hint === "string" && ERROR_CODE.test(err.hint) ? t(err.hint) : "";
   return hint && hint !== err.hint ? `${own} ${hint}` : own;
 };
@@ -559,8 +560,8 @@ const api = (url, opts = {}) => {
   // ohrani: klic, ki ne spremeni ničesar, kar je shranjeno (naloga vadnice vnaprej, prefetchPractice).
   if (!get && !opts.ohrani) sprememba();
   const w = get && apiWarm.take(url);
-  if (w) return w.catch(() => api(url));
-  if (get && apiInFlight.has(url)) return apiInFlight.get(url).then(kopija);
+  const skupen = w ? w.catch(() => api(url, opts)) : get && apiInFlight.get(url)?.then(kopija);
+  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno()), () => serverUpdating); // »Poskusi znova« vpraša na novo
   const p = (async () => {
     const id = ++apiSeq;
     if (!opts.ozadje) apiOpen.add(id); // klic v ozadju (paket za vaje brez povezave) ne zadrži konca zagona
@@ -591,18 +592,18 @@ const apiCall = async (url, opts = {}) => {
     if (local !== undefined) return local;
     throw napaka();
   }
-  const { ozadje, ohrani, ...init } = opts;
+  const { ozadje, ohrani, rok, ...init } = opts; // rok: najdaljše čakanje na odgovor strežnika (naloga-ux.js CAKAJ_MS)
   const res = await fetchThroughRestart(url, {
     ...init,
     headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
-  });
+  }, rok);
   if (!res || (res.status === 503 && res.headers.get("X-Offline")) || serverDown(res)) {
     // Gostitelj odgovori, naš strežnik pa ne (npr. med objavo nove različice): ne pišemo »Ni povezave z internetom«.
     // offline: sporočilo je že prevedeno in pove, ali manjka povezava ali odgovor strežnika (npr. 502 med objavo).
     // Brez odgovora ob delujočem internetu (navigator.onLine) ne dela Evklid, ne učenčeva povezava (UX maturanta 11).
     const napaka = brezPovezave(() => (navigator.onLine === false ? t("off.noConnection") : t("off.serverBusy")));
-    const local = fromPack(url, opts, napaka);
+    const local = res === undefined && navigator.onLine !== false ? res : fromPack(url, opts, napaka); // prepozno ni »brez povezave«
     if (local !== undefined) return local;
     throw napaka();
   }
@@ -611,7 +612,7 @@ const apiCall = async (url, opts = {}) => {
     // status: strežnik je odgovoril (napaka ni v povezavi); body: dodatni podatki (npr. unavailable).
     throw Object.assign(new Error(serverError(err, res.status)), { status: res.status, body: err });
   }
-  return res.json();
+  return vRoku(res.json(), rok, prepozno);
 };
 
 const MODE_NAMES = { A: t("chatMode.A"), B: t("chatMode.B") };
@@ -1046,6 +1047,7 @@ function initView(name, notes = false) {
   odprto(DEL_POGLEDA[name]);
   if (name === "chat") {
     freshChatIfStale();
+    requestAnimationFrame(() => autoGrow()); // osnutek, vrnjen med skritim klepetom, dobi pravo višino
     zgodovinaVidna();
     pripraviZaznavalnik();
     prefetchConversations(); // računalnik: seznam pogovorov je ob klepetu
@@ -2601,24 +2603,21 @@ async function send(text, { deep = false, image: attached = null, paper: paperOp
       bubble.classList.remove("typing");
       bubble.removeEventListener("click", skip);
       bubble.removeAttribute("title");
+      // Gumbi pridejo po izpisu: če je bil učenec na dnu, jih pokažemo (na telefonu bi bili pod robom, UX-160).
+      const mBox = $("#messages"), naDnu = mBox.scrollHeight - mBox.scrollTop - mBox.clientHeight < 80;
       // Odgovor, ki samo spremeni nastavitve, ne potrebuje »Razloži podrobneje«.
       if (doneData && !doneData.settings) addDeepButton(bubble, doneData.deep);
       // Ne, če je učenec med počasnim izpisom že poslal novo sporočilo (gumb samo pri zadnjem odgovoru).
       // bubble.isConnected: učenec je med izpisom morda odprl drug pogovor.
       if (doneData?.full_offer && bubble.isConnected && !bubble.nextElementSibling) addFullButton(bubble);
-      if (doneData?.choices && bubble.isConnected && !bubble.nextElementSibling) {
-        // Gumbi pridejo po izpisu: če je bil učenec na dnu, jih pokažemo (na telefonu bi bili pod robom).
-        const box = $("#messages");
-        const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
-        addChoices(bubble, doneData.choices);
-        if (atBottom) requestAnimationFrame(() => (box.scrollTop = box.scrollHeight));
-      }
+      if (doneData?.choices && bubble.isConnected && !bubble.nextElementSibling) addChoices(bubble, doneData.choices);
       if (doneData?.open) addOpen(bubble, doneData.open);
       if (doneData?.text && !doneData.open?.some((x) => x.kind === "graph")) addGraphButton(bubble, doneData.text);
       if (cardsData) addCardsNote(bubble, cardsData);
       if (allowanceData) addAllowanceNote(bubble, allowanceData);
       if (doneData?.id) addMsgFoot(bubble, doneData);
       if (proposal) addProposal(bubble, proposal, { onConfirm: confirmChatProposal });
+      if (naDnu && bubble.isConnected) requestAnimationFrame(() => (mBox.scrollTop = mBox.scrollHeight));
       checkReplyFits(bubble, doneData?.id);
       if (state.pacer === pacer) state.pacer = null;
       // Nov jezik: vmesnik se naloži znova v njem (ko je odgovor izpisan).
@@ -2853,11 +2852,12 @@ const input = $("#input");
 // Če besedilo ne gre več v polje, se samodejno pokaže v večjem oknu (public/razpri.js). Zadnja sporočila
 // ostanejo vidna nad poljem.
 function autoGrow(stick, again) {
+  if (!input.offsetParent) return; // skrito polje se ne da izmeriti (UX-145); izmeri ga prikaz klepeta (initView)
   const box = $("#messages");
   const atBottom = typeof stick === "boolean" ? stick : box.scrollHeight - box.scrollTop - box.clientHeight < 80;
   // Ležeč telefon (UX PR 2): dolgo vprašanje (npr. iz 3D sveta ali poskusa) ne vzame sporočil, polje največ tri vrstice.
   const lezece = matchMedia("(orientation: landscape) and (max-height: 500px)").matches;
-  const max = lezece ? 72 : Math.max(80, Math.round((window.visualViewport?.height || window.innerHeight) * 0.4));
+  const max = lezece ? 72 : Math.max(80, Math.round(((window.visualViewport?.height || window.innerHeight) - (parseFloat(document.documentElement.style.getPropertyValue("--tk-h")) || 0)) * 0.4)); // nad Evklidovo tipkovnico (UX-146)
   input.style.maxHeight = `${max}px`;
   input.style.height = "auto";
   // Formule (ulomek, koren …) se izrišejo kar v polju (public/predogled-vnosa.js): višina po izrisu, ne po surovem zapisu.
@@ -3686,7 +3686,7 @@ document.addEventListener("click", (e) => {
 wireDanes({
   state,
   start: startSession,
-  topic: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())),
+  topic: (id) => (setBack("path"), vadiTemo(id)),
   save: (st, settings, yes) =>
     api(`/api/students/${st.id}`, { method: "PUT", body: { settings } })
       .then((u) => (studentUpdated(u), yes && currentView === "path" && loadPath()))
@@ -3710,7 +3710,7 @@ async function loadProgress() {
       st.settings.goal_reminder && st.settings.goal_date ? `<div class="goal-reminder preview">${reminderCardHtml(st, { preview: true })}</div>` : ""
     }`;
   const p = await api(`/api/students/${state.student.id}/progress`);
-  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), openTopic(id).then((x) => !x && $("#t-practice") && nextPractice())) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
+  import("./vrzeli.js").then((m) => m.narisiVrzeli(state.student.id, { vadi: (id) => (setBack("path"), vadiTemo(id)) })).catch(() => {}); // »Kaj še ne znam« (P1-8)
   // Delovni list za doma iz šibkih tem (iz nalog v Vadnici; strežnik pove, če je zaklenjen).
   const sheetBtn = $("#weak-sheet");
   $("#weak-sheet-msg").hidden = true;
@@ -4044,7 +4044,7 @@ function showTestPrep(edit = false) {
     (m) =>
       m.odpri(
         {
-          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, nextPractice, learnWithTutor, openLesson,
+          api, renderMath, toast, showView, setActiveMode, setBack, startSession, addSession, openTopic, vadiTemo, nextPractice, learnWithTutor, openLesson,
           getStudent: () => state.student,
           pathKey: () => state.pathKey,
           box: () => $("#topic-content"),
@@ -4619,6 +4619,7 @@ async function openFromTutor({ view, mode } = {}) {
 initObrat(); // bralni položaj ob obratu zaslona (UX PR 2)
 initOkna({
   showView,
+  klepetCez: (view = currentView, n = izNaloge()) => (showView("chat"), view !== "chat" && (state.chatReturn = { view, open: () => view === "uci" && lessonFromTopic(n), conv: state.conversationId })),
   initView: (name) => (name === "account" ? renderAccount() : initView(name)),
   leaveView: (name) => {
     if (name === "chat" && currentView !== "chat") leaveChat(); // zaprto okno inštruktorja: od tu teče 10 min
@@ -4808,7 +4809,7 @@ initTextbook({
   renderMath,
   escapeHtml,
   getStudent: () => state.student,
-  openTopic,
+  openTopic, vadiTemo,
   nextPractice,
   learnWithTutor,
   showView,
@@ -4848,7 +4849,7 @@ initOpen({
   },
   openFormulas: () => openFromTutor({ view: "graph", mode: "formulas" }),
   openGraph: (exprs) => openGraphOverlay(exprs, t("nav.chat")),
-  openPractice: (id) => (setBack("path"), openTopic(id).then((x) => !x && currentView === "topic" && state.topic?.id === id && $("#t-practice") && nextPractice())), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
+  openPractice: (id) => (setBack("path"), vadiTemo(id)), // »Podobna naloga« (vr.vaja): kot »Preveri se« v laboratoriju
   openCalc: (mode) => openFromTutor({ view: "graph", mode: mode || (calcSubject() === "KEM" ? "pse" : null) }), // kalkulator iz pogovora (P1-9 A); brez načina kot gumb v glavi
 });
 

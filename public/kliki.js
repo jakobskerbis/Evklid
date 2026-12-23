@@ -92,7 +92,7 @@ export function vadnica({ api, ucenec, tema, gen, smem }) {
     prefetch(topicId) {
       const sid = ucenec();
       if (!sid || !topicId || !smem()) return;
-      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true }) };
+      const e = { sid, topic: topicId, gen: gen(), t: Date.now(), p: api(`/api/students/${sid}/practice/next`, { method: "POST", body: { topic_id: topicId, vnaprej: true }, ohrani: true, ozadje: true, rok: 10_000 }) }; // rok krajši: »Naprej« ga čaka, nato vpraša znova
       e.p.catch(() => naprej === e && (naprej = null));
       naprej = e;
     },
@@ -127,6 +127,18 @@ export function topli({ get, gen, ucenec = () => null }) {
     drop: (url) => m.delete(url),
     clear: () => m.clear(),
   };
+}
+
+// Rok za obljubo, ki že teče brez njega: vnaprej prenesen ali skupen GET, telo odgovora (UX-132). Ob roku velja napaka().
+// caka(): Evklid se ravno posodablja (ponovni poskusi s pasico), ta čas roka ne porabi.
+export function vRoku(p, rok, napaka, caka = () => false) {
+  if (!rok) return p;
+  let ura;
+  const konec = new Promise((_, ne) => {
+    const cez = () => (ura = setTimeout(() => (caka() ? cez() : ne(napaka())), rok));
+    cez();
+  });
+  return Promise.race([p, konec]).finally(() => clearTimeout(ura));
 }
 
 // Verjetne naslednje teme z Učne poti (naslednja, za ponovitev, v učenju): vsebina v mirovanju, nato še izris razlage.
