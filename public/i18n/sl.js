@@ -5007,7 +5007,7 @@ export default {
   "vab.login": "Prijavi se v račun",
   "vab.regPending": "Koda vabila je shranjena. Ko potrdiš e-naslov, si v pilotu.",
   "vab.stepTitle": "Potrdi e-naslov, nato te čaka preizkus znanja",
-  "vab.stepText": "Ko potrdiš e-naslov, si v pilotu. Najprej prosimo reši preizkus znanja (12 kratkih nalog), šele nato začni vaditi.",
+  "vab.stepText": "Ko potrdiš e-naslov, si v pilotu. Prosimo, najprej reši preizkus znanja (12 kratkih nalog), šele nato začni vaditi.",
   "vab.regBad": "Račun je ustvarjen, koda vabila pa ne velja (napačna ali že porabljena).",
   "vab.regEnded": "Račun je ustvarjen, pilot pa je že končan, zato koda vabila ne velja več.",
   "vab.regMinor": "Račun je ustvarjen, pilot pa je samo za polnoletne (od 18 let), zato koda vabila ne velja.",

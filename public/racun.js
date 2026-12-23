@@ -1016,6 +1016,7 @@ async function renderAccount() {
       // Koda vabila v pilot (AUDIT-138): član takoj, ob potrditvi e-naslova ali ob vpisu datuma rojstva; član je že.
       const invite = { joined: "vab.joinedText", member: "vab.memberText", pending: "vab.regPending", birth: "vab.joinBirth" }[r.invite];
       toast(invite ? t(invite, { date: date(`${r.do}T12:00:00Z`) }) : r.gift_until ? t("gift.redeemed", { date: date(r.gift_until) }) : `Aktivacijska koda velja ✓ Poln dostop do ${date(r.access.until)}.`);
+      if (r.invite === "pending") setStatus(await api("/api/account/status")); // kartica »Potrdi e-naslov« na Učni poti
       await onReadyCb?.({ keepView: true });
       renderAccount();
     } catch (err) {

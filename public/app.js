@@ -311,6 +311,7 @@ let pilotDeps = null;
 const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 // Stanje pilota za profil (vrstica v Jaz, obvestilo ob prvi prijavi) ni del prvega izrisa Učne poti: po njem.
 const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
+addEventListener("evklid:potrjen", loadPilot); // e-naslov medtem potrjen (account.js setStatus): morda je zdaj član
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
 // Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
@@ -342,7 +343,8 @@ function pilotCard(q) {
   $("#view-path").classList.toggle("pilot-prvi", on || caka);
 }
 document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
-  if (e.target.closest("[data-pn-potrdi]")) return void odpriPotrditev();
+  const potrdi = e.target.closest("[data-pn-potrdi]");
+  if (potrdi) return void odpriPotrditev(potrdi);
   if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
 });
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
