@@ -12,7 +12,7 @@ import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
 import { prostorOrgana, brezPregrad } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
-import { arterijaKoncaGLSL } from "./organ-zivec.js";
+import { konecZivcaGLSL } from "./organ-zivec.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
 const BAZA = new URL("./modeli/organi-3d/", import.meta.url).href;
@@ -586,31 +586,10 @@ function limbusGLSL(t, merilo, izh, del) {
     : `${r} diffuseColor.a = mix( diffuseColor.a, ${fl(z.moc ?? 0.9)}, lT ); }`;
 }
 
-// Prerezan konec živca (tkivo.konec { sredisce, os, polmer } v metrih, oko-dodelava.mjs): na ravnem pokrovu konca
-// ovojnice (trda ovojnica, pajčevnica, mehka ovojnica) kot obroči in snopiči živčnih vlaken z vezivnimi pretini. Brez
-// osrednje arterije in vene mrežnice (krog 11): ti vstopita v živec ≈ 10 mm za zrklom, konec pri vidnem kanalu ju nima.
+// Prerezan konec živca (tkivo.konec): senčilnik je v organ-zivec.js (krog r7: krem osnova, snopiči kot pike, ločen
+// duralni obroč, arterija in vena).
 function konecGLSL(t, merilo, izh, F, V) {
-  const z = t.konec, R = fl(+(z.polmer * merilo).toFixed(6));
-  const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
-  return `{
-          vec3 kA = normalize( ${v3(z.os, true)} ); vec3 kD = vOrgPos - ${v3(z.sredisce)};
-          float ka = dot( kD, kA ); vec3 kR = kD - kA * ka; float kr = length( kR ) / ${R};
-          if ( abs( ka ) < ${fl(+(0.00006 * merilo).toFixed(7))} && kr < 0.999 ) {
-            float kw = max( fwidth( kr ), 1e-4 );
-            vec3 cX = kR / ${fl(+(0.00042 * merilo).toFixed(6))};
-            cX += 0.35 * vec3( orgSum( cX * 0.7 ), orgSum( cX * 0.7 + 3.0 ), 0.0 );
-            vec3 ce = orgCel( cX );
-            float kL = clamp( 1.6 - length( fwidth( cX ) ) * 2.0, 0.0, 1.0 );
-            float sept = ( 1.0 - smoothstep( 0.0, 0.14, ce.y - ce.x ) ) * kL;
-            vec3 kc = mix( vec3( 0.86, 0.82, 0.72 ), vec3( 0.93, 0.90, 0.82 ), mix( 0.5, ce.z, kL ) );
-            kc = mix( kc, vec3( 0.98, 0.96, 0.92 ), 0.75 * sept );
-            float pia = smoothstep( 0.76 - kw, 0.76 + kw, kr ), arach = smoothstep( 0.80 - kw, 0.80 + kw, kr ) * ( 1.0 - smoothstep( 0.86 - kw, 0.86 + kw, kr ) ), dura = smoothstep( 0.86 - kw, 0.86 + kw, kr );
-            kc = mix( kc, vec3( 0.95, 0.91, 0.86 ), pia );
-            kc = mix( kc, vec3( 0.72, 0.58, 0.52 ), arach );
-            kc = mix( kc, vec3( 0.91, 0.88, 0.83 ) * ( 0.94 + 0.12 * orgSum( vOrgPos * ${fl(+(1 / (0.0002 * merilo)).toPrecision(4))} ) ), dura );
-            ${z.arterija ? arterijaKoncaGLSL(z.arterija, R, F, V) : ""}diffuseColor.rgb = kc;
-          }
-        }`;
+  return konecZivcaGLSL(t, merilo, izh, F, V, fl);
 }
 
 // Fotografska tekstura, projicirana na tkivo (tkivo.foto, samo naravne barve): slika čelnega pogleda (oko: šarenica in
