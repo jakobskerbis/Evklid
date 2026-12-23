@@ -3,16 +3,8 @@
  "modeli": {
   "organi-3d/jetra-telefon.glb": {},
   "organi-3d/jetra.glb": {},
-  "organi-3d/ledvica-telefon.glb": {
-   "Evklid renal pelvis and calyces (lastno)": [20,1,0,0,0,0,0],
-   "kidney_capsule_L (HRA)": [13,3,2,0,0,0,0],
-   "outer_cortex_of_kidney_L (HRA)": [8,2,0,0,0,0,0]
-  },
-  "organi-3d/ledvica.glb": {
-   "Evklid renal pelvis and calyces (lastno)": [27,1,0,0,0,0,0],
-   "kidney_capsule_L (HRA)": [23,3,2,0,0,0,0],
-   "outer_cortex_of_kidney_L (HRA)": [8,2,0,0,0,0,0]
-  },
+  "organi-3d/ledvica-telefon.glb": {},
+  "organi-3d/ledvica.glb": {},
   "organi-3d/mozgani-telefon.glb": {
    "Frontal lobe (MRI).l": [224,1,0,0,0,0,0],
    "Frontal lobe (MRI).r": [204,1,0,0,0,0,0],
