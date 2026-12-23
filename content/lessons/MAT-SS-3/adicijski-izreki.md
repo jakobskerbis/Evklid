@@ -185,7 +185,7 @@ $\sin 2\alpha = 2\sin\alpha\cos\alpha$, $\quad \cos 2\alpha = 2\cos^2\alpha - 1$
 :::premisli
 Kaj ostane od $\dfrac{2\sin\alpha\cos\alpha}{2\cos^2\alpha}$?
 ---
-Krajšamo $2\cos\alpha$ in ostane $\dfrac{\sin\alpha}{\cos\alpha} = \tan\alpha$. Preizkus z $\alpha = 30^\circ$: $\dfrac{\sin 60^\circ}{1 + \cos 60^\circ} = \dfrac{0{,}866}{1{,}5} \approx 0{,}577 = \tan 30^\circ$.
+Krajšamo $2\cos\alpha$ in ostane $\dfrac{\sin\alpha}{\cos\alpha} = \tan\alpha$. Preizkus z $\alpha = 30^\circ$: $\dfrac{\sin 60^\circ}{1 + \cos 60^\circ} \approx \dfrac{0{,}866}{1{,}5} \approx 0{,}577 \approx \tan 30^\circ$.
 :::
 
 ### Primer 5 (višja raven): polovični kot
