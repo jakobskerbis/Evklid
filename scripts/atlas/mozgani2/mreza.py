@@ -1,0 +1,100 @@
+"""Možgani 2, korak 6: mreža. Zaprta ploskev telesa (0,4 mm) → poenostavljena z utežjo vidnosti (dna brazd in desna medialna
+ploskev redkejša) → razpolovljena po srednji ploskvi x = m(y, z) → rezna ploskev (tkivo »rez«) → deli in tkiva.
+Koordinate do konca v mm MNI; v GLB: X = −x, Y = z, Z = y (podatki.py). Raba: python mreza.py <mapa> <racunalnik|telefon>"""
+import sys, os, time, pickle, importlib.util, numpy as np, fast_simplification as fs
+from scipy.ndimage import gaussian_filter as gf, map_coordinates
+from skimage.measure import marching_cubes
+from orodja import *
+from deli import deli_ploskve, deli_reza
+
+TU = os.path.dirname(os.path.abspath(__file__))
+for d in ("srce56", "oko2"): sys.path.append(os.path.join(TU, "..", d))
+import zapri
+
+
+def nalozi(ime, pot): s = importlib.util.spec_from_file_location(ime, pot); q = importlib.util.module_from_spec(s); s.loader.exec_module(q); return q
+
+
+OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
+CILJ = {"racunalnik": dict(telo=190000, rez=1.6), "telefon": dict(telo=50000, rez=3.2)}
+
+
+class Srednja:
+    """m(y, z) in odvoda."""
+
+    def __init__(self, m): s = np.load(f"{m}/sredina.npz"); self.M = s["M"]; self.o = s["o"]; self.h = float(s["h"]); self.W = s["W"]
+
+    def __call__(self, Y, Z): return map_coordinates(self.M, [(np.asarray(Z) - self.o[1]) / self.h, (np.asarray(Y) - self.o[0]) / self.h], order=1, mode="nearest").astype(float)
+
+
+def polje(m):
+    """Glajena zasedenost na 0,4 mm iz telesa 0,2 mm: (Raster, zasedenost obeh, zasedenost samo leve)."""
+    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200.npy", mmap_mode="r"); n = [q // 2 * 2 for q in T.shape]; U = np.zeros([q // 2 for q in n], np.float32)
+    for a in (0, 1):
+        for b in (0, 1):
+            for c in (0, 1): U += T[a : n[0] : 2, b : n[1] : 2, c : n[2] : 2]
+    return Raster(gf(U / 8, 0.62), o + h / 2, 2 * h)
+
+
+def poenostavi(V, F, w, cilj):
+    import pymeshlab as pm
+    V, F = fs.simplify(V.astype(np.float32), F.astype(np.uint32), target_count=min(len(F), 1300000), agg=4); V = V.astype(float); ms = pm.MeshSet(); ms.add_mesh(pm.Mesh(V, F.astype(np.int32), v_scalar_array=w(V)))
+    ms.apply_filter("meshing_decimation_quadric_edge_collapse", targetfacenum=int(cilj), qualitythr=0.35, preserveboundary=True, preservenormal=True, preservetopology=True, optimalplacement=True, planarquadric=True, planarweight=0.0008, qualityweight=True, autoclean=True)
+    q = ms.current_mesh(); return q.vertex_matrix(), q.face_matrix().astype(np.int64)
+
+
+def pokrov(V, rob, korak, sr, crte):
+    """Rezna ploskev: Delaunay v (y, z) iz oglišč roba reza, točk na mejah delov (crte) in notranje mreže; obod ostane natanko rob telesa."""
+    from scipy.spatial import Delaunay, cKDTree
+    from skimage.draw import polygon as pr
+    u, inv = np.unique(rob, return_inverse=True); seg = inv.reshape(-1, 2); P2 = V[u][:, 1:]; nb = len(P2); h = 0.1; lo = P2.min(0) - 1; n = np.ceil((P2.max(0) + 1 - lo) / h).astype(int); notri = np.zeros(n, bool)
+    for L in OK.zanke(seg): r, c = pr((P2[L, 0] - lo[0]) / h, (P2[L, 1] - lo[1]) / h, notri.shape); notri[r, c] ^= True
+    g = np.meshgrid(np.arange(lo[0], lo[0] + n[0] * h - h, korak), np.arange(lo[1], lo[1] + n[1] * h - h, korak), indexing="ij"); G = np.c_[g[0].ravel(), g[1].ravel()]; G[:, 0] += (np.arange(len(G)) % g[0].shape[1] % 2) * korak / 2
+    C = crte; v = lambda Q: notri[tuple(np.clip(((Q - lo) / h).round().astype(int), 0, n - 1).T)]; G = G[v(G)]; C = C[v(C)] if len(C) else C
+    if len(C): G = G[cKDTree(C).query(G)[0] > korak * 0.5]
+    Q = np.vstack([C, G]); A, B = P2[seg[:, 0]], P2[seg[:, 1]]; M = (A + B) / 2; Rl = np.linalg.norm(B - A, axis=1) / 2; d, j = cKDTree(M).query(Q, k=4); Q = Q[(d > Rl[j] * 1.25 + 0.03).all(1) & (d[:, 0] > 0.12)]
+
+    def notri_t(C):
+        izh = np.zeros(len(C), bool)
+        for s in range(0, len(C), 3000):
+            c = C[s : s + 3000, None, :]; y0, y1 = A[None, :, 1], B[None, :, 1]; kr = (y0 > c[..., 1]) != (y1 > c[..., 1]); x = A[None, :, 0] + (c[..., 1] - y0) * (B[None, :, 0] - A[None, :, 0]) / np.where(y1 == y0, 1e-12, y1 - y0); izh[s : s + 3000] = ((kr & (x > c[..., 0])).sum(1) % 2) == 1
+        return izh
+    rk = np.unique(np.minimum(seg[:, 0], seg[:, 1]) * 10**7 + np.maximum(seg[:, 0], seg[:, 1])); ek = lambda F: (lambda E: np.unique(E[:, 0] * 10**7 + E[:, 1]))(np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1))
+    for it in range(10):
+        X = np.vstack([P2, Q]); F = Delaunay(X).simplices.astype(np.int64); F0 = F; F = F[notri_t(X[F].mean(1))]; manj = np.setdiff1d(rk, ek(F))
+        if not len(manj) or it == 9: break
+        i0, i1 = manj // 10**7, manj % 10**7; d, j = cKDTree((P2[i0] + P2[i1]) / 2).query(Q); q = d > np.linalg.norm(P2[i0] - P2[i1], axis=1)[j] + 0.05
+        if q.all(): break
+        Q = Q[q]
+    if len(manj): F = OK.vsili_robove(X, F0, [(k // 10**7, k % 10**7) for k in manj.tolist()]); F = F[notri_t(X[F].mean(1))]; manj = np.setdiff1d(rk, ek(F))
+    F = OK.vstavi_izpuscene(F, seg, nb); print("  rez", len(F), "trikotnikov, manjka robov", len(manj), flush=True)
+    X3 = np.c_[np.zeros(len(X)), X]; F = OK.brez_ploscatih(X3, F); k = np.cross(X3[F[:, 1]] - X3[F[:, 0]], X3[F[:, 2]] - X3[F[:, 0]])[:, 0]; F = np.where((k < 0)[:, None], F[:, ::-1], F)
+    X3[:, 0] = sr(X[:, 0], X[:, 1]); X3[:nb] = V[u]; k, i = np.unique(F, return_inverse=True); return X3[k], i.reshape(-1, 3)
+
+
+def main(m, naprava):
+    t = time.time(); c = CILJ[naprava]; sr = Srednja(m); U = polje(m); X = U.os(); zz, yy = np.meshgrid(X[2], X[1], indexing="ij"); fi = X[0][None, None] - sr(yy, zz)[..., None]
+    B2 = Raster(gf(U.D, 7).astype(np.float32), U.o, U.h); BL = Raster(gf(U.D * (fi < 0), 7).astype(np.float32), U.o, U.h)  # odprtost ploskve (σ 2,8 mm): celo telo in samo leva stran (prerez)
+    V, F, _, _ = marching_cubes(U.D, 0.5, method="lewiner"); V = V[:, ::-1] * U.h + U.o; F = F[:, ::-1].astype(np.int64); print("polna", len(F), round(time.time() - t), "s", flush=True)
+
+    def w(P):
+        L = P[:, 0] - sr(P[:, 1], P[:, 2]) < 0.3; b = np.where(L, np.minimum(BL(P), B2(P)), B2(P)); u = 1 - 0.94 * gl(0.50, 0.80, b); u *= np.where((P[:, 2] < 2) & (P[:, 1] < -38), 1.8, 1.0); return u ** 2 + 0.003
+    V, F = poenostavi(V, F, w, c["telo"]); st = zapri.zvari(V, 0.006); F = zapri.popravi(V, st[F]); k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
+    l = OK.komponente_ploskev(F); n = np.bincount(l); F = F[n[l] >= 200]; k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
+    nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); q = V[F].mean(1); g = U.grad(q)
+    if np.median((nn * g).sum(1)) > 0: F = F[:, ::-1]
+    print("poenostavljena", len(F), "komponent", (n >= 200).sum(), round(time.time() - t), "s", flush=True); N = OK.normale(V, F)
+    phi = V[:, 0] - sr(V[:, 1], V[:, 2]); Vn, Fp, Fn, ip, im, rob = OK.razrezi(V, F, phi); n0 = len(V); Nn = np.vstack([N, np.zeros((len(Vn) - n0, 3))])
+    Nv = OK.normale(Vn, np.vstack([Fp, Fn])); Nn[n0:] = Nv[n0:]
+    crte = deli_reza(None, meje=True); Vr, Fr = pokrov(Vn, rob, c["rez"], sr, crte if naprava == "racunalnik" else crte[::2])
+    e1 = 0.4; Nr = e(np.c_[np.ones(len(Vr)), -(sr(Vr[:, 1] + e1, Vr[:, 2]) - sr(Vr[:, 1] - e1, Vr[:, 2])) / (2 * e1), -(sr(Vr[:, 1], Vr[:, 2] + e1) - sr(Vr[:, 1], Vr[:, 2] - e1)) / (2 * e1)])
+    K = []
+    for Fk, prip in ((Fn, ""), (Fp, "-p")):
+        d, tk = deli_ploskve(m, Vn[Fk].mean(1), Vn, Fk, sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
+    K.append(dict(V=Vr, N=Nr, F=Fr, del_=deli_reza(Vr[Fr].mean(1)), tk=np.full(len(Fr), "rez", object)))
+    pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
+    for k in K:
+        for x in np.unique(k["del_"].astype(str)): print("  ", x, (k["del_"] == x).sum(), sorted(set(k["tk"][k["del_"] == x])))
+
+
+if __name__ == "__main__": main(sys.argv[1], sys.argv[2])
