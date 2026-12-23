@@ -53,3 +53,25 @@ test("AUDIT-301: 1e-3 m → mm in kopirani »1 · 10^-9 m« se pretvorita", () =
   ])
     assert.deepEqual(vrednost(s), { v, u }, s);
 });
+
+test("AUDIT-274: Vadnica sprejme odgovor z nedeljivim, ozkim ali tankim presledkom med tisočicami (pregled #1659)", async () => {
+  const { checkAnswer, parseNumberWithUnit } =
+    await import("../../server/practice/check.js");
+  for (const sp of [" ", "\u00a0", "\u202f", "\u2009"]) {
+    assert.equal(
+      parseNumberWithUnit(`12${sp}345`).value,
+      12345,
+      JSON.stringify(sp),
+    );
+    assert.equal(
+      parseNumberWithUnit(`1${sp}000,5 m`).value,
+      1000.5,
+      JSON.stringify(sp),
+    );
+    assert.equal(
+      checkAnswer({ type: "number", value: 12345 }, `12${sp}345`).kind,
+      "correct",
+      JSON.stringify(sp),
+    );
+  }
+});
