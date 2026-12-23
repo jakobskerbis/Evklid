@@ -228,7 +228,7 @@ Napaka za faktor $2$ te pusti v istem ali kvečjemu v sosednjem nadstropju. Napa
 ~ Navzdol zaokrožena vsota je spodnja meja. Pri vsakem izdelku lahko manjka skoraj pol evra, zato je prava vsota lahko tudi več kot $20$ €.
 + Prava vsota je vsaj $16{,}50$ €, ali je denarja dovolj, pa še ne ve.
 - Denarja je zagotovo premalo.
-~ Za ta sklep bi morala spodnja meja preseči $20$ €. $16{,}50$ € je pod mejo.
+~ Za ta sklep bi morala spodnja meja preseči $20$ €. Spodnja meja $16{,}50$ € pa je manjša od $20$ €.
 > Zaokroževanje navzdol da spodnjo mejo. Za odločitev »dovolj« Tina potrebuje zgornjo mejo, torej vse cene navzgor.
 
 ? Luka oceni, koliko tehta $1000$ € v kovancih po 10 centov, če en kovanec tehta približno $4$ g. Korak 1: $1000$ € je $10\,000$ kovancev. Korak 2: $10\,000 \cdot 4\,\text{g} = 40\,000\,\text{g}$. Korak 3: $40\,000\,\text{g} = 400\,\text{kg}$. Kateri korak je napačen?

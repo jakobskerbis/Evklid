@@ -43,7 +43,7 @@ Vse štiri ležijo med $2$ in $8$. Vrstni red od leve je $H$, $G$, $A$, $K$.
 | $1$ in $9$ | $1{,}8$ | $3$ | $5$ |
 | $4$ in $4$ | $4$ | $4$ | $4$ |
 
-V vsaki vrstici velja $H \le G \le A$. Pri enaki vsoti je razlika $A - G$ tem večja, čim bolj sta števili narazen. Pri enakih številih se vse sredine zlijejo v eno.
+V vsaki vrstici velja $H \le G \le A$. Pri enakih številih se vse sredine zlijejo v eno.
 
 :::premisli
 Para $2$ in $8$ ter $1$ in $9$ imata enako aritmetično sredino $5$, geometrijsko pa $4$ in $3$. Kateri par števil z vsoto $10$ ima največjo geometrijsko sredino in kolikšna je?
@@ -214,7 +214,7 @@ Obrnemo neenakost (obe strani sta pozitivni): $\frac1x + \frac1y \ge 4$. Enakost
 - Na polkrogu nad $a + b$: $A$ je polmer, $G$ višina v točki delitve, $H$ njena projekcija na polmer.
 - AM-GM za $n$ pozitivnih števil: $\frac{a_1 + \dots + a_n}{n} \ge \sqrt[n]{a_1 \cdots a_n}$, enakost pri enakih členih.
 - Stalen produkt: vsota je najmanjša pri enakih členih. Stalna vsota: produkt je največji pri enakih členih.
-- Najmanjša ali največja vrednost obstaja le, če enakost lahko nastopi v dovoljenem območju.
+- Meja iz neenakosti je najmanjša ali največja vrednost le, če enakost res nastopi v dovoljenem območju.
 - Pri tonih je sredina po višini geometrijska sredina frekvenc.
 
 ## Drugače: Z analogijo

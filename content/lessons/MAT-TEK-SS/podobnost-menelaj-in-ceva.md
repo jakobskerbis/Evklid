@@ -177,7 +177,7 @@ $\frac{BD}{DC} = \frac{2}{3}$. $E$ in $F$ sta na stranicah, zato je $D$ na podal
 
 ## Pogoste napake
 
-- **Razmerja niso v krogu.** Zapis $\frac{BD}{DC} \cdot \frac{EA}{CE} \cdot \frac{AF}{FB}$ se zdi enakovreden, saj so »vse tri stranice notri«. Toda en ulomek je obrnjen, zato zmnožek v splošnem ni več $1$ (razen če je $CE = EA$). Vedno obhodi trikotnik: oglišče, točka, oglišče, točka …
+- **Razmerja niso v krogu.** Zapis $\frac{BD}{DC} \cdot \frac{EA}{CE} \cdot \frac{AF}{FB}$ se zdi enakovreden, saj so »vse tri stranice notri«. Toda en ulomek je obrnjen, zato zmnožek ni več $1$, razen če je $CE = EA$. Vedno obhodi trikotnik: oglišče, točka, oglišče, točka …
 - **Del proti celoti.** Namesto $\frac{BD}{DC}$ dijak vzame $\frac{BD}{BC}$, ker je dolžina $BC$ podana. Izreka pa govorita o delih. V vsakem ulomku sta razdalji od iste točke do obeh krajišč njene stranice.
 - **Zamenjava izrekov.** Ceva je za tri premice iz oglišč skozi isto točko, Menelaj za tri točke na eni premici. Pri Menelaju je vedno ena ali tri točke na podaljških. Kdor pri Menelaju postavi vse točke na stranice, dobi nemogočo sliko.
 - **Ploščina z linearnim merilom.** Pri merilu $1 : 50\,000$ je $1\,\mathrm{cm}^2$ v naravi $0{,}25\,\mathrm{km}^2$, ne $0{,}5\,\mathrm{km}^2$. Ploščine podobnih likov so v razmerju $k^2$.

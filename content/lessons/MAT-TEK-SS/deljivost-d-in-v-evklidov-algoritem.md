@@ -170,7 +170,7 @@ $3(5n + 3) - 5(3n + 2) = 15n + 9 - 15n - 10 = -1$. Torej $d \mid -1$, zato je $d
 - **D je zadnji ostanek ali zadnji količnik.** Pri $147 = 7 \cdot 21 + 0$ nekdo zapiše $D = 0$ ali $D = 7$. Ostanek $0$ samo pove, da se je algoritem končal. $D$ je zadnji **neničelni** ostanek, tukaj $21$.
 - **Bézoutova koeficienta sta enolična in pozitivna.** Iz $7 \cdot (-5) + 12 \cdot 3 = 1$ dobimo neskončno parov: $x$ povečamo za $12$, $y$ zmanjšamo za $7$. Pri naravnih $a$ in $b$ je vsaj en koeficient negativen ali $0$, sicer bi bilo $ax + by \geq a + b > D(a, b)$.
 - **»Če $d \mid ab$, potem $d \mid a$ ali $d \mid b$.«** Med števili $d > 1$ to vedno velja le za praštevila. Protiprimer: $6 \mid 4 \cdot 9$, a $6 \nmid 4$ in $6 \nmid 9$. Pravilno: Evklidova lema zahteva $D(d, a) = 1$.
-- **$D \cdot v = $ produkt tudi za tri števila.** Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. Zveza velja le za dve števili.
+- **$D \cdot v = $ produkt tudi za tri števila.** Za $2$, $4$, $6$ je $D = 2$ in $v = 12$, torej $D \cdot v = 24$, produkt pa je $48$. V splošnem velja zveza le za dve števili.
 - **Enačba $ax + by = c$ ima vedno cele rešitve.** Pri $6x + 9y = 10$ je leva stran vedno deljiva s $3$, desna pa ne. Najprej preveri, ali $D(a, b) \mid c$.
 
 ## Povzetek

@@ -77,7 +77,7 @@ Postopek:
 :::premisli
 Zakaj mora imeti prvi lok središče prav v vrhu $V$?
 ---
-Tako sta $A$ in $B$ enako oddaljeni od $V$, točka $S$ pa je enako oddaljena od $A$ in $B$. Če list prepogneš po poltraku $VS$, se $A$ pokrije z $B$ in krak s krakom, zato sta dela kota enaka. Z lokom drugje bi bili $|VA|$ in $|VB|$ praviloma različni in $VS$ kota ne bi razpolovil.
+Tako sta $A$ in $B$ enako oddaljeni od $V$, točka $S$ pa je enako oddaljena od $A$ in $B$. Če list prepogneš po poltraku $VS$, se $A$ pokrije z $B$ in krak s krakom, zato sta dela kota enaka. Z lokom drugje bi bili $|VA|$ in $|VB|$ običajno različni in $VS$ kota ne bi razpolovil.
 :::
 
 | Kot $\alpha$ | $80^\circ$ | $90^\circ$ | $120^\circ$ |
