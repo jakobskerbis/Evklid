@@ -5,19 +5,21 @@ import { currentLang, t } from "./i18n-osnova.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-// Prevod pod slovenskim besedilom; v slovenščini nič.
-const prevod = (besedilo) => (currentLang() === "sl" ? "" : `<small class="muted soglasje-prevod"><b>${esc(t("consent.note"))}</b> ${esc(besedilo)}</small>`);
+// Prevod pod slovenskim besedilom; v slovenščini nič. dir="auto": v arabščini se pokaže angleški prevod.
+const prevod = (besedilo) => (currentLang() === "sl" ? "" : `<small class="muted soglasje-prevod" dir="auto"><b>${esc(t("consent.note"))}</b> ${esc(besedilo)}</small>`);
+const OBVESTILO = "Obvestilo o varstvu osebnih podatkov";
+const povezava = (ime) => `<a href="/zasebnost.html" target="_blank">${ime}</a>`;
 
-/** Izbira »Za koga je profil?«; povabljen: povabilo za otroka je vnaprej izbralo prvo možnost. */
-export const zaKogaHtml = (povabljen) => `
+/** Izbira »Za koga je profil?«; povabljen: povabilo za otroka je vnaprej izbralo prvo možnost; starost: od kdaj soglaša sam. */
+export const zaKogaHtml = (povabljen, starost) => `
       <fieldset class="whose-field">
         <legend>${esc(t("child.who"))}</legend>
         <label class="check"><input type="radio" name="whose" value="child"${povabljen ? " checked" : ""} required> <span>${esc(t("child.forChild"))}</span></label>
-        <label class="check"><input type="radio" name="whose" value="self"> <span>${esc(t("child.forSelf"))}</span></label>
+        <label class="check"><input type="radio" name="whose" value="self"> <span>${esc(t("child.forSelf", { age: starost || 15 }))}</span></label>
       </fieldset>`;
 
-/** Soglasje za lasten profil (self) in za otroka; bindChildForm pokaže pravo. besediloOtrok: CONSENT_TEXT s strežnika. */
-export const soglasjeHtml = (self, besediloOtrok) => `<label class="check"><input type="checkbox" name="consent" required>
-        <span class="consent-self"${self ? "" : " hidden"}><span lang="sl">Profil je moj. Prebral(a) sem <a href="/zasebnost.html" target="_blank">obvestilo o varstvu podatkov</a> in soglašam z obdelavo svojih podatkov (ime ali vzdevek, letnica rojstva, nastavitve, pogovori z AI inštruktorjem, fotografije nalog in napredek) za namen učenja.</span>${prevod(t("consent.self"))}</span>
-        <span class="consent-child"${self ? " hidden" : ""}><span lang="sl">${esc(besediloOtrok)} <a href="/zasebnost.html" target="_blank">Obvestilo o varstvu podatkov</a>.</span>${prevod(t("consent.child"))}</span>
+/** Soglasje za lasten profil (self) in za otroka; bindChildForm pokaže pravo. acc: besedili s strežnika (GET /api/account). */
+export const soglasjeHtml = (self, acc) => `<label class="check"><input type="checkbox" name="consent" required>
+        <span class="consent-self"${self ? "" : " hidden"}><span lang="sl" dir="ltr">${esc(acc.consent_self).replace(OBVESTILO, povezava(OBVESTILO))}</span>${prevod(t("consent.self"))}</span>
+        <span class="consent-child"${self ? " hidden" : ""}><span lang="sl" dir="ltr">${esc(acc.consent_text)} ${povezava("Obvestilo o varstvu podatkov")}.</span>${prevod(t("consent.child"))}</span>
 </label>`;

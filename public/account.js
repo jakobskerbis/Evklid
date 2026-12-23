@@ -1291,14 +1291,14 @@ export async function odpriPotrditev(btn) {
 
 // password: geslo profila samo za drugi in nadaljnje profile (en profil ga ne potrebuje, j 2026-10-30);
 // others: obstoječi profili brez gesla, ki ga z drugim profilom dobijo tudi sami.
-function childForm(consentText, programs = [], password = true, others = []) {
+function childForm(acc, programs = [], password = true, others = []) {
   const y = new Date().getFullYear();
   const years = Array.from({ length: 60 }, (_, i) => y - 6 - i);
   // Mladoletni imetnik računa ustvari samo svoj profil (letnica iz datuma rojstva ob registraciji).
   const self = !!status?.parent?.minor;
   const invited = store.get("evklid_invite_name") || "";
   // Polnoletni imetnik izbere: profil za otroka (soglasje starša) ali zase (dijak/študent, dovolj star za lastno soglasje).
-  const choice = self ? "" : zaKogaHtml(invited);
+  const choice = self ? "" : zaKogaHtml(invited, acc.consent_age);
   return `
     <form method="post" id="child-form" class="card form${self ? " self-profile" : ""}">${choice}
       <label>${esc(t(self ? "child.yourName" : "onb.name"))} <input name="name" maxlength="40" required placeholder="${esc(t("onb.namePh"))}" value="${esc(invited)}"></label>
@@ -1319,7 +1319,7 @@ function childForm(consentText, programs = [], password = true, others = []) {
       ${status?.parent?.guest || !password ? "" : `<label>${esc(t("lock.password"))} <input type="password" name="profile_password" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>
       ${others.map((o) => `<label>${esc(t("lock.passwordFor", { name: o.name }))} <input type="password" name="other_pw_${o.id}" data-other="${o.id}" minlength="${PROFILE_PW_MIN}" maxlength="200" autocomplete="new-password" required></label>`).join("")}
       <small class="muted">${esc(t("lock.hint"))}</small>`}
-      ${soglasjeHtml(self, consentText)}
+      ${soglasjeHtml(self, acc)}
       <p class="form-error" hidden></p>
       <button class="primary" type="submit">${esc(t("child.create"))}</button>
     </form>`;
@@ -1358,7 +1358,7 @@ function bindChildForm(after, root = $("#view-auth")) {
   };
   f.name.addEventListener("input", () => delete f.name.dataset.auto);
   fillName(isSelf());
-  f.querySelectorAll('input[name="whose"]').forEach((r) => r.addEventListener("change", sync));
+  f.querySelectorAll('input[name="whose"]').forEach((r) => r.addEventListener("change", () => ((f.consent.checked = false), sync()))); // druga izjava: potrdi se znova
   // Pri fakulteti je profil najpogosteje študentov lasten.
   const toggle = (_, track) => {
     if (fixedSelf || !f.whose) return;
@@ -1404,9 +1404,9 @@ async function renderAddChild() {
   shell(`
     <h1>${esc(t("child.create"))}</h1>
     ${obvestilo.html()}
-    <p class="muted">${esc(t("child.intro"))} ${esc(t("child.under15"))}</p>
+    <p class="muted">${esc(t("child.intro"))} ${esc(t("child.under15", { age: acc.consent_age || 15 }))}</p>
     ${status?.parent && !status.parent.verified && !status.parent.guest ? `<p class="muted">${esc(t("verify.laterNote"))}${status.parent.minor ? "" : ` ${esc(t("verify.laterNoteChild"))}`}</p>` : ""}
-    ${childForm(acc.consent_text, programs, acc.children?.length > 0)}
+    ${childForm(acc, programs, acc.children?.length > 0)}
     <p class="auth-links"><a href="#" id="add-child-logout">${esc(t("pm.logout"))}</a></p>`);
   $("#add-child-logout").addEventListener("click", (e) => (e.preventDefault(), logout()));
   bindChildForm(status?.pilot_pending ? () => potrdiAliNaprej() : continueFlow);

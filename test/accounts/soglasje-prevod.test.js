@@ -40,8 +40,10 @@ test("360 × 740: slovensko soglasje s prevodom pod njim v vseh živih jezikih, 
       await p.evaluate((x) => localStorage.setItem("evklid.lang", x), l);
       await p.goto(base + "/");
       await p.waitForSelector("#child-form");
-      for (const [kdo, izvirnik] of [["child", CONSENT_TEXT], ["self", "Profil je moj."]]) {
+      for (const [kdo, izvirnik] of [["child", CONSENT_TEXT], ["self", SELF_CONSENT_TEXT]]) {
         await p.locator(`#child-form input[name="whose"][value="${kdo}"]`).check();
+        assert.equal(await p.locator('#child-form [name="consent"]').isChecked(), false, "druga izjava se potrdi znova");
+        await p.locator('#child-form [name="consent"]').check();
         const s = p.locator(`#child-form .consent-${kdo}`);
         assert.ok((await s.locator('[lang="sl"]').innerText()).startsWith(izvirnik), `${l} ${kdo}: slovensko besedilo`);
         const prevod = s.locator(".soglasje-prevod");
@@ -50,6 +52,12 @@ test("360 × 740: slovensko soglasje s prevodom pod njim v vseh živih jezikih, 
       }
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${l}: nič vstran`);
     }
+    // Meja za lastno soglasje je tista iz države računa (server/accounts/age.js), ne vedno 15.
+    store.db.exec("UPDATE parents SET country = 'HR'");
+    await p.goto(base + "/");
+    await p.waitForSelector("#child-form");
+    assert.match(await p.locator("#child-form .whose-field").innerText(), /legalább 16 éves/);
+    store.db.exec("UPDATE parents SET country = 'SI'");
     const r = await p.evaluate(() => fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Ana", self: true, consent: true }) }).then((x) => x.status));
     assert.equal(r, 201);
     assert.equal(store.db.prepare("SELECT text FROM consents").get().text, SELF_CONSENT_TEXT);
