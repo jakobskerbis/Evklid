@@ -79,6 +79,9 @@ test("AUDIT-303: tangenta in stacionarna točka zunaj definicijskega območja dv
 
 test("AUDIT-303: odgovor z dvojnim ulomkom skrije luknjo, zato ni potrjen", () => {
   assert.equal(jedro("Odvajaj f(x) = x^2.", "f'(x) = 2/(1/x)"), null);
+  assert.equal(jedro("Odvajaj f(x) = x^2.", "f'(x) = 2x*x^0"), null);
+  assert.equal(jedro("Zapiši enačbo tangente na graf funkcije f(x) = x^2 v točki z absciso 1.", "y = 2/(1/x) - 1"), null);
+  assert.equal(jedro("Zapiši enačbo tangente na graf funkcije f(x) = x^2 v točki z absciso 1.", "y = 2x - 1"), "pravilno");
   assert.equal(jedro("Odvajaj f(x) = x^2.", "f'(x) = 2x"), "pravilno");
   assert.equal(jedro("Odvajaj f(x) = 1/x.", "f'(x) = -1/x^2"), "pravilno");
   assert.equal(jedro("Odvajaj f(x) = 1/x.", "f'(x) = -x^(-2)"), "pravilno");

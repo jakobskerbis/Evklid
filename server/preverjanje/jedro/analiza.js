@@ -6,7 +6,7 @@
 //   - določeni integral polinoma: točna vrednost.
 // Naloga: »Odvajaj f(x) = …«, »Zapiši enačbo tangente na graf f(x) = … v točki x0 = …«, »∫ (…) dx«,
 // »∫_0^2 (…) dx«. Funkcije (sin, ln, e^x, koreni): napaka (brez sodbe), to presodi SymPy.
-import { Q, NIC, qsub, qmul, qdiv, R, jeRac, sjeEnak } from "./stevila.js";
+import { Q, NIC, qsub, qmul, qdiv, qzero, R, jeRac, sjeEnak } from "./stevila.js";
 import { pocisti, psub, pmul, pvred, rf, rfvred, nicle, stopnja } from "./polinomi.js";
 import { zetoni, razcleni } from "./zapis.js";
 import { vRf, pogoji, vObmocju } from "./resi.js";
@@ -22,11 +22,12 @@ export const LEAN_ANALIZA = Object.freeze({
 
 const drevo = (s, x = "x") => razcleni(zetoni(String(s).replace(/·/g, "*")), [x]);
 const izraz = (s, x = "x") => vRf(drevo(s, x), x);
-// zapis odgovora z deljenjem v imenovalcu (»2/(1/x)«) se okrajša in skrije luknjo: brez sodbe
+// zapis odgovora z deljenjem v imenovalcu (»2/(1/x)«) ali z x^0 se okrajša in skrije luknjo: brez sodbe
 const deliZX = (n) => (n.t === "op" && ((n.op === "div" && imaX(n.b)) || (n.op === "pow" && n.b.t === "neg" && imaX(n.a)))) || otroci(n).some(deliZX);
 const imaX = (n) => n.t === "var" || otroci(n).some(imaX);
 const otroci = (n) => [n.a, n.b, ...(n.args || [])].filter((u) => u && typeof u === "object");
-const skriteLuknje = (n) => (n.t === "op" && ((n.op === "div" && deliZX(n.b)) || (n.op === "pow" && n.b.t === "neg" && deliZX(n.a)))) || otroci(n).some(skriteLuknje);
+const nic = (n) => n.t === "num" && qzero(n.q);
+const skriteLuknje = (n) => (n.t === "op" && ((n.op === "pow" && nic(n.b) && imaX(n.a)) || (n.op === "div" && deliZX(n.b)) || (n.op === "pow" && n.b.t === "neg" && deliZX(n.a)))) || otroci(n).some(skriteLuknje);
 function izrazOdgovora(s) {
   const n = drevo(s);
   if (skriteLuknje(n)) throw Error("zapis odgovora skrije definicijsko območje");
@@ -116,7 +117,7 @@ export function primerjajAnalizo(besedilo, odgovor) {
       // y = k(x − x0) + y0 → kot racionalna funkcija
       const m = /^y\s*=\s*(.+)$/.exec(o);
       if (!m) throw Error("odgovor");
-      const t = izraz(m[1].replace(/(\d),(\d)/g, "$1.$2"));
+      const t = izrazOdgovora(m[1].replace(/(\d),(\d)/g, "$1.$2"));
       // tangenta je premica: odgovor brez imenovalca z x
       if (stopnja(t.d) > 0) throw Error("odgovor ni premica");
       if (!jeRac(y0) || !jeRac(k)) throw Error("iracionalno");
