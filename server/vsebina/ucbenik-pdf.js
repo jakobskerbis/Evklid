@@ -50,6 +50,8 @@ export const PDF_CSS = `
   /* Naslov v dveh vrsticah: brez tega Chromium v zaznamku PDF izpusti presledek na prelomu (»skupnivečkratnik«). */
   .lesson h2, .lesson h3, .lesson h4, .part h1, .cover h1 { white-space: pre-wrap; }
   .lesson h3, .lesson h4, .toc-part, .formula-label, .think-label, .key summary { break-after: avoid; }
+  /* Daljši naslov naloge v dveh vrsticah se ne sme prelomiti čez stran (vmes bi prišla noga; AUDIT-304). */
+  .lesson h3 { break-inside: avoid; }
   /* Neprelomljivi ostanejo majhni kosi (formula, vrstica tabele, skica, vprašanje z možnostmi). Dolgi bloki (razdelek,
      »Razloži drugače«, alineja, rešitve) se smejo prelomiti; okvir ali tabelo, višjo od tretjine strani, skripta
      označi z .dolg (sicer bi pred njim ostala velika praznina). */
