@@ -88,6 +88,7 @@ details .card { margin-top: 8px; }
 .lock-others button { overflow-wrap: anywhere; }
 .lock-logout { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .profile-pw { margin-top: 10px; }
+.profile-pw[open] { margin-bottom: 18px; }
 .warn { background: #fff4d6; color: #6b4e00; padding: 8px 10px; border-radius: 10px; font-size: 0.92rem; }
 .dark .warn { background: #3a3014; color: #f3d98a; }
 /* Potrditev e-naslova v drugem brskalniku: »Težave?« odpre zaščito računa (pregled uvoda 15. 11. 2026). */
@@ -98,6 +99,7 @@ details .card { margin-top: 8px; }
 /* Zaklenjen »Pošlji znova« (60 s) mora biti videti zaklenjen, ne le ne odzivati se (pregled 3, #745). */
 #verify-resend:disabled { opacity: 0.55; cursor: default; }
 .whose-field { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.soglasje-prevod { display: block; margin-top: 8px; font-size: 0.88em; line-height: 1.45; } /* prevod soglasja pod slovenskim besedilom (UX-117) */
 .whose-field legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
 /* Uporaba brez registracije */
 .guest-login { margin-top: 14px; }

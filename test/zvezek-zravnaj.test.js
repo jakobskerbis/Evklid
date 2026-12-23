@@ -230,3 +230,16 @@ test("neskončna tabla: zravnava pripne na črte čez ves obseg (negativni y, br
       if (predloga === "crte" || y !== 47) assert.notEqual(Math.round(dno(s.nove)[0]), pricakovano[predloga][y], `stran ${predloga} ${y}`);
     }
 });
+
+test("AUDIT-305: zravnava na zadnji črti strani ne potisne repka črke čez spodnji rob", () => {
+  // črtana A4 (H 1120): osnovnica 1096, ena črka z repkom do 1116; brez varovala bi šla na črto 1108 (repek do 1128)
+  for (const [osn, rep] of [[1096, 20], [1096, 10], [1100, 10], [976, 10]]) {
+    const poteze = Array.from({ length: 8 }, (_, i) => {
+      const e = i === 3 ? rep : 0;
+      return { o: "pero", b: "crna", d: 1, w: 3, pts: Array.from({ length: 9 }, (_, k) => [40 + 28 * i + 2.5 * k, osn + e - (18 + e) * Math.abs(Math.cos((Math.PI * k) / 8)), 0.5]) };
+    });
+    const r = zravnajRokopis(poteze, { predloga: "crte", H: 1120 });
+    const dno = Math.max(...r.nove.flatMap((s) => s.pts.map((p) => p[1])));
+    assert.ok(dno <= 1120, `osnovnica ${osn}, repek ${rep}: dno ${dno} na strani`);
+  }
+});

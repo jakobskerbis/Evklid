@@ -1,5 +1,6 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
+import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -459,11 +460,13 @@ function exactByFactors(L, R, scope, v, val) {
 // ---------- numerične rešitve ----------
 
 /** Točke na [a, b], kjer f spremeni predznak, ima ničlo ali se začne/konča definicijsko območje. */
-function criticalPoints(f, a, b, n = SAMPLES) {
+function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
   const pts = [];
   const add = (x) => {
     x = clean(x);
-    if (!pts.some((p) => near(p, x, 1e-8))) pts.push(x);
+    const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
+    if (q === undefined) pts.push(x);
+    return q ?? x;
   };
   const h = (b - a) / n;
   const val = (x) => {
@@ -508,20 +511,13 @@ function criticalPoints(f, a, b, n = SAMPLES) {
         else hi = m;
       }
       add((lo + hi) / 2);
-    } else if (!full && Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1) && Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1)) {
-      // morda dotikališče (dvojna ničla)
-      let lo = x0 - h;
-      let hi = x1;
-      const g = (x) => Math.abs(val(x));
-      for (let k = 0; k < 120; k++) {
-        const m1 = lo + (hi - lo) / 3;
-        const m2 = hi - (hi - lo) / 3;
-        if (g(m1) < g(m2)) hi = m2;
-        else lo = m1;
-      }
-      const r = (lo + hi) / 2;
-      if (g(r) < 1e-10) add(r);
+    } else if (!full) {
+      const r = dotik(val, x0, x1, h, ym, y0, y1); // morda dotikališče (dvojna ničla)
+      if (r !== null) add(r);
     }
+    // sodi pol (AUDIT-271), le za neenačbe (poles je seznam); tudi kadar je ob njem ničla (1/x² > 10⁴)
+    const p = poles && !full ? sodiPol(val, x0, x1, h, ym, y0, y1) : null;
+    if (p !== null) poles.push(add(p.x)), p.nicle.forEach(add);
     ym = y0;
     x0 = x1;
     y0 = y1;
@@ -988,6 +984,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
   const LO = period ? 0 : -Infinity;
   const HI = period || Infinity;
   let pts = [];
+  const poles = []; // sodi poli (AUDIT-271): 1/x² > 4 se pri 0 ne spremeni predznak, a 0 ni rešitev
   // ničle polinomov (polyRootsOf: točno ali po faktorjih): v njih je razlika strani 0, drugih točk ne dodajamo
   const zeros = pairs.map(() => []);
   for (const [i, F] of Fs.entries()) {
@@ -1002,9 +999,9 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       for (const [re, im] of polyRoots(poly)) {
         if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) pts.push(clean(re));
       }
-    if (period) pts.push(...criticalPoints(F, 0, period, 6000));
+    if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
     else {
-      const near0 = criticalPoints(F, -RANGE, RANGE);
+      const near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }
@@ -1020,7 +1017,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return y === 0 || typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || Math.sign(a) !== Math.sign(b);
     });
   pts = pts
-    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x))
+    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
     .filter((x) => x > LO && x < HI && !(period && near(x, HI, 1e-9)))
     .sort((a, b) => a - b)
     .filter((x, i, a) => i === 0 || (exactAll ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
@@ -1031,7 +1028,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return pairs.every(([L, R], i) => {
         const a = L(x);
         const b = R(x);
-        if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b)) return false;
+        if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || (point && poles.includes(x))) return false;
         let d = a - b;
         if (point && zeros[i].includes(x)) d = 0;
         else if (point) {
@@ -1046,12 +1043,12 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
     }
   };
   // odseki: [LO], (LO, p0), {p0}, (p0, p1), … , (pk, HI)
+  const def = (x) => pairs.every(([L, R]) => definirana(L, x) && definirana(R, x));
   const ends = [LO, ...pts, HI];
-  const mid = (a, b) => (a === -Infinity ? (b === Infinity ? 0 : b - Math.max(1, Math.abs(b))) : b === Infinity ? a + Math.max(1, Math.abs(a)) : (a + b) / 2);
   const segs = [];
   if (period) segs.push({ point: LO, ok: test(LO, true) });
   for (let i = 0; i + 1 < ends.length; i++) {
-    segs.push({ lo: ends[i], hi: ends[i + 1], ok: test(mid(ends[i], ends[i + 1]), false) });
+    segs.push(...odseki(test, ends[i], ends[i + 1], def));
     if (i + 2 < ends.length) segs.push({ point: ends[i + 1], ok: test(ends[i + 1], true) });
   }
   // združimo v intervale

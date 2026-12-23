@@ -107,7 +107,8 @@ const THOUSANDS_DOT = /(?<![\d.,])[1-9]\d{0,2}(?:\.\d{3})+(?![\d,.])/;
 export function value(part) {
   const s = String(part).trim();
   // »1 1/2«, »1\frac{1}{2}« (po TeX »1((1)/(2))«, mešano število ali 1 · ½?) in »12 34«: nejasno, preden prep iz »1 1/2« naredi »1 (1/2)«
-  if (!s || digitGap(joinThousands(s)) || /\d\s*(?:\\[dt]?frac|\(\([^()]*\)\/\([^()]*\)\))/.test(s) || THOUSANDS_DOT.test(joinThousands(s))) return null;
+  // Vsote, produkta in integrala (»∑«) koda ne sodi.
+  if (!s || /[∑∏∫]/.test(s) || digitGap(joinThousands(s)) || /\d\s*(?:\\[dt]?frac|\(\([^()]*\)\/\([^()]*\)\))/.test(s) || THOUSANDS_DOT.test(joinThousands(s))) return null;
   try {
     const t = calcText(prep(s));
     if (t.includes(",")) return null; // »1, 2«: dve števili, ne eno

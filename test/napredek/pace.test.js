@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { beriDolzina, nextChunk, chunkDelay, createPacer, PACES } from "../../public/pace.js";
+import { beriDolzina, nextChunk, chunkDelay, createPacer, hitrostIzpisa, PACES } from "../../public/pace.js";
 
 function reveal(text) {
   const out = [];
@@ -74,4 +74,14 @@ test("UX-122: zapis formule ne ustavi izpisa; formula čaka največ sekundo", ()
   for (const pace of Object.values(PACES).filter((x) => x.cps)) {
     assert.ok(chunkDelay(pace, beriDolzina(dolga, pace.cps), "") <= 1100, `${pace.cps} znakov/s`);
   }
+});
+
+test("UX-122: brez lastne izbire je srednja šola in faks »Srednje«, osnovna šola in neznana stopnja »Počasi« (j 23. 12. 2026)", () => {
+  const p = (educational_track) => ({ settings: { educational_track } });
+  assert.equal(hitrostIzpisa(null, p("OSNOVNA_SOLA")), "pocasi");
+  assert.equal(hitrostIzpisa(null, p("SREDNJA_SOLA")), "srednje");
+  assert.equal(hitrostIzpisa(null, p("UNIVERZA")), "srednje");
+  assert.equal(hitrostIzpisa(null, null), "pocasi");
+  for (const k of Object.keys(PACES)) for (const t of ["OSNOVNA_SOLA", "SREDNJA_SOLA"]) assert.equal(hitrostIzpisa(k, p(t)), k, "lastna izbira ostane");
+  assert.equal(hitrostIzpisa("toString", p("SREDNJA_SOLA")), "srednje", "neznan zapis na napravi");
 });
