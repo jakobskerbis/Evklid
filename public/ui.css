@@ -774,7 +774,9 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
 .style-txt { display: flex; flex-direction: column; line-height: 1.25; }
 .style-txt b { font-size: 1.02rem; }
 .style-txt small { color: var(--muted); font-weight: 500; }
-@media (max-width: 560px) {
+/* Po širini stolpca nastavitev, ne zaslona: na ležečem telefonu in pokončni tablici je stolpec ožji kot na telefonu. */
+#view-settings .set-col { container-type: inline-size; }
+@container (max-width: 440px) {
   .style-cards { gap: 8px; }
   .style-card { flex-direction: column; align-items: flex-start !important; gap: 8px; padding: 10px 12px !important; }
   .style-sw i { width: 16px; height: 14px; }
@@ -782,6 +784,8 @@ html.lite[data-era] .chat-view .sidebar::before { display: none; }
   .style-sw i:last-child { border-radius: 0 6px 6px 0; }
   .style-txt b { font-size: 0.98rem; }
   .style-txt small { font-size: 0.78rem; line-height: 1.3; }
+  .set-col .seg > button { padding: 8px 10px !important; }
+  .set-col .seg > button svg.i { display: none; }
 }
 
 /* ---------- Klikljive formule (public/formula-info.js) ---------- */

@@ -562,7 +562,7 @@ const api = (url, opts = {}) => {
   if (!get && !opts.ohrani) sprememba();
   const w = get && apiWarm.take(url);
   const skupen = w ? w.catch(() => api(url, opts)) : get && apiInFlight.get(url)?.then(kopija);
-  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno())); // »Poskusi znova« vpraša na novo
+  if (skupen) return vRoku(skupen, opts.rok, () => (apiInFlight.delete(url), prepozno()), () => serverUpdating); // »Poskusi znova« vpraša na novo
   const p = (async () => {
     const id = ++apiSeq;
     if (!opts.ozadje) apiOpen.add(id); // klic v ozadju (paket za vaje brez povezave) ne zadrži konca zagona

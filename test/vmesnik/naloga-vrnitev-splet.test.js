@@ -35,14 +35,15 @@ async function doNaloge(p, zVpisom = true) {
   for (let i = 0; i < 5 && (await p.locator("#p-skip").count()); i++) {
     const prej = await naloga(p);
     await dom(p, "#p-skip");
-    await p.waitForFunction((n) => document.querySelector(".pretest-result") || Number(document.querySelector("#practice .card.task")?.dataset.taskId) !== n, prej);
+    await p.waitForFunction((n) => document.querySelector("#pt-practice") || (document.querySelector("#p-skip") && Number(document.querySelector("#practice .card.task").dataset.taskId) !== n), prej);
   }
+  await p.waitForSelector("#pt-practice", { state: "attached" });
   await dom(p, "#pt-practice");
   for (let i = 0; i < 12; i++) {
     await p.waitForSelector("#practice :is(#ex-next, #answer, .choice)", { state: "attached" });
     if (await p.locator(zVpisom ? "#answer" : ".choice").count()) return;
     const prej = await p.evaluate(() => document.querySelector("#practice").innerHTML);
-    await dom(p, (await p.locator("#ex-next").count()) ? "#ex-next" : "#t-practice");
+    await p.evaluate(() => (document.querySelector("#ex-next") || document.querySelector("#t-practice")).click());
     await p.waitForFunction((h) => document.querySelector("#practice").innerHTML !== h, prej);
   }
   assert.fail("ni naloge z vpisom");
@@ -109,14 +110,26 @@ test("klepet in lekcija iz naloge: ← in Nazaj vrneta na isto nalogo z vnosom i
     await p.waitForSelector("#view-uci:not([hidden]) .tb-main :is(#tb-ask, #tb-ask-topic, [data-step])", { state: "attached" });
     for (let i = 0; i < 40 && !(await p.locator("#tb-ask, #tb-ask-topic").count()); i++) await dom(p, "#tb-next");
     const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
-    await p.evaluate(() => (document.querySelector("#view-textbook").scrollTop = 1e6));
+    await p.waitForFunction(() => ((document.querySelector("#view-textbook").scrollTop = 1e6), document.querySelector("#view-textbook").scrollTop > 50));
     const prej = await vrh();
     assert.ok(prej > 50, `lekcija se pomika (${prej})`);
-    await p.evaluate(() => document.querySelector("#tb-ask, #tb-ask-topic").click());
-    await p.waitForSelector("#view-chat:not([hidden]) #chat-return:not([hidden])");
-    await dom(p, "#chat-return");
-    await p.waitForSelector("#view-uci:not([hidden]) #view-textbook");
-    assert.ok(Math.abs((await vrh()) - prej) < 5, `isto mesto v lekciji: ${prej} -> ${await vrh()}`);
+    const vrnitev = async (kdaj) => {
+      await p.evaluate(() => document.querySelector("#tb-ask, #tb-ask-topic").click());
+      await p.waitForSelector("#view-chat:not([hidden]) #chat-return:not([hidden])");
+      await dom(p, "#chat-return");
+      await p.waitForSelector("#view-uci:not([hidden]) #view-textbook");
+      await p.waitForFunction((x) => Math.abs(document.querySelector("#view-textbook").scrollTop - x) < 5, prej, { timeout: 5000 }).catch(() => {});
+      assert.ok(Math.abs((await vrh()) - prej) < 5, `isto mesto v lekciji (${kdaj}): ${prej} -> ${await vrh()}`);
+    };
+    await vrnitev("prvič");
+    await vrnitev("drugič, brez pomika vmes");
+    // Lekcija, odprta na novo, se začne na vrhu.
+    await dom(p, "#tb-back");
+    await p.waitForSelector("#view-topic:not([hidden])");
+    await dom(p, "#t-lesson");
+    await p.waitForSelector("#view-uci:not([hidden]) .tb-main :is(#tb-ask, #tb-ask-topic, [data-step])", { state: "attached" });
+    await p.waitForTimeout(400);
+    assert.equal(await vrh(), 0, "nova lekcija na vrhu");
     assert.deepEqual(p.napake, []);
   } finally {
     await ctx.close();

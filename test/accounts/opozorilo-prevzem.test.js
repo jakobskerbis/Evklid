@@ -158,6 +158,7 @@ test("AUDIT-135 brskalnik: »Novo geslo« na nepotrjenem računu opozori in ponu
       await p.goto(`${base}/?reset=${token}`);
       await p.waitForSelector("#reset-loss:not([hidden])");
       await p.fill('input[name="password"]', "novogeslo1");
+      await p.waitForTimeout(1100); // potrdi se šele opozorilo, ki je na zaslonu vsaj sekundo
       await p.tap('#auth-form button[type="submit"]');
       await p.waitForFunction(() => !document.querySelector("#reset-loss"));
       assert.equal(profiles("ana@primer.si"), 0);

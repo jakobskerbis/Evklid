@@ -53,12 +53,14 @@ export function renderReset(token) {
   bindLinks();
   // AUDIT-135: na nepotrjenem računu novo geslo izbriše profile in shranjeno kodo (#747, #819). Zaslon to pove pred
   // shranjevanjem; gumb se glasi »Izbriši in shrani geslo«, »Prekliči« vodi na prijavo in ne spremeni ničesar.
-  let warned = false;
-  const loss = lossOf("/api/auth/reset", token);
+  // Enter ali dotik potrdi izbris šele, ko je opozorilo na zaslonu vsaj sekundo.
+  let warned = 0;
+  const VIDNO_MS = 1000;
+  let loss = lossOf("/api/auth/reset", token);
   const warn = (d) => {
     const box = $("#reset-loss");
     if (!d || !box || warned) return;
-    warned = true;
+    warned = performance.now();
     box.innerHTML = `<p><b>${esc(t("reset.lossTitle"))}</b></p><p>${esc(t("reset.lossSave"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))} ${esc(t("reset.lossKeep"))}</p>`;
     box.hidden = false;
     $('#auth-form button[type="submit"]').textContent = t("reset.saveDelete");
@@ -66,7 +68,7 @@ export function renderReset(token) {
     $("#reset-cancel").hidden = false;
     zaslonZamenjan(); // drugi dotik dvojnega dotika ne potrdi pravkar pokazanega izbrisa
   };
-  loss.then(warn);
+  loss.then(warn, () => {}); // brez odgovora vpraša znova ob oddaji
   $("#reset-cancel").addEventListener("click", () => goAuth("login"));
   $("#auth-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -76,8 +78,9 @@ export function renderReset(token) {
     try {
       // Oddaja pred odgovorom strežnika: najprej opozorilo, shrani šele naslednji klik.
       // Ali je bilo opozorilo na zaslonu ob kliku (odgovor, ki pride med čakanjem, ga pokaže šele zdaj).
-      const videno = warned;
-      const d = await loss;
+      const videno = warned && performance.now() - warned > VIDNO_MS;
+      // Vprašanje o izbrisu ni uspelo: vpraša znova; če spet ne uspe, pokaže napako in ne shrani ničesar.
+      const d = await loss.catch(() => (loss = lossOf("/api/auth/reset", token)));
       if (d && !videno) return busy(f, false), warn(d);
       await api("/api/auth/reset", { method: "POST", body: { token, password: f.password.value } });
       toast(`${t("reset.saved")} ✓`);
