@@ -90,11 +90,11 @@ export async function obrazciGeneratorjev() {
   const out = new Map();
   out.brezObrazca = {};
   for (const g of GENERATORS) {
-    const tema = String((g.topics || [])[0] || "?");
-    const p = tema.split("-")[0];
+    const p = String((g.topics || [])[0] || "?").split("-")[0];
     const predmet = ["MAT", "FIZ", "KEM", "UNI"].includes(p) ? p : "drugo";
     let ima = false;
-    for (let raven = 1; raven <= 3; raven++) {
+    // vse teme generatorja: v drugi temi lahko pokaže drug obrazec
+    for (const tema of g.topics || []) for (let raven = 1; raven <= 3; raven++) {
       for (let seme = 1; seme <= 40; seme++) {
         let t;
         try {
