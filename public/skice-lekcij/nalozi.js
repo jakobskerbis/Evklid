@@ -70,10 +70,11 @@ async function ozivi(fig) {
 // pove, da je poskus nalaganja končan.
 let varuje = null;
 function drziMesto(skice) {
-  if (!skice.length) return;
+  const vidna = skice.find((f) => f.getClientRects().length);
+  if (!vidna) return;
   const spusti = varuje?.(skice);
   if (spusti) return spusti;
-  let drsi = skice[0].parentElement;
+  let drsi = vidna.parentElement;
   while (drsi && !(drsi.scrollHeight > drsi.clientHeight && /auto|scroll/.test(getComputedStyle(drsi).overflowY))) drsi = drsi.parentElement;
   drsi ||= document.scrollingElement;
   const izberi = () => {
@@ -90,6 +91,11 @@ function drziMesto(skice) {
   const sidranje = drsi.style.overflowAnchor;
   drsi.style.overflowAnchor = "none";
   const popravi = () => {
+    if (!sidro.getClientRects().length) {
+      sidro = izberi() || sidro; // učenec je odprl drug korak: staro sidro je skrito in nima lege
+      prej = lega();
+      return;
+    }
     const d = lega() - prej;
     if (d) drsi.scrollTop += d;
     prej += d;
@@ -133,7 +139,7 @@ function drziMesto(skice) {
 export async function poVrnitvi() {
   const cakajo = () => [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")];
   const poskus = async () => {
-    const spusti = drziMesto(cakajo().filter((f) => f.getClientRects().length));
+    const spusti = drziMesto(cakajo());
     await oziviSkice(document);
     spusti?.();
   };

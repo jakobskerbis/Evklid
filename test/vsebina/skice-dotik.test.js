@@ -193,6 +193,39 @@ for (const safari of [false, true])
       await page.waitForFunction((s) => document.getElementById("drsi").style.overflowAnchor === s, safari ? "none" : "auto", { timeout: 8000 });
     });
 
+for (const safari of [false, true])
+  test(`AUDIT-315: učenec med nalaganjem skic odpre naslednji korak, mesto ostane${safari ? " (brez overflow-anchor)" : ""}`, { skip, timeout: 90_000 }, async (t) => {
+    let spusti = false;
+    const { page } = await telefon(t, (pot) => !spusti && pot.endsWith("/nihanje/slike.html"));
+    await page.evaluate(async (sidro) => {
+      const skica = '<div class="skica-lekcije" data-skica="nihanje/deska"><p>Opis skice, dolg nekaj besed.</p></div>';
+      const besedilo = "<p>Vrstica besedila.</p>".repeat(30);
+      document.body.innerHTML = `<div id="drsi" style="height:600px;overflow-y:auto;overflow-anchor:${sidro}">
+        <p>Naslov.</p><section id="k1">${besedilo}${skica}${besedilo}</section><section id="k2" hidden>${skica}${besedilo}<p id="berem">Berem.</p>${besedilo}</section></div>`;
+      await (await import("/skice-lekcij/nalozi.js")).oziviSkice(document);
+      const pravi = window.fetch;
+      window.fetch = (...a) => new Promise((r) => (window.spusti ||= []).push(r)).then(() => pravi(...a));
+    }, safari ? "none" : "auto");
+    spusti = true;
+    const okvir = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const vrh = () => page.evaluate(() => document.getElementById("berem").getBoundingClientRect().top - document.getElementById("drsi").getBoundingClientRect().top);
+    await page.evaluate(() => ((document.getElementById("drsi").scrollTop = 900), window.dispatchEvent(new Event("online"))));
+    await okvir();
+    // Kot public/textbook.js wireSteps: stari korak le skrije.
+    await page.evaluate(() => {
+      const d = document.getElementById("drsi");
+      document.getElementById("k1").hidden = true;
+      document.getElementById("k2").hidden = false;
+      d.scrollTop += document.getElementById("berem").getBoundingClientRect().top - d.getBoundingClientRect().top - 5;
+    });
+    await okvir();
+    assert.ok(Math.abs((await vrh()) - 5) < 2, `po menjavi koraka: ${await vrh()} px`);
+    await page.evaluate(() => window.spusti.forEach((r) => r()));
+    await page.waitForFunction(() => document.querySelectorAll("[data-ziva]").length === 2);
+    await page.waitForTimeout(500);
+    assert.ok(Math.abs((await vrh()) - 5) < 2, `po nalaganju: ${await vrh()} px`);
+  });
+
 test("AUDIT-315: brez nalagalnika skic se lekcija po vrnitvi povezave dopolni sama; ponovni poskus je na voljo tudi brez povezave", { skip, timeout: 180_000 }, async (t) => {
   const app = createApp(openDb(":memory:"), { scheduler: false, log: { error() {}, warn() {}, info() {} } });
   let brezNalagalnika = false;
