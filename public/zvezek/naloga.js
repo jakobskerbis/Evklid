@@ -17,6 +17,14 @@ export const vsotaTock = (tk, tocke = {}) => ({
   max: tk.parts.reduce((s, p) => s + p.points, 0),
   ocenjeno: tk.parts.some((p) => tocke[kljucDela(p)] !== undefined),
 });
+// Oddane naloge (pz 2) pole paperId na straneh zvezka, vsaka naloga (vnos) enkrat: podvojena stran pole ne podvoji točk;
+// šteje prva po vrsti strani, običajno izvirnik (AUDIT-305).
+export function nalogePole(strani, paperId) {
+  const videne = new Set();
+  return strani
+    .flatMap((st) => (st.predmeti || []).filter((p) => p.vrsta === "naloga" && p.pz === 2 && p.vnos.startsWith(`${paperId}#`)))
+    .filter((p) => !videne.has(p.vnos) && videne.add(p.vnos));
+}
 
 const pole = new Map();
 export function naloziPolo(id) {

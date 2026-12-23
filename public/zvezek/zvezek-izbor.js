@@ -224,6 +224,8 @@ export function ustvariIzbor(ur) {
     if (!image) return;
     ur.D.toast(ur.t("zv.spell.wait"));
     const rod = ++crkovanjeRod;
+    const iPrej = ur.strani.indexOf(stran);
+    const stevila = iPrej < 0 ? [] : ur.pogon.stejVBesedah(iPrej, besede.map((b) => b.poteze)); // za besede, popravljene med čakanjem
     let r;
     try {
       r = await zahtevajCrkovanje(sid, image, { besed: besede.length });
@@ -235,7 +237,7 @@ export function ustvariIzbor(ur) {
     if (!r.popravki) return ur.D.toast(ur.t(r.code === "mock" ? "zv.spell.off" : "zv.spell.unreadable"));
     const i = ur.strani.indexOf(stran);
     if (i < 0) return;
-    ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek })));
+    ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek, n: stevila[p.n - 1] })));
     // »brez napak« le ob popolnem odgovoru; nepopoln (zavržen ali prekinjen) pove, da vse besede niso preverjene
     const seznam = r.popravki.map((p) => p.popravek).join(", ");
     if (r.popravki.length) ur.D.toast(ur.t("zv.spell.found", { seznam }) + (r.popolno ? "" : ` ${ur.t("zv.spell.partial")}`));

@@ -40,6 +40,9 @@ const PACK = (sid) => `evklid.offline.pack.${sid}`;
 const QUEUE = (sid) => `evklid.offline.queue.${sid}`;
 // Strežnik je v zadnjih 24 urah že izdal največ paketov (429, drseče okno): 6 ur ne sprašujemo znova.
 const LIMIT = (sid) => `evklid.offline.limit.${sid}`;
+// Naloge paketa (»tema:seme«), ki so že poslane na strežnik (AUDIT-292) ali jim je učenec odprl namig (AUDIT-291). Ločeno
+// od paketa, ki je velik; ostanejo samo oznake nalog trenutnega paketa.
+const STANJE = (sid) => `evklid.offline.stanje.${sid}`;
 const LIMIT_MS = 6 * 3600e3;
 const DAY = 86400000;
 // Paket iz različice pred PR 786 ima pri nalogi z enoto le »unit« (brez hasUnit in units): naloga bi skrila
@@ -73,6 +76,16 @@ const write = (key, value) => {
     return false;
   }
 };
+
+const oznaka = (r) => `${r.topic_id}:${r.seed}`;
+const zapomnjene = (sid, kaj) => read(STANJE(sid), {})[kaj] || [];
+function zapomni(sid, kaj, nove) {
+  const tasks = read(PACK(sid), null)?.tasks;
+  if (!tasks) return;
+  const vPaketu = new Set(Object.entries(tasks).flatMap(([topic_id, list]) => list.map((x) => oznaka({ topic_id, seed: x.seed }))));
+  const vse = new Set([...zapomnjene(sid, kaj), ...nove]);
+  write(STANJE(sid), { ...read(STANJE(sid), {}), [kaj]: [...vse].filter((k) => vPaketu.has(k)) });
+}
 
 export const getPack = (sid) => read(PACK(sid), null);
 export const pendingCount = (sid) => read(QUEUE(sid), []).length;
@@ -126,10 +139,29 @@ export async function syncOffline(api, sid) {
   const queue = read(QUEUE(sid), []);
   if (!queue.length || !navigator.onLine) return null;
   const out = await api(`/api/students/${sid}/offline-sync`, { method: "POST", body: { results: queue } });
-  // Odstranimo samo poslane (med pošiljanjem so lahko prišli novi).
-  const rest = read(QUEUE(sid), []).slice(queue.length);
-  write(QUEUE(sid), rest);
+  // Odstranimo samo poslane: med pošiljanjem so lahko prišli novi ali pa je naloga dobila še en odgovor (AUDIT-304).
+  const poslane = new Set(queue.map((r) => JSON.stringify(r)));
+  write(QUEUE(sid), read(QUEUE(sid), []).filter((r) => !poslane.has(JSON.stringify(r))));
+  zapomni(sid, "poslane", queue.map(oznaka));
   return out;
+}
+
+// Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Napaka
+// odjave ne ustavi; največ 6 s, da ob počasni povezavi ne obvisi. preskoceni(n): koliko odgovorov strežnik ni mogel preveriti.
+export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
+  const ids = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const m = /^evklid\.offline\.queue\.(\d+)$/.exec(localStorage.key(i));
+      if (m) ids.push(Number(m[1]));
+    }
+  } catch {}
+  let n = 0;
+  const send = (async () => {
+    for (const id of ids) n += (await syncOffline(api, id).catch(() => null))?.skipped || 0;
+  })();
+  if (ids.length) await Promise.race([send, new Promise((r) => setTimeout(r, rok))]);
+  if (n) preskoceni(n);
 }
 
 // Odgovor API iz paketa za klice, ki jih vadnica potrebuje. Vrne undefined, če klica ne zna.
@@ -158,30 +190,47 @@ export function offlineApi(sid, url, opts = {}) {
     const list = pack.tasks[body.topic_id];
     if (!list?.length) return undefined;
     // Po vrsti, da se naloge ne ponavljajo; ko zmanjka, gremo v krog (ista naloga nikoli dvakrat zapored).
-    const done = new Set(read(QUEUE(sid), []).map((r) => `${r.topic_id}:${r.seed}`));
+    const done = new Set([...read(QUEUE(sid), []).map(oznaka), ...zapomnjene(sid, "poslane")]);
     const item = list.find((x) => !done.has(`${body.topic_id}:${x.seed}`)) || list[(list.findIndex((x) => x.seed === lastTask?.seed) + 1) % list.length];
-    lastTask = { ...item, topic_id: body.topic_id, attempts: 0, id: `off-${item.seed}` };
+    const key = `${body.topic_id}:${item.seed}`;
+    // odgovori: šteti odgovori po vrsti; krog: naloga je že v vrsti ali poslana, zato ne šteje še enkrat.
+    lastTask = { ...item, topic_id: body.topic_id, odgovori: [], id: `off-${item.seed}`, krog: done.has(key), namig: zapomnjene(sid, "namigi").includes(key) };
     return { task: { id: lastTask.id, mode: "practice", ...offlineTask(item.task, item.answer, checkAnswer) }, state: { level: item.level, streak: 0 }, offline: true };
   }
   const m = /^\/api\/students\/\d+\/tasks\/(off-[^/]+)\/(answer|help|skip|read|hint)$/.exec(p);
   if (m && lastTask?.id === decodeURIComponent(m[1])) {
     if (m[2] === "hint") {
       const steps = hintSteps({ ...lastTask.task, hint: lastTask.hint });
+      // Namig pred prvim odgovorom gre z odgovorom na strežnik: naloga je rešena s pomočjo, kot na spletu (AUDIT-291).
+      if (steps.length && !lastTask.odgovori.length && !lastTask.namig) {
+        lastTask.namig = true;
+        zapomni(sid, "namigi", [oznaka(lastTask)]);
+      }
       return { steps: steps.slice(0, Math.max(1, Number(body.step) || 1)), total: steps.length, offline: true };
     }
     if (m[2] !== "answer") throw new OfflineError();
     const res = checkAnswer(lastTask.answer, body.answer, { convert: true, text: lastTask.task?.text, find: lastTask.task?.data?.find, math: MATH });
     const out = { kind: res.kind, message: res.message || null, ...(res.code ? { code: res.code, params: res.params || {} } : {}), offline: true };
     if (["format", "unit", "simplify"].includes(res.kind)) return { ...out, retry: true };
-    lastTask.attempts += 1;
-    // V vrsto gre samo prvi odgovor (tako kot prvi poskus na strežniku).
-    if (lastTask.attempts === 1) {
+    const { topic_id, level, seed, namig, krog, odgovori } = lastTask;
+    odgovori.push(String(body.answer ?? ""));
+    // V vrsti je ena vrstica na nalogo: prvi odgovor (podlaga za znanje) in v more poznejši (popravek, AUDIT-304). Če je
+    // bila vrstica medtem že poslana, gre nova; že upoštevane odgovore strežnik preskoči.
+    if (!krog && odgovori.length <= 3) {
+      const [answer, ...more] = odgovori;
+      const vnos = { topic_id, level, seed, answer, ...(namig && { hint: true }), ...(more.length && { more }), at: new Date().toISOString() };
       const queue = read(QUEUE(sid), []);
-      queue.push({ topic_id: lastTask.topic_id, level: lastTask.level, seed: lastTask.seed, answer: String(body.answer ?? ""), at: new Date().toISOString() });
+      const i = queue.findIndex((r) => oznaka(r) === oznaka(vnos));
+      if (i < 0) queue.push(vnos);
+      else if (queue[i].answer === answer) {
+        // Drugačen prvi odgovor: isto nalogo je prej začel drug zavihek, ta velja. Enak: namig in prejšnji popravek ostaneta, razen če je novi daljši.
+        const prej = queue[i];
+        queue[i] = { ...vnos, ...(prej.hint && { hint: true }), ...((prej.more?.length || 0) >= Math.max(1, more.length) && { more: prej.more }) };
+      }
       write(QUEUE(sid), queue);
     }
-    if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution };
-    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(lastTask.attempts >= 3 ? { solution: lastTask.solution, final: true, ...(lastTask.answer?.type === "choice" && { correctIndex: lastTask.answer.index }) } : {}) };
+    if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution, ...(krog && { krog }) };
+    return { ...out, correct: false, hint: lastTask.hint, ...(res.mistake ? { mistake: res.mistake } : {}), ...(odgovori.length >= 3 ? { solution: lastTask.solution, final: true, ...(lastTask.answer?.type === "choice" && { correctIndex: lastTask.answer.index }) } : {}) };
   }
   return undefined;
 }
@@ -306,7 +355,7 @@ export function clearProfile(sid) {
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
   packWipe.set(id, packN);
   packSaved.delete(id);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));

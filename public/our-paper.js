@@ -136,8 +136,9 @@ export function closeOurPaper() {
 // paper: JSON pole; title: oznaka (»Naša pola v slogu NPZ 9 – Matematika, 2026«); rich(md) → HTML;
 // onTutor(task, part): vprašaj inštruktorja; score: { get() → { "1a": true, _izb: { "1b": [2] }, _konec: true }, set(obj) }
 // (shrani napravo; ključi delov: true = vse točke, število = del točk; _izb = izbrani odgovori, _konec = rešitve so odprte);
-// onChecked([{ key, ok, sel? }]): ob zaprtju (ali »Reši znova«) deli, ki jih je učenec preveril (za šibke točke;
-// ok = prav): ob koncu vsi deli razen izbirnih brez odgovora; izbirni z enim pravilnim pošlje še izbiro (sel). focus: indeks naloge v paper.tasks, pri
+// onChecked([{ key, ok, sel?, ocenjen? }]): ob zaprtju (ali »Reši znova«) deli, ki jih je učenec preveril (za šibke točke;
+// ok = prav): ob koncu vsi deli razen izbirnih brez odgovora; izbirni z enim pravilnim pošlje še izbiro (sel),
+// del z izbranimi točkami (tudi 0) ocenjen: true. focus: indeks naloge v paper.tasks, pri
 // kateri se pola odpre (klepet, naloga-pole.js).
 // Rešitve so samo na koncu (j, 26. 11. 2026): med reševanjem jih ni, »Preveri rešitve« pod zadnjo nalogo odpre vse
 // hkrati, izbirne dele z enim pravilnim odgovorom oceni sam, pri drugih učenec pod rešitvijo izbere, koliko točk dobi (UX-152).
@@ -223,7 +224,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   };
   const oddaj = () => {
     const po = new Map(all.map((x) => [x.id, x.p]));
-    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(po.get(key), key) })));
+    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(po.get(key), key), ...(got[key] !== undefined ? { ocenjen: true } : {}) })));
     touched.clear();
   };
   const find = (node) => {
@@ -267,7 +268,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
     if (e.target.closest("[data-op-finish]")) {
       konec = true;
       // Šibke točke: kot prej odprta rešitev so zdaj odprte vse; neoznačen del je napaka le, če učenec polo res
-      // ocenjuje (strežnik: vsaj en znan del ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
+      // ocenjuje (strežnik: vsaj en del z izbranimi točkami, tudi 0, ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
       for (const x of all) {
         if (samodejno(x.p)) {
           if (pravilno(x.p, izb[x.id])) got[x.id] = true;
@@ -597,7 +598,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const points = Object.fromEntries(countedParts().filter((x) => st.pts[x.key] !== undefined).map((x) => [x.key, st.pts[x.key]]));
         const extra = notCounted();
         const izbira = (st.izbira || []).filter((k) => tasksOf(st.pola).some((tk) => taskKey(tk) === k && groupOf(tk)));
-        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0 });
+        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0, zacetek: st.start }); // začetek označi pisanje (AUDIT-304)
         store.clear();
         if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {

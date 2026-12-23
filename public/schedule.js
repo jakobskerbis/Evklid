@@ -17,7 +17,13 @@ const KINDS = ["test", "kolokvij", "izpit", "ustno", "naloga", "drugo"];
 const dayName = (d, style = "long") => new Intl.DateTimeFormat(locale(), { weekday: style }).format(new Date(Date.UTC(2024, 0, d, 12)));
 // Mesec s številko: »čet., 30. 10.« (dolgo ime meseca bi bilo v slovenščini v napačnem sklonu).
 const fmtDate = (s) => celDatum(new Date(`${s}T12:00:00`).toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "numeric" }));
-const lessonLabel = (l) => zdruzi([l.kind, l.group ? t("sch.group", { g: l.group }) : ""]);
+// Ura iz koledarja, ki ni vsak teden ali se šele začne (AUDIT-304); konec (vse = true) pokaže predogled uvoza.
+const obdobje = (l, vse) => [
+  l.every > 1 ? t("sch.every", { n: l.every }) : "",
+  l.from > data.schedule.now.date ? t("sch.from", { date: fmtDate(l.from) }) : "",
+  l.until && (vse || l.every > 1) ? t("sch.until", { date: fmtDate(l.until) }) : "",
+];
+const lessonLabel = (l, vse) => zdruzi([l.kind, l.group ? t("sch.group", { g: l.group }) : "", ...obdobje(l, vse)]);
 
 async function save(body) {
   const id = sid();
@@ -132,7 +138,8 @@ function gridHtml(s, days) {
 }
 
 function render() {
-  const s = data.schedule;
+  // Ure, ki so se po koledarju že končale (konec predmeta), v tednu niso več narisane; v podatkih ostanejo.
+  const s = { ...data.schedule, lessons: data.schedule.lessons.filter((l) => !l.until || l.until >= data.schedule.now.date) };
   const days = [1, 2, 3, 4, 5, ...[6, 7].filter((d) => s.lessons.some((l) => l.day === d))];
   const week = s.lessons.length
     ? `<div class="sch-week">${days
@@ -272,7 +279,7 @@ function lessonForm(l = null, at = {}) {
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!f.start.value && f.period.value === "") return (f.querySelector(".sch-err").textContent = t("sch.errTime"));
-    const item = { id: l?.id, day: Number(f.day.value), period: f.period.value === "" ? null : Number(f.period.value), start: f.start.value, end: f.end.value, name: f.name.value.trim(), room: f.room.value.trim(), kind: l?.kind || "", group: l?.group || "", source: l?.source || "manual", key: l?.key };
+    const item = { id: l?.id, day: Number(f.day.value), period: f.period.value === "" ? null : Number(f.period.value), start: f.start.value, end: f.end.value, name: f.name.value.trim(), room: f.room.value.trim(), kind: l?.kind || "", group: l?.group || "", source: l?.source || "manual", key: l?.key, from: l?.from, until: l?.until, every: l?.every };
     const rest = data.schedule.lessons.filter((x) => x.id !== l?.id);
     try {
       await save({ lessons: [...rest, item] });
@@ -428,7 +435,7 @@ function showPreview(out) {
   const slot = (l) => /kolokvij|izpit/i.test(l.name);
   const lessons = out.lessons
     .map(
-      (l, i) => `<label class="check"><input type="checkbox" data-l="${i}" ${slot(l) ? "" : "checked"}> <span><b>${esc(dayName(l.day, "short"))} ${l.start}–${l.end}</b> ${esc(l.name)}${lessonLabel(l) ? ` <small class="muted">${esc(lessonLabel(l))}</small>` : ""}</span></label>`,
+      (l, i) => `<label class="check"><input type="checkbox" data-l="${i}" ${slot(l) ? "" : "checked"}> <span><b>${esc(dayName(l.day, "short"))} ${l.start}–${l.end}</b> ${esc(l.name)}${lessonLabel(l, true) ? ` <small class="muted">${esc(lessonLabel(l, true))}</small>` : ""}</span></label>`,
     )
     .join("");
   const events = out.events

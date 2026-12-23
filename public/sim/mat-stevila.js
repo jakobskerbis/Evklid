@@ -536,13 +536,16 @@ export function ulomkiPrimerjava(el) {
         ? `<p>Skupni imenovalec je v(${b}, ${d}) = ${L}: ${tex(`\\frac{${a}}{${b}} = \\frac{${(a * L) / b}}{${L}}`)} in ${tex(`\\frac{${c}}{${d}} = \\frac{${(c * L) / d}}{${L}}`)}. Zdaj primerjamo samo števca: ${(a * L) / b} ${cmp} ${(c * L) / d}.</p>`
         : `<p>Ko imata ulomka različna imenovalca, so deli različno veliki, zato števcev ne smemo kar primerjati. Vklopi skupni imenovalec.</p>`);
   };
+  // Števec ni večji od imenovalca (ulomek na traku od 0 do 1); omejeno vrednost pokaže tudi drsnik.
+  const st1 = slider({ label: "prvi števec", min: 0, max: 12, value: a, onInput: (v) => (st1.set((a = Math.min(v, b)), true), draw()) });
+  const st2 = slider({ label: "drugi števec", min: 0, max: 12, value: c, onInput: (v) => (st2.set((c = Math.min(v, d)), true), draw()) });
   layout(el, {
     stage: [svg],
     controls: [
-      slider({ label: "prvi števec", min: 0, max: 12, value: a, onInput: (v) => ((a = Math.min(v, b)), draw()) }),
-      slider({ label: "prvi imenovalec", min: 1, max: 12, value: b, onInput: (v) => ((b = v), (a = Math.min(a, b)), draw()) }),
-      slider({ label: "drugi števec", min: 0, max: 12, value: c, onInput: (v) => ((c = Math.min(v, d)), draw()) }),
-      slider({ label: "drugi imenovalec", min: 1, max: 12, value: d, onInput: (v) => ((d = v), (c = Math.min(c, d)), draw()) }),
+      st1,
+      slider({ label: "prvi imenovalec", min: 1, max: 12, value: b, onInput: (v) => ((b = v), st1.set(a)) }),
+      st2,
+      slider({ label: "drugi imenovalec", min: 1, max: 12, value: d, onInput: (v) => ((d = v), st2.set(c)) }),
       toggle("razdeli na skupni imenovalec", common, (v) => ((common = v), draw())),
     ],
     out,
@@ -656,12 +659,14 @@ export function trak(el, { mode = "ulomek" } = {}) {
   const out = readout();
   let q = 5, p = 3, part = 24, x = 12, dd = 7, k = 2;
   const ctl = h("div", { class: "demo-controls" });
+  // Števec ni večji od imenovalca; omejeno vrednost pokaže tudi drsnik.
+  const stev = slider({ label: "števec", min: 1, max: 10, value: p, onInput: (v) => (stev.set((p = Math.min(v, q)), true), draw()) });
   const build = () => {
     ctl.replaceChildren();
     if (mode === "ulomek")
       ctl.append(
-        slider({ label: "imenovalec", min: 2, max: 10, value: q, onInput: (v) => ((q = v), (p = Math.min(p, q)), draw()) }),
-        slider({ label: "števec", min: 1, max: 10, value: p, onInput: (v) => ((p = Math.min(v, q)), draw()) }),
+        slider({ label: "imenovalec", min: 2, max: 10, value: q, onInput: (v) => ((q = v), stev.set(p)) }),
+        stev,
         slider({ label: "znani del", min: 1, max: 100, value: part, onInput: (v) => ((part = v), draw()) }),
       );
     else
