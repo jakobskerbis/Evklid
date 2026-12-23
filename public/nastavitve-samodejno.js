@@ -83,9 +83,9 @@ export async function poVrsti(id, delo, { locks = globalThis.navigator?.locks, c
   }
 }
 
-// beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo) → profil; shranjeno(profil), napolni(): app.js;
+// beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo), svez(id) → profil; shranjeno(profil), napolni(): app.js;
 // nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
-export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
+export function samodejno({ beri, idProfila, shrani, svez = async () => null, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
   let osnova = null; // zadnje stanje obrazca, že primerjano
   let profil = null; // profil, iz katerega je obrazec izpolnjen
   let poteka = null; // obljuba klica na poti (z vsemi, ki mu sledijo)
@@ -100,12 +100,18 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
     stanje("tiho"); // nič več ne čaka (poslal jo je drug zavihek, čez dan je zastarala): vrstica z napako gre
   };
   const caka = (id) => Object.keys(shramba.beri(id)).length > 0;
+  // Spremembo je poslal drug zavihek: tu velja, kar je zdaj shranjeno, sicer bi obrazec kazal staro in izbire ne bi poslal.
+  async function prevzemi(id) {
+    umiri();
+    const nov = await svez(id).catch(() => null);
+    if (nov && id === idProfila() && !caka(id)) shranjeno(nov);
+  }
 
   // Vedno odprti profil; spremembe drugega počakajo, da je spet odprt. Obljuba velja, ko ni več česa poslati ali je klic padel.
   function poslji() {
     const id = idProfila();
     if (poteka) return poteka;
-    if (!id || !caka(id)) return Promise.resolve(vNapaki && umiri());
+    if (!id || !caka(id)) return Promise.resolve(vNapaki && id ? prevzemi(id) : vNapaki && umiri());
     clearTimeout(ura);
     return (poteka = vrsta(id).finally(() => (poteka = null)));
   }
@@ -117,7 +123,7 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
   // En klic; true = nadaljuj z naslednjim paketom.
   async function posljiPaket(id) {
     const paket = shramba.beri(id); // prebran šele zdaj, ko je zavihek na vrsti: zadnja izbira iz vseh zavihkov
-    if (!Object.keys(paket).length) return umiri(), true; // medtem jo je poslal drug zavihek
+    if (!Object.keys(paket).length) return await prevzemi(id), true;
     const opravi = (polja) => {
       const c = shramba.beri(id);
       for (const k of polja) if (c[k] && c[k].t === paket[k].t && enako(c[k].v, paket[k].v)) delete c[k]; // medtem spremenjeno ostane

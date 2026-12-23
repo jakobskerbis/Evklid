@@ -214,3 +214,20 @@ test("AUDIT-304: pred odjavo gredo odgovori vseh profilov na strežnik; neveljav
   assert.deepEqual(javljeno, [2]);
   assert.match(fs.readFileSync("public/account.js", "utf8"), /odgovoriPredOdjavo\(api, \(n\) => alert\(t\("off\.skipped", \{ n \}\)\)\)/);
 });
+
+test("AUDIT-291: ista naloga v dveh zavihkih: enak odgovor drugega ne izbriše namiga in popravka prvega", async () => {
+  const o = await okolje();
+  const drugi = await import(`${pathToFileURL(path.join(dir, "offline.mjs")).href}?zavihek=2`);
+  await drugi.pripraviPreverjanje();
+  const v2 = (pot, body) => drugi.offlineApi(o.id, `/api/students/${o.id}/${pot}`, { method: "POST", body });
+  const t = o.nova();
+  assert.equal(v2("practice/next", { topic_id: TEMA }).task.id, t.id);
+  o.namig(t);
+  o.odgovori(t, NAPACEN);
+  o.odgovori(t, o.prav(t));
+  const prej = o.vrsta()[0];
+  assert.deepEqual([prej.hint, prej.more.length], [true, 1]);
+  v2(`tasks/${t.id}/answer`, { answer: NAPACEN });
+  const [po, ...ostalo] = o.vrsta();
+  assert.deepEqual([po.hint, po.more, ostalo.length], [true, prej.more, 0]);
+});

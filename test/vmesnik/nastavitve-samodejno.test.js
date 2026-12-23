@@ -29,7 +29,7 @@ test("razlika: samo spremenjena polja, neveljavna polja se ne pošljejo", () => 
   assert.deepEqual(telo({ manual_weaknesses: "ulomki" }), { manual_weaknesses: "ulomki" });
 });
 
-function primer(odgovori, shramba = vNapravi()) {
+function primer(odgovori, shramba = vNapravi(), ostalo = {}) {
   const polja = { name: "Ana", games: "on", xp_goal: 50 };
   const klici = [];
   const stanja = [];
@@ -45,7 +45,8 @@ function primer(odgovori, shramba = vNapravi()) {
       if (napaka) throw napaka;
       return { id };
     },
-    shranjeno: (x) => shranjeni.push(x.id),
+    shranjeno: (x) => shranjeni.push(ostalo.svez ? x : x.id),
+    ...ostalo,
     napolni: () => (stanja.push("napolni"), s.izpolnjen()),
     stanje: (k) => (o.vrstica = k) !== "tiho" && stanja.push(k),
     shramba,
@@ -219,6 +220,29 @@ test("AUDIT-304: v enem brskalniku pošilja nastavitve profila en zavihek naenkr
   await assert.rejects(poVrsti(3, async () => (klicev++, Promise.reject(new Error("izpad"))), { locks }), /izpad/);
   assert.equal(klicev, 1);
   assert.equal(await poVrsti(1, async () => "brez", { locks: undefined }), "brez");
+});
+
+test("AUDIT-304: zavihek, ki mu je spremembo poslal drug zavihek, prevzame shranjeni profil", async () => {
+  // Sprememba čaka na zaklep; preden pride na vrsto, jo pošlje drug zavihek.
+  const skupna = vNapravi();
+  const svez = async (id) => ({ id, settings: { xp_goal: 100 } });
+  const a = primer([], skupna, { svez, vrstniRed: async (id, delo) => (skupna.pisi(id, {}), delo()) });
+  a.polja.xp_goal = 100;
+  a.s.preveri();
+  await tik(), await tik();
+  assert.deepEqual([a.klici, a.shranjeni], [[], [{ id: 1, settings: { xp_goal: 100 } }]]);
+  // Po izpadu v tem zavihku enako; brez povezave ostane, kot je bilo, brez napake.
+  for (const [branje, prevzeto] of [[svez, 1], [async () => Promise.reject(new Error("izpad")), 0]]) {
+    const c = vNapravi();
+    const b = primer([napaka(0)], c, { svez: branje });
+    b.polja.xp_goal = 100;
+    b.s.preveri();
+    await tik(), await tik();
+    assert.equal(b.o.vrstica, "napaka");
+    c.pisi(1, {});
+    await b.s.poslji();
+    assert.deepEqual([b.klici.length, b.shranjeni.length, b.o.vrstica], [1, prevzeto, "tiho"]);
+  }
 });
 
 async function nastavitve(settings, fn) {

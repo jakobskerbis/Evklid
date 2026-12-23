@@ -3813,6 +3813,7 @@ export default {
   // Dokler prvi preizkus ni oddan, je na vrhu Učne poti njegova kartica (app.js pilotCard).
   "pn.introWhereQuiz": "Preizkus te čaka na vrhu Učne poti, vse naloge pa so vedno v zavihku Jaz.",
   "pn.introQuizFirst": "Prosimo, preden začneš vaditi, reši preizkus znanja (12 kratkih nalog). Samo tako bomo čez 14 dni lahko izmerili, koliko ti je Evklid pomagal.",
+  "pn.introQuizOnce": "Prosimo, preden začneš vaditi, reši preizkus znanja (12 kratkih nalog). Pokaže, kaj že znaš.",
   "pn.open": "Poglej naloge",
   "pn.later": "Pozneje",
   "pn.progress": "Opravljeno: {done} od {total}",
@@ -3880,6 +3881,7 @@ export default {
   "pn.surveyTitle": "Kratka anketa",
   "pn.quizTitle": "Preizkus znanja",
   "pn.quizText": "Dvanajst kratkih nalog iz snovi mature (matematika, osnovna raven). Reši jih sam: brez inštruktorja in skenerja, brez drugih aplikacij in umetne inteligence (npr. Photomath, ChatGPT), brez interneta, zapiskov in pomoči drugih ljudi. Računalo lahko uporabiš, razen kjer naloga pravi drugače. Čez 14 dni še enkrat, s podobnimi nalogami in drugimi števili, da vidimo, koliko napreduješ. Ni ocene in nič ni narobe, če česa ne znaš. Rezultat shranimo, skrbnik pa vidi samo skupna povprečja brez imen.",
+  "pn.quizTextOnce": "Dvanajst kratkih nalog iz snovi mature (matematika, osnovna raven). Reši jih sam: brez inštruktorja in skenerja, brez drugih aplikacij in umetne inteligence (npr. Photomath, ChatGPT), brez interneta, zapiskov in pomoči drugih ljudi. Računalo lahko uporabiš, razen kjer naloga pravi drugače. Ni ocene in nič ni narobe, če česa ne znaš. Rezultat shranimo, skrbnik pa vidi samo skupna povprečja brez imen.",
   "pn.quizStart": "Začni preizkus",
   "pn.quizContinue": "Nadaljuj preizkus",
   // Kartica na Učni poti: naslednja naloga i od n.

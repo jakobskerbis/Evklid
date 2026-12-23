@@ -222,7 +222,11 @@ export function offlineApi(sid, url, opts = {}) {
       const queue = read(QUEUE(sid), []);
       const i = queue.findIndex((r) => oznaka(r) === oznaka(vnos));
       if (i < 0) queue.push(vnos);
-      else if (queue[i].answer === answer) queue[i] = vnos; // drugačen: isto nalogo je prej začel drug zavihek, ta velja
+      else if (queue[i].answer === answer) {
+        // Drugačen prvi odgovor: isto nalogo je prej začel drug zavihek, ta velja. Enak: namig in daljši popravek ostaneta.
+        const prej = queue[i];
+        queue[i] = { ...vnos, ...(prej.hint && { hint: true }), ...((prej.more?.length || 0) > more.length && { more: prej.more }) };
+      }
       write(QUEUE(sid), queue);
     }
     if (res.kind === "correct") return { ...out, correct: true, solution: lastTask.solution, ...(krog && { krog }) };

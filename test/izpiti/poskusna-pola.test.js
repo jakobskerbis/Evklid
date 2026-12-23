@@ -2,6 +2,7 @@
 // izpitne pole, ocena po temah, shranjevanje, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { simScope, simPolas, partKey, simCounted, taskKey } from "../../public/our-paper-key.js";
 import { gradeSim, SIM_PER_DAY } from "../../server/izpiti/poskusna-pola.js";
 import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
@@ -404,4 +405,22 @@ test("uradni datum izpita: NPZ matematika in tretji predmet s seznama, matura po
   assert.equal(uradniDatum("POKLICNA", "FIZ", nov), "");
   assert.equal(uradniDatum("SAT", "MAT", nov), "");
   assert.equal(uradniDatum("NPZ9", "MAT", "2027-04-02"), "");
+});
+
+test("AUDIT-304: odjemalec ob »Shrani rezultat« pošlje začetek pisanja, ob ponovnem poskusu istega", async () => {
+  const pola = fs.readFileSync(new URL("../../public/our-paper.js", import.meta.url), "utf8");
+  assert.match(pola, /await onSave\(\{ pola: st\.pola, points,[^\n]*, zacetek: st\.start \}\)/);
+  const vadnica = fs.readFileSync(new URL("../../public/vadnica.js", import.meta.url), "utf8");
+  const fn = /onSave: (async \(\{ pola, points[\s\S]*?\n      \}),\n/.exec(vadnica)[1];
+  const telesa = [];
+  const api = async (_, o) => {
+    telesa.push(o.body);
+    if (telesa.length === 1) throw new Error("izgubljen odziv");
+    return { open: 0 };
+  };
+  const shrani = new Function("api", "sid", "entry", "state", "currentView", "loadExams", "toast", `return ${fn}`)(api, 7, { id: MAT }, { student: { id: 7 } }, "exams", () => {}, () => {});
+  const pisanje = { pola: 1, points: { "1-A1": 0 }, seconds: 60, zacetek: 1766480000000 };
+  await assert.rejects(shrani(pisanje));
+  await shrani(pisanje);
+  assert.deepEqual(telesa.map((x) => [x.paper, x.zacetek]), [[MAT, 1766480000000], [MAT, 1766480000000]]);
 });
