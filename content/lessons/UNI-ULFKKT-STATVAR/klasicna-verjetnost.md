@@ -203,7 +203,7 @@ Heterozigot je $E = \{Aa, aA\}$, kar je v celoti v $B$; $P(E \cap B) = 2/4$. Tor
 ## Pogoste napake
 
 - **Zamenjava $P(A \mid B)$ in $P(B \mid A)$.** »Test je $99\,\%$ natančen, torej sem bolan z $99\,\%$.« Občutljivost je $P(+ \mid D)$, zanima pa nas $P(D \mid +)$, ki je odvisna od prevalence.
-- **Vsota za nezdružljive tudi, ko dogodka nista nezdružljiva.** $P(A \cup B) = P(A) + P(B)$ velja le pri $A \cap B = \emptyset$; sicer odštej $P(A \cap B)$, drugače lahko dobiš verjetnost nad $1$.
+- **Vsota za nezdružljive tudi, ko dogodka nista nezdružljiva.** $P(A \cup B) = P(A) + P(B)$ velja le, če je $P(A \cap B) = 0$, na primer pri $A \cap B = \emptyset$; sicer odštej $P(A \cap B)$, drugače lahko dobiš verjetnost nad $1$.
 - **Nezdružljivo = neodvisno.** Ravno nasprotno: nezdružljiva dogodka s pozitivnima verjetnostma sta odvisna, saj eden izključi drugega.
 - **Napačen način štetja.** Pri izbiri epruvet vrstni red ne šteje ($\binom{n}{k}$), pri zaporedju DNA šteje in ponavljanje je dovoljeno ($n^k$). Pred štetjem si odgovori na obe vprašanji iz tabele.
 - **»Vsaj eden« z neposrednim seštevanjem.** Lažje in varneje je $1 - P(\text{noben})$.

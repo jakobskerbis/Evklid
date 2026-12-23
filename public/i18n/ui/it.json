@@ -5005,6 +5005,8 @@
   "vab.usedText": "Ogni codice vale per un solo account. Se hai già creato un account con questo codice, accedi. Altrimenti chiedi un nuovo codice alla persona che ti ha mandato l'invito.",
   "vab.login": "Accedi",
   "vab.regPending": "Il codice di invito è salvato. Dopo aver confermato l'email, sei nel pilota.",
+  "vab.stepTitle": "Conferma l'email, poi ti aspetta la verifica delle conoscenze",
+  "vab.stepText": "Dopo aver confermato l'email, sei nel pilota. Per favore, fai prima la verifica delle conoscenze (12 esercizi brevi) e solo dopo comincia a esercitarti.",
   "vab.regBad": "L'account è stato creato, ma il codice di invito non è valido (sbagliato o già usato).",
   "vab.regEnded": "L'account è stato creato, ma il pilota è già terminato, quindi il codice di invito non è più valido.",
   "vab.regMinor": "L'account è stato creato, ma il pilota è solo per maggiorenni (dai 18 anni), quindi il codice di invito non è valido.",
