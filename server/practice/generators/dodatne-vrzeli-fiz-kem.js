@@ -470,7 +470,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           num(kw ? j / 1000 : j, kw ? "kW/m²" : "W/m²", d, [M(kw ? j : j * 1000, kw ? "Rezultat pretvori v kilovate: deli s 1000." : "Rezultat je že v W/m²."), M((SIG * T0 ** 3) / (kw ? 1000 : 1), "Po Stefanovem zakonu je gostota sorazmerna s četrto potenco temperature.")], { unitAlternatives: [kw ? "kW/m2" : "W/m2"] }),
           "Uporabi Stefanov zakon j = σT⁴. Temperatura mora biti v kelvinih.",
           G, ["j"], "j = \\sigma\\,T^4",
-          [`$T^4 = ${T0}^4\\ \\mathrm{K^4} \\approx ${sci3(T0 ** 4).t}\\ \\mathrm{K^4}$`, `$j = \\sigma\\,T^4 ${res(j, 0, "W/m²")}${kw ? ` ${res(j / 1000, 1, "kW/m²")}` : ""}$`],
+          [`$j = \\sigma\\,T^4 = 5{,}67 \\cdot 10^{-8} \\cdot ${T0}^4\\ \\mathrm{W/m^2} ${kw ? `${res(j, mestaZa(j, 0, (x) => x / 1000, 1), "W/m²")} ${res(j / 1000, 1, "kW/m²")}` : res(j, 0, "W/m²")}$`],
         );
       }
       if (level === 1) {
@@ -1072,14 +1072,15 @@ export const DODATNE_VRZELI_FIZ_KEM = [
       }
       if (k === 0) {
         const Lr = r.pick([0.01, 0.05, 0.5, 2, 10, 50, 100, 1000, 10000]), T0 = 100 * r.int(30, 250), R = Math.sqrt(Lr) * (TSUN / T0) ** 2;
-        const d = R < 1 ? sig3(R) : 2;
+        const d = R < 1 ? sig3(R) : 2, sL = Math.sqrt(Lr), sT = (TSUN / T0) ** 2;
+        const e = dodatnaMesta((e) => roundHalfUp(sL, 3 + e) * roundHalfUp(sT, 4 + e), R, d), kL = mestaIzpisa(sL, 3, 3 + e), kT = mestaIzpisa(sT, 4, 4 + e);
         const G = [dat("\\dfrac{L}{L_{\\odot}}", tx(Lr), ""), dat("T", tx(T0), "K"), TSUN_DAT];
         return T(
           `Izsev zvezde je ${tx(Lr).replace("{,}", ",")}-krat tolikšen kot izsev Sonca $(${G[0]})$, temperatura njenega površja je ${$(G[1])}. Kolikšno je razmerje med polmerom zvezde in polmerom Sonca $\\dfrac{R}{R_{\\odot}}$? Temperatura Sončevega površja je ${$(G[2])}.${zaok(d)}`,
           num(R, "", d, [M(Lr * (TSUN / T0) ** 4, "Iz L ∝ R² T⁴ moraš na koncu koreniti."), M(Math.sqrt(Lr) * (TSUN / T0), "Temperaturno razmerje nastopa s kvadratom: R ∝ √L / T².")]),
           "Iz L = 4πR²σT⁴ izrazi razmerje polmerov.",
           G, ["\\dfrac{R}{R_{\\odot}}"], "\\dfrac{R}{R_{\\odot}} = \\sqrt{\\dfrac{L}{L_{\\odot}}} \\left(\\dfrac{T_{\\odot}}{T}\\right)^2",
-          [`$\\sqrt{\\dfrac{L}{L_{\\odot}}} ${res(Math.sqrt(Lr), 3, "")}$, $\\left(\\dfrac{5780}{${T0}}\\right)^2 ${res((TSUN / T0) ** 2, 4, "")}$`, `$\\dfrac{R}{R_{\\odot}} ${res(R, d, "")}$`, ...(R > 50 ? ["Tako velik polmer imajo velikanke in orjakinje."] : R < 0.05 ? ["Tako majhen polmer imajo bele pritlikavke."] : [])],
+          [`$\\sqrt{\\dfrac{L}{L_{\\odot}}} ${res(sL, kL, "")}$, $\\left(\\dfrac{5780}{${T0}}\\right)^2 ${res(sT, kT, "")}$`, `$\\dfrac{R}{R_{\\odot}} = ${tx(sL, kL)} \\cdot ${tx(sT, kT)} ${res(R, d, "")}$`, ...(R > 50 ? ["Tako velik polmer imajo velikanke in orjakinje."] : R < 0.05 ? ["Tako majhen polmer imajo bele pritlikavke."] : [])],
         );
       }
       if (k === 1) {

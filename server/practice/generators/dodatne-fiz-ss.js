@@ -3539,7 +3539,7 @@ export const DODATNE_FIZ_SS = [
         const nf = r.pick([1, 2, 2, 3]);
         const ni = r.int(nf + 1, nf + 4);
         const E = En(ni) - En(nf);
-        const l = hc / E;
+        const l = hc / E, kE = mestaZa(E, 3, (y) => hc / y, 0), WJ = sci(E * E0, mestaPot(E * E0, 3, (y) => ((H * C) / y) * 1e9, 0));
         const ser = { 1: "Lymanova", 2: "Balmerjeva", 3: "Paschenova" }[nf];
         return T(
           `Elektron v vodikovem atomu preide iz stanja $n = ${ni}$ v stanje $n = ${nf}$ (${ser} serija). Kolikšna je valovna dolžina izsevane svetlobe? $E_n = -13{,}6\\ \\mathrm{eV}/n^2$, ${cs}. Zaokroži na celo število.`,
@@ -3548,7 +3548,7 @@ export const DODATNE_FIZ_SS = [
           [`n_z = ${ni}`, `n_k = ${nf}`, ...gi],
           ["\\lambda"],
           ["E_n = -\\dfrac{13{,}6\\ \\mathrm{eV}}{n^2}", "W_f = E_z - E_k = \\dfrac{hc}{\\lambda}"],
-          [`$E_${ni} ${res(En(ni), 3, "eV")},\\quad E_${nf} ${res(En(nf), 3, "eV")}$`, `$W_f = E_${ni} - E_${nf} ${res(E, 3, "eV")} \\approx ${qty(sci(E * E0, 3), "J")}$`, `$\\lambda = \\dfrac{hc}{W_f} ${res(l, 0, "nm")}$`],
+          [`$E_${ni} ${res(En(ni), kE, "eV")},\\quad E_${nf} ${res(En(nf), kE, "eV")}$`, `$W_f = E_${ni} - E_${nf} ${res(E, kE, "eV")} \\approx ${qty(WJ, "J")}$`, `$\\lambda = \\dfrac{hc}{W_f} = \\dfrac{6{,}63 \\cdot 10^{-34} \\cdot 3{,}00 \\cdot 10^8}{${WJ}}\\ \\mathrm{m} ${res(l, 0, "nm")}$`],
         );
       }
       const kind = r.pick(["absorpcija", "ionizacija", "crte"]);

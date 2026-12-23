@@ -63,7 +63,7 @@ const POPRAVLJENI = `
   vrz-prevajanje 3 164; vrz-proznost 1 119; vrz-proznost 3 71; vrz-zvezde 1 14; dod-fiz-ss-lastna-frekvenca 2 5218; dod-kem-ss-4-anorganske-industrija 2 5109; gim-krozenje-dop 2 5436
   dod-kem-ss-4-splosna-ponovitev 2 5510; dod-mat-ss12-kotne-funkcije 3 37; dod-mat-ss12-kotne-funkcije 3 52; dod-mat-ss12-kotne-funkcije 3 132
   dod-fiz-ss-elektricno-polje 2 20764; dod-fiz-ss-prozni-trki 2 20775; dod-kem-ss-kemijsko-ravnotezje 3 20475; exg-mat-correlation 3 4681; gim-krozenje-dop 3 20710; gim-newton-dop 3 21375
-  gim-nihanje-dop 3 20712; gim-stehiometrija-dop 2 1251; tek-fiz-zrcala-lece 3 20215
+  gim-nihanje-dop 3 20712; gim-stehiometrija-dop 2 1251; tek-fiz-zrcala-lece 3 20215; vrz-prevajanje 1 30001; vrz-zvezde 3 30022; dod-fiz-ss-atom 2 30008
 `;
 
 test("AUDIT-312: zadnji prikazani račun da sprejet odgovor pri vseh generatorjih", () => {
