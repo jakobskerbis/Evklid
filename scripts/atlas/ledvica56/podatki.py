@@ -16,14 +16,14 @@ def main(pc, tel, pot):
     for k in ("detajl", "zile", "zileSirina", "zileBarva", "celice", "lise", "liseBarva", "relief", "senca", "sencaBarva", "rezZarki", "rezCelice", "f", "zrno", "rezSum", "mapa"):
         for x in T.values(): x.pop(k, None)
     # celota: pečene teksture; barva je rezerva brez tekstur in osnova učnih barv
-    T["ovojnica"].update(barva="#7f3427", sijaj=0.05, sijajBarva="#ffc9b8", rob=0.05, robBarva="#ff9a86", hrapMnozilnik=0.72, lak=0, lakHrap=0.48, aoPbr=0.5, aoTekstura=0.9, spekular=0.9)
+    T["ovojnica"].update(barva="#7f3427", sijaj=0.02, sijajBarva="#ffc9b8", rob=0.01, robBarva="#ff9a86", hrapMnozilnik=0.80, lak=0, lakHrap=0.48, aoPbr=0.7, aoTekstura=0.95, spekular=0.6)
     T["skorja"].update(barva="#a4533f", lak=0.25, lakHrap=0.7, sijaj=0.04, rob=0.04, aoPbr=0.45, aoTekstura=0.9); T["piramida"].update(barva="#7a2622", lak=0.25, lakHrap=0.7, sijaj=0.04, rob=0.04, aoPbr=0.45, aoTekstura=0.9); T["papila"].update(barva="#c98a7a", lak=0.25, lakHrap=0.7, sijaj=0.04, rob=0.04, aoPbr=0.45, aoTekstura=0.9); T["papila"].pop("vrstni", None)
     T["arterija"].update(spekular=0.3, barva="#b32a22", hrap=0.47, lak=0.06, lakHrap=0.5, sijaj=0.04, rob=0.05, aoPbr=0.7, aoTekstura=0.6); T["vena"].update(spekular=0.3, barva="#4a5190", hrap=0.47, lak=0.06, lakHrap=0.5, sijaj=0.04, rob=0.05, aoPbr=0.7, aoTekstura=0.6)
     T["meh"].update(spekular=0.35, barva="#d5aa8a", hrap=0.46, lak=0.08, lakHrap=0.5, sijaj=0.04, rob=0.04, aoPbr=0.7); T["secevod"].update(spekular=0.35, barva="#d5aa8a", lak=0.08, lakHrap=0.7, sijaj=0.04, rob=0.04, aoPbr=0.6, aoTekstura=0.9); T["nadledvicna"].update(barva="#cc9449", lak=0.22, lakHrap=0.75, sijaj=0.04, sijajBarva="#ffe0a0", rob=0.04, aoPbr=0.5, aoTekstura=0.9)
-    T["mascoba"] = dict(barva="#e0bb77", lak=0.30, lakHrap=0.55, sijaj=0.05, sijajBarva="#fff0c8", rob=0.05, robBarva="#ffe2a0", aoPbr=0.6, aoTekstura=0.9)
+    T["mascoba"] = dict(barva="#e0bb77", lak=0.05, lakHrap=0.7, spekular=0.3, sijaj=0.02, sijajBarva="#fff0c8", rob=0.02, robBarva="#ffe2a0", aoPbr=0.6, aoTekstura=0.9)
     p = lambda barva, **k: dict(dict(barva=barva, lak=0.30, lakHrap=0.72, sijaj=0.04, rob=0.02, robBarva="#ffb9a4", aoPbr=0.62, aoTekstura=0.9, brezReza=True, naRezu=True), **k)
-    T.update({"povrsina-p": p("#7f3427", **RAVNO), "skorja-p": p("#b0654f", **RAVNO), "piramida-p": p("#7a2622", **RAVNO), "papila-p": p("#c98a7a", **RAVNO), "arterija-p": p("#b32a22", spekular=0.45, lak=0.14), "vena-p": p("#4a5190", spekular=0.45, lak=0.14), "meh-p": p("#e6c9ae", lak=0.34), "secevod-p": p("#d5aa8a", lak=0.34), "mascoba-p": p("#e0bb77", lak=0.32, lakHrap=0.55), "nadledvicna-p": p("#cc9449", **RAVNO)})
-    for k, x in T.items(): x["odsevMeja"] = 0.38 if k == "ovojnica" else 0.26  # brez belih pik ob obrisih in stikih
+    T.update({"povrsina-p": p("#7f3427", **RAVNO), "skorja-p": p("#b0654f", **RAVNO), "piramida-p": p("#7a2622", **RAVNO), "papila-p": p("#c98a7a", **RAVNO), "arterija-p": p("#b32a22", spekular=0.45, lak=0.14), "vena-p": p("#4a5190", spekular=0.45, lak=0.14), "meh-p": p("#e6c9ae", lak=0.34), "secevod-p": p("#d5aa8a", lak=0.34), "mascoba-p": p("#e0bb77", lak=0.22, lakHrap=0.6), "nadledvicna-p": p("#cc9449", **RAVNO)})
+    for k, x in T.items(): x["odsevMeja"] = 0.20 if k == "ovojnica" else 0.17 if k[:4] in ("arte", "vena") else 0.10 if k == "mascoba" else 0.24  # brez belih pik ob obrisih in stikih
     rezna = [k for k in T if k.endswith("-p")]; cela = ["ovojnica", "skorja", "arterija", "vena", "meh", "secevod", "mascoba", "nadledvicna"]
     D = j["deli"]
     if not any(d["id"] == "mascoba-sinusa" for d in D):

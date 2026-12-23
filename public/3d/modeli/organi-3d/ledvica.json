@@ -6,14 +6,14 @@
    "hrap": 0.8,
    "lak": 0,
    "lakHrap": 0.48,
-   "sijaj": 0.05,
+   "sijaj": 0.02,
    "ao": 0.85,
    "barva": "#7f3427",
    "sijajBarva": "#ffc9b8",
-   "rob": 0.05,
+   "rob": 0.01,
    "robBarva": "#ff9a86",
    "rez": "#b8634a",
-   "aoTekstura": 0.9,
+   "aoTekstura": 0.95,
    "rezPresek": {
     "vrsta": -1,
     "trak": true,
@@ -164,10 +164,10 @@
      "moc": 0.85
     }
    },
-   "hrapMnozilnik": 0.72,
-   "aoPbr": 0.5,
-   "spekular": 0.9,
-   "odsevMeja": 0.38
+   "hrapMnozilnik": 0.8,
+   "aoPbr": 0.7,
+   "spekular": 0.6,
+   "odsevMeja": 0.2
   },
   "skorja": {
    "hrap": 0.34,
@@ -291,7 +291,7 @@
    "rob": 0.04,
    "aoPbr": 0.45,
    "aoTekstura": 0.9,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "piramida": {
    "hrap": 0.34,
@@ -305,7 +305,7 @@
    "rob": 0.04,
    "aoPbr": 0.45,
    "aoTekstura": 0.9,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "papila": {
    "hrap": 0.34,
@@ -319,7 +319,7 @@
    "rob": 0.04,
    "aoPbr": 0.45,
    "aoTekstura": 0.9,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "secevod": {
    "hrap": 0.34,
@@ -349,7 +349,7 @@
    "aoPbr": 0.6,
    "aoTekstura": 0.9,
    "spekular": 0.35,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "arterija": {
    "hrap": 0.47,
@@ -384,7 +384,7 @@
    "normala": 0,
    "aoPbr": 0.7,
    "spekular": 0.3,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.17
   },
   "vena": {
    "hrap": 0.47,
@@ -419,7 +419,7 @@
    "normala": 0,
    "aoPbr": 0.7,
    "spekular": 0.3,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.17
   },
   "nadledvicna": {
    "hrap": 0.34,
@@ -439,7 +439,7 @@
    "rob": 0.04,
    "aoPbr": 0.5,
    "aoTekstura": 0.9,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "meh": {
    "hrap": 0.46,
@@ -473,19 +473,20 @@
    "normala": 0,
    "aoPbr": 0.7,
    "spekular": 0.35,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "mascoba": {
    "barva": "#e0bb77",
-   "lak": 0.3,
-   "lakHrap": 0.55,
-   "sijaj": 0.05,
+   "lak": 0.05,
+   "lakHrap": 0.7,
+   "spekular": 0.3,
+   "sijaj": 0.02,
    "sijajBarva": "#fff0c8",
-   "rob": 0.05,
+   "rob": 0.02,
    "robBarva": "#ffe2a0",
    "aoPbr": 0.6,
    "aoTekstura": 0.9,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.1
   },
   "povrsina-p": {
    "barva": "#7f3427",
@@ -499,7 +500,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.55,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "skorja-p": {
    "barva": "#b0654f",
@@ -513,7 +514,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.55,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "piramida-p": {
    "barva": "#7a2622",
@@ -527,7 +528,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.55,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "papila-p": {
    "barva": "#c98a7a",
@@ -541,7 +542,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.55,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "arterija-p": {
    "barva": "#b32a22",
@@ -555,7 +556,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.45,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.17
   },
   "vena-p": {
    "barva": "#4a5190",
@@ -569,7 +570,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.45,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.17
   },
   "meh-p": {
    "barva": "#e6c9ae",
@@ -582,7 +583,7 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "secevod-p": {
    "barva": "#d5aa8a",
@@ -595,12 +596,12 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "mascoba-p": {
    "barva": "#e0bb77",
-   "lak": 0.32,
-   "lakHrap": 0.55,
+   "lak": 0.22,
+   "lakHrap": 0.6,
    "sijaj": 0.04,
    "rob": 0.02,
    "robBarva": "#ffb9a4",
@@ -608,7 +609,7 @@
    "aoTekstura": 0.9,
    "brezReza": true,
    "naRezu": true,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   },
   "nadledvicna-p": {
    "barva": "#cc9449",
@@ -622,7 +623,7 @@
    "brezReza": true,
    "naRezu": true,
    "spekular": 0.55,
-   "odsevMeja": 0.26
+   "odsevMeja": 0.24
   }
  },
  "deli": [
@@ -907,8 +908,8 @@
  },
  "velikost": 0.1268,
  "trikotniki": {
-  "racunalnik": 237904,
-  "telefon": 71166
+  "racunalnik": 220498,
+  "telefon": 64552
  },
  "luci": [
   {

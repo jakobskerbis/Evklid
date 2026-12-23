@@ -51,7 +51,7 @@ def uv(T, W, trak):
     """Karte xatlas za vse osnovne mreže in ravne pravokotnike reza. Vrne sloje {ime: dict(V, N, F, px, izvor)} in preslikave ravnin."""
     A = xatlas.Atlas(); red = []; pov = 0
     for ime, (m, G, polje) in T.items():
-        if ime.split("-")[0] not in GOST or ime.endswith(("zunaj", "cep", "polno")): continue
+        if ime.split("-")[0] not in GOST or ime.endswith(("cep", "polno", "rob")): continue
         V, F = tri(m); g = G.grad(polje, V, G.k * 1.6); V2, N, F2, izv = razcepi(V, F); g = g[izv]; w = st(0.75, 0.95, (g * N).sum(1))[:, None] * 0.7; N = e(N * (1 - w) + g * w); s = GOST[ime.split("-")[0]]
         A.add_mesh((V2 * s).astype(np.float32), F2.astype(np.uint32), N.astype(np.float32)); red.append((ime, V2, N, F2, izv)); pov += s * s * np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1).sum() / 2
     for ime, (x0, y0, x1, y1, s) in RAVNE.items(): V = np.array([(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)], float); A.add_mesh((V * s).astype(np.float32), np.array([[0, 1, 2], [0, 2, 3]], np.uint32), np.tile([0, 0, 1.0], (4, 1)).astype(np.float32)); red.append((ime, V, None, None, None)); pov += s * s * (x1 - x0) * (y1 - y0)
@@ -119,16 +119,17 @@ def deli(T, S, R, trakP):
     veliki = lambda M, naj=1.0: mf.Manifold.batch_boolean([k for k in M.decompose() if k.volume() > naj], mf.OpType.Add)
     def p(ime, tk, de, M, d, r, prosta=None): izh.append((ime, tk, de, "p", razstavi(veliki(pol(M, d), 0.02), Z0 + d, r, poen=.0012, prosta=prosta)))
     def cel(ime, tk, de, M): izh.append((ime, tk, de, "p", razstavi(M)))
-    ks = [enobarvna(T[v + "-zunaj"][0], trakP["skorja"]) for v in ("arterijaP", "venaP")]; izrez = ks[0] + ks[1]; L = rav("ledvica")
+    L = rav("ledvica")
     c("Kidney capsule L (lastno)", "ovojnica", "ovojnica", B["ovojnica"]); c("Kidney cortex L (lastno)", "skorja", "skorja", B["skorja"]); cr = "abceghikm"
     for k in range(len(cr)): c(f"Renal pyramid {cr[k]} (lastno)", "piramida", "piramide", B[f"piramida-{k}"]); c(f"Renal papilla {cr[k]} (lastno)", "papila", "papile", B[f"papila-{k}"])
-    for v, en in (("arterija", "Renal artery (lastno)"), ("vena", "Renal vein (lastno)")): c(en, v, "ledvicna-" + v, B[v] + enobarvna(T[v + "-cep"][0], trakP[v]))
+    for v, en in (("arterija", "Renal artery (lastno)"), ("vena", "Renal vein (lastno)")): c(en, v, "ledvicna-" + v, B[v] + enobarvna(T[v + "-cep"][0], trakP[v]) + enobarvna(T[v + "-rob"][0], trakP["rob-" + v]))
     c("Evklid renal pelvis and calyces (lastno)", "meh", "meh", B["meh"] + enobarvna(T["meh-polno"][0], trakP["meh"])); c("Ureter (lastno)", "secevod", "secevod", B["secevod"]); c("Renal sinus fat (lastno)", "mascoba", "mascoba-sinusa", B["mascoba"]); c("Suprarenal gland (lastno)", "nadledvicna", "nadledvicna", B["nadledvicna"])
     pir = B["piramida-0"]; pap = B["papila-8"]
     for k in range(7): pir = pir + B[f"piramida-{k}"]; pap = pap + B[f"papila-{k}"]
     # rezna ploskev je razdeljena, ne naložena v plasti (vsi na isti višini s skupnimi oglišči na stikih: brez stopnic in rež): sredica leži v plošči debeline PLAST, dno pod njo ima isto sliko (tap izbere pravega, brez utripanja in brez rež na stikih)
-    rezina = lambda M: M.trim_by_plane((0.0, 0.0, 1.0), Z0 - PLAST); pir = rezina(pir) - pap; casa = lambda V: np.abs(T["meh"][1].vz(T["meh"][2], V)) < .3
-    p("Kidney capsule L cut (lastno)", "povrsina-p", "ovojnica", veliki(B["ovojnica"] - izrez - rezina(B["skorja"]) - pir - pap), SL["ovojnica"], L); p("Kidney cortex L cut (lastno)", "skorja-p", "skorja", veliki(B["skorja"] - izrez - pir - pap), SL["skorja"], L)
+    rezina = lambda M: M.trim_by_plane((0.0, 0.0, 1.0), Z0 - PLAST); pir = rezina(pir); casa = lambda V: np.abs(T["meh"][1].vz(T["meh"][2], V)) < .3
+    # ob steni sinusa ovojnice v prerezu ni: 0,03 mm debel pas je bil na žilah črtkana bela črta
+    p("Kidney capsule L cut (lastno)", "povrsina-p", "ovojnica", veliki(B["ovojnica"] - enobarvna(T["skorja-polno"][0], trakP["skorja"]) - rezina(B["skorja"]) - pir - pap), SL["ovojnica"], L); p("Kidney cortex L cut (lastno)", "skorja-p", "skorja", veliki(B["skorja"] - pir - pap), SL["skorja"], L)
     p("Renal pyramids cut (lastno)", "piramida-p", "piramide", pir, SL["piramide"], L, lambda V: np.zeros(len(V), bool)); p("Renal papillae cut (lastno)", "papila-p", "papile", pap, SL["papile"], L, casa)
-    for v, en in (("arterija", "Renal artery cut (lastno)"), ("vena", "Renal vein cut (lastno)")): cel(en, v + "-p", "ledvicna-" + v, B[v + "P"] + enobarvna(T[v + "-cep"][0], trakP[v]))
-    p("Evklid renal pelvis and calyces cut (lastno)", "meh-p", "meh", B["meh"], 0.0, L); p("Ureter cut (lastno)", "secevod-p", "secevod", B["secevod"], 0.0, L); cel("Renal sinus fat cut (lastno)", "mascoba-p", "mascoba-sinusa", B["mascobaR"] - izrez); p("Suprarenal gland cut (lastno)", "nadledvicna-p", "nadledvicna", B["nadledvicna"], SL["nadledvicna"], rav("nadledvicna")); return izh
+    for v, en in (("arterija", "Renal artery cut (lastno)"), ("vena", "Renal vein cut (lastno)")): cel(en, v + "-p", "ledvicna-" + v, B[v + "P"] + enobarvna(T[v + "-cep"][0], trakP[v]) + enobarvna(T[v + "P-rob"][0], trakP["rob-" + v]))
+    p("Evklid renal pelvis and calyces cut (lastno)", "meh-p", "meh", B["meh"], 0.0, L); p("Ureter cut (lastno)", "secevod-p", "secevod", B["secevod"], 0.0, L); cel("Renal sinus fat cut (lastno)", "mascoba-p", "mascoba-sinusa", B["mascobaR"]); p("Suprarenal gland cut (lastno)", "nadledvicna-p", "nadledvicna", B["nadledvicna"], SL["nadledvicna"], rav("nadledvicna")); return izh
