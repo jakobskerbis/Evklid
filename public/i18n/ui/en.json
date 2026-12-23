@@ -4682,6 +4682,8 @@
   "child.create": "Create profile",
   "reset.saved": "Password changed",
   "reset.newLink": "Send a new link",
+  "reset.expired": "This link has expired or has already been used. Request a new one.",
+  "child.intro": "Every student has their own profile with a learning path and progress.",
   "birth.missing": "Enter your date of birth. We use it to check whether you can create the account yourself or a parent should create it.",
   "birth.enter": "Enter a valid date of birth.",
   "birth.underAge": "Thank you. Because you are younger than {age}, payments now go through a parent or guardian. Show them the page for parents, which explains what this app is and what data we keep.",

@@ -838,8 +838,9 @@ function dismissBubble() {
 function openChat() {
   unread = 0;
   hidePreview();
-  // Ležeč telefon: v listu bi za sporočila ostalo le ~48 px (UX-124), zato klepet čez cel zaslon; ← vrne na pogled.
-  if ((sheetMode() && window.innerHeight < NIZEK) || !openWindow("chat")) ctx.showView("chat");
+  // Ležeč telefon: v listu bi za sporočila ostalo le ~48 px (UX-124), zato klepet čez cel zaslon; ← in Nazaj vrneta na isti
+  // zaslon, tudi v odprto lekcijo.
+  if ((sheetMode() && window.innerHeight < NIZEK) || !openWindow("chat")) ctx.klepetCez();
   refreshBubble();
 }
 

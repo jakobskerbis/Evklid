@@ -12,6 +12,7 @@ globalThis.addEventListener ??= noop;
 globalThis.matchMedia ??= () => ({ matches: false, addEventListener: noop });
 globalThis.localStorage ??= { getItem: () => null, setItem: noop, removeItem: noop };
 
+const { vRoku } = await import("../../public/kliki.js");
 const { zasedi, oznaciIzbiro } = await import("../../public/naloga-ux.js");
 const { lessonFromTopic, vrnitevLekcije, nazajNaNalogo, leaveUci } = await import("../../public/uci-se.js");
 
@@ -19,7 +20,8 @@ test("rok: prekinjena zahteva, ne pa čakanje med objavo; odgovor ne gre na stre
   const busy = (r) => r.status === 502;
   let klici = 0;
   const visi = (u, { signal }) => (klici++, new Promise((_, ne) => signal.addEventListener("abort", () => ne(new Error("abort")))));
-  assert.equal(await fetchThroughRestart("/x", {}, { busy, fetchFn: visi, rok: 10 }), null);
+  assert.equal(await fetchThroughRestart("/x", {}, { busy, fetchFn: visi, rok: 10 }), undefined); // prepozno: ne na vaje brez povezave
+  assert.equal(await fetchThroughRestart("/x", {}, { busy, fetchFn: async () => { throw new TypeError("failed"); }, rok: 10 }), null); // ni povezave
   assert.equal(klici, 1);
   // Objava: ponovni poskusi trajajo dlje od roka, odgovor vseeno pride v istem klicu.
   const odgovori = [502, 502, 502, 200];
@@ -27,6 +29,12 @@ test("rok: prekinjena zahteva, ne pa čakanje med objavo; odgovor ne gre na stre
   assert.equal(res.status, 200);
   const vad = fs.readFileSync("public/vadnica.js", "utf8");
   for (const pot of ["practice/next", "/hint", "/answer", "/competition", "/exams"]) assert.match(vad, new RegExp(`${pot}[^\\n]*rok: CAKAJ_MS`), pot);
+});
+
+test("vRoku: skupen ali vnaprej prenesen GET, ki obvisi, dobi rok klicatelja (UX-132)", async () => {
+  await assert.rejects(vRoku(new Promise(() => {}), 10, () => new Error("prepozno")), /prepozno/);
+  assert.equal(await vRoku(Promise.resolve(7), 10, () => new Error("prepozno")), 7);
+  assert.equal(await vRoku(Promise.resolve(8), 0), 8);
 });
 
 test("zasedi: gumb je takoj onemogočen, po sprostitvi enak kot prej (UX-133)", () => {
@@ -56,6 +64,11 @@ test("oznaciIzbiro: napačna izbira in ob rešitvi pravilna možnost (UX-157)", 
   // Že preverjena naloga (izgubljen odgovor): izid velja za prejšnjo izbiro, napačna nova ne sme biti zelena.
   oznaciIzbiro(card, "0", { correct: true, correctIndex: 2 });
   assert.deepEqual(stanje(), ["bad", "", "right"]);
+  // Nov odgovor je na poti: stare oznake gredo. Že preverjena naloga testa rešitve ne pove: brez sodbe.
+  oznaciIzbiro(card, "1");
+  assert.deepEqual(stanje(), ["", "izbrana", ""]);
+  oznaciIzbiro(card, "0", { closed: true, correct: true });
+  assert.deepEqual(stanje(), ["izbrana", "", ""]);
 });
 
 test("lekcija iz naloge: vrnitev velja enkrat in le iz iste lekcije; odhod iz »Uči se« jo pozabi (UX-128)", () => {

@@ -21,6 +21,7 @@ const poslji = (p, besedilo) => p.evaluate((b) => {
   i.dispatchEvent(new Event("input", { bubbles: true }));
   document.querySelector("#composer").requestSubmit();
 }, besedilo);
+const dom = (p, sel) => p.evaluate((x) => document.querySelector(x).click(), sel);
 // Mehurček je na drugih zaslonih šele, ko obstaja pogovor.
 async function zPogovorom(p) {
   await zavihek(p, "chat");
@@ -46,8 +47,10 @@ test("po odgovoru so gumbi pod njim vidni brez drsenja (UX-160), naslov ima pros
       return { naslov: r("#chat-title").width, oznake: r("#chat-state"), napaka: r("#chat-bug"), ideja: r("#chat-idea"), glava: r(".chat-head").bottom, rob: innerWidth };
     });
     assert.ok(m.naslov > 100, `naslov ${m.naslov} px`);
-    assert.ok(m.oznake.right <= m.napaka.left + 1 && m.napaka.right <= m.ideja.left + 1 && m.ideja.right <= m.rob, JSON.stringify(m));
-    assert.ok(m.napaka.top < m.oznake.bottom && m.ideja.top < m.oznake.bottom, "gumba sta v vrstici oznak");
+    // »Prijavi napako« v vrstici oznak, »Predlagaj« ob naslovu: z obema v vrstici oznak se te prelomijo v tretjo.
+    assert.ok(m.oznake.right <= m.napaka.left + 1 && m.napaka.right <= m.rob && m.ideja.right <= m.rob, JSON.stringify(m));
+    assert.ok(m.napaka.top < m.oznake.bottom && m.ideja.bottom <= m.oznake.top + 1, JSON.stringify(m));
+    assert.ok(m.glava < 120, `glava ${m.glava} px`);
     assert.deepEqual(p.napake, []);
   } finally {
     await ctx.close();
@@ -117,6 +120,45 @@ test("ležeč telefon: mehurček odpre cel klepet, ne nizkega lista (UX-124)", o
       const v = document.querySelector("#view-chat");
       return v && !v.hidden && !v.closest(".okno") && !v.classList.contains("in-okno") && document.querySelector("#messages").clientHeight > 100;
     });
+    // ← in tipka Nazaj vrneta v odprto lekcijo na isto mesto, ne na Učno pot.
+    await dom(p, "#chat-back");
+    await p.waitForSelector("#view-uci:not([hidden]) #tb-body .tb-topic");
+    await dom(p, "#tb-body .tb-topic:not(.pending)");
+    await p.waitForSelector(".tb-main .tb-tools", { state: "attached" });
+    const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
+    await p.evaluate(() => (document.querySelector("#view-textbook").scrollTop = 200));
+    const prej = await vrh();
+    const ime = await p.locator(".tb-main .tb-title").textContent();
+    assert.ok(prej > 50, `lekcija se pomika (${prej})`);
+    for (const nazaj of ["#chat-back", null]) {
+      await p.waitForTimeout(100); // dogodek »scroll«
+      await p.click("#chat-bubble .cb-main");
+      await p.waitForSelector("#view-chat:not([hidden])");
+      if (nazaj) await dom(p, nazaj);
+      else await p.goBack();
+      await p.waitForSelector("#view-uci:not([hidden]) .tb-main .tb-tools", { state: "attached" });
+      await p.waitForFunction((y) => Math.abs(document.querySelector("#view-textbook").scrollTop - y) < 5, prej);
+      assert.equal(await p.locator(".tb-main .tb-title").textContent(), ime);
+    }
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("okno »Tvoje sporočilo« je v celoti nad Evklidovo tipkovnico (UX-146)", opts, async () => {
+  const { ctx, p } = await odpri("tvoje-sporocilo@test.si", { ...TELEFON, viewport: { width: 360, height: 740 } });
+  try {
+    await zavihek(p, "chat");
+    await p.tap("#input");
+    await p.waitForSelector("body.tk-open", { state: "attached" });
+    await p.evaluate(() => {
+      const i = document.querySelector("#input");
+      i.focus();
+      i.value = "Pri tej nalogi ne razumem, zakaj najprej odvajamo zunanjo funkcijo. ".repeat(9);
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await p.waitForSelector(".razpri-composer");
+    await p.waitForFunction(() => document.querySelector(".razpri-composer").getBoundingClientRect().bottom <= document.querySelector("body > .tk").getBoundingClientRect().top);
   } finally {
     await ctx.close();
   }

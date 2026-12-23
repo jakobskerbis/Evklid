@@ -110,7 +110,13 @@ async function check(code) {
     // tooMany: preveč napačnih kod s tega naslova (15 min); busy: skupna meja napačnih kod, brez obljube časa.
     if (res.status === 429) return showBad(r.busy ? "vab.busy" : "vab.tooMany");
     if (!res.ok) return showBad("vab.error");
-    if (!r.ok) return showBad(r.used ? "vab.usedText" : "vab.badText");
+    if (!r.ok) {
+      try {
+        // Shranjena koda, ki ne velja več, se ob naslednjem obisku ne preverja znova (šteje med napačne kode naslova).
+        if (localStorage.getItem(KEY)?.toLowerCase() === code.toLowerCase()) localStorage.removeItem(KEY);
+      } catch {}
+      return showBad(r.used ? "vab.usedText" : "vab.badText");
+    }
     remember(code.toLowerCase());
     await showOk(r.do, code);
   } catch {

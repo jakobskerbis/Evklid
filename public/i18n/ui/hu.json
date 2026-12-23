@@ -4680,6 +4680,8 @@
   "child.create": "Profil létrehozása",
   "reset.saved": "A jelszó megváltozott",
   "reset.newLink": "Új link küldése",
+  "reset.expired": "A hivatkozás lejárt vagy már felhasználták. Kérj újat.",
+  "child.intro": "Minden diáknak saját profilja van tanulási úttal és haladással.",
   "birth.missing": "Add meg a születési dátumodat. Ebből ellenőrizzük, hogy magad hozhatod-e létre a fiókot, vagy egy szülőnek kell létrehoznia.",
   "birth.enter": "Adj meg egy érvényes születési dátumot.",
   "birth.underAge": "Köszönjük. Mivel {age} évesnél fiatalabb vagy, a fizetések mostantól a szülőn vagy gondviselőn keresztül történnek. Mutasd meg neki a szülőknek szóló oldalt, ahol le van írva, mi ez az alkalmazás és milyen adatokat őrzünk.",

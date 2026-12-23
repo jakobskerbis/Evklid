@@ -708,12 +708,12 @@ export function namestiPrijavo(app, ctx) {
     const check = req.body?.check === true;
     if (!check && password.length < 8) return res.status(400).json({ error: "Geslo mora imeti vsaj 8 znakov." });
     const p = token && db.prepare("SELECT * FROM parents WHERE reset_token_hash = ?").get(sha256(token));
-    if (!p || Date.parse(p.reset_expires_at) < Date.now()) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo." });
+    if (!p || Date.parse(p.reset_expires_at) < Date.now()) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo.", code: "povezava_potekla" });
     // { token, check: true }: ob odprtju povezave samo, kaj bi novo geslo izbrisalo (AUDIT-135); nič se ne spremeni.
     if (check) return res.json({ ok: true, drop: preConfirmLoss(p) });
     const hash = await hashPassword(password);
     // Povezava velja enkrat: ob hkratnih zahtevah z istim žetonom uspe le prva.
-    if (!db.prepare("SELECT 1 FROM parents WHERE id = ? AND reset_token_hash = ?").get(p.id, p.reset_token_hash)) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo." });
+    if (!db.prepare("SELECT 1 FROM parents WHERE id = ? AND reset_token_hash = ?").get(p.id, p.reset_token_hash)) return res.status(400).json({ error: "Povezava je potekla. Zahtevaj novo.", code: "povezava_potekla" });
     // Nepotrjen račun: novo geslo nastavi lastnik nabiralnika, račun pa je lahko ustvaril kdo drug (#747 pregled 2).
     // Tudi kodo vabila je vnesel tisti, ki ga je ustvaril, ne nujno lastnik nabiralnika (#819).
     dropPreConfirm(p, req, "reset");

@@ -104,6 +104,19 @@ test("klepet in lekcija iz naloge: ← in Nazaj vrneta na isto nalogo z vnosom i
       else await p.goBack();
       await enako(`lekcija ${nazaj || "Nazaj"}`);
     }
+    // Klepet iz lekcije: vrnitev pokaže lekcijo na istem mestu (pomika se #view-textbook, ne okno).
+    await dom(p, "#t-lesson");
+    await p.waitForSelector("#view-uci:not([hidden]) .tb-main :is(#tb-ask, #tb-ask-topic, [data-step])", { state: "attached" });
+    for (let i = 0; i < 40 && !(await p.locator("#tb-ask, #tb-ask-topic").count()); i++) await dom(p, "#tb-next");
+    const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
+    await p.evaluate(() => (document.querySelector("#view-textbook").scrollTop = 1e6));
+    const prej = await vrh();
+    assert.ok(prej > 50, `lekcija se pomika (${prej})`);
+    await p.evaluate(() => document.querySelector("#tb-ask, #tb-ask-topic").click());
+    await p.waitForSelector("#view-chat:not([hidden]) #chat-return:not([hidden])");
+    await dom(p, "#chat-return");
+    await p.waitForSelector("#view-uci:not([hidden]) #view-textbook");
+    assert.ok(Math.abs((await vrh()) - prej) < 5, `isto mesto v lekciji: ${prej} -> ${await vrh()}`);
     assert.deepEqual(p.napake, []);
   } finally {
     await ctx.close();
@@ -203,4 +216,35 @@ test("Priprava na test: prvi korak ima pot nazaj na Učno pot (UX-125)", opts, a
 test.after(async () => {
   await chromium?.close();
   srv?.close();
+});
+
+test("strežnik ne odgovori: napaka z gumbom, ne naloga brez povezave; tudi ob vnaprej prenesenem GET (UX-132)", opts, async () => {
+  const { ctx, p } = await naUcniPoti("visi@test.si");
+  try {
+    for (const [mod, iz, v] of [["naloga-ux", "CAKAJ_MS = 30000", "CAKAJ_MS = 1500"], ["kliki", "rok: 10_000", "rok: 800"]])
+      await p.route(`**/${mod}.js*`, async (r) => {
+        const res = await r.fetch();
+        const js = await res.text();
+        assert.ok(js.includes(iz), `${mod}: ${iz}`);
+        await r.fulfill({ response: res, body: js.replace(iz, v) });
+      });
+    await p.reload();
+    await p.waitForSelector("#xp-card [data-danes-topic]", { state: "attached" });
+    await p.waitForFunction(() => Object.keys(localStorage).some((k) => k.startsWith("evklid.offline.pack")));
+    await doNaloge(p);
+    const id = await naloga(p);
+    await p.route("**/practice/next", () => {}); // nikoli ne odgovori
+    await vpisi(p, pravilen(id));
+    await oddaj(p);
+    await p.waitForSelector("#fb-next", { state: "attached" });
+    await dom(p, "#fb-next");
+    await p.waitForSelector("#practice > .nalozi-napaka button", { state: "attached" });
+    assert.equal(await naloga(p), id, "brez naloge iz paketa brez povezave");
+    await p.unroute("**/practice/next");
+    await dom(p, "#practice > .nalozi-napaka button");
+    await p.waitForFunction((n) => Number(document.querySelector("#practice .card.task")?.dataset.taskId) !== n, id);
+    assert.ok((await naloga(p)) > id, "naloga s strežnika");
+  } finally {
+    await ctx.close();
+  }
 });
