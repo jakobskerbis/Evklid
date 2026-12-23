@@ -162,7 +162,7 @@ $\delta = \dfrac{|0 + 3 + 0 - 12|}{3} = \dfrac{9}{3} = 3$. Plošča je debela $3
 - **»$ax + by + cz = d$ je premica.«** Navada iz ravnine. V prostoru ena enačba določi ravnino. Popravek: premico zapiši parametrično ali kot presek dveh ravnin (dve enačbi).
 - **»Smerna vektorja nista vzporedna, torej se premici sekata.«** Tako sklepaš, ker v ravnini drugih možnosti ni. V prostoru sta lahko mimobežni. Popravek: preveri še $\overrightarrow{AB} \cdot (\vec e_1 \times \vec e_2) = 0$.
 - **Kot med premico in ravnino s kosinusom.** Kosinus med $\vec e$ in $\vec n$ da kot med premico in **normalo**, torej $90^\circ - \varphi$. Popravek: uporabi $\sin\varphi$. Pri dveh premicah ali dveh ravninah pa kosinus.
-- **Razdalja brez deljenja z $|\vec n|$.** Vstaviš točko v enačbo, dobiš $-3$ in misliš, da je razdalja $3$ ali celo $-3$. Vrednost $ax_1 + by_1 + cz_1 - d$ je razdalja le, če je $|\vec n| = 1$. Popravek: absolutna vrednost in deljenje z $\sqrt{a^2 + b^2 + c^2}$.
+- **Razdalja brez deljenja z $|\vec n|$.** Vstaviš točko v enačbo, dobiš $-3$ in misliš, da je razdalja $3$ ali celo $-3$. Vrednost $ax_1 + by_1 + cz_1 - d$ je (do predznaka) razdalja za vsako točko le, če je $|\vec n| = 1$. Popravek: absolutna vrednost in deljenje z $\sqrt{a^2 + b^2 + c^2}$.
 - **Isti parameter pri dveh premicah.** Pri iskanju presečišča pišeš $\vec r_A + t\,\vec e_1 = \vec r_B + t\,\vec e_2$. To zahteva, da obe »prideta« v točko ob istem $t$, kar ni potrebno. Popravek: vzemi različna parametra $t$ in $s$.
 
 ## Povzetek
