@@ -8,7 +8,7 @@ from orodja import *
 from polja import najvecja, vzporedno, vzporedno2, odpri
 
 # Os podaljšane hrbtenjače in hrbtenjače (y, z; mm MNI) od preseka S0 navzdol
-S0 = np.array([-39.6, -55.0]); SMER0 = np.array([-0.30, -0.954]); SMER1 = np.array([-0.10, -0.995]); DOLZINA = 33.0; PREHOD = 15.0
+S0 = np.array([-39.6, -55.0]); SMER0 = np.array([-0.30, -0.954]); SMER1 = np.array([-0.10, -0.995]); DOLZINA = 21.0; PREHOD = 15.0
 CORD = (6.3, 4.7)  # polosi vratne hrbtenjače (x, spredaj–zadaj; MNI je ≈ 8 % večji od povprečja)
 VRH_ZAV = np.array([[-110, -52.0], [-78, -52.5], [-75, -53.5], [-70, -55.0], [-65, -58.0], [-60, -60.4], [-55, -61.0], [-50, -60.3], [-48, -57.5], [-46, -53.0]])
 
@@ -33,7 +33,7 @@ def ravnaj_kabel(T, I, o, h):
     X = [o[c] + h * np.arange(T.shape[2 - c]) for c in range(3)]; kz = X[2] < -45; ky = (X[1] > -108) & (X[1] < -20); kx = np.abs(X[0]) < 16; ix = np.ix_(*(np.flatnonzero(k) for k in (kz, ky, kx))); B = T[ix].copy(); J = gf(I[ix].astype(np.float32), 2.0)
     z, y, x = np.meshgrid(X[2][kz], X[1][ky], X[0][kx], indexing="ij"); P = np.c_[x.ravel(), y.ravel(), z.ravel()]; s, xx, n = kabel_koord(P); s, n = s.reshape(B.shape), n.reshape(B.shape)
     zt = np.interp(y, VRH_ZAV[:, 0], VRH_ZAV[:, 1]); temno = J < 138
-    B &= ~((np.abs(x) < 13) & (y < -45.5) & (z < zt + 1.6) & (temno | (z < zt - 6)))  # zavihana hrbtenjača pod tonzilama
+    B &= ~((y < -45.5) & ((x / 9.5) ** 2 + ((z - zt + 3.2) / np.where(z > zt - 3.2, 4.6, 7.5)) ** 2 < 1) & (temno | (z < zt - 6)))  # zavihana hrbtenjača pod tonzilama (elipsast presek)
     B &= ~((s > 0) & ((np.hypot(x / 9.8, n / 8.8) < 1) | ((np.abs(x) < 13) & (n > -7) & temno)))
     # presek pri S0 → predznačena razdalja v (x, n)
     g = np.arange(-14, 14.01, 0.1); gx, gn = np.meshgrid(g, g, indexing="ij"); _, C, T_ = os_kabla(); i = np.argmin(np.abs(os_kabla()[0])); t = T_[i]; N = np.array([-t[1], t[0]]); R = Raster(T.astype(np.uint8), o, h); Ir = Raster(I, o, h)
@@ -42,6 +42,7 @@ def ravnaj_kabel(T, I, o, h):
     d0 = gf(edt(~q) * 0.1 - edt(q) * 0.1, 3); k = np.hypot(gx / CORD[0], gn / CORD[1]); d1 = (k - 1) * min(CORD); th = np.abs(gx)
     d1 = np.maximum(d1, 0.55 - np.hypot(gx, 0.0) - 0.0 * gx) if 0 else d1; d1 += 1.5 * np.exp(-((gx / 0.45) ** 2)) * gl(2.2, 5.0, gn) + 0.6 * np.exp(-((gx / 0.4) ** 2)) * gl(-3.0, -5.0, gn)  # sprednja razpoka, zadajšnji žleb
     w = gl(0, PREHOD, s); a = Raster(d0.T, [g[0], g[0], 0], 0.1); vz2 = lambda D: _bil(D, (x.ravel() - g[0]) / 0.1, (n.ravel() - g[0]) / 0.1).reshape(B.shape); D = vz2(d0) * (1 - w) + vz2(d1) * w; D = np.maximum(D, s - DOLZINA)
+    B = odpri(B, 0.6, h)
     B |= (s > -0.4) & (D < 0) & (np.abs(x) < 13); T[ix] = B; return T
 
 

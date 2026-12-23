@@ -4,15 +4,16 @@ import sys, io, os, json, struct, time, pickle, numpy as np, xatlas
 from PIL import Image
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 from orodja import *
-from mreza import Srednja, polje
-from deli import zgladi
+from mreza import Srednja, polje, OK
+from deli import zgladi, sosednost
 from sumi import rastr, red_ogl
 from telo import vir_kabla
 import slikanje
 
-NAST = {"racunalnik": dict(tex=4096, orm=2048, kv=(72, 62, 70), pad=3), "telefon": dict(tex=2048, orm=1024, kv=(66, 56, 66), pad=2)}
+NAST = {"racunalnik": dict(tex=4096, orm=2048, kv=(70, 58, 62), pad=3), "telefon": dict(tex=2048, orm=1024, kv=(66, 56, 66), pad=2)}
 GOST = {"skorja": 1.0, "mali": 1.25, "deblo": 1.25, "bela": 1.3, "medmozgani": 1.5, "rez": 2.3}
 MERILO = 0.918  # MNI → povprečna velikost (≈ 1300 cm3, dolžina ≈ 17 cm)
+OKN = OK.normale
 osnova = lambda t: t[:-2] if t.endswith("-p") else t
 v_glb = lambda P: np.c_[-P[:, 0], P[:, 2], P[:, 1]]
 
@@ -31,21 +32,24 @@ def senca(B): return np.clip(1 - 0.38 * gl(0.52, 0.95, B[:, 0]) - 0.42 * gl(0.52
 
 
 def zberi(d, O, sr):
-    izh = []
+    izh = []; a, b, r = d["kosi"]; Fv = np.vstack([a["F"], b["F"]]); D = sosednost(a["V"], Fv); G = a["V"].copy(); fiks = np.abs(G[:, 0] - sr(G[:, 1], G[:, 2])) < 1e-3
+    for _ in range(12): G = 0.4 * G + 0.6 * (D @ G)
+    a["G"] = b["G"] = G; a["NG"] = b["NG"] = OKN(G, Fv); r["G"] = r["V"]; r["NG"] = r["N"]
     for k in d["kosi"]:
-        c = k["V"][k["F"]].mean(1); lv = c[:, 0] - sr(c[:, 1], c[:, 2]) < 0.05; b = zgosti(O, c, lv)[:, 1] if k["tk"][0] != "rez" else np.zeros(len(c)); skr = b > 0.76; skr |= np.char.endswith(k["tk"].astype(str), "-p") & (np.abs(c[:, 0]) < 9) & (np.abs(c[:, 0] - sr(c[:, 1], c[:, 2])) < 6) & (b > 0.55)
+        c = k["V"][k["F"]].mean(1); lv = c[:, 0] - sr(c[:, 1], c[:, 2]) < 0.05; b = zgosti(O, c, lv)[:, 1] if k["tk"][0] != "rez" else np.zeros(len(c)); skr = np.char.endswith(k["tk"].astype(str), "-p") & (np.abs(c[:, 0]) < 9) & (np.abs(c[:, 0] - sr(c[:, 1], c[:, 2])) < 6) & (b > 0.55)
         skr = zgladi(skr, k["V"], k["F"], 4) == "True"
         for t in np.unique(k["tk"]):
             for s in (False, True):
                 q = (k["tk"] == t) & (skr == s)
-                if q.any(): F = k["F"][q]; u, i = np.unique(F, return_inverse=True); izh.append(dict(V=k["V"][u], F=i.reshape(-1, 3), N=k["N"][u], tk=t, skrit=s, del_=k["del_"][q]))
+                if q.any(): F = k["F"][q]; u, i = np.unique(F, return_inverse=True); izh.append(dict(V=k["V"][u], G=k["G"][u], NG=k["NG"][u], F=i.reshape(-1, 3), N=k["N"][u], tk=t, skrit=s, del_=k["del_"][q]))
     return izh
 
 
 def zlozi(T, W, pad):
+    """UV karte se računajo na zglajeni (rahlo napihnjeni) ploskvi: manj in večjih kart, stene brazd dobijo manj tekslov."""
     A = xatlas.Atlas(); g = 0
     for t in T:
-        s = GOST[osnova(t["tk"])] * (0.4 if t["skrit"] else 1.0); A.add_mesh((t["V"] * s).astype(np.float32), t["F"].astype(np.uint32), t["N"].astype(np.float32)); g += s * s * np.linalg.norm(np.cross(t["V"][t["F"][:, 1]] - t["V"][t["F"][:, 0]], t["V"][t["F"][:, 2]] - t["V"][t["F"][:, 0]]), axis=1).sum() / 2
+        s = GOST[osnova(t["tk"])] * (0.4 if t["skrit"] else 1.0); G = t["G"]; F = t["F"]; A.add_mesh((G * s).astype(np.float32), F.astype(np.uint32), t["NG"].astype(np.float32)); g += s * s * np.linalg.norm(np.cross(G[F[:, 1]] - G[F[:, 0]], G[F[:, 2]] - G[F[:, 0]]), axis=1).sum() / 2
     c = xatlas.ChartOptions(); c.max_iterations = 1; c.max_cost = 30.0; c.normal_deviation_weight = 0.6; c.roundness_weight = 0.005; c.straightness_weight = 2.0; p = xatlas.PackOptions(); p.padding = pad; p.bilinear = True; p.resolution = 0; p.rotate_charts = True
     p.texels_per_unit = float(np.sqrt(W * W * 0.60 / g)); A.generate(c, p); print("UV", A.width, A.height, "kart", A.chart_count, "izkoristek", round(A.utilization, 2), "teksel/mm", round(p.texels_per_unit, 2), flush=True); s = min(1.0, W / A.width, W / A.height)
     for i, t in enumerate(T): m, F, uv = A[i]; t.update(V=t["V"][m], N=t["N"][m], F=F.astype(np.int64), px=uv * [A.width * s, A.height * s])
@@ -59,8 +63,8 @@ def tangente(V, N, uv, F):
 
 
 def visoke_normale(m):
-    p = np.load(f"{m}/polja-a.npz"); T = np.load(f"{m}/telo200.npy"); from polja import vzporedno
-    return Raster(vzporedno(lambda X: (gf(X.astype(np.float32), 1.15) * 255 + 0.5).astype(np.uint8), T, n=3), p["o"], float(p["h"]))
+    p = np.load(f"{m}/polja-a.npz"); T = np.load(f"{m}/telo200f.npy"); from polja import vzporedno
+    return Raster(vzporedno(lambda X: (gf(X.astype(np.float32), 1.8) * 255 + 0.5).astype(np.uint8), T, n=3), p["o"], float(p["h"]))
 
 
 def natancno(U, P, N):

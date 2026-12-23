@@ -29,6 +29,9 @@ def main(m):
     tek = G < prag; print("prag", round(time.time() - t), "s", flush=True)
     # špranje: temna črta, ožja od ≈ 0,8 mm (zaprtje − slika)
     C = vzporedno(lambda X: minimum_filter(maximum_filter(X, 5), 5), G); sp = (C.astype(np.int16) - G) * 100 > 9 * C.astype(np.int16); del C; print("špranje", round(time.time() - t), "s", flush=True)
+    # mali možgani: temne črte so beli listi v sredini folijev, ne špranje (te vreže foliji.py)
+    r_ = np.load(f"{m}/reznji.npz"); P6 = gf(r_["P"][6].astype(np.float32), 0.8) > 90; j = [np.clip(((o[c] + h * np.arange(I.shape[2 - c]) - r_["o"][c]) / r_["h"]).round().astype(int), 0, P6.shape[2 - c] - 1) for c in range(3)]
+    for a in range(I.shape[0]): sp[a] &= ~P6[j[2][a]][np.ix_(j[1], j[0])]
     zunaj_ = komp(tek)  # tekočina, povezana z zunanjostjo
     D = poplava(tek | sp, zunaj_, 45); T = ~(D < 255); del D; print("poplava 1", round(time.time() - t), "s", flush=True)
     # tanke opne (arahnoideja), žile, mehurčki in rob posode: odpiranje s kroglo; ob srednji ravnini tanke prave strukture ostanejo
@@ -36,6 +39,7 @@ def main(m):
     X = [o[c] + h * np.arange(obl[2 - c]) for c in range(3)]; z, y, x = np.ix_(*X[::-1])
     R = np.zeros(obl, np.uint8); R |= (y < -38) & (z < 0) & (np.abs(x) < 60)  # mali možgani: foliji ≈ 1–2 mm
     R[(np.abs(x) < 9) & (y > -42) & (y < 8) & (z > -22) & (z < 30)] = 2; R[(np.abs(x) < 10) & (y > -46) & (y < -13) & (z > 2) & (z < 24)] = 3  # horioidni pletež in žile okoli češerike
+    R[(np.abs(x) < 12) & (y > -16) & (y < 12) & (z < -9) & (z > -30)] = 3  # dno tretjega prekata in medpecljna kotanja
     R[(np.abs(x) < 13) & (y > -36) & (y < -6) & (z < -45.5)] = 4; R[(x > 9) & (y > -44) & (y < 2) & (z < -45)] = 4  # bazilarna arterija, ostanek opne in rob posode
     pol = np.array([0.75, 0.5, 0.32, 0.6, 1.5], np.float32)  # pretin, obok, češerika, lijak
     T2 = vzporedno2(lambda T_, r_: odpri(T_, pol[r_], h), (T, R), 14); T2 = najvecja(T2); print("odpiranje", round(time.time() - t), "s", flush=True)

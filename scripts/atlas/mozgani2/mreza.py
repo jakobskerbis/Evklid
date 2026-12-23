@@ -5,7 +5,7 @@ import sys, os, time, pickle, importlib.util, numpy as np, fast_simplification a
 from scipy.ndimage import gaussian_filter as gf, map_coordinates
 from skimage.measure import marching_cubes
 from orodja import *
-from deli import deli_ploskve, deli_reza
+from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza
 
 TU = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(TU, "..", "srce56"))
@@ -24,7 +24,7 @@ def nalozi(ime, pot):
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
-CILJ = {"racunalnik": dict(telo=190000, rez=1.6), "telefon": dict(telo=50000, rez=3.2)}
+CILJ = {"racunalnik": dict(telo=145000, rez=1.8), "telefon": dict(telo=48000, rez=3.2)}
 
 
 class Srednja:
@@ -37,11 +37,11 @@ class Srednja:
 
 def polje(m):
     """Glajena zasedenost na 0,4 mm iz telesa 0,2 mm: (Raster, zasedenost obeh, zasedenost samo leve)."""
-    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200.npy", mmap_mode="r"); n = [q // 2 * 2 for q in T.shape]; U = np.zeros([q // 2 for q in n], np.float32)
+    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200f.npy", mmap_mode="r"); n = [q // 2 * 2 for q in T.shape]; U = np.zeros([q // 2 for q in n], np.float32)
     for a in (0, 1):
         for b in (0, 1):
             for c in (0, 1): U += T[a : n[0] : 2, b : n[1] : 2, c : n[2] : 2]
-    return Raster(gf(U / 8, 0.62), o + h / 2, 2 * h)
+    return Raster(gf(U / 8, 0.85), o + h / 2, 2 * h)
 
 
 def poenostavi(V, F, w, cilj):
@@ -92,13 +92,16 @@ def main(m, naprava):
     nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); q = V[F].mean(1); g = U.grad(q)
     if np.median((nn * g).sum(1)) > 0: F = F[:, ::-1]
     print("poenostavljena", len(F), "komponent", (n >= 200).sum(), round(time.time() - t), "s", flush=True); N = OK.normale(V, F)
-    phi = V[:, 0] - sr(V[:, 1], V[:, 2]); Vn, Fp, Fn, ip, im, rob = OK.razrezi(V, F, phi); n0 = len(V); Nn = np.vstack([N, np.zeros((len(Vn) - n0, 3))])
-    Nv = OK.normale(Vn, np.vstack([Fp, Fn])); Nn[n0:] = Nv[n0:]
+    # meje delov so čiste črte: trikotniki se razdelijo po ničlah polj (režnji: glajene oznake oglišč, sredina: obrisi v ravnini)
+    L = oznake_oglisc(m, V, F); nl = L.shape[1]; X_ = np.c_[V, N, L * 1e-6]
+    for k in range(nl): q = X_[:, 6:]; X_, Fa, Fb, *_ = OK.razrezi(X_, F, (q[:, k] - np.delete(q, k, 1).max(1)) * 1e6); F = np.vstack([Fa, Fb])
+    for k in range(len(polja_delov(V[:1], sr))): X_, Fa, Fb, *_ = OK.razrezi(X_, F, polja_delov(X_[:, :3], sr)[k]); F = np.vstack([Fa, Fb])
+    phi = X_[:, 0] - sr(X_[:, 1], X_[:, 2]); X_, Fp, Fn, ip, im, rob = OK.razrezi(X_, F, phi); Vn, Nn, L = X_[:, :3], e(X_[:, 3:6]), X_[:, 6:]; print("razdeljena", len(Fp) + len(Fn), flush=True)
     crte = deli_reza(None, meje=True); Vr, Fr = pokrov(Vn, rob, c["rez"], sr, crte if naprava == "racunalnik" else crte[::2])
     e1 = 0.4; Nr = e(np.c_[np.ones(len(Vr)), -(sr(Vr[:, 1] + e1, Vr[:, 2]) - sr(Vr[:, 1] - e1, Vr[:, 2])) / (2 * e1), -(sr(Vr[:, 1], Vr[:, 2] + e1) - sr(Vr[:, 1], Vr[:, 2] - e1)) / (2 * e1)])
     K = []
     for Fk, prip in ((Fn, ""), (Fp, "-p")):
-        d, tk = deli_ploskve(m, Vn[Fk].mean(1), Vn, Fk, sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
+        d, tk = deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
     K.append(dict(V=Vr, N=Nr, F=Fr, del_=deli_reza(Vr[Fr].mean(1)), tk=np.full(len(Fr), "rez", object)))
     pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
     for k in K:

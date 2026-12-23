@@ -8,7 +8,7 @@ VIR = ("Ena zaprta ploskev iz posnetka 7T MRI celih človeških možganov z loč
        "medmožgani, žuljevo telo in barva reza; režnji po FreeSurferjevih oznakah 16 oseb (fMRIPrep, OpenNeuro ds000001, CC0). Dodano po anatomskih merah: ravna vratna hrbtenjača "
        "pod podaljšano hrbtenjačo, gladka češerika in narisane žilice; gradnja scripts/atlas/mozgani2")
 TOCKE = dict(celni=dict(celota=(-54, 28, 18)), temenski=dict(celota=(-56, -45, 44)), senceni=dict(celota=(-68, -20, -12)), zatilni=dict(celota=(-34, -92, -2)), mali=dict(celota=(-42, -66, -44), prerez=(0, -59, -23)),
-             deblo=dict(celota=(-7, -44, -70), prerez=(0, -23, -36)), zuljevo=dict(prerez=(0, 2, 24)), talamus=dict(prerez=(0, -13, 6)), hipotalamus=dict(prerez=(-3, -2, -9)), limbicni=dict(prerez=(-4, 6, 34)))
+             deblo=dict(celota=(-7, -43, -66), prerez=(0, -23, -36)), zuljevo=dict(prerez=(0, 2, 24)), talamus=dict(prerez=(0, -13, 6)), hipotalamus=dict(prerez=(-3, -2, -9)), limbicni=dict(prerez=(-4, 6, 34)))
 
 
 def main(izhod, rac, tel, m):

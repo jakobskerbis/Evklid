@@ -63,19 +63,19 @@ def main(m):
         print("  rod", vrsta, "cilji", len(sel), "veje", n, flush=True)
     for z in (-1, 1):
         ob = vel & (fi * z > 0); med = np.abs(fi) < 13
-        rod(0, [(z * 48, 12, -2), (z * 56, 0, 4), (z * 60, -14, 8), (z * 60, -28, 14), (z * 57, -40, 20)], ob & (np.abs(V[:, 0]) > 16), 420, 1 + z, 0.13, 0.55)  # a. cerebri media
-        rod(0, [(z * 4, 34, -6), (z * 4, 40, 6)], ob & (np.abs(V[:, 0]) < 22) & (V[:, 1] > -55), 150, 4 + z, 0.13, 0.50)  # anterior
-        rod(0, [(z * 14, -38, -4)], ob & (np.abs(V[:, 0]) < 45) & (V[:, 1] < -30) & (V[:, 2] < 28), 130, 7 + z, 0.13, 0.50)  # posterior
-        rod(1, [(z * 6, y, 200 - 0) for y in ()] + [(z * 7, y, zt) for y, zt in ((58, 34), (42, 48), (26, 60), (10, 67), (-6, 72), (-22, 76), (-38, 75), (-54, 68), (-72, 52), (-90, 30))] + [(z * 50, 14, -8), (z * 58, -50, -14)], ob, 330, 11 + z, 0.16, 0.75)
+        rod(0, [(z * 48, 12, -2), (z * 56, 0, 4), (z * 60, -14, 8), (z * 60, -28, 14), (z * 57, -40, 20)], ob & (np.abs(V[:, 0]) > 16), 420, 1 + z, 0.11, 0.42)  # a. cerebri media
+        rod(0, [(z * 4, 34, -6), (z * 4, 40, 6)], ob & (np.abs(V[:, 0]) < 22) & (V[:, 1] > -55), 150, 4 + z, 0.11, 0.38)  # anterior
+        rod(0, [(z * 14, -38, -4)], ob & (np.abs(V[:, 0]) < 45) & (V[:, 1] < -30) & (V[:, 2] < 28), 130, 7 + z, 0.11, 0.38)  # posterior
+        rod(1, [(z * 6, y, 200 - 0) for y in ()] + [(z * 7, y, zt) for y, zt in ((58, 34), (42, 48), (26, 60), (10, 67), (-6, 72), (-22, 76), (-38, 75), (-54, 68), (-72, 52), (-90, 30))] + [(z * 50, 14, -8), (z * 58, -50, -14)], ob, 330, 11 + z, 0.14, 0.60)
         rod(0, [(z * 20, -40, -20), (z * 14, -52, -58)], mali & (V[:, 0] * z > 0), 150, 15 + z, 0.10, 0.34); rod(1, [(z * 8, -60, -2), (z * 40, -78, -30)], mali & (V[:, 0] * z > 0), 80, 18 + z, 0.12, 0.42)
     Z = np.vstack(O).astype(np.float32); np.savez_compressed(f"{m}/zile.npz", Z=Z); print("žile", len(Z), "točk, polmeri", np.percentile(Z[:, 3], [5, 50, 95, 100]).round(2))
 
 
 def narisi(m, P, tk, leva, C, h, R, naprava):
     Z = np.load(f"{m}/zile.npz")["Z"]; q = np.flatnonzero(np.isin(tk, ["skorja", "mali"])); mn = 0.10 if naprava == "racunalnik" else 0.22
-    for v, barva, moc in ((1, (0.40, 0.19, 0.27), 0.62), (0, (0.60, 0.17, 0.14), 0.72)):  # vene pod arterijami
+    for v, barva, moc in ((1, (0.42, 0.21, 0.27), 0.55), (0, (0.56, 0.20, 0.17), 0.60)):  # vene pod arterijami
         z = Z[Z[:, 4] == v]; d, j = cKDTree(z[:, :3]).query(P[q], distance_upper_bound=1.2, workers=-1); ok = np.isfinite(d); i = q[ok]; d = d[ok]; r = z[j[ok], 3]; rr = np.maximum(r, mn); w = gl(1.15, 0.75, d / rr) * np.clip(r / mn, 0.35, 1) * moc * (0.6 + 0.4 * gl(0.12, 0.35, r))
-        prof = np.sqrt(np.clip(1 - (d / rr) ** 2, 0, 1)); c = np.array(barva) * (0.75 + 0.45 * prof)[:, None]; C[i] += (c - C[i]) * w[:, None]; h[i] += 0.45 * r * prof * gl(0.10, 0.25, r); R[i] -= 0.08 * w
+        prof = np.sqrt(np.clip(1 - (d / rr) ** 2, 0, 1)); c = np.array(barva) * (0.75 + 0.45 * prof)[:, None]; C[i] += (c - C[i]) * w[:, None]; h[i] += 0.7 * r * prof * gl(0.10, 0.25, r); R[i] -= 0.08 * w
 
 
 if __name__ == "__main__": main(sys.argv[1])

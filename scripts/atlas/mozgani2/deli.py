@@ -34,11 +34,37 @@ def zgladi(l, V, F, krogov=6):
     return im[k].astype(object)
 
 
-def deli_ploskve(m, C, V, F, sr):
-    l = zgladi(_lobi(m, C), V, F); fi = C[:, 0] - sr(C[:, 1], C[:, 2]); yz = C[:, 1:]; bl = np.abs(fi) < 9.0
-    d = l.copy(); cer = np.isin(l, IMENA[:6])
-    d[bl & _v["zuljevo"].contains_points(yz)] = "zuljevo"; d[bl & (np.abs(fi) < 8) & _v["talamus"].contains_points(yz)] = "talamus"; d[(np.abs(fi) < 7) & _v["hipotalamus"].contains_points(yz)] = "hipotalamus"; d[(np.abs(C[:, 0]) < 11) & _v["krizisce"].contains_points(yz)] = "krizisce"
-    d[(l == "deblo") & (C[:, 1] < -45.5) & (np.abs(C[:, 0]) < 3) & _v["mali"].contains_points(yz)] = "mali"
+def sosednost(V, F):
+    from scipy.sparse import coo_matrix, diags
+    E = np.unique(np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1), axis=0); n = len(V); A = coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), (n, n)).tocsr(); return diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+
+
+def oznake_oglisc(m, V, F, krogov=10):
+    """Glajena pripadnost oglišč režnjem, malim možganom in deblu (N × 8)."""
+    l = _lobi(m, V); L = np.stack([l == k for k in IMENA], 1).astype(float); A = sosednost(V, F)
+    for _ in range(krogov): L = 0.3 * L + 0.7 * (A @ L)
+    return L
+
+
+def _razdalja(p, yz):
+    """Predznačena razdalja do obrisa (znotraj +)."""
+    a, b = p, np.roll(p, -1, 0); d = np.full(len(yz), 1e9)
+    for u, v in zip(a, b): w = v - u; t = np.clip(((yz - u) @ w) / (w @ w), 0, 1); d = np.minimum(d, np.linalg.norm(yz - u - t[:, None] * w, axis=1))
+    return np.where(Path(p).contains_points(yz), d, -d)
+
+
+GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0, krizisce=11.0)
+
+
+def polja_delov(P, sr):
+    """Polja struktur ob srednji ravnini (+ znotraj): obris v ravnini in globina od nje."""
+    f = np.abs(P[:, 0] - sr(P[:, 1], P[:, 2])); return [np.minimum(_razdalja(p, P[:, 1:]), GLOBINA[k] - f) for k, p in zip(RAZR, (ZULJ, TALAM, HIPO, KRIZ))]
+
+
+def deli_ploskve(C, L, sr):
+    d = np.array(IMENA, object)[L.argmax(1)]; l = d.copy()
+    for k, f in zip(RAZR, polja_delov(C, sr)): d[f > 0] = k
+    d[(l == "deblo") & (C[:, 1] < -45.5) & (np.abs(C[:, 0]) < 3) & _v["mali"].contains_points(C[:, 1:])] = "mali"
     return d, np.array([TKIVO.get(x, "skorja") for x in d], object)
 
 

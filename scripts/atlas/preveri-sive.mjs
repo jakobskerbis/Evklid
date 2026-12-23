@@ -1,7 +1,7 @@
 // Dopolnitev pregleda mrež (preveri-mreze.mjs) za modele, ki so eno vodotesno telo, razrezano na dele (srce): del je sam
 // zase odprt tam, kjer se stika s sosednjim. Tak rob je šiv, ne luknja, a samo če ima isti rob (obe oglišči na istem mestu,
 // brez dodatne tolerance) tudi drug del, ki je viden v istem pogledu. Vse drugo ostane luknja in mora biti 0.
-// Velja izključno za spodaj naštete datoteke (srce, oko); pri vseh drugih se ne spremeni nič.
+// Velja izključno za spodaj naštete datoteke (srce, oko, možgani); pri vseh drugih se ne spremeni nič.
 
 // Pogleda organa (skrijTkiva v organi-3d/srce.json): »prerez« skrije pokrov (tkiva s pripono -p), »celota« rezno ploskev.
 // V pogledu »celota« se ne preverja samo stik z notranjo steno votlin (endokard, svetlina žil na pokrovu): notranjost
@@ -17,7 +17,12 @@ const OKO = {
   prerez: { viden: (t) => !t.endsWith("-p"), preveri: () => true },
   celota: { viden: (t) => !OKO_C.has(t), preveri: () => true },
 };
-export const ENO_TELO = { "srce.glb": SRCE, "srce-telefon.glb": SRCE, "oko.glb": OKO, "oko-telefon.glb": OKO };
+// Možgani (organi-3d/mozgani.json, scripts/atlas/mozgani2): »prerez« skrije desno stran (-p), »celota« rezno ploskev.
+const MOZGANI = {
+  prerez: { viden: (t) => !t.endsWith("-p"), preveri: () => true },
+  celota: { viden: (t) => t !== "rez", preveri: () => true },
+};
+export const ENO_TELO = { "srce.glb": SRCE, "srce-telefon.glb": SRCE, "oko.glb": OKO, "oko-telefon.glb": OKO, "mozgani.glb": MOZGANI, "mozgani-telefon.glb": MOZGANI };
 
 /**
  * Odprti robovi vsakega dela, ki v katerem od pogledov niso tudi rob drugega vidnega dela.
