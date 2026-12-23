@@ -223,9 +223,9 @@ export function offlineApi(sid, url, opts = {}) {
       const i = queue.findIndex((r) => oznaka(r) === oznaka(vnos));
       if (i < 0) queue.push(vnos);
       else if (queue[i].answer === answer) {
-        // Drugačen prvi odgovor: isto nalogo je prej začel drug zavihek, ta velja. Enak: namig in daljši popravek ostaneta.
+        // Drugačen prvi odgovor: isto nalogo je prej začel drug zavihek, ta velja. Enak: namig in prejšnji popravek ostaneta, razen če je novi daljši.
         const prej = queue[i];
-        queue[i] = { ...vnos, ...(prej.hint && { hint: true }), ...((prej.more?.length || 0) > more.length && { more: prej.more }) };
+        queue[i] = { ...vnos, ...(prej.hint && { hint: true }), ...((prej.more?.length || 0) >= Math.max(1, more.length) && { more: prej.more }) };
       }
       write(QUEUE(sid), queue);
     }

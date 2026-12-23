@@ -242,6 +242,24 @@ test("AUDIT-304: zavihek, ki mu je spremembo poslal drug zavihek, prevzame shran
     c.pisi(1, {});
     await b.s.poslji();
     assert.deepEqual([b.klici.length, b.shranjeni.length, b.o.vrstica], [1, prevzeto, "tiho"]);
+    assert.equal(b.stanja.includes("napolni"), !!prevzeto, "odprt obrazec pokaže prevzeto");
+  }
+  // Nova izbira ali drug profil med počasnim branjem: star odziv ne velja, nova izbira se pošlje.
+  for (const drugProfil of [false, true]) {
+    const c = vNapravi();
+    let odziv;
+    const b = primer([napaka(0), null], c, { svez: () => new Promise((ok) => (odziv = ok)) });
+    b.polja.xp_goal = 100;
+    b.s.preveri();
+    await tik(), await tik();
+    c.pisi(1, {});
+    const konec = b.s.poslji();
+    if (drugProfil) b.o.id = 2;
+    else (b.polja.xp_goal = 200), b.s.preveri();
+    odziv({ id: 1, settings: { xp_goal: 50 } });
+    await konec;
+    assert.ok(!b.shranjeni.some((x) => x.settings?.xp_goal === 50));
+    assert.deepEqual(b.klici.slice(1), drugProfil ? [] : [{ id: 1, settings: { xp_goal: 200 } }]);
   }
 });
 
@@ -371,6 +389,13 @@ test("AUDIT-304: dva zavihka: starejša zahteva, ki je še na poti, ne prepiše 
     await p.waitForTimeout(500);
     assert.equal(profil().settings.xp_goal, 200, `poslano po vrsti: ${poslano}`);
     await cakaj((x) => x.settings.xp_goal === 200, "zadnja izbira");
+    // Tudi zavihek, ki mu je izbiro poslal drugi, po ponovnem odprtju kaže shranjeno (public/app.js: svez).
+    for (const z of [p, drugi]) {
+      await z.bringToFront();
+      await z.evaluate(() => window.evklid.showView("path"));
+      await z.evaluate(() => window.evklid.showView("settings"));
+      await z.waitForFunction((s) => document.querySelector(s)?.value === "200", izbira);
+    }
   }),
 );
 
