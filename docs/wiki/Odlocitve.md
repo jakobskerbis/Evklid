@@ -19,6 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 23. 12. 2026 | Soglasje ob ustvarjanju profila ostane slovensko in tako se shrani; v drugih živih jezikih je pod njim prevod za razumevanje | kartica, UX-117 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
 | 23. 12. 2026 | Privzeta hitrost izpisa inštruktorja: srednja šola in faks »Srednje«, osnovna šola »Počasi«; lastna izbira v Nastavitvah ostane | kartica, UX-122 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
 | 23. 12. 2026 | Po registraciji z vabilom v pilot korak »Potrdi e-naslov, nato te čaka preizkus znanja«; do potrditve kartica na Učni poti. Ni zid: »Pozneje« pelje naprej | kartica, UX-137 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
 | 23. 12. 2026 | Lekcije z več ilustracijami in interaktivnimi skicami: najprej Nihanje in Lipidi, vsaka združitev na svoji kartici. Slepa primerjava različic pred tem: j je v krogu z ilustracijami trikrat izbral različico A | nova oblika `:::skica`, [README lekcij](../../content/lessons/README.md) »Skice« |
