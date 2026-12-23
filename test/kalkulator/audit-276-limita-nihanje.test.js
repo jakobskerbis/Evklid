@@ -84,4 +84,25 @@ test("AUDIT-276: prave limite ostanejo", () => {
     limit((x) => Math.log(x) + 18, 0, 1),
     -Infinity,
   );
+  // niha, a raste: +∞ (pregled 2)
+  assert.equal(
+    limit((x) => x * (1.1 + Math.sin(x / 3)), Infinity),
+    Infinity,
+  );
+  assert.equal(
+    limit((x) => (1.02 + Math.sin(0.1 / x)) / x, 0, 1),
+    Infinity,
+  );
+});
+
+test("AUDIT-276: rastoča ali premaknjena nihanja nimajo limite (pregled 2)", () => {
+  assert.ok(
+    Number.isNaN(limit((x) => x * Math.cos(2 * P * x), Infinity)),
+    "x·cos(2πx)",
+  );
+  for (const side of [-1, 1])
+    assert.ok(
+      Number.isNaN(limit((x) => Math.cos((2 * P) / (x + 5)), -5, side)),
+      "cos(2π/(x + 5)) pri −5",
+    );
 });
