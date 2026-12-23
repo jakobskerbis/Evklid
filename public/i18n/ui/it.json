@@ -491,6 +491,7 @@
   "set.weakPh": "es. frazioni, conversione di unità",
   "set.finishSchool": "Completa la scelta di scuola e classe.",
   "set.autosave": "Le modifiche si salvano da sole.",
+  "set.schoolPending": "La scuola non è ancora cambiata. Completa la scelta di scuola e classe.",
   "set.notSaved": "La modifica non è ancora salvata. Verrà salvata quando torna la connessione.",
   "set.usage": "Uso dell'IA questo mese",
   "set.help": "Aiuto",

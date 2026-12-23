@@ -77,7 +77,7 @@ import { initTestNotice } from "./testna-verzija.js";
 import { xpStatsHtml, levelRowHtml, paintBadge, celebrateXp } from "./xp-fx.js";
 import * as izris from "./zacetna.js"; // izris Učne poti, skupen s strežnikom (server/jedro/pot-takoj.js)
 import { heatmapHtml, weeksHtml } from "./aktivnost.js";
-import { goalFieldsHtml, wireGoalFields, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
+import { ciljVObrazcu, readGoalFields, goalLineHtml, goalName, countdown, hasGoal, reminderDue, dismissReminder, reminderCardHtml, onbGoal, wireDanes } from "./goal.js";
 import { goalTabbarView, datumCilja } from "./goal-data.js";
 import { loadPapers, paperLabel, fileText, examName as siExamName, SI_EXAMS } from "./exam-papers.js";
 // Zasloni, ki niso Učna pot (naloga hitrost, docs/meritve/prijavljen-mobilno-2026-11-19.md točka 2): skener z
@@ -1716,6 +1716,7 @@ async function selectStudent(id) {
     showGames();
   }
   sendOffline();
+  if (localStorageGet(`evklid.nastavitve.${state.student.id}`)) samoMod.load().then(() => samoShrani.poslji(), () => {}); // spremembe iz Nastavitev, ki še čakajo
   state.conversationId = null; openConversation.zeton = (openConversation.zeton || 0) + 1; // AUDIT-236: odprtje prejšnjega profila ne velja
   // Učna pot novega profila takoj, hkrati s seznamom pogovorov (prej šele za njim: dva čakanja strežnika zapored).
   state.pathKey = null;
@@ -3351,15 +3352,9 @@ function fillLevelOptions() {
   fillSubjectOptions();
   fillGoalFields();
 }
-// Cilj, datum in dnevni opomnik (cilji so odvisni od šole: NPZ v OŠ, matura v SŠ, izpit na fakulteti).
-function fillGoalFields(fresh = false) {
-  const box = $("#settings-goal");
-  const f = $("#settings-form");
-  if (!box || !state.student) return;
-  const base = fresh || !box.innerHTML ? state.student.settings : { ...state.student.settings, ...readGoalFields(box) };
-  box.innerHTML = goalFieldsHtml({ ...base, educational_track: f.educational_track.value || base.educational_track, school_system: f.school_system.value || base.school_system }, { withReminder: true, idPrefix: "set-goal" });
-  wireGoalFields(box);
-}
+// Cilj, datum in dnevni opomnik (cilji so odvisni od šole: NPZ v OŠ, matura v SŠ, izpit na fakulteti; goal.js).
+const fillGoalFields = (fresh = null) =>
+  state.student && ciljVObrazcu($("#settings-goal"), $("#settings-form"), { ucenec: fresh || state.student, fresh: !!fresh, cela: !levelPicker || levelPicker.complete() });
 
 // Izbira šole po korakih (OŠ/SŠ/fakulteta → … → letnik).
 let levelPicker = null;
@@ -3373,7 +3368,7 @@ const samoMod = lenModul("./nastavitve-samodejno.js", (m) => {
     solaIzbrana: () => !!levelPicker?.complete(),
     nalaga: () => courseBusy,
     cilj: () => readGoalFields($("#settings-goal")),
-    shrani: (id, body) => api(`/api/students/${id}`, { method: "PUT", body }),
+    shrani: (id, body) => api(`/api/students/${id}`, { method: "PUT", body, rok: 15_000 }),
     shranjeno: nastavitveShranjene,
     napolni: () => fillSettingsForm(),
   });
@@ -3388,11 +3383,15 @@ function fillDeleteCard() {
 
 async function fillSettingsForm() {
   const f = $("#settings-form");
-  const s = state.student.settings;
+  const id = state.student.id;
   fillCornerSummary();
-  f.name.value = state.student.name;
   fillDeleteCard();
-  const [programs] = await Promise.all([loadPrograms(api), samoMod.load()]);
+  // Modul za shranjevanje se ne naloži (brez povezave): obrazec je izpolnjen, vrstica pove, da se ne shranjuje.
+  const [programs] = await Promise.all([loadPrograms(api), samoMod.load().catch(() => null)]);
+  if (state.student?.id !== id) return; // medtem je bil izbran drug profil
+  const ucenec = samoShrani?.zCakajocim(state.student) ?? state.student;
+  const s = ucenec.settings;
+  f.name.value = ucenec.name;
   f.personality_setting.value = s.personality_setting;
   f.gender.value = s.gender || "";
   f.data_mode.value = s.data_mode || "auto";
@@ -3409,10 +3408,15 @@ async function fillSettingsForm() {
     f.school_system.addEventListener("change", () => levelPicker.setSystem(f.school_system.value));
   } else levelPicker.set(s);
   f.querySelector(`input[name=solving_mode][value=${s.solving_mode}]`).checked = true;
-  f.manual_weaknesses.value = state.student.manual_weaknesses.join(", ");
-  fillGoalFields(true);
+  f.manual_weaknesses.value = ucenec.manual_weaknesses.join(", ");
+  fillGoalFields(ucenec);
   fillLevelOptions();
-  samoShrani.izpolnjen();
+  if (samoShrani) samoShrani.izpolnjen();
+  else {
+    $("#settings-state").classList.add("warn");
+    $("#settings-state span").textContent = t("off.noConnection");
+    Object.assign($("#settings-state button"), { hidden: false, onclick: () => !samoShrani && fillSettingsForm() });
+  }
   if (state.pickUniversity) {
     state.pickUniversity = false;
     levelPicker.set({ ...s, educational_track: "UNIVERZA", study_program: "", curriculum_level: "" });
@@ -3441,9 +3445,10 @@ $("#lang-note").hidden = currentLang() === "sl";
 $("#settings-form").addEventListener("submit", (e) => e.preventDefault()); // Enter: polja se shranijo sama
 // Shranjena sprememba iz obrazca (public/nastavitve-samodejno.js). Obrazca ne izpolnimo znova: učenec ga lahko še ureja.
 function nastavitveShranjene(updated) {
-  const before = state.student.settings;
   const i = state.students.findIndex((s) => s.id === updated.id);
-  state.students[i] = updated;
+  if (i >= 0) state.students[i] = updated;
+  if (state.student?.id !== updated.id) return; // med shranjevanjem je bil izbran drug profil
+  const before = state.student.settings;
   state.student = updated;
   if (before.xp_goal !== updated.settings.xp_goal) refreshXp().catch(() => null);
   syncCompetitionTab();
@@ -3460,7 +3465,7 @@ function nastavitveShranjene(updated) {
   }
   // Prehod OŠ → SŠ ali SŠ → fakulteta: Učna pot ob naslednjem odprtju pokaže, kaj je novega.
   const up = stageUp(before, updated.settings);
-  if (up) state.welcome = { stage: up };
+  if (up || levelChanged(before, updated.settings)) state.welcome = up ? { stage: up } : null; // vrnitev na prejšnjo šolo: brez dobrodošlice
 }
 
 // ---------- nastavitve, ki jih spremeni inštruktor ----------
@@ -3469,6 +3474,7 @@ function nastavitveShranjene(updated) {
 function studentUpdated(updated) {
   if (!updated || updated.id !== state.student?.id) return;
   const before = state.student.settings;
+  samoShrani?.opusti(state.student, updated);
   const i = state.students.findIndex((s) => s.id === updated.id);
   if (i >= 0) state.students[i] = updated;
   state.student = updated;
@@ -3550,6 +3556,7 @@ async function showLevelCard() {
 async function applyLevel(settings) {
   const before = state.student.settings;
   const updated = await api(`/api/students/${state.student.id}`, { method: "PUT", body: { settings } });
+  samoShrani?.opusti(state.student, updated);
   state.students[state.students.findIndex((s) => s.id === updated.id)] = updated;
   state.student = updated;
   syncCompetitionTab();

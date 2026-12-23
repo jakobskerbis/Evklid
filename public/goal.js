@@ -117,6 +117,24 @@ export function readGoalFields(box) {
   };
 }
 
+// Cilj v Nastavitvah. cela: šola in letnik sta izbrana. Nedokončana izbira šole nima vseh ciljev (OŠ nima mature), zato
+// do konca velja zadnji cilj, vpisan ob celi šoli: vrnitev na isto šolo ga ohrani.
+let vpisan = {};
+let obCeli = true;
+export function ciljVObrazcu(box, f, { ucenec, fresh, cela }) {
+  if (!box) return;
+  if (fresh || !box.innerHTML) vpisan = {};
+  else if (obCeli) {
+    const zdaj = readGoalFields(box);
+    if (box.querySelector("input[name=goal_date]")?.validity.badInput) delete zdaj.goal_date; // napol vpisan datum ni izbris
+    vpisan = { ...vpisan, ...zdaj };
+  }
+  obCeli = cela;
+  const s = { ...ucenec.settings, ...vpisan };
+  box.innerHTML = goalFieldsHtml({ ...s, educational_track: f.educational_track.value || s.educational_track, school_system: f.school_system.value || s.school_system }, { withReminder: true, idPrefix: "set-goal" });
+  wireGoalFields(box);
+}
+
 // Vrstica na Učni poti / v Napredku: »Srednja šola · Matura · 1. 6. 2027 · še 215 dni · Spremeni«.
 // brezDni: brez »še N dni« (na Učni poti pri cilju matura odštevanje že kaže kartica »Danes«; j, 20. 11. 2026).
 export function goalLineHtml(student, levelText = "", brezDni = false) {

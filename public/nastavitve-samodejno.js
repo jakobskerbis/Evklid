@@ -2,11 +2,6 @@
 // Pošljejo se samo spremenjena polja (primerjava s stanjem ob izpolnitvi obrazca). Ob izpadu povezave sprememba počaka
 // in se pošlje znova sama ali z gumbom »Poskusi znova«; če jo strežnik zavrne, se v obrazec vrne shranjena vrednost.
 
-// Polja, ki imajo smisel samo skupaj: ob spremembi enega gre cela skupina.
-const SKUPINE = [
-  ["school_system", "educational_track", "study_program", "curriculum_level", "subject", "study_course"],
-  ["goal", "goal_date", "goal_reminder"],
-];
 const V_PROFILU = ["name", "manual_weaknesses"]; // niso v settings
 
 // Razlika med dvema stanjema obrazca. V »zdaj« undefined pomeni, da polje trenutno ni veljavno (ne pošlje se);
@@ -14,7 +9,6 @@ const V_PROFILU = ["name", "manual_weaknesses"]; // niso v settings
 export function razlika(prej, zdaj) {
   const out = {};
   for (const k of Object.keys(zdaj)) if (zdaj[k] !== undefined && prej[k] !== undefined && zdaj[k] !== prej[k]) out[k] = zdaj[k];
-  for (const s of SKUPINE) if (s.some((k) => k in out)) for (const k of s) if (zdaj[k] !== undefined) out[k] = zdaj[k];
   return out;
 }
 
@@ -31,64 +25,99 @@ const zavrnjeno = (err) => err?.status >= 400 && err.status < 500 && ![401, 408,
 
 const CAKAJ_MS = 10_000; // ponovni poskus po izpadu; vsak naslednji čaka dvakrat dlje, največ 2 min
 
+// Neposlane spremembe profila v napravi: preživijo osvežitev strani, menjavo profila in odhod iz Nastavitev, pošljejo pa
+// se samo v svoj profil in najpozneje v enem dnevu (potem bi lahko prepisale novejše z druge naprave). Odjava in izbris
+// profila jih pobrišeta (offline.js PRIVATE_KEYS, clearProfile).
+const DAN = 86_400_000;
+export const kljucCaka = (id) => `evklid.nastavitve.${id}`;
+export const vNapravi = {
+  beri(id) {
+    try {
+      const z = JSON.parse(localStorage.getItem(kljucCaka(id)) || "null");
+      return z?.polja && Date.now() - z.t < DAN ? z.polja : {};
+    } catch {
+      return {};
+    }
+  },
+  pisi(id, polja) {
+    try {
+      if (Object.keys(polja).length) localStorage.setItem(kljucCaka(id), JSON.stringify({ t: Date.now(), polja }));
+      else localStorage.removeItem(kljucCaka(id));
+    } catch {}
+  },
+};
+
+const enako = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+
 // beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo) → profil; shranjeno(profil), napolni(): app.js;
-// nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "", err): sporočilo učencu.
-export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, cakajMs = CAKAJ_MS }) {
-  let osnova = null; // zadnje poslano ali prebrano stanje obrazca
-  let profil = null; // profil, ki mu osnova pripada
-  let caka = {}; // neposlane spremembe profila
+// nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
+export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi, cakajMs = CAKAJ_MS }) {
+  let osnova = null; // zadnje stanje obrazca, že primerjano
+  let profil = null; // profil, iz katerega je obrazec izpolnjen
   let poteka = false;
   let ura = null;
   let poskus = 0;
-  let znova = false; // obrazec je bil med čakanjem izpolnjen s starimi podatki
+  let zavrnitev = false; // sporočila o zavrnjenem imenu »Shranjeno« za druge spremembe ne prekrije
+  const caka = {}; // profil → neposlane spremembe (kopija tega, kar je v napravi; velja tudi brez localStorage)
+  const cakaZa = (id) => (caka[id] ||= shramba.beri(id));
+  const zapisi = (id) => shramba.pisi(id, caka[id]);
 
   async function poslji() {
-    if (poteka || !Object.keys(caka).length) return;
+    const id = idProfila(); // vedno odprti profil; spremembe drugega počakajo, da je spet odprt
+    if (poteka || !id || !Object.keys(cakaZa(id)).length) return;
     clearTimeout(ura);
     poteka = true;
-    const id = profil;
-    const paket = caka;
-    caka = {};
+    const paket = { ...caka[id] };
+    const opravi = (polja) => {
+      for (const [k, v] of Object.entries(polja)) if (k in caka[id] && enako(caka[id][k], v)) delete caka[id][k]; // medtem spremenjeno ostane
+      zapisi(id);
+    };
     try {
       const nov = await shrani(id, telo(paket));
       poteka = false;
       poskus = 0;
-      if (id !== profil) return poslji();
+      opravi(paket);
       shranjeno(nov);
-      if (Object.keys(caka).length) return poslji();
-      stanje("ok");
-      if (znova) napolni();
+      if (id !== idProfila() || Object.keys(caka[id]).length) return poslji();
+      stanje(zavrnitev ? "tiho" : "ok");
+      zavrnitev = false;
     } catch (err) {
       poteka = false;
-      if (id !== profil) return poslji();
-      if (zavrnjeno(err)) {
-        // Zavrnjeno ime ne sme odnesti drugih sprememb iz istega paketa.
-        const { name, ...ostalo } = paket;
-        if (name !== undefined) caka = { ...ostalo, ...caka };
+      // Drug (zaklenjen) profil ni razlog za izgubo: 401 ali 403 po menjavi profila ni zavrnjena vrednost.
+      const zavrni = zavrnjeno(err) && (err.status === 400 || id === idProfila());
+      // Zavrnjeno ime ne sme odnesti drugih sprememb iz istega paketa.
+      if (zavrni) opravi("name" in paket ? { name: paket.name } : paket);
+      if (id !== idProfila()) return poslji();
+      if (zavrni) {
+        zavrnitev = true;
         stanje("zavrnjeno", err);
-        znova = true;
-        if (Object.keys(caka).length) return poslji();
         napolni();
+        if (Object.keys(caka[id]).length) return poslji();
+        zavrnitev = false;
       } else {
-        caka = { ...paket, ...caka };
-        stanje("napaka", err);
+        stanje("napaka", err, poskus === 0);
         ura = setTimeout(poslji, Math.min(cakajMs * 2 ** poskus++, 120_000));
       }
     }
   }
 
   return {
+    // Profil z neposlanimi spremembami: obrazec ob ponovnem odprtju pokaže, kar je učenec izbral, ne starega.
+    zCakajocim(st) {
+      const { settings, ...ostalo } = telo(cakaZa(st.id));
+      if (ostalo.manual_weaknesses !== undefined) ostalo.manual_weaknesses = ostalo.manual_weaknesses.split(",").map((x) => x.trim()).filter(Boolean);
+      return { ...st, ...ostalo, settings: { ...st.settings, ...settings } };
+    },
     // Obrazec je izpolnjen iz profila: od tu naprej je vsaka razlika učenčeva sprememba.
     izpolnjen() {
       if (profil !== idProfila()) {
         profil = idProfila();
-        caka = {};
-        stanje("");
+        poskus = 0;
+        stanje("tiho");
       }
       osnova = beri();
       if (!nalaga()) for (const k of Object.keys(osnova)) osnova[k] ??= null;
-      znova = poteka || !!Object.keys(caka).length;
-      if (znova) poslji();
+      poslji();
     },
     preveri() {
       if (!osnova || profil !== idProfila()) return;
@@ -101,8 +130,15 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
         else if (sprememba) osnova[k] ??= null;
       }
       if (!sprememba) return;
-      Object.assign(caka, nove);
+      Object.assign(cakaZa(profil), nove);
+      zapisi(profil);
       poslji();
+    },
+    // Nastavitev je medtem spremenil inštruktor ali meni profila: velja novejše, čakajoča stara ne gre več čez.
+    opusti(prej, nov) {
+      const c = cakaZa(nov.id);
+      for (const k of Object.keys(c)) if (!V_PROFILU.includes(k) && !enako(prej.settings[k], nov.settings[k])) delete c[k];
+      zapisi(nov.id);
     },
     poslji,
   };
@@ -111,18 +147,22 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
 // Obrazec Nastavitve: branje polj in poslušalci. d: { t, toast, idProfila, solaIzbrana, nalaga, shrani, shranjeno, napolni, cilj }.
 export function initSamodejno(form, d) {
   const vrstica = form.querySelector("#settings-state");
+  const gumb = vrstica.querySelector("button");
+  let tipka = null; // besedilno polje, v katerem učenec prav zdaj piše: napol vpisano ni nova vrednost in se ne prepiše
+  let odlozeno = false; // obrazec bo izpolnjen, ko konča
   const beri = () => {
     const sola = d.solaIzbrana();
     const uni = form.educational_track.value === "UNIVERZA";
     const predmet = uni ? form.study_course.selectedOptions[0] : null;
     const zaIzbiro = sola && !(uni && (d.nalaga() || !predmet));
+    const vnos = (polje) => (tipka === polje ? undefined : polje.value);
     const datum = form.goal_date;
     // Datum, ki se še tipka (nepopolno ali leto 0002), ni nova vrednost.
     const datumOk = !datum || !(datum.validity.badInput || (datum.validity.rangeUnderflow && datum.value !== datum.defaultValue));
     const cilj = d.cilj();
     return {
-      name: form.name.value.trim() || undefined,
-      manual_weaknesses: form.manual_weaknesses.value,
+      name: vnos(form.elements.name)?.trim() || undefined,
+      manual_weaknesses: vnos(form.manual_weaknesses),
       school_system: sola ? form.school_system.value : undefined,
       educational_track: sola ? form.educational_track.value : undefined,
       study_program: sola ? (uni ? form.study_program.value : "") : undefined,
@@ -137,38 +177,58 @@ export function initSamodejno(form, d) {
       games: form.games.checked ? "off" : "on",
       detailed: form.detailed.value === "1",
       xp_goal: Number(form.xp_goal.value),
-      goal: cilj.goal,
-      goal_date: datumOk ? cilj.goal_date : undefined,
-      goal_reminder: cilj.goal_reminder,
+      // Med izbiro šole so cilji še od nepopolne izbire (npr. OŠ brez razreda nima mature).
+      goal: sola ? cilj.goal : undefined,
+      goal_date: sola && datumOk ? cilj.goal_date : undefined,
+      goal_reminder: sola ? cilj.goal_reminder : undefined,
     };
   };
-  // Mirno stanje: spremembe se shranijo same; nedokončana izbira šole se ne, zato vrstica pove, kaj manjka.
-  const mirno = () => d.t(d.solaIzbrana() ? "set.autosave" : "set.finishSchool");
+  // Mirno stanje: spremembe se shranijo same; nedokončana izbira šole se ne, zato vrstica pove, da velja še stara.
+  const mirno = () => {
+    const sola = d.solaIzbrana();
+    vrstica.classList.toggle("nedokoncano", !sola);
+    vrstica.querySelector("span").textContent = d.t(sola ? "set.autosave" : "set.schoolPending");
+  };
   const s = samodejno({
     ...d,
     beri,
-    stanje(kaj, err) {
-      vrstica.classList.toggle("warn", kaj === "napaka");
-      vrstica.querySelector("span").textContent = kaj === "napaka" ? d.t("set.notSaved") : mirno();
-      vrstica.querySelector("button").hidden = kaj !== "napaka";
+    napolni: () => (tipka ? (odlozeno = true) : d.napolni()),
+    stanje(kaj, err, prvic) {
+      const napaka = kaj === "napaka";
+      const izGumba = document.activeElement === gumb;
+      vrstica.classList.toggle("warn", napaka);
+      gumb.hidden = !napaka;
+      if (napaka) vrstica.querySelector("span").textContent = d.t("set.notSaved");
+      else mirno();
+      if (izGumba && !napaka) vrstica.focus({ preventScroll: true }); // gumb je izginil
       if (kaj === "ok") d.toast(d.t("common.saved"), "check");
-      if (kaj === "napaka") d.toast(d.t("set.notSaved"));
-      if (kaj === "zavrnjeno") d.toast(err?.message || d.t("set.notSaved"));
+      if (napaka && prvic && !vrstica.offsetParent) d.toast(d.t("set.notSaved")); // v Nastavitvah je vrstica vidna
+      if (kaj === "zavrnjeno") d.toast(err?.body?.code === "ime_neprimerno" ? d.t("set.nameBad") : err?.message || d.t("set.notSaved"));
     },
   });
   // Po dogodku: najprej se odzovejo polja sama (izbira šole, cilj, stikala), nato primerjava s shranjenim.
   const kmalu = () =>
     setTimeout(() => {
       s.preveri();
-      if (!vrstica.classList.contains("warn")) vrstica.querySelector("span").textContent = mirno();
+      if (!vrstica.classList.contains("warn")) mirno();
+      if (odlozeno && !tipka) (odlozeno = false), d.napolni();
     });
-  form.addEventListener("change", (e) => (e.target.name === "pace" ? d.toast(d.t("common.saved"), "check") : kmalu()));
+  form.addEventListener("input", (e) => {
+    if ([form.elements.name, form.manual_weaknesses].includes(e.target)) tipka = e.target;
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target === tipka) tipka = null;
+    if (e.target === form.goal_date && e.target.validity.rangeUnderflow) d.toast(e.target.validationMessage); // pretekli datum
+    if (e.target.name === "pace") d.toast(d.t("common.saved"), "check");
+    else kmalu();
+  });
   form.addEventListener("click", kmalu);
   form.addEventListener("focusout", (e) => {
+    if (e.target === tipka) tipka = null;
     if (e.target === form.elements.name && !e.target.value.trim()) e.target.value = d.ime(); // prazno ime: ostane shranjeno
     kmalu();
   });
-  vrstica.querySelector("button").addEventListener("click", s.poslji);
+  gumb.addEventListener("click", s.poslji);
   window.addEventListener("online", s.poslji);
   return s;
 }

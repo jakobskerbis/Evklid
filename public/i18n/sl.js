@@ -765,6 +765,7 @@ export default {
   "set.weakPh": "npr. ulomki, pretvarjanje enot",
   "set.finishSchool": "Dokončaj izbiro šole in letnika.",
   "set.autosave": "Spremembe se shranijo same.",
+  "set.schoolPending": "Šola še ni spremenjena. Dokončaj izbiro šole in letnika.",
   "set.notSaved": "Sprememba še ni shranjena. Shranila se bo, ko bo povezava spet delovala.",
   "set.usage": "Poraba AI ta mesec",
   "set.help": "Pomoč",
