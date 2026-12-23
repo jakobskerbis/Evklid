@@ -250,12 +250,17 @@ export function jeNicla(f, x) {
  * nekaj ulp narazen: x − floor x = 1 pri −7·10⁻²⁴, floor(x) · x = 2 pri 1,9999999999999998 (F → 0 le proti skoku v 2,
  * F(2) = 2; pregled 23. 12.).
  */
+// x je nekaj ulp od c, kjer F skoči (|F(c)| je reda velikosti F pri x ± 0,001): F → 0 le proti skoku (floor(x) · x = 2
+// pri 1,9999999999999998, F(2) = 2), ne prava ničla; asin x = π/2 − 10⁻⁷ pri 1 − 5·10⁻¹⁵ je zvezna (F(1) = 10⁻⁷)
+function obSkoku(f, x, c) {
+  if (x === c || !(Math.abs(x - c) <= 1e-13 * Math.max(1, Math.abs(c))))
+    return false;
+  const s = Math.max(...[f(x + 1e-3), f(x - 1e-3)].filter(fin).map(Math.abs));
+  return Math.abs(f(c)) >= 1e-3 * s;
+}
+
 export const blizjiKandidat = (f, x, c) =>
-  c === x ||
-  !fin(f(c)) ||
-  Math.abs(x - c) <= 1e-13 * Math.max(1, Math.abs(c)) ||
-  jeNicla(f, c) ||
-  !jeNicla(f, x)
+  c === x || !fin(f(c)) || obSkoku(f, x, c) || jeNicla(f, c) || !jeNicla(f, x)
     ? c
     : x;
 
@@ -280,9 +285,7 @@ export function blizjaNicla(f, x) {
         else v = c;
       }
       const r = Math.abs(f(u)) <= Math.abs(f(v)) ? u : v;
-      const c = Math.abs(r) < 1e-13 ? 0 : Number(r.toPrecision(13)); // tik ob skoku v celem številu ali 0: le meja
-      if (Math.abs(r - c) > 1e-13 * Math.max(1, Math.abs(c)) && jeNicla(f, r))
-        return r;
+      if (!obSkoku(f, r, Math.round(r)) && jeNicla(f, r)) return r;
     }
   }
   return null;

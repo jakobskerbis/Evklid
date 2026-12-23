@@ -156,6 +156,27 @@ test("AUDIT-272/273 pregled: skoki, ploski dotiki, rob območja in tik ob skoku"
   assert.match(solutionTex(analyze("sqrt(x)=0.00001", {})), /10\^\{-10\}/);
 });
 
+// drugi pregled 23. 12.: F se skoku le bliža (1,9999999999999998 pri floor(x) · x = 2, F(2) = 2), to ni rešitev
+test("AUDIT-272 pregled 2: kandidat nekaj ulp od skoka ni rešitev", () => {
+  for (const t of [
+    "floor(x)*x=2",
+    "x*ceil(x)=2",
+    "ceil(x)-x=1",
+    "floor(x)+x=3",
+    "floor(x)+x^3=1",
+    "sign(x)+x=1",
+    "e^(-x)-sign(x)=2",
+    "e^x-ceil(x)=0",
+    "2^(1/x)*floor(x)=-1",
+    "floor(sqrt(x))=sqrt(x)-1",
+  ])
+    assert.deepEqual(resitve(t), [], t);
+  assert.deepEqual(resitve("sign(x)-x=1"), [-2]);
+  assert.equal(resitve("ceil(x)=x^2-1").length, 1);
+  assert.ok(blizu(resitve("ceil(x)=x^2-1")[0], Math.sqrt(3)));
+  assert.equal(resitve("ceil(x)-atan(x)=1").length, 1);
+});
+
 test("AUDIT-273 pregled: neenačbe na ravnem repu", () => {
   const iv = (t) => {
     const r = analyze(t, {});
