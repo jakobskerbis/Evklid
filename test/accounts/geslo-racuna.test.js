@@ -54,7 +54,11 @@ test("novo geslo: le s pravim sedanjim; druge naprave odjavljene, ta ostane; pov
     assert.equal(await prijavljen(tablica), true, "neuspeli poskusi ne odjavijo nikogar");
     store.db.prepare("UPDATE parents SET reset_token_hash = ?, reset_expires_at = ?").run(sha256("zeton"), new Date(Date.now() + 1e6).toISOString());
 
+    if (!store.db.prepare("PRAGMA table_info(parents)").all().some((c) => c.name === "apple_sub")) store.db.exec("ALTER TABLE parents ADD COLUMN apple_sub TEXT");
+    store.db.prepare("UPDATE parents SET apple_sub = 'tuj-apple-id'").run();
+
     assert.equal((await spremeni("geslo1234", "novogeslo1")).status, 200);
+    assert.equal(store.db.prepare("SELECT apple_sub FROM parents").get().apple_sub, null, "povezan Apple ID odpade kot ob ponastavitvi");
     assert.deepEqual([await prijavljen(telefon), await prijavljen(tablica)], [true, false]);
     assert.equal((await prijava(naprava(), "geslo1234")).status, 401, "staro geslo ne velja");
     assert.equal((await prijava(naprava(), "novogeslo1")).status, 200);
@@ -97,12 +101,23 @@ test("Račun na telefonu: obrazec pove napako in uspeh; »Spremeni geslo profila
       await f.locator('[name="password"]').fill("narobe123");
       await f.locator('[name="new_password"]').fill("novogeslo1");
       await f.locator('button[type="submit"]').tap();
-      await f.locator(".form-error", { hasText: SL["lock.wrong"] }).waitFor();
+      await f.locator(".form-error", { hasText: SL["acct.pwWrong"] }).waitFor();
+      assert.equal(await p.evaluate(() => document.activeElement?.name), "password", "kazalec je v polju, ki ni pravilno");
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, "nič vstran");
       await f.locator('[name="password"]').fill("geslo1234");
       await f.locator('button[type="submit"]').tap();
       await p.waitForFunction(() => !document.querySelector("#account-pw-form").closest("details").open);
-      assert.equal((await prijava(naprava(), "novogeslo1")).status, 200);
+      assert.equal(await p.evaluate(() => document.activeElement?.tagName), "SUMMARY");
+      // Druga naprava spremeni geslo: ta je odjavljena in pokaže prijavo, ne »napačno geslo«.
+      const druga = naprava();
+      assert.equal((await prijava(druga, "novogeslo1")).status, 200);
+      assert.equal((await druga("/api/account/password", { password: "novogeslo1", new_password: "tretjegeslo" })).status, 200);
+      await p.locator("summary", { hasText: SL["acct.pwChange"] }).tap();
+      await f.locator('[name="password"]').fill("tretjegeslo");
+      await f.locator('[name="new_password"]').fill("cetrtogeslo");
+      await f.locator('button[type="submit"]').tap();
+      await p.locator("#auth-form").waitFor({ timeout: 20000 });
+      assert.equal(await p.locator("#account-pw-form").count(), 0);
     } finally {
       await ctx.close();
     }

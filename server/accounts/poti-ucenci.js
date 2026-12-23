@@ -13,7 +13,7 @@ import { CONSENT_TEXT, SELF_CONSENT_TEXT } from "./skupno.js";
 export function namestiUcence(app, ctx) {
   const {
     json, children, profileLockOn, locks, db, profileThrottle, acrossThrottle, ownerOf, ACCT_BLOCKED, sessions, devices, childIds, accountLocks,
-    isMinor, profileSeats, store, confirmOwner, noPassword,
+    isMinor, profileSeats, store, confirmOwner, noPassword, update,
   } = ctx;
 
   // --- otroci (nadomesti osnovni GET/POST /api/students) ---
@@ -116,7 +116,10 @@ export function namestiUcence(app, ctx) {
     const hash = await hashPassword(novo);
     // Samo, če se geslo medtem ni spremenilo (hkratna ponastavitev s povezavo ali druga sprememba): obvelja prva.
     const r = db.prepare("UPDATE parents SET password_hash = ?, reset_token_hash = NULL, reset_expires_at = NULL WHERE id = ? AND password_hash = ?").run(hash, p.id, p.password_hash);
-    if (!r.changes) return res.status(409).json({ error: "Geslo se je medtem spremenilo. Prijavi se znova." });
+    if (!r.changes) return res.status(409).json({ error: "Geslo se je medtem spremenilo. Prijavi se znova.", login: true });
+    // Kot ob ponastavitvi s povezavo (poti-prijava.js /api/auth/reset): povezan Apple ID ni nujno lastnikov, zato povezava
+    // odpade; prijava z Apple jo ob istem potrjenem naslovu spet vzpostavi.
+    if (p.apple_sub) update(p.id, { apple_sub: null });
     odjaviDruge(req);
     audit(db, { req, parentId: p.id, action: "password_change" });
     res.json({ ok: true });
