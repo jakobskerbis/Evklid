@@ -12,7 +12,7 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo, odpriPotrditev } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
@@ -23,7 +23,7 @@ import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profi
 import { initQuickStart, closeQuickStart } from "./quick-start.js";
 import { openPrintable, stopReading } from "./gradiva.js";
 import { initSubjectSwitch } from "./subject-switch.js";
-import { PACES, DEFAULT_PACE, createPacer } from "./pace.js";
+import { PACES, hitrostIzpisa, createPacer } from "./pace.js";
 import { createIzrisBlokov, enIzrisNaSlicico } from "./izpis-toka.js";
 import { createRenderer, streamSafe, naloziKnjiznice } from "./rich.js";
 import { loadPrograms, programsCache, subjectOptions, schoolSubjectsFor, SUBJECT_NAMES } from "./programs.js";
@@ -310,7 +310,8 @@ const pilotMod = lenModul("./pilot-naloge.js", (m) => pilotDeps && m.initPilot(p
 let pilotDeps = null;
 const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 // Stanje pilota za profil (vrstica v Jaz, obvestilo ob prvi prijavi) ni del prvega izrisa Učne poti: po njem.
-const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
+const loadPilot = (o) => poZagonu(() => pilotMod.load().then((m) => m.loadPilot(o)).catch(() => {}));
+addEventListener("evklid:potrjen", () => loadPilot({ notices: false })); // account.js setStatus: morda je zdaj član; okno sredi dela ne
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
 // Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
@@ -336,11 +337,14 @@ function pilotCard(q) {
   const on = !!pilotQ && sid != null && pilotQ.s === sid;
   const el = $("#pot-preizkus");
   if (!el) return;
-  el.hidden = !on;
-  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
-  $("#view-path").classList.toggle("pilot-prvi", on);
+  const caka = !on && accountStatus()?.pilot_pending === true; // koda vabila čaka na potrditev e-naslova (UX-137)
+  el.hidden = !on && !caka;
+  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : caka ? izris.pilotPotrdiHtml(t) : "";
+  $("#view-path").classList.toggle("pilot-prvi", on || caka);
 }
 document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
+  const potrdi = e.target.closest("[data-pn-potrdi]");
+  if (potrdi) return void odpriPotrditev(potrdi);
   if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
 });
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
@@ -3389,6 +3393,7 @@ async function fillSettingsForm() {
   const id = state.student.id;
   fillCornerSummary();
   fillDeleteCard();
+  f.pace.value = hitrostIzpisa(localStorageGet("pace"), state.student); // brez lastne izbire po stopnji profila (UX-122)
   // Modul za shranjevanje se ne naloži (brez povezave): obrazec je izpolnjen, vrstica pove, da se ne shranjuje.
   const [programs] = await Promise.all([loadPrograms(api), samoMod.load().catch(() => null)]);
   if (state.student?.id !== id) return; // medtem je bil izbran drug profil
@@ -3441,7 +3446,6 @@ $("#lang-note").hidden = currentLang() === "sl";
   sel.innerHTML = Object.entries(PACES)
     .map(([k]) => `<option value="${k}">${t(`pace.${k}`)}</option>`)
     .join("");
-  sel.value = PACES[localStorageGet("pace")] ? localStorageGet("pace") : DEFAULT_PACE;
   sel.addEventListener("change", () => localStorageSet("pace", sel.value));
 }
 
@@ -3457,6 +3461,7 @@ function nastavitveShranjene(updated) {
   syncCompetitionTab();
   applyLite();
   leaveHiddenGames();
+  $("#pace-select").value = hitrostIzpisa(localStorageGet("pace"), updated);
   $("#student-select").options[$("#student-select").selectedIndex].textContent = updated.name;
   fillDeleteCard();
   refreshProfileButton();
@@ -3906,7 +3911,7 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 function currentPace() {
-  return PACES[localStorageGet("pace")] || PACES[DEFAULT_PACE];
+  return PACES[hitrostIzpisa(localStorageGet("pace"), state.student)];
 }
 function localStorageGet(k) {
   try {
