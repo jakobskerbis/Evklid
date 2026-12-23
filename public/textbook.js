@@ -115,7 +115,8 @@ async function obdrziFokus(sel, izris, { vrnitev = false, pomik = true } = {}) {
   if (my !== fokusSeq || !bil || (document.activeElement !== document.body && document.activeElement?.isConnected)) return;
   const el = box.querySelector(sel);
   el?.focus({ preventScroll: true });
-  if (pomik) el?.scrollIntoView({ block: "nearest" });
+  // Vrnitev z miško ali dotikom: kazalo ostane na starem položaju (tema iz povezave je lahko drugje na strani).
+  if (pomik && !(vrnitev && !el?.matches(":focus-visible"))) el?.scrollIntoView({ block: "nearest" });
 }
 const vTemo = (id) => `.tb-topic[data-lesson="${CSS.escape(id)}"]`;
 

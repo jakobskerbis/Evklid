@@ -93,6 +93,22 @@ test("AUDIT-304 (7849444145): vrnitev iz lekcije in menjava razreda ohranita mes
     await p.goBack();
     await fokus(p, `.tb-topic[data-lesson="${id}"]`);
 
+    // Lekcija iz povezave, vrnitev z miško: kazalo ostane na starem položaju, čeprav je tema drugje.
+    const vrh = () => p.evaluate(() => document.querySelector("#view-textbook").scrollTop);
+    await p.setViewportSize({ width: 1280, height: 420 });
+    const zadnja = await p.locator("#view-textbook .tb-topic").last().getAttribute("data-lesson");
+    await p.evaluate(() => (document.querySelector("#view-textbook").scrollTop = 60));
+    await p.waitForTimeout(100);
+    const prej = await vrh();
+    assert.ok(prej > 0, "kazalo se da pomakniti");
+    await p.evaluate(() => window.evklid.showView("path"));
+    await p.evaluate((t) => window.evklid.openLesson(t), zadnja);
+    await p.locator(".tb-title").waitFor();
+    await p.locator("#tb-back").click();
+    await fokus(p, `.tb-topic[data-lesson="${zadnja}"]`);
+    assert.equal(await vrh(), prej);
+    await p.setViewportSize({ width: 1280, height: 800 });
+
     // Počasno kazalo prve izbire ne vzame fokusa drugi.
     await enter(p.locator("#tb-browse"));
     const vrata = {};
