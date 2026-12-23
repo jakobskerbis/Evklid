@@ -468,3 +468,25 @@ test("pregled 786-3, 2: star paket brez povezave (unit brez hasUnit) je zastarel
   assert.deepEqual(offlineTask(fresh.tasks.t[0].task, answer, checkAnswer).units, fresh.tasks.t[0].task.units);
   assert.equal(offlineTask({ answerType: "number" }, { type: "number", value: 4 }).hasUnit, false);
 });
+
+test("AUDIT-281: izbira enote ohrani cel zapis števila (eksponent, potenca, koren, ulomek)", () => {
+  const offered = ["cm", "km", "m", "mm"];
+  const celi = [
+    "7e+2", "7e2", "1e-3", "1E-3", "1,5·10^(-3)", "1,5·10^{-3}", "1.5 \\cdot 10^{-3}", "7·10²", "7·10⁻³", "2√3", "√2", "√(2)", "\\sqrt{3}", "2\\sqrt{3}",
+    "\\frac{1}{2}", "(3)/(4)", "3/4", "1 1/2", "12 300", "2π", "4\\pi", "½", "2^3", "5·ln(2)", "e^2", "-5", "−5", "\\left(\\frac{1}{2}\\right)^2", "10^(3",
+  ];
+  for (const v of celi) {
+    assert.equal(putUnit(v, "cm", offered), `${v} cm`, v);
+    assert.equal(putUnit(`${v} m`, "cm", offered), `${v} cm`, `${v} m`); // ponujena enota se zamenja
+    assert.equal(putUnit(`${v} dm`, "cm", offered), v === "10^(3" ? "10 cm" : `${v} cm`, `${v} dm`); // tudi neponujena
+    assert.equal(putUnit(`${v} m`, "", offered), v, `${v} brez enote`);
+  }
+  // stara enota se odstrani v celoti, tudi s potenco ali z e na začetku (eV)
+  for (const v of ["5 cm^3", "5 cm³", "5°", "5 %", "5 kg m/s", "5eV", "5 eV", "5 s⁻¹", "5\\,\\mathrm{N}"]) assert.equal(putUnit(v, "cm", offered), "5 cm", v);
+  assert.equal(putUnit("abc", "cm", offered), "cm");
+  // nalogi iz prijave: po izbiri enote je odgovor še vedno pravilen
+  for (const [seme, vnos, enota] of [[6, "7e+2", "cm"], [26, "1e-3", "km"]]) {
+    const t = generateTask("MAT-OS-6/merske-enote", 1, seme, "sl", null, "merske-enote");
+    assert.equal(checkAnswer(t.answer, putUnit(vnos, enota, publicTask(t).units), { text: t.text }).kind, "correct", t.text);
+  }
+});

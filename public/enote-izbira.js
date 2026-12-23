@@ -204,17 +204,38 @@ export function unitAtEnd(value, units = []) {
   );
 }
 
-// Vpis enote: zamenja ponujeno enoto na koncu (tudi »N s«, »kg m/s«) ali karkoli za zadnjo števko (»30°«);
+// Kje se konča zapis števila na začetku vnosa: »12 300«, »3/4«, »7e+2«, »1,5·10^(-3)«, »7·10²«, »2√3«, »\frac{1}{2}«,
+// »2π«, »ln(2)«. Od tam naprej je stara enota (»30°«, »5 cm^3«). Prej je bil prepoznan le začetek in izbira enote je
+// odrezala eksponent ali koren (»7e+2« → »7 cm«, AUDIT-281).
+const CLENI = [
+  [/\d(?:[\d\s.,]*\d)?(?:[eE][+\-−]?\d+(?![\d.,]))?/y, "clen"],
+  [/[½⅓¼¾⅔⅕⅛]|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|π|\\pi(?![a-zA-Z])|e(?=\s*\^)/y, "clen"],
+  [/\\left(?![a-zA-Z])|\\right(?![a-zA-Z])|\\[,;:! ]|\s+/y, "presledek"],
+  [/[([{]/y, "odpri"],
+  [/[)\]}]/y, "zapri"],
+  [/[+\-−·⋅*×:÷/^√]|\\(?:cdot|times|div|sqrt|[dt]?frac|ln|log|sin|cos|tan)(?![a-zA-Z])|(?:ln|log|sin|cos|tan)(?=[\s(\d])/y, "znak"],
+];
+function konecStevila(v) {
+  let i = 0, konec = 0, globina = 0;
+  while (i < v.length) {
+    const najden = CLENI.find(([re]) => ((re.lastIndex = i), re.test(v)));
+    if (!najden) break;
+    const vrsta = najden[1];
+    i = najden[0].lastIndex;
+    if (vrsta === "odpri") globina++;
+    else if (vrsta === "zapri" && --globina < 0) break;
+    if (globina === 0 && (vrsta === "clen" || vrsta === "zapri")) konec = i;
+  }
+  return globina > 0 && i >= v.length ? i : konec; // nedokončan oklepaj (»10^(3«) ostane
+}
+
+// Vpis enote: zamenja ponujeno enoto na koncu (tudi »N s«, »kg m/s«) ali karkoli za zapisom števila (»30°«);
 // prazna enota jo odstrani; prazno število da samo enoto.
 export function withUnit(value, unit, units = []) {
   let v = String(value ?? "").trimEnd();
   const old = unitAtEnd(v, units);
   if (old) v = v.slice(0, -old.length).trimEnd();
-  else {
-    // Število na začetku (tudi »12 300«, »3/4«, »2 · 10^{-3}«, »4\pi«, »2π«); vse za njim je stara enota (»30°«, »5 cm^3«).
-    const m = /^\s*[+\-−]?\s*(?:\d[\d\s.,]*\d|\d)(?:\s*\/\s*\d+)?(?:\s*(?:·|\\cdot|\*|×)\s*10\s*\^\s*\{?\s*[+\-−]?\d+\s*\}?)?(?:\s*(?:π|\\pi(?![a-zA-Z])))?/.exec(v);
-    v = m ? m[0].trim() : "";
-  }
+  else v = v.slice(0, konecStevila(v)).trim();
   if (!unit) return v;
   return v ? `${v} ${unit}` : unit;
 }
