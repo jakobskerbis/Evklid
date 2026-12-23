@@ -7,6 +7,7 @@ import { SIM_TOPICS } from "../../../public/sim/katalog.js";
 import { cross } from "../../../public/sim/bio.js";
 import { sortTask } from "./nar.js";
 import { withMistakes, choicesWhy } from "./mat.js";
+import { tocneDecimalke } from "./tek-util.js";
 
 const lvl = (level) => Math.min(3, Math.max(1, level || 1));
 const fmtN = (x, d = 2) => String(Math.round(x * 10 ** d) / 10 ** d).replace(".", ",");
@@ -257,14 +258,15 @@ function piramida(level, r) {
   const E0 = r.pick([10000, 20000, 50000, 5000, 80000]);
   const steps = L === 1 ? r.pick([1, 2]) : r.pick([2, 3]);
   const v = E0 * (eff / 100) ** steps;
+  const d = tocneDecimalke(v, 1); // besedilo ne zahteva zaokroževanja (AUDIT-279)
   const names = ["rastlinojedci", "mesojedci (drugi potrošniki)", "končni plenilci (tretji potrošniki)"];
   return {
     text: `Rastline na travniku v enem letu vežejo ${E0} kJ energije. Na vsako višjo trofično raven preide ${eff} % energije. Koliko energije dobijo ${names[steps - 1]}?`,
-    answer: num(v, "kJ", 1, [[E0 * (eff / 100), "To je energija prve ravni potrošnikov; nadaljuj do zahtevane ravni."], [E0 - E0 * (eff / 100) * steps, "Energija se ne odšteva po delih: vsaka raven dobi le delež prejšnje."]]),
+    answer: num(v, "kJ", d, [[E0 * (eff / 100), "To je energija prve ravni potrošnikov; nadaljuj do zahtevane ravni."], [E0 - E0 * (eff / 100) * steps, "Energija se ne odšteva po delih: vsaka raven dobi le delež prejšnje."]]),
     hint: `Vsaka višja raven dobi le ${eff} % energije prejšnje ravni.`,
     data: { given: [`E_0 = ${E0}\\ \\mathrm{kJ}`, `\\eta = ${eff}\\ \\%`], find: [`E_${steps}`] },
     formula: "E_n = E_0 \\cdot \\eta^{n}",
-    solution: `${Array.from({ length: steps }, (_, i) => `${i + 1}. raven potrošnikov: $${fmtN(E0 * (eff / 100) ** (i + 1), 1)}\\ \\mathrm{kJ}$`).join("\n")}\n$E_${steps} = ${E0} \\cdot ${fmtN(eff / 100)}^{${steps}} = ${fmtN(v, 1)}\\ \\mathrm{kJ}$`,
+    solution: `${Array.from({ length: steps }, (_, i) => `${i + 1}. raven potrošnikov: $${fmtN(E0 * (eff / 100) ** (i + 1), 3)}\\ \\mathrm{kJ}$`).join("\n")}\n$E_${steps} = ${E0} \\cdot ${fmtN(eff / 100)}^{${steps}} = ${fmtN(v, d)}\\ \\mathrm{kJ}$`,
   };
 }
 
@@ -273,13 +275,14 @@ function populacije(level, r) {
   const L = lvl(level);
   if (L === 1) {
     const N = r.int(12, 90), A = r.pick([2, 4, 5, 8, 10]);
+    const d = tocneDecimalke(N / A, 1);
     return {
       text: `Na ${A} hektarjih travnika so našteli ${N} poljskih zajcev. Kolikšna je gostota populacije (osebkov na hektar)?`,
-      answer: num(N / A, "", 1, [[A / N, "Gostota je število osebkov deljeno s površino, ne obratno."]]),
+      answer: num(N / A, "", d, [[A / N, "Gostota je število osebkov deljeno s površino, ne obratno."]]),
       hint: "Gostota = število osebkov / površina.",
       data: { given: [`N = ${N}`, `S = ${A}\\ \\mathrm{ha}`], find: ["g"] },
       formula: "g = \\frac{N}{S}",
-      solution: `Gostota pove, koliko osebkov živi na enoti površine.\n$g = \\frac{${N}}{${A}\\ \\mathrm{ha}} = ${fmtN(N / A, 1)}$ osebka na hektar`,
+      solution: `Gostota pove, koliko osebkov živi na enoti površine.\n$g = \\frac{${N}}{${A}\\ \\mathrm{ha}} = ${fmtN(N / A, d)}$ osebka na hektar`,
     };
   }
   if (L === 2) {

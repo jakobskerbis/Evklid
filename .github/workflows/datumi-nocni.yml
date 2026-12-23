@@ -7,7 +7,7 @@
 # stalen (FAKETIME="+<sekunde>"), zato imajo vsi procesi (test, strežnik) isto uro, ki teče naprej; monotona ura ostane
 # prava, zato časovniki delajo kot sicer.
 # Padel test se najprej ponovi z istim navideznim datumom, ena datoteka za drugo (padci ob polnem CPU so bili nestabilni,
-# ne datumski). Datoteke, ki padejo še vedno, tečejo še s pravo uro: kar s pravo uro uspe → NAPAKA ZARADI DATUMA
+# ne datumski). Datoteke, ki padejo še vedno, tečejo še s pravo uro: test, ki s pravo uro uspe → NAPAKA ZARADI DATUMA
 # (posel rdeč, vrstica v povzetku); kar pade tudi s pravo uro, ni datumsko (to ujame testi.yml), samo opozorilo.
 # Ob napaki: delovni tok je rdeč (GitHub pošlje e-pošto lastniku); stanje: node scripts/ci-stanje.mjs <SHA>.
 # Ročni zagon: Actions > Nočni datumi > Run workflow (neobvezno en datum, npr. »2027-02-28 21:30:00«, v UTC).
@@ -126,8 +126,10 @@ jobs:
           # (»@čas« bi vsakemu novemu procesu uro postavil znova na začetek in ga pustil za staršem). date -ud zavrne nemogoč čas.
           date -ud "$CAS" +%s >/dev/null || { echo "::error::Neveljaven čas: $CAS"; exit 1; }
           navidezno() { local z=$(( $(date -ud "$CAS" +%s) - $(date -u +%s) )); FAKETIME="$(printf '%+d' "$z")" FAKETIME_DONT_FAKE_MONOTONIC=1 LD_PRELOAD="$LIB" "$@"; }
-          nt() { node --disable-warning=ExperimentalWarning --test $TEST_ZASTAVICE "$@"; }
-          padle() { grep -v -E '^\s*not ok .*# TODO' "$1" | grep -A8 -E '^\s*not ok' | sed -n -E "s#.*location: '.*/(test/[^:']+\.test\.js):.*#\1#p" | sort -u; }
+          # prvi argument: kam se zapišejo padli testi (scripts/preverjanje/padli-testi.mjs)
+          nt() { local p=$1; shift; PADLI_ZAPIS="$p.izhodi" node --disable-warning=ExperimentalWarning --import=./scripts/preverjanje/padli-testi.mjs --test $TEST_ZASTAVICE --test-reporter=tap --test-reporter-destination=stdout --test-reporter=./scripts/preverjanje/padli-testi.mjs --test-reporter-destination="$p" "$@"; }
+          padli() { node scripts/preverjanje/padli-testi.mjs "$@"; }
+          potrdi() { padli potrdi "$@" || { echo "::error::Padli testi se v ponovitvi niso izvedli (glej dnevnik)"; exit 1; }; }
           # Varovalka: ura mora res kazati navidezni dan (sicer bi bil posel zelen brez preizkusa). Primerja se cel datum,
           # ne samo leto (silvestrovo je v istem letu kot nočni zagon decembra).
           dan=$(navidezno node -e 'process.stdout.write(new Date().toISOString().slice(0, 10))')
@@ -140,29 +142,33 @@ jobs:
           datoteke=$(node scripts/preverjanje/navidezni-datumi.mjs --datoteke "$DEL" "$DELOV") || exit 1
           [ -n "$datoteke" ] || { echo "::error::Del $DEL/$DELOV je prazen"; exit 1; }
           echo "Del $DEL/$DELOV: $(echo $datoteke | wc -w) datotek"
-          navidezno nt $datoteke 2>&1 | tee test.log
+          navidezno nt test.jsonl $datoteke 2>&1 | tee test.log
           [ "${PIPESTATUS[0]}" -eq 0 ] && exit 0
-          files=$(padle test.log)
+          files=$(padli datoteke test.jsonl $datoteke) || files=""
           [ -n "$files" ] || { echo "::error::Testi so padli, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
           echo "Ponovitev z istim navideznim časom, ena za drugo: $(echo $files)"
-          navidezno nt --test-concurrency=1 $files 2>&1 | tee ponovitev.log
-          [ "${PIPESTATUS[0]}" -eq 0 ] && { echo "::warning::Nestabilno ob polnem CPU, ne zaradi datuma ($IME): $(echo $files)"; exit 0; }
-          files=$(padle ponovitev.log)
+          navidezno nt ponovitev.jsonl --test-concurrency=1 $files 2>&1 | tee ponovitev.log
+          if [ "${PIPESTATUS[0]}" -eq 0 ]; then
+            potrdi test.jsonl ponovitev.jsonl $files
+            echo "::warning::Nestabilno ob polnem CPU, ne zaradi datuma ($IME): $(echo $files)"; exit 0
+          fi
+          files=$(padli datoteke ponovitev.jsonl $files) || files=""
           [ -n "$files" ] || { echo "::error::Ponovitev je padla, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
           echo "Preizkus s pravo uro: $(echo $files)"
-          nt --test-concurrency=1 $files 2>&1 | tee prava-ura.log
+          nt prava-ura.jsonl --test-concurrency=1 $files 2>&1 | tee prava-ura.log
           if [ "${PIPESTATUS[0]}" -eq 0 ]; then
+            potrdi ponovitev.jsonl prava-ura.jsonl $files
             datumske=$files
           else
-            prave=$(padle prava-ura.log)
+            prave=$(padli datoteke prava-ura.jsonl $files) || prave=""
             [ -n "$prave" ] || { echo "::error::Tek s pravo uro je padel, a padle datoteke ni bilo mogoče prebrati (glej dnevnik)"; exit 1; }
             echo "::warning::Pade tudi s pravo uro, torej ni datumska napaka (to ujame testi.yml): $(echo $prave)"
-            # Samo datoteke, ki s pravo uro uspejo, so datumske (ena nedatumska napaka ne sme skriti druge, datumske).
-            datumske=$(comm -23 <(printf '%s\n' $files | sort) <(printf '%s\n' $prave | sort))
+            # Primerjajo se posamezni testi, ne le datoteke: nedatumska napaka ne sme skriti datumske, tudi v isti datoteki.
+            datumske=$(padli datumske ponovitev.jsonl prava-ura.jsonl $files) || { echo "::error::Izidov obeh tekov ni mogoče primerjati (glej dnevnik)"; exit 1; }
           fi
           if [ -n "$datumske" ]; then
             echo "::error::NAPAKA ZARADI DATUMA ($IME, $CAS UTC): $(echo $datumske)"
-            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $datumske). S pravo uro uspejo. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
+            echo "**Napaka zaradi datuma** ($IME, \`$CAS\` UTC): $(echo $datumske). S pravo uro uspe. Dnevnik: artefakt $ARTEFAKT." >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           exit 0

@@ -84,7 +84,12 @@ generatorji FIZ in KEM (popravki besedil). Podatki ali odgovor so se lahko sprem
 `dod-kem-ss-kisline-in-baze`, `dod-kem-ss-sibke-kisline-in-baze`, `dod-kem-ss-titracija`, `dod-kem-ss-4-kemijsko-racunanje`,
 `dod-kem-ss-4-splosna-ponovitev`, `dod-os-elektricni-naboj`, `dod-fiz-ss-kineticna-teorija`, `ionska-vez-druge`,
 `exi-fiz-alternating-current`, `gim-ph-dop`, `tek-kem-ph`, `uni-ph` in `exk-ph`. Od 22. 12. 2026 predlog s/z pred številom
-popravi `server/practice/predlog.js` pri vseh slovenskih generatorjih (samo besedilo).
+popravi `server/practice/predlog.js` pri vseh slovenskih generatorjih (samo besedilo). 23. 12. 2026 (AUDIT-277, 279, 302) so
+se podatki ali zahtevana natančnost lahko spremenili pri `dod-kem-ss-1-topnost-raztopin`, `ploscina-trikotnika`,
+`bio-piramida`, `bio-populacije`, `exk-mole`, `exi-fiz-electric-power`, `exi-bio-ecology-calc`, `gim-plinska-dop` in
+`dod-fiz-ss-plinska-enacba`; samo besedilo pri `tek-delo-hitrost`, `tek-fiz-graf-gibanja`, `exi-mat-solids`, `exi-mat-gst`,
+`dod-kem-ss-plini`, `tek-fiz-plin`, `tek-fiz-energija-izkoristek`, `dod-mat-os-kocka-kvader`, `mat-ss4-matura-bernoulli`
+in nalogah o oblikah energije.
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 

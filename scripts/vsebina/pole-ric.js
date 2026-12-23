@@ -111,19 +111,41 @@ const ORDER = { paper: 0, paper1: 1, paper2: 2, scoring: 3 };
 // Kot na ric.si: zimski rok leta L (februar L+1) je za jesenskim rokom istega leta (koda pole P253 = 2025, 3. rok).
 const TERM_ORDER = { spomladanski: 1, redni: 1, jesenski: 2, naknadni: 2, zimski: 3 };
 
-async function ok(url) {
-  for (let i = 0; i < 3; i++) {
+// "ok" (200), "ni" (404/410: povezave res ni več) ali razlog napake, pri kateri povezave ne smemo tiho izpustiti.
+// Izjemo povezave, 429 in 5xx ponovi (RIC občasno vrne 503).
+export async function stanjePovezave(url, { zahteva = fetch, premor = (i) => new Promise((r) => setTimeout(r, 1000 * i)) } = {}) {
+  let razlog;
+  for (let i = 1; i <= 3; i++) {
     try {
-      const r = await fetch(url, { method: "HEAD", redirect: "follow" });
-      return r.status === 200;
-    } catch {}
+      const r = await zahteva(url, { method: "HEAD", redirect: "follow" });
+      if (r.status === 200) return "ok";
+      if (r.status === 404 || r.status === 410) return "ni";
+      razlog = String(r.status);
+      if (r.status !== 429 && r.status < 500) break;
+    } catch (e) {
+      razlog = e?.message || "napaka povezave";
+    }
+    if (i < 3) await premor(i);
   }
-  return false;
+  return razlog;
+}
+
+/** Preveri povezave (po 6 hkrati): { good: Set dobrih, izgubljene: ["url (razlog)"] za trajne napake, ki niso 404/410 }. */
+export async function preveriPovezave(urls, moznosti) {
+  const good = new Set(), izgubljene = [];
+  for (let i = 0; i < urls.length; i += 6) {
+    const part = urls.slice(i, i + 6);
+    const res = await Promise.all(part.map((u) => stanjePovezave(u, moznosti)));
+    part.forEach((u, j) => {
+      if (res[j] === "ok") good.add(u);
+      else if (res[j] !== "ni") izgubljene.push(`${u} (${res[j]})`);
+    });
+  }
+  return { good, izgubljene };
 }
 
 async function build() {
   const entries = new Map();
-  const checks = [];
   for (const page of PAGES) {
     const res = await fetch(page.url);
     if (res.status !== 200) throw new Error(`${page.url}: ${res.status}`);
@@ -145,18 +167,14 @@ async function build() {
   }
   // Vsaka povezava mora vrniti 200 (HEAD: datoteke ne prenašamo).
   const urls = [...new Set([...entries.values()].flatMap((e) => e.files.map((f) => f.url)))];
-  const good = new Set();
-  for (let i = 0; i < urls.length; i += 6) {
-    const part = urls.slice(i, i + 6);
-    const res = await Promise.all(part.map(ok));
-    part.forEach((u, j) => res[j] && good.add(u));
-  }
+  const { good, izgubljene } = await preveriPovezave(urls);
+  // Delnega kataloga ne zapišemo: pola bi izginila, čeprav na ric.si še je.
+  if (izgubljene.length) throw new Error(`Katalog ni zapisan, povezave brez odgovora 200 (poskusi pozneje):\n  ${izgubljene.join("\n  ")}`);
   for (const e of entries.values()) e.files = e.files.filter((f) => good.has(f.url)).sort((a, b) => ORDER[a.kind] - ORDER[b.kind]);
-  checks.push(urls.length - good.size);
   const list = [...entries.values()]
     .filter((e) => e.files.some((f) => f.kind !== "scoring"))
     .sort((a, b) => a.exam.localeCompare(b.exam) || a.subject.localeCompare(b.subject) || String(a.level).localeCompare(String(b.level)) || b.year - a.year || TERM_ORDER[a.term] - TERM_ORDER[b.term] || (a.session || 0) - (b.session || 0));
-  return { list, bad: checks[0], total: urls.length };
+  return { list, bad: urls.length - good.size, total: urls.length };
 }
 
 async function previous() {
@@ -177,7 +195,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (old?.ours) e.ours = old.ours;
   }
   const today = new Date().toISOString().slice(0, 10);
-  console.log(`${list.length} rokov, ${total} povezav, ${bad} brez odgovora 200 (izpuščene)`);
+  console.log(`${list.length} rokov, ${total} povezav, ${bad} ni več na ric.si (404/410, izpuščene)`);
   if (process.argv.includes("--dry")) process.exit(0);
   const body = list.map((e) => `  ${JSON.stringify(e)},`).join("\n");
   fs.writeFileSync(
