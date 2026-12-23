@@ -66,11 +66,13 @@ async function ozivi(fig) {
 // Ko se skice naložijo z zamikom, mesto branja obdržimo sami, v vseh brskalnikih enako: Safari nima overflow-anchor,
 // sidro Chromiuma pa je lahko prav opis, ki ga skica zamenja (zato ga ta čas izklopimo). En opazovalec in eno sidro
 // (prvi odstavek ali skica, ki je viden vsaj do polovice), da se popravek ne sešteje. Lego sidra merimo v vsebini
-// (neodvisno od drsenja), zato učenčevega pomika ne razveljavimo; po pomiku sidro izberemo znova.
+// (neodvisno od drsenja), zato učenčevega pomika ne razveljavimo; po pomiku sidro izberemo znova. Vrne funkcijo, ki
+// pove, da je poskus nalaganja končan.
 let varuje = null;
 function drziMesto(skice) {
   if (!skice.length) return;
-  if (varuje?.(skice)) return;
+  const spusti = varuje?.(skice);
+  if (spusti) return spusti;
   let drsi = skice[0].parentElement;
   while (drsi && !(drsi.scrollHeight > drsi.clientHeight && /auto|scroll/.test(getComputedStyle(drsi).overflowY))) drsi = drsi.parentElement;
   drsi ||= document.scrollingElement;
@@ -93,7 +95,7 @@ function drziMesto(skice) {
     prej += d;
   };
   const pomik = () => {
-    if (!sidro.isConnected) return;
+    if (!sidro.isConnected) return konec();
     popravi();
     sidro = izberi() || sidro;
     prej = lega();
@@ -101,7 +103,11 @@ function drziMesto(skice) {
   const vir = drsi === document.scrollingElement ? document : drsi;
   vir.addEventListener("scroll", pomik, { passive: true });
   let ura = 0;
+  let poskusi = 0;
+  let koncano = false;
   const konec = () => {
+    if (koncano) return;
+    koncano = true;
     clearTimeout(ura);
     vir.removeEventListener("scroll", pomik);
     ro.disconnect();
@@ -113,21 +119,23 @@ function drziMesto(skice) {
     popravi();
   });
   varuje = (nove) => {
-    if (!sidro.isConnected) return konec(), false; // druga lekcija: novo sidro
+    if (!sidro.isConnected) return konec(); // druga lekcija: novo sidro
     nove.forEach((f) => ro.observe(f));
     clearTimeout(ura);
-    ura = setTimeout(konec, 5000); // koda se prenese in gibljive skice se dorišejo
-    return true;
+    poskusi++;
+    // Prenos je lahko počasen: varujemo do konca vseh poskusov in še toliko, da se gibljive skice dorišejo.
+    return () => --poskusi || (ura = setTimeout(konec, 2000));
   };
-  varuje(skice);
+  return varuje(skice);
 }
 
 /** Povezava se je vrnila: nenaložene skice v odprti lekciji naložimo znova. */
 export async function poVrnitvi() {
   const cakajo = () => [...document.querySelectorAll(".skica-lekcije:not([data-ziva])")];
-  const poskus = () => {
-    drziMesto(cakajo().filter((f) => f.getClientRects().length));
-    return oziviSkice(document);
+  const poskus = async () => {
+    const spusti = drziMesto(cakajo().filter((f) => f.getClientRects().length));
+    await oziviSkice(document);
+    spusti?.();
   };
   await poskus();
   // Poskus se je lahko obesil na star prenos, ki je odpovedal šele zdaj: še en, nov.

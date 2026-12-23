@@ -152,7 +152,7 @@ for (const safari of [false, true])
 
 // Učenec se med čakanjem na skice pomakne mimo še nenaložene skice ali bere odstavek tik pod opisom, od katerega se vidi le še rob.
 for (const safari of [false, true])
-  for (const [ime, zacetek, pomik] of [["pomik navzgor", "c", -900], ["pomik navzdol", "c", 900], ["odrezan opis na vrhu", "b", 0]])
+  for (const [ime, zacetek, pomik, cakaj = 0] of [["pomik navzgor", "c", -900], ["pomik navzdol", "c", 900], ["odrezan opis na vrhu", "b", 0], ["paket pride šele po 6 s", "c", 0, 6000]])
     test(`AUDIT-315: mesto branja ostane, ${ime}${safari ? " (brez overflow-anchor)" : ""}`, { skip, timeout: 90_000 }, async (t) => {
       let spusti = null;
       const { page } = await telefon(t, (pot) => !spusti && pot.endsWith("/nihanje/slike.html"));
@@ -168,7 +168,7 @@ for (const safari of [false, true])
       }, safari ? "none" : "auto");
       spusti = true;
       const berem = await page.evaluate(
-        async ([zacetek, pomik]) => {
+        async ([zacetek, pomik, cakaj]) => {
           const d = document.getElementById("drsi");
           const okvir = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
           const z = document.getElementById(zacetek);
@@ -177,17 +177,20 @@ for (const safari of [false, true])
           window.dispatchEvent(new Event("online"));
           d.scrollTop += pomik;
           await okvir();
-          window.berem = pomik ? [...d.querySelectorAll("p")].find((x) => x.getBoundingClientRect().top > 0) : document.getElementById("pod");
+          window.berem = pomik ? [...d.querySelectorAll("p")].find((x) => x.getBoundingClientRect().top > 0) : document.getElementById(zacetek === "b" ? "pod" : "c");
           const lega = window.berem.getBoundingClientRect().top;
+          await new Promise((r) => setTimeout(r, cakaj));
           window.spusti.forEach((r) => r());
           return lega;
         },
-        [zacetek, pomik],
+        [zacetek, pomik, cakaj],
       );
       await page.waitForFunction(() => document.querySelectorAll("[data-ziva]").length === 3);
       await page.waitForTimeout(500);
       const zdaj = await page.evaluate(() => window.berem.getBoundingClientRect().top);
       assert.ok(Math.abs(zdaj - berem) < 2, `odstavek se je premaknil za ${zdaj - berem} px`);
+      // Ko so skice zamenjane, velja spet nastavitev strani.
+      await page.waitForFunction((s) => document.getElementById("drsi").style.overflowAnchor === s, safari ? "none" : "auto", { timeout: 8000 });
     });
 
 test("AUDIT-315: brez nalagalnika skic se lekcija po vrnitvi povezave dopolni sama; ponovni poskus je na voljo tudi brez povezave", { skip, timeout: 180_000 }, async (t) => {
