@@ -808,6 +808,9 @@ export function zgradi(THREE, ctx) {
 
   return {
     group,
+    // telefon: bolj od zgoraj (tir je širša elipsa, telesa so večja); računalnik: prizor desno pod okvirom levo zgoraj
+    pogled: ({ pokoncno }) => (pokoncno ? [0.3, 0.9, 1] : [0.35, 0.3, 1]),
+    okvir: ({ pokoncno }) => (pokoncno ? { sredisce: [0, 0, 0], polmer: 0.9 } : { sredisce: [-0.15, 0.2, 0], polmer: 0.9 }),
     deli,
     nadzor,
     merilo: () => null,

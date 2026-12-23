@@ -572,3 +572,13 @@ test("zaokroženi podatki: razpon »od … do« sprejme vsak združljiv odgovor 
   // brez razpona ostane prejšnje vedenje
   assert.equal(checkNumber({ ...parseAnswerLine("3,78"), q, wrong: [] }, "3,75").ok, false);
 });
+
+test("strukturna formula v vprašanju ohrani zamike: vez C=O stoji nad pravim ogljikom", async () => {
+  const { parseLesson, viewCheck } = await import("../../server/vsebina/textbook.js");
+  const { renderDrawing } = await import("../../server/vsebina/risbe.js");
+  const body = "opis: Strukturna formula estra z dvojno vezjo na ogljiku skupine COO.\n---\n         O\n         ‖\nC13H27 – C – O – C16H33";
+  const md = `## Preveri se\n? Iz česa nastane ester na risbi?\n:::risba molekula\n${body}\n  :::\n+ iz kisline in alkohola\n- iz dveh kislin\n> Ester.\n`;
+  const [c] = parseLesson(md).checks;
+  assert.ok(c.q.endsWith(`:::risba molekula\n${body}\n:::`), "blok ostane dobeseden");
+  assert.ok(viewCheck(c).q.includes(renderDrawing("molekula", body).html.trim()), "izris je enak kot v razlagi");
+});

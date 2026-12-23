@@ -411,6 +411,7 @@ export function sistem(el) {
       <p class="muted">Grafično reševanje: narišemo obe premici in odčitamo presečišče. Računsko: metoda zamenjave ali nasprotnih koeficientov.</p>`;
   };
   layout(el, {
+    names: { a: "Prva premica", b: "Druga premica", c: "Presečišče" },
     stage: [svg],
     controls: [
       slider({ label: "k₁", min: -3, max: 3, step: 0.5, value: k1, onInput: (v) => ((k1 = v), draw()) }),
