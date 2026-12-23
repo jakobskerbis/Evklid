@@ -1,6 +1,6 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
-import { dotik, sodiPol, veljaNaOdseku } from "./dotiki-poli.js";
+import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -517,7 +517,7 @@ function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
     }
     // sodi pol (AUDIT-271), le za neenačbe (poles je seznam); tudi kadar je ob njem ničla (1/x² > 10⁴)
     const p = poles && !full ? sodiPol(val, x0, x1, h, ym, y0, y1) : null;
-    if (p !== null) poles.push(add(p));
+    if (p !== null) poles.push(add(p.x)), p.nicle.forEach(add);
     ym = y0;
     x0 = x1;
     y0 = y1;
@@ -1017,7 +1017,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return y === 0 || typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || Math.sign(a) !== Math.sign(b);
     });
   pts = pts
-    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x))
+    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
     .filter((x) => x > LO && x < HI && !(period && near(x, HI, 1e-9)))
     .sort((a, b) => a - b)
     .filter((x, i, a) => i === 0 || (exactAll ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
@@ -1043,11 +1043,12 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
     }
   };
   // odseki: [LO], (LO, p0), {p0}, (p0, p1), … , (pk, HI)
+  const def = (x) => pairs.every(([L, R]) => definirana(L, x) && definirana(R, x));
   const ends = [LO, ...pts, HI];
   const segs = [];
   if (period) segs.push({ point: LO, ok: test(LO, true) });
   for (let i = 0; i + 1 < ends.length; i++) {
-    segs.push({ lo: ends[i], hi: ends[i + 1], ok: veljaNaOdseku(test, ends[i], ends[i + 1]) });
+    segs.push(...odseki(test, ends[i], ends[i + 1], def));
     if (i + 2 < ends.length) segs.push({ point: ends[i + 1], ok: test(ends[i + 1], true) });
   }
   // združimo v intervale

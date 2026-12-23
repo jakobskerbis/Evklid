@@ -29,6 +29,13 @@ const PRIMERI = [
   // hitro nihanje ni pol (pregled #1644: prej izključen x ≈ ±96,2567)
   ["cos(65.21x)+2>0", [[-I, false, I, false]]],
   ["cos(64.5x)>-2", [[-I, false, I, false]]],
+  // ozek pas ob polu cel med dvema vzorcema mreže (drugi pregled #1644): prej ∅
+  ["1/x^2>1000000", [[-0.001, false, 0, false], [0, false, 0.001, false]]],
+  // skok in ploska konica nista pol (drugi pregled #1644)
+  ["floor(x)+1/(x^2+1)>-5", [[-5, true, I, false]]],
+  ["1-abs(x)^0.1>0", [[-1, false, 1, false]]],
+  // nedefinirana sredina odseka: pol (preliv v ∞ okoli 0), ki ga mreža ne vidi, ni rešitev; odsek okoli njega je
+  ["e^(1/x^2)>2", [[-1 / Math.sqrt(Math.LN2), false, 0, false], [0, false, 1 / Math.sqrt(Math.LN2), false]]],
 ];
 
 const blizu = (a, b) => (a === b ? true : Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)));
@@ -62,6 +69,14 @@ test("AUDIT-271: pol pri iracionalnem številu in v trigonometrični neenačbi",
   const s = analyze("1/sin(x)^2>4", { vars: {}, comma: true }).intervals;
   assert.equal(s.length, 4, opis(s));
   assert.ok(s.every((iv) => !iv.loIn && !iv.hiIn), opis(s));
+});
+
+test("AUDIT-271: pol zunaj ±100 ni rešitev", () => {
+  // tam pola ne iščemo; sredina odseka pade nanj in ostane zunaj rešitve
+  for (const vnos of ["1/(x-150)^2>4", "1/(x-1000)^2>1"]) {
+    const r = analyze(vnos, { vars: {}, comma: true });
+    assert.ok(r.intervals.every((iv) => !(iv.lo < 150 && iv.hi > 150) && !(iv.lo < 1000 && iv.hi > 1000)), `${vnos}: ${opis(r.intervals)}`);
+  }
 });
 
 test("AUDIT-271: pravilnih rešitev brez pola se popravek ne dotakne", () => {

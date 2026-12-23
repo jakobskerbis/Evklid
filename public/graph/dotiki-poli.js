@@ -8,8 +8,17 @@
  * x, kjer |f| pade na 0, ali null. Nespremenjeno iz scisolve.js (enačbe in neenačbe).
  */
 export function dotik(val, x0, x1, h, ym, y0, y1) {
-  if (!(Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1))) return null;
-  if (!(Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1))) return null;
+  if (!(Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1)))
+    return null;
+  if (
+    !(
+      Math.abs(y0) < Math.abs(ym) &&
+      Math.abs(y0) <= Math.abs(y1) &&
+      Math.sign(ym) === Math.sign(y0) &&
+      Math.sign(y0) === Math.sign(y1)
+    )
+  )
+    return null;
   let lo = x0 - h;
   let hi = x1;
   const g = (x) => Math.abs(val(x));
@@ -23,14 +32,18 @@ export function dotik(val, x0, x1, h, ym, y0, y1) {
   return g(r) < 1e-10 ? r : null;
 }
 
-/** Največja vrednost g na [lo, hi] z zlatim rezom (en izračun na korak). */
-function vrh(g, lo, hi) {
+/**
+ * Največja vrednost g na [lo, hi] z zlatim rezom (en izračun na korak). Po 30 korakih (interval ~10⁻⁶ prvotnega)
+ * vpraša naprej(x): gladek vrh tam že odpade, zato ne računamo do konca (hitrost pri cos 314x; drugi pregled #1644).
+ */
+function vrh(g, lo, hi, naprej) {
   const R = (Math.sqrt(5) - 1) / 2;
   let c = hi - R * (hi - lo);
   let d = lo + R * (hi - lo);
   let gc = g(c);
   let gd = g(d);
   for (let k = 0; k < 90; k++) {
+    if (k === 30 && !naprej((lo + hi) / 2)) return null;
     if (gc > gd) {
       hi = d;
       d = c;
@@ -49,38 +62,95 @@ function vrh(g, lo, hi) {
 }
 
 /**
- * Ali |f| v r raste čez vse meje (pol 1/x², ln|x|) in ne le doseže gladkega vrha (cos x + 2, 1/(1 + x²)).
- * Razdalje so delež koraka mreže h (ne |r|: pri |r| = 100 bi 10⁻³·|r| preskočilo več nihajev cos 65x).
- * Pri polu vrednost od h/10 do h·10⁻⁴ in od h·10⁻⁴ do h·10⁻⁷ naraste vsaj podobno (ln: enako, potenca: mnogo bolj),
- * pri gladkem vrhu pa je drugi prirastek okoli milijonkrat manjši od prvega.
+ * Ali g v r raste čez vse meje (pol 1/x², ln|x|) in ne le doseže vrha (cos x + 2, 1/(1 + x²), konica |x|^0,1, skok).
+ * Na vsaki strani posebej: vrednosti na razdaljah h·10⁻¹, 10⁻³, 10⁻⁵, 10⁻⁷ (h je korak mreže, ne |r|: pri |r| = 100 bi
+ * 10⁻³·|r| preskočilo več nihajev cos 65x). Pri polu prirastek od razdalje do razdalje ne pojema (ln: enak, potenca:
+ * stokrat večji), pri gladkem vrhu je okoli 10⁴-krat manjši, pri konici |x|^p za 100^p manjši, pri skoku pa je ena
+ * stran ravna.
  */
-function jePol(g, r, h) {
-  const at = (d) => Math.min(g(r - d * h), g(r + d * h));
-  const gc = at(1e-1);
-  const ga = at(1e-4);
-  const gb = at(1e-7);
-  if (Number.isNaN(gc) || Number.isNaN(ga) || Number.isNaN(gb)) return false;
-  if (gb === Infinity) return true;
-  return ga > gc && gb - ga > 0.5 * (ga - gc);
+function jePol(g, r, h, razdalje = [1e-1, 1e-3, 1e-5, 1e-7]) {
+  for (const smer of [-1, 1]) {
+    const v = razdalje.map((d) => g(r + smer * d * h));
+    if (v.some(Number.isNaN)) return false;
+    if (v.at(-1) === Infinity) continue;
+    for (let i = 1; i + 1 < v.length; i++)
+      if (!(v[i] > v[i - 1] && v[i + 1] - v[i] > 0.8 * (v[i] - v[i - 1])))
+        return false;
+  }
+  return true;
 }
 
 /**
- * Sodi pol ob vzorcu x0 (sosednja vzorca x0 − h in x1; y0 je skrajna vrednost v smeri svojega predznaka): x ali null.
- * Predznak sosedov je lahko drugačen (1/x² > 10⁴: ničli ±0,01 sta en korak od pola), zato gledamo s·f (s je predznak y0),
- * ne |f|: pri 1/(x − √2)² − 4·10⁴ je |f| daleč od pola večja kot ob njem. Pol je na vsaki strani konveksen, zato vrh,
- * kjer prirastki proti x0 na obeh straneh pojemajo (cos x + 2), ni pol in ga ne iščemo (hitrost).
+ * Ničli med robom lo oziroma hi in polom p, kadar ima f ob polu drug predznak kot na robu (1/(x − √2)² > 2,5·10⁵:
+ * vsi vzorci so negativni, ob polu je f pozitivna, ničli √2 ± 0,002 sta med vzorcema).
+ */
+function nicleObPolu(val, lo, p, hi, h) {
+  const out = [];
+  for (const [a, b] of [
+    [lo, p - 1e-7 * h],
+    [p + 1e-7 * h, hi],
+  ]) {
+    let fa = val(a);
+    const fb = val(b);
+    if (
+      !Number.isFinite(fa) ||
+      !Number.isFinite(fb) ||
+      Math.sign(fa) === Math.sign(fb) ||
+      !fa ||
+      !fb
+    )
+      continue;
+    let [l, r] = [a, b];
+    for (let k = 0; k < 80; k++) {
+      const m = (l + r) / 2;
+      const fm = val(m);
+      if (Math.sign(fm) === Math.sign(fa)) [l, fa] = [m, fm];
+      else r = m;
+    }
+    out.push((l + r) / 2);
+  }
+  return out;
+}
+
+/**
+ * Sodi pol ob vzorcu x0 (sosednja vzorca x0 − h in x1): { x, nicle } ali null (nicle: ničli med vzorcema in polom). Iščemo vrh s·f za s = predznak y0 in −s:
+ * predznak sosedov je lahko drugačen (1/x² > 10⁴: ničli ±0,01 sta en korak od pola), pri 1/(x − √2)² > 2,5·10⁵ pa
+ * je ozek pas nad 0 cel med dvema vzorcema in so vsi vzorci okoli pola negativni. Pol je na vsaki strani konveksen,
+ * zato vrh, kjer prirastki proti x0 na obeh straneh pojemajo (cos x + 2), ni pol in ga ne iščemo (hitrost).
  */
 export function sodiPol(val, x0, x1, h, ym, y0, y1) {
-  const s = Math.sign(y0);
-  if (!s || !(s * y0 > s * ym && s * y0 >= s * y1)) return null; // tudi NaN
-  if (!Number.isFinite(y0)) return x0; // vzorec je padel točno na pol
-  const g = (x) => s * val(x);
-  const [am, a0, a1] = [s * ym, s * y0, s * y1];
-  const l2 = g(x0 - 2 * h);
-  const r2 = g(x0 + 2 * h);
-  if (Number.isFinite(l2) && Number.isFinite(r2) && a0 - am < am - l2 && a0 - a1 < a1 - r2) return null;
-  const r = vrh(g, x0 - h, x1);
-  return jePol(g, r, h) ? r : null;
+  const s0 = Math.sign(y0) || 1;
+  for (const s of [s0, -s0]) {
+    if (!(s * y0 > s * ym && s * y0 >= s * y1)) continue; // tudi NaN
+    // vzorec je padel točno na pol (soseda končna; e^(1/x²) pri |x| < 0,04 je preliv v ∞, ne pol v vsakem vzorcu)
+    if (!Number.isFinite(y0)) return Number.isFinite(ym) && Number.isFinite(y1) ? { x: x0, nicle: [] } : null;
+    const g = (x) => s * val(x);
+    const [am, a0, a1] = [s * ym, s * y0, s * y1];
+    const l2 = g(x0 - 2 * h);
+    const r2 = g(x0 + 2 * h);
+    if (
+      Number.isFinite(l2) &&
+      Number.isFinite(r2) &&
+      a0 - am < am - l2 &&
+      a0 - a1 < a1 - r2
+    )
+      continue;
+    // predpreizkus na grobih razdaljah, ko je vrh znan na ~10⁻⁶·h
+    const r = vrh(g, x0 - h, x1, (x) => jePol(g, x, h, [1e-1, 1e-3, 1e-5]));
+    if (r !== null && jePol(g, r, h))
+      return { x: r, nicle: nicleObPolu(val, x0 - h, r, x1, h) };
+  }
+  return null;
+}
+
+/** Ali je f v x definirana (končno število). */
+export function definirana(f, x) {
+  try {
+    const y = f(x);
+    return typeof y === "number" && Number.isFinite(y);
+  } catch {
+    return false;
+  }
 }
 
 // Deleži odseka za preizkusne točke: sredina in dva nesimetrična deleža (1/π, 1/√2), da vse tri ne padejo hkrati na
@@ -88,12 +158,31 @@ export function sodiPol(val, x0, x1, h, ym, y0, y1) {
 const DELEZI = [0.5, 1 / Math.PI, Math.SQRT1_2];
 
 /**
- * Ali neenačba velja na odseku (a, b) med zaporednima kritičnima točkama (AUDIT-271). Na takem odseku je resničnost
- * stalna, razen v točkah, ki jih mreža ni našla; zato odloči večina treh preizkusnih točk, ne ena sama sredina.
+ * Odsek (a, b) med zaporednima kritičnima točkama (AUDIT-271) kot seznam delov za solveIneq: [{ lo, hi, ok }] ali, če
+ * strani v sredini nista definirani, odseka pa drugi dve točki potrdita, [(a, m), {m} ni rešitev, (m, b)]. Na odseku je
+ * resničnost stalna, razen v točkah, ki jih mreža ni našla; zato odloči večina treh preizkusnih točk, ne ena sama
+ * sredina. Nedefinirana sredina je taka točka: pol zunaj ±100 (1/(x − 150)² > 4), tg pri π/2 v 1/tg² x ≠ 9.
+ * definirana(x): ali sta strani v x definirani.
  */
-export function veljaNaOdseku(test, a, b) {
+export function odseki(test, a, b, definirana = () => true) {
   const pts = DELEZI.map((t) =>
-    a === -Infinity ? (b === Infinity ? (t - 0.5) * 4 : b - (t + 0.5) * Math.max(1, Math.abs(b))) : b === Infinity ? a + (t + 0.5) * Math.max(1, Math.abs(a)) : a + t * (b - a),
+    a === -Infinity
+      ? b === Infinity
+        ? (t - 0.5) * 4
+        : b - (t + 0.5) * Math.max(1, Math.abs(b))
+      : b === Infinity
+        ? a + (t + 0.5) * Math.max(1, Math.abs(a))
+        : a + t * (b - a),
   );
-  return pts.filter((x) => test(x, false)).length >= 2;
+  const [m, p, q] = pts;
+  if (definirana(m))
+    return [
+      { lo: a, hi: b, ok: [m, p, q].filter((x) => test(x, false)).length >= 2 },
+    ];
+  if (!(test(p, false) && test(q, false))) return [{ lo: a, hi: b, ok: false }];
+  return [
+    { lo: a, hi: m, ok: true },
+    { point: m, ok: false },
+    { lo: m, hi: b, ok: true },
+  ];
 }
