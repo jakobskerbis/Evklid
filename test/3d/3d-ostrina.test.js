@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
-import { gostotaMirne } from "../../public/3d/modeli.js";
+import { gostotaMirne, merilecOkvirja } from "../../public/3d/modeli.js";
 import { mount3d } from "../../server/orodja/tri-d.js";
 import { playwright } from "../laboratorij/laboratorij-pomoc.js";
 
@@ -32,6 +32,19 @@ test("mirna gostota: počasna naprava in skrit oder nič", () => {
   assert.equal(gostotaMirne({ ...telefon, gostota: 1, casOkvirja: 40 }), 0);
   assert.equal(gostotaMirne({ ...telefon, w: 1, h: 1 }), 0);
   assert.equal(gostotaMirne({ ...telefon, w: 0, h: 0 }), 0);
+});
+
+test("čas okvirja: en sam okvir da čas, prevajanje ob prvem okvirju se pozabi", () => {
+  const m = merilecOkvirja();
+  assert.equal(m.cas(), 0);
+  m.dodaj(2400);
+  assert.equal(m.cas(), 2400);
+  m.dodaj(17);
+  assert.equal(m.cas(), 17);
+  for (let i = 0; i < 5; i++) m.dodaj(60); // model postane težji: stari kratki časi izpadejo
+  assert.equal(m.cas(), 60);
+  m.pobrisi();
+  assert.equal(m.cas(), 0);
 });
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -72,11 +85,7 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
   p.setDefaultTimeout(120000);
   await p.goto(`${base}/t-3d.html?preizkus=1`);
   await p.waitForFunction(() => window.ready);
-  // Meja stroška: najprej nič (mirne slike ni), nato brez meje (SwiftShader je prepočasen za pravo).
-  await p.evaluate(() => {
-    window.__k3MejaMirneMs = -1;
-    window.mount("3d-celica-eritrocit");
-  });
+  await p.evaluate(() => void window.mount("3d-celica-eritrocit"));
   await p.waitForFunction(() => window.__scena && !document.querySelector(".k3-nalaganje"), null, { timeout: 120000 });
   const stanje = () => p.evaluate(() => ({ sirina: window.__scena.canvas.width, css: window.__scena.canvas.clientWidth, okvir: window.__scena.renderer.info.render.frame }));
   const mirovanje = async () => {
@@ -89,6 +98,22 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
     }
     assert.fail("prizor ne obmiruje");
   };
+  const platno = p.locator(".k3-platno");
+  const b = await platno.boundingBox();
+  const x = b.x + b.width / 2;
+  const y = b.y + b.height / 2;
+  const povleci = async () => {
+    await p.mouse.move(x, y);
+    await p.mouse.down();
+    await p.mouse.move(x + 40, y + 10, { steps: 4 });
+  };
+
+  // Meja stroška: najprej skoraj nič, nato brez meje (SwiftShader je prepočasen za pravo). Že posamezen okvir mora dati
+  // izmerjen čas (> 0), sicer bi bila meja brez učinka in bi prišla ostra slika.
+  await p.evaluate(() => (window.__scena.mejaMirneMs = 0.001));
+  await mirovanje();
+  await povleci();
+  await p.mouse.up();
   const premikanje = await mirovanje();
   assert.ok(Math.abs(premikanje.sirina - premikanje.css * 1.5) <= 2, `${premikanje.sirina} / ${premikanje.css}`);
 
@@ -103,22 +128,12 @@ test("na telefonu je mirna slika ostrejša: en sam okvir, med vlečenjem prejšn
     };
   });
   const izrisi = () => p.evaluate(() => window.__izrisi.splice(0));
-  const platno = p.locator(".k3-platno");
-  const b = await platno.boundingBox();
-  const x = b.x + b.width / 2;
-  const y = b.y + b.height / 2;
-  const povleci = async () => {
-    await p.mouse.move(x, y);
-    await p.mouse.down();
-    await p.mouse.move(x + 40, y + 10, { steps: 4 });
-  };
-
   await povleci();
   await p.mouse.up();
   await mirovanje();
   assert.ok((await izrisi()).every((s) => s === premikanje.sirina), "predrag okvir: brez mirne slike");
 
-  await p.evaluate(() => (window.__k3MejaMirneMs = 1e9));
+  await p.evaluate(() => (window.__scena.mejaMirneMs = 1e9));
   await povleci();
   await p.mouse.up();
   const mirna = await mirovanje();

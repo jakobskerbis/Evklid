@@ -7,7 +7,7 @@ import * as THREE from "/vendor/three/build/three.module.js";
 import { OrbitControls } from "/vendor/three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "/vendor/three/examples/jsm/environments/RoomEnvironment.js";
 import { zavrtiOkoli } from "./vrtenje.js";
-import { kakovostNaprave, locljivostPlatna, vzorciMSAA as vzorciZaTocke, naDotik, gostotaMirne, MIRNO_MS } from "./modeli.js";
+import { kakovostNaprave, locljivostPlatna, vzorciMSAA as vzorciZaTocke, naDotik, gostotaMirne, merilecOkvirja, MIRNO_MS } from "./modeli.js";
 import { t } from "/i18n.js";
 
 export { THREE };
@@ -960,12 +960,12 @@ export function ustvariSceno(el, opts = {}) {
   let prejRisal = false;
   let stevec = 0;
   let mirujeOd = 0; // čas zadnjega risanja; 0 = ni bilo še nič narisano ali je mirna slika že opravljena
-  let casOkvirja = 0; // drseči povprečni razmik med zaporedno narisanima okvirjema (ms)
+  const merilec = merilecOkvirja();
   const izrisi = (dt) => (aoVkljucen && composer ? composer.render(dt) : renderer.render(scene, camera));
   // Po MIRNO_MS brez risanja en sam okvir z večjo gostoto (modeli.js gostotaMirne); ne šteje v samodejno kakovost.
   function narisiMirno(dt) {
-    // __k3MejaMirneMs: samo preizkusi (SwiftShader je prepočasen za mejo, ki velja na napravah)
-    const g = gostotaMirne({ dpr: window.devicePixelRatio, w, h, kakovost, dotik, gostota, casOkvirja, mejaMs: globalThis.__k3MejaMirneMs });
+    // __scena.mejaMirneMs: samo s ?preizkus=1 (SwiftShader je prepočasen za mejo, ki velja na napravah)
+    const g = gostotaMirne({ dpr: window.devicePixelRatio, w, h, kakovost, dotik, gostota, casOkvirja: merilec.cas(), mejaMs: globalThis.__scena?.mejaMirneMs });
     if (!g) return;
     nastaviGostoto(g);
     izrisi(dt);
@@ -977,6 +977,7 @@ export function ustvariSceno(el, opts = {}) {
     zadnji = now;
     if (++stevec % 60 === 0 && !el.isConnected) return unici();
     if (izgubljen) return; // brez konteksta ni risanja (obnoviKontekst nastavi dirty)
+    if (prejRisal) merilec.dodaj(razmik); // tudi po posameznem okvirju (dotik): naslednji rAF pride šele po izrisu
     let risi = dirty;
     if (korakLeta(dt)) {
       risi = true;
@@ -1002,13 +1003,13 @@ export function ustvariSceno(el, opts = {}) {
     }
     dirty = false;
     mirujeOd = now;
+    const poOstri = ostra;
     if (ostra) nastaviGostoto(gostota);
     izrisi(dt);
     postaviTocke();
     posodobiMerilo();
     // Samodejna kakovost: ob počasnem risanju najprej brez okluzije, nato nižja ločljivost.
     if (prejRisal) {
-      casOkvirja = casOkvirja ? casOkvirja * 0.8 + razmik * 0.2 : razmik;
       casi.push(dt);
       if (casi.length >= 40) {
         const avg = casi.reduce((a, b) => a + b, 0) / casi.length;
@@ -1024,7 +1025,7 @@ export function ustvariSceno(el, opts = {}) {
         }
       }
     }
-    prejRisal = true;
+    prejRisal = !poOstri; // okvir po ostri sliki vključuje menjavo velikosti platna: ne šteje v čase
   }
   raf = requestAnimationFrame(zanka);
 
@@ -1081,6 +1082,7 @@ export function ustvariSceno(el, opts = {}) {
       console.warn("3d: sprostitev po obnovi konteksta:", err);
     }
     casi.length = 0;
+    merilec.pobrisi();
     prejRisal = false;
     velikost(true);
     narisi();
