@@ -379,7 +379,7 @@ function busy(form, on) {
 }
 function showError(form, err) {
   const box = errorBox(form);
-  box.textContent = err.data?.code === "ime_neprimerno" ? t("set.nameBad") : err.message; // #754
+  box.textContent = err.data?.code === "ime_neprimerno" ? t("set.nameBad") : err instanceof TypeError ? t("lock.offline") : err.message; // #754; TypeError: fetch brez povezave
   box.hidden = false;
 }
 
@@ -539,7 +539,7 @@ const setShownSig = (v) => (shownSig = v);
 const podariSig = (s) => (s ? [s.donated_months, s.evklid_months, s.in_use_months] : null);
 export const paySig = (acc, balance) => JSON.stringify([acc?.access?.tier, (acc?.gifts || []).length, (acc?.children || []).map((c) => c.pass?.ends_at || ""), balance || 0, podariSig(acc?.podari)]);
 async function refreshAfterPay({ acc, becamePaid }) {
-  status = await api("/api/account/status").catch(() => status);
+  setStatus(await api("/api/account/status").catch(() => status));
   const view = $("#view-account");
   if (view && !view.hidden && view.getClientRects().length && status?.logged_in) {
     const credit = await api("/api/billing/credit").catch(() => null);
@@ -1266,10 +1266,9 @@ function renderVerify(forChild = false) {
 }
 
 // Zaslon za potrditev s svežim stanjem: e-naslov je morda že potrjen (v drugem zavihku), tedaj naprej v aplikacijo.
-// ostani: zaslon, s katerega smo prišli, je še odprt (sicer ga ne prekrijemo).
-async function potrdiAliNaprej(ostani = () => true) {
+async function potrdiAliNaprej(odprt = () => true) {
   const st = await api("/api/account/status");
-  if (!ostani()) return;
+  if (!odprt()) return; // medtem odprt drug zaslon ostane
   setStatus(st);
   if (st.logged_in && !st.parent.guest && !st.parent.verified) return renderVerify();
   await continueFlow();
@@ -1279,7 +1278,7 @@ export async function odpriPotrditev(btn) {
   if (btn.disabled) return;
   btn.disabled = true;
   try {
-    await potrdiAliNaprej(() => btn.getClientRects().length > 0);
+    await potrdiAliNaprej(() => $("#pot-preizkus").getClientRects().length > 0);
   } catch (err) {
     toast(err instanceof TypeError ? t("lock.offline") : err.message);
   } finally {
@@ -1375,6 +1374,7 @@ function bindChildForm(after, root = $("#view-auth")) {
   };
   const picker = mountLevelPicker(f.querySelector(".child-level"), f, { programs: programsCache(), settings: { school_system: f.school_system.value }, onChange: toggle });
   f.school_system.addEventListener("change", () => picker.setSystem(f.school_system.value));
+  let nov = null; // ustvarjen, a naslednji korak ni uspel (povezava): nov poskus ga ne ustvari še enkrat
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     // Kot renderLogin: drugi dotik (ali »Naprej« tipkovnice) med čakanjem ne ustvari še enega profila.
@@ -1389,13 +1389,14 @@ function bindChildForm(after, root = $("#view-auth")) {
     }
     busy(f, true);
     try {
-      const s = await api("/api/students", {
+      const s = (nov ||= await api("/api/students", {
         method: "POST",
         body: { name: f.name.value, birth_year: Number(f.birth_year.value), self: isSelf(), consent: f.consent.checked, settings: childSettings(f), vir: currentSource(), ...(profilePw ? { profile_password: profilePw } : {}), ...(Object.keys(otherPasswords).length ? { other_passwords: otherPasswords } : {}) },
-      });
+      }));
       store.set("studentId", String(s.id));
       store.set("evklid_invite_name", null);
       await after(s);
+      nov = null;
     } catch (err) {
       busy(f, false);
       // Profil za otroka ali drugi profil pred potrditvijo e-naslova (#747): zaslon za potrditev.

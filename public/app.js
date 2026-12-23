@@ -310,8 +310,8 @@ const pilotMod = lenModul("./pilot-naloge.js", (m) => pilotDeps && m.initPilot(p
 let pilotDeps = null;
 const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 // Stanje pilota za profil (vrstica v Jaz, obvestilo ob prvi prijavi) ni del prvega izrisa Učne poti: po njem.
-const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
-addEventListener("evklid:potrjen", loadPilot); // e-naslov medtem potrjen (account.js setStatus): morda je zdaj član
+const loadPilot = (o) => poZagonu(() => pilotMod.load().then((m) => m.loadPilot(o)).catch(() => {}));
+addEventListener("evklid:potrjen", () => loadPilot({ notices: false })); // account.js setStatus: morda je zdaj član; okno sredi dela ne
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
 // Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,

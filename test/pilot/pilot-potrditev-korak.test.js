@@ -19,7 +19,7 @@ test.after(() => chromium?.close());
 const opts = { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 180000 };
 const quiet = { error() {}, warn() {}, info() {}, log() {} };
 
-const KODE = ["gim-korak-7q2k", "gim-korak-8q2k", "gim-korak-9q2k", "gim-korak-5q2k"];
+const KODE = ["gim-korak-7q2k", "gim-korak-8q2k", "gim-korak-9q2k", "gim-korak-5q2k", "gim-korak-6q2k"];
 const KODA = KODE[0];
 process.env.EVKLID_VABILA = KODE.join(" ");
 const store = openDb(":memory:");
@@ -123,15 +123,28 @@ test("e-naslov potrjen v drugem zavihku: »Pozneje« in opomnik po nalogi kartic
   }
 });
 
-test("povezava pade takoj po »Ustvari profil«: napaka je vidna, gumb ostane uporaben; počasen odgovor ne prekrije drugega zaslona", opts, async () => {
+test("povezava pade takoj po »Ustvari profil«: napaka je vidna, nov poskus ne ustvari drugega profila", opts, async () => {
   const { ctx, p } = await novRacun("tim@primer.si", KODE[3], { oddaj: false });
   try {
     await p.route("**/api/account/status", (r) => r.abort());
     await p.click('#child-form button[type="submit"]');
-    await p.waitForFunction(() => document.querySelector("#child-form .form-error:not([hidden])")?.textContent.trim());
+    await p.waitForFunction((x) => document.querySelector("#child-form .form-error:not([hidden])")?.textContent.trim() === x, SL["lock.offline"]);
     assert.equal(await p.locator('#child-form button[type="submit"]').isEnabled(), true);
     await p.unroute("**/api/account/status");
-    await p.goto(base + "/");
+    // Nov poskus nadaljuje z že ustvarjenim profilom, tudi če je e-naslov medtem potrjen.
+    potrjen("tim@primer.si");
+    await p.click('#child-form button[type="submit"]');
+    await preizkusCaka(p);
+    assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM students WHERE parent_id = (SELECT id FROM parents WHERE email = 'tim@primer.si')").get().n, 1);
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("počasen odgovor po dotiku kartice ne prekrije medtem odprtega zaslona", opts, async () => {
+  const { ctx, p } = await novRacun("lan@primer.si", KODE[4]);
+  try {
+    await p.locator("#verify-back").tap();
     await naPoti(p);
     await p.route("**/api/account/status", async (r) => {
       await new Promise((ok) => setTimeout(ok, 1500));
