@@ -27,6 +27,13 @@ def gvz(F, lo, k, P, h=0.08):
     return e(g)
 
 
+def komponente_ploskev(T):
+    """Povezane skupine trikotnikov prek skupnih robov (stično oglišče jih ne poveže)."""
+    E = np.sort(np.r_[T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1); f = np.tile(np.arange(len(T)), 3); _, inv = np.unique(E, axis=0, return_inverse=True); inv = inv.ravel()
+    o = np.argsort(inv, kind="stable"); a, b = f[o][:-1], f[o][1:]; isti = inv[o][:-1] == inv[o][1:]
+    return connected_components(coo_matrix((np.ones(isti.sum(), np.int8), (a[isti], b[isti])), (len(T),) * 2), directed=False)[1]
+
+
 def zaprta(F, lo, k, cilj):
     V, T, _, _ = marching_cubes(F, 0.0, method="lewiner"); V = V * k + lo
     E = np.r_[T[:, :2], T[:, 1:]]; _, l = connected_components(coo_matrix((np.ones(len(E), np.int8), (E[:, 0], E[:, 1])), (len(V),) * 2), directed=False); st = np.bincount(l); T = T[st[l[T[:, 0]]] > 300]
@@ -36,6 +43,9 @@ def zaprta(F, lo, k, cilj):
         if len(T2) <= cilj * 1.02: break
         V2, T2 = fs.simplify(V2, T2.astype(np.uint32), target_count=cilj, agg=8)
     V2 = V2.astype(float); T2 = zapri.popravi(V2, zapri.zvari(V2, 0.006)[T2.astype(np.int64)]); u, i = np.unique(T2, return_inverse=True); V2, T2 = V2[u], i.reshape(-1, 3)
+    lf = komponente_ploskev(T2); st = np.bincount(lf)
+    if (st[lf] < 50).any():  # drobci po poenostavitvi (npr. četverec brez prostornine na stičnem oglišču) niso del telesa
+        T2 = T2[st[lf] >= 50]; u, i = np.unique(T2, return_inverse=True); V2, T2 = V2[u], i.reshape(-1, 3)
     n = np.cross(V2[T2[:, 1]] - V2[T2[:, 0]], V2[T2[:, 2]] - V2[T2[:, 0]]); g = gvz(F, lo, k, V2[T2].mean(1))
     if np.median((n * g).sum(1)) < 0: T2 = T2[:, ::-1]
     print("→", len(T2)); return V2, T2
@@ -159,7 +169,7 @@ def brez_ploscatih(X, F):
     T-stik z robom telesa: sosednji trikotnik čez najdaljši rob se razdeli v srednjem oglišču (zamenjava roba)."""
     F = [list(t) for t in np.asarray(F, np.int64)]
     for _ in range(20):
-        P = X[np.array(F)]; A = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ploski = np.flatnonzero(A <= 1e-10)
+        P = X[np.array(F)]; A = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1); ploski = np.flatnonzero(A <= 1e-6)
         if not len(ploski): break
         rob = {}
         for i, t in enumerate(F):
@@ -176,7 +186,7 @@ def brez_ploscatih(X, F):
                 for j2 in range(3): rob[(F[q][j2], F[q][(j2 + 1) % 3])] = q
         F = [t for i, t in enumerate(F) if i not in zbrisi]
     P = X[np.array(F)]; A = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
-    return np.array(F, np.int64)[A > 1e-10]
+    return np.array(F, np.int64)[A > 1e-6]
 
 
 def vstavi_izpuscene(F, seg, nb):
