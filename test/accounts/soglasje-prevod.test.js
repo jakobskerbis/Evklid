@@ -52,6 +52,14 @@ test("360 × 740: slovensko soglasje s prevodom pod njim v vseh živih jezikih, 
       }
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${l}: nič vstran`);
     }
+    // Fakulteta sama izbere »Zame«: že potrjeno soglasje starša ne velja za drugo izjavo.
+    await p.goto(base + "/");
+    await p.waitForSelector("#child-form");
+    const soglasje = p.locator('#child-form [name="consent"]');
+    await soglasje.check();
+    await p.locator('#child-form [data-val="UNIVERZA"]').tap();
+    assert.equal(await p.locator('#child-form input[value="self"]').isChecked(), true);
+    assert.equal(await soglasje.isChecked(), false, "izjava se je zamenjala");
     // Meja za lastno soglasje je tista iz države računa (server/accounts/age.js), ne vedno 15.
     store.db.exec("UPDATE parents SET country = 'HR'");
     await p.goto(base + "/");

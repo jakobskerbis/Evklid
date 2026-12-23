@@ -1340,8 +1340,11 @@ function bindChildForm(after, root = $("#view-auth")) {
   const fixedSelf = f.classList.contains("self-profile");
   const isSelf = () => fixedSelf || f.whose?.value === "self";
   // Lasten profil: soglasje dijaka/študenta; letnica iz datuma rojstva ob registraciji, če ga imamo.
+  let prej = isSelf();
   const sync = () => {
     const own = isSelf();
+    if (own !== prej) f.consent.checked = false; // druga izjava (tudi ob izbiri fakultete): potrdi se znova
+    prej = own;
     f.querySelector(".consent-self").hidden = !own;
     f.querySelector(".consent-child").hidden = own;
     const knownYear = own && status?.parent?.birth_year;
@@ -1358,7 +1361,7 @@ function bindChildForm(after, root = $("#view-auth")) {
   };
   f.name.addEventListener("input", () => delete f.name.dataset.auto);
   fillName(isSelf());
-  f.querySelectorAll('input[name="whose"]').forEach((r) => r.addEventListener("change", () => ((f.consent.checked = false), sync()))); // druga izjava: potrdi se znova
+  f.querySelectorAll('input[name="whose"]').forEach((r) => r.addEventListener("change", sync));
   // Pri fakulteti je profil najpogosteje študentov lasten.
   const toggle = (_, track) => {
     if (fixedSelf || !f.whose) return;
