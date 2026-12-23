@@ -3,10 +3,9 @@ drobne žilice; rez: barva iz posnetka 7T 0,1 mm (siva snov roza-siva, bela snov
 import os, numpy as np
 from scipy.ndimage import gaussian_filter as gf, grey_closing
 from orodja import *
-from mreza import nalozi, TU
+from sumi import sum3, SUM
 from telo import vir_kabla
 
-_s = nalozi("oko2_sum", os.path.join(TU, "..", "oko2", "sum.py")); sum3, SUM = _s.sum3, _s.SUM
 mix = lambda C, B, w: C + (np.asarray(B, float) - C) * np.broadcast_to(np.clip(w, 0, 1), (len(C),))[:, None]
 # (del): raven bele in sive snovi na posnetku (uint8, ×5)
 RAVNI = dict(mali=(104, 182), deblo=(66, 128), zuljevo=(128, 235), talamus=(105, 205), hipotalamus=(85, 190), krizisce=(80, 200))

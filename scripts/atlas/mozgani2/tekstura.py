@@ -4,11 +4,12 @@ import sys, io, os, json, struct, time, pickle, numpy as np, xatlas
 from PIL import Image
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 from orodja import *
-from mreza import nalozi, Srednja, polje, TU
+from mreza import Srednja, polje
+from deli import zgladi
+from sumi import rastr, red_ogl
 from telo import vir_kabla
 import slikanje
 
-_s = nalozi("oko2_sum", os.path.join(TU, "..", "oko2", "sum.py")); rastr, red_ogl = _s.rastr, _s.red_ogl
 NAST = {"racunalnik": dict(tex=4096, orm=2048, kv=(72, 62, 70), pad=3), "telefon": dict(tex=2048, orm=1024, kv=(66, 56, 66), pad=2)}
 GOST = {"skorja": 1.0, "mali": 1.25, "deblo": 1.25, "bela": 1.3, "medmozgani": 1.5, "rez": 2.3}
 MERILO = 0.918  # MNI → povprečna velikost (≈ 1300 cm3, dolžina ≈ 17 cm)
@@ -33,6 +34,7 @@ def zberi(d, O, sr):
     izh = []
     for k in d["kosi"]:
         c = k["V"][k["F"]].mean(1); lv = c[:, 0] - sr(c[:, 1], c[:, 2]) < 0.05; b = zgosti(O, c, lv)[:, 1] if k["tk"][0] != "rez" else np.zeros(len(c)); skr = b > 0.76; skr |= np.char.endswith(k["tk"].astype(str), "-p") & (np.abs(c[:, 0]) < 9) & (np.abs(c[:, 0] - sr(c[:, 1], c[:, 2])) < 6) & (b > 0.55)
+        skr = zgladi(skr, k["V"], k["F"], 4) == "True"
         for t in np.unique(k["tk"]):
             for s in (False, True):
                 q = (k["tk"] == t) & (skr == s)
@@ -44,8 +46,8 @@ def zlozi(T, W, pad):
     A = xatlas.Atlas(); g = 0
     for t in T:
         s = GOST[osnova(t["tk"])] * (0.4 if t["skrit"] else 1.0); A.add_mesh((t["V"] * s).astype(np.float32), t["F"].astype(np.uint32), t["N"].astype(np.float32)); g += s * s * np.linalg.norm(np.cross(t["V"][t["F"][:, 1]] - t["V"][t["F"][:, 0]], t["V"][t["F"][:, 2]] - t["V"][t["F"][:, 0]]), axis=1).sum() / 2
-    c = xatlas.ChartOptions(); c.max_iterations = 1; c.max_cost = 14.0; c.normal_deviation_weight = 0.6; c.roundness_weight = 0.005; c.straightness_weight = 2.0; p = xatlas.PackOptions(); p.padding = pad; p.bilinear = True; p.resolution = 0; p.rotate_charts = True
-    p.texels_per_unit = float(np.sqrt(W * W * 0.66 / g)); A.generate(c, p); print("UV", A.width, A.height, "kart", A.chart_count, "izkoristek", round(A.utilization, 2), "teksel/mm", round(p.texels_per_unit, 2), flush=True); s = min(1.0, W / A.width, W / A.height)
+    c = xatlas.ChartOptions(); c.max_iterations = 1; c.max_cost = 30.0; c.normal_deviation_weight = 0.6; c.roundness_weight = 0.005; c.straightness_weight = 2.0; p = xatlas.PackOptions(); p.padding = pad; p.bilinear = True; p.resolution = 0; p.rotate_charts = True
+    p.texels_per_unit = float(np.sqrt(W * W * 0.60 / g)); A.generate(c, p); print("UV", A.width, A.height, "kart", A.chart_count, "izkoristek", round(A.utilization, 2), "teksel/mm", round(p.texels_per_unit, 2), flush=True); s = min(1.0, W / A.width, W / A.height)
     for i, t in enumerate(T): m, F, uv = A[i]; t.update(V=t["V"][m], N=t["N"][m], F=F.astype(np.int64), px=uv * [A.width * s, A.height * s])
 
 

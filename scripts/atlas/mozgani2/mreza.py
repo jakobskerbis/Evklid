@@ -8,11 +8,19 @@ from orodja import *
 from deli import deli_ploskve, deli_reza
 
 TU = os.path.dirname(os.path.abspath(__file__))
-for d in ("srce56", "oko2"): sys.path.append(os.path.join(TU, "..", d))
+sys.path.append(os.path.join(TU, "..", "srce56"))
 import zapri
 
 
-def nalozi(ime, pot): s = importlib.util.spec_from_file_location(ime, pot); q = importlib.util.module_from_spec(s); s.loader.exec_module(q); return q
+def nalozi(ime, pot):
+    """Modul druge mape (enaka imena datotek kot tukaj): njegove sosede (telo, mere) poišče v njegovi mapi."""
+    d = os.path.dirname(pot); nase = {k: sys.modules.pop(k) for k in ("telo", "mreza", "tekstura", "podatki") if k in sys.modules}; sys.path.insert(0, d)
+    try: s = importlib.util.spec_from_file_location(ime, pot); q = importlib.util.module_from_spec(s); s.loader.exec_module(q)
+    finally:
+        sys.path.remove(d)
+        for k in ("telo", "mreza", "tekstura", "podatki"): sys.modules.pop(k, None)
+        sys.modules.update(nase)
+    return q
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
