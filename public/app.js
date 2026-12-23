@@ -28,7 +28,7 @@ import { createIzrisBlokov, enIzrisNaSlicico } from "./izpis-toka.js";
 import { createRenderer, streamSafe, naloziKnjiznice } from "./rich.js";
 import { loadPrograms, programsCache, subjectOptions, schoolSubjectsFor, SUBJECT_NAMES } from "./programs.js";
 import { mountLevelPicker, levelLabel, levelChoices, ravenChoices, schoolSystemOptions } from "./level-picker.js";
-import { initKeyboard, configureKeyboard, toggleKeyboard, hideKeyboard, keyboardOpenFor, keyboardLayer, setKeyboardContext, mountKeyboardSettings, naloziTipkovnico, obTipkovnici } from "./tipkovnica-lena.js";
+import { initKeyboard, configureKeyboard, toggleKeyboard, openKeyboard, hideKeyboard, keyboardOpenFor, keyboardLayer, setKeyboardContext, mountKeyboardSettings, naloziTipkovnico, obTipkovnici } from "./tipkovnica-lena.js";
 import { splitFormulas, hasFormula } from "./vnos-formul.js";
 import { attachPrettify } from "./lepi-zapis.js";
 import { renderSuggestion, renderWelcome, stageUp } from "./level-up.js";
@@ -2984,23 +2984,22 @@ poZagonu(() => import("./mat/govor.js").then((m) => m.initIzgovor(currentLang, u
 document.addEventListener("input", (e) => hasFormula(e.target.value || "") && import("./predogled-vnosa.js").then((m) => m.initPredogledVnosa(e.target)), true);
 setKeyboardContext({ settings: () => state.student?.settings, chapter: calcChapter });
 mountKeyboardSettings($("#tipkovnica-card"));
-// Predlogi nad tipkovnico (TUTOR_CHIPS) so v tipkovnica-data.js, ki pride s tipkovnico (tipkovnica-lena.js).
+// Plasti in Pošlji takoj (dotik pred prihodom tipkovnice, UX-192), predlogi (tutorChips) ob podatkih v tipkovnica-data.js.
+let predlogi = () => [];
+configureKeyboard(input, { layers: ["abc", "num", "fx", "sym", "kem"], start: "abc", enter: "send", ctx: () => predlogi() });
 obTipkovnici(() =>
   Promise.all([import("./tipkovnica-data.js"), import("./graph/tipke-poglavja.js")])
     .then(([{ tutorChips }, { chapterProfile }]) => {
       // tipke nad tipkovnico po temi naloge (kot v kalkulatorju); tema se zamenja ob novi nalogi, ne med tipkanjem
       let last = null;
-      const ctx = () => {
-        const topic = calcChapter();
-        const phone = matchMedia("(max-width: 600px)").matches;
+      predlogi = () => {
+        const topic = calcChapter(), phone = matchMedia("(max-width: 600px)").matches;
         const key = `${topic?.id || ""}|${topic?.unit || ""}|${phone}`;
         if (last?.key !== key) last = { key, list: tutorChips(topic, chapterProfile(topic), phone) };
         return last.list;
       };
-      configureKeyboard(input, { layers: ["abc", "num", "fx", "sym", "kem"], start: "abc", enter: "send", ctx });
-    })
-    .catch(() => {}),
-);
+      if (keyboardOpenFor(input)) openKeyboard(input);
+    }).catch(() => {}));
 $("#sym-btn").addEventListener("click", () => toggleKeyboard(input, { layer: "sym" }));
 window.addEventListener("evklid:tipkovnica", () => {
   const on = keyboardOpenFor(input) && keyboardLayer() === "sym";

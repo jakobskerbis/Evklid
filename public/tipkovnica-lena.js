@@ -32,13 +32,14 @@ let dotik = null;
 function zgodnjiDotik(e) {
   const polje = mod ? null : e.target.closest?.("textarea, input");
   if (!polje) return;
-  dotik = { polje, vrednost: polje.value, t: Date.now() };
+  dotik = { polje, t: Date.now() };
+  polje.addEventListener("input", () => (dotik = null), { once: true });
   naloziTipkovnico().catch(() => {});
 }
 function prevzemi(m) {
   const d = dotik;
   dotik = null;
-  if (!d || document.activeElement !== d.polje || d.polje.value !== d.vrednost || Date.now() - d.t > 5000 || !m.autoEligible(d.polje)) return;
+  if (!d || document.activeElement !== d.polje || !d.polje.getClientRects().length || Date.now() - d.t > 5000 || !m.autoEligible(d.polje)) return;
   d.polje.blur(); // telefonova tipkovnica se zapre
   m.openKeyboard(d.polje);
 }

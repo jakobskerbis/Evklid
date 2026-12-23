@@ -27,6 +27,23 @@ test("dotik polja pred prihodom tipkovnice jo odpre, ko pride", opts, async () =
     await p.waitForSelector("body.tk-open", { state: "attached" });
     assert.equal(await p.evaluate(() => document.activeElement.id), "input");
     assert.equal(await p.getAttribute("#input", "inputmode"), "none");
+    // Prava tipkovnica klepeta (plasti f(x) in Kem, predlogi), ne privzeta za navadna polja.
+    assert.match(await p.locator("body > .tk").innerText(), /f\(x\)[\s\S]*Kem/);
+    await p.waitForSelector("body > .tk .tk-ctx button", { state: "attached" });
+  } finally {
+    await ctx.close();
+  }
+});
+
+test("sporočilo, poslano pred prihodom tipkovnice, je ne odpre", opts, async () => {
+  const { ctx, p, spusti } = await klepet("zgodnje-poslano@test.si");
+  try {
+    await p.keyboard.type("Kaj je 2+2");
+    await p.evaluate(() => document.querySelector("#composer").requestSubmit());
+    await p.waitForFunction(() => document.querySelector("#input").value === "");
+    spusti();
+    await p.waitForSelector("body > .tk", { state: "attached" });
+    assert.equal(await p.locator("body.tk-open").count(), 0);
   } finally {
     await ctx.close();
   }
