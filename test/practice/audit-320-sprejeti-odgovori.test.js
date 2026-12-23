@@ -50,6 +50,22 @@ test("AUDIT-320: odstotni račun zaokroži natančno polovico centa navzgor", ()
   assert.ok(sprejme(t, 9.08) && !sprejme(t, 9.07));
 });
 
+test("AUDIT-279: »Koliko je p % od c?« pove zaokroževanje, kadar izid ni na cent natančen", () => {
+  let zaokrozenih = 0;
+  for (let seme = 1; seme <= 400; seme++) {
+    const t = naloga("odstotki", 2, seme);
+    if (!/^Koliko je/.test(t.text)) continue;
+    const [c, d] = ulomek(podatek(t, "c"));
+    const [a, b] = [BigInt(podatek(t, "p")) * c, 100n * d];
+    const cel = (100n * a) % b === 0n;
+    assert.equal(/zaokroži na cente/.test(t.text), !cel, `${seme}: ${t.text}`);
+    assert.equal(checkAnswer(t.answer, `${String(Number(a) / Number(b)).replace(".", ",")} €`).kind, cel ? "correct" : "rounding", `${seme}: nezaokrožen izid je pravilen izračun, manjka le zaokrožitev`);
+    assert.ok(sprejme(t, naCent([a, b])), `${seme}: na cente`);
+    if (!cel) zaokrozenih += 1;
+  }
+  assert.ok(zaokrozenih > 50, `${zaokrozenih}`);
+});
+
 test("AUDIT-320: ostanek dolga zaokroži natančno polovico centa navzgor", () => {
   let nalog = 0;
   for (let seme = 1; seme <= 1500; seme++) {

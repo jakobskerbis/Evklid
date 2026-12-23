@@ -723,22 +723,24 @@ export const MAT_GENERATORS = [
       const p = r.pick(level === 1 ? [10, 20, 25, 50] : [5, 12, 15, 20, 25, 30, 35, 40]);
       const base = level === 1 ? r.int(2, 20) * 10 : r.dec(8, 250, r.int(0, 2));
       // AUDIT-320: 36,3 · 25 je v dvojiškem zapisu 907,499…; roundHalfUp 9,075 pravilno zaokroži na 9,08.
-      const part = roundHalfUp((base * p) / 100, 2);
+      const tocno = roundHalfUp((base * p) / 100, 4); // točen del: osnova ima največ dve decimalki
+      const part = roundHalfUp(tocno, 2);
       const pDat = dat("p", `${p}`, PCT);
       const cDat = dat("c", tx(base), EUR);
       const partFormula = "d = \\dfrac{p}{100} \\cdot c";
       if (kind === "del")
         return {
-          text: `Koliko je $${p}\\ \\%$ od $${tx(base)}$ €?`,
-          answer: withMistakes({ type: "number", value: part, unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
+          // AUDIT-279: kadar izid ni na cent natančen, naloga pove zaokroževanje (prej je bila točna vrednost brez navodila napačna).
+          text: `Koliko je $${p}\\ \\%$ od $${tx(base)}$ €?${needsRounding(tocno, 2) ? " Rezultat zaokroži na cente." : ""}`,
+          answer: withMistakes({ type: "number", value: tocno, unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
             [base / p, "Z odstotkom ne deliš: odstotek pretvori v delež in ga pomnoži z osnovo."],
-            [base - part, "To je, koliko ostane po odštetju; vprašali smo po delu."],
+            [base - tocno, "To je, koliko ostane po odštetju; vprašali smo po delu."],
             [base * p, "Odstotek je stotinka: deliti moraš še s 100."],
           ]),
           hint: "Odstotek pretvori v decimalno število (npr. 20 % = 0,20) in ga pomnoži z osnovo.",
           data: { given: [pDat, cDat], find: ["d"] },
           formula: partFormula,
-          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, `${needsRounding((base * p) / 100, 2) ? "\\approx" : "="} ${qty(tx(part), EUR)}`),
+          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, `${needsRounding(tocno, 2) ? `= ${qty(tx(tocno), EUR)} \\approx` : "="} ${qty(tx(part), EUR)}`),
         };
       if (kind === "popust") {
         // AUDIT-267: vmesnih rezultatov ne zaokrožujemo (pravilo mature); zaokrožimo samo končno ceno,
