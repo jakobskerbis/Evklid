@@ -362,6 +362,7 @@ export function poti(el) {
   draw();
   info();
   layout(el, {
+    names: { accent: "Začetek in cilj", a: "Izbrana pot", danger: "Zaprta vozlišča" },
     stage: svg,
     controls: [
       slider({ label: "širina", min: 1, max: 8, value: W, onInput: (x) => ((W = x), blocked.clear(), (path = null), draw(), info()) }),
@@ -409,6 +410,7 @@ export function diofant(el) {
   const upd = () => (draw(), info());
   upd();
   layout(el, {
+    names: { accent: "Premica", a: "Nenegativne rešitve", c: "Druge celoštevilske rešitve", muted: "Celoštevilske točke" },
     stage: svg,
     controls: [
       slider({ label: "a", min: 1, max: 12, value: a, onInput: (x) => ((a = x), upd()) }),
@@ -444,7 +446,7 @@ export function ura(el) {
     const a0 = Math.min(hA, mA), a1 = Math.max(hA, mA), big = a1 - a0 > 180;
     const [s0, s1] = big ? [a1, a0 + 360] : [a0, a1];
     const r = 34;
-    s("path", { d: `M${cx} ${cy} L${cx + r * Math.sin(rad(s0))} ${cy - r * Math.cos(rad(s0))} A${r} ${r} 0 0 1 ${cx + r * Math.sin(rad(s1))} ${cy - r * Math.cos(rad(s1))} Z`, class: "angle-fill" }, svg);
+    s("path", { d: `M${cx} ${cy} L${cx + r * Math.sin(rad(s0))} ${cy - r * Math.cos(rad(s0))} A${r} ${r} 0 0 1 ${cx + r * Math.sin(rad(s1))} ${cy - r * Math.cos(rad(s1))} Z`, class: "angle-fill fill-c" }, svg);
     s("line", { x1: cx, y1: cy, x2: cx + 55 * Math.sin(rad(hA)), y2: cy - 55 * Math.cos(rad(hA)), class: "stroke-a", "stroke-width": 6, "stroke-linecap": "round" }, svg);
     s("line", { x1: cx, y1: cy, x2: cx + 85 * Math.sin(rad(mA)), y2: cy - 85 * Math.cos(rad(mA)), class: "stroke-b", "stroke-width": 4, "stroke-linecap": "round" }, svg);
     s("circle", { cx, cy, r: 4, class: "fill-text" }, svg);
@@ -591,6 +593,7 @@ export function vieta(el) {
   draw();
   info();
   layout(el, {
+    names: { accent: "Graf polinoma", a: "Ničla x₁", b: "Ničla x₂", c: "Ničla x₃" },
     stage: svg,
     controls: [segmented({ options: [["2", "kvadratni"], ["3", "kubični"]], value: "2", onChange: (v) => ((deg = +v), draw(), info()) })],
     out,
@@ -811,7 +814,7 @@ export function potenca(el) {
   const out = readout();
   const svg = svgBox(340, 280);
   const O = [150, 140], r = 80;
-  let P = [290, 90], t1 = 200, t2 = 165;
+  let P = [290, 90], t1 = 178, t2 = 150;
   const inter = (ang) => {
     const dx = Math.cos((ang * Math.PI) / 180), dy = Math.sin((ang * Math.PI) / 180);
     const fx = P[0] - O[0], fy = P[1] - O[1];
@@ -829,8 +832,9 @@ export function potenca(el) {
       const I = inter(t);
       const far = 400;
       const dx = Math.cos((t * Math.PI) / 180), dy = Math.sin((t * Math.PI) / 180);
+      const vrh = (dx < 0 ? -13 : 13) * (k ? -1 : 1); // A in B nad svojo premico, C in D pod svojo
       s("line", { x1: P[0] - dx * 30, y1: P[1] - dy * 30, x2: P[0] + dx * far, y2: P[1] + dy * far, class: `graph-line stroke-${col}`, opacity: 0.85 }, svg);
-      if (I) I.forEach(([x, y], j) => (s("circle", { cx: x, cy: y, r: 4.5, class: `fill-${col}` }, svg), label(svg, x + 10, y - 8, ["A", "B", "C", "D"][k * 2 + j], "tick small b")));
+      if (I) I.forEach(([x, y], j) => (s("circle", { cx: x, cy: y, r: 4.5, class: `fill-${col}` }, svg), label(svg, x + dy * vrh, y - dx * vrh, ["A", "B", "C", "D"][k * 2 + j], "tick small b")));
     });
     const d = Math.hypot(P[0] - O[0], P[1] - O[1]);
     if (d > r) {
@@ -873,7 +877,7 @@ export function ceva(el) {
   const ratio = () => (u / (1 - u)) * (v / (1 - v)) * (w / (1 - w));
   const draw = () => {
     svg.replaceChildren();
-    s("path", { d: `M${A} L${B} L${C} Z`, class: "shape" }, svg);
+    s("path", { d: `M${A} L${B} L${C} Z`, class: "shape fill-soft" }, svg);
     const D = L(B, C, u), E = L(C, A, v), F = L(A, B, w);
     const conc = Math.abs(ratio() - 1) < 0.02;
     [[A, D], [B, E], [C, F]].forEach(([P, Q]) => s("line", { x1: P[0], y1: P[1], x2: Q[0], y2: Q[1], class: `graph-line ${conc ? "stroke-ok" : "stroke-c"}` }, svg));

@@ -4,7 +4,8 @@ import { normalizeSettings } from "../../server/accounts/settings.js";
 import { pathKeyFor, topicOrder, listPaths } from "../../server/vsebina/curriculum.js";
 import { generateTask, hasGenerator } from "../../server/practice/index.js";
 import { simsForTopic } from "../../public/sim/katalog.js";
-import { cross, transcribe, translate, enzymeActivity } from "../../public/sim/bio.js";
+import { cross, enzymeActivity } from "../../public/sim/bio.js";
+import { transcribe, translate } from "../../public/sim/bio-dna.js";
 
 const BIO = ["BIO-OS-8", "BIO-OS-9", "BIO-SS-1", "BIO-SS-2", "BIO-SS-3", "BIO-SS-4"];
 
