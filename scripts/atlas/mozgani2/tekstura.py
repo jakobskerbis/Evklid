@@ -4,7 +4,7 @@ import sys, io, os, json, struct, time, pickle, numpy as np, xatlas
 from PIL import Image
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf
 from orodja import *
-from mreza import Srednja, polje, OK
+from mreza import Srednja, polje, telo_s_polom, OK
 from deli import zgladi, sosednost
 from sumi import rastr, red_ogl
 from telo import vir_kabla
@@ -63,8 +63,8 @@ def tangente(V, N, uv, F):
 
 
 def visoke_normale(m):
-    p = np.load(f"{m}/polja-a.npz"); T = np.load(f"{m}/telo200f.npy"); from polja import vzporedno
-    return Raster(vzporedno(lambda X: (gf(X.astype(np.float32), 1.8) * 255 + 0.5).astype(np.uint8), T, n=3), p["o"], float(p["h"]))
+    p = np.load(f"{m}/polja-a.npz"); T, o = telo_s_polom(m); from polja import vzporedno
+    return Raster(vzporedno(lambda X: (gf(X.astype(np.float32), 1.8) * 255 + 0.5).astype(np.uint8), T, n=3), o, float(p["h"]))
 
 
 def natancno(U, P, N):

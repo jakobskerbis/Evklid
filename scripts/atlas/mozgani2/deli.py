@@ -72,7 +72,7 @@ GLOBINA = dict(zuljevo=9.0, talamus=8.0, hipotalamus=7.0)
 def polje_krizisca(P):
     """Križišče, vidna živca in začetek trakta: ob telesu cevi iz popravki.py (+ znotraj)."""
     from popravki import cev, ZIVEC, TRAKT
-    return 1.1 - np.minimum(cev(P, ZIVEC), cev(P, TRAKT))
+    return 1.1 - np.minimum(np.minimum(cev(P, ZIVEC), cev(P, TRAKT)), cev(P, [ZIVEC[-1], ((14.0, 21.5, -31.5), 1.9)]))
 
 
 def polja_delov(P, sr):
@@ -84,6 +84,7 @@ def deli_ploskve(C, L, sr):
     d = np.array(IMENA, object)[L.argmax(1)]; l = d.copy()
     for k, f in zip(RAZR, polja_delov(C, sr)): d[f > 0] = k
     d[(l == "deblo") & (C[:, 1] < -45.5) & (np.abs(C[:, 0]) < 3) & _v["mali"].contains_points(C[:, 1:])] = "mali"
+    s = (d == "deblo") & (C[:, 1] > -3) & (C[:, 2] > -16) & (np.abs(C[:, 0]) < 11); d[s] = np.where(C[s, 2] > -3, "talamus", "hipotalamus")
     return d, np.array([TKIVO.get(x, "skorja") for x in d], object)
 
 

@@ -36,9 +36,20 @@ class Srednja:
     def __call__(self, Y, Z): return map_coordinates(self.M, [(np.asarray(Z) - self.o[1]) / self.h, (np.asarray(Y) - self.o[0]) / self.h], order=1, mode="nearest").astype(float)
 
 
+def telo_s_polom(m, d=20):
+    """Telo 0,2 mm z dodanim pasom d vokslov zadaj: raster delov se konča pri y = −108 mm, levi zatilni pol pa sega ≈ 1 mm čez
+    (v tem pasu je na posnetku samo tkivo pola in tekočina, zato zadošča prag). Vrne (T, izhodišče)."""
+    from scipy.ndimage import binary_dilation
+    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200f.npy", mmap_mode="r"); V = np.load(f"{m}/v200.npy", mmap_mode="r"); A = np.load(f"{m}/v200-A.npy"); k = np.round((o - A[:, 3]) / h).astype(int); nz, ny, nx = T.shape; z0 = max(-k[2], 0); nz1 = min(nz, V.shape[0] - k[2])
+    S = np.zeros((nz, d, nx), np.uint8); S[z0:nz1] = V[k[2] + z0 : k[2] + nz1, k[1] - d : k[1], k[0] : k[0] + nx]; meja = np.asarray(T[:, 0]); prag = 0.5 * (np.median(np.asarray(V[k[2] + z0 : k[2] + nz1, k[1], k[0] : k[0] + nx])[meja[z0:nz1]]) + 45) if meja.any() else 255
+    D = np.repeat(binary_dilation(meja, iterations=4)[:, None], d, 1) & (gf(S.astype(np.float32), 0.7) > prag)
+    for y in range(d - 2, -1, -1): D[:, y] &= binary_dilation(D[:, y + 1], iterations=1)  # samo nadaljevanje pola
+    print("zatilni pol", int(meja.sum()), "vokslov na robu, dodanih", int(D.sum()), "prag", prag); return np.concatenate([D, T, np.zeros((nz, 4, nx), bool)], 1), o - [0, d * h, 0]
+
+
 def polje(m):
     """Glajena zasedenost na 0,4 mm iz telesa 0,2 mm: (Raster, zasedenost obeh, zasedenost samo leve)."""
-    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200f.npy", mmap_mode="r"); n = [q // 2 * 2 for q in T.shape]; U = np.zeros([q // 2 for q in n], np.float32)
+    p = np.load(f"{m}/polja-a.npz"); h = float(p["h"]); T, o = telo_s_polom(m); n = [q // 2 * 2 for q in T.shape]; U = np.zeros([q // 2 for q in n], np.float32)
     for a in (0, 1):
         for b in (0, 1):
             for c in (0, 1): U += T[a : n[0] : 2, b : n[1] : 2, c : n[2] : 2]
