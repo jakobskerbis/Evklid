@@ -5,6 +5,7 @@ import { systemForCountry } from "./regions.js";
 import { currentLang, currentRegion, deviceRegion, locale, t } from "./i18n-osnova.js";
 import { dateText } from "./datum.js";
 import { openProfileMenu } from "./profile-menu.js";
+import { vRoku } from "./kliki.js";
 import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay-ui.js";
 import { clearPrivate, checkOwner, endedSession, syncOffline, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
@@ -970,8 +971,12 @@ function bindLinks() {
 // vpraša strežnik ({ token, check: true }: samo z veljavnim žetonom, samo število profilov in da/ne za kodo). null, ko
 // se ne bo izbrisalo nič (potrjen račun, prazen račun) ali žeton ne velja (400). Vsaka druga napaka gre naprej: brez
 // odgovora ne vemo, kaj bi se izbrisalo, zato zaslon ne shrani ničesar (prej je 502 izbrisal profile brez opozorila).
+const neVemo = () => new Error(t("off.serverBusy"));
 const lossOf = (url, token) =>
-  api(url, { method: "POST", body: { token, check: true } }).then((r) => r.drop || null, (e) => (e.status === 400 ? null : Promise.reject(e)));
+  vRoku(api(url, { method: "POST", body: { token, check: true } }), 15_000, neVemo).then(
+    (r) => (r.ok === true ? r.drop || null : Promise.reject(neVemo())), // 200 z neberljivim telesom ni »nič«
+    (e) => (e.status === 400 ? null : Promise.reject(e)),
+  );
 const lossItems = (d) => [d.profiles ? t("reset.lossProfiles", { n: d.profiles }) : "", d.code ? t("reset.lossCode") : ""].filter(Boolean);
 const lossList = (d) => `<ul>${lossItems(d).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
@@ -1023,7 +1028,10 @@ function renderVerifyLink(token) {
   });
   $("#verify-not-mine").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
+    if (btn.disabled) return;
+    btn.disabled = true;
     const d = await loss.catch(() => (loss = lossOf("/api/auth/verify", token))).catch((err) => (showError($("#auth-form"), err), false));
+    btn.disabled = false;
     if (d === false) return; // še vedno ne vemo, kaj bi izbrisal: naslednji klik vpraša znova
     const gone = d ? `\n\n${t("reset.lossNotMine")}\n${lossItems(d).map((x) => `– ${x}`).join("\n")}` : "";
     if (!confirm(`Dosedanje geslo ne bo več veljalo in vse naprave (tudi otrokove) bodo odjavljene. Novo geslo nastaviš s povezavo, ki ti jo pošljemo po e-pošti.${gone}\n\nNadaljujem?`)) return;

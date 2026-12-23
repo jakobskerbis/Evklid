@@ -148,7 +148,7 @@ test("»Novo geslo«: počasen odgovor o izbrisu ne prehiti opozorila; modul, ki
     await p.route("**/api/auth/reset", async (r) => {
       if (!r.request().postDataJSON().check) return shrani++, r.fulfill({ json: { ok: true } });
       await new Promise((ok) => setTimeout(ok, 1200));
-      await r.fulfill({ json: { drop: { profiles: 1 } } });
+      await r.fulfill({ json: { ok: true, drop: { profiles: 1 } } });
     });
     let prvic = true;
     await p.route("**/racun-geslo.js*", (r) => (prvic ? ((prvic = false), r.abort()) : r.continue()));
@@ -167,17 +167,18 @@ test("»Novo geslo«: počasen odgovor o izbrisu ne prehiti opozorila; modul, ki
 
 test("»Novo geslo« in »Računa nisem ustvaril jaz«: brez odgovora, kaj bo izbrisano, se ne shrani nič", ui, () =>
   telefon(async (p, base) => {
-    let napaka = true;
+    let napaka = { status: 502, contentType: "text/html", body: "Bad gateway" };
     const poslano = [];
     for (const pot of ["reset", "verify"])
       await p.route(`**/api/auth/${pot}`, async (r) => {
         const b = r.request().postDataJSON();
         if (!b.check) return poslano.push(pot), r.fulfill({ json: { ok: true } });
-        await r.fulfill(napaka ? { status: 502, contentType: "text/html", body: "Bad gateway" } : { json: { ok: true, drop: { profiles: 2 } } });
+        await r.fulfill(napaka || { json: { ok: true, drop: { profiles: 2 } } });
       });
     await p.goto(base + "/?reset=zeton-123");
     await p.fill("#reset-password", "novogeslo1");
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 3; i++) {
+      if (i === 2) napaka = { status: 200, contentType: "text/html", body: "<html>" }; // vmesni strežnik, neberljiv odgovor
       await p.tap('#auth-form button[type="submit"]');
       await p.waitForSelector("#auth-form .form-error:not([hidden])");
       await p.waitForFunction(() => !document.querySelector('#auth-form button[type="submit"]').disabled);
@@ -190,7 +191,7 @@ test("»Novo geslo« in »Računa nisem ustvaril jaz«: brez odgovora, kaj bo iz
     assert.match(await p.locator("#reset-loss").innerText(), /2 profila/);
     assert.deepEqual(poslano, []);
     // Povezava za potrditev e-naslova: brez odgovora ni niti vprašanja o potrditvi.
-    napaka = true;
+    napaka = { status: 200, contentType: "text/html", body: "" };
     const vprasanja = [];
     p.on("dialog", (d) => (vprasanja.push(d.message()), d.dismiss()));
     await p.goto(base + "/?verify=zeton-456");
