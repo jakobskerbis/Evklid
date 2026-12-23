@@ -40,7 +40,7 @@ D je kralj: premagala je A, A pa je premagala B in C. C ni kralj: premagala je s
 
 V simulaciji spodaj »Stopnje točk v grafu« s klikom na dve točki dodajaj povezave, dokler nima vsaka točka vsaj treh povezav (število v točki pove, koliko jih ima). Nato poišči najdaljšo pot, torej zaporedje povezanih točk brez ponavljanja. Opazi, da so vsi sosedi njene končne točke že na poti.
 
-**Neskončni spust.** V prejšnji lekciji je monovarianta, ki je nenegativno celo število, zagotovila, da se postopek konča. Neskončni spust je ista misel, obrnjena v dokaz, da nekaj **ne obstaja**. Zaporedje pozitivnih celih števil ne more strogo padati v nedogled. Če iz vsake rešitve naloge znaš sestaviti manjšo, rešitve ni.
+**Neskončni spust.** V prejšnji lekciji je strogo padajoča monovarianta, ki je nenegativno celo število, zagotovila, da se postopek konča. Neskončni spust je ista misel, obrnjena v dokaz, da nekaj **ne obstaja**. Zaporedje pozitivnih celih števil ne more strogo padati v nedogled. Če iz vsake rešitve naloge znaš sestaviti manjšo, rešitve ni.
 
 Lep primer prihaja iz glasbe. V enakomerni uglasitvi je oktava razdeljena na $12$ enakih poltonov. Vsak polton pomnoži frekvenco z istim faktorom $f$, po $12$ poltonih pa se frekvenca podvoji. Tritonus obsega $6$ poltonov, pol oktave. Če ga zaigraš dvakrat zapored, dobiš oktavo, zato velja $f^6 \cdot f^6 = 2$ in tritonus pomnoži frekvenco z $\sqrt{2}$. Ton, ki je tritonus nad $440\,\mathrm{Hz}$, ima frekvenco približno $440 \cdot 1{,}4142 \approx 622{,}25\,\mathrm{Hz}$. Čista kvinta ima razmerje frekvenc $3 : 2$, razmerje dveh celih števil. Ali ga ima tudi tritonus?
 

@@ -39,7 +39,7 @@ Zdaj lahko rešiš uganko: $4 \cdot 5 = 20$, decimalki sta dve, torej $0{,}4 \cd
 :::premisli
 Pri naravnih številih množenje nikoli ne zmanjša števila. Napovej: je $8 \cdot 0{,}5$ več ali manj kot $8$?
 ---
-Manj: $8 \cdot 0{,}5 = 4$. Če množiš s številom, manjšim od $1$, vzameš le del števila. To je nova razlika glede na naravna števila.
+Manj: $8 \cdot 0{,}5 = 4$. Če množiš s številom med $0$ in $1$, vzameš le del števila. To je nova razlika glede na naravna števila.
 :::
 
 **3. Množenje in deljenje z $10$, $100$, $1000$.** Pri množenju se vejica premakne v desno za toliko mest, kolikor ničel ima množitelj: $3{,}47 \cdot 100 = 347$. Pri deljenju se premakne v levo: $45{,}6 : 10 = 4{,}56$.
@@ -51,7 +51,7 @@ Manj: $8 \cdot 0{,}5 = 4$. Če množiš s številom, manjšim od $1$, vzameš le
 :::premisli
 Zakaj je $3 : 0{,}5$ več kot $3$, čeprav pri naravnih številih deljenje ne poveča števila?
 ---
-Sprašujemo, kolikokrat gre polovica v $3$. V vsako celo gresta dve polovici, zato $3 : 0{,}5 = 30 : 5 = 6$. Deljenje s številom, manjšim od $1$, rezultat poveča.
+Sprašujemo, kolikokrat gre polovica v $3$. V vsako celo gresta dve polovici, zato $3 : 0{,}5 = 30 : 5 = 6$. Deljenje s številom med $0$ in $1$ rezultat poveča.
 :::
 
 **6. Ocena in preizkus.** Pred računom oceni rezultat z zaokroženimi števili. Po računu ga preveri z obratno operacijo: odštevanje s seštevanjem, deljenje z množenjem.
@@ -113,7 +113,7 @@ V vrču je $1{,}8\,\text{l}$ soka. En kozarec drži $0{,}15\,\text{l}$. Koliko k
 
 1. Delitelj $0{,}15$ ima dve decimalki, zato oba člena pomnožimo s $100$: $180 : 15$.
 2. Delimo: $180 : 15 = 12$. Preizkus: $0{,}15 \cdot 12 = 1{,}8$.
-3. Cena enega kozarca: $3{,}6 : 12$. Ker je $3 : 12 = 0$, v količnik zapišemo $0$ in vejico.
+3. Cena enega kozarca: $3{,}6 : 12$. Velja $3 : 12 = 0$, ostane $3$. V količnik zapišemo $0$ in vejico.
 4. Spustimo $6$: $36 : 12 = 3$, torej $3{,}6 : 12 = 0{,}3$.
 5. Odgovor: napolniš $12$ kozarcev, en kozarec soka stane $0{,}30\,€$.
 
@@ -131,7 +131,7 @@ Deljenje z naravnim številom: $2{,}7 : 6$
 **Rešitev:**
 
 1. Ocena: $3 : 6$ je pol, rezultat bo okoli $0{,}5\,\text{l}$.
-2. $2 : 6 = 0$, zato v količnik zapišemo $0$, nato vejico.
+2. $2 : 6 = 0$, ostane $2$. V količnik zapišemo $0$, nato vejico.
 3. Spustimo $7$: $27 : 6 = 4$, ostane $3$. Nadaljuj sam, nato preveri:
 
 :::premisli
@@ -143,8 +143,8 @@ Deljencu dopišemo ničlo: $30 : 6 = 5$, ostane $0$. V krožniku je $2{,}7 : 6 =
 ## Pogoste napake
 
 - **Poravnava po desnem robu.** Pri $12{,}75 + 3{,}4$ učenec podpiše $4$ pod $5$, kot je navajen pri naravnih številih, in dobi $13{,}09$. Tako je seštel stotinke z desetinkami. Pravilno: $12{,}75 + 3{,}40 = 16{,}15$, vejica pod vejico.
-- **Premalo decimalk v zmnožku.** Pri $0{,}4 \cdot 0{,}3$ učenec misli: »Vsak faktor ima eno decimalko, zato jo ima tudi rezultat« in napiše $1{,}2$. Decimalke se seštejejo: $1 + 1 = 2$, torej $0{,}12$. Ocena pomaga: oba faktorja sta manjša od $1$, zato mora biti tudi zmnožek manjši od $1$.
-- **»Množenje vedno poveča.«** Pri naravnih številih to drži, pri decimalnih ne. Pomnožiti s številom pod $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom pod $1$ rezultat poveča.
+- **Premalo decimalk v zmnožku.** Pri $0{,}4 \cdot 0{,}3$ učenec misli: »Vsak faktor ima eno decimalko, zato jo ima tudi rezultat« in napiše $1{,}2$. Decimalke se seštejejo: $1 + 1 = 2$, torej $0{,}12$. Ocena pomaga: oba faktorja sta med $0$ in $1$, zato mora biti tudi zmnožek manjši od $1$.
+- **»Množenje vedno poveča.«** Ne drži: $8 \cdot 1 = 8$, pri decimalnih številih pa je zmnožek lahko celo manjši. Pomnožiti s številom med $0$ in $1$ pomeni vzeti del: $8 \cdot 0{,}5 = 4$. Podobno deljenje s številom med $0$ in $1$ rezultat poveča.
 - **Pozabljena ničla v količniku.** Pri $2{,}7 : 6$ učenec začne kar s $27 : 6$ in napiše $4{,}5$. Ker gre $6$ v $2$ ničkrat, se mora količnik začeti z $0{,}$, torej $0{,}45$. Preizkus z množenjem napako takoj pokaže.
 - **Pomnožen le delitelj.** Pri $6{,}3 : 0{,}7$ učenec delitelj spremeni v $7$, deljenca pa ne, in dobi $0{,}9$. Količnik ostane enak le, če oba člena pomnožimo z istim številom: $63 : 7 = 9$.
 
@@ -155,7 +155,7 @@ Deljencu dopišemo ničlo: $30 : 6 = 5$, ostane $0$. V krožniku je $2{,}7 : 6 =
 - Pri deljenju z naravnim številom delimo kot običajno in vejico zapišemo v količnik, ko jo prečkamo; ostanku dopisujemo ničle.
 - Pri deljenju z decimalnim številom deljenec in delitelj pomnožimo z istim številom ($10$, $100$ ali $1000$), da je delitelj naravno število.
 - Množenje z $10$, $100$, $1000$ premakne vejico v desno, deljenje v levo.
-- Množenje s številom, manjšim od $1$, zmanjša, deljenje z njim poveča.
+- Množenje s številom med $0$ in $1$ število zmanjša, deljenje z njim pa ga poveča.
 - Vedno ocenimo rezultat in ga po možnosti preverimo z obratno računsko operacijo.
 
 ## Drugače: Na sliki
@@ -208,7 +208,7 @@ Zakaj pravila delujejo? Decimalna števila lahko zapišemo kot desetiške ulomke
 
 ? Lan je zapisal: $0{,}4 \cdot 0{,}3 = 1{,}2$. Kje je napaka?
 - Napake ni, vsak faktor ima eno decimalko in rezultat tudi.
-~ Decimalk ne prepišemo, ampak jih seštejemo. Zmnožek dveh števil pod $1$ ne more biti večji od $1$.
+~ Decimalk ne prepišemo, ampak jih seštejemo. Zmnožek dveh števil med $0$ in $1$ je vedno manjši od $1$.
 + Zmnožek mora imeti dve decimalki, pravilno je $0{,}12$.
 - Lan je narobe zmnožil, pravilno je $0{,}7$.
 ~ $0{,}7$ je vsota $0{,}4 + 0{,}3$, ne zmnožek.
@@ -218,13 +218,13 @@ Zakaj pravila delujejo? Decimalna števila lahko zapišemo kot desetiške ulomke
 
 ? Kateri račun ima največji rezultat?
 - $5 \cdot 0{,}8$
-~ Množenje s številom pod $1$ zmanjša: $5 \cdot 0{,}8 = 4$.
+~ Množenje s številom med $0$ in $1$ zmanjša: $5 \cdot 0{,}8 = 4$.
 - $5 + 0{,}8$
 ~ Vsota je $5{,}8$, kar je res več kot $5$, a deljenje z $0{,}8$ da še več.
 + $5 : 0{,}8$
 - $5 - 0{,}8$
 ~ Razlika je $4{,}2$, manj kot $5$.
-> $5 : 0{,}8 = 50 : 8 = 6{,}25$. Deljenje s številom pod $1$ rezultat poveča, zato je to največ.
+> $5 : 0{,}8 = 50 : 8 = 6{,}25$. Deljenje s številom med $0$ in $1$ rezultat poveča, zato je to največ.
 
 ? Koliko je $6{,}3 : 0{,}7$?
 - $0{,}9$
