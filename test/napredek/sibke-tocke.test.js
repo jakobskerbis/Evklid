@@ -160,6 +160,15 @@ test("weak points API: lesson checks, our papers, games, cards and the progress 
     assert.equal(r.body.counted, 1, "izbira šteje tudi brez označenega dela");
     papers = store.db.prepare("SELECT SUM(n) AS n, SUM(wrong) AS w FROM skill_results WHERE source = 'paper'").get();
     assert.deepEqual({ ...papers }, { n: 3, w: 2 }, "napačna izbira je napaka, čeprav odjemalec pošlje ok");
+    // Povsod izbranih 0 točk (UX-191): učenec polo ocenjuje, zato so napake zapisane (prej kot le branje rešitev).
+    const nic = [...map.keys()].filter((k) => !keys.includes(k) && !ch.some((x) => x.key === k)).slice(0, 2);
+    assert.equal(nic.length, 2);
+    r = await call(`/api/students/${s.id}/paper-check`, { paper: pid, parts: [{ key: "nič", ok: false, ocenjen: true }, { key: nic[0], ok: false }] });
+    assert.equal(r.body.counted, 0, "neznan del ne pove, da učenec ocenjuje");
+    r = await call(`/api/students/${s.id}/paper-check`, { paper: pid, parts: [{ key: nic[0], ok: false, ocenjen: true }, { key: nic[1], ok: false, ocenjen: true }] });
+    assert.equal(r.body.counted, 2);
+    papers = store.db.prepare("SELECT SUM(n) AS n, SUM(wrong) AS w FROM skill_results WHERE source = 'paper'").get();
+    assert.deepEqual({ ...papers }, { n: 5, w: 4 });
     assert.ok(paper.tasks.some((tk) => tk.parts.some((p) => partKey(tk, p) === keys[0])));
 
     // Igra: pojem → tema poti (frac_add → seštevanje ulomkov), največ GAME_MAX odgovorov na igro.

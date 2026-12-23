@@ -16,6 +16,7 @@ const BESEDE = {
 };
 
 // Matematični zapis v besede za govor. Besedilo brez matematike ostane (le odvečni presledki gredo).
+const NADPIS = Object.fromEntries([..."⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹"].map((c, i) => [c, "+-0123456789"[i]]));
 export function zaGlas(besedilo, jezik = "sl") {
   const b = BESEDE[jezik] || BESEDE.en;
   let s = String(besedilo ?? "").replace(/\s+/g, " ").trim();
@@ -26,6 +27,8 @@ export function zaGlas(besedilo, jezik = "sl") {
     .replace(/√\s*/g, ` ${b.koren} `)
     .replace(/\bpi\b|π/gi, ` ${b.pi} `)
     .replace(/±/g, ` ${b.plusMinus} `)
+    // nadpisan eksponent (10²³, 2⁻³, x⁴): cel niz nadpisanih znakov je en eksponent ^…, ne ² in ³ posamično (AUDIT-290)
+    .replace(/[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^${[...m].map((c) => NADPIS[c]).join("")}`)
     // potence: x^2 »na kvadrat«, x^3 »na kub«, x^n »na n«, x² … Kvadrat in kub le za cel eksponent 2 ali 3; sestavljen
     // eksponent v oklepaju z mejama (x^(2+1) »x na oklepaj 2 plus 1 zaklepaj«, ne »x na kvadrat plus 1«: pregled #1498)
     .replace(/\^\s*\(\s*2\s*\)|\^\s*2(?!\d|[.,]\d)|²/g, ` ${b.kvadrat} `)

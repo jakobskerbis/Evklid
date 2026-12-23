@@ -12,7 +12,7 @@ export const jeCilj = (c) => typeof c === "string" && CILJ.test(c);
 export const vrstaCilja = (c) => (jeCilj(c) ? (c[0] === "s" ? "stran" : "lekcija") : null);
 export const idCilja = (c) => c.slice(2);
 
-// Ime povezave: stran po zaporedni številki in jezičku (ali »strani ni več«), lekcija po shranjenem imenu.
+// Ime povezave: stran po zaporedni številki in jezičku (ali »ni v tem zvezku«: izbrisana ali kopija v drugem zvezku), lekcija po shranjenem imenu.
 export function imePovezave(p, strani, { t }) {
   if (vrstaCilja(p.cilj) !== "stran") return p.vnos;
   const i = strani.findIndex((st) => String(st.id) === idCilja(p.cilj));

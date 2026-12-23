@@ -116,8 +116,15 @@ test("vabilo → pilot: koda čaka do potrditve e-naslova, nato član pilota (me
     assert.equal(isPilotParent(p), false, "brez potrjenega e-naslova ni pilota");
     assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM pilot_vabila").get().n, 0);
     assert.equal((await ana("/api/account")).body.pilot, null);
+    const caka = async (call) => (await call("/api/account/status")).body.pilot_pending;
+    assert.equal(await caka(ana), true, "UX-137: korak »Potrdi e-naslov« po registraciji z vabilom");
+    const brez = client();
+    await register(brez, "brez-kode@primer.si");
+    assert.equal(await caka(brez), false, "račun brez vabila");
+    assert.equal(await caka(client()), false, "brez prijave");
 
     await verify(ana, "ana@primer.si");
+    assert.equal(await caka(ana), false, "po potrditvi je član, nič več ne čaka");
     p = parent("ana@primer.si");
     assert.ok(p.pilot_invite_at, "koda porabljena ob potrditvi");
     assert.ok(p.pilot_at, "oznaka pilota za naloge in mnenja (kot jo nastavi skrbnik)");
@@ -385,5 +392,28 @@ test("vabilo → pilot: »Računa nisem ustvaril jaz« kode ne porabi (vnesel jo
     assert.equal(isPilotParent(p), false);
     assert.equal(store.db.prepare("SELECT COUNT(*) AS n FROM pilot_vabila").get().n, 0, "koda ostane neporabljena");
     assert.deepEqual(actions("lastnik@primer.si"), ["pilot_invite_pending:1", "pilot_invite_rejected:0"]);
+  });
+});
+
+test("UX-137: pilot_pending ne obljubi, česar potrditev ne bi dala (koda medtem porabljena ali umaknjena, pilot končan)", async () => {
+  await withServer(ENV, async ({ store, client, register, verify }) => {
+    const ana = client(), miha = client();
+    const caka = async (call) => (await call("/api/account/status")).body.pilot_pending;
+    await register(ana, "ana@primer.si", CODE);
+    await register(miha, "miha@primer.si", CODE);
+    assert.deepEqual([await caka(ana), await caka(miha)], [true, true]);
+    await verify(ana, "ana@primer.si");
+    assert.equal(await caka(miha), false, "kodo je porabil drug račun");
+    const eva = client();
+    await register(eva, "eva@primer.si", OTHER);
+    assert.equal(await caka(eva), true);
+    process.env.EVKLID_PILOT_DO = KONEC;
+    assert.equal(await caka(eva), false, "pilot je končan");
+    process.env.EVKLID_PILOT_DO = DO;
+    process.env.EVKLID_VABILA = CODE;
+    assert.equal(await caka(eva), false, "koda umaknjena s seznama");
+    store.db.prepare("UPDATE parents SET birth_date = '2015-01-01' WHERE email = 'eva@primer.si'").run();
+    process.env.EVKLID_VABILA = `${CODE} ${OTHER}`;
+    assert.equal(await caka(eva), false, "mladoletni niso v pilotu (N-11)");
   });
 });

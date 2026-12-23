@@ -29,12 +29,12 @@ import { guaranteeAdvertised, GUARANTEE } from "../placila/garancija.js";
 import { isInviteCode, MIN_CODE, MAX_CODE } from "./vabila.js";
 import { norm as normInvite } from "./vabila-kode.js";
 import { simplePage } from "../jedro/ni-strani.js";
-import { CONSENT_TEXT, PAID } from "./skupno.js";
+import { CONSENT_TEXT, SELF_CONSENT_TEXT, PAID } from "./skupno.js";
 import { kotOpravilo } from "../proces/opravila.js";
 
 export function namestiRacun(app, ctx) {
   const {
-    db, childIds, claimPilotInvite, getParent, json, guestAllowed, publicParent, children, stripe, mailer, lockable, accountLocks, isMinor,
+    db, childIds, claimPilotInvite, pilotCaka, getParent, json, guestAllowed, publicParent, children, stripe, mailer, lockable, accountLocks, isMinor,
     noPassword, devLinks, SKRBNIK_KODA_MS, SKRBNIK_POSKUSOV, SKRBNIK_POTRJENO_MS, confirmOwner, accountThrottle, acrossThrottle, ACCT_BLOCKED, env,
     levelOf, specialOf, store, log, accessOf, profileSeats, schools, rightsFor, premiumFor, questionsToday, aiUsage, devices, locks, promo, promoCfg,
     baseUrl, isAdminEmail, invites, pendInvite, inviteLimiter, throttle, update, reauthHooks, guests, recordPilotDeletion, clearPilotLevels, omejitev,
@@ -69,6 +69,7 @@ export function namestiRacun(app, ctx) {
       zvezek: zvezekOdprt(p),
       children: p ? childIds(p.id).length : 0,
       self_only: p ? selfOnly(p.id) : false,
+      pilot_pending: pilotCaka(p), // koda vabila čaka na potrditev e-naslova (UX-137)
       billing: stripe.enabled,
       email: mailer.enabled,
       account_lock: p ? lockable(p) : false,
@@ -370,6 +371,8 @@ export function namestiRacun(app, ctx) {
       grace_days: GRACE_DAYS,
       referral: { code: p.referral_code, url: `${baseUrl(req)}/?ref=${p.referral_code}`, rewards, days: REFERRAL_DAYS },
       consent_text: CONSENT_TEXT,
+      consent_self: SELF_CONSENT_TEXT,
+      consent_age: minAgeOf(p.country), // od te starosti dijak ali študent soglaša sam (kot POST /api/students)
     };
   }
 

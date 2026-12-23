@@ -1242,7 +1242,7 @@ function renderSolution(box) {
       <div class="scan-answer-tex">${r.answer.key ? `<p>${esc(t(r.answer.key))}</p>` : ""}${answerTex(r.answer.tex)}</div>
       ${r.answer.approx ? `<div class="scan-approx">${math(r.answer.approx)}</div>` : ""}${status === "verified" && !r.ai ? "" : note}${r.ai && aio ? aio.opombaHtml(D.getStudent()?.settings, "resitev") : ""}
     </section>
-    ${r.methods.length > 1 ? `<div class="scan-methods"><span class="scan-label">${esc(t("scan.method"))}</span><div class="seg" role="tablist">${r.methods.map((mm, i) => `<button type="button" role="tab" data-method="${i}" class="${i === S.method ? "active" : ""}" aria-selected="${i === S.method}">${esc(mm.name || t(`scan.m.${mm.id}`))}</button>`).join("")}</div></div>` : ""}
+    ${r.methods.length > 1 ? `<div class="scan-methods"><span class="scan-label">${esc(t("scan.method"))}</span><div class="seg" role="tablist">${r.methods.map((mm, i) => `<button type="button" role="tab" data-method="${i}" class="${i === S.method ? "active" : ""}" aria-selected="${i === S.method}" tabindex="${i === S.method ? 0 : -1}">${esc(mm.name || t(`scan.m.${mm.id}`))}</button>`).join("")}</div></div>` : ""}
     <section class="scan-steps" aria-label="${esc(t("scan.steps"))}"${r.ai ? ' data-ai-generated="true"' : ""}>
       <h2 class="scan-h2">${esc(t("scan.steps"))}</h2>
       <ol>${steps.slice(0, shown).map((s, i) => stepHtml(s, i, izvori[i])).join("")}</ol>
@@ -1293,20 +1293,42 @@ function bindSolution(box) {
     S.goal = e.currentTarget.dataset.goal;
     solveNow();
   });
-  on("[data-method]", (e) => {
-    S.method = Number(e.currentTarget.dataset.method);
+  // Po render() (zamenja ves HTML) fokus ostane na izbrani metodi oziroma gre na prvi nov korak (AUDIT-303)
+  const izberiMetodo = (i) => {
+    S.method = i;
     S.shown = 1;
     render();
-  });
+    $v()?.querySelector(`[data-method="${i}"]`)?.focus();
+  };
+  const fokusKorak = (i) => {
+    const li = $v()?.querySelectorAll(".scan-step")[i];
+    if (!li) return;
+    li.tabIndex = -1;
+    li.focus({ preventScroll: true });
+    li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  on("[data-method]", (e) => izberiMetodo(Number(e.currentTarget.dataset.method)));
+  box.querySelectorAll("[data-method]").forEach((b) =>
+    b.addEventListener("keydown", (e) => {
+      const n = S.result?.methods?.length || 0;
+      const i = Number(b.dataset.method);
+      const k = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (k === undefined || !n) return;
+      e.preventDefault();
+      izberiMetodo(k);
+    }),
+  );
   on('[data-act="next"]', () => {
+    const prej = S.shown;
     S.shown++;
     render();
-    const items = $v().querySelectorAll(".scan-step");
-    items[items.length - 1]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    fokusKorak(prej);
   });
   on('[data-act="all"]', () => {
+    const prej = S.shown;
     S.shown = 999;
     render();
+    fokusKorak(prej);
   });
   on("[data-why]", (e) => {
     const li = e.currentTarget.closest(".scan-step");

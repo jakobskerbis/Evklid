@@ -441,6 +441,40 @@ test("Zvezek: Preveri črkovanje (ideja 48): napačna beseda rdeče podčrtana s
 });
 
 
+test("Zvezek: Preveri črkovanje: beseda, popravljena med čakanjem na odgovor, ni podčrtana (AUDIT-305)", opts, async () => {
+  const odgovor = { popravki: [{ n: 2, popravek: "enačba" }], zamik: 2500 };
+  await withServer(
+    [],
+    async ({ base, signup }) => {
+      const a = await signup(A);
+      const z = (await a.c(`/api/students/${a.sid}/zvezek`, { method: "POST", body: { naslov: "Črkovanje", predloga: "crte" } })).body.zvezek;
+      const { ctx, p, napake } = await odpri(base, a);
+      try {
+        await vZvezek(p);
+        await p.locator(`[data-zv-odpri="${z.id}"]`).click();
+        await p.locator(".zv-urejevalnik .zv-oder").waitFor({ timeout: 20000 });
+        const crka = (x, y) => Array.from({ length: 9 }, (_, k) => [x + k * 1.2, y - 14 * Math.abs(Math.cos((Math.PI * k) / 8))]);
+        for (const x of [100, 114, 128, 160, 174, 188, 202]) await poteza(p, crka(x, 208));
+        for (const x of [100, 114, 128]) await poteza(p, crka(x, 238));
+        await p.locator('[data-orodje="laso"]').click();
+        await poteza(p, elipsa(155, 222, 90, 45));
+        await p.locator('.zv-izbor-okence [data-namen="crkovanje"]').click();
+        await p.locator("#toast", { hasText: SL["zv.spell.wait"] }).waitFor({ timeout: 10000 });
+        // med čakanjem strešica nad 2. besedo
+        await p.locator('[data-orodje="pero"]').click();
+        await poteza(p, [[176, 186], [180, 190], [184, 186]], { id: 8 });
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "enačba") }).waitFor({ timeout: 15000 });
+        await p.waitForTimeout(200);
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "", "popravljena beseda ni označena");
+        assert.deepEqual(napake, []);
+      } finally {
+        await ctx.close();
+      }
+    },
+    { crkovanja: [odgovor] },
+  );
+});
+
 test("Zvezek: Preveri črkovanje: le zadnje preverjanje spremeni oznake in obvestilo; nepopoln odgovor ni »brez napak«", opts, async () => {
   const A1 = { popravki: [], zamik: 1500 }; // starejše preverjanje, odgovor pride zadnji
   const B1 = { popravki: [{ n: 3, popravek: "šola" }] };
@@ -995,15 +1029,15 @@ test("Zvezek: Povezave (funkcija 24): laso → Označi → Poveži; stran zvezka
       assert.match(await p.locator(".zv-okence-kazalo .zv-zadetek").first().textContent(), /Povezava/);
       await p.locator('.zv-okence-kazalo button[value="ok"]').click();
       await p.locator(".zv-okence-kazalo").waitFor({ state: "detached" });
-      // izbrisana stran (v košu): značka pove »Strani ni več«, dotik to pove in ne skoči
+      // izbrisana stran (v košu): značka pove »Ni v tem zvezku«, dotik to pove in ne skoči
       await p.locator('.zv-slicica[data-i="1"]').click();
       await p.waitForFunction(() => document.querySelector('.zv-slicica[aria-current="page"]')?.dataset.i === "1", null, { timeout: 10000 });
       await p.locator("[data-zv-brisi-stran]").click();
       await p.locator(".zv-okence button[type=submit]").click();
       await p.waitForFunction(() => document.querySelectorAll(".zv-slicica").length === 1, null, { timeout: 10000 });
-      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="povezava"] span')?.textContent === "Strani ni več", null, { timeout: 10000 });
+      await p.waitForFunction(() => document.querySelector('.zv-predmet[data-vrsta="povezava"] span')?.textContent === "Ni v tem zvezku", null, { timeout: 10000 });
       await znacke.first().locator("button").click();
-      await p.locator("#toast", { hasText: "Te strani ni več" }).waitFor({ timeout: 10000 });
+      await p.locator("#toast", { hasText: "Te strani ni v tem zvezku" }).waitFor({ timeout: 10000 });
       assert.equal(await tekoca(), 0);
       assert.deepEqual(napake, []);
     } finally {
@@ -1085,6 +1119,52 @@ test("Zvezek: Predloge strani (funkcija 25): Cornellovi zapiski, tedenski plan, 
       assert.equal(await p.locator(".zv-nova-stran input[name=predloga]").count(), 11);
       await posnetek(p, "54-predloge-telefon");
       await p.locator(".zv-nova-stran [data-zv-preklici]").click();
+      assert.deepEqual(napake, []);
+    } finally {
+      await ctx.close();
+    }
+  });
+});
+
+test("Zvezek: preklicana priprava PDF ne pospravi naslova in razreda naslednjega tiska (AUDIT-305)", opts, async () => {
+  await withServer([], async ({ base, signup }) => {
+    const a = await signup(A);
+    const { ctx, p, napake } = await odpri(base, a);
+    try {
+      await vZvezek(p);
+      const r = await p.evaluate(async () => {
+        const { natisni, pospraviTisk } = await import("/zvezek/tisk.js");
+        // prva priprava obvisi pri pretvorbi platna v sliko (toBlob), dokler je test ne spusti
+        const orig = HTMLCanvasElement.prototype.toBlob;
+        let spusti = null, prvi = true;
+        HTMLCanvasElement.prototype.toBlob = function (cb, ...x) {
+          if (!prvi) return orig.call(this, cb, ...x);
+          prvi = false;
+          spusti = () => orig.call(this, cb, ...x);
+        };
+        const ust = () => {
+          const d = document.createElement("div"), c = document.createElement("canvas");
+          c.width = c.height = 20;
+          d.append(c);
+          return d;
+        };
+        const st = (n, predmeti = []) => ({ id: n, predloga: "karo", poteze: [{ o: "pero", b: "modra", d: 1, pts: [[100, 100, 0.5], [200, 200, 0.5]] }], predmeti });
+        let ziv = true;
+        const prva = natisni([st(1, [{ id: "g", vrsta: "graf", x: 1, y: 1, w: 20, h: 20 }])], { naslov: "PRVI", ustvariPredmet: ust, aktivno: () => ziv, tiskaj: () => {} });
+        while (!spusti) await new Promise((k) => setTimeout(k, 20));
+        ziv = false;
+        pospraviTisk(); // zvezek zaprt med pripravo
+        await natisni([st(2), st(3)], { naslov: "DRUGI", tiskaj: () => {} });
+        const stanje = () => [document.title, document.body.classList.contains("zv-tiskam"), document.querySelectorAll(".zv-tisk-stran").length];
+        const pred = stanje();
+        spusti();
+        await prva;
+        await new Promise((k) => setTimeout(k, 100));
+        HTMLCanvasElement.prototype.toBlob = orig;
+        return { pred, po: stanje() };
+      });
+      assert.deepEqual(r.pred, ["DRUGI", true, 2]);
+      assert.deepEqual(r.po, ["DRUGI", true, 2], "konec prve priprave ne pospravi druge");
       assert.deepEqual(napake, []);
     } finally {
       await ctx.close();
