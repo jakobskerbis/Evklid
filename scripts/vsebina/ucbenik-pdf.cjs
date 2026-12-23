@@ -122,6 +122,30 @@ const READ_DOM = () => {
   };
 };
 
+// Obrobo napisov v skicah (paint-order: stroke) bi Chromium v PDF vdelal kot pisavo Type 3. Tik pred izdelavo jo zato
+// zamenja podlaga iste barve pod napisom (sicer se napisi zlijejo s krivuljami in črtami mreže). Rahlo prosojna, da na
+// ilustraciji ne zakrije slike. Tisk v brskalniku obdrži pravo obrobo.
+const PODLAGE_NAPISOV = () => {
+  for (const fig of document.querySelectorAll(".skica-lekcije")) {
+    for (const t of fig.shadowRoot?.querySelectorAll("svg text") || []) {
+      const s = getComputedStyle(t);
+      if (!s.paintOrder.startsWith("stroke") || s.stroke === "none") continue;
+      const barva = s.stroke;
+      const rob = parseFloat(s.strokeWidth) / 2 || 0;
+      t.style.stroke = "none";
+      const b = t.getBBox();
+      if (!b.width || s.visibility === "hidden") continue;
+      const p = document.createElementNS(t.namespaceURI, "rect");
+      // Okvir pisave je višji od znakov, zato navpično brez dodanega roba (da ne zakrije sosednjega napisa).
+      const mere = { x: b.x - rob, y: b.y + 1, width: b.width + 2 * rob, height: Math.max(0, b.height - 2), rx: 3, class: "podlaga" };
+      for (const [k, v] of Object.entries(mere)) p.setAttribute(k, v);
+      if (t.hasAttribute("transform")) p.setAttribute("transform", t.getAttribute("transform"));
+      p.style.cssText = `fill:${barva};fill-opacity:.85;stroke:none`;
+      t.before(p);
+    }
+  }
+};
+
 // Surov zapis v besedilu PDF, ki se ne bi smel videti: LaTeX, ograje blokov, pokvarjen znak.
 const RAW = /\\(?:frac|dfrac|sqrt|cdot|mathrm|text|left|right|begin|end|times|quad|,|;)|\$\$|\\\(|\\\[|@@MATH|^:::|�/m;
 
@@ -530,6 +554,7 @@ async function renderPdf(context, base, target, cfg) {
       }
     }, PAGE_H);
     const dom = await page.evaluate(READ_DOM);
+    await page.evaluate(PODLAGE_NAPISOV);
     let buf = await page.pdf(cfg.PDF_OPTIONS);
     // Lekcije, ki bi se končale z nekaj vrsticami na novi strani: bolj strnjeno preverjanje, nato znova.
     const sparse = await sparseEndings(buf, dom).catch(() => []);
@@ -696,5 +721,5 @@ async function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-module.exports = { PAGE_W, PAGE_H, mergePdfs, markAiPdf, hasAiMeta, checkMerged, sparseEndings, findSlivers, optimizePdf, checkPdf, renderPdf, startServer, servePdfFonts, READ_DOM };
+module.exports = { PAGE_W, PAGE_H, mergePdfs, markAiPdf, hasAiMeta, checkMerged, sparseEndings, findSlivers, optimizePdf, checkPdf, renderPdf, startServer, servePdfFonts, READ_DOM, PODLAGE_NAPISOV };
 if (require.main === module) main().catch((e) => (console.error(e), process.exit(1)));
