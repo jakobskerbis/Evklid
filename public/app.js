@@ -4082,7 +4082,7 @@ async function loadPath(key = state.pathKey) {
   const [p, , paths] = await Promise.all([
     api(`/api/students/${state.student.id}/path${q}`).then((x) => keepPath(x, sid, gen)),
     uni ? loadPrograms(api) : null,
-    pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list)),
+    pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list), () => []), // brez povezave: pot iz paketa vaj, brez izbire
   ]);
   pilotCard(); // član pilota: kartica preizkusa znanja nad treningom, v istem izrisu (zgoraj)
   const content = $("#path-content");

@@ -213,6 +213,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   const bodyHtml = () => `<p class="op-about">${icon("info")}<span>${esc(t(konec ? "pp.oursAboutDone" : "pp.oursAbout"))}</span></p>
       ${oznakeHtml(paper.labels, { ikona: icon, vrsta: "pola" })}
       ${paper.tools && !(paper.polas?.length && paper.polas.every((x) => x.tools)) ? `<p class="op-tools">${esc(paper.tools)}</p>` : ""}
+      ${paper.choose ? `<p class="op-tools">${esc(t("pi.choice"))}</p>` : ""}
       ${paper.tasks.map((tk, i) => `${r.headings(tk, paper.tasks[i - 1])}${r.task(tk, i, tk.parts.map((p) => partHtml(tk, p)).join(""))}`).join("")}
       ${endHtml()}`;
   el.innerHTML = `<header class="pv-bar">

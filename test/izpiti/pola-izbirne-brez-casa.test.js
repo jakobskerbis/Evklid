@@ -93,5 +93,19 @@ test("AUDIT-310: pri poli brez časa šteje le dovoljeno število izbirnih nalog
   for (const p of b[0].parts) await page.click(`[data-op="${partKey(b[0], p)}"] [data-sim-pt="${p.points}"]`);
   assert.equal(await vsota(), tocke(b[1]) + tocke(b[2]));
   assert.deepEqual(await nestete(), []);
+  // Pola z izbiro pove, da se neizbrane naloge ne ocenjujejo (ročna 0 zasede mesto); pola brez izbire tega nima.
+  const navodilo = () => page.evaluate(() => /Neizbranih nalog ne oceni\./.test(document.querySelector(".op-body").textContent));
+  assert.equal(await navodilo(), true);
+  await odpri(loadOurPaper([...ourPaperIds().keys()].find((id) => !loadOurPaper(id).choose)), {});
+  assert.equal(await navodilo(), false);
+
+  // Napačen samodejno ocenjen odgovor je ocenjen z 0, kot na čas: šteje ročno ocenjena B7, B6 je označena kot nešteta.
+  const bio = loadOurPaper("MATURA-BIO-2025-spomladanski");
+  const [b6, b7] = bio.tasks.filter((tk) => tk.pola === 2 && tk.section === "B");
+  const del = b6.parts.find((p) => p.format === "choice" && p.correct?.length === 1);
+  const napacen = del.choices.findIndex((_, i) => !del.correct.includes(i));
+  await odpri(bio, { ...vse(bio, [b7]), _izb: { [partKey(b6, del)]: [napacen] }, _konec: true });
+  assert.equal(await vsota(), tocke(b7));
+  assert.deepEqual(await nestete(), ["Te izbirne naloge ne štejejo: B6."]);
   assert.deepEqual(napake, []);
 });
