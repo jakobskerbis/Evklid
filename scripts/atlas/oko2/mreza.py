@@ -316,6 +316,18 @@ def _dopolni(ost, obr, F, P, g, X):
     return np.array(F, np.int64), np.array(P), np.array(g)
 
 
+def _trak(seg, Y):
+    """Zanka (robova loka in kratka konca na rezu) → trak trikotnikov med lokoma; rob traku so natanko robovi seg."""
+    L = max(zanke(seg), key=len); O = zunaj(Y[L]); ph = np.unwrap(np.arctan2(Y[L, 1], Y[L, 0])); n = len(L); sr = np.abs(O + 0.36) + 1e-6 * np.arange(n); konca = []
+    x = Y[L, 0]
+    for m in (x < 0, x > 0): konca.append(int(np.flatnonzero(m)[np.argmin(sr[m])]))
+    i, j = sorted(konca); A = list(L[i : j + 1]); B = [*L[j:], *L[: i + 1]][::-1]; kot_ = lambda v: np.arctan2(np.abs(Y[v] @ N_REZ - D_REZ), Y[v][0]); smer = 1 if kot_(A[-1]) > kot_(A[0]) else -1; F = []; a = b = 0
+    while a < len(A) - 1 or b < len(B) - 1:
+        if b == len(B) - 1 or (a < len(A) - 1 and smer * kot_(A[a + 1]) <= smer * kot_(B[b + 1])): F.append([A[a], A[a + 1], B[b]]); a += 1
+        else: F.append([A[a], B[b + 1], B[b]]); b += 1
+    return np.array([t for t in F if len(set(t)) == 3], np.int64)
+
+
 def podloge(telo, rez, korak):
     """Ploskve, ki jih pokrije drug del, da je vsak del cel tudi sam (skupina »Ovojnice zrkla« skrije mišice): beločnica pod
     narastišči in živec pod kitnim obročem (»podloga«) ter stik roženice z beločnico (»stik«, neprozoren rob za prozorno
@@ -331,8 +343,10 @@ def podloge(telo, rez, korak):
             if not len(E): print("  podloga", ime, "prazna"); continue
             u, i = np.unique(E, return_inverse=True); i = i.reshape(-1, 2); st = np.bincount(i[:, 0], minlength=len(u)) - np.bincount(i[:, 1], minlength=len(u)); print("  podloga", ime, "pokrov" if h else "spodaj", len(E), "nesklenjeno", int(np.abs(st).sum()), end="")
             Y = X[u]; ovij = (lambda Q: np.c_[np.where(Q[:, 0] / 2.2 * predznak < -0.5, Q[:, 0] + predznak * 2.2 * 2 * np.pi, Q[:, 0]), Q[:, 1]]) if ime == "vidni-zivec" else (lambda Q: Q); naprej2 = lambda Z, f=naprej, o_=ovij: o_(f(Z))
-            if ime == "stik": q_ = 7.0 + 2.0 * zunaj(Y); Q2 = e(Y[:, :2]) * q_[:, None]  # polarno: zunanji rob na polmeru 7, notranji 5,6 (lok, ne črta: brez trikotnikov čez zenico)
-            else: Q2 = naprej2(Y)
+            if ime == "stik":  # trak med zunanjim in notranjim robom roženice, oglišča obeh robov po vrsti (kot okoli osi)
+                Fp = _trak(i, Y); P = Y; t = "stik-p" if h else "stik"; print("   trak", len(Fp), "robov brez para", len(_neto(np.r_[Fp[:, [0, 1]], Fp[:, [1, 2]], Fp[:, [2, 0]]]) - _neto(i)))
+                izh.append(dict(vrsta="podloga", V=P, F=Fp, N=normale(P, Fp), del_=np.full(len(Fp), "belocnica", object), tk=np.full(len(Fp), t, object))); continue
+            Q2 = naprej2(Y)
             a, b = baza(); Y2 = np.outer(Q2[:, 0], a) + np.outer(Q2[:, 1], b) + N_REZ * D_REZ; Vp, Fp = pokrov(Y2, i, kor); q = np.c_[Vp @ a, Vp @ b]
             from scipy.spatial import cKDTree
             dd, jj = cKDTree(Q2).query(q); na = dd < 1e-9; P = np.empty((len(q), 3)); P[na] = Y[jj[na]]
@@ -346,9 +360,9 @@ def podloge(telo, rez, korak):
                 R2 = np.sort(np.r_[Fp[:, [0, 1]], Fp[:, [1, 2]], Fp[:, [2, 0]]], 1); r_, st_ = np.unique(R2, axis=0, return_counts=True); r_ = r_[(st_ == 2) & (np.linalg.norm(P[r_[:, 0]] - P[r_[:, 1]], axis=1) > korak)]
                 if nazaj is None or not len(r_): break
                 m0 = len(P); P, Fp = razpolovi(P, Fp, r_[:, 0].astype(np.int64) * m0 + r_[:, 1]); P[m0:] = nazaj(naprej2(P[m0:]))
-            t = ("stik" if ime == "stik" else "podloga") + ("-p" if h else ""); Nn = normale(P, Fp)
+            t = "podloga" + ("-p" if h else ""); Nn = normale(P, Fp)
             if ime == "belocnica": Nn = grad(zunaj, P)
-            izh.append(dict(vrsta="podloga", V=P, F=Fp, N=Nn, del_=np.full(len(Fp), "belocnica" if ime == "stik" else ime, object), tk=np.full(len(Fp), t, object)))
+            izh.append(dict(vrsta="podloga", V=P, F=Fp, N=Nn, del_=np.full(len(Fp), ime, object), tk=np.full(len(Fp), t, object)))
     return izh
 
 

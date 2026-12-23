@@ -10,7 +10,7 @@ import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "/vendor/three/examples/jsm/utils/BufferGeometryUtils.js";
 import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
-import { prostorOrgana, brezPregrad } from "./organ-prostor.js";
+import { prostorOrgana, brezPregrad, zarekPoBlokih } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
@@ -1410,7 +1410,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       proxy.matrixWorld.copy(this.matrixWorld);
       const tmp = [], rav = this.material.clippingPlanes || [];
       proxy.material = tk.naRezu && this.material.side !== THREE.DoubleSide && !rav.length ? proxySpredaj : proxyMat; // prava mreža (naRezu): enostranske ploskve od zadaj ne vidiš, zato je tap ne izbere; groba ima luknje, zato obe strani
-      THREE.Mesh.prototype.raycast.call(proxy, rc, tmp);
+      (tk.naRezu ? zarekPoBlokih : THREE.Mesh.prototype.raycast).call(proxy, rc, tmp, THREE.Mesh.prototype.raycast);
       for (const h of tmp) {
         if (rav.length) {
           const zunaj = rav.map((p) => p.distanceToPoint(h.point) < 0);

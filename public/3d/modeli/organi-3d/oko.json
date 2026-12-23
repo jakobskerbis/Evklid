@@ -230,13 +230,16 @@
   },
   "rez-steklovina": {
    "barva": "#dcecf2",
-   "lak": 0.35,
+   "lak": 0.03,
    "lakHrap": 1.2,
+   "zrcalo": true,
    "prosojnost": 0.145,
-   "ucnaProsojnost": 0.34,
+   "ucnaProsojnost": 0.58,
    "fresnel": 0.45,
-   "spekular": 0.3,
-   "sijaj": 0,
+   "spekular": 0.05,
+   "sijaj": 0.55,
+   "sijajBarva": "#cfeaf6",
+   "sijajHrap": 1.0,
    "rob": 0,
    "aoPbr": 0,
    "aoTekstura": 0,
@@ -752,7 +755,7 @@
    "pogled": [
     0.62,
     1.0,
-    0.17
+    0.12
    ],
    "tocke": [
     "rozenica",
@@ -780,19 +783,13 @@
     "steklovina-p",
     "vlakna-p"
    ],
-   "tkiva": {
-    "roženica-n": {
-     "barva": "#d8e8f0",
-     "prosojnost": 0.12
-    }
-   },
    "okvir": {
     "sredisce": [
      -0.001,
      0.0,
      -0.0035
     ],
-    "polmer": 0.95,
+    "polmer": 0.85,
     "polmerTelefon": 1.02
    }
   }
@@ -824,7 +821,7 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 229563,
+  "racunalnik": 229561,
   "telefon": 67277
  },
  "luci": [
