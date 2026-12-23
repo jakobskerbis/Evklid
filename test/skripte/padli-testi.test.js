@@ -71,6 +71,15 @@ test("AUDIT-307: nestabilen test iz pomožne datoteke se ponovi in uspe (komenta
   assert.notEqual(trajno.status, 0, trajno.izpis);
 });
 
+test("AUDIT-307: test iz pomožne datoteke, ki je v ponovitvi preskočen, ni potrjen (pregled #1641)", { skip }, () => {
+  const r = pozeni(testiKorak(), {
+    "test/pomoc/p.js": `module.exports = () => test("p", (t) => { if (fs.existsSync(__filename + ".ze")) return t.skip(); fs.writeFileSync(__filename + ".ze", ""); throw new Error("prvič"); });`,
+    "test/a.test.js": `require("./pomoc/p.js")();`,
+  });
+  assert.notEqual(r.status, 0, r.izpis);
+  assert.match(r.izpis, /v ponovitvi niso izvedli in uspeli: p/);
+});
+
 test("AUDIT-307: nočni datumi primerjajo teste, ne le datotek (komentar 7891996543)", { skip }, () => {
   const skripta = korak("datumi-nocni.yml", "Testi z navideznim datumom")
     .replace(/^LIB=.*$/m, "LIB=x")
@@ -88,6 +97,16 @@ test("AUDIT-307: nočni datumi primerjajo teste, ne le datotek (komentar 7891996
   const nedatumska = tek({ "test/a.test.js": "trajni();" });
   assert.equal(nedatumska.status, 0, nedatumska.izpis);
   assert.equal(nedatumska.povzetek, "");
+  // datumska napaka zunaj testov ob trajnem padcu v isti datoteki (pregled #1641)
+  for (const koda of [`throw new Error("vrh");`, "process.exit(1);", `require("node:test").after(() => { throw new Error("kljuka"); });`]) {
+    const zunaj = tek({ "test/a.test.js": `trajni(); if (process.env.NAVIDEZNO) { ${koda} }` });
+    assert.equal(zunaj.status, 1, koda + zunaj.izpis);
+    assert.match(zunaj.povzetek, /test\/a\.test\.js \(napaka zunaj testov\)/, koda);
+  }
+  for (const koda of [`throw new Error("vrh");`, `process.kill(process.pid, "SIGKILL");`]) {
+    const vedno = tek({ "test/a.test.js": `trajni(); ${koda}` });
+    assert.equal(vedno.status, 0, koda + vedno.izpis);
+  }
   assert.equal(tek({ "test/a.test.js": "prehodni();" }).status, 0);
   assert.equal(tek(POMOZNA("prehodni")).status, 0);
 });

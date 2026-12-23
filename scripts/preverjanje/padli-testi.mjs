@@ -22,7 +22,10 @@ import { isMainThread } from "node:worker_threads";
 // Predložek v procesu testne datoteke (NODE_TEST_CONTEXT nastavi node --test); delovne niti imajo isti argv, zato ne.
 if (isMainThread && process.env.NODE_TEST_CONTEXT && process.env.PADLI_ZAPIS) {
   const zapis = path.resolve(process.env.PADLI_ZAPIS);
-  process.on("exit", (koda) => fs.appendFileSync(zapis, JSON.stringify({ datoteka: path.resolve(process.argv[1] || ""), koda }) + "\n"));
+  const zapisi = (z) => fs.appendFileSync(zapis, JSON.stringify({ datoteka: path.resolve(process.argv[1] || ""), ...z }) + "\n");
+  process.on("exit", (koda) => zapisi({ koda }));
+  // Napaka zunaj testov (npr. na vrhu datoteke) nima svoje vrstice v poročilu, kadar v isti datoteki pade še kak test.
+  process.on("uncaughtExceptionMonitor", () => zapisi({ napaka: true }));
 }
 
 export default async function* porocevalec(vir) {
@@ -30,7 +33,7 @@ export default async function* porocevalec(vir) {
     const todo = d.todo !== undefined && d.todo !== false;
     if (type === "test:summary") {
       if (!d.file) yield JSON.stringify({ konec: true }) + "\n";
-    } else if ((type === "test:fail" && !todo) || type === "test:pass") {
+    } else if ((type === "test:fail" && !todo) || (type === "test:pass" && (d.skip === undefined || d.skip === false))) {
       yield JSON.stringify({ izid: type === "test:fail" ? "padec" : "uspeh", ime: d.name, datoteka: d.file, vrstica: d.line, stolpec: d.column }) + "\n";
     }
   }
@@ -38,18 +41,23 @@ export default async function* porocevalec(vir) {
 
 const vrstice = (b) => b.split("\n").filter(Boolean).map((v) => JSON.parse(v));
 
-/** Izid enega teka: { datoteke: padle testne datoteke, padci: Map ključ → število, uspehi: enako }. */
+/** Izid enega teka: { datoteke: padle testne datoteke, padci: Map ključ → število, uspehi: enako, cele: Map datoteka → napake zunaj testov }. */
 export function preberi(porocilo, izhodi, datoteke) {
   const seznam = new Map(datoteke.map((f) => [path.resolve(f), f]));
-  const padle = new Set(), padci = new Map(), uspehi = new Map();
-  for (const z of vrstice(izhodi)) if (z.koda && seznam.has(z.datoteka)) padle.add(seznam.get(z.datoteka));
+  const padle = new Set(), padci = new Map(), uspehi = new Map(), cele = new Map();
+  const zunajTestov = (f) => cele.set(f, (cele.get(f) || 0) + 1);
+  for (const z of vrstice(izhodi)) {
+    const f = seznam.get(z.datoteka);
+    if (f && z.koda) padle.add(f);
+    if (f && z.napaka) zunajTestov(f);
+  }
   let konec = false;
   for (const z of vrstice(porocilo)) {
     if (z.konec) { konec = true; continue; }
     // padec cele datoteke (nalaganje, izhod procesa, časovna meja, kljuka): ime je pot datoteke
     const cela = seznam.get(path.resolve(z.ime));
     if (cela) {
-      if (z.izid === "padec") padle.add(cela);
+      if (z.izid === "padec") { padle.add(cela); zunajTestov(cela); }
       continue;
     }
     if (z.izid === "padec" && seznam.has(z.datoteka)) padle.add(seznam.get(z.datoteka));
@@ -58,7 +66,7 @@ export function preberi(porocilo, izhodi, datoteke) {
     m.set(k, (m.get(k) || 0) + 1);
   }
   if (!konec) throw new Error("poročilo ni popolno (tek se ni končal)");
-  return { datoteke: [...padle].sort(), padci, uspehi };
+  return { datoteke: [...padle].sort(), padci, uspehi, cele };
 }
 
 /** Testi iz pomožnih datotek, ki so padli v prvem teku in v ponovitvi niso (dovoljkrat) uspeli. */
@@ -77,13 +85,16 @@ export function datumske(navidezni, pravi, datoteke) {
     const [datoteka, , , ime] = JSON.parse(k);
     out.push(`${path.relative(process.cwd(), datoteka)} (${ime})`);
   }
+  for (const [f, n] of navidezni.cele) if (n > (pravi.cele.get(f) || 0) && !out.includes(f)) out.push(`${f} (napaka zunaj testov)`);
   return out;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   try {
     const [ukaz, ...args] = process.argv.slice(2);
-    const beri = (p, datoteke) => preberi(fs.readFileSync(p, "utf8"), fs.readFileSync(`${p}.izhodi`, "utf8"), datoteke);
+    // datoteke z izhodnimi kodami ni, če so vsi procesi umrli s signalom; padce ima takrat poročilo
+    const izhodi = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : "");
+    const beri = (p, datoteke) => preberi(fs.readFileSync(p, "utf8"), izhodi(`${p}.izhodi`), datoteke);
     if (ukaz === "datoteke") {
       const [p, ...datoteke] = args;
       for (const f of beri(p, datoteke).datoteke) console.log(f);
