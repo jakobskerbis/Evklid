@@ -4408,6 +4408,7 @@
   "sc.tt.tableHint": "A táblázat minden sorát külön sorba írd, a számokat szóközzel válaszd el.",
   "sc.tt.levelHint": "Megbízhatósági szint százalékban, pl. 95.",
   "sc.tt.bad": "Ellenőrizd a bevitelt: hiányzik egy szám, vagy egy érték nem lehetséges.",
+  "sc.tt.expSum": "A várt gyakoriságok összege ({exp}) nem egyenlő a megfigyeltekével ({obs}). A próba csak egyenlő összegeknél érvényes: ellenőrizd a bevitelt.",
   "sc.tt.estimate": "Becslés",
   "sc.tt.margin": "Hibahatár",
   "sc.tt.ciSay": "{l} % megbízhatósággal a valódi érték ebben az intervallumban van.",

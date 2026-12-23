@@ -44,7 +44,9 @@ export function stats(values) {
   const sorted = [...xs].sort((a, b) => a - b);
   const sum = xs.reduce((s, v) => s + v, 0);
   const mean = sum / n;
-  const ss = xs.reduce((s, v) => s + (v - mean) ** 2, 0);
+  // odkloni glede na prvi podatek (natančna razlika), ne glede na zaokroženo povprečje: 4,5·10¹⁵ in +1 (AUDIT-301)
+  const md = xs.reduce((s, v) => s + (v - xs[0]), 0) / n;
+  const ss = xs.reduce((s, v) => s + (v - xs[0] - md) ** 2, 0);
   const counts = new Map();
   for (const v of xs) counts.set(v, (counts.get(v) || 0) + 1);
   const top = Math.max(...counts.values());
@@ -1195,8 +1197,10 @@ function hqrEigen(A0) {
   return out.every(([u, v]) => Number.isFinite(u) && Number.isFinite(v)) ? out : null;
 }
 
-const clean = (v) => (Math.abs(v) < 1e-12 ? 0 : Math.abs(v - Math.round(v)) < 1e-10 ? Math.round(v) : v);
-const cleanM = (M) => M.map((r) => r.map(clean));
+// zaokroževanje šuma: pod 10⁻¹² merila (velikosti, iz katere je vrednost nastala) → 0, blizu neničelnega celega → celo.
+// Merilo je relativno: det(10⁻⁷·I) = 10⁻¹⁴ ni 0, (10¹³·I)⁻¹ = 10⁻¹³·I ni 0 (AUDIT-301; prej absolutni prag 10⁻¹²).
+const clean = (v, s = 1) => (Math.abs(v) < 1e-12 * s ? 0 : Math.round(v) !== 0 && Math.abs(v - Math.round(v)) < 1e-10 ? Math.round(v) : v);
+const maxAbs = (A) => Math.max(0, ...A.flat().map(Math.abs));
 
 export const M = {
   /** Sled (vsota diagonale). */
@@ -1214,19 +1218,20 @@ export const M = {
       const AMk = A.map((r) => Mk[0].map((_, j) => r.reduce((s, v, m) => s + v * Mk[m][j], 0)));
       c.push(-AMk.reduce((s, r, i) => s + r[i], 0) / k);
     }
-    return c.map(clean);
+    const m = n * maxAbs(A); // c_k ~ mᵏ
+    return c.map((v, k) => clean(v, m ** k));
   },
   /** Lastne vrednosti (ničle karakterističnega polinoma, računane s QR), [re, im] urejene po realnem delu. */
   eigen(A) {
     if (A.length !== A[0].length || A.length > 10) return null;
     const ev = hqrEigen(A) ?? polyRoots(M.charPoly(A));
     return ev
-      .map(([re, im]) => [clean(re), Math.abs(im) < 1e-9 * Math.max(1, Math.abs(re)) ? 0 : clean(im)])
+      .map(([re, im]) => [clean(re, maxAbs(A)), Math.abs(im) < 1e-9 * Math.max(Math.abs(re), maxAbs(A)) ? 0 : clean(im, maxAbs(A))])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   },
   add: (A, B) => (A.length === B.length && A[0].length === B[0].length ? A.map((r, i) => r.map((v, j) => v + B[i][j])) : null),
   sub: (A, B) => (A.length === B.length && A[0].length === B[0].length ? A.map((r, i) => r.map((v, j) => v - B[i][j])) : null),
-  mul: (A, B) => (A[0].length === B.length ? cleanM(A.map((r) => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)))) : null),
+  mul: (A, B) => (A[0].length === B.length ? A.map((r) => B[0].map((_, j) => clean(r.reduce((s, v, k) => s + v * B[k][j], 0), r.reduce((s, v, k) => s + Math.abs(v * B[k][j]), 0)))) : null),
   scale: (A, k) => A.map((r) => r.map((v) => v * k)),
   /** Enotska matrika I_n (enice na diagonali). */
   identity: (n) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))),
@@ -1249,11 +1254,12 @@ export const M = {
     const n = A.length;
     if (n !== A[0].length) return null;
     const a = A.map((r) => [...r]);
+    const hadamard = A.reduce((s, r) => s * Math.hypot(...r), 1); // |det| ≤ Π normi vrstic: merilo za šum
     let d = 1;
     for (let i = 0; i < n; i++) {
       let p = i;
       for (let r = i + 1; r < n; r++) if (Math.abs(a[r][i]) > Math.abs(a[p][i])) p = r;
-      if (Math.abs(a[p][i]) < 1e-14) return 0;
+      if (!(Math.abs(a[p][i]) > 1e-14 * Math.max(...A.map((r) => Math.abs(r[i]))))) return 0;
       if (p !== i) {
         [a[p], a[i]] = [a[i], a[p]];
         d = -d;
@@ -1264,7 +1270,7 @@ export const M = {
         for (let c = i; c < n; c++) a[r][c] -= f * a[i][c];
       }
     }
-    return clean(d);
+    return clean(d, hadamard);
   },
   /** Reducirana stopničasta oblika (Gauss–Jordan) in rang. */
   rref(A) {
@@ -1273,10 +1279,13 @@ export const M = {
     const cols = a[0].length;
     let lead = 0;
     let rank = 0;
+    // pragovi relativno na stolpec izvirnika: sistem s koeficienti 10⁻¹³ ni »neskončno rešitev« (AUDIT-301)
+    const stolpec = Array.from({ length: cols }, (_, j) => Math.max(...A.map((r) => Math.abs(r[j]))));
+    const piv = [];
     for (let r = 0; r < rows && lead < cols; r++, lead++) {
       let p = r;
       for (let i = r + 1; i < rows; i++) if (Math.abs(a[i][lead]) > Math.abs(a[p][lead])) p = i;
-      if (Math.abs(a[p][lead]) < 1e-12) {
+      if (!(Math.abs(a[p][lead]) > 1e-12 * stolpec[lead])) {
         r--;
         continue;
       }
@@ -1288,9 +1297,12 @@ export const M = {
         const f = a[i][lead];
         a[i] = a[i].map((v, j) => v - f * a[r][j]);
       }
+      piv.push(lead);
       rank++;
     }
-    return { R: cleanM(a), rank };
+    // stolpec j v R je ~ (stolpec j izvirnika)/(velikost pivotov): merilo za šum po stolpcih
+    const ps = Math.max(0, ...piv.map((j) => stolpec[j])) || 1;
+    return { R: a.map((row) => row.map((v, j) => clean(v, stolpec[j] / ps))), rank };
   },
   inverse(A) {
     const n = A.length;
@@ -1298,7 +1310,7 @@ export const M = {
     const aug = A.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
     const { R, rank } = M.rref(aug);
     if (rank < n || R.slice(0, n).some((r, i) => Math.abs(r[i] - 1) > 1e-9)) return null;
-    return cleanM(R.map((r) => r.slice(n)));
+    return R.map((r) => r.slice(n)); // R je že očiščen po stolpcih (merilo 1/A)
   },
   /** Reši A·x = b (b je stolpec ali seznam). Vrne { x } ali { none } ali { many }. */
   solve(A, b) {
@@ -1308,7 +1320,7 @@ export const M = {
     const rankA = M.rref(A).rank;
     if (rankA < rank) return { none: true };
     if (rankA < n) return { many: true, R };
-    return { x: R.slice(0, n).map((r) => clean(r[n])) };
+    return { x: R.slice(0, n).map((r) => r[n]) }; // R je že očiščen po stolpcih
   },
 };
 
