@@ -79,7 +79,7 @@ test("eno zaprto telo: v nobenem pogledu ni odprtega roba ali luknje (računalni
 
 test("mere na mreži: roženica 0,55 mm, stena zadaj, dolžina zrkla, papila 3 mm nazalno od zadnjega pola", async () => {
   const deli = await beri("oko.glb");
-  const os = (t, r = 0.45) => tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === t).filter(([x, y]) => Math.hypot(x, y) < r);
+  const os = (t, r = 0.45) => tocke(deli, (d) => d.tkivo.replace(/(-n)?(-p)?$/, "") === t).filter(([x, y]) => Math.hypot(x, y) < r);
   const roz = os("roženica").map((p) => p[2]).filter((z) => z > 9);
   const vrh = Math.max(...roz), zadaj = Math.max(...roz.filter((z) => z < vrh - 0.2));
   assert.ok(vrh - zadaj > 0.45 && vrh - zadaj < 0.65, `osrednja debelina roženice ${(vrh - zadaj).toFixed(2)} mm`);
@@ -111,6 +111,56 @@ test("mere na mreži: narastišča premih mišic po Tillauxovi spirali (MR 5,5 <
   };
   for (const [k, cilj] of Object.entries({ MR: 5.5, IR: 6.5, LR: 6.9, SR: 7.7 })) assert.ok(Math.abs(m[k] - cilj) < 1.0, `${k}: ${m[k].toFixed(1)} mm (cilj ${cilj})`);
   assert.ok(m.MR < m.IR && m.IR < m.SR && m.LR < m.SR, `spirala ${JSON.stringify(m)}`);
+});
+
+// Krog 2 (slepa ocena 23. 12.): oblike, ki jih je ocena pogrešala ali videla narobe, izmerjene na mreži.
+test("sprednji del: leča z zaobljenim ekvatorjem, vlakna se končajo na odrastkih in leči, limbus z dvema ukrivljenostma", async () => {
+  for (const f of ["oko.glb", "oko-telefon.glb"]) {
+    const deli = await beri(f), t = (x) => tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === x);
+    const L = t("leča"), r = (p) => Math.hypot(p[0], p[1]), R = Math.max(...L.map(r));
+    assert.ok(R > 4.4 && R < 4.75, `${f}: polmer leče ${R.toFixed(2)} mm`);
+    // zaobljen ekvator (polmer 0,8 mm): 0,1 mm pod največjim polmerom je rob širok ≈ 0,8 mm; oster rob dveh krogel ima ≈ 0,25 mm
+    const z = L.filter((p) => r(p) > R - 0.1).map((p) => p[2]), sir = Math.max(...z) - Math.min(...z);
+    assert.ok(sir > 0.5 && sir < 1.2, `${f}: širina ekvatorja leče ${sir.toFixed(2)} mm`);
+    // vlakna: krajišča bodisi ob leči (polmer < 4,65) bodisi na ciliarnih odrastkih (34–45° od osi, ne nad pars plana)
+    const zun = t("vlakna").filter((p) => r(p) > 5.0), kotv = zun.map(kot);
+    assert.ok(zun.length > 200, `${f}: sidra vlaken ${zun.length}`);
+    assert.ok(Math.max(...kotv) < 45, `${f}: vlakno sega do ${Math.max(...kotv).toFixed(1)}° (pars plana)`);
+  }
+  // zunanji obris: polmer ukrivljenosti roženice ≈ 7,8 mm in beločnice ≈ 12 mm (krog skozi točke po najmanjših kvadratih)
+  const deli = await beri("oko.glb"), krog = (P) => { // središče na osi: r² + z² = 2 c z + (R² − c²)
+    const x = P.map((p) => p[2]), y = P.map((p) => p[0] ** 2 + p[1] ** 2 + p[2] ** 2), n = P.length, mx = x.reduce((a, b) => a + b) / n, my = y.reduce((a, b) => a + b) / n;
+    const k = x.reduce((s, v, i) => s + (v - mx) * (y[i] - my), 0) / x.reduce((s, v) => s + (v - mx) ** 2, 0), c = k / 2; return { c, R: Math.sqrt(my - k * mx + c * c) };
+  };
+  const roz = krog(tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === "roženica").filter((p) => Math.hypot(p[0], p[1]) < 5));
+  assert.ok(Math.abs(roz.R - 7.8) < 0.3, `polmer roženice ${roz.R.toFixed(2)} mm`);
+  const bel = krog(tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === "beločnica").filter((p) => p[2] > 5 && p[2] < 9.3 && Math.hypot(...p) > 11.4));
+  assert.ok(bel.R > 11.3 && bel.R < 12.7, `polmer sprednje beločnice ${bel.R.toFixed(2)} mm`);
+  assert.ok(roz.c - bel.c > 3.5, `središči kupole in zrkla ${(roz.c - bel.c).toFixed(1)} mm narazen`);
+  // limbalni žleb: zunanja ploskev v limbusu pod gladkim nadaljevanjem beločnice in roženice
+  const limb = tocke(deli, (d) => ["beločnica", "roženica"].includes(d.tkivo.replace(/-p$/, ""))).filter((p) => Math.abs(Math.hypot(p[0], p[1]) - 5.85) < 0.12 && p[2] > 9.9);
+  const zleb = limb.map((p) => Math.min(Math.hypot(p[0], p[1], p[2] - roz.c) - roz.R, Math.hypot(p[0], p[1], p[2] - bel.c) - bel.R)).reduce((a, b) => a + b, 0) / limb.length;
+  assert.ok(limb.length > 20 && zleb < -0.02 && zleb > -0.4, `žleb v limbusu ${zleb.toFixed(2)} mm (${limb.length} točk)`);
+});
+
+test("poševna in stranska mišica: SO pod SR, narastišče za ekvatorjem zadaj lateralno; kita LR v rezu do 6,9 mm za limbusom", async () => {
+  const deli = await beri("oko.glb"), mis = tocke(deli, (d) => d.del === "misice" && d.tkivo.replace(/-p$/, "") === "mišica");
+  // SO: skrajni konec kite v smeri škripec → narastišče (zadnji 1,2 mm na beločnici, zgoraj lateralno)
+  const D = [20, -2.7, -13].map((x) => x / Math.hypot(20, 2.7, 13)), vz = (p) => p[0] * D[0] + p[1] * D[1] + p[2] * D[2];
+  const kand = mis.filter((p) => p[1] > 6.5 && p[0] > 0 && Math.hypot(...p) < 12.2 && p[2] < 2 && p[2] > -9.5 && p[0] > -p[2] * 0.2);
+  const skraj = Math.max(...kand.map(vz)), so = kand.filter((p) => vz(p) > skraj - 1.2);
+  const sr = [0, 1, 2].map((k) => so.reduce((s, p) => s + p[k], 0) / so.length), naj = Math.max(...so.map((p) => p[2]));
+  assert.ok(so.length > 10, `narastišče SO: ${so.length} točk`);
+  assert.ok(naj < 0 && sr[2] < -2.5, `narastišče SO za ekvatorjem (z = 0): najbolj spredaj ${naj.toFixed(1)}, sredina ${sr[2].toFixed(1)} mm`);
+  assert.ok(sr[0] > 2.5 && sr[1] > 7, `narastišče SO zgoraj lateralno: x ${sr[0].toFixed(1)}, y ${sr[1].toFixed(1)} mm`);
+  // SO pod SR: nad premico škripec–narastišče je na meridianu x = −2 najprej kita SO na beločnici, nad njo SR
+  const stolp = mis.filter((p) => Math.abs(p[0] + 2) < 0.8 && Math.abs(p[2] + 0.4) < 0.8 && p[1] > 10).map((p) => Math.hypot(...p));
+  assert.ok(Math.max(...stolp) > 12.6, `SR leži na kiti SO (${Math.max(...stolp).toFixed(2)} mm od središča)`);
+  // LR v rezni ploskvi: sprednji konec kite 6,9 mm za limbusom (po loku), mišica seže za ekvator
+  const lr = tocke(deli, (d) => d.del === "misice" && d.tkivo === "rez").filter((p) => p[0] > 5 && p[2] > -14);
+  const limbus = Math.max(...tocke(deli, (d) => d.tkivo.replace(/-p$/, "") === "roženica").filter((p) => Math.hypot(...p) > 11).map(kot));
+  const p = lr.reduce((a, b) => (kot(b) < kot(a) ? b : a)), mm = (((kot(p) - limbus) * Math.PI) / 180) * Math.hypot(...p);
+  assert.ok(Math.abs(mm - 6.9) < 1.0, `narastišče LR v rezu ${mm.toFixed(1)} mm za limbusom`);
 });
 
 test("vrh očnice: prerezan živec (krem jedro z ovojnico) in kitni obroč z izvori mišic, škripec je odprt obroč", async () => {

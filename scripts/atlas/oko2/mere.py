@@ -13,11 +13,14 @@ e = lambda v: np.asarray(v, float) / (np.linalg.norm(v, axis=-1, keepdims=True) 
 dot = lambda a, b: (a * b).sum(-1)
 
 # ---------------------------------------------------------------- zrklo
-EL = np.array([12.1, 11.8, 11.3])  # polosi zunanje beločnice: prečno 24,2, navpično 23,6 mm (Bekerman 2014)
+EL = np.array([11.95, 11.7, 11.2])  # polosi zunanje beločnice: prečno 23,9, navpično 23,4 mm (Bekerman 2014), zadaj 11,2
+SZ = 1.0545  # sprednja polovica je polnejša (polos 11,8 mm ≈ krogla polmera 12 mm), da se spredaj ne zoži v stožec
 R_ROZ, R_LIM = 7.8, 5.85  # sprednja ukrivljenost roženice, polmer limbusa (premer 11,7 mm)
-Z_LIM = EL[2] * np.sqrt(1 - (R_LIM / EL[:2].mean()) ** 2)
-ZC = Z_LIM - np.sqrt(R_ROZ**2 - R_LIM**2)  # središče sfere roženice; vrh roženice ZC + 7,8 ≈ 12,5 (os 23,8 mm)
-TH_LIM = np.degrees(np.arctan2(R_LIM, Z_LIM))  # ≈ 30,7°
+Z_LIM = EL[2] * SZ * np.sqrt(1 - (R_LIM / EL[:2].mean()) ** 2)
+ZC = Z_LIM - np.sqrt(R_ROZ**2 - R_LIM**2)  # središče sfere roženice; vrh roženice ZC + 7,8 ≈ 12,9 (os 24,2 mm)
+TH_LIM = np.degrees(np.arctan2(R_LIM, Z_LIM / SZ))  # ≈ 30,7° (kot v koordinatah plasti, gl. koti)
+TH_LIM_P = np.degrees(np.arctan2(R_LIM, Z_LIM))  # pravi kot limbusa od osi
+DZ = Z_LIM - 9.85  # leča, šarenica in sprednja meja steklovine so vezane na limbus
 
 # debeline plasti po kotu od sprednjega pola (stopinje); beločnica Vurgese 2012, žilnica/mrežnica OCT
 TH = np.array([0, 30.7, 32.5, 34.0, 35.5, 37.5, 40, 43, 47, 54, 62, 70, 80, 95, 125, 155, 180])
@@ -42,16 +45,18 @@ def smax(a, b, k): return -smin(-a, -b, k)
 
 
 def elipsoid(P):
-    k0 = np.linalg.norm(P / EL, axis=-1); k1 = np.linalg.norm(P / EL**2, axis=-1); return k0 * (k0 - 1) / (k1 + 1e-12)
+    P = np.asarray(P, float); L = np.where(P[..., 2:] > 0, EL * [1, 1, SZ], EL); k0 = np.linalg.norm(P / L, axis=-1); k1 = np.linalg.norm(P / L**2, axis=-1); return k0 * (k0 - 1) / (k1 + 1e-12)
 
 
 def zunaj(P):
-    """Zunanja ploskev zrkla: beločnica in roženica, mehko spojeni v limbusu."""
-    return smin(elipsoid(P), np.linalg.norm(P - [0, 0, ZC], axis=-1) - R_ROZ, 0.6)
+    """Zunanja ploskev zrkla: beločnica in bolj ukrivljena roženica, v limbusu plitev žleb (sulcus sclerae)."""
+    q = (np.hypot(P[..., 0], P[..., 1]) - R_LIM) ** 2 + (P[..., 2] - Z_LIM) ** 2
+    return smin(elipsoid(P), np.linalg.norm(P - [0, 0, ZC], axis=-1) - R_ROZ, 0.35) + 0.17 * np.exp(-q / 0.65**2)
 
 
 def koti(P):
-    th = np.degrees(np.arctan2(np.hypot(P[..., 0], P[..., 1]), P[..., 2])); ph = np.arctan2(P[..., 1], P[..., 0]); return th, ph
+    """Kot od sprednjega pola in smer; spredaj v koordinatah plasti (z / SZ), da debeline plasti sledijo polnejši beločnici."""
+    z = P[..., 2]; th = np.degrees(np.arctan2(np.hypot(P[..., 0], P[..., 1]), np.where(z > 0, z / SZ, z))); ph = np.arctan2(P[..., 1], P[..., 0]); return th, ph
 
 
 def kot_do(P, d):
@@ -60,7 +65,7 @@ def kot_do(P, d):
 
 def odrastki(th, ph):
     """Ciliarni odrastki: 72 radialnih gub pars plicata (višina do 0,95 mm)."""
-    H = np.interp(th, [35.2, 36.5, 38.5, 41, 43.5], [0, 0.55, 0.95, 0.5, 0])
+    H = np.interp(th, [36.6, 37.4, 39.0, 41, 43.5], [0, 0.55, 0.95, 0.5, 0])
     g = (0.5 + 0.5 * np.cos(72 * ph)) ** 2.4; g2 = 0.35 * (0.5 + 0.5 * np.cos(72 * ph + np.pi)) ** 6  # vmesne nižje gube
     return H * np.maximum(g, g2)
 
@@ -72,7 +77,7 @@ def plasti(P):
     af = kot_do(P, D_FOV) * 0.1955  # mm po ploskvi (≈ 11,2 mm polmer)
     tr = tr * (1 - 0.42 * np.exp(-(af / 0.55) ** 2)) + 0.05 * np.exp(-((af - 1.25) / 0.6) ** 2) * (th > 140)  # jamica in debelejši rob makule
     ap = kot_do(P, D_PAP) * 0.1955
-    cup = 0.38 * np.exp(-(ap / 0.36) ** 2)  # izkop papile (C/D ≈ 0,35)
+    cup = 0.09 * np.exp(-((ap - 0.66) / 0.2) ** 2) - 0.55 * np.exp(-(ap / 0.36) ** 4)  # rob papile rahlo dvignjen, osrednji izkop (C/D ≈ 0,4)
     return ts, tu, tr, ts + tu + tr + cup, th, ph, ap, af
 
 
@@ -82,19 +87,27 @@ def stena(P):
 
 
 # ---------------------------------------------------------------- šarenica, leča, steklovina
-Z_LECA = 9.1  # sprednji pol leče (globina sprednjega prekata 3,4 mm z roženico)
+Z_LECA = 9.1 + DZ  # sprednji pol leče (globina sprednjega prekata 3,4 mm z roženico)
 LECA_A = np.array([0, 0, Z_LECA - 10.0]); LECA_P = np.array([0, 0, Z_LECA - 4.0 + 6.0])  # R 10 in 6 mm, debelina 4 mm
 
 
+R_EKV = 0.8  # polmer zaobljenega ekvatorja leče
+_da = LECA_P[2] - LECA_A[2]; _xe = (_da**2 + (10 - R_EKV) ** 2 - (6 - R_EKV) ** 2) / (2 * _da)
+LECA_H = float(np.sqrt((10 - R_EKV) ** 2 - _xe**2)); LECA_ZE = float(LECA_A[2] + _xe)  # krog središč zaobljenega roba: polmer 3,75 mm → premer leče 9,1 mm
+
+
 def leca(P):
-    return smax(np.linalg.norm(P - LECA_A, axis=-1) - 10.0, np.linalg.norm(P - LECA_P, axis=-1) - 6.0, 0.7)
+    """Leča: krogelni kapici R 10 in 6 mm, ekvator zaobljen (polmer 0,8 mm) – natančna razdalja do zmanjšane leče minus polmer."""
+    r = np.hypot(P[..., 0], P[..., 1]); z = P[..., 2]; za, zp = z - LECA_A[2], z - LECA_P[2]; da, dp = np.hypot(r, za), np.hypot(r, zp); d = np.maximum(da - 10, dp - 6)
+    pa = (za > 0) & (r * (10 - R_EKV) <= LECA_H * da); pp = (zp < 0) & (r * (6 - R_EKV) <= LECA_H * dp); zun = d > -R_EKV
+    return np.where(zun & ~((pa & (da - 10 >= dp - 6)) | (pp & (dp - 6 > da - 10))), np.hypot(r - LECA_H, z - LECA_ZE) - R_EKV, d)
 
 
 def leca_spredaj(r): return LECA_A[2] + np.sqrt(np.maximum(100 - r * r, 0))
 
 
 _IR = np.array([1.75, 2.5, 3.2, 4.0, 5.0, 5.9, 6.6])
-_IZ = CubicSpline(_IR, [leca_spredaj(1.75) + 0.06, leca_spredaj(2.5) + 0.075, leca_spredaj(3.2) + 0.12, leca_spredaj(4.0) + 0.25, 8.32, 8.12, 8.0], bc_type="natural")
+_IZ = CubicSpline(_IR, [leca_spredaj(1.75) + 0.06, leca_spredaj(2.5) + 0.075, leca_spredaj(3.2) + 0.12, leca_spredaj(4.0) + 0.25, 8.32 + DZ, 8.12 + DZ, 8.0 + DZ], bc_type="natural")
 _IH = PchipInterpolator([1.75, 2.0, 2.4, 3.2, 4.2, 5.2, 5.9, 6.6], [0.36, 0.42, 0.5, 0.6, 0.48, 0.4, 0.32, 0.32])
 
 
@@ -107,7 +120,7 @@ def sarenica(P):
 def steklovina(P, O=None, T=None):
     if O is None: _, O, T = stena(P)
     r = np.hypot(P[..., 0], P[..., 1])
-    return smax(smax(O + T, -(leca(P) - 0.08), 0.3), P[..., 2] - 6.95 + 0.25 * np.clip((r - 4.0) / 4, 0, 1) ** 2, 0.5)
+    return smax(smax(O + T, -(leca(P) - 0.08), 0.3), P[..., 2] - 6.95 - DZ + 0.25 * np.clip((r - 4.0) / 4, 0, 1) ** 2, 0.5)
 
 
 # ---------------------------------------------------------------- ravnina prereza: skozi vrh roženice, papilo in foveo (vodoravni prerez)
@@ -159,7 +172,7 @@ def r_zivca(s):
 
 def zivec(P):
     s, rho, _, i = zivec_koord(P); zun, _, _ = r_zivca(s); d = rho - zun
-    d = np.maximum(d, -(s + 1.3))  # začne se v steni zrkla (pokrito z njo)
+    d = np.maximum(d, -(s + 0.35))  # začne se v steni zrkla (pokrito z njo)
     return d.reshape(np.shape(P)[:-1])
 
 
@@ -186,7 +199,7 @@ def meridian(m, th):
 
 def narastisce(m, mm):
     """Točka na zunanji ploskvi mm za limbusom vzdolž meridiana m (po ločni dolžini)."""
-    th = np.linspace(TH_LIM, 110, 1200); P = meridian(m, th); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    th = np.linspace(TH_LIM_P, 110, 1200); P = meridian(m, th); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     return P[np.searchsorted(s, mm)], th[np.searchsorted(s, mm)]
 
 
@@ -209,15 +222,15 @@ class Misica:
     def __init__(self, ime, P, a, b, n_prosto, s_kita, konec=None, ovire=None, rez_zacetek=True):
         self.ime = ime; P = np.asarray(P, float); self.konec = konec  # konec: (nagib, ukrivljenost) narastišča
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = s[-1]; t = np.arange(0, L + 1e-9, 0.08)
-        P = np.stack([np.interp(t, s, P[:, c]) for c in range(3)], 1); self.a = a(t / L); self.b = b(t / L)
+        P = np.stack([np.interp(t, s, P[:, c]) for c in range(3)], 1); self.a = g1(a(t / L), 6, mode="nearest"); self.b = g1(b(t / L), 14, mode="nearest"); self.kita_mm = s_kita
         fix = np.zeros(len(t), bool); fix[:3] = True; fix[-2:] = True
         for it in range(40):  # oblikuj okoli zrkla: trak leži na beločnici (in na drugih mišicah, kjer gre pod njimi)
             O = zunaj(P) if ovire is None else np.minimum(zunaj(P), ovire(P)); cilj = self.b + np.where(t > L - 1.5, 0.0, 0.05)
             pr = np.clip(cilj - O, 0, None); pr[fix] = 0; P = P + grad(zunaj if ovire is None else (lambda X: np.minimum(zunaj(X), ovire(X))), P) * pr[:, None] * 0.9
             if it % 4 == 3: Q = g1(P, 5.0, axis=0, mode="nearest"); P[~fix] = Q[~fix]
-        # kita: iz lege na beločnici se pogrezne vanjo (sredina na ploskvi, na narastišču 0,03 mm pod njo) – brez stopnice in roba
-        O = zunaj(P); dk = min(s_kita, 6.5); lk = L - dk; w1 = np.clip((t - lk) / (dk * 0.5), 0, 1) * np.clip((1.6 - O) / 1.2, 0, 1); w1 = w1 * w1 * (3 - 2 * w1)
-        w2 = np.clip((t - (L - 1.4)) / 1.4, 0, 1) ** 1.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.03); P = P + np.where(t > lk, w1 * (cilj - O), 0)[:, None] * grad(zunaj, P)
+        # kita: iz lege na beločnici se pogrezne vanjo (sredina na ploskvi, konec 0,25 mm pod njo; kita izgine v beločnico ≈ 0,8 mm pred koncem poti) – brez stopnice in roba
+        O = zunaj(P); dk = min(s_kita, 4.5); lk = L - dk; w1 = np.clip((t - lk) / (dk * 0.5), 0, 1) * np.clip((1.6 - O) / 1.2, 0, 1); w1 = w1 * w1 * (3 - 2 * w1)
+        w2 = np.clip((t - (L - 2.6)) / 2.6, 0, 1) ** 2.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.25); P = P + np.where(t > lk, w1 * (cilj - O), 0)[:, None] * grad(zunaj, P)
         if ovire is not None:  # čez kito poševne: gladek dvig pravokotno na beločnico (ne po gradientu druge kite, ta bi trak prepognil)
             dv = np.where(t > lk, np.clip(self.b + 0.03 - ovire(P), 0, 0.6), 0); P = P + (g1(dv, 9, mode="nearest") * 1.25 * (1 - w2))[:, None] * grad(zunaj, P)
         self.P = P; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; self.s = s; self.L = s[-1]; self.s_kita = self.L - s_kita
@@ -229,6 +242,7 @@ class Misica:
     def sdf(self, X, vse=False):
         X = np.asarray(X, float).reshape(-1, 3); d, i = self.kd.query(X, workers=-1); q = X - self.P[i]
         s = self.s[i] + dot(q, self.T[i]); u = dot(q, self.B[i]); v = dot(q, self.N[i]); a = self.a[i]; b = np.minimum(self.b[i], a); k = np.maximum(self.k[i], 1e-3)
+        kt = np.clip((s - self.s_kita) / 1.5, 0, 1); b = b * (1 - 0.8 * kt * np.clip(np.abs(u) / a, 0, 1) ** 2.5)  # kita se proti stranskima robovoma stanjša (brez dvignjenega roba)
         rho = 1 / k; al = np.clip((a - b) * k, 0, 3.0); px = np.abs(u); py = v + rho; sa, ca = np.sin(al), np.cos(al)
         D = np.where(ca * px > sa * py, np.hypot(px - sa * rho, py - ca * rho), np.abs(np.hypot(px, py) - rho)) - b
         if self.rez_zacetek: D = np.maximum(D, -s)
@@ -247,8 +261,10 @@ def ovij(Z, I, rob=0.0, nad=0.0):
     Z in I) po površini do I. rob: odmik tangente (mm), nad: višina poti nad beločnico na loku."""
     a = e(I); n = e(np.cross(a, Z)); b = np.cross(n, a)  # b: v ravnini, od I proti Z
     al = np.radians(np.arange(0, 150, 0.5)); D = np.outer(np.cos(al), a) + np.outer(np.sin(al), b); S = np.array([tocka_na_zrklu(d) for d in D])
-    G = grad(zunaj, S); q = dot(e(Z - S), G); j = int(np.argmax(q > 0.02 + rob)); j = max(j, 2)
-    S = S + G * nad; return np.r_[[Z], S[j::-1]], S[j]
+    G = grad(zunaj, S)
+    if callable(nad): S = S + G * nad(np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))])[:, None]; nad = 0  # višina poti po razdalji od narastišča
+    S = S + G * nad; q = dot(e(Z - S), G); j = int(np.argmax(q > 0.02 + rob)); j = max(j, 2)
+    return np.r_[[Z], S[j::-1]], S[j]
 
 
 def spoji(k, lok):
@@ -263,34 +279,37 @@ def zgradi_misice(ovire=None, samo=None):
     M = {}; ovire = ovire or {}
     for ime, m, mm, W, Lk, h, nag in RECTI:
         if samo and ime not in samo: continue
-        I, th = narastisce(m, mm); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 0.8
-        pot, T0 = ovij(Z, I, 0.0, 0.1)
+        I, th = narastisce(m, mm - 0.8); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 0.8
+        L0 = np.linalg.norm(Z - I) * 1.03; f0 = Lk / L0  # debelina po razdalji od narastišča: os poti teče že od dotikališča na polovici debeline (brez grbe)
+        bd = PchipInterpolator([0, 0.04 * L0, 0.6 * Lk, Lk, Lk + 0.12 * L0, 0.55 * L0, 0.92 * L0, L0 * 1.6], [0.08, 0.13, 0.19, 0.27, h / 2 * 0.66, h / 2, 0.75, 0.4])
+        pot, T0 = ovij(Z, I, 0.0, lambda d: g1(bd(d), 6, mode="nearest") * np.clip(d / 3, 0, 1) + 0.05)
         # od obroča najprej vzdolž osi očnice, nato ravno do tangentne točke, nato po zrklu
         k = [Z, Z + OS_ORB * 2.0 + (T0 - Z) * 0.05, Z + (T0 - Z) * 0.55 + e(T0) * 0.3, T0 - (T0 - Z) * 0.12]
         s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]; t = np.linspace(0, s[-1], 200); P1 = CubicSpline(s, k, bc_type=((1, OS_ORB), (1, e(T0 - Z))))(t)  # parameter = dolžina loka: enotska odvoda
         P = np.r_[P1, pot[1:]]; P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-4]]
         L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); fk = Lk / L; fj = 1 - fk
         a = _profil([0, 0.06, 0.3, fj - 0.08, fj, 1 - fk * 0.4, 1], [1.7, 2.3, W * 0.42, W * 0.36, W * 0.32, W * 0.42, W * 0.5])
-        b = _profil([0, 0.08, 0.45, fj - 0.12, fj, fj + fk * 0.4, 0.96, 1], [0.4, 0.75, h / 2, h / 2 * 0.7, 0.24, 0.15, 0.1, 0.07])
+        b = lambda t, bd=bd, L0=L0: bd(np.clip(1 - t, 0, 1) * L0)
         npr = lambda X: e(np.asarray(X) - (A_VRH + np.outer(dot(np.asarray(X) - A_VRH, OS_ORB), OS_ORB)))
-        M[ime] = Misica(ime, P, a, b, npr, Lk, konec=(nag, 0.7), ovire=ovire.get(ime))
+        M[ime] = Misica(ime, P, a, b, npr, Lk, konec=(nag, 1.1), ovire=ovire.get(ime))
         M[ime].meridian = m
     return M
 
 
-TROH = np.array([-14.2, 12.3, 3.6])  # škripec (trochlea) ob zgornjem notranjem robu očnice
+TROH = np.array([-15.0, 12.25, 8.2])  # škripec (trochlea) ob zgornjem notranjem robu očnice; lega je izbrana tako, da odbita kita oklepa ≈ 54° z vidno osjo (učbeniška vrednost)
+NAR_SO = np.array([5.2, 9.9, -5.0])  # smer sredine narastišča SO: zgoraj, zadaj lateralno, za ekvatorjem
 
 
 def zgradi_poseve(M):
-    # zgornja poševna: izvor nad obročem, trebuh ob medialni steni, kita skozi škripec, odbita kita pod SR na zadnji zgornji lateralni kvadrant
-    O = A_VRH + EY * 2.75 - EX * 2.0 + OS_ORB * 0.6; I_d = e([np.sin(np.radians(103)) * np.cos(np.radians(62)), np.sin(np.radians(103)) * np.sin(np.radians(62)), np.cos(np.radians(103))]); I = tocka_na_zrklu(I_d)
+    # zgornja poševna: izvor nad obročem, trebuh ob medialni steni, kita skozi škripec, odbita kita (≈ 54° z vidno osjo) pod SR na zadnji zgornji lateralni kvadrant
+    O = A_VRH + EY * 2.75 - EX * 2.0 + OS_ORB * 0.6; I = tocka_na_zrklu(e(NAR_SO))
     d1 = e(TROH - O); d2 = e(I - TROH); tan = e(d1 + d2)
     k = [O, O + d1 * 3 + EY * 0.9 - EX * 0.7, O + d1 * 8 + EY * 0.9 - EX * 0.7, TROH - d1 * 9, TROH - d1 * 3.0, TROH - d1 * 1.2 + tan * 0.15, TROH + tan * 1.0, TROH + d2 * 2.4 + tan * 0.6]
-    P = spoji(k, ovij(k[-1], I, 0.0, 0.0)[0]); L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    sT = sl[np.argmin(np.linalg.norm(P - (TROH + tan * 1.0), axis=1))] / L
-    a = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, sT + 0.15, 0.85, 1], [0.7, 1.05, 1.9, 1.5, 0.75, 0.75, 1.4, 3.3, 4.8])
-    b = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, sT + 0.15, 0.85, 1], [0.4, 0.8, 1.6, 1.3, 0.75, 0.75, 0.32, 0.16, 0.1])
-    M["obliquus-superior"] = Misica("obliquus-superior", P, a, b, lambda X: e(np.asarray(X)), L * (1 - (sT - 0.14)), konec=(0, 0.8))  # pod SR: SR se dvigne čezenj (vse_misice)
+    P = spoji(k, ovij(k[-1], I, 0.0, lambda d: np.interp(d, [0, 3, 8, 14], [0.05, 0.12, 0.16, 0.25]))[0]); L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum(); sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    sT = sl[np.argmin(np.linalg.norm(P - (TROH + tan * 1.0), axis=1))] / L; q = lambda d: 1 - d / L  # d: mm od narastišča
+    a = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, q(14), q(9), q(4), 1], [0.7, 1.05, 1.9, 1.5, 0.75, 0.75, 1.35, 2.3, 3.6, 4.6])
+    b = _profil([0, 0.05, 0.25, sT - 0.2, sT - 0.14, sT + 0.03, q(14), q(9), q(4), 1], [0.4, 0.8, 1.6, 1.3, 0.75, 0.75, 0.40, 0.24, 0.17, 0.09])
+    M["obliquus-superior"] = Misica("obliquus-superior", P, a, b, lambda X: e(np.asarray(X)), L * (1 - (sT - 0.14)), konec=(0, 0.9))  # pod SR: SR se dvigne čezenj (vse_misice)
     M["obliquus-superior"].troh = (TROH + tan * 0.1, tan)
     # spodnja poševna: izvor na dnu očnice spredaj medialno, pod IR, okoli lateralne strani na zadnji spodnji lateralni kvadrant
     O = np.array([-9.6, -13.2, 5.6]); I_d = e([np.sin(np.radians(122)) * np.cos(np.radians(-12)), np.sin(np.radians(122)) * np.sin(np.radians(-12)), np.cos(np.radians(122))]); I = tocka_na_zrklu(I_d)
