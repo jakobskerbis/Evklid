@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/sinusni-in-kosinusni-izrek.md
-sha256: cefc8db21dd82069999b966fa9cd425d8109115c56fd98a94fd8aded378320d1
+sha256: 14ea656494d49903617ae223b73332fd43afe8bb278f89d4abe4b8fee0696715
 Model: `Trikotnik a b c α β γ` pomeni, da v evklidski ravnini obstajajo nekolinearne točke A, B, C z |BC| = a, |CA| = b,
 |AB| = c in koti α, β, γ pri njih; `Ocrtan … R` doda krožnico s polmerom R skozi vsa tri oglišča. Naloge so trditve o takem
 trikotniku; da trikotnik s podatki obstaja, povedo `sas`, `sss`, `asa`, kdaj obstaja pri dveh stranicah in kotu nasproti
@@ -804,7 +804,7 @@ example := primer2_obrazec (asa 1 (π / 3) (π / 4) one_pos (by positivity) (by 
 /-- Primer 2, koraki 1–4: `γ = 180° − 52° − 71° = 57°`; `c / sin γ = 400 / sin 57° ≈ 476,9 m`; `b ≈ 476,9·sin 71° ≈ 451,0 m`; `a ≈ 476,9·sin
 52° ≈ 375,8 m`; kontrola: `b` je najdaljša stranica.
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#primer2
-besedilo: »Tretji kot: $\gamma = 180^\circ - 52^\circ - 71^\circ = 57^\circ$. Zdaj imamo cel par $c$ in $\gamma$. 2. Skupno razmerje: $\dfrac{c}{\sin\gamma} = \dfrac{400\,\mathrm{m}}{\sin 57^\circ} \approx 476{,}9\,\mathrm{m}$. 3. Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 476{,}9\,\mathrm{m} \cdot \sin 71^\circ \approx 451{,}0\,\mathrm{m}$. 4. Stranica $a$ leži nasproti $\alpha$: $a \approx 476{,}9\,\mathrm{m} \cdot \sin 52^\circ \approx 375{,}8\,\mathrm{m}$. 5. Kontrola: največji kot $\beta$ ima nasproti najdaljšo stranico $b$. Ujema se.« -/
+besedilo: »Tretji kot: $\gamma = 180^\circ - 52^\circ - 71^\circ = 57^\circ$. Zdaj imamo cel par $c$ in $\gamma$. 2. Skupno razmerje: $\dfrac{c}{\sin\gamma} = \dfrac{400\,\mathrm{m}}{\sin 57^\circ} \approx 476{,}9\,\mathrm{m}$. 3. Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 451{,}0\,\mathrm{m}$ (z nezaokroženim razmerjem). 4. Stranica $a$ leži nasproti $\alpha$: $a \approx 476{,}9\,\mathrm{m} \cdot \sin 52^\circ \approx 375{,}8\,\mathrm{m}$. 5. Kontrola: največji kot $\beta$ ima nasproti najdaljšo stranico $b$. Ujema se.« -/
 theorem primer2 : (180:ℝ) - 52 - 71 = 57 ∧ |400 / Real.sin (57 * π / 180) - 476.9| < 0.05 ∧
     |400 / Real.sin (57 * π / 180) * Real.sin (71 * π / 180) - 451.0| < 0.05 ∧
     |400 / Real.sin (57 * π / 180) * Real.sin (52 * π / 180) - 375.8| < 0.05 ∧ 400 / Real.sin (57 * π / 180) * Real.sin (52 * π / 180) <
@@ -852,7 +852,7 @@ theorem primer2_k2 {a b γ : ℝ} (h : Trikotnik a b 400 (52 * π / 180) (71 * �
 example := primer2_k2 regata
 /-- Primer 2, korak 3: b = c/sin γ·sin β ≈ 451,0 m (z nezaokroženim razmerjem; 476,9·sin 71° se od 451,0 razlikuje za manj kot 0,1).
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#primer2-k3
-besedilo: »Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 476{,}9\,\mathrm{m} \cdot \sin 71^\circ \approx 451{,}0\,\mathrm{m}$.« -/
+besedilo: »Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 451{,}0\,\mathrm{m}$ (z nezaokroženim razmerjem).« -/
 theorem primer2_k3 {a b γ : ℝ} (h : Trikotnik a b 400 (52 * π / 180) (71 * π / 180) γ) :
     b = 400 / Real.sin γ * Real.sin (71 * π / 180) ∧ |b - 451.0| < 0.05 ∧ |476.9 * Real.sin (71 * π / 180) - 451.0| < 0.1 := by
   have e : b = 400 / Real.sin γ * Real.sin (71 * π / 180) := by rw [← (primer2_k2 h).2.1, div_mul_cancel₀ _ h.sinusi.2.2.1.ne']

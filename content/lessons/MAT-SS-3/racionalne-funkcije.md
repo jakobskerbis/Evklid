@@ -46,7 +46,7 @@ $$f(x) = \frac{p(x)}{q(x)}$$
 
 Tu $q$ ni ničelni polinom. Definirana je povsod razen v ničlah imenovalca.
 
-**Ničle, poli in luknje.** Najprej števec in imenovalec razcepi ter okrajšaj skupne faktorje. Po krajšanju so ničle funkcije ničle števca, poli pa ničle imenovalca. Če je $c$ ničla obeh, faktor $(x - c)$ okrajšaš. Če ga po krajšanju v imenovalcu ni več, namesto pola ostane v grafu le prazna točka, **luknja**. Funkcija tam še vedno ni definirana.
+**Ničle, poli in luknje.** Najprej števec in imenovalec razcepi ter okrajšaj skupne faktorje. Po krajšanju so ničle funkcije ničle števca (razen v luknjah), poli pa ničle imenovalca. Če je $c$ ničla obeh, faktor $(x - c)$ okrajšaš. Če ga po krajšanju v imenovalcu ni več, namesto pola ostane v grafu le prazna točka, **luknja**. Funkcija tam še vedno ni definirana.
 
 **Stopnja pola.** Če je v imenovalcu faktor $(x - c)^m$, je $c$ pol stopnje $m$. Velja isto kot pri ničlah polinoma: pri lihi stopnji ima graf na obeh straneh pola nasproten predznak (ena veja $+\infty$, druga $-\infty$), pri sodi stopnji gresta obe veji v isto smer.
 
@@ -282,7 +282,7 @@ d) Narišite graf funkcije $f$. (2 točki)
 :::premisli
 Kaj je racionalna funkcija in kako določimo njeno definicijsko območje, ničle in pole?
 ---
-Racionalna funkcija je količnik dveh polinomov $f(x) = \frac{p(x)}{q(x)}$, kjer $q$ ni ničelni polinom. Definirana je za vsa realna števila razen ničel imenovalca. Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca, poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.
+Racionalna funkcija je količnik dveh polinomov $f(x) = \frac{p(x)}{q(x)}$, kjer $q$ ni ničelni polinom. Definirana je za vsa realna števila razen ničel imenovalca. Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca (razen v luknjah), poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.
 :::
 
 ### Ustno vprašanje 2

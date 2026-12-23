@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/posevna-telesa-in-vrtenine.md
-sha256: d8eb7b76c23d72d77f29b74b40c658233831717e8d7af05369d694ed91fd7ea2
+sha256: fd1e506fe76729210b7d26a3516dec1c6e6ea20a6dc27fb12aff1d762471ceb2
 Model: telo je množica točk (p, h) ∈ Ravnina × ℝ (Ravnina = EuclideanSpace ℝ (Fin 2), h je višina), prostornina in ploščina sta
 Lebesgueovi meri; prizma in piramida sta uniji daljic iz osnovne ploskve B do premaknjene ploskve oziroma do vrha (premik t in vrh T
 kjerkoli). Cavalierijevo načelo je dokazano kot izrek o meri (`ustno_cavalieri`), V = O·v in V = O·v/3 za vsako kompaktno osnovno

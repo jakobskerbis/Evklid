@@ -324,7 +324,7 @@ Zgornje krajišče telesne diagonale se pravokotno projicira v oglišče pod nji
 
 - **Mimobežni premici** sta kot avtocesta in cesta na nadvozu. Na zemljevidu se »križata«, v resnici avto z ene nikoli ne pride na drugo. Nista vzporedni, sekata pa se tudi ne.
 - **Pravokotna projekcija** je kot senca opoldne, ko bi sonce sijalo točno navpično. Senca palice je njena projekcija na tla. Palica pokonci da senco v obliki pike, ležeča palica senco enake dolžine.
-- **Kot med premico in ravnino** je kot med palico in njeno senco, ne kot med palico in katerokoli črto na tleh. Če bi meril proti drugi črti, bi dobil večji kot.
+- **Kot med premico in ravnino** je kot med palico in njeno senco, ne kot med palico in katerokoli črto na tleh. Če bi pri nagnjeni palici meril proti drugi črti, bi dobil večji kot.
 
 ## Drugače: Iz vsakdanjega življenja
 

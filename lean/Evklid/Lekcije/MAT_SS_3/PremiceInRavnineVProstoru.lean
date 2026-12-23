@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/premice-in-ravnine-v-prostoru.md
-sha256: 30cd9f2144ceede9e1a7db789a96ee9ca2c352e1da94c1e1030fceec823c55b2
+sha256: 42e902af8371ebd88ccf1abccf356a5375b9a3abfdcb73834274d570f91619c4
 Model: prostor je `EuclideanSpace ℝ (Fin 3)`, točka `T x y z`; kvader/kocka ima oglišča A(0,0,0), B(a,0,0), C(a,b,0),
 D(0,b,0), E(0,0,c), F(a,0,c), G(a,b,c), H(0,b,c) (kocka: a = b = c). Premica PQ je {P + t(Q − P)}, ravnina
 {X | ⟪n, X⟫ = k} z n ≠ 0. »Mimobežni«: ni skupne točke in nobena ravnina ne vsebuje obeh; »vzporedni« (različni): ni
@@ -622,7 +622,7 @@ theorem pravokotni_trikotnik {X N K : P} (h : ∠ K N X = π / 2) (hK : K ≠ N)
 /-- Drugače (analogija s senco): kot med premico in njeno projekcijo je najmanjši od kotov s premicami
 ravnine. Če je w = p + q, q pravokoten na p in na vektor u ravnine, je ∠(w, p) ≤ ∠(w, u).
 trditev: MAT-SS-3/premice-in-ravnine-v-prostoru#kot-s-projekcijo-najmanjsi
-besedilo: »je kot med palico in njeno senco, ne kot med palico in katerokoli črto na tleh. Če bi meril proti drugi črti, bi dobil večji kot.« -/
+besedilo: »je kot med palico in njeno senco, ne kot med palico in katerokoli črto na tleh. Če bi pri nagnjeni palici meril proti drugi črti, bi dobil večji kot.« -/
 theorem kot_s_projekcijo_najmanjsi (p q u : V) (hqp : inner ℝ q p = 0) (hqu : inner ℝ q u = 0)
     (hp : p ≠ 0) (hu : u ≠ 0) :
     InnerProductGeometry.angle (p + q) p ≤ InnerProductGeometry.angle (p + q) u := by

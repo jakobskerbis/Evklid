@@ -205,7 +205,7 @@ $$V = \frac{O\,v}{3}$$
 
 - Stranica, vzporedna z osjo, da **plašč valja**.
 - Poševna stranica, ki se osi dotika, da **plašč stožca**.
-- Stranica, pravokotna na os, da **krog**.
+- Stranica, ki je pravokotna na os in se je dotika, da **krog**.
 
 **Vrtenine:**
 

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/racionalne-funkcije.md
-sha256: 2f903dabb8b59c9a3c0b01b4615fd3e3231d0acb7d519d9640b4e551ee0b1e6c
+sha256: bc16b72bb340cb255fae0bf7203fe00c8bb68c974b9c52646f59895a9ae9c93e
 Ni v Leanu: skice in opisi grafov z besedami (dokazani so le predznaki, lega vej nad oziroma pod asimptoto,
 limite ob polih in v ±∞), simulacija, analogije (tekoči trak, zaprt mostiček; taksi je dokazan), smisel naloge (»pri hoji je smiseln
 le x > 0«; izbira v > 3 pri čolnu je dokazana kot pogoj); »funkcija tam ni definirana« in »navpične asimptote graf ne more sekati«
@@ -249,7 +249,7 @@ example := luknja (f := id) (k := id) (c := 0) (fun _ _ => rfl) continuousAt_id
 Q₁ tuja. Kjer je funkcija definirana, je enaka P₁/Q₁ in ima ničle natanko v ničlah P₁; poli so natanko ničle Q₁; ničla imenovalca, ki
 po krajšanju ni več ničla Q₁, je luknja (limita je končna).
 trditev: MAT-SS-3/racionalne-funkcije#ustno1
-besedilo: »Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca, poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.« -/
+besedilo: »Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca (razen v luknjah), poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.« -/
 theorem ustno1 (D P₁ Q₁ : ℝ[X]) (hD : D ≠ 0) (hQ : Q₁ ≠ 0) (h : IsCoprime P₁ Q₁) :
     (∀ x, (D * Q₁).eval x ≠ 0 → (D * P₁).eval x / (D * Q₁).eval x = P₁.eval x / Q₁.eval x ∧
       ((D * P₁).eval x / (D * Q₁).eval x = 0 ↔ P₁.eval x = 0)) ∧

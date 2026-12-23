@@ -105,7 +105,7 @@ $\gamma = 180^\circ - \alpha - \beta$, nato $\dfrac{a}{\sin\alpha} = \dfrac{b}{\
 
 1. Tretji kot: $\gamma = 180^\circ - 52^\circ - 71^\circ = 57^\circ$. Zdaj imamo cel par $c$ in $\gamma$.
 2. Skupno razmerje: $\dfrac{c}{\sin\gamma} = \dfrac{400\,\mathrm{m}}{\sin 57^\circ} \approx 476{,}9\,\mathrm{m}$.
-3. Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 476{,}9\,\mathrm{m} \cdot \sin 71^\circ \approx 451{,}0\,\mathrm{m}$.
+3. Stranica $b$ leži nasproti $\beta$, zato $b = \dfrac{c}{\sin\gamma} \cdot \sin\beta \approx 451{,}0\,\mathrm{m}$ (z nezaokroženim razmerjem).
 4. Stranica $a$ leži nasproti $\alpha$: $a \approx 476{,}9\,\mathrm{m} \cdot \sin 52^\circ \approx 375{,}8\,\mathrm{m}$.
 5. Kontrola: največji kot $\beta$ ima nasproti najdaljšo stranico $b$. Ujema se.
 6. Odgovor: jadrnica je približno $451\,\mathrm{m}$ od boje $A$ in $376\,\mathrm{m}$ od boje $B$.

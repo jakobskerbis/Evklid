@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/racionalne-neenacbe.md
-sha256: 32da6369bc5f8b23e9271e42c21527c216b893492d056a7d8c86205c9c205d9f
+sha256: 10234a03a0da3f53634f69a003f6ead74432a4e7b2177b056d13054c1fbc6006
 Model: neenačba je pogoj na x ∈ ℝ, rešitev pa množica takih x (enakost množic ali ↔); vrstica tabele predznakov je trditev o vseh x
 intervala: predznak števca, imenovalca in ulomka (zapisana kot »interval ⊆ množica takih x«). Graf je množica točk (x, f(x)), x iz
 definicijskega območja.
