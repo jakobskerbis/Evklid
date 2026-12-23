@@ -18,6 +18,7 @@ NUJNI = {
     "prevodnost": ["prevodnost"],
     "kovine": ["kovine", "k-bucka", "lupa"],
     "galvanski": ["galvanski", "debelina", "vm-2"],
+    "slina": ["slina"],
 }
 
 

@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Nine experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`), **on by default for everyone** (j, 2026-11-24:
+Ten experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -95,6 +95,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_kovine.py` | scene of `lab-kovine` |
 | `scripts/lab-foto/prizor_galvanski.py` | scene of `lab-galvanski` (own crocodile clip `sponka`, C² cable spline `zlepek` with a checked bend radius) |
 | `scripts/lab-foto/prizor_ph.py` | scene of `lab-ph` (one file per experiment from now on, registered in `PRIZORI` with one line; `paket.py` packs every `prizor_*.py`) |
+| `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
 | `scripts/lab-foto/optimiziraj.py` | PNG → `public/sim/foto/<poskus>/<layer>@{1,2,3}x.{webp,avif}` + trimmed `meta.json` (Pillow ≥ 11.3). Source PNGs never go into the repo |
@@ -106,6 +107,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_prevodnost.py`, `public/sim/foto-prevodnost.js` | scene and overlay of `lab-prevodnost` (one file each per experiment from now on; registered with one line in `PRIZORI`, `paket.py` packs every `prizor_*.py`) |
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
 | `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
+| `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
 | `test/laboratorij/lab-foto.test.js` | switch off by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
@@ -288,6 +290,25 @@ Simplifications: the solution colour behind the objects ignores refraction (stra
 studio light gives none measurable); the glass reflection in front of electrode and bridge is a separate layer (`odsev`), not traced with them; the deposit
 is an even colour without crystals; the two clips on one strip do not touch; leads hang as elastic curves, their weight is not computed; bubbles are drawn.
 Samples: 128 (el-Zn, U-tube, base plate and one lead 256, other load leads 96, voltmeter leads 64), denoised, 3×.
+
+`lab-slina` (photo 400 × 275, taller than the 400 × 238 drawing, so the engine swaps the viewBox; window »slina« 400 × 182 at
+0,9 units/mm, camera 33°; window »ploscica« 400 × 88 at 1,7 units/mm = 1,9×, camera 60°, the same bench just in front of the
+upper window). The spot plate is the result, so it has its own close-up: every well is exactly under its tube (beakers 58 mm apart,
+wells 58 · 0,9/1,7 = 30,7 mm apart) and one label between the windows serves both; the drops are
+~21 px and the labels 11 px on a 390 px phone. Real dimensions: test tube 16 × 160 mm with 5 mL starch, 6 mL after the saliva
+(hemisphere + cylinder), leaning on the rim of a low beaker 100 mL (ISO 3819, Ø 50 × 70 mm, `CASA100`) with water to 50 mm, so
+all the starch is below the bath level; ice cubes n = 1,31 in the 0 °C bath; well Ø 21 × 7 mm (Flinn Scientific, Spot Plates
+Porcelain), 0,6 mL per well (estimate; spherical cap + meniscus); plate outline, one row of six wells (catalogue plates have
+2 × 3 or 3 × 4), thin alcohol thermometer Ø 4,6 × 140 mm (0,8 mm/°C), 50 mL amber dropper bottle, 1 mL pipette and stopwatch are
+estimates. From the model only: bath temperatures `EPRUVETE[].T` (thermometer columns; boiled saliva and the control are at 37 °C),
+turbidity from the remaining starch `S` of each tube, drop colour `JOD_STOPNJE` of the last sample (plain iodine before the first
+one) and the time on the stopwatch. Turbidity: the tubes are rendered with 0, 1 and 5 % starch (real volume scattering,
+12 bounces, 96 samples per pixel, the other layers 128; μs = 0,13 mm⁻¹ per 1 %, g = 0,6, estimates) and cross-faded per tube by 1 − e^(−μs·S·d), so the 37 °C tube clears first.
+Drop colour: Beer–Lambert on the thickness layer of the drops (Lref = half the depth, light goes in and out), reflections of the lamps are a separate
+`screen` layer. The dark silicone mat makes turbidity visible. Simplifications: scattering proportional to starch (dextrins still
+scatter a little); the tube does not get darker or yellower from saliva; the level does not fall when samples are taken (~0,05 mL each);
+the plate shows only the last sample, a real one would be refilled or rinsed; hot plate/water bath heating is not shown, the baths
+stay at their temperature. The thermometers and tubes look bent at the water line because of real refraction.
 
 ## Experiments
 

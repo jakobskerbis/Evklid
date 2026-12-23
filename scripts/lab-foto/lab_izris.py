@@ -134,6 +134,7 @@ def main():
         else:
             scene.world = svet; scene.cycles.samples = max(16, int(vzorci * s.get("vzorci", 1.0))); scene.cycles.use_denoising = True
             scene.view_settings.view_transform = "Standard"; r.film_transparent = vrsta == "prosojno"
+        scene.cycles.volume_bounces = s.get("odbojiProstornine", 0)   # večkratno sipanje v motni tekočini (lab-slina)
         # predmet za steklom (kovina v bučki): steklo z lomom brez odboja je na prozornem ozadju prozorno
         scene.cycles.film_transparent_glass = bool(s.get("prozornoSteklo"))
         r.filepath = pot

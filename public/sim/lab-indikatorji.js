@@ -4,6 +4,7 @@ import { h, s, svgBox, select, segmented, button, toggle, layout, label, stage a
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed } from "./lab.js";
 import { fotoPoskus, risiDokaz, OKNA_DOKAZ } from "./foto.js";
 import { risiPh, OKNA_PH, zaslonPh } from "./foto-ph.js";
+import { risiSlina, posodobiSlino, OKNA_SLINA, VISINA_SLINA } from "./foto-slina.js";
 import {
   PhBench, PH_VZORCI, PAPIR, zeljePas, razvrstitevOk, SKUPINE, DokazBench, ZIVILA, PRESKUSI,
   SlinaBench, EPRUVETE, JOD_STOPNJE, POENOSTAVITVE_INDIKATORJI,
@@ -402,7 +403,7 @@ export function labSlina(el) {
   const qBox = h("div");
   const auto = { every: 60, next: 60 };
   let speed = 10, spots = null, asked = false;
-  const starchSeg = seg("škrob", [["1", "1 % škrob"], ["5", "5 % škrob"]], "1", (v) => (B.skrob = +v));
+  const starchSeg = seg("škrob", [["1", "1 % škrob"], ["5", "5 % škrob"]], "1", (v) => ((B.skrob = +v), draw()));
   const same = toggle("ista kapalka za vse epruvete, brez spiranja", false, (v) => (B.ista = v));
   const goBtn = button("Dodaj slino v epruvete in zaženi štoparico", () => start(), "primary small");
   const spotBtn = button("Kapljice z jodovico zdaj", () => sample(false));
@@ -476,7 +477,13 @@ export function labSlina(el) {
 
   // ---------------------------------------------------------------- risba: šest epruvet v kopelih, ploščica z jodovico
   function draw() {
+    svg.setAttribute("aria-label", `Šest epruvet v vodnih kopelih: ${EPRUVETE.map((e, i) => `${e.name}${spots?.[i] ? `, kapljica ${spots[i].ime}` : ""}`).join("; ")}.`);
+    // Fotografski prikaz (foto-slina.js, privzeto vklopljen): motnost, barve kapljic in čas iz modela na izrisanih slojih.
+    const st = { slina: !!B.tubes, skrob: B.skrob, S: B.tubes?.map((u) => u.S), kapljice: spots, t: B.t, napisi: EPRUVETE.map((e) => KRAT_EP[e.id]) };
+    if (foto.pripravljen && posodobiSlino(svg, st)) return;
     svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${W} ${foto.pripravljen ? VISINA_SLINA : H}`); // fotografija je višja: epruvete in povečana ploščica
+    if (foto.risi((o, meta) => risiSlina(o, meta, st))) return;
     s("line", { x1: 0, y1: 150, x2: W, y2: 150, class: "lab-tit-bench" }, svg);
     const bath = { 0: "rgb(225 240 252 / 0.8)", 20: "rgb(205 225 240 / 0.6)", 37: "rgb(247 214 190 / 0.6)", 70: "rgb(247 180 150 / 0.7)" };
     EPRUVETE.forEach((e, i) => {
@@ -491,8 +498,8 @@ export function labSlina(el) {
       s("circle", { cx: x, cy: 196, r: 10, fill: rgb(p ? p.rgb : JOD_STOPNJE[3][2]), class: "lab-ind-cell" }, svg);
     });
     label(svg, 200, 224, "ploščica z jodovico: zadnje kapljice", "tick small");
-    svg.setAttribute("aria-label", `Šest epruvet v vodnih kopelih: ${EPRUVETE.map((e, i) => `${e.name}${spots?.[i] ? `, kapljica ${spots[i].ime}` : ""}`).join("; ")}.`);
   }
+  const foto = fotoPoskus("slina", svg, el, () => draw(), OKNA_SLINA);
   redraw();
   draw();
 }
