@@ -175,7 +175,7 @@ const MODELI = {
 const DELI = {
   "organ-jetra": { zolcnik: "tanko-crevo", "portalna-vena": "vena", "jetrna-arterija": "arterija", "jetrne-vene": "vena" },
   "organ-ledvica": { ovojnica: "kita", meh: "mehur", secevod: "mehur", "ledvicna-arterija": "arterija", "ledvicna-vena": "vena", nadledvicna: "nadledvicna" },
-  "organ-mozgani": { mali: "mali-mozgani", deblo: "bela-snov", zuljevo: "bela-snov", krizisce: "bela-snov" },
+  "organ-mozgani": { mali: "mali-mozgani", deblo: "bela-snov", zuljevo: "bela-snov", forniks: "bela-snov", hipofiza: "zleza", cesarika: "zleza", krizisce: "bela-snov" },
   "organ-oko": { belocnica: "kita", rozenica: "rozenica", leca: "leca", "vidni-zivec": "zivec", misice: "skeletna-misica" },
   "organ-pljuca": { sapnik: "sapnik", bronhiji: "sapnik", "pljucne-arterije": "arterija", "pljucne-vene": "vena" },
   "organ-srce": {

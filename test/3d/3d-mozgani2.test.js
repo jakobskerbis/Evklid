@@ -14,7 +14,7 @@ import { ENO_TELO, nepokritiRobovi } from "../../scripts/atlas/preveri-sive.mjs"
 
 const ORGANI = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli", "organi-3d");
 const j = JSON.parse(fs.readFileSync(path.join(ORGANI, "mozgani.json"), "utf8"));
-const DELI = ["celni", "temenski", "senceni", "zatilni", "limbicni", "otok", "mali", "deblo", "zuljevo", "talamus", "hipotalamus", "krizisce"];
+const DELI = ["celni", "temenski", "senceni", "zatilni", "limbicni", "otok", "mali", "deblo", "zuljevo", "forniks", "talamus", "hipotalamus", "hipofiza", "cesarika", "krizisce"];
 const REZNJI = ["celni", "temenski", "senceni", "zatilni", "limbicni", "otok"];
 const DATOTEKE = ["mozgani.glb", "mozgani-telefon.glb"];
 
@@ -53,7 +53,7 @@ function trikotniki(d, f) { // f(težišče, normala × 2 ploščina)
   }
 }
 
-test("mozgani.json: isti deli z besedili kot prej, vsak ima vozlišča, telefon ima ista vozlišča kot računalnik", async () => {
+test("mozgani.json: deli z besedili, vsak ima vozlišča, telefon ima ista vozlišča kot računalnik", async () => {
   assert.deepEqual(j.deli.map((d) => d.id), DELI, "id-ji delov (povezave iz lekcij, kvizov in skupin)");
   for (const d of j.deli) {
     for (const k of ["ime", "la", "opis", "opisOs", "opisStudij"]) assert.ok(d[k]?.length > 3, `${d.id}.${k}`);
@@ -79,6 +79,52 @@ test("eno zaprto telo: v nobenem pogledu ni odprtega roba ali luknje (računalni
     const deli = await beri(f);
     const slabi = nepokritiRobovi(deli, ENO_TELO[f]).map((r, i) => [deli[i].ime, r.odprtiRobovi, r.luknje]).filter((x) => x[1] || x[2]);
     assert.deepEqual(slabi, [], f);
+  }
+});
+
+test("ploskev je obrnjena navzven: v vsakem pogledu ima vsak usmerjeni rob a→b svoj par b→a, prostornina je pozitivna", async () => {
+  for (const f of DATOTEKE) {
+    const deli = await beri(f), id = new Map(), st = (d, i) => { const k = [0, 1, 2].map((c) => Math.round(d.p[i * 3 + c] * 1e4)).join(); if (!id.has(k)) id.set(k, id.size); return id.get(k); };
+    const K = deli.map((d) => { const o = Int32Array.from({ length: d.p.length / 3 }, (_, i) => st(d, i)); return Array.from(d.idx, (i) => o[i]); });
+    const V = [];
+    for (const [pogled, s] of Object.entries(ENO_TELO[f])) {
+      const E = new Map();
+      let v6 = 0;
+      deli.forEach((d, n) => {
+        if (!s.viden(d.tkivo)) return;
+        for (let i = 0; i < d.idx.length; i += 3) {
+          const t = [K[n][i], K[n][i + 1], K[n][i + 2]], [a, b, c] = [0, 1, 2].map((k) => d.p.subarray(d.idx[i + k] * 3, d.idx[i + k] * 3 + 3));
+          v6 += a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+          if (t[0] === t[1] || t[1] === t[2] || t[0] === t[2]) continue;
+          for (let k = 0; k < 3; k++) { const x = t[k] * 2 ** 26 + t[(k + 1) % 3]; E.set(x, (E.get(x) || 0) + 1); }
+        }
+      });
+      let slabi = 0;
+      for (const [x, n] of E) { const a = Math.floor(x / 2 ** 26), b = x % 2 ** 26; if ((E.get(b * 2 ** 26 + a) || 0) !== n) slabi++; }
+      assert.equal(slabi, 0, `${f}, ${pogled}: ${slabi} robov brez nasprotnega para`);
+      V.push(v6 / 6e3);
+    }
+    const [vecji, manjsi] = [Math.max(...V), Math.min(...V)];
+    assert.ok(vecji > 900 && vecji < 1600, `${f}: prostornina celote ${vecji.toFixed(0)} cm³`);
+    assert.ok(manjsi > 0.4 * vecji && manjsi < 0.6 * vecji, `${f}: polovica v prerezu ${manjsi.toFixed(0)} cm³`);
+  }
+});
+
+test("oznake delov brez krp: na vidni ploskvi je vsak del v kosih po vsaj 100 mm² (največji kos lahko manjši)", async () => {
+  for (const f of DATOTEKE) for (const stran of ["", "-p"]) {
+    const deli = (await beri(f)).filter((d) => d.tkivo !== "rez" && d.tkivo.endsWith("-p") === !!stran);
+    for (const ime of new Set(deli.map((d) => d.del))) {
+      const id = new Map(), T = [], A = [], oce = [], naj = (i) => { while (oce[i] !== i) i = oce[i] = oce[oce[i]]; return i; }, robovi = new Map();
+      for (const d of deli.filter((q) => q.del === ime)) {
+        const o = Array.from({ length: d.p.length / 3 }, (_, i) => { const k = [0, 1, 2].map((c) => Math.round(d.p[i * 3 + c] * 1e4)).join(); if (!id.has(k)) id.set(k, id.size); return id.get(k); });
+        let i = 0;
+        trikotniki(d, (_, n) => { const t = T.push([0, 1, 2].map((k) => o[d.idx[i + k]])) - 1; i += 3; oce[t] = t; A[t] = Math.hypot(...n) / 2; for (let k = 0; k < 3; k++) { const [a, b] = [T[t][k], T[t][(k + 1) % 3]].sort((x, y) => x - y), r = a * 2 ** 26 + b; if (robovi.has(r)) oce[naj(t)] = naj(robovi.get(r)); else robovi.set(r, t); } });
+      }
+      const S = new Map();
+      T.forEach((_, t) => S.set(naj(t), (S.get(naj(t)) || 0) + A[t]));
+      const kosi = [...S.values()].sort((a, b) => b - a).slice(1).filter((x) => x > 0.05 && x < 80); // 100 mm² pred pomanjšanjem na povprečno velikost
+      assert.deepEqual(kosi.map((x) => +x.toFixed(1)), [], `${f}, ${ime}${stran}: krpe (mm²)`);
+    }
   }
 });
 
@@ -109,7 +155,7 @@ test("prerez: ohranjena je cela leva polobla z vsemi režnji, na odrezani strani
 test("rezna ploskev: ravna v komisurah, deblu in črvu, obrnjena k gledalcu, z vsemi srednjimi strukturami", async () => {
   const deli = await beri("mozgani.glb");
   const rez = deli.filter((d) => d.tkivo === "rez");
-  for (const id of ["zuljevo", "talamus", "hipotalamus", "deblo", "mali"]) assert.ok(rez.some((d) => d.del === id), `${id} ni prerezan`);
+  for (const id of ["zuljevo", "forniks", "talamus", "hipotalamus", "hipofiza", "cesarika", "deblo", "mali"]) assert.ok(rez.some((d) => d.del === id), `${id} ni prerezan`);
   const P = {};
   for (const d of rez) {
     P[d.del] = 0;
@@ -123,8 +169,11 @@ test("rezna ploskev: ravna v komisurah, deblu in črvu, obrnjena k gledalcu, z v
     // črv: na zadnjem robu preide ploskev v medpolobelno razpoko
     if (d.del === "mali") assert.ok(stran < 0.03 * P.mali, `črv: ${stran.toFixed(0)} mm² reza izven sredine`);
   }
-  // površine na sredinskem prerezu (mm²): žuljevo telo z obokom in pretinom, deblo, črv
-  assert.ok(P.zuljevo > 600 && P.zuljevo < 1700, `žuljevo telo z obokom in pretinom ${P.zuljevo.toFixed(0)} mm²`);
+  // površine na sredinskem prerezu (mm²): vsak del posebej (prej sta bila hipofiza »hipotalamus« in češerika »talamus«)
+  assert.ok(P.zuljevo > 400 && P.zuljevo < 900, `žuljevo telo ${P.zuljevo.toFixed(0)} mm² (odrasli ≈ 600 mm²)`);
+  assert.ok(P.forniks > 200 && P.forniks < 700, `forniks s prozornim pretinom ${P.forniks.toFixed(0)} mm²`);
+  assert.ok(P.hipofiza > 35 && P.hipofiza < 110, `hipofiza s pecljem ${P.hipofiza.toFixed(0)} mm²`);
+  assert.ok(P.cesarika > 12 && P.cesarika < 45, `češerika ${P.cesarika.toFixed(0)} mm²`);
   assert.ok(P.mali > 700 && P.mali < 1500, `črv ${P.mali.toFixed(0)} mm²`);
   const cc = rez.filter((d) => d.del === "zuljevo"), dol = razpon(tocke(cc), 2);
   assert.ok(dol > 60 && dol < 82, `žuljevo telo ${dol.toFixed(0)} mm (odrasli ≈ 70 mm)`);
@@ -181,6 +230,17 @@ test("režnji: čelni spredaj, zatilni zadaj, temenski zgoraj, senčni ob strani
   assert.ok(t.senceni[0] > 35 && t.limbicni[0] < 15, "senčni ob strani, limbični ob sredini");
   const bok = obseg(tocke(deli, (d) => leva(d) && d.del === "senceni"), 0)[1];
   assert.ok(t.otok[0] > 25 && t.otok[0] < bok - 15, `otok ${t.otok[0].toFixed(0)} mm od sredine, bok ${bok.toFixed(0)} mm`);
+});
+
+test("lekcije, mere in besedila: hipofiza ni del hipotalamusa, velikost se ujema z modelom", async () => {
+  const d = Object.fromEntries(j.deli.map((x) => [x.id, x]));
+  assert.match(d.hipofiza.opisOs, /[Gg]lavna žleza.*hipotalamus/);
+  assert.ok(!d.zuljevo.vozlisca.some((v) => /forniks/.test(v)));
+  const [dol, sir, vis] = j.mere.find((x) => x.ime === "Veliki možgani").vrednost.match(/\d+/g).map(Number);
+  const T = tocke(await beri("mozgani.glb"), (x) => REZNJI.includes(x.del));
+  for (const [c, cm] of [[2, dol], [0, sir], [1, vis]]) assert.ok(Math.abs(razpon(T, c) / 10 - cm) < 1, `mera ${cm} cm, model ${(razpon(T, c) / 10).toFixed(1)} cm`);
+  const lek = fs.readFileSync(path.join(ORGANI, "..", "..", "..", "..", "content", "lessons", "BIO-SS-3", "zivcevje-in-vedenje.md"), "utf8");
+  assert.ok(!lek.includes("Opazi temnejšo skorjo ob površini"), "prerez teče po medpolobelni razpoki");
 });
 
 test("velikost: računalnik ≤ 6 MB, telefon ≤ 1,9 MB, trikotniki v mozgani.json; stare slike reza niso več v paketu", async () => {

@@ -6,7 +6,7 @@ from scipy.ndimage import gaussian_filter as gf, map_coordinates
 from skimage.measure import marching_cubes
 from orodja import *
 from cisti import strni, napni, odprti, odpleti, porocilo
-from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza, zgladi
+from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza, otocki, reza_iz_ploskve, zgladi, TKIVO
 
 TU = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(TU, "..", "srce56"))
@@ -126,8 +126,8 @@ def main(m, naprava):
     e1 = 0.4; Nr = e(np.c_[np.ones(len(Vr)), -(sr(Vr[:, 1] + e1, Vr[:, 2]) - sr(Vr[:, 1] - e1, Vr[:, 2])) / (2 * e1), -(sr(Vr[:, 1], Vr[:, 2] + e1) - sr(Vr[:, 1], Vr[:, 2] - e1)) / (2 * e1)])
     K = []
     for Fk, prip in ((Fn, ""), (Fp, "-p")):
-        d, tk = deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr); K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
-    K.append(dict(V=Vr, N=Nr, F=Fr, del_=zgladi(deli_reza(Vr[Fr].mean(1)), Vr, Fr, 2), tk=np.full(len(Fr), "rez", object)))
+        d = otocki(Vn, Fk, deli_ploskve(Vn[Fk].mean(1), L[Fk].mean(1), sr)); tk = [TKIVO.get(x, "skorja") for x in d]; K.append(dict(V=Vn, N=Nn, F=Fk, del_=d, tk=np.array([x + prip for x in tk], object)))
+    dr = reza_iz_ploskve(Vr, Fr, otocki(Vr, Fr, zgladi(deli_reza(Vr[Fr].mean(1)), Vr, Fr, 2), 12.0), Vn, Fn, K[0]["del_"]); K.append(dict(V=Vr, N=Nr, F=Fr, del_=dr, tk=np.full(len(Fr), "rez", object)))
     vsi = np.vstack([k["V"] for k in K]); sre = (vsi.max(0) + vsi.min(0)) / 2; porocilo([dict(k, V=k["V"] - sre) for k in K], float(np.abs(vsi - sre).max()) * 1.0001)
     pickle.dump(dict(kosi=K), open(f"{m}/mreza-{naprava}.pkl", "wb")); print("trikotnikov", sum(len(k["F"]) for k in K), round(time.time() - t), "s")
     for k in K:

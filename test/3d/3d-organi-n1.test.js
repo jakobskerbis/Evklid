@@ -108,7 +108,13 @@ test("n4: viri – posnetek 7T (Edlow 2019) za objavljene možgane, viri CT le k
   assert.match(najdi(/TotalSegmentator/).licenca, /CC BY 4\.0.*Apache-2\.0/);
   for (const v of viri) assert.ok(!/NC|ND/.test(v.licenca), `${v.ime}: licenca ${v.licenca}`);
   const cr = beri("public", "3d", "modeli", "organi-3d", "CREDITS.txt");
-  for (const re of [/Edlow/, /CC BY-SA 4\.0/, /Z-Anatomy/, /TotalSegmentator/]) assert.match(cr, re);
+  for (const re of [/Edlow/, /CC BY-SA 4\.0/, /TotalSegmentator/]) assert.match(cr, re);
+  // možgani in oko sta zgrajena na novo: v njunih odstavkih ni več mrež iz Z-Anatomy in HRA
+  for (const f of ["mozgani.glb", "oko.glb"]) {
+    const od = cr.split(/\n\s*\n/).filter((x) => x.trimStart().startsWith(f));
+    assert.equal(od.length, 1, `${f}: en odstavek v CREDITS`);
+    assert.doesNotMatch(od[0], /Z-Anatomy|HRA|HuBMAP/, f);
+  }
   // objavljena jetra in pljuča n4 nimajo mrež iz HVA-CT: vir ne sme biti naveden kot vir objavljenih mrež
   assert.ok(!najdi(/HVA-CT/) || /možnost|ni v objavljenih/i.test(najdi(/HVA-CT/).za), "HVA-CT le kot možnost");
 });

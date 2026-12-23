@@ -33,7 +33,7 @@
       "id": "openneuro-ds002179",
       "ime": "7 Tesla MRI of the ex vivo human brain at 100 micron resolution (OpenNeuro ds002179)",
       "avtor": "Edlow B. L., Mareyam A., Horn A., Polimeni J. R. in sod., Scientific Data 6:244 (2019)",
-      "opis": "Možgani v Organih v 3D: skorja z vijugami in brazdami, mali možgani, možgansko deblo, medmožgani, žuljevo telo in barva rezne ploskve iz posnetka celih človeških možganov po smrti (posnetek je brez osebnih podatkov). Lastna razčlenitev, mreža in barve (scripts/atlas/mozgani2); po anatomskih merah dodani ravna vratna hrbtenjača, češerika in hipofiza, vidna živca dopolnjena, površinske žilice so narisane.",
+      "opis": "Možgani v Organih v 3D: skorja z vijugami in brazdami, mali možgani, možgansko deblo, medmožgani, žuljevo telo in barva rezne ploskve iz posnetka celih človeških možganov po smrti (posnetek je brez osebnih podatkov). Lastna razčlenitev, mreža in barve (scripts/atlas/mozgani2); po anatomskih merah dodani ravna vratna hrbtenjača, češerika in hipofiza, vohalni progi in mamilarni telesci, vidna živca dopolnjena, brazde spodnjega čelnega režnja poudarjene, površinske žilice in odtenek sten prekatov so narisani.",
       "url": "https://openneuro.org/datasets/ds002179",
       "licenca": "CC0 1.0",
       "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",

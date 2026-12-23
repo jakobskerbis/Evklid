@@ -17,7 +17,8 @@ mozgani.glb, mozgani-telefon.glb
   Data 6:244 (2019), https://doi.org/10.1038/s41597-019-0254-8; podatki OpenNeuro ds002179, CC0 1.0. Meje režnjev: oznake
   aparc+aseg 16 oseb, OpenNeuro ds000001 (fMRIPrep/FreeSurfer), CC0 1.0. Prirejeno: razčlenitev, zaprta mreža, razrez po
   sredini, deli in teksture; lastna geometrija Evklid po anatomskih merah: ravna vratna hrbtenjača, češerika, hipofiza s
-  pecljem, dopolnjena vidna živca, narisane površinske žilice (scripts/atlas/mozgani2).
+  pecljem, dopolnjena vidna živca, vohalni progi z betičema, mamilarni telesci, žleb na mostu, narisane površinske žilice in
+  hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene (scripts/atlas/mozgani2).
 
 jetra.glb, jetra-telefon.glb
   Jetra z žolčnikom: vse ploskve in teksture so lastna gradnja Evklid po učbeniških anatomskih merah
