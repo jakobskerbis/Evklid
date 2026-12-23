@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 from mere import *
 from telo import deli_telesa
 from mreza import vz, normale
-from sum import sum3, proge, celice, rastr, zapisi, SUM
+from sum import sum3, celice, rastr, zapisi, SUM
 
 NAST = {"racunalnik": dict(tex=2048, kv=(84, 86, 80)), "telefon": dict(tex=1024, kv=(80, 80, 76))}
 GOST = {"beločnica": 1.0, "mišica": 0.85, "živec": 1.0, "konec": 2.2, "šarenica": 2.6, "ciliarnik": 1.0, "mrežnica": 1.15, "papila": 2.5, "rez": 1.9, "rez-steklovina": 0.5}
@@ -52,13 +52,37 @@ def drevo(rng, p, kot, r, L, kriv, globina, izh, vrsta):
     return izh
 
 
+LOKI = [[(1.2, 2.5), (4.4, 4.5), (9, 4.5), (14, 5.6), (19, 8.5)], [(1.1, -2.9), (4.3, -5.4), (9, -5.6), (14, -6.8), (19, -9.5)],  # temporalna loka okoli makule
+        [(-1.4, 2.4), (-4.4, 5.6), (-8, 9), (-12, 12)], [(-1.4, -2.6), (-4.2, -5.8), (-7.5, -9.6), (-11, -13)],  # nazalni
+        [(0.3, 3), (0.9, 7.5), (2.2, 12.5), (4.5, 18)], [(0.25, -3.2), (0.7, -8), (1.8, -13), (3.6, -18.5)], [(-2, -0.2), (-5.5, -0.8), (-10, -0.6), (-14, -1.4)]]  # navzgor, navzdol, nazalno (mm od papile)
+
+
 def zile_mreznice():
-    rng = np.random.default_rng(11); pd = karta(D_PAP[None] * 11)[0]; izh = []
-    for kot0, kriv, L, r in ((1.05, -0.17, 15, 0.075), (-1.05, 0.17, 15, 0.075), (2.2, 0.05, 10, 0.06), (-2.2, -0.05, 10, 0.06), (0.25, -0.05, 4.5, 0.035), (-0.25, 0.05, 4.5, 0.035)):
-        for vrsta, dk, rr in ((0, 0.0, 1.0), (1, 0.12, 1.3)):
-            st = len(izh); drevo(np.random.default_rng(int(rng.integers(1 << 30))), pd + np.array([np.cos(kot0 + dk), np.sin(kot0 + dk)]) * 0.15, kot0 + dk, r * rr, L, kriv, 3, izh, vrsta)
-    Z = np.array(izh); pf = karta(D_FOV[None] * 11)[0]; Z = Z[np.hypot(Z[:, 0] - pf[0], Z[:, 1] - pf[1]) > 0.3 + 1.5 * Z[:, 2]]  # brez žil v avaskularni coni fovee
-    return Z
+    """Osrednja arterija in vena mrežnice: štirje loki z vzporednima žilama, stranske veje pod ostrim kotom, brez križanj iste vrste
+    in brez žil v rumeni pegi. Vrne (x, y, polmer, vrsta 0 arterija / 1 vena) v karti."""
+    rng = np.random.default_rng(11); pd = karta(D_PAP[None] * 11)[0]; pf = karta(D_FOV[None] * 11)[0]; vse = {0: [], 1: []}
+    def dodaj(P, R, v):
+        """Doda pot do prvega trka z isto vrsto ali do makule; vrne število točk."""
+        if vse[v]:
+            Z = np.vstack(vse[v]); d, _ = cKDTree(Z[:, :2]).query(P); prost = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))] < 0.45; trk = ~prost & (d < 0.28)
+        else: trk = np.zeros(len(P), bool)
+        trk |= np.hypot(*(P - pf).T) < 1.1 + 12 * R; k = int(np.argmax(trk)) if trk.any() else len(P)
+        if k > 5: vse[v].append(np.c_[P[:k], R[:k]])
+        return k
+    def veja(p, kot, r, L, v, raven):
+        n = int(L / 0.06); k = np.cumsum(rng.normal(size=n) * 0.03 + rng.normal() * 0.004) + kot; P = p + 0.06 * np.cumsum(np.c_[np.cos(k), np.sin(k)], 0); R = np.linspace(r, max(0.3 * r, 0.02), n); m = dodaj(P, R, v)
+        if raven and m > 12: stranske(P[:m], k[:m], R[:m], v, raven - 1, 1.6 if raven > 1 else 1.0)
+    def stranske(P, k, R, v, raven, korak):
+        s = rng.choice([-1, 1]); i = int(korak * rng.uniform(0.5, 1) / 0.06)
+        while i < len(P) - 4: veja(P[i], k[i] + s * rng.uniform(0.55, 0.9), R[i] * rng.uniform(0.5, 0.7), rng.uniform(1.2, 2.2) * (1 + 1.8 * raven), v, raven); s = -s; i += int(korak * rng.uniform(0.7, 1.4) / 0.06)
+    deb = []
+    for l in LOKI:
+        K = np.r_[[(0.0, 0.0)], l]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K, axis=0), axis=1))]; t = np.arange(0.1, s[-1], 0.06); Q = CubicSpline(s, K)(t); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Nq = np.c_[-T[:, 1], T[:, 0]]
+        for v, r0 in ((0, 0.085), (1, 0.115)):
+            od = (0.24 if v else -0.24) * np.clip(t / 1.5, 0.2, 1) + 0.16 * np.cumsum(rng.normal(size=len(t))) * 0.06 + 0.14 * np.sin(t * 1.3 + v * 2 + K[1, 0]) * np.clip(t / 3, 0, 1)
+            P = pd + Q + Nq * od[:, None]; R = r0 * (1 - 0.72 * t / t[-1]); m = dodaj(P, R, v); g = np.gradient(P, axis=0); deb.append((P[:m], np.arctan2(g[:m, 1], g[:m, 0]), R[:m], v))
+    for d in deb: stranske(*d, 2, 2.8)
+    return np.vstack([np.c_[np.vstack(vse[v]), np.full(sum(map(len, vse[v])), v)] for v in (0, 1)])
 
 
 def zile_belocnice():
@@ -83,14 +107,17 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         d["ime"] = np.full(n, "", object); d["ime"][bt] = np.array(kl, object)[arg]
     ime = d.get("ime", np.full(n, "", object))
     # mišice: lega vzdolž poti (kita), smer vlaken
-    mis = np.isin(ime, list(M)); ft = np.zeros(n); Tm = np.tile([0, 0, 1.0], (n, 1)); sm = np.zeros(n); kon = np.zeros(n)
+    mis = np.isin(ime, list(M)); ft = np.zeros(n); vl = P / [1, 1, 12.0]; kon = np.full(n, 9.0)  # vl: koordinate vlaken (prečno mm, vzdolž / 16)
     for x in M:
         m = ime == x
         if not m.any(): continue
-        D, s, u, v, i = M[x].sdf(P[m], vse=True); ft[m] = gl(M[x].s_kita - 2.6, M[x].s_kita + 0.6, s); Tm[m] = M[x].T[i]; sm[m] = s; kon[m] = M[x].L - s
-        if x.startswith("rectus"): ft[m] = np.maximum(ft[m], 0.85 * gl(3.2, 0.8, s))  # kitni izvor ob obroču
+        D, s, u, v, i = M[x].sdf(P[m], vse=True); ft[m] = gl(M[x].s_kita - 2.6, M[x].s_kita + 0.6, s); kon[m] = M[x].L - s; vl[m] = np.c_[u * (0.45 * M[x].a.max() / M[x].a[i] + 0.55), v, s / 16 + 7 * list(M).index(x)]  # vlakna se s kito pahljačasto razširijo
+        ft[m] = np.maximum(ft[m], 0.9 * gl(3.4, 1.0, s + 0.6 * (s2[m] - 0.5)))  # kitni izvor ob obroču oziroma na kosti
     ft[ime == "obroc"] = 1.0; ft[ime == "troh"] = 1.0
-    zs, zrho, zT, _ = zivec_koord(P); zun, jed, sub = r_zivca(zs)
+    zs, zrho, zT, zi_ = zivec_koord(P); zun, jed, sub = r_zivca(zs); qz_ = P - ZIVEC[np.clip(zi_, 0, len(ZIVEC) - 1)]
+    vz_z = np.c_[qz_ @ N_REZ, dot(qz_, np.cross(zT, N_REZ)), zs / 14]  # vlakna živca
+    ob = ime == "obroc"; qo = P[ob] - A_VRH; po = np.arctan2(qo @ EY, qo @ EX); vl[ob] = np.c_[np.hypot(qo @ EX, qo @ EY), qo @ OS_ORB, np.cos(po) * 0.25] + np.c_[np.zeros((ob.sum(), 2)), np.sin(po) * 3]
+    vlak = lambda X, mm, okt=2: np.clip((sum3(SUM, X / [mm, mm, 1.0], 1.0, okt) - 0.5) * 3.2, -1, 1)
     # ---- beločnica (zunanja ploskev zrkla)
     m = tk == "beločnica"
     if m.any():
@@ -99,23 +126,23 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         Zs = zile_belocnice(); w, vr, r = razd_zile(Zs, np.c_[th * 0.2, ph * 11.6]); w *= gl(TH_LIM + 14, TH_LIM + 2, th)
         b = mix(b, np.where(vr[:, None] > 0, [0.62, 0.22, 0.26], [0.78, 0.28, 0.25]), 0.75 * w)
         vz_ = np.abs(sum3(SUM, P[m] * 0.6 + 40, 1.2, 3) - 0.5); w2 = gl(0.02, 0.004, vz_) * gl(0.5, 0.62, sum3(SUM, P[m] + 9, 4.0, 2)) * gl(70, 110, th); b = mix(b, (0.74, 0.40, 0.40), 0.45 * w2)  # zadnje ciliarne žile
-        C[m] = b; h[m] = 0.006 * (s2[m] - 0.5) + 0.015 * (s8[m] - 0.5) + 0.03 * w; R[m] = 0.42
+        C[m] = b; h[m] = 0.003 * (s2[m] - 0.5) + 0.004 * (s8[m] - 0.5) + 0.012 * w; R[m] = 0.45
     # ---- mišice, obroč, škripec
     m = tk == "mišica"
     if m.any():
-        pr = proge(SUM, P[m].astype(np.float64), Tm[m].astype(np.float64), 0.11, 2.2, 8); pr = np.clip((pr - 0.5) * 3.4, -1, 1); pk = proge(SUM, P[m].astype(np.float64), Tm[m].astype(np.float64), 0.45, 5.0, 7); pk = np.clip((pk - 0.5) * 3, -1, 1)
-        tr_ = np.array([0.60, 0.19, 0.16]) * (1 + 0.10 * pr + 0.08 * pk + 0.10 * (s8[m] - 0.5))[:, None]; tr_ = mix(tr_, (0.75, 0.36, 0.32), 0.28 * np.clip(pk, 0, 1))
+        pr = vlak(vl[m], 0.17); pk = vlak(vl[m] + 5, 0.62)
+        tr_ = np.array([0.60, 0.255, 0.215]) * (1 + 0.09 * pr + 0.08 * pk + 0.10 * (s30[m] - 0.5))[:, None]; tr_ = mix(tr_, (0.80, 0.55, 0.49), 0.55 * gl(0.10, 0.0, np.abs(pk - 0.15)) + 0.12 * np.clip(pr, 0, 1))  # bled perimizij med snopi
         ki = np.array([0.84, 0.845, 0.855]) * (1 + 0.09 * pr + 0.03 * (s8[m] - 0.5))[:, None]; ki = mix(ki, (0.74, 0.77, 0.82), 0.35 * np.clip(-pr, 0, 1)); ki = mix(ki, (0.88, 0.70, 0.66), 0.5 * gl(1.0, 0.0, ft[m]))
         hr = ime[m] == "troh"; ki[hr] = mix(ki[hr], (0.84, 0.88, 0.92), 0.6)  # hrustanec škripca: modrikast
         ob = ime[m] == "obroc"; ki[ob] = mix(ki[ob], (0.86, 0.84, 0.80), 0.4)
-        f = ft[m]; b = mix(tr_, ki, f); b = mix(b, C[m] * 0 + [0.935, 0.905, 0.865], 0.65 * gl(1.4, 0.0, kon[m]) * f)  # konec kite prosojen v beločnico
-        C[m] = b; h[m] = (0.05 * pr + 0.04 * pk) * (1 - f) + 0.025 * pr * f; R[m] = 0.34 + 0.06 * f
+        f = ft[m]; b = mix(tr_, ki, f); b = mix(b, C[m] * 0 + [0.935, 0.905, 0.865], 0.85 * gl(1.6, 0.3, kon[m]) * f)  # konec kite prosojen v beločnico
+        C[m] = b; h[m] = (0.006 * pr + 0.016 * pk) * (1 - f) + 0.007 * pr * f * gl(0.2, 1.4, kon[m]); R[m] = 0.50 - 0.06 * f
     # ---- vidni živec (dura)
     m = tk == "živec"
     if m.any():
-        pr = proge(SUM, P[m].astype(np.float64), zT[m].astype(np.float64), 0.14, 2.5, 8); pr = np.clip((pr - 0.5) * 3, -1, 1)
+        pr = vlak(vz_z[m], 0.2)
         b = np.array([0.89, 0.86, 0.81]) * (1 + 0.05 * pr + 0.05 * (s8[m] - 0.5))[:, None]; vv = np.abs(sum3(SUM, P[m] * np.array([1, 1, 0.35]) + 7, 1.0, 3) - 0.5); w = gl(0.02, 0.005, vv) * gl(0.45, 0.6, s30[m])
-        b = mix(b, (0.76, 0.30, 0.28), 0.6 * w); C[m] = b; h[m] = 0.03 * pr; R[m] = 0.40
+        b = mix(b, (0.76, 0.30, 0.28), 0.6 * w); C[m] = b; h[m] = 0.008 * pr; R[m] = 0.48
     # ---- šarenica: sprednja ploskev iz fotografije, zadnja pigmentni epitelij
     m = tk == "šarenica"
     if m.any():
@@ -127,17 +154,19 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     # ---- notranjost: ciliarnik, mrežnica, papila
     m = tk == "ciliarnik"
     if m.any():
-        th, ph = koti(P[m]); od = odrastki(th, ph); b = np.array([0.20, 0.10, 0.075]) * (1 + 0.25 * (s8[m] - 0.5))[:, None]; b = mix(b, (0.40, 0.22, 0.17), 0.6 * np.clip(od / 0.9, 0, 1)); b = mix(b, (0.50, 0.42, 0.36), gl(34.6, 33.0, th))
+        th, ph = koti(P[m]); od = odrastki(th, ph); b = np.array([0.44, 0.27, 0.19]) * (1 + 0.16 * (s8[m] - 0.5) + 0.07 * np.cos(72 * ph))[:, None]; b = mix(b, (0.21, 0.11, 0.08), gl(45.5, 42.5, th))  # pars plana svetlo rjava, žlebovi pars plicata temni
+        b = mix(b, (0.62, 0.42, 0.34), 0.85 * np.clip(od / 0.8, 0, 1)); b = mix(b, (0.30, 0.17, 0.12), 0.7 * gl(1.6, 0.0, ora(ph) - th))  # odrastki bledi, temen rob ob ori serrati
+        b = mix(b, (0.50, 0.42, 0.36), gl(34.6, 33.0, th))
         C[m] = b; h[m] = 0.02 * (s2[m] - 0.5); R[m] = 0.36
     Zr = zile_mreznice(); kdr = cKDTree(Zr[:, :2])
     m = (tk == "mrežnica") | (tk == "papila")
     if m.any():
         q = karta(P[m]); th, ph = koti(P[m]); af = kot_do(P[m], D_FOV) * 0.1955; ap = kot_do(P[m], D_PAP) * 0.1955
-        b = np.array([0.80, 0.42, 0.29]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.66, 0.30, 0.22), 0.35 * gl(0.06, 0.0, tig))  # žilnica skozi mrežnico
-        b = mix(b, (0.70, 0.50, 0.40), 0.55 * gl(110, 70, th)); b = mix(b, (0.62, 0.30, 0.20), 0.55 * gl(2.8, 0.6, af)); b = mix(b, (0.40, 0.16, 0.10), 0.75 * gl(0.75, 0.1, af)); b = mix(b, (0.95, 0.80, 0.55), 0.25 * gl(0.12, 0.0, af))  # makula, fovea, odsev
+        b = np.array([0.80, 0.42, 0.29]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.68, 0.31, 0.22), 0.14 * gl(0.07, 0.0, tig))  # žilnica skozi mrežnico
+        b = mix(b, (0.74, 0.46, 0.35), 0.45 * gl(100, 64, th)); b = mix(b, (0.86, 0.66, 0.54), 0.6 * gl(2.2, 0.0, th - ora(ph))); b = mix(b, (0.62, 0.30, 0.20), 0.55 * gl(2.8, 0.6, af)); b = mix(b, (0.40, 0.16, 0.10), 0.75 * gl(0.75, 0.1, af)); b = mix(b, (0.95, 0.80, 0.55), 0.25 * gl(0.12, 0.0, af))  # makula, fovea, odsev
         pap = gl(R_PAP + 0.05, R_PAP - 0.1, ap); pc = mix(np.tile([0.94, 0.76, 0.58], (m.sum(), 1)), (0.98, 0.93, 0.84), gl(0.42, 0.25, ap)); b = mix(b, pc, pap); b = mix(b, (0.55, 0.30, 0.20), 0.5 * gl(0.12, 0.0, np.abs(ap - R_PAP)))  # obroček papile
         w, vr, r = razd_zile(Zr, q, kdr); zb = np.where(vr[:, None] > 0, [0.48, 0.09, 0.10], [0.78, 0.17, 0.13]); zb = mix(zb, (0.92, 0.55, 0.45), 0.35 * (w > 0.6) * (vr == 0) * gl(0.6, 0.9, w))
-        b = mix(b, zb, gl(0.0, 0.35, w)); C[m] = b; h[m] = 0.025 * gl(0.0, 0.5, w) - 0.03 * pap * gl(0.42, 0.2, ap); R[m] = np.where(pap > 0.5, 0.5, 0.32)
+        b = mix(b, zb, gl(0.0, 0.35, w) * np.interp(r, [0.02, 0.05], [0.45, 0.95])); C[m] = b; h[m] = 0.010 * gl(0.0, 0.5, w) - 0.012 * pap * gl(0.42, 0.2, ap); R[m] = 0.6
     # ---- konec (odrezi na vrhu očnice, škripec, izvor poševnih)
     m = tk == "konec"
     if m.any():
@@ -149,7 +178,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         cm = celice(P[m], 0.22); mm_ = np.array([0.58, 0.17, 0.14]) * (0.9 + 0.2 * cm[:, 2:3]); mm_ = mix(mm_, (0.80, 0.62, 0.58), 0.7 * gl(0.05, 0.0, cm[:, 1] - cm[:, 0]))
         kt = np.array([0.91, 0.89, 0.85]) * (0.94 + 0.08 * cm[:, 2:3]); kt = mix(kt, (0.80, 0.78, 0.75), 0.5 * gl(0.04, 0.0, cm[:, 1] - cm[:, 0]))
         b = np.where(zi[:, None], zc, mix(mm_, kt, ft[m])); b[x == "troh"] = mix(kt[x == "troh"], (0.84, 0.88, 0.93), 0.6)
-        C[m] = b; h[m] = np.where(zi, 0.02 * fas, 0.02 * (cm[:, 1] - cm[:, 0])); R[m] = 0.5
+        C[m] = b; h[m] = np.where(zi, 0.02 * fas, 0.02 * (cm[:, 1] - cm[:, 0])); R[m] = 0.6
     # ---- rezna ploskev
     m = tk == "rez"
     if m.any():
@@ -158,14 +187,14 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         lam = np.sin(g * 2 * np.pi / 0.055 + (s2[m] - 0.5) * 6)
         rozc = np.array([0.74, 0.82, 0.87]) * (0.96 + 0.04 * lam)[:, None]; rozc = mix(rozc, (0.90, 0.93, 0.95), gl(0.06, 0.03, g)); rozc = mix(rozc, (0.60, 0.66, 0.74), gl(T - 0.03, T, g))  # prozorna roženica: sivomodra, epitelij svetlejši, endotelij temnejši
         bel = np.array([0.95, 0.93, 0.885]) * (0.96 + 0.04 * lam + 0.03 * (s8[m] - 0.5))[:, None]
-        zil = np.array([0.30, 0.12, 0.10]) * (1 + 0.3 * (s8[m] - 0.5))[:, None]; lum = celice(Pm, 0.07); zil = mix(zil, (0.62, 0.16, 0.14), 0.7 * gl(0.45, 0.2, lum[:, 0])); zil = mix(zil, (0.68, 0.22, 0.18), gl(ts + tu - 0.03, ts + tu, g) * (th > TH_ORA))
+        zil = np.array([0.30, 0.12, 0.10]) * (1 + 0.3 * (s8[m] - 0.5))[:, None]; lum = celice(Pm, 0.07); zil = mix(zil, (0.62, 0.16, 0.14), 0.7 * gl(0.45, 0.2, lum[:, 0])); zil = mix(zil, (0.68, 0.22, 0.18), gl(ts + tu - 0.03, ts + tu, g) * (th > ora(ph)))
         cm_ = np.array([0.55, 0.27, 0.21]) * (1 + 0.15 * (s8[m] - 0.5))[:, None]; cm_ = mix(cm_, (0.16, 0.08, 0.06), gl(ts + tu - 0.12 - odrastki(th, ph), ts + tu - 0.06 - odrastki(th, ph) * 0.5, g))
-        uv = np.where(((th > 34.3) & (th < TH_ORA))[:, None], cm_, zil); uv = np.where((th <= 34.3)[:, None], [0.62, 0.52, 0.44], uv)
+        uv = np.where(((th > 34.3) & (th < ora(ph)))[:, None], cm_, zil); uv = np.where((th <= 34.3)[:, None], [0.62, 0.52, 0.44], uv)
         fr = np.clip((g - ts - tu) / np.maximum(trr, 1e-3), 0, 1); mr = np.array([0.88, 0.64, 0.60]) * (1 + 0.03 * (s2[m] - 0.5))[:, None]
         for c0, c1, col in ((0.0, 0.08, (0.14, 0.06, 0.04)), (0.18, 0.36, (0.72, 0.46, 0.55)), (0.48, 0.62, (0.76, 0.52, 0.60)), (0.70, 0.80, (0.80, 0.58, 0.64))): mr = mix(mr, col, 0.8 * gl(c0, c0 + 0.02, fr) * gl(c1, c1 - 0.02, fr))
         lay = np.where(th < TH_LIM + 0.2, 0, np.where(g < ts, 1, np.where(g < ts + tu + 0.01, 2, 3))); bw = np.select([(lay == 0)[:, None], (lay == 1)[:, None], (lay == 2)[:, None]], [rozc, bel, uv], mr)
         kan = (zsm < 0.2) & (zr < jj + np.where(g > ts * 0.35, 0, 0.25)); lam_cr = (zsm > -0.5) & (zsm < -0.05)
-        jedro = np.array([0.92, 0.86, 0.72]) * (1 + 0.03 * (s8[m] - 0.5))[:, None]; pz = proge(SUM, Pm.astype(np.float64), zT[m].astype(np.float64), 0.16, 3.0, 8); pz = np.clip((pz - 0.5) * 3, -1, 1); jedro = mix(jedro, (0.80, 0.72, 0.64), 0.45 * np.clip(-pz, 0, 1))
+        jedro = np.array([0.92, 0.86, 0.72]) * (1 + 0.03 * (s8[m] - 0.5))[:, None]; pz = vlak(vz_z[m], 0.24, 1); jedro = mix(jedro, (0.80, 0.72, 0.64), 0.45 * np.clip(-pz, 0, 1))
         jedro = mix(jedro, (0.82, 0.76, 0.72), gl(-0.3, -0.8, zsm)); por = celice(Pm, 0.09); jedro = mix(jedro, np.where((por[:, 1] - por[:, 0] < 0.03)[:, None], [0.96, 0.95, 0.92], [0.80, 0.74, 0.66]), 0.8 * lam_cr)
         sgn = np.sign((np.cross(zT[m], N_REZ) * (Pm - ZIVEC[np.clip(zivec_koord(Pm)[3], 0, len(ZIVEC) - 1)])).sum(1))
         ot = gl(10.5, 9.0, zsm) * gl(-2.4, -2.0, zsm); art = (np.abs(zr - 0.13) < 0.075) & (sgn > 0); ven = (np.abs(zr - 0.15) < 0.09) & (sgn < 0)
@@ -179,16 +208,16 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         ic = np.array([0.40, 0.25, 0.15]) * (1 + 0.2 * (s8[m] - 0.5))[:, None]; ic = mix(ic, (0.28, 0.17, 0.10), gl(ih - 0.08, ih, hz)); ic = mix(ic, (0.56, 0.28, 0.22), gl(2.5, 2.3, r) * gl(0.03, 0.08, hz) * gl(0.22, 0.15, hz)); ic = mix(ic, (0.10, 0.06, 0.05), gl(0.06, 0.03, hz))
         b[ir] = ic[ir]
         # mišice v rezu
-        ms = np.isin(x, list(M) + ["obroc", "troh"]) & ~lens; pm_ = proge(SUM, Pm.astype(np.float64), Tm[m].astype(np.float64), 0.12, 2.5, 8); pm_ = np.clip((pm_ - 0.5) * 3, -1, 1)
-        mc = np.array([0.60, 0.18, 0.15]) * (1 + 0.12 * pm_ + 0.1 * (s8[m] - 0.5))[:, None]; mc = mix(mc, (0.80, 0.55, 0.52), 0.5 * gl(0.75, 0.95, np.abs(pm_)) * (pm_ > 0)); kc = np.array([0.92, 0.90, 0.86]) * (0.97 + 0.04 * pm_)[:, None]
+        ms = np.isin(x, list(M) + ["obroc", "troh"]) & ~lens; pm_ = vlak(vl[m], 0.2, 1); pk_ = vlak(vl[m] + 5, 0.75, 1)
+        mc = np.array([0.63, 0.265, 0.225]) * (1 + 0.12 * pm_ + 0.1 * (s8[m] - 0.5))[:, None]; mc = mix(mc, (0.82, 0.58, 0.52), 0.6 * gl(0.09, 0.0, np.abs(pk_ - 0.1))); kc = np.array([0.92, 0.90, 0.86]) * (0.97 + 0.04 * pm_)[:, None]
         mc = mix(mc, kc, ft[m]); b[ms] = mc[ms]
         # leča
         rl = np.hypot(Pm[:, 0], Pm[:, 1]); Lf = leca(Pm); jl = ((rl / 4.75) ** 2 + ((Pm[:, 2] - 7.3) / 2.05) ** 2); lc = np.array([0.95, 0.90, 0.72]) * (0.97 + 0.03 * np.sin(np.sqrt(jl) * 70))[:, None]
         lc = mix(lc, (0.90, 0.76, 0.46), gl(0.42, 0.30, jl)); lc = mix(lc, (0.99, 0.97, 0.92), gl(-0.05, -0.01, Lf)); b[lens] = lc[lens]
-        C[m] = b; hh = 0.015 * pm_ * ms + 0.01 * lam * st; h[m] = hh; R[m] = 0.55
+        C[m] = b; hh = 0.004 * pm_ * ms + 0.001 * lam * st; h[m] = hh; R[m] = 0.62
     m = tk == "rez-steklovina"
     if m.any():
-        pr = proge(SUM, P[m].astype(np.float64), np.tile([0, 0, 1.0], (m.sum(), 1)), 0.5, 4.0, 6); b = np.array([0.74, 0.84, 0.90]) * (1 + 0.04 * (pr - 0.5) + 0.03 * (s30[m] - 0.5))[:, None]
+        pr = sum3(SUM, P[m] * [1, 1, 0.12], 0.5, 2); b = np.array([0.74, 0.84, 0.90]) * (1 + 0.04 * (pr - 0.5) + 0.03 * (s30[m] - 0.5))[:, None]
         cl = np.hypot(*(P[m][:, :2] - D_PAP[:2] * 11 * np.clip((7.0 - P[m][:, 2]) / 18, 0, 1)[:, None]).T); b = mix(b, (0.90, 0.94, 0.95), 0.6 * gl(1.0, 0.6, cl)); C[m] = b; h[m] = 0; R[m] = 0.2
     return np.clip(C, 0, 1), h, np.clip(R, 0.08, 1)
 

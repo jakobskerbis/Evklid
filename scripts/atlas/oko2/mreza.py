@@ -150,6 +150,9 @@ def pokrov(V, rob, korak, oznaka=None, drobno=0.12):
         if not manj or not len(Q): break
         mk = np.array(manj); i0, i1 = mk // 10**7, mk % 10**7; Mm = (P2[i0] + P2[i1]) / 2; Rm = np.linalg.norm(P2[i0] - P2[i1], axis=1) / 2
         d, j = cKDTree(Mm).query(Q); Q = Q[d > Rm[j] * 2.0 + 0.05]
+    if 0 < len(manj) <= 60 and len(Q):  # posamezni robovi oboda, ki jih ne pokvarijo notranje točke: obračanje diagonal
+        F = vsili_robove(X, D.simplices.astype(np.int64), [(k // 10**7, k % 10**7) for k in manj]); F = F[notri_t(X[F].mean(1))]
+        E = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1); ek = set((E[:, 0] * 10**7 + E[:, 1]).tolist()); manj = [k for k in rob_k if k not in ek]
     if manj:  # redko: obod brez notranjih točk ne da vseh robov → earcut (vedno ohrani robove oboda)
         import mapbox_earcut as me
         Z = zanke(seg); gl = [sum(notri_pol(P2[L[0]], P2[M]) for M in Z if M is not L) for L in Z]; F = []
@@ -162,6 +165,28 @@ def pokrov(V, rob, korak, oznaka=None, drobno=0.12):
     print("  rez", len(F), "trikotnikov, manjka robov", len(manj))
     X3d = X3(X); X3d[:nb] = V[u]; nrm = np.cross(X3d[F[:, 1]] - X3d[F[:, 0]], X3d[F[:, 2]] - X3d[F[:, 0]]); F = np.where(((nrm @ N_REZ) < 0)[:, None], F[:, ::-1], F)
     F = brez_ploscatih(X3d, F); k, i = np.unique(F, return_inverse=True); return X3d[k], i.reshape(-1, 3)
+
+
+def vsili_robove(X, F, robovi):
+    """V triangulacijo ravnine vstavi manjkajoče robove (a, b) z obračanjem diagonal, ki jih sekajo."""
+    F = [list(t) for t in F]; kr = lambda p, q, r: (X[q][0] - X[p][0]) * (X[r][1] - X[p][1]) - (X[q][1] - X[p][1]) * (X[r][0] - X[p][0])
+    F = [t if kr(*t) > 0 else t[::-1] for t in F]; R = {(t[j], t[(j + 1) % 3]): i for i, t in enumerate(F) for j in range(3)}
+    for a, b in robovi:
+        for _ in range(200):
+            if (a, b) in R or (b, a) in R: break
+            sek = [(p, q) for (p, q) in R if p < q and (q, p) in R and not {p, q} & {a, b} and kr(a, b, p) * kr(a, b, q) < 0 and kr(p, q, a) * kr(p, q, b) < 0]; ob = False
+            for p, q in sek:
+                i, j = R[(p, q)], R[(q, p)]; c = next(v for v in F[i] if v not in (p, q)); d = next(v for v in F[j] if v not in (p, q))
+                if kr(c, d, p) * kr(c, d, q) >= 0 or (len(sek) > 1 and kr(a, b, c) * kr(a, b, d) < 0 and np.random.random() < 0.5): continue  # nekonveksen štirikotnik
+                for k in (i, j):
+                    for m in range(3): R.pop((F[k][m], F[k][(m + 1) % 3]), None)
+                F[i], F[j] = [c, p, d], [d, q, c]
+                for k in (i, j):
+                    if kr(*F[k]) < 0: F[k] = F[k][::-1]
+                    for m in range(3): R[(F[k][m], F[k][(m + 1) % 3])] = k
+                ob = True; break
+            if not ob: break
+    return np.array(F, np.int64)
 
 
 def brez_ploscatih(X, F):
@@ -229,7 +254,7 @@ def razdeli_telo(Vc, Nc, M):
     del_ = np.full(len(Vc), "misice", object); tk = np.full(len(Vc), "mišica", object)
     O = zunaj(Vc); ts, tu, tr_, T, th, ph, ap, af = plasti(Vc); zun = O > -T / 2; st = ime == "stena"
     for m, dl, t in ((st & zun & (th < TH_LIM + 0.4), "rozenica", "roženica"), (st & zun & (th >= TH_LIM + 0.4), "belocnica", "beločnica"), (st & ~zun & (th < 32.6), "rozenica", "roženica"),
-                     (st & ~zun & (th >= 32.6) & (th < TH_ORA), "zilnica", "ciliarnik"), (st & ~zun & (th >= TH_ORA), "mreznica", "mrežnica"), (st & ~zun & (ap < R_PAP + 0.05), "vidni-zivec", "papila"),
+                     (st & ~zun & (th >= 32.6) & (th < ora(ph)), "zilnica", "ciliarnik"), (st & ~zun & (th >= ora(ph)), "mreznica", "mrežnica"), (st & ~zun & (ap < R_PAP + 0.05), "vidni-zivec", "papila"),
                      (ime == "sarenica", "sarenica", "šarenica"), (ime == "zivec", "vidni-zivec", "živec")):
         del_[m] = dl; tk[m] = t
     konec = (np.abs(d["vrh"]) < 0.05) & (Nc @ -OS_ORB > 0.85); del_[konec & (ime == "zivec")] = "vidni-zivec"; tk[konec] = "konec"
@@ -265,8 +290,8 @@ def main(m, naprava):
     c = CILJ[naprava]; z = np.load(f"{m}/polja.npz"); M = pickle.load(open(f"{m}/misice.pkl", "rb")); k = float(z["K"]); kosi = []; phiF = lambda V: V @ N_REZ - D_REZ
     def telo_kos(Fd, lo, cilj, imena):
         V, F = zaprta(Fd, lo, k, cilj); Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
-        if imena == "telo":  # limbus: gladka meja roženica–beločnica (rez po stožcu)
-            th = koti(V)[0] - (TH_LIM + 0.4); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
+        for meja in ((lambda th, ph: th - (TH_LIM + 0.4)), (lambda th, ph: th - ora(ph))) if imena == "telo" else ():  # limbus (stožec) in ora serrata: gladki meji
+            th = meja(*koti(V)); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
             Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
         f = phiF(V); m = np.abs(f) < 0.004; V[m] += np.outer(np.where(f[m] >= 0, 0.004, -0.004) - f[m], N_REZ)  # nobeno oglišče ne leži na ravnini
         Vn, Fp, Fn, ip, im, rob = razrezi(V, F, phiF(V))

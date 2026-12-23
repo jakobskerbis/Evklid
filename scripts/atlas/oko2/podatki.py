@@ -44,16 +44,17 @@ if __name__ == "__main__":
         if q["id"] in T: q["tocke"] = T[q["id"]]
     moker = dict(sijaj=0.05, rob=0.04, aoPbr=0.45, aoTekstura=0.85)
     TK = {"beločnica": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", **moker),
-          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.06, lak=0.0, prosojnost=0.05, fresnel=0.3, spekular=0.45, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85]),
-          "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.3, lakHrap=0.6, **moker),
-          "mrežnica": dict(barva="#d9835e", lak=0.3, lakHrap=0.55, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
-          "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.3, lakHrap=0.55, robBarva="#ff8a7a", **moker),
+          "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.06, lak=0.0, prosojnost=0.05, fresnel=0.3, spekular=0.45, zrcalo=True, rob=0, ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
+                          limbus=dict(barva="#8f979c", barva2="#e6e1da", moc=0.85, sredisce=[0, 0, round(ZC / 1000, 5)], os=[0, 0, 1], r0=0.0049, r1=0.0061)),
+          "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
+          "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
+          "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.18, lakHrap=0.6, spekular=0.6, robBarva="#ff8a7a", **moker),
           "konec": dict(barva="#e9dfc8", lak=0.1, lakHrap=0.6, sijaj=0.04, rob=0.0, aoPbr=0.0, aoTekstura=0.6),
           "leča": dict(barva="#f3e4b6", tekstura=False, hrap=0.08, lak=0.4, lakHrap=0.1, prosojnost=0.42, fresnel=0.4, rob=0.2, robBarva="#fff0c8", ao=0.3, zrno=0, relief=0, globina=True),
-          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=0.1, lak=0, prosojnost=0.05, fresnel=0.2, rob=0, ao=0, zrno=0, relief=0),
+          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.03, fresnel=0.1, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#f3efe6", tekstura=False, hrap=0.35, lak=0.2, prosojnost=0.75, rob=0.1, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#d4e4ea", lak=0.05, lakHrap=0.6, prosojnost=0.16, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
+          "rez-steklovina": dict(barva="#d4e4ea", lak=0.05, lakHrap=0.6, prosojnost=0.10, spekular=0.2, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("beločnica", "roženica", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
     crna = dict(barva="#050303", prosojnost=1, sijaj=0, lak=0, ucnaBarva="#050303")
     skrij_c = ["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]

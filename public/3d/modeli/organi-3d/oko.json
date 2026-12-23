@@ -29,7 +29,24 @@
    "ucnaRob": [
     0.06,
     0.85
-   ]
+   ],
+   "limbus": {
+    "barva": "#8f979c",
+    "barva2": "#e6e1da",
+    "moc": 0.85,
+    "sredisce": [
+     0,
+     0,
+     0.00469
+    ],
+    "os": [
+     0,
+     0,
+     1
+    ],
+    "r0": 0.0049,
+    "r1": 0.0061
+   }
   },
   "šarenica": {
    "barva": "#6f4a2c",
@@ -43,8 +60,8 @@
   },
   "ciliarnik": {
    "barva": "#4b231e",
-   "lak": 0.3,
-   "lakHrap": 0.6,
+   "lak": 0.0,
+   "spekular": 0.4,
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
@@ -52,8 +69,8 @@
   },
   "mrežnica": {
    "barva": "#d9835e",
-   "lak": 0.3,
-   "lakHrap": 0.55,
+   "lak": 0.0,
+   "spekular": 0.35,
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
@@ -79,8 +96,9 @@
   },
   "mišica": {
    "barva": "#a8443a",
-   "lak": 0.3,
-   "lakHrap": 0.55,
+   "lak": 0.18,
+   "lakHrap": 0.6,
+   "spekular": 0.6,
    "robBarva": "#ff8a7a",
    "sijaj": 0.05,
    "rob": 0.04,
@@ -114,10 +132,11 @@
   "steklovina": {
    "barva": "#cfe3ea",
    "tekstura": false,
-   "hrap": 0.1,
+   "hrap": 1,
    "lak": 0,
-   "prosojnost": 0.05,
-   "fresnel": 0.2,
+   "spekular": 0,
+   "prosojnost": 0.03,
+   "fresnel": 0.1,
    "rob": 0,
    "ao": 0,
    "zrno": 0,
@@ -146,7 +165,8 @@
    "barva": "#d4e4ea",
    "lak": 0.05,
    "lakHrap": 0.6,
-   "prosojnost": 0.16,
+   "prosojnost": 0.1,
+   "spekular": 0.2,
    "sijaj": 0,
    "rob": 0,
    "aoPbr": 0,
@@ -179,7 +199,24 @@
    "ucnaRob": [
     0.06,
     0.85
-   ]
+   ],
+   "limbus": {
+    "barva": "#8f979c",
+    "barva2": "#e6e1da",
+    "moc": 0.85,
+    "sredisce": [
+     0,
+     0,
+     0.00469
+    ],
+    "os": [
+     0,
+     0,
+     1
+    ],
+    "r0": 0.0049,
+    "r1": 0.0061
+   }
   },
   "šarenica-p": {
    "barva": "#6f4a2c",
@@ -193,8 +230,8 @@
   },
   "ciliarnik-p": {
    "barva": "#4b231e",
-   "lak": 0.3,
-   "lakHrap": 0.6,
+   "lak": 0.0,
+   "spekular": 0.4,
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
@@ -202,8 +239,8 @@
   },
   "mrežnica-p": {
    "barva": "#d9835e",
-   "lak": 0.3,
-   "lakHrap": 0.55,
+   "lak": 0.0,
+   "spekular": 0.35,
    "sijaj": 0.05,
    "rob": 0.04,
    "aoPbr": 0.45,
@@ -229,8 +266,9 @@
   },
   "mišica-p": {
    "barva": "#a8443a",
-   "lak": 0.3,
-   "lakHrap": 0.55,
+   "lak": 0.18,
+   "lakHrap": 0.6,
+   "spekular": 0.6,
    "robBarva": "#ff8a7a",
    "sijaj": 0.05,
    "rob": 0.04,
@@ -264,10 +302,11 @@
   "steklovina-p": {
    "barva": "#cfe3ea",
    "tekstura": false,
-   "hrap": 0.1,
+   "hrap": 1,
    "lak": 0,
-   "prosojnost": 0.05,
-   "fresnel": 0.2,
+   "spekular": 0,
+   "prosojnost": 0.03,
+   "fresnel": 0.1,
    "rob": 0,
    "ao": 0,
    "zrno": 0,
@@ -470,14 +509,14 @@
    ],
    "tocke": {
     "celota": [
-     -0.00589,
-     0.00074,
-     -0.02079
+     -0.00526,
+     0.00064,
+     -0.02187
     ],
     "prerez": [
-     -0.00589,
-     0.00074,
-     -0.02079
+     -0.00526,
+     0.00064,
+     -0.02187
     ]
    }
   },
@@ -627,8 +666,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 202471,
-  "telefon": 61203
+  "racunalnik": 204724,
+  "telefon": 61201
  },
  "luci": [
   {
