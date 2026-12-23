@@ -573,8 +573,8 @@ export function odpriModel(el, mod, opts = {}) {
     if (w <= 1 || w === sirina || !model) return; // oder v skritem koraku lekcije je 0 × 0
     const prva = !sirina;
     sirina = w;
+    postaviNadzor(); // tudi ob prvi pravi širini: model, sestavljen v skritem koraku, je stikala postavil po takratnem oknu
     if (prva) return;
-    postaviNadzor();
     if (!avto || !model.group || uporabnikovKader()) return;
     const zavrten = !kit.leti && smerKamere().angleTo(avto.smer) > 0.01;
     const [c, r] = avto.cel && typeof model.okvir === "function" ? kadrModela() : [avto.c, avto.r];

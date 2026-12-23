@@ -189,14 +189,14 @@ test("3D v brskalniku AUDIT-306: puščice v izbirah, stikala srca in kader po z
     }));
 
     await t.test("7958492932: srce v lekciji, stikala po zožitvi okna ne prekrijejo gumbov", () => seja({ width: 740, height: 800 }, async (p) => {
-      const odpri = async () => {
+      const odpri = async (skrit = false) => {
         await p.goto(`${base}/healthz`); // brez CSP strani /3d in brez njene skripte
-        await p.evaluate(async () => {
-          document.body.innerHTML = '<div id="m" style="padding:0 16px"></div>';
+        await p.evaluate(async (skrit) => {
+          document.body.innerHTML = `<div${skrit ? " hidden" : ""}><div id="m" style="padding:0 16px"></div></div>`;
           for (const href of ["/style.css", "/3d/3d.css"]) document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href }));
           const { mountSim } = await import("/sim/index.js");
           mountSim("3d-organ-srce", document.getElementById("m"), { raven: 1 });
-        });
+        }, skrit);
         await nalozen(p);
         await slicici(p);
       };
@@ -223,6 +223,14 @@ test("3D v brskalniku AUDIT-306: puščice v izbirah, stikala srca in kader po z
       assert.deepEqual(await videz(), ozko, "enako kot ob prvem odprtju pri 320 px");
       enako(kOzko, await kamera(p), "kader srca");
       assert.ok(nazaj.d < kOzko.d);
+      // model je sestavljen v skritem koraku lekcije pri 740 px, okno se zoži, šele nato se korak pokaže
+      await p.setViewportSize({ width: 740, height: 800 });
+      await odpri(true);
+      await p.setViewportSize({ width: 320, height: 800 });
+      await p.evaluate(() => { document.getElementById("m").parentElement.hidden = false; });
+      await p.waitForFunction(() => document.querySelector(".k3-pregled").k3Pregled.kit.velikost.w > 1, null, { timeout: 20000 });
+      await slicici(p);
+      assert.deepEqual(await videz(), ozko, "skriti korak, pokazan pri 320 px");
     }));
   } finally {
     await browser.close();
