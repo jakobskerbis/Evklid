@@ -87,7 +87,7 @@ Razmerja so $\frac{BD}{DC} = \frac{1}{3}$, $\frac{CE}{EA} = 1$ in $\frac{AF}{FB}
 :::premisli
 Zakaj transverzala nikoli ne seka vseh treh stranic v notranjosti?
 ---
-Premica razdeli ravnino na dva dela. Stranico seka v notranjosti le, če sta njeni krajišči na različnih straneh. Tri oglišča se razdelijo $2 : 1$ ali $3 : 0$, zato premica seka v notranjosti dve stranici ali nobene.
+Premica, ki ne gre skozi oglišče, razdeli ravnino na dva dela, oglišča pa ležijo na eni ali drugi strani. Stranico seka v notranjosti le, če sta njeni krajišči na različnih straneh. Tri oglišča se razdelijo $2 : 1$ ali $3 : 0$, zato premica seka v notranjosti dve stranici ali nobene.
 :::
 
 **Kdaj kaj.** Ceva odgovarja na vprašanje »ali se tri premice iz oglišč sekajo v eni točki«, Menelaj na »ali tri točke ležijo na premici«. Pri težjih nalogah izreka kombiniramo, pogosto na pomožnem trikotniku, ki ga sestavimo sami.
@@ -177,7 +177,7 @@ $\frac{BD}{DC} = \frac{2}{3}$. $E$ in $F$ sta na stranicah, zato je $D$ na podal
 
 ## Pogoste napake
 
-- **Razmerja niso v krogu.** Zapis $\frac{BD}{DC} \cdot \frac{EA}{CE} \cdot \frac{AF}{FB}$ se zdi enakovreden, saj so »vse tri stranice notri«. Toda en ulomek je obrnjen, zato zmnožek ni več $1$. Vedno obhodi trikotnik: oglišče, točka, oglišče, točka …
+- **Razmerja niso v krogu.** Zapis $\frac{BD}{DC} \cdot \frac{EA}{CE} \cdot \frac{AF}{FB}$ se zdi enakovreden, saj so »vse tri stranice notri«. Toda en ulomek je obrnjen, zato zmnožek ni več $1$, razen če je $CE = EA$. Vedno obhodi trikotnik: oglišče, točka, oglišče, točka …
 - **Del proti celoti.** Namesto $\frac{BD}{DC}$ dijak vzame $\frac{BD}{BC}$, ker je dolžina $BC$ podana. Izreka pa govorita o delih. V vsakem ulomku sta razdalji od iste točke do obeh krajišč njene stranice.
 - **Zamenjava izrekov.** Ceva je za tri premice iz oglišč skozi isto točko, Menelaj za tri točke na eni premici. Pri Menelaju je vedno ena ali tri točke na podaljških. Kdor pri Menelaju postavi vse točke na stranice, dobi nemogočo sliko.
 - **Ploščina z linearnim merilom.** Pri merilu $1 : 50\,000$ je $1\,\mathrm{cm}^2$ v naravi $0{,}25\,\mathrm{km}^2$, ne $0{,}5\,\mathrm{km}^2$. Ploščine podobnih likov so v razmerju $k^2$.
@@ -186,7 +186,7 @@ $\frac{BD}{DC} = \frac{2}{3}$. $E$ in $F$ sta na stranicah, zato je $D$ na podal
 
 - Podobni liki imajo enake kote in sorazmerne stranice s koeficientom $k$; ploščine so v razmerju $k^2$. Razmerja dolžin na zemljevidu so enaka kot v naravi.
 - Orodji za razmerja: vzporednica (podobni trikotniki) in skupna višina (razmerje ploščin je razmerje osnovnic).
-- Cevov izrek: $AD$, $BE$, $CF$ so sočasne natanko tedaj, ko je $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = 1$.
+- Cevov izrek: za $D$, $E$, $F$ v notranjosti stranic so $AD$, $BE$, $CF$ sočasne natanko tedaj, ko je $\frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = 1$.
 - Menelajev izrek: $D$, $E$, $F$ na nosilkah stranic so kolinearne natanko tedaj, ko je isti zmnožek $1$ in je ena ali so vse tri točke na podaljških.
 - Ulomke piši z obhodom $B \to D \to C \to E \to A \to F \to B$; v vsakem sta razdalji od iste točke.
 - Pri težjih nalogah izberi pomožni trikotnik in transverzalo ali kombiniraj Cevo in Menelaja.

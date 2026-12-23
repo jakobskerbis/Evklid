@@ -41,7 +41,7 @@ Iz Tininega računa izluščimo tri pravila.
 :::premisli
 Vrečka orehov z maso $0{,}24$ kg stane $3{,}89$ €. Ali kilogram orehov stane več ali manj kot $3{,}89$ €, in približno kolikokrat? Napovej, šele nato oceni ceno.
 ---
-Več, ker je $0{,}24$ kg manj kot kilogram, in sicer približno 4-krat, ker je to skoraj četrt kilograma. Ocena: $4 : 0{,}25 = 16$ € za kilogram. Deljenje s številom, manjšim od 1, rezultat poveča.
+Več, ker je $0{,}24$ kg manj kot kilogram, in sicer približno 4-krat, ker je to skoraj četrt kilograma. Ocena: $4 : 0{,}25 = 16$ € za kilogram. Deljenje s številom med $0$ in $1$ rezultat poveča.
 :::
 
 ### Red velikosti
@@ -170,8 +170,8 @@ $365 \cdot 10^6$ € $= 3{,}65 \cdot 10^8$ €, zaokroženo $4 \cdot 10^8$ €. 
 ## Pogoste napake
 
 - **Lažna natančnost.** Kdor Fermijev rezultat zapiše kot $365\,000\,000$ €, se dela, da ga pozna na evro natančno. Predpostavke so le približne, zato zapiši $4 \cdot 10^8$ € ali »približno 400 milijonov evrov«.
-- **Meja v napačni smeri.** Če pri vprašanju »ali je dovolj« vse cene zaokrožiš navzdol, dobiš spodnjo mejo. Ta ne pove ničesar o tem, ali je denarja dovolj, saj je prava vsota lahko večja. Za »dovolj« potrebuješ zgornjo mejo.
-- **»Deljenje vedno zmanjša.«** Kdor misli tako, oceni $10 : 0{,}5$ kot $5$. Deljenje s številom, manjšim od $1$, rezultat poveča: $10 : 0{,}5 = 20$, in deliti z $0{,}1$ pomeni množiti z $10$.
+- **Meja v napačni smeri.** Če pri vprašanju »ali je dovolj« vse cene zaokrožiš navzdol, dobiš spodnjo mejo. Ta sama ne zagotovi, da je denarja dovolj, saj je prava vsota lahko večja. Za »dovolj« potrebuješ zgornjo mejo.
+- **»Deljenje vedno zmanjša.«** Kdor misli tako, oceni $10 : 0{,}5$ kot $5$. Deljenje s številom med $0$ in $1$ rezultat poveča: $10 : 0{,}5 = 20$, in deliti z $0{,}1$ pomeni množiti z $10$.
 - **Pozabljena pretvorba enot.** Če pozabiš, da je evro 100 centov ali da je kilogram 1000 gramov, zgrešiš red velikosti za faktor $100$ ali $1000$. Enote piši ob vsakem številu.
 - **Zaokroževanje po pravilu tam, kjer ni smiselno.** $11{,}5$ tovornjaka ali $4{,}4$ plastenke ne zaokrožiš kar po pravilu. Ko mora vse priti zraven, zaokrožiš navzgor.
 
@@ -189,7 +189,7 @@ Predstavljaj si stolpnico, v kateri vsako nadstropje pomeni en red velikosti. V 
 
 Množenje z $10^n$ je vožnja z dvigalom za $n$ nadstropij navzgor. Ko v Fermijevi nalogi $10^6$ evrov na dan pomnožiš s $365 = 3{,}65 \cdot 10^2$ dnevi, se pelješ $6 + 2 = 8$ nadstropij visoko.
 
-Napaka za faktor $2$ te pusti v istem nadstropju ali v sosednjem stanovanju. Napaka za faktor $10$ pa te odpelje v napačno nadstropje. Zato ocena dopušča majhne netočnosti, ne dopušča pa pozabljene pretvorbe centov v evre.
+Napaka za faktor $2$ te pusti v istem ali kvečjemu v sosednjem nadstropju. Napaka za faktor $10$ pa te vedno prestavi za celo nadstropje, napaka za faktor $100$ kar za dve. Zato ocena dopušča majhne netočnosti, ne dopušča pa pozabljene pretvorbe centov v evre.
 
 ## Drugače: Bolj natančno
 
@@ -215,7 +215,7 @@ Napaka za faktor $2$ te pusti v istem nadstropju ali v sosednjem stanovanju. Nap
 
 ? Katero od števil $20$, $200$, $2000$, $20\,000$ je najbližje vrednosti izraza $\dfrac{0{,}52 \cdot 397}{0{,}098}$?
 - $20$
-~ Deljenje z $0{,}1$ si naredil kot deljenje z $10$. Deljenje s številom, manjšim od 1, rezultat poveča.
+~ Deljenje z $0{,}1$ si naredil kot deljenje z $10$. Deljenje s številom med $0$ in $1$ rezultat poveča.
 - $200$
 ~ Izračunal si le števec $0{,}5 \cdot 400 = 200$ in pozabil deliti z $0{,}098$.
 + $2000$
@@ -223,12 +223,12 @@ Napaka za faktor $2$ te pusti v istem nadstropju ali v sosednjem stanovanju. Nap
 ~ Število $0{,}098$ si zaokrožil na $0{,}01$ namesto na $0{,}1$. Število $0{,}098$ je skoraj desetina, ne stotina.
 > $0{,}52 \cdot 397 \approx 0{,}5 \cdot 400 = 200$, nato $200 : 0{,}1 = 2000$. Natančna vrednost je približno $2107$.
 
-? Tina vse cene v košarici zaokroži **navzdol** na pol evra in dobi $15$ €. V denarnici ima $20$ €. Kaj lahko zanesljivo sklepa?
+? Tina gre spet v trgovino. Tokrat ima v košarici $11$ izdelkov. Vse cene zaokroži **navzdol** na pol evra in dobi $16{,}50$ €. V denarnici ima $20$ €. Kaj lahko zanesljivo sklepa?
 - Denarja je zagotovo dovolj.
-~ Navzdol zaokrožena vsota je spodnja meja. Prava vsota je večja, lahko tudi več kot $20$ €.
-+ Prava vsota je vsaj $15$ €, ali je denarja dovolj, pa še ne ve.
+~ Navzdol zaokrožena vsota je spodnja meja. Pri vsakem izdelku lahko manjka skoraj pol evra, zato je prava vsota lahko tudi več kot $20$ €.
++ Prava vsota je vsaj $16{,}50$ €, ali je denarja dovolj, pa še ne ve.
 - Denarja je zagotovo premalo.
-~ Za ta sklep bi morala spodnja meja preseči $20$ €. $15$ € je pod mejo.
+~ Za ta sklep bi morala spodnja meja preseči $20$ €. Spodnja meja $16{,}50$ € pa je manjša od $20$ €.
 > Zaokroževanje navzdol da spodnjo mejo. Za odločitev »dovolj« Tina potrebuje zgornjo mejo, torej vse cene navzgor.
 
 ? Luka oceni, koliko tehta $1000$ € v kovancih po 10 centov, če en kovanec tehta približno $4$ g. Korak 1: $1000$ € je $10\,000$ kovancev. Korak 2: $10\,000 \cdot 4\,\text{g} = 40\,000\,\text{g}$. Korak 3: $40\,000\,\text{g} = 400\,\text{kg}$. Kateri korak je napačen?

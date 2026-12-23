@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/trikotnik.md
-sha256: 00f1f2be70281f7c0b93f3e1ec5479a00de351e15db8a0e0b430f7820552e6d3
+sha256: 887c2f13bce3befc6a783028e404715c14d27eb1e89b12cc823c5d1da4de1e16
 Model: točke so v evklidskem prostoru `P` (ali v vektorskem prostoru `V`, kjer je trditev vektorska), konkretni
 trikotniki pa v ravnini ℂ (z = x + yi). Koti `∠` so neorientirani in v radianih (θ° = θ·π/180); stopinjske račune
 (Primeri, Naloga 1) dokazujemo s stopinjami kot števili. Skladnost je Mathlibova `≅` (enake vse razdalje med
