@@ -418,6 +418,8 @@ export function zgradi(THREE, ctx = {}) {
   const matN = mat({ color: BARVE.sever, emissive: BARVE.sever, sheenColor: "#ffd0cc", ...lak });
   const matS = mat({ color: BARVE.jug, emissive: BARVE.jug, sheenColor: "#d0dcff", ...lak });
   const matCrka = mat({ color: BARVE.crka, roughness: 0.3, clearcoat: 0.8, emissive: "#ffffff", emissiveIntensity: 0.18 });
+  const matCrkaZg = mat({ color: BARVE.crka, roughness: 0.3, emissive: "#ffffff", emissiveIntensity: 0.18, transparent: true, opacity: 0, depthWrite: false });
+  const smerPogleda = new THREE.Vector3();
   const matBaker = mat({ color: "#d88a58", roughness: 0.24, metalness: 0.85, clearcoat: 0.6, clearcoatRoughness: 0.12, emissive: "#3a1606", emissiveIntensity: 1 });
   const matTok = mat({ color: BARVE.tok, roughness: 0.3, clearcoat: 0.8, emissive: BARVE.tok, emissiveIntensity: 0.45 });
   const matNotr = new THREE.MeshStandardMaterial({ color: BARVE.notranjost, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide, roughness: 0.5 });
@@ -479,7 +481,13 @@ export function zgradi(THREE, ctx = {}) {
       for (const [arr, cg, x] of [[d.n, crkaN, L / 4], [d.s, crkaS, -L / 4]]) {
         arr.push(crkaMesh(cg, matCrka, x, 0, h - 0.001, 0, 0, 0.11));
         arr.push(crkaMesh(cg, matCrka, x, 0, -h + 0.001, Math.PI, 0, 0.11));
-        arr.push(crkaMesh(cg, matCrka, x, h - 0.001, 0, 0, -Math.PI / 2, 0.11));
+        // črka na zgornji ploskvi se pokaže šele ob pogledu od zgoraj: postrani je nad črko spredaj videti kot strešica (»Ŝ«)
+        const zg = crkaMesh(cg, matCrkaZg, x, h - 0.001, 0, 0, -Math.PI / 2, 0.11);
+        zg.onBeforeRender = (r, sc, kamera, gm, mat) => {
+          kamera.getWorldDirection(smerPogleda);
+          mat.opacity = Math.min(1, Math.max(0, (-smerPogleda.y - 0.5) / 0.2));
+        };
+        arr.push(zg);
       }
       g.add(...d.n, ...d.s);
     } else if (ime === "vodnik") {
