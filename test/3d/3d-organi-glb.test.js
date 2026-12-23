@@ -43,7 +43,7 @@ test("organi iz GLB: vsak GLB ima vir v public/3d/viri.json, brez NC in ND", () 
     assert.ok(zanj.length >= 2, `${f}: premalo virov (${zanj.map((v) => v.id)})`);
     for (const v of zanj) assert.ok(!/\b(NC|ND)\b|non-?commercial|no-?deriv/i.test(v.licenca), `${f}: vir ${v.id} ima licenco ${v.licenca}`);
   }
-  for (const [vzorec, id] of [["organi-3d/mozgani.glb", "openneuro-ds000001"], ["organi-3d/oko.glb", "hubmap-hra-oko"], ["organi-3d/srce.glb", "z-anatomy"], ["organi-3d/ledvica.glb", "hubmap-hra-ledvica"], ["organi-3d/jetra.glb", "evklid-telo"]]) {
+  for (const [vzorec, id] of [["organi-3d/mozgani.glb", "openneuro-ds000001"], ["organi-3d/oko.glb", "hubmap-hra-oko"], ["organi-3d/srce.glb", "rodero-2021-povprecno-srce"], ["organi-3d/ledvica.glb", "hubmap-hra-ledvica"], ["organi-3d/jetra.glb", "evklid-telo"]]) {
     assert.ok(viri.some((v) => v.id === id && v.datoteke.some((d) => ujema(d, vzorec))), `${vzorec}: manjka vir ${id}`);
   }
   // deli »(HRA)« (HuBMAP Human Reference Atlas, CC BY 4.0) zahtevajo vir hubmap-hra-<organ> za to datoteko
@@ -165,25 +165,15 @@ for (const { e, mod } of organi) {
   });
 }
 
-test("srce: stene iz CT (Rodero 2021) in prostorska tekstura reza z virom (Visible Woman, NLM)", () => {
+test("srce: vir oblike (Rodero 2021, CC BY 4.0) je v virih, v CREDITS.txt in v Podrobnostih", () => {
   const j = JSON.parse(fs.readFileSync(path.join(MAPA, "srce.json"), "utf8"));
-  assert.ok(fs.existsSync(path.join(MAPA, "srce-tkivo.png")), "manjka srce-tkivo.png");
   const viri = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "3d", "viri.json"), "utf8")).viri;
-  const nlm = viri.find((x) => x.id === "nlm-visible-human");
-  assert.ok(nlm && /Courtesy of the U\.S\. National Library of Medicine/.test(nlm.avtor) && nlm.datoteke.includes("organi-3d/srce-tkivo.png"));
-  assert.ok(/ne podpira|not endorse/i.test(nlm.opis), "NLM: brez namiga o podpori");
   const ct = viri.find((x) => x.id === "rodero-2021-povprecno-srce");
-  assert.ok(ct && ct.licenca === "CC BY 4.0" && ct.datoteke.includes("organi-3d/srce*.glb"));
-  assert.match(fs.readFileSync(path.join(MAPA, "CREDITS.txt"), "utf8"), /Courtesy of the U\.S\. National Library of Medicine/);
-  // vir je viden tudi ob srcu (Podrobnosti organa → Viri), ne le v atlasu (j 18. 11.: teksture VH ostanejo)
+  assert.ok(ct && ct.licenca === "CC BY 4.0" && /4593739/.test(ct.url) && ct.datoteke.includes("organi-3d/srce*.glb"));
+  assert.match(fs.readFileSync(path.join(MAPA, "CREDITS.txt"), "utf8"), /srce\.glb[\s\S]*Rodero C\.[\s\S]*10\.5281\/zenodo\.4593739,\s+CC BY 4\.0/);
+  // vir je viden tudi ob srcu (Podrobnosti organa → Viri), ne le v atlasu
   const vo = (j.podrobnosti?.odseki || []).find((x) => x.naslov === "Viri");
-  assert.ok(vo && /Courtesy of the U\.S\. National Library of Medicine/.test(vo.besedilo) && /ne podpira/.test(vo.besedilo), "srce: Podrobnosti → Viri z navedbo NLM");
-  // po peki s srce_ct (prerez.volumen v srce.json): tekstura reza ob GLB, stene CT kot svoji deli (en zaprt volumen)
-  const v = j.prerez?.volumen;
-  if (!v) return;
-  assert.ok(v.n.length === 3 && v.ploscice.length === 2 && v.korak > 0 && v.korak <= 0.002, "srce.json: prerez.volumen");
-  assert.ok(fs.existsSync(path.join(MAPA, v.slika)), `manjka ${v.slika}`);
-  assert.ok(j.tkiva.miokard.rezVolumen, "miokard: rezVolumen");
-  const imena = glb(path.join(MAPA, "srce.glb")).nodes.map((n) => n.name);
-  for (const ime of ["Left ventricle", "Interventricular septum", "Right ventricle", "Left atrium", "Right atrium", "Left auricle"]) assert.ok(imena.includes(ime), `srce.glb: ${ime}`);
+  assert.ok(vo && /Rodero/.test(vo.besedilo) && /CC BY 4\.0/.test(vo.besedilo) && /prirejeno/.test(vo.besedilo));
+  // slike kriorezin (NLM) srce ne uporablja več: brez datoteke, navedbe in sklica
+  assert.ok(!fs.existsSync(path.join(MAPA, "srce-tkivo.png")) && !viri.some((x) => x.id === "nlm-visible-human") && !/Library of Medicine/.test(vo.besedilo));
 });

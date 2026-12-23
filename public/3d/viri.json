@@ -82,7 +82,7 @@
       "id": "hubmap-hra-ledvica",
       "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Ledvica (VH moški, leva)",
       "avtor": "HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University); model po podatkih Visible Human",
-      "opis": "Ledvica v Organih v 3D: ovojnica, skorja, ledvični stebrički, piramide in papile. Sečevod je iz Z-Anatomy; ledvico smo poravnali nanj. Ledvični meh s čašicami smo oblikovali sami, ker ga HRA nima, različice iz Z-Anatomy pa ne uporabljamo (morda licenca NC); sami smo oblikovali tudi ledvični žili z vejami in nadledvično žlezo.",
+      "opis": "Ledvica v Organih v 3D: po tem referenčnem organu smo povzeli lego papil in smeri ledvičnih piramid. Vse ploskve (ovojnica, skorja, piramide, papile, čašice in meh, sečevod, žile z vejami, maščevje sinusa in nadledvično žlezo) smo oblikovali sami.",
       "url": "https://lod.humanatlas.io/ref-organ/kidney-male-left",
       "licenca": "CC BY 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -94,26 +94,12 @@
       "id": "rodero-2021-povprecno-srce",
       "ime": "Povprečno srce 20 zdravih odraslih (povprečna oblika iz CT)",
       "avtor": "Cristobal Rodero, Marina Strocchi, Maciej Marciniak et al. (King's College London): »Linking statistical shape models and simulated function in the healthy adult human heart«, PLOS Computational Biology 17(4): e1008851, 2021",
-      "opis": "Stene srca v Organih v 3D (oba prekata s pretinom, oba preddvora, koren aorte in pljučnega debla) s pravimi debelinami in smerjo mišičnih vlaken; iz nje sta pokrov reza (vlakna, maščoba) in prava oblika srca. Zaklopke, tetive, papilarne mišice in žile so iz Z-Anatomy in naše geometrije, poravnane na te stene.",
+      "opis": "Votline in stene srca v Organih v 3D (oba prekata s pretinom, oba preddvora, koren aorte in pljučnega debla), njihove debeline in (izračunana) smer mišičnih vlaken na površini in rezni ploskvi. Prirejeno: spodnji del prekatov je zožen proti konici, mreža je zgrajena na novo. Zaklopke, tetive, papilarne mišice, ušesi, žile in maščoba so naša geometrija.",
       "url": "https://doi.org/10.5281/zenodo.4593739",
       "licenca": "CC BY 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
       "datoteke": [
-        "organi-3d/srce*.glb",
-        "organi-3d/srce-volumen.png",
-        "organi-3d/srce-stena*.png"
-      ]
-    },
-    {
-      "id": "nlm-visible-human",
-      "ime": "Visible Human Project (Visible Woman, kriorezine prsnega koša)",
-      "avtor": "Courtesy of the U.S. National Library of Medicine",
-      "opis": "Tekstura reznih ploskev srca (miokard in maščoba) je iz kriorezin Visible Woman avf1413a–avf1428c (0,33 mm). Slike smo izrezali in predelali; NLM ne podpira te aplikacije, podatki morda ne odražajo najnovejših podatkov NLM.",
-      "url": "https://www.nlm.nih.gov/research/visible/visible_human.html",
-      "licenca": "prosto za uporabo po NLM Terms and Conditions (navedba vira)",
-      "licencaUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
-      "datoteke": [
-        "organi-3d/srce-tkivo.png"
+        "organi-3d/srce*.glb"
       ]
     },
     {
@@ -132,7 +118,7 @@
       "id": "evklid-telo",
       "ime": "Evklid: prirejeni modeli telesa",
       "avtor": "Evklid",
-      "opis": "Modele smo razdelili po plasteh in po organih (Organi v 3D), stisnili za hiter prenos in jim dodali slovenska imena. Sami smo oblikovali ledvični meh s čašicami, ledvični žili z vejami in nadledvično žlezo (Organi v 3D: ledvica), očesne mišice, ovojnico vidnega živca in vlakna leče (Organi v 3D: oko), veje portalne vene in jetrnih ven v jetrih (Organi v 3D: jetra), podaljšek pljučnega debla proti srcu (Organi v 3D: pljuča, pljuca.glb) ter lističe zaklopk s tetivami, papilarne mišice, trabekule ter velike in venčne žile srca kot cevi s steno (Organi v 3D: srce). Prirejene modele delimo pod isto licenco.",
+      "opis": "Modele smo razdelili po plasteh in po organih (Organi v 3D), stisnili za hiter prenos in jim dodali slovenska imena. Sami smo oblikovali ledvico z votlim sistemom, žilami, maščevjem sinusa in nadledvično žlezo (Organi v 3D: ledvica), očesne mišice, ovojnico vidnega živca in vlakna leče (Organi v 3D: oko), veje portalne vene in jetrnih ven v jetrih (Organi v 3D: jetra), podaljšek pljučnega debla proti srcu (Organi v 3D: pljuča, pljuca.glb) ter lističe zaklopk s tetivami, papilarne mišice, trabekule ter velike in venčne žile srca kot cevi s steno (Organi v 3D: srce). Prirejene modele delimo pod isto licenco.",
       "url": "https://evklid.app/3d",
       "licenca": "CC BY-SA 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -156,7 +142,7 @@
       "id": "evklid-srce",
       "ime": "Evklid: dopolnitve srca",
       "avtor": "Evklid",
-      "opis": "Stene srca (prekata s pretinom, preddvora, koren aorte in pljučnega debla) so iz povprečnega srca Rodero et al. (CT 20 zdravih odraslih, CC BY 4.0, vir zgoraj). Iz Z-Anatomy (CC BY-SA 4.0) so velike in venčne žile (po njenih središčnicah) in osnova notranjosti. Lastno delo: vse zaklopke na novo (lističi mitralne, trikuspidalne, aortne in pljučne zaklopke s tetivami), papilarne mišice, septomarginalna in mesnate trabekule, prevodni sistem (shema), poravnava na stene Rodero; teksture so pečene v Blenderju. Predelava je pod CC BY-SA 4.0.",
+      "opis": "Stene in votline srca so iz povprečnega srca Rodero et al. (CT 20 zdravih odraslih, CC BY 4.0, vir zgoraj). Lastno delo po anatomskih merah: vse zaklopke s tetivami, papilarne mišice, septomarginalna in mesnate trabekule, srčni ušesi, velike in venčne žile, maščoba v žlebovih, prevodni sistem (shema) in vse teksture (scripts/atlas/srce56). Predelava je pod CC BY-SA 4.0.",
       "licenca": "CC BY-SA 4.0",
       "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "datoteke": [
