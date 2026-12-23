@@ -911,7 +911,7 @@ function solve(A, b) {
 // potence surovih x ~10²⁶ in normalne enačbe izgubijo vse števke (AUDIT-275). Vrne surove koeficiente [c0, c1, …]
 // za izpis in .ev(x), ki računa v t (napoved, R²), ter .m, .s, .ct (koeficienti v t).
 function polyfit(xs, ys, deg) {
-  if (xs.length <= deg) return null;
+  if (new Set(xs).size <= deg) return null; // premalo različnih x (tudi za surovi način spodaj)
   const m = xs.reduce((a, x) => a + x, 0) / xs.length;
   const s = Math.max(...xs.map((x) => Math.abs(x - m))) || 1;
   const ts = xs.map((x) => (x - m) / s);
@@ -924,7 +924,7 @@ function polyfit(xs, ys, deg) {
     b.push(ts.reduce((a, t, k) => a + (ys[k] - my) * t ** i, 0));
   }
   const ct = solve(A, b);
-  if (!ct || !ct.every(Number.isFinite)) return null;
+  if (!ct || !ct.every(Number.isFinite)) return polyfitSurovo(xs, ys, deg); // npr. 1…6 in 300: v t skoraj singularno
   // šum zaokroževanja (pod 10⁻¹² razpona y) → 0: premica s kvadratno da a = 0 (ne 10⁻¹⁵ in x̂ ~10¹⁵), konstanten y da y = 7
   const dy = Math.max(...ys.map((y) => Math.abs(y - my)));
   for (let k = 1; k <= deg; k++) if (Math.abs(ct[k]) <= 1e-12 * dy) ct[k] = 0;
@@ -935,8 +935,25 @@ function polyfit(xs, ys, deg) {
     for (let k = j, bin = 1; k <= deg; k++, bin = (bin * k) / (k - j)) v += (ct[k] / s ** k) * bin * (-m) ** (k - j);
     return v;
   });
-  const ev = (x) => ct.reduceRight((a, ci) => a * ((x - m) / s) + ci); // Horner od najvišje (brez 0·∞ pri ln 0)
+  const top = ct.findLastIndex((v) => v !== 0);
+  // Horner od najvišjega neničelnega (brez 0·∞ pri ln 0, npr. potenčna s konstantnim y in x = 0)
+  const ev = (x) => (top < 0 ? 0 : ct.slice(0, top + 1).reduceRight((a, ci) => a * ((x - m) / s) + ci));
   return Object.assign(c, { ev, m, s, ct });
+}
+
+// prejšnji način (normalne enačbe v surovem x), ko sredinski sistem zavrne pivot: tak podatek je main že prilagodil
+function polyfitSurovo(xs, ys, deg) {
+  const A = [];
+  const b = [];
+  for (let i = 0; i <= deg; i++) {
+    A.push([]);
+    for (let j = 0; j <= deg; j++) A[i].push(xs.reduce((s, x) => s + x ** (i + j), 0));
+    b.push(xs.reduce((s, x, k) => s + ys[k] * x ** i, 0));
+  }
+  const c = solve(A, b);
+  if (!c) return null;
+  const ev = (x) => c.reduce((s, ci, i) => s + ci * x ** i, 0);
+  return Object.assign(c, { ev });
 }
 
 /** Levenberg–Marquardt: najboljši parametri za y ≈ f(p, x), začetek p0. */
@@ -1116,7 +1133,7 @@ export function regression(xs, ys, model) {
   const fit = { model, p, fn, r2 };
   if (xm !== undefined) fit.xm = xm;
   if (lnA !== undefined && !(p[0] > 0 && Number.isFinite(p[0]))) fit.lnA = lnA; // samo, ko a ni zapisljiv
-  if (poly) fit.sred = { m: poly.m, s: poly.s, ct: poly.ct };
+  if (poly?.ct) fit.sred = { m: poly.m, s: poly.s, ct: poly.ct };
   return fit;
 }
 

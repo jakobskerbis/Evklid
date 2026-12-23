@@ -86,6 +86,16 @@ test("AUDIT-275: šum zaokroževanja ne pokvari x̂ in izpisa (pregled #1660)", 
     ),
     "y = 7",
   );
+  // potenčna s konstantnim y in x = 0: R² = 1 (ne NaN iz 0·(−∞))
+  assert.equal(regression([0, 1, 2, 3], [5, 5, 5, 5], "pow").r2, 1);
+  // skoraj singularno v sredinski obliki (1…6 in 300): prilagoditev kot prej, ne »ni mogoče« (pregled 2)
+  const xs3 = [1, 2, 3, 4, 5, 6, 300];
+  const z = regression(
+    xs3,
+    xs3.map((x) => (x * x) / 10 + 1),
+    "quart",
+  );
+  assert.ok(Math.abs(z.fn(7) - 5.9) < 1e-4, `ŷ(7) = ${z.fn(7)}`); // enako kot main (ne boljše)
   // velik y z majhnim naklonom: naklon ostane
   const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const l = regression(
