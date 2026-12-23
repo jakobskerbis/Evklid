@@ -19,6 +19,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 23. 12. 2026 | Popravi vse napake preverjanja iz najdb ChatGPT 23. 12. (skener in inštruktor, AUDIT-283–290 in 303): decimalke v nalogi so točna števila, definicijsko območje se bere pred okrajšanjem, sistem z neskončno rešitvami mora pokriti vse veje, divergentni integral »ne obstaja«/∞, znak ≠. Poziv inštruktorja ostane enak, plačanih meritev ni; združitev na svoji kartici | `docs/revizija/najdbe-539-2026-12-23.md` (veja `review/chatgpt-audit`), `test/skener/scan-najdbe-539.test.js` |
 | 23. 12. 2026 | Soglasje ob ustvarjanju profila ostane slovensko in tako se shrani; v drugih živih jezikih je pod njim prevod za razumevanje | kartica, UX-117 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
 | 23. 12. 2026 | Privzeta hitrost izpisa inštruktorja: srednja šola in faks »Srednje«, osnovna šola »Počasi«; lastna izbira v Nastavitvah ostane | kartica, UX-122 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
 | 23. 12. 2026 | Po registraciji z vabilom v pilot korak »Potrdi e-naslov, nato te čaka preizkus znanja«; do potrditve kartica na Učni poti. Ni zid: »Pozneje« pelje naprej | kartica, UX-137 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
