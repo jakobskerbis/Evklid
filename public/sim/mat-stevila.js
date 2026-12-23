@@ -1,5 +1,5 @@
 // Simulacije: števila, deljivost, ulomki, decimalna števila, odstotki, potence.
-import { h, s, decZapis, decBesedilo, decZnakTeX, svgBox, slider, select, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, gcd, lcm, clamp, primeFactors, frac, arrow, label, plural, sz } from "./kit.js";
+import { h, s, decZapis, decBesedilo, decZnakTeX, svgBox, slider, select, segmented, toggle, button, buttons, readout, stage, layout, tex, texBlock, fmt, tfmt, gcd, lcm, clamp, primeFactors, frac, arrow, arrowHead, controls, label, plural, sz } from "./kit.js";
 
 // Številska premica: vrne { X, g } in nariše oznake.
 function numberLine(svg, { x0, x1, from, to, step, major = step, y = 60, labels = true, fmtL }) {
@@ -439,9 +439,59 @@ export function periodicniTeX(a, b, lang) {
   return `${whole}${pre || per ? decZnakTeX(lang) + pre + (per ? `\\overline{${per}}` : "") : ""}`;
 }
 export function periode(el) {
+  const svg = svgBox(340, 220);
   const out = readout();
   let a = 5, b = 7;
+  // Pot ostankov: vsak ostanek natanko določa naslednjo števko in naslednji ostanek, zato se pot konča v 0 ali v krogu.
+  const pot = () => {
+    svg.replaceChildren();
+    const ost = [a % b], stevke = [];
+    while (ost.at(-1) && ost.indexOf(ost.at(-1)) === ost.length - 1) {
+      stevke.push(Math.floor((ost.at(-1) * 10) / b));
+      ost.push((ost.at(-1) * 10) % b);
+    }
+    const zac = ost.at(-1) ? ost.indexOf(ost.at(-1)) : ost.length, krog = ost.length - 1 - zac; // krog: dolžina periode
+    const naKrogu = zac < ost.length, nPred = naKrogu ? zac : ost.length;
+    const n = Math.max(krog, 0), Rk = n > 1 ? clamp((n * 34) / (2 * Math.PI), 44, 84) : 26, rv = n > 16 ? 8.5 : n > 12 ? 10.5 : 13;
+    const gosto = n > 16; // med krogci ni prostora za puščice: smer pokaže ena puščica v sredini
+    const korak = Math.min(52, 300 / Math.max(1, nPred)), sirina = nPred * korak + (naKrogu ? 2 * Rk + 26 : -korak + 26);
+    const visok = n > 1 && naKrogu, H = visok ? 2 * Rk + 70 : 128, xz = 170 - sirina / 2 + 13, cy = visok ? Rk + 28 : 74, cx = xz + nPred * korak + Rk;
+    const lega = (i) => (i < nPred ? [xz + i * korak, cy] : [cx - Rk * Math.cos((2 * Math.PI * (i - zac)) / n), cy - Rk * Math.sin((2 * Math.PI * (i - zac)) / n)]);
+    stevke.forEach((st, i) => {
+      const P = lega(i), zadnja = i === stevke.length - 1 && naKrogu, Q = lega(zadnja ? zac : i + 1), vKrogu = i >= zac && naKrogu;
+      if (zadnja && n === 1) {
+        // en sam ostanek: zanka nad njim
+        s("path", { d: `M${P[0] + 6},${P[1] - 12} C${P[0] + 44},${P[1] - 54} ${P[0] - 44},${P[1] - 54} ${P[0] - 6},${P[1] - 12}`, class: "graph-line stroke-a", fill: "none" }, svg);
+        return label(svg, P[0], P[1] - 54, String(st), "lbl big");
+      }
+      const d = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1, ux = (Q[0] - P[0]) / d, uy = (Q[1] - P[1]) / d;
+      if (vKrogu && n === 2) {
+        // dva ostanka: ena puščica zgoraj, druga spodaj
+        const g = zadnja ? 1 : -1;
+        s("path", { d: `M${P[0] + ux * 9},${P[1] + g * 11} Q${(P[0] + Q[0]) / 2},${P[1] + g * 34} ${Q[0] - ux * 9},${Q[1] + g * 13}`, class: "graph-line stroke-a thin-line", fill: "none", "marker-end": arrowHead(svg, "a") }, svg);
+        return label(svg, (P[0] + Q[0]) / 2, P[1] + g * 36, String(st), "lbl");
+      }
+      if (!vKrogu || !gosto) arrow(svg, P[0] + ux * (rv + 1), P[1] + uy * (rv + 1), Q[0] - ux * (rv + 3), Q[1] - uy * (rv + 3), vKrogu ? "a" : "muted", 2);
+      const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2, ven = vKrogu && n > 2 ? [(mx - cx) / Math.hypot(mx - cx, my - cy || 1e-6), (my - cy) / Math.hypot(mx - cx, my - cy || 1e-6)] : [0, zadnja ? 1 : -1];
+      label(svg, mx + ven[0] * 13, my + ven[1] * 13, String(st), n > 16 && vKrogu ? "lbl small" : "lbl");
+    });
+    ost.slice(0, naKrogu ? -1 : undefined).forEach((o, i) => {
+      const [x, y] = lega(i);
+      s("circle", { cx: x, cy: y, r: rv, class: o ? "node" : "node ostanek-nic" }, svg);
+      label(svg, x, y + 0.5, String(o), "lbl small");
+    });
+    if (gosto) {
+      const lok = (f) => [cx + 24 * Math.cos(f), cy + 24 * Math.sin(f)].map((q) => q.toFixed(1)).join(",");
+      s("path", { d: `M${lok(-2.6)} A24,24 0 1 1 ${lok(2.2)}`, class: "graph-line stroke-a", fill: "none", "marker-end": arrowHead(svg, "a") }, svg);
+    }
+    const [xp, yp] = lega(0);
+    if (nPred || n < 2) label(svg, xp, yp + rv + 11, "začetek", "tick");
+    else label(svg, xp - rv - 5, yp, "začetek", "tick", "end");
+    label(svg, 170, H - 8, gosto ? "v krogcih so ostanki, zunaj števke za vejico" : "v krogcih so ostanki, ob puščicah števke za vejico", "tick");
+    svg.setAttribute("viewBox", `0 0 340 ${H}`);
+  };
   const draw = () => {
+    pot();
     const { pre, per, r, rows } = deljenje(a, b);
     const t = `\\frac{${a}}{${b}} = ${periodicniTeX(a, b)}`;
     const pf = primeFactors(b / gcd(a, b));
@@ -451,7 +501,8 @@ export function periode(el) {
        <table class="demo-table"><tr><th>deljenje</th><th>števka</th><th></th></tr>${rows.slice(0, 12).join("")}</table>`;
   };
   layout(el, {
-    controls: [slider({ label: "števec", min: 1, max: 40, value: a, onInput: (v) => ((a = v), draw()) }), slider({ label: "imenovalec", min: 2, max: 40, value: b, onInput: (v) => ((b = v), draw()) })],
+    // drsnika sta nad sliko, ker se višina slike z imenovalcem spreminja
+    stage: [controls(slider({ label: "števec", min: 1, max: 40, value: a, onInput: (v) => ((a = v), draw()) }), slider({ label: "imenovalec", min: 2, max: 40, value: b, onInput: (v) => ((b = v), draw()) })), svg],
     out,
     tryText: "Preizkusi imenovalce 8, 20, 3, 11 in 13. Kateri dajo končna decimalna števila?",
   });
@@ -666,29 +717,46 @@ export function trak(el, { mode = "ulomek" } = {}) {
 
 // ------------------------------------------------------------ razmerje (mešanje soka)
 export function razmerje(el) {
-  const svg = svgBox(340, 200);
+  const svg = svgBox(340, 212);
   const out = readout();
   let a = 2, b = 3, total = 500;
+  const kozarcev = (n) => `${n} ${plural(n, ["kozarec", "kozarca", "kozarce", "kozarcev"])}`;
   const draw = () => {
     svg.replaceChildren();
-    const n = a + b;
-    for (let i = 0; i < n; i++) {
-      const x = 20 + (i % 10) * 30, y = 20 + Math.floor(i / 10) * 44;
-      s("path", { d: `M${x},${y} h22 l-3,34 h-16 z`, class: `cup ${i < a ? "fill-a" : "fill-b"}` }, svg);
-    }
-    // vrč z mešanico
-    const mix = a / n;
-    s("path", { d: "M235,110 h70 v70 q0,8 -8,8 h-54 q-8,0 -8,-8 z", class: "beaker" }, svg);
-    const hl = (total / 2000) * 74; // višina mešanice v vrču je sorazmerna s prostornino
-    s("rect", { x: 236, y: 187 - hl, width: 68, height: hl, rx: 6, fill: `color-mix(in srgb, var(--demo-a) ${Math.round(mix * 100)}%, var(--demo-b))` }, svg);
-    label(svg, 270, 102, `${total} mL`, "tick small");
+    const n = a + b, mix = Math.round((100 * a) / n);
+    const barva = `fill:color-mix(in srgb, var(--sok) ${mix}%, var(--vodica))`;
+    // kozarci: vrsta soka, vrsta vode
+    [["sok", a, 8, "sok"], ["voda", b, 58, "vodica"]].forEach(([ime, koliko, y, cls]) => {
+      label(svg, 8, y + 18, ime, "tick b", "start");
+      for (let i = 0; i < koliko; i++) {
+        const x = 42 + i * 19.5;
+        s("path", { d: `M${x + 1.2},${y + 9} h14.6 l-1.8,24 h-11 z`, class: cls }, svg);
+        s("path", { d: `M${x},${y} h17 l-2.6,35 h-11.8 z`, class: "kozarec" }, svg);
+      }
+    });
+    // mešanica kot trak iz n enakih delov
+    label(svg, 8, 121, "vse", "tick b", "start");
+    const w = 192 / n;
+    for (let i = 0; i < n; i++) s("rect", { x: 42 + i * w, y: 110, width: w, height: 22, class: `trak-del ${i < a ? "sok" : "vodica"}` }, svg);
+    label(svg, 42, 144, `${fmt((100 * a) / n, 1)} % soka`, "tick", "start");
+    // vrč z merilom do 2000 mL; višina je sorazmerna s prostornino, barva z deležem soka
+    const y0 = 146, h2 = 118, hl = (total / 2000) * h2;
+    s("rect", { x: 274, y: y0 - hl, width: 44, height: hl, style: barva }, svg);
+    s("path", { d: `M268,22 l6,8 V${y0} h44 V22`, class: "beaker" }, svg);
+    s("path", { d: `M318,50 q17,0 17,30 t-17,30`, class: "beaker" }, svg);
+    [500, 1000, 1500, 2000].forEach((v) => {
+      const y = y0 - (v / 2000) * h2;
+      s("line", { x1: 274, y1: y, x2: 281, y2: y, class: "axis thin" }, svg);
+      label(svg, 266, y, String(v), "tick small", "end");
+    });
+    label(svg, 296, 160, `${total} mL`, "tick b");
+    label(svg, 8, 182, "enaka razmerja (ista barva in okus):", "tick", "start");
+    label(svg, 8, 201, [1, 2, 3, 4].map((k) => `${a * k} : ${b * k}`).join("  =  "), "tick b", "start");
     const g = gcd(a, b);
     const pa = (total * a) / n, pb = (total * b) / n;
-    for (let k = 1; k <= 4; k++) s("text", { x: 20, y: 120 + k * 18, class: "tick" }, svg, `${a * k} : ${b * k}`);
-    s("text", { x: 20, y: 118, class: "tick b" }, svg, "enaka razmerja:");
     out.innerHTML = texBlock(`${a} : ${b}${g > 1 ? ` = ${a / g} : ${b / g}` : ""}`) +
-      `<p>Na ${a} ${a === 1 ? "kozarec" : "kozarce"} <span class="dot dot-a"></span> soka pride ${b} ${b === 1 ? "kozarec" : "kozarcev"} <span class="dot dot-b"></span> vode. Sok je ${a}/${n} mešanice (${fmt((100 * a) / n, 1)} %).</p>
-       <p>Če pripravimo <b>${total} mL</b> mešanice, razdelimo na ${n} enakih delov po ${fmt(total / n, 1)} mL: soka je ${fmt(pa, 1)} mL, vode ${fmt(pb, 1)} mL.</p>
+      `<p>Na ${kozarcev(a)} soka dodamo ${kozarcev(b)} vode. Sok je ${a}/${n} mešanice (${fmt((100 * a) / n, 1)} %).</p>
+       <p>Če pripravimo <b>${total} mL</b> mešanice, jo razdelimo na ${n} ${plural(n, ["enak del", "enaka dela", "enake dele", "enakih delov"])} po ${fmt(total / n, 1)} mL: soka je ${fmt(pa, 1)} mL, vode ${fmt(pb, 1)} mL.</p>
        <p class="muted">Ko obe števili pomnožimo z istim številom, se okus (barva) ne spremeni: razmerje ostane enako.</p>`;
   };
   layout(el, {
@@ -904,42 +972,68 @@ export function znanstveni(el) {
 
 // ------------------------------------------------------------ kvadratni koren
 export function koren(el) {
-  const svg = svgBox(340, 250);
+  const svg = svgBox(340, 240);
   const out = readout();
   let A = 20, steps = 0;
   const draw = () => {
     svg.replaceChildren();
-    const r = Math.sqrt(A), lo = Math.floor(r), hi = lo + 1, sc = 150 / 15;
-    s("rect", { x: 20, y: 200 - hi * sc, width: hi * sc, height: hi * sc, class: "sq sq-b" }, svg);
-    s("rect", { x: 20, y: 200 - r * sc, width: r * sc, height: r * sc, class: "sq sq-a" }, svg);
-    s("rect", { x: 20, y: 200 - lo * sc, width: lo * sc, height: lo * sc, class: "sq sq-c" }, svg);
-    // pod majhnim kvadratom napis ne sme čez levi rob (≈ 6 px na znak)
-    const stTxt = `stranica √${A} ${Number.isInteger(r) ? "=" : "≈"} ${fmt(r, 3)}`;
-    label(svg, Math.max(20 + (r * sc) / 2, 4 + stTxt.length * 3), 214, stTxt, "tick");
-    // približevanje na premici
+    const r = Math.sqrt(A), lo = Math.floor(r), hi = lo + 1, cel = Number.isInteger(r);
+    // kvadrat na mreži enot; merilo je v treh stopnjah, da je tudi √5 dovolj velik
+    const stran = hi <= 5 ? 5 : hi <= 10 ? 10 : 15, sc = 150 / stran, x0 = 14, y0 = 166;
+    // vsak kvadrat dobi neprosojno podlago, da se barve ne mešajo
+    const kvadrat = (v, razred) => ["sq koren-podlaga", razred].forEach((c) => s("rect", { x: x0, y: y0 - v * sc, width: v * sc, height: v * sc, class: c }, svg));
+    if (!cel) kvadrat(hi, "sq sq-b");
+    kvadrat(r, "sq sq-a");
+    if (!cel) kvadrat(lo, "sq sq-c");
+    for (let k = 0; k <= stran; k++) {
+      s("line", { x1: x0 + k * sc, y1: y0 - 150, x2: x0 + k * sc, y2: y0, class: "grid" }, svg);
+      s("line", { x1: x0, y1: y0 - k * sc, x2: x0 + 150, y2: y0 - k * sc, class: "grid" }, svg);
+    }
+    [[lo * lo, `${lo}² = ${lo * lo}`, "c", !cel], [A, cel ? `${r}² = ${A}` : `(√${A})² = ${A}`, "a", true], [hi * hi, `${hi}² = ${hi * hi}`, "b", !cel]].filter((q) => q[3]).forEach(([, txt, barva], i, vsi) => {
+      const y = y0 - 75 + (i - (vsi.length - 1) / 2) * 32;
+      s("rect", { x: 186, y: y - 9, width: 18, height: 18, rx: 3, class: `sq sq-${barva}` }, svg);
+      label(svg, 212, y + 1, txt, "lbl", "start");
+    });
+    // stranica oranžnega kvadrata je √A
+    const xs = x0 + r * sc;
+    s("line", { x1: x0, y1: y0 + 9, x2: xs, y2: y0 + 9, class: "graph-line stroke-a thin-line" }, svg);
+    [x0, xs].forEach((x) => s("line", { x1: x, y1: y0 + 5, x2: x, y2: y0 + 13, class: "graph-line stroke-a thin-line" }, svg));
+    label(svg, x0, y0 + 24, `stranica √${A} ${cel ? "=" : "≈"} ${fmt(r, cel ? 0 : 3)}`, "lbl small", "start");
+    label(svg, 186, y0 - 4, "kvadratek mreže: ploščina 1", "tick", "start");
+    // premica, ki se z vsakim korakom desetkrat poveča okoli √A
     let a = lo, b = hi;
     const rows = [];
+    const premica = (od, dolz, y, dec) => {
+      const X = (v) => 24 + ((v - od) / dolz) * 292;
+      s("line", { x1: 16, y1: y, x2: 324, y2: y, class: "axis" }, svg);
+      for (let k = 0; k <= 10; k++) s("line", { x1: X(od + (k * dolz) / 10), y1: y - (k % 5 ? 5 : 8), x2: X(od + (k * dolz) / 10), y2: y + (k % 5 ? 5 : 8), class: "axis" }, svg);
+      [0, 5, 10].forEach((k) => (dec || k !== 5) && label(svg, X(od + (k * dolz) / 10), y + 19, fmt(od + (k * dolz) / 10, dec + 1), "tick"));
+      s("circle", { cx: X(r), cy: y, r: 5.5, class: "pt fill-a" }, svg);
+      return X;
+    };
+    let y = y0 + 64, X = premica(lo, 1, y, 0);
+    label(svg, X(r), y - 16, `√${A}`, "lbl");
     // pri popolnem kvadratu ni kaj približevati (sicer »4² = 16 < 16«)
-    for (let i = 0; i < (Number.isInteger(r) ? 0 : steps); i++) {
+    for (let i = 0; i < (cel ? 0 : steps); i++) {
       const step = 10 ** -(i + 1);
       let x = a;
       while ((x + step) ** 2 <= A + 1e-12) x += step;
       a = Number(x.toFixed(i + 1));
       b = Number((x + step).toFixed(i + 1));
       rows.push(`${fmt(a, i + 1)}² = ${fmt(a * a, 2 * i + 2)} < ${A} < ${fmt(b * b, 2 * i + 2)} = ${fmt(b, i + 1)}²`);
+      // odsek med a in b raztegnemo čez celo naslednjo premico
+      const y2 = y + 56;
+      s("path", { d: `M${X(a)},${y} L24,${y2} H316 L${X(b)},${y} Z`, class: "koren-povecava" }, svg);
+      s("line", { x1: X(a), y1: y, x2: X(b), y2: y, class: "nl-range" }, svg);
+      X = premica(a, step, (y = y2), i + 1);
     }
-    const X = (v) => 185 + ((v - lo) / 1) * 140;
-    s("line", { x1: 180, y1: 120, x2: 330, y2: 120, class: "axis" }, svg);
-    for (let k = 0; k <= 10; k++) s("line", { x1: X(lo + k / 10), y1: k % 5 ? 116 : 112, x2: X(lo + k / 10), y2: k % 5 ? 124 : 128, class: "axis" }, svg);
-    label(svg, X(lo), 140, String(lo), "tick");
-    label(svg, X(hi), 140, String(hi), "tick");
-    s("line", { x1: X(a), y1: 106, x2: X(b), y2: 106, class: "nl-range" }, svg);
-    s("circle", { cx: X(r), cy: 120, r: 6, class: "pt fill-a" }, svg);
+    svg.setAttribute("viewBox", `0 0 340 ${y + 30}`);
     out.innerHTML = `<p>Kvadrat s ploščino <b>${A}</b> ima stranico ${tex(`\\sqrt{${A}}`)}. ${Number.isInteger(r) ? `${A} je popoln kvadrat: ${tex(`\\sqrt{${A}} = ${r}`)}, ker je ${r}² = ${A}.` : `Leži med kvadratoma ${lo}² = ${lo * lo} in ${hi}² = ${hi * hi}, zato je ${lo} < √${A} < ${hi}.`}</p>
       ${rows.length ? `<p>${rows.join("<br>")}</p>` : ""}
       <p class="muted">${Number.isInteger(r) ? "" : "Z vsakim korakom dobimo eno decimalko več. Decimalke se nikoli ne končajo in ne ponavljajo: √" + A + " je iracionalno število."}</p>`;
   };
   layout(el, {
+    names: { a: "√ na premici" },
     stage: [svg],
     controls: [slider({ label: "ploščina", min: 1, max: 200, value: A, onInput: (v) => ((A = v), (steps = 0), draw()) }), buttons(button("Približaj (+1 decimalka)", () => ((steps = Math.min(4, steps + 1)), draw()), "primary small"))],
     out,

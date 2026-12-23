@@ -293,15 +293,25 @@ export const tryIt = (x) => {
   return n ? h("p", { class: "demo-try", "data-vrsta": n.vrsta }, h("b", {}, `${n.napis} `), n.besedilo) : null;
 };
 
-// Animacija, ki se ustavi, ko simulacija ni več na strani.
+// Animacija, ki se ustavi, ko simulacija ni več na strani, in počaka, ko je izven zaslona (lekcija ima lahko več animacij,
+// telefon naj ne riše tistih, ki jih učenec ne vidi). `naSekundo`: največ toliko slik na sekundo (drobno okrasno gibanje).
 // Vrne { play(), pause(), toggle(), running }.
-export function animate(el, step, { autoplay = true } = {}) {
+export function animate(el, step, { autoplay = true, naSekundo = 0 } = {}) {
   const ctl = { running: false };
-  let last = 0;
+  const najmanj = naSekundo ? 1000 / naSekundo - 4 : 0; // 4 ms: pri 60 Hz pride vsaka druga slika, ne vsaka tretja
+  let last = 0, vidna = true, opazuje = null;
   const tick = (now) => {
-    if (!el.isConnected && el.dataset.mounted) return (ctl.running = false);
-    if (el.isConnected) el.dataset.mounted = "1";
+    if (!el.isConnected && el.dataset.mounted) return opazuje?.disconnect(), (opazuje = null), (vidna = true), (ctl.running = false);
+    if (el.isConnected) {
+      el.dataset.mounted = "1";
+      if (!opazuje && typeof IntersectionObserver === "function") {
+        opazuje = new IntersectionObserver((z) => (vidna = z[z.length - 1].isIntersecting), { rootMargin: "80px" });
+        opazuje.observe(el);
+      }
+    }
     if (!ctl.running) return;
+    if (!vidna) return (last = now), requestAnimationFrame(tick);
+    if (now - last < najmanj) return requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (step(dt) === false) ctl.running = false, ctl.onstop?.();
