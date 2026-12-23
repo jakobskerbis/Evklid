@@ -66,6 +66,10 @@ test("AUDIT-271: pol pri iracionalnem številu in v trigonometrični neenačbi",
   const b = analyze("1/(x-sqrt(2))^2>40000", { vars: {}, comma: true }).intervals;
   assert.equal(b.length, 2, opis(b));
   assert.ok(blizu(b[0].hi, Math.SQRT2) && blizu(b[1].lo, Math.SQRT2), opis(b));
+  // pol reda 1/3 pri √2 ob hitrem nihanju (pregled #1644): √2 ni v rešitvi
+  const c = analyze("1/abs(x-sqrt(2))^(1/3)+sin(150x)>4", { vars: {}, comma: true }).intervals;
+  assert.equal(c.length, 2, opis(c));
+  assert.ok(blizu(c[0].hi, Math.SQRT2) && blizu(c[1].lo, Math.SQRT2) && !c[0].hiIn && !c[1].loIn, opis(c));
   // tg² x > 1 na eni periodi: (π/4; π/2) ∪ (π/2; 3π/4) ∪ (5π/4; 3π/2) ∪ (3π/2; 7π/4); prej je manjkal del okoli π/2
   const t = analyze("tan(x)^2>1", { vars: {}, comma: true });
   const meje = t.intervals.flatMap((iv) => [iv.lo, iv.hi]).map((x) => x / Math.PI);

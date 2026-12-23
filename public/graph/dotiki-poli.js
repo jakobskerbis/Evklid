@@ -83,9 +83,10 @@ function jePol(g, r, h, razdalje = [1e-1, 1e-3, 1e-5, 1e-7]) {
 /**
  * Pol v bližini vrha r ali null (tretji pregled #1644). Logaritemsko rast (ln|x|, prirastki enaki) ima tudi končna
  * funkcija (ln(|x| + 10⁻¹⁰), konica 1 − |x|^0,04), zato velja za pol le: (a) f v bližnjem racionalnem številu z
- * imenovalcem do 12 ni definirana (ln|x| pri 0, ln|x − 1/3| pri 1/3) ali (b) rast je potenčna, vsak prirastek vsaj
- * desetkrat večji od prejšnjega (1/x², 1/|x|; 1/(x² + 10⁻¹⁴) se pri 10⁻⁷ izravna). Logaritemski pol pri iracionalnem
- * številu tako ostane neviden kot na main.
+ * imenovalcem do 12 ni definirana (ln|x| pri 0, ln|x − 1/3| pri 1/3) ali (b) rast je potenčna: pri |x − a|^(−p) je
+ * vsak prirastek 100^p-krat večji od prejšnjega, zahtevamo vsaj 1,5-krat (p ≥ 0,09; |x − √2|^(−1/3) da 4,6). Logaritem
+ * da 1, ploska konica manj kot 1, 1/(x² + 10⁻¹⁴) se pri 10⁻⁷ izravna. Logaritemski pol pri iracionalnem številu tako
+ * ostane neviden kot na main.
  */
 function polPri(g, r, h) {
   for (let q = 1; q <= 12; q++) {
@@ -102,7 +103,7 @@ function polPri(g, r, h) {
     if (v.some(Number.isNaN)) return null;
     if (v.at(-1) === Infinity) continue;
     for (let i = 1; i + 1 < v.length; i++)
-      if (!(v[i] > v[i - 1] && v[i + 1] - v[i] > 10 * (v[i] - v[i - 1])))
+      if (!(v[i] > v[i - 1] && v[i + 1] - v[i] > 1.5 * (v[i] - v[i - 1])))
         return null;
   }
   return r;
