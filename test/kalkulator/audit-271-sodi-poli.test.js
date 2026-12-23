@@ -1,0 +1,76 @@
+// AUDIT-271 (P1, ChatGPT na #539, komentar 7886556055; ponovljeno 23. 12. 2026): neenačba s sodim polom.
+// 1/(x − 1)² > 4 je dala »ni rešitve«, 1/(x − 1)² > 0 pa »vsa števila«: predznak se v polu ne spremeni, zato ga mreža
+// ni našla, preizkusna točka sredi odseka pa je padla točno vanj. Zdaj criticalPoints najde sodi pol (dotiki-poli.js),
+// pol ni nikoli rešitev, odsek pa presodi večina treh preizkusnih točk. Enako v Zvezku (presodiKorak).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { analyze } from "../../public/graph/scisolve.js";
+
+const I = Infinity;
+// vnos → pričakovani intervali [lo, loIn, hi, hiIn]
+const PRIMERI = [
+  ["1/(x-1)^2>4", [[0.5, false, 1, false], [1, false, 1.5, false]]],
+  ["1/x^2>4", [[-0.5, false, 0, false], [0, false, 0.5, false]]],
+  ["4/x^2>1", [[-2, false, 0, false], [0, false, 2, false]]],
+  ["1/x^2>=1", [[-1, true, 0, false], [0, false, 1, true]]],
+  ["1/x^2>0", [[-I, false, 0, false], [0, false, I, false]]],
+  ["1/(x-1)^2>0", [[-I, false, 1, false], [1, false, I, false]]],
+  ["(x+1)/(x-2)^2>0", [[-1, false, 2, false], [2, false, I, false]]],
+  ["x^2/(x-1)^2>=0", [[-I, false, 1, false], [1, false, I, false]]],
+  ["1/(x-3)^2>1", [[2, false, 3, false], [3, false, 4, false]]],
+  ["1/(x-2)^2<0", []],
+  ["1/x^4>16", [[-0.5, false, 0, false], [0, false, 0.5, false]]],
+  ["1/abs(x)>1", [[-1, false, 0, false], [0, false, 1, false]]],
+  ["ln(x^2)<0", [[-1, false, 0, false], [0, false, 1, false]]],
+  ["1/(x^2-1)^2>0", [[-I, false, -1, false], [-1, false, 1, false], [1, false, I, false]]],
+];
+
+const blizu = (a, b) => (a === b ? true : Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)));
+const opis = (iv) => iv.map((r) => `${r.loIn ? "[" : "("}${r.lo}; ${r.hi}${r.hiIn ? "]" : ")"}`).join(" ∪ ");
+
+test("AUDIT-271: sodi pol ni rešitev, odseka ob njem sta prav presojena", () => {
+  for (const [vnos, prav] of PRIMERI) {
+    const r = analyze(vnos, { vars: {}, comma: true });
+    assert.equal(r.kind, "ineq", vnos);
+    const ok =
+      r.intervals.length === prav.length &&
+      r.intervals.every((iv, i) => blizu(iv.lo, prav[i][0]) && iv.loIn === prav[i][1] && blizu(iv.hi, prav[i][2]) && iv.hiIn === prav[i][3]);
+    assert.ok(ok, `${vnos}: dobil ${opis(r.intervals)}`);
+  }
+});
+
+test("AUDIT-271: pol pri iracionalnem številu in v trigonometrični neenačbi", () => {
+  // 1/(x − √2)² > 1: (√2 − 1; √2) ∪ (√2; √2 + 1), prej en interval s polom √2 v sredini
+  const a = analyze("1/(x-sqrt(2))^2>1", { vars: {}, comma: true }).intervals;
+  assert.equal(a.length, 2, opis(a));
+  assert.ok(blizu(a[0].hi, Math.SQRT2) && blizu(a[1].lo, Math.SQRT2) && !a[0].hiIn && !a[1].loIn, opis(a));
+  // tg² x > 1 na eni periodi: (π/4; π/2) ∪ (π/2; 3π/4) ∪ (5π/4; 3π/2) ∪ (3π/2; 7π/4); prej je manjkal del okoli π/2
+  const t = analyze("tan(x)^2>1", { vars: {}, comma: true });
+  const meje = t.intervals.flatMap((iv) => [iv.lo, iv.hi]).map((x) => x / Math.PI);
+  assert.deepEqual(meje.map((x) => Math.round(x * 4)), [1, 2, 2, 3, 5, 6, 6, 7], opis(t.intervals));
+  // 1/sin² x > 4: (0; π/6) ∪ (5π/6; π) ∪ (π; 7π/6) ∪ (11π/6; 2π); prej je manjkal odsek okoli π
+  const s = analyze("1/sin(x)^2>4", { vars: {}, comma: true }).intervals;
+  assert.equal(s.length, 4, opis(s));
+  assert.ok(s.every((iv) => !iv.loIn && !iv.hiIn), opis(s));
+});
+
+test("AUDIT-271: pravilnih rešitev brez pola se popravek ne dotakne", () => {
+  // lih pol (menjava predznaka) in dotikališče (dvojna ničla) ostaneta, kot sta bila
+  assert.deepEqual(analyze("1/(x-1)>0", { vars: {}, comma: true }).intervals, [{ lo: 1, loIn: false, hi: Infinity, hiIn: false }]);
+  assert.deepEqual(analyze("(x-1)^2>0", { vars: {}, comma: true }).intervals, [
+    { lo: -Infinity, loIn: false, hi: 1, hiIn: false },
+    { lo: 1, loIn: false, hi: Infinity, hiIn: false },
+  ]);
+  assert.deepEqual(analyze("1/(x^2+1)>1/2", { vars: {}, comma: true }).intervals, [{ lo: -1, loIn: false, hi: 1, hiIn: false }]);
+  // enačbe uporabljajo isto iskanje kritičnih točk, a brez polov: 1/x² = 4 ima rešitvi ±1/2, 0 ni med njimi
+  const e = analyze("1/x^2=4", { vars: {}, comma: true });
+  assert.deepEqual(e.roots.map((x) => x.re ?? x), [-0.5, 0.5]);
+});
+
+test("AUDIT-271: Zvezek presodi korak pri neenačbi s sodim polom", async () => {
+  const { presodiKorak } = await import("../../public/zvezek/evklid-racun.js");
+  assert.equal(await presodiKorak("1/x^2>1", "0<x^2<1"), "prav");
+  assert.equal(await presodiKorak("1/(x-1)^2>4", "0<abs(x-1)<1/2"), "prav");
+  assert.equal(await presodiKorak("1/x^2>1", "x^2<0"), "narobe");
+  assert.equal(await presodiKorak("1/(x-1)^2>4", "abs(x-1)<1/2"), "narobe");
+});
