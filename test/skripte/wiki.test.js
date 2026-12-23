@@ -6,6 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { povzetekDokumenta, opisiIzReadme, opisIzKode, vseStrani } from "../../scripts/wiki.mjs";
 
@@ -13,12 +14,20 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const DOCS = path.join(ROOT, "docs");
 const WIKI = path.join(DOCS, "wiki");
 
+// Osebni zapiski (wiki/zapiski/, razen README.md) niso v repozitoriju (.gitignore), zato jih test ne preverja.
+const osebni = (p) => path.relative(WIKI, p).startsWith(`zapiski${path.sep}`) && path.basename(p) !== "README.md";
+// Sledene datoteke pod potjo; null, kadar to ni repozitorij Git (razpakiran arhiv).
+function sledene(pot) {
+  const r = spawnSync("git", ["ls-files", "--", pot], { cwd: ROOT, encoding: "utf8" });
+  return r.status === 0 ? r.stdout.split("\n").filter(Boolean) : null;
+}
+
 function vse(dir, konc) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) out.push(...vse(p, konc));
-    else if (e.name.endsWith(konc)) out.push(p);
+    else if (e.name.endsWith(konc) && !osebni(p)) out.push(p);
   }
   return out;
 }
@@ -65,7 +74,15 @@ test("wiki: mapi za zapiske in predloge obstajata, nastavitve Obsidiana niso v r
   // Obsidian piše v docs/.obsidian ob vsaki spremembi nastavitev: sledena datoteka bi ustavila posodobitev (git).
   assert.ok(fs.existsSync(path.join(WIKI, "zapiski/README.md")));
   assert.ok(vse(path.join(WIKI, "predloge"), ".md").length >= 3);
-  assert.ok(!fs.existsSync(path.join(DOCS, ".obsidian")), "docs/.obsidian ne sodi v repozitorij (.gitignore)");
+  // Na disku .obsidian in zapiski smejo biti (Obsidian jih ustvari), v Gitu pa ne.
+  assert.deepEqual(sledene("docs/.obsidian") ?? [], [], "docs/.obsidian ne sodi v repozitorij (.gitignore)");
+  assert.deepEqual((sledene("docs/wiki/zapiski") ?? []).filter((f) => f !== "docs/wiki/zapiski/README.md"), [], "osebni zapiski ne sodijo v repozitorij");
+});
+
+test("AUDIT-307: osebni zapiski in nastavitve Obsidiana so izločeni iz Gita (komentar 7889203877)", { skip: sledene("docs") === null && "ni repozitorij Git" }, () => {
+  const izlocena = (pot) => spawnSync("git", ["check-ignore", "-q", "--no-index", pot], { cwd: ROOT }).status === 0;
+  for (const pot of ["docs/wiki/zapiski/osnutek.md", "docs/wiki/zapiski/platno.canvas", "docs/wiki/zapiski/mapa/slika.png", "docs/.obsidian/app.json"]) assert.ok(izlocena(pot), pot);
+  assert.ok(!izlocena("docs/wiki/zapiski/README.md"));
 });
 
 test("wiki.mjs: povzetek dokumenta vzame naslov in prvi odstavek brez oblikovanja", () => {
