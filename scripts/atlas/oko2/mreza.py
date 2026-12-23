@@ -299,7 +299,10 @@ def main(m, naprava):
         def meja_misic(X):  # rob mišic in kit na beločnici: razlika polj, da je meja delov gladka (učne barve)
             d = deli_telesa(X, M); return np.clip(np.minimum.reduce([d[q] for q in list(M) + ["obroc", "troh"]]) - np.minimum(d["stena"], d["zivec"]), -1, 1)
         kt = lambda g: lambda X: g(*koti(X))
-        for meja in (kt(lambda th, ph: th - (TH_LIM + 0.4)), kt(lambda th, ph: th - ora(ph)), kt(lambda th, ph: th - TH_ZAK), kt(lambda th, ph: th - TH_STR), kt(lambda th, ph: th - TH_KOR), meja_misic) if imena == "telo" else ():  # gladke meje delov: limbus (stožec), ora serrata, zakotje, mišice
+        def notri(kot_m):  # meja samo na notranji steni prekata (ne reže šarenice in zunanje ploskve)
+            def g(X): w, O, T = stena(X); return np.maximum.reduce([koti(X)[0] - kot_m, 3 * (O + T / 2), 3 * (w - np.where(np.hypot(X[:, 0], X[:, 1]) < 6.6, sarenica(X), 9.0))])
+            return g
+        for meja in (kt(lambda th, ph: th - (TH_LIM + 0.4)), kt(lambda th, ph: th - ora(ph)), notri(TH_ZAK), notri(TH_STR), notri(TH_KOR), meja_misic) if imena == "telo" else ():  # gladke meje delov: limbus (stožec), ora serrata, zakotje, mišice
             th = meja(V); th = np.where(np.abs(th) < 0.01, 0.01, th); V, Fa, Fb, *_ = razrezi(V, F, th); F = np.vstack([Fa, Fb]); u_, i_ = np.unique(F, return_inverse=True); V, F = V[u_], i_.reshape(-1, 3)
             Nv = normale(V, F); gg = gvz(Fd, lo, k, V); w = np.clip((Nv * gg).sum(1), 0, 1)[:, None] ** 2; Nv = e(Nv * (1 - 0.5 * w) + gg * 0.5 * w)
         f = phiF(V); m = np.abs(f) < 0.004; V[m] += np.outer(np.where(f[m] >= 0, 0.004, -0.004) - f[m], N_REZ)  # nobeno oglišče ne leži na ravnini

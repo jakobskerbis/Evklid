@@ -228,9 +228,9 @@ class Misica:
             O = zunaj(P) if ovire is None else np.minimum(zunaj(P), ovire(P)); cilj = self.b + np.where(t > L - 1.5, 0.0, 0.05)
             pr = np.clip(cilj - O, 0, None); pr[fix] = 0; P = P + grad(zunaj if ovire is None else (lambda X: np.minimum(zunaj(X), ovire(X))), P) * pr[:, None] * 0.9
             if it % 4 == 3: Q = g1(P, 5.0, axis=0, mode="nearest"); P[~fix] = Q[~fix]
-        # kita: iz lege na beločnici se pogrezne vanjo (sredina na ploskvi, na narastišču 0,03 mm pod njo) – brez stopnice in roba
+        # kita: iz lege na beločnici se pogrezne vanjo (sredina na ploskvi, konec 0,25 mm pod njo; kita izgine v beločnico ≈ 0,8 mm pred koncem poti) – brez stopnice in roba
         O = zunaj(P); dk = min(s_kita, 4.5); lk = L - dk; w1 = np.clip((t - lk) / (dk * 0.5), 0, 1) * np.clip((1.6 - O) / 1.2, 0, 1); w1 = w1 * w1 * (3 - 2 * w1)
-        w2 = np.clip((t - (L - 1.4)) / 1.4, 0, 1) ** 1.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.03); P = P + np.where(t > lk, w1 * (cilj - O), 0)[:, None] * grad(zunaj, P)
+        w2 = np.clip((t - (L - 2.6)) / 2.6, 0, 1) ** 2.5; cilj = self.b * (1 - w1) - w2 * (self.b + 0.25); P = P + np.where(t > lk, w1 * (cilj - O), 0)[:, None] * grad(zunaj, P)
         if ovire is not None:  # čez kito poševne: gladek dvig pravokotno na beločnico (ne po gradientu druge kite, ta bi trak prepognil)
             dv = np.where(t > lk, np.clip(self.b + 0.03 - ovire(P), 0, 0.6), 0); P = P + (g1(dv, 9, mode="nearest") * 1.25 * (1 - w2))[:, None] * grad(zunaj, P)
         self.P = P; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; self.s = s; self.L = s[-1]; self.s_kita = self.L - s_kita
@@ -279,7 +279,7 @@ def zgradi_misice(ovire=None, samo=None):
     M = {}; ovire = ovire or {}
     for ime, m, mm, W, Lk, h, nag in RECTI:
         if samo and ime not in samo: continue
-        I, th = narastisce(m, mm); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 0.8
+        I, th = narastisce(m, mm - 0.8); x0, y0 = IZVOR[ime]; Z = A_VRH + EX * x0 + EY * y0 + OS_ORB * 0.8
         L0 = np.linalg.norm(Z - I) * 1.03; f0 = Lk / L0  # debelina po razdalji od narastišča: os poti teče že od dotikališča na polovici debeline (brez grbe)
         bd = PchipInterpolator([0, 0.04 * L0, 0.6 * Lk, Lk, Lk + 0.12 * L0, 0.55 * L0, 0.92 * L0, L0 * 1.6], [0.08, 0.13, 0.19, 0.27, h / 2 * 0.66, h / 2, 0.75, 0.4])
         pot, T0 = ovij(Z, I, 0.0, lambda d: g1(bd(d), 6, mode="nearest") * np.clip(d / 3, 0, 1) + 0.05)
@@ -296,8 +296,8 @@ def zgradi_misice(ovire=None, samo=None):
     return M
 
 
-TROH = np.array([-15.0, 12.25, 8.2])  # škripec (trochlea) ob zgornjem notranjem robu očnice (Miller & Robinson 1984: −15,3; 8,2; 12,3)
-NAR_SO = np.array([5.2, 9.9, -5.0])  # smer sredine narastišča SO: zgoraj, zadaj lateralno (Miller & Robinson; za ekvatorjem)
+TROH = np.array([-15.0, 12.25, 8.2])  # škripec (trochlea) ob zgornjem notranjem robu očnice; lega je izbrana tako, da odbita kita oklepa ≈ 54° z vidno osjo (učbeniška vrednost)
+NAR_SO = np.array([5.2, 9.9, -5.0])  # smer sredine narastišča SO: zgoraj, zadaj lateralno, za ekvatorjem
 
 
 def zgradi_poseve(M):

@@ -122,9 +122,9 @@
   },
   "mišica": {
    "barva": "#a8443a",
-   "lak": 0.18,
-   "lakHrap": 0.6,
-   "spekular": 0.6,
+   "lak": 0.1,
+   "lakHrap": 0.8,
+   "spekular": 0.42,
    "robBarva": "#ff8a7a",
    "sijaj": 0.05,
    "rob": 0.04,
@@ -322,9 +322,9 @@
   },
   "mišica-p": {
    "barva": "#a8443a",
-   "lak": 0.18,
-   "lakHrap": 0.6,
-   "spekular": 0.6,
+   "lak": 0.1,
+   "lakHrap": 0.8,
+   "spekular": 0.42,
    "robBarva": "#ff8a7a",
    "sijaj": 0.05,
    "rob": 0.04,
@@ -738,8 +738,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 216119,
-  "telefon": 68983
+  "racunalnik": 215190,
+  "telefon": 67405
  },
  "luci": [
   {

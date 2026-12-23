@@ -1,5 +1,5 @@
 #!/bin/sh
-# Oko v »Organih v 3D«, cela gradnja (≈ 7 min, 4 jedra, ≈ 6 GB): sh gradi.sh <delovna mapa>
+# Oko v »Organih v 3D«, cela gradnja (≈ 9 min, 4 jedra, ≈ 3,5 GB): sh gradi.sh <delovna mapa>
 # Brez zunanjih vhodov: anatomija je v mere.py (mere iz odprte literature), fotografija šarenice je organi-3d/oko-foto.webp.
 # Potrebuje: numpy scipy scikit-image numba xatlas pillow fast-simplification mapbox-earcut
 set -e

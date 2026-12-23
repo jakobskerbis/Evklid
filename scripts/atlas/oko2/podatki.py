@@ -52,7 +52,7 @@ if __name__ == "__main__":
           "roženica-n": dict(barva="#f4fbff", tekstura=False, hrap=1, lak=0, prosojnost=0.004, spekular=0, rob=0, ao=0, zrno=0, relief=0),
           "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
           "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
-          "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.18, lakHrap=0.6, spekular=0.6, robBarva="#ff8a7a", **moker),
+          "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.10, lakHrap=0.8, spekular=0.42, robBarva="#ff8a7a", **moker),
           "konec": dict(barva="#e9dfc8", lak=0.1, lakHrap=0.6, sijaj=0.04, rob=0.0, aoPbr=0.0, aoTekstura=0.6),
           "leča": dict(barva="#f3e4b6", tekstura=False, hrap=0.08, lak=0.4, lakHrap=0.1, prosojnost=0.42, fresnel=0.4, rob=0.2, robBarva="#fff0c8", ao=0.3, zrno=0, relief=0, globina=True),
           "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.05, fresnel=0.22, rob=0, ao=0, zrno=0, relief=0),

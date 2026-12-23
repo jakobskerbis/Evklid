@@ -102,7 +102,7 @@ def zile_belocnice():
     """Sprednje ciliarne arterije (po dve z vsake preme mišice, z zunanje ena) od narastišč proti limbusu; zadaj kratke zadnje
     ciliarne arterije okoli živca in štiri vrtinčaste vene."""
     mm = lambda th, ph: R_ZIL * np.radians(th) * np.array([np.cos(np.radians(ph)), np.sin(np.radians(ph))]); S = Drevesa(5, True, sum_=0.005); rng = S.rng; deb = []
-    for ph in (79, 102, 169, 191, 258, 281, 1): f = rng.uniform(-7, 7, 3); deb.append(S.deblo([mm(74, ph), mm(60, ph + f[0]), mm(47, ph + f[1]), mm(35, ph + f[2])], 0.055, 0, vij=0.16)); deb.append(S.deblo([mm(66, ph + 9), mm(52, ph + 9 + f[1]), mm(37, ph + 9 + f[2])], 0.06, 1, vij=0.15))
+    for ph in (79, 102, 169, 191, 258, 281, 1): f = rng.uniform(-7, 7, 3); deb.append(S.deblo([mm(88, ph), mm(74, ph), mm(60, ph + f[0]), mm(47, ph + f[1]), mm(35, ph + f[2])], 0.055, 0, vij=0.16)); deb.append(S.deblo([mm(86, ph + 9), mm(68, ph + 9), mm(52, ph + 9 + f[1]), mm(37, ph + 9 + f[2])], 0.06, 1, vij=0.15))
     for x in deb: S.stranske(*x, 1, 3.0)
     Z = Drevesa(6, sum_=0.006); pd = karta(D_PAP[None])[0]; deb = []
     for i in range(9): k = np.radians(i * 40 + Z.rng.uniform(-10, 10)); u = np.array([np.cos(k), np.sin(k)]); w = np.array([-u[1], u[0]]) * Z.rng.uniform(-0.8, 0.8); deb.append(Z.deblo([pd + u * 2.6, pd + u * 4.5 + w, pd + u * Z.rng.uniform(6.5, 9)], 0.065, 0, vij=0.22))
@@ -162,7 +162,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         ki = np.array([0.84, 0.845, 0.855]) * (1 + 0.09 * pr + 0.03 * (s8[m] - 0.5))[:, None]; ki = mix(ki, (0.74, 0.77, 0.82), 0.35 * np.clip(-pr, 0, 1)); ki = mix(ki, (0.88, 0.70, 0.66), 0.5 * gl(1.0, 0.0, ft[m]))
         hr = ime[m] == "troh"; ki[hr] = mix(ki[hr], (0.84, 0.88, 0.92), 0.6)  # hrustanec škripca: modrikast
         ob = ime[m] == "obroc"; ki[ob] = mix(ki[ob], (0.86, 0.84, 0.80), 0.4)
-        f = ft[m]; b = mix(tr_, ki, f); pp = np.clip(kon[m] + 1.1 * pr + 1.6 * (s2[m] - 0.5), 0, 9)  # pramena segajo različno daleč
+        f = ft[m]; b = mix(tr_, ki, f); pp = np.clip(kon[m] - 1.2 + 1.1 * pr + 1.6 * (s2[m] - 0.5), 0, 9)  # pramena segajo različno daleč
         pros = np.maximum(gl(3.0, 0.2, pp), gl(0.30, 0.0, rob_[m] + 0.05 * pr) * gl(9.0, 5.0, kon[m])) * f; b = mix(b, osnova_bel(koti(P[m])[0], s8[m], s30[m]), pros)  # kita se proti narastišču in robovoma prosojno izgubi v beločnici
         if (kon[m] < 9).any():  # sprednje ciliarne žile tečejo čez kito naprej na beločnico
             w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * gl(7.5, 3.5, kon[m]) * f * (P[m][:, 2] > 0); b = mix(b, np.where(vr[:, None] > 0, [0.50, 0.30, 0.42], [0.76, 0.30, 0.27]), 0.75 * w)
