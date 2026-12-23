@@ -201,7 +201,7 @@ const CONFIG = "evklid.config";
 // zadnji zaslon s temo ali lekcijo profila (zadnji-zaslon) in njegov posnetek (zadnji-posnetek, public/zacetek.js),
 // meritve v laboratoriju (lab.meritve.<profil>.<poskus>, public/sim/lab.js → shramba) in najboljši rezultati
 // maturitetnega poskusa (lab.matura.<profil>, public/sim/lab-matura.js).
-const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|schedule|ours\.|levelup\.|lab\.meritve\.|lab\.matura\.|zadnji-zaslon$|zadnji-posnetek$)/;
+const PRIVATE_KEYS = /^evklid\.(offline\.|scan\.|work\.|graph\.|sci\.|goalSeen\.|nastavitve\.|schedule|ours\.|levelup\.|lab\.meritve\.|lab\.matura\.|zadnji-zaslon$|zadnji-posnetek$)/;
 // Posamezni ključi: učiteljev ključ razreda (dostop do razreda!), ime otroka iz povabila, darilna in
 // priporočilna koda iz povezave, koda vabila v pilot (public/vabilo.js), izbrani profil.
 const LINK_KEYS = new Set(["evklid_invite_name", "evklid_koda", "evklid_ref", "evklid.vabilo"]);
@@ -274,7 +274,7 @@ export async function clearPrivate() {
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
     for (const k of keys) if (isPrivateKey(k)) localStorage.removeItem(k);
   } catch {}
-  dropDrafts(/^evklid\.(osnutek|odgovor)\./); // osnutki vprašanj in odgovorov v tem zavihku (app.js, vadnica.js)
+  dropDrafts(/^evklid\.((osnutek|odgovor)\.|registracija$)/); // osnutki v tem zavihku (app.js, vadnica.js, racun-ux.js)
   // Zvezek (public/zvezek/shramba.js): strani, ki še čakajo na strežnik.
   try {
     globalThis.indexedDB?.deleteDatabase("evklid-zvezek");
@@ -306,7 +306,7 @@ export function clearProfile(sid) {
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
   packWipe.set(id, packN);
   packSaved.delete(id);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));

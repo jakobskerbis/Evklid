@@ -69,7 +69,7 @@
 .oz-osnutek { background: color-mix(in srgb, #e0a100 18%, transparent); }
 .oz-ai { background: var(--surface-2); }
 .oz-ni { background: transparent; border: 1px solid var(--border); font-weight: 500; color: var(--muted); }
-.oz-strokovno, .oz-formalno { background: color-mix(in srgb, #1f9d55 16%, transparent); }
+.oz-strokovno { background: color-mix(in srgb, #1f9d55 16%, transparent); }
 .oz-kaj { color: var(--muted, inherit); text-decoration: underline; text-underline-offset: 2px; }
 .oz-razlage { margin: 6px 0 0; padding-left: 1.2em; line-height: 1.5; }
 .oz-razlage li + li { margin-top: 3px; }
