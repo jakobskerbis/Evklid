@@ -71,12 +71,12 @@ function naStran({ showView, openTopic, id }) {
 }
 
 // Lekcija v Učbeniku: vrnitev jo pokaže na istem mestu, z njenim gumbom ← na nalogo vred (leaveUci ga sicer pozabi).
-function vLekcijo() {
+function vLekcijo(prej) {
   const ime = document.querySelector("#view-textbook .tb-title")?.textContent.trim();
   if (uciTab() !== "textbook" || !ime) return null;
+  if (ime === prej?.ime) return prej;
   const naloga = izNaloge();
-  const vrh = window.scrollY;
-  return { view: "uci", ime, mesto: () => (lessonFromTopic(naloga), window.scrollTo(0, vrh)) };
+  return { view: "uci", ime, mesto: () => lessonFromTopic(naloga) }; // mesto v lekciji ohrani textbook.js (tb.lessonY)
 }
 
 /**
@@ -85,8 +85,9 @@ function vLekcijo() {
  */
 export async function klepetIzNaloge(deps, odpri) {
   const { state, naTemi, naLekciji, showView, loadConversations, openConversation, send } = deps;
-  const s = naTemi ? naStran(deps) : naLekciji ? vLekcijo() : null; // mesto, preden se pogled zamenja
+  let s = naTemi ? naStran(deps) : naLekciji ? vLekcijo() : null; // mesto, preden se pogled zamenja
   const { conv, text } = await odpri();
+  if (s?.view === "uci") s = vLekcijo(s); // učenec je medtem lahko odprl drugo lekcijo
   await loadConversations();
   showView("chat");
   if ((await openConversation(conv)) === false) return; // AUDIT-236: učenec je medtem odprl drug pogovor
@@ -120,13 +121,19 @@ export function pocistiIzid(fb) {
   for (const el of [...fb.children]) if (!el.matches(".fb.hint, .fb.mistake")) el.remove();
 }
 
-/** Naloga z izbiro (UX-157): izbrana možnost je označena do naslednje izbire; ob rešitvi še pravilna. */
-export function oznaciIzbiro(card, i, { correct, correctIndex } = {}) {
+/**
+ * Naloga z izbiro (UX-157): izbrana možnost je označena do naslednje izbire; ob rešitvi še pravilna. Brez izida (odgovor
+ * je na poti) in ob že preverjeni nalogi, ki rešitve ne pove, je izbrana, a brez sodbe.
+ */
+export function oznaciIzbiro(card, i, izid) {
+  const { correct, correctIndex, closed } = izid || {};
+  const sodba = !!izid && !(closed && correctIndex == null);
   card.querySelectorAll(".choices .choice").forEach((b) => {
     const izbrana = b.dataset.i === String(i);
     // correctIndex ima prednost: že preverjena naloga vrne izid prejšnje izbire, ne te, ki je zdaj označena.
-    const prava = correctIndex != null ? b.dataset.i === String(correctIndex) : !!correct && izbrana;
-    b.classList.toggle("bad", izbrana && !prava);
+    const prava = correctIndex != null ? b.dataset.i === String(correctIndex) : sodba && !!correct && izbrana;
+    b.classList.toggle("izbrana", izbrana && !sodba);
+    b.classList.toggle("bad", sodba && izbrana && !prava);
     b.classList.toggle("right", prava);
     b.setAttribute("aria-pressed", String(izbrana));
   });

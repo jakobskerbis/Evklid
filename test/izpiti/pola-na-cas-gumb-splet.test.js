@@ -33,6 +33,19 @@ test("pola na čas: gumb pove »Nadaljuj« in »Oceni«, shranjevanje brez ocene
     assert.ok(naslov.cel && /20\d\d/.test(naslov.besedilo), `naslov z letom je cel: ${JSON.stringify(naslov)}`);
     await p.keyboard.press("Escape");
     await p.waitForFunction((s) => document.querySelector(s).textContent === "Nadaljuj polo", NAPIS);
+    // Čas poteče ob zaprti poli: gumb pove, da čaka na oceno.
+    const potek = (ms) => p.evaluate((x) => {
+      const k = Object.keys(localStorage).find((y) => y.startsWith("evklid.sim."));
+      const st = JSON.parse(localStorage.getItem(k));
+      if (x === null) return st.konec - st.start;
+      localStorage.setItem(k, JSON.stringify({ ...st, konec: x }));
+      window.evklid.showView("path");
+      window.evklid.showView("exams");
+    }, ms);
+    const trajanje = await potek(null);
+    assert.ok(trajanje >= 45 * 60_000, `konec pole: ${trajanje} ms`);
+    await potek(Date.now() - 1000);
+    await p.waitForFunction((s) => document.querySelector(s)?.textContent === "Oceni polo", NAPIS);
 
     // Po »Končaj in oceni«: brez ene same ocene se nič ne shrani, razlog je ob gumbu in pogled ne skoči.
     await p.evaluate(() => {

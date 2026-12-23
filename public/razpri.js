@@ -31,6 +31,7 @@ export function closeFull({ dismiss = false } = {}) {
   c.field?.removeEventListener("input", c.fromField);
   window.visualViewport?.removeEventListener("resize", c.place);
   window.removeEventListener("resize", c.place);
+  window.removeEventListener("evklid:tipkovnica", c.place);
   c.el.remove();
   if (c.field && c.focused) {
     const pos = c.area.selectionStart;
@@ -94,13 +95,16 @@ export function showFull({ kind, sig = "", title, html = "", field = null }) {
   // Okno je v vidnem delu zaslona (nad tipkovnico).
   c.place = () => {
     const v = vv();
+    // Evklidova tipkovnica je v strani (--tk-h na <body>: ob strani, ležeče, je 0) in visualViewport zanjo ne ve.
+    const prosto = v.height - (parseFloat(getComputedStyle(document.body).getPropertyValue("--tk-h")) || 0) - 20;
     el.style.top = `${Math.round(v.offsetTop + 10)}px`;
-    el.style.maxHeight = `${Math.round(v.height * (field ? 0.62 : 0.8))}px`;
+    el.style.maxHeight = `${Math.round(Math.min(v.height * (field ? 0.62 : 0.8), prosto))}px`;
     if (field) el.style.height = el.style.maxHeight; // večje polje: čim več vrstic hkrati
   };
   c.place();
   window.visualViewport?.addEventListener("resize", c.place);
   window.addEventListener("resize", c.place);
+  window.addEventListener("evklid:tipkovnica", c.place);
   document.body.append(el);
   cur = c;
   // Pri vnosu pisanje teče naprej v večjem polju (tipkovnica ostane odprta, kazalec na istem mestu).

@@ -81,7 +81,8 @@
 .pts.neg { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
 .dark .pts.neg { color: var(--danger); }
 .exam-about { padding-block: 0; }
-.exam-about summary { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 56px; margin-inline: -20px; padding: 10px 20px; list-style: none; } /* dotik: cela kartica */
+@media (max-width: 760px) { .exam-about { --rob: 16px; } }
+.exam-about summary { cursor: pointer; display: flex; align-items: center; gap: 10px; min-height: 56px; margin-inline: calc(-1 * var(--rob, 20px)); padding: 10px var(--rob, 20px); list-style: none; outline-offset: -3px; } /* dotik: cela kartica */
 .exam-about summary::-webkit-details-marker { display: none; }
 .exam-about summary svg.i { flex: none; color: var(--accent); }
 .exam-about p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
@@ -146,6 +147,8 @@
   .pp-files { display: grid; grid-template-columns: 1fr 1fr; }
   .pp-files > :is(a, button, label) { display: flex; justify-content: flex-start; min-width: 0; margin: 0; padding-inline: 10px !important; text-align: start; white-space: normal; text-wrap: balance; }
   .pp-files > .pp-ours { grid-column: 1 / -1; }
+  .pp-files > * > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* de: »Bewertungsrichtlinien« */
+  .pp-file > svg.i { flex: none; }
   .pp-file > svg.i:last-child { margin-inline-start: auto; }
 }
 @media (max-width: 560px) {
@@ -218,6 +221,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 [dir="rtl"] .op :is(.op-section, .op-fig) { direction: ltr; } /* ime dela in napisi na sliki so v jeziku pole */
 [dir="rtl"] .op .op-section { text-align: left; }
 @media (max-width: 560px) { .pv-title b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 0.9rem; line-height: 1.2; } } /* leto in rok sta na koncu naslova (UX-156) */
+@media (max-width: 380px) { .pv-title b { -webkit-line-clamp: 4; } } /* de, hu ob uri */
 @media (max-width: 560px) { .op .pv-title { flex-basis: 0; } } /* telefon: točke ostanejo v vrstici z naslovom (pregledovalnik pole jih prelomi) */
 /* Naloge pole v stolpcih, kolikor jih gre v širino (vrstni red po vrsticah: 1 2 / 3 4). */
 .op-body { margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 16px; align-items: start; }

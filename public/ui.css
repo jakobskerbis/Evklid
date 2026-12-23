@@ -976,7 +976,7 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
    v obrazcu (<details class="set-sub">) so vrstica s puščico. Odpre in zapre se takoj (brez animacije). */
 /* Dva stalna stolpca (Učenje | ostale skupine in Varnost); na ozkem zaslonu eden pod drugim. */
 #view-settings .set-cols { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
-.set-col { flex: 1 1 370px; min-width: 0; } /* dva stolpca tudi na ležečem telefonu (UX-114) in pokončni tablici */
+.set-col { flex: 1 1 340px; min-width: 0; } /* dva stolpca tudi na ležečem telefonu (UX-114) in pokončni tablici */
 .set-grp { padding: 0; }
 .set-grp-head:focus-visible, .set-sub-head:focus-visible { outline-offset: -3px; }
 .set-grp > summary, .set-sub > summary { margin: 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -1009,7 +1009,10 @@ body.boot-down-on > :not(#boot-down) { visibility: hidden; }
 /* Jaz: profil, raven, števci in zbirke v vrsti; seznam povezav pod njimi v stolpcih. */
 /* Vrstice vedno po vsebini: pogled ima stalno višino (drsi), zato bi jih mreža sicer stisnila do min-height
    (gumb s profilom na 44 px, velika ikona J bi segla čez kartico Raven; telefon, j 4. 11. 2026). */
-#view-me { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 16px; align-content: start; grid-auto-rows: max-content; }
+#view-me { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 16px; align-content: start; grid-auto-rows: max-content; }
+/* Štiri kartice: ena, dve ali štiri v vrsti, nikoli tri (četrta bi ostala sama v novi vrsti). */
+@media (min-width: 620px) { #view-me { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1230px) { #view-me { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #view-me > :is(.list-card, .me-back, h1) { grid-column: 1 / -1; }
 #view-me .list-card .list-row { break-inside: avoid; }
 @media (min-width: 880px) { #view-me .list-card .list-row { border-top-color: transparent !important; } } /* v stolpcih bi črta ostala le nad delom vrstic */
