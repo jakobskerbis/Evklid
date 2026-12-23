@@ -272,6 +272,7 @@ WIDE.addEventListener?.("change", () => placeDemos());
 export async function openLesson(topicId) {
   syncProfile();
   tb.topicId = topicId;
+  tb.lessonY = null; // odprta na novo se začne na vrhu; na istem mestu je le ob vrnitvi (showTextbook)
   ctx.showView("textbook");
 }
 
@@ -948,6 +949,7 @@ async function renderLesson(topicId, name = "", y = 0) {
     renderRest(box, ensureStep);
   }
   if (y) box.scrollTop = y;
+  tb.lessonY = { id: L.id, y }; // brisanje zaslona med izrisom sproži scroll z 0; vrnitev pred prvim pomikom velja za to mesto
   // Naloga ali test predznanja na vrhu pogleda, ne pod razlago teme (UX-129).
   for (const g of box.querySelectorAll("#tb-practice, #tb-pretest")) g.addEventListener("click", () => ctx.vadiTemo(L.id));
   $("#tb-ask")?.addEventListener("click", () =>
