@@ -12,7 +12,7 @@ import { mountLanguageCard } from "./language.js";
 import { dialectsFor } from "./dialects.js";
 
 hydrateIcons();
-import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo } from "./account.js";
+import { initAccount, naloziRacun, endPrerenderedLanding, prefetchAccountStatus, accountsOn, accountStatus, openAddChild, logout, openProfileLock, renderAccount, odjavaTece, predOdjavo, odpriPotrditev } from "./account.js";
 import { captureSource, currentSource } from "./vir.js";
 import { showFull, closeFull, fullOpen } from "./razpri.js";
 import { makeSplitter } from "./razdelilnik.js";
@@ -23,12 +23,12 @@ import { initProfileMenu, refreshProfileButton, closeProfileMenu } from "./profi
 import { initQuickStart, closeQuickStart } from "./quick-start.js";
 import { openPrintable, stopReading } from "./gradiva.js";
 import { initSubjectSwitch } from "./subject-switch.js";
-import { PACES, DEFAULT_PACE, createPacer } from "./pace.js";
+import { PACES, hitrostIzpisa, createPacer } from "./pace.js";
 import { createIzrisBlokov, enIzrisNaSlicico } from "./izpis-toka.js";
 import { createRenderer, streamSafe, naloziKnjiznice } from "./rich.js";
 import { loadPrograms, programsCache, subjectOptions, schoolSubjectsFor, SUBJECT_NAMES } from "./programs.js";
 import { mountLevelPicker, levelLabel, levelChoices, ravenChoices, schoolSystemOptions } from "./level-picker.js";
-import { initKeyboard, configureKeyboard, toggleKeyboard, hideKeyboard, keyboardOpenFor, keyboardLayer, setKeyboardContext, mountKeyboardSettings, naloziTipkovnico, obTipkovnici } from "./tipkovnica-lena.js";
+import { initKeyboard, configureKeyboard, toggleKeyboard, openKeyboard, hideKeyboard, keyboardOpenFor, keyboardLayer, setKeyboardContext, mountKeyboardSettings, naloziTipkovnico, obTipkovnici } from "./tipkovnica-lena.js";
 import { splitFormulas, hasFormula } from "./vnos-formul.js";
 import { attachPrettify } from "./lepi-zapis.js";
 import { renderSuggestion, renderWelcome, stageUp } from "./level-up.js";
@@ -310,7 +310,8 @@ const pilotMod = lenModul("./pilot-naloge.js", (m) => pilotDeps && m.initPilot(p
 let pilotDeps = null;
 const initPilot = (d) => ((pilotDeps = d), pilotMod.now()?.initPilot(d));
 // Stanje pilota za profil (vrstica v Jaz, obvestilo ob prvi prijavi) ni del prvega izrisa Učne poti: po njem.
-const loadPilot = () => poZagonu(() => pilotMod.load().then((m) => m.loadPilot()).catch(() => {}));
+const loadPilot = (o) => poZagonu(() => pilotMod.load().then((m) => m.loadPilot(o)).catch(() => {}));
+addEventListener("evklid:potrjen", () => loadPilot({ notices: false })); // account.js setStatus: morda je zdaj član; okno sredi dela ne
 const showPilot = () => pilotMod.load().then((m) => m.showPilot(), () => {});
 const isPilotMember = () => pilotMod.now()?.isPilotMember() ?? false;
 // Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, public/zacetna.js pilotPreizkusHtml; pilot, j 1. 12. 2026,
@@ -336,11 +337,14 @@ function pilotCard(q) {
   const on = !!pilotQ && sid != null && pilotQ.s === sid;
   const el = $("#pot-preizkus");
   if (!el) return;
-  el.hidden = !on;
-  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : "";
-  $("#view-path").classList.toggle("pilot-prvi", on);
+  const caka = !on && accountStatus()?.pilot_pending === true; // koda vabila čaka na potrditev e-naslova (UX-137)
+  el.hidden = !on && !caka;
+  el.innerHTML = on ? izris.pilotPreizkusHtml(t, pilotQ) : caka ? izris.pilotPotrdiHtml(t) : "";
+  $("#view-path").classList.toggle("pilot-prvi", on || caka);
 }
 document.getElementById("pot-preizkus")?.addEventListener("click", (e) => {
+  const potrdi = e.target.closest("[data-pn-potrdi]");
+  if (potrdi) return void odpriPotrditev(potrdi);
   if (e.target.closest("[data-pn-pot]")) pilotMod.load().then((m) => m.openQuiz(), () => {});
 });
 // Gumbi orodij pod odgovorom inštruktorja (odpri.js): ob prihodu modula, če še ni naložen.
@@ -2980,23 +2984,22 @@ poZagonu(() => import("./mat/govor.js").then((m) => m.initIzgovor(currentLang, u
 document.addEventListener("input", (e) => hasFormula(e.target.value || "") && import("./predogled-vnosa.js").then((m) => m.initPredogledVnosa(e.target)), true);
 setKeyboardContext({ settings: () => state.student?.settings, chapter: calcChapter });
 mountKeyboardSettings($("#tipkovnica-card"));
-// Predlogi nad tipkovnico (TUTOR_CHIPS) so v tipkovnica-data.js, ki pride s tipkovnico (tipkovnica-lena.js).
+// Plasti in Pošlji takoj (dotik pred prihodom tipkovnice, UX-192), predlogi (tutorChips) ob podatkih v tipkovnica-data.js.
+let predlogi = () => [];
+configureKeyboard(input, { layers: ["abc", "num", "fx", "sym", "kem"], start: "abc", enter: "send", ctx: () => predlogi() });
 obTipkovnici(() =>
   Promise.all([import("./tipkovnica-data.js"), import("./graph/tipke-poglavja.js")])
     .then(([{ tutorChips }, { chapterProfile }]) => {
       // tipke nad tipkovnico po temi naloge (kot v kalkulatorju); tema se zamenja ob novi nalogi, ne med tipkanjem
       let last = null;
-      const ctx = () => {
-        const topic = calcChapter();
-        const phone = matchMedia("(max-width: 600px)").matches;
+      predlogi = () => {
+        const topic = calcChapter(), phone = matchMedia("(max-width: 600px)").matches;
         const key = `${topic?.id || ""}|${topic?.unit || ""}|${phone}`;
         if (last?.key !== key) last = { key, list: tutorChips(topic, chapterProfile(topic), phone) };
         return last.list;
       };
-      configureKeyboard(input, { layers: ["abc", "num", "fx", "sym", "kem"], start: "abc", enter: "send", ctx });
-    })
-    .catch(() => {}),
-);
+      if (keyboardOpenFor(input)) openKeyboard(input);
+    }).catch(() => {}));
 $("#sym-btn").addEventListener("click", () => toggleKeyboard(input, { layer: "sym" }));
 window.addEventListener("evklid:tipkovnica", () => {
   const on = keyboardOpenFor(input) && keyboardLayer() === "sym";
@@ -3389,6 +3392,7 @@ async function fillSettingsForm() {
   const id = state.student.id;
   fillCornerSummary();
   fillDeleteCard();
+  f.pace.value = hitrostIzpisa(localStorageGet("pace"), state.student); // brez lastne izbire po stopnji profila (UX-122)
   // Modul za shranjevanje se ne naloži (brez povezave): obrazec je izpolnjen, vrstica pove, da se ne shranjuje.
   const [programs] = await Promise.all([loadPrograms(api), samoMod.load().catch(() => null)]);
   if (state.student?.id !== id) return; // medtem je bil izbran drug profil
@@ -3441,7 +3445,6 @@ $("#lang-note").hidden = currentLang() === "sl";
   sel.innerHTML = Object.entries(PACES)
     .map(([k]) => `<option value="${k}">${t(`pace.${k}`)}</option>`)
     .join("");
-  sel.value = PACES[localStorageGet("pace")] ? localStorageGet("pace") : DEFAULT_PACE;
   sel.addEventListener("change", () => localStorageSet("pace", sel.value));
 }
 
@@ -3457,6 +3460,7 @@ function nastavitveShranjene(updated) {
   syncCompetitionTab();
   applyLite();
   leaveHiddenGames();
+  $("#pace-select").value = hitrostIzpisa(localStorageGet("pace"), updated);
   $("#student-select").options[$("#student-select").selectedIndex].textContent = updated.name;
   fillDeleteCard();
   refreshProfileButton();
@@ -3906,7 +3910,7 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 function currentPace() {
-  return PACES[localStorageGet("pace")] || PACES[DEFAULT_PACE];
+  return PACES[hitrostIzpisa(localStorageGet("pace"), state.student)];
 }
 function localStorageGet(k) {
   try {
@@ -4491,8 +4495,8 @@ function calcOverlayOpen() {
 // Tipka Nazaj ali Esc: odprto ploščo ali meni v prikazanem orodju zapre orodje samo (back() v sci.js, calc.js).
 // predmet, ki ga učenec trenutno dela (tema v vadnici, sicer nastavitev)
 function calcSubject() {
-  const id = !$("#view-topic").hidden ? state.topic?.id : null;
-  return (id && /^[A-Z]+/.exec(id)?.[0]) || state.student?.settings?.subject || "MAT";
+  const tp = !$("#view-topic").hidden ? state.topic : null; // predmet teme pred predpono: fakultetne imajo »UNI« (AUDIT-304)
+  return tp?.subject || (tp && /^[A-Z]+/.exec(tp.id)?.[0]) || state.student?.settings?.subject || "MAT";
 }
 // Poglavje, iz katerega je odprt kalkulator (tema učne poti ali pogovor o temi): tipke se mu prilagodijo.
 function calcChapter() {

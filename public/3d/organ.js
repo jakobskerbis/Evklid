@@ -12,7 +12,6 @@ import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
 import { prostorOrgana, brezPregrad } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
-import { konecZivcaGLSL } from "./organ-zivec.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
 const BAZA = new URL("./modeli/organi-3d/", import.meta.url).href;
@@ -250,7 +249,7 @@ function ohraniSencilnik(m) {
 }
 
 // t = nastavitve tkiva iz JSON: barva, hrap (hrapavost), lak, lakHrap, sijaj (sheen), sijajBarva, rob (presevnost ob
-// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
+// robu), robBarva, ao (moč zapečene sence 0–1), aoExp (kontrast sence, privzeto 1,6), lakSenca (lak oslabi v zasenčenih kotanjah, 0–1), odsevMeja (največji odsev; brez belih pik ob obrisih in stikih: delno pokrita pika ima ekstrapolirano normalo), zrno (barvna zrnatost), relief, f (frekvenca šuma v enotah organa),
 // lise (velike tople lise), prosojnost (1 = neprozorno), fresnel (prozorno spredaj, mlečno ob robu), dvostransko,
 // znotraj (iz dela v »deli«, ne iz tkiva: cev z enojno steno, npr. aorta; vidna z obeh strani, notranjost pomnožena s tem faktorjem, brez pokrova reza in presevnosti),
 // prepustnost (transmission, samo visoka), masca/mascaBarva (rumena maščoba v brazdah, kjer je zapečena senca globoka), senca/sencaBarva (topel temnejši
@@ -395,7 +394,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.sarenica ? sarenicaGLSL(t, merilo, izh) : ""}
         ${t.foto ? fotoGLSL(t, merilo, izh) : ""}
         ${t.limbus ? limbusGLSL(t, merilo, izh, "barva") : ""}
-        ${t.konec ? konecGLSL(t, merilo, izh, F, V) : ""}
+        ${t.konec ? konecGLSL(t, merilo, izh) : ""}
         float orgListi = 0.0;
         float orgCelH = 0.0;
         ${celice}
@@ -449,7 +448,7 @@ function materialTkiva(t, visoka, ravnine, tex = null, merilo = 1, studio = fals
         ${t.fresnel ? `diffuseColor.a = mix( diffuseColor.a, 1.0, ${F("orgFresnel", t.fresnel)} * pow( orgFr, 2.5 ) );` : ""}
         ${t.limbus ? limbusGLSL(t, merilo, izh, "alfa") : ""}
         ${prosojno && t.zrcalo ? "outgoingLight -= totalDiffuse * ( 1.0 - diffuseColor.a ); // zrcalo: razpršeno × alfa, odsev cel (predzmnožena alfa)" : ""}
-        #include <opaque_fragment>`;
+        ${t.odsevMeja ? `outgoingLight = min( outgoingLight, totalDiffuse + ${F("orgOdsevM", t.odsevMeja)} * mix( 1.0, 0.15, smoothstep( 0.86, 0.99, orgFr ) ) );\n` : ""}#include <opaque_fragment>`;
   const enotne = Object.entries(U)
     .map(([k, u]) => `uniform ${u.value.isVector3 ? "vec3" : "float"} ${k};`)
     .join("\n");
@@ -586,10 +585,32 @@ function limbusGLSL(t, merilo, izh, del) {
     : `${r} diffuseColor.a = mix( diffuseColor.a, ${fl(z.moc ?? 0.9)}, lT ); }`;
 }
 
-// Prerezan konec živca (tkivo.konec): senčilnik je v organ-zivec.js (krog r7: krem osnova, snopiči kot pike, ločen
-// duralni obroč, arterija in vena).
-function konecGLSL(t, merilo, izh, F, V) {
-  return konecZivcaGLSL(t, merilo, izh, F, V, fl);
+// Prerezan konec živca (tkivo.konec { sredisce, os, polmer } v metrih, oko-dodelava.mjs): na ravnem pokrovu konca
+// ovojnice (trda ovojnica, pajčevnica, mehka ovojnica) kot obroči in snopiči živčnih vlaken z vezivnimi pretini. Brez
+// osrednje arterije in vene mrežnice (krog 11): ti vstopita v živec ≈ 10 mm za zrklom, konec pri vidnem kanalu ju nima.
+function konecGLSL(t, merilo, izh) {
+  const z = t.konec;
+  const v3 = (a, smer = false) => `vec3( ${a.map((x, i) => fl(+(smer ? x : (x - izh[i]) * merilo).toFixed(5))).join(", ")} )`;
+  const R = fl(+(z.polmer * merilo).toFixed(6));
+  return `{
+          vec3 kA = normalize( ${v3(z.os, true)} ); vec3 kD = vOrgPos - ${v3(z.sredisce)};
+          float ka = dot( kD, kA ); vec3 kR = kD - kA * ka; float kr = length( kR ) / ${R};
+          if ( abs( ka ) < ${fl(+(0.00006 * merilo).toFixed(7))} && kr < 0.999 ) {
+            float kw = max( fwidth( kr ), 1e-4 );
+            vec3 cX = kR / ${fl(+(0.00042 * merilo).toFixed(6))};
+            cX += 0.35 * vec3( orgSum( cX * 0.7 ), orgSum( cX * 0.7 + 3.0 ), 0.0 );
+            vec3 ce = orgCel( cX );
+            float kL = clamp( 1.6 - length( fwidth( cX ) ) * 2.0, 0.0, 1.0 );
+            float sept = ( 1.0 - smoothstep( 0.0, 0.14, ce.y - ce.x ) ) * kL;
+            vec3 kc = mix( vec3( 0.86, 0.82, 0.72 ), vec3( 0.93, 0.90, 0.82 ), mix( 0.5, ce.z, kL ) );
+            kc = mix( kc, vec3( 0.98, 0.96, 0.92 ), 0.75 * sept );
+            float pia = smoothstep( 0.76 - kw, 0.76 + kw, kr ), arach = smoothstep( 0.80 - kw, 0.80 + kw, kr ) * ( 1.0 - smoothstep( 0.86 - kw, 0.86 + kw, kr ) ), dura = smoothstep( 0.86 - kw, 0.86 + kw, kr );
+            kc = mix( kc, vec3( 0.95, 0.91, 0.86 ), pia );
+            kc = mix( kc, vec3( 0.72, 0.58, 0.52 ), arach );
+            kc = mix( kc, vec3( 0.91, 0.88, 0.83 ) * ( 0.94 + 0.12 * orgSum( vOrgPos * ${fl(+(1 / (0.0002 * merilo)).toPrecision(4))} ) ), dura );
+            diffuseColor.rgb = kc;
+          }
+        }`;
 }
 
 // Fotografska tekstura, projicirana na tkivo (tkivo.foto, samo naravne barve): slika čelnega pogleda (oko: šarenica in
@@ -1379,8 +1400,8 @@ export async function zgradiOrgan(ime, ctx = {}) {
     mesh.renderOrder = tk.vrstni ?? 0;
     mesh.name = `${k.del}|${k.tkivo}|${k.stran}`;
     mesh.userData = { del: k.del, tkivo: k.tkivo, stran: k.stran };
-    const proxy = new THREE.Mesh(k.groba, proxyMat);
-    // Žarki: groba kopija, brez skritih mrež in brez odrezanega dela v prerezu.
+    // Žarki: groba kopija (na rezni ploskvi, naRezu, prava mreža: tanke žile bi se zlile), brez skritih mrež in odrezanega dela.
+    const proxy = new THREE.Mesh(tk.naRezu ? k.geo : k.groba, proxyMat);
     mesh.raycast = function (rc, zadetki) {
       if (tk.brezIzbire) return;
       for (let x = this; x; x = x.parent) if (!x.visible) return;
@@ -1591,7 +1612,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       rezPlosca.mesh.material = ucne ? rezPlosca.ucna : rezPlosca.real;
     }
     for (const m of meshi) {
-      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !skrijMreze.has(m.userData.del);
+      m.visible = m.userData.stran !== skrijStran && !skrijTkiva.has(m.userData.tkivo) && !skrijDele.has(m.userData.del) && !(skrijMreze.has(m.userData.del) && !podatki.tkiva?.[m.userData.tkivo]?.naRezu); // naRezu: tkivo je del rezne ploskve (ledvica: piramide-p)
       m.userData.naRisbi = skrijMreze.has(m.userData.del) && m.userData.stran !== skrijStran; // del ostane na seznamu
       for (const c of m.children) c.visible = rezi;
       // rezPresek.samoPresek: v prerezu ostane od cevi le presek na ravnini (kot rezina); neprerezane cevi za ravnino ne
@@ -1781,7 +1802,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
         povecava: x.d.povecava, // id modela za »Poglej pod povečavo« (npr. mrežnica → organ-mreznica)
         opisOs: x.d.opisOs, // razlaga po ravni (raven.js): OŠ preprosto, študij podrobneje
         opisStudij: x.d.opisStudij, sencaOd: x.d.sencaOd, // čigava pečena senca je v teksturi (pregledovalnik uskladiSence)
-        skupina: x.d.skupina,
+        skupina: x.d.skupina, ovoj: x.d.ovoj, smer: pogled === "celota" ? x.d.smer : undefined, // ovoji.js: false = del se ob izbiri drugega dela nikoli ne skrije (ledvični meh okoli papil)
       }));
   };
   uporabi();

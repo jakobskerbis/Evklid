@@ -1,5 +1,5 @@
 // Oko v »Organih v 3D« (scripts/atlas/oko2): eno zaprto telo iz predznačenih razdalj, razrezano na dele. Nadomešča teste
-// starega popravljanega očesa (3d-oko-r6, 3d-oko-r7, 3d-oko-misice), ki so merili staro mrežo. Preverja iste dele in
+// starega popravljanega očesa (3d-oko-misice), ki so merili staro mrežo. Preverja iste dele in
 // besedila, zaprtost v obeh pogledih (preveri-sive.mjs), anatomske mere na sami mreži (debelina roženice in stene zadaj,
 // dolžina zrkla, papila nazalno od zadnjega pola, narastišča premih mišic po Tillauxovi spirali, prerezan živec na vrhu
 // očnice) in velikost datotek. Zagon: node --test test/3d/3d-oko2.test.js

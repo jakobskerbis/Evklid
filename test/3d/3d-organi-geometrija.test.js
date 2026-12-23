@@ -24,8 +24,12 @@ const JETRA_OSTALO = ["Inferior vena cava (lastno)", "Falciform ligament (lastno
 
 for (const dat of ["jetra.glb", "jetra-telefon.glb"]) {
   test(`geometrija organov: ${dat} ima štiri režnje ene površine, votlo veno, vezi in drevesa`, async () => {
-    const d = await deli(dat);
+    const vsi = await deli(dat);
+    // jetra 56: prerez ima svoja vozlišča »… cut (lastno)«, eno za vsak del razen vezi; tudi ta so zaprta in brez Z-Anatomy
+    const d = vsi.filter((x) => !/ cut \(lastno\)$/.test(x.ime)), rez = vsi.filter((x) => !d.includes(x));
     assert.equal(d.length, REZNJI.length + JETRA_OSTALO.length, "jetra nimajo več ločenih segmentov Z-Anatomy");
+    assert.equal(rez.length, d.length - 2, "prerez: vsi deli razen srpaste in oble vezi");
+    for (const r of rez) assert.ok(r.odprtiRobovi === 0 && r.navznoter === 0, `${r.ime}: zaprta mreža prereza`);
     for (const ime of REZNJI) {
       const r = najdi(d, ime);
       // reženj je zaprto telo: po šivanju mej sme ostati kvečjemu drobna plavut (≤ 2 robova)
@@ -37,7 +41,7 @@ for (const dat of ["jetra.glb", "jetra-telefon.glb"]) {
       const r = najdi(d, ime);
       assert.equal(r.odprtiRobovi, 0, `${ime}: cevi drevesa so zaprte`);
     }
-    const tris = d.reduce((s, x) => s + x.trikotniki, 0);
+    const tris = vsi.reduce((s, x) => s + x.trikotniki, 0);
     assert.ok(tris <= (dat.includes("telefon") ? 90_000 : 300_000), `${dat}: ${tris} trikotnikov`);
   });
 }
@@ -56,6 +60,10 @@ test("geometrija organov: jetra.json opisuje nove dele in prerez pokaže prereze
     // krog n5: obroč s steno in svetlino (rezPresek.cev), neprerezane cevi niso na rezni ploskvi (samoPresek)
     assert.ok(j.tkiva[t].rezPresek?.luknjaBarva && j.tkiva[t].rezPresek.robBarva && j.tkiva[t].rezPresek.cev, `tkivo ${t}: presek s svetlino in steno`);
   }
+  // jetra 56: prerez kaže svoj nabor tkiv (»…-p«), celota svojega; nobeno tkivo ni v obeh
+  const p = Object.keys(j.tkiva).filter((t) => t.endsWith("-p"));
+  assert.deepEqual([...j.pogledi.celota.skrijTkiva].sort(), [...p].sort());
+  assert.deepEqual([...j.pogledi.prerez.skrijTkiva].sort(), Object.keys(j.tkiva).filter((t) => !p.includes(t)).sort());
   assert.deepEqual(j.pogledi.prerez.skrijDele, ["srpasta-vez", "obla-vez"]);
 });
 

@@ -1,6 +1,6 @@
 // Popravki pregleda pred PR organov 3D (2026-12-09): roženica v učnih barvah ob izbiri, fotografska tekstura
 // (risanje ob prihodu, ponovni poskus, sprostitev), dispose rezne ploskve in zamenjanega preseka, prerez možganov
-// (ohranjena polobla cela), prerez ledvice (piramide in papile na seznamu).
+// (ohranjena polobla cela), prerez ledvice (piramide in papile na seznamu in na rezu, ovoj: false, sencaOd).
 // Zagon: node --test test/3d/3d-organi-pregled-pr.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -96,7 +96,7 @@ test("možgani v prerezu: skrita je le odstranjena polobla, ohranjena ima senčn
   assert.ok(!(p.skrijTkiva || []).includes("skorja"));
 });
 
-test("ledvica v prerezu: piramide in papile niso narisane, ostanejo pa na seznamu (skrijMreze)", () => {
+test("ledvica v prerezu: cele piramide in papile so skrite (skrijMreze), njuni ploskvi na rezu sta narisani in odzivni na tap (naRezu)", () => {
   const j = organ("ledvica");
   const p = j.pogledi.prerez;
   for (const d of ["piramide", "papile"]) {
@@ -104,4 +104,47 @@ test("ledvica v prerezu: piramide in papile niso narisane, ostanejo pa na seznam
     assert.ok(!(p.skrijDele || []).includes(d), d);
   }
   assert.ok(!["piramida", "papila"].some((t) => (p.skrijTkiva || []).includes(t)), "skrijTkiva bi dela odstranila s seznama");
+  // vsako tkivo rezne polovice ima naRezu, v celem pogledu pa je skrito
+  const rezna = Object.keys(j.tkiva).filter((t) => t.endsWith("-p"));
+  for (const t of ["piramida-p", "papila-p"]) assert.ok(rezna.includes(t), t);
+  for (const t of rezna) {
+    assert.equal(j.tkiva[t].naRezu, true, t);
+    assert.ok(j.pogledi.celota.skrijTkiva.includes(t), `${t} v celem pogledu`);
+    assert.ok(!(p.skrijTkiva || []).includes(t), `${t} v prerezu`);
+  }
+  // pravilo vidnosti iz organ.js, izvedeno: v prerezu sta od piramid in papil narisani le ploskvi na rezu
+  const vrstica = src.match(/m\.visible = (m\.userData\.stran !== skrijStran[^;]*);/);
+  assert.ok(vrstica, "pravilo vidnosti mrež");
+  const vidna = new Function("m", "skrijStran", "skrijTkiva", "skrijDele", "skrijMreze", "podatki", `return ${vrstica[1]};`);
+  const s = (x) => new Set(x || []);
+  const vidno = (tkivo, del) => vidna({ userData: { tkivo, del } }, "r", s(p.skrijTkiva), s(p.skrijDele), s(p.skrijMreze), j);
+  assert.deepEqual([vidno("piramida", "piramide"), vidno("piramida-p", "piramide"), vidno("papila", "papile"), vidno("papila-p", "papile")], [false, true, false, true]);
+  // žarek tapa: tkivo na rezu ima pravo mrežo, ne grobe kopije
+  assert.match(src, /new THREE\.Mesh\(tk\.naRezu \? k\.geo : k\.groba, proxyMat\)/);
+});
+
+test("ledvica: ovojnica, skorja, maščevje sinusa in meh se ob izbiri drugega dela ne skrijejo (ovoj: false), skupine žil in sečnih poti pa nimajo sence skrite ledvice", () => {
+  const deli = Object.fromEntries(organ("ledvica").deli.map((d) => [d.id, d]));
+  for (const d of ["ovojnica", "skorja", "mascoba-sinusa", "meh"]) assert.equal(deli[d].ovoj, false, d);
+  for (const d of ["ledvicna-arterija", "ledvicna-vena", "meh"]) assert.equal(deli[d].sencaOd, "ovojnica", d);
+  assert.notEqual(deli["mascoba-sinusa"].barva, deli.meh.barva);
+});
+
+test("ledvica: izbira nadledvične žleze pusti ovojnico in skorjo vidni (ovoji.js s škatlami namesto organa)", { skip: !THREE }, async () => {
+  const { mrezeOvojev } = await import("../../public/3d/ovoji.js");
+  const deli = organ("ledvica").deli.filter((d) => ["ovojnica", "skorja", "nadledvicna"].includes(d.id));
+  const poskus = (ovoj) => {
+    const group = new THREE.Group();
+    const del = (d) => {
+      const r = d.id === "nadledvicna" ? 1 : 3;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(r, r, r), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+      group.add(m);
+      return { id: d.id, ovoj: ovoj ?? d.ovoj, meshes: [m] };
+    };
+    const D = deli.map(del);
+    group.updateMatrixWorld(true);
+    return mrezeOvojev(THREE, D, D.find((d) => d.id === "nadledvicna"), { group }).length;
+  };
+  assert.equal(poskus(), 0);
+  assert.equal(poskus(true), 2, "brez ovoj: false bi oba skril");
 });

@@ -5,14 +5,12 @@ srce.glb, srce-telefon.glb (stene in votline srca, smer mišičnih vlaken)
   razrez na dele). Zaklopke, tetive, papilarne mišice, trabekule, ušesi, žile, maščoba in teksture: lastno delo Evklid
   (scripts/atlas/srce56), izpeljane mreže pod CC BY-SA 4.0. Vse vire navaja public/3d/viri.json.
 
-pljuca.glb, pljuca-telefon.glb (površine pljučnih režnjev s špranjami)
+pljuca.glb, pljuca-telefon.glb
+  Vse ploskve in teksture so lastna gradnja Evklid po učbeniških anatomskih merah (scripts/atlas/pljuca56/gradi.sh).
+  Deljenje pod enakimi pogoji: CC BY-SA 4.0. Oblika režnjev v prejšnjih različicah in primerjava razmerij:
   Wasserthal J., Breit H.-C., Meyer M. T. et al., »TotalSegmentator: Robust Segmentation of 104 Anatomic Structures
   in CT Images«, Radiology: Artificial Intelligence 5(5): e230024 (2023); podatki TotalSegmentator dataset v1,
   https://doi.org/10.5281/zenodo.6802613, preiskava s0913, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  Prirejeno (marching cubes, glajenje, poenostavitev, poravnava na pljuča Z-Anatomy); izdelava scripts/atlas/pljuca-ct.py.
-  Bronhiji, žile, pljučno deblo in sapnik ob hilusu: Z-Anatomy (CC BY-SA 4.0) in lastna geometrija Evklid; deljenje pod
-  enakimi pogoji (izpeljane mreže pod CC BY-SA 4.0). Oblika kril n5: scripts/atlas/drevesa.py (oblika_kril). Podaljšek pljučnega debla
-  (Pulmonary trunk (lastno)): lastna geometrija Evklid.
 
 mozgani.glb, mozgani-telefon.glb
   Oblika in barva reza: Edlow B. L. et al., »7 Tesla MRI of the ex vivo human brain at 100 micron resolution«, Scientific
@@ -22,8 +20,8 @@ mozgani.glb, mozgani-telefon.glb
   pecljem, dopolnjena vidna živca, narisane površinske žilice (scripts/atlas/mozgani2).
 
 jetra.glb, jetra-telefon.glb
-  Z-Anatomy (CC BY-SA 4.0) in lastna geometrija Evklid (režnji, vezi, spodnja votla vena, veje žil in žolčnih vodov;
-  scripts/atlas/jetra_geometrija.py). Deljenje pod enakimi pogoji: izpeljane mreže so na voljo pod CC BY-SA 4.0.
+  Jetra z žolčnikom: vse ploskve in teksture so lastna gradnja Evklid po učbeniških anatomskih merah
+  (scripts/atlas/jetra56/gradi.sh; brez tujih mrež). Deljenje pod enakimi pogoji: CC BY-SA 4.0.
 
 oko-foto.webp (fotografska tekstura šarenice; zapečena v oko.glb in oko-telefon.glb, scripts/atlas/oko2/tekstura.py)
   This work is based on "Realistic Human Eye"
@@ -38,7 +36,6 @@ oko.glb, oko-telefon.glb
   Vse vire navaja public/3d/viri.json.
 
 ledvica.glb, ledvica-telefon.glb
-  Ledvica: HuBMAP HRA (CC BY 4.0); sečevod (os): Z-Anatomy (CC BY-SA 4.0); ledvični meh s čašicami, ledvična arterija
-  in vena z vejami (Renal artery/vein (lastno)) in nadledvična žleza: lastna geometrija Evklid
-  (scripts/atlas/izvozi-organe.py, scripts/atlas/drevesa.py; od kroga r4 meh in žili scripts/atlas/ledvica-sinus.py). Deljenje pod enakimi pogoji: CC BY-SA 4.0; vse vire
+  Ledvica: vse ploskve in teksture so lastna gradnja Evklid (scripts/atlas/ledvica56/gradi.sh); lega papil in osi piramid
+  po HuBMAP HRA (CC BY 4.0). Deljenje pod enakimi pogoji: CC BY-SA 4.0; vse vire
   navaja public/3d/viri.json.
