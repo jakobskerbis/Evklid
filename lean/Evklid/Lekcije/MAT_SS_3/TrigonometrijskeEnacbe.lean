@@ -530,13 +530,18 @@ theorem primer1_obrazec (a x : ℝ) (h1 : -1 ≤ a) (h2 : a ≤ 1) :
     Real.cos (st x) = a ↔ ∃ k : ℤ, x = acd a + k * 360 ∨ x = -acd a + k * 360 := cos_stopinje a x h1 h2
 /-- Predpostavki trditve `primer1_obrazec` se dasta izpolniti. -/
 example := primer1_obrazec (-(1 / 2)) 120 (by norm_num) (by norm_num)
-/-- Primer 1, korak 1: cos 60° = 1/2; cos 120° < 0 in 120° > 90° (drugi kvadrant); arccos(−1/2) = 180° − 60° = 120°.
+/-- Primer 1, korak 1: cos 60° = 1/2; kosinus je negativen v vsem drugem kvadrantu (90° < x < 180°), tudi pri 120°; arccos(−1/2) = 180° − 60° = 120°.
 trditev: MAT-SS-3/trigonometrijske-enacbe#primer1-osnovna
 besedilo: »Osnovna rešitev: $\cos 60^\circ = \frac{1}{2}$, kosinus je negativen v drugem kvadrantu, zato $x_1 = 180^\circ - 60^\circ = 120^\circ$.« -/
 theorem primer1_osnovna : Real.cos (st 60) = 1 / 2 ∧ Real.cos (st 120) < 0 ∧ 90 < acd (-(1 / 2)) ∧
-    acd (-(1 / 2)) = 180 - 60 ∧ (180 : ℝ) - 60 = 120 := by
-  refine ⟨vrednosti_st.2.1, by rw [vrednosti_st.2.2.1]; norm_num, ?_, ?_, by norm_num⟩ <;>
-    rw [znane_st.2.2.2.2.1] <;> norm_num
+    acd (-(1 / 2)) = 180 - 60 ∧ (180 : ℝ) - 60 = 120 ∧ (∀ x : ℝ, 90 < x → x < 180 → Real.cos (st x) < 0) := by
+  refine ⟨vrednosti_st.2.1, by rw [vrednosti_st.2.2.1]; norm_num, ?_, ?_, by norm_num, fun x h1 h2 => ?_⟩
+  · rw [znane_st.2.2.2.2.1]; norm_num
+  · rw [znane_st.2.2.2.2.1]; norm_num
+  · have hp := Real.pi_pos
+    exact Real.cos_neg_of_pi_div_two_lt_of_lt (by unfold st; nlinarith) (by unfold st; nlinarith)
+/-- Predpostavki zadnjega dela trditve `primer1_osnovna` se dasta izpolniti (120° je v drugem kvadrantu). -/
+example := primer1_osnovna.2.2.2.2.2 120 (by norm_num) (by norm_num)
 /-- Primer 1, korak 2: cos x = −1/2 natanko pri x = ±120° + k·360°.
 trditev: MAT-SS-3/trigonometrijske-enacbe#primer1-splosna
 besedilo: »Splošna rešitev: $x = \pm 120^\circ + k \cdot 360^\circ$, $k \in \mathbb{Z}$.« -/

@@ -1,19 +1,18 @@
 /-
 vir: content/lessons/MAT-SS-3/sinusni-in-kosinusni-izrek.md
-sha256: 14ea656494d49903617ae223b73332fd43afe8bb278f89d4abe4b8fee0696715
+sha256: 0edc607477af7a126be3c45847a154993220df3d702e2a28d4a1e3fadeb02996
 Model: `Trikotnik a b c α β γ` pomeni, da v evklidski ravnini obstajajo nekolinearne točke A, B, C z |BC| = a, |CA| = b,
 |AB| = c in koti α, β, γ pri njih; `Ocrtan … R` doda krožnico s polmerom R skozi vsa tri oglišča. Naloge so trditve o takem
 trikotniku; da trikotnik s podatki obstaja, povedo `sas`, `sss`, `asa`, kdaj obstaja pri dveh stranicah in kotu nasproti
-ene, pa `ssa`. Enote (m, km, cm) so izpuščene.
-Ni v Leanu: simulacija »Sinusni in kosinusni izrek«, slike in analogije (menjalni tečaj, Hawk-Eye, reka,
-jadranje; dokazana je le monotonost c v γ, `sestilo`), seznam »Kateri izrek izbrati« in Postopek (navodila
-metode), Preveri se 1 (izbira izreka glede na podatke; ni matematična trditev), točkovanje, besedila nalog, vprašanja in
-ponujeni odgovori. Trikotnik je v
-splošnih izrekih zapisan s točkami evklidskega prostora (`∠`, `dist`, Mathlibov `law_cos`, `law_sin`,
+ene, pa `ssa`. Trikotnik je v splošnih izrekih zapisan s točkami evklidskega prostora (`∠`, `dist`, Mathlibov `law_cos`, `law_sin`,
 očrtana krožnica `Affine.Triangle.circumradius`); v številskih primerih so koti zapisani v radianih kot
 θ·π/180, »≈« pa kot ocena |x − približek| < pol enote zadnjega mesta. Numerične vrednosti sin/cos so
 dokazane s Taylorjevim polinomom stopnje 9 z ostankom (`Complex.exp_bound`, n = 10) in mejo
-|π − 3,1415926536| ≤ 10⁻¹⁰ (`pi_gt_d20`, `pi_lt_d20`); arcsin/arccos z monotonostjo.
+|π − 3,1415926536| ≤ 10⁻¹⁰ (`pi_gt_d20`, `pi_lt_d20`); arcsin/arccos z monotonostjo. Enote (m, km, cm) so izpuščene.
+Ni v Leanu: simulacija »Sinusni in kosinusni izrek«, slike in analogije (menjalni tečaj, Hawk-Eye, reka,
+jadranje; dokazana je le monotonost c v γ, `sestilo`), seznam »Kateri izrek izbrati« in Postopek (navodila
+metode), Preveri se 1 (izbira izreka glede na podatke; ni matematična trditev), točkovanje razen 41,24° pri Nalogi 2 b) (`matura2b`),
+besedila nalog, vprašanja in ponujeni odgovori.
 -/
 module
 
@@ -904,7 +903,7 @@ theorem primer3_phi : (20:ℝ) ^ 2 = 400 ∧ (18:ℝ) ^ 2 = 324 ∧ (7.32:ℝ) ^
 /-- Primer 3, koraki 4–7: `δ` leži nasproti `d = 18`, ki ni najdaljša stranica, zato je oster; `sin δ = 18 sin φ / 7,32 ≈ 0,8967`, `δ ≈
 63,7°`; `λ = 180° − φ − δ ≈ 94,9°` (iz zaokroženih `180 − 21,4 − 63,7 = 94,9`), top in nasproti najdaljše stranice `l = 20`.
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#primer3-delta-lambda
-besedilo: »Iz sinusnega izreka (z nezaokroženim $\varphi$): $\sin\delta = \dfrac{18\,\mathrm{m} \cdot \sin\varphi}{7{,}32\,\mathrm{m}} \approx 0{,}8967$, zato je $\delta \approx 63{,}7^\circ$. 6. Tretji kot: $\lambda \approx 180^\circ - 21{,}4^\circ - 63{,}7^\circ = 94{,}9^\circ$. Je top in leži nasproti najdaljše stranice $l$, kot mora.« -/
+besedilo: »$\lambda \approx 180^\circ - 21{,}4^\circ - 63{,}7^\circ = 94{,}9^\circ$« -/
 theorem primer3_delta_lambda : let φ := Real.arccos ((400 + 324 - 7.32 ^ 2) / 720)
     let w := 18 * Real.sin φ / 7.32
     |w - 0.8967| < 0.00005 ∧
@@ -1176,7 +1175,7 @@ theorem matura2a : (62:ℝ) ^ 2 = 3844 ∧ (85:ℝ) ^ 2 = 7225 ∧ (2:ℝ) * 62 
 /-- Naloga 2 b): `β` leži nasproti `b = 62`, ki ni najdaljša, zato je oster; `sin β = b sin α / a ≈ 62·0,96126/90,354 ≈ 0,65961`, `β ≈
 41,270° ≈ 41,27°`; z zaokroženim `a = 90,4` pa `β ≈ 41,24°`.
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#matura2b
-besedilo: »b) $\sin\beta = \dfrac{b\sin\alpha}{a} \approx \dfrac{62 \cdot 0{,}96126}{90{,}354} \approx 0{,}65961$, zato $\beta \approx 41{,}270^\circ \approx 41{,}27^\circ$.« -/
+besedilo: »z zaokroženim $a = 90{,}4\,\mathrm{m}$ dobimo $41{,}24^\circ$« -/
 theorem matura2b : let a := Real.sqrt (3844 + 7225 - 10540 * Real.cos (74 * π / 180))
     |Real.sin (74 * π / 180) - 0.96126| < 0.000005 ∧
     |62 * Real.sin (74 * π / 180) / a - 0.65961| < 0.000005 ∧
@@ -1212,9 +1211,9 @@ theorem matura2b : let a := Real.sqrt (3844 + 7225 - 10540 * Real.cos (74 * π /
     (by rw [sin_v_cos]; norm_num at c1u ⊢; linarith) (by rw [sin_v_cos]; norm_num at c2l ⊢; linarith)
   obtain ⟨e1, e2⟩ := v_stopinje _ _ _ hb'.1 hb'.2
   refine ⟨?_, ?_, ?_, ?_, by norm_num⟩ <;> (rw [abs_lt]; constructor <;> linarith)
-/-- Naloga 2 c): polmer očrtane krožnice `R = a / (2 sin α) ≈ 90,354/(2 sin 74°) ≈ 46,997 ≈ 47,0 m`.
+/-- Naloga 2 c): polmer očrtane krožnice `R = a / (2 sin 74°) ≈ 46,997 ≈ 47,0 m` (nezaokrožen a).
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#matura2c
-besedilo: »Iz sinusnega izreka $2R = \dfrac{a}{\sin\alpha}$ sledi $R = \dfrac{90{,}354\,\mathrm{m}}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$.« -/
+besedilo: »$R = \dfrac{a}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$ (z nezaokroženim $a$)« -/
 theorem matura2c : |Real.sqrt (3844 + 7225 - 10540 * Real.cos (74 * π / 180)) / (2 * Real.sin (74 * π / 180)) - 46.997| < 0.0005 ∧
     |Real.sqrt (3844 + 7225 - 10540 * Real.cos (74 * π / 180)) / (2 * Real.sin (74 * π / 180)) - 47.0| < 0.05 := by
   obtain ⟨l, u⟩ := sin_meja 16 0.27563735 0.27563736 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -1274,7 +1273,7 @@ theorem matura2_k4 {a β γ : ℝ} (h : Trikotnik a 62 85 (74 * π / 180) β γ)
 example := matura2_k4 parcela
 /-- Naloga 2 c), korak 5: krožnica skozi vsa tri oglišča parcele ima 2R = a/sin α, torej R = a/(2 sin 74°) ≈ 46,997 m.
 trditev: MAT-SS-3/sinusni-in-kosinusni-izrek#matura2-k5
-besedilo: »c) Krožnica skozi vsa tri oglišča je očrtana krožnica. Iz sinusnega izreka $2R = \dfrac{a}{\sin\alpha}$ sledi $R = \dfrac{90{,}354\,\mathrm{m}}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$.« -/
+besedilo: »c) Krožnica skozi vsa tri oglišča je očrtana krožnica. Iz sinusnega izreka $2R = \dfrac{a}{\sin\alpha}$ sledi $R = \dfrac{a}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$ (z nezaokroženim $a$).« -/
 theorem matura2_k5 {a β γ R : ℝ} (h : Ocrtan a 62 85 (74 * π / 180) β γ R) : 2 * R = a / Real.sin (74 * π / 180) ∧
     R = a / (2 * Real.sin (74 * π / 180)) ∧ |a - 90.354| < 0.0005 ∧ |R - 46.997| < 0.0005 := by
   have ⟨A, B, C, O, t, _⟩ := h

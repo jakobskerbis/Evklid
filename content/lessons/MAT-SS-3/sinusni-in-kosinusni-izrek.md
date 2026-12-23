@@ -232,7 +232,7 @@ c) Okoli parcele želijo speljati krožno pot, ki gre skozi vsa tri oglišča. I
 2. a) $a^2 = b^2 + c^2 - 2bc\cos\alpha = 3844 + 7225 - 10540\cos 74^\circ \approx 8163{,}78\,\mathrm{m^2}$, torej $a \approx 90{,}354\,\mathrm{m} \approx 90{,}4\,\mathrm{m}$.
 3. b) Iščemo $\beta$, ki leži nasproti $b = 62\,\mathrm{m}$. Ta stranica ni najdaljša, zato je $\beta$ oster in sinusni izrek da en sam kot.
 4. b) $\sin\beta = \dfrac{b\sin\alpha}{a} \approx \dfrac{62 \cdot 0{,}96126}{90{,}354} \approx 0{,}65961$, zato $\beta \approx 41{,}270^\circ \approx 41{,}27^\circ$.
-5. c) Krožnica skozi vsa tri oglišča je očrtana krožnica. Iz sinusnega izreka $2R = \dfrac{a}{\sin\alpha}$ sledi $R = \dfrac{90{,}354\,\mathrm{m}}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$.
+5. c) Krožnica skozi vsa tri oglišča je očrtana krožnica. Iz sinusnega izreka $2R = \dfrac{a}{\sin\alpha}$ sledi $R = \dfrac{a}{2\sin 74^\circ} \approx 46{,}997\,\mathrm{m}$ (z nezaokroženim $a$).
 6. Odgovor: a) $|BC| \approx 90{,}4\,\mathrm{m}$; b) kot pri $B$ meri približno $41{,}27^\circ$; c) polmer krožne poti je približno $47{,}0\,\mathrm{m}$.
 
 **Točkovanje:** a) 1 točka za pravilno vstavljen kosinusni izrek, 1 točka za $90{,}4\,\mathrm{m}$; b) 1 točka za sinusni izrek s pravim parom, 1 točka za $41{,}27^\circ$ (z zaokroženim $a = 90{,}4\,\mathrm{m}$ dobimo $41{,}24^\circ$, kar se tudi prizna); c) 1 točka za zvezo $2R = \frac{a}{\sin\alpha}$ (ali z drugim parom), 1 točka za $R \approx 47{,}0\,\mathrm{m}$.

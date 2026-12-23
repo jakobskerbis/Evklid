@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-3/posevna-telesa-in-vrtenine.md
-sha256: fd1e506fe76729210b7d26a3516dec1c6e6ea20a6dc27fb12aff1d762471ceb2
+sha256: 9b9283986f51f4c6a81abe9505b904a26a066c231930fea3ee210e426c54e9b2
 Model: telo je množica točk (p, h) ∈ Ravnina × ℝ (Ravnina = EuclideanSpace ℝ (Fin 2), h je višina), prostornina in ploščina sta
 Lebesgueovi meri; prizma in piramida sta uniji daljic iz osnovne ploskve B do premaknjene ploskve oziroma do vrha (premik t in vrh T
 kjerkoli). Cavalierijevo načelo je dokazano kot izrek o meri (`ustno_cavalieri`), V = O·v in V = O·v/3 za vsako kompaktno osnovno
@@ -10,7 +10,8 @@ stožec, krogla in izrezani stožec so dokazani kot enakosti množic. Plašč st
 `EuclideanGeometry`. Zaokrožene vrednosti so dokazane kot |x − vrednost| < pol enote zadnjega mesta (π med 3,141592 in 3,141593, sin 40°
 in cos 40° iz Taylorjevih mej).
 Ni v Leanu: da je plašč stožca kot ploskev v prostoru izometričen svoji razgrnitvi (vzeto kot definicija ploščine plašča); površina
-poševne prizme je sestavljena iz ploščin mnogokotnikov, ne mera ploskve v prostoru; vrtenje samo (rotacija za kot okoli osi), vrtenina je
+poševne prizme je sestavljena iz ploščin mnogokotnikov, ne mera ploskve v prostoru; površina prizme z nekonveksno osnovno ploskvijo;
+vrtenje samo (rotacija za kot okoli osi), vrtenina je
 opisana z razdaljo od osi; risbe, simulacija, zgodba, navodila nalog, točkovanje.
 Lean: √ negativnega je 0 in x/0 = 0; trditve imajo zato pozitivne podatke.
 -/
@@ -678,10 +679,15 @@ theorem ustno_cavalieri (K L : Set (Ravnina × ℝ)) (hK : MeasurableSet K) (hL 
   refine ⟨cavalieri_mera K L hK hL h, fun x hx => ⟨presek_prizme B t hv hx, ?_⟩, ?_, vol_prizme hB t hv⟩
   · rw [Pl, (ploscina_preseka hB t hv hx).1]; exact ENNReal.toReal_ofReal ENNReal.toReal_nonneg
   · rw [vol_prizme hB t hv, vol_prizme hB 0 hv]
-example := (ustno_cavalieri (krogla 1) (krogla 1)
-  ((isClosed_le (by fun_prop) continuous_const : IsClosed (krogla 1)).measurableSet)
-  ((isClosed_le (by fun_prop) continuous_const : IsClosed (krogla 1)).measurableSet) (fun _ => rfl) (krog 1) (krog_komp 1)
-  (!₂[5, 0]) 3 (by norm_num)).2.1 1 (by norm_num)
+/-- Pokončni in poševni valj (premik (5, 0)) z višino 3 imata na vsaki višini enako ploščino preseka.
+pomozno -/
+theorem valja_preseki (x : ℝ) : MeasureTheory.volume (presek (prizma (krog 1) 0 3) x) =
+    MeasureTheory.volume (presek (prizma (krog 1) (!₂[5, 0]) 3) x) := by
+  by_cases hx : x ∈ Set.Icc (0:ℝ) 3
+  · rw [(ploscina_preseka (krog_komp 1) 0 (by norm_num) hx).1, (ploscina_preseka (krog_komp 1) (!₂[5, 0]) (by norm_num) hx).1]
+  · rw [(presek_prazen (krog 1) 0 (by norm_num) hx).1, (presek_prazen (krog 1) (!₂[5, 0]) (by norm_num) hx).1]
+example := (ustno_cavalieri (prizma (krog 1) 0 3) (prizma (krog 1) (!₂[5, 0]) 3) ((telo_merljivo (krog_komp 1) 0 3).1)
+  ((telo_merljivo (krog_komp 1) (!₂[5, 0]) 3).1) valja_preseki (krog 1) (krog_komp 1) (!₂[5, 0]) 3 (by norm_num)).2.1 1 (by norm_num)
 
 /-- Razlaga 1 (tabela), premisli: kup 16 palačink debeline 0,5 cm ima višino 8 cm in ploščino π·10² = 100π;
 prerezi pokončnega, nagnjenega in cik-cak kupa imajo isto ploščino 100π na vsaki višini, zato vsi
@@ -785,7 +791,7 @@ theorem stranska_ploskev (e h β : ℝ) (he : 0 < e) (hh : 0 < h) :
 example := have w : (0:ℝ) < 1 := one_pos; stranska_ploskev (he := w) (hh := w)
 
 /-- Površina prizme z mnogokotno osnovno ploskvijo (oglišča A) in stranskim robom (t, v): dve osnovni ploskvi in stranski paralelogrami.
--/
+Pomen površine ima, kadar so A oglišča konveksnega mnogokotnika v vrstnem redu po obodu. -/
 @[expose] noncomputable def povPrizme {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (t : Ravnina) (v : ℝ) : ℝ :=
   2 * Pl (convexHull ℝ (Set.range A)) + ∑ i, parPl (A (i + 1) - A i, 0) (t, v)
 /-- Ustno vprašanje 3: poševna prizma (t ≠ 0) ima večjo površino kot pokončna z isto osnovno ploskvijo in višino. Vsaka stranska ploskev
@@ -854,11 +860,9 @@ trditev: MAT-SS-3/posevna-telesa-in-vrtenine#vrtenina-krogla
 besedilo: »| polkrog okoli premera | krogla |« -/
 theorem vrtenina_krogla (r : ℝ) : vrtenina {x | 0 ≤ x.2 ∧ x.1 ^ 2 + x.2 ^ 2 ≤ r ^ 2} = krogla r := by
   ext x; simp [vrtenina, krogla, add_comm]
-/-- Pogoste napake: polmer dvojnega stožca je višina na hipotenuzo r = ab/c, krajša od obeh katet; vrtenina okoli hipotenuze je dvojni
-stožec (glej tudi `vrtenina_dvojni`).
-trditev: MAT-SS-3/posevna-telesa-in-vrtenine#napaka-stozec
-besedilo: »Njegov polmer ni kateta, ampak višina na hipotenuzo, $r = \frac{a\,b}{c}$.« -/
-theorem napaka_stozec (a b c r : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : c = √(a ^ 2 + b ^ 2)) (h : a * b / 2 = c * r / 2) :
+/-- Iz enakih ploščin ab/2 = cr/2 je r = ab/c, krajši od obeh katet.
+pomozno -/
+theorem visina_iz_ploscine (a b c r : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : c = √(a ^ 2 + b ^ 2)) (h : a * b / 2 = c * r / 2) :
     r = a * b / c ∧ r < a ∧ r < b := by
   have c0 : 0 < c := by rw [hc]; positivity
   have c2 : c ^ 2 = a ^ 2 + b ^ 2 := by rw [hc, Real.sq_sqrt (by positivity)]
@@ -866,8 +870,30 @@ theorem napaka_stozec (a b c r : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : c = √(a 
   have cb : b < c := by nlinarith [pow_pos ha 2]
   have e : r = a * b / c := by rw [eq_div_iff c0.ne']; linarith
   refine ⟨e, ?_, ?_⟩ <;> rw [e, div_lt_iff₀ c0] <;> nlinarith
-example := napaka_stozec 6 8 10 4.8 (by norm_num) (by norm_num)
+example := visina_iz_ploscine 6 8 10 4.8 (by norm_num) (by norm_num)
   (by rw [show (6:ℝ) ^ 2 + 8 ^ 2 = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]) (by norm_num)
+/-- Pogoste napake: hipotenuza c leži na osi od (0, 0) do (c, 0), oglišče s pravim kotom (p, r) je od krajišč oddaljeno za kateti a in b.
+Polmer r dvojnega stožca je njegova razdalja od osi, r = ab/c, in je krajši od obeh katet; vrtenina okoli hipotenuze je dvojni
+stožec (glej tudi `vrtenina_dvojni`).
+trditev: MAT-SS-3/posevna-telesa-in-vrtenine#napaka-stozec
+besedilo: »Njegov polmer ni kateta, ampak višina na hipotenuzo, $r = \frac{a\,b}{c}$.« -/
+theorem napaka_stozec (a b c p r : ℝ) (hr : 0 < r) (h1 : razd2 (0, 0) (p, r) = a) (h2 : razd2 (c, 0) (p, r) = b)
+    (hc : c = √(a ^ 2 + b ^ 2)) : r = a * b / c ∧ r < a ∧ r < b := by
+  have ha : 0 < a := by rw [← h1, razd2]; exact Real.sqrt_pos.2 (by dsimp only; nlinarith [sq_nonneg (0 - p), pow_pos hr 2])
+  have hb : 0 < b := by rw [← h2, razd2]; exact Real.sqrt_pos.2 (by dsimp only; nlinarith [sq_nonneg (c - p), pow_pos hr 2])
+  have a2 : a ^ 2 = p ^ 2 + r ^ 2 := by rw [← h1, razd2, Real.sq_sqrt (by positivity)]; ring
+  have b2 : b ^ 2 = (c - p) ^ 2 + r ^ 2 := by rw [← h2, razd2, Real.sq_sqrt (by positivity)]; ring
+  have c0 : 0 < c := by rw [hc]; positivity
+  have c2 : c ^ 2 = a ^ 2 + b ^ 2 := by rw [hc, Real.sq_sqrt (by positivity)]
+  have pc : p * c = a ^ 2 := by linarith [show (c - p) ^ 2 = c ^ 2 - 2 * (p * c) + p ^ 2 by ring]
+  have k : (c * r) ^ 2 = (a * b) ^ 2 := by
+    linear_combination (-c ^ 2) * a2 + a ^ 2 * c2 - (p * c + a ^ 2) * pc
+  have e : c * r = a * b := (sq_eq_sq₀ (by positivity) (by positivity)).1 k
+  exact visina_iz_ploscine a b c r ha hb hc (by rw [e])
+example := napaka_stozec 6 8 10 3.6 4.8 (by norm_num)
+  (by rw [razd2, show ((0:ℝ) - 3.6) ^ 2 + (0 - 4.8) ^ 2 = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
+  (by rw [razd2, show ((10:ℝ) - 3.6) ^ 2 + (0 - 4.8) ^ 2 = 8 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
+  (by rw [show (6:ℝ) ^ 2 + 8 ^ 2 = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)])
 /-- Pravokotni trikotnik s katetama a, b in hipotenuzo c na osi: nožišče višine deli c na p = a²/c in q = b²/c, r = ab/c; stranici
 stožcev sta kateti.
 pomozno -/
@@ -875,7 +901,7 @@ theorem hipotenuza {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : let c := √(a ^ 2 + 
     0 < c ∧ a ^ 2 / c + b ^ 2 / c = c ∧ (a * b / c) ^ 2 = a ^ 2 / c * (b ^ 2 / c) ∧
     razd2 (0, 0) (a ^ 2 / c, a * b / c) = a ∧ razd2 (c, 0) (a ^ 2 / c, a * b / c) = b ∧ a * b / c < a ∧ a * b / c < b := by
   intro c; have c0 : 0 < c := by positivity
-  have c2 : c ^ 2 = a ^ 2 + b ^ 2 := Real.sq_sqrt (by positivity); have k := napaka_stozec a b c (a * b / c) ha hb rfl (by field_simp)
+  have c2 : c ^ 2 = a ^ 2 + b ^ 2 := Real.sq_sqrt (by positivity); have k := visina_iz_ploscine a b c (a * b / c) ha hb rfl (by field_simp)
   refine ⟨c0, by field_simp; linarith, by field_simp, ?_, ?_, k.2⟩
   · rw [razd2, ← Real.sqrt_sq ha.le]; congr 1; rw [Real.sqrt_sq ha.le]; field_simp; rw [c2]; ring
   · rw [razd2, ← Real.sqrt_sq hb.le]; congr 1; rw [Real.sqrt_sq hb.le]; field_simp; rw [c2]; ring
@@ -897,15 +923,18 @@ theorem ponovitev_plasc (r v s : ℝ) (hr : 0 < r) (hs : s = razd2 (0, r) (v, 0)
   have e : s = √(r ^ 2 + v ^ 2) := by rw [hs, razd2]; congr 1; ring
   exact ⟨e, pl_stozca hr (by rw [e]; exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg v]))⟩
 example := ponovitev_plasc 3 12 _ (by norm_num) rfl
-/-- Ponovitev, dvojni stožec: r je razdalja oglišča s pravim kotom od hipotenuze c; ploščina trikotnika (mera) je cr/2.
+/-- Ponovitev, dvojni stožec: r je razdalja oglišča s pravim kotom od hipotenuze c; ploščina trikotnika (mera) je cr/2; oglišče (a²/c, r)
+je od (0, 0) oddaljeno za kateto a natanko pri r = ab/c.
 trditev: MAT-SS-3/posevna-telesa-in-vrtenine#ponovitev-dvojni
 besedilo: »dvojni stožec (trikotnik okoli hipotenuze $c$): $r = \dfrac{a\,b}{c}$ (na pamet)« -/
 theorem ponovitev_dvojni (a b c r : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : c = √(a ^ 2 + b ^ 2)) (hr : 0 < r) :
-    Pl (lik (trik (0, 0) (c, 0) (a ^ 2 / c, r))) = c * r / 2 ∧ (a * b / 2 = c * r / 2 ↔ r = a * b / c) := by
-  subst hc; obtain ⟨c0, h1, -⟩ := hipotenuza ha hb
+    Pl (lik (trik (0, 0) (c, 0) (a ^ 2 / c, r))) = c * r / 2 ∧ (razd2 (0, 0) (a ^ 2 / c, r) = a ↔ r = a * b / c) := by
+  subst hc; obtain ⟨c0, h1, -, h3, -⟩ := hipotenuza ha hb
   have k := (pl_trik (p := a ^ 2 / √(a ^ 2 + b ^ 2)) (q := b ^ 2 / √(a ^ 2 + b ^ 2)) (by positivity) (by positivity)
     (by rw [h1]; exact c0) hr).2
-  rw [h1] at k; exact ⟨k, by rw [eq_div_iff c0.ne']; constructor <;> intro h <;> linarith⟩
+  rw [h1] at k; refine ⟨k, fun h => ?_, fun h => by rw [h]; exact h3⟩
+  replace h := h.trans h3.symm; rw [razd2, razd2, Real.sqrt_inj (by positivity) (by positivity)] at h
+  exact (sq_eq_sq₀ hr.le (by positivity)).1 (by dsimp only at h; linarith)
 example := ponovitev_dvojni 6 8 _ 4.8 (by norm_num) (by norm_num) rfl (by norm_num)
 
 /-- Razlaga 4, premisli: trikotnik 3, 4 okoli krajše katete (os 3, polmer 4) da π·16·3/3 = 16π, okoli
@@ -1080,13 +1109,15 @@ example := primer3_formule 6 8 _ _ (by norm_num) (by norm_num) rfl rfl
 trditev: MAT-SS-3/posevna-telesa-in-vrtenine#primer3-hipotenuza
 besedilo: »Hipotenuza: $c = \sqrt{36 + 64} = 10\,\mathrm{cm}$.« -/
 theorem primer3_hipotenuza : razd2 (6, 0) (0, 8) = √(36 + 64) ∧ √(36 + 64 : ℝ) = 10 := ⟨by rw [razd2]; norm_num, primer3.1⟩
-/-- Primer 3, korak 3: trikotnik s stranico 10 in višino r nanjo ima ploščino 10r/2; enaka je 6·8/2 natanko pri r = 4,8.
+/-- Primer 3, korak 3: trikotnik s katetama 6 in 8 ima ploščino 6·8/2, trikotnik s stranico 10 in višino r nanjo 10r/2; enaka je 6·8/2 natanko pri r = 4,8.
 trditev: MAT-SS-3/posevna-telesa-in-vrtenine#primer3-polmer
 besedilo: »Ploščino trikotnika zapišemo na dva načina, $\frac{a\,b}{2} = \frac{c\,r}{2}$, zato $r = \dfrac{6 \cdot 8}{10} = 4{,}8\,\mathrm{cm}$.« -/
 theorem primer3_polmer (r : ℝ) (hr : 0 < r) : Pl (lik (trik (0, 0) (3.6 + 6.4, 0) (3.6, r))) = 10 * r / 2 ∧
-    ((6 : ℝ) * 8 / 2 = 10 * r / 2 ↔ r = 6 * 8 / 10) ∧ (6 : ℝ) * 8 / 10 = 4.8 := by
-  refine ⟨?_, ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num⟩
-  rw [(pl_trik (by norm_num) (by norm_num) (by norm_num) hr).2]; norm_num
+    ((6 : ℝ) * 8 / 2 = 10 * r / 2 ↔ r = 6 * 8 / 10) ∧ (6 : ℝ) * 8 / 10 = 4.8 ∧
+    Pl (lik (trik (0, 0) (0 + 6, 0) (0, 8))) = 6 * 8 / 2 := by
+  refine ⟨?_, ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, ?_⟩
+  · rw [(pl_trik (by norm_num) (by norm_num) (by norm_num) hr).2]; norm_num
+  · rw [(pl_trik (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2]; norm_num
 example := primer3_polmer 4.8 (by norm_num)
 /-- Primer 3, korak 5: površina sta plašča s stranicama 6 in 8 pri polmeru 4,8.
 trditev: MAT-SS-3/posevna-telesa-in-vrtenine#primer3-povrsina

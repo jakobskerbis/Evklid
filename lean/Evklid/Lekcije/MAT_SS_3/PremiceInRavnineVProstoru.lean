@@ -15,7 +15,8 @@ Ni v Leanu: risbe in simulacija; uvodni prizori in analogije (igla, stojalo, sob
 projekcijo najmanjši; splošna razvrstitev leg premice in ravnine ter dveh ravnin (dokazani so primeri na kocki);
 projekcija premice kot premica skozi projekciji dveh točk; krogla pri obsevanju (sfera je definicija, valjasta ploskev
 je dokazana okoli AE); vprašanja, podatki, navodila (»izrazi c«, vrstni red korakov v kvizu 3) in točkovanje.
-Lean: √ negativnega je 0 in x/0 = 0; trditve s √ in deljenjem imajo zato pozitivne podatke.
+Lean: kot z ničelnim vektorjem je π/2, kar se ujema z dogovorom, da premica, pravokotna na ravnino, z njo oklepa 90° (projekcija je točka).
+√ negativnega je 0 in x/0 = 0; trditve s √ in deljenjem imajo zato pozitivne podatke.
 -/
 module
 
@@ -620,22 +621,53 @@ theorem pravokotni_trikotnik {X N K : P} (h : ∠ K N X = π / 2) (hK : K ≠ N)
     exact mul_le_of_le_one_left dist_nonneg (cos_le_one _)
 
 /-- Drugače (analogija s senco): kot med premico in njeno projekcijo je najmanjši od kotov s premicami
-ravnine. Če je w = p + q, q pravokoten na p in na vektor u ravnine, je ∠(w, p) ≤ ∠(w, u).
+ravnine. Če je w = p + q, q pravokoten na p in na vektor u ravnine, je ∠(w, p) ≤ ∠(w, u);
+čim črta u ne kaže v smer projekcije, je kot z njo večji.
 trditev: MAT-SS-3/premice-in-ravnine-v-prostoru#kot-s-projekcijo-najmanjsi
 besedilo: »je kot med palico in njeno senco, ne kot med palico in katerokoli črto na tleh. Če bi pri nagnjeni palici meril proti drugi črti, bi dobil večji kot.« -/
 theorem kot_s_projekcijo_najmanjsi (p q u : V) (hqp : inner ℝ q p = 0) (hqu : inner ℝ q u = 0)
     (hp : p ≠ 0) (hu : u ≠ 0) :
-    InnerProductGeometry.angle (p + q) p ≤ InnerProductGeometry.angle (p + q) u := by
-  unfold InnerProductGeometry.angle; apply arccos_le_arccos
+    InnerProductGeometry.angle (p + q) p ≤ InnerProductGeometry.angle (p + q) u ∧
+    (¬ SameRay ℝ p u → InnerProductGeometry.angle (p + q) p < InnerProductGeometry.angle (p + q) u) := by
   have h1 : inner ℝ (p + q) u = inner ℝ p u := by rw [inner_add_left, hqu, add_zero]
   have h2 : inner ℝ (p + q) p = ‖p‖ ^ 2 := by rw [inner_add_left, hqp, add_zero, real_inner_self_eq_norm_sq]
-  rw [h1, h2]
-  by_cases hw : p + q = 0
-  · simp [hw]
   have hpn : 0 < ‖p‖ := norm_pos_iff.mpr hp; have hun : 0 < ‖u‖ := norm_pos_iff.mpr hu
-  have hwn : 0 < ‖p + q‖ := norm_pos_iff.mpr hw; rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have := real_inner_le_norm p u; have e : ‖p‖ ^ 2 * (‖p + q‖ * ‖u‖) = (‖p‖ * ‖u‖) * (‖p + q‖ * ‖p‖) := by ring
-  rw [e]; exact mul_le_mul_of_nonneg_right this (by positivity)
+  have hw : p + q ≠ 0 := fun h => by rw [h, inner_zero_left] at h2; exact (pow_pos hpn 2).ne h2
+  have hwn : 0 < ‖p + q‖ := norm_pos_iff.mpr hw
+  have e : ‖p‖ ^ 2 * (‖p + q‖ * ‖u‖) = (‖p‖ * ‖u‖) * (‖p + q‖ * ‖p‖) := by ring
+  unfold InnerProductGeometry.angle; constructor
+  · apply arccos_le_arccos
+    rw [h1, h2, div_le_div_iff₀ (by positivity) (by positivity), e]
+    exact mul_le_mul_of_nonneg_right (real_inner_le_norm p u) (by positivity)
+  · intro hs
+    have hlt : inner ℝ p u < ‖p‖ * ‖u‖ := inner_lt_norm_mul_iff_real.2 fun k => hs (sameRay_iff_norm_smul_eq.2 k.symm)
+    refine arccos_lt_arccos (abs_le.1 (abs_real_inner_div_norm_mul_norm_le_one _ _)).1 ?_
+      (abs_le.1 (abs_real_inner_div_norm_mul_norm_le_one _ _)).2
+    rw [h1, h2, div_lt_div_iff₀ (by positivity) (by positivity), e]
+    exact mul_lt_mul_of_pos_right hlt (by positivity)
+/-- Razlaga 5: kot med premico s smerjo w in njeno projekcijo p = w − (⟪n, w⟫/⟪n, n⟫)·n na ravnino z normalo n je med 0° in 90°;
+0° je natanko tedaj, ko je w pravokoten na n (premica je vzporedna z ravnino ali leži v njej), 90° natanko tedaj, ko je w večkratnik n
+(premica je pravokotna na ravnino, p = 0).
+trditev: MAT-SS-3/premice-in-ravnine-v-prostoru#kot-meje
+besedilo: »Leži med $0^\circ$ (premica je vzporedna z ravnino ali leži v njej) in $90^\circ$ (premica je pravokotna na ravnino).« -/
+theorem kot_meje (n w p : V) (hn : n ≠ 0) (hw : w ≠ 0) (hp : p = w - (inner ℝ n w / inner ℝ n n) • n) :
+    0 ≤ InnerProductGeometry.angle w p ∧ InnerProductGeometry.angle w p ≤ π / 2 ∧
+    (InnerProductGeometry.angle w p = 0 ↔ inner ℝ n w = 0) ∧
+    (InnerProductGeometry.angle w p = π / 2 ↔ ∃ c : ℝ, w = c • n) := by
+  have hN : inner ℝ n n ≠ 0 := inner_self_ne_zero.2 hn
+  have np : inner ℝ n p = 0 := by rw [hp, inner_sub_right, inner_smul_right, div_mul_cancel₀ _ hN, sub_self]
+  have wp : inner ℝ w p = ‖p‖ ^ 2 := by
+    rw [show w = p + (inner ℝ n w / inner ℝ n n) • n by rw [hp]; abel, inner_add_left, inner_smul_left, np, mul_zero, add_zero,
+      real_inner_self_eq_norm_sq]
+  refine ⟨InnerProductGeometry.angle_nonneg _ _, ?_, ⟨fun h => ?_, fun h => ?_⟩, ?_⟩
+  · exact arccos_le_pi_div_two.2 (div_nonneg (by rw [wp]; positivity) (by positivity))
+  · obtain ⟨-, r, hr, e⟩ := InnerProductGeometry.angle_eq_zero_iff.1 h
+    rw [e, inner_smul_right] at np; exact (mul_eq_zero.1 np).resolve_left hr.ne'
+  · rw [hp, h, zero_div, zero_smul, sub_zero]; exact InnerProductGeometry.angle_self hw
+  · rw [← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]; constructor
+    · intro h; rw [wp, sq_eq_zero_iff, norm_eq_zero] at h
+      exact ⟨inner ℝ n w / inner ℝ n n, sub_eq_zero.1 (hp ▸ h)⟩
+    · rintro ⟨c, e⟩; rw [e, inner_smul_left, np, mul_zero]
 end Splosno
 /-- Predpostavke trditve `pravokotni_trikotnik` se dajo izpolniti (trikotnik s katetama 4 in 3). -/
 example := pravokotni_trikotnik (X := T 0 0 0) (pravi_kot (T 4 0 0) (T 4 0 3) (T 0 0 0) (by simp [T_sub, inner_k]))
@@ -644,6 +676,12 @@ example := pravokotni_trikotnik (X := T 0 0 0) (pravi_kot (T 4 0 0) (T 4 0 3) (T
 /-- Predpostavke trditev `kot_s_projekcijo_najmanjsi` in `kriterij` se dajo izpolniti. -/
 example := kot_s_projekcijo_najmanjsi (T 1 0 0) (T 0 0 1) (T 0 1 0) (by simp [inner_k]) (by simp [inner_k])
   (T_ne0 (.inl one_ne_zero)) (T_ne0 (.inr (.inl one_ne_zero)))
+example := (kot_s_projekcijo_najmanjsi (T 1 0 0) (T 0 0 1) (T 0 1 0) (by simp [inner_k]) (by simp [inner_k])
+  (T_ne0 (.inl one_ne_zero)) (T_ne0 (.inr (.inl one_ne_zero)))).2 (fun h => by
+    have k := congrArg (fun v : R3 => v 0) (sameRay_iff_norm_smul_eq.1 h)
+    simp at k; exact T_ne0 (.inr (.inl one_ne_zero)) (norm_eq_zero.1 k.symm))
+/-- Predpostavke trditve `kot_meje` se dajo izpolniti: premica s smerjo (1, 0, 1) in ravnina z = 0. -/
+example := kot_meje (T 0 0 1) (T 1 0 1) _ (T_ne0 (.inr (.inr one_ne_zero))) (T_ne0 (.inl one_ne_zero)) rfl
 example := kriterij (T 0 0 1) (T 1 0 0) (T 0 1 0) (by simp [inner_k]) (by simp [inner_k])
 section Kot
 /-! V tem razdelku je X krajišče daljice XK v ravnini, K zunaj ravnine, N nožišče točke K, l = KX, p = XN,

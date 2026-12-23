@@ -997,7 +997,7 @@ example := napaka_p (p := 3) (by norm_num)
 /-- Pogoste napake: a = √25 = 5 (ne 25); z zamenjano zvezo e = √(25 + 9) bi bilo gorišče (√34, 0) zunaj elipse x²/25 + y²/9 = 1; z naklonom a/b = 4/3 premica ne gre
 skozi oglišče (4, 3); pri y² = 6x je p = 3, gorišče 1,5.
 trditev: MAT-SS-3/elipsa-hiperbola-parabola#napake
-besedilo: »Pri $\frac{x^2}{25} + \frac{y^2}{9} = 1$ nekdo vzame $a = 25$. Pod $x^2$ je $a^2$, zato je $a = \sqrt{25} = 5$. - **Zamenjana zveza za $e$.** Pri elipsi odštevaš ($e^2 = a^2 - b^2$, gorišči sta znotraj), pri hiperboli seštevaš ($e^2 = a^2 + b^2$, gorišči sta zunaj temen). Kdor zamenja, dobi gorišči elipse zunaj krivulje, kar ne more biti. - **Obrnjen naklon asimptot.** Pri $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ sta asimptoti $y = \pm \frac{b}{a} x$. Kdor napiše $\frac{a}{b}$, dobi pri $a \ne b$ premici, ki se ne ujemata z diagonalama pravokotnika $2a \times 2b$. - **Gorišče parabole pri $p$.** Pri $y^2 = 2px$ je gorišče v $\left(\frac{p}{2}, 0\right)$, ne v $(p, 0)$. Pri $y^2 = 6x$ je $2p = 6$, $p = 3$, gorišče pri $1{,}5$.« -/
+besedilo: »Pod $x^2$ je $a^2$, zato je $a = \sqrt{25} = 5$.« -/
 theorem napake : Real.sqrt 25 = 5 ∧ 1 < Real.sqrt (25 + 9) ^ 2 / 25 + 0 ^ 2 / 9 ∧ (4 / 3 : ℝ) * 4 ≠ 3 ∧
     (3 / 4 : ℝ) * 4 = 3 ∧ (∀ p : ℝ, 2 * p = 6 ↔ p = 3) ∧ (3 : ℝ) / 2 = 15 / 10 := by
   refine ⟨koren_je (by norm_num) (by norm_num), ?_, by norm_num, by norm_num,

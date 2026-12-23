@@ -5,8 +5,7 @@ Ni v Leanu: aplikacija phyphox in žvižganje (»glasnejši/višji ton« kot fiz
 2 sin x amplitudo 2 in periodo 2π, sin 2x pa amplitudo 1 in periodo π); risbe, simulaciji in drsniki (dokazane
 so vrednosti, ničle, vrhovi, periode, zaloge vrednosti in točke, ki jih slike kažejo); »odvijanje krožnice na
 os« (dolžina loka: zahtevno, še ni dokazano); »točke povežemo z gladko krivuljo«; zapisi splošne sinusne funkcije in
-imena pojmov (definicije); besedila nalog, vprašanja in ponujeni odgovori; Naloga 3, korak 5: »sin 4,00300 ≈
-−0,758758« (vrednost velja za nezaokroženi argument, dokazano v `matura3b`; sin 4,00300 je ≈ −0,758760); Primer 3:
+imena pojmov (definicije); besedila nalog, vprašanja in ponujeni odgovori; Primer 3:
 resnični podatki (14 h 21 min, 186 dni med enakonočjema, »dva dni prezgodaj« glede na resnične datume) in
 pretvorba dneva v datum (dokazane so vsote dni po mesecih); Primer 4: da graf s štirimi točkami določa A, b,
 c, d (dokazano je, da predpis gre skozi točke, in da tudi c = 5, c = −3 in kosinusni zapis dajo isto
@@ -1663,14 +1662,21 @@ theorem matura3b :
   have es : sin (π / 6.2 * (14 - 6.1)) = -sin (17 * π / 62) := by rw [ez, sin_add_pi]
   refine ⟨by rw [ez]; linarith, by rw [ez]; linarith, by rw [es]; linarith, by rw [es]; linarith,
     by rw [es]; linarith, by rw [es]; linarith, by rw [es]; linarith, by rw [es]; linarith⟩
-/-- Naloga 3, korak 5: pri t = 14 je t − c = 7,9 in h(14) = 2,2 sin(π/6,2·7,9) + 4; argument je ≈ 4,002997 radiana.
+/-- Naloga 3, korak 5: pri t = 14 je t − c = 7,9 in h(14) = 2,2 sin(π/6,2·7,9) + 4; argument je ≈ 4,002997 radiana in
+sin 4,002997 ≈ −0,758758.
 trditev: MAT-SS-3/grafi-kotnih-funkcij#matura3-argument
-besedilo: »$h(14) = 2{,}2\sin\left(\frac{\pi}{6{,}2} \cdot 7{,}9\right) + 4$. Računalo mora biti v načinu RAD: argument je približno $4{,}002997$« -/
+besedilo: »$h(14) = 2{,}2\sin\left(\frac{\pi}{6{,}2} \cdot 7{,}9\right) + 4$. Računalo mora biti v načinu RAD: argument je približno $4{,}002997$ in $\sin 4{,}002997 \approx -0{,}758758$.« -/
 theorem matura3_argument : (14 : ℝ) - 6.1 = 7.9 ∧
-    2.2 * sin (π / 6.2 * (14 - 6.1)) + 4 = 2.2 * sin (π / 6.2 * 7.9) + 4 ∧ |π / 6.2 * 7.9 - 4.002997| < 0.0000005 := by
+    2.2 * sin (π / 6.2 * (14 - 6.1)) + 4 = 2.2 * sin (π / 6.2 * 7.9) + 4 ∧ |π / 6.2 * 7.9 - 4.002997| < 0.0000005 ∧
+    |sin 4.002997 - (-0.758758)| < 0.0000005 := by
   have e : (14 : ℝ) - 6.1 = 7.9 := by norm_num
   have q : π / 6.2 * 7.9 = π * (79 / 62) := by ring
-  exact ⟨e, by rw [e], by rw [q, abs_lt]; constructor <;> norm_num <;> linarith [pi_gt_d20, pi_lt_d20]⟩
+  refine ⟨e, by rw [e], by rw [q, abs_lt]; constructor <;> norm_num <;> linarith [pi_gt_d20, pi_lt_d20], ?_⟩
+  have p1 := pi_gt_d20; have p2 := pi_lt_d20
+  have es : sin 4.002997 = -sin (4.002997 - π) := by rw [sin_sub_pi, neg_neg]
+  have k1 := abs_le.1 (abs_sin_sub_sin_le (4.002997 - π) 0.8614044372)
+  have k2 : |4.002997 - π - 0.8614044372| < 0.0000001 := by rw [abs_lt]; constructor <;> linarith
+  rw [es, abs_lt]; constructor <;> linarith [sin_d1.1, sin_d1.2, k1.1, k1.2]
 /-- Naloga 3 c): oseke (h = 1,8) so natanko ob t = 3 + 12,4k, plime (h = 6,2) natanko ob t = 9,2 + 12,4k;
 naslednja oseka je ob 3 + 12,4 = 15,4 (15.24, 0,4·60 = 24), naslednja plima ob 9,2 + 12,4 = 21,6 (21.36,
 0,6·60 = 36).

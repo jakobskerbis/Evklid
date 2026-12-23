@@ -11,7 +11,8 @@ paralelogrami in trikotniki v prostoru, plašč valja in stožca kot razgrnjen p
 pretvorjeni s faktorjem. Približki »≈« so |x − vrednost| < pol enote zadnjega mesta, π med 3,141592 in 3,141593.
 Ni v Leanu: enakost 1 dm³ = 1 l (definicija), definiciji površine in prostornine, besedila nalog, vprašanja, navodila in točkovanje;
 simulacija, risbe, mreže in besedni deli (»Na sliki«, »Zakaj se tega učimo«, premisli o plašču, vsakdanje življenje razen števil,
-kviza 1 in 2 o mreži in razlogu za tretjino); da se plašč valja in stožca res razgrne v pravokotnik oziroma izsek; P = S + S_p za
+kviza 1 in 2 o mreži in razlogu za tretjino); da se plašč valja in stožca res razgrne v pravokotnik oziroma izsek; površina
+prizme z nekonveksno osnovno ploskvijo; P = S + S_p za
 splošno piramido (dokazano za pravilno štiristrano); da krogla, včrtana stožcu, seka osni prerez v včrtanem krogu in da njeno središče
 leži na osi (dokazani so dotik osnovne ploskve, podobnost in enačba); pri ustnem vprašanju 2 povečanje površine ukrivljenega
 telesa k²-krat v splošnem (dokazano za vsako ravno ploskev in za kroglo; prostornina k³-krat za vsako telo).
@@ -398,7 +399,7 @@ theorem pi_pribl {k c e : ℝ} (h0 : 0 ≤ k) (h1 : c - e < k * 3.141592) (h2 : 
 /-- Plašč pravilne štiristrane piramide z osnovnim robom a in višino v: ploščine štirih trikotnikov z vrhom (0, v). -/
 @[expose] noncomputable def plPir (a v : ℝ) : ℝ := ∑ i, triPl (ogl a i, 0) (ogl a (i + 1), 0) (0, v)
 /-- Površina pokončne prizme z mnogokotno osnovno ploskvijo z oglišči A: dve osnovni ploskvi in stranske ploskve (paralelogrami na
-osnovnem robu in stranskem robu (0, v)). -/
+osnovnem robu in stranskem robu (0, v)). Pomen površine ima, kadar so A oglišča konveksnega mnogokotnika v vrstnem redu po obodu. -/
 @[expose] noncomputable def povPrizme {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (v : ℝ) : ℝ :=
   2 * Pl (convexHull ℝ (range A)) + ∑ i, parPl (A (i + 1) - A i, 0) (0, v)
 /-- Kvadrat dolžine vektorja v ravnini.

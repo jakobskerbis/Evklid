@@ -8,7 +8,7 @@ območja. Vodoravna asimptota y = c: območje sega poljubno daleč v desno (levo
 najmanjša pozitivna perioda, čas zaznavanja v Nalogi 2 dolžina (mera) množice časov z višino vsaj 40 mm.
 Ni v Leanu: zgodovina (Ptolemaj, tabele tetiv), besedilo zgodbe o osciloskopu; simulacija »Kot iz vrednosti sinusa« in risbe;
 oznaka sin⁻¹ in delovanje kalkulatorja kot opis (dokazano je arcsin 0,5 = π/6 ≈ 0,5236 ≠ 1/sin(π/6) = 2 in da je napaka pri
-stopinjah faktor 180/π, med 57 in 58); točke 2 do 5 Postopka v Ponovitvi (navodila), točkovanje, besedila nalog, vprašanja in
+stopinjah faktor 180/π ≈ 57); točke 2 do 5 Postopka v Ponovitvi (navodila), točkovanje, besedila nalog, vprašanja in
 ponujeni odgovori; koraki naloge za razvrščanje v »Preveri se« (njihovo vsebino dokaže izrek `preveri5`).
 Leanove konvencije: arcsin, arccos sta v Leanu definirana na vsem ℝ (zunaj [−1, 1] vrneta mejno vrednost), zato
 imajo trditve o D pogoj −1 ≤ x ≤ 1 oziroma so zapisane kot »sin y = x nima rešitve«; tan x = sin x/cos x z
@@ -796,20 +796,23 @@ theorem primer4 : π < 4 * π / 3 ∧ cos (4 * π / 3) = -(1 / 2) ∧ arccos (co
 
 /-! ## Pogoste napake -/
 /-- Pogoste napake: arcsin(sin(5π/4)) = −π/4 (sin(5π/4) = −√2/2), ne 5π/4; arccos(−1/2) = π − π/3 = 2π/3, ne −π/3 (ta dela navajata
-`napaka_vedno_x` in `napaka_lih`); napaka pri stopinjah je faktor 180/π, med 57 in 58 (»približno 57«).
+`napaka_vedno_x` in `napaka_lih`); čas z arcsin a v stopinjah je
+180/π-krat čas z arcsin a v radianih, 180/π ≈ 57 (na celo število).
 trditev: MAT-SS-3/krozne-funkcije#pogoste
 besedilo: »Če $\arcsin$ izračunaš v stopinjah in rezultat vstaviš v izraz z $2\pi$, je čas napačen za faktor približno $57$.« -/
 theorem pogoste : sin (5 * π / 4) = -(√2 / 2) ∧ arcsin (sin (5 * π / 4)) = -(π / 4) ∧
     arcsin (sin (5 * π / 4)) ≠ 5 * π / 4 ∧ arccos (-(1 / 2)) = π - π / 3 ∧ arccos (-(1 / 2)) ≠ -(π / 3) ∧
-    (57 : ℝ) < 180 / π ∧ 180 / π < 58 := by
+    |180 / π - 57| < 0.5 ∧ (∀ a f : ℝ, 0 < f → arcsin a * 180 / π / (2 * π * f) = 180 / π * (arcsin a / (2 * π * f))) := by
   have hp := pi_pos
   have p1 := pi_gt_d6; have p2 := pi_lt_d6
   have s : sin (5 * π / 4) = -(√2 / 2) := by rw [show 5 * π / 4 = π / 4 + π by ring, sin_add_pi, sin_pi_div_four]
   have e : arcsin (sin (5 * π / 4)) = -(π / 4) := by rw [s, arcsin_neg, ← sin_pi_div_four, arcsin_sin (by linarith) (by linarith)]
   refine ⟨s, e, by rw [e]; intro h; linarith, by rw [lastnosti_arccos.2.2.2.1]; ring,
-    by rw [lastnosti_arccos.2.2.2.1]; intro h; linarith, ?_, ?_⟩
-  · rw [lt_div_iff₀ hp]; linarith
-  · rw [div_lt_iff₀ hp]; linarith
+    by rw [lastnosti_arccos.2.2.2.1]; intro h; linarith, ?_, fun a f _ => by ring⟩
+  have h1 : 57 < 180 / π := by rw [lt_div_iff₀ hp]; linarith
+  have h2 : 180 / π < 57.5 := by rw [div_lt_iff₀ hp]; linarith
+  rw [abs_lt]; constructor <;> linarith
+example := pogoste.2.2.2.2.2.2 (1 / 2) 250 (by norm_num)
 /-- Pogoste napake: arcsin je obratna funkcija sinusa z [−π/2, π/2], ne obratna vrednost: arcsin 0,5 = π/6, 1/sin(π/6) = 2, enakost arcsin x
 = 1/sin x pa ne drži na primer pri x = 0,5 (1/sin 0,5 > 2 > π/6).
 trditev: MAT-SS-3/krozne-funkcije#napaka-ulomek

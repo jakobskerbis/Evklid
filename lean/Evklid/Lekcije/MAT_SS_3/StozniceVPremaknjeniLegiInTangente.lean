@@ -3,8 +3,8 @@ vir: content/lessons/MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente.md
 sha256: abaaa4b0f84ec236564802e9e04ddcc6c8a9ceea0a7d95a01ad3d73e28956e72
 Model: točka je par realnih koordinat; `Elipsa`, `Hiperbola` in `Parabola` so enačbe v premaknjeni legi, `raz` je razdalja točk. »Tangenta« pomeni `Dotik`: vstavitev
   premice y = kx + n v enačbo krivulje da c(x − x₁)² s c ≠ 0, torej dvojno rešitev; pri splošnem pravilu za elipso in parabolo je smer dokazana tudi z odvodom
-  (`tangenta_elipse_odvod`, `tangenta_parabole_odvod`). Raztezek in premik sta sliki množic. Metri so izpuščeni; √5 ≈ 2,24 je dokazan z mejo pol enote zadnjega mesta,
-  √34 − 3 ≈ 2,83 z napako pod 0,01. V Leanu je x/0 = 0: `asimptoti` zato ne potrebuje a ≠ 0, `tangenta_hiperbole` ne a, b ≠ 0; gorišča elipse zahtevajo b ≤ a.
+  (`tangenta_elipse_odvod`, `tangenta_parabole_odvod`). Raztezek in premik sta sliki množic. Metri so izpuščeni; √5 ≈ 2,24 in √34 − 3 ≈ 2,83 sta dokazana z mejo pol enote
+  zadnjega mesta. V Leanu je x/0 = 0: `asimptoti` zato ne potrebuje a ≠ 0, `tangenta_hiperbole` ne a, b ≠ 0; gorišča elipse zahtevajo b ≤ a.
 Ni v Leanu: zgodovina (Apolonij, Descartes) in zgodba arhitektke; risbe (dokazane so koordinate točk na njih) in simulacija (dokazani sta vsota razdalj in e = 0 pri a = b);
   tabela za prepoznavo stožnice po koeficientih x² in y² (pravilo, dokazani so primeri); »faktor, manjši od 1, krožnico stisne«; grafično odčitavanje, skice; besedila nalog,
   vprašanja in ponujeni odgovori; navodila v »Postopek« in vrstni red korakov (Preveri se 6); točkovanje razen drugega postopka pri Nalogi 3 (`naloga3_simetrija`);
@@ -566,16 +566,21 @@ theorem ravnilo (a b k n : ℝ) (ha : 0 < a) (hb : 0 < b) : (n ^ 2 < a ^ 2 * k ^
 example := (ravnilo 6 4 (1 / 2) (-5) (by norm_num) (by norm_num)).2.1 (by norm_num)
 /-- Drugače (satelitska antena): žarek, vzporeden z osjo (smer (−1, 0)), se v točki (x₁, y₁) parabole odbije ob normali (p, −(y₁ − y₀)) natanko proti gorišču F(x₀ +
 p/2, y₀): vektor od točke do F je pozitivni večkratnik (faktor (p² + (y₁ − y₀)²)/(2p)) odbite smeri d − 2(d·n)/(n·n)·n.
+Normala je res pravokotna na tangento: premica skozi (x₁, y₁) s smerjo (y₁ − y₀, p) se parabole dotika (presek je dvojna rešitev t = 0).
 trditev: MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente#antena
 besedilo: »teme je na nosilcu, ne v izhodišču načrta, sprejemnik pa mora biti v gorišču $\left(x_0 + \frac{p}{2}, y_0\right)$.« -/
 theorem antena (x₀ y₀ p x₁ y₁ : ℝ) (hp : 0 < p) (h : Parabola x₀ y₀ p x₁ y₁) : let c := 2 * (-1 * p + 0 * -(y₁ - y₀)) / (p ^ 2 + (y₁ - y₀) ^ 2)
     let s := (p ^ 2 + (y₁ - y₀) ^ 2) / (2 * p)
-    Parabola x₀ y₀ p x₀ y₀ ∧ 0 < s ∧ x₀ + p / 2 - x₁ = s * (-1 - c * p) ∧ y₀ - y₁ = s * (0 - c * -(y₁ - y₀)) := by
+    Parabola x₀ y₀ p x₀ y₀ ∧ 0 < s ∧ x₀ + p / 2 - x₁ = s * (-1 - c * p) ∧ y₀ - y₁ = s * (0 - c * -(y₁ - y₀)) ∧
+    p * (y₁ - y₀) + -(y₁ - y₀) * p = 0 ∧
+    ∀ t : ℝ, (y₁ + t * p - y₀) ^ 2 - 2 * p * (x₁ + t * (y₁ - y₀) - x₀) = p ^ 2 * t ^ 2 := by
   have hx : x₁ = x₀ + (y₁ - y₀) ^ 2 / (2 * p) := by rw [h]; field_simp; ring
   have hN : p ^ 2 + (y₁ - y₀) ^ 2 ≠ 0 := by positivity
-  refine ⟨by simp [Parabola], by positivity, ?_, ?_⟩
+  refine ⟨by simp [Parabola], by positivity, ?_, ?_, by ring, fun t => ?_⟩
   · rw [hx]; field_simp; ring
   · field_simp; ring
+  · have h2 : (y₁ - y₀) ^ 2 = 2 * p * (x₁ - x₀) := h
+    linear_combination h2
 example := antena 3 2 4 5 6 (by norm_num) (by norm_num [Parabola])
 /-- Razlaga 1, tabela: premik za vektor (2, −3) preslika temena (3, 0), (−3, 0), (0, 2), (0, −2) in središče (0, 0) v (5, −3), (−1, −3), (2, −1), (2, −5) in (2, −3);
 vsa štiri nova temena ležijo na polni elipsi (x − 2)²/9 + (y + 3)²/4 = 1.
@@ -891,18 +896,20 @@ trditev: MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente#napake-polosi
 besedilo: »Iz $4(x - 2)^2 + 9(y + 3)^2 = 36$ ne moreš prebrati $a = 2$ in $b = 3$. Najprej deli, da je na desni $1$; šele imenovalca $9$ in $4$ dasta $a = 3$, $b = 2$.« -/
 theorem napake_polosi : 4 * ((5:ℝ) - 2) ^ 2 + 9 * ((-3:ℝ) + 3) ^ 2 = 36 ∧ ((5:ℝ) - 2) ^ 2 / 2 ^ 2 + ((-3:ℝ) + 3) ^ 2 / 3 ^ 2 ≠ 1 ∧
     ((5:ℝ) - 2) ^ 2 / 9 + ((-3:ℝ) + 3) ^ 2 / 4 = 1 := by norm_num
-/-- Pogoste napake (gorišča brez premika): točki (∓√5, 0) nista gorišči elipse iz Primera 1, saj je za njeno teme (5, −3) vsota razdalj do njiju večja od 6.
+/-- Pogoste napake (gorišča brez premika), elipsa iz Primera 1 s središčem (2, −3): točki (∓√5, 0) nista njeni gorišči, saj je za njeno teme (5, −3) vsota razdalj do
+njiju večja od 6; gorišči sta (2 ∓ √5, −3): na elipsi so natanko točke z vsoto razdalj do njiju 6 (splošno za x₀, y₀ je `gorisci_elipse`).
 trditev: MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente#napake-gorisca
 besedilo: »Gorišči premaknjene elipse nista $(\pm e, 0)$, ampak $(x_0 \pm e, y_0)$.« -/
-theorem napake_gorisca : 6 < √((5 - (-√5)) ^ 2 + ((-3:ℝ) - 0) ^ 2) + √((5 - √5) ^ 2 + ((-3:ℝ) - 0) ^ 2) := by
+theorem napake_gorisca : 6 < √((5 - (-√5)) ^ 2 + ((-3:ℝ) - 0) ^ 2) + √((5 - √5) ^ 2 + ((-3:ℝ) - 0) ^ 2) ∧
+    ∀ x y : ℝ, Elipsa 2 (-3) 3 2 x y ↔ raz x y (2 - √5) (-3) + raz x y (2 + √5) (-3) = 6 := by
+  refine ⟨?_, fun x y => by rw [primer1_korak5.2.1 x y]; norm_num⟩
   have h5 : (2:ℝ) < √5 := (Real.lt_sqrt (by norm_num)).2 (by norm_num)
   have h1 : 6 < √((5 - (-√5)) ^ 2 + ((-3:ℝ) - 0) ^ 2) :=
     (Real.lt_sqrt (by norm_num)).2 (by nlinarith)
   linarith [Real.sqrt_nonneg ((5 - √5) ^ 2 + ((-3:ℝ) - 0) ^ 2)]
 /-- Pogoste napake (pravilo za točko zunaj): točka (2, 1) leži zunaj elipse x²/4 + y² = 1 (4/4 + 1 > 1), »tangenta« 2x/4 + 1·y/1 = 1 pa elipso seka v dveh točkah (2,
 0) in (0, 1), zato ni tangenta.
-trditev: MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente#napake-zunanja-tocka
-besedilo: »Enačba tangente $\frac{x_1 x}{a^2} + \frac{y_1 y}{b^2} = 1$ velja le za točko na stožnici. Za točko zunaj daje premico, ki ni tangenta.« -/
+pomozno – številski zgled; pravilo iz lekcije dokaže `napake_zunaj_splosno` -/
 theorem napake_zunanja_tocka : (1:ℝ) < 2 ^ 2 / 4 + 1 ^ 2 ∧ ∀ x y : ℝ, (x ^ 2 / 4 + y ^ 2 = 1 ∧ 2 * x / 4 + 1 * y / 1 = 1) ↔ (x = 2 ∧ y = 0) ∨ (x = 0 ∧ y = 1) := by
   refine ⟨by norm_num, fun x y => ⟨?_, by rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num⟩⟩
   rintro ⟨h, hl⟩; obtain rfl : y = 1 - x / 2 := by linear_combination hl
@@ -1459,14 +1466,18 @@ theorem desna_stran_elipse (x₀ y₀ A B c : ℝ) (hA : 0 < A) (hB : 0 < B) : (
     exact ⟨h1, h2⟩
   · rintro ⟨rfl, rfl⟩; simp
 example := desna_stran_elipse 2 (-3) 4 9 (-1) (by norm_num) (by norm_num)
-/-- Preveri se, vprašanje 2 (napačni odgovor 2,83): √(25 + 9) − 3 = √34 − 3 ≈ 2,83.
+/-- Preveri se, vprašanje 2 (napačni odgovor 2,83): √(25 + 9) − 3 = √34 − 3 ≈ 2,83. Elipsa s središčem (−3, 2) ter a = 5, b = 3 ima gorišči
+(−3 ∓ √(5² − 3²), 2) (vsota razdalj 2·5), √(5² + 3²) pa je drugo število.
 trditev: MAT-SS-3/stoznice-v-premaknjeni-legi-in-tangente#kviz2-napacni
 besedilo: »To je $\sqrt{34} - 3$. Pri elipsi je $e = \sqrt{a^2 - b^2}$, ne $\sqrt{a^2 + b^2}$.« -/
-theorem kviz2_napacni : |√((25:ℝ) + 9) - 3 - 2.83| < 0.01 := by
-  rw [abs_lt]
-  have h1 : (5.82:ℝ) < √(25 + 9) := (Real.lt_sqrt (by norm_num)).2 (by norm_num)
-  have h2 : √((25:ℝ) + 9) < 5.84 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
-  constructor <;> linarith
+theorem kviz2_napacni : |√((25:ℝ) + 9) - 3 - 2.83| < 0.005 ∧
+    (∀ x y : ℝ, Elipsa (-3) 2 5 3 x y ↔ raz x y (-3 - √(5 ^ 2 - 3 ^ 2)) 2 + raz x y (-3 + √(5 ^ 2 - 3 ^ 2)) 2 = 2 * 5) ∧
+    √((25:ℝ) + 9) ≠ √(5 ^ 2 - 3 ^ 2) := by
+  have h1 : (5.826:ℝ) < √(25 + 9) := (Real.lt_sqrt (by norm_num)).2 (by norm_num)
+  have h2 : √((25:ℝ) + 9) < 5.834 := (Real.sqrt_lt' (by norm_num)).2 (by norm_num)
+  refine ⟨by rw [abs_lt]; constructor <;> linarith, fun x y => ?_, fun h => ?_⟩
+  · exact el_raz (by norm_num) (by norm_num) (Real.sqrt_nonneg _) (Real.sq_sqrt (by norm_num))
+  · rw [Real.sqrt_inj (by norm_num) (by norm_num)] at h; norm_num at h
 
 /-! ## Blok RACUN -/
 /-- Blok RACUN, vrstice `enako` (polinomske identitete).

@@ -1237,20 +1237,25 @@ theorem kviz6_koeficient : ‖(!₂[3, 4] : R2)‖ ^ 2 = 25 ∧ inner ℝ (!₂[
   obtain ⟨h1, h2, -⟩ := kviz6; have h : inner ℝ (!₂[3, 4] : R2) !₂[7, 1] / ‖(!₂[3, 4] : R2)‖ ^ 2 = 1 := by rw [h1, h2]; norm_num
   exact ⟨by rw [h2]; norm_num, h, by rw [projekcija_obrazec, h], by rw [kviz6_produkt.2.2.2.1]; norm_num⟩
 
-/-- Preveri se 7: AG⃗ = (4, 4, 4), BD⃗ = D − B = (−4, 4, 0), AG⃗·BD⃗ = −16 + 16 + 0 = 0 (pravokotni mimobežnici);
+/-- Preveri se 7: AG⃗ = (4, 4, 4), BD⃗ = D − B = (−4, 4, 0), AG⃗·BD⃗ = −16 + 16 + 0 = 0 (pravokotni mimobežnici:
+premici AG in BD nimata skupne točke, smerna vektorja sta pravokotna in zato premici nista vzporedni);
 napačno 32 = (4, 4, 4)·(4, 4, 0) (B + D namesto D − B).
 trditev: MAT-SS-3/skalarni-produkt#kviz7
 besedilo: »$\overrightarrow{AG} = (4, 4, 4)$ in $\overrightarrow{BD} = (-4, 4, 0)$, produkt je $-16 + 16 + 0 = 0$. Diagonali sta pravokotni mimobežnici.« -/
 theorem kviz7 : (!₂[4, 4, 4] : R3) - !₂[0, 0, 0] = !₂[4, 4, 4] ∧ (!₂[0, 4, 0] : R3) - !₂[4, 0, 0] = !₂[-4, 4, 0] ∧
-    inner ℝ (!₂[4, 4, 4] : R3) !₂[-4, 4, 0] = 0 ∧ inner ℝ (!₂[4, 4, 4] : R3) !₂[4, 4, 0] = 32 := by
-  refine ⟨by rw [razlika3]; norm_num, by rw [razlika3]; norm_num, by rw [skalarni3]; norm_num, by rw [skalarni3]; norm_num⟩
+    inner ℝ (!₂[4, 4, 4] : R3) !₂[-4, 4, 0] = 0 ∧ inner ℝ (!₂[4, 4, 4] : R3) !₂[4, 4, 0] = 32 ∧
+    (∀ s t : ℝ, s • (!₂[4, 4, 4] : R3) ≠ !₂[4, 0, 0] + t • !₂[-4, 4, 0]) := by
+  refine ⟨by rw [razlika3]; norm_num, by rw [razlika3]; norm_num, by rw [skalarni3]; norm_num, by rw [skalarni3]; norm_num,
+    fun s t h => ?_⟩
+  have h0 := congrArg (fun v : R3 => v 0) h; have h1 := congrArg (fun v : R3 => v 1) h; have h2 := congrArg (fun v : R3 => v 2) h
+  simp at h0 h1 h2; linarith
 
 /-- Preveri se 7, napačen odgovor 32: B + D = (4, 4, 0) da (4, 4, 4)·(4, 4, 0) = 32; vektor od B do D je D − B = (−4, 4, 0), produkt pa 0, ne 32.
 trditev: MAT-SS-3/skalarni-produkt#kviz7-vsota
 besedilo: »Za $\overrightarrow{BD}$ si seštel koordinate točk. Vektor od $B$ do $D$ je $D - B = (-4, 4, 0)$.« -/
 theorem kviz7_vsota : (!₂[4, 0, 0] : R3) + !₂[0, 4, 0] = !₂[4, 4, 0] ∧ inner ℝ (!₂[4, 4, 4] : R3) !₂[4, 4, 0] = 32 ∧
     (!₂[0, 4, 0] : R3) - !₂[4, 0, 0] = !₂[-4, 4, 0] ∧ inner ℝ (!₂[4, 4, 4] : R3) !₂[-4, 4, 0] = 0 ∧ (0:ℝ) ≠ 32 :=
-  ⟨by ext i; fin_cases i <;> simp, kviz7.2.2.2, kviz7.2.1, kviz7.2.2.1, by norm_num⟩
+  ⟨by ext i; fin_cases i <;> simp, kviz7.2.2.2.1, kviz7.2.1, kviz7.2.2.1, by norm_num⟩
 
 /-- Blok RACUN: √(3² + 5² − 2·3·5·cos 120°) = 7, n² + 2n − 8 = 0 ↔ n ∈ {−4, 2}, 4·(1 − 2) + 2·(3 − 1) = 0,
 (3·7 + 4·1)/√(3² + 4²) = 5, 10/20·4 = 2, 10/20·2 = 1, 350/25 = 14, 14·4 = 56, 14·3 = 42, √((20 − 56)² + (90 − 42)²) = 60.

@@ -99,7 +99,8 @@ theorem ostri_je (α : ℝ) : (α < π / 2 → ostri α = α) ∧ (π / 2 ≤ α
   refine ⟨fun h => ?_, fun h h' => ?_, fun h h' => ?_, fun h => ?_⟩ <;> unfold ostri <;> split_ifs <;>
     first | rfl | (exfalso; linarith)
 
-/-- Za 0 ≤ α < 2π so absolutne vrednosti sin α, cos α, tan α enake vrednostim pri pripadajočem ostrem kotu.
+/-- Za 0 ≤ α < 2π so absolutne vrednosti sin α, cos α, tan α enake vrednostim pri pripadajočem ostrem kotu
+(pri cos α = 0 tangens ni definiran; v Leanu je tam 0 = 0).
 pomozno -/
 theorem ostri_abs (α : ℝ) (h0 : 0 ≤ α) (h1 : α < 2 * π) :
     |sin α| = sin (ostri α) ∧ |cos α| = cos (ostri α) ∧ |tan α| = tan (ostri α) := by
@@ -330,8 +331,8 @@ theorem kot_150 : (180 - 150 : ℝ) = 30 ∧ ostri (st 150) = st 30 ∧
   refine ⟨by norm_num, ?_, by rw [e, cos_pi_sub, sin_pi_sub], by rw [e', sin_pi_div_six], by rw [e', cos_pi_div_six],
     fun α h0 h1 => ⟨(ostri_abs α h0 h1).1, (ostri_abs α h0 h1).2.1⟩⟩
   rw [(ostri_je _).2.1 (by unfold st; linarith) (by unfold st; linarith), e]; ring
-/-- Predpostavki trditve `kot_150` se dasta izpolniti (α = π). -/
-example := kot_150.2.2.2.2.2 π pi_pos.le (by linarith [pi_pos])
+/-- Predpostavki trditve `kot_150` se dasta izpolniti (α = 4 radiane, III. kvadrant). -/
+example := kot_150.2.2.2.2.2 4 (by norm_num) (by linarith [pi_gt_three])
 
 /-- Razlaga 5, uganka: pikica na krožnici s polmerom 1 cm je pri 150° na višini 0,5 cm, pri 210° na višini −0,5 cm;
 sin 210° = −sin 30° = −1/2.
@@ -495,11 +496,11 @@ sinusa in kosinusa določi kvadrant (nad/pod osjo x, desno/levo od osi y), tan �
 trditev: MAT-SS-3/kotne-funkcije-poljubnega-kota#primer2-obrazec
 besedilo: »Absolutna vrednost iz pripadajočega ostrega kota, predznak iz kvadranta; $\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$« -/
 theorem primer2_obrazec (α : ℝ) (h0 : 0 ≤ α) (h1 : α < 2 * π) :
-    (|sin α| = sin (ostri α) ∧ |cos α| = cos (ostri α) ∧ |tan α| = tan (ostri α)) ∧
+    (|sin α| = sin (ostri α) ∧ |cos α| = cos (ostri α) ∧ (cos α ≠ 0 → |tan α| = tan (ostri α))) ∧
     (0 < α → α < π → 0 < sin α) ∧ (π < α → sin α < 0) ∧ ((α < π / 2 ∨ 3 * π / 2 < α) → 0 < cos α) ∧
     (π / 2 < α → α < 3 * π / 2 → cos α < 0) ∧ (cos α ≠ 0 → tan α * cos α = sin α) := by
   have hp := pi_pos
-  refine ⟨ostri_abs α h0 h1, sin_pos_of_pos_of_lt_pi, fun h => ?_, ?_, fun h h' => ?_, tan_mul_cos⟩
+  refine ⟨⟨(ostri_abs α h0 h1).1, (ostri_abs α h0 h1).2.1, fun _ => (ostri_abs α h0 h1).2.2⟩, sin_pos_of_pos_of_lt_pi, fun h => ?_, ?_, fun h h' => ?_, tan_mul_cos⟩
   · have := sin_neg_of_neg_of_neg_pi_lt (x := α - 2 * π) (by linarith) (by linarith)
     rwa [sin_sub_two_pi] at this
   · rintro (h | h)
