@@ -1169,7 +1169,7 @@ export function compile(node, ctx = {}) {
       if (f === "sort") return (s) => sorted([args.map((a) => a(s))].flat(2));
       // nCr(5; 2,5), nPr(5; −1): k mora biti celo število ≥ 0 – povemo takoj, ne le »ni definirano«
       if ((f === "nCr" || f === "nPr") && node.args[1] && !freeVars(node.args[1]).size) {
-        const kv = compile(node.args[1], ctx)({});
+        const kv = args[1]({});
         if (typeof kv === "number" && !(Number.isInteger(kv) && kv >= 0)) throw new MathError("ncrK", { f });
       }
       if (f === "__ODVOD_V_TOCKI") {
