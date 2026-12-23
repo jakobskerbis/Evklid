@@ -35,7 +35,7 @@ def rez_barva(m, P, dl):
     d = dodano(P0); k = I < 95; sum_ = (1 + 0.07 * (sum3(SUM, P, 0.8, 3) - 0.5))[:, None]
     for ime, b, vse in (("stena", (0.80, 0.64, 0.57), 0), ("krizisce", (0.91, 0.85, 0.77), 0), ("pecelj", (0.80, 0.61, 0.54), 1), ("hipofiza", (0.75, 0.52, 0.455), 1), ("ceserika", (0.74, 0.54, 0.47), 1)):
         w = (d[ime] < 0.25) & (k | bool(vse)); B = np.tile(np.array(b), (len(P), 1))
-        if ime == "hipofiza": B = mix(B, (0.85, 0.70, 0.62), gl(-0.4, 0.4, 1.2 - P0[:, 1] + 0.25 * (P0[:, 2] + 31.4)))  # zadnji reženj je svetlejši
+        if ime == "hipofiza": B = mix(B, (0.85, 0.70, 0.62), gl(-0.7, 0.7, 1.2 - P0[:, 1] + 0.25 * (P0[:, 2] + 31.4)))  # zadnji reženj je svetlejši
         C[w] = (B * sum_)[w]; pot = np.where(w, 0, pot); r = np.where(w, 0, r); t = np.where(w, 0.5, t)
     return C, 0.05 * (1 - np.clip(t, 0, 1)) - 0.10 * pot + 0.05 * -r - 0.12 * zleb, I
 
@@ -61,7 +61,7 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
         c = np.tile([0.76, 0.525, 0.46], (q.sum(), 1)); c = mix(c, (0.83, 0.63, 0.56), 0.6 * kr[q]); c = mix(c, (0.44, 0.21, 0.185), np.maximum(0.62 * f, 0.8 * np.maximum(br[q], g0[q]))); c *= (1 + 0.10 * (s3[q] - 0.5) + 0.10 * (s12[q] - 0.5))[:, None]; C[q] = c; h[q] = -0.28 * f; R[q] = 0.5; ao[q] = 1 - 0.40 * f
     q = tk == "deblo"
     if q.any():
-        Q, s = vir_kabla(P[q]); a = I(Q - 0.8 * N[q]); vl = sum3(SUM, P[q] * [1, 1, 0.12], 0.5, 3); c = np.tile([0.835, 0.68, 0.605], (q.sum(), 1)); c = mix(c, (0.885, 0.775, 0.70), 0.6 * gl(100, 70, a)); c = mix(c, (0.74, 0.55, 0.48), 0.5 * gl(100, 150, a) * gl(1, 0, s)); c = mix(c, (0.52, 0.31, 0.27), 0.75 * br[q]); c *= (1 + 0.08 * (vl - 0.5) + 0.10 * (s3[q] - 0.5))[:, None]; konec(c, P[q]); C[q] = c; h[q] = 0.05 * (vl - 0.5); R[q] = 0.48
+        Q, s = vir_kabla(P[q]); a = I(Q - 0.8 * N[q]); vl = sum3(SUM, P[q] * [1, 1, 0.12], 0.5, 3); c = np.tile([0.83, 0.66, 0.585], (q.sum(), 1)); c = mix(c, (0.88, 0.755, 0.68), 0.6 * gl(100, 70, a)); c = mix(c, (0.74, 0.55, 0.48), 0.5 * gl(100, 150, a) * gl(1, 0, s)); c = mix(c, (0.52, 0.31, 0.27), 0.75 * br[q]); c *= (1 + 0.08 * (vl - 0.5) + 0.10 * (s3[q] - 0.5))[:, None]; konec(c, P[q]); C[q] = c; h[q] = 0.05 * (vl - 0.5); R[q] = 0.48
     q = tk == "bela"
     if q.any(): c = np.tile([0.90, 0.825, 0.74], (q.sum(), 1)); c = mix(c, (0.58, 0.36, 0.31), 0.75 * br[q]); c *= (1 + 0.08 * (s3[q] - 0.5))[:, None]; C[q] = c; R[q] = 0.45
     q = tk == "medmozgani"

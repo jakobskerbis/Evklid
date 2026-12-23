@@ -25,7 +25,7 @@ def nalozi(ime, pot):
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
-CILJ = {"racunalnik": dict(telo=145000, rez=1.8), "telefon": dict(telo=40000, rez=3.2)}
+CILJ = {"racunalnik": dict(telo=158000, rez=1.8), "telefon": dict(telo=42500, rez=3.2)}
 
 
 class Srednja:
