@@ -34,6 +34,11 @@ const PRIMERI = [
   // skok in ploska konica nista pol (drugi pregled #1644)
   ["floor(x)+1/(x^2+1)>-5", [[-5, true, I, false]]],
   ["1-abs(x)^0.1>0", [[-1, false, 1, false]]],
+  ["1-abs(x)^0.04>0", [[-1, false, 1, false]]],
+  // končna, a strma funkcija ni pol (tretji pregled #1644)
+  ["ln(abs(x)+10^(-10))>-30", [[-I, false, I, false]]],
+  ["1/(x^2+10^(-14))>1", [[-1, false, 1, false]]],
+  ["ln(abs(x-1/3))<0", [[-2 / 3, false, 1 / 3, false], [1 / 3, false, 4 / 3, false]]],
   // nedefinirana sredina odseka: pol (preliv v ∞ okoli 0), ki ga mreža ne vidi, ni rešitev; odsek okoli njega je
   ["e^(1/x^2)>2", [[-1 / Math.sqrt(Math.LN2), false, 0, false], [0, false, 1 / Math.sqrt(Math.LN2), false]]],
 ];

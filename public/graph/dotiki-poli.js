@@ -81,6 +81,34 @@ function jePol(g, r, h, razdalje = [1e-1, 1e-3, 1e-5, 1e-7]) {
 }
 
 /**
+ * Pol v bližini vrha r ali null (tretji pregled #1644). Logaritemsko rast (ln|x|, prirastki enaki) ima tudi končna
+ * funkcija (ln(|x| + 10⁻¹⁰), konica 1 − |x|^0,04), zato velja za pol le: (a) f v bližnjem racionalnem številu z
+ * imenovalcem do 12 ni definirana (ln|x| pri 0, ln|x − 1/3| pri 1/3) ali (b) rast je potenčna, vsak prirastek vsaj
+ * desetkrat večji od prejšnjega (1/x², 1/|x|; 1/(x² + 10⁻¹⁴) se pri 10⁻⁷ izravna). Logaritemski pol pri iracionalnem
+ * številu tako ostane neviden kot na main.
+ */
+function polPri(g, r, h) {
+  for (let q = 1; q <= 12; q++) {
+    const x = Math.round(r * q) / q;
+    if (
+      Math.abs(x - r) <= 1e-9 * Math.max(1, Math.abs(r)) &&
+      !Number.isFinite(g(x)) &&
+      !Number.isNaN(g(x))
+    )
+      return jePol(g, x, h) ? x : null;
+  }
+  for (const smer of [-1, 1]) {
+    const v = [1e-1, 1e-3, 1e-5, 1e-7].map((d) => g(r + smer * d * h));
+    if (v.some(Number.isNaN)) return null;
+    if (v.at(-1) === Infinity) continue;
+    for (let i = 1; i + 1 < v.length; i++)
+      if (!(v[i] > v[i - 1] && v[i + 1] - v[i] > 10 * (v[i] - v[i - 1])))
+        return null;
+  }
+  return r;
+}
+
+/**
  * Ničli med robom lo oziroma hi in polom p, kadar ima f ob polu drug predznak kot na robu (1/(x − √2)² > 2,5·10⁵:
  * vsi vzorci so negativni, ob polu je f pozitivna, ničli √2 ± 0,002 sta med vzorcema).
  */
@@ -113,6 +141,24 @@ function nicleObPolu(val, lo, p, hi, h) {
 }
 
 /**
+ * Ali je vrh g ob x0 na mreži s korakom h/4 (x0 − h … x0 + h) lahko pol: največja vrednost in prirastka na obeh
+ * straneh, ki proti vrhu ne pojemata. Vrh na robu te mreže pustimo (ne vemo).
+ */
+function konveksenNaCetrtini(g, x0, h, [am, a0, a1]) {
+  const v = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) =>
+    k === -4 ? am : k === 0 ? a0 : k === 4 ? a1 : g(x0 + (k * h) / 4),
+  );
+  if (v.some((y) => !Number.isFinite(y))) return true;
+  let j = 0;
+  for (let k = 1; k < v.length; k++) if (v[k] > v[j]) j = k;
+  if (j < 2 || j > 6) return true;
+  return !(
+    v[j] - v[j - 1] < v[j - 1] - v[j - 2] &&
+    v[j] - v[j + 1] < v[j + 1] - v[j + 2]
+  );
+}
+
+/**
  * Sodi pol ob vzorcu x0 (sosednja vzorca x0 − h in x1): { x, nicle } ali null (nicle: ničli med vzorcema in polom). Iščemo vrh s·f za s = predznak y0 in −s:
  * predznak sosedov je lahko drugačen (1/x² > 10⁴: ničli ±0,01 sta en korak od pola), pri 1/(x − √2)² > 2,5·10⁵ pa
  * je ozek pas nad 0 cel med dvema vzorcema in so vsi vzorci okoli pola negativni. Pol je na vsaki strani konveksen,
@@ -123,7 +169,10 @@ export function sodiPol(val, x0, x1, h, ym, y0, y1) {
   for (const s of [s0, -s0]) {
     if (!(s * y0 > s * ym && s * y0 >= s * y1)) continue; // tudi NaN
     // vzorec je padel točno na pol (soseda končna; e^(1/x²) pri |x| < 0,04 je preliv v ∞, ne pol v vsakem vzorcu)
-    if (!Number.isFinite(y0)) return Number.isFinite(ym) && Number.isFinite(y1) ? { x: x0, nicle: [] } : null;
+    if (!Number.isFinite(y0))
+      return Number.isFinite(ym) && Number.isFinite(y1)
+        ? { x: x0, nicle: [] }
+        : null;
     const g = (x) => s * val(x);
     const [am, a0, a1] = [s * ym, s * y0, s * y1];
     const l2 = g(x0 - 2 * h);
@@ -135,10 +184,13 @@ export function sodiPol(val, x0, x1, h, ym, y0, y1) {
       a0 - a1 < a1 - r2
     )
       continue;
+    // Isti preizkus na četrtini koraka: hitro nihanje (sin 150x pri koraku 0,01) mreža ne razloči in je skoraj vsak
+    // vzorec videti kot vrh; na gostejši mreži je gladek vrh konkaven, pol pa ostane konveksen (hitrost, pregled #1644).
+    if (!konveksenNaCetrtini(g, x0, h, [am, a0, a1])) continue;
     // predpreizkus na grobih razdaljah, ko je vrh znan na ~10⁻⁶·h
     const r = vrh(g, x0 - h, x1, (x) => jePol(g, x, h, [1e-1, 1e-3, 1e-5]));
-    if (r !== null && jePol(g, r, h))
-      return { x: r, nicle: nicleObPolu(val, x0 - h, r, x1, h) };
+    const p = r === null ? null : polPri(g, r, h);
+    if (p !== null) return { x: p, nicle: nicleObPolu(val, x0 - h, p, x1, h) };
   }
   return null;
 }
