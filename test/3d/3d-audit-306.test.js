@@ -232,6 +232,33 @@ test("3D v brskalniku AUDIT-306: puščice v izbirah, stikala srca in kader po z
       await slicici(p);
       assert.deepEqual(await videz(), ozko, "skriti korak, pokazan pri 320 px");
     }));
+
+    await t.test("7958492932: srce na strani /3d, stikala po zasuku telefona ne prekrijejo gumbov", () => seja({ width: 375, height: 667 }, async (p) => {
+      const zakriti = () => p.evaluate(() => {
+        const n = document.querySelector(".k3-nadzor").getBoundingClientRect();
+        return [...document.querySelectorAll(".k3-orodja button")].filter((b) => b.offsetParent).filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.left < n.right && n.left < r.right && r.top < n.bottom && n.top < r.bottom;
+        }).map((b) => b.getAttribute("aria-label"));
+      });
+      const odpri = async () => {
+        await p.goto(`${base}/healthz`);
+        await p.goto(`${base}/3d?kakovost=nizka#organ-srce`);
+        await nalozen(p);
+        await slicici(p);
+      };
+      await odpri();
+      assert.deepEqual(await zakriti(), [], "pokonci");
+      for (const [w, h] of [[667, 375], [375, 667], [740, 360], [360, 740], [844, 390]]) {
+        await okno(p, w, h);
+        assert.deepEqual(await zakriti(), [], `zasuk v ${w}×${h}`);
+      }
+      await odpri();
+      assert.deepEqual(await zakriti(), [], "odprto v ležeči legi");
+      await okno(p, 1280, 800);
+      assert.ok(await p.evaluate(() => !!document.querySelector(".k3-oder-ovoj .k3-nadzor")), "na širokem zaslonu stikala lebdijo na odru");
+      assert.deepEqual(await zakriti(), [], "širok zaslon");
+    }));
   } finally {
     await browser.close();
     server.close();

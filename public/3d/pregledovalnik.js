@@ -1245,8 +1245,10 @@ export function odpriModel(el, mod, opts = {}) {
   // Mesto stikal in zamik modela po širini zaslona: ob gradnji in ob vsaki drugi širini odra (poSirini).
   function postaviNadzor() {
     // Organ: nadzor (npr. stikalo »Prerez«) lebdi na odru levo zgoraj, spodaj ostanejo deli in »Podrobnosti organa«.
-    // organ: stikala lebdijo nad odrom; na telefonu (≤ 480 px) so pod odrom, da ne prekrijejo vrha organa
-    const naOdru = model.postavitev === "organ" && !ozekZaslon.matches;
+    // organ: stikala lebdijo nad odrom; na telefonu (≤ 480 px) so pod odrom, da ne prekrijejo vrha organa. Na strani /3d
+    // tudi ob ozkem odru: pri ležečem telefonu je ob plošči in pas s stikali bi prekril gumbe na odru (v lekciji to uredi 3d.css).
+    const w = kit.velikost.w;
+    const naOdru = model.postavitev === "organ" && !ozekZaslon.matches && !(opts.stran && w > 1 && w <= 520);
     if (nadzorEl.parentNode !== (naOdru ? oder : spodaj)) {
       const fokus = nadzorEl.contains(document.activeElement) ? document.activeElement : null; // premik v DOM ga izgubi
       if (naOdru) oder.append(nadzorEl);
