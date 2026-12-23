@@ -69,13 +69,13 @@ Formula bi dala $\lfloor 12/6 \rfloor = 2$, pravi odgovor pa je $5$. Faktorja $2
 | $3$ | $63$ | $1$ | $2$ |
 | $9$ | $262\,143$ | $2$ | $3$ |
 
-Zadnji stolpec je vedno za $1$ večji od tretjega, $1$ pa je ravno $v_3(4 - 1)$. Splošno pravilo je **lema o dvigu eksponenta** (angl. *lifting the exponent*, LTE). Naj bo $p$ **liho** praštevilo, $p \mid a - b$, $p \nmid a$ in $p \nmid b$. Potem za vsak naravni $n$ velja
+Zadnji stolpec je vedno za $1$ večji od tretjega, $1$ pa je ravno $v_3(4 - 1)$. Splošno pravilo je **lema o dvigu eksponenta** (angl. *lifting the exponent*, LTE). Naj bo $p$ **liho** praštevilo, $a \ne b$, $p \mid a - b$, $p \nmid a$ in $p \nmid b$. Potem za vsak naravni $n$ velja
 
 $$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$$
 
 Zakaj? Razcepimo $a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \dots + b^{n-1})$. Ker je $a \equiv b \pmod p$, je drugi oklepaj kongruenten $n a^{n-1}$ po modulu $p$. Če $p \nmid n$, ne prinese nobenega $p$. Pri $n = p$ prinese natanko enega; to pokaže račun po modulu $p^2$, kjer potrebujemo, da je $p$ lih. Iz teh dveh korakov sestaviš formulo za vsak $n$.
 
-Pri $p = 2$ je drugače. Za liha $a$, $b$ in sod $n$ velja
+Pri $p = 2$ je drugače. Za liha $a$, $b$ (kjer je $a \ne \pm b$) in sod $n$ velja
 
 $$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$$
 
@@ -130,7 +130,7 @@ Za katero najmanjše naravno število $n$ je $7^n - 1$ deljivo s $3^5 = 243$?
 **Iščemo:** najmanjši $n$
 
 :::formula
-$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $p \mid a - b$ in $p \nmid ab$
+$v_p(a^n - b^n) = v_p(a - b) + v_p(n)$, če je $p$ liho, $a \ne b$, $p \mid a - b$ in $p \nmid ab$
 :::
 
 **Rešitev:**
@@ -149,7 +149,7 @@ Ali je $3^{64} - 1$ deljivo z $2^{10} = 1024$? Katera je največja potenca dvojk
 **Iščemo:** $v_2(3^{64} - 1)$ in ali je vsaj $10$
 
 :::formula
-$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$ za liha $a$, $b$ in sod $n$
+$v_2(a^n - b^n) = v_2(a - b) + v_2(a + b) + v_2(n) - 1$ za liha $a$, $b$ ($a \ne \pm b$) in sod $n$
 :::
 
 **Rešitev:**
@@ -170,7 +170,7 @@ $v_2(3^{64} - 1) = 1 + 2 + 6 - 1 = 8$. Število je deljivo z $2^8 = 256$, s $102
 - **Ničle z deljenjem z $10$.** Napačno: »$100!$ ima $100 : 10 = 10$ ničel.« Ničle ne dajejo le večkratniki $10$: že $4 \cdot 25 = 100$ prinese dve. Popravek: štej petice, $v_5(100!) = 20 + 4 = 24$.
 - **Legendre za sestavljeno osnovo.** Napačno: »$12^k \mid 50!$ za $k = \lfloor 50/12 \rfloor + \lfloor 50/144 \rfloor = 4$.« Faktorja $2$ in $3$ prideta iz različnih števil. Popravek: razcepi osnovo in vzemi najstrožji pogoj (Primer 2 da $22$).
 - **Valuacija vsote kot pri produktu.** Napačno: »$v_2(40 + 24) = v_2(40) + v_2(24) = 6$, ker velja vedno.« Tu se izide po naključju; pri $v_2(8 + 8)$ bi dobil napačno $6$ namesto $4$. Za vsoto velja le spodnja meja z minimumom.
-- **LTE brez pogojev.** Napačno: osnovna oblika pri $p = 2$, npr. »$v_2(7^{16} - 1) = 1 + 4 = 5$«, pravilno je $1 + 3 + 4 - 1 = 7$. Ali pa LTE za $v_3(2^n - 1)$, kjer $3 \nmid 2 - 1$. Popravek: najprej preveri pogoje, pri $p = 2$ dodaj $v_2(a + b) - 1$.
+- **LTE brez pogojev.** Napačno: osnovna oblika pri $p = 2$, npr. »$v_2(7^{16} - 1) = 1 + 4 = 5$«, pravilno je $1 + 3 + 4 - 1 = 7$. Ali pa LTE za $v_3(2^n - 1)$, kjer $3 \nmid 2 - 1$. Popravek: najprej preveri pogoje, pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.
 
 ## Povzetek
 
@@ -178,7 +178,7 @@ $v_2(3^{64} - 1) = 1 + 2 + 6 - 1 = 8$. Število je deljivo z $2^8 = 256$, s $102
 - Ničle na koncu desetiškega zapisa: $\min(v_2, v_5)$; pri $n!$ kar $v_5(n!)$. Dvojiške ničle: $v_2$.
 - Legendrova formula (samo za praštevilo $p$): $v_p(n!) = \lfloor n/p \rfloor + \lfloor n/p^2 \rfloor + \dots$
 - Sestavljeno osnovo razcepi; največji $k$ določi najstrožji pogoj.
-- LTE za liho $p$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$ in sodem $n$ dodaj $v_2(a + b) - 1$.
+- LTE za liho $p$, $a \ne b$, $p \mid a - b$, $p \nmid ab$: $v_p(a^n - b^n) = v_p(a - b) + v_p(n)$. Pri $p = 2$, sodem $n$ in $a \ne \pm b$ dodaj $v_2(a + b) - 1$.
 
 ## Drugače: Na sliki
 

@@ -83,7 +83,7 @@ V simulaciji spodaj (»Kot in kotomer«) povleci krak tako, da bo kot topi, nato
 
 **6. Risanje kota.** Kot $\alpha = 70^\circ$ narišeš takole: nariši poltrak z vrhom $V$ in nanj položi kotomer kot pri merjenju. Na lestvici, ki se na poltraku začne z $0$, poišči $70$ in tam nariši piko. Nato nariši drugi poltrak od $V$ skozi piko.
 
-**7. Računanje s koti.** Dva kota sta **sosednja**, če imata skupen vrh in en skupen krak, ne prekrivata pa se. Njuna vsota je kot, ki ga skupaj zajemata: $\angle AVC = \angle AVB + \angle BVC$.
+**7. Računanje s koti.** Dva kota sta **sosednja**, če imata skupen vrh in en skupen krak, ne prekrivata pa se. Njuna vsota je kot, ki ga skupaj zajemata: $\angle AVC = \angle AVB + \angle BVC$ (če vsota ne presega $180^\circ$).
 
 Kar kotu $\alpha$ manjka do iztegnjenega kota, meri $180^\circ - \alpha$. Kraka kota $\alpha$ (kjer je $0^\circ < \alpha < 180^\circ$) določata še udrti kot, ki meri $360^\circ - \alpha$.
 
@@ -172,7 +172,7 @@ $\alpha_2 = 180^\circ - 95^\circ = 85^\circ$. Ker je $85^\circ < 90^\circ$, je k
 - Velikost kota merimo v **stopinjah** s kotomerom; $1^\circ = \dfrac{1}{360}$ polnega kota. Ni odvisna od dolžine krakov.
 - Ničelni $0^\circ$; ostri med $0^\circ$ in $90^\circ$; pravi $90^\circ$; topi med $90^\circ$ in $180^\circ$; iztegnjeni $180^\circ$; udrti med $180^\circ$ in $360^\circ$; polni $360^\circ$.
 - Merjenje: središče na vrh, ničla na krak, beri lestvico, ki se na kraku začne z $0$; prej oceni vrsto kota. Udrti kot: $360^\circ$ minus drugi kot.
-- Sosednja kota seštejemo: $\angle AVC = \angle AVB + \angle BVC$. Do iztegnjenega manjka $180^\circ - \alpha$, udrti kot pri istih krakih meri $360^\circ - \alpha$.
+- Sosednja kota seštejemo: $\angle AVC = \angle AVB + \angle BVC$ (če vsota ne presega $180^\circ$). Do iztegnjenega manjka $180^\circ - \alpha$, udrti kot pri istih krakih meri $360^\circ - \alpha$.
 - Upogib kolena $u$ in kot v kolenu: $\alpha = 180^\circ - u$.
 
 ## Drugače: Kot zgodba
