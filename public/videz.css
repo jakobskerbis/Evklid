@@ -13,6 +13,7 @@
 :root:not([data-style="igriv"], [data-era]) h1, :root:not([data-style="igriv"], [data-era]) h2, :root:not([data-style="igriv"], [data-era]) .unit-title h2, :root:not([data-style="igriv"], [data-era]) .brand-name, :root:not([data-style="igriv"], [data-era]) .auth-brand .brand-name, :root:not([data-style="igriv"], [data-era]) .auth-brand .brand-name span, :root:not([data-style="igriv"], [data-era]) .stats-row b, :root:not([data-style="igriv"], [data-era]) .ring > *,
 :root:not([data-style="igriv"], [data-era]) .big-num, :root:not([data-style="igriv"], [data-era]) dialog h2, :root:not([data-style="igriv"], [data-era]) .land-hero h1 { font-family: var(--font-naslov); font-weight: 600; letter-spacing: -0.005em; }
 :where(:root:not([data-style="igriv"], [data-era])) h1 { font-size: clamp(1.7rem, 1.45rem + 0.9vw, 2.2rem); line-height: 1.15; }
+:root:not([data-style="igriv"], [data-era]) .chat-head h1 { font-size: 0.98rem; }
 :where(:root:not([data-style="igriv"], [data-era])) .land-hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1.08; letter-spacing: -0.015em; }
 :where(:root:not([data-style="igriv"], [data-era])) .hero h2 { font-size: 1.45rem; line-height: 1.2; }
 :where(:root:not([data-style="igriv"], [data-era])) .unit-title h2 { font-size: 1.3rem; line-height: 1.2; }
@@ -58,7 +59,6 @@
 :root:not([data-style="igriv"], [data-era]) .path::before { width: 2px; inset-inline-start: 26px; border-radius: 0; background: var(--border); }
 :root:not([data-style="igriv"], [data-era]) .node { border-radius: var(--r-max); }
 :root:not([data-style="igriv"], [data-era]) .node.new .node-dot { border-width: 0; box-shadow: inset 0 0 0 2px var(--border); color: var(--muted); }
-:root:not([data-style="igriv"], [data-era]) .node.current .node-dot { box-shadow: none; }
 
 /* ---------- izbira: izbrani del je črn (v temni temi svetel) ---------- */
 :root:not([data-style="igriv"], [data-era]) .seg { background: var(--surface); border: 1px solid var(--border); padding: 3px; }
