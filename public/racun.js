@@ -1109,6 +1109,13 @@ async function renderAccount() {
       $("#ref-url").select();
     }
   });
+  // Seja je medtem potekla ali je odjavljena z druge naprave: 401 ne pomeni napačnega gesla, pokaži prijavo.
+  const naPrijavo = (err) => {
+    if (!err.data?.login) return false;
+    location.hash = "prijava";
+    location.reload();
+    return true;
+  };
   const ppw = $("#profile-pw-form");
   ppw?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1123,7 +1130,7 @@ async function renderAccount() {
       toast(t("lock.saved"));
       renderAccount();
     } catch (err) {
-      showError(ppw, new Error(lockError(err)));
+      if (!naPrijavo(err)) showError(ppw, new Error(lockError(err)));
     }
   });
   const apw = $("#account-pw-form");
@@ -1131,7 +1138,13 @@ async function renderAccount() {
     e.preventDefault();
     if ($("button[type=submit]", apw).disabled) return;
     $(".form-error", apw).hidden = true;
-    if (!apw.password.value) return showError(apw, new Error(t("lock.wrong")));
+    apw.password.removeAttribute("aria-invalid");
+    const sedanje = (kljuc) => {
+      showError(apw, new Error(t(kljuc)));
+      apw.password.setAttribute("aria-invalid", "true");
+      apw.password.focus();
+    };
+    if (!apw.password.value) return sedanje("acct.pwEmpty");
     if (apw.new_password.value.length < 8) return showError(apw, new Error(t("mob.passwordShort")));
     busy(apw, true);
     try {
@@ -1139,8 +1152,11 @@ async function renderAccount() {
       toast(`${t("reset.saved")} ✓`);
       apw.reset();
       apw.closest("details").open = false;
+      $("summary", apw.closest("details")).focus();
     } catch (err) {
-      showError(apw, new Error(lockError(err)));
+      if (naPrijavo(err)) return;
+      if (err.status === 401) return sedanje("acct.pwWrong");
+      showError(apw, new Error(err.status === 429 ? t("acct.pwTooMany") : lockError(err)));
     } finally {
       busy(apw, false);
     }
