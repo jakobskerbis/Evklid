@@ -669,3 +669,25 @@ test("urejanje izbora (funkcija 1): premik, povečava ob levem zgornjem kotu, me
   assert.deepEqual([mestoLepljenja(b, 400, 600).dx, mestoLepljenja(b, 400, 600).dy], [300, 500]);
   assert.deepEqual([mestoLepljenja(b, 790, 1110).dx, mestoLepljenja(b, 790, 1110).dy], [600, 970]);
 });
+
+test("AUDIT-305: skrita poteza svinčnika za krogom ne prepreči izbire obkroženega zapisa", () => {
+  const poteza = (pts, o = "pero", k) => ({ o, b: "modra", d: 2, ...(k ? { k } : {}), pts: pts.map(([x, y]) => [x, y, 0.5]) });
+  const krog = poteza(Array.from({ length: 21 }, (_, i) => [100 + 60 * Math.cos((2 * Math.PI * i) / 20), 100 + 60 * Math.sin((2 * Math.PI * i) / 20)]));
+  const notri = poteza([[90, 100], [110, 100]]);
+  const svincnik = poteza([[400, 400], [450, 420]], "pero", 2);
+  const skrita = (s) => s.k === 2;
+  assert.equal(zankaPri([notri, krog, svincnik], 160, 100, 6), null, "brez skritih: svinčnik je zadnja poteza");
+  assert.deepEqual(zankaPri([notri, krog, svincnik], 160, 100, 6, skrita), { k: 1, kateri: [0] }, "skrit svinčnik se preskoči");
+});
+
+test("AUDIT-305: tabela vrednosti obdrži x brez zaokroževanja (pol tan(7x) pri 90/7° ostane »ni definirano«)", async () => {
+  const t = await tabelaVrednosti("y=tan(7*x)");
+  const i = t.xs.findIndex((x) => Math.abs(x - 90 / 7) < 1e-6);
+  assert.ok(i > 0 && t.ys[i] === null, "pred shranjevanjem: ni definirano");
+  const tabela = { vrsta: "tabela", id: "t7", x: 40, y: 260, w: 320, h: 80, vnos: "y=tan(7*x)", c: 1, xs: t.xs };
+  for (const [ime, p] of [["odjemalec", predmetIzZapisa(tabela)], ["strežnik", cistPredmet(JSON.parse(JSON.stringify(tabela)))]]) {
+    assert.deepEqual(p.xs, t.xs, ime);
+    const po = await tabelaVrednosti("y=tan(7*x)", { xs: p.xs });
+    assert.equal(po.ys[i], null, `${ime}: po shranjevanju še vedno ni definirano`);
+  }
+});

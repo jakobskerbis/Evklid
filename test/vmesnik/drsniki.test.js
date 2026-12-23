@@ -80,3 +80,15 @@ test("navpični drsniki plošč so tanki in brez puščic (aplikacija, 3D svet, 
   assert.match(drs, /@supports not selector\(::-webkit-scrollbar\) \{\n  :where\(\.drs\) \{ scrollbar-width: thin;/);
   assert.match(drs, /:where\(\.drs\)::-webkit-scrollbar-button \{ display: none;/);
 });
+
+// UX-194: rahel premik ob prvem prikazu (pokukaj) in scroll-snap sta v nagradni poti pustila vrstico premaknjeno,
+// prva stopnja je bila zbledela, kot da je levo še kaj.
+test("drsne vrstice s seznama nimajo scroll-snap, ki bi jih po premiku zadržal zamaknjene", () => {
+  const najdeno = [];
+  for (const f of readdirSync(pub).filter((f) => f.endsWith(".css"))) {
+    const css = readFileSync(new URL(f, pub), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, sel, telo] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/scroll-snap-type\s*:(?!\s*none)/.test(telo) && sel.split(",").some((s) => DRSNE.some((d) => s.trim() === d || s.trim().endsWith(` ${d}`)))) najdeno.push(`${f}: ${sel.trim()}`);
+  }
+  assert.deepEqual(najdeno, []);
+});
