@@ -83,6 +83,12 @@ function feedback(el, h, ok, html) {
   why.innerHTML = `<div>${html}</div>`;
   h.fit?.(why);
 }
+// Pravilen odgovor zaklene polje oziroma gumbe: kdor je bil na njih, gre na razlago (kot pri izbiri, AUDIT-304).
+function naRazlago(body) {
+  const why = body.querySelector(".tb-why");
+  why.tabIndex = -1;
+  why.focus({ preventScroll: true });
+}
 const tryAgain = (whyHtml) => (whyHtml ? `Ni čisto tako. ${whyHtml} Poskusi še enkrat.` : "Ni čisto tako. Premisli še enkrat ali preberi razlago zgoraj.");
 // Opomba brez sodbe: prava vrednost v nedovoljenem zapisu, neznana ali nedovoljena enota ali vnos, ki ni število.
 function remarkHtml(r, c, esc, inline) {
@@ -111,7 +117,10 @@ function numberItem(el, body, c, qi, h, unitOf, inline) {
     input.classList.toggle("bad", !r.ok);
     const why = r.note === "pct" ? esc(t("tb.num.pct", { typed: r.typed, is: r.is })) : c.wrong[r.wrong]?.why && R(c.wrong[r.wrong].why);
     feedback(body, h, r.ok, r.ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : tryAgain(why));
-    if (r.ok) form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
+    if (!r.ok) return;
+    const bil = form.contains(document.activeElement); // pred zaklepom, ker onemogočen element fokus izgubi
+    form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
+    if (bil) naRazlago(body);
   });
 }
 
@@ -174,6 +183,7 @@ function orderItem(el, body, c, qi, h) {
     h.send(qi, { order });
     marks = order.map((v, i) => v === i);
     done = ok;
+    const bil = body.contains(document.activeElement);
     if (ok) {
       placed = n;
       checkBtn.disabled = true;
@@ -181,6 +191,7 @@ function orderItem(el, body, c, qi, h) {
     }
     draw();
     feedback(body, h, ok, ok ? `Pravilno! ${c.why ? R(c.why) : ""}` : `${esc(t("mob.notQuite"))} ${esc(t("tb.order.wrong", { ok: orderHits(order), all: n }))}`);
+    if (ok && bil) naRazlago(body);
   });
   draw();
 }
