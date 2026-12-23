@@ -587,13 +587,14 @@ const hashOf = (mode) => Object.keys(AUTH_HASH).find((h) => AUTH_HASH[h] === mod
 // »Pozabljeno geslo« in »Novo geslo« (public/racun-geslo.js): redka zaslona, zato nista del prvega nalaganja.
 // Neuspeh pokaže zaslon s »Poskusi znova« (?r= kot naloziRacun): žetona iz e-pošte tedaj v naslovu ni več.
 let gesloN = 0;
-const zasloniGesla = (fn) =>
+const zasloniGesla = (fn, velja = () => true) =>
   (gesloN++ ? import(`./racun-geslo.js?r=${gesloN}`) : import("./racun-geslo.js")).then(fn, () => {
+    if (!velja()) return; // medtem odprta prijava ali registracija ostane
     shell(`<div class="card"><p role="alert">${esc(t("off.noConnection"))}</p><button type="button" class="primary" id="geslo-znova">${esc(t("task.retry"))}</button></div>`);
-    $("#geslo-znova").addEventListener("click", () => zasloniGesla(fn));
+    $("#geslo-znova").addEventListener("click", () => zasloniGesla(fn, velja));
   });
 const renderAuthMode = (mode) => {
-  const r = mode === "forgot" ? zasloniGesla((m) => hashMode() === mode && (m.renderForgot(), (prikazan = mode))) : renderLogin(mode);
+  const r = mode === "forgot" ? zasloniGesla((m) => hashMode() === mode && (m.renderForgot(), (prikazan = mode)), () => hashMode() === mode) : renderLogin(mode);
   prikazan = mode;
   return r;
 };
@@ -967,8 +968,10 @@ function bindLinks() {
 
 // Kaj bo prevzem nepotrjenega računa izbrisal (AUDIT-135, j 1. 12. 2026 »Izbriši, a opozori«): ob odprtju povezave
 // vpraša strežnik ({ token, check: true }: samo z veljavnim žetonom, samo število profilov in da/ne za kodo). null, ko
-// se ne bo izbrisalo nič (potrjen račun, prazen račun) ali ko vprašanje ne uspe (takrat odloči strežnik kot doslej).
-const lossOf = (url, token) => api(url, { method: "POST", body: { token, check: true } }).then((r) => r.drop || null, () => null);
+// se ne bo izbrisalo nič (potrjen račun, prazen račun) ali žeton ne velja (400). Vsaka druga napaka gre naprej: brez
+// odgovora ne vemo, kaj bi se izbrisalo, zato zaslon ne shrani ničesar (prej je 502 izbrisal profile brez opozorila).
+const lossOf = (url, token) =>
+  api(url, { method: "POST", body: { token, check: true } }).then((r) => r.drop || null, (e) => (e.status === 400 ? null : Promise.reject(e)));
 const lossItems = (d) => [d.profiles ? t("reset.lossProfiles", { n: d.profiles }) : "", d.code ? t("reset.lossCode") : ""].filter(Boolean);
 const lossList = (d) => `<ul>${lossItems(d).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
@@ -994,12 +997,12 @@ function renderVerifyLink(token) {
       <button id="verify-not-mine" class="danger" type="button">Računa nisem ustvaril jaz / ne poznam gesla</button>
     </div>`);
   // AUDIT-135: kaj »Računa nisem ustvaril jaz« izbriše, je vidno pred gumbom in v potrditvi (»Prekliči« pusti vse).
-  const loss = lossOf("/api/auth/verify", token);
+  let loss = lossOf("/api/auth/verify", token);
   loss.then((d) => {
     if (!d || !$("#verify-loss")) return;
     $("#verify-loss").innerHTML = `<p>${esc(t("reset.lossNotMine"))}</p>${lossList(d)}<p>${esc(t("reset.lossWhy"))}</p>`;
     $("#verify-loss").hidden = false;
-  });
+  }, () => {}); // brez odgovora vpraša znova ob kliku
   $("#verify-trouble").addEventListener("click", (e) => {
     const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
     e.currentTarget.setAttribute("aria-expanded", String(open));
@@ -1020,7 +1023,8 @@ function renderVerifyLink(token) {
   });
   $("#verify-not-mine").addEventListener("click", async (e) => {
     const btn = e.currentTarget;
-    const d = await loss;
+    const d = await loss.catch(() => (loss = lossOf("/api/auth/verify", token))).catch((err) => (showError($("#auth-form"), err), false));
+    if (d === false) return; // še vedno ne vemo, kaj bi izbrisal: naslednji klik vpraša znova
     const gone = d ? `\n\n${t("reset.lossNotMine")}\n${lossItems(d).map((x) => `– ${x}`).join("\n")}` : "";
     if (!confirm(`Dosedanje geslo ne bo več veljalo in vse naprave (tudi otrokove) bodo odjavljene. Novo geslo nastaviš s povezavo, ki ti jo pošljemo po e-pošti.${gone}\n\nNadaljujem?`)) return;
     btn.disabled = true;

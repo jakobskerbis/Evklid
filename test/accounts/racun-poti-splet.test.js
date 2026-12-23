@@ -157,11 +157,65 @@ test("»Novo geslo«: počasen odgovor o izbrisu ne prehiti opozorila; modul, ki
     await p.fill("#reset-password", "novogeslo1");
     await p.tap('#auth-form button[type="submit"]');
     await p.waitForSelector("#reset-loss:not([hidden])");
-    await p.waitForTimeout(700);
-    assert.equal(shrani, 0, "najprej opozorilo");
+    await p.press("#reset-password", "Enter");
+    await p.waitForTimeout(1100);
+    assert.equal(shrani, 0, "najprej opozorilo, vidno vsaj sekundo");
     await p.tap('#auth-form button[type="submit"]');
     await p.waitForTimeout(300);
     assert.equal(shrani, 1);
+  }));
+
+test("»Novo geslo« in »Računa nisem ustvaril jaz«: brez odgovora, kaj bo izbrisano, se ne shrani nič", ui, () =>
+  telefon(async (p, base) => {
+    let napaka = true;
+    const poslano = [];
+    for (const pot of ["reset", "verify"])
+      await p.route(`**/api/auth/${pot}`, async (r) => {
+        const b = r.request().postDataJSON();
+        if (!b.check) return poslano.push(pot), r.fulfill({ json: { ok: true } });
+        await r.fulfill(napaka ? { status: 502, contentType: "text/html", body: "Bad gateway" } : { json: { ok: true, drop: { profiles: 2 } } });
+      });
+    await p.goto(base + "/?reset=zeton-123");
+    await p.fill("#reset-password", "novogeslo1");
+    for (let i = 0; i < 2; i++) {
+      await p.tap('#auth-form button[type="submit"]');
+      await p.waitForSelector("#auth-form .form-error:not([hidden])");
+      await p.waitForFunction(() => !document.querySelector('#auth-form button[type="submit"]').disabled);
+      await p.waitForTimeout(600);
+    }
+    assert.deepEqual(poslano, []);
+    napaka = false;
+    await p.tap('#auth-form button[type="submit"]');
+    await p.waitForSelector("#reset-loss:not([hidden])");
+    assert.match(await p.locator("#reset-loss").innerText(), /2 profila/);
+    assert.deepEqual(poslano, []);
+    // Povezava za potrditev e-naslova: brez odgovora ni niti vprašanja o potrditvi.
+    napaka = true;
+    const vprasanja = [];
+    p.on("dialog", (d) => (vprasanja.push(d.message()), d.dismiss()));
+    await p.goto(base + "/?verify=zeton-456");
+    await p.tap("#verify-trouble");
+    await p.tap("#verify-not-mine");
+    await p.waitForSelector("#auth-form .form-error:not([hidden])");
+    assert.deepEqual([vprasanja.length, poslano.length], [0, 0]);
+    napaka = false;
+    await p.waitForTimeout(600);
+    await p.tap("#verify-not-mine");
+    await p.waitForTimeout(500);
+    assert.match(vprasanja[0], /2 profila/);
+    assert.deepEqual(poslano, []);
+  }));
+
+test("»Pozabljeno geslo«, ki se ne naloži, ne zamenja medtem odprte prijave", ui, () =>
+  telefon(async (p, base) => {
+    await p.route("**/racun-geslo.js*", async (r) => (await new Promise((ok) => setTimeout(ok, 1200)), r.abort()));
+    await p.goto(base + "/#prijava");
+    await p.tap('.auth-links [data-go="forgot"]');
+    await p.goBack();
+    await p.fill('#auth-form [name="email"]', "ana@primer.si");
+    await p.waitForTimeout(1500);
+    assert.equal(await p.locator("#geslo-znova").count(), 0);
+    assert.equal(await p.inputValue('#auth-form [name="email"]'), "ana@primer.si");
   }));
 
 test("»Pozabljeno geslo« po neposredni povezavi: vpisan e-naslov ostane, ko pride stanje računa", ui, () =>
