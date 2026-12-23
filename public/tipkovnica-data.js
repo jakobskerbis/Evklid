@@ -269,6 +269,22 @@ export function applyTemplate(value, start, end, ins, maxLength = -1, literal = 
   return { value: v.slice(0, s) + text + v.slice(e), caret, text };
 }
 
+/**
+ * Tipka a/b za številom (UX-168): kot na papirju gre število pred kazalcem v števec, kazalec v imenovalec
+ * (5, a/b, 12 → (5)/(12)). null, ko ni kaj prestaviti: izbrano besedilo, presledek pred kazalcem (mešano število,
+ * nov člen), del potence, indeksa, korena, spremenljivke ali starega ulomka, ali ni prostora (maxLength).
+ */
+export function steviloVStevec(value, start, end, ins, maxLength = -1) {
+  if (ins !== "(@)/()" || start !== end) return null;
+  const v = String(value ?? "");
+  const n = /(?:^|[^\p{L}\p{N}\p{M}_^√∛⁻/).,'′])(\d+(?:[.,]\d+)?)$/u.exec(v.slice(0, start))?.[1];
+  if (!n) return null;
+  const text = `(${n})/()`;
+  if (maxLength >= 0 && v.length - n.length + text.length > maxLength) return null;
+  const from = start - n.length;
+  return { value: v.slice(0, from) + text + v.slice(start), caret: from + text.length - 1, text, start: from };
+}
+
 /** Briši pred kazalcem (cel znak, tudi par nadomestnih znakov) ali označeno besedilo. */
 export function deleteBack(value, start, end) {
   const v = String(value ?? "");
