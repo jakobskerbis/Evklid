@@ -85,7 +85,7 @@ export function izrisPole(paper, rich) {
   const postopek = (tk, p) =>
     `${(p.ways || []).map((w, i) => `<section class="op-way"><h4>${esc(w.title || t("pp.oursWay", { n: i + 1 }))}</h4>${rich(w.text)}</section>`).join("")}${p.mistake ? `<div class="op-note op-mistake"><b>${esc(t("pp.oursMistake"))}</b> ${rich(p.mistake)}</div>` : ""}`;
   // Naloga z naslovom, uvodom in sliko; parts = HTML seznama delov.
-  const task = (tk, i, parts) => `<article class="op-task" data-op-i="${i}"><h3>${esc(t("pp.oursTask", { n: `${tk.section || ""}${tk.n}` }))}</h3>${tk.intro ? rich(tk.intro) : ""}${fig(tk.figure)}<ol class="op-parts">${parts}</ol></article>`;
+  const task = (tk, i, parts) => `<article class="op-task" data-op-i="${i}"><h3>${esc(t("pp.oursTask", { n: `${tk.section || ""}${tk.n}` }))}</h3>${tk.intro ? rich(tk.intro) : ""}${fig(tk.figure)}<ol class="op-parts">${parts}</ol><p class="muted small-note" data-op-nesteta aria-live="polite" hidden></p></article>`;
   return { fig, minutes, headings, question, kratko, postopek, task };
 }
 
@@ -164,7 +164,18 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   const tocke = (p, id) => (got[id] === true ? p.points : got[id] === undefined ? undefined : Math.min(p.points, got[id]));
   // Za šibke točke je del znan pri vsaj polovici točk, enako kot v poskusnem izpitu (server/izpiti/poskusna-pola.js).
   const znan = (p, id) => (tocke(p, id) || 0) * 2 >= p.points && !!tocke(p, id);
-  const sum = () => Math.min(max, paper.tasks.reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (tocke(p, label(tk, p)) || 0), 0), 0));
+  // Izbirne naloge štejejo kot pri reševanju na čas (AUDIT-198, AUDIT-310): v vsaki izpitni poli simScope in simCounted.
+  // Samodejno ocenjen izbirni del z napačnim odgovorom je ocenjen z 0, kot na času (nalogo je učenec reševal).
+  const stevilo = () => {
+    const given = {};
+    const auto = all.filter((x) => samodejno(x.p) && izb[x.id]?.length).map((x) => x.id);
+    for (const id of auto) given[id] = 0;
+    Object.assign(given, got);
+    const tasks = new Set(simPolas(paper).flatMap((s) => [...simCounted(s, given, auto).tasks]));
+    const nestete = paper.tasks.filter((tk) => !tasks.has(tk) && tk.parts.some((p) => given[label(tk, p)] !== undefined));
+    return { tasks, nestete };
+  };
+  const sum = () => Math.min(max, [...stevilo().tasks].reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (tocke(p, label(tk, p)) || 0), 0), 0));
   const save = () => score?.set?.({ ...got, ...(Object.keys(izb).length ? { _izb: izb } : {}), ...(konec ? { _konec: true } : {}) });
   const r = izrisPole(paper, rich);
   const all = paper.tasks.flatMap((tk) => tk.parts.map((p) => ({ tk, p, id: label(tk, p) })));
@@ -210,7 +221,16 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
       <span class="op-score" aria-live="polite"></span>
     </header>
     <div class="pv-scroll"><div class="op-body">${bodyHtml()}</div></div>`;
-  const showScore = () => (el.querySelector(".op-score").textContent = konec ? t("pp.oursScore", { got: sum(), max }) : t("pp.oursScore", { got: "–", max }));
+  // Pod neštetimi izbirnimi nalogami pove, da ne štejejo (isto besedilo kot na času).
+  const showScore = () => {
+    el.querySelector(".op-score").textContent = konec ? t("pp.oursScore", { got: sum(), max }) : t("pp.oursScore", { got: "–", max });
+    const nestete = konec ? stevilo().nestete : [];
+    for (const p of el.querySelectorAll("[data-op-nesteta]")) {
+      const tk = paper.tasks[Number(p.closest("[data-op-i]").dataset.opI)];
+      p.textContent = nestete.includes(tk) ? t("pi.notCounted", { tasks: `${tk.section || ""}${tk.n}` }) : "";
+      p.hidden = !p.textContent;
+    }
+  };
   showScore();
   // Nov izris telesa (konec, »Reši znova«): na vrh pole, fokus na gumb ×.
   const rerender = () => {
