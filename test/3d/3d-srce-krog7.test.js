@@ -1,5 +1,5 @@
 // Srce, krog 7: rezna ploskev brez mreže pik (smer vlaken stalna po celicah), glavničaste mišice ušes v peki (atribut
-// GREBEN), tanjša in mehkeje razporejena maščoba v žlebovih, levo uho skrito v prerezu.
+// GREBEN), tanjša in mehkeje razporejena maščoba v žlebovih. Podatke sedanjega srca preverja 3d-srce56.test.js.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -35,12 +35,6 @@ test("srce_ct.py: maščoba v žlebovih tanjša, rob dosega pojenja, votli veni 
   assert.match(ct, /h\[vv\] = np\.minimum\(h\[vv\], 0\.0016\)/);
 });
 
-test("srce.json: levo srčno uho v prerezu skrito (poševen prerez votle vrečke je bil nemiren)", () => {
-  const j = JSON.parse(beri("public", "3d", "modeli", "organi-3d", "srce.json"));
-  assert.ok(j.pogledi.prerez.skrijDele.includes("levo-srcno-uho")); // z možnostjo ORGANI_HH229=1 je uho del stene in ostane
-  assert.ok(j.deli.some((d) => d.id === "levo-srcno-uho"), "del ostane v seznamu (celota)");
-});
-
 test("organi.mjs: telefon srca ima mejo po dodelavi in korak 800 px pred 768 px", () => {
   const src = beri("scripts", "atlas", "organi.mjs");
   // krog 8: dodelava telefon zmanjša (ena raven zgostitve epikarda, trabekule en UV), meja je zato višja
@@ -50,11 +44,7 @@ test("organi.mjs: telefon srca ima mejo po dodelavi in korak 800 px pred 768 px"
   assert.ok(glb <= 1992294, `srce-telefon.glb ${glb} B`);
 });
 
-test("skrijDele: skupina skrije tudi svoje dele (organ.js in rez-stena.mjs), venčne žile v prerezu skrite", () => {
+test("skrijDele: skupina skrije tudi svoje dele (organ.js in rez-stena.mjs)", () => {
   assert.match(beri("public", "3d", "organ.js"), /if \(d\.skupina && skrijDele\.has\(d\.skupina\)\) skrijDele\.add\(d\.id\)/);
   assert.match(beri("scripts", "atlas", "rez-stena.mjs"), /if \(d\.skupina && brez\.has\(d\.skupina\)\) brez\.add\(d\.id\)/);
-  const j = JSON.parse(beri("public", "3d", "modeli", "organi-3d", "srce.json"));
-  const skrij = new Set(j.pogledi.prerez.skrijDele);
-  const vencne = j.deli.filter((d) => d.skupina === "vencne-arterije" || d.skupina === "vencne-vene");
-  assert.ok(vencne.length >= 6 && skrij.has("vencne-arterije") && skrij.has("vencne-vene"));
 });
