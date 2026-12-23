@@ -50,7 +50,7 @@ test("app WebView: a deploy (5xx or dropped connection) retries quietly instead 
 
 test("UX-132: s časovno mejo (rok) zahteva brez odgovora ne visi, odgovor pred rokom pa se ne prekine", async () => {
   const visi = (u, init) => new Promise((_, ne) => init.signal.addEventListener("abort", () => ne(new Error("prekinjeno"))));
-  assert.equal(await fetchThroughRestart("/api/x", {}, { busy, fetchFn: visi, rok: 20 }), null);
+  assert.equal(await fetchThroughRestart("/api/x", {}, { busy, fetchFn: visi, rok: 20 }), undefined); // prepozno, ne »ni povezave« (null)
   let signal;
   const res = await fetchThroughRestart("/api/x", {}, { busy, fetchFn: async (u, init) => ((signal = init.signal), { status: 200 }), rok: 20 });
   assert.equal(res.status, 200);
