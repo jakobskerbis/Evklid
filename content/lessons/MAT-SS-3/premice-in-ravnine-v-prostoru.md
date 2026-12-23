@@ -96,7 +96,7 @@ V kocki $ABCDEFGH$ določi lego: (a) premic $EH$ in $BC$, (b) premic $EH$ in $CG
 **Iščemo:** medsebojno lego štirih parov
 
 :::formula
-Premici: skupna točka $\Rightarrow$ sekajoči; ni skupne točke in sta v isti ravnini $\Rightarrow$ vzporedni; sicer mimobežni.
+Različni premici: skupna točka $\Rightarrow$ sekajoči; ni skupne točke in sta v isti ravnini $\Rightarrow$ vzporedni; sicer mimobežni.
 :::
 
 **Rešitev:**

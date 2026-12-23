@@ -197,7 +197,7 @@ Pogoji: imenovalci $\ne 0$; obe strani pomnožimo z najmanjšim skupnim imenoval
 $$f(x) = \frac{p(x)}{q(x)}$$
 
 - Definirana je povsod razen v ničlah imenovalca.
-- Po krajšanju so **ničle** iz števca, **poli** iz imenovalca.
+- Po krajšanju so **ničle** iz števca (razen v luknjah), **poli** iz imenovalca.
 - Okrajšan skupni faktor pusti **luknjo**.
 - Pri polu je **navpična asimptota**; graf je nikoli ne seka.
 
@@ -222,7 +222,7 @@ $$f(x) = \frac{p(x)}{q(x)}$$
 
 **Formule**
 - $f(x) = \dfrac{p(x)}{q(x)}$, $D_f$: vsi $x$ s $q(x) \ne 0$ (na pamet)
-- po krajšanju: ničle iz $p$, poli iz $q$ (na pamet)
+- po krajšanju: ničle iz $p$ (razen v luknjah), poli iz $q$ (na pamet)
 - števec nižje stopnje: vodoravna asimptota $y = 0$ (na pamet)
 - enaki stopnji: vodoravna asimptota $y = \frac{a_n}{b_n}$ (na pamet)
 - števec višji za $1$: poševna asimptota $y = k(x)$, $k$ je količnik $p : q$ (na pamet)
