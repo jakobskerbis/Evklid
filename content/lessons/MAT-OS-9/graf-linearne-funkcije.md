@@ -203,7 +203,7 @@ podnapis: Premica pri k = {k} in n = {n}; ničla je {-n/k}
 :::
 
 - Najprej napovej, nato preveri: kam se pri $k = 1$ premakne ničla, če $n$ povečaš za $1$? (Za $1$ v levo, ker je ničla $-n$.)
-- Spreminjaj $k$ pri stalnem $n$: presečišče $(0, n)$ ostane na mestu, ničla pa se pri bolj strmi premici približa osi $y$.
+- Spreminjaj $k$ pri stalnem $n$: presečišče $(0, n)$ ostane na mestu, ničla pa se pri $n \neq 0$ in bolj strmi premici približa osi $y$.
 - Ničla na sliki se vedno ujema z $-\dfrac{n}{k}$. Pri $k = 0$ točka ničle izgine, ker je premica vodoravna.
 
 V simulaciji spodaj (»Graf funkcije y = kx + n«) nastavi $k = 0$ in počasi spreminjaj $n$. Opazi, da se premica premika gor in dol, os $x$ pa doseže le pri $n = 0$, ko z njo sovpade.

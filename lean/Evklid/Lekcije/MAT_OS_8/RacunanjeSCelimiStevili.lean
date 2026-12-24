@@ -84,7 +84,7 @@ example : (2 : ℤ) + 3 = |2| + |3| ∧ (-6 : ℤ) + (-9) = -(|-6| + |-9|) :=
 večje, rezultat dobi predznak števila z večjo absolutno vrednostjo (tu je to b; pogoj a · b ≤ 0 pomeni
 različna predznaka ali ničlo).
 trditev: MAT-OS-8/racunanje-s-celimi-stevili#sestevanje-razlicna-predznaka
-besedilo: »Pri **različnih predznakih** manjšo absolutno vrednost odštejemo od večje, rezultat pa dobi predznak števila z večjo absolutno vrednostjo.« -/
+besedilo: »Pri **različnih predznakih** manjšo absolutno vrednost odštejemo od večje, rezultat pa dobi predznak števila z večjo absolutno vrednostjo« -/
 theorem sestevanje_razlicna_predznaka (a b : ℤ) (hab : a * b ≤ 0) (hv : |a| ≤ |b|) :
     a + b = Int.sign b * (|b| - |a|) := by
   rcases lt_trichotomy b 0 with hb | hb | hb
