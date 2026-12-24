@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -89,12 +89,14 @@ podnapis: 1 – adicija nukleofila, 2 – eliminacija izstopajoče skupine.
 1. *adicija:* nukleofil napade karbonilni ogljik, elektronski par vezi $\pi$ preide na kisik, nastane **tetraedrični intermediat**;
 2. *eliminacija:* par s kisika obnovi vez $\mathrm{C{=}O}$, skupina $\mathrm{L}$ odide z veznim parom.
 
+Nukleofil se pri tem *acilira*, derivatu, ki mu acilno skupino odda, pa pravimo **acilirni reagent**.
+
 To ni $\mathrm{S_N2}$: nukleofil ne izrine skupine $\mathrm{L}$ v eni stopnji z nasprotne strani. Aldehid in keton stopnje 2 ne zmoreta, ker bi morala oditi $\mathrm{H^-}$ ali $\mathrm{R^-}$, izjemno močni bazi.
 
 **3. Zakaj tak vrstni red.** Vzroka sta dva in oba kažeta v isto smer.
 
 - *Izstopanje.* Šibkejša baza $\mathrm{L^-}$ laže odide iz intermediata.
-- *Resonanca.* Atom ob karbonilu odda prosti par: $\mathrm{R{-}C({=}O){-}L \leftrightarrow R{-}C(O^-){=}L^+}$. Dušik ga odda najbolj, kisik manj, klor zelo slabo (orbitali $3p$ in $2p$ se slabo prekrivata). Močnejša kot je delokalizacija, manj elektrofilen je ogljik in stabilnejši je derivat.
+- *Resonanca.* Atom ob karbonilu delno odda prosti par, zato ima resonančna struktura $\mathrm{R{-}C({=}O){-}L}$ mejno obliko $\mathrm{R{-}C(O^-){=}L^+}$. Dušik ga odda najbolj, kisik manj, klor zelo slabo (orbitali $3p$ in $2p$ se slabo prekrivata). Močnejša kot je delokalizacija, manj elektrofilen je ogljik in stabilnejši je derivat.
 
 **Pravilo o smeri.** Iz intermediata odide skupina, ki je šibkejša baza. Zato iz reaktivnejšega derivata zlahka pripravimo manj reaktivnega, obratno pa ne:
 
@@ -124,7 +126,7 @@ Zamenjujemo $\mathrm{OH}$ z $\mathrm{OR'}$, torej skupini s podobno bazičnostjo
 
 $$K = \frac{x^2}{(1 - x)(r - x)}$$
 
-**Izpeljava za $r = 1$.** Korenimo: $\sqrt{K} = \dfrac{x}{1 - x}$, zato je
+**Izpeljava za $r = 1$.** Korenimo: $\sqrt{K} = x/(1 - x)$, zato je
 
 $$x = \frac{\sqrt{K}}{1 + \sqrt{K}}$$
 
@@ -171,7 +173,8 @@ $n = \dfrac{m}{M}$; $\quad S = n \cdot M_\text{r} \cdot c_\text{r}$
 
 **Rešitev:**
 
-1. Množina produkta: $n = \dfrac{1000}{151{,}16} = 6{,}616\,\mathrm{kmol}$; toliko potrebujemo tudi vsakega reagenta.
+1. Množina produkta, enaka množini vsakega reagenta:
+$$n = \frac{1000}{151{,}16} = 6{,}616\,\mathrm{kmol}$$
 2. Anhidrid: $6{,}616 \cdot 102{,}09 = 675{,}4\,\mathrm{kg}$, strošek $675{,}4 \cdot 1{,}20 = 810$ €.
 3. Klorid: $6{,}616 \cdot 78{,}50 = 519{,}4\,\mathrm{kg}$, strošek $519{,}4 \cdot 1{,}80 = 935$ €.
 4. Trietilamin: $6{,}616 \cdot 101{,}19 = 669{,}5\,\mathrm{kg}$, strošek $669{,}5 \cdot 2{,}50 = 1674$ €. Skupaj s kloridom $935 + 1674 = 2609$ €.
@@ -192,9 +195,12 @@ $K = \dfrac{x^2}{(1 - x)(r - x)}$; $\quad m = n \cdot x \cdot M$
 **Rešitev:**
 
 1. Vstavimo $r = 3$: enačba $x^2 = 4(1 - x)(3 - x)$ da po ureditvi enačbo $3x^2 - 16x + 12 = 0$.
-2. $x = \dfrac{16 - \sqrt{256 - 144}}{6} = 0{,}903$. Drugi koren je večji od $1$, zato fizikalno ne pride v poštev.
-3. $n(\text{alkohol}) = \dfrac{8{,}81}{88{,}15} = 0{,}0999\,\mathrm{mol}$.
-4. $m(\text{ester}) = 0{,}0999 \cdot 0{,}903 \cdot 130{,}19 = 11{,}7\,\mathrm{g}$.
+2. Drugi koren je večji od $1$ in fizikalno ne pride v poštev, zato je
+$$x = \frac{16 - \sqrt{256 - 144}}{6} = 0{,}903$$
+3. Množina alkohola:
+$$n(\text{alkohol}) = \frac{8{,}81}{88{,}15} = 0{,}0999\,\mathrm{mol}$$
+4. Masa estra:
+$$m(\text{ester}) = 0{,}0999 \cdot 0{,}903 \cdot 130{,}19 = 11{,}7\,\mathrm{g}$$
 5. Odgovor: pretvori se $90\,\%$ alkohola namesto $67\,\%$, nastane okoli $11{,}7\,\mathrm{g}$ estra. V prebitek damo kislino, ker je cenejša in jo odstranimo z $\mathrm{NaHCO_3}$.
 
 ### Primer 3 (izpitna raven): kateri ester je v steklenici
@@ -210,14 +216,17 @@ $n(\mathrm{A}) = c_1 V_1 - c_2 V_2$; $\quad M = \dfrac{m}{n}$
 
 **Rešitev:**
 
-1. Porabljena baza je razlika dodane in preostale: $n(\mathrm{A}) = 0{,}02000 - 0{,}01000 = 0{,}01000\,\mathrm{mol}$ (ena estrska skupina porabi en $\mathrm{OH^-}$).
-2. $M = \dfrac{1{,}302}{0{,}01000} = 130{,}2\,\mathrm{g/mol}$.
+1. Ena estrska skupina porabi en $\mathrm{OH^-}$. Porabljena baza je razlika dodane in preostale:
+$$n(\mathrm{A}) = 0{,}02000 - 0{,}01000 = 0{,}01000\,\mathrm{mol}$$
+2. Molska masa:
+$$M = \frac{1{,}302}{0{,}01000} = 130{,}2\,\mathrm{g/mol}$$
 3. Nasičen necikličen ester ima formulo $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O_2}$. Iz enačbe $14n + 32 = 130$ sledi $n = 7$, torej $\mathrm{C_7H_{14}O_2}$.
 4. Propanon nastane iz sekundarnega alkohola s tremi ogljiki: B je propan-2-ol.
 5. Kislini ostanejo $7 - 3 = 4$ ogljiki v nerazvejani verigi: D je butanojska kislina.
 6. $\mathrm{CH_3MgBr}$: prvi ekvivalent da keton pentan-2-on, drugi terciarni alkohol. Po vodi dobimo 2-metilpentan-2-ol, $\mathrm{CH_3CH_2CH_2C(CH_3)_2OH}$, in propan-2-ol.
 7. $\mathrm{LiAlH_4}$ reducira acilni del: nastaneta butan-1-ol in propan-2-ol.
-8. Odgovor: A je izopropil butanoat, $\mathrm{CH_3CH_2CH_2COOCH(CH_3)_2}$; B propan-2-ol, D butanojska kislina.
+8. Odgovor: A je izopropil butanoat, B propan-2-ol, D butanojska kislina. Formula A:
+$$\mathrm{CH_3CH_2CH_2COOCH(CH_3)_2}$$
 
 ### Primer 4 – zdaj ti: milarna
 
@@ -232,13 +241,18 @@ $n(\mathrm{NaOH}) = 3 \cdot n(\text{umiljena maščoba})$; $\quad m = n \cdot M$
 
 **Rešitev:**
 
-1. $n(\text{umiljena maščoba}) = \dfrac{1000}{807{,}3} \cdot 0{,}95 = 1{,}177\,\mathrm{mol}$.
+1. Množina umiljene maščobe:
+$$n = \frac{1000}{807{,}3} \cdot 0{,}95 = 1{,}177\,\mathrm{mol}$$
 2. Zadnja koraka naredi sam, nato preveri.
 
 :::premisli
 Koliko molov $\mathrm{NaOH}$ potrebuje en mol maščobe? Izračunaj obe masi.
 ---
-Tri, ker ima molekula tri estrske skupine. $n(\mathrm{NaOH}) = 3 \cdot 1{,}177 = 3{,}531\,\mathrm{mol}$, kar je $3{,}531 \cdot 40{,}00 = 141\,\mathrm{g}$. Nastane enaka množina palmitata: $3{,}531 \cdot 278{,}4 = 983\,\mathrm{g}$.
+Tri, ker ima molekula tri estrske skupine:
+$$n(\mathrm{NaOH}) = 3 \cdot 1{,}177 = 3{,}531\,\mathrm{mol}$$
+$$m(\mathrm{NaOH}) = 3{,}531 \cdot 40{,}00 = 141\,\mathrm{g}$$
+Nastane enaka množina palmitata:
+$$m(\text{palmitat}) = 3{,}531 \cdot 278{,}4 = 983\,\mathrm{g}$$
 :::
 
 ## Pogoste napake
@@ -293,7 +307,9 @@ $$x = \frac{4(1 + r) - \sqrt{16(1 + r)^2 - 48r}}{6}$$
 | $5$ | $0{,}945$ | $0{,}497$ |
 
 5. Med izračunanimi je najcenejši $r = 2$. Pri $r = 5$ je izkoristek največji, a dodatna kislina stane več, kot prihrani alkohola.
-6. (c) Odstranjevanje vode: $S = 0{,}2292 + 0{,}0480 = 0{,}277$ €/mol. Anhidrid: $S = 0{,}2292 + 0{,}10209 \cdot 1{,}20 = 0{,}352$ €/mol.
+6. (c) Pretvorba je popolna, zato je $x = 1$. Strošek v €/mol najprej za odstranjevanje vode, nato za anhidrid:
+$$S = 0{,}2292 + 0{,}0480 = 0{,}277$$
+$$S = 0{,}2292 + 0{,}10209 \cdot 1{,}20 = 0{,}352$$
 7. Odgovor: najcenejše je zaestrenje z odstranjevanjem vode ($0{,}277$ €/mol), nato anhidrid ($0{,}352$ €/mol) in dvakratni prebitek kisline ($0{,}385$ €/mol). Račun ne upošteva energije in opreme za destilacijo.
 
 ### Naloga 2
@@ -316,9 +332,11 @@ Iz $15{,}70\,\mathrm{g}$ bromobenzena ($M = 157{,}01\,\mathrm{g/mol}$) načrtuj 
 1. Potrebujemo en ogljik več: $\mathrm{C_6H_5Br}$ z $\mathrm{Mg}$ v suhem etru da $\mathrm{C_6H_5MgBr}$, ta z $\mathrm{CO_2}$ in nato $\mathrm{H_3O^+}$ benzojsko kislino.
 2. Kisline ne mešamo neposredno z aminom, ker bi nastala sol. Aktiviramo jo: $\mathrm{SOCl_2}$ da benzoil klorid.
 3. Benzoil klorid in etilamin dasta *N*-etilbenzamid.
-4. $n(\text{bromobenzen}) = \dfrac{15{,}70}{157{,}01} = 0{,}1000\,\mathrm{mol}$; kisline in klorida je $0{,}1000 \cdot 0{,}90 = 0{,}0900\,\mathrm{mol}$.
+4. Kisline in klorida je $0{,}1000 \cdot 0{,}90 = 0{,}0900\,\mathrm{mol}$, ker je bromobenzena
+$$n = \frac{15{,}70}{157{,}01} = 0{,}1000\,\mathrm{mol}$$
 5. Etilamina potrebujemo dva ekvivalenta: $2 \cdot 0{,}0900 = 0{,}180\,\mathrm{mol}$.
-6. $m = 0{,}0900 \cdot 0{,}85 \cdot 149{,}19 = 11{,}4\,\mathrm{g}$.
+6. Masa produkta:
+$$m = 0{,}0900 \cdot 0{,}85 \cdot 149{,}19 = 11{,}4\,\mathrm{g}$$
 7. Odgovor: $0{,}180\,\mathrm{mol}$ etilamina in $11{,}4\,\mathrm{g}$ *N*-etilbenzamida.
 
 ## Drugače: Korak za korakom s številkami
@@ -326,10 +344,11 @@ Iz $15{,}70\,\mathrm{g}$ bromobenzena ($M = 157{,}01\,\mathrm{g/mol}$) načrtuj 
 Kaj naredi odstranjevanje vode? Začnimo z $1\,\mathrm{mol}$ kisline in $1\,\mathrm{mol}$ alkohola, $K = 4$. Vsakič počakamo na ravnotežje, nato vso vodo odstranimo in počakamo znova.
 
 1. **Prvi krog.** Nastane $0{,}667\,\mathrm{mol}$ estra. Kisline in alkohola ostane po $0{,}333\,\mathrm{mol}$.
-2. **Drugi krog.** Brez vode je kvocient enak nič, zato reakcija spet steče naprej. Nastane še $y$ estra: enačba $(0{,}667 + y)\,y = 4\,(0{,}333 - y)^2$ da $y = 0{,}155$. Skupaj je estra $0{,}822\,\mathrm{mol}$.
-3. **Tretji krog.** Enako dobimo še $0{,}062\,\mathrm{mol}$, skupaj $0{,}883\,\mathrm{mol}$.
+2. **Drugi krog.** Brez vode je kvocient enak nič, zato reakcija spet steče naprej. Nastane še $y = 0{,}155\,\mathrm{mol}$ estra, skupaj $0{,}822\,\mathrm{mol}$. Vrednost $y$ da enačba
+$$(0{,}667 + y)\,y = 4\,(0{,}333 - y)^2$$
+3. **Tretji krog.** Enako dobimo še $0{,}062\,\mathrm{mol}$, skupaj $0{,}883\,\mathrm{mol}$ (seštevamo nezaokrožene vrednosti).
 
-Trije krogi brez prebitka dajo skoraj toliko kot trikratni prebitek kisline ($0{,}903$). Če vodo odvajamo neprekinjeno, na primer z azeotropno destilacijo, se bližamo popolni pretvorbi. Konstanta $K$ je ves čas $4$; spreminjamo samo kvocient.
+Trije krogi brez prebitka dajo skoraj toliko kot trikratni prebitek kisline ($0{,}903$). Če vodo odvajamo neprekinjeno, na primer z azeotropno destilacijo (voda izhlapeva skupaj z dodanim topilom), se bližamo popolni pretvorbi. Konstanta $K$ je ves čas $4$; spreminjamo samo kvocient.
 
 ## Drugače: Bolj natančno
 
@@ -338,6 +357,14 @@ Trije krogi brez prebitka dajo skoraj toliko kot trikratni prebitek kisline ($0{
 **Katera stopnja je počasna.** Pri kloridih in anhidridih je praviloma počasna adicija: skupina $\mathrm{L}$ odide brez težav, zato hitrost določa elektrofilnost ogljika. Pri amidih je ozko grlo izstop dušika, zato v kislem intermediat reagira šele, ko se dušik protonira in izstopi kot nevtralni amin.
 
 **Ko je nukleofil enolat.** Ester z vodiki $\alpha$ ob alkoksidu napade drugo molekulo estra in izrine alkoksid (**Claisenova kondenzacija**). Nastane $\beta$-ketoester. Posamezni koraki so povratni; reakcijo do konca potegne odvzem kislega protona med obema karboniloma ($\text{p}K_\text{a} \approx 11$), zato potrebujemo cel ekvivalent alkoksida. $\beta$-ketokisline pri segrevanju skozi šestčlensko prehodno stanje izgubijo $\mathrm{CO_2}$ (**dekarboksilacija**).
+
+## Drugače: Uporaba v stroki
+
+**Farmacija.** Prokain in lidokain sta lokalna anestetika. Prokain je ester, ki ga encimi v krvi hidrolizirajo v nekaj minutah. Lidokain je amid: encimi v krvi ga skoraj ne razgradijo, presnovijo ga šele jetra, zato deluje dlje. Lestvica reaktivnosti tako pomaga izbrati zdravilo.
+
+**Biokemija.** Acetilsalicilna kislina deluje kot acilirni reagent. Acetilno skupino prenese na serin v encimu ciklooksigenazi in ga trajno onesposobi. Trombocit nima jedra in ne more izdelati novega encima, zato učinek traja vse njegovo življenje, 7 do 10 dni.
+
+**Kemijsko inženirstvo.** Pri biodizlu uporabimo prebitek metanola, ker je transesterifikacija ravnotežje. Maščoba ne sme vsebovati veliko vode in prostih kislin: bazični katalizator bi se porabil za nastanek mila, milo pa otežuje ločevanje glicerola.
 
 ## Preveri se
 
@@ -397,6 +424,7 @@ K | ravnotežna konstanta zaestrenja | K = \frac{x^2}{(1 - x)(r - x)} | – | od
 x | delež pretvorjenega alkohola | x = \frac{\sqrt{K}}{1 + \sqrt{K}} | – | zveza velja za $r = 1$
 r | množinsko razmerje kisline in alkohola | r = \frac{n(\text{kislina})}{n(\text{alkohol})} | –
 \text{p}K_\text{a} | negativni logaritem konstante kisline | \text{p}K_\text{a} = -\log K_\text{a} | –
+y | množina estra, ki nastane v naslednjem krogu | | mol
 n | množina snovi | n = \frac{m}{M} | mol
 m | masa | m = n \cdot M | g
 M | molska masa | | g/mol

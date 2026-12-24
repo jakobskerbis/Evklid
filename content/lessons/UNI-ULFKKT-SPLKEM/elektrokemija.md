@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -22,7 +22,7 @@ $$\mathrm{Zn + Cu^{2+} \to Zn^{2+} + Cu}$$
 | električno delo | $0$ | $212\,\mathrm{kJ}$ |
 | oddana toplota | $219\,\mathrm{kJ}$ | $7\,\mathrm{kJ}$ |
 
-Snovi in razlika entalpij so enake, razlikuje se pot elektronov. V čaši skočijo naravnost s cinka na ion $\mathrm{Cu^{2+}}$. V členu morajo skozi žico in na poti lahko poganjajo motor.
+Snovi in razlika entalpij so enake, razlikuje se pot elektronov. V čaši skočijo naravnost s cinka na ion $\mathrm{Cu^{2+}}$. V členu morajo skozi žico in na poti lahko poganjajo motor. Členu iz cinka in bakra pravimo **Daniellov člen**.
 
 **Definicija.** **Galvanski člen** je naprava, v kateri spontana redoks reakcija poteka na dveh prostorsko ločenih elektrodah in daje električni tok. Sestavljajo ga:
 
@@ -94,6 +94,9 @@ kjer je $z$ število izmenjanih elektronov v zapisani reakciji, $F = 96\,485\,\m
 
 **Dokaz.** Pri stalnih $T$ in $p$ je $-\Delta_\mathrm{r}G$ največje neekspanzijsko delo na mol reakcije, doseženo pri reverzibilni poti. Tu je to delo električno: skozi napetost $E$ steče naboj $zF$, člen opravi delo $zFE$. Torej je $-\Delta_\mathrm{r}G = zFE$. $\blacksquare$
 
+Preverimo na tabeli iz točke 1. Daniellov člen ima $E^\circ = 0{,}34 - (-0{,}76) = 1{,}10\,\mathrm{V}$ in $z = 2$, zato da na mol cinka delo
+$$zFE^\circ = 2 \cdot 96\,485 \cdot 1{,}10 = 212\,000\,\mathrm{J} = 212\,\mathrm{kJ}$$
+
 Reakcija v zapisani smeri je spontana natanko tedaj, ko je $E > 0$. Če enačbo pomnožimo z $2$, se podvojita $\Delta_\mathrm{r}G$ in $z$, $E$ pa ostane. Ko teče tok, delovanje ni več reverzibilno in opravljeno delo je manjše od $zFE$.
 
 **3. Standardni proti dejanskemu: Nernstova enačba.** Med praznjenjem se koncentracije spreminjajo, $E^\circ$ pa ne. Iz $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$ z vstavljanjem $\Delta_\mathrm{r}G = -zFE$ in deljenjem z $-zF$ dobimo **Nernstovo enačbo**:
@@ -115,7 +118,8 @@ $$\log K = \frac{zE^\circ}{0{,}0592\,\mathrm{V}}$$
 :::premisli
 Obe elektrodi sta bakreni, v levi posodi je $0{,}010\,\mathrm{mol/L}$ $\mathrm{Cu^{2+}}$, v desni $1{,}0\,\mathrm{mol/L}$. $E^\circ$ je $0$. Napovej: ali voltmeter pokaže nič? Katera elektroda se tanjša?
 ---
-Ne pokaže nič, ampak $0{,}059\,\mathrm{V}$. Narava izenačuje koncentraciji: v razredčeni raztopini se baker raztaplja (leva elektroda je anoda in se tanjša), v koncentrirani se izloča. $Q = 0{,}010/1{,}0$, zato je $E = 0 - 0{,}0296 \cdot (-2) = 0{,}059\,\mathrm{V}$.
+Ne pokaže nič, ampak $0{,}059\,\mathrm{V}$. Narava izenačuje koncentraciji: v razredčeni raztopini se baker raztaplja (leva elektroda je anoda in se tanjša), v koncentrirani se izloča. Ker je $Q = 0{,}010/1{,}0$, je $\log Q = -2$ in
+$$E = 0 - 0{,}0296 \cdot (-2) = 0{,}059\,\mathrm{V}$$
 :::
 
 Takemu členu pravimo **koncentracijski člen**. Poganja ga samo razlika koncentracij.
@@ -124,7 +128,7 @@ Takemu členu pravimo **koncentracijski člen**. Poganja ga samo razlika koncent
 
 $$\Delta_\mathrm{r}S = zF\left(\frac{\partial E}{\partial T}\right)_p$$
 
-Nato je $\Delta_\mathrm{r}H = \Delta_\mathrm{r}G + T\Delta_\mathrm{r}S$. Z voltmetrom in termometrom torej določimo $\Delta_\mathrm{r}G$, $\Delta_\mathrm{r}S$ in $\Delta_\mathrm{r}H$ brez kalorimetra. Pri nastanku tekoče vode iz plinov je $\Delta_\mathrm{r}S^\circ = -163\,\mathrm{J/(mol\,K)}$, zato $E^\circ$ pada za $0{,}85\,\mathrm{mV}$ na kelvin.
+Nato je $\Delta_\mathrm{r}H = \Delta_\mathrm{r}G + T\Delta_\mathrm{r}S$. Z voltmetrom in termometrom torej določimo $\Delta_\mathrm{r}G$, $\Delta_\mathrm{r}S$ in $\Delta_\mathrm{r}H$ brez kalorimetra. Pri nastanku tekoče vode iz plinov je $\Delta_\mathrm{r}S^\circ = -163{,}3\,\mathrm{J/(mol\,K)}$, zato $E^\circ$ pada za $0{,}85\,\mathrm{mV}$ na kelvin.
 
 **5. Člen proti elektrolizi.** **Elektroliza** je redoks reakcija, ki jo v nespontano smer poganja zunanji vir napetosti.
 
@@ -184,8 +188,10 @@ $E^\circ = E^\circ_\text{katode} - E^\circ_\text{anode}$; $\quad \Delta_\mathrm{
 
 1. Višji potencial ima kisik, zato je katoda; cink je anoda.
 2. Cinkovo polreakcijo obrnemo in pomnožimo z $2$, da oddanih elektronov ustreza štirim sprejetim. Voda in $\mathrm{OH^-}$ se okrajšata: $\mathrm{2\,Zn + O_2 \to 2\,ZnO}$, $z = 4$.
-3. $E^\circ = 0{,}40 - (-1{,}26) = 1{,}66\,\mathrm{V}$. Potencialov ne množimo.
-4. $\Delta_\mathrm{r}G^\circ = -4 \cdot 96\,485 \cdot 1{,}66 = -6{,}41 \cdot 10^5\,\mathrm{J/mol} = -641\,\mathrm{kJ/mol}$.
+3. Potencialov ne množimo:
+$$E^\circ = 0{,}40 - (-1{,}26) = 1{,}66\,\mathrm{V}$$
+4. Reakcijska Gibbsova energija:
+$$\Delta_\mathrm{r}G^\circ = -4 \cdot 96\,485 \cdot 1{,}66 = -6{,}41 \cdot 10^5\,\mathrm{J/mol} = -641\,\mathrm{kJ/mol}$$
 5. Odgovor: $\mathrm{2\,Zn + O_2 \to 2\,ZnO}$, $E^\circ = 1{,}66\,\mathrm{V}$, $\Delta_\mathrm{r}G^\circ = -641\,\mathrm{kJ/mol}$ zapisane reakcije.
 
 ### Primer 2: ali se splača višji tlak
@@ -201,9 +207,12 @@ $E = E^\circ - \dfrac{0{,}0592\,\mathrm{V}}{z}\log Q$; $\quad \eta_\text{en} = \
 
 **Rešitev:**
 
-1. Voda je čista tekočina, zato je $Q = \dfrac{1}{2{,}5 \cdot \sqrt{0{,}50}} = 0{,}566$ in $\log Q = -0{,}247$.
-2. $E = 1{,}229 + 0{,}0296 \cdot 0{,}247 = 1{,}236\,\mathrm{V}$.
-3. $\eta_\text{en} = \dfrac{2 \cdot 96\,485 \cdot 0{,}65}{285\,800} = 0{,}439$ (števec je opravljeno delo na mol vodika).
+1. Voda je čista tekočina, zato nastopata v $Q$ le tlaka; $\log Q = -0{,}247$, ker je
+$$Q = \frac{1}{2{,}5 \cdot \sqrt{0{,}50}} = 0{,}566$$
+2. Ravnotežna napetost:
+$$E = 1{,}229 + 0{,}0296 \cdot 0{,}247 = 1{,}236\,\mathrm{V}$$
+3. Izkoristek (števec je opravljeno delo na mol vodika):
+$$\eta_\text{en} = \frac{2 \cdot 96\,485 \cdot 0{,}65}{285\,800} = 0{,}439$$
 4. Odgovor: ravnotežna napetost je $1{,}236\,\mathrm{V}$, izkoristek $44\,\%$. Tlak napetost zviša le za $7\,\mathrm{mV}$, ker je v logaritmu; izgube zaradi toka so približno osemdesetkrat večje.
 
 ### Primer 3 (izpitna raven): račun za vodik
@@ -220,11 +229,15 @@ $m = N \cdot \dfrac{\eta_I\,I\,t}{zF} \cdot M$; $\quad W = N\,U\,I\,t$
 **Rešitev:**
 
 1. Čas v sekundah: $t = 10{,}0 \cdot 3600 = 36\,000\,\mathrm{s}$. Pri zaporedni vezavi gre skozi vsako celico isti tok, zato množimo z $N$.
-2. $n(\mathrm{H_2}) = 60 \cdot \dfrac{0{,}98 \cdot 2000 \cdot 36\,000}{2 \cdot 96\,485} = 2{,}194 \cdot 10^4\,\mathrm{mol}$.
-3. $m = 2{,}194 \cdot 10^4 \cdot 2{,}016\,\mathrm{g} = 4{,}42 \cdot 10^4\,\mathrm{g} = 44{,}2\,\mathrm{kg}$.
-4. $W = 60 \cdot 1{,}90 \cdot 2000 \cdot 10{,}0 = 2{,}28 \cdot 10^6\,\mathrm{Wh} = 2280\,\mathrm{kWh}$.
+2. Množina vodika:
+$$n(\mathrm{H_2}) = 60 \cdot \frac{0{,}98 \cdot 2000 \cdot 36\,000}{2 \cdot 96\,485} = 2{,}194 \cdot 10^4\,\mathrm{mol}$$
+3. Masa vodika:
+$$m = 2{,}194 \cdot 10^4 \cdot 2{,}016\,\mathrm{g} = 4{,}42 \cdot 10^4\,\mathrm{g} = 44{,}2\,\mathrm{kg}$$
+4. Porabljena energija (čas pustimo v urah, da dobimo $\mathrm{Wh}$):
+$$W = 60 \cdot 1{,}90 \cdot 2000 \cdot 10{,}0 = 2{,}28 \cdot 10^6\,\mathrm{Wh} = 2280\,\mathrm{kWh}$$
 5. Na kilogram: $2280/44{,}2 = 51{,}6\,\mathrm{kWh/kg}$.
-6. Vsak mol vodika vrne delo $zF \cdot 0{,}65\,\mathrm{V}$, zanj pa smo vložili $zF \cdot 1{,}90\,\mathrm{V}/0{,}98$. Povratni izkoristek je $\dfrac{0{,}65 \cdot 0{,}98}{1{,}90} = 0{,}335$.
+6. Vsak mol vodika vrne delo $zF \cdot 0{,}65\,\mathrm{V}$, zanj pa smo vložili $zF \cdot 1{,}90\,\mathrm{V}/0{,}98$. Povratni izkoristek je
+$$\frac{0{,}65 \cdot 0{,}98}{1{,}90} = 0{,}335$$
 7. Odgovor: nastane $44{,}2\,\mathrm{kg}$ vodika pri $51{,}6\,\mathrm{kWh/kg}$. Hranilnik vrne tretjino elektrike, dve tretjini se spremenita v toploto.
 
 ### Primer 4 – zdaj ti: dve kopeli, isti tok
@@ -240,13 +253,17 @@ $n(\mathrm{e^-}) = z \cdot \dfrac{m}{M}$; $\quad t = \dfrac{n(\mathrm{e^-})\,F}{
 
 **Rešitev:**
 
-1. Za en $\mathrm{Ag^+}$ gre en elektron: $n(\mathrm{e^-}) = \dfrac{2{,}158}{107{,}87} = 0{,}02001\,\mathrm{mol}$.
+1. Za en $\mathrm{Ag^+}$ gre en elektron:
+$$n(\mathrm{e^-}) = \frac{2{,}158}{107{,}87} = 0{,}02001\,\mathrm{mol}$$
 2. Zadnja koraka izračunaj sam.
 
 :::premisli
 Kaj je enako v obeh kopelih, kaj pa ne? Izračunaj maso bakra in čas.
 ---
-Enaka je množina elektronov, ne množina kovine. Baker potrebuje dva: $m(\mathrm{Cu}) = \dfrac{0{,}02001}{2} \cdot 63{,}55 = 0{,}636\,\mathrm{g}$. Čas: $t = \dfrac{0{,}02001 \cdot 96\,485}{0{,}500} = 3861\,\mathrm{s}$, dobra ura.
+Enaka je množina elektronov, ne množina kovine. Baker potrebuje dva:
+$$m(\mathrm{Cu}) = \frac{0{,}02001}{2} \cdot 63{,}55 = 0{,}636\,\mathrm{g}$$
+Čas je dobra ura:
+$$t = \frac{0{,}02001 \cdot 96\,485}{0{,}500} = 3861\,\mathrm{s}$$
 :::
 
 ## Pogoste napake
@@ -286,19 +303,27 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Člen $\mathrm{Pt\,|\,H_2(1\,bar)\,|\,HCl(0{,}0100\,mol/L)\,|\,AgCl\,|\,Ag}$ ima pri $25\,^\circ\mathrm{C}$ napetost $0{,}4642\,\mathrm{V}$. Podatki: $E^\circ(\mathrm{AgCl/Ag}) = 0{,}2223\,\mathrm{V}$ s temperaturnim koeficientom standardne napetosti člena $-6{,}5 \cdot 10^{-4}\,\mathrm{V/K}$, $E^\circ(\mathrm{Ag^+/Ag}) = 0{,}7996\,\mathrm{V}$; računaj z $0{,}05916\,\mathrm{V}$. (a) Zapiši reakcijo za en elektron. (b) Določi srednji aktivnostni koeficient $\gamma_\pm$, če je $a(\mathrm{H^+})\,a(\mathrm{Cl^-}) = \gamma_\pm^2 (c/c^\circ)^2$. (c) Izračunaj $\Delta_\mathrm{r}G^\circ$, $\Delta_\mathrm{r}S^\circ$ in $\Delta_\mathrm{r}H^\circ$. (d) Izračunaj topnostni produkt $\mathrm{AgCl}$.
+Člen $\mathrm{Pt\,|\,H_2\,|\,HCl\,|\,AgCl\,|\,Ag}$ s tlakom vodika $1\,\mathrm{bar}$ in koncentracijo $\mathrm{HCl}$ $0{,}0100\,\mathrm{mol/L}$ ima pri $25\,^\circ\mathrm{C}$ napetost $0{,}4642\,\mathrm{V}$. Podatki: $E^\circ(\mathrm{AgCl/Ag}) = 0{,}2223\,\mathrm{V}$ s temperaturnim koeficientom standardne napetosti člena $-6{,}5 \cdot 10^{-4}\,\mathrm{V/K}$, $E^\circ(\mathrm{Ag^+/Ag}) = 0{,}7996\,\mathrm{V}$; računaj z $0{,}05916\,\mathrm{V}$. (a) Zapiši reakcijo za en elektron. (b) Določi srednji aktivnostni koeficient $\gamma_\pm$, če je $a(\mathrm{H^+})\,a(\mathrm{Cl^-}) = \gamma_\pm^2 (c/c^\circ)^2$. (c) Izračunaj $\Delta_\mathrm{r}G^\circ$, $\Delta_\mathrm{r}S^\circ$ in $\Delta_\mathrm{r}H^\circ$. (d) Izračunaj topnostni produkt $\mathrm{AgCl}$.
 
 **Rešitev:**
 
-1. (a) Anoda: $\mathrm{\tfrac{1}{2}\,H_2 \to H^+ + e^-}$, katoda: $\mathrm{AgCl + e^- \to Ag + Cl^-}$. Skupaj $\mathrm{\tfrac{1}{2}\,H_2 + AgCl \to Ag + H^+ + Cl^-}$, $z = 1$. Solnega mostu ni, ker obe elektrodi stojita v isti raztopini.
+1. (a) Anoda: $\mathrm{\tfrac{1}{2}\,H_2 \to H^+ + e^-}$, katoda: $\mathrm{AgCl + e^- \to Ag + Cl^-}$. Solnega mostu ni, ker obe elektrodi stojita v isti raztopini. Za $z = 1$ je skupaj
+$$\mathrm{\tfrac{1}{2}\,H_2 + AgCl \to Ag + H^+ + Cl^-}$$
 2. (b) Trdni snovi in vodik pri $1\,\mathrm{bar}$ imajo aktivnost $1$, zato je $Q = a(\mathrm{H^+})\,a(\mathrm{Cl^-})$.
-3. $\log Q = \dfrac{0{,}2223 - 0{,}4642}{0{,}05916} = -4{,}089$, torej $Q = 8{,}15 \cdot 10^{-5}$.
-4. $\gamma_\pm = \sqrt{\dfrac{8{,}15 \cdot 10^{-5}}{1{,}00 \cdot 10^{-4}}} = 0{,}903$.
-5. (c) $\Delta_\mathrm{r}G^\circ = -96\,485 \cdot 0{,}2223 = -2{,}145 \cdot 10^4\,\mathrm{J/mol} = -21{,}45\,\mathrm{kJ/mol}$.
-6. $\Delta_\mathrm{r}S^\circ = 96\,485 \cdot (-6{,}5 \cdot 10^{-4}) = -62{,}7\,\mathrm{J/(mol\,K)}$.
-7. $\Delta_\mathrm{r}H^\circ = -21{,}45 + 298{,}15 \cdot (-0{,}0627) = -40{,}1\,\mathrm{kJ/mol}$.
-8. (d) Raztapljanje $\mathrm{AgCl \to Ag^+ + Cl^-}$ sestavimo iz redukcije $\mathrm{AgCl}$ (katoda) in oksidacije srebra (anoda): $E^\circ = 0{,}2223 - 0{,}7996 = -0{,}5773\,\mathrm{V}$.
-9. $\log K_\text{sp} = \dfrac{-0{,}5773}{0{,}05916} = -9{,}76$, $K_\text{sp} = 1{,}7 \cdot 10^{-10}$.
+3. Iz Nernstove enačbe izrazimo $\log Q = (E^\circ - E)/0{,}05916\,\mathrm{V}$ in dobimo $Q = 8{,}15 \cdot 10^{-5}$:
+$$\log Q = \frac{0{,}2223 - 0{,}4642}{0{,}05916} = -4{,}089$$
+4. Ker je $Q = \gamma_\pm^2 (c/c^\circ)^2$, sledi
+$$\gamma_\pm = \sqrt{\frac{8{,}15 \cdot 10^{-5}}{1{,}00 \cdot 10^{-4}}} = 0{,}903$$
+5. (c) Gibbsova energija:
+$$\Delta_\mathrm{r}G^\circ = -96\,485 \cdot 0{,}2223 = -2{,}145 \cdot 10^4\,\mathrm{J/mol} = -21{,}45\,\mathrm{kJ/mol}$$
+6. Entropija iz temperaturnega koeficienta:
+$$\Delta_\mathrm{r}S^\circ = 96\,485 \cdot (-6{,}5 \cdot 10^{-4}) = -62{,}7\,\mathrm{J/(mol\,K)}$$
+7. Entalpija $\Delta_\mathrm{r}G^\circ + T\Delta_\mathrm{r}S^\circ$, entropija v $\mathrm{kJ/(mol\,K)}$:
+$$\Delta_\mathrm{r}H^\circ = -21{,}45 + 298{,}15 \cdot (-0{,}0627) = -40{,}1\,\mathrm{kJ/mol}$$
+8. (d) Raztapljanje $\mathrm{AgCl \to Ag^+ + Cl^-}$ sestavimo iz redukcije $\mathrm{AgCl}$ (katoda) in oksidacije srebra (anoda):
+$$E^\circ = 0{,}2223 - 0{,}7996 = -0{,}5773\,\mathrm{V}$$
+9. Topnostni produkt je $K_\text{sp} = 1{,}7 \cdot 10^{-10}$, ker je
+$$\log K_\text{sp} = \frac{-0{,}5773}{0{,}05916} = -9{,}76$$
 10. Odgovor: $\gamma_\pm = 0{,}903$; $\Delta_\mathrm{r}G^\circ = -21{,}45\,\mathrm{kJ/mol}$, $\Delta_\mathrm{r}S^\circ = -62{,}7\,\mathrm{J/(mol\,K)}$, $\Delta_\mathrm{r}H^\circ = -40{,}1\,\mathrm{kJ/mol}$; $K_\text{sp} = 1{,}7 \cdot 10^{-10}$.
 
 ### Naloga 2
@@ -308,23 +333,34 @@ Izpelji Nernstovo enačbo in navedi vse pogoje. Nato dokaži: če se polreakciji
 **Rešitev:**
 
 1. Pogoji: stalna $T$ in $p$, tok nič (reverzibilno), aktivnosti v $Q$, zanemarljiv stični potencial.
-2. Pri stalnih $T$ in $p$ je $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$. Reverzibilno električno delo da $\Delta_\mathrm{r}G = -zFE$, v standardnem stanju $\Delta_\mathrm{r}G^\circ = -zFE^\circ$. Vstavimo in delimo z $-zF$: $E = E^\circ - \dfrac{RT}{zF}\ln Q$.
+2. Pri stalnih $T$ in $p$ je $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$. Reverzibilno električno delo da $\Delta_\mathrm{r}G = -zFE$, v standardnem stanju $\Delta_\mathrm{r}G^\circ = -zFE^\circ$. Vstavimo in delimo z $-zF$:
+$$E = E^\circ - \frac{RT}{zF}\ln Q$$
 3. $\Delta_\mathrm{r}G^\circ$ je funkcija stanja, zato se pri seštevanju reakcij sešteje: $-z_3FE_3^\circ = -z_1FE_1^\circ - z_2FE_2^\circ$. Tretja polreakcija ima $z_3 = z_1 + z_2$ elektronov, delimo z $-z_3F$ in dobimo trditev. $\blacksquare$
-4. $E^\circ(\mathrm{Cu^{2+}/Cu}) = \dfrac{0{,}15 + 0{,}52}{2} = 0{,}335\,\mathrm{V}$.
+4. Za $z_1 = z_2 = 1$ dobimo
+$$E^\circ(\mathrm{Cu^{2+}/Cu}) = \frac{0{,}15 + 0{,}52}{2} = 0{,}335\,\mathrm{V}$$
 5. Disproporcionacija $\mathrm{2\,Cu^+ \to Cu^{2+} + Cu}$: katoda je par $\mathrm{Cu^+/Cu}$, anoda $\mathrm{Cu^{2+}/Cu^+}$. Tu se elektroni okrajšajo, zato potenciala samo odštejemo: $E^\circ = 0{,}52 - 0{,}15 = 0{,}37\,\mathrm{V}$, $z = 1$.
-6. $\log K = \dfrac{0{,}37}{0{,}0592} = 6{,}25$, $K = 1{,}8 \cdot 10^6$.
+6. Konstanta je $K = 1{,}8 \cdot 10^6$, ker je
+$$\log K = \frac{0{,}37}{0{,}0592} = 6{,}25$$
 7. Odgovor: $E^\circ(\mathrm{Cu^{2+}/Cu}) = 0{,}335\,\mathrm{V}$; prosti $\mathrm{Cu^+}$ v vodi ni obstojen, razpade v $\mathrm{Cu^{2+}}$ in $\mathrm{Cu}$. Ohrani se le v težko topnih soleh in kompleksih, kjer je njegova aktivnost zelo majhna.
 
 ### Naloga 3
 
-V celici svinčevega akumulatorja poteka $\mathrm{Pb + PbO_2 + 2\,H_2SO_4 \to 2\,PbSO_4 + 2\,H_2O}$, $z = 2$. Celica vsebuje $0{,}90\,\mathrm{L}$ raztopine $\mathrm{H_2SO_4}$ s koncentracijo $5{,}0\,\mathrm{mol/L}$. Iz nje odvzamemo $60\,\mathrm{Ah}$. Izračunaj maso porabljenega svinca ($M = 207{,}2\,\mathrm{g/mol}$) in končno koncentracijo kisline (prostornina se ne spremeni). Zakaj lahko z merjenjem gostote elektrolita oceniš napolnjenost?
+V celici svinčevega akumulatorja poteka reakcija z $z = 2$:
+
+$$\mathrm{Pb + PbO_2 + 2\,H_2SO_4 \to 2\,PbSO_4 + 2\,H_2O}$$
+
+Celica vsebuje $0{,}90\,\mathrm{L}$ raztopine $\mathrm{H_2SO_4}$ s koncentracijo $5{,}0\,\mathrm{mol/L}$. Iz nje odvzamemo $60\,\mathrm{Ah}$. Izračunaj maso porabljenega svinca ($M = 207{,}2\,\mathrm{g/mol}$) in končno koncentracijo kisline (prostornina se ne spremeni). Zakaj lahko z merjenjem gostote elektrolita oceniš napolnjenost?
 
 **Rešitev:**
 
-1. Naboj: $60 \cdot 3600 = 2{,}16 \cdot 10^5\,\mathrm{C}$, $n(\mathrm{e^-}) = \dfrac{2{,}16 \cdot 10^5}{96\,485} = 2{,}239\,\mathrm{mol}$.
-2. Na anodi en atom $\mathrm{Pb}$ odda dva elektrona: $m(\mathrm{Pb}) = \dfrac{2{,}239}{2} \cdot 207{,}2 = 232\,\mathrm{g}$.
+1. Naboj je $60 \cdot 3600 = 2{,}16 \cdot 10^5\,\mathrm{C}$, torej
+$$n(\mathrm{e^-}) = \frac{2{,}16 \cdot 10^5}{96\,485} = 2{,}239\,\mathrm{mol}$$
+2. Na anodi en atom $\mathrm{Pb}$ odda dva elektrona:
+$$m(\mathrm{Pb}) = \frac{2{,}239}{2} \cdot 207{,}2 = 232\,\mathrm{g}$$
 3. Za dva elektrona se porabita dve molekuli kisline, torej $n(\mathrm{H_2SO_4}) = 2{,}239\,\mathrm{mol}$.
-4. Ostane $5{,}0 \cdot 0{,}90 - 2{,}239 = 2{,}261\,\mathrm{mol}$, $c = \dfrac{2{,}261}{0{,}90} = 2{,}5\,\mathrm{mol/L}$.
+4. Ostane:
+$$n = 5{,}0 \cdot 0{,}90 - 2{,}239 = 2{,}261\,\mathrm{mol}$$
+$$c = \frac{2{,}261}{0{,}90} = 2{,}5\,\mathrm{mol/L}$$
 5. Kislina je reaktant: med praznjenjem se porablja, nastaja voda, zato gostota pada približno sorazmerno z odvzetim nabojem. Po Nernstovi enačbi pada tudi napetost.
 6. Odgovor: porabi se $232\,\mathrm{g}$ svinca, koncentracija kisline pade s $5{,}0$ na $2{,}5\,\mathrm{mol/L}$.
 
@@ -391,12 +427,12 @@ točka: 37,16; 0 | A | nad
 ~ Z $\ln$ gre faktor $RT/F = 0{,}0257\,\mathrm{V}$. Faktor $0{,}0592$ že vsebuje pretvorbo v desetiški logaritem.
 > Baker je produkt z aktivnostjo $1$, ion reaktant: $E = 0{,}34 - 0{,}0296 \cdot \log 1000 = 0{,}25\,\mathrm{V}$.
 
-? Skozi štiri zaporedno vezane kopeli steče enak naboj (tokovni izkoristek $100\,\%$). Razvrsti kovine od najmanjše do največje izločene mase. Molske mase v $\mathrm{g/mol}$: Al $27{,}0$; Fe $55{,}9$; Cu $63{,}6$; Ag $107{,}9$.
+? Skozi štiri zaporedno vezane kopeli steče enak naboj (tokovni izkoristek $100\,\%$). Razvrsti kovine od najmanjše do največje izločene mase. Molske mase v $\mathrm{g/mol}$: Al $26{,}98$; Fe $55{,}85$; Cu $63{,}55$; Ag $107{,}87$.
 1. aluminij iz taline z $\mathrm{Al^{3+}}$
 2. železo iz raztopine $\mathrm{Fe^{2+}}$
 3. baker iz raztopine $\mathrm{Cu^{2+}}$
 4. srebro iz raztopine $\mathrm{Ag^+}$
-> Pri istem naboju je masa sorazmerna z $M/z$: $9{,}0$; $28{,}0$; $31{,}8$; $107{,}9$.
+> Pri istem naboju je masa sorazmerna z $M/z$: $9{,}0$; $27{,}9$; $31{,}8$; $107{,}9$.
 
 ? Vzdrževalec sončne elektrarne na jeklene nosilce ($E^\circ(\mathrm{Fe^{2+}/Fe}) = -0{,}44\,\mathrm{V}$) v vlažni zemlji prevodno pritrdi bloke cinka ($E^\circ(\mathrm{Zn^{2+}/Zn}) = -0{,}76\,\mathrm{V}$). Kaj se zgodi?
 - Cink postane katoda, zato se jeklo ne raztaplja.
@@ -420,6 +456,8 @@ R | splošna plinska konstanta (v členu $IR$: upor celice) | | J/(mol\,K) | upo
 T | temperatura | | K
 p | tlak | | bar
 Q | reakcijski kvocient | | – | zapisan z aktivnostmi
+\gamma_\pm | srednji aktivnostni koeficient | | –
+c | množinska koncentracija | | mol/L
 K | konstanta ravnotežja | \log K = \frac{zE^\circ}{0{,}0592\,\mathrm{V}} | –
 U | napetost celice pri obratovanju | | V
 \eta_\text{a}, \eta_\text{k} | prenapetost na anodi in katodi | | V
