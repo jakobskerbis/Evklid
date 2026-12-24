@@ -14,25 +14,32 @@ export function lnGamma(x) {
   return LN_SQRT_2PI + (x + 0.5) * Math.log(t) - t + Math.log(a);
 }
 
-/** Regularizirana spodnja nepopolna funkcija gama P(a, x). */
-export function gammaP(a, x) {
-  if (x <= 0) return 0;
+/**
+ * Regularizirani nepopolni funkciji gama [P(a, x), Q(a, x)], Q = 1 − P. Vsaka se računa neposredno (vrsta za P,
+ * verižni ulomek za Q), zato je zelo majhen rep natančen (AUDIT-316: normalna pri z = 9 je 1,1·10⁻¹⁹, ne 0).
+ * Število členov raste s √a (Poissonova pri λ = 100 000, AUDIT-301; prej največ 500).
+ */
+function gammaPQ(a, x) {
+  if (x <= 0) return [0, 1];
+  const maxIt = 500 + Math.ceil(20 * Math.sqrt(Math.max(a, x)));
+  const pre = Math.exp(-x + a * Math.log(x) - lnGamma(a));
   if (x < a + 1) {
     let sum = 1 / a;
     let term = sum;
-    for (let n = 1; n < 500; n++) {
+    for (let n = 1; n < maxIt; n++) {
       term *= x / (a + n);
       sum += term;
       if (Math.abs(term) < Math.abs(sum) * 1e-15) break;
     }
-    return sum * Math.exp(-x + a * Math.log(x) - lnGamma(a));
+    const P = sum * pre;
+    return [P, 1 - P];
   }
   // verižni ulomek za Q
   let b = x + 1 - a;
   let c = 1e300;
   let d = 1 / b;
   let h = d;
-  for (let i = 1; i < 500; i++) {
+  for (let i = 1; i < maxIt; i++) {
     const an = -i * (i - a);
     b += 2;
     d = an * d + b;
@@ -44,8 +51,14 @@ export function gammaP(a, x) {
     h *= del;
     if (Math.abs(del - 1) < 1e-15) break;
   }
-  return 1 - Math.exp(-x + a * Math.log(x) - lnGamma(a)) * h;
+  const Q = pre * h;
+  return [1 - Q, Q];
 }
+
+/** Regularizirana spodnja nepopolna funkcija gama P(a, x). */
+export const gammaP = (a, x) => gammaPQ(a, x)[0];
+/** Regularizirana zgornja nepopolna funkcija gama Q(a, x) = 1 − P(a, x), natančna tudi blizu 0. */
+export const gammaQ = (a, x) => gammaPQ(a, x)[1];
 
 /** Regularizirana nepopolna funkcija beta I_x(a, b). */
 export function betaI(x, a, b) {
@@ -58,7 +71,7 @@ export function betaI(x, a, b) {
     if (Math.abs(d) < 1e-300) d = 1e-300;
     d = 1 / d;
     let h = d;
-    for (let m = 1; m < 500; m++) {
+    for (let m = 1; m < 500 + Math.ceil(20 * Math.sqrt(Math.max(a, b))); m++) {
       const m2 = 2 * m;
       let aa = (m * (b - m) * x) / ((a + m2 - 1) * (a + m2));
       d = 1 + aa * d;
@@ -82,11 +95,11 @@ export function betaI(x, a, b) {
   return x < (a + 1) / (a + b + 2) ? (bt * cf(x, a, b)) / a : 1 - (bt * cf(1 - x, b, a)) / b;
 }
 
-/** Φ(z): porazdelitvena funkcija standardne normalne porazdelitve. */
+/** Φ(z): porazdelitvena funkcija standardne normalne porazdelitve (levi rep neposredno, AUDIT-316). */
 export function phi(z) {
   if (!Number.isFinite(z)) return z > 0 ? 1 : 0;
-  const p = 0.5 * (1 + Math.sign(z) * gammaP(0.5, (z * z) / 2));
-  return p;
+  const rep = 0.5 * gammaQ(0.5, (z * z) / 2); // P(Z ≤ −|z|)
+  return z < 0 ? rep : 1 - rep;
 }
 
 /** Inverzna Φ (Wichura AS241, natančnost ~1e-16). */
@@ -123,6 +136,7 @@ export function normal(mu = 0, sigma = 1) {
     discrete: false,
     pdf: (x) => Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI)),
     cdf: (x) => phi((x - mu) / sigma),
+    sf: (x) => phi((mu - x) / sigma),
     inv: (p) => mu + sigma * phiInv(p),
     mean: mu,
     sd: sigma,
@@ -141,6 +155,7 @@ export function studentT(nu) {
     discrete: false,
     pdf: (t) => Math.exp(lc - ((nu + 1) / 2) * Math.log(1 + (t * t) / nu)),
     cdf,
+    sf: (t) => cdf(-t),
     inv: (p) => invert(cdf, p, -1e7, 1e7), // df = 1, 99,9 %: |t| ≈ 636
     mean: nu > 1 ? 0 : NaN,
     sd: nu > 2 ? Math.sqrt(nu / (nu - 2)) : NaN,
@@ -154,6 +169,7 @@ export function chi2(k) {
     discrete: false,
     pdf: (x) => (x <= 0 ? 0 : Math.exp((k / 2 - 1) * Math.log(x) - x / 2 - (k / 2) * Math.LN2 - lnGamma(k / 2))),
     cdf,
+    sf: (x) => (x <= 0 ? 1 : gammaQ(k / 2, x / 2)),
     inv: (p) => invert(cdf, p, 0, Math.max(100, k * 10)),
     mean: k,
     sd: Math.sqrt(2 * k),
@@ -172,7 +188,13 @@ export function fisherF(d1, d2) {
     discrete: false,
     pdf: (x) => (x <= 0 ? 0 : Math.exp(lc + (d1 / 2 - 1) * Math.log(x) - ((d1 + d2) / 2) * Math.log(d1 * x + d2))),
     cdf,
-    inv: (p) => invert(cdf, p, 0, Math.max(1e4, hi * 10)),
+    sf: (x) => (x <= 0 ? 1 : betaI(d2 / (d1 * x + d2), d2 / 2, d1 / 2)), // zgornji rep neposredno (F-test, AUDIT-301)
+    inv: (p) => {
+      // zgornja meja raste, dokler cdf ne preseže p: F(1, 1) pri 99,95 % je 1,6·10⁶ (prej meja 204 800, AUDIT-301)
+      let top = Math.max(1e4, hi * 10);
+      while (cdf(top) < p && top < 1e300) top *= 2;
+      return invert(cdf, p, 0, top);
+    },
     mean,
     sd: d2 > 4 ? Math.sqrt((2 * d2 * d2 * (d1 + d2 - 2)) / (d1 * (d2 - 2) ** 2 * (d2 - 4))) : NaN,
     // pri majhnih d2 je rep zelo dolg (F(1;1): 0,995-kvantil ≈ 16 000), zato os omejimo, da krivulja ni le špica pri 0
@@ -192,11 +214,18 @@ export function binomial(n, p) {
   return {
     discrete: true,
     pdf: pmf,
+    // oba repa neposredno: P(X ≤ 0) pri n = 60, p = 0,5 je 2⁻⁶⁰, ne 0 (AUDIT-301)
     cdf: (x) => {
       const k = Math.floor(x);
       if (k < 0) return 0;
       if (k >= n) return 1;
-      return 1 - betaI(p, k + 1, n - k);
+      return betaI(1 - p, n - k, k + 1);
+    },
+    sf: (x) => {
+      const k = Math.floor(x);
+      if (k < 0) return 1;
+      if (k >= n) return 0;
+      return betaI(p, k + 1, n - k);
     },
     mean: n * p,
     sd,
@@ -211,7 +240,11 @@ export function poisson(lambda) {
     pdf: pmf,
     cdf: (x) => {
       const k = Math.floor(x);
-      return k < 0 ? 0 : 1 - gammaP(k + 1, lambda);
+      return k < 0 ? 0 : gammaQ(k + 1, lambda);
+    },
+    sf: (x) => {
+      const k = Math.floor(x);
+      return k < 0 ? 1 : gammaP(k + 1, lambda);
     },
     mean: lambda,
     sd: Math.sqrt(lambda),
@@ -227,6 +260,10 @@ export function geometric(p) {
     cdf: (x) => {
       const k = Math.floor(x);
       return k < 1 ? 0 : p === 1 ? 1 : -Math.expm1(k * Math.log1p(-p));
+    },
+    sf: (x) => {
+      const k = Math.floor(x);
+      return k < 1 ? 1 : p === 1 ? 0 : Math.exp(k * Math.log1p(-p));
     },
     mean: 1 / p,
     sd: Math.sqrt(1 - p) / p,
@@ -250,6 +287,13 @@ export function hypergeometric(N, K, n) {
       for (let i = lo; i <= k; i++) s += pmf(i);
       return Math.min(1, s);
     },
+    // zgornji rep kot vsota mas: nemogoč dogodek (P(X ≥ 2) pri K = 1) je 0, ne 4·10⁻¹¹ (AUDIT-301)
+    sf: (x) => {
+      const k = Math.max(Math.floor(x), lo - 1);
+      let s = 0;
+      for (let i = hi; i > k; i--) s += pmf(i);
+      return Math.min(1, s);
+    },
     mean: n * q,
     sd: N > 1 ? Math.sqrt(n * q * (1 - q) * ((N - n) / (N - 1))) : 0,
     range: [lo, hi],
@@ -271,24 +315,32 @@ function invert(cdf, p, lo, hi) {
  * Pri diskretnih porazdelitvah so neenakosti strogo upoštevane (P(X < 3) = P(X ≤ 2)).
  */
 export function probability(d, kind, a, b) {
+  // zgornji rep neposredno (d.sf), ne kot 1 − cdf: zelo majhne verjetnosti niso 0 (AUDIT-301, AUDIT-316)
+  const F = (x) => d.cdf(x);
+  const S = (x) => (d.sf ? d.sf(x) : 1 - d.cdf(x));
+  // P(x < X ≤ y) iz repa, kjer ni odštevanja skoraj enakih števil
+  const med = (x, y) => (F(x) <= 0.5 ? F(y) - F(x) : S(x) - S(y));
   if (d.discrete) {
-    const F = (x) => d.cdf(x);
     switch (kind) {
       case "le": return F(a);
       case "lt": return F(Math.ceil(a) - 1);
-      case "ge": return 1 - F(Math.ceil(a) - 1);
-      case "gt": return 1 - F(Math.floor(a));
+      case "ge": return S(Math.ceil(a) - 1);
+      case "gt": return S(Math.floor(a));
       case "eq": return d.pdf(a);
-      case "between": return F(Math.floor(b)) - F(Math.ceil(a) - 1);
+      case "between": {
+        const lo = Math.ceil(a);
+        const hi = Math.floor(b);
+        return hi < lo ? 0 : hi === lo ? d.pdf(lo) : med(lo - 1, hi);
+      }
     }
   } else {
     switch (kind) {
       case "le":
-      case "lt": return d.cdf(a);
+      case "lt": return F(a);
       case "ge":
-      case "gt": return 1 - d.cdf(a);
+      case "gt": return S(a);
       case "eq": return 0;
-      case "between": return d.cdf(b) - d.cdf(a);
+      case "between": return med(a, b);
     }
   }
   return NaN;
