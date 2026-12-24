@@ -8,6 +8,7 @@ import { prep, splitSystem, satisfies, equalNumerically, bigLiteral, kombinatori
 import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, constQ, P, Q } from "./algebra.js";
 import { statusOf } from "./status.js";
 import { tocnoVPlavajoci, tocnoResi, imenovalecTocnoNic, mesaneVelikosti, negotovoBlizu, negotovaPotenca, stopinjeNeznanke } from "./natancnost.js";
+import { podizrazi, nedefiniranVmes, kriticneTocke, odprtRob } from "./definiranost.js";
 
 const fin = Number.isFinite;
 
@@ -246,7 +247,7 @@ function locena(g, a, b) {
   return a !== b && !fin(g((a + b) / 2));
 }
 
-function scanRoots(eqText, v, meja = 50) {
+function scanRoots(eqText, v, meja = 50, okoli = []) {
   let ast;
   try {
     ast = parse(prep(eqText));
@@ -257,6 +258,7 @@ function scanRoots(eqText, v, meja = 50) {
   const L = compile(ast.terms[0]);
   const R = compile(ast.terms[1]);
   const g = (x) => L({ [v]: x }) - R({ [v]: x });
+  const fs = podizrazi(ast);
   const tol = (x) => 1e-9 * Math.max(1, Math.abs(L({ [v]: x })), Math.abs(R({ [v]: x })));
   const xs = [];
   // gosta mreža s korakom 1/40 (pri širšem oknu periodičnih družin največ 80 000 točk)
@@ -266,12 +268,24 @@ function scanRoots(eqText, v, meja = 50) {
     const x = meja * Math.pow(1e6 / meja, i / 400);
     xs.push(x, -x);
   }
+  // Okolica navedenih rešitev (ponovni pregled ChatGPT 24. 12.): 1/(x − 0,123)² = 10⁶ ima ničli 0,122 in 0,124 v istem
+  // koraku mreže kot pol, zato je iskanje obe zgrešilo in »0,122« sam je dobil »Numerično«.
+  for (const x of okoli) if (fin(x)) for (let k = 1; k <= 15; k++) for (const m of [1, 2, 5]) xs.push(x - m * 10 ** -k * Math.max(1, Math.abs(x)), x + m * 10 ** -k * Math.max(1, Math.abs(x)));
   // Pol točno na mreži (1/(x − 1) = 1000 pri x = 1): ničla 1,001 leži v istem koraku kot pol in bi ostala skrita.
   // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁵
   // (1/x² = 10²⁰ ima ničli ±10⁻¹⁰ tik ob polu 0; MAT-04).
   xs.sort((a, b) => a - b);
   const fx = xs.map((t) => fin(g(t)));
-  const poli = xs.filter((t, i) => !fx[i] && fx[i - 1] !== false && fx[i + 1] !== false);
+  // Pol je lahko tudi več sosednjih nedefiniranih točk mreže tik skupaj (okolica navedene rešitve 0,49 doda 0,49 + 0,01 = 0,5
+  // ob točki mreže 0,5): štejemo jih kot en pol, sicer ničla 0,51 med polom in naslednjo točko ostane skrita
+  const poli = [];
+  for (let i = 0; i < xs.length; i++) {
+    if (fx[i]) continue;
+    let j = i;
+    while (j + 1 < xs.length && !fx[j + 1] && xs[j + 1] - xs[i] <= 1e-9 * Math.max(1, Math.abs(xs[i]))) j++;
+    if (fx[i - 1] !== false && fx[j + 1] !== false) poli.push((xs[i] + xs[j]) / 2);
+    i = j;
+  }
   for (const x of poli) for (let k = 2; k <= 15; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
   xs.sort((a, b) => a - b);
   const ys = xs.map(g);
@@ -286,6 +300,8 @@ function scanRoots(eqText, v, meja = 50) {
     });
   const add = (r, rob = false) => {
     if (hole(r)) return;
+    // podizraz tam ni definiran (exp(ln(x)) = 0 pri 0: exp(−∞) = 0 v plavajoči vejici) ali je prekoračil obseg: ni rešitev
+    if (nedefiniranVmes(fs, v, r)) return;
     // ničli na nasprotnih straneh pola (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰) sta dve, čeprav sta zelo blizu (MAT-04)
     if (fin(g(r)) && (Math.abs(g(r)) <= tol(r) || rob) && !roots.some((q) => Math.abs(q - r) < 1e-6 * Math.max(1, Math.abs(r)) && !locena(g, q, r))) roots.push(r);
   };
@@ -300,7 +316,8 @@ function scanRoots(eqText, v, meja = 50) {
         if (fin(g(m)) === fin(py)) lo = m;
         else hi = m;
       }
-      add(fin(py) ? lo : hi);
+      // rob, ki ni v območju (exp(ln(x)) = 0 pri 0), ni rešitev
+      if (!odprtRob(ast, v, fin(py) ? lo : hi)) add(fin(py) ? lo : hi);
       continue;
     }
     if (!fin(py) || !fin(y)) continue;
@@ -795,8 +812,13 @@ function check(problemText, ai) {
         return values(raw).map(() => raw);
       });
       const tocne = []; // rešitve, ki držijo le po točnem izračunu (plavajoča vejica jih ne vidi)
+      const fs = podizrazi(ast);
       for (let i = 0; i < sols.length; i++) {
-        if (satisfies(problemText, { [v]: sols[i] }) === true) continue;
+        if (satisfies(problemText, { [v]: sols[i] }) === true) {
+          // exp(ln(x)) = 0 z »0«: plavajoča vejica da exp(−∞) = 0, ln 0 pa ne obstaja; brez sodbe (ponovni pregled 24. 12.)
+          if (nedefiniranVmes(fs, v, sols[i])) return { verified: false, reason: "unknown", negotovo: true };
+          continue;
+        }
         if (tolOf(i) > 1e-12 && rootNear(ast, v, sols[i], tolOf(i))) continue;
         // točen racionalen izračun strani (SEM-132: 1/(x − 1) = 10¹² z 1 + 10⁻¹²): dokaz, kjer plavajoča vejica odpove
         if (surovi.length === sols.length && tocnoResi(ast, v, surovi[i]) === true) {
@@ -811,8 +833,13 @@ function check(problemText, ai) {
         // točki, med katerima je pol (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰; MAT-04)
         const polMed = (s, r) => razlika !== null && locena(razlika, s, r);
         const ista = (s, r, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001) && !(s * r < 0 && Math.min(Math.abs(s), Math.abs(r)) > 1e-200) && !polMed(s, r);
-        const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => ista(s, r, i)));
+        const najdene = scanRoots(problemText, v, 50, sols);
+        const missing = najdene.filter((r) => !sols.some((s, i) => ista(s, r, i)));
         if (missing.length) return { verified: false, reason: "missing", missing };
+        // Iskanje ni našlo niti navedene rešitve, ki drži: tam ničel ne loči, zato popolnosti ne vidimo (brez sodbe).
+        // Izjema je rešitev na robu območja (x·√(0,9 − 0,3x) = 0 pri 3): ob robu je L − D strm in iskanje je ne doseže.
+        const naRobu = (s) => razlika !== null && [-1, 1].some((m) => !fin(razlika(s + m * 1e-9 * Math.max(1, Math.abs(s)))));
+        if (sols.some((s, i) => !tocne.includes(i) && !naRobu(s) && !najdene.some((r) => ista(s, r, i)))) return { verified: false, reason: "unknown", negotovo: true };
       }
       // Rešitev, ki drži le po točnem izračunu, leži tam, kjer plavajoča vejica ne loči ničel (1/(x − 100)² = 10¹⁶ le s
       // 100 + 10⁻⁸: druga ničla 100 − 10⁻⁸ je iskanju skrita). Popolnosti ne vidimo: brez sodbe, ne »Preverjeno«.
@@ -1065,6 +1092,9 @@ function checkInequality(problemText, ai, v) {
   }
   // »≠« izloči posamezne točke (ničle, pole), ki jih mreža ne zadene: vzorčenje najde le napako, potrditi ne more
   if (ast.ops.some((op) => op === "!=" || op === "≠")) return { verified: false, reason: "parse" };
+  // Pol ali ln 0 znotraj navedene množice, ki ga mreža ne zadene (1/(x − 1)² > 0 z »R«; ponovni pregled 24. 12.): točka
+  // ni v območju, vzorčenje tega ne vidi. Brez sodbe; krajišče (»R\{1}«) je že preverjeno zgoraj.
+  if (kriticneTocke(ast, v, xs.slice().sort((a, b) => a - b)).some((z) => inSet(z) && !ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x))))) return { verified: false, reason: "unknown" };
   return tested ? { verified: true, evidence: { holds: true, how: "numeric", complete: "numeric" } } : { verified: false, reason: "parse" };
 }
 // »≠« (AUDIT-288): prej je padel v privzeto s === 0 in sodil ravno obratno
