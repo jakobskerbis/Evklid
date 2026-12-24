@@ -6,6 +6,7 @@ import { h, s, svgBox, select, segmented, button, toggle, slider, layout, label,
 import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, tex, en, rez } from "./lab.js";
 import { fotoPoskus } from "./foto.js";
 import { risiPlamensko, OKNA_PLAMENSKA } from "./foto-plamenska.js";
+import { risiEnergijo, posodobiEnergijo, OKNA_ENERGIJA } from "./foto-energija.js";
 import { gradienti, plastMehurckov, steklo, tekocina, mehurcki, stojalo, ura } from "./lab-elektrokemija.js";
 import {
   MarmorBench, MagnezijBench, TiosulfatBench, PeroksidBench, MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KONC_HCL, MG_TRAK, TIO, TIO_VOLUMNI, KATALIZATORJI, PEROKSID_V,
@@ -912,9 +913,24 @@ export function labEnergija(el, opts = {}) {
     if (B.w && B.T > 45) once("vroce", `Raztopina je vroča (${num(B.T, 0)}${nb}°C). Lončka ne drži v roki.`, "warn");
     draw();
   });
+  // Stanje za fotografski prikaz (foto-energija.js): vse iz modela in izbir uporabnika.
+  function stanjeFoto() {
+    const R = B.reak, trdna = TRDNE[proc], [oblika, g] = mgSel.get().split(":");
+    const snov = trdna ? { vrsta: proc, masa: +gSel.get(), ime: trdna.formula } : proc === "mg" ? { vrsta: oblika === "trak" ? "mgtrak" : "mg", masa: +g, ime: "Mg" } : null;
+    // snov, ki je še v kalorimetru (tudi če je izbrana že druga reakcija)
+    const vDnu = R?.tip === "trdna" ? { vrsta: R.snov, m: R.n * TRDNE[R.snov].M } : R?.tip === "mg" ? { vrsta: R.oblika === "trak" ? "mgtrak" : "mg", m: R.m } : null;
+    const mg = R?.tip === "mg" && R.m > 1e-5 && R.nH > 1e-6;
+    return {
+      posoda: B.posoda, pokrov: B.pokrov, termometer: B.termometer, odcitek: zadnji.text.replace(".", ","), Tstolpec: B.w ? (B.Tp2 ?? B.T) : 20, V: B.w ? B.w.m * 1000 : 0,
+      proc, dodano: faza === "druga", snov, vDnu, c: proc === "mg" ? 1 : +cSel.get(), mesaj: B.mesaj, mehurcki: mg ? (R.m > 0.1 ? 3 : R.m > 0.02 ? 2 : 1) : 0, ocala: B.ocala, hitrost: speed,
+    };
+  }
   function draw() {
+    const st = stanjeFoto();
+    if (foto.pripravljen && posodobiEnergijo(svg, st)) return;
     gD.replaceChildren();
     P.begin();
+    if (foto.risi((o, meta) => risiEnergijo(o, meta, st))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const cx = 110, w = B.w, sty = B.posoda === "stiropor";
     // lonček iz stiropora Ø 7,5 cm (zgoraj 8,5 cm), višina 9,5 cm, v čaši 400 mL; ali čaša 400 mL (Ø 7,6 × 11 cm)
@@ -1026,6 +1042,7 @@ export function labEnergija(el, opts = {}) {
     s("line", { x1: xs + 3, y1: yZ(T), x2: lx, y2: ym, class: "lab-tit-sight" }, gD);
     label(gD, lx + lw / 2, ly + lh + 10, "povečano: °C", "tick small");
   }
+  const foto = fotoPoskus("energija", svg, el, () => draw(), OKNA_ENERGIJA);
   syncP();
 }
 

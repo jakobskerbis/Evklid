@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Ten experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`), **on by default for everyone** (j, 2026-11-24:
+Eleven experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -96,6 +96,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_galvanski.py` | scene of `lab-galvanski` (own crocodile clip `sponka`, C² cable spline `zlepek` with a checked bend radius) |
 | `scripts/lab-foto/prizor_ph.py` | scene of `lab-ph` (one file per experiment from now on, registered in `PRIZORI` with one line; `paket.py` packs every `prizor_*.py`) |
 | `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
+| `scripts/lab-foto/prizor_energija.py` | scene of `lab-energija` (bench view and a vertical view into the calorimeter with one id value per grain) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
 | `scripts/lab-foto/optimiziraj.py` | PNG → `public/sim/foto/<poskus>/<layer>@{1,2,3}x.{webp,avif}` + trimmed `meta.json` (Pillow ≥ 11.3). Source PNGs never go into the repo |
@@ -108,6 +109,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
 | `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
 | `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
+| `public/sim/foto-energija.js` | `risiEnergijo`, `posodobiEnergijo` (reading and thermometer column only), `OKNA_ENERGIJA`, `najblizjaGladina`, `delezZrnc`, `srednjiSloj`, `kupcekSloj` for `lab-energija` |
 | `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
@@ -309,6 +311,21 @@ Drop colour: Beer–Lambert on the thickness layer of the drops (Lref = half the
 scatter a little); the tube does not get darker or yellower from saliva; the level does not fall when samples are taken (~0,05 mL each);
 the plate shows only the last sample, a real one would be refilled or rinsed; hot plate/water bath heating is not shown, the baths
 stay at their temperature. The thermometers and tubes look bent at the water line because of real refraction.
+
+`lab-energija` (window 400 × 300 at 1 unit/mm vertically, 1,022 horizontally, camera 12°; window »vrh« 132 × 132 at 1,45 units/mm, camera straight down into the
+calorimeter without its lid). Real dimensions: glass beaker 400 mL (Ø 79,6 × 110 mm, inner Ø 76 mm as `KALORIMETRI`), measuring cylinder
+100 mL (ISO 4788, ~250 mm high, inner Ø 27 mm), Mg ribbon 3 × 0,2 mm (0,3 g = 288 mm). Estimates: polystyrene cup Ø 76–88 × 95 mm in a low glass
+dish, weighing boat 74 × 52 × 8 mm, glass thermometer (1,6 mm/°C, the column shows above the polystyrene lid from 11 °C, the coldest
+run, 10 g NH₄NO₃, stays above that), hand-held digital thermometer, burette tip, grain sizes (NaOH pellet 0,15 g, NH₄NO₃ prill Ø 3,4 mm, CaCl₂ Ø 4 mm, Mg turnings) and bulk
+densities; a pile on the boat has the volume of its mass, a 27° slope and rests on the walls. From the model only: vessel, lid, thermometer,
+reading (display, or column and magnifier), level in the glass beaker (nearest of 25, 37, 50, 62, 75, 100 mL; 1 mL is 0,22 mm, so
+≤ 13 mL = 2,9 mm off), what is still on the boat, undissolved mass and bubble intensity. The solid at the bottom is rendered for 10 g (Mg 0,3 g) with an id
+layer; a threshold shows exactly the fraction of grains that is still undissolved, the ribbon shortens from its outer end. Camera straight down and
+orthographic: a flat surface does not shift the picture of the bottom. The column of the glass thermometer starts at the lid (polystyrene) or at the
+liquid level (glass); below the level it is refracted and only the rendered bulb is seen. Neighbouring layers overlap by 10 units and
+are cross-faded. Simplifications: grains disappear one by one instead of shrinking; no swirl, streaks or fog; the cylinder holds 50 mL (as in the procedure) and is
+empty after pouring; the level inside the polystyrene cup is seen only from above; the solution stays colourless; the bubbles are drawn.
+Samples: 96, denoised, 3×.
 
 ## Experiments
 

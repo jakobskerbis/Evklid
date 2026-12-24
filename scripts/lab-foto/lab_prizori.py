@@ -442,3 +442,4 @@ PRIZORI["prevodnost"] = __import__("prizor_prevodnost").prevodnost   # scripts/l
 PRIZORI["kovine"] = __import__("prizor_kovine").kovine   # scripts/lab-foto/prizor_kovine.py
 PRIZORI["galvanski"] = __import__("prizor_galvanski").galvanski   # scripts/lab-foto/prizor_galvanski.py
 PRIZORI["slina"] = __import__("prizor_slina").slina   # scripts/lab-foto/prizor_slina.py
+PRIZORI["energija"] = __import__("prizor_energija").energija   # scripts/lab-foto/prizor_energija.py

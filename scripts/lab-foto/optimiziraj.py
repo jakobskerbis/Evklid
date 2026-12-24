@@ -19,6 +19,7 @@ NUJNI = {
     "kovine": ["kovine", "k-bucka", "lupa"],
     "galvanski": ["galvanski", "debelina", "vm-2"],
     "slina": ["slina"],
+    "energija": ["energija", "vrh-stiropor"],
 }
 
 

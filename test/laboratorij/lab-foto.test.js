@@ -23,12 +23,14 @@ import { OKNA_GALVANSKI, elektrodaSloj, siceVrsta, vodnikiGalvanski, svetlostLed
 import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench, GalvanBench, BREME, SOLI, barvaRaztopine } from "../../public/sim/lab-model-elektrokemija.js";
 
 import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
+import { KALORIMETRI, KalorimeterBench } from "../../public/sim/lab-model-reakcije.js";
+import { OKNA_ENERGIJA, najblizjaGladina, delezZrnc, srednjiSloj, kupcekSloj } from "../../public/sim/foto-energija.js";
 import { OKNA_SLINA, VISINA_SLINA, PISAVA_SLINA, deleziSkroba, barvaKapljice, zapisCasa } from "../../public/sim/foto-slina.js";
 import { SlinaBench, EPRUVETE, JOD_STOPNJE } from "../../public/sim/lab-model-indikatorji.js";
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
 const FOTO = path.resolve("public/sim/foto");
 const meta = (p) => JSON.parse(fs.readFileSync(path.join(FOTO, p, "meta.json"), "utf8"));
-const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine", "galvanski", "slina"];
+const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine", "galvanski", "slina", "energija"];
 
 test("stikalo je privzeto vklopljeno (j, 2026-11-24) in prevedeno v vse jezike", () => {
   assert.equal(fotoIzbran(), true);
@@ -36,7 +38,7 @@ test("stikalo je privzeto vklopljeno (j, 2026-11-24) in prevedeno v vse jezike",
   assert.ok(SL["sim.lab.foto"]);
   for (const f of fs.readdirSync("public/i18n/ui")) assert.ok(JSON.parse(fs.readFileSync(`public/i18n/ui/${f}`, "utf8"))["sim.lab.foto"], `${f}: sim.lab.foto`);
   // motorji narišejo risbo, kadar risi() vrne false (rezerva brez povezave in pri »manj podatkov«)
-  for (const [f, klic] of [["lab-titracija.js", "risiTitracijo"], ["lab-indikatorji.js", "risiDokaz"], ["lab-fiz.js", "risiKrog"], ["lab-elektrika.js", "risiPrevodnost"], ["lab-indikatorji.js", "risiPh"], ["lab-indikatorji.js", "risiSlina"], ["lab-reakcije.js", "risiPlamensko"], ["lab-kem.js", "risiCo2"], ["lab-elektrokemija.js", "risiKovine"], ["lab-elektrokemija.js", "risiGalvanski"]]) {
+  for (const [f, klic] of [["lab-titracija.js", "risiTitracijo"], ["lab-indikatorji.js", "risiDokaz"], ["lab-fiz.js", "risiKrog"], ["lab-elektrika.js", "risiPrevodnost"], ["lab-indikatorji.js", "risiPh"], ["lab-indikatorji.js", "risiSlina"], ["lab-reakcije.js", "risiEnergijo"], ["lab-reakcije.js", "risiPlamensko"], ["lab-kem.js", "risiCo2"], ["lab-elektrokemija.js", "risiKovine"], ["lab-elektrokemija.js", "risiGalvanski"]]) {
     const src = fs.readFileSync(`public/sim/${f}`, "utf8");
     assert.match(src, new RegExp(`foto\\.risi\\(\\(o, meta\\) => ${klic}\\(`), f);
   }
@@ -661,6 +663,46 @@ test("slina: motnost, barva kapljic in čas samo iz modela", () => {
   assert.match(fs.readFileSync("scripts/lab-foto/prizor_slina.py", "utf8"), /vrtenina\(f"kaplja\{i\}", list\(reversed\(top\)\), steklo\("gladina", N_VODA\)/);
 });
 
+test("energija: posodi, termometer in valj v merilu; za vsako stanje obstaja sloj", () => {
+  const m = meta("energija"), S = m.sidra.energija, Q = m.sidra.vrh, ima = (n) => assert.ok(m.sloji[n], `manjka sloj ${n}`);
+  const blizu = (a, b, e, kaj) => assert.ok(Math.abs(a - b) <= e, `${kaj}: ${a} ≠ ${b}`);
+  // notranji premer čaše in lončka kot v modelu izgub toplote
+  blizu(m.casa.notranjiPremer, KALORIMETRI.casa.d * 1000, 0.5, "čaša 400 mL");
+  const [sp, zg] = m.stiropor.notranji;
+  assert.ok(sp < KALORIMETRI.stiropor.d * 1000 && KALORIMETRI.stiropor.d * 1000 < zg, "lonček: premer iz modela je med dnom in robom");
+  blizu(m.stiropor.stena / 1000, KALORIMETRI.stiropor.t, 0.0006, "stena lončka");
+  // 0 °C steklenega termometra je nad pokrovom obeh posod, 45 °C še v sliki
+  // najhladnejši poskus (10 g NH₄NO₃ v 100 mL): stolpec ostane nad pokrovom tudi ob najhladnejši vodi (−0,5 °C) in zamiku termometra (−0,3 °C)
+  const B = new KalorimeterBench({ idealno: true });
+  Object.assign(B, { ocala: true, termometer: "stekleni" });
+  B.nalij("voda", 0, 100); B.stresi("NH4NO3", 10);
+  let Tmin = 20;
+  for (let i = 0; i < 300; i++) { B.step(1); Tmin = Math.min(Tmin, B.w.T); }
+  assert.ok(Tmin > 11.5 && Tmin < 14, `najnižja temperatura ${Tmin}`);
+  assert.ok(S.termo0[1] - (Tmin - 0.8) * m.termometer.mmNaK < S.vrhStiropor, "stolpec nad pokrovom lončka");
+  assert.ok(S.termo0[1] - 60 * m.termometer.mmNaK > 0, "60 °C v sliki");
+  blizu(S.merilo50[1] - S.merilo50[0], 50 / Math.cos((m.merila.visinaKamere.energija * Math.PI) / 180), 0.01, "merilo 5 cm");
+  blizu(Q.polmer, (m.merila.vrh * sp) / 2, 0.01, "pogled od zgoraj v merilu");
+  assert.ok(OKNA_ENERGIJA.vrh[1] + OKNA_ENERGIJA.vrh[3] < OKNA_ENERGIJA.lupa[1], "okni se ne prekrivata");
+  for (const p of ["stiropor", "casa"]) {
+    for (const k of ["p", "o"]) for (const t of ["d", "s"]) ima(`en-${p}-${k}-${t}`);
+    ima(`vrh-${p}`); ima(`vrh-${p}-voda`);
+    for (const v of ["NaOH", "NH4NO3", "CaCl2", "mg", "mgtrak"]) { ima(`vrh-${p}-${v}`); ima(`vrh-id-${v}`); }
+  }
+  for (const V of m.casa.gladine.slice(1)) for (const t of ["d", "s"]) ima(`en-voda-${V}-${t}`);
+  for (const t of ["d", "s"]) ima(`en-senca-${t}`);
+  for (let V = 25; V <= 100; V++) assert.ok(Math.abs(najblizjaGladina(V, m.casa.gladine.slice(1)) - V) <= 13, `gladina ${V} mL`);
+  for (const [st, n] of [[{ proc: "nevtr" }, "valj-poln"], [{ proc: "ocetna", dodano: true }, "valj-prazen"], [{ proc: "titr" }, "bireta"], [{ proc: "NaOH", snov: {} }, "ladjica"]]) {
+    assert.equal(srednjiSloj(st), n);
+    for (const t of ["d", "s"]) ima(`en-${n}-${t}`);
+  }
+  for (const vrsta of ["NaOH", "NH4NO3", "CaCl2"]) for (const masa of m.mase) for (const t of "ds") ima(kupcekSloj({ vrsta, masa }, t));
+  for (const [vrsta, masa] of [["mg", 0.2], ["mg", 0.3], ["mgtrak", 0.3]]) for (const t of "ds") ima(kupcekSloj({ vrsta, masa }, t));
+  assert.equal(delezZrnc(5, 10), 0.5); assert.equal(delezZrnc(12, 10), 1); assert.equal(delezZrnc(-1e-9, 10), 0);
+  // zrnca predstavljajo maso: število × masa enega ≈ 10 g
+  assert.ok(m.zrnca.stevilo.NaOH > 60 && m.zrnca.stevilo.NH4NO3 > m.zrnca.stevilo.CaCl2);
+});
+
 test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotografije, vklop jo naloži znova", { timeout: 120000 }, async (t) => {
   let chromium;
   try { ({ chromium } = createRequire(import.meta.url)("playwright")); } catch { return t.skip("Playwright ni nameščen"); }
@@ -677,7 +719,7 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   t.after(async () => { await b.close(); srv.close(); });
   // sloj, ki manjka: pri plamenski ga stanje potrebuje takoj, pri kovinah je v osnovnem prikazu
-  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"], ["lab-slina", "slina-ploscica"]]) {
+  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"], ["lab-slina", "slina-ploscica"], ["lab-energija", "vrh-stiropor"]]) {
     const p = await b.newPage();
     await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
     await p.evaluate(async (e) => { const { mountSim } = await import("/sim/index.js"); await mountSim(e, document.getElementById("m"), {}); }, id);
