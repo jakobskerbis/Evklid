@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NMIKRO/mikrobna-rast.md
-sha256: 7e9fd28b813b52926b8d484da94632f6785d9dab501b4479b6ab1ca8a8ff91ac
+sha256: ba8372f4663654fd6f7a6ed9e8b73a8b280448304c5dc51c289c0ea762252f6d
 Model: število celic N(t) je pozitivna realna funkcija časa (kot v lekciji: »število raste zvezno«), časi so realna števila v minutah (razen kjer piše h), koncentracije
 v celicah na mL ali na g; enote so izpuščene. Eksponentna rast (`Rast`) je zakon modela: specifična hitrost rasti je ves čas enaka (N' = μN z istim μ) in N(g) = 2N(0); obrazec
 N = N₀·2^(t/g), generacijski čas iz dveh meritev in μ = ln 2/g so iz njega izpeljani. `Kultura` ima pred eksponentno fazo še lag fazo s stalnim številom celic. Štetje kolonij: vsaka
@@ -425,7 +425,7 @@ theorem primer2_razlika : (6.107 - 4.301 : ℝ) = 1.806 ∧ |lg (1.28 * 10 ^ 6) 
 
 /-- Primer 2, korak 3: izid iz zaokroženih vrednosti je 6, prav tako točno število generacij.
 trditev: UNI-ULFKKT-NMIKRO/mikrobna-rast#primer2-generacije
-besedilo: »Število generacij: $n = \dfrac{1{,}806}{0{,}301} = 6$.« -/
+besedilo: »Število generacij: $n = \dfrac{1{,}806}{0{,}301} \approx 6$.« -/
 theorem primer2_generacije : (1.806 / 0.301 : ℝ) = 6 ∧ (lg (1.28 * 10 ^ 6) - lg (2.0 * 10 ^ 4)) / lg 2 = 6 :=
   ⟨by norm_num, ((gen (by norm_num) (by norm_num)).1 (by norm_num)).symm⟩
 

@@ -112,7 +112,7 @@ $n = \dfrac{t}{g}$, $N = N_0 \cdot 2^n$
 
 **Rešitev:**
 
-1. Število generacij: $n = \dfrac{120\,\mathrm{min}}{20\,\mathrm{min}} \approx 6$.
+1. Število generacij: $n = \dfrac{120\,\mathrm{min}}{20\,\mathrm{min}} = 6$.
 2. Celice se v vsaki generaciji podvojijo: $2^6 = 64$.
 3. $N = 500 \cdot 64 = 32\,000$.
 4. Odgovor: po dveh urah je v kulturi $32\,000$ celic.
@@ -175,7 +175,7 @@ $n = \dfrac{\log N - \log N_0}{\log 2}$, $t = n \cdot g$
 
 **Rešitev:**
 
-1. Logaritma sta okrogla: $\log N - \log N_0 = 9 - 3 \approx 6$.
+1. Logaritma sta okrogla: $\log N - \log N_0 = 9 - 3 = 6$.
 2. Sam izračunaj število generacij in iz njega čas, nato preveri:
 
 :::premisli
