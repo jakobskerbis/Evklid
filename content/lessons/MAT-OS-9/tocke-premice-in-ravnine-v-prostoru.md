@@ -33,7 +33,7 @@ Na risbi kocke se daljici $BG$ in $CF$ križata v eni točki. Napovej: ali sta p
 Sekajoči. Obe sta diagonali stranske ploskve $BCGF$, torej ležita v isti ravnini in se sekata v njenem središču. Pri $DC$ in $BF$ pa je križanje na risbi le videz, ker ne ležita v isti ravnini.
 :::
 
-**Kako določimo ravnino.** Ravnino natanko določajo tri točke, ki ne ležijo na isti premici. Enako dobro jo določijo premica in točka zunaj nje, dve sekajoči premici ali dve vzporedni premici.
+**Kako določimo ravnino.** Ravnino natanko določajo tri točke, ki ne ležijo na isti premici. Enako dobro jo določijo premica in točka zunaj nje, dve sekajoči premici ali dve različni vzporedni premici.
 
 **Točka in premica, točka in ravnina.** Tu sta možni le dve legi: točka leži na premici (v ravnini) ali pa ne leži. Točka $E$ leži v ravnini $EFGH$, točka $A$ pa ne.
 
@@ -69,7 +69,7 @@ V kocki $ABCDEFGH$ določi medsebojno lego premic: $EH$ in $HG$, $EF$ in $DC$, $
 **Iščemo:** za vsak par: sekajoči, vzporedni ali mimobežni
 
 :::formula
-Skupna točka $\Rightarrow$ sekajoči. Brez skupne točke in v isti ravnini $\Rightarrow$ vzporedni. Brez skupne točke in ne v isti ravnini $\Rightarrow$ mimobežni.
+Natanko ena skupna točka $\Rightarrow$ sekajoči. Brez skupne točke in v isti ravnini $\Rightarrow$ vzporedni. Brez skupne točke in ne v isti ravnini $\Rightarrow$ mimobežni.
 :::
 
 **Rešitev:**
@@ -162,7 +162,7 @@ Rob $GF$: vzporeden je z $BC$, ki je pravokoten na $AB$ in na $BF$. Nožišče j
 ## Povzetek
 
 - Dve premici v prostoru: sekajoči (ena skupna točka), vzporedni (ista ravnina, brez skupne točke ali sovpadata), mimobežni (ne v isti ravnini, brez skupne točke).
-- Ravnino določajo: tri točke, ki niso na isti premici, premica in točka zunaj nje, dve sekajoči ali dve vzporedni premici.
+- Ravnino določajo: tri točke, ki niso na isti premici, premica in točka zunaj nje, dve sekajoči ali dve različni vzporedni premici.
 - Premica in ravnina: premica leži v ravnini, je z njo vzporedna ali jo prebada v prebodišču.
 - Dve ravnini: vzporedni ali se sekata v presečnici.
 - Premica je pravokotna na ravnino, če je pravokotna na dve različni premici ravnine skozi prebodišče.

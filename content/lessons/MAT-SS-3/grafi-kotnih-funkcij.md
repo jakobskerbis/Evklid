@@ -495,7 +495,7 @@ d) Ladja sme v pristanišče, kadar je globina vsaj $4\,\text{m}$. Med katerima 
 2. a) Amplituda je polovica razlike: $A = \frac{6{,}2 - 1{,}8}{2} = 2{,}2$.
 3. a) Ura 9.12 je $t = 9{,}2$, ker je $12\,\text{min} = 0{,}2\,\text{h}$. Od oseke do plime mine pol periode, $9{,}2 - 3 = 6{,}2$, zato je $T = 12{,}4\,\text{h}$ in $b = \frac{2\pi}{12{,}4} = \frac{\pi}{6{,}2} \approx 0{,}5067$.
 4. a) Sinusni val se začne na srednji črti, ko funkcija narašča. To je na sredini med oseko in plimo: $c = \frac{3 + 9{,}2}{2} = 6{,}1$. Prejšnji tak trenutek je eno periodo prej, pri negativnem času, zato je $c = 6{,}1$ najmanjši pozitivni premik. Model je $h(t) = 2{,}2\sin\left(\frac{\pi}{6{,}2}(t - 6{,}1)\right) + 4$.
-5. b) $h(14) = 2{,}2\sin\left(\frac{\pi}{6{,}2} \cdot 7{,}9\right) + 4$. Računalo mora biti v načinu RAD: argument je približno $4{,}00300$ in $\sin 4{,}00300 \approx -0{,}758758$.
+5. b) $h(14) = 2{,}2\sin\left(\frac{\pi}{6{,}2} \cdot 7{,}9\right) + 4$. Računalo mora biti v načinu RAD: argument je približno $4{,}002997$ in $\sin 4{,}002997 \approx -0{,}758758$.
 6. b) $h(14) \approx 2{,}2 \cdot (-0{,}758758) + 4 \approx 2{,}33073$, globina je približno $2{,}33\,\text{m}$.
 7. c) Oseke si sledijo na eno periodo: $3 + 12{,}4 = 15{,}4$, kar je ura 15.24. Tudi plime si sledijo na eno periodo: $9{,}2 + 12{,}4 = 21{,}6$, kar je ura 21.36.
 8. d) Globina je $4\,\text{m}$ na srednji črti. Funkcija gre skozi srednjo črto navzgor pri $t = c = 6{,}1$ (ura 6.06) in navzdol pol periode kasneje, pri $6{,}1 + 6{,}2 = 12{,}3$ (ura 12.18). Med tema trenutkoma je val nad srednjo črto (vmes je plima ob 9.12).

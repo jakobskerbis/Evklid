@@ -242,7 +242,7 @@ c) Na vodoravni razdalji $2\,\mathrm{m}$ od spodnjega konca je pod klančino nav
 1. a) Višina in vodoravna razdalja sta kateti, zato $\tan \alpha = \frac{0{,}45}{6} = 0{,}075$ in $\alpha \approx 4{,}29^\circ$.
 2. b) Klančina je hipotenuza: $d = \sqrt{6^2 + 0{,}45^2} = \sqrt{36{,}2025} \approx 6{,}02\,\mathrm{m}$.
 3. c) Steber, klančina in tla tvorijo trikotnik, podoben celemu (skupen kot $\alpha$, oba pravokotna). Koeficient podobnosti je $\frac{2}{6} = \frac{1}{3}$, zato je steber visok $\frac{0{,}45}{3} = 0{,}15\,\mathrm{m}$.
-4. Odgovor: naklonski kot je $4{,}29^\circ$, klančina je dolga $6{,}02\,\mathrm{m}$, steber je visok $0{,}15\,\mathrm{m}$.
+4. Odgovor: naklonski kot je približno $4{,}29^\circ$, klančina je dolga približno $6{,}02\,\mathrm{m}$, steber je visok $0{,}15\,\mathrm{m}$.
 
 **Točkovanje:** a) 1 točka za $\tan \alpha = 0{,}075$ in 1 točka za $4{,}29^\circ$; b) 1 točka za Pitagorov izrek z danimi podatki in 1 točka za $6{,}02\,\mathrm{m}$; c) 1 točka za sorazmerje ali $\tan \alpha \cdot 2$ in 1 točka za $0{,}15\,\mathrm{m}$.
 
