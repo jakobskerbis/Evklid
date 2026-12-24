@@ -1,7 +1,9 @@
 // Izpitne naloge iz kemije (angleško) za JEE, NEET, gaokao in CBSE: mol, stehiometrija,
 // raztopine, plini, pH, termokemija, ravnotežje, kinetika, elektrokemija, zgradba atoma.
 // Dvojezično (angleško / hindijsko): const L = bi(lang); H(…) = besedilo samo v hindijski nalogi.
-import { en, num, numM, dq, bi, roundToL, task } from "./exam-util.js";
+import { en, num, numM, dq, bi, roundToL, task, tocneDecimalke } from "./exam-util.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
+import { decimalke } from "./matura-util.js";
 import { roundHalfUp } from "../check.js";
 
 const T = (slug) => `KEM-EXB/${slug}`;
@@ -39,7 +41,7 @@ export const EXAM_KEM = [
           const n = r.pick([0.1, 0.2, 0.25, 0.5, 1.5, 2, 3, 4]);
           return task({
             text: L(`What is the mass of ${en(n)} mol of ${name} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol), in grams?`, `${hn} ($\\mathrm{${f}}$, $M = ${en(M)}$ g/mol) के ${en(n)} mol का द्रव्यमान ग्राम में कितना है?`),
-            answer: numM(Math.round(n * M * 1e6) / 1e6, 2, [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
+            answer: numM(Math.round(n * M * 1e6) / 1e6, tocneDecimalke(n * M, 2), [[M / n, L("Multiply the amount by the molar mass, do not divide.", "मात्रा को मोलर द्रव्यमान से गुणा कीजिए, भाग नहीं।")], [n / M, L("Mass = amount × molar mass.", "द्रव्यमान = मात्रा × मोलर द्रव्यमान।")]]),
             data: { given: [dq("n", n, "mol"), dq("M", M, "g/mol")], find: ["m"] },
             hint: L("Molar mass tells you the mass of one mole.", "मोलर द्रव्यमान एक मोल का द्रव्यमान बताता है।"),
             formula: "m = n M",
@@ -123,14 +125,14 @@ export const EXAM_KEM = [
       }
       if (v === 1) {
         const m = r.pick([10, 20, 40, 50, 80, 100]);
-        const mEl = (m * x * M1) / Mox;
+        const mEl = (m * x * M1) / Mox, del = en((x * M1) / Mox, mestaZa((x * M1) / Mox, 4, (y) => m * y, 2));
         return task({
           text: L(`What mass of ${el} can be obtained from ${m} g of pure $\\mathrm{${el}${sub(x)}O${sub(y)}}$? `, `${m} g शुद्ध $\\mathrm{${el}${sub(x)}O${sub(y)}}$ से ${el} का कितना द्रव्यमान प्राप्त किया जा सकता है? `) + Mnote + roundToL(2, lang),
           answer: numM(mEl, 2, [[(m * M1) / Mox, L(`One formula unit contains ${x} metal atoms.`, `एक सूत्र इकाई में धातु के ${x} परमाणु होते हैं।`)], [m - mEl, L("That is the mass of oxygen.", "यह ऑक्सीजन का द्रव्यमान है।")]]),
           data: { given: [dq("m", m, "g"), dq("M(\\mathrm{" + el + "})", M1, "g/mol"), dq("M(\\mathrm{O})", 16, "g/mol")], find: ["m(\\mathrm{" + el + "})"] },
           hint: L("Find the mass fraction of the metal in the oxide, then multiply by the mass of oxide.", "ऑक्साइड में धातु का द्रव्यमान अंश ज्ञात कीजिए, फिर उसे ऑक्साइड के द्रव्यमान से गुणा कीजिए।"),
           formula: L("m(\\text{el}) = m \\cdot \\dfrac{x M(\\text{el})}{M(\\text{oxide})}", "m(\\text{धातु}) = m \\cdot \\dfrac{x M(\\text{धातु})}{M(\\text{ऑक्साइड})}"),
-          solution: `${H("मोलर द्रव्यमान: ")}$M = ${en(Mox)}\\ \\text{g/mol}$\n${L("Mass fraction", "द्रव्यमान अंश")}: $\\dfrac{${en(x * M1)}}{${en(Mox)}} \\approx ${en((x * M1) / Mox, 4)}$\n$m = ${m} \\cdot ${en((x * M1) / Mox, 4)} \\approx ${en(mEl, 2)}\\ \\text{g}$`,
+          solution: `${H("मोलर द्रव्यमान: ")}$M = ${en(Mox)}\\ \\text{g/mol}$\n${L("Mass fraction", "द्रव्यमान अंश")}: $\\dfrac{${en(x * M1)}}{${en(Mox)}} \\approx ${del}$\n$m = ${m} \\cdot ${del} \\approx ${en(mEl, 2)}\\ \\text{g}$`,
         });
       }
       // obratno: iz deleža kovine v oksidu MO določi molsko maso kovine
@@ -187,13 +189,14 @@ export const EXAM_KEM = [
       if (level === 2) {
         const mA = r.pick([2, 4, 8, 10, 16, 20, 25, 32, 50, 100]);
         const mB = (mA / A[2]) * ratio * B[2];
+        const k = 4 + dodatnaMesta((e) => [roundHalfUp((mA / A[2]) * ratio, 4 + e) * B[2], roundHalfUp(mA / A[2], 4 + e) * ratio * B[2]], mB, 2);
         return task({
           text: L(`In the reaction $\\mathrm{${eq}}$, what mass of $\\mathrm{${B[0]}}$ corresponds to ${mA} g of $\\mathrm{${A[0]}}$, in grams? `, `अभिक्रिया $\\mathrm{${eq}}$ में ${mA} g $\\mathrm{${A[0]}}$ के संगत $\\mathrm{${B[0]}}$ का द्रव्यमान ग्राम में कितना है? `) + Ms + roundToL(2, lang),
           answer: numM(mB, 2, [[(mA / A[2]) * B[2], L("Use the mole ratio from the coefficients.", "गुणांकों से प्राप्त मोल अनुपात का प्रयोग कीजिए।")], [mA * ratio, L("Convert grams to moles first; masses do not follow the coefficients.", "पहले ग्राम को मोल में बदलिए; द्रव्यमान गुणांकों के अनुपात में नहीं होते।")], [(mA / A[2]) * (A[1] / B[1]) * B[2], inv]]),
           data: { given: [dq(`m(\\mathrm{${A[0]}})`, mA, "g"), dq(`M(\\mathrm{${A[0]}})`, A[2], "g/mol"), dq(`M(\\mathrm{${B[0]}})`, B[2], "g/mol")], find: [`m(\\mathrm{${B[0]}})`] },
           hint: L("grams of A → moles of A → (mole ratio) → moles of B → grams of B.", "A के ग्राम → A के मोल → (मोल अनुपात) → B के मोल → B के ग्राम।"),
           formula: ["n = \\dfrac{m}{M}", `n(\\mathrm{${B[0]}}) = \\dfrac{${B[1]}}{${A[1]}}\\, n(\\mathrm{${A[0]}})`],
-          solution: `${H("मोल: ")}$n(\\mathrm{${A[0]}}) = ${mA}/${en(A[2])} \\approx ${en(mA / A[2], 4)}\\ \\text{mol}$\n${H("मोल अनुपात से: ")}$n(\\mathrm{${B[0]}}) = ${en(mA / A[2], 4)} \\cdot \\tfrac{${B[1]}}{${A[1]}} \\approx ${en((mA / A[2]) * ratio, 4)}\\ \\text{mol}$\n${H("द्रव्यमान: ")}$m = ${en((mA / A[2]) * ratio, 4)} \\cdot ${en(B[2])} \\approx ${en(mB, 2)}\\ \\text{g}$`,
+          solution: `${H("मोल: ")}$n(\\mathrm{${A[0]}}) = ${mA}/${en(A[2])} \\approx ${en(mA / A[2], k)}\\ \\text{mol}$\n${H("मोल अनुपात से: ")}$n(\\mathrm{${B[0]}}) = ${en(mA / A[2], k)} \\cdot \\tfrac{${B[1]}}{${A[1]}} \\approx ${en((mA / A[2]) * ratio, k)}\\ \\text{mol}$\n${H("द्रव्यमान: ")}$m = ${en((mA / A[2]) * ratio, k)} \\cdot ${en(B[2])} \\approx ${en(mB, 2)}\\ \\text{g}$`,
         });
       }
       const v = r.int(0, 2);
@@ -227,7 +230,7 @@ export const EXAM_KEM = [
           data: { given: [dq(`m(\\mathrm{${A[0]}})`, mA, "g"), dq(`m(\\mathrm{${B[0]}})`, act, "g"), dq(`M(\\mathrm{${A[0]}})`, A[2], "g/mol"), dq(`M(\\mathrm{${B[0]}})`, B[2], "g/mol")], find: ["\\eta"] },
           hint: L("Find the theoretical mass of the product, then compare the actual mass with it.", "उत्पाद का सैद्धांतिक द्रव्यमान ज्ञात कीजिए, फिर वास्तविक द्रव्यमान की उससे तुलना कीजिए।"),
           formula: "\\eta = \\dfrac{m_{actual}}{m_{theoretical}} \\cdot 100\\%",
-          solution: `${H("मोल: ")}$n(\\mathrm{${A[0]}}) = ${mA}/${en(A[2])} \\approx ${en(mA / A[2], 4)}\\ \\text{mol}$\n${L("Theoretical", "सैद्धांतिक")}: $m(\\mathrm{${B[0]}}) = ${en(mA / A[2], 4)} \\cdot \\tfrac{${B[1]}}{${A[1]}} \\cdot ${en(B[2])} \\approx ${en(theo, 2)}\\ \\text{g}$\n${H("प्रतिशत लब्धि: ")}$\\eta = ${en(act)}/${en(theo, 2)} \\cdot 100\\% \\approx ${en(pc, 1)}\\%$`,
+          solution: `${H("मोल: ")}$n(\\mathrm{${A[0]}}) = ${mA}/${en(A[2])} \\approx ${en(mA / A[2], 4)}\\ \\text{mol}$\n${L("Theoretical", "सैद्धांतिक")}: $m(\\mathrm{${B[0]}}) = ${en(mA / A[2], 4)} \\cdot \\tfrac{${B[1]}}{${A[1]}} \\cdot ${en(B[2])} \\approx ${en(theo, 2)}\\ \\text{g}$\n${H("प्रतिशत लब्धि: ")}$\\eta = ${en(act)}/\\left(\\tfrac{${mA}}{${en(A[2])}} \\cdot \\tfrac{${B[1]}}{${A[1]}} \\cdot ${en(B[2])}\\right) \\cdot 100\\% \\approx ${en(pc, 1)}\\%$`,
         });
       }
       const m = r.pick([10, 20, 25, 50]), p = r.pick([60, 75, 80, 90, 95]);
@@ -251,13 +254,13 @@ export const EXAM_KEM = [
       const [f, name, M, hn] = r.pick(COMPOUNDS.filter((c) => ["NaCl", "NaOH", "C_6H_{12}O_6", "KMnO_4"].includes(c[0])));
       if (level === 1) {
         const m = r.pick([4, 10, 20, 29.25, 36, 90]), V = r.pick([0.25, 0.5, 1, 2]);
-        const c = m / M / V;
+        const c = m / M / V, dn = mestaZa(m / M, 4, (x) => x / V, 3);
         return task({
           text: L(`${m} g of ${name} ($M = ${M}$ g/mol) is dissolved to make ${V * 1000} mL of solution. What is the molarity, in mol/L?`, `${m} g ${hn} ($M = ${M}$ g/mol) को घोलकर ${V * 1000} mL विलयन बनाया जाता है। विलयन की मोलरता mol/L में कितनी है?`) + roundToL(3, lang),
           answer: num(c, 3),
           hint: L("$c = \\dfrac{n}{V} = \\dfrac{m}{MV}$.", "मोलरता $c = \\dfrac{n}{V} = \\dfrac{m}{MV}$।"),
           formula: "c = \\dfrac{m}{M V}",
-          solution: `${H("विलेय के मोल: ")}$n = ${m}/${M} \\approx ${en(m / M, 4)}\\ \\text{mol}$\n${H("मोलरता: ")}$c = ${en(m / M, 4)}/${V} \\approx ${en(c, 3)}\\ \\text{mol/L}$`,
+          solution: `${H("विलेय के मोल: ")}$n = ${m}/${M} \\approx ${en(m / M, dn)}\\ \\text{mol}$\n${H("मोलरता: ")}$c = ${en(m / M, dn)}/${V} \\approx ${en(c, 3)}\\ \\text{mol/L}$`,
         });
       }
       if (level === 2) {
@@ -389,26 +392,26 @@ export const EXAM_KEM = [
       if (v === 1) {
         const [g1, M1, g2, M2] = r.pick([["He", 4, "Ne", 20], ["N_2", 28, "O_2", 32], ["H_2", 2, "N_2", 28], ["CH_4", 16, "O_2", 32]]);
         const m1 = r.pick([2, 4, 8, 16]), m2 = r.pick([8, 16, 32, 40]), P = r.pick([1, 2, 3, 5]);
-        const n1 = m1 / M1, n2 = m2 / M2, p1 = (P * n1) / (n1 + n2);
+        const n1 = m1 / M1, n2 = m2 / M2, p1 = (P * n1) / (n1 + n2), x1 = en(p1 / P, mestaZa(p1 / P, 4, (x) => x * P, 2));
         return task({
           text: L(`A mixture contains ${m1} g of $\\mathrm{${g1}}$ ($M = ${M1}$ g/mol) and ${m2} g of $\\mathrm{${g2}}$ ($M = ${M2}$ g/mol) at a total pressure of ${P} atm. What is the partial pressure of $\\mathrm{${g1}}$, in atm?`, `एक गैस मिश्रण में ${m1} g $\\mathrm{${g1}}$ ($M = ${M1}$ g/mol) और ${m2} g $\\mathrm{${g2}}$ ($M = ${M2}$ g/mol) हैं; कुल दाब ${P} atm है। $\\mathrm{${g1}}$ का आंशिक दाब atm में कितना है?`) + roundToL(2, lang),
           answer: numM(p1, 2, [[(P * m1) / (m1 + m2), L("Partial pressure depends on the mole fraction, not the mass fraction.", "आंशिक दाब मोल अंश पर निर्भर करता है, द्रव्यमान अंश पर नहीं।")], [P - p1, L(`That is the partial pressure of $\\mathrm{${g2}}$.`, `यह $\\mathrm{${g2}}$ का आंशिक दाब है।`)]]),
           data: { given: [dq(`m(\\mathrm{${g1}})`, m1, "g"), dq(`m(\\mathrm{${g2}})`, m2, "g"), dq("p", P, "atm")], find: [`p(\\mathrm{${g1}})`] },
           hint: L("Convert both masses to moles, find the mole fraction, then use Dalton's law.", "दोनों द्रव्यमानों को मोल में बदलिए, मोल अंश ज्ञात कीजिए, फिर डाल्टन के आंशिक दाब नियम का प्रयोग कीजिए।"),
           formula: ["x_1 = \\dfrac{n_1}{n_1 + n_2}", "p_1 = x_1 p"],
-          solution: `${H("मोल: ")}$n_1 = ${m1}/${M1} = ${en(n1, 4)}$ mol, $n_2 = ${m2}/${M2} = ${en(n2, 4)}$ mol\n${H("मोल अंश: ")}$x_1 = \\dfrac{${en(n1, 4)}}{${en(n1 + n2, 4)}} \\approx ${en(n1 / (n1 + n2), 4)}$\n${H("आंशिक दाब: ")}$p_1 = ${en(n1 / (n1 + n2), 4)} \\cdot ${P} \\approx ${en(p1, 2)}\\ \\text{atm}$`,
+          solution: `${H("मोल: ")}$n_1 = ${m1}/${M1} = ${en(n1, 4)}$ mol, $n_2 = ${m2}/${M2} = ${en(n2, 4)}$ mol\n${H("मोल अंश: ")}$x_1 = \\dfrac{${m1}/${M1}}{${m1}/${M1} + ${m2}/${M2}} \\approx ${x1}$\n${H("आंशिक दाब: ")}$p_1 = ${x1} \\cdot ${P} \\approx ${en(p1, 2)}\\ \\text{atm}$`,
         });
       }
       const [g, M] = r.pick([["O_2", 32], ["N_2", 28], ["CO_2", 44], ["CH_4", 16], ["NH_3", 17]]);
       const m = r.pick([4, 8, 11, 16, 22, 32]), tC = r.pick([25, 27, 37, 100]), p = r.pick([1, 2, 0.5]);
-      const V = ((m / M) * R * (tC + 273)) / p;
+      const V = ((m / M) * R * (tC + 273)) / p, dn = mestaZa(m / M, 4, (x) => (x * R * (tC + 273)) / p, 2);
       return task({
         text: L(`What volume does ${m} g of $\\mathrm{${g}}$ ($M = ${M}$ g/mol) occupy at ${tC} °C and ${en(p)} atm, in liters?`, `${tC} °C और ${en(p)} atm पर ${m} g $\\mathrm{${g}}$ ($M = ${M}$ g/mol) का आयतन लीटर में कितना है?`) + useR(L) + roundToL(2, lang),
         answer: numM(V, 2, [[(m * R * (tC + 273)) / p, L("Convert the mass to moles first.", "पहले द्रव्यमान को मोल में बदलिए।")], [((m / M) * R * tC) / p, L("Use the absolute temperature in kelvin.", "केल्विन में परम ताप लीजिए।")]]),
         data: { given: [dq("m", m, "g"), dq("M", M, "g/mol"), `t = ${tC}\\ ^\\circ\\mathrm{C}`, dq("p", p, "atm"), dq("R", 0.0821, "L\\,atm/(mol\\,K)")], find: ["V"] },
         hint: L("Find moles, convert the temperature to kelvin, then use $pV = nRT$.", "मोल ज्ञात कीजिए, ताप को केल्विन में बदलिए, फिर $pV = nRT$ का प्रयोग कीजिए।"),
         formula: ["n = \\dfrac{m}{M}", "pV = nRT"],
-        solution: `${H("मोल: ")}$n = ${m}/${M} \\approx ${en(m / M, 4)}\\ \\text{mol}$\n${H("परम ताप: ")}$T = ${tC + 273}\\ \\text{K}$\n${H("आयतन: ")}$V = \\dfrac{${en(m / M, 4)} \\cdot 0.0821 \\cdot ${tC + 273}}{${en(p)}} \\approx ${en(V, 2)}\\ \\text{L}$`,
+        solution: `${H("मोल: ")}$n = ${m}/${M} \\approx ${en(m / M, dn)}\\ \\text{mol}$\n${H("परम ताप: ")}$T = ${tC + 273}\\ \\text{K}$\n${H("आयतन: ")}$V = \\dfrac{${en(m / M, dn)} \\cdot 0.0821 \\cdot ${tC + 273}}{${en(p)}} \\approx ${en(V, 2)}\\ \\text{L}$`,
       });
     },
   },
@@ -529,14 +532,14 @@ export const EXAM_KEM = [
         const na = ca * Va, nb = cb * Vb;
         if (Math.abs(na - nb) < 1e-9) return null;
         const ex = Math.abs(na - nb) / (Va + Vb);
-        const pH = na > nb ? -lg(ex) : 14 + lg(ex);
+        const pH = na > nb ? -lg(ex) : 14 + lg(ex), dc = mestaZa(ex, 5, (x) => (na > nb ? -lg(x) : 14 + lg(x)), 2);
         return task({
           text: L(`${Va} mL of ${en(ca)} mol/L HCl is mixed with ${Vb} mL of ${en(cb)} mol/L NaOH. What is the pH of the mixture at 25 °C?`, `${en(ca)} mol/L HCl के ${Va} mL को ${en(cb)} mol/L NaOH के ${Vb} mL के साथ मिलाया जाता है। 25 °C पर मिश्रण का pH कितना है?`) + roundToL(2, lang),
           answer: numM(pH, 2, [[na > nb ? -lg(Math.abs(na - nb) / Va) : 14 + lg(Math.abs(na - nb) / Vb), L("Divide the excess by the TOTAL volume of the mixture.", "आधिक्य को मिश्रण के कुल आयतन से भाग दीजिए।")], [na > nb ? 14 + lg(ex) : -lg(ex), na > nb ? L("The acid is in excess, so the solution is acidic.", "अम्ल आधिक्य में है, अतः विलयन अम्लीय है।") : L("The base is in excess, so the solution is basic.", "क्षारक आधिक्य में है, अतः विलयन क्षारीय है।")]]),
           data: { given: [dq("V_a", Va, "mL"), `c_a = ${en(ca)}\\ \\mathrm{mol/L}`, dq("V_b", Vb, "mL"), `c_b = ${en(cb)}\\ \\mathrm{mol/L}`], find: ["\\mathrm{pH}"] },
           hint: L("Find the moles of $\\mathrm{H^+}$ and $\\mathrm{OH^-}$; they neutralise each other. Divide the excess by the total volume.", "$\\mathrm{H^+}$ और $\\mathrm{OH^-}$ के मोल ज्ञात कीजिए; ये एक-दूसरे को उदासीन करते हैं। आधिक्य को कुल आयतन से भाग दीजिए।"),
           formula: ["n = cV", "\\mathrm{pH} = -\\log[\\mathrm{H^+}]"],
-          solution: `$n(\\mathrm{H^+}) = ${en(ca)} \\cdot ${Va} = ${en(na)}\\ \\text{mmol}$, $n(\\mathrm{OH^-}) = ${en(cb)} \\cdot ${Vb} = ${en(nb)}\\ \\text{mmol}$\n${L("Excess", "आधिक्य")} ${na > nb ? "$\\mathrm{H^+}$" : "$\\mathrm{OH^-}$"}: $${en(Math.abs(na - nb))}$ mmol ${L("in", "कुल")} ${Va + Vb} mL${L("", " में")}, $c = ${en(ex, 5)}$ mol/L\n${na > nb ? `$\\mathrm{pH} = -\\log ${en(ex, 5)} \\approx ${en(pH, 2)}$` : `$\\mathrm{pOH} = -\\log ${en(ex, 5)} \\approx ${en(-lg(ex), 2)}$, $\\mathrm{pH} \\approx ${en(pH, 2)}$`}`,
+          solution: `$n(\\mathrm{H^+}) = ${en(ca)} \\cdot ${Va} = ${en(na)}\\ \\text{mmol}$, $n(\\mathrm{OH^-}) = ${en(cb)} \\cdot ${Vb} = ${en(nb)}\\ \\text{mmol}$\n${L("Excess", "आधिक्य")} ${na > nb ? "$\\mathrm{H^+}$" : "$\\mathrm{OH^-}$"}: $${en(Math.abs(na - nb))}$ mmol ${L("in", "कुल")} ${Va + Vb} mL${L("", " में")}, $c = ${en(ex, dc)}$ mol/L\n${na > nb ? `$\\mathrm{pH} = -\\log ${en(ex, dc)} \\approx ${en(pH, 2)}$` : `$\\mathrm{pOH} = -\\log ${en(ex, dc)} \\approx ${en(-lg(ex), 2)}$, $\\mathrm{pH} \\approx ${en(pH, 2)}$`}`,
         });
       }
       const pKa = r.pick([4.76, 3.75, 4.2, 9.25, 7.2]), cA = r.pick([0.1, 0.2, 0.05]), cB = r.pick([0.05, 0.1, 0.2, 0.3]);
@@ -759,14 +762,14 @@ export const EXAM_KEM = [
         const v = r.int(0, 2);
         if (v === 0) {
           const k = r.pick([0.01, 0.02, 0.05, 0.1]), t = r.pick([10, 20, 30, 50, 60]), c0 = r.pick([0.5, 1, 2]);
-          const c = c0 * Math.exp(-k * t);
+          const c = c0 * Math.exp(-k * t), del = en(c / c0, mestaZa(c / c0, 4, (x) => c0 * x, 3));
           return task({
             text: L(`A first-order reaction has $k = ${en(k)}\\ \\text{s}^{-1}$. Starting at ${en(c0)} mol/L, what is the concentration after ${t} s, in mol/L?`, `एक प्रथम कोटि अभिक्रिया के लिए $k = ${en(k)}\\ \\text{s}^{-1}$ है। प्रारंभिक सांद्रता ${en(c0)} mol/L हो, तो ${t} s बाद सांद्रता mol/L में कितनी होगी?`) + roundToL(3, lang),
             answer: numM(c, 3, [[c0 * (1 - k * t), L("First-order decay is exponential, not linear.", "प्रथम कोटि में सांद्रता चरघातांकी रूप से घटती है, रैखिक रूप से नहीं।")], [c0 * Math.exp(-k / t), L("The exponent is $-kt$.", "घातांक $-kt$ है।")]]),
             data: { given: [`k = ${en(k)}\\ \\mathrm{s^{-1}}`, `c_0 = ${en(c0)}\\ \\mathrm{mol/L}`, dq("t", t, "s")], find: ["c"] },
             hint: L("Use the integrated first-order rate law.", "प्रथम कोटि के समाकलित वेग नियम का प्रयोग कीजिए।"),
             formula: "c = c_0 e^{-kt}",
-            solution: `$kt = ${en(k)} \\cdot ${t} = ${en(k * t)}$\n$e^{-${en(k * t)}} \\approx ${en(Math.exp(-k * t), 4)}$\n${H("सांद्रता: ")}$c = ${en(c0)} \\cdot ${en(Math.exp(-k * t), 4)} \\approx ${en(c, 3)}\\ \\text{mol/L}$`,
+            solution: `$kt = ${en(k)} \\cdot ${t} = ${en(k * t)}$\n$e^{-${en(k * t)}} \\approx ${del}$\n${H("सांद्रता: ")}$c = ${en(c0)} \\cdot ${del} \\approx ${en(c, 3)}\\ \\text{mol/L}$`,
           });
         }
         if (v === 1) {
@@ -782,39 +785,42 @@ export const EXAM_KEM = [
           });
         }
         const th = r.pick([10, 20, 30, 40, 60]), pct = r.pick([10, 20, 25, 40, 60, 75, 90]);
-        const k = Math.LN2 / th, t = Math.log(100 / pct) / k;
+        const k = Math.LN2 / th, t = Math.log(100 / pct) / k, ln = Math.log(100 / pct);
+        const e = dodatnaMesta((e) => roundHalfUp(ln, 4 + e) / roundHalfUp(k, 5 + e), t, 1);
         return task({
           text: L(`A first-order reaction has a half-life of ${th} min. How long does it take until only ${pct}% of the reactant remains, in minutes?`, `एक प्रथम कोटि अभिक्रिया की अर्धायु ${th} min है। अभिकर्मक का केवल ${pct}% शेष रहने में कितने मिनट लगेंगे?`) + roundToL(1, lang),
           answer: numM(t, 1, [[Math.log(100 / (100 - pct)) / k, L(`That is the time until ${pct}% has reacted.`, `यह ${pct}% अभिकर्मक के अभिक्रिया कर लेने तक का समय है।`)], [th * (100 - pct) / 50, L("First-order decay is exponential: use logarithms.", "प्रथम कोटि में क्षय चरघातांकी होता है: लघुगणक का प्रयोग कीजिए।")]]),
           data: { given: [dq("t_{1/2}", th, "min"), `c/c_0 = ${pct}\\%`], find: ["t"] },
           hint: L("Find $k$ from the half-life, then use $\\ln(c_0/c) = kt$.", "अर्धायु से $k$ ज्ञात कीजिए, फिर $\\ln(c_0/c) = kt$ का प्रयोग कीजिए।"),
           formula: ["k = \\dfrac{\\ln 2}{t_{1/2}}", "t = \\dfrac{1}{k}\\ln\\dfrac{c_0}{c}"],
-          solution: `${H("वेग स्थिरांक: ")}$k = 0.693/${th} \\approx ${en(k, 5)}\\ \\text{min}^{-1}$\n$\\ln\\dfrac{100}{${pct}} \\approx ${en(Math.log(100 / pct), 4)}$\n${H("समय: ")}$t = ${en(Math.log(100 / pct), 4)} / ${en(k, 5)} \\approx ${en(t, 1)}\\ \\text{min}$`,
+          solution: `${H("वेग स्थिरांक: ")}$k = \\ln 2/${th} \\approx ${en(k, 5 + e)}\\ \\text{min}^{-1}$\n$\\ln\\dfrac{100}{${pct}} \\approx ${en(ln, 4 + e)}$\n${H("समय: ")}$t = ${en(ln, 4 + e)} / ${en(k, 5 + e)} \\approx ${en(t, 1)}\\ \\text{min}$`,
         });
       }
       const v = r.int(0, 2);
       if (v === 0) {
         const Ea = r.pick([40, 50, 60, 75, 80, 100]), T1 = r.pick([290, 298, 300, 310]), dT = r.pick([10, 20, 30, 50]);
-        const T2 = T1 + dT, ratio = Math.exp(((Ea * 1000) / 8.314) * (1 / T1 - 1 / T2));
+        const T2 = T1 + dT, ratio = Math.exp(((Ea * 1000) / 8.314) * (1 / T1 - 1 / T2)), mest = mestaZa(Math.log(ratio), 3, Math.exp, 2);
         return task({
           text: L(`A reaction has activation energy ${Ea} kJ/mol. By what factor does the rate constant increase when the temperature rises from ${T1} K to ${T2} K?`, `एक अभिक्रिया की सक्रियण ऊर्जा ${Ea} kJ/mol है। ताप ${T1} K से ${T2} K तक बढ़ने पर वेग स्थिरांक कितने गुना हो जाता है?`) + useR8 + roundToL(2, lang),
           answer: numM(ratio, 2, [[Math.exp((Ea / 8.314) * (1 / T1 - 1 / T2)), L("Convert kJ to J before using $R$ in J/(mol·K).", "J/(mol·K) वाले $R$ का प्रयोग करने से पहले kJ को J में बदलिए।")], [((Ea * 1000) / 8.314) * (1 / T1 - 1 / T2), L("That is $\\ln(k_2/k_1)$; take the exponential.", "यह $\\ln(k_2/k_1)$ है; इसका प्रतिलघुगणक ($e^x$) लीजिए।")]]),
           data: { given: [dq("E_a", Ea, "kJ/mol"), dq("T_1", T1, "K"), dq("T_2", T2, "K"), dq("R", 8.314, "J/(mol\\,K)")], find: ["k_2/k_1"] },
           hint: L("Use the two-temperature form of the Arrhenius equation, with $E_a$ in J/mol.", "आरेनियस समीकरण का दो तापों वाला रूप लीजिए; $E_a$ को J/mol में रखिए।"),
           formula: "\\ln\\dfrac{k_2}{k_1} = \\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)",
-          solution: `$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("आरेनियस समीकरण से: ")}$\\ln\\dfrac{k_2}{k_1} = \\dfrac{${Ea * 1000}}{8.314} \\cdot ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5} \\approx ${en(Math.log(ratio), 3)}$\n$\\dfrac{k_2}{k_1} = e^{${en(Math.log(ratio), 3)}} \\approx ${en(ratio, 2)}$`,
+          solution: `$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("आरेनियस समीकरण से: ")}$\\ln\\dfrac{k_2}{k_1} = \\dfrac{${Ea * 1000}}{8.314} \\cdot ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5} \\approx ${en(Math.log(ratio), mest)}$\n$\\dfrac{k_2}{k_1} = e^{${en(Math.log(ratio), mest)}} \\approx ${en(ratio, 2)}$`,
         });
       }
       if (v === 1) {
         const T1 = r.pick([300, 310, 320]), dT = r.pick([10, 20]), f = r.pick([2, 3, 4]);
         const T2 = T1 + dT, Ea = (8.314 * Math.log(f)) / (1 / T1 - 1 / T2) / 1000;
+        const dInv = (1 / T1 - 1 / T2) * 1e5;
+        const d = decimalke([Math.log(f), dInv], 4, (a, b) => (831.4 * a) / b, 1); // izpisani števili data isti rezultat
         return task({
           text: L(`The rate constant of a reaction becomes ${f} times larger when the temperature rises from ${T1} K to ${T2} K. What is the activation energy, in kJ/mol?`, `ताप ${T1} K से ${T2} K तक बढ़ने पर एक अभिक्रिया का वेग स्थिरांक ${f} गुना हो जाता है। सक्रियण ऊर्जा kJ/mol में कितनी है?`) + useR8 + roundToL(1, lang),
           answer: numM(Ea, 1, [[Ea * 1000, L("Convert J/mol to kJ/mol.", "J/mol को kJ/mol में बदलिए।")], [(8.314 * f) / (1 / T1 - 1 / T2) / 1000, L("Use $\\ln f$, not $f$.", "$\\ln f$ लीजिए, $f$ नहीं।")]]),
           data: { given: [`k_2/k_1 = ${f}`, dq("T_1", T1, "K"), dq("T_2", T2, "K"), dq("R", 8.314, "J/(mol\\,K)")], find: ["E_a"] },
           hint: L("Solve the two-temperature Arrhenius equation for $E_a$.", "दो तापों वाले आरेनियस समीकरण को $E_a$ के लिए हल कीजिए।"),
           formula: "E_a = \\dfrac{R \\ln(k_2/k_1)}{1/T_1 - 1/T_2}",
-          solution: `$\\ln ${f} \\approx ${en(Math.log(f), 4)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} = ${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), 4)}}{${en((1 / T1 - 1 / T2) * 1e5, 3)} \\times 10^{-5}} \\approx ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
+          solution: `$\\ln ${f} \\approx ${en(Math.log(f), d)}$\n$\\dfrac{1}{T_1} - \\dfrac{1}{T_2} \\approx ${en(dInv, d)} \\times 10^{-5}\\ \\text{K}^{-1}$\n${H("सक्रियण ऊर्जा: ")}$E_a = \\dfrac{8.314 \\cdot ${en(Math.log(f), d)}}{${en(dInv, d)} \\times 10^{-5}} \\approx ${en(Ea, 1)} \\times 10^3\\ \\text{J/mol} = ${en(Ea, 1)}\\ \\text{kJ/mol}$`,
         });
       }
       const m = r.pick([1, 2]), n = r.pick([0, 1, 2]), fa = r.pick([2, 3]), fb = r.pick([2, 3, 4]);
@@ -874,6 +880,7 @@ export const EXAM_KEM = [
         if (!rev) {
           const t = r.pick([965, 1930, 3600, 3860, 7200, 9650]);
           const m = (I * t * M) / (z * F);
+          const k = 5 + dodatnaMesta((e) => [roundHalfUp((I * t) / F / z, 5 + e) * M, (roundHalfUp((I * t) / F, 5 + e) / z) * M], m, 3);
           const note = `($M(\\mathrm{${mt}}) = ${en(M)}$ g/mol, $F = 96500$ C/mol, $\\mathrm{${mt}^{${ion(mt)}} + ${z > 1 ? z : ""}e^- \\rightarrow ${mt}}$${L(".)", ")")}`;
           return task({
             text: L(`A current of ${en(I)} A is passed through $\\mathrm{${salt}}$ for ${t} s. What mass of ${mt} is deposited at the cathode, in grams? `, `$\\mathrm{${salt}}$ में ${en(I)} A की धारा ${t} s तक प्रवाहित की जाती है। कैथोड पर ${mt} का कितना द्रव्यमान (ग्राम में) निक्षेपित होता है? `) + note + roundToL(3, lang),
@@ -881,11 +888,11 @@ export const EXAM_KEM = [
             data: { given: [dq("I", I, "A"), dq("t", t, "s"), dq("M", M, "g/mol"), `z = ${z}`, dq("F", F, "C/mol")], find: ["m"] },
             hint: L(`Charge $Q = It$; moles of electrons $= Q/F$; ${z} electron${z > 1 ? "s" : ""} per ${mt} atom.`, `आवेश $Q = It$; इलेक्ट्रॉनों के मोल $= Q/F$; प्रति ${mt} परमाणु ${z} इलेक्ट्रॉन।`),
             formula: "m = \\dfrac{I t M}{z F}",
-            solution: `${H("आवेश: ")}$Q = ${en(I)} \\cdot ${t} = ${en(I * t)}\\ \\text{C}$\n$n(e^-) = ${en(I * t)}/96500 \\approx ${en((I * t) / F, 5)}$ mol, $n(\\mathrm{${mt}}) = ${en((I * t) / F / z, 5)}$ mol\n${H("द्रव्यमान: ")}$m = ${en((I * t) / F / z, 5)} \\cdot ${en(M)} \\approx ${en(m, 3)}\\ \\text{g}$`,
+            solution: `${H("आवेश: ")}$Q = ${en(I)} \\cdot ${t} = ${en(I * t)}\\ \\text{C}$\n$n(e^-) = ${en(I * t)}/96500 \\approx ${en((I * t) / F, k)}$ mol, $n(\\mathrm{${mt}}) = ${en((I * t) / F / z, k)}$ mol\n${H("द्रव्यमान: ")}$m = ${en((I * t) / F / z, k)} \\cdot ${en(M)} \\approx ${en(m, 3)}\\ \\text{g}$`,
           });
         }
         const m = r.pick([0.5, 1, 2, 5]);
-        const t = (m * z * F) / (M * I) / 60;
+        const t = (m * z * F) / (M * I) / 60, ds = mestaZa(t * 60, 0, (x) => x / 60, 1);
         const note = `($M(\\mathrm{${mt}}) = ${en(M)}$ g/mol, $F = 96500$ C/mol, ${L(`${z} electron${z > 1 ? "s" : ""} per atom.)`, `प्रति परमाणु ${z} इलेक्ट्रॉन)`)}`;
         return task({
           text: L(`How long must a current of ${en(I)} A flow through $\\mathrm{${salt}}$ to deposit ${en(m)} g of ${mt}, in minutes? `, `${en(m)} g ${mt} निक्षेपित करने के लिए $\\mathrm{${salt}}$ में ${en(I)} A की धारा कितने मिनट तक प्रवाहित करनी होगी? `) + note + roundToL(1, lang),
@@ -893,7 +900,7 @@ export const EXAM_KEM = [
           data: { given: [dq("I", I, "A"), dq("m", m, "g"), dq("M", M, "g/mol"), `z = ${z}`, dq("F", F, "C/mol")], find: ["t"] },
           hint: L("Moles of metal → moles of electrons → charge → time.", "धातु के मोल → इलेक्ट्रॉनों के मोल → आवेश → समय।"),
           formula: "t = \\dfrac{m z F}{M I}",
-          solution: `${H("मोल: ")}$n = ${en(m)}/${en(M)} \\approx ${en(m / M, 5)}$ mol, $n(e^-) = ${z} \\cdot ${en(m / M, 5)} \\approx ${en((z * m) / M, 5)}$ mol\n${H("आवेश: ")}$Q = ${en((z * m) / M, 5)} \\cdot 96500 \\approx ${en((z * m * F) / M, 0)}\\ \\text{C}$\n${H("समय: ")}$t = Q/I \\approx ${en(t * 60, 0)}\\ \\text{s} \\approx ${en(t, 1)}\\ \\text{min}$`,
+          solution: `${H("मोल: ")}$n = ${en(m)}/${en(M)} \\approx ${en(m / M, 5)}$ mol, $n(e^-) = ${z} \\cdot ${en(m / M, 5)} \\approx ${en((z * m) / M, 5)}$ mol\n${H("आवेश: ")}$Q = ${en((z * m) / M, 5)} \\cdot 96500 \\approx ${en((z * m * F) / M, 0)}\\ \\text{C}$\n${H("समय: ")}$t = Q/I \\approx ${en(t * 60, ds)}\\ \\text{s} \\approx ${en(t, 1)}\\ \\text{min}$`,
         });
       }
       const v = r.int(0, 2);

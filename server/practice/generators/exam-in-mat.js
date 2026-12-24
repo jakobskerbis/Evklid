@@ -3,6 +3,7 @@
 // Vse naključne izbire so pred izbiro besedil (isto seme → ista naloga v obeh jezikih).
 import { en, numM, task, choiceWhy, bi, roundToL, fracTex, fractionM, poly, sg, sco } from "./exam-util.js";
 import { gcd } from "../check.js";
+import { mestaZa } from "../mesta.js";
 
 const T = (slug) => `MAT-EXB/${slug}`;
 const R = String.raw;
@@ -1398,7 +1399,7 @@ export const EXAM_IN_MAT = [
         const w = r.pick([5, 6, 8, 10]), dp = r.pick([1.2, 1.5, 2]), sp = r.pick([6, 8, 10, 12]), tmin = r.pick([20, 30, 45, 60]), hc = r.pick([5, 8, 10]);
         const vol = w * dp * sp * 1000 * (tmin / 60), area = vol / (hc / 100);
         return taskL(lang, {
-          text: L(`Water in a canal ${w} m wide and ${en(dp)} m deep is flowing at ${sp} km/h. How much area (in m²) will it irrigate in ${tmin} minutes if ${hc} cm of standing water is needed?`, `${w} m चौड़ी और ${en(dp)} m गहरी एक नहर में पानी ${sp} km/h की चाल से बह रहा है। यदि ${hc} cm खड़े पानी की आवश्यकता हो, तो ${tmin} मिनट में यह कितने क्षेत्रफल (m² में) की सिंचाई करेगी?`),
+          text: L(`Water in a canal ${w} m wide and ${en(dp)} m deep is flowing at ${sp} km/h. How much area (in m²) will it irrigate in ${tmin} minutes if ${hc} cm of standing water is needed?`, `${w} m चौड़ी और ${en(dp)} m गहरी एक नहर में पानी ${sp} km/h की चाल से बह रहा है। यदि ${hc} cm खड़े पानी की आवश्यकता हो, तो ${tmin} मिनट में यह कितने क्षेत्रफल (m² में) की सिंचाई करेगी?`) + rnd(area, lang),
           answer: ansN(area, [
             [vol / hc, L(`Convert ${hc} cm to metres before dividing.`, `भाग देने से पहले ${hc} cm को मीटर में बदलिए।`)],
             [(w * dp * sp * 1000) / (hc / 100), L(`The water flows for ${tmin} minutes, not a full hour.`, `पानी ${tmin} मिनट बहता है, पूरा एक घंटा नहीं।`)],
@@ -1409,7 +1410,7 @@ export const EXAM_IN_MAT = [
           solution: S(
             R`$vt = ${sp * 1000} \times \dfrac{${tmin}}{60} = ${en(sp * 1000 * tmin / 60)}\ \text{m}$`,
             R`$V = ${w} \times ${en(dp)} \times ${en(sp * 1000 * tmin / 60)} = ${en(vol)}\ \text{m}^3$`,
-            R`$A = \dfrac{${en(vol)}}{${en(hc / 100)}} = ${f2(area)}\ \text{m}^2$`,
+            R`$A = \dfrac{${en(vol)}}{${en(hc / 100)}} ${eqs(area)} ${f2(area)}\ \text{m}^2$`,
           ),
         });
       }
@@ -1927,12 +1928,12 @@ export const EXAM_IN_MAT = [
         }
         const C = (SP * g) / 200;
         return taskL(lang, {
-          text: L(`A shop in ${c1} sells a ${item} with marked price ₹${M} to a customer in ${c2} (both in ${st}) at a discount of ${d}%. The GST rate is ${g}%. Find the SGST paid by the customer (in ₹).`, `${c1} की एक दुकान ${c2} के एक ग्राहक को (दोनों ${st} में) एक ${item} ${d}% छूट पर बेचती है, जिसका अंकित मूल्य ₹${M} है। GST की दर ${g}% है। ग्राहक द्वारा चुकाया गया SGST (₹ में) ज्ञात कीजिए।`),
+          text: L(`A shop in ${c1} sells a ${item} with marked price ₹${M} to a customer in ${c2} (both in ${st}) at a discount of ${d}%. The GST rate is ${g}%. Find the SGST paid by the customer (in ₹).`, `${c1} की एक दुकान ${c2} के एक ग्राहक को (दोनों ${st} में) एक ${item} ${d}% छूट पर बेचती है, जिसका अंकित मूल्य ₹${M} है। GST की दर ${g}% है। ग्राहक द्वारा चुकाया गया SGST (₹ में) ज्ञात कीजिए।`) + rnd(C, lang),
           answer: ansN(C, [[(M * g) / 200, L("Tax is charged on the discounted price.", "कर छूट के बाद वाले मूल्य पर लगता है।")], [(SP * g) / 100, L("SGST is half of the GST for an intra-state sale.", "राज्य के अंदर बिक्री में SGST, GST का आधा होता है।")]]),
           data: { given: [R`M = \text{₹}${M}`, `d = ${d}\\%`, `\\text{GST} = ${g}\\%`], find: [R`\text{SGST}`] },
           hint: L("Find the discounted price, then take half the GST rate on it.", "छूट के बाद मूल्य ज्ञात कीजिए, फिर उस पर GST की आधी दर लगाइए।"),
           formula: R`\text{SGST} = \dfrac{g}{2} \% \times SP`,
-          solution: S(R`$SP = ${M} \times \dfrac{${100 - d}}{100} = ${f2(SP)}$`, L(`SGST rate = ${en(g / 2)}%.`, `SGST की दर = ${en(g / 2)}%।`), R`$\text{SGST} = \dfrac{${en(g / 2)}}{100} \times ${f2(SP)} = \text{₹}\,${f2(C)}$`),
+          solution: S(R`$SP = ${M} \times \dfrac{${100 - d}}{100} = ${f2(SP)}$`, L(`SGST rate = ${en(g / 2)}%.`, `SGST की दर = ${en(g / 2)}%।`), R`$\text{SGST} = \dfrac{${en(g / 2)}}{100} \times ${f2(SP)} ${eqs(C)} \text{₹}\,${f2(C)}$`),
         });
       }
       const v = r.int(0, 2);
@@ -2852,6 +2853,7 @@ export const EXAM_IN_MAT = [
           do { [A, dA] = qv(); [B, dB] = qv(); } while (A.every((x, i) => Math.abs(x) === Math.abs(B[i])));
           const c = dot(A, B), cosv = Math.abs(c) / (dA * dB);
           const th = (Math.acos(cosv) * 180) / Math.PI;
+          const kc = mestaZa(cosv, 4, (y) => (Math.acos(y) * 180) / Math.PI, 2);
           const sym = r.int(0, 1) === 1;
           const P1 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)], P2 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)];
           const lineTex = (P, v2) => ["x", "y", "z"].map((x, i) => R`\dfrac{${lin(-P[i], x)}}{${v2[i]}}`).join(" = ");
@@ -2865,7 +2867,7 @@ export const EXAM_IN_MAT = [
             formula: R`\cos\theta = \dfrac{|a_1a_2 + b_1b_2 + c_1c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\,\sqrt{a_2^2 + b_2^2 + c_2^2}}`,
             solution: S(
               R`$a_1a_2 + b_1b_2 + c_1c_2 = ${c}$, $\sqrt{a_1^2 + b_1^2 + c_1^2} = ${dA}$, $\sqrt{a_2^2 + b_2^2 + c_2^2} = ${dB}$`,
-              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, 4)}` : ""}$`,
+              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, kc)}` : ""}$`,
               R`$\theta ${eqs(th)} ${f2(th)}^\circ$`,
             ),
           });
@@ -3018,7 +3020,7 @@ export const EXAM_IN_MAT = [
         const D = r.int(1, 4), s = a * ptP[0] + b * ptP[1] + c * ptP[2];
         const k1 = s + D * N, k2 = s - D * N;
         return taskL(lang, {
-          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} units. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
+          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} ${D === 1 ? "unit" : "units"}. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
           answer: numM(k1, null, [[k2, L("|s − k| = D·|n| has two solutions; take the larger one.", "|s − k| = D·|n| के दो हल हैं; बड़ा वाला लीजिए।")], [s + D, L("Multiply D by √(a² + b² + c²).", "D को √(a² + b² + c²) से गुणा कीजिए।")]]),
           data: { given: [`P(${ptP.join(", ")})`, `d = ${D}`], find: ["k"] },
           hint: L("Write the distance formula with k and remove the modulus: two cases.", "k सहित दूरी सूत्र लिखिए और मापांक हटाइए: दो स्थितियाँ बनती हैं।"),

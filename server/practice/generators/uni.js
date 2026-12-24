@@ -1,7 +1,9 @@
 // Generatorji nalog za fakultetne predmete (1. stopnja).
 // Teme so določene po naslovu (glej server/vsebina/university-data.js), zato isti
 // generator velja za vse predmete in fakultete, ki imajo to temo.
+import { verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
+import { mestaZa } from "../mesta.js";
 import { tx } from "./mat.js";
 import { uniTopicIds } from "../../vsebina/curriculum.js";
 
@@ -238,7 +240,7 @@ export const UNI_GENERATORS = [
           text: `Izračunaj kot med vektorjema $\\vec a = ${vt(a)}$ in $\\vec b = ${vt(b)}$ v stopinjah. Zaokroži ${decWord(1)}.`,
           answer: num(phi, "°", 1, { unitAlternatives: ["stopinj"] }),
           hint: "$\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a|\\,|\\vec b|}$.",
-          solution: `$\\cos\\varphi = \\dfrac{${dot}}{${r2(na, 3)} \\cdot ${r2(nb, 3)}}$, $\\varphi \\approx ${r2(phi, 1)}^\\circ$`,
+          solution: `$\\cos\\varphi = \\dfrac{${dot}}{\\sqrt{${a.reduce((s, x) => s + x * x, 0)}} \\cdot \\sqrt{${b.reduce((s, x) => s + x * x, 0)}}}$, $\\varphi \\approx ${r2(phi, 1)}^\\circ$`,
         };
       }
       const cr = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -357,7 +359,7 @@ export const UNI_GENERATORS = [
       for (let i = 0; i < k; i++) C = (C * (n - i)) / (i + 1);
       const v = C * p ** k * (1 - p) ** (n - k);
       return {
-        text: `Izdelek je pokvarjen z verjetnostjo $${tx(p)}$, neodvisno od drugih. Kolikšna je verjetnost, da je med $${n}$ izdelki natanko $${k}$ ${k === 1 ? "pokvarjen" : k === 2 ? "pokvarjena" : k <= 4 ? "pokvarjeni" : "pokvarjenih"}? Zaokroži ${decWord(4)}.`,
+        text: `Izdelek je pokvarjen z verjetnostjo $${tx(p)}$, neodvisno od drugih. Kolikšna je verjetnost, da ${verbOf(k, "je", "sta", "so")} med $${n}$ izdelki natanko $${k}$ ${k === 1 ? "pokvarjen" : k === 2 ? "pokvarjena" : k <= 4 ? "pokvarjeni" : "pokvarjenih"}? Zaokroži ${decWord(4)}.`,
         answer: num(v, null, 4),
         hint: "Binomska porazdelitev: $P(X = k) = \\binom{n}{k}p^k(1 - p)^{n-k}$.",
         solution: `$\\binom{${n}}{${k}}\\cdot ${tx(p)}^{${k}}\\cdot ${tx(1 - p)}^{${n - k}} \\approx ${r2(v, 4)}$`,
@@ -806,7 +808,7 @@ export const UNI_GENERATORS = [
         text: `Jeklena palica ($E = 210\\ \\mathrm{GPa}$) dolžine $${tx(L)}\\ \\mathrm{m}$ in premera $${d}\\ \\mathrm{mm}$ je obremenjena z natezno silo $${F}\\ \\mathrm{kN}$. Za koliko se podaljša? Rezultat v mm zaokroži ${decWord(3)}.`,
         answer: num(dl, "mm", 3),
         hint: "$\\Delta l = \\dfrac{F l}{E A}$; pazi na enote (N, mm, MPa).",
-        solution: `$\\Delta l = \\dfrac{${F * 1000}\\cdot ${L * 1000}}{210000\\cdot ${r2(A, 2)}} \\approx ${r2(dl, 3)}\\ \\mathrm{mm}$`,
+        solution: `$\\Delta l = \\dfrac{${F * 1000}\\cdot ${L * 1000}}{210000\\cdot ${r2(A, mestaZa(A, 2, (x) => (F * L * 1e6) / (210000 * x), 3))}} \\approx ${r2(dl, 3)}\\ \\mathrm{mm}$`,
       };
     },
   },
@@ -906,11 +908,13 @@ export const UNI_GENERATORS = [
         const x = (-Ka + Math.sqrt(Ka * Ka + 4 * Ka * c)) / 2;
         const pH = -Math.log10(x);
         const approx = -Math.log10(Math.sqrt(Ka * c));
+        // Približek velja le pri majhnem x/c; isti pogoj kot v tek-kem-ph (AUDIT-282).
+        const priblizek = Math.abs(pH - approx) < 0.02;
         return {
           text: `Izračunaj pH raztopine ${name} s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ ($K_a = ${tx(Ka * 10 ** -Math.floor(Math.log10(Ka)))}\\cdot 10^{${Math.floor(Math.log10(Ka))}}$). Zaokroži ${decWord(2)}.`,
-          answer: num(pH, null, 2, { alsoAccept: [approx] }),
-          hint: "Za šibko kislino: $K_a = \\dfrac{x^2}{c - x}$; pri $x \\ll c$ je $x \\approx \\sqrt{K_a c}$.",
-          solution: `$[\\mathrm{H_3O^+}] \\approx ${tx(x * 1e3, 4)}\\cdot 10^{-3}\\ \\mathrm{mol/L}$, $\\mathrm{pH} \\approx ${r2(pH, 2)}$`,
+          answer: num(pH, null, 2, priblizek ? { alsoAccept: [approx] } : { mistakes: [{ value: approx, why: "Približek $x \\approx \\sqrt{K_a c}$ tu ne velja, ker $x$ ni majhen v primerjavi s $c$. Reši kvadratno enačbo." }] }),
+          hint: "Za šibko kislino: $K_a = \\dfrac{x^2}{c - x}$, kjer je $x = [\\mathrm{H_3O^+}]$. Približek $x \\approx \\sqrt{K_a c}$ velja le, če je $x$ manjši od $5\\ \\%$ koncentracije $c$; sicer reši kvadratno enačbo.",
+          solution: `$x^2 + K_a x - K_a c = 0$, $x = [\\mathrm{H_3O^+}] \\approx ${tx(x * 1e3, 4)}\\cdot 10^{-3}\\ \\mathrm{mol/L}$, $\\mathrm{pH} = -\\log x \\approx ${r2(pH, 2)}$\nPribližek $x \\approx \\sqrt{K_a c}$ da $\\mathrm{pH} \\approx ${r2(approx, 2)}$${priblizek ? (x / c > 0.05 ? `. Tu je $x/c \\approx ${tx((100 * x) / c, 1)}\\ \\%$, kar je več kot $5\\ \\%$, a je razlika v pH še majhna` : "") : `, kar tu ni dovolj natančno, ker je $x/c \\approx ${tx((100 * x) / c, 0)}\\ \\%$ (več kot $5\\ \\%$)`}.`,
         };
       }
       const ca = r.dec(0.05, 0.5, 2), cb = r.dec(0.05, 0.5, 2);
@@ -919,7 +923,7 @@ export const UNI_GENERATORS = [
         text: `Pufer vsebuje $${tx(ca)}\\ \\mathrm{mol/L}$ ${name} ($K_a = ${tx(Ka * 10 ** -Math.floor(Math.log10(Ka)))}\\cdot 10^{${Math.floor(Math.log10(Ka))}}$) in $${tx(cb)}\\ \\mathrm{mol/L}$ njene konjugirane baze (natrijeve soli). Izračunaj pH. Zaokroži ${decWord(2)}.`,
         answer: num(pH, null, 2),
         hint: "Henderson-Hasselbalchova enačba: $\\mathrm{pH} = \\mathrm{p}K_a + \\log\\dfrac{c_b}{c_a}$.",
-        solution: `$\\mathrm{pH} = ${r2(-Math.log10(Ka), 2)} + \\log\\dfrac{${tx(cb)}}{${tx(ca)}} \\approx ${r2(pH, 2)}$`,
+        solution: `$\\mathrm{pH} = ${r2(-Math.log10(Ka), mestaZa(-Math.log10(Ka), 2, (x) => x + Math.log10(cb / ca), 2))} + \\log\\dfrac{${tx(cb)}}{${tx(ca)}} \\approx ${r2(pH, 2)}$`,
       };
     },
   },
@@ -1285,7 +1289,7 @@ export const UNI_GENERATORS = [
       return {
         text: `${name[0].toUpperCase() + name.slice(1)} ($M = ${tx(M)}\\ \\mathrm{g/mol}$) kristalizira v ${isFcc ? "ploskovno" : "prostorsko"} centrirani kubični mreži z mrežnim parametrom $a = ${tx(a)}\\ \\mathrm{pm}$. Izračunaj gostoto v $\\mathrm{g/cm^3}$. $N_A = 6{,}022\\cdot 10^{23}\\ \\mathrm{mol^{-1}}$. Zaokroži ${decWord(2)}.`,
         answer: num(rho, "g/cm³", 2, { unitAlternatives: ["g/cm3", "g cm-3"] }),
-        hint: `V osnovni celici sta ${isFcc ? "4 atomi" : "2 atoma"}: $\\rho = \\dfrac{Z M}{N_A a^3}$ ($1\\ \\mathrm{pm} = 10^{-10}\\ \\mathrm{cm}$).`,
+        hint: `V osnovni celici ${isFcc ? "so 4 atomi" : "sta 2 atoma"}: $\\rho = \\dfrac{Z M}{N_A a^3}$ ($1\\ \\mathrm{pm} = 10^{-10}\\ \\mathrm{cm}$).`,
         solution: `$\\rho = \\dfrac{${Z}\\cdot ${tx(M)}}{6{,}022\\cdot 10^{23}\\cdot (${tx(a)}\\cdot 10^{-10})^3} \\approx ${r2(rho, 2)}\\ \\mathrm{g/cm^3}$`,
       };
     },
@@ -1409,7 +1413,7 @@ export const UNI_GENERATORS = [
         text: `Navpična pravokotna zapornica s širino $${tx(b)}\\ \\mathrm{m}$ in višino $${tx(hh)}\\ \\mathrm{m}$ ${top ? `ima zgornji rob $${tx(top)}\\ \\mathrm{m}$ pod gladino vode` : "sega od gladine vode navzdol"}. Kolikšna je rezultanta sil vode na zapornico (brez zračnega tlaka)? $\\rho = 1000\\ \\mathrm{kg/m^3}$, $g = 9{,}81\\ \\mathrm{m/s^2}$. Rezultat v kN zaokroži ${decWord(2)}.`,
         answer: num(F, "kN", 2),
         hint: "$F = \\rho g h_T A$, kjer je $h_T$ globina težišča ploskve.",
-        solution: `$h_T = ${tx(hc)}\\ \\mathrm{m}$, $F = 1000\\cdot 9{,}81\\cdot ${tx(hc)}\\cdot ${tx(b * hh)} \\approx ${r2(F, 2)}\\ \\mathrm{kN}$`,
+        solution: `$h_T = ${tx(hc)}\\ \\mathrm{m}$, $F = 1000\\cdot 9{,}81\\cdot ${tx(hc)}\\cdot ${tx(b * hh)} = ${tx(F * 1000)}\\ \\mathrm{N}$\nPretvorba: $1\\ \\mathrm{kN} = 1000\\ \\mathrm{N}$, zato $F = ${tx(F)}\\ \\mathrm{kN}${tx(F) === tx(roundHalfUp(F, 2)) ? "" : ` \\approx ${r2(F, 2)}\\ \\mathrm{kN}`}$`,
       };
     },
   },
@@ -1423,7 +1427,7 @@ export const UNI_GENERATORS = [
         text: `Snov difundira skozi mirujočo plast vode debeline $${tx(dx)}\\ \\mathrm{mm}$. Koncentraciji na obeh straneh sta $${tx(c1)}$ in $${tx(c2)}\\ \\mathrm{mol/m^3}$, difuzivnost je $${tx(D)}\\cdot 10^{-9}\\ \\mathrm{m^2/s}$. Izračunaj gostoto difuzijskega toka v $\\mathrm{mmol/(m^2\\,s)}$ (vpiši samo število). Zaokroži ${decWord(4)}.`,
         answer: num(J, null, 4),
         hint: "Fickov zakon za stacionarno difuzijo skozi plast: $J = D\\dfrac{c_1 - c_2}{\\Delta x}$.",
-        solution: `$J = ${tx(D)}\\cdot 10^{-9}\\cdot \\dfrac{${tx(c1 - c2)}}{${tx(dx / 1000, 4)}} \\approx ${r2(J, 4)}\\ \\mathrm{mmol/(m^2\\,s)}$`,
+        solution: `$J = ${tx(D)}\\cdot 10^{-9}\\cdot \\dfrac{${tx(c1 - c2)}}{${tx(dx / 1000, 4)}} \\approx ${r2(J * 1000, 4)}\\cdot 10^{-6}\\ \\mathrm{mol/(m^2\\,s)}$\nPretvorba: $1\\ \\mathrm{mol} = 1000\\ \\mathrm{mmol}$, zato $J \\approx ${r2(J * 1000, 4)}\\cdot 10^{-3}\\ \\mathrm{mmol/(m^2\\,s)} \\approx ${r2(J, 4)}\\ \\mathrm{mmol/(m^2\\,s)}$`,
       };
     },
   },
@@ -1455,7 +1459,7 @@ export const UNI_GENERATORS = [
       const n = r.int(8, 14), m = r.int(4, n - 3), k = r.int(3, 5);
       const v = binom(n, k) - binom(n - m, k);
       return {
-        text: `V skupini je $${n}$ študentov, od tega $${m}$ kemikov. Koliko je $${k}$-članskih skupin, v katerih je vsaj en kemik?`,
+        text: `V skupini je $${n}$ študentov, od tega $${m}$ ${verbOf(m, "kemik", "kemika", "kemiki", "kemikov")}. Koliko je $${k}$-članskih skupin, v katerih je vsaj en kemik?`,
         answer: num(v, null, 0),
         hint: "Od vseh izborov odštej tiste brez kemika.",
         solution: `$\\binom{${n}}{${k}} - \\binom{${n - m}}{${k}} = ${binom(n, k)} - ${binom(n - m, k)} = ${v}$`,
@@ -1533,12 +1537,13 @@ export const UNI_GENERATORS = [
     topics: uniTopicIds("Jedrska fizika"),
     gen(level, r) {
       const [iso, T, unit] = r.pick([["^{131}\\mathrm{I}", 8.02, "dni"], ["^{60}\\mathrm{Co}", 5.27, "let"], ["^{99m}\\mathrm{Tc}", 6.01, "ur"], ["^{32}\\mathrm{P}", 14.3, "dni"], ["^{137}\\mathrm{Cs}", 30.1, "let"]]);
+      const del = unit === "let" ? "leta" : unit === "dni" ? "dneva" : "ure"; // ob decimalnem številu: 8,02 dneva
       const A0 = r.int(10, 900), t = r.dec(0.5, 4, 1) * T;
       const tt = roundHalfUp(t, 1);
       if (level <= 2) {
         const A = A0 * 2 ** (-tt / T);
         return {
-          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${unit}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"}? Zaokroži ${decWord(2)}.`,
+          text: `Vzorec izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) ima aktivnost $${A0}\\ \\mathrm{MBq}$. Kolikšna je njegova aktivnost po $${tx(tt)}$ ${!Number.isInteger(tt) ? del : unit === "let" ? verbOf(tt, "letu", "letih", "letih", "letih") : unit === "dni" ? verbOf(tt, "dnevu", "dneh", "dneh", "dneh") : verbOf(tt, "uri", "urah", "urah", "urah")}? Zaokroži ${decWord(2)}.`,
           answer: num(A, "MBq", 2),
           hint: "$A(t) = A_0\\,2^{-t/t_{1/2}} = A_0 e^{-\\lambda t}$, $\\lambda = \\ln 2 / t_{1/2}$.",
           solution: `$A = ${A0}\\cdot 2^{-${tx(tt)}/${tx(T)}} \\approx ${r2(A, 2)}\\ \\mathrm{MBq}$`,
@@ -1547,10 +1552,10 @@ export const UNI_GENERATORS = [
       const f = r.pick([0.5, 0.25, 0.1, 0.05, 0.01]);
       const tx_ = (-T * Math.log(f)) / Math.log(2);
       return {
-        text: `Po kolikšnem času pade aktivnost izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${unit}) na $${tx(f * 100)}\\ \\%$ začetne? Rezultat v ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"} zaokroži ${decWord(1)} (vpiši samo število).`,
+        text: `Po kolikšnem času pade aktivnost izotopa $${iso}$ (razpolovni čas $${tx(T)}$ ${del}) na $${tx(f * 100)}\\ \\%$ začetne? Rezultat v ${unit === "let" ? "letih" : unit === "dni" ? "dneh" : "urah"} zaokroži ${decWord(1)} (vpiši samo število).`,
         answer: num(tx_, null, 1),
         hint: "Iz $A/A_0 = 2^{-t/t_{1/2}}$ sledi $t = t_{1/2}\\dfrac{\\ln(A_0/A)}{\\ln 2}$.",
-        solution: `$t = ${tx(T)}\\cdot\\dfrac{\\ln ${tx(1 / f)}}{\\ln 2} \\approx ${r2(tx_, 1)}$ ${unit}`,
+        solution: `$t = ${tx(T)}\\cdot\\dfrac{\\ln ${tx(1 / f)}}{\\ln 2} \\approx ${r2(tx_, 1)}$ ${del}`,
       };
     },
   },
@@ -1595,11 +1600,12 @@ export const UNI_GENERATORS = [
       const x = Math.exp(-dE / (kB * T));
       if (topicId.endsWith("particijska-funkcija") || level === 3) {
         const p1 = x / (1 + x);
+        const k = mestaZa(x, 4, (y) => y / (1 + y), 4);
         return {
           text: `Sistem ima dve stanji z energijama $0$ in $${tx(dE)}\\ \\mathrm{eV}$ (brez degeneracije). Kolikšna je verjetnost, da je pri $${T}\\ \\mathrm{K}$ v višjem stanju? $k_B = 8{,}617\\cdot 10^{-5}\\ \\mathrm{eV/K}$. Zaokroži ${decWord(4)}.`,
           answer: num(p1, null, 4),
           hint: "Particijska funkcija $Z = 1 + e^{-\\Delta E/k_BT}$, verjetnost stanja $p_i = e^{-E_i/k_BT}/Z$.",
-          solution: `$e^{-\\Delta E/k_BT} \\approx ${r2(x, 4)}$, $p = \\dfrac{${r2(x, 4)}}{1 + ${r2(x, 4)}} \\approx ${r2(p1, 4)}$`,
+          solution: `$e^{-\\Delta E/k_BT} \\approx ${r2(x, k)}$, $p = \\dfrac{${r2(x, k)}}{1 + ${r2(x, k)}} \\approx ${r2(p1, 4)}$`,
         };
       }
       return {
@@ -1644,7 +1650,7 @@ export const UNI_GENERATORS = [
           text: `Vzorec vode titriramo z raztopino EDTA s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ in porabimo $${tx(Vt)}\\ \\mathrm{mL}$. Koliko mg kalcija je bilo v vzorcu? $M(\\mathrm{Ca}) = 40{,}08\\ \\mathrm{g/mol}$. Zaokroži ${decWord(2)}.`,
           answer: num(mCa, "mg", 2),
           hint: "EDTA tvori s kovinskimi ioni komplekse v razmerju 1 : 1.",
-          solution: `$n = ${tx(c)}\\cdot ${tx(Vt / 1000, 5)} = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}$, $m \\approx ${r2(mCa, 2)}\\ \\mathrm{mg}$`,
+          solution: `$n = ${tx(c)}\\ \\mathrm{mol/L}\\cdot ${tx(Vt / 1000, 5)}\\ \\mathrm{L} = ${tx(c * Vt, 4)}\\cdot 10^{-3}\\ \\mathrm{mol} = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}$\n$m = ${tx(c * Vt, 4)}\\ \\mathrm{mmol}\\cdot 40{,}08\\ \\mathrm{mg/mmol} \\approx ${r2(mCa, 2)}\\ \\mathrm{mg}$`,
         };
       }
       const cFe = (5 * c * Vt) / V;

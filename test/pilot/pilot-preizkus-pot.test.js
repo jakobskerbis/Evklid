@@ -324,3 +324,27 @@ test("390 × 844: osvežitev sredi preizkusa → »Nadaljuj preizkus · 3 od 12�
     await ctx.close();
   }
 });
+
+test("AUDIT-304: drugega preizkusa ne bo (dostop se konča prej): obvestilo in kartica ne obljubita ponovitve čez 14 dni", opts, async () => {
+  const { ctx, p, errors } = await clan({ width: 390, height: 844 });
+  const prej = process.env.EVKLID_PILOT_DO;
+  try {
+    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
+    assert.match(await p.locator("#pilot-notice").textContent(), /čez 14 dni/, "drugi preizkus bo: besedilo kot prej");
+    process.env.EVKLID_PILOT_DO = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10); // pilot se konča čez 5 dni
+    await odpri(p, true);
+    await p.waitForSelector("dialog#pilot-notice[open]", { timeout: 30000 });
+    const obvestilo = await p.locator("#pilot-notice").textContent();
+    assert.match(obvestilo, /Pokaže, kaj že znaš/);
+    assert.doesNotMatch(obvestilo, /14 dni/);
+    await p.locator('[data-pn-notice="go"]').tap();
+    await p.waitForSelector('#pn-quiz [data-pn="quiz-start"]');
+    const besedilo = await p.locator("#pn-quiz").textContent();
+    assert.match(besedilo, /Drugega preizkusa ne bo/);
+    assert.doesNotMatch(besedilo, /14 dni/);
+    assert.deepEqual(errors, []);
+  } finally {
+    process.env.EVKLID_PILOT_DO = prej;
+    await ctx.close();
+  }
+});

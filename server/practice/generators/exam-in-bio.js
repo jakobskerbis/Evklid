@@ -9,7 +9,7 @@
 //    »koliko trditev je pravilnih«, »koliko parov je pravilno prirejenih« (številski odgovor);
 //  - računski (exi-bio-<tema>-calc …): razmerja, verjetnosti, števila kromosomov, energija ipd.
 // Naključna števila in izbire so v obeh jezikih enake (r.* nikoli znotraj veje, ki je odvisna od jezika).
-import { en, numM, task as baseTask, bi, roundToL, fracTex, fractionM } from "./exam-util.js";
+import { en, numM, task as baseTask, bi, roundToL, fracTex, fractionM, tocneDecimalke } from "./exam-util.js";
 
 // Hindijska rešitev, ki je samo račun, dobi uvodno vrstico »हल:« (kot v učbenikih NCERT v hindijščini).
 const DEV = /[\u0900-\u097F]/;
@@ -3407,7 +3407,7 @@ const BIOTECH_CALC = {
     if (v === 0 && level === 1) {
       const ans = m * 2 ** n;
       return task({
-        text: L(`A PCR starts with ${m} copies of a DNA segment. Assuming every cycle doubles the DNA, how many copies are there after ${n} cycles?`, `PCR ${m} प्रतियों वाले एक DNA खंड से प्रारंभ होता है। यदि प्रत्येक चक्र DNA को दोगुना करे, तो ${n} चक्रों के बाद कितनी प्रतियाँ होंगी?`),
+        text: L(`A PCR starts with ${m} ${m === 1 ? "copy" : "copies"} of a DNA segment. Assuming every cycle doubles the DNA, how many copies are there after ${n} cycles?`, `PCR ${m} प्रतियों वाले एक DNA खंड से प्रारंभ होता है। यदि प्रत्येक चक्र DNA को दोगुना करे, तो ${n} चक्रों के बाद कितनी प्रतियाँ होंगी?`),
         answer: numM(ans, 0, [[2 * m * n, L("Each cycle doubles the amount: use powers of 2, not 2 × n.", "प्रत्येक चक्र मात्रा को दोगुना करता है: 2 × n नहीं, 2 की घात लीजिए।")], [m * 2 ** (n - 1), L(`After ${n} cycles the DNA has doubled ${n} times, not ${n - 1}.`, `${n} चक्रों के बाद DNA ${n} बार दोगुना होता है, ${n - 1} बार नहीं।`)], [m * n ** 2, L("The growth is 2ⁿ, not n².", "वृद्धि 2ⁿ है, n² नहीं।")]]),
         data: { given: [`N_0 = ${m}`, `n = ${n}`], find: ["N"] },
         hint: L("Each cycle (denaturation, annealing, extension) doubles the number of copies.", "प्रत्येक चक्र (विकृतीकरण, तापानुशीतन, प्रसार) प्रतियों की संख्या दोगुनी करता है।"),
@@ -3724,7 +3724,7 @@ const ECOLOGY_CALC = {
     const ans = NPP / 10 ** steps;
     return task({
       text: L(`The GPP of a grassland is ${G} kcal m⁻² yr⁻¹ and the producers use ${pr}% of it in respiration. Assume the ${LEVELS[steps][0]} receive energy from the NPP by the 10 per cent law. How much energy (in kcal m⁻² yr⁻¹) reaches them?`, `एक घास-स्थल की GPP ${G} kcal m⁻² yr⁻¹ है और उत्पादक इसका ${pr}% श्वसन में खर्च करते हैं। मान लीजिए ${LEVELS[steps][1]} को NPP से 10 प्रतिशत नियम के अनुसार ऊर्जा मिलती है। उन तक कितनी ऊर्जा (kcal m⁻² yr⁻¹ में) पहुँचती है?`),
-      answer: numM(ans, 0, [[G / 10 ** steps, L("Only the NPP is available to consumers; subtract respiration first.", "उपभोक्ताओं को केवल NPP उपलब्ध है; पहले श्वसन घटाइए।")], [(G * pr) / 100 / 10 ** steps, L(`${pr}% is lost in respiration; ${100 - pr}% remains as NPP.`, `${pr}% श्वसन में खर्च होता है; ${100 - pr}% NPP के रूप में बचता है।`)], [steps === 1 ? NPP / 100 : NPP / 10, L("Count the transfers from producers to this level.", "उत्पादकों से इस स्तर तक के स्थानांतरण गिनिए।")]]),
+      answer: numM(ans, tocneDecimalke(ans, 0), [[G / 10 ** steps, L("Only the NPP is available to consumers; subtract respiration first.", "उपभोक्ताओं को केवल NPP उपलब्ध है; पहले श्वसन घटाइए।")], [(G * pr) / 100 / 10 ** steps, L(`${pr}% is lost in respiration; ${100 - pr}% remains as NPP.`, `${pr}% श्वसन में खर्च होता है; ${100 - pr}% NPP के रूप में बचता है।`)], [steps === 1 ? NPP / 100 : NPP / 10, L("Count the transfers from producers to this level.", "उत्पादकों से इस स्तर तक के स्थानांतरण गिनिए।")]]),
       data: { given: [`GPP = ${G}\\ ${EUNIT}`, `R = ${pr}\\%`], find: [`E_{${steps}}`] },
       hint: L("First NPP = GPP − R; then apply 10% per trophic step.", "पहले NPP = GPP − R; फिर प्रति पोषी चरण 10% लगाइए।"),
       formula: "E_n = (GPP - R) \\cdot 0.1^n",

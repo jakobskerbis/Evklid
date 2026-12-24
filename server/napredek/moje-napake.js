@@ -58,7 +58,8 @@ export function mojeNapake(progress, studentId, { topicId = null, now = Date.now
     } catch {
       payload = null;
     }
-    const starost = now - ms(n.created_at);
+    // Na vrsti je po najstarejši odprti napaki: nova napaka iste teme starejše ne odloži (AUDIT-304).
+    const starost = now - Math.min(...odprte.map((x) => ms(x.created_at)));
     out.push({
       topicId: id,
       topicName: localName(localTopic(getTopic(id), ui)?.name || getTopic(id)?.name || id, payload?.textLang),

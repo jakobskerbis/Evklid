@@ -115,9 +115,9 @@ $E = \dfrac{U}{d}$, $F = e E$, $W = e U$
 **Rešitev:**
 
 1. Membrana je zelo tanka v primerjavi s celico, zato jo obravnavamo kot ploščati kondenzator s homogenim poljem: $E = \dfrac{0{,}070\,\mathrm{V}}{7 \cdot 10^{-9}\,\mathrm{m}} = 1{,}0 \cdot 10^{7}\,\mathrm{V/m}$.
-2. Sila na ion: $F = 1{,}6 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}0 \cdot 10^{7}\,\mathrm{V/m} = 1{,}6 \cdot 10^{-12}\,\mathrm{N}$. Teža iona je okoli $4 \cdot 10^{12}$-krat manjša, zato jo zanemarimo.
+2. Sila na ion: $F = 1{,}6 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}0 \cdot 10^{7}\,\mathrm{V/m} = 1{,}6 \cdot 10^{-12}\,\mathrm{N}$. Teža iona (masa je približno $3{,}8 \cdot 10^{-26}\,\mathrm{kg}$) je okoli $4 \cdot 10^{12}$-krat manjša, zato jo zanemarimo.
 3. Zunaj je potencial višji, polje kaže navznoter in pozitiven ion vleče v celico. Polje opravi pozitivno delo: $W = 1{,}6 \cdot 10^{-19}\,\mathrm{C} \cdot 0{,}070\,\mathrm{V} = 1{,}12 \cdot 10^{-20}\,\mathrm{J}$.
-4. Odgovor: polje v membrani je $1{,}0 \cdot 10^{7}\,\mathrm{V/m}$, več kot trikrat močnejše od polja, pri katerem v suhem zraku preskoči iskra. Na ion deluje sila $1{,}6 \cdot 10^{-12}\,\mathrm{N}$, polje opravi delo $1{,}1 \cdot 10^{-20}\,\mathrm{J}$.
+4. Odgovor: polje v membrani je $1{,}0 \cdot 10^{7}\,\mathrm{V/m}$, več kot trikrat močnejše od polja, pri katerem v suhem zraku preskoči iskra (okoli $3 \cdot 10^6\,\mathrm{V/m}$). Na ion deluje sila $1{,}6 \cdot 10^{-12}\,\mathrm{N}$, polje opravi delo $1{,}1 \cdot 10^{-20}\,\mathrm{J}$.
 
 ### Primer 2: defibrilator
 
@@ -173,7 +173,7 @@ $E_1 = k\dfrac{q}{r^2}$, $V = k\dfrac{q}{r_A} + k\dfrac{q}{r_B}$, $e V = \dfrac{
 2. Polje enega naboja: $$E_1 = 9{,}0 \cdot 10^{9} \cdot \frac{2 \cdot 10^{-9}}{0{,}05^2}\,\mathrm{V/m} = 7{,}2 \cdot 10^{3}\,\mathrm{V/m}$$
 3. Zaradi simetrije se vodoravni komponenti odštejeta, navpični se seštejeta. Navpični delež je $\frac{h}{r} = \frac{3}{5}$: $$E = 2 \cdot 7{,}2 \cdot 10^{3} \cdot \frac{3}{5}\,\mathrm{V/m} = 8{,}64 \cdot 10^{3}\,\mathrm{V/m}$$ Polje kaže po simetrali stran od daljice $AB$.
 4. Potencial je število, zato ga seštejemo brez kotov: $$V = 2 \cdot 9{,}0 \cdot 10^{9} \cdot \frac{2 \cdot 10^{-9}}{0{,}05}\,\mathrm{V} = 720\,\mathrm{V}$$
-5. Daleč stran je potencial nič, zato se vsa električna potencialna energija protona pretvori v kinetično: $W = 1{,}6 \cdot 10^{-19} \cdot 720\,\mathrm{J} = 1{,}15 \cdot 10^{-16}\,\mathrm{J}$.
+5. Daleč stran je potencial nič, zato se vsa električna potencialna energija protona pretvori v kinetično: $W = 1{,}6 \cdot 10^{-19} \cdot 720\,\mathrm{J} \approx 1{,}15 \cdot 10^{-16}\,\mathrm{J}$.
 6. Zdaj ti: iz $\frac{1}{2} m_p v^2 = W$ izračunaj hitrost.
 
 :::premisli

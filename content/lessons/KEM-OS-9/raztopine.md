@@ -94,7 +94,7 @@ $\gamma = \dfrac{m(\text{topljenca})}{V(\text{raztopine})}$
 
 1. Prostornino pretvorimo v litre, ker želimo enoto $\text{g/L}$: $250\,\text{mL} = 0{,}250\,\text{L}$.
 2. Vstavimo: $\gamma = \dfrac{12{,}5\,\text{g}}{0{,}250\,\text{L}} = 50\,\text{g/L}$.
-3. Preverimo: litra je štirikrat več kot $250\,\text{mL}$, v njem bi bilo $4 \cdot 12{,}5 = 50$ gramov glukoze.
+3. Preverimo: liter je štirikrat več kot $250\,\text{mL}$, v njem bi bilo $4 \cdot 12{,}5 = 50$ gramov glukoze.
 4. Odgovor: masna koncentracija glukoze je $50\,\text{g/L}$.
 
 ### Primer 3: Majina raztopina za nos
@@ -130,7 +130,7 @@ $m(\text{topljenca}) = w \cdot m(\text{raztopine})$, nato $m(\text{raztopine}) =
 **Rešitev:**
 
 1. Sol v začetni raztopini: $m(\text{topljenca}) = 0{,}10 \cdot 100\,\text{g} = 10\,\text{g}$.
-2. Pri dolivanju vode soli ne dodajamo in ne odvzamemo, zato je je tudi v novi raztopini $10\,\text{g}$.
+2. Pri dolivanju vode soli ne dodajamo in ne odvzamemo, zato je soli tudi v novi raztopini $10\,\text{g}$.
 3. Izračunaj sam maso nove raztopine in maso vode, nato preveri:
 
 :::premisli

@@ -207,7 +207,7 @@ const GENS = [
           const qk = q ** k;
           const grow = G0 * qk;
           const paid = (a * (qk - 1)) / (q - 1);
-          const Dk = grow - paid;
+          const Dk = roundHalfUp(grow - paid, 8); // AUDIT-320: 8195,834999… je 8195,835 in se zaokroži na 8195,84
           // Izpisana r^k in vmesna zneska z dovolj mesti, da se D_k iz njih izide na isti cent kot odgovor.
           let e = 0;
           let dQ, Q, Gs, Ps;
@@ -219,6 +219,9 @@ const GENS = [
             if (Math.abs(r2(Gs - Ps) - r2(Dk)) < 0.005) break;
           }
           if (e > 4) return null; // tik ob meji zaokrožanja: druga števila
+          // AUDIT-312: tudi zmnožek iz druge vrstice da isti cent.
+          const izVrstice = (d) => ((x) => G0 * x - (a * (x - 1)) / (q - 1))(roundHalfUp(qk, d));
+          for (let d = dQ; d <= 10; d++) if (Math.abs(r2(izVrstice(d)) - r2(Dk)) < 0.005) { dQ = d; Q = roundHalfUp(qk, d); break; }
           const eur2 = (x) => (e ? txr(x, 2 + e) : tx(x, 2));
           return {
             text: `${nm} odplačuje posojilo $${G0}$ € z $${n}$ letnimi anuitetami po $${tx(a, 2)}$ € pri letni obrestni meri $${pT}$. Koliko dolga ostane takoj po plačilu $${k}$. anuitete? Zaokroži na cent.`,
@@ -1387,6 +1390,7 @@ const GENS = [
           const n = r.int(3, 8);
           const val = 1 - (1 - p) ** n;
           if (val > 0.9995) return null;
+          const dv = decimalke(1 - val, 6, (x) => 1 - x, 4);
           return {
             text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} vsaj $1$? Zaokroži na štiri decimalke.`,
             answer: num(val, 4, [
@@ -1397,7 +1401,7 @@ const GENS = [
             hint: "Uporabi nasprotni dogodek: nobenega uspeha.",
             data: { given: [`n = ${n}`, `p = ${tx(p)}`], find: ["P(X \\ge 1)"] },
             formula: "P(X \\ge 1) = 1 - q^n",
-            solution: `$q = ${tx(1 - p)}$\n$P(X = 0) = ${tx(1 - p)}^{${n}} ${ap((1 - p) ** n, 6)} ${txr((1 - p) ** n, 6)}$\n$P(X \\ge 1) = 1 - ${txr((1 - p) ** n, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+            solution: `$q = ${tx(1 - p)}$\n$P(X = 0) = ${tx(1 - p)}^{${n}} ${ap((1 - p) ** n, dv)} ${txr((1 - p) ** n, dv)}$\n$P(X \\ge 1) = 1 - ${txr((1 - p) ** n, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
           };
         }
         if (r.next() < 0.5) {
@@ -1439,6 +1443,7 @@ const GENS = [
           const terms = Array.from({ length: k + 1 }, (_, j) => Pn(n, j, p));
           const val = terms.reduce((s, x) => s + x, 0);
           if (val < 0.0005 || val > 0.9995) return null;
+          const dv = decimalke(terms, 6, (...x) => x.reduce((a, b) => a + b, 0), 4);
           return {
             text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} največ $${k}$? Zaokroži na štiri decimalke.`,
             answer: num(val, 4, [
@@ -1449,7 +1454,7 @@ const GENS = [
             hint: `Seštej verjetnosti za $0$ do $${k}$ uspehov.`,
             data: { given: [`n = ${n}`, `p = ${tx(p)}`, `k = ${k}`], find: [`P(X \\le ${k})`] },
             formula: "P_n(k) = \\dbinom{n}{k} p^k q^{n-k}",
-            solution: `${terms.map((x, j) => `$P_{${n}}(${j}) ${ap(x, 6)} ${txr(x, 6)}$`).join(", ")}\n$P(X \\le ${k}) ${ap(val, 4)} ${tx(val, 4)}$`,
+            solution: `${terms.map((x, j) => `$P_{${n}}(${j}) ${ap(x, dv)} ${txr(x, dv)}$`).join(", ")}\n$P(X \\le ${k}) ${ap(val, 4)} ${tx(val, 4)}$`,
           };
         }
         if (t === 1) {
@@ -1520,6 +1525,7 @@ const GENS = [
         const p1 = n * p * q ** (n - 1);
         const val = 1 - p0 - p1;
         if (val < 0.0005 || val > 0.9995) return null;
+        const dv = decimalke([p0, p1], 6, (x, y) => 1 - x - y, 4);
         return {
           text: `${story(p, n)} Kolikšna je verjetnost, da bo število ${ctx.what} vsaj $2$? Zaokroži na štiri decimalke.`,
           answer: num(val, 4, [
@@ -1530,7 +1536,7 @@ const GENS = [
           hint: "Uporabi nasprotni dogodek: $0$ ali $1$ uspeh.",
           data: { given: [`n = ${n}`, `p = ${tx(p)}`], find: ["P(X \\ge 2)"] },
           formula: ["P(X \\ge 2) = 1 - P_n(0) - P_n(1)", "P_n(k) = \\dbinom{n}{k} p^k q^{n-k}"],
-          solution: `$P_{${n}}(0) = ${tx(q)}^{${n}} ${ap(p0, 6)} ${txr(p0, 6)}$\n$P_{${n}}(1) = ${n} \\cdot ${tx(p)} \\cdot ${tx(q)}^{${n - 1}} ${ap(p1, 6)} ${txr(p1, 6)}$\n$P(X \\ge 2) = 1 - ${txr(p0, 6)} - ${txr(p1, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+          solution: `$P_{${n}}(0) = ${tx(q)}^{${n}} ${ap(p0, dv)} ${txr(p0, dv)}$\n$P_{${n}}(1) = ${n} \\cdot ${tx(p)} \\cdot ${tx(q)}^{${n - 1}} ${ap(p1, dv)} ${txr(p1, dv)}$\n$P(X \\ge 2) = 1 - ${txr(p0, dv)} - ${txr(p1, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
         };
       }
       const n = r.int(5, 10);
@@ -1541,8 +1547,9 @@ const GENS = [
       for (let j = kmin; j <= n; j++) terms.push(Pn(n, j, p));
       const val = terms.reduce((s, x) => s + x, 0);
       if (val < 0.0005) return null;
+      const dv = decimalke(1 - val, 6, (x) => 1 - x, 4);
       return {
-        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ vprašanj? Zaokroži na štiri decimalke.`,
+        text: `Test ima $${n}$ vprašanj, vsako s $${m}$ ponujenimi odgovori, od katerih je pravilen natanko eden. ${nm} vse odgovore ugiba. Kolikšna je verjetnost, da ${g(nm, "bo pravilno odgovoril", "bo pravilno odgovorila")} na vsaj $${kmin}$ ${verbOf(kmin, "vprašanje", "vprašanji", "vprašanja", "vprašanj")}? Zaokroži na štiri decimalke.`,
         answer: num(val, 4, [
           { value: Pn(n, kmin, p), why: "»Vsaj« pomeni: seštej vse verjetnosti od $k$ do $n$." },
           { value: val - Pn(n, kmin, p), why: "»Vsaj $k$« vključuje tudi natanko $k$." },
@@ -1551,7 +1558,7 @@ const GENS = [
         hint: `Uspeh je pravilen odgovor, $p = \\frac{1}{${m}}$. Razmisli, ali je krajša pot neposredna vsota ali nasprotni dogodek.`,
         data: { given: [`n = ${n}`, `m = ${m}`, `k = ${kmin}`], find: [`P(X \\ge ${kmin})`] },
         formula: ["P_n(k) = \\dbinom{n}{k} p^k q^{n-k}", "P(X \\ge k) = 1 - P(X \\le k - 1)"],
-        solution: `$p = ${ft(1, m)}$, $q = ${ft(m - 1, m)}$\n$P(X \\le ${kmin - 1}) = ${Array.from({ length: kmin }, (_, j) => `P_{${n}}(${j})`).join(" + ")} ${ap(1 - val, 6)} ${txr(1 - val, 6)}$\n$P(X \\ge ${kmin}) = 1 - ${txr(1 - val, 6)} ${ap(val, 4)} ${tx(val, 4)}$`,
+        solution: `$p = ${ft(1, m)}$, $q = ${ft(m - 1, m)}$\n$P(X \\le ${kmin - 1}) = ${Array.from({ length: kmin }, (_, j) => `P_{${n}}(${j})`).join(" + ")} ${ap(1 - val, dv)} ${txr(1 - val, dv)}$\n$P(X \\ge ${kmin}) = 1 - ${txr(1 - val, dv)} ${ap(val, 4)} ${tx(val, 4)}$`,
       };
     },
   },
@@ -1886,7 +1893,7 @@ const IZB = [
     data: (a, b, k) => [`n_{\\text{dekleta}} = ${a}`, `n_{\\text{fantje}} = ${b}`, `k = ${k}`],
   },
   {
-    setup: (a, b, k) => `Med $${a + b}$ žarnicami v škatli je $${a}$ pokvarjenih. Naključno vzamemo ${nw(k, "žarnico", "žarnici", "žarnice", "žarnic")}.`,
+    setup: (a, b, k) => `Med $${a + b}$ žarnicami v škatli ${verbOf(a, "je", "sta", "so")} $${a}$ ${verbOf(a, "pokvarjena", "pokvarjeni", "pokvarjene", "pokvarjenih")}. Naključno vzamemo ${nw(k, "žarnico", "žarnici", "žarnice", "žarnic")}.`,
     j: (j) => `${verbOf(j, "je", "sta", "so")} med njimi natanko ${nw(j, "pokvarjena", "pokvarjeni", "pokvarjene", "pokvarjenih")}`,
     atl: "je med njimi vsaj ena pokvarjena",
     none: "vse vzete žarnice so brezhibne",
@@ -2012,7 +2019,7 @@ const VERJETNOST = [
           const Z = r.int(5, 12);
           const n = R + M + Z;
           return {
-            text: `V vrečki je $${R}$ rdečih, $${M}$ modrih in $${Z}$ zelenih kroglic. Na slepo izvlečemo eno. Kolikšna je verjetnost, da je rdeča ali zelena? Vpiši okrajšan ulomek.`,
+            text: `V vrečki so kroglice: ${nw(R, "rdeča", "rdeči", "rdeče", "rdečih")}, ${nw(M, "modra", "modri", "modre", "modrih")} in ${nw(Z, "zelena", "zeleni", "zelene", "zelenih")}. Na slepo izvlečemo eno. Kolikšna je verjetnost, da je rdeča ali zelena? Vpiši okrajšan ulomek.`,
             answer: frA(R + Z, n, [
               { value: (R * Z) / n ** 2, why: "Kroglica ne more biti hkrati rdeča in zelena: dogodka sta nezdružljiva, verjetnosti seštej." },
               { value: R / n, why: "Upoštevaj tudi zelene kroglice." },
@@ -2178,7 +2185,7 @@ const VERJETNOST = [
           answer: num(x, null, [
             { value: tot, why: "To je število vseh kroglic po dodajanju; odštej še rdeče." },
             { value: tot - R, why: `Po dodajanju je rdečih $${R} + ${d}$; odštej vse rdeče.` },
-            { value: (R * (qb - qa)) / qa, why: `Po dodajanju je v vrečki $${R} + ${d}$ rdečih kroglic, ne $${R}$.` },
+            { value: (R * (qb - qa)) / qa, why: `Po dodajanju ${verbOf(R + d, "je", "sta", "so")} v vrečki $${R} + ${d}$ ${verbOf(R + d, "rdeča kroglica", "rdeči kroglici", "rdeče kroglice", "rdečih kroglic")}, ne $${R}$.` },
           ]),
           hint: "Število modrih kroglic označi z $m$ in zapiši verjetnost za rdečo po dodajanju. Dobiš enačbo za $m$.",
           data: { given: [`n_{\\text{rdeče}} = ${R}`, `d = ${d}`, `P(R) = \\frac{${qa}}{${qb}}`], find: ["m"] },
@@ -2223,7 +2230,7 @@ const VERJETNOST = [
             ? `Nasprotni dogodek: sama dekleta ($\\dbinom{${f}}{${k}} = ${z0}$) ali sami fantje ($\\dbinom{${b}}{${k}} = ${zb}$).\n$P(A) = 1 - \\dfrac{${z0} + ${zb}}{${tot}} ${ap(val, 4)} ${tx(val, 4)}$`
             : `Brez fantov: $\\dbinom{${f}}{${k}} = ${z0}$; natanko en fant: $${b} \\cdot \\dbinom{${f}}{${k - 1}} = ${z1}$.\n${v === 0 ? `$P(A) = 1 - \\dfrac{${z0} + ${z1}}{${tot}}` : `$P(A) = \\dfrac{${z0} + ${z1}}{${tot}}`} ${ap(val, 4)} ${tx(val, 4)}$`;
         return {
-          text: `V razredu je $${f}$ deklet in $${b}$ fantov. Z žrebom izberejo ${nw(k, "dijaka", "dijaka", "dijake", "dijakov")} za šolsko tekmovanje. Kolikšna je verjetnost, da ${ev}? Zaokroži na štiri decimalke.`,
+          text: `V razredu ${verbOf(f, "je", "sta", "so")} $${f}$ ${verbOf(f, "dekle", "dekleti", "dekleta", "deklet")} in $${b}$ ${verbOf(b, "fant", "fanta", "fantje", "fantov")}. Z žrebom izberejo ${nw(k, "dijaka", "dijaka", "dijake", "dijakov")} za šolsko tekmovanje. Kolikšna je verjetnost, da ${ev}? Zaokroži na štiri decimalke.`,
           answer: num(val, 4, ms),
           hint: v === 1 ? "Razdeli dogodek na dva nezdružljiva primera: nobenega fanta in natanko en fant." : "Preštej nasprotni dogodek in ga odštej od $1$. Pazi, iz katerih primerov je sestavljen.",
           data: { given: [`n_{\\text{dekleta}} = ${f}`, `n_{\\text{fantje}} = ${b}`, `k = ${k}`], find: ["P(A)"] },
@@ -2271,14 +2278,14 @@ const VERJETNOST = [
               ? [{ value: 2 / n, why: "To je verjetnost, da sedita skupaj; iščemo nasprotni dogodek." }, { value: 1 - 1 / n, why: "Pri razporeditvah skupaj sta v bloku dva vrstna reda." }]
               : [{ value: 1 / (n * (n - 1)), why: "Na krajih vrste lahko sedita v dveh vrstnih redih." }, { value: 2 / n, why: "Oba morata sedeti na krajih: ostali sedijo na srednjih stolih." }];
         return {
-          text: `V eni vrsti je $${n}$ stolov. Nanje se naključno posede $${n}$ prijateljev, med njimi ${X} in ${Y}. Kolikšna je verjetnost, da ${ev}? Vpiši okrajšan ulomek.`,
+          text: `V eni vrsti ${verbOf(n, "je", "sta", "so")} ${nw(n, "stol", "stola", "stoli", "stolov")}. Nanje se naključno ${verbOf(n, "posede", "posedeta", "posedejo")} ${nw(n, "prijatelj", "prijatelja", "prijatelji", "prijateljev")}, med njimi ${X} in ${Y}. Kolikšna je verjetnost, da ${ev}? Vpiši okrajšan ulomek.`,
           answer: frA(fav, fn, ms),
           hint: v === 2 ? "Najprej posedi oba na kraja vrste, nato preostale na srednje stole." : "Osebi, ki sedita skupaj, obravnavaj kot en blok. Na koliko načinov lahko sedita v bloku?",
           data: { given: [`n = ${n}`], find: ["P(A)"] },
           formula: ["P_n = n!", PKL],
           solution:
             v === 2
-              ? `Vseh razporeditev je $${n}! = ${fn}$.\nNa kraja ju posedemo na $2$ načina, ostale na $${n - 2}! = ${fact(n - 2)}$ načinov: $2 \\cdot ${fact(n - 2)} = ${fav}$.\n$P(A) = ${fq(fav, fn)}$`
+              ? `Vseh razporeditev je $${n}! = ${fn}$.\nNa kraja ju posedemo na $2$ načina, ostale na $${n - 2}! = ${fact(n - 2)}$ ${verbOf(fact(n - 2), "način", "načina", "načine", "načinov")}: $2 \\cdot ${fact(n - 2)} = ${fav}$.\n$P(A) = ${fq(fav, fn)}$`
               : `Vseh razporeditev je $${n}! = ${fn}$.\nBlok obeh in ostali: $${n - 1}! = ${fact(n - 1)}$ razporeditev, v bloku $2$ vrstna reda: $2 \\cdot ${fact(n - 1)} = ${blok}$.\n${v === 0 ? `$P(A) = ${fq(blok, fn)}$` : `$P(A) = 1 - ${ft(blok, fn)} = ${ft(fn - blok, fn)}$`}`,
         };
       }
@@ -2447,7 +2454,7 @@ const VERJETNOST = [
           formula: "P(A \\cdot B) = P(A) \\cdot P(B \\mid A)",
           solution:
             v === 0
-              ? `$A$: prva je rdeča, $P(A) = \\dfrac{${R}}{${n}}$\n$B$: druga je modra. Ostane še $${n - 1}$ kroglic, od tega $${M}$ modrih: $P(B \\mid A) = \\dfrac{${M}}{${n - 1}}$\n$P(A \\cdot B) = \\dfrac{${R}}{${n}} \\cdot \\dfrac{${M}}{${n - 1}} = ${fq(a, b)}$`
+              ? `$A$: prva je rdeča, $P(A) = \\dfrac{${R}}{${n}}$\n$B$: druga je modra. Ostane še $${n - 1}$ kroglic, od tega ${nw(M, "modra", "modri", "modre", "modrih")}: $P(B \\mid A) = \\dfrac{${M}}{${n - 1}}$\n$P(A \\cdot B) = \\dfrac{${R}}{${n}} \\cdot \\dfrac{${M}}{${n - 1}} = ${fq(a, b)}$`
               : `$A$: prva je modra, $P(A) = \\dfrac{${M}}{${n}}$\n$B$: tudi druga je modra. Ostane še $${n - 1}$ kroglic, od tega ${nw(M - 1, "modra", "modri", "modre", "modrih")}: $P(B \\mid A) = \\dfrac{${M - 1}}{${n - 1}}$\n$P(A \\cdot B) = \\dfrac{${M}}{${n}} \\cdot \\dfrac{${M - 1}}{${n - 1}} = ${fq(a, b)}$`,
         };
       }
@@ -2464,22 +2471,22 @@ const VERJETNOST = [
           const c =
             r.int(0, 1) === 0
               ? {
-                  intro: `Med maturanti šole je $${f}$ deklet in $${b}$ fantov. Matematiko na višji ravni piše $${x}$ deklet in $${y}$ fantov.`,
+                  intro: `Med maturanti šole ${verbOf(f, "je", "sta", "so")} $${f}$ ${verbOf(f, "dekle", "dekleti", "dekleta", "deklet")} in $${b}$ ${verbOf(b, "fant", "fanta", "fantje", "fantov")}. Matematiko na višji ravni ${verbOf(x, "piše", "pišeta", "pišejo")} $${x}$ ${verbOf(x, "dekle", "dekleti", "dekleta", "deklet")} in $${y}$ ${verbOf(y, "fant", "fanta", "fantje", "fantov")}.`,
                   q1: "Naključno izberemo maturanta, ki piše višjo raven. Kolikšna je verjetnost, da je to dekle?",
                   q2: "Naključno izberemo fanta. Kolikšna je verjetnost, da piše matematiko na višji ravni?",
                   G1: "D", L: "V", G2: "F",
                   def: "$D$: izbrani maturant je dekle, $F$: izbrani maturant je fant, $V$: izbrani maturant piše višjo raven.",
-                  s1: `Višjo raven piše $${x} + ${y} = ${x + y}$ maturantov, od tega $${x}$ deklet.`,
+                  s1: `Višjo raven ${verbOf(x + y, "piše", "pišeta", "pišejo")} $${x} + ${y} = ${x + y}$ ${verbOf(x + y, "maturant", "maturanta", "maturanti", "maturantov")}, od tega $${x}$ ${verbOf(x, "dekle", "dekleti", "dekleta", "deklet")}.`,
                   s2: `Fantov je $${b}$, od tega jih višjo raven piše $${y}$.`,
                   share: "To je delež deklet med vsemi maturanti; upoštevaj pogoj.",
                 }
               : {
-                  intro: `V anketi je sodelovalo $${f}$ dijakov prvih letnikov in $${b}$ dijakov četrtih letnikov. S kolesom v šolo hodi $${x}$ dijakov prvih in $${y}$ dijakov četrtih letnikov.`,
+                  intro: `V anketi ${verbOf(f, "je sodeloval", "sta sodelovala", "so sodelovali", "je sodelovalo")} $${f}$ ${verbOf(f, "dijak", "dijaka", "dijaki", "dijakov")} prvih letnikov in $${b}$ ${verbOf(b, "dijak", "dijaka", "dijaki", "dijakov")} četrtih letnikov. S kolesom v šolo ${verbOf(x, "hodi", "hodita", "hodijo")} $${x}$ ${verbOf(x, "dijak", "dijaka", "dijaki", "dijakov")} prvih in $${y}$ ${verbOf(y, "dijak", "dijaka", "dijaki", "dijakov")} četrtih letnikov.`,
                   q1: "Naključno izberemo dijaka, ki hodi v šolo s kolesom. Kolikšna je verjetnost, da je iz prvega letnika?",
                   q2: "Naključno izberemo dijaka četrtega letnika. Kolikšna je verjetnost, da hodi v šolo s kolesom?",
                   G1: "L_1", L: "K", G2: "L_4",
                   def: "$L_1$: izbrani dijak je iz prvega letnika, $L_4$: izbrani dijak je iz četrtega letnika, $K$: izbrani dijak hodi v šolo s kolesom.",
-                  s1: `S kolesom hodi $${x} + ${y} = ${x + y}$ anketiranih, od tega $${x}$ iz prvega letnika.`,
+                  s1: `S kolesom ${verbOf(x + y, "hodi", "hodita", "hodijo")} $${x} + ${y} = ${x + y}$ ${verbOf(x + y, "anketirani", "anketirana", "anketirani", "anketiranih")}, od tega $${x}$ iz prvega letnika.`,
                   s2: `Dijakov četrtega letnika je $${b}$, od tega jih s kolesom hodi $${y}$.`,
                   share: "To je delež dijakov prvega letnika med vsemi anketiranimi; upoštevaj pogoj.",
                 };
@@ -2589,7 +2596,7 @@ const VERJETNOST = [
           const Lc = lcm(b1, b2);
           const vsota = `${ft(a1, b1)} + ${ft(a2, b2)} = ${fq(a1 * (Lc / b1) + a2 * (Lc / b2), Lc)}`;
           return {
-            text: `${VR}V prvi škatli je $${r1}$ rdečih in $${m1}$ modrih kroglic, v drugi pa $${r2}$ rdečih in $${m2}$ modrih. ${die ? "Vržemo kocko: če pade šestica, izvlečemo kroglico iz prve škatle, sicer iz druge." : "Vržemo kovanec: če pade grb, izvlečemo kroglico iz prve škatle, sicer iz druge."} Kolikšna je verjetnost, da izvlečemo rdečo kroglico? Vpiši okrajšan ulomek.`,
+            text: `${VR}V prvi škatli so kroglice: ${nw(r1, "rdeča", "rdeči", "rdeče", "rdečih")} in ${nw(m1, "modra", "modri", "modre", "modrih")}, v drugi pa ${nw(r2, "rdeča", "rdeči", "rdeče", "rdečih")} in ${nw(m2, "modra", "modri", "modre", "modrih")}. ${die ? "Vržemo kocko: če pade šestica, izvlečemo kroglico iz prve škatle, sicer iz druge." : "Vržemo kovanec: če pade grb, izvlečemo kroglico iz prve škatle, sicer iz druge."} Kolikšna je verjetnost, da izvlečemo rdečo kroglico? Vpiši okrajšan ulomek.`,
             answer: frA(N, D, [
               { value: (r1 + r2) / (n1 + n2), why: "Kroglic iz obeh škatel ne smeš združiti: uporabi verjetnostno drevo." },
               { value: (pn * r1) / (pd * n1), why: "Seštej obe poti do rdeče kroglice." },
@@ -2709,7 +2716,7 @@ const VERJETNOST = [
           hint: "Preštej izbire z vsaj eno rdečo kroglico (pomagaj si z nasprotnim dogodkom) in med njimi tiste z dvema rdečima.",
           data: { given: [`n_{\\text{rdeče}} = ${R}`, `n_{\\text{modre}} = ${M}`], find: ["P(A \\mid B)"] },
           formula: "P(A \\mid B) = \\dfrac{n(A \\cdot B)}{n(B)}",
-          solution: `Vseh izbir je $\\dbinom{${n}}{2} = ${all}$, brez rdeče $\\dbinom{${M}}{2} = ${C(M, 2)}$.\n$B$ (vsaj ena rdeča): $${all} - ${C(M, 2)} = ${some}$ izbir; $A \\cdot B$ (obe rdeči): $\\dbinom{${R}}{2} = ${C(R, 2)}$\n$P(A \\mid B) = ${fq(C(R, 2), some)}$`,
+          solution: `Vseh izbir je $\\dbinom{${n}}{2} = ${all}$, brez rdeče $\\dbinom{${M}}{2} = ${C(M, 2)}$.\n$B$ (vsaj ena rdeča): $${all} - ${C(M, 2)} = ${some}$ ${verbOf(some, "izbira", "izbiri", "izbire", "izbir")}; $A \\cdot B$ (obe rdeči): $\\dbinom{${R}}{2} = ${C(R, 2)}$\n$P(A \\mid B) = ${fq(C(R, 2), some)}$`,
         };
       }
       if (t === 3) {

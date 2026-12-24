@@ -295,7 +295,7 @@ Alkalijske kovine so ravno nasprotje: elektrona nočejo obdržati. Večji kot je
 = 39,3 % | 0,1
 ~ 60,7 | To je masni delež klora. Natrij je lažji del soli.
 ~ 64,8 | Maso natrija si delil z maso klora. Deliti moraš z molsko maso cele spojine.
-> $M(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\,\text{g/mol}$, $w(\mathrm{Na}) = \dfrac{23}{58{,}5} = 0{,}393 = 39{,}3\,\%$.
+> $M(\mathrm{NaCl}) = 23 + 35{,}5 = 58{,}5\,\text{g/mol}$, $w(\mathrm{Na}) = \dfrac{23}{58{,}5} \approx 0{,}393 = 39{,}3\,\%$.
 
 ? Natrij, železo in baker so kovine. Katera trditev o natriju drži?
 - Natrij ima višje tališče kot železo, ker je bolj reaktiven.
