@@ -99,6 +99,7 @@ export function odpriModel(el, mod, opts = {}) {
   let casIzpisa = 0;
   let cas = 0;
   const pocisti = [];
+  let api = null; // nastavljen šele po uspeli gradnji
 
   el.replaceChildren();
   el.classList.add("k3", "k3-pregled");
@@ -1033,7 +1034,7 @@ export function odpriModel(el, mod, opts = {}) {
     } catch {}
     if (model?.group) kit?.scene.remove(model.group);
     if (!kit) {
-      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, obUnicenju: () => api.unici() }); // obUnicenju: v lekciji oder opazi, da ga ni več na strani
+      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, obUnicenju: () => api?.unici() }); // obUnicenju: v lekciji oder opazi, da ga ni več na strani
       poveziGumbVrtenja(btnVrtenje, kit, icon, t);
       oder.append(orodja, povzetekEl);
       kit.naTap((ndc) => {
@@ -1348,7 +1349,7 @@ export function odpriModel(el, mod, opts = {}) {
   }
 
   zgradiVse(false);
-  const api = {
+  api = {
     get kit() {
       return kit;
     },
