@@ -136,7 +136,7 @@ function programVzporedno(gl, fs, ext, preklic = () => false) {
         throw mrtev() ? napakaIzgube() : e;
       }
     });
-    vrstaBrez = o.catch(() => {});
+    vrstaBrez = o.then(() => {}, () => {}); // brez rezultata: program bi platno zaprtega mikroskopa držal v pomnilniku
     return o;
   }
   const g = zgradi(gl, fs);
