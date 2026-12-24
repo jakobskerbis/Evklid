@@ -87,7 +87,13 @@ Eulerjeva napaka pri $h = 0{,}1$ je približno $0{,}08$. Koliko korakov več pot
 Napaka je sorazmerna s $h$, zato mora biti korak desetkrat krajši, korakov pa desetkrat več. Za šest decimalk bi jih potreboval milijone, z njimi pa bi rasla tudi vsota zaokrožitvenih napak.
 :::
 
-**4. Boljši naklon: Heunova metoda.** Eulerjev korak uporabi samo naklon na začetku. Na koncu koraka je naklon drugačen, zato vzemimo povprečje obeh. Prave vrednosti na koncu ne poznamo, zato jo napovemo z Eulerjem:
+**4. Boljši naklon: Heunova metoda.** Eulerjev korak uporabi samo naklon na začetku. S katerim naklonom bi pri hlapih zadel bolje? V skici najprej sam nastavi konec koraka, nato pokaži pravo rešitev in poskusi še metodi Euler in Heun. RK4 pride na vrsto v 6. točki.
+
+:::skica izbira-naklona/korak
+opis: Interaktivna skica enega koraka dolžine 1 ura za hlape z začetno koncentracijo 8. Učenec z ročajem izbere naklon koraka in ga primerja z metodami. Euler z naklonom −4 pristane pri 4, Heun z naklonom −3 pri 5, RK4 z naklonom −3,1458 pri 4,8542. Prava vrednost je 4,8522.
+:::
+
+Na koncu koraka je naklon drugačen, zato vzemimo povprečje obeh. Prave vrednosti na koncu ne poznamo, zato jo napovemo z Eulerjem:
 
 $$k_1 = f(t_n, y_n)$$
 
@@ -129,7 +135,7 @@ $$k_4 = f(t_n + h,\ y_n + hk_3)$$
 
 $$y_{n+1} = y_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$$
 
-Uteži $1, 2, 2, 1$ niso naključne. Če je $f$ odvisna samo od $t$, sta srednja naklona enaka in dobimo Simpsonovo pravilo z utežmi $1, 4, 1$. Pri hlapih s $h = 1$ so nakloni $-4$; $-3$; $-3{,}25$ in $-2{,}375$, zato je $y_1 \approx 4{,}8542$. Prava vrednost je $4{,}8522$. Globalne napake po dveh urah so:
+Uteži $1, 2, 2, 1$ niso naključne. Če je $f$ odvisna samo od $t$, sta srednja naklona enaka in dobimo Simpsonovo pravilo z utežmi $1, 4, 1$. Pri hlapih s $h = 1$ so nakloni $-4$; $-3$; $-3{,}25$ in $-2{,}375$ (gumb RK4 v skici pokaže, kje so izmerjeni), zato je $y_1 \approx 4{,}8542$. Prava vrednost je $4{,}8522$. Globalne napake po dveh urah so:
 
 | $h$ | Euler | Heun | RK4 |
 |---|---|---|---|
@@ -445,6 +451,7 @@ f_t | parcialni odvod $f$ po času | | |
 f_y | parcialni odvod $f$ po $y$ | | |
 h | dolžina koraka | h = t_{n+1} - t_n | |
 n | številka koraka | | – |
+T | končni čas intervala | | h | v Primeru 2 je $T$ temperatura
 L | Lipschitzeva konstanta | | |
 M | zgornja meja za $\lvert y''\rvert$ | | |
 \xi_n | točka med $t_n$ in $t_{n+1}$ | | |

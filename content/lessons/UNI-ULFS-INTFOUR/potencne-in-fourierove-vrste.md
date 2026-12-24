@@ -9,7 +9,7 @@ Izpitna naloga, ki je zdaj še ne moreš rešiti v celoti: *Tranzistorsko stikal
 
 Točko (a) uganeš. Za (b) moraš periodično funkcijo razstaviti na sinuse, za (c) in (d) pa moraš vedeti, **v kakšnem smislu** neskončna vsota funkcij sploh konvergira. Isto vprašanje se pojavi, ko finančnik sešteje neskončno mnogo prihodnjih plačil, ko fizik opiše zven strune ali ko program računa $e^x$ s končno mnogo členi.
 
-Spodaj gradimo v majhnih korakih: najprej konvergenca zaporedij in vrst funkcij, nato potenčne vrste, nazadnje Fourierove. Vsak korak sproti preizkusi kratko vprašanje. Odgovor na nalogo s stikalom te čaka na koncu razlage. Potrebuješ limito, številske vrste, odvod in integracijo po delih.
+Spodaj gradimo v majhnih korakih: najprej konvergenca zaporedij in vrst funkcij, nato potenčne vrste, nazadnje Fourierove. Vsak korak sproti preizkusi kratko vprašanje. Odgovor na nalogo s stikalom te čaka v 10. koraku razlage. Potrebuješ limito, številske vrste, odvod in integracijo po delih.
 
 ## Razlaga
 
@@ -39,6 +39,8 @@ Vrsta $\sum u_n(x)$ konvergira enakomerno, če enakomerno konvergira zaporedje n
 
 - Če $\sum u_n$ konvergira enakomerno, jo smemo na $[a, b]$ integrirati členoma: $\int_a^b \sum u_n\,dx = \sum \int_a^b u_n\,dx$.
 - Če so $u_n$ zvezno odvedljive, $\sum u_n$ konvergira vsaj v eni točki in $\sum u_n'$ konvergira **enakomerno**, smemo vrsto odvajati členoma.
+
+**Dokaz.** Naj bo $s$ vsota in $s_N$ delna vsota. Razlika integralov $s$ in $s_N$ je po velikosti največ $(b - a)\sup|s - s_N|$ in gre proti $0$; to je prva točka. Pri drugi označimo $g = \sum u_n'$, ki je zvezna, in izberemo točko $a_1$, v kateri vrsta $\sum u_n$ konvergira. Po prvi točki je $\int_{a_1}^x g\,dt = \sum\left(u_n(x) - u_n(a_1)\right)$, torej je $s(x) = s(a_1) + \int_{a_1}^x g\,dt$ in $s' = g$. $\square$
 
 Pogoj pri odvodu velja za vrsto odvodov, ne za prvotno vrsto. Funkcije $\frac{\sin nx}{n}$ gredo enakomerno proti $0$, njihovi odvodi $\cos nx$ pa ne gredo nikamor.
 
@@ -169,6 +171,30 @@ podnapis: Delna vsota s številom lihih harmonikov N = {N}
 
 Premikaj drsnik in glej dve mesti hkrati: sredino ravnega dela, kjer se valovanje umirja, in vrh tik ob preklopu, ki se zoži, a ne zniža pod $26\,\mathrm{V}$.
 
+V naslednji skici ločiš obe vrsti konvergence. Najprej izberi točko in povečuj število harmonikov, dokler napaka v njej ne pade v pas. Nato točko približaj preklopu in poglej, koliko harmonikov zdaj potrebuješ. Nazadnje preklopi na dvig odmikača, zvezno funkcijo z ogliščem iz Primera 3.
+
+:::skica enakomernost/pas
+opis: Interaktivna skica. Okoli napetosti stikala 24 V in 0 V je pas s polovično širino 1 V, vanj rišemo delno vsoto s tremi lihimi harmoniki. V izbrani točki 0,2 ms je napaka 1,8 V in z več harmoniki pade v pas, največja napaka blizu preklopa pa ostane 12 V. Pri zveznem dvigu odmikača od 15 harmonikov naprej v pasu 0,25 mm leži cel graf. Učenec spreminja število harmonikov, točko in funkcijo.
+:::
+
+**11. Ko periode ni: Fourierova transformacija.** Če stikalo vklopi samo enkrat, se napetost ne ponavlja. Tak sunek si predstavljamo kot periodično funkcijo, ki ji perioda $T$ raste čez vse meje. Razmik med harmoniki $\omega_0 = \frac{2\pi}{T}$ se tedaj krči, namesto posameznih frekvenc dobimo zvezen spekter, vsota preide v integral.
+
+**Definicija.** **Fourierova transformacija** absolutno integrabilne funkcije $f$ na $\mathbb{R}$ je
+
+$$F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt.$$
+
+**Izrek (obratna formula).** Če je $f$ absolutno integrabilna in na vsakem končnem intervalu odsekoma gladka, je
+
+$$\frac{f(t^-) + f(t^+)}{2} = \frac{1}{2\pi}\lim_{A \to \infty}\int_{-A}^A F(\omega)e^{i\omega t}\,d\omega.$$
+
+To je Dirichletov izrek brez periode: tudi tu v skoku dobimo sredino.
+
+Zgled: en sam sunek $24\,\mathrm{V}$, dolg $t_0 = 1\,\mathrm{ms}$. Za $\omega \ne 0$ je $F(\omega) = U\frac{1 - e^{-i\omega t_0}}{i\omega}$, zato je
+
+$$|F(\omega)| = \frac{2U}{|\omega|}\left|\sin\frac{\omega t_0}{2}\right|.$$
+
+Pri $\omega = 1000\pi\,\mathrm{s^{-1}}$ je to $\frac{48}{1000\pi} = 0{,}0153\,\mathrm{V\,s}$. Kompleksni koeficient periodične napetosti pri isti frekvenci je po velikosti $\frac{b_1}{2} = 7{,}64\,\mathrm{V}$, kar je natanko $\frac{1}{T}|F(\omega_0)|$. Splošno velja $\gamma_n = \frac{1}{T}F(n\omega_0)$: koeficienti vrste so vrednosti transformacije ene periode, vzete na razdalji $\omega_0$.
+
 ## Rešeni primeri
 
 ### Primer 1 (lažji): sedanja vrednost rastoče rente
@@ -285,6 +311,7 @@ $$b_n = \frac2T\int_0^T f\sin n\omega_0 t\,dt$$
 
 - **Dirichletov izrek**: pri odsekoma gladki funkciji je vsota $\frac{f(t^-) + f(t^+)}{2}$.
 - **Gladkost**: skok da koeficiente $\frac1n$ in Gibbsov pojav, oglišče $\frac{1}{n^2}$ in enakomerno konvergenco.
+- **Fourierova transformacija** $F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$ prevzame vlogo koeficientov, kadar funkcija ni periodična.
 
 ## Za izpit
 
@@ -295,7 +322,8 @@ Znati moraš povedati:
 - izrek o konvergenčnem polmeru z dokazom (primerjava z geometrijsko vrsto),
 - izpeljavo Fourierovih koeficientov iz ortogonalnosti in vlogo enakomerne konvergence v njej,
 - Dirichletov izrek s pogoji in vrednostjo v skoku,
-- izrek o enakomerni konvergenci Fourierove vrste zvezne odsekoma gladke funkcije ter Parsevalovo enakost.
+- izrek o enakomerni konvergenci Fourierove vrste zvezne odsekoma gladke funkcije ter Parsevalovo enakost,
+- definicijo Fourierove transformacije in njeno zvezo s kompleksnimi koeficienti.
 
 ### Naloga 1
 
@@ -468,6 +496,12 @@ a_n | Fourierov koeficient pri kosinusu | |
 b_n | Fourierov koeficient pri sinusu | |
 a_n', b_n' | Fourierova koeficienta odvoda | |
 \gamma_n | kompleksni Fourierov koeficient | \gamma_n = \frac{a_n - ib_n}{2} | | za $n \ge 1$
+F | Fourierova transformacija funkcije $f$ | F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt | | enota $f$ krat sekunda
+\omega | krožna frekvenca | | s^{-1}
+t_0 | dolžina enega sunka | | s | tu $1\,\mathrm{ms}$
+A | meja integracije po frekvenci | | s^{-1}
+g | vsota vrste odvodov | |
+a_1 | točka, v kateri vrsta konvergira | |
 u | napetost stikala | | V
 U | napetost vira | | V | tu $24\,\mathrm{V}$
 \vartheta | temperatura v hranilniku | | °C
@@ -512,4 +546,7 @@ vrednost: pi^6/960 | 1.0014
 vrednost: 0.5^9 | 0.001953
 vrednost: 0.5^10 | 0.000977
 enako: 1-0.2+0.2^2/2 | 0.82
+vrednost: 48/(1000*pi) | 0.0153
+vrednost: 24/pi | 7.64
+vrednost: 0.01528/0.002 | 7.64
 >>

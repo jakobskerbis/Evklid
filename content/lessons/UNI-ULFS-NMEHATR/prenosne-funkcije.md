@@ -217,6 +217,51 @@ Polov ni treba vedno izračunati. Za polinom **drugega reda** $a_2 s^2 + a_1 s +
 
 $$a_2 a_1 > a_3 a_0$$
 
+### Šesta razlika: ojačenje je odvisno od frekvence
+
+Statični element sinusno nihanje poveča $K$-krat, naj bo počasno ali hitro. Dinamični sistem hitremu nihanju težje sledi. Koliko, pove kar $G$, če vanjo vstavimo $s = \mathrm{j}\omega$.
+
+**Izrek (o frekvenčnem odzivu).** Naj bo sistem s pravilno racionalno funkcijo $G$ stabilen in $u(t) = A\sin\omega t$. Ko prehodni pojav zamre, je izhod nihanje z **isto** frekvenco:
+
+$$y(t) = A\,|G(\mathrm{j}\omega)|\,\sin(\omega t + \varphi), \qquad \varphi = \arg G(\mathrm{j}\omega)$$
+
+**Dokaz.** Vzemimo vhod $A e^{\mathrm{j}\omega t}$ s transformiranko $\dfrac{A}{s - \mathrm{j}\omega}$. Število $\mathrm{j}\omega$ ni pol $G$, zato je v razcepu $Y$ na parcialne ulomke natanko en člen s tem polom, $\dfrac{A\,G(\mathrm{j}\omega)}{s - \mathrm{j}\omega}$. Vsi drugi členi pripadajo polom $G$ z negativnim realnim delom in zamrejo. Ostane $A\,G(\mathrm{j}\omega)e^{\mathrm{j}\omega t} = A\,|G(\mathrm{j}\omega)|\,e^{\mathrm{j}(\omega t + \varphi)}$. Koeficienti sistema so realni, zato imaginarnemu delu vhoda, $A\sin\omega t$, pripada imaginarni del izhoda. $\blacksquare$
+
+Funkcijo $G(\mathrm{j}\omega)$ imenujemo **frekvenčni odziv**. Na **Bodejevem diagramu** je frekvenca v logaritemskem merilu, ojačenje pa v decibelih, $20\log_{10}|G(\mathrm{j}\omega)|$; drugi del diagrama kaže fazo $\varphi$. Za prvi red dobimo
+
+$$|G(\mathrm{j}\omega)| = \frac{K}{\sqrt{1 + \omega^2T^2}}, \qquad \varphi = -\arctan\omega T$$
+
+Pri **lomni frekvenci** $\omega = 1/T$ amplituda pade na $1/\sqrt{2} \approx 0{,}707$ statične, to je za $3\,\mathrm{dB}$, izhod pa zaostaja za $45^\circ$. Daleč nad njo vsaka desetkrat višja frekvenca vzame še $20\,\mathrm{dB}$. Lomna frekvenca je kar oddaljenost pola od izhodišča: pogon A ima $2{,}5\,\mathrm{rad/s}$, pogon B $10\,\mathrm{rad/s}$.
+
+:::risba graf
+opis: Amplitudni del Bodejevega diagrama za pogona A in B glede na statično ojačenje. Vodoravno je krožna frekvenca v logaritemskem merilu od 0,1 do 1000 radianov na sekundo, navpično decibeli od −60 do 5. Obe krivulji sta sprva pri 0. Pogon A se prelomi pri 2,5, pogon B pri 10 radianih na sekundo; tam sta obe pri −3 decibelih, nato padata za 20 decibelov na dekado.
+x: -1 .. 3 | 1 | ω [rad/s]
+y: -60 .. 10 | 10 | dB
+višina: 280
+oznake: ne
+oznakax: -1 | 0,1
+oznakax: 0 | 1
+oznakax: 1 | 10
+oznakax: 2 | 100
+oznakax: 3 | 1000
+oznakay: 0 | 0
+oznakay: -20 | −20
+oznakay: -40 | −40
+oznakay: -60 | −60
+f: -10*log(1 + (0,4*10^x)^2) | modra
+f: -10*log(1 + (0,1*10^x)^2) | oranžna debelo
+točka: 0,39794; -3,0103 | 2,5 | pod | modra
+točka: 1; -3,0103 | | nad | oranžna
+napis: 1; 1 | 10 | nad | oranžna
+napis: 1,3; -24 | pogon A | pod levo | modra
+napis: 2; -19 | pogon B | desno | oranžna
+podnapis: Hitrejši pogon sledi tudi višjim frekvencam
+:::
+
+Pri drugem redu z malo dušenja amplituda najprej naraste, preden pade. Imenovalec $|G(\mathrm{j}\omega)|$ je najmanjši pri $\omega^2 = \omega_0^2(1 - 2\zeta^2)$, če je $\zeta < 1/\sqrt{2}$. To je **resonanca**; vrh je $\dfrac{1}{2\zeta\sqrt{1 - \zeta^2}}$-krat višji od statičnega ojačenja.
+
+**Kaj delajo ničle?** Stabilnosti ne spremenijo, spremenijo pa obliko odziva. Če ima $G$ ničlo $\mathrm{j}\omega$, nihanja s to frekvenco sploh ne prepusti; tako deluje zaporni filter za omrežni brum. Realna ničla $z \ne 0$ prinese faktor $1 - s/z$, zato odzivu $y$ brez ničle prišteje $-y'(t)/z$. Ničla v levi polravnini odziv pospeši in lahko povzroči prenihaj tudi pri realnih polih, ničla v desni pa izhod najprej potisne v napačno smer.
+
 ### Kaj ostane enako: vezave blokov
 
 Dva zaporedna statična elementa imata skupno ojačenje $K_1 K_2$. S prenosnimi funkcijami je enako, če drugi blok prvega ne obremenjuje:
@@ -224,7 +269,35 @@ Dva zaporedna statična elementa imata skupno ojačenje $K_1 K_2$. S prenosnimi 
 - **zaporedno:** $Y = G_2 (G_1 U)$, zato je $G = G_1 G_2$;
 - **vzporedno:** $Y = G_1 U + G_2 U$, zato je $G = G_1 + G_2$.
 
-Nova je vezava, pri kateri se izhod vrne na vhod. Naj bo $R$ želena vrednost, $E = R - HY$ razlika in $Y = GE$. Vstavimo in izrazimo $Y$: $(1 + GH)Y = GR$. **Negativna povratna zveza** ima torej prenosno funkcijo
+Takšne zveze rišemo z **bločnim diagramom**: blok množi signal s svojo prenosno funkcijo, krog signale sešteje ali odšteje, iz razcepišča gre isti signal v obe veji.
+
+Nova je vezava, pri kateri se izhod vrne na vhod.
+
+:::risba skica
+opis: Bločni diagram negativne povratne zveze. Želena vrednost R vstopi v krog s plusom, iz njega gre razlika E v blok G, iz bloka izhod Y. Od izhoda se veja vrne skozi blok H v isti krog z minusom.
+območje: -0,6; -0,3 .. 10,6; 4,3
+krog: 2; 3 | 0,35
+pravokotnik: 4; 2,4 .. 6; 3,6
+pravokotnik: 4; 0,2 .. 6; 1,4
+puščica: 0; 3 -> 1,65; 3
+puščica: 2,35; 3 -> 4; 3
+puščica: 6; 3 -> 10; 3
+črta: 8; 3 -> 8; 0,8
+puščica: 8; 0,8 -> 6; 0,8
+črta: 4; 0,8 -> 2; 0,8
+puščica: 2; 0,8 -> 2; 2,65
+točka: 8; 3
+napis: 0,4; 3,1 | R | nad
+napis: 3,1; 3,1 | E | nad
+napis: 9,2; 3,1 | Y | nad
+napis: 5; 3 | G | sredina | debelo
+napis: 5; 0,8 | H | sredina | debelo
+napis: 1,5; 3,1 | + | nad
+napis: 1,9; 2,2 | − | levo
+podnapis: Negativna povratna zveza
+:::
+
+Naj bo $R$ želena vrednost, $E = R - HY$ razlika in $Y = GE$. Vstavimo in izrazimo $Y$: $(1 + GH)Y = GR$. **Negativna povratna zveza** ima torej prenosno funkcijo
 
 $$\frac{Y(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$
 
@@ -235,6 +308,18 @@ Motor s prenosno funkcijo $\dfrac{20}{0{,}4s + 1}$ zapreš v povratno zvezo s $H
 ---
 Hitrejša. Karakteristična enačba je $0{,}4s + 1 + 0{,}15 \cdot 20 = 0$, torej $0{,}4s + 4 = 0$ in $s = -10\,\mathrm{s^{-1}}$. Časovna konstanta pade z $0{,}4\,\mathrm{s}$ na $0{,}1\,\mathrm{s}$. Cena: potrebna je večja začetna napetost, statično ojačenje zanke pa je $3/4$, zato ostane trajna napaka.
 :::
+
+V resnični zanki zamujata tudi ojačevalnik in filter pred motorjem. Naj ima vsak časovno konstanto $0{,}1\,\mathrm{s}$. Želena hitrost skoči na $120\,\mathrm{rad/s}$, ti pa povečuješ $K_r$, da bi bil trak hitrejši in napaka manjša. Napovej, kaj se bo zgodilo s poli in odzivom, nato premakni drsnik in poišči $K_r$, pri katerem nihanje ne zamre več.
+
+:::skica zanka/ojacenje
+opis: Interaktivna skica. Levo so trije poli zaprte zanke v kompleksni ravnini, desno hitrost traku po skoku želene hitrosti na 120 rad/s. Učenec z drsnikom spreminja ojačenje regulatorja od 0,025 do 0,75. Pri začetnih 0,15 sta pola −2,67 ± 7,15 j in −17,15, hitrost zaniha in se ustali pri 90 rad/s. Pri večjem ojačenju je končna napaka manjša, par polov pa se pomika v desno; pri 0,625 pride na imaginarno os in nihanje ne zamre več, nad to vrednostjo narašča.
+:::
+
+Mejo napove Hurwitzev kriterij. Karakteristična enačba $(0{,}4s + 1)(0{,}1s + 1)^2 + 20K_r = 0$ je razvita
+
+$$0{,}004s^3 + 0{,}09s^2 + 0{,}6s + 1 + 20K_r = 0$$
+
+Pogoj $0{,}09 \cdot 0{,}6 > 0{,}004(1 + 20K_r)$ da $K_r < 0{,}625$. Isti $K_r = 0{,}15$, ki je zanko brez dodatnih zamud samo pohitril, zdaj povzroči nihanje. Zamude v zanki torej omejujejo, koliko ojačenja si lahko privoščiš.
 
 ## Rešeni primeri
 
@@ -349,6 +434,7 @@ $$y(t) = K u_0\left(1 - e^{-t/T}\right)$$
 $$M_p = e^{-\pi\sigma/\omega_d}$$
 
 - **Stabilnost:** sistem je stabilen natanko tedaj, ko imajo vsi poli negativen realni del.
+- **Frekvenčni odziv:** stabilen sistem sinusni vhod pomnoži z $|G(\mathrm{j}\omega)|$ in ga fazno premakne za $\arg G(\mathrm{j}\omega)$.
 - **Povratna zveza** pole premakne na rešitve enačbe $1 + GH = 0$.
 
 ## Za izpit
@@ -360,7 +446,9 @@ Znati moraš povedati:
 - pomen $K$, $T$, $\zeta$, $\omega_0$ ter zvezo med lego polov in obliko odziva;
 - izpeljavo časa prvega vrha in prenihaja;
 - izrek o končni vrednosti s pogojem in protiprimer, ko pogoj ne velja;
-- definicijo stabilnosti, izrek o legi polov z dokazom ter prenosno funkcijo povratne zveze.
+- definicijo stabilnosti in izrek o legi polov z dokazom;
+- izrek o frekvenčnem odzivu, lomno frekvenco prvega reda ter vpliv ničel;
+- bločni diagram povratne zveze z izpeljavo njene prenosne funkcije.
 
 ### Naloga 1
 
@@ -396,7 +484,7 @@ Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nat
 
 ### Naloga 3
 
-Piezoelektrični pozicioner (keramika, ki se pod napetostjo raztegne) premika lečo v laserskem obdelovalnem sistemu. Obravnavamo ga kot sistem drugega reda brez ničel. Ob skoku napetosti z $0$ na $2\,\mathrm{V}$ se odmik ustali pri $8\,\mathrm{\mu m}$, prvi vrh $10\,\mathrm{\mu m}$ pa doseže po $0{,}050\,\mathrm{s}$. (a) Izpelji, kako iz prenihaja dobiš $\zeta$. (b) Določi $K$, $\zeta$, $\omega_0$ in $G(s)$. (c) Oceni umiritveni čas za pas $\pm 2\,\%$ in povej, ali naprava zmore $10$ pomikov na sekundo, če se mora po vsakem umiriti.
+Piezoelektrični pozicioner (keramika, ki se pod napetostjo raztegne) premika lečo v laserskem obdelovalnem sistemu. Obravnavamo ga kot sistem drugega reda brez ničel. Ob skoku napetosti z $0$ na $2\,\mathrm{V}$ se odmik ustali pri $8\,\mathrm{\mu m}$, prvi vrh $10\,\mathrm{\mu m}$ pa doseže po $0{,}050\,\mathrm{s}$. (a) Izpelji, kako iz prenihaja dobiš $\zeta$. (b) Določi $K$, $\zeta$, $\omega_0$ in $G(s)$. (c) Oceni umiritveni čas za pas $\pm 2\,\%$ in povej, ali naprava zmore $10$ pomikov na sekundo, če se mora po vsakem umiriti. (d) Napetost nato niha sinusno z amplitudo $2\,\mathrm{V}$ in krožno frekvenco $\omega_0$. S kolikšno amplitudo in s kolikšnim faznim zaostankom niha leča?
 
 **Rešitev:**
 
@@ -407,7 +495,8 @@ Piezoelektrični pozicioner (keramika, ki se pod napetostjo raztegne) premika le
 5. Realni del pola: $\sigma = \dfrac{-\ln M_p}{t_p} = \dfrac{1{,}3863}{0{,}050} \approx 27{,}73$. Potem je $\omega_0 = \sqrt{62{,}83^2 + 27{,}73^2} \approx 68{,}68$.
 6. Imenovalec: $2\sigma \approx 55{,}5$ in $\omega_0^2 \approx 4717$, števec $K\omega_0^2 \approx 18\,870$. Prenosna funkcija je $G(s) \approx \dfrac{18\,870}{s^2 + 55{,}5s + 4717}$.
 7. (c) Umiritveni čas: približno $\dfrac{4}{27{,}73} \approx 0{,}144$ sekunde.
-8. Odgovor: $K = 4\,\mathrm{\mu m/V}$, $\zeta \approx 0{,}40$, $\omega_0 \approx 68{,}7\,\mathrm{rad/s}$. Za $10$ pomikov na sekundo bi smel pomik trajati največ $0{,}10\,\mathrm{s}$, naprava pa potrebuje okoli $0{,}14\,\mathrm{s}$, zato brez dodatnega dušenja ali regulacije ne zmore.
+8. (d) Pri $s = \mathrm{j}\omega_0$ se v imenovalcu $s^2$ in $\omega_0^2$ uničita: $G(\mathrm{j}\omega_0) = \dfrac{K\omega_0^2}{2\zeta\omega_0 \cdot \mathrm{j}\omega_0} = \dfrac{K}{2\zeta\,\mathrm{j}}$. Absolutna vrednost je $\dfrac{4}{2 \cdot 0{,}404} \approx 4{,}95$ (v $\mathrm{\mu m/V}$), faza $-90^\circ$. Amplituda leče je $2 \cdot 4{,}95 = 9{,}9$ (v $\mathrm{\mu m}$).
+9. Odgovor: $K = 4\,\mathrm{\mu m/V}$, $\zeta \approx 0{,}40$, $\omega_0 \approx 68{,}7\,\mathrm{rad/s}$. Za $10$ pomikov na sekundo bi smel pomik trajati največ $0{,}10\,\mathrm{s}$, naprava pa potrebuje okoli $0{,}14\,\mathrm{s}$, zato brez dodatnega dušenja ali regulacije ne zmore. Pri sinusni napetosti s frekvenco $\omega_0$ leča niha z amplitudo približno $9{,}9\,\mathrm{\mu m}$, več kot bi dala enaka stalna napetost, in zaostaja za četrt nihaja.
 
 ## Drugače: Na sliki
 
@@ -438,7 +527,7 @@ V aplikaciji najprej nastavi $\sigma = 0$: nihanje se ponavlja z nespremenjeno a
 
 **Mehatronika in robotika: katalogi motorjev.** Proizvajalci servomotorjev navajajo hitrostno konstanto in mehansko časovno konstanto. To sta $K$ in $T$ iz te lekcije. Druga velja za prazen motor; ko dodaš breme, se vztrajnost poveča in z njo $T$.
 
-**Elektronika in komunikacije: filter.** Upor in kondenzator na vhodu merilnega vezja imata prenosno funkcijo $\dfrac{1}{RCs + 1}$. Časovna konstanta je $RC$: velika dobro zgladi šum, a signalu doda zamudo. Isti pol torej določa, koliko motenj odstraniš in koliko hitrosti izgubiš.
+**Elektronika in komunikacije: filter.** Upor in kondenzator na vhodu merilnega vezja imata prenosno funkcijo $\dfrac{1}{RCs + 1}$. Časovna konstanta je $RC$: velika dobro zgladi šum, a signalu doda zamudo. Lomna frekvenca je $\dfrac{1}{RC}$. Isti pol torej določa, koliko motenj odstraniš in koliko hitrosti izgubiš.
 
 **Proizvodnja: kje je optimum.** Počasen stroj je drag, ker čaka. Zelo hiter je drag, ker zahteva močnejši pogon, in tvegan, ker je bliže meji stabilnosti. Projektanti zato pogosto izberejo $\zeta$ okoli $0{,}7$: prenihaj je približno $4{,}6\,\%$, odziv pa hitrejši kot pri $\zeta = 1$.
 
@@ -541,6 +630,11 @@ vrednost: pi/0.05 | 62.83
 vrednost: 1.3863/0.05 | 27.73
 vrednost: sqrt(62.83^2+27.73^2) | 68.68
 vrednost: 4/27.73 | 0.144
+vrednost: 4/(2*0.404) | 4.95
+vrednost: 1/sqrt(2) | 0.707
+vrednost: -10*ln(2)/ln(10) | -3.01
+enako: (0.4*s+1)*(0.1*s+1)^2 | 0.004*s^3+0.09*s^2+0.6*s+1
+resi: 0.09*0.6-0.004*(1+20*k)=0 | k | 0.625
 vrednost: exp(-pi*0.7/sqrt(1-0.49)) | 0.046
 >>
 
@@ -559,6 +653,11 @@ U | transformiranka vhoda | |
 G | prenosna funkcija | G(s) = \frac{Y(s)}{U(s)} |
 H | prenosna funkcija povratne veje | |
 R | transformiranka želene vrednosti | |
+E | transformiranka razlike med želeno in izmerjeno vrednostjo | E = R - HY |
+A | amplituda sinusnega vhoda (v dokazu stabilnosti koeficient) | | | enota vhoda
+\omega | krožna frekvenca sinusnega vhoda (na grafih pogonov hitrost vrtenja) | | rad/s
+\varphi | fazni premik izhoda | \varphi = \arg G(\mathrm{j}\omega) | rad
+z | realna ničla prenosne funkcije | | s^{-1}
 a_n, a_1, a_0, a_2, a_3 | koeficienti imenovalca | |
 b_m, b_1, b_0 | koeficienti števca | |
 n | red sistema (v Primeru 2 število dni) | | –

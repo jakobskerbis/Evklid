@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="bat">
+<section class="skica" aria-label="Skica: Kdo plača delo plina?">
+<div class="glava"><b class="ime">Kdo plača delo plina?</b><p><b>Napovej:</b> plin med razširjanjem odriva bat. Od kod pride energija v kopeli in od kod v izolaciji? <span class="navod">Znižaj tlak in zamenjaj ovoj.</span></p></div>
+<div class="upr"><button type="button" data-pot="izo" aria-pressed="true">V kopeli (izotermno)</button><button type="button" data-pot="adi" aria-pressed="false">V izolaciji (adiabatno)</button></div>
+<div class="upr"><label>Tlak počasi znižamo na <b data-m="p"></b><input type="range" min="0" max="90" step="1" value="60"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Valj in bilanca energije</b></p><svg class="il" viewBox="0 0 400 270" role="img"></svg></div>
+<div><p class="graf"><b>Pot v diagramu <i>p</i>(<i>V</i>)</b></p><svg class="il" viewBox="0 0 400 270" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Temperatura plina</span><b data-m="t"></b></div><div><span>Prostornina</span><b data-m="v"></b></div></div>
+<p class="opazi"><b>Opazi:</b> v kopeli toplota sproti nadomesti delo, zato je Δ<i>U</i> = 0. V izolaciji plača delo notranja energija: plin se ohladi in pri istem tlaku zavzame manj prostora.<small>1 mol argona, začetek pri 10 bar in 298 K, reverzibilno. Osenčena ploščina: oddano delo. Črtkano: druga pot. Repki delcev so daljši pri višji temperaturi.</small></p>
+</section>
+</template>

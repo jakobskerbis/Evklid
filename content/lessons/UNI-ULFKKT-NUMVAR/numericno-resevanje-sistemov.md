@@ -120,6 +120,14 @@ V aplikaciji premakni drsnik za tisočinko: premici na pogled mirujeta, preseči
 
 *Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi. Pomaga kanal, ki topili bolje loči.
 
+Kaj zaleže več: dvakrat natančnejši merilnik ali kanal, ki je na toluen občutljivejši za $10\,\%$ namesto za $1\,\%$? Napovej, nato premakni drsnika v skici.
+
+:::skica obcutljivost-sistema/kanala
+opis: Interaktivna skica. Premici x + y = 2 in x + 1,01y = 2,01 se sekata v (1; 1). Če je vsak signal napačen za največ 0,01, je izračunani x lahko kjer koli med −1,01 in 3,01; občutljivost je 404, relativna napaka do 201 %. Učenec spreminja občutljivost drugega kanala na toluen in napako signala. Pri polovični napaki signala ostane 100,5 %, pri koeficientu 1,10 in prvotni napaki pa le 21 %.
+:::
+
+Boljši kanal zmanjša $\kappa(A)$, natančnejši merilnik pa samo $\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
+
 **8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taka matrika je **redka**. LU razcep veliko ničel zapolni in pomnilnika lahko zmanjka. Druga pot je izboljševanje približka, kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
 
 $$x_i^{(k+1)} = \frac{1}{a_{ii}}\Bigl(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Bigr)$$
@@ -379,7 +387,7 @@ točka: 12; -6 | B | pod | polno
 ~ 6 | Predpostavil si eno decimalko na korak. Metoda A jo pridobi šele v štirih korakih.
 > Metoda A v $4$ korakih zmanjša napako za faktor $10$. Za šest takih zmanjšanj potrebuje $6 \cdot 4 = 24$ korakov.
 
-? Geodet v sistem z $\kappa(A) = 250$ vstavi meritve z relativno napako $0{,}2\,\%$. Oceni, kolikšna je lahko največ relativna napaka rešitve. Odgovor vpiši v odstotkih.
+? Strojnica pri umerjanju merilnika sil v sistem z $\kappa(A) = 250$ vstavi meritve z relativno napako $0{,}2\,\%$. Oceni, kolikšna je lahko največ relativna napaka rešitve. Odgovor vpiši v odstotkih.
 = 50 % | 1
 ~ 0,2 % | Napaka podatkov se ne prenese nespremenjena; ojača se lahko do $\kappa(A)$-krat.
 ~ 0,5 % | Pri pretvorbi odstotkov si se zmotil za faktor $100$: $250 \cdot 0{,}002 = 0{,}5$, kar je $50\,\%$.
@@ -397,7 +405,7 @@ točka: 12; -6 | B | pod | polno
 - $(4;\ 8)$
 ~ To je $y = Ux$, vmesni vektor. Pomnožiti ga moraš še z $L$.
 + $(4;\ 20)$
-- $(9;\ 20)$
+- $(7;\ 20)$
 ~ Pomnožil si v napačnem vrstnem redu: $U(Lx)$ namesto $L(Ux)$. Množenje matrik ni komutativno.
 - $(4;\ -4)$
 ~ Množitelj si odštel, kot pri direktnem vstavljanju. Ko sestavljaš $b$ nazaj, ga prišteješ.
@@ -448,6 +456,7 @@ T_1, T_2 | temperaturi notranjih točk plošče | | °C |
 I_1, I_2, I_3 | tokovi v vejah vezja | | A |
 \varepsilon | vektor napake | | | v oklepaju zgoraj je številka koraka
 G | iteracijska matrika | G = M^{-1}N | |
+\rho | spektralni radij: največja absolutna vrednost lastnih vrednosti | | – | konvergenca natanko tedaj, ko je $\rho(G) < 1$
 M | del matrike, ki ga obrnemo | A = M - N | |
 N | preostali del matrike | N = M - A | |
 :::
@@ -457,6 +466,8 @@ resi: x+y=2, x+1.01*y=2.01 | x, y | x=1, y=1
 resi: x+y=2, x+1.01*y=2.02 | x, y | x=0, y=2
 resi: 4*x-y=160, -2*x+4.5*y-z=50, -2*y+4.5*z=55 | x, y, z | x=50, y=40, z=30
 vrednost: 2.01*201 | 404.01
+vrednost: 2.01/0.01*0.01*100 | 201
+vrednost: 2.1/0.1*0.01*100 | 21
 resi: 2*x+3*y=13, 4*x+11*y=41 | x, y | x=2, y=3
 resi: 2*x+3*y=12, 4*x+11*y=34 | x, y | x=3, y=2
 resi: 4*x-y=200, -x+4*y=100 | x, y | x=60, y=40

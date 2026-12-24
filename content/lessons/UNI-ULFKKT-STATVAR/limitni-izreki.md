@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -17,7 +17,7 @@ Odgovora danes uporabljajo povsod, kjer sklepamo iz ponavljanja: pri meritvi tok
 
 Študentka z ročno štoparico meri čas padanja kroglice. Pravi čas $\mu$ je neznan. Ena meritev ima pričakovano vrednost $\mu$ in standardni odklon $\sigma = 0{,}2\,\mathrm{s}$. Meritve so neodvisne. Koliko jih potrebuje, da bo povprečje z verjetnostjo vsaj 0,95 od $\mu$ odstopalo manj kot $0{,}1\,\mathrm{s}$?
 
-**Prvi korak: povprečje niha manj.** Za povprečje $\bar X_n$ meritev $X_1, \dots, X_n$ iz pravil za pričakovano vrednost in disperzijo sledi
+**Prvi korak: povprečje niha manj.** Naj bo $\bar X_n$ povprečje meritev $X_1, \dots, X_n$. Ker so neodvisne, se njihove disperzije seštejejo, deljenje z $n$ pa disperzijo zmanjša za faktor $n^2$:
 
 $$E(\bar X_n) = \mu$$
 
@@ -33,9 +33,9 @@ $$\sigma(\bar X_n) = \frac{\sigma}{\sqrt{n}}$$
 | 100 | 0,02 s |
 
 :::premisli
-Študentka ima 25 meritev in bi rada negotovost povprečja razpolovila. Koliko meritev mora še dodati?
+Študentka ima 25 meritev in bi rada odklon povprečja razpolovila. Sošolec predlaga: »Naredi še 25 meritev.« Ali to zadošča? Če ne, koliko jih mora dodati?
 ---
-Še 75. Odklon pada s korenom iz $n$, zato polovična negotovost zahteva štirikrat toliko meritev, skupaj 100. Podvojitev na 50 bi odklon zmanjšala le za faktor $\sqrt{2}$.
+Ne zadošča, dodati jih mora 75. Odklon pada s korenom iz $n$, zato polovični odklon zahteva štirikrat toliko meritev, skupaj 100. Podvojitev na 50 bi odklon zmanjšala le za faktor $\sqrt{2}$.
 :::
 
 **Drugi korak: od odklona do verjetnosti.** O obliki porazdelitve ne vemo ničesar. Kljub temu lahko verjetnost velikega odstopanja omejimo.
@@ -123,7 +123,7 @@ Vrednosti: $\Phi(1{,}19) = 0{,}8830$; $\Phi(1{,}5) = 0{,}9332$; $\Phi(1{,}96) = 
 
 ### Primer 1: povprečje sto meritev toka
 
-Tokovni senzor v napajalniku je šumen: ena meritev toka ima pričakovano vrednost $\mu$ in standardni odklon $0{,}5\,\mathrm{mA}$. Tok neodvisno izmerimo 100-krat. S kolikšno verjetnostjo je povprečje od $\mu$ oddaljeno manj kot $0{,}1\,\mathrm{mA}$?
+Meritve tokovnega senzorja v napajalniku vsebujejo šum: ena meritev toka ima pričakovano vrednost $\mu$ in standardni odklon $0{,}5\,\mathrm{mA}$. Tok neodvisno izmerimo 100-krat. S kolikšno verjetnostjo je povprečje od $\mu$ oddaljeno manj kot $0{,}1\,\mathrm{mA}$?
 
 **Podatki:** $\sigma = 0{,}5\,\mathrm{mA}$, $n = 100$, meja odstopanja $\varepsilon = 0{,}1\,\mathrm{mA}$
 **Iščemo:** $P(|\bar X_n - \mu| < \varepsilon)$
@@ -217,7 +217,7 @@ Meja je pri $z = \frac{230 - 200}{20} = 1{,}5$, zato
 
 $$P(S_n > 230) \approx 1 - 0{,}9332 = 0{,}0668$$
 
-Popravka ni, ker je čas zvezna količina.
+Popravka ni, ker je čas zvezna količina. Natančna vrednost je 0,072 (v skici pri $n = 100$): eksponentna porazdelitev je nesimetrična, zato se tu približek zmoti za 0,005.
 :::
 
 ## Pogoste napake
@@ -251,7 +251,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Varnostni inženir nastavlja detektor sevanja na vhodu v zbirni center odpadnih kovin. Zaradi naravnega ozadja detektor šteje Poissonovo število sunkov, povprečno 4 na sekundo. Skrit šibek vir doda povprečno 0,5 sunka na sekundo.
+Varnostni inženir nastavlja detektor sevanja na vhodu v zbirni center odpadnih kovin. Zaradi naravnega ozadja detektor zazna povprečno 4 sunke na sekundo; njihovo število je porazdeljeno Poissonovo. Skrit šibek vir doda povprečno 0,5 sunka na sekundo.
 
 a) Merimo 100 s. Najmanj pri koliko sunkih $c$ naj se sproži alarm, da je verjetnost lažnega alarma (brez vira) največ 0,01? Uporabi popravek za zveznost.
 
@@ -298,7 +298,7 @@ Generator naključnih bitov za šifrirne ključe neodvisno vrača 0 in 1, vsakeg
 
 1. Trditev je napačna. Zakon velikih števil govori o odstopanju deleža $\frac{S_n}{n}$ od $\frac{1}{2}$, ne o odstopanju števila.
 2. Odklon števila enic je $\sqrt{n \cdot \frac{1}{2} \cdot \frac{1}{2}} = \frac{\sqrt{n}}{2}$ in raste čez vse meje.
-3. Naj bo $\delta > 0$ poljuben. Ko je $\frac{10}{\sqrt{n}} \le \delta$, je iskana verjetnost največ verjetnost, da standardizirana vsota leži na $[-\delta, \delta]$. Ta gre po CLI proti $2\Phi(\delta) - 1$.
+3. Odstopanje 5 je zato le $5 : \frac{\sqrt{n}}{2} = \frac{10}{\sqrt{n}}$ odklona. Naj bo $\delta > 0$ poljuben. Ko je $\frac{10}{\sqrt{n}} \le \delta$, je iskana verjetnost največ verjetnost, da standardizirana vsota leži na $[-\delta, \delta]$. Ta gre po CLI proti $2\Phi(\delta) - 1$.
 4. Število $2\Phi(\delta) - 1$ je pri majhnem $\delta$ poljubno blizu 0, zato gre iskana verjetnost proti **0**, ne proti 1.
 
 ## Drugače: Z analogijo
@@ -311,11 +311,11 @@ Predstavljaj si človeka v gosti megli. Vsako sekundo vrže kovanec in stopi kor
 
 Megla razloži tudi »izravnavo«: človek, ki je zašel 10 korakov v desno, ne ve, kje je izhodišče, in ga nič ne vleče nazaj. Enako naključno gibanje molekul opazimo kot difuzijo.
 
-Analogija ima mejo: koraki morajo biti neodvisni. Če veter vse potiska v desno, se povprečni korak približa jakosti vetra, ne 0. Tako deluje sistematična napaka.
+Analogija ima mejo: koraki morajo biti neodvisni. Če veter vse potiska v desno, se povprečni korak približa zamiku, ki ga povzroča veter, ne 0. Tako deluje sistematična napaka.
 
 ## Drugače: Uporaba v stroki
 
-- **Mikrobiologija.** Kolonije na eni plošči so Poissonovo število. Pri 100 preštetih kolonijah je relativni odklon $\frac{1}{\sqrt{100}} = 10\,\%$, zato seštejemo več plošč.
+- **Mikrobiologija.** Število kolonij na eni plošči je porazdeljeno Poissonovo. Pri 100 preštetih kolonijah je relativni odklon $\frac{1}{\sqrt{100}} = 10\,\%$, zato seštejemo več plošč.
 - **Elektronika.** Osciloskop povpreči ponovitve istega signala. Pri 16 ponovitvah se neodvisni šum zmanjša na četrtino.
 - **Zavarovalništvo.** Z več neodvisnimi policami se povprečna škoda ustali. Ob poplavi škode niso neodvisne, zato izrek tam ne pomaga.
 
@@ -400,6 +400,9 @@ n | število meritev oziroma poskusov | | –
 \varepsilon | meja odstopanja | | | ista enota kot meritev
 P | verjetnost | | –
 c | meja za sprožitev alarma | | –
+A | dogodek, ki ga opazujemo | | 
+I | indikator velikega odstopanja | | – | 1, če je odstopanje vsaj $\varepsilon$, sicer 0
+\delta | poljubno majhno pozitivno število | | –
 \Phi | porazdelitvena funkcija standardne normalne porazdelitve | | –
 z | standardizirana meja | z = \frac{s - n\mu}{\sigma\sqrt{n}} | – | število odklonov od pričakovane vrednosti
 s | meja za vsoto | | 

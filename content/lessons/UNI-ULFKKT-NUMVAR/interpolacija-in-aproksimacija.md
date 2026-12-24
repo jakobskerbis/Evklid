@@ -72,7 +72,7 @@ $$p(x) = \sum_{i=0}^{n} y_i L_i(x)$$
 
 **Dokaz.** *Obstoj.* Vsak $L_i$ je zmnožek $n$ linearnih faktorjev, zato ima $p$ stopnjo največ $n$. V vozlu $x_k$ so vsi $L_i$ z $i \ne k$ enaki $0$, $L_k$ pa je $1$, torej $p(x_k) = y_k$. *Enoličnost.* Če bi bila taka polinoma $p$ in $q$, bi imela razlika $p - q$ stopnjo največ $n$ in $n+1$ različnih ničel. Neničelni polinom stopnje največ $n$ ima največ $n$ ničel, zato je $p - q = 0$. $\square$
 
-Pogoj »različni vozli« je nujen: pri enakih vozlih bi v imenovalcu dobili nič. »Največ $n$« je prav tako natančno povedano, saj gre skozi tri točke na isti premici polinom stopnje $1$ in ne $2$.
+Pogoj »različni vozli« je nujen: pri enakih vozlih bi v imenovalcu dobili nič. »Največ $n$« je prav tako natančno povedano, saj gre skozi tri točke na isti premici polinom stopnje največ $1$ in ne $2$.
 
 :::premisli
 Sešteješ vse Lagrangeove bazne polinome za iste vozle. Kaj dobiš? Namig: kateri podatki $y_i$ dajo ravno to vsoto?
@@ -169,7 +169,21 @@ Kolikšen je najmanjši $S$, če premico po najmanjših kvadratih prilagodiš sa
 $S = 0$. Skozi dve točki gre premica točno, zato sta oba ostanka nič. Interpolacija je mejni primer aproksimacije, ko ima model toliko koeficientov, kot je točk. Ničelna vsota kvadratov torej ne dokazuje dobrega modela, lahko pomeni le, da ima model preveč svobode.
 :::
 
+**Kdo posluša napako ene meritve?** Vrnimo se k palici. Vrednost Lagrangeovega polinoma pri $6$ je vsota meritev z utežmi $1$, $-5$, $10$, $-10$ in $5$. Tudi napoved premice je v meritvah linearna, njene uteži pri $6$ pa so le $-0{,}4$; $-0{,}1$; $0{,}2$; $0{,}5$ in $0{,}8$. Najprej napovej, za koliko se premakneta napovedi, če je meritev pri raztezku $3$ za $10\,\mathrm{MPa}$ prevelika. Nato jo premakni z drsnikom in poskusi še s preostalimi štirimi.
+
+:::skica napaka-meritve/palica
+opis: Interaktivna skica. Pet meritev napetosti iz uvoda, polinom četrte stopnje skozi vse točke in premica najmanjših kvadratov; pri raztezku 6 napovesta 482 in 421,1 MPa. Učenec izbere meritev in ji z drsnikom doda napako do 10 MPa. Če je meritev pri raztezku 3 prevelika za 10 MPa, se napoved polinoma poveča za 100 MPa, napoved premice pa le za 2 MPa.
+:::
+
+Premica napako ene meritve porazdeli med vse, polinom jo pri raztezku $6$ poveča do desetkrat.
+
 **Drugi modeli.** Za parabolo $y = c_0 + c_1 x + c_2 x^2$ po istem postopku dobimo tri enačbe za tri koeficiente: ostanke pomnožimo z $1$, $x_i$ in $x_i^2$, vsaka vsota mora biti $0$. Sistem je še vedno linearen, zato ga rešiš z Gaussovo eliminacijo.
+
+Splošno: model $c_0\varphi_0(x) + \dots + c_m\varphi_m(x)$ določa matrika $\Phi$, ki ima v $i$-ti vrstici vrednosti $\varphi_0(x_i), \dots, \varphi_m(x_i)$. Normalni sistem je potem
+
+$$\Phi^T\Phi\,c = \Phi^T y$$
+
+Če so stolpci matrike $\Phi$ linearno neodvisni, ima natanko eno rešitev. Matrika $\Phi^T\Phi$ je lahko slabo pogojena, zato programi pri višjih stopnjah raje uporabijo razcep $\Phi = QR$ (stolpci $Q$ so ortonormirani, $R$ je zgornje trikotna) in rešijo $Rc = Q^T y$.
 
 Eksponentni model $y = A e^{bx}$ v koeficientih ni linearen. Pomaga logaritem, saj velja $\ln y = \ln A + b x$. Točkam $(x_i, \ln y_i)$ prilagodimo premico. Temu pravimo **linearizacija**. Pri tem ne zmanjšujemo več kvadratov ostankov za $y$, ampak za $\ln y$, zato je rezultat nekoliko drugačen kot pri neposrednem prilagajanju.
 
@@ -471,6 +485,10 @@ h | razmik med sosednjima vozloma | | |
 N | število meritev | | – |
 c_0 | začetna vrednost najboljše premice | c_0 = \frac{\sum y_i - c_1 \sum x_i}{N} | |
 c_1 | naklon najboljše premice | | |
+c_2 | koeficient pri $x^2$ v kvadratnem modelu | | |
+\Phi | matrika vrednosti baznih funkcij v točkah $x_i$ | \Phi^T\Phi\,c = \Phi^T y | |
+c | vektor koeficientov modela | \Phi^T\Phi\,c = \Phi^T y | |
+T | v potenci: transponirana matrika (vrstice in stolpci zamenjani) | | |
 r_i | ostanek (navpično odstopanje meritve) | r_i = y_i - (c_0 + c_1 x_i) | |
 S' | vsota kvadratov za drugo premico (v dokazu) | | |
 S | vsota kvadratov ostankov | S = \sum r_i^2 | |
@@ -489,6 +507,8 @@ vrednost: 5*352-10*279+10*213-5*138+72 | 482
 vrednost: 5*72-10*138+10*213-5*279+352 | 67
 resi: 5*q+15*k=1054, 15*q+55*k=3863 | q, k | q=0.5, k=70.1
 vrednost: 70.1*6+0.5 | 421.1
+vrednost: 72-5*138+10*223-10*279+5*352 | 582
+vrednost: -0.4*72-0.1*138+0.2*223+0.5*279+0.8*352 | 423.1
 vrednost: 0.78*0.6+0.47*0.4 | 0.656
 vrednost: 500+100*0.18/0.31 | 558.06
 vrednost: 2*(-1/2)+2.4*4/3+3/6 | 2.7

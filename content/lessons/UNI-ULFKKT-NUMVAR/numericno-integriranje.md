@@ -95,6 +95,12 @@ $$\frac{(b-a)\,M_4}{180}\,h^4$$
 
 Dokaz je v razdelku »Bolj natančno«. Posledica je presenetljiva: četrti odvod polinoma tretje stopnje je $0$, zato je Simpsonovo pravilo natančno za vse polinome do tretje stopnje, čeprav uporablja le parabole. Trapezno pravilo je natančno le do prve stopnje.
 
+Preden prebereš naprej, napovej, kolikokrat manjša bo posamezna napaka, če korak razpoloviš. Nato v skici premakni drsnik.
+
+:::skica red-napake/razpolovitev
+opis: Interaktivna skica za integral funkcije e na x od 0 do 1. Pri dveh pasovih je napaka trapeznega pravila 0,036, Simpsonovega 0,00058. Učenec z drsnikom podvaja število pasov do 16: trapezna napaka se vsakič zmanjša približno 4-krat, Simpsonova približno 16-krat. Pri korenu iz x, ki ob 0 ni gladek, se obe zmanjšata manj kot 3-krat.
+:::
+
 **Red metode.** Trapezna napaka je sorazmerna s $h^2$ (drugi red), Simpsonova s $h^4$ (četrti red). Ko korak razpoloviš, se prva zmanjša približno $4$-krat, druga $16$-krat. Napake za $\int_0^1 e^x\,dx = e - 1$ to potrdijo:
 
 | $n$ | napaka $T_n$ | napaka $S_n$ |
@@ -111,7 +117,7 @@ Imaš šest odčitkov v enakih razmikih. Zakaj Simpsonovega pravila ne moreš up
 Šest odčitkov pomeni pet pasov, liho število, pasov pa ne moreš razdeliti v pare. Na prvih štirih pasovih uporabi Simpsonovo pravilo, zadnjega dodaj s trapeznim. Najprej torej vedno preštej pasove, ne točk.
 :::
 
-**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je korak dovolj majhen, je
+**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je korak dovolj majhen in funkcija gladka, je
 
 - $I - T_n \approx K h^2$,
 - $I - T_{2n} \approx K \frac{h^2}{4}$, torej četrtina prve napake.
@@ -228,7 +234,7 @@ Ocena napake je $\frac{52 - 48}{3} \approx 1{,}33$. Izboljšani sunek je $52 + 1
 - **Zamenjava števila točk in pasov.** Kdor pri petih odčitkih vzame $n = 5$, dobi napačen korak. Zapiši točke na črto in preštej presledke med njimi.
 - **Simpson z lihim $n$.** Uteži $1, 4, 2, 4, \dots$ se pri lihem številu pasov ne iztečejo v $4, 1$. Rezultat je videti razumno, a je napačen. Pred računom preveri, ali je $n$ sod.
 - **V oceno vstavljen odvod v napačni točki.** $M_2$ in $M_4$ sta največji absolutni vrednosti na *vsem* intervalu, ne vrednost v krajišču, ki je pri roki. Preveri, ali odvod raste ali pada.
-- **»Manjši korak vedno pomaga za faktor 4 ali 16.«** To velja le za gladke funkcije. Pri $\sqrt{x}$ v okolici $0$ odvodi niso omejeni, pri šumnih meritvah pa napako določa šum.
+- **»Manjši korak vedno pomaga za faktor 4 ali 16.«** To velja le za gladke funkcije. Pri $\sqrt{x}$ v okolici $0$ odvodi niso omejeni (preizkusi v skici), pri šumnih meritvah pa napako določa šum.
 
 ## Povzetek
 
@@ -426,7 +432,7 @@ K | konstanta pri vodilnem členu napake | | |
 M_2 | zgornja meja za $|f''|$ na intervalu | | |
 M_4 | zgornja meja za $|f^{(4)}|$ na intervalu | | |
 \xi, \xi_x | neka točka v intervalu | | |
-P | verjetnost (v Primeru 2) | | – |
+P | verjetnost (v Primeru 2) | | – | v Primeru 1 je $P(t)$ moč
 z | število standardnih odklonov | | – |
 d | znak za diferencial v integralu | | |
 e | osnova naravnega logaritma | | – | približno $2{,}718$

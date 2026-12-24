@@ -19,7 +19,7 @@ Drugi zakon zahteva $\mathrm{d}S_\mathrm{sis} + \mathrm{d}S_\mathrm{ok} \ge 0$. 
 
 $$\mathrm{d}H - T\,\mathrm{d}S \le 0$$
 
-**Definicija.** Gibbsova energija je funkcija stanja
+**Definicija.** Gibbsova energija (tudi **prosta entalpija**) je funkcija stanja
 
 $$G = H - TS.$$
 
@@ -37,7 +37,7 @@ Dela je poleg prostorninskega še več vrst: električno, mišično, osmozno. Oz
 
 $$w' \ge \Delta G.$$
 
-Če je $\Delta G = -30\,\mathrm{kJ}$, je $w'$ najmanj $-30\,\mathrm{kJ}$: sistem lahko odda **največ** $30\,\mathrm{kJ}$ neprostorninskega dela, in to le pri reverzibilni izvedbi. Od tod staro ime »prosta energija«.
+Če je $\Delta G = -30\,\mathrm{kJ}$, je $w'$ najmanj $-30\,\mathrm{kJ}$: sistem lahko odda **največ** $30\,\mathrm{kJ}$ neprostorninskega dela, in to le pri reverzibilni izvedbi. Od tod imeni »prosta entalpija« in, v biokemijskih virih, »prosta energija«: to je del energije, ki ga lahko prosto uporabimo za delo.
 
 *Hitro preverjanje:* koliko takega dela odda sistem, v katerem ista reakcija steče v čaši brez elektrod? Odgovor: nič; ves presežek konča kot toplota.
 
@@ -122,6 +122,12 @@ podnapis: Dolina G(ξ) pri d = {d} kJ/mol; dno je pri ξ = {1/(1+exp(d/2,48)):.2
 Črtkana daljica bi veljala, če se A in B ne bi mešala. Mešanje zniža $G$, zato krivulja visi pod njo in ima dno **vmes**. Razlika višin krajišč je $\Delta_\mathrm{r}G^\circ$ (samo ena številka za vso reakcijo), naklon v izbrani točki pa $\Delta_\mathrm{r}G$ (drugačen pri vsaki sestavi). Levo od dna je naklon negativen in reakcija teče v desno, desno od dna je pozitiven in teče nazaj.
 
 V aplikaciji premakni drsnik z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: popolne pretvorbe v raztopini ali plinu ni.
+
+Zdaj pusti razliko višin pri miru in spreminjaj samo sestavo. Pred vsakim premikom napovej predznak naklona, nato preveri, kam teče reakcija; poskusi najti sestavo, pri kateri nastaja B, čeprav je $\Delta_\mathrm{r}G^\circ$ pozitivna.
+
+:::skica gibbs-dolina/sestava
+opis: Interaktivna skica. Krivulja Gibbsove energije zmesi A in B pri 25 °C ima stalno razliko višin krajišč +2 kJ/mol in dno pri dosegu 0,31. Na začetku je doseg 0,50, kvocient reakcije 1, naklon +2,0 kJ/mol in nastaja A. Učenec premika sestavo: pri dosegu 0,10 je naklon −3,4 kJ/mol in nastaja B, na dnu je naklon nič, kvocient pa enak konstanti 0,45.
+:::
 
 Lego dna lahko tudi izračunamo. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
 
@@ -360,7 +366,7 @@ napis: 2,95; -9 | razpad | levo | oranžna
 podnapis: Proti desni temperatura pada
 :::
 
-Toplo je na **levi**, hladno na desni. Pri eksotermnem nastanku metanola premica proti desni raste: hlajenje povečuje $K$. Obratna reakcija ima zrcalno premico, ker je njena $\ln K$ nasprotna. V presečišču je $K = 1$; takrat je $T = \Delta_\mathrm{r}H^\circ/\Delta_\mathrm{r}S^\circ$. Strmejša premica pomeni večjo reakcijsko entalpijo in močnejši vpliv temperature.
+Toplo je na **levi**, hladno na desni. Pri eksotermnem nastanku metanola premica proti desni raste: hlajenje povečuje $K$. Obratna reakcija ima zrcalno premico, ker je njena $\ln K$ nasprotna. V presečišču je $K = 1$; takrat je $T = \Delta_\mathrm{r}H^\circ/\Delta_\mathrm{r}S^\circ$. Strmejša premica pomeni po velikosti večjo reakcijsko entalpijo in močnejši vpliv temperature.
 
 ## Drugače: Bolj natančno
 
@@ -374,7 +380,7 @@ Van 't Hoffov graf je tedaj ukrivljen. Pri razvijanju beljakovin je $\Delta_\mat
 
 ## Drugače: Uporaba v stroki
 
-- **Laboratorijska diagnostika:** pri encimskih testih se neugodna reakcija sklopi z drugo, ki sproti odstrani produkt. $Q$ ostane majhen in vsa snov iz vzorca zreagira.
+- **Laboratorijska diagnostika:** pri encimskih testih se neugodna reakcija sklopi z drugo, ki sproti odstrani produkt. $Q$ ostane majhen in zreagira skoraj vsa snov iz vzorca.
 - **Zobozdravstvo:** ob nizkem $\mathrm{pH}$ ioni $\mathrm{H^+}$ porabljajo fosfat in $\mathrm{OH^-}$ iz raztopine ob sklenini. $Q$ raztapljanja pade pod $K$ in mineral se topi.
 - **Materiali:** diagram premic $\Delta_\mathrm{r}G^\circ(T)$ za okside pokaže, s čim lahko pri dani temperaturi reduciramo rudo.
 

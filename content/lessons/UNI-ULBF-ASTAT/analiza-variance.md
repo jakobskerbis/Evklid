@@ -5,23 +5,23 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Najprej uganka. Trgovska veriga preizkusi sedem razporeditev polic. V resnici so vse enako dobre, a tega nihče ne ve. Analitik primerja prodajo za vsak par razporeditev s $t$-testom pri stopnji značilnosti $5\,\%$. Kolikšna je verjetnost, da bo našel vsaj eno »značilno« razliko? Zapiši svojo oceno, preden bereš naprej.
+Najprej uganka. Rastlinjak preizkusi sedem substratov za vzgojo sadik. V resnici so vsi enako dobri, a tega nihče ne ve. Agronom primerja višino sadik za vsak par substratov s $t$-testom pri stopnji značilnosti $5\,\%$. Kolikšna je verjetnost, da bo našel vsaj eno »značilno« razliko? Zapiši svojo oceno, preden bereš naprej.
 
-Mnogi rečejo $5\,\%$. Parov pa je $\binom{7}{2} = 21$. Če bi bili testi neodvisni, bi bila verjetnost vsaj enega lažnega odkritja $1 - 0{,}95^{21} = 0{,}66$. Ker si pari delijo iste podatke, testi niso neodvisni; pri velikih vzorcih je prava vrednost okoli $0{,}44$. Analitik torej skoraj v vsakem drugem takem poskusu odkrije razliko, ki je ni, in veriga po nepotrebnem preuredi trgovine.
+Mnogi rečejo $5\,\%$. Parov pa je $\binom{7}{2} = 21$. Če bi bili testi neodvisni, bi bila verjetnost vsaj enega lažnega odkritja $1 - 0{,}95^{21} = 0{,}66$. Ker si pari delijo iste podatke, testi niso neodvisni; pri velikih vzorcih je prava vrednost okoli $0{,}44$. Agronom torej skoraj v vsakem drugem takem poskusu odkrije razliko, ki je ni, in rastlinjak po nepotrebnem kupuje dražji substrat.
 
-V isto past se ujame agronom, ki primerja pet gnojil, mikrobiolog s šestimi antibiotiki ali ekolog z osmimi vzorčnimi mesti ob reki. Potrebujemo en sam test za vprašanje »so vsa povprečja enaka?« in šele nato nadzorovano primerjavo parov. Prvo opravi **analiza variance** (ANOVA), drugo **post-hoc primerjave**.
+V isto past se ujame mikrobiolog s šestimi antibiotiki, ekolog z osmimi vzorčnimi mesti ob reki ali analitik, ki primerja pet oglasov. Potrebujemo en sam test za vprašanje »so vsa povprečja enaka?« in šele nato nadzorovano primerjavo parov. Prvo opravi **analiza variance** (ANOVA), drugo **post-hoc primerjave**.
 
 ## Razlaga
 
-**1. Podatki in vprašanje.** Veriga izbere $15$ primerljivih trgovin in jih naključno razdeli na tri skupine po pet. V vsaki skupini uvede drugo razporeditev polic: A, B ali C. Meri povprečno dnevno prodajo, izraženo v $100\,€$.
+**1. Podatki in vprašanje.** Rastlinjak vzame $15$ enakih semen paradižnika, vsako v svojem loncu, in jih naključno razdeli na tri skupine po pet. Vsaka skupina dobi drug substrat: A, B ali C. Po štirih tednih izmeri višino sadik v centimetrih.
 
-| | prodaja v petih trgovinah | povprečje |
+| | višine petih sadik [cm] | povprečje |
 |---|---|---|
 | A | 10, 12, 11, 13, 14 | 12 |
 | B | 14, 15, 13, 17, 16 | 15 |
 | C | 11, 13, 12, 15, 14 | 13 |
 
-Spremenljivka, po kateri ločimo skupine (razporeditev), je **faktor**, njene vrednosti A, B, C so **ravni**. Število skupin označimo s $k$, velikost $i$-te skupine z $n_i$, število vseh meritev z $N = n_1 + \dots + n_k$. Meritev $y_{ij}$ je $j$-ta meritev v $i$-ti skupini, $\bar y_i$ je povprečje skupine, $\bar y$ povprečje vseh meritev.
+Spremenljivka, po kateri ločimo skupine (substrat), je **faktor**, njene vrednosti A, B, C so **ravni**. Število skupin označimo s $k$, velikost $i$-te skupine z $n_i$, število vseh meritev z $N = n_1 + \dots + n_k$. Meritev $y_{ij}$ je $j$-ta meritev v $i$-ti skupini, $\bar y_i$ je povprečje skupine, $\bar y$ povprečje vseh meritev.
 
 **Definicija.** Model **enosmerne analize variance** je
 
@@ -34,12 +34,12 @@ kjer je $\mu_i$ neznano pričakovano povprečje $i$-te skupine, $\varepsilon_{ij
 
 *Hitro preverjanje:* ali $H_1$ trdi, da so vsa tri povprečja različna? Ne. Dovolj je, da eno odstopa.
 
-**2. Dva vira razpršenosti.** Vzorčna povprečja $12$, $15$ in $13$ niso enaka. To samo po sebi ne pove nič, saj bi se razlikovala tudi pri treh enakih razporeditvah. Vprašanje je, ali se razlikujejo *bolj*, kot bi pričakovali zaradi naključnega nihanja med trgovinami. Nihanje vidimo znotraj skupin, kjer imajo vse trgovine isto razporeditev.
+**2. Dva vira razpršenosti.** Vzorčna povprečja $12$, $15$ in $13$ niso enaka. To samo po sebi ne pove nič, saj bi se razlikovala tudi pri treh enakih substratih. Vprašanje je, ali se razlikujejo *bolj*, kot bi pričakovali zaradi naključnega nihanja med sadikami. Nihanje vidimo znotraj skupin, kjer imajo vse sadike isti substrat.
 
 :::risba graf
-opis: Točkovni prikaz prodaje v treh skupinah po pet trgovin. A: 10 do 14, povprečje 12. B: 13 do 17, povprečje 15. C: 11 do 15, povprečje 13. Vodoravne črte so povprečja skupin, črtkana črta je skupno povprečje 13,3.
-x: 0 .. 4 | 1 | razporeditev
-y: 8 .. 19 | 2 | prodaja
+opis: Točkovni prikaz višine v treh skupinah po pet sadik, v centimetrih. A: 10 do 14, povprečje 12. B: 13 do 17, povprečje 15. C: 11 do 15, povprečje 13. Vodoravne črte so povprečja skupin, črtkana črta je skupno povprečje 13,3.
+x: 0 .. 4 | 1 | substrat
+y: 8 .. 19 | 2 | višina [cm]
 oznake: ne
 oznakax: 1 | A
 oznakax: 2 | B
@@ -74,7 +74,7 @@ Odklon meritve od skupnega povprečja razdelimo na dva dela:
 
 $$y_{ij} - \bar y = (\bar y_i - \bar y) + (y_{ij} - \bar y_i).$$
 
-Prvi del pove, koliko odstopa skupina, drugi, koliko odstopa trgovina od svoje skupine. Kvadrate seštejemo po vseh meritvah.
+Prvi del pove, koliko odstopa skupina, drugi, koliko odstopa sadika od svoje skupine. Kvadrate seštejemo po vseh meritvah.
 
 **Definicija.** **Vsota kvadratov med skupinami**, **znotraj skupin** in **skupna vsota kvadratov** so
 
@@ -90,7 +90,7 @@ Oznake so iz angleščine: *sum of squares*, *between*, *within*, *total*.
 
 **Dokaz.** Zgornji razcep odklona kvadriramo in seštejemo. Kvadrata obeh delov dasta $\mathrm{SS}_B$ in $\mathrm{SS}_W$. Mešani člen je $2\sum_i(\bar y_i - \bar y)\sum_j(y_{ij} - \bar y_i)$. Notranja vsota je v vsaki skupini nič, ker je vsota odklonov od lastnega povprečja vedno nič. Mešani člen zato izgine. $\square$
 
-Skupno povprečje trgovin je $\bar y = \frac{200}{15} = 13{,}33$. Vsaka skupina ima vsoto kvadratov odklonov $10$, zato je $\mathrm{SS}_W = 30$. Med skupinami dobimo
+Skupno povprečje višin je $\bar y = \frac{200}{15} = 13{,}33$. Vsaka skupina ima vsoto kvadratov odklonov $10$, zato je $\mathrm{SS}_W = 30$. Med skupinami dobimo
 
 $$\mathrm{SS}_B = 5(1{,}778 + 2{,}778 + 0{,}111) = 23{,}33.$$
 
@@ -122,7 +122,7 @@ $$F = \frac{\mathrm{MS}_B}{\mathrm{MS}_W}$$
 
 $H_0$ zavrnemo, če je $F$ prevelik, torej pri $F \geq F_{k-1,\,N-k;\,1-\alpha}$. Test je vedno **desnostranski**: razlike med povprečji, navzgor ali navzdol, števec samo povečajo.
 
-Za naše trgovine je $\mathrm{MS}_B = \frac{23{,}33}{2} = 11{,}67$ in $\mathrm{MS}_W = \frac{30}{12} = 2{,}5$. Rezultate zberemo v **tabelo ANOVA**:
+Za naše sadike je $\mathrm{MS}_B = \frac{23{,}33}{2} = 11{,}67$ in $\mathrm{MS}_W = \frac{30}{12} = 2{,}5$. Rezultate zberemo v **tabelo ANOVA**:
 
 | vir | SS | prostostne stopnje | MS |
 |---|---|---|---|
@@ -144,9 +144,15 @@ podnapis: Desno od črte leži ploščina p; pri F okoli 3,9 je p okoli 0,05
 :::
 
 :::premisli
-V drugi verigi so povprečja skupin spet $12$, $15$ in $13$, vsaka skupina ima spet pet trgovin, a so odkloni znotraj skupin trikrat večji. Napovej, kaj se zgodi s $F$ in s sklepom.
+V drugem rastlinjaku so povprečja skupin spet $12$, $15$ in $13$, vsaka skupina ima spet pet sadik, a so odkloni znotraj skupin trikrat večji. Napovej, kaj se zgodi s $F$ in s sklepom.
 ---
 Vsote kvadratov znotraj skupin se povečajo devetkrat, $\mathrm{MS}_W = 22{,}5$, števec ostane $11{,}67$. Zato je $F = 0{,}52$ in $H_0$ ne zavrnemo. Enake razlike povprečij se zdaj izgubijo v naključnem nihanju.
+:::
+
+Preizkusi oboje še sam: najprej pusti povprečja pri miru in povečuj raztros, nato premakni C navzdol do $9$ in opazuj, kateri od srednjih kvadratov se odzove.
+
+:::skica variance/dva-vira
+opis: Interaktivna skica. Tri skupine po pet sadik s povprečji 12, 15 in 13 cm: srednji kvadrat med skupinami je 11,67, znotraj skupin 2,50, F je 4,67 in p 0,032. Učenec premika povprečja skupin in raztros. Pri trikratnem raztrosu ostane števec enak, F pade na 0,52.
 :::
 
 **5. Predpostavke in kako jih preverimo.** Izrek velja le ob treh predpostavkah. Preverjamo jih na **rezidualih** $e_{ij} = y_{ij} - \bar y_i$, ne na surovih podatkih: ti imajo lahko več vrhov samo zato, ker se povprečja razlikujejo.
@@ -177,7 +183,7 @@ Za primerjavo *vseh* parov je natančnejši **Tukeyjev test** (HSD, angl. *hones
 
 $$\mathrm{HSD} = q_{k,\,N-k;\,1-\alpha}\sqrt{\frac{\mathrm{MS}_W}{n}}.$$
 
-Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj natanko $\alpha$. Pri trgovinah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in $\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67$. Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
+Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj največ $\alpha$ (natanko $\alpha$, kadar so vsa $\mu_i$ enaka). Pri sadikah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in $\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67$. Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
 
 :::premisli
 C se značilno ne razlikuje ne od A ne od B, A in B pa se med seboj razlikujeta. Je to protislovje?
@@ -185,7 +191,37 @@ C se značilno ne razlikuje ne od A ne od B, A in B pa se med seboj razlikujeta.
 Ni. »Ni značilno« ne pomeni »je enako«, ampak le, da podatki razlike ne dokazujejo. C leži vmes in ga ne moremo zanesljivo uvrstiti k nobeni strani.
 :::
 
-**7. Velikost učinka.** Pri velikem $N$ postane značilna tudi nepomembna razlika. Zato poročamo še $\eta^2 = \frac{\mathrm{SS}_B}{\mathrm{SS}_T}$, delež razpršenosti, ki ga pojasni faktor. Pri trgovinah je $\eta^2 = \frac{23{,}33}{53{,}33} = 0{,}44$.
+**7. Velikost učinka.** Pri velikem $N$ postane značilna tudi nepomembna razlika. Zato poročamo še $\eta^2 = \frac{\mathrm{SS}_B}{\mathrm{SS}_T}$, delež razpršenosti, ki ga pojasni faktor. Pri sadikah je $\eta^2 = \frac{23{,}33}{53{,}33} = 0{,}44$.
+
+**8. Brez normalnosti: Kruskal–Wallisov test.** Če je vzorec majhen in reziduali očitno niso normalni, meritve zamenjamo z njihovimi **rangi**: vseh $N$ vrednosti uredimo po velikosti in oštevilčimo, enake vrednosti dobijo povprečni rang. Naj bo $R_i$ vsota rangov v $i$-ti skupini. Domneva $H_0$ pravi, da vse skupine izhajajo iz iste porazdelitve; preverjamo jo s statistiko
+
+$$H = \frac{12}{N(N + 1)}\sum_{i=1}^k \frac{R_i^2}{n_i} - 3(N + 1).$$
+
+Ob $H_0$ ima $H$ približno porazdelitev hi-kvadrat s $k - 1$ prostostnimi stopnjami, zavrnemo pri velikih vrednostih. Pri sadikah so vsote rangov $25$ (A), $58{,}5$ (B) in $36{,}5$ (C), zato je $H = \frac{12}{15 \cdot 16} \cdot \frac{5379{,}5}{5} - 48 = 5{,}80$. Kritična vrednost je $5{,}99$, torej $H_0$ tu ne zavrnemo, čeprav jo je ANOVA. Rangi zavržejo del informacije; test potrebuje manj predpostavk, a pri normalnih podatkih nekoliko težje odkrije razliko.
+
+**9. Dva faktorja in interakcija.** Višina sadike je odvisna od gnojila *in* od svetlobe. Če raziskujemo oba hkrati in v vsaki kombinaciji ravni zberemo $n$ meritev, naredimo **dvosmerno analizo variance**. Prvi faktor ima $a$ ravni, drugi $b$. Pričakovano povprečje kombinacije razstavimo:
+
+$$\mu_{ij} = \mu + \tau_i + \beta_j + \gamma_{ij}.$$
+
+Tu sta $\tau_i$ in $\beta_j$ **glavna učinka** ravni prvega in drugega faktorja, $\gamma_{ij}$ pa je **interakcija**: del, ki ga vsota glavnih učinkov ne pojasni. Učinki se po vsakem indeksu seštejejo v nič. Interakcije ni natanko tedaj, ko je učinek enega faktorja enak pri vseh ravneh drugega. Predpostavke so iste kot prej.
+
+Primer z $n = 5$ sadikami v vsaki od štirih kombinacij in $\mathrm{SS}_W = 64$ (povprečja v centimetrih):
+
+| | brez gnojila | z gnojilom | povprečje |
+|---|---|---|---|
+| senca | 10 | 11 | 10,5 |
+| svetloba | 12 | 17 | 14,5 |
+| povprečje | 11 | 14 | 12,5 |
+
+Gnojilo v senci doda $1\,\mathrm{cm}$, na svetlobi $5\,\mathrm{cm}$, kar kaže na interakcijo. Skupna vsota kvadratov se zdaj razcepi na štiri dele: svetloba, gnojilo, interakcija in ostanek znotraj kombinacij. Prvi trije so:
+
+- svetloba: $10(2^2 + 2^2) = 80$ (v vsaki vrstici je $10$ sadik, odklon od $12{,}5$ je $2$),
+- gnojilo: $10(1{,}5^2 + 1{,}5^2) = 45$,
+- interakcija: $5 \cdot 4 \cdot 1^2 = 20$, ker je v vsaki kombinaciji $|10 - 10{,}5 - 11 + 12{,}5| = 1$ in enako drugod.
+
+Prostostnih stopenj je po vrsti $a - 1 = 1$, $b - 1 = 1$ in $(a - 1)(b - 1) = 1$, znotraj kombinacij $ab(n - 1) = 16$. Ker je $\mathrm{MS}_W = \frac{64}{16} = 4$, so statistike $F$ enake $\frac{80}{4} = 20$, $\frac{45}{4} = 11{,}25$ in $\frac{20}{4} = 5$. Vse presegajo $F_{1,\,16;\,0{,}95} = 4{,}49$.
+
+Interakcijo vedno preberemo prvo. Ker je značilna, stavek »gnojilo doda $3\,\mathrm{cm}$« zavaja: to je le povprečje dveh zelo različnih učinkov. Pravilno poročamo učinek gnojila posebej v senci in posebej na svetlobi. Na grafu povprečij se interakcija pokaže kot nevzporedni črti.
 
 ## Rešeni primeri
 
@@ -320,6 +356,8 @@ $$F = \frac{\mathrm{SS}_B/(k - 1)}{\mathrm{SS}_W/(N - k)}.$$
 - **Predpostavke:** neodvisnost, normalnost odklonov, enake variance; preverjamo na rezidualih.
 - **Post-hoc:** po zavrnitvi pare primerjamo z nadzorom družinske napake: Bonferroni (meja $\frac{\alpha}{m}$) ali Tukey (HSD).
 - **Velikost učinka** $\eta^2$ je delež pojasnjene razpršenosti.
+- **Kruskal–Wallisov test** primerja skupine po rangih, kadar normalnost ne velja.
+- **Dvosmerna ANOVA** loči glavna učinka dveh faktorjev in interakcijo; najprej preberemo interakcijo.
 
 ## Za izpit
 
@@ -330,7 +368,8 @@ Znati moraš povedati:
 - pričakovani vrednosti srednjih kvadratov in zakaj je test desnostranski,
 - porazdelitev statistike $F$ ob $H_0$ s prostostnimi stopnjami,
 - kaj je družinska napaka, Bonferronijev popravek z dokazom in idejo Tukeyjevega testa,
-- kako preverimo predpostavke in kaj storimo, če ne veljajo.
+- kako preverimo predpostavke in kaj storimo, če ne veljajo (tudi idejo Kruskal–Wallisovega testa),
+- kaj je interakcija v dvosmerni ANOVA in zakaj jo preberemo pred glavnima učinkoma.
 
 ### Naloga 1: trije sevi kvasovk
 
@@ -392,9 +431,9 @@ Ekolog primerja koncentracijo fosforja v jezerih s tremi vrstami rabe okoliških
 8. Za test najprej izračunamo povprečje vsakega jezera. Ostane $N = 6$ vrednosti in $N - k = 3$ prostostne stopnje.
 9. Odgovor: vrednost $57$ je psevdoreplikacija; tak test bi prepogosto odkril razliko, ki je ni.
 
-### Naloga 3: dve skupini kupcev
+### Naloga 3: dve gojišči
 
-(a) Dokaži, da je pri $k = 2$ skupinah enake velikosti $n$ statistika $F$ enaka $t^2$, kjer je $t$ statistika dvostranskega $t$-testa s skupno oceno variance. (b) Spletna trgovina primerja povprečni znesek nakupa dveh skupin po pet kupcev (v $10\,€$): povprečji sta $12$ in $15$, v vsaki skupini je vsota kvadratov odklonov $10$. Izračunaj $t$ in $F$ ter odloči pri $\alpha = 0{,}05$ ($t_{8;\,0{,}975} = 2{,}306$). (c) Zakaj sta dvostranski $t$-test in desnostranski $F$-test tu enakovredna?
+(a) Dokaži, da je pri $k = 2$ skupinah enake velikosti $n$ statistika $F$ enaka $t^2$, kjer je $t$ statistika dvostranskega $t$-testa s skupno oceno variance. (b) Mikrobiolog primerja premer kolonij na dveh gojiščih, na vsakem pri petih neodvisnih ploščah (v $\mathrm{mm}$): povprečji sta $12$ in $15$, v vsaki skupini je vsota kvadratov odklonov $10$. Izračunaj $t$ in $F$ ter odloči pri $\alpha = 0{,}05$ ($t_{8;\,0{,}975} = 2{,}306$). (c) Zakaj sta dvostranski $t$-test in desnostranski $F$-test tu enakovredna?
 
 **Rešitev:**
 
@@ -408,16 +447,16 @@ Ekolog primerja koncentracijo fosforja v jezerih s tremi vrstami rabe okoliških
 5. (b) $\mathrm{MS}_W = \frac{10 + 10}{8} = 2{,}5$. Potem je $|t| = \frac{3}{\sqrt{2{,}5 \cdot 0{,}4}} = 3$ in $F = \frac{5 \cdot 9}{2 \cdot 2{,}5} = 9 = 3^2$.
 6. $3 > 2{,}306$, zato $H_0$ zavrnemo. Enako da $F$: kritična vrednost je $2{,}306^2 = 5{,}32$ in $9 > 5{,}32$.
 7. (c) Pogoj $|t| \geq c$ je isto kot $t^2 \geq c^2$. Velik pozitivni in velik negativni $t$ se preslikata v isti desni rep porazdelitve $F$, zato je $F_{1,\,\nu;\,1-\alpha} = t_{\nu;\,1-\alpha/2}^2$.
-8. Odgovor: povprečna zneska se značilno razlikujeta ($t = \pm 3$, $F = 9$); testa vedno odločita enako.
+8. Odgovor: povprečna premera se značilno razlikujeta ($t = \pm 3$, $F = 9$); testa vedno odločita enako.
 
 ## Drugače: Na sliki
 
-Dve verigi trgovin imata *enaka* povprečja skupin. Razlikuje se samo razpršenost.
+Dva poskusa s sadikami imata *enaka* povprečja skupin. Razlikuje se samo razpršenost.
 
 :::risba graf
-opis: Levo prva veriga: v skupinah A, B, C so točke tesno ob povprečjih 12, 15 in 13 (razpon 4). Desno druga veriga z istimi povprečji, a točke segajo 6 enot nad in pod povprečje, zato se skupine močno prekrivajo.
+opis: Levo prvi poskus: v skupinah A, B, C so točke tesno ob povprečjih 12, 15 in 13 (razpon 4). Desno drugi poskus z istimi povprečji, a točke segajo 6 enot nad in pod povprečje, zato se skupine močno prekrivajo.
 x: 0 .. 8 | 1 | skupina
-y: 5 .. 23 | 5 | prodaja
+y: 5 .. 23 | 5 | višina [cm]
 oznake: ne
 oznakax: 1 | A
 oznakax: 2 | B
@@ -445,7 +484,7 @@ napis: 6; 22,2 | F = 0,52 | sredina
 podnapis: Navpične črte kažejo razpon meritev, debele vodoravne povprečja
 :::
 
-Debele črte so levo in desno enako visoko. Navpični razponi so levo kratki in razlika med A in B je primerljiva z njimi. Desno so tako dolgi, da bi se debele črte zlahka premaknile, če bi izbrali drugih pet trgovin. $F$ je razmerje med tem, kako narazen so debele črte, in tem, kako dolgi so razponi.
+Debele črte so levo in desno enako visoko. Navpični razponi so levo kratki in razlika med A in B je primerljiva z njimi. Desno so tako dolgi, da bi se debele črte zlahka premaknile, če bi vzgojili drugih pet sadik. $F$ je razmerje med tem, kako narazen so debele črte, in tem, kako dolgi so razponi.
 
 ## Drugače: Uporaba v stroki
 
@@ -560,6 +599,13 @@ d | razlika povprečij dveh skupin | d = \bar y_1 - \bar y_2 |
 s_p | skupni vzorčni standardni odklon dveh skupin | |
 m | število primerjanih parov | m = \frac{k(k - 1)}{2} | –
 p | $p$-vrednost | | –
+R_i | vsota rangov v $i$-ti skupini | | –
+H | statistika Kruskal–Wallisovega testa | H = \frac{12}{N(N + 1)}\sum_{i=1}^k \frac{R_i^2}{n_i} - 3(N + 1) | –
+a, b | števili ravni prvega in drugega faktorja | | –
+\mu_{ij} | pričakovano povprečje kombinacije ravni | \mu_{ij} = \mu + \tau_i + \beta_j + \gamma_{ij} |
+\tau_i | glavni učinek $i$-te ravni prvega faktorja | |
+\beta_j | glavni učinek $j$-te ravni drugega faktorja | |
+\gamma_{ij} | interakcija | |
 :::
 
 <<RACUN
@@ -591,4 +637,9 @@ vrednost: 3/sqrt(2.5*(1/5+1/5)) | 3
 vrednost: (5*3^2/2)/2.5 | 9
 vrednost: 2.306^2 | 5.32
 vrednost: (54/3)/(48/16) | 6
+vrednost: 25^2+58.5^2+36.5^2 | 5379.5
+vrednost: 12/(15*16)*(25^2+58.5^2+36.5^2)/5-48 | 5.80
+vrednost: 10*(2^2+2^2) | 80
+vrednost: 10*(1.5^2+1.5^2) | 45
+vrednost: 5*((10-10.5-11+12.5)^2+(11-10.5-14+12.5)^2+(12-14.5-11+12.5)^2+(17-14.5-14+12.5)^2) | 20
 >>

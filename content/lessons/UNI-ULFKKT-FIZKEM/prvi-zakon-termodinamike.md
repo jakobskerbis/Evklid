@@ -85,15 +85,21 @@ Reakcije večinoma vodimo pri stalnem tlaku zraka. Tedaj del energije vedno pobe
 
 **Izrek.** Za zaprt sistem pri stalnem tlaku ($p = p_\mathrm{ex}$), v katerem je edino delo prostorninsko, je $\Delta H = Q_p$. **Dokaz.** Pri stalnem tlaku je $\Delta H = \Delta U + p\Delta V$. Vstavimo $\Delta U = Q_p - p\Delta V$ in ostane $\Delta H = Q_p$. $\blacksquare$
 
-Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji (prostornino trdnin in tekočin zanemarimo):
+Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji. Začetna in končna temperatura morata biti enaki, pline obravnavamo kot idealne, prostornino trdnin in tekočin zanemarimo:
 
 $$\Delta H = \Delta U + \Delta n_\mathrm{g}RT$$
 
-Pri segrevanju idealnega plina je $H = U + nRT$. Odvajamo po $T$, delimo z $n$ in dobimo **Mayerjevo zvezo** $C_p - C_V = R$.
+**Molarna toplotna kapaciteta pri stalnem tlaku** je $C_p = \frac{1}{n}\left(\frac{\partial H}{\partial T}\right)_p$. Pri idealnem plinu je $H = U + nRT$. Odvajamo po $T$, delimo z $n$ in dobimo **Mayerjevo zvezo** $C_p - C_V = R$.
 
 ### Adiabatna sprememba
 
 **Adiabatna** je sprememba brez izmenjave toplote, $Q = 0$. Vse delo se zato pozna na notranji energiji: $\Delta U = W$. Plin, ki se adiabatno razširja in oddaja delo, se ohlaja. Od tod ivje na ventilu.
+
+Vrni se k argonu iz prvega poskusa in zunanji tlak počasi znižuj. Najprej napovej: kam gre energija, če valj namesto v kopeli stoji v izolaciji, in ali bat pri istem tlaku pride dlje ali manj daleč? Nato preklopi in primerjaj stolpce $Q$, $W$ in $\Delta U$.
+
+:::skica prvi-zakon/bat
+opis: Interaktivna skica. En mol argona se reverzibilno razširja z 10 bar in 298 K. Na začetku stoji valj v kopeli, tlak je znižan na 4 bar: prostornina je 6,19 L, temperatura 298 K, delo −2,27 kJ, toplota +2,27 kJ, notranja energija se ne spremeni. Učenec niža tlak do 1 bar in kopel zamenja z izolacijo. Tedaj je toplota nič: pri 4 bar ima plin 4,29 L in 207 K, pri 1 bar 9,86 L in 119 K, delo pa je enako spremembi notranje energije.
+:::
 
 **Izrek.** Za **reverzibilno adiabatno** spremembo **idealnega** plina s **stalno** $C_V$ je, z $\gamma = C_p/C_V$,
 
@@ -245,7 +251,7 @@ $W = 24{,}53\,\mathrm{kJ} \cdot \ln 7{,}00 \approx +47{,}7\,\mathrm{kJ}$ (plin d
 
 $$\Delta U = Q + W$$
 
-- **Delo** pri razširjanju določa zunanji tlak: $\delta W = -p_\mathrm{ex}\,\mathrm{d}V$. Plin odda največ dela pri reverzibilni izotermni spremembi.
+- **Delo** pri razširjanju določa zunanji tlak: $\delta W = -p_\mathrm{ex}\,\mathrm{d}V$. Pri izotermnem razširjanju med istima stanjema plin odda največ dela po reverzibilni poti.
 - $U$ in $H$ sta **funkciji stanja**, $Q$ in $W$ sta odvisna od poti.
 - **Zaprta posoda** meri $Q_V = \Delta U$, **odprta čaša** $Q_p = \Delta H$.
 
@@ -325,7 +331,7 @@ Primerjava odpove pri temperaturi: gladino jezera vidiš naravnost, notranje ene
 
 $$C_p - C_V = \left[p + \left(\frac{\partial U_\mathrm{m}}{\partial V_\mathrm{m}}\right)_T\right]\left(\frac{\partial V_\mathrm{m}}{\partial T}\right)_p$$
 
-Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza. Pri tekočinah in trdninah je raztezek majhen, razlika pa prav tako večinoma majhna.
+Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza. Pri trdninah je raztezek majhen, razlika pa prav tako večinoma majhna; pri tekočinah, ki se s segrevanjem bolj raztezajo, je že opazna.
 
 **Od kod vemo, da je $U$ idealnega plina odvisna le od $T$?** Joule je plin spustil v izpraznjeno posodo, potopljeno v vodo, in spremembe temperature ni zaznal. Ker je bilo $Q = 0$ in $W = 0$, je sklepal, da se $U$ s prostornino ne spremeni. Natančnejši poskusi pri realnih plinih pokažejo majhno ohladitev: molekule se razmaknejo in pri tem premagujejo privlak, kar v Nalogi 2 opisuje člen z $a$.
 
@@ -415,7 +421,7 @@ n | množina snovi | | mol
 \Delta n_\mathrm{g} | sprememba množine plinov v reakciji | | mol | trdnin in tekočin ne štejemo
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
 C_V | molarna toplotna kapaciteta pri stalni prostornini | C_V = \frac{1}{n}\left(\frac{\partial U}{\partial T}\right)_V | J\,mol^{-1}\,K^{-1}
-C_p | molarna toplotna kapaciteta pri stalnem tlaku | C_p = C_V + R | J\,mol^{-1}\,K^{-1} | zveza za idealni plin
+C_p | molarna toplotna kapaciteta pri stalnem tlaku | C_p = \frac{1}{n}\left(\frac{\partial H}{\partial T}\right)_p | J\,mol^{-1}\,K^{-1} | pri idealnem plinu $C_V + R$
 \gamma | razmerje toplotnih kapacitet | \gamma = \frac{C_p}{C_V} | –
 A | ploščina bata | | m^2 | v Nalogi 1 oznaka stanja
 x | premik bata | | m

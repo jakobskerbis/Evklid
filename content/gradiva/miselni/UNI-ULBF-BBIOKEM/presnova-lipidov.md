@@ -25,3 +25,6 @@ stanje: osnutek
 - Stikalo malonil-CoA
   - gradi maščobo in zavira CPT1
   - inzulin vklopi ACC, glukagon jo izklopi
+- Holesterol
+  - citosol: acetil-CoA → HMG-CoA → mevalonat → skvalen
+  - HMG-CoA-reduktaza določa hitrost, statini jo zavrejo

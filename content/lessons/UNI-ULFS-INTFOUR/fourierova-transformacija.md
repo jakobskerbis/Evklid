@@ -28,6 +28,12 @@ Račun je kratek: primitivna funkcija je $\frac{\sin\omega\tau}{\omega}$, razlik
 
 Dve stvari sta vredni pozornosti. Frekvenca se ni spremenila; nihanje se je le pomnožilo s številom. To število je odvisno samo od okna in frekvence, ne od časa. Pri $30\,\mathrm{ms}$ je negativno, zato je ostanek obrnjen: okno zajame en cel nihaj, ki se izniči, in še pol nihaja, ki prevlada z nasprotne strani.
 
+Preveri na skici. Okno najprej premikaj po času in opazuj, kako se barvni ploščini izničujeta. Nato poišči dolžino med $20$ in $40\,\mathrm{ms}$, pri kateri je obrnjeni ostanek največji.
+
+:::skica okno-povprecja/brum
+opis: Interaktivna skica. Zgoraj je brum s periodo 20 ms in osenčeno okno, ki ga učenec premika po času; pod njim je potek povprečja. Drugi graf kaže faktor v odvisnosti od dolžine okna. Začetno okno je dolgo 10 ms s sredino pri 0, faktor je 0,637. Z drsnikom se dolžina okna spreminja od 1 do 60 ms: pri 20, 40 in 60 ms je faktor 0, pri 30 ms je −0,212, največji obrnjeni ostanek pa je pri približno 28,6 ms, kjer je faktor −0,217.
+:::
+
 Faktor lahko zapišemo enotno. Če je $h(\tau)$ utež okna (tu $\frac1T$ znotraj in $0$ zunaj), je faktor pri frekvenci $\omega$ enak $\int h(\tau)e^{-i\omega\tau}\,d\tau$. Ta integral si zasluži ime.
 
 **2. Definicija.** Funkcija $f$ naj bo **absolutno integrabilna**, torej $\int_{-\infty}^\infty|f(t)|\,dt < \infty$. Pišemo $f \in L^1$.
@@ -126,7 +132,7 @@ Kaj se zgodi s spektri? Poskusimo na znanem paru. Odziv $e^{-at}$ ($t \ge 0$) ko
 
 $$\mathcal{F}\{f * g\} = F(\omega) \cdot G(\omega).$$
 
-**Dokaz.** Integral $\iint|f(\tau)||g(t - \tau)|\,dt\,d\tau = \int|f|\,d\tau \cdot \int|g|\,dt$ je končen. Zato je $f * g \in L^1$ in po Fubinijevem izreku smemo zamenjati vrstni red integracije:
+**Dokaz.** Integral $\iint|f(\tau)||g(t - \tau)|\,dt\,d\tau = \int|f|\,d\tau \cdot \int|g|\,dt$ je končen. Zato $(f * g)(t)$ obstaja za skoraj vsak $t$, $f * g$ je v $L^1$ in po Fubinijevem izreku smemo zamenjati vrstni red integracije:
 
 $$\int\left(\int f(\tau)g(t - \tau)\,d\tau\right)e^{-i\omega t}\,dt = \int f(\tau)\left(\int g(t - \tau)e^{-i\omega t}\,dt\right)d\tau.$$
 
@@ -152,7 +158,21 @@ Signal zakasniš za $5\,\mathrm{ms}$ in mu obrneš predznak. Ali se njegova ener
 Ne. Zakasnitev pomnoži $F$ s številom absolutne vrednosti $1$, obrat predznaka z $-1$. $|F(\omega)|^2$ ostane isti pri vsaki frekvenci. Iz samega energijskega spektra zato signala ne moreš enolično obnoviti: manjka faza.
 :::
 
-**8. Uganka v eni vrstici.** Okno $T$ ima frekvenčni odziv $H(\omega) = \frac{\sin(\omega T/2)}{\omega T/2}$. Ničle ima natanko tam, kjer je $T$ celo število period, med njimi pa menja predznak. Okno $30\,\mathrm{ms}$ obsega poldrugo periodo, zato pusti $21\,\%$ bruma z obrnjenim predznakom. Merilniki zato izberejo $20\,\mathrm{ms}$ ali večkratnik, ne kar »čim več«.
+**8. Parcialna enačba postane navadna.** Pravilo za odvod ima še večjo korist kot filtriranje. Naj bo $w(x, t)$ temperaturna razlika do okolice v dolgi tanki, bočno izolirani palici, $D > 0$ temperaturna prevodnost snovi in $f$ začetna razporeditev:
+
+$$\frac{\partial w}{\partial t} = D\,\frac{\partial^2w}{\partial x^2}, \qquad w(x, 0) = f(x), \qquad x \in \mathbb{R},\ t > 0.$$
+
+Transformiramo po **kraju** $x$, čas je ob tem parameter. Privzamemo, da so $w$, $w_x$, $w_{xx}$ za vsak $t$ v $L^1$ in da smemo po $t$ odvajati pod integralom. Dva odvoda po $x$ dasta faktor $(i\omega)^2 = -\omega^2$, zato pri vsakem $\omega$ ostane navadna diferencialna enačba prvega reda:
+
+$$\frac{\partial\hat w}{\partial t} = -D\omega^2\hat w, \quad \hat w(\omega, 0) = F(\omega) \quad \Longrightarrow \quad \hat w(\omega, t) = F(\omega)e^{-D\omega^2t}.$$
+
+Že iz spektra vidiš, kaj se dogaja: ostre podrobnosti (velik $\omega$) izginejo prve, $\hat w(0, t) = F(0)$ pa se ne spreminja, torej se toplota ohrani. Nazaj pridemo z izrekom o konvoluciji. Faktor $e^{-\sigma^2\omega^2/2}$ je spekter Gaussovega profila $\frac{1}{\sigma\sqrt{2\pi}}e^{-x^2/(2\sigma^2)}$ (izpeljava je v Nalogi 3), tu pa je $\sigma^2 = 2Dt$:
+
+$$w(x, t) = \frac{1}{\sqrt{4\pi Dt}}\int_{-\infty}^\infty f(\xi)\,e^{-\frac{(x - \xi)^2}{4Dt}}\,d\xi.$$
+
+Rešitev je drseče povprečje začetne temperature z oknom, ki se s časom širi. Postopek velja za linearne enačbe s konstantnimi koeficienti na vsej premici: transformiraj po $x$, reši navadno enačbo po $t$, vrni se s konvolucijo.
+
+**9. Uganka v eni vrstici.** Okno $T$ ima frekvenčni odziv $H(\omega) = \frac{\sin(\omega T/2)}{\omega T/2}$. Ničle ima natanko tam, kjer je $T$ celo število period, med njimi pa menja predznak. Okno $30\,\mathrm{ms}$ obsega poldrugo periodo, zato pusti $21\,\%$ bruma z obrnjenim predznakom. Merilniki zato izberejo $20\,\mathrm{ms}$ ali večkratnik, ne kar »čim več«.
 
 ## Rešeni primeri
 
@@ -266,6 +286,7 @@ $$F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$$
 
 $$\mathcal{F}\{f * g\} = F \cdot G$$
 
+- **Toplotna enačba** $w_t = Dw_{xx}$ po transformaciji po $x$ postane navadna, zato je $\hat w = Fe^{-D\omega^2t}$; rešitev je konvolucija začetnega stanja z Gaussovim profilom.
 - **Parsevalova enakost** ohranja energijo:
 
 $$\int|f|^2\,dt = \frac{1}{2\pi}\int|F|^2\,d\omega$$
@@ -279,7 +300,8 @@ Znati moraš povedati:
 - izpeljavo spektrov pravokotnega sunka, $e^{-at}$ ($t \ge 0$) in $e^{-a|t|}$,
 - pravili za zakasnitev in odvod z dokazoma,
 - izrek o konvoluciji z dokazom (kje uporabimo Fubinijev izrek),
-- Parsevalovo enakost z dokazom in njen pomen za energijo.
+- Parsevalovo enakost z dokazom in njen pomen za energijo,
+- reševanje toplotne enačbe na premici: privzetke, enačbo za spekter in vrnitev s konvolucijo.
 
 ### Naloga 1
 
@@ -320,7 +342,7 @@ Program za obdelavo zvoka doda odmev tako, da posnetek $f$ konvoluira z odzivom 
 
 ### Naloga 3
 
-Sliko zvezde vzdolž ene osi opiše profil $f_\sigma(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-x^2/(2\sigma^2)}$; $x$ merimo v kotnih sekundah (oznaka $″$, $\frac{1}{3600}$ stopinje). (a) Z diferencialno enačbo izpelji $\mathcal{F}\{f_\sigma\} = e^{-\sigma^2\omega^2/2}$; vzemi $\int f_\sigma\,dx = 1$. (b) Ozračje razmaže sliko s $\sigma_1 = 0{,}3″$, optika s $\sigma_2 = 0{,}4″$; skupni profil je konvolucija. Določi skupni $\sigma$ in razmerje med vršno vrednostjo z optično razmazanostjo in brez nje.
+Sliko zvezde vzdolž ene osi opiše profil $f_\sigma(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-x^2/(2\sigma^2)}$; $x$ merimo v kotnih sekundah (oznaka $″$, $\frac{1}{3600}$ stopinje). (a) Z diferencialno enačbo izpelji $\mathcal{F}\{f_\sigma\} = e^{-\sigma^2\omega^2/2}$; vzemi $\int f_\sigma\,dx = 1$. (b) Ozračje razmaže sliko s $\sigma_1 = 0{,}3″$, optika s $\sigma_2 = 0{,}4″$; skupni profil je konvolucija. Določi skupni $\sigma$ in razmerje med vršno vrednostjo z optično razmazanostjo in brez nje. (c) Laserski impulz segreje ozko progo na dolgi jekleni palici, tako da ima temperaturna razlika obliko Gaussovega profila s $\sigma_0 = 3\,\mathrm{mm}$. Temperaturna prevodnost jekla je $D = 12\,\mathrm{mm^2/s}$. Kdaj se profil razširi na $\sigma = 5\,\mathrm{mm}$ in na kolikšen delež tedaj pade najvišja temperaturna razlika?
 
 **Rešitev:**
 
@@ -332,7 +354,9 @@ Sliko zvezde vzdolž ene osi opiše profil $f_\sigma(x) = \frac{1}{\sigma\sqrt{2
 6. (b) Izrek o konvoluciji: spekter skupnega profila je $e^{-\sigma_1^2\omega^2/2}e^{-\sigma_2^2\omega^2/2} = e^{-(\sigma_1^2 + \sigma_2^2)\omega^2/2}$.
 7. Profil je spet iste oblike s $\sigma = \sqrt{0{,}3^2 + 0{,}4^2} = 0{,}5$, torej $0{,}5″$.
 8. Vršna vrednost je $\frac{1}{\sigma\sqrt{2\pi}}$, razmerje zato $\frac{0{,}3}{0{,}5} = 0{,}6$.
-9. Odgovor: skupna razmazanost je $0{,}5″$, vrh pade na $60\,\%$. Pri tej obliki se seštevajo **kvadrati** širin, pri profilih iz Primera 3 pa širine same. Oblika profila torej ni nepomembna podrobnost.
+9. (c) Iz $\hat w = Fe^{-D\omega^2t}$ in $F(\omega) = F(0)e^{-\sigma_0^2\omega^2/2}$ sledi $\hat w = F(0)e^{-(\sigma_0^2 + 2Dt)\omega^2/2}$. Profil ostane Gaussov, $\sigma^2 = \sigma_0^2 + 2Dt$.
+10. Čas je $t = \frac{\sigma^2 - \sigma_0^2}{2D} = \frac{25 - 9}{24} = 0{,}67\,\mathrm{s}$. Ploščina $F(0)$ se ohrani, zato vrh pade v razmerju širin, na $\frac35 = 0{,}6$.
+11. Odgovor: skupna razmazanost je $0{,}5″$, vrh pade na $60\,\%$; toplotni profil se na $5\,\mathrm{mm}$ razširi po $0{,}67\,\mathrm{s}$ in ima tedaj $60\,\%$ začetnega vrha. Pri tej obliki se seštevajo **kvadrati** širin, pri profilih iz Primera 3 pa širine same. Oblika profila torej ni nepomembna podrobnost.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -359,7 +383,7 @@ Pri računalniški obdelavi signalov je vsota točk namesto integrala pravilo; u
 
 **Razširitev na $L^2$.** Funkcija $\frac{\sin t}{t}$ ni v $L^1$, ima pa končno energijo. Plancherelov izrek pove, da se transformacija z $L^1 \cap L^2$ enolično zvezno razširi na ves $L^2$, tam je obrnljiva in do faktorja $2\pi$ ohranja skalarni produkt: $\int f\overline g\,dt = \frac{1}{2\pi}\int F\overline G\,d\omega$. Parsevalova enakost je primer $g = f$.
 
-**Načelo nedoločenosti.** Obratna zveza širin iz 3. koraka ima natančno obliko. Če je $\int|f|^2 = 1$ in $\sigma_t$, $\sigma_\omega$ označujeta standardna odklona gostot $|f|^2$ in $\frac{1}{2\pi}|F|^2$, velja $\sigma_t\sigma_\omega \ge \frac12$. Enačaj doseže samo Gaussova oblika. V kvantni mehaniki je to Heisenbergova neenakost za lego in gibalno količino.
+**Načelo nedoločenosti.** Obratna zveza širin iz 3. razdelka ima natančno obliko. Če je $\int|f|^2 = 1$ in $\sigma_t$, $\sigma_\omega$ označujeta standardna odklona gostot $|f|^2$ in $\frac{1}{2\pi}|F|^2$, velja $\sigma_t\sigma_\omega \ge \frac12$. Enačaj doseže samo Gaussova oblika. V kvantni mehaniki je to Heisenbergova neenakost za lego in gibalno količino.
 
 **Konstanta in čisti sinus.** Nista v $L^1$ in tudi nimata končne energije. Obravnavamo ju v prostoru posplošenih funkcij, kjer je $\mathcal{F}\{1\} = 2\pi\delta(\omega)$ in ima $e^{i\omega_1t}$ spekter $2\pi\delta(\omega - \omega_1)$; $\delta$ je Diracova delta, zbrana v eni točki. Fourierova vrsta je s tega vidika spekter iz samih osamljenih črt.
 
@@ -451,6 +475,11 @@ r | pravokotni sunek višine $1$ | |
 J | cena poti v Nalogi 1 | |
 y | dejanska pot robotske roke | | cm
 y' | hitrost robotske roke | | cm/s
+w | temperaturna razlika v palici | | K
+\hat w | spekter temperature po kraju $x$ | \hat w = F e^{-D\omega^2t} |
+D | temperaturna prevodnost | | m^2/s
+\xi | integracijska spremenljivka (kraj) | | m
+\gamma_n | koeficient Fourierove vrste | |
 \lambda | utež za hitrost v ceni | | s^2
 X, Y | spektra poti $x$ in $y$ | |
 \sigma | parameter širine Gaussovega profila | |
@@ -485,4 +514,6 @@ enako: sqrt(0.3^2+0.4^2) | 0.5
 vrednost: 64/6 | 10.67
 vrednost: 56/6 | 9.33
 enako: 6/25 | 0.24
+vrednost: 16/24 | 0.67
+odvod: exp(-x^2/(4*k*t))/sqrt(t) | x | -x*exp(-x^2/(4*k*t))/(2*k*t*sqrt(t))
 >>

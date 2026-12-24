@@ -4,6 +4,7 @@
 .il text{font-size:13px;fill:var(--text);stroke:none}
 .il .k{font-weight:700}.il .mu{fill:var(--muted)}.il .sr{text-anchor:middle}.il .de{text-anchor:end}
 .il .ob{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.il .ob-j{paint-order:stroke;stroke:var(--s-jek);stroke-width:4px;stroke-linejoin:round}
 .il .t-top{fill:var(--s-top)}.il .t-hla{fill:var(--accent)}
 .il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
 .skica{margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}

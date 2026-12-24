@@ -12,9 +12,7 @@ stanje: osnutek
 - Konvergenčni polmer
   - $R = \lim\left|\frac{c_n}{c_{n+1}}\right|$
   - krajišči preveri posebej
-- Členoma računamo
-  - znotraj intervala odvajaj in integriraj
-  - polmer ostane enak
+  - znotraj računamo členoma, polmer ostane enak
 - Fourierovi koeficienti
   - $b_n = \frac2T\int_0^T f\sin n\omega_0 t\,dt$
   - izvirajo iz ortogonalnosti
@@ -27,3 +25,7 @@ stanje: osnutek
   - Gibbsov vrh približno $9\,\%$ skoka
 - Parsevalova enakost
   - $\frac2T\int_0^T f^2\,dt = \frac{a_0^2}{2} + \sum(a_n^2 + b_n^2)$
+- Fourierova transformacija
+  - $F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$
+  - za neperiodične funkcije
+  - $\gamma_n = \frac1T F(n\omega_0)$ za eno periodo

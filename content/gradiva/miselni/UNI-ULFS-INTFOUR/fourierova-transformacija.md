@@ -18,6 +18,7 @@ stanje: osnutek
 - Pravila računanja
   - zakasnitev: faktor $e^{-i\omega t_0}$
   - odvod: faktor $i\omega$
+  - toplotna enačba: $\hat w = F e^{-D\omega^2t}$
 - Konvolucija
   - $(f * g)(t) = \int f(\tau)g(t - \tau)\,d\tau$
   - $\mathcal{F}\{f * g\} = F \cdot G$

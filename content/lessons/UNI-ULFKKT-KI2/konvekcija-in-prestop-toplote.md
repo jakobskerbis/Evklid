@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -145,7 +145,7 @@ kjer je $\nu = \eta/\rho$ kinematična viskoznost, $\beta$ temperaturni koeficie
 
 ### Korelacije in njihovi pogoji
 
-**Korelacija** je enačba, prilagojena meritvam. Zunaj območja, za katero je bila določena, ne velja. Za to lekcijo zadoščajo štiri vrste toka:
+**Korelacija** je enačba, prilagojena meritvam. Zunaj območja, za katero je bila določena, ne velja. Najprej zato ločimo vrsto toka: v **laminarnem** se plasti tekočine gibljejo urejeno druga ob drugi, v **turbulentnem** jih vrtinci mešajo. O tem odloča $\mathrm{Re}$, pri naravni konvekciji pa $\mathrm{Ra}$. Za to lekcijo zadoščajo štiri vrste toka:
 
 - **Turbulentni tok v cevi** (Dittus–Boelter): $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{n}$, kjer je $n = 0{,}4$ pri segrevanju in $n = 0{,}3$ pri ohlajanju tekočine. Pogoji: gladka cev, $\mathrm{Re} > 10^4$, $0{,}6 < \mathrm{Pr} < 160$, cev daljša od desetih premerov, zmerne temperaturne razlike.
 - **Laminarni tok v cevi** ($\mathrm{Re} < 2300$), razvit tok: $\mathrm{Nu} = 3{,}66$ pri stalni temperaturi stene in $4{,}36$ pri stalni gostoti toplotnega toka.
@@ -153,6 +153,12 @@ kjer je $\nu = \eta/\rho$ kinematična viskoznost, $\beta$ temperaturni koeficie
 - **Naravna konvekcija ob navpični steni** z višino $L$: $\mathrm{Nu} = 0{,}59\,\mathrm{Ra}^{1/4}$ za $10^4 < \mathrm{Ra} < 10^9$ in $\mathrm{Nu} = 0{,}10\,\mathrm{Ra}^{1/3}$ za $10^9 < \mathrm{Ra} < 10^{13}$.
 
 Dolžina $L$ v številih se imenuje **značilna dolžina**. Pri cevi je to notranji premer, pri plošči dolžina v smeri toka, pri navpični steni višina. Snovne lastnosti odčitamo pri povprečni temperaturi tekočine v cevi, pri plošči in naravni konvekciji pa pri **temperaturi filma** $(T_\mathrm{s} + T_\infty)/2$. Korelacije navadno napovejo $\alpha$ na $10$ do $25\,\%$ natančno, zato več kot dve ali tri veljavne števke nimajo pomena.
+
+Pri turbulentnem toku v cevi je torej $\alpha \propto v^{0{,}8}$. Preizkusi to na reaktorju iz uvoda: najprej napovej, za koliko se poveča $U$, če štirikrat pospešiš samo mešalo, nato vodo v plašču zamenjaj z zrakom in poskusi znova.
+
+:::skica prestop-toplote/hitrosti
+opis: Interaktivna skica. Stena reaktorja iz uvoda, zmes ima 80 °C, voda v plašču 20 °C. Na začetku sta prestopnosti 601 in 541 W/(m² K), prehodnost U je 261 W/(m² K), hladilna moč 18,8 kW, površini jekla imata 53,9 °C in 49,0 °C. Učenec z drsnikoma spreminja hitrost zmesi in hladila od polovične do štirikratne; prestopnost je sorazmerna s hitrostjo na 0,8. Štirikrat hitrejše mešalo poveča U le na 369, za 41 %. Če je v plašču zrak s prestopnostjo 40, je U 37,1 in je 93 % upora na strani zraka, zato pomaga le hitrejši zrak.
+:::
 
 ### Postopek
 
@@ -196,7 +202,7 @@ $\mathrm{Re} = \dfrac{\rho vL}{\eta}$, $\mathrm{Pr} = \dfrac{\eta c_p}{\lambda}$
 3. Mleko segrevamo, zato je $n = 0{,}4$: $\mathrm{Nu} = 0{,}023 \cdot 30\,750^{0{,}8} \cdot 6{,}84^{0{,}4} \approx 193$.
 4. $\alpha = 193 \cdot 0{,}57/0{,}025\,\mathrm{W/(m^2\,K)} \approx 4400\,\mathrm{W/(m^2\,K)}$.
 5. Film: $\delta = \lambda/\alpha = 0{,}57/4400\,\mathrm{m} \approx 1{,}3 \cdot 10^{-4}\,\mathrm{m}$.
-6. Odgovor: prestopnost je okoli $4{,}4\,\mathrm{kW/(m^2\,K)}$, ves upor pa je v plasti debeline $0{,}13\,\mathrm{mm}$. V njej ima mleko skoraj temperaturo stene, zato se tam rade nalagajo beljakovine.
+6. Odgovor: prestopnost je okoli $4{,}4\,\mathrm{kW/(m^2\,K)}$, ves upor prestopa pa je v filmu debeline $0{,}13\,\mathrm{mm}$. Tik ob steni ima mleko skoraj njeno temperaturo, zato se tam rade nalagajo beljakovine.
 
 ### Primer 3 (težji): izgube toplovoda
 
@@ -253,7 +259,7 @@ $\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15
 ## Pogoste napake
 
 - **Površina ima temperaturo tekočine.** Napaka iz uvoda. Približno drži le ob strani z zelo majhnim uporom (voda v Primeru 3). Na strani z velikim uporom je razlika med površino in tekočino lahko skoraj vsa razpoložljiva razlika.
-- **Prevodnost stene v Nusseltovem številu.** V $\mathrm{Nu} = \alpha L/\lambda$ je $\lambda$ prevodnost **tekočine**, ker opisuje film. Kdor vstavi jeklo, pri vodi dobi skoraj stokrat preveliko $\alpha$.
+- **Prevodnost stene v Nusseltovem številu.** V $\mathrm{Nu} = \alpha L/\lambda$ je $\lambda$ prevodnost **tekočine**, ker opisuje film. Kdor vstavi ogljikovo jeklo ($45\,\mathrm{W/(m\,K)}$), pri vodi dobi približno $75$-krat preveliko $\alpha$.
 - **Korelacija brez preverjenih pogojev.** Olje v ozki cevi pogosto teče laminarno. Dittus–Boelterjeva enačba tudi tedaj vrne število, a napačno. Najprej $\mathrm{Re}$, nato izbira enačbe.
 - **Seštevanje prestopnosti.** Prestopa z obeh strani stene sta zaporedna upora, zato seštevamo $1/\alpha$. Prehodnost $U$ ne more preseči manjše od obeh prestopnosti.
 - **Izboljševanje napačne strani.** »Pospešimo vodo, pa bo grelo bolje« ne pomaga, če je $99\,\%$ upora v zraku. Pred ukrepom primerjaj upore.
@@ -431,6 +437,7 @@ napis: 8,5; 31 | 25 °C
 \Phi | toplotni tok | \Phi = \alpha A(T_\mathrm{s} - T_\infty) | W
 q | gostota toplotnega toka | q = \frac{\Phi}{A} | W/m^2
 \alpha, \alpha_1, \alpha_2 | toplotna prestopnost | \alpha = \frac{q}{T_\mathrm{s} - T_\infty} | W/(m^2\,K) | ni snovna lastnost
+R_0 | upor na strani pare skupaj s steno, na kvadratni meter | | m^2\,K/W
 \alpha_0 | prestopnost vode pri hitrosti $1\,\mathrm{m/s}$ | | W/(m^2\,K)
 A | ploščina površine | | m^2
 T | temperatura | | K
@@ -469,6 +476,9 @@ j | masa izhlapele vode na ploščino in čas | j = \frac{q}{q_i} | kg/(m^2\,s)
 
 <<RACUN
 vrednost: 16*1.2*60/0.0050 | 230400
+vrednost: 1/(1.2*60/18810) | 261.25
+vrednost: 1/(26.1/(15675*4.0^0.8)+0.005/16+29/15675) | 368.75
+vrednost: 1/(26.1/15675+0.005/16+1/40) | 37.1
 vrednost: 0.30*4180*15 | 18810
 vrednost: 18810/1.2/26.1 | 600.6
 vrednost: 18810/1.2/29 | 540.5

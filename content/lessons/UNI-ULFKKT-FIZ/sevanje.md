@@ -110,7 +110,13 @@ $$\lambda_\mathrm{m} T = k_\mathrm{W}$$
 | nitka žarnice | $3000$ | $0{,}97\,\mu\mathrm{m}$ |
 | površina Sonca | $5770$ | $0{,}50\,\mu\mathrm{m}$ |
 
-Tudi žarnica z nitko ima vrh še v infrardečem; vidimo le kratkovalovni rob njenega spektra. Zato je bila predvsem grelec, ki malo sveti.
+Vrh nitke je še v infrardečem, pa vendar močno sveti. Kolikšen del njenega sevanja je viden? Napovej, nato v skici segrevaj telo od kože do Sonca in opazuj pas vidne svetlobe.
+
+:::skica sevanje/vidno
+opis: Interaktivna skica. Spekter črnega telesa v logaritemskih oseh s pasom vidne svetlobe od 0,4 do 0,7 mikrometra. Začetek je koža pri 306 K z vrhom pri 9,5 mikrometra in tokom 497 W/m², vidnega sevanja skoraj ni. Učenec spreminja temperaturo od 300 do 6000 K. Pri 1000 K je vidnega manj kot 0,01 odstotka, pri nitki žarnice s 3000 K 8,1 odstotka, pri Soncu s 5770 K 36,6 odstotka.
+:::
+
+Pri $3000\,\mathrm{K}$ je vidnega le okoli $8\,\%$ sevanja: vidimo samo kratkovalovni rob spektra. Zato je bila žarnica z nitko predvsem grelec, ki malo sveti.
 
 ### Korak 6: celoten spekter – Planckov zakon
 
@@ -354,6 +360,8 @@ Beri sliko od desne proti levi. Desno so fotoni drobni in krivulji se zbližujet
 
 **Materiali in proizvodnja.** Pirometer, merilnik temperature iz sevanja, spremlja talino in valjanec. Dvobarvni pirometer meri razmerje tokov pri dveh valovnih dolžinah, zato se neznana emisivnost v veliki meri pokrajša.
 
+**Požarna varnost.** Črna površina pri $800\,^\circ\mathrm{C}$ izseva okoli $75\,\mathrm{kW/m^2}$, pri $400\,^\circ\mathrm{C}$ le okoli $12\,\mathrm{kW/m^2}$. Požar se zato lahko s sevanjem razširi na sosednjo stavbo brez stika s plamenom; projektant omeji površino oken in določi odmik.
+
 **Energetika in astrofizika.** Selektivne prevleke, stekla z nizkoemisijskim nanosom in večplastna izolacija satelitov izkoriščajo isto zamisel: majhna $\varepsilon$ tam, kjer telo toplotno seva. Astronom iz spektra zvezde razbere temperaturo, iz izseva pa nato polmer.
 
 ## Drugače: Bolj natančno
@@ -436,6 +444,8 @@ vrednost: 5.67*10^-8*(1200^4-400^4)/1000 | 116.1
 vrednost: (1200^4-(1200^4-400^4)/4)^(1/4)/1000 | 1.118
 vrednost: 2898/310 | 9.35
 vrednost: 0.3^(1/4)*1200/1000 | 0.888
+vrednost: 5.67*10^-8*1073^4/1000 | 75.2
+vrednost: 5.67*10^-8*673^4/1000 | 11.6
 vrednost: 300*81^(1/4) | 900
 >>
 
@@ -469,4 +479,6 @@ j_0 | gostota sončnega toka nad ozračjem | | W/m^2
 j_\mathrm{s} | gostota sončnega toka na plošči | | W/m^2
 \rho | gostota kroglice | | kg/m^3
 t | čas ohlajanja | | s
+N | število sevalnih zaslonov | | –
+q | neto gostota toka med ploščama | q = \sigma(T_\mathrm{a}^4 - T_\mathrm{b}^4) | W/m^2
 :::

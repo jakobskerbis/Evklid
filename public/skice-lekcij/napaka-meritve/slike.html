@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="palica">
+<section class="skica" aria-label="Skica: Kaj naredi napaka ene meritve">
+<div class="glava"><b class="ime">Kaj naredi napaka ene meritve</b><p><b>Napovej:</b> meritev pri raztezku 3 je za 10 MPa prevelika. Za koliko se pri raztezku 6 premakne polinom in za koliko premica? <span class="navod">Preveri z drsnikom.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 300" role="img"></svg></div>
+<div class="upr">
+<div class="izbira" role="group" aria-label="Meritev z napako"><span>Meritev pri raztezku</span><button type="button" data-i="0">1</button><button type="button" data-i="1">2</button><button type="button" data-i="2">3</button><button type="button" data-i="3">4</button><button type="button" data-i="4">5</button></div>
+<label>Dodana napaka: <b data-m="d"></b><input type="range" min="-10" max="10" step="1" value="0"></label>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Polinom pri 6</span><b data-m="p"></b></div><div><span>Premica pri 6</span><b data-m="k"></b></div><div><span>Utež te meritve v polinomu</span><b data-m="up"></b></div><div><span>Utež te meritve v premici</span><b data-m="uk"></b></div></div>
+<p class="opazi"><b>Opazi:</b> premik napovedi je utež krat napaka. Med meritvami je utež največ okoli 1, zato se krivulji komaj premakneta; zunaj njih uteži polinoma hitro zrastejo.<small>Polna črta: premica najmanjših kvadratov. Črtkana: polinom četrte stopnje. Pikčasto: krivulji brez dodane napake.</small></p>
+</section>
+</template>

@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="segrevanje">
+<section class="skica" aria-label="Skica: Segrevanje ledu pri izbranem stalnem tlaku">
+<div class="glava"><b class="ime">Segrej led pri tlaku, ki ga izbereš</b><p><b>Napovej:</b> pri 101,3 kPa se led najprej stali. Pri katerem tlaku se pri segrevanju ne bo več stalil? <span class="navod">Izberi tlak, nato povleci temperaturo od leve proti desni.</span></p></div>
+<label class="drs"><span>Zunanji tlak <output data-m="p"></output></span><input type="range" data-d="p" min="0" max="16" step="1" value="14"></label>
+<label class="drs"><span>Temperatura <output data-m="t"></output></span><input type="range" data-d="t" min="-60" max="160" step="1" value="-20"></label>
+<div class="dvoje oder">
+<div><p class="graf"><b>Pot po faznem diagramu vode</b></p><svg class="il" viewBox="0 0 400 270" role="img"></svg></div>
+<div><p class="graf"><b>Kaj je v posodi pod batom</b></p><svg class="il" viewBox="0 0 400 270" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>V ravnotežju</span><b data-m="f"></b></div><div><span>Prostostne stopnje <i>F</i></span><b data-m="F"></b></div><div><span data-m="pi"></span><b data-m="pp"></b></div></div>
+<p class="opazi"><b>Opazi:</b> dokler je zunanji tlak večji od parnega, pare v posodi ni. Tekočina se pojavi samo nad tlakom trojne točke.<small>V posodi je čista voda brez zraka. Tlak na diagramu je v logaritemskem merilu; med izmerjenimi točkami iz lekcije računa Clausius-Clapeyronova enačba. Prostornine v posodi niso v merilu.</small></p>
+</section>
+</template>

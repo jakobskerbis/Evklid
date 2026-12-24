@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="ojacenje">
+<section class="skica" aria-label="Skica: Ojačenje regulatorja premika pole zaprte zanke">
+<div class="glava"><b class="ime">Koliko ojačenja prenese zanka?</b><p><b>Napovej:</b> ali bo trak pri večjem ojačenju vedno hitreje na pravi hitrosti? <span class="navod">Nato premakni drsnik.</span></p></div>
+<div class="upr"><label>Ojačenje regulatorja <i>K</i><sub>r</sub> = <b data-m="k"></b><input type="range" min="1" max="30" step="1" value="6"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Poli zaprte zanke</b> v kompleksni ravnini (s⁻¹)</p><svg class="il" viewBox="0 0 400 250" role="img"></svg></div>
+<div><p class="graf"><b>Hitrost traku</b> po skoku želene hitrosti (rad/s)</p><svg class="il" viewBox="0 0 400 250" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Par polov</span><b data-m="p"></b></div><div><span>Tretji pol</span><b data-m="q"></b></div><div><span>Končna hitrost (želena 120)</span><b data-m="y"></b></div><div><span>Prenihaj glede na končno hitrost</span><b data-m="m"></b></div></div>
+<p class="opazi"><b>Opazi:</b> večje ojačenje zmanjša trajno napako, par polov pa potisne proti imaginarni osi. Nihanje je gostejše in vse počasneje zamira.<small>Križci: poli pri izbranem ojačenju. Črtkano v ravnini: pot polov, ko ojačenje raste. Motor ima časovno konstanto 0,4 s, ojačevalnik in filter po 0,1 s.</small></p>
+</section>
+</template>

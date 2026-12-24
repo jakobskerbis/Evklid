@@ -60,7 +60,7 @@ SKICE.oblika = (root) => {
     a += telo({ X, Y, pot, pas });
     a += `<path class="os" d="M${X(xa)} ${Y(0)}H${r2(X(xb))}"/>`;
     for (const x of oznakeX) a += T(X(x), Y(0) + 17, st(x, 0), "sr");
-    a += T(8, 14, "gostota", "mu") + T(X(xb), H - 6, imeX, "de");
+    a += T(8, 14, "gostota", "mu") + T(X(xb), 14, `n = ${N[+drs.value]}`, "de k") + T(X(xb), H - 6, imeX, "de");
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("height", H);
     svg.innerHTML = a;

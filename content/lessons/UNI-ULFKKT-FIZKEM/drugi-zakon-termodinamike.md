@@ -46,7 +46,7 @@ Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja 
 | prenos z delom | $W$ | nič |
 | v izoliranem sistemu | se ohrani | se ohrani ali naraste |
 
-**Izrek (drugi zakon).** Za vsako spremembo zaprtega sistema, ki prejema toploto pri temperaturi okolice $T_\mathrm{ok}$, velja **Clausiusova neenačba**
+**Drugi zakon termodinamike.** Zakona ne dokazujemo, povzema izkušnjo iz poskusov. Za vsako spremembo zaprtega sistema, ki prejema toploto pri temperaturi okolice $T_\mathrm{ok}$, velja **Clausiusova neenačba**
 
 $$\mathrm{d}S \ge \frac{\delta Q}{T_\mathrm{ok}}$$
 
@@ -134,6 +134,12 @@ Pri teh temperaturah je $\eta = 1 - 300/600 = 0{,}50$. Od $3{,}46\,\mathrm{kJ}$ 
 $$W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup}$$
 
 Tu je $W_\mathrm{izg}$ **izgubljeno delo**, razlika med največjim možnim in dejansko oddanim delom. Vsak ustvarjeni $\mathrm{J/K}$ stane $T_\mathrm{C}$ joulov dela. Optimizacija procesa zato pomeni iskanje mest, kjer entropija nastaja: trenje, dušenje v ventilih, mešanje in prenos toplote pri veliki razliki temperatur. Povsem brez izgub pa bi stroj tekel neskončno počasi, zato inženir vedno tehta med energijo in ceno naprave.
+
+V skici teče Carnotov krog iz točke 8. Najprej napovej, kaj se zgodi pri izkoristku $70\,\%$, nato premakni prvi drsnik in primerjaj oba toka.
+
+:::skica entropijski-tok/bilanca
+opis: Interaktivna skica. Isti stroj je narisan dvakrat, kot tok energije in kot tok entropije. Iz rezervoarja s 600 K prejme 3,46 kJ toplote in z njo 5,76 J/K entropije. Pri izkoristku 50 % odda 1,73 kJ dela in 1,73 kJ toplote rezervoarju s 300 K, vanj odteče vseh 5,76 J/K. Učenec spreminja izkoristek in hladno temperaturo: pri manjšem izkoristku entropija nastaja, pri 70 % pa bi odteklo le 3,46 J/K, zato tak stroj ni mogoč.
+:::
 
 :::premisli
 Elektrarna lahko temperaturo pare zviša za $20\,\mathrm{K}$ ali temperaturo hladilne vode zniža za $20\,\mathrm{K}$. Kaj bolj poveča Carnotovo mejo?
@@ -307,7 +313,7 @@ $$W_\mathrm{max} = mc\left[(T_1 - T_0) - T_0\ln\frac{T_1}{T_0}\right]$$
 
 1. (a) Noben stroj med rezervoarjema $T_\mathrm{H} > T_\mathrm{C}$ nima izkoristka, večjega od $1 - T_\mathrm{C}/T_\mathrm{H}$. Vsi reverzibilni stroji med istima rezervoarjema dosežejo to vrednost, neodvisno od delovne snovi.
 2. (b) Pri izotermah je $\Delta U = 0$, zato je $Q_\mathrm{H} = nRT_\mathrm{H}\ln\frac{V_B}{V_A}$ in $Q_\mathrm{C} = nRT_\mathrm{C}\ln\frac{V_D}{V_C}$.
-3. Za adiabati je $T_\mathrm{H}V_B^{\gamma-1} = T_\mathrm{C}V_C^{\gamma-1}$ in $T_\mathrm{H}V_A^{\gamma-1} = T_\mathrm{C}V_D^{\gamma-1}$. Enačbi delimo in dobimo $\frac{V_B}{V_A} = \frac{V_C}{V_D}$.
+3. Za adiabati je $T_\mathrm{H}V_B^{\gamma-1} = T_\mathrm{C}V_C^{\gamma-1}$ in $T_\mathrm{H}V_A^{\gamma-1} = T_\mathrm{C}V_D^{\gamma-1}$, kjer je $\gamma = C_p/C_V$. Enačbi delimo in dobimo $\frac{V_B}{V_A} = \frac{V_C}{V_D}$.
 4. Zato je $\ln\frac{V_D}{V_C} = -\ln\frac{V_B}{V_A}$ in $\frac{Q_\mathrm{C}}{Q_\mathrm{H}} = -\frac{T_\mathrm{C}}{T_\mathrm{H}}$. Izkoristek je $\eta = 1 + \frac{Q_\mathrm{C}}{Q_\mathrm{H}} = 1 - \frac{T_\mathrm{C}}{T_\mathrm{H}}$.
 5. (c) Ne krši ga. Beljakovina ni izoliran sistem. Pri zvijanju odda toploto in s tem poveča entropijo okolice, molekule vode ob nepolarnih delih pa postanejo gibljivejše. Pogoj je le $\Delta S_\mathrm{skup} > 0$.
 
@@ -409,6 +415,7 @@ W_\mathrm{max} | največje možno oddano delo | | J | pozitivno število
 W_\mathrm{izg} | izgubljeno delo | W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup} | J
 \eta, \eta_A, \eta_B | izkoristek | \eta = \frac{-W}{Q_\mathrm{H}} | –
 \eta_\mathrm{max} | Carnotova meja izkoristka | \eta_\mathrm{max} = 1 - \frac{T_\mathrm{C}}{T_\mathrm{H}} | –
+\gamma | razmerje toplotnih kapacitet | \gamma = \frac{C_p}{C_V} | –
 \varepsilon | hladilno število | \varepsilon = \frac{Q_\mathrm{C}}{W} | –
 T | absolutna temperatura | | K
 T_1, T_2 | začetna in končna temperatura | | K
@@ -458,5 +465,7 @@ vrednost: -8.314*(0.21*ln(0.21)+0.79*ln(0.79)) | 4.27
 vrednost: 8.314*ln(5) | 13.4
 vrednost: 1-sqrt(298/838) | 0.40
 vrednost: 1-293/773 | 0.62
+vrednost: 8.314*600*ln(2)/1000 | 3.46
+vrednost: 1000*0.3*8.314*600*ln(2)/1000/300 | 3.46
 resi: 1-300/x=0.4 | x | 500
 >>

@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="razpolovitev">
+<section class="skica" aria-label="Skica: Kaj prinese razpolovitev koraka">
+<div class="glava"><b class="ime">Kaj prinese razpolovitev koraka</b><p><b>Napovej:</b> pasov je dvakrat več. Kolikokrat manjša bo napaka trapeznega in kolikokrat napaka Simpsonovega pravila? <span class="navod">Nato premakni drsnik.</span></p></div>
+<div class="upr" role="group" aria-label="Funkcija"><button type="button" data-f="exp" aria-pressed="true">e<sup>x</sup> (gladka)</button><button type="button" data-f="koren" aria-pressed="false">√x (pri 0 ni gladka)</button></div>
+<div class="upr"><label>Število pasov <i>n</i> = <b data-m="n"></b><input type="range" min="1" max="4" step="1" value="1"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Približek minus funkcija</b> na [0; 1]</p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+<div><p class="graf"><b>Velikost napake</b> pri vsakem <i>n</i></p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Napaka <i>T</i><sub data-m="n1"></sub></span><b data-m="t"></b></div><div><span>Napaka <i>S</i><sub data-m="n2"></sub></span><b data-m="s"></b></div><div class="navod"><span>Trapezno: ob zadnji razpolovitvi manjša</span><b data-m="ft"></b></div><div class="navod"><span>Simpson: ob zadnji razpolovitvi manjša</span><b data-m="fs"></b></div></div>
+<p class="opazi"><b>Opazi:</b> odstopanje premic ima povsod isti predznak in se sešteva. Odstopanje parabol pri gladki funkciji menja predznak, zato se skoraj izniči.<small>Polna črta in krogi: trapezno pravilo. Črtkana črta in kvadrati: Simpsonovo. Osenčena ploščina na prvem grafu je napaka trapeznega pravila. Na drugem je vsaka navpična stopnja desetkrat manjša napaka.</small></p>
+</section>
+</template>

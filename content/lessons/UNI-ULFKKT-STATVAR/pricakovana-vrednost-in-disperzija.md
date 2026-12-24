@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -38,6 +38,8 @@ Pričakovana vrednost je težišče porazdelitve. Ni nujno mogoč izid: 0,75 izk
 Za funkcijo spremenljivke ne potrebujemo nove porazdelitve. Vrednosti preslikamo, verjetnosti pustimo:
 
 $$E(g(X)) = \sum_k g(x_k)\, P(X = x_k)$$
+
+Pri zvezni spremenljivki je to $\int_{-\infty}^{\infty} g(x) f(x)\,dx$. Tudi tu mora vrsta oziroma integral absolutno konvergirati.
 
 :::premisli
 Ali je pri izklopih stroja $E(X^2)$ enako kvadratu števila $0{,}75$? Najprej napovej, nato izračunaj.
@@ -85,7 +87,7 @@ $$D(X) = E(X^2) - \big(E(X)\big)^2$$
 
 $$D(aX + b) = a^2\, D(X)$$
 
-**Dokaz.** Odmik spremenljivke $aX + b$ od njene pričakovane vrednosti je $a(X - \mu)$, ker se $b$ odšteje. Kvadrat odmika dobi faktor $a^2$. $\blacksquare$
+**Dokaz.** Kvadrat odmika ni nikoli negativen, zato tudi njegova pričakovana vrednost ni. Odmik spremenljivke $aX + b$ od njene pričakovane vrednosti je $a(X - \mu)$, ker se $b$ odšteje. Kvadrat odmika dobi faktor $a^2$. $\blacksquare$
 
 Premik torej razpršenosti ne spremeni, faktor $a$ pa standardni odklon pomnoži z $|a|$.
 
@@ -109,7 +111,7 @@ podnapis: Dnevna energija sonca in vetra (v MWh); črtkani črti sta povprečji
 
 Kadar je sonce nad povprečjem, je veter večinoma pod njim. Produkt obeh odmikov je takrat negativen. Povprečni produkt odmikov zato meri, ali količini nihata v isto ali v nasprotno smer.
 
-**Definicija.** Kovarianca je
+**Definicija.** Če imata $X$ in $Y$ disperzijo, je njuna kovarianca
 
 $$K(X, Y) = E\big((X - E(X))(Y - E(Y))\big)$$
 
@@ -125,7 +127,7 @@ $$D(aX + bY) = a^2 D(X) + b^2 D(Y) + 2ab\,K(X, Y)$$
 
 **Dokaz.** Označimo odmika $U = X - E(X)$ in $V = Y - E(Y)$. Odmik spremenljivke $aX + bY$ je $aU + bV$. Njegov kvadrat je $a^2U^2 + 2ab\,UV + b^2V^2$, pričakovana vrednost pa po linearnosti da trditev. $\blacksquare$
 
-Za elektrarni sta disperziji 8 (sonce) in $2{,}8$ (veter), kovarianca je $-4{,}4$. Disperzija vsote je $8 + 2{,}8 - 2 \cdot 4{,}4 = 2$. Uganka je rešena: negativna kovarianca izniči večino nihanja.
+Za elektrarni sta disperziji 8 (sonce) in $2{,}8$ (veter), kovarianca je $-4{,}4$ (ves račun je v razdelku »Korak za korakom s številkami«). Disperzija vsote je $8 + 2{,}8 - 2 \cdot 4{,}4 = 2$. Uganka je rešena: negativna kovarianca izniči večino nihanja.
 
 Kaj pa, če isti veter piha na druge dni? V skici zamenjaj bloke vetra med dnevi. Bodi pozoren, kaj ostane enako in kaj se spremeni.
 
@@ -135,14 +137,14 @@ opis: Interaktivna skica. Stolpci kažejo skupno energijo za pet dni, 11, 9, 12,
 
 **Izrek (neodvisnost).** Če sta $X$ in $Y$ neodvisni in imata pričakovani vrednosti, je $E(XY) = E(X)\,E(Y)$. Zato je $K(X, Y) = 0$ in, če disperziji obstajata, $D(X + Y) = D(X) + D(Y)$.
 
-**Dokaz.** Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot. $\blacksquare$
+**Dokaz** (diskretni primer). Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot, $E(X)\,E(Y)$. Računska oblika kovariance da nato $K(X, Y) = 0$, izrek o disperziji vsote pa še zadnjo enakost. $\blacksquare$
 
 **Obrat ne velja.** Naj $X$ zavzame $-1$, $0$, $1$ z verjetnostjo $\frac{1}{3}$ in naj bo $Y = X^2$. Potem je $E(X) = 0$ in $E(XY) = E(X^3) = 0$, torej je kovarianca 0. Vendar $X$ povsem določa $Y$. Takima spremenljivkama rečemo **nekorelirani**, neodvisni pa nista.
 
 :::premisli
 Napaki $X$ in $Y$ dveh merilnikov gladine reke sta neodvisni, z disperzijama 9 in 16 mm². Zanima nas razlika gladin. Zakaj je $D(X - Y)$ enaka 25 in ne $-7$?
 ---
-Pri $a = 1$, $b = -1$ se $b$ kvadrira: $D(X - Y) = D(X) + D(Y) = 25$. Tudi vsebinsko: negotovost odštete meritve se ne izniči, ampak doda svoje nihanje. Negativna disperzija sploh ni mogoča.
+Pri $a = 1$, $b = -1$ se $b$ kvadrira: $D(X - Y) = D(X) + D(Y) = 25$. Tudi vsebinsko: tudi odšteta meritev prispeva svojo napako, zato je razlika manj zanesljiva od vsake meritve posebej. Negativna disperzija sploh ni mogoča.
 :::
 
 Kovarianca je odvisna od enot. Merilo brez enote je **korelacijski koeficient**, za katerega vedno velja $-1 \le \rho \le 1$ (pri $\sigma(X), \sigma(Y) > 0$):
@@ -243,6 +245,7 @@ $D(Z) = w^2 D(X) + (1-w)^2 D(Y) + 2w(1-w)K(X,Y)$
    $$E(XY) = 0{,}1 \cdot 2 + 0{,}3 \cdot 4 + 0{,}2 \cdot 6 + 0{,}1 \cdot 12 = 3{,}8$$
 5. $K(X,Y) = 3{,}8 - 2 \cdot 2{,}2 = -0{,}6$ in $\rho = \frac{-0{,}6}{\sqrt{1 \cdot 2{,}76}} \approx -0{,}36$.
 6. Vstavimo v disperzijo in uredimo po $w$:
+   $$D(Z) = w^2 + 2{,}76(1-w)^2 - 1{,}2w(1-w)$$
    $$D(Z) = 4{,}96w^2 - 6{,}72w + 2{,}76$$
 7. Odvod $9{,}92w - 6{,}72$ je nič pri $w = \frac{6{,}72}{9{,}92} \approx 0{,}677$. Vodilni koeficient je pozitiven, zato je to minimum.
 8. Odgovor: v $X$ vložimo približno 67,7 % denarja. Disperzija je takrat približno 0,48, manj kot pri kateri koli posamezni naložbi (1 in 2,76).
@@ -316,8 +319,8 @@ V skladišču je 10 osebnih detektorjev plina, od tega 3 pokvarjeni. Varnostni i
 
 1. Naj bo $I_i = 1$, če je $i$-ti izbrani detektor pokvarjen. Vsako mesto ima enako možnost: $E(I_i) = 0{,}3$. Zato je $E(X) = 4 \cdot 0{,}3 = 1{,}2$, čeprav so indikatorji odvisni.
 2. $D(I_i) = 0{,}3 \cdot 0{,}7 = 0{,}21$.
-3. Za $i \ne j$ je $E(I_iI_j) = \frac{3}{10} \cdot \frac{2}{9} = \frac{1}{15}$, torej $K(I_i, I_j) = \frac{1}{15} - \frac{9}{100} = -\frac{7}{300}$.
-4. Urejenih parov $i \ne j$ je $4 \cdot 3 = 12$, zato
+3. Za $i \ne j$ je $E(I_iI_j)$ verjetnost, da sta pokvarjena oba: $E(I_iI_j) = \frac{3}{10} \cdot \frac{2}{9} = \frac{1}{15}$, torej $K(I_i, I_j) = \frac{1}{15} - \frac{9}{100} = -\frac{7}{300}$.
+4. V disperziji vsote nastopi kovarianca vsakega para dvakrat, torej enkrat za vsak urejeni par $i \ne j$. Teh je $4 \cdot 3 = 12$, zato
    $$D(X) = 4 \cdot 0{,}21 + 12 \cdot \left(-\frac{7}{300}\right) = 0{,}56$$
 5. Strošek je $S = 30X + 10$: $E(S) = 30 \cdot 1{,}2 + 10 = 46$ in $\sigma(S) = 30 \cdot \sqrt{0{,}56} \approx 22{,}4$.
 6. Z vračanjem je $X$ binomska in $D(X) = 4 \cdot 0{,}3 \cdot 0{,}7 = 0{,}84$. Brez vračanja je disperzija manjša, ker vsak najdeni pokvarjeni detektor zmanjša možnost za naslednjega.
@@ -375,7 +378,7 @@ Izračunajmo vse tri količine za elektrarni. Odmika od povprečij 6 in 5 sta $u
 - **Biologija in mikrobiologija.** Pri naključno razporejenih osebkih je število na vzorčno ploskev Poissonovo, zato sta povprečje in disperzija enaka. Če je disperzija precej večja od povprečja, osebki živijo v gručah.
 - **Elektronika.** Moč šuma s pričakovano vrednostjo 0 je sorazmerna z disperzijo napetosti. Neodvisnim virom šuma zato seštevamo moči, ne napetosti.
 - **Finance.** Standardni odklon donosa je mera tveganja. Razpršitev naložb pomaga najbolj, kadar so kovariance majhne ali negativne.
-- **Vodarstvo.** Visoki vodi dveh pritokov po istem dežju imata pozitivno kovarianco. Kdor ju obravnava kot neodvisni, podceni nihanje pretoka pod sotočjem.
+- **Vodarstvo.** Pretoka dveh pritokov po istem dežju imata pozitivno kovarianco. Kdor ju obravnava kot neodvisni, podceni nihanje pretoka pod sotočjem.
 
 ## Drugače: Bolj natančno
 
@@ -440,6 +443,8 @@ korak: 0,1
 X, Y | slučajni spremenljivki | | | pomen in enoto pove posamezen primer
 Z | donos mešane naložbe | Z = wX + (1-w)Y | | v Primeru 4 voda za namakanje
 Z_n | dobiček pri $n$ pripravljenih serijah | Z_n = 50\min(X,n) - 20n | €
+S | dnevni strošek v Primeru 1 | S = 200X + 50 | € | v Nalogi 1 strošek pregleda in popravil
+I_i, I_j | indikator uspeha v posameznem poskusu | | – | 1 ob uspehu, 0 sicer
 E | pričakovana vrednost | E(X) = \sum_k x_k P(X = x_k) | | enota spremenljivke
 D | disperzija (varianca) | D(X) = E(X^2) - (E(X))^2 | | kvadrat enote spremenljivke
 \sigma | standardni odklon | \sigma(X) = \sqrt{D(X)} | | enota spremenljivke
@@ -450,6 +455,8 @@ U, V | odmika spremenljivk $X$ in $Y$ | U = X - E(X) | | enako $V = Y - E(Y)$
 e | osnova naravnega logaritma | | –
 \rho | korelacijski koeficient | \rho = \frac{K(X,Y)}{\sigma(X)\sigma(Y)} | – | med $-1$ in $1$
 P | verjetnost | | –
+p | verjetnost uspeha v enem poskusu | | –
+p_{ij} | verjetnost para vrednosti | p_{ij} = P(X = x_i, Y = y_j) | –
 f | gostota verjetnosti | | 
 g | funkcija slučajne spremenljivke | | 
 x_k | možna vrednost spremenljivke | | 

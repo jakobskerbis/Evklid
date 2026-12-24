@@ -175,6 +175,14 @@ $$\Delta p_\mathrm{tr} = \frac{8 f L \rho Q^2}{\pi^2 D^5}$$
 
 Pri približno stalnem $f$ je izguba **obratno sorazmerna s peto potenco premera**: ena potenca pride iz $L/D$, štiri iz $v^2$. Dvojni premer torej pomeni $2^5 = 32$-krat manjšo izgubo.
 
+Koliko od tega prispeva sama širina in koliko manjša hitrost? V skici najprej napovej, nato premer povečaj na $100\,\mathrm{mm}$ enkrat pri istem pretoku in enkrat pri isti hitrosti.
+
+:::skica izgube-v-ceveh/premer
+opis: Interaktivna skica. Voda teče po 100 m jeklene cevi s premerom 50 mm, pretok je 5 L/s, hitrost 2,55 m/s, izguba tlaka 142 kPa oziroma 14,5 m vode, moč za trenje 708 W. Učenec veča premer do 100 mm. Pri istem pretoku se izguba zmanjša 32,2-krat na 4,40 kPa, pri isti hitrosti samo 2,36-krat na 60,0 kPa.
+:::
+
+Pri isti hitrosti ostane le malo več kot dvakratna razlika, kot v vrsticah A in D prve tabele. Vse drugo prinese počasnejši tok.
+
 :::premisli
 Za večje hladilne potrebe v isti strojnici potrebujemo dvojni pretok, cev pa ostane ista in je popolnoma hrapava. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
 ---
@@ -355,7 +363,7 @@ V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče razt
 
 **Gospodarni premer.** Širša cev je dražja, a zmanjša račun za elektriko. Projektanti vodovodov in hladilnih krogov seštejejo oba stroška za vso življenjsko dobo in poiščejo najmanjšo vsoto. Za vodo v črpalnih sistemih je rezultat pogosto hitrost okoli $1$ do $2\,\mathrm{m/s}$.
 
-**Regulacija črpalk.** Priprt ventil pretok zmanjša tako, da poveča $K$ in energijo uniči. Frekvenčni pretvornik raje upočasni motor. Ker moč trenja pada približno s tretjo potenco pretoka, to pri obtočnih črpalkah prihrani veliko energije.
+**Regulacija črpalk.** Priprt ventil pretok zmanjša tako, da poveča $K$, razlika v mehanski energiji pa se izgubi v vrtincih. Frekvenčni pretvornik raje upočasni motor. Ker moč trenja pada približno s tretjo potenco pretoka, to pri obtočnih črpalkah prihrani veliko energije.
 
 **Živilstvo.** Viskozne izdelke, kot sta čokoladna masa in sirup, črpajo segrete in po kratkih, širokih ceveh. V laminarnem toku nižja viskoznost neposredno zmanjša izgubo in s tem obremenitev tesnil.
 
@@ -395,7 +403,7 @@ Ponovi s $D = 100\,\mathrm{mm}$: hitrost je štirikrat manjša ($0{,}637\,\mathr
 ~ Izguba raste zaradi $v^2$. Sam $f$ s hitrostjo pada ali v hrapavem območju ostane stalen.
 > Pri dovolj velikem Re se krivulje v Moodyjevem diagramu zravnajo: šteje le še $\varepsilon/D$.
 
-? Vročevod ima ravni odsek z dolžino $250\,\mathrm{m}$ in notranjim premerom $100\,\mathrm{mm}$. Voda ($\rho = 1000\,\mathrm{kg/m^3}$) teče s hitrostjo $1{,}5\,\mathrm{m/s}$, $f = 0{,}020$. Kolikšna je izguba tlaka v kilopaskalih?
+? Cevovod za hladilno vodo ima ravni odsek z dolžino $250\,\mathrm{m}$ in notranjim premerom $100\,\mathrm{mm}$. Voda ($\rho = 1000\,\mathrm{kg/m^3}$) teče s hitrostjo $1{,}5\,\mathrm{m/s}$, $f = 0{,}020$. Kolikšna je izguba tlaka v kilopaskalih?
 = 56,25 kPa | 0,5
 ~ 112,5 | Pozabil si na polovico v dinamičnem tlaku $\rho v^2/2$.
 ~ 14,06 | Računal si s četrtino, kot da bi bil podan Fanningov koeficient. V tej enačbi je $f$ Darcyjev.
@@ -482,10 +490,11 @@ h_\mathrm{č} | višina, ki jo doda črpalka | | m
 h_\mathrm{t} | višina, ki jo odvzame turbina | | m
 g | težni pospešek | | m/s^2
 Q | prostorninski pretok | Q = \frac{\pi D^2 v}{4} | m^3/s
-P | moč črpalke ali turbine | P = \frac{\rho g Q h_\mathrm{č}}{\eta} | W
+P | moč črpalke ali turbine | P = \frac{\rho g Q h_\mathrm{č}}{\eta} | W | pri turbini $\eta\rho g Q h_\mathrm{t}$
 \eta | izkoristek | | –
 p_1, p_2 | tlak v preseku 1 oziroma 2 | | Pa
 v_1, v_2 | hitrost v preseku 1 oziroma 2 | | m/s
 z_1, z_2 | višina točke 1 oziroma 2 | | m
-A_2 | presek za razširitvijo | | m^2
+A_1, A_2 | presek pred razširitvijo oziroma za njo | | m^2
+L_\mathrm{e} | ekvivalentna dolžina lokalne izgube | L_\mathrm{e} = \frac{KD}{f} | m
 :::

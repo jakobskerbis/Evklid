@@ -1,0 +1,14 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="bilanca">
+<section class="skica" aria-label="Skica: Koliko ATP prinese vsak rez?">
+<div class="glava"><b class="ime">Koliko ATP prinese vsak rez?</b><p><b>Napovej:</b> prvi rez prinese 14 ATP. Koliko jih prinese zadnji? <span class="navod">Reži z drsnikom do konca verige.</span></p></div>
+<div class="upr"><button type="button" data-n="12" aria-pressed="false">12 C</button><button type="button" data-n="16" aria-pressed="true">16 C</button><button type="button" data-n="18" aria-pressed="false">18 C</button><label>Rezov: <b data-m="k"></b><input type="range" min="0" max="7" step="1" value="1"></label></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 110" role="img"></svg></div>
+<p class="graf"><b>Skupni izkupiček ATP po vsakem rezu.</b> Poudarjeni del stolpca je prispevek zadnjega narejenega reza</p>
+<div class="oder"><svg class="il" viewBox="0 0 400 200" role="img"></svg></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>FADH<sub>2</sub> (po 1,5 ATP)</span><b data-m="f"></b></div><div><span>NADH (po 2,5 ATP)</span><b data-m="h"></b></div><div><span>acetil-CoA (po 10 ATP)</span><b data-m="a"></b></div><div><span>Skupaj, po odbitku 2 ATP</span><b data-m="s"></b></div></div>
+<p class="opazi"><b>Opazi:</b> rezov je eden manj kot kosov.<small>Šteti so vsi nastali NADH, FADH<sub>2</sub> in acetil-CoA, kot da se oksidirajo do konca. Vrednost pri 0 rezih (−2) je strošek aktivacije.</small></p>
+</section>
+</template>

@@ -24,6 +24,10 @@ stanje: osnutek
 - Končna vrednost
   - $y(\infty) = G(0)\,u_0$
   - samo pri stabilnem sistemu
+- Frekvenčni odziv
+  - sinusni vhod: amplituda krat $|G(\mathrm{j}\omega)|$
+  - faza $\arg G(\mathrm{j}\omega)$
+  - prvi red: lomna frekvenca $1/T$
 - Vezave blokov
   - zaporedno $G_1 G_2$, vzporedno $G_1 + G_2$
   - povratna zveza: $\dfrac{G}{1 + GH}$

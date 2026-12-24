@@ -15,6 +15,7 @@ const st = (v, d = 0) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, m
 const n = (v) => +v.toFixed(2);
 const T = (x, y, s, k = "") => `<text x="${n(x)}" y="${n(y)}" class="${k}">${s}</text>`;
 const hitrost = (k) => 2 ** (k / 4);
+const zapis = (k) => (k ? `${st(hitrost(k), 1)}-kratna` : "začetna");
 
 function racun(k1, k2, h) {
   const a1 = ZMES.a * hitrost(k1) ** 0.8;
@@ -68,11 +69,11 @@ SKICE.hitrosti = (root) => {
     // Temperaturi površin stojita v jeklu; ko sta si blizu, ju razmaknemo.
     const y1 = Y(s.T1) - 9;
     const y2 = Math.max(Y(s.T2) + 19, y1 + 20);
-    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`) + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de");
+    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`, "ob-j") + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de ob-j");
     a += T(X(-3), Y(0) + 18, `film ${st(s.d1, 2)} mm`, "sr") + T(X(2.5), Y(0) + 18, "5 mm", "sr") + T(X(8.5), Y(0) + 18, `film ${st(s.d2, 2)} mm`, "sr");
     // Trak uporov: dolžina je 1/U, merilo je največji upor pri istem hladilu.
     const merilo = (W - 20) / racun(-4, -4, h).R;
-    const y = 292;
+    const y = 300;
     const d = s.r.map((r) => r * merilo);
     a += T(10, y - 8, "Upor na 1 m²: krajši trak pomeni večjo U", "mu");
     a += `<rect class="r1" x="10" y="${y}" width="${n(d[0])}" height="26"/><rect class="jeklo" x="${n(10 + d[0])}" y="${y}" width="${n(d[1])}" height="26"/><rect class="r3" x="${n(10 + d[0] + d[1])}" y="${y}" width="${n(d[2])}" height="26"/>`;
@@ -82,10 +83,10 @@ SKICE.hitrosti = (root) => {
     a += T(10, y + 46, `<tspan class="t-top k">zmes ${del[0]} %</tspan>  ·  jeklo ${del[1]} %  ·  <tspan class="t-hla k">${h.ime} ${del[2]} %</tspan>`);
     svg.innerHTML = a;
 
-    izp(1, `${st(hitrost(k1), 1)}-kratna`);
-    izp(2, `${st(hitrost(k2), 1)}-kratna`);
+    izp(1, zapis(k1));
+    izp(2, zapis(k2));
     izp("ime", h.drsnik);
-    drs.forEach((e, i) => e.setAttribute("aria-valuetext", `${st(hitrost(i ? k2 : k1), 1)}-kratna začetna hitrost`));
+    drs.forEach((e, i) => e.setAttribute("aria-valuetext", `${zapis(i ? k2 : k1)} hitrost`));
     el.querySelectorAll("[data-h]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.h === vrsta));
     const dU = vrsta === "zrak" ? 1 : 0;
     const moc = (s.U * PLOSCINA * (TZ - TH)) / 1000;
@@ -116,7 +117,7 @@ SKICE.hitrosti = (root) => {
     const w = svg.clientWidth;
     if (!w || w === W) return;
     W = w;
-    svg.setAttribute("viewBox", `0 0 ${W} 346`);
+    svg.setAttribute("viewBox", `0 0 ${W} 354`);
     slika();
   }).observe(svg.parentNode);
 };

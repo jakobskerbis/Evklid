@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="pas">
+<section class="skica" aria-label="Skica: Ali gre cel graf v pas">
+<div class="glava"><b class="ime">Ali gre cel graf v pas?</b><p><b>Napovej:</b> ali bo pri dovolj velikem številu harmonikov delna vsota povsod v osenčenem pasu? <span class="navod">Povečuj število, nato premakni točko proti preklopu.</span></p></div>
+<div class="upr" role="group" aria-label="Funkcija"><button type="button" data-f="stikalo" aria-pressed="true">Napetost stikala (skok)</button><button type="button" data-f="odmikac" aria-pressed="false">Dvig odmikača (oglišče)</button></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 290" role="group"><g class="ozadje"></g><g class="rocaj" tabindex="0" role="slider" aria-label="Izbrana točka" aria-valuemin="0" aria-valuemax="2"><rect class="prijem" x="-22" width="44"/><path class="nit"/><circle class="gumb" r="10"/></g></svg></div>
+<div class="upr"><label>Število harmonikov <i>N</i> = <b data-m="n"></b><input type="range" min="1" max="60" step="1" value="3"></label></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Napaka v točki <span data-m="t" style="display:inline"></span></span><b data-m="e"></b></div><div><span>V tej točki ostane v pasu od</span><b data-m="k"></b></div><div><span>Največja napaka (supremum)</span><b data-m="s"></b></div><div><span>Polovična širina pasu&nbsp;ε</span><b data-m="w"></b></div></div>
+<p class="opazi"><b>Opazi:</b> pri skoku vsaka točka dobi svoj <i>N</i>, skupnega pa ni: konvergenca je le po točkah. Pri dvigu odmikača, ki je zvezen, en <i>N</i> ustreza vsem točkam: konvergenca je enakomerna.<small>Črtkano: funkcija. Modra: delna vsota. Debelo oranžno: deli delne vsote zunaj pasu. Pri stikalu štejemo samo lihe harmonike, sodih ni.</small></p>
+</section>
+</template>

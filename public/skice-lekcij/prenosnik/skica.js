@@ -47,7 +47,7 @@ SKICE.smer = (root) => {
     let a = `<rect class="ploskev" x="${x0}" y="${Y(65)}" width="${n(xA - x0)}" height="${Y(0) - Y(65)}"/>`;
     for (let t = 0; t <= 60; t += 10) a += `<path class="mr" d="M${x0} ${Y(t)}H${W - 56}"/>` + (t % 20 ? "" : T(20, Y(t) + 4.5, t, "de mu"));
     a += `<path class="os" d="M${x0} ${Y(65)}V${Y(0)}H${W - 56}"/><path class="rob" d="M${n(xA)} ${Y(65)}V${Y(0)}"/>` + T(4, 15, "T (°C)", "mu");
-    for (let v = 0; v <= 0.6; v += 0.2) a += `<path class="os" d="M${n(X(v))} ${Y(0)}v5"/>` + T(X(v), Y(0) + 19, st(v, v ? 1 : 0), "sr mu");
+    for (const v of [0, 0.2, 0.4, 0.6]) a += `<path class="os" d="M${n(X(v))} ${Y(0)}v5"/>` + T(X(v), Y(0) + 19, st(v, v ? 1 : 0), "sr mu");
     a += T(X(0.3), Y(0) + 38, "površina od vstopa tople vode (m²)", "sr mu");
     a += `<path class="mes" d="M${x0} ${Y(TM)}H${W - 56}"/>`;
     const N = 60;
@@ -87,7 +87,7 @@ SKICE.smer = (root) => {
         ? `${nacin}: izstopni temperaturi sta praktično enaki, ${st(s.tt2)} °C.`
         : r > 0
           ? `${nacin}: hladna voda izstopi za ${st(r)} K toplejša od izstopajoče tople.`
-          : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople.${proti ? "" : " Dodatna površina to razliko manjša, prehiteti pa je ne more."}`;
+          : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople${proti ? "" : " in je tudi v daljši cevi ne prehiti"}.`;
   };
 
   drs.addEventListener("input", slika);

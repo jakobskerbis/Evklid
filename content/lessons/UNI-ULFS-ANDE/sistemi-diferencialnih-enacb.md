@@ -63,6 +63,12 @@ Kaj bi se zgodilo, če bi podjetji začeli v $(-2, 1)$? Bosta odstopanji na konc
 Iz $a(1, 1) + b(1, -1) = (-2, 1)$ dobimo $a = -\frac12$, $b = -\frac32$. Del z $e^{-3t}$ izgine, ostane $-\frac12e^t$. Obe odstopanji sta na koncu negativni, čeprav je B začel nad načrtom. Odloča predznak vsote $x + y$ na začetku.
 :::
 
+Napoved preveri na skici: postavi začetek v $(-2, 1)$ in poženi čas. Nato poišči vse začetke, iz katerih se odstopanji umirita.
+
+:::skica fazna-ravnina/podjetji
+opis: Interaktivna skica. V fazni ravnini je začetek (3; 1), razstavljen na 2-kratnik smeri (1; 1) in 1-kratnik smeri (1; −1). Učenec premika začetek in čas od 0 do 1 leta. Del v smeri (1; 1) raste, del v smeri (1; −1) skoraj izgine; po enem letu je točka pri (5,49; 5,39). Odstopanji se umirita samo iz začetkov na premici y = −x.
+:::
+
 **2. Matrični zapis.** Neznanki zložimo v vektor, koeficiente v tabelo števil oziroma **matriko**. Vrstica matrike krat stolpec da desno stran ustrezne enačbe:
 
 $$\begin{pmatrix} x' \\ y' \end{pmatrix} = \begin{pmatrix} -1 & 2 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.$$
@@ -388,7 +394,7 @@ Kako sistem rešuje računalnik? Vzemimo dušeno nihalo $s'' + 2s' + 5s = 0$, $s
 | $0{,}1$ | $1{,}000$ | $0{,}977$ |
 | $0{,}2$ | $0{,}950$ | $0{,}914$ |
 | $0{,}3$ | $0{,}860$ | $0{,}821$ |
-| $0{,}4$ | $0{,}740$ | $0{,}707$ |
+| $0{,}4$ | $0{,}741$ | $0{,}707$ |
 
 Točna rešitev je $s = e^{-t}\left(\cos 2t + \frac12\sin 2t\right)$. Pri desetkrat manjšem koraku dobimo v $t = 0{,}4$ že $0{,}710$. Brez prevedbe na sistem metoda ne bi vedela, kako napredovati, saj enačba sama pove le pospešek.
 

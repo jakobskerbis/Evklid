@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Napetost namesto svetlobe
+  - $E$ linearna z $\log c$, ne s $c$
+  - ISE in živčna celica: ista enačba
+- Merilni člen
+  - $E_\text{člen} = E_\text{ind} - E_\text{ref} + E_\text{j}$
+  - tok zanemarljiv, $I \approx 0$
+  - referenčna: $\mathrm{Ag/AgCl}$ v nasičenem $\mathrm{KCl}$
+- Nernstova enačba
+  - $E = E^\circ - \dfrac{RT}{nF}\ln\dfrac{a_\text{red}}{a_\text{ox}}$
+  - izpeljava: $\Delta G = -nFE$
+  - $25\,^\circ\mathrm{C}$: $59{,}2\,\mathrm{mV}$ na dekado
+- Ionoselektivne elektrode
+  - $E = K + \dfrac{0{,}05916\,\mathrm{V}}{z}\log a$
+  - $\mathrm{Ca^{2+}}$: $29{,}6\,\mathrm{mV}$; anion: negativen naklon
+  - steklo za $\mathrm{H^+}$, $\mathrm{LaF_3}$ za $\mathrm{F^-}$
+- Motnje in selektivnost
+  - prispevek $K_{ij}\,a_j^{z_i/z_j}$
+  - $\mathrm{Cl^-}$ moti nitrat, $\mathrm{OH^-}$ fluorid
+- Aktivnost in TISAB
+  - elektroda čuti prosti ion, $a = \gamma c$
+  - TISAB: ionska moč, pH, kompleksant
+- Umeritev in natančnost
+  - dva pufra oklepata pH vzorca
+  - standardni dodatek izloči $K$
+  - $1\,\mathrm{mV}$ pomeni $3{,}9\,\%$ pri $|z| = 1$

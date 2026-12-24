@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="kanala">
+<section class="skica" aria-label="Skica: Kje vse je lahko rešitev">
+<div class="glava"><b class="ime">Kje vse je lahko rešitev</b><p><b>Napovej:</b> kaj bolj zmanjša napako rezultata, dvakrat natančnejši merilnik ali drugi kanal s koeficientom 1,10 namesto 1,01? <span class="navod">Preveri z drsnikoma.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 400" role="img"></svg></div>
+<div class="upr">
+<label>Koeficient drugega kanala za toluen: <b data-m="a"></b><input data-d="a" type="range" min="0" max="8" step="1" value="0"></label>
+<label>Napaka vsakega signala: <b data-m="e"></b><input data-d="e" type="range" min="0" max="2" step="1" value="1"></label>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Občutljivost κ(<i>A</i>)</span><b data-m="k"></b></div><div><span>Relativna napaka signalov, največ</span><b data-m="b"></b></div><div><span>Relativna napaka rešitve, največ</span><b data-m="r"></b></div><div><span>Izračunani <i>x</i> je med</span><b data-m="x"></b></div></div>
+<p class="opazi"><b>Opazi:</b> napaka rešitve je zmnožek prvih dveh števil. Pri skoraj vzporednih premicah je vzdolž njiju veliko točk, ki se s signaloma ujemajo v okviru napake.<small>Polna črta: prvi signal. Črtkana: drugi signal. Zeleni pas: vse možne rešitve (zaradi vidljivosti je narisan širši). Prava rešitev je ves čas (1; 1). Negativna koncentracija je računski rezultat brez fizikalnega pomena.</small></p>
+</section>
+</template>

@@ -94,6 +94,12 @@ $$P(D)\left[e^{\lambda t}u\right] = e^{\lambda t}\,P(D+\lambda)[u].$$
 
 Naj bo $\lambda_0$ $m$-kratna ničla, torej $P(\lambda) = Q(\lambda)(\lambda - \lambda_0)^m$. Potem je $P(D)[e^{\lambda_0t}u] = e^{\lambda_0t}Q(D+\lambda_0)D^m[u]$. Za $u = 1, t, \ldots, t^{m-1}$ je $D^mu = 0$, zato so vse te funkcije, pomnožene z $e^{\lambda_0t}$, res rešitve.
 
+So rešitve iz tabele tudi neodvisne? Pri treh različnih ničlah to pove determinanta Wronskega, saj noben faktor ni nič:
+
+$$\begin{aligned} W = {} & e^{(\lambda_1+\lambda_2+\lambda_3)t}(\lambda_2-\lambda_1) \\ & \cdot (\lambda_3-\lambda_1)(\lambda_3-\lambda_2). \end{aligned}$$
+
+Splošno vzemimo kombinacijo, ki je enaka $0$, in nanjo delujmo s faktorji $(D-\lambda_j)^{m_j}$ vseh ničel razen ene. Členi teh ničel izginejo, polinom ob preostali eksponentni funkciji pa ohrani stopnjo. Rezultat je $0$, zato je moral biti ta polinom nič že na začetku. To velja za vsako ničlo, torej so vse konstante enake $0$. $\square$
+
 **7. Rešitev uganke.** Karakteristična enačba zanke s tremi členi je $(\lambda+1)^3 = -K$. Pišimo $K = \kappa^3$. Ničle so
 
 $$\lambda_1 = -1-\kappa$$
@@ -118,6 +124,12 @@ podnapis: Nihajoči del rešitve pri k = {k}, torej K = {k*k*k:.2}
 V aplikaciji premakni drsnik z $1{,}8$ na $2{,}2$ in opazuj ovojnico: od zamiranja do naraščanja je le majhen korak.
 
 **8. Stabilnost.** Homogena enačba s konstantnimi koeficienti je **asimptotsko stabilna**, če gredo vse njene rešitve proti $0$, ko gre $t \to \infty$. To velja natanko tedaj, ko imajo **vse** ničle negativen realni del, saj $t^je^{\alpha t} \to 0$ natanko pri $\alpha < 0$. Za tretji red ni treba računati ničel. Hurwitzev kriterij pravi: polinom $\lambda^3 + a\lambda^2 + b\lambda + c$ z realnimi koeficienti ima vse ničle v levi polravnini natanko tedaj, ko je $a > 0$, $c > 0$ in $ab > c$. Pri naši zanki to da $9 > 1 + K$, torej spet $K < 8$.
+
+Na skici ničle premikaš ti, enačba in odziv pa jim sledita. Poišči enačbo s samimi pozitivnimi koeficienti, katere odziv vseeno narašča.
+
+:::skica nicle/ravnina
+opis: Interaktivna skica. Levo je kompleksna ravnina s tremi ničlami, desno odziv y od 0 do 10 ms po sunku (začetne vrednosti 0, 0 in 6). Na začetku je ojačenje zanke 1: ničle so −2 in −0,5 ± 0,87i, enačba ima koeficiente 3, 3 in 2, odziv zamre. Učenec premika realno ničlo in konjugirani par; ko par prestopi imaginarno os, odziv narašča. Pri ojačenju 8 so ničle −3 in ±1,73i, nihanje je trajno.
+:::
 
 :::premisli
 Pri enačbi drugega reda $y'' + ay' + by = 0$ zadošča, da sta $a$ in $b$ pozitivna. Zakaj pri tretjem redu sami pozitivni koeficienti niso dovolj? Pomagaj si z zanko pri $K = 26$.
@@ -403,7 +415,7 @@ Pri dveh členih se ničli iz $-1$ premikata navpično gor in dol, zato imaginar
 
 ## Drugače: Uporaba v stroki
 
-- **Telekomunikacije.** Butterworthov nizkoprepustni filter tretjega reda ima normiran polinom $\lambda^3 + 2\lambda^2 + 2\lambda + 1 = (\lambda+1)(\lambda^2+\lambda+1)$. Vse ničle ležijo v levi polravnini na krožnici s polmerom $1$, zato je prepustni pas čim bolj raven.
+- **Telekomunikacije.** Butterworthov nizkoprepustni filter tretjega reda ima normiran polinom $\lambda^3 + 2\lambda^2 + 2\lambda + 1 = (\lambda+1)(\lambda^2+\lambda+1)$. Vse ničle ležijo v levi polravnini, enakomerno razporejene po krožnici s polmerom $1$. Prav ta razporeditev da najbolj raven prepustni pas.
 - **Energetika.** Zveza med turbino, regulatorjem in generatorjem je sistem višjega reda. Preveliko ojačenje regulatorja frekvence povzroči nihanje moči v omrežju, čeprav je vsak del zase stabilen.
 - **Mehatronika.** Navitje motorja, vrtilna hitrost in zasuk prispevajo vsak po en red. Načrtovalec izbere ojačenja tako, da ničle pristanejo na želenih mestih, kot v Primeru 1.
 - **Elektronika.** Ojačevalnikom namerno dodajo počasen člen (frekvenčna kompenzacija), da ničle ne uidejo v desno polravnino.
@@ -531,6 +543,7 @@ A | koeficient resonančnega nastavka | | |
 g | impulzni odziv | | |
 \tau | integracijska spremenljivka | | |
 t_0 | začetni čas | | |
+\alpha | realni del ničle (hitrost zamiranja ali naraščanja) | | |
 \beta | imaginarni del ničle (krožna frekvenca) | | |
 m | večkratnost ničle | | – |
 :::

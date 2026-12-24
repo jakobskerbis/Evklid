@@ -264,7 +264,7 @@ $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime} = -RT\ln K'$, $\quad E = E
    $$-0{,}19 - 0{,}01284 \cdot \ln 10 \approx -0{,}22\,\mathrm{V}.$$
 8. Odgovor: $\Delta G^{\circ\prime} \approx -25\,\mathrm{kJ/mol}$, $K' \approx 2{,}5 \cdot 10^{4}$. Razmerje $\mathrm{NAD^+/NADH}$ pade s približno $2500$ na $500$, potencial z $-0{,}22$ na $-0{,}24\,\mathrm{V}$. Citosol je po teku petkrat bolj reduciran, ker NADH nastaja hitreje, kot ga mitohondriji oksidirajo.
 
-Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je diagnostično uporabna *sprememba* razmerja.
+Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je uporabnejša *sprememba* razmerja. Oboje velja pri nespremenjenem pH: reakcija porablja $\mathrm{H^+}$, zato bi bil v zakisani mišici pri pH $6{,}4$ $K'$ štirikrat večji in razmerje $\mathrm{NAD^+/NADH}$ prav tolikokrat višje. Veterinarka mora torej izmeriti tudi pH.
 
 ### Primer 4: zdaj ti (mišica v magnetu)
 
@@ -405,6 +405,19 @@ Postopek za vsako vprašanje »ali v teh pogojih teče«:
 7. Presodi: $Q = 1000$ je manj kot $3 \cdot 10^{5}$, kar pove isto brez logaritma.
 
 Pri redoks reakcijah točko 2 zamenjaj z $\Delta E^{\circ\prime}$ in $-zF\,\Delta E^{\circ\prime}$, vse drugo ostane enako.
+
+## Drugače: Na sliki
+
+Mišica iz Primera 4 naj postopoma porablja ATP. Najprej napovej, kaj se bo s porabo $16\,\mathrm{mmol/L}$ zgodilo z ATP in kaj z $\Delta G$ njegove hidrolize, nato premakni drsnik. Poskus ponovi brez kreatin-kinaze.
+
+:::skica misica-atp/naloga
+opis: Interaktivna skica. Stolpci kažejo koncentracije v mišici v mmol/L; v mirovanju je ATP 8,2, fosfokreatina 33, kreatina 9, fosfata 4 in prostega ADP 0,014, ΔG hidrolize ATP pa je pri 25 °C približno −60 kJ/mol. Z drsnikom povečujemo porabo ATP. Pri porabi 16 mmol/L pade fosfokreatin na 17, ATP ostane 8,1, ADP naraste na 0,074 in ΔG na −52 kJ/mol. Brez kreatin-kinaze ATP zmanjka že pri porabi 8,2 mmol/L.
+:::
+
+Skica pokaže dvoje:
+
+- Dokler je fosfokreatina dovolj, količina ATP skoraj miruje. Opazno začne padati šele, ko je zaloga skoraj prazna.
+- $\Delta G$ se spreminja od začetka, ker rasteta ADP in fosfat. Količina ATP zato slabo pove, koliko dela zmore celica.
 
 ## Drugače: Uporaba v stroki
 

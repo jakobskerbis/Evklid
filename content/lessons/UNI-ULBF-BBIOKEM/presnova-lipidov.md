@@ -88,6 +88,12 @@ $$N_\text{ATP} = 4\left(\frac{n}{2} - 1\right) + 10 \cdot \frac{n}{2} - 2 = 7n -
 
 Pravilo velja ob razmerjih P/O $2{,}5$ in $1{,}5$. Palmitat da $7 \cdot 16 - 6 = 106$ ATP.
 
+Verigo zdaj razreži sam. Prvi rez prinese $14$ ATP. Napovej, koliko jih prinese zadnji, in preveri z drsnikom.
+
+:::skica rezanje-verige/bilanca
+opis: Interaktivna skica. Palmitoil-CoA s 16 ogljiki režemo od karboksilnega konca, stolpci kažejo skupni izkupiček ATP. Pred prvim rezom je −2 zaradi aktivacije, po prvem rezu 12, vsak nadaljnji rez doda 14. Zadnji, sedmi rez doda 24, ker nastaneta dva acetil-CoA hkrati, skupaj 106. Izbrati je mogoče tudi verigi z 12 in 18 ogljiki.
+:::
+
 :::premisli
 Mišica pri vsakem krogu porabi eno molekulo vode, celotna oksidacija maščobe pa vodo sprošča. Od kod pride?
 ---
@@ -155,6 +161,17 @@ Mišica za rezervo skoraj ne sintetizira maščobnih kislin, a vseeno vsebuje ob
 ---
 Kot signal. Po obroku malonil-CoA v mišici zavre CPT1, zato mišica pokuri glukozo in maščobo prihrani. Med naporom AMP-aktivirana kinaza ACC ugasne, malonil-CoA pade in maščobne kisline spet vstopajo v mitohondrij.
 :::
+
+**10. Holesterol iz istega gradnika.** Acetil-CoA v citosolu ni le snov za maščobne kisline. Jetra iz njega gradijo tudi **holesterol**, sestavino živalskih membran ter izhodno snov za žolčne kisline, steroidne hormone in vitamin D.
+
+1. Trije acetil-CoA → HMG-CoA, po enakih reakcijah kot pri ketogenezi, le da v citosolu.
+2. HMG-CoA + $2$ NADPH → mevalonat (6 C). Encim **HMG-CoA-reduktaza** določa hitrost cele poti.
+3. Mevalonat ob porabi treh ATP izgubi $\mathrm{CO_2}$; nastane izopentenil-pirofosfat (5 C).
+4. Šest takih enot se poveže v skvalen (30 C), ta se zapre v obroče in po odcepu treh ogljikov nastane holesterol (27 C).
+
+Reduktazo zavrejo holesterol (manj encima), glukagon in AMP-aktivirana kinaza, inzulin pa jo spodbudi. Zdravila **statini** zasedejo njeno aktivno mesto. Jetra zato naredijo več receptorjev za LDL in holesterol poberejo iz krvi. Holesterola ne znamo razgraditi do $\mathrm{CO_2}$, zato ga ne štejemo med goriva; izloča se z žolčem.
+
+*Preizkus:* koliko acetil-CoA porabi en holesterol? (Šest enot po tri, torej $18$.)
 
 ## Rešeni primeri
 
@@ -264,6 +281,7 @@ $$N_\text{ATP} = 7n - 6$$
 - **Sinteza** teče v citosolu z malonil-CoA in NADPH. Palmitat porabi $8$ acetil-CoA, $7$ ATP in $14$ NADPH.
 - **Malonil-CoA** je stikalo: gradi maščobo in zavira CPT1.
 - Inzulin vklopi ACC, glukagon in AMP-aktivirana kinaza jo izklopita.
+- **Holesterol** nastaja v citosolu iz $18$ acetil-CoA; hitrost določa HMG-CoA-reduktaza, ki jo zavirajo statini.
 
 ## Za izpit
 
@@ -273,7 +291,8 @@ Znati moraš povedati:
 - izpeljavo bilance $N_\text{ATP} = 7n - 6$ s pogoji in popravke za dvojne vezi in liho verigo;
 - nastanek in porabo ketonskih teles ter zakaj jih jetra ne porabljajo;
 - pot acetil-CoA v citosol, reakcijo ACC, štiri korake sintaze in porabo za palmitat;
-- vzajemno uravnavanje z malonil-CoA in hormoni.
+- vzajemno uravnavanje z malonil-CoA in hormoni;
+- pot od acetil-CoA do holesterola, njen uravnavani encim in delovanje statinov.
 
 ### Naloga 1
 
@@ -370,7 +389,7 @@ Sledi z očmi trem prizorom:
 
 **Peroksisomi.** Verige z več kot $20$ ogljiki se začnejo krajšati v peroksisomih. Tam acil-CoA-oksidaza elektrone prenese neposredno na kisik, nastane $\mathrm{H_2O_2}$, energija prvega koraka se izgubi kot toplota. Tako dela tudi β-oksidacija v rastlinah, zato naša bilanca $7n - 6$ zanje ne velja.
 
-**Ketogeneza in holesterol.** HMG-CoA nastaja na dveh mestih. V jetrnem matriksu vodi v ketonska telesa, v citosolu pa ga HMG-CoA-reduktaza pretvori v mevalonat za holesterol. Statini zavirajo le reduktazo, zato ketogeneze neposredno ne ustavijo.
+**Dva ločena HMG-CoA.** V jetrnem matriksu HMG-CoA vodi v ketonska telesa, v citosolu v mevalonat. Statini zavirajo le citosolno pot, zato ketogeneze neposredno ne ustavijo.
 
 **Vir NADPH pri živalih.** Kadar se oksaloacetat v citosolu prek malata pretvori v piruvat, jabolčni encim da en NADPH na izvoženi citrat. Osem citratov pokrije osem od štirinajstih NADPH, šest jih prispeva pentozafosfatna pot. Vračanje piruvata v oksaloacetat pa stane en ATP na molekulo.
 

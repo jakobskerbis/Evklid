@@ -22,6 +22,7 @@ SKICE.dnevi = (root) => {
   const bloki = VETER.map(sloj);
   const zgoraj = sloj();
   zgoraj.style.pointerEvents = "none";
+  const napisi = VETER.map(sloj); // številke vetra nad črto povprečja, da jih ne prečrta
 
   const eS = pov(SONCE);
   const eV = pov(VETER);
@@ -34,6 +35,7 @@ SKICE.dnevi = (root) => {
   svg.setAttribute("aria-label", "Stolpci skupne energije za pet dni: spodaj sonce, na njem blok vetra, ki ga lahko prestaviš na drug dan");
   bloki.forEach((b, i) => {
     b.setAttribute("class", "prijem");
+    napisi[i].setAttribute("class", "napis");
     b.setAttribute("tabindex", 0);
     b.setAttribute("role", "slider");
     b.setAttribute("aria-label", `Veter ${VETER[i]} MWh, na dan`);
@@ -70,7 +72,7 @@ SKICE.dnevi = (root) => {
     bloki.forEach((b, i) => {
       const dan = red.indexOf(i);
       const x = vleka?.blok === i ? vleka.x : z.X(dan);
-      b.style.transform = `translate(${n(x)}px, ${n(z.Y(vsote[dan]))}px)`;
+      napisi[i].style.transform = b.style.transform = `translate(${n(x)}px, ${n(z.Y(vsote[dan]))}px)`;
       b.setAttribute("aria-valuenow", dan + 1);
       b.setAttribute("aria-valuetext", `dan ${dan + 1}, sonce ${SONCE[dan]}, skupaj ${vsote[dan]} MWh`);
     });
@@ -82,8 +84,8 @@ SKICE.dnevi = (root) => {
     el.querySelector(".stanje").textContent = nic
       ? "Kovarianca je 0: disperzija vsote je natanko 8 + 2,8 = 10,8."
       : k < 0
-        ? `Kovarianca je negativna: veter pretežno blaži nihanje sonca, zato je disperzija vsote ${st(d)} manjša od 10,8.`
-        : `Kovarianca je pozitivna: veter pretežno ojača nihanje sonca, zato je disperzija vsote ${st(d)} večja od 10,8.`;
+        ? `Kovarianca je negativna: veter pretežno blaži nihanje sonca, zato je disperzija vsote (${st(d)}) manjša od 10,8.`
+        : `Kovarianca je pozitivna: veter pretežno ojača nihanje sonca, zato je disperzija vsote (${st(d)}) večja od 10,8.`;
   };
 
   const risi = (W) => {
@@ -105,7 +107,8 @@ SKICE.dnevi = (root) => {
         crte += `M${n(xa - b / 2)} ${n(ya)}L${n(xb - b / 2)} ${n(yb)}`;
       }
       g.innerHTML =
-        `<rect class="veter" x="${n(-b / 2)}" y="0" width="${n(b)}" height="${h}" rx="4"/><path class="crte" d="${crte}"/>` +
+        `<rect class="veter" x="${n(-b / 2)}" y="0" width="${n(b)}" height="${h}" rx="4"/><path class="crte" d="${crte}"/>`;
+      napisi[i].innerHTML =
         `<rect x="-19" y="${h / 2 - 11}" width="38" height="22" rx="11" style="fill:var(--surface)"/>` +
         T(0, h / 2 + 5, VETER[i], "sr k") +
         `<path d="M-11 ${h / 2 - 4}l-4 4l4 4M11 ${h / 2 - 4}l4 4l-4 4" style="fill:none;stroke:var(--accent);stroke-width:2"/>`;
@@ -126,6 +129,7 @@ SKICE.dnevi = (root) => {
       const dan = red.indexOf(i);
       vleka = { id: ev.pointerId, blok: i, dan, red, x: z.X(dan), dx: z.X(dan) - xOd(ev) };
       g.classList.add("vleka");
+      napisi[i].classList.add("vleka");
     });
     g.addEventListener("pointermove", (ev) => {
       if (vleka?.id !== ev.pointerId) return;
@@ -137,6 +141,7 @@ SKICE.dnevi = (root) => {
       if (vleka?.id !== ev.pointerId) return;
       vleka = null;
       g.classList.remove("vleka");
+      napisi[i].classList.remove("vleka");
       slika();
     };
     g.addEventListener("pointerup", konec);

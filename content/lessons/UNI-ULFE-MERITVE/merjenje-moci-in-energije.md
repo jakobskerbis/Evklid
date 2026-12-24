@@ -34,7 +34,7 @@ Na sliki so tri stvari, ki določajo vse merjenje moči:
 - nekaj časa je **negativna**: takrat breme energijo vrača v omrežje;
 - njeno **povprečje** ($500\,\mathrm{W}$) je pol manjše od produkta $UI = 1000\,\mathrm{VA}$.
 
-Števec, ki bi samo množil odčitka voltmetra in ampermetra, bi tukaj zaračunal dvakrat preveč.
+Števec, ki bi samo množil odčitka voltmetra in ampermetra, bi tukaj zaračunal dvakrat toliko, kot je prav.
 
 **Definicija.** **Trenutna moč** je $p(t) = u(t)\,i(t)$. **Delovna moč** $P$ je njeno povprečje čez periodo $T$:
 
@@ -50,7 +50,7 @@ Drugi člen niha z dvojno frekvenco in ima povprečje nič. Ostane
 
 $$P = UI\cos\varphi$$
 
-**Jalova moč** $Q = UI\sin\varphi$ (enota $\mathrm{var}$) meri energijo, ki med virom in bremenom samo niha. Za sinusne veličine velja $S^2 = P^2 + Q^2$, faktor moči pa je enak $\cos\varphi$.
+**Jalova moč** $Q = UI\sin\varphi$ (enota $\mathrm{var}$) meri izmenjavo energije, ki med virom in bremenom samo niha in ne opravi dela. Za sinusne veličine velja $S^2 = P^2 + Q^2$, faktor moči pa je enak $\cos\varphi$.
 
 ### Slika 2: tabela vzorcev
 
@@ -208,6 +208,12 @@ Razlika $P_3 - P_1 = U_L I\sin\varphi$ pa vsebuje jalovo moč. Za **simetrično*
 
 $$Q = \sqrt{3}\,(P_3 - P_1)$$
 
+Odčitek je torej projekcija tokovnega kazalca na »svojo« medfazno napetost, pomnožena z $U_L$. Napovej, pri katerem kotu bo eden od vatmetrov pokazal nič, čeprav breme moč še jemlje. Nato zavrti kazalca tokov.
+
+:::skica aron/vatmetra
+opis: Interaktivna skica Aronove vezave pri medfazni napetosti 400 V in toku 5 A. Levo sta kazalca tokov I1 in I3 s projekcijama na U12 in U32, desno skali vatmetrov W1 in W3 od −1 do 2 kW. Na začetku je fazni kot 20 stopinj: W1 kaže 1286 W, W3 1970 W, vsota je 3255 W. Učenec spreminja kot od 0 do 90 stopinj; pri 60 stopinjah kaže W1 nič, pri večjem kotu negativno.
+:::
+
 Tako se odčitka spreminjata s faznim kotom (v enotah $U_L I$):
 
 | $\varphi$ | $P_1$ | $P_3$ | kaj opaziš |
@@ -222,7 +228,7 @@ Pri $\varphi > 60^\circ$ je en odčitek negativen. To ni okvara: vsota je algebr
 :::premisli
 Aronovo vezavo uporabiš v omrežju, kjer je priključen tudi N in po njem teče tok. Zakaj vsota dveh vatmetrov ni več prava moč?
 ---
-Po N teče tok, torej $i_1 + i_2 + i_3 \neq 0$ in dokaz odpove. Vodniki so štirje, izrek zato zahteva tri vatmetre. Če je breme simetrično, je tok v N nič in vsota je slučajno spet prava.
+Po N teče tok, torej $i_1 + i_2 + i_3 \neq 0$ in dokaz odpove. Vodniki so štirje, izrek zato zahteva tri vatmetre. Le pri simetričnem bremenu s sinusnimi tokovi je tok v N nič in vsota spet prava.
 :::
 
 ### Slika 6: od moči k energiji
@@ -270,7 +276,7 @@ $P = k_W\,\alpha$, $\quad k_W = \dfrac{U_n I_n}{N_d}$, $\quad S = UI$, $\quad Q 
 
 ### Primer 2: sončna elektrarna in števec z lučko (okolje)
 
-Na števcu oddane energije s konstanto $1000\,\mathrm{imp/kWh}$ izmeriš, da od prvega do šestindvajsetega utripa, torej v $25$ razmikih, mine $60{,}0\,\mathrm{s}$. Kolikšno moč oddaja sončna elektrarna? Koliko energije odda v $6\,\mathrm{h}$ pri tej moči in koliko izpustov $\mathrm{CO_2}$ to prihrani, če računamo $0{,}25\,\mathrm{kg}$ na kilovatno uro? Za koliko se moč lahko zmoti, če čas izmeriš na $0{,}3\,\mathrm{s}$ natančno?
+Na števcu oddane energije s konstanto $1000\,\mathrm{imp/kWh}$ izmeriš, da od prvega do šestindvajsetega utripa, torej v $25$ razmikih, mine $60{,}0\,\mathrm{s}$. Kolikšno moč oddaja sončna elektrarna? Koliko energije odda v $6\,\mathrm{h}$ pri tej moči in koliko izpustov $\mathrm{CO_2}$ to prihrani, če računamo $0{,}25\,\mathrm{kg}$ na kilovatno uro? Kolikšen je lahko relativni pogrešek moči, če čas izmeriš na $0{,}3\,\mathrm{s}$ natančno?
 
 **Podatki:** $c = 1000\,\mathrm{imp/kWh}$, $n = 25$, $t = 60{,}0\,\mathrm{s}$, $\Delta t = 0{,}3\,\mathrm{s}$, trajanje $6\,\mathrm{h}$; $0{,}25\,\mathrm{kg/kWh}$
 **Iščemo:** moč $P$, energijo $W$, prihranek mase $\mathrm{CO_2}$, relativni pogrešek
@@ -451,7 +457,7 @@ Obe primerjavi imata mejo. Kot vrvi je prostorski, $\varphi$ pa je časovni zami
 
 ## Preveri se
 
-? Tri od naštetih meritev dajo pravo skupno delovno moč, ena je v splošnem ne. Katera je vsiljivka?
+? Tri od naštetih meritev dajo pravo skupno delovno moč, ena pa je v splošnem ne. Katera je vsiljivka?
 - Trije vatmetri v štirivodnem sistemu, nesimetrično breme.
 ~ Za štiri vodnike izrek zahteva prav tri vatmetre. Meritev je pravilna.
 - Dva vatmetra v trivodnem sistemu, nesimetrično breme.
@@ -497,9 +503,9 @@ f: 400 - 600*cos(2*pi*x/10 - 0,841) | modra
 ~ Pretvorba $0{,}00125 \cdot 1000 = 1{,}25$ je pravilna, napaka je nastala prej.
 > $P = W/t = 0{,}05/0{,}025 = 2\,\mathrm{kW}$, kar je za grelnik smiselna vrednost.
 
-? Vatmeter s kazalcem moraš priključiti na neznan motor. Razvrsti korake v pravilni vrstni red.
-1. Izklopi napajanje in preveri, da napetosti ni.
-2. Izberi območji po največji pričakovani napetosti in toku.
+? Vatmeter s kazalcem moraš priključiti na motor, ki ga še ne poznaš. Razvrsti korake v pravilni vrstni red.
+1. Z napisne tablice motorja preberi največjo pričakovano napetost in tok.
+2. Izberi območji, ki ti vrednosti presegata, izklopi napajanje in preveri, da napetosti ni.
 3. Poveži tokovno vejo zaporedno in napetostno vzporedno; zvezdici obrni po pravilu.
 4. Vklopi napajanje in z voltmetrom in ampermetrom preveri, da območji nista preseženi.
 5. Odčitaj odklon in ga pomnoži s konstanto vatmetra.
@@ -578,6 +584,9 @@ N_d | število razdelkov skale | | –
 U_L | medfazna napetost | U_L = \sqrt{3}\,U_f | V
 U_f | fazna napetost | | V
 v_1, v_{N-1}, v_N | potenciali vodnikov | | V
+\delta | kotni pogrešek tokovnega transformatorja | | ^\circ
+R_V | upornost napetostne veje | | \Omega
+R_A | upornost tokovne veje | | \Omega
 i_1, i_{N-1} | trenutni tokovi vodnikov | | A
 P_1 | odčitek vatmetra v L1 | P_1 = U_L I\cos(\varphi + 30^\circ) | W
 P_3 | odčitek vatmetra v L3 | P_3 = U_L I\cos(\varphi - 30^\circ) | W

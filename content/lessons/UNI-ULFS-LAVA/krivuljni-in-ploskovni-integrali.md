@@ -53,7 +53,7 @@ $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)
 
 Drugega pišemo tudi $\int_C P\,dx + Q\,dy + R\,dz$. Če je $\vec F$ sila, je to njeno **delo**. Pri odsekoma gladki krivulji integrale po gladkih kosih seštejemo.
 
-Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Od izbire parametrizacije nista odvisna. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
+Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Od izbire parametrizacije, ki krivuljo prehodi enkrat, nista odvisna. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
 
 Integral po sklenjeni krivulji pišemo $\oint_C \vec F \cdot d\vec r$ in ga imenujemo **cirkulacija** polja. Prav to merijo tokovne klešče.
 
@@ -95,7 +95,7 @@ Rotor je povsod enak $2$: vsak košček ploščine prispeva k cirkulaciji dvakra
 
 **4. Ploskovni integral in pretok.** Skozi okvir s ploščino $S$ teče voda s hitrostjo $\vec v$. Če stoji okvir pravokotno na tok, gre skozenj vsako sekundo prostornina $|\vec v|S$. Če ga nagnemo, šteje le komponenta hitrosti v smeri normale, torej $\vec v \cdot \vec n\,S$. Ukrivljeno ploskev razdelimo na majhne, skoraj ravne koščke in prispevke seštejemo.
 
-**Definicija.** Ploskev $\Sigma$ je **gladka**, če ima parametrizacijo $\vec r(u, v)$, $(u, v) \in D$, razreda $C^1$ z $\vec r_u \times \vec r_v \neq \vec 0$. Vektor $\vec r_u \times \vec r_v$ je pravokoten na ploskev, njegova dolžina pa je faktor, s katerim se poveča ploščina: $dS = |\vec r_u \times \vec r_v|\,du\,dv$. Zato je za zvezno polje $f$
+**Definicija.** Ploskev $\Sigma$ je **gladka**, če ima parametrizacijo $\vec r(u, v)$, $(u, v) \in D$, razreda $C^1$, ki je v notranjosti $D$ injektivna (ploskve ne prekrije dvakrat) in ima tam $\vec r_u \times \vec r_v \neq \vec 0$. Vektor $\vec r_u \times \vec r_v$ je pravokoten na ploskev, njegova dolžina pa je faktor, s katerim se poveča ploščina: $dS = |\vec r_u \times \vec r_v|\,du\,dv$. Zato je za zvezno polje $f$
 
 $$\iint_\Sigma f\,dS = \iint_D f(\vec r(u, v))\,|\vec r_u \times \vec r_v|\,du\,dv.$$
 
@@ -163,7 +163,11 @@ $$\oint_{\partial\Sigma} \vec F \cdot d\vec r = \iint_\Sigma \operatorname{rot}\
 
 **Posledica 2.** Območje $D$ je **enostavno povezano**, če je povezano in lahko vsako sklenjeno krivuljo v njem zvezno skrčimo v točko, ne da bi zapustili $D$. Na takem območju je polje razreda $C^1$ z $\operatorname{rot}\vec F = \vec 0$ potencialno: krivulja omeji ploskev v $D$, po Stokesu je cirkulacija nič, nato uporabimo pogoj 3 iz 3. točke.
 
-Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico, in tam teče tok. Klešče zato izmerijo tok skozi zanko, ne glede na njeno obliko.
+Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico, in tam teče tok. Klešče zato izmerijo tok skozi zanko, ne glede na njeno obliko. Na skici teče po žici $10\,\mathrm{A}$. Žico najprej premakni tik ob rob zanke, nato zunaj nje, in vsakič prej napovej odčitek.
+
+:::skica tokovne-klesce/zanka
+opis: Interaktivna skica. Po žici teče tok 10 A, okoli nje je sklenjena zanka klešč. Učenec premika žico in izbere okroglo, oglato zanko ali zanko v obliki črke L. Dokler je žica v zanki, je vsota prispevkov vzdolž zanke 10 A; ko je zunaj, se pozitivni in negativni prispevki izničijo in je vsota 0 A, čeprav polje na zanki ni nič.
+:::
 
 **6. Gaussov izrek.** Pri pretoku iz telesa velja podobno: kar teče iz enega koščka v sosednjega, se na skupni steni izniči. Ostane pretok skozi zunanjo površino.
 
@@ -483,6 +487,8 @@ F_z | navpična komponenta sile vode | | N
 \bar v | povprečna hitrost v prerezu | \bar v = \frac{\Phi}{S} | m/s
 \vec H | jakost magnetnega polja | | A/mm
 \vec q | gostota toplotnega toka | | kW/m^2
+\vec J | gostota električnega toka | \vec J = \operatorname{rot}\vec H | A/mm^2
+e | električni naboj | | As | v Nalogi 3
 :::
 
 <<RACUN

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -7,7 +7,7 @@ avtor: AI
 
 Kilogram vode z $90\,^\circ\mathrm{C}$ in kilogram vode z $10\,^\circ\mathrm{C}$ zmešamo v loncu: oba končata pri $50\,^\circ\mathrm{C}$. Nato isti količini pošljemo druga mimo druge po dolgi dvojni cevi, vsako s svoje strani. Hladna voda lahko izstopi z $80\,^\circ\mathrm{C}$, topla pa z $20\,^\circ\mathrm{C}$. Hladna je na koncu **toplejša** od tople in noben zakon termodinamike ni kršen.
 
-Na tem na videz nemogočem izidu stoji mlekarna. Pasterizator mora mleko segreti s $4\,^\circ\mathrm{C}$ na $72\,^\circ\mathrm{C}$ in ga takoj spet ohladiti. V regeneratorju, delu naprave, kjer vroče pasterizirano mleko greje dotekajoče hladno, se vrne $95\,\%$ te toplote. Hladno mleko pride iz njega že s $68{,}6\,^\circ\mathrm{C}$, grelnik doda le zadnje $3{,}4\,\mathrm{K}$. Cena za to je velika površina plošč. Kako velika, pove ena sama količina: **logaritemska srednja temperaturna razlika**.
+Ta na videz nemogoči izid vsak dan izkorišča mlekarna. Pasterizator mora mleko segreti s $4\,^\circ\mathrm{C}$ na $72\,^\circ\mathrm{C}$ in ga takoj spet ohladiti. V regeneratorju, delu naprave, kjer vroče pasterizirano mleko greje dotekajoče hladno, se vrne $95\,\%$ te toplote. Hladno mleko pride iz njega že s $68{,}6\,^\circ\mathrm{C}$, grelnik doda le zadnje $3{,}4\,\mathrm{K}$. Cena za to je velika površina plošč. Kako velika, pove ena sama količina: **logaritemska srednja temperaturna razlika**.
 
 ## Razlaga
 
@@ -101,7 +101,7 @@ V izpeljavi nismo nikjer uporabili smeri toka. Vzrok je korak 1: v sotoku in v p
 Za laboratorijsko cev je $\Delta T_\mathrm{ln} = (35 - 25)/\ln(35/25) \approx 29{,}72\,\mathrm{K}$ in $A = 4180/(1100 \cdot 29{,}72)\,\mathrm{m^2} \approx 0{,}128\,\mathrm{m^2}$. Pet odsekov je dalo praktično isto.
 
 :::premisli
-Kaj da formula, ko sta razliki na obeh koncih enaki, kot v regeneratorju iz uvoda ($3{,}4\,\mathrm{K}$ in $3{,}4\,\mathrm{K}$)? Zakaj je odgovor kljub temu jasen?
+Izrek primer $\Delta T_1 = \Delta T_2$ obravnava posebej. Vstavi v formulo razliki iz regeneratorja v uvodu ($3{,}4\,\mathrm{K}$ in $3{,}4\,\mathrm{K}$): zakaj je posebna obravnava potrebna? Nato iz koraka 1 izpeljave utemelji vrednost, ki jo navaja izrek.
 ---
 Formula da $0/0$, torej ničesar. Izpeljava pa pove vse: naklon v koraku 1 je $0$, zato je $\Delta T$ povsod enaka in srednja razlika je kar $3{,}4\,\mathrm{K}$. Isto dobimo z limito. Do tega pride pri protitoku z enakima kapacitetama tokov.
 :::
@@ -124,6 +124,12 @@ napis: 0,97; 34 | 15 K | levo
 podnapis: Sotok pri istih vstopnih in izstopnih temperaturah
 :::
 
+Kaj pa, če pri istih vstopih cev podaljšamo na štirikratno površino? Napovej, v katerem načinu bo hladna voda na izstopu toplejša od tople, nato preizkusi.
+
+:::skica prenosnik/smer
+opis: Interaktivna skica. Laboratorijska dvojna cev: topla voda 0,050 kg/s vstopi s 60 °C, hladna 0,100 kg/s s 15 °C, prehodnost je 1100 W/(m² K). Na začetku je protitok s površino 0,128 m², topla izstopi s 40 °C, hladna s 25 °C, logaritemska srednja razlika je 29,7 K, tok 4,18 kW. Učenec spreminja površino in preklaplja med protitokom in sotokom. Pri štirikratni površini hladna voda v protitoku izstopi s 34,1 °C, topla z 21,7 °C; v sotoku se obe le približata 30 °C, temperaturi mešanice, in hladna ostane hladnejša.
+:::
+
 V sotoku se temperaturi bližata skupni vrednosti, zato hladna tekočina na izstopu **nikoli ne preseže** tople. V protitoku izstopajoča hladna tekočina sreča toplo ob njenem vstopu, zato ta omejitev odpade.
 
 **Izrek.** Pri istih vstopnih in izstopnih temperaturah, za katere sta mogoča oba načina, je $\Delta T_\mathrm{ln}$ v protitoku večja kot v sotoku, če se spremenita temperaturi obeh tekočin. Če se ena ne spreminja (kondenzacija, vrenje), sta enaki. Dokaz je v razdelku Za izpit.
@@ -131,7 +137,7 @@ V sotoku se temperaturi bližata skupni vrednosti, zato hladna tekočina na izst
 Sotok kljub temu ni brez pomena. Stena ima v njem najbolj izenačeno temperaturo, hladna tekočina pa nikjer ne pride v stik z zelo vročo steno. To izkoristijo pri snoveh, ki se zažgejo.
 
 :::premisli
-V prenosniku na eni strani kondenzira para pri $120\,^\circ\mathrm{C}$, na drugi se segreva voda. Sodelavec želi zamenjati priključka vode, da bi »dobil protitok«. Napovej, za koliko se bo tok povečal.
+V prenosniku na eni strani kondenzira para pri $120\,^\circ\mathrm{C}$, na drugi se segreva voda. Sodelavec želi zamenjati priključka vode, da bi »dobil protitok« in večji toplotni tok. Primerjaj razliki na obeh koncih pred zamenjavo in po njej ter povej, za koliko se bo tok povečal.
 ---
 Nič. Para ima vzdolž vse površine isto temperaturo, zato sta razliki na koncih v obeh primerih isti, le zamenjani. $\Delta T_\mathrm{ln}$ se ob zamenjavi $\Delta T_1$ in $\Delta T_2$ ne spremeni.
 :::
@@ -215,7 +221,7 @@ $\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{
 7. c) V sotoku: $\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$, $\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (77 - 7)/\ln(77/7) \approx 29{,}2\,\mathrm{K}$. Površina je $A = 185\,000/(530{,}7 \cdot 29{,}19)\,\mathrm{m^2} \approx 11{,}9\,\mathrm{m^2}$.
 8. d) V sotoku ni mogoče: voda bi izstopila pri $50\,^\circ\mathrm{C}$, toplejša od toluena s $45\,^\circ\mathrm{C}$. V protitoku sta razliki $95 - 50 = 45\,\mathrm{K}$ in $45 - 18 = 27\,\mathrm{K}$.
 9. $\Delta T_\mathrm{ln} = (45 - 27)/\ln(45/27) \approx 35{,}2\,\mathrm{K}$, zato $A = 185\,000/(530{,}7 \cdot 35{,}24)\,\mathrm{m^2} \approx 9{,}89\,\mathrm{m^2}$. Pretok vode pade na $185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1{,}38\,\mathrm{kg/s}$.
-10. Odgovor: potrebujemo $2{,}2\,\mathrm{kg/s}$ vode in $28$ cevi; čist prenosnik bi imel $6{,}8\,\mathrm{m^2}$, sotok $11{,}9\,\mathrm{m^2}$. Za $14\,\%$ več površine prihranimo $37\,\%$ vode, a le v protitoku. (Pri manjšem pretoku vode bi se $U$ nekoliko zmanjšal, zato je zadnja površina spodnja ocena.)
+10. Odgovor: potrebujemo $2{,}2\,\mathrm{kg/s}$ vode in $28$ cevi; čist prenosnik bi imel $6{,}8\,\mathrm{m^2}$, sotok $11{,}9\,\mathrm{m^2}$. Za $14\,\%$ več površine prihranimo $37{,}5\,\%$ vode, a le v protitoku. (Pri manjšem pretoku vode bi se $U$ nekoliko zmanjšal, zato je zadnja površina spodnja ocena.)
 
 ### Primer 4 – zdaj ti: stekleni hladilnik pri destilaciji
 
@@ -440,6 +446,7 @@ F | popravni faktor za zapletene tokove | | – | največ 1
 D | premer cevi | | m
 L | dolžina cevi | L = \frac{A}{\pi D} | m
 N | število cevi | N = \frac{A}{\pi DL} | –
+C_\mathrm{min}, C_\mathrm{max} | manjša in večja od obeh kapacitet toka | | W/K
 \varepsilon | učinkovitost prenosnika | \varepsilon = \frac{\Phi}{C_\mathrm{min}(T_\mathrm{t1} - T_\mathrm{h1})} | –
 \mathrm{NTU} | število prenosnih enot | \mathrm{NTU} = \frac{UA}{C_\mathrm{min}} | –
 C_r | razmerje kapacitet tokov | C_r = \frac{C_\mathrm{min}}{C_\mathrm{max}} | – | med 0 in 1
@@ -450,6 +457,7 @@ vrednost: 0.05*4180*20 | 4180
 vrednost: 836/1100*(1/34+1/32+1/30+1/28+1/26) | 0.1278
 vrednost: 10/ln(35/25) | 29.72
 vrednost: 30/ln(3) | 27.31
+vrednost: 60-45*(1-exp(-1100*0.512*(1/209-1/418)))/(1/209-exp(-1100*0.512*(1/209-1/418))/418)/209 | 21.7
 vrednost: 4180/(1100*27.31) | 0.139
 limita: (x-1)/ln(x) | x | 1 | 1
 vrednost: 20/ln(5/3) | 39.15

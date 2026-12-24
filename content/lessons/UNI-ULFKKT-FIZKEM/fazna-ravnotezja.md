@@ -63,6 +63,12 @@ Opazuj zdaj, koliko svobode imaš na različnih mestih slike.
 - Na krivulji, kjer sta v stiku dve fazi, z izbiro $T$ že določiš $p$: **ena** izbira.
 - V trojni točki so hkrati tri faze, temperatura in tlak pa sta natanko določena: **nobene** izbire.
 
+Preskusi to na skici. Napovej, pri katerem tlaku se led ne bo več stalil, nato pri vsakem tlaku segrevaj od leve proti desni in opazuj $F$ na mejah.
+
+:::skica fazni-prehodi/segrevanje
+opis: Interaktivna skica. Čista voda je v posodi pod batom, ob njej je pot po faznem diagramu. Začetek je led pri −20 °C in 101,3 kPa; pri segrevanju se stali pri 0 °C in zavre pri 100 °C. Učenec spreminja zunanji tlak in temperaturo. Pri 205 kPa voda zavre pri 121 °C, pri 0,1 kPa led sublimira pri −20 °C brez tekočine, pri 0,61 kPa in 0,01 °C pa so v ravnotežju vse tri faze. Skica izpiše tudi število prostih izbir F: v področju 2, na meji 1, v trojni točki 0.
+:::
+
 Vsaka dodatna faza ti vzame eno prostost. Vzorec ima ime.
 
 **Izrek (Gibbsovo fazno pravilo).** V sistemu s $C$ komponentami in $P$ fazami v ravnotežju, brez kemijskih reakcij med komponentami in samo s prostorninskim delom, je število prostostnih stopenj
@@ -358,6 +364,12 @@ $$\ln\frac{p}{p_0} = \frac{V_\mathrm{m}\,\Delta p}{RT}$$
 
 Pri vodi in dodatnih $9\,\mathrm{bar}$ je to manj kot $1\,\%$.
 
+**Dve sestavini: vzvodno pravilo.** Pri zlitinah in raztopinah narišemo diagram $T$ proti sestavi pri stalnem tlaku. Med mejama leži dvofazno območje; vodoravnica pri izbrani $T$ na njiju odčita sestavi trdne faze $w_\mathrm{s}$ in taline $w_\ell$. Naj bo $f$ delež mase, ki je v talini. Masa sestavine se ohrani, zato je celotna sestava $w = f\,w_\ell + (1 - f)\,w_\mathrm{s}$ in
+
+$$f = \frac{w - w_\mathrm{s}}{w_\ell - w_\mathrm{s}}.$$
+
+Spajka iz svinca in kositra s $40\,\%$ kositra ima tik nad $183\,^\circ\mathrm{C}$ trdno fazo z $19\,\%$ in talino z $62\,\%$ kositra. Taline je $f = \frac{40 - 19}{62 - 19} \approx 0{,}49$. Pri $183\,^\circ\mathrm{C}$ se izloči še druga trdna faza, faze so tri in $C - P + 1 = 0$: to je **evtektična točka**, temperatura med strjevanjem miruje.
+
 **Red prehoda.** Pri taljenju in vrenju se $S$ in $V$ skokoma spremenita; to so prehodi **prvega reda** in le zanje Clapeyronova enačba v tej obliki velja. Pri zveznih prehodih, npr. ko se feromagnet nad Curiejevo temperaturo razmagneti, skoka entropije ni in dobimo $0/0$.
 
 **Metastabilna stanja.** Fazni diagram pokaže stabilno fazo, ne hitrosti. Voda se lahko ohladi precej pod $0\,^\circ\mathrm{C}$, preden nastane prvo kristalno jedro.
@@ -458,6 +470,8 @@ n | množina snovi | | mol
 H | entalpija | | kJ/mol
 V | prostornina | | m^3/mol
 V_\mathrm{m} | molska prostornina | V_\mathrm{m} = \frac{V}{n} | m^3/mol
+w, w_\mathrm{s}, w_\ell | masni delež izbrane sestavine v celoti, v trdni fazi in v talini | | –
+f | delež mase, ki je v talini | f = \frac{w - w_\mathrm{s}}{w_\ell - w_\mathrm{s}} | –
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
 :::
 
@@ -483,5 +497,6 @@ vrednost: 1000*24.6/(101.3-24.6)-1000*3.19/(101.3-3.19) | 288
 vrednost: 1/(1/373.15+8.314/40700*ln(101.3/72))-273.15 | 90.5
 vrednost: 2.34*exp(44000/8.314*(1/293.15-1/310.15)) | 6.29
 vrednost: 101.3*exp(-38600/8.314*(1/298.15-1/351.45)) | 9.5
+vrednost: (40-19)/(62-19) | 0.49
 odvod: -H/(R*T) | T | H/(R*T^2)
 >>

@@ -1,0 +1,32 @@
+/* Skica o drsečem povprečju: ploščina nad osjo ima znak +, pod osjo −, zato pomen ni samo v barvi. */
+:host{--s-mreza:light-dark(rgba(20,24,33,.12),rgba(232,236,243,.15));--s-plus:light-dark(rgba(47,127,189,.3),rgba(116,180,230,.36));--s-minus:light-dark(rgba(200,100,20,.28),rgba(240,160,90,.34))}
+.il{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit;direction:ltr}
+.il text{font-size:13px;fill:var(--text);stroke:none}
+.il .i{font-style:italic}.il .k{font-weight:700}.il .mu{fill:var(--muted)}.il .sr{text-anchor:middle}.il .de{text-anchor:end}
+.il .ob{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.skica{margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skica .glava{padding:14px 16px 8px}.skica .glava b.ime{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
+.skica .glava p{margin:0;font-size:16px;line-height:1.45}
+.skica .oder{position:relative;user-select:none;-webkit-user-select:none}
+.skica .oder svg{display:block;width:100%;max-width:none}
+.skica .oder text{pointer-events:none}
+.skica .meri{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--border);border-block:1px solid var(--border)}
+@container (max-width: 480px){.skica .meri{grid-template-columns:1fr 1fr}.skica .meri div:last-child:nth-child(odd){grid-column:span 2}}
+.skica .meri div{background:var(--surface);padding:8px 14px}
+.skica .meri span{display:block;font-size:14px;line-height:1.3;color:var(--muted)}.skica .meri b{font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+.skica .upr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px 4px}
+.skica .upr button{flex:0 1 auto;min-height:44px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1.5px solid transparent;border-radius:10px;cursor:pointer}
+.skica .upr button.gl{background:var(--accent);color:var(--accent-text)}
+.skica .upr button[aria-pressed=true]{border-color:var(--accent)}
+.skica .stanje{margin:0;padding:8px 16px 0;font-size:16px;line-height:1.4;font-weight:600;min-height:54px}
+.skica .opazi{margin:0;padding:12px 16px 14px;font-size:16px;line-height:1.45}.skica .opazi small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.skica .upr label{flex:1 1 220px;font-size:16px}.skica .upr input{margin-top:6px}.skica .upr label b{font-variant-numeric:tabular-nums}
+.skica .graf{padding:10px 16px 0;margin:0;font-size:15px;line-height:1.4}
+.dvoje{display:grid;grid-template-columns:1fr}@container (min-width: 600px){.dvoje{grid-template-columns:1fr 1fr}}
+.il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.2;fill:none}
+.il .kr{fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round}.il .izh{fill:none;stroke:var(--warm);stroke-width:2.8;stroke-dasharray:7 4}
+.il .plus{fill:var(--s-plus)}.il .minus{fill:var(--s-minus)}.il .okno{fill:none;stroke:var(--text);stroke-width:1.4;stroke-dasharray:3 3}
+.il .pika{fill:var(--warm);stroke:var(--surface);stroke-width:2}.il .t-izh{fill:var(--warm)}
+.il .rocaj{cursor:ew-resize;touch-action:pan-y}.il .rocaj .cilj{fill:transparent}.il .rocaj .gumb{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.il .rocaj .pusc{stroke:var(--accent-text);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.il .rocaj:focus-visible{outline:none}.il .rocaj:focus-visible .gumb{stroke:var(--text);stroke-width:3}

@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="korak">
+<section class="skica" aria-label="Skica: S katerim naklonom čez korak?">
+<div class="glava"><b class="ime">S katerim naklonom čez korak?</b><p>Hlapi se redčijo po enačbi <i>y</i>′ = −0,5<i>y</i>, začnemo pri 8, korak je 1 h. Kratke črtice kažejo naklon v posameznih točkah. <b>Napovej:</b> kje bo prava koncentracija po eni uri? <span class="navod">Tja povleci oranžni ročaj, nato pokaži pravo rešitev.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 330" role="img"></svg></div>
+<div class="upr"><button type="button" class="gl" data-prava>Pokaži pravo rešitev</button></div>
+<div class="upr" role="group" aria-label="Naklon izbere metoda"><button type="button" data-k="euler" aria-pressed="true">Euler</button><button type="button" data-k="heun" aria-pressed="false">Heun</button><button type="button" data-k="rk4" aria-pressed="false">RK4</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Naklon koraka</span><b data-m="k"></b></div><div><span>Približek <i>y</i><sub>1</sub></span><b data-m="y"></b></div><div class="navod"><span>Napaka</span><b data-m="e"></b></div></div>
+<p class="opazi"><b>Opazi:</b> vse tri metode naredijo isto, eno ravno črto čez korak. Razlikujejo se le po tem, kje naklon izmerijo in kako ga povprečijo.<small>Debela oranžna črta: izbrani korak. Zelene daljice <i>k</i>: nakloni, ki jih metoda izmeri. Polna modra krivulja: prava rešitev.</small></p>
+</section>
+</template>

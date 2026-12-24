@@ -27,3 +27,7 @@ stanje: osnutek
   - neznačilno ne pomeni enako
 - Velikost učinka
   - $\eta^2 = \mathrm{SS}_B / \mathrm{SS}_T$
+- Razširitvi
+  - Kruskal–Wallis: rangi namesto meritev
+  - dvosmerna ANOVA: dva faktorja in interakcija
+  - interakcijo preberemo prvo
