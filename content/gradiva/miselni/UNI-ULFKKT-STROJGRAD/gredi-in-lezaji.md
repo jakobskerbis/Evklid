@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Gred in os
+  - gred prenaša navor $T$ in moment $M$
+  - os nosi samo upogib
+- Sestavljena napetost
+  - $\sigma = \dfrac{32M}{\pi d^3}$, $\tau = \dfrac{16T}{\pi d^3}$
+  - $\sigma_\mathrm{p} = \sqrt{\sigma^2 + 3\tau^2}$
+  - pazi: $\sigma + \tau$ ne velja
+- Utrujanje
+  - vrteča se gred: upogib je izmeničen
+  - zareze znižajo dopustno napetost
+  - stalni navor: $\alpha_0 \approx 0{,}7$
+- Premer gredi
+  - $M_\mathrm{p} = \sqrt{M^2 + 0{,}75(\alpha_0T)^2}$
+  - $d \ge \sqrt[3]{\dfrac{32M_\mathrm{p}}{\pi\sigma_\mathrm{dop}}}$
+- Togost gredi
+  - poves zmanjša večji premer, ne močnejše jeklo
+  - izogni se kritični hitrosti $\omega_\mathrm{kr} = \sqrt{c/m}$
+- Vrste ležajev
+  - kotalni: kroglični, valjčni, aksialni
+  - drsni: $\bar p = \dfrac{F_\mathrm{r}}{d\,b}$
+  - en fiksni, en prosti ležaj
+- Doba ležaja
+  - $L_{10} = \left(\dfrac{C}{P}\right)^p$, preživi $90\,\%$ ležajev
+  - $p = 3$ kroglični, $10/3$ valjčni
+  - $L_{10\mathrm{h}} = \dfrac{10^6L_{10}}{60n}$

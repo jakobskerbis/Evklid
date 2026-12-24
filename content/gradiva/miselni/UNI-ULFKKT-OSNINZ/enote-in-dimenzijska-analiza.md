@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Pretvarjanje enot
+  - množimo z ulomki, enakimi 1
+  - pazi: $1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$
+  - $T/\mathrm{K} = t/{}^\circ\mathrm{C} + 273{,}15$
+- Dimenzije
+  - $\mathrm{M}$, $\mathrm{L}$, $\mathrm{T}$, $\Theta$, $\mathrm{N}$
+  - vsi členi vsote imajo isto dimenzijo
+  - argument $\exp$, $\ln$, $\sin$ je brez dimenzije
+- Brezdimenzijska števila
+  - $\mathrm{Re} = \dfrac{\rho v l}{\eta}$ (vztrajnost proti viskoznosti)
+  - $\mathrm{Fr} = \dfrac{v}{\sqrt{gl}}$ (vztrajnost proti teži)
+  - vrednost ni odvisna od enot
+- Buckinghamov izrek
+  - $k$ količin, rang $r$: $k - r$ produktov
+  - pazi: rang ni vedno število dimenzij
+- Iskanje produktov
+  - izberi $r$ neodvisnih količin
+  - eksponenti vseh dimenzij so 0
+  - mešalo: $\mathrm{Po} = \dfrac{P}{\rho n^3 d^5}$
+- Meje analize
+  - funkcijo in konstanto dajo meritve ali teorija
+  - izpuščene količine izrek ne odkrije
+- Modelna podobnost
+  - enaka geometrija in enaki neodvisni produkti
+  - prosta gladina: $v_\mathrm{i} = v_\mathrm{m}\sqrt{s}$
+  - $\mathrm{Re}$ in $\mathrm{Fr}$ hkrati navadno ne gre

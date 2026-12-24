@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Sinus skozi sistem
+  - $s = j\omega$ v prenosni funkciji
+  - amplituda $|G(j\omega)|$, faza $\arg G(j\omega)$
+  - velja za stabilen sistem
+- Bodejev diagram
+  - $20\log|G|$ in faza nad $\log\omega$
+  - grafi členov se seštejejo
+- Člen prvega reda
+  - lom pri $\omega = \frac1\tau$: $-3$ dB, $-45^\circ$
+  - nato $-20$ dB na dekado
+- Pasovna širina
+  - do padca za $3$ dB
+  - prvi red: $t_r f_B \approx 0{,}35$
+- Resonanca
+  - vrh samo pri $\zeta < \frac{1}{\sqrt2}$
+  - $\omega_r = \omega_n\sqrt{1 - 2\zeta^2}$
+- Nyquistov diagram
+  - pot točke $G(j\omega)$ v kompleksni ravnini
+  - prvi red: spodnja polkrožnica
+- Stabilnost zaprte zanke
+  - $Z = N + P$, stabilna pri $Z = 0$
+  - napaka: pozabljeni nestabilni poli $P$
+- Rezervi
+  - fazna pri $|L| = 1$
+  - ojačevalna pri fazi $-180^\circ$

@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Vpliv temperature
+  - faktor na $10\,\mathrm{K}$ ni stalen
+  - $\ln k$ proti $1/T$ je premica
+- Arrheniusova enačba
+  - $k = A\,e^{-E_\mathrm{a}/(RT)}$
+  - $A$ ima enoto konstante $k$
+  - napaka: stopinje Celzija ali kilojouli v eksponentu
+- Dve temperaturi
+  - $\ln\frac{k_2}{k_1} = -\frac{E_\mathrm{a}}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$
+  - pogoj: stalna $E_\mathrm{a}$, isti mehanizem
+  - primer: rok uporabnosti zdravila
+- Aktivacijska energija
+  - višina praga do prehodnega stanja
+  - $E_\mathrm{a} = RT^2\,\frac{\mathrm{d}\ln k}{\mathrm{d}T}$
+  - $E_\mathrm{a} - E_\mathrm{a}' = \Delta_\mathrm{r}H^\circ$
+- Katalizator
+  - druga pot z nižjim pragom
+  - $K$ in $\Delta_\mathrm{r}H^\circ$ ostaneta enaka
+- Teorija trkov
+  - število trkov, zadostna energija, prava lega
+  - $k = P\,N_\mathrm{A}\,\sigma\,\bar u\,e^{-E_\mathrm{c}/(RT)}$
+  - $E_\mathrm{a} = E_\mathrm{c} + \frac12 RT$
+- Zakaj hitreje
+  - trkov je na $10\,\mathrm{K}$ le $1{,}7\,\%$ več
+  - močno naraste delež dovolj močnih trkov

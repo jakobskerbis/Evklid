@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Vrtilno magnetno polje
+  - tri navitja in tokovi, zamaknjeni za $120^\circ$
+  - $n_s = f/p$
+  - zamenjava dveh faz obrne smer
+- Slip
+  - $s = (n_s - n)/n_s$
+  - frekvenca v rotorju $f_2 = sf$
+  - napaka: deljenje z $n$ namesto z $n_s$
+- Delitev moči
+  - toplota v rotorju $P_{\mathrm{Cu2}} = sP_\delta$
+  - mehanska moč $(1 - s)P_\delta$
+- Navorna karakteristika
+  - $s_{om} = R_2'/X$
+  - $M_{om}$ raste z $U^2$, neodvisen od $R_2'$
+  - Klossova enačba poveže navor in slip
+- Trije režimi
+  - motor pri $0 < s < 1$
+  - generator pri $s < 0$
+  - zavora pri $s > 1$
+- Zagon
+  - zvezda–trikot da tretjino navora
+  - rotorski upori povečajo zagonski navor
+  - frekvenčni pretvornik spreminja $n_s$

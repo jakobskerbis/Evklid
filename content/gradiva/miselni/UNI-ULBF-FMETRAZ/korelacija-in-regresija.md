@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Razsevni diagram
+  - vsaka enota je ena točka
+  - predznak $S_{xy}$ pove smer povezanosti
+- Pearsonov koeficient
+  - $r = S_{xy} / \sqrt{S_{xx} S_{yy}}$, brez enote
+  - meri linearno povezanost
+  - napaka: $r = 0$ ne pomeni brez zveze
+- Spearmanov koeficient
+  - Pearsonov koeficient iz rangov
+  - za stopnje, osamelce in monotone zveze
+- Regresijska premica
+  - $b = S_{xy} / S_{xx}$, $a = \bar y - b\bar x$
+  - najmanjša vsota kvadratov ostankov
+- Analiza variance
+  - $S_{yy} = \mathrm{SSR} + \mathrm{SSE}$
+  - $R^2 = \mathrm{SSR} / S_{yy} = r^2$
+  - $F$ ima $1$ in $n - 2$ prostostnih stopenj
+- Ostanki
+  - lok pomeni ukrivljeno zvezo
+  - lijak pomeni neenako varianco
+- Nelinearni modeli
+  - linearizacija z logaritmom
+  - neposredno prilagajanje po korakih
+- Interpretacija
+  - naklon povemo z enoto
+  - povezanost ni vzročnost
+  - ekstrapolaciji ne zaupamo

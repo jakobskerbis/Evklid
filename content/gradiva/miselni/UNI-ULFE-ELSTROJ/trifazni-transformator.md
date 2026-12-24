@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Tristebrno jedro
+  - vsota treh pretokov je nič
+  - enak pretok v stebrih gre skozi zrak
+- Vezave navitij
+  - Y: napetost navitja $\frac{U_L}{\sqrt3}$
+  - D: tok navitja $\frac{I_L}{\sqrt3}$
+  - z: polovici na različnih stebrih
+- Prestava
+  - razmerje medfaznih napetosti
+  - Dy: $\frac{N_1}{\sqrt3\,N_2}$
+- Urni indeks
+  - zaostajanje nizke strani, deljeno s $30^\circ$
+  - Yy, Dd sod; Dy, Yd lih
+- Vezave v omrežju
+  - Dyn5 pri $20/0{,}4$ kV
+  - Yyn slabo prenese nesimetrijo
+- Kratkostična napetost
+  - $Z_k = u_k\frac{U_n^2}{S_n}$
+  - $I_k = \frac{I_n}{u_k}$
+- Pogoji paralelnega obratovanja
+  - enak indeks in enaki napetosti
+  - podobne $u_k$, moči do $3 : 1$
+- Delitev obremenitve
+  - sorazmerno s $\frac{S_n}{u_k}$
+  - prvi je poln tisti z najmanjšo $u_k$

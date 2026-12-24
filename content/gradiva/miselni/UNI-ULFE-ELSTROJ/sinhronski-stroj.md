@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Rotor z lastnim poljem
+  - vzbujalni tok ali trajni magneti
+  - vrti se natanko z $n_s = f/p$
+- Inducirana napetost
+  - $E \approx 4{,}44\,f N k_n\Phi$
+  - nastavimo jo z vzbujalnim tokom
+- Kazalčni diagram
+  - generator $\underline E = \underline U + jX_s\underline I$
+  - motor $\underline U = \underline E + jX_s\underline I$
+  - pri motorju $\underline E$ zaostaja
+- Moč in kot
+  - $P = \frac{3EU}{X_s}\sin\delta$
+  - meja stabilnosti $\delta = 90^\circ$
+- Togo omrežje
+  - navor določa delovno moč
+  - vzbujanje določa jalovo moč
+  - napaka: »več vzbujanja, več $P$«
+- Vzbujenost
+  - nadvzbujen oddaja jalovo moč
+  - podvzbujen jo porablja
+- Priklop in zagon
+  - ujemanje faz, napetosti, frekvence, fazne lege
+  - motor steče s kletko ali pretvornikom

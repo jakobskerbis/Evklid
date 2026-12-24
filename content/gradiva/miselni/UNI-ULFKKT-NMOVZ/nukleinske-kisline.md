@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Nukleotid
+  - baza, sladkor, fosfat
+  - vez $3'$–$5'$, zapis od $5'$ proti $3'$
+- DNA in RNA
+  - RNA ima $2'$-OH, zato jo lug razgradi
+  - RNA ima U namesto T
+  - mRNA, tRNA, rRNA
+- Dvojna vijačnica
+  - A–T dve vezi, G–C tri
+  - antiparalelni verigi, $0{,}34\,\mathrm{nm}$ na par
+  - napaka: komplementarna veriga brez obrnjene smeri
+- Chargaffovo pravilo
+  - $x_A = x_T$, $x_G = x_C$
+  - velja le za dvoverižno DNA
+- Tališče
+  - več GC in več soli: višji $T_m$
+  - absorbanca pri $260\,\mathrm{nm}$ naraste
+- Semikonzervativno podvajanje
+  - vsaka molekula: ena stara, ena nova veriga
+  - srednje težkih je $h = \frac{2}{2^n}$
+- Replikacijske vilice
+  - polimeraza le $5' \to 3'$, potrebuje $3'$-OH
+  - vodilna neprekinjeno, zaostajajoča v fragmentih
+  - ligaza poveže Okazakijeve fragmente
+- Čas in natančnost
+  - $t = \frac{L}{2v}$ za eno začetno mesto
+  - napaka približno ena na $10^{10}$

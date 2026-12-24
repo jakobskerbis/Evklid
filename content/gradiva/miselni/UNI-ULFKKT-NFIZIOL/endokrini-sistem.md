@@ -1,0 +1,32 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Hormon in receptor
+  - deluje le na tarčne celice
+  - vodotopni hitro, prek membrane
+  - lipofilni počasi, prek prepisa genov
+- Koncentracija v krvi
+  - $c_{ss} = \frac{S}{kV}$
+  - T₄ razpolovni čas $7$ dni, inzulin $5$ minut
+- Hipotalamus in hipofiza
+  - nevrohipofiza sprošča ADH in oksitocin
+  - adenohipofiza izdeluje TSH, ACTH, LH, FSH
+  - dopamin zavira prolaktin
+- Povratna zanka
+  - preostali odmik $e = \frac{D}{1+G}$
+  - nizek T₄ in visok TSH: okvara ščitnice
+  - napaka: »visok TSH, preveč dela«
+- Nadledvična žleza
+  - skorja: aldosteron, kortizol, androgeni
+  - sredica: adrenalin
+- Rastni hormon
+  - deluje tudi prek IGF-1
+  - presežek: gigantizem ali akromegalija
+- Inzulin in glukoza
+  - ATP zapre kalijeve kanale, vstopi kalcij
+  - GLUT4 v mišici in maščevju
+  - nasprotniki: glukagon, adrenalin, kortizol
+- Kalcij
+  - PTH: kalcij gor, fosfat dol
+  - kalcitriol: absorpcija v črevesu

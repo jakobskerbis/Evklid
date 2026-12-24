@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Kovarianca
+  - $\mathrm{Cov}(X, Y) = E(XY) - E(X)E(Y)$
+  - predznak pove smer skupnega odklanjanja
+  - $V(X + Y) = V(X) + V(Y) + 2\,\mathrm{Cov}(X, Y)$
+- Koeficient korelacije
+  - $\rho = \mathrm{Cov}(X, Y) / (\sigma_X \sigma_Y)$
+  - brez enote, med $-1$ in $1$
+- Nekorelirani ali neodvisni
+  - neodvisnost da $\rho = 0$
+  - obrat ne velja: $Y = X^2$
+- Regresijska premica
+  - $b = s_{xy} / s_x^2$, naklon ima enoto
+  - poteka skozi $(\bar x, \bar y)$
+- Determinacija
+  - $r^2$ je pojasnjeni delež razpršenosti
+  - $r = 0{,}7$ pojasni $49\,\%$
+- Dve regresiji
+  - produkt naklonov je $r^2$
+  - napaka: premico kar obrnemo
+- Zanesljivost
+  - standardna napaka naklona $s / \sqrt{S_{xx}}$
+  - napovedni interval je najožji pri $\bar x$

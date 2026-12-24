@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Delec in val
+  - posamezen elektron zadene v eni točki
+  - mnogo elektronov nariše proge
+  - $\lambda = \frac{h}{p}$
+- Valovna funkcija
+  - $|\Psi|^2$ je gostota verjetnosti, enota $\mathrm{m^{-1}}$
+  - normiranje: $\int|\Psi|^2\,\mathrm{d}x = 1$
+  - napaka: gostota ni verjetnost
+- Schrödingerjeva enačba
+  - $-\frac{\hbar^2}{2m}\psi'' + V\psi = E\psi$
+  - stacionarno stanje: gostota neodvisna od časa
+- Neskončna jama
+  - $\psi(0) = \psi(L) = 0$, celo število polvalov
+  - $E_n = \frac{n^2h^2}{8mL^2}$, $n = 1, 2, 3, \dots$
+  - $E_1 > 0$: delec ne more mirovati
+- Superpozicija
+  - $\psi = \sum_n c_n\psi_n$
+  - verjetnost za $E_n$ je $|c_n|^2$
+- Načelo nedoločenosti
+  - $\sigma_x\,\sigma_p \ge \frac{\hbar}{2}$
+  - lastnost stanja, ne naprave
+  - enačaj le pri Gaussovi obliki
+- Kvantne jame
+  - debelina plasti določa valovno dolžino
+  - tanjša plast: večje razlike energij
