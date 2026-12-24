@@ -63,9 +63,19 @@ test("AUDIT-302: razpon pri zelo majhnih vrednostih ([1,9; 2,1]·10⁻¹² F)", 
   // pri e = 0 ostane majhna absolutna meja
   assert.equal(sodba({ value: 0 }, "0"), "correct");
   assert.equal(sodba({ value: 0 }, "0,0000000000001"), "correct");
-  // šum v plavajoči vejici pri rezultatu 0 (0,1 + 0,2 − 0,3, cos(π/2)): 0 ostane pravilno
-  assert.equal(sodba({ value: 0.1 + 0.2 - 0.3 }, "0"), "correct");
-  assert.equal(sodba({ value: Math.cos(Math.PI / 2) }, "0"), "correct");
+  // osnovni naboj: 0 C in 5·10⁻¹⁹ C nista 1,6·10⁻¹⁹ C
+  assert.equal(
+    sodba({ value: 1.602e-19, unit: "C" }, "0 C").split(":")[0],
+    "wrong",
+  );
+  assert.equal(
+    sodba({ value: 1.602e-19, unit: "C" }, "5·10^-19 C").split(":")[0],
+    "wrong",
+  );
+  assert.equal(
+    sodba({ value: 1.602e-19, unit: "C" }, "1,602·10^-19 C"),
+    "correct",
+  );
 });
 
 test("AUDIT-302: pri zelo majhnih vrednostih ni lažnih namigov (predznak, 2-krat, 10-krat)", () => {
@@ -88,6 +98,9 @@ test("AUDIT-302: pretvorjena vrednost v razponu je pravilna (153,4 cm v [1,50; 1
   assert.equal(sodba(R, "1,53 m", { convert: true }), "correct");
   assert.equal(sodba(R, "1,55 m", { convert: true }).split(":")[0], "wrong");
   assert.equal(sodba(R, "149 cm", { convert: true }).split(":")[0], "wrong");
+  // pretvorjena vrednost se pred primerjavo z razponom zaokroži na zahtevane decimalke (154,4 cm → 1,54 m)
+  assert.equal(sodba(R, "154,4 cm", { convert: true }), "correct");
+  assert.equal(sodba(R, "154,6 cm", { convert: true }).split(":")[0], "wrong");
 });
 
 test("AUDIT-302: natančnejši rezultat v sporočilu pokaže pravo zaokroženje (0,2586496, ne 0,258650)", () => {
@@ -107,4 +120,11 @@ test("AUDIT-302: natančnejši rezultat v sporočilu pokaže pravo zaokroženje 
   );
   assert.equal(s.kind, "rounding");
   assert.match(s.message, /natančnejši rezultat 2,34567,/);
+  // pri d ≥ 6 je vidna vsaj ena števka več od zaokroženega rezultata
+  const t = checkAnswer(
+    { type: "number", value: 0.123456785, decimals: 8 },
+    "0,1234568",
+    { math: MATH },
+  );
+  assert.match(t.message, /natančnejši rezultat 0,123456785/);
 });

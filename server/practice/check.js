@@ -234,10 +234,10 @@ function inInterval(ans, v) {
   return v >= iv[0] - eps && v <= iv[1] + eps;
 }
 
-// Dovoljeno odstopanje od točnega rezultata e: privzeto relativno 10⁻⁹, da 0 F ni enako 2·10⁻¹² F; pri e = 0 ali šumu
-// |e| < 10⁻¹⁵ (0,1 + 0,2 − 0,3) absolutno 10⁻⁹;
+// Dovoljeno odstopanje od točnega rezultata e: privzeto relativno 10⁻⁹, da 0 F ni enako 2·10⁻¹² F in 0 C ni enako
+// 1,6·10⁻¹⁹ C; pri e = 0 absolutno 10⁻⁹ (rezultat s šumom, npr. 0,1 + 0,2 − 0,3, naj generator počisti);
 // avtorjeva ans.tolerance ostane kot prej (relativno nad 1, absolutno pod 1) (AUDIT-302)
-const dopusti = (ans, e) => (ans.tolerance ?? 1e-9) * (ans.tolerance == null && Math.abs(e) >= 1e-15 ? Math.abs(e) : Math.max(1, Math.abs(e)));
+const dopusti = (ans, e) => (ans.tolerance ?? 1e-9) * (ans.tolerance == null && e !== 0 ? Math.abs(e) : Math.max(1, Math.abs(e)));
 
 // Zaokroženi na d decimalk sta enaki (razlika je 0 ali vsaj 10⁻ᵈ); meja 10⁻⁹ je pri d ≥ 7 manjša, sicer je bilo pri
 // d = 13 enako 10⁻¹⁰ F in 2·10⁻¹² F (AUDIT-302)
@@ -392,7 +392,7 @@ function checkConverted(ans, q) {
     d === undefined || d === null
       ? exacts.some((e) => Math.abs(q.value - e) <= Math.max(dopusti(ans, e), 1e-9 * Math.abs(e)))
       : exacts.some((e) => istoZaokrozeno(q.value, e, d));
-  if (ok || inInterval(ans, q.value)) return { kind: "correct" }; // 153,4 cm v razponu [1,50; 1,54] m (AUDIT-302)
+  if (ok || inInterval(ans, d === undefined || d === null ? q.value : roundHalfUp(q.value, d))) return { kind: "correct" }; // 153,4 cm v razponu [1,50; 1,54] m (AUDIT-302)
   return checkParsed({ ...ans, unitAlternatives: [] }, q);
 }
 
@@ -557,7 +557,7 @@ function checkParsed(ans, p, opts = {}) {
 // Koliko decimalk pokazati v »natančnejšem rezultatu«: vsaj d + 3 (največ 6), a toliko, da se iz zapisa vidi pravo
 // zaokroženje (0,2586496 ne kot 0,258650, iz katerega bi bralec zaokrožil na 0,2587; AUDIT-302).
 function vidno(e, d, right) {
-  let k = Math.min(d + 3, 6);
+  let k = Math.max(Math.min(d + 3, 6), d + 1);
   while (k < 12 && Math.abs(roundHalfUp(roundHalfUp(e, k), d) - right) > 1e-12) k++;
   return k;
 }
