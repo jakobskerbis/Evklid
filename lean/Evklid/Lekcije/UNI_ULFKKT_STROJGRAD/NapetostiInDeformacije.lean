@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STROJGRAD/napetosti-in-deformacije.md
-sha256: 8e0ca6aaea31022e558056f76bd85709df642512e899baf925bdfcd7779bd7f1
+sha256: eb015e4acfb1ed8acad4241af672ab9100feb3ef92254bb26fd97bc08c7dfe1f
 Model: sile so v N, dolžine v mm, napetosti in moduli v MPa = N/mm² (skladne enote; pretvorbe so v `mm`, `MPa`, `GPa`), kjer je drugače, je povedano.
 Palica (`Palica`) je prizmatična, obremenjena v težišču in v linearnem področju: ravnovesje sile z enakomerno napetostjo, raztezek ΔL = εL₀ in Hookov zakon
 σ = Eε (predpostavka modela). Iz tega so izpeljani napetost, deformacija in podaljšek; pri spremenljivi sili in prerezu (`Osna`) je podaljšek integral odvoda premika.
@@ -662,11 +662,11 @@ theorem stegnenica_napetost {σ ε dL : ℝ} (h : Palica (-2500) 370 400 17000 �
 
 example := stegnenica_napetost (zg (by norm_num))
 
-/-- Deformacija in skrček (z zaokroženimi vmesnimi in natančnimi vrednostmi); tlačna trdnost kosti 190 MPa.
+/-- Deformacija (iz nezaokrožene napetosti) in skrček (z zaokroženo in natančno deformacijo); tlačna trdnost kosti 190 MPa.
 trditev: UNI-ULFKKT-STROJGRAD/napetosti-in-deformacije#stegnenica-skrcek
-besedilo: »$\varepsilon = -6{,}76/17\,000 \approx -3{,}98 \cdot 10^{-4}$, $\Delta L \approx -3{,}98 \cdot 10^{-4} \cdot 400\,\mathrm{mm} \approx -0{,}16\,\mathrm{mm}$. Napetost je okoli $28$-krat manjša od tlačne trdnosti« -/
-theorem stegnenica_skrcek {σ ε dL : ℝ} (h : Palica (-2500) 370 400 17000 σ ε dL) : |(-6.76 : ℝ) / 17000 * 10 ^ 4 - (-3.98)| < 0.005 ∧ |ε * 10 ^ 4 - (-3.98)| < 0.006 ∧
-    |(-3.98 : ℝ) / 10 ^ 4 * 400 - (-0.16)| < 0.005 ∧ |dL - (-0.16)| < 0.005 ∧ |190 / |σ| - 28| < 0.5 := by
+besedilo: »$\varepsilon = -2500/(370 \cdot 17\,000) \approx -3{,}97 \cdot 10^{-4}$, $\Delta L \approx -3{,}97 \cdot 10^{-4} \cdot 400\,\mathrm{mm} \approx -0{,}16\,\mathrm{mm}$. Napetost je okoli $28$-krat manjša od tlačne trdnosti« -/
+theorem stegnenica_skrcek {σ ε dL : ℝ} (h : Palica (-2500) 370 400 17000 σ ε dL) : ε = -2500 / (370 * 17000) ∧ |ε * 10 ^ 4 - (-3.97)| < 0.005 ∧
+    |(-3.97 : ℝ) / 10 ^ 4 * 400 - (-0.16)| < 0.005 ∧ |dL - (-0.16)| < 0.005 ∧ |190 / |σ| - 28| < 0.5 := by
   obtain ⟨rfl, rfl, rfl⟩ := (pal (by norm_num)).1 h
   rw [show |(-2500 : ℝ) / 370| = 2500 / 370 by rw [abs_div, abs_neg]; norm_num]
   norm_num [abs_lt]

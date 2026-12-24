@@ -7,7 +7,7 @@ indikatorjem poljubne notranje upornosti R_G med srednjima točkama), `MostC` (i
 upornost je U/I, relativna napaka (R_m − R_x)/R_x. Tuljava: na navitju u = R·i + L·di/dt; njena kompleksna impedanca je R + j·2πfL, Z je absolutna vrednost, pri enosmernem toku je
 f = 0. Negotovost: koren vsote kvadratov prispevkov (odvod po količini krat njena negotovost, nekorelirani viri). »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: zakoni sami (predpostavke); kako občutljiv je indikator in kako natančno nastavimo ravnovesje; lastnosti Pt100 (0,385 Ω na stopinjo je podatek); razred točnosti
-instrumentov, štirižična vezava in Thomsonov most; zgodbe, slike, besedila nalog (podatki so v predpostavkah izrekov), navodila in opozorila.
+instrumentov, primerjava točnosti mostu in U-I metode, štirižična vezava in Thomsonov most; zgodbe, slike, besedila nalog (podatki so v predpostavkah izrekov), navodila in opozorila.
 -/
 module
 
@@ -785,7 +785,7 @@ example := izpit_maxwell (Rx := 50) (Lx := 0.1175) (R₂ := 1000) (R₃ := 250) 
 theorem kor_del {s q : ℝ} (hq : 0 < q) : √s / q = √(s / q ^ 2) := by rw [Real.sqrt_div' _ (by positivity), Real.sqrt_sq hq.le]
 /-- Relativna negotovost produkta in količnika: iz odvodov c po posameznih upornostih in standardnih negotovosti u.
 trditev: UNI-ULFE-MERITVE/merjenje-upornosti-in-impedance#negotovost-mostu
-besedilo: »Iz $R_x = R_2 R_3 / R_4$ in pravil za produkt in količnik se relativne negotovosti seštevajo kvadratno (pri nekoreliranih virih): $u_r(R_x) = \sqrt{u_r^2(R_2) + u_r^2(R_3) + u_r^2(R_4)}$. Pri upornikih s toleranco $0{,}01\,\%$ je most zato veliko točnejši od U-I metode z instrumenti razreda $0{,}5$. Dodati moraš še negotovost zaradi končne občutljivosti indikatorja.« -/
+besedilo: »Iz $R_x = R_2 R_3 / R_4$ in pravil za produkt in količnik se relativne negotovosti seštevajo kvadratno (pri nekoreliranih virih): $u_r(R_x) = \sqrt{u_r^2(R_2) + u_r^2(R_3) + u_r^2(R_4)}$.« -/
 theorem negotovost {R₂ R₃ R₄ c₂ c₃ c₄ u₂ u₃ u₄ : ℝ} (h2 : 0 < R₂) (h3 : 0 < R₃) (h4 : 0 < R₄) (d2 : HasDerivAt (fun x => x * R₃ / R₄) c₂ R₂) (d3 : HasDerivAt (fun x => R₂ * x / R₄) c₃ R₃)
     (d4 : HasDerivAt (fun x => R₂ * R₃ / x) c₄ R₄) : √((c₂ * u₂) ^ 2 + (c₃ * u₃) ^ 2 + (c₄ * u₄) ^ 2) / (R₂ * R₃ / R₄) = √((u₂ / R₂) ^ 2 + (u₃ / R₃) ^ 2 + (u₄ / R₄) ^ 2) := by
   have e2 : c₂ = R₃ / R₄ := d2.unique ((((hasDerivAt_id R₂).mul_const R₃).div_const R₄).congr_deriv (by ring))

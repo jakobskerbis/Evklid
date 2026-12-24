@@ -604,29 +604,34 @@ theorem dovoljen_preprecen (x : ℝ) : 200000 * (x / 450) = 100 ↔ x = 100 / 20
     rw [this]; norm_num
   · rintro ⟨-, rfl⟩; norm_num
 
-/-- Pri 220 °C (in reži, ki se še zapre, δ ≤ 1,08 mm) je |σ| ≤ 100 MPa natanko pri δ ≥ 0,855 mm.
+/-- Pri 220 °C je |σ| ≤ 100 MPa natanko pri δ ≥ 0,855 mm.
 trditev: UNI-ULFKKT-STROJGRAD/osna-obremenitev#najmanjsa-reza
 besedilo: »Ostanek mora pobrati reža: $\delta_\mathrm{min} = 1{,}08\,\mathrm{mm} - 0{,}225\,\mathrm{mm} = 0{,}855\,\mathrm{mm}$.« -/
-theorem najmanjsa_reza {F A σ ε dL δ : ℝ} (hA : 0 < A) (hδ : δ ≤ 1.08) (h : Reza F A 450 200000 (12 / 10 ^ 6) (220 - 20) σ ε dL δ) :
+theorem najmanjsa_reza {F A σ ε dL δ : ℝ} (hA : 0 < A) (h : Reza F A 450 200000 (12 / 10 ^ 6) (220 - 20) σ ε dL δ) :
     (|σ| ≤ 100 ↔ 1.08 - 0.225 ≤ δ) ∧ (1.08 : ℝ) - 0.225 = 0.855 := by
-  rw [((reza hA (by norm_num) (by norm_num) h).2 (by norm_num at hδ ⊢; linarith)).1]
   refine ⟨?_, by norm_num⟩
+  have r := reza hA (by norm_num) (by norm_num) h
+  rcases le_or_gt δ 1.08 with hδ | hδ
+  swap
+  · rw [(r.1 (by norm_num at hδ ⊢; linarith)).1]; norm_num at hδ ⊢; linarith
+  rw [(r.2 (by norm_num at hδ ⊢; linarith)).1]
   rw [show -200000 * ((12 / 10 ^ 6 * (220 - 20) * 450 - δ) / 450) = -(200000 / 450 * (1.08 - δ)) by ring, abs_neg, abs_of_nonneg (mul_nonneg (by norm_num) (by linarith))]
   constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
 
-example := najmanjsa_reza (by norm_num) (by norm_num) resetka_zg
+example := najmanjsa_reza (by norm_num) resetka_zg
 
-/-- Dotik, napetost pri 220 °C z režo 0,6 mm (blizu meje tečenja 235 MPa, razlika pod 10 %) in reža 0,86 mm, pri kateri je napetost pod 100 MPa.
+/-- Dotik, napetost pri 220 °C z režo 0,6 mm (blizu meje tečenja 235 MPa, razlika pod 10 %) in najmanjša reža za 100 MPa: pogoj velja natanko od 0,855 mm naprej, zaokroženo navzgor 0,86 mm.
 trditev: UNI-ULFKKT-STROJGRAD/osna-obremenitev#odgovor-resetka
 besedilo: »rešetka se sten dotakne pri okoli $131\,^\circ\mathrm{C}$; pri $220\,^\circ\mathrm{C}$ bi bila stisnjena z okoli $213\,\mathrm{MPa}$, blizu meje tečenja navadnega jekla. Za največ $100\,\mathrm{MPa}$ bi potrebovali režo vsaj $0{,}86\,\mathrm{mm}$« -/
-theorem odgovor_resetka {F A σ ε dL F' σ' ε' dL' : ℝ} (hA : 0 < A) (h : Reza F A 450 200000 (12 / 10 ^ 6) (220 - 20) σ ε dL 0.6)
-    (h' : Reza F' A 450 200000 (12 / 10 ^ 6) (220 - 20) σ' ε' dL' 0.86) :
-    |(20 + 0.6 / (12 / 10 ^ 6 * 450) : ℝ) - 131| < 0.5 ∧ σ < 0 ∧ |(|σ|) - 213| < 0.5 ∧ 0.9 * 235 < |σ| ∧ |σ'| ≤ 100 := by
-  refine ⟨by norm_num [abs_lt], ?_⟩
-  rw [((reza hA (by norm_num) (by norm_num) h).2 (by norm_num)).1, ((reza hA (by norm_num) (by norm_num) h').2 (by norm_num)).1]
-  norm_num [abs_lt, abs_of_neg]
+theorem odgovor_resetka {F A σ ε dL : ℝ} (hA : 0 < A) (h : Reza F A 450 200000 (12 / 10 ^ 6) (220 - 20) σ ε dL 0.6) :
+    |(20 + 0.6 / (12 / 10 ^ 6 * 450) : ℝ) - 131| < 0.5 ∧ σ < 0 ∧ |(|σ|) - 213| < 0.5 ∧ 0.9 * 235 < |σ| ∧
+      (∀ F' s e l δ : ℝ, Reza F' A 450 200000 (12 / 10 ^ 6) (220 - 20) s e l δ → (|s| ≤ 100 ↔ 0.855 ≤ δ)) ∧ |(0.855 : ℝ) - 0.86| ≤ 0.005 ∧ (0.855 : ℝ) ≤ 0.86 := by
+  have n : ∀ F' s e l δ : ℝ, Reza F' A 450 200000 (12 / 10 ^ 6) (220 - 20) s e l δ → (|s| ≤ 100 ↔ 0.855 ≤ δ) := fun F' s e l δ k => by
+    have m := najmanjsa_reza hA k; rw [← m.2]; exact m.1
+  refine ⟨by norm_num [abs_lt], ?_, ?_, ?_, n, by norm_num [abs_le], by norm_num⟩ <;>
+    rw [((reza hA (by norm_num) (by norm_num) h).2 (by norm_num)).1] <;> norm_num [abs_lt, abs_of_neg]
 
-example := odgovor_resetka (by norm_num) resetka_zg (rzg (A := 10) (by norm_num) (by norm_num))
+example := (odgovor_resetka (by norm_num) resetka_zg).2.2.2.2.1 _ _ _ _ 0.86 (rzg (A := 10) (by norm_num) (by norm_num))
 
 /-! ## Primer 4: svetilka na žici (L = 2000 mm, d = 2 mm, ΔL = 0,5 mm) -/
 

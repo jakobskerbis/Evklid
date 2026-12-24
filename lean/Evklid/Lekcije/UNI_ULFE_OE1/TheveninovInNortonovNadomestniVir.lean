@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFE-OE1/theveninov-in-nortonov-nadomestni-vir.md
-sha256: 2175a7fa01223398a6eb964de926d4b864343ec565bb58077e9a2232ca3e2fb0
+sha256: 184e5bbd1b19667caa36e366110579a0f7ae5db98f78ac1ce7e060ec98a2a70b
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (kΩ, MΩ, mA, mW so faktorji potenc 10). Splošno linearno vezje
 so enačbe M·x = s + I·p za vse tokove in napetosti x (Kirchhoffova zakona, Ohmov zakon in linearno krmiljeni viri so vrstice matrike M,
 neodvisni viri so desna stran s, I je tok, ki ga breme vleče iz sponk), napetost sponk je U = q·x; predpostavka je, da ima vezje
@@ -213,16 +213,17 @@ besedilo: »$$U_\mathrm{Th} = R_\mathrm{Th} \cdot I_\mathrm{N}.$$« -/
 theorem uth_in {Uth R : ℝ} (hR : R ≠ 0) (In : ℝ) : (∀ I U, U = Uth - R * I ↔ In = U / R + I) ↔ Uth = R * In := norton_vir hR In
 example := uth_in (Uth := 6) (R := 2) two_ne_zero 3
 
-/-- Iz napetosti odprtih sponk in toka kratkega stika je R_Th = U_Th/I_N; vsaki dve količini določata tretjo.
+/-- Iz napetosti odprtih sponk in toka kratkega stika je R_Th = U_Th/I_N; vsaki dve količini določata tretjo (pri I_N ≠ 0 in R_Th ≠ 0;
+brez neodvisnih virov je U_Th = I_N = 0 in R_Th iz teh dveh meritev ni določen).
 trditev: UNI-ULFE-OE1/theveninov-in-nortonov-nadomestni-vir#dve-meritvi
-besedilo: »Zato zadostujeta katerikoli dve od treh meritev: napetost odprtih sponk, tok kratkega stika, upornost izklopljenega vezja. V laboratoriju $R_\mathrm{Th}$ pogosto dobimo kot $\frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ker virov iz naprave ne moremo »izklopiti«.« -/
+besedilo: »Kadar sta $U_\mathrm{Th}$ in $I_\mathrm{N}$ različna od nič, zadostujeta katerikoli dve od treh meritev: napetost odprtih sponk, tok kratkega stika, upornost izklopljenega vezja. V laboratoriju $R_\mathrm{Th}$ pogosto dobimo kot $\frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ker virov iz naprave ne moremo »izklopiti«.« -/
 theorem dve_meritvi {Uth R In U₀ : ℝ} (hI : In ≠ 0) (hR : R ≠ 0) (odprte : U₀ = Uth - R * 0) (kratki : 0 = Uth - R * In) : U₀ = Uth ∧ R = U₀ / In ∧ In = U₀ / R ∧ U₀ = R * In := by
   have a : U₀ = R * In := by linarith
   exact ⟨by linarith, by rw [a]; field_simp, by rw [a]; field_simp, a⟩
 example := dve_meritvi (Uth := 6) (R := 2) (In := 3) (U₀ := 6) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Obe poti do R_Th v splošnem linearnem vezju (krmiljeni viri so v M): iz U_Th in I_N ter s testnim virom U_t, ki pri izklopljenih neodvisnih virih
-požene v vezje tok I_t (= −I).
+požene v vezje tok I_t (= −I). Pogoja sta I_N ≠ 0 in I_t ≠ 0; brez neodvisnih virov je U_Th = I_N = 0 in R_Th da le pot s testnim virom.
 trditev: UNI-ULFE-OE1/theveninov-in-nortonov-nadomestni-vir#testni-vir
 besedilo: »Uporabimo eno od dveh poti: $R_\mathrm{Th} = \frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ali pa izklopimo le neodvisne vire, na sponke priključimo testni vir $U_\mathrm{t}$ in izračunamo tok $I_\mathrm{t}$, ki ga ta požene v vezje; tedaj je $R_\mathrm{Th} = \frac{U_\mathrm{t}}{I_\mathrm{t}}$.« -/
 theorem testni_vir {ι : Type} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ} (hM : M.det ≠ 0) (s p q : ι → ℝ) {Uth In Ut It R : ℝ} (hI : In ≠ 0) (ht : It ≠ 0)

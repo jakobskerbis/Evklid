@@ -7,7 +7,7 @@ Obremenitev `Obt` so sile s prijemališči, dvojice in porazdeljene obtežbe (in
 vsako točko. To je definicija enakega učinka na togo telo (fizikalno dejstvo, da je učinek res enak, je predpostavka modela). Kot sile α je arg oziroma arctan,
 »vrti« pomeni od nič različen moment. »≈« so meje na zapisana mesta, za točne vrednosti in, kjer lekcija računa z zaokroženimi, tudi zanje.
 Ni v Leanu: enote, pravilo desne roke, izrek, da togo telo pri ničelni rezultanti in momentu miruje (vrstici 24 in 35, dinamika), definicije brez posledice (konkurentne sile,
-vrstice 43, 45, 69, 89), zgodba o bicepsu, smer upogiba kolena, vrstica 295 (29/5,39 se zaokroži na 5,38, ne na 5,39), uporaba v stroki, analogije, risbi, besedila nalog, navodila.
+vrstice 43, 45, 69, 89), zgodba o bicepsu, smer upogiba kolena, uporaba v stroki, analogije, risbi, besedila nalog, navodila.
 -/
 module
 
@@ -1333,6 +1333,14 @@ theorem n3_presecisci (x y : ℝ) : (2 * x + 5 * 0 = 29 ↔ x = 14.5) ∧ (2 * 0
   refine ⟨?_, ?_, fun h1 h2 h3 h4 h => by linarith⟩ <;> constructor <;> intro h <;> linarith
 
 example := (n3_presecisci 1 1).2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Razdalja nosilke skozi (14,5; 0) v smeri (−5, 2) od O.
+trditev: UNI-ULFKKT-NVARGRAD/sile-in-momenti#n3-razdalja
+besedilo: »Razdalja nosilke od $O$: $d = M_{RO}/F_R = 29/\sqrt{29}\,\mathrm{m} \approx 5{,}39\,\mathrm{m}$.« -/
+theorem n3_razdalja (d : ℝ) (hd : Roc (14.5, 0) (-5, 2) d) : d = 29 / √29 ∧ |d - 5.39| < 0.005 := by
+  have e : d = 29 / √29 := by rw [(roc_iff (by simp)).1 hd, k29.1]; norm_num [mom]
+  exact ⟨e, by rw [e, Real.div_sqrt]; exact k29.2⟩
+example := n3_razdalja _ (roc (14.5, 0) (-5, 2) (by simp))
 
 /-- Odgovor.
 trditev: UNI-ULFKKT-NVARGRAD/sile-in-momenti#n3-odgovor

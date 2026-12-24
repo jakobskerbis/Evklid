@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STROJGRAD/uklon.md
-sha256: a25e0139994420d5207a99371152f8a24ade63838c0d73d4e7f877765adc7321
+sha256: 64a4ec13d38f6e4b34e2a557fbe95fc4cea38ef92e1c6cd897044c7638106cf8
 Model: sile v N, dolžine v mm, E in napetosti v MPa = N/mm². Upogibnica (`Upogibnica`): EI·w'' = M(x) na [0, L] za majhne odmike; moment M(x) je iz ravnovesja premaknjene palice pod
 osno silo F (`Lega`: členkasta −Fw, konzola F(δ − w), pri drugih podporah še neznane reakcije; pri prečki na sredini gre polovica njene sile v vsak členek). To in robni pogoji podpor so
 model (naravni zakon), vse drugo je izpeljano: `Krit` je NAJMANJŠA sila F > 0, pri kateri obstaja lega w ≠ 0, in izrek `beta_obstaja` jo za vse podpore izračuna kot π²EI/(βL)²
@@ -921,7 +921,7 @@ theorem primer3_sila (Fk : ℝ) : (Fk / 12000 = 3 ↔ Fk = 3 * 12000) ∧ (Fk / 
 /-- Za poljuben presek (I) členkaste palice L = 800 mm iz jekla: F_kr ≥ 36 000 N natanko pri I ≥ I_potr.
 trditev: UNI-ULFKKT-STROJGRAD/uklon#primer3-moment
 besedilo: »Eulerjevo formulo obrnemo na $I$: $I_{\text{potr}} = \dfrac{36\,000 \cdot 800^2}{\pi^2 \cdot 200\,000}\,\mathrm{mm^4} \approx 11\,672\,\mathrm{mm^4}$. Ta zahteva velja za oba preseka, ker sta $L_u$ in $E$ enaka.« -/
-theorem primer3_moment : |36000 * 800 ^ 2 / (π ^ 2 * 200000) - 11672| < 1 ∧ ∀ I F, 0 < I → Krit .clenka 200000 I 800 F → (36000 ≤ F ↔ 36000 * 800 ^ 2 / (π ^ 2 * 200000) ≤ I) := by
+theorem primer3_moment : |36000 * 800 ^ 2 / (π ^ 2 * 200000) - 11672| < 0.5 ∧ ∀ I F, 0 < I → Krit .clenka 200000 I 800 F → (36000 ≤ F ↔ 36000 * 800 ^ 2 / (π ^ 2 * 200000) ≤ I) := by
   have p := pi_kv; refine ⟨ulo rfl (by positivity) (by linarith) (by linarith), fun I F hI k => ?_⟩
   have := (primer3_obrazec (E := 200000) (L := 800) (F := 12000) (n := 3) (by norm_num)).1 I F hI k; norm_num at this ⊢; exact this
 example := primer3_moment.2 1 _ one_pos (krit _ (by norm_num))
@@ -950,7 +950,7 @@ example := primer3_polna.2.2.2 _ (krit _ (okh (by norm_num)))
 
 /-- Cev z d = 0,75 D: enak I kot polna palica natanko pri D⁴(1 − 0,75⁴) = d_p⁴; najmanjši D za F_kr ≥ 36 000 N; četrti koren iz 0,6836.
 trditev: UNI-ULFKKT-STROJGRAD/uklon#primer3-zunanji
-besedilo: »Cev potrebuje isti $I$: $D^4 (1 - 0{,}75^4) = d_p^4$. Ker je $1 - 0{,}75^4 \approx 0{,}6836$, je $D = d_p/\sqrt[4]{0{,}6836} \approx 22{,}08/0{,}9093\,\mathrm{mm} \approx 24{,}3\,\mathrm{mm}$ in $d \approx 18{,}2\,\mathrm{mm}$. Isti $I$ dobimo z malo večjim zunanjim premerom, ker je material daleč od osi.« -/
+besedilo: »Cev potrebuje isti $I$: $D^4 (1 - 0{,}75^4) = d_p^4$. Ker je $1 - 0{,}75^4 \approx 0{,}6836$, je $D = d_p/\sqrt[4]{0{,}6836} \approx 22{,}08/0{,}9093\,\mathrm{mm} \approx 24{,}3\,\mathrm{mm}$ (z nezaokroženimi vmesnimi vrednostmi $24{,}29\,\mathrm{mm}$) in $d \approx 18{,}2\,\mathrm{mm}$. Isti $I$ dobimo z malo večjim zunanjim premerom, ker je material daleč od osi.« -/
 theorem primer3_zunanji : (∀ D dp : ℝ, 0 < D → 0 < dp → (Iz (kolobar (0.75 * D) D) = Iz (kolobar 0 dp) ↔ D ^ 4 * (1 - 0.75 ^ 4) = dp ^ 4)) ∧ |1 - 0.75 ^ 4 - (0.6836 : ℝ)| < 0.00005 ∧
     (∀ x : ℝ, 0 < x → x ^ 4 = 0.6836 → |x - 0.9093| < 0.00005) ∧ |22.08 / 0.9093 - (24.3 : ℝ)| < 0.05 ∧
     ∃ D, |D - 24.3| < 0.05 ∧ |D - 24.29| < 0.005 ∧ |0.75 * D - 18.2| < 0.05 ∧ ∀ D' F, 0 < D' → Krit .clenka 200000 (Iz (kolobar (0.75 * D') D')) 800 F → (36000 ≤ F ↔ D ≤ D') := by

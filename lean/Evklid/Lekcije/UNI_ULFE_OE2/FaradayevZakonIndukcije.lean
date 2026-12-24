@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFE-OE2/faradayev-zakon-indukcije.md
-sha256: 71696fc6b808f182d22446733c0fd70fef0b1513e06826bbb46851002a8d2cf3
+sha256: c2f08db360075162be4094f0cc32392362d50f69c6a560461b68331d6f1e05ec
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (cm², ms, mV, mA, mN, mW so potence 10); vektorji so v ℝ³
 (`Fin 3 → ℝ`), `norma` je dolžina, `Kot a b α` kot med vektorjema. Naravni zakoni so predpostavke: indukcijski zakon za en ovoj, u = −Φ'
 (`Ovoj`), tuljava je zaporedje ovojev (`Tuljava`), Lorentzova sila q(v × B) (`silaN`), sila na vodnik F = NibB, Ohmov zakon i = u/R, polje
@@ -336,6 +336,7 @@ example := presluh one_pos two_pos (raste 3 1) (presluh_je 2 3 1 1 one_pos two_p
 /-! ## Primer 1 -/
 
 /-- Primer 1, obrazca: pri polju, ki v času d enakomerno naraste z B₁ na B₂ pod stalnim kotom, je velikost napetosti ΔΨ/Δt.
+Projekcija B·n = B cos α je predpostavka (za polje in normalo s kotom α jo izpelje `homogeno_polje`).
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#obrazci-1
 besedilo: »$\Psi = N B A \cos\alpha$, $\lvert u_i \rvert = \dfrac{\Delta \Psi}{\Delta t}$ (pri enakomerni spremembi)« -/
 theorem obrazci_1 {N : ℕ} {S : Set (ℝ × ℝ)} {A α B₁ B₂ d u t : ℝ} {n : Fin 3 → ℝ} {B : ℝ → Fin 3 → ℝ} (hA : MeasureTheory.volume.real S = A)
@@ -423,10 +424,10 @@ theorem trapez (n : ℕ) (u : ℕ → ℝ) (h : ℝ) : ∑ k ∈ Finset.range (n
   | zero => simp; exact Or.inl (by ring)
   | succ n ih => rw [Finset.sum_range_succ, ih, Finset.sum_range_succ (fun k => u (k + 1)) n]; ring
 
-/-- Primer 2, obrazca: sprememba sklopljenega pretoka od začetka do T (kjer je polje nič) je integral napetosti; med vzorcema linearna napetost
+/-- Primer 2, obrazca: zmanjšanje sklopljenega pretoka Ψ₁ − Ψ₂ od začetka do T (kjer je polje nič) je integral napetosti u = −dΨ/dt, zato je B₁ = (Ψ₁ − Ψ₂)/(NA); med vzorcema linearna napetost
 ima za integral trapez; vsota trapezov je zapisani izraz.
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#obrazci-2
-besedilo: »$\Delta\Psi = \int u_i\,\mathrm{d}t \approx h\left(\tfrac{u_0}{2} + u_1 + \dots + u_{n-1} + \tfrac{u_n}{2}\right)$ (trapezno pravilo), $B_1 = \dfrac{\Delta\Psi}{N A}$« -/
+besedilo: »$\Psi_1 - \Psi_2 = \int u_i\,\mathrm{d}t \approx h\left(\tfrac{u_0}{2} + u_1 + \dots + u_{n-1} + \tfrac{u_n}{2}\right)$ (trapezno pravilo), $B_1 = \dfrac{\Psi_1 - \Psi_2}{N A}$« -/
 theorem obrazci_2 {N : ℕ} {Φ u : ℝ → ℝ} {T A B₁ : ℝ} (hN : 0 < N) (hA : 0 < A) (hu : ∀ t, Navitje N Φ (u t) t) (hc : Continuous u) (h0 : Φ 0 = B₁ * A) (hT : Φ T = 0) :
     N * Φ 0 - N * Φ T = ∫ t in (0 : ℝ)..T, u t ∧ B₁ = (∫ t in (0 : ℝ)..T, u t) / (N * A) ∧
     (∀ a b h : ℝ, 0 < h → ∫ s in (0 : ℝ)..h, (a + (b - a) / h * s) = h * ((a + b) / 2)) ∧
@@ -465,10 +466,10 @@ theorem primer2_2 : vzorci.getD 0 0 = 0 ∧ vzorci.getD 5 0 = 0 ∧ vzorci.getD 
 
 /-- Primer 2, korak 3: trapezna vsota.
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#primer2-3
-besedilo: »Integral: $\Delta\Psi \approx 0{,}002 \cdot 2{,}8 = 0{,}0056\,\mathrm{Wb}$.« -/
+besedilo: »Integral: $\Psi_1 - \Psi_2 \approx 0{,}002 \cdot 2{,}8 = 0{,}0056\,\mathrm{Wb}$.« -/
 theorem primer2_3 : fluks = 0.002 * 2.8 ∧ fluks = 0.0056 := by rw [fluks_eq]; norm_num
 
-/-- Primer 2, korak 4: gostota pred premikom iz NAB₁ − NA·0 = ΔΨ.
+/-- Primer 2, korak 4: gostota pred premikom iz NAB₁ − NA·0 = Ψ₁ − Ψ₂.
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#primer2-4
 besedilo: »Gostota: $B_1 = \dfrac{0{,}0056}{200 \cdot 1{,}0 \cdot 10^{-4}} = 0{,}28\,\mathrm{T}$.« -/
 theorem primer2_4 {B₁ : ℝ} (h : 200 * (B₁ * (1.0 * 10 ^ (-4 : ℤ))) - 200 * (0 * (1.0 * 10 ^ (-4 : ℤ))) = fluks) :
@@ -821,13 +822,15 @@ theorem nal2_4 {B l v u R i F : ℝ} (hR : R ≠ 0) (hu : u = B * l * v) (hi : i
 
 example := nal2_4 (B := 1) (l := 2) (v := 3) (R := 2) two_ne_zero rfl rfl rfl
 
-/-- Analogija: zaviralna sila na palico je sorazmerna s hitrostjo, pri manjšem uporu je večja.
+/-- Analogija: zaviralna sila na palico je sorazmerna s hitrostjo; pri manjšem uporu je (za B, l ≠ 0 in v > 0) večja.
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#viskozno
 besedilo: »Pri palici na tirnicah je zaviralna sila $F = B^2 l^2 v / R$, torej sorazmerna s hitrostjo« -/
-theorem viskozno {B l v u R i F : ℝ} (hu : u = B * l * v) (hi : i = u / R) (hF : F = i * l * B) : F = B ^ 2 * l ^ 2 * v / R ∧ ∀ k, B ^ 2 * l ^ 2 * (k * v) / R = k * F := by
-  subst hF hi hu; exact ⟨by ring, fun k => by ring⟩
+theorem viskozno {B l v u R i F : ℝ} (hu : u = B * l * v) (hi : i = u / R) (hF : F = i * l * B) : F = B ^ 2 * l ^ 2 * v / R ∧ (∀ k, B ^ 2 * l ^ 2 * (k * v) / R = k * F) ∧
+    ∀ R₁ R₂, 0 < R₁ → R₁ < R₂ → B ≠ 0 → l ≠ 0 → 0 < v → B ^ 2 * l ^ 2 * v / R₂ < B ^ 2 * l ^ 2 * v / R₁ := by
+  subst hF hi hu
+  exact ⟨by ring, fun k => by ring, fun R₁ R₂ h1 h2 hB hl hv => div_lt_div_of_pos_left (by positivity) h1 h2⟩
 
-example := viskozno (B := 1) (l := 2) (v := 3) (R := 2) rfl rfl rfl
+example := (viskozno (B := 1) (l := 2) (v := 3) (R := 2) rfl rfl rfl).2.2 1 2 one_pos one_lt_two one_ne_zero two_ne_zero (by norm_num)
 
 /-- Merilnik pretoka: tekočina med elektrodama je palica dolžine d.
 trditev: UNI-ULFE-OE2/faradayev-zakon-indukcije#merilnik

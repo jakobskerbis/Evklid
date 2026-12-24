@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ELEKTROVAR/izmenicni-tokovi.md
-sha256: 9bd5a6864efc914881afba25c2b66675d300c620f5b58c8aa693f0d9861ffe71
+sha256: 2af1b4cc1c114dc1ee0b34cb2eaee7058c1f5b20b90804bca06df5ff74c3503e
 Model: veličine so realna števila v osnovnih enotah SI, enote so izpuščene; µF, mH, ms, kW so faktorji potenc 10, stopinje so φ·180/π. V času so
 napetosti in tokovi funkcije ℝ → ℝ; zakona u = L·i' in i = C·u' ter Ohmov in Kirchhoffov zakon so predpostavke, »ustaljeno stanje« pomeni sinusen tok s krožno
 frekvenco vira. `Uef` je efektivna vrednost (koren povprečja kvadrata čez periodo), `pov` povprečje čez periodo. Kazalci so kompleksna števila
@@ -575,9 +575,9 @@ theorem kompen {U Ib : ℂ} (ω C : ℝ) : Pm U (Ib + Complex.I * ω * C * U) = 
   rw [im_ab, im_ab] at q
   exact ⟨p.symm, q.symm⟩
 
-/-- Kompenzacija: Q_C = U²/X_C = ωCU² (kondenzator ima nasprotno jalovo moč), P ostane, Q se zmanjša, z njo S in tok; potrebni Q_C za tan φ₂.
+/-- Kompenzacija: Q_C = U²/X_C = ωCU² (kondenzator ima nasprotno jalovo moč), P ostane; Q se zmanjša, z njo S in tok, če Q_C ne presega Q (brez prekompenzacije); potrebni Q_C za tan φ₂.
 trditev: UNI-ULFKKT-ELEKTROVAR/izmenicni-tokovi#kompenzacija
-besedilo: »Kondenzator, vezan vzporedno k induktivnemu bremenu, ima jalovo moč nasprotnega predznaka, $Q_C = U^2/X_C = \omega C U^2$. Napetost na bremenu ostane ista, zato se $P$ ne spremeni; skupna jalova moč $Q - Q_C$ pa pade, z njo $S$ in tok v dovodu. Za dvig faktorja moči s $\cos\varphi_1$ na $\cos\varphi_2$ potrebujemo $Q_C = P(\tan\varphi_1 - \tan\varphi_2)$, ker je $Q = P\tan\varphi$.« -/
+besedilo: »Kondenzator, vezan vzporedno k induktivnemu bremenu, ima jalovo moč nasprotnega predznaka, $Q_C = U^2/X_C = \omega C U^2$. Napetost na bremenu ostane ista, zato se $P$ ne spremeni; skupna jalova moč $Q - Q_C$ pa pade, z njo $S$ in tok v dovodu, dokler $Q_C$ ne preseže $Q$. Za dvig faktorja moči s $\cos\varphi_1$ na $\cos\varphi_2$ potrebujemo $Q_C = P(\tan\varphi_1 - \tan\varphi_2)$, ker je $Q = P\tan\varphi$.« -/
 theorem kompenzacija {U Ib : ℂ} {ω C : ℝ} (hω : 0 < ω) (hC : 0 < C) (hU : U ≠ 0) (hP : 0 < Pm U Ib) (hQ : ω * C * ‖U‖ ^ 2 ≤ Qm U Ib) :
     Qm U (Complex.I * ω * C * U) = -(ω * C * ‖U‖ ^ 2) ∧ ‖U‖ ^ 2 / (1 / (ω * C)) = ω * C * ‖U‖ ^ 2 ∧ Pm U (Ib + Complex.I * ω * C * U) = Pm U Ib ∧
       Qm U (Ib + Complex.I * ω * C * U) = Qm U Ib - ω * C * ‖U‖ ^ 2 ∧ ‖Ib + Complex.I * ω * C * U‖ < ‖Ib‖ ∧ Qm U Ib = Pm U Ib * tan (fi U Ib) ∧
@@ -980,7 +980,8 @@ trditev: UNI-ULFKKT-ELEKTROVAR/izmenicni-tokovi#popolna-kompenzacija
 besedilo: »$C = \dfrac{Q_C}{2\pi f U^2} = \dfrac{1312}{2\pi \cdot 50 \cdot 230^2}\,\mathrm{F} \approx 79\,\mu\mathrm{F}$. Po kompenzaciji je $S = P$, zato $I = \dfrac{1290\,\mathrm{W}}{230\,\mathrm{V}} \approx 5{,}6\,\mathrm{A}$ namesto $8\,\mathrm{A}$« -/
 theorem popolna {U Ik I₀ : ℂ} {C₀ : ℝ} (hU : ‖U‖ = 230) (hI : ‖Ik‖ = 8) (hP : Pm U Ik = 1290) (hQ : 0 ≤ Qm U Ik) (h0 : I₀ = Ik + Complex.I * (2 * π * 50 : ℝ) * C₀ * U)
     (hz : Qm U I₀ = 0) : C₀ = Qm U Ik / (2 * π * 50 * 230 ^ 2) ∧ |C₀ - 79 * 10 ^ (-6 : ℤ)| < 0.5 * 10 ^ (-6 : ℤ) ∧ ‖U‖ * ‖I₀‖ = Pm U I₀ ∧ ‖I₀‖ = 1290 / 230 ∧
-      |‖I₀‖ - 5.6| < 0.05 ∧ |1290 / (230 * 0.95) - ‖I₀‖ - 0.3| < 0.05 := by
+      |‖I₀‖ - 5.6| < 0.05 ∧ |1290 / (230 * 0.95) - ‖I₀‖ - 0.3| < 0.05 ∧
+      |1290 * (√(1 - 0.95 ^ 2) / 0.95) / (2 * π * 50 * 230 ^ 2) - 26 * 10 ^ (-6 : ℤ)| < 0.5 * 10 ^ (-6 : ℤ) := by
   have k := kompen (U := U) (Ib := Ik) (2 * π * 50) C₀
   rw [← h0, hz, hP, hU] at k
   have q := (p3_vse hU hI hP hQ).2
@@ -993,7 +994,9 @@ theorem popolna {U Ik I₀ : ℂ} {C₀ : ℝ} (hU : ‖U‖ = 230) (hI : ‖Ik�
     have := (pow_left_inj₀ (by positivity) (by norm_num) two_ne_zero).1 this
     linarith
   refine ⟨?_, bl (c_meje (q₁ := 1312.05) (q₂ := 1312.06) (by norm_num) (by linarith [k.2, s.1]) (by linarith [k.2, s.2])) (by norm_num) (by norm_num), by rw [k.1, i, hU]; norm_num, i,
-    by rw [i]; norm_num [abs_lt], by rw [i]; norm_num [abs_lt]⟩
+    by rw [i]; norm_num [abs_lt], by rw [i]; norm_num [abs_lt], bl (mdl (by norm_num) (by norm_num) (mmn (by norm_num) (by norm_num) (mto (1290 : ℝ))
+      (mdl (by norm_num) (by norm_num) (mkr (a := 0.0975) (b := 0.0975) 0.31224 0.31225 (by norm_num) (by norm_num) (by norm_num) (by norm_num)) (mto (0.95 : ℝ))))
+      (mmn (by norm_num) (by norm_num) w50 (mto ((230 : ℝ) ^ 2)))) (by norm_num) (by norm_num)⟩
   rw [show Qm U Ik = 2 * π * 50 * C₀ * 230 ^ 2 by linarith [k.2]]; have := Real.pi_pos; field_simp
 example : ∃ I₀ : ℂ, |‖I₀‖ - 5.6| < 0.05 := by
   obtain ⟨U, Ik, R, X, a, b, c, d, e, f⟩ := p3_je
@@ -1077,9 +1080,9 @@ theorem povzetek_moci {ω : ℝ} (U Ik : ℂ) (hω : 0 < ω) :
   ⟨delovna_moc _ _ _ hω, (obrazci_moci U Ik).2.1, trik U Ik⟩
 example := povzetek_moci 1 1 one_pos
 
-/-- Kompenzacija zmanjša Q in tok, P ostane.
+/-- Kompenzacija zmanjša Q in tok, če Q_C ne presega Q (brez prekompenzacije); P ostane.
 trditev: UNI-ULFKKT-ELEKTROVAR/izmenicni-tokovi#povzetek-kompenzacija
-besedilo: »Kompenzacija: vzporedni kondenzator zmanjša $Q$ in tok, $P$ ostane enaka.« -/
+besedilo: »Kompenzacija: vzporedni kondenzator zmanjša $Q$ in tok, dokler $Q_C$ ne preseže $Q$; $P$ ostane enaka.« -/
 theorem povzetek_kompenzacija {U Ib : ℂ} {ω C : ℝ} (hω : 0 < ω) (hC : 0 < C) (hU : U ≠ 0) (hP : 0 < Pm U Ib) (hQ : ω * C * ‖U‖ ^ 2 ≤ Qm U Ib) :
     Qm U (Ib + Complex.I * ω * C * U) < Qm U Ib ∧ ‖Ib + Complex.I * ω * C * U‖ < ‖Ib‖ ∧ Pm U (Ib + Complex.I * ω * C * U) = Pm U Ib := by
   have k := kompenzacija hω hC hU hP hQ

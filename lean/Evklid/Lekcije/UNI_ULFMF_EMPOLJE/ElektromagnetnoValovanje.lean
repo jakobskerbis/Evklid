@@ -4,7 +4,7 @@ sha256: c4e4e9bbf9427615d15bd21c1427d0ce6cad4d02d3c65565c7d397cb6c80415b
 Model: točka je (t, (x, y, z)), polji E in B sta funkciji ℝ × ℝ³ → ℝ³, `D v f` je odvod v smeri v (parcialni odvodi po t, x, y, z); divergenca, rotor in Laplace so sestavljeni iz njih. Naravni
 zakoni so predpostavke: Maxwellove enačbe v praznem prostoru (`Vak`; za Poyntingov izrek zakona o rotorju s tokom j), gostota energije ε₀E²/2 + B²/(2µ₀), gibalna količina svetlobe W/c, zveznost
 tangencialnih komponent E in H na meji. Izpeljani so valovna enačba (za dvakrat zvezno odvedljivi polji), ω = ck, transverzalnost, B₀ = E₀/c, S in I, Poyntingov izrek v točki, odbojni in lomni
-zakon iz faz na meji, Fresnelove enačbe, mejni in Brewstrov kot. V snovi je hitrost 1/√(ε₀εᵣµ₀µᵣ). Koti so v stopinjah. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta,
+zakon iz faz na meji, Fresnelove enačbe, mejni in Brewstrov kot. Skupna faza E in B je v nastavku vala; iz Faradayevega zakona jo izpelje `naloga1_magnetno`. V snovi je hitrost 1/√(ε₀εᵣµ₀µᵣ). Koti so v stopinjah. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta,
 »okoli« s povedano mejo; podatka ε₀ = 8,854·10⁻¹² in c = 2,998·10⁸ sta iz lekcije.
 Ni v Leanu: Poyntingov izrek za poljuben prostor V (dokazana je oblika v točki, iz katere sledi z Gaussovim izrekom); da je svetloba elektromagnetno valovanje; poskusi in izmerjene vrednosti;
 evanescentno polje; prevodnost bakra je podatek; analogije, uporaba v stroki, besedila nalog in vprašanj, risba.
@@ -1299,21 +1299,25 @@ theorem v_gostejso (n₁ n₂ x : ℝ) (h1 : 0 < n₁) (h : n₁ ≤ n₂) (h0 :
   obtain ⟨a, b, c⟩ := ks_p (u := n₁ / n₂ * sin (st x)) (by positivity) (by rw [div_mul_eq_mul_div, div_le_one h2]; nlinarith)
   exact ⟨_, a, b, by unfold Lom; rw [c]; field_simp⟩
 example := v_gostejso 1 1.5 90 one_pos (by norm_num) (by norm_num) le_rfl
-/-- Voda–zrak: pod mejnim kotom je lomni kot večji od vpadnega, pri 48,8° je 90°, nad njim lomljenega žarka ni.
+/-- Voda–zrak: pod mejnim kotom je lomni kot večji od vpadnega, pri 48,8° je 90°, nad njim lomljenega žarka ni in je absolutna vrednost odbite amplitude 1 (`totalni`): odbije se vsa svetloba.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#iz-vode-v-zrak
 besedilo: »Pri $48{,}8^\circ$ ($\sin\alpha_m = 1/1{,}33$) lomljenega žarka ni več: nad mejnim kotom se vsa svetloba odbije nazaj v vodo.« -/
-theorem iz_vode : |ks (1 / 1.33) - 48.8| < 0.05 ∧ sin (st (ks (1 / 1.33))) = 1 / 1.33 ∧ Lom 1.33 1 (ks (1 / 1.33)) 90 ∧ (∀ x y, 0 < x → x < 90 → 0 ≤ y → y ≤ 90 → Lom 1.33 1 x y → x < y) ∧ ∀ x, ks (1 / 1.33) < x → x ≤ 90 → ¬∃ y, Lom 1.33 1 x y := by
+theorem iz_vode : |ks (1 / 1.33) - 48.8| < 0.05 ∧ sin (st (ks (1 / 1.33))) = 1 / 1.33 ∧ Lom 1.33 1 (ks (1 / 1.33)) 90 ∧ (∀ x y, 0 < x → x < 90 → 0 ≤ y → y ≤ 90 → Lom 1.33 1 x y → x < y) ∧ (∀ x, ks (1 / 1.33) < x → x ≤ 90 → ¬∃ y, Lom 1.33 1 x y) ∧
+    ∀ (x κ : ℝ) (r t r' t' : ℂ), ks (1 / 1.33) < x → x < 90 → 1 + r = t ∧ (1.33 * cos (st x) : ℝ) * (1 - r) = (1 * κ : ℝ) * Complex.I * t →
+      (1.33 : ℝ) * (1 + r') = (1 : ℝ) * t' ∧ (cos (st x) : ℝ) * (1 - r') = (κ : ℝ) * Complex.I * t' → ‖r‖ = 1 ∧ ‖r'‖ = 1 := by
   have m := mejni 1.33 1 one_pos (by norm_num)
-  refine ⟨bl _ _ kv (by norm_num) (by norm_num), m.1, m.2.1, fun x y h0 h9 y0 y9 l => ?_, fun x hx h9 h => absurd ((m.2.2 x (by linarith [kv.1]) h9).1 h) (not_le.2 hx)⟩
-  rw [← sin_raste_iff h0.le h9.le y0 y9]; unfold Lom at l; have := sin_raste le_rfl h0 h9.le; rw [s0] at this; linarith
-example := iz_vode.2.2.2.2 60 (by linarith [kv.2]) (by norm_num)
+  refine ⟨bl _ _ kv (by norm_num) (by norm_num), m.1, m.2.1, fun x y h0 h9 y0 y9 l => ?_, fun x hx h9 h => absurd ((m.2.2 x (by linarith [kv.1]) h9).1 h) (not_le.2 hx),
+    fun x κ r t r' t' hx h9 hs hp => (totalni 1.33 1 x κ r t r' t' (by norm_num) one_pos (by linarith [kv.1]) h9 ?_ hs hp).2.2⟩
+  · rw [← sin_raste_iff h0.le h9.le y0 y9]; unfold Lom at l; have := sin_raste le_rfl h0 h9.le; rw [s0] at this; linarith
+  · have := sin_raste (by linarith [kv.1]) hx h9.le; rw [m.1] at this; norm_num at this ⊢; linarith
+example := iz_vode.2.2.2.2.1 60 (by linarith [kv.2]) (by norm_num)
 /-- Povzetek: odboj, lom, pravokotni vpad.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#povzetek-odboj
 besedilo: »Odboj $\alpha' = \alpha$, lom $n_1\sin\alpha = n_2\sin\beta$; pri pravokotnem vpadu $R = ((n_1 - n_2)/(n_1 + n_2))^2$.« -/
 theorem povzetek_odboj (n₁ n₂ c α α' β E₀ Er Et : ℝ) (h : Meja n₁ n₂ c α α' β) (hE : E₀ ≠ 0) (a : E₀ + Er = Et) (b : n₁ * (E₀ - Er) = n₂ * Et) : α' = α ∧ n₁ * sin (st α) = n₂ * sin (st β) ∧ (Er / E₀) ^ 2 = ((n₁ - n₂) / (n₁ + n₂)) ^ 2 := by
   have l := lomni n₁ n₂ c α α' β h; exact ⟨l.1, l.2, by rw [(odbojnost_izp 1 1 n₁ n₂ E₀ Er Et one_pos one_pos h.n1 h.n2 hE a b).1]⟩
 example := povzetek_odboj 1 1 1 30 30 30 1 0 1 m_vz one_ne_zero (by norm_num) (by norm_num)
-/-- Povzetek: mejni in Brewstrov kot.
+/-- Povzetek: nad mejnim kotom, sin α_m = n₂/n₁, lomljenega žarka ni (da se odbije vsa svetloba, dokaže `totalni`); odbita amplituda vala, polariziranega v vpadni ravnini, je nič natanko pri tan α = n₂/n₁.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#povzetek-kota
 besedilo: »Totalni odboj nad $\sin\alpha_m = n_2/n_1$; Brewstrov kot $\tan\alpha_B = n_2/n_1$.« -/
 theorem povzetek_kota (n₁ n₂ x y r t : ℝ) (o : Odboj n₁ n₂ x y) (h : MejaP n₁ n₂ x y r t) (hn : n₂ < n₁) : (∀ z, ks (n₂ / n₁) < z → z ≤ 90 → ¬∃ y, Lom n₁ n₂ z y) ∧ sin (st (ks (n₂ / n₁))) = n₂ / n₁ ∧ (r = 0 ↔ tan (st x) = n₂ / n₁) := by
@@ -1375,7 +1379,7 @@ example := apertura 1.48 1.46 _ (by norm_num) (by norm_num) ap_l
 /-- Primer 3, korak 4.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#apertura-stevilo
 besedilo: »$\sqrt{1{,}48^2 - 1{,}46^2} = \sqrt{2{,}1904 - 2{,}1316} = \sqrt{0{,}0588} \approx 0{,}2425$. To je **numerična apertura**.« -/
-theorem apertura_st : (1.48 ^ 2 - 1.46 ^ 2 : ℝ) = 2.1904 - 2.1316 ∧ (2.1904 - 2.1316 : ℝ) = 0.0588 ∧ |√(1.48 ^ 2 - 1.46 ^ 2) - 0.2425| < 0.0001 := ⟨by norm_num, by norm_num, bl _ _ ap_vr (by norm_num) (by norm_num)⟩
+theorem apertura_st : (1.48 ^ 2 - 1.46 ^ 2 : ℝ) = 2.1904 - 2.1316 ∧ (2.1904 - 2.1316 : ℝ) = 0.0588 ∧ |√(1.48 ^ 2 - 1.46 ^ 2) - 0.2425| < 0.00005 := ⟨by norm_num, by norm_num, bl 0.24248 0.2425 (kor (by norm_num) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)⟩
 /-- pomozno -/ theorem kn : 14.02 < ks (√(1.48 ^ 2 - 1.46 ^ 2)) ∧ ks (√(1.48 ^ 2 - 1.46 ^ 2)) < 14.04 := by
   have h := ap_vr; obtain ⟨a, b, c⟩ := ks_p (u := √(1.48 ^ 2 - 1.46 ^ 2)) (by linarith [h.1]) (by linarith [h.2])
   exact kot 14.02 14.04 a b c (by norm_num) (by norm_num) (by norm_num) ((sin_meja 14.02 0.242 0.2424 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.trans h.1)

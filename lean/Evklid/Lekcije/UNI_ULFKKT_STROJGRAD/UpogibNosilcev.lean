@@ -279,6 +279,7 @@ structure Upogib (S : Set (ℝ × ℝ)) (E ρ m c : ℝ) (ε σ : ℝ × ℝ →
   · rintro _ ⟨p, hp, rfl⟩; exact abs_le.2 hp.2
   · rw [W, hI]; field_simp; ring
 /-- pomozno -/ theorem prL {b h : ℝ} (hb : 0 < b) (hh : 0 < h) : Lik (Pr b h) := (pr hb hh).1
+/-- pomozno -/ theorem prZ {b h : ℝ} (hb : 0 < b) (hh : 0 < h) : zT (Pr b h) = 0 := (pr hb hh).2.2.1
 /-- pomozno -/ theorem prS {b h : ℝ} (hb : 0 < b) (hh : 0 < h) : Skrajna (Pr b h) (h / 2) := (pr hb hh).2.2.2.2.1
 /-- pomozno -/ theorem cev {d D : ℝ} (hd : 0 ≤ d) (hD : d < D) : Lik (Cev d D) ∧ mom 0 0 (Cev d D) = π / 4 * (D ^ 2 - d ^ 2) ∧ zT (Cev d D) = 0 ∧
     Iy (Cev d D) 0 = π * (D ^ 4 - d ^ 4) / 64 ∧ Skrajna (Cev d D) (D / 2) ∧ W (Cev d D) (D / 2) = π * (D ^ 4 - d ^ 4) / (32 * D) := by
@@ -449,34 +450,44 @@ theorem element (s : List (ℝ × ℝ)) {q : ℝ → ℝ} (hq : Continuous q) {x
   · rcases h p hp with k | k <;> [exact k.ne; exact (by linarith : x < p.1).ne']
 /-- pomozno -/ theorem konz_el : ∀ p ∈ konz 5, p.1 < 1 ∨ (1 : ℝ) + 1 < p.1 := by simp [konz]
 example := element (konz 5) (q := fun t => t) continuous_id (x := 1) (d := 1) one_pos konz_el
-/-- Prečna sila levo od c pozitivna, desno negativna: moment ima v c največjo vrednost na odseku (c je lahko tudi mesto sile).
+/-- Prečna sila levo od c pozitivna, desno negativna: moment ima v c največjo vrednost na odseku; pri prehodu iz − v + najmanjšo (c je lahko tudi mesto sile).
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#ekstrem
 besedilo: »Posledica: kjer prečna sila zamenja predznak, ima moment ekstrem.« -/
 theorem ekstrem (s : List (ℝ × ℝ)) {q : ℝ → ℝ} (hq : Continuous q) {a c b : ℝ} (h1 : a < c) (h2 : c < b) (hs : ∀ p ∈ s, p.1 ≤ a ∨ p.1 = c ∨ b ≤ p.1)
-    (hl : ∀ x ∈ Set.Ioo a c, 0 < T s q x) (hr : ∀ x ∈ Set.Ioo c b, T s q x < 0) : ∀ x ∈ Set.Icc a b, x ≠ c → Mo s q x < Mo s q c := by
+    : ((∀ x ∈ Set.Ioo a c, 0 < T s q x) → (∀ x ∈ Set.Ioo c b, T s q x < 0) → ∀ x ∈ Set.Icc a b, x ≠ c → Mo s q x < Mo s q c) ∧
+    ((∀ x ∈ Set.Ioo a c, T s q x < 0) → (∀ x ∈ Set.Ioo c b, 0 < T s q x) → ∀ x ∈ Set.Icc a b, x ≠ c → Mo s q c < Mo s q x) := by
   have cz := Mo_zv s hq
-  have m1 : StrictMonoOn (Mo s q) (Set.Icc a c) := by
-    refine strictMonoOn_of_deriv_pos (convex_Icc _ _) cz.continuousOn fun x hx => ?_
-    rw [interior_Icc] at hx
-    rw [(zvezi s hq fun p hp e => ?_).2.deriv]
-    · exact hl x hx
-    · rcases hs p hp with k | k | k <;> linarith [hx.1, hx.2]
-  have m2 : StrictAntiOn (Mo s q) (Set.Icc c b) := by
-    refine strictAntiOn_of_deriv_neg (convex_Icc _ _) cz.continuousOn fun x hx => ?_
-    rw [interior_Icc] at hx
-    rw [(zvezi s hq fun p hp e => ?_).2.deriv]
-    · exact hr x hx
-    · rcases hs p hp with k | k | k <;> linarith [hx.1, hx.2]
-  intro x hx hne
-  rcases hne.lt_or_gt with h | h
-  · exact m1 ⟨hx.1, h.le⟩ ⟨h1.le, le_rfl⟩ h
-  · exact m2 ⟨le_rfl, h2.le⟩ ⟨h.le, hx.2⟩ h
+  have d1 : ∀ x ∈ Set.Ioo a c, deriv (Mo s q) x = T s q x := fun x hx =>
+    (zvezi s hq fun p hp e => by rcases hs p hp with k | k | k <;> linarith [hx.1, hx.2]).2.deriv
+  have d2 : ∀ x ∈ Set.Ioo c b, deriv (Mo s q) x = T s q x := fun x hx =>
+    (zvezi s hq fun p hp e => by rcases hs p hp with k | k | k <;> linarith [hx.1, hx.2]).2.deriv
+  constructor <;> intro hl hr x hx hne
+  · have m1 : StrictMonoOn (Mo s q) (Set.Icc a c) := strictMonoOn_of_deriv_pos (convex_Icc _ _) cz.continuousOn fun x hx => by
+      rw [interior_Icc] at hx; rw [d1 x hx]; exact hl x hx
+    have m2 : StrictAntiOn (Mo s q) (Set.Icc c b) := strictAntiOn_of_deriv_neg (convex_Icc _ _) cz.continuousOn fun x hx => by
+      rw [interior_Icc] at hx; rw [d2 x hx]; exact hr x hx
+    rcases hne.lt_or_gt with h | h
+    · exact m1 ⟨hx.1, h.le⟩ ⟨h1.le, le_rfl⟩ h
+    · exact m2 ⟨le_rfl, h2.le⟩ ⟨h.le, hx.2⟩ h
+  · have m1 : StrictAntiOn (Mo s q) (Set.Icc a c) := strictAntiOn_of_deriv_neg (convex_Icc _ _) cz.continuousOn fun x hx => by
+      rw [interior_Icc] at hx; rw [d1 x hx]; exact hl x hx
+    have m2 : StrictMonoOn (Mo s q) (Set.Icc c b) := strictMonoOn_of_deriv_pos (convex_Icc _ _) cz.continuousOn fun x hx => by
+      rw [interior_Icc] at hx; rw [d2 x hx]; exact hr x hx
+    rcases hne.lt_or_gt with h | h
+    · exact m1 ⟨hx.1, h.le⟩ ⟨h1.le, le_rfl⟩ h
+    · exact m2 ⟨le_rfl, h2.le⟩ ⟨h.le, hx.2⟩ h
 /-- pomozno -/ theorem ex_e : (∀ p ∈ pros 2 6 (6 / 2) (6 / 2), p.1 ≤ 0 ∨ p.1 = 1 ∨ 2 ≤ p.1) ∧ (∀ x ∈ Set.Ioo (0 : ℝ) 1, 0 < T (pros 2 6 (6 / 2) (6 / 2)) q0 x) ∧
     ∀ x ∈ Set.Ioo (1 : ℝ) 2, T (pros 2 6 (6 / 2) (6 / 2)) q0 x < 0 := by
   refine ⟨by simp [pros], fun x hx => ?_, fun x hx => ?_⟩
   · rw [((pros_TM 6 (by norm_num)).1 hx.1 (by linarith [hx.2])).1]; norm_num
   · rw [((pros_TM 6 (by norm_num)).2.1 (by linarith [hx.1]) hx.2.le).1]; norm_num
-example := ekstrem (pros 2 6 (6 / 2) (6 / 2)) (q := q0) continuous_const (a := 0) (c := 1) (b := 2) (by norm_num) (by norm_num) ex_e.1 ex_e.2.1 ex_e.2.2
+/-- pomozno -/ theorem ex_e' : (∀ p ∈ pros 2 (-6) (-6 / 2) (-6 / 2), p.1 ≤ 0 ∨ p.1 = 1 ∨ 2 ≤ p.1) ∧ (∀ x ∈ Set.Ioo (0 : ℝ) 1, T (pros 2 (-6) (-6 / 2) (-6 / 2)) q0 x < 0) ∧
+    ∀ x ∈ Set.Ioo (1 : ℝ) 2, 0 < T (pros 2 (-6) (-6 / 2) (-6 / 2)) q0 x := by
+  refine ⟨by simp [pros], fun x hx => ?_, fun x hx => ?_⟩
+  · rw [((pros_TM (-6) (by norm_num)).1 hx.1 (by linarith [hx.2])).1]; norm_num
+  · rw [((pros_TM (-6) (by norm_num)).2.1 (by linarith [hx.1]) hx.2.le).1]; norm_num
+example := (ekstrem (pros 2 6 (6 / 2) (6 / 2)) (q := q0) continuous_const (a := 0) (c := 1) (b := 2) (by norm_num) (by norm_num) ex_e.1).1 ex_e.2.1 ex_e.2.2
+example := (ekstrem (pros 2 (-6) (-6 / 2) (-6 / 2)) (q := q0) continuous_const (a := 0) (c := 1) (b := 2) (by norm_num) (by norm_num) ex_e'.1).2 ex_e'.2.1 ex_e'.2.2
 /-- Nosilec na podporah z enakomerno obremenitvijo. -/ def enak (L A B : ℝ) : List (ℝ × ℝ) := [(0, A), (L, B)]
 /-- pomozno -/ theorem enak_TM {L q x : ℝ} (hx : 0 < x) (hL : x ≤ L) : T (enak L (q * L / 2) (q * L / 2)) (fun _ => q) x = q * L / 2 - q * x ∧
     Mo (enak L (q * L / 2) (q * L / 2)) (fun _ => q) x = q * L * x / 2 - q * x ^ 2 / 2 := by
@@ -527,7 +538,7 @@ theorem navierova_dokaz {S : Set (ℝ × ℝ)} (h : Lik S) {E ρ m c : ℝ} {ε 
   obtain ⟨a, b, d, -, e, -, g⟩ := navier h hE hρ u
   exact ⟨fun p => ⟨u.ravni p, by rw [u.hooke, u.ravni]; ring⟩, a, b, d, u.moment.symm, e, g⟩
 example := navierova_dokaz (prL one_pos one_pos) one_pos one_ne_zero (pr_ex one_pos one_pos)
-/-- Največja napetost je M/W, W = I/(h/2), za vsak presek s skrajnim vlaknom na h/2.
+/-- Največja napetost je M/W, W = I/(h/2), za vsak presek s skrajnim vlaknom na h/2; razdalje se merijo od osi z = 0, na kateri mora biti težišče preseka (zveza z dejansko napetostjo je v `pov_napetost`).
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#najvecja
 besedilo: »$$\sigma_\mathrm{max} = \frac{M}{W}, \quad W = \frac{I}{h/2}$$« -/
 theorem najvecja {S : Set (ℝ × ℝ)} (h : Lik S) {v m s : ℝ} (hm : 0 ≤ m) (he : Skrajna S (v / 2)) : Najv S m s ↔ s = m / (Iy S 0 / (v / 2)) := najv h hm he
@@ -821,23 +832,26 @@ theorem pov_nosilca {F L : ℝ} (hF : 0 < F) (hL : 0 < L) : (∀ a, 0 < a → |T
 example := (pov_nosilca (F := 5) (L := 2) (by norm_num) (by norm_num)).1 1 one_pos
 example := (pov_nosilca (F := 5) (L := 2) (by norm_num) (by norm_num)).2.2.2.1 1 one_pos (by norm_num)
 example := (pov_nosilca (F := 5) (L := 2) (by norm_num) (by norm_num)).2.2.2.2.1 2 (by norm_num) le_rfl
-/-- Povzetek: dM/dx = T in vrh pri zamenjavi predznaka.
+/-- Povzetek: dM/dx = T in vrh (največja vrednost) momenta pri prehodu T iz + v −; pri prehodu iz − v + je najmanjša vrednost (`ekstrem`).
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#pov-vrh
 besedilo: »$\dfrac{\mathrm{d}M}{\mathrm{d}x} = T$: moment ima vrh, kjer $T$ zamenja predznak.« -/
 theorem pov_vrh (s : List (ℝ × ℝ)) {q : ℝ → ℝ} (hq : Continuous q) {a c b : ℝ} (h1 : a < c) (h2 : c < b) (hs : ∀ p ∈ s, p.1 ≤ a ∨ p.1 = c ∨ b ≤ p.1)
     (hl : ∀ x ∈ Set.Ioo a c, 0 < T s q x) (hr : ∀ x ∈ Set.Ioo c b, T s q x < 0) :
     (∀ x, (∀ p ∈ s, p.1 ≠ x) → HasDerivAt (Mo s q) (T s q x) x) ∧ ∀ x ∈ Set.Icc a b, x ≠ c → Mo s q x < Mo s q c :=
-  ⟨fun _ h => (zvezi s hq h).2, ekstrem s hq h1 h2 hs hl hr⟩
+  ⟨fun _ h => (zvezi s hq h).2, (ekstrem s hq h1 h2 hs).1 hl hr⟩
 example := (pov_vrh (pros 2 6 (6 / 2) (6 / 2)) (q := q0) continuous_const (a := 0) (c := 1) (b := 2) (by norm_num) (by norm_num) ex_e.1 ex_e.2.1 ex_e.2.2).2 2
   ⟨by norm_num, by norm_num⟩ (by norm_num)
-/-- Povzetek: napetost.
+/-- Povzetek: napetost pri upogibu preseka s težiščem na z = 0; največja |σ| na preseku je M/W.
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#pov-napetost
 besedilo: »Upogibna napetost: $\sigma = My/I$, linearno po višini, nič na nevtralni osi; $\sigma_\mathrm{max} = M/W$.« -/
 theorem pov_napetost {S : Set (ℝ × ℝ)} (h : Lik S) {E ρ m c e : ℝ} {ε σ : ℝ × ℝ → ℝ} (hE : 0 < E) (hρ : ρ ≠ 0) (hm : 0 ≤ m) (u : Upogib S E ρ m c ε σ)
-    (he : Skrajna S e) : (∀ p, σ p = m * (p.2 - c) / Iy S c) ∧ (∀ p, p.2 = c → σ p = 0) ∧ ∀ s, Najv S m s ↔ s = m / W S e := by
-  have k := (navier h hE hρ u).2.2.2.2.2.2
-  exact ⟨k, fun p hp => by rw [k, hp]; simp, fun s => najv h hm he⟩
-example := (pov_napetost (prL one_pos one_pos) one_pos one_ne_zero (prI one_pos one_pos) (pr_ex one_pos one_pos) (prS one_pos one_pos)).2.1 (1, 0) rfl
+    (hz : zT S = 0) (he : Skrajna S e) : (∀ p, σ p = m * (p.2 - c) / Iy S c) ∧ (∀ p, p.2 = c → σ p = 0) ∧ ∀ s, IsGreatest ((fun p => |σ p|) '' S) s ↔ s = m / W S e := by
+  have n := navier h hE hρ u
+  have k := n.2.2.2.2.2.2
+  have c0 : c = 0 := n.2.2.1.trans hz
+  refine ⟨k, fun p hp => by rw [k, hp]; simp, fun s => ?_⟩
+  rw [← najv h hm he, Najv, show (fun p => |σ p|) = fun p : ℝ × ℝ => |m * p.2 / Iy S 0| from funext fun p => by rw [k, c0, sub_zero]]
+example := (pov_napetost (prL one_pos one_pos) one_pos one_ne_zero (prI one_pos one_pos) (pr_ex one_pos one_pos) (prZ one_pos one_pos) (prS one_pos one_pos)).2.1 (1, 0) rfl
 /-- Povzetek: W pravokotnika, kroga, cevi.
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#pov-w
 besedilo: »Pravokotnik: $W = bh^2/6$; krog: $W = \pi d^3/32$; cev: $W = \pi(D^4 - d^4)/(32D)$.« -/

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STROJGRAD/torzija.md
-sha256: 9f7b484132b46c9c656b90f8d43bdff828b5aac6c26a36bd8722fe5d9ee21017
+sha256: e3611c1682b632caacc2bf0c2d6d1ec614ecc484edaee709c2eabecabad19604
 Model: sile v N, dolžine v mm, moduli in napetosti v MPa = N/mm², navori v N mm (kjer je drugače, je povedano), koti v radianih (`st` jih pretvori v stopinje). Prerez je podmnožica
 ravnine (`kolobar d D`, pri d = 0 poln krog), os gredi gre skozi izhodišče. Gred (`Gred`): prerezi se zasučejo kot toge plošče (γL = ρφ), Hookov zakon za strig τ = Gγ in
 ravnovesje navora T = ∫ τρ dA po prerezu; te tri predpostavke so model, obrazca τ = Tρ/J in φ = TL/(GJ) ter vsi izidi so izpeljani. J je ploskovni integral ∫ ρ² dA (izračunan za krog
@@ -526,7 +526,7 @@ example := rover_povrsina rover_zg
 
 /-- Na polovici polmera je polovica največje napetosti (95,5/2 = 47,75 je točno na polovici zadnjega mesta, natančna vrednost je 47,746).
 trditev: UNI-ULFKKT-STROJGRAD/torzija#rover-polovica
-besedilo: »Točka $5\,\mathrm{mm}$ od osi leži na polovici polmera, zato je $\tau \approx 95{,}5\,\mathrm{MPa} / 2 \approx 47{,}7\,\mathrm{MPa}$.« -/
+besedilo: »Točka $5\,\mathrm{mm}$ od osi leži na polovici polmera, zato je $\tau \approx 95{,}5\,\mathrm{MPa} / 2 \approx 47{,}7\,\mathrm{MPa}$ (z nezaokroženo napetostjo).« -/
 theorem rover_polovica {φ : ℝ} {γ τ : ℝ → ℝ} (h : Gred (kolobar 0 20) 150000 300 80000 φ γ τ) : (5 : ℝ) = 10 / 2 ∧ τ 5 = τ 10 / 2 ∧ |(95.5 : ℝ) / 2 - 47.7| ≤ 0.05 ∧ |τ 5 - 47.7| < 0.05 := by
   obtain ⟨a, b, -⟩ := rover h
   exact ⟨by norm_num, by rw [a, b]; ring, by norm_num [abs_le], by rw [b]; exact dpi rfl (by norm_num)⟩
@@ -750,19 +750,23 @@ theorem vstavljeni_sveder {d L G φ : ℝ} {γ τ : ℝ → ℝ} (b : 0 < d ∧ 
 
 example := vstavljeni_sveder (d := 15) (L := 100) (G := 44000) (by norm_num) (zgk (by norm_num))
 
-/-- Mejni premer m (d³ in d zaokrožena); trdnostni pogoj izpolnijo natanko premeri od m naprej, G in L ne nastopata.
+/-- Mejni premer m (d³ in d zaokrožena); trdnostni pogoj izpolnijo natanko premeri od m naprej, G in L ne nastopata: 16 mm ga izpolni, pri 15 mm je napetost nad 60 MPa.
 trditev: UNI-ULFKKT-STROJGRAD/torzija#premer-svedra
-besedilo: »$d^3 \approx 3395\,\mathrm{mm^3}$, $d = \sqrt[3]{3395}\,\mathrm{mm} \approx 15{,}0\,\mathrm{mm}$.« -/
-theorem premer_svedra : ∃ m : ℝ, m ^ 3 = 16 * 40000 / (π * 60) ∧ |m ^ 3 - 3395| < 0.5 ∧ |m - 15.0| < 0.05 ∧
-    ∀ (d L G φ : ℝ) (γ τ : ℝ → ℝ), 0 < d ∧ 0 < L ∧ 0 < G → Gred (kolobar 0 d) 40000 L G φ γ τ → (τ (d / 2) ≤ 60 ↔ m ≤ d) := by
+besedilo: »$d^3 \approx 3395\,\mathrm{mm^3}$, torej $d \ge \sqrt[3]{3395}\,\mathrm{mm} \approx 15{,}03\,\mathrm{mm}$; izberemo $16\,\mathrm{mm}$ ($15\,\mathrm{mm}$ bi bil malenkost premalo).« -/
+theorem premer_svedra : ∃ m : ℝ, m ^ 3 = 16 * 40000 / (π * 60) ∧ |m ^ 3 - 3395| < 0.5 ∧ |m - 15.03| < 0.005 ∧
+    ∀ (d L G φ : ℝ) (γ τ : ℝ → ℝ), 0 < d ∧ 0 < L ∧ 0 < G → Gred (kolobar 0 d) 40000 L G φ γ τ → (τ (d / 2) ≤ 60 ↔ m ≤ d) ∧ (d = 16 → τ (d / 2) ≤ 60) ∧ (d = 15 → 60 < τ (d / 2)) := by
   have := pi_pos
   obtain ⟨m, m0, hm, k⟩ := najm 3 three_ne_zero (q := 16 * 40000 / (π * 60)) (by positivity)
   have a : |m ^ 3 - 3395| < 0.5 := by rw [hm]; exact dpi (k := 32000 / 3) (by field_simp; norm_num) (by norm_num)
   have c := abs_lt.1 a
-  refine ⟨m, hm, a, kor 3 m0.le (by norm_num) (by norm_num; linarith [c.1]) (by norm_num; linarith [c.2]), fun d L G φ γ τ b h => ?_⟩
-  rw [(polna b h).2.1, trd (by norm_num) b.1, k d b.1]
+  have e : |m - 15.03| < 0.005 := kor 3 m0.le (by norm_num) (by norm_num; linarith [c.1]) (by norm_num; linarith [c.2])
+  have e' := abs_lt.1 e
+  refine ⟨m, hm, a, e, fun d L G φ γ τ b h => ?_⟩
+  have g : τ (d / 2) ≤ 60 ↔ m ≤ d := by rw [(polna b h).2.1, trd (by norm_num) b.1, k d b.1]
+  exact ⟨g, fun q => g.2 (by linarith [e'.2]), fun q => not_le.1 fun r => by linarith [g.1 r, e'.1]⟩
 
-example := premer_svedra.choose_spec.2.2.2 16 100 44000 _ _ _ (by norm_num) (zgk (by norm_num))
+example := (premer_svedra.choose_spec.2.2.2 16 100 44000 _ _ _ (by norm_num) (zgk (by norm_num))).2.1 rfl
+example := (premer_svedra.choose_spec.2.2.2 15 100 44000 _ _ _ (by norm_num) (zgk (by norm_num))).2.2 rfl
 
 /-! ## Pogoste napake in povzetek -/
 
@@ -1197,18 +1201,24 @@ theorem cev_ni_enakomerna {d D T L G φ : ℝ} {γ τ : ℝ → ℝ} (hd : 0 ≤
 
 example := cev_ni_enakomerna (by norm_num) (by norm_num) (by norm_num) (by norm_num) cev24_zg
 
-/-- Cev (0 < k < 1) z istim zunanjim premerom D kot polna gred ima manjši J in večjo napetost, a večje razmerje odpornostnega momenta in ploščine (mase): faktor 1 + k².
+/-- Cev (0 < k < 1) z istim zunanjim premerom D kot polna gred ima manjši J in pri istem navoru večjo napetost; navor pri isti največji napetosti s je (1 − k⁴)-kratnik navora polne gredi, pri k = 0,75 za okoli 32 % manjši. Razmerje odpornostnega momenta in ploščine (mase) je večje: faktor 1 + k².
 trditev: UNI-ULFKKT-STROJGRAD/torzija#enak-zunanji-premer
-besedilo: »Pri enakem zunanjem premeru ima cev manjši $J$ in je malo šibkejša. Prednost je v razmerju trdnosti in mase.« -/
+besedilo: »Pri enakem zunanjem premeru ima cev manjši $J$ in je šibkejša (pri $d/D = 0{,}75$ za okoli $32\,\%$). Prednost je v razmerju trdnosti in mase.« -/
 theorem enak_zunanji_premer {D k T : ℝ} (hD : 0 < D) (hk : 0 < k ∧ k < 1) (hT : 0 < T) : Jp (kolobar (k * D) D) < Jp (kolobar 0 D) ∧ T * (D / 2) / Jp (kolobar 0 D) < T * (D / 2) / Jp (kolobar (k * D) D) ∧
-    Jp (kolobar (k * D) D) / (D / 2) / volume.real (kolobar (k * D) D) = (1 + k ^ 2) * (Jp (kolobar 0 D) / (D / 2) / volume.real (kolobar 0 D)) := by
+    Jp (kolobar (k * D) D) / (D / 2) / volume.real (kolobar (k * D) D) = (1 + k ^ 2) * (Jp (kolobar 0 D) / (D / 2) / volume.real (kolobar 0 D)) ∧
+    (∀ s T₀ T₁ : ℝ, T₀ * (D / 2) / Jp (kolobar 0 D) = s → T₁ * (D / 2) / Jp (kolobar (k * D) D) = s → T₁ = (1 - k ^ 4) * T₀) ∧ |(1 - (1 - 0.75 ^ 4)) * 100 - (32 : ℝ)| < 0.5 := by
   have := pi_pos; have k0 := hk.1
   have q : 0 ≤ k * D ∧ k * D < D := ⟨by positivity, by nlinarith [hk.2]⟩
   have j := jpoz q
   have a : Jp (kolobar (k * D) D) < Jp (kolobar 0 D) := by
     rw [jkol ⟨q.1, q.2.le⟩, jkrog hD.le]; have : 0 < π * (k * D) ^ 4 := by positivity
     linarith
-  refine ⟨a, div_lt_div_of_pos_left (by positivity) j a, ?_⟩
+  refine ⟨a, div_lt_div_of_pos_left (by positivity) j a, ?_, fun s T₀ T₁ h0 h1 => ?_, by norm_num [abs_lt]⟩
+  swap
+  · have j0 := jpoz ⟨le_rfl, hD⟩
+    have i : Jp (kolobar (k * D) D) = (1 - k ^ 4) * Jp (kolobar 0 D) := by rw [jkol ⟨q.1, q.2.le⟩, jkrog hD.le]; ring
+    rw [← h0, div_eq_div_iff j.ne' j0.ne', i] at h1
+    exact mul_right_cancel₀ (mul_pos (half_pos hD) j0).ne' (by linear_combination h1)
   have r : 0 < 1 - k ^ 2 := by nlinarith [hk.2]
   rw [jkol ⟨q.1, q.2.le⟩, jkrog hD.le, ploscina ⟨q.1, q.2.le⟩, ploscina ⟨le_rfl, hD.le⟩, show D ^ 4 - (k * D) ^ 4 = D ^ 4 * ((1 - k ^ 2) * (1 + k ^ 2)) by ring,
     show D ^ 2 - (k * D) ^ 2 = D ^ 2 * (1 - k ^ 2) by ring, show D ^ 2 - 0 ^ 2 = D ^ 2 by ring]

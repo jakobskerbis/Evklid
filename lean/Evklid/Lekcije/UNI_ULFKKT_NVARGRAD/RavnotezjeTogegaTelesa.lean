@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa.md
-sha256: 380541358dba8ab0685f82052d953ab04bc69817a58165c957fce8e5dbbba32a
+sha256: 07ff1b545ec5b3ff490c0c53b247a051e7e602e68ab24102e28252507b088ba9
 Model: sile, dolžine in momenti so realna števila v enotah lekcije (kN ali N, m, kN m). Ravnina je ℝ × ℝ, `mom` = x F_y − y F_x (pozitivno v nasprotni smeri urnega
 kazalca), prostor Fin 3 → ℝ z vektorskim produktom ⨯₃. Obremenitev `Obt` so sile s prijemališči, dvojice in porazdeljene obtežbe (integral); podpore so nadomeščene z
 reakcijami iz tabele podpor (diagram prostega telesa). `Ravn`: ΣF = 0 in ΣM = 0 za neko točko. Da togo telo miruje natanko pri teh pogojih, je zakon mehanike (predpostavka).
@@ -484,16 +484,19 @@ besedilo: »$n = 3$ in podpore so pravilno razporejene: telo je **statično dolo
 theorem dolocen (R : Fin 3 → Fin 3 → ℝ) (h : LinearIndependent ℝ R) : ∀ w, ∃! X, Resi R w X := resi_ena R h
 example := dolocen _ li_prosto
 
-/-- n > 3: če rešitev obstaja, ni edina.
+/-- n > 3: če rešitev obstaja, ni edina; če podpore preprečijo vse premike (reakcije napenjajo prostor (F_x, F_y, M)), rešitev obstaja pri vsaki obtežbi.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#nedolocen
-besedilo: »$n > 3$: telo je **statično nedoločeno**; enačbe ravnotežja niso dovolj, potrebujemo še deformacije (pri trdnosti).« -/
-theorem nedolocen (n : ℕ) (hn : 3 < n) (R : Fin n → Fin 3 → ℝ) (w : Fin 3 → ℝ) (X : Fin n → ℝ) (hX : Resi R w X) : ∃ Y, Y ≠ X ∧ Resi R w Y :=
-  resi_vec R hn w X hX
-example := nedolocen 4 (by norm_num) (fun _ => enot (0, 0) (1, 0)) 0 0 (by simp [Resi])
+besedilo: »$n > 3$ (in podpore preprečijo vse premike): telo je **statično nedoločeno**; enačbe ravnotežja niso dovolj, potrebujemo še deformacije (pri trdnosti).« -/
+theorem nedolocen (n : ℕ) (hn : 3 < n) (R : Fin n → Fin 3 → ℝ) : (∀ w X, Resi R w X → ∃ Y, Y ≠ X ∧ Resi R w Y) ∧
+    (Submodule.span ℝ (Set.range R) = ⊤ → ∀ w, ∃ X, Resi R w X) := by
+  refine ⟨fun w X hX => resi_vec R hn w X hX, fun h w => ?_⟩
+  obtain ⟨X, hX⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).1 (h ▸ Submodule.mem_top : -w ∈ Submodule.span ℝ (Set.range R))
+  exact ⟨X, by rw [Resi, hX, neg_add_cancel]⟩
+example := (nedolocen 4 (by norm_num) (fun _ => enot (0, 0) (1, 0))).1 0 0 (by simp [Resi])
 
 /-- Nosilke treh reakcij skozi isto točko Q ali vse tri vzporedne smeri u: moment (zasuk okoli Q) oziroma sila pravokotno na u ostane neuravnotežena.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#labilno
-besedilo: »Pogoj $n = 3$ je potreben, ni pa zadosten. Če se nosilke treh reakcij sekajo v isti točki ali so vse tri vzporedne, je telo **geometrijsko labilno**: zasuk okoli presečišča (ali premik pravokotno na vzporedne nosilke) ne povzroči nobene reakcije.« -/
+besedilo: »Če se nosilke treh reakcij sekajo v isti točki ali so vse tri vzporedne, je telo **geometrijsko labilno**: zasuk okoli presečišča (ali premik pravokotno na vzporedne nosilke) ne povzroči nobene reakcije.« -/
 theorem labilno (P e : Fin 3 → T) (X : Fin 3 → ℝ) :
     (∀ Q : T, (∀ i, mom (P i - Q) (e i) = 0) → ¬ Resi (fun i => enot (P i) (e i)) (![0, 0, 1]) X) ∧
       ∀ u : T, u ≠ 0 → (∀ i, ∃ k : ℝ, e i = k • u) → ¬ Resi (fun i => enot (P i) (e i)) (![-u.2, u.1, 0]) X := by
@@ -577,9 +580,9 @@ theorem prosto_preizkus (l a b F Ax Ay B : ℝ) (hl : 0 < l) (hb : b = l - a) (h
   refine ⟨by rw [h1, h2]; ring, by rw [hb]; field_simp; ring⟩
 example := prosto_preizkus 5 2 3 3 0 1.8 1.2 (by norm_num) (by norm_num) ((prosto_iff (by norm_num) _ _ _ _ _).2 (by norm_num))
 
-/-- Podpora bliže bremenu nosi več; polovico nosita natanko pri bremenu na sredini.
+/-- Podpora bliže bremenu nosi več; polovico nosita natanko pri bremenu na sredini (ena sila; za več bremen glej `napaka_polovica`).
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#blizja-podpora
-besedilo: »Podpora bližje bremenu nosi več, kar je ravno nasprotno od »vsak pol«. Polovico nosi vsaka le, če je breme na sredini« -/
+besedilo: »Podpora bližje bremenu nosi več, kar je ravno nasprotno od »vsak pol«. Polovico nosi vsaka le, če gre rezultanta bremen skozi sredino razpona (pri enem bremenu: če je breme na sredini)« -/
 theorem blizja_podpora (l a F Ax Ay B : ℝ) (hl : 0 < l) (hF : 0 < F) (h : Ravn (prosto l a F Ax Ay B)) :
     (B < Ay ↔ a < l - a) ∧ (Ay = F / 2 ∧ B = F / 2 ↔ a = l / 2) := by
   obtain ⟨-, h1, h2⟩ := (prosto_iff hl a F Ax Ay B).1 h
@@ -703,17 +706,25 @@ theorem brv_odgovor (Ax Ay B : ℝ) : (Ravn (prosto 5 2 3 Ax Ay B) ↔ Ax = 0 �
 noncomputable def roka (Ax Ay MA : ℝ) : Obt := ⟨[((0, 0), (Ax, Ay)), ((2.5, 0), (0, -0.6)), ((2.5, 0), (0.2, 0))], [MA], [enako 0.4 0 2.5]⟩
 
 /-- Splošno: lastna teža q na dolžini l je enakovredna sili q l na sredini; dvojica vijakov (zgoraj vleče k zidu, spodaj tišči od njega) z razmikom e
-nadomesti M_A natanko pri T e = M_A.
+je enakovredna momentu velikosti M = |M_A| ≥ 0 natanko pri T e = |M|.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#roka-formula
 besedilo: »$F_q = q\,l$ pri $l/2$; $\sum F_x = 0$, $\sum F_y = 0$, $\sum M_A = 0$; dvojica vijakov $T\,e = |M_A|$« -/
-theorem roka_formula (q l : ℝ) : Enak ⟨[], [], [enako q 0 l]⟩ ⟨[((l / 2, 0), (0, -(q * l)))], [], []⟩ := by
-  rw [enak_iff 0]; razpis; refine ⟨by norm_num, by ring, by ring⟩
+theorem roka_formula (q l e T' M : ℝ) (hM : 0 ≤ M) : Enak ⟨[], [], [enako q 0 l]⟩ ⟨[((l / 2, 0), (0, -(q * l)))], [], []⟩ ∧
+    (Enak ⟨[((0, e), (-T', 0)), ((0, 0), (T', 0))], [], []⟩ ⟨[], [M], []⟩ ↔ T' * e = |M|) := by
+  rw [abs_of_nonneg hM, enak_iff 0, enak_iff 0]
+  constructor
+  · razpis; refine ⟨by norm_num, by ring, by ring⟩
+  · razpis
+    constructor
+    · rintro ⟨-, -, h⟩; norm_num at h; linarith
+    · intro h; refine ⟨by norm_num, by norm_num, ?_⟩; norm_num; linarith
+example := roka_formula 0.4 2.5 0.2 13.75 2.75 (by norm_num)
 
 /-- Lastna teža roke.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#roka-teza
 besedilo: »Rezultanta lastne teže: $F_q = 0{,}40 \cdot 2{,}5\,\mathrm{kN} = 1{,}0\,\mathrm{kN}$ na sredini roke, $1{,}25\,\mathrm{m}$ od zidu.« -/
 theorem roka_teza : Enak ⟨[], [], [enako 0.4 0 2.5]⟩ ⟨[((1.25, 0), (0, -1))], [], []⟩ ∧ (0.4 : ℝ) * 2.5 = 1 ∧ (2.5 : ℝ) / 2 = 1.25 := by
-  have := roka_formula 0.4 2.5
+  have := (roka_formula 0.4 2.5 0 0 0 le_rfl).1
   norm_num at this ⊢; exact this
 
 /-- Vodoravna reakcija roke.
@@ -898,16 +909,36 @@ example := sneg_odgovor 0 2.8125 1.6875 ((sneg_iff _ _ _).2 (by norm_num))
 
 /-! ## Pogoste napake, povzetek, za izpit -/
 
-/-- Enaka razdelitev F/2 na podpori: za silo F ≠ 0 le pri a = l/2.
+/-- Reakciji prostoležečega nosilca sta enaki natanko tedaj, ko je moment vseh bremen (sil navzdol s = (a, F)) glede na sredino razpona nič, torej ko gre
+rezultanta (če ni nič) skozi sredino; pri simetrični obtežbi (bremena t in njihove zrcalne slike) to velja.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#napaka-polovica
-besedilo: »To velja le pri simetrični obtežbi.« -/
-theorem napaka_polovica (l a F : ℝ) (hl : 0 < l) (hF : F ≠ 0) : Ravn (prosto l a F 0 (F / 2) (F / 2)) ↔ a = l / 2 := by
-  rw [prosto_iff hl, div_eq_div_iff two_ne_zero hl.ne', div_eq_div_iff two_ne_zero hl.ne']
-  constructor
-  · rintro ⟨-, -, h⟩; have : F * (2 * a - l) = 0 := by linarith
-    linarith [(mul_eq_zero.1 this).resolve_left hF]
-  · rintro rfl; exact ⟨rfl, by ring, by ring⟩
-example := napaka_polovica 5 2 3 (by norm_num) (by norm_num)
+besedilo: »To velja le, če gre rezultanta obtežbe skozi sredino razpona, npr. pri simetrični obtežbi.« -/
+theorem napaka_polovica (l : ℝ) (hl : 0 < l) (s : List (ℝ × ℝ)) (Ax Ay B : ℝ)
+    (h : Ravn ⟨((0, 0), (Ax, Ay)) :: ((l, 0), (0, B)) :: s.map (fun p => ((p.1, 0), (0, -p.2))), [], []⟩) :
+    (Ay = B ↔ (s.map fun p => p.2 * (p.1 - l / 2)).sum = 0) ∧
+      ∀ t : List (ℝ × ℝ), s = t ++ t.map (fun p => (l - p.1, p.2)) → Ay = B := by
+  obtain ⟨-, h1, h2⟩ := (superpozicija l hl s Ax Ay B).1 h
+  have k : (s.map fun p => p.2 * (l - p.1) / l).sum - (s.map fun p => p.2 * p.1 / l).sum = -2 / l * (s.map fun p => p.2 * (p.1 - l / 2)).sum := by
+    clear h h1 h2
+    induction s with
+    | nil => simp
+    | cons p s ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [mul_add, ← ih]; field_simp; ring
+  have m : Ay = B ↔ (s.map fun p => p.2 * (p.1 - l / 2)).sum = 0 := by
+    rw [h1, h2, ← sub_eq_zero, k]
+    constructor
+    · intro h; exact (mul_eq_zero.1 h).resolve_left (by have := hl.ne'; field_simp; norm_num)
+    · intro h; rw [h, mul_zero]
+  refine ⟨m, ?_⟩
+  rintro t rfl
+  rw [m]; clear * -
+  induction t with
+  | nil => simp
+  | cons p t ih =>
+    simp only [List.map_append, List.sum_append, List.map_cons, List.sum_cons, List.cons_append] at ih ⊢
+    linarith
+example := (napaka_polovica 8 (by norm_num) [(2, 12), (6, 12)] 0 12 12 ((superpozicija 8 (by norm_num) _ _ _ _).2 (by norm_num))).2 [(2, 12)] (by norm_num)
 
 /-- Konzola brez momenta vpetja: momentna enačba nima rešitve.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#napaka-vpetje
@@ -923,16 +954,17 @@ trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#povzetek-ravnotezje
 besedilo: »Ravnotežje: $\sum\vec{F} = 0$ in $\sum\vec{M} = 0$; v ravnini tri enačbe, npr. $\sum F_x = 0$, $\sum F_y = 0$, $\sum M_A = 0$.« -/
 theorem povzetek_ravnotezje (S : Obt) (A : T) : Ravn S ↔ Fx S = 0 ∧ Fy S = 0 ∧ Mo S A = 0 := ravn_iff S A
 
-/-- Povzetek določenosti: n < 3 (nekatere obtežbe neuravnotežene), n = 3 neodvisnih (natanko ena rešitev), n > 3 (rešitev ni edina).
+/-- Povzetek določenosti: n < 3 (nekatere obtežbe neuravnotežene), n = 3 neodvisnih (natanko ena rešitev), n > 3 (rešitev ni edina;
+pri podporah, ki preprečijo vse premike, tudi obstaja).
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#povzetek-dolocen
-besedilo: »Statično določeno: $n = 3$ pravilno razporejenih reakcij; $n < 3$ mehanizem, $n > 3$ nedoločeno.« -/
+besedilo: »Statično določeno: $n = 3$ pravilno razporejenih reakcij; $n < 3$ mehanizem, $n > 3$ (in podpore preprečijo vse premike) nedoločeno.« -/
 theorem povzetek_dolocen (n : ℕ) (R : Fin n → Fin 3 → ℝ) : (n = 3 → LinearIndependent ℝ R → ∀ w, ∃! X, Resi R w X) ∧ (n < 3 → ∃ w, ∀ X, ¬ Resi R w X) ∧
-    (3 < n → ∀ w X, Resi R w X → ∃ Y, Y ≠ X ∧ Resi R w Y) := by
-  refine ⟨?_, resi_ne R, fun h w X => resi_vec R h w X⟩
+    (3 < n → (∀ w X, Resi R w X → ∃ Y, Y ≠ X ∧ Resi R w Y) ∧ (Submodule.span ℝ (Set.range R) = ⊤ → ∀ w, ∃ X, Resi R w X)) := by
+  refine ⟨?_, resi_ne R, fun h => nedolocen n h R⟩
   rintro rfl h; exact resi_ena R h
 example := (povzetek_dolocen 3 _).1 rfl li_prosto
 example := (povzetek_dolocen 2 (![enot (0, 0) (1, 0), enot (0, 0) (0, 1)])).2.1 (by norm_num)
-example := (povzetek_dolocen 4 (fun _ => enot (0, 0) (1, 0))).2.2 (by norm_num) 0 0 (by simp [Resi])
+example := ((povzetek_dolocen 4 (fun _ => enot (0, 0) (1, 0))).2.2 (by norm_num)).1 0 0 (by simp [Resi])
 
 /-- Povzetek: prostoležeči nosilec, b = l − a.
 trditev: UNI-ULFKKT-NVARGRAD/ravnotezje-togega-telesa#povzetek-prosto

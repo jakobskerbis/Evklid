@@ -66,13 +66,13 @@ Vezje vsebuje tudi tokovni vir. Zakaj ga pri računanju $R_\mathrm{Th}$ nadomest
 Izklopljen vir mora dajati nič svoje količine. Tokovni vir daje tok, zato izklopljen pomeni $I = 0$, kar so odprte sponke. Kratek stik bi pomenil $U = 0$, to je izklopljen *napetostni* vir.
 :::
 
-**4. Nortonov izrek.** Isto vezje lahko nadomestimo tudi z idealnim tokovnim virom $I_\mathrm{N}$ in vzporednim uporom $R_\mathrm{N} = R_\mathrm{Th}$. Tok $I_\mathrm{N}$ je tok kratkega stika med sponkama. Obe nadomestitvi povezuje
+**4. Nortonov izrek.** Isto vezje lahko nadomestimo tudi z idealnim tokovnim virom $I_\mathrm{N}$ in vzporednim uporom $R_\mathrm{N} = R_\mathrm{Th}$. Tok $I_\mathrm{N}$ je tok kratkega stika med sponkama. Nortonov vir obstaja le pri $R_\mathrm{Th} \neq 0$. Obe nadomestitvi povezuje
 
 $$U_\mathrm{Th} = R_\mathrm{Th} \cdot I_\mathrm{N}.$$
 
-Zato zadostujeta katerikoli dve od treh meritev: napetost odprtih sponk, tok kratkega stika, upornost izklopljenega vezja. V laboratoriju $R_\mathrm{Th}$ pogosto dobimo kot $\frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ker virov iz naprave ne moremo »izklopiti«.
+Kadar sta $U_\mathrm{Th}$ in $I_\mathrm{N}$ različna od nič, zadostujeta katerikoli dve od treh meritev: napetost odprtih sponk, tok kratkega stika, upornost izklopljenega vezja. V laboratoriju $R_\mathrm{Th}$ pogosto dobimo kot $\frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ker virov iz naprave ne moremo »izklopiti«.
 
-**Krmiljeni viri.** Krmiljen vir ni vir energije, temveč del vezja: njegova vrednost je odvisna od toka ali napetosti drugje v vezju. Zato ga pri računanju $R_\mathrm{Th}$ *ne izklopimo*. Upornosti tedaj ne moremo sešteti kot zaporedne in vzporedne vezave. Uporabimo eno od dveh poti: $R_\mathrm{Th} = \frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ali pa izklopimo le neodvisne vire, na sponke priključimo testni vir $U_\mathrm{t}$ in izračunamo tok $I_\mathrm{t}$, ki ga ta požene v vezje; tedaj je $R_\mathrm{Th} = \frac{U_\mathrm{t}}{I_\mathrm{t}}$.
+**Krmiljeni viri.** Krmiljen vir ni neodvisen vir: njegova vrednost je določena s tokom ali napetostjo drugje v vezju. Zato ga pri računanju $R_\mathrm{Th}$ *ne izklopimo*. Upornosti tedaj ne moremo sešteti kot zaporedne in vzporedne vezave. Uporabimo eno od dveh poti: $R_\mathrm{Th} = \frac{U_\mathrm{Th}}{I_\mathrm{N}}$, ali pa izklopimo le neodvisne vire, na sponke priključimo testni vir $U_\mathrm{t}$ in izračunamo tok $I_\mathrm{t}$, ki ga ta požene v vezje; tedaj je $R_\mathrm{Th} = \frac{U_\mathrm{t}}{I_\mathrm{t}}$.
 
 Primer: vir $12\,\mathrm{V}$ z uporom $4\,\Omega$ do sponke A, od A proti masi upor $4\,\Omega$ in napetostno krmiljen tokovni vir, ki iz A odvaja tok $g U_\mathrm{A}$ z $g = 0{,}25\,\mathrm{S}$. Odprte sponke: $\frac{12 - U_\mathrm{A}}{4} = \frac{U_\mathrm{A}}{4} + 0{,}25\,U_\mathrm{A}$ da $U_\mathrm{Th} = 4\,\mathrm{V}$. Kratek stik: $U_\mathrm{A} = 0$, krmiljeni vir ne vodi, $I_\mathrm{N} = \frac{12}{4} = 3\,\mathrm{A}$. Torej $R_\mathrm{Th} = \frac{4}{3}\,\Omega$. Testni vir da isto: $I_\mathrm{t} = \frac{U_\mathrm{t}}{4} + \frac{U_\mathrm{t}}{4} + 0{,}25\,U_\mathrm{t} = 0{,}75\,U_\mathrm{t}$. Kdor bi krmiljeni vir »izklopil«, bi dobil napačnih $2\,\Omega$.
 

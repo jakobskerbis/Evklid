@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFGG-GTRDNOST/strig-pri-upogibu.md
-sha256: f21a4b5ab64bb3c01a5e5ed36a7e84861f1a35743c01a16351924cd3438e9c11
+sha256: d961b7f1206d6d00e8e7fca0e9047e3414ebc5cb451a7ac9f0739376c93e8d17
 Model: prerez je funkcija širine w(ζ) po višini ζ od nevtralne osi; ploščina, statični moment S_y in vztrajnostni moment I_y so integrali `mo 0`, `mo 1`, `mo 2` (∫ ζⁿ w dζ). Normalna napetost je
 σ = Mζ/I_y (Bernoulli, predpostavka lekcije), strižna je po širini reza enakomerna (`zur` = T S_y/(I_y b)); formula Žuravskega je izpeljana iz ravnotežja odrezanega kosa vsake dolžine
 (`Kos`). Pravokotnik, krog in kolobar imajo prave širine, I- in T-prerez pa stopničasto širino, zato so vsi S_y in I_y izračunani z integrali. Sile so v N, dolžine v mm, napetosti v MPa.
@@ -398,11 +398,14 @@ theorem p1_najvecja : IsGreatest (prav 12000 100 200 '' Icc (-(200 / 2)) (200 / 
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p1-cetrtina
 besedilo: »Na $z = h/4$: $1 - 4 \cdot (1/4)^2 = 0{,}75$, zato $\tau = 0{,}75 \cdot 0{,}90\,\mathrm{MPa} = 0{,}675\,\mathrm{MPa}$.« -/
 theorem p1_cetrtina : (1 - 4 * (1 / 4) ^ 2 : ℝ) = 0.75 ∧ prav 12000 100 200 (200 / 4) = 0.75 * 0.90 ∧ (0.75 * 0.90 : ℝ) = 0.675 := by rw [p1v]; norm_num
-/-- 5. Odgovor.
+/-- 5. Odgovor; napetost na nevtralni osi je največja v prerezu.
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p1-odgovor
 besedilo: »povprečje je $0{,}60\,\mathrm{MPa}$, največja napetost $0{,}90\,\mathrm{MPa}$ na nevtralni osi, na četrtini višine $0{,}675\,\mathrm{MPa}$, na robu nič« -/
-theorem p1_odgovor : 12000 / mo 0 (fun _ => 100) (-(200 / 2)) (200 / 2) = 0.60 ∧ prav 12000 100 200 0 = 0.90 ∧ prav 12000 100 200 (200 / 4) = 0.675 ∧ prav 12000 100 200 (200 / 2) = 0 := by
-  rw [p1_ploscina.1, p1v, p1v, p1v]; norm_num
+theorem p1_odgovor : 12000 / mo 0 (fun _ => 100) (-(200 / 2)) (200 / 2) = 0.60 ∧ prav 12000 100 200 0 = 0.90 ∧ prav 12000 100 200 (200 / 4) = 0.675 ∧ prav 12000 100 200 (200 / 2) = 0 ∧
+    IsGreatest (prav 12000 100 200 '' Icc (-(200 / 2)) (200 / 2)) 0.90 := by
+  refine ⟨?_, ?_, ?_, ?_, p1_najvecja.2.2 ▸ p1_najvecja.1⟩
+  · rw [p1_ploscina.1]; norm_num
+  all_goals rw [p1v]; norm_num
 /-- Tok in razmik skupaj: pri stalnem toku q = TS_y/I_y > 0 sredstvo z nosilnostjo F₁ zadošča do razmika F₁/q.
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p2-formula
 besedilo: »$q = \dfrac{T\,S_y}{I_y}$, $s = \dfrac{F_1}{q}$« -/
@@ -474,17 +477,18 @@ besedilo: »Na nevtralni osi dodamo še zgornjo polovico stojine: $S_{max} = 1{,
 theorem p3_na_osi : mo 1 iw 0 100 = 1.14 * 10 ^ 5 + 6 * 90 * 45 ∧ mo 1 iw 0 100 = 1.383 * 10 ^ 5 ∧ IsGreatest (zur 30000 iw (-100) 100 '' Icc (-100) 100) (zur 30000 iw (-100) 100 0) ∧ |zur 30000 iw (-100) 100 0 - 28.1| < 0.05 := by
   rw [iw_S.1 0 (by norm_num)]
   exact ⟨by norm_num, by norm_num, iw_max _ (by norm_num), by rw [iw_t (by norm_num)]; norm_num [abs_lt]⟩
-/-- 5. Potek po stojini je kvadraten; delež stojine.
+/-- 5. Potek po stojini je kvadraten, pri 30 kN od 23,2 (stik s pasom) do 28,1 (nevtralna os); delež stojine.
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p3-delez
 besedilo: »Po stojini se napetost spreminja parabolično od $23{,}2$ do $28{,}1\,\mathrm{MPa}$. Integral $\int \tau\,t_s\,\mathrm{d}z$ po stojini da okoli $0{,}953\,T$: stojina nosi $95\,\%$ prečne sile« -/
 theorem p3_delez (T : ℝ) (hT : 0 < T) : (∀ z ∈ Icc (-90 : ℝ) 90, zur T iw (-100) 100 z = zur T iw (-100) 100 0 - 3 * T / (24596000 * 6) * z ^ 2) ∧ |(∫ z in (-90 : ℝ)..90, zur T iw (-100) 100 z * 6) / T - 0.953| < 0.0005 ∧
-    |(∫ z in (-90 : ℝ)..90, zur T iw (-100) 100 z * 6) / T - 0.95| < 0.005 := by
+    |(∫ z in (-90 : ℝ)..90, zur T iw (-100) 100 z * 6) / T - 0.95| < 0.005 ∧
+    |zur 30000 iw (-100) 100 90 - 23.2| < 0.05 ∧ |zur 30000 iw (-100) 100 0 - 28.1| < 0.05 := by
   have e : (∫ z in (-90 : ℝ)..90, zur T iw (-100) 100 z * 6) / T = 23436000 / 24596000 := by
     rw [show (∫ z in (-90 : ℝ)..90, zur T iw (-100) 100 z * 6) = ∫ z in (-90 : ℝ)..90, (T * 138300 / 24596000 - T * 3 / 24596000 * z ^ 2) from
       intervalIntegral.integral_congr fun z hz => by rw [uIcc_of_le (by norm_num)] at hz; simp only [iw_t hz]; ring,
       intervalIntegral.integral_sub (by simp) ((by fun_prop : Continuous fun z : ℝ => T * 3 / 24596000 * z ^ 2).intervalIntegrable _ _), intervalIntegral.integral_const_mul, integral_pow, intervalIntegral.integral_const, smul_eq_mul]
     field_simp; norm_num
-  refine ⟨fun z hz => by rw [iw_t hz, iw_t (by norm_num)]; ring, ?_, ?_⟩ <;> rw [e] <;> norm_num [abs_lt]
+  refine ⟨fun z hz => by rw [iw_t hz, iw_t (by norm_num)]; ring, ?_, ?_, p3_pod_pasom.2, p3_na_osi.2.2.2⟩ <;> rw [e] <;> norm_num [abs_lt]
 example := (p3_delez 30000 (by norm_num)).1 90 (by norm_num)
 /-- 6. Približek je okrog 1 % pod največjo napetostjo.
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p3-priblizek
@@ -504,7 +508,7 @@ trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#p3-odgovor
 besedilo: »$I_y \approx 2{,}46 \cdot 10^7\,\mathrm{mm^4}$; v stojini $23{,}2\,\mathrm{MPa}$ pod pasom in $28{,}1\,\mathrm{MPa}$ na osi; stojina nosi $95\,\%$ sile; zvara prenašata $139\,\mathrm{N/mm}$ z napetostjo okoli $23\,\mathrm{MPa}$« -/
 theorem p3_odgovor : |mo 2 iw (-100) 100 - 2.46 * 10 ^ 7| < 0.005 * 10 ^ 7 ∧ |zur 30000 iw (-100) 100 90 - 23.2| < 0.05 ∧ |zur 30000 iw (-100) 100 0 - 28.1| < 0.05 ∧
     |(∫ z in (-90 : ℝ)..90, zur 30000 iw (-100) 100 z * 6) / 30000 - 0.95| < 0.005 ∧ |tok 30000 iw (-100) 100 90 - 139| < 0.5 ∧ |tok 30000 iw (-100) 100 90 / (2 * 3) - 23| < 0.5 :=
-  ⟨p3_vztrajnostni.2, p3_pod_pasom.2, p3_na_osi.2.2.2, (p3_delez 30000 (by norm_num)).2.2, p3_tok.2, by rw [p3_tok.1]; norm_num [abs_lt]⟩
+  ⟨p3_vztrajnostni.2, p3_pod_pasom.2, p3_na_osi.2.2.2, (p3_delez 30000 (by norm_num)).2.2.1, p3_tok.2, by rw [p3_tok.1]; norm_num [abs_lt]⟩
 
 /-! ## Primer 4 -/
 
@@ -676,8 +680,9 @@ theorem n1_dopustna (T : ℝ) : 1.0 < zur 15000 (tw 92) (-148) 92 52 ∧ zur T (
 trditev: UNI-ULFGG-GTRDNOST/strig-pri-upogibu#n1-odgovor
 besedilo: »Odgovor: nevtralna os je $92\,\mathrm{mm}$ pod vrhom, $I_y \approx 1{,}10 \cdot 10^8\,\mathrm{mm^4}$; v lepilu je $1{,}31\,\mathrm{MPa}$, največja napetost $1{,}49\,\mathrm{MPa}$ v stojini na nevtralni osi; lepilo ne zdrži, dopustna sila je okoli $11{,}5\,\mathrm{kN}$ (ali širši stik). Opazi, da povprečje $T/A_s$ po stojini ($15\,000/12\,000 = 1{,}25\,\mathrm{MPa}$) nevarnost podceni.« -/
 theorem n1_odgovor : mo 1 (tw 92) (92 - 240) 92 = 0 ∧ |mo 2 (tw 92) (-148) 92 - 1.10 * 10 ^ 8| < 0.005 * 10 ^ 8 ∧ |zur 15000 (tw 92) (-148) 92 52 - 1.31| < 0.005 ∧ |zur 15000 (tw 92) (-148) 92 0 - 1.49| < 0.005 ∧
-    ¬ zur 15000 (tw 92) (-148) 92 52 ≤ 1.0 ∧ (∃ D, (∀ T, zur T (tw 92) (-148) 92 52 ≤ 1.0 ↔ T ≤ D) ∧ |D - 11500| < 50) ∧ 15000 / mo 0 (tw 92) (-148) 52 = 1.25 ∧ 1.25 < zur 15000 (tw 92) (-148) 92 52 := by
-  refine ⟨(n1_tezisce 92).2.2 rfl, by rw [tw_v.2]; norm_num [abs_lt], n1_lepilo.2.1, n1_najvecja.2.1, not_le.2 (n1_dopustna 0).1, ⟨15000 * 1.0 / zur 15000 (tw 92) (-148) 92 52, fun T => ?_, ?_⟩, ?_, ?_⟩
+    ¬ zur 15000 (tw 92) (-148) 92 52 ≤ 1.0 ∧ (∃ D, (∀ T, zur T (tw 92) (-148) 92 52 ≤ 1.0 ↔ T ≤ D) ∧ |D - 11500| < 50) ∧ 15000 / mo 0 (tw 92) (-148) 52 = 1.25 ∧ 1.25 < zur 15000 (tw 92) (-148) 92 52 ∧
+    IsGreatest (zur 15000 (tw 92) (-148) 92 '' Icc (-148) 92) (zur 15000 (tw 92) (-148) 92 0) := by
+  refine ⟨(n1_tezisce 92).2.2 rfl, by rw [tw_v.2]; norm_num [abs_lt], n1_lepilo.2.1, n1_najvecja.2.1, not_le.2 (n1_dopustna 0).1, ⟨15000 * 1.0 / zur 15000 (tw 92) (-148) 92 52, fun T => ?_, ?_⟩, ?_, ?_, n1_najvecja.1⟩
   · obtain ⟨-, -, D, h, rfl, -⟩ := n1_dopustna T; exact h
   · obtain ⟨-, -, D, -, rfl, h, -⟩ := n1_dopustna 0; exact h
   · rw [n1_ploscini.2.1]; norm_num

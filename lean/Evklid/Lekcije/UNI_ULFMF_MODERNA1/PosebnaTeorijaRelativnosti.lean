@@ -4,10 +4,10 @@ sha256: 9a8243784e608f3856adc603535540aa007e63ce2f3ff9af366e367906d4e42f
 Model: vse količine so realna števila. `gam v c` = 1/√(1 − v²/c²); `lx`, `lt` sta Lorentzovi transformaciji za sistem S', ki se giblje s hitrostjo v v smeri +x; dogodek je par (x, t).
 Kjer lekcija meri v svetlobnih letih in letih, je c = 1; energije in pc so v MeV. Einsteinovi načeli nastopata kot predpostavki izpeljav: hitrost svetlobe je v obeh sistemih c
 (svetlobna ura `Ura`, blisk) in obratna zveza ima enako obliko. Iz njiju sta izpeljana faktor γ in transformaciji. Gibalna količina je masa krat premik na lastni čas,
-celotna energija pa c² krat masa krat čas sistema na lastni čas (`Gib`, `Ene`); obrazca γmv in γmc² sta izpeljana. Kinetična energija je delo sile dp/dt na poti (`delo_sile`).
+celotna energija pa c² krat masa krat čas sistema na lastni čas (`Gib`, `Ene`); obrazca γmv in γmc² sledita iz teh definicij. Kinetična energija je delo sile dp/dt na poti (`delo_sile`).
 Razpad piona je ohranitev energije in gibalne količine. »v ≪ c« je limita c → ∞ pri stalnem v. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta; kjer lekcija računa z
 zaokroženo vmesno vrednostjo, je to povedano pri izreku.
-Ni v Leanu: da načeli veljata v naravi; da se prečne razsežnosti ne spremenijo (y' = y, z' = z, predpostavka modela); da se γmv ohranja pri trkih; obstoj inercialnih sistemov; povprečni
+Ni v Leanu: da načeli veljata v naravi; da se prečne razsežnosti ne spremenijo (y' = y, z' = z, predpostavka modela); da se γmv ohranja pri trkih; da ima mirujoče telo energijo mc² (konstanta je v definiciji `Ene`); obstoj inercialnih sistemov; povprečni
 življenjski čas kot statistična količina (pot je le hitrost krat čas); poraba elektrike na svetu; pospeševalniki, navigacija; zemljevida kot zgodba; vprašanja in besedila nalog.
 -/
 module
