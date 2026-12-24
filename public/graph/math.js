@@ -103,8 +103,8 @@ const gcd2 = (a, b) => {
 const sorted = (l) => [...l].filter(Number.isFinite).sort((a, b) => a - b);
 const mean = (l) => (l.length ? l.reduce((s, v) => s + v, 0) / l.length : NaN);
 const variance = (l, sample = true) => {
-  const m = mean(l);
-  return l.length > (sample ? 1 : 0) ? l.reduce((s, v) => s + (v - m) ** 2, 0) / (l.length - (sample ? 1 : 0)) : NaN;
+  const m = mean(l.map((v) => v - l[0])); // odkloni glede na prvi podatek: 4,5·10¹⁵ in 4,5·10¹⁵ + 1 (AUDIT-301)
+  return l.length > (sample ? 1 : 0) ? l.reduce((s, v) => s + (v - l[0] - m) ** 2, 0) / (l.length - (sample ? 1 : 0)) : NaN;
 };
 const median = (l) => {
   const s = sorted(l);
@@ -193,7 +193,7 @@ const MULTI = {
   max: (...a) => Math.max(...a),
   mod: (a, b) => ((a % b) + b) % b,
   gcd: (...a) => a.reduce(gcd2),
-  lcm: (...a) => a.reduce((x, y) => Math.abs(Math.round(x) * Math.round(y)) / gcd2(x, y)),
+  lcm: (...a) => a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y)))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
   nCr: (n, k) => genBinom(n, k, true),
   nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),

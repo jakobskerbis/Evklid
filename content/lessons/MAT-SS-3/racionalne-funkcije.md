@@ -46,7 +46,7 @@ $$f(x) = \frac{p(x)}{q(x)}$$
 
 Tu $q$ ni ničelni polinom. Definirana je povsod razen v ničlah imenovalca.
 
-**Ničle, poli in luknje.** Najprej števec in imenovalec razcepi ter okrajšaj skupne faktorje. Po krajšanju so ničle funkcije ničle števca, poli pa ničle imenovalca. Če je $c$ ničla obeh, faktor $(x - c)$ okrajšaš. Če ga po krajšanju v imenovalcu ni več, namesto pola ostane v grafu le prazna točka, **luknja**. Funkcija tam še vedno ni definirana.
+**Ničle, poli in luknje.** Najprej števec in imenovalec razcepi ter okrajšaj skupne faktorje. Po krajšanju so ničle funkcije ničle števca (razen v luknjah), poli pa ničle imenovalca. Če je $c$ ničla obeh, faktor $(x - c)$ okrajšaš. Če ga po krajšanju v imenovalcu ni več, namesto pola ostane v grafu le prazna točka, **luknja**. Funkcija tam še vedno ni definirana.
 
 **Stopnja pola.** Če je v imenovalcu faktor $(x - c)^m$, je $c$ pol stopnje $m$. Velja isto kot pri ničlah polinoma: pri lihi stopnji ima graf na obeh straneh pola nasproten predznak (ena veja $+\infty$, druga $-\infty$), pri sodi stopnji gresta obe veji v isto smer.
 
@@ -197,7 +197,7 @@ Pogoji: imenovalci $\ne 0$; obe strani pomnožimo z najmanjšim skupnim imenoval
 $$f(x) = \frac{p(x)}{q(x)}$$
 
 - Definirana je povsod razen v ničlah imenovalca.
-- Po krajšanju so **ničle** iz števca, **poli** iz imenovalca.
+- Po krajšanju so **ničle** iz števca (razen v luknjah), **poli** iz imenovalca.
 - Okrajšan skupni faktor pusti **luknjo**.
 - Pri polu je **navpična asimptota**; graf je nikoli ne seka.
 
@@ -222,7 +222,7 @@ $$f(x) = \frac{p(x)}{q(x)}$$
 
 **Formule**
 - $f(x) = \dfrac{p(x)}{q(x)}$, $D_f$: vsi $x$ s $q(x) \ne 0$ (na pamet)
-- po krajšanju: ničle iz $p$, poli iz $q$ (na pamet)
+- po krajšanju: ničle iz $p$ (razen v luknjah), poli iz $q$ (na pamet)
 - števec nižje stopnje: vodoravna asimptota $y = 0$ (na pamet)
 - enaki stopnji: vodoravna asimptota $y = \frac{a_n}{b_n}$ (na pamet)
 - števec višji za $1$: poševna asimptota $y = k(x)$, $k$ je količnik $p : q$ (na pamet)
@@ -282,7 +282,7 @@ d) Narišite graf funkcije $f$. (2 točki)
 :::premisli
 Kaj je racionalna funkcija in kako določimo njeno definicijsko območje, ničle in pole?
 ---
-Racionalna funkcija je količnik dveh polinomov $f(x) = \frac{p(x)}{q(x)}$, kjer $q$ ni ničelni polinom. Definirana je za vsa realna števila razen ničel imenovalca. Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca, poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.
+Racionalna funkcija je količnik dveh polinomov $f(x) = \frac{p(x)}{q(x)}$, kjer $q$ ni ničelni polinom. Definirana je za vsa realna števila razen ničel imenovalca. Ko števec in imenovalec razcepimo in okrajšamo skupne faktorje, so ničle funkcije ničle števca (razen v luknjah), poli pa ničle imenovalca. Če se faktor $(x - c)$ iz imenovalca povsem okrajša, ima graf pri $x = c$ luknjo in ne pola.
 :::
 
 ### Ustno vprašanje 2
