@@ -28,3 +28,11 @@ test("AUDIT-274: brez decimalne vejice je pika decimalna, nejasen zapis ostane n
   for (const s of ["12.34,5 m → km", "1·10⁻ m → nm"])
     assert.equal(evaluate(s, {}).error?.code, "unitTarget", s);
 });
+
+test("AUDIT-274: pri decimalni piki (angleščina) »1.234,5« ni število, ostane navodilo", () => {
+  assert.equal(
+    evaluate("1.234,5 m → km", { comma: false }).error?.code,
+    "unitTarget",
+  );
+  assert.equal(evaluate("1 · 10⁻⁹ m → nm", { comma: false }).value, 1);
+});
