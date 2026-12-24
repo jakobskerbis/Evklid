@@ -137,10 +137,10 @@ Pri izotermi kopel sproti vrača energijo, ki jo plin odda kot delo. Pri adiabat
 |---|---|---|
 | izohorna | $0$ | $nC_V\Delta T$ |
 | izobarna | $-p\Delta V$ | $nC_p\Delta T$ |
-| izotermna, rev. | $-nRT\ln\frac{V_2}{V_1}$ | $nRT\ln\frac{V_2}{V_1}$ |
+| izotermna | $-nRT\ln\frac{V_2}{V_1}$ | $nRT\ln\frac{V_2}{V_1}$ |
 | adiabatna | $nC_V\Delta T$ | $0$ |
 
-Izohorna sprememba poteka pri stalni prostornini, izobarna pri stalnem tlaku. V vseh štirih vrsticah je $\Delta U = nC_V\Delta T$ in $\Delta H = nC_p\Delta T$.
+Izohorna sprememba poteka pri stalni prostornini, izobarna pri stalnem tlaku. Izraza za izotermno spremembo veljata, če je ta reverzibilna. V vseh štirih vrsticah je $\Delta U = nC_V\Delta T$ in $\Delta H = nC_p\Delta T$.
 
 ### Kako se lotiš naloge
 

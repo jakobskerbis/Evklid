@@ -59,7 +59,7 @@ in eno pravilo: odvod postane množenje s $s$.
 
 **Izpeljava.** Z integracijo po delih dobimo
 
-$$\int_0^\infty e^{-st} f'(t)\,dt = \left[e^{-st} f(t)\right]_0^\infty + s \int_0^\infty e^{-st} f(t)\,dt$$
+$$\begin{aligned}\int_0^\infty e^{-st} f'(t)\,dt &= \left[e^{-st} f(t)\right]_0^\infty \\ &\quad + s \int_0^\infty e^{-st} f(t)\,dt\end{aligned}$$
 
 Pri dovolj velikem realnem delu $s$ je vrednost na zgornji meji enaka nič, zato je transformiranka odvoda $sF(s) - f(0)$.
 
@@ -73,7 +73,11 @@ Zapis je spet »izhod je nekaj krat vhod«. Na mestu števila $K$ zdaj stoji fun
 
 $$G(s) = \frac{Y(s)}{U(s)}$$
 
-Enačbi $a_n y^{(n)} + \dots + a_0 y = b_m u^{(m)} + \dots + b_0 u$ pripada ulomek dveh polinomov
+Enačbi
+
+$$a_n y^{(n)} + \dots + a_0 y = b_m u^{(m)} + \dots + b_0 u$$
+
+pripada ulomek dveh polinomov
 
 $$G(s) = \frac{b_m s^m + \dots + b_1 s + b_0}{a_n s^n + \dots + a_1 s + a_0}$$
 
@@ -89,7 +93,7 @@ $$p = -\frac{1}{T}$$
 
 Da ločimo njuni vlogi, damo na vhod stopnico velikosti $u_0$, torej $U(s) = u_0/s$. Izhod razcepimo na parcialna ulomka:
 
-$$Y(s) = \frac{K u_0}{s(Ts + 1)} = K u_0\left(\frac{1}{s} - \frac{1}{s + 1/T}\right)$$
+$$\begin{aligned}Y(s) &= \frac{K u_0}{s(Ts + 1)} \\ &= K u_0\left(\frac{1}{s} - \frac{1}{s + 1/T}\right)\end{aligned}$$
 
 S tabelo preberemo **odziv na stopnico**:
 
@@ -162,7 +166,7 @@ $$p_{1,2} = -\sigma \pm \mathrm{j}\omega_d$$
 
 s $\sigma = \zeta\omega_0$ in $\omega_d = \omega_0\sqrt{1 - \zeta^2}$. Odziv na stopnico je
 
-$$y(t) = K u_0\left[1 - e^{-\sigma t}\left(\cos\omega_d t + \frac{\sigma}{\omega_d}\sin\omega_d t\right)\right]$$
+$$\begin{aligned}y(t) = K u_0\Big[1 - e^{-\sigma t}\Big(&\cos\omega_d t \\ &+ \frac{\sigma}{\omega_d}\sin\omega_d t\Big)\Big]\end{aligned}$$
 
 Realni del pola določa, kako hitro nihanje zamre, imaginarni pa, kako hitro niha.
 
@@ -246,9 +250,9 @@ Hitrejša. Karakteristična enačba je $0{,}4s + 1 + 0{,}15 \cdot 20 = 0$, torej
 
 ## Rešeni primeri
 
-### Primer 1: grelna posoda (energetika)
+### Primer 1: pretočni grelnik vode (energetika)
 
-Posodo z vodo v kotlovnici segreva električni grelnik z močjo $P$. Voda in posoda imata toplotno kapaciteto $C = 210\,\mathrm{kJ/K}$ (toliko toplote ju segreje za $1\,\mathrm{K}$), skozi steno pa uhaja $h = 70\,\mathrm{W}$ toplotnega toka na vsak kelvin razlike do okolice. Za temperaturno razliko do okolice $\vartheta$ velja $C\vartheta' + h\vartheta = P$. Na začetku ima voda temperaturo okolice. Določi prenosno funkcijo od moči do $\vartheta$, pol, končno razliko pri $2800\,\mathrm{W}$ in čas, v katerem doseže $95\,\%$ te razlike.
+V dobro izolirani posodi je $50\,\mathrm{l}$ vode, ki jo električni grelnik z močjo $P$ segreva, mešalo pa meša. Njena toplotna kapaciteta je $C = 210\,\mathrm{kJ/K}$ (toliko toplote jo segreje za $1\,\mathrm{K}$). Vsako minuto priteče $1\,\mathrm{l}$ vode s temperaturo okolice, prav toliko segrete odteče. Odtok zato odnaša $h = 70\,\mathrm{W}$ na vsak kelvin razlike do okolice. Za temperaturno razliko do okolice $\vartheta$ velja $C\vartheta' + h\vartheta = P$. Na začetku ima voda temperaturo okolice. Določi prenosno funkcijo od moči do $\vartheta$, pol, končno razliko pri $2800\,\mathrm{W}$ in čas, v katerem doseže $95\,\%$ te razlike.
 
 **Podatki:** $C = 210\,000\,\mathrm{J/K}$, $h = 70\,\mathrm{W/K}$, $P_0 = 2800\,\mathrm{W}$, $\vartheta(0) = 0$
 **Iščemo:** $G(s)$, pol $p$, $\vartheta(\infty)$, $t_{95}$
@@ -260,9 +264,9 @@ $G(s) = \dfrac{K}{Ts + 1}$, $\quad \vartheta(t) = K P_0\left(1 - e^{-t/T}\right)
 **Rešitev:**
 
 1. Odvod nadomestimo z množenjem s $s$ in delimo s $h$, da dobimo standardno obliko: $G(s) = \dfrac{1/h}{(C/h)s + 1}$.
-2. Preberemo $K = \dfrac{1}{70} \approx 0{,}0143$ (v $\mathrm{K/W}$) in $T = \dfrac{210000}{70} = 3000$ (v sekundah, torej $50$ minut).
-3. Pol je $p = -\dfrac{1}{3000}$ (v $\mathrm{s^{-1}}$). Je negativen, sistem je stabilen, zato smemo uporabiti izrek o končni vrednosti.
-4. Končna razlika: $G(0)\,P_0 = \dfrac{2800}{70} = 40$ (v kelvinih).
+2. Preberemo $K = 1/70 \approx 0{,}0143$ (v $\mathrm{K/W}$) in $T = 210\,000/70 = 3000$ (v sekundah, torej $50$ minut).
+3. Pol je $p = -1/3000$ (v $\mathrm{s^{-1}}$). Je negativen, sistem je stabilen, zato smemo uporabiti izrek o končni vrednosti.
+4. Končna razlika: $G(0)\,P_0 = 2800/70 = 40$ (v kelvinih).
 5. Do cilja manjka še $5\,\%$, torej je $e^{-t/T} = 0{,}05$. Sledi $t_{95} = 3000\ln 20 \approx 8987$ sekund. To je pričakovanih $3T$.
 6. Odgovor: voda se ustali $40\,\mathrm{K}$ nad okolico, $95\,\%$ te razlike doseže po približno $150$ minutah. Močnejši grelnik bi dal višjo končno temperaturo, časovna konstanta $50$ minut pa bi ostala.
 
@@ -279,11 +283,11 @@ $\omega_k = K u_0$, $\quad t_{2\%} = T\ln 50$
 
 **Rešitev:**
 
-1. Napetosti: $u_A = \dfrac{120}{20} = 6$ in $u_B = \dfrac{120}{10} = 12$ (v voltih). Manjše ojačenje popravimo z večjo napetostjo.
+1. Napetosti: $u_A = 120/20 = 6$ in $u_B = 120/10 = 12$ (v voltih). Manjše ojačenje popravimo z večjo napetostjo.
 2. Umiritvena časa iz $e^{-t/T} = 0{,}02$: $t_A = 0{,}4 \cdot \ln 50 \approx 1{,}565$ in $t_B = 0{,}1 \cdot \ln 50 \approx 0{,}391$ (v sekundah).
 3. Pogon B prihrani pri zagonu $0{,}3 \cdot \ln 50 \approx 1{,}174$ sekunde, ker se odštejeta časovni konstanti.
 4. Dnevni prihranek: $2000 \cdot 1{,}174 \cdot 0{,}01 = 23{,}48$ evra.
-5. Razlika cen je $900$ evrov, zato je $n = \dfrac{900}{23{,}48} \approx 38{,}3$.
+5. Razlika cen je $900$ evrov, zato je $n = 900/23{,}48 \approx 38{,}3$.
 6. Odgovor: pogona potrebujeta $6\,\mathrm{V}$ in $12\,\mathrm{V}$; dražji pogon B se povrne v 39. delovnem dnevu. Pri linijah z malo zagoni bi bila odločitev lahko obratna.
 
 ### Primer 3: miza merilnega stroja (konstrukterstvo, izpitna raven)
@@ -301,9 +305,9 @@ $m x'' + d x' + k x = F$, $\quad M_p = e^{-\pi\sigma/\omega_d}$, $\quad t_p = \d
 
 1. (a) Transformacija da $(2s^2 + 80s + 4000)X = F$, zato je $G(s) = \dfrac{1}{2s^2 + 80s + 4000}$. Ulomek delimo z $2$: $G(s) = \dfrac{0{,}5}{s^2 + 40s + 2000}$.
 2. Imenovalec dopolnimo do kvadrata: dobimo $(s + 20)^2 + 1600$. Pola sta $p_{1,2} = -20 \pm 40\mathrm{j}$ (v $\mathrm{s^{-1}}$), torej $\sigma = 20$ in $\omega_d = 40$.
-3. Lastna frekvenca je $\omega_0 = \sqrt{2000} \approx 44{,}72$, razmernik dušenja $\zeta = \dfrac{20}{44{,}72} \approx 0{,}447$. Ker je med $0$ in $1$, pričakujemo prenihaj.
-4. (b) Sistem je stabilen, zato končni odmik $G(0)\,F_0 = \dfrac{20}{4000} = 0{,}005$ (v metrih).
-5. Prenihaj: $M_p = e^{-\pi \cdot 20/40} \approx 0{,}208$. Vrh je ob $t_p = \dfrac{\pi}{40} \approx 0{,}0785$ sekunde.
+3. Lastna frekvenca je $\omega_0 = \sqrt{2000} \approx 44{,}72$, razmernik dušenja $\zeta = 20/44{,}72 \approx 0{,}447$. Ker je med $0$ in $1$, pričakujemo prenihaj.
+4. (b) Sistem je stabilen, zato končni odmik $G(0)\,F_0 = 20/4000 = 0{,}005$ (v metrih).
+5. Prenihaj: $M_p = e^{-\pi \cdot 20/40} \approx 0{,}208$. Vrh je ob $t_p = \pi/40 \approx 0{,}0785$ sekunde.
 6. Višina vrha: $x_{max} = 5 \cdot (1 + 0{,}208) = 6{,}04$ (v milimetrih).
 7. V splošni odziv vstavimo $\sigma/\omega_d = 0{,}5$. V milimetrih je $x(t) = 5 - e^{-20t}(5\cos 40t$ $+\ 2{,}5\sin 40t)$.
 8. (c) Brez prenihaja in najhitreje je pri $\zeta = 1$. Iz $d^2 = 4mk$ sledi $d_k = 2\sqrt{2 \cdot 4000} \approx 178{,}9$ (v $\mathrm{N\,s/m}$).
@@ -379,10 +383,10 @@ Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti ante
 1. (a) Karakteristična enačba: $s(s + 2)(s + 5) + 10K_r = 0$, torej $s^3 + 7s^2 + 10s + 10K_r = 0$.
 2. Hurwitzev kriterij: vsi koeficienti so pozitivni za $K_r > 0$, drugi pogoj pa zahteva $7 \cdot 10 > 10K_r$. Zanka je stabilna za $0 < K_r < 7$.
 3. (b) Pri $K_r = 7$ se polinom $s^3 + 7s^2 + 10s + 70$ razstavi v $(s + 7)(s^2 + 10)$. Pola na imaginarni osi sta $\pm\mathrm{j}\sqrt{10}$.
-4. Krožna frekvenca je $\omega = \sqrt{10} \approx 3{,}16$ (v $\mathrm{rad/s}$), perioda $\dfrac{2\pi}{\sqrt{10}} \approx 1{,}99$ sekunde.
+4. Krožna frekvenca je $\omega = \sqrt{10} \approx 3{,}16$ (v $\mathrm{rad/s}$), perioda $2\pi/\sqrt{10} \approx 1{,}99$ sekunde.
 5. (c) Pri majhnem $K_r$ so vsi poli realni (pri $K_r = 0$ so $0$, $-2$ in $-5$). Z naraščanjem $K_r$ se prva dva približujeta in se združita v dvojni pol, nato postaneta kompleksna. V dvojnem polu je nič tudi odvod polinoma: $3s^2 + 14s + 10 = 0$.
-6. Rešitev med $-2$ in $0$ je $s_d = \dfrac{-14 + \sqrt{76}}{6} \approx -0{,}8804$. Druga rešitev, okoli $-3{,}79$, pripada negativnemu $K_r$ in odpade.
-7. Iz karakteristične enačbe je $K_r = -\dfrac{s_d(s_d + 2)(s_d + 5)}{10}$. Števec je po velikosti $0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196 \approx 4{,}061$, zato je $K_r \approx 0{,}406$.
+6. Rešitev med $-2$ in $0$ je $s_d = (-14 + \sqrt{76})/6 \approx -0{,}8804$. Druga rešitev, okoli $-3{,}79$, pripada negativnemu $K_r$ in odpade.
+7. Iz karakteristične enačbe je $K_r = -s_d(s_d + 2)(s_d + 5)/10$. Produkt $s_d(s_d + 2)(s_d + 5)$ je po velikosti $0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196 \approx 4{,}061$, zato je $K_r \approx 0{,}406$.
 8. Vsota polov je $-7$, zato je tretji pol $-7 + 2 \cdot 0{,}8804 = -5{,}2392$.
 9. (d) Zanka je stabilna in ima $\dfrac{Y}{R} = \dfrac{10K_r}{s^3 + 7s^2 + 10s + 10K_r}$. Pri $s = 0$ je razmerje $1$, zato je končna vrednost enaka želeni.
 10. Odgovor: stabilna je za $0 < K_r < 7$; na meji niha s $3{,}16\,\mathrm{rad/s}$ (perioda $1{,}99\,\mathrm{s}$); največji $K_r$ s samimi realnimi poli je približno $0{,}406$, poli so $-0{,}880$ (dvojni) in $-5{,}24$ (v $\mathrm{s^{-1}}$); kot se ustali pri $1^\circ$ brez trajne napake, ker ima antena z motorjem pol v $0$.
@@ -397,25 +401,25 @@ Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nat
 2. Izrek: sistem s pravilno racionalno prenosno funkcijo v okrajšani obliki je BIBO stabilen natanko tedaj, ko imajo vsi poli negativen realni del.
 3. Integrator ima pol $0$, zato po izreku ni stabilen. Omejen vhod $u = 1$ da $Y = \dfrac{1}{s^2}$, torej $y(t) = t$, kar ni omejeno.
 4. Krog ima pola $\pm 3\mathrm{j}$ z realnim delom nič, zato tudi ni stabilen. Vhod mora zadeti njegovo lastno frekvenco: vzamemo $u(t) = \cos 3t$. Izhod mora rešiti $y'' + 9y = 9\cos 3t$.
-5. Poskusimo $y(t) = \dfrac{3}{2}\,t\sin 3t$, za katero je $y(0) = 0$ in $y'(0) = 0$. Prvi odvod je $y' = \dfrac{3}{2}\sin 3t + \dfrac{9}{2}\,t\cos 3t$, drugi $y'' = 9\cos 3t - \dfrac{27}{2}\,t\sin 3t$.
-6. Ker je $9y = \dfrac{27}{2}\,t\sin 3t$, se člena s $t$ uničita in ostane $y'' + 9y = 9\cos 3t$. Amplituda $\dfrac{3}{2}t$ raste čez vse meje (resonanca).
+5. Poskusimo $y(t) = 1{,}5\,t\sin 3t$, za katero je $y(0) = 0$ in $y'(0) = 0$. Prvi odvod je $y' = 1{,}5\sin 3t + 4{,}5\,t\cos 3t$, drugi $y'' = 9\cos 3t - 13{,}5\,t\sin 3t$.
+6. Ker je $9y = 13{,}5\,t\sin 3t$, se člena s $t$ uničita in ostane $y'' + 9y = 9\cos 3t$. Amplituda $1{,}5\,t$ raste čez vse meje (resonanca).
 7. Na enotino stopnico pa se krog odzove z $y(t) = 1 - \cos 3t$, kar je omejeno.
 8. Odgovor: nobeno od vezij ni stabilno. Odziv kroga na stopnico je omejen, čeprav krog ni stabilen; definicija zahteva omejen izhod za *vsak* omejen vhod, zato en poskus stabilnosti ne dokaže, lahko pa jo ovrže. V resnici napetost omejijo izgube v žici in napajanje ojačevalnika, česar model ne vsebuje.
 
 ### Naloga 3
 
-Piezoelektrični pozicioner (keramika, ki se pod napetostjo raztegne) premika lečo v laserskem obdelovalnem sistemu. Obravnavamo ga kot sistem drugega reda brez ničel. Ob skoku napetosti z $0$ na $2\,\mathrm{V}$ se odmik ustali pri $8\,\mathrm{\mu m}$, prvi vrh $10\,\mathrm{\mu m}$ pa doseže po $0{,}050\,\mathrm{s}$. (a) Izpelji, kako iz prenihaja dobiš $\zeta$. (b) Določi $K$, $\zeta$, $\omega_0$ in $G(s)$. (c) Oceni umiritveni čas za pas $\pm 2\,\%$ in povej, ali naprava zmore $10$ pomikov na sekundo, če se mora po vsakem umiriti.
+Os za ostrenje v laserskem rezalniku premika lečo glede na ukazno napetost. Os skupaj z njenim regulatorjem lege obravnavamo kot sistem drugega reda brez ničel. Ob skoku napetosti z $0$ na $2\,\mathrm{V}$ se odmik leče ustali pri $8\,\mathrm{mm}$, prvi vrh $10\,\mathrm{mm}$ pa doseže po $0{,}050\,\mathrm{s}$. (a) Izpelji, kako iz prenihaja dobiš $\zeta$. (b) Določi $K$, $\zeta$, $\omega_0$ in $G(s)$. (c) Oceni umiritveni čas za pas $\pm 2\,\%$ in povej, ali naprava zmore $10$ pomikov na sekundo, če se mora po vsakem umiriti.
 
 **Rešitev:**
 
 1. (a) Iz $M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ z logaritmom in kvadriranjem dobimo $(\ln M_p)^2(1 - \zeta^2) = \pi^2\zeta^2$. Ker je $\ln M_p < 0$, je pozitivna rešitev $\zeta = \dfrac{-\ln M_p}{\sqrt{\pi^2 + (\ln M_p)^2}}$.
-2. (b) Ojačenje: $K = \dfrac{8}{2} = 4$ (v $\mathrm{\mu m/V}$).
-3. Prenihaj: $M_p = \dfrac{10 - 8}{8} = 0{,}25$, zato je $\zeta = \dfrac{1{,}3863}{\sqrt{\pi^2 + 1{,}3863^2}} \approx 0{,}404$.
-4. Iz časa vrha: $\omega_d = \dfrac{\pi}{0{,}050} \approx 62{,}83$ (v $\mathrm{rad/s}$).
-5. Iz $M_p = e^{-\sigma t_p}$ dobimo $\sigma = \dfrac{1{,}3863}{0{,}050} \approx 27{,}73$. Potem je $\omega_0 = \sqrt{62{,}83^2 + 27{,}73^2} \approx 68{,}68$.
+2. (b) Ojačenje: $K = 8/2 = 4$ (v $\mathrm{mm/V}$).
+3. Prenihaj: $M_p = (10 - 8)/8 = 0{,}25$, zato je $\zeta = \dfrac{1{,}3863}{\sqrt{\pi^2 + 1{,}3863^2}} \approx 0{,}404$.
+4. Iz časa vrha: $\omega_d = \pi/0{,}050 \approx 62{,}83$ (v $\mathrm{rad/s}$).
+5. Iz $M_p = e^{-\sigma t_p}$ dobimo $\sigma = 1{,}3863/0{,}050 \approx 27{,}73$. Potem je $\omega_0 = \sqrt{\omega_d^2 + \sigma^2}$, torej $\sqrt{62{,}83^2 + 27{,}73^2} \approx 68{,}68$.
 6. Imenovalec: $2\sigma \approx 55{,}5$ in $\omega_0^2 \approx 4717$, števec $K\omega_0^2 \approx 18\,870$. Prenosna funkcija je $G(s) \approx \dfrac{18\,870}{s^2 + 55{,}5s + 4717}$.
-7. (c) Umiritveni čas: približno $\dfrac{4}{27{,}73} \approx 0{,}144$ sekunde.
-8. Odgovor: $K = 4\,\mathrm{\mu m/V}$, $\zeta \approx 0{,}40$, $\omega_0 \approx 68{,}7\,\mathrm{rad/s}$. Za $10$ pomikov na sekundo bi smel pomik trajati največ $0{,}10\,\mathrm{s}$, naprava pa potrebuje okoli $0{,}14\,\mathrm{s}$, zato brez dodatnega dušenja ali regulacije ne zmore.
+7. (c) Umiritveni čas: približno $4/27{,}73 \approx 0{,}144$ sekunde.
+8. Odgovor: $K = 4\,\mathrm{mm/V}$, $\zeta \approx 0{,}40$, $\omega_0 \approx 68{,}7\,\mathrm{rad/s}$. Za $10$ pomikov na sekundo bi smel pomik trajati največ $0{,}10\,\mathrm{s}$, naprava pa potrebuje okoli $0{,}14\,\mathrm{s}$, zato brez dodatnega dušenja ali drugače nastavljenega regulatorja ne zmore.
 
 ## Drugače: Na sliki
 
@@ -478,7 +482,7 @@ točka: 0,9; 95,02 | 95,0 | pod desno | oranžna
 = 0,3 s | 0,02
 ~ 0,9 | To je čas do $95\,\%$ končne vrednosti, torej $3T$.
 ~ 1,2 | To je približno umiritveni čas $4T$, ne časovna konstanta.
-~ 0,15 | To je polovica prave vrednosti. Poišči čas, ko krivulja doseže $63{,}2\,\%$ končne vrednosti.
+~ 0,21 | To je čas do polovice končne vrednosti, $T\ln 2$. Poišči čas, ko krivulja doseže $63{,}2\,\%$.
 > Po času $T$ doseže sistem prvega reda $63{,}2\,\%$ končne vrednosti. Ta je $100\,\mathrm{rad/s}$, vrednost $63{,}2$ pa krivulja doseže pri $0{,}3\,\mathrm{s}$.
 
 ? Študent obravnava $G(s) = \dfrac{6}{s^2 - s + 3}$ pri enotini stopnici. (1) Transformiranka vhoda je $1/s$. (2) $sY(s) = G(s)$. (3) Limita pri $s \to 0$ je $6/3 = 2$. (4) Izhod se torej ustali pri $2$. Kje je napaka?
@@ -517,6 +521,7 @@ vrednost: 1-exp(-2) | 0.865
 vrednost: 1-exp(-3) | 0.950
 vrednost: 1-exp(-4) | 0.982
 vrednost: ln(50) | 3.912
+vrednost: 0.3*ln(2) | 0.208
 enako: 1/(s*(T*s+1)) | 1/s-1/(s+1/T)
 resi: 0.4*s+4=0 | s | -10
 vrednost: 210000/70 | 3000
@@ -584,7 +589,10 @@ g | original funkcije $G_1$ (odziv na impulz) | |
 e | osnova naravnega logaritma | | – | približno $2{,}718$
 c | konstantni del prenosne funkcije | |
 \mathrm{j} | imaginarna enota | \mathrm{j}^2 = -1 | –
+E | transformiranka razlike med želeno in izmerjeno vrednostjo | E(s) = R(s) - H(s)\,Y(s) |
 \vartheta | temperaturna razlika do okolice | | K
+C | toplotna kapaciteta vode | | J/K
+h | toplotni tok na kelvin razlike | | W/K
 P_0 | moč grelnika | | W
 \omega_k | zahtevana končna hitrost | \omega_k = K u_0 | rad/s
 t_{2\%} | umiritveni čas za pas $2\,\%$ | t_{2\%} = T\ln 50 | s

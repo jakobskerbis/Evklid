@@ -74,7 +74,7 @@ SKICE.miza = (root) => {
       for (const v of [-60, -40, -20, 20]) s += T(X(v), Y(0) + 16, st(v), "sr mu ob");
       for (const v of [-80, -40, 40, 80]) s += T(X(0) + 6, Y(v) + 4.5, `${st(v)}j`, "mu ob");
       s += T(D - 2, Y(0) - 7, "Re s", "de i ob") + T(X(0) + 6, 18, "Im s", "i ob");
-      s += T(L + 6, H - 14, "stabilno", "k ob") + T(D - 4, H - 14, "nestabilno", "de k ob");
+      s += T(L + 6, Y(-60) + 4.5, "stabilno", "k ob") + T(D - 4, Y(-60) + 4.5, "nestabilno", "de k ob");
       if (im) s += `<path class="kriz" transform="translate(${r2(X(re))} ${r2(Y(-im))})" d="M-7 -7L7 7M-7 7L7 -7"/>`;
       ravnina.setAttribute("viewBox", `0 0 ${W} ${H}`);
       ravnina.setAttribute("height", H);
@@ -142,7 +142,7 @@ SKICE.miza = (root) => {
     m("im", `${st(im)}\u00a0s⁻¹`);
     m("p", par);
     m("z", re > 0 ? "–" : st(zeta, 3));
-    m("tp", tp ? cas(tp) : "ni vrha");
+    m("tp", tp ? cas(tp) : re > 0 ? "–" : "ni vrha");
     m("mp", re > 0 ? "–" : kratek);
     m("ts", ts ? cas(ts) : "se ne umiri");
     m("oc", stabilen && im ? cas(4 / -re) : "–");
@@ -174,6 +174,8 @@ SKICE.miza = (root) => {
     const o = ravnina.getBoundingClientRect();
     return { x: (ev.clientX - o.left - e.X0) / e.x, y: (e.Yo - (ev.clientY - o.top)) / e.y };
   };
+  // Safari na iPhonu za <g> ne upošteva touch-action, zato pomik strani ob prijemu ročaja ustavi šele touchstart.
+  roc.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false });
   roc.addEventListener("pointerdown", (ev) => {
     const p = kje(ev);
     zamik = { x: re - p.x, y: im - p.y };

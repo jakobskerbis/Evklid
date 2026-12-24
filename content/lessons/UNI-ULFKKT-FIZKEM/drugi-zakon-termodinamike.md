@@ -15,9 +15,9 @@ Prvi zakon ti ne pomaga: pri obeh ponudbah se energija ohrani, preostanek pač o
 
 ### Dve funkciji stanja, dve različni pravili
 
-**1. Stari poskus, novo vprašanje.** En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel ($Q$ je v $\mathrm{kJ}$, $\Delta S$ v $\mathrm{J/K}$):
+**1. Stari poskus, novo vprašanje.** En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel. V tabeli je $Q$ toplota, ki jo prejme plin, v $\mathrm{kJ}$; zadnja stolpca sta spremembi entropije $\Delta S$ kopeli in plina v $\mathrm{J/K}$ (količino natančno določimo takoj pod tabelo):
 
-| Pot | $Q$ plina | $\Delta S$ kopeli | $\Delta S$ plina |
+| Pot | $Q$ | kopel | plin |
 |---|---|---|---|
 | en korak | $2{,}23$ | $-7{,}5$ | $19{,}1$ |
 | dva koraka | $3{,}34$ | $-11{,}2$ | $19{,}1$ |
@@ -44,7 +44,7 @@ Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja 
 | funkcija stanja | da | da |
 | prenos s toploto | $Q$ | $Q/T$ |
 | prenos z delom | $W$ | nič |
-| v izoliranem sistemu | se ohrani | ne pade |
+| izoliran sistem | se ohrani | ne pade |
 
 **Izrek (drugi zakon).** Za vsako spremembo zaprtega sistema, ki prejema toploto pri temperaturi okolice $T_\mathrm{ok}$, velja **Clausiusova neenačba**
 
@@ -70,10 +70,12 @@ Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije. Poiščemo re
 
 | Sprememba | $\Delta S$ sistema |
 |---|---|
-| segrevanje, $p$ stalen | $nC_p\ln\frac{T_2}{T_1}$ |
-| ravnotežni fazni prehod | $\frac{\Delta H}{T}$ |
-| idealni plin, $T$ in $p$ | $nC_p\ln\frac{T_2}{T_1} - nR\ln\frac{p_2}{p_1}$ |
-| reverzibilna adiabata | $0$ |
+| segrevanje | $nC_p\ln\frac{T_2}{T_1}$ |
+| fazni prehod | $\frac{\Delta H}{T}$ |
+| idealni plin | $nC_p\ln\frac{T_2}{T_1} - nR\ln\frac{p_2}{p_1}$ |
+| rev. adiabata | $0$ |
+
+Izraz za segrevanje velja pri stalnem tlaku, izraz za fazni prehod pa pri ravnotežni temperaturi $T$. Pri idealnem plinu se lahko spremenita temperatura in tlak hkrati.
 
 Po **tretjem zakonu** je entropija popolnega kristala pri $0\,\mathrm{K}$ enaka nič. Zato v tabelah najdemo absolutne vrednosti $S^\circ$ in iz njih izračunamo reakcijsko entropijo kot vsoto produktov minus vsoto reaktantov, vsako s svojim stehiometrijskim koeficientom.
 

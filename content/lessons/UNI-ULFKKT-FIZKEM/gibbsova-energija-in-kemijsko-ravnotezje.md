@@ -56,7 +56,11 @@ $$\Delta G = \Delta H - T\,\Delta S.$$
 
 V zadnjih dveh vrsticah se predznak zamenja pri temperaturi $T = \Delta H/\Delta S$, če sta $\Delta H$ in $\Delta S$ v tem območju približno stalni.
 
-Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Pri telesni temperaturi je $\Delta G^\circ = 418 - 310{,}15 \cdot 1{,}25 = 30{,}3\,\mathrm{kJ/mol}$, zato ostane zvita. Pri $418/1{,}25 = 334{,}4\,\mathrm{K}$, torej pri $61\,^\circ\mathrm{C}$, je razvite in zvite oblike enako. Dve veliki števili se skoraj izničita, zato že nekaj stopinj odloči o obliki molekule. Iz istega razloga je rezultat občutljiv na napake: če entropijo določiš le za odstotek narobe, se $\Delta G^\circ$ pri telesni temperaturi spremeni za skoraj $4\,\mathrm{kJ/mol}$.
+Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Pri telesni temperaturi ostane zvita, saj je
+
+$$\Delta G^\circ = 418 - 310{,}15 \cdot 1{,}25 = 30{,}3\,\mathrm{kJ/mol}.$$
+
+Pri $418/1{,}25 = 334{,}4\,\mathrm{K}$, torej pri $61\,^\circ\mathrm{C}$, je razvite in zvite oblike enako. Dve veliki števili se skoraj izničita, zato že nekaj stopinj odloči o obliki molekule. Iz istega razloga je rezultat občutljiv na napake: če entropijo določiš le za odstotek narobe, se $\Delta G^\circ$ pri telesni temperaturi spremeni za skoraj $4\,\mathrm{kJ/mol}$.
 
 :::premisli
 Zakaj povišana temperatura podpre ravno razvito obliko, čeprav se pri tem trga veliko vezi in je $\Delta H^\circ$ močno pozitivna?
@@ -188,14 +192,17 @@ $\Delta_\mathrm{r}G^\circ = \Delta_\mathrm{r}H^\circ - T\Delta_\mathrm{r}S^\circ
 **Rešitev:**
 
 1. Entropijo zapišemo v kilojoulih, da se enoti ujemata: $-0{,}920\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$.
-2. $\Delta_\mathrm{r}G^\circ = -326 + 310{,}15 \cdot 0{,}920 = -40{,}7\,\mathrm{kJ/mol}$.
-3. $\ln K = \dfrac{40\,662}{8{,}314 \cdot 310{,}15} = 15{,}77$, zato $K = 7{,}1 \cdot 10^{6}$.
+2. Dva minusa pred entropijo se izničita:
+
+$$\Delta_\mathrm{r}G^\circ = -326 + 310{,}15 \cdot 0{,}920 = -40{,}7\,\mathrm{kJ/mol}$$
+
+3. Iz $\ln K = 40\,662/2579 = 15{,}77$ sledi $K = 7{,}1 \cdot 10^{6}$ ($2579\,\mathrm{J/mol}$ je $RT$).
 4. $T_0 = 326/0{,}920 = 354\,\mathrm{K}$, to je $81\,^\circ\mathrm{C}$.
 5. Odgovor: pri $37\,^\circ\mathrm{C}$ je vijačnica stabilna ($\Delta_\mathrm{r}G^\circ = -40{,}7\,\mathrm{kJ/mol}$). V epruveti se razklene že pod $81\,^\circ\mathrm{C}$, ker so verige mnogo bolj razredčene od $1\,\mathrm{mol/L}$ in $Q$ ni $1$.
 
 ### Primer 2: kako celica ujame glukozo
 
-Fosforilacija glukoze, $\mathrm{glukoza + P_i \rightleftharpoons G6P}$, ima $\Delta_\mathrm{r}G'^\circ = +13{,}8\,\mathrm{kJ/mol}$ ($\mathrm{P_i}$ je fosfat). Encim jo sklopi s hidrolizo ATP ($-30{,}5\,\mathrm{kJ/mol}$). V eritrocitu so pri $37\,^\circ\mathrm{C}$ koncentracije v $\mathrm{mmol/L}$: glukoza $5{,}0$; ATP $1{,}85$; ADP $0{,}14$; G6P $0{,}083$. Izračunaj $K'$ sklopljene reakcije in dejansko $\Delta_\mathrm{r}G$ v celici.
+Fosforilacija glukoze, $\mathrm{glukoza + P_i \rightleftharpoons G6P + H_2O}$, ima $\Delta_\mathrm{r}G'^\circ = +13{,}8\,\mathrm{kJ/mol}$ ($\mathrm{P_i}$ je fosfat). Encim jo sklopi s hidrolizo ATP ($-30{,}5\,\mathrm{kJ/mol}$). V eritrocitu so pri $37\,^\circ\mathrm{C}$ koncentracije v $\mathrm{mmol/L}$: glukoza $5{,}0$; ATP $1{,}85$; ADP $0{,}14$; G6P $0{,}083$. Izračunaj $K'$ sklopljene reakcije in dejansko $\Delta_\mathrm{r}G$ v celici.
 
 **Podatki:** $\Delta_\mathrm{r}G'^\circ_1 = +13{,}8\,\mathrm{kJ/mol}$, $\Delta_\mathrm{r}G'^\circ_2 = -30{,}5\,\mathrm{kJ/mol}$, $T = 310{,}15\,\mathrm{K}$, koncentracije $5{,}0$; $1{,}85$; $0{,}14$; $0{,}083\,\mathrm{mmol/L}$
 **Iščemo:** $K'$ in $\Delta_\mathrm{r}G$ reakcije $\mathrm{glukoza + ATP \rightleftharpoons G6P + ADP}$
@@ -206,11 +213,20 @@ $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G'^\circ + RT\ln Q$, kjer je $Q = \dfrac{
 
 **Rešitev:**
 
-1. Fosfat se pri seštevanju okrajša: $\Delta_\mathrm{r}G'^\circ = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$.
-2. $RT = 8{,}314 \cdot 310{,}15 = 2579\,\mathrm{J/mol}$, zato $\ln K' = 16\,700/2579 = 6{,}48$ in $K' \approx 650$. Brez sklopitve bi bil le $0{,}0047$.
+1. Fosfat in voda se pri seštevanju okrajšata:
+
+$$\Delta_\mathrm{r}G'^\circ = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$$
+
+2. Pri $37\,^\circ\mathrm{C}$ je $RT = 2579\,\mathrm{J/mol}$, zato $\ln K' = 16\,700/2579 = 6{,}48$ in $K' \approx 650$. Brez sklopitve bi bil le $0{,}0047$.
 3. $Q = \dfrac{0{,}083 \cdot 0{,}14}{5{,}0 \cdot 1{,}85} = 1{,}26 \cdot 10^{-3}$. Milimoli se okrajšajo, ker sta v števcu in imenovalcu po dva faktorja.
-4. $RT\ln Q = 2{,}579 \cdot (-6{,}68) = -17{,}2\,\mathrm{kJ/mol}$.
-5. $\Delta_\mathrm{r}G = -16{,}7 - 17{,}2 = -33{,}9\,\mathrm{kJ/mol}$.
+4. Prispevek sestave:
+
+$$RT\ln Q = 2{,}579 \cdot (-6{,}68) = -17{,}2\,\mathrm{kJ/mol}$$
+
+5. Skupaj s standardno vrednostjo:
+
+$$\Delta_\mathrm{r}G = -16{,}7 - 17{,}2 = -33{,}9\,\mathrm{kJ/mol}$$
+
 6. Odgovor: $K' \approx 650$, v celici je $\Delta_\mathrm{r}G = -33{,}9\,\mathrm{kJ/mol}$. Ker je $Q$ daleč pod $K'$, korak teče praktično samo v eno smer in glukoza ostane ujeta v celici.
 
 ### Primer 3 (izpitna raven): reaktor za metanol
@@ -226,12 +242,24 @@ $\ln K_1 = -\dfrac{\Delta_\mathrm{r}G^\circ}{RT_1}$; van 't Hoffova enačba za $
 
 **Rešitev:**
 
-1. $\ln K_1 = \dfrac{25\,100}{8{,}314 \cdot 298{,}15} = 10{,}13$, torej $K_1 = 2{,}5 \cdot 10^{4}$.
-2. Razlika obratnih temperatur: $\dfrac{1}{500} - \dfrac{1}{298{,}15} = -1{,}354 \cdot 10^{-3}\,\mathrm{K^{-1}}$.
-3. $-\Delta_\mathrm{r}H^\circ/R = 90\,500/8{,}314 = 10\,885\,\mathrm{K}$, zato $\ln K_2 = 10{,}126 - 10\,885 \cdot 1{,}354 \cdot 10^{-3} = -4{,}61$ in $K_2 = 9{,}9 \cdot 10^{-3}$.
+1. Pri $298{,}15\,\mathrm{K}$ je $RT_1 = 2479\,\mathrm{J/mol}$, zato $\ln K_1 = 25\,100/2479 = 10{,}13$ in $K_1 = 2{,}5 \cdot 10^{4}$.
+2. Razlika obratnih temperatur:
+
+$$\frac{1}{500} - \frac{1}{298{,}15} = -1{,}354 \cdot 10^{-3}\,\mathrm{K^{-1}}$$
+
+3. Ker je $90\,500/8{,}314 = 10\,885$, je $-\Delta_\mathrm{r}H^\circ/R$ enako $10\,885\,\mathrm{K}$. Od tod $K_2 = 9{,}9 \cdot 10^{-3}$, saj je
+
+$$\ln K_2 = 10{,}126 - 10\,885 \cdot 1{,}354 \cdot 10^{-3} = -4{,}61$$
+
 4. $Q = \dfrac{8{,}0}{12 \cdot 30^2} = 7{,}4 \cdot 10^{-4}$. Vodik je na kvadrat zaradi koeficienta $2$.
-5. $\Delta_\mathrm{r}G = 4{,}157 \cdot (-7{,}208 + 4{,}613) = -10{,}8\,\mathrm{kJ/mol}$, reakcija teče v desno.
-6. Na meji je $\ln K = \ln Q = -7{,}208$. Iz van 't Hoffove enačbe sledi $\dfrac{1}{T} = \dfrac{1}{298{,}15} + \dfrac{-7{,}208 - 10{,}126}{10\,885} = 1{,}762 \cdot 10^{-3}\,\mathrm{K^{-1}}$, torej $T = 568\,\mathrm{K}$.
+5. Reakcija teče v desno, ker je
+
+$$\Delta_\mathrm{r}G = 4{,}157 \cdot (-7{,}208 + 4{,}613) = -10{,}8\,\mathrm{kJ/mol}$$
+
+6. Na meji je $K = Q$, torej $\ln K = -7{,}208$. Iz van 't Hoffove enačbe dobimo $T = 568\,\mathrm{K}$:
+
+$$\frac{1}{T} = \frac{1}{298{,}15} + \frac{-7{,}208 - 10{,}126}{10\,885} = 1{,}762 \cdot 10^{-3}\,\mathrm{K^{-1}}$$
+
 7. Odgovor: $K$ pade z $2{,}5 \cdot 10^{4}$ na $9{,}9 \cdot 10^{-3}$, a metanol pri $500\,\mathrm{K}$ še nastaja ($\Delta_\mathrm{r}G = -10{,}8\,\mathrm{kJ/mol}$). Nad približno $568\,\mathrm{K}$ ($295\,^\circ\mathrm{C}$) bi začel razpadati. Visok tlak pomaga, ker zmanjša $Q$, segrevanje pa le pospeši reakcijo.
 
 ### Primer 4 – zdaj ti: naloga o krvnički
@@ -247,14 +275,18 @@ $K' = e^{-\Delta_\mathrm{r}G'^\circ/RT}$, $\quad \Delta_\mathrm{r}G = \Delta_\ma
 
 **Rešitev:**
 
-1. $\ln K' = -1700/2579 = -0{,}659$, zato $K' = 0{,}52$.
+1. Najprej $-1700/2579 = -0{,}659$. To je $\ln K'$, zato $K' = 0{,}52$.
 2. $Q = 14/83 = 0{,}169$.
 3. Primerjaj $Q$ s $K'$, izračunaj $\Delta_\mathrm{r}G$ in odgovori na vprašanje iz uvoda.
 
 :::premisli
 Kolikšna je $\Delta_\mathrm{r}G$ v celici in kam teče reakcija?
 ---
-$\ln 0{,}169 = -1{,}78$, zato $\Delta_\mathrm{r}G = 1{,}7 + 2{,}579 \cdot (-1{,}78) = -2{,}9\,\mathrm{kJ/mol}$. Ker je $Q < K'$, reakcija teče v desno, k F6P. Pozitivna standardna vrednost pove le, da je v ravnotežju več G6P. Naslednji korak glikolize sproti porablja F6P in ohranja $Q$ majhen.
+Ker je $\ln 0{,}169 = -1{,}78$, dobimo
+
+$$\Delta_\mathrm{r}G = 1{,}7 + 2{,}579 \cdot (-1{,}78) = -2{,}9\,\mathrm{kJ/mol}.$$
+
+Ker je $Q < K'$, reakcija teče v desno, k F6P. Pozitivna standardna vrednost pove le, da je v ravnotežju več G6P. Naslednji korak glikolize sproti porablja F6P in ohranja $Q$ majhen.
 :::
 
 Rezultat preveri v skici iz 6. razdelka: izberi $\mathrm{G6P \rightleftharpoons F6P}$ in nastavi $\xi = 14/(83 + 14) \approx 0{,}145$.
@@ -303,12 +335,27 @@ Pri razvoju zdravila izmerijo konstanto **vezave** učinkovine L na receptor R, 
 
 **Rešitev:**
 
-1. $\dfrac{1}{308{,}15} - \dfrac{1}{288{,}15} = -2{,}252 \cdot 10^{-4}\,\mathrm{K^{-1}}$, $\ln\dfrac{1{,}0}{4{,}2} = -1{,}435$.
-2. $\Delta_\mathrm{r}H^\circ = -R\,\dfrac{\ln(K_2/K_1)}{1/T_2 - 1/T_1} = -8{,}314 \cdot \dfrac{-1{,}435}{-2{,}252 \cdot 10^{-4}} = -5{,}30 \cdot 10^{4}\,\mathrm{J/mol}$, torej $-53{,}0\,\mathrm{kJ/mol}$.
-3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve: $\dfrac{1}{310{,}15} - \dfrac{1}{288{,}15} = -2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Zato $\ln K = 15{,}251 - 1{,}568 = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
-4. $\Delta_\mathrm{r}G^\circ = -2{,}579 \cdot 13{,}68 = -35{,}3\,\mathrm{kJ/mol}$.
-5. $\Delta_\mathrm{r}S^\circ = \dfrac{-53{,}0 + 35{,}3}{310{,}15} = -0{,}057\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, torej $-57\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
-6. Iz $K = \dfrac{[\mathrm{RL}]}{[\mathrm{R}][\mathrm{L}]}$ je zasedeni delež $\theta = \dfrac{K[\mathrm{L}]}{1 + K[\mathrm{L}]} = \dfrac{4{,}38}{5{,}38} = 0{,}81$.
+1. Logaritem razmerja je $\ln(1{,}0/4{,}2) = -1{,}435$, razlika obratnih temperatur pa
+
+$$\frac{1}{308{,}15} - \frac{1}{288{,}15} = -2{,}252 \cdot 10^{-4}\,\mathrm{K^{-1}}$$
+
+2. Iz van 't Hoffove enačbe izrazimo entalpijo; rezultat je $-53{,}0\,\mathrm{kJ/mol}$:
+
+$$\Delta_\mathrm{r}H^\circ = -8{,}314 \cdot \frac{-1{,}435}{-2{,}252 \cdot 10^{-4}} = -5{,}30 \cdot 10^{4}\,\mathrm{J/mol}$$
+
+3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve, razlika obratnih temperatur je zdaj $-2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Zato $\ln K = 15{,}251 - 1{,}568 = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
+4. Standardna Gibbsova energija:
+
+$$\Delta_\mathrm{r}G^\circ = -2{,}579 \cdot 13{,}68 = -35{,}3\,\mathrm{kJ/mol}$$
+
+5. Entropija je $(\Delta_\mathrm{r}H^\circ - \Delta_\mathrm{r}G^\circ)/T$, torej $-57\,\mathrm{J\,mol^{-1}\,K^{-1}}$:
+
+$$\Delta_\mathrm{r}S^\circ = \frac{-53{,}0 + 35{,}3}{310{,}15} = -0{,}057\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
+6. Konstanta je $K = [\mathrm{RL}]/([\mathrm{R}][\mathrm{L}])$, zmnožek $K[\mathrm{L}]$ pa $4{,}38$. Zasedeni delež je
+
+$$\theta = \frac{[\mathrm{RL}]}{[\mathrm{R}] + [\mathrm{RL}]} = \frac{K[\mathrm{L}]}{1 + K[\mathrm{L}]} = \frac{4{,}38}{5{,}38} = 0{,}81$$
+
 7. Odgovor: vezavo poganja entalpija, entropija ji nasprotuje. Pri $37\,^\circ\mathrm{C}$ je $K = 8{,}8 \cdot 10^{5}$, $\Delta_\mathrm{r}G^\circ = -35{,}3\,\mathrm{kJ/mol}$ in zasedenih je $81\,\%$ receptorjev.
 
 ### Naloga 2
@@ -317,11 +364,26 @@ Bakrene dele žarijo pri $1000\,^\circ\mathrm{C}$ v argonu s tlakom $1{,}00\,\ma
 
 **Rešitev:**
 
-1. $\Delta_\mathrm{r}S^\circ = 2 \cdot 93{,}14 - 4 \cdot 33{,}15 - 205{,}15 = -151{,}5\,\mathrm{J\,mol^{-1}\,K^{-1}}$ (plin izgine, entropija pade).
-2. $\Delta_\mathrm{r}G^\circ = -337{,}2 + 1273{,}15 \cdot 0{,}1515 = -144{,}3\,\mathrm{kJ/mol}$.
-3. Trdnini imata aktivnost $1$, zato $K = p^\circ/p_\mathrm{O_2}$. Ravnotežni tlak: $\ln(p_\mathrm{O_2}/p^\circ) = \dfrac{\Delta_\mathrm{r}G^\circ}{RT} = \dfrac{-144\,300}{10\,585} = -13{,}63$, torej $p_\mathrm{O_2} = 1{,}2 \cdot 10^{-6}\,\mathrm{bar}$.
-4. V argonu je $p_\mathrm{O_2} = 5{,}0 \cdot 10^{-6}\,\mathrm{bar}$, kar je več od ravnotežnega. Zato je $Q < K$ in $\Delta_\mathrm{r}G = -144{,}3 + 10{,}585 \cdot 12{,}21 = -15{,}1\,\mathrm{kJ/mol}$.
-5. Meja za sedanji plin: $\Delta_\mathrm{r}H^\circ - T\Delta_\mathrm{r}S^\circ - RT\ln(5{,}0 \cdot 10^{-6}) = 0$. Sledi $T = \dfrac{337\,200}{151{,}5 + 101{,}5} = 1333\,\mathrm{K}$, to je $1060\,^\circ\mathrm{C}$.
+1. Plin izgine, zato entropija pade. V $\mathrm{J\,mol^{-1}\,K^{-1}}$ je
+
+$$\Delta_\mathrm{r}S^\circ = 2 \cdot 93{,}14 - 4 \cdot 33{,}15 - 205{,}15 = -151{,}5$$
+
+2. Pri $1273{,}15\,\mathrm{K}$ je
+
+$$\Delta_\mathrm{r}G^\circ = -337{,}2 + 1273{,}15 \cdot 0{,}1515 = -144{,}3\,\mathrm{kJ/mol}$$
+
+3. Trdnini imata aktivnost $1$, zato $K = p^\circ/p_\mathrm{O_2}$. Ker je $RT = 10\,585\,\mathrm{J/mol}$, je ravnotežni tlak kisika $1{,}2 \cdot 10^{-6}\,\mathrm{bar}$:
+
+$$\ln\frac{p_\mathrm{O_2}}{p^\circ} = \frac{\Delta_\mathrm{r}G^\circ}{RT} = \frac{-144\,300}{10\,585} = -13{,}63$$
+
+4. V argonu je tlak kisika $5{,}0 \cdot 10^{-6}\,\mathrm{bar}$, kar je več od ravnotežnega. Zato je $Q < K$ in $\ln Q = 12{,}21$:
+
+$$\Delta_\mathrm{r}G = -144{,}3 + 10{,}585 \cdot 12{,}21 = -15{,}1\,\mathrm{kJ/mol}$$
+
+5. Meja za sedanji plin je pri $\Delta_\mathrm{r}G = 0$, torej $\Delta_\mathrm{r}H^\circ = T(\Delta_\mathrm{r}S^\circ - R\ln Q)$. Člen $R\ln Q$ je $101{,}5\,\mathrm{J\,mol^{-1}\,K^{-1}}$. Sledi $1060\,^\circ\mathrm{C}$:
+
+$$T = \frac{337\,200}{151{,}5 + 101{,}5} = 1333\,\mathrm{K}$$
+
 6. Odgovor: baker oksidira. Tlak kisika mora biti pod $1{,}2 \cdot 10^{-6}\,\mathrm{bar}$, sedanji plin pa bi zadoščal šele nad $1060\,^\circ\mathrm{C}$, tik pod tališčem bakra ($1085\,^\circ\mathrm{C}$).
 
 ### Naloga 3
@@ -333,9 +395,19 @@ Bakrene dele žarijo pri $1000\,^\circ\mathrm{C}$ v argonu s tlakom $1{,}00\,\ma
 1. (a) Pogoji: zaprt sistem, stalni $T$ in $p$, samo prostorninsko delo. Pri napredku $\mathrm{d}\xi$ je $\mathrm{d}G = \sum_i \nu_i\mu_i\,\mathrm{d}\xi$; označimo $\Delta_\mathrm{r}G = \sum_i \nu_i\mu_i$.
 2. Vstavimo $\mu_i = \mu_i^\circ + RT\ln a_i$ in upoštevamo $\sum_i \nu_i\ln a_i = \ln\prod_i a_i^{\nu_i} = \ln Q$. Dobimo $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$.
 3. V ravnotežju je $G$ najmanjša, zato $\Delta_\mathrm{r}G = 0$, aktivnosti so ravnotežne in $Q = K$. Sledi $\Delta_\mathrm{r}G^\circ = -RT\ln K$.
-4. (b) $\ln K = -\dfrac{\Delta_\mathrm{r}G^\circ}{RT}$. Odvod količnika: $\dfrac{\mathrm{d}}{\mathrm{d}T}\left(\dfrac{\Delta_\mathrm{r}G^\circ}{T}\right) = \dfrac{1}{T}\dfrac{\mathrm{d}\Delta_\mathrm{r}G^\circ}{\mathrm{d}T} - \dfrac{\Delta_\mathrm{r}G^\circ}{T^2}$.
-5. Ker je $\mathrm{d}\Delta_\mathrm{r}G^\circ/\mathrm{d}T = -\Delta_\mathrm{r}S^\circ$, je desna stran enaka $-\dfrac{T\Delta_\mathrm{r}S^\circ + \Delta_\mathrm{r}G^\circ}{T^2} = -\dfrac{\Delta_\mathrm{r}H^\circ}{T^2}$. Delimo z $-R$ in dobimo $\dfrac{\mathrm{d}\ln K}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{r}H^\circ}{RT^2}$. Stalne $\Delta_\mathrm{r}H^\circ$ tu nismo potrebovali.
-6. (c) Nima prav. $\Delta_\mathrm{r}G^\circ$ je razlika med produkti in reaktanti, encim pa se po reakciji obnovi in v njej ne nastopa. $K$ se ne spremeni. Več barvila v določenem času dobi zato, ker encim pospeši pot do istega ravnotežja.
+4. (b) Logaritem je $\ln K = -\Delta_\mathrm{r}G^\circ/(RT)$. Odvajamo količnik:
+
+$$\frac{\mathrm{d}}{\mathrm{d}T}\left(\frac{\Delta_\mathrm{r}G^\circ}{T}\right) = \frac{1}{T}\frac{\mathrm{d}\Delta_\mathrm{r}G^\circ}{\mathrm{d}T} - \frac{\Delta_\mathrm{r}G^\circ}{T^2}$$
+
+5. Ker je $\mathrm{d}\Delta_\mathrm{r}G^\circ/\mathrm{d}T = -\Delta_\mathrm{r}S^\circ$, je desna stran enaka
+
+$$-\frac{T\Delta_\mathrm{r}S^\circ + \Delta_\mathrm{r}G^\circ}{T^2} = -\frac{\Delta_\mathrm{r}H^\circ}{T^2}$$
+
+6. Delimo z $-R$. Predpostavke, da je $\Delta_\mathrm{r}H^\circ$ stalna, tu nismo potrebovali:
+
+$$\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_\mathrm{r}H^\circ}{RT^2}$$
+
+7. (c) Nima prav. $\Delta_\mathrm{r}G^\circ$ je razlika med produkti in reaktanti, encim pa se po reakciji obnovi in v njej ne nastopa. $K$ se ne spremeni. Več barvila v določenem času dobi zato, ker encim pospeši pot do istega ravnotežja.
 
 ## Drugače: Na sliki
 

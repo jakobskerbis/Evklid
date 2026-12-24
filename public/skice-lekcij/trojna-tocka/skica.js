@@ -214,6 +214,8 @@ SKICE.voda = (root) => {
     const o = pt.getBoundingClientRect();
     return { x: e.clientX - o.left, y: e.clientY - o.top };
   };
+  // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+  roc.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   roc.addEventListener("pointerdown", (e) => {
     const p = kje(e);
     const s = roc.transform.baseVal.consolidate().matrix;

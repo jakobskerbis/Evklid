@@ -198,6 +198,8 @@ SKICE.dolina = (root) => {
       const o = dol.getBoundingClientRect();
       return { x: e.clientX - o.left, y: e.clientY - o.top };
     };
+    // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+    r.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
     r.addEventListener("pointerdown", (e) => {
       const p = kje(e);
       const s = r.transform.baseVal.consolidate().matrix;

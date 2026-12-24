@@ -56,13 +56,13 @@ napis: 15,3; 0,6 | nov derivat | sredina | siva
 podnapis: Nukleofil se adira na acilni ogljik, nato izstopi skupina Z in dvojna vez se obnovi.
 :::
 
-**Kislost karboksilnih kislin.** $\text{p}K_\text{a}$ ocetne kisline je $4{,}76$, etanola pa okoli $16$: kislina je torej približno $10^{11}$-krat močnejša. Vzrok je resonanca karboksilatnega iona — negativni naboj je enakomerno razporejen med dva enakovredna kisika, zato je anion mnogo stabilnejši od alkoksida. Elektronprivlačni substituenti kislost še povečajo (trikloroocetna kislina $0{,}7$), ker naboj še bolj razpršijo. Posledica v praksi: pri pH $7$ je karboksilna kislina praktično v celoti v obliki soli, zato je dobro topna v vodi in se ne veže na nepolarne faze; prav zato se kisli presnovki iz telesa hitro izločijo.
+**Kislost karboksilnih kislin.** $\text{p}K_\text{a}$ ocetne kisline je $4{,}76$, etanola pa okoli $16$: kislina je torej približno $10^{11}$-krat močnejša. Vzrok je resonanca karboksilatnega iona — negativni naboj je enakomerno razporejen med dva enakovredna kisika, zato je anion mnogo stabilnejši od alkoksida. Elektronprivlačni substituenti kislost še povečajo (trikloroocetna kislina $0{,}7$), ker naboj še bolj razpršijo. Posledica v praksi: pri pH $7$ je karboksilna kislina praktično v celoti v obliki soli, zato je v vodi mnogo bolj topna kot nenabita oblika in slabo prehaja v nepolarne faze; prav zato se kisli presnovki iz telesa laže izločijo.
 
 **Izrek (vrstni red reaktivnosti derivatov).** Pri nukleofilni acilni substituciji reaktivnost pada v vrsti
 $$\text{acilklorid} > \text{anhidrid} > \text{ester} \approx \text{kislina} > \text{amid} > \text{karboksilat}$$
 **Dokaz.** Reaktivnost določata dva vpliva, ki gresta v isto smer. Prvi je stabilizacija izhodne spojine z resonanco: prosti elektronski par na $\mathrm{Z}$ se delokalizira v karbonil, kar zniža $\delta+$ na ogljiku. Dušik (amid) tak par odda najbolje, kisik estra slabše, klor zaradi slabega prekrivanja $3p$ in $2p$ orbital skoraj nič. Drugi je kakovost izstopajoče skupine: ta je tem boljša, čim šibkejša baza je ($\mathrm{Cl^-}$ s $\text{p}K_\text{a}$ konjugirane kisline $-7$ je najboljša, $\mathrm{RCOO^-}$ iz anhidrida s $4{,}8$ dobra, $\mathrm{{}^-OR}$ s $16$ slaba, $\mathrm{{}^-NR_2}$ s približno $38$ praktično nemogoča). Oba vpliva postavita acilklorid na začetek vrste, amid pa za ester in kislino. Karboksilat je čisto zadnji, ker negativni naboj nukleofil odbija. $\square$
 
-**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida pa estra ne dobimo neposredno: amid najprej hidroliziramo do kisline, to pa nato estrimo ali jo **aktiviramo**, torej pretvorimo v reaktivnejši derivat (na primer acilklorid). V skici izberi derivat in nukleofil ter pred vsakim poskusom napovej, katera skupina bo izstopila iz vmesnega produkta: vedno odide šibkejša baza. Primerjaj ester z amoniakom in amid z alkoholom.
+**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida pa estra ne dobimo neposredno: amid najprej hidroliziramo do kisline, to pa nato estrimo ali jo **aktiviramo**, torej pretvorimo v reaktivnejši derivat (na primer acilklorid). V skici izberi derivat in nukleofil ter pred vsakim poskusom napovej, katera skupina bo izstopila iz vmesnega produkta: odide šibkejša baza. Primerjaj ester z amoniakom in amid z alkoholom. Nato preizkusi še ester z $\mathrm{OH^-}$: bazi sta skoraj enako močni, zato odloči korak, ki sledi.
 
 :::skica lestvica-derivatov/izstop
 opis: Interaktivna skica. Učenec izbere izhodni derivat in nukleofil. Slika pokaže tetraedrični vmesni produkt, primerja moč obeh baz v njem in na lestvici derivatov nariše dovoljeno ali prepovedano pot. Na začetku anhidrid reagira z amoniakom: izstopi karboksilat (4,8), ki je šibkejša baza od amidnega iona (38), in nastane amid. Obratna pot od amida k estru ali anhidridu ne steče, ker nukleofil spet odide.
@@ -124,7 +124,9 @@ $$n = \dfrac{1000\,\mathrm{kg}}{192{,}17\,\mathrm{g/mol}} = 5{,}204\,\mathrm{kmo
 $$m = 5{,}204\,\mathrm{kmol} \cdot 166{,}13\,\mathrm{g/mol} = 864{,}5\,\mathrm{kg}$$
 3. Vsaka enota da tudi eno molekulo glikola:
 $$m = 5{,}204\,\mathrm{kmol} \cdot 62{,}07\,\mathrm{g/mol} = 323{,}0\,\mathrm{kg}$$
-4. Baza se porabi stehiometrijsko, po en $\mathrm{OH^-}$ na vsako od dveh vezi, ker produkt ostane kot karboksilat: $n(\mathrm{NaOH}) = 2 \cdot 5{,}204\,\mathrm{kmol} = 10{,}41\,\mathrm{kmol}$, torej $m = 10{,}41\,\mathrm{kmol} \cdot 40{,}00\,\mathrm{g/mol} = 416{,}3\,\mathrm{kg}$.
+4. Baza se porabi stehiometrijsko, po en $\mathrm{OH^-}$ na vsako od dveh vezi, ker produkt ostane kot karboksilat:
+$$n(\mathrm{NaOH}) = 2 \cdot 5{,}204\,\mathrm{kmol} = 10{,}41\,\mathrm{kmol}$$
+$$m = 10{,}41\,\mathrm{kmol} \cdot 40{,}00\,\mathrm{g/mol} = 416{,}3\,\mathrm{kg}$$
 5. Odgovor: nastane $864{,}5\,\mathrm{kg}$ tereftalne kisline (po nakisanju se obori) in $323{,}0\,\mathrm{kg}$ etilenglikola, porabi pa se vsaj $416{,}3\,\mathrm{kg}$ $\mathrm{NaOH}$. Poraba luga in kisline za nakisanje močno podraži postopek, zato v praksi PET pogosto raje razgradijo z etilenglikolom (glikoliza PET, reakcija estra z alkoholom).
 
 ### Primer 2: koliko časa ostane insekticid v jezeru
@@ -168,7 +170,8 @@ $$n = \dfrac{10{,}9\,\mathrm{g}}{109{,}13\,\mathrm{g/mol}} = 0{,}09988\,\mathrm{
 $$m = 1{,}10 \cdot 0{,}09988\,\mathrm{mol} \cdot 102{,}09\,\mathrm{g/mol} = 11{,}22\,\mathrm{g}$$
 3. (b) Teoretična masa produkta:
 $$m_\text{teor} = 0{,}09988\,\mathrm{mol} \cdot 151{,}16\,\mathrm{g/mol} = 15{,}10\,\mathrm{g}$$
-4. Izkoristek: $\eta = \dfrac{12{,}1\,\mathrm{g}}{15{,}10\,\mathrm{g}} = 0{,}8013$, torej $80{,}1\,\%$.
+4. Izkoristek je $80{,}1\,\%$:
+$$\eta = \dfrac{12{,}1\,\mathrm{g}}{15{,}10\,\mathrm{g}} = 0{,}8013$$
 5. (c) Amin je mnogo močnejši nukleofil od fenola: oba prosta para sta delno vključena v obroč, a dušik je manj elektronegativen od kisika, zato svoj par lažje odda. Poleg tega je amid stabilnejši od estra: če nekaj fenolnega estra vseeno nastane, lahko še prost amin prevzame njegovo acilno skupino, saj je fenoksid dobra izstopajoča skupina. Hitrost in stabilnost torej obe vodita k amidu.
 6. (d) Pri pH $9$ bi anhidrid hitro hidroliziral z $\mathrm{OH^-}$ (tekmovalna reakcija porabi reagent), pri pH $3$ pa bi bil amin skoraj ves protoniran in ne bi bil nukleofil. $\text{p}K_\text{a}$ njegove konjugirane kisline je okoli $5{,}5$, zato je pri pH $5$ nenabita približno četrtina amina ($1/(1+10^{0{,}5}) = 0{,}24$), hidroliza anhidrida pa še počasna.
 7. Odgovor: natehtamo $11{,}22\,\mathrm{g}$ anhidrida, izkoristek je $80{,}1\,\%$; aciliranje poteče na aminu, pH okoli $5$ pa je kompromis med nukleofilnostjo amina in obstojnostjo anhidrida.
@@ -233,12 +236,18 @@ Insekticid iz Primera 2 ($k_{\mathrm{OH}} = 0{,}11\,\mathrm{L\,mol^{-1}\,s^{-1}}
 
 1. (a) Arrheniusovo razmerje med konstantama:
 $$\dfrac{k(278)}{k(298)} = \exp\!\left[-\dfrac{E_\text{a}}{R}\left(\dfrac{1}{278{,}15} - \dfrac{1}{298{,}15}\right)\right]$$
-Eksponent je $-\dfrac{47000}{8{,}314} \cdot 2{,}412 \cdot 10^{-4} = -1{,}363$, torej je razmerje $e^{-1{,}363} = 0{,}2558$.
-2. V hladni vodi je pri istem pH tudi manj hidroksida, ker je $[\mathrm{OH^-}] = 10^{\text{pH} - \text{p}K_\text{w}}$: razmerje koncentracij je $10^{14{,}00 - 14{,}73} = 10^{-0{,}73} = 0{,}1862$. Konstanta psevdo prvega reda se zato zmanjša za faktor $0{,}2558 \cdot 0{,}1862 = 0{,}04763$ in $t_{1/2}(5\,^\circ\mathrm{C}) = \dfrac{46{,}0\,\mathrm{dni}}{0{,}04763} = 966\,\mathrm{dni}$, torej več kot dve leti in pol.
+Eksponent je
+$$-\dfrac{47000}{8{,}314} \cdot 2{,}412 \cdot 10^{-4} = -1{,}363$$
+torej je razmerje $e^{-1{,}363} = 0{,}2558$.
+2. V hladni vodi je pri istem pH tudi manj hidroksida, ker je $[\mathrm{OH^-}] = 10^{\text{pH} - \text{p}K_\text{w}}$. Razmerje koncentracij je
+$$10^{14{,}00 - 14{,}73} = 10^{-0{,}73} = 0{,}1862$$
+Konstanta psevdo prvega reda se zato zmanjša za faktor $0{,}2558 \cdot 0{,}1862 = 0{,}04763$, razpolovni čas pa se podaljša na več kot dve leti in pol:
+$$t_{1/2} = \dfrac{46{,}0\,\mathrm{dni}}{0{,}04763} = 966\,\mathrm{dni}$$
 3. (b) Pri prvem redu:
 $$\dfrac{c}{c_0} = 2^{-t/t_{1/2}} = 2^{-90/966} = 2^{-0{,}0932} = 0{,}937$$
 4. Po $90$ dneh je torej ostalo približno $94\,\%$ začetne količine — čez zimo se praktično nič ne zgodi.
-5. (c) Dvig pH z $8{,}2$ na $9{,}0$ poveča $[\mathrm{OH^-}]$ za $10^{0{,}8} = 6{,}31$-krat, segretje pa vrne $k_{\mathrm{OH}}$ in $\text{p}K_\text{w}$ na vrednosti pri $25\,^\circ\mathrm{C}$. Zato $t_{1/2} = \dfrac{46{,}0\,\mathrm{dni}}{6{,}31} = 7{,}29\,\mathrm{dni}$.
+5. (c) Dvig pH z $8{,}2$ na $9{,}0$ poveča $[\mathrm{OH^-}]$ za $10^{0{,}8} = 6{,}31$-krat, segretje pa vrne $k_{\mathrm{OH}}$ in $\text{p}K_\text{w}$ na vrednosti pri $25\,^\circ\mathrm{C}$. Zato je
+$$t_{1/2} = \dfrac{46{,}0\,\mathrm{dni}}{6{,}31} = 7{,}29\,\mathrm{dni}$$
 6. (d) Hitrostna konstanta psevdo prvega reda je zmnožek $k_{\mathrm{OH}}$ in $[\mathrm{OH^-}]$, oba člena pa se v naravi močno spreminjata. Od zime do poletja se $k_{\mathrm{OH}}$ poveča približno $4$-krat ($1/0{,}2558$), $[\mathrm{OH^-}]$ pa približno $34$-krat ($6{,}31/0{,}1862$). Razpolovni čas zato pade s $966$ na $7{,}3$ dneva, torej za faktor približno $130$. Ocena »obstojen/neobstojen« brez pH in temperature zato ne pomeni nič.
 7. Odgovor: $966$ dni pri $5\,^\circ\mathrm{C}$, po $90$ dneh ostane $94\,\%$, poleti pa je razpolovni čas le $7{,}3$ dneva.
 
@@ -250,7 +259,9 @@ Natančno navedi izrek o vrstnem redu reaktivnosti derivatov karboksilnih kislin
 
 1. **Izrek.** Za nukleofilno acilno substitucijo pri istem nukleofilu in enakih pogojih velja vrstni red reaktivnosti acilklorid $>$ anhidrid $>$ ester $\approx$ kislina $>$ amid $>$ karboksilat. Pogoja: primerjamo spojine z enako acilno skupino $\mathrm{R}$ in reakcijo, katere korak, ki določa hitrost, je adicija nukleofila oziroma razpad tetraedričnega vmesnega produkta.
 2. **Dokaz, prvi člen (izhodna spojina).** Prosti par na $\mathrm{Z}$ se delokalizira v karbonil ($\mathrm{Z{=}C{-}O^-}$). Bolj ko je ta resonanca učinkovita, nižji je $\delta+$ na ogljiku in bolj stabilna je izhodna spojina, torej višja je aktivacijska energija. Učinkovitost pada od dušika (podobna velikost orbital, nizka elektronegativnost) prek kisika do klora, pri katerem se $3p$ in $2p$ orbitali slabo prekrivata.
-3. **Dokaz, drugi člen (izstopajoča skupina).** Tetraedrični vmesni produkt razpade tako, da izrine šibkejšo bazo. Bazičnost izstopajočih skupin narašča v vrsti $\mathrm{Cl^-} < \mathrm{RCOO^-} < \mathrm{{}^-OR} < \mathrm{{}^-NR_2}$ ($\text{p}K_\text{a}$ konjugiranih kislin približno $-7$; $4{,}8$; $16$; $38$), kar da isti vrstni red reaktivnosti. Karboksilat je zadnji, ker je že deprotoniran in nukleofila elektrostatsko odbija. Ker oba člena dasta isto razvrstitev, izrek drži. $\square$
+3. **Dokaz, drugi člen (izstopajoča skupina).** Tetraedrični vmesni produkt razpade tako, da izrine šibkejšo bazo. Bazičnost izstopajočih skupin narašča v vrsti
+$$\mathrm{Cl^-} < \mathrm{RCOO^-} < \mathrm{{}^-OR} < \mathrm{{}^-NR_2}$$
+($\text{p}K_\text{a}$ konjugiranih kislin približno $-7$; $4{,}8$; $16$; $38$), kar da isti vrstni red reaktivnosti. Karboksilat je zadnji, ker je že deprotoniran in nukleofila elektrostatsko odbija. Ker oba člena dasta isto razvrstitev, izrek drži. $\square$
 4. (a) **Mogoče.** Amoniak je nukleofil, amid pa je manj reaktiven derivat od estra, zato gremo po vrsti navzdol. Odloča drugi člen: alkoholat ($\text{p}K_\text{a}$ konjugirane kisline $16$) je šibkejša baza od amidnega iona $\mathrm{{}^-NH_2}$ ($38$), zato iz vmesnega produkta izstopi prav alkoholat. Reakcija je počasna, zato vzamemo prebitek koncentriranega amoniaka in počakamo ali segrevamo.
 5. (b) **Ni mogoče neposredno.** Šli bi navzgor po vrsti: izstopiti bi moral $\mathrm{{}^-NH_2}$, kar je močna baza, alkohol pa je šibkejši nukleofil od amoniaka. Odločata oba člena: izhodni amid je resonančno stabiliziran, izstopajoča skupina pa nemogoča. Pot je hidroliza amida (močna kislina ali baza, toplota) do etanojske kisline in nato Fischerjevo estrenje ali pretvorba v acilklorid.
 6. Odgovor: (a) da, ker se pomikamo k manj reaktivnemu derivatu; (b) ne, potrebna sta vmesna hidroliza in nato estrenje (ali pretvorba v acilklorid).

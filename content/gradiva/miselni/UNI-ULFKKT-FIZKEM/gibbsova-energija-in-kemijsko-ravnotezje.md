@@ -5,7 +5,7 @@ stanje: osnutek
 - Merilo spontanosti
   - $G = H - TS$
   - stalni $T$ in $p$: spontano $\mathrm{d}G < 0$
-  - največje oddano delo je $-\Delta G$
+  - največje oddano neprostorninsko delo je $-\Delta G$
 - Entalpija proti entropiji
   - $\Delta G = \Delta H - T\,\Delta S$
   - predznak se zamenja pri $T = \Delta H/\Delta S$

@@ -58,7 +58,7 @@ Pozor pri virih: nekateri uporabljajo *Fanningov* koeficient, ki je četrtina Da
 
 ### Od česa je odvisen koeficient trenja
 
-**Izrek (laminarni tok).** Za $\mathrm{Re} < 2100$ v okrogli cevi je $f$ odvisen samo od Reynoldsovega števila:
+**Izrek (laminarni tok).** Pri polno razvitem laminarnem toku newtonske tekočine v okrogli cevi ($\mathrm{Re} < 2100$) je $f$ odvisen samo od Reynoldsovega števila:
 
 $$f = \frac{64}{\mathrm{Re}}$$
 
@@ -231,7 +231,10 @@ $\Delta p = \left(f\,\dfrac{L}{D} + \sum K\right)\dfrac{\rho v^2}{2}$, $\quad P 
 1. V zaprtem krogu se voda vrne na isto višino, zato se člena z višino izničita in podatek $12\,\mathrm{m}$ ne vpliva. Črpalka premaguje samo izgube.
 2. Hitrost: $v = \dfrac{4 \cdot 1{,}2 \cdot 10^{-3}}{\pi \cdot 0{,}040^2}\,\mathrm{m/s} \approx 0{,}955\,\mathrm{m/s}$.
 3. Režim: $\mathrm{Re} = \dfrac{983 \cdot 0{,}955 \cdot 0{,}040}{4{,}67 \cdot 10^{-4}} \approx 8{,}04 \cdot 10^4$, turbulentno.
-4. Relativna hrapavost $\dfrac{\varepsilon}{D} = \dfrac{0{,}05}{40} = 0{,}00125$ in po Swamee-Jainu $f \approx 0{,}0236$.
+4. Relativna hrapavost je $\dfrac{\varepsilon}{D} = \dfrac{0{,}05}{40} = 0{,}00125$. Vstavimo jo v Swamee-Jainov približek:
+
+$$f = \frac{0{,}25}{\left[\log_{10}\left(\dfrac{0{,}00125}{3{,}7} + \dfrac{5{,}74}{80\,400^{0{,}9}}\right)\right]^2} \approx 0{,}0236$$
+
 5. Trenje: $f\,\dfrac{L}{D} = 0{,}02363 \cdot \dfrac{80}{0{,}040} \approx 47{,}3$. Lokalno: $\sum K = 6 \cdot 0{,}9 + 2 \cdot 0{,}2 + 4{,}0 = 9{,}8$.
 6. Dinamični tlak: $\dfrac{983 \cdot 0{,}955^2}{2}\,\mathrm{Pa} \approx 448\,\mathrm{Pa}$.
 7. Skupaj: $\Delta p = (47{,}3 + 9{,}8) \cdot 448\,\mathrm{Pa} \approx 2{,}56 \cdot 10^4\,\mathrm{Pa}$.
@@ -367,7 +370,7 @@ V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče razt
 
 **Gospodarni premer.** Širša cev je dražja, a zmanjša račun za elektriko. Projektanti vodovodov in hladilnih krogov seštejejo oba stroška za vso življenjsko dobo in poiščejo najmanjšo vsoto. Za vodo v črpalnih sistemih je rezultat pogosto hitrost okoli $1$ do $2\,\mathrm{m/s}$.
 
-**Regulacija črpalk.** Priprt ventil pretok zmanjša tako, da poveča $K$ in energijo uniči. Frekvenčni pretvornik raje upočasni motor. Ker moč trenja pada približno s tretjo potenco pretoka, to pri obtočnih črpalkah prihrani veliko energije.
+**Regulacija črpalk.** Priprt ventil pretok zmanjša tako, da poveča $K$, presežna energija pa v vrtincih le segreje vodo. Frekvenčni pretvornik namesto tega upočasni motor. Ker moč trenja pada približno s tretjo potenco pretoka, to pri obtočnih črpalkah prihrani veliko energije.
 
 **Živilstvo.** Viskozne izdelke, kot sta čokoladna masa in sirup, črpajo segrete in po kratkih, širokih ceveh. V laminarnem toku nižja viskoznost neposredno zmanjša izgubo in s tem obremenitev tesnil.
 
@@ -461,6 +464,8 @@ vrednost: 1.2*10^-3*25600/0.60 | 51.2
 vrednost: (0.0160*1000+2.3)*1.592^2/(2*9.81) | 2.36
 vrednost: 0.85*1000*9.81*0.20*57.64/1000 | 96.1
 vrednost: 0.85*1000*9.81*0.20*59.21/1000 | 98.7
+vrednost: 0.25/(log(0.00025/3.7+5.74/486000^0.9)/log(10))^2 | 0.0160
+vrednost: (0.0159*800+2.3)*1.0186^2/(2*9.81) | 0.79
 vrednost: 0.316/8064^0.25*500*756/1000 | 12.6
 vrednost: sqrt(156.96/(0.0208*2000+5.3)) | 1.83
 vrednost: pi*0.150^2/4*1.828 | 0.0323
@@ -502,5 +507,6 @@ z | višina točke | | m
 p_1, p_2 | tlak v preseku 1 oziroma 2 | | Pa
 v_1, v_2 | hitrost v preseku 1 oziroma 2 | | m/s
 z_1, z_2 | višina točke 1 oziroma 2 | | m
-A_2 | presek za razširitvijo | | m^2
+A_1, A_2 | presek pred razširitvijo oziroma za njo | | m^2
+L_\mathrm{e} | ekvivalentna dolžina lokalne izgube | L_\mathrm{e} = \frac{KD}{f} | m
 :::

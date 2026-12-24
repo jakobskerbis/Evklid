@@ -45,13 +45,13 @@ Najboljši približek je majhna odprtina v votlini s stalno temperaturo. Žarek,
 
 ### Korak 3: dober vpijalec je dober sevalec
 
-**Definicija.** *Emisivnost* $\varepsilon$ je razmerje med gostoto toka, ki ga izseva telo, in gostoto toka črnega telesa z enako temperaturo.
+**Definicija.** *Emisivnost* $\varepsilon$ je razmerje med gostoto toka, ki ga izseva telo, in gostoto toka črnega telesa z enako temperaturo. Če primerjamo le sevanje pri eni valovni dolžini, pišemo $\varepsilon_\lambda$; enako $a_\lambda$ pomeni vpiti delež pri tej valovni dolžini.
 
 **Izrek (Kirchhoff).** Pri toplotnem ravnovesju je emisivnost telesa pri vsaki valovni dolžini enaka njegovi absorptivnosti:
 
 $$\varepsilon_\lambda = a_\lambda$$
 
-**Dokaz.** Telo damo v zaprto votlino s temperaturo $T$ in počakamo, da ima tudi samo temperaturo $T$. Na enoto površine nanj pada tok črnega telesa $j_\mathrm{č}$. Vpije $a j_\mathrm{č}$, izseva $\varepsilon j_\mathrm{č}$. Če bi bilo $\varepsilon < a$, bi se telo segrevalo na račun enako toplih sten, kar prepoveduje drugi zakon termodinamike; če bi bilo $\varepsilon > a$, bi se samo od sebe hladilo. Zato je $\varepsilon = a$. Če pred telo postavimo filter, ki prepušča le ozek pas valovnih dolžin, isti razmislek velja za vsako $\lambda$ posebej.
+**Dokaz.** Telo damo v zaprto votlino s temperaturo $T$ in počakamo, da ima tudi samo temperaturo $T$. Na enoto površine nanj pada tok črnega telesa $j_\mathrm{č}$. Vpije $a j_\mathrm{č}$, izseva $\varepsilon j_\mathrm{č}$. Če bi bilo $\varepsilon < a$, bi se telo segrevalo na račun enako toplih sten, kar prepoveduje drugi zakon termodinamike; če bi bilo $\varepsilon > a$, bi se samo od sebe hladilo. Zato je $\varepsilon = a$. Če pred telo postavimo filter, ki prepušča le ozek pas valovnih dolžin, vse druge pa odbija, isti razmislek velja za vsako $\lambda$ posebej.
 
 Posledica: nobeno telo s toplotnim sevanjem ne seva močneje od črnega z enako temperaturo.
 
@@ -138,7 +138,7 @@ podnapis: Spekter črnega telesa pri T = {T} K, v enotah W/(m² μm)
 
 Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ je en foton veliko dražji od povprečne toplotne energije $kT$. Tak foton nastane izredno redko. Klasična fizika je dovoljevala poljubno majhne obroke, zato te zapore ni imela. Pri dolgih valovih so obroki drobni in obe sliki se ujemata, zato sta si stolpca v tabeli z začetka najbližja pri $50\,\mu\mathrm{m}$.
 
-V skici sta obe krivulji pri isti temperaturi. Spremeni temperaturo, nato premikaj opazovano valovno dolžino in bodi pozoren na dvoje: koliko $kT$ stane foton in kolikokrat prevelika je klasična napoved.
+V skici sta Planckova in klasična krivulja narisani pri isti temperaturi, siva pa za primerjavo ostane pri $500\,\mathrm{K}$. Spremeni temperaturo, nato premikaj opazovano valovno dolžino in bodi pozoren na dvoje: koliko $kT$ stane foton in kolikokrat prevelika je klasična napoved.
 
 :::skica planckov-spekter/spekter
 opis: Interaktivna skica. Učenec spreminja temperaturo črnega telesa od 500 do 1000 K in opazovano valovno dolžino. Ob Planckovi krivulji je klasična, ki proti kratkim valovom raste čez vse meje. Začetek je pri 800 K z vrhom pri 3,6 mikrometra; od 500 do 1000 K se vrh premakne s 5,8 na 2,9 mikrometra, ploščina pa se poveča 16-krat. V vrhu je klasična napoved vedno približno 29-krat prevelika.
@@ -433,6 +433,7 @@ vrednost: (1361*(1.496*10^11/(6.96*10^8))^2/(5.67*10^-8))^(1/4)/1000 | 5.77
 vrednost: (293^4+800/(5.67*10^-8))^(1/4)/1000 | 0.383
 vrednost: (293^4+0.95*800/(0.10*5.67*10^-8))^(1/4)/1000 | 0.613
 vrednost: (1000/(0.90*5.67*10^-8*0.020))^(1/4)/1000 | 0.995
+vrednost: 2898/5770 | 0.502
 vrednost: 3*0.95*5.67*10^-8*260^4/8740 | 0.0845
 vrednost: 8740*(1/200^3-1/260^3)/(9*0.95*5.67*10^-8)/1000 | 1.23
 enako: 2*pi*h*c^2*(k*T/(h*c))^4*pi^4/15 | 2*pi^5*k^4*T^4/(15*h^3*c^2)
@@ -462,6 +463,7 @@ T_1, T_2 | začetna oziroma končna temperatura | | K | v Nalogi 3 je $T_1$ temp
 a | absorptivnost | | – | delež vpitega toka
 a_\lambda | absorptivnost pri valovni dolžini $\lambda$ | | –
 \lambda | valovna dolžina | | m
+\nu | frekvenca valovanja | \nu = \frac{c}{\lambda} | Hz
 \lambda_\mathrm{m} | valovna dolžina vrha spektra | \lambda_\mathrm{m} = \frac{k_\mathrm{W}}{T} | m
 k_\mathrm{W} | Wienova konstanta | k_\mathrm{W} = \lambda_\mathrm{m}T | m\,K | $2{,}898 \cdot 10^{-3}$
 h | Planckova konstanta | | J\,s | $6{,}626 \cdot 10^{-34}$
@@ -475,4 +477,5 @@ j_0 | gostota sončnega toka nad ozračjem | | W/m^2
 j_\mathrm{s} | gostota sončnega toka na plošči | | W/m^2
 \rho | gostota kroglice | | kg/m^3
 t | čas ohlajanja | | s
+q | neto gostota toka med ploščama | q = \sigma(T_\mathrm{a}^4 - T_\mathrm{b}^4) | W/m^2
 :::

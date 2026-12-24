@@ -55,7 +55,9 @@ SKICE.vatmetra = (root) => {
       };
       const [t1, t3] = [90 - fi, 210 - fi];
       let s = "";
-      for (const [k, i, dx, dy] of [[90, "₁", 0, -7], [330, "₂", 4, 16], [210, "₃", -4, 16]]) {
+      // Oznaki U₁ in U₃ sta na nasprotni strani, kot se odmakne tok, da se ne prekrijeta z I₁ in I₃.
+      const z = fi < 0;
+      for (const [k, i, dx, dy] of [[90, "₁", z ? 16 : -16, 8], [330, "₂", 4, 16], [210, "₃", z ? -14 : 16, z ? 6 : 13]]) {
         const [x, y] = q(1, k);
         s += vek(1, k, "nap", "gn", 9) + T(x + dx, y + dy, U("U", i), "sr mu ob");
       }
@@ -86,8 +88,9 @@ SKICE.vatmetra = (root) => {
         for (const v of [-1000, 0, 1000, 2000]) {
           const [a, b] = na(R + 5, v);
           const [c, d] = na(R, v);
-          const [x, y] = na(R + 16, v);
-          o += `<path class="skala" d="M${r2(a)} ${r2(b)}L${r2(c)} ${r2(d)}"/>` + T(x, y + 4, st(v), "sr mu");
+          // Oznaki na koncih sta pod lokom, sicer ju pri 360 px odreže rob ali se prekrijeta.
+          const [x, y] = v === -1000 || v === 2000 ? [c, d + 17] : [na(R + 16, v)[0], na(R + 16, v)[1] + 4];
+          o += `<path class="skala" d="M${r2(a)} ${r2(b)}L${r2(c)} ${r2(d)}"/>` + T(x, y, st(v), "sr mu");
         }
         const [kx, ky] = na(R - 2, p);
         o += `<path class="kaz" d="M${r2(cx)} ${cy}L${r2(kx)} ${r2(ky)}"/><circle class="pest" cx="${r2(cx)}" cy="${cy}" r="5"/>`;
@@ -150,6 +153,8 @@ SKICE.vatmetra = (root) => {
   el.querySelectorAll("button[data-f]").forEach((g) => g.addEventListener("click", () => nastavi(+g.dataset.f)));
 
   let vlek = false;
+  // Safari na iPhonu za <g> ne upošteva touch-action, zato pomik strani ob prijemu ročaja ustavi šele touchstart.
+  roc.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false });
   roc.addEventListener("pointerdown", (ev) => {
     vlek = true;
     roc.setPointerCapture(ev.pointerId);

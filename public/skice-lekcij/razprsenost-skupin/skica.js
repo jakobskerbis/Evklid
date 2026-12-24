@@ -98,7 +98,7 @@ SKICE.trgovine = (root) => {
         ? "Vsa povprečja so enaka, zato je F = 0 in p = 1. Domneve H₀ ne zavrnemo, naj bodo odkloni še tako majhni."
         : a.p <= ALFA
           ? "Domnevo H₀ zavrnemo: razlike med povprečji so velike v primerjavi z nihanjem znotraj skupin."
-          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ${st(100 * a.p, 1)} % poskusov.`;
+          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ${st(100 * a.p, 1)}\u00a0% poskusov.`;
   };
 
   const risiTest = (a) => {
