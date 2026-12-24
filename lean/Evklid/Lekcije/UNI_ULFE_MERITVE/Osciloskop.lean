@@ -874,7 +874,7 @@ theorem mejaq {q : ℝ} (hq : 0 < q) : (√(1 + 1 / q ^ 2) ≤ 1.05 ↔ 1 / q ^ 
   · have s : 0 < √(0.1025 : ℝ) := Real.sqrt_pos.2 (by norm_num)
     rw [div_le_iff₀ (by positivity), div_le_iff₀ s, ← Real.sqrt_sq hq.le, ← Real.sqrt_mul (sq_nonneg q), Real.sqrt_sq hq.le, Real.one_le_sqrt, mul_comm]
 /-- pomozno -/
-theorem q312 : |1 / √0.1025 - 3.12| < 0.005 := by
+theorem q312 : |1 / √0.1025 - 3.123| < 0.0005 := by
   have h : 0.320156 < √(0.1025 : ℝ) ∧ √(0.1025 : ℝ) < 0.320157 := ⟨Real.lt_sqrt_of_sq_lt (by norm_num), (Real.sqrt_lt' (by norm_num)).2 (by norm_num)⟩
   have s : 0 < √(0.1025 : ℝ) := by linarith [h.1]
   rw [abs_lt]
@@ -882,11 +882,12 @@ theorem q312 : |1 / √0.1025 - 3.12| < 0.005 := by
   · rw [lt_sub_iff_add_lt, lt_div_iff₀ s]; linarith
   · rw [sub_lt_iff_lt_add, div_lt_iff₀ s]; linarith
 
-/-- Pogoj za največ 5 % napake; natančna meja je q ≥ 1/√0,1025 ≈ 3,12 (zaokroženo navzdol).
+/-- Pogoj za največ 5 % napake; natančna meja je q ≥ 1/√0,1025 ≈ 3,123, zaokroženo navzgor na dve decimalki 3,13: pri 3,13 pogoj velja, pri 3,12 še ne.
 trditev: UNI-ULFE-MERITVE/osciloskop#n2-pogoj
-besedilo: »Pogoj $\sqrt{1 + 1/q^2} \le 1{,}05$ da $1/q^2 \le 1{,}1025 - 1 = 0{,}1025$« -/
-theorem n2_pogoj : (1.05 ^ 2 : ℝ) = 1.1025 ∧ (1.1025 - 1 : ℝ) = 0.1025 ∧ (∀ q : ℝ, 0 < q → (√(1 + 1 / q ^ 2) ≤ 1.05 ↔ 1 / q ^ 2 ≤ 0.1025) ∧ (1 / q ^ 2 ≤ 0.1025 ↔ q ≥ 1 / √0.1025)) ∧ |1 / √0.1025 - 3.12| < 0.005 :=
-  ⟨by norm_num, by norm_num, fun _ h => mejaq h, q312⟩
+besedilo: »Pogoj $\sqrt{1 + 1/q^2} \le 1{,}05$ da $1/q^2 \le 1{,}1025 - 1 = 0{,}1025$, torej $q \ge 3{,}13$.« -/
+theorem n2_pogoj : (1.05 ^ 2 : ℝ) = 1.1025 ∧ (1.1025 - 1 : ℝ) = 0.1025 ∧ (∀ q : ℝ, 0 < q → (√(1 + 1 / q ^ 2) ≤ 1.05 ↔ 1 / q ^ 2 ≤ 0.1025) ∧ (1 / q ^ 2 ≤ 0.1025 ↔ q ≥ 1 / √0.1025)) ∧ |1 / √0.1025 - 3.123| < 0.0005 ∧
+    √(1 + 1 / 3.13 ^ 2) ≤ 1.05 ∧ ¬ √(1 + 1 / 3.12 ^ 2) ≤ 1.05 :=
+  ⟨by norm_num, by norm_num, fun _ h => mejaq h, q312, (mejaq (by norm_num)).1.2 (by norm_num), fun h => absurd ((mejaq (by norm_num)).1.1 h) (by norm_num)⟩
 
 example := n2_pogoj.2.2.1 4 (by norm_num)
 
@@ -901,7 +902,7 @@ trditev: UNI-ULFE-MERITVE/osciloskop#n2-preverba
 besedilo: »Preverba: pri $q = 3$ je napaka $5{,}4\,\%$, pri $q = 5$ pa $2{,}0\,\%$.« -/
 theorem n2_preverba : |√(1 + 1 / 3 ^ 2) - 1 - 0.054| < 0.0005 ∧ |√(1 + 1 / 5 ^ 2) - 1 - 0.020| < 0.0005 := nap35
 
-/-- Odgovor: najmanjše razmerje q = t_s/t_o za napako do 5 % je 3,12 (okoli 3), pri q = 5 je napaka okoli 2 %.
+/-- Odgovor: najmanjše razmerje q = t_s/t_o za napako do 5 % je 1/√0,1025 ≈ 3,123, zaokroženo navzgor 3,13 (okoli 3), pri q = 5 je napaka okoli 2 %.
 trditev: UNI-ULFE-MERITVE/osciloskop#n2-odgovor
 besedilo: »Odgovor: $t_r = \ln 9/(2\pi B) \approx 0{,}35/B$; osciloskop mora biti vsaj okoli $3$-krat hitrejši od signala za napako do $5\,\%$, za napako okoli $2\,\%$ pa $5$-krat.« -/
 theorem n2_odgovor (B : ℝ) (hB : 0 < B) : |log 9 / (2 * π * B) - 0.35 / B| < 0.0005 / B ∧ IsLeast {q : ℝ | 0 < q ∧ √(1 + 1 / q ^ 2) - 1 ≤ 0.05} (1 / √0.1025) ∧ |1 / √0.1025 - 3| < 0.5 ∧

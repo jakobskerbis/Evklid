@@ -7,7 +7,7 @@ višini gladine H tlak p₀. Iz tega so izpeljani osnovna enačba, tlak v globin
 (vodoravna koordinata, razdalja y od gladine vzdolž ploskve) v ravnini z naklonom θ; sila je integral nadtlaka, zračni tlak deluje z druge strani. Potopljeno telo je med ploskvama
 u ≤ w nad osnovo A (tanki navpični stolpci iz opombe lekcije); splošno telo je sestavljeno iz takih kosov. Plavanje je ravnovesje vzgona in teže. »≈« so meje pol enote zadnjega
 zapisanega mesta, »okoli« pa meje, ki jih izrek zapiše.
-Ni v Leanu: definicije tlaka, nadtlaka in enot, da je resnična tekočina idealna in v mirovanju (predpostavka), bobnič, merilniki, vodoravna rezultanta na telo splošne oblike in Gaussov izrek
+Ni v Leanu: dokaz Arhimedovega zakona z zamenjavo telesa s tekočino v ravnovesju (2. korak naloge 2; tu je zakon izračunan s stolpci), definicije tlaka, nadtlaka in enot, da je resnična tekočina idealna in v mirovanju (predpostavka), bobnič, merilniki, vodoravna rezultanta na telo splošne oblike in Gaussov izrek
 za poljubno ploskev, stabilnost plavanja, stisljiva žoga, plavalčevo občutje, piramida navijačev, uporaba v stroki (razen obrnjenih obrazcev), besedila nalog, navodila, risbe.
 -/
 module
@@ -564,7 +564,8 @@ theorem vzgon_kocke {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω : Se
 example := vzgon_kocke (zgled 9.81 1000 101325 5) 2 1 (by norm_num) (fun q _ => ⟨pod (by norm_num), pod (by norm_num)⟩)
 
 /-- Arhimedov zakon za telo med ploskvama u ≤ w nad osnovo A, potopljeno v celoti: navpična rezultanta, vodoravni rezultanti (telo med ploskvama l in d v smeri x ali y nad
-navpično projekcijo B) in navora: rezultanta v težišču izpodrinjene tekočine ima enak navor kot tlačne sile.
+navpično projekcijo B) in navora: rezultanta v težišču izpodrinjene tekočine ima enak navor kot navpične tlačne sile, navor vodoravnih tlačnih sil pa je
+pri vsaki ročici r(q) (y ali z, x ali z) nič, ker se sili v paru točk na isti vodoravni premici izničita.
 trditev: UNI-ULFKKT-KI1/hidrostatika#arhimedov-zakon
 besedilo: »naj bo telo s prostornino $V$ v mirujoči tekočini s stalno gostoto $\rho$ in naj tekočina obdaja vso njegovo površino. Potem je rezultanta tlačnih sil nanj navpično navzgor, $F_\mathrm{vz} = \rho g V$, in prijemlje v težišču izpodrinjene tekočine (**središče vzgona**)« -/
 theorem arhimedov_zakon {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω : Set (ℝ × ℝ × ℝ)} (b : Bazen g ρ p₀ H P Ω) {A : Set (ℝ × ℝ)} (hA : IsCompact A) {u w : ℝ × ℝ → ℝ} (hu : Continuous u)
@@ -572,24 +573,24 @@ theorem arhimedov_zakon {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω 
     ∫ q in A, (P (q.1, q.2, u q) - P (q.1, q.2, w q)) = ρ * g * prostornina u w A ∧
       (∫ q in A, q.1 * (P (q.1, q.2, u q) - P (q.1, q.2, w q))) = ρ * g * prostornina u w A * ((∫ r in regionBetween u w A, r.1.1) / prostornina u w A) ∧
       (∫ q in A, q.2 * (P (q.1, q.2, u q) - P (q.1, q.2, w q))) = ρ * g * prostornina u w A * ((∫ r in regionBetween u w A, r.1.2) / prostornina u w A) ∧
-      ∀ (B : Set (ℝ × ℝ)) (l d : ℝ × ℝ → ℝ), MeasurableSet B →
-        ((∀ q ∈ B, (l q, q.1, q.2) ∈ closure Ω ∧ (d q, q.1, q.2) ∈ closure Ω) → ∫ q in B, (P (l q, q.1, q.2) - P (d q, q.1, q.2)) = 0) ∧
-        ((∀ q ∈ B, (q.1, l q, q.2) ∈ closure Ω ∧ (q.1, d q, q.2) ∈ closure Ω) → ∫ q in B, (P (q.1, l q, q.2) - P (q.1, d q, q.2)) = 0) := by
+      ∀ (B : Set (ℝ × ℝ)) (l d r : ℝ × ℝ → ℝ), MeasurableSet B →
+        ((∀ q ∈ B, (l q, q.1, q.2) ∈ closure Ω ∧ (d q, q.1, q.2) ∈ closure Ω) → ∫ q in B, (P (l q, q.1, q.2) - P (d q, q.1, q.2)) = 0 ∧ ∫ q in B, r q * (P (l q, q.1, q.2) - P (d q, q.1, q.2)) = 0) ∧
+        ((∀ q ∈ B, (q.1, l q, q.2) ∈ closure Ω ∧ (q.1, d q, q.2) ∈ closure Ω) → ∫ q in B, (P (q.1, l q, q.2) - P (q.1, d q, q.2)) = 0 ∧ ∫ q in B, r q * (P (q.1, l q, q.2) - P (q.1, d q, q.2)) = 0) := by
   obtain ⟨a, c, d⟩ := arhimed b hA hu hw h h1 h2
-  refine ⟨a, by rw [c]; field_simp, by rw [d]; field_simp, fun B l d hB => ⟨fun k => ?_, fun k => ?_⟩⟩ <;>
-  · rw [setIntegral_congr_fun hB (g := fun _ => 0) fun q hq => by simp only [tlak b (k q hq).1, tlak b (k q hq).2, sub_self]]; simp
+  refine ⟨a, by rw [c]; field_simp, by rw [d]; field_simp, fun B l d r hB => ⟨fun k => ⟨?_, ?_⟩, fun k => ⟨?_, ?_⟩⟩⟩ <;>
+  · rw [setIntegral_congr_fun hB (g := fun _ => 0) fun q hq => by simp only [tlak b (k q hq).1, tlak b (k q hq).2, sub_self, mul_zero]]; simp
 
 /-- pomozno -/
 theorem kv_prost : prostornina (fun _ => 1) (fun _ => 3) (Icc 0 1 ×ˢ Icc 0 1) = 2 := by
   rw [prost kv continuous_const continuous_const fun _ _ => by norm_num, setIntegral_const, measureReal_def, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc]; norm_num
 
 example := (arhimedov_zakon (zgled 9.81 1000 101325 5) kv (u := fun _ => 1) (w := fun _ => 3) continuous_const continuous_const (fun _ _ => by norm_num)
-  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (measurableSet_Icc.prod measurableSet_Icc)
+  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (fun q => q.2) (measurableSet_Icc.prod measurableSet_Icc)
 example := (arhimedov_zakon (zgled 9.81 1000 101325 5) kv (u := fun _ => 1) (w := fun _ => 3) continuous_const continuous_const (fun _ _ => by norm_num)
-  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (measurableSet_Icc.prod measurableSet_Icc)
+  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (fun q => q.2) (measurableSet_Icc.prod measurableSet_Icc)
   |>.1 (fun q hq => ⟨pod (hq.2.2.trans (by norm_num)), pod (hq.2.2.trans (by norm_num))⟩)
 example := (arhimedov_zakon (zgled 9.81 1000 101325 5) kv (u := fun _ => 1) (w := fun _ => 3) continuous_const continuous_const (fun _ _ => by norm_num)
-  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (measurableSet_Icc.prod measurableSet_Icc)
+  (fun _ _ => pod (by norm_num)) (fun _ _ => pod (by norm_num)) (by rw [kv_prost]; norm_num)).2.2.2 (Icc 0 1 ×ˢ Icc 0 1) (fun _ => 0) (fun _ => 1) (fun q => q.2) (measurableSet_Icc.prod measurableSet_Icc)
   |>.2 (fun q hq => ⟨pod (hq.2.2.trans (by norm_num)), pod (hq.2.2.trans (by norm_num))⟩)
 
 /-- Ravnovesje vzgona in teže z deloma potopljeno prostornino obstaja pri manjši gostoti telesa natanko pri deležu ρt/ρ; gostejše telo je tudi povsem potopljeno težje od vzgona.
@@ -1019,8 +1020,8 @@ example := loputa_tecaj (zgled 9.81 1000 101325 5) (okno_pod (by norm_num)) 3433
 
 /-! ## Naloga 2 in druge razlage -/
 
-/-- Arhimedov zakon za telo med ploskvama u ≤ w, ki je v celoti v tekočini: rezultanta navzgor je teža izpodrinjene tekočine, njen navor okoli vodoravnih osi pa enak, kot če
-prijemlje v točki s koordinatama težišča prostornine.
+/-- Arhimedov zakon za telo med ploskvama u ≤ w, ki je v celoti v tekočini: rezultanta navzgor je teža izpodrinjene tekočine, navor navpičnih tlačnih sil okoli vodoravnih osi pa enak, kot če
+rezultanta prijemlje v točki s koordinatama težišča prostornine. Vodoravne tlačne sile in njihov navor se izničijo (izrek `arhimedov_zakon`).
 trditev: UNI-ULFKKT-KI1/hidrostatika#arhimed-trditev
 besedilo: »telo s prostornino $V$, ki ga z vseh strani obdaja mirujoča tekočina s stalno gostoto $\rho$, čuti rezultanto tlačnih sil $F_\mathrm{vz} = \rho g V$ navpično navzgor, s prijemališčem v težišču izpodrinjene tekočine.« -/
 theorem arhimed_trditev {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω : Set (ℝ × ℝ × ℝ)} (b : Bazen g ρ p₀ H P Ω) {A : Set (ℝ × ℝ)} (hA : IsCompact A) {u w : ℝ × ℝ → ℝ} (hu : Continuous u)
@@ -1051,6 +1052,42 @@ theorem tlak_na_povrsini {g ρ p₀ H : ℝ} {P P' : ℝ × ℝ × ℝ → ℝ} 
 
 example := (tlak_na_povrsini (zgled 9.81 1000 101325 5) (zgled 9.81 1000 101325 5)).2 (Icc 0 1 ×ˢ Icc 0 1) (fun q => (q.1, q.2, 1)) (measurableSet_Icc.prod measurableSet_Icc)
   (fun _ _ => ⟨pod (by norm_num), pod (by norm_num)⟩)
+
+/-- Kvader z osnovo [0, a] × [0, c] in zgornjo ploskvijo na višini z₁ tesno nalega na dno na višini z₀, zato pod njim ni vode: na zgornjo ploskev deluje tlak p₀ + ρgh_zg,
+sili na nasprotni stranski ploskvi se v obeh smereh izničita.
+trditev: UNI-ULFKKT-KI1/hidrostatika#kvader-na-dnu
+besedilo: »Na spodnjo ploskev ne deluje tlak vode, na zgornjo pa $p_0 + \rho g h_\mathrm{zg}$, stranske sile se izničijo.« -/
+theorem kvader_na_dnu {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω : Set (ℝ × ℝ × ℝ)} (b : Bazen g ρ p₀ H P Ω) (a c z₀ z₁ hz : ℝ) (hh : hz = H - z₁)
+    (h1 : ∀ q ∈ Icc 0 a ×ˢ Icc 0 c, (q.1, q.2, z₁) ∈ closure Ω) (hx : ∀ q ∈ Icc 0 c ×ˢ Icc z₀ z₁, (0, q.1, q.2) ∈ closure Ω ∧ (a, q.1, q.2) ∈ closure Ω)
+    (hy : ∀ q ∈ Icc 0 a ×ˢ Icc z₀ z₁, (q.1, 0, q.2) ∈ closure Ω ∧ (q.1, c, q.2) ∈ closure Ω) :
+    (∀ q ∈ Icc 0 a ×ˢ Icc 0 c, P (q.1, q.2, z₁) = p₀ + ρ * g * hz) ∧ ∫ q in Icc 0 c ×ˢ Icc z₀ z₁, (P (0, q.1, q.2) - P (a, q.1, q.2)) = 0 ∧
+      ∫ q in Icc 0 a ×ˢ Icc z₀ z₁, (P (q.1, 0, q.2) - P (q.1, c, q.2)) = 0 := by
+  refine ⟨fun q hq => by rw [tlak b (h1 q hq), hh], ?_, ?_⟩
+  · rw [setIntegral_congr_fun (measurableSet_Icc.prod measurableSet_Icc) (g := fun _ => 0) fun q hq => by simp only [tlak b (hx q hq).1, tlak b (hx q hq).2, sub_self]]; simp
+  · rw [setIntegral_congr_fun (measurableSet_Icc.prod measurableSet_Icc) (g := fun _ => 0) fun q hq => by simp only [tlak b (hy q hq).1, tlak b (hy q hq).2, sub_self]]; simp
+
+example := kvader_na_dnu (zgled 9.81 1000 101325 5) 1 2 0 1 4 (by norm_num) (fun _ _ => pod (by norm_num)) (fun q hq => ⟨pod (hq.2.2.trans (by norm_num)), pod (hq.2.2.trans (by norm_num))⟩)
+  (fun q hq => ⟨pod (hq.2.2.trans (by norm_num)), pod (hq.2.2.trans (by norm_num))⟩)
+
+/-- Navpična sila vode F (navzgor pozitivna) na kvader na dnu, na katerega deluje le tlak na zgornjo ploskev: kaže navzdol, velika je (p₀ + ρgh_zg)A, zato ni enaka ρgV.
+trditev: UNI-ULFKKT-KI1/hidrostatika#kvader-na-dnu-sila
+besedilo: »za kvader, ki tesno nalega na dno, zakon ne velja: tekočina ga s silo $(p_0 + \rho g h_\mathrm{zg})A$ tišči navzdol« -/
+theorem kvader_na_dnu_sila {g ρ p₀ H : ℝ} {P : ℝ × ℝ × ℝ → ℝ} {Ω : Set (ℝ × ℝ × ℝ)} (b : Bazen g ρ p₀ H P Ω) (a c z₀ z₁ hz F : ℝ) (ha : 0 < a) (hc : 0 < c) (hv : z₀ < z₁)
+    (hh : hz = H - z₁) (h0 : 0 ≤ hz) (hp : 0 < p₀) (hg : 0 < ρ * g) (h1 : ∀ q ∈ Icc 0 a ×ˢ Icc 0 c, (q.1, q.2, z₁) ∈ closure Ω)
+    (hF : F = -∫ q in Icc 0 a ×ˢ Icc 0 c, P (q.1, q.2, z₁)) :
+    F = -((p₀ + ρ * g * hz) * ploscina (Icc 0 a ×ˢ Icc 0 c)) ∧ ploscina (Icc 0 a ×ˢ Icc 0 c) = a * c ∧ F < 0 ∧ F ≠ ρ * g * (a * c * (z₁ - z₀)) := by
+  have A : ploscina (Icc 0 a ×ˢ Icc 0 c) = a * c := by
+    rw [ploscina, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc, sub_zero, sub_zero, ENNReal.toReal_mul, ENNReal.toReal_ofReal ha.le, ENNReal.toReal_ofReal hc.le]
+  have e := dno b (isCompact_Icc.prod isCompact_Icc) z₁ 0 h1
+  simp only [sub_zero] at e
+  rw [← hh] at e
+  have n : F < 0 := by
+    rw [hF, e, A]; have := mul_nonneg hg.le h0
+    exact neg_neg_of_pos (mul_pos (by linarith) (mul_pos ha hc))
+  have v : 0 < ρ * g * (a * c * (z₁ - z₀)) := mul_pos hg (mul_pos (mul_pos ha hc) (sub_pos.2 hv))
+  exact ⟨by rw [hF, e], A, n, (n.trans v).ne⟩
+
+example := kvader_na_dnu_sila (zgled 9.81 1000 101325 5) 1 2 0 1 4 _ one_pos two_pos one_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ _ => pod (by norm_num)) rfl
 
 /-- Nivo iz tlačne razlike; če je resnična gostota ρ', krmilnik pa računa z ρ, je odčitek pri nepraznem rezervoarju pravi natanko tedaj, ko je ρ' = ρ.
 trditev: UNI-ULFKKT-KI1/hidrostatika#merjenje-nivoja

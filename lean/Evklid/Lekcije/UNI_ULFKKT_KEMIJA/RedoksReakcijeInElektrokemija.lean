@@ -7,7 +7,7 @@ največje neekspanzijsko delo, torej ΔG = −zFE; ΔG = ΔG° + RT ln Q; v ravn
 naboj se porabi za eno elektrodno reakcijo (100 % tokovni izkoristek); vsota oksidacijskih števil je enaka naboju delca. `Spontano` pomeni ΔG < 0. V Q nastopajo številske vrednosti koncentracij, trdne
 snovi in topilo z aktivnostjo 1 se izpustijo. Enačbe reakcij: ohranjeni so atomi vsakega elementa in naboj. Faktor 0,0592 V je zaokrožena vrednost RT ln 10/F pri 298,15 K (dokazano z mejo pol enote
 zadnjega mesta); v Nernstovi enačbi pri 25 °C ga uporabimo tako kot lekcija. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta, »=« pri zaokroženih vrednostih enako kot »≈«.
-Ni v Leanu: katere reakcije zares potečejo (poskusi), definicija standardnega stanja, delovanje solnega mostu in elektrode, vrednosti potencialov, prenapetost, korozija, uporaba v stroki razen izračunov, risba.
+Ni v Leanu: faktor 0,0615 V pri 37 °C, da se srebrna žlica v raztopini Cu²⁺ ne raztaplja, baker v raztopini Ag⁺ pa izloča srebro, katere reakcije zares potečejo (poskusi), definicija standardnega stanja, delovanje solnega mostu in elektrode, vrednosti potencialov, prenapetost, korozija, uporaba v stroki razen izračunov, risba.
 -/
 module
 

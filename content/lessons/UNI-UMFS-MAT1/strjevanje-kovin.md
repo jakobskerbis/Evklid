@@ -60,7 +60,7 @@ $$\Delta G_{het} = S\,\Delta G_{kr}$$
 
 $$S = \frac{(2+\cos\theta)(1-\cos\theta)^2}{4}$$
 
-Faktor $S$ je med $0$ in $1$. Bolj ko talina »moči« podlago (manjši $\theta$), manjši je.
+Faktor $S$ je med $0$ in $1$. Bolj ko kal »moči« podlago (manjši $\theta$), manjši je.
 
 :::premisli
 Napovej: ali ima ulitek, ki mu dodamo cepivo, večja ali manjša zrna kot enak ulitek brez cepiva?

@@ -68,9 +68,9 @@ theorem ln2 : 0.693147 < log 2 ∧ log 2 < 0.693148 := by
 
 /-- Meji za ln 5.
 pomozno -/
-theorem ln5 : 1.6093 < Real.log (5) ∧ Real.log (5) < 1.6096 := by
+theorem ln5 : 1.6093 < Real.log (5) ∧ Real.log (5) < 1.6095 := by
   have h1 := ln_sp (5) 64 103 (by norm_num) (by norm_num)
-  have h2 := ln_zg (5) 105 169 (by norm_num) (by norm_num) (by norm_num)
+  have h2 := ln_zg (5) 169 272 (by norm_num) (by norm_num) (by rw [show 272 = 200 * 1 + 72 from rfl, pow_add, pow_mul]; norm_num)
   norm_num at h1 h2 ⊢
   constructor <;> linarith
 
@@ -500,18 +500,18 @@ pomozno -/
 theorem znizanje (A P I R T δ : ℝ) : naprej A (P - δ) I R T = naprej A P I R T * exp (δ / (R * T)) := by
   rw [naprej, naprej, arr, arr, mul_assoc, ← exp_add]; congr 2; ring
 
-/-- Skupno prehodno stanje obeh smeri se zniža s P na P − δ (predeksponentna faktorja ostaneta enaka): obe konstanti se pomnožita z istim faktorjem, K = k→/k← se ne spremeni.
+/-- Skupno prehodno stanje obeh smeri se zniža s P na P − δ, δ > 0 (predeksponentna faktorja ostaneta enaka): obe konstanti se povečata za isti faktor f > 1, K = k→/k← se ne spremeni.
 trditev: UNI-ULFKKT-SPLKEM/kemijska-kinetika#katalizator-k
 besedilo: »Ker je za elementarni korak $K = k_{\to}/k_{\leftarrow}$ in obe smeri potekata skozi isto nižje prehodno stanje, se obe konstanti povečata za enak faktor.« -/
-theorem katalizator_K {A B P I D R T δ K : ℝ} (hB : 0 < B) (hK : K = naprej A P I R T / naprej B P D R T) :
-    ∃ f : ℝ, naprej A (P - δ) I R T = f * naprej A P I R T ∧ naprej B (P - δ) D R T = f * naprej B P D R T ∧
+theorem katalizator_K {A B P I D R T δ K : ℝ} (hB : 0 < B) (hR : 0 < R) (hT : 0 < T) (hδ : 0 < δ) (hK : K = naprej A P I R T / naprej B P D R T) :
+    ∃ f : ℝ, 1 < f ∧ naprej A (P - δ) I R T = f * naprej A P I R T ∧ naprej B (P - δ) D R T = f * naprej B P D R T ∧
       naprej A (P - δ) I R T / naprej B (P - δ) D R T = K := by
   have p : naprej B P D R T ≠ 0 := (arr_poz hB).ne'
   have q : exp (δ / (R * T)) ≠ 0 := (exp_pos _).ne'
-  refine ⟨exp (δ / (R * T)), by rw [znizanje]; ring, by rw [znizanje]; ring, ?_⟩
+  refine ⟨exp (δ / (R * T)), one_lt_exp_iff.2 (by positivity), by rw [znizanje]; ring, by rw [znizanje]; ring, ?_⟩
   rw [znizanje, znizanje, hK, mul_div_mul_right _ _ q]
 
-example := katalizator_K (A := 2) (B := 3) (P := 9) (I := 4) (D := 1) (R := 8) (T := 300) (δ := 2) (by norm_num) rfl
+example := katalizator_K (A := 2) (B := 3) (P := 9) (I := 4) (D := 1) (R := 8) (T := 300) (δ := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num) rfl
 
 /-- V ravnotežju je k→·x = k←·y, zato je y/x = k→/k← = K. Nova pot z istim prehodnim stanjem v obe smeri zniža Ea v obe smeri za isti δ (predeksponentna faktorja ostaneta enaka),
 obe konstanti se povečata za faktor e^(δ/(RT)) > 1, ravnotežno razmerje ostane enako.
@@ -807,21 +807,21 @@ theorem e2923 : 4900000000000 < Real.exp (29.227) ∧ Real.exp (29.227) < 494000
   exact ⟨h3, h4⟩
 
 /-- pomozno -/
-theorem lep_x {A Ea : ℝ} (h : Lepilo A Ea) : 29.22 < Ea / (8.314 * 343.15) ∧ Ea / (8.314 * 343.15) < 29.227 := by
+theorem lep_x {A Ea : ℝ} (h : Lepilo A Ea) : 29.22 < Ea / (8.314 * 343.15) ∧ Ea / (8.314 * 343.15) < 29.225 := by
   have l := ln5
   rw [← div_div, lep_E h]; norm_num; constructor <;> linarith
 
 /-- A = k₁e^(Ea/(RT₁)); eksponent je približno 29,22, A približno 1,7·10⁹ (z natančnimi in z zaokroženimi vrednostmi).
 trditev: UNI-ULFKKT-SPLKEM/kemijska-kinetika#p3-a
 besedilo: »$A = k_1\,e^{E_a/(RT_1)} \approx 3{,}47 \cdot 10^{-4} \cdot e^{29{,}22}\,\mathrm{h^{-1}} \approx 1{,}7 \cdot 10^9\,\mathrm{h^{-1}}$.« -/
-theorem p3_A {A Ea : ℝ} (h : Lepilo A Ea) : A = arr A Ea 8.314 343.15 * exp (Ea / (8.314 * 343.15)) ∧ |Ea / (8.314 * 343.15) - 29.22| < 0.01 ∧
+theorem p3_A {A Ea : ℝ} (h : Lepilo A Ea) : A = arr A Ea 8.314 343.15 * exp (Ea / (8.314 * 343.15)) ∧ |Ea / (8.314 * 343.15) - 29.22| < 0.005 ∧
     |A - 1.7 * 10 ^ 9| < 0.05 * 10 ^ 9 ∧ |3.47 * 10 ^ (-4 : ℤ) * exp 29.22 - 1.7 * 10 ^ 9| < 0.05 * 10 ^ 9 := by
   have x := lep_x h
   have a := e2922
   have b := e2923
   have l := ln2
   have u := exp_lt_exp.2 x.1
-  have v := exp_lt_exp.2 x.2
+  have v := exp_lt_exp.2 (x.2.trans (show (29.225 : ℝ) < 29.227 by norm_num))
   refine ⟨by rw [(lep_k h).1]; exact lep_A h, by rw [abs_lt]; constructor <;> linarith, ?_, ?_⟩
   · rw [lep_A h, abs_lt]
     set E := exp (Ea / (8.314 * 343.15))

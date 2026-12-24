@@ -5,8 +5,7 @@ Model: vse količine so v osnovnih enotah SI (koncentracija v kg/m³ ali v odsto
 modela skokov med sosednjima ravninama, drugje je predpostavka. 2. Fickov zakon sledi iz njega in iz ohranitve snovi v vsaki plasti. Funkcija napake `erf` je definirana z integralom; rešitev za debel
 kos (`profil`) je dokazano rešitev 2. Fickovega zakona z robnim in začetnim pogojem. D = D₀e^(−Q/RT) (`Dif`) je delež atomov z energijo nad Q pri Boltzmannovi porazdelitvi, pomnožen z D₀.
 Q in D₀ nista odvisna od temperature. »≈« so meje na pol enote zadnjega zapisanega mesta, za natančno vrednost in za račun z zaokroženimi vmesnimi vrednostmi, kot jih zapiše lekcija.
-Ni v Leanu: enoličnost rešitve v debelem kosu, vakančna in intersticijska difuzija, izmerjene vrednosti (D₀, Q, tabela D), poskus z želejem, zapis e^(−13,98) = 8,47·10⁻⁷ v primeru 2 (z zaokroženim
-eksponentom je 8,48·10⁻⁷), preostale vrednosti tabele erf, uporaba v stroki, balon s helijem, risba, besedila nalog.
+Ni v Leanu: enoličnost rešitve v debelem kosu, vakančna in intersticijska difuzija, izmerjene vrednosti (D₀, Q, tabela D), poskus z želejem, preostale vrednosti tabele erf, uporaba v stroki, balon s helijem, risba, besedila nalog.
 -/
 module
 
@@ -282,22 +281,23 @@ theorem fick_1 (C : ℝ → ℝ) (D C' x : ℝ) (h : HasDerivAt C C' x) : Tendst
 
 example := fick_1 (fun x => x ^ 2) 3e-11 _ 1 (hasDerivAt_pow 2 1)
 
-/-- Ohranitev snovi v vsaki plasti [a, b] (hitrost kopičenja = tok noter − tok ven) in 1. Fickov zakon data 2. Fickov zakon.
+/-- Ohranitev snovi v vsaki plasti [a, b] (hitrost kopičenja = tok noter − tok ven) in 1. Fickov zakon data 2. Fickov zakon; na desni je drugi odvod profila C(t, ·) po x.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#fick-2
 besedilo: »$$\frac{\partial C}{\partial t} = D\,\frac{\partial^2 C}{\partial x^2}$$« -/
 theorem fick_2 (D t x : ℝ) (C Ct : ℝ → ℝ → ℝ) (Cx Cxx : ℝ → ℝ) (hc : HasDerivAt (fun s => C s x) (Ct t x) t) (zvezen : Continuous (Ct t))
-    (h2 : HasDerivAt Cx (Cxx x) x) (ohranitev : ∀ a b, ∫ y in a..b, Ct t y = -D * Cx a - -D * Cx b) : deriv (fun s => C s x) t = D * Cxx x := by
+    (h1 : ∀ y, HasDerivAt (C t) (Cx y) y) (h2 : HasDerivAt Cx (Cxx x) x) (ohranitev : ∀ a b, ∫ y in a..b, Ct t y = -D * Cx a - -D * Cx b) :
+    deriv (fun s => C s x) t = D * deriv (deriv (C t)) x := by
   have l := intervalIntegral.integral_hasDerivAt_right (zvezen.intervalIntegrable 0 x) zvezen.stronglyMeasurable.stronglyMeasurableAtFilter zvezen.continuousAt
   have r : HasDerivAt (fun b => ∫ y in (0 : ℝ)..b, Ct t y) (D * Cxx x) x := by
     rw [show (fun b => ∫ y in (0 : ℝ)..b, Ct t y) = fun b => -D * Cx 0 - -D * Cx b from funext fun b => ohranitev 0 b]
     exact ((h2.const_mul (-D)).const_sub _).congr_deriv (by ring)
-  rw [hc.deriv]; exact l.unique r
+  rw [hc.deriv, show deriv (C t) = Cx from funext fun y => (h1 y).deriv, h2.deriv]; exact l.unique r
 
 /-- Zgled C = x² + 2Dt z D = 3.
 pomozno -/
-theorem fick_2_izpolnljivo : deriv (fun s : ℝ => (1 : ℝ) ^ 2 + 6 * s) 1 = 3 * 2 :=
+theorem fick_2_izpolnljivo : deriv (fun s : ℝ => (1 : ℝ) ^ 2 + 6 * s) 1 = 3 * deriv (deriv fun y : ℝ => y ^ 2 + 6 * 1) 1 :=
   fick_2 3 1 1 (fun s y => y ^ 2 + 6 * s) (fun _ _ => 6) (fun y => 2 * y) (fun _ => 2) (by simpa using ((hasDerivAt_id' (1 : ℝ)).const_mul 6).const_add (1 ^ 2))
-    continuous_const (by simpa using (hasDerivAt_id' (1 : ℝ)).const_mul 2) (fun a b => by simp; ring)
+    continuous_const (fun y => by simpa using (hasDerivAt_pow 2 y).add_const (6 * 1 : ℝ)) (by simpa using (hasDerivAt_id' (1 : ℝ)).const_mul 2) (fun a b => by simp; ring)
 
 /-- Rešitev za debel kos: relativna koncentracija, 2. Fickov zakon, na površini ves čas Cₛ, ob t → 0 v vsaki globini C₀, ob vsakem času daleč v kosu C₀.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#resitev-erf
@@ -336,7 +336,7 @@ theorem arrhenius (D₀ Q R T : ℝ) (hR : 0 < R) (hT : 0 < T) : D₀ * ∫ E in
 
 example := arrhenius 2.3e-5 148000 8.314 1273.15 (by norm_num) (by norm_num)
 
-/-- Pri enakem D₀ (pogoj, ki ga lekcija ne pove): večji Q da manjši D, pri segrevanju z S na T pa se D z večjim Q poveča večkrat.
+/-- Pri enakem D₀: večji Q da manjši D, pri segrevanju z S na T pa se D z večjim Q poveča večkrat.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#vecji-q
 besedilo: »Večji $Q$ pomeni (pri enakem $D_0$) počasnejšo difuzijo in močnejšo odvisnost od temperature.« -/
 theorem vecji_q (D₀ Q P R S T : ℝ) (hD : 0 < D₀) (hR : 0 < R) (hS : 0 < S) (hT : S < T) (h : Q < P) :
@@ -437,10 +437,18 @@ theorem primer_2_eksponent : |8.314 * kelvin 1000 - 10585| < 0.5 ∧ |148000 / (
 /-- pomozno -/
 theorem dif_minus (D₀ Q R T : ℝ) : Dif D₀ Q R T = D₀ * exp (-(Q / (R * T))) := by rw [Dif, neg_div]
 
-/-- Koeficient pri 1000 °C iz D₀ in Q ter z zaokroženim faktorjem 8,47·10⁻⁷.
+/-- Potenca z zaokroženim eksponentom 13,98.
+trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#primer-2-potenca
+besedilo: »$e^{-13{,}98} \approx 8{,}48 \cdot 10^{-7}$.« -/
+theorem primer_2_potenca : |exp (-13.98) - 8.48e-7| < 0.005e-7 := by
+  have a := exp_minus (x := 13.98) (l := 1178700) (u := 1178900) (a := 8.482e-7) (b := 8.4845e-7) (exp_dol 13 0.98 (by norm_num) (by norm_num) (by norm_num))
+    (exp_gor 13 0.98 (by norm_num) (by norm_num) (by norm_num) (by norm_num)) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  rw [abs_lt]; constructor <;> linarith [a.1, a.2]
+
+/-- Koeficient pri 1000 °C iz D₀ in Q ter z zaokroženim faktorjem 8,48·10⁻⁷.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#primer-2-koeficient
 besedilo: »$D = 2{,}3 \cdot 10^{-5} \cdot 8{,}48 \cdot 10^{-7} \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$.« -/
-theorem primer_2_koeficient : |Dif 2.3e-5 148000 8.314 (kelvin 1000) - 1.95e-11| < 0.005e-11 ∧ |(2.3e-5 : ℝ) * 8.47e-7 - 1.95e-11| < 0.005e-11 := by
+theorem primer_2_koeficient : |Dif 2.3e-5 148000 8.314 (kelvin 1000) - 1.95e-11| < 0.005e-11 ∧ |(2.3e-5 : ℝ) * 8.48e-7 - 1.95e-11| < 0.005e-11 := by
   refine ⟨?_, by norm_num [abs_lt]⟩
   have a := exp_minus (x := 148000 / (8.314 * kelvin 1000)) (l := 1180900) (u := 1181600) (a := 8.463e-7) (b := 8.469e-7)
     (exp_dol 13 0.982 (by norm_num [kelvin]) (by norm_num) (by norm_num)) (exp_gor 13 0.9822 (by norm_num [kelvin]) (by norm_num) (by norm_num) (by norm_num))
@@ -780,15 +788,16 @@ theorem naloga_2_stacionarno (C : ℝ → ℝ → ℝ) (x : ℝ) : (∀ t s, C t
   · intro h t s
     exact is_const_of_deriv_eq_zero (f := fun s => C s x) (fun t => (h t).differentiableAt) (fun t => (h t).deriv) t s
 
-/-- V stacionarnem stanju 2. Fickov zakon da D·C'' = 0, zato C'' = 0.
+/-- V stacionarnem stanju 2. Fickov zakon da D·C'' = 0, zato C'' = 0; C'' je drugi odvod profila C(t, ·) po x, G njegov prvi odvod.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#naloga-2-drugi-odvod
 besedilo: »Iz 2. Fickovega zakona sledi $D\,\dfrac{d^2 C}{dx^2} = 0$; ker $D$ ni nič, je $\dfrac{d^2 C}{dx^2} = 0$.« -/
-theorem naloga_2_drugi_odvod (C : ℝ → ℝ → ℝ) (D C'' t x : ℝ) (hD : D ≠ 0) (stac : ∀ t s, C t x = C s x) (fick : HasDerivAt (fun s => C s x) (D * C'') t) :
-    D * C'' = 0 ∧ C'' = 0 := by
+theorem naloga_2_drugi_odvod (C : ℝ → ℝ → ℝ) (G : ℝ → ℝ) (D C'' t x : ℝ) (hD : D ≠ 0) (h1 : ∀ y, HasDerivAt (C t) (G y) y) (h2 : HasDerivAt G C'' x)
+    (stac : ∀ t s, C t x = C s x) (fick : HasDerivAt (fun s => C s x) (D * C'') t) : D * deriv (deriv (C t)) x = 0 ∧ deriv (deriv (C t)) x = 0 := by
+  rw [show deriv (C t) = G from funext fun y => (h1 y).deriv, h2.deriv]
   have e : D * C'' = 0 := fick.unique ((naloga_2_stacionarno C x).1 stac t)
   exact ⟨e, (mul_eq_zero.1 e).resolve_left hD⟩
 
-example := naloga_2_drugi_odvod (fun _ x => 2 * x) 3e-11 0 1 5 (by norm_num) (fun _ _ => rfl) (by simpa using hasDerivAt_const (1 : ℝ) (2 * 5 : ℝ))
+example := naloga_2_drugi_odvod (fun _ x => 2 * x) (fun _ => 2) 3e-11 0 1 5 (by norm_num) (fun y => by simpa using (hasDerivAt_id' y).const_mul 2) (hasDerivAt_const _ _) (fun _ _ => rfl) (by simpa using hasDerivAt_const (1 : ℝ) (2 * 5 : ℝ))
 
 /-- V plasti [x₁, x₂]: drugi odvod je nič natanko za premice; odvod premice je povsod a.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#naloga-2-premica
@@ -997,11 +1006,14 @@ theorem kviz_globina : (1e-11 : ℝ) * 3600 = 3.6e-8 ∧ |√3.6e-8 - 1.9e-4| < 
   have e : (1e-11 : ℝ) * 3600 = 3.6e-8 := by norm_num
   exact ⟨e, e ▸ koren36.1, e ▸ koren36.2⟩
 
-/-- Vrednosti 1,2; 0,6; 0,5 v globinah 0, 1, 2 mm ne ležijo na nobeni premici.
+/-- Noben profil z drugim odvodom 0 v plasti od 0 do 2 mm (stacionarno stanje po 2. Fickovem zakonu) nima v globinah 0, 1, 2 mm vrednosti 1,2; 0,6; 0,5.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#kviz-ukrivljen
 besedilo: »Ta profil je ukrivljen. Ukrivljen profil se po 2. Fickovem zakonu s časom še spreminja, torej stanje ni stacionarno.« -/
-theorem kviz_ukrivljen : ¬ ∃ a b : ℝ, a * 0 + b = 1.2 ∧ a * 1 + b = 0.6 ∧ a * 2 + b = 0.5 := by
-  rintro ⟨a, b, h1, h2, h3⟩; linarith
+theorem kviz_ukrivljen : ¬ ∃ C G : ℝ → ℝ, (∀ x ∈ Icc (0 : ℝ) 2, HasDerivWithinAt C (G x) (Icc 0 2) x) ∧ (∀ x ∈ Icc (0 : ℝ) 2, HasDerivWithinAt G 0 (Icc 0 2) x) ∧
+    C 0 = 1.2 ∧ C 1 = 0.6 ∧ C 2 = 0.5 := by
+  rintro ⟨C, G, h1, h2, a, b, c⟩
+  have k := (premica (by norm_num) h1 h2 1 ⟨by norm_num, by norm_num⟩).2
+  rw [a, b, c] at k; norm_num at k
 
 /-- Stalen profil: gradient in tok sta nič.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#kviz-stalen
@@ -1014,7 +1026,7 @@ example := kviz_stalen (fun _ => 0.6) 1e-11 (fun _ => rfl) 1
 
 /-- Vrednosti 1,2; 0,9; 0,6 ležijo na natanko eni premici; padec na milimeter je 0,3.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#kviz-premica
-besedilo: »V stacionarnem stanju se koncentracija nikjer ne spreminja s časom, zato je profil premica: na vsak milimeter enak padec, tu $0{,}3\,\mathrm{kg/m^3}$.« -/
+besedilo: »na vsak milimeter enak padec, tu $0{,}3\,\mathrm{kg/m^3}$.« -/
 theorem kviz_premica (a b : ℝ) : (a * 0 + b = 1.2 ∧ a * 1 + b = 0.9 ∧ a * 2 + b = 0.6) ↔ a = -0.3 ∧ b = 1.2 := by
   constructor
   · rintro ⟨h1, h2, h3⟩; constructor <;> linarith

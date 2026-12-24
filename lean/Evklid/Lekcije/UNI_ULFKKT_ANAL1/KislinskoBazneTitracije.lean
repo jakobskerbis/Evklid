@@ -7,7 +7,8 @@ elektronevtralnost (Na⁺ iz titranta) in pri šibki kislini še izraz za Kₐ t
 vsi pH v tabelah in nalogah so iz njih izpeljani brez približkov √(Kₐc) in Henderson-Hasselbalch; za te približke je dokazana tudi napaka. pKₐ ocetne kisline iz tabel je Kₐ = 1,75·10⁻⁵ (podatek
 primera 3), kot računa lekcija. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta; »=« pri zaokroženih vrednostih enako. Enačbe reakcij: ohranjeni so atomi vsakega elementa in naboj.
 Ni v Leanu: poskus z rdečim zeljem, barve in območja indikatorjev (izkustvo), katere kisline so močne, vrednosti Kₐ in Kw, aktivnosti, končna točka kot opažanje, prevoj krivulje kot največji
-odvod, poraba titranta zaradi indikatorja, uporaba v stroki (standardizacija, Kjeldahl, kislinsko število), zgodba, prepoznava benzojske in mravljinčne kisline.
+odvod, poraba titranta zaradi indikatorja, uporaba v stroki (standardizacija, Kjeldahl, kislinsko število), zgodba, prepoznava benzojske in mravljinčne kisline;
+da je pogoj »obe koncentraciji mnogo večji od c(H₃O⁺) in c(OH⁻)« za Henderson-Hasselbalchovo enačbo tudi potreben (merodajna je razlika h − oh; dokazano je, da zadošča).
 -/
 module
 
@@ -955,14 +956,14 @@ example := p3_kb (Kw / 1.75e-5) 1.75e-5 (Kw / 1.75e-5) 1 1 (by norm_num) (by nor
 pomozno -/
 theorem loh {x : ℝ} (h1 : (5.984e-6 : ℝ) ≤ x) (h2 : x ≤ (5.986e-6 : ℝ)) : |pX x - (5.22)| < 0.005 := pX_iz (lgint (5.984e-6) (5.986e-6) 40 9 (-209) (-47) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) h1 h2)
 
-/-- pOH v EP; c(OH⁻) je 5,99·10⁻⁶ le na eno decimalko mantise natančno (iz zaokroženih členov lekcije je 5,98·10⁻⁶, natančno 5,985·10⁻⁶), pOH je v obeh primerih 5,22.
+/-- c(OH⁻) in pOH v EP: iz zaokroženih členov lekcije je c(OH⁻) = 5,98·10⁻⁶, natančni model da vrednost med 5,984·10⁻⁶ in 5,986·10⁻⁶; pOH je v obeh primerih 5,22.
 trditev: UNI-ULFKKT-ANAL1/kislinsko-bazne-titracije#p3-poh
-besedilo: »$\mathrm{pOH} \approx 5{,}22$« -/
+besedilo: »$c(\mathrm{OH^-}) = \sqrt{5{,}71 \cdot 10^{-10} \cdot 0{,}0627} \approx 5{,}98 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}22$.« -/
 theorem p3_poh (h oh ha a : ℝ) (s : Sibka 1.75e-5 (zmes 0.1680 10 16.80) (zmes 0.1000 16.80 10) h oh ha a) :
-    |pX oh - 5.22| < 0.005 ∧ |pX √(5.71e-10 * 0.0627) - 5.22| < 0.005 ∧ |√(5.71e-10 * 0.0627) - 5.98e-6| < 0.005e-6 := by
+    |pX oh - 5.22| < 0.005 ∧ |pX √(5.71e-10 * 0.0627) - 5.22| < 0.005 ∧ |√(5.71e-10 * 0.0627) - 5.98e-6| < 0.005e-6 ∧ 5.984e-6 ≤ oh ∧ oh ≤ 5.986e-6 := by
   have k := s1680 s
   have r : 5.983e-6 < √(5.71e-10 * 0.0627) ∧ √(5.71e-10 * 0.0627) < 5.984e-6 := kor (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨loh k.1.le k.2.1.le, loh' r.1.le r.2.le, by rw [abs_lt]; constructor <;> linarith [r.1, r.2]⟩
+  exact ⟨loh k.1.le k.2.1.le, loh' r.1.le r.2.le, by rw [abs_lt]; constructor <;> linarith [r.1, r.2], k.1.le, k.2.1.le⟩
 
 example := p3_poh _ _ _ _ (s1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.2
 

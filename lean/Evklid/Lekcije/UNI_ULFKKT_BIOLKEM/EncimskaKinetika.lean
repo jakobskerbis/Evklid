@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-BIOLKEM/encimska-kinetika.md
-sha256: 817f23fd408c5ddb866ef2e99013adfe29395a7e691503beabd57068f73b2df7
+sha256: ab0534a92d879681bcd4b7444a6acaeb5b4efc10d3214f802a2ecb2e3e43e5de
 Model: koncentracije, hitrosti in konstante so realna števila v enotah, ki jih navaja lekcija (mM, µM, µmol/min, µM/s); enote so izpuščene, pretvorbe so faktorji potenc 10.
 `Shema` je shema E + S ⇌ ES → E + P v stacionarnem stanju: k₁[E][S] = (k₋₁ + k₂)[ES], bilanca encima [E]t = [E] + [ES] (prosta [S] je enaka dodani), v₀ = k₂[ES]. `Komp`, `Akomp`, `Mes`
 dodajo vezavo inhibitorja na E, na ES oziroma na oba z ravnotežnima konstantama Kᵢ = [E][I]/[EI] in Kᵢ′ = [ES][I]/[ESI] (nekompetitivna: Kᵢ = Kᵢ′). To so predpostavke modela;
@@ -786,11 +786,11 @@ theorem n1_tocki {V K : ℝ} (h : Brez V K) : (1 / 2 : ℝ) = 0.5 ∧ |1 / mm V 
   rw [h.prva, h.druga]; norm_num [abs_lt]
 example := n1_tocki brez_je
 
-/-- Naklon K_M/V_max = 1/60 in odsek 1/V_max = 1/120 iz obeh točk; od tod V_max = 120 in K_M = 2 (natančno). Zaokroženi računi dajo iste zapisane vrednosti.
+/-- Naklon K_M/V_max = 1/60 in odsek 1/V_max = 1/120 iz obeh točk; od tod V_max = 120 in K_M = 2 (natančno). Količnik zaokroženih členov je 0,016668; odsek, V_max in K_M iz zaokroženih členov dajo zapisane vrednosti.
 trditev: UNI-ULFKKT-BIOLKEM/encimska-kinetika#n1-naklon
-besedilo: »Naklon $= \dfrac{0{,}016667 - 0{,}011111}{0{,}5 - 0{,}16667} \approx 0{,}016667$; odsek $= 0{,}016667 - 0{,}016667 \cdot 0{,}5 \approx 0{,}008333$. Zato $V_\mathrm{max} = 1/0{,}008333 \approx 120\,\mu\mathrm{M/min}$ in $K_\mathrm{M} = 0{,}016667 \cdot 120 \approx 2{,}0\,\mathrm{mM}$.« -/
+besedilo: »Naklon $= \dfrac{0{,}016667 - 0{,}011111}{0{,}5 - 0{,}16667} \approx 0{,}016668$ (nezaokroženo $1/60 \approx 0{,}016667$); odsek $= 0{,}016667 - 0{,}016667 \cdot 0{,}5 \approx 0{,}008333$. Zato $V_\mathrm{max} = 1/0{,}008333 \approx 120\,\mu\mathrm{M/min}$ in $K_\mathrm{M} = 0{,}016667 \cdot 120 \approx 2{,}0\,\mathrm{mM}$.« -/
 theorem n1_naklon {V K : ℝ} (h : Brez V K) : (1 / mm V K 2 - 1 / mm V K 6) / (1 / 2 - 1 / 6) = K / V ∧ |K / V - 0.016667| < 0.0000005 ∧ 1 / mm V K 2 - K / V * (1 / 2) = 1 / V ∧
-    |1 / V - 0.008333| < 0.0000005 ∧ |((0.016667 - 0.011111) / (0.5 - 0.16667) : ℝ) - 0.016667| < 0.00001 ∧ |(0.016667 - 0.016667 * 0.5 : ℝ) - 0.008333| ≤ 0.0000005 ∧
+    |1 / V - 0.008333| < 0.0000005 ∧ |((0.016667 - 0.011111) / (0.5 - 0.16667) : ℝ) - 0.016668| < 0.0000005 ∧ |(0.016667 - 0.016667 * 0.5 : ℝ) - 0.008333| ≤ 0.0000005 ∧
     V = 120 ∧ K = 2 ∧ |(1 / 0.008333 : ℝ) - 120| < 0.5 ∧ |(0.016667 * 120 : ℝ) - 2.0| < 0.05 := by
   have d := dve h.v h.k two_pos (show (0 : ℝ) < 6 by norm_num) rfl rfl
   obtain ⟨rfl, rfl⟩ := (brez_iff _ _).1 h

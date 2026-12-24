@@ -1,9 +1,10 @@
 /-
 vir: content/lessons/UNI-UMFS-MAT1/strjevanje-kovin.md
-sha256: 3cb39edaa6e79a74e657d1422f4a11a70097b2588c332fddefaac15845c01597
+sha256: be2167a231d1c573c99596ecfc8d08ec415e582bf61f3734bc5cae4984ef9e25
 Model: vse količine so v osnovnih enotah SI (J, m, K), pri Hall-Petchu in metodi presečišč v mm in MPa. Kal je krogla z radijem r: njena prostornina je Lebesguova mera krogle, ploščina
 meje je integral po rotacijski ploskvi (`kapica`); ΔG(r) je −V·ΔG_v + A·γ. Gonilna sila je ΔG_v = ΔH_f − T·ΔS_f s stalnima ΔH_f in ΔS_f (predpostavka lekcije), ki je pri tališču nič. Kapica na podlagi ima
-močitveni kot θ, ki ustreza Youngovi enačbi (predpostavka). Hall-Petcheva zveza je predpostavka modela. »Skupek raste« pomeni, da se ΔG z večanjem r zmanjšuje. »≈« so meje na pol enote zadnjega
+močitveni kot θ, ki ustreza Youngovi enačbi (predpostavka). Hall-Petcheva zveza je predpostavka modela. N presečišč štejemo kot N odsekov
+(dogovor metode; N presečišč črto sicer razdeli na N + 1 kosov, krajna sta delna). »Skupek raste« pomeni, da se ΔG z večanjem r zmanjšuje. »≈« so meje na pol enote zadnjega
 zapisanega mesta, za natančno vrednost in za račun z zaokroženimi vmesnimi vrednostmi, kot jih zapiše lekcija.
 Ni v Leanu: snovni podatki (γ, T_m, ΔH_f, σ₀, k) in privzetek d ≈ l̄ iz nalog, zakaj se kal po naključju prebije čez vrh, sorazmernost hitrosti nukleacije z Boltzmannovim faktorjem, število atomov v kali (780),
 izpeljava Youngove enačbe iz ravnovesja napetosti, rast, dendriti, izcejanje, cone ingota, vpliv ohlajanja in cepiv na velikost zrn, izpeljava Hall-Petcheve zveze iz dislokacij, risba, analogija, besedila nalog.
@@ -356,7 +357,7 @@ example := faktor_oblike 1e-9 1 (by norm_num)
 
 /-- S je za kote od 0 do 180° med 0 in 1 in s kotom strogo narašča.
 trditev: UNI-UMFS-MAT1/strjevanje-kovin#faktor-med-0-in-1
-besedilo: »Faktor $S$ je med $0$ in $1$. Bolj ko talina »moči« podlago (manjši $\theta$), manjši je.« -/
+besedilo: »Faktor $S$ je med $0$ in $1$. Bolj ko kal »moči« podlago (manjši $\theta$), manjši je.« -/
 theorem faktor_med_0_in_1 : (∀ θ ∈ Icc 0 π, oblika θ ∈ Icc 0 1) ∧ StrictMonoOn oblika (Icc 0 π) := by
   have m : ∀ x y : ℝ, -1 ≤ y → y < x → x ≤ 1 → (2 + x) * (1 - x) ^ 2 / 4 < (2 + y) * (1 - y) ^ 2 / 4 := fun x y h1 h2 h3 => by
     have : 0 < (x - y) * (3 - x ^ 2 - x * y - y ^ 2) := mul_pos (by linarith) (by nlinarith [mul_nonneg (sub_nonneg.2 h3) (sub_nonneg.2 h2.le)])
@@ -880,7 +881,7 @@ theorem cetrtina {d : ℝ} (hd : 0 ≤ d) : (d / 4) ^ (-(1 / 2) : ℝ) = 2 * d ^
   rw [potenca (by positivity), potenca hd, Real.sqrt_div hd, show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num), inv_div, div_eq_mul_inv]
 
 /-- pomozno -/
-theorem koren01 : -0.0001 < (0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.1623 ∧ (0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.1623 < 0.0001 := by
+theorem koren01 : -0.00004 < (0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.1623 ∧ (0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.1623 < 0.00004 := by
   rw [potenca (by norm_num), ← Real.sqrt_inv]
   exact abs_lt.1 (kor (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
@@ -888,7 +889,7 @@ theorem koren01 : -0.0001 < (0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.1623 ∧ (0.1 : �
 trditev: UNI-UMFS-MAT1/strjevanje-kovin#naloga-3-premera
 besedilo: »Premera v milimetrih: $d_1 = 0{,}1\,\mathrm{mm}$ in $d_2 = 0{,}025\,\mathrm{mm}$. Ker je $d_2 = d_1/4$, je $d_2^{-1/2} = 2\,d_1^{-1/2}$. Številsko: $d_1^{-1/2} \approx 3{,}162\,\mathrm{mm^{-1/2}}$ in $d_2^{-1/2} \approx 6{,}325\,\mathrm{mm^{-1/2}}$.« -/
 theorem naloga_3_premera : (100 : ℝ) / 1000 = 0.1 ∧ (25 : ℝ) / 1000 = 0.025 ∧ (0.025 : ℝ) = 0.1 / 4 ∧ (0.025 : ℝ) ^ (-(1 / 2) : ℝ) = 2 * 0.1 ^ (-(1 / 2) : ℝ) ∧
-    |(0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.162| < 0.0005 ∧ |(0.025 : ℝ) ^ (-(1 / 2) : ℝ) - 6.325| < 0.0007 := by
+    |(0.1 : ℝ) ^ (-(1 / 2) : ℝ) - 3.162| < 0.0005 ∧ |(0.025 : ℝ) ^ (-(1 / 2) : ℝ) - 6.325| < 0.0005 := by
   have c := koren01
   have e : (0.025 : ℝ) ^ (-(1 / 2) : ℝ) = 2 * 0.1 ^ (-(1 / 2) : ℝ) := by
     rw [← cetrtina (by norm_num)]; norm_num
@@ -1028,14 +1029,14 @@ theorem vrh_krivulje (γ Hf Tm dT r : ℝ) (hH : 0 < Hf) (hT : 0 < Tm) (hd : 0 <
 
 example := vrh_krivulje 0.2 1.77e9 1358 236 1e-9 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Baker pri T = 1358 − 236 = 1122 K; Boltzmannova konstanta (v lekciji brez vrednosti) je 1,380649·10⁻²³ J/K.
+/-- Baker pri T = 1358 − 236 = 1122 K; Boltzmannova konstanta je 1,380649·10⁻²³ J/K (lekcija jo navede zaokroženo, 1,381·10⁻²³ J/K; meja velja za obe vrednosti).
 trditev: UNI-UMFS-MAT1/strjevanje-kovin#boltzmannov-eksponent
 besedilo: »Za baker pri $\Delta T = 236\,\mathrm{K}$ je $\Delta G_{kr}/k_B T \approx 91$.« -/
-theorem boltzmannov_eksponent : |ovira 0.2 (gv 1.77e9 1358 236) / (1.380649e-23 * (1358 - 236)) - 91| < 0.5 := by
+theorem boltzmannov_eksponent : |ovira 0.2 (gv 1.77e9 1358 236) / (1.380649e-23 * (1358 - 236)) - 91| < 0.5 ∧ |ovira 0.2 (gv 1.77e9 1358 236) / (1.381e-23 * (1358 - 236)) - 91| < 0.5 := by
   have := pi_meji
   have o := abs_lt.1 (show |ovira 0.2 (gv 1.77e9 1358 236) - 1.4167e-18| < 0.0002e-18 by
     refine delj (by norm_num [gv]) ?_ ?_ <;> norm_num [gv] <;> linarith)
-  exact delj (by norm_num) (by linarith [o.1]) (by linarith [o.2])
+  constructor <;> exact delj (by norm_num) (by linarith [o.1]) (by linarith [o.2])
 
 /-- Delež S(θ) za prostornino in (ob Youngovi enačbi) za oviro; S(180°) = 1 in S(θ) → 0, ko gre θ → 0.
 trditev: UNI-UMFS-MAT1/strjevanje-kovin#kapica-delez

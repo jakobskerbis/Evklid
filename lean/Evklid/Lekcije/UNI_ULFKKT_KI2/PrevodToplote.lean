@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KI2/prevod-toplote.md
-sha256: bc6e14503ffe34e009806597419cf0670bd5c6cdec8a084a30f6d9df462a89ea
+sha256: f0ad0dbe63926204c29c8da9259923c8a9ddf7c86679ac10f8305720eab77edc
 Model: količine so realna števila v osnovnih enotah SI, temperature so v °C ali K (nastopajo le razlike). Fourierov zakon in bilanca v stacionarnem stanju brez virov (skozi vsak presek
 oziroma plašč teče isti toplotni tok) sta predpostavki struktur `Ravna`, `Valj` in `Krogla`; stalni tok, linearni, logaritemski in 1/r profil ter toplotni upori so iz njiju izpeljani.
 Plasti v stiku imajo skupno temperaturo na stiku (tesen stik, brez kontaktnega upora). »≈« so meje pol enote zadnjega zapisanega mesta, »okoli« in računi z zaokroženimi vmesnimi
@@ -984,10 +984,10 @@ example := (ravna_za_izpit rz).2.1 1 (by constructor <;> norm_num)
 
 /-! ## Naloga 1: inkubator -/
 
-/-- Ploskovni upor stene na 0,0001 (natančno 1,33346) in upor stene s ploščino 1,30.
+/-- Ploskovni upor stene (natančno 1,33346) in upor stene s ploščino 1,30.
 trditev: UNI-ULFKKT-KI2/prevod-toplote#inkubator-stena
-besedilo: »Stena (zaporedne plasti), najprej ploskovni upor: $R_A = 2 \cdot 0{,}0010/16 + 0{,}040/0{,}030 \approx 1{,}3334\,\mathrm{m^2\,K/W}$, nato $R_s = 1{,}3334/1{,}30\,\mathrm{K/W} \approx 1{,}026\,\mathrm{K/W}$.« -/
-theorem inkubator_stena : |2 * 0.0010 / 16 + 0.040 / 0.030 - (1.3334 : ℝ)| ≤ 0.0001 ∧ |(2 * 0.0010 / 16 + 0.040 / 0.030) / 1.30 - (1.026 : ℝ)| ≤ 0.0005 ∧ |1.3334 / 1.30 - (1.026 : ℝ)| ≤ 0.0005 := by
+besedilo: »Stena (zaporedne plasti), najprej ploskovni upor: $R_A = 2 \cdot 0{,}0010/16 + 0{,}040/0{,}030 \approx 1{,}3335\,\mathrm{m^2\,K/W}$, nato $R_s = 1{,}3335/1{,}30\,\mathrm{K/W} \approx 1{,}026\,\mathrm{K/W}$.« -/
+theorem inkubator_stena : |2 * 0.0010 / 16 + 0.040 / 0.030 - (1.3335 : ℝ)| ≤ 0.00005 ∧ |(2 * 0.0010 / 16 + 0.040 / 0.030) / 1.30 - (1.026 : ℝ)| ≤ 0.0005 ∧ |1.3335 / 1.30 - (1.026 : ℝ)| ≤ 0.0005 := by
   refine ⟨?_, ?_, ?_⟩ <;> rw [abs_le] <;> constructor <;> norm_num
 
 /-- Ploskovni upor vrat in upor vrat s ploščino 0,20.

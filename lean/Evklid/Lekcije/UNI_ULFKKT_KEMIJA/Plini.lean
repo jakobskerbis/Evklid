@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/plini.md
-sha256: 62fec143da0b26084dc354d649f94b0447908fd39fe7c5631f78d3c3b08e7213
+sha256: e00c893521db3eb62bc6bf2823ecc079348a7eb5e48a00c7ebab07f5c18a6c2f
 Model: količine so realna števila v osnovnih enotah SI (Pa, m³, K, mol, J); L, kPa, bar in MPa so faktorji, molske mase so v g/mol, mase v g (v kinetični teoriji kg).
 `R` = 8,314, `K t` = t + 273,15. `Plin p V n T` je plinska enačba pV = nRT; iz Boylovega, Charlesovega in Avogadrovega zakona je izpeljana v `izpeljava_enacbe`, v računih je predpostavka.
 Parcialni tlak `parc` je tlak, ki bi ga komponenta imela sama; da je tlak zmesi vsota, je izpeljano iz tega, da je skupna množina vsota množin in da zmes uboga pV = nRT.
@@ -453,22 +453,22 @@ theorem p3_preizkus : |(0.500 * 8.314 * 300.15 / (1.00 * 10 ^ (-2 : ℤ)) : ℝ)
   norm_num [K, Vp, L, parc, nHe, nO, R, kPa, abs_le]
 /-- Primer 3, 6. korak: skupna množina pri 500 kPa.
 trditev: UNI-ULFKKT-KEMIJA/plini#p3-obratno
-besedilo: »Obratni račun: za $500\,\mathrm{kPa}$ potrebujemo skupno množino $n' = \dfrac{5{,}00 \cdot 10^5 \cdot 1{,}00 \cdot 10^{-2}}{8{,}314 \cdot 300{,}15}\,\mathrm{mol} \approx 2{,}0037\,\mathrm{mol}$.« -/
-theorem p3_obratno (n : ℝ) (h : Plin (500 * kPa) Vp n (K 27)) : n = 5.00 * 10 ^ 5 * (1.00 * 10 ^ (-2 : ℤ)) / (8.314 * 300.15) ∧ |n - 2.0037| ≤ 0.0001 := by
+besedilo: »Obratni račun: za $500\,\mathrm{kPa}$ potrebujemo skupno množino $n' = \dfrac{5{,}00 \cdot 10^5 \cdot 1{,}00 \cdot 10^{-2}}{8{,}314 \cdot 300{,}15}\,\mathrm{mol} \approx 2{,}00365\,\mathrm{mol}$.« -/
+theorem p3_obratno (n : ℝ) (h : Plin (500 * kPa) Vp n (K 27)) : n = 5.00 * 10 ^ 5 * (1.00 * 10 ^ (-2 : ℤ)) / (8.314 * 300.15) ∧ |n - 2.00365| ≤ 0.000005 := by
   rw [(mnozina (by norm_num [K])).1 h]; norm_num [K, Vp, L, R, kPa, abs_le]
 example := p3_obratno (500 * kPa * Vp / (R * K 27)) ((mnozina (by norm_num [K])).2 rfl)
 /-- Primer 3, 7. korak: množina in masa dodanega dušika k (množini helija in kisika ostaneta).
 trditev: UNI-ULFKKT-KEMIJA/plini#p3-dusik
-besedilo: »Dodati moramo $n(\mathrm{N_2}) = 2{,}0037 - 1{,}4993 = 0{,}5044\,\mathrm{mol}$ (množini helija in kisika se ne spremenita), to je $m = 0{,}5044 \cdot 28{,}02\,\mathrm{g} \approx 14{,}1\,\mathrm{g}$.« -/
-theorem p3_dusik (k : ℝ) (h : Plin (500 * kPa) Vp (nHe + nO + k) (K 27)) : |k - 0.5044| ≤ 0.00005 ∧ (2.0037 - 1.4993 : ℝ) = 0.5044 ∧ |k * 28.02 - 14.1| ≤ 0.05 := by
+besedilo: »Dodati moramo $n(\mathrm{N_2}) = 2{,}00365 - 1{,}49925 \approx 0{,}5044\,\mathrm{mol}$ (množini helija in kisika se ne spremenita), to je $m = 0{,}5044 \cdot 28{,}02\,\mathrm{g} \approx 14{,}1\,\mathrm{g}$.« -/
+theorem p3_dusik (k : ℝ) (h : Plin (500 * kPa) Vp (nHe + nO + k) (K 27)) : |k - 0.5044| ≤ 0.00005 ∧ |(2.00365 - 1.49925 : ℝ) - 0.5044| ≤ 0.00005 ∧ |nHe + nO - 1.49925| ≤ 0.000005 ∧ |k * 28.02 - 14.1| ≤ 0.05 := by
   have : k = 500 * kPa * Vp / (R * K 27) - (nHe + nO) := by rw [← (mnozina (by norm_num [K])).1 h]; ring
   rw [this]; norm_num [K, Vp, L, R, kPa, nHe, nO, abs_le]
 example := p3_dusik (500 * kPa * Vp / (R * K 27) - (nHe + nO)) ((mnozina (by norm_num [K])).2 (by ring))
 /-- Primer 3, 8. korak: parcialni tlak kisika je v zmesi z dušikom isti (delež krat 500 kPa), delež pa pade z okoli 0,333 na okoli 0,250.
 trditev: UNI-ULFKKT-KEMIJA/plini#p3-kisik-ostane
-besedilo: »Parcialni tlak kisika ostane $125\,\mathrm{kPa}$, ker so $n(\mathrm{O_2})$, $V$ in $T$ enaki; delež kisika pa pade na $0{,}500/2{,}0037 \approx 0{,}250$, in res $0{,}250 \cdot 500\,\mathrm{kPa} = 125\,\mathrm{kPa}$.« -/
+besedilo: »Parcialni tlak kisika ostane $125\,\mathrm{kPa}$, ker so $n(\mathrm{O_2})$, $V$ in $T$ enaki; delež kisika pa pade na $0{,}500/2{,}0036 \approx 0{,}250$, in res $0{,}250 \cdot 500\,\mathrm{kPa} = 125\,\mathrm{kPa}$.« -/
 theorem p3_kisik_ostane (k : ℝ) (h : Plin (500 * kPa) Vp (nHe + nO + k) (K 27)) : nO / (nHe + nO + k) * (500 * kPa) = parc nO Vp (K 27) ∧
-    |parc nO Vp (K 27) / kPa - 125| ≤ 0.5 ∧ |nO / (nHe + nO + k) - 0.250| ≤ 0.0005 ∧ nO / (nHe + nO + k) < nO / (nHe + nO) ∧ (0.250 * 500 : ℝ) = 125 := by
+    |parc nO Vp (K 27) / kPa - 125| ≤ 0.5 ∧ |nO / (nHe + nO + k) - 0.250| ≤ 0.0005 ∧ |(0.500 / 2.0036 : ℝ) - 0.250| ≤ 0.0005 ∧ nO / (nHe + nO + k) < nO / (nHe + nO) ∧ (0.250 * 500 : ℝ) = 125 := by
   rw [(mnozina (by norm_num [K])).1 h]; norm_num [K, Vp, L, R, kPa, nHe, nO, parc, abs_le]
 example := p3_kisik_ostane (500 * kPa * Vp / (R * K 27) - (nHe + nO)) ((mnozina (by norm_num [K])).2 (by ring))
 

@@ -9,7 +9,8 @@ zadnjega zapisanega mesta; »=« pri zaokroženih vrednostih je dokazan enako ko
 Pri pufrih velja Henderson-Hasselbalchova enačba za ravnotežni koncentraciji natančno; da ju smemo nadomestiti z vnesenima, je predpostavka računa (v nalogah: h ustreza izrazu za Kₐ z vnesenima množinama).
 Enačbe reakcij: ohranjeni so atomi vsakega elementa in naboj.
 Ni v Leanu: Brønsted-Lowryjeva definicija in katere kisline so močne (izkustvo), vrednosti Kₐ, K_b in Kw ter njihova odvisnost od temperature (nevtralni pH 6,8 pri 37 °C), velikost napake
-zaradi nadomestitve ravnotežnih koncentracij z vnesenima, aktivnosti, izbira indikatorja, zveza kapacitete z ioni vode (zanemarjeni), lestvica pH znanih snovi, uporaba v stroki razen izračunov, risba.
+zaradi nadomestitve ravnotežnih koncentracij z vnesenima, dvig pH šibke kisline za približno 0,5 pri desetkratnem redčenju, limita α → Kₐ/(Kₐ + 10⁻⁷) pri c → 0 z upoštevano avtoprotolizo vode
+(dokazana je limita 1 brez nje), aktivnosti, izbira indikatorja, zveza kapacitete z ioni vode (zanemarjeni), lestvica pH znanih snovi, uporaba v stroki razen izračunov, risba.
 -/
 module
 

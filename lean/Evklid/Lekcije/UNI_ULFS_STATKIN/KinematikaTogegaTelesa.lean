@@ -1181,18 +1181,18 @@ trditev: UNI-ULFS-STATKIN/kinematika-togega-telesa#lestev-produkt
 besedilo: »$\vec{\omega} \times \vec{r}_{AB} = (-3{,}21\,\omega;\ -3{,}83\,\omega)$.« -/
 theorem lestev_produkt (w : ℝ) : kr w ⟨-3.83, 3.21⟩ = ⟨-3.21 * w, -3.83 * w⟩ := by apply Complex.ext <;> simp only [kr] <;> ring
 
-/-- Komponenta x: enačba z zaokroženo razdaljo; vrednost 0,373 da natančna razdalja 5 sin 40° (z zaokroženo 3,21 je ω = 0,3738).
+/-- Komponenta x: enačba z natančno razdaljo 5 sin 40°, ki je zaokrožena na tri decimalke 3,214; iz nje je ω ≈ 0,373.
 trditev: UNI-ULFS-STATKIN/kinematika-togega-telesa#lestev-x
 besedilo: »Komponenta $x$ enačbe $\vec{v}_B = \vec{v}_A + \vec{\omega} \times \vec{r}_{AB}$: $0 = 1{,}2 - 3{,}214\,\omega$« -/
-theorem lestev_x : (∀ w v : ℝ, V ⟨1.2, 0⟩ w ⟨-3.83, 3.21⟩ = ⟨0, v⟩ → 0 = 1.2 - 3.21 * w ∧ |w - 0.3738| < 0.0001) ∧ ∀ w v : ℝ, V ⟨1.2, 0⟩ w ⟨-(5 * cos (st 40)), 5 * sin (st 40)⟩ = ⟨0, v⟩ → |w - 0.373| < 0.0005 ∧ 0 < w := by
-  refine ⟨fun w v h => ?_, fun w v h => ?_⟩
-  · have := congrArg Complex.re h; rw [V_re] at this; simp only at this
-    exact ⟨by linarith, by rw [abs_lt]; constructor <;> linarith⟩
-  · have k := (primer2_kotna w (congrArg Complex.re h)).2.2
-    exact ⟨k, by linarith [(abs_lt.1 k).1]⟩
+theorem lestev_x : (∀ w v : ℝ, V ⟨1.2, 0⟩ w ⟨-(5 * cos (st 40)), 5 * sin (st 40)⟩ = ⟨0, v⟩ → 0 = 1.2 - 5 * sin (st 40) * w ∧ |w - 0.373| < 0.0005 ∧ 0 < w) ∧
+    |5 * sin (st 40) - 3.214| < 0.0005 := by
+  refine ⟨fun w v h => ?_, ?_⟩
+  · have r := congrArg Complex.re h; rw [V_re] at r; simp only at r
+    have k := (primer2_kotna w (congrArg Complex.re h)).2.2
+    exact ⟨by linarith, k, by linarith [(abs_lt.1 k).1]⟩
+  · rw [abs_lt]; constructor <;> linarith [s40.2.1, s40.2.2]
 
-example := lestev_x.1 (1.2 / 3.21) _ (by apply Complex.ext <;> [norm_num [V_re]; exact rfl])
-example := lestev_x.2 _ _ (primer2_vb _ zgl).1
+example := lestev_x.1 _ _ (primer2_vb _ zgl).1
 
 /-- Komponenta y.
 trditev: UNI-ULFS-STATKIN/kinematika-togega-telesa#lestev-y

@@ -271,19 +271,21 @@ theorem samo_oglisca : (8 : ℚ) * (1 / 8) = 1 ∧ oglisca.card = 8 ∧ (∀ p �
 
 example := samo_oglisca.2.2.1 (0, 0, 0) (by decide)
 
-/-- Število atomov na celico in sosedov v KPC.
+/-- Število atomov na celico in najbližjih sosedov v KPC: kvadrat najmanjše razdalje med različnima atomoma je 3 (v enotah (a/2)²) in na tej razdalji jih ima vsak atom 8.
 trditev: UNI-UMFE-MEHTEH/kristalna-zgradba-kovin#tabela-kpc
 besedilo: »| KPC (kubična prostorsko centrirana) | 2 | 8 |« -/
-theorem tabela_kpc : atomov KPC = 2 ∧ ∀ p, KPC p → (sosedi KPC 3 p).ncard = 8 := ⟨stevila.2.1, sosedje.1⟩
+theorem tabela_kpc : atomov KPC = 2 ∧ (∀ p, KPC p → (sosedi KPC 3 p).ncard = 8) ∧ ∀ p q, KPC p → KPC q → p ≠ q → 3 ≤ N p q := ⟨stevila.2.1, sosedje.1, najblizji_kpc⟩
 
-example := tabela_kpc.2 (1, 1, 1) (by decide)
+example := tabela_kpc.2.1 (1, 1, 1) (by decide)
+example := tabela_kpc.2.2 (1, 1, 1) (0, 0, 0) (by decide) (by decide) (by decide)
 
-/-- Število atomov na celico in sosedov v KPloC.
+/-- Število atomov na celico in najbližjih sosedov v KPloC: kvadrat najmanjše razdalje med različnima atomoma je 2 (v enotah (a/2)²) in na tej razdalji jih ima vsak atom 12.
 trditev: UNI-UMFE-MEHTEH/kristalna-zgradba-kovin#tabela-kploc
 besedilo: »| KPloC (kubična ploskovno centrirana) | 4 | 12 |« -/
-theorem tabela_kploc : atomov KPloC = 4 ∧ ∀ p, KPloC p → (sosedi KPloC 2 p).ncard = 12 := ⟨stevila.2.2, sosedje.2⟩
+theorem tabela_kploc : atomov KPloC = 4 ∧ (∀ p, KPloC p → (sosedi KPloC 2 p).ncard = 12) ∧ ∀ p q, KPloC p → KPloC q → p ≠ q → 2 ≤ N p q := ⟨stevila.2.2, sosedje.2, najblizji_kploc⟩
 
-example := tabela_kploc.2 (1, 1, 0) (by decide)
+example := tabela_kploc.2.1 (1, 1, 0) (by decide)
+example := tabela_kploc.2.2 (1, 1, 0) (0, 0, 0) (by decide) (by decide) (by decide)
 
 /-- Dolžini diagonal kot razdalji med oglišči celice; na diagonali so ob dotiku štirje polmeri.
 trditev: UNI-UMFE-MEHTEH/kristalna-zgradba-kovin#kje-se-dotikajo

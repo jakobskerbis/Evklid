@@ -578,25 +578,33 @@ theorem d2f (t : ℝ) : iteratedDeriv 2 fz t = 10 * exp (-t / 2) * (t / 4 - 1) :
   simp only [id, Pi.neg_apply]; ring_nf
 /-- Napaka po naslednjem koraku blizu r₂.
 pomozno -/
-theorem nap {t : ℝ} (h1 : 7.15 < t) (h2 : t < 7.16) : |t - fz t / gz t - r₂| ≤ 0.2 * |t - r₂| ^ 2 := by
+theorem nap2 {t : ℝ} (h1 : 7.15 < t) (h2 : t < 7.16) : 0.145 * |t - r₂| ^ 2 ≤ |t - fz t / gz t - r₂| ∧ |t - fz t / gz t - r₂| ≤ 0.16 * |t - r₂| ^ 2 := by
   have k := hr2.1
   obtain ⟨x, hx, e⟩ := enk (r := r₂) (x := t) (fun t _ => c2f t) hr2.2 (by rw [dfe]; exact fun e => by linarith [(gz0 t).1 e])
   have x1 : 7.15 < x ∧ x < 7.16 := by
     rcases mem_uIcc.1 hx with h | h <;> constructor <;> linarith [h.1, h.2]
   rw [dfe] at e
   rw [e, abs_mul, abs_pow]
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   rw [d2f, gz]
   have p := exp_pos (-t / 2)
+  have q' : exp (-t / 2) * 0.995 ≤ exp (-x / 2) := by
+    have h3 : exp (-x / 2) = exp (-t / 2) * exp ((t - x) / 2) := by rw [← exp_add]; congr 1; ring
+    rw [h3]
+    exact mul_le_mul_of_nonneg_left (by linarith [add_one_le_exp ((t - x) / 2)]) p.le
   have q : exp (-x / 2) ≤ exp (-t / 2) * 1.01 := by
     have h3 : exp (-x / 2) = exp (-t / 2) * exp ((t - x) / 2) := by rw [← exp_add]; congr 1; ring
     rw [h3]
     refine mul_le_mul_of_nonneg_left ?_ p.le
     have h4 := (exp_le_exp.2 (show (t - x) / 2 ≤ 0.005 by linarith)).trans (ey (y := 0.005) (by norm_num) (by norm_num)).2
     exact h4.trans (by norm_num [ty])
-  rw [abs_div, abs_of_pos (mul_pos (mul_pos (by norm_num) (exp_pos _)) (by linarith)), abs_of_neg (by nlinarith), div_le_iff₀ (by nlinarith)]
   have h5 : exp (-x / 2) * (x / 4 - 1) ≤ exp (-t / 2) * 1.01 * 0.79 := mul_le_mul q (by linarith) (by linarith) (by positivity)
-  nlinarith
+  have h6 : exp (-t / 2) * 0.995 * 0.7875 ≤ exp (-x / 2) * (x / 4 - 1) := mul_le_mul q' (by linarith) (by norm_num) (exp_pos _).le
+  constructor <;> refine mul_le_mul_of_nonneg_right ?_ (by positivity) <;>
+    rw [abs_div, abs_of_pos (mul_pos (mul_pos (by norm_num) (exp_pos _)) (by linarith)), abs_of_neg (by nlinarith)]
+  · rw [le_div_iff₀ (by nlinarith)]; nlinarith
+  · rw [div_le_iff₀ (by nlinarith)]; nlinarith
+/-- pomozno -/
+theorem nap {t : ℝ} (h1 : 7.15 < t) (h2 : t < 7.16) : |t - fz t / gz t - r₂| ≤ 0.2 * |t - r₂| ^ 2 := (nap2 h1 h2).2.trans (by gcongr; norm_num)
 
 /-- Najmanjše število razpolovitev.
 pomozno -/
@@ -864,7 +872,7 @@ theorem w1 : nw fz gz 0 1 = 0.2 := by norm_num [nw, fz, gz]
 /-- pomozno -/
 theorem e01 : 0.9048373 < exp (-0.2 / 2) ∧ exp (-0.2 / 2) < 0.9048375 := emz (y := 0.9) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num [ty]) (by norm_num [ty]) (by norm_num)
 /-- pomozno -/
-theorem w2 : 0.223371 < nw fz gz 0 2 ∧ nw fz gz 0 2 < 0.223372 := by
+theorem w2 : 0.22337128 < nw fz gz 0 2 ∧ nw fz gz 0 2 < 0.22337135 := by
   have h := e01
   have g0 : 0 < gz 0.2 := by rw [gz]; linarith [h.1]
   have e : nw fz gz 0 2 = 0.2 - fz 0.2 / gz 0.2 := by rw [show nw fz gz 0 2 = nw fz gz 0 1 - fz (nw fz gz 0 1) / gz (nw fz gz 0 1) from rfl, w1]
@@ -873,19 +881,19 @@ theorem w2 : 0.223371 < nw fz gz 0 2 ∧ nw fz gz 0 2 < 0.223372 := by
   · rw [lt_sub_comm, div_lt_iff₀ g0, fz, gz]; linarith [h.1, h.2]
   · rw [sub_lt_comm, lt_div_iff₀ g0, fz, gz]; linarith [h.1, h.2]
 /-- pomozno -/
-theorem w3 : 0.22366 < nw fz gz 0 3 ∧ nw fz gz 0 3 < 0.22367 := by
+theorem w3 : 0.223665 < nw fz gz 0 3 ∧ nw fz gz 0 3 < 0.22367 := by
   have h := w2
   have k := lev (t := nw fz gz 0 2) (by linarith [hr1.1.1])
   have e : nw fz gz 0 3 = nw fz gz 0 2 - fz (nw fz gz 0 2) / gz (nw fz gz 0 2) := rfl
   refine ⟨?_, by rw [e]; linarith [k.2, hr1.1.2]⟩
-  have u := (emz (x := -0.223372 / 2) (y := 0.888314) (lo := 0.89432) (hi := 0.9) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num [ty]) (by norm_num [ty]) (by norm_num)).1
-  have v := (emz (x := -0.223371 / 2) (y := 0.8883145) (lo := 0.8) (hi := 0.89433) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num [ty]) (by norm_num [ty]) (by norm_num)).2
+  have u := (emz (x := -0.22337135 / 2) (y := 0.888314325) (lo := 0.89432) (hi := 0.9) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num [ty]) (by norm_num [ty]) (by norm_num)).1
+  have v := (emz (x := -0.22337128 / 2) (y := 0.88831436) (lo := 0.8) (hi := 0.8943254) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num [ty]) (by norm_num [ty]) (by norm_num)).2
   generalize nw fz gz 0 2 = t at *
   have u' : 0.89432 < exp (-t / 2) := u.trans (exp_lt_exp.2 (by linarith))
-  have v' : exp (-t / 2) < 0.89433 := (exp_lt_exp.2 (by linarith)).trans v
+  have v' : exp (-t / 2) < 0.8943254 := (exp_lt_exp.2 (by linarith)).trans v
   have g0 : 0 < gz t := by rw [gz]; exact mul_pos (by linarith) (by linarith)
-  have i : 0.22366 + t ^ 2 / 2 - 0.11183 * t < 0.22363 := by nlinarith
-  have i0 : 0 < 0.22366 + t ^ 2 / 2 - 0.11183 * t := by nlinarith
+  have i : 0.223665 + t ^ 2 / 2 - 0.1118325 * t < 0.22363221 := by nlinarith
+  have i0 : 0 < 0.223665 + t ^ 2 / 2 - 0.1118325 * t := by nlinarith
   have j := mul_lt_mul'' v' i (exp_pos _).le i0.le
   rw [e, lt_sub_comm, div_lt_iff₀ g0, fz, gz]
   nlinarith
@@ -909,7 +917,7 @@ trditev: UNI-UMFKKT-NRACKEM/resevanje-nelinearnih-enacb#primer4-drugi
 besedilo: »$t_2 = 0{,}2 - \dfrac{-0{,}19033}{8{,}14354} \approx 0{,}2 + 0{,}02337 \approx 0{,}2234\,\mathrm{h}$, kar je $0{,}2234 \cdot 60 \approx 13{,}4$ minute. Zdravilo začne delovati približno $13$ minut po zaužitju. Naslednji korak bi dal $0{,}22367$, popravek je le še $0{,}0003\,\mathrm{h}$, približno sekunda.« -/
 theorem primer4_drugi : |(0.19033 / 8.14354 : ℝ) - 0.02337| < 0.000005 ∧ (0.2 - (-0.19033) / 8.14354 : ℝ) = 0.2 + 0.19033 / 8.14354 ∧ |(0.2 + 0.02337 : ℝ) - 0.2234| < 0.00005 ∧
     |nw fz gz 0 2 - 0.2234| < 0.00005 ∧ |(0.2234 * 60 : ℝ) - 13.4| < 0.05 ∧ |r₁ * 60 - 13| < 0.5 ∧ (∀ t, 0 ≤ t → t < r₁ → konc t < 2) ∧
-    |nw fz gz 0 3 - 0.22367| < 0.00001 ∧ |nw fz gz 0 3 - nw fz gz 0 2 - 0.0003| < 0.00005 ∧ |(nw fz gz 0 3 - nw fz gz 0 2) * 3600 - 1| < 0.5 := by
+    |nw fz gz 0 3 - 0.22367| < 0.000005 ∧ |nw fz gz 0 3 - nw fz gz 0 2 - 0.0003| < 0.00005 ∧ |(nw fz gz 0 3 - nw fz gz 0 2) * 3600 - 1| < 0.5 := by
   have a := w2; have b := w3; have c := hr1.1
   have k : ∀ t, konc t = fz t + 2 := fun t => by simp [konc, fz]
   refine ⟨by norm_num [abs_lt], by ring, by norm_num [abs_lt], ?_, by norm_num [abs_lt], ?_, fun t _ h => ?_, ?_, ?_, ?_⟩
@@ -978,7 +986,7 @@ theorem deset_korakov (L : ℝ) (hL : 0 < L) : (∀ n : ℕ, L / 2 ^ (n + 1) = L
 
 example := deset_korakov 1 one_pos
 
-/-- Lokalna kvadratična konvergenca. Pogoja sta enostavna ničla (f'(r) ≠ 0, v povzetku ni zapisan) in f dvakrat zvezno odvedljiva v okolici r; kvocient napak je smiseln, dokler noben
+/-- Lokalna kvadratična konvergenca. Pogoja sta enostavna ničla (f'(r) ≠ 0) in f dvakrat zvezno odvedljiva v okolici r; kvocient napak je smiseln, dokler noben
 približek ni natanko r.
 trditev: UNI-UMFKKT-NRACKEM/resevanje-nelinearnih-enacb#kvadraticna
 besedilo: »Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Potrebuje odvod in dober začetni približek; blizu ničle z $f'(r) \neq 0$ kvadratična konvergenca« -/
@@ -1361,12 +1369,12 @@ besedilo: »Zato obstaja okolica ničle, v kateri metoda konvergira, in sicer kv
 theorem konstanta_zdravilo : (∃ δ > 0, ∀ x₀, |x₀ - r₂| < δ → Tendsto (nw fz (deriv fz) x₀) atTop (𝓝 r₂) ∧ ((∀ n, nw fz (deriv fz) x₀ n ≠ r₂) →
       Tendsto (fun n => |nw fz (deriv fz) x₀ (n + 1) - r₂| / |nw fz (deriv fz) x₀ n - r₂| ^ 2) atTop (𝓝 |iteratedDeriv 2 fz r₂ / (2 * deriv fz r₂)|))) ∧
     |(|iteratedDeriv 2 fz r₂ / (2 * deriv fz r₂)| - 0.153)| < 0.0005 ∧ |(0.153 * 0.0024 ^ 2 : ℝ) - 9 * 10⁻¹ ^ 7| < 0.5 * 10⁻¹ ^ 7 ∧
-    |(|nw fz gz 8 2 - r₂| - 0.0024)| < 0.00005 ∧ |nw fz gz 8 3 - r₂| < 1.3 * 10⁻¹ ^ 6 := by
+    |(|nw fz gz 8 2 - r₂| - 0.0024)| < 0.00005 ∧ |(|nw fz gz 8 3 - r₂| - 9 * 10⁻¹ ^ 7)| < 0.5 * 10⁻¹ ^ 7 := by
   have k := hr2.1; have e2 := z2
   have g0 : gz r₂ ≠ 0 := fun e => by linarith [(gz0 r₂).1 e]
-  have n3 : |nw fz gz 8 3 - r₂| ≤ 0.2 * |nw fz gz 8 2 - r₂| ^ 2 := nap (by linarith) (by linarith)
+  have n3 : 0.145 * |nw fz gz 8 2 - r₂| ^ 2 ≤ |nw fz gz 8 3 - r₂| ∧ |nw fz gz 8 3 - r₂| ≤ 0.16 * |nw fz gz 8 2 - r₂| ^ 2 := nap2 (by linarith) (by linarith)
   have a : |nw fz gz 8 2 - r₂| = r₂ - nw fz gz 8 2 := by rw [abs_of_neg (by linarith)]; ring
-  refine ⟨nwk (c2f r₂) hr2.2 (by rw [dfe]; exact g0), ?_, by norm_num [abs_lt], by rw [a, abs_lt]; constructor <;> linarith, by rw [a] at n3; nlinarith⟩
+  refine ⟨nwk (c2f r₂) hr2.2 (by rw [dfe]; exact g0), ?_, by norm_num [abs_lt], by rw [a, abs_lt]; constructor <;> linarith, by rw [a] at n3; rw [abs_lt]; constructor <;> nlinarith [n3.1, n3.2]⟩
   have p := (exp_pos (-r₂ / 2)).ne'
   have q : 1 - r₂ / 2 < 0 := by linarith
   have : iteratedDeriv 2 fz r₂ / (2 * deriv fz r₂) = (r₂ / 4 - 1) / (2 * (1 - r₂ / 2)) := by

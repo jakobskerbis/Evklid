@@ -360,11 +360,11 @@ theorem primer_2_podaljsek (ΔL : ℝ) (h : Elast 210000 12000 10 2500 ΔL) : |�
 
 example := primer_2_podaljsek _ ((elast_iff (by norm_num) (by norm_num)).2 rfl)
 
-/-- Obrazec za trdoto iz ploščine kapice pri podatkih primera (D = 10, d = 4,8); h je globina odtisa. Trdota je 156, ocena trdnosti Rₘ = 3,5·HB (podatek) pa približno 546.
+/-- Obrazec za trdoto iz ploščine kapice pri podatkih primera (D = 10, d = 4,8); h je globina odtisa. Trdota je 155,65 ≈ 156, ocena trdnosti Rₘ = 3,5·HB (podatek) je ≈ 545, z zaokroženim HB 546.
 trditev: UNI-UMFE-MEHTEH/mehanske-lastnosti-materialov#obrazec-trdota
 besedilo: »$\mathrm{HB} = \dfrac{0{,}102 \cdot 2F}{\pi D \left(D - \sqrt{D^2 - d^2}\right)}$, nato $R_m \approx 3{,}5 \cdot \mathrm{HB}$« -/
 theorem obrazec_trdota (h Rm : ℝ) (h0 : 0 ≤ h) (h1 : h ≤ 5) (e : (4.8 / 2) ^ 2 + (10 / 2 - h) ^ 2 = ((10 : ℝ) / 2) ^ 2) (hR : Rm = 3.5 * (0.102 * 29420 / kapica 10 h)) :
-    0.102 * 29420 / kapica 10 h = 0.102 * (2 * 29420) / (π * 10 * (10 - √(10 ^ 2 - 4.8 ^ 2))) ∧ |0.102 * 29420 / kapica 10 h - 156| < 0.5 ∧ |Rm - 546| < 2 := by
+    0.102 * 29420 / kapica 10 h = 0.102 * (2 * 29420) / (π * 10 * (10 - √(10 ^ 2 - 4.8 ^ 2))) ∧ |0.102 * 29420 / kapica 10 h - 156| < 0.5 ∧ |Rm - 545| < 0.5 ∧ (3.5 * 156 : ℝ) = 546 := by
   have a := brinell 29420 10 4.8 h (by norm_num) (by norm_num) h0 (by linarith) e
   have p := pi_meji
   have k := abs_lt.1 (kor (x := 10 ^ 2 - 4.8 ^ 2) (a := 8.7727) (e := 0.0001) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
@@ -375,7 +375,7 @@ theorem obrazec_trdota (h Rm : ℝ) (h0 : 0 ≤ h) (h1 : h ≤ 5) (e : (4.8 / 2)
     have m2 := mul_pos (sub_pos.2 p.2) o
     refine delj (by positivity) ?_ ?_ <;> linarith [k.1, k.2]
   rw [abs_lt] at b
-  refine ⟨a, ?_, ?_⟩
+  refine ⟨a, ?_, ?_, by norm_num⟩
   · rw [abs_lt]; constructor <;> linarith
   · rw [hR, abs_lt]; constructor <;> linarith
 
