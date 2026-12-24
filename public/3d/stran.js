@@ -14,6 +14,7 @@ const glavni = document.getElementById("k3-glavni");
 const vAplikaciji = !!window.ReactNativeWebView;
 let aktivno = null;
 let zaporedje = 0;
+let odhod = new AbortController(); // poslušalci na dokumentu, ki jih doda odprta pot: ob menjavi poti se odstranijo, sicer držijo ves zaprti model v pomnilniku
 
 const mk = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -588,8 +589,6 @@ async function model(id, param, moj) {
     const fs = mk("button", "a3-krog k3-cel-zaslon");
     fs.type = "button";
     const oznaci = () => {
-      if (!fs.isConnected && fs.dataset.ok) return document.removeEventListener("fullscreenchange", oznaci);
-      fs.dataset.ok = "1";
       const on = !!document.fullscreenElement;
       fs.innerHTML = icon(on ? "minimize-2" : "maximize-2");
       fs.setAttribute("aria-label", t(on ? "a3.exitFullscreen" : "a3.fullscreen"));
@@ -597,7 +596,7 @@ async function model(id, param, moj) {
     };
     oznaci();
     fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => null));
-    document.addEventListener("fullscreenchange", oznaci);
+    document.addEventListener("fullscreenchange", oznaci, { signal: odhod.signal });
     desno.append(fs);
   }
   if (desno.children.length) vrh.append(desno);
@@ -660,12 +659,11 @@ function gumbLekcije(id, naslov) {
     b.focus();
   });
   // Dotik ali klik zunaj seznama ga zapre (kot drugi spustni seznami); ob menjavi modela se poslušalec odstrani.
-  document.addEventListener("pointerdown", function zunaj(e) {
-    if (!ovoj.isConnected) return document.removeEventListener("pointerdown", zunaj, true);
+  document.addEventListener("pointerdown", (e) => {
     if (seznam.hidden || ovoj.contains(e.target)) return;
     seznam.hidden = true;
     b.setAttribute("aria-expanded", "false");
-  }, true);
+  }, { capture: true, signal: odhod.signal });
   fetch(`/api/students/${UCENEC}/svet3d/${encodeURIComponent(id)}/teme`, { credentials: "same-origin" })
     .then((r) => jsonAliNic(r, { teme: [] }))
     .then((d) => {
@@ -687,10 +685,13 @@ function gumbLekcije(id, naslov) {
 
 async function usmeri() {
   const moj = ++zaporedje;
+  odhod.abort();
+  odhod = new AbortController();
   try {
     aktivno?.unici?.();
   } catch {}
   aktivno = null;
+  window.__atlas = null; // zaprt atlas ne sme ostati v pomnilniku
   const { id, param } = razberi();
   try {
     // Atlas, model in mikroskop rabijo three.js (Safari 16.4+): star brskalnik dobi »posodobi« namesto prazne strani.
