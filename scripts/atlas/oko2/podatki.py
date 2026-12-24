@@ -32,7 +32,7 @@ if __name__ == "__main__":
         deli.append(q)
     # točke za oznake (metri, koordinate GLB = mm/1000 okoli središča zrkla)
     nr = lambda p: na_rez(np.asarray(p, float) * 1000) / 1000  # metri → metri
-    LR = zgradi_misice(samo=("rectus-lateralis",))["rectus-lateralis"]; il = int(np.argmin(np.abs(LR.s - (LR.L - 15.5))))  # sredina trebuha stranske preme mišice
+    LR = zgradi_misice(samo=("rectus-lateralis",))["rectus-lateralis"]; il = int(np.argmin(np.abs(LR.s - (LR.L - 19.0))))  # sredina trebuha stranske preme mišice
     iz = len(ZIVEC) // 2; oz = e(ZIVEC[iz + 1] - ZIVEC[iz - 1]); nz = np.array([1, -0.45, -0.75]); nz = e(nz - oz * (nz @ oz))  # stran živca proti pogledu
     T = {"rozenica": dict(celota=m2(np.array([0, 0, ZC + R_ROZ]) / 1000), prerez=m2(nr(tocka([0.3, 0, 1], 0.3)))),
          "sarenica": dict(celota=m2(np.array([2.6, 1.6, 9.1 + DZ]) / 1000), prerez=m2(nr(np.array([3.4, 0, 8.95 + DZ]) / 1000))),
@@ -59,7 +59,8 @@ if __name__ == "__main__":
           "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.10, lakHrap=0.8, spekular=0.42, robBarva="#ff8a7a", **moker),
           "konec": dict(barva="#e9dfc8", lak=0.1, lakHrap=0.6, sijaj=0.04, rob=0.0, aoPbr=0.0, aoTekstura=0.6),
           "leča": dict(barva="#f3e4b6", tekstura=False, hrap=0.3, spekular=0.3, lak=0.4, lakHrap=0.1, prosojnost=0.42, fresnel=0.15, rob=0.03, robBarva="#fff0c8", ao=0.3, zrno=0, relief=0, globina=True),
-          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.03, fresnel=0.05, rob=0, ao=0, zrno=0, relief=0),
+          # globina: v celoti je steklovina neprozorna in črna (zenica); brez zapisa globine je skoznjo gledala papila
+          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.03, fresnel=0.05, rob=0, ao=0, zrno=0, relief=0, globina=True),
           "vlakna": dict(barva="#efe9dc", tekstura=False, hrap=0.5, lak=0.1, prosojnost=0.6, rob=0.05, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
           # prozorna rezna ploskev roženice in leče: skoznjo se vidi globina očesa; globina=True, da skoznjo ne rišejo tkiva za njo še enkrat

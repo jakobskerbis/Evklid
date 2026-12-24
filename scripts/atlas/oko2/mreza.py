@@ -261,8 +261,8 @@ def oznaka_stene(X, M, d=None):
     out = np.full(len(X), "misice", object); out[ime == "sarenica"] = "sarenica"; out[ime == "zivec"] = "vidni-zivec"
     nad = zunaj(X) > 0; out[(ime == "stena") & nad & (polje_misic(d, X, M) < 0)] = "misice"; ob_ziv = (ime == "stena") & nad & (out != "misice") & (polje_zivca(d, X) < 0); out[ob_ziv] = "vidni-zivec"
     st = (ime == "stena") & ~ob_ziv & ~(nad & (polje_misic(d, X, M) < 0)); Xs = X[st]; O = zunaj(Xs); ts, tu, tr_, T, th, ph, ap, af = plasti(Xs); g = -O
-    s, rho, _, _ = zivec_koord(Xs); _, jed, _ = r_zivca(s); kan = (np.abs(s + 1.3) < 1.5) & (rho < np.where(g > ts * 0.35, jed, jed + 0.25))  # papila in kanal beločnice: živec
-    lab = np.where(th < meja_roz(g / T), "rozenica", np.where(g < ts, "belocnica", np.where((g < ts + tu + 0.02) | (th < ora(ph)), "zilnica", "mreznica"))).astype(object); lab[kan & (g > ts * 0.2)] = "vidni-zivec"; out[st] = lab
+    s, rho, _, _ = zivec_koord(Xs); _, jed, _ = r_zivca(s); kan = (s > -2.8) & (s < 0.7) & (rho < np.where(g > ts * 0.35, jed, jed + 0.25))  # papila in kanal beločnice: živec
+    lab = np.where(th < meja_roz(g / T), "rozenica", np.where(g < ts, "belocnica", np.where((g < ts + tu + 0.02) | (th < ora(ph)), "zilnica", "mreznica"))).astype(object); lab[kan] = "vidni-zivec"; out[st] = lab
     return out
 
 

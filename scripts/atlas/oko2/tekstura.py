@@ -200,8 +200,8 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     m = (tk == "mrežnica") | (tk == "papila")
     if m.any():
         th, ph = koti(P[m]); af = kot_do(P[m], D_FOV) * 0.1955; ap = kot_do(P[m], D_PAP) * 0.1955
-        b = np.array([0.79, 0.315, 0.19]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.66, 0.25, 0.15), 0.10 * gl(0.07, 0.0, tig))  # žilnica skozi mrežnico
-        b = mix(b, (0.80, 0.40, 0.25), 0.45 * gl(100, 64, th)); b = mix(b, (0.84, 0.52, 0.36), 0.35 * gl(1.4, 0.0, th - ora(ph)))
+        b = np.array([0.745, 0.285, 0.17]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.66, 0.25, 0.15), 0.10 * gl(0.07, 0.0, tig))  # žilnica skozi mrežnico
+        b = mix(b, (0.76, 0.36, 0.22), 0.45 * gl(100, 64, th)); b = mix(b, (0.84, 0.52, 0.36), 0.35 * gl(1.4, 0.0, th - ora(ph)))
         b = mix(b, (0.60, 0.215, 0.10), 0.75 * gl(2.7, 0.7, af)); b = mix(b, (0.80, 0.47, 0.13), 0.55 * gl(1.35, 0.7, af) * gl(0.25, 0.6, af)); b = mix(b, (0.36, 0.12, 0.055), 0.9 * gl(0.62, 0.20, af)); b = mix(b, (0.95, 0.74, 0.46), 0.5 * gl(0.09, 0.0, af))  # rumena pega, temnejša fovea, odsev
         pap = gl(R_PAP + 0.03, R_PAP - 0.06, ap); pc = mix(np.tile([0.95, 0.70, 0.50], (m.sum(), 1)), (0.99, 0.95, 0.86), gl(0.46, 0.36, ap)); pc = mix(pc, (0.80, 0.56, 0.42), 0.35 * gl(0.08, 0.0, np.abs(ap - 0.44)))  # rožnat živčni rob, bled izkop z ostrim robom
         b = mix(b, (0.97, 0.84, 0.66), 0.8 * gl(R_PAP + 0.16, R_PAP + 0.08, ap)); b = mix(b, (0.42, 0.20, 0.13), 0.65 * gl(0.09, 0.0, np.abs(ap - R_PAP - 0.17))); b = mix(b, pc, pap)  # bel obroček beločnice, pigmentni rob papile

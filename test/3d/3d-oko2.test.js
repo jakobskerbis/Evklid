@@ -67,6 +67,7 @@ test("pogledi: pokrov (-p) skrit v prerezu, rezni ploskvi in leča skriti v celo
   }
   assert.equal(j.prerez, undefined, "brez ravnine rezanja: pokrov je svoje telo");
   assert.ok(j.pogledi.celota.tkiva.steklovina.barva === "#050303", "zenica črna (steklovina v celoti temna)");
+  assert.ok(j.tkiva.steklovina.globina && j.tkiva["steklovina-p"].globina, "steklovina piše globino, sicer papila gleda skozi zenico");
   for (const [t, x] of Object.entries(j.tkiva)) assert.equal(x.naRezu, true, `${t}: tap po pravi mreži`);
   const smer = j.deli.find((d) => d.id === "vidni-zivec").smer;
   assert.ok(smer[2] < 0, "vidni živec v celoti pokaže pogled od zadaj");

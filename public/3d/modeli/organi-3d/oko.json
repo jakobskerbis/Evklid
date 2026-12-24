@@ -205,6 +205,7 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
+   "globina": true,
    "normala": 0,
    "naRezu": true
   },
@@ -460,6 +461,7 @@
    "ao": 0,
    "zrno": 0,
    "relief": 0,
+   "globina": true,
    "normala": 0,
    "naRezu": true
   },
@@ -705,14 +707,14 @@
    ],
    "tocke": {
     "celota": [
-     0.01056,
-     0.00061,
-     -0.00911
+     0.00886,
+     0.00069,
+     -0.01212
     ],
     "prerez": [
-     0.00931,
-     -0.00155,
-     -0.00844
+     0.00738,
+     -0.00126,
+     -0.01136
     ]
    }
   }
@@ -862,8 +864,8 @@
  },
  "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 232263,
-  "telefon": 68471
+  "racunalnik": 232183,
+  "telefon": 68425
  },
  "luci": [
   {
