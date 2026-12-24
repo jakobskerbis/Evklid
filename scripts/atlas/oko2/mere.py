@@ -1,6 +1,6 @@
 """Oko 2 (lastna gradnja), korak 1: anatomija levega očesa odraslega kot predznačene razdalje (milimetri).
 Osi kot v glTF: X = bolnikova leva (za levo oko lateralno, temporalno), Y = gor, Z = naprej (vidna os); izhodišče = središče zrkla.
-Vse mere so iz odprte literature (vir v oko.json): zrklo Bekerman in sod. 2014 (J Ophthalmol 2014:503645), roženica in leča
+Vse mere so iz strokovne literature (vir v oko.json): zrklo Bekerman in sod. 2014 (J Ophthalmol 2014:503645), roženica in leča
 Atchison & Smith (Optics of the Human Eye; Le Grand), debelina beločnice Vurgese in sod. 2012 (PLoS ONE 7:e29692), žilnica in
 mrežnica OCT (Margolis & Spaide 2009; Chan in sod. 2006), narastišča mišic Tillauxova spirala (Apt 1980; Souza-Dias), mišice in
 vidni živec standardni anatomski učbeniki (Gray's Anatomy, 42. izd.; Snell & Lemp, Clinical Anatomy of the Eye)."""
@@ -20,6 +20,8 @@ Z_LIM = EL[2] * SZ * np.sqrt(1 - (R_LIM / EL[:2].mean()) ** 2)
 ZC = Z_LIM - np.sqrt(R_ROZ**2 - R_LIM**2)  # središče sfere roženice; vrh roženice ZC + 7,8 ≈ 12,9 (os 24,2 mm)
 TH_LIM = np.degrees(np.arctan2(R_LIM, Z_LIM / SZ))  # ≈ 30,7° (kot v koordinatah plasti, gl. koti)
 TH_LIM_P = np.degrees(np.arctan2(R_LIM, Z_LIM))  # pravi kot limbusa od osi
+TH_ZAK = TH_LIM - 0.3  # notranji rob roženice (Schwalbejeva črta) leži pod zunanjim limbusom; za njim je zakotje s trabekli
+meja_roz = lambda f: TH_LIM + 0.4 + (TH_ZAK - TH_LIM - 0.4) * np.clip(f, 0, 1)  # meja roženica–beločnica po deležu debeline stene (0 zunaj, 1 znotraj)
 DZ = Z_LIM - 9.85  # leča, šarenica in sprednja meja steklovine so vezane na limbus
 
 # debeline plasti po kotu od sprednjega pola (stopinje); beločnica Vurgese 2012, žilnica/mrežnica OCT

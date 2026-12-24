@@ -29,7 +29,7 @@ test("r1: hrbtenjača – os navzdol, zožitev na 11 × 8,5 mm, zaprta cev", () 
 });
 
 test("r1: oko – živec se reže, ovojnica votla in zaprta, črte osrednjih žil na prerezu", async () => {
-  const { votlaCev, osR1, R_ZIVEC } = await import("../../scripts/atlas/oko-zivec.mjs");
+  const { votlaCev, osR1 } = await import("../../scripts/atlas/oko-zivec.mjs");
   const os = osR1([0, 0, 0], [0, 0, -1], [0.005, 0.004, -0.03], 20);
   const zac = os[0], pravo = os.filter((p) => Math.abs(p[0]) < 1e-9 && Math.abs(p[1]) < 1e-9);
   assert.ok(pravo.length > 6 && Math.abs(pravo.at(-1)[2] + 0.011) < 1e-6 && zac[2] === 0, "prvih 11 mm naravnost v smeri izstopa");
@@ -37,7 +37,6 @@ test("r1: oko – živec se reže, ovojnica votla in zaprta, črte osrednjih ži
   const kl = new Map(), id = c.P.map((p) => { const k = p.map((x) => Math.round(x * 1e7)).join(); if (!kl.has(k)) kl.set(k, kl.size); return kl.get(k); });
   assert.ok(zaprtaUsmerjena(c.F.map((i) => id[i])), "ovojnica zaprta in enotno navita");
   const o = json("oko"); // od 23. 12. 2026 lastna gradnja (scripts/atlas/oko2): živec, žile in lamina so v pečeni rezni ploskvi
-  assert.ok(R_ZIVEC > 0);
   for (const d of o.deli) assert.ok(!(d.vozlisca || []).some((v) => /^optic_disc/.test(v)), "čep papile odstranjen");
   assert.ok(fs.readFileSync(path.join(import.meta.dirname, "..", "..", "public", "3d", "organ.js"), "utf8").includes("rezSnopi.crte"));
 });

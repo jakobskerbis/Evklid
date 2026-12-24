@@ -10,7 +10,7 @@ from mreza import vz, normale, baza
 from sum import sum3, celice, rastr, zapisi, SUM
 
 NAST = {"racunalnik": dict(tex=2560, zila=0.036, kv=(84, 86, 80)), "telefon": dict(tex=1280, zila=0.066, kv=(80, 80, 76))}
-GOST = {"beločnica": 1.0, "zakotje": 1.0, "mišica": 0.85, "živec": 1.0, "konec": 2.2, "šarenica": 2.6, "ciliarnik": 1.0, "mrežnica": 1.6, "papila": 2.5, "rez": 1.9, "rez-steklovina": 0.5}
+GOST = {"podloga": 0.7, "stik": 0.4, "beločnica": 1.0, "zakotje": 1.0, "mišica": 0.85, "živec": 1.0, "konec": 2.2, "šarenica": 2.6, "ciliarnik": 1.0, "mrežnica": 1.6, "papila": 2.5, "rez": 1.9, "rez-steklovina": 0.5}
 BREZ = {"roženica", "roženica-n", "steklovina", "leča", "vlakna"}  # prozorna tkiva brez tekstur
 osnova = lambda t: t[:-2] if t.endswith("-p") else t
 gl = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -149,9 +149,10 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     m = (tk == "beločnica") | (tk == "zakotje")
     if m.any():
         th, ph = koti(P[m]); b = osnova_bel(th, s8[m], s30[m])
-        b = mix(b, (0.80, 0.81, 0.83), 0.45 * gl(TH_LIM + 1.8, TH_LIM, th)); zak = zunaj(P[m]) < -0.3; b = mix(b, mix(mix(np.tile([0.82, 0.81, 0.78], (m.sum(), 1)), (0.52, 0.46, 0.41), gl(28.5, 32.0, th)), (0.25, 0.18, 0.13), gl(32.0, 33.6, th)), zak * 1.0)  # zakotje: trabekli, proti korenu šarenice temneje
+        b = mix(b, (0.80, 0.81, 0.83), 0.45 * gl(TH_LIM + 1.8, TH_LIM, th)); zak = zunaj(P[m]) < -0.3; b = mix(b, mix(mix(np.tile([0.82, 0.81, 0.78], (m.sum(), 1)), (0.52, 0.46, 0.41), gl(TH_ZAK, 32.0, th)), (0.25, 0.18, 0.13), gl(32.0, 33.6, th)), zak * 1.0)  # zakotje: trabekli, proti korenu šarenice temneje
+        st = dl[m] == "stik"; b[st] = np.array([0.40, 0.385, 0.375])  # rob roženice v beločnici: siv kot limbus, skozi roženico ne sveti
         b = mix(b, (0.95, 0.88, 0.80), 0.25 * gl(120, 170, th))  # limbus, zadaj rahlo rumenkasta
-        w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * (~zak)
+        w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * (~zak) * (~st)
         b = mix(b, np.where(vr[:, None] > 0, [0.50, 0.30, 0.42], [0.76, 0.30, 0.27]), 0.8 * w)
         C[m] = b; h[m] = 0.003 * (s2[m] - 0.5) + 0.004 * (s8[m] - 0.5) + 0.002 * w; R[m] = 0.45
     # ---- mišice, obroč, škripec
@@ -160,10 +161,11 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         pr = vlak(vl[m], 0.17); pk = vlak(vl[m] * [1, 1, 0.55] + 5, 0.62)
         tr_ = np.array([0.60, 0.255, 0.215]) * (1 + 0.08 * pr + 0.05 * pk + 0.05 * (s30[m] - 0.5))[:, None]; tr_ = mix(tr_, (0.80, 0.55, 0.49), 0.20 * gl(0.16, 0.0, np.abs(pk - 0.15)) + 0.16 * np.clip(pr, 0, 1))  # bled perimizij med snopi
         ki = np.array([0.84, 0.845, 0.855]) * (1 + 0.09 * pr + 0.03 * (s8[m] - 0.5))[:, None]; ki = mix(ki, (0.74, 0.77, 0.82), 0.35 * np.clip(-pr, 0, 1)); ki = mix(ki, (0.88, 0.70, 0.66), 0.5 * gl(1.0, 0.0, ft[m]))
+        sp = ime[m] == "obliquus-superior"; ki[sp] = mix(ki[sp] * [0.90, 0.92, 0.95], (0.60, 0.66, 0.74), 0.55 * gl(0.0, -0.45, pr[sp]))  # kita poševne: sedenasta, z razločnimi snopi, da se od zgoraj loči od beločnice
         hr = ime[m] == "troh"; ki[hr] = mix(ki[hr], (0.84, 0.88, 0.92), 0.6)  # hrustanec škripca: modrikast
         ob = ime[m] == "obroc"; ki[ob] = mix(ki[ob], (0.86, 0.84, 0.80), 0.4)
         f = ft[m]; b = mix(tr_, ki, f); pp = np.clip(kon[m] - 1.2 + 1.1 * pr + 1.6 * (s2[m] - 0.5), 0, 9)  # pramena segajo različno daleč
-        pros = np.maximum(gl(3.0, 0.2, pp), gl(0.30, 0.0, rob_[m] + 0.05 * pr) * gl(9.0, 5.0, kon[m])) * f; b = mix(b, osnova_bel(koti(P[m])[0], s8[m], s30[m]), pros)  # kita se proti narastišču in robovoma prosojno izgubi v beločnici
+        pros = np.maximum(gl(3.0, 0.2, pp), gl(0.30, 0.0, rob_[m] + 0.05 * pr) * gl(9.0, 5.0, kon[m])) * f * np.where(ime[m] == "obliquus-superior", gl(0.0, 1.0, 1.0 - 0.75 * gl(0.4, 1.6, kon[m])), 1.0); b = mix(b, osnova_bel(koti(P[m])[0], s8[m], s30[m]), pros)  # kita se proti narastišču in robovoma prosojno izgubi v beločnici
         if (kon[m] < 9).any():  # sprednje ciliarne žile tečejo čez kito naprej na beločnico
             w, vr, r = razd_zile(zile_belocnice(), P[m]); w = gl(0.0, 0.5, w) * np.interp(r, [0.02, 0.06, 0.13], [0.22, 0.6, 0.8]) * gl(7.5, 3.5, kon[m]) * f * (P[m][:, 2] > 0); b = mix(b, np.where(vr[:, None] > 0, [0.50, 0.30, 0.42], [0.76, 0.30, 0.27]), 0.75 * w)
         C[m] = b; h[m] = (0.005 * pr + 0.004 * pk) * (1 - f) + 0.005 * pr * f * gl(0.8, 3.0, pp) * (ime[m] != "troh"); R[m] = 0.50 - 0.06 * f
@@ -192,11 +194,11 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     if m.any():
         th, ph = koti(P[m]); af = kot_do(P[m], D_FOV) * 0.1955; ap = kot_do(P[m], D_PAP) * 0.1955
         b = np.array([0.80, 0.42, 0.32]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.68, 0.31, 0.22), 0.14 * gl(0.07, 0.0, tig))  # žilnica skozi mrežnico
-        b = mix(b, (0.74, 0.46, 0.35), 0.45 * gl(100, 64, th)); b = mix(b, (0.86, 0.66, 0.54), 0.6 * gl(2.2, 0.0, th - ora(ph))); b = mix(b, (0.93, 0.66, 0.26), 0.8 * gl(2.7, 1.0, af)); b = mix(b, (0.66, 0.34, 0.15), 0.8 * gl(0.75, 0.15, af)); b = mix(b, (0.98, 0.86, 0.60), 0.45 * gl(0.10, 0.0, af))  # rumena pega, temnejša fovea, odsev
+        b = mix(b, (0.74, 0.46, 0.35), 0.45 * gl(100, 64, th)); b = mix(b, (0.86, 0.66, 0.54), 0.6 * gl(2.2, 0.0, th - ora(ph))); b = mix(b, (0.93, 0.66, 0.26), 0.72 * gl(1.45, 0.45, af)); b = mix(b, (0.52, 0.22, 0.10), 0.85 * gl(0.62, 0.18, af)); b = mix(b, (0.98, 0.80, 0.52), 0.30 * gl(0.09, 0.0, np.abs(af - 0.78))); b = mix(b, (0.98, 0.86, 0.60), 0.5 * gl(0.08, 0.0, af))  # rumena pega, temnejša fovea, odsev
         pap = gl(R_PAP + 0.03, R_PAP - 0.06, ap); pc = mix(np.tile([0.95, 0.70, 0.50], (m.sum(), 1)), (0.99, 0.95, 0.86), gl(0.46, 0.36, ap)); pc = mix(pc, (0.80, 0.56, 0.42), 0.35 * gl(0.08, 0.0, np.abs(ap - 0.44)))  # rožnat živčni rob, bled izkop z ostrim robom
         b = mix(b, (0.97, 0.84, 0.66), 0.8 * gl(R_PAP + 0.16, R_PAP + 0.08, ap)); b = mix(b, (0.42, 0.20, 0.13), 0.65 * gl(0.09, 0.0, np.abs(ap - R_PAP - 0.17))); b = mix(b, pc, pap)  # bel obroček beločnice, pigmentni rob papile
         w, vr, r = razd_zile(zile_mreznice(), P[m]); zb = np.where(vr[:, None] > 0, [0.48, 0.09, 0.10], [0.78, 0.17, 0.13]); zb = mix(zb, (0.92, 0.55, 0.45), 0.35 * (w > 0.6) * (vr == 0) * gl(0.6, 0.9, w))
-        b = mix(b, zb, gl(0.0, 0.5, w) * np.interp(r, [0.025, 0.07], [0.5, 0.95])); C[m] = b; h[m] = 0.010 * gl(0.0, 0.5, w) - 0.012 * pap * gl(0.46, 0.3, ap); R[m] = 0.6
+        b = mix(b, zb, gl(0.0, 0.5, w) * np.interp(r, [0.025, 0.07], [0.5, 0.95])); C[m] = b; h[m] = 0.010 * gl(0.0, 0.5, w) - 0.012 * pap * gl(0.46, 0.3, ap) - 0.03 * np.exp(-(af / 0.45) ** 2); R[m] = 0.6
     # ---- konec (odrezi na vrhu očnice, škripec, izvor poševnih)
     m = tk == "konec"
     if m.any():
@@ -222,12 +224,12 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         uv = np.where(((th > 34.3) & (th < ora(ph)))[:, None], cm_, zil); uv = np.where((th <= 34.3)[:, None], [0.62, 0.52, 0.44], uv)
         fr = np.clip((g - ts - tu) / np.maximum(trr, 1e-3), 0, 1); mr = np.array([0.88, 0.64, 0.60]) * (1 + 0.03 * (s2[m] - 0.5))[:, None]
         for c0, c1, col in ((0.0, 0.08, (0.14, 0.06, 0.04)), (0.18, 0.36, (0.72, 0.46, 0.55)), (0.48, 0.62, (0.76, 0.52, 0.60)), (0.70, 0.80, (0.80, 0.58, 0.64))): mr = mix(mr, col, 0.8 * gl(c0, c0 + 0.02, fr) * gl(c1, c1 - 0.02, fr))
-        lay = np.where(th < TH_LIM + 0.2, 0, np.where(g < ts, 1, np.where(g < ts + tu + 0.01, 2, 3))); bw = np.select([(lay == 0)[:, None], (lay == 1)[:, None], (lay == 2)[:, None]], [rozc, bel, uv], mr)
+        lay = np.where(th < meja_roz(g / T), 0, np.where(g < ts, 1, np.where(g < ts + tu + 0.01, 2, 3))); bw = np.select([(lay == 0)[:, None], (lay == 1)[:, None], (lay == 2)[:, None]], [rozc, bel, uv], mr)
         kan = (np.abs(zsm + 1.3) < 1.5) & (zr < jj + np.where(g > ts * 0.35, 0, 0.25)); lam_cr = (zsm > -0.5) & (zsm < -0.05)
         jedro = np.array([0.92, 0.86, 0.72]) * (1 + 0.03 * (s8[m] - 0.5))[:, None]; pz = vlak(vz_z[m], 0.24, 1); jedro = mix(jedro, (0.80, 0.72, 0.64), 0.45 * np.clip(-pz, 0, 1))
         jedro = mix(jedro, (0.82, 0.76, 0.72), gl(-0.3, -0.8, zsm)); por = celice(Pm, 0.09); jedro = mix(jedro, np.where((por[:, 1] - por[:, 0] < 0.03)[:, None], [0.96, 0.95, 0.92], [0.80, 0.74, 0.66]), 0.8 * lam_cr)
         sgn = np.sign((np.cross(zT[m], N_REZ) * (Pm - ZIVEC[np.clip(zivec_koord(Pm)[3], 0, len(ZIVEC) - 1)])).sum(1))
-        ot = gl(10.5, 9.0, zsm) * gl(-2.4, -2.0, zsm); art = (np.abs(zr - 0.13) < 0.075) & (sgn > 0); ven = (np.abs(zr - 0.15) < 0.09) & (sgn < 0)
+        ot = gl(10.5, 9.0, zsm) * gl(-2.4, -2.0, zsm); art = (np.abs(zr - 0.13) < 0.075) & (sgn < 0); ven = (np.abs(zr - 0.15) < 0.09) & (sgn > 0)  # arterija nazalno, vena temporalno (Retina Reference; Gray)
         jedro = mix(jedro, (0.72, 0.12, 0.10), ot * art); jedro = mix(jedro, (0.26, 0.20, 0.46), ot * ven)
         nz = np.where(zr < jj, 0, np.where(zr < jj + 0.04, 1, np.where(zr < jj + ss, 2, np.where(zr < jj + ss + 0.04, 1, 3))))
         zc = np.select([(nz == 0)[:, None], (nz == 1)[:, None], (nz == 2)[:, None]], [jedro, np.tile([0.80, 0.56, 0.54], (len(zr), 1)), np.tile([0.80, 0.85, 0.89], (len(zr), 1))], np.tile([0.92, 0.90, 0.86], (len(zr), 1)) * (0.96 + 0.04 * lam)[:, None])
@@ -270,7 +272,7 @@ def main(m, naprava, izhod):
     global NAJOZJA; NAJOZJA = NAST[naprava]["zila"]; nst = NAST[naprava]; W = nst["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); M = pickle.load(open(f"{m}/misice.pkl", "rb")); z = np.load(f"{m}/polja.npz"); U, lo, k = z["U"], z["lo"], float(z["K"])
     T = zberi(d); zlozi(T, W); tx = [t for t in T if osnova(t["tk"]) not in BREZ]
     o = np.cumsum([0] + [len(t["V"]) for t in tx]); V = np.vstack([t["V"] for t in tx]); Nn = np.vstack([t["N"] for t in tx]); px = np.vstack([t["px"] for t in tx]); F = np.vstack([t["F"] + o[i] for i, t in enumerate(tx)])
-    tkF = np.concatenate([np.full(len(t["F"]), osnova(t["tk"]), object) for t in tx]); dlF = np.concatenate([t["del_"] for t in tx]); lidF = np.concatenate([np.full(len(t["F"]), t["tk"].endswith("-p")) for t in tx])
+    tkF = np.concatenate([np.full(len(t["F"]), osnova(t["tk"]), object) for t in tx]); dlF = np.concatenate([t["del_"] for t in tx]); pod = np.isin(tkF, ["podloga", "stik"]); dlF = np.where(tkF == "stik", "stik", dlF); tkF[pod] = np.where(dlF[pod] == "vidni-zivec", "živec", "beločnica"); lidF = np.concatenate([np.full(len(t["F"]), t["tk"].endswith("-p")) for t in tx])
     fid = np.full((W, W), -1, np.int64); bar = np.zeros((W, W, 2)); rastr(px, F, W, W, fid, bar); y, x = np.nonzero(fid >= 0); t = fid[y, x]; b1, b2 = bar[y, x].T; b0 = 1 - b1 - b2
     ip = lambda A: A[F[t, 0]] * b0[:, None] + A[F[t, 1]] * b1[:, None] + A[F[t, 2]] * b2[:, None]; P = ip(V); n_ = e(ip(Nn)); print("pik", len(P))
     fimg = np.asarray(Image.open(FOTO).convert("RGB")).astype(np.float32); foto = dict(img=fimg, c=(0.4989, 0.5036), ri=0.192, rp=0.052)
@@ -282,7 +284,7 @@ def main(m, naprava, izhod):
     H = np.full((W, W), np.nan); H[y, x] = h; hx = np.nan_to_num(0.5 * (np.roll(H, -1, 1) - np.roll(H, 1, 1))[y, x]); hy = np.nan_to_num(0.5 * (np.roll(H, -1, 0) - np.roll(H, 1, 0))[y, x])
     gost = W * 0.0 + np.sqrt(len(P)) / max(np.sqrt(sum(np.linalg.norm(np.cross(tt["V"][tt["F"][:, 1]] - tt["V"][tt["F"][:, 0]], tt["V"][tt["F"][:, 2]] - tt["V"][tt["F"][:, 0]]), axis=1).sum() / 2 for tt in tx)), 1e-6)
     nm = e(np.c_[-np.clip(hx * gost * 6, -0.7, 0.7), np.clip(hy * gost * 6, -0.7, 0.7), np.ones(len(P))])
-    ao = senca(U, lo, k, P, n_, lidF[t]) * np.where(np.isin(tkF[t], ["rez", "rez-steklovina", "konec"]), 0.0, 1.0) + np.where(np.isin(tkF[t], ["rez", "rez-steklovina", "konec"]), 1.0, 0.0)
+    ao = np.where(np.isin(tkF[t], ["rez", "rez-steklovina", "konec"]) | pod[t], 1.0, senca(U, lo, k, P, n_, lidF[t]))
     orm = np.c_[ao, R, np.zeros(len(P))]
     def slika(X, oz): I = np.zeros((W, W, 3), np.float32); I[:] = oz; I[y, x] = X; return I
     I = [slika(C, 0), slika(nm * 0.5 + 0.5, (0.5, 0.5, 1)), slika(orm, (1, 0.5, 0))]; ij = edt(fid < 0, return_distances=False, return_indices=True); I = [q[ij[0], ij[1]] for q in I]
@@ -293,9 +295,9 @@ def main(m, naprava, izhod):
     print("slike", [len(q) // 1024 for q in webp], "kB")
     voz = {}
     for i, tt in enumerate(T):
-        dls = tt["del_"].astype(str); bt = osnova(tt["tk"]); av = senca(U, lo, k, tt["V"], tt["N"], np.full(len(tt["V"]), tt["tk"].endswith("-p"))) if bt not in ("rez", "rez-steklovina", "konec") else np.ones(len(tt["V"]))
+        dls = tt["del_"].astype(str); bt = osnova(tt["tk"]); av = senca(U, lo, k, tt["V"], tt["N"], np.full(len(tt["V"]), tt["tk"].endswith("-p"))) if bt not in ("rez", "rez-steklovina", "konec", "podloga", "stik") else np.ones(len(tt["V"]))
         for D_ in np.unique(dls):
-            Fd = tt["F"][dls == D_]; u, kk = np.unique(Fd, return_inverse=True); zun_ = bt in ("beločnica", "mišica", "živec", "roženica", "konec")
+            Fd = tt["F"][dls == D_]; u, kk = np.unique(Fd, return_inverse=True); zun_ = bt in ("beločnica", "mišica", "živec", "roženica", "konec", "podloga", "stik")
             voz.setdefault((D_, tt["tk"]), []).append((tt["V"][u], tt["N"][u], tt["px"][u] / W, av[u], np.full(len(u), 1.0 if zun_ else 0.0), kk.reshape(-1, 3)))
     zapisi(voz, webp, izhod)
 
