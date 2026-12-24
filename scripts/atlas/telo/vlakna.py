@@ -38,7 +38,6 @@ SMERI = [
     (r"^Hyoglossus", "stalna", (0, 1, 0.1)),
     (r"^Superficial part of masseter", "stalna", (0, -0.85, -0.5)),
     (r"^Adductor magnus", "pahljača", (0.0, 1.0, 0.5)),
-    (r"^Transversus thoracis", "pahljača", (0.0, 0.0, 0.7)),
     (r"^Genioglossus", "pahljača", (0.5, 0.0, 1.0)),
     (r"^Diaphragm", "kupola", 0),
     (r"^Orbicularis oris|orbicularis oculi|anal sphincter", "obroč", 0),
@@ -126,7 +125,6 @@ def misica(ime):
     G = sp.csr_matrix((d, (e[:, 0], e[:, 1])), (nv, nv)); G = G.maximum(G.T)
     _, kos = connected_components(G, directed=False)
     sredisce = np.average(P[F].mean(1), axis=0, weights=A)
-    _, _, W = np.linalg.svd((P - P.mean(0)) / 0.1, full_matrices=False)
     izhod = np.zeros((nv, 2)); poli = "kiti"
     dana = dana_smer(ime, P, F, g, A, kita)
     if dana is not None:
@@ -153,8 +151,8 @@ def misica(ime):
                 A0 = iv[np.isin(kosk, ozn[blizuA])]; B0 = iv[np.isin(kosk, ozn[~blizuA])]
             else:
                 B0 = iv[kosk == ozn[0]] if len(ozn) else None
-        if B0 is None:                       # brez kit: konca po glavni osi
-            t = p @ W[0]; q = np.quantile(t, [0.04, 0.96]); A0, B0 = np.where(t <= q[0])[0], np.where(t >= q[1])[0]; poli = "os"
+        if B0 is None:                       # brez kit: konca po glavni osi tega dela (snopa, glave)
+            t = p @ np.linalg.svd(p - p.mean(0), full_matrices=False)[2][0]; q = np.quantile(t, [0.04, 0.96]); A0, B0 = np.where(t <= q[0])[0], np.where(t >= q[1])[0]; poli = "os"
         elif A0 is None:                     # ena kita: drugi konec je najbolj oddaljen po površini
             r = dijkstra(Gk, directed=False, indices=B0, min_only=True); r[~np.isfinite(r)] = 0
             A0 = np.where(r >= 0.9 * r.max())[0]; poli = "ena"

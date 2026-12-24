@@ -128,6 +128,7 @@ export function tkivo(row) {
   else if (row.sistem === "okostje" || /^Bone/.test(mat) || !mat) [razred, barva] = TOCNO.Bone;
   else if (row.sistem === "misice") [razred, barva] = ["misica", "#a8362f"];
   // Podatek o tkivu v barvi oglišč imata samo plasti mišic in kosti (drugo_tkivo.mjs); drugod je tam siva okluzija.
+  if (razred === "misica" && row.sistem === "zivcevje") [razred, barva] = TOCNO.Ligament; // vlakna, ki nosijo lečo
   if (razred === "misica" && row.sistem !== "misice") razred = "srcnica";
   if (razred === "kost" && row.sistem === "zivcevje") [razred, barva] = TOCNO.Nerve; // podjezični živec ima v viru material kosti
   if (row.sistem === "organi") {
@@ -173,8 +174,8 @@ export function ustvariMaterial(razred, kakovost, skupno) {
   });
   m.userData.razred = razred;
   m.userData.osnovaProsojnost = r.prosojno ?? 1;
-  if (r.robna) {
-    m.side = THREE.DoubleSide; // tanka opna: vidni obe steni, smer normal (zrcaljeni izvoz) ni pomembna
+  if (r.robna || razred === "koza") {
+    m.side = THREE.DoubleSide; // tanka opna in odprte ploskve kože (uhelj): vidni obe steni, smer normal ni pomembna
     m.userData.dvostransko = true;
   }
   if (r.prosojno) {

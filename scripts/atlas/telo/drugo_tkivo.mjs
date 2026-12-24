@@ -27,7 +27,14 @@ const SIV = /^Suture/;
 // plošča. V viru ta del nima svojega materiala, zato je meja podana: rob preme trebušne mišice (m od sredine, po višini).
 const APONEVROZA = /^(External abdominal oblique|Internal abdominal oblique|Transversus abdominis)/;
 const gladko = (a, b, x) => ((x = Math.max(0, Math.min(1, (x - a) / (b - a)))), x * x * (3 - 2 * x));
-const aponevroza = (w, rob) => (w[2] > rob.z ? 1 - gladko(rob.x - 0.006, rob.x + 0.012, Math.abs(w[0]) - Math.max(0, rob.y - w[1]) * 0.9) : 0);
+// spodaj sega čez ves bok samo pri zunanji poševni; notranja poševna in prečna sta tam mesnati
+const aponevroza = (id, w, rob) => (w[2] > rob.z ? 1 - gladko(rob.x - 0.006, rob.x + 0.012, Math.abs(w[0]) - (id[0] === "E" ? Math.max(0, rob.y - w[1]) * 0.9 : 0)) : 0);
+// Še dva popravka po anatomiji: široka hrbtna mišica izrašča iz ledvene ovojnice (bel trikotnik od prsnih vretenc do
+// medenice; v viru le ozek pas), krojaška mišica pa ima zgoraj samo kratko kito (v viru 15 cm).
+const POPRAVKI = [
+  [/^Latissimus dorsi/, (w, d) => (w[1] < 1.26 ? Math.max(d, 1 - gladko(-0.008, 0.012, Math.abs(w[0]) - 0.012 - Math.max(0, 1.24 - w[1]) * 0.29)) : d)],
+  [/^Sartorius/, (w, d) => (w[1] > 0.6 ? d * gladko(0.905, 0.935, w[1]) : d)],
+];
 // Vir je imenoval zgornji del trapezaste mišice »ascending« in spodnjega »descending«; pravilno (TA2) je obratno.
 const IMENA = {
   "Ascending part of trapezius muscle": "Descending part of trapezius muscle",
@@ -177,7 +184,8 @@ async function datoteka(rel, izvid, T, UV, opis, sirine) {
       if (!r) continue;
       if (r.d > najvecji) najvecji = r.d;
       if (mm !== mr) r.drugo = mm.delez(w)?.drugo ?? r.drugo;
-      if (APONEVROZA.test(id)) r.drugo = Math.max(r.drugo, aponevroza(w, robPreme));
+      if (APONEVROZA.test(id)) r.drugo = Math.max(r.drugo, aponevroza(id, w, robPreme));
+      for (const [re, f] of POPRAVKI) if (re.test(id)) r.drugo = f(w, r.drugo);
       s1 += r.drugo;
       s2 += r.siv;
       if (UV) {
