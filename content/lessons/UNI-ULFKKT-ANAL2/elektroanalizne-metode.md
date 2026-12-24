@@ -13,9 +13,9 @@ Pri spektrometriji je koncentracijo izdala svetloba, tu jo izda napetost. **Elek
 
 ## Razlaga
 
-**1. En primer do konca: nitrat v podtalnici.** Nitratno elektrodo in referenčno elektrodo potopimo po vrsti v tri standarde in zapišemo napetost pri $25\,^\circ\mathrm{C}$:
+**1. En primer do konca: nitrat v podtalnici.** Nitratno elektrodo in referenčno elektrodo potopimo po vrsti v tri standarde in zapišemo koncentracijo $\mathrm{NO_3^-}$ in napetost pri $25\,^\circ\mathrm{C}$:
 
-| $c(\mathrm{NO_3^-})$ [mol/L] | $\log c$ | $E$ [mV] |
+| $c$ [mol/L] | $\log c$ | $E$ [mV] |
 |---|---|---|
 | $1{,}0 \cdot 10^{-4}$ | $-4$ | $256{,}8$ |
 | $1{,}0 \cdot 10^{-3}$ | $-3$ | $197{,}6$ |
@@ -89,12 +89,15 @@ $$E = K + \frac{0{,}05916\,\mathrm{V}}{z}\log a$$
 
 Naboj $z$ vključuje predznak: za $\mathrm{NO_3^-}$ in $\mathrm{F^-}$ je $z = -1$ in napetost z aktivnostjo pada, za $\mathrm{Ca^{2+}}$ je korak na dekado le $+29{,}6\,\mathrm{mV}$. Za živčno celico pri $37\,^\circ\mathrm{C}$ ista formula da $61{,}5\,\mathrm{mV}\cdot\log(5/140) = -89\,\mathrm{mV}$: vprašanje iz uvoda je rešeno.
 
-| ion | membrana | uporaba |
-|---|---|---|
-| $\mathrm{H^+}$ | tanko steklo | pH |
-| $\mathrm{F^-}$ | kristal $\mathrm{LaF_3}$ | pitna voda, zobna pasta |
-| $\mathrm{K^+}$ | polimer z valinomicinom | kri, urin |
-| $\mathrm{NO_3^-}$, $\mathrm{Ca^{2+}}$ | polimer z ionskim izmenjevalcem ali nosilcem | voda, tla, živila |
+| ion | membrana |
+|---|---|
+| $\mathrm{H^+}$ | tanko steklo |
+| $\mathrm{F^-}$ | kristal $\mathrm{LaF_3}$ |
+| $\mathrm{K^+}$ | PVC z valinomicinom |
+| $\mathrm{Ca^{2+}}$ | PVC z nosilcem |
+| $\mathrm{NO_3^-}$ | PVC z izmenjevalcem |
+
+S fluoridno elektrodo pregledujejo pitno vodo in zobne paste, s kalijevo kri, z nitratno vodo, tla in zelenjavo.
 
 **Steklena elektroda** je ISE za $\mathrm{H^+}$. Ker je $\text{pH} = -\log a(\mathrm{H^+})$, je $E = K - 0{,}05916\,\mathrm{V}\cdot\text{pH}$. Umerimo jo z vsaj dvema pufroma, ki oklepata pH vzorca.
 
@@ -114,14 +117,11 @@ V kislem nastaja $\mathrm{HF}$, ki ga elektroda ne zazna, zato je rezultat preni
 
 **8. Kje je potenciometrija med drugimi metodami.**
 
-| metoda | merimo | primer |
-|---|---|---|
-| potenciometrija | napetost pri $I \approx 0$ | pH, ISE, titracije |
-| kulometrija | naboj $Q$; $n = Q/(zF)$ | voda po Karlu Fischerju |
-| voltametrija | tok v odvisnosti od napetosti | kovine v sledovih, glukoza |
-| konduktometrija | prevodnost | čistost vode |
-
-V vrstici za kulometrijo je $z$ število izmenjanih elektronov. **Potenciometrična titracija** uporabi elektrodo le za iskanje skoka napetosti. Točna vrednost $K$ tam ni pomembna, zato je natančnejša od neposredne meritve.
+- **Potenciometrija** meri napetost pri $I \approx 0$ (pH, ISE, titracije).
+- **Kulometrija** meri naboj $Q$. Množina snovi je $Q/(zF)$, kjer je $z$ tu število izmenjanih elektronov (sledovi vode po Karlu Fischerju).
+- **Voltametrija** meri tok v odvisnosti od napetosti (kovine v sledovih).
+- **Konduktometrija** meri prevodnost raztopine (čistost vode).
+**Potenciometrična titracija** uporabi elektrodo le za iskanje skoka napetosti. Točna vrednost $K$ tam ni pomembna, zato je natančnejša od neposredne meritve.
 
 ## Rešeni primeri
 

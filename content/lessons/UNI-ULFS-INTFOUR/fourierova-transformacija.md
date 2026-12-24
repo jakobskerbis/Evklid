@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -9,7 +9,7 @@ Uganka iz merilnice. Šibka stalna napetost senzorja je prekrita z brumom omrež
 
 Preden bereš naprej, izberi: (A) tudi izgine; (B) ostane, a je manjši; (C) ostane in je povrhu **obrnjen**, tako da so vrhovi tam, kjer so bile doline.
 
-Pravilen je (C), in noben pogled na sam časovni potek ti tega ne pove zlahka. V jeziku frekvenc pa je odgovor ena vrstica. Isti jezik uporabljajo telekomunikacije, ko določajo, koliko frekvenčnega pasu porabi bit, astronomi pri širini spektralnih črt in strojniki, ko z udarcem kladiva preizkušajo konstrukcijo. Orodje se imenuje **Fourierova transformacija**. Fourierovo vrsto za periodične signale že poznaš; zdaj isto zamisel razširimo na signale, ki se ne ponavljajo.
+Pravilen je (C), a iz samega časovnega poteka to težko uganeš. V jeziku frekvenc je odgovor ena vrstica. Isti jezik uporabljajo telekomunikacije, ko določajo, koliko frekvenčnega pasu porabi bit, astronomi pri širini spektralnih črt in strojniki, ko z udarcem kladiva preizkušajo konstrukcijo. Orodje se imenuje **Fourierova transformacija**. Fourierovo vrsto za periodične signale že poznaš; zdaj isto zamisel razširimo na signale, ki se ne ponavljajo.
 
 ## Razlaga
 
@@ -26,7 +26,7 @@ Račun je kratek: primitivna funkcija je $\frac{\sin\omega\tau}{\omega}$, razlik
 | $30\,\mathrm{ms}$ | $\frac{3\pi}{2}$ | $-0{,}212$ |
 | $40\,\mathrm{ms}$ | $2\pi$ | $0$ |
 
-Dve stvari sta vredni pozornosti. Frekvenca se ni spremenila; nihanje se je le pomnožilo s številom. To število je odvisno samo od okna in frekvence, ne od časa. Pri $30\,\mathrm{ms}$ je negativno, zato je ostanek obrnjen: okno zajame en cel nihaj, ki se izniči, in še pol nihaja, ki prevlada z nasprotne strani.
+Dve stvari sta vredni pozornosti. Frekvenca se ni spremenila; nihanje se je le pomnožilo s številom. To število je odvisno samo od okna in frekvence, ne od časa. Pri $30\,\mathrm{ms}$ je negativno, zato je ostanek obrnjen. Postavi sredino okna na vrh bruma: okno poleg vrha zajame še obe sosednji dolini. Ena se z vrhom izniči, druga ostane, zato je povprečje negativno.
 
 Preveri na skici. Okno najprej premikaj po času in opazuj, kako se barvni ploščini izničujeta. Nato poišči dolžino med $20$ in $40\,\mathrm{ms}$, pri kateri je obrnjeni ostanek največji.
 
@@ -377,7 +377,7 @@ Pri računalniški obdelavi signalov je vsota točk namesto integrala pravilo; u
 - **Merilna elektronika.** Digitalni voltmetri integrirajo čez cele periode omrežja, da se brum izniči. V omrežjih s $60\,\mathrm{Hz}$ je primerno okno $16{,}7\,\mathrm{ms}$, okno $100\,\mathrm{ms}$ pa ustreza obema.
 - **Strojništvo.** Razmerje med spektrom odziva in spektrom udarca kladiva je frekvenčni odziv konstrukcije. Njegovi vrhovi pokažejo lastne frekvence, še preden stroj steče.
 - **Astronomija in optika.** Slika teleskopa je konvolucija prave slike z razmazanostjo naprave. Z deljenjem spektrov jo delno izostrijo, a tam, kjer je spekter naprave skoraj nič, s tem ojačajo šum.
-- **Računalništvo.** Hitra Fourierova transformacija izračuna spekter $n$ točk z reda $n\log n$ operacijami namesto $n^2$. Zato dolge konvolucije računajo kot produkt spektrov.
+- **Računalništvo.** Hitra Fourierova transformacija za spekter $n$ točk potrebuje približno $n\log n$ operacij namesto $n^2$. Zato dolge konvolucije računajo kot produkt spektrov.
 
 ## Drugače: Bolj natančno
 
@@ -443,10 +443,10 @@ napis: 0,35; 0,45 | B | levo
 ? Dolga izolirana palica se ohlaja po toplotni enačbi. V določenem času se je spekter temperature $\hat w$ pri $\omega = 1\,\mathrm{mm^{-1}}$ zmanjšal na $80\,\%$ začetne vrednosti. Na koliko odstotkov začetne vrednosti se je v istem času zmanjšal pri $\omega = 2\,\mathrm{mm^{-1}}$? Zaokroži na cel odstotek.
 = 41 % | 0,5
 ~ 64 | Eksponent si le podvojil. V $e^{-D\omega^2t}$ nastopa $\omega^2$, zato se početveri.
-~ 80 | Delež je odvisen od frekvence: večji $\omega$ pojema hitreje.
+~ 80 | Delež je odvisen od frekvence: pri večjem $\omega$ spekter pojema hitreje.
 ~ 20 | Početveril si izgubo $20\,\%$. Početveri se eksponent, zato delež potenciraš.
 ~ 40 | Razpolovil si delež. Zveza med deležem in $\omega$ ni obratno sorazmerje, ampak $e^{-D\omega^2t}$.
-> Pri dvakrat večjem $\omega$ je eksponent $-D\omega^2t$ štirikrat večji, zato je delež $0{,}8^4 = 0{,}41$. Ostre podrobnosti izginejo prve.
+> Pri dvakrat večjem $\omega$ je eksponent $-D\omega^2t$ štirikrat večji, zato je delež $0{,}8^4 \approx 0{,}41$. Ostre podrobnosti izginejo prve.
 
 
 :::simboli

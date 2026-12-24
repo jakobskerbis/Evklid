@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -64,9 +64,9 @@ Vsaka desetkratna sprememba $Q$ premakne $\Delta G$ za $5{,}7\,\mathrm{kJ/mol}$ 
 Encim na tej sliki ne spremeni ničesar. Zniža aktivacijsko energijo v obe smeri, zato se ravnotežje vzpostavi prej, a pri istem $K'$.
 
 :::premisli
-Reakcija ima $\Delta G^{\circ\prime} = +5\,\mathrm{kJ/mol}$, v celici pa vseeno teče naprej. Kako je to mogoče, če nihče ne dovaja energije?
+Reakcija ima $\Delta G^{\circ\prime} = +5\,\mathrm{kJ/mol}$. Ali pri $37\,^\circ\mathrm{C}$ steče naprej, če je produkta desetkrat manj kot substrata? In kdo v celici poskrbi, da produkta ostane tako malo?
 ---
-Naslednji encim v poti produkt sproti porablja, zato je $Q$ majhen in $RT\ln Q$ dovolj negativen. Pri $37\,^\circ\mathrm{C}$ zadošča že, da je produkta desetkrat manj kot substrata: $5 - 5{,}9 < 0$. Smer določa $\Delta G$, ne $\Delta G^{\circ\prime}$.
+Da, ker je $5 - 5{,}9 < 0$. Naslednji encim v poti produkt sproti porablja, zato je $Q$ majhen in $RT\ln Q$ dovolj negativen. Smer določa $\Delta G$, ne $\Delta G^{\circ\prime}$.
 :::
 
 **3. ATP.** **Adenozin-5'-trifosfat** (ATP) je zgrajen iz adenina, riboze in treh fosfatnih skupin. Med njimi sta dve fosfoanhidridni vezi. Pri hidrolizi se odcepi končna skupina:
@@ -264,7 +264,9 @@ $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime} = -RT\ln K'$, $\quad E = E
    $$-0{,}19 - 0{,}01284 \cdot \ln 10 \approx -0{,}22\,\mathrm{V}.$$
 8. Odgovor: $\Delta G^{\circ\prime} \approx -25\,\mathrm{kJ/mol}$, $K' \approx 2{,}5 \cdot 10^{4}$. Razmerje $\mathrm{NAD^+/NADH}$ pade s približno $2500$ na $500$, potencial z $-0{,}22$ na $-0{,}24\,\mathrm{V}$. Citosol je po teku petkrat bolj reduciran, ker NADH nastaja hitreje, kot ga mitohondriji oksidirajo.
 
-Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je uporabnejša *sprememba* razmerja. Oboje velja pri nespremenjenem pH: reakcija porablja $\mathrm{H^+}$, zato bi bil v zakisani mišici pri pH $6{,}4$ $K'$ štirikrat večji in razmerje $\mathrm{NAD^+/NADH}$ prav tolikokrat višje. Veterinarka mora torej izmeriti tudi pH.
+Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je uporabnejša *sprememba* razmerja.
+
+Oboje velja, če se pH ne spremeni. Reakcija porablja $\mathrm{H^+}$, zato je $K'$ sorazmerna s koncentracijo $\mathrm{H^+}$. V zakisani mišici s pH $6{,}4$ je ta $10^{0{,}6} \approx 4$-krat večja kot pri pH $7$. Pri istem razmerju laktat/piruvat je zato tudi $\mathrm{NAD^+/NADH}$ štirikrat višje: po teku okoli $2000$ namesto $500$. Veterinarka mora torej izmeriti tudi pH.
 
 ### Primer 4: zdaj ti (mišica v magnetu)
 
@@ -510,6 +512,8 @@ vrednost: 0.05*0.05/(845*0.95) | 3.1*10^-6
 vrednost: -2*96.485*0.13 | -25.1
 vrednost: -0.32+2.478/(2*96.485)*ln(2500) | -0.22
 vrednost: -0.32+2.478/(2*96.485)*ln(500) | -0.24
+vrednost: 10^(7-6.4) | 3.98
+vrednost: 500*4 | 2000
 vrednost: exp(12.6/2.478) | 161.5
 vrednost: 9*8.2/(33*162) | 0.014
 vrednost: 25*8.2/(17*162) | 0.074

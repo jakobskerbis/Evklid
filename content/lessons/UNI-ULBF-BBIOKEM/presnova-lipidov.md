@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -115,7 +115,7 @@ Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane 
 Nastanek (**ketogeneza**, jetrni matriks):
 
 1. dva acetil-CoA → acetoacetil-CoA (tiolaza);
-2. + acetil-CoA → HMG-CoA (**HMG-CoA-sintaza**, uravnavani korak);
+2. + acetil-CoA → 3-hidroksi-3-metilglutaril-CoA, krajše HMG-CoA (**HMG-CoA-sintaza**, uravnavani korak);
 3. HMG-CoA → acetoacetat + acetil-CoA (HMG-CoA-liaza);
 4. acetoacetat + NADH ⇌ 3-hidroksibutirat + $\mathrm{NAD^+}$.
 
@@ -162,14 +162,18 @@ Mišica za rezervo skoraj ne sintetizira maščobnih kislin, a vseeno vsebuje ob
 Kot signal. Po obroku malonil-CoA v mišici zavre CPT1, zato mišica pokuri glukozo in maščobo prihrani. Med naporom AMP-aktivirana kinaza ACC ugasne, malonil-CoA pade in maščobne kisline spet vstopajo v mitohondrij.
 :::
 
-**10. Holesterol iz istega gradnika.** Acetil-CoA v citosolu ni le snov za maščobne kisline. Jetra iz njega gradijo tudi **holesterol**, sestavino živalskih membran ter izhodno snov za žolčne kisline, steroidne hormone in vitamin D.
+**10. Holesterol iz istega gradnika.** Acetil-CoA v citosolu ni le snov za maščobne kisline. Jetra iz njega gradijo tudi **holesterol**, sestavino živalskih membran ter izhodno snov za žolčne kisline in steroidne hormone. Vitamin D nastane v koži iz njegovega neposrednega predhodnika.
 
 1. Trije acetil-CoA → HMG-CoA, po enakih reakcijah kot pri ketogenezi, le da v citosolu.
 2. HMG-CoA + $2$ NADPH → mevalonat (6 C). Encim **HMG-CoA-reduktaza** določa hitrost cele poti.
 3. Mevalonat ob porabi treh ATP izgubi $\mathrm{CO_2}$; nastane izopentenil-pirofosfat (5 C).
 4. Šest takih enot se poveže v skvalen (30 C), ta se zapre v obroče in po odcepu treh ogljikov nastane holesterol (27 C).
 
-Reduktazo zavrejo holesterol (manj encima), glukagon in AMP-aktivirana kinaza, inzulin pa jo spodbudi. Zdravila **statini** zasedejo njeno aktivno mesto. Jetra zato naredijo več receptorjev za LDL in holesterol poberejo iz krvi. Holesterola ne znamo razgraditi do $\mathrm{CO_2}$, zato ga ne štejemo med goriva; izloča se z žolčem.
+Reduktazo uravnavajo podobni signali kot ACC. Glukagon in AMP-aktivirana kinaza jo zavreta s fosforilacijo, inzulin jo spodbudi. Kadar je v celici dovolj holesterola, nastaja manj encima, obstoječi pa se hitreje razgradi.
+
+Zdravila **statini** zasedejo aktivno mesto reduktaze. V jetrnih celicah zato holesterola primanjkuje. Odzovejo se z več receptorji za LDL, delce, ki holesterol prenašajo po krvi, in ga tako poberejo iz krvi.
+
+Holesterola ne znamo razgraditi do $\mathrm{CO_2}$, zato ga ne štejemo med goriva. Izloča se z žolčem, delno predelan v žolčne kisline.
 
 *Preizkus:* koliko acetil-CoA porabi en holesterol? (Šest enot po tri, torej $18$.)
 

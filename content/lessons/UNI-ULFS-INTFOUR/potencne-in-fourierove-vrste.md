@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -148,7 +148,7 @@ Delne vsote Fourierove vrste so zvezne funkcije. Kaj iz izreka v 3. koraku takoj
 Limita je nezvezna, zato konvergenca **ne more** biti enakomerna. Če bi bila, bi bila vsota zveznih funkcij zvezna. V bližini preklopa zato pri vsaki delni vsoti ostane napaka, ki je ne odpraviš z dodajanjem členov.
 :::
 
-**10. Odgovor na izpitno nalogo.** Perioda je $T = 2\,\mathrm{ms}$, $\omega_0 = 1000\pi\,\mathrm{s^{-1}}$, napetost je $u = U = 24\,\mathrm{V}$ na prvi polovici periode in $0$ na drugi. Vsi $a_n$ z $n \ge 1$ so $0$, za sinuse pa velja
+**10. Odgovor na izpitno nalogo.** Perioda je $T = 2\,\mathrm{ms}$, $\omega_0 = 1000\pi\,\mathrm{s^{-1}}$, napetost je $u = U = 24\,\mathrm{V}$ na prvi polovici periode in $0$ na drugi. Odstopanje od povprečja, $u - 12$, je liha funkcija ($12$ po preklopu navzgor, $-12$ pred njim), zato so vsi $a_n$ z $n \ge 1$ enaki $0$. Za sinuse velja
 
 $$b_n = \frac{2U}{T}\int_0^{T/2}\sin n\omega_0 t\,dt = \frac{U}{n\pi}\left(1 - (-1)^n\right).$$
 
@@ -171,7 +171,7 @@ podnapis: Delna vsota s številom lihih harmonikov N = {N}
 
 Premikaj drsnik in glej dve mesti hkrati: sredino ravnega dela, kjer se valovanje umirja, in vrh tik ob preklopu, ki se zoži, a ne zniža pod $26\,\mathrm{V}$.
 
-V naslednji skici ločiš obe vrsti konvergence. Najprej izberi točko in povečuj število harmonikov, dokler napaka v njej ne pade v pas. Nato točko približaj preklopu in poglej, koliko harmonikov zdaj potrebuješ. Nazadnje preklopi na dvig odmikača, zvezno funkcijo z ogliščem iz Primera 3.
+V naslednji skici ločiš obe vrsti konvergence. Najprej izberi točko in povečuj število harmonikov, dokler napaka v njej ne pade v pas. Nato točko približaj preklopu in poglej, koliko harmonikov zdaj potrebuješ. Nazadnje preklopi na dvig odmikača (dela stroja, ki odpira ventil; Primer 3). Ta funkcija je zvezna in ima oglišče. Poišči $N$, pri katerem je v pasu cel graf.
 
 :::skica enakomernost/pas
 opis: Interaktivna skica. Okoli napetosti stikala 24 V in 0 V je pas s polovično širino 1 V, vanj rišemo delno vsoto s tremi lihimi harmoniki. V izbrani točki 0,2 ms je napaka 1,8 V in z več harmoniki pade v pas, največja napaka blizu preklopa pa ostane 12 V. Pri zveznem dvigu odmikača od 15 harmonikov naprej v pasu 0,25 mm leži cel graf. Učenec spreminja število harmonikov, točko in funkcijo.
@@ -237,11 +237,11 @@ $a_n = \frac2T\int_0^T \vartheta\cos n\omega_0 t\,dt$; $b_n = \frac2T\int_0^T \v
 5. Sledi $b_n = -\frac23 \cdot \left(-\frac{18}{n\pi}\right) = \frac{12}{n\pi}$.
 6. Vrsta: $\vartheta(t) = 56 + \frac{12}{\pi}\sum_{n=1}^\infty \frac{1}{n}\sin\frac{n\pi t}{3}$. Prvi harmonik ima amplitudo $\frac{12}{\pi} = 3{,}82\,\mathrm{°C}$.
 7. Ob $t = 0$ temperatura skoči s $50$ na $62\,\mathrm{°C}$. Vsota vrste je $\frac{50 + 62}{2} = 56\,\mathrm{°C}$.
-8. Odgovor: vrsta ima samo sinuse z amplitudami $\frac{12}{n\pi}\,\mathrm{°C}$; ob dogrevanju da $56\,\mathrm{°C}$, česar termometer tam ne pokaže kot ustaljeno vrednost. Koeficienti padajo kot $\frac1n$, kot se za skok spodobi.
+8. Odgovor: vrsta ima samo sinuse z amplitudami $\frac{12}{n\pi}\,\mathrm{°C}$; ob dogrevanju da $56\,\mathrm{°C}$, čeprav gre temperatura skozi to vrednost le za hip. Koeficienti padajo kot $\frac1n$, kot se za skok spodobi.
 
 ### Primer 3 (težji): dvig odmikača
 
-Odmikač je vreteno z oblikovanim robom, ki med vrtenjem dviga ventil. Pri zasuku $\varphi$ je dvig $h(\varphi) = 9\left(\frac{\varphi}{\pi}\right)^2$ v milimetrih za $-\pi \le \varphi \le \pi$, naprej se periodično ponavlja. (a) Razvij $h$ v Fourierovo vrsto. (b) Dokaži, da konvergira enakomerno. (c) Koliko harmonikov zagotovo zadošča, da je napaka povsod največ $0{,}01\,\mathrm{mm}$? (d) Iz vrste izračunaj $\sum_{n=1}^\infty \frac{1}{n^2}$.
+Odmikač je plošča z oblikovanim robom na vrteči se gredi; rob med vrtenjem dviga ventil. Pri zasuku $\varphi$ je dvig $h(\varphi) = 9\left(\frac{\varphi}{\pi}\right)^2$ v milimetrih za $-\pi \le \varphi \le \pi$, naprej se periodično ponavlja. (a) Razvij $h$ v Fourierovo vrsto. (b) Dokaži, da konvergira enakomerno. (c) Koliko harmonikov zagotovo zadošča, da je napaka povsod največ $0{,}01\,\mathrm{mm}$? (d) Iz vrste izračunaj $\sum_{n=1}^\infty \frac{1}{n^2}$.
 
 **Podatki:** $h(\varphi) = 9\left(\frac{\varphi}{\pi}\right)^2\,\mathrm{mm}$ na $[-\pi, \pi]$, perioda $2\pi$, dopustna napaka $0{,}01\,\mathrm{mm}$
 **Iščemo:** Fourierovo vrsto, dokaz enakomernosti, število harmonikov $N$ in vsoto $\sum\frac{1}{n^2}$
@@ -257,10 +257,10 @@ $a_n = \frac{2}{\pi}\int_0^\pi h\cos n\varphi\,d\varphi$ (soda funkcija); $|u_n|
 3. $a_n = \frac{2}{\pi} \cdot \frac{9}{\pi^2} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{36(-1)^n}{\pi^2n^2}$.
 4. (a) Dvig je $h = 3 + \frac{36}{\pi^2}\sum \frac{(-1)^n}{n^2}\cos n\varphi$, kjer seštevamo od $n = 1$; prvi harmonik ima amplitudo $\frac{36}{\pi^2} = 3{,}65\,\mathrm{mm}$.
 5. (b) Velja $\left|\frac{36(-1)^n}{\pi^2n^2}\cos n\varphi\right| \le \frac{36}{\pi^2n^2} = M_n$ in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
-6. (c) Ostanek po $N$ členih je največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
+6. (c) Ker je $\frac{1}{n^2} < \frac{1}{n-1} - \frac1n$, se pri seštevanju od $N + 1$ naprej sosednji členi pokrajšajo in ostane $\sum_{n > N}\frac{1}{n^2} < \frac1N$. Ostanek po $N$ členih je največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
 7. (d) V točki $\varphi = \pi$ je $\cos n\pi = (-1)^n$, predznaka se pokrajšata: $9 = 3 + \frac{36}{\pi^2}\sum\frac{1}{n^2}$.
 8. Od tod $\sum_{n=1}^\infty\frac{1}{n^2} = \frac{6\pi^2}{36} = \frac{\pi^2}{6}$.
-9. Odgovor: vrsta iz 4. koraka konvergira enakomerno, $365$ harmonikov zagotovi natančnost $0{,}01\,\mathrm{mm}$ pri vsakem zasuku, vsota obratnih kvadratov je $\frac{\pi^2}{6}$. Počasno padanje $\frac{1}{n^2}$ izda oglišče dviga pri $\varphi = \pi$, kjer bi se ventil v stroju sunkovito obrnil.
+9. Odgovor: vrsta iz 4. koraka konvergira enakomerno, $365$ harmonikov zagotovi natančnost $0{,}01\,\mathrm{mm}$ pri vsakem zasuku, vsota obratnih kvadratov je $\frac{\pi^2}{6}$. Počasno padanje $\frac{1}{n^2}$ izda oglišče dviga pri $\varphi = \pi$, kjer bi ventil v stroju sunkovito spremenil smer gibanja.
 
 ### Primer 4 – zdaj ti: ubrana struna
 

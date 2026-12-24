@@ -17,9 +17,11 @@ Isto se dogaja v celici. Stranska veriga lizina je amin in nosi pozitivni naboj,
 
 | spojina | $M$ [g/mol] | $T_\text{v}$ [°C] |
 |---|---|---|
-| propan, $\mathrm{CH_3CH_2CH_3}$ | $44$ | $-42$ |
-| dimetileter, $\mathrm{CH_3OCH_3}$ | $46$ | $-24$ |
-| etanol, $\mathrm{CH_3CH_2OH}$ | $46$ | $78$ |
+| propan | $44$ | $-42$ |
+| dimetileter | $46$ | $-24$ |
+| etanol | $46$ | $78$ |
+
+Dimetileter ($\mathrm{CH_3OCH_3}$) in etanol ($\mathrm{CH_3CH_2OH}$) imata celo isto molekulsko formulo.
 
 Polarna vez $\mathrm{C{-}O}$ dvigne vrelišče le za $18\,^\circ\mathrm{C}$, vodik na kisiku pa za nadaljnjih $102\,^\circ\mathrm{C}$. Vzorec ima ime: **vodikova vez**. Alkohol jo daje in sprejema, eter jo lahko samo sprejme. Zato se oba s kratko verigo dobro topita v vodi, visoko vrelišče pa ima le alkohol.
 
@@ -44,13 +46,15 @@ Pri alkoholu primarni, sekundarni ali terciarni pove, koliko ogljikov je vezanih
 
 **4. Reakcije alkoholov.** $\mathrm{OH^-}$ je slaba izstopajoča skupina. Najprej jo moramo spremeniti v boljšo: s protonacijo izstopi kot voda, s $\mathrm{SOCl_2}$ ali $\mathrm{PBr_3}$ kot del anorganskega estra.
 
-| reagent | produkt | opomba |
-|---|---|---|
-| $\mathrm{HBr}$ | $\mathrm{RBr}$ | terc. $\mathrm{S_N1}$, prim. $\mathrm{S_N2}$ |
-| $\mathrm{H_2SO_4}$, segrevanje | alken | pretežno bolj substituiran |
-| PCC | aldehid ali keton | aldehid ostane |
-| $\mathrm{H_2CrO_4}$ | kislina ali keton | prim. do kisline |
-| $\mathrm{R'COOH}$, $\mathrm{H^+}$ | ester | ravnotežje |
+| reagent | produkt |
+|---|---|
+| $\mathrm{HBr}$ | $\mathrm{RBr}$ |
+| $\mathrm{H_2SO_4}$, vroče | alken |
+| PCC | aldehid, keton |
+| $\mathrm{H_2CrO_4}$ | kislina, keton |
+| $\mathrm{R'COOH}$, $\mathrm{H^+}$ | ester |
+
+Zamenjava s $\mathrm{HBr}$ poteče pri terciarnem alkoholu po $\mathrm{S_N1}$, pri primarnem po $\mathrm{S_N2}$. Pri dehidrataciji nastane pretežno bolj substituirani alken (Zajcev). PCC primarni alkohol ustavi pri aldehidu, $\mathrm{H_2CrO_4}$ v vodi pa ga oksidira do karboksilne kisline. Sekundarni da z obema keton.
 
 Terciarni alkohol se v teh pogojih ne oksidira, ker ogljik z $\mathrm{OH}$ nima vodika, ki bi se odcepil. V jetrih enako pot (etanol → etanal → etanojska kislina) opravita encima dehidrogenazi z $\mathrm{NAD^+}$.
 
@@ -78,12 +82,12 @@ Etri so slabo reaktivni, zato so dobra topila. Cepita jih koncentrirana $\mathrm
 
 **6. Bazičnost aminov.** Jakost baze $\mathrm{B}$ podamo s $\text{p}K_\text{a}$ njene konjugirane kisline $\mathrm{BH^+}$. Preden prebereš pravilo, poišči vzorec:
 
-| spojina | $\text{p}K_\text{a}(\mathrm{BH^+})$ | prosti par na N |
-|---|---|---|
-| metilamin | $10{,}6$ | na dušiku |
-| amoniak | $9{,}2$ | na dušiku |
-| anilin | $4{,}6$ | delno v obroču |
-| acetamid | okoli $0$ | v konjugaciji s $\mathrm{C{=}O}$ |
+| spojina | $\text{p}K_\text{a}(\mathrm{BH^+})$ |
+|---|---|
+| metilamin, $\mathrm{CH_3NH_2}$ | $10{,}6$ |
+| amoniak, $\mathrm{NH_3}$ | $9{,}2$ |
+| anilin, $\mathrm{C_6H_5NH_2}$ | $4{,}6$ |
+| acetamid, $\mathrm{CH_3CONH_2}$ | okoli $0$ |
 
 **Pravilo.** Bolj ko je prosti elektronski par na voljo, močnejša je baza. Alkilna skupina odriva elektrone in stabilizira kation, zato je metilamin močnejši od amoniaka. Pri anilinu bi protonacija ukinila delokalizacijo para v obroč, zato je anilin milijonkrat šibkejša baza od metilamina. V amidu je par vezan v konjugacijo s karbonilno skupino; amid v vodi ni baza in se v močni kislini protonira na kisiku.
 

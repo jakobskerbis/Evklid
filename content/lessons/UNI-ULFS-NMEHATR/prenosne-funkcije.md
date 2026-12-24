@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -12,7 +12,7 @@ Pakirna linija potrebuje nov pogon traku. Trak se po vsakem paketu ustavi in zno
 
 Sošolec odloči v nekaj sekundah: »Pogon A ima dvakrat večje ojačenje, torej bo dvakrat hitreje na pravi hitrosti. Pa še cenejši je.«
 
-Prvi stavek je napačen, čeprav zveni prepričljivo. Ojačenje pove, *kje* se hitrost ustali, ne pa, *kdaj*. Drugi podatek se skriva v **prenosni funkciji** pogona. Iz nje prebereš, kako hitro se sistem odzove, ali pri tem zaniha in ali se sploh umiri. Na koncu boš z njo izračunal celo, v koliko dneh se dražji pogon odplača. Isti zapis velja za bojler, električni filter, robotski sklep in anteno.
+Prvi stavek je napačen, čeprav zveni prepričljivo. Ojačenje pove, *kje* se hitrost ustali, ne pa, *kdaj*. Drugi podatek se skriva v **prenosni funkciji** pogona. Iz nje prebereš, kako hitro se sistem odzove, ali pri tem zaniha in ali se sploh umiri. V Primeru 2 boš z njo izračunal celo, v koliko dneh se dražji pogon odplača. Isti zapis velja za bojler, električni filter, robotski sklep in anteno.
 
 ## Razlaga
 
@@ -24,7 +24,7 @@ $$y = K u$$
 
 Tak opis je **statičen**: izhod je v vsakem trenutku odvisen samo od vhoda v istem trenutku. Pri termometru, ki že dolgo stoji v prostoru, je to v redu. Pri motorju, ki ga pravkar vklopiš, pa ne: napetost skoči v hipu, hitrost pa ne more, ker ima rotor vztrajnost.
 
-Prenosno funkcijo bomo zgradili tako, da jo bomo ves čas držali ob tem preprostem $K$ in iskali razlike.
+K temu preprostemu $K$ se bomo ves čas vračali in pri vsakem koraku vprašali, v čem se dinamični sistem od njega razlikuje.
 
 ### Prva razlika: izhod zamuja
 
@@ -87,7 +87,7 @@ Pri motorju je $G(0) = K$, edini pol pa je
 
 $$p = -\frac{1}{T}$$
 
-Da ločimo njuni vlogi, damo na vhod stopnico velikosti $u_0$, torej $U(s) = u_0/s$. Izhod razcepimo na parcialna ulomka:
+Da ločimo njuni vlogi, damo na vhod stopnico velikosti $u_0$: vhod ob $t = 0$ skoči z $0$ na $u_0$ in tam ostane, torej je $U(s) = u_0/s$. Izhod razcepimo na parcialna ulomka:
 
 $$Y(s) = \frac{K u_0}{s(Ts + 1)} = K u_0\left(\frac{1}{s} - \frac{1}{s + 1/T}\right)$$
 
@@ -123,7 +123,7 @@ napis: 0,95; 100 | pogon A | desno | modra
 podnapis: Enaka končna hitrost, različna časovna konstanta
 :::
 
-Pogon z manjšim ojačenjem je štirikrat hitrejši. Sošolčevo sklepanje pade, ker je iz $K$ skušal prebrati nekaj, kar je zapisano v polu.
+Pogon z manjšim ojačenjem je štirikrat hitrejši. Sošolčev sklep ne drži, ker je iz $K$ skušal prebrati nekaj, kar je zapisano v polu.
 
 :::premisli
 Pogonu A podvojiš napetost s $6\,\mathrm{V}$ na $12\,\mathrm{V}$. Kaj se zgodi s časom, v katerem doseže $95\,\%$ svoje nove končne hitrosti?
@@ -186,7 +186,7 @@ Statični element z omejenim vhodom vedno da omejen izhod. Dinamični sistem teg
 
 **Izrek.** Naj bo $G$ pravilna racionalna funkcija v okrajšani obliki. Sistem je stabilen natanko tedaj, ko imajo **vsi** poli negativen realni del.
 
-**Dokaz.** Zapišimo $G(s) = c + G_1(s)$, kjer je $c$ konstanta, števec $G_1$ pa ima nižjo stopnjo od imenovalca. Konstanta na stabilnost ne vpliva. Original $g(t)$ funkcije $G_1$ je po razcepu na parcialne ulomke vsota členov oblike $A\,t^k e^{pt}$, kjer je $p$ pol. Izhod je tedaj konvolucija
+**Dokaz.** Zapišimo $G(s) = c + G_1(s)$, kjer je $c$ konstanta, števec $G_1$ pa ima nižjo stopnjo od imenovalca. Konstanta na stabilnost ne vpliva. Naj bo $g(t)$ original funkcije $G_1$, torej funkcija časa s transformiranko $G_1$. Po razcepu na parcialne ulomke je $g$ vsota členov oblike $A\,t^k e^{pt}$, kjer je $p$ pol. Izhod je tedaj konvolucija
 
 $$y(t) = c\,u(t) + \int_0^t g(\tau)\,u(t - \tau)\,d\tau$$
 

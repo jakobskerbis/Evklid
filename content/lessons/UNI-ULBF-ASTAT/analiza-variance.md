@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -149,7 +149,7 @@ V drugem rastlinjaku so povprečja skupin spet $12$, $15$ in $13$, vsaka skupina
 Vsote kvadratov znotraj skupin se povečajo devetkrat, $\mathrm{MS}_W = 22{,}5$, števec ostane $11{,}67$. Zato je $F = 0{,}52$ in $H_0$ ne zavrnemo. Enake razlike povprečij se zdaj izgubijo v naključnem nihanju.
 :::
 
-Preizkusi oboje še sam: najprej pusti povprečja pri miru in povečuj raztros, nato premakni C navzdol do $9$ in opazuj, kateri od srednjih kvadratov se odzove.
+V skici preizkusi vsak vir razpršenosti posebej. Najprej pusti povprečja pri miru in povečuj raztros, dokler $F$ ne pade pod kritično vrednost. Nato raztros vrni na začetni, premakni C navzdol do $9$ in opazuj, kateri od srednjih kvadratov se odzove.
 
 :::skica variance/dva-vira
 opis: Interaktivna skica. Tri skupine po pet sadik s povprečji 12, 15 in 13 cm: srednji kvadrat med skupinami je 11,67, znotraj skupin 2,50, F je 4,67 in p 0,032. Učenec premika povprečja skupin in raztros. Pri trikratnem raztrosu ostane števec enak, F pade na 0,52.
@@ -162,6 +162,8 @@ opis: Interaktivna skica. Tri skupine po pet sadik s povprečji 12, 15 in 13 cm:
 | neodvisnost meritev | načrt poskusa, naključna razporeditev | nov načrt ali drug model |
 | normalnost odklonov | Q–Q graf rezidualov, Shapiro–Wilkov test | transformacija, Kruskal–Wallisov test |
 | enake variance | graf rezidualov, Levenov test | Welcheva ANOVA, transformacija |
+
+Na Q–Q grafu ležijo normalni reziduali približno na premici. Pri Shapiro–Wilkovem in Levenovem testu majhen $p$ opozori, da predpostavka ne velja. Welcheva ANOVA je različica testa, ki enakih varianc ne zahteva.
 
 Najnevarnejša je kršitev neodvisnosti. Če ekolog iz istega jezera vzame deset vzorcev vode, nima desetih ponovitev »jezera«, ampak eno, izmerjeno desetkrat. Temu rečemo **psevdoreplikacija**; $\mathrm{MS}_W$ je premajhen in $F$ prevelik.
 
@@ -183,7 +185,7 @@ Za primerjavo *vseh* parov je natančnejši **Tukeyjev test** (HSD, angl. *hones
 
 $$\mathrm{HSD} = q_{k,\,N-k;\,1-\alpha}\sqrt{\frac{\mathrm{MS}_W}{n}}.$$
 
-Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj največ $\alpha$ (natanko $\alpha$, kadar so vsa $\mu_i$ enaka). Pri sadikah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in $\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67$. Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
+Kvantil $q$ studentiziranega razpona preberemo iz tabele. Studentizirani razpon je razlika med *največjim* in *najmanjšim* od $k$ povprečij, deljena s $\sqrt{\mathrm{MS}_W/n}$. Ker meja velja že za najbolj oddaljeni par, je družinska napaka vseh parov skupaj največ $\alpha$ (natanko $\alpha$, kadar so vsa $\mu_i$ enaka). Pri sadikah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in $\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67$. Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
 
 :::premisli
 C se značilno ne razlikuje ne od A ne od B, A in B pa se med seboj razlikujeta. Je to protislovje?
@@ -251,7 +253,7 @@ $\mathrm{SS}_B = \mathrm{SS}_T - \mathrm{SS}_W$, $F = \frac{\mathrm{SS}_B/(k - 1
 
 ### Primer 2: antibiotiki in inhibicijska cona
 
-Mikrobiolog na plošče z bakterijo položi diske treh antibiotikov in izmeri premer **inhibicijske cone** (kroga okoli diska, kjer bakterija ne raste) v milimetrih. Nekaj plošč je bilo okuženih, zato skupine niso enako velike.
+Mikrobiolog preizkuša tri antibiotike. Vsak disk z antibiotikom položi na svojo ploščo z bakterijo in izmeri premer **inhibicijske cone** (kroga okoli diska, kjer bakterija ne raste) v milimetrih. Nekaj plošč je bilo okuženih, zato skupine niso enako velike.
 
 - A: 15, 17, 16
 - B: 19, 18, 20, 19
@@ -317,7 +319,7 @@ $\mathrm{SS}_W = (n - 1)\sum s_i^2$, $\mathrm{SS}_B = n\sum(\bar y_i - \bar y)^2
 6. (c) $\mathrm{HSD} = 3{,}96\sqrt{\frac{0{,}27875}{6}} = 0{,}85\,\mathrm{t/ha}$.
 7. Brez gnojenja je pridelek od vseh odmerkov nižji za vsaj $1{,}4$, kar je značilno. Med $60$ in $180$ je razlika $1{,}0$, tudi značilna. Razliki $0{,}8$ (med $60$ in $120$) in $0{,}2$ (med $120$ in $180$) nista.
 8. (d) Prihodek po odbitku gnojila v evrih na hektar: $200 \cdot 5{,}0 = 1000$; $200 \cdot 6{,}4 - 1{,}2 \cdot 60 = 1208$; $200 \cdot 7{,}2 - 1{,}2 \cdot 120 = 1296$; $200 \cdot 7{,}4 - 1{,}2 \cdot 180 = 1264$.
-9. Odgovor: po povprečjih je najdonosnejši odmerek $120\,\mathrm{kg/ha}$. Dodatnih $60\,\mathrm{kg}$ ne prinese dokazanega povečanja pridelka, stane pa $72\,€$ na hektar. Prednost pred $60\,\mathrm{kg/ha}$ statistično ni potrjena.
+9. Odgovor: po povprečjih je najdonosnejši odmerek $120\,\mathrm{kg/ha}$. Dodatnih $60\,\mathrm{kg}$ (s $120$ na $180$) ne prinese dokazanega povečanja pridelka, stane pa $72\,€$ na hektar. Prednost pred $60\,\mathrm{kg/ha}$ statistično ni potrjena.
 
 ### Primer 4: zdaj ti – raba travnikov in število vrst
 
@@ -515,7 +517,7 @@ Debele črte so levo in desno enako visoko. Navpični razponi so levo kratki in 
 + Vsaj dve sorti imata različen povprečni pridelek; kateri, povedo post-hoc primerjave.
 > $p \leq \alpha$, zato $H_0$ zavrnemo. ANOVA ne pove, kateri par se razlikuje.
 
-? V poskusu s $4$ gojišči po $5$ kolonij dobijo $\mathrm{SS}_B = 54$ in $\mathrm{SS}_W = 48$. Izračunaj $F$.
+? V poskusu s $4$ gojišči, na vsakem po $5$ neodvisnih plošč, dobijo $\mathrm{SS}_B = 54$ in $\mathrm{SS}_W = 48$. Izračunaj $F$.
 = 6 | 0,05
 ~ 1,125 | Delil si vsoti kvadratov, ne srednjih kvadratov. Vsako najprej deli s prostostnimi stopnjami.
 ~ 4,5 | Števec si delil s $k = 4$ namesto s $k - 1 = 3$.
