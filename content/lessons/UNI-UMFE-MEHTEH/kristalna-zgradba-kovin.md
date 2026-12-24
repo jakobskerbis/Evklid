@@ -243,7 +243,7 @@ Natančno navedi razvrstitev kristalnih napak po razsežnosti, za vsako skupino 
 
 ## Drugače: Na sliki
 
-Nariši kvadrat s stranico $4\,\mathrm{cm}$ in vanj kroge s polmerom $1{,}41\,\mathrm{cm}$ v vsakem oglišču ter enega v središču. To je ploskev celice KPloC: krogi se dotikajo vzdolž diagonale, ob robu pa ne. Diagonala meri $4\sqrt{2} \approx 5{,}66\,\mathrm{cm}$, kar so natanko štirje polmeri.
+Nariši kvadrat s stranico $4\,\mathrm{cm}$ in vanj kroge s polmerom $1{,}41\,\mathrm{cm}$ v vsakem oglišču ter enega v središču. To je ploskev celice KPloC: krogi se dotikajo vzdolž diagonale, ob robu pa ne. Diagonala meri $4\sqrt{2} \approx 5{,}66\,\mathrm{cm}$, kar so (do zaokrožitve polmera) štirje polmeri.
 
 Zdaj zlagaj pomaranče. V spodnji plasti ima vsaka šest sosed. Druga plast leži v vdolbinah prve. Če tretja plast leži točno nad prvo (vzorec ABAB), dobiš HGZ. Če leži v vdolbinah, ki jih druga plast še ni uporabila (ABCABC), dobiš KPloC. Obe zlaganji sta enako tesni, $74\,\%$.
 
@@ -279,7 +279,7 @@ $$f_\mathrm{KPloC} = \frac{4 \cdot \frac{4}{3}\pi r^3}{16\sqrt{2}\,r^3} = \frac{
 + okoli $3{,}5$ milijona
 - okoli $1{,}2 \cdot 10^{13}$
 ~ To bi bilo število celic v kvadratu $1\,\mathrm{mm} \times 1\,\mathrm{mm}$, ne v eni vrsti.
-> $\dfrac{10^{6}\,\mathrm{nm}}{0{,}29\,\mathrm{nm}} \approx 3{,}5 \cdot 10^{6}$ celic.
+> $\dfrac{10^{6}\,\mathrm{nm}}{0{,}29\,\mathrm{nm}} \approx 3{,}4 \cdot 10^{6}$ celic.
 
 ? Zakaj se kovina plastično deformira pri napetosti, ki je sto- do tisočkrat manjša od teoretične trdnosti popolnega kristala?
 - Ker ima kovina v sebi drobne razpoke, ob katerih se pretrga.

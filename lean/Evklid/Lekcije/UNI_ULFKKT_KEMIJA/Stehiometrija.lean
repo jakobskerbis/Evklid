@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/stehiometrija.md
-sha256: 4fcbfd9b96d93fff0c9250cacd954ab676535990f10eee3e9391635685bd3655
+sha256: 3ae3b6ad1c8a3f93d3b62a52149b2768eb853ae5a9dba46ffd8e5a3913001465
 Model: množine so v mol, mase v g, molske mase v g/mol, prostornine plina v m³ (naloga: L), tlak v Pa, temperatura v K; `R` = 8,314 in `NA` = 6,022 140 76·10²³ iz lekcije.
 Snov je preslikava elementov v število atomov, molska masa `M` je vsota zapisanih relativnih atomskih mas (`Ar`); kjer lekcija računa z zaokroženo molsko maso
 (npr. 18,02 za vodo), je ta vstavljena kot podatek. Reakcija je izražena z ohranitvijo atomov (`Ohranitev`: porabljene množine levo, nastale desno); razmerja množin so iz nje izpeljana.
@@ -257,7 +257,7 @@ example := uvod (2 / 2.016) (1 / 2.016) (2 / 2.016) ((o_voda _ _ _).2 (by norm_n
 
 /-- Razlaga 2, molska masa vode kot vsota atomskih mas (18,016, zaokroženo 18,02).
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#molska-masa-vode
-besedilo: »$M(\mathrm{H_2O}) = 2 \cdot 1{,}008 + 16{,}00 = 18{,}02\,\mathrm{g/mol}$« -/
+besedilo: »$M(\mathrm{H_2O}) = 2 \cdot 1{,}008 + 16{,}00 \approx 18{,}02\,\mathrm{g/mol}$« -/
 theorem molska_masa_vode : M H2O = 2 * 1.008 + 16.00 ∧ |M H2O - 18.02| ≤ 0.005 := by norm_num [M, vsi, Ar, H2O, abs_le]
 
 /-- Razlaga 2: vzorec iz N enakih delcev z maso m₀; masa vzorca je Nm₀, molska masa (masa enega mola) N_A·m₀, množina n = N/N_A.
@@ -443,7 +443,7 @@ example := p1_obrazci 1 6 6 6 _ ((o_glukoza _ _ _ _).2 (by norm_num)) rfl
 
 /-- Primer 1, 1. korak: molski masi kot vsoti (glukoza natančno 180,156).
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#p1-molski-masi
-besedilo: »Molski masi: $M(\mathrm{C_6H_{12}O_6}) = 6 \cdot 12{,}01 + 12 \cdot 1{,}008 + 6 \cdot 16{,}00 = 180{,}16\,\mathrm{g/mol}$, $M(\mathrm{CO_2}) = 12{,}01 + 2 \cdot 16{,}00 = 44{,}01\,\mathrm{g/mol}$.« -/
+besedilo: »Molski masi: $M(\mathrm{C_6H_{12}O_6}) = 6 \cdot 12{,}01 + 12 \cdot 1{,}008 + 6 \cdot 16{,}00 \approx 180{,}16\,\mathrm{g/mol}$, $M(\mathrm{CO_2}) = 12{,}01 + 2 \cdot 16{,}00 = 44{,}01\,\mathrm{g/mol}$.« -/
 theorem p1_molski_masi : M glukoza = 6 * 12.01 + 12 * 1.008 + 6 * 16.00 ∧ |M glukoza - 180.16| ≤ 0.005 ∧ M CO2 = 12.01 + 2 * 16.00 ∧ M CO2 = 44.01 := by
   rw [mglukoza, mCO2]; norm_num [abs_le]
 /-- Primer 1, 2. korak: množina 45,0 g glukoze (z natančno in z zaokroženo molsko maso).
@@ -604,7 +604,7 @@ theorem p3_molska_masa (Mm : ℝ) (hM : 0 < Mm) (h : 101.3 * 10 ^ 3 * (1.034 * 1
 example := p3_molska_masa (0.250 * 8.314 * 373.15 / (101.3 * 10 ^ 3 * (1.034 * 10 ^ (-4 : ℤ)))) (by norm_num) (by norm_num [R])
 /-- Primer 3, 6. korak: molska masa empirične formule (natančno 74,078) in količnik k; k = 1 je edino naravno število, pri katerem je k·M(C₃H₆O₂) do 1 g/mol enako izmerjenim 74,0 g/mol.
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#p3-kratnik
-besedilo: »$M(\mathrm{C_3H_6O_2}) = 3 \cdot 12{,}01 + 6 \cdot 1{,}008 + 2 \cdot 16{,}00 = 74{,}08\,\mathrm{g/mol}$, $k = 74{,}0/74{,}08 \approx 1$.« -/
+besedilo: »$M(\mathrm{C_3H_6O_2}) = 3 \cdot 12{,}01 + 6 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 74{,}08\,\mathrm{g/mol}$, $k = 74{,}0/74{,}08 \approx 1$.« -/
 theorem p3_kratnik : M C3H6O2 = 3 * 12.01 + 6 * 1.008 + 2 * 16.00 ∧ |M C3H6O2 - 74.08| ≤ 0.005 ∧ |74.0 / M C3H6O2 - 1| ≤ 0.005 ∧
     ∀ k : ℕ, |k * M C3H6O2 - 74.0| ≤ 1 ↔ k = 1 := by
   rw [mC3H6O2]
@@ -627,11 +627,11 @@ theorem p4_obrazci (a b c d m : ℝ) (h : Ohranitev [(a, propan), (b, O2)] [(c, 
 example := p4_obrazci 1 5 3 4 _ ((o_propan _ _ _ _).2 (by norm_num)) rfl
 /-- Primer 4, 1. korak: molska masa propana (natančno 44,094).
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#p4-molska-masa
-besedilo: »Molska masa (vsota atomskih mas po formuli): $M(\mathrm{C_3H_8}) = 3 \cdot 12{,}01 + 8 \cdot 1{,}008 = 44{,}09\,\mathrm{g/mol}$.« -/
+besedilo: »Molska masa (vsota atomskih mas po formuli): $M(\mathrm{C_3H_8}) = 3 \cdot 12{,}01 + 8 \cdot 1{,}008 \approx 44{,}09\,\mathrm{g/mol}$.« -/
 theorem p4_molska_masa : M propan = 3 * 12.01 + 8 * 1.008 ∧ |M propan - 44.09| ≤ 0.005 := by rw [mpropan]; norm_num [abs_le]
 /-- Primer 4, 2. korak: z zaokroženo molsko maso 44,09 g/mol (z 44,094 je zadnje mesto 4,989).
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#p4-mnozina
-besedilo: »$n = 220\,\mathrm{g} / 44{,}09\,\mathrm{g/mol} = 4{,}990\,\mathrm{mol}$.« -/
+besedilo: »$n = 220\,\mathrm{g} / 44{,}09\,\mathrm{g/mol} \approx 4{,}990\,\mathrm{mol}$.« -/
 theorem p4_mnozina : |(220 / 44.09 : ℝ) - 4.990| ≤ 0.0005 ∧ |220 / M propan - 4.989| ≤ 0.0005 := by rw [mpropan]; norm_num [abs_le]
 /-- Primer 4, 3. korak: množina CO₂ iz 220 g propana.
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#p4-razmerje
@@ -898,7 +898,7 @@ theorem s2_omejujoci : |nH / 2 - 0.744| ≤ 0.0005 ∧ nO / 1 = 0.500 ∧ nO / 1
   exact ⟨by norm_num [nH, abs_le], by norm_num [nO], by norm_num [nO, nH], this.1, this.2⟩
 /-- S številkami 3: največja množina vode ob ohranitvi atomov, če je na voljo 3,00 g vodika in 16,0 g kisika; masa z M = 18,02.
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#s3-produkt
-besedilo: »**Produkt:** $n(\mathrm{H_2O}) = 2 \cdot 0{,}500 = 1{,}000\,\mathrm{mol}$, $m(\mathrm{H_2O}) = 18{,}02\,\mathrm{g}$.« -/
+besedilo: »**Produkt:** $n(\mathrm{H_2O}) = 2 \cdot 0{,}500 = 1{,}000\,\mathrm{mol}$, $m(\mathrm{H_2O}) \approx 18{,}02\,\mathrm{g}$.« -/
 theorem s3_produkt : IsGreatest {c | ∃ a b, a ≤ nH ∧ b ≤ nO ∧ Ohranitev [(a, H2), (b, O2)] [(c, H2O)]} (2 * nO) ∧ 2 * nO = 1.000 ∧ 2 * nO * 18.02 = 18.02 := by
   refine ⟨⟨⟨2 * nO, nO, by norm_num [nO, nH], le_rfl, (o_voda _ _ _).2 ⟨rfl, rfl⟩⟩, ?_⟩, by norm_num [nO], by norm_num [nO]⟩
   rintro c ⟨a, b, -, h1, h2⟩

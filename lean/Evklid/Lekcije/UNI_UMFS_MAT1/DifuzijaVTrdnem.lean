@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MAT1/difuzija-v-trdnem.md
-sha256: a6ea448e10c066cc125c51eb77548d2b1419bc278dca50e645a0e27bd16300e9
+sha256: 1caa8773577f23d1ffdb816fd3ec496e5fffaba13ba667289b502341688134b8
 Model: vse količine so v osnovnih enotah SI (koncentracija v kg/m³ ali v odstotkih, razdalja v m, čas v s, temperatura v K). 1. Fickov zakon J = −D·∂C/∂x je v izreku `fick_1` izpeljan kot limita
 modela skokov med sosednjima ravninama, drugje je predpostavka. 2. Fickov zakon sledi iz njega in iz ohranitve snovi v vsaki plasti. Funkcija napake `erf` je definirana z integralom; rešitev za debel
 kos (`profil`) je dokazano rešitev 2. Fickovega zakona z robnim in začetnim pogojem. D = D₀e^(−Q/RT) (`Dif`) je delež atomov z energijo nad Q pri Boltzmannovi porazdelitvi, pomnožen z D₀.
@@ -338,7 +338,7 @@ example := arrhenius 2.3e-5 148000 8.314 1273.15 (by norm_num) (by norm_num)
 
 /-- Pri enakem D₀ (pogoj, ki ga lekcija ne pove): večji Q da manjši D, pri segrevanju z S na T pa se D z večjim Q poveča večkrat.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#vecji-q
-besedilo: »Večji $Q$ pomeni počasnejšo difuzijo in močnejšo odvisnost od temperature.« -/
+besedilo: »Večji $Q$ pomeni (pri enakem $D_0$) počasnejšo difuzijo in močnejšo odvisnost od temperature.« -/
 theorem vecji_q (D₀ Q P R S T : ℝ) (hD : 0 < D₀) (hR : 0 < R) (hS : 0 < S) (hT : S < T) (h : Q < P) :
     Dif D₀ P R S < Dif D₀ Q R S ∧ Dif D₀ Q R T / Dif D₀ Q R S < Dif D₀ P R T / Dif D₀ P R S := by
   constructor
@@ -439,7 +439,7 @@ theorem dif_minus (D₀ Q R T : ℝ) : Dif D₀ Q R T = D₀ * exp (-(Q / (R * T
 
 /-- Koeficient pri 1000 °C iz D₀ in Q ter z zaokroženim faktorjem 8,47·10⁻⁷.
 trditev: UNI-UMFS-MAT1/difuzija-v-trdnem#primer-2-koeficient
-besedilo: »$D = 2{,}3 \cdot 10^{-5} \cdot 8{,}47 \cdot 10^{-7} \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$.« -/
+besedilo: »$D = 2{,}3 \cdot 10^{-5} \cdot 8{,}48 \cdot 10^{-7} \approx 1{,}95 \cdot 10^{-11}\,\mathrm{m^2/s}$.« -/
 theorem primer_2_koeficient : |Dif 2.3e-5 148000 8.314 (kelvin 1000) - 1.95e-11| < 0.005e-11 ∧ |(2.3e-5 : ℝ) * 8.47e-7 - 1.95e-11| < 0.005e-11 := by
   refine ⟨?_, by norm_num [abs_lt]⟩
   have a := exp_minus (x := 148000 / (8.314 * kelvin 1000)) (l := 1180900) (u := 1181600) (a := 8.463e-7) (b := 8.469e-7)

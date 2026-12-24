@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ANAL2/kromatografske-metode.md
-sha256: 44772e2815ea21eebc9c60b140945b7ad346c0312a56c8f1f49407159abeb036
+sha256: 860548ab554b062a3ab136397a5985fa1fc3e105e15ba8ed46a753676a12705e
 Model: časi v min, dolžine kolone v m, koncentracije v mg/L, površine vrhov v mAU·s kot realna števila; enote so izpuščene. `lg` je log₁₀.
 Predpostavke (zakoni in poenostavitve lekcije): vsaka snov zase prepusti delež svetlobe 10^(−εbc) in deleži se množijo; porazdelitveno ravnotežje je hitro, zato snov potuje s hitrostjo
 u · (delež množine v mobilni fazi) (`Kolona`); vrh je Gaussova krivulja; pri isti vrsti kolone sta t_R in N sorazmerna z dolžino, širina pa je 4 t_R/√N (`Podaljsek`); odziv detektorja je
@@ -214,7 +214,7 @@ theorem k554 : (2 * √(2 * Real.log 2)) ^ 2 = 8 * Real.log 2 ∧ |8 * Real.log 
 
 /-- Višini 1/2 Gaussovega vrha sta natanko pri m ± σ√(2 ln 2), zato je w₁/₂ = 2√(2 ln 2) σ ≈ 2,355 σ in N = 8 ln 2 · (t_R/w₁/₂)². Natančno je 8 ln 2 = 5,5452; dokazana razlika do 5,54 je pod 0,0055.
 trditev: UNI-ULFKKT-ANAL2/kromatografske-metode#sirina-polovicna
-besedilo: »s širino na polovični višini $w_{1/2} = 2{,}355\,\sigma$ je $N = 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$« -/
+besedilo: »s širino na polovični višini $w_{1/2} = 2{,}355\,\sigma$ je $N \approx 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$« -/
 theorem sirina_polovicna (m σ t1 t2 w : ℝ) (hσ : 0 < σ) (h : t1 < t2) (h1 : gauss m σ t1 = 1 / 2) (h2 : gauss m σ t2 = 1 / 2) (hw : w = t2 - t1) :
     w = 2 * √(2 * Real.log 2) * σ ∧ |2 * √(2 * Real.log 2) - 2.355| < 0.001 ∧ (m / σ) ^ 2 = 8 * Real.log 2 * (m / w) ^ 2 ∧ |8 * Real.log 2 - 5.54| < 0.0055 := by
   have k := k2355

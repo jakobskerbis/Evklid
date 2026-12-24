@@ -140,7 +140,7 @@ $c_\mathrm{k} = \dfrac{c_\mathrm{b} V_\mathrm{EP}}{V_\mathrm{k}}$; v EP: $K_\mat
 1. Množina kisline: $0{,}1000 \cdot 16{,}80 = 1{,}68\,\mathrm{mmol}$, zato $c = 1{,}68 / 10{,}00 = 0{,}1680\,\mathrm{mol/L}$.
 2. V EP je vsa kislina pretvorjena v acetat: $1{,}68\,\mathrm{mmol}$ v $10{,}00 + 16{,}80 = 26{,}8\,\mathrm{mL}$, torej $c(\mathrm{A^-}) \approx 0{,}0627\,\mathrm{mol/L}$.
 3. Acetat je šibka baza: $K_\mathrm{b} = 1{,}0 \cdot 10^{-14} / 1{,}75 \cdot 10^{-5} \approx 5{,}71 \cdot 10^{-10}$.
-4. $c(\mathrm{OH^-}) = \sqrt{5{,}71 \cdot 10^{-10} \cdot 0{,}0627} \approx 5{,}99 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}22$.
+4. $c(\mathrm{OH^-}) = \sqrt{5{,}71 \cdot 10^{-10} \cdot 0{,}0627} \approx 5{,}98 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}22$.
 5. $\mathrm{pH} = 14{,}00 - 5{,}22 = 8{,}78$.
 6. Pri $16{,}70\,\mathrm{mL}$ je dodano $1{,}670\,\mathrm{mmol}$ $\mathrm{OH^-}$: nastane $1{,}670\,\mathrm{mmol}$ $\mathrm{A^-}$, ostane $0{,}010\,\mathrm{mmol}$ HA. Obe množini sta še mnogo večji od $\mathrm{H_3O^+}$, zato velja Henderson-Hasselbalch: $\mathrm{p}K_\mathrm{a} = -\log(1{,}75 \cdot 10^{-5}) \approx 4{,}76$, $\mathrm{pH} = 4{,}76 + \log\dfrac{1{,}670}{0{,}010} \approx 4{,}76 + 2{,}22 = 6{,}98$.
 7. Pri $16{,}90\,\mathrm{mL}$ je presežek $0{,}010\,\mathrm{mmol}$ $\mathrm{OH^-}$ v $26{,}90\,\mathrm{mL}$: $c(\mathrm{OH^-}) \approx 3{,}72 \cdot 10^{-4}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 3{,}43$, $\mathrm{pH} \approx 10{,}57$. Acetat ob tem prispeva zanemarljivo $\mathrm{OH^-}$ (glej korak 4).

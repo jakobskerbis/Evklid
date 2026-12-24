@@ -25,7 +25,7 @@ Zapis signala detektorja v odvisnosti od časa je **kromatogram**. Vsaka snov da
 
 **Selektivnost** para snovi je $\alpha = k_2/k_1 = K_2/K_1$, kjer je snov 2 tista, ki izide kasneje ($\alpha \ge 1$).
 
-**Širina vrha in ločljivost.** Molekule iste snovi ne pridejo ven hkrati: difundirajo in potujejo po različno dolgih poteh med delci. Vrh ima zato obliko Gaussove krivulje s standardnim odklonom $\sigma$. *Definicija:* **število teoretskih podov** je $N = (t_\mathrm{R}/\sigma)^2$, **višina podu** pa $H = L/N$. **Širina na bazni liniji** $w$ iz tangent v prevojih je $4\sigma$, zato je $N = 16\,(t_\mathrm{R}/w)^2$; s širino na polovični višini $w_{1/2} = 2{,}355\,\sigma$ je $N = 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$. Za vrh s $t_\mathrm{R} = 4{,}20\,\mathrm{min}$ in $w = 0{,}28\,\mathrm{min}$ je $N = 16 \cdot 15^2 = 3600$.
+**Širina vrha in ločljivost.** Molekule iste snovi ne pridejo ven hkrati: difundirajo in potujejo po različno dolgih poteh med delci. Vrh ima zato obliko Gaussove krivulje s standardnim odklonom $\sigma$. *Definicija:* **število teoretskih podov** je $N = (t_\mathrm{R}/\sigma)^2$, **višina podu** pa $H = L/N$. **Širina na bazni liniji** $w$ iz tangent v prevojih je $4\sigma$, zato je $N = 16\,(t_\mathrm{R}/w)^2$; s širino na polovični višini $w_{1/2} = 2{,}355\,\sigma$ je $N \approx 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$. Za vrh s $t_\mathrm{R} = 4{,}20\,\mathrm{min}$ in $w = 0{,}28\,\mathrm{min}$ je $N = 16 \cdot 15^2 = 3600$.
 
 Dva vrhova sta ločena, če je razdalja med njunima sredinama velika v primerjavi z njuno širino. To pove **ločljivost**:
 

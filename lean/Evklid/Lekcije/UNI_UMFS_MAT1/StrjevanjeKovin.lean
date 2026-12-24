@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MAT1/strjevanje-kovin.md
-sha256: 664ee683a81ed08136cf51367a89167bcff9ee641225d601a10681d52348ffd5
+sha256: 3cb39edaa6e79a74e657d1422f4a11a70097b2588c332fddefaac15845c01597
 Model: vse količine so v osnovnih enotah SI (J, m, K), pri Hall-Petchu in metodi presečišč v mm in MPa. Kal je krogla z radijem r: njena prostornina je Lebesguova mera krogle, ploščina
 meje je integral po rotacijski ploskvi (`kapica`); ΔG(r) je −V·ΔG_v + A·γ. Gonilna sila je ΔG_v = ΔH_f − T·ΔS_f s stalnima ΔH_f in ΔS_f (predpostavka lekcije), ki je pri tališču nič. Kapica na podlagi ima
 močitveni kot θ, ki ustreza Youngovi enačbi (predpostavka). Hall-Petcheva zveza je predpostavka modela. »Skupek raste« pomeni, da se ΔG z večanjem r zmanjšuje. »≈« so meje na pol enote zadnjega

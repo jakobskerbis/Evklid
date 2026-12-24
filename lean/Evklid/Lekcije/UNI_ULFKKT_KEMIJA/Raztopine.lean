@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/raztopine.md
-sha256: ac671fc880ca56dfc4a871509e0c8363ecbad1e28ca0f5949cb33daad7b52011
+sha256: aba5c799fe4545eda7f13db36f933b82475e01b8d3af5e237937b39e4df3a585
 Model: količine so realna števila v enotah: množina mol, masa g, prostornina L, tlak Pa, temperatura K; `mL` = 1/1000 L, kilogram je 1000 g,
 kubični meter 1000 L, gostota v g/L (1 g/mL = 1000 g/L). `Raztopina` ima množino topljenca `n₂`, maso topila `m₁`, molsko maso topljenca `M` in prostornino
 raztopine `V`; iz njih so po definicijah iz preglednice c, γ, w, b in gostota ρ. Konstante iz lekcije: `R` = 8,314, `Kk` = 1,86, `Ke` = 0,512 (voda).
@@ -448,7 +448,7 @@ example := p3_vrelisce _ vzorec_prica
 
 /-- Primer 3, 7. korak: prostornina osnove v mL in koncentracija v mol/L oziroma mol/m³ (vse na zapisana mesta).
 trditev: UNI-ULFKKT-KEMIJA/raztopine#p3-koncentracija
-besedilo: »Prostornina osnove: $V = 100{,}0\,\mathrm{g} / 1{,}016\,\mathrm{g/mL} = 98{,}43\,\mathrm{mL}$, zato $c = 0{,}04762\,\mathrm{mol} / 0{,}09843\,\mathrm{L} = 0{,}4838\,\mathrm{mol/L} = 483{,}8\,\mathrm{mol/m^3}$.« -/
+besedilo: »Prostornina osnove: $V = 100{,}0\,\mathrm{g} / 1{,}016\,\mathrm{g/mL} \approx 98{,}43\,\mathrm{mL}$, zato $c = 0{,}04762\,\mathrm{mol} / 0{,}09843\,\mathrm{L} \approx 0{,}4838\,\mathrm{mol/L} = 483{,}8\,\mathrm{mol/m^3}$.« -/
 theorem p3_koncentracija (r : Raztopina) (h : Vzorec r) : r.V / mL = 100.0 / 1.016 ∧ |r.V / mL - 98.43| ≤ 0.005 ∧
     |r.c - 0.4838| ≤ 0.00005 ∧ |r.c * 1000 - 483.8| ≤ 0.05 ∧ |(0.04762 / 0.09843 : ℝ) - 0.4838| ≤ 0.00005 := by
   obtain ⟨-, -, -, e4, e5, -⟩ := vzorec_e h
@@ -650,7 +650,7 @@ example := izpit_molalnost 1 1 1 one_pos one_pos one_pos
 noncomputable def mgso (V : ℝ) : Raztopina := izMase 2.41 100 120.37 V
 /-- Naloga 1, 1. korak: množina in molalnost.
 trditev: UNI-ULFKKT-KEMIJA/raztopine#n1-molalnost
-besedilo: »Množina in molalnost: $n = 2{,}41/120{,}37\,\mathrm{mol} = 0{,}02002\,\mathrm{mol}$, $b = 0{,}02002\,\mathrm{mol}/0{,}1000\,\mathrm{kg} = 0{,}2002\,\mathrm{mol/kg}$.« -/
+besedilo: »Množina in molalnost: $n = 2{,}41/120{,}37\,\mathrm{mol} \approx 0{,}02002\,\mathrm{mol}$, $b \approx 0{,}02002\,\mathrm{mol}/0{,}1000\,\mathrm{kg} \approx 0{,}2002\,\mathrm{mol/kg}$.« -/
 theorem n1_molalnost (V : ℝ) : (mgso V).m₂ = 2.41 ∧ (mgso V).n₂ = 2.41 / 120.37 ∧ |(mgso V).n₂ - 0.02002| ≤ 0.000005 ∧
     |(mgso V).b - 0.2002| ≤ 0.00005 := by norm_num [mgso, izMase, Raztopina.b, m₂, abs_le]
 
@@ -678,7 +678,7 @@ example := n1_stopnja 1 1 (0.484 / (1.86 * (24.1 / 120.37)) - 1) one_pos (by
 
 /-- Naloga 1, 4. korak: glukoza (i = 1) v 100,0 g vode z istim tališčem.
 trditev: UNI-ULFKKT-KEMIJA/raztopine#n1-glukoza
-besedilo: »b) Za glukozo je $i = 1$: $b = 0{,}484/1{,}86\,\mathrm{mol/kg} = 0{,}2602\,\mathrm{mol/kg}$, $n = 0{,}02602\,\mathrm{mol}$, $m = 0{,}02602 \cdot 180{,}16\,\mathrm{g} \approx 4{,}69\,\mathrm{g}$.« -/
+besedilo: »b) Za glukozo je $i = 1$: $b = 0{,}484/1{,}86\,\mathrm{mol/kg} \approx 0{,}2602\,\mathrm{mol/kg}$, $n = 0{,}02602\,\mathrm{mol}$, $m = 0{,}02602 \cdot 180{,}16\,\mathrm{g} \approx 4{,}69\,\mathrm{g}$.« -/
 theorem n1_glukoza (r : Raztopina) (h1 : r.m₁ = 100) (hM : r.M = 180.16) (h : tt 1 r.b = -0.484) :
     r.b = 0.484 / 1.86 ∧ |r.b - 0.2602| ≤ 0.00005 ∧ |r.n₂ - 0.02602| ≤ 0.000005 ∧ |r.m₂ - 4.69| ≤ 0.005 := by
   have e : r.b = 0.484 / 1.86 := by rw [eq_div_iff (by norm_num)]; unfold tt dTt Kk at h; linarith

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-SPLKEM/kemijska-kinetika.md
-sha256: 96afc1e58eef0aee239453314a5886ee286bdbeb78c6dd4b716c31404cda0ca7
+sha256: faa6b04dd8eda54cfba438b0b3292230136c982c91ac2c8f341ba07c71bf5dfb
 Model: koncentracije so realna števila v mol/L, časi v s, min ali h (kot v lekciji), temperature v K, energije v J/mol; enote so izpuščene. `Kin m k c₀ T c`: na časovnem intervalu [0, T] ima
 koncentracija c začetno vrednost c₀ > 0, ostaja pozitivna (snov A še ni porabljena) in zadošča zakonu hitrosti −d[A]/dt = k[A]^m (v krajiščih enostranski odvod). `arr A Ea R T` je Arrheniusova
 enačba. Predpostavke modela (naravni zakoni in podatki) so zakon hitrosti, Arrheniusova enačba, stehiometrija (`Potek`: koncentracije se spreminjajo z enim samim obsegom reakcije ξ),
@@ -516,7 +516,7 @@ example := katalizator_K (A := 2) (B := 3) (P := 9) (I := 4) (D := 1) (R := 8) (
 /-- V ravnotežju je k→·x = k←·y, zato je y/x = k→/k← = K. Nova pot z istim prehodnim stanjem v obe smeri zniža Ea v obe smeri za isti δ (predeksponentna faktorja ostaneta enaka),
 obe konstanti se povečata za faktor e^(δ/(RT)) > 1, ravnotežno razmerje ostane enako.
 trditev: UNI-ULFKKT-SPLKEM/kemijska-kinetika#naloga2-katalizator
-besedilo: »v ravnotežju je $k_{\to}[\ldots] = k_{\leftarrow}[\ldots]$, $K = k_{\to}/k_{\leftarrow}$; nova pot ima isto prehodno stanje za obe smeri, zato se $E_a$ v obe smeri zniža za enak $\Delta E_a$ in obe konstanti se povečata za isti faktor $e^{\Delta E_a/(RT)}$, razmerje ostane enako« -/
+besedilo: »v ravnotežju je $k_{\to}[\ldots] = k_{\leftarrow}[\ldots]$, $K = k_{\to}/k_{\leftarrow}$; nova pot ima isto prehodno stanje za obe smeri, zato se $E_a$ v obe smeri zniža za enak $\Delta E_a$ in (pri nespremenjenih predeksponentnih faktorjih) se obe konstanti povečata za isti faktor $e^{\Delta E_a/(RT)}$, razmerje ostane enako« -/
 theorem naloga2_katalizator {A B P I D R T δ x y x' y' : ℝ} (hB : 0 < B) (hR : 0 < R) (hT : 0 < T) (hδ : 0 < δ) (hx : 0 < x) (hx' : 0 < x')
     (r : naprej A P I R T * x = naprej B P D R T * y) (r' : naprej A (P - δ) I R T * x' = naprej B (P - δ) D R T * y') :
     y / x = naprej A P I R T / naprej B P D R T ∧ (P - δ - I = (P - I) - δ ∧ P - δ - D = (P - D) - δ) ∧

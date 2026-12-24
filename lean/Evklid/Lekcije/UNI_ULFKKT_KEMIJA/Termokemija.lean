@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/termokemija.md
-sha256: bd219d39b80e11740bd1aa0b3de0af8996337c4032afcd829fb48db12840e64f
+sha256: 90fa48d9533870053e862036b1e09bd5f4353118abcb430b2f95c3b72645cca1
 Model: energije so realna števila v kJ oziroma J (kakor v citirani vrstici), množine v mol, mase v g, temperature v K; `R` = 8,314 J/(mol K), v kJ je R/1000.
 Reakcija je predznačena preslikava r snovi v koeficiente (produkti +, reaktanti −); H je molska entalpija snovi v danem stanju (entalpija je funkcija stanja, to je predpostavka modela),
 reakcijska entalpija `rH H r` = Σ r_i H_i. Tvorbena entalpija `fH H s` je H snovi brez H elementov (grafit, H₂, O₂, Ca), iz katerih je sestavljena; `Tabela H` pravi, da so
@@ -685,7 +685,7 @@ besedilo: »**Masa raztopine:** $V = 100{,}0\,\mathrm{mL}$, $m = 100{,}0\,\mathr
 theorem s1_masa : (50.0 + 50.0 : ℝ) = 100.0 ∧ ((50.0 + 50.0) * 1.00 : ℝ) = 100.0 := by norm_num
 /-- S številkami 2: toplota raztopine.
 trditev: UNI-ULFKKT-KEMIJA/termokemija#s2-toplota
-besedilo: »**Toplota, ki jo sprejme raztopina:** $q = 100{,}0\,\mathrm{g} \cdot 4{,}18\,\mathrm{J\,g^{-1}\,K^{-1}} \cdot 6{,}80\,\mathrm{K} = 2842\,\mathrm{J}$.« -/
+besedilo: »**Toplota, ki jo sprejme raztopina:** $q = 100{,}0\,\mathrm{g} \cdot 4{,}18\,\mathrm{J\,g^{-1}\,K^{-1}} \cdot 6{,}80\,\mathrm{K} \approx 2842\,\mathrm{J}$.« -/
 theorem s2_toplota : |(100.0 * 4.18 * 6.80 : ℝ) - 2842| ≤ 0.5 := by norm_num [abs_le]
 /-- S številkami 3: množini kisline in baze sta enaki.
 trditev: UNI-ULFKKT-KEMIJA/termokemija#s3-mnozina

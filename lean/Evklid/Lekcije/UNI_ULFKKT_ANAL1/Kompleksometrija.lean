@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ANAL1/kompleksometrija.md
-sha256: 105304797bffc67f6e403e7be4e0fca40e19371d4c63736331f23f3e09fb4c57
+sha256: 47ca4a549dc56e055c31cefb38f3b0dc000780cf757b6fdac5e301d2508c382a
 Model: koncentracije so realna števila v mol/L, prostornine v mL, množine v mmol (mol/L · mL), masne koncentracije v mg/L; enote so izpuščene. `lg` je log₁₀, `pX x = −log₁₀ x` (pH, pOH, pCa).
 Predpostavke (zakoni in podatki lekcije): izrazi za konstante tvorbe in kislinske konstante (zakon o vplivu koncentracij), ohranitev kovine in EDTA pri mešanju, razmerje 1 : 1 v kompleksu MY,
 kovino veže le Y⁴⁻, log K_f in pKₐ. Iz njih so izpeljani deleži α (tudi tabela α po pH, iz pKₐ 2,00; 2,69; 6,13; 10,37), pogojna konstanta, pogoj za titracijo in titracijska krivulja Ca/EDTA
@@ -728,7 +728,7 @@ example := p3_kalcij 0.00131 (by norm_num)
 
 /-- Masna koncentracija kalcija, na dve decimalki 52,50 mg/L.
 trditev: UNI-ULFKKT-ANAL1/kompleksometrija#p3-masa-ca
-besedilo: »Kalcij v mg/L: $1{,}310 \cdot 40{,}08 = 52{,}50$, torej $\gamma(\mathrm{Ca}) = 52{,}50\ \mathrm{mg/L}$.« -/
+besedilo: »Kalcij v mg/L: $1{,}310 \cdot 40{,}08 \approx 52{,}50$, torej $\gamma(\mathrm{Ca}) \approx 52{,}50\ \mathrm{mg/L}$.« -/
 theorem p3_masa_ca (cCa γ : ℝ) (h2 : cCa * 100.0 = 0.01000 * 13.10) (hγ : γ = cCa * 1000 * 40.08) : γ = 1.310 * 40.08 ∧ |γ - 52.50| < 0.005 := by
   have k : cCa * 1000 = 1.310 := (p3_kalcij cCa h2).2
   rw [hγ, k]; norm_num [abs_lt]

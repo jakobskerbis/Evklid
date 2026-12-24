@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFKKT-NRACKEM/resevanje-nelinearnih-enacb.md
-sha256: 3a92fbaf2629725229c3ec19bc6397c7b4644ba1de798a0b28dbcf891ffc77f5
+sha256: 8e3e1297692a18857a26642fde039c29853426c49b4a8339d1253e37d39bd1ba
 Model: `konc t` je koncentracija 10 t e^(−t/2), `fz` je konc − 2, `gz` njen odvod (odvod je dokazan). `r₁` in `r₂` sta ničli v (0,223665; 0,223666) in (7,1543; 7,15431); izrek `slika`
 pove, da drugih ni. `bis f a b n` je par krajišč po n korakih bisekcije, kot v programu lekcije (ob f(a)f(m) ≤ 0 ostane leva polovica), `sre` njegova sredina. `nw f g x₀ n` je n-ti
 Newtonov približek za f z odvodom g (v Leanu je deljenje z 0 enako 0; kjer lekcija deli, je pogoj f'(xₙ) ≠ 0 zapisan). f'' je `iteratedDeriv 2 f`. `Fw`, `Gw` sta van der Waalsova funkcija in njen
@@ -981,7 +981,7 @@ example := deset_korakov 1 one_pos
 /-- Lokalna kvadratična konvergenca. Pogoja sta enostavna ničla (f'(r) ≠ 0, v povzetku ni zapisan) in f dvakrat zvezno odvedljiva v okolici r; kvocient napak je smiseln, dokler noben
 približek ni natanko r.
 trditev: UNI-UMFKKT-NRACKEM/resevanje-nelinearnih-enacb#kvadraticna
-besedilo: »Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Potrebuje odvod in dober začetni približek; blizu ničle kvadratična konvergenca« -/
+besedilo: »Newtonova metoda: $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$. Potrebuje odvod in dober začetni približek; blizu ničle z $f'(r) \neq 0$ kvadratična konvergenca« -/
 theorem kvadraticna (f : ℝ → ℝ) (r : ℝ) (h : ContDiffAt ℝ 2 f r) (h0 : f r = 0) (h1 : deriv f r ≠ 0) : ∃ δ > 0, ∀ x₀, |x₀ - r| < δ →
     (∀ n, nw f (deriv f) x₀ (n + 1) = nw f (deriv f) x₀ n - f (nw f (deriv f) x₀ n) / deriv f (nw f (deriv f) x₀ n)) ∧ Tendsto (nw f (deriv f) x₀) atTop (𝓝 r) ∧
       ((∀ n, nw f (deriv f) x₀ n ≠ r) → Tendsto (fun n => |nw f (deriv f) x₀ (n + 1) - r| / |nw f (deriv f) x₀ n - r| ^ 2) atTop (𝓝 |iteratedDeriv 2 f r / (2 * deriv f r)|)) := by
@@ -1192,7 +1192,7 @@ example := ocena_napake (fun x => x ^ 2 - 2) 1 2 (by norm_num) (by fun_prop) (by
 
 /-- Vodoravna tangenta zunaj osi (f(xₙ) ≠ 0; če je f(xₙ) = 0, je xₙ že ničla) osi ne seka. Konvergenca k drugi ničli: zdravilo iz t₀ = 12. Brez konvergence: x³ − 2x + 2 iz x₀ = 0 skače med 0 in 1.
 trditev: UNI-UMFKKT-NRACKEM/resevanje-nelinearnih-enacb#brez-zagotovila
-besedilo: »Če je $f'(x_n) = 0$, tangenta osi ne seka« -/
+besedilo: »Če je $f'(x_n) = 0$ in $f(x_n) \neq 0$, tangenta osi ne seka« -/
 theorem brez_zagotovila : (∀ (f : ℝ → ℝ) (x : ℝ), HasDerivAt f 0 x → f x ≠ 0 → ∀ z, f x + 0 * (z - x) ≠ 0) ∧ Tendsto (nw fz gz 12) atTop (𝓝 r₁) ∧ |12 - r₂| < |12 - r₁| ∧
     (∀ x : ℝ, HasDerivAt (fun x : ℝ => x ^ 3 - 2 * x + 2) (3 * x ^ 2 - 2) x) ∧
     ∀ n, nw (fun x : ℝ => x ^ 3 - 2 * x + 2) (fun x => 3 * x ^ 2 - 2) 0 (2 * n) = 0 ∧ nw (fun x : ℝ => x ^ 3 - 2 * x + 2) (fun x => 3 * x ^ 2 - 2) 0 (2 * n + 1) = 1 := by

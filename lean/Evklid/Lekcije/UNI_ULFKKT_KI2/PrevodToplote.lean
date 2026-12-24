@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KI2/prevod-toplote.md
-sha256: 5d8000b291da2c2f90dc6b0b88cdd4ff8dd7afa13ef7230b9d367b53c69fac72
+sha256: bc6e14503ffe34e009806597419cf0670bd5c6cdec8a084a30f6d9df462a89ea
 Model: količine so realna števila v osnovnih enotah SI, temperature so v °C ali K (nastopajo le razlike). Fourierov zakon in bilanca v stacionarnem stanju brez virov (skozi vsak presek
 oziroma plašč teče isti toplotni tok) sta predpostavki struktur `Ravna`, `Valj` in `Krogla`; stalni tok, linearni, logaritemski in 1/r profil ter toplotni upori so iz njiju izpeljani.
 Plasti v stiku imajo skupno temperaturo na stiku (tesen stik, brez kontaktnega upora). »≈« so meje pol enote zadnjega zapisanega mesta, »okoli« in računi z zaokroženimi vmesnimi
@@ -1172,7 +1172,7 @@ example := krogla_stevilke (krogla_zgled (F := -45 / Rk 0.025 0.20 0.30) (by nor
 
 /-- Čas taljenja t pri isti ploščini, debelini, temperaturni razliki in talilni toploti Q je obratno sorazmeren s prevodnostjo; λ = 0,004 namesto 0,035 da 8,75-krat daljši čas.
 trditev: UNI-ULFKKT-KI2/prevod-toplote#vakuumski-panel
-besedilo: »Vakuumski izolacijski paneli imajo $\lambda$ okoli $0{,}004\,\mathrm{W/(m\,K)}$, kar pri enaki debelini podaljša zdržnost skoraj desetkrat glede na polistiren.« -/
+besedilo: »Vakuumski izolacijski paneli imajo $\lambda$ okoli $0{,}004\,\mathrm{W/(m\,K)}$, kar pri enaki debelini podaljša zdržnost skoraj devetkrat glede na polistiren.« -/
 theorem vakuumski_panel (A D d Q t t' : ℝ) (hA : 0 < A) (hD : 0 < D) (hd : 0 < d) (h : 0.035 * A * D / d * t = Q) (h' : 0.004 * A * D / d * t' = Q) : t' = 8.75 * t := by
   have p : 0 < A * D / d := by positivity
   have : A * D / d * (0.004 * t') = A * D / d * (0.035 * t) := by linear_combination h' - h

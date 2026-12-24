@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ANAL1/kislinsko-bazne-titracije.md
-sha256: ba7cdcac09553354023c6b9f6aaf09f024e03eff84e18d1f85267eed1e3f07a9
+sha256: c17bc80a8c033632a77d2f81d06c656b4c661f34c0673078f88b00d3a7ed900f
 Model: koncentracije so realna števila v mol/L, prostornine v mL, množine v mmol (mol/L · mL), če ni navedeno drugače; enote so izpuščene. `pX x = −log₁₀ x` je pH, pOH ali pK.
 `zmes c V V'` je koncentracija po mešanju: snov iz V mL raztopine s koncentracijo c je v V + V' mL. Natančni model titracije: ionski produkt vode h·oh = Kw (1,0·10⁻¹⁴ pri 25 °C),
 elektronevtralnost (Na⁺ iz titranta) in pri šibki kislini še izraz za Kₐ ter ohranitev HA + A⁻ (`Sibka`); močna kislina je popolnoma disociirana (`Mocna`). To so predpostavke (naravni zakoni),

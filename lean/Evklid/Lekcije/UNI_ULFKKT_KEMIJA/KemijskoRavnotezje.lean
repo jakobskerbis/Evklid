@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/kemijsko-ravnotezje.md
-sha256: 50be1a210ea0c0788f82c42dba184394f975a16755268b153dfc07eac0ea1333
+sha256: f729294f7548accec503a683e671eaa68bdd2786ef986ab9449efd023d6bd441
 Model: aktivnosti so pozitivna realna števila (koncentracija, deljena s c° = 1 mol/L, oziroma tlak, deljen s p° = 1 bar; zato številsko enaka koncentraciji v mol/L ali tlaku v barih);
 enote so izpuščene. `Kv ν a = ∏ aᵢ^νᵢ` je izraz za kvocient ali konstanto s stehiometričnimi števili νᵢ (produkti pozitivna, reaktanti negativna, realna, da zajamemo tudi množenje enačbe
 z ½). Predpostavke lekcije (naravni zakoni in podatki): kemijski potencial μᵢ = μᵢ° + RT ln aᵢ in ΔG = Σ νᵢμᵢ, v ravnotežju ΔG = 0, `v desno` pomeni ΔG < 0, `v levo` ΔG > 0;

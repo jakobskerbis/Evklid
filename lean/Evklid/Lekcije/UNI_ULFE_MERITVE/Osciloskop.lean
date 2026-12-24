@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFE-MERITVE/osciloskop.md
-sha256: a2b57a1332091c28afa6dc0bb5a309024c5abe3ac0ba0fd049e3a1b34ac0546b
+sha256: b5be30f2835664057b829a76ce6dc46b2124e27a7c8cd46375f7c6f981c5f6ad
 Model: količine so v osnovnih enotah SI, `mu`, `na`, `pk` so faktorji 10⁻⁶, 10⁻⁹, 10⁻¹²; koti so v radianih, `st` pretvori stopinje. `Urms T u` je koren povprečja u² čez čas T. `Y R C ω` je
 admitanca vzporednega para R, C, `razm` razmerje napetosti sonde (delilnik iz admitanc). `H τ ω` = 1/(1 + jωτ) je prenosna funkcija sistema prvega reda, `odz τ t` = 1 − e^(−t/τ) njegov odziv na stopnico
 (rešitev enačbe τy' + y = 1, y(0) = 0), pasovna širina B je frekvenca, pri kateri je |H| = 1/√2. Vzorci signala cos(2πft + φ) so vrednosti v časih n/f_s. Celica je v kazalcih zaporedna vezava R_s, R_c, C.

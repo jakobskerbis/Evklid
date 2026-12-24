@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-STATKIN/kinematika-togega-telesa.md
-sha256: f3cd93d4c7eb44982413e68dfa212f8dc0f5115871979e7f61b88cdbf0083af5
+sha256: ca4bda0f8f632fbdb542099304365998960abbccfd49e88fca165e3d696d5752
 Model: ravnina so kompleksna števila, `⟨x, y⟩` je vektor s komponentama x, y, ‖z‖ njegova dolžina, `sk a b` skalarni produkt, `kr ω r` = ω k × r = (−ωy, ωx) (enakost z vektorskim produktom v prostoru je v izreku `ravninsko`).
 Togo telo: `T A φ b t` = A(t) + e^(iφ(t)) b je lega točke z lego b v telesu (izhodišče telesa v A, zasuk φ). Ustreznost tega modela potrjuje izrek `dokaz_hitrosti`, ki ω dobi samo iz stalnih razdalj.
 `V vA ω r` = vA + ω k × r in `Ac aA α ω r` = aA + α k × r − ω² r sta hitrost in pospešek točke z lego r glede na A (izreka `hitrosti`, `pospeski`). Pozitivna smer je nasprotna od urinega kazalca,
@@ -1183,7 +1183,7 @@ theorem lestev_produkt (w : ℝ) : kr w ⟨-3.83, 3.21⟩ = ⟨-3.21 * w, -3.83 
 
 /-- Komponenta x: enačba z zaokroženo razdaljo; vrednost 0,373 da natančna razdalja 5 sin 40° (z zaokroženo 3,21 je ω = 0,3738).
 trditev: UNI-ULFS-STATKIN/kinematika-togega-telesa#lestev-x
-besedilo: »Komponenta $x$ enačbe $\vec{v}_B = \vec{v}_A + \vec{\omega} \times \vec{r}_{AB}$: $0 = 1{,}2 - 3{,}21\,\omega$« -/
+besedilo: »Komponenta $x$ enačbe $\vec{v}_B = \vec{v}_A + \vec{\omega} \times \vec{r}_{AB}$: $0 = 1{,}2 - 3{,}214\,\omega$« -/
 theorem lestev_x : (∀ w v : ℝ, V ⟨1.2, 0⟩ w ⟨-3.83, 3.21⟩ = ⟨0, v⟩ → 0 = 1.2 - 3.21 * w ∧ |w - 0.3738| < 0.0001) ∧ ∀ w v : ℝ, V ⟨1.2, 0⟩ w ⟨-(5 * cos (st 40)), 5 * sin (st 40)⟩ = ⟨0, v⟩ → |w - 0.373| < 0.0005 ∧ 0 < w := by
   refine ⟨fun w v h => ?_, fun w v h => ?_⟩
   · have := congrArg Complex.re h; rw [V_re] at this; simp only at this

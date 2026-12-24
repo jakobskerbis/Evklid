@@ -278,7 +278,7 @@ Tvorbene entalpije si predstavljaj kot »nadmorske višine« spojin, merjene od 
 V kalorimetru zmešamo $50{,}0\,\mathrm{mL}$ klorovodikove kisline s koncentracijo $1{,}00\,\mathrm{mol/L}$ in $50{,}0\,\mathrm{mL}$ raztopine $\mathrm{NaOH}$ s koncentracijo $1{,}00\,\mathrm{mol/L}$. Temperatura naraste za $6{,}80\,\mathrm{K}$. Izračunaj entalpijo nevtralizacije. Gostota raztopine je $1{,}00\,\mathrm{g/mL}$, $c_p = 4{,}18\,\mathrm{J\,g^{-1}\,K^{-1}}$, toplotno kapaciteto kalorimetra zanemarimo.
 
 1. **Masa raztopine:** $V = 100{,}0\,\mathrm{mL}$, $m = 100{,}0\,\mathrm{g}$.
-2. **Toplota, ki jo sprejme raztopina:** $q = 100{,}0\,\mathrm{g} \cdot 4{,}18\,\mathrm{J\,g^{-1}\,K^{-1}} \cdot 6{,}80\,\mathrm{K} = 2842\,\mathrm{J}$.
+2. **Toplota, ki jo sprejme raztopina:** $q = 100{,}0\,\mathrm{g} \cdot 4{,}18\,\mathrm{J\,g^{-1}\,K^{-1}} \cdot 6{,}80\,\mathrm{K} \approx 2842\,\mathrm{J}$.
 3. **Množina reakcije:** $n(\mathrm{H^+}) = n(\mathrm{OH^-}) = 1{,}00\,\mathrm{mol/L} \cdot 0{,}0500\,\mathrm{L} = 0{,}0500\,\mathrm{mol}$; reagenta sta v stehiometričnem razmerju.
 4. **Entalpija:** $\Delta H = -q/n = -2842\,\mathrm{J}/0{,}0500\,\mathrm{mol} = -56\,840\,\mathrm{J/mol} \approx -56{,}8\,\mathrm{kJ/mol}$.
 5. **Predznak:** raztopina se je segrela, zato je reakcija eksotermna in $\Delta H < 0$.
