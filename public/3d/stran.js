@@ -691,6 +691,7 @@ async function usmeri() {
     aktivno?.unici?.();
   } catch {}
   aktivno = null;
+  window.__atlas = null; // zaprt atlas ne sme ostati v pomnilniku
   const { id, param } = razberi();
   try {
     // Atlas, model in mikroskop rabijo three.js (Safari 16.4+): star brskalnik dobi »posodobi« namesto prazne strani.

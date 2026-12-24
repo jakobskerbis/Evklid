@@ -1033,7 +1033,7 @@ export function odpriModel(el, mod, opts = {}) {
     } catch {}
     if (model?.group) kit?.scene.remove(model.group);
     if (!kit) {
-      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true });
+      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, obUnicenju: () => api.unici() }); // obUnicenju: v lekciji oder opazi, da ga ni več na strani
       poveziGumbVrtenja(btnVrtenje, kit, icon, t);
       oder.append(orodja, povzetekEl);
       kit.naTap((ndc) => {
@@ -1359,15 +1359,17 @@ export function odpriModel(el, mod, opts = {}) {
     // kader modela [središče, polmer] (scripts/preverjanje/preveri-3d-okna.cjs preveri, da je cel v kadru)
     kader: () => kadrModela(),
     unici() {
-      for (const f of pocisti) f();
+      if (unicen) return;
       unicen = true;
+      for (const f of pocisti) f();
       ustaviNamigSij();
       obarvaj(null);
       matObrisa?.dispose();
+      // InstancedMesh ima svoj poslušalec izrisovalnika: nesproščen primerek bi držal platno in ves pregledovalnik.
+      // Pred dispose modela, ker nekateri modeli skupino tam izpraznijo.
+      model?.group?.traverse((o) => o.isInstancedMesh && o.dispose());
       try {
         model?.dispose?.();
-        // InstancedMesh ima svoj poslušalec izrisovalnika: nesproščen primerek bi držal platno in ves pregledovalnik
-        model?.group?.traverse((o) => o.isInstancedMesh && o.dispose());
       } catch {}
       kit?.unici();
       el.replaceChildren();
