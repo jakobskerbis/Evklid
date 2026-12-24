@@ -308,7 +308,7 @@
    "barva": "#2dd4bf",
    "opisOs": "Del, ki poveže možgane s hrbtenjačo. Sam skrbi za dihanje in utrip.",
    "opis": "Povezuje možgane s hrbtenjačo in samodejno uravnava dihanje, srčni utrip in požiranje.",
-   "opisStudij": "Srednji možgani, most in podaljšana hrbtenjača; jedra možganskih živcev III–XII (spinalni del XI je v vratni hrbtenjači), retikularna formacija (budnost), središča za dihanje in krvni obtok, poti (piramidna proga, lemniscus medialis). Križanje piramid na meji s hrbtenjačo. Model se nadaljuje v prva vratna segmenta hrbtenjače.",
+   "opisStudij": "Srednji možgani, most in podaljšana hrbtenjača; jedra možganskih živcev III–XII (spinalni del XI v vratni hrbtenjači), retikularna formacija (budnost), središča za dihanje in obtok, poti (piramidna proga, lemniscus medialis). Piramide se križajo na meji s hrbtenjačo. Model sega v vratno hrbtenjačo.",
    "vozlisca": [
     "deblo (deblo)",
     "deblo (deblo-p)",
@@ -354,7 +354,7 @@
    "la": "Fornix, septum pellucidum",
    "barva": "#7dd3fc",
    "opisOs": "Lok živčnih vlaken pod žuljevim telesom in tanka stena med njima.",
-   "opis": "Forniks (svod) je lok vlaken, ki hipokampus poveže z globokimi deli možganov in je pomemben za spomin. Prozorni pretin je tanka stena med stranskima možganskima prekatoma.",
+   "opis": "Lok vlaken, ki hipokampus poveže z globokimi deli možganov (spomin). Prozorni pretin je tanka stena med stranskima prekatoma.",
    "opisStudij": "Fornix: crus, corpus in columna; večina vlaken gre iz hipokampusa v mamilarna telesca (Papezov krog), snop pred commissura anterior pa v septalna jedra. Septum pellucidum sta dve tanki lamini med sprednjima rogovoma stranskih ventriklov; med njima je včasih votlina (cavum septi pellucidi).",
    "vozlisca": [
     "forniks (bela)",

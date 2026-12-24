@@ -425,6 +425,13 @@ def main(m, naprava):
         else: Q.append((A, B)); lidv.append(a > 0)
     for s in (True, False):
         Vv, Fv = cevke([q for q, l in zip(Q, lidv) if l == s], c["rv"]); kosi.append(dict(vrsta="telo", V=Vv, F=Fv, N=normale(Vv, Fv), del_=np.full(len(Fv), "leca", object), tk=np.full(len(Fv), "vlakna-p" if s else "vlakna", object)))
+    from sum import ocisti, UTEZI
+    vsi = np.vstack([x["V"][np.unique(x["F"])] for x in kosi]); sr = (vsi.max(0) + vsi.min(0)) / 2; r = float(np.abs(vsi - sr).max()) * 1.0001
+    for x in kosi:  # podloge: isti celi položaji kot v zapisi (sum.py), dokler si trikotniki še delijo oglišča (pred UV)
+        if x["vrsta"] != "podloga": continue
+        nova = []; F = ocisti(np.round((x["V"] - sr) / r * 32767).astype(np.int64), x["F"], nova); del_, tk_ = x["del_"][0], x["tk"][0]
+        for q in nova: x.update(V=np.vstack([x["V"], UTEZI @ x["V"][q]]), N=np.vstack([x["N"], e(x["N"][q].sum(0))]))
+        print("podloga", del_, tk_, "dodanih oglišč", len(nova)); x.update(F=F, del_=np.full(len(F), del_, object), tk=np.full(len(F), tk_, object))
     for x in kosi: print(x["vrsta"], len(x["F"]), dict(zip(*np.unique(x["tk"], return_counts=True))))
     pickle.dump(dict(kosi=kosi), open(f"{m}/mreza-{naprava}.pkl", "wb"))
 

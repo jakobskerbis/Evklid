@@ -93,7 +93,7 @@ def zapisi(voz, webp, pot):
     for (del_, tk), s in sorted(voz.items()):
         k = 0; F = []
         for v in s: F.append(v[5] + k); k += len(v[0])
-        V, N_, uv, ao, od = [np.concatenate([v[i] for v in s]) for i in range(5)]; F = np.vstack(F); F = red_ogl(F, k); tri += len(F); u, F2 = np.unique(F, return_index=False, return_inverse=True); prvi = np.full(k, -1); zap = {}; rr = F.ravel(); _, i0 = np.unique(rr, return_index=True); vrst = rr[np.sort(i0)]; prvi[vrst] = np.arange(len(vrst)); F = prvi[F]; V, N_, uv, ao, od = [x[vrst] for x in (V, N_, uv, ao, od)]; k = len(V)
+        V, N_, uv, ao, od = [np.concatenate([v[i] for v in s]) for i in range(5)]; F = np.vstack(F); F = red_ogl(ocisti(np.round((V - sr) / r * 32767).astype(np.int64), F), k); tri += len(F); u, F2 = np.unique(F, return_index=False, return_inverse=True); prvi = np.full(k, -1); zap = {}; rr = F.ravel(); _, i0 = np.unique(rr, return_index=True); vrst = rr[np.sort(i0)]; prvi[vrst] = np.arange(len(vrst)); F = prvi[F]; V, N_, uv, ao, od = [x[vrst] for x in (V, N_, uv, ao, od)]; k = len(V)
         D = np.zeros(k, dtype=[("p", "<i2", 3), ("_", "<i2"), ("n", "i1", 3), ("_2", "i1"), ("uv", "<u2", 2), ("c", "u1", 4)]); D["p"] = np.round((V - sr) / r * 32767); D["n"] = np.round(e(N_) * 127); D["uv"] = np.round(np.clip(uv, 0, 1) * 65535); D["c"][:, 0] = np.round(ao * 255); D["c"][:, 1] = np.round(od * 255); D["c"][:, 3] = 255; b = daj(D.tobytes(), 34962, 20); u32 = k >= 65536; i = daj(F.astype("<u4" if u32 else "<u2").tobytes(), 34963); z = len(acc)
         acc.extend([dict(bufferView=b, byteOffset=0, componentType=5122, normalized=True, count=k, type="VEC3", min=[int(x) for x in D["p"].min(0)], max=[int(x) for x in D["p"].max(0)]), dict(bufferView=b, byteOffset=8, componentType=5120, normalized=True, count=k, type="VEC3"), dict(bufferView=b, byteOffset=12, componentType=5123, normalized=True, count=k, type="VEC2"), dict(bufferView=b, byteOffset=16, componentType=5121, normalized=True, count=k, type="VEC4"), dict(bufferView=i, componentType=5125 if u32 else 5123, count=F.size, type="SCALAR")])
         mes.append(dict(primitives=[dict(attributes=dict(POSITION=z, NORMAL=z + 1, TEXCOORD_0=z + 2, COLOR_0=z + 3), indices=z + 4, material=0)])); ime = f"{del_} ({tk})"; noz.append(dict(name=ime, mesh=len(mes) - 1, scale=[r / 1000] * 3, translation=[float(x) / 1000 for x in sr], extras=dict(name=ime, tkivo=tk, del_=del_))); noz[-1]["extras"]["del"] = noz[-1]["extras"].pop("del_")
@@ -110,3 +110,51 @@ def red_ogl(F, k):
     return F[np.argsort(F.min(1), kind="stable")]
 
 
+UTEZI = np.array([0.3, 0.3, 0.2, 0.2])  # bliže robu kot težišče: štirikotnika z istimi oglišči dobita različni točki
+
+
+def ocisti(Q, F, dodaj=None):
+    """Drobci po kvantizaciji (Q: celi položaji): trikotnik z dvema enakima ogliščema in zloženi trikotniki (ista tri
+    oglišča, nasprotni smeri) odpadejo; igli (tri kolinearna oglišča) se zamenja najdaljši rob s sosedom. Rob dela se ne spremeni.
+    dodaj (seznam): kjer zamenjava roba ni mogoča, dobi štirikotnik novo oglišče (UTEZI); vanj se zapišejo njegova štiri oglišča."""
+    _, w = np.unique(Q, axis=0, return_inverse=True); w = w.ravel()
+    for _ in range(6):
+        G = w[F]; F = F[(G[:, 0] != G[:, 1]) & (G[:, 1] != G[:, 2]) & (G[:, 2] != G[:, 0])]; G = w[F]
+        sodo = np.where((G[:, 0] < G[:, 1]).astype(int) + (G[:, 1] < G[:, 2]) + (G[:, 2] < G[:, 0]) == 2, 1, -1); _, i = np.unique(np.sort(G, 1), axis=0, return_inverse=True); i = i.ravel(); neto = np.bincount(i, sodo)
+        kl = np.flatnonzero(sodo == np.sign(neto[i])); kl = kl[np.argsort(i[kl], kind="stable")]; zap = np.arange(len(kl)) - np.searchsorted(i[kl], i[kl]); F = F[np.sort(kl[zap < np.abs(neto[i[kl]])])]; G = w[F]  # od zloženih ostane presežek ene smeri (robovi dela se ne spremenijo)
+        ploski = np.flatnonzero((np.cross(Q[F[:, 1]] - Q[F[:, 0]], Q[F[:, 2]] - Q[F[:, 0]]) == 0).all(1))
+        if not len(ploski): break
+        rob = {(G[f, j], G[f, (j + 1) % 3]): (f, j) for f in range(len(F)) for j in range(3)}; F = F.copy(); dotaknjeni = set()
+        for f in ploski:
+            j = int(np.argmax([((Q[F[f, (q + 1) % 3]] - Q[F[f, q]]) ** 2).sum() for q in range(3)])); a, b, c = F[f, j], F[f, (j + 1) % 3], F[f, (j + 2) % 3]; o = rob.get((w[b], w[a]))
+            if o is None or f in dotaknjeni or o[0] in dotaknjeni: continue
+            g, q = o; b2, a2, d = F[g, q], F[g, (q + 1) % 3], F[g, (q + 2) % 3]
+            if a2 != a or b2 != b or (w[c], w[d]) in rob or (w[d], w[c]) in rob: continue  # šiv UV ali rob že obstaja
+            F[f] = [c, a, d]; F[g] = [d, b, c]; dotaknjeni |= {f, g}
+        if not dotaknjeni: break
+    norm = lambda t: np.cross(Q[t[1]] - Q[t[0]], Q[t[2]] - Q[t[0]]).astype(float); F = F.tolist()
+    for _ in range(24):  # rob s tremi ali več ploskvami (dve gubi se dotikata): v paru nasprotnih ploskev se rob zamenja, izbran je najbolj raven par
+        ob = {}
+        for f, t in enumerate(F):
+            for j in range(3): ob.setdefault(tuple(sorted((w[t[j]], w[t[(j + 1) % 3]]))), []).append((f, j))
+        slabi = [l for l in ob.values() if len(l) > 2]; n = 0
+        for l in slabi:
+            naj = None
+            for f, j in l:
+                for g, q in l:
+                    a, b, c = F[f][j], F[f][(j + 1) % 3], F[f][(j + 2) % 3]
+                    if f >= g or F[g][q] != b or F[g][(q + 1) % 3] != a: continue
+                    d = F[g][(q + 2) % 3]
+                    if w[c] == w[d] or tuple(sorted((w[c], w[d]))) in ob: continue
+                    N = [norm(t) for t in ([a, b, c], [b, a, d], [c, a, d], [d, b, c])]; L = [np.linalg.norm(x) for x in N]
+                    if min(L) == 0: continue
+                    m = N[0] + N[1]; oc = min(x @ m / y for x, y in zip(N[2:], L[2:])) / (np.linalg.norm(m) + 1e-9)
+                    if naj is None or oc > naj[0]: naj = (oc, f, g, [c, a, d], [d, b, c])
+            if naj is None and dodaj is not None:
+                par = [(f, j, g, q) for f, j in l for g, q in l if f < g and F[g][q] == F[f][(j + 1) % 3] and F[g][(q + 1) % 3] == F[f][j]]
+                if not par: continue
+                f, j, g, q = max(par, key=lambda x: norm(F[x[0]]) @ norm(F[x[2]]) / (np.linalg.norm(norm(F[x[0]])) * np.linalg.norm(norm(F[x[2]])) + 1e-9)); a, b, c, d = F[f][j], F[f][(j + 1) % 3], F[f][(j + 2) % 3], F[g][(q + 2) % 3]
+                m = len(Q); dodaj.append([a, b, c, d]); Q = np.vstack([Q, np.round(UTEZI @ Q[[a, b, c, d]]).astype(np.int64)]); w = np.r_[w, w.max() + 1]; F[f], F[g] = [c, a, m], [d, b, m]; F += [[b, c, m], [a, d, m]]; n += 1; break
+            if naj: F[naj[1]], F[naj[2]] = naj[3], naj[4]; n += 1; break  # po eni zamenjavi se robovi preštejejo znova
+        if not n: break
+    return np.array(F, np.int64)
