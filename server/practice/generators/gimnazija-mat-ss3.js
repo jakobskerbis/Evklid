@@ -2,7 +2,8 @@
 // Prvi tip je v dodatne-mat-ss34.js (dod-mat-ss34-*); tu so modeli iz življenja, obratne naloge,
 // pojmovna izbira in večkoračne naloge. Merila: docs/kakovost.md §2. Vsi rezultati so izračunani
 // v kodi iz istih (zaokroženih) števil, ki jih vidi dijak. Koti: stopinje (°) ali radiani, kot piše.
-import { g } from "../rng.js";
+import { g, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, fr, sg, pickAns, name, wrapGens } from "./matura-util.js";
@@ -283,7 +284,7 @@ const trig = {
         hint: usesSin2 ? "Uporabi $\\sin 2x = 2\\sin x\\cos x$, vse prenesi na eno stran in izpostavi skupni faktor. Ne deli z izrazom, ki je lahko 0." : "Izrazi $\\cos 2x$ z eno samo kotno funkcijo in reši kvadratno enačbo.",
         data: { given: [e.eq], find: [ask === "count" ? "\\text{število rešitev}" : ask === "sum" ? "\\text{vsota rešitev}" : "x_{\\max}"] },
         formula: usesSin2 ? ["\\sin 2x = 2\\sin x\\cos x", "A \\cdot B = 0 \\iff A = 0 \\lor B = 0"] : ["\\cos 2x = 2\\cos^2 x - 1 = 1 - 2\\sin^2 x"],
-        solution: `${e.steps.join("\n")}\n$${e.Aeq}$: $x = ${e.A.map((x) => `${x}^\\circ`).join(",\\ ")}$\n$${e.Beq}$: $x = ${e.B.map((x) => `${x}^\\circ`).join(",\\ ")}$\n${ask === "count" ? `Skupaj $${all.length}$ rešitve.` : ask === "sum" ? `Vsota: $${all.join(" + ")} = ${sum(all)}$` : `Največja rešitev: $${Math.max(...all)}^\\circ$`}`,
+        solution: `${e.steps.join("\n")}\n$${e.Aeq}$: $x = ${e.A.map((x) => `${x}^\\circ`).join(",\\ ")}$\n$${e.Beq}$: $x = ${e.B.map((x) => `${x}^\\circ`).join(",\\ ")}$\n${ask === "count" ? `Skupaj $${all.length}$ ${verbOf(all.length, "rešitev", "rešitvi", "rešitve", "rešitev")}.` : ask === "sum" ? `Vsota: $${all.join(" + ")} = ${sum(all)}$` : `Največja rešitev: $${Math.max(...all)}^\\circ$`}`,
       };
     }
     if (t === 1) {
@@ -462,6 +463,7 @@ const sinkos = {
         const ga = 180 - al - be;
         const c = (a * S(ga)) / S(al);
         const askC = r.next() < 0.5;
+        const e = askC ? dodatnaMesta((i) => (a * S(roundHalfUp(ga, 2 + i))) / S(al), c, 2) : mestaZa(ga, 2, (y) => y, 1) - 2;
         return {
           text: `V trikotniku $ABC$ je $a = ${tx(a)}\\ \\mathrm{cm}$, $b = ${tx(b)}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$. ${askC ? "Izračunaj stranico $c$. Zaokroži na dve decimalki." : "Izračunaj kot $\\gamma$ v stopinjah. Zaokroži na eno decimalko."}`,
           answer: askC
@@ -476,7 +478,7 @@ const sinkos = {
           hint: "Iz sinusnega izreka najprej izračunaj kot $\\beta$ nasproti stranice $b$, nato $\\gamma$ iz vsote kotov.",
           data: { given: [`a = ${tx(a)}\\ \\mathrm{cm}`, `b = ${tx(b)}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: [askC ? "c" : "\\gamma"] },
           formula: ["\\sin\\beta = \\dfrac{b\\sin\\alpha}{a}", "\\gamma = 180^\\circ - \\alpha - \\beta", ...(askC ? ["c = \\dfrac{a\\sin\\gamma}{\\sin\\alpha}"] : [])],
-          solution: `$\\sin\\beta = \\dfrac{${tx(b)} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(sb, 4)}$\nKer je $b < a$, je $\\beta$ oster: $\\beta \\approx ${deg(be, 2)}$\n$\\gamma = 180^\\circ - ${al}^\\circ - ${deg(be, 2)} \\approx ${deg(ga, 2)}$${askC ? `\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma}{\\sin ${al}^\\circ} \\approx ${tx(c, 2)}\\ \\mathrm{cm}$` : `\n$\\gamma \\approx ${deg(ga)}$`}`,
+          solution: `$\\sin\\beta = \\dfrac{${tx(b)} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(sb, mestaZa(sb, 4, asinD, 2 + e))}$\nKer je $b < a$, je $\\beta$ oster: $\\beta \\approx ${deg(be, 2 + e)}$\n$\\gamma = 180^\\circ - ${al}^\\circ - ${deg(be, 2 + e)} \\approx ${deg(ga, 2 + e)}$${askC ? `\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma}{\\sin ${al}^\\circ} \\approx ${tx(c, 2)}\\ \\mathrm{cm}$` : `\n$\\gamma \\approx ${deg(ga)}$`}`,
         };
       }
       if (t === 1) {
@@ -511,6 +513,7 @@ const sinkos = {
       const sa = (2 * Sv) / (b * c);
       if (sa >= 1) return null;
       const al = asinD(sa);
+      const k = mestaZa(sa, 4, (x) => asinD(x), 1);
       const ctx = r.pick(["Trikotna njiva", "Trikotno parkirišče", "Trikotna trata"]);
       return {
         text: `${ctx} ima ploščino $${tx(Sv)}\\ \\mathrm{m^2}$. Stranici ob oglišču $A$ merita $b = ${b}\\ \\mathrm{m}$ in $c = ${c}\\ \\mathrm{m}$, kot $\\alpha$ med njima je oster. Kolikšen je $\\alpha$ v stopinjah? Zaokroži na eno decimalko.`,
@@ -522,7 +525,7 @@ const sinkos = {
         hint: "V obrazec za ploščino vstavi znane količine in izrazi $\\sin\\alpha$.",
         data: { given: [`S = ${tx(Sv)}\\ \\mathrm{m^2}`, `b = ${b}\\ \\mathrm{m}`, `c = ${c}\\ \\mathrm{m}`], find: ["\\alpha"] },
         formula: ["S = \\dfrac{1}{2}bc\\sin\\alpha", "\\sin\\alpha = \\dfrac{2S}{bc}"],
-        solution: `$\\sin\\alpha = \\dfrac{2 \\cdot ${tx(Sv)}}{${b} \\cdot ${c}} \\approx ${tx(sa, 4)}$\nKot je oster: $\\alpha = \\arcsin(${tx(sa, 4)})$\n$\\alpha \\approx ${deg(al)}$`,
+        solution: `$\\sin\\alpha = \\dfrac{2 \\cdot ${tx(Sv)}}{${b} \\cdot ${c}} \\approx ${tx(sa, k)}$\nKot je oster: $\\alpha = \\arcsin(${tx(sa, k)})$\n$\\alpha \\approx ${deg(al)}$`,
       };
     }
     // ---------- raven 3 ----------
@@ -592,6 +595,7 @@ const sinkos = {
       const c1 = (a * S(g1)) / S(al);
       const c2 = (a * S(g2)) / S(al);
       const askC = r.next() < 0.5;
+      const e = askC ? dodatnaMesta((i) => (a * S(roundHalfUp(g2, 2 + i))) / S(al), c2, 2) : mestaZa(b2, 2, (y) => y, 1) - 2;
       return {
         text: `Podatkom $a = ${tx(a)}\\ \\mathrm{cm}$, $b = ${b}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$ ustrezata dva trikotnika. V enem je kot $\\beta$ top. ${askC ? "Kolikšna je v tem trikotniku stranica $c$? Zaokroži na dve decimalki." : "Koliko meri ta topi kot $\\beta$ v stopinjah? Zaokroži na eno decimalko."}`,
         answer: askC
@@ -607,7 +611,7 @@ const sinkos = {
         hint: "S sinusnim izrekom izračunaj $\\sin\\beta$. Topi kot z istim sinusom je $180^\\circ - \\beta_1$.",
         data: { given: [`a = ${tx(a)}\\ \\mathrm{cm}`, `b = ${b}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: [askC ? "c" : "\\beta_2"] },
         formula: ["\\sin\\beta = \\dfrac{b\\sin\\alpha}{a}", "\\beta_2 = 180^\\circ - \\beta_1", ...(askC ? ["c = \\dfrac{a\\sin\\gamma}{\\sin\\alpha}"] : [])],
-        solution: `$\\sin\\beta = \\dfrac{${b} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(res.sb, 4)}$\n$\\beta_1 \\approx ${deg(b1, 2)}$, $\\beta_2 = 180^\\circ - \\beta_1 \\approx ${deg(b2, 2)}$${askC ? `\n$\\gamma_2 = 180^\\circ - ${al}^\\circ - \\beta_2 \\approx ${deg(g2, 2)}$\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma_2}{\\sin ${al}^\\circ} \\approx ${tx(c2, 2)}\\ \\mathrm{cm}$` : `\nTopi kot: $\\beta \\approx ${deg(b2)}$`}`,
+        solution: `$\\sin\\beta = \\dfrac{${b} \\cdot \\sin ${al}^\\circ}{${tx(a)}} \\approx ${tx(res.sb, mestaZa(res.sb, 4, asinD, 2 + e))}$\n$\\beta_1 \\approx ${deg(b1, 2 + e)}$, $\\beta_2 = 180^\\circ - \\beta_1 \\approx ${deg(b2, 2 + e)}$${askC ? `\n$\\gamma_2 = 180^\\circ - ${al}^\\circ - \\beta_2 \\approx ${deg(g2, 2 + e)}$\n$c = \\dfrac{${tx(a)} \\cdot \\sin\\gamma_2}{\\sin ${al}^\\circ} \\approx ${tx(c2, 2)}\\ \\mathrm{cm}$` : `\nTopi kot: $\\beta \\approx ${deg(b2)}$`}`,
       };
     }
     // ploščina zemljišča iz treh stranic
@@ -620,6 +624,7 @@ const sinkos = {
     const cg = (a * a + b * b - c * c) / (2 * a * b);
     const ga = acosD(cg);
     const Sv = 0.5 * a * b * S(ga);
+    const k = mestaZa(ga, 2, (y) => 0.5 * a * b * S(y), 1);
     const nm = name(r);
     return {
       text: `${nm} ${g(nm, "je kupil", "je kupila")} trikotno zemljišče s stranicami $a = ${a}\\ \\mathrm{m}$, $b = ${b}\\ \\mathrm{m}$ in $c = ${c}\\ \\mathrm{m}$. Kolikšna je njegova ploščina? Zaokroži na eno decimalko.`,
@@ -631,7 +636,7 @@ const sinkos = {
       hint: "S kosinusnim izrekom izračunaj en kot, nato ploščino iz dveh stranic in sinusa kota med njima.",
       data: { given: [`a = ${a}\\ \\mathrm{m}`, `b = ${b}\\ \\mathrm{m}`, `c = ${c}\\ \\mathrm{m}`], find: ["S"] },
       formula: ["\\cos\\gamma = \\dfrac{a^2 + b^2 - c^2}{2ab}", "S = \\dfrac{1}{2}ab\\sin\\gamma"],
-      solution: `$\\cos\\gamma = \\dfrac{${a}^2 + ${b}^2 - ${c}^2}{2 \\cdot ${a} \\cdot ${b}} = ${ft(a * a + b * b - c * c, 2 * a * b)} \\approx ${tx(cg, 4)}$\n$\\gamma \\approx ${deg(ga, 2)}$\n$S = \\dfrac{1}{2} \\cdot ${a} \\cdot ${b} \\cdot \\sin\\gamma \\approx ${tx(Sv, 1)}\\ \\mathrm{m^2}$`,
+      solution: `$\\cos\\gamma = \\dfrac{${a}^2 + ${b}^2 - ${c}^2}{2 \\cdot ${a} \\cdot ${b}} = ${ft(a * a + b * b - c * c, 2 * a * b)} \\approx ${tx(cg, mestaZa(cg, 4, acosD, k))}$\n$\\gamma \\approx ${deg(ga, k)}$\n$S = \\dfrac{1}{2} \\cdot ${a} \\cdot ${b} \\cdot \\sin\\gamma \\approx ${tx(Sv, 1)}\\ \\mathrm{m^2}$`,
     };
   },
 };
@@ -1192,7 +1197,7 @@ const racio = {
           hint: `Reši ${strict ? "neenačbo" : "enačbo"} $c(x) ${strict ? "<" : "="} ${tx(c0, 2)}$; pomnoži z $x > 0$.`,
           data: { given: [`F = ${F}\\ \\text{€}`, `v = ${tx(v, 2)}\\ \\text{€}`, `c = ${tx(c0, 2)}\\ \\text{€}`], find: ["x"] },
           formula: ["c(x) = \\dfrac{F + vx}{x} = \\dfrac{F}{x} + v", "x = \\dfrac{F}{c - v}"],
-          solution: `$${F} + ${tx(v, 2)}x ${strict ? "<" : "="} ${tx(c0, 2)}x$\n$${F} ${strict ? "<" : "="} ${tx(c0 - v, 2)}x$\n$x ${strict ? ">" : "="} \\dfrac{${F}}{${tx(c0 - v, 2)}} = ${tx(xx)}$\n${strict ? `Najmanjše celo število, večje od $${tx(xx)}$: $${ans}$` : `$x = ${ans}$ izdelkov`}`,
+          solution: `$${F} + ${tx(v, 2)}x ${strict ? "<" : "="} ${tx(c0, 2)}x$\n$${F} ${strict ? "<" : "="} ${tx(c0 - v, 2)}x$\n$x ${strict ? ">" : "="} \\dfrac{${F}}{${tx(c0 - v, 2)}} = ${tx(xx)}$\n${strict ? `Najmanjše celo število, večje od $${tx(xx)}$: $${ans}$` : `$x = ${ans}$ ${verbOf(ans, "izdelek", "izdelka", "izdelki", "izdelkov")}`}`,
         };
       }
       if (t === 1) {

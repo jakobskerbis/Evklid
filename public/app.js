@@ -1752,7 +1752,7 @@ async function selectStudent(id) {
   // Drugi pogledi v premičnih oknih pokažejo podatke novega profila (zgornji so se že osvežili).
   for (const v of floatingViews()) if (!["settings", "progress", "league", "scan", "path", "exams", "competition", "games"].includes(v)) v === "account" ? renderAccount() : initView(v);
   refreshProfileButton();
-  refreshXp();
+  refreshXp().catch(() => null);
   loadPilot(); // naloge za člane pilota (vrstica v Jaz, obvestilo ob prvi prijavi)
   // Vprašalnik zanimanj in vodič prideta šele po prvi rešeni nalogi, na Učni poti (maybeIntro, j 15. 11. 2026).
   state.interestsAsk = null;
@@ -3750,7 +3750,7 @@ async function loadProgress() {
   const FLAG_NAMES = { distress: t("flag.distress"), unsafe: t("flag.unsafe"), injection: t("flag.injection"), offtopic: t("flag.offtopic") };
   const flags = p.flags.filter((f) => f.flag !== "offtopic" && f.flag !== "photo"); // zavrnjena fotografija ni opozorilo za starše
   $("#flags-card").hidden = !flags.length;
-  refreshXp();
+  refreshXp().catch(() => null);
   $("#flag-list").innerHTML = flags
     .map((f) => `<li>${t("prog.flagIn", { when: f.created_at.slice(0, 16), flag: FLAG_NAMES[f.flag] ?? f.flag, title: escapeHtml(f.title) })}</li>`)
     .join("");
@@ -4080,22 +4080,22 @@ async function loadPath(key = state.pathKey) {
   const sid = state.student.id, gen = apiGen;
   const [p, , paths] = await Promise.all([
     api(`/api/students/${state.student.id}/path${q}`).then((x) => keepPath(x, sid, gen)),
-    uni ? loadPrograms(api) : null,
-    pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list)),
+    uni ? loadPrograms(api).catch(() => []) : null,
+    pathsCache.get(pathsUrl) || api(pathsUrl).then((list) => (Array.isArray(list) && pathsCache.set(pathsUrl, list), list), (e) => (e.offline || toast(e.message), [])), // brez povezave: pot iz paketa vaj
   ]);
   pilotCard(); // član pilota: kartica preizkusa znanja nad treningom, v istem izrisu (zgoraj)
   const content = $("#path-content");
   const pathName = (x) => escapeHtml(x.label.replace(/ \((?:UL|UM|UP|UNG) [A-Z]+\)$/, ""));
   const opt = (x) => `<option value="${x.key}" ${x.key === p.key ? "selected" : ""}>${pathName(x)}${uni && x.key === p.defaultKey ? t("path.mySubject") : ""}</option>`;
   const own = uni ? null : paths.find((x) => x.key === p.key);
-  $("#path-select").innerHTML = uni
+  $("#path-select").innerHTML = uni && paths.length
     ? [1, 2, 3, 4, null]
         .map((y) => paths.filter((x) => x.year === y))
         .filter((list) => list.length)
         .map((list) => `<optgroup label="${list[0].year ? t("path.year", { n: list[0].year }) : t("path.electives")}">${list.map(opt).join("")}</optgroup>`)
         .join("")
-    : own
-      ? opt(own)
+    : own || (uni && p.key)
+      ? opt(own || { key: p.key, label: p.label || "" })
       : "";
   $(".path-head").classList.toggle("fixed", !uni);
   // Napis v jeziku učenca: »Matematika, 2. letnik« → »Mathematics, Year 2« (oznaka poti s strežnika je slovenska).

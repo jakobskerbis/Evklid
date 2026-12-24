@@ -3407,7 +3407,7 @@ const BIOTECH_CALC = {
     if (v === 0 && level === 1) {
       const ans = m * 2 ** n;
       return task({
-        text: L(`A PCR starts with ${m} copies of a DNA segment. Assuming every cycle doubles the DNA, how many copies are there after ${n} cycles?`, `PCR ${m} प्रतियों वाले एक DNA खंड से प्रारंभ होता है। यदि प्रत्येक चक्र DNA को दोगुना करे, तो ${n} चक्रों के बाद कितनी प्रतियाँ होंगी?`),
+        text: L(`A PCR starts with ${m} ${m === 1 ? "copy" : "copies"} of a DNA segment. Assuming every cycle doubles the DNA, how many copies are there after ${n} cycles?`, `PCR ${m} प्रतियों वाले एक DNA खंड से प्रारंभ होता है। यदि प्रत्येक चक्र DNA को दोगुना करे, तो ${n} चक्रों के बाद कितनी प्रतियाँ होंगी?`),
         answer: numM(ans, 0, [[2 * m * n, L("Each cycle doubles the amount: use powers of 2, not 2 × n.", "प्रत्येक चक्र मात्रा को दोगुना करता है: 2 × n नहीं, 2 की घात लीजिए।")], [m * 2 ** (n - 1), L(`After ${n} cycles the DNA has doubled ${n} times, not ${n - 1}.`, `${n} चक्रों के बाद DNA ${n} बार दोगुना होता है, ${n - 1} बार नहीं।`)], [m * n ** 2, L("The growth is 2ⁿ, not n².", "वृद्धि 2ⁿ है, n² नहीं।")]]),
         data: { given: [`N_0 = ${m}`, `n = ${n}`], find: ["N"] },
         hint: L("Each cycle (denaturation, annealing, extension) doubles the number of copies.", "प्रत्येक चक्र (विकृतीकरण, तापानुशीतन, प्रसार) प्रतियों की संख्या दोगुनी करता है।"),

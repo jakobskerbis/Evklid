@@ -467,15 +467,17 @@ SKICE.resonanca = (root) => {
     o.m("nu", st(nu) + " Hz");
     o.m("a", st(A, A >= 9.95 ? 0 : 1) + " mm");
     o.s(
-      abs(nu - 4) < 0.15
+      abs(nu - 4) < 0.05
         ? "Resonanca: naprava potiska v ritmu lastne frekvence deske."
-        : nu < 4
-          ? A < 1.35
-            ? "Počasno vzbujanje: deska sproti sledi sili."
-            : "Blizu lastne frekvence: amplituda je večja."
-          : A < 1
-            ? "Prehitro vzbujanje: deska se komaj premakne, ko jo sila že vleče nazaj."
-            : "Nad lastno frekvenco: amplituda je manjša kot v resonanci.",
+        : abs(nu - 4) < 0.15
+          ? "Blizu resonance: frekvenca vzbujanja je tik ob lastni frekvenci deske."
+          : nu < 4
+            ? A < 1.35
+              ? "Počasno vzbujanje: deska sproti sledi sili."
+              : "Blizu lastne frekvence: amplituda je večja."
+            : A < 1
+              ? "Prehitro vzbujanje: deska se komaj premakne, ko jo sila že vleče nazaj."
+              : "Nad lastno frekvenco: amplituda je manjša kot v resonanci.",
     );
     for (const [b, j] of [
       ["sibko", 0],
@@ -553,6 +555,14 @@ SKICE.resonanca = (root) => {
     vse();
   };
   vleci(o.g[3], o.svgs[1], { premik: (X) => nast(z.U(X)) });
+  // Dotik ali klik kjerkoli ob progi (±22 px). »click« in ne »pointerdown«: navpični pomik strani ga ne sproži. Začeti
+  // se mora ob progi (poteg iz grafa vrednosti ne prestavi).
+  const obProgi = (e) => z && abs(e.clientY - o.svgs[1].getBoundingClientRect().top - (z.yb + 42)) <= 22;
+  let zacetek = false;
+  o.svgs[1].addEventListener("pointerdown", (e) => (zacetek = obProgi(e)));
+  o.svgs[1].addEventListener("click", (e) => {
+    if (zacetek && obProgi(e)) nast(z.U(e.clientX - o.svgs[1].getBoundingClientRect().left));
+  });
   o.g[3].addEventListener("keydown", (e) => {
     const d = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 1, PageDown: -1 }[e.key];
     if (d) nast(nu + d);

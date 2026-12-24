@@ -4,6 +4,7 @@
 // sistemi teles in klanec, prožnostna energija in izgube. Merila: docs/kakovost.md §2.
 // Vsi rezultati so izračunani v kodi iz istih (zaokroženih) števil, ki jih vidi dijak.
 import { NAMES, g } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp, fmt } from "../check.js";
 import { tx } from "./mat.js";
 import { num, pickAns, wrapGens } from "./matura-util.js";
@@ -25,7 +26,7 @@ const res = (x, d, unit) => `${ap(x, d)} ${qty(tx(x, d), unit)}`;
 const txr = (x, d) => tx(roundHalfUp(x, d));
 const mid = (x, d, unit) => `${ap(x, d)} ${qty(txr(x, d), unit)}`;
 const pt = (s) => (String(s).startsWith("-") ? `(${s})` : `${s}`);
-const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : d === 3 ? "na tri decimalke" : `na ${d} decimalke`);
+const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : d === 3 ? "na tri decimalke" : `na ${d} ${d < 5 ? "decimalke" : "decimalk"}`);
 const M = (value, why) => ({ value, why });
 const ime = (r) => r.pick(NAMES);
 const rad = (a) => (a * Math.PI) / 180;
@@ -151,7 +152,7 @@ const GENS = [
             [dat("t_1", t1, "min"), dat("v_1", v1, "km/h"), dat("t_2", t2, "min"), dat("v_2", v2, "km/h")],
             ["\\bar v"],
             ["s = v \\cdot t", "\\bar v = \\dfrac{s_1 + s_2}{t_1 + t_2}"],
-            [`$s_1 = v_1 t_1 = ${qty(v1, "km/h")} \\cdot \\dfrac{${t1}}{60}\\ \\mathrm{h} ${mid(s1, 3, "km")}$`, `$s_2 = v_2 t_2 = ${qty(v2, "km/h")} \\cdot \\dfrac{${t2}}{60}\\ \\mathrm{h} ${mid(s2, 3, "km")}$`, `$\\bar v = \\dfrac{s_1 + s_2}{t_1 + t_2} = \\dfrac{${txr(s1 + s2, 3)}\\ \\mathrm{km}}{\\frac{${t1 + t2}}{60}\\ \\mathrm{h}} ${res(vp, 1, "km/h")}$`],
+            [`$s_1 = v_1 t_1 = ${qty(v1, "km/h")} \\cdot \\dfrac{${t1}}{60}\\ \\mathrm{h} ${mid(s1, 3, "km")}$`, `$s_2 = v_2 t_2 = ${qty(v2, "km/h")} \\cdot \\dfrac{${t2}}{60}\\ \\mathrm{h} ${mid(s2, 3, "km")}$`, `$\\bar v = \\dfrac{s_1 + s_2}{t_1 + t_2} = \\dfrac{${v1} \\cdot ${t1} + ${v2} \\cdot ${t2}}{${t1} + ${t2}}\\ \\mathrm{km/h} ${res(vp, 1, "km/h")}$`],
           );
         }
         // Blisk in grom: s = c t, rezultat v km.
@@ -199,7 +200,7 @@ const GENS = [
           given,
           ["t\\ [\\mathrm{min}]"],
           ["t = \\dfrac{d}{v_1 + v_2}", "1\\ \\mathrm{h} = 60\\ \\mathrm{min}"],
-          [`$v_1 t + v_2 t = d$`, tLine, `$t = ${txr(t, 4)} \\cdot 60\\ \\mathrm{min} ${res(tm, 1, "min")}$`],
+          [`$v_1 t + v_2 t = d$`, tLine, `$t = \\dfrac{${d}}{${v1 + v2}} \\cdot 60\\ \\mathrm{min} ${res(tm, 1, "min")}$`],
         );
       }
       if (k === 1) {
@@ -231,7 +232,7 @@ const GENS = [
         [dat("L", L, "m"), dat("D", D, "m"), dat("t", tx(t), "s")],
         ["v\\ [\\mathrm{km/h}]"],
         ["s = D + L", "v = \\dfrac{s}{t}", "1\\ \\mathrm{m/s} = 3{,}6\\ \\mathrm{km/h}"],
-        [`$s = D + L = ${qty(D, "m")} + ${qty(L, "m")} = ${qty(L + D, "m")}$`, `$v = \\dfrac{s}{t} = \\dfrac{${qty(L + D, "m")}}{${qty(tx(t), "s")}} ${mid((L + D) / t, 3, "m/s")}$`, `$v = ${txr((L + D) / t, 3)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v, 1, "km/h")}$`],
+        [`$s = D + L = ${qty(D, "m")} + ${qty(L, "m")} = ${qty(L + D, "m")}$`, `$v = \\dfrac{s}{t} = \\dfrac{${qty(L + D, "m")}}{${qty(tx(t), "s")}} ${mid(v / 3.6, 3, "m/s")}$`, `$v = \\dfrac{${L + D}}{${tx(t)}} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v, 1, "km/h")}$`],
       );
     },
   },
@@ -309,6 +310,7 @@ const GENS = [
           const a = r.dec(4, 8, 1);
           const v0 = kmh(v0k);
           const s = (v0 * v0) / (2 * a);
+          const d = mestaZa(v0, 2, (x) => (x * x) / (2 * a), 1);
           return T(
             `${n} vozi s hitrostjo $${qty(v0k, "km/h")}$ in začne zavirati s stalnim pojemkom velikosti $${qty(tx(a), "m/s^2")}$. Kolikšna je zavorna pot do ustavitve? Zaokroži na eno decimalko.`,
             num(s, 1, [M((v0k * v0k) / (2 * a), "Hitrost najprej pretvori v m/s (deli s 3,6)."), M((v0 * v0) / a, "V formuli s = v₀²/(2a) je v imenovalcu 2a."), M(v0 / (2 * a), "Hitrost moraš kvadrirati.")], "m"),
@@ -316,7 +318,7 @@ const GENS = [
             [dat("v_0", v0k, "km/h"), dat("a", tx(a), "m/s^2")],
             ["s"],
             ["v^2 = v_0^2 - 2 a s", "s = \\dfrac{v_0^2}{2 a} \\quad (v = 0)"],
-            [`$v_0 = \\dfrac{${v0k}}{3{,}6}\\ \\mathrm{m/s} ${mid(v0, 2, "m/s")}$`, `$0 = v_0^2 - 2 a s \\;\\Rightarrow\\; s = \\dfrac{v_0^2}{2 a}$`, `$s = \\dfrac{(${txr(v0, 2)}\\ \\mathrm{m/s})^2}{2 \\cdot ${qty(tx(a), "m/s^2")}} ${res(s, 1, "m")}$`],
+            [`$v_0 = \\dfrac{${v0k}}{3{,}6}\\ \\mathrm{m/s} ${mid(v0, d, "m/s")}$`, `$0 = v_0^2 - 2 a s \\;\\Rightarrow\\; s = \\dfrac{v_0^2}{2 a}$`, `$s = \\dfrac{(${txr(v0, d)}\\ \\mathrm{m/s})^2}{2 \\cdot ${qty(tx(a), "m/s^2")}} ${res(s, 1, "m")}$`],
           );
         }
         if (k === 1) {
@@ -355,7 +357,7 @@ const GENS = [
           [dat("t", t, "s"), dat("s", s, "m")],
           ["v"],
           ["s = \\dfrac{a t^2}{2}", "v = a \\cdot t"],
-          [`$a = \\dfrac{2 s}{t^2} = \\dfrac{2 \\cdot ${qty(s, "m")}}{(${qty(t, "s")})^2} ${mid(a, 4, "m/s^2")}$`, `$v = a t = ${txr(a, 4)}\\ \\mathrm{m/s^2} \\cdot ${qty(t, "s")} ${res(v, 1, "m/s")}$`, `(Preverba: $v = \\dfrac{2 s}{t}$, ker je povprečna hitrost $\\dfrac{v}{2}$.)`],
+          [`$a = \\dfrac{2 s}{t^2} = \\dfrac{2 \\cdot ${qty(s, "m")}}{(${qty(t, "s")})^2} ${mid(a, 4, "m/s^2")}$`, `$v = a t = \\dfrac{2 \\cdot ${qty(s, "m")}}{(${qty(t, "s")})^2} \\cdot ${qty(t, "s")} ${res(v, 1, "m/s")}$`, `(Preverba: $v = \\dfrac{2 s}{t}$, ker je povprečna hitrost $\\dfrac{v}{2}$.)`],
         );
       }
       const k = r.int(0, 2);
@@ -367,6 +369,7 @@ const GENS = [
         const v0 = kmh(v0k);
         const sr = v0 * tr;
         const sz = (v0 * v0) / (2 * a);
+        const mest = 2 + dodatnaMesta((e) => roundHalfUp(sr, 2 + e) + roundHalfUp(sz, 2 + e), sr + sz, 1);
         return T(
           `${n} vozi s hitrostjo $${qty(v0k, "km/h")}$, ko na cesto skoči srna. Reakcijski čas je $${qty(tx(tr), "s")}$, nato avto zavira s pojemkom $${qty(tx(a), "m/s^2")}$. Kolikšna je ustavitvena pot (od opazitve do ustavitve)? Zaokroži na eno decimalko.`,
           num(sr + sz, 1, [M(sz, "Med reakcijskim časom avto še vozi s polno hitrostjo; prištej reakcijsko pot."), M(v0k * tr + (v0k * v0k) / (2 * a), "Hitrost najprej pretvori v m/s."), M(sr + (v0 * v0) / a, "Zavorna pot je v₀²/(2a).")], "m"),
@@ -374,7 +377,7 @@ const GENS = [
           [dat("v_0", v0k, "km/h"), dat("t_r", tx(tr), "s"), dat("a", tx(a), "m/s^2")],
           ["s"],
           ["s_r = v_0 \\cdot t_r", "s_z = \\dfrac{v_0^2}{2 a}", "s = s_r + s_z"],
-          [`$v_0 = \\dfrac{${v0k}}{3{,}6}\\ \\mathrm{m/s} ${mid(v0, 3, "m/s")}$`, `$s_r = v_0 t_r ${mid(sr, 2, "m")}$`, `$s_z = \\dfrac{v_0^2}{2 a} ${mid(sz, 2, "m")}$`, `$s = s_r + s_z ${res(sr + sz, 1, "m")}$`],
+          [`$v_0 = \\dfrac{${v0k}}{3{,}6}\\ \\mathrm{m/s} ${mid(v0, 3, "m/s")}$`, `$s_r = v_0 t_r ${mid(sr, mest, "m")}$`, `$s_z = \\dfrac{v_0^2}{2 a} ${mid(sz, mest, "m")}$`, `$s = s_r + s_z ${res(sr + sz, 1, "m")}$`],
         );
       }
       if (k === 1) {
@@ -384,6 +387,7 @@ const GENS = [
         const a = r.dec(5, 8, 1);
         const v = -a * tr + Math.sqrt((a * tr) ** 2 + 2 * a * d);
         const vk = v * 3.6;
+        const mest = mestaZa(v, 3, (x) => x * 3.6, 1);
         return T(
           `${n} opazi oviro $${qty(d, "m")}$ pred avtom. Reakcijski čas je $${qty(tx(tr), "s")}$, največji pojemek pri zaviranju $${qty(tx(a), "m/s^2")}$. Kolikšna je največja hitrost, pri kateri se še ustavi pred oviro? Rezultat zapiši v km/h in zaokroži na eno decimalko.`,
           num(vk, 1, [M(Math.sqrt(2 * a * d) * 3.6, "Upoštevaj tudi pot, ki jo avto prevozi med reakcijskim časom."), M(v, "To je hitrost v m/s; pretvori jo v km/h."), M((d / tr) * 3.6, "Zavorna pot ni nič: ustavitvena pot je reakcijska plus zavorna.")], "km/h"),
@@ -391,7 +395,7 @@ const GENS = [
           [dat("d", d, "m"), dat("t_r", tx(tr), "s"), dat("a", tx(a), "m/s^2")],
           ["v_{\\max}\\ [\\mathrm{km/h}]"],
           ["v \\cdot t_r + \\dfrac{v^2}{2 a} = d", "v = -a t_r + \\sqrt{(a t_r)^2 + 2 a d}"],
-          [`$v t_r + \\dfrac{v^2}{2 a} = d \\;\\Rightarrow\\; v^2 + 2 a t_r v - 2 a d = 0$`, `$v = -a t_r + \\sqrt{(a t_r)^2 + 2 a d} = -${txr(a * tr, 2)} + \\sqrt{${txr((a * tr) ** 2, 4)} + ${txr(2 * a * d, 2)}}\\ \\mathrm{m/s} ${mid(v, 3, "m/s")}$`, `$v = ${txr(v, 3)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(vk, 1, "km/h")}$`],
+          [`$v t_r + \\dfrac{v^2}{2 a} = d \\;\\Rightarrow\\; v^2 + 2 a t_r v - 2 a d = 0$`, `$v = -a t_r + \\sqrt{(a t_r)^2 + 2 a d} = -${txr(a * tr, 2)} + \\sqrt{${txr((a * tr) ** 2, 4)} + ${txr(2 * a * d, 2)}}\\ \\mathrm{m/s} ${mid(v, mest, "m/s")}$`, `$v = ${txr(v, mest)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(vk, 1, "km/h")}$`],
         );
       }
       // Pospeševalni pas: pospešek ali čas iz dveh hitrosti in poti.
@@ -405,6 +409,7 @@ const GENS = [
       const intro = `Avto na pospeševalnem pasu avtoceste enakomerno pospeši s $${qty(v1k, "km/h")}$ na $${qty(v2k, "km/h")}$ na poti $${qty(s, "m")}$.`;
       if (r.next() < 0.5) {
         const a = (v2 * v2 - v1 * v1) / (2 * s);
+        const mest = 2 + dodatnaMesta((e) => (roundHalfUp(v2 * v2, 2 + e) - roundHalfUp(v1 * v1, 2 + e)) / (2 * s), a, 2);
         return T(
           `${intro} Kolikšen je pospešek? Zaokroži na dve decimalki.`,
           acc(a, 2, [M((v2k * v2k - v1k * v1k) / (2 * s), "Hitrosti najprej pretvori v m/s."), M((v2 - v1) ** 2 / (2 * s), "V formuli je razlika kvadratov hitrosti, ne kvadrat razlike."), M((v2 * v2 - v1 * v1) / s, "Iz v₂² − v₁² = 2as deliš z 2s.")]),
@@ -412,7 +417,7 @@ const GENS = [
           given,
           ["a"],
           ["v_2^2 = v_1^2 + 2 a s", "a = \\dfrac{v_2^2 - v_1^2}{2 s}"],
-          [conv, `$a = \\dfrac{v_2^2 - v_1^2}{2 s} = \\dfrac{${txr(v2 * v2, 2)} - ${txr(v1 * v1, 2)}}{2 \\cdot ${s}}\\ \\mathrm{m/s^2} ${res(a, 2, "m/s^2")}$`],
+          [conv, `$a = \\dfrac{v_2^2 - v_1^2}{2 s} = \\dfrac{${txr(v2 * v2, mest)} - ${txr(v1 * v1, mest)}}{2 \\cdot ${s}}\\ \\mathrm{m/s^2} ${res(a, 2, "m/s^2")}$`],
         );
       }
       const t = (2 * s) / (v1 + v2);
@@ -423,7 +428,7 @@ const GENS = [
         given,
         ["t"],
         ["s = \\dfrac{v_1 + v_2}{2} \\cdot t", "t = \\dfrac{2 s}{v_1 + v_2}"],
-        [conv, `$\\bar v = \\dfrac{v_1 + v_2}{2} ${mid((v1 + v2) / 2, 3, "m/s")}$`, `$t = \\dfrac{s}{\\bar v} = \\dfrac{2 \\cdot ${qty(s, "m")}}{${txr(v1 + v2, 3)}\\ \\mathrm{m/s}} ${res(t, 1, "s")}$`],
+        [conv, `$\\bar v = \\dfrac{v_1 + v_2}{2} ${mid((v1 + v2) / 2, 3, "m/s")}$`, `$t = \\dfrac{s}{\\bar v} = \\dfrac{2 \\cdot ${qty(s, "m")}}{\\frac{${v1k} + ${v2k}}{3{,}6}\\ \\mathrm{m/s}} ${res(t, 1, "s")}$`],
       );
     },
   },
@@ -551,6 +556,7 @@ const GENS = [
         const up = r.next() < 0.6;
         const disc = Math.sqrt(v0 * v0 + 2 * GZ * h0);
         const t = ((up ? v0 : -v0) + disc) / GZ;
+        const mest = mestaZa(disc, 3, (x) => ((up ? v0 : -v0) + x) / GZ, 2);
         const other = ((up ? -v0 : v0) + disc) / GZ;
         return T(
           `${n} z balkona, $${qty(tx(h0), "m")}$ nad tlemi, vrže žogo navpično ${up ? "navzgor" : "navzdol"} s hitrostjo $${qty(v0, "m/s")}$. Čez koliko časa žoga pade na tla? ${noAir} Zaokroži na dve decimalki.`,
@@ -559,7 +565,7 @@ const GENS = [
           [dat("h_0", tx(h0), "m"), dat("v_0", v0, "m/s"), gD()],
           ["t"],
           [`y = h_0 ${up ? "+" : "-"} v_0 t - \\dfrac{g t^2}{2} = 0`, `t = \\dfrac{${up ? "" : "-"}v_0 + \\sqrt{v_0^2 + 2 g h_0}}{g}`],
-          [`$\\dfrac{g}{2} t^2 ${up ? "-" : "+"} v_0 t - h_0 = 0$`, `$\\sqrt{v_0^2 + 2 g h_0} = \\sqrt{${v0 * v0} + 2 \\cdot ${G_TEX} \\cdot ${tx(h0)}}\\ \\mathrm{m/s} ${mid(disc, 3, "m/s")}$`, `$t = \\dfrac{${up ? "" : "-"}${v0} + ${txr(disc, 3)}}{${G_TEX}}\\ \\mathrm{s} ${res(t, 2, "s")}$ (pozitivna rešitev)`],
+          [`$\\dfrac{g}{2} t^2 ${up ? "-" : "+"} v_0 t - h_0 = 0$`, `$\\sqrt{v_0^2 + 2 g h_0} = \\sqrt{${v0 * v0} + 2 \\cdot ${G_TEX} \\cdot ${tx(h0)}}\\ \\mathrm{m/s} ${mid(disc, mest, "m/s")}$`, `$t = \\dfrac{${up ? "" : "-"}${v0} + ${txr(disc, mest)}}{${G_TEX}}\\ \\mathrm{s} ${res(t, 2, "s")}$ (pozitivna rešitev)`],
         );
       }
       if (k === 1) {
@@ -700,6 +706,7 @@ const GENS = [
         const F = r.int(20, 150);
         const al = r.pick([20, 25, 30, 35, 40, 45, 50, 60]);
         const a = (F * Math.cos(rad(al))) / m;
+        const mest = mestaZa(a * m, 2, (x) => x / m, 2);
         return T(
           `${n} vleče sani z maso $${qty(m, "kg")}$ po gladkem ledu (brez trenja) z vrvjo, ki oklepa z vodoravnico kot $${al}^\\circ$. Sila vrvi je $${qty(F, "N")}$. Kolikšen je pospešek sani? Zaokroži na dve decimalki.`,
           acc(a, 2, [M(F / m, "Sani pospešuje le vodoravna komponenta sile: F·cos α."), M((F * Math.sin(rad(al))) / m, "Vodoravna komponenta je F·cos α (kot merimo od vodoravnice)."), M(F * Math.cos(rad(al)) * m, "Pospešek je sila deljena z maso.")]),
@@ -707,7 +714,7 @@ const GENS = [
           [dat("m", m, "kg"), dat("\\alpha", `${al}^\\circ`, ""), dat("F", F, "N")],
           ["a"],
           ["F_x = F \\cos\\alpha", "a = \\dfrac{F_x}{m}"],
-          [`$F_x = F \\cos\\alpha = ${F}\\ \\mathrm{N} \\cdot \\cos ${al}^\\circ ${mid(F * Math.cos(rad(al)), 2, "N")}$`, `$a = \\dfrac{F_x}{m} = \\dfrac{${txr(F * Math.cos(rad(al)), 2)}\\ \\mathrm{N}}{${qty(m, "kg")}} ${res(a, 2, "m/s^2")}$`],
+          [`$F_x = F \\cos\\alpha = ${F}\\ \\mathrm{N} \\cdot \\cos ${al}^\\circ ${mid(a * m, mest, "N")}$`, `$a = \\dfrac{F_x}{m} = \\dfrac{${txr(a * m, mest)}\\ \\mathrm{N}}{${qty(m, "kg")}} ${res(a, 2, "m/s^2")}$`],
         );
       }
       const k = r.int(0, 2);
@@ -717,11 +724,11 @@ const GENS = [
         const kt = r.int(10, 40) / 100;
         const m2 = roundHalfUp(kt * m1 + r.dec(0.3, 2, 1), 1);
         const a = ((m2 - kt * m1) * GZ) / (m1 + m2);
-        const askT = r.next() < 0.4;
+        const askT = r.next() < 0.4, ka = mestaZa(a, 4, (x) => m2 * (GZ - x), 2);
         const intro = `Klada z maso $${qty(tx(m1), "kg")}$ leži na vodoravni mizi (koeficient trenja $${tx(kt)}$). Z lahko vrvjo prek škripca na robu mize je povezana z utežjo z maso $${qty(tx(m2), "kg")}$, ki prosto visi.`;
         const given = [dat("m_1", tx(m1), "kg"), dat("k_{tr}", tx(kt), ""), dat("m_2", tx(m2), "kg"), gD()];
         const s1 = `$(m_1 + m_2) a = m_2 g - k_{tr} m_1 g$`;
-        const s2 = `$a = \\dfrac{(${tx(m2)} - ${tx(kt)} \\cdot ${tx(m1)}) \\cdot ${G_TEX}}{${tx(m1)} + ${tx(m2)}}\\ \\mathrm{m/s^2} ${askT ? mid(a, 4, "m/s^2") : res(a, 2, "m/s^2")}$`;
+        const s2 = `$a = \\dfrac{(${tx(m2)} - ${tx(kt)} \\cdot ${tx(m1)}) \\cdot ${G_TEX}}{${tx(m1)} + ${tx(m2)}}\\ \\mathrm{m/s^2} ${askT ? mid(a, ka, "m/s^2") : res(a, 2, "m/s^2")}$`;
         if (askT) {
           const Tv = m2 * (GZ - a);
           return T(
@@ -731,7 +738,7 @@ const GENS = [
             given,
             ["F_v"],
             ["a = \\dfrac{(m_2 - k_{tr} m_1) g}{m_1 + m_2}", "m_2 a = m_2 g - F_v"],
-            [s1, s2, `$F_v = m_2 (g - a) = ${tx(m2)} \\cdot (${G_TEX} - ${txr(a, 4)})\\ \\mathrm{N} ${res(Tv, 2, "N")}$`],
+            [s1, s2, `$F_v = m_2 (g - a) = ${tx(m2)} \\cdot (${G_TEX} - ${txr(a, ka)})\\ \\mathrm{N} ${res(Tv, 2, "N")}$`],
           );
         }
         return T(
@@ -749,6 +756,7 @@ const GENS = [
         const al = r.pick([25, 30, 35, 40, 45, 50]);
         const kt = r.int(10, Math.min(40, Math.floor(Math.tan(rad(al)) * 100) - 10)) / 100;
         const a = GZ * (Math.sin(rad(al)) - kt * Math.cos(rad(al)));
+        const mest = 4 + dodatnaMesta((e) => GZ * (roundHalfUp(Math.sin(rad(al)), 4 + e) - kt * roundHalfUp(Math.cos(rad(al)), 4 + e)), a, 2);
         const what = r.pick(["Zaboj drsi", "Sani drsijo", "Smučar drsi", "Klada drsi"]);
         return T(
           `${what} po klancu z naklonom $${al}^\\circ$ navzdol. Koeficient trenja je $${tx(kt)}$. Kolikšen je pospešek? Zaokroži na dve decimalki.`,
@@ -757,7 +765,7 @@ const GENS = [
           [dat("\\alpha", `${al}^\\circ`, ""), dat("k_{tr}", tx(kt), ""), gD()],
           ["a"],
           ["m a = m g \\sin\\alpha - k_{tr} m g \\cos\\alpha", "a = g (\\sin\\alpha - k_{tr} \\cos\\alpha)"],
-          [`$F_\\parallel = m g \\sin\\alpha$, $N = m g \\cos\\alpha$, $F_{tr} = k_{tr} m g \\cos\\alpha$`, `$a = g (\\sin\\alpha - k_{tr} \\cos\\alpha) = ${G_TEX} \\cdot (${txr(Math.sin(rad(al)), 4)} - ${tx(kt)} \\cdot ${txr(Math.cos(rad(al)), 4)})\\ \\mathrm{m/s^2}$`, `$a ${res(a, 2, "m/s^2")}$`],
+          [`$F_\\parallel = m g \\sin\\alpha$, $N = m g \\cos\\alpha$, $F_{tr} = k_{tr} m g \\cos\\alpha$`, `$a = g (\\sin\\alpha - k_{tr} \\cos\\alpha) = ${G_TEX} \\cdot (${txr(Math.sin(rad(al)), mest)} - ${tx(kt)} \\cdot ${txr(Math.cos(rad(al)), mest)})\\ \\mathrm{m/s^2}$`, `$a ${res(a, 2, "m/s^2")}$`],
         );
       }
       // Dva zaboja, ki se dotikata: sila med njima.
@@ -774,7 +782,7 @@ const GENS = [
         [dat("m_1", m1, "kg"), dat("m_2", m2, "kg"), dat("F", F, "N")],
         ["F_{12}"],
         ["a = \\dfrac{F}{m_1 + m_2}", "F_{12} = m_2 a"],
-        [`$a = \\dfrac{F}{m_1 + m_2} = \\dfrac{${qty(F, "N")}}{${qty(m1 + m2, "kg")}} ${mid(a, 4, "m/s^2")}$`, `$F_{12} = m_2 a = ${m2} \\cdot ${txr(a, 4)}\\ \\mathrm{N} ${res(F12, 1, "N")}$`],
+        [`$a = \\dfrac{F}{m_1 + m_2} = \\dfrac{${qty(F, "N")}}{${qty(m1 + m2, "kg")}} ${mid(a, 4, "m/s^2")}$`, `$F_{12} = m_2 a = \\dfrac{${m2} \\cdot ${F}}{${m1 + m2}}\\ \\mathrm{N} ${res(F12, 1, "N")}$`],
       );
     },
   },
@@ -893,6 +901,7 @@ const GENS = [
           const v = roundHalfUp(r.dec(0.35, 0.85, 2) * vmax, 1);
           const Wp = m * GZ * h;
           const Wk = (m * v * v) / 2;
+          const mest = 2 + dodatnaMesta((e) => roundHalfUp(Wp, 2 + e) - roundHalfUp(Wk, 2 + e), Wp - Wk, 0);
           return T(
             `${n} se s sanmi (skupna masa $${qty(m, "kg")}$) spusti iz mirovanja z vrha hriba, ki je $${qty(tx(h), "m")}$ višje od vznožja. Ob vznožju ima hitrost $${qty(tx(v), "m/s")}$. Koliko mehanske energije se je zaradi trenja in upora pretvorilo v notranjo energijo? Zaokroži na celo število.`,
             num(Wp - Wk, 0, [M(Wp, "To je vsa začetna energija; del je ostal kot kinetična energija."), M(Wk, "To je kinetična energija ob vznožju, ne izguba."), M(Wp - m * v * v, "Pozabil si faktor ½ pri kinetični energiji.")], "J"),
@@ -900,7 +909,7 @@ const GENS = [
             [dat("m", m, "kg"), dat("h", tx(h), "m"), dat("v", tx(v), "m/s"), gD()],
             ["\\Delta W"],
             ["W_p = m g h", "W_k = \\dfrac{m v^2}{2}", "\\Delta W = W_p - W_k"],
-            [`$W_p = m g h = ${m} \\cdot ${G_TEX} \\cdot ${tx(h)}\\ \\mathrm{J} ${mid(Wp, 2, "J")}$`, `$W_k = \\dfrac{m v^2}{2} = \\dfrac{${m} \\cdot ${tx(v)}^2}{2}\\ \\mathrm{J} ${mid(Wk, 2, "J")}$`, `$\\Delta W = W_p - W_k ${res(Wp - Wk, 0, "J")}$`],
+            [`$W_p = m g h = ${m} \\cdot ${G_TEX} \\cdot ${tx(h)}\\ \\mathrm{J} ${mid(Wp, mest, "J")}$`, `$W_k = \\dfrac{m v^2}{2} = \\dfrac{${m} \\cdot ${tx(v)}^2}{2}\\ \\mathrm{J} ${mid(Wk, mest, "J")}$`, `$\\Delta W = W_p - W_k ${res(Wp - Wk, 0, "J")}$`],
           );
         }
         // Hitrost na dani višini pri poševnem metu (smer ni pomembna).
@@ -934,7 +943,7 @@ const GENS = [
           [dat("m", tx(m), "kg"), dat("h", tx(h), "m"), dat("k", kv, "N/m"), gD()],
           ["x\\ [\\mathrm{cm}]"],
           ["m g (h + x) = \\dfrac{k x^2}{2}", "x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k}"],
-          [`$m g (h + x) = \\dfrac{k x^2}{2} \\;\\Rightarrow\\; k x^2 - 2 m g x - 2 m g h = 0$`, `$m g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(mg, 3, "N")}$`, `$x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k} ${mid(x, 4, "m")}$ (pozitivna rešitev)`, `$x ${res(x * 100, 1, "cm")}$`],
+          [`$m g (h + x) = \\dfrac{k x^2}{2} \\;\\Rightarrow\\; k x^2 - 2 m g x - 2 m g h = 0$`, `$m g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(mg, 3, "N")}$`, `$x = \\dfrac{m g + \\sqrt{(m g)^2 + 2 k m g h}}{k} ${mid(x, mestaZa(x, 4, (y) => y * 100, 1), "m")}$ (pozitivna rešitev)`, `$x ${res(x * 100, 1, "cm")}$`],
         );
       }
       if (k === 1) {
@@ -945,6 +954,7 @@ const GENS = [
         const kt = r.int(10, 50) / 100;
         const x = xc / 100;
         const s = (kv * x * x) / (2 * kt * m * GZ);
+        const mest = 4 + dodatnaMesta((e) => roundHalfUp((kv * x * x) / 2, 4 + e) / roundHalfUp(kt * m * GZ, 4 + e), s, 2);
         return T(
           `Klado z maso $${qty(tx(m), "kg")}$ potisnemo ob vzmet s koeficientom $${qty(kv, "N/m")}$ in vzmet stisnemo za $${qty(xc, "cm")}$. Ko klado spustimo, jo vzmet požene po vodoravni podlagi s koeficientom trenja $${tx(kt)}$. Koliko poti opravi klada do ustavitve (od začetne lege)? Zaokroži na dve decimalki.`,
           num(s, 2, [M((kv * xc * xc) / (2 * kt * m * GZ), "Skrček pretvori v metre."), M((kv * x * x) / (2 * kt * m), "Sila trenja je k_tr·m·g: ne pozabi g."), M((kv * x * x) / (kt * m * GZ), "Prožnostna energija je k x²/2.")], "m"),
@@ -952,7 +962,7 @@ const GENS = [
           [dat("m", tx(m), "kg"), dat("k", kv, "N/m"), dat("x", xc, "cm"), dat("k_{tr}", tx(kt), ""), gD()],
           ["s"],
           ["\\dfrac{k x^2}{2} = k_{tr} m g s", "s = \\dfrac{k x^2}{2 k_{tr} m g}"],
-          [`$W_{pr} = \\dfrac{k x^2}{2} = \\dfrac{${kv} \\cdot ${tx(x)}^2}{2}\\ \\mathrm{J} ${mid((kv * x * x) / 2, 4, "J")}$`, `$F_{tr} = k_{tr} m g = ${tx(kt)} \\cdot ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(kt * m * GZ, 4, "N")}$`, `$s = \\dfrac{W_{pr}}{F_{tr}} ${res(s, 2, "m")}$`],
+          [`$W_{pr} = \\dfrac{k x^2}{2} = \\dfrac{${kv} \\cdot ${tx(x)}^2}{2}\\ \\mathrm{J} ${mid((kv * x * x) / 2, mest, "J")}$`, `$F_{tr} = k_{tr} m g = ${tx(kt)} \\cdot ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${mid(kt * m * GZ, mest, "N")}$`, `$s = \\dfrac{W_{pr}}{F_{tr}} ${res(s, 2, "m")}$`],
         );
       }
       // Nihalo: hitrost v najnižji legi iz kota odklona.
@@ -960,6 +970,7 @@ const GENS = [
       const al = r.pick([20, 25, 30, 35, 40, 45, 50, 60, 70]);
       const hh = l * (1 - Math.cos(rad(al)));
       const v = Math.sqrt(2 * GZ * hh);
+      const mest = mestaZa(hh, 4, (x) => Math.sqrt(2 * GZ * x), 2);
       return T(
         `Nitno nihalo z dolžino $${qty(tx(l), "m")}$ odklonimo za kot $${al}^\\circ$ od navpičnice in spustimo iz mirovanja. Kolikšna je hitrost kroglice v najnižji legi? Zračni upor zanemari. Zaokroži na dve decimalki.`,
         num(v, 2, [M(Math.sqrt(2 * GZ * l), "Kroglica ne pade za vso dolžino niti: h = l (1 − cos α)."), M(Math.sqrt(2 * GZ * l * Math.cos(rad(al))), "Višinska razlika je l − l cos α, ne l cos α."), M(Math.sqrt(2 * GZ * l * Math.sin(rad(al))), "Kot merimo od navpičnice: višinska razlika je l (1 − cos α).")], "m/s"),
@@ -967,7 +978,7 @@ const GENS = [
         [dat("l", tx(l), "m"), dat("\\alpha", `${al}^\\circ`, ""), gD()],
         ["v"],
         ["h = l (1 - \\cos\\alpha)", "m g h = \\dfrac{m v^2}{2} \\;\\Rightarrow\\; v = \\sqrt{2 g h}"],
-        [`$h = l (1 - \\cos\\alpha) = ${tx(l)} \\cdot (1 - \\cos ${al}^\\circ)\\ \\mathrm{m} ${mid(hh, 4, "m")}$`, `$v = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${txr(hh, 4)}}\\ \\mathrm{m/s} ${res(v, 2, "m/s")}$`],
+        [`$h = l (1 - \\cos\\alpha) = ${tx(l)} \\cdot (1 - \\cos ${al}^\\circ)\\ \\mathrm{m} ${mid(hh, mest, "m")}$`, `$v = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${txr(hh, mest)}}\\ \\mathrm{m/s} ${res(v, 2, "m/s")}$`],
       );
     },
   },

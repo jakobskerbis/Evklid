@@ -1,7 +1,8 @@
 // Generatorji za teme, ki prej niso imele nalog (mat-ss34). Merila: docs/kakovost.md §2.
 // Gimnazija, 3. in 4. letnik (vključno z maturo). Odgovori, ki bi bili izrazi, so
 // preoblikovani v število (vrednost v točki, koeficient, ulomek a/b) ali v izbiro (options_tex).
-import { NAMES, choices, g } from "../rng.js";
+import { NAMES, choices, g, nOf, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { tocnaSkupina, naPolovici, neutezenoBlizu } from "./povprecje-skupin.js";
@@ -798,6 +799,7 @@ const GENS = [
         const al = r.pick([35, 40, 50, 55, 65, 70, 75, 80, 100, 110, 115, 125, 130]);
         const a2 = b * b + c * c - 2 * b * c * Co(al);
         const a = Math.sqrt(a2);
+        const k = mestaZa(a2, 3, (x) => Math.sqrt(x), 2);
         return {
           text: `V trikotniku $ABC$ merita stranici $b = ${tx(b)}\\ \\mathrm{cm}$ in $c = ${tx(c)}\\ \\mathrm{cm}$, kot med njima pa $\\alpha = ${al}^\\circ$. Izračunaj stranico $a$. Zaokroži na dve decimalki.`,
           answer: num(a, 2, [
@@ -808,7 +810,7 @@ const GENS = [
           hint: "Znani sta dve stranici in kot med njima: uporabi kosinusni izrek.",
           data: { given: [`b = ${tx(b)}\\ \\mathrm{cm}`, `c = ${tx(c)}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: ["a"] },
           formula: "a^2 = b^2 + c^2 - 2bc\\cos\\alpha",
-          solution: `$a^2 = ${tx(b)}^2 + ${tx(c)}^2 - 2 \\cdot ${tx(b)} \\cdot ${tx(c)} \\cdot \\cos ${al}^\\circ \\approx ${tx(a2, 3)}\\ \\mathrm{cm^2}$\n$a = \\sqrt{${tx(a2, 3)}}\\ \\mathrm{cm} \\approx ${tx(a, 2)}\\ \\mathrm{cm}$`,
+          solution: `$a^2 = ${tx(b)}^2 + ${tx(c)}^2 - 2 \\cdot ${tx(b)} \\cdot ${tx(c)} \\cdot \\cos ${al}^\\circ \\approx ${tx(a2, k)}\\ \\mathrm{cm^2}$\n$a = \\sqrt{${tx(a2, k)}}\\ \\mathrm{cm} \\approx ${tx(a, 2)}\\ \\mathrm{cm}$`,
         };
       }
       if (level === 2) {
@@ -883,7 +885,7 @@ const GENS = [
           hint: "Največji kot leži nasproti najdaljše stranice. Iz kosinusnega izreka izrazi njegov kosinus.",
           data: { given: [`a = ${a}\\ \\mathrm{${unit}}`, `b = ${b}\\ \\mathrm{${unit}}`, `c = ${c}\\ \\mathrm{${unit}}`], find: ["\\text{največji kot}"] },
           formula: "\\cos\\gamma = \\dfrac{a^2 + b^2 - c^2}{2ab}",
-          solution: `Najdaljša stranica je $${big}\\ \\mathrm{${unit}}$, nasproti nje leži največji kot $\\varphi$.\n$\\cos\\varphi = \\dfrac{${p}^2 + ${q}^2 - ${big}^2}{2 \\cdot ${p} \\cdot ${q}} = ${ft(p * p + q * q - big * big, 2 * p * q)} \\approx ${tx(cosG, 4)}$\n$\\varphi \\approx ${tx(G, 1)}^\\circ$`,
+          solution: `Najdaljša stranica je $${big}\\ \\mathrm{${unit}}$, nasproti nje leži največji kot $\\varphi$.\n$\\cos\\varphi = \\dfrac{${p}^2 + ${q}^2 - ${big}^2}{2 \\cdot ${p} \\cdot ${q}} = ${ft(p * p + q * q - big * big, 2 * p * q)} \\approx ${tx(cosG, mestaZa(cosG, 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\varphi \\approx ${tx(G, 1)}^\\circ$`,
         };
       }
       if (t === 1) {
@@ -891,6 +893,7 @@ const GENS = [
         const be = al + r.int(10, 30);
         const dd = r.int(20, 120);
         const h = (dd * S(al) * S(be)) / S(be - al);
+        const xt = tx(h / S(be), mestaZa(h / S(be), 2, (x) => x * S(be), 1));
         const obj = r.pick(["stolpa", "zvonika", "dimnika", "smreke", "nebotičnika"]);
         const who = name(r);
         return {
@@ -902,7 +905,7 @@ const GENS = [
           hint: "V trikotniku med obema stojiščema in vrhom je kot pri vrhu enak $\\beta - \\alpha$. S sinusnim izrekom izračunaj razdaljo do vrha.",
           data: { given: [`\\alpha = ${al}^\\circ`, `\\beta = ${be}^\\circ`, `d = ${dd}\\ \\mathrm{m}`], find: ["h"] },
           formula: ["\\dfrac{x}{\\sin\\alpha} = \\dfrac{d}{\\sin(\\beta - \\alpha)}", "h = x\\sin\\beta"],
-          solution: `Kot pri vrhu: $\\beta - \\alpha = ${be - al}^\\circ$.\n$x = \\dfrac{d\\sin\\alpha}{\\sin(\\beta - \\alpha)} = \\dfrac{${dd} \\cdot \\sin ${al}^\\circ}{\\sin ${be - al}^\\circ} \\approx ${tx((dd * S(al)) / S(be - al), 2)}\\ \\mathrm{m}$\n$h = x\\sin\\beta \\approx ${tx((dd * S(al)) / S(be - al), 2)} \\cdot \\sin ${be}^\\circ \\approx ${tx(h, 1)}\\ \\mathrm{m}$`,
+          solution: `Kot pri vrhu: $\\beta - \\alpha = ${be - al}^\\circ$.\n$x = \\dfrac{d\\sin\\alpha}{\\sin(\\beta - \\alpha)} = \\dfrac{${dd} \\cdot \\sin ${al}^\\circ}{\\sin ${be - al}^\\circ} \\approx ${xt}\\ \\mathrm{m}$\n$h = x\\sin\\beta \\approx ${xt} \\cdot \\sin ${be}^\\circ \\approx ${tx(h, 1)}\\ \\mathrm{m}$`,
         };
       }
       const dd = r.int(50, 300);
@@ -1120,7 +1123,7 @@ const GENS = [
             hint: "Kosinus kota je skalarni produkt, deljen s produktom dolžin.",
             data: { given: [`\\vec a = ${vt(a)}`, `\\vec b = ${vt(b)}`], find: ["\\varphi"] },
             formula: "\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a||\\vec b|}",
-            solution: `$\\vec a \\cdot \\vec b = ${d}$, $|\\vec a| = \\sqrt{${dot(a, a)}}$, $|\\vec b| = \\sqrt{${dot(b, b)}}$\n$\\cos\\varphi = \\dfrac{${d}}{\\sqrt{${dot(a, a)}} \\cdot \\sqrt{${dot(b, b)}}} \\approx ${tx(d / (norm(a) * norm(b)), 4)}$\n$\\varphi \\approx ${tx(phi, 1)}^\\circ$`,
+            solution: `$\\vec a \\cdot \\vec b = ${d}$, $|\\vec a| = \\sqrt{${dot(a, a)}}$, $|\\vec b| = \\sqrt{${dot(b, b)}}$\n$\\cos\\varphi = \\dfrac{${d}}{\\sqrt{${dot(a, a)}} \\cdot \\sqrt{${dot(b, b)}}} \\approx ${tx(d / (norm(a) * norm(b)), mestaZa(d / (norm(a) * norm(b)), 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\varphi \\approx ${tx(phi, 1)}^\\circ$`,
           };
         }
         const A = rv(2, -4, 4);
@@ -1138,7 +1141,7 @@ const GENS = [
           hint: "Kot pri $A$ je kot med vektorjema $\\vec{AB}$ in $\\vec{AC}$.",
           data: { given: [`A = ${vt(A)}`, `B = ${vt(B)}`, `C = ${vt(Cc)}`], find: ["\\angle BAC"] },
           formula: "\\cos\\alpha = \\dfrac{\\vec{AB} \\cdot \\vec{AC}}{|\\vec{AB}||\\vec{AC}|}",
-          solution: `$\\vec{AB} = ${vt(u)}$, $\\vec{AC} = ${vt(v)}$\n$\\cos\\alpha = \\dfrac{${d}}{\\sqrt{${dot(u, u)}} \\cdot \\sqrt{${dot(v, v)}}} \\approx ${tx(d / (norm(u) * norm(v)), 4)}$\n$\\alpha \\approx ${tx(phi, 1)}^\\circ$`,
+          solution: `$\\vec{AB} = ${vt(u)}$, $\\vec{AC} = ${vt(v)}$\n$\\cos\\alpha = \\dfrac{${d}}{\\sqrt{${dot(u, u)}} \\cdot \\sqrt{${dot(v, v)}}} \\approx ${tx(d / (norm(u) * norm(v)), mestaZa(d / (norm(u) * norm(v)), 4, (y) => (Math.acos(y) * 180) / Math.PI, 1))}$\n$\\alpha \\approx ${tx(phi, 1)}^\\circ$`,
         };
       }
       const t = r.int(0, 2);
@@ -1887,7 +1890,7 @@ const GENS = [
         const d1 = r.dec(a - e + 0.2, a + e - 0.2, 1);
         const d2 = 2 * a - d1;
         return {
-          text: `Točka $T$ leži na elipsi $${conic(a * a, b * b)}$. Od gorišča $F_1$ je oddaljena $${tx(d1)}$ enot. Kolikšna je njena razdalja do drugega gorišča $F_2$?`,
+          text: `Točka $T$ leži na elipsi $${conic(a * a, b * b)}$. Od gorišča $F_1$ je oddaljena $${tx(d1)}$ ${Number.isInteger(d1) ? verbOf(d1, "enoto", "enoti", "enote", "enot") : "enote"}. Kolikšna je njena razdalja do drugega gorišča $F_2$?`,
           answer: num(d2, 1, [
             { value: a - d1, why: "Vsota razdalj do gorišč je $2a$, ne $a$." },
             { value: 2 * b - d1, why: "Vsota razdalj do gorišč je enaka dolžini velike osi $2a$." },
@@ -2109,7 +2112,7 @@ const GENS = [
           const am = a1 + (m - 1) * d;
           return {
             text: `V aritmetičnem zaporedju je $a_{${k}} = ${ak}$ in $a_{${m}} = ${am}$. Izračunaj $a_{${n}}$.`,
-            answer: num(a1 + (n - 1) * d, null, [{ value: ak + (n - 1) * d, why: `$a_{${k}}$ ni prvi člen; najprej izračunaj $a_1$.` }, { value: a1 + (n - 1) * ((am - ak) / (m - k + 1)), why: `Med $a_{${k}}$ in $a_{${m}}$ je ${m - k} korakov diference.` }]),
+            answer: num(a1 + (n - 1) * d, null, [{ value: ak + (n - 1) * d, why: `$a_{${k}}$ ni prvi člen; najprej izračunaj $a_1$.` }, { value: a1 + (n - 1) * ((am - ak) / (m - k + 1)), why: `Med $a_{${k}}$ in $a_{${m}}$ ${verbOf(m - k, "je", "sta", "so")} ${nOf(m - k, "korak", "koraka", "koraki", "korakov")} diference.` }]),
             hint: "Zapiši oba podana člena s formulo $a_n = a_1 + (n - 1)d$ in reši sistem za $a_1$ in $d$.",
             data: { given: [`a_{${k}} = ${ak}`, `a_{${m}} = ${am}`], find: [`a_{${n}}`] },
             formula: "a_n = a_1 + (n - 1)d",
@@ -2138,7 +2141,7 @@ const GENS = [
           const tot = (R * (2 * s1 + (R - 1) * k)) / 2;
           const place = r.pick(["V gledališču", "Na tribuni stadiona", "V predavalnici", "V amfiteatru"]);
           return {
-            text: `${place} je v prvi vrsti $${s1}$ sedežev, v vsaki naslednji pa $${k}$ ${k === 1 ? "sedež" : k === 2 ? "sedeža" : "sedeži"} več. Vrst je $${R}$. Koliko je vseh sedežev?`,
+            text: `${place} ${verbOf(s1, "je", "sta", "so")} v prvi vrsti $${s1}$ ${verbOf(s1, "sedež", "sedeža", "sedeži", "sedežev")}, v vsaki naslednji pa $${k}$ ${k === 1 ? "sedež" : k === 2 ? "sedeža" : "sedeži"} več. Vrst je $${R}$. Koliko je vseh sedežev?`,
             answer: num(tot, null, [{ value: s1 + (R - 1) * k, why: "To je število sedežev v zadnji vrsti, ne vseh skupaj." }, { value: R * s1, why: "Si upošteval, da ima vsaka naslednja vrsta več sedežev?" }]),
             hint: "Števila sedežev po vrstah tvorijo aritmetično zaporedje. Iščeš vsoto njegovih členov.",
             data: { given: [`a_1 = ${s1}`, `d = ${k}`, `n = ${R}`], find: [`s_{${R}}`] },
@@ -2341,7 +2344,7 @@ const GENS = [
           hint: "Srednjice razdelijo trikotnik na 4 skladne trikotnike. Kolikšen je torej kvocient ploščin?",
           data: { given: [`a = ${a}\\ \\mathrm{cm}`], find: ["S"] },
           formula: ["S_1 = \\dfrac{a^2\\sqrt{3}}{4}", "S = \\dfrac{S_1}{1 - q},\\ |q| < 1"],
-          solution: `$S_1 = \\dfrac{${a * a}\\sqrt{3}}{4} \\approx ${tx(S1, 3)}\\ \\mathrm{cm^2}$, $q = \\dfrac{1}{4}$\n$S = \\dfrac{S_1}{1 - \\frac{1}{4}} = \\dfrac{4}{3}S_1$\n$S \\approx ${tx(v, 2)}\\ \\mathrm{cm^2}$`,
+          solution: `$S_1 = \\dfrac{${a * a}\\sqrt{3}}{4} \\approx ${tx(S1, mestaZa(S1, 3, (x) => (4 / 3) * x, 2))}\\ \\mathrm{cm^2}$, $q = \\dfrac{1}{4}$\n$S = \\dfrac{S_1}{1 - \\frac{1}{4}} = \\dfrac{4}{3}S_1$\n$S \\approx ${tx(v, 2)}\\ \\mathrm{cm^2}$`,
         };
       }
       const k = r.int(2, 5);
@@ -2390,7 +2393,7 @@ const GENS = [
         const n = r.int(2, 10);
         const Gn = G * (1 + p / 100) ** n;
         return {
-          text: `${who} je ${vl} $${G}$ € za $${n}$ let pri letnem obrestnem obrestovanju z obrestno mero $${pTex}$. Koliko denarja bo ${g(who, "imel", "imela")} na koncu? Zaokroži na cente.`,
+          text: `${who} je ${vl} $${G}$ € za $${n}$ ${verbOf(n, "leto", "leti", "leta", "let")} pri letnem obrestnem obrestovanju z obrestno mero $${pTex}$. Koliko denarja bo ${g(who, "imel", "imela")} na koncu? Zaokroži na cente.`,
           answer: eur(Gn, [{ value: G * (1 + (p * n) / 100), why: "To je rezultat navadnega obrestovanja; pri obrestnem se obresti obrestujejo naprej." }, { value: Gn - G, why: "To so le obresti; vprašanje je po končnem stanju." }]),
           hint: "Pri obrestnem obrestovanju vsako leto glavnico pomnožiš z obrestovalnim faktorjem $r = 1 + \\frac{p}{100}$.",
           data: { given: [`G_0 = ${G}${E}`, `p = ${pTex}`, `n = ${n}`], find: ["G_n"] },
@@ -2405,19 +2408,19 @@ const GENS = [
           const m = r.pick([12, 4]);
           const Gn = G * (1 + p / (100 * m)) ** (m * n);
           return {
-            text: `Banka obrestuje vlogo ${m === 12 ? "mesečno" : "četrtletno"} ($${m}$-krat na leto) z relativno obrestno mero, letna obrestna mera je $${pTex}$. Koliko bo na računu čez $${n}$ let, če danes vložimo $${G}$ €? Zaokroži na cente.`,
+            text: `Banka obrestuje vlogo ${m === 12 ? "mesečno" : "četrtletno"} ($${m}$-krat na leto) z relativno obrestno mero, letna obrestna mera je $${pTex}$. Koliko bo na računu čez $${n}$ ${verbOf(n, "leto", "leti", "leta", "let")}, če danes vložimo $${G}$ €? Zaokroži na cente.`,
             answer: eur(Gn, [{ value: G * (1 + p / 100) ** n, why: `Obrestuje se ${m === 12 ? "vsak mesec" : "vsako četrtletje"}, ne enkrat na leto.` }, { value: G * (1 + p / 100) ** (m * n), why: `Relativna obrestna mera za eno obdobje je $\\frac{p}{${m}}$.` }]),
-            hint: `V enem letu je ${m} obrestovalnih obdobij; obrestna mera za eno obdobje je $\\frac{p}{${m}}$.`,
+            hint: `V enem letu ${m === 4 ? "so 4 obrestovalna obdobja" : `je ${m} obrestovalnih obdobij`}; obrestna mera za eno obdobje je $\\frac{p}{${m}}$.`,
             data: { given: [`G_0 = ${G}${E}`, `p = ${pTex}`, `n = ${n}`, `m = ${m}`], find: ["G_n"] },
             formula: "G_n = G_0 \\left(1 + \\dfrac{p}{100m}\\right)^{mn}",
-            solution: `$r = 1 + \\dfrac{${tx(p)}}{100 \\cdot ${m}} ${ap(1 + p / (100 * m))} ${tx(roundHalfUp(1 + p / (100 * m), 6))}$\nŠtevilo obdobij: $${m} \\cdot ${n} = ${m * n}$\n$G_{${n}} = ${G} \\cdot r^{${m * n}} ${ap(Gn)} ${tx(Gn, 2)}${E}$`,
+            solution: `$r = 1 + \\dfrac{${tx(p)}}{100 \\cdot ${m}} ${ap(1 + p / (100 * m))} ${tx(roundHalfUp(1 + p / (100 * m), 6))}$\nŠtevilo obdobij: $${m} \\cdot ${n} = ${m * n}$\n$G_{${n}} = ${G} \\cdot r^{${m * n}} = ${G} \\cdot \\left(1 + \\dfrac{${tx(p)}}{${100 * m}}\\right)^{${m * n}} ${ap(Gn)} ${tx(Gn, 2)}${E}$`,
           };
         }
         if (t === 1) {
           const X = r.int(50, 300) * 100;
           const G0 = X / (1 + p / 100) ** n;
           return {
-            text: `Koliko denarja mora ${who} danes vložiti pri letnem obrestnem obrestovanju z obrestno mero $${pTex}$, da bo čez $${n}$ let ${g(who, "imel", "imela")} $${X}$ €? Zaokroži na cente.`,
+            text: `Koliko denarja mora ${who} danes vložiti pri letnem obrestnem obrestovanju z obrestno mero $${pTex}$, da bo čez $${n}$ ${verbOf(n, "leto", "leti", "leta", "let")} ${g(who, "imel", "imela")} $${X}$ €? Zaokroži na cente.`,
             answer: eur(G0, [{ value: X * (1 - p / 100) ** n, why: "Za vrnitev v preteklost deliš z $r^n$; množenje z $(1 - \\frac{p}{100})^n$ ni enako." }, { value: X * (1 - (p * n) / 100), why: "Pri obrestnem obrestovanju se obresti obrestujejo; deli z $r^n$." }]),
             hint: "Iz formule za obrestno obrestovanje izrazi začetno glavnico $G_0$.",
             data: { given: [`G_n = ${X}${E}`, `p = ${pTex}`, `n = ${n}`], find: ["G_0"] },
@@ -2428,7 +2431,7 @@ const GENS = [
         const comp = G * (1 + p / 100) ** n;
         const simp = G * (1 + (p * n) / 100);
         return {
-          text: `${who} primerja ponudbi za $${G}$ € za $${n}$ let pri letni obrestni meri $${pTex}$: navadno ali obrestno obrestovanje. Za koliko evrov je končno stanje pri obrestnem obrestovanju večje? Zaokroži na cente.`,
+          text: `${who} primerja ponudbi za $${G}$ € za $${n}$ ${verbOf(n, "leto", "leti", "leta", "let")} pri letni obrestni meri $${pTex}$: navadno ali obrestno obrestovanje. Za koliko evrov je končno stanje pri obrestnem obrestovanju večje? Zaokroži na cente.`,
           answer: eur(comp - simp, [{ value: comp - G, why: "To so vse obresti pri obrestnem obrestovanju; izračunaj še navadno in odštej." }, { value: simp - G, why: "To so obresti pri navadnem obrestovanju; iščeš razliko." }]),
           hint: "Izračunaj končno stanje pri obeh vrstah obrestovanja in ju odštej.",
           data: { given: [`G = ${G}${E}`, `p = ${pTex}`, `n = ${n}`], find: ["\\Delta G"] },
@@ -3252,8 +3255,8 @@ const GENS = [
         const t = r.int(0, 3);
         if (t === 0) {
           const n = r.int(4, 8);
-          const what = r.pick([["različnih knjig na polico", "knjig"], ["tekmovalcev v vrsto za fotografijo", "tekmovalcev"], ["različnih pesmi v seznam predvajanja", "pesmi"], ["gostov za okroglo… za ravno mizo", "gostov"]]);
-          const obj = what[0].includes("gostov") ? "gostov na sedeže ob ravni mizi" : what[0];
+          const what = r.pick([["različne knjige", "različnih knjig", "na polico"], ["tekmovalce", "tekmovalcev", "v vrsto za fotografijo"], ["različne pesmi", "različnih pesmi", "v seznam predvajanja"], ["goste", "gostov", "na sedeže ob ravni mizi"]]);
+          const obj = `${n < 5 ? what[0] : what[1]} ${what[2]}`;
           return {
             text: `Na koliko načinov lahko razvrstimo $${n}$ ${obj}?`,
             answer: num(fact(n), null, [{ value: n * n, why: "Za prvo mesto je $n$ možnosti, za drugo le še $n - 1$ …" }, { value: fact(n - 1), why: "Razvrščamo vseh $" + n + "$, ne $" + (n - 1) + "$." }]),
@@ -3293,11 +3296,11 @@ const GENS = [
         const ctx = m === 10 ? `Koliko različnih ${k}-mestnih kod PIN (števke od 0 do 9, lahko se ponavljajo) obstaja?` : `Ključavnica ima $${k}$ ${k < 5 ? "kolesa" : "koles"}, na vsakem ${m === 2 ? "sta" : m < 5 ? "so" : "je"} $${m}$ ${m === 2 ? "simbola" : m < 5 ? "simboli" : "simbolov"}. Koliko različnih kombinacij lahko nastavimo?`;
         return {
           text: ctx,
-          answer: num(m ** k, null, [{ value: V(m, k) || NaN, why: "Simboli se lahko ponavljajo." }, { value: k ** m, why: "Za vsako od $" + k + "$ mest je $" + m + "$ možnosti: $" + m + "^" + k + "$." }]),
+          answer: num(m ** k, null, [{ value: V(m, k) || NaN, why: "Simboli se lahko ponavljajo." }, { value: k ** m, why: "Za vsako od $" + k + "$ mest " + verbOf(m, "je", "sta", "so") + " $" + m + "$ možnosti: $" + m + "^" + k + "$." }]),
           hint: "Za vsako mesto izbiraš neodvisno: variacije s ponavljanjem.",
           data: { given: m === 10 ? [`r = ${k}`] : [`n = ${m}`, `r = ${k}`], find: ["\\overline{V}_n^r"] },
           formula: "\\overline{V}_n^r = n^r",
-          solution: `Za vsako od $${k}$ mest je $${m}$ možnosti.\n$${m}^${k} = ${m ** k}$`,
+          solution: `Za vsako od $${k}$ mest ${verbOf(m, "je", "sta", "so")} $${m}$ možnosti.\n$${m}^${k} = ${m ** k}$`,
         };
       }
       if (level === 2) {
@@ -3308,8 +3311,8 @@ const GENS = [
           const x = r.int(1, 3);
           const y = r.int(1, 3);
           return {
-            text: `V razredu je $${gN}$ deklet in $${bN}$ fantov. Za šolski parlament izberejo $${x}$ ${x === 1 ? "dekle" : "dekleti"} in $${y}$ ${y === 1 ? "fanta" : y === 2 ? "fanta" : "fante"}. Na koliko načinov lahko izberejo?`.replace("$3$ dekleti", "$3$ dekleta"),
-            answer: num(C(gN, x) * C(bN, y), null, [{ value: C(gN, x) + C(bN, y), why: "Izbiri dekleta in fantov sta neodvisni: možnosti zmnoži (pravilo produkta)." }, { value: C(gN + bN, x + y), why: "Tako ne zagotoviš, da bo izbranih natanko $" + x + "$ deklet." }]),
+            text: `V razredu ${verbOf(gN, "je", "sta", "so")} $${gN}$ ${verbOf(gN, "dekle", "dekleti", "dekleta", "deklet")} in $${bN}$ ${verbOf(bN, "fant", "fanta", "fantje", "fantov")}. Za šolski parlament izberejo $${x}$ ${verbOf(x, "dekle", "dekleti", "dekleta")} in $${y}$ ${y === 1 ? "fanta" : y === 2 ? "fanta" : "fante"}. Na koliko načinov lahko izberejo?`,
+            answer: num(C(gN, x) * C(bN, y), null, [{ value: C(gN, x) + C(bN, y), why: "Izbiri dekleta in fantov sta neodvisni: možnosti zmnoži (pravilo produkta)." }, { value: C(gN + bN, x + y), why: "Tako ne zagotoviš, da " + verbOf(x, "bo izbrano", "bosta izbrani", "bodo izbrana") + " natanko $" + x + "$ " + verbOf(x, "dekle", "dekleti", "dekleta") + "." }]),
             hint: "Posebej izberi dekleta in posebej fante, nato uporabi pravilo produkta.",
             data: { given: [`n_d = ${gN}`, `n_f = ${bN}`], find: ["N"] },
             formula: ["N = \\dbinom{n_d}{x} \\cdot \\dbinom{n_f}{y}"],
@@ -3361,7 +3364,7 @@ const GENS = [
         const n = gN + bN;
         const ans = C(n, k) - C(bN, k);
         return {
-          text: `V skupini je $${gN}$ deklet in $${bN}$ fantov. Na koliko načinov lahko izberemo $${k}$-člansko ekipo, v kateri je vsaj eno dekle?`,
+          text: `V skupini ${verbOf(gN, "je", "sta", "so")} $${gN}$ ${verbOf(gN, "dekle", "dekleti", "dekleta", "deklet")} in $${bN}$ ${verbOf(bN, "fant", "fanta", "fantje", "fantov")}. Na koliko načinov lahko izberemo $${k}$-člansko ekipo, v kateri je vsaj eno dekle?`,
           answer: num(ans, null, [{ value: gN * C(n - 1, k - 1), why: "Tako nekatere ekipe štejemo večkrat. Uporabi nasprotni dogodek." }, { value: C(n, k), why: "Odšteti moraš ekipe brez deklet." }]),
           hint: "Uporabi nasprotni dogodek: od vseh ekip odštej tiste, v katerih so sami fantje.",
           data: { given: [`n_d = ${gN}`, `n_f = ${bN}`, `k = ${k}`], find: ["N"] },
@@ -3394,7 +3397,7 @@ const GENS = [
         hint: "Najprej izberi prvo števko (ne sme biti 0), nato ostale izmed preostalih števk.",
         data: { given: [`\\text{števke} = ${Array.from({ length: m + 1 }, (_, i) => i).join(", ")}`, `k = ${k}`], find: ["N"] },
         formula: "N = (n - 1) \\cdot V_{n-1}^{k-1}",
-        solution: `Prva števka: $${m}$ možnosti (vse razen 0).\nOstalih $${k - 1}$ mest: $V_{${m}}^{${k - 1}} = ${V(m, k - 1)}$\n$N = ${m} \\cdot ${V(m, k - 1)} = ${ans}$`,
+        solution: `Prva števka: $${m}$ možnosti (vse razen 0).\nPreostala mesta ($${k - 1}$): $V_{${m}}^{${k - 1}} = ${V(m, k - 1)}$\n$N = ${m} \\cdot ${V(m, k - 1)} = ${ans}$`,
       };
     },
   },
@@ -3476,7 +3479,7 @@ const GENS = [
           const [n1, m1, n2, m2, N, S] = [A.n, A.m, B.n, B.m, A.n + B.n, A.S + B.S];
           const M = S / N;
           return {
-            text: `V razredu 4.a je $${n1}$ dijakov s povprečno oceno $${tx(m1, 2)}$, v razredu 4.b pa $${n2}$ dijakov s povprečno oceno $${tx(m2, 2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
+            text: `V razredu 4.a ${verbOf(n1, "je", "sta", "so")} $${n1}$ ${verbOf(n1, "dijak", "dijaka", "dijaki", "dijakov")} s povprečno oceno $${tx(m1, 2)}$, v razredu 4.b pa $${n2}$ ${verbOf(n2, "dijak", "dijaka", "dijaki", "dijakov")} s povprečno oceno $${tx(m2, 2)}$. Kolikšna je povprečna ocena vseh dijakov obeh razredov? Zaokroži na dve decimalki.`,
             answer: num(M, 2, [{ value: (m1 + m2) / 2, why: "Razreda nista enako velika: povprečji moraš utežiti s številom dijakov." }]),
             hint: "Izračunaj vsoto vseh ocen v vsakem razredu (povprečje · število), nato deli s skupnim številom dijakov.",
             data: { given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${tx(m1, 2)}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${tx(m2, 2)}`], find: ["\\bar{x}"] },
@@ -3491,7 +3494,7 @@ const GENS = [
           const missing = target * n - xs.reduce((p, q) => p + q, 0);
           if (missing < 0 || missing > 100) return null;
           return {
-            text: `${who} je ${g(who, "pisal", "pisala")} ${n} testov. Pri prvih ${n - 1} je ${g(who, "dosegel", "dosegla")} $${listTex(xs)}$ točk. Koliko točk mora doseči pri zadnjem testu, da bo povprečje natanko $${target}$?`,
+            text: `${who} je ${g(who, "pisal", "pisala")} ${nOf(n, "test", "testa", "teste", "testov")}. Pri prvih ${n - 1} je ${g(who, "dosegel", "dosegla")} $${listTex(xs)}$ točk. Koliko točk mora doseči pri zadnjem testu, da bo povprečje natanko $${target}$?`,
             answer: num(missing, null, [{ value: target * (n - 1) - xs.reduce((p, q) => p + q, 0), why: "Skupna vsota mora biti povprečje krat število vseh testov (" + n + ")." }, { value: target, why: "Zadnji rezultat mora nadomestiti tudi primanjkljaj (ali presežek) prejšnjih testov." }]),
             hint: "Iz povprečja izračunaj potrebno skupno vsoto točk vseh testov.",
             data: { given: [`x_i = ${listTex(xs)}`, `\\bar{x} = ${target}`], find: [`x_{${n}}`] },
@@ -3681,7 +3684,7 @@ const GENS = [
           const M = A * adults + B * kids;
           const place = r.pick(["muzej", "živalski vrt", "kino", "akvarij"]);
           return {
-            text: `V ${place} je v enem dnevu vstopilo $${Nn}$ obiskovalcev. Vstopnica za odrasle stane $${A}$ €, za otroke $${B}$ €. Skupaj so plačali $${M}$ €. Koliko je bilo otrok?`,
+            text: `V ${place} ${verbOf(Nn, "je v enem dnevu vstopil", "sta v enem dnevu vstopila", "so v enem dnevu vstopili", "je v enem dnevu vstopilo")} $${Nn}$ ${verbOf(Nn, "obiskovalec", "obiskovalca", "obiskovalci", "obiskovalcev")}. Vstopnica za odrasle stane $${A}$ €, za otroke $${B}$ €. Skupaj so plačali $${M}$ €. Koliko je bilo otrok?`,
             answer: num(kids, null, [{ value: adults, why: "To je število odraslih." }]),
             hint: "Število odraslih označi z $x$, otrok z $y$. Zapiši enačbi za število oseb in za denar.",
             data: { given: [`x + y = ${Nn}`, `${A}x + ${B}y = ${M}`], find: ["y"] },
@@ -3709,7 +3712,7 @@ const GENS = [
         const tot = C(Nn, 2);
         const fav = ask === "rr" ? C(R, 2) : ask === "same" ? C(R, 2) + C(B, 2) : R * B;
         return {
-          text: `V posodi je $${R}$ rdečih in $${B}$ modrih kroglic. Na slepo izvlečemo dve hkrati. Kolikšna je verjetnost, da sta ${ask === "rr" ? "obe rdeči" : ask === "same" ? "enake barve" : "različnih barv"}? Vpiši okrajšan ulomek.`,
+          text: `V posodi ${verbOf(R, "je", "sta", "so")} $${R}$ ${verbOf(R, "rdeča", "rdeči", "rdeče", "rdečih")} in $${B}$ ${verbOf(B, "modra kroglica", "modri kroglici", "modre kroglice", "modrih kroglic")}. Na slepo izvlečemo dve hkrati. Kolikšna je verjetnost, da sta ${ask === "rr" ? "obe rdeči" : ask === "same" ? "enake barve" : "različnih barv"}? Vpiši okrajšan ulomek.`,
           answer: frAns(fav, tot),
           hint: "Vse izide in ugodne izide preštej s kombinacijami (vrstni red ni pomemben).",
           data: { given: [`r = ${R}`, `m = ${B}`], find: ["P"] },
@@ -3724,13 +3727,14 @@ const GENS = [
         const S = 0.5 * b * c * Math.sin(al * DEG);
         const a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(al * DEG));
         const ha = (2 * S) / a;
+        const k = 3 + dodatnaMesta((e) => (2 * roundHalfUp(S, 3 + e)) / roundHalfUp(a, 3 + e), ha, 2);
         return {
           text: `V trikotniku $ABC$ je $b = ${b}\\ \\mathrm{cm}$, $c = ${c}\\ \\mathrm{cm}$ in $\\alpha = ${al}^\\circ$. Izračunaj višino $v_a$ na stranico $a$. Zaokroži na dve decimalki.`,
           answer: num(ha, 2, [{ value: S / a, why: "Iz $S = \\frac{a v_a}{2}$ sledi $v_a = \\frac{2S}{a}$." }, { value: (2 * S) / b, why: "To je višina na stranico $b$." }], "cm"),
           hint: "Najprej izračunaj ploščino ($S = \\frac{1}{2}bc\\sin\\alpha$) in stranico $a$ (kosinusni izrek), nato $v_a$.",
           data: { given: [`b = ${b}\\ \\mathrm{cm}`, `c = ${c}\\ \\mathrm{cm}`, `\\alpha = ${al}^\\circ`], find: ["v_a"] },
           formula: ["S = \\dfrac{1}{2}bc\\sin\\alpha", "a^2 = b^2 + c^2 - 2bc\\cos\\alpha", "v_a = \\dfrac{2S}{a}"],
-          solution: `$S = \\dfrac{1}{2} \\cdot ${b} \\cdot ${c} \\cdot \\sin ${al}^\\circ \\approx ${tx(S, 3)}\\ \\mathrm{cm^2}$\n$a = \\sqrt{${b}^2 + ${c}^2 - 2 \\cdot ${b} \\cdot ${c} \\cos ${al}^\\circ} \\approx ${tx(a, 3)}\\ \\mathrm{cm}$\n$v_a = \\dfrac{2S}{a} \\approx ${tx(ha, 2)}\\ \\mathrm{cm}$`,
+          solution: `$S = \\dfrac{1}{2} \\cdot ${b} \\cdot ${c} \\cdot \\sin ${al}^\\circ \\approx ${tx(S, k)}\\ \\mathrm{cm^2}$\n$a = \\sqrt{${b}^2 + ${c}^2 - 2 \\cdot ${b} \\cdot ${c} \\cos ${al}^\\circ} \\approx ${tx(a, k)}\\ \\mathrm{cm}$\n$v_a = \\dfrac{2S}{a} \\approx ${tx(ha, 2)}\\ \\mathrm{cm}$`,
         };
       }
       const Th = r.pick([5, 8, 12, 30, 6, 14]);
@@ -3743,7 +3747,7 @@ const GENS = [
         hint: "Uporabi zakon razpada $N = N_0 \\left(\\frac{1}{2}\\right)^{t/T}$ in logaritmiraj.",
         data: { given: [`T = ${Th}`, `\\dfrac{N}{N_0} = ${pct}\\ \\%`], find: ["t"] },
         formula: ["N = N_0 \\left(\\dfrac{1}{2}\\right)^{t/T}", "t = T \\cdot \\dfrac{\\log(N_0/N)}{\\log 2}"],
-        solution: `$${tx(pct / 100)} = \\left(\\dfrac{1}{2}\\right)^{t/${Th}}$\n$\\dfrac{t}{${Th}} = \\dfrac{\\log ${tx(100 / pct)}}{\\log 2} ${ap(Math.log(100 / pct) / Math.LN2, 4)} ${tx(roundHalfUp(Math.log(100 / pct) / Math.LN2, 4))}$\n$t ${ap(tt, 1)} ${tx(tt, 1)}$ ${sub[1] === "dni" ? "dni" : sub[1] === "let" ? "let" : "ur"}`,
+        solution: `$${tx(pct / 100)} = \\left(\\dfrac{1}{2}\\right)^{t/${Th}}$\n$\\dfrac{t}{${Th}} = \\dfrac{\\log ${tx(100 / pct)}}{\\log 2} ${ap(Math.log(100 / pct) / Math.LN2, 4)} ${tx(roundHalfUp(Math.log(100 / pct) / Math.LN2, 4))}$\n$t ${ap(tt, 1)} ${tx(tt, 1)}$ ${sub[1] === "dni" ? "dneva" : sub[1] === "let" ? "leta" : "ure"}`,
       };
     },
   },
