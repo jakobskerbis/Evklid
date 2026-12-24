@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="pc-crte" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="crt" d="M0 0V7"></path></pattern></defs></svg>
+
+<template id="cev">
+<section class="skica" aria-label="Skica: Širša cev, manjša moč">
+<div class="glava"><b class="ime">Širša cev, manjša moč</b><p>Pretok je ves čas 5 L/s. Pri vodi dvojni premer zmanjša moč za trenje 32-krat. <b>Napovej:</b> kolikokrat jo zmanjša pri repičnem olju? <span class="navod">Preveri najprej vodo, nato olje: z drsnikom pojdi s 50 na 100 mm.</span></p></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Cev in hitrosti v njej</b></p><svg class="il" viewBox="0 0 400 176" role="img"></svg></div>
+<div><p class="graf"><b>Moč za trenje</b> na 100 m cevi (merili sta logaritemski)</p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+</div>
+<p class="legenda"><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="moc" d="M1 7H25"></path></svg>izračunana moč</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="peta" d="M0 7H26"></path></svg>natanko 1/D⁵ od 50 mm naprej</span></p>
+<label class="drs"><span>Notranji premer <i>D</i><output></output></span><input type="range" min="40" max="120" step="2" value="50"></label>
+<div class="upr"><button type="button" data-t="voda">Voda</button><button type="button" data-t="olje">Repično olje</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Povprečna hitrost</span><b data-m="v"></b></div><div><span>Re, režim</span><b data-m="re"></b></div><div><span>Koeficient trenja <i>f</i></span><b data-m="f"></b></div><div><span>Moč za trenje</span><b data-m="p"></b></div></div>
+<p class="opazi"><b>Opazi:</b> pri vodi je <i>f</i> skoraj stalen, zato moč pada kot 1/<i>D</i>⁵. Pri olju je tok v širši cevi laminaren in <i>f</i> = 64/Re se z dvojnim premerom podvoji. Ena potenca se pokrajša, ostane 1/<i>D</i>⁴ in razmerje 16.<small>Jeklena cev s hrapavostjo 0,05 mm. Voda: 998 kg/m³, 1,0 mPa·s; olje: 915 kg/m³, 60 mPa·s kot v Primeru 1. Za Re nad 2100 računamo po Swamee-Jainu; med 2100 in 4000 je to le ocena. Moč je <i>Q</i>Δ<i>p</i>, brez izgub v črpalki.</small></p>
+</section>
+</template>

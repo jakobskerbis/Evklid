@@ -31,10 +31,10 @@ SKICE.napaka = (root) => {
   const m = (k, v) => (el.querySelector(`[data-m="${k}"]`).textContent = v);
   let d = [0, 0, 0, 0, 0];
 
-  const H = 482;
+  const H = 526;
   const X = (x) => 40 + (x / 6.25) * (svg.clientWidth - 40 - 8);
   const Y = (y) => 24 + ((800 - y) / 1050) * 296;
-  const SRED = 408; // višina popravka 0
+  const SRED = 440; // višina popravka 0
   const KORAK = 4.2; // slikovnih pik na MPa pri popravku
   const V = (v) => SRED - v * KORAK;
 
@@ -73,9 +73,10 @@ SKICE.napaka = (root) => {
     a += `<path class="pre" d="M${r2(lx)} ${Y(620)}h26"/>` + T(lx + 33, Y(620) + 4.5, "premica", "k ob");
     for (const x of [0, 1, 2, 3, 4, 5, 6]) a += T(X(x), Y(-250) + 15, x, "sr");
     a += T(desno, Y(-250) + 31, "raztezek (v tisočinkah)", "de mu");
+    a += T(6, V(NAJ) - 23, "popravek meritve (MPa)", "mu");
     VOZLI.forEach((x, i) => {
       a += `<path class="tir" d="M${r2(X(x))} ${V(NAJ)}V${V(-NAJ)}"/><path class="os" d="M${r2(X(x) - 8)} ${SRED}h16"/>`;
-      a += T(X(x), H - 14, predznak(d[i]), "sr k");
+      a += T(X(x), H - 10, predznak(d[i]), "sr k");
     });
     a += T(34, V(NAJ) + 4.5, "+10", "de mu") + T(34, SRED + 4.5, "0", "de mu") + T(34, V(-NAJ) + 4.5, "−10", "de mu");
     svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${H}`);

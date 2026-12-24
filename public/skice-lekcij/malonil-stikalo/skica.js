@@ -52,12 +52,15 @@ SKICE.jetra = (root) => {
     const M1 = 212;
     const M2 = 236;
     let a = `<rect class="cit" width="${W}" height="${M1}"/><rect class="mat" y="${M2}" width="${W}" height="${420 - M2}"/>`;
-    a += T(W / 2 + 10, M1 - 9, "citosol", "sr mu i") + T(W / 2 + 10, M2 + 18, "matriks", "sr mu i");
+    a += T(8, M1 - 9, "citosol", "mu i") + T(8, M2 + 19, "matriks", "mu i");
     // Zaviranje: od malonil-CoA do vrat.
     const cilj = [L + 34, M1 - 6];
     const zx = D - 44;
     const zy = 112;
-    if (zavora) a += `<path class="zav" style="stroke-width:${n(1 + 4 * s.acc)};opacity:${s.acc ? 1 : 0.35}" d="M${n(zx)} ${zy}L${cilj.join(" ")}"/><path class="kriz" style="opacity:${s.acc ? 1 : 0.35}" d="M${n(cilj[0] - 7)} ${cilj[1] - 8}L${n(cilj[0] + 7)} ${cilj[1] + 6}"/>`;
+    const zd = Math.hypot(zx - cilj[0], zy - cilj[1]);
+    const px = (9 * (cilj[1] - zy)) / zd; // prečka na koncu črte, pravokotno nanjo
+    const py = (9 * (zx - cilj[0])) / zd;
+    if (zavora) a += `<path class="zav" style="stroke-width:${n(1 + 4 * s.acc)};opacity:${s.acc ? 1 : 0.35}" d="M${n(zx)} ${zy}L${cilj.join(" ")}"/><path class="kriz" style="opacity:${s.acc ? 1 : 0.35}" d="M${n(cilj[0] - px)} ${n(cilj[1] - py)}L${n(cilj[0] + px)} ${n(cilj[1] + py)}"/>`;
     else a += `<path class="zav ni" d="M${n(zx)} ${zy}L${cilj.join(" ")}"/>`;
     const sr = [(zx + cilj[0]) / 2, (zy + cilj[1]) / 2];
     a += T(sr[0], sr[1] + 4, zavora ? (s.acc > 0 ? "zavira" : "ne zavira") : "✕ prekinjeno", `sr ob k ${zavora && s.acc > 0 ? "t-ne" : "mu"}`);

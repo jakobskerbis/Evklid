@@ -154,7 +154,11 @@ Signal zakasniš za $5\,\mathrm{ms}$ in mu obrneš predznak. Ali se njegova ener
 Ne. Zakasnitev pomnoži $F$ s številom absolutne vrednosti $1$, obrat predznaka z $-1$. $|F(\omega)|^2$ ostane isti pri vsaki frekvenci. Iz samega energijskega spektra zato signala ne moreš enolično obnoviti: manjka faza.
 :::
 
-**8. Uganka v eni vrstici.** Okno $T$ ima frekvenčni odziv $H(\omega) = \frac{\sin(\omega T/2)}{\omega T/2}$. Ničle ima natanko tam, kjer je $T$ celo število period, med njimi pa menja predznak. Okno $30\,\mathrm{ms}$ obsega poldrugo periodo, zato pusti $21\,\%$ bruma z obrnjenim predznakom. Merilniki zato izberejo $20\,\mathrm{ms}$ ali večkratnik, ne kar »čim več«.
+**8. Uganka v eni vrstici.** Okno $T$ ima frekvenčni odziv $H(\omega) = \frac{\sin(\omega T/2)}{\omega T/2}$. Ničle ima natanko tam, kjer je $T$ celo število period, med njimi pa menja predznak. Okno $30\,\mathrm{ms}$ obsega poldrugo periodo, zato pusti $21\,\%$ bruma z obrnjenim predznakom. Merilniki zato izberejo $20\,\mathrm{ms}$ ali večkratnik, ne kar »čim več«. Podaljšuj okno od $10$ do $40\,\mathrm{ms}$ in na desnem grafu spremljaj točko pri $50\,\mathrm{Hz}$: skozi ničlo gre pri $20\,\mathrm{ms}$, nato je faktor negativen in povprečje na levem grafu obrnjeno.
+
+:::skica drsece-okno/brum
+opis: Interaktivna skica. Levo je brum s periodo 20 ms in okno, čez katero povprečimo, na začetku dolgo 10 ms; faktor je 0,637. Desno je frekvenčni odziv okna s točko pri 50 Hz. Učenec spreminja dolžino okna: pri 20 in 40 ms brum izgine, pri 30 ms ga ostane 21 % in je obrnjen.
+:::
 
 ## Rešeni primeri
 

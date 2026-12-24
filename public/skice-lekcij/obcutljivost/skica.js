@@ -43,13 +43,14 @@ SKICE.signala = (root) => {
       for (const v of [1, 2]) s += T(X(v), Y(0) + 17, v, "sr") + T(X(0) - 7, Y(v) + 4.5, v, "de");
       const naj = NAJ / (a - 1);
       s += `<path class="pas" d="M${X(1 + naj)} ${Y(1 - naj)}L${X(1 - naj)} ${Y(1 + naj)}"/>`;
-      s += `<path class="p1" d="M${X(2.3)} ${Y(-0.3)}L${X(-0.3)} ${Y(2.3)}"/>`;
+      s += `<path class="p1" d="M${X(2.2)} ${Y(-0.2)}L${X(-0.3)} ${Y(2.3)}"/>`;
       const na2 = (v) => (s2 - v) / a;
-      const konec = min(do_, s2 + 0.3 * a);
+      const konec = min(do_, s2 + 0.2 * a);
       s += `<path class="p2" d="M${X(od)} ${Y(na2(od))}L${X(konec)} ${Y(na2(konec))}"/>`;
       s += `<circle class="prava" cx="${X(1)}" cy="${Y(1)}" r="9"/><circle class="rez" cx="${X(x)}" cy="${Y(y)}" r="6"/>`;
-      s += T(X(x) + 13, Y(y) - 10, `(${st(x, 2)}; ${st(y, 2)})`, "k ob");
-      s += T(X(do_), Y(0) - 8, "aceton x", "de mu ob") + T(X(0) + 8, Y(do_) + 11, "toluen y", "mu ob");
+      const napis = `(${st(x, 3)}; ${st(y, 3)})`;
+      s += x > 1.4 ? T(X(do_), Y(y) - 24, napis, "de k ob") : T(X(x) + 13, Y(y) - 10, napis, "k ob"); // desno ni prostora
+      s += T(X(1.7), Y(0) + 32, "aceton x", "de mu ob") + T(X(0) + 8, Y(do_) + 11, "toluen y", "mu ob");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       svg.setAttribute("height", H);
       svg.innerHTML = s;

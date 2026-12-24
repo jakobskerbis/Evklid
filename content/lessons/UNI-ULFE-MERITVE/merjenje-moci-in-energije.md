@@ -124,9 +124,9 @@ Najprej poglej ampermeter. Pri $230\,\mathrm{V}$ in desetini polnega odklona ($1
 
 ### Slika 4: tri faze, tri vrata
 
-Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov potrebuješ, pove preglednica:
+Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov ($n_W$) potrebuješ pri danem številu vodnikov, pove preglednica:
 
-| vodniki, breme | vatmetri | moč |
+| vodi, breme | $n_W$ | moč |
 |---|---|---|
 | 4, poljubno | 3 | vsota treh |
 | 4, simetrično | 1 | $3P_1$ |
@@ -221,6 +221,12 @@ Tako se odčitka spreminjata s faznim kotom (v enotah $U_L I$):
 | $90^\circ$ | −0,5 | 0,5 | vsota nič |
 
 Pri $\varphi > 60^\circ$ je en odčitek negativen. To ni okvara: vsota je algebrska, zato ga odšteješ.
+
+Na skici zavrti tok od $0^\circ$ do $90^\circ$ in opazuj kot med $U_{12}$ in $I_1$. Ko doseže $90^\circ$, prvi vatmeter kaže nič, nato gre pod ničlo, seštevek pa ostane prava moč.
+
+:::skica aronova-vezava/vatmetra
+opis: Interaktivna skica. Učenec na kazalčnem diagramu vrti tokova in spreminja fazni kot, ob njem se premikata kazalca obeh vatmetrov (400 V, 5 A). Na začetku je kot 20 stopinj, odčitka sta 1286 W in 1970 W. Pri 60 stopinjah prvi vatmeter kaže 0, pri 70 stopinjah −347 W, drugi 1532 W. Vsota s predznakom je vedno enaka pravi moči, pri 70 stopinjah 1185 W.
+:::
 
 :::premisli
 Aronovo vezavo uporabiš v omrežju, kjer je priključen tudi N in po njem teče tok. Zakaj vsota dveh vatmetrov ni več prava moč?

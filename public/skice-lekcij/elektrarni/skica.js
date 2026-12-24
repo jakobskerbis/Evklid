@@ -124,6 +124,19 @@ SKICE.dnevi = (root) => {
     return ((ev.clientX - r.left) * z.W) / r.width;
   };
   bloki.forEach((g, i) => {
+    // Vodoraven poteg premika blok, navpičen pomika stran.
+    let dotik = null;
+    let vodoravno = null;
+    g.addEventListener("touchstart", (ev) => ((dotik = ev.touches[0]), (vodoravno = null)), { passive: true });
+    g.addEventListener(
+      "touchmove",
+      (ev) => {
+        const p = ev.touches[0];
+        vodoravno ??= Math.abs(p.clientX - dotik.clientX) > Math.abs(p.clientY - dotik.clientY);
+        if (vodoravno && ev.cancelable) ev.preventDefault();
+      },
+      { passive: false },
+    );
     g.addEventListener("pointerdown", (ev) => {
       if (vleka || ev.button) return;
       ev.preventDefault();
@@ -141,6 +154,7 @@ SKICE.dnevi = (root) => {
     });
     const konec = (ev) => {
       if (vleka?.id !== ev.pointerId) return;
+      if (ev.type === "pointercancel") red = vleka.red; // poteg je postal drsenje strani
       vleka = null;
       g.classList.remove("vleka");
       slika();

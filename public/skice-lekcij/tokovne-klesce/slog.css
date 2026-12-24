@@ -26,7 +26,7 @@
 .skica .prijem .krog{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}.skica .prijem .pus{stroke:var(--accent-text);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .skica .prijem:focus-visible .krog{stroke:var(--text);stroke-width:3.5}
 .il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
-.skica .dvoje{display:grid;grid-template-columns:1fr;gap:8px 0;padding:0 8px}@container (min-width: 560px){.skica .dvoje{grid-template-columns:1fr 1fr;gap:0 16px}}
+.skica .dvoje{display:grid;grid-template-columns:1fr;gap:8px 0;padding:0 8px}@container (min-width: 560px){.skica .dvoje{grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0 16px}}
 .skica .graf{margin:4px 0 2px;padding:0 8px;font-size:15px;line-height:1.35}
 .il .polje{fill:none;stroke:var(--muted);stroke-width:1.1;opacity:.6}.il .smer{fill:var(--muted);opacity:.8}
 .il .naprej{fill:none;stroke:var(--accent);stroke-width:4;stroke-linejoin:round}.il .proti{fill:none;stroke:var(--warm);stroke-width:4;stroke-dasharray:7 4}

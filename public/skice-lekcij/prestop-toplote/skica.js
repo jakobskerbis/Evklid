@@ -68,7 +68,7 @@ SKICE.hitrosti = (root) => {
     // Temperaturi površin stojita v jeklu; ko sta si blizu, ju razmaknemo.
     const y1 = Y(s.T1) - 9;
     const y2 = Math.max(Y(s.T2) + 19, y1 + 20);
-    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`) + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de");
+    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`, "naj") + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de naj");
     a += T(X(-3), Y(0) + 18, `film ${st(s.d1, 2)} mm`, "sr") + T(X(2.5), Y(0) + 18, "5 mm", "sr") + T(X(8.5), Y(0) + 18, `film ${st(s.d2, 2)} mm`, "sr");
     // Trak uporov: dolžina je 1/U, merilo je največji upor pri istem hladilu.
     const merilo = (W - 20) / racun(-4, -4, h).R;

@@ -59,9 +59,12 @@ SKICE.voda = (root) => {
     const tekoca = !troj && lp > L3;
     const osT = (y, crta) => {
       let s = "";
-      for (const c of [-40, 0, 40, 100]) s += C(X(c), crta, X(c), y, "mreza") + T(X(c), y + 17, st(c), "sr mu");
-      return s + T(D, y + 17, "T [°C]", "de mu");
+      for (const c of [-40, 0, 40, 100]) s += C(X(c), crta, X(c), y, "mreza");
+      return s;
     };
+
+    // Oznake osi pridejo nazadnje, da jih navpičnice ne prečrtajo.
+    const oznT = (y) => [-40, 0, 40, 100].map((c) => T(X(c), y + 17, st(c), "sr mu ob")).join("") + T(D, y + 17, "T [°C]", "de mu ob");
 
     // Zgoraj: μ(T)
     const H1 = 250;
@@ -103,9 +106,10 @@ SKICE.voda = (root) => {
     const v3 = ["led", "voda", "para"].map((k) => [k, vrste[k](t)]);
     const najn = min(...v3.map((q) => q[1]));
     for (const [, v] of v3) if (v <= M1 && v >= M0) a += `<circle class="${v === najn ? "mt" : "kri"}" cx="${r2(X(t))}" cy="${r2(Y1(v))}" r="${v === najn ? 5 : 3.5}"/>`;
-    // Imena črt: led levo, voda desno, para tam, kjer je na sliki.
-    a += T(X(-57), Y1(vrste.led(-57)) + (vrste.para(-50) < vrste.led(-50) || abs(vrste.para(-45) - vrste.led(-45)) < 1.6 ? -30 : 21), "led", "k ob t-led");
-    a += T(D - 2, Y1(vrste.voda(132)) - 12, "voda", "de k ob t-voda");
+    // Imeni ledu in vode stojita levo; pri nizkem tlaku je tam črta pare, zato sta desno.
+    const levo = tekoca || troj;
+    a += levo ? T(X(-57), Y1(vrste.led(-57)) + 21, "led", "k ob t-led") : T(D - 2, Y1(vrste.led(132)) - 10, "led", "de k ob t-led");
+    a += levo ? T(X(-46), Y1(vrste.voda(-46)) - 7, "voda", "k ob t-voda") : T(D - 2, Y1(vrste.voda(132)) - 12, "voda", "de k ob t-voda");
     let cp = null;
     for (let c = T0; c <= T1 && cp === null; c += 1) if (vrste.para(c) < M1 - 1.2) cp = c;
     if (cp === null || cp > 128) a += T(D - 2, Y1(M1) + 14, "para (nad sliko)", "de k ob t-para");
@@ -117,7 +121,7 @@ SKICE.voda = (root) => {
     }
     mu.setAttribute("viewBox", `0 0 ${W} ${H1}`);
     mu.setAttribute("height", H1);
-    mu.innerHTML = a;
+    mu.innerHTML = a + oznT(Y1(M0));
 
     // Spodaj: p–T
     const H2 = 270;
@@ -151,7 +155,7 @@ SKICE.voda = (root) => {
     b += T(xt + 10, Y2(L3) + 19, "trojna točka", "ob");
     pt.setAttribute("viewBox", `0 0 ${W} ${H2}`);
     pt.setAttribute("height", H2);
-    risba.innerHTML = b;
+    risba.innerHTML = b + oznT(Y2(-3));
     roc.setAttribute("transform", `translate(${r2(X(t))} ${r2(Y2(lp))})`);
 
     // Stanje: na meji smo, ko je prikazana temperatura enaka prikazani temperaturi prehoda.
@@ -159,10 +163,10 @@ SKICE.voda = (root) => {
     const naT = tekoca && t === 0;
     const faze = troj && t === 0 ? ["led", "voda", "para"] : [...(naT ? ["led", "voda"] : []), ...(naB ? (naT ? ["para"] : [tekoca ? "voda" : "led", "para"]) : [])];
     if (!faze.length) faze.push(tekoca ? (t < 0 ? "led" : t < tb ? "voda" : "para") : t < tb ? "led" : "para");
-    const ts = `${troj && t === 0 ? "0,01" : st(t)} °C`;
-    const tbs = `${st(round(tb) + 0)} °C`;
+    const ts = `${troj && t === 0 ? "0,01" : st(t)}\u00a0°C`;
+    const tbs = `${st(round(tb) + 0)}\u00a0°C`;
     const ps = tlak(lp);
-    const prehodi = troj ? "vse pri 0,01 °C" : tekoca ? `tali 0 °C, vre ${tbs}` : `sublimira ${tbs}`;
+    const prehodi = troj ? "vse pri 0,01\u00a0°C" : tekoca ? `tali 0\u00a0°C, vre ${tbs}` : `sublimira ${tbs}`;
     m("p", ps);
     m("t", ts);
     m("f", faze.map((f) => IME[f]).join(" + "));
@@ -174,12 +178,12 @@ SKICE.voda = (root) => {
     vnos.t.setAttribute("aria-valuetext", ts);
     roc.setAttribute("aria-valuenow", r2(lp));
     roc.setAttribute("aria-valuetext", `${ps}, ${ts}: ${faze.map((f) => IME[f]).join(", ")}`);
-    mu.setAttribute("aria-label", `Črte kemijskega potenciala ledu, vode in pare pri ${ps}. ${tekoca ? `Najnižja je do 0 °C črta ledu, do ${tbs} črta vode, nato črta pare.` : `Najnižja je do ${troj ? "0,01 °C" : tbs} črta ledu, nato črta pare.`}`);
+    mu.setAttribute("aria-label", `Črte kemijskega potenciala ledu, vode in pare pri ${ps}. ${tekoca ? `Najnižja je do 0\u00a0°C črta ledu, do ${tbs} črta vode, nato črta pare.` : `Najnižja je do ${troj ? "0,01\u00a0°C" : tbs} črta ledu, nato črta pare.`}`);
     el.querySelectorAll("button[data-g]").forEach((g) => g.setAttribute("aria-pressed", String(abs(log10(+g.dataset.g) - lp) < 1e-9)));
     el.querySelector(".stanje").textContent = troj
-      ? "Trojna točka: vse tri črte se sekajo v eni točki. Pri 0,61 kPa in 0,01 °C so led, voda in para hkrati v ravnotežju."
+      ? "Trojna točka: vse tri črte se sekajo v eni točki. Pri 0,61\u00a0kPa in 0,01\u00a0°C so led, voda in para hkrati v ravnotežju."
       : tekoca
-        ? `Črta vode je najnižja med 0 °C in ${tbs}${tb > T1 ? " (desno od slike)" : ""}: v tem območju je tekočina.`
+        ? `Črta vode je najnižja med 0\u00a0°C in ${tbs}${tb > T1 ? " (desno od slike)" : ""}: v tem območju je tekočina.`
         : `Črta vode ni nikjer najnižja, zato tekočine ni. Led pri ${tbs}${tb < T0 ? " (levo od slike)" : ""} preide naravnost v paro.`;
   };
 

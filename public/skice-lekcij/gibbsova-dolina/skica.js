@@ -18,6 +18,7 @@ const kol = (v) => st(v, v >= 100 ? 0 : v >= 10 ? 1 : v >= 0.1 ? 2 : v >= 0.01 ?
 const r2 = (v) => +v.toFixed(2);
 const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s}</text>`;
 const C = (x1, y1, x2, y2, k) => `<path class="${k}" d="M${r2(x1)} ${r2(y1)}L${r2(x2)} ${r2(y2)}"/>`;
+const DRG = "Δ<sub>r</sub><i>G</i>°";
 const DG = (st0) => `Δ<tspan dy="3" font-size="10">r</tspan><tspan dy="-3" font-style="italic">G</tspan>${st0 ? "°" : ""}`;
 // Puščica od (x1, y1) do (x2, y2), navpična ali vodoravna; pri ničelni dolžini kratka prečka.
 const puscica = (x1, y1, x2, y2, k) => {
@@ -138,7 +139,7 @@ SKICE.dolina = (root) => {
     les.innerHTML = b;
 
     const gs = g === -Infinity ? "−∞" : g === Infinity ? "+∞" : `${pred(g)} kJ/mol`;
-    const ds = `${pred(d)} kJ/mol`;
+    const ds = `${pred(d)}\u00a0kJ/mol`;
     const xs = st(xi, 3);
     const qs = xi === 1 ? "→ ∞" : xi === 0 ? "0" : kol(Q);
     les.setAttribute("aria-label", `Zmes: ${20 - stB} delcev ${n.a}, ${stB} delcev ${n.b}. Q ${qs}, K ${kol(K)}.`);
@@ -157,9 +158,9 @@ SKICE.dolina = (root) => {
     m("q", qs);
     m("k", kol(K));
     for (const k of ["ab", "krv"]) gumb(k).setAttribute("aria-pressed", String(k === nacin));
-    const kljub = smer === 1 && d > 0.05 ? `, čeprav je ΔrG° pozitivna` : smer === -1 && d < -0.05 ? `, čeprav je ΔrG° negativna` : "";
-    el.querySelector(".stanje").textContent = naDnu
-      ? `Dno doline: naklon je 0 in Q = K = ${kol(K)}. ΔrG° je ${abs(d) < 0.05 ? "tu nič le zato, ker je K = 1" : `še vedno ${ds}`}.`
+    const kljub = smer === 1 && d > 0.05 ? `, čeprav je ${DRG} pozitivna` : smer === -1 && d < -0.05 ? `, čeprav je ${DRG} negativna` : "";
+    el.querySelector(".stanje").innerHTML = naDnu
+      ? `Dno doline: naklon je 0 in Q = K = ${kol(K)}. ${DRG} je ${abs(d) < 0.05 ? "tu nič le zato, ker je K = 1" : `še vedno ${ds}`}.`
       : xi === 0
         ? `V zmesi je samo ${n.a}: Q = 0 in dolina se začne navpično navzdol. Nekaj ${n.b} nastane vedno.`
         : xi === 1

@@ -20,7 +20,7 @@ V prejšnji lekciji je nukleofil karbonilnemu ogljiku nekaj *dodal* in je produk
 :::risba skica
 opis: Shema nukleofilne acilne substitucije v treh strukturah. Levo: acilni ogljik z dvojno vezjo na kisik, s skupino R in z izstopajočo skupino Z; nukleofil z negativnim nabojem ga napada. Sredina: tetraedrični vmesni produkt, v katerem so na ogljik vezani R, Z, nukleofil in kisik z negativnim nabojem. Desno: produkt z dvojno vezjo na kisik in z nukleofilom namesto skupine Z, poleg njega izstopajoča skupina Z z negativnim nabojem.
 območje: 0; 0,2 .. 18,5; 6
-enota: 17
+enota: 16
 napis: 2; 3 | C
 črta: 1,65; 2,7 -> 0,95; 2,1
 napis: 0,65; 1,85 | R
@@ -193,12 +193,13 @@ $t_{1/2} = 10 \cdot 46{,}0\,\mathrm{dni} = 460\,\mathrm{dni}$, torej približno 
 ## Povzetek
 
 - **Nukleofilna acilna substitucija** poteče prek tetraedričnega vmesnega produkta: nukleofil se adira, nato izstopi skupina $\mathrm{Z}$ in dvojna vez $\mathrm{C{=}O}$ se obnovi.
-- Vrstni red reaktivnosti: $$\text{acilklorid} > \text{anhidrid} > \text{ester} \approx \text{kislina} > \text{amid} > \text{karboksilat}$$ razlago dajeta resonančna stabilizacija izhodne spojine in kakovost izstopajoče skupine. Pretvarjamo le k manj reaktivnemu derivatu.
-- Karboksilna kislina ima $\text{p}K_\text{a} \approx 4{,}8$ (alkohol $\approx 16$) zaradi resonance karboksilata; pri pH $7$ je v obliki soli.
-- Fischerjevo estrenje je ravnotežno (kisli katalizator); bazična hidroliza je nepovratna, ker kislina ostane kot karboksilat, in porabi stehiometrijsko količino baze.
+- Vrstni red reaktivnosti: $$\text{acilklorid} > \text{anhidrid} > \text{ester} > \text{amid} > \text{karboksilat}$$
+- Razlago dajeta resonanca izhodne spojine in bazičnost izstopajoče skupine; pretvarjamo le k manj reaktivnemu.
+- Kislina ima $\text{p}K_\text{a} \approx 4{,}8$ (alkohol $\approx 16$): resonanca karboksilata.
+- Fischerjevo estrenje je ravnotežno; bazična hidroliza je nepovratna in porabi stehiometrijsko količino baze.
 - Hitrost bazične hidrolize v naravni vodi: $$t_{1/2} = \frac{\ln 2}{k_{\mathrm{OH}} \cdot 10^{\text{pH}-14}}$$ z vsako enoto pH se skrajša desetkrat.
-- Amidna vez je ravninska in najmanj reaktivna (konjugacija prostega para z $\mathrm{C{=}O}$); dušik v amidu ni baza, hidroliza zahteva kislino ali bazo in toploto.
-- Amid delamo iz anhidrida ali acilklorida z aminom; iz kisline in amina pri pH $7$ nastane le sol.
+- Amidna vez je ravninska in najmanj reaktivna; dušik v njej ni baza.
+- Amid delamo iz anhidrida ali acilklorida; iz kisline in amina pri pH $7$ nastane le sol.
 
 ## Za izpit
 

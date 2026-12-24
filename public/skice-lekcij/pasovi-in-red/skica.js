@@ -3,14 +3,14 @@
 const { exp, sqrt, abs, log2, log10, floor, min } = Math;
 const NAJ = 32;
 const FUNKCIJE = [
-  { f: (t) => t * exp(-t), b: 2, I: 1 - 3 * exp(-2), ymax: 0.42, osY: [0, 0.1, 0.2, 0.3, 0.4], osX: [0, 0.5, 1, 1.5, 2], imeX: "čas (min)", imeY: "moč (MW)", enota: " MW·min" },
-  { f: sqrt, b: 1, I: 2 / 3, ymax: 1.1, osY: [0, 0.2, 0.4, 0.6, 0.8, 1], osX: [0, 0.2, 0.4, 0.6, 0.8, 1], imeX: "x", imeY: "√x", enota: "" },
+  { f: (t) => t * exp(-t), b: 2, I: 1 - 3 * exp(-2), ymax: 0.42, osY: [0, 0.1, 0.2, 0.3, 0.4], osX: [0, 0.5, 1, 1.5, 2], imeX: "čas (min)", imeY: "moč (MW)" },
+  { f: sqrt, b: 1, I: 2 / 3, ymax: 1.1, osY: [0, 0.2, 0.4, 0.6, 0.8, 1], osX: [0, 0.2, 0.4, 0.6, 0.8, 1], imeX: "x", imeY: "√x" },
 ];
 const OPAZI = [
-  "<b>Opazi:</b> napaka trapezov se zmanjša približno 4-krat, napaka parabol približno 16-krat. Na desnem grafu imata zato črti različna naklona: to je red metode.",
-  "<b>Opazi:</b> obe napaki se zmanjšata le približno 3-krat, paraboli višji red ne pomaga. Koren ima pri 0 neomejene odvode, zato izreka o napaki zanj ne veljata.",
+  "<b>Opazi:</b> napaka trapezov se zmanjša približno 4-krat, napaka parabol približno 16-krat. Na drugem grafu imata zato črti različna naklona: to je red metode.",
+  "<b>Opazi:</b> obe napaki se zmanjšata le približno 3-krat, parabolam višji red ne pomaga. Koren ima pri 0 neomejene odvode, zato izreka o napaki zanj ne veljata.",
 ];
-const LEGENDA = "<small>Osenčeno na levem grafu: del ploščine, ki ga trapezi zgrešijo. Desni graf ima obe osi v logaritemskem merilu: vsaka črta navzdol pomeni desetkrat manjšo napako.</small>";
+const LEGENDA = "<small>Temneje osenčeno na prvem grafu: del ploščine, ki ga trapezi zgrešijo. Drugi graf ima obe osi v logaritemskem merilu: vsaka črta navzdol pomeni desetkrat manjšo napako.</small>";
 
 const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
 const r2 = (v) => +v.toFixed(2);
@@ -46,7 +46,7 @@ SKICE.napaka = (root) => {
   const m = (k, v) => (el.querySelector(`[data-m="${k}"]`).textContent = v);
   const H = 244;
   let g = 0;
-  // Že preizkusena števila pasov: napake se na desnem grafu odkrivajo sproti, da ima učenec kaj napovedati.
+  // Že preizkusena števila pasov: napake se na drugem grafu odkrivajo sproti, da ima učenec kaj napovedati.
   const videni = FUNKCIJE.map(() => new Set([2, 4]));
 
   const napaki = (n) => {
@@ -136,8 +136,8 @@ SKICE.napaka = (root) => {
     desni(n);
     const z = napaki(n);
     m("n", n);
-    m("t", `${st(trapezno(F, n), 5)}${F.enota}`);
-    m("s", z.s === null ? "n ni sod" : `${st(simpson(F, n), 5)}${F.enota}`);
+    m("t", `${st(trapezno(F, n), 5)}`);
+    m("s", z.s === null ? "n ni sod" : `${st(simpson(F, n), 5)}`);
     m("et", znanstveno(z.t));
     m("es", z.s === null ? "–" : znanstveno(z.s));
     drs.setAttribute("aria-valuetext", `${n}`);
@@ -150,7 +150,7 @@ SKICE.napaka = (root) => {
       s += p.s === null ? `za parabole pa primerjave ni, ker ${n / 2} ni sodo število.` : `napaka parabol ${krat(p.s / z.s)}.`;
     }
     el.querySelector(".stanje").textContent = s;
-    el.querySelector(".opazi").innerHTML = OPAZI[g] + LEGENDA;
+    el.querySelector(".opazi").innerHTML = OPAZI[g] + LEGENDA.replace("</small>", g ? "</small>" : " Vrednosti in napaki so v MW·min.</small>");
   };
 
   drs.addEventListener("input", slika);

@@ -21,8 +21,10 @@
 .izbira{display:flex;flex-wrap:wrap;gap:8px}
 .skica .upr button{min-height:44px;min-width:64px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.25;color:var(--muted);background:transparent;border:1.5px dashed var(--border);border-radius:10px;cursor:pointer;text-decoration:line-through}
 .skica .upr button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft);border:1.5px solid var(--accent);text-decoration:none}
-table{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px;line-height:1.35;border-block:1px solid var(--border)}
+table{width:100%;table-layout:fixed;margin-top:10px;border-collapse:collapse;font-size:15px;line-height:1.35;border-block:1px solid var(--border)}
 th,td{padding:7px 8px;text-align:start;border-top:1px solid var(--border);font-weight:400}
 th:first-child{padding-inline-start:16px}thead th{font-size:14px;color:var(--muted);border-top:0}
 tbody th{font-weight:600}td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap}
 .pobeg{font-weight:700}
+thead th:nth-child(1){width:36%}thead th:nth-child(2){width:28%}
+.skica .upr input{margin-top:6px}

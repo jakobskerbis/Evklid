@@ -44,7 +44,7 @@ Pri alkoholu oksidacija zahteva odcep vodika z ogljika, ki nosi $\mathrm{OH}$; t
 :::risba skica
 opis: Shema Williamsonove sinteze. Levo stojita natrijev fenoksid in 2-kloroetanol, puščica proti desni je označena z odcepom natrijevega klorida, desno je produkt 2-fenoksietanol. Pod puščico piše, da kisik fenoksida napade ogljik z nasprotne strani od klora.
 območje: 0; 0 .. 16; 5
-enota: 20
+enota: 19
 napis: 3,6; 3,4 | C_6H_5–O⁻ Na⁺  +  Cl–CH_2CH_2–OH | sredina
 puščica: 7,4; 3,4 -> 9,4; 3,4 | – NaCl | nad | modra
 napis: 12,6; 3,4 | C_6H_5–O–CH_2CH_2–OH | sredina
@@ -131,8 +131,9 @@ $D = P \cdot f$, $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$, dele�
 1. Spiranje s kislino, amin: pri pH $1$ je $f = 1/(1+10^{8{,}7}) = 2{,}0 \cdot 10^{-9}$, torej $D = 80 \cdot 2{,}0 \cdot 10^{-9} = 1{,}6 \cdot 10^{-7}$. V organski fazi ostane delež $D/(D+1) \approx 1{,}6 \cdot 10^{-7}$, kar je zanemarljivo: amin je kot sol praktično v celoti v vodi.
 2. Spiranje, nečistoča: eter se ne protonira, zato je $D = P = 300$ in v organski fazi po dveh spiranjih ostane $(300/301)^2 = 0{,}99337$. V vodo torej preide $1 - 0{,}99337 = 0{,}00663$, to je $0{,}663\,\%$ nečistoče; organsko fazo zavržemo.
 3. Ekstrakcija pri pH $13$, amin: $f = 1/(1+10^{-3{,}3}) = 0{,}9995$, torej $D = 80 \cdot 0{,}9995 = 79{,}96$. V eter preide delež $1 - \left(\dfrac{1}{80{,}96}\right)^{2} = 0{,}99985$.
-4. Množina izoliranega amina: $n = 0{,}99985 \cdot 0{,}0500\,\mathrm{mol} = 0{,}049992\,\mathrm{mol}$, masa $m = 0{,}049992\,\mathrm{mol} \cdot 121{,}18\,\mathrm{g/mol} = 6{,}06\,\mathrm{g}$.
-5. Nečistoča, ki jo potegnemo nazaj: od $0{,}00663 \cdot 0{,}0500\,\mathrm{mol} = 3{,}32 \cdot 10^{-4}\,\mathrm{mol}$ v vodi se pri $P = 300$ skoraj vsa vrne v eter.
+4. Množina izoliranega amina je $n = 0{,}049992\,\mathrm{mol}$, ker je $0{,}99985 \cdot 0{,}0500 = 0{,}049992$. Masa:
+$$m = 0{,}049992\,\mathrm{mol} \cdot 121{,}18\,\mathrm{g/mol} = 6{,}06\,\mathrm{g}$$
+5. Nečistoča, ki jo potegnemo nazaj: v vodi je je $0{,}00663 \cdot 0{,}0500 = 3{,}32 \cdot 10^{-4}$ mola in pri $P = 300$ se skoraj vsa vrne v eter.
 6. Molska čistost: $\dfrac{0{,}049992}{0{,}049992 + 0{,}000332} = 0{,}9934$, torej $99{,}34\,\%$.
 7. Odgovor: izoliramo $6{,}06\,\mathrm{g}$ amina z molsko čistostjo $99{,}3\,\%$. Ločba deluje, ker sta kislo spiranje in bazična ekstrakcija stikali, ki ju ima samo amin.
 
@@ -156,7 +157,7 @@ $K_\text{a} = 10^{-\text{p}K_\text{a}}$, za šibko kislino $K_\text{a} = \dfrac{
 :::premisli
 Koliko znaša $x$ in kolikšen je pH?
 ---
-$x = \sqrt{2{,}51 \cdot 10^{-11} \cdot 0{,}050} = 1{,}12 \cdot 10^{-6}\,\mathrm{mol/L}$, torej $\text{pH} = 5{,}95$. Raztopina soli je rahlo kisla, kar je za injekcijsko obliko sprejemljivo; zato se taki pripravki pogosto pufrajo.
+$x = \sqrt{2{,}51 \cdot 10^{-11} \cdot 0{,}050}$, torej $x = 1{,}12 \cdot 10^{-6}\,\mathrm{mol/L}$ in $\text{pH} = 5{,}95$. Raztopina soli je rahlo kisla, kar je za injekcijsko obliko sprejemljivo; zato se taki pripravki pogosto pufrajo.
 :::
 
 ## Pogoste napake
@@ -169,13 +170,15 @@ $x = \sqrt{2{,}51 \cdot 10^{-11} \cdot 0{,}050} = 1{,}12 \cdot 10^{-6}\,\mathrm{
 
 ## Povzetek
 
-- **Alkohol** ima $\mathrm{OH}$ na $sp^3$ ogljiku, **eter** dva ogljika na kisiku, **amin** eno do tri vezi $\mathrm{N{-}C}$; alkohol vodikovo vez da in sprejme, eter jo samo sprejme (etanol vre pri $78\,^\circ\mathrm{C}$, dimetileter pri $-24\,^\circ\mathrm{C}$).
-- Kislost: alkohol $\text{p}K_\text{a} \approx 16$, fenol $\approx 10{,}0$ (resonanca fenoksida); alkoksid pripravimo z $\mathrm{Na}$ ali hidridom.
+- **Alkohol** ima $\mathrm{OH}$ na $sp^3$ ogljiku, **eter** dva ogljika na kisiku, **amin** eno do tri vezi $\mathrm{N{-}C}$.
+- Alkohol vodikovo vez da in sprejme, eter jo samo sprejme: etanol vre pri $78\,^\circ\mathrm{C}$, dimetileter pri $-24\,^\circ\mathrm{C}$.
+- Kislost: alkohol $\text{p}K_\text{a} \approx 16$, fenol $\approx 10{,}0$ (resonanca fenoksida).
 - Bazičnost po $\text{p}K_\text{a}(\mathrm{BH^+})$: alkilamin $\approx 10{,}6 >$ amoniak $9{,}2 >$ anilin $4{,}6 >$ amid $\approx 0$ (delokalizacija prostega para zniža bazičnost).
 - Delež nenabite oblike: $$f = \frac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$$ pri $\text{pH} = \text{p}K_\text{a}$ je $f = 0{,}5$, na enoto razlike faktor $10$.
-- Ekstrakcija: $D = P f$, v vodni fazi po $n$ stopnjah ostane $\left(1/(D+1)\right)^{n}$; kislo spiranje in bazična ekstrakcija očistita amin.
-- Williamsonova sinteza je $\mathrm{S_N2}$: halogenid naj bo metilni ali primaren. Etri so inertni (topila), cepi jih $\mathrm{HI}$/$\mathrm{HBr}$, na zraku tvorijo perokside; epoksid je reaktivna izjema.
-- Amine pripravljamo z reduktivnim aminiranjem ali redukcijo nitro skupine in nitrila, ne z alkilacijo amoniaka (prealkilacija).
+- Ekstrakcija: $D = P f$, v vodni fazi ostane $\left(1/(D+1)\right)^{n}$.
+- Williamsonova sinteza je $\mathrm{S_N2}$: halogenid naj bo metilni ali primaren.
+- Etri so inertni (topila), cepi jih $\mathrm{HI}$; epoksid je reaktivna izjema.
+- Amine delamo z reduktivnim aminiranjem ali redukcijo nitro skupine, ne z alkilacijo amoniaka.
 
 ## Za izpit
 
@@ -195,7 +198,9 @@ V obratu pripravljajo metil terciarni butil eter (MTBE, $M = 88{,}15\,\mathrm{g/
 **Rešitev:**
 
 1. (a) $\mathrm{C_4H_8} + \mathrm{CH_3OH} \to \mathrm{C_5H_{12}O}$. Kislina protonira dvojno vez po Markovnikovu, pri čemer nastane stabilnejši terciarni karbokation; metanol ga kot nukleofil ujame na terciarnem ogljiku, odcep protona pa da eter. Zato je kisik na terciarnem, ne na primarnem ogljiku.
-2. (b) $n = \dfrac{1{,}00 \cdot 10^{6}\,\mathrm{g}}{56{,}11\,\mathrm{g/mol}} = 1{,}782 \cdot 10^{4}\,\mathrm{mol}$ (v tonah: $17{,}82\,\mathrm{kmol}$). Teoretično $m = 17{,}82\,\mathrm{kmol} \cdot 88{,}15\,\mathrm{g/mol} = 1{,}571\,\mathrm{t}$, pri $90\,\%$ pretvorbi $m = 0{,}90 \cdot 1{,}571\,\mathrm{t} = 1{,}414\,\mathrm{t}$.
+2. (b) Množina alkena je $1{,}00 \cdot 10^{6} : 56{,}11 = 1{,}782 \cdot 10^{4}$ mola, torej $17{,}82\,\mathrm{kmol}$. Teoretična masa etra:
+$$m = 17{,}82\,\mathrm{kmol} \cdot 88{,}15\,\mathrm{g/mol} = 1{,}571\,\mathrm{t}$$
+Pri $90\,\%$ pretvorbi je $m = 0{,}90 \cdot 1{,}571\,\mathrm{t} = 1{,}414\,\mathrm{t}$.
 3. Metanola je po stehiometriji $1:1$ potrebnih $17{,}82\,\mathrm{kmol}$, torej $17{,}82\,\mathrm{kmol} \cdot 32{,}04\,\mathrm{g/mol} = 0{,}571\,\mathrm{t}$ (ob $90\,\%$ pretvorbi se porabi $0{,}514\,\mathrm{t}$, prebitek se reciklira).
 4. (c) Ker bi bil napadeni ogljik terciaren: $\mathrm{S_N2}$ na njem ne poteče, metoksid kot baza pa sproži $\mathrm{E2}$ in dobimo 2-metilpropen. Obrnjena izbira (terciarni butoksid + metil halogenid) bi delovala, a je dražja od adicije na alken.
 5. (d) Kisik se protonira, nato bromid napade **primarni** (metilni) ogljik po $\mathrm{S_N2}$ ali, pogosteje pri terciarnem ogljiku, oksonijev ion razpade po $\mathrm{S_N1}$ v terciarni karbokation. Pri prebitku $\mathrm{HBr}$ nastaneta 2-bromo-2-metilpropan in metanol (ta z dodatno $\mathrm{HBr}$ preide v bromometan). V podtalnici tega ni: brez močne kisline je eter inerten, zato je MTBE obstojen onesnaževalec.

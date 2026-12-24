@@ -3,7 +3,8 @@
 const { PI, abs, atan2, ceil, hypot, max, min, round } = Math;
 const R0 = 2; // polmer žice
 const POL = 10.5; // polovica širine prizora
-const MEJA = 9;
+const MEJA = 9; // krogi na zanki
+const MEJA_ZICE = 8.4;
 const NA_KOS = 90; // odsekov zanke med sosednjima krogoma
 const ZICA = [2, 0];
 const krog = () => [90, 162, 234, 306, 18].map((k) => [6 * Math.cos((k * PI) / 180), 6 * Math.sin((k * PI) / 180)]);
@@ -115,8 +116,8 @@ SKICE.zanka = (root) => {
     rocaji.forEach((r, i) => {
       const [x, y] = lega(i);
       r.setAttribute("transform", `translate(${r2(X(x))} ${r2(Y(y))})`);
-      r.setAttribute("aria-valuemin", -MEJA);
-      r.setAttribute("aria-valuemax", MEJA);
+      r.setAttribute("aria-valuemin", -meja(i));
+      r.setAttribute("aria-valuemax", meja(i));
       r.setAttribute("aria-valuenow", x.toFixed(1));
       r.setAttribute("aria-valuetext", `vodoravno ${st(r1(x), 1)} mm, navpično ${st(r1(y), 1)} mm`);
     });
@@ -131,7 +132,7 @@ SKICE.zanka = (root) => {
     m("n", `${st(-minus || 0, 1)} A`);
     m("c", `${st(vsota, 1)} A`);
     el.querySelector(".stanje").textContent = c.dotik
-      ? "Zanka poteka skozi žico, zato zajame le del njenega toka. Samo tu se vsota spreminja."
+      ? "Zanka poteka skozi žico. Šteje le tok na njeni notranji strani, zato se vsota tu spreminja."
       : c.ovoj === 0
         ? "Žica je zunaj zanke. Polje na zanki ni nič, a prispevka v smeri polja in proti njemu se izničita."
         : c.ovoj === 1
@@ -146,7 +147,7 @@ SKICE.zanka = (root) => {
 
   const risiGraf = (c) => {
     const W = graf.clientWidth;
-    const H = min(300, max(230, W * 0.8));
+    const H = min(340, max(230, W * 0.8));
     graf.setAttribute("viewBox", `0 0 ${W} ${H}`);
     graf.setAttribute("height", H);
     const L = max(60, ceil(c.dolzina / 20) * 20);
@@ -167,10 +168,11 @@ SKICE.zanka = (root) => {
     graf.innerHTML = a;
   };
 
+  const meja = (i) => (i ? MEJA : MEJA_ZICE);
   const postavi = (i, x, y) => {
     const p = lega(i);
-    p[0] = min(MEJA, max(-MEJA, x));
-    p[1] = min(MEJA, max(-MEJA, y));
+    p[0] = min(meja(i), max(-meja(i), x));
+    p[1] = min(meja(i), max(-meja(i), y));
     risi();
   };
 
@@ -208,7 +210,7 @@ SKICE.zanka = (root) => {
   });
   g("zunaj").addEventListener("click", () => {
     tocke = krog();
-    zica = [8.7, 2.8];
+    zica = [MEJA_ZICE, 2.8];
     risi();
   });
   g("zacetek").addEventListener("click", () => {

@@ -4,7 +4,7 @@
 
 <template id="stroj">
 <section class="skica" aria-label="Skica: Koliko dela dovoli entropija">
-<div class="glava"><b class="ime">Koliko dela dovoli entropija</b><p><b>Napovej:</b> stroj iz vroče vode prejme 1 kWh toplote. Kaj se zgodi z entropijo, če zahtevaš več dela? <span class="navod">Premikaj drsnike in poišči mejo.</span></p></div>
+<div class="glava"><b class="ime">Koliko dela dovoli entropija</b><p><b>Napovej:</b> stroj iz vroče vode prejme 1 kWh toplote. Kaj se zgodi z entropijo, če zahtevaš več dela? <span class="navod">Premikaj drsnike in poišči mejo.</span></p></div>
 <div class="dvoje oder">
 <div><svg class="il" data-s="tok" viewBox="0 0 440 246" role="img"></svg></div>
 <div><p class="graf"><b>Obračun entropije</b> (kJ/K)</p><svg class="il" data-s="ent" viewBox="0 0 440 130" role="img"></svg></div>
@@ -12,7 +12,7 @@
 <div class="upr drsniki"><label><span>Oddano delo <b data-m="w"></b></span><input data-d="w" type="range" min="0" max="0.65" step="0.005" value="0.12"></label><label><span>Vroči rezervoar <b data-m="h"></b></span><input data-d="h" type="range" min="40" max="500" step="5" value="90"></label><label><span>Hladni rezervoar <b data-m="c"></b></span><input data-d="c" type="range" min="0" max="35" step="1" value="15"></label></div>
 <div class="upr"><button type="button" data-g="A">Ponudba A</button><button type="button" data-g="B">Ponudba B</button></div>
 <p class="stanje" aria-live="polite"></p>
-<div class="meri"><div><span>Izkoristek stroja</span><b data-m="e"></b></div><div><span>Carnotova meja</span><b data-m="m"></b></div><div><span>Skupna sprememba entropije Δ<i>S</i></span><b data-m="s"></b></div><div><span>Izgubljeno delo <i>T</i><sub>C</sub> · Δ<i>S</i></span><b data-m="i"></b></div></div>
+<div class="meri"><div><span>Izkoristek stroja</span><b data-m="e"></b></div><div><span>Carnotova meja</span><b data-m="m"></b></div><div><span>Skupna sprememba entropije <span>Δ<i>S</i><sub>skup</sub></span></span><b data-m="s"></b></div><div><span>Izgubljeno delo <span><i>T</i><sub>C</sub> · Δ<i>S</i><sub>skup</sub></span></span><b data-m="i"></b></div></div>
 <p class="opazi"><b>Opazi:</b> z delom entropija ne odteče. Več ko vzameš dela, manj toplote in z njo entropije dobi hladni rezervoar. Na meji dobi natanko toliko entropije, kolikor je vroči izgubi.<small>Širina toka pomeni energijo. Črtasto rdeče: toplota, ki bi lahko bila delo, in entropija, ki je nastala. Izziv: pusti delo pri 0,30 kWh in poišči vročo temperaturo, pri kateri ponudba A postane mogoča.</small></p>
 </section>
 </template>

@@ -156,18 +156,11 @@ $$u(t) = 12 + \frac{48}{\pi}\sum_{n\ \text{lih}}\frac{\sin n\omega_0 t}{n}$$
 
 (a) Povprečje je $12\,\mathrm{V}$. (b) Pri $500\,\mathrm{Hz}$ je amplituda $\frac{48}{\pi} = 15{,}3\,\mathrm{V}$, pri $1500\,\mathrm{Hz}$ pa $\frac{16}{\pi} = 5{,}09\,\mathrm{V}$. (c) Ob preklopu so vsi sinusi $0$, vrsta da $12\,\mathrm{V}$, sredino skoka. (d) Zaradi neenakomerne konvergence delne vsote ob skoku »prestrelijo«. To je **Gibbsov pojav**: vrh se z več členi približuje preklopu, njegova višina pa ostane pri približno $9\,\%$ skoka, tu okoli $26{,}1\,\mathrm{V}$.
 
-:::risba graf
-opis: Napetost stikala, ki je 24 V med 0 in 1 ms ter 0 V med 1 in 2 ms (siva črtkana), in delna vsota Fourierove vrste (modra) z izbranim številom lihih harmonikov: {N}. V aplikaciji število harmonikov spreminjaš z drsnikom. Vrh ob preklopu ostaja nad 24 V.
-x: 0 .. 2 | 0,5 | t [ms]
-y: -4 .. 28 | 4 | u [V]
-drsnik: N | 1 .. 6 | 1 | 3 | število lihih harmonikov
-črta: 0; 24 -> 1; 24 -> 1; 0 -> 2; 0 | siva črtkano
-f: 12 + 48/pi*(sin(pi*x) + min(1; max(0; N-1))*sin(3*pi*x)/3 + min(1; max(0; N-2))*sin(5*pi*x)/5 + min(1; max(0; N-3))*sin(7*pi*x)/7 + min(1; max(0; N-4))*sin(9*pi*x)/9 + min(1; max(0; N-5))*sin(11*pi*x)/11) | modra
-točka: 1; 12 | sredina skoka | desno
-podnapis: Delna vsota s številom lihih harmonikov N = {N}
+:::skica gibbsov-vrh/harmoniki
+opis: Interaktivna skica. Napetost stikala, ki je 24 V med 0 in 1 ms ter 0 V med 1 in 2 ms, in vsota povprečja 12 V s prvimi tremi lihimi harmoniki. Učenec spreminja število harmonikov od 1 do 30 in posamezne izklaplja. Povečava kaže vrh tik po preklopu: z več harmoniki se oži in pomika k preklopu, njegova višina pa se ustali pri 26,1 V.
 :::
 
-Premikaj drsnik in glej dve mesti hkrati: sredino ravnega dela, kjer se valovanje umirja, in vrh tik ob preklopu, ki se zoži, a ne zniža pod $26\,\mathrm{V}$.
+Povečuj število harmonikov in glej dve mesti hkrati: sredino ravnega dela, kjer se valovanje umirja, in vrh tik ob preklopu, ki se zoži, a ne zniža pod $26\,\mathrm{V}$. Nato izklopi še posamezen harmonik: izguba tistega pri $500\,\mathrm{Hz}$ obliko podre, izguba tistega pri $5500\,\mathrm{Hz}$ se komaj pozna.
 
 ## Rešeni primeri
 

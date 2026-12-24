@@ -106,16 +106,11 @@ $$\lambda^3 + 3\lambda^2 + 3\lambda + 9 = (\lambda+3)(\lambda^2+3).$$
 
 Ničli $\pm i\sqrt3$ pomenita nihanje, ki ne zamre. Perioda je $2\pi/\sqrt3 \approx 3{,}63\,\mathrm{ms}$. Pri dveh členih je $(\lambda+1)^2 = -K$, zato $\lambda = -1 \pm i\sqrt K$. Realni del je $-1$ pri vsakem $K$: močnejša zanka niha hitreje, zamira pa enako hitro.
 
-:::risba graf
-opis: Nihajoči del odziva zanke s tremi členi. Vodoravno je čas od 0 do 10 ms, navpično odmik napetosti. V aplikaciji drsnik spreminja k, tretji koren ojačenja K. Izbrano je k = {k}, torej K = {k*k*k:.2}. Pod k = 2 nihanje zamira, pri k = 2 ima stalno amplitudo 1, nad 2 narašča.
-x: 0 .. 10 | 2 | t [ms]
-y: -3 .. 3 | 1 | y
-drsnik: k | 1 .. 2,2 | 0,1 | 2 | tretji koren ojačenja
-f: e^((k/2-1)*x)*cos(0,8660254*k*x) | modra
-podnapis: Nihajoči del rešitve pri k = {k}, torej K = {k*k*k:.2}
+:::skica zanka-koreni/ojacenje
+opis: Interaktivna skica. Levo so ničle zanke v kompleksni ravnini, zraven odziv v prvih 10 ms. Učenec spreminja ojačenje K od 1 do 27 in izbira med dvema in tremi členi. Začetek: trije členi, K = 3, par ničel pri realnem delu −0,28 levo od navpične osi, nihanje zamira. Pri K = 8 par prečka navpično os in nihaji ostanejo enako veliki, pri večjem K naraščajo. Pri dveh členih se par premika samo navpično, zato odmik vedno zamre.
 :::
 
-V aplikaciji premakni drsnik z $1{,}8$ na $2{,}2$ in opazuj ovojnico: od zamiranja do naraščanja je le majhen korak.
+V aplikaciji povečaj $K$ s $7$ na $9$ in opazuj par ničel ter ovojnico: od zamiranja do naraščanja je le majhen korak. Nato izberi dva člena in poskusi isto: par se premika le navpično, zato ovojnica ostane enaka.
 
 **8. Stabilnost.** Homogena enačba s konstantnimi koeficienti je **asimptotsko stabilna**, če gredo vse njene rešitve proti $0$, ko gre $t \to \infty$. To velja natanko tedaj, ko imajo **vse** ničle negativen realni del, saj $t^je^{\alpha t} \to 0$ natanko pri $\alpha < 0$. Za tretji red ni treba računati ničel. Hurwitzev kriterij pravi: polinom $\lambda^3 + a\lambda^2 + b\lambda + c$ z realnimi koeficienti ima vse ničle v levi polravnini natanko tedaj, ko je $a > 0$, $c > 0$ in $ab > c$. Pri naši zanki to da $9 > 1 + K$, torej spet $K < 8$.
 

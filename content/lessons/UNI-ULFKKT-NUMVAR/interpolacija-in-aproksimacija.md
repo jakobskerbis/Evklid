@@ -23,11 +23,13 @@ Navadna premica gre blizu vseh petih meritev, čeprav nobene ne zadene točno. P
 
 **Kje se sodelavec zmoti.** Meritev ni prava vrednost, ampak prava vrednost z majhno napako. Kdor zahteva, da krivulja zadene vse točke, zahteva tudi, da posnema vse napake.
 
-Med meritvami sta si modela blizu, zunaj njih, kjer ju nič ne drži, pa se razideta. V aplikaciji meritev pri $3$ popravi za $10\,\mathrm{MPa}$: polinom napoved pri $6$ premakne za $100\,\mathrm{MPa}$, premica pa le za $2\,\mathrm{MPa}$.
+Med meritvami sta si modela blizu, zunaj njih, kjer ju nič ne drži, pa se razideta. V aplikaciji meritev pri $3$ popravi za $10\,\mathrm{MPa}$ in primerjaj, za koliko se premakneta napovedi pri $6$.
 
 :::skica polinom-in-premica/napaka
 opis: Interaktivna skica. Pet meritev napetosti pri raztezkih od 1 do 5. Premica gre tik ob vseh točkah in pri 6 doseže 421,1 MPa. Polinom četrte stopnje gre skozi vse točke, pri 0 ima vrednost 67 MPa, pri 6 pa 482 MPa. Učenec vsako meritev popravi za največ 10 MPa: ob popravku srednje se polinom na obeh robovih premakne za 100 MPa, premica za 2 MPa.
 :::
+
+Polinom napoved pri $6$ premakne za $100\,\mathrm{MPa}$, premica pa le za $2\,\mathrm{MPa}$.
 
 **Dve nalogi, dve definiciji.** Dane so točke $(x_i, y_i)$ z različnimi $x_i$, ki jim pravimo **vozli**.
 

@@ -55,7 +55,13 @@ točka: 1; 3 | (1, 3) | levo | oranžna
 
 Ravnini z osema $x$ in $y$ rečemo **fazna ravnina**, krivulji, po kateri potuje točka $(x(t), y(t))$, pa **trajektorija**.
 
-Vzorec: obstajata dve posebni smeri. Če začneš na njiju, na njiju ostaneš, vsota obeh gibanj pa opiše vse drugo. Zdaj to poimenujmo.
+Vzorec: obstajata dve posebni smeri. Če začneš na njiju, na njiju ostaneš, vsota obeh gibanj pa opiše vse drugo. V aplikaciji to preizkusi: premikaj začetek in čas ter opazuj, kako se vsak del zase le daljša ali krajša.
+
+:::skica dve-smeri/razstavitev
+opis: Interaktivna skica. Fazna ravnina podjetij A in B; učenec premika začetek (na začetku (3, 1)) in čas (na začetku 0,3 leta). Začetek se razstavi na dela ob (1, 1) in ob (1, −1). Prvi zraste z 2 na 2,70, drugi se skrči z 1 na 0,41, vsota je točka (3,11; 2,29) na trajektoriji. Obe odstopanji se umirita samo, če je začetek na premici y = −x.
+:::
+
+Zdaj posebni smeri poimenujmo.
 
 :::premisli
 Kaj bi se zgodilo, če bi podjetji začeli v $(-2, 1)$? Bosta odstopanji na koncu pozitivni ali negativni? Razstavi začetek na obe posebni smeri.
@@ -365,7 +371,9 @@ Pri simulaciji leta sonde program sprejme le sisteme prvega reda. (a) Natančno 
 
    $$y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = f$$
 
-   natanko tedaj, ko vektor $\vec x$ s komponentami $x_i = y^{(i-1)}$ reši sistem $x_i' = x_{i+1}$ za $i < n$ in $x_n' = -a_0x_1 - \cdots - a_{n-1}x_n + f$.
+   natanko tedaj, ko vektor $\vec x$ s komponentami $x_i = y^{(i-1)}$ reši sistem $x_i' = x_{i+1}$ za $i < n$ in
+
+   $$x_n' = -a_0x_1 - \cdots - a_{n-1}x_n + f.$$
 2. V prvo smer enačbe $x_i' = x_{i+1}$ veljajo po definiciji, zadnja pa je preurejena prvotna enačba. V drugo smer iz prvih $n-1$ enačb zaporedoma dobimo $x_{i+1} = x_1^{(i)}$; zadnja enačba je potem prvotna enačba za $y = x_1$.
 3. (b) Naj bo $A\vec v = \lambda\vec v$. Prvih $n-1$ vrstic da $v_2 = \lambda v_1$, $v_3 = \lambda^2v_1$, …, $v_n = \lambda^{n-1}v_1$. Če bi bil $v_1 = 0$, bi bil $\vec v = \vec 0$, kar ni dovoljeno. Zato smemo vzeti $v_1 = 1$.
 4. Zadnja vrstica pove

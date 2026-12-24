@@ -17,7 +17,7 @@ Bernoullijeva enačba tega ne pojasni, saj trenja sploh ne pozna. Po njej bi bil
 
 Voda z $20\,^\circ\mathrm{C}$ teče po vodoravni jekleni cevi. Tabela kaže, kolikšna razlika tlakov $\Delta p$ je potrebna, da jo poganja s povprečno hitrostjo $v$ (v prejšnji lekciji $\bar v$).
 
-| Cev ($L$; $D$) | $v$ [m/s] | $\Delta p$ [kPa] |
+| $L$; $D$ | $v$ [m/s] | $\Delta p$ [kPa] |
 |---|---|---|
 | A: $10\,\mathrm{m}$; $50\,\mathrm{mm}$ | $1{,}0$ | $2{,}41$ |
 | B: $20\,\mathrm{m}$; $50\,\mathrm{mm}$ | $1{,}0$ | $4{,}83$ |
@@ -134,14 +134,14 @@ Koleno, ventil, zožitev ali vstop v cev tok odtrgajo od stene. Nastanejo vrtinc
 
 $$\Delta p_\mathrm{lok} = K\,\frac{\rho v^2}{2}$$
 
-| Element | Značilni $K$ |
+| Element | $K$ |
 |---|---|
-| oster vstop iz posode v cev | $0{,}5$ |
+| oster vstop v cev | $0{,}5$ |
 | koleno $90^\circ$ | $0{,}9$ |
 | odprt krogelni ventil | $0{,}1$ do $0{,}2$ |
-| izstop iz cevi v posodo | $1{,}0$ |
+| izstop v posodo | $1{,}0$ |
 
-Vrednosti so izmerjene in se med izdelovalci razlikujejo. Namesto $K$ katalog včasih navede **ekvivalentno dolžino** $L_\mathrm{e} = KD/f$: toliko metrov ravne cevi povzroči enako izgubo.
+Vrednosti v tabeli so značilne; izmerjene so in se med izdelovalci razlikujejo. Namesto $K$ katalog včasih navede **ekvivalentno dolžino** $L_\mathrm{e} = KD/f$: toliko metrov ravne cevi povzroči enako izgubo.
 
 **Izrek (Borda-Carnot).** Pri nenadni razširitvi s preseka $A_1$ na $A_2$ v turbulentnem toku je izguba
 
@@ -157,7 +157,11 @@ Izguba je razlika celotnih tlakov: $\Delta p_\mathrm{lok} = p_1 - p_2 + \dfrac{\
 
 Vse izgube med točkama 1 in 2 zberemo v $h_\mathrm{izg}$. Črpalka tekočini doda višino $h_\mathrm{č}$, turbina odvzame $h_\mathrm{t}$:
 
-$$\frac{p_1}{\rho g} + \frac{v_1^2}{2g} + z_1 + h_\mathrm{č} = \frac{p_2}{\rho g} + \frac{v_2^2}{2g} + z_2 + h_\mathrm{t} + h_\mathrm{izg}$$
+$$H_1 + h_\mathrm{č} = H_2 + h_\mathrm{t} + h_\mathrm{izg}$$
+
+Tu je $H$ celotna višina, vsota tlačne, hitrostne in geodetske višine v točki:
+
+$$H = \frac{p}{\rho g} + \frac{v^2}{2g} + z$$
 
 Pri stalnem premeru je
 
@@ -174,6 +178,14 @@ Pretok je predpisan, hitrost ne. Iz kontinuitetne enačbe je $v = \dfrac{4Q}{\pi
 $$\Delta p_\mathrm{tr} = \frac{8 f L \rho Q^2}{\pi^2 D^5}$$
 
 Pri približno stalnem $f$ je izguba **obratno sorazmerna s peto potenco premera**: ena potenca pride iz $L/D$, štiri iz $v^2$. Dvojni premer torej pomeni $2^5 = 32$-krat manjšo izgubo.
+
+Pogoj o stalnem $f$ ni nedolžen. V skici spreminjaj premer najprej pri vodi, nato pri repičnem olju iz Primera 1, in primerjaj, kolikokrat se moč zmanjša, ko greš s $50$ na $100\,\mathrm{mm}$.
+
+:::skica premer-cevi/cev
+opis: Interaktivna skica. Po 100 m jeklene cevi teče 5 L/s; učenec spreminja premer od 40 do 120 mm in tekočino. Voda: pri 50 mm je moč za trenje 708 W, pri 100 mm 22 W, torej 32-krat manjša. Repično olje: pri 50 mm 978 W, pri 100 mm 61 W, le 16-krat manjša, ker je tok laminaren.
+:::
+
+V laminarnem toku je $f = 64/\mathrm{Re}$ sorazmeren z $D$ (pri stalnem $Q$ je $\mathrm{Re} \propto 1/D$), zato od pete potence ostane četrta: olju dvojni premer zmanjša izgubo $2^4 = 16$-krat.
 
 :::premisli
 Za večje hladilne potrebe v isti strojnici potrebujemo dvojni pretok, cev pa ostane ista in je popolnoma hrapava. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
@@ -483,6 +495,9 @@ h_\mathrm{t} | višina, ki jo odvzame turbina | | m
 g | težni pospešek | | m/s^2
 Q | prostorninski pretok | Q = \frac{\pi D^2 v}{4} | m^3/s
 P | moč črpalke ali turbine | P = \frac{\rho g Q h_\mathrm{č}}{\eta} | W
+H, H_1, H_2 | celotna višina v točki | H = \frac{p}{\rho g} + \frac{v^2}{2g} + z | m | v Nalogi 1 višina gladine
+p | tlak v točki | | Pa
+z | višina točke | | m
 \eta | izkoristek | | –
 p_1, p_2 | tlak v preseku 1 oziroma 2 | | Pa
 v_1, v_2 | hitrost v preseku 1 oziroma 2 | | m/s

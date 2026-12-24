@@ -147,14 +147,16 @@ $$G(s) = \frac{K \omega_0^2}{s^2 + 2\zeta\omega_0 s + \omega_0^2}$$
 
 kjer je $\omega_0 > 0$ **lastna krožna frekvenca** nedušenega sistema, $\zeta \ge 0$ pa **razmernik dušenja** (brez enote). Diskriminanta imenovalca je $4\omega_0^2(\zeta^2 - 1)$, zato o vrsti polov odloča $\zeta$:
 
-| $\zeta$ | pola | odziv na stopnico |
+| $\zeta$ | pola | odziv |
 |---|---|---|
-| $\zeta > 1$ | različna realna | brez nihanja, počasen |
-| $\zeta = 1$ | dvojni realni $-\omega_0$ | najhitrejši brez prenihaja |
-| $(0; 1)$ | konjugiran par | zaniha čez končno vrednost |
-| $\zeta = 0$ | $\pm \mathrm{j}\omega_0$ | niha brez konca |
+| $\zeta > 1$ | realna | počasen |
+| $\zeta = 1$ | dvojni $-\omega_0$ | mejni |
+| $(0; 1)$ | par | zaniha |
+| $\zeta = 0$ | $\pm \mathrm{j}\omega_0$ | niha |
 
-Pri $0 < \zeta < 1$ pišemo pola kot
+Mejni odziv pri $\zeta = 1$ je najhitrejši, ki končne vrednosti še ne preseže. Pri $\zeta = 0$ nihanje nikoli ne zamre.
+
+Pri $0 < \zeta < 1$ sta pola konjugirano kompleksna in ju pišemo kot
 
 $$p_{1,2} = -\sigma \pm \mathrm{j}\omega_d$$
 
@@ -213,6 +215,12 @@ napis: 2,2; -2,6 | NESTABILNO | sredina | debelo
 podnapis: Lega polov določa vrsto odziva
 :::
 
+Vrsti odziva dodajmo še številke. Miza merilnega stroja iz 3. primera ima pola $-20 \pm 40\mathrm{j}$ (v $\mathrm{s^{-1}}$). Premakni pol najprej navpično, nato vodoravno in nazadnje po črtkanem poltraku skozi izhodišče. Pri vsakem premiku poglej, kaj ostane enako: hitrost pojemanja, čas prvega vrha ali prenihaj.
+
+:::skica poli-in-odziv/miza
+opis: Interaktivna skica. Učenec v kompleksni ravnini vleče par polov, ob njem se sproti riše odziv mize na stopnico s končnim odmikom 5 mm. Na začetku sta pola −20 ± 40j: prvi vrh je 6,04 mm ob 0,079 s, prenihaj 20,8 %. Dvakrat dlje od izhodišča je prenihaj enak, odziv pa dvakrat hitrejši. Na imaginarni osi miza niha brez konca, desno od nje odmik raste.
+:::
+
 Polov ni treba vedno izračunati. Za polinom **drugega reda** $a_2 s^2 + a_1 s + a_0$ z $a_2 > 0$ velja: obe ničli imata negativen realni del natanko tedaj, ko sta $a_1 > 0$ in $a_0 > 0$. Vsota ničel je namreč $-a_1/a_2$, produkt pa $a_0/a_2$. Za polinom **tretjega reda** z $a_3 > 0$ pozitivni koeficienti niso dovolj; Hurwitzev kriterij zahteva, da so vsi pozitivni in hkrati
 
 $$a_2 a_1 > a_3 a_0$$
@@ -254,8 +262,8 @@ $G(s) = \dfrac{K}{Ts + 1}$, $\quad \vartheta(t) = K P_0\left(1 - e^{-t/T}\right)
 1. Odvod nadomestimo z množenjem s $s$ in delimo s $h$, da dobimo standardno obliko: $G(s) = \dfrac{1/h}{(C/h)s + 1}$.
 2. Preberemo $K = \dfrac{1}{70} \approx 0{,}0143$ (v $\mathrm{K/W}$) in $T = \dfrac{210000}{70} = 3000$ (v sekundah, torej $50$ minut).
 3. Pol je $p = -\dfrac{1}{3000}$ (v $\mathrm{s^{-1}}$). Je negativen, sistem je stabilen, zato smemo uporabiti izrek o končni vrednosti.
-4. Končna razlika: $\vartheta(\infty) = G(0)\,P_0 = \dfrac{2800}{70} = 40$ (v kelvinih).
-5. Iz $1 - e^{-t/T} = 0{,}95$ sledi $e^{-t/T} = 0{,}05$, torej $t_{95} = T\ln 20 = 3000 \cdot \ln 20 \approx 8987$ sekund. To je pričakovanih $3T$.
+4. Končna razlika: $G(0)\,P_0 = \dfrac{2800}{70} = 40$ (v kelvinih).
+5. Do cilja manjka še $5\,\%$, torej je $e^{-t/T} = 0{,}05$. Sledi $t_{95} = 3000\ln 20 \approx 8987$ sekund. To je pričakovanih $3T$.
 6. Odgovor: voda se ustali $40\,\mathrm{K}$ nad okolico, $95\,\%$ te razlike doseže po približno $150$ minutah. Močnejši grelnik bi dal višjo končno temperaturo, časovna konstanta $50$ minut pa bi ostala.
 
 ### Primer 2: v koliko dneh se odplača hitrejši pol (proizvodnja)
@@ -294,7 +302,7 @@ $m x'' + d x' + k x = F$, $\quad M_p = e^{-\pi\sigma/\omega_d}$, $\quad t_p = \d
 1. (a) Transformacija da $(2s^2 + 80s + 4000)X = F$, zato je $G(s) = \dfrac{1}{2s^2 + 80s + 4000}$. Ulomek delimo z $2$: $G(s) = \dfrac{0{,}5}{s^2 + 40s + 2000}$.
 2. Imenovalec dopolnimo do kvadrata: dobimo $(s + 20)^2 + 1600$. Pola sta $p_{1,2} = -20 \pm 40\mathrm{j}$ (v $\mathrm{s^{-1}}$), torej $\sigma = 20$ in $\omega_d = 40$.
 3. Lastna frekvenca je $\omega_0 = \sqrt{2000} \approx 44{,}72$, razmernik dušenja $\zeta = \dfrac{20}{44{,}72} \approx 0{,}447$. Ker je med $0$ in $1$, pričakujemo prenihaj.
-4. (b) Sistem je stabilen, zato je $x(\infty) = G(0)\,F_0 = \dfrac{20}{4000} = 0{,}005$ (v metrih).
+4. (b) Sistem je stabilen, zato končni odmik $G(0)\,F_0 = \dfrac{20}{4000} = 0{,}005$ (v metrih).
 5. Prenihaj: $M_p = e^{-\pi \cdot 20/40} \approx 0{,}208$. Vrh je ob $t_p = \dfrac{\pi}{40} \approx 0{,}0785$ sekunde.
 6. Višina vrha: $x_{max} = 5 \cdot (1 + 0{,}208) = 6{,}04$ (v milimetrih).
 7. V splošni odziv vstavimo $\sigma/\omega_d = 0{,}5$. V milimetrih je $x(t) = 5 - e^{-20t}(5\cos 40t$ $+\ 2{,}5\sin 40t)$.
@@ -381,7 +389,7 @@ Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti ante
 
 ### Naloga 2
 
-Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji, čas je v mikrosekundah: integrator z operacijskim ojačevalnikom, $G_1(s) = \dfrac{1}{s}$, in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = \dfrac{9}{s^2 + 9}$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
+Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji (čas je v mikrosekundah): integrator z operacijskim ojačevalnikom, $G_1(s) = \dfrac{1}{s}$, in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = \dfrac{9}{s^2 + 9}$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
 
 **Rešitev:**
 

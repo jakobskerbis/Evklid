@@ -5,9 +5,9 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Infrardeči spektrometer usmerimo v kožo s temperaturo $33\,^\circ\mathrm{C}$ in pri vsaki valovni dolžini $\lambda$ določimo, koliko moči izseva kvadratni meter na mikrometer spektra. Srednji stolpec kaže vrednosti, ki jih koža doseže skoraj natanko. Desni stolpec je napoved fizike 19. stoletja, po kateri ima vsako nihanje elektromagnetnega polja v povprečju energijo $kT$.
+Infrardeči spektrometer usmerimo v kožo s temperaturo $33\,^\circ\mathrm{C}$ in pri vsaki valovni dolžini $\lambda$ določimo, koliko moči izseva kvadratni meter na mikrometer spektra. Srednji stolpec kaže vrednosti v $\mathrm{W/(m^2\,\mu m)}$, ki jih koža doseže skoraj natanko. Desni stolpec je napoved fizike 19. stoletja, po kateri ima vsako nihanje elektromagnetnega polja v povprečju energijo $kT$.
 
-| $\lambda$ [$\mu\mathrm{m}$] | koža [$\mathrm{W/(m^2\,\mu m)}$] | klasična napoved |
+| $\lambda$ [$\mu\mathrm{m}$] | koža | klasično |
 |---|---|---|
 | $50$ | $0{,}77$ | $1{,}3$ |
 | $20$ | $12$ | $50$ |
@@ -137,6 +137,12 @@ podnapis: Spekter črnega telesa pri T = {T} K, v enotah W/(m² μm)
 :::
 
 Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ je en foton veliko dražji od povprečne toplotne energije $kT$. Tak foton nastane izredno redko. Klasična fizika je dovoljevala poljubno majhne obroke, zato te zapore ni imela. Pri dolgih valovih so obroki drobni in obe sliki se ujemata, zato sta si stolpca v tabeli z začetka najbližja pri $50\,\mu\mathrm{m}$.
+
+V skici sta obe krivulji pri isti temperaturi. Spremeni temperaturo, nato premikaj opazovano valovno dolžino in bodi pozoren na dvoje: koliko $kT$ stane foton in kolikokrat prevelika je klasična napoved.
+
+:::skica planckov-spekter/spekter
+opis: Interaktivna skica. Učenec spreminja temperaturo črnega telesa od 500 do 1000 K in opazovano valovno dolžino. Ob Planckovi krivulji je klasična, ki proti kratkim valovom raste čez vse meje. Začetek je pri 800 K z vrhom pri 3,6 mikrometra; od 500 do 1000 K se vrh premakne s 5,8 na 2,9 mikrometra, ploščina pa se poveča 16-krat. V vrhu je klasična napoved vedno približno 29-krat prevelika.
+:::
 
 **Izpeljava Stefanovega zakona.** Ploščina pod krivuljo je $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. Vpeljemo brezdimenzijsko spremenljivko $x = \dfrac{hc}{\lambda kT}$. Potem je $\lambda = \dfrac{hc}{xkT}$ in $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$, zato
 

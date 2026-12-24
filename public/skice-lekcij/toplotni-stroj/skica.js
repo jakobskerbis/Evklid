@@ -68,7 +68,7 @@ SKICE.stroj = (root) => {
     b += T(14, 70, `hladni dobi ${st(sc, 2)}`) + P(14, 76, X(min(sh, sc)) - 14, 24, "hladna");
     if (ne) b += P(X(sc), 76, X(sh) - X(sc), 24, "manj");
     else if (dS > 0) b += P(X(sh), 76, X(sc) - X(sh), 24, "izg", CRTE);
-    b += `<path class="meja" d="M${r2(X(sh))} 18V106"/>`;
+    b += `<path class="meja" d="M${r2(X(sh))} 20V48M${r2(X(sh))} 74V106"/>`;
     const nap = naMeji ? "razlike ni" : ne ? `manjka ${st(-dS, 2)}` : `nastalo ${st(dS, 2)}`;
     b += T(min(X(sh) + 6, We - 100), 122, nap, naMeji ? "k" : "k t-ne");
     ent.setAttribute("viewBox", `0 0 ${We} 130`);

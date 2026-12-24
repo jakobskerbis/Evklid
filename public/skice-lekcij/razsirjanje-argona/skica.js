@@ -76,7 +76,7 @@ SKICE.stopnice = (root) => {
     a += `<path class="os" d="M${X(0)} ${Y(0)}H${r2(desno)}M${X(0)} ${Y(0)}V${Y(10.6)}"/>`;
     for (const x of [0, 5, 10, 15, 20, 25]) a += T(X(x), Y(0) + 16, x, "sr");
     a += T(6, 13, "tlak (bar)", "mu") + T(desno, H - 5, "prostornina (L)", "de mu");
-    a += T(X(v[0]) + 7, Y(PA) - 6, "začetek", "ob") + T(X(v[v.length - 1]), Y(PB) - 9, "konec", "sr ob");
+    a += T(X(v[0]) + 7, Y(PA) - 6, "začetek", "ob") + T(X(v[v.length - 1]) + 6, Y(PB) - 9, "konec", "de ob");
     if (!nazaj) a += T(X(11), Y(PV / 11) - 14, "izoterma: tlak plina", "ob");
     svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${H}`);
     svg.setAttribute("height", H);
@@ -108,7 +108,7 @@ SKICE.stopnice = (root) => {
           ? `Tlaki so v enakih razmerjih. Do reverzibilnega dela pri razširjanju manjka ${W_REV - oddano < 0.01 ? "manj kot 0,01" : st(r2(W_REV) - o, 2)} kJ.`
           : oddano > 0.998 * najvec
             ? `Pri n = ${n} boljše izbire skoraj ni: razmerja zaporednih tlakov so približno enaka. Več dela dajo le dodatne stopnice.`
-            : `Pri n = ${n} lahko dobiš več dela. Premakni kroge tako, da bo osenčena ploščina večja.`;
+            : `Pri n = ${n} lahko dobiš več dela. ${n === 2 ? "Premakni krog" : "Premakni kroge"} tako, da bo osenčena ploščina večja.`;
   };
 
   const nastavi = (i, tlak) => {
