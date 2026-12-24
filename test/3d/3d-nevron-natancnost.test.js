@@ -1,0 +1,181 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { IMA_THREE, namestiPlatno } from "./3d-preveri-gradnik.js";
+
+// Accuracy of the neuron model (public/3d/modeli/celice/nevron.js): spinal motor neuron, node of Ranvier, neuromuscular junction.
+const skip = IMA_THREE ? false : "three ni nameščen";
+const KAKOVOSTI = ["nizka", "visoka"], POGLEDI = ["prerez", "cela", "mielin", "sinapsa"];
+async function zgradi(kakovost = "nizka", prikaz = "prerez", gibanje = false) {
+  namestiPlatno();
+  const THREE = await import("three"), mod = await import("../../public/3d/modeli/celice/nevron.js");
+  const r = mod.zgradi(THREE, { kakovost, gibanje, zacetek: { prikaz } });
+  return { THREE, r, P: r.group.userData.preizkus, info: mod.info };
+}
+const del = (r, id) => { const d = r.deli.find((x) => x.id === id); assert.ok(d, `manjka del ${id}`); return d; };
+const med = (x, a, b, kaj) => assert.ok(x >= a && x <= b, `${kaj}: ${x.toFixed(4)} ni med ${a} in ${b}`);
+// vsa oglišča vseh primerkov mreže
+function oglisca(THREE, mesh, f) {
+  const p = mesh.geometry.attributes.position, M = new THREE.Matrix4(), v = new THREE.Vector3();
+  for (let k = 0; k < (mesh.isInstancedMesh ? mesh.count : 1); k++) {
+    if (mesh.isInstancedMesh) mesh.getMatrixAt(k, M);
+    for (let i = 0; i < p.count; i++) f(v.fromBufferAttribute(p, i).applyMatrix4(M), k);
+  }
+}
+
+test("3D nevron: velikosti telesa, jedra, aksona, zažemka in sinapse v µm", { skip }, async () => {
+  const { r, P, info } = await zgradi();
+  const um = info.merilo.m * 1e6 / 2;
+  assert.equal(um, P.UM);
+  for (const a of P.RS) med(2 * a * um, 33, 59, "premer telesa");
+  med(2 * P.RJ * um, 11, 18, "premer jedra");
+  med(2 * P.RA * um, 5, 12, "premer aksona");
+  med(P.RA / P.RF, 0.6, 0.75, "razmerje g (akson / vlakno)");
+  assert.ok(P.RN < 0.8 * P.RA, "akson je v zažemku zožen");
+  med((P.ZAC - P.GRIC[1]) * um, 20, 40, "začetni odsek");
+  med(2 * P.RB * um, 2, 5, "premer končiča");
+  r.nadzor[0].ob("mielin");
+  const umM = r.merilo.m * 1e6 / 2;
+  med(2 * P.XZ * umM, 0.8, 1.2, "dolžina zažemka");
+  r.nadzor[0].ob("sinapsa");
+  const nm = r.merilo.m * 1e9 / 2;
+  med(P.SPR * nm, 20, 50.01, "sinaptična špranja");
+  med(2 * P.RVEZ * nm, 40, 50, "premer mešička");
+  for (const g of P.GUBE) med(g.L * nm, 400, 1000, "globina gube");
+  r.dispose();
+});
+
+test("3D nevron: dendriti se tanjšajo po Rallovem pravilu in se ne križajo", { skip }, async () => {
+  for (const k of KAKOVOSTI) {
+    const { r, P } = await zgradi(k), { veje } = P;
+    med(new Set(veje.map((w) => w.d)).size, 7, 18, "število glavnih dendritov");
+    let razvejisc = 0;
+    for (const w of veje) {
+      assert.ok(w.r1 < w.r0, "veja se ne tanjša");
+      if (w.otroci.length !== 2) continue;
+      razvejisc++;
+      const vsota = w.otroci.reduce((a, o) => a + o.r0 ** 1.5, 0);
+      assert.ok(Math.abs(vsota / w.r1 ** 1.5 - 1) < 1e-6, "Σ d^1,5 se v razvejišču ne ohrani");
+    }
+    assert.ok(razvejisc >= 25, `${k}: le ${razvejisc} razvejišč`);
+    for (const a of veje) for (const b of veje) if (a.d < b.d) for (let i = 1; i < a.T.length; i++) for (let j = 1; j < b.T.length; j++) {
+      if (Math.min(a.stopnja, b.stopnja) === 0) continue;
+      assert.ok(a.T[i].distanceTo(b.T[j]) > Math.max(a.R[i], b.R[j]), `${k}: dendrita ${a.d} in ${b.d} se križata`);
+    }
+    r.dispose();
+  }
+});
+
+test("3D nevron: organeli so v citoplazmi, Nisslovih telesc v griču in aksonu ni", { skip }, async () => {
+  for (const k of KAKOVOSTI) {
+    const { THREE, r, P } = await zgradi(k);
+    for (const [id, n] of [["nisslova-telesca", 30], ["mitohondriji", 15], ["golgi", 4]]) {
+      const m = del(r, id).meshes[0];
+      assert.ok(m.isInstancedMesh && m.count >= n, `${k}: ${id} je le ${m.count}`);
+      oglisca(THREE, m, (v) => {
+        assert.ok(P.fNev(v.x, v.y, 0) < -P.DM, `${k}: ${id} sega skozi membrano`);
+        assert.ok(v.distanceTo(P.J) > P.RJ, `${k}: ${id} sega v jedro`);
+        if (id === "nisslova-telesca") assert.ok(!(P.sA(v.x, v.y) > P.GRIC[0] && P.nOd(v.x, v.y) < 0.1), `${k}: Nisslovo telesce v aksonskem griču`);
+      });
+    }
+    for (const c of P.vlaknaT) for (const p of c.getPoints(60)) {
+      assert.ok(P.fNev(p.x, p.y, 0) < -P.DM * 0.5, `${k}: nevrofilament sega iz celice`);
+      assert.ok(p.distanceTo(P.J) > P.RJ, `${k}: nevrofilament gre skozi jedro`);
+    }
+    r.dispose();
+  }
+});
+
+test("3D nevron: mielin je med zažemki, zunanji ovoji se končajo najbliže zažemku", { skip }, async () => {
+  const { r, P } = await zgradi("nizka", "mielin");
+  assert.ok(P.odseki.length >= 3 && P.zazemki.length === P.odseki.length);
+  for (const [i, s] of P.zazemki.entries()) {
+    assert.ok(P.odseki.every(([a, b]) => s < a || s > b), `zažemek ${i} leži pod mielinom`);
+    if (i) assert.ok(s > P.zazemki[i - 1]);
+  }
+  for (const [a, b] of P.odseki) assert.ok(P.rMiel((a + b) / 2, 0) > 1.3 * P.rAks((a + b) / 2), "sredina odseka nima mielina");
+  for (let j = 1; j < P.NL; j++) assert.ok(P.xK(j) < P.xK(j - 1), "notranji ovoj sega bliže zažemku kot zunanji");
+  assert.ok(P.xK(P.NL - 1) > P.XZ, "mielin sega v zažemek");
+  assert.ok(P.rL(P.NL, 0) < P.rL(P.NL, 0.45) * 0.6, "v zažemku ne sme biti ovojev");
+  const { naK, kK } = P.mielin();
+  assert.ok(naK.length >= 10 && kK.length >= 10);
+  for (const x of naK) assert.ok(Math.abs(x.p.x) <= P.XZ, "natrijev kanalček zunaj zažemka");
+  for (const x of kK) assert.ok(Math.abs(x.p.x) > P.xK(0), "kalijev kanalček ni pod mielinom za paranodijem");
+  r.dispose();
+});
+
+test("3D nevron: mešički so v končiču, receptorji na grebenih mišične membrane, aktivne cone nad gubami", { skip }, async () => {
+  for (const k of KAKOVOSTI) {
+    const { r, P } = await zgradi(k, "sinapsa"), s = P.sinapsa(), vsi = [...s.vez, ...s.dok.map((d) => d.p)];
+    assert.ok(vsi.length > 150);
+    vsi.forEach((p, i) => {
+      assert.ok(P.fT(p.x, p.y, 0) < -P.RVEZ, `${k}: mešiček sega skozi membrano končiča`);
+      for (let j = 0; j < i; j++) assert.ok(p.distanceTo(vsi[j]) > 1.6 * P.RVEZ, `${k}: mešička se prekrivata`);
+    });
+    for (const c of s.cs) assert.ok(P.GUBE.some((g) => Math.abs(g.p.x - c.x) < 0.03), `${k}: aktivna cona ni nad gubo`);
+    assert.ok(s.rec.length > 60);
+    for (const { p } of s.rec) {
+      assert.ok(Math.abs(P.fMis(p.x, p.y)) < 0.006, `${k}: receptor ni na mišični membrani`);
+      assert.ok(P.fT(p.x, p.y) < 1.6 * P.SPR, `${k}: receptor je globoko v gubi`);
+    }
+    // širina špranje, izmerjena med membranama na grebenih
+    for (const { p } of s.rec) assert.ok(P.fT(p.x, p.y) > 0.7 * P.SPR, `${k}: špranja je preozka`);
+    r.dispose();
+  }
+});
+
+test("3D nevron: impulz teče od sinaps prek zažemkov do mišice, prenašalec se sprosti po vdoru Ca²⁺", { skip }, async () => {
+  const { THREE, r, P } = await zgradi("nizka", "prerez", true), M = new THREE.Matrix4(), s = new THREE.Vector3(), signal = r.nadzor.find((n) => n.id === "signal");
+  const velikost = (m, i) => { m.getMatrixAt(i, M); return s.setFromMatrixScale(M).x; };
+  assert.equal(r.korak(1), false, "brez signala ni risanja");
+  signal.ob(); r.korak(10);
+  const vrh = P.POT_AP.map(() => [0, 0]);
+  for (let t = 0; t < P.KONEC; t += 0.02) { r.korak(10 + t); vrh.forEach((v, i) => { const x = velikost(P.apSij, i); if (x > v[0]) { v[0] = x; v[1] = t; } }); }
+  const cas = (kaj) => vrh.filter((_, i) => P.POT_AP[i].kaj === kaj).map((v) => v[1]), z = cas("zazemek");
+  assert.equal(z.length, P.zazemki.length);
+  assert.ok(Math.max(...cas("sinapsa")) < cas("telo")[0] && cas("telo")[0] < cas("zacetni-odsek")[0] && cas("zacetni-odsek")[0] < z[0]);
+  for (let i = 1; i < z.length; i++) assert.ok(z[i] > z[i - 1] + 0.1, "impulz ne skače od zažemka do zažemka po vrsti");
+  assert.ok(Math.min(...cas("koncic")) > z.at(-1) && P.T_MIS > Math.max(...cas("koncic")));
+  P.POT_AP.filter((a) => a.kaj === "zazemek").forEach((a, i) => assert.ok(a.p.distanceTo(P.aks.at(P.zazemki[i]).P) < 0.01, "blisk ni na zažemku"));
+  assert.equal(r.korak(10 + P.KONEC + 1), true); assert.equal(r.korak(20), false, "po koncu signala se risanje ustavi");
+  r.nadzor[0].ob("sinapsa"); signal.ob(); r.korak(30);
+  const st = P.sinapsa(), prvi = {};
+  for (let t = 0; t < 3; t += 0.02) { r.korak(30 + t); for (const k of ["caM", "achM", "recSij"]) if (prvi[k] === undefined && velikost(st[k], 0) > (k === "recSij" ? 0.008 : 0.5)) prvi[k] = t; }
+  assert.ok(prvi.caM < prvi.achM && prvi.achM < prvi.recSij, JSON.stringify(prvi));
+  r.dispose();
+});
+
+test("3D nevron: v vsakem prikazu je vsak del zares viden, točka leži na njem", { skip }, async () => {
+  for (const k of KAKOVOSTI) {
+    const { THREE, r } = await zgradi(k), zarek = new THREE.Raycaster(), v = new THREE.Vector3();
+    for (const prikaz of POGLEDI) {
+      r.nadzor[0].ob(prikaz); r.group.updateMatrixWorld(true);
+      let trikotnikov = 0, klicev = 0; const mreze = [];
+      r.group.traverseVisible((o) => { if (o.isPoints) mreze.push(o); if (!o.isMesh) return; klicev++; trikotnikov += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1); mreze.push(o); });
+      assert.ok(trikotnikov <= (k === "nizka" ? 60000 : 350000), `${k} ${prikaz}: ${trikotnikov} trikotnikov`);
+      assert.ok(klicev <= 60);
+      for (const d of r.deli) {
+        const t = new THREE.Vector3(...(Array.isArray(d.tocka) ? d.tocka : d.tocka.toArray()));
+        const vidne = d.meshes.filter((m) => mreze.includes(m)); assert.ok(vidne.length, `${k} ${prikaz}: del ${d.id} ni prikazan`);
+        let naj = 9; for (const m of vidne) oglisca(THREE, m, (p) => { naj = Math.min(naj, p.distanceTo(t)); });
+        assert.ok(naj < 0.03, `${k} ${prikaz}: točka dela ${d.id} je ${naj.toFixed(3)} od dela`);
+        // prosta pot od točke proti vsaj eni od smeri gledanja
+        const prosta = [[-0.3, 0.25, 1], [0.3, 0.25, 1], [0, 0.6, 0.8], [0, 0, 1], [0, -0.4, 1], [-0.9, 0.3, 0.4], [0.9, 0.3, 0.4]].some((s) => {
+          v.set(...s).normalize(); zarek.set(t.clone().addScaledVector(v, 0.012), v); return !zarek.intersectObjects(mreze, false).some((h) => !vidne.includes(h.object));
+        });
+        assert.ok(prosta, `${k} ${prikaz}: del ${d.id} je zakrit`);
+      }
+    }
+    r.dispose();
+  }
+});
+
+test("3D nevron: dispose sprosti vse geometrije, materiale in primerke", { skip }, async () => {
+  const { r } = await zgradi();
+  for (const p of POGLEDI) r.nadzor[0].ob(p);
+  const cakajo = new Set();
+  const spremljaj = (x, ime) => { if (!x || cakajo.has(x)) return; cakajo.add(x); x.addEventListener("dispose", () => cakajo.delete(x)); x.imeTest = ime; };
+  r.group.traverse((o) => { spremljaj(o.geometry, "geometrija"); spremljaj(o.material, "material"); if (o.isInstancedMesh) spremljaj(o, "primerki"); });
+  assert.ok(cakajo.size > 60);
+  r.dispose();
+  assert.deepEqual([...cakajo].map((x) => x.imeTest), []);
+});
