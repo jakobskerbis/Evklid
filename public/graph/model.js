@@ -1207,8 +1207,8 @@ function polinomZaIzpis(fit) {
   const dobro = (q, k, c) => xs.every((x, i) => Math.abs(q.reduce((a, v) => a * (x - c) + rk(v, k), 0) - ys[i]) <= meja);
   for (let k = 4; k <= 6; k++) if (dobro(p, k, 0)) return { q: p, k, c: 0 };
   // koeficienti v u = x − c iz sredinskih: Σₖ ctₖ·((u + d)/s)ᵏ, d = c − m
-  const enota = 10 ** Math.floor(Math.log10(sr.s)); // okrogla sredina na merilu razpona: 2018, ne 2018,5
-  const c = Number((Math.floor(sr.m / enota) * enota).toPrecision(15));
+  const enota = 10 ** Math.floor(Math.log10(sr.s)); // okrogla sredina na merilu razpona: 2018, ne 2018,5 (trunc: −2018 za negativne)
+  const c = Number((Math.trunc(sr.m / enota) * enota).toPrecision(15));
   const d = c - sr.m;
   const deg = sr.ct.length - 1;
   const u = sr.ct.map((_, j) => {
@@ -1219,7 +1219,7 @@ function polinomZaIzpis(fit) {
   const R = Math.abs(d) + sr.s;
   const q = u.map((v, j) => (Math.abs(v) * R ** j <= 1e-12 * top ? 0 : v)).reverse(); // šum zaokroževanja (2·10⁻¹⁶) ni člen
   for (let k = 4; k <= 10; k++) if (dobro(q, k, c)) return { q, k, c };
-  return { q: p, k: 15, c: 0 };
+  return dobro(q, 15, c) || !dobro(p, 15, 0) ? { q, k: 15, c } : { q: p, k: 15, c: 0 };
 }
 
 /** Zapis modela v TeX (enako kot v načinu graf). */

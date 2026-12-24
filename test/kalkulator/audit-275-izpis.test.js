@@ -85,6 +85,18 @@ test("AUDIT-275: izpisana enačba z letnicami da pravo napoved", () => {
 });
 
 test("AUDIT-275: majhni x ostanejo v običajni obliki", () => {
+  // pregled 2 #1680: negativne letnice dobijo simetrično sredino
+  assert.equal(
+    regressionTex(
+      regression(
+        leta(-2022, -2015),
+        leta(-2022, -2015).map((x) => (x + 2018) ** 2),
+        "quad",
+      ),
+      false,
+    ),
+    "y = (x+2018)^{2}",
+  );
   assert.equal(
     regressionTex(
       regression([1, 2, 3, 4, 5], [1, 4, 9, 16, 25], "quad"),
