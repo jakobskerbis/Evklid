@@ -32,14 +32,15 @@ if __name__ == "__main__":
         deli.append(q)
     # točke za oznake (metri, koordinate GLB = mm/1000 okoli središča zrkla)
     nr = lambda p: na_rez(np.asarray(p, float) * 1000) / 1000  # metri → metri
-    ins = {x[0]: narastisce(x[1], x[2])[0] for x in RECTI}
-    T = {"rozenica": dict(celota=m2(np.array([0, 0, ZC + R_ROZ]) / 1000), prerez=m2(nr(tocka([0.6, 0, 1], 0.3)))),
+    LR = zgradi_misice(samo=("rectus-lateralis",))["rectus-lateralis"]; il = int(np.argmin(np.abs(LR.s - (LR.L - 15.5))))  # sredina trebuha stranske preme mišice
+    iz = len(ZIVEC) // 2; oz = e(ZIVEC[iz + 1] - ZIVEC[iz - 1]); nz = np.array([1, -0.45, -0.75]); nz = e(nz - oz * (nz @ oz))  # stran živca proti pogledu
+    T = {"rozenica": dict(celota=m2(np.array([0, 0, ZC + R_ROZ]) / 1000), prerez=m2(nr(tocka([0.3, 0, 1], 0.3)))),
          "sarenica": dict(celota=m2(np.array([2.6, 1.6, 9.1 + DZ]) / 1000), prerez=m2(nr(np.array([3.4, 0, 8.95 + DZ]) / 1000))),
          "leca": dict(prerez=m2(nr(np.array([1.2, 0, 7.3 + DZ]) / 1000))), "steklovina": dict(prerez=m2(nr(np.array([1.0, 0, -2.0]) / 1000))),
          "mreznica": dict(prerez=m2(nr(tocka([0.55, 0, -1], 1.35)))), "zilnica": dict(prerez=m2(nr(tocka([-0.75, 0, -0.6], 0.6)))),
          "belocnica": dict(celota=m2(tocka([0.55, 0.45, 0.75], 0)), prerez=m2(nr(tocka([0.95, 0, -0.35], 0.2)))),
-         "vidni-zivec": dict(celota=m2(ZIVEC[len(ZIVEC) // 2] / 1000), prerez=m2(nr(ZIVEC[len(ZIVEC) // 2] / 1000))),
-         "misice": dict(celota=m2((ins["rectus-lateralis"] + [1.2, 0, -6]) / 1000), prerez=m2(nr((ins["rectus-lateralis"] + [0.8, 0, -5.0]) / 1000)))}
+         "vidni-zivec": dict(celota=m2((ZIVEC[iz] + nz * 2.1) / 1000), prerez=m2(nr(ZIVEC[len(ZIVEC) // 2] / 1000))),
+         "misice": dict(celota=m2((LR.P[il] + LR.N[il] * LR.b[il]) / 1000), prerez=m2(nr(LR.P[il] / 1000)))}
     for q in deli:
         if q["id"] in T: q["tocke"] = T[q["id"]]
         if q["id"] == "vidni-zivec": q["smer"] = [1, -0.45, -0.75]  # od zadaj spodaj med stransko in spodnjo premo mišico: od spredaj je v celoti zakrit
@@ -53,15 +54,17 @@ if __name__ == "__main__":
           # podloga: beločnica pod narastišči mišic in živec pod kitnim obročem (vidna, ko so mišice skrite); stik: meja roženice z beločnico
           "podloga": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", zamik=2, **moker), "stik": dict(barva="#d9d2c8", lak=0.0, dvostransko=True, presevnost=0, **moker),
           "roženica-n": dict(barva="#f4fbff", tekstura=False, hrap=1, lak=0, prosojnost=0.004, spekular=0, rob=0, ao=0, zrno=0, relief=0),
-          "šarenica": dict(barva="#6f4a2c", lak=0.25, lakHrap=0.6, ucnaGladko=True, **moker), "ciliarnik": dict(barva="#4b231e", lak=0.0, spekular=0.4, **moker),
-          "mrežnica": dict(barva="#d9835e", lak=0.0, spekular=0.35, **moker), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
+          "šarenica": dict(barva="#6f4a2c", lak=0.06, lakHrap=0.8, spekular=0.35, ucnaGladko=True, **dict(moker, sijaj=0, rob=0.0)), "ciliarnik": dict(barva="#4b2a1c", lak=0.0, spekular=0.25, **dict(moker, sijaj=0, rob=0.0)),
+          "mrežnica": dict(barva="#cc5832", lak=0.0, spekular=0.2, **dict(moker, sijaj=0, rob=0.0)), "papila": dict(barva="#f0d3a4", lak=0.25, lakHrap=0.6, **moker),
           "živec": dict(barva="#e6dccb", lak=0.3, lakHrap=0.6, **moker), "mišica": dict(barva="#a8443a", lak=0.10, lakHrap=0.8, spekular=0.42, robBarva="#ff8a7a", **moker),
           "konec": dict(barva="#e9dfc8", lak=0.1, lakHrap=0.6, sijaj=0.04, rob=0.0, aoPbr=0.0, aoTekstura=0.6),
-          "leča": dict(barva="#f3e4b6", tekstura=False, hrap=0.08, lak=0.4, lakHrap=0.1, prosojnost=0.42, fresnel=0.4, rob=0.2, robBarva="#fff0c8", ao=0.3, zrno=0, relief=0, globina=True),
-          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.05, fresnel=0.22, rob=0, ao=0, zrno=0, relief=0),
+          "leča": dict(barva="#f3e4b6", tekstura=False, hrap=0.08, lak=0.4, lakHrap=0.1, prosojnost=0.42, fresnel=0.15, rob=0.03, robBarva="#fff0c8", ao=0.3, zrno=0, relief=0, globina=True),
+          "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.03, fresnel=0.05, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#efe9dc", tekstura=False, hrap=0.5, lak=0.1, prosojnost=0.6, rob=0.05, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#dcecf2", lak=0.03, lakHrap=1.2, zrcalo=True, prosojnost=0.24, ucnaProsojnost=0.46, brezIzbire=True, fresnel=0.45, spekular=0.05, sijaj=0.3, sijajBarva="#cfeaf6", sijajHrap=1.0, rob=0, aoPbr=0, aoTekstura=0)}
+          # prozorna rezna ploskev roženice in leče: skoznjo se vidi globina očesa; globina=True, da skoznjo ne rišejo tkiva za njo še enkrat
+          "rez-prozorno": dict(barva="#e6ecea", lak=0.05, lakHrap=0.5, spekular=0.3, sijaj=0, rob=0, prosojnost=0.66, ucnaProsojnost=1, globina=True, aoPbr=0, aoTekstura=0),
+          "rez-steklovina": dict(barva="#dcecf2", lak=0, prosojnost=0.04, ucnaProsojnost=0.46, brezIzbire=True, spekular=0.1, sijaj=0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("roženica", "roženica-n", "leča", "steklovina", "vlakna"): TK[k]["normala"] = 0  # brez UV: v učnih barvah brez mape normal
     for k in ("beločnica", "zakotje", "podloga", "stik", "roženica", "roženica-n", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
     for t in TK.values(): t["naRezu"] = True  # tap po pravi mreži (tanke plasti: groba mreža je zamenjala šarenico z beločnico)
@@ -69,7 +72,7 @@ if __name__ == "__main__":
         if q["id"] == "sarenica": q["barva"] = "#c8702a"  # rjavooranžna: v učnih barvah jasno drugačna od svetlo rumene leče
     crna = dict(barva="#050303", prosojnost=1, sijaj=0, lak=0, ucnaBarva="#050303")
     rob = dict(ucnaBarva="#8fa3ad")  # rob roženice v beločnici: v učnih barvah umirjen, ne bel obroč ob šarenici
-    skrij_c = ["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]
+    skrij_c = ["rez", "rez-prozorno", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]
     izh = dict(organ="oko", vir=VIR, tkiva=TK, deli=deli, prerezBrezRavnine=True,
                pogledi=dict(celota=dict(pogled=[0.55, 0.22, 1], tocke=["rozenica", "sarenica", "belocnica", "misice", "vidni-zivec"], skrijTkiva=skrij_c, tkiva={"steklovina": crna, "steklovina-p": crna, "stik": rob, "stik-p": rob, "zakotje": rob, "zakotje-p": rob},
                                         okvir=dict(sredisce=[-0.001, 0.0, -0.0095], polmer=0.97, polmerTelefon=1.06)),
