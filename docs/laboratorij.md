@@ -98,6 +98,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
 | `scripts/lab-foto/prizor_energija.py` | scene of `lab-energija` (bench view and a vertical view into the calorimeter with one id value per grain) |
 | `scripts/lab-foto/prizor_hitrost.py` | scene of `lab-hitrost` (marble on the balance, »disappearing cross«, peroxide flask in the view of `prizor_kovine.py`; marble chips with one id value each) |
+| `scripts/lab-foto/prizor_pena.py` | foam (thousands of thin-film bubbles in front of a white core), foam that ran over the rim, cotton wool with fibres; used by `prizor_hitrost.py` |
 | `scripts/lab-foto/prizor_elektroliza.py` | scene of `lab-elektroliza` (Hofmann apparatus as one glass body by boolean operations, supply 0–12 V, ammeter, leads for both polarities) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
@@ -336,13 +337,13 @@ the picture; without the lid the thermometer and the stirrer stand by themselves
 
 `lab-hitrost` (four parts, one picture each). Marble: window 400 × 300 at 1 unit/mm, camera 8°, flask 100 mL on the 0,01 g balance and the
 stopwatch of `lab-co2`; window »dnoM« 200 × 92 at 3,2 units/mm shows the bottom of the flask. Thiosulfate: 400 × 300, camera 14°, flask on an A6
-sheet with a black cross (arms 60 × 7 mm, estimate), 10 mL cylinder with the acid; window »kriz« 150 × 150 at 1,75 units/mm, camera straight down
+sheet with a black cross (arms 100 × 8 mm, estimate; they reach out from under the flask), 10 mL cylinder with the acid; window »kriz« 150 × 150 at 1,75 units/mm, camera straight down
 through the neck. Mg + HCl: the layers of `lab-kovine`, nothing new. Peroxide: stand, syringe, plunger and magnifier of `lab-kovine`, over them the flask with 25 mL
 and the catalyst (same view and scale; its crop ends before the syringe scale). From the model only: mass and time on the displays, number and size of the chips, foam,
 bubbles, turbidity, plunger position. Marble is rendered for 5 g (2 chips of 12 mm, 14 of 6 mm, 114 of 3 mm, or a pile of powder with 50 % packing) with an id layer; a smaller starting mass
 shows fewer chips, and during the reaction all chips shrink by (m/m₀)^(1/3), as the area ∝ (m/m₀)^(2/3) in the model. Turbidity is a pale yellow-white layer with opacity
 1 − v^(L/L₀): v is the visibility of the cross from the model (`vidnost()`), L the light path in that pixel from the thickness layer, L₀ the depth above the cross, so the cross
-disappears exactly when the model says so and the view from the side is turbid a little earlier. Estimates: catalyst grain sizes, liver pieces, colour with KI (pale yellow), KI crystals gone after ~15 s.
+disappears exactly when the model says so and the view from the side is turbid a little earlier. Foam bubbles are 0,7–5 mm wide films, clear in front and white at the side; foam over the rim (layer »m-prelito«) runs over the pan onto the housing of the balance, so it is not weighed any more. Two black cards beside the flask, visible only through glass, give it dark edges (not in the peroxide views, which must match `lab-kovine`). The corners of the sheet are slightly raised. With marble powder the acid is milky while it reacts fast (`motnostPrahu`, estimate). Estimates: foam bubble sizes, the path of the spilled foam, catalyst grain sizes, liver pieces, colour with KI (pale yellow), KI crystals gone after ~15 s.
 Simplifications: the water bath is not in the picture (a caption says so); chips shrink towards the middle of the pile; chips lie in one layer; powder and MnO₂ stay on the bottom instead of being stirred up;
 no swirl; bubbles and foam above the peroxide are drawn. Samples: 96, denoised, 3×.
 

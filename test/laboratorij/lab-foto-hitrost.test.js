@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { visinaIzProstornine } from "../../public/sim/foto.js";
-import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, visiniPene } from "../../public/sim/foto-hitrost.js";
+import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, motnostPrahu, visiniPene } from "../../public/sim/foto-hitrost.js";
 import { MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KATALIZATORJI, PEROKSID, TIO, MarmorBench, TiosulfatBench } from "../../public/sim/lab-model-reakcije.js";
 
 const meta = (p) => JSON.parse(fs.readFileSync(`public/sim/foto/${p}/meta.json`, "utf8"));
@@ -15,7 +15,7 @@ const ima = (n) => assert.ok(m.sloji[n], `manjka sloj ${n}`);
 test("hitrost: za vsako obliko marmorja in vsak katalizator obstaja sloj", () => {
   for (const o of Object.keys(MARMOR_OBLIKE)) for (const pre of ["m", "dnoM"]) (ima(`${pre}-${o}`), ima(`${pre}-${o}-id`));
   for (const k of Object.keys(KATALIZATORJI)) if (k !== "brez") (ima(`p-${k}`), ima(`dnoP-${k}`));
-  ["marmor", "m-polna", "m-pena", "m-vata", "dnoM", "tio", "t-polna", "t-debelina", "t-valj-prazen", "kriz", "kriz-prazen", "kriz-maska", "dnoP", "dnoP-debelina", "p-odprta", "p-odprta-debelina", "p-zaprta", "p-zaprta-debelina"].forEach(ima);
+  ["marmor", "m-polna", "m-pena", "m-vata", "m-prelito", "dnoM", "dnoM-pena", "dnoP-pena", "tio", "t-polna", "t-debelina", "t-valj-prazen", "kriz", "kriz-prazen", "kriz-maska", "dnoP", "dnoP-debelina", "p-odprta", "p-odprta-debelina", "p-zaprta", "p-zaprta-debelina"].forEach(ima);
 });
 
 test("hitrost: merila, gladine in okna", () => {
@@ -88,4 +88,30 @@ test("hitrost: pena pri peroksidu je nad gladino, višja pri več pene in ne seg
     assert.ok(Number.isFinite(h1) && h1 > h0 + 1 && h1 > prej && h1 < F.visina, `pena ${pena} mL: ${h0} do ${h1} mm`);
     prej = h1;
   }
+});
+
+test("hitrost: prelita pena sega čez rob sklede, konča pa se na ohišju tehtnice", () => {
+  const S = m.sidra.marmor, p = m.sloji["m-prelito"], k = m.merila.vodoravno.marmor;
+  assert.equal(p.vrsta, "prosojno", "tehtnica in bučka sta pod njo");
+  assert.ok(p.x < S.buckaDno[0] && p.y < S.buckaVrh[1], "začne se nad ustjem bučke");
+  assert.ok(p.x + p.w > S.buckaDno[0] + 60 * k, "sega čez rob sklede (polmer 60 mm)");
+  assert.ok(p.y + p.h > S.buckaDno[1] && p.y + p.h < S.pult - 20, "konča se na ohišju, ne na mizi");
+});
+
+test("hitrost: odsevi pred motno raztopino so le na bučki, ne na listu (izrez sloja obsega ves list)", () => {
+  const S = m.sidra.tio, p = m.sloji["t-polna"], k = m.merila.vodoravno.tio;
+  assert.ok(p.x <= S.buckaDno[0] - (m.kriz.list[0] / 2) * k && p.x + p.w >= S.buckaDno[0] + (m.kriz.list[0] / 2) * k, "svetloba skozi bučko pade na list v istem sloju");
+  assert.deepEqual([p.x, p.y, p.w, p.h], ["x", "y", "w", "h"].map((q) => m.sloji["t-debelina"][q]), "debelina ima isti izrez");
+});
+
+test("hitrost: motna je kislina s prahom, ne pa s koščki; bolj, kadar burneje reagira", () => {
+  const M = m.marmor.masa, k = (oblika, masa, n) => motnostPrahu({ oblika, m: masa }, n, M);
+  for (const n of [0, 1, 4]) assert.equal(k("srednji", 5, n), 0);
+  assert.equal(k("prah", 5, 0), 0, "brez plina se prah usede");
+  assert.ok(k("prah", 5, 4) > k("prah", 5, 1) && k("prah", 5, 4) > k("prah", 1, 4) && k("prah", 1, 1) > 0);
+});
+
+test("hitrost: križ sega izpod bučke, da se vidi tudi s strani, in ostane v oknu od zgoraj", () => {
+  const { krak } = m.kriz, R = m.sidra.kriz.polmer / m.merila.kriz;
+  assert.ok(krak / 2 > R + 10 && (krak / 2) * Math.SQRT1_2 * m.merila.kriz < m.sloji.kriz.w / 2);
 });
