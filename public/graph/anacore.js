@@ -93,6 +93,29 @@ export function roots(f, a, b, n = 4000) {
 
 /** Limita f v točki c (side: -1 levo, 1 desno) ali v ±∞ (c = ±Infinity). Vrne število, ±Infinity ali NaN (ne obstaja). */
 export function limit(f, c, side = 1) {
+  const L = limitNaMrezi(f, c, side);
+  if (Number.isNaN(L)) return NaN;
+  // Mreža 10⁻ᵏ ujame nihanje, ki je s 10ᵏ v koraku: cos(2π/x) je v vseh točkah 1, sin(π/x) ≈ 0. Zato še točke
+  // v iracionalnih razmikih (1/√2, (√5 − 1)/2, 1/√3, e/4 krat 10⁻ᵏ; pri ∞ ne cela števila); če se tam ne ujemajo, limita ne obstaja (AUDIT-276).
+  // točka v »oddaljenosti« t·10⁻ᵏ od c (pri ±∞: t·10ᵏ⁻²)
+  const at = (t, k) => (Number.isFinite(c) ? c + side * t * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * t * 10 ** (k - 2));
+  for (const k of [8, 9])
+    for (const r of [Math.SQRT1_2, (Math.sqrt(5) - 1) / 2, 1 / Math.sqrt(3), Math.E / 4]) {
+      const v = f(at(r, k));
+      if (Number.isFinite(L)) {
+        if (!(Math.abs(v - L) <= 1e-3 * Math.max(1, Math.abs(L)))) return NaN;
+        continue;
+      }
+      // ±∞: ne pade (pri −∞ ne zraste) za več kot 90 % od vrednosti v točki, 10-krat dlje od c (pri ∞ 10-krat
+      // bližje 0): x·(1,1 + sin(x/3)) niha, a raste; v najbližjih točkah pa že pravi predznak (x·cos(2πx) ga menja,
+      // x/1000 − 1000 ga ima šele blizu ∞; pregleda #1661)
+      const daleč = f(at(Number.isFinite(c) ? 10 : 0.1, k));
+      if (!(Math.sign(L) * (v - daleč) >= -0.9 * Math.abs(daleč)) || (k === 9 && Math.sign(v) !== Math.sign(L))) return NaN;
+    }
+  return L;
+}
+
+function limitNaMrezi(f, c, side) {
   const pts = [];
   for (let k = 3; k <= 10; k++) {
     const x = Number.isFinite(c) ? c + side * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * 10 ** (k - 3); // do 10^7: dlje zaokrožitvena napaka prevlada

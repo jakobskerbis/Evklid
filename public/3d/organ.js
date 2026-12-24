@@ -10,7 +10,7 @@ import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "/vendor/three/examples/jsm/utils/BufferGeometryUtils.js";
 import { THREE } from "./scena.js";
 import { seznamDatotek } from "./modeli.js";
-import { prostorOrgana, brezPregrad } from "./organ-prostor.js";
+import { prostorOrgana, brezPregrad, zarekPoBlokih } from "./organ-prostor.js";
 import { presekMreze } from "./organ-presek.js";
 import { barvniNacin, nastaviBarvniNacin, ucnaBarva } from "./barve.js";
 
@@ -1392,7 +1392,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
     if (!materiali.has(kljuc)) materiali.set(kljuc, materialTkiva({ ...(podatki.tkiva?.[tkivo] || {}), kljuc: tkivo, ...(zn ? { znotraj: zn } : {}) }, visoka, ravZa(podatki.tkiva?.[tkivo]) || brezRavnin, teksture, s, studio, prostor.sredisce));
     return materiali.get(kljuc);
   };
-  const proxyMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+  const [proxyMat, proxySpredaj] = [THREE.DoubleSide, THREE.FrontSide].map((side) => new THREE.MeshBasicMaterial({ side }));
   const meshi = [];
   for (const k of kosi) {
     const tk = podatki.tkiva?.[k.tkivo] || {};
@@ -1408,9 +1408,9 @@ export async function zgradiOrgan(ime, ctx = {}) {
       // Skoraj prozorna tkiva (roženica, steklovina) ne zakrivajo točk in se ne izbirajo z dotikom (dotik gre skozi).
       if (this.material.transparent && this.material.opacity < 0.15) return;
       proxy.matrixWorld.copy(this.matrixWorld);
-      const tmp = [];
-      THREE.Mesh.prototype.raycast.call(proxy, rc, tmp);
-      const rav = this.material.clippingPlanes || [];
+      const tmp = [], rav = this.material.clippingPlanes || [];
+      proxy.material = tk.naRezu && this.material.side !== THREE.DoubleSide && !rav.length ? proxySpredaj : proxyMat; // prava mreža (naRezu): enostranske ploskve od zadaj ne vidiš, zato je tap ne izbere; groba ima luknje, zato obe strani
+      (tk.naRezu ? zarekPoBlokih : THREE.Mesh.prototype.raycast).call(proxy, rc, tmp, THREE.Mesh.prototype.raycast);
       for (const h of tmp) {
         if (rav.length) {
           const zunaj = rav.map((p) => p.distanceToPoint(h.point) < 0);
@@ -1882,7 +1882,7 @@ export async function zgradiOrgan(ime, ctx = {}) {
       for (const sl of slike) (sl.prazna.dispose(), sl.tex?.dispose());
       for (const f of fotoSprosti) f();
       if (rezPlosca) for (const m of new Set([rezPlosca.real, rezPlosca.ucna])) m.dispose();
-      proxyMat.dispose();
+      (proxyMat.dispose(), proxySpredaj.dispose());
       // Geometrija ostane v predpomnilniku (»Ponastavi« zgradi znova brez prenosa).
     },
   };

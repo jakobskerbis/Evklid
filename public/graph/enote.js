@@ -210,7 +210,7 @@ export const UNIT_GROUPS = [
 // »72 km/h → m/s« ali »72 km/h -> m/s«, natipkano ali prilepljeno (brez žetonov ⟦…⟧ iz menija Enote): zapis
 // pretvorbe z enim številom in eno enoto na vsaki strani puščice postane »72 ⟦km/h⟧ → ⟦m/s⟧«. Brez puščice
 // ostane vse kot prej (»72 km/h« je 72·k·m/h), limita lim_(x→a) ni pretvorba (AUDIT-051).
-const NUM_T = String.raw`[-−+]?(?:(?:\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:[.,]\d+)?|\.\d+)(?:[Ee][+\-−]?\d+|[×·*]10\^\(?[+\-−]?\d+\)?)?`;
+const NUM_T = String.raw`[-−+]?(?:(?:\d{1,3}(?:[ \u00a0\u202f\u2009]\d{3})+|\d+)(?:[.,]\d+)?|\.\d+)(?:[Ee][+\-−]?\d+|\s*[×·*]\s*10\^\(?[+\-−]?\d+\)?)?`;
 const UNIT_T = String.raw`[A-Za-zμµΩ°º](?: *[A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/])*`; // brez presledka na koncu (hitro tudi pri dolgem vnosu)
 // obratna enota »1/s«, »1/min« (AUDIT-252): za številom le s presledkom (11/s ni 1 ⟦1/s⟧), »1/2 h« ni enota
 const INV_T = String.raw`1 *\/ *${UNIT_T}`;

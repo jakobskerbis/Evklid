@@ -99,10 +99,11 @@ export function westernDigits(s) {
 // Razčleni vnos, npr. "12,5 cm²", "−3", "1 200", "2.5m".
 // dot: decimalna pika (angleške izpitne naloge); takrat "0.120" ni 120 s piko za tisočice.
 // Skupina tisočic ima natanko 3 števke: "1.1484" je decimalno število, ne 1.148 z enoto "4".
+// Ločilo tisočic je tudi nedeljiv, ozki ali tanki presledek (prilepljeno ali Option+presledek na Macu, AUDIT-274).
 export function parseNumberWithUnit(input, { dot = false } = {}) {
   const s = westernDigits(String(input).trim()).replace(/−/g, "-");
   // Število in ostanek ločeno: en sam izraz za oba je bil pri dolgem vnosu s presledki počasen.
-  const st = /^[+-]?\s*(?:\d{1,3}(?:[ .]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?/.exec(s)[0];
+  const st = /^[+-]?\s*(?:\d{1,3}(?:[ \u00a0\u202f\u2009.]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?/.exec(s)[0];
   const ostanek = s.slice(st.length).trimStart();
   if (!/\d/.test(st) || /[\n\r\u2028\u2029]/.test(ostanek)) return null;
   let num = st.replace(/\s/g, "");
