@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GENERATORS, generateTask } from "../../server/practice/index.js";
-import { dodatnaMesta, mestaIzpisa, mestaPot, mestaVerige, mestaZa, zaokPot } from "../../server/practice/mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaPot, mestaVerige, mestaZa, vRacun, zaokPot } from "../../server/practice/mesta.js";
 import { roundHalfUp } from "../../server/practice/check.js";
 import { razlicice } from "../pomocniki/razlicice.mjs";
 import { vrednost, zadnjiKorak } from "../pomocniki/zadnji-korak.mjs";
@@ -64,6 +64,7 @@ const POPRAVLJENI = `
   dod-kem-ss-4-splosna-ponovitev 2 5510; dod-mat-ss12-kotne-funkcije 3 37; dod-mat-ss12-kotne-funkcije 3 52; dod-mat-ss12-kotne-funkcije 3 132
   dod-fiz-ss-elektricno-polje 2 20764; dod-fiz-ss-prozni-trki 2 20775; dod-kem-ss-kemijsko-ravnotezje 3 20475; exg-mat-correlation 3 4681; gim-krozenje-dop 3 20710; gim-newton-dop 3 21375
   gim-nihanje-dop 3 20712; gim-stehiometrija-dop 2 1251; tek-fiz-zrcala-lece 3 20215; vrz-prevajanje 1 30001; vrz-zvezde 3 30022; dod-fiz-ss-atom 2 30008
+  tek-fiz-povprecna-hitrost 1 30173; tek-fiz-kirchhoff 1 30833; vrz-proznost 3 30842; dod-fiz-ss-valovna-optika 3 30421; mat-ss1-matura-priblizki-napake 3 30724; mat-ss1-matura-priblizki-napake 3 30192
 `;
 
 test("AUDIT-312: zadnji prikazani račun da sprejet odgovor pri vseh generatorjih", () => {
@@ -91,7 +92,7 @@ test("AUDIT-312: primeri, ki so bili napačni pred popravkom", () => {
 });
 
 test("AUDIT-312: rešitve z vstavljenimi števili res pokažejo račun (prej ga ni bilo kaj preveriti)", () => {
-  for (const [id, level, seme, najmanj] of [["vrz-prevajanje", 1, 30001, 2], ["vrz-zvezde", 3, 30022, 1], ["dod-fiz-ss-atom", 2, 30008, 1]]) {
+  for (const [id, level, seme, najmanj] of [["vrz-prevajanje", 1, 30001, 2], ["vrz-zvezde", 3, 30022, 1], ["dod-fiz-ss-atom", 2, 30008, 1], ["mat-ss1-matura-priblizki-napake", 3, 30192, 1]]) {
     const { verige } = zadnjiKorak(naloga(gen.get(id), level, seme));
     assert.ok(verige >= najmanj, `${id} ${level} ${seme}: prebranih računov ${verige}`);
   }
@@ -111,6 +112,10 @@ test("AUDIT-312: preverjalnik ujame premalo mest in sprejme dovolj mest ali neza
   const kot = (sin) => ({ ...t([`$\\sin\\beta = \\dfrac{\\sin\\alpha}{n} \\approx ${sin}$`, "$\\beta \\approx 21{,}6^\\circ$"]), answer: { type: "number", value: 21.6014, unit: "°", decimals: 1 } });
   assert.equal(zadnjiKorak(kot("0{,}37")).napake.length, 1);
   assert.deepEqual(zadnjiKorak(kot("0{,}3682")).napake, []);
+  // račun se nadaljuje v novi vrstici: »$a \cdot b$« in nato »$\approx c$«
+  const nova = (sin) => ({ text: "", answer: { type: "number", value: 6.25, unit: "%", decimals: 1 }, solution: `$\\delta \\approx 3 \\cdot ${sin}$\n$\\approx 6{,}3\\ \\%$` });
+  assert.equal(zadnjiKorak(nova("0{,}02083")).napake.length, 1);
+  assert.deepEqual(zadnjiKorak(nova("\\frac{0{,}2}{9{,}6}")), { verige: 1, napake: [], neznano: [] });
   const blizu = (tex, v) => assert.ok(Math.abs(vrednost(tex) - v) < 1e-9, `${tex}: ${vrednost(tex)}`);
   blizu(String.raw`3{,}74 + \log\dfrac{0{,}44}{0{,}29}`, 3.74 + Math.log10(0.44 / 0.29));
   blizu(String.raw`2 \cdot 10^{-3}\ \mathrm{m} \cdot \sin 30^\circ`, 1e-3);
@@ -128,6 +133,16 @@ test("AUDIT-312: dodatna mesta pokaže rešitev samo, kadar jih zadnji račun po
   assert.equal(mestaPot(1.23456e-7, 2, (x) => x * 1e7, 1), 2);
   assert.ok(mestaVerige(0.012345, 2, 4, (n) => n * 98.08, 2) > 4);
   assert.deepEqual([mestaIzpisa(27.5, 0, 4), mestaIzpisa(12, 2, 5), mestaIzpisa(1 / 3, 2, 5), mestaIzpisa(0.99996, 1, 4)], [1, 2, 5, 1]); // 1,0000 → 1,0
+});
+
+test("AUDIT-312: na meji zaokroževanja rešitev pokaže nezaokrožen izraz, sicer zaokroženo število", () => {
+  const f = (x) => 92 / x; // 92 / (54/81 + 38/95) = 86,25 → 86,3, z 1,0667 pa 86,2
+  assert.equal(vRacun(54 / 81 + 38 / 95, 4, f, 1, "število", "izraz"), "izraz");
+  assert.equal(vRacun(1.0667, 4, f, 1, "število", "izraz"), "število");
+  const zadnja = (id, raven, seme) => [].concat(naloga(gen.get(id), raven, seme).solution).join("\n").split("\n").at(-1);
+  assert.match(zadnja("tek-fiz-povprecna-hitrost", 1, 30173), /\\dfrac\{92\}\{\\frac\{54\}\{81\} \+ \\frac\{38\}\{95\}\} \\approx 86\{,\}3/);
+  assert.match(zadnja("tek-fiz-kirchhoff", 1, 30833), /\\dfrac\{15\{,\}6\}\{27 \+ 1\{,\}8\} \\cdot 1\{,\}8 \\approx 14\{,\}63/);
+  assert.match(zadnja("dod-fiz-ss-valovna-optika", 3, 30421), /\\frac\{49\{,\}4\}\{6\}.*\\approx 618/);
 });
 
 test("AUDIT-312: exf-energy piše »=« pri točni vrednosti in »≈« pri zaokroženi", () => {

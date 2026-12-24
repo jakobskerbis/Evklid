@@ -240,6 +240,8 @@ export function testsTool(el, ctx) {
       const exp = val("exp", "").trim() ? readList(val("exp")) : null;
       r = TC.chiGof(obs, exp, alpha);
       if (r) extra = `<p class="muted tl-note">${esc(t("sc.tt.exp"))}: ${esc(r.expected.map((v) => num(v).text).join("; "))}</p>`;
+      // vsoti se ne ujemata (AUDIT-311): test predpostavlja enaki vsoti, zato opozorilo pred izidom
+      if (r?.vsota) extra = err(t("sc.tt.expSum", { obs: num(r.vsota.opazene).text, exp: num(r.vsota.pricakovane).text })) + extra;
     } else if (k === "indep") {
       r = TC.chiIndep(rows(val("tab", "20 30\n30 20")), alpha);
       if (r) extra = `<p class="muted tl-note">${esc(t("sc.tt.exp"))}: ${esc(r.expected.map((row_) => row_.map((v) => num(v).text).join(" ")).join(" | "))}</p>`;
