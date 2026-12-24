@@ -954,6 +954,7 @@
   "gc.options": "Beállítások",
   "gc.delete": "Törlés",
   "gc.colName": "Oszlop neve",
+  "gc.cell": "{col}, {row}. sor",
   "gc.undefined": "nem értelmezett",
   "gc.errMissing": "Hiányzik az érték: {names}",
   "gc.errTwice": "„{name}” kétszer van megadva.",

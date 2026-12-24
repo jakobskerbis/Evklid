@@ -1,4 +1,4 @@
-import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { exactPiecewiseEquation, exactCompound, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
@@ -460,10 +460,11 @@ function exactByFactors(L, R, scope, v, val) {
 // ---------- numerične rešitve ----------
 
 /** Točke na [a, b], kjer f spremeni predznak, ima ničlo ali se začne/konča definicijsko območje. */
-function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
+function criticalPoints(f, a, b, n = SAMPLES, poles = null, tocno = false) {
   const pts = [];
   const add = (x) => {
-    x = clean(x);
+    const c = clean(x), fc = Math.abs(val(c)), fx = Math.abs(val(x)); // zaokrožen kandidat le, če ni slabši: acos(x) = 10⁻⁵ (AUDIT-301)
+    x = tocno && Number.isFinite(fc) && fc > 1e-9 && fc > 1e3 * fx ? x : c; // le pri enačbah (neenačbe: krajišče ob robu)
     const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
     if (q === undefined) pts.push(x);
     return q ?? x;
@@ -829,7 +830,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
     return withGx(F, { kind: "solve", v, roots, complex: [], interval: periodTex(unit, comma), periodic: true, ...(unit === "rad" ? {} : { [unit]: true }) }, vf);
   }
   const R = unit === "rad" ? RANGE : 10 * RANGE;
-  const near0 = criticalPoints(F, -R, R);
+  const near0 = criticalPoints(F, -R, R, SAMPLES, null, true);
   const step = (2 * R) / SAMPLES;
   let roots = withoutHoles(F, near0, 2 * step).roots;
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
@@ -839,7 +840,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
     // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
     // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
     for (let w = Math.min(lim, R), pts = near0; pts.length > 1000 && w > 1e-6; w /= 4) {
-      pts = criticalPoints(F, -w, w);
+      pts = criticalPoints(F, -w, w, SAMPLES, null, true);
       roots = pts.length > 1000 ? [] : withoutHoles(F, pts, (4 * w) / SAMPLES).roots;
     }
     roots = roots.filter((x) => Math.abs(x) <= lim).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
@@ -1607,7 +1608,7 @@ export function analyze(text, env = {}) {
       }
       if (U.length === 1) {
         const v = U[0];
-        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(cmp, env) : [];
+        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(ast.ops[0] === "!=" ? [cmp[0].replace(/!\s*$/, ""), ...cmp.slice(1)] : cmp, env) : []; // »abs(x)!=1«: graf abs(x), ne abs(x)!
         // istovetnost (AUDIT-048): 1/(x − 2) = 1/(x − 2), x/x = 1, √x = √x veljajo za vsak x, kjer sta strani definirani
         // L − R je konstanta c: x = x + 10⁻¹² in x/x = 2 nimata rešitve (prej »x ∈ ℝ« oziroma »x = −100«)
         const id = ast.ops.length === 1 && cmp ? identityOf(cmp, env, v, fnOf(ast.terms[0], v), fnOf(ast.terms[1], v)) : null;
@@ -1638,7 +1639,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (!periodic && ((ast.ops.length === 1 && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || exactCompound(ast.terms, ast.ops, v, scope))) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }

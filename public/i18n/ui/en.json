@@ -954,6 +954,7 @@
   "gc.options": "Options",
   "gc.delete": "Delete",
   "gc.colName": "Column name",
+  "gc.cell": "{col}, row {row}",
   "gc.undefined": "undefined",
   "gc.errMissing": "Missing value for: {names}",
   "gc.errTwice": "“{name}” is defined twice.",

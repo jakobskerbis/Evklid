@@ -1075,6 +1075,7 @@ export default {
   "gc.options": "Možnosti",
   "gc.delete": "Izbriši",
   "gc.colName": "Ime stolpca",
+  "gc.cell": "{col}, vrstica {row}",
   "gc.undefined": "nedefinirano",
   "gc.errMissing": "Manjka vrednost za: {names}",
   "gc.errTwice": "»{name}« je definiran dvakrat.",
