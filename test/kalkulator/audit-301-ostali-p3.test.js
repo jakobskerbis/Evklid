@@ -96,6 +96,9 @@ test("AUDIT-301: acos(x) = 0,00001 in √(1 − x) = 0,00001 najdeta rešitev ti
   assert.deepEqual(analyze("ceil(x)=2x", {}).roots, [0, 0.5]);
   assert.deepEqual(analyze("floor(x)+e^x=0", {}).roots, []);
   assert.deepEqual(analyze("floor(x)+e^x=x/2", {}).roots, []);
+  // skok tik ob celem številu (drugi pregled)
+  assert.deepEqual(analyze("sign(x-3e-10)=1e-8", {}).roots, []);
+  assert.deepEqual(analyze("floor(x-3e-10)=-1e-8", {}).roots, []);
 });
 
 const PUB = path.resolve("public");
