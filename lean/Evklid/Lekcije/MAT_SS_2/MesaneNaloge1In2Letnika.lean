@@ -1432,7 +1432,8 @@ example := pozitivna_pada.2.2 (1 / 2) (-1) 6 (by norm_num) (by norm_num)
 example := pada_vse_pocasneje 6 12 6 (by norm_num) (by norm_num)
 example := (razpolovitev 24).2.2.2.2 (by norm_num)
 example := meja12.2.2 _ meja12.2.1
-example := podobnost _ _ _ _ _ _ klancina_ok.1 rfl rfl
+example := podobnost _ _ _ _ _ _ klancina_ok.1 (naloga2_geometrija.1.trans naloga2_geometrija.2.2.2.2.1.symm)
+  naloga2_geometrija.2.2.2.2.2.1.symm
 example := premisli2 7 (by norm_num)
 example := teme (-1) 20 5 3 (by norm_num)
 example := koren_potenca 2 (by norm_num) 6 3 (by norm_num) 4 (by norm_num)

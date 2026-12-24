@@ -168,16 +168,37 @@ theorem asim0 (a q : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : Asimptota (fun x => a ^
 /-! ## Razlaga 1: oktave -/
 
 /-- Uvod: 880 − 440 = 440, 440/12 ≈ 36,67. Enaki koraki 440/12 so spodaj preveliki (pravi prvi polton zraste za 440·2^(1/12) − 440 <
-27), zgoraj premajhni (zadnji za 880 − 440·2^(11/12) > 49).
+27), zgoraj premajhni (zadnji za 880 − 440·2^(11/12) > 49); pravi korak od tona n do n + 1 je manjši od 440/12 natanko pri n ≤ 5 (spodnjih 6 od 12).
 trditev: MAT-SS-2/eksponentna-funkcija#uvod-koraki
 besedilo: »razliko $880 - 440 = 440\,\mathrm{Hz}$ razdeli na $12$ enakih delov, vsak korak doda približno $36{,}67\,\mathrm{Hz}$. Ko zaigra lestvico, zveni razglašeno: spodnji koraki so preveliki, zgornji premajhni« -/
 theorem uvod_koraki : (880 : ℝ) - 440 = 440 ∧ (36.665 < (440 : ℝ) / 12 ∧ (440 : ℝ) / 12 < 36.675) ∧
-    440 * (2 : ℝ) ^ (1 / 12 : ℝ) - 440 < 27 ∧ (27 : ℝ) < 440 / 12 ∧ 49 < 880 - 440 * (2 : ℝ) ^ (11 / 12 : ℝ) ∧ (440 : ℝ) / 12 < 49 := by
+    440 * (2 : ℝ) ^ (1 / 12 : ℝ) - 440 < 27 ∧ (27 : ℝ) < 440 / 12 ∧ 49 < 880 - 440 * (2 : ℝ) ^ (11 / 12 : ℝ) ∧ (440 : ℝ) / 12 < 49 ∧
+    ∀ n : ℕ, n < 12 → (440 * (2 : ℝ) ^ (((n : ℝ) + 1) / 12) - 440 * (2 : ℝ) ^ ((n : ℝ) / 12) < 440 / 12 ↔ n ≤ 5) := by
   have h1 : 1 < (2 : ℝ) ^ (1 / 12 : ℝ) ∧ (2 : ℝ) ^ (1 / 12 : ℝ) < 1.06 :=
     koren_med (p := 1) (q := 12) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have h2 : 1 < (2 : ℝ) ^ (11 / 12 : ℝ) ∧ (2 : ℝ) ^ (11 / 12 : ℝ) < 1.888 :=
     koren_med (p := 11) (q := 12) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨by norm_num, by norm_num, by linarith [h1.2], by norm_num, by linarith [h2.2], by norm_num⟩
+  refine ⟨by norm_num, by norm_num, by linarith [h1.2], by norm_num, by linarith [h2.2], by norm_num, fun n _ => ?_⟩
+  have hr : 1.0594 < (2 : ℝ) ^ (1 / 12 : ℝ) ∧ (2 : ℝ) ^ (1 / 12 : ℝ) < 1.0595 :=
+    koren_med (p := 1) (q := 12) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have e : ∀ k : ℕ, (2 : ℝ) ^ ((k : ℝ) / 12) = ((2 : ℝ) ^ (1 / 12 : ℝ)) ^ k := fun k => by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; congr 1; ring
+  have e1 : (2 : ℝ) ^ (((n : ℝ) + 1) / 12) = ((2 : ℝ) ^ (1 / 12 : ℝ)) ^ n * (2 : ℝ) ^ (1 / 12 : ℝ) := by
+    have := e (n + 1); push_cast at this; rw [this, pow_succ]
+  rw [e1, e n]; generalize (2 : ℝ) ^ (1 / 12 : ℝ) = r at hr
+  have p0 : 0 < r ^ n := pow_pos (by linarith [hr.1]) n
+  constructor
+  · intro h; by_contra hn
+    have a : r ^ 6 ≤ r ^ n := pow_le_pow_right₀ (by linarith [hr.1]) (by omega)
+    have b : (1.0594 : ℝ) ^ 6 ≤ r ^ 6 := pow_le_pow_left₀ (by norm_num) hr.1.le 6
+    have c : (1.4137 : ℝ) ≤ r ^ n := by norm_num at b ⊢; linarith
+    nlinarith [hr.1]
+  · intro hn
+    have a : r ^ n ≤ r ^ 5 := pow_le_pow_right₀ (by linarith [hr.1]) hn
+    have b : r ^ 5 ≤ (1.0595 : ℝ) ^ 5 := pow_le_pow_left₀ (by linarith [hr.1]) hr.2.le 5
+    have c : r ^ n ≤ 1.336 := by norm_num at b ⊢; linarith
+    nlinarith [hr.2]
+example := uvod_koraki.2.2.2.2.2.2 7 (by norm_num)
 
 /-- Razlaga 1, tabela: 440·2ˣ pri x = −2, −1, 0, 1, 2 da 110, 220, 440, 880, 1760; 2^(1/2) = √2.
 trditev: MAT-SS-2/eksponentna-funkcija#oktave
@@ -219,6 +240,20 @@ theorem pod_premico (n : ℝ) (h0 : 0 < n) (h12 : n < 12) : 440 * (2 : ℝ) ^ (n
   simp only [smul_eq_mul, mul_zero, zero_add, Real.exp_zero, mul_one, Real.exp_log (show (0 : ℝ) < 2 by norm_num)] at hc
   rw [Real.rpow_def_of_pos (by norm_num), mul_comm (Real.log 2) (n / 12)]; linarith
 example := have w : (0 : ℝ) < 6 ∧ (6 : ℝ) < 12 := (by norm_num); pod_premico (h0 := w.1) (h12 := w.2)
+/-- Razlaga 1: Nikina zamisel da na sredini oktave 440 + 6·440/12 = 660, ton e² (7 poltonov nad a¹) je 440·2^(7/12) ≈ 659,26, pravi ton na
+sredini pa 440·2^(6/12); e² je natanko en polton (faktor 2^(1/12)) nad njim, 660 pa za faktor, ki se od 2^(1/12) razlikuje za manj kot 0,0015.
+trditev: MAT-SS-2/eksponentna-funkcija#cel-polton
+besedilo: »Na sredini oktave da Nikina zamisel $660\,\mathrm{Hz}$, kar je skoraj natanko ton e² ($659{,}26\,\mathrm{Hz}$), ki je $7$ poltonov nad a¹. Zgrešila je za cel polton« -/
+theorem cel_polton : (440 : ℝ) + 6 * (440 / 12) = 660 ∧ (659.255 < 440 * (2 : ℝ) ^ (7 / 12 : ℝ) ∧ 440 * (2 : ℝ) ^ (7 / 12 : ℝ) < 659.265) ∧
+    440 * (2 : ℝ) ^ (7 / 12 : ℝ) = 440 * (2 : ℝ) ^ (6 / 12 : ℝ) * (2 : ℝ) ^ (1 / 12 : ℝ) ∧
+    |660 / (440 * (2 : ℝ) ^ (6 / 12 : ℝ)) - (2 : ℝ) ^ (1 / 12 : ℝ)| < 0.0015 := by
+  have hs : 1.41415 < (2 : ℝ) ^ (6 / 12 : ℝ) ∧ (2 : ℝ) ^ (6 / 12 : ℝ) < 1.41425 :=
+    koren_med (p := 1) (q := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have hr := oktave_priblizki.2.2.1
+  have hd : 1.0606 < 660 / (440 * (2 : ℝ) ^ (6 / 12 : ℝ)) ∧ 660 / (440 * (2 : ℝ) ^ (6 / 12 : ℝ)) < 1.0608 :=
+    ⟨by rw [lt_div_iff₀ (by linarith [hs.1])]; linarith [hs.2], by rw [div_lt_iff₀ (by linarith [hs.1])]; linarith [hs.1]⟩
+  refine ⟨by norm_num, oktave_priblizki.2.2.2.2.1, ?_, by rw [abs_lt]; constructor <;> linarith [hr.1, hr.2, hd.1, hd.2]⟩
+  rw [mul_assoc, ← Real.rpow_add (by norm_num)]; norm_num
 /-- Razlaga 1, premisli: 10 oktav pod a¹ je 440·2^(−10) = 440/1024 ≈ 0,43 Hz > 0.
 trditev: MAT-SS-2/eksponentna-funkcija#deset-oktav
 besedilo: »Pozitivna: $440 \cdot 2^{-10} = \dfrac{440}{1024} \approx 0{,}43\,\mathrm{Hz}$.« -/
@@ -1339,12 +1374,21 @@ theorem kviz2_a_pol : StrictAnti (fun x : ℝ => (1 / 2 : ℝ) ^ x) ∧ (-1, 2) 
   refine ⟨pada (1 / 2) (by norm_num) (by norm_num), by change (2 : ℝ) = (1 / 2) ^ (-1 : ℝ); norm_num, fun h => ?_⟩
   have h' : (4 : ℝ) = (1 / 2) ^ (-1 : ℝ) := h; norm_num at h'
 
-/-- Preveri se 3: graf y = 2ˣ − 3 ima asimptoto y = −3 (zaloga (−3, ∞)), seka os y v 2⁰ − 3 = −2 in gre skozi (2, 1).
+open Filter Topology in
+/-- Preveri se 3: premica y = −3 je asimptota grafa y = 2ˣ + q natanko pri q = −3; graf y = 2ˣ − 3 ima asimptoto y = −3 (zaloga (−3, ∞)), seka os y v 2⁰ − 3 = −2 in gre skozi (2, 1).
 trditev: MAT-SS-2/eksponentna-funkcija#kviz3
 besedilo: »Na levi se graf prilega premici $y = -3$, to je asimptota $y = q$, zato je $q = -3$. Preizkus: $2^0 - 3 = -2$, graf res seka os $y$ pri $-2$.« -/
 theorem kviz3 : Set.range (fun x : ℝ => (2 : ℝ) ^ (x - 0) + (-3)) = Set.Ioi (-3) ∧ (2 : ℝ) ^ (0 : ℝ) - 3 = -2 ∧
-    (2 : ℝ) ^ (2 : ℝ) - 3 = 1 ∧ Asimptota (fun x => (2 : ℝ) ^ (x - 0) + (-3)) (-3) :=
-  ⟨(premiki 2 0 (-3) 1 (by norm_num) (by norm_num) (by norm_num)).1, by norm_num, by norm_num, premik_primer.2.2.2.2 0 (-3)⟩
+    (2 : ℝ) ^ (2 : ℝ) - 3 = 1 ∧ Asimptota (fun x => (2 : ℝ) ^ (x - 0) + (-3)) (-3) ∧
+    ∀ q : ℝ, Asimptota (fun x => (2 : ℝ) ^ x + q) (-3) ↔ q = -3 := by
+  refine ⟨(premiki 2 0 (-3) 1 (by norm_num) (by norm_num) (by norm_num)).1, by norm_num, by norm_num, premik_primer.2.2.2.2 0 (-3), fun q => ⟨fun h => ?_, ?_⟩⟩
+  · have h0 : Tendsto (fun x : ℝ => (2 : ℝ) ^ x + q) atBot (𝓝 (0 + q)) := (tendsto_rpow_atBot_of_base_gt_one 2 (by norm_num)).add_const q
+    have h1 : Tendsto (fun x : ℝ => (2 : ℝ) ^ x + q) atTop atTop :=
+      tendsto_atTop_add_const_right _ q (tendsto_rpow_atTop_of_base_gt_one 2 (by norm_num))
+    rcases h.1 with h | h
+    · simpa using tendsto_nhds_unique h0 h
+    · exact absurd h (not_tendsto_nhds_of_tendsto_atTop h1 _)
+  · rintro rfl; simpa using premik_primer.2.2.2.2 0 (-3)
 /-- Preveri se 3, vpis −2: pri x = 0 je vrednost 2⁰ + q = 1 + q (pri q = −3 torej −2); to je presečišče z osjo y, dosežena vrednost,
 zato y = −2 ni asimptota.
 trditev: MAT-SS-2/eksponentna-funkcija#kviz3-os-y

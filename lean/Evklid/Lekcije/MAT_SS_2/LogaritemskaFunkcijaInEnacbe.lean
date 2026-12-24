@@ -362,6 +362,41 @@ theorem raztegi (a c x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) : c * Real.logb a 1 =
   · rw [show (4 : ℝ) = 2 ^ (2 : ℝ) by norm_num]; simp only [Real.logb]; rw [Real.log_rpow (by norm_num)]; ring
   · rw [show (4 : ℝ) = 2 ^ (2 : ℝ) by norm_num, ← Real.rpow_mul (by norm_num)]
 example := raztegi (ha := (by norm_num : (0 : ℝ) < 2)) (ha1 := (by norm_num : (2 : ℝ) ≠ 1))
+/-- Razlaga 5 (raztegi): graf c·logₐ x je slika grafa logₐ pri (x, y) ↦ (x, cy); pri c > 1 so točke (y ≠ 0) dlje od osi x (razteg), pri 0 < c < 1
+bliže (skrčitev), pri c < 0 pa je to razteg za |c| in nato zrcaljenje čez os x.
+trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#razteg-graf
+besedilo: »Pri $g(x) = c \cdot \log_a x$ se vsaka vrednost pomnoži s $c$: točka $(x, y)$ preide v $(x, cy)$. Pri $c > 1$ se graf raztegne v smeri osi $y$, pri $0 < c < 1$ se skrči, pri $c < 0$ pa se še prezrcali čez os $x$.« -/
+theorem razteg_graf (a c : ℝ) : Graf (fun x => c * logb a x) (Set.Ioi 0) = (fun T : ℝ × ℝ => (T.1, c * T.2)) '' Graf (logb a) (Set.Ioi 0) ∧
+    (1 < c → ∀ y : ℝ, y ≠ 0 → |y| < |c * y|) ∧ (0 < c → c < 1 → ∀ y : ℝ, y ≠ 0 → |c * y| < |y|) ∧
+    (c < 0 → Graf (fun x => c * logb a x) (Set.Ioi 0) =
+      (fun T : ℝ × ℝ => (T.1, -T.2)) '' ((fun T : ℝ × ℝ => (T.1, |c| * T.2)) '' Graf (logb a) (Set.Ioi 0))) := by
+  have g : Graf (fun x => c * logb a x) (Set.Ioi 0) = (fun T : ℝ × ℝ => (T.1, c * T.2)) '' Graf (logb a) (Set.Ioi 0) := by
+    simpa using graf_pre a 0 c 0
+  refine ⟨g, fun h y hy => ?_, fun h0 h y hy => ?_, fun h => ?_⟩
+  · rw [abs_mul, abs_of_pos (show 0 < c by linarith)]; nlinarith [abs_pos.2 hy]
+  · rw [abs_mul, abs_of_pos h0]; nlinarith [abs_pos.2 hy]
+  · rw [g, Set.image_image]; simp only [abs_of_neg h, neg_mul, neg_neg]
+example := (razteg_graf 2 3).2.1 (by norm_num) 1 one_ne_zero
+example := (razteg_graf 2 (1 / 2)).2.2.1 (by norm_num) (by norm_num) 1 one_ne_zero
+example := (razteg_graf 2 (-3)).2.2.2 (by norm_num)
+/-- Razlaga 5: za vsako funkcijo f na D in k > 0 je graf f(kx) slika grafa f pri (x, y) ↦ (x/k, y): pri k > 1 so točke k-krat bliže osi y
+(skrčitev), pri 0 < k < 1 dlje (razteg); posebej za logₐ na (0, ∞).
+trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#skrcitev-graf
+besedilo: »Pri $g(x) = \log_a (kx)$ s $k > 0$ se graf v smeri osi $x$ skrči s faktorjem $k$ (pri $0 < k < 1$ se raztegne) (kot pri vsaki funkciji).« -/
+theorem skrcitev_graf (a k : ℝ) (hk : 0 < k) :
+    (∀ (f : ℝ → ℝ) (D : Set ℝ), Graf (fun x => f (k * x)) {x | k * x ∈ D} = (fun T : ℝ × ℝ => (T.1 / k, T.2)) '' Graf f D) ∧
+    Graf (fun x => logb a (k * x)) (Set.Ioi 0) = (fun T : ℝ × ℝ => (T.1 / k, T.2)) '' Graf (logb a) (Set.Ioi 0) ∧
+    (1 < k → ∀ x : ℝ, 0 < x → x / k < x) ∧ (k < 1 → ∀ x : ℝ, 0 < x → x < x / k) := by
+  have g : ∀ (f : ℝ → ℝ) (D : Set ℝ), Graf (fun x => f (k * x)) {x | k * x ∈ D} = (fun T : ℝ × ℝ => (T.1 / k, T.2)) '' Graf f D := by
+    intro f D; ext ⟨x, y⟩; constructor
+    · rintro ⟨h1, h2⟩; exact ⟨(k * x, y), ⟨h1, h2⟩, Prod.ext (mul_div_cancel_left₀ x hk.ne') rfl⟩
+    · rintro ⟨⟨u, v⟩, ⟨h1, h2⟩, h⟩; obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
+      have e : k * (u / k) = u := mul_div_cancel₀ u hk.ne'
+      exact ⟨show k * (u / k) ∈ D by rw [e]; exact h1, show v = f (k * (u / k)) by rw [e]; exact h2⟩
+  refine ⟨g, ?_, fun h x hx => div_lt_self hx h, fun h x hx => by rw [lt_div_iff₀ hk]; nlinarith⟩
+  rw [← g, show {x : ℝ | k * x ∈ Set.Ioi 0} = Set.Ioi 0 from Set.ext fun x => mul_pos_iff_of_pos_left hk]
+example := (skrcitev_graf 2 4 (by norm_num)).2.2.1 (by norm_num) 1 one_pos
+example := (skrcitev_graf 2 (1 / 4) (by norm_num)).2.2.2 (by norm_num) 1 one_pos
 /-- Razlaga 5, razteg: pri c ≠ 0 je za x > 0 še vedno c·logₐ x = 0 ⟺ x = 1, edina navpična asimptota je x = 0, logₐ x pa obstaja natanko na (0, ∞).
 trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#razteg-ohrani
 besedilo: »Ničla $x = 1$, asimptota $x = 0$ in $D_g = (0, \infty)$ ostanejo« -/
@@ -431,9 +466,9 @@ example := tip_vsota 2 4 8 (by norm_num) (by norm_num)
 /-- Razlaga 7, nova neznanka: (logₐ x)² + b·logₐ x + d = 0 (x > 0) velja natanko tedaj, ko je x = aᵗ za ničlo t kvadratne enačbe t² + bt + d = 0.
 trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#tip-substitucija
 besedilo: »V enačbi nastopata $\log_a x$ in $(\log_a x)^2$: uvedemo **novo neznanko** $t = \log_a x$ in rešimo kvadratno enačbo.« -/
-theorem tip_substitucija (a b d x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : logb a x ^ 2 + b * logb a x + d = 0 ↔ ∃ t, t = logb a x ∧
+theorem tip_substitucija (a b d x : ℝ) (ha : 0 < a) (ha1 : a ≠ 1) (hx : 0 < x) : logb a x ^ 2 + b * logb a x + d = 0 ↔ ∃ t,
     x = a ^ t ∧ t ^ 2 + b * t + d = 0 :=
-  ⟨fun h => ⟨_, rfl, (Real.rpow_logb ha ha1 hx).symm, h⟩, fun ⟨_, h1, _, h3⟩ => h1 ▸ h3⟩
+  ⟨fun h => ⟨_, (Real.rpow_logb ha ha1 hx).symm, h⟩, fun ⟨t, h1, h3⟩ => by rw [h1, log_pot a t ha ha1]; exact h3⟩
 example := tip_substitucija 10 (-3) 2 100 (by norm_num) (by norm_num) (by norm_num)
 /-- Razlaga 7 (Povzetek, Ponovitev): za a > 0, a ≠ 1 in A, B > 0: logₐ A = c ⟺ A = a^c, logₐ A = logₐ B ⟺ A = B, logₐ A + logₐ B = logₐ(A·B).
 trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#tipi
@@ -476,6 +511,19 @@ theorem log_x_pot (x : ℝ) (hx : 0 < x) : Real.logb 2 x < x ∧ x < (2 : ℝ) ^
   have := (Real.logb_lt_logb_iff (show (1 : ℝ) < 2 by norm_num) hx (Real.rpow_pos_of_pos (by norm_num) x)).mpr h2
   rwa [log_pot 2 x (by norm_num) (by norm_num)] at this
 example := log_x_pot (hx := (by norm_num : (0 : ℝ) < 1))
+/-- Razlaga 9: graf log₂ je zrcalna slika grafa 2ˣ čez y = x; za vsak realen x je 2ˣ > x (graf nad premico y = x), za vsak x > 0 pa log₂ x < x (graf pod njo).
+trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#nad-premico
+besedilo: »Grafa sta zrcalna čez premico $y = x$, graf $y = 2^x$ leži ves nad njo, graf $y = \log_2 x$ pa ves pod njo.« -/
+theorem nad_premico : Graf (logb 2) (Set.Ioi 0) = Prod.swap '' Graf (fun x => (2 : ℝ) ^ x) Set.univ ∧
+    (∀ T ∈ Graf (fun x => (2 : ℝ) ^ x) Set.univ, T.1 < T.2) ∧ ∀ T ∈ Graf (logb 2) (Set.Ioi 0), T.2 < T.1 := by
+  refine ⟨graf_zrcalo 2 (by norm_num) (by norm_num), fun ⟨x, y⟩ ⟨_, h⟩ => ?_, fun ⟨x, y⟩ ⟨h0, h⟩ => ?_⟩
+  · change y = (2 : ℝ) ^ x at h; change x < y; rw [h]
+    rcases lt_or_ge 0 x with hx | hx
+    · exact (log_x_pot x hx).2
+    · exact hx.trans_lt (Real.rpow_pos_of_pos (by norm_num) x)
+  · change y = logb 2 x at h; change y < x; rw [h]; exact (log_x_pot x h0).1
+example := nad_premico.2.1 (-3, 2 ^ (-3 : ℝ)) ⟨Set.mem_univ _, rfl⟩
+example := nad_premico.2.2 (8, logb 2 8) ⟨show (0 : ℝ) < 8 by norm_num, rfl⟩
 /-- Razlaga 9, tabela: log₂ 1, 2, 4, 8, 16 = 0, 1, 2, 3, 4 in 2¹, 2², 2⁴, 2⁸, 2¹⁶ = 2, 4, 16, 256, 65536; 2^(x+1) = 2·2ˣ, log₂(2x) = 1 + log₂ x (x > 0).
 trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#rast-tabela
 besedilo: »| $1$ | $0$ | $2$ | | $2$ | $1$ | $4$ | | $4$ | $2$ | $16$ | | $8$ | $3$ | $256$ | | $16$ | $4$ | $65\,536$ | Ko se $x$ poveča za $1$, se $2^x$ **podvoji**. Da se $\log_2 x$ poveča za $1$, pa se mora $x$ **podvojiti**.« -/
@@ -1493,7 +1541,5 @@ theorem racun_osnove (x : ℝ) (hx : 0 < x) : 2 * Real.logb 4 x = Real.logb 2 x 
   rw [(raztegi 2 0 x (by norm_num) (by norm_num)).2.2.1]; ring
 example := kviz7.2 1024 (by norm_num)
 example := racun_osnove (hx := (by norm_num : (0 : ℝ) < 1))
-
-/-! ## Primeri izpolnljivosti (izrek, uporabljen na konkretnih vrednostih) -/
 
 end Evklid.Lekcije.MAT_SS_2.LogaritemskaFunkcijaInEnacbe

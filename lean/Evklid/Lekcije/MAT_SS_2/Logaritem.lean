@@ -392,14 +392,29 @@ theorem skala (n t : ℝ) : (0.3005 < logb 10 2 ∧ logb 10 2 < 0.3015) ∧ (0.4
     by rw [← m 3 (by norm_num)]; norm_num, by rw [← m 5 (by norm_num)]; norm_num, log_pot 10 _ (by norm_num) (by norm_num),
     koren_med (p := 3) (q := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num), by norm_num⟩
 /-- Razlaga 9: v modelu y = A + B log x pomnožitev x s k (x, k > 0) spremeni y za isti korak B log k; pH = −log c: ko se c podeseteri, pH pade za 1, pri c
-= 1 je pH = 0.
+= 1 je pH = 0; ti dve lastnosti ima model A + B log c natanko pri B = −1 in A = 0.
 trditev: MAT-SS-2/logaritem#model
 besedilo: »Tako nastane pH: ko se $c$ podeseteri, pH pade za $1$, pri $c = 1 \text{mol/L}$ pa je $0$, torej $B = -1$ in $A = 0$.« -/
 theorem model (A B x k : ℝ) (hx : 0 < x) (hk : 0 < k) : A + B * logb 10 (k * x) = (A + B * logb 10 x) + B * logb 10 k ∧ -logb 10 (10 * x)
-    = -logb 10 x - 1 ∧ -logb 10 1 = 0 := by
-  refine ⟨by rw [Real.logb_mul hk.ne' hx.ne']; ring, ?_, by rw [Real.logb_one]; norm_num⟩
-  rw [Real.logb_mul (by norm_num) hx.ne', Real.logb_self_eq_one (by norm_num)]; ring
+    = -logb 10 x - 1 ∧ -logb 10 1 = 0 ∧
+    ((∀ c > 0, A + B * logb 10 (10 * c) = A + B * logb 10 c - 1) ∧ A + B * logb 10 1 = 0 ↔ B = -1 ∧ A = 0) := by
+  have d : ∀ c > 0, logb 10 (10 * c) = 1 + logb 10 c := fun c hc => by
+    rw [Real.logb_mul (by norm_num) (ne_of_gt hc), Real.logb_self_eq_one (by norm_num)]
+  refine ⟨by rw [Real.logb_mul hk.ne' hx.ne']; ring, by rw [d x hx]; ring, by rw [Real.logb_one]; norm_num, ?_, ?_⟩
+  · rintro ⟨h, h0⟩; have h1 := h 1 one_pos
+    rw [d 1 one_pos, Real.logb_one] at h1; rw [Real.logb_one] at h0; constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩; exact ⟨fun c hc => by rw [d c hc]; ring, by rw [Real.logb_one]; norm_num⟩
 example := model (hx := (by norm_num : (0 : ℝ) < 1)) (hk := (by norm_num : (0 : ℝ) < 10))
+/-- Razlaga 9: na grafu z logaritemsko vodoravno osjo (točka (x, y) je narisana pri u = log x) je graf modela y = A + B log x, x > 0, natanko
+premica y = A + B·u.
+trditev: MAT-SS-2/logaritem#model-premica
+besedilo: »Na grafu z logaritemsko vodoravno osjo je model **premica**.« -/
+theorem model_premica (A B : ℝ) : (fun T : ℝ × ℝ => (logb 10 T.1, T.2)) '' {T | 0 < T.1 ∧ T.2 = A + B * logb 10 T.1} =
+    {S : ℝ × ℝ | S.2 = A + B * S.1} := by
+  ext ⟨u, y⟩; constructor
+  · rintro ⟨⟨x, z⟩, ⟨-, hz⟩, h⟩; obtain ⟨rfl, rfl⟩ := Prod.mk.inj h; exact hz
+  · intro h; have e : logb 10 ((10 : ℝ) ^ u) = u := log_pot 10 u (by norm_num) (by norm_num)
+    exact ⟨(10 ^ u, y), ⟨Real.rpow_pos_of_pos (by norm_num) u, by rw [e]; exact h⟩, Prod.ext e rfl⟩
 /-- Razlaga 9: zvezna funkcija f na (0, ∞) je oblike A + B log x natanko tedaj, ko se ob vsakem množenju x s faktorjem k > 0 spremeni za korak, ki je
 odvisen le od k.
 trditev: MAT-SS-2/logaritem#model-obrat
@@ -1088,15 +1103,16 @@ theorem m3_d_faktor (k : ℕ) (hk : k ∈ Finset.Icc 2 7) : logb k (k + 1) = log
   exact prehod_formula k (k + 1) 10 (by linarith) (by linarith) (by linarith) (by norm_num) (by norm_num)
 example := m3_d_faktor 7 (by decide)
 /-- Za maturo, naloga 3 d) in RAČUN: log₂ 3·log₃ 4·log₄ 5·log₅ 6·log₆ 7·log₇ 8 = log 8/log 2 = log₂ 8 = 3 (vsak števec se okrajša z naslednjim
-imenovalcem).
+imenovalcem, korak je `m3_d_krajsanje`).
 trditev: MAT-SS-2/logaritem#matura3d
-besedilo: »d) Produkt je $\dfrac{\log 3}{\log 2} \cdot \dfrac{\log 4}{\log 3} \cdot \dfrac{\log 5}{\log 4} \cdot \dfrac{\log 6}{\log 5} \cdot \dfrac{\log 7}{\log 6} \cdot \dfrac{\log 8}{\log 7}$. Vsak števec se okrajša z imenovalcem naslednjega faktorja. 8. d) Ostane $\dfrac{\log 8}{\log 2} = \log_2 8 = 3$, kar smo želeli pokazati.« -/
-theorem matura3d : logb 2 3 * logb 3 4 * logb 4 5 * logb 5 6 * logb 6 7 * logb 7 8 = Real.log 8 / Real.log 2 ∧
-    Real.log 8 / Real.log 2 = 3 := by
+besedilo: »Ostane $\dfrac{\log 8}{\log 2} = \log_2 8 = 3$« -/
+theorem matura3d : logb 2 3 * logb 3 4 * logb 4 5 * logb 5 6 * logb 6 7 * logb 7 8 = logb 10 8 / logb 10 2 ∧
+    logb 10 8 / logb 10 2 = logb 2 8 ∧ logb 2 8 = 3 := by
   have p : ∀ x : ℝ, 1 < x → Real.log x ≠ 0 := fun x hx => (Real.log_pos hx).ne'
+  have := p 10 (by norm_num)
   have := p 2 (by norm_num); have := p 3 (by norm_num); have := p 4 (by norm_num); have := p 5 (by norm_num)
   have := p 6 (by norm_num); have := p 7 (by norm_num)
-  exact ⟨by simp only [logb]; field_simp, vr (a := 2) (by norm_num) (by norm_num) (by norm_num)⟩
+  exact ⟨by simp only [logb]; field_simp, by simp only [logb]; field_simp, vr (a := 2) (by norm_num) (by norm_num) (by norm_num)⟩
 /-- Za maturo, naloga 3 d): produkt šestih kvocientov desetiških logaritmov je zaradi krajšanja log 8/log 2.
 trditev: MAT-SS-2/logaritem#m3-d-krajsanje
 besedilo: »d) Produkt je $\dfrac{\log 3}{\log 2} \cdot \dfrac{\log 4}{\log 3} \cdot \dfrac{\log 5}{\log 4} \cdot \dfrac{\log 6}{\log 5} \cdot \dfrac{\log 7}{\log 6} \cdot \dfrac{\log 8}{\log 7}$. Vsak števec se okrajša z imenovalcem naslednjega faktorja.« -/
@@ -1111,7 +1127,7 @@ trditev: MAT-SS-2/logaritem#m3-d-konec
 besedilo: »d) Ostane $\dfrac{\log 8}{\log 2} = \log_2 8 = 3$, kar smo želeli pokazati.« -/
 theorem m3_d_konec : logb 10 8 / logb 10 2 = logb 2 8 ∧ logb 2 8 = 3 ∧
     logb 2 3 * logb 3 4 * logb 4 5 * logb 5 6 * logb 6 7 * logb 7 8 = 3 :=
-  ⟨napaka_obrnjena.1.symm, napaka_obrnjena.2.1, matura3d.1.trans matura3d.2⟩
+  ⟨napaka_obrnjena.1.symm, napaka_obrnjena.2.1, matura3d.1.trans (matura3d.2.1.trans matura3d.2.2)⟩
 /-- Za maturo, naloga 3 e) in RAČUN: oznaki 3 in 12 ležita pri r in 2 + r; sredina (r + (2 + r))/2 = 1 + r = log₂ 2 + log₂ 3 = log₂ 6 (oznaka števila 6, ne
 (3 + 12)/2 = 7,5).
 trditev: MAT-SS-2/logaritem#matura3e

@@ -5,7 +5,8 @@ Model: graf funkcije f na D je množica točk (x, f(x)), x ∈ D (`graf`); premi
 preslikave ravnine, trditve o grafih so enakosti množic. Asimptota x = p (`AsimX`): |f(x)| → ∞, ko x → p; asimptota y = q (`AsimY`):
 f(x) → q, ko x → ∞ in ko x → −∞. n-ti koren je `koren n` (za a < 0 je −(−a)^(1/n)); pri lihem n je edino število b z bⁿ = a
 (`koren_lih`). x⁻ⁿ je zpow; v Leanu je 0⁻ⁿ = 0 in 1/0 = 0, zato je definicijsko območje vedno zapisano kot pogoj x ≠ 0 (x ≠ p),
-zaloga vrednosti pa kot slika tega območja. Primer 6: enakost f(x) = 2(x − 1)⁻¹ − 1 velja v Leanu tudi pri x = 1, a le zaradi 2/0 = 0;
+zaloga vrednosti pa kot slika tega območja. Obrazci x⁻ⁿ = 1/xⁿ, c·x⁻¹ = c/x in podvojitev so zapisani brez pogoja; pri x = 0 veljajo le
+zaradi dogovora 0⁻¹ = 0, v lekciji x = 0 ni v D. Primer 6: enakost f(x) = 2(x − 1)⁻¹ − 1 velja v Leanu tudi pri x = 1, a le zaradi 2/0 = 0;
 v lekciji x = 1 ni v D_f. »Bolj sploščen graf«: za 0 < |x| < 1 in m < n je |xⁿ| < |xᵐ|, za |x| > 1 pa |xᵐ| < |xⁿ|. »≈ v« pomeni,
 da se število od v razlikuje za manj kot pol enote zadnjega mesta; enote (m, s, km/h, kg) so izpuščene.
 Ni v Leanu: risbe grafov, drsniki v simulacijah; opisi oblike (»spominja na parabolo«, »strm«, »položen«; dokazane so primerjave

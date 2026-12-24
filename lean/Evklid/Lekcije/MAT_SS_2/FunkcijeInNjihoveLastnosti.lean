@@ -761,16 +761,21 @@ funkcija 1/(50x + 100) tudi kot funkcija ni (x − 100)/50.
 trditev: MAT-SS-2/funkcije-in-njihove-lastnosti#ni-ulomek
 besedilo: »Oznaka $f^{-1}(x)$ ni $\dfrac{1}{f(x)}$. Pri babici je $\dfrac{1}{50x + 100}$ nesmiselna količina, prava inverzna pa je $\dfrac{x - 100}{50}$.« -/
 theorem ni_ulomek : (∀ g : ℝ → ℝ, (∀ x, g (babicaR x) = x) ↔ ∀ x, g x = (x - 100) / 50) ∧
-    ¬ (∀ x, 1 / (50 * babicaR x + 100) = x) ∧ (fun x : ℝ => 1 / (50 * x + 100)) ≠ fun x => (x - 100) / 50 := by
-  refine ⟨fun g => inverz_lin 50 100 (by norm_num) g, fun h => ?_, fun h => ?_⟩
+    ¬ (∀ x, 1 / (50 * babicaR x + 100) = x) ∧ (fun x : ℝ => 1 / (50 * x + 100)) ≠ (fun x => (x - 100) / 50) ∧
+    babicaR 10 = 600 ∧ 1 / babicaR 10 = 1 / 600 ∧ ((600 : ℝ) - 100) / 50 = 10 := by
+  refine ⟨fun g => inverz_lin 50 100 (by norm_num) g, fun h => ?_, fun h => ?_, by norm_num [babicaR], by norm_num [babicaR],
+    by norm_num⟩
   · have := h 10; norm_num [babicaR] at this
   · have := congrFun h 200; norm_num at this
 
-/-- Pogoste napake: (g ∘ f)(x) ni f(g(x)) in ni g(x) · f(x): za f(x) = 2x − 3, g(x) = x² + 1 pri x = 1 vrednosti 2, 1, −2.
+/-- Pogoste napake: (g ∘ f)(x) ni f(g(x)) in ni g(x) · f(x): za f(x) = 2x − 3, g(x) = x² + 1 so pri x = 1 vrednosti
+(g ∘ f)(1) = 2, f(g(1)) = 1, g(1) · f(1) = −2.
 trditev: MAT-SS-2/funkcije-in-njihove-lastnosti#ni-zamenjan
 besedilo: »$(g \circ f)(x)$ ni $f(g(x))$ in ni produkt $g(x) \cdot f(x)$.« -/
-theorem ni_zamenjan : ∃ f g : ℝ → ℝ, ∃ x, (g ∘ f) x ≠ f (g x) ∧ (g ∘ f) x ≠ g x * f x :=
-  ⟨fun x => 2 * x - 3, fun x => x ^ 2 + 1, 1, by norm_num [comp_apply], by norm_num [comp_apply]⟩
+theorem ni_zamenjan : ∃ f g : ℝ → ℝ, (∀ x, f x = 2 * x - 3) ∧ (∀ x, g x = x ^ 2 + 1) ∧
+    ((g ∘ f) 1 = 2 ∧ f (g 1) = 1 ∧ g 1 * f 1 = -2) ∧ (g ∘ f) 1 ≠ f (g 1) ∧ (g ∘ f) 1 ≠ g 1 * f 1 :=
+  ⟨fun x => 2 * x - 3, fun x => x ^ 2 + 1, fun _ => rfl, fun _ => rfl, by norm_num [comp_apply], by norm_num [comp_apply],
+    by norm_num [comp_apply]⟩
 
 /-- Pogoste napake: g(x) = x² + 2x ni soda in ni liha.
 trditev: MAT-SS-2/funkcije-in-njihove-lastnosti#nobena
@@ -1184,11 +1189,14 @@ theorem preveri2 : ((fun x : ℝ => x ^ 2) ∘ (fun x : ℝ => 2 * x - 1)) 3 = 2
     ((fun x : ℝ => 2 * x - 1) ∘ (fun x : ℝ => x ^ 2)) 3 = 17 ∧ ((3:ℝ) ^ 2) * (2 * 3 - 1) = 45 := by
   simp; norm_num
 
-/-- Preveri se, 3: 1/f(x) za f(x) = 3x + 6 pri x = 1 ne vrne 1 (dobimo 1/9) in ni inverzna funkcija.
+/-- Preveri se, 3: 1/f(x) za f(x) = 3x + 6 pri x = 1 ne vrne 1 (dobimo 1/9); edina funkcija, ki iz f(x) vrne x, je (x − 6)/3,
+1/(3x + 6) pa ni ta funkcija (pri x = 6 je 1/24, ne 0).
 trditev: MAT-SS-2/funkcije-in-njihove-lastnosti#preveri3-obratna
 besedilo: »Inverzna funkcija ni obratna vrednost. $\dfrac{1}{f(x)}$ ne vrne prvotnega $x$.« -/
-theorem preveri3_obratna : (1:ℝ) / (3 * 1 + 6) ≠ 1 ∧ ¬ ∀ x : ℝ, 1 / (3 * x + 6) = x :=
-  ⟨by norm_num, fun h => by have := h 1; norm_num at this⟩
+theorem preveri3_obratna : (1:ℝ) / (3 * 1 + 6) ≠ 1 ∧ (¬ ∀ x : ℝ, 1 / (3 * x + 6) = x) ∧
+    (∀ g : ℝ → ℝ, (∀ x, g (3 * x + 6) = x) ↔ ∀ x, g x = (x - 6) / 3) ∧ (fun x : ℝ => 1 / (3 * x + 6)) ≠ fun x => (x - 6) / 3 :=
+  ⟨by norm_num, fun h => by have := h 1; norm_num at this, inverz_lin 3 6 (by norm_num),
+    fun h => by have := congrFun h 6; norm_num at this⟩
 
 /-- Preveri se, 3: korak (2) je pravilen: y = 3x + 6 ⇔ y − 6 = 3x ⇔ x = (y − 6)/3.
 trditev: MAT-SS-2/funkcije-in-njihove-lastnosti#preveri3-korak2

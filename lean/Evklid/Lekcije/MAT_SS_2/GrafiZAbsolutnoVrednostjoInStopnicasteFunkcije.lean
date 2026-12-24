@@ -6,7 +6,7 @@ grafu stopnice, je pa v zaprtju grafa (stopnica seže do nje). Razdalja na premi
 so izpuščene. Odrezane decimalke so `odrez`.
 Ni v Leanu: risbe in simulacija; opisi risanja (daljice in poltrak grafa Naloge 3 b, prepogib in ogledalo, navpično ravnilo,
 »rešiš z vodoravno premico«); gola definicija stopničaste funkcije; cena moke (premo sorazmerje, brez podatkov); Ustno
-vprašanje 2 in Preveri se 1, 2 (opis pik; trditev je dokazana pri Razlagi 4, Pogostih napakah in napačni poti 10); Postopek (navodila);
+vprašanje 2; od Preveri se 1 in 2 je v Leanu le računska vsebina (`kviz1_skok`, `kviz2`, `kviz2_10`), ne opis pik; Postopek (navodila);
 vprašanja, ponujeni odgovori, točkovanje, tabela simbolov.
 Tarife »za vsako začeto uro / 10 minut« so zapisane s funkcijo navzgor zaokroženo ⌈·⌉ (`Int.ceil`), cenik
 paketov v Preveri se 2 pa po intervalih s slike. Celi del je Mathlibov `Int.floor` (⌊·⌋).
@@ -1320,12 +1320,17 @@ theorem vrecke : (∀ n : ℕ, (2.2:ℝ) ≤ n ↔ 3 ≤ n) ∧ (∀ n : ℕ, (2
   · have : (3:ℝ) ≤ n := by exact_mod_cast h
     linarith
 
-/-- Preveri se 1: če je (4, y) točka grafa (polna pika), je 4 ∈ D in f(4) = y.
+/-- Preveri se 1: skok pri x = 4: polna pika (4, y) je točka grafa, prazen krožec (4, z) na koncu stopnice S pa ne; zato je
+f(4) = y (in ne z) in nad x = 4 je natanko ena točka grafa.
 trditev: MAT-SS-2/grafi-z-absolutno-vrednostjo-in-stopnicaste-funkcije#kviz1-skok
 besedilo: »Skok ni luknja: polna pika pri $x = 4$ je točka grafa, zato je $f(4)$ določena.« -/
-theorem kviz1_skok (f : ℝ → ℝ) (D : Set ℝ) (y : ℝ) (h : ((4:ℝ), y) ∈ graf f D) : 4 ∈ D ∧ f 4 = y := ⟨h.1, h.2.symm⟩
-/-- Predpostavke trditve `kviz1_skok` se dajo izpolniti (celi del, y = 4). -/
-example := kviz1_skok (fun x => (⌊x⌋ : ℝ)) univ 4 ⟨mem_univ _, by norm_num⟩
+theorem kviz1_skok (f : ℝ → ℝ) (D S : Set ℝ) (y z : ℝ) (hyz : y ≠ z) (h : ((4:ℝ), y) ∈ graf f D) (_hk : Krozec f S (4, z)) :
+    f 4 = y ∧ f 4 ≠ z ∧ ∃! w, ((4:ℝ), w) ∈ graf f D :=
+  ⟨h.2.symm, fun e => hyz (h.2.trans e), y, h, fun _ hw => hw.2.trans h.2.symm⟩
+/-- Predpostavke trditve `kviz1_skok` se dajo izpolniti (celi del: stopnica [3, 4), y = 4, z = 3). -/
+example := kviz1_skok (fun x => (⌊x⌋ : ℝ)) univ (Ico 3 4) 4 3 (by norm_num) ⟨mem_univ _, by norm_num⟩ (krozec_desno (by norm_num)
+  (fun x hx => by have : ⌊x⌋ = 3 := Int.floor_eq_iff.2 ⟨by exact_mod_cast hx.1, by have := hx.2; push_cast; linarith⟩
+                  simp [this]))
 
 /-- Drugače: Iz vsakdanjega življenja: kilogramske vrečke moke ⌈2,2⌉ = 3 in ⌈2⌉ = 2; polni pladnji ⌊35/12⌋ = 2;
 termostat miruje, dokler je |T − 180| ≤ 5, torej natanko za 175 ≤ T ≤ 185.

@@ -969,7 +969,7 @@ theorem racun_masa : ((240 : ℝ) / 50) ^ 4 = 530.8416 ∧ (530.5 : ℝ) < 530.8
     (530.8416 : ℝ) < 531.5 := by norm_num
 
 /-- Za maturo, naloga 2 c): za M > 0 je 240·(10M)^(−1/4) / (240·M^(−1/4)) = 10^(−1/4) ≈ 0,56234,
-zmanjšanje 1 − 10^(−1/4) ≈ 0,43766, to je približno 43,8 %.
+zmanjšanje 1 − 10^(−1/4) ≈ 0,43766, to je približno 43,8 % (glej `racun_razmerje`).
 trditev: MAT-SS-2/potence-z-racionalnimi-eksponenti#matura2c
 besedilo: »Razmerje utripov pri masah $10M$ in $M$: $\dfrac{240 \cdot (10M)^{-\frac{1}{4}}}{240 \cdot M^{-\frac{1}{4}}} = 10^{-\frac{1}{4}} \approx 0{,}56234$.« -/
 theorem matura2c (M : ℝ) (hM : 0 < M) :

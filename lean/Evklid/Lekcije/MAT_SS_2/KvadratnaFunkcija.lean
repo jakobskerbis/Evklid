@@ -1474,12 +1474,13 @@ theorem preveri7 : (∀ x : ℝ, -(x - 1) ^ 2 - 4 ≤ -4) ∧ -((1 : ℝ) - 1) ^
   refine ⟨fun x => by nlinarith [sq_nonneg (x - 1)], by norm_num,
     fun x => by nlinarith [sq_nonneg (x - 1)]⟩
 
-/-- Preveri se 8: 1 je vrednost f(0) = c, ne a (a = 3).
+/-- Preveri se 8: 1 je vrednost f(0) = c, ne a (iz f(1) = 2 in f(−1) = 6 sledi a = 3).
 trditev: MAT-SS-2/kvadratna-funkcija#preveri8-c
 besedilo: »To je prosti člen $c = f(0)$.« -/
-theorem preveri8_c (a b c : ℝ) (h : a * 0 ^ 2 + b * 0 + c = 1) : c = 1 ∧ c = a * 0 ^ 2 + b * 0 + c := ⟨by linarith, by ring⟩
+theorem preveri8_c (a b c : ℝ) (h : a * 0 ^ 2 + b * 0 + c = 1) : c = 1 ∧ c = a * 0 ^ 2 + b * 0 + c ∧
+    (a * 1 ^ 2 + b * 1 + c = 2 → a * (-1) ^ 2 + b * (-1) + c = 6 → a = 3) := ⟨by linarith, by ring, fun _ _ => by linarith⟩
 /-- Predpostavka trditve `preveri8_c` se da izpolniti (3x² − 2x + 1). -/
-example := preveri8_c 3 (-2) 1 (by norm_num)
+example := (preveri8_c 3 (-2) 1 (by norm_num)).2.2 (by norm_num) (by norm_num)
 
 /-- Preveri se 8: parabola skozi (0, 1), (1, 2), (−1, 6): c = 1, a + b = 1, a − b = 5, 2a = 6, a = 3, b = −2 (enolično).
 trditev: MAT-SS-2/kvadratna-funkcija#preveri8

@@ -662,13 +662,16 @@ trditev: MAT-SS-2/kvadratna-enacba#primer1-vrednosti
 besedilo: »$x_1 = \dfrac{2 + 8}{2} = 5$ in $x_2 = \dfrac{2 - 8}{2} = -3$.« -/
 theorem primer1_vrednosti : ((2 + 8) / 2 = (5 : ℝ) ∧ (5 : ℝ) ^ 2 - 2 * 5 - 15 = 0) ∧
     (2 - 8) / 2 = (-3 : ℝ) ∧ (-3 : ℝ) ^ 2 - 2 * (-3) - 15 = 0 := by norm_num
-/-- Primer 1, koraki 1–3: D = (−2)² − 4·1·(−15) = 4 + 60 = 64 > 0, √D = 8, x₁ = (2 + 8)/2 = 5, x₂ = (2 − 8)/2 = −3.
+/-- Primer 1, koraki 1–3: D = (−2)² − 4·1·(−15) = 4 + 60 = 64 > 0, √D = 8, x₁ = (2 + 8)/2 = 5, x₂ = (2 − 8)/2 = −3;
+množica realnih rešitev enačbe x² − 2x − 15 = 0 je {5, −3}.
 trditev: MAT-SS-2/kvadratna-enacba#primer1-racun
 besedilo: »Diskriminanta: $D = (-2)^2 - 4 \cdot 1 \cdot (-15) = 4 + 60 = 64$. Ker je $D > 0$, sta rešitvi dve realni. 2. $\sqrt{D} = 8$, zato $x_{1,2} = \dfrac{2 \pm 8}{2}$. 3. $x_1 = \dfrac{2 + 8}{2} = 5$ in $x_2 = \dfrac{2 - 8}{2} = -3$.« -/
 theorem primer1_racun : ((-2 : ℝ) ^ 2 - 4 * 1 * (-15) = 4 + 60 ∧ (4 : ℝ) + 60 = 64 ∧ (0 : ℝ) < 64) ∧
-    √64 = 8 ∧ (2 + 8) / 2 = (5 : ℝ) ∧ (2 - 8) / 2 = (-3 : ℝ) := by
-  refine ⟨by norm_num, ?_, by norm_num, by norm_num⟩
-  rw [show (64 : ℝ) = 8 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    √64 = 8 ∧ (2 + 8) / 2 = (5 : ℝ) ∧ (2 - 8) / 2 = (-3 : ℝ) ∧ {x : ℝ | x ^ 2 - 2 * x - 15 = 0} = {5, -3} := by
+  refine ⟨by norm_num, ?_, by norm_num, by norm_num, Set.ext fun x => ?_⟩
+  · rw [show (64 : ℝ) = 8 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  · show x ^ 2 - 2 * x - 15 = 0 ↔ x = 5 ∨ x = -3
+    rw [enacba_iff (P := (x - 5) * (x - -3)) (by ring), dva_faktorja]
 /-- Primer 1, odgovor: x² − 2x − 15 = 0 ⇔ x = 5 ali x = −3.
 trditev: MAT-SS-2/kvadratna-enacba#primer1
 besedilo: »Odgovor: rešitvi enačbe sta $x_1 = 5$ in $x_2 = -3$.« -/
@@ -677,9 +680,9 @@ theorem primer1 (x : ℝ) : x ^ 2 - 2 * x - 15 = 0 ↔ x = 5 ∨ x = -3 := by rw
 trditev: MAT-SS-2/kvadratna-enacba#primer1-vieta
 besedilo: »Preverjanje: $x_1 + x_2 = 2 = -\dfrac{-2}{1}$ in $x_1 x_2 = -15 = \dfrac{-15}{1}$.« -/
 theorem primer1_vieta : ((5 : ℝ) + -3 = 2 ∧ (2 : ℝ) = -(-2) / 1) ∧ ((5 : ℝ) * -3 = -15 ∧ (-15 : ℝ) = -15 / 1) := by norm_num
-/-- Primer 2, koraka 1–2: D = 4² − 4·2·5 = 16 − 40 = −24 < 0; √(−D) = √24 = √(4·6) = 2√6.
+/-- Primer 2, koraka 1–2: D = 4² − 4·2·5 = 16 − 40 = −24 < 0; √(−D) = √24 = √(4·6) = 2√6 (vrsta rešitev je v `primer2_vrsta`).
 trditev: MAT-SS-2/kvadratna-enacba#primer2-d
-besedilo: »$D = 4^2 - 4 \cdot 2 \cdot 5 = 16 - 40 = -24 < 0$. Realnih rešitev ni, v $\mathbb{C}$ sta dve konjugirano kompleksni. 2. $\sqrt{-D} = \sqrt{24} = \sqrt{4 \cdot 6} = 2\sqrt{6}$.« -/
+besedilo: »$D = 4^2 - 4 \cdot 2 \cdot 5 = 16 - 40 = -24 < 0$« -/
 theorem primer2_D : ((4 : ℝ) ^ 2 - 4 * 2 * 5 = 16 - 40 ∧ (16 : ℝ) - 40 = -24 ∧ (-24 : ℝ) < 0) ∧ √24 = 2 * √6 := by
   refine ⟨by norm_num, ?_⟩
   calc √24 = √(4 * 6) := by norm_num
@@ -773,12 +776,14 @@ theorem primer3_casa : √(discrim (0.81 : ℝ) (-3.24) 2.43) = 1.62 ∧ 2 * (0.
   refine ⟨?_, by norm_num, fun t => ?_, by norm_num, by norm_num⟩
   · rw [show discrim (0.81 : ℝ) (-3.24) 2.43 = 1.62 ^ 2 by norm_num [discrim], Real.sqrt_sq (by norm_num)]
   · rw [enacba_iff (P := 0.81 * ((t - 1) * (t - 3))) (by ring), mul_eq_zero, dva_faktorja, or_iff_right (by norm_num), show ((3.24 - 1.62) / 1.62 : ℝ) = 1 by norm_num, show ((3.24 + 1.62) / 1.62 : ℝ) = 3 by norm_num]
-/-- Primer 3, koraki 2–3: D = 3,24² − 4·0,81·2,43 = 10,4976 − 7,8732 = 2,6244 > 0, √D = 1,62, 2a = 1,62, t = (3,24 ± 1,62)/1,62, tj. 3 s in 1 s.
+/-- Primer 3, koraki 2–3: D = 3,24² − 4·0,81·2,43 = 10,4976 − 7,8732 = 2,6244 > 0, √D = 1,62, 2a = 1,62, t = (3,24 ± 1,62)/1,62, tj. 3 s in 1 s;
+h(t) = 2,43 velja natanko pri t = 1 in t = 3 (dvakrat).
 trditev: MAT-SS-2/kvadratna-enacba#primer3-racun
 besedilo: »Diskriminanta: $D = 3{,}24^2 - 4 \cdot 0{,}81 \cdot 2{,}43 = 10{,}4976 - 7{,}8732 = 2{,}6244$. Ker je $D > 0$, je kamen na tej višini dvakrat. 3. $\sqrt{D} = 1{,}62$ in $2a = 1{,}62$, zato $t_{1,2} = \dfrac{3{,}24 \pm 1{,}62}{1{,}62}$: $t_1 = 1\,\text{s}$ in $t_2 = 3\,\text{s}$.« -/
 theorem primer3_racun : ((3.24 : ℝ) ^ 2 - 4 * 0.81 * 2.43 = 10.4976 - 7.8732 ∧ (10.4976 : ℝ) - 7.8732 = 2.6244 ∧ (0 : ℝ) < 2.6244) ∧ √2.6244 = 1.62 ∧
-    2 * (0.81 : ℝ) = 1.62 ∧ (3.24 + 1.62) / 1.62 = (3 : ℝ) ∧ (3.24 - 1.62) / 1.62 = (1 : ℝ) := by
-  refine ⟨by norm_num, ?_, by norm_num, by norm_num, by norm_num⟩
+    2 * (0.81 : ℝ) = 1.62 ∧ (3.24 + 1.62) / 1.62 = (3 : ℝ) ∧ (3.24 - 1.62) / 1.62 = (1 : ℝ) ∧
+    {t : ℝ | 3.24 * t - 0.81 * t ^ 2 = 2.43} = {1, 3} := by
+  refine ⟨by norm_num, ?_, by norm_num, by norm_num, by norm_num, primer3_D.2.2.2.2.1⟩
   rw [show (2.6244 : ℝ) = 1.62 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 /-- Primer 3, odgovor: 0,81t² − 3,24t + 2,43 = 0 ⇔ t = 1 ali t = 3.
 trditev: MAT-SS-2/kvadratna-enacba#primer3

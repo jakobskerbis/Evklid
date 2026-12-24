@@ -581,14 +581,16 @@ theorem decimalke_korenov (m : ℤ) (k : ℕ) : √(2:ℝ) ≠ m / 10 ^ k ∧ �
 /-- Ustno vprašanje 3 (koraki dokaza): iz p² = 2q² sledi, da je p sod; p = 2r da q² = 2r², torej je sod tudi q.
 trditev: MAT-SS-2/koreni#dokaz-koraki
 besedilo: »Potem je $p^2 = 2q^2$, torej je $p^2$ sodo, zato je sodo tudi $p$. Zapišemo $p = 2r$ in dobimo $4r^2 = 2q^2$, torej $q^2 = 2r^2$ in je sodo tudi $q$.« -/
-theorem dokaz_koraki (p q : ℤ) (h : p ^ 2 = 2 * q ^ 2) : Even p ∧ Even q := by
-  have hp : Even p := by
-    have : Even (p ^ 2) := ⟨q ^ 2, by rw [h]; ring⟩
-    exact (Int.even_pow.mp this).1
-  obtain ⟨r, hr⟩ := hp
-  have hq2 : q ^ 2 = 2 * r ^ 2 := by rw [hr] at h; linarith
-  exact ⟨⟨r, hr⟩, (Int.even_pow.mp ⟨r ^ 2, by rw [hq2]; ring⟩).1⟩
-example := have w : (0:ℤ) ^ 2 = 2 * 0 ^ 2 := (by norm_num); dokaz_koraki (h := w)
+theorem dokaz_koraki : (∀ p m : ℤ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p) ∧
+    (∀ p r q : ℤ, p = 2 * r → ((p ^ 2 = 2 * q ^ 2 ↔ 4 * r ^ 2 = 2 * q ^ 2) ∧ (4 * r ^ 2 = 2 * q ^ 2 ↔ q ^ 2 = 2 * r ^ 2))) ∧
+    ∀ p q : ℤ, p ^ 2 = 2 * q ^ 2 → Even p ∧ Even q := by
+  have s : ∀ p m : ℤ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p := fun p m h =>
+    have e : Even (p ^ 2) := ⟨m, by rw [h]; ring⟩
+    ⟨e, (Int.even_pow.mp e).1⟩
+  refine ⟨s, fun p r q h => ⟨by rw [h, show (2 * r) ^ 2 = 4 * r ^ 2 by ring], by omega⟩, fun p q h => ?_⟩
+  obtain ⟨r, hr⟩ := (s p _ h).2
+  exact ⟨(s p _ h).2, (s q (r ^ 2) (by rw [hr] at h; linarith)).2⟩
+example := And.intro (dokaz_koraki.1 4 8 (by norm_num)) (dokaz_koraki.2.1 6 3 5 (by norm_num))
 
 /-- Razlaga 7 (koren kot hipotenuza): kateti 1 in 1 dasta √2, 1 in 2 dasta √5, 2 in 3 dasta √13.
 trditev: MAT-SS-2/koreni#hipotenuze
@@ -852,7 +854,8 @@ besedilo: »Drugi ulomek: imenovalec je $3 - 2 = 1$, števec $\left(\sqrt{3} - \
 theorem primer4 : (√3 - √(2:ℝ)) / (√3 + √2) = 5 - 2 * √6 ∧
     (√3 + √(2:ℝ)) / (√3 - √2) - (√3 - √2) / (√3 + √2) = 4 * √6 ∧
     9.8985 < 5 + 2 * √(6:ℝ) ∧ 5 + 2 * √(6:ℝ) < 9.8995 ∧ 0.1005 < 5 - 2 * √(6:ℝ) ∧ 5 - 2 * √(6:ℝ) < 0.1015 ∧
-    (9.899:ℝ) - 0.101 = 9.798 ∧ 9.7975 < 4 * √(6:ℝ) ∧ 4 * √(6:ℝ) < 9.7985 ∧ (√3 - √(2:ℝ)) ^ 2 = 3 - 2 * √6 + 2 := by
+    (9.899:ℝ) - 0.101 = 9.798 ∧ 9.7975 < 4 * √(6:ℝ) ∧ 4 * √(6:ℝ) < 9.7985 ∧ (√3 - √(2:ℝ)) ^ 2 = 3 - 2 * √6 + 2 ∧
+    (√3 + √(2:ℝ)) * (√3 - √2) = 3 - 2 ∧ (3:ℝ) - 2 = 1 ∧ 3 - 2 * √(6:ℝ) + 2 = 5 - 2 * √6 ∧ (5 + 2 * √(6:ℝ)) - (5 - 2 * √6) = 4 * √6 := by
   have hp : √3 + √(2:ℝ) ≠ 0 := by positivity
   have h6 : √(3:ℝ) * √2 = √6 := by rw [← Real.sqrt_mul (by norm_num)]; norm_num
   have hk : (√3 + √(2:ℝ)) * (√3 - √2) = 3 - 2 := konjugirani (by norm_num) (by norm_num)
@@ -862,7 +865,7 @@ theorem primer4 : (√3 - √(2:ℝ)) / (√3 + √2) = 5 - 2 * √6 ∧
     · intro h; have := (Real.sqrt_inj (by norm_num) (by norm_num)).mp h; norm_num at this
   obtain ⟨a, b⟩ := s6
   refine ⟨h2, by rw [primer4_prvi.2.2.2, h2]; ring, by linarith, by linarith, by linarith, by linarith,
-    by norm_num, by linarith, by linarith, by linear_combination sq3 + sq2 - 2 * h6⟩
+    by norm_num, by linarith, by linarith, by linear_combination sq3 + sq2 - 2 * h6, hk, by norm_num, by ring, by ring⟩
 
 /-- Primer 5, korak 1: 13 = 4 + 9 = 2² + 3², zato je hipotenuza c ≥ 0 trikotnika s katetama 2 in 3 (c² = 2² + 3²) dolga √13.
 trditev: MAT-SS-2/koreni#primer5-hipotenuza
@@ -934,15 +937,22 @@ theorem primer6b_cetrti : 4.7285 < koren 4 500 ∧ koren 4 500 < 4.7295 ∧
     (by norm_num) (by norm_num) (by norm_num)
   exact ⟨a, b, by norm_num, by norm_num, by norm_num, by norm_num, by linarith, by linarith⟩
 
-/-- Primer 6 c): q⁵ = 1,3 ima edino realno rešitev q = ⁵√1,3 ≈ 1,0539 ≈ 1,054 (rast ≈ 5,4 %, ne 6 %:
+/-- Primer 6 c): vloga v z v(n + 1) = q·v(n) je po petih letih q⁵·v(0), to je 1,3·v(0) natanko pri q⁵ = 1,3; ta ima edino realno rešitev q = ⁵√1,3 ≈ 1,0539 ≈ 1,054 (rast ≈ 5,4 %, ne 6 %:
 1,06⁵ ≠ 1,3).
 trditev: MAT-SS-2/koreni#primer6c
 besedilo: »c) V petih letih se vloga pomnoži s $q^5$, zato velja enačba $q^5 = 1{,}3$ in $q = \sqrt[5]{1{,}3} \approx 1{,}0539$.« -/
 theorem primer6c (q : ℝ) : (q ^ 5 = 1.3 ↔ q = koren 5 1.3) ∧ 1.05385 < koren 5 1.3 ∧ koren 5 1.3 < 1.05395 ∧
-    1.0535 < koren 5 1.3 ∧ koren 5 1.3 < 1.0545 ∧ (1.06:ℝ) ^ 5 ≠ 1.3 ∧ (30:ℝ) / 5 = 6 := by
+    1.0535 < koren 5 1.3 ∧ koren 5 1.3 < 1.0545 ∧ (1.06:ℝ) ^ 5 ≠ 1.3 ∧ (30:ℝ) / 5 = 6 ∧
+    ∀ v : ℕ → ℝ, v 0 ≠ 0 → (∀ n, v (n + 1) = q * v n) → (v 5 = q ^ 5 * v 0 ∧ (v 5 = 1.3 * v 0 ↔ q ^ 5 = 1.3)) := by
   obtain ⟨a, b⟩ := koren_med (n := 5) (a := 1.3) (lo := 1.05385) (hi := 1.05395) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨koren_lih ⟨2, rfl⟩ _ _, a, b, by linarith, by linarith, by norm_num, by norm_num⟩
+  refine ⟨koren_lih ⟨2, rfl⟩ _ _, a, b, by linarith, by linarith, by norm_num, by norm_num, fun v h0 h => ?_⟩
+  have h5 : v 5 = q ^ 5 * v 0 := by rw [h 4, h 3, h 2, h 1, h 0]; ring
+  exact ⟨h5, by rw [h5]; exact mul_left_inj' h0⟩
+/-- Predpostavki se dasta izpolniti: vloga 1000 €, ki se vsako leto pomnoži s ⁵√1,3, je po petih letih 1,3-krat večja. -/
+example : 1000 * koren 5 1.3 ^ 5 = 1.3 * (1000 * koren 5 1.3 ^ 0) :=
+  (((primer6c (koren 5 1.3)).2.2.2.2.2.2.2 (fun n => 1000 * koren 5 1.3 ^ n) (by norm_num) (fun n => by ring)).2).2
+    (koren_pot (by norm_num) (by norm_num))
 
 /-- Primer 6, odgovor: ∛(−0,125) = −0,5, ∛(8/27) = 2/3, ∛(−20) ≈ −2,714, ∜500 ≈ 4,729; faktor q z q⁵ = 1,3 je ≈ 1,054, letna rast
 (q − 1) · 100 % ≈ 5,4 %; 30 : 5 = 6, a pri 6 % na leto bi bila rast v 5 letih drugačna (1,06⁵ ≠ 1,3).
@@ -1199,12 +1209,12 @@ iracionalen.
 trditev: MAT-SS-2/koreni#ustno3
 besedilo: »Denimo nasprotno, da je $\sqrt{2} = \frac{p}{q}$, kjer sta $p$ in $q$ tuji naravni števili. S kvadriranjem dobimo $p^2 = 2q^2$, zato je $p^2$ sodo število in je sodo tudi $p$, saj je kvadrat lihega števila lih. Zapišemo $p = 2r$ in dobimo $4r^2 = 2q^2$, torej $q^2 = 2r^2$, zato je sodo tudi $q$. Števili $p$ in $q$ sta tedaj obe sodi, kar nasprotuje predpostavki, da sta tuji, zato $\sqrt{2}$ ni racionalno število.« -/
 theorem ustno3 : (∀ p q : ℕ, 0 < q → (√2 = (p:ℝ) / q ↔ p ^ 2 = 2 * q ^ 2)) ∧ (∀ p : ℕ, Odd p → Odd (p ^ 2)) ∧
-    (∀ p q : ℕ, p ^ 2 = 2 * q ^ 2 → Even (p ^ 2) ∧ Even p) ∧
+    (∀ p m : ℕ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p) ∧
     (∀ r q : ℕ, ((2 * r) ^ 2 = 2 * q ^ 2 ↔ 4 * r ^ 2 = 2 * q ^ 2) ∧ (4 * r ^ 2 = 2 * q ^ 2 ↔ q ^ 2 = 2 * r ^ 2)) ∧
     (∀ p q : ℕ, Even p → Even q → ¬ Nat.Coprime p q) ∧ (∀ p q : ℕ, 0 < q → Nat.Coprime p q → √2 ≠ (p:ℝ) / q) ∧
     Irrational √(2:ℝ) := by
-  have s : ∀ p q : ℕ, p ^ 2 = 2 * q ^ 2 → Even (p ^ 2) ∧ Even p := fun p q h =>
-    have e : Even (p ^ 2) := ⟨q ^ 2, by omega⟩
+  have s : ∀ p m : ℕ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p := fun p m h =>
+    have e : Even (p ^ 2) := ⟨m, by omega⟩
     ⟨e, (Nat.even_pow.mp e).1⟩
   have t : ∀ p q : ℕ, Even p → Even q → ¬ Nat.Coprime p q := fun p q hp hq h => by
     have := Nat.dvd_gcd hp.two_dvd hq.two_dvd
@@ -1223,10 +1233,10 @@ theorem ustno3 : (∀ p q : ℕ, 0 < q → (√2 = (p:ℝ) / q ↔ p ^ 2 = 2 * q
   refine ⟨k, fun p hp => hp.pow, s, fun r q => ⟨by rw [show (2 * r) ^ 2 = 4 * r ^ 2 by ring], by omega⟩, t, fun p q hq hc h => ?_,
     irrational_sqrt_two⟩
   have h1 := (k p q hq).mp h
-  obtain ⟨r, hr⟩ := (s p q h1).2
+  obtain ⟨r, hr⟩ := (s p _ h1).2
   have h2 : q ^ 2 = 2 * r ^ 2 := by rw [hr] at h1; nlinarith
-  exact t p q (s p q h1).2 (s q r h2).2 hc
-example := And.intro ((ustno3.1) 7 5 (by norm_num)) (And.intro ((ustno3.2.1) 3 (by decide)) (And.intro ((ustno3.2.2.1) 0 0 (by norm_num))
+  exact t p q (s p _ h1).2 (s q _ h2).2 hc
+example := And.intro ((ustno3.1) 7 5 (by norm_num)) (And.intro ((ustno3.2.1) 3 (by decide)) (And.intro ((ustno3.2.2.1) 4 8 (by norm_num))
   (And.intro ((ustno3.2.2.2.2.1) 4 6 (by decide) (by decide)) ((ustno3.2.2.2.2.2.1) 7 5 (by norm_num) (by norm_num)))))
 
 /-! ## Drugače -/
@@ -1473,11 +1483,15 @@ theorem preveri7 : 3.1285 < koren 5 300 ∧ koren 5 300 < 3.1295 ∧ 3.125 < kor
   exact ⟨by linarith, by linarith, by linarith, by linarith, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, c, d⟩
 
-/-- RACUN in Primer 5, korak 4: 1² + 4² = 17, (−1/2)³ = −1/8, (2/3)³ = 8/27, √(4² − 3²) = √(16 − 9) = √7 ≈ 2,65.
+/-- RACUN in Primer 5, korak 4: 1² + 4² = 17, (−1/2)³ = −1/8, (2/3)³ = 8/27, √(4² − 3²) = √(16 − 9) = √7 ≈ 2,65; dolžina x ≥ 0
+odseka z 3² + x² = 4² (Pitagorov izrek) je natanko √7.
 trditev: MAT-SS-2/koreni#racun-ostalo
 besedilo: »Odsek pravokotnice do zareze meri $\sqrt{16 - 9} = \sqrt{7}\,\text{cm} \approx 2{,}65\,\text{cm}$.« -/
 theorem racun_ostalo : (1:ℝ) ^ 2 + 4 ^ 2 = 17 ∧ ((-1:ℝ) / 2) ^ 3 = -1 / 8 ∧ ((2:ℝ) / 3) ^ 3 = 8 / 27 ∧
-    √((4:ℝ) ^ 2 - 3 ^ 2) = √7 ∧ √((16:ℝ) - 9) = √7 ∧ 2.645 < √(7:ℝ) ∧ √(7:ℝ) < 2.655 :=
-  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by linarith [s7.1], by linarith [s7.2]⟩
+    √((4:ℝ) ^ 2 - 3 ^ 2) = √7 ∧ √((16:ℝ) - 9) = √7 ∧ 2.645 < √(7:ℝ) ∧ √(7:ℝ) < 2.655 ∧
+    ∀ x : ℝ, 0 ≤ x → ((3:ℝ) ^ 2 + x ^ 2 = 4 ^ 2 ↔ x = √7) :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by linarith [s7.1], by linarith [s7.2],
+    fun x hx => by rw [eq_comm (a := x), Real.sqrt_eq_iff_eq_sq (by norm_num) hx]; constructor <;> intro h <;> linarith⟩
+example := (racun_ostalo.2.2.2.2.2.2.2) (√7) (Real.sqrt_nonneg _)
 
 end Evklid.Lekcije.MAT_SS_2.Koreni

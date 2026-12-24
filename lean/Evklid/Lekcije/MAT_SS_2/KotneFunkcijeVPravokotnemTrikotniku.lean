@@ -687,10 +687,10 @@ theorem primer2_preverjanje {A B C : P} (h : Prav A B C) (h1 : dist A B = 8) :
   obtain ⟨-, -, -, -, -, -, -, -, -, -, p1, p2, p3, -⟩ := primer2
   exact ⟨p1, p2, p3, by norm_num, by rw [(zv h).pit, h1]⟩
 /-- Predpostavke trditev o trikotniku s c = 8 in α = 35° se dajo izpolniti. -/
-example : ∃ A B C : ℂ, |dist B C - 4.59| < 0.005 ∧ |dist A C - 6.55| < 0.005 ∧ ∠ C B A = 55 * π / 180 ∧
+example : ∃ A B C : ℂ, Prav A B C ∧ dist A B = 8 ∧ ∠ C A B = 35 * π / 180 ∧ |dist B C - 4.59| < 0.005 ∧ |dist A C - 6.55| < 0.005 ∧ ∠ C B A = 55 * π / 180 ∧
     |ploscina A B C - 15.04| < 0.005 ∧ dist B C ^ 2 + dist A C ^ 2 = 8 ^ 2 := by
   obtain ⟨A, B, C, h, h1, h2⟩ := prica_kot 8 (35 * π / 180) (by norm_num) (by positivity) (by linarith [pi_pos])
-  exact ⟨A, B, C, (primer2_a (h := h) (h1 := h1) (h2 := h2)).2.2.2.2.2, (primer2_b (h := h) (h1 := h1) (h2 := h2)).2.2.2.2,
+  exact ⟨A, B, C, h, h1, h2, (primer2_a (h := h) (h1 := h1) (h2 := h2)).2.2.2.2.2, (primer2_b (h := h) (h1 := h1) (h2 := h2)).2.2.2.2,
     (primer2_beta (h := h) (h2 := h2)).2.2, (primer2_s (h := h) (h1 := h1) (h2 := h2)).2.2.2.2, (primer2_preverjanje (h := h) (h1 := h1)).2.2.2.2⟩
 /-- Primer 3 (obrazec): tan α = nasprotna/priležna kateta, tan 45° = 1, tan 30° = √3/3 = 1/√3.
 trditev: MAT-SS-2/kotne-funkcije-v-pravokotnem-trikotniku#primer3-obrazec
@@ -939,14 +939,15 @@ theorem kviz1 :
   obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, -⟩ := posebne_vrednosti; obtain ⟨r1, r2, r3⟩ := koren3
   refine ⟨by rw [a7, a8, a9], by rw [a1, a2, a3], by rw [a4, a5, a6], fun h => by linarith, by
     rw [a7, a8]; linarith⟩
-/-- Preveri se 1, napačna pot (obrnjen tangens): tan 60° = sin 60°/cos 60° = √3, obrnjeni količnik cos 60°/sin 60° = √3/3 pa ni tan 60°.
+/-- Preveri se 1, napačna pot (obrnjen tangens): sin 60° = √3/2 in cos 60° = 1/2 sta prava, tan 60° = sin 60°/cos 60° = √3, obrnjeni količnik cos 60°/sin 60° = √3/3 pa ni tan 60°.
 trditev: MAT-SS-2/kotne-funkcije-v-pravokotnem-trikotniku#kviz1-tangens
 besedilo: »Sinus in kosinus sta prava, tangens pa je obrnjen. Velja $\tan 60^\circ = \dfrac{\sin 60^\circ}{\cos 60^\circ}$, ne obratno.« -/
 theorem kviz1_tangens :
+    sin (π / 3) = √3 / 2 ∧ cos (π / 3) = 1 / 2 ∧
     tan (π / 3) = sin (π / 3) / cos (π / 3) ∧ cos (π / 3) / sin (π / 3) = √3 / 3 ∧ tan (π / 3) ≠ cos (π / 3) / sin (π / 3) := by
   obtain ⟨r1, r2, r3⟩ := koren3
   have e : cos (π / 3) / sin (π / 3) = √3 / 3 := by rw [sin_pi_div_three, cos_pi_div_three]; field_simp; linarith
-  exact ⟨tan_eq_sin_div_cos _, e, by rw [e, tan_pi_div_three]; intro h; linarith⟩
+  exact ⟨sin_pi_div_three, cos_pi_div_three, tan_eq_sin_div_cos _, e, by rw [e, tan_pi_div_three]; intro h; linarith⟩
 /-- Preveri se 2: sin 30° = 0,5 < sin 40° < sin 45° ≈ 0,71, sin 40° ≈ 0,643 (sinus ostrega kota raste).
 trditev: MAT-SS-2/kotne-funkcije-v-pravokotnem-trikotniku#kviz2
 besedilo: »Sinus ostrega kota raste: $\sin 30^\circ = 0{,}5$ in $\sin 45^\circ \approx 0{,}71$, vmes je $\sin 40^\circ$. Računalo da $\sin 40^\circ \approx 0{,}643$.« -/
@@ -1020,9 +1021,9 @@ theorem kviz5_napaka {A B C : P} (h : Prav A B C) (h1 : dist A B = 5) (h2 : ∠ 
     |5 / sin (70 * π / 180) - 5.32| < 0.005 ∧ sin (70 * π / 180) = dist B C / 5 ∧ dist B C = 5 * sin (70 * π / 180) ∧
     dist B C < 5 ∧ 5 < 5 / sin (70 * π / 180) := by
   have e := deljenje h; rw [h1, h2] at e; exact ⟨kviz5.2.2.1, e.1, e.2.1, e.2.2.2.1, e.2.2.1⟩
-example : ∃ A B C : ℂ, dist A B = 5 ∧ dist B C = 5 * sin (70 * π / 180) := by
+example : ∃ A B C : ℂ, Prav A B C ∧ ∠ C A B = 70 * π / 180 ∧ dist A B = 5 ∧ dist B C = 5 * sin (70 * π / 180) := by
   obtain ⟨A, B, C, h, h1, h2⟩ := prica_kot 5 (70 * π / 180) (by norm_num) (by positivity) (by linarith [pi_pos])
-  exact ⟨A, B, C, h1, (kviz5_napaka (h := h) (h1 := h1) (h2 := h2)).2.2.1⟩
+  exact ⟨A, B, C, h, h2, h1, (kviz5_napaka (h := h) (h1 := h1) (h2 := h2)).2.2.1⟩
 /-- Preveri se 6: kateta 7 cm nasproti 30°: sin 30° = a/c = 1/2, zato c = 2a = 14 cm (napaka 7·sin 30° = 3,5).
 trditev: MAT-SS-2/kotne-funkcije-v-pravokotnem-trikotniku#kviz6
 besedilo: »$\sin 30^\circ = \dfrac{a}{c} = \dfrac{1}{2}$, zato je $c = 2a = 2 \cdot 7\,\text{cm} = 14\,\text{cm}$.« -/
@@ -1040,10 +1041,10 @@ theorem kviz6_napaka {A B C : P} (h : Prav A B C) (h1 : dist B C = 7) (h2 : ∠ 
   have c : dist A B = dist B C / sin (π / 6) := by rw [e, div_div_cancel₀ z.pa.ne']
   have c' : dist A B = 14 := by rw [c, h1, sin_pi_div_six]; norm_num
   exact ⟨by rw [sin_pi_div_six]; norm_num, e, c, c', z.ac, by rw [c']; norm_num⟩
-example : ∃ A B C : ℂ, dist B C = 7 ∧ dist A B = 14 := by
+example : ∃ A B C : ℂ, Prav A B C ∧ ∠ C A B = π / 6 ∧ dist B C = 7 ∧ dist A B = 14 := by
   obtain ⟨A, B, C, h, h1, h2⟩ := prica_kot 14 (π / 6) (by norm_num) (by positivity) (by linarith [pi_pos])
   have a : dist B C = 7 := by rw [(primer2_obrazec h).1, h1, h2, sin_pi_div_six]; norm_num
-  exact ⟨A, B, C, a, (kviz6_napaka (h := h) (h1 := a) (h2 := h2)).2.2.2.1⟩
+  exact ⟨A, B, C, h, h2, a, (kviz6_napaka (h := h) (h1 := a) (h2 := h2)).2.2.2.1⟩
 /-- Predpostavke trditve `kviz6` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (0:ℝ) < 14 := by norm_num
@@ -1070,9 +1071,9 @@ theorem na_sliki {A B C : P} (h : Prav A B C) (h1 : dist A B = 1) :
     sin (∠ C A B) = dist B C / 1 ∧ dist B C / 1 = dist B C ∧ cos (∠ C A B) = dist A C := by
   have z := zv h
   exact ⟨by rw [z.sA, h1], div_one _, by rw [z.cA, h1, div_one]⟩
-example : ∃ A B C : ℂ, cos (∠ C A B) = dist A C := by
+example : ∃ A B C : ℂ, Prav A B C ∧ dist A B = 1 ∧ cos (∠ C A B) = dist A C := by
   obtain ⟨A, B, C, h, h1, h2⟩ := prica_kot 1 (π / 6) (by norm_num) (by positivity) (by linarith [pi_pos])
-  exact ⟨A, B, C, (na_sliki (h := h) (h1 := h1)).2.2⟩
+  exact ⟨A, B, C, h, h1, (na_sliki (h := h) (h1 := h1)).2.2⟩
 /-- Korak za korakom (45°): pri katetah 1 in 1 je hipotenuza √(1 + 1) = √2.
 trditev: MAT-SS-2/kotne-funkcije-v-pravokotnem-trikotniku#diagonala
 besedilo: »hipotenuza po Pitagorovem izreku $\sqrt{1 + 1} = \sqrt{2}$.« -/

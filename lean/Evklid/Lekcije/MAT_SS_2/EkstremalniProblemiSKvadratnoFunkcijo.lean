@@ -3,7 +3,8 @@ vir: content/lessons/MAT-SS-2/ekstremalni-problemi-s-kvadratno-funkcijo.md
 sha256: e453b39952813b9186899852d2b4c530c9d5e48c01b1112238647498ae7aff6d
 Model: enote (m, dm, €, km, h) so izpuščene. Celica na krilu satelita in kolesarja so v ravnini ℂ (trikotnik 0, 8, 6i; križišče K = 0,
 vzhod = 1, sever = i, legi `kolA`, `kolB`); robovi kvadra so pari oglišč, prešteti v `vodoravni` in `navpicni`. »Maksimum« in
-»minimum« sta `IsMaxOn`, `IsMinOn`.
+»minimum« sta `IsMaxOn`, `IsMinOn`; da točka leži v množici, je očitno in ni posebej zapisano. Preveri se 4: pravokotnik s stranicama x, y na katetah 1,5 in 0,9 ima oglišče na hipotenuzi natanko
+tedaj, ko je preostali trikotnik podoben celemu, torej y/(1,5 − x) = 0,9/1,5 (podobnost je dokazana pri `primer2_podobnost`).
 Ni v Leanu: primerjalna tabela »Doslej/Zdaj« in opis »brez zveze bi ostali dve neznanki« (opisa metode); risbe, simulacija in
 drsnik (dokazane so vrednosti, simetrija in maksimum); postopek reševanja v korakih (Razlaga 6, Ponovitev, začetek Ustnega
 vprašanja 1) in nasveti (skica, »odgovor z enoto«); prevod besedila v podatke (anketa »20 ljudi na evro«, dolžina ograje) je
@@ -1227,21 +1228,29 @@ theorem preveri4 : (∀ x : ℝ, 0.9 * x * (1 - x / 1.5) ≤ 1.5 * 0.9 / 4) ∧ 
   refine ⟨(pravokotnik_v_trikotniku 1.5 0.9 (by norm_num) (by norm_num)).1, by norm_num, by norm_num,
     by norm_num, by norm_num, by rw [abs_lt]; norm_num, by norm_num, by norm_num⟩
 
-/-- Preveri se 4, napačna pot 0,68: ploščina trikotnika je 1,5·0,9/2 = 0,675 (zaokroženo navzgor 0,68), največji pravokotnik ima
-polovico te ploščine.
+/-- Preveri se 4, napačna pot 0,68: ploščina trikotnika je 1,5·0,9/2 = 0,675 (zaokroženo navzgor 0,68), največji pravokotnik
+(stranici x in y na katetah, y/(1,5 − x) = 0,9/1,5) ima polovico te ploščine, doseže jo pri x = 0,75, y = 0,45.
 trditev: MAT-SS-2/ekstremalni-problemi-s-kvadratno-funkcijo#preveri4-068
 besedilo: »To je ploščina celega trikotnika. Največji pravokotnik pokrije le njeno polovico.« -/
 theorem preveri4_068 : (1.5 : ℝ) * 0.9 / 2 = 0.675 ∧ |(0.675 : ℝ) - 0.68| ≤ 0.005 ∧
-    (∀ x : ℝ, 0.9 * x * (1 - x / 1.5) ≤ 0.675 / 2) ∧ 0.9 * 0.75 * (1 - 0.75 / 1.5) = (0.675 : ℝ) / 2 := by
-  refine ⟨by norm_num, by rw [abs_le]; norm_num, fun x => (preveri4.1 x).trans (by norm_num), by norm_num⟩
+    (∀ x y : ℝ, 0 < x → x < 1.5 → y / (1.5 - x) = 0.9 / 1.5 → x * y ≤ 0.675 / 2) ∧
+    (0.45 : ℝ) / (1.5 - 0.75) = 0.9 / 1.5 ∧ (0.75 : ℝ) * 0.45 = 0.675 / 2 := by
+  refine ⟨by norm_num, by rw [abs_le]; norm_num, fun x y _ hx h => ?_, by norm_num, by norm_num⟩
+  rw [div_eq_iff (by linarith)] at h; rw [h]; nlinarith [sq_nonneg (x - 0.75)]
+/-- Pogoji trditve `preveri4_068` se dajo izpolniti (x = 1, y = 0,3). -/
+example := preveri4_068.2.2.1 1 0.3 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Preveri se 4, napačna pot 1,35: zmnožek katet 1,5·0,9 = 1,35 je dvakratna ploščina trikotnika, največji pravokotnik ima
 ploščino 0,3375.
 trditev: MAT-SS-2/ekstremalni-problemi-s-kvadratno-funkcijo#preveri4-135
 besedilo: »To je zmnožek katet, dvakratna ploščina trikotnika.« -/
 theorem preveri4_135 : (1.5 : ℝ) * 0.9 = 1.35 ∧ (1.35 : ℝ) = 2 * (1.5 * 0.9 / 2) ∧
-    (∀ x : ℝ, 0.9 * x * (1 - x / 1.5) ≤ 0.3375) ∧ (0.3375 : ℝ) ≠ 1.35 :=
-  ⟨by norm_num, by norm_num, fun x => (preveri4.1 x).trans (by norm_num), by norm_num⟩
+    (∀ x y : ℝ, 0 < x → x < 1.5 → y / (1.5 - x) = 0.9 / 1.5 → x * y ≤ 0.3375) ∧
+    (0.45 : ℝ) / (1.5 - 0.75) = 0.9 / 1.5 ∧ (0.75 : ℝ) * 0.45 = 0.3375 ∧ (0.3375 : ℝ) ≠ 1.35 :=
+  ⟨by norm_num, by norm_num, fun x y h0 hx h => (preveri4_068.2.2.1 x y h0 hx h).trans (by norm_num), by norm_num, by norm_num,
+    by norm_num⟩
+/-- Pogoji trditve `preveri4_135` se dajo izpolniti (x = 1, y = 0,3). -/
+example := preveri4_135.2.2.1 1 0.3 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Preveri se 5: x² + (10 − x)² = 2x² − 20x + 100 = 2(x − 5)² + 50; najmanjša vrednost 50 pri x = 5, v
 x = 0 in x = 10 je 100.

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb.md
-sha256: b0c822721c423af43e500825dc95fc2831bb2329eb63e4270f6488bba9afc4fe
+sha256: 31159afed13794e0efc6b9544a006ac4378dbf72fe42c9d83d375bcdcd1748ff
 Model: graf funkcije je množica točk (x, y) z y = f(x), presečišča so presek grafov (`graf f ∩ graf g`); sekanta, tangenta in
 mimobežnica pomenijo, da ima presek natanko dve, natanko eno oziroma nobene točke (`Sekanta`, `Tangenta`, `Mimobeznica`; za
 parabolo in premico y = kx + n je to pravi pomen). Sistem neenačb je presek množic rešitev. »Odprta navzgor/navzdol« in teme sta
@@ -349,8 +349,8 @@ theorem bliznjica (x : ℝ) : (-0.1 * x ^ 2 + 2 * x = 0 ↔ x * (-0.1 * x + 2) =
 (20, 0) je na paraboli, a 10 m pod pobočjem.
 trditev: MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb#nicla-v-hribu
 besedilo: »Ničle parabole povedo, kje graf seka os $x$« -/
-theorem nicla_v_hribu : graf zoga ∩ graf (fun _ => 0) = {(0, 0), (20, 0)} :=
-  presek2 (A := -0.1) (by norm_num) (fun x => by unfold zoga; ring) rfl rfl
+theorem nicla_v_hribu : graf zoga ∩ graf (fun _ => 0) = {(0, 0), (20, 0)} ∧ pobocje 20 = 10 :=
+  ⟨presek2 (A := -0.1) (by norm_num) (fun x => by unfold zoga; ring) rfl rfl, by norm_num [pobocje]⟩
 
 /-- Razlaga 1: pobočje je pri x = 20 visoko 0,5·20 = 10, zato točka (20, 0) leži 10 m pod površjem.
 trditev: MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb#pobocje-20
@@ -531,8 +531,8 @@ theorem sistem_presek : {x : ℝ | x ^ 2 - 2 * x - 3 ≤ 0} ∩ {x : ℝ | -x ^ 
 
 /-! ## Rešeni primeri -/
 
-/-- Formula pri primeru 1 je `diskriminanta_preseka`; tu za konkretni podatke: (x, y) je na obeh grafih natanko tedaj, ko je
-x² − 4x + 5 = x + 1 in y = x + 1.
+/-- Formula pri primeru 1 je `diskriminanta_preseka`; tu za konkretne podatke: x je abscisa skupne točke natanko tedaj, ko je
+x² − 4x + 5 = x + 1.
 trditev: MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb#primer1-izenacimo
 besedilo: »Izenačimo desni strani, ker imata grafa v presečišču enak $y$: enačba $x^2 - 4x + 5 = x + 1$.« -/
 theorem primer1_izenacimo (x : ℝ) : (∃ y, (x, y) ∈ graf (fun x => x ^ 2 - 4 * x + 5) ∩ graf (fun x => x + 1)) ↔
@@ -699,7 +699,7 @@ theorem primer3_razlika (x : ℝ) : (0.5 * x + 6) - (0.5 * x + 5.625) = 6 - 5.62
 /-- Primer 3, korak 7: brez skupne točke pri n = 6; pri n = 5,625 je edina skupna točka (7,5; 9,375); pot žogice je povsod
 vsaj 0,375 m (37,5 cm) pod jeklenico in pri x = 7,5 natanko toliko.
 trditev: MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb#primer3-odgovor
-besedilo: »Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z rezervo $37{,}5\,\mathrm{cm}$.« -/
+besedilo: »Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z navpično rezervo $37{,}5\,\mathrm{cm}$.« -/
 theorem primer3_odgovor : graf zoga ∩ graf (fun x => 0.5 * x + 6) = ∅ ∧
     graf zoga ∩ graf (fun x => 0.5 * x + 5.625) = {(7.5, 9.375)} ∧ (∀ x, 0.375 ≤ (0.5 * x + 6) - zoga x) ∧
     (0.5 * 7.5 + 6) - zoga 7.5 = 0.375 ∧ (0.375 : ℝ) * 100 = 37.5 := by
@@ -732,7 +732,7 @@ theorem primer3b_n (n : ℝ) : (∀ x : ℝ, -0.1 * x ^ 2 + 2 * x = 0.5 * x + n 
 0,5·7,5 + 5,625 = 9,375, na paraboli −0,1·7,5² + 2·7,5 = 9,375; korak 6–7: 6 − 5,625 = 0,375, jeklenica
 y = 0,5x + 6 je povsod vsaj 0,375 m (37,5 cm) nad žogico.
 trditev: MAT-SS-2/presecisca-parabol-in-sistemi-kvadratnih-neenacb#primer3b
-besedilo: »Pri $D = 0$ je dvojna rešitev $x = -\dfrac{b}{2a} = \dfrac{15}{2} = 7{,}5$. Ordinata: $0{,}5 \cdot 7{,}5 + 5{,}625 = 9{,}375$. Na paraboli: $-0{,}1 \cdot 7{,}5^2 + 2 \cdot 7{,}5 = 9{,}375$, ustreza. 6. Razlaga: prava jeklenica je višje za $6 - 5{,}625 = 0{,}375\,\mathrm{m}$. 7. Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z rezervo $37{,}5\,\mathrm{cm}$.« -/
+besedilo: »Pri $D = 0$ je dvojna rešitev $x = -\dfrac{b}{2a} = \dfrac{15}{2} = 7{,}5$. Ordinata: $0{,}5 \cdot 7{,}5 + 5{,}625 = 9{,}375$. Na paraboli: $-0{,}1 \cdot 7{,}5^2 + 2 \cdot 7{,}5 = 9{,}375$, ustreza. 6. Razlaga: prava jeklenica je višje za $6 - 5{,}625 = 0{,}375\,\mathrm{m}$. 7. Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z navpično rezervo $37{,}5\,\mathrm{cm}$.« -/
 theorem primer3b (x : ℝ) : (-0.1 * x ^ 2 + 2 * x = 0.5 * x + 5.625 ↔ x = 7.5) ∧ (15 : ℝ) / 2 = 7.5 ∧
     (0.5 : ℝ) * 7.5 + 5.625 = 9.375 ∧ -0.1 * (7.5 : ℝ) ^ 2 + 2 * 7.5 = 9.375 ∧ (6 : ℝ) - 5.625 = 0.375 ∧
     0.375 ≤ (0.5 * x + 6) - (-0.1 * x ^ 2 + 2 * x) ∧ (0.375 : ℝ) * 100 = 37.5 := by

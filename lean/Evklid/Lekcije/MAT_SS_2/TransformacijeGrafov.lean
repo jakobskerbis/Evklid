@@ -791,15 +791,22 @@ theorem primer3_7 : (∀ t, s t = -2 * (t - 3) ^ 2 + 7.5) ∧ Vrh s (3, 7.5) ∧
   · intro h
     exact ⟨⟨by linarith [h.1], by linarith [h.2]⟩, by rw [primer3_2.1]; exact (primer3_meja t).2.2.2.2 h⟩
 
-/-- Primer 4, korak 1: pri p = −2, q = −3 je a(x − p)² + q = a(x + 2)² − 3; za a > 0 ima teme v (−2, −3).
+/-- Primer 4, korak 1: za a > 0 ima graf a(x − p)² + q teme v (−2, −3) natanko tedaj, ko je p = −2 in q = −3; takrat je predpis a(x + 2)² − 3.
 trditev: MAT-SS-2/transformacije-grafov#primer4-1
 besedilo: »Iz temena: $p = -2$, $q = -3$, zato $g(x) = a(x + 2)^2 - 3$.« -/
-theorem primer4_1 (a p q : ℝ) (hp : p = -2) (hq : q = -3) : (∀ x, a * (x - p) ^ 2 + q = a * (x + 2) ^ 2 - 3) ∧
-    (0 < a → Teme (fun x => a * (x + 2) ^ 2 - 3) (-2, -3)) := by
-  subst hp hq
-  exact ⟨fun x => by ring, (teme_kv a (-2) (-3) fun x => by ring).1⟩
-/-- Predpostavke trditve `primer4_1` se dajo izpolniti. -/
-example := (primer4_1 2 (-2) (-3) rfl rfl).2 (by norm_num)
+theorem primer4_1 (a p q : ℝ) (ha : 0 < a) : (Teme (fun x => a * (x - p) ^ 2 + q) (-2, -3) ↔ p = -2 ∧ q = -3) ∧
+    ∀ x : ℝ, a * (x - (-2)) ^ 2 + (-3) = a * (x + 2) ^ 2 - 3 := by
+  refine ⟨⟨fun h => ?_, ?_⟩, fun x => by ring⟩
+  · have h1 : -3 = a * (-2 - p) ^ 2 + q := h.1
+    have hp : p = -2 := by
+      by_contra hne
+      have h2 : -3 < a * (p - p) ^ 2 + q := h.2 p hne
+      have h3 : 0 ≤ a * (-2 - p) ^ 2 := by positivity
+      rw [sub_self] at h2; linarith
+    subst hp; exact ⟨rfl, by linarith⟩
+  · rintro ⟨rfl, rfl⟩; exact (teme_kv a (-2) (-3) fun _ => rfl).1 ha
+/-- Predpostavka trditve `primer4_1` se da izpolniti (a = 2; graf 2(x + 2)² − 3 ima res teme v (−2, −3)). -/
+example : Teme (fun x => 2 * (x - (-2)) ^ 2 + (-3)) (-2, -3) := ((primer4_1 2 (-2) (-3) (by norm_num)).1).2 ⟨rfl, rfl⟩
 
 /-- Primer 3 (blok RACUN): 132 mg/dL ≈ 7,3 mmol/L (132/18,016 se zaokroži na 7,3).
 trditev: MAT-SS-2/transformacije-grafov#primer3-pretvorba
