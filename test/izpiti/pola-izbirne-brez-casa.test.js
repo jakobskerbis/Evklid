@@ -22,8 +22,9 @@ const PAGE = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="
 import { openOurPaper, closeOurPaper } from "/our-paper.js";
 window.odpri = (paper, shranjeno) => {
   window.shranjeno = shranjeno;
-  openOurPaper(paper, { title: "Pola", rich: (s) => String(s), score: { get: () => window.shranjeno, set: (v) => (window.shranjeno = v) } });
+  openOurPaper(paper, { title: "Pola", rich: (s) => String(s), score: { get: () => window.shranjeno, set: (v) => (window.shranjeno = v) }, onChecked: (d) => window.oddano.push(d) });
 };
+window.oddano = [];
 window.zapri = closeOurPaper;
 window.ready = true;
 </script>`;
@@ -107,5 +108,44 @@ test("AUDIT-310: pri poli brez časa šteje le dovoljeno število izbirnih nalog
   await odpri(bio, { ...vse(bio, [b7]), _izb: { [partKey(b6, del)]: [napacen] }, _konec: true });
   assert.equal(await vsota(), tocke(b7));
   assert.deepEqual(await nestete(), ["Te izbirne naloge ne štejejo: B6."]);
+
+  // Šibke točke (ostanek AUDIT-310): na strežnik gredo samo deli nalog, ki štejejo.
+  const oddaja = () => page.evaluate(() => (window.zapri(), window.oddano.splice(0).flat()));
+  const kljuci = (tasks) => tasks.flatMap((tk) => tk.parts.map((p) => partKey(tk, p))).sort();
+  const oceni = async (tk, koliko = (p) => p.points) => {
+    for (const p of tk.parts) await page.click(`[data-op="${partKey(tk, p)}"] [data-sim-pt="${koliko(p)}"]`);
+  };
+  const aDel = pm.tasks.filter((tk) => tk.section === "A");
+  assert.ok(pm.tasks.every((tk) => tk.parts.every((p) => p.correct?.length !== 1)), "pola brez samodejno ocenjenih delov");
+  // B3 neocenjena ali izrecno ocenjena z 0: 70/70, oddani samo A, B1 in B2, vsi pravilni.
+  for (const nic of [false, true]) {
+    await oddaja();
+    await odpri(pm, {});
+    await page.click("[data-op-finish]");
+    for (const tk of [...aDel, b[0], b[1]]) await oceni(tk);
+    if (nic) await oceni(b[2], () => 0);
+    assert.equal(await vsota(), 70);
+    const deli = await oddaja();
+    assert.deepEqual(deli.map((d) => d.key).sort(), kljuci([...aDel, b[0], b[1]]));
+    assert.ok(deli.every((d) => d.ok && d.ocenjen));
+  }
+  // Kdor izbirnih nalog ne oceni, zanje nima napak; obvezne neocenjene ostanejo oddane kot prej.
+  await odpri(pm, {});
+  await page.click("[data-op-finish]");
+  await oceni(aDel[0]);
+  assert.deepEqual((await oddaja()).map((d) => d.key).sort(), kljuci(aDel));
+  // Ponovno odprta pola: učenec pobriše B1, zato zdaj šteje B3 (ocenjena že prej): gresta B2 in B3, B1 ne; del A ni ponovljen.
+  await odpri(pm, { ...vse(pm, b), _konec: true });
+  await oceni(b[0]);
+  assert.deepEqual((await oddaja()).map((d) => d.key).sort(), kljuci([b[1], b[2]]));
+  // Samo odprta pola brez ocenjevanja: nič.
+  await odpri(pm, { ...vse(pm, b), _konec: true });
+  assert.deepEqual(await oddaja(), []);
+  // Pola z dvema izpitnima polama in samodejno ocenjenimi deli: gre samo ročno ocenjena B7; neštete B6 (samodejno 0),
+  // neizbranih nalog A in izbirnih delov brez odgovora ni.
+  await odpri(bio, { _izb: { [partKey(b6, del)]: [napacen] } });
+  await page.click("[data-op-finish]");
+  await oceni(b7);
+  assert.deepEqual((await oddaja()).map((d) => d.key).sort(), kljuci([b7]));
   assert.deepEqual(napake, []);
 });

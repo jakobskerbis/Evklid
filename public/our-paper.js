@@ -243,9 +243,15 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
     showScore();
     el.querySelector("[data-op-close]")?.focus();
   };
+  // Šibke točke: samo deli nalog, ki štejejo; nešteta izbirna naloga ni napaka (AUDIT-310). Izbira štetih se ob poznejšem
+  // ocenjevanju lahko spremeni, zato gredo iz skupine, v kateri je učenec kaj ocenil, vsi deli zdaj štetih nalog
+  // (strežnik vsak del šteje enkrat); izbirni del brez odgovora ne šteje.
   const oddaj = () => {
-    const po = new Map(all.map((x) => [x.id, x.p]));
-    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(po.get(key), key), ...(got[key] !== undefined ? { ocenjen: true } : {}) })));
+    const { tasks } = stevilo();
+    const skupine = simPolas(paper).flatMap((s) => s.groups.map((g) => g.tasks));
+    const iste = new Set(skupine.filter((g) => g.some((tk) => tk.parts.some((p) => touched.has(label(tk, p))))).flat());
+    const deli = all.filter((x) => tasks.has(x.tk) && (touched.has(x.id) || (iste.has(x.tk) && (!samodejno(x.p) || izb[x.id]?.length))));
+    if (deli.length && onChecked) onChecked(deli.map(({ p, id: key }) => (samodejno(p) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(p, key), ...(got[key] !== undefined ? { ocenjen: true } : {}) })));
     touched.clear();
   };
   const find = (node) => {
