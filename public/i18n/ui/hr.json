@@ -1734,6 +1734,7 @@
   "cards.start": "Započni ponavljanje",
   "cards.practiceAll": "Svejedno vježbaj",
   "cards.practiceNote": "Vježba: ove kartice danas nisu na redu, pa se njihov raspored ne mijenja.",
+  "cards.alreadyGraded": "Ova je kartica u međuvremenu već ocijenjena, pa njezin raspored ostaje isti.",
   "cards.practiceTag": "vježba",
   "cards.sets": "Cjeline",
   "cards.setsHint": "Dodirni cjelinu da vježbaš samo njezine kartice.",

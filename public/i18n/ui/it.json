@@ -1728,6 +1728,7 @@
   "cards.start": "Inizia il ripasso",
   "cards.practiceAll": "Esercitati comunque",
   "cards.practiceNote": "Esercizio: oggi queste carte non sono in programma, quindi il loro calendario non cambia.",
+  "cards.alreadyGraded": "Questa carta è già stata valutata nel frattempo, quindi il suo calendario non cambia.",
   "cards.practiceTag": "esercizio",
   "cards.sets": "Argomenti",
   "cards.setsHint": "Tocca un argomento per esercitarti solo con le sue carte.",

@@ -1728,6 +1728,7 @@
   "cards.start": "Start reviewing",
   "cards.practiceAll": "Practise anyway",
   "cards.practiceNote": "Practice: these cards aren't due today, so their schedule doesn't change.",
+  "cards.alreadyGraded": "This card has already been graded in the meantime, so its schedule stays the same.",
   "cards.practiceTag": "practice",
   "cards.sets": "Sets",
   "cards.setsHint": "Tap a set to practise only its cards.",
