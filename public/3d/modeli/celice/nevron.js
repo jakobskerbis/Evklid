@@ -269,43 +269,62 @@ export function zgradi(THREE, ctx = {}) {
   const naMisici = (i, x, fi, h) => v3(x, MIS[i].y + Math.sin(fi) * (rMis(i, x) + h), MIS[i].z + Math.cos(fi) * (rMis(i, x) + h));
   const doMisice = (p) => Math.min(...MIS.map((m, i) => Math.max(Math.hypot(p.y - m.y, p.z - m.z) - rMis(i, p.x), Math.abs(p.x) - 0.52)));
 
+  // privzeti pogled (kamera pregledovalnika): v njem dendriti ne segajo pred mišico, njihovi konci pa ne pred druge veje
+  const KAMERE = [[v3(-0.94, 0.81, 3.37), v3()], [v3(-1.11, 1.05, 3.96), v3(0, 0.1, 0)]].map(([C, cilj]) => { const n = C.clone().sub(cilj), D = n.length(), u = v3(0, 1, 0).cross(n.normalize()).normalize(); return { C, n, D, u, w: n.clone().cross(u) }; }); // računalnik, telefon
+  const naZaslon = (p, { C, n, D, u, w } = KAMERE[0]) => { const q = p.clone().sub(C), k = -D / q.dot(n); return v3(q.dot(u) * k, q.dot(w) * k, 0); };
+  const obrisM = new Map(), OBR = 0.04; // zgornji rob mišice na zaslonu po stolpcih
+  MIS.forEach((m, i) => { for (let x = m.x0 - 0.05; x < m.x1 + 0.06; x += 0.01) for (let f = 0; f < 6.28; f += 0.2) { const q = naZaslon(naMisici(i, x, f, 0)), k = Math.floor(q.x / OBR); obrisM.set(k, Math.max(obrisM.get(k) ?? -9, q.y)); } });
+  const nadMisico = (p) => { const q = naZaslon(p), k = Math.floor(q.x / OBR); return q.y - Math.max(...[-2, -1, 0, 1, 2].map((d) => obrisM.get(k + d) ?? -9)); };
+
   // ---------- dendriti: 11 dreves; vsaka vejitev po Rallu, brez križanja z drugimi vejami, aksonom in mišico ----------
   // [kot v ravnini, smer z, polmer debla, dolžina, spredaj (samo cel nevron)]
-  const DREVESA = [[131, 0.02, 0.036, 0.8, 0], [84, -0.03, 0.035, 0.82, 0], [42, 0.03, 0.034, 1.1, 0], [178, 0, 0.037, 0.85, 0], [226, 0.02, 0.036, 1.05, 0], [272, -0.02, 0.033, 0.85, 0], [313, 0.02, 0.03, 0.75, 0],
+  const DREVESA = [[131, 0.02, 0.036, 0.8, 0], [84, -0.03, 0.035, 0.82, 0], [42, 0.03, 0.034, 1.05, 0], [178, 0, 0.037, 0.85, 0], [222, 0.02, 0.036, 0.85, 0], [270, -0.02, 0.033, 0.55, 0], [311, 0.02, 0.03, 0.55, 0],
     [205, -2.4, 0.032, 0.85, 0], [30, -0.9, 0.031, 0.85, 0], [100, 0.95, 0.03, 0.8, 1], [235, 1, 0.03, 0.8, 1]];
   const veje = [], RMIN = hi ? 0.0078 : 0.013, DOL = hi ? [0.2, 0.19, 0.17, 0.15] : [0.2, 0.22, 0.24], aksT = Array.from({ length: 70 }, (_, i) => aks.at(0.22 + (aks.L - 0.22) * i / 69).P);
   const vPrerezu = (x, y) => { const a = (x - S.x) / 0.305, b = (y - S.y) / 0.27, k = Math.hypot(a, b), l = Math.hypot(a / 0.305, b / 0.27); return l < 1e-6 ? -0.27 : k * (k - 1) / l; };
   const _d = v3(), _e = v3();
+  // krog okoli veje: hiter izločilni pogoj, preden merimo razdaljo do njenih odsekov
+  const obseg = (T, R) => { const c = T[0].clone().add(T[T.length - 1]).multiplyScalar(0.5); return { c, r: Math.max(...T.map((p, i) => p.distanceTo(c) + R[i])) }; };
+  const dalecOd = (o, p, d) => p.distanceToSquared(o.c) > (o.r + d) ** 2;
   function razdaljaVeje(w, p) { let m = 9; for (let i = 0; i < w.T.length - 1; i++) { const a = w.T[i], b = w.T[i + 1]; _d.subVectors(b, a); const t = omeji(_e.subVectors(p, a).dot(_d) / _d.lengthSq(), 0, 1); m = Math.min(m, _e.copy(a).addScaledVector(_d, t).distanceTo(p) - w.R[i] - (w.R[i + 1] - w.R[i]) * t); } return m; }
+  const doVeje2 = (w, q, c) => { const Q = w.Q[c]; let m = 9; for (let i = 1; i < Q.length; i++) { const a = Q[i - 1], b = Q[i]; _d.subVectors(b, a); const t = omeji(_e.subVectors(q, a).dot(_d) / (_d.lengthSq() || 1), 0, 1); m = Math.min(m, _e.copy(a).addScaledVector(_d, t).distanceTo(q) - w.R[i]); } return m; };
+  const prednik = (e, w) => { for (; w; w = w.stars) if (w === e) return true; return false; };
+  const KONEC_PROST = 0.022; // toliko je konec dendrita na zaslonu oddaljen od drugih vej
+  const prost = (e, w, c, n) => dalecOd(e.O2[c], w.Q[c][n], w.R[n] + KONEC_PROST) || doVeje2(e, w.Q[c][n], c) > w.R[n] + KONEC_PROST; // konec veje w je na zaslonu stran od veje e
+  const konciProsti = (w) => { const n = w.T.length - 1; return veje.every((e) => prednik(e, w.stars) || KAMERE.every((_, c) => prost(e, w, c, n) && prost(w, e, c, n))); };
+  const vrsta = [];
   function raste(p0, smer, r0, stopnja, drevo, dol, stars) {
-    const [kot, , , , spredaj] = DREVESA[drevo], L = DOL[stopnja] * dol * (0.85 + 0.3 * rnd()), n = 5, r1 = r0 * (stopnja ? 0.88 : 0.84);
-    for (let poskus = 0; poskus < 60; poskus++) {
-      const T = [p0.clone()], R = [r0], d = smer.clone().add(nakljucna(0.1 + poskus * 0.016)).normalize(), zavoj = nakljucna(stopnja ? 0.17 : 0.06); zavoj.z *= 0.6;
+    const [kot, , , , spredaj] = DREVESA[drevo], L = DOL[stopnja] * (stopnja ? dol : Math.max(dol, 0.9)) * (0.85 + 0.3 * rnd()), n = 5, r1 = r0 * (stopnja ? 0.88 : 0.84);
+    for (let poskus = 0; poskus < 140; poskus++) {
+      const T = [p0.clone()], R = [r0], d = smer.clone().add(nakljucna(0.1 + poskus * 0.008)).normalize(), zavoj = nakljucna(stopnja ? 0.17 : 0.06); zavoj.z *= 0.6;
       let dobra = true;
       for (let i = 1; i <= n && dobra; i++) {
         d.add(zavoj).addScaledVector(T[i - 1].clone().sub(S).normalize(), 0.07).normalize();
         const p = T[i - 1].clone().addScaledVector(d, L / n), r = r0 + (r1 - r0) * i / n;
         T.push(p); R.push(Math.max(RMIN, r));
         if (p.length() > 0.985 - r || Math.abs(p.z) > 0.62) dobra = false;
+        else if (nadMisico(p) < 0.06 + r) dobra = false;
         else if (!stopnja) continue;
         else if (drevo < 7 && Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - S.y, p.x - S.x) - kot * Math.PI / 180), Math.cos(Math.atan2(p.y - S.y, p.x - S.x) - kot * Math.PI / 180))) > 0.42) dobra = false; // vsako drevo v svojem krožnem izseku
         else if (doMisice(p) < 0.12 + r || aksT.some((a) => a.distanceTo(p) < RF + r + 0.018) || elips(p.x, p.y, p.z) < 0.05 + r) dobra = false;
         else if (!spredaj && stopnja && p.z > -r && vPrerezu(p.x, p.y) < 0.03) dobra = false;
-        else for (const w of veje) if (w !== stars && !(w.stars === stars && i < 3) && razdaljaVeje(w, p) < r + 0.014) { dobra = false; break; }
+        else for (const w of veje) if (w !== stars && !(w.stars === stars && i < 3) && !dalecOd(w.O, p, r + 0.014) && razdaljaVeje(w, p) < r + 0.014) { dobra = false; break; }
       }
       if (!dobra) continue;
-      const w = { T, R, k: stopnja ? r0 * 0.9 : 0.07, d: drevo, stopnja, stars, r0, r1, otroci: [] };
+      const w = { T, Q: KAMERE.map((c) => T.map((p) => naZaslon(p, c))), R, k: stopnja ? r0 * 0.9 : 0.07, d: drevo, stopnja, stars, r0, r1, otroci: [] };
+      w.O = obseg(T, R); w.O2 = w.Q.map((Q) => obseg(Q, R));
+      if (stopnja && !konciProsti(w)) continue;
       veje.push(w); stars?.otroci.push(w);
       if (stopnja < (hi ? 3 : 2)) {
         const os = d.clone().cross(nakljucna().addScaledVector(Z, 1.6)).normalize(), vz = d.clone().cross(os).normalize(), delez = 0.42 + 0.16 * rnd(), razpon = 0.42 + 0.22 * rnd();
         const konec = T[n].clone().addScaledVector(d, -r1 * 0.3);
-        for (const [sg, x] of [[1, delez], [-1, 1 - delez]]) raste(konec, d.clone().multiplyScalar(Math.cos(razpon)).addScaledVector(vz, sg * Math.sin(razpon)), r1 * Math.pow(x, 2 / 3), stopnja + 1, drevo, dol, w); // Rall: Σ d^1,5 se ohrani
+        for (const [sg, x] of [[1, delez], [-1, 1 - delez]]) vrsta.push([konec, d.clone().multiplyScalar(Math.cos(razpon)).addScaledVector(vz, sg * Math.sin(razpon)), r1 * Math.pow(x, 2 / 3), stopnja + 1, drevo, dol, w]); // Rall: Σ d^1,5 se ohrani
       }
-      return w;
+      return;
     }
-    return null;
   }
   DREVESA.forEach(([kot, z, r, dol], i) => { const a = kot * Math.PI / 180, d = v3(Math.cos(a), Math.sin(a), z).normalize(); raste(S.clone().add(v3(d.x * RS[0], d.y * RS[1], d.z * RS[2]).multiplyScalar(0.72)), d, r, 0, i, dol, null); });
+  while (vrsta.length) raste(...vrsta.shift()); // najprej vsa debla, nato vejitve po stopnjah
   const N_DEND = veje.length;
   // aksonski grič in začetni odsek: stožec, ki se zoži v 5,3 µm debel akson
   { const T = [], R = []; for (let i = 0; i <= 16; i++) { const s = 0.13 + (ZAC - 0.13) * i / 16; T.push(naOsi(s)); R.push(0.022 + 0.05 * Math.pow(1 - gladko(0.13, 0.34, s), 1.4)); } veje.push({ T, R, k: 0.06, d: -1 }); }
@@ -530,7 +549,7 @@ export function zgradi(THREE, ctx = {}) {
     pt.forEach(([c, r], k) => {
       const t = pt[Math.min(pt.length - 1, k + 1)][0].clone().sub(pt[Math.max(0, k - 1)][0]).normalize(), n = Z.clone().addScaledVector(t, -t.z).normalize(), b = t.clone().cross(n); f += 0.12;
       const p = naNivo(fNev, c.clone().addScaledVector(n, Math.cos(f) * (r + RP)).addScaledVector(b, st * Math.sin(f) * (r + RP)), RP * 0.72);
-      if (k === 0) { const z = p.clone().addScaledVector(d0, 0.05).add(v3(0, 0, 0.012)); if (z.length() < 1.02) T.push(z); }
+      if (k === 0) { const z = p.clone().addScaledVector(d0, 0.05).add(v3(0, 0, 0.012)); if (z.length() < 1.02 && nadMisico(z) > 0.04) T.push(z); }
       if (!T.konec && (spred || p.z < 0.004 || fRez(p.x, p.y) > RP + 0.004) && Math.abs(fNev(p.x, p.y, p.z) - RP * 0.72) < 0.003) T.push(p); else T.konec = true;
     });
     tujAkson(T, stTujih++ % 3 === 1, spred);

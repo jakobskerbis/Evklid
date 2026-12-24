@@ -229,6 +229,59 @@ test("3D nevron: neposredna povezava do kateregakoli dela odpre prikaz, v katere
   m.dispose();
 });
 
+// zaslon ob odprtju: kamera kot v pregledovalniku (računalnik in telefon), vid ≈ enote modela v ravnini cilja
+const KAMERE = [{ ime: "računalnik", C: [-0.94, 0.81, 3.37], T: [0, 0, 0] }, { ime: "telefon", C: [-1.11, 1.05, 3.96], T: [0, 0.1, 0] }];
+function zaslon(THREE, { C, T }) {
+  const c = new THREE.Vector3(...C), S = c.clone().sub(new THREE.Vector3(...T)), D = S.length(); S.normalize();
+  const U = new THREE.Vector3(0, 1, 0).cross(S).normalize(), W = S.clone().cross(U), q = new THREE.Vector3();
+  return (p) => { q.subVectors(p, c); const k = D / -q.dot(S); return [q.dot(U) * k, q.dot(W) * k]; };
+}
+
+test("3D nevron: ob odprtju noben dendrit ali tuj akson ne sega pred mišico ali njene končiče", { skip }, async () => {
+  for (const k of KAKOVOSTI) {
+    const { THREE, r } = await zgradi(k), KORAK = 0.02;
+    for (const kam of KAMERE) for (const prikaz of ["prerez", "cela"]) {
+      r.nadzor[0].ob(prikaz);
+      const na = zaslon(THREE, kam), kljuc = (x, y) => `${Math.floor(x / KORAK)},${Math.floor(y / KORAK)}`, zasedeno = new Set();
+      // mreža celic, ki jih pokrijejo trikotniki mišice in končičev (z robom ene celice)
+      for (const id of ["misicno-vlakno", "sinapticni-koncici"]) for (const m of del(r, id).meshes) {
+        if (m.isInstancedMesh) continue;
+        const p = m.geometry.attributes.position, I = m.geometry.index, n = I ? I.count : p.count, v = new THREE.Vector3(), t = (i) => na(v.fromBufferAttribute(p, I ? I.getX(i) : i));
+        for (let i = 0; i < n; i += 3) {
+          const [a, b, c] = [t(i), t(i + 1), t(i + 2)], N = Math.max(1, Math.ceil(Math.max(Math.hypot(a[0] - b[0], a[1] - b[1]), Math.hypot(a[0] - c[0], a[1] - c[1]), Math.hypot(b[0] - c[0], b[1] - c[1])) / KORAK * 1.5));
+          for (let e = 0; e <= N; e++) for (let f = 0; f <= N - e; f++) { const g = N - e - f; zasedeno.add(kljuc((a[0] * e + b[0] * f + c[0] * g) / N, (a[1] * e + b[1] * f + c[1] * g) / N)); }
+        }
+      }
+      assert.ok(zasedeno.size > 500);
+      for (const id of ["dendriti", "sinapse-drugih"]) for (const m of del(r, id).meshes) oglisca(THREE, m, (v) => {
+        const [x, y] = na(v);
+        for (const dx of [-KORAK, 0, KORAK]) for (const dy of [-KORAK, 0, KORAK]) assert.ok(!zasedeno.has(kljuc(x + dx, y + dy)), `${k} ${kam.ime} ${prikaz}: ${id} je pred mišico ali tik ob njej (${x.toFixed(2)}, ${y.toFixed(2)})`);
+      });
+    }
+    r.dispose();
+  }
+});
+
+test("3D nevron: konci dendritov so na zaslonu razmaknjeni od drugih vej (brez navideznih zank)", { skip }, async () => {
+  const dolzina = ([x, y], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - dx * t, y - ay - dy * t); };
+  for (const k of KAKOVOSTI) {
+    const { THREE, r, P } = await zgradi(k);
+    for (let d = 0; d < P.DREVESA.length; d++) assert.ok(P.veje.filter((w) => w.d === d).length >= 4, `${k}: drevo ${d} je skoraj brez vej`);
+    for (const kam of KAMERE) {
+      const na = zaslon(THREE, kam), Q = P.veje.map((w) => w.T.map(na));
+      P.veje.forEach((w, i) => {
+        if (w.otroci.length) return;
+        const predniki = new Set(); for (let u = w; u; u = u.stars) predniki.add(u);
+        P.veje.forEach((e, j) => {
+          if (predniki.has(e)) return;
+          for (let n = 1; n < Q[j].length; n++) { const reza = dolzina(Q[i].at(-1), Q[j][n - 1], Q[j][n]) - w.R.at(-1) - e.R[n]; assert.ok(reza > 0.02, `${k} ${kam.ime}: konec veje drevesa ${w.d} je ${reza.toFixed(3)} od veje drevesa ${e.d}`); }
+        });
+      });
+    }
+    r.dispose();
+  }
+});
+
 test("3D nevron: dispose sprosti vse geometrije, materiale in primerke", { skip }, async () => {
   const { r } = await zgradi();
   for (const p of POGLEDI) r.nadzor[0].ob(p);
