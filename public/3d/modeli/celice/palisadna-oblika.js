@@ -19,7 +19,7 @@ export function oblikaCelice(THREE, { x, z, y0, y1, R, f, dotiki }) {
   // Polmer na višini y v smeri φ: rahlo valovit steber, ki se ob sosedi splošči na ravnino stika.
   function polmer(c, s, y) {
     let r = R * (1 + 0.035 * Math.sin(y * 0.17 + f) + 0.02 * Math.sin(y * 0.33 + 2 * f + 2 * c) + 0.018 * (2 * c * c - 1) * Math.cos(y * 0.09 + f) + 0.03 * (y - ym) / (y1 - ym));
-    for (const [a, b, h] of D) { const k = c * a + s * b; if (k > 0.3) r = mehkiMin(r, h / k, 0.4); }
+    for (let i = 0; i < D.length; i++) { const a = D[i][0], b = D[i][1], h = D[i][2], k = c * a + s * b; if (k > 0.3) r = mehkiMin(r, h / k, 0.4); }
     return r;
   }
   function tocka(s, fi, out) {
@@ -93,6 +93,63 @@ export function ploskevMreze(THREE, M, globina, noter = false) {
   return g;
 }
 
+// Izboklina tonoplasta nad organelom: x = { d: delec, k: okvir na steni, P: središče }; vrne globino v točki p z normalo n.
+export function izboklina(x, px, py, pz, nx, ny, nz, g, TON, REZERVA) {
+  const d = x.d, k = x.k, P = x.P, kx = px - k.p.x, ky = py - k.p.y, kz = pz - k.p.z, m = d.A * 1.5 + 2.4;
+  if (kx * kx + ky * ky + kz * kz > m * m || nx * k.n.x + ny * k.n.y + nz * k.n.z < 0.2) return g;
+  // točka na normali v globini središča organela
+  const qx = px - nx * d.d - P.x, qy = py - ny * d.d - P.y, qz = pz - nz * d.d - P.z;
+  const rob = REZERVA * 1.3 + (d.C < 0.6 ? 0.2 : 0); // drobni organeli so ožji od korakov mreže
+  const u = (qx * k.t.x + qy * k.t.y + qz * k.t.z) / (d.A + rob), w = (qx * k.b.x + qy * k.b.y + qz * k.b.z) / (d.B + rob), q = Math.sqrt(u * u + w * w);
+  if (q > 1.25) return g;
+  return Math.max(g, q < 1 ? d.d + (d.C + REZERVA + (d.vrsta === "j" ? 0.25 : 0)) * Math.sqrt(1 - q * q) : TON + (d.d - TON) * (1 - gladko(1, 1.25, q)));
+}
+
+// Tonoplast, ki sledi premikajočim se organelom: mirujoče izbokline so izračunane enkrat, ob vsakem koraku se na novo
+// izračunajo le vrste mreže ob organelih, ki se premikajo (v istih poljih, brez novih predmetov). M = mreža celice.
+export function gibljivTonoplast(M, g, { TON, REZERVA, UM, ZC }) {
+  const { P, N, ns, nf } = M, w = nf + 1, n = P.length, p0 = new Float64Array(n * 3), n0 = new Float64Array(n * 3), mirno = new Float64Array(n), globine = new Float64Array(n);
+  const poz = g.attributes.position.array, nor = g.attributes.normal.array, prej = new Uint8Array(ns + 1).fill(1), zdaj = new Uint8Array(ns + 1), nova = new Uint8Array(ns + 1), nn = new Float64Array(n * 3);
+  P.forEach((p, k) => { p0.set([p.x, p.y, p.z], 3 * k); n0.set([N[k].x, N[k].y, N[k].z], 3 * k); });
+  let ds = Infinity; for (let i = 0; i < ns; i++) ds = Math.min(ds, P[i * w + (nf >> 1)].distanceTo(P[(i + 1) * w + (nf >> 1)]) * ns);
+  const stevec = { vrst: 0 }; // izračunane vrste, seštete po organelih (za preizkus)
+  const vrste = (x, G, oznaci) => { // izboklina x v vrstah, ki jih lahko doseže
+    const m = 1.25 * (x.d.A + REZERVA * 1.3 + 0.2) * 1.8 / ds, i0 = Math.max(0, Math.floor((x.d.s - m) * ns)), i1 = Math.min(ns, Math.ceil((x.d.s + m) * ns));
+    for (let i = i0; i <= i1; i++) { if (oznaci) { zdaj[i] = 1; stevec.vrst++; } for (let k = i * w, e = k + w; k < e; k++) G[k] = izboklina(x, p0[3 * k], p0[3 * k + 1], p0[3 * k + 2], n0[3 * k], n0[3 * k + 1], n0[3 * k + 2], G[k], TON, REZERVA); }
+  };
+  const vsota = (k, x, y, z) => { nn[3 * k] += x; nn[3 * k + 1] += y; nn[3 * k + 2] += z; };
+  const ploskev = (a, b, c) => { // (c − b) × (a − b), kot computeVertexNormals
+    const bx = poz[3 * b], by = poz[3 * b + 1], bz = poz[3 * b + 2], ux = poz[3 * c] - bx, uy = poz[3 * c + 1] - by, uz = poz[3 * c + 2] - bz, vx = poz[3 * a] - bx, vy = poz[3 * a + 1] - by, vz = poz[3 * a + 2] - bz;
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; vsota(a, x, y, z); vsota(b, x, y, z); vsota(c, x, y, z);
+  };
+  function osnova(I) { mirno.fill(TON); for (const x of I) vrste(x, mirno, false); prej.fill(1); }
+  function osvezi(I, kolikoI) {
+    zdaj.fill(0); globine.set(mirno); for (let i = 0; i < kolikoI; i++) vrste(I[i], globine, true);
+    for (let i = 0; i <= ns; i++) {
+      if (!zdaj[i] && !prej[i]) continue;
+      for (let k = i * w, e = k + w; k < e; k++) { const d = globine[k], q = 3 * k; poz[q] = (p0[q] - n0[q] * d) * UM; poz[q + 1] = (p0[q + 1] - n0[q + 1] * d) * UM; poz[q + 2] = (p0[q + 2] - n0[q + 2] * d + ZC) * UM; }
+    }
+    for (let i = 0; i <= ns; i++) nova[i] = zdaj[i] | prej[i] | (i ? zdaj[i - 1] | prej[i - 1] : 0) | (i < ns ? zdaj[i + 1] | prej[i + 1] : 0);
+    nn.fill(0);
+    for (let i = 0; i < ns; i++) {
+      if (!nova[i] && !nova[i + 1]) continue;
+      for (let j = 0; j < nf; j++) { const a = i * w + j, b = a + w; if (i > 0) ploskev(a, b, a + 1); if (i < ns - 1) ploskev(a + 1, b, b + 1); }
+    }
+    for (let i = 0; i <= ns; i++) {
+      if (!nova[i]) continue;
+      for (let j = 0; j <= nf; j++) {
+        const q = 3 * (i * w + j);
+        if (i === 0 || i === ns) { nor[q] = 0; nor[q + 1] = i ? 1 : -1; nor[q + 2] = 0; continue; } // pola
+        const x = nn[q], y = nn[q + 1], z = j === 0 || j === nf ? 0 : nn[q + 2], l = Math.sqrt(x * x + y * y + z * z) || 1; // rob leži v ravnini reza
+        nor[q] = x / l; nor[q + 1] = y / l; nor[q + 2] = z / l;
+      }
+    }
+    prej.set(zdaj);
+    g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; g.boundingSphere = g.boundingBox = null;
+  }
+  return { globine, osnova, osvezi, stevec };
+}
+
 // Geometrija iz zaporednih sklenjenih obročev točk (celice povrhnjice in gobastega tkiva).
 // celo: toliko obročev ob vsakem stisnjenem koncu je ravno čelo z eno normalo.
 export function obroci(THREE, O, noter = false, celo = 1) {
@@ -136,6 +193,7 @@ export function odmakni(THREE, celica, D, { krogov = 90, rezerva = 0.16 } = {}) 
   for (let r = 0; r < krogov; r++) {
     najvec = 0; F.forEach((x) => { x[0] = x[1] = 0; });
     for (let i = 0; i < D.length; i++) for (let j = i + 1; j < D.length; j++) {
+      if (D[i].miruje && D[j].miruje) continue;
       u.subVectors(c[j], c[i]); const l = u.length(); if (l > D[i].A + D[j].A + 0.6) continue;
       if (l < 1e-6) u.set(0, 1, 0); else u.divideScalar(l);
       const m = dosegV(D[i], O[i], u) + dosegV(D[j], O[j], u) + rezerva - l;

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { IMA_THREE, namestiPlatno } from "./3d-preveri-gradnik.js";
-import { CELO } from "../../public/3d/modeli/celice/palisadna-oblika.js";
+import { CELO, odmakni } from "../../public/3d/modeli/celice/palisadna-oblika.js";
 
 // Accuracy of the palisade mesophyll cell (public/3d/modeli/celice/palisadna.js): sizes in µm, organelles between membrane and
 // vacuole, chloroplast positions in strong and weak light, contacts between cells, air spaces, visible parts, dispose.
@@ -171,6 +171,82 @@ test("3D palisadna celica: tonoplast ob jedru nima ostre zareze, zadnja stena po
     for (let i = od; i < p.count; i++) { sirina.expandByPoint(new THREE.Vector3().fromBufferAttribute(p, i)); assert.ok(N(i).dot(N(od)) > 0.999, `${k}: guba na zadnji steni povrhnjice`); }
     assert.ok(obroc > 10 && sirina.max.x - sirina.min.x > 15 * P.UM, "zadnja stena povrhnjice ni najdena");
     assert.ok(zMax - zMin < 1e-6, `${k}: središče zadnje stene povrhnjice ni ena točka`);
+    r.dispose();
+  }
+});
+
+// Primerjava stanja vseh premičnih mrež (matrike primerkov, lege in normale oglišč).
+function posnetek(r) {
+  const out = [];
+  r.group.traverse((m) => { if (m.isMesh && m.userData.del !== "co2") out.push([m.userData.del, Float32Array.from(m.isInstancedMesh ? m.instanceMatrix.array : m.geometry.attributes.position.array), m.isInstancedMesh ? null : Float32Array.from(m.geometry.attributes.normal.array)]); });
+  return out;
+}
+function enako(A, B, opis) {
+  assert.equal(A.length, B.length);
+  A.forEach(([id, p, n], i) => { for (const [x, y] of [[p, B[i][1]], [n, B[i][2]]]) if (x) for (let k = 0; k < x.length; k++) if (Math.abs(x[k] - y[k]) > 2e-3) assert.fail(`${opis}: ${id} se razlikuje (${x[k]} : ${y[k]})`); });
+}
+
+test("3D palisadna celica: korak premika kloroplastov dela malo, brez novih predmetov in brez celotne gradnje", { skip }, async () => {
+  for (const k of OBE) {
+    namestiPlatno();
+    const THREE0 = await import("three"), mod = await import("../../public/3d/modeli/celice/palisadna.js"), st = { novih: 0, normal: 0 };
+    const THREE = { ...THREE0 }; // štejemo ustvarjanje predmetov; razred se obnaša enako
+    for (const ime of ["Vector3", "Matrix4", "Quaternion", "Sphere", "Box3", "BufferGeometry", "BufferAttribute"]) THREE[ime] = class extends THREE0[ime] { constructor(...a) { super(...a); st.novih++; } };
+    const cvn = THREE0.BufferGeometry.prototype.computeVertexNormals; THREE0.BufferGeometry.prototype.computeVertexNormals = function () { st.normal++; return cvn.call(this); };
+    try {
+      const r = mod.zgradi(THREE, { kakovost: k, gibanje: true }), P = r.group.userData.preizkus, svetloba = r.nadzor.find((n) => n.id === "svetloba"), D = P.delo;
+      assert.ok(st.novih > 1000, "števec novih predmetov ne deluje");
+      const zacetek = posnetek(r); let t = 0; r.korak(t, 0);
+      svetloba.ob("sibka"); assert.equal(P.delez, 0, "med predvajanjem premik ni postopen");
+      for (let i = 0; i < 178; i++) {
+        const prej = { ...st, leg: D.leg, vrst: D.vrst }; r.korak((t += 1 / 60), 1 / 60);
+        if (P.delez === 1) break;
+        assert.equal(st.novih, prej.novih, `${k}: korak ustvarja nove predmete`); assert.equal(st.normal, prej.normal, `${k}: korak računa vse normale`);
+        assert.ok(D.leg - prej.leg > 0 && D.leg - prej.leg < D.vseh / 3, `${k}: korak premakne ${D.leg - prej.leg} od ${D.vseh} primerkov`);
+        assert.ok(D.vrst - prej.vrst > 0 && D.vrst - prej.vrst < D.vrstVseh / 10, `${k}: korak izračuna ${D.vrst - prej.vrst} od ${D.vrstVseh} vrst tonoplasta (vrste × organeli)`);
+      }
+      assert.ok(P.delez > 0.9 && P.delez < 1);
+      const korakov = D.korakov; for (let i = 0; i < 12; i++) r.korak((t += 1 / 60), 1 / 60);
+      assert.equal(P.delez, 1); const po = D.korakov; assert.ok(po - korakov <= 5); r.korak((t += 1 / 60), 1 / 60); assert.equal(D.korakov, po, "po koncu premika se še računa");
+      // postopni premik se konča v istem stanju kot neposredna gradnja in se vrne v začetno
+      const nov = mod.zgradi(THREE, { kakovost: k, gibanje: false, zacetek: { svetloba: "sibka" } }); enako(posnetek(r), posnetek(nov), `${k}, šibka`); nov.dispose();
+      svetloba.ob("mocna"); for (let i = 0; i < 40; i++) r.korak((t += 0.1), 0.1); enako(posnetek(r), zacetek, `${k}, nazaj v močno`);
+      r.dispose();
+    } finally { THREE0.BufferGeometry.prototype.computeVertexNormals = cvn; }
+  }
+});
+
+test("3D palisadna celica: ob ustavljenem predvajanju ali brez gibanja preklop svetlobe takoj pokaže končno stanje", { skip }, async () => {
+  const prej = Object.getOwnPropertyDescriptor(globalThis, "performance"); let ura = 1000;
+  Object.defineProperty(globalThis, "performance", { value: { now: () => ura }, configurable: true, writable: true });
+  try {
+    for (const gibanje of [true, false]) {
+      const { r, P } = await zgradi("nizka", {}, gibanje), ob = (v) => r.nadzor.find((n) => n.id === "svetloba").ob(v);
+      ob("sibka"); assert.equal(P.delez, 1, "korak še ni bil klican");
+      r.korak(0, 0); ura += 16; ob("mocna"); assert.equal(P.delez, gibanje ? 1 : 0);
+      r.korak(0.1, 0.1); if (gibanje) assert.ok(P.delez < 1 && P.delez > 0.9);
+      ura += 2000; ob("mocna"); assert.equal(P.delez, 0, "ustavljeno sredi premika"); ob("sibka"); assert.equal(P.delez, 1, "ustavljeno predvajanje");
+      r.dispose();
+    }
+  } finally { Object.defineProperty(globalThis, "performance", prej); }
+});
+
+test("3D palisadna celica: med premikom kloroplasti ne prebodejo stene ali tonoplasta in se ne prekrivajo; leva celica v rezu nima izbokline brez organela", { skip }, async () => {
+  for (const k of OBE) {
+    const { THREE, r, P } = await zgradi(k, {}, true), l = new THREE.Vector3(); let t = 0;
+    P.ZL.forEach((z, i) => { if (P.levaGlobine[i] > P.NAZAJ + 0.3) assert.ok(P.stanje.some((d) => d.vrsta === "k" && d.ravnina && Math.abs(3 * Math.PI - d.fi - z.fi) < 0.01 && Math.abs(d.s - z.s) < 0.08), `${k}: izboklina brez kloroplasta v levi celici`); }); r.korak(0, 0); r.nadzor.find((n) => n.id === "svetloba").ob("sibka");
+    for (const cilj of [0.2, 0.4, 0.6, 0.8]) {
+      while (P.delez < cilj) r.korak((t += 0.05), 0.05);
+      for (const id of ["kloroplast", "mitohondrij", "peroksisom"]) for (const v of oglisca(THREE, P, del(r, id), k === "visoka" ? 23 : 3)) {
+        let naj = Infinity, g = 0, kk = 0;
+        for (let i = 0; i < P.MT.P.length; i++) { l.subVectors(v, P.MT.P[i]); const d = -l.dot(P.MT.N[i]); if (d < -1 || d > 7) continue; const s = l.lengthSq() - d * d; if (s < naj) { naj = s; g = d; kk = i; } }
+        assert.ok(g > P.MEM - 0.04, `${id} (${k}, ${cilj}) sega v steno: ${g.toFixed(2)} µm`);
+        if (v.z < -0.4) assert.ok(g < P.globine[kk] + 0.15, `${id} (${k}, ${cilj}) sega v vakuolo: ${g.toFixed(2)} > ${P.globine[kk].toFixed(2)} µm`);
+      }
+      // enaka mera dosega dveh elipsoidov kot pri razporejanju; merjeno je pred prvim odmikom
+      const { najvec } = odmakni(THREE, P.glavna, P.stanje.map((d) => ({ ...d, s0: 0, s1: 1, miruje: false })), { krogov: 1, rezerva: 0 });
+      assert.ok(najvec < 0.25, `${k}, ${cilj}: organela se prekrivata za ${najvec.toFixed(2)} µm`);
+    }
     r.dispose();
   }
 });

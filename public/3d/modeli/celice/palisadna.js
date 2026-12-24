@@ -7,7 +7,7 @@
 // (Crumpton-Taylor idr. 2012), okoli 16 % prostornine celice (BioNumbers 104369); vakuola blizu 80 % (Winter idr. 1994);
 // 40–60 gran na kloroplast s premerom 0,3–0,6 µm (Staehelin 2003); stena okoli 0,1–0,3 µm (tu 0,5 µm, da je vidna).
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
-import { TAU, S_KAPA, nakljucno, gladko, oblikaCelice, ploskevMreze, obroci, odmakni, prekrivanja, prerezanKloroplast, povrhnjicnaCelica, CELO } from "./palisadna-oblika.js";
+import { TAU, S_KAPA, nakljucno, gladko, oblikaCelice, ploskevMreze, obroci, odmakni, prekrivanja, prerezanKloroplast, povrhnjicnaCelica, izboklina, gibljivTonoplast, CELO } from "./palisadna-oblika.js";
 
 export const info = {
   id: "celica-palisadna",
@@ -60,6 +60,11 @@ export function zgradi(THREE, ctx = {}) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
     g.userData.osvezi = (A, Bz, k = 1, dz = 0) => { T.forEach((t, j) => A.forEach((a, i) => { const b = Bz[i], m = (j * n + i) * 3; pos[m] = (a.x + (b.x - a.x) * t) * k; pos[m + 1] = (a.y + (b.y - a.y) * t) * k; pos[m + 2] = (a.z + (b.z - a.z) * t + dz) * k; })); g.attributes.position.needsUpdate = true; g.boundingSphere = null; };
+    // isti premik po globinah a in b (µm pod steno) vzdolž zanke Z v ravnini z, brez novih predmetov
+    g.userData.globini = (Z, a, b, z) => {
+      for (let j = 0; j < T.length; j++) for (let i = 0; i < n; i++) { const k = Z[i], d = a[i] + (b[i] - a[i]) * T[j], m = (j * n + i) * 3; pos[m] = (k.p.x - k.n.x * d) * UM; pos[m + 1] = (k.p.y - k.n.y * d) * UM; pos[m + 2] = (z + ZC) * UM; }
+      g.attributes.position.needsUpdate = true; g.boundingSphere = g.boundingBox = null;
+    };
     g.userData.osvezi(A0, B0);
     return g;
   }
@@ -112,6 +117,8 @@ export function zgradi(THREE, ctx = {}) {
     mocna.push(...drobni);
     odmakni(THREE, glavna, mocna, { krogov: 90 });
     mocna = izloci(mocna);
+    // mitohondrij v rezu ne sme stati na poti kloroplastom, ki v šibki svetlobi zdrsnejo mimo (levo po eden, desno po dva na konec)
+    mocna = mocna.filter((d) => { if (d.vrsta !== "m" || !d.ravnina) return true; const R = mocna.filter((x) => x.vrsta === "k" && x.ravnina && x.fi === d.fi), nad = R.filter((x) => x.s < d.s).length; return Math.min(nad, R.length - nad) >= (d.fi === DESNO ? 2 : 1); });
   }
   // Šibka svetloba: del kloroplastov z bokov zdrsne na vrh in dno (periklinalni steni), kolikor jih je tam prostora.
   const sibka = mocna.map((d) => ({ ...d }));
@@ -123,8 +130,22 @@ export function zgradi(THREE, ctx = {}) {
     Z.forEach((i, k) => daj(i, 0.075, LEVO + (Math.PI * (k + 0.5)) / 4));
   }
   odmakni(THREE, glavna, sibka, { krogov: 120 });
-  const prehod = (t) => mocna.map((d, i) => ({ ...d, s: d.s + (sibka[i].s - d.s) * t, fi: d.fi + (sibka[i].fi - d.fi) * t }));
-  let stanje = prehod(0), cilj = 0, delez = 0, cela = false;
+  { // organeli, ki bi se le neznatno zamaknili, ostanejo na mestu: premikajo se samo tisti, ki se zares
+    const odmik = (d, i) => { const k = glavna.okvir(d.s, d.fi); return Math.hypot((d.s - mocna[i].s) * k.ds, (d.fi - mocna[i].fi) * k.df); };
+    sibka.forEach((d, i) => { if (odmik(d, i) < 0.25) Object.assign(d, { s: mocna[i].s, fi: mocna[i].fi, miruje: true }); });
+    odmakni(THREE, glavna, sibka, { krogov: 60 });
+  }
+  const stanje = mocna.map((d) => ({ ...d })), GIB = stanje.map((d, i) => Math.abs(d.s - sibka[i].s) + Math.abs(d.fi - sibka[i].fi) > 1e-9);
+  // Organel, ki stoji ob poti prerezanega kloroplasta (ta drsi le po ravnini reza), se mu med prehodom umakne in se vrne.
+  stanje.forEach((d, i) => { if (!GIB[i] && !d.ravnina) GIB[i] = stanje.some((x, j) => x.ravnina && sibka[j].s !== mocna[j].s && d.s > Math.min(mocna[j].s, sibka[j].s) && d.s < Math.max(mocna[j].s, sibka[j].s) && Math.abs(x.fi - d.fi) * glavna.okvir(d.s, d.fi).df < d.B + x.B); });
+  // Vmesne lege: med potjo okoli vogala se kloroplasti izognejo drug drugemu in mirujočim organelom.
+  const ODSEKOV = 8, POT = [mocna];
+  for (let q = 1; q < ODSEKOV; q++) { // vsak odsek nadaljuje iz prejšnjega (že razmaknjenega) proti končni legi
+    const p = POT[q - 1], t = 1 / (ODSEKOV - q + 1), D = p.map((d, i) => ({ ...d, s: d.s + (sibka[i].s - d.s) * t, fi: d.fi + (sibka[i].fi - d.fi) * t, s0: 0, s1: 1, miruje: !GIB[i] }));
+    odmakni(THREE, glavna, D, { krogov: 60 }); POT.push(D);
+  }
+  POT.push(sibka);
+  let cilj = 0, delez = 0, cela = false;
   // Lega delca na steni celice c; zrcali: sprednja polovica (−z), presukaj: razporeditev, zrcaljena levo–desno.
   function lega(c, d, { zrcali = false, presukaj = false } = {}) {
     let fi = presukaj ? 3 * Math.PI - d.fi : d.fi; if (zrcali) fi = -fi;
@@ -151,51 +172,61 @@ export function zgradi(THREE, ctx = {}) {
   // Globina tonoplasta: tik nad kloroplasti in drugimi organeli se izboči v vakuolo, med njimi je plast citoplazme tanka.
   const REZERVA = h(0.18, 0.44), izbocine = (D, c = glavna) => D.map((d) => { const k = c.okvir(d.s, d.fi); return { d, k, P: k.p.clone().addScaledVector(k.n, -d.d) }; });
   function globinaTon(p, n, I, g = TON) {
-    for (const { d, k, P } of I) {
-      const x = p.x - k.p.x, y = p.y - k.p.y, z = p.z - k.p.z;
-      if (x * x + y * y + z * z > (d.A * 1.5 + 2.4) ** 2 || n.dot(k.n) < 0.2) continue;
-      // točka na normali v globini središča organela
-      const qx = p.x - n.x * d.d - P.x, qy = p.y - n.y * d.d - P.y, qz = p.z - n.z * d.d - P.z;
-      const rob = REZERVA * 1.3 + (d.C < 0.6 ? 0.2 : 0); // drobni organeli so ožji od korakov mreže
-      const u = (qx * k.t.x + qy * k.t.y + qz * k.t.z) / (d.A + rob), w = (qx * k.b.x + qy * k.b.y + qz * k.b.z) / (d.B + rob), q = Math.sqrt(u * u + w * w);
-      if (q > 1.25) continue;
-      g = Math.max(g, q < 1 ? d.d + (d.C + REZERVA + (d.vrsta === "j" ? 0.25 : 0)) * Math.sqrt(1 - q * q) : TON + (d.d - TON) * (1 - gladko(1, 1.25, q)));
-    }
+    for (let i = 0; i < I.length; i++) g = izboklina(I[i], p.x, p.y, p.z, n.x, n.y, n.z, g, TON, REZERVA);
     return g;
   }
   // Ozka vrzel med jedrom in sosednjim organelom v rezu: citoplazma jo zapolni, tonoplast se čeznjo napne (brez ostre zareze).
-  function mostovi(D) {
-    const j = D.find((d) => d.vrsta === "j"), ds = glavna.okvir(SJ, LEVO).ds, out = [];
-    for (const sm of [-1, 1]) {
-      const s = D.filter((d) => d !== j && d.ravnina && d.fi === j.fi && (d.s - j.s) * sm > 0).sort((a, b) => (a.s - b.s) * sm)[0]; if (!s) continue;
-      const a = j.s * ds + sm * j.A, b = s.s * ds - sm * s.A, vrzel = (b - a) * sm, k = 1 - gladko(4, 7, vrzel); if (k <= 0) continue;
-      const vrh = s.d + s.C * 0.8;
-      out.push({ vrsta: "most", s: (a + b) / 2 / ds, fi: j.fi, A: Math.max(0, vrzel) / 2 + 1.3, B: 2.4, C: k * vrh * 0.45, d: TON + (vrh * 0.55 - TON) * k });
+  const noviOkvir = () => ({ p: v3(), t: v3(), b: v3(), n: v3() }), nova = (d) => ({ d, k: noviOkvir(), P: v3() });
+  const osveziIzb = (x, c = glavna) => { c.okvir(x.d.s, x.d.fi, x.k); x.P.copy(x.k.p).addScaledVector(x.k.n, -x.d.d); return x; };
+  const MOST = [-1, 1].map(() => nova({ vrsta: "most", s: 0, fi: LEVO, A: 1, B: 2.4, C: 0, d: 0 })), dsJ = glavna.okvir(SJ, LEVO).ds;
+  function mostova() { // vrne število potrebnih; prvi so v MOST
+    let n = 0;
+    for (let sm = -1; sm <= 1; sm += 2) {
+      let s = null; for (let i = 0; i < stanje.length; i++) { const d = stanje[i]; if (d.ravnina && d.fi === LEVO && d.vrsta !== "j" && (d.s - SJ) * sm > 0 && (!s || (d.s - s.s) * sm < 0)) s = d; }
+      if (!s) continue;
+      const a = SJ * dsJ + sm * JED.A, b = s.s * dsJ - sm * s.A, vrzel = (b - a) * sm, k = 1 - gladko(4, 7, vrzel); if (k <= 0) continue;
+      const vrh = s.d + s.C * 0.8, x = MOST[n++], m = x.d; m.s = (a + b) / 2 / dsJ; m.A = Math.max(0, vrzel) / 2 + 1.3; m.C = k * vrh * 0.45; m.d = TON + (vrh * 0.55 - TON) * k;
+      osveziIzb(x);
     }
-    return out;
+    return n;
   }
-  const citMat = mat("#54409e", { roughness: 0.6, clearcoat: 0.3 });
+  // Ozadje za kloroplasti gledamo skozi vakuolo, zato je turkizno kot v levi celici; vijolična citoplazma je vidna v rezu.
+  const citMat = matStalen(C(B.vakuola).multiplyScalar(0.55), { roughness: 0.55, clearcoat: 0.25, emissive: C(B.vakuola).multiplyScalar(0.05) });
   const citoplazma = mreza3(ploskevMreze(THREE, MG, () => MEM + 0.01, true), citMat);
   const MT = glavna.mreza(h(144, 60), h(64, 26), LEVO, DESNO);
-  const vakMat = mat(C(B.vakuola).multiplyScalar(0.55), { roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.1, sheen: 0, transparent: true, opacity: 0.2, depthWrite: false });
+  const vakMat = mat(C(B.vakuola).multiplyScalar(0.6), { roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.1, sheen: 0, transparent: true, opacity: 0.16, depthWrite: false });
   vakMat.userData.skozi = true; // tap skozi vakuolo doseže kloroplast za njo
   const gVak = ploskevMreze(THREE, MT, () => TON, true), vakuola = mreza3(gVak, vakMat); vakuola.renderOrder = 2; vakuola.userData.sij = 0; // brez uvodnega sija: prekril bi kloroplaste za vakuolo
   // v rezu: citoplazma je 0,3 µm pod robom stene in tonoplasta; na mestu jedra ima odprtino
   const jedroG = (k, sg, ton) => { if (k.fi !== LEVO) return 1; const u = Math.abs(k.s - SJ) / DSJ; return u < 1 ? JED.d + sg * JED.C * Math.sqrt(1 - u * u) : Math.min(ton - 0.1, JED.d - (JED.d - 1) * gladko(1, 1.4, u)); };
-  const tonRez = () => { const I = izbocine([...stanje.filter((d) => d.ravnina), ...mostovi(stanje)]); return ZG.map((k) => globinaTon(k.p, k.n, I)); };
-  let GT = tonRez();
-  const bCit = C("#6a55bd"), citPl = [[0, 0.45, bCit.clone().multiplyScalar(0.92)], [0.55, 1, bCit]], tonPl = [[0, 0.3, C("#1c93ac")], [0.45, 0.75, C("#8ff0ff")], [0.85, 1, C("#1c93ac")]], DTON = 0.2;
+  // Globine tonoplasta v zanki reza: mirujoči organeli enkrat (osnova), premikajoči se in mostova ob vsakem koraku.
+  const gibljive = [], vRavnini = []; // izbokline organelov, ki se premikajo: vse in le tiste v ravnini reza
+  stanje.forEach((d, i) => { if (GIB[i]) { const x = nova(d); gibljive.push(x); if (d.ravnina) vRavnini.push(x); } });
+  const zrcalne = gibljive.filter((x) => !x.d.ravnina).map((x) => ({ izvor: x.d, ...nova({ ...x.d }) })), AKT = []; // sprednja polovica ob rezu
+  const GT0 = Float64Array.from(ZG, ((I) => (k) => globinaTon(k.p, k.n, I))(izbocine(stanje.filter((d, i) => d.ravnina && !GIB[i])))), GT = new Float64Array(ZG.length), GT1 = new Float64Array(ZG.length), GJ = new Float64Array(ZG.length);
+  function osveziRez(m) {
+    for (let i = 0; i < ZG.length; i++) {
+      const { p, n } = ZG[i]; let g = globinaTon(p, n, vRavnini, GT0[i]);
+      for (let k = 0; k < m; k++) g = izboklina(MOST[k], p.x, p.y, p.z, n.x, n.y, n.z, g, TON, REZERVA);
+      GT[i] = g; GT1[i] = g + DTON; GJ[i] = jedroG(ZG[i], 1, g);
+    }
+  }
+  const DTON = 0.2;
+  for (const x of gibljive) osveziIzb(x);
+  osveziRez(mostova());
+  const bCit = C("#6a55bd"), citPl = [[0, 0.45, bCit.clone().multiplyScalar(0.92)], [0.55, 1, bCit]], tonPl = [[0, 0.3, C("#1c93ac")], [0.45, 0.75, C("#8ff0ff")], [0.85, 1, C("#1c93ac")]];
   const gCitA = trak(na(ZG, MEM, REZ_CIT), na(ZG, (k, i) => jedroG(k, -1, GT[i]), REZ_CIT), citPl), gCitB = trak(na(ZG, (k, i) => jedroG(k, 1, GT[i]), REZ_CIT), na(ZG, (k, i) => GT[i], REZ_CIT), citPl), gTon = trak(na(ZG, (k, i) => GT[i]), na(ZG, (k, i) => GT[i] + DTON), tonPl);
   const citRezA = mreza3(gCitA, matRez()), citRezB = mreza3(gCitB, citRezA.material), tonoplast = mreza3(gTon, matRez({ roughness: 0.25, clearcoat: 0.8 }));
-  let globine = []; // zadnje globine tonoplasta v ogliščih MT (za preizkus)
+  const tonop = gibljivTonoplast(MT, gVak, { TON, REZERVA, UM, ZC }), globine = tonop.globine, obRezu = (d) => !d.ravnina && Math.abs(Math.sin(d.fi)) < 0.6;
+  { const M = stanje.filter((_, i) => !GIB[i]); tonop.osnova(izbocine([...M, ...M.filter(obRezu).map((d) => ({ ...d, fi: -d.fi }))])); }
   function osveziTonoplast() {
-    const I = izbocine([...stanje, ...mostovi(stanje), ...stanje.filter((d) => !d.ravnina && Math.abs(Math.sin(d.fi)) < 0.6).map((d) => ({ ...d, fi: -d.fi }))]);
-    globine = MT.P.map((p, k) => globinaTon(p, MT.N[k], I));
-    gVak.userData.osvezi((k) => globine[k]);
-    const a = gVak.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i] *= UM; a[i + 1] *= UM; a[i + 2] = (a[i + 2] + ZC) * UM; }
-    GT = tonRez();
-    gCitB.userData.osvezi(na(ZG, (k, i) => jedroG(k, 1, GT[i]), REZ_CIT), na(ZG, (k, i) => GT[i], REZ_CIT), UM, ZC);
-    gTon.userData.osvezi(na(ZG, (k, i) => GT[i]), na(ZG, (k, i) => GT[i] + DTON), UM, ZC);
+    let n = 0; const m = mostova();
+    for (let i = 0; i < gibljive.length; i++) AKT[n++] = osveziIzb(gibljive[i]);
+    for (let i = 0; i < m; i++) AKT[n++] = MOST[i];
+    for (let i = 0; i < zrcalne.length; i++) { const x = zrcalne[i]; if (obRezu(x.izvor)) { x.d.s = x.izvor.s; x.d.fi = -x.izvor.fi; AKT[n++] = osveziIzb(x); } }
+    tonop.osvezi(AKT, n);
+    osveziRez(m);
+    gCitB.userData.globini(ZG, GJ, GT, REZ_CIT); gTon.userData.globini(ZG, GT, GT1, 0);
   }
   osveziTonoplast();
 
@@ -303,8 +334,12 @@ export function zgradi(THREE, ctx = {}) {
   const sosOzadje = mreza3(zdruzi(MC.map((m) => ploskevMreze(THREE, m, () => NAZAJ))), sosMat);
   const sosVak = mreza3(ploskevMreze(THREE, ML, () => NAZAJ, true), matStalen(C(B.vakuola).multiplyScalar(0.62), { roughness: 0.55, clearcoat: 0.25, emissive: C(B.vakuola).multiplyScalar(0.05) }));
   const sosRez = mreza3(zdruziBarvne([trak(na(ZL, 0), na(ZL, STENA), plStena(B.stena)), trak(na(ZL, STENA), na(ZL, MEM), plDvosloj(B.dvosloj))]), matRez());
-  const levoTon = () => { const I = izbocine(izbor((d) => d.ravnina).map((d) => ({ ...d, fi: 3 * Math.PI - d.fi })), leva); return ZL.map((k) => globinaTon(k.p, k.n, I, NAZAJ)); };
-  let GL = levoTon();
+  const vLevi = vRavnini.filter((x) => x.d.vrsta === "k").map((x) => ({ izvor: x.d, ...nova({ ...x.d }) })), GL0 = Float64Array.from(ZL, ((I) => (k) => globinaTon(k.p, k.n, I, NAZAJ))(izbocine(stanje.filter((d, i) => d.ravnina && d.vrsta === "k" && !GIB[i]).map((d) => ({ ...d, fi: 3 * Math.PI - d.fi })), leva))), GL = new Float64Array(ZL.length), GL1 = new Float64Array(ZL.length), GLM = new Float64Array(ZL.length).fill(MEM);
+  function levoTon() {
+    for (let i = 0; i < vLevi.length; i++) { const x = vLevi[i]; x.d.s = x.izvor.s; x.d.fi = 3 * Math.PI - x.izvor.fi; osveziIzb(x, leva); }
+    for (let i = 0; i < ZL.length; i++) { GL[i] = globinaTon(ZL[i].p, ZL[i].n, vLevi, GL0[i]); GL1[i] = GL[i] + DTON; }
+  }
+  levoTon();
   const gCitL = trak(na(ZL, MEM, REZ_CIT), na(ZL, (k, i) => GL[i], REZ_CIT), citPl), gTonL = trak(na(ZL, (k, i) => GL[i]), na(ZL, (k, i) => GL[i] + DTON), tonPl), sosCit = mreza3(gCitL, matRez()), sosTon = mreza3(gTonL, sosCit.material);
   const levaPokrov = mreza3(ploskevMreze(THREE, MLs, () => 0), sosStena.material), levaOzadje = mreza3(ploskevMreze(THREE, MLs, () => NAZAJ), sosMat);
   const PRESUK = { zrcali: false, presukaj: true };
@@ -379,32 +414,60 @@ export function zgradi(THREE, ctx = {}) {
   postaviZrak(0); co2.computeBoundingSphere();
 
   // ---------- svetloba: premik kloroplastov ----------
+  // Ustavljen pregledovalnik ne kliče koraka: tedaj (in ob izključenem gibanju) preklop takoj pokaže končno stanje.
+  let zadnjiKorak = -Infinity; const ura = () => globalThis.performance?.now() ?? Date.now(), tece = () => gib && ura() - zadnjiKorak < 400;
   const PREMIK = 3; // s; v resnici traja več deset minut
+  // Katera mreža kaže kateri organel v kateri celici. Vrstni red je enak kot v seznamih zgoraj; matrike mirujočih se ne spreminjajo.
+  const PREMIKI = [], VSI = stanje.map((_, i) => i), zadnjiD = VSI.filter((i) => !stanje[i].ravnina), rezD = VSI.filter((i) => stanje[i].ravnina), po = (v) => (i) => stanje[i].vrsta === v;
+  const vir = (im, sez) => { const L = []; sez.forEach(([i, c, rez, zrcali, presukaj], n) => { if (GIB[i]) L.push({ n, i, c, rez, zrcali, presukaj }); }); if (L.length) PREMIKI.push({ im, L }); };
+  {
+    const zk = zadnjiD.filter(po("k")), rk = rezD.filter(po("k")), vsi = VSI.filter(po("k")), pol = (v) => rk.filter((_, i) => i % 2 === v), G = (L, rez, zr, c = glavna, pr = false) => L.map((i) => [i, c, rez, zr, pr]);
+    vir(kloroplasti, G(zk, false, false)); vir(kloSpredaj, [...G(zk, false, true), ...G(rk, true, false)]); kloRez.forEach((r, v) => r.forEach((m) => vir(m, G(pol(v), true, false))));
+    vir(mitohondriji, G(zadnjiD.filter(po("m")), false, false)); vir(mitRez, G(rezD.filter(po("m")), true, false)); vir(peroksisomi, G(zadnjiD.filter(po("p")), false, false));
+    for (const [m, v] of [[mitSpredaj, "m"], [perSpredaj, "p"]]) vir(m, VSI.filter(po(v)).map((i) => (stanje[i].ravnina ? [i, glavna, true, false, false] : [i, glavna, false, true, false])));
+    vir(sosKlo, [...G(zk, false, false, leva, true), ...CELE.flatMap((c, q) => vsi.flatMap((i) => (stanje[i].ravnina ? [[i, c, false, false, q % 2 === 0]] : [[i, c, false, false, q % 2 === 0], [i, c, false, true, q % 2 === 0]])))]);
+    vir(levaKlo, [...G(zk, false, true, leva, true), ...G(rk, true, false, leva, true)]); sosKloRez.forEach((m, v) => vir(m, G(pol(v), true, false, leva, true)));
+  }
+  const OK = noviOkvir(), OBJEM = new THREE.Sphere(v3(), 3), delo = { korakov: 0, leg: 0, get vrst() { return tonop.stevec.vrst; }, vseh: 0, vrstVseh: (MT.ns + 1) * stanje.length };
+  delo.vseh = PREMIKI.reduce((a, x) => a + x.im.count, 0);
+  function postaviLego(im, x) { // matrika primerka neposredno v polje, enaka kot postavi(lega) oziroma postavi(legaReza)
+    const d = stanje[x.i], fi0 = x.presukaj ? 3 * Math.PI - d.fi : d.fi, k = x.c.okvir(d.s, x.zrcali ? -fi0 : fi0, OK), a = im.instanceMatrix.array, m = 16 * x.n, s = d.vel, X = k.t, Y = k.n;
+    const px = k.p.x - Y.x * d.d, py = k.p.y - Y.y * d.d, pz = x.rez ? x.c.z : k.p.z - Y.z * d.d;
+    let xx = X.x, xy = X.y, xz = X.z, yx = Y.x, yy = Y.y, yz = Y.z;
+    if (x.rez) { const l = Math.sqrt(yx * yx + yy * yy) || 1; yx /= l; yy /= l; yz = 0; xx = yy; xy = -yx; xz = 0; }
+    a[m] = xx * s; a[m + 1] = xy * s; a[m + 2] = xz * s; a[m + 4] = yx * s; a[m + 5] = yy * s; a[m + 6] = yz * s;
+    a[m + 8] = (xy * yz - xz * yy) * s; a[m + 9] = (xz * yx - xx * yz) * s; a[m + 10] = (xx * yy - xy * yx) * s;
+    a[m + 12] = px * UM; a[m + 13] = py * UM; a[m + 14] = (pz + ZC) * UM;
+  }
   function premakni(t) {
-    delez = t; stanje = prehod(t);
-    postavi(kloroplasti, zadajL()); postavi(kloSpredaj, spredajL()); kloRez.forEach((r, v) => { const L = vRezu(v); r.forEach((m) => postavi(m, L)); });
-    postavi(mitohondriji, vrste("m", false).map((d) => lega(glavna, d))); postavi(mitRez, vrste("m", true).map((d) => legaReza(glavna, d))); postavi(peroksisomi, vrste("p", false).map((d) => lega(glavna, d)));
-    postavi(mitSpredaj, spredajDrobno("m")); postavi(perSpredaj, spredajDrobno("p"));
-    postavi(sosKlo, sosL()); postavi(levaKlo, levaL()); sosKloRez.forEach((m, v) => postavi(m, izbor((d) => d.ravnina).filter((_, i) => i % 2 === v).map((d) => legaReza(leva, d, PRESUK))));
-    GL = levoTon(); gCitL.userData.osvezi(na(ZL, MEM, REZ_CIT), na(ZL, (k, i) => GL[i], REZ_CIT), UM, ZC); gTonL.userData.osvezi(na(ZL, (k, i) => GL[i]), na(ZL, (k, i) => GL[i] + DTON), UM, ZC);
-    osveziTonoplast(); osveziTocke();
+    delez = t; delo.korakov++;
+    const o0 = Math.min(ODSEKOV - 1, Math.floor(t * ODSEKOV)), u = t * ODSEKOV - o0;
+    for (let i = 0; i < stanje.length; i++) if (GIB[i]) { const d = stanje[i], a = POT[o0][i], b = POT[o0 + 1][i]; d.s = a.s + (b.s - a.s) * u; d.fi = a.fi + (b.fi - a.fi) * u; }
+    const konec = t === 0 || t === 1;
+    for (let q = 0; q < PREMIKI.length; q++) {
+      const { im, L } = PREMIKI[q]; delo.leg += L.length;
+      for (let i = 0; i < L.length; i++) postaviLego(im, L[i]);
+      im.instanceMatrix.needsUpdate = true; im.boundingBox = null; im.boundingSphere = konec ? null : OBJEM; // med premikom krogla okoli vsega modela, da je risar ne računa za vsako sličico
+    }
+    levoTon(); gCitL.userData.globini(ZL, GLM, GL, REZ_CIT); gTonL.userData.globini(ZL, GL, GL1, 0);
+    osveziTonoplast(); if (konec) osveziTocke();
   }
 
   // ---------- deli ----------
   const rezT = (s, fi, d) => { const k = legaReza(glavna, { s, fi, d }); return k.p; };
   del("stena", "Celična stena", "Tanka in prožna primarna stena iz celuloze; prepušča vodo, svetlobo in pline ter ohranja obliko stebra. Resnična debelina je le nekaj desetink mikrometra, tu je povečana.", B.stena, [stena, stenaPokrov, stenaRez], rezT(0.7, DESNO, 0.25));
   del("srednja-lamela", "Srednja lamela", "Plast iz pektina, ki zlepi steni sosednjih celic tam, kjer se dotikata; drugod je med celicama ozek prostor z zrakom.", "#d9a441", [lamela], (() => { const k = lamT.filter(jeStik); const m = k[k.length >> 1]; return v3((m[1] + m[2]) / 2, m[0], 0); })());
-  del("plazmodezme", "Plazmodezme", "Kanalčki skozi steni in srednjo lamelo, ki povezujejo citoplazmi sosednjih celic; po njih potujejo sladkorji in signali. V resnici so desetkrat ožji od mikrometra ali še več.", "#ff7ad9", [plazmodezme], plT[plT.length >> 1]);
+  del("plazmodezme", "Plazmodezme", "Kanalčki skozi steni in srednjo lamelo, ki povezujejo citoplazmi sosednjih celic; po njih potujejo sladkorji in signali. V resnici so široki le okoli 0,05 µm.", "#ff7ad9", [plazmodezme], plT[plT.length >> 1]);
   del("membrana", "Celična membrana", "Tanka meja žive snovi tik ob steni; nadzira, katere snovi vstopajo v celico in izstopajo iz nje. Debelina membrane je povečana.", B.dvosloj, [membrana], rezT(0.62, DESNO, 0.6));
   del("citoplazma", "Citoplazma", "Tanka plast žive snovi med steno in vakuolo. V njej ležijo kloroplasti in drugi organeli.", "#6a55bd", [citoplazma, citRezA, citRezB], rezT(0.04, DESNO, 1).setZ(REZ_CIT));
-  del("vakuola", "Vakuola", "Velik osrednji mehur s celičnim sokom, ki zavzema približno polovico do štiri petine celice in kloroplaste potisne ob steno; s pritiskom vode (turgorjem) drži celico napeto.", B.vakuola, [vakuola], v3());
+  del("vakuola", "Vakuola", "Velik osrednji mehur s celičnim sokom, ki zavzema večinoma okoli tri četrtine celice (v modelu manj, okoli polovico) in kloroplaste potisne ob steno; s pritiskom vode (turgorjem) drži celico napeto.", B.vakuola, [vakuola], v3());
   del("tonoplast", "Tonoplast", "Membrana, ki obdaja vakuolo in uravnava prehajanje snovi v celični sok; nad kloroplasti se izboči v vakuolo.", "#3fd2e6", [tonoplast], v3());
   del("jedro", "Jedro", "Hrani DNK z navodili za delovanje celice. Vakuola ga potisne ob steno.", B.jedro, [jZun, jNotri, jSpredaj], LJ.p.clone().setZ(-JED.B * KN));
   del("jedrna-ovojnica", "Jedrna ovojnica in pore", "Dvojna membrana okoli jedra; skozi pore (svetle prekinitve v prerezu) potujejo snovi med jedrom in citoplazmo.", B.ovojnica, [jRob, poreM], LJ.p.clone().addScaledVector(LJ.y, -JED.C * 0.95));
   del("jedrce", "Jedrce", "Gosto območje v jedru, kjer nastajajo deli ribosomov.", B.jedrce, [jedrce], LJ.p.clone().addScaledVector(LJ.x, 0.75).addScaledVector(LJ.y, 0.15).setZ(0.05));
   del("kromatin", "Kromatin", "Niti DNK, navite okoli beljakovin; v njih so zapisana navodila za vse beljakovine celice.", B.kromatin, [kromM], krK[0].getPoint(0.5).applyMatrix4(new THREE.Matrix4().makeBasis(LJ.x, LJ.y, LJ.z).setPosition(LJ.p)));
   del("kloroplast", "Kloroplast", "Lečast zelen organel s klorofilom, v katerem poteka fotosinteza. V celici jih je okoli 90, v eni plasti ob steni: tako CO₂ iz zraka med celicami do njih potuje le kratko pot.", B.kloroplast, [kloroplasti, kloSpredaj, ...kloRez.map((r) => r[0])], v3(), { ovoj: false });
-  del("grana", "Grana (kupčki tilakoid)", "Zloženi membranski mehurčki s klorofilom, ki lovijo svetlobo; sosednja grana povezujejo tilakoide strome. V enem kloroplastu je okoli 40 do 60 gran, tu so v prerezu vidna le nekatera.", B.tilakoid, kloRez.map((r) => r[1]), v3(), { ovoj: false });
+  del("grana", "Grana (kupčki tilakoid)", "Zloženi sploščeni membranski mešički s klorofilom, ki lovijo svetlobo; sosednja grana povezujejo tilakoide strome. V enem kloroplastu je okoli 40 do 60 gran, tu so v prerezu vidna le nekatera.", B.tilakoid, kloRez.map((r) => r[1]), v3(), { ovoj: false });
   del("skrob", "Škrobna zrna", "Kloroplast podnevi del nastalega sladkorja shrani kot škrob; ponoči ga celica razgradi in porabi ali pošlje v druge dele rastline.", "#f3ead2", kloRez.map((r) => r[2]), v3(), { ovoj: false });
   del("mitohondrij", "Mitohondrij", "Pri celičnem dihanju sprošča energijo iz sladkorja, ki ga izdelajo kloroplasti; dela podnevi in ponoči. V prerezu so vidne gube notranje membrane (kriste). Mitohondrijev je v pravi celici več kot v modelu.", B.mitohondrij, [mitohondriji, mitRez, mitSpredaj], v3(), { ovoj: false });
   del("peroksisom", "Peroksisom", "Mehurček z encimi ob kloroplastih in mitohondrijih; skupaj z njimi predela stranske snovi fotosinteze (fotorespiracija) in razgradi vodikov peroksid.", B.peroksisom, [peroksisomi, perSpredaj], v3(), { ovoj: false });
@@ -437,10 +500,10 @@ export function zgradi(THREE, ctx = {}) {
   prikazi("prerez");
   const nadzor = [
     { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Cela celica"]], vrednost: "prerez", ob: prikazi },
-    { tip: "izbira", id: "svetloba", oznaka: "Svetloba", moznosti: [["mocna", "Močna"], ["sibka", "Šibka"]], vrednost: "mocna", ob: (v) => { cilj = v === "sibka" ? 1 : 0; if (!gib) premakni(cilj); } },
+    { tip: "izbira", id: "svetloba", oznaka: "Svetloba", moznosti: [["mocna", "Močna"], ["sibka", "Šibka"]], vrednost: "mocna", ob: (v) => { cilj = v === "sibka" ? 1 : 0; if (!tece()) premakni(cilj); } },
     { tip: "izpis", id: "kje", oznaka: "Kloroplasti", vrednost: () => (cilj ? "Nekaj se jih pomakne na vrh in dno, da ujamejo več svetlobe. V ozki visoki celici je tam malo prostora, zato je premik majhen; v nižjih celicah senčnih listov je večji." : "Ob stranskih stenah, delno drug v senci drugega. Vrh in dno sta prosta, svetloba prodre globlje v list.") },
   ];
-  for (const n of nadzor) { const v = ctx.zacetek?.[n.id]; if (n.ob && n.moznosti.some(([k]) => k === v)) { n.vrednost = v; n.ob(v); if (n.id === "svetloba") premakni(cilj); } }
+  for (const n of nadzor) { const v = ctx.zacetek?.[n.id]; if (n.ob && n.moznosti.some(([k]) => k === v)) { n.vrednost = v; n.ob(v); } }
 
   // ---------- skupni videz ----------
   const zr = (f, k, ost = {}) => ({ tex: "zrna", rf: f / UM, k, ...ost }); // f = gostota reliefa na µm
@@ -455,12 +518,12 @@ export function zgradi(THREE, ctx = {}) {
   }
   nadzor.push(V.barveUcbenika(deli, { vakuola: "#4aa6d8", "sosednje-celice": "#35a83a", "gobasto-tkivo": "#4fb04a", er: "#4f95e8", povrhnjica: "#cfe0f2", kutikula: "#e8c65a", grana: "#1f7d2c", skrob: "#f2ecd6" }));
 
-  group.userData.preizkus = { UM, ZC, glavna, leva, desna, zadnji, GOB, gobR, MT, KLO, MIT, PER, JED, LJ, STENA, MEM, TON, YV, YD, EY0, EY1, lamT, plT, LPL, zrak, krK, rezi, vCelici, vGobi, get stanje() { return stanje; }, get globine() { return globine; }, get rezTon() { return ZG.map((k, i) => ({ s: k.s, fi: k.fi, g: GT[i] })); }, epVak };
+  group.userData.preizkus = { UM, ZC, glavna, leva, desna, zadnji, GOB, gobR, MT, KLO, MIT, PER, JED, LJ, STENA, MEM, TON, YV, YD, EY0, EY1, lamT, plT, LPL, zrak, krK, rezi, vCelici, vGobi, get stanje() { return stanje; }, get globine() { return globine; }, delo, get delez() { return delez; }, get levaGlobine() { return GL; }, ZL, NAZAJ, get rezTon() { return ZG.map((k, i) => ({ s: k.s, fi: k.fi, g: GT[i] })); }, epVak };
 
   return {
     group,
     oder: "celica",
-    okvir: ({ pokoncno } = {}) => ({ sredisce: [0, pokoncno ? 0.07 : 0, 0], polmer: pokoncno ? 0.86 : 0.95 }),
+    okvir: ({ pokoncno } = {}) => ({ sredisce: [0, pokoncno ? 0.126 : 0, 0], polmer: pokoncno ? 0.89 : 0.95 }), // na telefonu nižje, pod gumbi orodne vrstice
     pogled: [-0.42, 0.2, 0.89], // rahlo z leve in od zgoraj: v rez, cela desna soseda ne zakrije srednje celice
     // seznam kaže le dele, ki so v trenutnem prikazu vidni
     get deli() { return deli.filter((d) => d.meshes.some((m) => m.visible)); },
@@ -469,6 +532,7 @@ export function zgradi(THREE, ctx = {}) {
     izberi(id, hit) { return hit && id === "citoplazma" && hit.object === citoplazma ? "vakuola" : id; },
     korak(t, dt) {
       if (!gib || !Number.isFinite(t)) return false;
+      zadnjiKorak = ura();
       if (delez !== cilj) { const d = Math.min(0.1, Math.max(0, dt || 0)) / PREMIK; premakni(cilj > delez ? Math.min(cilj, delez + d) : Math.max(cilj, delez - d)); }
       postaviZrak(t);
     },
