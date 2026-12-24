@@ -173,3 +173,29 @@ test("3D čašasta celica: predvajanje premika izločanje, drsnik ga ustavi, pri
   r.dispose();
   const m = (await zgradi("nizka")).r; assert.equal(m.korak(1, 0.1), false); assert.equal(nadzor(m, "izlocanje").vrednost, a); m.dispose();
 });
+
+test("3D čašasta celica: ves cikel predvajanja je seznam delov stalen, izločanje pa ima viden del in točko na njem", { skip }, async () => {
+  for (const k of KAK) for (const prikaz of ["prerez", "kosara", "cela"]) {
+    const { THREE, r, P } = await zgradi(k, { gibanje: true }), d = nadzor(r, "izlocanje"), t = new THREE.Vector3(), q = new THREE.Vector3(), T = new THREE.Triangle(), o3 = [q.clone(), q.clone(), q.clone()];
+    nadzor(r, "prikaz").ob(prikaz); d.ob(0); nadzor(r, "predvajaj").ob(true);
+    const seznam = () => r.deli.map((x) => x.id).join(), prvi = seznam(), vidna = new Set();
+    assert.equal(prvi.includes("eksocitoza"), prikaz !== "kosara");
+    for (let i = 0; i < 150; i++) { // 0,1 s na korak, cikel traja okoli 11 s
+      r.korak(i * 0.1, 0.1); vidna.add(d.vrednost);
+      const kje = `${k}, ${prikaz}, ${d.vrednost} %`, s = P.stanje();
+      assert.equal(seznam(), prvi, `${kje}: seznam delov se spremeni`);
+      if (s.zlito && s.naslednje > 0.02) assert.ok(s.yz + P.R0 < Math.min(...s.obris.map((p) => p[1])) - P.TM, `${kje}: naslednje zrnce sega v membrano`);
+      const e = r.deli.find((x) => x.id === "eksocitoza");
+      if (!e) continue;
+      P.svet.worldToLocal(t.set(...e.tocka)); let naj = Infinity;
+      for (const x of e.meshes) if (x.visible) x.traverse((m) => {
+        if (!m.isMesh || !m.visible || m.material.opacity < 0.3) return; // komaj vidna mreža ne šteje
+        m.updateMatrix(); const M = x === m ? m.matrix : (x.updateMatrix(), x.matrix.clone().multiply(m.matrix)), p = m.geometry.attributes.position, ix = m.geometry.index;
+        for (let j = 0; j < ix.count; j += 3) { o3.forEach((v, n) => v.fromBufferAttribute(p, ix.getX(j + n)).applyMatrix4(M)); naj = Math.min(naj, T.set(...o3).closestPointToPoint(t, q).distanceTo(t)); }
+      });
+      assert.ok(naj < 0.12, `${kje}: točka je ${naj.toFixed(2)} µm od dobro vidnega dela izločanja`);
+    }
+    assert.ok([[0, 5], [45, 55], [96, 100]].every(([a, b]) => [...vidna].some((x) => x >= a && x <= b)), "predvajanje ne obišče vsega cikla");
+    r.dispose();
+  }
+});

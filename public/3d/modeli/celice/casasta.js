@@ -424,6 +424,11 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- celica čez ravnino prereza (prikaz »Cela celica«) ----------
   const celaM = [zrcali(mem), zrcali(apZun)], celaOblak = zrcali(oblak);
   celaOblak.renderOrder = 3;
+  // prikaz cele celice: zrnca pod membrano ni videti, izda ga izboklina na vrhu; pred zlitjem in ko pride naslednje zrnce
+  const IZB = 0.16, izboklina = dodaj(mreza(hi ? 40 : 14, hi ? 10 : 4, (i, j) => {
+    const f = (i / (hi ? 40 : 14)) * 2 * Math.PI, d = R0 * 1.25 * (1 - j / (hi ? 10 : 4));
+    return V(d * Math.cos(f), yVrh(d) - 0.02 + (IZB + 0.02) * Math.cos(d / (R0 * 1.25) * Math.PI / 2) ** 2, d * Math.sin(f));
+  }, { zaprt: true, smer: () => V(0, 1, 0), barva: (p) => barva(0xf0a0aa).lerp(barva(0x7fc0ff), 0.75 * gladko(yVrh(0), yVrh(0) + IZB, p.y)) }), matBarv({ roughness: 0.45 }));
 
   // ---------- deli ----------
   const del = (id, ime, opis, b, meshes, tocka, o = {}) => { meshes = meshes.filter(Boolean); meshes.forEach((m) => m.traverse((x) => { x.userData.del = id; })); deli.push({ id, ime, opis, barva: b, meshes, tocka, ...o }); };
@@ -431,7 +436,7 @@ export function zgradi(THREE, ctx = {}) {
   const sred = naj((k) => Math.hypot(k.a.p.x - 0.4, k.a.p.y - 15.5, k.a.p.z) + (k.rez ? 0 : 9)).a.p, ml = naj((k) => (mlado(k.a) ? -k.a.p.z + Math.abs(k.a.p.x) : 99)).a;
   del("zrnca-sluzi", "Zrnca sluzi", "Mešički, polni strnjenega mucina (premer okoli 1 µm). V teki so tako tesno zloženi, da se med seboj sploščijo; pri prerezanih se vidi vsebina.", BC.sluz, [zrnca, zrncaRez], L(sred.x, sred.y, 0));
   del("nezrela-zrnca", "Nezrela zrnca sluzi", "Na notranji strani Golgijevega aparata nastajajo nova zrnca; mucin se v njih šele zgošča, nato se pomaknejo v teko.", "#cfe8ff", [nezrela, nezrelaRez], L(ml.p.x, ml.p.y, ml.rez ? 0 : ml.p.z + ml.r * 0.9));
-  del("eksocitoza", "Izločanje zrnca (eksocitoza)", "Membrana zrnca se zlije s celično membrano, mucin pa steče iz celice. Ob močnem dražljaju se zlije veliko zrnc hkrati in teka se skoraj izprazni.", "#7fc0ff", [zrE, oblak, oblakRez, celaOblak], L(0, yVrh(0) - 0.6, 0));
+  del("eksocitoza", "Izločanje zrnca (eksocitoza)", "Membrana zrnca se zlije s celično membrano, mucin pa steče iz celice. Nato pride na vrsto naslednje zrnce; ob močnem dražljaju se jih zlije veliko hkrati.", "#7fc0ff", [zrE, oblak, oblakRez, celaOblak, izboklina], L(0, yVrh(0) - 0.6, 0));
   del("sluz", "Izločena sluz", "Mucin vpije vodo in nabrekne 100- do 1000-krat v spolzko mrežo. V tankem črevesu je plast debela 100–500 µm in ni prilepljena; tu so le spodnji 4 µm. Varuje celice in olajša drsenje hrane.", "#a9c9ef", [sluz, sluzRez, niti], L(-4.6, H + 3.4, 0));
   del("membrana", "Celična membrana", "Ovojnica čašaste celice iz dvosloja maščob z beljakovinami; na vrhu se skoznjo izloča sluz. Debelina membrane je povečana.", "#f0a0aa", [mem, memRez, apZun, apRez, ...celaM], L(Pz(profil.findIndex((p) => p[1] > 13), Math.PI)), { ovoj: false });
   del("citoplazma", "Citoplazma", "Notranjost celice. Okoli teke je le tanek rob, v ozkem dnu pa so jedro, zrnati ER, mitohondriji in Golgijev aparat.", "#6a4296", [cit, citRez, citDno, apNot], L(Pc(profil.findIndex((p) => p[1] > 15), Math.PI)), { ovoj: false });
@@ -463,19 +468,33 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- nadzor ----------
   let v = Math.min(100, Math.max(0, Number(zacetek.izlocanje ?? 46) || 0)), igra = gib, prikaz = "prerez", S = null;
   const notranjeM = [memRez, citRez, apRez, jLup, jKrog, jOvoj, jedrce, zer, zerRez, rib, ribP, golgi, golgiRez, mit, zrnca, zrncaRez, nezrela, nezrelaRez, keratin, cit, citDno, apNot].filter(Boolean);
+  // Prosojnost na izvirnem materialu in na morebitni kopiji izbranega dela (pregledovalnik); zamenljiva = povsem viden del je neprosojen.
+  const izvM = new Map([...zrE.children, oblak, oblakRez, celaOblak].map((x) => [x, x.material]));
+  function prosojnost(mreze, k, zamenljiva = false) {
+    for (const x of mreze) for (const m of new Set([izvM.get(x), x.material])) {
+      m.opacity = k;
+      if (zamenljiva && m.transparent !== k < 1) { m.transparent = k < 1; m.needsUpdate = true; }
+    }
+  }
   function osvezi() {
     S = izl.postavi(v);
     const cela = prikaz === "cela", brez = prikaz === "kosara";
     for (const m of notranjeM) m.visible = !cela;
     for (const m of [...celaM, mvCela]) m.visible = cela;
     zrnca.visible = zrncaRez.visible = !cela && !brez;
-    zrE.visible = !S.zlito && !cela && !brez;
-    if (!S.zlito) zrE.position.set(0, S.yz, 0);
+    const n = S.naslednje;
+    zrE.visible = n > 0.02 && !cela && !brez;
+    zrE.position.set(0, S.yz, 0);
+    prosojnost(zrE.children, n, true);
+    izboklina.visible = n > 0.02 && cela;
+    izboklina.position.y = -IZB * (1 - n); // dviga se iz membrane
     oblak.visible = oblakRez.visible = !!S.mucin && S.mucin.prosojnost > 0.02 && !brez;
     celaOblak.visible = cela && oblak.visible; oblakRez.visible &&= !cela;
-    if (S.mucin) for (const x of [oblak, oblakRez, celaOblak]) x.material.opacity = S.mucin.prosojnost;
+    if (S.mucin) prosojnost([oblak, oblakRez, celaOblak], S.mucin.prosojnost);
     const e = deli.find((d) => d.id === "eksocitoza"), m = deli.find((d) => d.id === "membrana");
-    e.tocka = S.zlito ? L(0, S.mucin ? (S.mucin.T[0][1] + S.mucin.T.at(-1)[1]) / 2 : yVrh(0), cela ? 0.4 : 0) : L(0, S.yz, 0);
+    // oznaka je na mucinu, dokler se ta ne začne izgubljati v sluzi, nato na naslednjem zrncu
+    const m0 = S.mucin?.T[S.mucin.T.length >> 1]; // sredina oblaka [polmer, y]
+    e.tocka = n < 0.5 ? L(0, m0[1], cela ? m0[0] : 0) : cela ? L(0, yVrh(0) + IZB * n, 0) : L(0, S.yz, 0);
     m.tocka = cela ? L(0, 14, rG(14) * valov(1.5 * Math.PI, 14)) : L(Pz(profil.findIndex((p) => p[1] > 13), Math.PI));
   }
   const viden = (m) => { for (let x = m; x && x !== svet; x = x.parent) if (!x.visible) return false; return true; };

@@ -13,14 +13,16 @@ export function izlocanje(THREE, { V, trak, izTock }, { R0, yVrh, DA, TM, presli
   const gl = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
   const y0 = yVrh(0), RAZMIK = 0.02;
-  // stanje pri v ∈ [0, 100]: R in β jamice, lega zrnca pred zlitjem, nabrekel mucin
+  // stanje pri v ∈ [0, 100]: R in β jamice, lega zrnca pred zlitjem, nabrekel mucin; naslednje: pod poravnano membrano se
+  // pokaže novo zrnce (0 … 1), ki je pri 100 % na začetni legi, zato se predvajanje nadaljuje brez skoka
   function stanje(v) {
-    if (v < KON) return { v, zlito: false, yz: y0 - TM - RAZMIK - R0 - 0.22 * (1 - gl(0, 0.8, v / KON)) };
+    const yz = y0 - TM - RAZMIK - R0 - 0.22 * (1 - (v < KON ? gl(0, 0.8, v / KON) : 0));
+    if (v < KON) return { v, zlito: false, yz, naslednje: 1 };
     const beta = v < 34 ? lerp(0.28, 0.75, gl(KON, 34, v)) : v < 70 ? lerp(0.75, 1.9, gl(34, 70, v)) : lerp(1.9, BM, gl(70, 92, v));
     const R = R0 * Math.sqrt(2 / (1 + Math.cos(beta)));
     // zaobljen rob odprtine (polmer rf): dokler je odprtina ozka, jo s površino celice povezuje kratek vrat
     const rn = R * Math.sin(beta), rf = 0.17 * (1 - gl(1.1, 1.55, beta)), xf = rn + rf, yc = beta < 1.55 ? -rf - Math.sqrt(Math.max(0, (R + rf) ** 2 - xf * xf)) : -R * Math.cos(beta);
-    return { v, zlito: true, beta, R, rn, rf, xf, yc, plitvo: 1 - gl(90, 97, v) }; // yc: središče jamice glede na površino
+    return { v, zlito: true, yz, naslednje: gl(88, 94, v), beta, R, rn, rf, xf, yc, plitvo: 1 - gl(90, 97, v) }; // yc: središče jamice glede na površino
   }
   const M = hi ? 60 : 24, NF = hi ? 48 : 16;
   // prečni prerez membrane od roba (DA) do osi: [polmer, y] zunanje ploskve
@@ -48,7 +50,7 @@ export function izlocanje(THREE, { V, trak, izTock }, { R0, yVrh, DA, TM, presli
 
   // Nabrekel mucin: polmer po višini, od dna jamice do vrha oblaka.
   function mucin(s) {
-    if (!s.zlito || s.v > 97) return null;
+    if (!s.zlito || s.v > 98) return null;
     const e = gl(24, 72, s.v), yc = y0 + s.yc, dno = yc - s.R + 0.05;
     const Rb = lerp(0.12, 1.15, e) + 0.55 * gl(72, 97, s.v), yb = y0 + lerp(-0.1, 1.25, e) + 0.9 * gl(72, 97, s.v), odmik = gl(72, 90, s.v);
     const yd = lerp(dno, yb - Rb * 0.8, odmik), yg = yb + Rb, vrat = Math.max(0.1, Math.min(s.rn, 0.62) * 0.86);
@@ -59,7 +61,7 @@ export function izlocanje(THREE, { V, trak, izTock }, { R0, yVrh, DA, TM, presli
       const omeji = y < y0 - 0.02 ? Math.max(s.rn * 0.94 * gl(yc, y0, y), jam) : Infinity; // v odprtini ne širši od nje
       T.push([i === 0 || i === K ? 0 : Math.min(omeji, Math.pow(jam ** 4 + obl ** 4 + vr ** 4, 0.25)), y]);
     }
-    return { T, prosojnost: lerp(0.95, 0.5, e) * (1 - gl(78, 97, s.v)) };
+    return { T, prosojnost: lerp(0.95, 0.5, e) * (1 - gl(86, 98, s.v)) };
   }
 
   // ---------- mreže s stalno zgradbo; postavi(v) premakne le oglišča ----------
