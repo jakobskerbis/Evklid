@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="cev">
+<section class="skica" aria-label="Skica: Dvanajst črt ali ena krivulja">
+<div class="glava"><b class="ime">Dvanajst črt ali ena krivulja</b><p><b>Napovej:</b> v cevi 25 mm teče voda s hitrostjo 1,02 m/s. S katero hitrostjo mora teči v cevi 250 mm, da bo koeficient trenja <i>λ</i> enak? <span class="navod">Izberi cev in s hitrostjo zadeni krogec na desnem grafu.</span></p></div>
+<div class="upr" role="group" aria-label="Tekočina"><button type="button" data-t="0" aria-pressed="true">voda</button><button type="button" data-t="1" aria-pressed="false">olje</button><button type="button" data-t="2" aria-pressed="false">zrak</button></div>
+<div class="upr" role="group" aria-label="Premer cevi"><button type="button" data-d="25" aria-pressed="true">25 mm</button><button type="button" data-d="50" aria-pressed="false">50 mm</button><button type="button" data-d="100" aria-pressed="false">100 mm</button><button type="button" data-d="250" aria-pressed="false">250 mm</button></div>
+<div class="upr"><label>Hitrost <i>v</i> = <b data-m="v"></b><input type="range" min="-48" max="35" step="1" value="0"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Padec tlaka na meter</b> (Pa/m)</p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+<div><p class="graf"><b>Koeficient trenja <i>λ</i></b></p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Tok</span><b data-m="tok"></b></div><div><span>Padec tlaka na meter</span><b data-m="p"></b></div><div><span>Reynoldsovo število</span><b data-m="re"></b></div><div><span>Koeficient trenja</span><b data-m="l"></b></div></div>
+<p class="opazi"><b>Opazi:</b> levo ima vsaka cev z vsako tekočino svojo črto. Desno je krivulja ena sama, zato meritev z enim tokom velja za vse tokove z istim Re.<small>Osi hitrosti, padca tlaka in Re so logaritemske. Vrednosti so izračunane po Blasiusovi enačbi za gladke cevi, ki velja za Re od približno 4000 do 100 000; hitrost tekočin je največ 10 m/s, zraka 30 m/s.</small></p>
+</section>
+</template>

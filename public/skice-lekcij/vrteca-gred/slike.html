@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="tocka">
+<section class="skica" aria-label="Skica: Ena točka na vrteči se gredi">
+<div class="glava"><b class="ime">Ena točka na vrteči se gredi</b><p><b>Napovej:</b> sila je ves čas enaka, gred pa se vrti. Katera napetost v označeni točki niha, upogibna ali strižna? <span class="navod">Povleci točko po obodu ali premakni drsnik.</span></p></div>
+<div class="upr" role="group" aria-label="Sila"><button type="button" data-s="0" aria-pressed="true">sila miruje (teža, zobnik)</button><button type="button" data-s="1" aria-pressed="false">sila se vrti z gredjo (neuravnoteženost)</button></div>
+<div class="upr"><label>Kot zasuka <b data-m="k"></b><input type="range" min="0" max="360" step="5" value="0"></label><button type="button" class="gl" data-v>Zavrti</button></div>
+<div class="dvoje vrt oder">
+<div><p class="graf"><b>Prerez gredi</b></p><svg class="il prerez" viewBox="0 0 300 250" height="250"></svg></div>
+<div><p class="graf"><b>Napetost v točki</b> (MPa)</p><svg class="il potek" viewBox="0 0 400 250" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Upogibna napetost <i>σ</i></span><b data-m="s"></b></div><div><span>Strižna napetost <i>τ</i></span><b data-m="t"></b></div><div><span>Upogibna v celem vrtljaju</span><b data-m="o"></b></div></div>
+<p class="opazi"><b>Opazi:</b> <span data-m="opazi" style="font-size:inherit"></span><small>Gred iz Primera 1: premer 25 mm, upogibni moment 60 N m, stalen navor 80 N m. Polna črta: upogibna napetost, črtkana: strižna. Minus pomeni tlak, plus nateg.</small></p>
+</section>
+</template>

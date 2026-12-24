@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -13,7 +13,7 @@ Prva ovira so enote: litri na minuto in funti na kvadratni palec ne gredo naravn
 
 ### Od zapisovalnika do ene same številke
 
-Pretvarjamo z **množenjem z 1**. Ker je $1\,\mathrm{min} = 60\,\mathrm{s}$, je ulomek $\dfrac{1\,\mathrm{min}}{60\,\mathrm{s}}$ enak 1 in količine ne spremeni. Ulomek obrnemo tako, da se stara enota pokrajša:
+Pretvarjamo z **množenjem z 1**. Ker je $1\,\mathrm{min} = 60\,\mathrm{s}$, je ulomek $(1\,\mathrm{min})/(60\,\mathrm{s})$ enak 1 in količine ne spremeni. Ulomek obrnemo tako, da se stara enota pokrajša:
 
 $$q_V = 30\,\frac{\mathrm{L}}{\mathrm{min}} \cdot \frac{10^{-3}\,\mathrm{m^3}}{1\,\mathrm{L}} \cdot \frac{1\,\mathrm{min}}{60\,\mathrm{s}} = 5{,}0 \cdot 10^{-4}\,\mathrm{\frac{m^3}{s}}$$
 
@@ -25,7 +25,7 @@ $$\mathrm{Re} = \frac{\rho v D}{\eta} = 2{,}55 \cdot 10^4$$
 
 $$\lambda = \frac{(\Delta p/L)\,D}{\rho v^2/2} = 0{,}0249$$
 
-Prva je **Reynoldsovo število**, druga **koeficient trenja**. Enak račun naredimo še za druge cevi in tekočine (računski zgled po Blasiusovi enačbi $\lambda = 0{,}3164/\mathrm{Re}^{0{,}25}$ za turbulentni tok v gladkih ceveh, $\mathrm{Re}$ od približno $4 \cdot 10^3$ do $10^5$):
+Prva je **Reynoldsovo število**, druga **koeficient trenja**. Enak račun naredimo še za druge cevi in tekočine (računski zgled po Blasiusovi enačbi $\lambda = 0{,}3164/\mathrm{Re}^{0{,}25}$ za turbulentni tok v gladkih ceveh, $\mathrm{Re}$ od približno $4 \cdot 10^3$ do $10^5$). Hitrosti so po vrsti $1{,}5$; $2{,}0$ in $3{,}0\,\mathrm{m/s}$; olje ima $870\,\mathrm{kg/m^3}$ in $10\,\mathrm{mPa\,s}$, zrak $1{,}2\,\mathrm{kg/m^3}$ in $0{,}018\,\mathrm{mPa\,s}$.
 
 | Tok | $\Delta p/L$ [Pa/m] | $\mathrm{Re}$ | $\lambda$ |
 |---|---|---|---|
@@ -58,6 +58,12 @@ podnapis: Različne cevi in tekočine, ena krivulja
 Ista voda teče po desetkrat širši cevi ($250\,\mathrm{mm}$). Napovej: pri kateri hitrosti velja ista točka na grafu in kolikokrat je tam $\Delta p/L$ manjši kot v ozki cevi?
 ---
 Ista točka pomeni enak $\mathrm{Re}$, zato mora biti hitrost desetkrat manjša, $0{,}102\,\mathrm{m/s}$. Tedaj je enak tudi $\lambda$. Ker je $\Delta p/L = \lambda\rho v^2/(2D)$, se $v^2$ zmanjša stokrat, $1/D$ pa desetkrat. Padec je tisočkrat manjši, približno $0{,}52\,\mathrm{Pa/m}$. Nove meritve ne potrebujemo.
+:::
+
+Poskusi sam: na skici izberi cev $250\,\mathrm{mm}$ in poišči hitrost, pri kateri se točka na desnem grafu vrne v krogec. Zamenjaj še tekočino. Skica računa po Blasiusovi enačbi, zato v izhodišču kaže $\lambda = 0{,}0250$, malo več od izmerjene vrednosti $0{,}0249$.
+
+:::skica enaka-krivulja/cev
+opis: Interaktivna skica z dvema grafoma. Učenec izbere vodo, olje ali zrak, premer cevi 25, 50, 100 ali 250 mm in hitrost. Levi graf kaže padec tlaka na meter v odvisnosti od hitrosti; vsaka tekočina in cev ima svojo črto. Desni graf kaže koeficient trenja v odvisnosti od Reynoldsovega števila; vse točke so na eni krivulji. Začetek: voda, 25 mm, 1,02 m/s, Re 25 500, koeficient trenja 0,0250 po Blasiusovi enačbi, 520 Pa/m. V cevi 250 mm je ista točka pri 0,102 m/s in 0,52 Pa/m.
 :::
 
 V nadaljevanju pokažemo, zakaj to deluje in kako take kombinacije najdemo sami.
@@ -108,6 +114,8 @@ $$\frac{\rho v^2 l^2}{\eta v l} = \frac{\rho v l}{\eta} = \mathrm{Re}$$
 | Euler | $\mathrm{Eu} = \dfrac{\Delta p}{\rho v^2}$ | tlak : vztrajnost |
 | Weber | $\mathrm{We} = \dfrac{\rho v^2 l}{\sigma}$ | vztrajnost : površinska napetost |
 | Nusselt | $\mathrm{Nu} = \dfrac{\alpha l}{\lambda_\mathrm{t}}$ | prestop : prevod toplote |
+
+V zadnjih dveh vrsticah je $\sigma$ površinska napetost, $\alpha$ koeficient prestopa toplote in $\lambda_\mathrm{t}$ toplotna prevodnost tekočine (ne koeficient trenja $\lambda$).
 
 Pri vsakem številu povej, katera dolžina je $l$: v cevi premer, pri mešalu premer mešala, pri plošči njena dolžina. Zato »prelomne« vrednosti (v cevi $\mathrm{Re} \approx 2300$) ne smeš prenesti na drugo geometrijo.
 
@@ -233,7 +241,10 @@ $\mathrm{Re}_\mathrm{m} = \mathrm{Re}_\mathrm{i} \Rightarrow \mathrm{Po}_\mathrm
 
    $$n_\mathrm{m} = \frac{3{,}0 \cdot 10^4 \cdot 10^{-3}}{1000 \cdot 0{,}10^2}\,\mathrm{s^{-1}} = 3{,}0\,\mathrm{s^{-1}}$$
 
-4. Moč modela: $P_\mathrm{m} = 2\pi \cdot 3{,}0 \cdot 0{,}072\,\mathrm{W} = 1{,}36\,\mathrm{W}$.
+4. Moč modela:
+
+   $$P_\mathrm{m} = 2\pi \cdot 3{,}0 \cdot 0{,}072\,\mathrm{W} = 1{,}36\,\mathrm{W}$$
+
 5. Število moči:
 
    $$\mathrm{Po} = \frac{1{,}357}{1000 \cdot 3{,}0^3 \cdot 0{,}10^5} = 5{,}03$$
@@ -246,7 +257,7 @@ $\mathrm{Re}_\mathrm{m} = \mathrm{Re}_\mathrm{i} \Rightarrow \mathrm{Po}_\mathrm
 
 ### Primer 4: zdaj ti
 
-Preliv jezu preskušamo na modelu v merilu $1 : 25$. Na modelu izmerimo hitrost $0{,}60\,\mathrm{m/s}$ in pretok $4{,}0\,\mathrm{L/s}$. Tok s prosto gladino obvladuje teža. Kolikšna sta hitrost in pretok na pravem prelivu?
+Preliv jezu hidroelektrarne preskušamo na modelu v merilu $1 : 25$. Na modelu izmerimo hitrost $0{,}60\,\mathrm{m/s}$ in pretok $4{,}0\,\mathrm{L/s}$. Tok s prosto gladino obvladuje teža. Kolikšna sta hitrost in pretok na pravem prelivu?
 
 **Podatki:** $s = 25$, $v_\mathrm{m} = 0{,}60\,\mathrm{m/s}$, $q_\mathrm{m} = 4{,}0\,\mathrm{L/s} = 4{,}0 \cdot 10^{-3}\,\mathrm{m^3/s}$
 **Iščemo:** $v_\mathrm{i}$ in $q_\mathrm{i}$
@@ -263,7 +274,13 @@ $\mathrm{Fr}_\mathrm{m} = \mathrm{Fr}_\mathrm{i}$, $\quad q_V = vA$
 :::premisli
 Kolikšna sta $v_\mathrm{i}$ in $q_\mathrm{i}$?
 ---
-$v_\mathrm{i} = 0{,}60 \cdot 5\,\mathrm{m/s} = 3{,}0\,\mathrm{m/s}$. Pretok raste s $s^{1/2} \cdot s^2 = s^{5/2} = 3125$, zato je $q_\mathrm{i} = 3125 \cdot 4{,}0 \cdot 10^{-3}\,\mathrm{m^3/s} = 12{,}5\,\mathrm{m^3/s}$.
+Hitrost je
+
+$$v_\mathrm{i} = 0{,}60 \cdot 5\,\mathrm{m/s} = 3{,}0\,\mathrm{m/s}$$
+
+Pretok raste s $s^{1/2} \cdot s^2 = s^{5/2} = 3125$, zato je
+
+$$q_\mathrm{i} = 3125 \cdot 4{,}0 \cdot 10^{-3}\,\mathrm{\frac{m^3}{s}} = 12{,}5\,\mathrm{\frac{m^3}{s}}$$
 :::
 
 ## Pogoste napake
@@ -326,11 +343,17 @@ Hitrost usedanja kroglice $v$ je odvisna od premera $d$, gostote tekočine $\rho
    $$\mathrm{Ar} = \frac{\gamma\rho d^3}{\eta^2}, \qquad \mathrm{Re} = \Phi(\mathrm{Ar})$$
 
    $\mathrm{Ar}$ je Arhimedovo število.
-3. (b) Zrno: $\gamma = 1650 \cdot 9{,}81\,\mathrm{N/m^3} = 1{,}619 \cdot 10^4\,\mathrm{N/m^3}$.
+3. (b) Zrno:
+
+   $$\gamma = 1650 \cdot 9{,}81\,\mathrm{\frac{N}{m^3}} = 1{,}619 \cdot 10^4\,\mathrm{\frac{N}{m^3}}$$
 
    $$\mathrm{Ar} = \frac{1{,}619 \cdot 10^4 \cdot 1000 \cdot (2{,}0 \cdot 10^{-4})^3}{(10^{-3})^2} = 129{,}5$$
 
-4. Kroglica: $\gamma_\mathrm{m} = 1300 \cdot 9{,}81\,\mathrm{N/m^3} = 1{,}275 \cdot 10^4\,\mathrm{N/m^3}$. Enak $\mathrm{Ar}$ zahteva
+4. Kroglica:
+
+   $$\gamma_\mathrm{m} = 1300 \cdot 9{,}81\,\mathrm{\frac{N}{m^3}} = 1{,}275 \cdot 10^4\,\mathrm{\frac{N}{m^3}}$$
+
+   Enak $\mathrm{Ar}$ zahteva
 
    $$d_\mathrm{m}^3 = \frac{129{,}5 \cdot 0{,}060^2}{1{,}275 \cdot 10^4 \cdot 1200}\,\mathrm{m^3} = 3{,}05 \cdot 10^{-8}\,\mathrm{m^3}$$
 
@@ -347,11 +370,14 @@ Hitrost usedanja kroglice $v$ je odvisna od premera $d$, gostote tekočine $\rho
 
 ### Naloga 3
 
-Za prestop toplote s stene na zrak ob zmernem vetru velja empirična enačba $\alpha = 5{,}7 + 3{,}8\,v$, kjer je $\alpha$ v $\mathrm{W/(m^2\,K)}$ in $v$ v $\mathrm{m/s}$. Zapiši jo za $\alpha'$ v $\mathrm{kcal/(m^2\,h\,K)}$ in $v'$ v $\mathrm{km/h}$. Rezultat preveri pri $18\,\mathrm{km/h}$.
+Za prestop toplote z gladke plošče na zrak pri hitrosti vetra do približno $5\,\mathrm{m/s}$ se uporablja empirična enačba $\alpha = 5{,}7 + 3{,}8\,v$, kjer je $\alpha$ v $\mathrm{W/(m^2\,K)}$ in $v$ v $\mathrm{m/s}$. Zapiši jo za $\alpha'$ v $\mathrm{kcal/(m^2\,h\,K)}$ in $v'$ v $\mathrm{km/h}$. Rezultat preveri pri $18\,\mathrm{km/h}$.
 
 **Rešitev:**
 
-1. Številski vrednosti: $v = v'/3{,}6$. Ker je $1\,\mathrm{W} = 3600\,\mathrm{J/h}$ in $1\,\mathrm{kcal} = 4184\,\mathrm{J}$, je $\alpha' = \dfrac{3600}{4184}\,\alpha = 0{,}8604\,\alpha$.
+1. Številski vrednosti: $v = v'/3{,}6$. Ker je $1\,\mathrm{W} = 3600\,\mathrm{J/h}$ in $1\,\mathrm{kcal} = 4184\,\mathrm{J}$, je
+
+   $$\alpha' = \frac{3600}{4184}\,\alpha = 0{,}8604\,\alpha$$
+
 2. Vstavimo:
 
    $$\alpha' = 0{,}8604\left(5{,}7 + \frac{3{,}8}{3{,}6}\,v'\right)$$
@@ -490,6 +516,7 @@ d | premer mešala oziroma kroglice | | m |
 \mathrm{Fr}_\mathrm{i}, \mathrm{Fr}_\mathrm{m} | Froudovo število izvedbe oziroma modela | | – |
 n_\mathrm{m} | vrtilna frekvenca modela | | s^{-1} |
 P_\mathrm{i} | moč izvedbe | | W |
+q_\mathrm{i} | prostorninski pretok izvedbe | | m^3/s |
 s | razmerje dolžin izvedbe in modela | s = \frac{l_\mathrm{i}}{l_\mathrm{m}} | – |
 f_0 | lastna frekvenca kapljice | f_0 = C\sqrt{\frac{\sigma}{\rho R^3}} | s^{-1} |
 \sigma | površinska napetost | | N/m |
