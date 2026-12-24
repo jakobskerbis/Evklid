@@ -99,6 +99,7 @@ export function odpriModel(el, mod, opts = {}) {
   let casIzpisa = 0;
   let cas = 0;
   const pocisti = [];
+  let api = null; // nastavljen šele po uspeli gradnji
 
   el.replaceChildren();
   el.classList.add("k3", "k3-pregled");
@@ -927,6 +928,7 @@ export function odpriModel(el, mod, opts = {}) {
             seznam.scrollIntoView?.({ block: "nearest" });
             document.addEventListener("pointerdown", zunaj, true);
           };
+          pocisti.push(() => zapri(false)); // model, zaprt z odprtim seznamom: poslušalec na dokumentu ga ne sme držati v pomnilniku
           sel.addEventListener("click", () => (seznam.hidden ? odpri() : zapri(false)));
           sel.addEventListener("keydown", (ev) => {
             if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); odpri(); }
@@ -1032,7 +1034,7 @@ export function odpriModel(el, mod, opts = {}) {
     } catch {}
     if (model?.group) kit?.scene.remove(model.group);
     if (!kit) {
-      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true });
+      kit = ustvariSceno(oder, { kakovost: opts.kakovost, oznaka: info.naslov, ponastavi: () => zgradiVse(true), prostoVrtenje: true, obUnicenju: () => api?.unici() }); // obUnicenju: v lekciji oder opazi, da ga ni več na strani
       poveziGumbVrtenja(btnVrtenje, kit, icon, t);
       oder.append(orodja, povzetekEl);
       kit.naTap((ndc) => {
@@ -1093,7 +1095,10 @@ export function odpriModel(el, mod, opts = {}) {
           namig.classList.add("skrit");
           if (naPlosci) namig.remove();
         };
-        if (!naPlosci) setTimeout(skrij, 9000);
+        if (!naPlosci) {
+          const cakaNamig = setTimeout(skrij, 9000);
+          pocisti.push(() => clearTimeout(cakaNamig));
+        }
         kit.canvas.addEventListener("pointerdown", skrij, { once: true });
         kit.canvas.addEventListener("wheel", skrij, { once: true, passive: true });
       }
@@ -1344,7 +1349,7 @@ export function odpriModel(el, mod, opts = {}) {
   }
 
   zgradiVse(false);
-  const api = {
+  api = {
     get kit() {
       return kit;
     },
@@ -1355,11 +1360,15 @@ export function odpriModel(el, mod, opts = {}) {
     // kader modela [središče, polmer] (scripts/preverjanje/preveri-3d-okna.cjs preveri, da je cel v kadru)
     kader: () => kadrModela(),
     unici() {
-      for (const f of pocisti) f();
+      if (unicen) return;
       unicen = true;
+      for (const f of pocisti) f();
       ustaviNamigSij();
       obarvaj(null);
       matObrisa?.dispose();
+      // InstancedMesh ima svoj poslušalec izrisovalnika: nesproščen primerek bi držal platno in ves pregledovalnik.
+      // Pred dispose modela, ker nekateri modeli skupino tam izpraznijo.
+      model?.group?.traverse((o) => o.isInstancedMesh && o.dispose());
       try {
         model?.dispose?.();
       } catch {}
