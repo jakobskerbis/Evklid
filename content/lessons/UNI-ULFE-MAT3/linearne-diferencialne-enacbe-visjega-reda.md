@@ -57,7 +57,7 @@ $$y_h = C_1y_1 + C_2y_2 + \cdots + C_ny_n.$$
 
 $$W = \begin{vmatrix} y_1 & y_2 & y_3 \\ y_1' & y_2' & y_3' \\ y_1'' & y_2'' & y_3'' \end{vmatrix}$$
 
-**Izrek.** Rešitve $y_1, \ldots, y_n$ iste homogene enačbe z zveznimi koeficienti so linearno neodvisne natanko tedaj, ko je $W(t) \neq 0$ za vsak $t \in I$. Determinanta je bodisi povsod nič bodisi nikjer.
+**Izrek.** Rešitve $y_1, \ldots, y_n$ iste homogene enačbe reda $n$ z zveznimi koeficienti so linearno neodvisne natanko tedaj, ko je $W(t) \neq 0$ za vsak $t \in I$. Determinanta je bodisi povsod nič bodisi nikjer.
 
 **Dokaz.** Če je $W(t_0) = 0$ v neki točki, ima homogeni linearni sistem s to matriko neničelno rešitev $C_1, \ldots, C_n$. Kombinacija $y = C_1y_1 + \cdots + C_ny_n$ ima zato v $t_0$ same ničelne začetne vrednosti in je po enoličnosti $y = 0$. Rešitve so odvisne. Obratno, če so odvisne, ista netrivialna kombinacija velja tudi za odvode, zato so stolpci odvisni in je $W = 0$ povsod. $\square$
 
@@ -83,6 +83,8 @@ Ničel je, štetih z večkratnostjo, natanko $n$. Vsaka prispeva svoj del baze (
 | realna, $m$-kratna | $t^je^{\lambda t}$ |
 | par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$ |
 | par, $m$-kraten | zgornji par, krat $t^j$ |
+
+Skupaj je teh funkcij $n$ in so linearno neodvisne, zato po izreku iz točke 3 sestavljajo bazo.
 
 Vrstica s parom sledi iz Eulerjeve formule: realni in imaginarni del rešitve $e^{(\alpha+i\beta)t}$ sta pri realnih koeficientih tudi sama rešitvi. *Preizkus:* $\lambda^2(\lambda+5) = 0$ da bazo $1$, $t$, $e^{-5t}$.
 
@@ -489,6 +491,7 @@ vrednost: 1000/(2*pi) | 159.155
 vrednost: 1000*sqrt(3)/(2*pi) | 275.664
 vrednost: 2*pi/sqrt(3) | 3.63
 enako: (x+1)*(x^2+x+1) | x^3+2*x^2+2*x+1
+vrednost: 7/(3-12+11) | 3.5
 enako: (x^2+4)^2 | x^4+8*x^2+16
 >>
 
@@ -528,6 +531,7 @@ A | koeficient resonančnega nastavka | | |
 g | impulzni odziv | | |
 \tau | integracijska spremenljivka | | |
 t_0 | začetni čas | | |
+\alpha | realni del ničle (hitrost zamiranja ali naraščanja) | | |
 \beta | imaginarni del ničle (krožna frekvenca) | | |
 m | večkratnost ničle | | – |
 :::

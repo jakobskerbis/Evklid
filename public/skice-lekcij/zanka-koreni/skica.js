@@ -64,7 +64,8 @@ SKICE.ojacenje = (root) => {
   const graf = (z, w, h) => {
     const X = (t) => r1(34 + (t / KONEC) * (w - 50));
     const Y = (y) => r1(24 + ((YM - y) / (2 * YM)) * (h - 24 - 32));
-    let s = `<clipPath id="okno"><path d="M${X(0)} ${Y(YM)}H${X(KONEC)}V${Y(-YM)}H${X(0)}Z"/></clipPath>`;
+    el.querySelector('[data-g="okno"]').setAttribute("d", `M${X(0)} ${Y(YM)}H${X(KONEC)}V${Y(-YM)}H${X(0)}Z`);
+    let s = "";
     for (const v of [-2, -1, 1, 2]) s += `<path class="mr" d="M${X(0)} ${Y(v)}H${X(KONEC)}"/>`;
     for (const v of [-2, -1, 0, 1, 2]) s += T(X(0) - 8, Y(v) + 4.5, st(v, 0), "de mu");
     s += `<path class="os" d="M${X(0)} ${Y(0)}H${X(KONEC)}M${X(0)} ${Y(-YM)}V${Y(YM)}"/>`;
@@ -95,7 +96,7 @@ SKICE.ojacenje = (root) => {
       const H = ob ? p.h : p.h + 12 + 210;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       svg.setAttribute("height", H);
-      svg.innerHTML = `${p.s}<g transform="translate(${ob ? w + 8 : 0} ${ob ? 0 : p.h + 12})">${graf(z, ob ? W - w - 8 : W, ob ? H : 210)}</g>`;
+      el.querySelector('[data-g="slika"]').innerHTML = `${p.s}<g transform="translate(${ob ? w + 8 : 0} ${ob ? 0 : p.h + 12})">${graf(z, ob ? W - w - 8 : W, ob ? H : 210)}</g>`;
     }
     const par = `${st(z.re, 2)} ± ${st(z.im, 2)}i`;
     m("K", K);

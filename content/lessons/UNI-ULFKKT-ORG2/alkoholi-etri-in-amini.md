@@ -72,7 +72,11 @@ Enak račun velja za kislino (alkohol, fenol), le da je tam nenabita oblika $\ma
 
 **Izrek (ekstrakcija z nadzorom pH).** Naj bo $P$ porazdelitveni koeficient nenabite oblike med organsko in vodno fazo in $f$ delež nenabite oblike v vodni fazi. Pri enakih prostorninah faz je porazdelitveno razmerje $D = P \cdot f$, delež snovi, ki po $n$ zaporednih ekstrakcijah ostane v vodni fazi, pa $\left(\dfrac{1}{D+1}\right)^{n}$. **Dokaz.** Nabita oblika v organsko fazo praktično ne prehaja, zato je $D = \dfrac{c_\text{org}}{c_\text{vod,skupno}} = \dfrac{P\,[\mathrm{B}]_\text{vod}}{[\mathrm{B}]_\text{vod}/f} = P f$. V eni stopnji se snov razdeli v razmerju $D : 1$, torej v vodni fazi ostane delež $1/(D+1)$; stopnje so neodvisne, zato se deleži množijo. $\square$
 
-Ta izrek je vsakdanje orodje: amin spereš v vodo s kislino, nečistoče pustiš v organski fazi, nato vodno fazo ubaziš in amin ekstrahiraš nazaj.
+Ta izrek je vsakdanje orodje: amin spereš v vodo s kislino, nečistoče pustiš v organski fazi, nato vodno fazo ubaziš in amin ekstrahiraš nazaj. V skici premikaj pH in opazuj, kje se amin preseli: ne pri $\text{p}K_\text{a} = 9{,}7$, ampak že pri pH $7{,}8$. Polovica je v etru takrat, ko je $D = Pf = 1$, torej pri $f = 1/80$.
+
+:::skica lij-locnik/ph
+opis: Interaktivna skica lija ločnika z etrom zgoraj in vodo spodaj. Učenec spreminja pH vode od 1 do 13 in izbere amin ali fenol. Pri pH 1 je ves amin nabit in v vodi, pri pH 7,8 ga je polovica v etru, pri pH 13 ga je v etru 98,8 %. Fenol se obnaša obratno in se iz etra preseli v vodo šele pri pH 11,9. Etrska nečistoča je ves čas v etru.
+:::
 
 **Priprava aminov.** Neposredna alkilacija amoniaka z $\mathrm{R{-}X}$ je slaba izbira: produkt je boljši nukleofil od izhodne snovi, zato reagira naprej in dobimo zmes primarnega, sekundarnega, terciarnega amina in kvartarne soli. Uporabnejša sta **reduktivno aminiranje** (karbonilna spojina + amin dasta imin, ki ga reduciramo) in **redukcija** nitro skupine ($\mathrm{Ar{-}NO_2} \to \mathrm{Ar{-}NH_2}$) ali nitrila. Reakcije aminov: nastanek soli s kislino (trdna, obstojna, topna v vodi — zato je večina zdravilnih učinkovin z dušikom v obliki hidroklorida), aciliranje v amid, Hofmannova eliminacija kvartarne soli in oksidacija v $N$-oksid.
 
@@ -139,7 +143,7 @@ $$m = 0{,}049992\,\mathrm{mol} \cdot 121{,}18\,\mathrm{g/mol} = 6{,}06\,\mathrm{
 
 ### Primer 4 – zdaj ti: pH vodne raztopine amonijeve soli
 
-Učinkovino iz Primera 3 formuliramo kot hidroklorid. Pripravimo $0{,}050\,\mathrm{mol/L}$ vodno raztopino soli, v kateri ima konjugirana kislina $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$. Kolikšen je pH raztopine?
+Tudi drugo učinkovino z aminsko skupino, ki je nekoliko močnejša baza od amina iz Primera 3, formuliramo kot hidroklorid. Pripravimo $0{,}050\,\mathrm{mol/L}$ vodno raztopino soli, v kateri ima konjugirana kislina $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$. Kolikšen je pH raztopine?
 
 **Podatki:** $c = 0{,}050\,\mathrm{mol/L}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$
 **Iščemo:** pH
@@ -226,7 +230,7 @@ Vse tri skupine srečaš v poklicu vsak dan, le pod drugimi imeni:
 
 - **Konzervansi in topila v recepturah.** 2-fenoksietanol (eter in alkohol v isti molekuli) je konzervans v kremah in cepivih; glikolni etri so topila v lakih in čistilih, ker hkrati sprejemajo vodikovo vez in topijo nepolarne snovi.
 - **Oblika zdravilne učinkovine.** Učinkovino z aminom pripravijo kot hidroklorid: sol je trdna, obstojna in topna v vodi. V telesu se iz nje sprosti prosta baza, ki edina prehaja membrane — koliko je je, pove $f$ pri danem pH (Primer 2).
-- **Pufri v laboratoriju.** Tris je primarni amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 8{,}1$ in je zato pufer za območje okoli pH $8$. Ker je amin, se njegov pH z obratno smerjo temperature močneje spreminja kot pri fosfatnem pufru; to pri meritvah encimske aktivnosti upoštevamo.
+- **Pufri v laboratoriju.** Tris je primarni amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 8{,}1$ in je zato pufer za območje okoli pH $8$. Ker je amin, njegov pH ob segrevanju pada izraziteje kot pri fosfatnem pufru; to pri meritvah encimske aktivnosti upoštevamo.
 - **Beljakovine.** Stranska veriga lizina je primarni amin s $\text{p}K_\text{a}(\mathrm{BH^+})$ okoli $10{,}5$, serina pa alkohol. Pri pH $7{,}4$ je lizin skoraj ves protoniran in zato pozitiven, kar določa, kako se beljakovina veže na negativno nabito DNA.
 - **Materiali.** Epoksidne smole se strdijo z diaminom: vsaka skupina $\mathrm{NH_2}$ odpre dva epoksidna obroča in nastane zamrežen polimer. Zato razmerje smola : trdilec ni poljubno, ampak sledi iz števila vezi $\mathrm{N{-}H}$.
 - **Okolje.** MTBE in podobni etri so v podtalnici obstojni prav zaradi inertnosti etra; nasprotno alkohole mikroorganizmi hitro razgradijo.

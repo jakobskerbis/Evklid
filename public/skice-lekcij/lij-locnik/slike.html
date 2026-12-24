@@ -1,0 +1,12 @@
+<template id="ph">
+<section class="skica" aria-label="Skica: pH prestavlja amin med vodo in etrom">
+<div class="glava"><b class="ime">pH kot stikalo v liju ločniku</b><p><b>Napovej:</b> pri katerem pH bo polovica amina v etru: pri pKₐ = 9,7 ali drugje? <span class="navod">Premikaj pH in preveri. Nato izberi fenol in poišči njegov preklop.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 540" role="img"></svg></div>
+<div class="legenda"></div>
+<label class="drs"><span>pH vodne plasti<output data-o="ph"></output></span><input type="range" min="1" max="13" step="0.1" value="1"></label>
+<div class="upr" role="group" aria-label="Snov v liju"><button type="button" data-s="amin">Amin</button><button type="button" data-s="fenol">Fenol</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Nenabiti delež v vodi, f</span><b data-m="f"></b></div><div><span>D = P · f</span><b data-m="d"></b></div><div><span data-m="ime"></span><b data-m="e"></b></div><div><span>Nečistoča v etru</span><b>99,7 %</b></div></div>
+<p class="opazi"><b>Opazi:</b> preklop ni pri pKₐ. Eter pobira nenabito obliko, ravnotežje v vodi pa jo sproti dopolnjuje, zato se amin preseli v eter že skoraj dve enoti pod pKₐ, fenol pa šele skoraj dve enoti nad njim. Za varno ločbo izberi pH daleč od preklopa.<small>Ena ekstrakcija z enako prostornino etra, ko je ravnotežje vzpostavljeno. Podatki so iz Primera 3: amin s pKₐ(BH⁺) = 9,7 in P = 80, nečistoča s P = 300. Za fenol (pKₐ = 10,0) je zaradi primerjave vzet enak P = 80. Vsak krogec je 5 % snovi.</small></p>
+</section>
+</template>

@@ -271,7 +271,7 @@ $\det(A - \lambda I) = 0$; pri $\lambda = \alpha + i\beta$ in $\vec v = \vec p +
 
 ### Primer 4 – zdaj ti: najstrmejši spust
 
-Pri učenju modela iščemo parametra $x$, $y$, ki dasta najmanjšo napako $E = x^2 + xy + y^2$. **Najstrmejši spust** ju premika v smeri najhitrejšega padanja: $x' = -\frac{\partial E}{\partial x}$, $y' = -\frac{\partial E}{\partial y}$. Začnemo v $(4, 0)$. Po kateri smeri se bližamo minimumu $(0, 0)$?
+Pri učenju modela iščemo parametra $x$, $y$, ki dasta najmanjšo napako $E = x^2 + xy + y^2$. **Najstrmejši spust** ju premika v smeri najhitrejšega padanja: $x' = -\frac{\partial E}{\partial x}$, $y' = -\frac{\partial E}{\partial y}$. Znak $\frac{\partial E}{\partial x}$ pomeni odvod po $x$, pri katerem $y$ obravnavamo kot konstanto. Začnemo v $(4, 0)$. Po kateri smeri se bližamo minimumu $(0, 0)$?
 
 **Podatki:** $E = x^2 + xy + y^2$, $x(0) = 4$, $y(0) = 0$, čas brez enote
 **Iščemo:** $x(t)$, $y(t)$ in smer približevanja
@@ -406,7 +406,7 @@ Kako sistem rešuje računalnik? Vzemimo dušeno nihalo $s'' + 2s' + 5s = 0$, $s
 | $0{,}1$ | $1{,}000$ | $0{,}977$ |
 | $0{,}2$ | $0{,}950$ | $0{,}914$ |
 | $0{,}3$ | $0{,}860$ | $0{,}821$ |
-| $0{,}4$ | $0{,}740$ | $0{,}707$ |
+| $0{,}4$ | $0{,}741$ | $0{,}707$ |
 
 Točna rešitev je $s = e^{-t}\left(\cos 2t + \frac12\sin 2t\right)$. Pri desetkrat manjšem koraku dobimo v $t = 0{,}4$ že $0{,}710$. Brez prevedbe na sistem metoda ne bi vedela, kako napredovati, saj enačba sama pove le pospešek.
 
@@ -465,7 +465,7 @@ x: -4 .. 4 | 1 | odmik
 y: -4 .. 4 | 1 | hitrost
 enako: da
 krog: 0; 0 | 3 | oranžna črtkano
-črta: 3,00; 0 -> 2,74; -0,85 -> 2,26; -1,55 -> 1,63; -2,05 -> 0,91; -2,34 -> 0,17; -2,39 -> -0,52; -2,23 -> -1,11; -1,89 -> -1,54; -1,41 -> -1,81; -0,86 -> -1,89; -0,27 -> -1,81; 0,29 -> -1,57; 0,77 -> -1,21; 1,15 -> -0,78; 1,39 -> -0,32; 1,49 -> 0,13; 1,45 -> 0,53; 1,29 -> 0,85; 1,03 -> 1,06; 0,70 -> 1,17; 0,34 -> 1,17; -0,02 -> 1,06; -0,35 -> 0,87; -0,62 -> 0,62; -0,81 -> 0,34; -0,91 -> 0,05; -0,93 -> -0,22; -0,86 -> -0,44; -0,73 -> -0,61; -0,54 -> -0,71; -0,32 -> -0,74; -0,09 | modra
+črta: 3,00; 0,00 -> 2,89; -0,80 -> 2,57; -1,47 -> 2,08; -1,97 -> 1,48; -2,29 -> 0,81; -2,42 -> 0,14; -2,35 -> -0,49; -2,11 -> -1,03; -1,73 -> -1,45; -1,26 -> -1,73; -0,73 -> -1,85; -0,18 -> -1,83; 0,33 -> -1,68; 0,78 -> -1,41; 1,13 -> -1,05; 1,37 -> -0,65; 1,49 -> -0,23; 1,49 -> 0,17; 1,37 -> 0,53; 1,17 -> 0,82; 0,89 -> 1,02; 0,57 -> 1,13; 0,23 -> 1,15; -0,10 -> 1,08; -0,39 -> 0,94; -0,63 -> 0,74; -0,81 -> 0,49; -0,91 -> 0,23; -0,93 -> -0,02; -0,88 -> -0,25; -0,77 -> -0,45; -0,62 -> -0,60; -0,42 -> -0,69; -0,22 -> -0,72; -0,01 -> -0,69; 0,18 -> -0,62; 0,34 -> -0,50; 0,47 -> -0,36; 0,55 -> -0,20; 0,58 -> -0,04; 0,56 -> 0,11; 0,51 -> 0,24; 0,42 -> 0,34; 0,31 -> 0,41; 0,18 -> 0,44; 0,05 | modra
 točka: 3; 0 | začetek | levo nad
 napis: -2,4; 2,6 | A | sredina | oranžna
 napis: -1,4; 0,9 | B | sredina | modra
@@ -521,7 +521,9 @@ n | število neznank oziroma red enačbe | | – |
 \lambda, \lambda_1, \lambda_2, \lambda_n | lastna vrednost matrike | \det(A - \lambda I) = 0 | |
 \vec v, \vec v_1, \vec v_2, \vec v_n | lastni vektor | A\vec v = \lambda\vec v | |
 C_1, C_2, C_n | konstante splošne rešitve | | |
-a, b, c, d | elementi matrike $2 \times 2$ | | |
+a, b, c, d | elementi matrike $2 \times 2$ | | | v Primeru 1 je $c$ koeficient dušenja v N s/m, v Nalogi 2 je $a$ odziv na hitrost spreminjanja zaloge
+c_1, c_2 | koncentraciji nitrata v bazenih | | g/m^3 |
+\omega, \omega_1, \omega_2 | krožna frekvenca | \omega^2 = -\mu | s^{-1} |
 I | enotska matrika | | |
 \alpha | realni del lastne vrednosti | | |
 \beta | imaginarni del lastne vrednosti | | |
@@ -529,13 +531,13 @@ I | enotska matrika | | |
 \vec w | dodatni vektor pri dvojni lastni vrednosti | (A - \lambda I)\vec w = \vec v | | v Primeru 3 vektor nastavka
 a_0, a_1, a_{n-1} | koeficienti enačbe višjega reda | | |
 s | odmik zaloge ali nihala | | | v nalogi o trgovcu in pri Eulerjevi metodi
-p | odmik cene ali hitrost nihala | p = s' | |
+p | odmik cene ali hitrost nihala | p = s' | | v razlagi koeficient enačbe drugega reda
 \mu | lastna vrednost matrike $M$ (Naloga 1) | \mu = -\omega^2 | s^{-2} | v razlagi eksponent desne strani
 \Phi | fundamentalna matrika | \Phi' = A\Phi | |
 \vec c | vektor koncentracij v bazenih | | g/m^3 | zvezdica označuje ravnovesje
 V | prostornina bazena | | m^3 |
 m | masa | | kg |
-k | koeficient vzmeti | | N/m |
+k | koeficient vzmeti | | N/m | v Nalogi 3 konstanta privlačnosti planeta
 F | stalna sila | | N |
 E | napaka modela | E = x^2 + xy + y^2 | |
 \tau | integracijska spremenljivka | | |

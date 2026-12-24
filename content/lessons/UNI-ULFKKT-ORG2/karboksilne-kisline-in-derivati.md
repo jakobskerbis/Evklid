@@ -7,7 +7,7 @@ avtor: AI
 
 Na jezeru po škropljenju sadovnjaka izmerijo ostanek insekticida. Čez poldrugi mesec ga je polovico manj, čeprav ga nihče ni odstranil in sonce ga ne razgradi. Isto snov v hladilniku pri pH $5$ hranijo leta in se ji nič ne zgodi. Edina razlika je $\mathrm{OH^-}$: v jezeru je pH $8{,}2$ in hidroksidni ion v estrski vezi prereže molekulo na dva neškodljiva dela.
 
-Prav ta reakcija je jedro te lekcije. Estrska in amidna vez sta tista dva sklepa, s katerima narava in industrija sestavljata velike molekule — maščobe, beljakovine, poliestrska vlakna, plastenke, zdravilne učinkovine — in ju po potrebi tudi razdreta. Ko ocenjujemo, kako dolgo ostane onesnaževalec v okolju, ali se bo zdravilo med shranjevanjem razgradilo, koliko lugá porabi obrat za razgradnjo odpadne plastike in zakaj se beljakovina v vreli vodi ne razcepi, vsakič računamo z isto reakcijo: **nukleofilno acilno substitucijo**.
+Prav ta reakcija je jedro te lekcije. Estrska in amidna vez sta tista dva sklepa, s katerima narava in industrija sestavljata velike molekule — maščobe, beljakovine, poliestrska vlakna, plastenke, zdravilne učinkovine — in ju po potrebi tudi razdreta. Ko ocenjujemo, kako dolgo ostane onesnaževalec v okolju, ali se bo zdravilo med shranjevanjem razgradilo, koliko luga porabi obrat za razgradnjo odpadne plastike in zakaj se beljakovina v vreli vodi ne razcepi, vsakič računamo z isto reakcijo: **nukleofilno acilno substitucijo**.
 
 V prejšnji lekciji je nukleofil karbonilnemu ogljiku nekaj *dodal* in je produkt obdržal vse atome. Tu bo nukleofil nekaj dodal in nato nekaj *izgnal*. Iz te ene razlike sledijo vsa pravila, ki jih bomo potrebovali.
 
@@ -62,7 +62,11 @@ podnapis: Nukleofil se adira na acilni ogljik, nato izstopi skupina Z in dvojna 
 $$\text{acilklorid} > \text{anhidrid} > \text{ester} \approx \text{kislina} > \text{amid} > \text{karboksilat}$$
 **Dokaz.** Reaktivnost določata dva vpliva, ki gresta v isto smer. Prvi je stabilizacija izhodne spojine z resonanco: prosti elektronski par na $\mathrm{Z}$ se delokalizira v karbonil, kar zniža $\delta+$ na ogljiku. Dušik (amid) tak par odda najbolje, kisik estra slabše, klor zaradi slabega prekrivanja $3p$ in $2p$ orbital skoraj nič. Drugi je kakovost izstopajoče skupine: ta je tem boljša, čim šibkejša baza je ($\mathrm{Cl^-}$ s $\text{p}K_\text{a}$ konjugirane kisline $-7$ je najboljša, $\mathrm{{}^-OR}$ s $16$ slaba, $\mathrm{{}^-NR_2}$ s približno $38$ praktično nemogoča). Oba vpliva uvrstita amid na konec, acilklorid pa na začetek vrste. $\square$
 
-**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida estra ne moremo narediti brez vmesne hidrolize do kisline in ponovne aktivacije.
+**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida estra ne moremo narediti brez vmesne hidrolize do kisline in ponovne aktivacije. V skici izberi derivat in nukleofil ter pred vsakim poskusom napovej, katera skupina bo izstopila iz vmesnega produkta: vedno odide šibkejša baza. Primerjaj ester z amoniakom in amid z alkoholom.
+
+:::skica lestvica-derivatov/izstop
+opis: Interaktivna skica. Učenec izbere izhodni derivat in nukleofil. Slika pokaže tetraedrični vmesni produkt, primerja moč obeh baz v njem in na lestvici derivatov nariše dovoljeno ali prepovedano pot. Na začetku anhidrid reagira z amoniakom: izstopi karboksilat (4,8), ki je šibkejša baza od amidnega iona (38), in nastane amid. Obratna pot od amida k estru ali anhidridu ne steče, ker nukleofil spet odide.
+:::
 
 :::premisli
 Karboksilat $\mathrm{RCOO^-}$ je v vrsti čisto na koncu. Napovej, kaj se zgodi, če v estrenje kisline z alkoholom dodamo $\mathrm{NaOH}$ namesto $\mathrm{H_2SO_4}$.
@@ -70,7 +74,7 @@ Karboksilat $\mathrm{RCOO^-}$ je v vrsti čisto na koncu. Napovej, kaj se zgodi,
 Reakcije ne bo: $\mathrm{NaOH}$ kislino samo deprotonira v karboksilat, ta pa ima negativen naboj in nukleofila ne privlači. Estrenje zahteva kislino, ki karbonilni kisik protonira in $\delta+$ na ogljiku poveča.
 :::
 
-**Estrenje in hidroliza.** Fischerjevo estrenje je ravnotežna reakcija kisline in alkohola s kislim katalizatorjem; ravnotežno konstanto premaknemo s prebitkom enega reaktanta ali z odstranjevanjem vode. Vseh šest stopenj mehanizma je povratnih: protonacija karbonila, adicija alkohola, prenos protona, izstop vode, deprotonacija.
+**Estrenje in hidroliza.** Fischerjevo estrenje je ravnotežna reakcija kisline in alkohola s kislim katalizatorjem; ravnotežno konstanto premaknemo s prebitkom enega reaktanta ali z odstranjevanjem vode. Vseh šest stopenj mehanizma je povratnih: protonacija karbonila, adicija alkohola, oddaja protona, protonacija skupine $\mathrm{OH}$, izstop vode, deprotonacija.
 
 Hidroliza estra gre na dva načina, ki se bistveno razlikujeta:
 
@@ -87,7 +91,7 @@ $$t_{1/2} = \frac{\ln 2}{k_{\mathrm{OH}} \cdot [\mathrm{OH^-}]}$$
 
 Ker je $[\mathrm{OH^-}] = 10^{\text{pH}-14}$, se razpolovni čas pri vsaki enoti pH skrajša za faktor $10$. $\square$
 
-**Amidi.** Amidna vez je ravninska in togá: prosti par dušika je v konjugaciji s karbonilom, zato ima vez $\mathrm{C{-}N}$ delni značaj dvojne vezi in rotacija okoli nje je ovirana (prepreka okoli $75\,\mathrm{kJ/mol}$). Iz iste konjugacije sledi troje: amid je najmanj reaktiven derivat, dušik v njem ni bazičen (protonira se kisik) in amidna vez je v vodi pri nevtralnem pH obstojna tisočletja — brez nje beljakovine ne bi bile mogoče. Hidrolizo amida izsilimo s koncentrirano kislino ali bazo pri povišani temperaturi, v telesu pa jo opravijo encimi.
+**Amidi.** Amidna vez je ravninska in toga: prosti par dušika je v konjugaciji s karbonilom, zato ima vez $\mathrm{C{-}N}$ delni značaj dvojne vezi in rotacija okoli nje je ovirana (prepreka okoli $75\,\mathrm{kJ/mol}$). Iz iste konjugacije sledi troje: amid je najmanj reaktiven derivat, dušik v njem ni bazičen (protonira se kisik) in amidna vez je v vodi pri nevtralnem pH obstojna stoletja — brez nje beljakovine ne bi bile mogoče. Hidrolizo amida izsilimo s koncentrirano kislino ali bazo pri povišani temperaturi, v telesu pa jo opravijo encimi.
 
 Amid pripravimo iz acilklorida ali anhidrida z aminom (reaktivni derivat, hitro in kvantitativno), iz kisline in amina pa le ob aktivaciji ali ob segrevanju soli nad $150\,^\circ\mathrm{C}$. Prav to je razlog, da se v sintezi učinkovin namesto kisline uporabi anhidrid.
 

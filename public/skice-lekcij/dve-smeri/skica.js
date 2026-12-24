@@ -13,7 +13,7 @@ const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s
 
 const stanje = (a, b) => {
   if (!a && !b) return "Obe podjetji sta natanko po načrtu in taki ostaneta.";
-  if (!a) return "Našel si premico y = −x. Dela ob (1, 1) ni, zato se obe odstopanji umirita. Najmanjši premik s premice to pokvari.";
+  if (!a) return "Začetek je na premici y = −x. Dela ob (1, 1) ni, zato se obe odstopanji umirita. Najmanjši premik s premice to pokvari.";
   const kam = `obe odstopanji ${a > 0 ? "rasteta nad načrt" : "padata pod načrt"}`;
   if (!b) return `Začetek je na premici y = x. Dela ob (1, −1) ni, točka ostane na premici: ${kam}.`;
   return `Del ob (1, −1) hitro izgine, del ob (1, 1) pa raste. Zato na koncu ${kam}.`;
@@ -55,7 +55,8 @@ SKICE.razstavitev = (root) => {
     const [a, b] = del(t);
     const [x, y] = tocka(t);
     if (W) {
-      let s = `<clipPath id="okno"><path d="M${X(-R)} ${Y(R)}H${X(R)}V${Y(-R)}H${X(-R)}Z"/></clipPath>`;
+      g("okno").setAttribute("d", `M${X(-R)} ${Y(R)}H${X(R)}V${Y(-R)}H${X(-R)}Z`);
+      let s = "";
       for (const v of [-6, -4, -2, 2, 4, 6]) s += `<path class="mr" d="M${X(v)} ${Y(-R)}V${Y(R)}M${X(-R)} ${Y(v)}H${X(R)}"/>`;
       s += `<path class="smer" d="M${X(-R)} ${Y(-R)}L${X(R)} ${Y(R)}M${X(-R)} ${Y(R)}L${X(R)} ${Y(-R)}"/>`;
       s += `<path class="os" d="M${X(-R)} ${Y(0)}H${X(R)}M${X(0)} ${Y(-R)}V${Y(R)}"/>`;
