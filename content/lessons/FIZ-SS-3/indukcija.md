@@ -142,7 +142,7 @@ $S = \pi r^2$, $\Delta \Phi = S\,\Delta B$, $U_i = N \dfrac{\Delta \Phi}{\Delta 
 
 **Rešitev:**
 
-1. Ploščina zanke: $S = \pi \cdot (0{,}02\,\mathrm{m})^2 = 1{,}26\cdot10^{-3}\,\mathrm{m^2}$.
+1. Ploščina zanke: $S = \pi \cdot (0{,}02\,\mathrm{m})^2 \approx 1{,}26\cdot10^{-3}\,\mathrm{m^2}$.
 2. Sprememba pretoka: $\Delta \Phi = 1{,}26\cdot10^{-3}\,\mathrm{m^2} \cdot 1\,\mathrm{T} = 1{,}26\cdot10^{-3}\,\mathrm{V\,s}$.
 3. Čas v sekundah: $0{,}1\,\mathrm{ms} = 10^{-4}\,\mathrm{s}$. Zelo kratek čas je razlog za veliko napetost.
 4. Napetost: $U_i = \dfrac{1{,}26\cdot10^{-3}\,\mathrm{V\,s}}{10^{-4}\,\mathrm{s}} = 12{,}6\,\mathrm{V}$.

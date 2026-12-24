@@ -30,7 +30,7 @@ Kisik tvori $2$ vezi (eno s C, eno s H), ogljik še vedno $4$. Racionalna formul
 
 **Korak 3: isto naredimo z drugimi alkani.** Iz metana dobimo metanol, $\mathrm{CH_3OH}$. Iz propana propanol, $\mathrm{C_3H_7OH}$. Pri propanu je pomembno, na kateri ogljik pripnemo $\mathrm{{-}OH}$, zato ta ogljik označimo s številko: propan-1-ol ali propan-2-ol, tako kot pri alkenih.
 
-**Korak 4: posplošimo.** **Alkoholi** so organske spojine, ki imajo na verigi atomov C vezano hidroksilno skupino. Alkoholi z eno skupino $\mathrm{{-}OH}$ in samo enojnimi vezmi imajo splošno formulo $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.
+**Korak 4: posplošimo.** **Alkoholi** so organske spojine, ki imajo na verigi atomov C vezano hidroksilno skupino. Alkoholi brez obročev z eno skupino $\mathrm{{-}OH}$ in samo enojnimi vezmi imajo splošno formulo $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$.
 
 V simulaciji spodaj »3D: Metanol in etanol« poišči skupino $\mathrm{{-}OH}$ v etanolu. Nato izberi metanol in opazuj: molekuli se razlikujeta le za eno skupino $\mathrm{CH_2}$, skupina $\mathrm{{-}OH}$ pa je pri obeh enaka.
 
@@ -48,7 +48,7 @@ Tekočina. Skupine $\mathrm{{-}OH}$ sosednjih molekul se močno privlačijo, pod
 | $2$ | etan, $-89\,^\circ\text{C}$ | etanol, $78\,^\circ\text{C}$ |
 | $3$ | propan, $-42\,^\circ\text{C}$ | propan-1-ol, $97\,^\circ\text{C}$ |
 
-Ena skupina $\mathrm{{-}OH}$ dvigne vrelišče za več kot $100\,^\circ\text{C}$. Kratki alkoholi so zato tekočine.
+V tabeli je vrelišče alkohola povsod za več kot $100\,^\circ\text{C}$ višje kot pri alkanu. Kratki alkoholi so zato tekočine.
 
 **Topnost.** Alkani se z vodo ne mešajo. Metanol, etanol in propanol pa se z vodo mešajo v vsakem razmerju, ker je skupina $\mathrm{{-}OH}$ podobna vodi.
 
@@ -167,7 +167,7 @@ $m = 1\,\text{mol} \cdot 46\,\text{g/mol} = 46\,\text{g}$. Nastane $46\,\text{g}
 ## Povzetek
 
 - Alkohol nastane iz alkana, ko atom H zamenjamo s hidroksilno skupino $\mathrm{{-}OH}$; ime: alkan + -ol (metanol, etanol, propan-1-ol).
-- Splošna formula: $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$; etanol je $\mathrm{C_2H_5OH}$, $M = 46\,\text{g/mol}$.
+- Splošna formula (ena skupina $\mathrm{{-}OH}$, samo enojne vezi, brez obročev): $\mathrm{C}_n\mathrm{H}_{2n+1}\mathrm{OH}$; etanol je $\mathrm{C_2H_5OH}$, $M = 46\,\text{g/mol}$.
 - Skupina $\mathrm{{-}OH}$ močno dvigne vrelišče; kratki alkoholi so tekočine in se mešajo z vodo, daljši vse slabše.
 - Alkoholi niso baze: $\mathrm{{-}OH}$ je kovalentno vezan, raztopina je nevtralna.
 - Etanol nastaja z alkoholnim vrenjem glukoze; gori v $\mathrm{CO_2}$ in vodo.

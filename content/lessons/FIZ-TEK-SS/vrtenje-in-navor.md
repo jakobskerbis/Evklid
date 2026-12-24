@@ -167,7 +167,7 @@ Sile: $F_l = N_s$, $N_t = m g$, pogoj $k_l \ge \dfrac{F_l}{N_t}$
 4. S $\tan 70^\circ \approx 2{,}747$: $N_s = \dfrac{98{,}1\,\mathrm{N}}{5{,}494} \approx 17{,}9\,\mathrm{N}$.
 5. Vodoravno: $F_l = N_s \approx 17{,}9\,\mathrm{N}$. Navpično: $N_t = m g = 98{,}1\,\mathrm{N}$.
 6. Pogoj lepenja: $k_l \ge \dfrac{17{,}85}{98{,}1} \approx 0{,}18$.
-7. Odgovor: koeficient lepenja mora biti vsaj $0{,}18$. Dolžina kontrabasa ne vpliva. Bolj pokončen kontrabas (večji $\beta$) potrebuje še manj lepenja.
+7. Odgovor: koeficient lepenja mora biti vsaj približno $0{,}18$ (natančneje $0{,}182$). Dolžina kontrabasa ne vpliva. Bolj pokončen kontrabas (večji $\beta$) potrebuje še manj lepenja.
 
 ### Primer 4: zdaj ti – gramofon
 
@@ -198,7 +198,7 @@ $\alpha = \dfrac{0{,}050}{0{,}016875} \approx 2{,}96\,\mathrm{rad/s^2}$, nato $t
 - **Ročica je kar razdalja do prijemališča.** To velja samo, če je sila pravokotna. Pri poševni sili je ročica $d = r \sin\varphi$, pravokotna razdalja do nosilke. Pri sili, usmerjeni proti osi, je navor nič.
 - **Za ravnovesje je dovolj vsota sil nič.** Par sil ima vsoto nič, pa telo vseeno zavrti. Vedno zapiši oba pogoja: vsota sil in vsota navorov.
 - **Vztrajnostni moment je kar masa.** Enako težka obroč in krogla se ne kotalita enako hitro. Šteje, kako daleč od osi je masa: $J = \sum m_i r_i^2$.
-- **V $J = m r^2$ vstaviš dolžino telesa.** Vstaviti moraš razdaljo od osi in jo kvadrirati. Pri palici, ki se vrti okoli sredine, je to polovica njene dolžine.
+- **V $J = m r^2$ vstaviš dolžino telesa.** Vstaviti moraš razdaljo od osi in jo kvadrirati. Pri kroglicah na krajiščih palice, ki se vrti okoli sredine, je to polovica dolžine palice.
 
 ## Povzetek
 

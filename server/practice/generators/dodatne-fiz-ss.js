@@ -1394,9 +1394,12 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.5) {
           const t1 = r.int(-5, 15);
           const t2 = r.int(30, 60);
-          const p1 = r.dec(1.8, 3.2, 1);
+          const p0 = r.dec(1.8, 3.2, 1);
+          const kje = r.pick(["guma", "jeklenka", "kozarec"]);
+          // Verjeten absolutni tlak: v gumi 2,8–3,7 bar (1 bar več, kot kaže merilnik), v kozarcu 1,0–1,2 bar.
+          const p1 = kje === "guma" ? (p0 < 2.8 ? roundHalfUp(p0 + 1, 1) : p0) : kje === "kozarec" ? roundHalfUp(1 + (p0 - 1.8) / 7, 1) : p0;
           const p2 = (p1 * KT(t2)) / KT(t1);
-          const ctx = r.pick([`Tlak v pnevmatiki je pri $${t1}\\ ^\\circ\\mathrm{C}$ enak $${qty(tx(p1), "bar")}$. Po vožnji se zrak v njej segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, `Jeklenka z dušikom ima pri $${t1}\\ ^\\circ\\mathrm{C}$ tlak $${qty(tx(p1), "bar")}$. Na soncu se segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, `Zaprt kozarec za vlaganje ima pri $${t1}\\ ^\\circ\\mathrm{C}$ v sebi zrak s tlakom $${qty(tx(p1), "bar")}$; segrejemo ga na $${t2}\\ ^\\circ\\mathrm{C}$.`]);
+          const ctx = { guma: `Absolutni tlak v pnevmatiki je pri $${t1}\\ ^\\circ\\mathrm{C}$ enak $${qty(tx(p1), "bar")}$. Po vožnji se zrak v njej segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, jeklenka: `Jeklenka z dušikom ima pri $${t1}\\ ^\\circ\\mathrm{C}$ absolutni tlak $${qty(tx(p1), "bar")}$. Na soncu se segreje na $${t2}\\ ^\\circ\\mathrm{C}$.`, kozarec: `Zaprt kozarec za vlaganje ima pri $${t1}\\ ^\\circ\\mathrm{C}$ v sebi zrak z absolutnim tlakom $${qty(tx(p1), "bar")}$; segrejemo ga na $${t2}\\ ^\\circ\\mathrm{C}$.` }[kje];
           return T(
             `${ctx} Kolikšen je nov tlak, če se prostornina ne spremeni? Zaokroži na dve decimalki.`,
             num(p2, "bar", 2, [M(t1 !== 0 ? (p1 * t2) / t1 : NaN, "Temperaturo moraš pretvoriti v kelvine."), M((p1 * KT(t1)) / KT(t2), "Pri segrevanju se tlak poveča: $p \\propto T$.")]),
@@ -1413,7 +1416,7 @@ export const DODATNE_FIZ_SS = [
         const nn = (p * 1e5 * V * 1e-3) / (R_GAS * KT(t));
         const what = r.pick(["jeklenki", "posodi", "potapljaški jeklenki", "zaprti posodi"]); // »v njej«: samo ženski spol
         return T(
-          `V ${what} s prostornino $${V}\\ \\mathrm{L}$ je plin pri tlaku $${p}\\ \\mathrm{bar}$ in temperaturi $${t}\\ ^\\circ\\mathrm{C}$. Koliko molov plina je v njej? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$, $1\\ \\mathrm{bar} = 10^5\\ \\mathrm{Pa}$) Zaokroži na eno decimalko.`,
+          `V ${what} s prostornino $${V}\\ \\mathrm{L}$ je plin pri absolutnem tlaku $${p}\\ \\mathrm{bar}$ in temperaturi $${t}\\ ^\\circ\\mathrm{C}$. Koliko molov plina je v njej? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$, $1\\ \\mathrm{bar} = 10^5\\ \\mathrm{Pa}$) Zaokroži na eno decimalko.`,
           num(nn, "mol", 1, [M(t !== 0 ? (p * 1e5 * V * 1e-3) / (R_GAS * t) : NaN, "Temperaturo pretvori v kelvine."), M((p * V) / (R_GAS * KT(t)), "Tlak pretvori v pascale in prostornino v kubične metre.")]),
           "Uporabi plinsko enačbo; vse količine pretvori v osnovne enote (Pa, m³, K).",
           [dat("V", V, "L"), dat("p", p, "bar"), `t = ${t}\\ ^\\circ\\mathrm{C}`, K.R],
@@ -1425,18 +1428,18 @@ export const DODATNE_FIZ_SS = [
       const kind = r.pick(["masa", "mehurcek", "gostota"]);
       if (kind === "masa") {
         const G = r.pick([
-          { name: "kisika", f: "O_2", M: 32 },
-          { name: "dušika", f: "N_2", M: 28 },
-          { name: "helija", f: "He", M: 4 },
-          { name: "ogljikovega dioksida", f: "CO_2", M: 44 },
-          { name: "argona", f: "Ar", M: 40 },
+          { name: "kisik", f: "O_2", M: 32 },
+          { name: "dušik", f: "N_2", M: 28 },
+          { name: "helij", f: "He", M: 4 },
+          { name: "ogljikov dioksid", f: "CO_2", M: 44 },
+          { name: "argon", f: "Ar", M: 40 },
         ]);
         const p = r.int(20, 200);
         const V = r.int(2, 50);
         const t = r.int(5, 35);
         const m = (p * 1e5 * V * 1e-3 * G.M * 1e-3) / (R_GAS * KT(t));
         return T(
-          `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${G.name} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{g/mol}$) pri tlaku $${p}\\ \\mathrm{bar}$ in temperaturi $${t}\\ ^\\circ\\mathrm{C}$. Kolikšna je masa plina? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na dve decimalki.`,
+          `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${G.name} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{g/mol}$) pri absolutnem tlaku $${p}\\ \\mathrm{bar}$ in temperaturi $${t}\\ ^\\circ\\mathrm{C}$. Kolikšna je masa plina? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na dve decimalki.`,
           num(m, "kg", 2, [M((p * 1e5 * V * 1e-3 * G.M * 1e-3) / (R_GAS * t), "Temperaturo pretvori v kelvine."), M((p * 1e5 * V * 1e-3) / (R_GAS * KT(t)), "To je množina snovi v molih; pomnoži jo še z molsko maso.")]),
           "Iz plinske enačbe izračunaj množino snovi, nato maso. Pazi na enote: Pa, m³, K, kg/mol.",
           [dat("V", V, "L"), dat("p", p, "bar"), `t = ${t}\\ ^\\circ\\mathrm{C}`, dat("M", G.M, "g/mol"), K.R],

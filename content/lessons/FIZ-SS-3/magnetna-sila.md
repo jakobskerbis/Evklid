@@ -62,7 +62,7 @@ V simulaciji spodaj, »Naboj v magnetnem polju«, izberi proton, hitrost $2\cdot
 :::premisli
 Proton in elektron priletita z enako hitrostjo pravokotno v isto polje. Kateri opiše manjši krog in v katero smer zavije?
 ---
-Elektron. Ima enako velik naboj, a skoraj $2000$-krat manjšo maso, zato je $r = \dfrac{mv}{eB}$ toliko manjši. Ker je negativen, zavije v nasprotno smer kot proton.
+Elektron. Ima enako velik naboj, a približno $1800$-krat manjšo maso, zato je $r = \dfrac{mv}{eB}$ toliko manjši. Ker je negativen, zavije v nasprotno smer kot proton.
 :::
 
 **6. Primerjava: tir v električnem polju.** Med ploščama nabitega kondenzatorja je homogeno električno polje $\vec E$. Na naboj deluje sila $F = e E$ v smeri polja (na elektron v nasprotni smeri), ne glede na hitrost. Če naboj prileti pravokotno na polje, se giblje kot vodoravno vržen kamen:

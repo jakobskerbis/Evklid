@@ -63,7 +63,10 @@ function numberLineFigure(f) {
     ticks += `<line x1="${X(x)}" y1="${Y - 7}" x2="${X(x)}" y2="${Y + 7}" class="tick"/><text x="${X(x)}" y="${Y + 28}" text-anchor="middle" class="${x === f.x0 ? "strong" : ""}">${x < 0 ? "−" + -x : x}</text>`;
   }
   const end = f.dir < 0 ? P - 8 : W - P + 8;
-  return `<figure class="fig wide"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("task.lineAria")}">
+  // Bralnik zaslona dobi iste podatke kot slika: kje je krožec, ali je poln in katera stran je označena (AUDIT-302).
+  const levo = f.dir < 0;
+  const opis = f.closed ? (levo ? "task.lineClosedLeft" : "task.lineClosedRight") : levo ? "task.lineOpenLeft" : "task.lineOpenRight";
+  return `<figure class="fig wide"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t(opis, { x: f.x0 < 0 ? "−" + -f.x0 : f.x0 })}">
     <defs><marker id="${id}a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow"/></marker>
       <marker id="${id}b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ray-arrow"/></marker></defs>
     <rect x="0" y="0" width="${W}" height="${H}" rx="14" class="paper"/>
