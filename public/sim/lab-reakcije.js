@@ -559,23 +559,28 @@ export function labHitrost(el, opts = {}) {
   }
   // Surova jetra se burno penijo (ocena).
   const penaPeroksida = (b) => (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0);
-  let fotoK = null, fotoKBila = false; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
-  // Če pozneje odpove sloj stojala (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
-  const odpovedK = () => (mode === "mg" || mode === "h2o2") && fotoKBila && foto.pripravljen && !fotoK.pripravljen;
+  let fotoK = null, fotoKBila = false, fotoKOd = 0; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
+  // Če sloj stojala odpove ali se v 8 s ne naloži (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
+  const odpovedK = () => (mode === "mg" || mode === "h2o2") && foto.pripravljen && fotoK && !fotoK.pripravljen && (fotoKBila || Date.now() - fotoKOd > 8000);
+  const kaziGumb = (v) => { const g = el.querySelector(".lab-foto-gumb"); if (g && g.getAttribute("aria-pressed") !== v) g.setAttribute("aria-pressed", v); };
   el.addEventListener("click", (e) => {
     if (!e.target.closest?.(".lab-foto-gumb") || !odpovedK()) return;
     e.stopPropagation();
-    e.target.closest(".lab-foto-gumb").setAttribute("aria-pressed", "true");
+    kaziGumb("true");
     fotoK = null;
     fotoKBila = false;
     draw();
   }, true);
   function narisiFoto(st) {
     const brizga = mode === "mg" || mode === "h2o2";
-    if (brizga) fotoK ??= fotoPoskus("kovine", svg, null, () => draw(), OKNA_KOVINE);
+    if (brizga && !fotoK) {
+      fotoKOd = Date.now();
+      fotoK = fotoPoskus("kovine", svg, null, () => draw(), OKNA_KOVINE);
+    }
     const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
     if (brizga && fotoK.pripravljen) fotoKBila = true;
-    else if (odpovedK()) el.querySelector(".lab-foto-gumb")?.setAttribute("aria-pressed", "false");
+    if (pripravljeno) kaziGumb("true");
+    else if (odpovedK()) kaziGumb("false");
     if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();
@@ -588,7 +593,7 @@ export function labHitrost(el, opts = {}) {
     else fotoK.risi((o, K) => {
       // peroksid: osnova (stojalo, brizga, lupa) brez opozoril bučke, bučka s peroksidom pride čeznjo
       risiKovine(o, K, mode === "mg" ? st : { ...st, V: 50, pena: 0, barva: null }, P, mehurcki);
-      if (st.kopel) label(o.g, 6, 294, `v vodni kopeli ${st.kopel}${nb}°C (kopel ni na sliki)`, "lab-ek-miza", "start");
+      if (st.kopel) label(o.g, 6, 294, `vodna kopel ${st.kopel}${nb}°C (ni na sliki)`, "lab-ek-miza", "start");
       if (mode === "mg") oznaciStanje(o, st);
       else if (st.V) foto.risi((oP, meta) => risiPeroksid(oP, meta, st, K, P, mehurcki));
       else oznaciStanje(o, st);

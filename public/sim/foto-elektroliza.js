@@ -115,8 +115,8 @@ export function risiElektrolizo(o, meta, st, P, mehurcki) {
   else napis(X[1] + 58, K.amVrh[1] - 8, "ampermeter", "start");
   // vtičnice zakrijejo vtiči, zato so napisane nad njimi (kot pri galvanskem členu)
   const vt = st.am.obmocje === "10" ? "10A" : "mA", yVt = K.amVticnice.COM[1] - 12, malo = BELO.replace("12px", "10.5px");
-  napis(K.amVticnice[vt][0] + 4, yVt, vt.replace("10A", "10 A"), "end", "lab-ek-miza", malo);
-  napis(K.amVticnice.COM[0] - 3, yVt, "COM", "start", "lab-ek-miza", malo);
+  napis(K.amVticnice[vt][0] + 2, yVt, vt.replace("10A", "10 A"), "end", "lab-ek-miza", malo);
+  napis(K.amVticnice.COM[0] - 1, yVt, "COM", "start", "lab-ek-miza", malo);
   napis(K.psu[0] + 10, K.psuZasloni[0][0][1] - 19, "napajalnik 0–12 V");
   const d = K.merilo50[1] - K.merilo50[0];
   s("path", { d: `M8,452 V456 H${8 + d} V452`, class: "lab-scale", style: "stroke:#1f2933" }, o.g);

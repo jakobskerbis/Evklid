@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { visinaIzProstornine } from "../../public/sim/foto.js";
-import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti } from "../../public/sim/foto-hitrost.js";
+import { OKNA_HITROST, prikazMarmorja, kljucHitrosti, eksponentMotnosti, visiniPene } from "../../public/sim/foto-hitrost.js";
 import { MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KATALIZATORJI, PEROKSID, TIO, MarmorBench, TiosulfatBench } from "../../public/sim/lab-model-reakcije.js";
 
 const meta = (p) => JSON.parse(fs.readFileSync(`public/sim/foto/${p}/meta.json`, "utf8"));
@@ -78,4 +78,14 @@ test("hitrost: križ na sliki izgine tako kot v modelu (kontrast nad sredino kri
     assert.ok(t0 ** (k / 2) >= T.vidnost(), "plitvejša raztopina je manj motna");
   }
   assert.ok(T.vidnost() < 0.05, "po 48 s križa skoraj ni več");
+});
+
+test("hitrost: pena pri peroksidu je nad gladino, višja pri več pene in ne sega iz bučke", () => {
+  const F = JSON.parse(fs.readFileSync("public/sim/foto/hitrost/meta.json", "utf8")).bucka;
+  let prej = 0;
+  for (const pena of [5, 20, 60]) {
+    const [h0, h1] = visiniPene(F, { V: 25, pena });
+    assert.ok(Number.isFinite(h1) && h1 > h0 + 1 && h1 > prej && h1 < F.visina, `pena ${pena} mL: ${h0} do ${h1} mm`);
+    prej = h1;
+  }
 });

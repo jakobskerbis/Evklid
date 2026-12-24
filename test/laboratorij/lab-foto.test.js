@@ -774,6 +774,11 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     await p.locator("#m").getByText(/^Mg/).first().click();
     await stanje("false");
     assert.equal(await p.locator("svg.lab-foto-on image").count(), 0, "namesto nepopolne fotografije je risba");
+    // marmor stojala ne potrebuje: fotografija je spet tu in gumb to pokaže; pri magneziju okvara ostane
+    await p.locator("#m").getByText(/^marmor \+ HCl/).first().click();
+    await stanje("true");
+    await p.locator("#m").getByText(/^Mg \+ HCl/).first().click();
+    await stanje("false");
     await p.unroute(/\/k-bat-zunaj@/);
     await p.locator(".lab-foto-gumb").evaluate((e) => e.click());
     await stanje("true");

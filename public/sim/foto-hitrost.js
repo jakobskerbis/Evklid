@@ -6,7 +6,7 @@
 import { s, label } from "./kit.js";
 import { visinaIzProstornine, eksponent } from "./foto.js";
 import { zaslon, zaslonBesedilo, visinaPene } from "./foto-co2.js";
-import { okvirPlasti, obrisPene } from "./foto-kovine.js";
+import { okvirPlasti } from "./foto-kovine.js";
 
 export const OKNA_HITROST = { marmor: [0, 0, 400, 300], dnoM: [192, 8, 200, 92], tio: [0, 0, 400, 300], kriz: [242, 8, 150, 150], p: [0, 0, 400, 300], dnoP: [4, 4, 150, 92] };
 const TEMNO = "font-size:13px;fill:#1f2933", PISAVA = "font-size:13px";
@@ -111,13 +111,15 @@ const polKupcka = (kos, pk, meta) => {
   return Math.min(26, kos.oblika === "veliki" ? (pk.n > 1 ? 14 : 6) : d * 0.55 * Math.sqrt(pk.n) + d / 2) * pk.f;
 };
 
-// Pas pene med gladino tekočine (y0) in vrhom pene (y1): spodnji rob sledi sprednjemu loku gladine, zgornji zadnjemu in je valovit.
+// Pas pene med gladino tekočine (y0) in vrhom pene (y1), širok od xa do xb ali (null) do stene bučke: spodnji rob sledi sprednjemu loku gladine, zgornji zadnjemu in je valovit.
 function pasPene(xa, xb, cx, y1, y0, r1, r0, sin, k) {
   const n = 24, x = (i) => cx + ((2 * i) / n - 1) * 1.02, tocke = [];
   const lok = (r, i) => Math.sqrt(Math.max(0, 1 - ((2 * i) / n - 1) ** 2)) * r * sin;
   for (let i = 0; i <= n; i++) tocke.push([cx + (x(i) - cx) * r1, y1 - lok(r1, i) * 0.6 - k * (0.5 + 0.45 * Math.sin(i * 2.1) + 0.3 * Math.sin(i * 4.7 + 1))]);
   for (let i = n; i >= 0; i--) tocke.push([cx + (x(i) - cx) * r0, y0 + lok(r0, i)]);
-  return `M${xa},${tocke[0][1].toFixed(2)} L${tocke.slice(0, n + 1).map((t) => t.map((v) => v.toFixed(2)).join()).join(" L")} L${xb},${tocke[n][1].toFixed(2)} L${xb},${tocke[n + 1][1].toFixed(2)} L${tocke.slice(n + 1).map((t) => t.map((v) => v.toFixed(2)).join()).join(" L")} L${xa},${tocke.at(-1)[1].toFixed(2)} Z`;
+  const niz = (t) => t.map((q) => q.map((v) => v.toFixed(2)).join()).join(" L"), zg = tocke.slice(0, n + 1), sp = tocke.slice(n + 1);
+  if (xa == null) return `M${niz(zg)} L${niz(sp)} Z`; // ob steni stožca
+  return `M${niz([[xa, zg[0][1]], ...zg, [xb, zg[n][1]], [xb, sp[0][1]], ...sp, [xa, sp[n][1]]])} Z`;
 }
 // Pena v povečavi dna: isti pas kot na glavni sliki, v merilu povečave.
 function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
@@ -125,21 +127,31 @@ function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
   s("path", { d: pasPene(m.x, m.x + m.w, cx, yD - h1 * k, yD - h0 * k, r(h1), r(h0), sin, k) }, s("clipPath", { id }, o.defs));
   o.slika(sloj, s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, w));
 }
-// Pena, ki je šla čez rob: neenakomeren curek mehurčkov po zunanji steni in lužica na skledi tehtnice (r = zunanji polmer bučke pri višini h).
-function prelitaPena(o, g, { cx, yD, yV, k, kx, r }) {
-  const H = (yD - yV) / k, sl = s("g", { class: "lab-foto-hit-prelito" }, g), luza = cx + r(0) * 0.86, n = 230, obroba = { stroke: "rgb(112 115 110 / 0.5)", "stroke-width": 0.2 };
+// Pena, ki je šla čez rob: po zunanji steni bučke, čez skledo in ohišje tehtnice na mizo (zato je tehtnica ne tehta več).
+// r = zunanji polmer bučke pri višini h; mere tehtnice so iz izrisa (skleda Ø 120 mm, ohišje široko 160 mm).
+function prelitaPena(o, g, { cx, yD, yV, yM, k, kx, r }) {
+  const H = (yD - yV) / k, sl = s("g", { class: "lab-foto-hit-prelito" }, g), obroba = { stroke: "rgb(112 115 110 / 0.5)", "stroke-width": 0.2 };
   const krog = (x, y, q) => `M${(x - q).toFixed(2)},${y.toFixed(2)}a${q.toFixed(2)},${q.toFixed(2)} 0 1 0 ${(2 * q).toFixed(2)},0a${q.toFixed(2)},${q.toFixed(2)} 0 1 0 ${(-2 * q).toFixed(2)},0`;
-  // sredina in polovična širina curka: širši pri robu in na dnu, vmes se zoži; zaporedje je stalno, da slika ne utripa
-  const sredina = (t) => cx + r(H * (1 - t)) * (0.8 + 0.05 * Math.sin(t * 5)), pol = (t) => (1.7 + 0.9 * (1 - t) ** 3 + 2 * t ** 4 + 0.7 * Math.sin(t * 9 + 1)) * kx, vrsta = Array.from({ length: 25 }, (_, i) => i / 24);
-  s("ellipse", { cx: luza, cy: yD + 1.6, rx: 15 * kx, ry: 2.5, fill: "rgb(226 228 225 / 0.8)", ...obroba }, sl);
-  const rob = (z) => vrsta.map((t) => `${(sredina(t) + z * pol(t)).toFixed(2)},${(yD - H * (1 - t) * k).toFixed(2)}`);
+  // pot [x, y, polovična širina]: bučka, skleda, čez rob sklede na ohišje, po desni strani ohišja na mizo
+  const pot = Array.from({ length: 13 }, (_, i) => { const t = i / 12; return [cx + r(H * (1 - t)) * (0.8 + 0.05 * Math.sin(t * 5)), yD - H * (1 - t) * k, 1.7 + 0.9 * (1 - t) ** 3 + 0.7 * Math.sin(t * 9 + 1)]; });
+  pot.push([cx + 45 * kx, yD + 2.6, 1.9], [cx + 58 * kx, yD + 2.2, 1.6], [cx + 60.5 * kx, yD + 4.5, 1.3], [cx + 61.5 * kx, yD + 12.5, 1.5], [cx + 72 * kx, yD + 14, 1.5], [cx + 79.5 * kx, yD + 17, 1.3], [cx + 80.2 * kx, yD + 45, 0.9], [cx + 80.4 * kx, yM + 3, 1.4]);
+  const luza = [cx + 87 * kx, yM + 4.6];
+  s("ellipse", { cx: luza[0], cy: luza[1], rx: 11 * kx, ry: 2.1, fill: "rgb(226 228 225 / 0.8)", ...obroba }, sl);
+  const rob = (z) => pot.map(([x, y, w], i) => {
+    const [p, q] = [pot[Math.max(0, i - 1)], pot[Math.min(pot.length - 1, i + 1)]], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return `${(x - ((q[1] - p[1]) / d) * w * z).toFixed(2)},${(y + ((q[0] - p[0]) / d) * w * z).toFixed(2)}`;
+  });
   s("path", { d: `M${rob(-1).join(" L")} L${rob(1).reverse().join(" L")} Z`, fill: "rgb(222 224 219 / 0.75)" }, sl);
-  let d = "";
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), a = (i * 0.7549) % 1, b = (i * 0.5698 + 0.3) % 1;
-    d += krog(sredina(t) + (a - 0.5) * 2 * pol(t), yD - H * (1 - t) * k + (b - 0.5), 0.35 + 0.5 * b * b);
+  let d = "", n = 0;
+  const u = (f, z = 0) => (n * f + z) % 1; // stalno zaporedje, da slika ne utripa
+  for (let i = 1; i < pot.length; i++) {
+    const [x0, y0, w0] = pot[i - 1], [x1, y1, w1] = pot[i], l = Math.hypot(x1 - x0, y1 - y0), m = Math.ceil(l * 1.9);
+    for (let j = 0; j < m; j++, n++) {
+      const t = (j + u(0.31)) / m, z = (u(0.7549) - 0.5) * 2 * (w0 + (w1 - w0) * t), q = 0.35 + 0.5 * u(0.5698, 0.3) ** 2;
+      d += krog(x0 + (x1 - x0) * t - ((y1 - y0) / l) * z, y0 + (y1 - y0) * t + ((x1 - x0) / l) * z, q);
+    }
   }
-  for (let i = 0; i < 40; i++) d += krog(luza + (((i * 0.7549) % 1) - 0.5) * 24 * kx, yD + 1.4 + (((i * 0.5698) % 1) - 0.5) * 3, 0.35 + 0.5 * ((i * 0.31) % 1));
+  for (let i = 0; i < 34; i++, n++) d += krog(luza[0] + (u(0.7549) - 0.5) * 18 * kx, luza[1] + (u(0.5698) - 0.5) * 2.6, 0.35 + 0.5 * u(0.31));
   s("path", { d, fill: "rgb(240 241 237)", ...obroba }, sl);
 }
 
@@ -159,7 +171,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
     o.slika("m-pena", o.mehko("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g)));
   }
   if (poln && st.vata) o.slika("m-vata", o.mehko("m-vata", g));
-  if (st.prelito) prelitaPena(o, g, { cx, yD, yV: S.buckaVrh[1], k, kx, r: (h) => (lin(F.polmer, h) + 2) * kx });
+  if (st.prelito) prelitaPena(o, g, { cx, yD, yV: S.buckaVrh[1], yM: S.pult, k, kx, r: (h) => (lin(F.polmer, h) + 2) * kx });
   if (kos && st.mehurcki) {
     const w = 2 * polKupcka(kos, pk, meta) * kx;
     mehurcki(P.g, { x: cx, w, y0: yD - 2, y1: yL + 1, n: [0, 3, 8, 15, 26][st.mehurcki], r: [0.35, 0.9], v: 150 * k, key: 3 });
@@ -209,12 +221,21 @@ export function risiTiosulfat(o, meta, st) {
   // ---- pogled od zgoraj skozi raztopino
   const w = o.okno("kriz"), [ox, oy, ow, oh] = o.okna.kriz;
   o.slika(st.V > 0 ? "kriz" : "kriz-prazen", w);
-  if (st.V > 0) motnost(o, w, "kriz-maska", kM);
+  if (st.V > 0) {
+    motnost(o, w, "kriz-maska", kM);
+    // ob poševni steni je pot skozi raztopino krajša, a tja se siplje svetloba iz cele raztopine: krak križa ob robu ne ostane viden dlje kot sredina
+    const { sredina: [x, y], polmer } = meta.sidra.kriz, id = o.id("k"), gr = s("radialGradient", { id }, o.defs), a = 1 - (st.vidnost ?? 1);
+    for (const [q, f] of [[0.6, 0], [0.82, 0.85], [0.96, 0.85], [1, 0]]) s("stop", { offset: q, "stop-color": `rgb(${ZVEPLO.join(",")})`, "stop-opacity": (f * a).toFixed(3) }, gr);
+    s("circle", { cx: x, cy: y, r: polmer * 1.02, fill: `url(#${id})` }, w);
+  }
   w.dataset.motnost = (1 - (st.vidnost ?? 1)).toFixed(3); // delež, za katerega je križ zakrit
   w.okvir();
   napis(o, ox + ow, oy + oh + 14, "pogled od zgoraj", "lbl", "end", PISAVA);
   stanje(o, st, (z, q) => zaslonBesedilo(z, S.lcdStoparica, meta.zasloni.stoparica, sekunde(q.cas), "s", "lab-foto-hit-lcd"));
 }
+
+// Višini gladine in vrha pene nad dnom bučke [mm] pri V mL raztopine in pena mL pene.
+export const visiniPene = (F, { V, pena }) => [visinaIzProstornine(F.VodH, V), visinaPene(F, V, Math.min(120, pena || 0), null)];
 
 // h2o2 (čez risiKovine): { zamasek, kat, raztopljen (KI), pena (mL), barva }; K = meta poskusa kovine
 export function risiPeroksid(o, meta, st, K, P, mehurcki) {
@@ -227,8 +248,9 @@ export function risiPeroksid(o, meta, st, K, P, mehurcki) {
   if (st.barva) obarvaj(o, c, `${ime}-debelina`, st.barva);
   if (st.pena > 2) {
     // izrisana pena iz bučke na tehtnici (ista bučka in naklon kamere), pomanjšana na merilo tega pogleda
-    const id = o.id("e"), M = meta.sidra.marmor.buckaDno, q = meta.merila.p / meta.merila.marmor;
-    s("path", { d: obrisPene(K, "bucka", st, S, K.merila.kovine, K.merila.vodoravno.kovine).d }, s("clipPath", { id }, o.defs));
+    const id = o.id("e"), M = meta.sidra.marmor.buckaDno, q = meta.merila.p / meta.merila.marmor, F = meta.bucka, kP = K.merila.kovine, r = (h) => lin(F.polmer, h) * K.merila.vodoravno.kovine;
+    const [h0, h1] = visiniPene(F, st);
+    s("path", { d: pasPene(null, null, S.os, S.buckaDno - h1 * kP, S.buckaDno - h0 * kP, r(h1), r(h0), Math.sin((meta.merila.visinaKamere.p * Math.PI) / 180), kP) }, s("clipPath", { id }, o.defs));
     o.slika("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g), { transform: `translate(${S.os} ${S.buckaDno}) scale(${q}) translate(${-M[0]} ${-M[1]})` });
   }
   const h = visinaIzProstornine(K.bucka.VodH, st.V), x = S.kovina[0];
@@ -238,7 +260,8 @@ export function risiPeroksid(o, meta, st, K, P, mehurcki) {
     const d = plast(w);
     o.slika(vidna ? `dnoP-${st.kat}` : "dnoP", d);
     if (st.barva) obarvaj(o, d, "dnoP-debelina", st.barva);
-    if (st.pena > 2) penaPovecave(o, w, "dnoP-pena", { cx: D[0], yD: D[1], h0: h, h1: visinaPene(K.bucka, st.V, Math.min(120, st.pena), null), k: kd, kx: meta.merila.vodoravno.dnoP, polmer: K.bucka.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoP * Math.PI) / 180) });
+    const [h0, h1] = visiniPene(meta.bucka, st);
+    if (st.pena > 2) penaPovecave(o, w, "dnoP-pena", { cx: D[0], yD: D[1], h0, h1, k: kd, kx: meta.merila.vodoravno.dnoP, polmer: meta.bucka.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoP * Math.PI) / 180) });
     w.okvir();
     label(w.zunaj, 75, 13, "dno bučke, 4×", "lbl small");
     if (st.mehurcki) mehurcki(okvirPlasti(P, ox, oy, ow, oh), { x: ox + D[0], w: 110, y0: oy + D[1] - 4, y1: oy + D[1] - h * kd + 2, n: [0, 3, 8, 15, 24][st.mehurcki], r: [0.7, 2.2], v: 40 * kd, key: 9 });

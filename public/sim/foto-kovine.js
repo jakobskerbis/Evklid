@@ -93,7 +93,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.tekocina(ime, `${ime}-debelina`, st.barva, w);
     kovina(o, w, meta, "dno", pos, pk, st, `${ime}-debelina`);
     w.okvir();
-    label(w.zunaj, 75, 13, `kovina, povečano ${Math.round(kd / k)}×`, "lbl small");
+    label(w.zunaj, 75, 13, `kovina, ${Math.round(kd / k)}×`, "lbl small");
     if (st.mehurcki > 0) {
       const [ox, oy, ow, oh] = OKNA_KOVINE.dno, yl = (pos === "casa" ? D.casaDno : D.buckaDno) - visinaIzProstornine(Bm.VodH, st.V) * kd;
       const [xa, xb, yt] = meta.kovina.obseg[`dno-${pos}-${pk.obl}`];
@@ -109,7 +109,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.slika("lupa-bat", w);
     lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11, OKNA_KOVINE.lupa[2]);
     w.okvir();
-    label(w.zunaj, 230, 12, `rob bata, povečano ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
+    label(w.zunaj, 230, 12, `rob bata, ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
   }
 }
 
