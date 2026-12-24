@@ -210,7 +210,7 @@ $f = (72 \pm 4)$ udarcev na minuto, $\delta = \dfrac{4}{72} \approx 0{,}056 \app
 - **»Več decimalk je bolj natančno.«** Kalkulator izpiše $172{,}46$, zato kdo zapiše $(172{,}46 \pm 0{,}36)\,\text{cm}$. Stotinke tu nimajo pomena, saj napaka sega že v desetinke. Napako zaokroži na eno veljavno mesto, povprečje pa na isto decimalno mesto.
 - **Primerjanje absolutnih napak.** »$50\,\text{g}$ je manj kot $0{,}5\,\text{kg}$, torej je dojenček stehtan natančneje.« Absolutna napaka sama ne pove, kako dobra je meritev, ker je ne primerja z velikostjo količine. Za primerjavo uporabi relativno napako.
 - **Obrnjen ulomek ali pozabljeni odstotki.** Pri $\Delta V = 5\,\text{ml}$ in $V = 250\,\text{ml}$ kdo izračuna $\dfrac{250}{5} = 50$ ali zapiše $0{,}02\,\%$. Pravilno je $\dfrac{5}{250} = 0{,}02 = 2\,\%$: napaka je zgoraj, za odstotke množimo s $100$.
-- **Razpon namesto odstopanja.** Kdo za absolutno napako vzame razliko med največjo in najmanjšo meritvijo. To je širina celega pasu, napaka pa sega od povprečja le do enega roba, torej približno polovico razpona.
+- **Razpon namesto odstopanja.** Kdo za absolutno napako vzame razliko med največjo in najmanjšo meritvijo. To je širina celega pasu, napaka pa sega od povprečja le do bolj oddaljenega roba, torej manj kot cel razpon.
 - **»Pazljiv merilec nima napake.«** Tudi ko dobiš večkrat isto število, je napaka vsaj en razdelek merila. Natančnost omejuje že merilo samo.
 
 ## Povzetek

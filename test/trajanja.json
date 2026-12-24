@@ -570,6 +570,8 @@
 "test/practice/tretji-koren.test.js":0.6,
 "test/placila/trgovina-placila.test.js":20.7,
 "test/vsebina/ucbenik-kazalo.test.js":39.4,
+"test/vsebina/ucbenik-pdf-naslov.test.js":60,
+"test/vsebina/ucbenik-pdf-skice.test.js":90,
 "test/vsebina/ucbenik-pdf-vnaprej.test.js":36,
 "test/vsebina/ucbenik-pdf.test.js":5,
 "test/vsebina/ucbenik-ravni.test.js":0.9,

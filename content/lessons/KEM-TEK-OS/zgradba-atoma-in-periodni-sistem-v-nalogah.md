@@ -188,7 +188,7 @@ $64{,}93 - 2x_1 = 63{,}55$, torej $2x_1 = 1{,}38$ in $x_1 = 0{,}69 = 69\,\%$. Ba
 - Masno število $A$ = protoni + nevtroni, zato $N = A - Z$.
 - Izotopi istega elementa imajo enako protonov, različno nevtronov.
 - Relativna atomska masa je uteženo povprečje: $A_r = x_1 \cdot A_1 + x_2 \cdot A_2$ (za vsak dodatni izotop še en člen).
-- Lupine: 2, 8, 8 (prvih 20 elementov). Perioda = število lupin, glavna skupina = število zunanjih elektronov (zadnja števka).
+- Lupine: 2, 8, 8 (prvih 20 elementov). Perioda = število lupin, glavna skupina = število zunanjih elektronov (zadnja števka; izjema je helij).
 - Ion: kovine oddajo elektrone (pozitivni ioni), nekovine jih sprejmejo (negativni ioni); $n_e = Z - q$.
 - Navzdol po skupini atom raste, v desno po periodi se manjša. Kovinski značaj raste navzdol in v levo.
 

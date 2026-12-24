@@ -17,7 +17,7 @@ Med Marsom in Jupitrom je **asteroidni pas** z ogromno skalnatimi telesi. Za Nep
 
 Po Osončju letijo tudi drobna kamnita ali kovinska telesa, od zrnca prahu do nekaj metrov velika. Imenujemo jih **meteoroidi**; mnogi so drobci asteroidov ali prah, ki ga za sabo pusti komet. Ko meteoroid z veliko hitrostjo prileti v ozračje, zrak pred njim se močno stisne in segreje. Telo zažari in večinoma izpari. Svetlo sled na nebu imenujemo **meteor** ali zvezdni utrinek. Kos, ki pot skozi ozračje preživi in pade na tla, je **meteorit**. Na kratko: meteoroid je telo v vesolju, meteor svetloba v ozračju, meteorit kamen na tleh.
 
-Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je povprečna razdalja med Zemljo in Soncem: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+Razdalje v Osončju merimo v **astronomskih enotah**. Ena astronomska enota je povprečna razdalja med Zemljo in Soncem: $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 
 **2. Kroženje, ki ga že poznaš.** Kamen na vrvici kroži, ker ga vrvica vleče proti središču. Sila proti središču je **centripetalna sila** $F_\mathrm{c} = \dfrac{m v^2}{r}$. Hitrost kamna je stalna, tir je krožnica, obhodni čas pa izbereš sam: hitreje ko vrtiš, krajši je.
 
@@ -32,7 +32,7 @@ Planet okoli Sonca je kamnu podoben, a se od njega razlikuje v treh stvareh:
 
 Iz teh razlik so zrasli trije Keplerjevi zakoni.
 
-**3. Prvi zakon: elipsa.** Planeti krožijo po **elipsah**. Sonce je v enem od dveh **gorišč** elipse, ne v njenem središču. Elipso narišeš z vrvico, ki jo pripneš na dva žebljička in napeto vodiš s svinčnikom; žebljička sta gorišči. Polovica najdaljšega premera elipse je **velika polos** $a$. Za planet je to povprečna razdalja od Sonca.
+**3. Prvi zakon: elipsa.** Planeti krožijo po **elipsah**. Sonce je v enem od dveh **gorišč** elipse, ne v njenem središču. Elipso narišeš z vrvico, ki jo pripneš na dva žebljička in napeto vodiš s svinčnikom; žebljička sta gorišči. Polovica najdaljšega premera elipse je **velika polos** $a$. Za planet je to povprečje najmanjše in največje razdalje od Sonca.
 
 Tiri planetov so skoraj krožnice. Zemlja je Soncu najbližje $147{,}1$ milijona kilometrov, najdlje $152{,}1$ milijona kilometrov. Kometi pa imajo zelo podolgovate elipse.
 
@@ -96,8 +96,8 @@ Tretji Keplerjev zakon za dve telesi okoli Sonca: $\dfrac{T_\mathrm{M}^2}{a_\mat
 **Rešitev:**
 
 1. Za Zemljo je $T_\mathrm{Z} = 1$ leto in $a_\mathrm{Z} = 1\,\mathrm{a.e.}$, zato je desna stran enaka $1$. V letih in a.e. velja kar $T_\mathrm{M}^2 = a_\mathrm{M}^3$.
-2. $a_\mathrm{M}^3 = 1{,}52^3 = 3{,}512$.
-3. Iščemo $T$, ne $T^2$, zato korenimo: $T_\mathrm{M} = \sqrt{3{,}512} = 1{,}874$ leta.
+2. $a_\mathrm{M}^3 = 1{,}52^3 \approx 3{,}512$.
+3. Iščemo $T$, ne $T^2$, zato korenimo: $T_\mathrm{M} = \sqrt{3{,}512} \approx 1{,}874$ leta.
 4. V dnevih: $1{,}874 \cdot 365{,}25 \approx 684$ dni.
 5. Odgovor: leto na Marsu traja približno $1{,}87$ zemeljskega leta oziroma $684$ dni. Z natančnejšim podatkom $a_\mathrm{M} = 1{,}524\,\mathrm{a.e.}$ dobiš izmerjenih $687$ dni.
 
@@ -114,9 +114,9 @@ Gravitacija je centripetalna sila: $\dfrac{G m M}{r^2} = \dfrac{m v^2}{r}$, zato
 
 **Rešitev:**
 
-1. Števec: $G M = 6{,}67\cdot10^{-11} \cdot 1{,}99\cdot10^{30} = 1{,}327\cdot10^{20}\,\mathrm{m^3/s^2}$.
-2. Delimo z razdaljo: $\dfrac{G M}{r} = \dfrac{1{,}327\cdot10^{20}}{1{,}50\cdot10^{11}} = 8{,}85\cdot10^{8}\,\mathrm{m^2/s^2}$.
-3. Korenimo: $v = \sqrt{8{,}85\cdot10^{8}} = 2{,}97\cdot10^{4}\,\mathrm{m/s}$.
+1. Števec: $G M = 6{,}67\cdot10^{-11} \cdot 1{,}99\cdot10^{30} \approx 1{,}327\cdot10^{20}\,\mathrm{m^3/s^2}$.
+2. Delimo z razdaljo: $\dfrac{G M}{r} = \dfrac{1{,}327\cdot10^{20}}{1{,}50\cdot10^{11}} \approx 8{,}85\cdot10^{8}\,\mathrm{m^2/s^2}$.
+3. Korenimo: $v = \sqrt{8{,}85\cdot10^{8}} \approx 2{,}97\cdot10^{4}\,\mathrm{m/s}$.
 4. Preizkus po drugi poti: obseg tira $2\pi r$, deljen z letom ($3{,}156\cdot10^{7}\,\mathrm{s}$), da $2{,}99\cdot10^{4}\,\mathrm{m/s}$. Ujemanje potrdi, da gravitacija res drži Zemljo na tiru.
 5. Odgovor: Zemlja potuje okoli Sonca s približno $30\,\mathrm{km/s}$, to je več kot $100\,000\,\mathrm{km/h}$.
 
@@ -133,12 +133,12 @@ $\dfrac{T^2}{r^3} = \dfrac{4\pi^2}{G M_\mathrm{Z}}$, zato $r^3 = \dfrac{G M_\mat
 
 **Rešitev:**
 
-1. Osrednje telo je zdaj Zemlja, zato vstavimo maso Zemlje, ne Sonca: $G M_\mathrm{Z} = 3{,}982\cdot10^{14}\,\mathrm{m^3/s^2}$.
-2. $T^2 = 86\,400^2 = 7{,}465\cdot10^{9}\,\mathrm{s^2}$.
-3. V imenovalcu je $4\pi^2 = 39{,}48$, zato $r^3 = \dfrac{3{,}982\cdot10^{14} \cdot 7{,}465\cdot10^{9}}{39{,}48} = 7{,}53\cdot10^{22}\,\mathrm{m^3}$.
-4. Kubni koren: $r = \sqrt[3]{7{,}53\cdot10^{22}} = 4{,}223\cdot10^{7}\,\mathrm{m}$, torej $42\,230\,\mathrm{km}$. To je razdalja od **središča** Zemlje.
+1. Osrednje telo je zdaj Zemlja, zato vstavimo maso Zemlje, ne Sonca: $G M_\mathrm{Z} \approx 3{,}982\cdot10^{14}\,\mathrm{m^3/s^2}$.
+2. $T^2 = 86\,400^2 \approx 7{,}465\cdot10^{9}\,\mathrm{s^2}$.
+3. V imenovalcu je $4\pi^2 \approx 39{,}48$, zato $r^3 = \dfrac{3{,}982\cdot10^{14} \cdot 7{,}465\cdot10^{9}}{39{,}48} \approx 7{,}53\cdot10^{22}\,\mathrm{m^3}$.
+4. Kubni koren: $r = \sqrt[3]{7{,}53\cdot10^{22}} \approx 4{,}223\cdot10^{7}\,\mathrm{m}$, torej $42\,230\,\mathrm{km}$. To je razdalja od **središča** Zemlje.
 5. Odštejemo polmer Zemlje: $h = 42\,230 - 6370 = 35\,860\,\mathrm{km}$.
-6. Odgovor: satelit mora krožiti približno $36\,000\,\mathrm{km}$ nad ekvatorjem. Natančna višina je $35\,790\,\mathrm{km}$, ker se Zemlja glede na zvezde zavrti v $23\,\mathrm{h}\;56\,\mathrm{min}$, ne v $24\,\mathrm{h}$.
+6. Odgovor: satelit mora krožiti približno $36\,000\,\mathrm{km}$ nad ekvatorjem. Dejanska višina je okoli $35\,790\,\mathrm{km}$, ker se Zemlja glede na zvezde zavrti v $23\,\mathrm{h}\;56\,\mathrm{min}$, ne v $24\,\mathrm{h}$.
 
 ### Primer 4 – zdaj ti: višina satelitov GPS
 
@@ -154,7 +154,7 @@ Oba krožita okoli Zemlje: $\dfrac{T_\mathrm{GPS}^2}{r_\mathrm{GPS}^3} = \dfrac{
 **Rešitev:**
 
 1. Razmerje časov: $\dfrac{12\,\mathrm{h}}{24\,\mathrm{h}} = 0{,}5$. Ure se pokrajšajo, zato pretvarjanje v sekunde ni potrebno.
-2. $(0{,}5)^{2/3} = 0{,}630$.
+2. $(0{,}5)^{2/3} \approx 0{,}630$.
 3. Izračunaj sam polmer tira in višino, nato preveri:
 
 :::premisli
@@ -173,7 +173,7 @@ $r_\mathrm{GPS} \approx 26\,600\,\mathrm{km}$ in $h_\mathrm{GPS} \approx 26\,600
 
 ## Povzetek
 
-- Osončje: Sonce ($99{,}86\,\%$ mase), osem planetov (štirje kamniti, štirje velikani), pritlikavi planeti, lune, asteroidi in kometi; $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+- Osončje: Sonce ($99{,}86\,\%$ mase), osem planetov (štirje kamniti, štirje velikani), pritlikavi planeti, lune, asteroidi in kometi; $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 - **Meteoroid** je drobno telo v vesolju, **meteor** njegova svetla sled v ozračju, **meteorit** kos, ki pade na tla.
 - 1. Keplerjev zakon: planeti krožijo po elipsah, Sonce je v enem gorišču.
 - 2. Keplerjev zakon: daljica Sonce–planet v enakih časih opiše enake ploščine; blizu Sonca je planet hitrejši.
@@ -201,7 +201,7 @@ Tretji zakon pa vidiš v telefonu, ki uporablja satelite na različnih višinah:
 | televizijski satelit | $42\,200\,\mathrm{km}$ | $24\,\mathrm{h}$ |
 | Luna | $384\,000\,\mathrm{km}$ | $27{,}3$ dneva |
 
-Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni čas raste hitreje kot razdalja. Za vse štiri je količnik $T^2/r^3$ enak, ker vse drži ista Zemlja.
+Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni čas raste hitreje kot razdalja. Za vse štiri je količnik $T^2/r^3$ približno enak, ker vse drži ista Zemlja.
 
 ## Preveri se
 
@@ -247,7 +247,7 @@ Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni ča
 + približno $12$ let
 - približno $140$ let
 ~ To je $a^3$, torej $T^2$. Pozabil si koreniti.
-> $T = \sqrt{5{,}2^3} = \sqrt{140{,}6} \approx 11{,}9$ leta, torej okoli $12$ let.
+> $T = \sqrt{5{,}2^3} \approx \sqrt{140{,}6} \approx 11{,}9$ leta, torej okoli $12$ let.
 
 ? Asteroid obkroži Sonce v $8$ letih. Kolikšna je velika polos njegovega tira?
 - $2\,\mathrm{a.e.}$
@@ -263,7 +263,7 @@ Višji tir je daljši, satelit pa se na njem giblje počasneje. Zato obhodni ča
 = 9,55 a.e. | 0,03
 ~ 160 | Eksponenta si zamenjal. Iz $a^3 = T^2$ sledi $a = T^{2/3}$, ne $T^{3/2}$.
 ~ 5,43 | Iz obhodnega časa si izračunal kvadratni koren. Velja $a^3 = T^2$, torej $a = \sqrt[3]{T^2}$.
-> $a = \sqrt[3]{T^2} = \sqrt[3]{29{,}5^2} = \sqrt[3]{870} \approx 9{,}55\,\mathrm{a.e.}$
+> $a = \sqrt[3]{T^2} = \sqrt[3]{29{,}5^2} \approx \sqrt[3]{870} \approx 9{,}55\,\mathrm{a.e.}$
 
 ? Mednarodna vesoljska postaja kroži $400\,\mathrm{km}$ nad površjem Zemlje. Kolikšna je njena hitrost? Podatki: $M_\mathrm{Z} = 5{,}97\cdot10^{24}\,\mathrm{kg}$, $R_\mathrm{Z} = 6370\,\mathrm{km}$, $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$. Rezultat vpiši v km/s.
 = 7,67 km/s | 0,02

@@ -39,7 +39,7 @@ $$\text{naboj} = Z - \text{število elektronov}$$
 
 Naboj pišemo desno zgoraj: najprej število, nato predznak ($\mathrm{Mg^{2+}}$), število $1$ izpustimo ($\mathrm{Na^+}$). Ime aniona dobi končnico -id: kloridni ion, oksidni ion. Ime izhaja iz latinskega imena elementa, kisik je *oxygenium*. Kation obdrži ime kovine: natrijev ion, magnezijev ion.
 
-**Pravilo.** Atom kovine z $1$, $2$ ali $3$ zunanjimi elektroni jih odda; naboj je enak številu oddanih elektronov. Atom nekovine s $5$, $6$ ali $7$ zunanjimi elektroni sprejme toliko elektronov, da jih ima $8$; naboj je minus toliko, kolikor jih je sprejel. Ion ima potem enako razporeditev kot najbližji žlahtni plin.
+**Pravilo.** Pri prvih $20$ elementih velja: atom kovine z $1$, $2$ ali $3$ zunanjimi elektroni jih odda; naboj je enak številu oddanih elektronov. Atom nekovine s $5$, $6$ ali $7$ zunanjimi elektroni sprejme toliko elektronov, da jih ima $8$; naboj je minus toliko, kolikor jih je sprejel. Ion ima potem enako razporeditev kot najbližji žlahtni plin.
 
 **Ionska vez.** Natrij in klor se srečata. Natrij preda svoj zunanji elektron kloru:
 
