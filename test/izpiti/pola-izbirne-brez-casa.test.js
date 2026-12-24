@@ -138,6 +138,10 @@ test("AUDIT-310: pri poli brez časa šteje le dovoljeno število izbirnih nalog
   await odpri(pm, { ...vse(pm, b), _konec: true });
   await oceni(b[0]);
   assert.deepEqual((await oddaja()).map((d) => d.key).sort(), kljuci([b[1], b[2]]));
+  // Učenec ocenjuje po en del na odprtje: neocenjen del iste naloge še ni oddan kot napaka (strežnik bi si ga zapomnil).
+  await odpri(pm, { _konec: true });
+  await page.click(`[data-op="${partKey(b[0], b[0].parts[0])}"] [data-sim-pt="${b[0].parts[0].points}"]`);
+  assert.deepEqual(await oddaja(), [{ key: partKey(b[0], b[0].parts[0]), ok: true, ocenjen: true }]);
   // Samo odprta pola brez ocenjevanja: nič.
   await odpri(pm, { ...vse(pm, b), _konec: true });
   assert.deepEqual(await oddaja(), []);
