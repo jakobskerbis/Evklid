@@ -1118,13 +1118,15 @@ function solveLinear(Gs, unknowns) {
     if (!near(lin, want[i], 1e-8)) return null;
   }
   // Gaussova eliminacija z delnim pivotiranjem
-  const M = A.map((row, i) => [...row, -c0[i]]);
+  const k2 = (m) => (m > 0 && Number.isFinite(m) ? 2 ** -Math.round(Math.log2(m)) : 1); // merilo vrstice: potenca 2 (točno)
+  const M = A.map((row, i) => [...row, -c0[i]].map((v) => v * k2(Math.max(...row.map(Math.abs))))); // vrstice ~1: 10⁻⁶ ob 10⁶ (AUDIT-301)
+  const stolpec = A[0].map((_, j) => Math.max(...M.map((r) => Math.abs(r[j]))));
   let rank = 0;
   const pivCol = [];
   for (let col = 0; col < n && rank < M.length; col++) {
     let best = rank;
     for (let i = rank + 1; i < M.length; i++) if (Math.abs(M[i][col]) > Math.abs(M[best][col])) best = i;
-    if (!(Math.abs(M[best][col]) > 1e-12 * Math.max(...A.map((r) => Math.abs(r[col]))))) continue; // relativno na stolpec (AUDIT-301)
+    if (!(Math.abs(M[best][col]) > Math.max(1e-12 * stolpec[col], 1e-14))) continue; // relativno na stolpec (AUDIT-301)
     [M[rank], M[best]] = [M[best], M[rank]];
     for (let i = 0; i < M.length; i++) {
       if (i === rank) continue;

@@ -3,6 +3,7 @@
 import { parse, MathError } from "./math.js";
 import { ratNum, xfNum, xfUlomek, xfKvadratna } from "./tocne-resitve.js"; // AUDIT-190: točne ničle linearnih in kvadratnih faktorjev
 import { tocenUlomek } from "./tocni-eksponent.js";
+import { hqrEigen } from "./hqr-lastne.js"; // QR za lastne vrednosti
 
 // ---------- branje števil ----------
 
@@ -1043,164 +1044,12 @@ export function readMatrix(text) {
   return rows;
 }
 
-/**
- * Lastne vrednosti realne kvadratne matrike: Hessenbergova oblika in QR z dvojnim premikom (Numerical Recipes
- * elmhes + hqr). Stabilno tudi pri večkratnih lastnih vrednostih (npr. I), kjer ničle karakterističnega polinoma niso.
- * Vrne [[re, im], …] ali null, če QR ne konvergira.
- */
-function hqrEigen(A0) {
-  const n = A0.length;
-  const a = [null, ...A0.map((r) => [0, ...r.map(Number)])]; // indeksi od 1
-  const sign = (x, y) => (y >= 0 ? Math.abs(x) : -Math.abs(x));
-  for (let m = 2; m < n; m++) {
-    let x = 0;
-    let i = m;
-    for (let j = m; j <= n; j++)
-      if (Math.abs(a[j][m - 1]) > Math.abs(x)) {
-        x = a[j][m - 1];
-        i = j;
-      }
-    if (i !== m) {
-      for (let j = m - 1; j <= n; j++) [a[i][j], a[m][j]] = [a[m][j], a[i][j]];
-      for (let j = 1; j <= n; j++) [a[j][i], a[j][m]] = [a[j][m], a[j][i]];
-    }
-    if (x)
-      for (i = m + 1; i <= n; i++) {
-        let y = a[i][m - 1];
-        if (y) {
-          y /= x;
-          a[i][m - 1] = y;
-          for (let j = m; j <= n; j++) a[i][j] -= y * a[m][j];
-          for (let j = 1; j <= n; j++) a[j][m] += y * a[j][i];
-        }
-      }
-  }
-  for (let i = 3; i <= n; i++) for (let j = 1; j < i - 1; j++) a[i][j] = 0;
-  const wr = [];
-  const wi = [];
-  let anorm = 0;
-  for (let i = 1; i <= n; i++) for (let j = Math.max(i - 1, 1); j <= n; j++) anorm += Math.abs(a[i][j]);
-  let nn = n;
-  let t = 0;
-  let p, q, r, s, w, x, y, z, l, m;
-  while (nn >= 1) {
-    let its = 0;
-    do {
-      for (l = nn; l >= 2; l--) {
-        s = Math.abs(a[l - 1][l - 1]) + Math.abs(a[l][l]);
-        if (s === 0) s = anorm;
-        if (Math.abs(a[l][l - 1]) + s === s) {
-          a[l][l - 1] = 0;
-          break;
-        }
-      }
-      x = a[nn][nn];
-      if (l === nn) {
-        wr[nn] = x + t;
-        wi[nn--] = 0;
-      } else {
-        y = a[nn - 1][nn - 1];
-        w = a[nn][nn - 1] * a[nn - 1][nn];
-        if (l === nn - 1) {
-          p = 0.5 * (y - x);
-          q = p * p + w;
-          z = Math.sqrt(Math.abs(q));
-          x += t;
-          if (q >= 0) {
-            z = p + sign(z, p);
-            wr[nn - 1] = wr[nn] = x + z;
-            if (z) wr[nn] = x - w / z;
-            wi[nn - 1] = wi[nn] = 0;
-          } else {
-            wr[nn - 1] = wr[nn] = x + p;
-            wi[nn - 1] = -(wi[nn] = z);
-          }
-          nn -= 2;
-        } else {
-          if (its === 60) return null;
-          if (its === 10 || its === 20) {
-            t += x;
-            for (let i = 1; i <= nn; i++) a[i][i] -= x;
-            s = Math.abs(a[nn][nn - 1]) + Math.abs(a[nn - 1][nn - 2]);
-            y = x = 0.75 * s;
-            w = -0.4375 * s * s;
-          }
-          ++its;
-          for (m = nn - 2; m >= l; m--) {
-            z = a[m][m];
-            r = x - z;
-            s = y - z;
-            p = (r * s - w) / a[m + 1][m] + a[m][m + 1];
-            q = a[m + 1][m + 1] - z - r - s;
-            r = a[m + 2][m + 1];
-            s = Math.abs(p) + Math.abs(q) + Math.abs(r);
-            p /= s;
-            q /= s;
-            r /= s;
-            if (m === l) break;
-            const u = Math.abs(a[m][m - 1]) * (Math.abs(q) + Math.abs(r));
-            const v = Math.abs(p) * (Math.abs(a[m - 1][m - 1]) + Math.abs(z) + Math.abs(a[m + 1][m + 1]));
-            if (u + v === v) break;
-          }
-          for (let i = m + 2; i <= nn; i++) {
-            a[i][i - 2] = 0;
-            if (i !== m + 2) a[i][i - 3] = 0;
-          }
-          for (let k = m; k <= nn - 1; k++) {
-            if (k !== m) {
-              p = a[k][k - 1];
-              q = a[k + 1][k - 1];
-              r = 0;
-              if (k !== nn - 1) r = a[k + 2][k - 1];
-              if ((x = Math.abs(p) + Math.abs(q) + Math.abs(r)) !== 0) {
-                p /= x;
-                q /= x;
-                r /= x;
-              }
-            }
-            if ((s = sign(Math.sqrt(p * p + q * q + r * r), p)) !== 0) {
-              if (k === m) {
-                if (l !== m) a[k][k - 1] = -a[k][k - 1];
-              } else a[k][k - 1] = -s * x;
-              p += s;
-              x = p / s;
-              y = q / s;
-              z = r / s;
-              q /= p;
-              r /= p;
-              for (let j = k; j <= nn; j++) {
-                p = a[k][j] + q * a[k + 1][j];
-                if (k !== nn - 1) {
-                  p += r * a[k + 2][j];
-                  a[k + 2][j] -= p * z;
-                }
-                a[k + 1][j] -= p * y;
-                a[k][j] -= p * x;
-              }
-              const mmin = nn < k + 3 ? nn : k + 3;
-              for (let i = l; i <= mmin; i++) {
-                p = x * a[i][k] + y * a[i][k + 1];
-                if (k !== nn - 1) {
-                  p += z * a[i][k + 2];
-                  a[i][k + 2] -= p * r;
-                }
-                a[i][k + 1] -= p * q;
-                a[i][k] -= p;
-              }
-            }
-          }
-        }
-      }
-    } while (l < nn - 1);
-  }
-  const out = wr.slice(1).map((re, i) => [re, wi[i + 1]]);
-  return out.every(([u, v]) => Number.isFinite(u) && Number.isFinite(v)) ? out : null;
-}
-
 // zaokroževanje šuma: pod 10⁻¹² merila (velikosti, iz katere je vrednost nastala) → 0, blizu neničelnega celega → celo.
 // Merilo je relativno: det(10⁻⁷·I) = 10⁻¹⁴ ni 0, (10¹³·I)⁻¹ = 10⁻¹³·I ni 0 (AUDIT-301; prej absolutni prag 10⁻¹²).
 const clean = (v, s = 1) => (Math.abs(v) < 1e-12 * s ? 0 : Math.round(v) !== 0 && Math.abs(v - Math.round(v)) < 1e-10 ? Math.round(v) : v);
 const maxAbs = (A) => Math.max(0, ...A.flat().map(Math.abs));
+// merilo vrstice kot potenca 2 (množenje z njo je v plavajoči vejici točno): 1/max ≈ 2^−round(log₂ max)
+const potenca2 = (m) => (m > 0 && Number.isFinite(m) ? 2 ** -Math.round(Math.log2(m)) : 1);
 
 export const M = {
   /** Sled (vsota diagonale). */
@@ -1218,15 +1067,27 @@ export const M = {
       const AMk = A.map((r) => Mk[0].map((_, j) => r.reduce((s, v, m) => s + v * Mk[m][j], 0)));
       c.push(-AMk.reduce((s, r, i) => s + r[i], 0) / k);
     }
-    const m = n * maxAbs(A); // c_k ~ mᵏ
-    return c.map((v, k) => clean(v, m ** k));
+    c[n] = (n % 2 ? -1 : 1) * M.det(A); // prosti člen = (−1)ⁿ·det A (natančneje od rekurzije)
+    const m = n * maxAbs(A); // c_k ~ mᵏ; merilo ne nad 1 (Hilbertova matrika: c5 ~ 10⁻⁹ ni šum)
+    return c.map((v, k) => (k === n ? v : clean(v, Math.min(1, m ** k)))); // det je že očiščena (Hadamard)
   },
   /** Lastne vrednosti (ničle karakterističnega polinoma, računane s QR), [re, im] urejene po realnem delu. */
   eigen(A) {
     if (A.length !== A[0].length || A.length > 10) return null;
     const ev = hqrEigen(A) ?? polyRoots(M.charPoly(A));
+    // ničelna lastna vrednost le, če je det A = 0; najmanjšo realno, ki je ≥ 1000-krat manjša od ostalih, izračunamo
+    // iz det A = Π λ (QR jo izgubi): [[10⁻⁸, 2·10⁻⁸], [3·10⁸, 5·10⁸]] ima λ = −2·10⁻⁹, ne 0 (AUDIT-301)
+    const d = M.det(A);
+    const s = Math.min(1, maxAbs(A));
+    const ab = (z) => Math.hypot(z[0], z[1]);
+    const iMin = ev.reduce((b, z, i) => (ab(z) < ab(ev[b]) ? i : b), 0);
+    const drugi = ev.filter((_, i) => i !== iMin);
+    if (d !== 0 && ev[iMin][1] === 0 && drugi.every((z) => ab(ev[iMin]) < 1e-3 * ab(z))) {
+      const pr = drugi.reduce(([a, b], [c, e]) => [a * c - b * e, a * e + b * c], [1, 0]);
+      ev[iMin] = [d / pr[0], 0];
+    }
     return ev
-      .map(([re, im]) => [clean(re, maxAbs(A)), Math.abs(im) < 1e-9 * Math.max(Math.abs(re), maxAbs(A)) ? 0 : clean(im, maxAbs(A))])
+      .map(([re, im]) => [clean(re, d !== 0 ? 0 : s), Math.abs(im) < 1e-9 * Math.max(Math.abs(re), s) ? 0 : clean(im, s)])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   },
   add: (A, B) => (A.length === B.length && A[0].length === B[0].length ? A.map((r, i) => r.map((v, j) => v + B[i][j])) : null),
@@ -1253,13 +1114,19 @@ export const M = {
   det(A) {
     const n = A.length;
     if (n !== A[0].length) return null;
-    const a = A.map((r) => [...r]);
     const hadamard = A.reduce((s, r) => s * Math.hypot(...r), 1); // |det| ≤ Π normi vrstic: merilo za šum
+    // vrstice najprej normiramo (det = Π merila · det normirane): vrstica 10⁻⁸ ob vrstici 10⁸ ni »singularna«
     let d = 1;
+    const a = A.map((r) => {
+      const m = potenca2(Math.max(...r.map(Math.abs)));
+      d /= m;
+      return r.map((v) => v * m);
+    });
+    const stolpec = Array.from({ length: n }, (_, j) => Math.max(...a.map((r) => Math.abs(r[j]))));
     for (let i = 0; i < n; i++) {
       let p = i;
       for (let r = i + 1; r < n; r++) if (Math.abs(a[r][i]) > Math.abs(a[p][i])) p = r;
-      if (!(Math.abs(a[p][i]) > 1e-14 * Math.max(...A.map((r) => Math.abs(r[i]))))) return 0;
+      if (!(Math.abs(a[p][i]) > Math.max(1e-14 * stolpec[i], 1e-15))) return 0;
       if (p !== i) {
         [a[p], a[i]] = [a[i], a[p]];
         d = -d;
@@ -1273,19 +1140,24 @@ export const M = {
     return clean(d, hadamard);
   },
   /** Reducirana stopničasta oblika (Gauss–Jordan) in rang. */
-  rref(A) {
-    const a = A.map((r) => [...r]);
+  rref(A, k = A[0].length) {
+    // vrstice normiramo po prvih k stolpcih (koeficientih; RREF se ne spremeni), pragove pa merimo relativno na stolpec:
+    // sistem s koeficienti 10⁻¹³ ni »neskončno rešitev«, vrstica 10⁻⁶ ob vrstici 10⁶ pa ni šum (AUDIT-301); pod 10⁻¹⁴
+    // največjega v vrstici je le šum zaokroževanja (0,1 + 0,2 − 0,3)
+    const a = A.map((r) => {
+      const m = potenca2(Math.max(...r.slice(0, k).map(Math.abs)));
+      return r.map((v) => v * m);
+    });
     const rows = a.length;
     const cols = a[0].length;
     let lead = 0;
     let rank = 0;
-    // pragovi relativno na stolpec izvirnika: sistem s koeficienti 10⁻¹³ ni »neskončno rešitev« (AUDIT-301)
-    const stolpec = Array.from({ length: cols }, (_, j) => Math.max(...A.map((r) => Math.abs(r[j]))));
+    const stolpec = Array.from({ length: cols }, (_, j) => Math.max(...a.map((r) => Math.abs(r[j]))));
     const piv = [];
     for (let r = 0; r < rows && lead < cols; r++, lead++) {
       let p = r;
       for (let i = r + 1; i < rows; i++) if (Math.abs(a[i][lead]) > Math.abs(a[p][lead])) p = i;
-      if (!(Math.abs(a[p][lead]) > 1e-12 * stolpec[lead])) {
+      if (!(Math.abs(a[p][lead]) > Math.max(1e-12 * stolpec[lead], lead < k ? 1e-14 : 0))) {
         r--;
         continue;
       }
@@ -1302,13 +1174,14 @@ export const M = {
     }
     // stolpec j v R je ~ (stolpec j izvirnika)/(velikost pivotov): merilo za šum po stolpcih
     const ps = Math.max(0, ...piv.map((j) => stolpec[j])) || 1;
-    return { R: a.map((row) => row.map((v, j) => clean(v, stolpec[j] / ps))), rank };
+    // stolpec koeficientov pod 10⁻¹⁴ vrstice je sam šum: v R ga ni
+    return { R: a.map((row) => row.map((v, j) => clean(v, j < k && stolpec[j] <= 1e-14 ? Infinity : stolpec[j] / ps))), rank };
   },
   inverse(A) {
     const n = A.length;
     if (n !== A[0].length) return null;
     const aug = A.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
-    const { R, rank } = M.rref(aug);
+    const { R, rank } = M.rref(aug, n);
     if (rank < n || R.slice(0, n).some((r, i) => Math.abs(r[i] - 1) > 1e-9)) return null;
     return R.map((r) => r.slice(n)); // R je že očiščen po stolpcih (merilo 1/A)
   },
@@ -1316,7 +1189,7 @@ export const M = {
   solve(A, b) {
     const n = A[0].length;
     const aug = A.map((r, i) => [...r, Array.isArray(b[i]) ? b[i][0] : b[i]]);
-    const { R, rank } = M.rref(aug);
+    const { R, rank } = M.rref(aug, n);
     const rankA = M.rref(A).rank;
     if (rankA < rank) return { none: true };
     if (rankA < n) return { many: true, R };

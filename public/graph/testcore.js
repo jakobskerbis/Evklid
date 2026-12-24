@@ -365,28 +365,67 @@ export function npv(rate, flows) {
 export function irr(flows) {
   if (!flows?.length || flows.length < 2 || !flows.every(Number.isFinite)) return null;
   if (!flows.some((c) => c > 0) || !flows.some((c) => c < 0)) return null;
-  const vs = nicleVecclena(flows, 1e-12, 1e9); // v ∈ (0; 10⁹]: r od −99,9999999 % do 10¹⁴ %
+  // dolgi tokovi (več kot 100 obdobij): rekurzija po odvodih bi bila počasna, zato prejšnja mreža
+  if (flows.length > 101) return irrMreza(flows);
+  const vs = nicleVecclena(flows, 1e-9, 1e9); // v ∈ [10⁻⁹; 10⁹]: r od −99,9999999 % do 10¹¹ %
   if (!vs.length) return null;
   const rs = vs.map((v) => 100 * (1 / v - 1));
   return rs.reduce((a, r) => (Math.abs(r) < Math.abs(a) ? r : a));
 }
 
+// prejšnji način (mreža 0,25 %, nato 2 %) za tokove z več kot 100 obdobji
+function irrMreza(flows) {
+  const f = (r) => flows.reduce((s, c, j) => s + c / (1 + r) ** j, 0);
+  let br = null;
+  for (const dir of [1, -1]) {
+    let prev = 0;
+    let fp = f(0);
+    if (fp === 0) return 0;
+    for (let j = 1; j <= 800; j++) {
+      const x = dir * (j < 400 ? j * 0.0025 : 1.02 ** (j - 400)); // do 100 % po 0,25 %, nato po 2 % (do ~2,7·10⁵ %)
+      if (x <= -0.999) break;
+      const fx = f(x);
+      if (Number.isFinite(fp) && Number.isFinite(fx) && fp * fx <= 0) {
+        if (!br || Math.abs(x) < Math.max(Math.abs(br[0]), Math.abs(br[1]))) br = [prev, x];
+        break;
+      }
+      prev = x;
+      fp = fx;
+    }
+  }
+  if (!br) return null;
+  let [lo, hi] = br;
+  let flo = f(lo);
+  for (let it = 0; it < 200; it++) {
+    const mid = (lo + hi) / 2;
+    const fm = f(mid);
+    if (flo * fm <= 0) hi = mid;
+    else {
+      lo = mid;
+      flo = fm;
+    }
+  }
+  return 100 * ((lo + hi) / 2);
+}
+
 // realne ničle polinoma Σ c_j·v^j na [a, b]: rekurzivno prek ničel odvoda; dotik (dvojna ničla) šteje, ko je
 // vrednost v ekstremu na ravni zaokroževanja
-function nicleVecclena(c, a, b) {
+function nicleVecclena(c0, a, b) {
+  const big = Math.max(...c0.map(Math.abs));
+  if (!(big > 0) || c0.length <= 1) return [];
+  const c = c0.map((cj) => cj / big); // odvodi rastejo kot n!: normiramo (ničle se ne spremenijo)
   const p = (v) => c.reduceRight((s, cj) => s * v + cj, 0);
   const mera = (v) => c.reduceRight((s, cj) => s * Math.abs(v) + Math.abs(cj), 0);
-  if (c.length <= 1) return [];
   const crit = c.length > 2 ? nicleVecclena(c.slice(1).map((cj, j) => (j + 1) * cj), a, b) : [];
   const pts = [a, ...crit, b];
   const out = [];
-  for (const x of crit) if (Math.abs(p(x)) <= 1e-12 * mera(x)) out.push(x);
+  for (const x of crit) if (Number.isFinite(mera(x)) && Math.abs(p(x)) <= 1e-12 * mera(x)) out.push(x);
   for (let i = 1; i < pts.length; i++) {
     let lo = pts[i - 1];
     let hi = pts[i];
     let flo = p(lo);
     const fhi = p(hi);
-    if (!(flo * fhi < 0)) continue;
+    if (!(flo * fhi < 0) || !Number.isFinite(flo) && !Number.isFinite(fhi)) continue;
     for (let it = 0; it < 200 && hi - lo > 1e-16 * hi; it++) {
       const mid = (lo + hi) / 2;
       const fm = p(mid);

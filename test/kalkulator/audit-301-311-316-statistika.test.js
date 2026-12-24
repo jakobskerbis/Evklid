@@ -233,3 +233,118 @@ test("AUDIT-301: matrike in sistemi z zelo majhnimi ali velikimi števili", () =
   );
   assert.equal(analyze("x + y = 1; x + y = 2", {}).none, true);
 });
+
+test("AUDIT-301: vrstice zelo različnih velikosti niso »singularne«, šum zaokroževanja pa je", () => {
+  const A = [
+    [1e-8, 2e-8],
+    [3e8, 5e8],
+  ];
+  rel(M.det(A), -1, "det z vrsticama 10⁻⁸ in 10⁸");
+  const inv = M.inverse(A);
+  rel(inv[0][0], -5e8, "inverz [0][0]");
+  rel(inv[1][1], -1e-8, "inverz [1][1]");
+  assert.equal(M.rref(A).rank, 2);
+  const x = M.solve(A, [3e-8, 8e8]).x;
+  rel(x[0], 1, "x");
+  rel(x[1], 1, "y");
+  const s = analyze(
+    "0.000001x+0.000002y=0.000003; 1000000x+3000000y=4000000",
+    {},
+  );
+  assert.deepEqual(s.values, [1, 1]);
+  rel(
+    M.det([
+      [1e-6, 2e-6, 1e-6],
+      [1, 1, 1],
+      [1e6, 3e6, 2e6],
+    ]),
+    -1,
+    "det 3 × 3",
+  );
+  // det in inverz se ujemata tudi pri drobni drugi vrstici
+  const B = [
+    [2, 1],
+    [1e-14, 3e-14],
+  ];
+  rel(M.det(B), 5e-14, "det z drobno vrstico");
+  rel(M.inverse(B)[1][1], 4e13, "inverz z drobno vrstico");
+  // 0,1 + 0,2 − 0,3 ≈ 5,6·10⁻¹⁷ je šum: matrika ostane singularna
+  const e = 0.1 + 0.2 - 0.3;
+  const C = [
+    [e, 1],
+    [0, 2],
+  ];
+  assert.equal(M.det(C), 0);
+  assert.equal(M.inverse(C), null);
+  assert.deepEqual(M.rref(C).R, [
+    [0, 1],
+    [0, 0],
+  ]);
+  // lepi inverzi ostanejo lepi
+  assert.deepEqual(
+    M.inverse([
+      [4, 1],
+      [2, 3],
+    ]),
+    [
+      [0.3, -0.1],
+      [-0.2, 0.4],
+    ],
+  );
+});
+
+test("AUDIT-301: majhne lastne vrednosti in prosti člen karakterističnega polinoma", () => {
+  assert.deepEqual(
+    M.eigen([
+      [1e-8, 0],
+      [0, 1e8],
+    ]),
+    [
+      [1e-8, 0],
+      [1e8, 0],
+    ],
+  );
+  rel(
+    M.charPoly([
+      [1e-8, 0],
+      [0, 1e8],
+    ])[2],
+    1,
+    "prosti člen = det",
+  );
+  rel(
+    M.eigen([
+      [1e-8, 2e-8],
+      [3e8, 5e8],
+    ])[0][0],
+    -2e-9,
+    "najmanjša lastna vrednost",
+  );
+  const hilb = Array.from({ length: 8 }, (_, i) =>
+    Array.from({ length: 8 }, (_, j) => 1 / (i + j + 1)),
+  );
+  rel(M.charPoly(hilb)[5], -1.0841096855e-9, "Hilbert c₅", 1e-6);
+  rel(M.eigen(hilb)[0][0], 1.11153896633e-10, "Hilbert λ_min", 1e-6);
+  assert.deepEqual(
+    M.eigen([
+      [1, 2],
+      [2, 4],
+    ]),
+    [
+      [0, 0],
+      [5, 0],
+    ],
+  );
+});
+
+test("AUDIT-301: IRR pri dolgih tokovih ne preliva (prej −69 % pri 600 obdobjih)", () => {
+  const f = [-1000, ...Array.from({ length: 599 }, () => 10)];
+  const r = irr(f);
+  // NPV(r) = 0 pri r ≈ 0,9 %: preveri spremembo predznaka
+  const npv = (q) => f.reduce((s, c, j) => s + c / (1 + q / 100) ** j, 0);
+  assert.ok(r > 0 && r < 2, `IRR ${r}`);
+  assert.ok(npv(r - 1e-6) * npv(r + 1e-6) <= 0, `ni ničla: ${r}`);
+  const t0 = performance.now();
+  irr(Array.from({ length: 2000 }, (_, j) => (j === 0 ? -1e5 : 60)));
+  assert.ok(performance.now() - t0 < 1500, "2000 obdobij");
+});

@@ -145,7 +145,7 @@ export function evalSheet(cells, { comma = true } = {}) {
       const args = inner.split(";").map((x) => x.trim()).filter((x) => x && x !== PRAZNA);
       let call;
       if (args.length) call = `${f}([${args.join(";")}])`;
-      else if (f === "count" || f === "total") call = "0";
+      else if (f === "count" || f === "total" || f === "min" || f === "max") call = "0"; // samo prazne celice: kot Excel
       else return { err: "undef" };
       out += s.slice(i, m.index) + call;
       i = depth ? s.length : j;
