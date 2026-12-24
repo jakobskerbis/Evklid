@@ -7,6 +7,7 @@
 // odseku, tam so snopi mikrotubulov (Palay in sod. 1968). Zažemek je dolg okoli 1 µm ne glede na debelino aksona (eLife 23329),
 // razmik med zažemki je okoli 100 premerov aksona. Najbolj zunanji ovoji mielina se končajo najbliže zažemku.
 import { videzCelic, BARVE as B } from "../../celice-videz.js";
+import { zacetnaIzbira } from "../../skupine.js";
 
 export const info = {
   id: "celica-nevron",
@@ -543,14 +544,15 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- deli glavnega pogleda ----------
   const OBA = ["prerez", "cela"], P1 = ["prerez"], najblizje = (M, x, y) => { const p = v3(); let b = null, m = 9; for (const a of M) { p.setFromMatrixPosition(a); const d = Math.hypot(p.x - x, p.y - y); if (d < m) { m = d; b = p.clone(); } } return b; };
+  // ime dela mora biti v del(…) dobesedno: strežnik ga bere iz izvorne kode (server/instruktor/odpri.js imenaDelov)
   const OPIS = {
-    telo: ["Celično telo (soma)", "Najdebelejši del nevrona z jedrom in večino organelov; obdaja ga celična membrana (v prerezu je njena debelina povečana). Tu se seštejejo signali iz dendritov.", NEV],
-    dend: ["Dendriti", "Razvejani izrastki, ki sprejemajo signale drugih nevronov. Pri vsaki vejitvi so tanjši; gibalni nevron jih ima okoli deset in so v resnici dolgi tudi več kot 1 mm.", NEV],
-    gric: ["Aksonski grič", "Stožčast začetek aksona. Nisslovih telesc tu ni, mikrotubuli pa se zberejo v snope.", NEV],
-    zac: ["Začetni odsek aksona", "Prvih 20–40 µm aksona brez mielina, z zelo veliko natrijevimi kanalčki. Tu se sproži živčni impulz, ko je vzburjenje dovolj močno.", NEV],
+    telo: ["Najdebelejši del nevrona z jedrom in večino organelov; obdaja ga celična membrana (v prerezu je njena debelina povečana). Tu se seštejejo signali iz dendritov.", NEV],
+    dend: ["Razvejani izrastki, ki sprejemajo signale drugih nevronov. Pri vsaki vejitvi so tanjši; gibalni nevron jih ima okoli deset in so v resnici dolgi tudi več kot 1 mm.", NEV],
+    gric: ["Stožčast začetek aksona. Nisslovih telesc tu ni, mikrotubuli pa se zberejo v snope.", NEV],
+    zac: ["Prvih 20–40 µm aksona brez mielina, z zelo veliko natrijevimi kanalčki. Tu se sproži živčni impulz, ko je vzburjenje dovolj močno.", NEV],
   };
-  del("celicno-telo", ...OPIS.telo, [zun.telo, rezObroba], vrh(rezObroba, blizu(S.x - 0.15, S.y - 0.15, 0)), P1);
-  del("celicno-telo", ...OPIS.telo, [zun.telo, pok.telo], vrh(pok.telo, blizu(S.x, S.y - 0.05, 0.2)), ["cela"]);
+  del("celicno-telo", "Celično telo (soma)", ...OPIS.telo, [zun.telo, rezObroba], vrh(rezObroba, blizu(S.x - 0.15, S.y - 0.15, 0)), P1);
+  del("celicno-telo", "Celično telo (soma)", ...OPIS.telo, [zun.telo, pok.telo], vrh(pok.telo, blizu(S.x, S.y - 0.05, 0.2)), ["cela"]);
   del("citoplazma", "Citoplazma", "Tekočina z beljakovinami, v kateri so jedro, Nisslova telesca, Golgijev aparat in mitohondriji.", CIT, [citoplazma], vrh(citoplazma, (p) => { const d = sA(p.x, p.y); return -Math.abs(d - 0.22) - Math.abs(nOd(p.x, p.y) - 0.03); }), P1);
   del("jedro", "Jedro", "Veliko, okroglo in svetlo jedro z DNK, ki usmerja delovanje nevrona. Odrasli nevroni se ne delijo več. V ovojnici so jedrne pore.", B.jedro, [jZun, jObroc, pore], vrh(jObroc, blizu(J.x - 0.06, J.y + 0.04, 0)), P1);
   del("nukleoplazma", "Nukleoplazma", "Vsebina jedra, v kateri sta kromatin in jedrce.", "#cbb4f7", [nukleoplazma], vrh(nukleoplazma, blizu(J.x - 0.045, J.y - 0.03, -0.04)), P1);
@@ -561,20 +563,20 @@ export function zgradi(THREE, ctx = {}) {
   del("golgi", "Golgijev aparat", "Skladi sploščenih membranskih vrečk okoli jedra; beljakovine dodelajo in zapakirajo v mešičke, tudi za končiče aksona.", B.golgi, [golgi, golgiMes], vrh(golgi, (p) => p.z), P1);
   del("mitohondriji", "Mitohondriji", "Pridobivajo energijo (ATP), ki jo nevron porabi predvsem za črpanje ionov skozi membrano. Po mikrotubulih potujejo tudi v akson in končiče.", B.mitohondrij, [mito], vrh(mito, blizu(...najblizje(mitM, S.x - 0.1, S.y - 0.1).setZ(0.05).toArray())), P1);
   del("citoskelet", "Nevrofilamenti in mikrotubuli", "Vlakna, ki tečejo iz dendritov mimo jedra v akson. Dajejo oporo, po mikrotubulih pa motorne beljakovine prevažajo mešičke in mitohondrije.", B.citoskelet, [nfTelo], vrh(nfTelo, blizu(...naOsi(0.4).toArray())), P1);
-  del("dendriti", ...OPIS.dend, [zun.dend], vrh(zun.dend, blizu(-0.62, 0.66, 0.1)), P1);
-  del("dendriti", ...OPIS.dend, [zun.dend, pok.dend], vrh(zun.dend, blizu(-0.62, 0.66, 0.1)), ["cela"]);
+  del("dendriti", "Dendriti", ...OPIS.dend, [zun.dend], vrh(zun.dend, blizu(-0.62, 0.66, 0.1)), P1);
+  del("dendriti", "Dendriti", ...OPIS.dend, [zun.dend, pok.dend], vrh(zun.dend, blizu(-0.62, 0.66, 0.1)), ["cela"]);
   del("sinapse-drugih", "Končiči drugih nevronov", "Aksoni drugih nevronov se dotikajo dendritov in telesa: zeleni gibalni nevron vzburijo, rdeči ga zavrejo. V resnici je sinaps več tisoč.", TUJ, [tuji], vrh(tuji, (p) => p.z - 0.5 * p.x), P1);
   del("sinapse-drugih", "Končiči drugih nevronov", "Aksoni drugih nevronov se dotikajo dendritov in telesa: zeleni gibalni nevron vzburijo, rdeči ga zavrejo. V resnici je sinaps več tisoč.", TUJ, [tuji, tujiSpredaj], vrh(tujiSpredaj, (p) => p.z), ["cela"]);
-  del("aksonski-gric", ...OPIS.gric, [zun.gric], vrh(zun.gric, (p) => -p.y - Math.abs(sA(p.x, p.y) - 0.27) + 0.6 * p.z), P1);
-  del("aksonski-gric", ...OPIS.gric, [zun.gric, pok.gric], vrh(pok.gric, blizu(...naOsi(0.27).setZ(0.1).toArray())), ["cela"]);
-  del("zacetni-odsek", ...OPIS.zac, [zun.zac], vrh(zun.zac, blizu(...naOsi(0.55).setZ(0.1).toArray())), P1);
-  del("zacetni-odsek", ...OPIS.zac, [zun.zac, pok.zac], vrh(pok.zac, blizu(...naOsi(0.42).setZ(0.1).toArray())), ["cela"]);
-  const sOkna = (OKNO.s0 + OKNO.s1) / 2, AKS = ["Akson (nevrit)", "Dolg izrastek, ki prevaja živčni impulz stran od celičnega telesa. V modelu je močno skrajšan: v resnici je lahko dolg do 1 m (od hrbtenjače do stopala)."];
-  del("akson", ...AKS, "#7f95ff", [akson], vrh(akson, blizu(...aks.ob(sOkna, -0.6, RA * 1.4).toArray())), P1);
-  del("akson", ...AKS, "#7f95ff", [akson], vrh(akson, blizu(...aks.ob(zazemki[0], 0, RA).toArray())), ["cela"]);
-  const MIEL = ["Mielinska ovojnica", "Membrana Schwannove celice, večkrat ovita okoli aksona (v oknu so vidne plasti). Izolira ga, zato impulz potuje hitreje. V hrbtenjači jo naredijo oligodendrociti."];
-  del("mielinska-ovojnica", ...MIEL, B.mielin, [mielin, mielRez], vrh(mielin, blizu(...aks.ob((odseki[2][0] + odseki[2][1]) / 2 - 0.13, -0.2, RF).toArray())), P1);
-  del("mielinska-ovojnica", ...MIEL, B.mielin, [mielin, mielPok], vrh(mielin, blizu(...aks.ob((odseki[2][0] + odseki[2][1]) / 2 - 0.13, -0.2, RF).toArray())), ["cela"]);
+  del("aksonski-gric", "Aksonski grič", ...OPIS.gric, [zun.gric], vrh(zun.gric, (p) => -p.y - Math.abs(sA(p.x, p.y) - 0.27) + 0.6 * p.z), P1);
+  del("aksonski-gric", "Aksonski grič", ...OPIS.gric, [zun.gric, pok.gric], vrh(pok.gric, blizu(...naOsi(0.27).setZ(0.1).toArray())), ["cela"]);
+  del("zacetni-odsek", "Začetni odsek aksona", ...OPIS.zac, [zun.zac], vrh(zun.zac, blizu(...naOsi(0.55).setZ(0.1).toArray())), P1);
+  del("zacetni-odsek", "Začetni odsek aksona", ...OPIS.zac, [zun.zac, pok.zac], vrh(pok.zac, blizu(...naOsi(0.42).setZ(0.1).toArray())), ["cela"]);
+  const sOkna = (OKNO.s0 + OKNO.s1) / 2, AKS = "Dolg izrastek, ki prevaja živčni impulz stran od celičnega telesa. V modelu je močno skrajšan: v resnici je lahko dolg do 1 m (od hrbtenjače do stopala).";
+  del("akson", "Akson (nevrit)", AKS, "#7f95ff", [akson], vrh(akson, blizu(...aks.ob(sOkna, -0.6, RA * 1.4).toArray())), P1);
+  del("akson", "Akson (nevrit)", AKS, "#7f95ff", [akson], vrh(akson, blizu(...aks.ob(zazemki[0], 0, RA).toArray())), ["cela"]);
+  const MIEL = "Membrana Schwannove celice, večkrat ovita okoli aksona (v oknu so vidne plasti). Izolira ga, zato impulz potuje hitreje. V hrbtenjači jo naredijo oligodendrociti.";
+  del("mielinska-ovojnica", "Mielinska ovojnica", MIEL, B.mielin, [mielin, mielRez], vrh(mielin, blizu(...aks.ob((odseki[2][0] + odseki[2][1]) / 2 - 0.13, -0.2, RF).toArray())), P1);
+  del("mielinska-ovojnica", "Mielinska ovojnica", MIEL, B.mielin, [mielin, mielPok], vrh(mielin, blizu(...aks.ob((odseki[2][0] + odseki[2][1]) / 2 - 0.13, -0.2, RF).toArray())), ["cela"]);
   del("schwannova-celica", "Jedro Schwannove celice", "Vsak odsek mielina je ena Schwannova celica. Jedro in večina citoplazme sta potisnjena na zunanjo stran ovoja.", "#7a52d8", [schw], vrh(schw, blizu(...aks.ob(jeM[0].s, jeM[0].fi, RF + 0.02).toArray())), OBA);
   del("ranvierjev-zazemek", "Ranvierjev zažemek", "Kratek gol del aksona med dvema odsekoma mielina, poln natrijevih kanalčkov; impulz skače od zažemka do zažemka. Dolg je le okoli 1 µm, tu je razširjen (pravo razmerje je v prikazu »Mielin«).", "#2fc9b4", [zazemek, kanali], vrh(zazemek, blizu(...aks.ob(zazemki[0], -0.2, RN * 1.5).toArray())), OBA);
   del("koncne-razvejitve", "Končne razvejitve aksona", "Akson se na koncu razveji. En gibalni nevron oživčuje več mišičnih vlaken hkrati (motorična enota); tu sta narisani dve, v resnici jih je od deset do več kot tisoč.", NEV, [razvejM], vrh(razvejM, (p) => p.y), OBA);
@@ -760,7 +762,7 @@ export function zgradi(THREE, ctx = {}) {
   const sijMat = (c, a = 0.6) => { const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false }); odpad.push(m); return m; };
   const NIC = 1e-4, KORAK = 0.26, ZAC_T = 0.85; // s: premor med zažemki, čas proženja v začetnem odseku
   const utrip = (tau, t, s) => Math.exp(-(((tau - t) / s) ** 2));
-  const dodajSij = (kam, g, m, n) => { const x = new THREE.InstancedMesh(g, m, n); x.visible = false; x.frustumCulled = false; x.userData.sij = 0; kam.add(x); return x; };
+  const dodajSij = (kam, g, m, n) => { const x = new THREE.InstancedMesh(g, m, n); x.visible = false; x.frustumCulled = false; x.raycast = () => {}; kam.add(x); return x; };
   const vir = sinapse.filter((s) => !s.spred && fRez(s.p.x, s.p.y) > 0.02).filter((_, i, a) => i % Math.ceil(a.length / 14) === 0);
   // [točka, polmer, čas, trajanje]: vrstni red je smer signala
   const POT_AP = [
@@ -827,10 +829,13 @@ export function zgradi(THREE, ctx = {}) {
   const obdelaj = (g, kateri) => { const novi = [...new Set(kateri.flatMap((k) => POGLEDI[k]))]; V.poliraj(g, novi, NAST); vsi.push(...novi); if (ucbenik?.vrednost) ucbenik.ob(true); };
   const SIG = { prerez: [signalGlavni, () => [apSij, misSij], KONEC], cela: [signalGlavni, () => [apSij, misSij], KONEC], mielin: [signalMielin, () => [stMielin.na, stMielin.sij], 1.8], sinapsa: [signalSinapsa, () => [stSinapsa.ap, stSinapsa.caM, stSinapsa.achM, stSinapsa.recSij], 3] };
   function pokaziSignal(v, tau) { const [f, m] = SIG[pogled]; for (const x of m()) x.visible = v; f(v ? tau : 9, v && mirno); }
+  function zgradiPogled(v) {
+    if (v === "mielin" && !stMielin) { pripraviMielin(); obdelaj(stMielin.g, ["mielin"]); stMielin.g.visible = false; }
+    if (v === "sinapsa" && !stSinapsa) { pripraviSinapso(); obdelaj(stSinapsa.g, ["sinapsa"]); stSinapsa.g.visible = false; }
+  }
   function nastaviPogled(v) {
     if (zacetek !== null || mirno) { zacetek = null; mirno = false; pokaziSignal(false); }
-    if (v === "mielin" && !stMielin) { pripraviMielin(); obdelaj(stMielin.g, ["mielin"]); }
-    if (v === "sinapsa" && !stSinapsa) { pripraviSinapso(); obdelaj(stSinapsa.g, ["sinapsa"]); }
+    zgradiPogled(v);
     pogled = v; const gl = v === "prerez" || v === "cela";
     glavni.visible = gl; pokrov.visible = v === "cela"; odprto.visible = v === "prerez";
     if (stMielin) stMielin.g.visible = v === "mielin"; if (stSinapsa) stSinapsa.g.visible = v === "sinapsa";
@@ -843,9 +848,13 @@ export function zgradi(THREE, ctx = {}) {
   }];
   obdelaj(glavni, ["prerez", "cela"]);
   nadzor.push((ucbenik = V.barveUcbenika(vsi, UCB)));
-  // del, ki je le v povečavi (npr. povezava ?del=sinapticni-mesicki), odpre svoj prikaz
-  const LE_V = { "sinapticni-mesicki": "sinapsa", receptorji: "sinapsa", "sinapticna-spranja": "sinapsa", "aktivne-cone": "sinapsa", paranodij: "mielin", "kalijevi-kanalcki": "mielin" };
-  const zacetni = izbira.moznosti.some(([v]) => v === ctx.zacetek?.prikaz) ? ctx.zacetek.prikaz : LE_V[ctx.zacetek?.del] || "prerez";
+  // del iz povezave (?del=…) odpre prvi prikaz, ki ga ima; ujemanje kot v pregledovalniku. Povečavi se zgradita le, če ga prej ni.
+  function pogledZaDel(q) {
+    if (!q) return "prerez";
+    for (const [v] of izbira.moznosti) { zgradiPogled(v); if (zacetnaIzbira(info.id, POGLEDI[v], q)) return v; }
+    return "prerez";
+  }
+  const zacetni = izbira.moznosti.some(([v]) => v === ctx.zacetek?.prikaz) ? ctx.zacetek.prikaz : pogledZaDel(ctx.zacetek?.del);
   izbira.vrednost = zacetni; nastaviPogled(zacetni);
   group.userData.preizkus = { UM: 120, RS, S, J, RJ, DM, telo, fNev, fRez, veje: veje.slice(0, N_DEND), DREVESA, GRIC, ZAC, dA, sA, nOd, aks, odseki, zazemki, RAZMIK, RA, RN, RF, rAks, rMiel, MIS, rMis, koncici, RB, sinapse, RP, nisslM, mitM, golgiM, vlaknaT, POT_AP, T_MIS, KONEC, apSij, misSij, mielin: () => stMielin, sinapsa: () => stSinapsa, uM, uS, NL, xK, rL, rA, rZun, XZ, RZ, fT, fMis, fM0, doGube, GUBE, SPR, RVEZ, casi: { T_NA, T_CA, T_ZLIT, T_VEZ } };
 

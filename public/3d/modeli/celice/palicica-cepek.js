@@ -819,7 +819,7 @@ export function zgradi(THREE, ctx = {}) {
   del("mitohondriji", "Mitohondriji", "Dolgi in gosto zloženi v zgornjem delu notranjega členka (elipsoid); čutnica porabi veliko energije (ATP). V čepku jih je več. V prerezu se vidijo kriste.", B.mitohondrij, mitM, (() => { const m = mitRezani.find((q) => q.x > XC - 0.5 && q.y > 3.8); return [m.x, m.y, 0]; })(), null);
   del("zrnati-er", "Zrnati endoplazemski retikulum", "Ploščate cisterne z ribosomi v spodnjem delu notranjega členka (mioid); tu nastaja opsin za nove diske.", B.ger, [er, erPr, rib], [ER[2][0], ER[2][1], 0], null);
   del("golgi", "Golgijev aparat", "Skladovnica cistern, ki dodela beljakovine in jih v mešičkih pošlje proti ciliju in zunanjemu členku.", B.golgi, [golgi, golgiR], [GOLGI[0][0], GOLGI[0][1], 0], null);
-  del("zunanja-mejna-membrana", "Zunanja mejna membrana", "Ni prava membrana, temveč vrsta tesnih stikov med čutnicami in Müllerjevimi celicami. Loči členka od celičnih teles z jedri.", EL, [elm, elmS], [XC - 2.64, 0.06, -0.72], null, { ovoj: false });
+  del("zunanja-mejna-membrana", "Zunanja mejna membrana", "Ni prava membrana, temveč vrsta pasastih stikov med čutnicami in Müllerjevimi celicami. Loči členka od celičnih teles z jedri.", EL, [elm, elmS], [XC - 2.64, 0.06, -0.72], null, { ovoj: false });
   del("mullerjeve-celice", "Müllerjeve celice", "Oporne celice (glija), ki zapolnijo ves prostor med telesi čutnic, jih hranijo in držijo skupaj. Med notranje členke štrlijo njihovi drobni mikrovili.", MUL, [glia3, mvM], [0, -3, glia(0, -3)], null, { ovoj: false });
   del("celicno-telo", "Celično telo in akson", "Del celice z jedrom; tanko vlakno (akson) ga povezuje s sinaptičnim končičem. V resnici je vlakno precej daljše.", OVOJ.telo, mem.telo, [XC - vY(Tc, -5).r, -5, 0], null, { ovoj: false });
   del("jedro", "Jedro", "Jedro čutnice z dvojno ovojnico in porami. Jedra čepkov ležijo tik pod zunanjo mejno membrano, manjša in temnejša jedra paličic v več vrstah pod njimi.", B.jedro, [jedro, jedroR, pore], [JEDRI[1].x - JEDRI[1].r + 0.08, JEDRI[1].y, 0], null);
@@ -859,7 +859,7 @@ export function zgradi(THREE, ctx = {}) {
   const nadzor = [
     { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Prerez"], ["cela", "Celi celici"], ["povecava", "Zunanja členka od blizu"]], vrednost: "prerez", ob: (v) => { prikaz = v; osvezi(); } },
     { tip: "izbira", id: "osvetlitev", oznaka: "Osvetlitev", moznosti: [["tema", "Tema"], ["svetloba", "Svetloba"]], vrednost: "tema", ob: (v) => { svetlo = v === "svetloba"; osvezi(); } },
-    { tip: "izpis", id: "napetost", oznaka: "Membranski potencial", vrednost: () => (svetlo ? "do približno −70 mV (hiperpolarizacija)" : "približno −40 mV") },
+    { tip: "izpis", id: "napetost", oznaka: "Membranski potencial", vrednost: () => (svetlo ? "na −60 do −70 mV (hiperpolarizacija)" : "približno −40 mV") },
     { tip: "izpis", id: "glutamat-izpis", oznaka: "Sproščanje glutamata", vrednost: () => (svetlo ? "malo" : "veliko, ves čas") },
   ];
   for (const n of nadzor) if (n.tip === "izbira") { const z = ctx.zacetek?.[n.id]; if (n.moznosti.some(([v]) => v === z)) n.vrednost = z; }

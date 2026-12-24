@@ -179,6 +179,56 @@ test("3D nevron: v vsakem prikazu je vsak del zares viden, točka leži na njem"
   }
 });
 
+test("3D nevron: dotik povsod zadene del s seznama, tudi med signalom in po njem", { skip }, async () => {
+  for (const gibanje of [false, true]) {
+    const { THREE, r, P } = await zgradi("nizka", "prerez", gibanje), signal = r.nadzor.find((n) => n.id === "signal"), zarek = new THREE.Raycaster();
+    zarek.params.Points.threshold = 0.02;
+    const preveri = (oznaka) => {
+      r.group.updateMatrixWorld(true);
+      const svoje = new Set(r.deli.flatMap((d) => d.meshes)), vidne = []; r.group.traverseVisible((o) => vidne.push(o));
+      const S = new THREE.Vector3(...r.pogled()).normalize(), d = S.clone().negate(), U = new THREE.Vector3(0, 1, 0).cross(S).normalize(), W = S.clone().cross(U);
+      let zadetkov = 0;
+      const poslji = (x, y) => {
+        zarek.set(S.clone().multiplyScalar(4).addScaledVector(U, x).addScaledVector(W, y), d);
+        const h = zarek.intersectObjects(vidne, false)[0]; if (!h) return;
+        zadetkov++; assert.ok(svoje.has(h.object), `${oznaka}: dotik (${x.toFixed(2)}, ${y.toFixed(2)}) zadene mrežo, ki ni v nobenem delu`);
+      };
+      for (let x = -1.05; x <= 1.05; x += 0.14) for (let y = -1.05; y <= 1.05; y += 0.14) poslji(x, y);
+      // še natančno v središča vseh vidnih primerkov signala
+      const M = new THREE.Matrix4(), p = new THREE.Vector3(), st = { mielin: P.mielin, sinapsa: P.sinapsa }[r.nadzor[0].vrednost]?.();
+      for (const m of st ? [st.na, st.sij, st.ap, st.caM, st.achM, st.recSij] : [P.apSij, P.misSij]) if (m?.visible) for (let i = 0; i < Math.min(20, m.count); i++) { m.getMatrixAt(i, M); p.setFromMatrixPosition(M); poslji(p.dot(U), p.dot(W)); }
+      assert.ok(zadetkov > 30, `${oznaka}: le ${zadetkov} zadetkov`);
+    };
+    let t = 1;
+    for (const prikaz of POGLEDI) {
+      r.nadzor[0].vrednost = prikaz; r.nadzor[0].ob(prikaz); preveri(`${prikaz} pred signalom`);
+      signal.ob(); r.korak(t);
+      if (gibanje) for (const u of [0.45, 0.95]) { r.korak(t + u); preveri(`${prikaz} med signalom`); } else preveri(`${prikaz} med signalom`);
+      if (gibanje) r.korak((t += 10)); else signal.ob();
+      preveri(`${prikaz} po signalu`); t++;
+    }
+    r.dispose();
+  }
+});
+
+test("3D nevron: neposredna povezava do kateregakoli dela odpre prikaz, v katerem je", { skip }, async () => {
+  const { zacetnaIzbira } = await import("../../public/3d/skupine.js"), { THREE, r } = await zgradi(), mod = await import("../../public/3d/modeli/celice/nevron.js"), vsi = new Map();
+  for (const p of POGLEDI) { r.nadzor[0].ob(p); for (const d of r.deli) for (const q of [d.id, d.ime]) if (!vsi.has(q)) vsi.set(q, [d.id, p]); }
+  r.dispose();
+  // dovolj so deli, ki jih v prerezu ni, in dva, ki sta tam
+  const povezave = [...vsi].filter(([, [, p]]) => p !== "prerez").map(([q, [id]]) => [q, id]);
+  assert.ok(povezave.length >= 20, `le ${povezave.length} povezav`);
+  for (const [q, id] of [...povezave, ["mikrovil", "mikrovili"], ["jedrce", "jedrce"], ["Dendriti", "dendriti"]]) {
+    const m = mod.zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: { del: q } });
+    assert.equal(zacetnaIzbira(mod.info.id, m.deli, q), id, `povezava »${q}« odpre ${m.nadzor[0].vrednost}`);
+    m.dispose();
+  }
+  const m = mod.zgradi(THREE, { kakovost: "nizka", gibanje: false, zacetek: { del: "mikrovili", prikaz: "cela" } });
+  assert.equal(m.nadzor[0].vrednost, "cela", "izrecno izbran prikaz ima prednost");
+  assert.equal(m.group.userData.preizkus.mielin(), null, "povečava se brez potrebe ne zgradi");
+  m.dispose();
+});
+
 test("3D nevron: dispose sprosti vse geometrije, materiale in primerke", { skip }, async () => {
   const { r } = await zgradi();
   for (const p of POGLEDI) r.nadzor[0].ob(p);

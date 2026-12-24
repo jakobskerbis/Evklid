@@ -17,7 +17,7 @@ export const info = {
   naslov: "Čašasta celica",
   podrocje: "celice",
   predmet: "BIO",
-  opis: "Celica v obliki čaše med valjastimi celicami črevesnega epitelija. Zgornji razširjeni del (teka) je poln zrnc sluzi, jedro je stisnjeno v ozkem dnu. Sluz prekrije in varuje površino črevesa. Plast sluzi je v resnici debela 100–500 µm, tu so narisani le spodnji 4 µm. Membrane, bazalna membrana, ribosomi in reže med celicami so zaradi vidnosti povečani, mikrovili pa redkejši.",
+  opis: "Celica v obliki čaše med valjastimi celicami črevesnega epitelija. Zgornji razširjeni del (teka) je poln zrnc sluzi, jedro je stisnjeno v ozkem dnu. Sluz prekrije in varuje površino črevesa. Plast sluzi je v resnici debela več sto mikrometrov, tu so narisani le spodnji 4 µm. Membrane, bazalna membrana, ribosomi in reže med celicami so zaradi vidnosti povečani, mikrovili pa redkejši.",
   poskusi: "Premakni drsnik »Izločanje zrnca« in opazuj, kaj se zgodi z membrano zrnca, ko se zlije s celično membrano.",
   merilo: { m: 38e-6, oznaka: "38 µm" },
 };
@@ -437,7 +437,7 @@ export function zgradi(THREE, ctx = {}) {
   del("zrnca-sluzi", "Zrnca sluzi", "Mešički, polni strnjenega mucina (premer okoli 1 µm). V teki so tako tesno zloženi, da se med seboj sploščijo; pri prerezanih se vidi vsebina.", BC.sluz, [zrnca, zrncaRez], L(sred.x, sred.y, 0));
   del("nezrela-zrnca", "Nezrela zrnca sluzi", "Na notranji strani Golgijevega aparata nastajajo nova zrnca; mucin se v njih šele zgošča, nato se pomaknejo v teko.", "#cfe8ff", [nezrela, nezrelaRez], L(ml.p.x, ml.p.y, ml.rez ? 0 : ml.p.z + ml.r * 0.9));
   del("eksocitoza", "Izločanje zrnca (eksocitoza)", "Membrana zrnca se zlije s celično membrano, mucin pa steče iz celice. Nato pride na vrsto naslednje zrnce; ob močnem dražljaju se jih zlije veliko hkrati.", "#7fc0ff", [zrE, oblak, oblakRez, celaOblak, izboklina], L(0, yVrh(0) - 0.6, 0));
-  del("sluz", "Izločena sluz", "Mucin vpije vodo in nabrekne 100- do 1000-krat v spolzko mrežo. V tankem črevesu je plast debela 100–500 µm in ni prilepljena; tu so le spodnji 4 µm. Varuje celice in olajša drsenje hrane.", "#a9c9ef", [sluz, sluzRez, niti], L(-4.6, H + 3.4, 0));
+  del("sluz", "Izločena sluz", "Mucin vpije vodo in nabrekne 100- do 1000-krat v spolzko mrežo. V tankem črevesu ni prilepljena, pri podgani so izmerili od 100 do 500 µm debelo plast; tu so le spodnji 4 µm. Varuje celice in olajša drsenje hrane.", "#a9c9ef", [sluz, sluzRez, niti], L(-4.6, H + 3.4, 0));
   del("membrana", "Celična membrana", "Ovojnica čašaste celice iz dvosloja maščob z beljakovinami; na vrhu se skoznjo izloča sluz. Debelina membrane je povečana.", "#f0a0aa", [mem, memRez, apZun, apRez, ...celaM], L(Pz(profil.findIndex((p) => p[1] > 13), Math.PI)), { ovoj: false });
   del("citoplazma", "Citoplazma", "Notranjost celice. Okoli teke je le tanek rob, v ozkem dnu pa so jedro, zrnati ER, mitohondriji in Golgijev aparat.", "#6a4296", [cit, citRez, citDno, apNot], L(Pc(profil.findIndex((p) => p[1] > 15), Math.PI)), { ovoj: false });
   del("jedro", "Jedro", "Jedro z gostim kromatinom, dvojno ovojnico in porami leži v ozkem dnu; polna teka ga stisne v sploščeno, trikotno obliko.", BC.jedro, [jLup, jKrog, jOvoj], L(-0.6, 4.7, 0));
@@ -462,7 +462,7 @@ export function zgradi(THREE, ctx = {}) {
     citoplazma: { tex: "fino", rf: hi ? 9 : 6, k: 0.45, b: 0.2 }, jedro: { tex: "zrna", rf: hi ? 9 : 6, k: 0.45, b: 0.18 }, jedrce: { tex: "zrna", rf: 9, k: 0.6 },
     mitohondrij: { tex: null }, ribosomi: { tex: null }, "aktin-mikrovilov": { tex: null }, mikrovili: { tex: null }, "zrnati-er": { tex: "fino", rf: 7, k: 0.4, b: 0.16 },
     golgi: { tex: "fino", rf: 7, k: 0.4 }, "tesni-stiki": { tex: "zrna", rf: 9, k: 0.4 }, "pasasti-stik": { tex: "zrna", rf: 9, k: 0.4 }, dezmosomi: { tex: null }, "bazalna-membrana": { tex: "vlakna", rf: 4, k: 0.6, b: 0.2 },
-    vezivo: { tex: "vlakna", rf: 2.2, k: 0.7, b: 0.22 }, kapilara: { tex: null }, "sosednje-celice": { tex: "fino", rf: hi ? 3 : 2, k: 0.25, b: 0.08 }, membrana: { tex: "fino", rf: hi ? 6 : 4, k: 0.35, b: 0.14 },
+    vezivo: { tex: "vlakna", rf: 2.2, k: 0.7, b: 0.22 }, kapilara: { tex: null }, "sosednje-celice": { tex: "fino", rf: hi ? 3 : 2, k: 0.25, b: 0.08 }, membrana: { tex: "fino", rf: hi ? 6 : 4, k: 0.07, b: 0.14 },
   });
 
   // ---------- nadzor ----------

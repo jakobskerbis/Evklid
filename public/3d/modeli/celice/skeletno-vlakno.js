@@ -42,7 +42,7 @@ export function zgradi(THREE, ctx = {}) {
   const JEDRO = B.jedro, V1 = "vlakno", V2 = "miofibrila", V3 = "sarkomera", V4 = "stik";
   del("sarkolema", "Sarkolema", "Celična membrana mišičnega vlakna, tu prosojna (na robu dvosloj, debelina povečana). Temne pike v vrstah so odprtine T-cevk, po katerih električni signal pride globoko v vlakno.", C.SARKOLEMA, V1);
   del("sarkoplazma", "Sarkoplazma", "Citoplazma mišičnega vlakna; vsebuje veliko glikogena in mioglobin, ki veže kisik.", "#6b4fb0", V1);
-  del("jedra", "Jedra", "Vlakno nastane z zlitjem mnogih celic, zato ima nad sto jeder na milimeter dolžine. So podolgovata, sploščena in ležijo tik pod sarkolemo; več jih je pod živčno-mišičnim stikom.", JEDRO, V1);
+  del("jedra", "Jedra", "Vlakno nastane z zlitjem mnogih celic, zato ima na vsakem milimetru dolžine več deset jeder. So podolgovata, sploščena in ležijo tik pod sarkolemo; več jih je pod živčno-mišičnim stikom.", JEDRO, V1);
   del("miofibrile", "Miofibrile", "Približno 1,5 µm debele niti iz zaporedja sarkomer; v tem vlaknu jih je čez tristo. Njihove proge so poravnane, zato je celo vlakno prečno progasto. Snop v sredini je izvlečen.", "#b82c5e", V1);
   del("sarkoplazemski-retikulum", "Sarkoplazemski retikulum", "Mreža cevk okoli vsake miofibrile, ki hrani kalcijeve ione; ob signalu jih sprosti in sproži krčenje. Narisan je le okoli nekaterih miofibril.", B.ger, V1);
   del("t-cevke", "T-cevke (prečne cevke)", "Vdolbine sarkoleme, ki obkrožajo miofibrile na mejah pasov A in I, po dve na sarkomero. Signal prenesejo do sarkoplazemskega retikuluma.", C.TC, V1);
@@ -59,7 +59,7 @@ export function zgradi(THREE, ctx = {}) {
   del("eritrociti", "Rdeče krvničke", "Skozi kapilaro gredo druga za drugo in se pri tem zložijo v obliko padala, ker je žila ožja od njihovega premera (7,5 µm).", C.ERI, V1);
   // ---------- miofibrile s SR in T-cevkami ----------
   del("sarkolema", "Sarkolema", "Membrana vlakna nad miofibrilami (debelina povečana). Na mejah pasov A in I se odpira v T-cevke.", C.SARKOLEMA, V2);
-  del("miofibrile", "Miofibrile", "Temni pas A (debeli filamenti), svetli pas I (samo tanki) in tanka temna Z-linija v njem. Od ene Z-linije do druge je ena sarkomera.", "#b82c5e", V2);
+  del("miofibrile", "Miofibrile", "Temni pas A (debeli filamenti), svetli pas I (samo tanki) in tanka temna Z-linija v njem. Od ene Z-linije do druge je ena sarkomera. Mere so za človeško mišico; v nalogah pogosto računamo s sarkomero 2,5 µm in tankimi filamenti 1,0 µm.", "#b82c5e", V2);
   del("filamenti", "Filamenti", "Iz konca miofibrile štrlijo debeli filamenti (miozin) in tanki filamenti (aktin). V resnici je debelih v eni miofibrili več sto.", C.MIO, V2);
   del("sarkoplazemski-retikulum", "Sarkoplazemski retikulum", "Vzdolžne cevke tvorijo mrežo okoli vsake miofibrile. Njihove črpalke po krčenju vračajo kalcijeve ione iz sarkoplazme.", B.ger, V2);
   del("koncne-cisterne", "Končne cisterne", "Razširjena dela retikuluma na obeh straneh T-cevke, polna kalcijevih ionov. Cisterna, T-cevka in cisterna skupaj so triada.", "#2f7fe0", V2);
@@ -74,7 +74,7 @@ export function zgradi(THREE, ctx = {}) {
   del("miozin", "Miozinski (debeli) filamenti", "Debele niti v sredini sarkomere; njihova dolžina (1,6 µm) določa širino pasu A in se pri krčenju ne spremeni.", C.MIO, V3);
   del("miozinske-glavice", "Miozinske glavice", "Izrastki miozina, ki se z energijo iz ATP pripnejo na aktin, ga potegnejo proti sredini in spustijo, podobno kot veslači. V sredini filamenta jih ni.", C.GLAV, V3);
   del("m-linija", "M-linija", "Sredina sarkomere, kjer beljakovine povezujejo debele filamente med seboj in ohranjajo njihovo razporeditev.", C.MLIN, V3);
-  del("titin", "Titin", "Največja znana beljakovina, sega od Z-linije do M-linije. Prožni del v pasu I deluje kot vzmet: preprečuje prevelik razteg in drži miozin v sredini.", B.citoskelet, V3);
+  del("titin", "Titin", "Največja beljakovina v človeškem telesu, sega od Z-linije do M-linije. Prožni del v pasu I deluje kot vzmet: preprečuje prevelik razteg in drži miozin v sredini.", B.citoskelet, V3);
   del("pas-a", "Pas A", "Temni pas, širok toliko, kot je dolg miozinski filament; pri krčenju ostane enako širok.", C.MIO, V3);
   del("pas-i", "Pas I", "Svetli pas samo s tankimi filamenti, na obeh straneh Z-linije; pri krčenju se zoži.", C.AKT, V3);
   del("cona-h", "Cona H", "Srednji del pasu A, kjer je samo miozin. Pri krčenju se zoži in izgine, ko se aktinski filamenti srečajo.", C.GLAV, V3);
