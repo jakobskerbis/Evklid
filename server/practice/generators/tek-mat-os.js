@@ -69,7 +69,7 @@ export const TEK_MAT_OS = [
             hint: "Kaj se v enem koraku zgodi z vsoto vseh števil na tabli? Koliko korakov naredimo?",
             data: { given: [`n = ${n}`], find: ["\\text{zadnje število}"] },
             formula: ["1 + 2 + \\ldots + n = \\dfrac{n(n+1)}{2}", "\\text{število korakov} = n - 1"],
-            solution: `Vsak korak zmanjša vsoto vseh števil za natanko 1, ne glede na to, kateri števili izberemo.\nNa začetku je vsota $1 + 2 + \\ldots + ${n} = \\dfrac{${n} \\cdot ${n + 1}}{2} = ${S}$.\nŠtevil je ${n}, vsak korak jih zmanjša za eno, zato naredimo $${n - 1}$ korakov.\nZadnje število: $${S} - ${n - 1} = ${S - (n - 1)}$.`,
+            solution: `Vsak korak zmanjša vsoto vseh števil za natanko 1, ne glede na to, kateri števili izberemo.\nNa začetku je vsota $1 + 2 + \\ldots + ${n} = \\dfrac{${n} \\cdot ${n + 1}}{2} = ${S}$.\nŠtevil je ${n}, vsak korak jih zmanjša za eno, zato naredimo $${n - 1}$ ${verbOf(n - 1, "korak", "koraka", "korake", "korakov")}.\nZadnje število: $${S} - ${n - 1} = ${S - (n - 1)}$.`,
           };
         }
         const m = r.int(4, 6);
@@ -159,7 +159,7 @@ export const TEK_MAT_OS = [
     gen(level, r) {
       if (level <= 2) {
         const c = [r.int(3, 12), r.int(3, 12), r.int(3, 12)];
-        const text0 = `V predalu je v temi pomešanih ${c[0]} rdečih, ${c[1]} modrih in ${c[2]} zelenih nogavic.`;
+        const text0 = `V predalu so v temi pomešane nogavice: ${nOf(c[0], "rdeča", "rdeči", "rdeče", "rdečih")}, ${nOf(c[1], "modra", "modri", "modre", "modrih")} in ${nOf(c[2], "zelena", "zeleni", "zelene", "zelenih")}.`;
         const given = [`r = ${c[0]}`, `m = ${c[1]}`, `z = ${c[2]}`];
         if (level === 1) {
           const k = r.int(2, Math.min(5, Math.max(...c)));
@@ -170,7 +170,7 @@ export const TEK_MAT_OS = [
             hint: "Predstavljaj si najslabši primer: vlečeš tako, da čim dlje nimaš dovolj enakih. Koliko jih lahko vzameš, ne da bi uspel?",
             data: { given: [...given, `k = ${k}`], find: ["\\text{najmanjše število nogavic}"] },
             formula: "\\text{najslabši primer} + 1",
-            solution: `V najslabšem primeru vzamemo od vsake barve največ ${k - 1} (če jih toliko sploh je): $${c.map((x) => Math.min(x, k - 1)).join(" + ")} = ${worst}$ nogavic, pa še nimamo ${k} enakih.\nNaslednja nogavica gotovo dopolni eno barvo do ${k}. Odgovor: $${worst} + 1 = ${worst + 1}$.`,
+            solution: `V najslabšem primeru vzamemo od vsake barve največ ${k - 1} (če jih toliko sploh je): $${c.map((x) => Math.min(x, k - 1)).join(" + ")} = ${worst}$ ${verbOf(worst, "nogavica", "nogavici", "nogavice", "nogavic")}, pa še nimamo ${k} enakih.\nNaslednja nogavica gotovo dopolni eno barvo do ${k}. Odgovor: $${worst} + 1 = ${worst + 1}$.`,
           };
         }
         const v = r.pick(["vse", "dve"]);
@@ -201,12 +201,12 @@ export const TEK_MAT_OS = [
         const n = r.int(40, 120);
         const ans = Math.ceil(n / 12);
         return {
-          text: `Na šoli je ${n} učencev. Najmanj koliko učencev ima zagotovo rojstni dan v istem mesecu (ne glede na to, kdaj so rojeni)?`,
+          text: `Na šoli ${verbOf(n, "je", "sta", "so")} ${nOf(n, "učenec", "učenca", "učenci", "učencev")}. Najmanj koliko učencev ima zagotovo rojstni dan v istem mesecu (ne glede na to, kdaj so rojeni)?`,
           answer: num(ans),
           hint: "Meseci so »predali«, učenci »predmeti«. Kako enakomerno jih lahko razporediš?",
           data: { given: [`n = ${n}`], find: ["\\text{zagotovo v istem mesecu}"] },
           formula: "\\left\\lceil \\dfrac{n}{12} \\right\\rceil",
-          solution: `Če bi bilo v vsakem mesecu največ $${ans - 1}$ učencev, bi jih bilo skupaj največ $12 \\cdot ${ans - 1} = ${12 * (ans - 1)} < ${n}$. Zato je v nekem mesecu vsaj $${ans}$ učencev. Razporeditev s po največ ${ans} na mesec obstaja, zato več ne moremo zagotoviti. Odgovor: $${ans}$.`,
+          solution: `Če bi ${verbOf(ans - 1, "bil", "bila", "bili", "bilo")} v vsakem mesecu največ $${ans - 1}$ ${verbOf(ans - 1, "učenec", "učenca", "učenci", "učencev")}, bi jih bilo skupaj največ $12 \\cdot ${ans - 1} = ${12 * (ans - 1)} < ${n}$. Zato ${verbOf(ans, "je", "sta", "so")} v nekem mesecu vsaj $${ans}$ ${verbOf(ans, "učenec", "učenca", "učenci", "učencev")}. Razporeditev s po največ ${ans} na mesec obstaja, zato več ne moremo zagotoviti. Odgovor: $${ans}$.`,
         };
       }
       if (v === "vsota") {
@@ -217,7 +217,7 @@ export const TEK_MAT_OS = [
           hint: `Razdeli števila v pare z vsoto ${2 * m + 1}. Koliko je takih parov?`,
           data: { given: [`2m = ${2 * m}`, `s = ${2 * m + 1}`], find: ["\\text{najmanjše število izbranih}"] },
           formula: "\\text{predali} + 1",
-          solution: `Pari $\\{1, ${2 * m}\\}, \\{2, ${2 * m - 1}\\}, \\ldots, \\{${m}, ${m + 1}\\}$ imajo vsoto ${2 * m + 1}; parov je ${m}.\nČe izberemo ${m} števil, lahko iz vsakega para vzamemo le eno (npr. $1, 2, \\ldots, ${m}$) in vsote ${2 * m + 1} ni.\nPri $${m + 1}$ izbranih sta po Dirichletovem načelu dve iz istega para. Odgovor: $${m + 1}$.`,
+          solution: `Pari $\\{1, ${2 * m}\\}, \\{2, ${2 * m - 1}\\}, \\ldots, \\{${m}, ${m + 1}\\}$ imajo vsoto ${2 * m + 1}; parov je ${m}.\nČe izberemo ${nOf(m, "število", "števili", "števila", "števil")}, lahko iz vsakega para vzamemo le eno (npr. $1, 2, \\ldots, ${m}$) in vsote ${2 * m + 1} ni.\nPri $${m + 1}$ izbranih sta po Dirichletovem načelu dve iz istega para. Odgovor: $${m + 1}$.`,
         };
       }
       const k = r.int(3, 12);
@@ -227,7 +227,7 @@ export const TEK_MAT_OS = [
         hint: `Razlika dveh števil je deljiva s ${k}, če imata enak ostanek pri deljenju s ${k}. Koliko različnih ostankov je?`,
         data: { given: [`k = ${k}`], find: ["\\text{najmanjše število izbranih}"] },
         formula: "\\text{ostankov je } k",
-        solution: `Pri deljenju s ${k} je možnih ${k} ostankov ($0, 1, \\ldots, ${k - 1}$). Števila $1, 2, \\ldots, ${k}$ imajo vsa različne ostanke, zato ${k} števil ni dovolj.\nMed $${k + 1}$ števili imata dve enak ostanek, njuna razlika pa je deljiva s ${k}. Odgovor: $${k + 1}$.`,
+        solution: `Pri deljenju s ${k} ${verbOf(k, "je možen", "sta možna", "so možni", "je možnih")} ${nOf(k, "ostanek", "ostanka", "ostanki", "ostankov")} ($0, 1, \\ldots, ${k - 1}$). Števila $1, 2, \\ldots, ${k}$ imajo vsa različne ostanke, zato ${nOf(k, "število", "števili", "števila", "števil")} ${verbOf(k, "ni", "nista", "niso")} dovolj.\nMed $${k + 1}$ števili imata dve enak ostanek, njuna razlika pa je deljiva s ${k}. Odgovor: $${k + 1}$.`,
       };
     },
   },
@@ -264,7 +264,7 @@ export const TEK_MAT_OS = [
       const losing = [];
       for (let n = 1; n <= M; n++) if (!win[n]) losing.push(n);
       return {
-        text: `Na kupu je $N$ kamenčkov. Dva igralca izmenično jemljeta kamenčke; v eni potezi lahko vzameš natanko ${S.slice(0, -1).join(", ")} ali ${S[S.length - 1]} kamenčke. Kdor ne more narediti poteze, izgubi. Za koliko izmed števil $N = 1, 2, \\ldots, ${M}$ ima prvi igralec zmagovalno strategijo?`,
+        text: `Na kupu je $N$ kamenčkov. Dva igralca izmenično jemljeta kamenčke; v eni potezi lahko vzameš natanko ${S.slice(0, -1).join(", ")} ali ${nOf(S[S.length - 1], "kamenček", "kamenčka", "kamenčke", "kamenčkov")}. Kdor ne more narediti poteze, izgubi. Za koliko izmed števil $N = 1, 2, \\ldots, ${M}$ ima prvi igralec zmagovalno strategijo?`,
         answer: num(winning.length),
         hint: "Pojdi od majhnih $N$ navzgor. Položaj je zmagovalen, če lahko s potezo pustiš nasprotniku izgubljen položaj; izgubljen, če vse poteze vodijo v zmagovalne.",
         data: { given: [`M = ${M}`], find: ["\\text{število zmagovalnih } N"] },
@@ -449,7 +449,7 @@ export const TEK_MAT_OS = [
           data: { given: [`k = ${k}`], find: ["\\text{števka na mestu } k"] },
           formula: "9 \\cdot 1 + 90 \\cdot 2 = 189 \\text{ mest}",
           solution: `Enomestna števila zasedejo 9 mest, dvomestna $90 \\cdot 2 = 180$ mest, skupaj 189.\n${
-            k <= 9 ? "" : k <= 189 ? `Mesto ${k} je med dvomestnimi števili.` : `Ostane $${k} - 189 = ${k - 189}$ mest med trimestnimi: $${k - 189} = 3 \\cdot ${Math.floor((k - 190) / 3)} + ${((k - 190) % 3) + 1}$, torej smo v ${Math.floor((k - 190) / 3) + 1}. trimestnem številu, to je $${100 + Math.floor((k - 190) / 3)}$, na njegovem ${((k - 190) % 3) + 1}. mestu.`
+            k <= 9 ? "" : k <= 189 ? `Mesto ${k} je med dvomestnimi števili.` : `${verbOf(k - 189, "Ostane", "Ostaneta", "Ostanejo")} $${k} - 189 = ${k - 189}$ ${verbOf(k - 189, "mesto", "mesti", "mesta", "mest")} med trimestnimi: $${k - 189} = 3 \\cdot ${Math.floor((k - 190) / 3)} + ${((k - 190) % 3) + 1}$, torej smo v ${Math.floor((k - 190) / 3) + 1}. trimestnem številu, to je $${100 + Math.floor((k - 190) / 3)}$, na njegovem ${((k - 190) % 3) + 1}. mestu.`
           }\nIskana števka je ${digitAt(k)} (število ${i}).`,
         };
       }
@@ -476,12 +476,12 @@ export const TEK_MAT_OS = [
         const animals = r.pick([["kokoši", "zajcev", 2, 4], ["kokoši", "ovac", 2, 4], ["purani", "prašičev", 2, 4]]);
         const heads = z + k, legs = animals[2] * k + animals[3] * z;
         return {
-          text: `Na kmetiji so ${animals[0]} in ${animals[1].replace("zajcev", "zajci").replace("ovac", "ovce").replace("prašičev", "prašiči")}. Skupaj imajo ${heads} glav in ${legs} nog. Koliko je ${animals[1]}?`,
+          text: `Na kmetiji so ${animals[0]} in ${animals[1].replace("zajcev", "zajci").replace("ovac", "ovce").replace("prašičev", "prašiči")}. Skupaj imajo ${nOf(heads, "glavo", "glavi", "glave", "glav")} in ${nOf(legs, "nogo", "nogi", "noge", "nog")}. Koliko je ${animals[1]}?`,
           answer: num(z),
           hint: "Recimo, da bi imele vse živali po 2 nogi. Koliko nog bi manjkalo in koliko jih »prinese« vsaka štirinožna žival?",
           data: { given: [`\\text{glav} = ${heads}`, `\\text{nog} = ${legs}`], find: [`\\text{število štirinožcev}`] },
           formula: "\\text{štirinožcev} = \\dfrac{\\text{nog} - 2 \\cdot \\text{glav}}{2}",
-          solution: `Če bi imele vse po 2 nogi, bi bilo $2 \\cdot ${heads} = ${2 * heads}$ nog. Manjka $${legs} - ${2 * heads} = ${legs - 2 * heads}$ nog, vsak štirinožec doda 2.\nŠtirinožcev je $${legs - 2 * heads} : 2 = ${z}$.`,
+          solution: `Če bi imele vse po 2 nogi, bi ${verbOf(2 * heads, "bila", "bili", "bile", "bilo")} $2 \\cdot ${heads} = ${2 * heads}$ ${verbOf(2 * heads, "noga", "nogi", "noge", "nog")}. ${verbOf(legs - 2 * heads, "Manjka", "Manjkata", "Manjkajo")} $${legs} - ${2 * heads} = ${legs - 2 * heads}$ ${verbOf(legs - 2 * heads, "noga", "nogi", "noge", "nog")}, vsak štirinožec doda 2.\nŠtirinožcev je $${legs - 2 * heads} : 2 = ${z}$.`,
         };
       }
       if (level === 2) {
@@ -550,7 +550,7 @@ export const TEK_MAT_OS = [
         if (v === 1) {
           const a = r.int(3, 8), b = r.int(2, 6), k = r.int(2, 5);
           return {
-            text: `${ime} ima ${a} majic, ${b} hlač in ${k} pare superg. Na koliko načinov se lahko obleče (ena majica, ene hlače, en par superg)?`,
+            text: `${ime} ima ${nOf(a, "majico", "majici", "majice", "majic")}, ${nOf(b, "hlače", "hlače", "hlače", "hlač")} in ${nOf(k, "par", "para", "pare", "parov")} superg. Na koliko načinov se lahko obleče (ena majica, ene hlače, en par superg)?`,
             answer: withMistakes(num(a * b * k), [[a + b + k, "Izbire so neodvisne: število možnosti zmnožiš, ne sešteješ."], [a * b, "Upoštevaj tudi superge."]]),
             hint: "Za vsako majico lahko izbereš katerekoli hlače in katerekoli superge.",
             data: { given: [`a = ${a}`, `b = ${b}`, `c = ${k}`], find: ["N"] },
@@ -561,7 +561,7 @@ export const TEK_MAT_OS = [
         if (v === 2) {
           const n = r.int(5, 14);
           return {
-            text: `Na srečanju je ${n} učencev. Vsak se z vsakim natanko enkrat rokuje. Koliko je vseh rokovanj?`,
+            text: `Na srečanju ${verbOf(n, "je", "sta", "so")} ${nOf(n, "učenec", "učenca", "učenci", "učencev")}. Vsak se z vsakim natanko enkrat rokuje. Koliko je vseh rokovanj?`,
             answer: withMistakes(num((n * (n - 1)) / 2), [[n * (n - 1), "Vsako rokovanje si štel dvakrat (A z B in B z A)."], [n * n, "Sam s seboj se nihče ne rokuje, vsako rokovanje pa šteješ enkrat."]]),
             hint: "Vsak se rokuje z vsemi drugimi; ko to sešteješ za vse, je vsako rokovanje šteto dvakrat.",
             data: { given: [`n = ${n}`], find: ["N"] },
@@ -572,7 +572,7 @@ export const TEK_MAT_OS = [
         if (v === 3) {
           const n = r.int(5, 12);
           return {
-            text: `Na tekmi teče ${n} tekačev. Na koliko načinov so lahko podeljene zlata, srebrna in bronasta medalja (vsak tekač dobi največ eno)?`,
+            text: `Na tekmi ${verbOf(n, "teče", "tečeta", "tečejo")} ${nOf(n, "tekač", "tekača", "tekači", "tekačev")}. Na koliko načinov so lahko podeljene zlata, srebrna in bronasta medalja (vsak tekač dobi največ eno)?`,
             answer: withMistakes(num(n * (n - 1) * (n - 2)), [[n ** 3, "Isti tekač ne more dobiti dveh medalj."], [(n * (n - 1) * (n - 2)) / 6, "Vrstni red je pomemben: zlato in srebro nista isto."]]),
             hint: "Kdo lahko dobi zlato? Koliko jih ostane za srebro, in koliko za bron?",
             data: { given: [`n = ${n}`], find: ["N"] },
@@ -583,7 +583,7 @@ export const TEK_MAT_OS = [
         if (v === 4) {
           const L = r.int(3, 5), k = r.pick([4, 5, 6, 10]);
           return {
-            text: `Ključavnica s kodo ima ${L} kolesca, na vsakem je ${k} različnih števk. Koliko različnih kod lahko nastavimo (števke se lahko ponavljajo)?`,
+            text: `Ključavnica s kodo ima ${nOf(L, "kolesce", "kolesci", "kolesca", "kolesc")}, na vsakem ${verbOf(k, "je", "sta", "so")} ${nOf(k, "števka", "različni števki", "različne števke", "različnih števk")}. Koliko različnih kod lahko nastavimo (števke se lahko ponavljajo)?`,
             answer: withMistakes(num(k ** L), [[k * L, "Možnosti na kolescih se zmnožijo, ne seštejejo."], [L ** k, "Osnova je število števk na kolescu, eksponent pa število kolesc."]]),
             hint: "Vsako kolesce nastaviš neodvisno od drugih.",
             data: { given: [`n = ${L}`, `k = ${k}`], find: ["N"] },
@@ -593,7 +593,7 @@ export const TEK_MAT_OS = [
         }
         const p = r.int(2, 5), q = r.int(3, 7), s = r.int(2, 5);
         return {
-          text: `V restavraciji imajo ${p} predjedi, ${q} glavnih jedi in ${s} sladic. ${ime} izbere eno predjed, eno glavno jed in eno sladico. Koliko različnih kosil lahko sestavi?`,
+          text: `V restavraciji imajo ${nOf(p, "predjed", "predjedi", "predjedi", "predjedi")}, ${nOf(q, "glavno jed", "glavni jedi", "glavne jedi", "glavnih jedi")} in ${nOf(s, "sladico", "sladici", "sladice", "sladic")}. ${ime} izbere eno predjed, eno glavno jed in eno sladico. Koliko različnih kosil lahko sestavi?`,
           answer: withMistakes(num(p * q * s), [[p + q + s, "Izbire so neodvisne: število možnosti zmnožiš, ne sešteješ."], [q * s, "Upoštevaj tudi predjed."]]),
           hint: "Za vsako predjed lahko izbere katerokoli glavno jed in katerokoli sladico.",
           data: { given: [`a = ${p}`, `b = ${q}`, `c = ${s}`], find: ["N"] },
@@ -628,14 +628,14 @@ export const TEK_MAT_OS = [
             hint: "Iz enega oglišča gre diagonala do vseh oglišč razen sebe in obeh sosedov.",
             data: { given: [`n = ${n}`], find: ["d"] },
             formula: "d = \\dfrac{n(n-3)}{2}",
-            solution: `Iz vsakega oglišča: $${n} - 3 = ${n - 3}$ diagonal\nVseh krajišč: $${n} \\cdot ${n - 3} = ${n * (n - 3)}$\nVsaka diagonala šteta dvakrat: $d = ${(n * (n - 3)) / 2}$`,
+            solution: `Iz vsakega oglišča: $${n} - 3 = ${n - 3}$ ${verbOf(n - 3, "diagonala", "diagonali", "diagonale", "diagonal")}\nVseh krajišč: $${n} \\cdot ${n - 3} = ${n * (n - 3)}$\nVsaka diagonala šteta dvakrat: $d = ${(n * (n - 3)) / 2}$`,
           };
         }
         if (v === 2) {
           const f = r.int(4, 9), m = r.int(4, 9), kf = r.int(1, 3), km = r.int(1, 3);
           const val = binom(f, kf) * binom(m, km);
           return {
-            text: `V razredu je ${f} deklet in ${m} fantov. Za šolski kviz izberejo ekipo, v kateri so ${kf} ${kf === 1 ? "dekle" : kf === 2 ? "dekleti" : "dekleta"} in ${nOf(km, "fant", "fanta", "fantje", "fantov")}. Koliko različnih ekip lahko sestavijo?`,
+            text: `V razredu ${verbOf(f, "je", "sta", "so")} ${nOf(f, "dekle", "dekleti", "dekleta", "deklet")} in ${nOf(m, "fant", "fanta", "fantje", "fantov")}. Za šolski kviz izberejo ekipo, v kateri ${kf + km === 2 ? "sta" : "so"} ${kf} ${kf === 1 ? "dekle" : kf === 2 ? "dekleti" : "dekleta"} in ${nOf(km, "fant", "fanta", "fantje", "fantov")}. Koliko različnih ekip lahko sestavijo?`,
             answer: withMistakes(num(val), [[binom(f, kf) + binom(m, km), "Izbiri sta neodvisni: možnosti zmnožiš."], [binom(f + m, kf + km), "Ta izbira ne upošteva, koliko je deklet in koliko fantov."], [(fact(f) / fact(f - kf)) * (fact(m) / fact(m - km)), "V ekipi vrstni red ni pomemben."]]),
             hint: "Posebej izberi dekleta in posebej fante, nato možnosti zmnožiš.",
             data: { given: [`d = ${f}`, `f = ${m}`, `k_d = ${kf}`, `k_f = ${km}`], find: ["N"] },
@@ -645,12 +645,12 @@ export const TEK_MAT_OS = [
         }
         const a = r.int(2, 5), b = r.int(2, 5);
         return {
-          text: `Iz kraja A v kraj B vodi ${a} različnih poti, iz B v C pa ${b}. ${ime} gre iz A v C (prek B) in nazaj, vendar se nobene poti ne sme dvakrat. Na koliko načinov lahko opravi pot tja in nazaj?`,
+          text: `Iz kraja A v kraj B ${verbOf(a, "vodi", "vodita", "vodijo")} ${nOf(a, "pot", "različni poti", "različne poti", "različnih poti")}, iz B v C pa ${b}. ${ime} gre iz A v C (prek B) in nazaj, vendar se nobene poti ne sme dvakrat. Na koliko načinov lahko opravi pot tja in nazaj?`,
           answer: withMistakes(num(a * b * (a - 1) * (b - 1)), [[(a * b) ** 2, "Nazaj ne sme po isti poti: na vsakem odseku ostane ena možnost manj."], [a * b, "To je le pot tja; dodaj še pot nazaj."]]),
           hint: "Pot tja: koliko možnosti? Pri poti nazaj je na vsakem odseku ena pot že porabljena.",
           data: { given: [`a = ${a}`, `b = ${b}`], find: ["N"] },
           formula: "N = a \\cdot b \\cdot (b-1)(a-1)",
-          solution: `Tja: $${a} \\cdot ${b} = ${a * b}$ možnosti\nNazaj: $${b - 1} \\cdot ${a - 1} = ${(a - 1) * (b - 1)}$ možnosti\n$N = ${a * b} \\cdot ${(a - 1) * (b - 1)} = ${a * b * (a - 1) * (b - 1)}$`,
+          solution: `Tja: $${a} \\cdot ${b} = ${a * b}$ ${verbOf(a * b, "možnost", "možnosti", "možnosti", "možnosti")}\nNazaj: $${b - 1} \\cdot ${a - 1} = ${(a - 1) * (b - 1)}$ ${verbOf((a - 1) * (b - 1), "možnost", "možnosti", "možnosti", "možnosti")}\n$N = ${a * b} \\cdot ${(a - 1) * (b - 1)} = ${a * b * (a - 1) * (b - 1)}$`,
         };
       }
       const v = r.pick(["vsaj", "narascajoce", "palindrom", "besede", "mreza"]);
@@ -695,7 +695,7 @@ export const TEK_MAT_OS = [
           hint: `Palindrom je določen s prvo polovico števk.${div === 2 || div === 5 ? " Zadnja števka je enaka prvi." : div > 1 ? ` Za deljivost s ${div} poglej vsoto števk.` : ""}`,
           data: false,
           formula: false,
-          solution: `Palindrom določa prvih ${Math.ceil(len / 2)} števk: prva od 1 do 9, ostale od 0 do 9, skupaj $${all}$ palindromov.${div > 1 ? `\n${div === 2 ? "Prva (in zadnja) števka mora biti soda: 2, 4, 6 ali 8." : div === 5 ? "Prva (in zadnja) števka mora biti 5." : `Vsota števk mora biti deljiva z ${div}.`}` : ""}\nSkupaj: $${c}$`,
+          solution: `Palindrom ${verbOf(Math.ceil(len / 2), "določa", "določata", "določajo")} ${verbOf(Math.ceil(len / 2), "prva", "prvi", "prve", "prvih")} ${nOf(Math.ceil(len / 2), "števka", "števki", "števke", "števk")}: prva od 1 do 9, ostale od 0 do 9, skupaj $${all}$ ${verbOf(all, "palindrom", "palindroma", "palindromi", "palindromov")}.${div > 1 ? `\n${div === 2 ? "Prva (in zadnja) števka mora biti soda: 2, 4, 6 ali 8." : div === 5 ? "Prva (in zadnja) števka mora biti 5." : `Vsota števk mora biti deljiva z ${div}.`}` : ""}\nSkupaj: $${c}$`,
         };
       }
       if (v === "besede") {
@@ -705,7 +705,7 @@ export const TEK_MAT_OS = [
         const reps = Object.entries(cnt).filter(([, k]) => k > 1);
         const val = fact(w.length) / reps.reduce((p, [, k]) => p * fact(k), 1);
         return {
-          text: `Koliko različnih »besed« (tudi nesmiselnih) dobimo, če premešamo vse črke besede ${w} (${w.length} črk)?`,
+          text: `Koliko različnih »besed« (tudi nesmiselnih) dobimo, če premešamo vse črke besede ${w} (${nOf(w.length, "črka", "črki", "črke", "črk")})?`,
           answer: withMistakes(num(val), [[fact(w.length), "Zamenjava dveh enakih črk ne da nove besede: deli s permutacijami ponovljenih črk."], [fact(w.length) / reps.reduce((p, [, k]) => p * k, 1), "Deliti moraš s fakultetami števila ponovitev ($k!$), ne s $k$."]]),
           hint: "Če bi bile vse črke različne, bi bilo besed $n!$. Koliko teh je enakih zaradi ponovljenih črk?",
           data: { given: [`n = ${w.length}`], find: ["N"] },
@@ -719,7 +719,7 @@ export const TEK_MAT_OS = [
       return {
         text: `Mreža ulic je pravokotna. ${ime} gre od vogala $(0, 0)$ do vogala $(${a}, ${b})$ in se premika le po ${a + b} odsekih na desno ali navzgor${via ? `, spotoma pa se mora ustaviti pri pekarni na vogalu $(${px}, ${py})$` : ""}. Koliko različnih najkrajših poti ima?`,
         answer: withMistakes(num(val), [[a * b, "Pot je zaporedje premikov D in G; šteješ razporeditve teh premikov."], [via ? binom(a + b, a) : fact(a + b), via ? "Šteti moraš le poti skozi pekarno." : "Premiki v isto smer so med seboj enaki; deli z $a!\\,b!$."], [via ? binom(px + py, px) + binom(a - px + b - py, a - px) : 2 ** (a + b), via ? "Poti do pekarne in od nje zmnožiš, ne sešteješ." : `Ne smeš izbrati poljubnih smeri: desno mora iti natanko ${a}-krat.`]]),
-        hint: via ? "Pot razdeli na dva dela: do pekarne in od pekarne naprej. Vsak del je izbira premikov D in G." : `Vsaka pot ima ${a} premikov desno in ${b} navzgor. Na koliko načinov razporediš te premike?`,
+        hint: via ? "Pot razdeli na dva dela: do pekarne in od pekarne naprej. Vsak del je izbira premikov D in G." : `Vsaka pot ima ${nOf(a, "premik", "premika", "premike", "premikov")} desno in ${b} navzgor. Na koliko načinov razporediš te premike?`,
         data: { given: [`a = ${a}`, `b = ${b}`, ...(via ? [`P = (${px}, ${py})`] : [])], find: ["N"] },
         formula: via ? "N = \\binom{x+y}{x} \\binom{(a-x)+(b-y)}{a-x}" : "N = \\binom{a+b}{a}",
         solution: via
@@ -741,7 +741,7 @@ export const TEK_MAT_OS = [
           hint: `»Zlepi« ${a} in ${b} v en blok. Koliko »oseb« potem razporejaš? Na koliko načinov sta lahko razporejena znotraj bloka?`,
           data: { given: [`n = ${n}`], find: ["\\text{število razporeditev}"] },
           formula: "2 \\cdot (n-1)!",
-          solution: `Par obravnavamo kot en blok: razporejamo $${n - 1}$ enot, kar gre na $${n - 1}! = ${fact(n - 1)}$ načinov. Znotraj bloka sta lahko na 2 načina.\nSkupaj: $2 \\cdot ${fact(n - 1)} = ${2 * fact(n - 1)}$.`,
+          solution: `Par obravnavamo kot en blok: razporejamo $${n - 1}$ ${verbOf(n - 1, "enoto", "enoti", "enote", "enot")}, kar gre na $${n - 1}! = ${fact(n - 1)}$ ${verbOf(fact(n - 1), "način", "načina", "načine", "načinov")}. Znotraj bloka sta lahko na 2 načina.\nSkupaj: $2 \\cdot ${fact(n - 1)} = ${2 * fact(n - 1)}$.`,
         };
       }
       if (level === 2) {
@@ -750,7 +750,7 @@ export const TEK_MAT_OS = [
           const [a, b] = r.shuffle(NAMES).slice(0, 2);
           const ans = fact(n) - 2 * fact(n - 1);
           return {
-            text: `${n} otrok, med njimi ${a} in ${b}, stoji v vrsti. Na koliko načinov se lahko postavijo, če ${a} in ${b} ne smeta stati ${g(a, "", "f") + g(b, "", "f") === "ff" ? "druga ob drugi" : "drug ob drugem"}?`,
+            text: `${nOf(n, "otrok", "otroka", "otroci", "otrok")}, med njimi ${a} in ${b}, ${verbOf(n, "stoji", "stojita", "stojijo")} v vrsti. Na koliko načinov se lahko postavijo, če ${a} in ${b} ne smeta stati ${g(a, "", "f") + g(b, "", "f") === "ff" ? "druga ob drugi" : "drug ob drugem"}?`,
             answer: num(ans),
             hint: "Preštej vse razporeditve in odštej tiste, kjer stojita skupaj.",
             data: { given: [`n = ${n}`], find: ["\\text{število razporeditev}"] },
@@ -761,7 +761,7 @@ export const TEK_MAT_OS = [
         const f = r.int(4, 8), d = r.int(3, 7), k = r.int(3, 4);
         const ans = binom(f + d, k) - binom(f, k);
         return {
-          text: `V razredu je ${f} fantov in ${d} deklet. Na koliko načinov lahko izberemo ${k}-člansko ekipo za tekmovanje, v kateri je vsaj eno dekle?`,
+          text: `V razredu ${verbOf(f, "je", "sta", "so")} ${nOf(f, "fant", "fanta", "fantje", "fantov")} in ${nOf(d, "dekle", "dekleti", "dekleta", "deklet")}. Na koliko načinov lahko izberemo ${k}-člansko ekipo za tekmovanje, v kateri je vsaj eno dekle?`,
           answer: num(ans),
           hint: "Preštej vse ekipe in odštej tiste brez deklet.",
           data: { given: [`f = ${f}`, `d = ${d}`, `k = ${k}`], find: ["\\text{število ekip}"] },
@@ -781,7 +781,7 @@ export const TEK_MAT_OS = [
         hint: "Če bi bile vse črke različne, bi bilo razporeditev $n!$. Enake črke med sabo zamenjane dajo isto besedo, zato deli.",
         data: false,
         formula: "\\dfrac{n!}{k_1! \\, k_2! \\cdots}",
-        solution: `Beseda ima ${w.length} črk; ${rep.length ? `ponavljajo se ${rep.map(([ch, c]) => `${ch} (${c}-krat)`).join(", ")}` : "vse so različne"}.\nŠtevilo besed: $\\dfrac{${w.length}!}{${rep.map(([, c]) => `${c}!`).join(" \\cdot ") || "1"}} = ${ans}$.`,
+        solution: `Beseda ima ${nOf(w.length, "črko", "črki", "črke", "črk")}; ${rep.length ? `ponavljajo se ${rep.map(([ch, c]) => `${ch} (${c}-krat)`).join(", ")}` : "vse so različne"}.\nŠtevilo besed: $\\dfrac{${w.length}!}{${rep.map(([, c]) => `${c}!`).join(" \\cdot ") || "1"}} = ${ans}$.`,
       };
     },
   },
@@ -798,7 +798,7 @@ export const TEK_MAT_OS = [
           hint: "Vsaka najkrajša pot je zaporedje korakov V in S. Koliko je korakov in koliko izmed njih je S?",
           data: { given: [`m = ${m}`, `n = ${n}`], find: ["\\text{število poti}"] },
           formula: "\\binom{m + n}{n}",
-          solution: `Vsaka pot ima $${m + n}$ korakov, od tega ${n} proti severu. Pot določimo, ko izberemo, kateri koraki gredo na sever: $\\binom{${m + n}}{${n}} = ${binom(m + n, n)}$.`,
+          solution: `Vsaka pot ima $${m + n}$ ${verbOf(m + n, "korak", "koraka", "korake", "korakov")}, od tega ${n} proti severu. Pot določimo, ko izberemo, kateri koraki gredo na sever: $\\binom{${m + n}}{${n}} = ${binom(m + n, n)}$.`,
         };
       }
       if (level === 2) {
@@ -847,7 +847,7 @@ export const TEK_MAT_OS = [
       const p = r.int(3, 7), q = r.int(3, 7);
       const ans = binom(p, 2) * q + binom(q, 2) * p;
       return {
-        text: `Na eni premici je ${p} točk, na drugi, vzporedni premici pa ${q} točk. Koliko trikotnikov ima oglišča v teh točkah?`,
+        text: `Na eni premici ${verbOf(p, "je", "sta", "so")} ${nOf(p, "točka", "točki", "točke", "točk")}, na drugi, vzporedni premici pa ${nOf(q, "točka", "točki", "točke", "točk")}. Koliko trikotnikov ima oglišča v teh točkah?`,
         answer: num(ans),
         hint: "Trikotnik ima dve oglišči na eni premici in eno na drugi (tri na isti premici ne tvorijo trikotnika).",
         data: { given: [`p = ${p}`, `q = ${q}`], find: ["\\text{število trikotnikov}"] },
@@ -1068,12 +1068,12 @@ export const TEK_MAT_OS = [
         const t = Math.round(1 / inv);
         const who = r.shuffle(NAMES).slice(0, set.length);
         return {
-          text: `${who.map((w, i) => `${w} sam${g(w, "", "a")} prepleska ograjo v ${set[i]} urah`).join(", ").replace(/, ([^,]*)$/, " in $1")}. ${set.length === 2 ? "V koliko urah jo prepleskata, če delata skupaj?" : "V koliko urah jo prepleskajo, če delajo vsi hkrati?".replace("vsi", who.every((w) => g(w, 0, 1)) ? "vse" : "vsi")}`,
+          text: `${who.map((w, i) => `${w} sam${g(w, "", "a")} prepleska ograjo v ${nOf(set[i], "uri", "urah", "urah", "urah")}`).join(", ").replace(/, ([^,]*)$/, " in $1")}. ${set.length === 2 ? "V koliko urah jo prepleskata, če delata skupaj?" : "V koliko urah jo prepleskajo, če delajo vsi hkrati?".replace("vsi", who.every((w) => g(w, 0, 1)) ? "vse" : "vsi")}`,
           answer: num(t, "h", null, { unitAlternatives: ["ur", "ure", "h"] }),
           hint: "V eni uri vsak naredi del ograje (npr. $\\tfrac{1}{3}$). Seštej dele.",
           data: { given: set.map((x, i) => `t_${i + 1} = ${x}\\ \\mathrm{h}`), find: ["t"] },
           formula: "\\dfrac{1}{t} = \\dfrac{1}{t_1} + \\dfrac{1}{t_2} + \\ldots",
-          solution: `V eni uri skupaj naredijo $${set.map((x) => `\\tfrac{1}{${x}}`).join(" + ")} = \\tfrac{1}{${t}}$ ograje.\nCelo ograjo prepleskajo v $${t}$ urah.`,
+          solution: `V eni uri skupaj naredijo $${set.map((x) => `\\tfrac{1}{${x}}`).join(" + ")} = \\tfrac{1}{${t}}$ ograje.\nCelo ograjo prepleskajo v $${t}$ ${verbOf(t, "uri", "urah", "urah", "urah")}.`,
         };
       }
       if (level === 2) {
@@ -1135,7 +1135,7 @@ export const TEK_MAT_OS = [
           hint: "Preštej, koliko dni mine od 1. januarja do iskanega dne, in poišči ostanek pri deljenju s 7.",
           data: false,
           formula: "\\text{dan v tednu se ponovi vsakih } 7 \\text{ dni}",
-          solution: `Od 1. januarja do ${d}. ${mGen[m]} mine ${offset} dni (${m === 1 ? "januar" : `januar … ${mNames[m - 1]}`}: ${months.slice(0, m).join(" + ")} dni, nato še ${d - 1}).\n$${offset} = 7 \\cdot ${Math.floor(offset / 7)} + ${offset % 7}$: cele tedne preskočimo in se od dneva 1. januarja (${DAYS[start]}) pomaknemo še za ${offset % 7} dni naprej. To je ${day}.`,
+          solution: `Od 1. januarja do ${d}. ${mGen[m]} ${verbOf(offset, "mine", "mineta", "minejo")} ${nOf(offset, "dan", "dneva", "dnevi", "dni")} (${m === 1 ? "januar" : `januar … ${mNames[m - 1]}`}: ${months.slice(0, m).join(" + ")} dni, nato še ${d - 1}).\n$${offset} = 7 \\cdot ${Math.floor(offset / 7)} + ${offset % 7}$: cele tedne preskočimo in se od dneva 1. januarja (${DAYS[start]}) pomaknemo še za ${nOf(offset % 7, "dan", "dneva", "dni", "dni")} naprej. To je ${day}.`,
         };
       }
       if (level === 2) {
@@ -1265,7 +1265,7 @@ export const TEK_MAT_OS = [
         const N = r.pick([280, 300, 600, 2100]) * 1000, p = r.pick([2.5, 3]), k = r.pick([20, 25, 50]), dan = r.pick([3, 4]);
         const hh = N / p, piano = hh / k, tun = piano / (dan * 250);
         return {
-          text: `Ocena: koliko uglaševalcev klavirjev dela v mestu z $${tx(N)}$ prebivalci? Predpostavi: gospodinjstvo ima $${tx(p)}$ člana, klavir ima eno od ${k} gospodinjstev, vsak klavir uglasijo enkrat na leto, uglaševalec uglasi ${dan} klavirje na dan in dela 250 dni na leto. Zaokroži na celo število.`,
+          text: `Ocena: koliko uglaševalcev klavirjev dela v mestu z $${tx(N)}$ prebivalci? Predpostavi: gospodinjstvo ima $${tx(p)}$ ${Number.isInteger(p) ? verbOf(p, "člana", "člana", "člane", "članov") : "člana"}, klavir ima eno od ${k} gospodinjstev, vsak klavir uglasijo enkrat na leto, uglaševalec uglasi ${nOf(dan, "klavir", "klavirja", "klavirje", "klavirjev")} na dan in dela 250 dni na leto. Zaokroži na celo število.`,
           answer: withMistakes(num(tun, null, 0), [[N / k / (dan * 250), "Klavir ima gospodinjstvo, ne vsak prebivalec: najprej izračunaj število gospodinjstev."], [hh / k / dan, "Uglaševalec dela 250 dni na leto; upoštevaj vse delovne dni."]]),
           hint: "Pojdi po verigi: prebivalci → gospodinjstva → klavirji → uglasitve na leto → uglaševalci.",
           data: { given: [`N = ${tx(N)}`, `p = ${tx(p)}`, `k = ${k}`, `n_d = ${dan}`, "D = 250"], find: ["\\text{število uglaševalcev}"] },
@@ -1289,7 +1289,7 @@ export const TEK_MAT_OS = [
         const n = r.pick([300, 450, 600, 800]), l = r.pick([4, 5, 6, 8]), d = r.pick([180, 190]), per = r.pick([8000, 10000]);
         const sheets = n * l * d, trees = sheets / per;
         return {
-          text: `Šola ima ${n} učencev, vsak porabi povprečno ${l} listov papirja na šolski dan, pouk traja ${d} dni na leto. Iz enega drevesa izdelajo približno $${tx(per)}$ listov. Približno koliko dreves porabi šola v letu? Zaokroži na eno decimalko.`,
+          text: `Šola ima ${nOf(n, "učenca", "učenca", "učence", "učencev")}, vsak porabi povprečno ${nOf(l, "list", "lista", "liste", "listov")} papirja na šolski dan, pouk traja ${d} dni na leto. Iz enega drevesa izdelajo približno $${tx(per)}$ listov. Približno koliko dreves porabi šola v letu? Zaokroži na eno decimalko.`,
           answer: withMistakes(num(trees, null, 1), [[(n * l) / per, "To je poraba za en dan; pomnoži še s številom šolskih dni."], [sheets / per / n, "To je na enega učenca; iščemo za celo šolo."]]),
           hint: "Najprej izračunaj, koliko listov porabi šola v letu, nato to deli s številom listov iz enega drevesa.",
           data: { given: [`n = ${n}`, `l = ${l}`, `d = ${d}`, `L = ${tx(per)}`], find: ["\\text{število dreves}"] },

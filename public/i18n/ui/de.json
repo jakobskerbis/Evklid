@@ -4411,6 +4411,7 @@
   "sc.tt.tableHint": "Schreibe jede Zeile der Tabelle in eine eigene Zeile und trenne die Zahlen mit Leerzeichen.",
   "sc.tt.levelHint": "Konfidenzniveau in Prozent, z. B. 95.",
   "sc.tt.bad": "Prüfe deine Eingabe: Eine Zahl fehlt oder ein Wert ist nicht möglich.",
+  "sc.tt.expSum": "Die erwarteten Häufigkeiten ergeben zusammen {exp}, die beobachteten {obs}. Der Test gilt nur, wenn beide Summen gleich sind: Prüfe deine Eingabe.",
   "sc.tt.estimate": "Schätzwert",
   "sc.tt.margin": "Fehlerspanne",
   "sc.tt.ciSay": "Mit {l} % Sicherheit liegt der wahre Wert in diesem Intervall.",

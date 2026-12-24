@@ -18,8 +18,9 @@ test("r2: deblo – oliva sprednje stransko pod mostom, nad mostom in zadaj brez
 
 test("r2/r3: možgani – deblo rožnato sivo; pregled PR: senčni in limbični reženj skrita le na odstranjeni polobli", () => {
   const m = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "..", "..", "public", "3d", "modeli", "organi-3d", "mozgani.json"), "utf8"));
-  // r3 ju je skril na obeh poloblah (zasukana ohranjena polobla brez senčnega režnja); odstranjeno polovico skrije skrijStran
-  for (const d of ["senceni", "limbicni"]) assert.ok(!m.pogledi.prerez.skrijMreze.includes(d) && m.pogledi.prerez.skrijStran === "r", d);
+  // r3 ju je skril na obeh poloblah (zasukana ohranjena polobla brez senčnega režnja); odstranjeno polovico skrijejo tkiva -p
+  const p = m.pogledi.prerez;
+  assert.ok(!p.skrijMreze && !p.skrijDele && p.skrijTkiva.includes("skorja-p") && !p.skrijTkiva.includes("skorja"));
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(m.tkiva.deblo.barva.slice(i, i + 2), 16));
   assert.ok(r - b > 40 && r - g > 30, "deblo ni kremno");
 });

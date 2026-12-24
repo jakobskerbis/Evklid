@@ -4713,6 +4713,7 @@ export default {
   "sc.tt.tableHint": "Vsako vrstico tabele napiši v svojo vrstico, števila loči s presledki.",
   "sc.tt.levelHint": "Stopnja zaupanja v odstotkih, npr. 95.",
   "sc.tt.bad": "Preveri vnos: manjka število ali vrednost ni mogoča.",
+  "sc.tt.expSum": "Vsota pričakovanih frekvenc ({exp}) ni enaka vsoti opaženih ({obs}). Test velja le, ko sta vsoti enaki: preveri vnos.",
   "sc.tt.estimate": "Ocena",
   "sc.tt.margin": "Napaka ocene",
   "sc.tt.ciSay": "Z zaupanjem {l} % leži prava vrednost v tem intervalu.",

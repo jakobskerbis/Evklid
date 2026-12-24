@@ -3,6 +3,7 @@
 import { exactPolyIn } from "./cas.js";
 import { Q, exactRoots } from "../scan/algebra.js";
 import { walk } from "./math.js";
+import { jeNicla } from "./prave-nicle.js";
 
 const ZERO = { k: "num", v: 0 };
 const unwrap = (n) => n.k === "grp" ? unwrap(n.a) : n;
@@ -129,13 +130,17 @@ export function exactPiecewiseEquation(terms, v, scope, op = "=") {
   }
 }
 
-// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana (do 16: 2,0000000000000004)
+// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana (do 16: 2,0000000000000004),
+// ali kot celo število, ki ni rešitev (acos x = 0,00001: 0,99999999995, ne »≈ 1«; AUDIT-301)
 export function minDecOf(F, roots) {
   let minDec = 0;
+  const slabo = (x, s) => !Number.isFinite(F(s)) || (Number.isInteger(s) && s !== x && !jeNicla(F, s));
   for (const x of roots) {
     let k = 6;
-    while (k < 17 && Math.abs(x) >= 1e-3 && !Number.isFinite(F(Number(x.toFixed(k))))) k++;
-    if (k > 6) minDec = Math.max(minDec, k);
+    let celo = false; // zaokroženo na celo število: še eno mesto, da zadnje ni odrezano (0,99999999995, ne 0,9999999999)
+    for (; k < 17 && Math.abs(x) >= 1e-3 && slabo(x, Number(x.toFixed(k))); k++) celo ||= Number.isInteger(Number(x.toFixed(k))) && Number.isFinite(F(Number(x.toFixed(k))));
+    if (Math.abs(x) < 1e-3 && x !== 0 && slabo(x, 0)) k = 7; // √x = 0,00001: 10⁻¹⁰, ne »≈ 0«
+    if (k > 6) minDec = Math.max(minDec, celo ? Math.min(17, k + 1) : k);
   }
   return minDec;
 }
