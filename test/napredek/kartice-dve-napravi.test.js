@@ -52,6 +52,17 @@ test("AUDIT-321: zastarela ocena kartice ne premakne razporeda (strežnik)", asy
   assert.deepEqual(stanje(store, card.id), { box: 2, reviews: 4, lapses: 1, dni: 3 });
 });
 
+test("AUDIT-321: zastarela ocena nove kartice ne nastane kot zapis o znanju", async (t) => {
+  const { store, base, s, card } = await priprava(t);
+  const oceni = (body) => fetch(`${base}/api/students/${s.id}/flashcards/${card.id}/review`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const zapisov = () => store.db.prepare("SELECT COUNT(*) AS n FROM skill_results WHERE source = 'cards'").get().n;
+  await oceni({ ok: false, reviews: 0 }); // nova kartica: »Še ne znam« ni napaka
+  await oceni({ ok: true, reviews: 0 }); // zastarela
+  assert.equal(zapisov(), 0);
+  await oceni({ ok: true, reviews: 1 });
+  assert.equal(zapisov(), 1);
+});
+
 const PAGE = (sid) => `<!doctype html><meta charset="utf-8"><body><main id="view-cards"></main><script type="module">
 import { initFlashcards, showFlashcards } from "/flashcards.js";
 window.obvestila = [];
