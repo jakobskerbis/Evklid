@@ -3,7 +3,7 @@
 //
 // Mere in viri (vse v µm; y = 0 je dno celic, z = 0 ravnina prereza, os celice je y):
 // - zrnca sluzi ≈ 1 µm, Golgijev aparat je skodelica iz 7 cistern okoli dna teke, na vrhu celice kratki mikrovili
-//   (Mironov idr. 2025, Cells 14:1185); jedro in zrnati ER pod teko, teko obdaja mreža vmesnih filamentov (Specian in Oliver 1991);
+//   (Mironov idr. 2025, Cells 14:1185); jedro in zrnati ER pod teko, teko obdaja mreža vmesnih filamentov;
 // - enterocit: višina 20–25, mikrovili dolgi 0,5–2 in debeli 0,1 (histologija; Helander in Fändriks 2014);
 // - bazalna lamina 0,05–0,075 (J Clin Invest 1990), reža med celicami ≈ 0,02 (Farquhar in Palade 1963): obe sta povečani;
 // - sluz tankega črevesa 100–500, ni prilepljena; mucin ob izločanju nabrekne 100- do 1000-krat po prostornini.
@@ -40,6 +40,12 @@ export function zgradi(THREE, ctx = {}) {
   }
   const matBarv = (o = {}) => mat(0xffffff, Object.assign({ vertexColors: true }, o));
   const matRez = () => { const m = matBarv({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3, sheen: 0.2 }); m.userData.rez = true; return m; };
+  // Ravna ploskev prereza brez reliefa: ta računa odvode po zaslonskih točkah in ravno ploskev razbije v kvadratke. Zaradi oznake
+  // cv jo poliraj izpusti, učbeniške barve pa jo še prebarvajo; barve zato poglobi »globlja« (ton 0 … 1; kot poliraj, a temneje, ker relief ploskev tudi zatemni).
+  const ravna = (x) => { x.material.userData.cv = {}; return x; }, tonH = {};
+  const globlja = (c, ton = 1) => { c.getHSL(tonH); return c.setHSL(tonH.h, Math.min(1, tonH.s * (1 + 0.2 * ton) + 0.03 * ton), tonH.l > 0.42 ? tonH.l - (tonH.l - 0.42) * 0.3 * ton : tonH.l).multiplyScalar(1 - 0.18 * ton); };
+  const poglobi = (g, ton) => { const k = g.attributes.color, c = barva(0); for (let i = 0; i < k.count; i++) { globlja(c.fromBufferAttribute(k, i), ton); k.setXYZ(i, c.r, c.g, c.b); } return g; };
+  const matRavna = () => matBarv({ roughness: 0.55, clearcoat: 0.22, clearcoatRoughness: 0.4, sheen: 0.08 });
   const dodaj = (g, m, kam = svet) => { const x = new THREE.Mesh(g, m); kam.add(x); return x; };
   const o3 = new THREE.Object3D();
   const primerki = (g, m, n, postavi) => { const x = new THREE.InstancedMesh(g, m, Math.max(1, n)); x.count = n; for (let i = 0; i < n; i++) { o3.position.set(0, 0, 0); o3.rotation.set(0, 0, 0); o3.scale.setScalar(1); postavi(o3, i); o3.updateMatrix(); x.setMatrixAt(i, o3.matrix); } x.computeBoundingSphere(); svet.add(x); return x; };
@@ -87,7 +93,7 @@ export function zgradi(THREE, ctx = {}) {
   const cit = dodaj(mreza(NP, NF, (i, j) => Pc(i, fi(j)), { smer: (i, p) => osNazaj(i, p).negate(), barva: (p) => barva(0xffffff).multiplyScalar((0.7 + 0.3 * gladko(-3.5, -0.4, p.z)) * (1 + 0.14 * fbm(p.x, p.y, p.z))) }), mat(CIT, { vertexColors: true, roughness: 0.62, clearcoat: 0.25 }));
   const vRavnini = (P, f) => profil.map((_, i) => P(i, f));
   const memRez = dodaj(zdruzi([Math.PI, 2 * Math.PI].map((f) => trak(vRavnini(Pm, f), vRavnini(Pz, f), PL_MEM, { zam: 0.004 })), true), matRez());
-  const citRez = dodaj(zdruzi([Math.PI, 2 * Math.PI].map((f) => trak(vRavnini(Pc, f), vRavnini(Pm, f), [[0, 1, CIT_REZ]], { zam: 0.002 })), true), matBarv({ roughness: 0.6, clearcoat: 0.3 }));
+  const citRez = ravna(dodaj(poglobi(zdruzi([Math.PI, 2 * Math.PI].map((f) => trak(vRavnini(Pc, f), vRavnini(Pm, f), [[0, 1, CIT_REZ]], { zam: 0.002 })), true)), matRavna()));
 
   // ---------- sosednji enterociti: levi in desni sta prerezana, dva cela sta zadaj; ovijejo se okoli teke ----------
   const kot = (s) => s * Math.PI / 180;
@@ -132,7 +138,7 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- notranjost prerezanih enterocitov: citoplazma je polna, organeli so prerezani v isti ravnini ----------
   const ZR = 0.55, CE = barva(0x54479c), AKT = barva(0xb98a5a);
-  const jedroRez = [], sosRibosomi = [];
+  const jedroRez = [], sosRibosomi = [], zrnatost = [];
   // prerezano jedro: telo, kromatin (temnejši ob ovojnici), jedrce, dvojna ovojnica s porami
   function jedroV(c, R, { na, nb, nr, por, jedrce, gost }) {
     const t = O.prerezanoTelo(c, R, na, nb), svetel = barva(0xb58af8), temen = barva(BC.kromatin), jc = barva(BC.jedrce), q = barva();
@@ -153,7 +159,6 @@ export function zgradi(THREE, ctx = {}) {
     const zanka = [...stran[0], ...stran[1].slice(1, -1).reverse()]; // od sredine dna po levi do sredine vrha in po desni nazaj
     const nz = zanka.length, noter = zanka.map((p, i) => { const a = zanka[(i + nz - 1) % nz], b = zanka[(i + 1) % nz]; return p.clone().addScaledVector(V(b.y - a.y, -(b.x - a.x), 0).normalize(), TM); });
     sosRez.push(trak(noter, zanka, PL_MEM, { zaprt: true, zam: 0.004 }));
-    c.noter = noter; c.zanka = zanka;
     const C0 = (y) => sredisce(c, y), odt = (p) => { const k = 1 + 0.16 * fbm(p.x * 0.8, p.y * 0.8, 3), w = gladko(H - 1.15, H - 0.75, p.y) * (0.75 + 0.35 * sum(p.x * 5, p.y * 3, 1)); return CE.clone().multiplyScalar(k).lerp(AKT, Math.max(0, w)); };
     sosNot.push(mreza(nz, 1, (i, j) => noter[i].clone().setZ(j ? -ZR : 0), { zaprt: true, barva: (p) => odt(p).multiplyScalar(0.8), smer: (i, p) => V().subVectors(C0(p.y), p).setZ(0).setY(p.y < 1 ? 1 : p.y > H - 1 ? -1 : 0) }));
     const nv = VRS.length - 1; // dno izreza: vrstice med levim in desnim robom
@@ -174,13 +179,16 @@ export function zgradi(THREE, ctx = {}) {
       for (let q = 1; q < 12; q++) { const n = V(-(T[q + 1].y - T[q - 1].y), T[q + 1].x - T[q - 1].x, 0).normalize(); for (const s of [-1, 1]) sosRibosomi.push(T[q].clone().addScaledVector(n, s * 0.085).setZ(-0.03 - 0.1 * (q % 3))); }
     }
     for (let q = 0; q < (hi ? 260 : 70); q++) { const y = 0.5 + rnd() * (H - 1.8), x = xr(y, 0.03 + 0.94 * rnd()); if (Math.hypot((x - jc.x) / 2.1, (y - jy) / 3.25) > 1) sosRibosomi.push(V(x, y, -ZR + 0.03)); }
+    // drobna zrnatost citoplazme (prosti ribosomi v ozadju): enakomerno raztresena, brez reliefa
+    for (let q = 1; q < (hi ? 1500 : 250); q++) { const y = 0.4 + ((q * 0.7548777) % 1) * (H - 1.7), x = xr(y, 0.02 + 0.96 * ((q * 0.5698403) % 1)); if (Math.hypot((x - jc.x) / 2.1, (y - jy) / 3.25) > 1) zrnatost.push(V(x, y, -ZR + 0.02)); }
   }
   const sosMat = mat(0xe6a2a6, { roughness: 0.5 });
   const sosedi = dodaj(zdruzi(sosGeo), sosMat);
-  const sosNotranjost = dodaj(zdruzi(sosNot, true), matBarv({ roughness: 0.5, clearcoat: 0.45 }));
+  const sosNotranjost = ravna(dodaj(poglobi(zdruzi(sosNot, true)), matRavna()));
   const sosPlasti = dodaj(zdruzi([...sosRez, ...jedroRez], true), matRez());
   const sosPike = kit.pike(sosRibosomi, BC.ribosomi, 0.075, 0.4);
-  svet.add(sosPike);
+  const sosZrna = kit.pike(zrnatost, 0x3c2a9a, 0.075, 0.8);
+  svet.add(sosPike, sosZrna);
 
   // ---------- mikrovili: gost krtačasti obrobek enterocitov, na čašasti celici le nekaj kratkih ob robu ----------
   const MVR = 0.062, MVL = 1.25, kM = hi ? 0.2 : 0.53, mvT = [], mvRez = [];
@@ -244,11 +252,11 @@ export function zgradi(THREE, ctx = {}) {
   const RJ = (d) => { const s = Math.hypot(d.x, d.z), a = Math.atan2(s, d.y) * 180 / Math.PI; return oblJ(a) * (1 + 0.03 * sum(d.x * 2 + 5, d.y * 2, d.z * 2)); };
   const jed = jedroV(J, RJ, { na: hi ? 90 : 44, nb: hi ? 16 : 7, nr: hi ? 22 : 8, por: 17, jedrce: null, gost: 0.42 });
   const jLup = dodaj(zdruzi([jed.lupina], [0xffffff]), mat(BC.jedro, { roughness: 0.4 }));
-  const jKrog = dodaj(jed.krog, matBarv({ roughness: 0.55, clearcoat: 0.35 }));
+  const jKrog = ravna(dodaj(poglobi(jed.krog), matRavna()));
   const jOvoj = dodaj(jed.ovoj, matRez());
   const JC = V(0.35, 4.95, 0);
   const jcT = O.prerezanoTelo(JC, (d) => 0.34 * (1 + 0.1 * sum(d.x * 3, d.y * 3, d.z * 3)), hi ? 26 : 14, 3);
-  const jedrce = dodaj(zdruzi([jcT.krog(hi ? 5 : 2, 1, (p) => barva(0xffffff).multiplyScalar(0.8 + 0.5 * sum(p.x * 9, p.y * 9, 2)), 0.009)], true), mat(BC.jedrce, { vertexColors: true, roughness: 0.5 }));
+  const jedrce = ravna(dodaj(poglobi(zdruzi([jcT.krog(hi ? 5 : 2, 1, (p) => barva(0xffffff).multiplyScalar(0.8 + 0.5 * sum(p.x * 9, p.y * 9, 2)), 0.009)], true)), mat(BC.jedrce, { vertexColors: true, roughness: 0.55, clearcoat: 0.22, sheen: 0.08 })));
 
   // ---------- zrnati ER: pod jedrom, ob njem in med jedrom in Golgijevim aparatom ----------
   const dER = 0.1, erB = barva(BC.zer), erS = [], erRez = [], erG = [], nf = hi ? 18 : 5;
@@ -284,10 +292,10 @@ export function zgradi(THREE, ctx = {}) {
 
   // citoplazma v dnu celice je polna kot pri sosedah: dno izreza za prerezanimi organeli, do Golgijevega aparata in teke
   const YD = 10.95, zGolgi = (y) => { const k = NG - 1, q = (y - YG) / golBk(k); return q < -1 ? 0 : golA(k) * Math.sqrt(1 - Math.min(0, q) ** 2) - 0.03; };
-  const citDno = dodaj(zdruzi([-1, 1].map((sg) => mreza(hi ? 10 : 4, hi ? 44 : 18, (i, j) => {
+  const citDno = ravna(dodaj(poglobi(zdruzi([-1, 1].map((sg) => mreza(hi ? 10 : 4, hi ? 44 : 18, (i, j) => {
     const y = lerp(0.12, YD, j / (hi ? 44 : 18)), f = sg < 0 ? Math.PI : 2 * Math.PI, zun = (rG(y) - (y < 0.5 ? 0.5 - Math.sqrt(0.25 - (0.5 - y) ** 2) : 0) - kCit(y) / naklon(y)) * valov(f, y) + 0.02, not = Math.min(zun, zGolgi(y) * valov(f, y));
     return V(sg * lerp(not, zun, i / (hi ? 10 : 4)), y, -ZR);
-  }, { smer: () => V(0, 0, 1), barva: (p) => CE.clone().multiplyScalar(0.8 + 0.14 * fbm(p.x * 0.9, p.y * 0.9, 6)) })), true), matBarv({ roughness: 0.6, clearcoat: 0.3 }));
+  }, { smer: () => V(0, 0, 1), barva: (p) => CE.clone().multiplyScalar(0.8 + 0.14 * fbm(p.x * 0.9, p.y * 0.9, 6)) })), true)), matRavna()));
 
   // ---------- mitohondriji: malo, ob dnu in ob Golgijevem aparatu ----------
   const MITO = [[-0.55, 0.78, 0.12, 0.42], [0.72, 1.05, -0.35, 0.3], [-2.02, 7.72, -0.85, 0.27], [2.05, 7.75, 0.85, 0.27]];
@@ -309,7 +317,7 @@ export function zgradi(THREE, ctx = {}) {
   const zmat = () => matBarv({ roughness: 0.24, clearcoat: 0.9, clearcoatRoughness: 0.08 });
   const [zrnca, nezrela] = [(a) => !mlado(a), mlado].map((f) => dodaj(zdruzi(kosi.filter((k) => f(k.a)).map((k) => k.g), true), zmat()));
   nezrela.material.color.set(0xffffff).multiplyScalar(1.35);
-  const [zrncaRez, nezrelaRez] = [(a) => !mlado(a), mlado].map((f) => { const G = kosi.filter((k) => f(k.a) && k.rez).flatMap((k) => k.rez); return G.length ? dodaj(zdruzi(G, true), matBarv({ roughness: 0.5, clearcoat: 0.5 })) : null; });
+  const [zrncaRez, nezrelaRez] = [(a) => !mlado(a), mlado].map((f) => { const G = kosi.filter((k) => f(k.a) && k.rez).flatMap((k) => k.rez); return G.length ? ravna(dodaj(poglobi(zdruzi(G, true), 0.8), matRavna())) : null; });
 
   // ---------- košara iz keratina: poldnevniki in obroči v robu citoplazme okoli teke ----------
   const kerK = [], kerD = (y) => rG(y) - kCit(y) / naklon(y) - 0.045;
@@ -355,7 +363,7 @@ export function zgradi(THREE, ctx = {}) {
   const SR = [...[0, 0.12, 0.24, 0.32, 0.4, 0.46, 0.7, 0.95].map((k) => [k, 0]), [1, 0.08], [1.004, 0.35], [1, 0.65], [0.995, 0.92], ...[0.96, 0.8, 0.6, 0.4, 0.2, 0].map((k) => [k, 1])];
   const sluzMat = kit.steklo(mat(BC.sluz, { side: THREE.FrontSide }), { a: 0.2, rf: 4, k: 0.4, rob: "#cfeeff", rk: 0.8, difuzno: 0.5, iri: 0.2 });
   const NSl = hi ? 48 : 24, sluz = dodaj(mreza(NSl, SR.length - 1, (i, j) => sluzT(i, j, NSl, SR), { smer: (i, p) => V(p.x, (p.y - H - 3) * 3, p.z) }), sluzMat);
-  const sluzRez = dodaj(mreza(hi ? 70 : 30, hi ? 6 : 2, (i, j) => { const n = hi ? 70 : 30, x = lerp(-RS(Math.PI), RS(2 * Math.PI), i / n); return V(x, lerp(sluzDno(Math.abs(x)), sluzVrh(x, 0), j / (hi ? 6 : 2)), 0); }, { smer: () => V(0, 0, 1) }), mat(0x3f97ea, { transparent: true, opacity: 0.42, emissive: barva(0x2a6fc0).multiplyScalar(0.3), depthWrite: false, roughness: 0.3, clearcoat: 0.6 }));
+  const sluzRez = ravna(dodaj(mreza(hi ? 70 : 30, hi ? 6 : 2, (i, j) => { const n = hi ? 70 : 30, x = lerp(-RS(Math.PI), RS(2 * Math.PI), i / n); return V(x, lerp(sluzDno(Math.abs(x)), sluzVrh(x, 0), j / (hi ? 6 : 2)), 0); }, { smer: () => V(0, 0, 1) }), mat(0x3f97ea, { transparent: true, opacity: 0.42, emissive: barva(0x2a6fc0).multiplyScalar(0.3), depthWrite: false, roughness: 0.3, clearcoat: 0.6 })));
   sluz.renderOrder = 5; sluzRez.renderOrder = 6;
   const nitK = []; // niti mucina: nad čašo se dvigajo in razprostrejo, drugod mreža
   for (let i = 0; i < (hi ? 130 : 26); i++) {
@@ -385,7 +393,7 @@ export function zgradi(THREE, ctx = {}) {
   const RK = (k) => (d) => (1 + 0.05 * sum(d.x * 1.5, d.y * 1.5, 3)) / Math.hypot(d.x / (KA + k), d.y / (KB + k), d.z / 2.4);
   const kapZ = O.prerezanoTelo(KC, RK(KD), hi ? 64 : 32, 5), kapN = O.prerezanoTelo(KC, RK(0), hi ? 64 : 32, hi ? 10 : 5);
   const vezivo = dodaj(mreza(NB, ve.R.length - 1, ve.P, { smer: (i, p) => V(p.x, (p.y + 3) * 2, p.z) }), mat(0xa9657c, { roughness: 0.7, clearcoat: 0.2 }));
-  const vezivoRez = dodaj(ploskevReza(ve, NB, kapZ.rob), mat(0x7d4766, { roughness: 0.7, clearcoat: 0.2 }));
+  const vezivoRez = ravna(dodaj(ploskevReza(ve, NB, kapZ.rob), mat(0x7d4766, { roughness: 0.6, clearcoat: 0.2 })));
   const vKapilari = (p, m) => Math.hypot((p.x - KC.x) / (KA + KD + m), (p.y - KC.y) / (KB + KD + m)) < 1;
   const kolK = [], FB = V(3.9, -1.75, 0); // kolagen med kapilaro in fibroblastom
   const vFibro = (p, m) => Math.hypot((p.x - FB.x) / (2.6 + m), (p.y - FB.y) / (0.62 + m)) < 1;
@@ -398,7 +406,7 @@ export function zgradi(THREE, ctx = {}) {
   const kolagen = kit.vlakna(kolK, () => 0.03 + 0.035 * rnd(), "#f0cdb4", { sij: 0.12, seg: hi ? 14 : 8, rad: hi ? 4 : 3 });
   svet.add(kolagen);
   const fib = O.prerezanoTelo(FB, (d) => { const x = d.x / 2.6, y = d.y / 0.62; return Math.min(2.6, 1 / Math.sqrt(x * x + y * y + (d.z / 0.6) ** 2)) * (1 + 0.06 * sum(d.x * 3, d.y * 3, 1)); }, hi ? 48 : 24, 3), fj = O.prerezanoTelo(V(FB.x + 0.1, FB.y, 0), (d) => 1 / Math.hypot(d.x / 1.15, d.y / 0.36, d.z / 0.4), hi ? 32 : 18, 3);
-  const fibro = dodaj(zdruzi([fib.krog(3, 1, () => barva(0x5a78b8), 0.01), fib.ovoj(0.09, DVOSLOJ(0xe58aa0), 0.014), fj.krog(4, 1, (p) => barva(0xa874f6).lerp(barva(BC.kromatin), 0.45 + 0.5 * sum(p.x * 4, p.y * 4, 2)), 0.018), fj.ovoj(0.07, DVOJNA(BC.ovojnica, 0xc9aefc), 0.022)], true), matBarv({ roughness: 0.55 }));
+  const fibro = ravna(dodaj(poglobi(zdruzi([fib.krog(3, 1, () => barva(0x5a78b8), 0.01), fib.ovoj(0.09, DVOSLOJ(0xe58aa0), 0.014), fj.krog(4, 1, (p) => barva(0xa874f6).lerp(barva(BC.kromatin), 0.45 + 0.5 * sum(p.x * 4, p.y * 4, 2)), 0.018), fj.ovoj(0.07, DVOJNA(BC.ovojnica, 0xc9aefc), 0.022)], true)), matRavna()));
   // kapilara: endotelij z okenci na prerezu, plazma in eritrocita
   const okence = barva(0xf6d0d4), kapila = dodaj(zdruzi([kapN.ovoj(-KD, [[0, 0.2, barva(0x8c2034)], [0.35, 0.65, barva(0xf07a86)], [0.8, 1, barva(0x8c2034)]], 0.006, (s) => ((s * 46) % 1 < 0.2 && !(s > 0.62 && s < 0.86) ? okence : null)),
     mreza(hi ? 64 : 32, hi ? 6 : 3, (i, j) => { const b = (j / (hi ? 6 : 3)) * 0.42, a = (i / (hi ? 64 : 32)) * 2 * Math.PI, d = V(Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), j ? -Math.sin(b) : 0); return d.multiplyScalar(RK(0)(d)).add(KC); }, { zaprt: true, barva: () => barva(0xd8586a), smer: (i, p) => V().subVectors(KC, p) }),
@@ -410,7 +418,7 @@ export function zgradi(THREE, ctx = {}) {
   // ---------- merilo in lega: 1 enota modela = 19 µm ----------
   const UM = info.merilo.m * 0.5e6, SRED = V(0, 10.2, -2.4);
   svet.scale.setScalar(1 / UM); svet.position.copy(SRED).multiplyScalar(-1 / UM);
-  for (const p of [ribP, sosPike]) p.material.size /= UM; // velikost točk je v enotah sveta
+  for (const p of [ribP, sosPike, sosZrna]) p.material.size /= UM; // velikost točk je v enotah sveta
   const L = (x, y, z) => (x.isVector3 ? x.clone() : V(x, y, z)).sub(SRED).divideScalar(UM).toArray().map((v) => Math.round(v * 1e4) / 1e4);
 
   // ---------- celica čez ravnino prereza (prikaz »Cela celica«) ----------
@@ -442,7 +450,7 @@ export function zgradi(THREE, ctx = {}) {
   del("bazalna-membrana", "Bazalna membrana", "Tanka plast beljakovin (kolagena IV in laminina) pod epitelijem, na kateri celice stojijo. Debela je manj kot 0,1 µm, tu je povečana.", "#2f9a88", [bazalna], L(1.2, -0.16, 0));
   del("vezivo", "Vezivo sluznice", "Rahlo vezivo pod epitelijem: kolagenska vlakna in fibroblast, ki jih izdeluje. Skozenj pridejo hranila iz kapilar do celic.", "#e0b09c", [vezivo, vezivoRez, kolagen, fibro], L(FB.x + 0.1, FB.y, 0.018), { ovoj: false });
   del("kapilara", "Kapilara", "Najtanjša žila tik pod epitelijem. Stena iz ploščatih celic ima drobna okenca; kri prinaša kisik in sladkorje, iz katerih nastaja mucin.", "#d8586a", [kapila, eri], L(KC.x + KA + 0.1, KC.y, 0.006));
-  del("sosednje-celice", "Sosednji enterociti", "Valjaste celice, ki vsrkavajo hranila. Tesno se ovijejo okoli čaše: ob teki so ožje, ob njenem ozkem dnu širše. Dve sta prerezani, dve celi.", "#e6a2a6", [sosedi, sosNotranjost, sosPlasti, sosPike], L(-6.9, 12.9, -ZR), { ovoj: false });
+  del("sosednje-celice", "Sosednji enterociti", "Valjaste celice, ki vsrkavajo hranila. Tesno se ovijejo okoli čaše: ob teki so ožje, ob njenem ozkem dnu širše. Dve sta prerezani, dve celi.", "#e6a2a6", [sosedi, sosNotranjost, sosPlasti, sosPike, sosZrna], L(-6.9, 12.9, -ZR), { ovoj: false });
 
   kit.poliraj(svet, deli, {
     "zrnca-sluzi": { tex: "fino", rf: hi ? 7 : 5, k: 0.25, b: 0.1, ton: 0.4 }, "nezrela-zrnca": { tex: "fino", rf: hi ? 7 : 5, k: 0.25, b: 0.1, ton: 0.4 }, eksocitoza: { tex: null, ton: 0.4 },
