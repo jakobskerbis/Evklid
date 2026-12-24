@@ -9,17 +9,23 @@ import { velikostStevilk } from "./foto.js";
 export const OKNA_ENERGIJA = { energija: [0, 0, 400, 300], vrh: [262, 8, 132, 132], lupa: [296, 162, 84, 100] };
 const PISAVA = "font-size:13px";
 
-// Najbližja izrisana gladina (mL) v stekleni čaši: 1 mL je 0,22 mm, zato je napaka največ 1,4 mm.
+// Najbližja izrisana gladina (mL) v stekleni čaši: 1 mL je 0,22 mm, zato je do 100 mL napaka največ 2,8 mm.
 export const najblizjaGladina = (V, gladine) => gladine.reduce((a, g) => (Math.abs(g - V) < Math.abs(a - V) ? g : a));
 // Delež zrnc (ali dolžine traku), ki ga pokaže sloj trdne snovi, izrisan za polno maso.
 export const delezZrnc = (m, polna) => Math.max(0, Math.min(1, m / polna));
+// Isto, zaokroženo na cela zrnca (trak na stotine dolžine): masa v modelu pada proti nič, zadnje zrnce pa mora izginiti.
+export const vidniDelez = (vDnu, zrnca) => {
+  if (!vDnu) return 0;
+  const N = Math.min(zrnca.stevilo[vDnu.vrsta] ?? 100, 300);
+  return Math.round(N * delezZrnc(vDnu.m, zrnca.masa[vDnu.vrsta])) / N;
+};
 // Kaj stoji na sredini: valj z NaOH, tehtalna ladjica ali bireta.
 export const srednjiSloj = (st) => (st.proc === "titr" ? "bireta" : st.snov ? "ladjica" : st.dodano ? "valj-prazen" : "valj-poln");
 export const kupcekSloj = ({ vrsta, masa }, t = "d") => `en-kup-${vrsta === "mgtrak" ? vrsta : vrsta === "mg" ? `mg-${Math.round(masa * 10)}` : `${vrsta}-${masa}`}-${t}`;
 
 // Slike se zamenjajo le, ko se na njih kaj spremeni; odčitek in stolpec se osvežita posebej (motor riše 10-krat na sekundo).
 const kljuc = (st, meta) =>
-  JSON.stringify([st.posoda, st.pokrov, st.termometer, st.V > 0 ? najblizjaGladina(st.V, meta.casa.gladine.slice(1)) : 0, st.proc, st.dodano, st.snov, st.mesaj, st.ocala, st.hitrost, st.c, st.mehurcki, st.vDnu && [st.vDnu.vrsta, Math.ceil(100 * delezZrnc(st.vDnu.m, meta.zrnca.masa[st.vDnu.vrsta]))]]);
+  JSON.stringify([st.posoda, st.pokrov, st.termometer, st.V > 0 ? najblizjaGladina(st.V, meta.casa.gladine.slice(1)) : 0, st.proc, st.dodano, st.snov, st.mesaj, st.ocala, st.hitrost, st.c, st.mehurcki, st.vDnu && [st.vDnu.vrsta, vidniDelez(st.vDnu, meta.zrnca)]]);
 export function posodobiEnergijo(svg, st) {
   const z = svg.querySelector(".lab-en-stanje");
   if (!z?._meta || z._kljuc !== kljuc(st, z._meta)) return false;
@@ -46,8 +52,8 @@ export function risiEnergijo(o, meta, st) {
   // sredina je izrisana ob lončku iz stiropora, zato je posoda nad njo
   const sr = srednjiSloj(st);
   if (sr !== "valj-poln" || !dig || casa) zlij(`en-${sr}-${t}`, 5, 5);
+  if (casa) sloj(`en-${sr}-pult-${t}`, 5); // senca steklene čaše je drugačna od sence lončka
   if (casa || !st.pokrov || !dig) zlij(`en-${st.posoda}-${st.pokrov ? "p" : "o"}-${t}`, 2, 5);
-  if (casa) zlij(`en-senca-${t}`, 5, 14);
   if (casa && st.V > 0) sloj(`en-voda-${najblizjaGladina(st.V, meta.casa.gladine.slice(1))}-${t}`, 3);
   if (sr === "bireta") sloj("en-konica", 1);
   if (sr === "ladjica" && !st.dodano) sloj(kupcekSloj(st.snov, t));
@@ -56,18 +62,20 @@ export function risiEnergijo(o, meta, st) {
   // ---- pogled v kalorimeter od zgoraj: dno, gladina in še neraztopljena snov (toliko zrnc, kolikor je mase)
   const w = o.okno("vrh"), osn = `vrh-${st.posoda}`;
   o.slika(st.V > 0 ? `${osn}-voda` : osn, w);
-  const vr = st.vDnu?.vrsta, f = vr ? delezZrnc(st.vDnu.m, meta.zrnca.masa[vr]) : 0;
-  if (f > 0.002) {
-    const mid = o.id("i"), fid = o.id("j"), mi = meta.sloji[`vrh-id-${vr}`], thr = meta.zrnca.idMax * f + 1.5 / 255;
-    const ct = s("feComponentTransfer", {}, s("filter", { id: fid, x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB" }, o.defs));
+  const vr = st.vDnu?.vrsta, f = vidniDelez(st.vDnu, meta.zrnca);
+  if (f > 0) {
+    const mid = o.id("i"), fid = o.id("j"), mi = meta.sloji[`vrh-id-${vr}`], thr = meta.zrnca.idMax * f + 0.5 / 255;
+    const fl = s("filter", { id: fid, x: 0, y: 0, width: 1, height: 1, "color-interpolation-filters": "sRGB" }, o.defs), ct = s("feComponentTransfer", {}, fl);
     ["R", "G", "B"].forEach((k) => s(`feFunc${k}`, { type: "linear", slope: -255, intercept: +(255 * thr).toFixed(3) }, ct));
+    // maska sega malo čez rob zrnca (njegova senca na dnu) in je mehka
+    s("feMorphology", { operator: "dilate", radius: vr === "mg" ? 0.2 : 0.5 }, fl); s("feGaussianBlur", { stdDeviation: 0.35 }, fl);
     o.slika(`vrh-id-${vr}`, s("mask", { id: mid, maskUnits: "userSpaceOnUse", x: mi.x, y: mi.y, width: mi.w, height: mi.h }, o.defs), { filter: `url(#${fid})` });
     o.slika(`${osn}-${vr}`, s("g", { mask: `url(#${mid})` }, w));
   }
   if (st.mehurcki > 0) mehurckiVrh(w, Q, vr, f, st.mehurcki);
   w.okvir();
   const napis = (x, y, b, cls = "lbl", sidro = "middle", slog = PISAVA) => { const e = label(o.g, x, y, b, cls, sidro); e.setAttribute("style", slog); return e; };
-  napis(OKNA_ENERGIJA.vrh[0] + 66, OKNA_ENERGIJA.vrh[1] + 146, "pogled od zgoraj");
+  napis(394, OKNA_ENERGIJA.vrh[1] + 146, st.pokrov ? "od zgoraj, brez pokrova" : "pogled od zgoraj", "lbl", "end");
 
   // ---- odčitek
   const stanje = s("g", { class: "lab-en-stanje" }, o.g);
@@ -87,7 +95,7 @@ export function risiEnergijo(o, meta, st) {
     s("line", { x1: tx + 3, y1: 0, x2: lx, y2: ly + lh / 2, class: "lab-tit-sight" }, stanje);
     const crta = stanje.lastChild;
     L.okvir();
-    napis(394, ly + lh + 12, "termometer, povečano", "lbl", "end");
+    napis(394, ly + lh + 12, "povečano", "lbl", "end");
     stanje._osvezi = (q) => {
       const T = Number.isFinite(q.Tstolpec) ? q.Tstolpec : 20, y = y0 - T * k;
       stolpec.setAttribute("y2", Math.min(spodaj, y).toFixed(2));
@@ -111,13 +119,14 @@ export function risiEnergijo(o, meta, st) {
   // ---- mešanje, napisi, merilo
   if (st.mesaj && st.V > 0) {
     const [rx, ry] = casa ? S.rocajCasa : S.rocaj;
-    s("path", { d: `M${rx + 14},${ry - 2} v22 M${rx + 10.5},${ry + 3} l3.5,-6 l3.5,6 M${rx + 10.5},${ry + 15} l3.5,6 l3.5,-6`, fill: "none", stroke: "#1b4f8f", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    s("path", { d: `M${rx},${ry - 34} v22 M${rx - 3.5},${ry - 29} l3.5,-6 l3.5,6 M${rx - 3.5},${ry - 17} l3.5,6 l3.5,-6`, fill: "none", stroke: "#1b4f8f", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
   }
   const yN = S.pult + 18, temno = `${PISAVA};fill:#1f2933`;
   napis(S.os, yN, casa ? "steklena čaša 400 mL" : "lonček iz stiropora", "lab-ek-miza", "middle", temno);
   const NaOH = `NaOH ${String(st.c).replace(".", ",")} mol/L`;
-  napis(S.valj[0] + (sr === "bireta" ? 4 : 0), yN, sr === "ladjica" ? st.snov.ime : NaOH, "lab-ek-miza", "middle", temno);
-  if (!st.ocala) napis(8, 34, "brez zaščitnih očal", "lab-warn", "start");
+  napis(S.valj[0] + (sr === "bireta" ? 4 : 0), yN, sr === "ladjica" ? (st.dodano ? "prazna ladjica" : st.snov.ime) : sr === "valj-prazen" ? "prazen valj" : NaOH, "lab-ek-miza", "middle", temno);
+  if (!st.ocala && sr === "bireta") { napis(8, 34, "brez zaščitnih", "lab-warn", "start"); napis(8, 49, "očal", "lab-warn", "start"); }
+  else if (!st.ocala) napis(8, 34, "brez zaščitnih očal", "lab-warn", "start");
   if (st.hitrost > 1) napis(8, 16, `čas teče ×${st.hitrost}`, "lab-warn", "start");
   const d = S.merilo50[1] - S.merilo50[0];
   s("path", { d: `M${394 - d},${291} v-4 h${d} v4`, class: "lab-scale", style: "fill:none;stroke:#1f2933" }, o.g);
@@ -129,7 +138,7 @@ function mehurckiVrh(w, Q, vrsta, f, n) {
   const mirno = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const R = Q.polmer * (vrsta === "mgtrak" ? 0.75 * Math.sqrt(f) + 0.1 : 0.7), [cx, cy] = Q.sredina;
   for (let i = 0; i < [0, 14, 30, 54][n]; i++) {
-    const a = i * 2.39996, r = R * Math.sqrt(((i * 0.618) % 1) + 0.02), q = 0.7 + ((i * 0.37) % 1) * 1.5;
+    const a = 2 * Math.PI * ((i * 0.7549) % 1), r = R * Math.sqrt(((i * 0.5698) % 1) + 0.02), q = 0.7 + ((i * 0.37) % 1) * 1.5;
     const c = s("circle", { cx: cx + r * Math.cos(a), cy: cy + r * Math.sin(a), r: q, fill: "rgb(255,255,255)", "fill-opacity": 0.35, stroke: "#fff", "stroke-width": 0.5, "stroke-opacity": 0.9 }, w);
     if (!mirno) s("animate", { attributeName: "r", values: `0;${q.toFixed(2)};${(q * 1.15).toFixed(2)};0`, keyTimes: "0;0.7;0.95;1", dur: `${(0.7 + ((i * 0.29) % 1) * 0.9).toFixed(2)}s`, begin: `${(-((i * 0.53) % 1) * 1.6).toFixed(2)}s`, repeatCount: "indefinite" }, c);
   }

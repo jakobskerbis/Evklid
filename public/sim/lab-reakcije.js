@@ -921,7 +921,7 @@ export function labEnergija(el, opts = {}) {
     const vDnu = R?.tip === "trdna" ? { vrsta: R.snov, m: R.n * TRDNE[R.snov].M } : R?.tip === "mg" ? { vrsta: R.oblika === "trak" ? "mgtrak" : "mg", m: R.m } : null;
     const mg = R?.tip === "mg" && R.m > 1e-5 && R.nH > 1e-6;
     return {
-      posoda: B.posoda, pokrov: B.pokrov, termometer: B.termometer, odcitek: zadnji.text.replace(".", ","), Tstolpec: B.w ? (B.Tp2 ?? B.T) : 20, V: B.w ? B.w.m * 1000 : 0,
+      posoda: B.posoda, pokrov: B.pokrov, termometer: B.termometer, odcitek: zadnji.text.replace(".", ","), Tstolpec: B.w ? (B.Tp2 ?? B.T) + B.stKal : 20, V: B.w ? B.w.m * 1000 : 0,
       proc, dodano: faza === "druga", snov, vDnu, c: proc === "mg" ? 1 : +cSel.get(), mesaj: B.mesaj, mehurcki: mg ? (R.m > 0.1 ? 3 : R.m > 0.02 ? 2 : 1) : 0, ocala: B.ocala, hitrost: speed,
     };
   }

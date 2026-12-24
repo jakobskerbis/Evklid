@@ -20,7 +20,7 @@ OBOD = dict(d=96.0, h=55, stena=1.8, dno=2.2, zaob=6.0, izliv=0.0)         # niz
 CASA400 = dict(d=79.6, h=110, stena=1.8, dno=2.5, zaob=7.0, izliv=7.0)     # čaša 400 mL (POSODE.casa400: notranji Ø 76 mm)
 GLADINE = [0, 25, 37, 50, 62, 75, 100]                                     # mL v stekleni čaši (izrisi)
 TX, TY = KX - 14.0, 2.0                                                    # os termometra
-TERMO_S = dict(d=6.0, l=290.0, nic=86.0, mmNaK=1.6)                        # stekleni laboratorijski termometer: 0 °C je nad pokrovom (ocena)
+TERMO_S = dict(d=6.0, l=290.0, nic=86.0, mmNaK=1.6)                        # stekleni laboratorijski termometer: 0 °C je v lončku, stolpec se nad pokrovom vidi od 11 °C (ocena)
 VALJ = dict(x=15.0, y=0.0, ro=15.0, ri=13.5, h=250.0, dno=12.0)            # merilni valj 100 mL (ISO 4788: višina ~250 mm)
 LAD = dict(x=15.0, y=-34.0, a=74.0, b=52.0, h=8.0)                         # tehtalna ladjica
 ENOTA = dict(x=130.0, y=-24.0, w=78.0, l=112.0, h=24.0, nagib=42.0)        # ročna enota digitalnega termometra
@@ -29,6 +29,8 @@ BX, ZB = KX + 21.0, 128.0                                                  # os 
 ID_MAX = 0.9
 MASE = [2, 5, 10]                                                          # g trdne snovi (gSel v motorju)
 MM_VRH = 1.45
+SONDA_NAD_DNOM = 2.0                                                       # tudi 25 mL (5,5 mm v čaši) sega čez konico
+BUCKA_Z = 5.6                                                              # dno bučke steklenega termometra nad pultom
 
 
 def stiropor(ime="stiropor"):
@@ -66,7 +68,7 @@ def cev_os(ime, tocke, r, mat, zb):
 def mesalo(zb, dno, vrh, ime="mesalo"):
     """Žično mešalo: obroč Ø 46 mm nad dnom, navpična žica skozi pokrov in zanka za prste."""
     j = kovina("jeklo-mesalo", (0.66, 0.67, 0.69), 0.2)
-    r, zr = 23.0, dno + 7.0
+    r, zr = 23.0, dno + 3.0
     tocke = [(KX + r * math.cos(a), r * math.sin(a), zr) for a in (math.radians(80 + 340 * k / 40) for k in range(41))]
     M.cev(ime + "-obroc", tocke, 1.1, j, zb, n=16)
     x, y = KX + 2.0, 12.0
@@ -166,9 +168,9 @@ def mreze_zrnc(vrsta, mat):
                 f = (abs(c.x) ** 2 + abs(c.y) ** 2 + abs(c.z) ** 4) ** -0.25
                 v.co = (c.x * f * 3.25 * MM, c.y * f * 3.1 * MM, c.z * f * 1.55 * MM)
         else:
-            r = {"NH4NO3": 1.7, "CaCl2": 2.0, "mg": 0.6}[vrsta]
+            r = {"NH4NO3": 1.7, "CaCl2": 2.0, "mg": 0.3}[vrsta]
             a = {"NH4NO3": 0.05, "CaCl2": 0.24, "mg": 0.4}[vrsta]
-            bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+            bmesh.ops.create_icosphere(bm, subdivisions=1 if vrsta == "mg" else 3, radius=1.0)
             sm = [(rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1)) for _ in range(5)]
             for v in bm.verts:
                 d = v.co.normalized()
@@ -181,7 +183,7 @@ def mreze_zrnc(vrsta, mat):
     return out
 
 
-ZRNO = {"NaOH": dict(d=6.4, m=0.15, h=1.6), "NH4NO3": dict(d=3.4, m=0.0354, h=1.6), "CaCl2": dict(d=4.0, m=0.055, h=1.7), "mg": dict(d=1.2, m=0.0011, h=0.4)}
+ZRNO = {"NaOH": dict(d=6.4, m=0.15, h=1.6), "NH4NO3": dict(d=3.4, m=0.0354, h=1.6), "CaCl2": dict(d=4.0, m=0.055, h=1.7), "mg": dict(d=0.6, m=0.0002, h=0.2)}
 SNOVI = {"NaOH": ((0.90, 0.90, 0.88), 0.28), "NH4NO3": ((0.90, 0.90, 0.88), 0.5), "CaCl2": ((0.88, 0.88, 0.86), 0.55), "mg": ((0.60, 0.61, 0.62), 0.38)}
 
 
@@ -240,7 +242,7 @@ def spirala(zb_slika, zb_id, x0, y0, z, m=0.3):
     """Magnezijev trak 3 × 0,2 mm (0,3 g = 288 mm), ohlapno zvit v spiralo, leži na širši ploskvi rahlo valovito."""
     L = m / (1.738 * 0.3 * 0.02) * 10
     tocke, s_ = [], 0.0
-    r0, korak = 4.0, 5.2
+    r0, korak = 4.0, 4.4
     t = 0.0
     while s_ < L:
         r = r0 + korak * t / (2 * math.pi)
@@ -299,7 +301,7 @@ def kupcek(vrsta, masa, zb):
     Z = ZRNO[vrsta]; rnd = random.Random(3)
     V = masa / {"NaOH": 1.15, "NH4NO3": 0.85, "CaCl2": 0.9, "mg": 0.7}[vrsta] * 1000      # mm³ pri nasipni gostoti [g/mL] (ocena)
     tg = math.tan(math.radians(27))
-    yk = 4.0                                                             # kupček malo za sredino, da ga sprednja stena ne skrije
+    yk = 11.0 if vrsta == "mg" else 4.0                                                             # kupček malo za sredino, da ga sprednja stena ne skrije
     K = 0.8
     dno = {(i, j): ladjica_dno(i * K, j * K) for i in range(-48, 49) for j in range(-34, 35)}
     dno = {k: v for k, v in dno.items() if v is not None}
@@ -414,9 +416,12 @@ def energija():
     vrtenina("pokrov-s", [(0, 0), (S["rv"] + 1, 0), (S["rv"] + 2.5, 1), (S["rv"] + 2.5, 5), (S["rv"] + 1.5, 6), (0, 6)], eps, 128, "stiropor-pokrov", (KX, 0, zs - 0.2), kot=50)
     akril = snov("pokrov-steklo", (0.80, 0.86, 0.88), 0.06, prosojnost=0.75, ior=1.45)
     vrtenina("pokrov-c", [(0, 0), (44, 0), (44.6, 0.6), (44.6, 2.4), (44, 3), (0, 3)], akril, 128, "casa-pokrov", (KX, 0, zc + 0.1), kot=50)
+    # tretja luknja za konico birete (Ø 9 mm)
+    vrtenina("luknja-s", [(0, 0), (4.5, 0), (4.5, 0.05), (0, 0.05)], snov("luknja", (0.10, 0.10, 0.10), 0.9), 48, "stiropor-pokrov", (BX, 0, zs - 0.2 + 6.0))
+    vrtenina("luknja-c", [(4.0, 0), (4.9, 0), (4.9, 0.15), (4.0, 0.15), (4.0, 0)], snov("luknja-rob", (0.42, 0.50, 0.53), 0.2), 48, "casa-pokrov", (BX, 0, zc + 0.1 + 3.0))
     # ---- termometra in mešalo
-    digitalni("digitalni-stiropor", dno_s + 6); digitalni("digitalni-casa", dno_c + 20)
-    stekleni("stekleni", 4.0)
+    digitalni("digitalni-stiropor", dno_s + SONDA_NAD_DNOM); digitalni("digitalni-casa", dno_c + SONDA_NAD_DNOM)
+    stekleni("stekleni", BUCKA_Z - 3.0)
     mesalo("mesalo-stiropor", dno_s, 150); mesalo("mesalo-casa", dno_c, 165, "mesalo-c")
     # ---- druga snov
     valj_merilni("valj-prazen", None, "valj-prazen"); valj_merilni("valj-poln", 50, "valj-poln")
@@ -431,26 +436,28 @@ def energija():
             kupcek(v, g, f"kup-{v}-{g}")
     for g in (2, 3):
         kupcek("mg", g / 10, f"kup-mg-{g}")
-    spirala("kup-mgtrak", None, LAD["x"], LAD["y"] + 4, 1.6)
+    spirala("kup-mgtrak", None, LAD["x"], LAD["y"], 6.2)                        # z robom leži na nagnjenih stenah ladjice
     lcd = enota("enota")
     bp = bireta_prizor("bireta")
     # ---- luč za pogled od zgoraj (stene lončka zasenčijo glavno luč); zunaj zrcalne smeri, da se ne vidi na gladini
-    for p, moc in (("stiropor", 8.0), ("casa", 3.0)):
-        l = bpy.data.lights.new("luc-" + p, "AREA"); l.shape = "DISK"; l.size = 0.35; l.energy = moc
+    for p, moc in (("stiropor", 6.0), ("casa", 1.8)):
+        l = bpy.data.lights.new("luc-" + p, "AREA"); l.shape = "DISK"; l.size = 0.16; l.energy = moc
         ol = bpy.data.objects.new("luc-" + p, l); M.zbirka("luc-" + p).objects.link(ol)
         ol.location = ((KX - 330) * MM, 260 * MM, 700 * MM); ol.rotation_euler = (mathutils.Vector((KX, 0, 0)) - mathutils.Vector((KX - 330, 260, 700))).to_track_quat("-Z", "Y").to_euler()
     # ---- pogled v kalorimeter: kratka termometra, mešalo, gladina 100 mL, zrnca na dnu
-    digitalni("notri", 12, polno=False); mesalo("notri", dno_s, 90, "mesalo-n")
+    digitalni("notri", dno_s + SONDA_NAD_DNOM, polno=False); mesalo("notri", dno_s, 90, "mesalo-n")
     Rs = S["rd"] - S["stena"]
     hs = 100 * 1000 / (math.pi * (Rs + 0.8) ** 2)
     from lab_modeli import meniskus
     men = meniskus(Rs + 0.8, theta=math.radians(60))
     vrtenina("voda-s", [(r, z) for r, z in reversed(men)], steklo("gladina", N_VODA), 128, "voda-stiropor", (KX, 0, dno_s + hs), kot=60)
     stev = {}
+    bela = svetilo("id-ozadje", (1, 1, 1), 1.0)                           # ozadje sloja »id« je nad vsako mejo: rob skritega zrna ostane skrit
+    vrtenina("id-ploskev", [(0, 0), (Rs + 20, 0), (Rs + 20, 0.02), (0, 0.02)], bela, 48, "id-ozadje", (KX, 0, dno_s - 1))
     for v in ("NaOH", "NH4NO3", "CaCl2"):
         stev[v] = zrnca_na_dnu(v, 10, Rs - 2, dno_s)
     stev["mg"] = zrnca_na_dnu("mg", 0.3, Rs - 6, dno_s)
-    spirala("dno-mgtrak", "id-mgtrak", KX + 2, -2, dno_s + hs - 1.0)
+    spirala("dno-mgtrak", "id-mgtrak", KX + 9, -5, dno_s + 5.0)                 # na obroču mešala, ob sondi
     M_ = ["steklo", "meja", "gladina", "termo-steklo", "pokrov-steklo"]
     prozorne = __import__("prizor_slina").prozorne_sence
     prozorne(M_, 0.93)
@@ -476,12 +483,13 @@ def energija():
     for t in "ds":
         for ime, zbk in (("valj-poln", ["valj-poln", "valj-tisk"]), ("valj-prazen", ["valj-prazen", "valj-tisk"]), ("ladjica", ["ladjica"]), ("bireta", ["bireta"])):
             sloji.append(dict(ime=f"en-{ime}-{t}", pogled=P, vidno=osn + ndig[t]("stiropor") + zbk + posode["stiropor"], izrez=okS))
-        # pult desno ob čaši: sredina je izrisana ob lončku, njegova senca je širša od sence čaše
-        sloji.append(dict(ime=f"en-senca-{t}", pogled=P, vidno=osn + posode["casa"] + ["casa-pokrov"] + ndig[t]("casa"), izrez=(134, 170, 158, 300)))
+            # pult ob stekleni čaši: senca čaše je drugačna od sence lončka
+            sloji.append(dict(ime=f"en-{ime}-pult-{t}", pogled=P, vidno=osn + ndig[t]("casa") + zbk + posode["casa"] + ["casa-pokrov"], izrez=(133, 192, 271, 300)))
     kz = math.floor(pr((0, 0, ZB - 6))[1])
     sloji.append(dict(ime="en-konica", pogled=P, vidno=osn + ["bireta"], izrez=(math.floor(pr((BX - 11, 0, 0))[0]), 0, 150, kz)))
     sloji.append(dict(ime="en-brez-enote", pogled=P, vidno=osn, izrez=okE))
-    lz = (math.floor(pr((LAD["x"] - 42, 0, 0))[0]), math.floor(pr((0, LAD["y"], 30))[1]), math.ceil(pr((LAD["x"] + 42, 0, 0))[0]), math.ceil(pr((0, LAD["y"] - 30, 0))[1] + 2))
+    # kupček: samo notranjost ladjice, da se senca okoli nje vzame iz spodnje slike
+    lz = (math.floor(pr((LAD["x"] - 35, 0, 0))[0]), math.floor(pr((0, LAD["y"], 32))[1]), math.ceil(pr((LAD["x"] + 35, 0, 0))[0]), math.ceil(pr((0, LAD["y"] - LAD["b"] / 2 - 1.5, LAD["h"] + 0.9))[1]))
     for k in [f"{v}-{g}" for v in ("NaOH", "NH4NO3", "CaCl2") for g in MASE] + ["mg-2", "mg-3", "mgtrak"]:
         for t in "ds":                                                   # okolica kot pri prazni ladjici (sence enote, kabla in lončka)
             sloji.append(dict(ime=f"en-kup-{k}-{t}", pogled=P, vidno=osn + ndig[t]("stiropor") + posode["stiropor"] + ["ladjica", f"kup-{k}"], izrez=lz))
@@ -496,7 +504,7 @@ def energija():
         for v in ("NaOH", "NH4NO3", "CaCl2", "mg", "mgtrak"):
             sloji.append(dict(ime=f"vrh-{p}-{v}", pogled=Q, vidno=osn + voda + ["notri", f"dno-{v}"], izrez=iz))
     for v in ("NaOH", "NH4NO3", "CaCl2", "mg", "mgtrak"):
-        sloji.append(dict(ime=f"vrh-id-{v}", pogled=Q, vidno=[f"id-{v}"], vrsta="debelina", izrez=iz))
+        sloji.append(dict(ime=f"vrh-id-{v}", pogled=Q, vidno=[f"id-{v}", "id-ozadje"], vrsta="debelina", izrez=iz))
     T = TERMO_S
     meta = dict(
         poskus="energija",
@@ -511,6 +519,7 @@ def energija():
         stiropor=dict(notranji=[2 * (S["rd"] - S["stena"]), 2 * (S["rv"] - S["stena"])], visina=S["h"], stena=S["stena"]),
         casa=dict(notranjiPremer=round(2 * Ri, 2), visina=G["h"], gladine=GLADINE),
         termometer=dict(T), zrnca=dict(stevilo=stev, masa=dict(NaOH=10, NH4NO3=10, CaCl2=10, mg=0.3, mgtrak=0.3), idMax=ID_MAX), mase=MASE,
+        potopitev=dict(sonda=SONDA_NAD_DNOM, bucka=round(BUCKA_Z - dno_c, 2)),
         valj=dict(notranjiPremer=2 * VALJ["ri"], visina=VALJ["h"]), zaslon=list(LCD),
         optika=dict(nSteklo=N_STEKLO, nVoda=N_VODA, kapilarnaMm=KAPILARNA),
     )

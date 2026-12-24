@@ -312,20 +312,23 @@ scatter a little); the tube does not get darker or yellower from saliva; the lev
 the plate shows only the last sample, a real one would be refilled or rinsed; hot plate/water bath heating is not shown, the baths
 stay at their temperature. The thermometers and tubes look bent at the water line because of real refraction.
 
-`lab-energija` (window 400 × 300 at 1 unit/mm vertically, 1,022 horizontally, camera 12°; window »vrh« 132 × 132 at 1,45 units/mm, camera straight down into the
-calorimeter without its lid). Real dimensions: glass beaker 400 mL (Ø 79,6 × 110 mm, inner Ø 76 mm as `KALORIMETRI`), measuring cylinder
-100 mL (ISO 4788, ~250 mm high, inner Ø 27 mm), Mg ribbon 3 × 0,2 mm (0,3 g = 288 mm). Estimates: polystyrene cup Ø 76–88 × 95 mm in a low glass
-dish, weighing boat 74 × 52 × 8 mm, glass thermometer (1,6 mm/°C, the column shows above the polystyrene lid from 11 °C, the coldest
-run, 10 g NH₄NO₃, stays above that), hand-held digital thermometer, burette tip, grain sizes (NaOH pellet 0,15 g, NH₄NO₃ prill Ø 3,4 mm, CaCl₂ Ø 4 mm, Mg turnings) and bulk
-densities; a pile on the boat has the volume of its mass, a 27° slope and rests on the walls. From the model only: vessel, lid, thermometer,
-reading (display, or column and magnifier), level in the glass beaker (nearest of 25, 37, 50, 62, 75, 100 mL; 1 mL is 0,22 mm, so
-≤ 13 mL = 2,9 mm off), what is still on the boat, undissolved mass and bubble intensity. The solid at the bottom is rendered for 10 g (Mg 0,3 g) with an id
-layer; a threshold shows exactly the fraction of grains that is still undissolved, the ribbon shortens from its outer end. Camera straight down and
-orthographic: a flat surface does not shift the picture of the bottom. The column of the glass thermometer starts at the lid (polystyrene) or at the
-liquid level (glass); below the level it is refracted and only the rendered bulb is seen. Neighbouring layers overlap by 10 units and
-are cross-faded. Simplifications: grains disappear one by one instead of shrinking; no swirl, streaks or fog; the cylinder holds 50 mL (as in the procedure) and is
-empty after pouring; the level inside the polystyrene cup is seen only from above; the solution stays colourless; the bubbles are drawn.
-Samples: 96, denoised, 3×.
+`lab-energija` (window 400 × 300 at 1 unit/mm vertically, 1,022 horizontally, camera 12°; window »vrh« 132 × 132 at 1,45 units/mm, camera
+straight down into the calorimeter without its lid). Real dimensions: glass beaker 400 mL (Ø 79,6 × 110 mm, inner Ø 76 mm as `KALORIMETRI`),
+measuring cylinder 100 mL (~250 mm high, inner Ø 27 mm), Mg ribbon 3 × 0,2 mm (0,3 g = 288 mm). Estimates: polystyrene cup
+Ø 76–88 × 95 mm in a low glass dish, weighing boat 74 × 52 × 8 mm, glass thermometer (1,6 mm/°C; the column shows above the polystyrene
+lid from 11 °C, the coldest run, 10 g NH₄NO₃, stays above that), hand-held digital thermometer, grain sizes (NaOH pellet 0,15 g, NH₄NO₃ prill
+Ø 3,4 mm, CaCl₂ Ø 4 mm) and bulk densities; a pile on the boat has the volume of its mass, a 27° slope and rests on the walls. The probe ends
+2 mm and the thermometer bulb 3 mm above the bottom, so both reach into 25 mL (5,5 mm deep in the beaker); the 13 mm bulb is covered completely
+only from ~75 mL. From the model only: vessel, lid, thermometer, reading (display, or column and magnifier; the column includes the fixed error of the
+thermometer, the reading below it also the random one and rounding to 0,5 °C, so they agree within 0,35 °C), level in the glass beaker (nearest of 25, 37, 50, 62, 75,
+100 mL, 1 mL is 0,22 mm, so ≤ 2,8 mm off; above 100 mL in a long titration the 100 mL picture stays), what is still on the boat, undissolved mass and
+bubble intensity. The solid at the bottom is rendered for 10 g (Mg 0,3 g) with an id layer (background brighter than any id, so a hidden grain
+leaves no rim); a threshold shows as many whole grains as there is undissolved mass, the ribbon shortens from its outer end. Camera straight down and
+orthographic: a flat surface does not shift the picture of the bottom. Neighbouring layers overlap by 10 units and are cross-faded; the bench beside the
+glass beaker is a separate layer, because its shadow differs from that of the cup. Simplifications: grains disappear one by one instead of
+shrinking; Mg powder is drawn as 0,6 mm clumps; no swirl, streaks or fog; the cylinder holds 50 mL and is empty after pouring; the level in
+the polystyrene cup is seen only from above, always as with 100 mL, and with the steel probe also when the glass thermometer is chosen; the level in the burette is above
+the picture; without the lid the thermometer and the stirrer stand by themselves; the solution stays colourless; the bubbles are drawn. Samples: 96, denoised, 3×.
 
 ## Experiments
 

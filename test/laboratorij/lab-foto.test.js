@@ -24,7 +24,7 @@ import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench, GalvanBench, BREME, SOLI, 
 
 import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
 import { KALORIMETRI, KalorimeterBench } from "../../public/sim/lab-model-reakcije.js";
-import { OKNA_ENERGIJA, najblizjaGladina, delezZrnc, srednjiSloj, kupcekSloj } from "../../public/sim/foto-energija.js";
+import { OKNA_ENERGIJA, najblizjaGladina, delezZrnc, srednjiSloj, kupcekSloj, vidniDelez } from "../../public/sim/foto-energija.js";
 import { OKNA_SLINA, VISINA_SLINA, PISAVA_SLINA, deleziSkroba, barvaKapljice, zapisCasa } from "../../public/sim/foto-slina.js";
 import { SlinaBench, EPRUVETE, JOD_STOPNJE } from "../../public/sim/lab-model-indikatorji.js";
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
@@ -671,7 +671,6 @@ test("energija: posodi, termometer in valj v merilu; za vsako stanje obstaja slo
   const [sp, zg] = m.stiropor.notranji;
   assert.ok(sp < KALORIMETRI.stiropor.d * 1000 && KALORIMETRI.stiropor.d * 1000 < zg, "lonček: premer iz modela je med dnom in robom");
   blizu(m.stiropor.stena / 1000, KALORIMETRI.stiropor.t, 0.0006, "stena lončka");
-  // 0 °C steklenega termometra je nad pokrovom obeh posod, 45 °C še v sliki
   // najhladnejši poskus (10 g NH₄NO₃ v 100 mL): stolpec ostane nad pokrovom tudi ob najhladnejši vodi (−0,5 °C) in zamiku termometra (−0,3 °C)
   const B = new KalorimeterBench({ idealno: true });
   Object.assign(B, { ocala: true, termometer: "stekleni" });
@@ -680,7 +679,7 @@ test("energija: posodi, termometer in valj v merilu; za vsako stanje obstaja slo
   for (let i = 0; i < 300; i++) { B.step(1); Tmin = Math.min(Tmin, B.w.T); }
   assert.ok(Tmin > 11.5 && Tmin < 14, `najnižja temperatura ${Tmin}`);
   assert.ok(S.termo0[1] - (Tmin - 0.8) * m.termometer.mmNaK < S.vrhStiropor, "stolpec nad pokrovom lončka");
-  assert.ok(S.termo0[1] - 60 * m.termometer.mmNaK > 0, "60 °C v sliki");
+  assert.ok(S.termo0[1] - 60 * m.termometer.mmNaK > 0, "60 °C še v sliki");
   blizu(S.merilo50[1] - S.merilo50[0], 50 / Math.cos((m.merila.visinaKamere.energija * Math.PI) / 180), 0.01, "merilo 5 cm");
   blizu(Q.polmer, (m.merila.vrh * sp) / 2, 0.01, "pogled od zgoraj v merilu");
   assert.ok(OKNA_ENERGIJA.vrh[1] + OKNA_ENERGIJA.vrh[3] < OKNA_ENERGIJA.lupa[1], "okni se ne prekrivata");
@@ -690,15 +689,32 @@ test("energija: posodi, termometer in valj v merilu; za vsako stanje obstaja slo
     for (const v of ["NaOH", "NH4NO3", "CaCl2", "mg", "mgtrak"]) { ima(`vrh-${p}-${v}`); ima(`vrh-id-${v}`); }
   }
   for (const V of m.casa.gladine.slice(1)) for (const t of ["d", "s"]) ima(`en-voda-${V}-${t}`);
-  for (const t of ["d", "s"]) ima(`en-senca-${t}`);
-  for (let V = 25; V <= 100; V++) assert.ok(Math.abs(najblizjaGladina(V, m.casa.gladine.slice(1)) - V) <= 13, `gladina ${V} mL`);
+    for (let V = 25; V <= 100; V++) assert.ok(Math.abs(najblizjaGladina(V, m.casa.gladine.slice(1)) - V) <= 13, `gladina ${V} mL`);
   for (const [st, n] of [[{ proc: "nevtr" }, "valj-poln"], [{ proc: "ocetna", dodano: true }, "valj-prazen"], [{ proc: "titr" }, "bireta"], [{ proc: "NaOH", snov: {} }, "ladjica"]]) {
     assert.equal(srednjiSloj(st), n);
-    for (const t of ["d", "s"]) ima(`en-${n}-${t}`);
+    for (const t of ["d", "s"]) { ima(`en-${n}-${t}`); ima(`en-${n}-pult-${t}`); }
   }
   for (const vrsta of ["NaOH", "NH4NO3", "CaCl2"]) for (const masa of m.mase) for (const t of "ds") ima(kupcekSloj({ vrsta, masa }, t));
   for (const [vrsta, masa] of [["mg", 0.2], ["mg", 0.3], ["mgtrak", 0.3]]) for (const t of "ds") ima(kupcekSloj({ vrsta, masa }, t));
   assert.equal(delezZrnc(5, 10), 0.5); assert.equal(delezZrnc(12, 10), 1); assert.equal(delezZrnc(-1e-9, 10), 0);
+  // masa v modelu pada proti nič, zadnje zrnce (in njegov sloj) pa izgine; vidni delež sledi masi na eno zrnce natančno
+  const D = new KalorimeterBench({ idealno: true });
+  Object.assign(D, { ocala: true });
+  D.nalij("voda", 0, 100); D.stresi("NaOH", 5);
+  const masa = () => D.reak.n * 39.997;
+  let prej = vidniDelez({ vrsta: "NaOH", m: masa() }, m.zrnca);
+  blizu(prej, 0.5, 0.01, "5 g od 10 g");
+  for (let i = 0; i < 600; i++) {
+    D.step(1);
+    const f = vidniDelez({ vrsta: "NaOH", m: masa() }, m.zrnca);
+    assert.ok(f <= prej && Math.abs(f - masa() / 10) <= 0.51 / m.zrnca.stevilo.NaOH); prej = f;
+  }
+  assert.ok(masa() > 0, "v modelu ostane sled"); assert.equal(prej, 0, "na sliki ni več zrnc");
+  assert.equal(vidniDelez(null, m.zrnca), 0);
+  // konica sonde in bučka steklenega termometra segata v tekočino tudi pri najmanjši prostornini (25 mL v čaši Ø 76 mm)
+  const h25 = 25000 / (Math.PI * (m.casa.notranjiPremer / 2) ** 2);
+  assert.ok(m.potopitev.sonda < h25 - 2, `sonda ${m.potopitev.sonda} mm nad dnom, gladina ${h25}`);
+  assert.ok(m.potopitev.bucka < h25 - 2, `bučka termometra ${m.potopitev.bucka} mm nad dnom`);
   // zrnca predstavljajo maso: število × masa enega ≈ 10 g
   assert.ok(m.zrnca.stevilo.NaOH > 60 && m.zrnca.stevilo.NH4NO3 > m.zrnca.stevilo.CaCl2);
 });
