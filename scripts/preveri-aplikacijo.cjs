@@ -1044,6 +1044,7 @@ async function calculator(p, label) {
   await click(p, '#view-graph [data-calc-mode="tools"]', { wait: 400 });
   await p.goBack();
   await settle(p, 400);
+  await p.locator('#view-graph .calc-modes [data-calc-mode="sci"].active').waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
   const active = await p.locator("#view-graph .calc-modes [data-calc-mode].active").getAttribute("data-calc-mode");
   if (!(await jePogled(p, "view-graph")) || active !== "sci") throw new Error(`Nazaj iz Orodij ni vrnil na Znanstveni (${await currentView(p)}, ${active})`);
   if ((await p.locator("#view-graph .sc-input").inputValue()) !== "12 + 30") throw new Error("Nazaj na Znanstveni: vnos se je izgubil");
@@ -2104,8 +2105,7 @@ async function phone(browser, app) {
       await screen(p, `jaz-${v}`);
       await p.goBack();
       await settle(p, 300);
-      const now = await currentView(p);
-      if (now !== "view-me") throw new Error(`tipka Nazaj z »${v}« vodi na ${now} namesto na »Jaz«`);
+      if (!(await jePogled(p, "view-me"))) throw new Error(`tipka Nazaj z »${v}« vodi na ${await currentView(p)} namesto na »Jaz«`);
     });
   }
   await step(p, "tel-naloga", async () => {
@@ -2239,8 +2239,7 @@ async function phone(browser, app) {
       await p.goBack();
       await settle(p, 300);
       if (!p.url().startsWith(p.base)) throw new Error(`${what}: Nazaj je zapustil aplikacijo`);
-      const now = await currentView(p);
-      if (now !== want) throw new Error(`${what}: Nazaj vodi na ${now} namesto na ${want}`);
+      if (!(await jePogled(p, want))) throw new Error(`${what}: Nazaj vodi na ${await currentView(p)} namesto na ${want}`);
     };
     await barTab(p, "path", { wait: 300 });
     await barTab(p, "chat", { wait: 300 });

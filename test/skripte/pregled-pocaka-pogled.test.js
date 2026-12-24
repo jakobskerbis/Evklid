@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 const src = readFileSync(new URL("../../scripts/preveri-aplikacijo.cjs", import.meta.url), "utf8");
 
 test("pregled aplikacije nikjer ne sodi pogleda po enem samem branju", () => {
-  const enkrat = src.split("\n").flatMap((v, i) => (/\(await currentView\(p\)\) !==/.test(v) ? [`${i + 1}: ${v.trim()}`] : []));
+  const enkrat = src.split("\n").flatMap((v, i) => (/\(await currentView\(p\)\) !==|= await currentView\(p\)/.test(v) ? [`${i + 1}: ${v.trim()}`] : []));
   assert.deepEqual(enkrat, [], "namesto tega: !(await jePogled(p, \"view-…\"))");
 });
 
