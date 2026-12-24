@@ -19,7 +19,7 @@ import { OKNA_PLAMENSKA, SPEKTROSKOP_FOTO, oblikaPlamena, barvaVzorca as barvaSo
 import { PlamenBench, VZORCI, imeBarve, barvaSpektra, spekterPlamena, spekterSoli } from "../../public/sim/lab-model-reakcije.js";
 import { OKNA_CO2, BARVE_TEKOCIN, meriloKupcka, visinaPene, zaslon } from "../../public/sim/foto-co2.js";
 import { OKNA_KOVINE, F0, prikazKovine } from "../../public/sim/foto-kovine.js";
-import { OKNA_GALVANSKI, elektrodaSloj, siceVrsta, vodnikiGalvanski } from "../../public/sim/foto-galvanski.js";
+import { OKNA_GALVANSKI, elektrodaSloj, siceVrsta, vodnikiGalvanski, svetlostLed } from "../../public/sim/foto-galvanski.js";
 import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench, GalvanBench, BREME, SOLI, barvaRaztopine } from "../../public/sim/lab-model-elektrokemija.js";
 
 import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
@@ -582,6 +582,9 @@ test("galvanski člen: čaši, elektrodi in merilnika v merilu; vezava in polari
   }
   for (const r of ["2", "20"]) assert.ok(m.sloji[`vm-${r}`]);
   for (const r of ["20m", "200m"]) assert.ok(m.sloji[`am-${r}`]);
+  // svetlost LED raste s tokom, predznak odčitka je ne spremeni
+  assert.ok(svetlostLed(1e-4) < 0.3 && svetlostLed(1e-3) > 0.6 && svetlostLed(2e-3) === 1);
+  assert.equal(svetlostLed(-1e-3), svetlostLed(1e-3));
   // napisa pod čašama sta v oknu
   assert.ok(S.casaL[1] + 25 < 346);
 });
@@ -609,7 +612,7 @@ test("slina: kopeli, epruvete, termometri in ploščica v merilu; vsaka vdolbina
   assert.ok((PISAVA_SLINA * 300) / 400 >= 11);
   // okni se ne prekrivata; napis je pod čašami in še v zgornjem oknu
   const [, y, , h] = OKNA_SLINA.slina, [, py, , ph] = OKNA_SLINA.ploscica;
-  assert.ok(y + h < py && py + ph === VISINA_SLINA);
+  assert.ok(y + h < py && py + ph + 2 * (PISAVA_SLINA + 2) <= VISINA_SLINA, "pod ploščico je prostor za dve vrstici razlage");
   assert.ok(S.pult + 17 + 3 < y + h, "napis v oknu");
   // prostornina: 5 mL škrobovice, po dodani slini 6 mL (polkrogla + valj), gladina po osi epruvete, nagnjene nazaj
   const ri = m.epruveta.premer / 2 - m.epruveta.stena;
@@ -700,4 +703,14 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     assert.equal(await gumb.getAttribute("aria-pressed"), "true", id);
     await p.close();
   }
+  // štoparica na sliki in pod njo se ustavita na istem času
+  const p = await b.newPage();
+  await p.clock.install();
+  await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
+  await p.evaluate(async () => { const { mountSim } = await import("/sim/index.js"); await mountSim("lab-slina", document.getElementById("m"), {}); });
+  await p.locator(".demo-svg g.lab-foto").waitFor({ state: "attached" });
+  await p.getByText("Dodaj slino v epruvete").click();
+  await p.getByText("×60").click();
+  await p.clock.runFor(45000);
+  assert.deepEqual(await p.evaluate(() => [".lab-foto-sl-lcd", ".lab-lcd-val"].map((k) => document.querySelector(k).textContent.trim())), ["40:00", "40:00"]);
 });

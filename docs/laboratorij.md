@@ -108,7 +108,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
 | `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
 | `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
-| `test/laboratorij/lab-foto.test.js` | switch off by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
+| `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
 LCD digits are sized to the display with `velikostStevilk`, crops get a soft edge with `Oder.mehko`.
@@ -279,7 +279,7 @@ on an 80 × 44 × 12 mm base: resistor 0,5 W 9,0 × Ø 3,3 mm (as `lab-ohm`) wit
 crocodile clips (ocena), leads Ø 3 mm as clamped cubic splines with a bend radius ≥ 13 mm (in `meta.vodniki`, tested). The right electrode
 is the left one's layer shifted by `premikD` (same position in the beaker, orthographic camera). From the model only: metal and oxide film
 (polished or not: twelve layers), solution colour `barvaRaztopine(c, 5 cm)` at Lref = 50 mm, bridge, wiring, dial positions, both readings
-(refreshed every 0,3 s together with the meters below: one reading for both), LED light and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
+(refreshed every 0,3 s together with the meters below: one reading for both), LED light (`svetlostLed`: opacity ∝ √I, full at 2 mA) and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
 the immersed part, opacity 0,92·dep). The colour in front of the electrode and the bridge uses its own thickness layers (`el-pot`,
 `pot-trak`, `pot-ucev`): length of the last ray segment from the liquid boundary to the object, with refraction, so the metal is tinted
 less near the surface and near the front wall. Polarity: V is on the red electrode, COM on the black one; the current from the red electrode enters the
@@ -291,13 +291,13 @@ studio light gives none measurable); the glass reflection in front of electrode 
 is an even colour without crystals; the two clips on one strip do not touch; leads hang as elastic curves, their weight is not computed; bubbles are drawn.
 Samples: 128 (el-Zn, U-tube, base plate and one lead 256, other load leads 96, voltmeter leads 64), denoised, 3×.
 
-`lab-slina` (photo 400 × 275, taller than the 400 × 238 drawing, so the engine swaps the viewBox; window »slina« 400 × 182 at
+`lab-slina` (photo 400 × 313 with two caption lines below, taller than the 400 × 238 drawing, so the engine swaps the viewBox; window »slina« 400 × 182 at
 0,9 units/mm, camera 33°; window »ploscica« 400 × 88 at 1,7 units/mm = 1,9×, camera 60°, the same bench just in front of the
 upper window). The spot plate is the result, so it has its own close-up: every well is exactly under its tube (beakers 58 mm apart,
 wells 58 · 0,9/1,7 = 30,7 mm apart) and one label between the windows serves both; the drops are
 ~21 px and the labels 11 px on a 390 px phone. Real dimensions: test tube 16 × 160 mm with 5 mL starch, 6 mL after the saliva
 (hemisphere + cylinder), leaning on the rim of a low beaker 100 mL (ISO 3819, Ø 50 × 70 mm, `CASA100`) with water to 50 mm, so
-all the starch is below the bath level; ice cubes n = 1,31 in the 0 °C bath; well Ø 21 × 7 mm (Flinn Scientific, Spot Plates
+all the starch is below the bath level; ice cubes n = 1,31 floating in the 0 °C bath (0,917 of the volume below the surface); well Ø 21 × 7 mm (Flinn Scientific, Spot Plates
 Porcelain), 0,6 mL per well (estimate; spherical cap + meniscus); plate outline, one row of six wells (catalogue plates have
 2 × 3 or 3 × 4), thin alcohol thermometer Ø 4,6 × 140 mm (0,8 mm/°C), 50 mL amber dropper bottle, 1 mL pipette and stopwatch are
 estimates. From the model only: bath temperatures `EPRUVETE[].T` (thermometer columns; boiled saliva and the control are at 37 °C),
@@ -524,10 +524,10 @@ NaCl Cl₂ share > 0,8 at 1 M (less at 0,1 M), ratio > 2,5, pH > 11 / < 4; graph
 Two 100 mL beakers, strips of Mg, Zn, Fe, Pb, Cu, Ag (polish with sandpaper or not), any of six salt solutions (0,001–1 mol/L), salt bridge: none, filter paper with KNO₃ (8 kΩ, ocena), dry paper (5 GΩ), agar U-tube (0,4 kΩ);
 voltmeter 10 MΩ ±(0,5 % + 2), red/black lead on either beaker, load (100 Ω–100 kΩ, red LED, small motor) with ammeter. Model: Nernst with activities a = γ± c (`GAMA`, 25 °C, Robinson & Stokes 1959 app. 8.10 and CRC »Mean activity coefficients«: CuSO₄ 0,74 / 0,41 / 0,150 / 0,0423 at 0,001 / 0,01 / 0,1 / 1 mol/L, ZnSO₄, MgSO₄, AgNO₃; Pb(NO₃)₂ outside 0,1 M and FeSO₄ ocena; log interpolation, γ = 1 at 10⁻⁵ M); `napovedNernst` is the ideal (concentration) prediction, `napovedAktivnost` the activity one; they cancel in a Daniell cell with equal c, a Cu 0,01 | Cu 1 cell gives 0,030 V instead of the ideal 0,059 V, E° at 25 °C with RT/zF at the lab temperature;
 Mg mixed potential −1,55 V vs SHE (Song & Atrens 1999 give ~−1,7 V vs SCE ≈ −1,46 V vs SHE in dilute chloride; school Mg | Cu 1,7–2,0 V; weak c dependence and ±15 mV drift, ocena); oxide film on unpolished metals (ocena); metal in a foreign salt: coated (drifts to the deposited metal's potential, τ 90 s) or undefined (trace ions 10⁻⁶ M, drift);
-internal resistance = bridge + solutions (κ ≈ κ₁·c^0,8, ocena); terminal voltage from (E − U)/Ri = U/R_V + I_load(U); LED exponential (Vf 1,8 V at 20 mA), motor starts at 15 mA (ocena); open input floats ±6 mV.
+internal resistance = bridge + solutions (κ ≈ κ₁·c^0,8, ocena); terminal voltage from (E − U)/Ri = U/R_V + I_load(U); LED exponential (Vf 1,8 V at 20 mA), one-way: its anode »+« is fixed on the side of the right beaker, so it stays dark when the positive pole is on the left; motor starts at 15 mA (ocena); open input floats ±6 mV.
 Table pairs, U, ΔE°; graph U vs ΔE° with y = x (Mg below); graph U (mV) vs lg(c ratio) for concentration cells: ideal Nernst line RT ln10/2F, activity prediction (triangles) and measured points below the line; two conclusion questions (negative pole and series distance; concentration cell).
 Tests: Daniell 1,10 ± 0,01 V (EMF and reading, also at 0,01 | 0,01); ideal Nernst slope 0,0296 ± 0,0005 V (n = 2) and 0,0592 (Ag); with activities Zn 1 | Cu 1→0,001 drops 0,052 ± 0,003 V and Ag 0,0497 ± 0,002 V per decade; Cu 0,01 | Cu 1 = 0,030 ± 0,003 V (γ± uncertainty ~10 %), ideal 0,059; same metal and c < 5 mV; no or dry bridge |U| < 0,01 V (100 seeds × 20 readings);
-swapped leads negative, negative pole is the more reactive metal, U grows with series distance; Mg ≥ 0,5 V below E° prediction, unpolished Zn lower; 1 kΩ load drops U to 0,05–0,3 V and I = E/(Ri + R) ± 2 µA, LED and motor off for Daniell, LED faintly on for Mg | Ag, OL on 2 V;
+swapped leads negative, negative pole is the more reactive metal, U grows with series distance; Mg ≥ 0,5 V below E° prediction, unpolished Zn lower; 1 kΩ load drops U to 0,05–0,3 V and I = E/(Ri + R) ± 2 µA, LED and motor off for Daniell, LED faintly on for Mg | Ag (also with swapped meter leads), dark for Ag | Mg, OL on 2 V;
 Zn in CuSO₄ drifts > 0,9 V towards Cu; voltmeter within spec (500 seeds).
 
 ### `lab-kovine` – metals in acids and salt solutions (KEM-OS-8 kovine; KEM-SS-2 redoks reakcije; KEM-TEK-SS redoks in elektrokemija)

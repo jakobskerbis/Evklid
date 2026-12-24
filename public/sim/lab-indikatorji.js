@@ -446,6 +446,7 @@ export function labSlina(el) {
     });
     if (B.ista && B.tubes.find((u) => u.id === "kuh").tKonec != null) log.push("Prekuhana slina je »razgradila« škrob: s kapalko si vanjo prenesel amilazo iz druge epruvete.", "warn");
     redraw();
+    draw();
     if (B.t >= 15 * 60 && !asked) {
       asked = true;
       qBox.append(conclusion({
@@ -465,6 +466,7 @@ export function labSlina(el) {
   }
   ticker(el, (dt) => {
     let left = dt * speed;
+    const tekla = B.teče;
     for (let g = 0; left > 1e-9 && g < 200 && B.teče; g++) {
       const d = Math.min(left, Math.max(0, auto.next - B.t));
       if (d > 0) B.step(d), (left -= d);
@@ -472,7 +474,7 @@ export function labSlina(el) {
       if (B.t >= 40 * 60) (B.teče = false), log.push("Po 40 minutah je poskus končan.", "info");
     }
     swL.set(B.tubes ? `${Math.floor(B.t / 60)}:${String(Math.floor(B.t % 60)).padStart(2, "0")}` : "", "", B.tubes ? "od dodajanja sline" : "dodaj slino");
-    if (B.teče) draw();
+    if (tekla) draw(); // tudi zadnjič, ko se štoparica ustavi
   }, 200);
 
   // ---------------------------------------------------------------- risba: šest epruvet v kopelih, ploščica z jodovico

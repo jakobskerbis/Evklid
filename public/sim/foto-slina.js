@@ -9,7 +9,7 @@ import { EPRUVETE, JOD_STOPNJE } from "./lab-model-indikatorji.js";
 // Zgoraj epruvete v kopelih, spodaj povečana ploščica: vsaka vdolbina je točno pod svojo epruveto, zato napis med
 // oknoma velja za oboje. Fotografija je višja od risbe (400 × 238), zato motor v tem prikazu zamenja viewBox.
 export const OKNA_SLINA = { slina: [0, 0, 400, 182], ploscica: [0, 187, 400, 88] };
-export const VISINA_SLINA = OKNA_SLINA.ploscica[1] + OKNA_SLINA.ploscica[3];
+export const VISINA_SLINA = OKNA_SLINA.ploscica[1] + OKNA_SLINA.ploscica[3] + 38; // pod ploščico sta dve vrstici razlage
 // Velikost napisov v enotah risbe: na telefonu (390 px) je slika široka ~300 px, torej 15 enot ≈ 11 px.
 export const PISAVA_SLINA = 15;
 export const zapisCasa = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
@@ -83,6 +83,9 @@ export function risiSlina(o, meta, st) {
     s("path", { d: `M${x - (b - a) / 2},${y - 3} v3 h${b - a} v-3`, class: "lab-scale", style: "fill:none;stroke:#1f2933" }, o.g);
     napis(o.g, x, y - 9, besedilo, "lbl", "middle", { style: `font-size:${PISAVA_SLINA - 1}px;font-weight:500` });
   };
+  const pod = OKNA_SLINA.ploscica[1] + OKNA_SLINA.ploscica[3];
+  napis(o.g, 200, pod + 14, "ploščica z jodovico: zadnje kapljice", "tick", "middle", { style: `font-size:${PISAVA_SLINA}px` });
+  napis(o.g, 200, pod + 31, "kuh. = prekuhana slina, brez = brez sline (obe 37 °C)", "tick", "middle", { style: `font-size:${PISAVA_SLINA}px` });
   merilo(366, 25, D.merilo20, "2 cm");
   merilo(343, OKNA_SLINA.ploscica[1] + 84, K.merilo10, "1 cm");
 }

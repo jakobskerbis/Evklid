@@ -48,7 +48,7 @@ const KOV_BARVE = {
   Pt: ["#9ea3a8", "#f2f3f4", "#c7cbcf"], C: ["#1d1e21", "#5a5d63", "#303236"],
 };
 // Barve prevlek, ki nastanejo pri izpodrivanju (gobast baker, temno sivo srebro, črno železo, temno siv cink).
-const PREVLEKA = { Cu: "#9c4a26", Ag: "#8d9196", Fe: "#2a2b2d", Zn: "#4e555c" };
+const PREVLEKA = { Cu: "#9c4a26", Ag: "#74787d", Fe: "#2a2b2d", Zn: "#4e555c" };
 const u = (svg, id) => `url(#${svg.uid}-${id})`;
 export function gradienti(svg) {
   const d = s("defs", {}, svg);
@@ -601,7 +601,7 @@ export function labGalvanski(el) {
   const graphK = dataGraph({ x: [-3, 3], y: [-120, 120], xStep: 1, yStep: 20, xLabel: "lg(c rdeči / c črni)", yLabel: "U [mV]", title: "Koncentracijski členi: napetost v odvisnosti od desetiškega logaritma razmerja koncentracij" });
   const qBox = h("div");
   const pts = [], ptsK = [];
-  let asked = false, askedK = false, nTick = 0;
+  let asked = false, askedK = false, nTick = 0, odcitek;
   const said = {};
   const once = (k, text, kind = "warn") => said[k] || ((said[k] = true), log.push(text, kind));
 
@@ -609,15 +609,15 @@ export function labGalvanski(el) {
     const kSel = select({ label: "kovina", options: KOV_OPTS, value: B.casi[i].kovina, onChange: (v) => (B.postavi(i, { kovina: v }), sSel.set(KOVINE[v].sol), changed(i)) });
     const sSel = select({ label: "raztopina", options: SOL_OPTS, value: B.casi[i].sol, onChange: (v) => (B.postavi(i, { sol: v }), changed(i)) });
     const cSel = select({ label: "koncentracija", options: KONC_G.map((c) => [String(c), `${cFmt(c)} mol/L`]), value: String(B.casi[i].c), onChange: (v) => (B.postavi(i, { c: +v }), changed(i)) });
-    const brus = button("Obrusi elektrodo z brusnim papirjem", () => (B.obrusi(i), log.push(`${KOVINE[B.casi[i].kovina].name[0].toUpperCase() + KOVINE[B.casi[i].kovina].name.slice(1)} je obrušen: oksidna plast je odstranjena, kovina se sveti.`, "ok"), draw()));
+    const brus = button("Obrusi elektrodo z brusnim papirjem", () => (B.obrusi(i), log.push(`${KOVINE[B.casi[i].kovina].name[0].toUpperCase() + KOVINE[B.casi[i].kovina].name.slice(1)} je obrušen${KOVINE[B.casi[i].kovina].name.endsWith("o") ? "o" : ""}: oksidna plast je odstranjena, kovina se sveti.`, "ok"), draw()));
     return { kSel, sSel, cSel, brus };
   };
   const C = [casa(0), casa(1)];
   const mostSeg = select({ label: "solni most", options: MOST_OPTS, value: B.most, onChange: (v) => ((B.most = v), log.push({ brez: "Solni most si odstranil.", papir: "Trak filtrirnega papirja, namočen v raztopino KNO₃, povezuje čaši.", suh: "Čaši povezuje suh trak papirja.", ucev: "Čaši povezuje U-cev z agarjem in KNO₃." }[v], "info"), draw()) });
   const redSeg = row("rdeči vodnik (V)", seg("rdeči vodnik voltmetra", [["0", "na levo elektrodo"], ["1", "na desno elektrodo"]], "1", (v) => ((B.rdeca = +v), draw())));
-  const vmSel = select({ label: "območje voltmetra", options: [["2", "2 V"], ["20", "20 V"]], value: B.vmRange, onChange: (v) => (B.vmRange = v) });
+  const vmSel = select({ label: "območje voltmetra", options: [["2", "2 V"], ["20", "20 V"]], value: B.vmRange, onChange: (v) => ((B.vmRange = v), draw()) });
   const brSel = select({ label: "porabnik (zaporedno z ampermetrom)", options: Object.entries(BREME).map(([k, v]) => [k, v.name]), value: B.breme, onChange: (v) => ((B.breme = v), draw()) });
-  const amSel = select({ label: "območje ampermetra", options: [["20m", "20 mA"], ["200m", "200 mA"]], value: B.amRange, onChange: (v) => (B.amRange = v) });
+  const amSel = select({ label: "območje ampermetra", options: [["20m", "20 mA"], ["200m", "200 mA"]], value: B.amRange, onChange: (v) => ((B.amRange = v), draw()) });
   const recBtn = button("Zapiši meritev", () => record(), "primary small");
   const clrBtn = button("Izbriši meritve", () => (table.clear(), (pts.length = ptsK.length = 0), redraw()));
 
@@ -651,10 +651,10 @@ export function labGalvanski(el) {
     return `${b.kovina} | ${SOLI[b.sol].formula} ${cFmt(b.c)} M${b.obrusen ? "" : " (neobr.)"}`;
   }
   function record() {
-    const v = B.readV();
+    const { v, a } = odcitek; // zapiše se prav to, kar kažeta merilnika
     const r = VM_RANGES[B.vmRange];
     if (v.over) return log.push("Voltmeter kaže OL: napetost je večja od območja. Izberi 20 V.", "warn");
-    const a = B.readA(), Ir = AM_RANGES[B.amRange];
+    const Ir = AM_RANGES[B.amRange];
     const dE = B.napovedE0();
     table.add({ l: opis(B.casi[0]), d: opis(B.casi[1]), m: `${MOST_OPTS.find((m) => m[0] === B.most)[1].replace("trak filtrirnega papirja s KNO₃", "papir s KNO₃").replace("U-cev z agarjem in KNO₃", "U-cev")}${B.breme !== "brez" ? `, ${BREME[B.breme].name}${a && !a.over ? ` (${a.text.replace(".", ",")} ${Ir.unit})` : ""}` : ""}`, U: num(v.value, r.dec), E: num(dE, 2) });
     const [L, R] = B.casi;
@@ -705,8 +705,9 @@ export function labGalvanski(el) {
   ticker(el, (dt) => {
     B.step(dt);
     thL.set(num(B.lab.T, 1), "°C");
-    if (B.breme === "led" && B.last.sveti) once("led", "LED komaj opazno sveti: člen ima veliko napetost, a velik notranji upor, zato je tok le desetinka miliampera.", "info");
-    if (B.breme === "led" && !B.last.sveti && Math.abs(B.last.E) > 0.2) once("ledne", "LED ne sveti: potrebuje vsaj ~1,8 V in nekaj miliamperov, člen pa da premalo.", "info");
+    if (B.breme === "led" && B.last.sveti) once("led", `LED sveti ${Math.abs(B.last.I) < 5e-4 ? "komaj opazno" : "šibko"}: skoznjo teče le ${num(Math.abs(B.last.I) * 1000, 1)} mA, za polno svetlost potrebuje okoli 20 mA. Tok omejuje notranji upor člena.`, "info");
+    if (B.breme === "led" && B.last.zaporno && Math.abs(B.last.E) > 0.2) once("ledobr", "LED ne sveti, ker je obrnjena v zaporno smer: njen + mora biti povezan s pozitivnim polom člena. Zamenjaj kovini med čašama.", "warn");
+    if (B.breme === "led" && !B.last.sveti && !B.last.zaporno && Math.abs(B.last.E) > 0.2) once("ledne", "LED ne sveti: potrebuje vsaj ~1,8 V in nekaj miliamperov, člen pa da premalo.", "info");
     if (B.breme === "motor" && !B.last.vrti) once("motor", "Motorček se ne vrti: notranji upor člena je prevelik, tok je premajhen.", "info");
     if (B.breme !== "brez" && Math.abs(B.last.E) > 0.05 && Math.abs(B.last.U) < 0.5 * Math.abs(B.last.E)) once("padec", "Z obremenitvijo napetost na sponkah močno pade: del napetosti se porabi na notranjem uporu solnega mostu in raztopin.", "info");
     if (B.casi.some((b) => b.kovina === "Mg") && B.most !== "brez") once("mg", "Magnezijev trak se prevleče z mehurčki: magnezij reagira tudi z vodo. Izmerjeni potencial je zato manj negativen od standardnega.", "info");
@@ -719,7 +720,7 @@ export function labGalvanski(el) {
   const barva = (b) => barvaRaztopine(SOLI[b.sol].ion === "Cu" ? { Cu: b.c } : SOLI[b.sol].ion === "Fe" ? { Fe: b.c } : {}, 5); // pot svetlobe skozi čašo 5 cm
   function draw() {
     // Prikazovalnika pod sliko in zaslona merilnikov na sliki kažejo isti odčitek (osvežen na 0,3 s, kot pri pravem multimetru).
-    const v = B.readV(), a = B.readA();
+    const { v, a } = (odcitek = { v: B.readV(), a: B.readA() });
     vmL.set(v.over ? "OL" : v.text, "V", `območje ${VM_RANGES[B.vmRange].max} V`);
     amL.set(a ? (a.over ? "OL" : a.text) : "", AM_RANGES[B.amRange].unit, a ? BREME[B.breme].name : "ni porabnika");
     svg.setAttribute("aria-label", `Galvanski člen: levo ${opis(B.casi[0])}, desno ${opis(B.casi[1])}, ${MOST_OPTS.find((m) => m[0] === B.most)[1]}. Voltmeter kaže ${v.over ? "OL" : v.text.replace(".", ",") + " V"}.`);
@@ -785,7 +786,8 @@ export function labGalvanski(el) {
       s("rect", { x: px, y: py, width: pw, height: ph, rx: 3, fill: "#2e6b4a", stroke: "#1d4a32" }, gD);
       if (B.breme === "led") {
         s("path", { d: `M${px + 34},${py + 24} v-10 a5,5 0 0 1 10,0 v10 Z`, fill: B.last.sveti ? "#ff3b30" : "#d98b8b", stroke: "#8c1d18", "stroke-width": 0.8 }, gD);
-        if (B.last.sveti) s("circle", { cx: px + 39, cy: py + 14, r: 9, fill: "#ff5a4f", opacity: clamp(B.last.I / 0.002, 0.15, 0.6).toFixed(2) }, gD);
+        label(gD, px + 53, py + 24, "+", "lab-ek-panel");
+        if (B.last.sveti) s("circle", { cx: px + 39, cy: py + 14, r: 9, fill: "#ff5a4f", opacity: clamp(Math.abs(B.last.I) / 0.002, 0.15, 0.6).toFixed(2) }, gD);
       } else if (B.breme === "motor") {
         s("rect", { x: px + 26, y: py + 8, width: 26, height: 18, rx: 4, fill: u(svg, "palica") }, gD);
         s("circle", { cx: px + 56, cy: py + 17, r: 3, fill: "#c9a227", class: B.last.vrti ? "lab-ek-spin" : "" }, gD);

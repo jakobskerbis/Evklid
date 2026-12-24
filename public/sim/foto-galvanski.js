@@ -7,6 +7,7 @@ import { s, label } from "./kit.js";
 import { eksponent, velikostStevilk } from "./foto.js";
 
 export const OKNA_GALVANSKI = { galvanski: [0, 0, 400, 346] };
+const BELO = "fill:#fff;stroke:#23282d;stroke-width:3px;paint-order:stroke;stroke-linejoin:round"; // napis na temnem ohišju
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
 export const elektrodaSloj = (kovina, obrusen) => `el-${kovina}${obrusen ? "" : "-oks"}`;
 
@@ -18,6 +19,8 @@ export function vodnikiGalvanski(rdeca, breme) {
   if (!breme || breme === "brez") return vm;
   return [...(rdeca === 1 ? ["br-am-crna", "br-L-crna", "br-D-rdeca"] : ["br-am-rdeca", "br-L-rdeca", "br-D-crna"]), ...vm];
 }
+// Svetlost lučke na sliki raste s tokom (oko zaznava približno s korenom): 0,1 mA komaj opazno, 2 mA polna slika.
+export const svetlostLed = (I) => Math.max(0.15, Math.min(1, Math.sqrt(Math.abs(I) / 0.002)));
 export const siceVrsta = (most) => (most === "papir" || most === "suh" ? "trak" : most === "ucev" ? "ucev" : null);
 
 // Motor riše do trikrat na sekundo, spreminjata pa se večinoma le odčitka: če je preostalo stanje isto, zamenja samo besedilo
@@ -54,7 +57,7 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
     o.slika(`am-${st.am.obmocje}`, g);
     o.slika("porabnik", g);
     o.slika(`br-${st.breme}`, g);
-    if (st.breme === "led" && st.sveti) o.slika("br-led-sveti", g);
+    if (st.breme === "led" && st.sveti) o.slika("br-led-sveti", g, { opacity: svetlostLed(st.I).toFixed(2) });
     if (st.breme === "motor") o.slika(st.vrti ? "vetr-vrti" : "vetr-stoji", g);
   }
   st.casi.forEach((b, i) => elektroda(o, zamik(i, g), b));
@@ -62,14 +65,14 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
   for (const v of vodnikiGalvanski(st.rdeca, st.breme)) o.slika(`vod-${v}`, g);
   // mehurčki na magneziju (pod gladino, ob elektrodi)
   st.casi.forEach((b, i) => {
-    if (b.mehurcki) mehurcki(P.g, { x: K.elDnoL[0] + dx[i], w: (K.elDesno - K.elLevo) * 1.3, y0: K.elDnoL[1] - 2, y1: K.elGladinaL[1] + 3, n: 6, r: [0.5, 1], v: 120, key: i });
+    if (b.mehurcki) mehurcki(P.g, { x: K.elDnoL[0] + dx[i], w: (K.elDesno - K.elLevo) * 1.3, y0: K.elDnoL[1] - 2, y1: K.elGladinaL[1] + 3, n: 16, r: [0.5, 1.2], v: 120, key: i });
   });
   zaslon(g, K.vmLcd, "vm", st.vm.text, "V");
   if (st.am) zaslon(g, K.amLcd, "am", st.am.text, st.am.enota);
   if (st.breme === "led" && st.sveti) {
     const fid = o.id("s");
     s("feGaussianBlur", { stdDeviation: 3 }, s("filter", { id: fid, x: -1.5, y: -1.5, width: 4, height: 4 }, o.defs));
-    s("circle", { cx: K.led[0], cy: K.led[1], r: 7, fill: "rgb(255,40,20)", opacity: Math.max(0.15, Math.min(0.6, st.I / 0.002)).toFixed(2), filter: `url(#${fid})`, style: "mix-blend-mode:screen" }, g);
+    s("circle", { cx: K.led[0], cy: K.led[1], r: 7, fill: "rgb(255,40,20)", opacity: (0.6 * svetlostLed(st.I)).toFixed(2), filter: `url(#${fid})`, style: "mix-blend-mode:screen" }, g);
   }
   // napisi
   [K.casaL, K.casaD].forEach(([x, y], i) => {
@@ -77,12 +80,21 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
     label(o.g, x, y + 25, st.casi[i].konc, "lab-ek-miza");
   });
   label(o.g, K.vmVrh[0], K.vmVrh[1] - 9, "voltmeter", "lbl small");
+  // vtičnice zakrijejo vtiči, zato so napisane nad njimi (dx, dy od sredine zaslona voltmetra ali ampermetra)
+  const vticnica = (lcd, dx, besedilo) => label(o.g, (lcd[0][0] + lcd[1][0]) / 2 + dx, lcd[2][1] + 81, besedilo, "lab-ek-miza").setAttribute("style", BELO);
+  vticnica(K.vmLcd, 5, "COM");
+  vticnica(K.vmLcd, 28, "V");
+  const mostIme = { papir: "papir s KNO₃", suh: "suh papir", ucev: "U-cev s KNO₃" }[st.most];
+  if (mostIme) label(o.g, (K.casaL[0] + K.casaD[0]) / 2, st.most === "ucev" ? 190 : 205, mostIme, "lab-ek-miza");
   if (st.am) {
+    vticnica(K.amLcd, -19, "mA");
+    vticnica(K.amLcd, 13, "COM");
+    if (st.breme === "led") label(o.g, K.led[0] + 27, K.led[1] + 13, "+", "lab-ek-miza").setAttribute("style", `${BELO};font-size:14px`);
     label(o.g, K.amVrh[0] + 52, K.amVrh[1] + 10, "ampermeter", "lbl small", "start");
     label(o.g, K.porabnik[0], K.porabnik[1] - 38, st.bremeIme, "lbl small");
   }
   const d = K.merilo20[1] - K.merilo20[0];
-  s("line", { x1: 14, y1: 26, x2: 14 + d, y2: 26, class: "lab-scale" }, o.g);
+  s("line", { x1: 14, y1: 26, x2: 14 + d, y2: 26, class: "lab-scale", style: "stroke:#1f2933" }, o.g);
   s("text", { x: 14 + d / 2, y: 20, class: "lbl small", "text-anchor": "middle" }, o.g, "2 cm");
 }
 

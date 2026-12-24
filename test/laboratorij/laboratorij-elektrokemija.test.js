@@ -285,6 +285,27 @@ test("load: terminal voltage drops; a Daniell cell does not light an LED or turn
   assert.ok(M.readV().over, "na območju 2 V je OL");
 });
 
+test("the LED conducts one way: swapping the meter leads only flips signs, swapping the metals turns it off", () => {
+  const G = clen("Mg", 1, "Ag", 1);
+  G.breme = "led";
+  const a = { ...G.solve() };
+  assert.ok(a.sveti && !a.zaporno && a.I > 0);
+  G.rdeca = 0;
+  const b = G.solve();
+  assert.ok(b.sveti && !b.zaporno, "zamenjana vodnika merilnikov ne ugasneta LED");
+  near(b.U, -a.U, 1e-6);
+  near(b.I, -a.I, 1e-9);
+  const O = clen("Ag", 1, "Mg", 1);
+  for (const rdeca of [0, 1]) {
+    O.breme = "led";
+    O.rdeca = rdeca;
+    const o = O.solve();
+    assert.ok(!o.sveti && o.zaporno, "pozitivni pol levo: LED je obrnjena v zaporno smer");
+    assert.ok(Math.abs(o.I) < 1e-9);
+    assert.ok(Math.abs(o.U) > 2, "napetost ostane skoraj cela");
+  }
+});
+
 test("metal in a foreign salt: Zn in CuSO₄ gets coated and drifts to the copper potential", () => {
   const G = new GalvanBench({ seed: 3, T: 25 });
   G.postavi(0, { kovina: "Zn", c: 1, sol: "CuSO4" });
@@ -304,6 +325,18 @@ test("changing the concentration keeps the chosen salt; changing the metal picks
   G.postavi(0, { kovina: "Fe" });
   assert.equal(G.casi[0].sol, KOVINE.Fe.sol, "nova kovina dobi svojo sol");
   assert.equal(G.casi[0].c, 0.1, "koncentracija ostane");
+});
+
+test("changing only the concentration keeps the deposit on the strip; a new salt or metal starts clean", () => {
+  const G = new GalvanBench({ seed: 3, T: 25 });
+  G.postavi(0, { kovina: "Zn", c: 1, sol: "CuSO4" });
+  G.step(300);
+  const { dep, t } = G.casi[0];
+  assert.ok(dep > 0.1);
+  G.postavi(0, { c: 0.1 });
+  assert.deepEqual([G.casi[0].dep, G.casi[0].t], [dep, t]);
+  G.postavi(0, { sol: "ZnSO4" });
+  assert.deepEqual([G.casi[0].dep, G.casi[0].t], [0, 0]);
 });
 
 test("voltmeter readings within the datasheet spec (500 seeds)", () => {

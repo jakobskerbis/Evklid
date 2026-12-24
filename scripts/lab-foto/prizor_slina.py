@@ -396,8 +396,8 @@ def slina():
                 telo_v_epruveti(f"skrob{ime}-{pro}-{i}", lega, h, sipanje(f"skrob{pro}", MU * pro, (0.985, 0.985, 0.97)), f"skrob{ime}-{pro}")
         _, g, _, _ = casa(f"kopel{i}", GLADINA_K, zb, (x, 0, Z0), mere=m)
         led = []
-        if T == 0:
-            for k, (dx, dy, dz, a, b, c) in enumerate(((-13, -8, -3.5, 7.2, 6.6, 6.4), (2.5, -15.5, -3.0, 6.6, 6.2, 6.2), (15.0, -7.5, -4.2, 6.6, 7.0, 6.6), (-14.2, 8.5, -3.6, 6.2, 6.8, 6.4), (-9.5, -11.0, -17.0, 6.4, 6.0, 6.0), (10.5, -12.0, -17.5, 6.6, 6.2, 5.8))):
+        if T == 0:  # led plava: pod gladino je 0,917 prostornine kosa, zato vsi kosi ob gladini in nobeden globlje
+            for k, (dx, dy, dz, a, b, c) in enumerate(((-13, -8, -5.2, 7.2, 6.6, 6.4), (2.5, -15.5, -5.0, 6.6, 6.2, 6.2), (15.0, -7.5, -5.4, 6.6, 7.0, 6.6), (-14.2, 8.5, -5.2, 6.2, 6.8, 6.4))):
                 led.append((kos_ledu(f"led{k}", a, b, c, (x + dx, dy, ZK + dz), (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 1.5)), ZK, zb), (a, b, c)))
         g.data.materials.clear(); g.data.materials.append(gladina_z_luknjami(f"gladina-kopel{i}", eps[0], led))
         # termometer: desno za epruveto, naslonjen na desni zadnji rob (epruveta ga delno zakrije)

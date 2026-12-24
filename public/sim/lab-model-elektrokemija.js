@@ -485,6 +485,7 @@ export const BREME = {
   led: { name: "rdeča LED" },
   motor: { name: "motorček", R: 10, Izagon: 0.015 },
 };
+// LED prevaja le v eno smer in je na ploščici obrnjena stalno: + (anoda) na desni, proti desni elektrodi.
 const iLed = (U) => (U <= 0 ? 0 : LED.Inom * (Math.exp((U - LED.Vf) / 0.05) - Math.exp(-LED.Vf / 0.05)));
 
 export class GalvanBench {
@@ -514,6 +515,7 @@ export class GalvanBench {
     sol ??= kovina === old.kovina ? old.sol : KOVINE[kovina].sol; // nova koncentracija ne zamenja izbrane soli
     const n = this._casa(kovina, c, sol);
     if (kovina === old.kovina) n.obrusen = old.obrusen;
+    if (kovina === old.kovina && sol === old.sol) (n.t = old.t), (n.dep = old.dep); // isti trak v bolj ali manj razredčeni raztopini: prevleka ostane
     this.casi[i] = n;
   }
   obrusi(i) {
@@ -565,10 +567,11 @@ export class GalvanBench {
   // Napetost na sponkah: (E − U)/Ri = U/R_V + I_bremena(U).
   solve() {
     const E = this.emf(), Ri = this.Ri(), B = BREME[this.breme];
+    const smer = this.rdeca === 1 ? 1 : -1; // predznak napetosti »desno minus levo« glede na odčitek (rdeči minus črni)
     const Ram = this.breme === "brez" ? 0 : AM_RANGES[this.amRange].rsh;
     const iB = (U) => {
       if (this.breme === "brez") return 0;
-      if (this.breme === "led") return iLed(U);
+      if (this.breme === "led") return smer * iLed(smer * U);
       return U / (B.R + Ram);
     };
     const f = (U) => (E - U) / Ri - U / R_VOLTMETER - iB(U);
@@ -578,7 +581,7 @@ export class GalvanBench {
       f(m) > 0 ? (lo = m) : (hi = m);
     }
     const U = (lo + hi) / 2, I = iB(U);
-    return (this.last = { U, I, E, Ri, sveti: this.breme === "led" && I >= LED.Imin, vrti: this.breme === "motor" && Math.abs(I) >= B.Izagon });
+    return (this.last = { U, I, E, Ri, sveti: this.breme === "led" && Math.abs(I) >= LED.Imin, zaporno: this.breme === "led" && smer * E < 0, vrti: this.breme === "motor" && Math.abs(I) >= B.Izagon });
   }
   step(dt) {
     const r = this.r;
