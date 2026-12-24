@@ -234,11 +234,12 @@
    "lak": 0.03,
    "lakHrap": 1.2,
    "zrcalo": true,
-   "prosojnost": 0.145,
+   "prosojnost": 0.24,
    "ucnaProsojnost": 0.46,
+   "brezIzbire": true,
    "fresnel": 0.45,
    "spekular": 0.05,
-   "sijaj": 0.55,
+   "sijaj": 0.3,
    "sijajBarva": "#cfeaf6",
    "sijajHrap": 1.0,
    "rob": 0,
@@ -648,9 +649,9 @@
    "opis": "Prenaša signale z mrežnice v možgane, kjer nastane slika.",
    "opisStudij": "Okoli 1,2 milijona aksonov ganglijskih celic; dolg okoli 5 cm, deli: intraokularni, orbitni, kanalni, intrakranialni. Obdan z možganskimi ovojnicami, zato se zvišan intrakranialni tlak vidi kot edem papile. Ni pravi periferni živec (mielin oligodendrocitov).",
    "smer": [
-    -0.55,
-    0.35,
-    -1
+    1,
+    -0.45,
+    -0.75
    ],
    "vozlisca": [
     "vidni-zivec (konec)",

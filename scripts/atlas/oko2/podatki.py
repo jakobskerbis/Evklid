@@ -42,7 +42,7 @@ if __name__ == "__main__":
          "misice": dict(celota=m2((ins["rectus-lateralis"] + [1.2, 0, -6]) / 1000), prerez=m2(nr((ins["rectus-lateralis"] + [0.8, 0, -5.0]) / 1000)))}
     for q in deli:
         if q["id"] in T: q["tocke"] = T[q["id"]]
-        if q["id"] == "vidni-zivec": q["smer"] = [-0.55, 0.35, -1]  # od zadaj med mišicami: od spredaj je v celoti zakrit
+        if q["id"] == "vidni-zivec": q["smer"] = [1, -0.45, -0.75]  # od zadaj spodaj med stransko in spodnjo premo mišico: od spredaj je v celoti zakrit
     moker = dict(sijaj=0.05, rob=0.04, aoPbr=0.45, aoTekstura=0.85)
     TK = {"beločnica": dict(barva="#efe9e1", lak=0.3, lakHrap=0.55, robBarva="#ffe4da", **moker),
           "roženica": dict(barva="#f4fbff", tekstura=False, hrap=0.06, lak=0.5, lakHrap=0.04, prosojnost=0.012, fresnel=0.22, spekular=0.5, zrcalo=True, rob=0.3, robBarva="#8fbdd6", ao=0, zrno=0, relief=0, ucnaProsojnost=1, ucnaRob=[0.06, 0.85],
@@ -61,7 +61,7 @@ if __name__ == "__main__":
           "steklovina": dict(barva="#cfe3ea", tekstura=False, hrap=1, lak=0, spekular=0, prosojnost=0.05, fresnel=0.22, rob=0, ao=0, zrno=0, relief=0),
           "vlakna": dict(barva="#efe9dc", tekstura=False, hrap=0.5, lak=0.1, prosojnost=0.6, rob=0.05, ao=0.3, zrno=0),
           "rez": dict(barva="#e9e2d6", lak=0.08, lakHrap=0.6, sijaj=0.03, rob=0.0, aoPbr=0.0, aoTekstura=0.0),
-          "rez-steklovina": dict(barva="#dcecf2", lak=0.03, lakHrap=1.2, zrcalo=True, prosojnost=0.145, ucnaProsojnost=0.46, fresnel=0.45, spekular=0.05, sijaj=0.55, sijajBarva="#cfeaf6", sijajHrap=1.0, rob=0, aoPbr=0, aoTekstura=0)}
+          "rez-steklovina": dict(barva="#dcecf2", lak=0.03, lakHrap=1.2, zrcalo=True, prosojnost=0.24, ucnaProsojnost=0.46, brezIzbire=True, fresnel=0.45, spekular=0.05, sijaj=0.3, sijajBarva="#cfeaf6", sijajHrap=1.0, rob=0, aoPbr=0, aoTekstura=0)}
     for k in ("roženica", "roženica-n", "leča", "steklovina", "vlakna"): TK[k]["normala"] = 0  # brez UV: v učnih barvah brez mape normal
     for k in ("beločnica", "zakotje", "podloga", "stik", "roženica", "roženica-n", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna"): TK[k + "-p"] = dict(TK[k])
     for t in TK.values(): t["naRezu"] = True  # tap po pravi mreži (tanke plasti: groba mreža je zamenjala šarenico z beločnico)
