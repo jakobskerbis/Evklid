@@ -139,7 +139,7 @@ $\sigma = \dfrac{M}{W}$, $W = \dfrac{\pi d^3}{32}$; $\quad \tau = \dfrac{T}{W_p}
 :::premisli
 Kolikšen je največji $T$ po Tresci?
 ---
-$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}5\,\mathrm{MPa}$, nato $T = 70{,}5 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.
+$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}54\,\mathrm{MPa}$, nato $T = 70{,}54 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.
 :::
 
 ## Pogoste napake

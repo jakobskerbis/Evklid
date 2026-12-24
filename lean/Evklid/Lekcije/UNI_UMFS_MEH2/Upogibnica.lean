@@ -236,7 +236,7 @@ theorem polozna {K M w1 w2 s : ℝ} (hK : 0 < K) (h : M / K = -w2 / (1 + w1 ^ 2)
     exact mul_le_mul_of_nonneg_right (by linarith) (abs_nonneg M)
 /-- pomozno -/ theorem po_ex : (1 : ℝ) / 1 = -(-1) / (1 + 0 ^ 2) ^ (3 / 2 : ℝ) := by norm_num
 /-- pomozno -/ theorem konkavna {E I L : ℝ} {M w v : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (u : Upog E I M L w v) (hM : ∀ x ∈ Ioo 0 L, 0 < M x) :
-    StrictConcaveOn ℝ (Icc 0 L) w ∧ (w 0 + w L) / 2 < w (L / 2) := by
+    StrictConcaveOn ℝ (Icc 0 L) w ∧ (w 0 + w L) / 2 < w (L / 2) ∧ (w 0 = w L → w 0 < w (L / 2) ∧ ∃ x ∈ Ioo 0 L, IsMaxOn w (Icc 0 L) x) := by
   have hK := mul_pos hE hI
   have nb : ∀ x ∈ Ioo 0 L, Icc 0 L ∈ nhds x := fun x hx => Icc_mem_nhds hx.1 hx.2
   have dw : ∀ x ∈ Ioo 0 L, deriv w x = v x := fun x hx => ((u.w' x ⟨hx.1.le, hx.2.le⟩).hasDerivAt (nb x hx)).deriv
@@ -250,22 +250,29 @@ theorem polozna {K M w1 w2 s : ℝ} (hK : 0 < K) (h : M / K = -w2 / (1 + w1 ^ 2)
     rw [interior_Icc]
     intro x hx y hy h
     rw [dw x hx, dw y hy]; exact m ⟨hx.1.le, hx.2.le⟩ ⟨hy.1.le, hy.2.le⟩ h
-  refine ⟨c, ?_⟩
-  have := c.2 ⟨le_rfl, hL.le⟩ ⟨hL.le, le_rfl⟩ hL.ne (show (0 : ℝ) < 1 / 2 by norm_num) (show (0 : ℝ) < 1 / 2 by norm_num) (by norm_num)
-  simp only [smul_eq_mul] at this
-  rw [show 1 / 2 * 0 + 1 / 2 * L = L / 2 by ring] at this; linarith
-/-- Pozitiven moment: drugi odvod povesa je negativen, sredina je nižje (poves večji) od povprečja krajev.
+  have s : (w 0 + w L) / 2 < w (L / 2) := by
+    have := c.2 ⟨le_rfl, hL.le⟩ ⟨hL.le, le_rfl⟩ hL.ne (show (0 : ℝ) < 1 / 2 by norm_num) (show (0 : ℝ) < 1 / 2 by norm_num) (by norm_num)
+    simp only [smul_eq_mul] at this
+    rw [show 1 / 2 * 0 + 1 / 2 * L = L / 2 by ring] at this; linarith
+  refine ⟨c, s, fun e => ⟨by linarith, ?_⟩⟩
+  obtain ⟨x, hx, m⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.2 hL.le) (fun x hx => (u.w' x hx).continuousWithinAt)
+  have n : w (L / 2) ≤ w x := m (show L / 2 ∈ Icc 0 L from ⟨by linarith, by linarith⟩)
+  refine ⟨x, ⟨lt_of_le_of_ne hx.1 ?_, lt_of_le_of_ne hx.2 ?_⟩, m⟩ <;> rintro rfl <;> linarith
+/-- Pozitiven moment: drugi odvod povesa je negativen, sredina je nižje (poves večji) od povprečja krajev; pri enako visokih krajih je nižje od obeh in poves je največji v notranjosti.
+Iz natančne ukrivljenosti sledi, da je m > 0 natanko tedaj, ko je w'' < 0.
 trditev: UNI-UMFS-MEH2/upogibnica#predznak
-besedilo: »Za položno krivuljo je ukrivljenost približno drugi odvod: $1/\rho \approx \lvert w'' \rvert$. Ostane predznak. Pozitiven moment napenja spodnja vlakna, zato se nosilec usloči kot skleda: sredina je nižje od krajev. Ker $w$ štejemo navzdol, ima $w(x)$ tam največjo vrednost, zato je $w'' < 0$« -/
+besedilo: »Pozitiven moment napenja spodnja vlakna, zato se nosilec usloči kot skleda: sredina je nižje od krajev. Ker $w$ štejemo navzdol, ima $w(x)$ tam največjo vrednost, zato je $w'' < 0$« -/
 theorem predznak {E I L : ℝ} {M w v : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (u : Upog E I M L w v) (hM : ∀ x ∈ Ioo 0 L, 0 < M x) :
     (∀ x ∈ Ioo 0 L, -M x / (E * I) < 0) ∧ StrictConcaveOn ℝ (Icc 0 L) w ∧ (w 0 + w L) / 2 < w (L / 2) ∧
+    (w 0 = w L → w 0 < w (L / 2) ∧ ∃ x ∈ Ioo 0 L, IsMaxOn w (Icc 0 L) x) ∧
     ∀ m w1 w2 : ℝ, m / (E * I) = -w2 / (1 + w1 ^ 2) ^ (3 / 2 : ℝ) → |m| / (E * I) = |w2| / (1 + w1 ^ 2) ^ (3 / 2 : ℝ) ∧ (0 < m ↔ w2 < 0) :=
-  ⟨fun x hx => div_neg_of_neg_of_pos (neg_neg_of_pos (hM x hx)) (mul_pos hE hI), (konkavna hE hI hL u hM).1, (konkavna hE hI hL u hM).2,
+  ⟨fun x hx => div_neg_of_neg_of_pos (neg_neg_of_pos (hM x hx)) (mul_pos hE hI), (konkavna hE hI hL u hM).1, (konkavna hE hI hL u hM).2.1, (konkavna hE hI hL u hM).2.2,
     fun _ _ _ h => ⟨(polozna (mul_pos hE hI) h le_rfl).2.1, (polozna (mul_pos hE hI) h le_rfl).1⟩⟩
 /-- pomozno -/ theorem mp_p : ∀ x ∈ Ioo (0 : ℝ) 2, 0 < MP 3 0 (3 * 2 / 2 + 0 / 2) 2 x := fun x hx => by
   rw [MP_e]; simp only [zero_mul, ite_self]; nlinarith [mul_pos hx.1 (sub_pos.2 hx.2)]
 example := (predznak one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).1 1 ⟨by norm_num, by norm_num⟩
-example := (predznak one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).2.2.2 1 0 (-1) (by norm_num)
+example := (predznak one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).2.2.2.2 1 0 (-1) (by norm_num)
+example := (predznak one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).2.2.2.1 ((pr0 1 1 3 0 two_pos).trans (prL 1 1 3 0 two_pos).symm)
 /-- Diferencialna enačba upogibnice: odstopanje natančne enačbe od linearizirane je pri zasukih do s največ ((1 + s²)^(3/2) − 1)|M|.
 trditev: UNI-UMFS-MEH2/upogibnica#enacba
 besedilo: »$$E I\, w'' = -M(x)$$« -/
@@ -477,7 +484,7 @@ theorem p2_1 {E I q A B L : ℝ} {w v : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (
   have k := p2_formula hE hI hL h
   have p : ∀ x ∈ Ioo 0 L, 0 < MP q 0 A L x := fun x hx => by
     rw [(k x ⟨hx.1.le, hx.2.le⟩).2.1]; have := mul_pos (mul_pos hq hx.1) (sub_pos.2 hx.2); linarith
-  exact ⟨fun x hx => (k x hx).1.congr_deriv (by rw [(k x hx).2.1]; ring), p, (konkavna hE hI hL h.u p).2⟩
+  exact ⟨fun x hx => (k x hx).1.congr_deriv (by rw [(k x hx).2.1]; ring), p, (konkavna hE hI hL h.u p).2.1⟩
 example := (p2_1 (q := 3) one_pos one_pos two_pos (by norm_num) (pr_ex 1 1 3 0 two_pos)).1 1 ⟨by norm_num, by norm_num⟩
 /-- Prva integracija.
 trditev: UNI-UMFS-MEH2/upogibnica#p2-2
@@ -655,17 +662,35 @@ besedilo: »Prostoležeči nosilec s $q$: $w(L/2) = 5 q L^4/(384 E I)$, $\varphi
 theorem pov_prosto {E I q A B L : ℝ} {w v : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (h : Prosto E I q 0 A B L w v) :
     w (L / 2) = 5 * q * L ^ 4 / (384 * E * I) ∧ v 0 = q * L ^ 3 / (24 * E * I) := ⟨(pros_qf hE hI hL h).1, (pros_qf hE hI hL h).2.1⟩
 example := pov_prosto one_pos one_pos two_pos (pr_ex 1 1 3 0 two_pos)
-/-- k-krat večja obtežba da k-krat večji poves, k-krat večja togost pa k-krat manjšega.
+/-- V vsaki točki nosilca, vpetega (w = w' = 0) ali podprtega na krajiščih: k-krat večja obtežba da k-krat večji moment (in reakciji) ter k-krat večji poves,
+k-krat večji produkt EI (poljubna E' in I') pa pri istem momentu k-krat manjšega.
 trditev: UNI-UMFS-MEH2/upogibnica#pov-sorazmerje
 besedilo: »Poves je sorazmeren z obtežbo in obratno sorazmeren z $E I$« -/
-theorem pov_sorazmerje {E I q F L k : ℝ} {w v y z : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (hk : 0 < k) (h : Konzola E I q F L w v) :
-    (Konzola E I (k * q) (k * F) L y z → y L = k * w L) ∧ (Konzola E (k * I) q F L y z → y L = w L / k) := by
-  rw [(konz hE hI hL h).2.1]
-  constructor <;> intro h'
-  · rw [(konz hE hI hL h').2.1]; ring
-  · rw [(konz hE (mul_pos hk hI) hL h').2.1]; field_simp
-example := (pov_sorazmerje one_pos one_pos one_pos two_pos (kz_ex 1 1 3 5 1)).1 (kz_ex 1 1 (2 * 3) (2 * 5) 1)
-example := (pov_sorazmerje one_pos one_pos one_pos two_pos (kz_ex 1 1 3 5 1)).2 (kz_ex 1 (2 * 1) 3 5 1)
+theorem pov_sorazmerje {E I E' I' L k : ℝ} {M w v y z : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (hk : 0 < k) (u : Upog E I M L w v)
+    (h : (w 0 = 0 ∧ v 0 = 0 ∧ y 0 = 0 ∧ z 0 = 0) ∨ (w 0 = 0 ∧ w L = 0 ∧ y 0 = 0 ∧ y L = 0)) :
+    (Upog E I (fun x => k * M x) L y z → ∀ x ∈ Icc 0 L, y x = k * w x) ∧ (Upog E' I' M L y z → E' * I' = k * (E * I) → ∀ x ∈ Icc 0 L, y x = w x / k) ∧
+    ∀ q F A B x, MK (k * q) (k * F) L x = k * MK q F L x ∧ MP (k * q) (k * F) (k * A) L x = k * MP q F A L x ∧ (Ravn q F A B L → Ravn (k * q) (k * F) (k * A) (k * B) L) := by
+  have hK := mul_pos hE hI
+  have e : ∀ {E I c : ℝ} {N : ℝ → ℝ}, E * I ≠ 0 → Upog E I N L y z → Upog E I N L (fun x => c * w x) (fun x => c * v x) → ∀ x ∈ Icc 0 L, y x = c * w x := by
+    intro E I c N hK a b x hx
+    have r := enaka hK a b
+    have p := (r x hx).2
+    rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+    · simp only [h1, h2, h3, h4, mul_zero, sub_self, zero_mul, add_zero] at p; linarith
+    · have s := (r L ⟨hL.le, le_rfl⟩).2
+      simp only [h1, h2, h3, h4, mul_zero, sub_self, add_zero] at s p
+      rw [(mul_eq_zero.1 s.symm).resolve_right hL.ne'] at p; linarith
+  refine ⟨fun a => e hK.ne' a ⟨fun x hx => (u.w' x hx).const_mul k, fun x hx => ((u.v' x hx).const_mul k).congr_deriv (by ring)⟩, fun a g x hx => ?_, fun q F A B x => ⟨?_, ?_, fun r => ?_⟩⟩
+  · rw [e (c := k⁻¹) (by rw [g]; positivity) a ⟨fun x hx => (u.w' x hx).const_mul k⁻¹, fun x hx => ((u.v' x hx).const_mul k⁻¹).congr_deriv (by rw [g]; field_simp)⟩ x hx]
+    field_simp
+  · rw [MK_e, MK_e]; ring
+  · rw [MP_e, MP_e]; split_ifs <;> ring
+  · obtain ⟨rfl, rfl⟩ := (Ravn_e hL).1 r
+    exact (Ravn_e hL).2 ⟨by ring, by ring⟩
+example := (pov_sorazmerje (E' := 1) (I' := 1) (k := 2) one_pos one_pos two_pos two_pos (kzU 1 1 3 5 2) (Or.inl ⟨kz0 1 1 3 5 2, kzv 1 1 3 5 2, kz0 1 1 (2 * 3) (2 * 5) 2, kzv 1 1 (2 * 3) (2 * 5) 2⟩)).1
+  (by rw [show (fun x => 2 * MK 3 5 2 x) = MK (2 * 3) (2 * 5) 2 from funext fun x => by rw [MK_e, MK_e]; ring]; exact kzU 1 1 (2 * 3) (2 * 5) 2)
+example := (pov_sorazmerje (E' := 2) (I' := 3) (k := 6) one_pos one_pos two_pos (by norm_num) (prU 1 1 3 0 two_pos)
+  (Or.inr ⟨pr0 1 1 3 0 two_pos, prL 1 1 3 0 two_pos, pr0 2 3 3 0 two_pos, prL 2 3 3 0 two_pos⟩)).2.1 (prU 2 3 3 0 two_pos) (by norm_num)
 
 /-! ## Za izpit -/
 /-- Zveza 1/ρ = M/(EI) z izpeljavo; EI je moment na enoto ukrivljenosti.
@@ -860,13 +885,22 @@ theorem d2_3 (w2 : ℝ) : Filter.Tendsto (fun w1 : ℝ => |w2| / (1 + w1 ^ 2) ^ 
     rw [← Real.rpow_natCast, ← Real.rpow_mul (p w1).le, show (3 / 2 * (2 : ℕ) : ℝ) = (3 : ℕ) by norm_num, Real.rpow_natCast]
     have := sq_nonneg w1
     nlinarith [pow_nonneg this 2, pow_nonneg this 3, pow_nonneg this 4]
-/-- Predznak: pozitiven M da w'' < 0, sredina je nižje.
+/-- Predznak: pozitiven M da w'' < 0, sredina je nižje, poves je pri enako visokih krajih največji v notranjosti; iz |w''| = |M|/(EI) in nasprotnega predznaka sledi EI w'' = −M.
 trditev: UNI-UMFS-MEH2/upogibnica#d2-4
 besedilo: »Predznak: pozitiven $M$ napenja spodnja vlakna, nosilec se usloči kot skleda: sredina je nižje od krajev. Ker $w$ štejemo navzdol, ima $w(x)$ tam največjo vrednost, torej $w'' < 0$. Zato $E I\, w'' = -M(x)$.« -/
 theorem d2_4 {E I L : ℝ} {M w v : ℝ → ℝ} (hE : 0 < E) (hI : 0 < I) (hL : 0 < L) (u : Upog E I M L w v) (hM : ∀ x ∈ Ioo 0 L, 0 < M x) :
-    (w 0 + w L) / 2 < w (L / 2) ∧ (∀ x ∈ Ioo 0 L, -M x / (E * I) < 0) ∧ ∀ x ∈ Icc 0 L, HasDerivWithinAt (fun x => E * I * v x) (-M x) (Icc 0 L) x :=
-  ⟨(konkavna hE hI hL u hM).2, (predznak hE hI hL u hM).1, fun x hx => ((u.v' x hx).const_mul (E * I)).congr_deriv (mul_div_cancel₀ _ (mul_pos hE hI).ne')⟩
+    (w 0 + w L) / 2 < w (L / 2) ∧ (∀ x ∈ Ioo 0 L, -M x / (E * I) < 0) ∧ (∀ x ∈ Icc 0 L, HasDerivWithinAt (fun x => E * I * v x) (-M x) (Icc 0 L) x) ∧
+    (w 0 = w L → w 0 < w (L / 2) ∧ ∃ x ∈ Ioo 0 L, IsMaxOn w (Icc 0 L) x) ∧
+    ∀ K m w2 : ℝ, 0 < K → |w2| = |m| / K → (0 < m → w2 < 0) → (m < 0 → 0 < w2) → K * w2 = -m := by
+  refine ⟨(konkavna hE hI hL u hM).2.1, (predznak hE hI hL u hM).1, fun x hx => ((u.v' x hx).const_mul (E * I)).congr_deriv (mul_div_cancel₀ _ (mul_pos hE hI).ne'),
+    (konkavna hE hI hL u hM).2.2, fun K m w2 hK h a b => ?_⟩
+  rw [eq_div_iff hK.ne'] at h
+  rcases lt_trichotomy m 0 with k | rfl | k
+  · rw [abs_of_neg k, abs_of_pos (b k)] at h; linarith
+  · simpa [hK.ne'] using h
+  · rw [abs_of_pos k, abs_of_neg (a k)] at h; linarith
 example := (d2_4 one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).2.1 1 ⟨by norm_num, by norm_num⟩
+example := (d2_4 one_pos one_pos two_pos (prU 1 1 3 0 two_pos) mp_p).2.2.2.2 2 4 (-2) two_pos (by norm_num) (by norm_num) (by norm_num)
 /-- Splošna rešitev ima dve konstanti; pogoja togega vpetja ju določita.
 trditev: UNI-UMFS-MEH2/upogibnica#d2-6
 besedilo: »Dve integraciji prineseta konstanti $C_1$ in $C_2$, ki ju določita robna pogoja. Na togem vpetju sta preprečena premik in zasuk: $w = 0$, $w' = 0$.« -/

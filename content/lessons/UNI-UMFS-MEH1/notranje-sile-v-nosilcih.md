@@ -66,7 +66,7 @@ Pri tem $F_i$ šteje pozitivno navzgor in $x_i$ je njeno prijemališče. Za vsak
 
 $$\frac{\mathrm{d}T}{\mathrm{d}x} = -q, \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = T$$
 
-Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ zamenja predznak.
+Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ preide iz pozitivne v negativno vrednost.
 
 ## Rešeni primeri
 
@@ -166,7 +166,7 @@ Na sredini, kjer $T$ skoči s $+125$ na $-125\,\text{N}$: $M_{\max} = 125\,\text
 - Dobimo jih z miselnim rezom in ravnotežjem enega dela nosilca.
 - Dogovor: $T > 0$, ko je vsota sil na levem delu navzgor; $M > 0$, ko so spodnja vlakna raztegnjena.
 - $\dfrac{\mathrm{d}T}{\mathrm{d}x} = -q$, $\dfrac{\mathrm{d}M}{\mathrm{d}x} = T$: točkovna sila naredi skok v $T$ in prelom v $M$; zvezna obremenitev da linearen $T$ in paraboličen $M$.
-- $M$ je največji, kjer $T$ zamenja predznak; pri konzoli v vpetju.
+- $M$ je največji, kjer $T$ preide iz pozitivne v negativno vrednost; pri konzoli v vpetju.
 - Prostoležeči nosilec: sila na sredini $M_{\max} = FL/4$, enakomerna obremenitev $M_{\max} = qL^2/8$; konzola s silo na koncu $|M_{\max}| = FL$.
 
 ## Za izpit

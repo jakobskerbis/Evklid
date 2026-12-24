@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH2/primerjalne-napetosti.md
-sha256: 47b81e2d86b9f935722de25e1d7f83d7b7a5867773faf39b9c59dd3845ae02ef
+sha256: 6ea073e565515a9d694e5a30bf1c41529bb92931cf048e6b9249dbc2c507cb8d
 Model: napetostno stanje v točki so tri glavne napetosti (MPa); `Urej` = razvrščene po velikosti (permutacija). Napetosti na ploskvi z enotsko normalo n sta `nsig` in `ntau2` (kvadrat
 striga), največji nateg in največji strig sta največji vrednosti po vseh ploskvah. Primerjalna napetost po hipotezi je tista enoosna napetost, ki da isto odločilno količino
 (največji nateg, največji strig, energija spremembe oblike `ud`): iz tega so izpeljani σ₁, `tresca` = σ₁ − σ₃ in `mises`. `ud` je celotna elastična energija minus prostorninski del.
@@ -588,9 +588,9 @@ theorem p3_navor : ∃ Tm, {T | 0 ≤ T ∧ grM 5000 T 10 ≤ dop 300 2} = Icc 0
   refine ⟨_, by rw [p3_dop.2]; exact mnozica (by norm_num) (by linarith) (by norm_num) (by linarith), ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith
 /-- Isto po Tresci; dovoli manj kot von Mises (15994).
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p3-tresca
-besedilo: »$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}5\,\mathrm{MPa}$, nato $T = 70{,}5 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.« -/
-theorem p3_tresca : |√((150 ^ 2 - (5000 / W 10) ^ 2) / 4) - 70.5| < 0.05 ∧ ∃ Tm, {T | 0 ≤ T ∧ grT 5000 T 10 ≤ dop 300 2} = Icc 0 Tm ∧ |Tm - 13850| < 5 ∧ |Tm / 1000 - 13.9| < 0.05 ∧
-    |70.5 * 196.35 - (13850 : ℝ)| < 10 ∧ Tm < √((150 ^ 2 - (5000 / W 10) ^ 2) / 3) * Wp 10 := by
+besedilo: »$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}54\,\mathrm{MPa}$, nato $T = 70{,}54 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.« -/
+theorem p3_tresca : |√((150 ^ 2 - (5000 / W 10) ^ 2) / 4) - 70.54| < 0.005 ∧ ∃ Tm, {T | 0 ≤ T ∧ grT 5000 T 10 ≤ dop 300 2} = Icc 0 Tm ∧ |Tm - 13850| < 5 ∧ |Tm / 1000 - 13.9| < 0.05 ∧
+    |70.54 * 196.35 - (13850 : ℝ)| < 1 ∧ Tm < √((150 ^ 2 - (5000 / W 10) ^ 2) / 3) * Wp 10 := by
   have ⟨a, b⟩ := s10k
   have ⟨⟨c, d⟩, g, h⟩ := t10
   have ⟨e, f⟩ := wp10
@@ -622,13 +622,14 @@ theorem povzetek_razmerje (a b c t : ℝ) (ht : 0 < t) : mises a b c ≤ tresca 
   refine ⟨mi_le _ _ _, tr_le _ _ _, by rw [abs_lt]; constructor <;> linarith, ?_⟩
   rw [(strig_t ht.le).1, (strig_t ht.le).2]; field_simp
 example := povzetek_razmerje 80 0 (-20) 50 (by norm_num)
-/-- Največje razmerje je natanko tedaj, ko je srednja napetost na sredini med drugima, torej čisti strig plus enakomerno stanje.
+/-- Tresca je med von Misesom in 2/√3-kratnikom von Misesa (15,5 % več); največje razmerje je natanko tedaj, ko je srednja napetost na sredini med drugima, torej čisti strig plus enakomerno stanje.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#izpit-razmerje
 besedilo: »Tresca $\ge$ von Mises, največja razlika $15{,}5\,\%$ pri čistem strigu« -/
-theorem izpit_razmerje (x y z : ℝ) (h : x ≥ y) (k : y ≥ z) : mises x y z ≤ tresca x y z ∧ (tresca x y z = 2 / √3 * mises x y z ↔ ∃ p t, 0 ≤ t ∧ x = p + t ∧ y = p + 0 ∧ z = p + -t) := by
+theorem izpit_razmerje (x y z : ℝ) (h : x ≥ y) (k : y ≥ z) : mises x y z ≤ tresca x y z ∧ tresca x y z ≤ 2 / √3 * mises x y z ∧ |(2 / √3 - 1) * 100 - 15.5| < 0.05 ∧
+    (tresca x y z = 2 / √3 * mises x y z ↔ ∃ p t, 0 ≤ t ∧ x = p + t ∧ y = p + 0 ∧ z = p + -t) := by
   have q := sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   have p3 : 0 < √3 := by positivity
-  refine ⟨mi_le _ _ _, ⟨fun e => ?_, ?_⟩⟩
+  refine ⟨mi_le _ _ _, tr_le _ _ _, (povzetek_razmerje 0 0 0 1 one_pos).2.2.1, ⟨fun e => ?_, ?_⟩⟩
   · have m := (tm ⟨List.Perm.refl _, h, k⟩).2
     rw [e, mul_pow, div_pow, q] at m
     have : x + z - 2 * y = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith)

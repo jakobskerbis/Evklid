@@ -4,7 +4,7 @@ sha256: 562944cabbc31eb458de7b55ef02dffad65f168cbf897901a04c9bd061bad5ef
 Model: lik je omejena merljiva množica S ⊂ ℝ × ℝ s ploščino > 0 (`Lik`), `mom i j S` = ∫ xⁱ yʲ dA (Lebesgueova mera), težišče je (`xT`, `yT`) = statični moment / ploščina.
 Sestavljeni liki so unije delov, ki se prekrivajo kvečjemu v množici mere 0, luknja je razlika množic. Trikotnik je množica med stranicama (`trik`, dokazano enaka konveksni
 ovojnici oglišč), krog `krogS`, polkrog `polk`. Vrtenina `Vrt S` je množica točk ((u, v), z), za katere je (√(u² + v²), z) ∈ S; drugo Pappus-Guldinovo pravilo je dokazano za njeno
-prostornino (3-razsežna mera). Pri prvem pravilu je krivulja parametrizirana (x(t), y(t)), površina vrtenine je integral dolžine vektorskega produkta tangentnih vektorjev. Točkaste
+prostornino (3-razsežna mera). Pri prvem pravilu je krivulja parametrizirana (x(t), y(t)), odsekoma gladka in prehojena enkrat (le tedaj je `dol` njena dolžina); površina vrtenine je integral dolžine vektorskega produkta tangentnih vektorjev. Točkaste
 mase (noga): težišče je točka, glede na katero je vsota momentov 0. Simetrijska os je v izbranem koordinatnem sistemu navpična (x = a) ali vodoravna. Enote so mm (cm, m) in g iz
 nalog. »≈« so meje na zapisana mesta; 188,5 · 50,27 = 9475,9 je le do 1 mm³ enako 9475 (točna vrednost 960π² = 9474,8).
 Ni v Leanu: stabilnost in podporna ploskev, kapsula zdravila, skakalec v višino, bergla in lakirnica, obrazložitve brez trditve, risba, besedila nalog, enakost integrala vektorskega
@@ -1257,11 +1257,27 @@ theorem k_4 : mom 0 1 tp = 600 * 45 ∧ mom 0 1 tp = 27000 ∧ mom 0 1 ts = 400 
 trditev: UNI-UMFS-MEH1/tezisce#k-5
 besedilo: »Deli s skupno ploščino: $y_T = 35000 / 1000 = 35\,\text{mm}$.« -/
 theorem k_5 : yT (tp ∪ ts) = 35000 / 1000 ∧ yT (tp ∪ ts) = 35 := by rw [t_X.2.1]; norm_num
-/-- Smiselnost: težišče unije je med težiščema delov in bliže večjemu delu.
+/-- Splošno: težišče unije je strogo med težiščema delov in je bliže prvemu delu natanko tedaj, ko ima ta večjo ploščino.
+pomozno -/
+theorem k_6_spl {S U : Set (ℝ × ℝ)} (hS : Lik S) (hU : Lik U) (h : MeasureTheory.AEDisjoint MeasureTheory.volume S U) (hy : yT U < yT S) :
+    (yT U < yT (S ∪ U) ∧ yT (S ∪ U) < yT S) ∧ (|yT (S ∪ U) - yT S| < |yT (S ∪ U) - yT U| ↔ mom 0 0 U < mom 0 0 S) := by
+  have a := hS.ploscina
+  have b := hU.ploscina
+  have c := add_pos a b
+  have d := sub_pos.2 hy
+  have e1 : yT S - yT (S ∪ U) = mom 0 0 U * (yT S - yT U) / (mom 0 0 S + mom 0 0 U) := by rw [(unija_T hS hU h).2.2]; field_simp; ring
+  have e2 : yT (S ∪ U) - yT U = mom 0 0 S * (yT S - yT U) / (mom 0 0 S + mom 0 0 U) := by rw [(unija_T hS hU h).2.2]; field_simp; ring
+  have p1 : 0 < yT S - yT (S ∪ U) := by rw [e1]; positivity
+  have p2 : 0 < yT (S ∪ U) - yT U := by rw [e2]; positivity
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  rw [abs_sub_comm, abs_of_pos p1, abs_of_pos p2, e1, e2, div_lt_div_iff_of_pos_right c, mul_lt_mul_iff_left₀ d]
+/-- Smiselnost za T-profil (iz splošnega `k_6_spl`): težišče unije je med težiščema delov in bliže delu z večjo ploščino.
 trditev: UNI-UMFS-MEH1/tezisce#k-6
 besedilo: »Preveri smiselnost: rezultat mora biti med $y_2$ in $y_1$ in bliže večjemu delu. Res, $35$ je bliže $45$ kot $20$.« -/
 theorem k_6 : (yT ts < yT (tp ∪ ts) ∧ yT (tp ∪ ts) < yT tp) ∧ |yT (tp ∪ ts) - yT tp| < |yT (tp ∪ ts) - yT ts| ∧ mom 0 0 ts < mom 0 0 tp := by
-  rw [k_2.1, k_2.2, k_3.1, k_3.2, t_X.2.1]; norm_num [abs_lt]
+  have g : mom 0 0 ts < mom 0 0 tp := by rw [k_2.1, k_2.2]; norm_num
+  have k := k_6_spl t_T.1.1 t_T.2.1.1 t_T.2.2 (by rw [k_3.1, k_3.2]; norm_num)
+  exact ⟨k.1, k.2.2 g, g⟩
 /-- Integralska oblika za ploskev in telo.
 trditev: UNI-UMFS-MEH1/tezisce#integral
 besedilo: »Za zvezno ploskev vsota preide v integral: $x_T = \dfrac{1}{A}\int_A x\,\mathrm{d}A$, $y_T = \dfrac{1}{A}\int_A y\,\mathrm{d}A$; za telo $\mathrm{d}A$ zamenjamo z $\mathrm{d}V$ ali $\rho\,\mathrm{d}V$.« -/

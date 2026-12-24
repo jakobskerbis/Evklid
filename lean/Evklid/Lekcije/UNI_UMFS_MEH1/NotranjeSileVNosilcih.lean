@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH1/notranje-sile-v-nosilcih.md
-sha256: f6da76b7d22f4e5d1b4cfa1c357e5a11f0251b44c9abfce532512750d466312d
+sha256: ee0eedeab418324d62f394aed9d43f230d59ade18e35c26fa8ce291f9f4fa9fa
 Model: nosilec je seznam navpičnih točkovnih sil (lega, sila; navzgor pozitivno, reakcije vključene) in zvezna obremenitev q(s) navzdol. Prerez na legi x pusti levi del [0, x]: `T` je prečna
 sila tik levo ob x, `Td` tik desno, `M` upogibni moment (∑ F_i (x − x_i) − ∫ q(s)(x − s) ds); da ju določa ravnotežje levega dela, je dokazano (`moment-vsota`), prav tako isti rezultat z desne
 strani (`dve-strani`). Ravnotežje celote (`Ravn`: vsota sil in momentov je nič) je naravni zakon; reakcije, poteki, skoki, prelomi in vrhovi so izpeljani iz njega. Osna sila `N` je ravnotežje
@@ -281,13 +281,19 @@ theorem ekstrem (F : List (ℝ × ℝ)) (q : ℝ → ℝ) (hq : Continuous q) (L
   · exact (raste hq k).2 fun y hy => h' y ⟨hy.1, hy.2.trans_le hx.2⟩
 example := ekstrem [(0, 1), (1, -2), (2, 1)] nic continuous_const 2 1 (by norm_num) (fun x hx => by simp [Td, nic, hx.1, not_le.2 hx.2, show ¬ (2 : ℝ) ≤ x by linarith [hx.2]])
   (fun x hx => by simp [Td, nic, hx.1, not_le.2 hx.2, show (0 : ℝ) ≤ x by linarith [hx.1]])
-/-- Pravila za risanje: brez obremenitve je T stalna in M linearen, točkovna sila da skok in prelom, vrh M je pri spremembi predznaka T.
+/-- Pravila za risanje: brez obremenitve je T stalna in M linearen, točkovna sila da skok in prelom, vrh M je tam, kjer T preide iz + v − (prehod iz − v + da minimum).
 trditev: UNI-UMFS-MEH1/notranje-sile-v-nosilcih#posledice
-besedilo: »Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ zamenja predznak.« -/
+besedilo: »Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ preide iz pozitivne v negativno vrednost.« -/
 theorem posledice (F : List (ℝ × ℝ)) (q : ℝ → ℝ) (hq : Continuous q) (L : ℝ) : (∀ a b, (∀ s ∈ Icc a b, q s = 0) → (∀ p ∈ F, p.1 ≤ a ∨ b ≤ p.1) → ∀ x ∈ Ioc a b, T F q x = Td F q a ∧ M F q x = M F q a + Td F q a * (x - a)) ∧
     (∀ x, Td F q x - T F q x = (F.map fun p => if p.1 = x then p.2 else 0).sum ∧ HasDerivWithinAt (M F q) (T F q x) (Iic x) x ∧ HasDerivWithinAt (M F q) (Td F q x) (Ici x) x ∧ ContinuousAt (M F q) x) ∧
-    ∀ c ∈ Icc 0 L, (∀ x ∈ Ico 0 c, 0 ≤ Td F q x) → (∀ x ∈ Ico c L, Td F q x ≤ 0) → IsGreatest (M F q '' Icc 0 L) (M F q c) := by
-  refine ⟨fun a b z h x hx => ?_, fun x => ⟨(prelom F q hq x).2.2.1, (prelom F q hq x).1, (prelom F q hq x).2.1, (prelom F q hq x).2.2.2.1⟩, fun c hc h h' => (ekstrem F q hq L c hc h h').1⟩
+    ∀ c ∈ Icc 0 L, ((∀ x ∈ Ico 0 c, 0 ≤ Td F q x) → (∀ x ∈ Ico c L, Td F q x ≤ 0) → IsGreatest (M F q '' Icc 0 L) (M F q c)) ∧
+      ((∀ x ∈ Ico 0 c, Td F q x ≤ 0) → (∀ x ∈ Ico c L, 0 ≤ Td F q x) → IsLeast (M F q '' Icc 0 L) (M F q c)) := by
+  refine ⟨fun a b z h x hx => ?_, fun x => ⟨(prelom F q hq x).2.2.1, (prelom F q hq x).1, (prelom F q hq x).2.1, (prelom F q hq x).2.2.2.1⟩, fun c hc => ⟨fun h h' => (ekstrem F q hq L c hc h h').1, fun h h' => ⟨⟨c, hc, rfl⟩, ?_⟩⟩⟩
+  on_goal 2 =>
+    rintro _ ⟨x, hx, rfl⟩
+    rcases le_total x c with k | k
+    · exact (raste hq k).2 fun y hy => h y ⟨hx.1.trans hy.1, hy.2⟩
+    · exact (raste hq k).1 fun y hy => h' y ⟨hy.1, hy.2.trans_le hx.2⟩
   have k := kos F q (fun _ _ => hq.intervalIntegrable _ _) a (x - a) (by linarith [hx.1]) fun p hp => (h p hp).imp id fun e => by linarith [hx.2]
   have i1 : (∫ s in a..x, q s) = 0 := by
     rw [intervalIntegral.integral_congr (g := fun _ => 0) fun s hs => ?_, intervalIntegral.integral_zero]

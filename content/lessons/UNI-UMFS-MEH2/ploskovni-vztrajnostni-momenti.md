@@ -255,8 +255,8 @@ Kvadratni prerez s stranico $a = 6\,\mathrm{cm}$ enkrat upogibamo okrog težiš�
 2. Potem je $I_s = 108\,\mathrm{cm^4}$ in $R = \sqrt{0^2 + 0^2} = 0$. Sledi $I_1 = I_2 = 108\,\mathrm{cm^4}$.
 3. Formula za zasuk da $I_{y'} = I_s + 0 \cdot \cos 2\varphi - 0 \cdot \sin 2\varphi = 108\,\mathrm{cm^4}$ pri vsakem kotu $\varphi$. Vsaka težiščna os kvadrata je torej glavna os in vztrajnostni moment okrog diagonale je enak kot okrog osi, vzporedne stranici.
 4. Odpornostni moment je odvisen še od $e_{\max}$. Os vzporedno stranici: $e_{\max} = 3\,\mathrm{cm}$, $W = \dfrac{108}{3} = 36\,\mathrm{cm^3}$.
-5. Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} \approx 25{,}45\,\mathrm{cm^3}$.
-6. Razmerje: $\dfrac{36}{25{,}45} \approx 1{,}41$, to je $\sqrt{2}$.
+5. Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{6/\sqrt{2}} = 18\sqrt{2} \approx 25{,}46\,\mathrm{cm^3}$.
+6. Razmerje: $\dfrac{36}{25{,}46} \approx 1{,}41$, to je $\sqrt{2}$.
 7. Odgovor: vztrajnostna momenta sta enaka ($108\,\mathrm{cm^4}$), ker ima kvadrat $I_y = I_z$ in $I_{yz} = 0$. Nosilnost pa ni enaka: v legi s stranico vzporedno osi je $W = 36\,\mathrm{cm^3}$, na oglu le $25{,}5\,\mathrm{cm^3}$, zato kvadrat na oglu prenese $\sqrt{2}$-krat manjši moment.
 
 ## Drugače: Na sliki

@@ -1307,13 +1307,14 @@ example : ∃ U₁ U₂ U₃ I₁ I₂ I₃ : ℂ, Pm U₁ I₁ + Pm U₂ I₂ +
   have t := zv_je z U₁
   rw [← o.sis.dva, ← o.sis.tri] at t
   exact ⟨_, _, _, _, _, _, (kviz_moc o t (by rw [(zv (om o).2.2.1 o.sis t).2.2.2.1, n]; have := (om o).2.1.1; field_simp) c).1⟩
-/-- Trije upori po 23 Ω v zvezdi na 230 V; 17,4 A (400/23) in 5,8 A nista prava tokova.
+/-- Trije upori po 23 Ω v zvezdi na 230 V; 17,4 A (400/23) in 5,8 A (10/√3) nista prava tokova.
 trditev: UNI-UMFE-ET2/trifazni-sistemi#kviz-uporniki
 besedilo: »$I_{\mathrm{f}} = 230\,\mathrm{V} / 23\,\Omega = 10\,\mathrm{A} = I_{\mathrm{v}}$.« -/
-theorem kviz_uporniki {U₁ U₂ U₃ I₁ I₂ I₃ : ℂ} (hU : ‖U₁‖ = 230) (s : Sis U₁ U₂ U₃) (h : Zvezda (23 : ℝ) U₁ U₂ U₃ I₁ I₂ I₃) : ‖I₁‖ = 230 / 23 ∧ ‖I₁‖ = 10 ∧ ‖I₂‖ = 10 ∧ ‖I₃‖ = 10 ∧ ‖I₁‖ ≠ 400 / 23 := by
+theorem kviz_uporniki {U₁ U₂ U₃ I₁ I₂ I₃ : ℂ} (hU : ‖U₁‖ = 230) (s : Sis U₁ U₂ U₃) (h : Zvezda (23 : ℝ) U₁ U₂ U₃ I₁ I₂ I₃) : ‖I₁‖ = 230 / 23 ∧ ‖I₁‖ = 10 ∧ ‖I₂‖ = 10 ∧ ‖I₃‖ = 10 ∧ ‖I₁‖ ≠ 400 / 23 ∧ ‖I₁‖ ≠ 10 / √3 := by
   have k := zv (norm_pos_iff.1 (by rw [hU]; norm_num)) s h
   have i : ‖I₁‖ = 10 := by rw [k.2.2.2.1, hU, (arg_R (by norm_num)).2.1]; norm_num
-  exact ⟨by rw [i]; norm_num, i, k.2.2.2.2.1.trans i, k.2.2.2.2.2.1.trans i, by rw [i]; norm_num⟩
+  exact ⟨by rw [i]; norm_num, i, k.2.2.2.2.1.trans i, k.2.2.2.2.2.1.trans i, by rw [i]; norm_num, by
+    rw [i]; intro e; rw [eq_div_iff (by positivity)] at e; nlinarith [q3]⟩
 example := kviz_uporniki (U₁ := 230) (by simp) (sis_je _) (zv_je (arg_R (by norm_num)).2.2 _)
 
 end Evklid.Lekcije.UNI_UMFE_ET2.TrifazniSistemi

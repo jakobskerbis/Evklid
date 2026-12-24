@@ -1,9 +1,9 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti.md
-sha256: 72e1721a0c7c486c221421e2b25ebe9b52b0a26483bc98a7abeb3c5a58a9606b
+sha256: dd8ee4b881167e5bb67070cd98dfafa63e2110ca2745306b3716f166072546ae
 Model: prerez je omejena merljiva množica v ravnini (y, z) ⊂ ℝ × ℝ s ploščino > 0 (`Lik`), vse količine so integrali po njej (Lebesgueova mera):
 `Iy S c` = ∫ (z − c)² dA glede na os z = c, `Iz S c` = ∫ (y − c)² dA glede na os y = c, `Iyz`, `Sy`, težišče (`yT`, `zT`). Osi, zasukani za φ od y proti z okrog
-točke O, dajo `Iz1` = ∫ z′² dA in `D1` = ∫ y′z′ dA. Sestavljeni prerezi so unije pravokotnikov, ki se stikajo na robu. Skrajna razdalja `Skrajna` je največja
+točke O, dajo `Iz1` = ∫ z′² dA in `D1` = ∫ y′z′ dA. Simetrijska os je navpična (`SimN`) ali poljubno zasukana (`SimO`). Sestavljeni prerezi so unije pravokotnikov, ki se stikajo na robu. Skrajna razdalja `Skrajna` je največja
 vrednost razdalje na prerezu, `Wo` = I/e, napetost v vlaknu je M·z/I (iz lekcije o upogibu, predpostavka). Dolžine so v enoti primera (mm ali cm), moment v N mm,
 napetost v MPa. Zapisi z »=« pri zaokroženih vrednostih so dokazani kot »≈« z mejo na zapisana mesta; W₁ = 44,66 je količnik zaokroženih 282,63 / 6,328.
 Ni v Leanu: enote (mm⁴, cm⁴), gole definicije (S_y, I_y, I_yz, I_s, R, W), risba trakov, zapognjena pločevina, rebra, valovita lepenka, zakaj material daleč od osi
@@ -215,6 +215,79 @@ theorem unija_lik {S U : Set (ℝ × ℝ)} (hS : Lik S) (hU : Lik U) (h : Measur
       rw [← MeasureTheory.integral_sub (zv_int hS.omejen (by fun_prop)) (zv_int hS.omejen (by fun_prop))]
       congr 1; funext p; ring
     rw [yT, div_eq_iff hS.ploscina.ne']; linarith
+/-- Zrcaljenje čez os y′, ki gre skozi (a, c) in je od osi y zasukana za φ. -/
+noncomputable def zrc (a c φ : ℝ) (p : ℝ × ℝ) : ℝ × ℝ := (a + (p.1 - a) * cos (2 * φ) + (p.2 - c) * sin (2 * φ), c + (p.1 - a) * sin (2 * φ) - (p.2 - c) * cos (2 * φ))
+/-- Prerez, zrcalno simetričen glede na os skozi (a, c) pod kotom φ (φ = 0 vodoravna, φ = π/2 navpična). -/
+def SimO (S : Set (ℝ × ℝ)) (a c φ : ℝ) : Prop := ∀ y z, zrc a c φ (y, z) ∈ S ↔ (y, z) ∈ S
+/-- pomozno -/ theorem zrc_zrc (a c φ : ℝ) : Function.Involutive (zrc a c φ) := fun p => by
+  have k := sin_sq_add_cos_sq (2 * φ)
+  exact Prod.ext (by simp only [zrc]; linear_combination (p.1 - a) * k) (by simp only [zrc]; linear_combination (p.2 - c) * k)
+/-- pomozno – zrcaljenje ohranja ploščino -/
+theorem zrc_mera (a c φ : ℝ) : MeasureTheory.MeasurePreserving (zrc a c φ) MeasureTheory.volume MeasureTheory.volume := by
+  let A : (ℝ × ℝ) →ₗ[ℝ] ℝ × ℝ := Matrix.toLin (Module.Basis.finTwoProd ℝ) (Module.Basis.finTwoProd ℝ) !![cos (2 * φ), sin (2 * φ); sin (2 * φ), -cos (2 * φ)]
+  have d : LinearMap.det A = -1 := by
+    rw [LinearMap.det_toLin, Matrix.det_fin_two_of]; linear_combination -sin_sq_add_cos_sq (2 * φ)
+  have hA : MeasureTheory.MeasurePreserving A MeasureTheory.volume MeasureTheory.volume := by
+    refine ⟨(LinearMap.continuous_of_finiteDimensional A).measurable, ?_⟩
+    rw [MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar _ (by rw [d]; norm_num), d]; norm_num
+  have e : zrc a c φ = fun p => A p + (zrc a c φ 0) := by
+    funext p
+    rw [show A p = _ from Matrix.toLin_finTwoProd_apply _ _ _ _ p]
+    refine Prod.ext ?_ ?_ <;> simp only [zrc, Prod.fst_add, Prod.snd_add, Prod.fst_zero, Prod.snd_zero] <;> ring
+  rw [e]
+  exact (MeasureTheory.measurePreserving_add_right MeasureTheory.volume _).comp hA
+/-- pomozno -/ theorem simO {S : Set (ℝ × ℝ)} {a c φ : ℝ} (h : SimO S a c φ) (f : ℝ × ℝ → ℝ) : ∫ p in S, f (zrc a c φ p) = ∫ p in S, f p := by
+  have := (zrc_mera a c φ).setIntegral_preimage_emb (MeasurableEquiv.ofInvolutive _ (zrc_zrc a c φ) (zrc_mera a c φ).measurable).measurableEmbedding f S
+  rwa [show zrc a c φ ⁻¹' S = S from Set.ext fun p => h p.1 p.2] at this
+/-- pomozno – koordinati y′, z′ zrcalne točke: y′ ostane, z′ spremeni predznak -/
+theorem zrc_os (a c φ : ℝ) (p : ℝ × ℝ) : ((zrc a c φ p).1 - a) * cos φ + ((zrc a c φ p).2 - c) * sin φ = (p.1 - a) * cos φ + (p.2 - c) * sin φ ∧
+    -((zrc a c φ p).1 - a) * sin φ + ((zrc a c φ p).2 - c) * cos φ = -(-(p.1 - a) * sin φ + (p.2 - c) * cos φ) := by
+  have k := sin_sq_add_cos_sq φ
+  simp only [zrc]; rw [cos_two_mul, sin_two_mul]
+  exact ⟨by linear_combination 2 * (p.1 - a) * cos φ * k, by linear_combination -2 * (p.2 - c) * cos φ * k⟩
+/-- pomozno – vsaka simetrijska os (tudi poševna) je glavna os skozi vsako svojo točko in gre skozi težišče -/
+theorem os_nic {S : Set (ℝ × ℝ)} {a c φ : ℝ} (h : SimO S a c φ) : D1 S a c φ = 0 ∧ (Lik S → -(yT S - a) * sin φ + (zT S - c) * cos φ = 0 ∧ D1 S (yT S) (zT S) φ = 0) := by
+  have n : ∀ {a c : ℝ}, SimO S a c φ → D1 S a c φ = 0 := fun {a c} h => by
+    have := simO h fun p => ((p.1 - a) * cos φ + (p.2 - c) * sin φ) * (-(p.1 - a) * sin φ + (p.2 - c) * cos φ)
+    simp only [(zrc_os a c φ _).1, (zrc_os a c φ _).2, mul_neg] at this
+    rw [MeasureTheory.integral_neg] at this
+    rw [D1]; linarith
+  refine ⟨n h, fun hS => ?_⟩
+  have t : -(yT S - a) * sin φ + (zT S - c) * cos φ = 0 := by
+    have := simO h fun p => -(p.1 - a) * sin φ + (p.2 - c) * cos φ
+    simp only [(zrc_os a c φ _).2] at this
+    rw [MeasureTheory.integral_neg] at this
+    have e : ∫ p in S, (-(p.1 - a) * sin φ + (p.2 - c) * cos φ) = -sin φ * mom 1 0 S + cos φ * mom 0 1 S + (a * sin φ - c * cos φ) * mom 0 0 S := by
+      simp only [mom, ← MeasureTheory.integral_const_mul]
+      rw [← MeasureTheory.integral_add (zv_int hS.omejen (by fun_prop)) (zv_int hS.omejen (by fun_prop)),
+        ← MeasureTheory.integral_add (zv_int hS.omejen (by fun_prop)) (zv_int hS.omejen (by fun_prop))]
+      congr 1; funext p; ring
+    have m := hS.ploscina.ne'
+    rw [yT, zT]; field_simp; linarith
+  refine ⟨t, n fun y z => ?_⟩
+  rw [← h y z, show zrc (yT S) (zT S) φ (y, z) = zrc a c φ (y, z) from ?_]
+  have k := sin_sq_add_cos_sq φ
+  refine Prod.ext ?_ ?_ <;> simp only [zrc] <;> rw [cos_two_mul, sin_two_mul]
+  · linear_combination -2 * sin φ * t - 2 * (yT S - a) * k
+  · linear_combination 2 * cos φ * t
+/-- pomozno -/ theorem kv : Lik (Pr 6 6) ∧ Iy (Pr 6 6) 0 = 108 ∧ Iz (Pr 6 6) 0 = 108 ∧ Iyz (Pr 6 6) 0 0 = 0 := by
+  have := pr_I (b := 6) (h := 6) (by norm_num) (by norm_num)
+  refine ⟨pr_lik (by norm_num) (by norm_num), ?_, ?_, this.2.2.2.2.2⟩
+  · rw [this.2.2.2.1]; norm_num
+  · rw [this.2.2.2.2.1]; norm_num
+/-- pomozno -/ theorem kv_os : SimO (Pr 6 6) 0 0 (π / 4) := fun y z => by
+  simp only [zrc, show 2 * (π / 4) = π / 2 by ring, cos_pi_div_two, sin_pi_div_two, Pr, prav, Set.mem_prod, Set.mem_Icc]; ring_nf
+  exact and_comm
+/-- pomozno – največja napetost |M z′ / I′| pri upogibu okrog zasukane osi -/
+theorem najv_os {S : Set (ℝ × ℝ)} {f : ℝ × ℝ → ℝ} {e m I : ℝ} (hI : 0 < I) (hm : 0 ≤ m) (he : Skrajna S f e) : IsGreatest ((fun p => |m * f p / I|) '' S) (m / (I / e)) := by
+  have r : ∀ p, |m * f p / I| = m * |f p| / I := fun p => by rw [abs_div, abs_mul, abs_of_nonneg hm, abs_of_pos hI]
+  obtain ⟨⟨p, hp, hq⟩, h2⟩ := he
+  rw [div_div_eq_mul_div]
+  refine ⟨⟨p, hp, ?_⟩, ?_⟩
+  · simp only [] at hq ⊢; rw [r, hq]
+  · rintro _ ⟨q, hq, rfl⟩
+    have := h2 ⟨q, hq, rfl⟩
+    simp only [] at this ⊢; rw [r]; gcongr
 /-- pomozno -/ theorem krog (A B p q : ℝ) (h : p ^ 2 + q ^ 2 = 1) : |A * p - B * q| ≤ √(A ^ 2 + B ^ 2) := by
   refine Real.abs_le_sqrt ?_
   have : (A * p - B * q) ^ 2 + (A * q + B * p) ^ 2 = A ^ 2 + B ^ 2 := by linear_combination (A ^ 2 + B ^ 2) * h
@@ -383,13 +456,14 @@ theorem pasnica {b h a : ℝ} (hb : 0 < b) (hh : 0 < h) (ha : h ≤ a) (k : ℝ)
   have h2 : 1 ≤ (a / h) ^ 2 := one_le_pow₀ h1
   nlinarith
 example := pasnica (b := 80) (h := 10) (a := 100) (by norm_num) (by norm_num) (by norm_num) 2
-/-- Simetrijska os y = a: deviacijski moment je 0; Steinerjev izrek za deviacijski moment s predznačenima odmikoma težišča.
+/-- Simetrijska os (navpična ali vodoravna) da deviacijski moment 0, enako poševna simetrijska os kot os y′ zasukanega sistema; Steinerjev izrek za deviacijski moment s predznačenima odmikoma težišča.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#deviacijski
 besedilo: »Če je ena od osi simetrijska os prereza, je $I_{yz} = 0$, saj se delčka na obeh straneh simetrale izničita. Tudi zanj velja Steinerjev izrek, $I_{yz} = I_{y_T z_T} + y_a z_a A$« -/
 theorem deviacijski {S : Set (ℝ × ℝ)} (h : Lik S) (a c : ℝ) :
-    (SimN S a → Iyz S a c = 0) ∧ Iyz S a c = Iyz S (yT S) (zT S) + (yT S - a) * (zT S - c) * mom 0 0 S :=
-  ⟨fun hs => (sim_nic hs h c).1, steinerYZ h a c⟩
-example := (deviacijski (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) 0 1).1 (pr_sim 30 3)
+    (SimN S a ∨ SimO S a c 0 → Iyz S a c = 0) ∧ (∀ φ, SimO S a c φ → D1 S a c φ = 0) ∧ Iyz S a c = Iyz S (yT S) (zT S) + (yT S - a) * (zT S - c) * mom 0 0 S :=
+  ⟨fun hs => hs.elim (fun hs => (sim_nic hs h c).1) fun hs => by simpa [D1, Iyz] using (os_nic hs).1, fun _ hs => (os_nic hs).1, steinerYZ h a c⟩
+example := (deviacijski (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) 0 1).1 (Or.inl (pr_sim 30 3))
+example := (deviacijski kv.1 0 0).2.1 _ kv_os
 /-- Pri zasuku osi za poljuben kot je vsota momentov enaka polarnemu momentu ∫ (y² + z²) dA; pri nekem kotu je deviacijski moment 0.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#vsota-stalna
 besedilo: »vsota $I_y + I_z$ pa ostane enaka (to je polarni moment $I_p$ iz torzije). Pri nekem kotu $\varphi_0$ postane $I_{yz} = 0$« -/
@@ -767,16 +841,20 @@ besedilo: »Potrebni odpornostni moment: $W = \dfrac{2000}{100} = 20\,\mathrm{mm
 theorem p4_1 {h s : ℝ} (hh : 0 < h) (h1 : Najv (Pr 20 h) 0 2000 s) : (s ≤ 100 ↔ 2000 / 100 ≤ Wo (Pr 20 h) 0 (h / 2)) ∧ (2000 / 100 : ℝ) = 20 :=
   ⟨(p4_formula (by norm_num) hh (by norm_num) (by norm_num) h1).1, by norm_num⟩
 example := p4_1 (h := 6) (by norm_num) ((pr_najv (by norm_num) (by norm_num) (by norm_num)).2 rfl)
-/-- Najmanjša višina je √6 ≈ 2,45 mm, izbrana 2,5 mm ustreza.
+/-- Najmanjša višina, pri kateri napetost ne preseže 100 MPa, je √6 ≈ 2,45 mm; izbrana 2,5 mm ustreza.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p4-2
 besedilo: »$h^2 = \dfrac{6 \cdot 20}{20} = 6\,\mathrm{mm^2}$, $h \approx 2{,}45\,\mathrm{mm}$. Izberemo $h = 2{,}5\,\mathrm{mm}$. Preizkus: $W = \dfrac{20 \cdot 2{,}5^2}{6} \approx 20{,}8\,\mathrm{mm^3}$, napetost $\approx 96\,\mathrm{MPa}$, kar je pod dopustno.« -/
 theorem p4_2 : (∀ h : ℝ, 0 < h → (20 * h ^ 2 / 6 = 20 ↔ h = √6)) ∧ (6 * 20 / 20 : ℝ) = 6 ∧ |√6 - 2.45| < 0.005 ∧
-    |Wo (Pr 20 2.5) 0 (2.5 / 2) - 20.8| < 0.05 ∧ (∀ s, Najv (Pr 20 2.5) 0 2000 s → |s - 96| < 0.5 ∧ s < 100) := by
-  refine ⟨fun h hh => ?_, by norm_num, kor _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_, fun s hs => ?_⟩
+    |Wo (Pr 20 2.5) 0 (2.5 / 2) - 20.8| < 0.05 ∧ (∀ s, Najv (Pr 20 2.5) 0 2000 s → |s - 96| < 0.5 ∧ s < 100) ∧
+    ∀ h s : ℝ, 0 < h → Najv (Pr 20 h) 0 2000 s → (s ≤ 100 ↔ √6 ≤ h) := by
+  refine ⟨fun h hh => ?_, by norm_num, kor _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num), ?_, fun s hs => ?_, fun h s hh hs => ?_⟩
   · rw [eq_comm (b := √6), Real.sqrt_eq_iff_mul_self_eq (by norm_num) hh.le]; constructor <;> intro k <;> nlinarith
   · rw [pr_W (by norm_num) (by norm_num)]; norm_num [abs_lt]
   · rw [pr_najv (by norm_num) (by norm_num) (by norm_num)] at hs; rw [hs]; norm_num [abs_lt]
-example := p4_2.2.2.2.2 _ ((pr_najv (by norm_num) (by norm_num) (by norm_num)).2 rfl)
+  · rw [pr_najv (by norm_num) hh (by norm_num)] at hs
+    rw [hs, div_le_iff₀ (by positivity), Real.sqrt_le_left hh.le]; constructor <;> intro k <;> linarith
+example := p4_2.2.2.2.2.1 _ ((pr_najv (by norm_num) (by norm_num) (by norm_num)).2 rfl)
+example := p4_2.2.2.2.2.2 3 _ (by norm_num) ((pr_najv (by norm_num) (by norm_num) (by norm_num)).2 rfl)
 
 /-! ## Pogoste napake -/
 /-- Sama vsota lastnih momentov T-prereza je napačna.
@@ -826,12 +904,13 @@ besedilo: »Steinerjev izrek: $I_y = I_{y_T} + a^2 A$. Težiščna os da najmanj
 theorem pov_2 {S : Set (ℝ × ℝ)} (h : Lik S) (a : ℝ) : Iy S (zT S - a) = Iy S (zT S) + a ^ 2 * mom 0 0 S ∧ ∀ c, Iy S (zT S) ≤ Iy S c :=
   ⟨(premik_osi h a).2, fun c => (tabela_tezisce h).2.2 ⟨c, rfl⟩⟩
 example := pov_2 (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) 1
-/-- Povzetek: deviacijski moment.
+/-- Povzetek: deviacijski moment je lahko negativen, pri simetrijski osi (navpični ali pod poljubnim kotom φ) je 0.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#pov-3
 besedilo: »Deviacijski moment $I_{yz} = \int_A y z\,\mathrm{d}A$ je lahko negativen; pri simetrijski osi je $0$.« -/
-theorem pov_3 : (∃ S, Lik S ∧ ∫ p in S, (p.1 - yT S) * (p.2 - zT S) < 0) ∧ ∀ S a c, Lik S → SimN S a → ∫ p in S, (p.1 - a) * (p.2 - c) = 0 :=
-  ⟨⟨Lp, l_lik, by have := p3_5.2.1; rw [Iyz] at this; linarith⟩, fun _ _ c h hs => (sim_nic hs h c).1⟩
-example := pov_3.2 (Pr 30 3) 0 0 (pr_lik (by norm_num) (by norm_num)) (pr_sim 30 3)
+theorem pov_3 : (∃ S, Lik S ∧ ∫ p in S, (p.1 - yT S) * (p.2 - zT S) < 0) ∧ ∀ S a c, Lik S → (SimN S a → ∫ p in S, (p.1 - a) * (p.2 - c) = 0) ∧ ∀ φ, SimO S a c φ → D1 S a c φ = 0 :=
+  ⟨⟨Lp, l_lik, by have := p3_5.2.1; rw [Iyz] at this; linarith⟩, fun _ _ c h => ⟨fun hs => (sim_nic hs h c).1, fun _ hs => (os_nic hs).1⟩⟩
+example := (pov_3.2 (Pr 30 3) 0 0 (pr_lik (by norm_num) (by norm_num))).1 (pr_sim 30 3)
+example := (pov_3.2 (Pr 6 6) 0 0 kv.1).2 _ kv_os
 /-- Povzetek: v glavnih oseh (D = 0) je moment natanko I_s + R ali I_s − R; kot iz tangensa.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#pov-4
 besedilo: »Glavni osi: $I_{yz} = 0$; $I_{1,2} = I_s \pm R$, kot iz $\tan 2\varphi_0 = \dfrac{2 I_{yz}}{I_z - I_y}$, s preizkusom, katera os nosi $I_1$.« -/
@@ -883,15 +962,16 @@ theorem izp_2 {S : Set (ℝ × ℝ)} (h : Lik S) (φ : ℝ) (hI : Iz S (yT S) - 
   have g := glavna h.omejen (yT S) (zT S)
   exact ⟨tan_pogoj h.omejen _ _ φ hI, g.1, g.2, fun k => k.unique g.1, fun k => k ▸ g.1⟩
 example := izp_2 l_lik fL (by rw [l_t.1, l_t.2.1, l_I.1, l_I.2.1]; norm_num)
-/-- Stalna vsota (ker je y′² + z′² = y² + z²) in simetrijska os kot glavna os.
+/-- Stalna vsota (ker je y′² + z′² = y² + z²) in simetrijska os pod poljubnim kotom kot glavna os.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#izp-3
 besedilo: »zakaj je $I_y + I_z$ pri zasuku osi stalna in zakaj je simetrijska os vedno glavna os;« -/
 theorem izp_3 {S : Set (ℝ × ℝ)} (h : Lik S) (a c : ℝ) :
     (∀ φ y z : ℝ, (y * cos φ + z * sin φ) ^ 2 + (-y * sin φ + z * cos φ) ^ 2 = y ^ 2 + z ^ 2) ∧
-    (∀ φ, Iz1 S a c φ + Iz1 S a c (φ + π / 2) = Iy S c + Iz S a) ∧ (SimN S a → D1 S a c 0 = 0) := by
-  refine ⟨fun φ y z => by linear_combination (y ^ 2 + z ^ 2) * sin_sq_add_cos_sq φ, (vsota_stalna h a c).1, fun hs => ?_⟩
+    (∀ φ, Iz1 S a c φ + Iz1 S a c (φ + π / 2) = Iy S c + Iz S a) ∧ (SimN S a → D1 S a c 0 = 0) ∧ ∀ φ, SimO S a c φ → D1 S a c φ = 0 := by
+  refine ⟨fun φ y z => by linear_combination (y ^ 2 + z ^ 2) * sin_sq_add_cos_sq φ, (vsota_stalna h a c).1, fun hs => ?_, fun _ hs => (os_nic hs).1⟩
   rw [(zasuk2 h.omejen a c 0).2, (sim_nic hs h c).1]; simp
-example := (izp_3 (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) 0 0).2.2 (pr_sim 30 3)
+example := (izp_3 (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) 0 0).2.2.1 (pr_sim 30 3)
+example := (izp_3 kv.1 0 0).2.2.2 _ kv_os
 /-- Napetost M/W; merodajen je W z največjo razdaljo.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#izp-4
 besedilo: »definicijo odpornostnega momenta $W = \dfrac{I}{e_{\max}}$, zvezo $\sigma_{\max} = \dfrac{M}{W}$ in kateri $W$ je merodajen pri nesimetričnem prerezu.« -/
@@ -1107,12 +1187,14 @@ theorem z_12 : |(282.63 / 6.328 : ℝ) - 44.66| < 0.005 ∧ (44.66 * 1000 : ℝ)
 /-- pomozno -/ theorem z_meje : 44.665 < Iz1 Zp (yT Zp) (zT Zp) fZ / (4.5 * sin fZ + 5 * cos fZ) ∧ Iz1 Zp (yT Zp) (zT Zp) fZ / (4.5 * sin fZ + 5 * cos fZ) < 44.675 := by
   have := abs_lt.1 z_12.2.2
   constructor <;> linarith
-/-- Dopustni moment: napetost M/W₁ ne preseže 120 MPa natanko do M = 120 W₁.
+/-- Dopustni moment: največja napetost |M z′/I₁| na prerezu je M/W₁ in ne preseže 120 MPa natanko do M = 120 W₁.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-13
 besedilo: »$M_{\mathrm{dop}} = \sigma_{\mathrm{dop}} W_1 = 120 \cdot 44660 \approx 5{,}36 \cdot 10^6\,\mathrm{N\,mm}$.« -/
-theorem z_13 : (∀ W m : ℝ, 0 < W → (m / W ≤ 120 ↔ m ≤ 120 * W)) ∧ |(120 * 44660 : ℝ) - 5.36 * 10 ^ 6| < 0.005 * 10 ^ 6 :=
-  ⟨fun W m hW => div_le_iff₀ hW, by norm_num [abs_lt]⟩
+theorem z_13 : (∀ W m : ℝ, 0 < W → (m / W ≤ 120 ↔ m ≤ 120 * W)) ∧ |(120 * 44660 : ℝ) - 5.36 * 10 ^ 6| < 0.005 * 10 ^ 6 ∧
+    ∀ m : ℝ, 0 ≤ m → IsGreatest ((fun p : ℝ × ℝ => |m * (-p.1 * sin fZ + p.2 * cos fZ) / Iz1 Zp 0 0 fZ|) '' Zp) (m / (Iz1 Zp 0 0 fZ / (4.5 * sin fZ + 5 * cos fZ))) :=
+  ⟨fun W m hW => div_le_iff₀ hW, by norm_num [abs_lt], fun m hm => najv_os (by have := abs_lt.1 z_10.2.2.1; rw [z_I.1, z_I.2.1] at this; linarith) hm z_11.1⟩
 example := z_13.1 44660 1000 (by norm_num)
+example := z_13.2.2 1000 (by norm_num)
 /-- Odgovor za Z-profil (M_dop v kN m: 120 N/mm² · W₁ · 1000 mm³/cm³ / 10⁶).
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-odgovor
 besedilo: »Odgovor: $I_y = 246\,\mathrm{cm^4}$, $I_z = 61{,}5\,\mathrm{cm^4}$, $I_{yz} = -90\,\mathrm{cm^4}$; $I_1 \approx 282{,}6\,\mathrm{cm^4}$ okrog osi pod $22{,}15^\circ$, $I_2 \approx 24{,}9\,\mathrm{cm^4}$; $W_1 \approx 44{,}7\,\mathrm{cm^3}$ in $M_{\mathrm{dop}} \approx 5{,}36\,\mathrm{kN\,m}$. Kontrola: $I_1 + I_2 = I_y + I_z = 307{,}5\,\mathrm{cm^4}$.« -/
@@ -1189,11 +1271,6 @@ theorem n2_9 : Iy P6 2 = Iy P6 0 - 6 ^ 2 * 72 + 4 ^ 2 * 72 ∧
 example := n2_9.2 P6 2 6 p6.1 (by norm_num)
 
 /-! ## Naloga 3: kvadrat -/
-/-- pomozno -/ theorem kv : Lik (Pr 6 6) ∧ Iy (Pr 6 6) 0 = 108 ∧ Iz (Pr 6 6) 0 = 108 ∧ Iyz (Pr 6 6) 0 0 = 0 := by
-  have := pr_I (b := 6) (h := 6) (by norm_num) (by norm_num)
-  refine ⟨pr_lik (by norm_num) (by norm_num), ?_, ?_, this.2.2.2.2.2⟩
-  · rw [this.2.2.2.1]; norm_num
-  · rw [this.2.2.2.2.1]; norm_num
 /-- Kvadrat s stranico 6.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-1
 besedilo: »Glede na osi, vzporedni stranicama: $I_y = I_z = \dfrac{6 \cdot 6^3}{12} = 108\,\mathrm{cm^4}$. Obe osi sta simetrijski, zato je $I_{yz} = 0$.« -/
@@ -1229,35 +1306,37 @@ theorem n3_4 : Skrajna (Pr 6 6) (fun p => p.2 - 0) 3 ∧ Wo (Pr 6 6) 0 3 = 108 /
   rw [div_eq_iff (by linarith)]; linarith
 /-- Diagonala: najbolj oddaljeno je oglišče.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-5
-besedilo: »Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} \approx 25{,}45\,\mathrm{cm^3}$.« -/
+besedilo: »Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{6/\sqrt{2}} = 18\sqrt{2} \approx 25{,}46\,\mathrm{cm^3}$.« -/
 theorem n3_5 : Skrajna (Pr 6 6) (fun p => -(p.1 - 0) * sin (π / 4) + (p.2 - 0) * cos (π / 4)) (6 / √2) ∧ ((-3, 3) : ℝ × ℝ) ∈ Pr 6 6 ∧
-    |6 / √2 - 4.243| < 0.0005 ∧ |Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2) - 25.45| < 0.01 ∧ |(108 / 4.243 : ℝ) - 25.45| < 0.005 := by
+    |6 / √2 - 4.243| < 0.0005 ∧ Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2) = 18 * √2 ∧ |18 * √2 - 25.46| < 0.005 := by
   have s := s2
   have m : ((-3, 3) : ℝ × ℝ) ∈ Pr 6 6 := ⟨⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩⟩
-  refine ⟨⟨⟨_, m, ?_⟩, ?_⟩, m, ?_, ?_, by norm_num [abs_lt]⟩
+  refine ⟨⟨⟨_, m, ?_⟩, ?_⟩, m, ?_, ?_, by rw [abs_lt]; constructor <;> linarith⟩
   · rw [s2d, sin_pi_div_four, cos_pi_div_four]; simp only [sub_zero]; rw [abs_of_pos (by linarith)]; ring
   · rintro _ ⟨p, hp, rfl⟩
     obtain ⟨⟨_, _⟩, _, _⟩ := hp
     rw [s2d, sin_pi_div_four, cos_pi_div_four]
     refine abs_le.2 ⟨?_, ?_⟩ <;> nlinarith
   · rw [s2d, abs_lt]; constructor <;> linarith
-  · rw [(n3_3.1 _).1, s2d, abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ (by linarith), div_lt_iff₀ (by linarith)]
-    constructor <;> linarith
+  · rw [(n3_3.1 _).1, s2d, div_eq_iff (by linarith)]
+    linear_combination -54 * Real.mul_self_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
 /-- Razmerje odpornostnih momentov je natanko √2.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-6
-besedilo: »Razmerje: $\dfrac{36}{25{,}45} \approx 1{,}41$, to je $\sqrt{2}$.« -/
-theorem n3_6 : Wo (Pr 6 6) 0 3 / (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2)) = √2 ∧ |√2 - 1.41| < 0.005 ∧ |(36 / 25.45 : ℝ) - 1.41| < 0.005 := by
+besedilo: »Razmerje: $\dfrac{36}{25{,}46} \approx 1{,}41$, to je $\sqrt{2}$.« -/
+theorem n3_6 : Wo (Pr 6 6) 0 3 / (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2)) = √2 ∧ |√2 - 1.41| < 0.005 ∧ |(36 / 25.46 : ℝ) - 1.41| < 0.005 := by
   have s := s2
   refine ⟨?_, by rw [abs_lt]; constructor <;> linarith, by norm_num [abs_lt]⟩
   rw [n3_4.2.2, (n3_3.1 _).1, s2d]; field_simp; norm_num
-/-- Odgovor: enaka momenta, različni nosilnosti (dopustni moment je σ_dop·W).
+/-- Odgovor: enaka momenta, različni nosilnosti: na oglu je največja napetost |m z′/I| = m/W, dopustni moment je σ_dop·W.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-7
 besedilo: »Odgovor: vztrajnostna momenta sta enaka ($108\,\mathrm{cm^4}$), ker ima kvadrat $I_y = I_z$ in $I_{yz} = 0$. Nosilnost pa ni enaka: v legi s stranico vzporedno osi je $W = 36\,\mathrm{cm^3}$, na oglu le $25{,}5\,\mathrm{cm^3}$, zato kvadrat na oglu prenese $\sqrt{2}$-krat manjši moment.« -/
 theorem n3_7 : Iy (Pr 6 6) 0 = 108 ∧ Iz1 (Pr 6 6) 0 0 (π / 4) = 108 ∧ Wo (Pr 6 6) 0 3 = 36 ∧
     |Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2) - 25.5| < 0.05 ∧
-    ∀ sd : ℝ, sd * (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2)) = sd * Wo (Pr 6 6) 0 3 / √2 := by
+    (∀ sd : ℝ, sd * (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2)) = sd * Wo (Pr 6 6) 0 3 / √2) ∧
+    ∀ m : ℝ, 0 ≤ m → Najv (Pr 6 6) 0 m (m / Wo (Pr 6 6) 0 3) ∧
+      IsGreatest ((fun p : ℝ × ℝ => |m * (-(p.1 - 0) * sin (π / 4) + (p.2 - 0) * cos (π / 4)) / Iz1 (Pr 6 6) 0 0 (π / 4)|) '' Pr 6 6) (m / (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2))) := by
   have s := s2
-  refine ⟨kv.2.1, (n3_3.1 _).1, n3_4.2.2, ?_, fun sd => ?_⟩
+  refine ⟨kv.2.1, (n3_3.1 _).1, n3_4.2.2, ?_, fun sd => ?_, fun m hm => ⟨(najv kv.1 hm n3_4.1).2 rfl, najv_os (by rw [(n3_3.1 _).1]; norm_num) hm n3_5.1⟩⟩
   · rw [(n3_3.1 _).1, s2d, abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ (by linarith), div_lt_iff₀ (by linarith)]
     constructor <;> linarith
   · rw [n3_4.2.2, (n3_3.1 _).1, s2d]; field_simp; ring
@@ -1339,12 +1418,13 @@ theorem kviz_steiner (S : Set (ℝ × ℝ)) (h : Lik S) (a c : ℝ) :
   obtain ⟨a, b, c, d, e, f⟩ := l_t
   rw [a, b, c, d, e, f, l_I.2.2.1, k1_mom.1, k2_mom.1]; norm_num
 example := kviz_steiner Lp l_lik 0 0
-/-- V glavni osi je I_yz = 0; simetrijska os je glavna.
+/-- Simetrijska os, tudi poševna, gre skozi težišče in je glavna os.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#kviz-glavni
 besedilo: »Pri simetričnem prerezu je simetrijska os ena od njiju.« -/
-theorem kviz_glavni {S : Set (ℝ × ℝ)} (h : Lik S) {a : ℝ} (hs : SimN S a) : D1 S (yT S) (zT S) 0 = 0 ∧ yT S = a :=
-  ⟨(simetricni h hs).2.1, (simetricni h hs).1⟩
-example := kviz_glavni (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) (pr_sim 30 3)
+theorem kviz_glavni {S : Set (ℝ × ℝ)} (h : Lik S) {a : ℝ} (hs : SimN S a) : (D1 S (yT S) (zT S) 0 = 0 ∧ yT S = a) ∧
+    ∀ S' a' c φ, Lik S' → SimO S' a' c φ → -(yT S' - a') * sin φ + (zT S' - c) * cos φ = 0 ∧ D1 S' (yT S') (zT S') φ = 0 :=
+  ⟨⟨(simetricni h hs).2.1, (simetricni h hs).1⟩, fun _ _ _ _ h hs => (os_nic hs).2 h⟩
+example := (kviz_glavni (S := (Pr 30 3)) (pr_lik (by norm_num) (by norm_num)) (pr_sim 30 3)).2 (Pr 6 6) 0 0 _ kv.1 kv_os
 /-- pomozno – vrednosti I in W, ki jih uporabijo naslednje razlage -/
 theorem kviz40 : Iy (Pr 40 10) 0 = 10000 / 3 ∧ Wo (Pr 40 10) 0 (10 / 2) = 2000 / 3 := by
   rw [(pravokotnik (by norm_num) (by norm_num)).2, pr_W (by norm_num) (by norm_num)]; norm_num
