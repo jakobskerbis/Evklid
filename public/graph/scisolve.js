@@ -1108,7 +1108,7 @@ function solveLinear(Gs, unknowns) {
     const e = zero.slice();
     e[j] = 1;
     const cj = at(e);
-    for (let i = 0; i < Gs.length; i++) A[i][j] = Math.round(cj[i] - c0[i]) === 0 ? cj[i] - c0[i] : clean(cj[i] - c0[i]); // 10⁻⁹ ni 0 (AUDIT-301)
+    for (let i = 0; i < Gs.length; i++) A[i][j] = Math.round(cj[i] - c0[i]) === 0 && Math.abs(cj[i] - c0[i]) >= 1e-12 ? cj[i] - c0[i] : clean(cj[i] - c0[i]); // 10⁻⁹ ni 0, šum 10⁻¹⁶ je (AUDIT-301)
   }
   // linearnost: preverimo v naključni točki
   const probe = unknowns.map((_, j) => 0.73 + 1.37 * j);
@@ -1126,7 +1126,7 @@ function solveLinear(Gs, unknowns) {
   for (let col = 0; col < n && rank < M.length; col++) {
     let best = rank;
     for (let i = rank + 1; i < M.length; i++) if (Math.abs(M[i][col]) > Math.abs(M[best][col])) best = i;
-    if (!(Math.abs(M[best][col]) > Math.max(1e-12 * stolpec[col], 1e-14))) continue; // relativno na stolpec (AUDIT-301)
+    if (!(Math.abs(M[best][col]) > Math.max(1e-13 * stolpec[col], 1e-14))) continue; // relativno na stolpec (AUDIT-301)
     [M[rank], M[best]] = [M[best], M[rank]];
     for (let i = 0; i < M.length; i++) {
       if (i === rank) continue;

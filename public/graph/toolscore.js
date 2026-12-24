@@ -1085,7 +1085,7 @@ export const M = {
     if (d !== 0 && ev[iMin][1] === 0 && drugi.every((z) => ab(ev[iMin]) < 1e-3 * ab(z))) {
       const pr = drugi.reduce(([a, b], [c, e]) => [a * c - b * e, a * e + b * c], [1, 0]);
       ev[iMin] = [d / pr[0], 0];
-    }
+    } else if (d === 0 && ab(ev[iMin]) < 1e-11 * maxAbs(A)) ev[iMin] = [0, 0]; // det = 0: najmanjša je 0, ne −2,8·10⁻¹²
     return ev
       .map(([re, im]) => [clean(re, d !== 0 ? 0 : s), Math.abs(im) < 1e-9 * Math.max(Math.abs(re), s) ? 0 : clean(im, s)])
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -1137,7 +1137,7 @@ export const M = {
         for (let c = i; c < n; c++) a[r][c] -= f * a[i][c];
       }
     }
-    return clean(d, hadamard);
+    return clean(d, hadamard / 10); // šum je ~n·10⁻¹⁶ Hadamardove meje; 10⁻¹³ še loči det = −1 pri vnosih ~10⁶
   },
   /** Reducirana stopničasta oblika (Gauss–Jordan) in rang. */
   rref(A, k = A[0].length) {
@@ -1157,7 +1157,7 @@ export const M = {
     for (let r = 0; r < rows && lead < cols; r++, lead++) {
       let p = r;
       for (let i = r + 1; i < rows; i++) if (Math.abs(a[i][lead]) > Math.abs(a[p][lead])) p = i;
-      if (!(Math.abs(a[p][lead]) > Math.max(1e-12 * stolpec[lead], lead < k ? 1e-14 : 0))) {
+      if (!(Math.abs(a[p][lead]) > Math.max(1e-13 * stolpec[lead], lead < k ? 1e-14 : 0))) {
         r--;
         continue;
       }

@@ -348,3 +348,31 @@ test("AUDIT-301: IRR pri dolgih tokovih ne preliva (prej −69 % pri 600 obdobji
   irr(Array.from({ length: 2000 }, (_, j) => (j === 0 ? -1e5 : 60)));
   assert.ok(performance.now() - t0 < 1500, "2000 obdobij");
 });
+
+test("AUDIT-301: enačba 0 = 0 z decimalkami v sistemu, slabo pogojene in singularne matrike", () => {
+  const kaj = (s) => {
+    const a = analyze(s, {});
+    return a.values ?? (a.none ? "none" : a.many ? "many" : null);
+  };
+  assert.equal(kaj("x+y=10; 2.4(x-1.5)=2.4x-3.6"), "many");
+  assert.equal(kaj("x=1; 0.1y+0.2y=0.3y"), "many");
+  assert.equal(kaj("x+y=5; 0.3(x+y)=0.1(x+y)+0.2(x+y)"), "many");
+  assert.deepEqual(kaj("x+y=2; x-y=0; 0.1x+0.2x=0.3x"), [1, 1]);
+  // slabo pogojena, a obrnljiva: det = −1
+  const A = [
+    [1000001, 1000000],
+    [1000000, 999999],
+  ];
+  rel(M.det(A), -1, "det slabo pogojene", 1e-3);
+  assert.equal(M.rref(A).rank, 2);
+  assert.ok(M.solve(A, [1, 2]).x, "ima rešitev");
+  // singularna: lastna vrednost je točno 0, ne −2,8·10⁻¹²
+  const S = [
+    [-9, -2, 0, 3],
+    [7, -7, -8, -2],
+    [5, -1, -7, -6],
+    [-2, -9, -8, 1],
+  ];
+  assert.equal(M.det(S), 0);
+  assert.ok(M.eigen(S).some(([re, im]) => re === 0 && im === 0));
+});
