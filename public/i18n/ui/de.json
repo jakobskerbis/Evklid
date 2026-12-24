@@ -1728,6 +1728,7 @@
   "cards.start": "Wiederholung starten",
   "cards.practiceAll": "Trotzdem üben",
   "cards.practiceNote": "Übung: Diese Karten sind heute nicht dran, deshalb ändert sich ihr Plan nicht.",
+  "cards.alreadyGraded": "Diese Karte wurde inzwischen schon bewertet, deshalb bleibt ihr Plan gleich.",
   "cards.practiceTag": "Übung",
   "cards.sets": "Themen",
   "cards.setsHint": "Tippe auf ein Thema, um nur dessen Karten zu üben.",

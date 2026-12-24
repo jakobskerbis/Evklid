@@ -2386,13 +2386,13 @@ export function createApp(store, opts = {}) {
     const s = loadStudent(req, res);
     if (!s) return;
     const before = store.cards.get(s.id, cardId(req));
-    const c = store.cards.review(s.id, cardId(req), req.body?.ok === true);
+    const c = store.cards.review(s.id, cardId(req), req.body?.ok === true, req.body?.reviews);
     if (!c) return res.status(404).json({ error: "Kartica ne obstaja." });
     // Šibke točke: »še ne znam« je napaka pri temi kartice (tema poti ali ime iz klepeta, preslikano lokalno).
     // Šteje le prva ocena kartice na dan, napaka pa le pri kartici, ki jo je učenec že znal (nova kartica,
     // ki se je šele uči in se mu v isti seji ponovi, ni šibka točka).
     const ok = req.body?.ok === true;
-    if ((ok || before?.box >= 1) && firstTime(store.db, s.id, `C|${c.id}|${new Date().toISOString().slice(0, 10)}`)) {
+    if (!c.stale && (ok || before?.box >= 1) && firstTime(store.db, s.id, `C|${c.id}|${new Date().toISOString().slice(0, 10)}`)) {
       const topicId = c.topic_id && getTopic(c.topic_id) ? c.topic_id : topicIdFor(s.settings, c.subject, c.topic);
       recordSkill(store.db, s.id, { source: "cards", topicId, subject: c.subject, topic: c.topic, n: 1, wrong: ok ? 0 : 1 });
     }

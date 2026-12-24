@@ -1728,6 +1728,7 @@
   "cards.start": "Ismétlés indítása",
   "cards.practiceAll": "Gyakorlás mégis",
   "cards.practiceNote": "Gyakorlás: ezek a kártyák ma nem esedékesek, ezért az ütemezésük nem változik.",
+  "cards.alreadyGraded": "Ezt a kártyát időközben már értékelted, ezért az ütemezése nem változik.",
   "cards.practiceTag": "gyakorlás",
   "cards.sets": "Témakörök",
   "cards.setsHint": "Koppints egy témakörre, hogy csak annak kártyáit gyakorold.",
