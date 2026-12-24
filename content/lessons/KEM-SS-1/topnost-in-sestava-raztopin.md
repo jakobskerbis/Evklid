@@ -52,7 +52,7 @@ Pri $60\,^\circ\mathrm{C}$ je raztopljenih $110\,\mathrm{g}$, pri $20\,^\circ\ma
 
 $$w = \frac{S}{S + 100\,\mathrm{g}}$$
 
-Topnost lahko odčitaš z diagrama. Pri $60\,^\circ\mathrm{C}$ je topnost $\mathrm{KNO_3}$ $110\,\mathrm{g}$, zato ima nasičena raztopina $w = \dfrac{110}{210} = 0{,}524 = 52{,}4\,\%$.
+Topnost lahko odčitaš z diagrama. Pri $60\,^\circ\mathrm{C}$ je topnost $\mathrm{KNO_3}$ $110\,\mathrm{g}$, zato ima nasičena raztopina $w = \dfrac{110}{210} \approx 0{,}524 = 52{,}4\,\%$.
 
 **5. Zakaj se snov sploh raztopi: hidratacija.** Molekula vode je dipol: kisik je delno negativen, vodika delno pozitivna. Ko kristal $\mathrm{NaCl}$ pade v vodo, se molekule vode obrnejo k ionom na površini. Proti $\mathrm{Na^+}$ obrnejo kisik, proti $\mathrm{Cl^-}$ vodika. Ion obdajo z ovojem, ga izvlečejo iz kristala in ga nosijo po raztopini.
 
@@ -82,7 +82,7 @@ Gostoto vstavi v $\mathrm{g/L}$: $1{,}025\,\mathrm{g/mL} = 1025\,\mathrm{g/L}$.
 
 $$w = \frac{w_1 m_1 + w_2 m_2}{m_1 + m_2}$$
 
-Čista voda ima $w = 0$, dodana trdna sol pa je kot »raztopina« z $w = 100\,\%$. Odstotkov ne seštevaš. Povprečje odstotkov je pravilno le, kadar sta masi raztopin enaki.
+Čista voda ima $w = 0$, dodana trdna sol pa je kot »raztopina« z $w = 100\,\%$. Odstotkov ne seštevaš. Povprečje različnih odstotkov je pravilno le, kadar sta masi raztopin enaki.
 
 **8. Plini: ravno nasprotno kot trdne snovi.** Topnost plinov se z višjo temperaturo **zmanjša**. Topla voda ima več energije, molekule plina lažje uidejo iz nje. Mehurčki v kozarcu z začetka so zrak, ki ga je mrzla voda raztopila, topla pa ga ne more več zadržati.
 
@@ -121,7 +121,7 @@ $w = \dfrac{S}{S + 100\,\mathrm{g}}$; največja masa soli je sorazmerna z maso v
 1. Masa nasičene raztopine iz $100\,\mathrm{g}$ vode: $36{,}0\,\mathrm{g} + 100\,\mathrm{g} = 136\,\mathrm{g}$, ker tudi sol prispeva k masi raztopine.
 2. Delež soli v raztopini:
 
-   $$w = \frac{36{,}0}{136} = 0{,}265 = 26{,}5\,\%$$
+   $$w = \frac{36{,}0}{136} \approx 0{,}265 = 26{,}5\,\%$$
 3. Vode je $2{,}5$-krat več kot $100\,\mathrm{g}$, zato raztopi $2{,}5$-krat več soli: $m_\mathrm{t} = 2{,}5 \cdot 36{,}0\,\mathrm{g} = 90{,}0\,\mathrm{g}$.
 4. Odgovor: nasičena raztopina $\mathrm{NaCl}$ ima pri $20\,^\circ\mathrm{C}$ masni delež $26{,}5\,\%$; v $250\,\mathrm{g}$ vode se raztopi največ $90{,}0\,\mathrm{g}$ soli.
 
@@ -141,10 +141,10 @@ $\gamma = w \cdot \rho$, nato $c = \dfrac{\gamma}{M}$
 1. Liter morske vode ima maso $1025\,\mathrm{g}$, zato gostoto pišemo v $\mathrm{g/L}$.
 2. Masa soli v litru:
 
-   $$\gamma = 0{,}035 \cdot 1025 = 35{,}9\,\mathrm{g/L}$$
+   $$\gamma = 0{,}035 \cdot 1025 \approx 35{,}9\,\mathrm{g/L}$$
 3. Grame pretvorimo v mole, ker je $M$ masa enega mola:
 
-   $$c = \frac{35{,}9}{58{,}44} = 0{,}614\,\mathrm{mol/L}$$
+   $$c = \frac{35{,}9}{58{,}44} \approx 0{,}614\,\mathrm{mol/L}$$
 4. Odgovor: v morski vodi je $35{,}9\,\mathrm{g/L}$ oziroma $0{,}614\,\mathrm{mol/L}$ $\mathrm{NaCl}$.
 
 ### Primer 3: v solinah
@@ -163,7 +163,7 @@ $w_1 m_1 = w_2 m_2$; izhlapela voda je $m_1 - m_2$.
 1. Sol ne izhlapi, zato se njena masa ohrani: $m_\mathrm{t} = 0{,}035 \cdot 1000\,\mathrm{kg} = 35\,\mathrm{kg}$.
 2. Sol začne kristalizirati, ko raztopina postane nasičena:
 
-   $$m_2 = \frac{35\,\mathrm{kg}}{0{,}265} = 132{,}1\,\mathrm{kg}$$
+   $$m_2 = \frac{35\,\mathrm{kg}}{0{,}265} \approx 132{,}1\,\mathrm{kg}$$
 3. Razlika je izhlapela voda: $1000 - 132{,}1 = 867{,}9$, torej $867{,}9\,\mathrm{kg}$.
 4. Odgovor: izhlapeti mora približno $868\,\mathrm{kg}$ vode, skoraj $87\,\%$ mase morske vode. Zato soline potrebujejo vroče in vetrovno poletje.
 
@@ -304,7 +304,7 @@ napis: 64; 150 | KNO_3 | levo | modra
 = 34,0 g | 0,3
 ~ 25,4 | To je masni delež, preračunan na $100\,\mathrm{g}$ raztopine, ne na $100\,\mathrm{g}$ vode.
 ~ 74,6 | To je masa vode v $100\,\mathrm{g}$ raztopine. Topnost je masa soli na $100\,\mathrm{g}$ vode.
-> V $100\,\mathrm{g}$ raztopine je $25{,}4\,\mathrm{g}$ $\mathrm{KCl}$ in $74{,}6\,\mathrm{g}$ vode. Na $100\,\mathrm{g}$ vode: $S = \dfrac{25{,}4}{74{,}6} \cdot 100\,\mathrm{g} = 34{,}0\,\mathrm{g}$.
+> V $100\,\mathrm{g}$ raztopine je $25{,}4\,\mathrm{g}$ $\mathrm{KCl}$ in $74{,}6\,\mathrm{g}$ vode. Na $100\,\mathrm{g}$ vode: $S = \dfrac{25{,}4}{74{,}6} \cdot 100\,\mathrm{g} \approx 34{,}0\,\mathrm{g}$.
 
 ? Pred zmrzaljo v $400\,\mathrm{kg}$ slanice z masnim deležem soli $10\,\%$ stresejo še $50\,\mathrm{kg}$ soli in jo raztopijo. Kolikšen je nov masni delež soli?
 - $22{,}5\,\%$

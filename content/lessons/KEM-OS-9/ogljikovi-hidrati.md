@@ -140,7 +140,7 @@ $m = m(\mathrm{škrob}) \cdot \dfrac{180}{162}$
 :::premisli
 Koliko je $m = 27\,\text{g} \cdot \dfrac{180}{162}$?
 ---
-$m = 30\,\text{g}$ glukoze, saj je $\dfrac{27}{162} = 0{,}1667\,\text{mol}$ in $0{,}1667 \cdot 180 \approx 30$.
+$m = 30\,\text{g}$ glukoze, saj je $\dfrac{27}{162} \approx 0{,}1667\,\text{mol}$ in $0{,}1667 \cdot 180 \approx 30$.
 :::
 
 ## Pogoste napake

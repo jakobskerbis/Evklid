@@ -144,7 +144,7 @@ $w = \dfrac{m_\text{želatine}}{m_\mathrm{r}}$, $m_\mathrm{r} = m_\text{želatin
 
 ### Primer 4 – zdaj ti: koliko molov glicina
 
-Recimo, da pri razgradnji želatine iz primera 3 dobimo $15\,\text{g}$ prostega glicina (v resnici nekaj več, ker se ob razpadu vsake peptidne vezi spet veže molekula vode). Koliko molov glicina je to?
+Recimo, da pri razgradnji želatine iz primera 3 dobimo $15\,\text{g}$ prostega glicina (v resnici skoraj tretjino več, ker se ob razpadu vsake peptidne vezi spet veže molekula vode). Koliko molov glicina je to?
 
 **Podatki:** $m = 15\,\text{g}$, $M = 75\,\text{g/mol}$
 **Iščemo:** množino glicina $n$

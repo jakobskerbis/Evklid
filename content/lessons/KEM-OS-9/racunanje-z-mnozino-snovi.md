@@ -52,7 +52,7 @@ Več, trikrat. Vsaka molekula ima $3$ atome ($1$ C in $2$ O), zato so v $1\,\mat
 
 **4. Računanje s potencami.** Ko množiš z $N_A$, množiš samo število pred potenco, potenca ostane: $0{,}5 \cdot 6{,}02 \cdot 10^{23} = 3{,}01 \cdot 10^{23}$. Če je število pred potenco $10$ ali več, rezultat zapišeš drugače: $12{,}04 \cdot 10^{23} = 1{,}204 \cdot 10^{24}$. Vejica se premakne za eno mesto v levo, eksponent se poveča za $1$.
 
-**5. Podatki za vaje.** Uporabljali bomo $M(\mathrm{H}) = 1$, $M(\mathrm{C}) = 12$, $M(\mathrm{O}) = 16$, $M(\mathrm{Na}) = 23$, $M(\mathrm{Al}) = 27$, $M(\mathrm{Fe}) = 56$, $M(\mathrm{Au}) = 197$ (vse v $\mathrm{g/mol}$).
+**5. Podatki za vaje.** Uporabljali bomo $M(\mathrm{H}) = 1$, $M(\mathrm{C}) = 12$, $M(\mathrm{O}) = 16$, $M(\mathrm{Na}) = 23$, $M(\mathrm{Al}) = 27$, $M(\mathrm{Cl}) = 35{,}5$, $M(\mathrm{Fe}) = 56$, $M(\mathrm{Au}) = 197$ (vse v $\mathrm{g/mol}$).
 
 ## Rešeni primeri
 

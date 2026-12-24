@@ -154,7 +154,7 @@ $s_2 = 300\,\mathrm{m}$. Če bi pozabil pretvoriti minuto, bi dobil napačnih $5
 - Enakomerno gibanje: v enakih časih telo prepotuje enake poti, hitrost je stalna.
 - Hitrost $v = \dfrac{s}{t}$, pot $s = v \cdot t$, čas $t = \dfrac{s}{v}$.
 - $1\,\mathrm{m/s} = 3{,}6\,\mathrm{km/h}$; enote pred računom uskladi.
-- Graf $s(t)$ je premica skozi izhodišče; strmejša premica pomeni večjo hitrost. Vodoravna črta v $s(t)$ pomeni mirovanje.
+- Če je ob $t = 0$ pot $0$, je graf $s(t)$ premica skozi izhodišče; strmejša premica pomeni večjo hitrost. Vodoravna črta v $s(t)$ pomeni mirovanje.
 - Graf $v(t)$ je vodoravna črta; ploščina pod njo je pot.
 - Primer: zvok groma prepotuje $1\,\mathrm{km}$ v približno $3\,\mathrm{s}$.
 
