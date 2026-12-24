@@ -1220,9 +1220,9 @@ export function createCalculator(root, opts) {
 
   // ---------- pojavna okna (meniji) ----------
 
-  let popAnchor = null;
+  let popAnchor = null; // meni prevzame fokus tipkovnice in ga ob zaprtju vrne gumbu ⋮ (AUDIT-301)
   function openPop(html, anchor, onClick, cls = "") {
-    pop.className = `gc-pop ${cls}`;
+    const fi = pop.hidden ? 0 : Math.max(0, [...pop.querySelectorAll("button, input, select")].indexOf(document.activeElement)); pop.className = `gc-pop ${cls}`; // prerisan meni: fokus ostane na istem mestu
     pop.innerHTML = html;
     pop.hidden = false;
     popAnchor = anchor;
@@ -1238,7 +1238,7 @@ export function createCalculator(root, opts) {
     pop.style.bottom = "";
     // če ne gre pod, odpremo nad gumbom
     requestAnimationFrame(() => {
-      const ph = pop.offsetHeight;
+      const ph = pop.offsetHeight; if (!pop.hidden && !pop.contains(document.activeElement)) (pop.querySelectorAll("button, input, select")[fi] ?? pop.querySelector("button, input, select"))?.focus({ preventScroll: true });
       if (below + ph > rr.height - 8 && r.top - rr.top - 6 - ph > 8) pop.style.top = `${r.top - rr.top - 6 - ph}px`;
       else if (below + ph > rr.height - 8) pop.style.top = `${Math.max(8, rr.height - 8 - ph)}px`;
     });
@@ -1247,7 +1247,7 @@ export function createCalculator(root, opts) {
     pop.oninput = null;
   }
   function closePop() {
-    pop.hidden = true;
+    if (pop.contains(document.activeElement)) popAnchor?.focus({ preventScroll: true }); pop.hidden = true;
     pop.innerHTML = "";
     popAnchor = null;
   }

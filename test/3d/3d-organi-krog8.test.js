@@ -75,10 +75,7 @@ test("oko-dodelava: papila se splošči v ravnino mrežnice (nič ne štrli v st
   assert.ok(LIMBUS > 0.0055 && LIMBUS < 0.0062, "roženica Ø ≈ 11–12 mm");
 });
 
-test("oko.json, organ.js: plasti reza, limbus, prerez živca, učne barve", () => {
-  const o = JSON.parse(beri("public", "3d", "modeli", "organi-3d", "oko.json"));
-  assert.ok(o.tkiva["roženica"].limbus?.r1 > o.tkiva["roženica"].limbus?.r0);
-  assert.ok(o.tkiva["živec"].konec?.polmer > 0);
+test("organ.js: plasti reza, limbus, prerez živca, učne barve", () => {
   const js = beri("public", "3d", "organ.js");
   assert.match(js, /function limbusGLSL\(/);
   assert.match(js, /function konecGLSL\(/);

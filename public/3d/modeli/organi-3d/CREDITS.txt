@@ -12,33 +12,29 @@ pljuca.glb, pljuca-telefon.glb
   in CT Images«, Radiology: Artificial Intelligence 5(5): e230024 (2023); podatki TotalSegmentator dataset v1,
   https://doi.org/10.5281/zenodo.6802613, preiskava s0913, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-mozgani.glb, mozgani-telefon.glb (skorja, mali možgani, bele sredinske strukture)
-  OpenNeuro ds000001, fMRIPrep/FreeSurfer, sub-01 (CC0 1.0): pialna površina (lh/rh.pial, sulc, aparc) in segmentacija
-  aseg.mgz (mali možgani, oznake 7/8/46/47; možgansko deblo, oznaka 16); izdelava scripts/atlas/mali-mozgani-mri.py in
-  izvozi-organe.py. Prirejeno (poravnava, glajenje, poenostavitev, odprta Silvijeva brazda).
-  mozgani-rez.webp, mozgani-rez-ucne.webp (rezna ploskev sredinskega prereza): rezina brain.mgz iste preiskave, obarvana
-  po oznakah aseg.mgz (CC0 1.0); izdelava scripts/atlas/mozgani-rez-mri.py.
-  Žuljevo telo, forniks, sprednja komisura in vidno križišče: Human Reference Atlas (HuBMAP), »Allen Human Reference
-  Atlas – 3D, 2020«, Brain v1.4 (Ding S.-L. et al., Allen Institute), https://doi.org/10.48539/HBM845.PKWL.756, CC BY 4.0.
-  Prirejeno (poravnava na skorjo FreeSurfer, združevanje struktur, glajenje, poenostavitev); izdelava
-  scripts/atlas/mozgani_hra.py.
-  Medmožgani (talamus, hipotalamus, kolenčasta telesa): Z-Anatomy (CC BY-SA 4.0); deljenje pod enakimi pogoji.
+mozgani.glb, mozgani-telefon.glb
+  Oblika in barva reza: Edlow B. L. et al., »7 Tesla MRI of the ex vivo human brain at 100 micron resolution«, Scientific
+  Data 6:244 (2019), https://doi.org/10.1038/s41597-019-0254-8; podatki OpenNeuro ds002179, CC0 1.0. Meje režnjev: oznake
+  aparc+aseg 16 oseb, OpenNeuro ds000001 (fMRIPrep/FreeSurfer), CC0 1.0. Prirejeno: razčlenitev, zaprta mreža, razrez po
+  sredini, deli in teksture; lastna geometrija Evklid po anatomskih merah: ravna vratna hrbtenjača, češerika, hipofiza s
+  pecljem, dopolnjena vidna živca, vohalni progi z betičema, mamilarni telesci, žleb na mostu, narisane površinske žilice in
+  hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene (scripts/atlas/mozgani2).
 
 jetra.glb, jetra-telefon.glb
   Jetra z žolčnikom: vse ploskve in teksture so lastna gradnja Evklid po učbeniških anatomskih merah
   (scripts/atlas/jetra56/gradi.sh; brez tujih mrež). Deljenje pod enakimi pogoji: CC BY-SA 4.0.
 
-oko-foto.webp (fotografska tekstura šarenice in žilic beločnice; projicira jo public/3d/organ.js, tkivo.foto)
+oko-foto.webp (fotografska tekstura šarenice; zapečena v oko.glb in oko-telefon.glb, scripts/atlas/oko2/tekstura.py)
   This work is based on "Realistic Human Eye"
   (https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f) by Alexander Antipov
   (https://sketchfab.com/Dessen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/).
   Prirejeno: difuzna tekstura pomanjšana na 1024 × 1024 (WebP).
 
 oko.glb, oko-telefon.glb
-  Zrklo: HuBMAP HRA (CC BY 4.0); živec, škripec in kitni obroč: Z-Anatomy (CC BY-SA 4.0); očesne mišice, duralna
-  ovojnica vidnega živca (Dural sheath (lastno)) in vlakna leče (zonule): lastna geometrija Evklid
-  (scripts/atlas/oko_misice.py). Deljenje pod enakimi pogoji: izpeljane mreže so na voljo pod CC BY-SA 4.0; vse vire
-  navaja public/3d/viri.json.
+  Lastna geometrija in teksture Evklid (scripts/atlas/oko2) po izmerjenih vrednostih (dejstva, brez slik in besedil) iz
+  literature: Bekerman I. et al., J Ophthalmol 2014:503645; Vurgese S. et al., PLoS ONE 7(1): e29692 (2012); Atchison &
+  Smith, Optics of the Human Eye; Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd. Šarenica: fotografija iz oko-foto.webp (zgoraj). Mreže pod CC BY-SA 4.0.
+  Vse vire navaja public/3d/viri.json.
 
 ledvica.glb, ledvica-telefon.glb
   Ledvica: vse ploskve in teksture so lastna gradnja Evklid (scripts/atlas/ledvica56/gradi.sh); lega papil in osi piramid
