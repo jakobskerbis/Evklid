@@ -320,7 +320,7 @@ Med plastema $E = e/(\varepsilon_0 S)$, napetost $U = E d$.
    $$U = 1{,}88 \cdot 10^4\,\mathrm{V/m} \cdot 0{,}040\,\mathrm{m}$$
 
    $$U \approx 750\,\mathrm{V}$$
-5. Odgovor: ena plast ima ob sredini okoli $9{,}4 \cdot 10^3\,\mathrm{V/m}$, med plastema je $1{,}9 \cdot 10^4\,\mathrm{V/m}$, zunaj nič, napetost okoli $750\,\mathrm{V}$.
+5. Odgovor: ena plast ima ob sredini okoli $9{,}4 \cdot 10^3\,\mathrm{V/m}$, med plastema okoli $1{,}9 \cdot 10^4\,\mathrm{V/m}$, zunaj nič, napetost okoli $750\,\mathrm{V}$.
 
 ### Primer 4 – zdaj ti
 

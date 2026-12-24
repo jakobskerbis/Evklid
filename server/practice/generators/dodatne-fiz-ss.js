@@ -1,6 +1,7 @@
 // Generatorji za teme, ki prej niso imele nalog (fiz-ss). Merila: docs/kakovost.md §2.
 // Gimnazija, 1.–4. letnik. Vsaka naloga: besedilo, odgovor (s tipičnimi napakami), namig, podatki, formula, rešitev po korakih.
-import { NAMES, g, makeRng } from "../rng.js";
+import { NAMES, g, makeRng, nOf, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaIzpisa, mestaPot, mestaZa, zaokPot } from "../mesta.js";
 import { roundHalfUp, fmt } from "../check.js";
 import { tx } from "./mat.js";
 import { sz } from "./tek-util.js";
@@ -59,6 +60,8 @@ function sci(x, dm = 2) {
   }
   return `${tx(m, dm)} \\cdot 10^{${e}}`;
 }
+// Zapis s predpono 10^n z znakom: toliko decimalk (vsaj od), da pretvorba f na d decimalk da pravi rezultat (AUDIT-312).
+const resPot = (x, od, f, d, unit) => { const k = mestaPot(x, od, f, d); return `${Math.abs(zaokPot(x, k) - x) > 1e-9 * Math.abs(x) ? "\\approx" : "="} ${qty(sci(x, k), unit)}`; };
 
 const M = (value, why) => ({ value, why });
 // Šolski zapis T = t + 273 K in natančni T = t + 273,15 K: f(K) da nalogo; če se rezultata pri zahtevanem zaokroževanju
@@ -108,7 +111,7 @@ const withConsts = (text, given) => {
 };
 const T = (text, answer, hint, given, find, formula, steps) => ({ text: withConsts(text, given), answer, hint, data: { given, find }, formula, solution: steps.join("\n") });
 const ime = (r) => r.pick(NAMES);
-const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : `na ${d} decimalke`);
+const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : `na ${d} ${d < 5 ? "decimalke" : "decimalk"}`);
 
 // Jedro v TeX: nuc(14, 7, "N") → {}^{14}_{7}\mathrm{N}; NEU je nevtron.
 const nuc = (A, Z, s) => `{}^{${A}}_{${Z}}\\mathrm{${s}}`;
@@ -142,6 +145,7 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.6) {
           const rel = (dx / x) * 100;
           const d = rel < 0.1 ? 3 : rel < 1 ? 2 : 1;
+          const k = mestaZa(dx / x, 5, (y) => y * 100, d);
           return T(
             `${n} je ${c.tool} ${g(n, "izmeril", "izmerila")} ${c.what}: $${c.s} = (${xs} \\pm ${tx(dx)})\\ \\mathrm{${c.u}}$. Kolikšna je relativna napaka meritve v odstotkih? Zaokroži ${dw(d)}.`,
             num(rel, "%", d, [M(dx / x, "Si pozabil količnik pomnožiti s 100 %?"), M(x / dx, "Si delil v obratnem vrstnem redu? Absolutno napako deliš z izmerjeno vrednostjo.")]),
@@ -149,7 +153,7 @@ export const DODATNE_FIZ_SS = [
             [dat(c.s, xs, c.u), dat(`\\Delta ${c.s}`, tx(dx), c.u)],
             [`\\delta_{${c.s}}`],
             [`\\delta_{${c.s}} = \\dfrac{\\Delta ${c.s}}{${c.s}} \\cdot 100\\ \\%`],
-            [`$\\dfrac{\\Delta ${c.s}}{${c.s}} = \\dfrac{${qty(tx(dx), c.u)}}{${qty(xs, c.u)}} \\approx ${tx(dx / x, 5)}$`, `$\\delta_{${c.s}} = ${tx(dx / x, 5)} \\cdot 100\\ \\% ${res(rel, d, "\\%")}$`],
+            [`$\\dfrac{\\Delta ${c.s}}{${c.s}} = \\dfrac{${qty(tx(dx), c.u)}}{${qty(xs, c.u)}} \\approx ${tx(dx / x, k)}$`, `$\\delta_{${c.s}} = ${tx(dx / x, k)} \\cdot 100\\ \\% ${res(rel, d, "\\%")}$`],
           );
         }
         const pct = r.pick([0.5, 1, 1.5, 2, 2.5, 4, 5]);
@@ -376,7 +380,7 @@ export const DODATNE_FIZ_SS = [
             [dat("d", d, "m"), dat("v_c", tx(vc), "m/s"), dat("v_r", tx(vr), "m/s")],
             ["x"],
             ["t = \\dfrac{d}{v_c}", "x = v_r \\cdot t"],
-            [`$t = \\dfrac{d}{v_c} = \\dfrac{${qty(d, "m")}}{${qty(tx(vc), "m/s")}} ${res(d / vc, 2, "s")}$`, `$x = v_r \\cdot t = ${qty(tx(vr), "m/s")} \\cdot ${qty(tx(d / vc, 2), "s")} ${res(x, 1, "m")}$`],
+            [`$t = \\dfrac{d}{v_c} = \\dfrac{${qty(d, "m")}}{${qty(tx(vc), "m/s")}} ${res(d / vc, 2, "s")}$`, `$x = v_r \\cdot t = \\dfrac{v_r d}{v_c} = \\dfrac{${tx(vr)} \\cdot ${d}}{${tx(vc)}}\\ \\mathrm{m} ${res(x, 1, "m")}$`],
           );
         }
         const v = r.int(150, 300);
@@ -384,6 +388,7 @@ export const DODATNE_FIZ_SS = [
         const tmin = r.pick([20, 30, 40, 45, 50, 90]);
         const t = tmin / 60;
         const s = Math.hypot(v * t, u * t);
+        const k = dodatnaMesta((e) => roundHalfUp(s / t, 2 + e) * roundHalfUp(t, 4 + e), s, 1);
         return T(
           `Malo letalo leti proti severu s hitrostjo $${v}\\ \\mathrm{km/h}$ glede na zrak. Veter piha proti vzhodu s hitrostjo $${u}\\ \\mathrm{km/h}$. Kako daleč od vzletišča je letalo po $${tmin}\\ \\mathrm{min}$? Zaokroži na eno decimalko.`,
           num(s, "km", 1, [M((v + u) * t, "Hitrosti sta pravokotni; ne seštej ju kot števili."), M(Math.hypot(v, u) * tmin, "Si čas pretvoril v ure?"), M(v * t, "Upoštevati moraš tudi zanašanje zaradi vetra.")]),
@@ -391,7 +396,7 @@ export const DODATNE_FIZ_SS = [
           [dat("v_1", v, "km/h"), dat("v_2", u, "km/h"), dat("t", tmin, "min")],
           ["s"],
           ["v = \\sqrt{v_1^2 + v_2^2}", "s = v \\cdot t"],
-          [`$t = ${tmin}\\ \\mathrm{min} ${eq(t, 4)} ${qty(tx(t, 4), "h")}$`, `$v = \\sqrt{${v}^2 + ${u}^2}\\ \\mathrm{km/h} ${res(Math.hypot(v, u), 2, "km/h")}$`, `$s = v \\cdot t ${res(s, 1, "km")}$`],
+          [`$t = ${tmin}\\ \\mathrm{min} ${eq(t, 4 + k)} ${qty(tx(t, 4 + k), "h")}$`, `$v = \\sqrt{${v}^2 + ${u}^2}\\ \\mathrm{km/h} ${res(s / t, 2 + k, "km/h")}$`, `$s = v \\cdot t ${res(s, 1, "km")}$`],
         );
       }
       const kind = r.pick(["cas", "kot", "dez"]);
@@ -399,6 +404,7 @@ export const DODATNE_FIZ_SS = [
         const vd = r.dec(4, 9, 1);
         const vk = r.int(30, 90);
         const vms = vk / 3.6;
+        const kt = mestaZa(vms / vd, 3, (y) => todeg(Math.atan(y)), 1), kv = mestaZa(vms, 2, (y) => y / vd, kt);
         const phi = todeg(Math.atan(vms / vd));
         return T(
           `Dežne kaplje padajo navpično s hitrostjo $${tx(vd)}\\ \\mathrm{m/s}$. ${n} se vozi v avtu s hitrostjo $${vk}\\ \\mathrm{km/h}$. Pod kolikšnim kotom glede na navpičnico vidi sledi kapelj na stranskem steklu? Zaokroži na eno decimalko.`,
@@ -407,7 +413,7 @@ export const DODATNE_FIZ_SS = [
           [dat("v_k", tx(vd), "m/s"), dat("v_a", vk, "km/h")],
           ["\\varphi"],
           ["\\tan\\varphi = \\dfrac{v_a}{v_k}"],
-          [`$v_a = ${vk}\\ \\mathrm{km/h} ${eq(vms, 2)} ${qty(tx(vms, 2), "m/s")}$`, `$\\tan\\varphi = \\dfrac{${tx(vms, 2)}}{${tx(vd)}} \\approx ${tx(vms / vd, 3)}$`, `$\\varphi ${resd(phi, 1)}$`],
+          [`$v_a = ${vk}\\ \\mathrm{km/h} ${eq(vms, kv)} ${qty(tx(vms, kv), "m/s")}$`, `$\\tan\\varphi = \\dfrac{${tx(vms, kv)}}{${tx(vd)}} \\approx ${tx(vms / vd, kt)}$`, `$\\varphi ${resd(phi, 1)}$`],
         );
       }
       const d = r.int(40, 150);
@@ -416,6 +422,7 @@ export const DODATNE_FIZ_SS = [
       const vp = Math.sqrt(vc * vc - vr * vr);
       if (kind === "cas") {
         const t = d / vp;
+        const k = mestaZa(vp, 3, (y) => d / y, 1);
         return T(
           `${n} želi s čolnom prečkati ${d} m široko reko tako, da pristane natančno nasproti izhodišča. Glede na vodo vesla s hitrostjo $${tx(vc)}\\ \\mathrm{m/s}$, reka teče s hitrostjo $${tx(vr)}\\ \\mathrm{m/s}$. Koliko časa traja prečkanje? Zaokroži na eno decimalko.`,
           num(t, "s", 1, [M(d / vc, "Čoln mora biti obrnjen delno proti toku, zato je njegova hitrost pravokotno na breg manjša od hitrosti glede na vodo."), M(d / Math.hypot(vc, vr), "Hitrost glede na breg je tu krajša kateta, ne hipotenuza."), M(d / (vc - vr), "Hitrosti nista vzporedni; uporabi Pitagorov izrek.")]),
@@ -423,7 +430,7 @@ export const DODATNE_FIZ_SS = [
           [dat("d", d, "m"), dat("v_c", tx(vc), "m/s"), dat("v_r", tx(vr), "m/s")],
           ["t"],
           ["v_\\perp = \\sqrt{v_c^2 - v_r^2}", "t = \\dfrac{d}{v_\\perp}"],
-          [`$v_\\perp = \\sqrt{(${tx(vc)})^2 - (${tx(vr)})^2}\\ \\mathrm{m/s} ${res(vp, 3, "m/s")}$`, `$t = \\dfrac{${qty(d, "m")}}{${qty(tx(vp, 3), "m/s")}} ${res(t, 1, "s")}$`],
+          [`$v_\\perp = \\sqrt{(${tx(vc)})^2 - (${tx(vr)})^2}\\ \\mathrm{m/s} ${res(vp, k, "m/s")}$`, `$t = \\dfrac{${qty(d, "m")}}{${qty(tx(vp, k), "m/s")}} ${res(t, 1, "s")}$`],
         );
       }
       const a = todeg(Math.asin(vr / vc));
@@ -434,7 +441,7 @@ export const DODATNE_FIZ_SS = [
         [dat("v_c", tx(vc), "m/s"), dat("v_r", tx(vr), "m/s")],
         ["\\alpha"],
         ["\\sin\\alpha = \\dfrac{v_r}{v_c}"],
-        [`$\\sin\\alpha = \\dfrac{${tx(vr)}}{${tx(vc)}} \\approx ${tx(vr / vc, 4)}$`, `$\\alpha ${resd(a, 1)}$`],
+        [`$\\sin\\alpha = \\dfrac{${tx(vr)}}{${tx(vc)}} ${eq(vr / vc, 4)} ${tx(vr / vc, mestaZa(vr / vc, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\alpha ${resd(a, 1)}$`],
       );
     },
   },
@@ -479,6 +486,7 @@ export const DODATNE_FIZ_SS = [
         );
       }
       const D = v0 * t;
+      const k = mestaZa(t, 3, (y) => v0 * y, 2);
       if (level === 2) {
         return T(
           `${W.t(h, v0)} Kako daleč (vodoravno) od mesta meta pade? Zračni upor zanemari. Zaokroži na dve decimalki.`,
@@ -487,13 +495,14 @@ export const DODATNE_FIZ_SS = [
           gi,
           ["D"],
           ["t = \\sqrt{\\dfrac{2h}{g}}", "D = v_0 \\cdot t"],
-          [`$t = \\sqrt{\\dfrac{2 \\cdot ${qty(tx(h), "m")}}{${qty(G_TEX, "m/s^2")}}} ${res(t, 3, "s")}$`, `$D = v_0 \\cdot t = ${qty(tx(v0), "m/s")} \\cdot ${qty(tx(t, 3), "s")} ${res(D, 2, "m")}$`],
+          [`$t = \\sqrt{\\dfrac{2 \\cdot ${qty(tx(h), "m")}}{${qty(G_TEX, "m/s^2")}}} ${res(t, k, "s")}$`, `$D = v_0 \\cdot t = ${qty(tx(v0), "m/s")} \\cdot ${qty(tx(t, k), "s")} ${res(D, 2, "m")}$`],
         );
       }
       const kind = r.pick(["hitrost", "kot", "obratno"]);
       if (kind === "hitrost") {
         const vy = GZ * t;
         const v = Math.hypot(v0, vy);
+        const k = mestaZa(vy, 2, (y) => Math.hypot(v0, y), 1);
         return T(
           `${W.t(h, v0)} S kolikšno hitrostjo prileti ${W.to}? Zračni upor zanemari. Zaokroži na eno decimalko.`,
           num(v, "m/s", 1, [M(v0 + vy, "Komponenti hitrosti sta pravokotni – ne seštej ju kot števili."), M(vy, "Upoštevati moraš tudi vodoravno komponento hitrosti."), M(Math.sqrt(GZ * h + v0 * v0), "Navpična komponenta je $v_y = \\sqrt{2gh}$; si pozabil faktor 2?")]),
@@ -501,12 +510,13 @@ export const DODATNE_FIZ_SS = [
           gi,
           ["v"],
           ["v_y = \\sqrt{2 g h}", "v = \\sqrt{v_0^2 + v_y^2}"],
-          [`$v_y = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h)}}\\ \\mathrm{m/s} ${res(vy, 2, "m/s")}$`, `$v = \\sqrt{(${tx(v0)})^2 + (${tx(vy, 2)})^2}\\ \\mathrm{m/s} ${res(v, 1, "m/s")}$`],
+          [`$v_y = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h)}}\\ \\mathrm{m/s} ${res(vy, k, "m/s")}$`, `$v = \\sqrt{(${tx(v0)})^2 + (${tx(vy, k)})^2}\\ \\mathrm{m/s} ${res(v, 1, "m/s")}$`],
         );
       }
       if (kind === "kot") {
         const vy = GZ * t;
         const phi = todeg(Math.atan(vy / v0));
+        const kt = mestaZa(vy / v0, 3, (y) => todeg(Math.atan(y)), 1), kv = mestaZa(vy, 2, (y) => y / v0, kt);
         return T(
           `${W.t(h, v0)} Pod kolikšnim kotom glede na vodoravnico prileti ${W.to}? Zračni upor zanemari. Zaokroži na eno decimalko.`,
           num(phi, "°", 1, [M(90 - phi, "To je kot glede na navpičnico."), M(todeg(Math.atan(h / D)), "Kot hitrosti ni enak kotu zveznice med točko meta in točko pristanka.")]),
@@ -514,13 +524,14 @@ export const DODATNE_FIZ_SS = [
           gi,
           ["\\varphi"],
           ["v_y = \\sqrt{2 g h}", "\\tan\\varphi = \\dfrac{v_y}{v_0}"],
-          [`$v_y = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h)}}\\ \\mathrm{m/s} ${res(vy, 2, "m/s")}$`, `$\\tan\\varphi = \\dfrac{${tx(vy, 2)}}{${tx(v0)}} \\approx ${tx(vy / v0, 3)}$`, `$\\varphi ${resd(phi, 1)}$`],
+          [`$v_y = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h)}}\\ \\mathrm{m/s} ${res(vy, kv, "m/s")}$`, `$\\tan\\varphi = \\dfrac{${tx(vy, kv)}}{${tx(v0)}} \\approx ${tx(vy / v0, kt)}$`, `$\\varphi ${resd(phi, 1)}$`],
         );
       }
       const hh = r.dec(1.5, 6, 1);
       const DD = r.dec(2, 10, 1);
       const th = Math.sqrt((2 * hh) / GZ);
       const vv = DD / th;
+      const mest = mestaZa(th, 3, (y) => DD / y, 2);
       const ctx = r.pick([
         `${n} želi s kamnom, vrženim vodoravno z višine $${tx(hh)}\\ \\mathrm{m}$, zadeti pločevinko, ki je vodoravno oddaljena $${tx(DD)}\\ \\mathrm{m}$.`,
         `Žoga se odbije z vodoravne strehe garaže, ki je visoka $${tx(hh)}\\ \\mathrm{m}$, in pade na tla $${tx(DD)}\\ \\mathrm{m}$ od roba.`,
@@ -533,7 +544,7 @@ export const DODATNE_FIZ_SS = [
         [dat("h", tx(hh), "m"), dat("D", tx(DD), "m"), K.g],
         ["v_0"],
         ["t = \\sqrt{\\dfrac{2h}{g}}", "v_0 = \\dfrac{D}{t}"],
-        [`$t = \\sqrt{\\dfrac{2 \\cdot ${tx(hh)}}{${G_TEX}}}\\ \\mathrm{s} ${res(th, 3, "s")}$`, `$v_0 = \\dfrac{D}{t} = \\dfrac{${qty(tx(DD), "m")}}{${qty(tx(th, 3), "s")}} ${res(vv, 2, "m/s")}$`],
+        [`$t = \\sqrt{\\dfrac{2 \\cdot ${tx(hh)}}{${G_TEX}}}\\ \\mathrm{s} ${res(th, mest, "s")}$`, `$v_0 = \\dfrac{D}{t} = \\dfrac{${qty(tx(DD), "m")}}{${qty(tx(th, mest), "s")}} ${res(vv, 2, "m/s")}$`],
       );
     },
   },
@@ -594,7 +605,7 @@ export const DODATNE_FIZ_SS = [
           [dat("F", F, "N"), `\\alpha = ${a}^\\circ`],
           [hor ? "F_x" : "F_y"],
           [hor ? "F_x = F \\cos\\alpha" : "F_y = F \\sin\\alpha"],
-          [`$${hor ? "F_x = F \\cos\\alpha" : "F_y = F \\sin\\alpha"} = ${qty(F, "N")} \\cdot ${hor ? "\\cos" : "\\sin"} ${a}^\\circ$`, `$${hor ? "F_x" : "F_y"} = ${F} \\cdot ${tx(hor ? Math.cos(rad(a)) : Math.sin(rad(a)), 4)}\\ \\mathrm{N} ${res(val, 1, "N")}$`],
+          [`$${hor ? "F_x = F \\cos\\alpha" : "F_y = F \\sin\\alpha"} = ${qty(F, "N")} \\cdot ${hor ? "\\cos" : "\\sin"} ${a}^\\circ$`, `$${hor ? "F_x" : "F_y"} = ${F} \\cdot ${tx(val / F, mestaZa(val / F, 4, (y) => F * y, 1))}\\ \\mathrm{N} ${res(val, 1, "N")}$`],
         );
       }
       if (level === 2) {
@@ -617,6 +628,7 @@ export const DODATNE_FIZ_SS = [
         const F = r.int(20, 120);
         const a = r.pick([20, 25, 30, 35, 40, 45]);
         const acc = (F * Math.cos(rad(a))) / m;
+        const k = mestaZa(acc * m, 2, (y) => y / m, 2);
         return T(
           `${n} na ledu vleče sani z maso $${tx(m)}\\ \\mathrm{kg}$ z vrvjo, ki z vodoravnico oklepa kot $${a}^\\circ$. Sila vrvi je $${F}\\ \\mathrm{N}$. Kolikšen je pospešek sani? Trenje zanemari. Zaokroži na dve decimalki.`,
           num(acc, "m/s²", 2, [M(F / m, "Sani pospešuje le vodoravna komponenta sile vrvi."), M((F * Math.sin(rad(a))) / m, "Vodoravna komponenta je ob kotu z vodoravnico – uporabi kosinus.")]),
@@ -624,13 +636,14 @@ export const DODATNE_FIZ_SS = [
           [dat("m", tx(m), "kg"), dat("F", F, "N"), `\\alpha = ${a}^\\circ`],
           ["a"],
           ["F_x = F\\cos\\alpha", "a = \\dfrac{F_x}{m}"],
-          [`$F_x = ${F} \\cdot \\cos ${a}^\\circ\\ \\mathrm{N} ${res(F * Math.cos(rad(a)), 2, "N")}$`, `$a = \\dfrac{${qty(tx(F * Math.cos(rad(a)), 2), "N")}}{${qty(tx(m), "kg")}} ${res(acc, 2, "m/s^2")}$`],
+          [`$F_x = ${F} \\cdot \\cos ${a}^\\circ\\ \\mathrm{N} ${res(acc * m, k, "N")}$`, `$a = \\dfrac{${qty(tx(acc * m, k), "N")}}{${qty(tx(m), "kg")}} ${res(acc, 2, "m/s^2")}$`],
         );
       }
       if (r.next() < 0.5) {
         const m = r.dec(1, 12, 1);
         const a = r.pick([5, 8, 10, 12, 15, 20, 25, 30]);
         const Tn = (m * GZ) / (2 * Math.sin(rad(a)));
+        const e = dodatnaMesta((i) => roundHalfUp(m * GZ, 2 + i) / (2 * roundHalfUp(Math.sin(rad(a)), 4 + i)), Tn, 0);
         const ctx = r.pick([`Svetilka z maso $${tx(m)}\\ \\mathrm{kg}$ visi na sredi žice, napete med dvema drogovoma.`, `Na sredi vrvi za perilo visi moker plašč z maso $${tx(m)}\\ \\mathrm{kg}$.`, `Prometni znak z maso $${tx(m)}\\ \\mathrm{kg}$ visi na sredi jeklenice med dvema stavbama.`]);
         return T(
           `${ctx} Vsaka polovica je nagnjena za $${a}^\\circ$ glede na vodoravnico. Kolikšna je sila v vsaki polovici? Zaokroži na celo število.`,
@@ -639,12 +652,13 @@ export const DODATNE_FIZ_SS = [
           [dat("m", tx(m), "kg"), `\\alpha = ${a}^\\circ`, K.g],
           ["F"],
           ["F_g = m g", "2F\\sin\\alpha = F_g"],
-          [`$F_g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(m * GZ, 2, "N")}$`, `$F = \\dfrac{F_g}{2\\sin\\alpha} = \\dfrac{${qty(tx(m * GZ, 2), "N")}}{2 \\cdot ${tx(Math.sin(rad(a)), 4)}} ${res(Tn, 0, "N")}$`],
+          [`$F_g = ${tx(m)} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(m * GZ, mestaIzpisa(m * GZ, 2, 2 + e), "N")}$`, `$F = \\dfrac{F_g}{2\\sin\\alpha} = \\dfrac{${qty(tx(m * GZ, mestaIzpisa(m * GZ, 2, 2 + e)), "N")}}{2 \\cdot ${tx(Math.sin(rad(a)), 4 + e)}} ${res(Tn, 0, "N")}$`],
         );
       }
       const m = r.dec(20, 120, 0);
       const Fmax = r.int(Math.ceil(m * GZ * 0.2), Math.floor(m * GZ * 0.8));
       const alpha = todeg(Math.asin(Fmax / (m * GZ)));
+      const ks = mestaZa(Fmax / (m * GZ), 4, (y) => todeg(Math.asin(y)), 1), kg = mestaZa(m * GZ, 1, (y) => Fmax / y, ks);
       const ctx = r.pick([`Voziček z maso $${m}\\ \\mathrm{kg}$ stoji na gladkem klancu, privezan z vrvjo, vzporedno s klancem.`, `Zaboj z maso $${m}\\ \\mathrm{kg}$ na gladki rampi drži vrv, napeta vzporedno z rampo.`]);
       return T(
         `${ctx} Vrv zdrži največ $${Fmax}\\ \\mathrm{N}$. Kolikšen je največji naklon klanca, pri katerem vrv še ne poči? Trenje zanemari. Zaokroži na eno decimalko.`,
@@ -653,7 +667,7 @@ export const DODATNE_FIZ_SS = [
         [dat("m", m, "kg"), dat("F_{max}", Fmax, "N"), K.g],
         ["\\alpha"],
         ["F_\\parallel = m g \\sin\\alpha", "\\sin\\alpha = \\dfrac{F_{max}}{m g}"],
-        [`$m g = ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(m * GZ, 1, "N")}$`, `$\\sin\\alpha = \\dfrac{${Fmax}}{${tx(m * GZ, 1)}} \\approx ${tx(Fmax / (m * GZ), 4)}$`, `$\\alpha ${resd(alpha, 1)}$`],
+        [`$m g = ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(m * GZ, kg, "N")}$`, `$\\sin\\alpha = \\dfrac{${Fmax}}{${tx(m * GZ, kg)}} \\approx ${tx(Fmax / (m * GZ), ks)}$`, `$\\alpha ${resd(alpha, 1)}$`],
       );
     },
   },
@@ -675,6 +689,7 @@ export const DODATNE_FIZ_SS = [
       if (level === 1) {
         if (r.next() < 0.5) {
           const F = P.kt * Fg;
+          const k = mestaZa(Fg, 1, (y) => P.kt * y, 0);
           return T(
             `${P.acc[0].toUpperCase() + P.acc.slice(1)} z maso $${m}\\ \\mathrm{kg}$ potiskamo po ${P.on} s stalno hitrostjo. Koeficient trenja je $${tx(P.kt)}$. S kolikšno vodoravno silo ${P.z ? "jo" : "ga"} potiskamo? Zaokroži na celo število.`,
             num(F, "N", 0, [M(P.kt * m, "Sila trenja je sorazmerna sili podlage (teži), ne masi; pomnoži še z $g$."), M(Fg, "Pri stalni hitrosti je potisna sila enaka sili trenja, ne teži.")]),
@@ -682,7 +697,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", m, "kg"), `k_{tr} = ${tx(P.kt)}`, K.g],
             ["F"],
             ["F = F_{tr} = k_{tr} \\cdot F_N = k_{tr}\\, m g"],
-            [`$F_N = m g = ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Fg, 1, "N")}$`, `$F = k_{tr} F_N = ${tx(P.kt)} \\cdot ${qty(tx(Fg, 1), "N")} ${res(F, 0, "N")}$`],
+            [`$F_N = m g = ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Fg, k, "N")}$`, `$F = k_{tr} F_N = ${tx(P.kt)} \\cdot ${qty(tx(Fg, k), "N")} ${res(F, 0, "N")}$`],
           );
         }
         const k = r.dec(0.15, 0.7, 2);
@@ -717,6 +732,7 @@ export const DODATNE_FIZ_SS = [
           const Ft = P.kt * Fg;
           const F = r.int(Math.ceil(Ft * 1.15), Math.floor(Ft * 2));
           const a = (F - Ft) / m;
+          const kf = mestaZa(F - Ft, 1, (y) => y / m, 2);
           return T(
             `${n} vleče ${P.acc} z maso $${m}\\ \\mathrm{kg}$ po ${P.on} z vodoravno silo $${F}\\ \\mathrm{N}$. Koeficient trenja je $${tx(P.kt)}$. Kolikšen je pospešek? Zaokroži na dve decimalki.`,
             num(a, "m/s²", 2, [M(F / m, "Pozabil si odšteti silo trenja."), M((F + Ft) / m, "Sila trenja nasprotuje gibanju, zato jo odštej.")]),
@@ -724,7 +740,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", m, "kg"), dat("F", F, "N"), `k_{tr} = ${tx(P.kt)}`, K.g],
             ["a"],
             ["F_{tr} = k_{tr}\\, m g", "a = \\dfrac{F - F_{tr}}{m}"],
-            [`$F_{tr} = ${tx(P.kt)} \\cdot ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Ft, 1, "N")}$`, `$F_r = ${F} - ${tx(Ft, 1)}\\ \\mathrm{N} ${res(F - Ft, 1, "N")}$`, `$a = \\dfrac{F_r}{m} ${res(a, 2, "m/s^2")}$`],
+            [`$F_{tr} = ${tx(P.kt)} \\cdot ${m} \\cdot ${G_TEX}\\ \\mathrm{N} ${res(Ft, kf, "N")}$`, `$F_r = ${F} - ${tx(Ft, kf)}\\ \\mathrm{N} ${res(F - Ft, kf, "N")}$`, `$a = \\dfrac{F_r}{m} ${res(a, 2, "m/s^2")}$`],
           );
         }
         const k = r.pick([0.7, 0.5, 0.3, 0.1]);
@@ -732,6 +748,7 @@ export const DODATNE_FIZ_SS = [
         const vk = r.int(30, 110);
         const v = vk / 3.6;
         const s = (v * v) / (2 * k * GZ);
+        const dv = mestaZa(v, 2, (y) => (y * y) / (2 * k * GZ), 1);
         return T(
           `Avto vozi po ${podl} s hitrostjo $${vk}\\ \\mathrm{km/h}$ in zavira z blokiranimi kolesi. Koeficient trenja med gumami in podlago je $${tx(k)}$. Kolikšna je zavorna pot? Zaokroži na eno decimalko.`,
           num(s, "m", 1, [M((vk * vk) / (2 * k * GZ), "Si hitrost pretvoril v m/s?"), M((v * v) / (k * GZ), "Si pozabil deliti z 2?")]),
@@ -739,7 +756,7 @@ export const DODATNE_FIZ_SS = [
           [dat("v", vk, "km/h"), `k_{tr} = ${tx(k)}`, K.g],
           ["s"],
           ["a = k_{tr}\\, g", "s = \\dfrac{v^2}{2a}"],
-          [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, 2)} ${qty(tx(v, 2), "m/s")}$`, `$a = ${tx(k)} \\cdot ${G_TEX}\\ \\mathrm{m/s^2} ${res(k * GZ, 3, "m/s^2")}$`, `$s = \\dfrac{v^2}{2a} ${res(s, 1, "m")}$`],
+          [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, dv)} ${qty(tx(v, dv), "m/s")}$`, `$a = ${tx(k)} \\cdot ${G_TEX}\\ \\mathrm{m/s^2} ${res(k * GZ, 3, "m/s^2")}$`, `$s = \\dfrac{v^2}{2a} ${res(s, 1, "m")}$`],
         );
       }
       const kind = r.pick(["dol", "gor", "kot"]);
@@ -763,6 +780,7 @@ export const DODATNE_FIZ_SS = [
       const c = Math.cos(rad(a));
       if (kind === "dol") {
         const acc = GZ * (s - k * c);
+        const d = 4 + dodatnaMesta((e) => GZ * (roundHalfUp(s, 4 + e) - k * roundHalfUp(c, 4 + e)), acc, 2);
         const ctx = r.pick([`Sani drsijo po bregu z naklonom $${a}^\\circ$`, `Paket drsi po nagnjeni rampi (naklon $${a}^\\circ$)`, `Smučar se brez odrivanja spušča po strmini z naklonom $${a}^\\circ$`]);
         return T(
           `${ctx}; koeficient trenja je $${tx(k)}$. Kolikšen je pospešek? Zaokroži na dve decimalki.`,
@@ -771,11 +789,13 @@ export const DODATNE_FIZ_SS = [
           [`\\alpha = ${a}^\\circ`, `k_{tr} = ${tx(k)}`, K.g],
           ["a"],
           ["F_\\parallel = mg\\sin\\alpha,\\ F_N = mg\\cos\\alpha", "a = g(\\sin\\alpha - k_{tr}\\cos\\alpha)"],
-          [`$\\sin ${a}^\\circ \\approx ${tx(s, 4)},\\ \\cos ${a}^\\circ \\approx ${tx(c, 4)}$`, `$m a = mg\\sin\\alpha - k_{tr}\\, mg\\cos\\alpha$`, `$a = ${G_TEX} \\cdot (${tx(s, 4)} - ${tx(k)} \\cdot ${tx(c, 4)})\\ \\mathrm{m/s^2} ${res(acc, 2, "m/s^2")}$`],
+          [`$\\sin ${a}^\\circ \\approx ${tx(s, d)},\\ \\cos ${a}^\\circ \\approx ${tx(c, d)}$`, `$m a = mg\\sin\\alpha - k_{tr}\\, mg\\cos\\alpha$`, `$a = ${G_TEX} \\cdot (${tx(s, d)} - ${tx(k)} \\cdot ${tx(c, d)})\\ \\mathrm{m/s^2} ${res(acc, 2, "m/s^2")}$`],
         );
       }
       const mm = r.int(15, 90);
       const F = mm * GZ * (s + k * c);
+      const [Fd, Ft] = [mm * GZ * s, mm * GZ * k * c];
+        const d = 1 + dodatnaMesta((e) => roundHalfUp(Fd, 1 + e) + roundHalfUp(Ft, 1 + e), F, 0);
       return T(
         `Delavec potiska zaboj z maso $${mm}\\ \\mathrm{kg}$ s stalno hitrostjo navzgor po klancu z naklonom $${a}^\\circ$. Sila je vzporedna s klancem, koeficient trenja je $${tx(k)}$. S kolikšno silo potiska? Zaokroži na celo število.`,
         num(F, "N", 0, [M(mm * GZ * (s - k * c), "Pri gibanju navzgor trenje deluje navzdol po klancu – prišteje se."), M(mm * GZ * s, "Pozabil si na trenje."), M(mm * GZ * (s + k), "Sila podlage na klancu je $mg\\cos\\alpha$.")]),
@@ -783,7 +803,7 @@ export const DODATNE_FIZ_SS = [
         [dat("m", mm, "kg"), `\\alpha = ${a}^\\circ`, `k_{tr} = ${tx(k)}`, K.g],
         ["F"],
         ["F = mg\\sin\\alpha + k_{tr}\\, mg\\cos\\alpha"],
-        [`$mg\\sin\\alpha = ${mm} \\cdot ${G_TEX} \\cdot ${tx(s, 4)}\\ \\mathrm{N} ${res(mm * GZ * s, 1, "N")}$`, `$F_{tr} = ${tx(k)} \\cdot ${mm} \\cdot ${G_TEX} \\cdot ${tx(c, 4)}\\ \\mathrm{N} ${res(mm * GZ * k * c, 1, "N")}$`, `$F = ${tx(mm * GZ * s, 1)} + ${tx(mm * GZ * k * c, 1)}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
+        [`$mg\\sin\\alpha = ${mm} \\cdot ${G_TEX} \\cdot ${tx(s, 4)}\\ \\mathrm{N} ${res(Fd, d, "N")}$`, `$F_{tr} = ${tx(k)} \\cdot ${mm} \\cdot ${G_TEX} \\cdot ${tx(c, 4)}\\ \\mathrm{N} ${res(Ft, d, "N")}$`, `$F = ${tx(Fd, d)} + ${tx(Ft, d)}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
       );
     },
   },
@@ -862,7 +882,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", m, "kg"), dat("v", vk, "km/h"), dat("\\Delta t", tx(t), "s")],
             ["F"],
             ["F \\Delta t = \\Delta G = m v"],
-            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, 2)} ${qty(tx(vk / 3.6, 2), "m/s")}$`, `$\\Delta G = m v ${res(m * (vk / 3.6), 0, "kg\\,m/s")}$`, `$F = \\dfrac{\\Delta G}{\\Delta t} ${res(F, 0, "N")}$`],
+            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, 2)} ${qty(tx(vk / 3.6, 2), "m/s")}$`, `$\\Delta G = m v = ${m} \\cdot \\dfrac{${vk}}{3{,}6}\\ \\mathrm{kg\\,m/s} ${res(m * (vk / 3.6), mestaZa(m * (vk / 3.6), 0, (y) => y / t, 0), "kg\\,m/s")}$`, `$F = \\dfrac{\\Delta G}{\\Delta t} ${res(F, 0, "N")}$`],
           );
         }
         const m = r.dec(0.41, 0.45, 2);
@@ -895,7 +915,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m_1", m1, "kg"), dat("m_2", m2, "kg"), dat("v_1", tx(v1), "m/s"), dat("t", t, "s")],
           ["d"],
           ["m_1 v_1 = m_2 v_2", "d = (v_1 + v_2)\\, t"],
-          [`$v_2 = \\dfrac{m_1 v_1}{m_2} = \\dfrac{${m1} \\cdot ${tx(v1)}}{${m2}}\\ \\mathrm{m/s} ${res(v2, 3, "m/s")}$`, `$d = (v_1 + v_2)\\, t = (${tx(v1)} + ${tx(v2, 3)}) \\cdot ${t}\\ \\mathrm{m} ${res(d, 1, "m")}$`],
+          [`$v_2 = \\dfrac{m_1 v_1}{m_2} = \\dfrac{${m1} \\cdot ${tx(v1)}}{${m2}}\\ \\mathrm{m/s} ${res(v2, 3, "m/s")}$`, `$d = (v_1 + v_2)\\, t = \\left(${tx(v1)} + \\dfrac{${m1} \\cdot ${tx(v1)}}{${m2}}\\right) \\cdot ${t}\\ \\mathrm{m} ${res(d, 1, "m")}$`],
         );
       }
       const V = r.pick([
@@ -932,12 +952,13 @@ export const DODATNE_FIZ_SS = [
           gi,
           ["v"],
           ["m_1 v_1 = (m_1 + m_2)\\, v"],
-          [conv, `$G = m_1 v_1 ${res(m1 * v1, 2, "kg\\,m/s")}$`, `$v = \\dfrac{m_1 v_1}{m_1 + m_2} ${res(v, d, "m/s")}$`],
+          [conv, `$G = m_1 v_1 = ${qty(tx(roundHalfUp(m1 * v1, 3)), "kg\\,m/s")}$`, `$v = \\dfrac{m_1 v_1}{m_1 + m_2} = \\dfrac{${tx(m1)} \\cdot ${tx(v1)}}{${tx(m1)} + ${tx(m2)}}\\ \\mathrm{m/s} ${res(v, d, "m/s")}$`],
         );
       }
       const W1 = (m1 * v1 * v1) / 2;
       const W2 = ((m1 + m2) * v * v) / 2;
       const dW = W1 - W2;
+      const e1 = 1 + dodatnaMesta((e) => roundHalfUp(W1, 1 + e) - roundHalfUp(W2, 1 + e), dW, 0);
       return T(
         `${intro} Koliko kinetične energije se pri trku pretvori v druge oblike (notranjo energijo, deformacijo)? Zaokroži na celo število.`,
         num(dW, "J", 0, [M(W2, "To je kinetična energija po trku; vprašanje sprašuje po razliki."), M(W1, "To je začetna kinetična energija; od nje odštej energijo po trku."), M(0, "Pri neprožnem trku se kinetična energija ne ohrani.")]),
@@ -945,7 +966,7 @@ export const DODATNE_FIZ_SS = [
         gi,
         ["\\Delta W_k"],
         ["m_1 v_1 = (m_1 + m_2)\\, v", "W_k = \\dfrac{m v^2}{2}", "\\Delta W_k = W_{k1} - W_{k2}"],
-        [conv, `$v = \\dfrac{m_1 v_1}{m_1 + m_2} ${res(v, 4, "m/s")}$`, `$W_{k1} = \\dfrac{m_1 v_1^2}{2} ${res(W1, 1, "J")},\\quad W_{k2} = \\dfrac{(m_1 + m_2) v^2}{2} ${res(W2, 1, "J")}$`, `$\\Delta W_k = W_{k1} - W_{k2} ${res(dW, 0, "J")}$`],
+        [conv, `$v = \\dfrac{m_1 v_1}{m_1 + m_2} ${res(v, 4, "m/s")}$`, `$W_{k1} = \\dfrac{m_1 v_1^2}{2} ${res(W1, mestaIzpisa(W1, 0, e1), "J")},\\quad W_{k2} = \\dfrac{(m_1 + m_2) v^2}{2} = \\dfrac{(m_1 v_1)^2}{2(m_1 + m_2)} ${res(W2, e1, "J")}$`, `$\\Delta W_k = W_{k1} - W_{k2} ${res(dW, 0, "J")}$`],
       );
     },
   },
@@ -970,6 +991,7 @@ export const DODATNE_FIZ_SS = [
           const un = mm ? "mm/s" : "m/s";
           const v = ((2 * Math.PI * rr) / t0) * f;
           const d = mm ? 2 : v < 1 ? 3 : 2;
+          const ko = mestaZa(2 * Math.PI * rr, 3, (y) => (y / t0) * f, d);
           return T(
             `${O.what} kroži po krožnici s polmerom $${qty(tx(rr), "m")}$ in naredi en obhod v $${qty(t0, "s")}$. Kolikšna je obodna hitrost${mm ? " v mm/s" : ""}? Zaokroži ${dw(d)}.`,
             num(v, un, d, [M(v / 2, "Obseg krožnice je $2\\pi r$, ne $\\pi r$."), M((rr / t0) * f, "V enem obhodu telo prepotuje obseg krožnice, ne polmera."), M(((2 * Math.PI * t0) / rr) * f, "Si delil v obratnem vrstnem redu?")]),
@@ -977,7 +999,7 @@ export const DODATNE_FIZ_SS = [
             [dat("r", tx(rr), "m"), dat("t_0", t0, "s")],
             ["v"],
             ["v = \\dfrac{2\\pi r}{t_0}"],
-            [`$o = 2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, 3, "m")}$`, `$v = \\dfrac{o}{t_0}${mm ? ` \\approx ${qty(sci(v / 1000, 3), "m/s")}` : ""} ${res(v, d, un)}$`],
+            [`$o = 2\\pi r = 2\\pi \\cdot ${qty(tx(rr), "m")} ${res(2 * Math.PI * rr, ko, "m")}$`, `$v = \\dfrac{o}{t_0}${mm ? ` ${resPot(v / 1000, 3, (y) => y * 1000, d, "m/s")}` : ""} ${res(v, d, un)}$`],
           );
         }
         const v = r.dec(5, 25, 1);
@@ -1005,6 +1027,7 @@ export const DODATNE_FIZ_SS = [
           const rr = r.dec(O.r[0], O.r[1], 2);
           const nn = r.int(O.n[0] / 50, O.n[1] / 50) * 50;
           const v = (2 * Math.PI * rr * nn) / 60;
+          const k = mestaZa(nn / 60, 3, (y) => 2 * Math.PI * rr * y, 1);
           return T(
             `${O.what} ima polmer $${qty(tx(rr), "m")}$ in se zavrti $${nn}$-krat na minuto. Kolikšna je obodna hitrost točke na obodu? Zaokroži na eno decimalko.`,
             num(v, "m/s", 1, [M(2 * Math.PI * rr * nn, "Si frekvenco pretvoril iz obratov na minuto v obrate na sekundo?"), M(Math.PI * rr * (nn / 60), "Obseg je $2\\pi r$."), M(rr * (nn / 60), "Pozabil si na $2\\pi$: v enem obratu točka prepotuje obseg $2\\pi r$.")]),
@@ -1012,7 +1035,7 @@ export const DODATNE_FIZ_SS = [
             [dat("r", tx(rr), "m"), dat("\\nu", nn, "obr/min")],
             ["v"],
             ["v = 2\\pi r \\nu"],
-            [`$\\nu = \\dfrac{${nn}}{60\\ \\mathrm{s}} ${res(nn / 60, 3, "s^{-1}")}$`, `$v = 2\\pi \\cdot ${tx(rr)}\\ \\mathrm{m} \\cdot ${tx(nn / 60, 3)}\\ \\mathrm{s^{-1}} ${res(v, 1, "m/s")}$`],
+            [`$\\nu = \\dfrac{${nn}}{60\\ \\mathrm{s}} ${res(nn / 60, k, "s^{-1}")}$`, `$v = 2\\pi \\cdot ${tx(rr)}\\ \\mathrm{m} \\cdot ${tx(nn / 60, k)}\\ \\mathrm{s^{-1}} ${res(v, 1, "m/s")}$`],
           );
         }
         if (kind === "ovinek") {
@@ -1020,6 +1043,7 @@ export const DODATNE_FIZ_SS = [
           const rr = r.int(4, 40) * 10;
           const v = vk / 3.6;
           const a = (v * v) / rr;
+          const k = mestaZa(v, 3, (y) => (y * y) / rr, 2);
           const who = r.pick(["Avtobus", "Motorist", "Vlak", "Avto"]);
           return T(
             `${who} pelje skozi ovinek s polmerom $${rr}\\ \\mathrm{m}$ s hitrostjo $${vk}\\ \\mathrm{km/h}$. Kolikšen je radialni pospešek? Zaokroži na dve decimalki.`,
@@ -1028,7 +1052,7 @@ export const DODATNE_FIZ_SS = [
             [dat("v", vk, "km/h"), dat("r", rr, "m")],
             ["a_r"],
             ["a_r = \\dfrac{v^2}{r}"],
-            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, 3)} ${qty(tx(v, 3), "m/s")}$`, `$a_r = \\dfrac{v^2}{r} = \\dfrac{(${tx(v, 3)})^2}{${rr}}\\ \\mathrm{m/s^2} ${res(a, 2, "m/s^2")}$`],
+            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, k)} ${qty(tx(v, k), "m/s")}$`, `$a_r = \\dfrac{v^2}{r} = \\dfrac{(${tx(v, k)})^2}{${rr}}\\ \\mathrm{m/s^2} ${res(a, 2, "m/s^2")}$`],
           );
         }
         const rr = r.dec(0.3, 2, 1);
@@ -1041,7 +1065,7 @@ export const DODATNE_FIZ_SS = [
           [dat("r", tx(rr), "m"), dat("t_0", tx(t0), "s")],
           ["a_r"],
           ["v = \\dfrac{2\\pi r}{t_0}", "a_r = \\dfrac{v^2}{r}"],
-          [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res((2 * Math.PI * rr) / t0, 3, "m/s")}$`, `$a_r = \\dfrac{v^2}{r} ${res(a, 1, "m/s^2")}$`],
+          [`$v = \\dfrac{2\\pi \\cdot ${tx(rr)}}{${tx(t0)}}\\ \\mathrm{m/s} ${res((2 * Math.PI * rr) / t0, mestaZa((2 * Math.PI * rr) / t0, 3, (y) => (y * y) / rr, 1), "m/s")}$`, `$a_r = \\dfrac{v^2}{r} ${res(a, 1, "m/s^2")}$`],
         );
       }
       const kind = r.pick(["trenje", "centrifuga", "vrvica"]);
@@ -1049,6 +1073,7 @@ export const DODATNE_FIZ_SS = [
         const k = r.pick([0.8, 0.7, 0.5, 0.3, 0.15]);
         const rr = r.int(3, 30) * 10;
         const v = Math.sqrt(k * GZ * rr);
+        const d = mestaZa(v, 2, (y) => y * 3.6, 0);
         return T(
           `S kolikšno največjo hitrostjo lahko avto pelje skozi vodoraven ovinek s polmerom $${rr}\\ \\mathrm{m}$, da ga ne zanese? Koeficient lepenja med gumami in cesto je $${tx(k)}$. Rezultat zapiši v km/h in zaokroži na celo število.`,
           num(v * 3.6, "km/h", 0, [M(v, "Rezultat moraš pretvoriti v km/h."), M(k * GZ * rr * 3.6, "Pozabil si koreniti."), M(Math.sqrt(GZ * rr) * 3.6, "Upoštevaj koeficient lepenja.")]),
@@ -1056,7 +1081,7 @@ export const DODATNE_FIZ_SS = [
           [dat("r", rr, "m"), `k_l = ${tx(k)}`, K.g],
           ["v_{max}"],
           ["\\dfrac{m v^2}{r} = k_l\\, m g", "v = \\sqrt{k_l\\, g\\, r}"],
-          [`$\\dfrac{m v^2}{r} = k_l m g \\Rightarrow v = \\sqrt{k_l g r}$`, `$v = \\sqrt{${tx(k)} \\cdot ${G_TEX} \\cdot ${rr}}\\ \\mathrm{m/s} ${res(v, 2, "m/s")}$`, `$v = ${tx(v, 2)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v * 3.6, 0, "km/h")}$`],
+          [`$\\dfrac{m v^2}{r} = k_l m g \\Rightarrow v = \\sqrt{k_l g r}$`, `$v = \\sqrt{${tx(k)} \\cdot ${G_TEX} \\cdot ${rr}}\\ \\mathrm{m/s} ${res(v, d, "m/s")}$`, `$v = ${tx(v, d)} \\cdot 3{,}6\\ \\mathrm{km/h} ${res(v * 3.6, 0, "km/h")}$`],
         );
       }
       if (kind === "centrifuga") {
@@ -1064,6 +1089,7 @@ export const DODATNE_FIZ_SS = [
         const N = r.pick([100, 200, 500, 1000, 2000, 3000]);
         const a = N * GZ;
         const nu = Math.sqrt(a / rr) / (2 * Math.PI);
+        const [w, dn] = [Math.sqrt(a / rr), mestaZa(nu, 2, (y) => y * 60, 0)];
         const what = r.pick(["Laboratorijska centrifuga", "Centrifuga za ločevanje krvi", "Centrifuga za sok"]);
         return T(
           `${what} ima epruvete na razdalji $${qty(tx(rr), "m")}$ od osi. Koliko obratov na minuto mora narediti, da je radialni pospešek ${N}-krat večji od $g$? Zaokroži na celo število.`,
@@ -1072,21 +1098,22 @@ export const DODATNE_FIZ_SS = [
           [dat("r", tx(rr), "m"), `a_r = ${N}\\, g`, K.g],
           ["\\nu"],
           ["a_r = \\omega^2 r", "\\omega = 2\\pi\\nu"],
-          [`$a_r = ${N} \\cdot ${G_TEX}\\ \\mathrm{m/s^2} ${res(a, 0, "m/s^2")}$`, `$\\omega = \\sqrt{\\dfrac{a_r}{r}} ${res(Math.sqrt(a / rr), 1, "s^{-1}")}$`, `$\\nu = \\dfrac{\\omega}{2\\pi} ${res(nu, 2, "s^{-1}")}$`, `$\\nu = ${tx(nu, 2)} \\cdot 60\\ \\mathrm{min^{-1}} ${res(nu * 60, 0, "min^{-1}")}$`],
+          [`$a_r = ${N} \\cdot ${G_TEX}\\ \\mathrm{m/s^2} ${res(a, 0, "m/s^2")}$`, `$\\omega = \\sqrt{\\dfrac{a_r}{r}} ${res(w, mestaZa(w, 1, (y) => y / (2 * Math.PI), dn), "s^{-1}")}$`, `$\\nu = \\dfrac{\\omega}{2\\pi} ${res(nu, dn, "s^{-1}")}$`, `$\\nu = ${tx(nu, dn)} \\cdot 60\\ \\mathrm{min^{-1}} ${res(nu * 60, 0, "min^{-1}")}$`],
         );
       }
       const m = r.dec(0.1, 1.5, 1);
       const rr = r.dec(0.4, 1.5, 1);
       const nn = r.int(40, 180);
       const F = m * 4 * Math.PI * Math.PI * rr * (nn / 60) ** 2;
+      const v = (2 * Math.PI * rr * nn) / 60;
       return T(
-        `Kroglo z maso $${qty(tx(m), "kg")}$ vrtimo na vrvici dolžine $${qty(tx(rr), "m")}$ po vodoravni krožnici na gladki mizi; naredi $${nn}$ obratov na minuto. S kolikšno silo je napeta vrvica? Zaokroži na eno decimalko.`,
+        `Kroglo z maso $${qty(tx(m), "kg")}$ vrtimo na vrvici dolžine $${qty(tx(rr), "m")}$ po vodoravni krožnici na gladki mizi; naredi $${nn}$ ${verbOf(nn, "obrat", "obrata", "obrate", "obratov")} na minuto. S kolikšno silo je napeta vrvica? Zaokroži na eno decimalko.`,
         num(F, "N", 1, [M(m * 4 * Math.PI * Math.PI * rr * nn * nn, "Si frekvenco pretvoril v obrate na sekundo?"), M(m * 2 * Math.PI * rr * (nn / 60), "To je gibalna količina, ne sila; uporabi $F = m v^2 / r$.")]),
         "Sila vrvice je centripetalna sila. Najprej izračunaj obodno hitrost.",
         [dat("m", tx(m), "kg"), dat("r", tx(rr), "m"), dat("\\nu", nn, "obr/min")],
         ["F"],
         ["v = 2\\pi r \\nu", "F = \\dfrac{m v^2}{r}"],
-        [`$\\nu = \\dfrac{${nn}}{60\\ \\mathrm{s}} ${res(nn / 60, 3, "s^{-1}")}$`, `$v = 2\\pi r\\nu ${res(2 * Math.PI * rr * (nn / 60), 3, "m/s")}$`, `$F = \\dfrac{m v^2}{r} ${res(F, 1, "N")}$`],
+        [`$\\nu = \\dfrac{${nn}}{60\\ \\mathrm{s}} ${res(nn / 60, 3, "s^{-1}")}$`, `$v = 2\\pi r\\nu = 2\\pi \\cdot ${tx(rr)} \\cdot \\dfrac{${nn}}{60}\\ \\mathrm{m/s} ${res(v, mestaZa(v, 3, (y) => (m * y * y) / rr, 1), "m/s")}$`, `$F = \\dfrac{m v^2}{r} ${res(F, 1, "N")}$`],
       );
     },
   },
@@ -1107,6 +1134,7 @@ export const DODATNE_FIZ_SS = [
         const gg = (GRAV * B.M) / (B.R * 1e3) ** 2;
         const Mt = sci(B.M);
         if (r.next() < 0.55) {
+          const Rt = sci(B.R * 1e3, mestaPot(B.R * 1e3, 2, (y) => (GRAV * B.M) / (y * y), 2));
           return T(
             `Kolikšen je težni pospešek na površju ${B.gen}? Masa je $${Mt}\\ \\mathrm{kg}$, polmer $${B.R}\\ \\mathrm{km}$, $G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$. Zaokroži na dve decimalki.`,
             num(gg, "m/s²", 2, [M((GRAV * B.M) / (B.R * 1e3) / 1e6, "Polmer je treba kvadrirati."), M((GRAV * B.M) / (B.R * 1e3), "Polmer je treba kvadrirati.")]),
@@ -1114,11 +1142,12 @@ export const DODATNE_FIZ_SS = [
             [dat("M", Mt, "kg"), dat("R", B.R, "km"), K.G],
             ["g"],
             ["g = \\dfrac{G M}{R^2}"],
-            [`$R = ${B.R}\\ \\mathrm{km} = ${qty(sci(B.R * 1e3), "m")}$`, `$g = \\dfrac{6{,}67 \\cdot 10^{-11} \\cdot ${Mt}}{(${sci(B.R * 1e3)})^2}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
+            [`$R = ${B.R}\\ \\mathrm{km} = ${qty(Rt, "m")}$`, `$g = \\dfrac{6{,}67 \\cdot 10^{-11} \\cdot ${Mt}}{(${Rt})^2}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
           );
         }
         const m = r.int(55, 140);
         const F = m * gg;
+        const Rt = sci(B.R * 1e3, mestaPot(B.R * 1e3, 2, (y) => (GRAV * m * B.M) / (y * y), 0));
         return T(
           `Astronavt z opremo ima maso $${m}\\ \\mathrm{kg}$. S kolikšno silo ga privlači ${B.name} (masa $${Mt}\\ \\mathrm{kg}$, polmer $${B.R}\\ \\mathrm{km}$), ko stoji na površju? $G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$. Zaokroži na celo število.`,
           num(F, "N", 0, [M(m * GZ, "To je teža na Zemlji; uporabi maso in polmer drugega nebesnega telesa."), M((GRAV * B.M * m) / (B.R * 1e3), "Razdaljo je treba kvadrirati.")]),
@@ -1126,7 +1155,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", m, "kg"), dat("M", Mt, "kg"), dat("R", B.R, "km"), K.G],
           ["F_g"],
           ["F_g = G\\dfrac{m M}{R^2}"],
-          [`$R = ${qty(sci(B.R * 1e3), "m")}$`, `$F_g = 6{,}67 \\cdot 10^{-11} \\cdot \\dfrac{${m} \\cdot ${Mt}}{(${sci(B.R * 1e3)})^2}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
+          [`$R = ${qty(Rt, "m")}$`, `$F_g = 6{,}67 \\cdot 10^{-11} \\cdot \\dfrac{${m} \\cdot ${Mt}}{(${Rt})^2}\\ \\mathrm{N} ${res(F, 0, "N")}$`],
         );
       }
       const consts = `($G = 6{,}67 \\cdot 10^{-11}\\ \\mathrm{N\\,m^2/kg^2}$, $M_Z = 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg}$, $R_Z = 6370\\ \\mathrm{km}$)`;
@@ -1155,7 +1184,7 @@ export const DODATNE_FIZ_SS = [
           gi(h),
           ["v"],
           ["v = \\sqrt{\\dfrac{G M_Z}{R_Z + h}}"],
-          [`$r = R_Z + h = ${RZ + h}\\ \\mathrm{km} = ${qty(sci(rr, 3), "m")}$`, `$v = \\sqrt{\\dfrac{G M_Z}{r}} ${res(v * 1000, 0, "m/s")}$`, `$v ${res(v, 2, "km/s")}$`],
+          [`$r = R_Z + h = ${RZ + h}\\ \\mathrm{km} = ${qty(sci(rr, 3), "m")}$`, `$v = \\sqrt{\\dfrac{G M_Z}{r}} ${res(v * 1000, mestaZa(v * 1000, 0, (y) => y / 1000, 2), "m/s")}$`, `$v ${res(v, 2, "km/s")}$`],
         );
       }
       const kind = r.pick(["visina", "perioda", "kepler"]);
@@ -1179,6 +1208,8 @@ export const DODATNE_FIZ_SS = [
         const rr = (RZ + h) * 1e3;
         const v = Math.sqrt((GRAV * MZ) / rr);
         const t0 = (2 * Math.PI * rr) / v / 60;
+        const dt = mestaZa(t0 * 60, 0, (y) => y / 60, 1);
+        const dv = mestaZa(v, 0, (y) => (2 * Math.PI * rr) / y / 60, 1);
         return T(
           `Koliko minut traja en obhod satelita, ki kroži na višini $${h}\\ \\mathrm{km}$ nad površjem Zemlje? ${consts} Zaokroži na eno decimalko.`,
           num(t0, "min", 1, [M(t0 * 60, "Rezultat pretvori iz sekund v minute."), M((2 * Math.PI * h * 1e3) / Math.sqrt((GRAV * MZ) / (h * 1e3)) / 60, "Polmer tira je $R_Z + h$.")]),
@@ -1186,7 +1217,7 @@ export const DODATNE_FIZ_SS = [
           [dat("h", h, "km"), K.G, K.MZ, K.RZ],
           ["t_0"],
           ["v = \\sqrt{\\dfrac{G M_Z}{r}}", "t_0 = \\dfrac{2\\pi r}{v}"],
-          [`$r = ${RZ + h}\\ \\mathrm{km}$`, `$v = \\sqrt{\\dfrac{G M_Z}{r}} ${res(v, 0, "m/s")}$`, `$t_0 = \\dfrac{2\\pi r}{v} ${res(t0 * 60, 0, "s")} ${res(t0, 1, "min")}$`],
+          [`$r = ${RZ + h}\\ \\mathrm{km}$`, `$v = \\sqrt{\\dfrac{G M_Z}{r}} ${res(v, dv, "m/s")}$`, `$t_0 = \\dfrac{2\\pi r}{v} ${res(t0 * 60, dt, "s")} ${res(t0, 1, "min")}$`],
         );
       }
       const P = r.pick([
@@ -1212,7 +1243,7 @@ export const DODATNE_FIZ_SS = [
       const Tl = r.dec(1.5, 30, 1);
       const a = Tl ** (2 / 3);
       return T(
-        `Komet kroži okoli Sonca z obhodnim časom $${tx(Tl)}$ let (Zemlja: $1\\ \\mathrm{a.\\,e.}$, $1$ leto). Kolikšna je velika polos njegovega tira v astronomskih enotah? Zaokroži na dve decimalki.`,
+        `Komet kroži okoli Sonca z obhodnim časom $${tx(Tl)}$ ${Number.isInteger(Tl) ? verbOf(Tl, "leto", "leti", "leta", "let") : "leta"} (Zemlja: $1\\ \\mathrm{a.\\,e.}$, $1$ leto). Kolikšna je velika polos njegovega tira v astronomskih enotah? Zaokroži na dve decimalki.`,
         num(a, "a. e.", 2, [M(Tl ** 1.5, "Si obrnil eksponent? Iz $t_0^2 \\propto r^3$ sledi $r \\propto t_0^{2/3}$."), M(Math.sqrt(Tl), "Velja $r^3 \\propto t_0^2$, zato koreniš s tretjim korenom.")], { unitAlternatives: ["ae", "a.e.", "AU", "au"] }),
         "Uporabi 3. Keplerjev zakon: razmerje $r^3/t_0^2$ je za vse planete in komete enako kot za Zemljo.",
         [`t_0 = ${tx(Tl)}\\ \\text{let}`, "r_Z = 1\\ \\mathrm{a.\\,e.},\\ t_Z = 1\\ \\text{leto}"],
@@ -1249,7 +1280,7 @@ export const DODATNE_FIZ_SS = [
           [dat("l", tx(l), "m"), dat("\\Delta T", dT, "K"), at],
           ["\\Delta l"],
           ["\\Delta l = \\alpha\\, l\\, \\Delta T"],
-          [`$\\Delta l = ${S.at} \\cdot 10^{-5}\\ \\mathrm{K^{-1}} \\cdot ${qty(tx(l), "m")} \\cdot ${qty(dT, "K")} ${res(dl / 1000, 6, "m")}$`, `$\\Delta l ${res(dl, d, "mm")}$`],
+          [`$\\Delta l = ${S.at} \\cdot 10^{-5}\\ \\mathrm{K^{-1}} \\cdot ${qty(tx(l), "m")} \\cdot ${qty(dT, "K")} ${res(dl / 1000, mestaZa(dl / 1000, 6, (y) => y * 1000, d), "m")}$`, `$\\Delta l ${res(dl, d, "mm")}$`],
         );
       }
       if (level === 2) {
@@ -1268,7 +1299,7 @@ export const DODATNE_FIZ_SS = [
             [dat("l", tx(l), "m"), `t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`, at],
             ["\\Delta l"],
             ["\\Delta T = t_2 - t_1", "\\Delta l = \\alpha\\, l\\, \\Delta T"],
-            [`$\\Delta T = ${t2} - (${t1}) = ${dT}\\ \\mathrm{K}$`, `$\\Delta l = ${S.at} \\cdot 10^{-5} \\cdot ${tx(l)} \\cdot ${dT}\\ \\mathrm{m} ${res(dl / 1000, 6, "m")}$`, `$\\Delta l ${res(dl, d, "mm")}$`],
+            [`$\\Delta T = ${t2} - (${t1}) = ${dT}\\ \\mathrm{K}$`, `$\\Delta l = ${S.at} \\cdot 10^{-5} \\cdot ${tx(l)} \\cdot ${dT}\\ \\mathrm{m} ${res(dl / 1000, mestaZa(dl / 1000, 6, (y) => y * 1000, d), "m")}$`, `$\\Delta l ${res(dl, d, "mm")}$`],
           );
         }
         if (kind === "tekocina") {
@@ -1318,6 +1349,7 @@ export const DODATNE_FIZ_SS = [
         const dT = r.int(20, 70);
         const as = 0.9e-5;
         const over = (L.b - 3 * as) * V * dT;
+        const k = 3 + dodatnaMesta((e) => roundHalfUp(L.b * V * dT, 3 + e) - roundHalfUp(3 * as * V * dT, 3 + e), over, 2);
         return T(
           `Steklena posoda je pri sobni temperaturi do roba napolnjena z ${L.what} ($${V}\\ \\mathrm{mL}$). Posodo s tekočino segrejemo za $${dT}\\ \\mathrm{K}$. Koliko mililitrov tekočine izteče? ($\\beta = ${L.bt}\\ \\mathrm{K^{-1}}$, za steklo $\\alpha = 0{,}9 \\cdot 10^{-5}\\ \\mathrm{K^{-1}}$) Zaokroži na dve decimalki.`,
           num(over, "mL", 2, [M(L.b * V * dT, "Razteza se tudi posoda – njena prostornina se poveča za $3\\alpha V \\Delta T$."), M((L.b - as) * V * dT, "Za prostornino posode uporabi $3\\alpha$, ne $\\alpha$.")]),
@@ -1325,7 +1357,7 @@ export const DODATNE_FIZ_SS = [
           [dat("V", V, "mL"), dat("\\Delta T", dT, "K"), `\\beta_{tek} = ${L.bt}\\ \\mathrm{K^{-1}}`, "\\alpha_{st} = 0{,}9 \\cdot 10^{-5}\\ \\mathrm{K^{-1}}"],
           ["\\Delta V_{izt}"],
           ["\\Delta V = \\beta\\, V\\, \\Delta T", "\\beta_{st} = 3\\alpha_{st}", "\\Delta V_{izt} = (\\beta_{tek} - 3\\alpha_{st})\\, V\\, \\Delta T"],
-          [`$\\Delta V_{tek} = ${L.bt} \\cdot ${V} \\cdot ${dT}\\ \\mathrm{mL} ${res(L.b * V * dT, 3, "mL")}$`, `$\\Delta V_{pos} = 3 \\cdot 0{,}9 \\cdot 10^{-5} \\cdot ${V} \\cdot ${dT}\\ \\mathrm{mL} ${res(3 * as * V * dT, 3, "mL")}$`, `$\\Delta V_{izt} = \\Delta V_{tek} - \\Delta V_{pos} ${res(over, 2, "mL")}$`],
+          [`$\\Delta V_{tek} = ${L.bt} \\cdot ${V} \\cdot ${dT}\\ \\mathrm{mL} ${res(L.b * V * dT, k, "mL")}$`, `$\\Delta V_{pos} = 3 \\cdot 0{,}9 \\cdot 10^{-5} \\cdot ${V} \\cdot ${dT}\\ \\mathrm{mL} ${res(3 * as * V * dT, k, "mL")}$`, `$\\Delta V_{izt} = \\Delta V_{tek} - \\Delta V_{pos} ${res(over, 2, "mL")}$`],
         );
       }
       const M2 = r.pick([
@@ -1338,6 +1370,7 @@ export const DODATNE_FIZ_SS = [
       const t0 = 20;
       const dT = dd / (M2.a * d0);
       const t = t0 + dT;
+      const k = mestaZa(dT, 1, (y) => t0 + y, 0);
       return T(
         `Obroč iz ${M2.gen} ima pri $${t0}\\ ^\\circ\\mathrm{C}$ notranji premer $${d0}\\ \\mathrm{mm}$. Natakniti ga želimo na os s premerom $${qty(tx(d0 + dd, 2), "mm")}$. Na kolikšno temperaturo moramo obroč najmanj segreti? ($\\alpha = ${M2.at} \\cdot 10^{-5}\\ \\mathrm{K^{-1}}$) Zaokroži na celo število.`,
         num(t, "°C", 0, [M(dT, "To je potrebna sprememba temperature; prištej še začetno temperaturo."), M(t0 + (2 * dd) / (M2.a * d0), "Razlika premerov je že celotno povečanje premera – ne uporabljaj polmera.")], { unitAlternatives: ["C", "stopinj"] }),
@@ -1345,7 +1378,7 @@ export const DODATNE_FIZ_SS = [
         [dat("d_0", d0, "mm"), dat("d_{os}", tx(d0 + dd, 2), "mm"), `t_0 = ${t0}\\ ^\\circ\\mathrm{C}`, `\\alpha = ${M2.at} \\cdot 10^{-5}\\ \\mathrm{K^{-1}}`],
         ["t"],
         ["\\Delta d = \\alpha\\, d_0\\, \\Delta T", "t = t_0 + \\Delta T"],
-        [`$\\Delta d = ${tx(d0 + dd, 2)} - ${d0}\\ \\mathrm{mm} = ${qty(tx(dd, 2), "mm")}$`, `$\\Delta T = \\dfrac{\\Delta d}{\\alpha d_0} = \\dfrac{${tx(dd, 2)}}{${M2.at} \\cdot 10^{-5} \\cdot ${d0}}\\ \\mathrm{K} ${res(dT, 1, "K")}$`, `$t = ${t0}\\ ^\\circ\\mathrm{C} + ${tx(dT, 1)}\\ \\mathrm{K} ${eq(t, 0)} ${tx(t, 0)}\\ ^\\circ\\mathrm{C}$`],
+        [`$\\Delta d = ${tx(d0 + dd, 2)} - ${d0}\\ \\mathrm{mm} = ${qty(tx(dd, 2), "mm")}$`, `$\\Delta T = \\dfrac{\\Delta d}{\\alpha d_0} = \\dfrac{${tx(dd, 2)}}{${M2.at} \\cdot 10^{-5} \\cdot ${d0}}\\ \\mathrm{K} ${res(dT, k, "K")}$`, `$t = ${t0}\\ ^\\circ\\mathrm{C} + ${tx(dT, k)}\\ \\mathrm{K} ${eq(t, 0)} ${tx(t, 0)}\\ ^\\circ\\mathrm{C}$`],
       );
     },
   },
@@ -1438,6 +1471,7 @@ export const DODATNE_FIZ_SS = [
         const V = r.int(2, 50);
         const t = r.int(5, 35);
         const m = (p * 1e5 * V * 1e-3 * G.M * 1e-3) / (R_GAS * KT(t));
+        const nn = (p * 1e5 * V * 1e-3) / (R_GAS * KT(t));
         return T(
           `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${G.name} ($\\mathrm{${G.f}}$, $M = ${G.M}\\ \\mathrm{g/mol}$) pri absolutnem tlaku $${p}\\ \\mathrm{bar}$ in temperaturi $${t}\\ ^\\circ\\mathrm{C}$. Kolikšna je masa plina? ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na dve decimalki.`,
           num(m, "kg", 2, [M((p * 1e5 * V * 1e-3 * G.M * 1e-3) / (R_GAS * t), "Temperaturo pretvori v kelvine."), M((p * 1e5 * V * 1e-3) / (R_GAS * KT(t)), "To je množina snovi v molih; pomnoži jo še z molsko maso.")]),
@@ -1445,7 +1479,7 @@ export const DODATNE_FIZ_SS = [
           [dat("V", V, "L"), dat("p", p, "bar"), `t = ${t}\\ ^\\circ\\mathrm{C}`, dat("M", G.M, "g/mol"), K.R],
           ["m"],
           ["p V = \\dfrac{m}{M} R T", "m = \\dfrac{p V M}{R T}"],
-          [`$p = ${qty(sci(p * 1e5, 2), "Pa")},\\ V = ${qty(sci(V * 1e-3, 1), "m^3")},\\ T = ${KT(t)}\\ \\mathrm{K},\\ M = ${qty(tx(G.M / 1000), "kg/mol")}$`, `$n = \\dfrac{pV}{RT} ${res((p * 1e5 * V * 1e-3) / (R_GAS * KT(t)), 1, "mol")}$`, `$m = n M ${res(m, 2, "kg")}$`],
+          [`$p = ${qty(sci(p * 1e5, 2), "Pa")},\\ V = ${qty(sci(V * 1e-3, 1), "m^3")},\\ T = ${KT(t)}\\ \\mathrm{K},\\ M = ${qty(tx(G.M / 1000), "kg/mol")}$`, `$n = \\dfrac{pV}{RT} ${res(nn, mestaZa(nn, 1, (y) => (y * G.M) / 1000, 2), "mol")}$`, `$m = n M ${res(m, 2, "kg")}$`],
         );
       }
       if (kind === "mehurcek") {
@@ -1539,6 +1573,8 @@ export const DODATNE_FIZ_SS = [
       const gas = r.pick(["helij", "argon", "neon"]);
       if (r.next() < 0.6) {
         const Q = 2.5 * nn * R_GAS * dT;
+        const [dWn, A] = [1.5 * nn * R_GAS * dT, -nn * R_GAS * dT];
+        const k = 1 + dodatnaMesta((e) => roundHalfUp(dWn, 1 + e) - roundHalfUp(A, 1 + e), Q, 0);
         return T(
           `Koliko toplote moramo dovesti $${tx(nn)}\\ \\mathrm{mol}$ enoatomnega plina (${gas}), da se pri stalnem tlaku segreje za $${dT}\\ \\mathrm{K}$? Notranja energija enoatomnega plina je $W_n = \\tfrac{3}{2} n R T$. ($R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$) Zaokroži na celo število.`,
           num(Q, "J", 0, [M(1.5 * nn * R_GAS * dT, "To je le sprememba notranje energije; plin pri stalnem tlaku opravi še delo $p\\Delta V = nR\\Delta T$."), M(nn * R_GAS * dT, "To je le delo plina; dodaj še spremembo notranje energije.")]),
@@ -1546,13 +1582,14 @@ export const DODATNE_FIZ_SS = [
           [dat("n", tx(nn), "mol"), dat("\\Delta T", dT, "K"), K.R],
           ["Q"],
           ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "A = -p\\Delta V = -n R \\Delta T", "Q = \\Delta W_n - A"],
-          [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(1.5 * nn * R_GAS * dT, 1, "J")}$`, `$A = -${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(-nn * R_GAS * dT, 1, "J")}$`, `$Q = \\Delta W_n - A ${res(Q, 0, "J")}$`],
+          [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(dWn, k, "J")}$`, `$A = -${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(A, k, "J")}$`, `$Q = \\Delta W_n - A ${res(Q, 0, "J")}$`],
         );
       }
       const Q = r.int(20, 200) * 10;
       const dWn = 1.5 * nn * R_GAS * dT;
       if (dWn >= Q) return null;
       const Ap = Q - dWn;
+      const k = mestaZa(dWn, 1, (y) => Q - y, 0);
       return T(
         `Vzorec ${gas === "helij" ? "helija" : gas === "argon" ? "argona" : "neona"} z množino $${tx(nn)}\\ \\mathrm{mol}$ prejme $${Q}\\ \\mathrm{J}$ toplote in se pri tem segreje za $${dT}\\ \\mathrm{K}$. Koliko dela opravi plin? Notranja energija enoatomnega plina je $W_n = \\tfrac{3}{2} n R T$, $R = 8{,}31\\ \\mathrm{J/(mol\\,K)}$. Zaokroži na celo število.`,
         num(Ap, "J", 0, [M(dWn, "To je sprememba notranje energije; delo je razlika med toploto in to spremembo."), M(Q + dWn, "Prejeta toplota se razdeli na notranjo energijo in delo – odštej."), M(nn * R_GAS * dT, "Delo $nR\\Delta T$ velja le pri stalnem tlaku; tu uporabi prvi zakon.")]),
@@ -1560,7 +1597,7 @@ export const DODATNE_FIZ_SS = [
         [dat("n", tx(nn), "mol"), dat("Q", Q, "J"), dat("\\Delta T", dT, "K"), K.R],
         ["A'"],
         ["\\Delta W_n = \\tfrac{3}{2} n R \\Delta T", "A = \\Delta W_n - Q", "A' = -A"],
-        [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(dWn, 1, "J")}$`, `$A = \\Delta W_n - Q = ${tx(dWn, 1)} - ${Q}\\ \\mathrm{J} ${res(-Ap, 0, "J")}$`, `Plin opravi delo $A' = -A ${res(Ap, 0, "J")}$`],
+        [`$\\Delta W_n = \\tfrac{3}{2} \\cdot ${tx(nn)} \\cdot 8{,}31 \\cdot ${dT}\\ \\mathrm{J} ${res(dWn, k, "J")}$`, `$A = \\Delta W_n - Q = ${tx(dWn, k)} - ${Q}\\ \\mathrm{J} ${res(-Ap, 0, "J")}$`, `Plin opravi delo $A' = -A ${res(Ap, 0, "J")}$`],
       );
     },
   },
@@ -1579,6 +1616,7 @@ export const DODATNE_FIZ_SS = [
           const Q1 = r.int(10, 90) * 100;
           const A = r.int(Math.ceil(Q1 * 0.12 / 10), Math.floor(Q1 * 0.45 / 10)) * 10;
           const eta = (A / Q1) * 100;
+          const k = mestaZa(A / Q1, 4, (y) => y * 100, 1);
           return T(
             `${S} v enem ciklu prejme $${Q1}\\ \\mathrm{J}$ toplote in opravi $${A}\\ \\mathrm{J}$ dela. Kolikšen je izkoristek v odstotkih? Zaokroži na eno decimalko.`,
             num(eta, "%", 1, [M((Q1 / A) * 100, "Izkoristek je delo, deljeno s prejeto toploto – ne obratno."), M(((Q1 - A) / Q1) * 100, "To je delež oddane toplote; izkoristek je delež toplote, ki se pretvori v delo.")]),
@@ -1586,7 +1624,7 @@ export const DODATNE_FIZ_SS = [
             [dat("Q_1", Q1, "J"), dat("A", A, "J")],
             ["\\eta"],
             ["\\eta = \\dfrac{A}{Q_1}"],
-            [`$\\eta = \\dfrac{${A}}{${Q1}} ${eq(A / Q1, 4)} ${tx(A / Q1, 4)}$`, `$\\eta ${res(eta, 1, "\\%")}$`],
+            [`$\\eta = \\dfrac{${A}}{${Q1}} ${res(A / Q1, k)}$`, `$\\eta ${res(eta, 1, "\\%")}$`],
           );
         }
         const Q1 = r.int(5, 60) * 100;
@@ -1628,7 +1666,7 @@ export const DODATNE_FIZ_SS = [
           [`t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`],
           ["\\eta_C"],
           ["\\eta_C = 1 - \\dfrac{T_2}{T_1}"],
-          [`$T_1 = ${t1 + KEL}\\ \\mathrm{K},\\ T_2 = ${t2 + KEL}\\ \\mathrm{K}$`, `$\\eta_C = 1 - \\dfrac{${t2 + KEL}}{${t1 + KEL}} \\approx ${tx(eta / 100, 4)}$`, `$\\eta_C ${res(eta, 1, "\\%")}$`],
+          [`$T_1 = ${t1 + KEL}\\ \\mathrm{K},\\ T_2 = ${t2 + KEL}\\ \\mathrm{K}$`, `$\\eta_C = 1 - \\dfrac{${t2 + KEL}}{${t1 + KEL}} \\approx ${tx(eta / 100, mestaZa(eta / 100, 4, (y) => y * 100, 1))}$`, `$\\eta_C ${res(eta, 1, "\\%")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -1649,7 +1687,7 @@ export const DODATNE_FIZ_SS = [
           [dat("P", P, "MW"), dat("\\eta", eta, "\\%"), dat("t", 1, "h"), dat("q", F.q, "MJ/kg")],
           ["m"],
           ["A = P t", "Q_1 = \\dfrac{A}{\\eta}", "m = \\dfrac{Q_1}{q}"],
-          [`$A = P t = ${P} \\cdot 10^6\\ \\mathrm{W} \\cdot 3600\\ \\mathrm{s} = ${qty(sci(P * 1e6 * 3600, 2), "J")}$`, `$Q_1 = \\dfrac{A}{\\eta} \\approx ${qty(sci(Q1, 3), "J")}$`, `$m = \\dfrac{Q_1}{q} ${res(m * 1000, 0, "kg")} ${res(m, 1, "t")}$`],
+          [`$A = P t = ${P} \\cdot 10^6\\ \\mathrm{W} \\cdot 3600\\ \\mathrm{s} = ${qty(sci(P * 1e6 * 3600, 2), "J")}$`, `$Q_1 = \\dfrac{A}{\\eta} \\approx ${qty(sci(Q1, 3), "J")}$`, `$m = \\dfrac{Q_1}{q} ${res(m * 1000, mestaZa(m * 1000, 0, (y) => y / 1000, 1), "kg")} ${res(m, 1, "t")}$`],
         );
       }
       const t2 = r.int(1, 6) * 5;
@@ -1720,13 +1758,14 @@ export const DODATNE_FIZ_SS = [
             [dat("e_1", q1, "nC"), dat("e_2", q2, "nC"), dat("r", rcm, "cm"), K.eps0],
             ["F"],
             [coul],
-            [`$e_1 e_2 = ${q1 * q2} \\cdot 10^{-18}\\ \\mathrm{A^2s^2},\\ r = ${qty(tx(rcm / 100), "m")}$`, `$F = \\dfrac{e_1 e_2}{4\\pi\\varepsilon_0 r^2} \\approx ${qty(sci(F, 3), "N")}$`, `$F ${res(F * 1000, 3, "mN")}$`],
+            [`$e_1 e_2 = ${q1 * q2} \\cdot 10^{-18}\\ \\mathrm{A^2s^2},\\ r = ${qty(tx(rcm / 100), "m")}$`, `$F = \\dfrac{e_1 e_2}{4\\pi\\varepsilon_0 r^2} ${resPot(F, 3, (y) => y * 1000, 3, "N")}$`, `$F ${res(F * 1000, 3, "mN")}$`],
           );
         }
         const F1 = r.dec(0.5, 20, 1);
         const kr = r.pick([2, 3, 0.5]);
         const kq = r.pick([2, 3, 1]);
         const F2 = (F1 * kq) / (kr * kr);
+        const kk = mestaZa(kq / (kr * kr), 4, (y) => F1 * y, 2);
         const rtxt = kr === 0.5 ? "razdaljo med njima zmanjšamo na polovico" : `razdaljo med njima povečamo na ${kr === 2 ? "dvakratno" : "trikratno"} vrednost`;
         const qtxt = kq === 1 ? "" : ` in hkrati en naboj povečamo na ${kq === 2 ? "dvakratno" : "trikratno"} vrednost`;
         return T(
@@ -1736,7 +1775,7 @@ export const DODATNE_FIZ_SS = [
           [dat("F_1", tx(F1), "N")],
           ["F_2"],
           ["F \\propto \\dfrac{e_1 e_2}{r^2}", "F_2 = F_1 \\cdot \\dfrac{e_2'}{e_2} \\cdot \\left(\\dfrac{r_1}{r_2}\\right)^2"],
-          [`$\\dfrac{F_2}{F_1} = ${kq} \\cdot \\left(\\dfrac{1}{${tx(kr)}}\\right)^2 = ${tx(kq / (kr * kr), 4)}$`, `$F_2 = ${tx(F1)}\\ \\mathrm{N} \\cdot ${tx(kq / (kr * kr), 4)} ${res(F2, 2, "N")}$`],
+          [`$\\dfrac{F_2}{F_1} = ${kq} \\cdot \\left(\\dfrac{1}{${tx(kr)}}\\right)^2 ${res(kq / (kr * kr), kk)}$`, `$F_2 = ${tx(F1)}\\ \\mathrm{N} \\cdot ${tx(kq / (kr * kr), kk)} ${res(F2, 2, "N")}$`],
         );
       }
       const kind = r.pick(["dotik", "tri", "razdalja"]);
@@ -1767,6 +1806,7 @@ export const DODATNE_FIZ_SS = [
         const F23 = (k * q2 * q3 * 1e-12) / ((d - x) / 100) ** 2;
         const F = Math.abs(F13 - F23);
         if (F < 0.01) return null;
+        const kk = 3 + dodatnaMesta((e) => Math.abs(roundHalfUp(F13, 3 + e) - roundHalfUp(F23, 3 + e)), F, 2);
         return T(
           `Pozitivna točkasta naboja $${q1}\\ \\mathrm{\\mu C}$ in $${q2}\\ \\mathrm{\\mu C}$ sta $${d}\\ \\mathrm{cm}$ narazen. Na zveznico, $${x}\\ \\mathrm{cm}$ od prvega naboja, postavimo naboj $${q3}\\ \\mathrm{\\mu C}$. Kolikšna je velikost rezultante sil nanj? ${cst} Zaokroži na dve decimalki.`,
           num(F, "N", 2, [M(F13 + F23, "Sili kažeta v nasprotni smeri (oba naboja ga odbijata), zato ju odštej."), M(F13, "Upoštevaj obe sili.")]),
@@ -1774,7 +1814,7 @@ export const DODATNE_FIZ_SS = [
           [dat("e_1", q1, "\\mathrm{\\mu C}"), dat("e_2", q2, "\\mathrm{\\mu C}"), dat("e_3", q3, "\\mathrm{\\mu C}"), dat("d", d, "cm"), dat("x", x, "cm"), K.eps0],
           ["F"],
           [coul, "F = |F_{13} - F_{23}|"],
-          [`$F_{13} = \\dfrac{${q1} \\cdot ${q3} \\cdot 10^{-12}}{4\\pi\\varepsilon_0 \\cdot (${tx(x / 100)})^2}\\ \\mathrm{N} ${res(F13, 3, "N")}$`, `$F_{23} = \\dfrac{${q2} \\cdot ${q3} \\cdot 10^{-12}}{4\\pi\\varepsilon_0 \\cdot (${tx((d - x) / 100)})^2}\\ \\mathrm{N} ${res(F23, 3, "N")}$`, `$F = |F_{13} - F_{23}| ${res(F, 2, "N")}$`],
+          [`$F_{13} = \\dfrac{${q1} \\cdot ${q3} \\cdot 10^{-12}}{4\\pi\\varepsilon_0 \\cdot (${tx(x / 100)})^2}\\ \\mathrm{N} ${res(F13, kk, "N")}$`, `$F_{23} = \\dfrac{${q2} \\cdot ${q3} \\cdot 10^{-12}}{4\\pi\\varepsilon_0 \\cdot (${tx((d - x) / 100)})^2}\\ \\mathrm{N} ${res(F23, kk, "N")}$`, `$F = |F_{13} - F_{23}| ${res(F, 2, "N")}$`],
         );
       }
       const q1 = r.int(1, 9);
@@ -1788,7 +1828,7 @@ export const DODATNE_FIZ_SS = [
         [dat("e_1", q1, "\\mathrm{\\mu C}"), dat("e_2", q2, "\\mathrm{\\mu C}"), dat("F", tx(F), "N"), K.eps0],
         ["r"],
         ["r = \\sqrt{\\dfrac{e_1 e_2}{4\\pi\\varepsilon_0 F}}"],
-        [`$r^2 = \\dfrac{${q1 * q2} \\cdot 10^{-12}}{4\\pi \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(F)}}\\ \\mathrm{m^2} \\approx ${qty(sci(rr * rr / 1e4, 3), "m^2")}$`, `$r ${res(rr / 100, 4, "m")} ${res(rr, 1, "cm")}$`],
+        [`$r^2 = \\dfrac{${q1 * q2} \\cdot 10^{-12}}{4\\pi \\cdot 8{,}85 \\cdot 10^{-12} \\cdot ${tx(F)}}\\ \\mathrm{m^2} \\approx ${qty(sci(rr * rr / 1e4, 3), "m^2")}$`, `$r ${res(rr / 100, mestaZa(rr / 100, 4, (y) => y * 100, 1), "m")} ${res(rr, 1, "cm")}$`],
       );
     },
   },
@@ -1825,7 +1865,7 @@ export const DODATNE_FIZ_SS = [
             [dat("e", q, "\\mathrm{\\mu C}"), dat("E", E, "kN/C")],
             ["F"],
             ["F = e E"],
-            [`$F = e E = ${q} \\cdot 10^{-6}\\ \\mathrm{C} \\cdot ${E} \\cdot 10^{3}\\ \\mathrm{N/C} = ${qty(sci(F * 1e-3, 1), "N")}$`, `$F = ${qty(F, "mN")}$`],
+            [`$F = e E = ${q} \\cdot 10^{-6}\\ \\mathrm{C} \\cdot ${E} \\cdot 10^{3}\\ \\mathrm{N/C} = ${qty(sci(F * 1e-3, Math.max(1, String(F).replace(/0+$/, "").length - 1)), "N")}$`, `$F = ${qty(F, "mN")}$`],
           );
         }
         const q = r.int(1, 9);
@@ -1838,7 +1878,7 @@ export const DODATNE_FIZ_SS = [
           [dat("e", q, "\\mathrm{\\mu C}"), dat("r", tx(rr), "m"), K.eps0],
           ["E"],
           ["E = \\dfrac{e}{4\\pi\\varepsilon_0 r^2}"],
-          [`$E = \\dfrac{${q} \\cdot 10^{-6}}{4\\pi \\cdot 8{,}85 \\cdot 10^{-12} \\cdot (${tx(rr)})^2}\\ \\mathrm{N/C} ${res(E * 1000, 0, "N/C")}$`, `$E ${res(E, 1, "kN/C")}$`],
+          [`$E = \\dfrac{${q} \\cdot 10^{-6}}{4\\pi \\cdot 8{,}85 \\cdot 10^{-12} \\cdot (${tx(rr)})^2}\\ \\mathrm{N/C} ${res(E * 1000, mestaZa(E * 1000, 0, (y) => y / 1000, 1), "N/C")}$`, `$E ${res(E, 1, "kN/C")}$`],
         );
       }
       if (level === 2) {
@@ -1854,7 +1894,7 @@ export const DODATNE_FIZ_SS = [
             [dat("U", U, "V"), K.e0, K.me],
             ["v"],
             ["e_0 U = \\dfrac{m_e v^2}{2}", "v = \\sqrt{\\dfrac{2 e_0 U}{m_e}}"],
-            [`$W_k = e_0 U = 1{,}60 \\cdot 10^{-19} \\cdot ${U}\\ \\mathrm{J} = ${qty(sci(E0 * U, 2), "J")}$`, `$v = \\sqrt{\\dfrac{2 W_k}{m_e}} \\approx ${qty(sci(v * 1000, 3), "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
+            [`$W_k = e_0 U = 1{,}60 \\cdot 10^{-19} \\cdot ${U}\\ \\mathrm{J} = ${qty(sci(E0 * U, 2), "J")}$`, `$v = \\sqrt{\\dfrac{2 W_k}{m_e}} ${resPot(v * 1000, 3, (y) => y / 1000, 0, "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
           );
         }
         if (kind === "tocka") {
@@ -1868,7 +1908,7 @@ export const DODATNE_FIZ_SS = [
             [dat("e", q, "nC"), dat("r", rcm, "cm"), K.eps0],
             ["E"],
             ["E = \\dfrac{e}{4\\pi\\varepsilon_0 r^2}"],
-            [`$e = ${qty(sci(q * 1e-9, 1), "C")},\\ r = ${qty(tx(rcm / 100), "m")}$`, `$E = \\dfrac{e}{4\\pi\\varepsilon_0 r^2} ${res(E, 0, "N/C")}$`, `$E ${res(E / 1000, 2, "kN/C")}$`],
+            [`$e = ${qty(sci(q * 1e-9, 1), "C")},\\ r = ${qty(tx(rcm / 100), "m")}$`, `$E = \\dfrac{e}{4\\pi\\varepsilon_0 r^2} ${res(E, mestaZa(E, 0, (y) => y / 1000, 2), "N/C")}$`, `$E ${res(E / 1000, 2, "kN/C")}$`],
           );
         }
         const U = r.int(5, 50) * 100;
@@ -1876,6 +1916,8 @@ export const DODATNE_FIZ_SS = [
         const q = r.dec(0.5, 5, 1);
         const E = U / (dmm / 1000);
         const F = q * 1e-9 * E * 1000;
+        const kE = mestaZa(E, 0, (y) => q * 1e-6 * y, 3);
+        const eTex = Math.abs(roundHalfUp(q * 1e-6 * roundHalfUp(E, kE), 3) - roundHalfUp(F, 3)) < 1e-9 ? tx(E, kE) : `\\dfrac{${U}}{${tx(dmm / 1000)}}`; // na meji: nezaokroženo
         return T(
           `Med ploščama kondenzatorja, ki sta $${dmm}\\ \\mathrm{mm}$ narazen, je napetost $${U}\\ \\mathrm{V}$. S kolikšno silo polje deluje na prašni delec z nabojem $${qty(tx(q), "nC")}$? Rezultat zapiši v mN in zaokroži na tri decimalke.`,
           num(F, "mN", 3, [M(q * 1e-9 * (U / dmm) * 1000, "Razdaljo pretvori v metre."), M(q * 1e-9 * U * 1000, "Najprej izračunaj jakost polja $E = U/d$.")]),
@@ -1883,7 +1925,7 @@ export const DODATNE_FIZ_SS = [
           [dat("U", U, "V"), dat("d", dmm, "mm"), dat("e", tx(q), "nC")],
           ["F"],
           ["E = \\dfrac{U}{d}", "F = e E"],
-          [`$E = \\dfrac{${U}\\ \\mathrm{V}}{${tx(dmm / 1000)}\\ \\mathrm{m}} ${res(E, 0, "V/m")}$`, `$F = e E = ${sci(q * 1e-9, 1)}\\ \\mathrm{C} \\cdot ${tx(E, 0)}\\ \\mathrm{V/m} \\approx ${qty(sci(F / 1000, 3), "N")}$`, `$F ${res(F, 3, "mN")}$`],
+          [`$E = \\dfrac{${U}\\ \\mathrm{V}}{${tx(dmm / 1000)}\\ \\mathrm{m}} ${res(E, kE, "V/m")}$`, `$F = e E = ${sci(q * 1e-9, 1)}\\ \\mathrm{C} \\cdot ${eTex}\\ \\mathrm{V/m} ${resPot(F / 1000, 3, (y) => y * 1000, 3, "N")}$`, `$F ${res(F, 3, "mN")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -1908,6 +1950,7 @@ export const DODATNE_FIZ_SS = [
       if (q2 === q1) q2 = q1 === 9 ? 4 : q1 + 1;
       const d = r.int(10, 60);
       const x = d / (1 + Math.sqrt(q2 / q1));
+      const kq = mestaZa(Math.sqrt(q2 / q1), 4, (y) => d / (1 + y), 1);
       return T(
         `Pozitivna točkasta naboja $${q1}\\ \\mathrm{nC}$ in $${q2}\\ \\mathrm{nC}$ sta $${d}\\ \\mathrm{cm}$ narazen. Kako daleč od prvega naboja je na zveznici točka, v kateri je jakost električnega polja enaka nič? Zaokroži na eno decimalko.`,
         num(x, "cm", 1, [M((d * q1) / (q1 + q2), "Polje pada s kvadratom razdalje, zato razdalje niso v razmerju nabojev."), M(d / 2, "Naboja nista enaka, zato točka ni na sredini."), M(d - x, "Točka je bliže manjšemu naboju.")]),
@@ -1915,7 +1958,7 @@ export const DODATNE_FIZ_SS = [
         [dat("e_1", q1, "nC"), dat("e_2", q2, "nC"), dat("d", d, "cm")],
         ["x"],
         ["\\dfrac{e_1}{4\\pi\\varepsilon_0 x^2} = \\dfrac{e_2}{4\\pi\\varepsilon_0 (d-x)^2}", "\\dfrac{d - x}{x} = \\sqrt{\\dfrac{e_2}{e_1}}"],
-        [`$\\dfrac{e_1}{x^2} = \\dfrac{e_2}{(d-x)^2} \\Rightarrow \\dfrac{d-x}{x} = \\sqrt{\\dfrac{${q2}}{${q1}}} \\approx ${tx(Math.sqrt(q2 / q1), 4)}$`, `$x = \\dfrac{d}{1 + \\sqrt{e_2/e_1}} = \\dfrac{${d}}{1 + ${tx(Math.sqrt(q2 / q1), 4)}}\\ \\mathrm{cm} ${res(x, 1, "cm")}$`],
+        [`$\\dfrac{e_1}{x^2} = \\dfrac{e_2}{(d-x)^2} \\Rightarrow \\dfrac{d-x}{x} = \\sqrt{\\dfrac{${q2}}{${q1}}} ${res(Math.sqrt(q2 / q1), kq)}$`, `$x = \\dfrac{d}{1 + \\sqrt{e_2/e_1}} = \\dfrac{${d}}{1 + ${tx(Math.sqrt(q2 / q1), kq)}}\\ \\mathrm{cm} ${res(x, 1, "cm")}$`],
       );
     },
   },
@@ -1960,7 +2003,7 @@ export const DODATNE_FIZ_SS = [
           [dat("C", tx(C1), "\\mathrm{\\mu F}"), dat("U", tx(U), "V")],
           ["W_e"],
           ["W_e = \\dfrac{C U^2}{2}"],
-          [`$W_e = \\dfrac{${tx(C1)} \\cdot 10^{-6}\\ \\mathrm{F} \\cdot (${qty(tx(U), "V")})^2}{2} \\approx ${qty(sci(W / 1000, 3), "J")}$`, `$W_e ${res(W, 3, "mJ")}$`],
+          [`$W_e = \\dfrac{${tx(C1)} \\cdot 10^{-6}\\ \\mathrm{F} \\cdot (${qty(tx(U), "V")})^2}{2} ${resPot(W / 1000, 3, (y) => y * 1000, 3, "J")}$`, `$W_e ${res(W, 3, "mJ")}$`],
         );
       }
       if (level === 2) {
@@ -1976,7 +2019,7 @@ export const DODATNE_FIZ_SS = [
             [dat("S", S, "cm^2"), dat("d", tx(dmm), "mm"), K.eps0],
             ["C"],
             ["C = \\dfrac{\\varepsilon_0 S}{d}"],
-            [`$S = ${qty(sci(S * 1e-4, 1), "m^2")},\\ d = ${qty(sci(dmm / 1000, 1), "m")}$`, `$C = \\dfrac{8{,}85 \\cdot 10^{-12} \\cdot ${sci(S * 1e-4, 1)}}{${sci(dmm / 1000, 1)}}\\ \\mathrm{F} \\approx ${qty(sci(C * 1e-12, 3), "F")}$`, `$C ${res(C, 1, "pF")}$`],
+            [`$S = ${qty(sci(S * 1e-4, 1), "m^2")},\\ d = ${qty(sci(dmm / 1000, 1), "m")}$`, `$C = \\dfrac{8{,}85 \\cdot 10^{-12} \\cdot ${sci(S * 1e-4, 1)}}{${sci(dmm / 1000, 1)}}\\ \\mathrm{F} ${resPot(C * 1e-12, 3, (y) => y * 1e12, 1, "F")}$`, `$C ${res(C, 1, "pF")}$`],
           );
         }
         if (kind === "blisk") {
@@ -2057,7 +2100,7 @@ export const DODATNE_FIZ_SS = [
             [dat("I", I, "A"), dat("r", tx(rr), "m"), K.mu0],
             ["B"],
             ["B = \\dfrac{\\mu_0 I}{2\\pi r}"],
-            [`$B = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${I}}{2\\pi \\cdot ${tx(rr)}}\\ \\mathrm{T} ${eq(B / 1e6, 9)} ${qty(sci(B / 1e6, 3), "T")}$`, `$B ${res(B, 1, "\\mathrm{\\mu T}")}$`],
+            [`$B = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${I}}{2\\pi \\cdot ${tx(rr)}}\\ \\mathrm{T} ${resPot(B / 1e6, 3, (y) => y * 1e6, 1, "T")}$`, `$B ${res(B, 1, "\\mathrm{\\mu T}")}$`],
           );
         }
         const N = r.int(2, 20) * 50;
@@ -2071,7 +2114,7 @@ export const DODATNE_FIZ_SS = [
           [`N = ${N}`, dat("l", tx(l), "m"), dat("I", tx(I), "A"), K.mu0],
           ["B"],
           ["B = \\dfrac{\\mu_0 N I}{l}"],
-          [`$B = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${N} \\cdot ${tx(I)}}{${tx(l)}}\\ \\mathrm{T} ${eq(B / 1000, 6)} ${qty(tx(B / 1000, 6), "T")}$`, `$B ${res(B, 2, "mT")}$`],
+          [`$B = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${N} \\cdot ${tx(I)}}{${tx(l)}}\\ \\mathrm{T} ${res(B / 1000, mestaZa(B / 1000, 6, (y) => y * 1000, 2), "T")}$`, `$B ${res(B, 2, "mT")}$`],
         );
       }
       if (level === 2) {
@@ -2097,7 +2140,7 @@ export const DODATNE_FIZ_SS = [
         if (kind === "tok") {
           const I = (BmT / 1000) * (lcm / 100) / (MU0 * N);
           return T(
-            `Tuljava ima $${N}$ ovojev in dolžino $${lcm}\\ \\mathrm{cm}$. Kolikšen tok mora teči po njej, da bo v njej magnetno polje z gostoto $${qty(tx(BmT), "mT")}$? ${mu} Zaokroži na dve decimalki.`,
+            `Tuljava ima $${N}$ ${verbOf(N, "ovoj", "ovoja", "ovoje", "ovojev")} in dolžino $${lcm}\\ \\mathrm{cm}$. Kolikšen tok mora teči po njej, da bo v njej magnetno polje z gostoto $${qty(tx(BmT), "mT")}$? ${mu} Zaokroži na dve decimalki.`,
             num(I, "A", 2, [M((BmT * lcm) / (MU0 * N), "Gostoto pretvori v tesle in dolžino v metre."), M(((BmT / 1000) * (lcm / 100)) / MU0, "Upoštevaj število ovojev.")]),
             "Iz $B = \\mu_0 N I / l$ izrazi tok. Enote pretvori v T in m.",
             [`N = ${N}`, dat("l", lcm, "cm"), dat("B", tx(BmT), "mT"), K.mu0],
@@ -2115,7 +2158,7 @@ export const DODATNE_FIZ_SS = [
           [dat("l", lcm, "cm"), dat("I", tx(I), "A"), dat("B", tx(BmT), "mT"), K.mu0],
           ["N"],
           ["N = \\dfrac{B l}{\\mu_0 I}"],
-          [`$B = ${qty(sci(BmT / 1000, 2), "T")},\\ l = ${qty(tx(lcm / 100), "m")}$`, `$N = \\dfrac{${sci(BmT / 1000, 2)} \\cdot ${tx(lcm / 100)}}{4\\pi \\cdot 10^{-7} \\cdot ${tx(I)}} \\approx ${tx(Nn, 1)} \\approx ${tx(Nn, 0)}$`],
+          [`$B = ${qty(sci(BmT / 1000, 2), "T")},\\ l = ${qty(tx(lcm / 100), "m")}$`, `$N = \\dfrac{${sci(BmT / 1000, 2)} \\cdot ${tx(lcm / 100)}}{4\\pi \\cdot 10^{-7} \\cdot ${tx(I)}} \\approx ${tx(Nn, mestaZa(Nn, 1, (y) => y, 0))} \\approx ${tx(Nn, 0)}$`],
         );
       }
       const kind = r.pick(["dva", "kompas", "razdalja"]);
@@ -2128,6 +2171,7 @@ export const DODATNE_FIZ_SS = [
         const B1 = ((MU0 * I1) / (2 * Math.PI * (dcm / 200))) * 1e6;
         const B2 = ((MU0 * I2) / (2 * Math.PI * (dcm / 200))) * 1e6;
         const B = same ? Math.abs(B1 - B2) : B1 + B2;
+        const k = 2 + dodatnaMesta((e) => Math.abs(roundHalfUp(B1, 2 + e) + (same ? -1 : 1) * roundHalfUp(B2, 2 + e)), B, 1);
         return T(
           `Vzporedna dolga vodnika sta $${dcm}\\ \\mathrm{cm}$ narazen. Po prvem teče tok $${I1}\\ \\mathrm{A}$, po drugem $${I2}\\ \\mathrm{A}$, in sicer ${same ? "v isti smeri" : "v nasprotni smeri"}. Kolikšna je gostota magnetnega polja na sredini med njima? ${mu} Rezultat zapiši v µT in zaokroži na eno decimalko.`,
           num(B, "µT", 1, [M(same ? B1 + B2 : Math.abs(B1 - B2), same ? "Pri toku v isti smeri sta polji na sredini nasprotno usmerjeni – odštej." : "Pri nasprotnih tokovih kažeta polji na sredini v isto smer – seštej."), M(((MU0 * Math.abs(same ? I1 - I2 : I1 + I2)) / (2 * Math.PI * (dcm / 100))) * 1e6, "Razdalja od vsakega vodnika do sredine je polovica razmika.")]),
@@ -2135,7 +2179,7 @@ export const DODATNE_FIZ_SS = [
           [dat("I_1", I1, "A"), dat("I_2", I2, "A"), dat("d", dcm, "cm"), K.mu0],
           ["B"],
           ["B = \\dfrac{\\mu_0 I}{2\\pi r},\\ r = \\dfrac{d}{2}", same ? "B = |B_1 - B_2|" : "B = B_1 + B_2"],
-          [`$r = ${qty(tx(dcm / 200), "m")}$`, `$B_1 ${res(B1, 2, "\\mathrm{\\mu T}")},\\quad B_2 ${res(B2, 2, "\\mathrm{\\mu T}")}$`, same ? `Tokova v isti smeri: polji na sredini sta nasprotni, $B = |B_1 - B_2| ${res(B, 1, "\\mathrm{\\mu T}")}$` : `Nasprotna tokova: polji na sredini kažeta v isto smer, $B = B_1 + B_2 ${res(B, 1, "\\mathrm{\\mu T}")}$`],
+          [`$r = ${qty(tx(dcm / 200), "m")}$`, `$B_1 ${res(B1, k, "\\mathrm{\\mu T}")},\\quad B_2 ${res(B2, k, "\\mathrm{\\mu T}")}$`, same ? `Tokova v isti smeri: polji na sredini sta nasprotni, $B = |B_1 - B_2| ${res(B, 1, "\\mathrm{\\mu T}")}$` : `Nasprotna tokova: polji na sredini kažeta v isto smer, $B = B_1 + B_2 ${res(B, 1, "\\mathrm{\\mu T}")}$`],
         );
       }
       const BZ = r.pick([18, 20, 22]);
@@ -2144,6 +2188,7 @@ export const DODATNE_FIZ_SS = [
         const rcm = r.int(2, 15);
         const Bw = ((MU0 * I) / (2 * Math.PI * (rcm / 100))) * 1e6;
         const phi = todeg(Math.atan(Bw / BZ));
+        const kt = mestaZa(Bw / BZ, 4, (y) => todeg(Math.atan(y)), 1), kB = mestaZa(Bw, 2, (y) => y / BZ, kt);
         return T(
           `Nad kompasom, $${rcm}\\ \\mathrm{cm}$ nad igličko, je vodoravno v smeri sever–jug napeljan dolg vodnik. Vodoravna komponenta zemeljskega polja je $${BZ}\\ \\mathrm{\\mu T}$. Za kolikšen kot se iglica odkloni, ko po vodniku steče tok $${qty(tx(I), "A")}$? ${mu} Zaokroži na eno decimalko.`,
           num(phi, "°", 1, [M(90 - phi, "Kot merimo od prvotne smeri iglice (sever), ne od smeri vodnikovega polja."), M(todeg(Math.atan(BZ / Bw)), "Si obrnil razmerje? $\\tan\\varphi = B_v / B_Z$.")]),
@@ -2151,7 +2196,7 @@ export const DODATNE_FIZ_SS = [
           [dat("r", rcm, "cm"), dat("B_Z", BZ, "\\mathrm{\\mu T}"), dat("I", tx(I), "A"), K.mu0],
           ["\\varphi"],
           ["B_v = \\dfrac{\\mu_0 I}{2\\pi r}", "\\tan\\varphi = \\dfrac{B_v}{B_Z}"],
-          [`$B_v = \\dfrac{2 \\cdot 10^{-7} \\cdot ${tx(I)}}{${tx(rcm / 100)}}\\ \\mathrm{T} ${res(Bw, 2, "\\mathrm{\\mu T}")}$`, `$\\tan\\varphi = \\dfrac{${tx(Bw, 2)}}{${BZ}} \\approx ${tx(Bw / BZ, 4)}$`, `$\\varphi ${resd(phi, 1)}$`],
+          [`$B_v = \\dfrac{2 \\cdot 10^{-7} \\cdot ${tx(I)}}{${tx(rcm / 100)}}\\ \\mathrm{T} ${res(Bw, kB, "\\mathrm{\\mu T}")}$`, `$\\tan\\varphi = \\dfrac{${tx(Bw, kB)}}{${BZ}} \\approx ${tx(Bw / BZ, kt)}$`, `$\\varphi ${resd(phi, 1)}$`],
         );
       }
       const I = r.int(2, 60);
@@ -2164,7 +2209,7 @@ export const DODATNE_FIZ_SS = [
         [dat("I", I, "A"), dat("B", B0, "\\mathrm{\\mu T}"), K.mu0],
         ["r"],
         ["B = \\dfrac{\\mu_0 I}{2\\pi r}", "r = \\dfrac{\\mu_0 I}{2\\pi B}"],
-        [`$r = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${I}}{2\\pi \\cdot ${B0} \\cdot 10^{-6}}\\ \\mathrm{m} ${res(rr / 100, 4, "m")}$`, `$r ${res(rr, 1, "cm")}$`],
+        [`$r = \\dfrac{4\\pi \\cdot 10^{-7} \\cdot ${I}}{2\\pi \\cdot ${B0} \\cdot 10^{-6}}\\ \\mathrm{m} ${res(rr / 100, mestaZa(rr / 100, 4, (y) => y * 100, 1), "m")}$`, `$r ${res(rr, 1, "cm")}$`],
       );
     },
   },
@@ -2202,7 +2247,7 @@ export const DODATNE_FIZ_SS = [
             [dat("I", tx(I), "A"), dat("l", lcm, "cm"), dat("B", BmT, "mT"), `\\alpha = ${a}^\\circ`],
             ["F"],
             ["F = I l B \\sin\\alpha"],
-            [`$l = ${qty(tx(lcm / 100), "m")},\\ B = ${qty(tx(BmT / 1000), "T")}$`, `$F = ${tx(I)} \\cdot ${tx(lcm / 100)} \\cdot ${tx(BmT / 1000)} \\cdot \\sin ${a}^\\circ\\ \\mathrm{N} ${res(F / 1000, 5, "N")}$`, `$F ${res(F, 1, "mN")}$`],
+            [`$l = ${qty(tx(lcm / 100), "m")},\\ B = ${qty(tx(BmT / 1000), "T")}$`, `$F = ${tx(I)} \\cdot ${tx(lcm / 100)} \\cdot ${tx(BmT / 1000)} \\cdot \\sin ${a}^\\circ\\ \\mathrm{N} ${res(F / 1000, mestaZa(F / 1000, 5, (y) => y * 1000, 1), "N")}$`, `$F ${res(F, 1, "mN")}$`],
           );
         }
         const P = r.pick([
@@ -2219,7 +2264,7 @@ export const DODATNE_FIZ_SS = [
           [dat("v", vk, "km/s"), dat("B", BmT, "mT"), K.e0, P.mt],
           ["r"],
           ["e_0 v B = \\dfrac{m v^2}{r}", "r = \\dfrac{m v}{e_0 B}"],
-          [`$v = ${qty(sci(vk * 1000, 2), "m/s")},\\ B = ${qty(tx(BmT / 1000), "T")}$`, `$r = \\dfrac{m v}{e_0 B} \\approx ${qty(sci(rr / P.f, 3), "m")}$`, `$r ${res(rr, 2, P.unit)}$`],
+          [`$v = ${qty(sci(vk * 1000, 2), "m/s")},\\ B = ${qty(tx(BmT / 1000), "T")}$`, `$r = \\dfrac{m v}{e_0 B} ${resPot(rr / P.f, 3, (y) => y * P.f, 2, "m")}$`, `$r ${res(rr, 2, P.unit)}$`],
         );
       }
       const kind = r.pick(["spektrometer", "lebdenje", "frekvenca"]);
@@ -2235,7 +2280,7 @@ export const DODATNE_FIZ_SS = [
           [dat("U", U, "V"), dat("B", BmT, "mT"), K.e0, K.mp],
           ["r"],
           ["e_0 U = \\dfrac{m v^2}{2}", "r = \\dfrac{m v}{e_0 B}"],
-          [`$v = \\sqrt{\\dfrac{2 e_0 U}{m_p}} \\approx ${qty(sci(v, 3), "m/s")}$`, `$r = \\dfrac{m_p v}{e_0 B} ${res(rr / 100, 4, "m")}$`, `$r ${res(rr, 1, "cm")}$`],
+          [`$v = \\sqrt{\\dfrac{2 e_0 U}{m_p}} \\approx ${qty(sci(v, mestaPot(v, 3, (y) => ((MP * y) / (E0 * BmT * 1e-3)) * 100, 1)), "m/s")}$`, `$r = \\dfrac{m_p v}{e_0 B} ${res(rr / 100, mestaZa(rr / 100, 4, (y) => y * 100, 1), "m")}$`, `$r ${res(rr, 1, "cm")}$`],
         );
       }
       if (kind === "lebdenje") {
@@ -2243,6 +2288,7 @@ export const DODATNE_FIZ_SS = [
         const lcm = r.int(10, 50);
         const BmT = r.int(50, 500);
         const I = (m / 1000 * GZ) / ((lcm / 100) * (BmT / 1000));
+        const k = mestaZa((m / 1000) * GZ, 4, (y) => y / ((lcm / 100) * (BmT / 1000)), 2);
         return T(
           `Vodoravna bakrena palica z maso $${m}\\ \\mathrm{g}$ in dolžino $${lcm}\\ \\mathrm{cm}$ visi na dveh lahkih prožnih vodnikih v vodoravnem magnetnem polju z gostoto $${BmT}\\ \\mathrm{mT}$, pravokotnem na palico. Kolikšen tok mora teči po palici, da vodnika nista napeta? Zaokroži na dve decimalki.`,
           num(I, "A", 2, [M((m / 1000) / ((lcm / 100) * (BmT / 1000)), "Magnetna sila mora uravnovesiti težo $mg$, ne mase."), M((m * GZ) / (lcm * BmT), "Pretvori maso v kg, dolžino v m in gostoto v T.")]),
@@ -2250,7 +2296,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", m, "g"), dat("l", lcm, "cm"), dat("B", BmT, "mT"), K.g],
           ["I"],
           ["I l B = m g", "I = \\dfrac{m g}{l B}"],
-          [`$F_g = m g = ${tx(m / 1000)} \\cdot ${G_TEX}\\ \\mathrm{N} ${res((m / 1000) * GZ, 4, "N")}$`, `$I = \\dfrac{m g}{l B} = \\dfrac{${tx((m / 1000) * GZ, 4)}}{${tx(lcm / 100)} \\cdot ${tx(BmT / 1000)}}\\ \\mathrm{A} ${res(I, 2, "A")}$`],
+          [`$F_g = m g = ${tx(m / 1000)} \\cdot ${G_TEX}\\ \\mathrm{N} ${res((m / 1000) * GZ, k, "N")}$`, `$I = \\dfrac{m g}{l B} = \\dfrac{${tx((m / 1000) * GZ, k)}}{${tx(lcm / 100)} \\cdot ${tx(BmT / 1000)}}\\ \\mathrm{A} ${res(I, 2, "A")}$`],
         );
       }
       const B = r.dec(0.1, 2, 2);
@@ -2262,7 +2308,7 @@ export const DODATNE_FIZ_SS = [
         [dat("B", tx(B), "T"), K.e0, K.me],
         ["\\nu"],
         ["t_0 = \\dfrac{2\\pi m}{e_0 B}", "\\nu = \\dfrac{1}{t_0} = \\dfrac{e_0 B}{2\\pi m}"],
-        [`$t_0 = \\dfrac{2\\pi m_e}{e_0 B} \\approx ${qty(sci(1 / (f * 1e9), 3), "s")}$`, `$\\nu = \\dfrac{1}{t_0} \\approx ${qty(sci(f * 1e9, 3), "Hz")}$`, `$\\nu ${res(f, 2, "GHz")}$`],
+        [`$t_0 = \\dfrac{2\\pi m_e}{e_0 B} ${resPot(1 / (f * 1e9), 3, (y) => 1e-9 / y, 2, "s")}$`, `$\\nu = \\dfrac{1}{t_0} ${resPot(f * 1e9, 3, (y) => y / 1e9, 2, "Hz")}$`, `$\\nu ${res(f, 2, "GHz")}$`],
       );
     },
   },
@@ -2323,7 +2369,7 @@ export const DODATNE_FIZ_SS = [
             [dat("l", l, "m"), dat("v", vk, "km/h"), dat("B_z", Bz, "\\mathrm{\\mu T}")],
             ["U_i"],
             ["U_i = B_z l v"],
-            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, 2)} ${qty(tx(vk / 3.6, 2), "m/s")}$`, `$U_i = ${Bz} \\cdot 10^{-6} \\cdot ${l} \\cdot ${tx(vk / 3.6, 2)}\\ \\mathrm{V} ${res(U / 1000, 4, "V")}$`, `$U_i ${res(U, 0, "mV")}$`],
+            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, 2)} ${qty(tx(vk / 3.6, 2), "m/s")}$`, `$U_i = ${Bz} \\cdot 10^{-6} \\cdot ${l} \\cdot \\dfrac{${vk}}{3{,}6}\\ \\mathrm{V} ${res(U / 1000, mestaZa(U / 1000, 4, (y) => y * 1000, 0), "V")}$`, `$U_i ${res(U, 0, "mV")}$`],
           );
         }
         const N = r.int(1, 20) * 50;
@@ -2350,6 +2396,7 @@ export const DODATNE_FIZ_SS = [
         const U = B * (lcm / 100) * v;
         const I = U / R;
         const F = I * (lcm / 100) * B * 1000;
+        const kI = mestaZa(I, 4, (y) => y * (lcm / 100) * B * 1000, 2);
         return T(
           `Palica dolžine $${lcm}\\ \\mathrm{cm}$ drsi s stalno hitrostjo $${qty(tx(v), "m/s")}$ po tirnicah, ki sta na koncu povezani z uporom $${qty(tx(R), "\\Omega")}$. Polje z gostoto $${qty(tx(B), "T")}$ je pravokotno na ravnino tirnic. S kolikšno silo moramo vleči palico? Upor palice in tirnic ter trenje zanemari. Rezultat zapiši v mN in zaokroži na dve decimalki.`,
           num(F, "mN", 2, [M(I * 1000, "To je tok v amperih ×1000; sila je $F = I l B$."), M(U * 1000, "Inducirana napetost ni sila – izračunaj še tok in magnetno silo nanj.")]),
@@ -2357,7 +2404,7 @@ export const DODATNE_FIZ_SS = [
           [dat("l", lcm, "cm"), dat("v", tx(v), "m/s"), dat("R", tx(R), "\\Omega"), dat("B", tx(B), "T")],
           ["F"],
           ["U_i = B l v", "I = \\dfrac{U_i}{R}", "F = I l B"],
-          [`$U_i = ${tx(B)} \\cdot ${tx(lcm / 100)} \\cdot ${tx(v)}\\ \\mathrm{V} ${res(U, 4, "V")}$`, `$I = \\dfrac{U_i}{R} ${res(I, 4, "A")}$`, `$F = I l B ${res(F / 1000, 5, "N")} ${res(F, 2, "mN")}$`],
+          [`$U_i = ${tx(B)} \\cdot ${tx(lcm / 100)} \\cdot ${tx(v)}\\ \\mathrm{V} ${res(U, mestaZa(U, 4, (y) => y / R, kI), "V")}$`, `$I = \\dfrac{U_i}{R} ${res(I, kI, "A")}$`, `$F = I l B ${res(F / 1000, mestaZa(F / 1000, 5, (y) => y * 1000, 2), "N")} ${res(F, 2, "mN")}$`],
         );
       }
       const N = r.int(1, 20) * 10;
@@ -2366,6 +2413,7 @@ export const DODATNE_FIZ_SS = [
       const nn = r.int(5, 60) * 50;
       const w = (2 * Math.PI * nn) / 60;
       const U0 = N * B * S * 1e-4 * w;
+      const k = mestaZa(w, 2, (y) => N * B * S * 1e-4 * y, 2);
       return T(
         `Generator ima tuljavo z $${N}$ ovoji in ploščino ovoja $${S}\\ \\mathrm{cm^2}$, ki se vrti v homogenem magnetnem polju $${qty(tx(B), "T")}$ s $${nn}$ obrati na minuto. Kolikšna je amplituda inducirane napetosti? Zaokroži na dve decimalki.`,
         num(U0, "V", 2, [M(N * B * S * 1e-4 * nn, "Kotno hitrost izračunaj iz frekvence: $\\omega = 2\\pi\\nu$, obrate pa pretvori na sekundo."), M(N * B * S * 1e-4 * (nn / 60), "Kotna hitrost je $2\\pi\\nu$, ne $\\nu$."), M(B * S * 1e-4 * w, "Upoštevaj število ovojev.")]),
@@ -2373,7 +2421,7 @@ export const DODATNE_FIZ_SS = [
         [`N = ${N}`, dat("S", S, "cm^2"), dat("B", tx(B), "T"), dat("\\nu", nn, "obr/min")],
         ["U_0"],
         ["\\omega = 2\\pi\\nu", "U_0 = N B S \\omega"],
-        [`$\\nu = \\dfrac{${nn}}{60}\\ \\mathrm{s^{-1}} ${res(nn / 60, 3, "s^{-1}")},\\ \\omega = 2\\pi\\nu ${res(w, 2, "s^{-1}")}$`, `$S = ${qty(sci(S * 1e-4, 2), "m^2")}$`, `$U_0 = ${N} \\cdot ${tx(B)} \\cdot ${sci(S * 1e-4, 2)} \\cdot ${tx(w, 2)}\\ \\mathrm{V} ${res(U0, 2, "V")}$`],
+        [`$\\nu = \\dfrac{${nn}}{60}\\ \\mathrm{s^{-1}} ${res(nn / 60, mestaIzpisa(nn / 60, 0, mestaZa(nn / 60, k + 1, (y) => 2 * Math.PI * y, k)), "s^{-1}")},\\ \\omega = 2\\pi\\nu ${res(w, k, "s^{-1}")}$`, `$S = ${qty(sci(S * 1e-4, 2), "m^2")}$`, `$U_0 = ${N} \\cdot ${tx(B)} \\cdot ${sci(S * 1e-4, 2)} \\cdot ${tx(w, k)}\\ \\mathrm{V} ${res(U0, 2, "V")}$`],
       );
     },
   },
@@ -2393,7 +2441,7 @@ export const DODATNE_FIZ_SS = [
         const N2 = Math.max(5, Math.round((N1 * r.int(D.U2r[0], D.U2r[1])) / 230));
         const U2 = (230 * N2) / N1;
         return T(
-          `Idealni ${D.what} ima na primarni strani $${N1}$ ovojev, na sekundarni pa $${N2}$ ovojev. Priključen je na omrežno napetost $230\\ \\mathrm{V}$. Kolikšna je napetost na sekundarni strani? Zaokroži na eno decimalko.`,
+          `Idealni ${D.what} ima na primarni strani $${N1}$ ${verbOf(N1, "ovoj", "ovoja", "ovoje", "ovojev")}, na sekundarni pa $${N2}$ ${verbOf(N2, "ovoj", "ovoja", "ovoje", "ovojev")}. Priključen je na omrežno napetost $230\\ \\mathrm{V}$. Kolikšna je napetost na sekundarni strani? Zaokroži na eno decimalko.`,
           num(U2, "V", 1, [M((230 * N1) / N2, "Razmerje si obrnil: napetost na sekundarni strani je sorazmerna s številom njenih ovojev."), M((230 * N2) / N1 / 2, "Napetost na sekundarni strani je $U_1 N_2 / N_1$ – preveri račun.")]),
           "Pri idealnem transformatorju sta napetosti v enakem razmerju kot števili ovojev.",
           [dat("U_1", 230, "V"), `N_1 = ${N1}`, `N_2 = ${N2}`],
@@ -2424,7 +2472,7 @@ export const DODATNE_FIZ_SS = [
         const N1 = U1 * k;
         const N2 = U2 * k;
         return T(
-          `${n} navija transformator, ki naj napetost $${U1}\\ \\mathrm{V}$ zniža na $${U2}\\ \\mathrm{V}$. Primarna tuljava ima $${N1}$ ovojev. Koliko ovojev mora imeti sekundarna tuljava?`,
+          `${n} navija transformator, ki naj napetost $${U1}\\ \\mathrm{V}$ zniža na $${U2}\\ \\mathrm{V}$. Primarna tuljava ima $${N1}$ ${verbOf(N1, "ovoj", "ovoja", "ovoje", "ovojev")}. Koliko ovojev mora imeti sekundarna tuljava?`,
           num(N2, "", 0, [M((N1 * U1) / U2, "Za nižjo napetost potrebuješ manj ovojev – razmerje si obrnil.")]),
           "Napetosti sta v razmerju števil ovojev.",
           [dat("U_1", U1, "V"), dat("U_2", U2, "V"), `N_1 = ${N1}`],
@@ -2439,6 +2487,7 @@ export const DODATNE_FIZ_SS = [
         const U = r.pick([10, 20, 35, 110]); // kV
         const I = (P * 1e3) / (U * 1e3);
         const Pl = (I * I * R) / 1000;
+        const kI = Math.max(mestaZa(I, 2, (y) => (y * y * R) / 1000, 2), mestaZa(I, 2, (y) => y * y * R, 1));
         return T(
           `Elektrarna po daljnovodu z uporom $${qty(tx(R), "\\Omega")}$ prenaša moč $${P}\\ \\mathrm{kW}$ pri napetosti $${U}\\ \\mathrm{kV}$. Kolikšna moč se izgubi kot toplota v vodnikih? Rezultat zapiši v kW in zaokroži na dve decimalki.`,
           num(Pl, "kW", 2, [M((U * 1e3) ** 2 / R / 1000, "Napetost daljnovoda ni napetost na vodnikih – izračunaj tok $I = P/U$ in izgube $I^2 R$."), M((I * R) / 1000, "Izgubna moč je $I^2 R$, ne $I R$.")]),
@@ -2446,7 +2495,7 @@ export const DODATNE_FIZ_SS = [
           [dat("P", P, "kW"), dat("U", U, "kV"), dat("R", tx(R), "\\Omega")],
           ["P_{izg}"],
           ["I = \\dfrac{P}{U}", "P_{izg} = I^2 R"],
-          [`$I = \\dfrac{P}{U} = \\dfrac{${P * 1000}\\ \\mathrm{W}}{${U * 1000}\\ \\mathrm{V}} ${res(I, 2, "A")}$`, `$P_{izg} = I^2 R = (${tx(I, 2)})^2 \\cdot ${tx(R)}\\ \\mathrm{W} ${res(Pl * 1000, 1, "W")}$`, `$P_{izg} ${res(Pl, 2, "kW")}$`],
+          [`$I = \\dfrac{P}{U} = \\dfrac{${P * 1000}\\ \\mathrm{W}}{${U * 1000}\\ \\mathrm{V}} ${res(I, kI, "A")}$`, `$P_{izg} = I^2 R = (${tx(I, kI)})^2 \\cdot ${tx(R)}\\ \\mathrm{W} ${res(Pl * 1000, mestaZa(Pl * 1000, 1, (y) => y / 1000, 2), "W")}$`, `$P_{izg} ${res(Pl, 2, "kW")}$`],
         );
       }
       const U2 = r.pick([12, 24, 48]);
@@ -2474,6 +2523,7 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.5) {
           const l = r.dec(0.2, 3, 2);
           const T0 = 2 * Math.PI * Math.sqrt(l / GZ);
+          const k = mestaZa(l / GZ, 4, (y) => 2 * Math.PI * Math.sqrt(y), 2);
           const ctx = r.pick([`Utež na vrvici dolžine $${qty(tx(l), "m")}$`, `Gugalnica z vrvmi dolžine $${qty(tx(l), "m")}$`, `Nihalo stenske ure z dolžino $${qty(tx(l), "m")}$`]);
           return T(
             `${ctx} niha z majhnim odmikom. Kolikšen je nihajni čas? Zaokroži na dve decimalki.`,
@@ -2482,12 +2532,13 @@ export const DODATNE_FIZ_SS = [
             [dat("l", tx(l), "m"), K.g],
             ["t_0"],
             ["t_0 = 2\\pi\\sqrt{\\dfrac{l}{g}}"],
-            [`$\\dfrac{l}{g} = \\dfrac{${tx(l)}}{${G_TEX}}\\ \\mathrm{s^2} \\approx ${tx(l / GZ, 4)}\\ \\mathrm{s^2}$`, `$t_0 = 2\\pi\\sqrt{${tx(l / GZ, 4)}}\\ \\mathrm{s} ${res(T0, 2, "s")}$`],
+            [`$\\dfrac{l}{g} = \\dfrac{${tx(l)}}{${G_TEX}}\\ \\mathrm{s^2} \\approx ${tx(l / GZ, k)}\\ \\mathrm{s^2}$`, `$t_0 = 2\\pi\\sqrt{${tx(l / GZ, k)}}\\ \\mathrm{s} ${res(T0, 2, "s")}$`],
           );
         }
         const m = r.dec(0.1, 3, 1);
         const k = r.int(5, 200);
         const T0 = 2 * Math.PI * Math.sqrt(m / k);
+        const d = mestaZa(m / k, 5, (y) => 2 * Math.PI * Math.sqrt(y), 2);
         return T(
           `Utež z maso $${qty(tx(m), "kg")}$ niha na vzmeti s koeficientom $${k}\\ \\mathrm{N/m}$. Kolikšen je nihajni čas? Zaokroži na dve decimalki.`,
           num(T0, "s", 2, [M(2 * Math.PI * Math.sqrt(k / m), "Pod korenom je $m/k$, ne $k/m$."), M(Math.sqrt(m / k), "Pozabil si na faktor $2\\pi$.")]),
@@ -2495,7 +2546,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", tx(m), "kg"), dat("k", k, "N/m")],
           ["t_0"],
           ["t_0 = 2\\pi\\sqrt{\\dfrac{m}{k}}"],
-          [`$\\dfrac{m}{k} = \\dfrac{${tx(m)}}{${k}}\\ \\mathrm{s^2} \\approx ${tx(m / k, 5)}\\ \\mathrm{s^2}$`, `$t_0 = 2\\pi\\sqrt{${tx(m / k, 5)}}\\ \\mathrm{s} ${res(T0, 2, "s")}$`],
+          [`$\\dfrac{m}{k} = \\dfrac{${tx(m)}}{${k}}\\ \\mathrm{s^2} \\approx ${tx(m / k, d)}\\ \\mathrm{s^2}$`, `$t_0 = 2\\pi\\sqrt{${tx(m / k, d)}}\\ \\mathrm{s} ${res(T0, 2, "s")}$`],
         );
       }
       if (level === 2) {
@@ -2510,7 +2561,7 @@ export const DODATNE_FIZ_SS = [
             [dat("t_0", tx(T0), "s"), K.g],
             ["l"],
             ["t_0 = 2\\pi\\sqrt{\\dfrac{l}{g}}", "l = \\dfrac{g\\, t_0^2}{4\\pi^2}"],
-            [`$l = \\dfrac{${G_TEX} \\cdot (${tx(T0)})^2}{4\\pi^2}\\ \\mathrm{m} ${res(l / 100, 4, "m")}$`, `$l ${res(l, 1, "cm")}$`],
+            [`$l = \\dfrac{${G_TEX} \\cdot (${tx(T0)})^2}{4\\pi^2}\\ \\mathrm{m} ${res(l / 100, mestaZa(l / 100, 4, (y) => y * 100, 1), "m")}$`, `$l ${res(l, 1, "cm")}$`],
           );
         }
         if (kind === "raztezek") {
@@ -2518,6 +2569,7 @@ export const DODATNE_FIZ_SS = [
           const x = r.dec(1, 15, 1);
           const k = (m / 1000) * GZ / (x / 100);
           const T0 = 2 * Math.PI * Math.sqrt(m / 1000 / k);
+          const dk = mestaZa(k, 2, (y) => 2 * Math.PI * Math.sqrt(m / 1000 / y), 3);
           return T(
             `Ko na vzmet obesimo utež z maso $${m}\\ \\mathrm{g}$, se vzmet raztegne za $${qty(tx(x), "cm")}$. Utež nato malo povlečemo navzdol in spustimo. Kolikšen je nihajni čas? Zaokroži na tri decimalke.`,
             num(T0, "s", 3, [M(2 * Math.PI * Math.sqrt(x / GZ), "Raztezek pretvori v metre."), M(2 * Math.PI * Math.sqrt(m / k), "Maso pretvori v kilograme.")]),
@@ -2525,7 +2577,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", m, "g"), dat("x", tx(x), "cm"), K.g],
             ["t_0"],
             ["k x = m g", "t_0 = 2\\pi\\sqrt{\\dfrac{m}{k}}"],
-            [`$k = \\dfrac{m g}{x} = \\dfrac{${tx(m / 1000)} \\cdot ${G_TEX}}{${tx(x / 100)}}\\ \\mathrm{N/m} ${res(k, 2, "N/m")}$`, `$t_0 = 2\\pi\\sqrt{\\dfrac{${tx(m / 1000)}}{${tx(k, 2)}}}\\ \\mathrm{s} ${res(T0, 3, "s")}$`],
+            [`$k = \\dfrac{m g}{x} = \\dfrac{${tx(m / 1000)} \\cdot ${G_TEX}}{${tx(x / 100)}}\\ \\mathrm{N/m} ${res(k, dk, "N/m")}$`, `$t_0 = 2\\pi\\sqrt{\\dfrac{${tx(m / 1000)}}{${tx(k, dk)}}}\\ \\mathrm{s} ${res(T0, 3, "s")}$`],
           );
         }
         const lcm = r.int(20, 200);
@@ -2551,6 +2603,7 @@ export const DODATNE_FIZ_SS = [
         const m = r.dec(0.1, 2, 1);
         const x0 = r.int(2, 15);
         const v0 = (x0 / 100) * Math.sqrt(k / m);
+        const Wp = (k * (x0 / 100) ** 2) / 2;
         return T(
           `Utež z maso $${qty(tx(m), "kg")}$ niha na vzmeti s koeficientom $${k}\\ \\mathrm{N/m}$ z amplitudo $${x0}\\ \\mathrm{cm}$. Kolikšna je njena največja hitrost? Zaokroži na dve decimalki.`,
           num(v0, "m/s", 2, [M(x0 * Math.sqrt(k / m), "Amplitudo pretvori v metre."), M((x0 / 100) * Math.sqrt(m / k), "Pod korenom je $k/m$."), M((x0 / 100) * (k / m), "Pozabil si koreniti.")]),
@@ -2558,7 +2611,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", tx(m), "kg"), dat("k", k, "N/m"), dat("x_0", x0, "cm")],
           ["v_0"],
           ["\\dfrac{k x_0^2}{2} = \\dfrac{m v_0^2}{2}", "v_0 = x_0\\sqrt{\\dfrac{k}{m}}"],
-          [`$W_{pr} = \\dfrac{k x_0^2}{2} = \\dfrac{${k} \\cdot (${tx(x0 / 100)})^2}{2}\\ \\mathrm{J} ${res((k * (x0 / 100) ** 2) / 2, 4, "J")}$`, `$v_0 = \\sqrt{\\dfrac{2 W_{pr}}{m}} ${res(v0, 2, "m/s")}$`],
+          [`$W_{pr} = \\dfrac{k x_0^2}{2} = \\dfrac{${k} \\cdot (${tx(x0 / 100)})^2}{2}\\ \\mathrm{J} ${res(Wp, mestaZa(Wp, 4, (y) => Math.sqrt((2 * y) / m), 2), "J")}$`, `$v_0 = \\sqrt{\\dfrac{2 W_{pr}}{m}} ${res(v0, 2, "m/s")}$`],
         );
       }
       if (kind === "nihalo") {
@@ -2566,6 +2619,7 @@ export const DODATNE_FIZ_SS = [
         const a = r.pick([10, 15, 20, 25, 30, 40]);
         const h = l * (1 - Math.cos(rad(a)));
         const v = Math.sqrt(2 * GZ * h);
+        const k = mestaZa(h, 4, (y) => Math.sqrt(2 * GZ * y), 2);
         const ctx = r.pick([`${n} odmakne nihalo z dolžino $${qty(tx(l), "m")}$`, `Otrok na gugalnici z vrvmi dolžine $${qty(tx(l), "m")}$ se odmakne`, `Utež na vrvici dolžine $${qty(tx(l), "m")}$ odmaknemo`]);
         return T(
           `${ctx} za kot $${a}^\\circ$ od navpičnice in spusti. Kolikšna je hitrost v najnižji točki? Zračni upor zanemari. Zaokroži na dve decimalki.`,
@@ -2574,7 +2628,7 @@ export const DODATNE_FIZ_SS = [
           [dat("l", tx(l), "m"), `\\alpha = ${a}^\\circ`, K.g],
           ["v"],
           ["h = l(1 - \\cos\\alpha)", "m g h = \\dfrac{m v^2}{2}"],
-          [`$h = ${tx(l)} \\cdot (1 - \\cos ${a}^\\circ)\\ \\mathrm{m} ${res(h, 4, "m")}$`, `$v = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h, 4)}}\\ \\mathrm{m/s} ${res(v, 2, "m/s")}$`],
+          [`$h = ${tx(l)} \\cdot (1 - \\cos ${a}^\\circ)\\ \\mathrm{m} ${res(h, k, "m")}$`, `$v = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(h, k)}}\\ \\mathrm{m/s} ${res(v, 2, "m/s")}$`],
         );
       }
       const m = r.int(100, 1500);
@@ -2582,6 +2636,7 @@ export const DODATNE_FIZ_SS = [
       const tt = r.dec(N * 0.3, N * 1.5, 1);
       const T0 = tt / N;
       const k = (4 * Math.PI * Math.PI * (m / 1000)) / (T0 * T0);
+      const d = mestaZa(T0, 4, (y) => (4 * Math.PI * Math.PI * (m / 1000)) / (y * y), 1);
       return T(
         `${n} na vzmet obesi utež z maso $${m}\\ \\mathrm{g}$ in s štoparico izmeri, da utež naredi $${N}$ nihajev v $${qty(tx(tt), "s")}$. Kolikšen je koeficient vzmeti? Zaokroži na eno decimalko.`,
         num(k, "N/m", 1, [M((4 * Math.PI * Math.PI * (m / 1000)) / (tt * tt), "Izmerjeni čas deli s številom nihajev, da dobiš nihajni čas."), M((4 * Math.PI * Math.PI * m) / (T0 * T0), "Maso pretvori v kilograme."), M((2 * Math.PI * (m / 1000)) / (T0 * T0), "Ko kvadriraš $2\\pi$, dobiš $4\\pi^2$.")]),
@@ -2589,7 +2644,7 @@ export const DODATNE_FIZ_SS = [
         [dat("m", m, "g"), `N = ${N}`, dat("t", tx(tt), "s")],
         ["k"],
         ["t_0 = \\dfrac{t}{N}", "k = \\dfrac{4\\pi^2 m}{t_0^2}"],
-        [`$t_0 = \\dfrac{${tx(tt)}\\ \\mathrm{s}}{${N}} ${res(T0, 4, "s")}$`, `$k = \\dfrac{4\\pi^2 \\cdot ${tx(m / 1000)}}{(${tx(T0, 4)})^2}\\ \\mathrm{N/m} ${res(k, 1, "N/m")}$`],
+        [`$t_0 = \\dfrac{${tx(tt)}\\ \\mathrm{s}}{${N}} ${res(T0, d, "s")}$`, `$k = \\dfrac{4\\pi^2 \\cdot ${tx(m / 1000)}}{(${tx(T0, d)})^2}\\ \\mathrm{N/m} ${res(k, 1, "N/m")}$`],
       );
     },
   },
@@ -2646,7 +2701,7 @@ export const DODATNE_FIZ_SS = [
             [dat(crest ? "d_{greben-greben}" : "d_{greben-dolina}", tx(d), "m"), `N = ${N}`, dat("t", t, "s")],
             ["c"],
             [crest ? "\\lambda = d" : "\\lambda = 2d", "\\nu = \\dfrac{N}{t}", "c = \\lambda\\nu"],
-            [`$\\lambda = ${crest ? "" : "2 \\cdot "}${qty(tx(d), "m")}${crest ? "" : ` = ${qty(tx(l), "m")}`}$`, `$\\nu = \\dfrac{${N}}{${t}\\ \\mathrm{s}} ${res(N / t, 3, "Hz")}$`, `$c = \\lambda\\nu ${res(c, 2, "m/s")}$`],
+            [`$\\lambda = ${crest ? "" : "2 \\cdot "}${qty(tx(d), "m")}${crest ? "" : ` = ${qty(tx(l), "m")}`}$`, `$\\nu = \\dfrac{${N}}{${t}\\ \\mathrm{s}} ${res(N / t, 3, "Hz")}$`, `$c = \\dfrac{\\lambda N}{t} = \\dfrac{${tx(l)} \\cdot ${N}}{${t}}\\ \\mathrm{m/s} ${res(c, 2, "m/s")}$`],
           );
         }
         const L = r.dec(0.3, 1.5, 2);
@@ -2661,7 +2716,7 @@ export const DODATNE_FIZ_SS = [
           [dat("L", tx(L), "m"), `k = ${k}`, dat("c", c, "m/s")],
           ["\\nu"],
           ["L = k\\dfrac{\\lambda}{2}", "\\nu = \\dfrac{c}{\\lambda}"],
-          [`$\\lambda = \\dfrac{2L}{k} = \\dfrac{2 \\cdot ${tx(L)}}{${k}}\\ \\mathrm{m} ${res(l, 4, "m")}$`, `$\\nu = \\dfrac{c}{\\lambda} ${res(nu, 1, "Hz")}$`],
+          [`$\\lambda = \\dfrac{2L}{k} = \\dfrac{2 \\cdot ${tx(L)}}{${k}}\\ \\mathrm{m} ${res(l, mestaZa(l, 4, (y) => c / y, 1), "m")}$`, `$\\nu = \\dfrac{c}{\\lambda} = \\dfrac{k c}{2L} = \\dfrac{${k} \\cdot ${c}}{2 \\cdot ${tx(L)}}\\ \\mathrm{Hz} ${res(nu, 1, "Hz")}$`],
         );
       }
       const kind = r.pick(["interferenca", "harmoniki", "minimum"]);
@@ -2779,7 +2834,7 @@ export const DODATNE_FIZ_SS = [
           const what = r.pick(["sesalnik", "kosilnica", "ventilator", "fen", "mešalnik"]);
           const L = L1 + 10 * Math.log10(N);
           return T(
-            `En ${what} povzroči na nekem mestu raven jakosti zvoka $${L1}\\ \\mathrm{dB}$. Kolikšna je raven, ko hkrati deluje $${N}$ enakih naprav (vse na enaki razdalji)? Zaokroži na eno decimalko.`,
+            `En ${what} povzroči na nekem mestu raven jakosti zvoka $${L1}\\ \\mathrm{dB}$. Kolikšna je raven, ko hkrati ${verbOf(N, "deluje", "delujeta", "delujejo")} $${N}$ ${verbOf(N, "enaka naprava", "enaki napravi", "enake naprave", "enakih naprav")} (vse na enaki razdalji)? Zaokroži na eno decimalko.`,
             num(L, "dB", 1, [M(N * L1, "Ravni v decibelih se ne seštevajo; seštevajo se jakosti."), M(L1 + 20 * Math.log10(N), "Jakosti se seštejejo, zato se raven poveča za $10 \\log N$, ne $20 \\log N$.")]),
             "Seštejejo se jakosti (v W/m²), ne ravni v dB. Pri $N$-kratni jakosti se raven poveča za $10\\log N$.",
             [dat("L_1", L1, "dB"), `N = ${N}`],
@@ -2807,6 +2862,7 @@ export const DODATNE_FIZ_SS = [
         const L = r.int(50, 90);
         const j = 1e-12 * 10 ** (L / 10);
         const rr = Math.sqrt(P / (4 * Math.PI * j));
+        const jt = sci(j, mestaPot(j, 3, (y) => Math.sqrt(P / (4 * Math.PI * y)), 1));
         return T(
           `Sirena oddaja enakomerno v vse smeri zvočno moč $${qty(tx(P), "W")}$. Najmanj kako daleč od nje mora stati ${n}, da raven jakosti zvoka ne preseže $${L}\\ \\mathrm{dB}$? ($${j0}$) Zaokroži na eno decimalko.`,
           num(rr, "m", 1, [M(P / (4 * Math.PI * j), "Iz $j = P/(4\\pi r^2)$ moraš na koncu koreniti.")]),
@@ -2814,7 +2870,7 @@ export const DODATNE_FIZ_SS = [
           [dat("P", tx(P), "W"), dat("L", L, "dB"), j0],
           ["r"],
           ["j = j_0 \\cdot 10^{L/10}", "r = \\sqrt{\\dfrac{P}{4\\pi j}}"],
-          [`$j = 10^{-12} \\cdot 10^{${tx(L / 10)}}\\ \\mathrm{W/m^2} \\approx ${qty(sci(j, 3), "W/m^2")}$`, `$r = \\sqrt{\\dfrac{${tx(P)}}{4\\pi \\cdot ${sci(j, 3)}}}\\ \\mathrm{m} ${res(rr, 1, "m")}$`],
+          [`$j = 10^{-12} \\cdot 10^{${tx(L / 10)}}\\ \\mathrm{W/m^2} \\approx ${qty(jt, "W/m^2")}$`, `$r = \\sqrt{\\dfrac{${tx(P)}}{4\\pi \\cdot ${jt}}}\\ \\mathrm{m} ${res(rr, 1, "m")}$`],
         );
       }
       const L1 = r.int(50, 90);
@@ -2852,6 +2908,7 @@ export const DODATNE_FIZ_SS = [
         const v = r.int(10, 40);
         const toward = r.next() < 0.5;
         const nup = toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK);
+        const k = mestaZa(v / C_ZVOK, 4, (y) => nu / (1 + (toward ? -y : y)), 0);
         return T(
           `${S.what} se s hitrostjo $${v}\\ \\mathrm{m/s}$ ${toward ? "približuje opazovalcu" : "oddaljuje od opazovalca"}, ki stoji ob ${S.what === "Vlak" ? "progi" : "cesti"}. Njegova ${S.sound} oddaja zvok s frekvenco $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši opazovalec? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
           num(nup, "Hz", 0, [M(toward ? nu / (1 + v / C_ZVOK) : nu / (1 - v / C_ZVOK), toward ? "Ko se izvor približuje, sliši opazovalec višjo frekvenco." : "Ko se izvor oddaljuje, sliši opazovalec nižjo frekvenco."), M(toward ? nu * (1 + v / C_ZVOK) : nu * (1 - v / C_ZVOK), "To je formula za gibajočega se opazovalca; tu se giblje izvor.")]),
@@ -2859,7 +2916,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\nu", nu, "Hz"), dat("v", v, "m/s"), cz],
           ["\\nu'"],
           [toward ? "\\nu' = \\dfrac{\\nu}{1 - v/c}" : "\\nu' = \\dfrac{\\nu}{1 + v/c}"],
-          [`$\\dfrac{v}{c} = \\dfrac{${v}}{340} \\approx ${tx(v / C_ZVOK, 4)}$`, `$\\nu' = \\dfrac{${nu}}{1 ${toward ? "-" : "+"} ${tx(v / C_ZVOK, 4)}}\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
+          [`$\\dfrac{v}{c} = \\dfrac{${v}}{340} \\approx ${tx(v / C_ZVOK, k)}$`, `$\\nu' = \\dfrac{${nu}}{1 ${toward ? "-" : "+"} ${tx(v / C_ZVOK, k)}}\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
         );
       }
       if (level === 2) {
@@ -2868,6 +2925,7 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.5) {
           const toward = r.next() < 0.5;
           const nup = toward ? nu / (1 - v / C_ZVOK) : nu / (1 + v / C_ZVOK);
+          const k = mestaZa(v, 2, (y) => nu / (1 + (toward ? -y : y) / C_ZVOK), 0);
           return T(
             `${S.what} vozi s hitrostjo $${vk}\\ \\mathrm{km/h}$ in ${toward ? "se približuje križišču" : "se že oddaljuje od križišča"}, kjer stoji ${n}. ${S.sound[0].toUpperCase() + S.sound.slice(1)} oddaja $${nu}\\ \\mathrm{Hz}$. Kolikšno frekvenco sliši ${n}? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
             num(nup, "Hz", 0, [M(toward ? nu / (1 - vk / C_ZVOK) : nu / (1 + vk / C_ZVOK), "Hitrost pretvori v m/s."), M(toward ? nu / (1 + v / C_ZVOK) : nu / (1 - v / C_ZVOK), "Preveri predznak: pri približevanju je frekvenca višja, pri oddaljevanju nižja.")]),
@@ -2875,7 +2933,7 @@ export const DODATNE_FIZ_SS = [
             [dat("v", vk, "km/h"), dat("\\nu", nu, "Hz"), cz],
             ["\\nu'"],
             [toward ? "\\nu' = \\dfrac{\\nu}{1 - v/c}" : "\\nu' = \\dfrac{\\nu}{1 + v/c}"],
-            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, 2)} ${qty(tx(v, 2), "m/s")}$`, `$\\nu' = \\dfrac{${nu}}{1 ${toward ? "-" : "+"} ${tx(v, 2)}/340}\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
+            [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, k)} ${qty(tx(v, k), "m/s")}$`, `$\\nu' = \\dfrac{${nu}}{1 ${toward ? "-" : "+"} ${tx(v, k)}/340}\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
           );
         }
         const toward = r.next() < 0.5;
@@ -2887,7 +2945,7 @@ export const DODATNE_FIZ_SS = [
           [dat("v", vk, "km/h"), dat("\\nu", nu, "Hz"), cz],
           ["\\nu'"],
           [toward ? "\\nu' = \\nu\\left(1 + \\dfrac{v}{c}\\right)" : "\\nu' = \\nu\\left(1 - \\dfrac{v}{c}\\right)"],
-          [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, 2)} ${qty(tx(v, 2), "m/s")}$`, `$\\nu' = ${nu} \\cdot \\left(1 ${toward ? "+" : "-"} \\dfrac{${tx(v, 2)}}{340}\\right)\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
+          [`$v = ${vk}\\ \\mathrm{km/h} ${eq(v, 2)} ${qty(tx(v, 2), "m/s")}$`, `$\\nu' = ${nu} \\cdot \\left(1 ${toward ? "+" : "-"} \\dfrac{${vk}}{3{,}6 \\cdot 340}\\right)\\ \\mathrm{Hz} ${res(nup, 0, "Hz")}$`],
         );
       }
       const kind = r.pick(["hitrost", "razlika", "odboj"]);
@@ -2903,13 +2961,15 @@ export const DODATNE_FIZ_SS = [
           [dat("\\nu_1", n1, "Hz"), dat("\\nu_2", n2, "Hz"), cz],
           ["v"],
           ["\\nu_1 = \\dfrac{\\nu}{1 - v/c},\\ \\nu_2 = \\dfrac{\\nu}{1 + v/c}", "v = c\\,\\dfrac{\\nu_1 - \\nu_2}{\\nu_1 + \\nu_2}"],
-          [`$\\dfrac{\\nu_1}{\\nu_2} = \\dfrac{c + v}{c - v} \\Rightarrow v = c\\,\\dfrac{\\nu_1 - \\nu_2}{\\nu_1 + \\nu_2}$`, `$v = 340 \\cdot \\dfrac{${n1 - n2}}{${n1 + n2}}\\ \\mathrm{m/s} ${res(vv, 2, "m/s")}$`, `$v ${res(vv * 3.6, 0, "km/h")}$`],
+          [`$\\dfrac{\\nu_1}{\\nu_2} = \\dfrac{c + v}{c - v} \\Rightarrow v = c\\,\\dfrac{\\nu_1 - \\nu_2}{\\nu_1 + \\nu_2}$`, `$v = 340 \\cdot \\dfrac{${n1 - n2}}{${n1 + n2}}\\ \\mathrm{m/s} ${res(vv, mestaZa(vv, 2, (y) => y * 3.6, 0), "m/s")}$`, `$v ${res(vv * 3.6, 0, "km/h")}$`],
         );
       }
       if (kind === "razlika") {
         const vk = r.int(50, 150);
         const v = vk / 3.6;
         const dn = nu / (1 - v / C_ZVOK) - nu / (1 + v / C_ZVOK);
+        const [n1, n2] = [nu / (1 - v / C_ZVOK), nu / (1 + v / C_ZVOK)];
+        const k = 1 + dodatnaMesta((e) => roundHalfUp(n1, 1 + e) - roundHalfUp(n2, 1 + e), dn, 0);
         return T(
           `${S.what} pelje s hitrostjo $${vk}\\ \\mathrm{km/h}$ mimo mirujočega opazovalca; ${S.sound} oddaja $${nu}\\ \\mathrm{Hz}$. Za koliko hertzov se zniža slišana frekvenca, ko vozilo pripelje mimo (iz približevanja v oddaljevanje)? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Zaokroži na celo število.`,
           num(dn, "Hz", 0, [M(nu / (1 - v / C_ZVOK) - nu, "Primerjaj frekvenco pri približevanju s frekvenco pri oddaljevanju, ne z oddano."), M(nu / (1 - vk / C_ZVOK) - nu / (1 + vk / C_ZVOK), "Hitrost pretvori v m/s.")]),
@@ -2917,12 +2977,13 @@ export const DODATNE_FIZ_SS = [
           [dat("v", vk, "km/h"), dat("\\nu", nu, "Hz"), cz],
           ["\\Delta\\nu"],
           ["\\nu_1 = \\dfrac{\\nu}{1 - v/c}", "\\nu_2 = \\dfrac{\\nu}{1 + v/c}"],
-          [`$v ${res(v, 2, "m/s")}$`, `$\\nu_1 ${res(nu / (1 - v / C_ZVOK), 1, "Hz")},\\quad \\nu_2 ${res(nu / (1 + v / C_ZVOK), 1, "Hz")}$`, `$\\Delta\\nu = \\nu_1 - \\nu_2 ${res(dn, 0, "Hz")}$`],
+          [`$v ${res(v, 2, "m/s")}$`, `$\\nu_1 ${res(n1, k, "Hz")},\\quad \\nu_2 ${res(n2, k, "Hz")}$`, `$\\Delta\\nu = \\nu_1 - \\nu_2 ${res(dn, 0, "Hz")}$`],
         );
       }
       const v = r.dec(2, 15, 1);
       const nb = r.int(20, 80) * 1000;
       const nr = (nb * (C_ZVOK + v)) / (C_ZVOK - v);
+      const n1 = nb / (1 - v / C_ZVOK);
       const who = r.pick(["Netopir leti", "Dron z ultrazvočnim senzorjem leti", "Avto s parkirnim senzorjem pelje"]);
       return T(
         `${who} s hitrostjo $${qty(tx(v), "m/s")}$ proti steni in oddaja ultrazvok s frekvenco $${nb / 1000}\\ \\mathrm{kHz}$. Kolikšno frekvenco ima odbiti zvok, ki ga zazna sam? Hitrost zvoka je $340\\ \\mathrm{m/s}$. Rezultat zapiši v Hz in zaokroži na celo število.`,
@@ -2931,7 +2992,7 @@ export const DODATNE_FIZ_SS = [
         [dat("v", tx(v), "m/s"), dat("\\nu", nb / 1000, "kHz"), cz],
         ["\\nu''"],
         ["\\nu' = \\dfrac{\\nu}{1 - v/c}", "\\nu'' = \\nu'\\left(1 + \\dfrac{v}{c}\\right) = \\nu\\,\\dfrac{c + v}{c - v}"],
-        [`$\\nu' = \\dfrac{${nb}}{1 - ${tx(v)}/340}\\ \\mathrm{Hz} ${res(nb / (1 - v / C_ZVOK), 0, "Hz")}$`, `$\\nu'' = \\nu' \\left(1 + \\dfrac{${tx(v)}}{340}\\right) ${res(nr, 0, "Hz")}$`],
+        [`$\\nu' = \\dfrac{${nb}}{1 - ${tx(v)}/340}\\ \\mathrm{Hz} ${res(n1, mestaZa(n1, 0, (y) => y * (1 + v / C_ZVOK), 0), "Hz")}$`, `$\\nu'' = \\nu' \\left(1 + \\dfrac{${tx(v)}}{340}\\right) ${res(nr, 0, "Hz")}$`],
       );
     },
   },
@@ -2961,7 +3022,7 @@ export const DODATNE_FIZ_SS = [
             [`n = ${nt}`, K.c],
             ["v"],
             ["n = \\dfrac{c}{v}", "v = \\dfrac{c}{n}"],
-            [`$v = \\dfrac{3{,}00 \\cdot 10^8}{${nt}}\\ \\mathrm{m/s} \\approx ${qty(sci(v * 1000, 4), "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
+            [`$v = \\dfrac{3{,}00 \\cdot 10^8}{${nt}}\\ \\mathrm{m/s} ${resPot(v * 1000, 4, (y) => y / 1000, 0, "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
           );
         }
         if (kind === "odboj") {
@@ -2986,7 +3047,7 @@ export const DODATNE_FIZ_SS = [
           [`n_1 = 1`, `n_2 = ${nt}`, `\\alpha = ${a}^\\circ`],
           ["\\beta"],
           ["n_1 \\sin\\alpha = n_2 \\sin\\beta"],
-          [`$\\sin\\beta = \\dfrac{\\sin ${a}^\\circ}{${nt}} \\approx ${tx(Math.sin(rad(a)) / Md.n, 4)}$`, `$\\beta ${resd(b, 1)}$`],
+          [`$\\sin\\beta = \\dfrac{\\sin ${a}^\\circ}{${nt}} \\approx ${tx(Math.sin(rad(a)) / Md.n, mestaZa(Math.sin(rad(a)) / Md.n, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\beta ${resd(b, 1)}$`],
         );
       }
       if (level === 2) {
@@ -3000,6 +3061,7 @@ export const DODATNE_FIZ_SS = [
           const [A, B] = r.pick(pairs);
           const a = r.int(15, 70);
           const b = todeg(Math.asin((A.n * Math.sin(rad(a))) / B.n));
+          const sb = (A.n * Math.sin(rad(a))) / B.n;
           return T(
             `Žarek prehaja iz ${A.gen} ($n_1 = ${tx(A.n)}$) v ${B.acc} ($n_2 = ${tx(B.n)}$). Vpadni kot je $${a}^\\circ$. Kolikšen je lomni kot? Zaokroži na eno decimalko.`,
             num(b, "°", 1, [M(todeg(Math.asin(Math.sin(rad(a)) / B.n)), "Prva snov ni zrak – upoštevaj njen lomni količnik."), M((a * A.n) / B.n, "Lomni zakon velja za sinuse kotov.")]),
@@ -3007,7 +3069,7 @@ export const DODATNE_FIZ_SS = [
             [`n_1 = ${tx(A.n)}`, `n_2 = ${tx(B.n)}`, `\\alpha = ${a}^\\circ`],
             ["\\beta"],
             ["n_1 \\sin\\alpha = n_2 \\sin\\beta"],
-            [`$\\sin\\beta = \\dfrac{n_1 \\sin\\alpha}{n_2} = \\dfrac{${tx(A.n)} \\cdot \\sin ${a}^\\circ}{${tx(B.n)}} \\approx ${tx((A.n * Math.sin(rad(a))) / B.n, 4)}$`, `$\\beta ${resd(b, 1)}$`],
+            [`$\\sin\\beta = \\dfrac{n_1 \\sin\\alpha}{n_2} = \\dfrac{${tx(A.n)} \\cdot \\sin ${a}^\\circ}{${tx(B.n)}} \\approx ${tx(sb, mestaZa(sb, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\beta ${resd(b, 1)}$`],
           );
         }
         const toWater = r.next() < 0.3 && Md.n > 1.4;
@@ -3021,7 +3083,7 @@ export const DODATNE_FIZ_SS = [
           [`n_1 = ${nt}`, `n_2 = ${toWater ? "1{,}33" : "1"}`],
           ["\\alpha_m"],
           ["n_1 \\sin\\alpha_m = n_2 \\sin 90^\\circ", "\\sin\\alpha_m = \\dfrac{n_2}{n_1}"],
-          [`$\\sin\\alpha_m = \\dfrac{${toWater ? "1{,}33" : "1"}}{${nt}} \\approx ${tx(n2 / Md.n, 4)}$`, `$\\alpha_m ${resd(am, 1)}$`],
+          [`$\\sin\\alpha_m = \\dfrac{${toWater ? "1{,}33" : "1"}}{${nt}} \\approx ${tx(n2 / Md.n, mestaZa(n2 / Md.n, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\alpha_m ${resd(am, 1)}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -3030,6 +3092,7 @@ export const DODATNE_FIZ_SS = [
         const b = roundHalfUp(todeg(Math.asin(Math.sin(rad(a)) / nn)), 1);
         const nx = Math.sin(rad(a)) / Math.sin(rad(b));
         const am = todeg(Math.asin(1 / nx));
+        const ks = mestaZa(1 / nx, 4, (y) => todeg(Math.asin(y)), 1), kn = mestaZa(nx, 4, (y) => 1 / y, ks);
         return T(
           `${n} pri vaji posveti z laserjem iz zraka na ploščico neznane prozorne snovi. Pri vpadnem kotu $${a}^\\circ$ izmeri lomni kot $${deg(b, 1)}$. Kolikšen je mejni kot za popolni odboj na meji te snovi z zrakom? Zaokroži na eno decimalko.`,
           num(am, "°", 1, [M(b, "Mejni kot ni enak izmerjenemu lomnemu kotu; najprej izračunaj lomni količnik."), M(todeg(Math.acos(1 / nx)), "Pri mejnem kotu velja $\\sin\\alpha_m = 1/n$ – uporabi sinus, ne kosinusa.")]),
@@ -3037,12 +3100,13 @@ export const DODATNE_FIZ_SS = [
           [`\\alpha = ${a}^\\circ`, `\\beta = ${deg(b, 1)}`],
           ["\\alpha_m"],
           ["n = \\dfrac{\\sin\\alpha}{\\sin\\beta}", "\\sin\\alpha_m = \\dfrac{1}{n}"],
-          [`$n = \\dfrac{\\sin ${a}^\\circ}{\\sin ${deg(b, 1)}} \\approx ${tx(nx, 4)}$`, `$\\sin\\alpha_m = \\dfrac{1}{${tx(nx, 4)}} \\approx ${tx(1 / nx, 4)}$`, `$\\alpha_m ${resd(am, 1)}$`],
+          [`$n = \\dfrac{\\sin ${a}^\\circ}{\\sin ${deg(b, 1)}} \\approx ${tx(nx, kn)}$`, `$\\sin\\alpha_m = \\dfrac{1}{${tx(nx, kn)}} \\approx ${tx(1 / nx, ks)}$`, `$\\alpha_m ${resd(am, 1)}$`],
         );
       }
       const h = r.dec(0.5, 4, 1);
       const am = Math.asin(1 / 1.33);
       const R = h * Math.tan(am);
+      const k = mestaZa(todeg(am), 2, (y) => h * Math.tan(rad(y)), 2);
       const what = r.pick(["Na dnu bazena", "Na dnu ribnika", "Na dnu akvarija"]);
       return T(
         `${what}, $${qty(tx(h), "m")}$ pod gladino, je majhna svetilka. Kolikšen je polmer svetlega kroga na gladini, skozi katerega svetloba izstopa v zrak? Lomni količnik vode je $1{,}33$. Zaokroži na dve decimalki.`,
@@ -3051,7 +3115,7 @@ export const DODATNE_FIZ_SS = [
         [dat("h", tx(h), "m"), "n = 1{,}33"],
         ["r"],
         ["\\sin\\alpha_m = \\dfrac{1}{n}", "r = h \\tan\\alpha_m"],
-        [`$\\sin\\alpha_m = \\dfrac{1}{1{,}33} \\Rightarrow \\alpha_m ${resd(todeg(am), 2)}$`, `$r = h\\tan\\alpha_m = ${tx(h)} \\cdot \\tan ${deg(todeg(am), 2)}\\ \\mathrm{m} ${res(R, 2, "m")}$`],
+        [`$\\sin\\alpha_m = \\dfrac{1}{1{,}33} \\Rightarrow \\alpha_m ${resd(todeg(am), k)}$`, `$r = h\\tan\\alpha_m = ${tx(h)} \\cdot \\tan ${deg(todeg(am), k)}\\ \\mathrm{m} ${res(R, 2, "m")}$`],
       );
     },
   },
@@ -3104,7 +3168,7 @@ export const DODATNE_FIZ_SS = [
             [dat("y", tx(y), "cm"), dat("a", a, "cm"), dat("f", f, "cm")],
             ["y'"],
             [lens, "\\dfrac{y'}{y} = \\dfrac{b}{a}"],
-            [`$b = \\dfrac{a f}{a - f} = \\dfrac{${a} \\cdot ${f}}{${a - f}}\\ \\mathrm{cm} ${res(b, 2, "cm")}$`, `$y' = y \\cdot \\dfrac{b}{a} = ${tx(y)} \\cdot \\dfrac{${tx(b, 2)}}{${a}}\\ \\mathrm{cm} ${res(Y, 1, "cm")}$`],
+            [`$b = \\dfrac{a f}{a - f} = \\dfrac{${a} \\cdot ${f}}{${a - f}}\\ \\mathrm{cm} ${res(b, 2, "cm")}$`, `$y' = y \\cdot \\dfrac{b}{a} = y \\cdot \\dfrac{f}{a - f} = ${tx(y)} \\cdot \\dfrac{${f}}{${a - f}}\\ \\mathrm{cm} ${res(Y, 1, "cm")}$`],
           );
         }
         const f = r.int(5, 40);
@@ -3127,6 +3191,7 @@ export const DODATNE_FIZ_SS = [
         const m = (Y * 10) / y;
         const a = (bm * 100) / m;
         const f = (a * bm * 100) / (a + bm * 100);
+        const B = bm * 100, ka = mestaZa(a, 3, (y) => (y * B) / (y + B), 2), km = mestaZa(m, 3, (y) => B / y, ka);
         const dev = r.pick(["Diaprojektor", "Projektor za prosojnice", "Šolski projektor"]);
         return T(
           `${dev} naj sliko diapozitiva z višino $${y}\\ \\mathrm{mm}$ preslika na platno $${qty(tx(bm), "m")}$ od objektiva, tako da je slika visoka $${Y}\\ \\mathrm{cm}$. Kolikšna mora biti goriščna razdalja objektiva? Zaokroži na dve decimalki.`,
@@ -3135,7 +3200,7 @@ export const DODATNE_FIZ_SS = [
           [dat("y", y, "mm"), dat("y'", Y, "cm"), dat("b", tx(bm), "m")],
           ["f"],
           ["\\dfrac{y'}{y} = \\dfrac{b}{a}", lens],
-          [`$\\dfrac{y'}{y} = \\dfrac{${Y * 10}\\ \\mathrm{mm}}{${y}\\ \\mathrm{mm}} ${eq(m, 3)} ${tx(m, 3)}$`, `$a = \\dfrac{b}{${tx(m, 3)}} = \\dfrac{${tx(bm * 100)}\\ \\mathrm{cm}}{${tx(m, 3)}} ${res(a, 3, "cm")}$`, `$f = \\dfrac{a b}{a + b} ${res(f, 2, "cm")}$`],
+          [`$\\dfrac{y'}{y} = \\dfrac{${Y * 10}\\ \\mathrm{mm}}{${y}\\ \\mathrm{mm}} ${res(m, km)}$`, `$a = \\dfrac{b}{${tx(m, km)}} = \\dfrac{${tx(B)}\\ \\mathrm{cm}}{${tx(m, km)}} ${res(a, ka, "cm")}$`, `$f = \\dfrac{a b}{a + b} = \\dfrac{${tx(a, ka)} \\cdot ${tx(B)}}{${tx(a, ka)} + ${tx(B)}}\\ \\mathrm{cm} ${res(f, 2, "cm")}$`],
         );
       }
       const f = r.int(5, 30);
@@ -3177,12 +3242,13 @@ export const DODATNE_FIZ_SS = [
             [dat("\\lambda", L.l, "nm"), dat("d", tx(d), "\\mathrm{\\mu m}"), "N = 1"],
             ["\\alpha_1"],
             [grat],
-            [`$\\sin\\alpha_1 = \\dfrac{\\lambda}{d} = \\dfrac{${tx(L.l / 1000, 3)}\\ \\mathrm{\\mu m}}{${tx(d)}\\ \\mathrm{\\mu m}} \\approx ${tx((L.l * 1e-3) / d, 4)}$`, `$\\alpha_1 ${resd(a, 1)}$`],
+            [`$\\sin\\alpha_1 = \\dfrac{\\lambda}{d} = \\dfrac{${tx(L.l / 1000, 3)}\\ \\mathrm{\\mu m}}{${tx(d)}\\ \\mathrm{\\mu m}} \\approx ${tx((L.l * 1e-3) / d, mestaZa((L.l * 1e-3) / d, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\alpha_1 ${resd(a, 1)}$`],
           );
         }
         const j0 = r.int(10, 200);
         const phi = r.pick([20, 30, 40, 45, 50, 60, 70]);
         const j = j0 * Math.cos(rad(phi)) ** 2;
+        const k = mestaZa(j / j0, 4, (y) => j0 * y, 1);
         return T(
           `Linearno polarizirana svetloba z gostoto svetlobnega toka $${j0}\\ \\mathrm{W/m^2}$ pade na polarizator, katerega prepustna smer oklepa s smerjo polarizacije kot $${phi}^\\circ$. Kolikšna je gostota toka prepuščene svetlobe? Zaokroži na eno decimalko.`,
           num(j, "W/m²", 1, [M(j0 * Math.cos(rad(phi)), "Skozi polarizator gre komponenta amplitude $E\\cos\\varphi$; gostota toka je sorazmerna s kvadratom: $\\cos^2\\varphi$."), M(j0 * Math.sin(rad(phi)) ** 2, "Kot se meri od prepustne smeri, zato uporabi $\\cos^2\\varphi$.")]),
@@ -3190,7 +3256,7 @@ export const DODATNE_FIZ_SS = [
           [dat("j_0", j0, "W/m^2"), `\\varphi = ${phi}^\\circ`],
           ["j"],
           ["j = j_0 \\cos^2\\varphi"],
-          [`$\\cos^2 ${phi}^\\circ \\approx ${tx(Math.cos(rad(phi)) ** 2, 4)}$`, `$j = ${j0} \\cdot ${tx(Math.cos(rad(phi)) ** 2, 4)}\\ \\mathrm{W/m^2} ${res(j, 1, "W/m^2")}$`],
+          [`$\\cos^2 ${phi}^\\circ \\approx ${tx(j / j0, k)}$`, `$j = ${j0} \\cdot ${tx(j / j0, k)}\\ \\mathrm{W/m^2} ${res(j, 1, "W/m^2")}$`],
         );
       }
       if (level === 2) {
@@ -3201,6 +3267,7 @@ export const DODATNE_FIZ_SS = [
           const Nmax = Math.floor(d / L.l);
           const N = r.int(1, Math.min(3, Nmax));
           const a = todeg(Math.asin((N * L.l) / d));
+          const ks = mestaZa((N * L.l) / d, 4, (y) => todeg(Math.asin(y)), 1), kd = mestaZa(d, 0, (y) => (N * L.l) / y, ks);
           return T(
             `Uklonska mrežica ima $${lines}$ rež na milimeter. Nanjo pravokotno posvetimo z laserjem z valovno dolžino $${L.l}\\ \\mathrm{nm}$. Pod kolikšnim kotom opazimo ojačitev ${N}. reda? Zaokroži na eno decimalko.`,
             num(a, "°", 1, [M(N > 1 ? todeg(Math.asin(L.l / d)) : NaN, `To je kot prvega reda; za ${N}. red pomnoži valovno dolžino z ${N}.`), M(todeg(Math.atan((N * L.l) / d)), "Pri mrežici velja $\\sin\\alpha_N = N\\lambda/d$.")]),
@@ -3208,7 +3275,7 @@ export const DODATNE_FIZ_SS = [
             [`\\text{gostota rež} = ${lines}\\ \\text{rež/mm}`, dat("\\lambda", L.l, "nm"), `N = ${N}`],
             ["\\alpha_N"],
             ["d = \\dfrac{1\\ \\mathrm{mm}}{" + lines + "}", grat],
-            [`$d = \\dfrac{1\\ \\mathrm{mm}}{${lines}} ${res(d / 1000, 3, "\\mathrm{\\mu m}")} = ${qty(tx(d, 0), "nm")}$`, `$\\sin\\alpha_${N} = \\dfrac{${N} \\cdot ${L.l}}{${tx(d, 0)}} \\approx ${tx((N * L.l) / d, 4)}$`, `$\\alpha_${N} ${resd(a, 1)}$`],
+            [`$d = \\dfrac{1\\ \\mathrm{mm}}{${lines}} ${res(d / 1000, 3 + kd, "\\mathrm{\\mu m}")} = ${qty(tx(d, kd), "nm")}$`, `$\\sin\\alpha_${N} = \\dfrac{${N} \\cdot ${L.l}}{${tx(d, kd)}} \\approx ${tx((N * L.l) / d, ks)}$`, `$\\alpha_${N} ${resd(a, 1)}$`],
           );
         }
         if (kind === "reze") {
@@ -3222,7 +3289,7 @@ export const DODATNE_FIZ_SS = [
             [dat("d", tx(dmm), "mm"), dat("L", tx(Lz), "m"), dat("\\lambda", L.l, "nm")],
             ["\\Delta x"],
             ["\\Delta x = \\dfrac{\\lambda L}{d}"],
-            [`$\\Delta x = \\dfrac{${L.l} \\cdot 10^{-9} \\cdot ${tx(Lz)}}{${tx(dmm)} \\cdot 10^{-3}}\\ \\mathrm{m} ${res(dx / 1000, 6, "m")}$`, `$\\Delta x ${res(dx, 2, "mm")}$`],
+            [`$\\Delta x = \\dfrac{${L.l} \\cdot 10^{-9} \\cdot ${tx(Lz)}}{${tx(dmm)} \\cdot 10^{-3}}\\ \\mathrm{m} ${res(dx / 1000, mestaZa(dx / 1000, 6, (y) => y * 1000, 2), "m")}$`, `$\\Delta x ${res(dx, 2, "mm")}$`],
           );
         }
         const j0 = r.int(20, 400);
@@ -3261,6 +3328,7 @@ export const DODATNE_FIZ_SS = [
         const a = Math.asin(lam / d);
         const x = roundHalfUp(Lz * Math.tan(a) * 100, 1);
         const lr = d * Math.sin(Math.atan(x / 100 / Lz));
+        const kot = todeg(Math.atan(x / 100 / Lz)), k = dodatnaMesta((e) => [d, roundHalfUp(d, e)].map((y) => y * Math.sin(rad(roundHalfUp(kot, 2 + e)))), lr, 0);
         return T(
           `${n} posveti z laserjem na mrežico s $${lines}$ režami na milimeter. Na zaslonu $${qty(tx(Lz), "m")}$ za mrežico je svetla pega prvega reda $${qty(tx(x, 1), "cm")}$ od osrednje pege. Kolikšna je valovna dolžina svetlobe? Zaokroži na celo število.`,
           num(lr, "nm", 0, [M((d * (x / 100)) / Lz, "Kot je velik, zato $\\sin\\alpha \\ne \\tan\\alpha$: kot najprej izračunaj iz $\\tan\\alpha = x/L$."), M(d * Math.sin(Math.atan(x / Lz)), "Odmik in razdaljo do zaslona zapiši v isti enoti.")]),
@@ -3268,7 +3336,7 @@ export const DODATNE_FIZ_SS = [
           [`\\text{gostota rež} = ${lines}\\ \\text{rež/mm}`, dat("L", tx(Lz), "m"), dat("x", tx(x, 1), "cm")],
           ["\\lambda"],
           ["\\tan\\alpha = \\dfrac{x}{L}", "\\lambda = d \\sin\\alpha"],
-          [`$d = \\dfrac{1\\ \\mathrm{mm}}{${lines}} ${res(d, 0, "nm")}$`, `$\\tan\\alpha = \\dfrac{${tx(x / 100, 3)}}{${tx(Lz)}} \\Rightarrow \\alpha ${resd(todeg(Math.atan(x / 100 / Lz)), 2)}$`, `$\\lambda = d\\sin\\alpha ${res(lr, 0, "nm")}$`],
+          [`$d = \\dfrac{1\\ \\mathrm{mm}}{${lines}} ${res(d, k, "nm")}$`, `$\\tan\\alpha = \\dfrac{${tx(x / 100, 3)}}{${tx(Lz)}} \\Rightarrow \\alpha ${resd(kot, 2 + k)}$`, `$\\lambda = d\\sin\\alpha = ${tx(d, k)} \\cdot \\sin ${deg(kot, 2 + k)}\\ \\mathrm{nm} ${res(lr, 0, "nm")}$`],
         );
       }
       const dmm = r.pick([0.2, 0.25, 0.3, 0.4, 0.5]);
@@ -3277,14 +3345,16 @@ export const DODATNE_FIZ_SS = [
       const lam = r.int(420, 680);
       const X = roundHalfUp(((k - 1) * lam * 1e-9 * Lz) / (dmm * 1e-3) * 1000, 1);
       const lr = ((X / 1000) * (dmm * 1e-3)) / ((k - 1) * Lz) * 1e9;
+      const dX = X / (k - 1);
+      const dd = mestaZa(dX, 3, (y) => (dmm * y * 1000) / Lz, 0);
       return T(
         `Pri Youngovem poskusu (razdalja med režama $${qty(tx(dmm), "mm")}$, zaslon $${qty(tx(Lz), "m")}$ daleč) ${n} izmeri, da je razdalja med 1. in ${k}. svetlo progo $${qty(tx(X, 1), "mm")}$. Kolikšna je valovna dolžina svetlobe? Zaokroži na celo število.`,
-        num(lr, "nm", 0, [M(((X / 1000) * (dmm * 1e-3)) / (k * Lz) * 1e9, `Med 1. in ${k}. progo je ${k - 1} razmikov, ne ${k}.`), M(((X / 1000) * (dmm * 1e-3)) / Lz * 1e9, "Izmerjeno razdaljo najprej deli s številom razmikov med progami.")]),
-        `Med 1. in ${k}. progo je ${k - 1} enakih razmikov. Najprej izračunaj en razmik.`,
+        num(lr, "nm", 0, [M(((X / 1000) * (dmm * 1e-3)) / (k * Lz) * 1e9, `Med 1. in ${k}. progo ${verbOf(k - 1, "je", "sta", "so")} ${nOf(k - 1, "razmik", "razmika", "razmiki", "razmikov")}, ne ${k}.`), M(((X / 1000) * (dmm * 1e-3)) / Lz * 1e9, "Izmerjeno razdaljo najprej deli s številom razmikov med progami.")]),
+        `Med 1. in ${k}. progo ${verbOf(k - 1, "je", "sta", "so")} ${nOf(k - 1, "enak razmik", "enaka razmika", "enaki razmiki", "enakih razmikov")}. Najprej izračunaj en razmik.`,
         [dat("d", tx(dmm), "mm"), dat("L", tx(Lz), "m"), dat("x", tx(X, 1), "mm"), `k = ${k}`],
         ["\\lambda"],
         ["\\Delta x = \\dfrac{x}{k - 1}", "\\lambda = \\dfrac{d\\,\\Delta x}{L}"],
-        [`$\\Delta x = \\dfrac{${tx(X, 1)}}{${k - 1}}\\ \\mathrm{mm} ${res(X / (k - 1), 3, "mm")}$`, `$\\lambda = \\dfrac{d\\,\\Delta x}{L} = \\dfrac{${tx(dmm)} \\cdot 10^{-3} \\cdot ${tx(X / (k - 1), 3)} \\cdot 10^{-3}}{${tx(Lz)}}\\ \\mathrm{m} ${res(lr, 0, "nm")}$`],
+        [`$\\Delta x = \\dfrac{${tx(X, 1)}}{${k - 1}}\\ \\mathrm{mm} ${res(dX, dd, "mm")}$`, `$\\lambda = \\dfrac{d\\,\\Delta x}{L} = \\dfrac{${tx(dmm)} \\cdot 10^{-3} \\cdot ${tx(dX, dd)} \\cdot 10^{-3}}{${tx(Lz)}}\\ \\mathrm{m} ${res(lr, 0, "nm")}$`],
       );
     },
   },
@@ -3310,6 +3380,7 @@ export const DODATNE_FIZ_SS = [
         if (r.next() < 0.6) {
           const l = r.int(200, 750);
           const E = Ef(l);
+          const Ej = sci(E * E0, mestaPot(E * E0, 3, (y) => y / E0, 2));
           const what = l < 400 ? "ultravijolične svetlobe" : l < 450 ? "vijolične svetlobe" : l < 500 ? "modre svetlobe" : l < 570 ? "zelene svetlobe" : l < 600 ? "rumene svetlobe" : l < 700 ? "rdeče svetlobe" : "temno rdeče svetlobe";
           return T(
             `Kolikšna je energija fotona ${what} z valovno dolžino $${l}\\ \\mathrm{nm}$? ${cs} Rezultat zapiši v eV in zaokroži na dve decimalki.`,
@@ -3318,7 +3389,7 @@ export const DODATNE_FIZ_SS = [
             [dat("\\lambda", l, "nm"), ...gi],
             ["W_f"],
             ["W_f = \\dfrac{h c}{\\lambda}"],
-            [`$W_f = \\dfrac{6{,}63 \\cdot 10^{-34} \\cdot 3{,}00 \\cdot 10^8}{${l} \\cdot 10^{-9}}\\ \\mathrm{J} \\approx ${qty(sci(E * E0, 3), "J")}$`, `$W_f = \\dfrac{${sci(E * E0, 3)}}{1{,}60 \\cdot 10^{-19}}\\ \\mathrm{eV} ${res(E, 2, "eV")}$`],
+            [`$W_f = \\dfrac{6{,}63 \\cdot 10^{-34} \\cdot 3{,}00 \\cdot 10^8}{${l} \\cdot 10^{-9}}\\ \\mathrm{J} \\approx ${qty(Ej, "J")}$`, `$W_f = \\dfrac{${Ej}}{1{,}60 \\cdot 10^{-19}}\\ \\mathrm{eV} ${res(E, 2, "eV")}$`],
           );
         }
         const nu = r.dec(4, 15, 1);
@@ -3330,7 +3401,7 @@ export const DODATNE_FIZ_SS = [
           [`\\nu = ${tx(nu)} \\cdot 10^{14}\\ \\mathrm{Hz}`, K.h, K.e0],
           ["W_f"],
           ["W_f = h\\nu"],
-          [`$W_f = 6{,}63 \\cdot 10^{-34} \\cdot ${tx(nu)} \\cdot 10^{14}\\ \\mathrm{J} \\approx ${qty(sci(E * E0, 3), "J")}$`, `$W_f ${res(E, 2, "eV")}$`],
+          [`$W_f = 6{,}63 \\cdot 10^{-34} \\cdot ${tx(nu)} \\cdot 10^{14}\\ \\mathrm{J} \\approx ${qty(sci(E * E0, mestaPot(E * E0, 3, (y) => y / E0, 2)), "J")}$`, `$W_f ${res(E, 2, "eV")}$`],
         );
       }
       const Mt = r.pick(MET);
@@ -3345,12 +3416,13 @@ export const DODATNE_FIZ_SS = [
             [dat("A_i", tx(Mt.A), "eV"), ...gi],
             ["\\lambda_0"],
             ["\\dfrac{hc}{\\lambda_0} = A_i"],
-            [`$A_i = ${tx(Mt.A)} \\cdot 1{,}60 \\cdot 10^{-19}\\ \\mathrm{J} ${res(Mt.A * E0 * 1e19, 3, "")} \\cdot 10^{-19}\\ \\mathrm{J}$`, `$\\lambda_0 = \\dfrac{hc}{A_i} \\approx ${qty(sci(l0 * 1e-9, 3), "m")} ${res(l0, 0, "nm")}$`],
+            [`$A_i = ${tx(Mt.A)} \\cdot 1{,}60 \\cdot 10^{-19}\\ \\mathrm{J} ${res(Mt.A * E0 * 1e19, 3, "")} \\cdot 10^{-19}\\ \\mathrm{J}$`, `$\\lambda_0 = \\dfrac{hc}{A_i} \\approx ${qty(sci(l0 * 1e-9, mestaPot(l0 * 1e-9, 3, (y) => y * 1e9, 0)), "m")} ${res(l0, 0, "nm")}$`],
           );
         }
         const lmax = (H * C) / (Mt.A * E0) * 1e9;
         const l = r.int(150, Math.floor(lmax) - 20);
         const Wk = Ef(l) - Mt.A;
+        const k = mestaZa(Ef(l), 3, (y) => y - Mt.A, 2);
         if (kind === "zaporna") {
           return T(
             `Fotocelico s katodo iz ${Mt.name} (izstopno delo $${tx(Mt.A)}\\ \\mathrm{eV}$) osvetlimo s svetlobo z valovno dolžino $${l}\\ \\mathrm{nm}$. Kolikšna je zaporna napetost, pri kateri fototok preneha? ${cs} Zaokroži na dve decimalki.`,
@@ -3359,7 +3431,7 @@ export const DODATNE_FIZ_SS = [
             [dat("\\lambda", l, "nm"), dat("A_i", tx(Mt.A), "eV"), ...gi],
             ["U_z"],
             ["W_{k,max} = \\dfrac{hc}{\\lambda} - A_i", "e_0 U_z = W_{k,max}"],
-            [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), 3, "eV")}$`, `$W_{k,max} = ${tx(Ef(l), 3)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, 3, "eV")}$`, `$U_z = \\dfrac{W_{k,max}}{e_0} ${res(Wk, 2, "V")}$`],
+            [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), k, "eV")}$`, `$W_{k,max} = ${tx(Ef(l), k)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, k, "eV")}$`, `$U_z = \\dfrac{W_{k,max}}{e_0} ${res(Wk, 2, "V")}$`],
           );
         }
         return T(
@@ -3369,7 +3441,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\lambda", l, "nm"), dat("A_i", tx(Mt.A), "eV"), ...gi],
           ["W_{k,max}"],
           ["W_{k,max} = \\dfrac{hc}{\\lambda} - A_i"],
-          [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), 3, "eV")}$`, `$W_{k,max} = ${tx(Ef(l), 3)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, 2, "eV")}$`],
+          [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), k, "eV")}$`, `$W_{k,max} = ${tx(Ef(l), k)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, 2, "eV")}$`],
         );
       }
       const kind = r.pick(["hitrost", "fotoni", "izstopno"]);
@@ -3378,6 +3450,8 @@ export const DODATNE_FIZ_SS = [
         const l = r.int(150, Math.floor(lmax) - 20);
         const Wk = Ef(l) - Mt.A;
         const v = Math.sqrt((2 * Wk * E0) / ME) / 1000;
+        const ev = Math.floor(Math.log10(v * 1000)), kv = mestaPot(v * 1000, 3, (y) => y / 1000, 0); // izpisani računi se morajo iziti po vrsti: eV → J → m/s → km/s
+        const kJ = Math.max(...[[ev, kv], [3, 0]].map(([n, d]) => mestaPot(Wk * E0, 3, (y) => Math.sqrt((2 * y) / ME) / 10 ** n, d))), kW = mestaZa(Wk, 3, (y) => (y * E0) / 10 ** Math.floor(Math.log10(Wk * E0)), kJ);
         return T(
           `Iz ${Mt.name} (izstopno delo $${tx(Mt.A)}\\ \\mathrm{eV}$) svetloba z valovno dolžino $${l}\\ \\mathrm{nm}$ izbija elektrone. Kolikšna je največja hitrost izbitih elektronov? ${cs.slice(0, -1)}, $m_e = 9{,}11 \\cdot 10^{-31}\\ \\mathrm{kg}$) Rezultat zapiši v km/s in zaokroži na celo število.`,
           num(v, "km/s", 0, [M(Math.sqrt((2 * Ef(l) * E0) / ME) / 1000, "Najprej od energije fotona odštej izstopno delo."), M(Math.sqrt((Wk * E0) / ME) / 1000, "Iz $W_k = \\frac{m v^2}{2}$ sledi $v = \\sqrt{2W_k/m}$."), M(v * 1000, "Rezultat pretvori v km/s.")]),
@@ -3385,7 +3459,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\lambda", l, "nm"), dat("A_i", tx(Mt.A), "eV"), ...gi, K.me],
           ["v_{max}"],
           ["W_{k,max} = \\dfrac{hc}{\\lambda} - A_i", "v = \\sqrt{\\dfrac{2W_{k,max}}{m_e}}"],
-          [`$W_{k,max} = ${tx(Ef(l), 3)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, 3, "eV")} \\approx ${qty(sci(Wk * E0, 3), "J")}$`, `$v = \\sqrt{\\dfrac{2 \\cdot ${sci(Wk * E0, 3)}}{9{,}11 \\cdot 10^{-31}}}\\ \\mathrm{m/s} \\approx ${qty(sci(v * 1000, 3), "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
+          [`$W_{k,max} = ${tx(Ef(l), kW)} - ${tx(Mt.A)}\\ \\mathrm{eV} ${res(Wk, kW, "eV")} \\approx ${qty(sci(Wk * E0, kJ), "J")}$`, `$v = \\sqrt{\\dfrac{2 \\cdot ${sci(Wk * E0, kJ)}}{9{,}11 \\cdot 10^{-31}}}\\ \\mathrm{m/s} \\approx ${qty(sci(v * 1000, kv), "m/s")}$`, `$v ${res(v, 0, "km/s")}$`],
         );
       }
       if (kind === "fotoni") {
@@ -3393,6 +3467,7 @@ export const DODATNE_FIZ_SS = [
         const L = r.pick([405, 450, 532, 633, 650]);
         const N = (P * 1e-3 * L * 1e-9) / (H * C);
         const ex = Math.floor(Math.log10(N));
+        const Wt = sci((H * C) / (L * 1e-9), mestaPot((H * C) / (L * 1e-9), 3, (y) => (P * 1e-3) / y / 10 ** ex, 2));
         const x = N / 10 ** ex;
         return T(
           `Laserski kazalnik z močjo $${qty(tx(P), "mW")}$ oddaja svetlobo z valovno dolžino $${L}\\ \\mathrm{nm}$. Koliko fotonov odda v eni sekundi? Rezultat zapiši kot $x \\cdot 10^{${ex}}$ in vpiši $x$, zaokrožen na dve decimalki. ($h = 6{,}63 \\cdot 10^{-34}\\ \\mathrm{Js}$, $c = 3{,}00 \\cdot 10^8\\ \\mathrm{m/s}$)`,
@@ -3401,7 +3476,7 @@ export const DODATNE_FIZ_SS = [
           [dat("P", tx(P), "mW"), dat("\\lambda", L, "nm"), K.h, K.c],
           ["N"],
           ["W_f = \\dfrac{hc}{\\lambda}", "N = \\dfrac{P t}{W_f}"],
-          [`$W_f = \\dfrac{hc}{\\lambda} \\approx ${qty(sci((H * C) / (L * 1e-9), 3), "J")}$`, `$N = \\dfrac{${tx(P)} \\cdot 10^{-3}\\ \\mathrm{J}}{${sci((H * C) / (L * 1e-9), 3)}\\ \\mathrm{J}} \\approx ${sci(N, 3)}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
+          [`$W_f = \\dfrac{hc}{\\lambda} \\approx ${qty(Wt, "J")}$`, `$N = \\dfrac{${tx(P)} \\cdot 10^{-3}\\ \\mathrm{J}}{${Wt}\\ \\mathrm{J}} \\approx ${sci(N, mestaPot(N, 3, (y) => y / 10 ** ex, 2))}$`, `$x ${eq(x, 2)} ${tx(x, 2)}$`],
         );
       }
       const A = r.dec(1.9, 4.5, 2);
@@ -3415,7 +3490,7 @@ export const DODATNE_FIZ_SS = [
         [dat("\\lambda", l, "nm"), dat("U_z", tx(U, 2), "V"), ...gi],
         ["A_i"],
         ["\\dfrac{hc}{\\lambda} = A_i + e_0 U_z"],
-        [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), 3, "eV")}$`, `$W_{k,max} = e_0 U_z = ${qty(tx(U, 2), "eV")}$`, `$A_i = W_f - W_{k,max} ${res(Ax, 2, "eV")}$`],
+        [`$W_f = \\dfrac{hc}{\\lambda} ${res(Ef(l), mestaZa(Ef(l), 3, (y) => y - U, 2), "eV")}$`, `$W_{k,max} = e_0 U_z = ${qty(tx(U, 2), "eV")}$`, `$A_i = W_f - W_{k,max} ${res(Ax, 2, "eV")}$`],
       );
     },
   },
@@ -3464,7 +3539,7 @@ export const DODATNE_FIZ_SS = [
         const nf = r.pick([1, 2, 2, 3]);
         const ni = r.int(nf + 1, nf + 4);
         const E = En(ni) - En(nf);
-        const l = hc / E;
+        const l = hc / E, kE = mestaZa(E, 3, (y) => hc / y, 0), WJ = sci(E * E0, mestaPot(E * E0, 3, (y) => ((H * C) / y) * 1e9, 0));
         const ser = { 1: "Lymanova", 2: "Balmerjeva", 3: "Paschenova" }[nf];
         return T(
           `Elektron v vodikovem atomu preide iz stanja $n = ${ni}$ v stanje $n = ${nf}$ (${ser} serija). Kolikšna je valovna dolžina izsevane svetlobe? $E_n = -13{,}6\\ \\mathrm{eV}/n^2$, ${cs}. Zaokroži na celo število.`,
@@ -3473,7 +3548,7 @@ export const DODATNE_FIZ_SS = [
           [`n_z = ${ni}`, `n_k = ${nf}`, ...gi],
           ["\\lambda"],
           ["E_n = -\\dfrac{13{,}6\\ \\mathrm{eV}}{n^2}", "W_f = E_z - E_k = \\dfrac{hc}{\\lambda}"],
-          [`$E_${ni} ${res(En(ni), 3, "eV")},\\quad E_${nf} ${res(En(nf), 3, "eV")}$`, `$W_f = E_${ni} - E_${nf} ${res(E, 3, "eV")} \\approx ${qty(sci(E * E0, 3), "J")}$`, `$\\lambda = \\dfrac{hc}{W_f} ${res(l, 0, "nm")}$`],
+          [`$E_${ni} ${res(En(ni), kE, "eV")},\\quad E_${nf} ${res(En(nf), kE, "eV")}$`, `$W_f = E_${ni} - E_${nf} ${res(E, kE, "eV")} \\approx ${qty(WJ, "J")}$`, `$\\lambda = \\dfrac{hc}{W_f} = \\dfrac{6{,}63 \\cdot 10^{-34} \\cdot 3{,}00 \\cdot 10^8}{${WJ}}\\ \\mathrm{m} ${res(l, 0, "nm")}$`],
         );
       }
       const kind = r.pick(["absorpcija", "ionizacija", "crte"]);
@@ -3555,6 +3630,7 @@ export const DODATNE_FIZ_SS = [
           const m0 = r.int(2, 50) * 10;
           const tt = r.dec(I.t * 0.3, I.t * 4, 1);
           const m = m0 * 2 ** (-tt / I.t);
+          const k = mestaZa(tt / I.t, 4, (y) => m0 * 2 ** -y, 1);
           return T(
             `${n} ima vzorec z $${m0}\\ \\mathrm{mg}$ izotopa ${I.gen} ($t_{1/2} = ${tx(I.t)}\\ ${ut}$). Koliko ga ostane po $${tx(tt)}\\ ${ut}$? Zaokroži na eno decimalko.`,
             num(m, "mg", 1, [M(m0 * (1 - tt / (2 * I.t)), "Razpad ni linearen; uporabi eksponentni zakon."), M(m0 * 2 ** (-I.t / tt), "V eksponentu je $t/t_{1/2}$, ne obratno.")]),
@@ -3562,7 +3638,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m_0", m0, "mg"), `t_{1/2} = ${tx(I.t)}\\ ${ut}`, `t = ${tx(tt)}\\ ${ut}`],
             ["m"],
             ["m = m_0 \\cdot 2^{-t/t_{1/2}}"],
-            [`$\\dfrac{t}{t_{1/2}} = \\dfrac{${tx(tt)}}{${tx(I.t)}} \\approx ${tx(tt / I.t, 4)}$`, `$m = ${m0} \\cdot 2^{-${tx(tt / I.t, 4)}}\\ \\mathrm{mg} ${res(m, 1, "mg")}$`],
+            [`$\\dfrac{t}{t_{1/2}} = \\dfrac{${tx(tt)}}{${tx(I.t)}} \\approx ${tx(tt / I.t, k)}$`, `$m = ${m0} \\cdot 2^{-${tx(tt / I.t, k)}}\\ \\mathrm{mg} ${res(m, 1, "mg")}$`],
           );
         }
         const A0 = r.int(2, 80) * 10;
@@ -3570,7 +3646,7 @@ export const DODATNE_FIZ_SS = [
         const th = 6.0;
         const A = A0 * 2 ** (-(tday * 24) / th);
         return T(
-          `Bolnik prejme zdravilo s tehnecijem-99m ($t_{1/2} = 6{,}0\\ \\mathrm{h}$) z aktivnostjo $${A0}\\ \\mathrm{MBq}$. Kolikšna je aktivnost po $${tx(tday)}$ dneva? Zaokroži na dve decimalki.`,
+          `Bolnik prejme zdravilo s tehnecijem-99m ($t_{1/2} = 6{,}0\\ \\mathrm{h}$) z aktivnostjo $${A0}\\ \\mathrm{MBq}$. Kolikšna je aktivnost po $${tx(tday)}$ ${tday === 1 ? "dnevu" : tday === 2 ? "dneh" : "dneva"}? Zaokroži na dve decimalki.`,
           num(A, "MBq", 2, [M(A0 * 2 ** (-tday / th), "Čas in razpolovni čas morata biti v isti enoti – dneve pretvori v ure."), M(A0 * (1 - (tday * 24) / (2 * th)), "Aktivnost pada eksponentno, ne linearno.")]),
           "Čas pretvori v ure, nato uporabi zakon razpada za aktivnost.",
           [dat("A_0", A0, "MBq"), dat("t_{1/2}", "6{,}0", "h"), `t = ${tx(tday)}\\ \\text{dneva}`],
@@ -3582,6 +3658,7 @@ export const DODATNE_FIZ_SS = [
       if (r.next() < 0.5) {
         const p = r.int(5, 90);
         const tt = 5730 * Math.log2(100 / p);
+        const k = mestaZa(100 / p, 4, (y) => 5730 * Math.log2(y), 0);
         const what = r.pick(["kos lesa iz kolišča", "kost iz jame", "oglje iz ognjišča", "platno iz grobnice"]);
         return T(
           `${what[0].toUpperCase() + what.slice(1)} vsebuje še $${p}\\ \\%$ prvotne količine ogljika-14 ($t_{1/2} = 5730$ let). Koliko je star? Zaokroži na celo število let.`,
@@ -3590,7 +3667,7 @@ export const DODATNE_FIZ_SS = [
           [`\\dfrac{N}{N_0} = ${p}\\ \\%`, "t_{1/2} = 5730\\ \\text{let}"],
           ["t"],
           ["\\dfrac{N}{N_0} = 2^{-t/t_{1/2}}", "t = t_{1/2} \\cdot \\dfrac{\\ln(N_0/N)}{\\ln 2}"],
-          [`$\\dfrac{N_0}{N} = \\dfrac{1}{${tx(p / 100)}} \\approx ${tx(100 / p, 4)}$`, `$t = 5730 \\cdot \\dfrac{\\ln ${tx(100 / p, 4)}}{\\ln 2}\\ \\text{let} ${eq(tt, 0)} ${tx(tt, 0)}\\ \\text{let}$`],
+          [`$\\dfrac{N_0}{N} = \\dfrac{1}{${tx(p / 100)}} \\approx ${tx(100 / p, k)}$`, `$t = 5730 \\cdot \\dfrac{\\ln ${tx(100 / p, k)}}{\\ln 2}\\ \\text{let} ${eq(tt, 0)} ${tx(tt, 0)}\\ \\text{let}$`],
         );
       }
       const A0 = r.int(20, 900);
@@ -3679,6 +3756,7 @@ export const DODATNE_FIZ_SS = [
         const dm = N.Z * 1.007825 + (N.A - N.Z) * 1.008665 - N.m;
         const E = dm * U_MEV;
         const ans = perN ? E / N.A : E;
+        const k = perN ? mestaZa(E, 2, (y) => y / N.A, 2) : 2;
         return T(
           `Kolikšna je vezavna energija ${perN ? "na nukleon " : ""}jedra ${N.name} ($^{${N.A}}_{${N.Z}}\\mathrm{${N.s}}$)? Masa atoma je $${tx(N.m, 6)}\\ \\mathrm{u}$, masa vodikovega atoma $1{,}007825\\ \\mathrm{u}$, nevtrona $1{,}008665\\ \\mathrm{u}$; $1\\ \\mathrm{u}$ ustreza $931{,}5\\ \\mathrm{MeV}$. Zaokroži na dve decimalki.`,
           num(ans, "MeV", 2, perN ? [M(E, "To je celotna vezavna energija; deli jo še s številom nukleonov."), M(E / N.Z, "Deli s številom vseh nukleonov $A$, ne le protonov.")] : [M(E / N.A, "To je vezavna energija na nukleon; vprašanje sprašuje po celotni."), M((N.A * 1.008665 - N.m) * U_MEV, "Jedro ima $Z$ protonov in $A - Z$ nevtronov – ne štej vseh nukleonov kot nevtrone.")]),
@@ -3686,7 +3764,7 @@ export const DODATNE_FIZ_SS = [
           [`A = ${N.A},\\ Z = ${N.Z}`, `m_{at} = ${tx(N.m, 6)}\\ \\mathrm{u}`, "m_H = 1{,}007825\\ \\mathrm{u}", "m_n = 1{,}008665\\ \\mathrm{u}"],
           [perN ? "W_v / A" : "W_v"],
           ["\\Delta m = Z m_H + (A - Z) m_n - m_{at}", "W_v = \\Delta m\\, c^2"],
-          [`$\\Delta m = ${N.Z} \\cdot 1{,}007825 + ${N.A - N.Z} \\cdot 1{,}008665 - ${tx(N.m, 6)}\\ \\mathrm{u} = ${qty(tx(dm, 6), "u")}$`, `$W_v = ${tx(dm, 6)} \\cdot 931{,}5\\ \\mathrm{MeV} ${res(E, 2, "MeV")}$`, ...(perN ? [`$\\dfrac{W_v}{A} = \\dfrac{${tx(E, 2)}}{${N.A}}\\ \\mathrm{MeV} ${res(ans, 2, "MeV")}$`] : [])],
+          [`$\\Delta m = ${N.Z} \\cdot 1{,}007825 + ${N.A - N.Z} \\cdot 1{,}008665 - ${tx(N.m, 6)}\\ \\mathrm{u} = ${qty(tx(dm, 6), "u")}$`, `$W_v = ${tx(dm, 6)} \\cdot 931{,}5\\ \\mathrm{MeV} ${res(E, k, "MeV")}$`, ...(perN ? [`$\\dfrac{W_v}{A} = \\dfrac{${tx(E, k)}}{${N.A}}\\ \\mathrm{MeV} ${res(ans, 2, "MeV")}$`] : [])],
         );
       }
       if (r.next() < 0.5) {
@@ -3787,7 +3865,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\nu", nu, "Hz"), dat("c", 340, "m/s")],
           ["\\lambda"],
           ["\\lambda = \\dfrac{c}{\\nu}"],
-          [`$\\lambda = \\dfrac{340}{${nu}}\\ \\mathrm{m} ${res(l, 4, "m")}$`, `$\\lambda ${res(l * 100, 1, "cm")}$`],
+          [`$\\lambda = \\dfrac{340}{${nu}}\\ \\mathrm{m} ${res(l, mestaZa(l, 4, (y) => y * 100, 1), "m")}$`, `$\\lambda ${res(l * 100, 1, "cm")}$`],
         );
       }
       if (level === 2) {
@@ -3819,7 +3897,7 @@ export const DODATNE_FIZ_SS = [
             [dat("h", tx(h), "m"), K.g],
             ["v"],
             ["m g h = \\dfrac{m v^2}{2}", "v = \\sqrt{2 g h}"],
-            [`$v^2 = 2 g h = 2 \\cdot ${G_TEX} \\cdot ${tx(h)}\\ \\mathrm{m^2/s^2} ${res(2 * GZ * h, 2, "m^2/s^2")}$`, `$v ${res(v, 2, "m/s")}$`],
+            [`$v^2 = 2 g h = 2 \\cdot ${G_TEX} \\cdot ${tx(h)}\\ \\mathrm{m^2/s^2} ${res(2 * GZ * h, mestaZa(2 * GZ * h, 2, Math.sqrt, 2), "m^2/s^2")}$`, `$v ${res(v, 2, "m/s")}$`],
           );
         }
         if (kind === "zaporedno") {
@@ -3835,7 +3913,7 @@ export const DODATNE_FIZ_SS = [
             [dat("R_1", R1, "\\Omega"), dat("R_2", R2, "\\Omega"), dat("U", tx(U), "V")],
             ["U_2"],
             ["R = R_1 + R_2", "I = \\dfrac{U}{R}", "U_2 = I R_2"],
-            [`$R = ${R1} + ${R2}\\ \\Omega = ${qty(R1 + R2, "\\Omega")}$`, `$I = \\dfrac{${tx(U)}}{${R1 + R2}}\\ \\mathrm{A} ${res(I, 4, "A")}$`, `$U_2 = I R_2 ${res(U2, 2, "V")}$`],
+            [`$R = ${R1} + ${R2}\\ \\Omega = ${qty(R1 + R2, "\\Omega")}$`, `$I = \\dfrac{${tx(U)}}{${R1 + R2}}\\ \\mathrm{A} ${res(I, mestaZa(I, 4, (y) => y * R2, 2), "A")}$`, `$U_2 = I R_2 ${res(U2, 2, "V")}$`],
           );
         }
         const C1 = r.int(1, 50) * 10;
@@ -3843,6 +3921,7 @@ export const DODATNE_FIZ_SS = [
         const m = r.int(1, 20) * 10;
         const W = (C1 * 1e-6 * U * U) / 2;
         const v = Math.sqrt((2 * W) / (m / 1000));
+        const k = mestaZa(W, 2, (y) => Math.sqrt((2 * y) / (m / 1000)), 1);
         return T(
           `Kondenzator s kapaciteto $${C1}\\ \\mathrm{\\mu F}$, nabit na $${U}\\ \\mathrm{V}$, se izprazni skozi elektromagnetni izstreljevalnik. Kolikšno hitrost bi dobil izstrelek z maso $${m}\\ \\mathrm{g}$, če bi se vsa energija kondenzatorja pretvorila v njegovo kinetično energijo? Zaokroži na eno decimalko.`,
           num(v, "m/s", 1, [M(Math.sqrt(W / (m / 1000)), "Iz $W_k = \\frac{m v^2}{2}$ sledi $v = \\sqrt{2W/m}$."), M(Math.sqrt((2 * W) / m), "Maso pretvori v kilograme.")]),
@@ -3850,7 +3929,7 @@ export const DODATNE_FIZ_SS = [
           [dat("C", C1, "\\mathrm{\\mu F}"), dat("U", U, "V"), dat("m", m, "g")],
           ["v"],
           ["W_e = \\dfrac{C U^2}{2}", "W_e = \\dfrac{m v^2}{2}"],
-          [`$W_e = \\dfrac{${C1} \\cdot 10^{-6} \\cdot ${U}^2}{2}\\ \\mathrm{J} ${res(W, 2, "J")}$`, `$v = \\sqrt{\\dfrac{2 W_e}{m}} = \\sqrt{\\dfrac{2 \\cdot ${tx(W, 2)}}{${tx(m / 1000)}}}\\ \\mathrm{m/s} ${res(v, 1, "m/s")}$`],
+          [`$W_e = \\dfrac{${C1} \\cdot 10^{-6} \\cdot ${U}^2}{2}\\ \\mathrm{J} ${res(W, k, "J")}$`, `$v = \\sqrt{\\dfrac{2 W_e}{m}} = \\sqrt{\\dfrac{2 \\cdot ${tx(W, k)}}{${tx(m / 1000)}}}\\ \\mathrm{m/s} ${res(v, 1, "m/s")}$`],
         );
       }
       const kind = r.pick(["balisticno", "grelnik", "klanec", "zavore"]);
@@ -3860,6 +3939,7 @@ export const DODATNE_FIZ_SS = [
         const hcm = r.dec(3, 30, 1);
         const V = Math.sqrt(2 * GZ * (hcm / 100));
         const v = ((m / 1000 + Mb) / (m / 1000)) * V;
+        const k = mestaZa(V, 3, (y) => ((m / 1000 + Mb) / (m / 1000)) * y, 0);
         return T(
           `Krogla z maso $${m}\\ \\mathrm{g}$ prileti vodoravno v leseno klado z maso $${qty(tx(Mb), "kg")}$, ki visi na vrvicah, in v njej obtiči. Klada s kroglo se zaniha in dvigne za $${qty(tx(hcm), "cm")}$. Kolikšna je bila hitrost krogle? Zaokroži na celo število.`,
           num(v, "m/s", 0, [M(Math.sqrt(2 * GZ * (hcm / 100) * ((m / 1000 + Mb) / (m / 1000))), "Kinetična energija se pri trku ne ohrani – za trk uporabi ohranitev gibalne količine."), M(V, "To je hitrost klade s kroglo po trku; iz nje izračunaj še hitrost krogle."), M((Mb / (m / 1000)) * V, "Po trku se giblje skupna masa $m + M$.")]),
@@ -3867,7 +3947,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", m, "g"), dat("M", tx(Mb), "kg"), dat("h", tx(hcm), "cm"), K.g],
           ["v"],
           ["\\dfrac{(m + M) V^2}{2} = (m + M) g h", "m v = (m + M) V"],
-          [`$V = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(hcm / 100)}}\\ \\mathrm{m/s} ${res(V, 3, "m/s")}$`, `$v = \\dfrac{m + M}{m} V = \\dfrac{${tx(m / 1000 + Mb)}}{${tx(m / 1000)}} \\cdot ${tx(V, 3)}\\ \\mathrm{m/s} ${res(v, 0, "m/s")}$`],
+          [`$V = \\sqrt{2 g h} = \\sqrt{2 \\cdot ${G_TEX} \\cdot ${tx(hcm / 100)}}\\ \\mathrm{m/s} ${res(V, k, "m/s")}$`, `$v = \\dfrac{m + M}{m} V = \\dfrac{${tx(m / 1000 + Mb)}}{${tx(m / 1000)}} \\cdot ${tx(V, k)}\\ \\mathrm{m/s} ${res(v, 0, "m/s")}$`],
         );
       }
       if (kind === "grelnik") {
@@ -3878,6 +3958,7 @@ export const DODATNE_FIZ_SS = [
         const t1 = r.int(8, 25);
         const P = (U * U) / R;
         const tt = (V * cw * (100 - t1)) / ((eta / 100) * P) / 60;
+        const ds = mestaZa(tt * 60, 0, (y) => y / 60, 1);
         return T(
           `Grelna žica v kuhalniku vode ima upor $${qty(R, "\\Omega")}$ in je priključena na $230\\ \\mathrm{V}$. Izkoristek kuhalnika je $${eta}\\ \\%$. Koliko minut traja, da $${qty(tx(V), "L")}$ vode z $${t1}\\ ^\\circ\\mathrm{C}$ zavre? ($c_v = 4200\\ \\mathrm{J/(kg\\,K)}$) Zaokroži na eno decimalko.`,
           num(tt, "min", 1, [M((V * cw * (100 - t1)) / P / 60, "Upoštevaj izkoristek: v vodo gre le del električne moči."), M((V * cw * (100 - t1) * (eta / 100)) / P / 60, "Toploto deli z $\\eta P$ – ne množi z izkoristkom."), M(tt * 60, "Rezultat pretvori v minute.")]),
@@ -3885,7 +3966,7 @@ export const DODATNE_FIZ_SS = [
           [dat("R", R, "\\Omega"), dat("U", 230, "V"), dat("\\eta", eta, "\\%"), dat("V", tx(V), "L"), `t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, "c_v = 4200\\ \\mathrm{J/(kg\\,K)}"],
           ["t"],
           ["P = \\dfrac{U^2}{R}", "Q = m c \\Delta T", "t = \\dfrac{Q}{\\eta P}"],
-          [`$P = \\dfrac{230^2}{${R}}\\ \\mathrm{W} ${res(P, 1, "W")}$`, `$Q = ${tx(V)} \\cdot 4200 \\cdot ${100 - t1}\\ \\mathrm{J} = ${qty(tx(V * cw * (100 - t1), 0), "J")}$`, `$t = \\dfrac{Q}{\\eta P} ${res(tt * 60, 0, "s")} ${res(tt, 1, "min")}$`],
+          [`$P = \\dfrac{230^2}{${R}}\\ \\mathrm{W} ${res(P, mestaZa(P, 1, (y) => (tt * 60 * P) / y, ds), "W")}$`, `$Q = ${tx(V)} \\cdot 4200 \\cdot ${100 - t1}\\ \\mathrm{J} = ${qty(tx(V * cw * (100 - t1), 0), "J")}$`, `$t = \\dfrac{Q}{\\eta P} ${res(tt * 60, ds, "s")} ${res(tt, 1, "min")}$`],
         );
       }
       if (kind === "klanec") {
@@ -3900,7 +3981,7 @@ export const DODATNE_FIZ_SS = [
           [dat("L", tx(L), "m"), `\\alpha = ${a}^\\circ`, `k_{tr} = ${tx(k)}`, K.g],
           ["v"],
           ["h = L\\sin\\alpha", "A_{tr} = k_{tr}\\, m g \\cos\\alpha \\cdot L", "\\dfrac{m v^2}{2} = m g h - A_{tr}"],
-          [`$h = L\\sin\\alpha ${res(L * Math.sin(rad(a)), 3, "m")}$`, `$\\dfrac{v^2}{2} = g L(\\sin\\alpha - k_{tr}\\cos\\alpha) ${res(GZ * L * (Math.sin(rad(a)) - k * Math.cos(rad(a))), 2, "m^2/s^2")}$`, `$v ${res(v, 2, "m/s")}$`],
+          [`$h = L\\sin\\alpha ${res(L * Math.sin(rad(a)), 3, "m")}$`, `$\\dfrac{v^2}{2} = g L(\\sin\\alpha - k_{tr}\\cos\\alpha) ${res(GZ * L * (Math.sin(rad(a)) - k * Math.cos(rad(a))), mestaZa((v * v) / 2, 2, (y) => Math.sqrt(2 * y), 2), "m^2/s^2")}$`, `$v ${res(v, 2, "m/s")}$`],
         );
       }
       const m = r.int(9, 20) * 100;
@@ -3909,6 +3990,7 @@ export const DODATNE_FIZ_SS = [
       const c = 460;
       const W = (m * (vk / 3.6) ** 2) / 2;
       const dT = W / (4 * md * c);
+      const k = mestaZa(vk / 3.6, 2, (y) => (m * y * y) / 2 / (4 * md * c), 1);
       return T(
         `Avto z maso $${m}\\ \\mathrm{kg}$ zavira s $${vk}\\ \\mathrm{km/h}$ do ustavitve. Vsa kinetična energija se pretvori v notranjo energijo štirih jeklenih zavornih diskov z maso po $${md}\\ \\mathrm{kg}$ ($c = 460\\ \\mathrm{J/(kg\\,K)}$). Za koliko se segrejejo diski? Zaokroži na eno decimalko.`,
         num(dT, "K", 1, [M(W / (md * c), "Energija se porazdeli na štiri diske."), M((m * vk * vk) / 2 / (4 * md * c), "Hitrost pretvori v m/s."), M((m * (vk / 3.6)) / (4 * md * c), "Kinetična energija je $\\frac{m v^2}{2}$.")], { unitAlternatives: ["°C"] }),
@@ -3916,7 +3998,7 @@ export const DODATNE_FIZ_SS = [
         [dat("m", m, "kg"), dat("v", vk, "km/h"), `m_d = 4 \\cdot ${md}\\ \\mathrm{kg}`, "c = 460\\ \\mathrm{J/(kg\\,K)}"],
         ["\\Delta T"],
         ["W_k = \\dfrac{m v^2}{2}", "W_k = m_d c \\Delta T"],
-        [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, 2)} ${qty(tx(vk / 3.6, 2), "m/s")}$`, `$W_k = \\dfrac{${m} \\cdot (${tx(vk / 3.6, 2)})^2}{2}\\ \\mathrm{J} ${res(W, 0, "J")}$`, `$\\Delta T = \\dfrac{W_k}{4 m_d c} ${res(dT, 1, "K")}$`],
+        [`$v = ${vk}\\ \\mathrm{km/h} ${eq(vk / 3.6, k)} ${qty(tx(vk / 3.6, k), "m/s")}$`, `$W_k = \\dfrac{${m} \\cdot (${tx(vk / 3.6, k)})^2}{2}\\ \\mathrm{J} ${res(W, 0, "J")}$`, `$\\Delta T = \\dfrac{W_k}{4 m_d c} ${res(dT, 1, "K")}$`],
       );
     },
   },
@@ -3973,6 +4055,7 @@ export const DODATNE_FIZ_SS = [
           while (Math.abs(t / th - Math.round(t / th)) < 0.05);
           const e = t / th;
           const p = 0.25 ** e * 100;
+          const k = 4 + dodatnaMesta((i) => [0.25 ** roundHalfUp(e, 4 + i) * 100, roundHalfUp(0.5 ** e, 4 + i) ** 2 * 100], p, 1);
           return T(
             `${Cap} niha dušeno: amplituda se razpolovi vsakih $${ths}$. Koliko odstotkov začetne energije ima nihanje še po $${qty(tx(t), "s")}$? Zaokroži na eno decimalko.`,
             num(p, "%", 1, [M(0.5 ** e * 100, "To je delež amplitude; energija je sorazmerna s kvadratom amplitude."), 100 - 50 * e > 1 ? M(100 - 50 * e, "Amplituda ne pojema linearno, ampak v enakih časih za enak faktor.") : null, M(100 - p, "To je delež energije, ki se je spremenil v toploto.")]),
@@ -3980,13 +4063,14 @@ export const DODATNE_FIZ_SS = [
             [dat("t_{1/2}", tx(th), "s"), dat("t", tx(t), "s")],
             ["W'/W"],
             ["\\dfrac{x_0(t)}{x_0(0)} = \\left(\\dfrac{1}{2}\\right)^{t/t_{1/2}}", "\\dfrac{W'}{W} = \\left(\\dfrac{x_0(t)}{x_0(0)}\\right)^2"],
-            [`$\\dfrac{t}{t_{1/2}} = \\dfrac{${tx(t)}}{${tx(th)}} \\approx ${tx(e, 4)}$`, `$\\dfrac{x_0(t)}{x_0(0)} = 0{,}5^{${tx(e, 4)}} \\approx ${tx(0.5 ** e, 4)}$`, `$\\dfrac{W'}{W} = (${tx(0.5 ** e, 4)})^2 \\cdot 100\\ \\% ${res(p, 1, "\\%")}$`],
+            [`$\\dfrac{t}{t_{1/2}} = \\dfrac{${tx(t)}}{${tx(th)}} \\approx ${tx(e, k)}$`, `$\\dfrac{x_0(t)}{x_0(0)} = 0{,}5^{${tx(e, k)}} \\approx ${tx(0.5 ** e, k)}$`, `$\\dfrac{W'}{W} = (${tx(0.5 ** e, k)})^2 \\cdot 100\\ \\% ${res(p, 1, "\\%")}$`],
           );
         }
         if (kind === "tau") {
           const x1 = roundHalfUp(x0 * r.dec(0.1, 0.7, 2), S.xd + 1);
           const tau = th;
           const t = tau * Math.log(x0 / x1);
+          const k = mestaZa(x0 / x1, 4, (y) => tau * Math.log(y), 2);
           return T(
             `${Cap} niha z začetno amplitudo $${qty(tx(x0), S.u)}$. Amplituda pojema po zakonu $x_0(t) = x_0(0)\\, e^{-t/\\tau}$ s karakterističnim časom $\\tau = ${ths}$. Čez koliko časa je amplituda le še $${qty(tx(x1), S.u)}$? Zaokroži na dve decimalki.`,
             num(t, "s", 2, [M(tau * Math.log10(x0 / x1), "Osnova je $e$, zato uporabi naravni logaritem $\\ln$."), M(tau * Math.log2(x0 / x1), "$\\tau$ ni razpolovni čas; v zakonu z osnovo $e$ uporabi $\\ln$."), M(tau * (x1 / x0), "Logaritmiraj obe strani enačbe in izrazi $t$.")]),
@@ -3994,7 +4078,7 @@ export const DODATNE_FIZ_SS = [
             [dat("x_0(0)", tx(x0), S.u), dat("x_0(t)", tx(x1), S.u), dat("\\tau", tx(tau), "s")],
             ["t"],
             ["x_0(t) = x_0(0)\\, e^{-t/\\tau}", "t = \\tau \\ln\\dfrac{x_0(0)}{x_0(t)}"],
-            [`$\\dfrac{x_0(0)}{x_0(t)} = \\dfrac{${tx(x0)}}{${tx(x1)}} \\approx ${tx(x0 / x1, 4)}$`, `$t = ${tx(tau)}\\ \\mathrm{s} \\cdot \\ln ${tx(x0 / x1, 4)} ${res(t, 2, "s")}$`],
+            [`$\\dfrac{x_0(0)}{x_0(t)} = \\dfrac{${tx(x0)}}{${tx(x1)}} \\approx ${tx(x0 / x1, k)}$`, `$t = ${tx(tau)}\\ \\mathrm{s} \\cdot \\ln ${tx(x0 / x1, k)} ${res(t, 2, "s")}$`],
           );
         }
         const k = r.int(15, 40);
@@ -4003,6 +4087,7 @@ export const DODATNE_FIZ_SS = [
         const W0 = 0.5 * k * 1000 * (a0 / 100) ** 2;
         const W1 = 0.5 * k * 1000 * (a1 / 100) ** 2;
         const Q = W0 - W1;
+        const d = 3 + dodatnaMesta((e) => roundHalfUp(W0, 3 + e) - roundHalfUp(W1, 3 + e), Q, 2);
         return T(
           `${nm} zapelje čez grbino. Vzmet ob kolesu ima koeficient $${k}\\ \\mathrm{kN/m}$, karoserija ob njej zaniha z amplitudo $${qty(tx(a0), "cm")}$, po enem nihaju pa je amplituda zaradi blažilnika le še $${qty(tx(a1), "cm")}$. Koliko energije se je v tem nihaju spremenilo v toploto? Zaokroži na dve decimalki.`,
           num(Q, "J", 2, [M(0.5 * k * 1000 * ((a0 - a1) / 100) ** 2, "Odšteti moraš energiji, ne amplitudi: $W = \\frac{1}{2} k x_0^2$ za vsako amplitudo posebej."), M(Q * 1e4, "Amplitudi pretvori v metre."), M(Q / 1000, "Koeficient pretvori v N/m ($1\\ \\mathrm{kN/m} = 1000\\ \\mathrm{N/m}$).")]),
@@ -4010,7 +4095,7 @@ export const DODATNE_FIZ_SS = [
           [dat("k", k, "kN/m"), dat("x_0", tx(a0), "cm"), dat("x_0'", tx(a1), "cm")],
           ["Q"],
           ["W = \\dfrac{1}{2} k x_0^2", "Q = W - W'"],
-          [`$k = ${k}\\,000\\ \\mathrm{N/m}$`, `$W = \\dfrac{1}{2} \\cdot ${k}\\,000 \\cdot (${tx(a0 / 100)})^2\\ \\mathrm{J} ${res(W0, 3, "J")}$`, `$W' = \\dfrac{1}{2} \\cdot ${k}\\,000 \\cdot (${tx(a1 / 100)})^2\\ \\mathrm{J} ${res(W1, 3, "J")}$`, `$Q = W - W' ${res(Q, 2, "J")}$`],
+          [`$k = ${k}\\,000\\ \\mathrm{N/m}$`, `$W = \\dfrac{1}{2} \\cdot ${k}\\,000 \\cdot (${tx(a0 / 100)})^2\\ \\mathrm{J} ${res(W0, d, "J")}$`, `$W' = \\dfrac{1}{2} \\cdot ${k}\\,000 \\cdot (${tx(a1 / 100)})^2\\ \\mathrm{J} ${res(W1, d, "J")}$`, `$Q = W - W' ${res(Q, 2, "J")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -4018,6 +4103,7 @@ export const DODATNE_FIZ_SS = [
         const x1 = roundHalfUp(x0 * 0.5 ** (t / th), S.xd + 1);
         if (x1 <= 0 || x1 >= x0) return null;
         const thx = (t * Math.LN2) / Math.log(x0 / x1);
+        const k = mestaZa(x0 / x1, 4, (y) => (t * Math.LN2) / Math.log(y), 2);
         return T(
           `${nm} s kamero posname dušeno nihanje: ${S.what} ima na začetku amplitudo $${qty(tx(x0), S.u)}$, po $${qty(tx(t), "s")}$ pa le še $${qty(tx(x1), S.u)}$. Kolikšen je razpolovni čas amplitude? Zaokroži na dve decimalki.`,
           num(thx, "s", 2, [M((t * x0) / (2 * (x0 - x1)), "Amplituda ne pojema linearno; uporabi eksponentni zakon in logaritem."), M((t * Math.log(x0 / x1)) / Math.LN2, "Si obrnil ulomek? $t_{1/2} = t \\ln 2 / \\ln(x_0(0)/x_0(t))$."), M(t / Math.log(x0 / x1), "To je karakteristični čas $\\tau$; razpolovni čas je $\\tau \\ln 2$.")]),
@@ -4025,11 +4111,13 @@ export const DODATNE_FIZ_SS = [
           [dat("x_0(0)", tx(x0), S.u), dat("x_0(t)", tx(x1), S.u), dat("t", tx(t), "s")],
           ["t_{1/2}"],
           ["\\dfrac{x_0(t)}{x_0(0)} = \\left(\\dfrac{1}{2}\\right)^{t/t_{1/2}}", "t_{1/2} = \\dfrac{t \\ln 2}{\\ln\\big(x_0(0)/x_0(t)\\big)}"],
-          [`$\\dfrac{x_0(0)}{x_0(t)} = \\dfrac{${tx(x0)}}{${tx(x1)}} \\approx ${tx(x0 / x1, 4)}$`, `$t_{1/2} = \\dfrac{${tx(t)} \\cdot \\ln 2}{\\ln ${tx(x0 / x1, 4)}}\\ \\mathrm{s} ${res(thx, 2, "s")}$`],
+          [`$\\dfrac{x_0(0)}{x_0(t)} = \\dfrac{${tx(x0)}}{${tx(x1)}} \\approx ${tx(x0 / x1, k)}$`, `$t_{1/2} = \\dfrac{${tx(t)} \\cdot \\ln 2}{\\ln ${tx(x0 / x1, k)}}\\ \\mathrm{s} ${res(thx, 2, "s")}$`],
         );
       }
       const t0 = r.dec(S.t0[0], S.t0[1], S.t0d);
       const lost = (1 - 0.25 ** (t0 / th)) * 100;
+      const e = t0 / th;
+      const k = 4 + dodatnaMesta((i) => [roundHalfUp(0.25 ** e, 4 + i), roundHalfUp(0.5 ** e, 4 + i) ** 2, 0.25 ** roundHalfUp(e, 4 + i)].map((y) => (1 - y) * 100), lost, 1);
       return T(
         `${Cap} niha z nihajnim časom $${qty(tx(t0), "s")}$, amplituda pa se zaradi dušenja razpolovi v $${ths}$. Koliko odstotkov energije, ki jo nihanje še ima, se v enem nihaju spremeni v toploto? Zaokroži na eno decimalko.`,
         num(lost, "%", 1, [M((1 - 0.5 ** (t0 / th)) * 100, "To je, za koliko odstotkov pade amplituda; energija je sorazmerna s kvadratom amplitude."), M(0.25 ** (t0 / th) * 100, "To je delež energije, ki ostane; vprašanje sprašuje po izgubljenem delu."), M(Math.min(100, (100 * t0) / th), "Pojemanje ni linearno; amplituda se v vsakem nihaju zmanjša za enak faktor.")]),
@@ -4038,10 +4126,10 @@ export const DODATNE_FIZ_SS = [
         ["\\Delta W / W"],
         ["\\dfrac{x_0'}{x_0} = \\left(\\dfrac{1}{2}\\right)^{t_0/t_{1/2}}", "\\dfrac{W'}{W} = \\left(\\dfrac{x_0'}{x_0}\\right)^2", "\\dfrac{\\Delta W}{W} = 1 - \\dfrac{W'}{W}"],
         [
-          `$\\dfrac{t_0}{t_{1/2}} = \\dfrac{${tx(t0)}}{${tx(th)}} \\approx ${tx(t0 / th, 4)}$`,
-          `$\\dfrac{x_0'}{x_0} = 0{,}5^{${tx(t0 / th, 4)}} \\approx ${tx(0.5 ** (t0 / th), 4)}$`,
-          `$\\dfrac{W'}{W} = (${tx(0.5 ** (t0 / th), 4)})^2 \\approx ${tx(0.25 ** (t0 / th), 4)}$`,
-          `$\\dfrac{\\Delta W}{W} = (1 - ${tx(0.25 ** (t0 / th), 4)}) \\cdot 100\\ \\% ${res(lost, 1, "\\%")}$`,
+          `$\\dfrac{t_0}{t_{1/2}} = \\dfrac{${tx(t0)}}{${tx(th)}} \\approx ${tx(e, k)}$`,
+          `$\\dfrac{x_0'}{x_0} = 0{,}5^{${tx(e, k)}} \\approx ${tx(0.5 ** e, k)}$`,
+          `$\\dfrac{W'}{W} = (${tx(0.5 ** e, k)})^2 \\approx ${tx(0.25 ** e, k)}$`,
+          `$\\dfrac{\\Delta W}{W} = (1 - ${tx(0.25 ** e, k)}) \\cdot 100\\ \\% ${res(lost, 1, "\\%")}$`,
         ],
       );
     },
@@ -4069,7 +4157,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", tx(m), "kg"), dat("k", k, S.ku)],
             ["\\nu_0"],
             ["\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}"],
-            [S.kf > 1 ? `$k = ${k}\\,000\\ \\mathrm{N/m}$` : `$\\dfrac{k}{m} = \\dfrac{${k}}{${tx(m)}}\\ \\mathrm{s^{-2}} \\approx ${qty(tx(k / m, 2), "s^{-2}")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${S.kf > 1 ? `${k}\\,000` : k}}{${tx(m)}}}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`],
+            [S.kf > 1 ? `$k = ${k}\\,000\\ \\mathrm{N/m}$` : `$\\dfrac{k}{m} = \\dfrac{${k}}{${tx(m)}}\\ \\mathrm{s^{-2}} ${res(k / m, mestaZa(k / m, 2, (y) => Math.sqrt(y) / w, 2), "s^{-2}")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${S.kf > 1 ? `${k}\\,000` : k}}{${tx(m)}}}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`],
           );
         }
         const S = r.pick([
@@ -4099,6 +4187,7 @@ export const DODATNE_FIZ_SS = [
           const m = r.int(10, 60) * 100;
           const k = (F * 1000) / (x / 1000);
           const nu = Math.sqrt(k / m) / w;
+          const kk = mestaZa(k, 0, (y) => Math.sqrt(y / m) / w, 2);
           return T(
             `Ko na sredino brvi položijo breme s težo $${qty(tx(F), "kN")}$, se brv povesi za $${qty(tx(x), "mm")}$. Nihajoči del brvi ima maso $${m}\\ \\mathrm{kg}$. Kolikšna je lastna frekvenca brvi? Zaokroži na dve decimalki.`,
             num(nu, "Hz", 2, [M(nu / Math.sqrt(1000), "Silo pretvori v N in poves v m, preden izračunaš koeficient."), M(Math.sqrt(k / m), "To je kotna frekvenca; deli jo še z $2\\pi$."), M(w * Math.sqrt(m / k), "To je nihajni čas $t_0$; frekvenca je njegova obratna vrednost.")]),
@@ -4106,7 +4195,7 @@ export const DODATNE_FIZ_SS = [
             [dat("F", tx(F), "kN"), dat("x", tx(x), "mm"), dat("m", m, "kg")],
             ["\\nu_0"],
             ["k = \\dfrac{F}{x}", "\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}"],
-            [`$k = \\dfrac{${tx(F * 1000)}\\ \\mathrm{N}}{${tx(x / 1000)}\\ \\mathrm{m}} ${res(k, 0, "N/m")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${tx(k, 0)}}{${m}}}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`],
+            [`$k = \\dfrac{${tx(F * 1000)}\\ \\mathrm{N}}{${tx(x / 1000)}\\ \\mathrm{m}} ${res(k, kk, "N/m")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${tx(k, kk)}}{${m}}}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`],
           );
         }
         if (kind === "obrati") {
@@ -4114,6 +4203,7 @@ export const DODATNE_FIZ_SS = [
           const k = r.int(20, 120);
           const nu = Math.sqrt((k * 1000) / m) / w;
           const rpm = nu * 60;
+          const d = mestaZa(nu, 3, (y) => y * 60, 0);
           return T(
             `Pralni stroj z maso $${m}\\ \\mathrm{kg}$ stoji na nogicah, ki delujejo kot vzmet s koeficientom $${k}\\ \\mathrm{kN/m}$. Neenakomerno razporejeno perilo stroj trese s frekvenco vrtenja bobna. Pri koliko obratih na minuto se stroj najbolj strese? Zaokroži na celo število.`,
             num(rpm, "min⁻¹", 0, [M(nu, "To je frekvenca v obratih na sekundo; pretvori v obrate na minuto."), M(Math.sqrt((k * 1000) / m) * 60, "To je kotna frekvenca; deli jo še z $2\\pi$."), M(Math.sqrt(k / m) / w * 60, "Koeficient pretvori v N/m.")], { unitAlternatives: ["/min", "obr/min", "obratov na minuto", "1/min", "min-1", "min^-1"] }),
@@ -4121,7 +4211,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m", m, "kg"), dat("k", k, "kN/m")],
             ["n"],
             ["\\nu = \\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}", "n = 60\\ \\mathrm{s/min} \\cdot \\nu"],
-            [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} ${res(nu, 3, "Hz")}$`, `Resonanca: $\\nu = \\nu_0$.`, `$n = 60 \\cdot ${tx(nu, 3)}\\ \\mathrm{min^{-1}} ${res(rpm, 0, "min^{-1}")}$`],
+            [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} ${res(nu, d, "Hz")}$`, `Resonanca: $\\nu = \\nu_0$.`, `$n = 60 \\cdot ${tx(nu, d)}\\ \\mathrm{min^{-1}} ${res(rpm, 0, "min^{-1}")}$`],
           );
         }
         const L = r.dec(0.5, 10, 1);
@@ -4134,7 +4224,7 @@ export const DODATNE_FIZ_SS = [
           [dat("L", tx(L), "mH"), dat("C", Cn, "nF")],
           ["\\nu_0"],
           ["\\nu_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}"],
-          [`$LC = ${sci(L * 1e-3, 2)}\\ \\mathrm{H} \\cdot ${sci(Cn * 1e-9, 2)}\\ \\mathrm{F} = ${qty(sci(L * 1e-3 * Cn * 1e-9, 3), "s^2")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi\\sqrt{LC}} ${res(nu * 1000, 0, "Hz")} ${eq(nu, 1)} ${qty(tx(nu, 1), "kHz")}$`],
+          [`$LC = ${sci(L * 1e-3, 2)}\\ \\mathrm{H} \\cdot ${sci(Cn * 1e-9, 2)}\\ \\mathrm{F} ${resPot(L * 1e-3 * Cn * 1e-9, 3, (y) => 1 / (w * Math.sqrt(y)) / 1000, 1, "s^2")}$`, `$\\nu_0 = \\dfrac{1}{2\\pi\\sqrt{LC}} ${res(nu * 1000, mestaZa(nu * 1000, 0, (y) => y / 1000, 1), "Hz")} ${eq(nu, 1)} ${qty(tx(nu, 1), "kHz")}$`],
         );
       }
       const kind = r.pick(["trsa", "potniki", "postaja"]);
@@ -4145,6 +4235,7 @@ export const DODATNE_FIZ_SS = [
         const nuR = Math.sqrt((k * 1000) / m) / w;
         const nuT = r.pick([3, 3.5, 4]);
         const f = (nuT / nuR) ** 2;
+        const d = mestaZa(nuR, 3, (y) => (nuT / y) ** 2, 2);
         return T(
           `Brv z maso $${m}\\ \\mathrm{kg}$ se upogiba kot vzmet s koeficientom $${k}\\ \\mathrm{kN/m}$. Da je pešci ne bi poganjali v resonanci, mora biti njena lastna frekvenca vsaj $${qty(tx(nuT), "Hz")}$. Kolikokrat večji mora postati koeficient brvi? Zaokroži na dve decimalki.`,
           num(f, "", 2, [M(nuT / nuR, "Frekvenca je sorazmerna s $\\sqrt{k}$, zato razmerje frekvenc kvadriraj."), M(Math.sqrt(nuT / nuR), "Iz $\\nu_0 \\propto \\sqrt{k}$ sledi $k \\propto \\nu_0^2$, ne $\\sqrt{\\nu_0}$.")]),
@@ -4152,7 +4243,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", m, "kg"), dat("k", k, "kN/m"), dat("\\nu_0'", tx(nuT), "Hz")],
           ["k'/k"],
           ["\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}", "\\dfrac{k'}{k} = \\left(\\dfrac{\\nu_0'}{\\nu_0}\\right)^2"],
-          [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} \\approx ${qty(tx(nuR, 3), "Hz")}$`, `$\\dfrac{k'}{k} = \\left(\\dfrac{${tx(nuT)}}{${tx(nuR, 3)}}\\right)^2 ${eq(f, 2)} ${tx(f, 2)}$`],
+          [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} \\approx ${qty(tx(nuR, d), "Hz")}$`, `$\\dfrac{k'}{k} = \\left(\\dfrac{${tx(nuT)}}{${tx(nuR, d)}}\\right)^2 ${eq(f, 2)} ${tx(f, 2)}$`],
         );
       }
       if (kind === "potniki") {
@@ -4183,7 +4274,7 @@ export const DODATNE_FIZ_SS = [
         [dat("\\nu", tx(f), FM ? "MHz" : "kHz"), dat("L", tx(L), "\\mathrm{\\mu H}")],
         ["C"],
         ["\\nu_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}", "C = \\dfrac{1}{4\\pi^2 \\nu^2 L}"],
-        [`Resonanca: $\\nu_0 = \\nu = ${qty(sci(fHz, 3), "Hz")}$`, `$C = \\dfrac{1}{4\\pi^2 \\cdot (${sci(fHz, 3)})^2 \\cdot ${sci(LH, 2)}}\\ \\mathrm{F} \\approx ${qty(sci(Cp * 1e-12, 3), "F")}$`, `$C ${res(Cp, 1, "pF")}$`],
+        [`Resonanca: $\\nu_0 = \\nu = ${qty(sci(fHz, 3), "Hz")}$`, `$C = \\dfrac{1}{4\\pi^2 \\cdot (${sci(fHz, 3)})^2 \\cdot ${sci(LH, 2)}}\\ \\mathrm{F} ${resPot(Cp * 1e-12, 3, (y) => y * 1e12, 1, "F")}$`, `$C ${res(Cp, 1, "pF")}$`],
       );
     },
   },
@@ -4288,6 +4379,7 @@ export const DODATNE_FIZ_SS = [
         const k = roundHalfUp((m * (2 * Math.PI * nuT) ** 2) / 1000, 0);
         const nu0 = Math.sqrt((k * 1000) / m) / (2 * Math.PI);
         const s = r.dec(0.6, 0.8, 2);
+        const d = mestaZa(nu0, 3, (y) => y * s, 2);
         const v = nu0 * s;
         return T(
           `Brv z maso $${m}\\ \\mathrm{kg}$ se upogiba kot vzmet s koeficientom $${k}\\ \\mathrm{kN/m}$. ${nm} hodi čeznjo s koraki, dolgimi $${qty(tx(s), "m")}$, in vsak korak brv malo potisne. Pri kolikšni hitrosti hoje koraki poganjajo brv v resonanci? Zaokroži na dve decimalki.`,
@@ -4296,7 +4388,7 @@ export const DODATNE_FIZ_SS = [
           [dat("m", m, "kg"), dat("k", k, "kN/m"), dat("s", tx(s), "m")],
           ["v"],
           ["\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}", "v = \\nu_0\\, s"],
-          [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} \\approx ${qty(tx(nu0, 3), "Hz")}$`, `Resonanca: ${nm} naredi $${tx(nu0, 3)}$ korakov na sekundo.`, `$v = ${tx(nu0, 3)}\\ \\mathrm{s^{-1}} \\cdot ${qty(tx(s), "m")} ${res(v, 2, "m/s")}$`],
+          [`$\\nu_0 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{${k}\\,000}{${m}}}\\ \\mathrm{Hz} \\approx ${qty(tx(nu0, d), "Hz")}$`, `Resonanca: ${nm} naredi $${tx(nu0, d)}$ koraka na sekundo.`, `$v = ${tx(nu0, d)}\\ \\mathrm{s^{-1}} \\cdot ${qty(tx(s), "m")} ${res(v, 2, "m/s")}$`],
         );
       }
       const Q = r.pick([
@@ -4385,6 +4477,7 @@ export const DODATNE_FIZ_SS = [
         const c = r.int(10, 40);
         const nu = r.dec(2, 12, 1);
         const d = (c / (2 * nu)) * 100;
+        const k = 4 + dodatnaMesta((e) => [roundHalfUp(c / nu, 4 + e) * 50, roundHalfUp(c / (2 * nu), 4 + e) * 100], d, 1);
         const what = r.pick(["napeti vrvi", "dolgi vzmeti na tleh", "gumijasti cevi", "vrvi za skakanje"]);
         return T(
           `${nm} na ${what} vzbudi stoječe valovanje s frekvenco $${qty(tx(nu), "Hz")}$. Hitrost valovanja je $${c}\\ \\mathrm{m/s}$. Kako daleč sta sosednja vozla? Rezultat zapiši v cm in zaokroži na eno decimalko.`,
@@ -4393,7 +4486,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\nu", tx(nu), "Hz"), dat("c", c, "m/s")],
           ["d"],
           ["\\lambda = \\dfrac{c}{\\nu}", "d = \\dfrac{\\lambda}{2}"],
-          [`$\\lambda = \\dfrac{${c}}{${tx(nu)}}\\ \\mathrm{m} ${res(c / nu, 4, "m")}$`, `$d = \\dfrac{\\lambda}{2} ${res(c / (2 * nu), 4, "m")} ${eq(d, 1)} ${qty(tx(d, 1), "cm")}$`],
+          [`$\\lambda = \\dfrac{${c}}{${tx(nu)}}\\ \\mathrm{m} ${res(c / nu, k, "m")}$`, `$d = \\dfrac{\\lambda}{2} ${res(c / (2 * nu), k, "m")} ${eq(d, 1)} ${qty(tx(d, 1), "cm")}$`],
         );
       }
       if (level === 2) {
@@ -4404,6 +4497,7 @@ export const DODATNE_FIZ_SS = [
         const k = r.int(1, 3);
         const c = Math.sqrt((F * (lcm / 100)) / (mg / 1000));
         const nu = (k * c) / (2 * L);
+        const d = mestaZa(c, 1, (y) => (k * y) / (2 * L), 1);
         const which = k === 1 ? "osnovnega lastnega nihanja" : `${k}. lastnega nihanja`;
         return T(
           `${nm} ima kos strune z dolžino $${lcm}\\ \\mathrm{cm}$ in maso $${qty(tx(mg), "g")}$. Enako struno napne s silo $${F}\\ \\mathrm{N}$ med pritrdiščema, ki sta $${qty(tx(L), "m")}$ narazen. Kolikšna je frekvenca ${which}? Zaokroži na eno decimalko.`,
@@ -4412,7 +4506,7 @@ export const DODATNE_FIZ_SS = [
           [dat("l", lcm, "cm"), dat("m", tx(mg), "g"), dat("F", F, "N"), dat("L", tx(L), "m"), `n = ${k}`],
           [`\\nu_{${k}}`],
           ["c = \\sqrt{\\dfrac{F\\,l}{m}}", "\\nu_n = \\dfrac{n\\,c}{2L}"],
-          [`$c = \\sqrt{\\dfrac{${F} \\cdot ${tx(lcm / 100)}}{${sci(mg / 1000, 2)}}}\\ \\mathrm{m/s} ${res(c, 1, "m/s")}$`, `$\\nu_{${k}} = \\dfrac{${k} \\cdot ${tx(c, 1)}}{2 \\cdot ${tx(L)}}\\ \\mathrm{Hz} ${res(nu, 1, "Hz")}$`],
+          [`$c = \\sqrt{\\dfrac{${F} \\cdot ${tx(lcm / 100)}}{${sci(mg / 1000, 2)}}}\\ \\mathrm{m/s} ${res(c, d, "m/s")}$`, `$\\nu_{${k}} = \\dfrac{${k} \\cdot ${tx(c, d)}}{2 \\cdot ${tx(L)}}\\ \\mathrm{Hz} ${res(nu, 1, "Hz")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -4423,6 +4517,8 @@ export const DODATNE_FIZ_SS = [
         const nu = roundHalfUp((k * c0) / (2 * L), 2);
         const c = (2 * L * nu) / k;
         const F = (mu * c * c) / 1000;
+        const dF = mestaZa(F * 1000, 0, (y) => y / 1000, 2);
+        const d = Math.max(mestaZa(c, 2, (y) => mu * y * y, dF), mestaZa(c, 2, (y) => (mu * y * y) / 1000, 2));
         const what = r.pick(["Žica daljnovoda", "Jeklenica žičnice", "Žica med drogovoma", "Vrv mostu za pešce"]);
         return T(
           `${what} je dolga $${L}\\ \\mathrm{m}$ in ima maso $${qty(tx(mu), "kg")}$ na meter. V vetru na njej nastane stoječe valovanje ${zHrbti(k)}, ki niha s frekvenco $${qty(tx(nu), "Hz")}$. S kolikšno silo je napeta? Rezultat zapiši v kN in zaokroži na dve decimalki.`,
@@ -4431,12 +4527,13 @@ export const DODATNE_FIZ_SS = [
           [dat("L", L, "m"), dat("\\mu", tx(mu), "kg/m"), `n = ${k}`, dat("\\nu", tx(nu), "Hz")],
           ["F"],
           ["L = n\\dfrac{\\lambda}{2}", "c = \\lambda\\nu", "c = \\sqrt{\\dfrac{F}{\\mu}}"],
-          [`$\\lambda = \\dfrac{2L}{n} = \\dfrac{2 \\cdot ${L}}{${k}}\\ \\mathrm{m} ${res((2 * L) / k, 3, "m")}$`, `$c = \\lambda\\nu ${res(c, 2, "m/s")}$`, `$F = \\mu c^2 = ${tx(mu)} \\cdot (${tx(c, 2)})^2\\ \\mathrm{N} ${res(F * 1000, 0, "N")} ${eq(F, 2)} ${qty(tx(F, 2), "kN")}$`],
+          [`$\\lambda = \\dfrac{2L}{n} = \\dfrac{2 \\cdot ${L}}{${k}}\\ \\mathrm{m} ${res((2 * L) / k, mestaIzpisa((2 * L) / k, 0, d + 1), "m")}$`, `$c = \\lambda\\nu ${res(c, d, "m/s")}$`, `$F = \\mu c^2 = ${tx(mu)} \\cdot (${tx(c, d)})^2\\ \\mathrm{N} ${res(F * 1000, dF, "N")} ${eq(F, 2)} ${qty(tx(F, 2), "kN")}$`],
         );
       }
       const nu = r.int(100, 400);
       const nu2 = roundHalfUp(nu * r.dec(1.02, 1.12, 3), 0);
       const p = ((nu2 / nu) ** 2 - 1) * 100;
+      const k = mestaZa((nu2 / nu) ** 2, 4, (y) => (y - 1) * 100, 1);
       return T(
         `${nm} uglašuje kitaro. Struna niha s frekvenco $${nu}\\ \\mathrm{Hz}$, pravi ton pa ima $${nu2}\\ \\mathrm{Hz}$. Za koliko odstotkov mora povečati silo, s katero je struna napeta? Dolžina in masa strune se ne spremenita. Zaokroži na eno decimalko.`,
         num(p, "%", 1, [M((nu2 / nu - 1) * 100, "Frekvenca je sorazmerna s $\\sqrt{F}$, zato razmerje frekvenc kvadriraj."), M((Math.sqrt(nu2 / nu) - 1) * 100, "Iz $\\nu \\propto \\sqrt{F}$ sledi $F \\propto \\nu^2$, ne $\\sqrt{\\nu}$."), M((nu2 / nu) ** 2 * 100, "To je nova sila v odstotkih stare; vprašanje sprašuje po povečanju.")]),
@@ -4444,7 +4541,7 @@ export const DODATNE_FIZ_SS = [
         [dat("\\nu", nu, "Hz"), dat("\\nu'", nu2, "Hz")],
         ["\\Delta F / F"],
         ["\\nu_1 = \\dfrac{c}{2L}", "c = \\sqrt{\\dfrac{F}{\\mu}}", "\\dfrac{F'}{F} = \\left(\\dfrac{\\nu'}{\\nu}\\right)^2"],
-        [`$\\dfrac{F'}{F} = \\left(\\dfrac{${nu2}}{${nu}}\\right)^2 \\approx ${tx((nu2 / nu) ** 2, 4)}$`, `Sila se poveča za $(${tx((nu2 / nu) ** 2, 4)} - 1) \\cdot 100\\ \\% ${res(p, 1, "\\%")}$`],
+        [`$\\dfrac{F'}{F} = \\left(\\dfrac{${nu2}}{${nu}}\\right)^2 \\approx ${tx((nu2 / nu) ** 2, k)}$`, `Sila se poveča za $(${tx((nu2 / nu) ** 2, k)} - 1) \\cdot 100\\ \\% ${res(p, 1, "\\%")}$`],
       );
     },
   },
@@ -4498,7 +4595,7 @@ export const DODATNE_FIZ_SS = [
             [`n_1 = ${a}`, dat(`\\nu_{${a}}`, tx(nuA), "Hz"), `n_2 = ${b}`],
             [`\\nu_{${b}}`],
             ["\\nu_n = n\\,\\nu_1"],
-            [`$\\nu_1 = \\dfrac{${tx(nuA)}\\ \\mathrm{Hz}}{${a}} ${res(nuA / a, 3, "Hz")}$`, `$\\nu_{${b}} = ${b} \\cdot \\nu_1 ${res(nuB, 1, "Hz")}$`],
+            [`$\\nu_1 = \\dfrac{${tx(nuA)}\\ \\mathrm{Hz}}{${a}} ${res(nuA / a, mestaZa(nuA / a, 3, (y) => b * y, 1), "Hz")}$`, `$\\nu_{${b}} = ${b} \\cdot \\nu_1 ${res(nuB, 1, "Hz")}$`],
           );
         }
         const L = r.dec(0.3, 1.2, 2);
@@ -4506,6 +4603,8 @@ export const DODATNE_FIZ_SS = [
         const k = r.int(1, 4);
         const nu = (k * c) / (2 * L);
         const t = 1000 / (4 * nu);
+        const dt = mestaZa(1000 / nu, 3, (y) => y / 4, 3);
+        const dn = mestaZa(nu, 2, (y) => 1000 / y, dt);
         return T(
           `Struna dolžine $${qty(tx(L), "m")}$, vpeta na obeh koncih, niha v ${k === 1 ? "osnovnem lastnem nihanju" : `${k}. lastnem nihanju`}. Hitrost valovanja na njej je $${c}\\ \\mathrm{m/s}$. V kolikšnem času gre struna iz največjega odklona v ravno lego? Rezultat zapiši v ms in zaokroži na tri decimalke.`,
           num(t, "ms", 3, [M(1000 / nu, "To je cel nihajni čas; iz skrajne lege v ravno gre struna v četrtini."), M(1000 / (2 * nu), "V polovici nihajnega časa gre struna v obrnjeno obliko; ravna je že v četrtini."), M(1 / (4 * nu), "Rezultat pretvori v milisekunde.")]),
@@ -4513,7 +4612,7 @@ export const DODATNE_FIZ_SS = [
           [dat("L", tx(L), "m"), dat("c", c, "m/s"), `n = ${k}`],
           ["t"],
           ["\\nu_n = \\dfrac{n\\,c}{2L}", "t_0 = \\dfrac{1}{\\nu_n}", "t = \\dfrac{t_0}{4}"],
-          [`$\\nu_{${k}} = \\dfrac{${k} \\cdot ${c}}{2 \\cdot ${tx(L)}}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`, `$t_0 = \\dfrac{1}{\\nu_{${k}}} ${res(1000 / nu, 3, "ms")}$`, `$t = \\dfrac{t_0}{4} ${res(t, 3, "ms")}$`],
+          [`$\\nu_{${k}} = \\dfrac{${k} \\cdot ${c}}{2 \\cdot ${tx(L)}}\\ \\mathrm{Hz} ${res(nu, dn, "Hz")}$`, `$t_0 = \\dfrac{1}{\\nu_{${k}}} ${res(1000 / nu, dt, "ms")}$`, `$t = \\dfrac{t_0}{4} ${res(t, 3, "ms")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -4530,8 +4629,8 @@ export const DODATNE_FIZ_SS = [
           ["L = (2n - 1)\\dfrac{\\lambda}{4}", "\\nu = \\dfrac{c}{\\lambda}"],
           [
             "Ob steni (vpeto krajišče) je vozel, ob obročku (prosto krajišče) hrbet.",
-            second ? `Druga oblika ima vozel, hrbet, vozel in hrbet: $L = \\dfrac{3\\lambda}{4}$, torej $\\lambda = \\dfrac{4L}{3} ${res((4 * L) / 3, 3, "m")}$` : `Najpreprostejša oblika je četrtina vala: $L = \\dfrac{\\lambda}{4}$, torej $\\lambda = 4L = ${qty(tx(4 * L), "m")}$`,
-            `$\\nu = \\dfrac{c}{\\lambda} ${res(nu, 2, "Hz")}$`,
+            second ? `Druga oblika ima vozel, hrbet, vozel in hrbet: $L = \\dfrac{3\\lambda}{4}$, torej $\\lambda = \\dfrac{4L}{3} ${res((4 * L) / 3, mestaZa((4 * L) / 3, 3, (y) => c / y, 2), "m")}$` : `Najpreprostejša oblika je četrtina vala: $L = \\dfrac{\\lambda}{4}$, torej $\\lambda = 4L = ${qty(tx(4 * L), "m")}$`,
+            `$\\nu = \\dfrac{c}{\\lambda} = ${second ? `\\dfrac{3 \\cdot ${c}}{4 \\cdot ${tx(L)}}` : `\\dfrac{${c}}{${tx(4 * L)}}`}\\ \\mathrm{Hz} ${res(nu, 2, "Hz")}$`,
           ],
         );
       }
@@ -4547,7 +4646,7 @@ export const DODATNE_FIZ_SS = [
         [dat("L", tx(L), "m"), dat("\\nu_1", nu1, "Hz"), dat("\\nu_1'", tx(nu2), "Hz")],
         ["L'"],
         ["\\nu_1 = \\dfrac{c}{2L}", "\\dfrac{L'}{L} = \\dfrac{\\nu_1}{\\nu_1'}"],
-        [`$c = 2L\\nu_1 = 2 \\cdot ${tx(L)} \\cdot ${nu1}\\ \\mathrm{m/s} = ${qty(tx(2 * L * nu1), "m/s")}$`, `$L' = \\dfrac{c}{2\\nu_1'} = \\dfrac{${tx(2 * L * nu1)}}{2 \\cdot ${tx(nu2)}}\\ \\mathrm{m} ${res((L * nu1) / nu2, 4, "m")} ${eq(L2, 1)} ${qty(tx(L2, 1), "cm")}$`],
+        [`$c = 2L\\nu_1 = 2 \\cdot ${tx(L)} \\cdot ${nu1}\\ \\mathrm{m/s} = ${qty(tx(2 * L * nu1), "m/s")}$`, `$L' = \\dfrac{c}{2\\nu_1'} = \\dfrac{${tx(2 * L * nu1)}}{2 \\cdot ${tx(nu2)}}\\ \\mathrm{m} ${res(L2 / 100, mestaZa(L2 / 100, 4, (y) => y * 100, 1), "m")} ${eq(L2, 1)} ${qty(tx(L2, 1), "cm")}$`],
       );
     },
   },
@@ -4647,7 +4746,7 @@ export const DODATNE_FIZ_SS = [
           [dat("\\lambda", tx(lam), "m"), dat("c", tx(c), "m/s")],
           ["t"],
           ["t_0 = \\dfrac{\\lambda}{c}", "t = \\dfrac{t_0}{2}"],
-          [`$t_0 = \\dfrac{${tx(lam)}}{${tx(c)}}\\ \\mathrm{s} ${res(lam / c, 3, "s")}$`, `Od vrha do doline mine pol nihaja: $t = \\dfrac{t_0}{2} ${res(t, 2, "s")}$`],
+          [`$t_0 = \\dfrac{${tx(lam)}}{${tx(c)}}\\ \\mathrm{s} ${res(lam / c, mestaZa(lam / c, 3, (x) => x / 2, 2), "s")}$`, `Od vrha do doline mine pol nihaja: $t = \\dfrac{t_0}{2} ${res(t, 2, "s")}$`],
         );
       }
       // Pri stoječem valovanju samo struna (lastno nihanje), pri valovanju samo lom valov.
@@ -4656,6 +4755,7 @@ export const DODATNE_FIZ_SS = [
         const c2 = r.dec(1, c1 - 0.8, 1);
         const a = r.int(20, 70);
         const b = todeg(Math.asin((Math.sin(rad(a)) * c2) / c1));
+        const sb = (Math.sin(rad(a)) * c2) / c1;
         return T(
           `Morski valovi potujejo po globoki vodi s hitrostjo $${qty(tx(c1), "m/s")}$ in pod kotom $${a}^\\circ$ glede na vpadno pravokotnico zadenejo mejo s plitvino. V plitvini je njihova hitrost $${qty(tx(c2), "m/s")}$. Pod kolikšnim kotom glede na pravokotnico potujejo v plitvini? Zaokroži na eno decimalko.`,
           num(b, "°", 1, [M(todeg(Math.asin((Math.sin(rad(a)) * c1) / c2)), "V počasnejši vodi se val zasuče proti pravokotnici: lomni kot je manjši od vpadnega."), M((a * c2) / c1, "Razmerje hitrosti je enako razmerju sinusov kotov, ne kotov samih."), M(a, "Ko se hitrost spremeni, se spremeni tudi smer valovanja.")]),
@@ -4663,7 +4763,7 @@ export const DODATNE_FIZ_SS = [
           [dat("c_1", tx(c1), "m/s"), dat("c_2", tx(c2), "m/s"), `\\alpha = ${a}^\\circ`],
           ["\\beta"],
           ["\\dfrac{\\sin\\alpha}{\\sin\\beta} = \\dfrac{c_1}{c_2}"],
-          [`$\\sin\\beta = \\sin ${a}^\\circ \\cdot \\dfrac{${tx(c2)}}{${tx(c1)}} \\approx ${tx((Math.sin(rad(a)) * c2) / c1, 4)}$`, `$\\beta ${resd(b, 1)}$`],
+          [`$\\sin\\beta = \\sin ${a}^\\circ \\cdot \\dfrac{${tx(c2)}}{${tx(c1)}} \\approx ${tx(sb, mestaZa(sb, 4, (y) => todeg(Math.asin(y)), 1))}$`, `$\\beta ${resd(b, 1)}$`],
         );
       }
       const [f, sf] = r.pick([[1.21, 1.1], [1.44, 1.2], [2.25, 1.5], [4, 2], [9, 3], [0.81, 0.9], [0.64, 0.8], [0.25, 0.5]]);
@@ -4907,6 +5007,7 @@ export const DODATNE_FIZ_SS = [
         const Wy = (W * 4) / A.p[0];
         const ans = askA ? Wa : Wy;
         const d = askA ? 2 : 3;
+        const k = mestaZa(W, 3, (y) => (y * ans) / W, d);
         return T(
           `Mirujoče jedro ${A.name} razpade z razpadom alfa: $${nuc(...A.p)} \\rightarrow ${nuc(...A.d)} + ${nuc(4, 2, "He")}$. Atomske mase: $M(\\mathrm{${A.p[2]}}) = ${qty(fm(A.mp), "u")}$, $M(\\mathrm{${A.d[2]}}) = ${qty(fm(A.md), "u")}$, $M(\\mathrm{He}) = ${qty("4{,}002603", "u")}$; $1\\ \\mathrm{u}$ ustreza $931{,}5\\ \\mathrm{MeV}$. Kolikšno kinetično energijo dobi ${askA ? "delec alfa" : "odrinjeno jedro"}? Zaokroži ${dw(d)}.`,
           num(ans, "MeV", d, askA ? [M(W, "Del sproščene energije dobi tudi odrinjeno jedro."), M(Wy, "To je energija jedra; lažji delec alfa dobi večji del.")] : [M(Wa, "To je energija delca alfa; težko jedro dobi le majhen del."), M(W, "Večino energije odnese lažji delec alfa."), M((W * 4) / A.d[0], "Deli z vsoto mas obeh produktov, ne le z maso jedra.")]),
@@ -4916,8 +5017,8 @@ export const DODATNE_FIZ_SS = [
           ["W_r = \\Delta m \\cdot 931{,}5\\ \\mathrm{MeV/u}", "p_\\alpha = p_{jedra},\\ W = \\dfrac{p^2}{2m}", askA ? `W_\\alpha = W_r \\cdot \\dfrac{m_{jedra}}{m_{jedra} + m_\\alpha}` : `W_{jedra} = W_r \\cdot \\dfrac{m_\\alpha}{m_{jedra} + m_\\alpha}`],
           [
             `$\\Delta m = ${fm(A.mp)} - ${fm(A.md)} - 4{,}002603\\ \\mathrm{u} = ${qty(fm(dm), "u")}$`,
-            `$W_r = ${fm(dm)} \\cdot 931{,}5\\ \\mathrm{MeV} \\approx ${qty(tx(W, 3), "MeV")}$`,
-            askA ? `$W_\\alpha = ${tx(W, 3)}\\ \\mathrm{MeV} \\cdot \\dfrac{${A.d[0]}}{${A.p[0]}} ${res(Wa, 2, "MeV")}$` : `$W_{jedra} = ${tx(W, 3)}\\ \\mathrm{MeV} \\cdot \\dfrac{4}{${A.p[0]}} ${res(Wy, 3, "MeV")}$`,
+            `$W_r = ${fm(dm)} \\cdot 931{,}5\\ \\mathrm{MeV} \\approx ${qty(tx(W, k), "MeV")}$`,
+            askA ? `$W_\\alpha = ${tx(W, k)}\\ \\mathrm{MeV} \\cdot \\dfrac{${A.d[0]}}{${A.p[0]}} ${res(Wa, 2, "MeV")}$` : `$W_{jedra} = ${tx(W, k)}\\ \\mathrm{MeV} \\cdot \\dfrac{4}{${A.p[0]}} ${res(Wy, 3, "MeV")}$`,
           ],
         );
       }
@@ -4927,6 +5028,7 @@ export const DODATNE_FIZ_SS = [
       const Q = mv * 4200 * dT;
       const N = Q / (W1 * MEV_J);
       const mug = N * 3.9e-25 * 1e9;
+      const k = 3 + dodatnaMesta((e) => [zaokPot(N, 3 + e) * 3.9e-16, (Q / zaokPot(W1 * MEV_J, 3 + e)) * 3.9e-16, zaokPot(mug * 1e-9, 3 + e) * 1e9], mug, 2);
       return T(
         `${nm} si zamisli, da bi $${qty(tx(mv), "kg")}$ vode segrel${g(nm, "", "a")} za $${dT}\\ \\mathrm{K}$ z energijo cepitve urana-235. Pri vsaki cepitvi se sprosti $${W1}\\ \\mathrm{MeV}$. Koliko urana-235 bi bilo treba razcepiti? ($c_v = 4200\\ \\mathrm{J/(kg\\,K)}$, $1\\ \\mathrm{MeV} = 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J}$, masa jedra urana-235 je $3{,}90 \\cdot 10^{-25}\\ \\mathrm{kg}$) Rezultat zapiši v µg in zaokroži na dve decimalki.`,
         num(mug, "µg", 2, [M(mug * MEV_J, "Energijo cepitve pretvori v J: $1\\ \\mathrm{MeV} = 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J}$."), M(mug / 1000, "$1\\ \\mathrm{kg} = 10^9\\ \\mathrm{\\mu g}$.")]),
@@ -4936,9 +5038,9 @@ export const DODATNE_FIZ_SS = [
         ["Q = m_v c_v \\Delta T", "N = \\dfrac{Q}{W_1}", "m_U = N\\, m_1"],
         [
           `$Q = ${tx(mv)} \\cdot 4200 \\cdot ${dT}\\ \\mathrm{J} = ${qty(tx(Q), "J")}$`,
-          `$W_1 = ${W1} \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J} \\approx ${qty(sci(W1 * MEV_J, 3), "J")}$`,
-          `$N = \\dfrac{Q}{W_1} \\approx ${sci(N, 3)}$`,
-          `$m_U = N \\cdot 3{,}90 \\cdot 10^{-25}\\ \\mathrm{kg} \\approx ${qty(sci(mug * 1e-9, 3), "kg")} ${eq(mug, 2)} ${qty(tx(mug, 2), "\\mathrm{\\mu g}")}$`,
+          `$W_1 = ${W1} \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J} \\approx ${qty(sci(W1 * MEV_J, k), "J")}$`,
+          `$N = \\dfrac{Q}{W_1} \\approx ${sci(N, k)}$`,
+          `$m_U = N \\cdot 3{,}90 \\cdot 10^{-25}\\ \\mathrm{kg} \\approx ${qty(sci(mug * 1e-9, k), "kg")} ${eq(mug, 2)} ${qty(tx(mug, 2), "\\mathrm{\\mu g}")}$`,
         ],
       );
     },
@@ -4960,7 +5062,7 @@ export const DODATNE_FIZ_SS = [
             [`\\dfrac{N}{t} = ${tx(R)} \\cdot 10^{19}\\ \\mathrm{s^{-1}}`, dat("W_1", 200, "MeV"), MEVT],
             ["P"],
             ["P = \\dfrac{N}{t} \\cdot W_1"],
-            [`$W_1 = 200 \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J} = 3{,}204 \\cdot 10^{-11}\\ \\mathrm{J}$`, `$P = ${tx(R)} \\cdot 10^{19}\\ \\mathrm{s^{-1}} \\cdot 3{,}204 \\cdot 10^{-11}\\ \\mathrm{J} \\approx ${qty(sci(P * 1e6, 3), "W")} ${eq(P, 0)} ${qty(tx(P, 0), "MW")}$`],
+            [`$W_1 = 200 \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J} = 3{,}204 \\cdot 10^{-11}\\ \\mathrm{J}$`, `$P = ${tx(R)} \\cdot 10^{19}\\ \\mathrm{s^{-1}} \\cdot 3{,}204 \\cdot 10^{-11}\\ \\mathrm{J} \\approx ${qty(sci(P * 1e6, mestaPot(P * 1e6, 3, (y) => y / 1e6, 0)), "W")} ${eq(P, 0)} ${qty(tx(P, 0), "MW")}$`],
           );
         }
         const Q = r.pick([
@@ -5069,7 +5171,7 @@ export const DODATNE_FIZ_SS = [
           [
             `$P_t = \\dfrac{${Pel}}{${tx(eta)}}\\ \\mathrm{MW} \\approx ${qty(tx(Pt, 1), "MW")}$`,
             `$W = P_t t \\approx ${tx(Pt, 1)} \\cdot 10^6\\ \\mathrm{W} \\cdot 86\\,400\\ \\mathrm{s} \\approx ${qty(sci(Pt * 1e6 * 86400, 3), "J")}$`,
-            `$N = \\dfrac{W}{200 \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J}} \\approx ${sci(N, 3)}$`,
+            `$N = \\dfrac{W}{200 \\cdot 1{,}602 \\cdot 10^{-13}\\ \\mathrm{J}} \\approx ${sci(N, mestaPot(N, 3, (y) => y * 3.9e-25, 2))}$`,
             `$m = N \\cdot 3{,}90 \\cdot 10^{-25}\\ \\mathrm{kg} ${res(m, 2, "kg")}$`,
           ],
         );
@@ -5086,7 +5188,7 @@ export const DODATNE_FIZ_SS = [
         [dat("P_t", Pt, "MW"), `\\eta = ${tx(eta * 100)}\\ \\%`, dat("\\Delta T", tx(dT), "K"), "c_v = 4200\\ \\mathrm{J/(kg\\,K)}", "\\rho = 1000\\ \\mathrm{kg/m^3}"],
         ["\\Phi_V"],
         ["P_{odv} = (1 - \\eta) P_t", "P_{odv} = \\dfrac{m}{t} c_v \\Delta T", "\\Phi_V = \\dfrac{m/t}{\\rho}"],
-        [`$P_{odv} = (1 - ${tx(eta)}) \\cdot ${Pt}\\ \\mathrm{MW} = ${qty(tx(Po), "MW")}$`, `$\\dfrac{m}{t} = \\dfrac{${tx(Po)} \\cdot 10^6}{4200 \\cdot ${tx(dT)}}\\ \\mathrm{kg/s} \\approx ${qty(tx((Po * 1e6) / (4200 * dT), 0), "kg/s")}$`, `$\\Phi_V = \\dfrac{m/t}{\\rho} ${res(q, 1, "m^3/s")}$`],
+        [`$P_{odv} = (1 - ${tx(eta)}) \\cdot ${Pt}\\ \\mathrm{MW} = ${qty(tx(Po), "MW")}$`, `$\\dfrac{m}{t} = \\dfrac{${tx(Po)} \\cdot 10^6}{4200 \\cdot ${tx(dT)}}\\ \\mathrm{kg/s} ${res(q * 1000, mestaZa(q * 1000, 0, (y) => y / 1000, 1), "kg/s")}$`, `$\\Phi_V = \\dfrac{m/t}{\\rho} ${res(q, 1, "m^3/s")}$`],
       );
     },
   },
@@ -5133,6 +5235,7 @@ export const DODATNE_FIZ_SS = [
         const dx = r.pick(S.dxs);
         const rel = ((S.n * dx) / x) * 100;
         const d = rel < 0.1 ? 3 : rel < 1 ? 2 : 1;
+        const k = mestaZa(rel / S.n, 3, (y) => S.n * y, d);
         return T(
           `${S.what} meri $${S.s} = ${pm(x, dx, "cm", S.xd)}$. Kolikšna je relativna napaka ${S.q}? Odgovor zapiši v odstotkih in zaokroži ${dw(d)}.`,
           num(rel, "%", d, [M(rel / S.n, "Pri potenci se relativna napaka pomnoži z eksponentom."), M((S.n * dx) / x, "Količnik pretvori v odstotke (pomnoži s 100 %).")]),
@@ -5140,7 +5243,7 @@ export const DODATNE_FIZ_SS = [
           [dat(S.s, tx(x, S.xd), "cm"), dat(`\\Delta ${S.s}`, tx(dx), "cm")],
           [`\\delta_{${S.f[0]}}`],
           [S.f, `\\delta_{x} = n\\,\\delta_{${S.s}} \\quad (x \\propto ${S.s}^n)`],
-          [`$\\delta_{${S.s}} = \\dfrac{${tx(dx)}}{${tx(x, S.xd)}} \\cdot 100\\ \\% \\approx ${tx((dx / x) * 100, 3)}\\ \\%$`, `$\\delta = ${S.n} \\cdot ${tx((dx / x) * 100, 3)}\\ \\% ${res(rel, d, "\\%")}$${S.f.includes("pi") ? " (število $\\pi$ je natančno)" : ""}`],
+          [`$\\delta_{${S.s}} = \\dfrac{${tx(dx)}}{${tx(x, S.xd)}} \\cdot 100\\ \\% \\approx ${tx(rel / S.n, k)}\\ \\%$`, `$\\delta = ${S.n} \\cdot \\dfrac{${tx(dx)}}{${tx(x, S.xd)}} \\cdot 100\\ \\% ${res(rel, d, "\\%")}$${S.f.includes("pi") ? " (število $\\pi$ je natančno)" : ""}`],
         );
       }
       if (level === 2) {
@@ -5152,6 +5255,7 @@ export const DODATNE_FIZ_SS = [
           const itm = m / (h * h);
           const dl = dm / m + (2 * dh) / h;
           const D = itm * dl;
+          const k = dodatnaMesta((e) => [dl, roundHalfUp(dm / m, 4 + e) + 2 * roundHalfUp(dh / h, 4 + e)].map((y) => roundHalfUp(y, 4 + e) * roundHalfUp(itm, 2 + e)), D, 1);
           return T(
             `${nm} izmeri svojo maso $m = ${pm(m, dm, "kg")}$ in višino $h = ${pm(h, dh, "m", 2)}$. Indeks telesne mase je $\\mathrm{ITM} = m/h^2$. Kolikšna je absolutna napaka ITM? Zaokroži na eno decimalko.`,
             num(D, "kg/m²", 1, [M(itm * (dm / m + dh / h), "Višina je v formuli na kvadrat, zato njeno relativno napako podvoji."), M(itm * Math.abs(dm / m - (2 * dh) / h), "Tudi pri deljenju se relativni napaki seštejeta."), M(dm + 2 * dh, "Seštej relativni napaki, ne absolutnih; nato pomnoži z ITM.")], { unitAlternatives: ["kg/m^2", "kg/m2"] }),
@@ -5160,10 +5264,10 @@ export const DODATNE_FIZ_SS = [
             ["\\Delta\\mathrm{ITM}"],
             ["\\mathrm{ITM} = \\dfrac{m}{h^2}", "\\delta_{\\mathrm{ITM}} = \\delta_m + 2\\,\\delta_h", "\\Delta\\mathrm{ITM} = \\delta_{\\mathrm{ITM}} \\cdot \\mathrm{ITM}"],
             [
-              `$\\mathrm{ITM} = \\dfrac{${tx(m)}}{${tx(h, 2)}^2}\\ \\mathrm{kg/m^2} \\approx ${qty(tx(itm, 2), "kg/m^2")}$`,
-              `$\\delta_m = \\dfrac{${tx(dm)}}{${tx(m)}} \\approx ${tx(dm / m, 4)},\\quad \\delta_h = \\dfrac{${tx(dh)}}{${tx(h, 2)}} \\approx ${tx(dh / h, 4)}$`,
-              `$\\delta_{\\mathrm{ITM}} = ${tx(dm / m, 4)} + 2 \\cdot ${tx(dh / h, 4)} \\approx ${tx(dl, 4)}$`,
-              `$\\Delta\\mathrm{ITM} = ${tx(dl, 4)} \\cdot ${tx(itm, 2)}\\ \\mathrm{kg/m^2} ${res(D, 1, "kg/m^2")}$`,
+              `$\\mathrm{ITM} = \\dfrac{${tx(m)}}{${tx(h, 2)}^2}\\ \\mathrm{kg/m^2} \\approx ${qty(tx(itm, 2 + k), "kg/m^2")}$`,
+              `$\\delta_m = \\dfrac{${tx(dm)}}{${tx(m)}} \\approx ${tx(dm / m, 4 + k)},\\quad \\delta_h = \\dfrac{${tx(dh)}}{${tx(h, 2)}} \\approx ${tx(dh / h, 4 + k)}$`,
+              `$\\delta_{\\mathrm{ITM}} = ${tx(dm / m, 4 + k)} + 2 \\cdot ${tx(dh / h, 4 + k)} \\approx ${tx(dl, 4 + k)}$`,
+              `$\\Delta\\mathrm{ITM} = ${tx(dl, 4 + k)} \\cdot ${tx(itm, 2 + k)}\\ \\mathrm{kg/m^2} ${res(D, 1, "kg/m^2")}$`,
             ],
           );
         }
@@ -5174,6 +5278,7 @@ export const DODATNE_FIZ_SS = [
         const W = (m * v * v) / 2;
         const dl = dm / m + (2 * dv) / v;
         const D = W * dl;
+        const k = 4 + dodatnaMesta((e) => roundHalfUp(W, 4 + e) * roundHalfUp(dl, 4 + e), D, 3);
         const what = r.pick(["Voziček na zračni progi", "Igrača na kolesih", "Voziček po klancu", "Drsnik na vodoravni progi"]);
         return T(
           `${what} ima maso $m = ${pm(m, dm, "kg", 2)}$, ${nm} pa s svetlobnimi vrati izmeri hitrost $v = ${pm(v, dv, "m/s", 2)}$. Kolikšna je absolutna napaka kinetične energije? Zaokroži na tri decimalke.`,
@@ -5183,9 +5288,9 @@ export const DODATNE_FIZ_SS = [
           ["\\Delta W_k"],
           ["W_k = \\dfrac{1}{2} m v^2", "\\delta_W = \\delta_m + 2\\,\\delta_v", "\\Delta W_k = \\delta_W \\cdot W_k"],
           [
-            `$W_k = \\dfrac{1}{2} \\cdot ${tx(m, 2)} \\cdot ${tx(v, 2)}^2\\ \\mathrm{J} ${res(W, 4, "J")}$`,
-            `$\\delta_W = \\dfrac{${tx(dm)}}{${tx(m, 2)}} + 2 \\cdot \\dfrac{${tx(dv)}}{${tx(v, 2)}} \\approx ${tx(dl, 4)}$`,
-            `$\\Delta W_k = ${tx(dl, 4)} \\cdot ${tx(W, 4)}\\ \\mathrm{J} ${res(D, 3, "J")}$`,
+            `$W_k = \\dfrac{1}{2} \\cdot ${tx(m, 2)} \\cdot ${tx(v, 2)}^2\\ \\mathrm{J} ${res(W, k, "J")}$`,
+            `$\\delta_W = \\dfrac{${tx(dm)}}{${tx(m, 2)}} + 2 \\cdot \\dfrac{${tx(dv)}}{${tx(v, 2)}} \\approx ${tx(dl, k)}$`,
+            `$\\Delta W_k = ${tx(dl, k)} \\cdot ${tx(W, k)}\\ \\mathrm{J} ${res(D, 3, "J")}$`,
           ],
         );
       }
@@ -5201,6 +5306,7 @@ export const DODATNE_FIZ_SS = [
         const gg = (4 * Math.PI * Math.PI * l) / (Tp * Tp);
         const rel = dl / l + (2 * dT) / Tp;
         const D = gg * rel;
+        const k = dodatnaMesta((e) => roundHalfUp(gg, 3 + e) * roundHalfUp(rel, 4 + e), D, 2);
         return T(
           `${nm} meri težni pospešek z nitnim nihalom dolžine $l = ${pm(l, dl, "m", 3)}$. Čas $${N}$ nihajev je $t = ${pm(t, dt, "s")}$. Kolikšna je absolutna napaka izmerjenega $g$? Zaokroži na dve decimalki.`,
           num(D, "m/s²", 2, [M(gg * (dl / l + dT / Tp), "Nihajni čas je v formuli na kvadrat, zato njegovo relativno napako podvoji."), M(gg * (dl / l + (2 * dt) / Tp), `Napako časa deli s številom nihajev: $\\Delta T = \\Delta t / ${N}$.`), M(gg * (dl / l), "Upoštevaj tudi napako nihajnega časa.")], { unitAlternatives: ["m/s^2", "m/s2"] }),
@@ -5210,9 +5316,9 @@ export const DODATNE_FIZ_SS = [
           ["T = \\dfrac{t}{N},\\ \\Delta T = \\dfrac{\\Delta t}{N}", "g = \\dfrac{4\\pi^2 l}{T^2}", "\\delta_g = \\delta_l + 2\\,\\delta_T"],
           [
             `$T = \\dfrac{${tx(t, 1)}}{${N}}\\ \\mathrm{s} = ${qty(tx(Tp), "s")},\\quad \\Delta T = \\dfrac{${tx(dt)}}{${N}}\\ \\mathrm{s} = ${qty(tx(dT), "s")}$`,
-            `$g = \\dfrac{4\\pi^2 \\cdot ${tx(l, 3)}}{${tx(Tp)}^2}\\ \\mathrm{m/s^2} \\approx ${qty(tx(gg, 3), "m/s^2")}$`,
-            `$\\delta_g = \\dfrac{${tx(dl)}}{${tx(l, 3)}} + 2 \\cdot \\dfrac{${tx(dT)}}{${tx(Tp)}} \\approx ${tx(rel, 4)}$`,
-            `$\\Delta g = ${tx(rel, 4)} \\cdot ${tx(gg, 3)}\\ \\mathrm{m/s^2} ${res(D, 2, "m/s^2")}$`,
+            `$g = \\dfrac{4\\pi^2 \\cdot ${tx(l, 3)}}{${tx(Tp)}^2}\\ \\mathrm{m/s^2} \\approx ${qty(tx(gg, 3 + k), "m/s^2")}$`,
+            `$\\delta_g = \\dfrac{${tx(dl)}}{${tx(l, 3)}} + 2 \\cdot \\dfrac{${tx(dT)}}{${tx(Tp)}} \\approx ${tx(rel, 4 + k)}$`,
+            `$\\Delta g = ${tx(rel, 4 + k)} \\cdot ${tx(gg, 3 + k)}\\ \\mathrm{m/s^2} ${res(D, 2, "m/s^2")}$`,
           ],
         );
       }
@@ -5291,6 +5397,7 @@ export const DODATNE_FIZ_SS = [
         if (kind === "g") {
           const P = nihalo();
           const gg = (4 * Math.PI * Math.PI) / P.k;
+          const mest = mestaZa(P.k, 4, (x) => (4 * Math.PI * Math.PI) / x, 2);
           return T(
             `Na grafu $T^2$ v odvisnosti od $l$ ${nm} na premici najboljšega prileganja izbere točki $${pt("A", P.xA, "m", P.yA, "s^2")}$ in $${pt("B", P.xB, "m", P.yB, "s^2")}$. Kolikšen težni pospešek dobi iz naklona? Zaokroži na dve decimalki.`,
             num(gg, "m/s²", 2, [M(4 * Math.PI * Math.PI * P.k, "Iz $k = 4\\pi^2/g$ sledi $g = 4\\pi^2/k$: s $k$ deliš."), M((Math.PI * Math.PI) / P.k, "Kvadrat od $2\\pi$ je $4\\pi^2$."), M(1 / P.k, "Naklon ni neposredno $g$; uporabi $g = 4\\pi^2/k$.")], { unitAlternatives: ["m/s^2", "m/s2"] }),
@@ -5298,7 +5405,7 @@ export const DODATNE_FIZ_SS = [
             [dat("l_A", tx(P.xA, 2), "m"), dat("T_A^2", tx(P.yA, 2), "s^2"), dat("l_B", tx(P.xB, 2), "m"), dat("T_B^2", tx(P.yB, 2), "s^2")],
             ["g"],
             ["T^2 = \\dfrac{4\\pi^2}{g}\\, l", "k = \\dfrac{\\Delta(T^2)}{\\Delta l}", "g = \\dfrac{4\\pi^2}{k}"],
-            [`$k = \\dfrac{${tx(P.yB, 2)} - ${tx(P.yA, 2)}}{${tx(P.xB, 2)} - ${tx(P.xA, 2)}}\\ \\mathrm{s^2/m} \\approx ${qty(tx(P.k, 4), "s^2/m")}$`, `$g = \\dfrac{4\\pi^2}{${tx(P.k, 4)}}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
+            [`$k = \\dfrac{${tx(P.yB, 2)} - ${tx(P.yA, 2)}}{${tx(P.xB, 2)} - ${tx(P.xA, 2)}}\\ \\mathrm{s^2/m} \\approx ${qty(tx(P.k, mest), "s^2/m")}$`, `$g = \\dfrac{4\\pi^2}{${tx(P.k, mest)}}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
           );
         }
         if (kind === "vzmet") {
@@ -5310,6 +5417,7 @@ export const DODATNE_FIZ_SS = [
           const yB = roundHalfUp(K * xB, 3);
           const kk = (yB - yA) / (xB - xA);
           const kx = (4 * Math.PI * Math.PI) / kk;
+          const k = mestaZa(kk, 4, (y) => (4 * Math.PI * Math.PI) / y, 1);
           return T(
             `${nm} na vzmet obeša različne uteži in meri nihajni čas. Na grafu $T^2$ v odvisnosti od mase $m$ izbere na premici točki $${pt("A", xA, "kg", yA, "s^2", 2, 3)}$ in $${pt("B", xB, "kg", yB, "s^2", 2, 3)}$. Kolikšen je koeficient vzmeti? Zaokroži na eno decimalko.`,
             num(kx, "N/m", 1, [M(kk, "To je naklon grafa; koeficient vzmeti je $4\\pi^2$ deljeno z naklonom."), M(1 / kk, "Uporabi $k = 4\\pi^2/\\text{naklon}$; manjka faktor $4\\pi^2$."), M(4 * Math.PI * Math.PI * kk, "Iz naklona $4\\pi^2/k$ izrazi $k$: deli $4\\pi^2$ z naklonom.")]),
@@ -5317,7 +5425,7 @@ export const DODATNE_FIZ_SS = [
             [dat("m_A", tx(xA, 2), "kg"), dat("T_A^2", tx(yA, 3), "s^2"), dat("m_B", tx(xB, 2), "kg"), dat("T_B^2", tx(yB, 3), "s^2")],
             ["k"],
             ["T^2 = \\dfrac{4\\pi^2}{k}\\, m", "\\text{naklon} = \\dfrac{\\Delta(T^2)}{\\Delta m} = \\dfrac{4\\pi^2}{k}"],
-            [`$\\text{naklon} = \\dfrac{${tx(yB, 3)} - ${tx(yA, 3)}}{${tx(xB, 2)} - ${tx(xA, 2)}}\\ \\mathrm{s^2/kg} \\approx ${qty(tx(kk, 4), "s^2/kg")}$`, `$k = \\dfrac{4\\pi^2}{${tx(kk, 4)}}\\ \\mathrm{N/m} ${res(kx, 1, "N/m")}$`],
+            [`$\\text{naklon} = \\dfrac{${tx(yB, 3)} - ${tx(yA, 3)}}{${tx(xB, 2)} - ${tx(xA, 2)}}\\ \\mathrm{s^2/kg} \\approx ${qty(tx(kk, k), "s^2/kg")}$`, `$k = \\dfrac{4\\pi^2}{${tx(kk, k)}}\\ \\mathrm{N/m} ${res(kx, 1, "N/m")}$`],
           );
         }
         const gt = r.dec(9.6, 10, 2);
@@ -5327,6 +5435,7 @@ export const DODATNE_FIZ_SS = [
         const yB = roundHalfUp((gt / 2) * xB, 3);
         const kk = (yB - yA) / (xB - xA);
         const gg = 2 * kk;
+        const k = mestaZa(kk, 4, (y) => 2 * y, 2);
         return T(
           `${nm} spušča kroglico z različnih višin $s$ in meri čas padanja $t$. Na graf $s$ v odvisnosti od $t^2$ nariše premico in na njej izbere točki $${pt("A", xA, "s^2", yA, "m", 3, 3)}$ in $${pt("B", xB, "s^2", yB, "m", 3, 3)}$. Kolikšen je težni pospešek? Zaokroži na dve decimalki.`,
           num(gg, "m/s²", 2, [M(kk, "Iz $s = \\frac{g}{2} t^2$ je naklon $g/2$; pomnoži ga z 2."), M(2 / kk, "Naklon je $\\Delta s / \\Delta(t^2)$, ne obratno."), M(kk / 2, "Naklon je $g/2$, zato je $g$ dvakratnik naklona.")], { unitAlternatives: ["m/s^2", "m/s2"] }),
@@ -5334,7 +5443,7 @@ export const DODATNE_FIZ_SS = [
           [dat("t_A^2", tx(xA, 3), "s^2"), dat("s_A", tx(yA, 3), "m"), dat("t_B^2", tx(xB, 3), "s^2"), dat("s_B", tx(yB, 3), "m")],
           ["g"],
           ["s = \\dfrac{g}{2}\\, t^2", "\\text{naklon} = \\dfrac{\\Delta s}{\\Delta(t^2)} = \\dfrac{g}{2}"],
-          [`$\\text{naklon} = \\dfrac{${tx(yB, 3)} - ${tx(yA, 3)}}{${tx(xB, 3)} - ${tx(xA, 3)}}\\ \\mathrm{m/s^2} \\approx ${qty(tx(kk, 4), "m/s^2")}$`, `$g = 2 \\cdot ${tx(kk, 4)}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
+          [`$\\text{naklon} = \\dfrac{${tx(yB, 3)} - ${tx(yA, 3)}}{${tx(xB, 3)} - ${tx(xA, 3)}}\\ \\mathrm{m/s^2} \\approx ${qty(tx(kk, k), "m/s^2")}$`, `$g = 2 \\cdot ${tx(kk, k)}\\ \\mathrm{m/s^2} ${res(gg, 2, "m/s^2")}$`],
         );
       }
       if (r.next() < 0.5) {
@@ -5609,7 +5718,7 @@ export const DODATNE_FIZ_SS = [
               [`N = ${tx(xn, 2)} \\cdot 10^{${e}}`, dat("M", G.M, "kg/kmol"), cNA],
               ["m"],
               ["n = \\frac{N}{N_A}", "m = n M"],
-              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} \\approx ${qty(sci(nk, 2), "kmol")}$`, `$m = n M \\approx ${qty(mg >= 10 ? tx(mg / 1000, sigd(mg / 1000)) : sci(mg / 1000, 2), "kg")}$`, `$m ${res(mg, d, "g")}$`],
+              [`$n = \\frac{N}{N_A} = \\frac{${tx(xn, 2)} \\cdot 10^{${e}}}{6{,}02 \\cdot 10^{26}}\\ \\mathrm{kmol} ${resPot(nk, 2, (y) => y * G.M * 1000, d, "kmol")}$`, `$m = n M \\approx ${qty(mg >= 10 ? tx(mg / 1000, mestaZa(mg / 1000, sigd(mg / 1000), (y) => y * 1000, d)) : sci(mg / 1000, mestaPot(mg / 1000, 2, (y) => y * 1000, d)), "kg")}$`, `$m ${res(mg, d, "g")}$`],
             );
           }
           const s = r.pick(SNOVI);
@@ -5706,7 +5815,7 @@ export const DODATNE_FIZ_SS = [
               [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), Tm.g, cR],
               ["W_n"],
               [`W_n = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R T`, ...Tm.form],
-              [...Tm.korak, `$n = \\frac{m}{M} = \\frac{${tx(m)}}{${G.M}}\\ \\mathrm{kmol} ${res(nk, sigd(nk), "kmol")}$`, `$W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${Tm.T}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, `$W_n ${res(Wk, d, "kJ")}$`],
+              [...Tm.korak, `$n = \\frac{m}{M} = \\frac{${tx(m)}}{${G.M}}\\ \\mathrm{kmol} ${res(nk, sigd(nk), "kmol")}$`, `$W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${Tm.T}\\ \\mathrm{J} ${resPot(W, 3, (y) => y / 1000, d, "J")}$`, `$W_n ${res(Wk, d, "kJ")}$`],
             );
           }
           if (kind === "dwn") {
@@ -5734,7 +5843,7 @@ export const DODATNE_FIZ_SS = [
               [dat("m", tx(m), "kg"), dat("M", G.M, "kg/kmol"), `t_1 = ${t1}\\ ^\\circ\\mathrm{C}`, `t_2 = ${t2}\\ ^\\circ\\mathrm{C}`, cR],
               ["\\Delta W_n"],
               [`\\Delta W_n = m c_v \\Delta T = \\frac{${f}}{2}\\,\\frac{m}{M}\\,R\\,\\Delta T`],
-              [`$\\Delta T = t_2 - t_1 = ${dT}\\ \\mathrm{K}$`, `$\\Delta W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${par(dT)}\\ \\mathrm{J} \\approx ${qty(sci(W, 3), "J")}$`, ...(kJ ? [`$\\Delta W_n ${res(v, d, "kJ")}$`] : [`$\\Delta W_n ${res(v, d, "J")}$`]), stP ? "Pri stalnem tlaku plin še izmenja delo, a to ne spremeni zveze $\\Delta W_n = m c_v \\Delta T$." : "V zaprti jeklenki plin ne izmenja dela, vsa toplota gre v notranjo energijo."],
+              [`$\\Delta T = t_2 - t_1 = ${dT}\\ \\mathrm{K}$`, `$\\Delta W_n = \\frac{${f}}{2} \\cdot \\frac{${tx(m)}}{${G.M}} \\cdot 8{,}31 \\cdot 10^3 \\cdot ${par(dT)}\\ \\mathrm{J} ${resPot(W, 3, (y) => y / k, d, "J")}$`, ...(kJ ? [`$\\Delta W_n ${res(v, d, "kJ")}$`] : [`$\\Delta W_n ${res(v, d, "J")}$`]), stP ? "Pri stalnem tlaku plin še izmenja delo, a to ne spremeni zveze $\\Delta W_n = m c_v \\Delta T$." : "V zaprti jeklenki plin ne izmenja dela, vsa toplota gre v notranjo energijo."],
             );
           }
           // pojmi: pomen temperature, enaka povprečna energija, razmerja
@@ -6452,13 +6561,14 @@ export const DODATNE_FIZ_SS = [
         const given = [dat("e_1", nab(q1), "nAs"), dat("e_2", nab(q2), "nAs"), dat("\\overline{AB}", tx(AB), "cm"), dat("h", tx(h), "cm"), cK];
         const uvod = `Naboj $e_1 = ${nAs(q1)}$ je v točki A, naboj $e_2 = ${nAs(q2)}$ v točki B, $${qty(tx(AB), "cm")}$ desno od A. Točka P leži $${qty(tx(h), "cm")}$ nad sredino daljice AB.`;
         const f2 = (x) => tx(x, 2);
+        const e = dodatnaMesta((i) => [[Ex, Ey], [E1x + E2x, E1y + E2y]].map((_, j) => { const z = (x) => roundHalfUp(x, dec(x) + i); return j ? Math.hypot(z(E1x) + z(E2x), z(E1y) + z(E2y)) : Math.hypot(z(Ex), z(Ey)); }), E, dE); // da držita še seštevanje in zadnji koren
         const koraki = [
           `Izhodišče v sredini AB, os $x$ v desno, $y$ navzgor: A $(${tx(-a)}; 0)$, B $(${tx(a)}; 0)$, P $(0; ${tx(h)})$, v centimetrih.`,
           `$r = \\sqrt{${tx(a)}^2 + ${tx(h)}^2}\\ \\mathrm{cm} = ${qty(tx(rr), "cm")}$`,
           `$E_1 = 9{,}0 \\cdot 10^9 \\cdot \\frac{${tx(Math.abs(q1))} \\cdot 10^{-9}}{${tx(rr / 100)}^2}\\ \\mathrm{N/As} ${res(E1, dec(E1), "kN/As")}$, $E_2 ${res(E2, dec(E2), "kN/As")}$`,
-          `Deleža smeri sta $${tx(a)}/${tx(rr)} = ${f2(cx)}$ vodoravno in $${tx(h)}/${tx(rr)} = ${f2(cy)}$ navpično. $E_1$ kaže ${q1 > 0 ? "stran od A" : "proti A"}: $E_{1x} ${res(E1x, dec(E1x), "kN/As")}$, $E_{1y} ${res(E1y, dec(E1y), "kN/As")}$.`,
-          `$E_2$ kaže ${q2 > 0 ? "stran od B" : "proti B"}: $E_{2x} ${res(E2x, dec(E2x), "kN/As")}$, $E_{2y} ${res(E2y, dec(E2y), "kN/As")}$.`,
-          `$E_x = E_{1x} + E_{2x} ${Math.abs(Ex) < 1e-9 ? "= 0" : res(Ex, dec(Ex), "kN/As")}$, $E_y = E_{1y} + E_{2y} ${Math.abs(Ey) < 1e-9 ? "= 0" : res(Ey, dec(Ey), "kN/As")}$`,
+          `Deleža smeri sta $${tx(a)}/${tx(rr)} = ${f2(cx)}$ vodoravno in $${tx(h)}/${tx(rr)} = ${f2(cy)}$ navpično. $E_1$ kaže ${q1 > 0 ? "stran od A" : "proti A"}: $E_{1x} ${res(E1x, dec(E1x) + e, "kN/As")}$, $E_{1y} ${res(E1y, dec(E1y) + e, "kN/As")}$.`,
+          `$E_2$ kaže ${q2 > 0 ? "stran od B" : "proti B"}: $E_{2x} ${res(E2x, dec(E2x) + e, "kN/As")}$, $E_{2y} ${res(E2y, dec(E2y) + e, "kN/As")}$.`,
+          `$E_x = E_{1x} + E_{2x} ${Math.abs(Ex) < 1e-9 ? "= 0" : res(Ex, dec(Ex) + e, "kN/As")}$, $E_y = E_{1y} + E_{2y} ${Math.abs(Ey) < 1e-9 ? "= 0" : res(Ey, dec(Ey) + e, "kN/As")}$`,
         ];
         const H_AB = "Vzporedno z AB, v smeri od A proti B.";
         const H_BA = "Vzporedno z AB, v smeri od B proti A.";
@@ -6884,7 +6994,7 @@ export const DODATNE_FIZ_SS = [
           M(((2 * m * v * trigN) / tq) * fu, zakajTrig),
           kN ? null : M(F / 1000, "Čas pretvori v sekunde: 1 ms = 0,001 s."), // N s / ms = kN: deljenje z ms da pravilen rezultat v kN
         ];
-        const Fkor = kN ? `\\ \\mathrm{N} ${res(F, 0, "N")} ${res(Fu, dF, "kN")}` : `\\ \\mathrm{N} ${res(F, dF, "N")}`;
+        const Fkor = kN ? `\\ \\mathrm{N} ${res(F, mestaZa(F, 0, (x) => x / 1000, dF), "N")} ${res(Fu, dF, "kN")}` : `\\ \\mathrm{N} ${res(F, dF, "N")}`;
         return T(
           `${uvod} Stik traja $${dt}\\ \\mathrm{ms}$. Kolikšna je povprečna sila med ${B.z} in ${P.z}? ${vpis(uF, dF)}`,
           numX(Fu, uF, dF, napake, alt(Fu, [(2 * m * rsig(vp) * fu) / tq, (rsig(dp) * fu) / tq, (rsig(2 * m * rsig(vp)) * fu) / tq], dF)),

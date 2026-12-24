@@ -68,7 +68,7 @@ Pod najslabšim členom. Vsak naslednji člen vzame del tistega, kar je ostalo, 
 
 Opravljeno delo telesu spremeni energijo. Ko dvigneš vrečko z nakupom na višjo polico, opraviš delo proti teži in vrečka dobi **potencialno energijo**. Ko se telo giblje, ima **kinetično energijo**, ki raste s kvadratom hitrosti. Na rampi za skiro se potencialna energija na vrhu pretvarja v kinetično spodaj, del pa zaradi trenja v toploto.
 
-V simulaciji spodaj (Izkoristek naprave) nastavi breme $500\,\mathrm{kg}$, višino $12\,\mathrm{m}$ in moč motorja $5000\,\mathrm{W}$. Izkoristek najprej postavi na $80\,\%$, nato na $40\,\%$. Opazuj, da dvig pri polovičnem izkoristku traja dvakrat dlje: motor jemlje enako moč, koristno pa je je le pol.
+V simulaciji spodaj (Izkoristek naprave) nastavi breme $500\,\mathrm{kg}$, višino $12\,\mathrm{m}$ in moč motorja $5000\,\mathrm{W}$. Izkoristek najprej postavi na $80\,\%$, nato na $40\,\%$. Opazuj, da dvig pri polovičnem izkoristku traja dvakrat dlje: motor jemlje enako moč, koristne moči pa je le pol.
 
 **Šele zdaj simboli.** Vse, kar smo opisali, zapišemo s formulami. Delo je sila krat pot, potencialna in kinetična energija pa:
 

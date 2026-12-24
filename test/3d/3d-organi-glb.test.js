@@ -43,7 +43,7 @@ test("organi iz GLB: vsak GLB ima vir v public/3d/viri.json, brez NC in ND", () 
     assert.ok(zanj.length >= 2, `${f}: premalo virov (${zanj.map((v) => v.id)})`);
     for (const v of zanj) assert.ok(!/\b(NC|ND)\b|non-?commercial|no-?deriv/i.test(v.licenca), `${f}: vir ${v.id} ima licenco ${v.licenca}`);
   }
-  for (const [vzorec, id] of [["organi-3d/mozgani.glb", "openneuro-ds000001"], ["organi-3d/oko.glb", "hubmap-hra-oko"], ["organi-3d/srce.glb", "rodero-2021-povprecno-srce"], ["organi-3d/ledvica.glb", "hubmap-hra-ledvica"], ["organi-3d/jetra.glb", "evklid-telo"]]) {
+  for (const [vzorec, id] of [["organi-3d/mozgani.glb", "openneuro-ds002179"], ["organi-3d/mozgani.glb", "openneuro-ds000001"], ["organi-3d/oko.glb", "oko-mere-literatura"], ["organi-3d/srce.glb", "rodero-2021-povprecno-srce"], ["organi-3d/ledvica.glb", "hubmap-hra-ledvica"], ["organi-3d/jetra.glb", "evklid-telo"]]) {
     assert.ok(viri.some((v) => v.id === id && v.datoteke.some((d) => ujema(d, vzorec))), `${vzorec}: manjka vir ${id}`);
   }
   // deli »(HRA)« (HuBMAP Human Reference Atlas, CC BY 4.0) zahtevajo vir hubmap-hra-<organ> za to datoteko

@@ -13,7 +13,7 @@ stanje: osnutek
   - natrij 2, 8, 1 je v 3. periodi
 - Skupina
   - skupini 1 in 2: valenčni = številka skupine
-  - skupine 13 do 18: številka skupine minus 10
+  - skupine 13 do 18: številka skupine minus 10 (razen helija)
   - napaka: 10 prišteti tudi pri skupinah 1 in 2
 - Podobne lastnosti
   - isti stolpec, enako valenčnih elektronov

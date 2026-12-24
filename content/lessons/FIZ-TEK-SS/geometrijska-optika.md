@@ -82,7 +82,7 @@ napis: -1; -1,5 | 3 | levo
 2. Žarek skozi središče leče gre naravnost.
 3. Žarek skozi gorišče $F$ gre za lečo vzporedno z osjo.
 
-Kjer se žarki sekajo, je vrh slike. Če se žarki za lečo res sekajo, sliko ujameš na zaslon; taka slika je **realna**. Če se žarki za lečo razhajajo, se sekajo le njihova podaljška nazaj; slika je **navidezna** in jo vidiš le skozi lečo. Razdalja $a$ od predmeta do leče odloči, kakšna je slika:
+Kjer se žarki sekajo, je vrh slike. Če se žarki za lečo res sekajo, sliko ujameš na zaslon; taka slika je **realna**. Če se žarki za lečo razhajajo, se sekajo le njihova podaljška nazaj; slika je **navidezna** in jo vidiš le skozi lečo. Razdalja $a$ od predmeta do leče odloči, kakšna je slika (pri $a = f$ gredo žarki po leči vzporedno in slike ni):
 
 | Predmet | Slika | Uporaba |
 |---|---|---|
@@ -105,7 +105,7 @@ Na risbi leče prekrij spodnjo polovico leče s papirjem. Napovej: kaj ostane od
 Ostane cela slika, le temnejša. Vsaka točka predmeta pošilja žarke skozi vso lečo. Žarek 3 res zadene spodnjo polovico, a žarek 1 gre skozi zgornjo in še vedno pride do vrha slike. Zgubi se le del svetlobe.
 :::
 
-**4. Zrcala.** Vbočeno zrcalo zbira svetlobo kot zbiralna leča, le da se žarki odbijejo nazaj. Gorišče je na polovici krivinskega polmera, $f = \frac{r}{2}$, enačba $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$ pa ostane enaka. Izbočeno zrcalo ima $f < 0$ in vedno da pomanjšano navidezno sliko, zato so taka zrcala v trgovinah in na ovinkih.
+**4. Zrcala.** Vbočeno zrcalo zbira svetlobo kot zbiralna leča, le da se žarki odbijejo nazaj. Gorišče je za žarke blizu osi na polovici krivinskega polmera, $f = \frac{r}{2}$, enačba $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$ pa ostane enaka. Izbočeno zrcalo ima $f < 0$ in vedno da pomanjšano navidezno sliko, zato so taka zrcala v trgovinah in na ovinkih.
 
 **5. Optične naprave.** Vsaka je ena od vrstic zgornje tabele ali kombinacija dveh.
 
@@ -134,9 +134,9 @@ $\sin\alpha_m = \frac{n_2}{n_1}$
 **Rešitev:**
 
 1. Svetloba gre v snov z manjšim lomnim količnikom, zato je popolni odboj mogoč.
-2. $\sin\alpha_m = \frac{1{,}40}{1{,}49} = 0{,}940$, torej $\alpha_m = 70{,}0^\circ$.
+2. $\sin\alpha_m = \frac{1{,}40}{1{,}49} \approx 0{,}940$, torej $\alpha_m \approx 70{,}0^\circ$.
 3. Ker je $75^\circ > 70{,}0^\circ$, se svetloba popolnoma odbije.
-4. Odgovor: mejni kot je $70{,}0^\circ$; žarek pod $75^\circ$ ostane v jedru. Če kabel preveč upogneš, zadene mejo pod manjšim kotom in del svetlobe uide.
+4. Odgovor: mejni kot je približno $70{,}0^\circ$; žarek pod $75^\circ$ ostane v jedru. Če kabel preveč upogneš, zadene mejo pod manjšim kotom in del svetlobe uide.
 
 ### Primer 2: fotograf na koncertu
 
@@ -152,9 +152,9 @@ $\frac{1}{b} = \frac{1}{f} - \frac{1}{a}$, $S = P\,\frac{b}{a}$
 **Rešitev:**
 
 1. Iz enačbe leče: $\frac{1}{b} = \frac{1}{0{,}200\,\mathrm{m}} - \frac{1}{20\,\mathrm{m}} = 4{,}95\,\mathrm{m^{-1}}$.
-2. $b = 0{,}2020\,\mathrm{m} = 202{,}0\,\mathrm{mm}$. Predmet je daleč, zato je slika tik za goriščem.
-3. $S = 1{,}8\,\mathrm{m} \cdot \frac{0{,}2020\,\mathrm{m}}{20\,\mathrm{m}} = 0{,}0182\,\mathrm{m} = 18{,}2\,\mathrm{mm}$.
-4. Odgovor: slika nastane $202\,\mathrm{mm}$ za objektivom, visoka je $18{,}2\,\mathrm{mm}$ in zato cela pride na tipalo.
+2. $b \approx 0{,}2020\,\mathrm{m} = 202{,}0\,\mathrm{mm}$. Predmet je daleč, zato je slika tik za goriščem.
+3. $S = 1{,}8\,\mathrm{m} \cdot \frac{0{,}2020\,\mathrm{m}}{20\,\mathrm{m}} \approx 0{,}0182\,\mathrm{m} = 18{,}2\,\mathrm{mm}$.
+4. Odgovor: slika nastane $202\,\mathrm{mm}$ za objektivom, visoka je približno $18{,}2\,\mathrm{mm}$ in zato cela pride na tipalo.
 
 ### Primer 3 (težji): projektor za besedilo pesmi
 
@@ -172,7 +172,7 @@ $M = \frac{S}{P} = \frac{b}{a}$, nato $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$
 1. Povečava: $M = \frac{2{,}0}{0{,}040} = 50$.
 2. Predmetna razdalja: $a = \frac{b}{M} = \frac{6{,}0\,\mathrm{m}}{50} = 0{,}12\,\mathrm{m}$. Zaslon projektorja je blizu objektiva, ker mora biti slika zelo povečana.
 3. $\frac{1}{f} = \frac{1}{0{,}12\,\mathrm{m}} + \frac{1}{6{,}0\,\mathrm{m}} = 8{,}5\,\mathrm{m^{-1}}$.
-4. $f = \frac{1}{8{,}5}\,\mathrm{m} = 0{,}118\,\mathrm{m}$.
+4. $f = \frac{1}{8{,}5}\,\mathrm{m} \approx 0{,}118\,\mathrm{m}$.
 5. Druga lega: enačba leče ostane izpolnjena, če razdalji $a$ in $b$ zamenjaš, ker je pot svetlobe obrnljiva. Zaslon in platno sta $0{,}12\,\mathrm{m} + 6{,}0\,\mathrm{m} = 6{,}12\,\mathrm{m}$ narazen. Slika je zato ostra tudi, ko je objektiv $6{,}0\,\mathrm{m}$ od zaslona in $0{,}12\,\mathrm{m}$ pred platnom.
 6. V tej legi je povečava obrnjena, $\frac{0{,}12\,\mathrm{m}}{6{,}0\,\mathrm{m}} = \frac{1}{50}$. Slika je široka $\frac{4{,}0\,\mathrm{cm}}{50} = 0{,}080\,\mathrm{cm}$.
 7. Odgovor: objektiv mora imeti goriščno razdaljo približno $11{,}8\,\mathrm{cm}$ (lomnost $8{,}5$ dioptrije). Druga ostra lega je $12\,\mathrm{cm}$ pred platnom, slika je tam široka le $0{,}80\,\mathrm{mm}$.
@@ -191,20 +191,20 @@ $M = \frac{f_\mathrm{ob}}{f_\mathrm{ok}}$, $\varepsilon = M \varepsilon_0$, $L =
 **Rešitev:**
 
 1. Kotna povečava: $M = \frac{60\,\mathrm{cm}}{2{,}0\,\mathrm{cm}} = 30$.
-2. Brez daljnogleda vidiš violino pod kotom $\varepsilon_0 = \frac{0{,}60\,\mathrm{m}}{50\,\mathrm{m}} = 0{,}012$ (v radianih), to je $0{,}69^\circ$.
+2. Brez daljnogleda vidiš violino pod kotom $\varepsilon_0 = \frac{0{,}60\,\mathrm{m}}{50\,\mathrm{m}} = 0{,}012$ (v radianih), to je približno $0{,}69^\circ$.
 3. Izračunaj sam kot $\varepsilon$ in dolžino cevi $L$, nato preveri:
 
 :::premisli
 Koliko sta $\varepsilon$ in $L$?
 ---
-$\varepsilon = 30 \cdot 0{,}012 = 0{,}36$ radiana, kar je približno $20{,}6^\circ$. Cev je dolga $L = 60\,\mathrm{cm} + 2{,}0\,\mathrm{cm} = 62\,\mathrm{cm}$.
+$\varepsilon = 30 \cdot 0{,}012 = 0{,}36$ radiana (približek za majhne kote), kar je približno $20{,}6^\circ$. Cev je dolga $L = 60\,\mathrm{cm} + 2{,}0\,\mathrm{cm} = 62\,\mathrm{cm}$.
 :::
 
 ## Pogoste napake
 
 - **Žarek v gostejši snovi zavije stran od pravokotnice.** Narobe: v snovi z večjim $n$ je svetloba počasnejša in zavije **proti** pravokotnici. Pomagaj si s skico: večji $n$, manjši kot.
 - **Popolni odboj pri prehodu iz zraka v steklo.** Iz lomnega zakona bi dobil $\sin\alpha_m > 1$, kar nima rešitve. Popolni odboj nastane le iz snovi z večjim $n$ v snov z manjšim, in to pri kotih, **večjih** od mejnega.
-- **Slika je vedno v gorišču.** To velja le za zelo oddaljen predmet. Za bližnji predmet je $b > f$, kar vedno izračunaj iz enačbe leče.
+- **Slika je vedno v gorišču.** To velja le za zelo oddaljen predmet. Za bližnji predmet ($a > f$) je $b > f$, kar vedno izračunaj iz enačbe leče.
 - **Prekrita polovica leče odreže pol slike.** Vsak del leče naredi celo sliko. Prekrivanje zmanjša le svetlost.
 - **Recipročne vrednosti seštete napačno.** Iz $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$ ne sledi $f = a + b$ in tudi ne $b = a - f$. Najprej izračunaj $\frac{1}{b}$, nato obrni.
 
@@ -278,12 +278,12 @@ puščica: -3; 0 -> -3; 1,5 | B | nad | zelena debelo
 ~ 49,02 | Recipročni vrednosti si seštel. Velja $\frac{1}{b} = \frac{1}{f} - \frac{1}{a}$.
 ~ 50 | V gorišču je slika le za zelo oddaljen predmet. Pri $2{,}5\,\mathrm{m}$ je malo dlje.
 ~ 2450 | Odštel si razdalji, $b = a - f$. Enačba leče povezuje recipročne vrednosti.
-> $\frac{1}{b} = \frac{1}{50\,\mathrm{mm}} - \frac{1}{2500\,\mathrm{mm}}$, zato $b = 51{,}02\,\mathrm{mm}$.
+> $\frac{1}{b} = \frac{1}{50\,\mathrm{mm}} - \frac{1}{2500\,\mathrm{mm}}$, zato $b \approx 51{,}02\,\mathrm{mm}$.
 
 ? Žarek v steklu ($n = 1{,}50$) zadene mejo z zrakom pod kotom $30^\circ$ glede na pravokotnico. Dijak sklepa takole. Kateri korak je napačen?
 
 **Korak 1:** Popolni odboj je mogoč, ker gre svetloba iz stekla v zrak.
-**Korak 2:** $\sin\alpha_m = \frac{1{,}00}{1{,}50}$, zato je $\alpha_m = 41{,}8^\circ$.
+**Korak 2:** $\sin\alpha_m = \frac{1{,}00}{1{,}50}$, zato je $\alpha_m \approx 41{,}8^\circ$.
 **Korak 3:** Ker je $30^\circ$ manj od mejnega kota, se žarek popolnoma odbije.
 - Korak 1
 ~ Korak 1 drži: popolni odboj nastane le pri prehodu v snov z manjšim lomnim količnikom, kar zrak je.

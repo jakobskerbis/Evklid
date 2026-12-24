@@ -90,7 +90,7 @@ Geigerjev števec zazna le del razpadov, a stalen del. Zato tudi število klikov
 
 $$N = N_0 e^{-\lambda t}$$
 
-$\lambda$ je **razpadna konstanta** z enoto $\mathrm{s^{-1}}$. Pove, kolikšen delež jeder razpade v sekundi; večja ko je, krajši je razpolovni čas:
+$\lambda$ je **razpadna konstanta** z enoto $\mathrm{s^{-1}}$. Ko je majhna, približno pove, kolikšen delež jeder razpade v sekundi; večja ko je, krajši je razpolovni čas:
 
 $$\lambda = \frac{\ln 2}{t_{1/2}}$$
 
@@ -196,8 +196,8 @@ $\lambda = \dfrac{\ln 2}{t_{1/2}}$, $\quad A = \lambda N$, $\quad N = N_0 e^{-\l
 
 **Rešitev:**
 
-1. V sekundah, ker je $1\,\mathrm{Bq} = 1\,\mathrm{s^{-1}}$: $t_{1/2} = 8{,}0 \cdot 86\,400\,\mathrm{s} = 6{,}91\cdot10^{5}\,\mathrm{s}$.
-2. Razpadna konstanta: $\lambda = \dfrac{0{,}693}{6{,}91\cdot10^{5}\,\mathrm{s}} = 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}$.
+1. V sekundah, ker je $1\,\mathrm{Bq} = 1\,\mathrm{s^{-1}}$: $t_{1/2} = 8{,}0 \cdot 86\,400\,\mathrm{s} \approx 6{,}91\cdot10^{5}\,\mathrm{s}$.
+2. Razpadna konstanta: $\lambda = \dfrac{0{,}693}{6{,}91\cdot10^{5}\,\mathrm{s}} \approx 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}$.
 3. $N_0 = \dfrac{A}{\lambda} = \dfrac{4{,}00\cdot10^{8}\,\mathrm{s^{-1}}}{1{,}00\cdot10^{-6}\,\mathrm{s^{-1}}} = 4{,}0\cdot10^{14}$.
 4. Eksponent čez $12$ dni: $\lambda t = 1{,}00\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 1{,}04\cdot10^{6}\,\mathrm{s} = 1{,}04$, zato $e^{-1{,}04} \approx 0{,}35$.
 5. $N = 4{,}0\cdot10^{14} \cdot 0{,}35 = 1{,}4\cdot10^{14}$.
@@ -335,7 +335,7 @@ Podobno izzveni ton klavirske strune: v vsaki sekundi izgubi približno enak del
 = 42 Bq | 1
 ~ 61 | Pozabil si na $\ln 2$: $\lambda = \dfrac{\ln 2}{t_{1/2}}$, ne $\dfrac{1}{t_{1/2}}$.
 ~ 3,6·10^6 | Razpolovni čas si pustil v dneh. Bq je razpad na sekundo, zato dneve pretvori v sekunde.
-> $t_{1/2} = 3{,}8 \cdot 86\,400\,\mathrm{s} = 3{,}28\cdot10^{5}\,\mathrm{s}$, $\lambda = \dfrac{0{,}693}{3{,}28\cdot10^{5}\,\mathrm{s}} = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}}$, $A = \lambda N = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 2{,}0\cdot10^{7} \approx 42\,\mathrm{Bq}$.
+> $t_{1/2} = 3{,}8 \cdot 86\,400\,\mathrm{s} \approx 3{,}28\cdot10^{5}\,\mathrm{s}$, $\lambda = \dfrac{0{,}693}{3{,}28\cdot10^{5}\,\mathrm{s}} \approx 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}}$, $A = \lambda N = 2{,}11\cdot10^{-6}\,\mathrm{s^{-1}} \cdot 2{,}0\cdot10^{7} \approx 42\,\mathrm{Bq}$.
 
 :::simboli
 N | število nerazpadlih jeder | N = N_0 \cdot 2^{-t/t_{1/2}} | – |
@@ -355,5 +355,5 @@ m_\mathrm{He} | masa jedra helija-4 | | u |
 r | polmer jedra | r = r_0 \sqrt[3]{A} | fm | $A$ je tu masno število
 r_0 | konstanta za polmer jedra | | fm | $r_0 \approx 1{,}2\,\mathrm{fm}$
 e | Eulerjevo število | | – | $e \approx 2{,}718$, osnova naravnega logaritma
-\lambda | razpadna konstanta | \lambda = \frac{\ln 2}{t_{1/2}} | s^{-1} | delež jeder, ki razpade v sekundi
+\lambda | razpadna konstanta | \lambda = \frac{\ln 2}{t_{1/2}} | s^{-1} | približen delež jeder, ki razpade v sekundi (ko je $\lambda$ majhna)
 :::

@@ -19,7 +19,7 @@ Lestvico zgradimo po kosih. Za vsakim kosom je kratek preizkus z odgovorom.
 
 $$\mathrm{HCl + H_2O \rightarrow H_3O^+ + Cl^-}$$
 
-Iz vsake molekule $\mathrm{HCl}$ nastane en oksonijev ion. Zato pri enoprotonski močni kislini velja $[\mathrm{H_3O^+}] = c(\text{kisline})$. Oglati oklepaji pomenijo množinsko koncentracijo v $\text{mol/L}$. Pri žveplovi kislini $\mathrm{H_2SO_4}$ to ne velja: popolnoma odda le prvi proton, zato $[\mathrm{H_3O^+}]$ ni $2c$.
+Iz vsake molekule $\mathrm{HCl}$ nastane en oksonijev ion. Zato pri enoprotonski močni kislini velja $[\mathrm{H_3O^+}] = c(\text{kisline})$, če raztopina ni tako razredčena, da bi šteli tudi ioni iz vode. Oglati oklepaji pomenijo množinsko koncentracijo v $\text{mol/L}$. Pri žveplovi kislini $\mathrm{H_2SO_4}$ to ne velja: popolnoma odda le prvi proton, zato $[\mathrm{H_3O^+}]$ ni $2c$.
 
 *Preizkus:* koliko je $[\mathrm{H_3O^+}]$ v raztopini $\mathrm{HNO_3}$ s $c = 0{,}01\,\text{mol/L}$? *Odgovor: $0{,}01\,\text{mol/L} = 10^{-2}\,\text{mol/L}$.*
 
@@ -232,7 +232,7 @@ $c_2 = \dfrac{0{,}10 \cdot 15{,}0}{500}\,\text{mol/L} = 0{,}0030\,\text{mol/L}$ 
 - $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$ in $\mathrm{pOH} = -\log[\mathrm{OH^-}]$; obratno $[\mathrm{H_3O^+}] = 10^{-\mathrm{pH}}$.
 - Pri $25\,^\circ\mathrm{C}$: $[\mathrm{H_3O^+}] \cdot [\mathrm{OH^-}] = 10^{-14}$, torej $\mathrm{pH} + \mathrm{pOH} = 14$.
 - pH pod $7$ kislo, $7$ nevtralno, nad $7$ bazično.
-- Močna enoprotonska kislina: $[\mathrm{H_3O^+}] = c$. Močna baza: $[\mathrm{OH^-}] = c$ oziroma $2c$ pri dveh skupinah $\mathrm{OH}$.
+- Če raztopina ni zelo razredčena, velja za močno enoprotonsko kislino: $[\mathrm{H_3O^+}] = c$, za močno bazo: $[\mathrm{OH^-}] = c$ oziroma $2c$ pri dveh skupinah $\mathrm{OH}$.
 - Pri bazi najprej pOH, nato $\mathrm{pH} = 14 - \mathrm{pOH}$.
 - Ena enota pH pomeni desetkratno razliko v koncentraciji oksonijevih ionov.
 

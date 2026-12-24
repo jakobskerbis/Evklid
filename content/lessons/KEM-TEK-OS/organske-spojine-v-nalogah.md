@@ -150,7 +150,7 @@ $m(\mathrm{C}) = m(\mathrm{CO_2}) \cdot \dfrac{A_r(\mathrm{C})}{M(\mathrm{CO_2})
 **Rešitev:**
 
 1. Ves ogljik iz alkohola konča v $\mathrm{CO_2}$, zato iz mase $\mathrm{CO_2}$ dobimo maso ogljika. $M(\mathrm{CO_2}) = 44{,}01\,\mathrm{g/mol}$.
-2. $m(\mathrm{C}) = 6{,}60\,\mathrm{g} \cdot \dfrac{12{,}01}{44{,}01} = 1{,}80\,\mathrm{g}$
+2. $m(\mathrm{C}) = 6{,}60\,\mathrm{g} \cdot \dfrac{12{,}01}{44{,}01} \approx 1{,}80\,\mathrm{g}$
 3. $w(\mathrm{C}) = \dfrac{1{,}80\,\mathrm{g}}{3{,}00\,\mathrm{g}} = 0{,}600$, torej $60{,}0\,\%$.
 4. Primerjamo z masnimi deleži ogljika v alkoholih te vrste:
 
@@ -161,8 +161,8 @@ $m(\mathrm{C}) = m(\mathrm{CO_2}) \cdot \dfrac{A_r(\mathrm{C})}{M(\mathrm{CO_2})
 | 3 | $\mathrm{C_3H_7OH}$ | $60{,}0\,\%$ |
 | 4 | $\mathrm{C_4H_9OH}$ | $64{,}8\,\%$ |
 
-5. Ujema se $x = 3$: $\mathrm{C_3H_7OH}$ z $M = 60{,}09\,\mathrm{g/mol}$.
-6. Preizkus z enačbo $\mathrm{2\,C_3H_7OH + 9\,O_2 \rightarrow 6\,CO_2 + 8\,H_2O}$: $n = \dfrac{3{,}00}{60{,}09} = 0{,}04993\,\mathrm{mol}$ alkohola da $3 \cdot 0{,}04993 = 0{,}1498\,\mathrm{mol}$ $\mathrm{CO_2}$, to je $0{,}1498 \cdot 44{,}01 = 6{,}59\,\mathrm{g}$. Razlika do $6{,}60\,\mathrm{g}$ je le zaokroževanje.
+5. Ujema se $x = 3$: $\mathrm{C_3H_7OH}$ z $M \approx 60{,}09\,\mathrm{g/mol}$.
+6. Preizkus z enačbo $\mathrm{2\,C_3H_7OH + 9\,O_2 \rightarrow 6\,CO_2 + 8\,H_2O}$: $n = \dfrac{3{,}00}{60{,}09} \approx 0{,}04993\,\mathrm{mol}$ alkohola da $3 \cdot 0{,}04993 \approx 0{,}1498\,\mathrm{mol}$ $\mathrm{CO_2}$, to je $0{,}1498 \cdot 44{,}01 \approx 6{,}59\,\mathrm{g}$. Razlika do $6{,}60\,\mathrm{g}$ je le zaokroževanje.
 7. Skupina OH je lahko na koncu ali na sredini verige treh ogljikov. Metoksietan ima isto formulo, a je eter, zato odpade.
 8. Odgovor: v čistilu je propanol $\mathrm{C_3H_7OH}$, in sicer propan-1-ol $\mathrm{CH_3CH_2CH_2OH}$ ali propan-2-ol $\mathrm{CH_3CH(OH)CH_3}$. Sežig ju ne loči, ker imata isto sestavo.
 
@@ -180,13 +180,13 @@ $w(\mathrm{C}) = \dfrac{x \cdot A_r(\mathrm{C})}{M}$
 **Rešitev:**
 
 1. Preštejemo atome: obe imata 4 C, 8 H in 2 O, torej $\mathrm{C_4H_8O_2}$. Zgradba je različna (ester in kislina), zato sta izomera vrste skupine.
-2. $M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 = 88{,}10\,\mathrm{g/mol}$
+2. $M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 88{,}10\,\mathrm{g/mol}$
 3. Izračunaj $w(\mathrm{C})$ sam, nato preveri:
 
 :::premisli
 Koliko je $w(\mathrm{C})$ v etil etanoatu in koliko v butanojski kislini?
 ---
-$w(\mathrm{C}) = \dfrac{4 \cdot 12{,}01}{88{,}10} = 0{,}545$, torej $54{,}5\,\%$ v obeh. Izomeri imajo isto formulo, zato vedno tudi isto masno sestavo.
+$w(\mathrm{C}) = \dfrac{4 \cdot 12{,}01}{88{,}10} \approx 0{,}545$, torej $54{,}5\,\%$ v obeh. Izomeri imajo isto formulo, zato vedno tudi isto masno sestavo.
 :::
 
 ## Pogoste napake
@@ -279,7 +279,7 @@ H – C – C – C – H
 ~ 0,90 | Vzel si razmerje $1 : 1$. Iz enega mola etanola nastanejo trije moli vode.
 ~ 1,80 | Uporabil si koeficient $2$ (od $\mathrm{CO_2}$). Pri vodi je koeficient $3$.
 ~ 2,30 | Masa se ne prenese iz snovi v snov. Računaj prek množine.
-> $n(\mathrm{C_2H_5OH}) = \dfrac{2{,}30}{46{,}07} = 0{,}0499\,\mathrm{mol}$, vode je trikrat toliko, $0{,}150\,\mathrm{mol}$, kar je $0{,}150 \cdot 18{,}02 = 2{,}70\,\mathrm{g}$.
+> $n(\mathrm{C_2H_5OH}) = \dfrac{2{,}30}{46{,}07} \approx 0{,}0499\,\mathrm{mol}$, vode je trikrat toliko, $0{,}150\,\mathrm{mol}$, kar je $0{,}150 \cdot 18{,}02 \approx 2{,}70\,\mathrm{g}$.
 
 <<RACUN
 kemija: C2H5OH + 3 O2 -> 2 CO2 + 3 H2O
