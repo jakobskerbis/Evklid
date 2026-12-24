@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { IMA_THREE, namestiPlatno } from "./3d-preveri-gradnik.js";
+import { CELO } from "../../public/3d/modeli/celice/palisadna-oblika.js";
 
 // Accuracy of the palisade mesophyll cell (public/3d/modeli/celice/palisadna.js): sizes in µm, organelles between membrane and
 // vacuole, chloroplast positions in strong and weak light, contacts between cells, air spaces, visible parts, dispose.
@@ -145,5 +146,31 @@ test("3D palisadna celica: vsak našteti del se vidi, oznaka leži na njem, izbi
     let odprto = 0; const vsi = new Set(); r.group.traverse((o) => { if (o.geometry) vsi.add(o.geometry); if (o.isInstancedMesh) vsi.add(o); if (o.material) vsi.add(o.material); });
     for (const x of vsi) { odprto++; x.addEventListener("dispose", function f() { x.removeEventListener("dispose", f); odprto--; }); }
     r.dispose(); assert.equal(odprto, 0, `nesproščenih virov: ${odprto}`);
+  }
+});
+
+test("3D palisadna celica: tonoplast ob jedru nima ostre zareze, zadnja stena povrhnjice je gladka", { skip }, async () => {
+  for (const k of OBE) {
+    for (const svetloba of ["mocna", "sibka"]) {
+      const { r, P } = await zgradi(k, { svetloba }), j = P.stanje.find((d) => d.vrsta === "j"), ds = P.glavna.okvir(j.s, j.fi).ds;
+      for (const sm of [-1, 1]) {
+        const s = P.stanje.filter((d) => d !== j && d.ravnina && d.fi === j.fi && (d.s - j.s) * sm > 0).sort((a, b) => (a.s - b.s) * sm)[0];
+        if (((s.s - j.s) * sm) * ds - j.A - s.A > 3.5) continue; // širša vrzel ni zareza
+        const G = P.rezTon.filter((t) => t.fi === j.fi && (t.s - j.s) * (t.s - s.s) < 0).map((t) => t.g);
+        assert.ok(G.length > 1 && Math.min(...G) > 0.4 * (s.d + s.C), `${k}, ${svetloba}: zareza ob jedru do globine ${Math.min(...G).toFixed(2)} µm`);
+      }
+      r.dispose();
+    }
+    const { THREE, r, P } = await zgradi(k), g = P.epVak.geometry, p = g.attributes.position, n = g.attributes.normal;
+    // zadnja celica povrhnjice: zadnjih CELO obročev je zadnja stena, zadnji obroč je njeno središče
+    let obroc = 0; while (Math.hypot(p.getX(p.count - 1 - obroc) - p.getX(p.count - 1), p.getY(p.count - 1 - obroc) - p.getY(p.count - 1)) < 1e-6) obroc++;
+    const od = p.count - obroc * CELO, N = (i) => new THREE.Vector3().fromBufferAttribute(n, i);
+    const sirina = new THREE.Box3();
+    let zMin = Infinity, zMax = -Infinity;
+    for (let i = p.count - obroc; i < p.count; i++) { zMin = Math.min(zMin, p.getZ(i)); zMax = Math.max(zMax, p.getZ(i)); }
+    for (let i = od; i < p.count; i++) { sirina.expandByPoint(new THREE.Vector3().fromBufferAttribute(p, i)); assert.ok(N(i).dot(N(od)) > 0.999, `${k}: guba na zadnji steni povrhnjice`); }
+    assert.ok(obroc > 10 && sirina.max.x - sirina.min.x > 15 * P.UM, "zadnja stena povrhnjice ni najdena");
+    assert.ok(zMax - zMin < 1e-6, `${k}: središče zadnje stene povrhnjice ni ena točka`);
+    r.dispose();
   }
 });

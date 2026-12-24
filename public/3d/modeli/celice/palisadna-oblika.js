@@ -227,7 +227,7 @@ export function prerezanKloroplast(THREE, { A, B, C, seme, hi, barve }) {
 
 // ---------- celica povrhnjice ----------
 const CELA = [0.95, 0.6, 0.3, 0];
-export const CELO = CELA.length;
+export const CELO = CELA.length + 1; // s prvim obročem zaobljenega roba, ki se čela dotika tangentno
 // Prizma med valovitima mejama; z teče od z0 (prerezana ali zaobljena) do z1. xL, xR, zv: meje kot funkcije; d = odmik navznoter
 // (dTop posebej, ker je zunanja stena debelejša). Obroč je zaobljen pravokotnik.
 export function povrhnjicnaCelica(THREE, { xL, xR, y0, y1, z0, z1, zv, prerezana }, d, dVrh, { nk, nz }) {
@@ -238,7 +238,7 @@ export function povrhnjicnaCelica(THREE, { xL, xR, y0, y1, z0, z1, zv, prerezana
     const vmes = (n) => { const [ax, ay] = O[O.length - 1]; return (bx, by) => { for (let k = 1; k < n; k++) O.push([ax + (bx - ax) * k / n, ay + (by - ay) * k / n]); }; };
     kot(x1 - rz, b - rz, rz, 0); vmes(8)(x0 + rz, b); kot(x0 + rz, b - rz, rz, Math.PI / 2); vmes(3)(x0, a + rs); kot(x0 + rs, a + rs, rs, Math.PI); vmes(8)(x1 - rs, a); kot(x1 - rs, a + rs, rs, 1.5 * Math.PI); vmes(3)(x1, b - rz);
     const cx = (x0 + x1) / 2, cy = (a + b) / 2;
-    return O.map(([x, y]) => new THREE.Vector3(cx + (x - cx) * stisni, cy + (y - cy) * stisni, z + zv(x, z)));
+    return O.map(([x, y]) => { const xs = cx + (x - cx) * stisni; return new THREE.Vector3(xs, cy + (y - cy) * stisni, z + zv(xs, z)); }); // val po stisnjenem x: sredina čela je ena točka
   };
   const R = 2.2, vrste = [], NK = 3, zs = prerezana ? z0 : z0 - d, zk = z1 + d; // zaobljena konca: četrt kroga polmera R
   const vogal = (k) => { const a = (k / NK) * Math.PI / 2; return [R * (1 - Math.cos(a)), R * (1 - Math.sin(a))]; };

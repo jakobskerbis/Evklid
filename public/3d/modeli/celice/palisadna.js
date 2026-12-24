@@ -163,6 +163,17 @@ export function zgradi(THREE, ctx = {}) {
     }
     return g;
   }
+  // Ozka vrzel med jedrom in sosednjim organelom v rezu: citoplazma jo zapolni, tonoplast se čeznjo napne (brez ostre zareze).
+  function mostovi(D) {
+    const j = D.find((d) => d.vrsta === "j"), ds = glavna.okvir(SJ, LEVO).ds, out = [];
+    for (const sm of [-1, 1]) {
+      const s = D.filter((d) => d !== j && d.ravnina && d.fi === j.fi && (d.s - j.s) * sm > 0).sort((a, b) => (a.s - b.s) * sm)[0]; if (!s) continue;
+      const a = j.s * ds + sm * j.A, b = s.s * ds - sm * s.A, vrzel = (b - a) * sm, k = 1 - gladko(4, 7, vrzel); if (k <= 0) continue;
+      const vrh = s.d + s.C * 0.8;
+      out.push({ vrsta: "most", s: (a + b) / 2 / ds, fi: j.fi, A: Math.max(0, vrzel) / 2 + 1.3, B: 2.4, C: k * vrh * 0.45, d: TON + (vrh * 0.55 - TON) * k });
+    }
+    return out;
+  }
   const citMat = mat("#54409e", { roughness: 0.6, clearcoat: 0.3 });
   const citoplazma = mreza3(ploskevMreze(THREE, MG, () => MEM + 0.01, true), citMat);
   const MT = glavna.mreza(h(144, 60), h(64, 26), LEVO, DESNO);
@@ -171,14 +182,14 @@ export function zgradi(THREE, ctx = {}) {
   const gVak = ploskevMreze(THREE, MT, () => TON, true), vakuola = mreza3(gVak, vakMat); vakuola.renderOrder = 2; vakuola.userData.sij = 0; // brez uvodnega sija: prekril bi kloroplaste za vakuolo
   // v rezu: citoplazma je 0,3 µm pod robom stene in tonoplasta; na mestu jedra ima odprtino
   const jedroG = (k, sg, ton) => { if (k.fi !== LEVO) return 1; const u = Math.abs(k.s - SJ) / DSJ; return u < 1 ? JED.d + sg * JED.C * Math.sqrt(1 - u * u) : Math.min(ton - 0.1, JED.d - (JED.d - 1) * gladko(1, 1.4, u)); };
-  const tonRez = () => { const I = izbocine(stanje.filter((d) => d.ravnina)); return ZG.map((k) => globinaTon(k.p, k.n, I)); };
+  const tonRez = () => { const I = izbocine([...stanje.filter((d) => d.ravnina), ...mostovi(stanje)]); return ZG.map((k) => globinaTon(k.p, k.n, I)); };
   let GT = tonRez();
   const bCit = C("#6a55bd"), citPl = [[0, 0.45, bCit.clone().multiplyScalar(0.92)], [0.55, 1, bCit]], tonPl = [[0, 0.3, C("#1c93ac")], [0.45, 0.75, C("#8ff0ff")], [0.85, 1, C("#1c93ac")]], DTON = 0.2;
   const gCitA = trak(na(ZG, MEM, REZ_CIT), na(ZG, (k, i) => jedroG(k, -1, GT[i]), REZ_CIT), citPl), gCitB = trak(na(ZG, (k, i) => jedroG(k, 1, GT[i]), REZ_CIT), na(ZG, (k, i) => GT[i], REZ_CIT), citPl), gTon = trak(na(ZG, (k, i) => GT[i]), na(ZG, (k, i) => GT[i] + DTON), tonPl);
   const citRezA = mreza3(gCitA, matRez()), citRezB = mreza3(gCitB, citRezA.material), tonoplast = mreza3(gTon, matRez({ roughness: 0.25, clearcoat: 0.8 }));
   let globine = []; // zadnje globine tonoplasta v ogliščih MT (za preizkus)
   function osveziTonoplast() {
-    const I = izbocine([...stanje, ...stanje.filter((d) => !d.ravnina && Math.abs(Math.sin(d.fi)) < 0.6).map((d) => ({ ...d, fi: -d.fi }))]);
+    const I = izbocine([...stanje, ...mostovi(stanje), ...stanje.filter((d) => !d.ravnina && Math.abs(Math.sin(d.fi)) < 0.6).map((d) => ({ ...d, fi: -d.fi }))]);
     globine = MT.P.map((p, k) => globinaTon(p, MT.N[k], I));
     gVak.userData.osvezi((k) => globine[k]);
     const a = gVak.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i] *= UM; a[i + 1] *= UM; a[i + 2] = (a[i + 2] + ZC) * UM; }
@@ -395,7 +406,7 @@ export function zgradi(THREE, ctx = {}) {
   del("kloroplast", "Kloroplast", "Lečast zelen organel s klorofilom, v katerem poteka fotosinteza. V celici jih je okoli 90, v eni plasti ob steni: tako CO₂ iz zraka med celicami do njih potuje le kratko pot.", B.kloroplast, [kloroplasti, kloSpredaj, ...kloRez.map((r) => r[0])], v3(), { ovoj: false });
   del("grana", "Grana (kupčki tilakoid)", "Zloženi membranski mehurčki s klorofilom, ki lovijo svetlobo; sosednja grana povezujejo tilakoide strome. V enem kloroplastu je okoli 40 do 60 gran, tu so v prerezu vidna le nekatera.", B.tilakoid, kloRez.map((r) => r[1]), v3(), { ovoj: false });
   del("skrob", "Škrobna zrna", "Kloroplast podnevi del nastalega sladkorja shrani kot škrob; ponoči ga celica razgradi in porabi ali pošlje v druge dele rastline.", "#f3ead2", kloRez.map((r) => r[2]), v3(), { ovoj: false });
-  del("mitohondrij", "Mitohondrij", "Pri celičnem dihanju sprošča energijo iz sladkorja, ki ga izdelajo kloroplasti; dela podnevi in ponoči. V prerezu so vidne gube notranje membrane (kriste).", B.mitohondrij, [mitohondriji, mitRez, mitSpredaj], v3(), { ovoj: false });
+  del("mitohondrij", "Mitohondrij", "Pri celičnem dihanju sprošča energijo iz sladkorja, ki ga izdelajo kloroplasti; dela podnevi in ponoči. V prerezu so vidne gube notranje membrane (kriste). Mitohondrijev je v pravi celici več kot v modelu.", B.mitohondrij, [mitohondriji, mitRez, mitSpredaj], v3(), { ovoj: false });
   del("peroksisom", "Peroksisom", "Mehurček z encimi ob kloroplastih in mitohondrijih; skupaj z njimi predela stranske snovi fotosinteze (fotorespiracija) in razgradi vodikov peroksid.", B.peroksisom, [peroksisomi, perSpredaj], v3(), { ovoj: false });
   del("er", "Endoplazemski retikulum", "Mreža membranskih cevk v tanki plasti citoplazme ob membrani; v njej nastajajo beljakovine in maščobe.", B.zer, [er], erK[0].getPoint(0.5), { ovoj: false });
   del("ribosomi", "Ribosomi", "Drobna zrnca, ki po navodilih iz DNK sestavljajo beljakovine, med njimi encime za fotosintezo. Narisani so nekajkrat večji.", B.ribosomi, [ribosomi], ribP[0], { ovoj: false });
@@ -444,7 +455,7 @@ export function zgradi(THREE, ctx = {}) {
   }
   nadzor.push(V.barveUcbenika(deli, { vakuola: "#4aa6d8", "sosednje-celice": "#35a83a", "gobasto-tkivo": "#4fb04a", er: "#4f95e8", povrhnjica: "#cfe0f2", kutikula: "#e8c65a", grana: "#1f7d2c", skrob: "#f2ecd6" }));
 
-  group.userData.preizkus = { UM, ZC, glavna, leva, desna, zadnji, GOB, gobR, MT, KLO, MIT, PER, JED, LJ, STENA, MEM, TON, YV, YD, EY0, EY1, lamT, plT, LPL, zrak, krK, rezi, vCelici, vGobi, get stanje() { return stanje; }, get globine() { return globine; } };
+  group.userData.preizkus = { UM, ZC, glavna, leva, desna, zadnji, GOB, gobR, MT, KLO, MIT, PER, JED, LJ, STENA, MEM, TON, YV, YD, EY0, EY1, lamT, plT, LPL, zrak, krK, rezi, vCelici, vGobi, get stanje() { return stanje; }, get globine() { return globine; }, get rezTon() { return ZG.map((k, i) => ({ s: k.s, fi: k.fi, g: GT[i] })); }, epVak };
 
   return {
     group,

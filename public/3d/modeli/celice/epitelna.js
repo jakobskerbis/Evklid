@@ -1,7 +1,7 @@
 // Epitelna celica z mikrovili (enterocit tankega črevesa) v tkivu: prerezana celica med dvema prerezanima in dvema celima
 // sosedama, pod njimi bazalna lamina in vezivo s kapilaro. Pogodba graditelja: docs/3d.md.
-// Mere (µm; viri): višina 20–30, širina 5–9, prostornina okoli 1450 µm³ (hrček, morfometrija 1981); mikrovili 1–2 × 0,1,
-// 2000–3600 na celico, 40–80 na µm²; v vsakem 20–30 aktinskih niti; terminalna mreža sega 0,5–1 µm globoko; stični kompleks po
+// Mere (µm; viri): višina 20–30, širina 5,5 (pes) do 10 (človek, izračun iz polmera), zato je tu 8;
+// prostornina 1450 µm³ (hrček); mikrovili 1–2 × 0,1, 2000–3600 na celico, 40–80 na µm²; v vsakem 20–30 aktinskih niti; terminalna mreža sega 0,5–1 µm globoko; stični kompleks po
 // vrsti od vrha: tesni stik, pasasti stik (reža 20 nm, 0,2–0,5 µm), dezmosom (reža 24 nm; Farquhar in Palade 1963); mitohondriji
 // okoli 13 % citoplazme; hemidezmosomi v črevesu so tipa II (α6β4 in plektin); kapilara ima okenca na strani epitelija.
 import { videzCelic, BARVE as BC } from "../../celice-videz.js";
@@ -37,6 +37,14 @@ export function zgradi(THREE, ctx = {}) {
   }
   const barvna = (o = {}) => mat(0xffffff, Object.assign({ vertexColors: true }, o));
   const ploskaBarvna = () => { const m = barvna({ roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3, sheen: 0.2, side: THREE.DoubleSide }); m.userData.rez = true; return m; };
+  // Ravni prerez citoplazme brez reliefa: ta računa odvode po zaslonskih točkah in ravno ploskev razbije v kvadratke. Oznaka cv
+  // pove poliraj, naj material pusti pri miru, preklop na učbeniške barve pa ga (drugače kot rez) še vedno prebarva.
+  const ravnaBarvna = () => { const m = barvna({ roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4, sheen: 0.12, side: THREE.DoubleSide }); m.userData.cv = {}; return m; };
+  function nasiti(g) { // globlje barve, kot jih drugim delom da poliraj
+    const k = g.attributes.color, h = {}, c = C(0);
+    for (let i = 0; i < k.count; i++) { c.fromBufferAttribute(k, i).getHSL(h); c.setHSL(h.h, Math.min(1, h.s * 1.25 + 0.03), h.l > 0.42 ? h.l - (h.l - 0.42) * 0.5 : h.l * 0.9); k.setXYZ(i, c.r, c.g, c.b); }
+    return g;
+  }
   function geo(pos, idx, barva = null) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -223,7 +231,7 @@ export function zgradi(THREE, ctx = {}) {
   const kepa = (r, c, z = 0.55) => { const g = new THREE.SphereGeometry(r, hi ? 24 : 9, hi ? 16 : 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), w = p.getZ(i), k = 1 + 0.12 * fbm(x * 5 / r, y * 5 / r, w * 5 / r); p.setXYZ(i, x * k + c.x, y * k + c.y, w * k * z + c.z); } g.computeVertexNormals(); return g; };
   const jcL = V(0.45, 0.9, 0);
   const jedro = dodaj(prerezi, new THREE.Mesh(mreza(hi ? 40 : 18, hi ? 30 : 14, (u, v, p) => { const a = Math.PI * (1 + u), t = Math.PI * v; p.set(Math.sin(t) * Math.cos(a), -Math.cos(t), Math.sin(t) * Math.sin(a)); p.multiplyScalar(oblJ(p, 2) * 0.999).add(J); }, { obrni: true }), mat(BC.jedro, { roughness: 0.4 })));
-  const jPlo = dodaj(prerezi, new THREE.Mesh(jedroPloskev(J, 2, jcL.x, jcL.y), barvna({ roughness: 0.5, clearcoat: 0.45 })));
+  const jPlo = dodaj(prerezi, new THREE.Mesh(nasiti(jedroPloskev(J, 2, jcL.x, jcL.y)), ravnaBarvna()));
   const jOvoj = dodaj(prerezi, new THREE.Mesh(jedroRob(J, 2), ploskaBarvna()));
   const jedrce = dodaj(prerezi, new THREE.Mesh(kepa(0.62, V(J.x + jcL.x, J.y + jcL.y, 0.03)), mat(BC.jedrce, { roughness: 0.5 })));
   const vJedru = (p, m) => ((p.x - J.x) / (JA * 1.045 + m)) ** 2 + ((p.y - J.y) / (JB * 1.045 + m)) ** 2 + ((p.z - J.z) / (JA * 1.045 + m)) ** 2 < 1;
@@ -480,9 +488,15 @@ export function zgradi(THREE, ctx = {}) {
       ob.holes.push(luk(T)); sosM.push({ p: V(c.x + x, yy, 0), q });
     }
     sosG.push(pobarvaj(new THREE.ShapeGeometry(ob), "#6c58bd").toNonIndexed(), pobarvaj(kepa(0.55, V(j.x - 0.5, j.y + 0.7, 0.03)), BC.jedrce), jedroPloskev(j, f, -0.5, 0.7));
+    // zrnca citoplazme (ribosomi) na prerezu, mimo jedra, mitohondrijev in Golgijevega aparata
+    for (let i = 0, n = 0; n < (hi ? 420 : 50) && i < 3000; i++) {
+      const x = (rnd() - 0.5) * (S - 1.1), yy = 0.5 + rnd() * (H - 2), p = V(c.x + x, yy, 0.012), dx = p.x - j.x, dy = yy - y;
+      if ((dx / (JA + 0.35)) ** 2 + (dy / (JB + 0.35)) ** 2 < 1 || (Math.abs(x) < 1.5 && yy > 12.1 && yy < 13.9) || m.some(([a, b]) => Math.hypot(x - a, yy - b) < 1.25) || fbm(p.x * 0.6 + f, yy * 0.6, 2) < -0.25 * rnd()) continue;
+      sosG.push(pobarvaj(new THREE.CircleGeometry(0.035 + 0.035 * rnd(), hi ? 6 : 4).translate(p.x, p.y, p.z), i % 3 ? "#4b3796" : "#9c8ae0")); n++;
+    }
     for (let i = 0; i < 4; i++) sosG.push(pobarvaj(new THREE.TubeGeometry(krivulja([-1.2, -0.6, 0, 0.6, 1.2].map((x) => V(c.x + x * (1 - 0.06 * i), 12.4 + 0.24 * i + 0.3 * x * x, 0))), hi ? 16 : 8, 0.07, hi ? 6 : 4).scale(1, 1, 0.6), i % 2 ? BC.golgiSvetel : BC.golgi));
   }
-  const sosRez = dodaj(prerezi, new THREE.Mesh(zdruzi(sosG), barvna({ roughness: 0.55, clearcoat: 0.35, side: THREE.DoubleSide })));
+  const sosRez = dodaj(prerezi, new THREE.Mesh(nasiti(zdruzi(sosG)), ravnaBarvna()));
   const sosRob = dodaj(prerezi, new THREE.Mesh(zdruzi([rob(LEVA), rob(DESNA), jedroRob(V(LEVA.x - 0.1, 7.4, 0), 5), jedroRob(V(DESNA.x - 0.1, 6.6, 0), 9)]), ploskaBarvna()));
   const sosMit = dodaj(prerezi, primerki(mitG.clone(), barvna({ roughness: 0.4 }), sosM, 0.06));
 
@@ -632,7 +646,7 @@ export function zgradi(THREE, ctx = {}) {
       const gr = [...B.slice(n1 - 4, n1 + nk + 1).map((p) => V(p.x, p.y - 0.002, 0)), V(sx * R, -0.002, 0)];
       membr.push(mreza(gr.length - 1, 1, (u, v, p) => p.copy(gr[Math.round(u * (gr.length - 1))]).setZ(-GL * v), { obrni: sx < 0, barva: BC.dvosloj }));
     });
-    const citM = new THREE.Mesh(zdruzi(cito.map((x) => (x.index ? x : x))), barvna({ roughness: 0.6, clearcoat: 0.3, side: THREE.DoubleSide }));
+    const citM = new THREE.Mesh(nasiti(zdruzi(cito)), ravnaBarvna());
     const memM = new THREE.Mesh(zdruzi(membr), ploskaBarvna());
     const MZ = [], T2 = [];
     const rezI = [-1, 1].flatMap((s) => Array.from({ length: N }, (_, i) => s * xM(i)));
