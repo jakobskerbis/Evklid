@@ -12,6 +12,7 @@ import { predmetiNaRavni, knjigaNaRavni } from "./ucbenik-ravni.js";
 import { isStoreApp } from "./pay-ui.js"; // aplikacija iz trgovine: brez ponudbe paketov mimo trgovine
 import { LOCILO, zdruzi } from "./datum.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
+import { prviOdgovor, posljiPrve } from "./offline.js";
 import { vrnitevLekcije, nazajNaNalogo } from "./uci-se.js";
 
 // Povezava na učbenik za tisk/PDF (server/vsebina/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
@@ -901,13 +902,15 @@ async function renderLesson(topicId, name = "", y = 0) {
   });
   // Zavihek Račun se izriše ob kliku nanj (account.js); sam showView bi pokazal prazen pogled.
   $("#tb-upgrade")?.addEventListener("click", () => document.querySelector("#account-tab")?.click());
-  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost).
+  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost);
+  // nepotrjeni prejšnji odgovori gredo znova (AUDIT-330).
+  if (ctx.getStudent()?.id) posljiPrve(ctx.api, ctx.getStudent().id);
   const answered = new Set();
   const sendFirst = (qi, body) => {
     const sid = ctx.getStudent()?.id;
     if (sid && !answered.has(qi)) {
       answered.add(qi);
-      ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, ...body } }).catch(() => {});
+      prviOdgovor(ctx.api, sid, L.id, qi, body);
     }
   };
   // Formule, risbe, »Razloži drugače« in »Preveri se« v delu lekcije: ob odprtju v vsem izrisanem, nato v vsakem
@@ -949,11 +952,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       b.addEventListener("click", () => {
         const o = Number(b.dataset.o);
         const ok = o === c.correct;
-        const sid = ctx.getStudent()?.id;
-        if (sid && !answered.has(qi)) {
-          answered.add(qi);
-          ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, o } }).catch(() => {});
-        }
+        sendFirst(qi, { o });
         b.classList.add(ok ? "ok" : "bad");
         const why = el.querySelector(".tb-why");
         why.hidden = false;

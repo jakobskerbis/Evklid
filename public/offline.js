@@ -136,6 +136,10 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
 
 // Pošlje odgovore iz vrste. Vrne { synced, correct, xp } ali null, če ni česa poslati.
 export async function syncOffline(api, sid) {
+  const [out] = await Promise.all([posljiVaje(api, sid), posljiPrve(api, sid)]);
+  return out;
+}
+async function posljiVaje(api, sid) {
   const queue = read(QUEUE(sid), []);
   if (!queue.length || !navigator.onLine) return null;
   const out = await api(`/api/students/${sid}/offline-sync`, { method: "POST", body: { results: queue } });
@@ -146,16 +150,70 @@ export async function syncOffline(api, sid) {
   return out;
 }
 
+// Prvi odgovori »Preveri se« v učbeniku (AUDIT-330): čakajo na napravi, dokler jih strežnik ne potrdi. Pozneje popravljen
+// odgovor prvega ne zamenja; strežnik šteje vsako vprašanje enkrat na dan odgovora (dan), zato ponovitev po izgubljenem
+// odzivu ne šteje dvakrat. Vrsta: [{ topic, q, dan, ...odgovor }].
+const PRVI = (sid) => `evklid.offline.prvi.${sid}`;
+const PRVI_DNI = 7;
+const PRVI_ZNOVA = [5e3, 30e3, 120e3, 600e3]; // ponovitve ob kratkem izpadu strežnika, ko dogodka »online« ni
+const prviTece = new Map(); // profil → pošiljanje v teku
+const prviZnova = new Map(); // profil → { timer, n }
+const danes = (zamik = 0) => new Date(Date.now() - zamik * DAY).toISOString().slice(0, 10);
+const prvi = (sid) => {
+  const list = read(PRVI(sid), []);
+  return Array.isArray(list) ? list : [];
+};
+const istiPrvi = (a, b) => a.topic === b.topic && a.q === b.q && a.dan === b.dan;
+const prviKlic = (api, sid, x) => api(`/api/students/${sid}/lesson-check`, { method: "POST", body: x, ozadje: true });
+export function prviOdgovor(api, sid, topic, q, odgovor) {
+  const x = { ...odgovor, topic, q, dan: danes() };
+  const list = prvi(sid);
+  // Brez prostora na napravi: pošlji enkrat, kot prej.
+  if (!list.some((y) => istiPrvi(x, y)) && !write(PRVI(sid), [...list, x])) return prviKlic(api, sid, x).catch(() => {});
+  return posljiPrve(api, sid);
+}
+export function posljiPrve(api, sid) {
+  const id = String(sid);
+  if (!prvi(id).length) return Promise.resolve();
+  if (!prviTece.has(id)) {
+    clearTimeout(prviZnova.get(id)?.timer);
+    prviTece.set(id, poskusiPrve(api, id).finally(() => prviTece.delete(id)));
+  }
+  return prviTece.get(id);
+}
+async function poskusiPrve(api, id) {
+  const poslani = [];
+  for (let x; (x = prvi(id).find((y) => !poslani.some((z) => istiPrvi(y, z)))); ) {
+    poslani.push(x);
+    if (x.dan >= danes(PRVI_DNI)) {
+      try {
+        await prviKlic(api, id, x);
+      } catch (e) {
+        if (!e?.status) break; // ni povezave ali strežnika: drugi počakajo
+        // Dokončna zavrnitev (npr. vprašanja ni več) gre iz vrste; prijava, omejitev hitrosti in napaka strežnika počakajo.
+        if (e.status >= 500 || [401, 408, 429].includes(e.status)) continue;
+      }
+    }
+    const ostali = prvi(id).filter((y) => !istiPrvi(x, y));
+    if (ostali.length) write(PRVI(id), ostali);
+    else localStorage.removeItem(PRVI(id));
+  }
+  const n = prvi(id).length ? prviZnova.get(id)?.n || 0 : -1;
+  if (n < 0 || n >= PRVI_ZNOVA.length) return void prviZnova.delete(id); // sicer ob vrnitvi povezave ali odprtju lekcije
+  prviZnova.set(id, { n: n + 1, timer: setTimeout(() => posljiPrve(api, id), PRVI_ZNOVA[n]) });
+}
+
 // Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Napaka
 // odjave ne ustavi; največ 6 s, da ob počasni povezavi ne obvisi. preskoceni(n): koliko odgovorov strežnik ni mogel preveriti.
 export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
-  const ids = [];
+  const vsi = new Set();
   try {
     for (let i = 0; i < localStorage.length; i++) {
-      const m = /^evklid\.offline\.queue\.(\d+)$/.exec(localStorage.key(i));
-      if (m) ids.push(Number(m[1]));
+      const m = /^evklid\.offline\.(?:queue|prvi)\.(\d+)$/.exec(localStorage.key(i));
+      if (m) vsi.add(Number(m[1]));
     }
   } catch {}
+  const ids = [...vsi];
   let n = 0;
   const send = (async () => {
     for (const id of ids) n += (await syncOffline(api, id).catch(() => null))?.skipped || 0;
@@ -361,7 +419,7 @@ export function clearProfile(sid) {
   packWant.delete(id); // AUDIT-229: prenos paketa, ki še teče, ne zapiše paketa izbrisanega profila
   packWipe.set(id, packN);
   packSaved.delete(id);
-  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|sim|lab\\.meritve)\\.${id}\\.`);
+  const own = new RegExp(`^evklid\\.(offline\\.pack|offline\\.queue|offline\\.prvi|offline\\.limit|offline\\.stanje|scan|graph|sci|goalSeen|nastavitve|lab\\.matura)\\.${id}$|^evklid\\.(ours|levelup|sim|lab\\.meritve)\\.${id}\\.`);
   try {
     const keys = [];
     for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
