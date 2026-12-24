@@ -191,7 +191,10 @@ $P(\lambda) = 0$, pri treh enojnih ničlah $\varphi = C_1e^{\lambda_1t} + C_2e^{
 3. Začetni pogoji dajo $C_1 + C_2 + C_3 = 0$, $-C_1 - 2C_2 - 3C_3 = 0$ in $C_1 + 4C_2 + 9C_3 = 2$. Rešitev sistema je $C_1 = 1$, $C_2 = -2$, $C_3 = 1$.
 4. Zato je $\varphi = e^{-t} - 2e^{-2t} + e^{-3t}$, kar je enako $e^{-t}(1-e^{-t})^2$.
 5. Za maksimum vpeljemo $q = e^{-t}$: funkcija $q(1-q)^2$ ima odvod $(1-q)(1-3q)$. V notranjosti je ničla $q = \frac13$, torej $t = \ln 3 \approx 1{,}10\,\mathrm{s}$.
-6. Največji odmik je $\varphi_{\max} = \frac13 \cdot \left(\frac23\right)^2 = \frac{4}{27} \approx 0{,}148$.
+6. Največji odmik je
+
+   $$\varphi_{\max} = \frac13 \cdot \left(\frac23\right)^2 = \frac{4}{27} \approx 0{,}148.$$
+
 7. Odgovor: roka se odmakne največ za $0{,}148\,\mathrm{rad}$ (okoli $8{,}5^\circ$) po $1{,}10\,\mathrm{s}$, nato se vrne brez nihanja.
 
 ### Primer 2: stopnica skozi tri filtre

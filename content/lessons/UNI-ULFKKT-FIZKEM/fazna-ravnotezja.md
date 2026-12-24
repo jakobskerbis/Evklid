@@ -194,8 +194,15 @@ $\ln\dfrac{p_2}{p_1} = \dfrac{\Delta_\mathrm{vap}H}{R}\left(\dfrac{1}{T_1} - \df
 
 **Rešitev:**
 
-1. $\dfrac{1}{373{,}15} - \dfrac{1}{394{,}15} = 1{,}428 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Ker je $T_2 > T_1$, je razlika v tem vrstnem redu pozitivna.
-2. $\ln\dfrac{p_2}{p_1} = \dfrac{40\,700}{8{,}314} \cdot 1{,}428 \cdot 10^{-4} = 0{,}699$.
+1. Razlika obratnih temperatur je
+
+   $$\frac{1}{373{,}15} - \frac{1}{394{,}15} = 1{,}428 \cdot 10^{-4}\,\mathrm{K^{-1}}.$$
+
+   Ker je $T_2 > T_1$, je razlika v tem vrstnem redu pozitivna.
+2. Vstavimo v enačbo:
+
+   $$\ln\frac{p_2}{p_1} = \frac{40\,700}{8{,}314} \cdot 1{,}428 \cdot 10^{-4} = 0{,}699.$$
+
 3. $p_2 = 101{,}3 \cdot e^{0{,}699} = 204\,\mathrm{kPa}$, nadtlak je $204 - 101 = 103\,\mathrm{kPa}$.
 4. Odgovor: potreben je tlak $204\,\mathrm{kPa}$, manometer pokaže približno $1\,\mathrm{bar}$. V tabelah najdemo $205\,\mathrm{kPa}$, približek je torej zelo dober.
 
@@ -212,9 +219,16 @@ $\dfrac{1}{T_2} = \dfrac{1}{T_1} - \dfrac{R}{\Delta_\mathrm{vap}H}\ln\dfrac{p_2}
 
 **Rešitev:**
 
-1. $\ln\dfrac{10{,}0}{101{,}3} = -2{,}316$; negativno, ker tlak nižamo.
-2. $\dfrac{8{,}314}{38\,600} \cdot 2{,}316 = 4{,}988 \cdot 10^{-4}\,\mathrm{K^{-1}}$.
-3. $\dfrac{1}{T_2} = 2{,}8454 \cdot 10^{-3} + 0{,}4988 \cdot 10^{-3} = 3{,}3442 \cdot 10^{-3}\,\mathrm{K^{-1}}$. Nižjemu vrelišču ustreza večja obratna vrednost, zato prištevamo.
+1. $\ln(10{,}0/101{,}3) = -2{,}316$; negativno, ker tlak nižamo.
+2. Popravek je
+
+   $$\frac{8{,}314}{38\,600} \cdot 2{,}316 = 4{,}988 \cdot 10^{-4}\,\mathrm{K^{-1}}.$$
+
+3. Obratna vrednost vrelišča je
+
+   $$\frac{1}{T_2} = 2{,}8454 \cdot 10^{-3} + 0{,}4988 \cdot 10^{-3} = 3{,}3442 \cdot 10^{-3}\,\mathrm{K^{-1}}.$$
+
+   Nižjemu vrelišču ustreza večja obratna vrednost, zato prištevamo.
 4. $T_2 = 299\,\mathrm{K}$, to je $26\,^\circ\mathrm{C}$.
 5. Odgovor: etanol vre pri približno $26\,^\circ\mathrm{C}$, varno pod $40\,^\circ\mathrm{C}$. Izmerjena vrednost je nekaj stopinj višja, ker izparilna entalpija na tako širokem območju ni stalna.
 
@@ -236,11 +250,37 @@ V trojni točki sta parna tlaka enaka; naklon $\ln p$ proti $1/T$ je $-\Delta H/
 
 **Rešitev:**
 
-1. V trojni točki so v ravnotežju vse tri faze, zato enačbi izenačimo: $24{,}55 - 23{,}28 = \dfrac{14\,750 - 13\,870}{T_3}$. Sledi $T_3 = \dfrac{880}{1{,}27} = 692{,}9\,\mathrm{K}$ ($419{,}8\,^\circ\mathrm{C}$).
-2. $\ln p_3 = 24{,}55 - 14\,750/692{,}9 = 3{,}263$, torej $p_3 = 26\,\mathrm{Pa}$.
-3. Iz naklonov: $\Delta_\mathrm{sub}H = 14\,750 \cdot 8{,}314 = 122{,}6\,\mathrm{kJ/mol}$ in $\Delta_\mathrm{vap}H = 13\,870 \cdot 8{,}314 = 115{,}3\,\mathrm{kJ/mol}$.
-4. $\Delta_\mathrm{fus}H = 122{,}6 - 115{,}3 = 7{,}3\,\mathrm{kJ/mol}$, $\Delta_\mathrm{fus}S = \dfrac{7316}{692{,}9} = 10{,}6\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
-5. Vrelišče: $\ln 101\,300 = 11{,}526$, zato $T = \dfrac{13\,870}{23{,}28 - 11{,}526} = 1180\,\mathrm{K}$, to je $907\,^\circ\mathrm{C}$.
+1. V trojni točki so v ravnotežju vse tri faze, zato enačbi izenačimo:
+
+   $$24{,}55 - 23{,}28 = \frac{14\,750 - 13\,870}{T_3}.$$
+
+   Sledi $T_3 = 880/1{,}27 = 692{,}9\,\mathrm{K}$ ($419{,}8\,^\circ\mathrm{C}$).
+2. Vstavimo v enačbo za trdni cink:
+
+   $$\ln p_3 = 24{,}55 - 14\,750/692{,}9 = 3{,}263,$$
+
+   torej $p_3 = 26\,\mathrm{Pa}$.
+3. Iz naklonov:
+
+   $$\Delta_\mathrm{sub}H = 14\,750 \cdot 8{,}314 = 122{,}6\,\mathrm{kJ/mol}$$
+
+   in
+
+   $$\Delta_\mathrm{vap}H = 13\,870 \cdot 8{,}314 = 115{,}3\,\mathrm{kJ/mol}.$$
+
+4. Talilna entalpija je
+
+   $$\Delta_\mathrm{fus}H = 122{,}6 - 115{,}3 = 7{,}3\,\mathrm{kJ/mol},$$
+
+   talilna entropija pa
+
+   $$\Delta_\mathrm{fus}S = \frac{7316}{692{,}9} = 10{,}6\,\mathrm{J\,mol^{-1}\,K^{-1}}.$$
+
+5. Vrelišče: $\ln 101\,300 = 11{,}526$, zato
+
+   $$T = \frac{13\,870}{23{,}28 - 11{,}526} = 1180\,\mathrm{K},$$
+
+   to je $907\,^\circ\mathrm{C}$.
 6. Pri $673{,}15\,\mathrm{K}$, pod tališčem, vzamemo enačbo za trdnino: $\ln p = 24{,}55 - 21{,}91 = 2{,}64$ in $p = 14\,\mathrm{Pa}$. Tlak v peči je manjši, zato je stabilna para.
 7. Odgovor: trojna točka je pri $692{,}9\,\mathrm{K}$ in $26\,\mathrm{Pa}$, vrelišče pri $1180\,\mathrm{K}$. V peči cink sublimira, še preden se stali. Medenina, zlitina bakra in cinka, zato v vakuumu ob površini izgublja cink; pomaga zaščitni plin.
 
@@ -258,13 +298,20 @@ $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{sub}H}{R}\left(\dfrac{1}{T_2} - \d
 **Rešitev:**
 
 1. Uporabimo sublimacijsko entalpijo, ker tekočine v procesu ni.
-2. $\dfrac{1}{233{,}15} - \dfrac{1}{273{,}16} = 6{,}282 \cdot 10^{-4}\,\mathrm{K^{-1}}$.
+2. Razlika obratnih temperatur je
+
+   $$\frac{1}{233{,}15} - \frac{1}{273{,}16} = 6{,}282 \cdot 10^{-4}\,\mathrm{K^{-1}}.$$
+
 3. Izračunaj logaritem in tlak ter pojasni, kaj se zgodi, če črpalka odpove.
 
 :::premisli
 Kolikšen je $p_2$ in kaj sledi ob odpovedi črpalke?
 ---
-$\ln(p_2/p_1) = -6146 \cdot 6{,}282 \cdot 10^{-4} = -3{,}861$, zato $p_2 = 611{,}7 \cdot e^{-3{,}861} = 12{,}9\,\mathrm{Pa}$. Ko tlak pare v komori naraste do te vrednosti, se sublimacija ustavi. Če se vzorec nato še ogreje nad $0\,^\circ\mathrm{C}$ pri tlaku nad $612\,\mathrm{Pa}$, se stali in encim je spet v raztopini.
+Logaritem je
+
+$$\ln(p_2/p_1) = -6146 \cdot 6{,}282 \cdot 10^{-4} = -3{,}861,$$
+
+zato $p_2 = 611{,}7 \cdot e^{-3{,}861} = 12{,}9\,\mathrm{Pa}$. Ko tlak pare v komori naraste do te vrednosti, se sublimacija ustavi. Če se vzorec nato še ogreje nad $0\,^\circ\mathrm{C}$ pri tlaku nad $612\,\mathrm{Pa}$, se stali in encim je spet v raztopini.
 :::
 
 ## Pogoste napake
@@ -310,10 +357,32 @@ Iz sušilnika odteka dušik, pri $20\,^\circ\mathrm{C}$ nasičen s hlapi acetona
 
 **Rešitev:**
 
-1. (a) $\dfrac{1}{293{,}15} - \dfrac{1}{313{,}15} = 2{,}179 \cdot 10^{-4}\,\mathrm{K^{-1}}$ in $\ln\dfrac{56{,}2}{24{,}6} = 0{,}826$, zato $\Delta_\mathrm{vap}H = \dfrac{8{,}314 \cdot 0{,}8262}{2{,}179 \cdot 10^{-4}} = 3{,}15 \cdot 10^{4}\,\mathrm{J/mol}$.
-2. Vrelišče: $\dfrac{1}{T} = \dfrac{1}{293{,}15} - \dfrac{8{,}314}{31\,500}\ln\dfrac{101{,}3}{24{,}6} = 3{,}038 \cdot 10^{-3}\,\mathrm{K^{-1}}$, torej $T = 329\,\mathrm{K}$ ($56\,^\circ\mathrm{C}$).
-3. (b) Pri $253{,}15\,\mathrm{K}$: $\dfrac{1}{253{,}15} - \dfrac{1}{293{,}15} = 5{,}390 \cdot 10^{-4}\,\mathrm{K^{-1}}$, $\ln\dfrac{p}{24{,}6} = -2{,}042$ in $p = 3{,}19\,\mathrm{kPa}$.
-4. Dušik se ne utekočini, zato je primerna osnova. Na $1000\,\mathrm{mol}$ dušika vstopi $n_1 = 1000 \cdot \dfrac{24{,}6}{101{,}3 - 24{,}6} = 321\,\mathrm{mol}$ acetona, izstopi pa $n_2 = 1000 \cdot \dfrac{3{,}19}{101{,}3 - 3{,}19} = 32{,}5\,\mathrm{mol}$.
+1. (a) Iz podatkov dobimo
+
+   $$\frac{1}{293{,}15} - \frac{1}{313{,}15} = 2{,}179 \cdot 10^{-4}\,\mathrm{K^{-1}}$$
+
+   in $\ln(56{,}2/24{,}6) = 0{,}826$, zato
+
+   $$\Delta_\mathrm{vap}H = \frac{8{,}314 \cdot 0{,}8262}{2{,}179 \cdot 10^{-4}} = 3{,}15 \cdot 10^{4}\,\mathrm{J/mol}.$$
+
+2. Vrelišče:
+
+   $$\frac{1}{T} = \frac{1}{293{,}15} - \frac{8{,}314}{31\,500}\ln\frac{101{,}3}{24{,}6} = 3{,}038 \cdot 10^{-3}\,\mathrm{K^{-1}},$$
+
+   torej $T = 329\,\mathrm{K}$ ($56\,^\circ\mathrm{C}$).
+3. (b) Pri $253{,}15\,\mathrm{K}$:
+
+   $$\frac{1}{253{,}15} - \frac{1}{293{,}15} = 5{,}390 \cdot 10^{-4}\,\mathrm{K^{-1}},$$
+
+   $\ln(p/24{,}6) = -2{,}042$ in $p = 3{,}19\,\mathrm{kPa}$.
+4. Dušik se ne utekočini, zato je primerna osnova. Na $1000\,\mathrm{mol}$ dušika vstopi
+
+   $$n_1 = 1000 \cdot \frac{24{,}6}{101{,}3 - 24{,}6} = 321\,\mathrm{mol}$$
+
+   acetona, izstopi pa
+
+   $$n_2 = 1000 \cdot \frac{3{,}19}{101{,}3 - 3{,}19} = 32{,}5\,\mathrm{mol}.$$
+
 5. Utekočini se $288\,\mathrm{mol}$, to je $288/321 = 0{,}90$.
 6. (c) Masa je $288 \cdot 0{,}058\,08 = 16{,}7\,\mathrm{kg}$. Toplota, ki jo sistem prejme, je $-288 \cdot 31{,}5 = -9{,}1 \cdot 10^{3}\,\mathrm{kJ}$.
 7. Odgovor: $\Delta_\mathrm{vap}H = 31{,}5\,\mathrm{kJ/mol}$, vrelišče $56\,^\circ\mathrm{C}$; hladilnik vrne $90\,\%$ acetona, $16{,}7\,\mathrm{kg}$ na uro, in mora samo za utekočinjanje odvesti $9{,}1\,\mathrm{MJ}$ na uro.
@@ -326,10 +395,21 @@ Natančno navedi pogoj ravnotežja med dvema fazama čiste snovi in iz njega izp
 
 1. Pogoj: pri istih $T$ in $p$ je $\mu^\alpha(T, p) = \mu^\beta(T, p)$. Vzdolž meje velja v vsaki točki, zato $\mathrm{d}\mu^\alpha = \mathrm{d}\mu^\beta$.
 2. Za čisto snov je $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$. Vstavimo za obe fazi in dobimo $\Delta_\mathrm{tr}V\,\mathrm{d}p = \Delta_\mathrm{tr}S\,\mathrm{d}T$.
-3. V ravnotežju je $\Delta_\mathrm{tr}G = 0$, torej $\Delta_\mathrm{tr}S = \Delta_\mathrm{tr}H/T$. Sledi $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{tr}H}{T\,\Delta_\mathrm{tr}V}$, brez približkov.
+3. V ravnotežju je $\Delta_\mathrm{tr}G = 0$, torej $\Delta_\mathrm{tr}S = \Delta_\mathrm{tr}H/T$. Sledi
+
+   $$\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{tr}H}{T\,\Delta_\mathrm{tr}V},$$
+
+   brez približkov.
 4. Za prehod v paro zanemarimo prostornino kondenzirane faze: $\Delta_\mathrm{tr}V \approx V_\mathrm{m}(\mathrm{g})$.
-5. Para je idealna, $V_\mathrm{m}(\mathrm{g}) = RT/p$. Dobimo $\dfrac{1}{p}\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{tr}H}{RT^2}$, leva stran je $\mathrm{d}\ln p/\mathrm{d}T$.
-6. Entalpija je stalna, zato integriramo $\int T^{-2}\,\mathrm{d}T = -1/T$: $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{tr}H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$.
+5. Para je idealna, $V_\mathrm{m}(\mathrm{g}) = RT/p$. Dobimo
+
+   $$\frac{1}{p}\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta_\mathrm{tr}H}{RT^2},$$
+
+   leva stran je $\mathrm{d}\ln p/\mathrm{d}T$.
+6. Entalpija je stalna, zato integriramo $\int T^{-2}\,\mathrm{d}T = -1/T$:
+
+   $$\ln\frac{p_2}{p_1} = -\frac{\Delta_\mathrm{tr}H}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).$$
+
 7. Meritve: narišemo $\ln p$ proti $1/T$ in potegnemo premico skozi vseh pet točk. Sublimacijska entalpija je $-R$ krat naklon. Če točke sistematično odstopajo od premice, entalpija ni stalna ali pa je vmes nastala druga kristalna oblika.
 
 ### Naloga 3
@@ -350,9 +430,15 @@ V gorski ambulanti na $2860\,\mathrm{m}$ je zračni tlak približno $72\,\mathrm
 
 1. **Izberi znano točko:** $373{,}15\,\mathrm{K}$ in $101{,}3\,\mathrm{kPa}$.
 2. **Oceni vnaprej:** tlak je nižji, zato mora biti odgovor pod $100\,^\circ\mathrm{C}$. V tabeli vidiš $47{,}4\,\mathrm{kPa}$ pri $80\,^\circ\mathrm{C}$, torej nekje vmes.
-3. **Logaritem razmerja:** $\ln\dfrac{101{,}3}{72} = 0{,}341$.
-4. **Pomnoži z $R/\Delta_\mathrm{vap}H$:** $\dfrac{8{,}314}{40\,700} \cdot 0{,}341 = 6{,}97 \cdot 10^{-5}\,\mathrm{K^{-1}}$.
-5. **Prištej k $1/T_1$:** $2{,}6799 \cdot 10^{-3} + 0{,}0697 \cdot 10^{-3} = 2{,}7496 \cdot 10^{-3}\,\mathrm{K^{-1}}$.
+3. **Logaritem razmerja:** $\ln(101{,}3/72) = 0{,}341$.
+4. **Pomnoži z $R/\Delta_\mathrm{vap}H$:**
+
+   $$\frac{8{,}314}{40\,700} \cdot 0{,}341 = 6{,}97 \cdot 10^{-5}\,\mathrm{K^{-1}}.$$
+
+5. **Prištej k $1/T_1$:**
+
+   $$2{,}6799 \cdot 10^{-3} + 0{,}0697 \cdot 10^{-3} = 2{,}7496 \cdot 10^{-3}\,\mathrm{K^{-1}}.$$
+
 6. **Obrni:** $T = 363{,}7\,\mathrm{K}$, kar je $90{,}5\,^\circ\mathrm{C}$.
 7. **Primerjaj z oceno:** med $80$ in $100\,^\circ\mathrm{C}$. Prekuhavanje je zato manj učinkovito kot v dolini, zanesljivo pomaga le tlačna posoda.
 
@@ -470,6 +556,7 @@ n | množina snovi | | mol
 \Delta_\mathrm{fus} | sprememba pri taljenju (na mol) | | | $\Delta_\mathrm{fus}H$: talilna entalpija
 \Delta | sprememba oziroma razlika | | | $\Delta p$: dodatni zunanji tlak
 H | entalpija | | kJ/mol
+S | entropija | | J\,mol^{-1}\,K^{-1}
 V | prostornina | | m^3/mol
 S_\mathrm{m} | molska entropija | | J\,mol^{-1}\,K^{-1}
 V_\mathrm{m} | molska prostornina | V_\mathrm{m} = \frac{V}{n} | m^3/mol

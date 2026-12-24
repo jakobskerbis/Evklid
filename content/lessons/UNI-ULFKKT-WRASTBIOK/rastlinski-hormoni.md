@@ -162,9 +162,17 @@ $c = \dfrac{\gamma}{M}$
 
 **Rešitev:**
 
-1. BAP: $\dfrac{1{,}0}{225{,}3} \approx 0{,}00444\,\mathrm{mmol/L}$, torej $4{,}44\,\mathrm{\mu mol/L}$.
-2. NAA: $\dfrac{0{,}10}{186{,}2} \approx 0{,}000537\,\mathrm{mmol/L}$, torej $0{,}537\,\mathrm{\mu mol/L}$.
-3. Razmerje: $\dfrac{4{,}44}{0{,}537} \approx 8{,}3$ v korist citokinina. Primerjamo množine, ker se na receptor vežejo molekule, ne miligrami.
+1. BAP:
+
+   $$\frac{1{,}0}{225{,}3} \approx 0{,}00444\,\mathrm{mmol/L},$$
+
+   torej $4{,}44\,\mathrm{\mu mol/L}$.
+2. NAA:
+
+   $$\frac{0{,}10}{186{,}2} \approx 0{,}000537\,\mathrm{mmol/L},$$
+
+   torej $0{,}537\,\mathrm{\mu mol/L}$.
+3. Razmerje: $4{,}44/0{,}537 \approx 8{,}3$ v korist citokinina. Primerjamo množine, ker se na receptor vežejo molekule, ne miligrami.
 4. Odgovor: prevladuje citokinin, zato pričakujemo poganjke. Za ukoreninjenje jih prestavimo na gojišče z več avksina.
 
 ### Primer 2: kako močna je ionska past
@@ -180,9 +188,9 @@ $x = \dfrac{1}{1 + 10^{\mathrm{pH}_z - \mathrm{p}K_a}}$, $\quad R = \dfrac{1 + 1
 
 **Rešitev:**
 
-1. Zunaj: $1 + 10^{0{,}75} \approx 6{,}62$, zato je $x = \dfrac{1}{6{,}62} \approx 0{,}151$.
+1. Zunaj: $1 + 10^{0{,}75} \approx 6{,}62$, zato je $x = 1/6{,}62 \approx 0{,}151$.
 2. Znotraj: $1 + 10^{2{,}25} \approx 178{,}8$.
-3. $R = \dfrac{178{,}8}{6{,}62} \approx 27$.
+3. $R = 178{,}8/6{,}62 \approx 27$.
 4. Po zastrupitvi sta pH enaka, zato sta števec in imenovalec enaka in je $R = 1$.
 5. Odgovor: nevtralne oblike je v steni $15\,\%$, avksin se v citosolu nabere $27$-krat. Brez protonske črpalke past izgine, z njo pa pogon polarnega transporta.
 
@@ -194,7 +202,7 @@ Zdaj reši nalogo iz uvoda. V komori je $800\,\mathrm{m^3}$ zraka in $200\,\math
 **Iščemo:** tok $Q$, koncentracijo po izpadu, skupni čas nad mejo
 
 :::formula
-$V\,\dfrac{dc}{dt} = q - Q\,c$, $\quad c_s = \dfrac{q}{Q}$
+$V\,dc/dt = q - Q\,c$, $\quad c_s = q/Q$
 
 $c(t) = c_s + (c_0 - c_s)\,e^{-Qt/V}$
 :::
@@ -209,10 +217,18 @@ $c(t) = c_s + (c_0 - c_s)\,e^{-Qt/V}$
    $$Q = \frac{1{,}0 \cdot 10^5}{0{,}50} = 2{,}0 \cdot 10^5\,\mathrm{L/h}$$
 
    To je $200\,\mathrm{m^3/h}$.
-3. (b) Pri $Q = 0$ koncentracija raste enakomerno: $\dfrac{3 \cdot 1{,}0 \cdot 10^5}{8{,}0 \cdot 10^5} = 0{,}375\,\mathrm{\mu L/L}$ na uro.
+3. (b) Pri $Q = 0$ koncentracija raste enakomerno:
+
+   $$\frac{3 \cdot 1{,}0 \cdot 10^5}{8{,}0 \cdot 10^5} = 0{,}375\,\mathrm{\mu L/L}$$
+
+   na uro.
 4. Po osmih urah: $0{,}50 + 0{,}375 \cdot 8 = 3{,}5\,\mathrm{\mu L/L}$.
-5. (c) Meja je dosežena po $\dfrac{1{,}0 - 0{,}50}{0{,}375} \approx 1{,}33\,\mathrm{h}$, zato so med izpadom nad njo $6{,}67\,\mathrm{h}$.
-6. Po vrnitvi toka: $1{,}0 = 0{,}50 + 3{,}0\,e^{-t/4}$, ker je $\dfrac{V}{Q} = \dfrac{800}{200} = 4\,\mathrm{h}$. Sledi $t = 4\,\ln 6 \approx 7{,}17\,\mathrm{h}$.
+5. (c) Meja je dosežena po
+
+   $$\frac{1{,}0 - 0{,}50}{0{,}375} \approx 1{,}33\,\mathrm{h},$$
+
+   zato so med izpadom nad njo $6{,}67\,\mathrm{h}$.
+6. Po vrnitvi toka: $1{,}0 = 0{,}50 + 3{,}0\,e^{-t/4}$, ker je $V/Q = 800/200 = 4\,\mathrm{h}$. Sledi $t = 4\,\ln 6 \approx 7{,}17\,\mathrm{h}$.
 7. Skupaj $6{,}67 + 7{,}17 \approx 13{,}8\,\mathrm{h}$.
 8. Odgovor: jabolka so bila nad mejo okoli $14\,\mathrm{h}$, torej dlje od $10\,\mathrm{h}$ in več kot polovico tega časa že po vrnitvi elektrike. Medtem je stekla avtokataliza: etilen je v plodovih povečal nastajanje ACS in ACO, zato jabolka zdaj sama vzdržujejo signal. Zračenje odstrani plin iz komore, ne pa novih encimov iz celic.
 
@@ -281,20 +297,30 @@ V hladilnici ($V = 8{,}0 \cdot 10^5\,\mathrm{L}$) jabolka že zorijo, zato je od
 1. Bilanca, v kateri izpostavimo $c$:
 
    $$V\,\frac{dc}{dt} = q_0 + s\,c - Q\,c = q_0 - (Q - s)\,c$$
-2. Če je $Q > s$, ima enačba rešitev, ki se približuje $c_s = \dfrac{q_0}{Q - s}$. Če je $Q \le s$, je desna stran pri $c \ge 0$ vedno pozitivna in koncentracija raste brez meje. Pogoj je torej $Q > s$.
+2. Če je $Q > s$, ima enačba rešitev, ki se približuje $c_s = q_0/(Q - s)$. Če je $Q \le s$, je desna stran pri $c \ge 0$ vedno pozitivna in koncentracija raste brez meje. Pogoj je torej $Q > s$.
 3. (a) Ustaljena vrednost:
 
    $$c_s = \frac{1{,}0 \cdot 10^5}{3{,}2 \cdot 10^5 - 1{,}2 \cdot 10^5} = 0{,}50\,\mathrm{\mu L/L}$$
-4. (b) Pri $Q = 0$ je rešitev $c(t) = \left(c_s + \dfrac{q_0}{s}\right)e^{st/V} - \dfrac{q_0}{s}$.
-5. $\dfrac{q_0}{s} = \dfrac{1{,}0}{1{,}2} \approx 0{,}833\,\mathrm{\mu L/L}$ in $\dfrac{s\,t}{V} = \dfrac{1{,}2 \cdot 8}{8{,}0} = 1{,}2$.
+4. (b) Pri $Q = 0$ je rešitev
+
+   $$c(t) = \left(c_s + \frac{q_0}{s}\right)e^{st/V} - \frac{q_0}{s}.$$
+
+5. Vmesni vrednosti sta
+
+   $$\frac{q_0}{s} = \frac{1{,}0}{1{,}2} \approx 0{,}833\,\mathrm{\mu L/L}$$
+
+   in
+
+   $$\frac{s\,t}{V} = \frac{1{,}2 \cdot 8}{8{,}0} = 1{,}2.$$
+
 6. Vstavimo:
 
    $$c = 1{,}333 \cdot e^{1{,}2} - 0{,}833 \approx 3{,}59\,\mathrm{\mu L/L}$$
 7. (c) Novi $s$ je $3{,}6 \cdot 10^5\,\mathrm{L/h}$, več od $Q$. Stari tok ne zadošča: koncentracija bi rasla kljub delujočemu ventilatorju.
-8. Potrebni tok je $Q = s + \dfrac{q_0}{c_s}$:
+8. Potrebni tok je $Q = s + q_0/c_s$:
 
    $$Q = 3{,}6 \cdot 10^5 + \frac{3{,}0 \cdot 10^5}{0{,}50} = 9{,}6 \cdot 10^5\,\mathrm{L/h}$$
-9. To je $\dfrac{9{,}6}{3{,}2} = 3$-krat več, moč pa $3^3 = 27$-krat večja.
+9. To je $9{,}6/3{,}2 = 3$-krat več, moč pa $3^3 = 27$-krat večja.
 10. Odgovor: (a) $Q > s$, $0{,}50\,\mathrm{\mu L/L}$; (b) približno $3{,}6\,\mathrm{\mu L/L}$; (c) ne; potrebnih je $960\,\mathrm{m^3/h}$ in $27$-krat večja moč. Ceneje je sadje ohladiti ali receptorje zasesti z zaviralcem 1-MCP.
 
 ### Naloga 2

@@ -71,7 +71,11 @@ $$\int_C \nabla\varphi \cdot d\vec r = \varphi(B) - \varphi(A).$$
 2. $\int_C \vec F \cdot d\vec r$ je odvisen le od začetne in končne točke krivulje $C$ v $D$;
 3. $\oint_C \vec F \cdot d\vec r = 0$ za vsako sklenjeno krivuljo $C$ v $D$.
 
-**Dokaz.** (1 ⇒ 3) Pri sklenjeni krivulji je $A = B$, zato je razlika potencialov nič. (3 ⇒ 2) Dve poti od $A$ do $B$, prva naprej in druga nazaj, tvorita sklenjeno krivuljo; ker je njen integral nič, sta integrala po obeh poteh enaka. (2 ⇒ 1) Izberemo $A$ in definiramo $\varphi(\vec r) = \int_A^{\vec r} \vec F \cdot d\vec r$. Pot do točke $(x + h, y, z)$ naj gre skozi $(x, y, z)$ in nato po daljici v smeri osi $x$. Tedaj je $\frac{\varphi(x + h, y, z) - \varphi(x, y, z)}{h} = \frac1h\int_x^{x+h} P(u, y, z)\,du$, kar gre zaradi zveznosti proti $P(x, y, z)$. Torej je $\varphi_x = P$, enako za $y$ in $z$. $\square$
+**Dokaz.** (1 ⇒ 3) Pri sklenjeni krivulji je $A = B$, zato je razlika potencialov nič. (3 ⇒ 2) Dve poti od $A$ do $B$, prva naprej in druga nazaj, tvorita sklenjeno krivuljo; ker je njen integral nič, sta integrala po obeh poteh enaka. (2 ⇒ 1) Izberemo $A$ in definiramo $\varphi(\vec r) = \int_A^{\vec r} \vec F \cdot d\vec r$. Pot do točke $(x + h, y, z)$ naj gre skozi $(x, y, z)$ in nato po daljici v smeri osi $x$. Tedaj je
+
+$$\frac{\varphi(x + h, y, z) - \varphi(x, y, z)}{h} = \frac1h\int_x^{x+h} P(u, y, z)\,du,$$
+
+kar gre zaradi zveznosti proti $P(x, y, z)$. Torej je $\varphi_x = P$, enako za $y$ in $z$. $\square$
 
 Sila olja ima $Q_x - P_y = 1 - (-1) = 2 \neq 0$, zato ni potencialna. Na spodnjem grafu jo preizkusi še na drugih poteh.
 
@@ -215,16 +219,32 @@ $W = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$; za preizkus $W = \va
    $0 \leq t \leq 1$. Odvod je $\dot{\vec r} = (0{,}2;\; 0{,}4;\; 0{,}5)$.
 2. Vzmet:
 
-   $$-200\left((0{,}1 + 0{,}2t) \cdot 0{,}2 + 0{,}4t \cdot 0{,}4\right) = -200(0{,}02 + 0{,}2t) = -4 - 40t.$$
+   $$-200\left((0{,}1 + 0{,}2t) \cdot 0{,}2 + 0{,}4t \cdot 0{,}4\right),$$
+
+   kar je enako
+
+   $$-200(0{,}02 + 0{,}2t) = -4 - 40t.$$
 
 3. Teža: $mg = 2 \cdot 9{,}81 = 19{,}62\,\mathrm{N}$, skalarni produkt je $-19{,}62 \cdot 0{,}5 = -9{,}81$.
 4. Integriramo po $t$ od $0$ do $1$: vzmet da $-4 - 20 = -24\,\mathrm{J}$, teža $-9{,}81\,\mathrm{J}$.
-5. Preizkus: polje ima potencial $\varphi = -\frac{k}{2}(x^2 + y^2) - mgz$. V $A$ je $-100 \cdot 0{,}01 = -1\,\mathrm{J}$, v $B$ pa $-100 \cdot 0{,}25 - 9{,}81 = -34{,}81\,\mathrm{J}$. Razlika je $-33{,}81\,\mathrm{J}$, kar se ujema.
+5. Preizkus: polje ima potencial
+
+   $$\varphi = -\frac{k}{2}(x^2 + y^2) - mgz.$$
+
+   V $A$ je $-100 \cdot 0{,}01 = -1\,\mathrm{J}$, v $B$ pa
+
+   $$-100 \cdot 0{,}25 - 9{,}81 = -34{,}81\,\mathrm{J}.$$
+
+   Razlika je $-33{,}81\,\mathrm{J}$, kar se ujema.
 6. Odgovor: sili opravita $W = -33{,}8\,\mathrm{J}$. Motorji morajo pri počasnem gibu dodati $33{,}8\,\mathrm{J}$, in to po katerikoli poti od $A$ do $B$.
 
 ### Primer 2: pretok skozi poševno rešetko v kanalu
 
-Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje $\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right)$, kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
+Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje
+
+$$\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right),$$
+
+kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
 
 **Podatki:** širina $4\,\mathrm{m}$, globina $1{,}5\,\mathrm{m}$, $\vec v = (v_x, 0, 0)$ kot zgoraj, rešetka $x = z$
 **Iščemo:** pretok $\Phi$ in povprečno hitrost $\bar v$
@@ -238,7 +258,14 @@ $\Phi = \iint_D \vec v \cdot (\vec r_y \times \vec r_z)\,dy\,dz$, $\bar v = \fra
 1. Rešetka: $\vec r(y, z) = (z, y, z)$. Odvoda sta $\vec r_y = (0, 1, 0)$ in $\vec r_z = (1, 0, 1)$.
 2. Normala: $\vec r_y \times \vec r_z = (1, 0, -1)$. Prva komponenta je pozitivna, torej kaže v smeri toka.
 3. Skalarni produkt je $\vec v \cdot (1, 0, -1) = v_x$. Rešetka je sicer $\sqrt 2$-krat večja od prereza, a jo tok zadeva poševno.
-4. Integral razpade na produkt. Po širini: $\int_{-2}^{2}\left(1 - \frac{y^2}{4}\right)dy = 4 - \frac{4}{3} = \frac{8}{3}$. Po globini: $\int_0^{1{,}5}\sqrt{\frac{z}{1{,}5}}\,dz = \frac23 \cdot 1{,}5 = 1$.
+4. Integral razpade na produkt. Po širini:
+
+   $$\int_{-2}^{2}\left(1 - \frac{y^2}{4}\right)dy = 4 - \frac{4}{3} = \frac{8}{3}.$$
+
+   Po globini:
+
+   $$\int_0^{1{,}5}\sqrt{\frac{z}{1{,}5}}\,dz = \frac23 \cdot 1{,}5 = 1.$$
+
 5. Pretok: $\Phi = 1{,}2 \cdot \frac83 \cdot 1 = 3{,}2\,\mathrm{m^3/s}$.
 6. Prečni prerez ima ploščino $S = 4 \cdot 1{,}5 = 6\,\mathrm{m^2}$, zato je $\bar v = \frac{3{,}2}{6} = 0{,}53\,\mathrm{m/s}$.
 7. Odgovor: skozi rešetko teče $3{,}2\,\mathrm{m^3/s}$, enako kot skozi navpični prerez; povprečna hitrost je $0{,}53\,\mathrm{m/s}$.
@@ -263,8 +290,23 @@ $$\oint_{\partial\Sigma}\vec H \cdot d\vec r = \iint_\Sigma \operatorname{rot}\v
 **Rešitev:**
 
 1. Komponenti sta $P = -2y + \frac{y(x^2 + y^2)}{4}$ in $Q = 2x - \frac{x(x^2 + y^2)}{4}$. Od $z$ nista odvisni in $R = 0$, zato ima rotor samo tretjo komponento.
-2. $Q_x = 2 - \frac{3x^2 + y^2}{4}$ in $P_y = -2 + \frac{x^2 + 3y^2}{4}$. Torej je $J_z = Q_x - P_y = 4 - (x^2 + y^2)$ v $\mathrm{A/mm^2}$.
-3. Za $\Sigma$ vzamemo kos ravnine $z = x$ nad krogom $x^2 + y^2 \leq 1$. Normala navzgor je $(-1, 0, 1)$ in je po pravilu desne roke usklajena s $C$. Zato je $\vec J \cdot (-1, 0, 1) = 4 - (x^2 + y^2)$.
+2. Odvoda sta
+
+   $$Q_x = 2 - \frac{3x^2 + y^2}{4}$$
+
+   in
+
+   $$P_y = -2 + \frac{x^2 + 3y^2}{4}.$$
+
+   Torej je
+
+   $$J_z = Q_x - P_y = 4 - (x^2 + y^2)$$
+
+   v $\mathrm{A/mm^2}$.
+3. Za $\Sigma$ vzamemo kos ravnine $z = x$ nad krogom $x^2 + y^2 \leq 1$. Normala navzgor je $(-1, 0, 1)$ in je po pravilu desne roke usklajena s $C$. Zato je
+
+   $$\vec J \cdot (-1, 0, 1) = 4 - (x^2 + y^2).$$
+
 4. V polarnih koordinatah:
 
    $$\oint_C \vec H \cdot d\vec r = \int_0^{2\pi}\!\int_0^1 (4 - \rho^2)\rho\,d\rho\,d\alpha = 2\pi\left(2 - \frac14\right) = \frac{7\pi}{2} \approx 11{,}0\,\mathrm{A}.$$
@@ -274,7 +316,11 @@ $$\oint_{\partial\Sigma}\vec H \cdot d\vec r = \iint_\Sigma \operatorname{rot}\v
 
    $$I = 2\pi\left(2 \cdot 4 - \frac{16}{4}\right) = 8\pi \approx 25{,}1\,\mathrm{A}.$$
 
-7. Odgovor: $\vec J = (0, 0, 4 - x^2 - y^2)\,\mathrm{A/mm^2}$, zanka objame $11{,}0\,\mathrm{A}$, po vodniku teče $25{,}1\,\mathrm{A}$.
+7. Odgovor:
+
+   $$\vec J = (0, 0, 4 - x^2 - y^2)\,\mathrm{A/mm^2},$$
+
+   zanka objame $11{,}0\,\mathrm{A}$, po vodniku teče $25{,}1\,\mathrm{A}$.
 
 ### Primer 4: zdaj ti – toplota iz vročega valja
 
@@ -297,14 +343,21 @@ $\iint_{\partial V}\vec q \cdot d\vec S = \iiint_V \operatorname{div}\vec q\,dV$
 
    $$\pi \cdot 0{,}10^2 \cdot 0{,}20 = 0{,}002\pi\,\mathrm{m^3},$$
 
-   zato je $\Phi_{\mathrm{vse}} = 50 \cdot 0{,}002\pi = 0{,}1\pi\,\mathrm{kW} \approx 314\,\mathrm{W}$.
+   zato je
+
+   $$\Phi_{\mathrm{vse}} = 50 \cdot 0{,}002\pi = 0{,}1\pi\,\mathrm{kW} \approx 314\,\mathrm{W}.$$
+
 3. Skozi spodnjo ploskev ($z = 0$) ne teče nič, ker je tam $q_z = 0$.
 4. Pretok skozi zgornjo ploskev in skozi plašč določi sam:
 
 :::premisli
 Kolikšen je pretok skozi zgornjo ploskev in koliko ostane za plašč?
 ---
-Zgoraj je gostota toka $10 \cdot 0{,}20 = 2\,\mathrm{kW/m^2}$, ploščina $0{,}01\pi\,\mathrm{m^2}$, pretok $0{,}02\pi\,\mathrm{kW} \approx 63\,\mathrm{W}$. Za plašč ostane $\Phi_{\mathrm{pl}} = 0{,}1\pi - 0{,}02\pi = 0{,}08\pi\,\mathrm{kW} \approx 251\,\mathrm{W}$. Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/m^2}$, njegova ploščina je $0{,}04\pi\,\mathrm{m^2}$, produkt je $0{,}08\pi\,\mathrm{kW}$.
+Zgoraj je gostota toka $10 \cdot 0{,}20 = 2\,\mathrm{kW/m^2}$, ploščina $0{,}01\pi\,\mathrm{m^2}$, pretok $0{,}02\pi\,\mathrm{kW} \approx 63\,\mathrm{W}$. Za plašč ostane
+
+$$\Phi_{\mathrm{pl}} = 0{,}1\pi - 0{,}02\pi = 0{,}08\pi\,\mathrm{kW} \approx 251\,\mathrm{W}.$$
+
+Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/m^2}$, njegova ploščina je $0{,}04\pi\,\mathrm{m^2}$, produkt je $0{,}08\pi\,\mathrm{kW}$.
 :::
 
 ## Pogoste napake
@@ -343,10 +396,20 @@ Betonska kupola v obliki polkrogle s polmerom $2\,\mathrm{m}$ stoji na dnu jezer
 **Rešitev:**
 
 1. (a) Navpična komponenta sile je $F_z = -\iint_{\partial V} p\,n_z\,dS$, torej negativni pretok polja $(0, 0, p)$. Njegova divergenca je $p_z = -\rho g$.
-2. Po Gaussu je $F_z = -\iiint_V (-\rho g)\,dV = \rho g V$. Vodoravni sta nič, ker je $p_x = p_y = 0$ (Arhimedov zakon).
-3. (b) Kupola sama ni zaprta ploskev. Zapremo jo s krogom $z = 0$; dobimo polkroglo s prostornino $V = \frac23\pi \cdot 2^3 = \frac{16\pi}{3} = 16{,}76\,\mathrm{m^3}$.
+2. Po Gaussu je
+
+   $$F_z = -\iiint_V (-\rho g)\,dV = \rho g V.$$
+
+   Vodoravni sta nič, ker je $p_x = p_y = 0$ (Arhimedov zakon).
+3. (b) Kupola sama ni zaprta ploskev. Zapremo jo s krogom $z = 0$; dobimo polkroglo s prostornino
+
+   $$V = \frac23\pi \cdot 2^3 = \frac{16\pi}{3} = 16{,}76\,\mathrm{m^3}.$$
+
 4. Z vodo povsod okoli bi bila sila $\rho g V$ navzgor. V njej je zajet tudi potisk navzgor na spodnji krog (tlak na dnu krat ploščina), $\rho g \cdot 10 \cdot 4\pi = 40\pi\rho g$. Ker pod kupolo vode ni, ga odštejemo.
-5. Zato je $F_z = \rho g\left(\frac{16\pi}{3} - 40\pi\right) = -\frac{104\pi}{3}\rho g$.
+5. Zato je
+
+   $$F_z = \rho g\left(\frac{16\pi}{3} - 40\pi\right) = -\frac{104\pi}{3}\rho g.$$
+
 6. S številkami: $\rho g = 9810\,\mathrm{N/m^3}$ in $\frac{104\pi}{3} = 108{,}9\,\mathrm{m^3}$, zato je $F_z \approx -1{,}07 \cdot 10^6\,\mathrm{N}$.
 7. (c) S kotom $\vartheta$ od navpičnice je $z = 2\cos\vartheta$, $n_z = \cos\vartheta$ in $dS = 4\sin\vartheta\,d\vartheta\,d\alpha$. Torej je
 
@@ -367,7 +430,11 @@ Betonska kupola v obliki polkrogle s polmerom $2\,\mathrm{m}$ stoji na dnu jezer
 
 2. Vzamemo $P = -\frac{y}{2}$ in $Q = \frac{x}{2}$. Potem je $Q_x - P_y = \frac12 + \frac12 = 1$, dvojni integral pa je ploščina $S$.
 3. (b) Stranico od $(x_i, y_i)$ do $(x_{i+1}, y_{i+1})$ parametriziramo linearno: $x = x_i + t\,\Delta x$, $y = y_i + t\,\Delta y$, $0 \leq t \leq 1$.
-4. Na njej je $x\,\Delta y - y\,\Delta x = x_i\,\Delta y - y_i\,\Delta x$, ker se člena s $t$ odštejeta. Ko vstavimo razliki koordinat, ostane $x_i y_{i+1} - x_{i+1} y_i$.
+4. Na njej je
+
+   $$x\,\Delta y - y\,\Delta x = x_i\,\Delta y - y_i\,\Delta x,$$
+
+   ker se člena s $t$ odštejeta. Ko vstavimo razliki koordinat, ostane $x_i y_{i+1} - x_{i+1} y_i$.
 5. Seštejemo po vseh stranicah: $S = \frac12\sum_i (x_i y_{i+1} - x_{i+1} y_i)$, pri čemer zadnjemu oglišču sledi prvo.
 6. (c) Prispevki po vrsti so: $0$; $40 \cdot 30 - 50 \cdot 0 = 1200$; $50 \cdot 45 - 20 \cdot 30 = 1650$; $20 \cdot 25 - (-5) \cdot 45 = 725$; $0$.
 7. Vsota je $1200 + 1650 + 725 = 3575$, ploščina $S = \frac{3575}{2} = 1787{,}5\,\mathrm{m^2}$.
@@ -477,6 +544,9 @@ S | ploščina oziroma površina | | m^2
 u, v | parametra ploskve | |
 g | funkcija, katere graf je ploskev | z = g(x, y) | | v nalogah s silo težni pospešek
 W | delo | W = \int_C \vec F \cdot d\vec r | J
+k | koeficient vzmeti (Primer 1) | | N/m
+m | masa bremena (Primer 1) | | kg
+h | premik v smeri osi $x$ v dokazu | | m
 \Phi | pretok skozi ploskev | \Phi = \iint_\Sigma \vec v \cdot d\vec S | | pri vodi v $\mathrm{m^3/s}$
 I | električni tok | I = \iint_\Sigma \vec J \cdot d\vec S | A
 \rho | razdalja od osi (polarna koordinata) | \rho = \sqrt{x^2 + y^2} | mm | v nalogi s kupolo gostota vode
@@ -488,6 +558,7 @@ F_z | navpična komponenta sile vode | | N
 \vec H | jakost magnetnega polja | | A/mm
 \vec q | gostota toplotnega toka | | kW/m^2
 \vec J | gostota električnega toka | \vec J = \operatorname{rot}\vec H | A/mm^2
+J_z | tretja komponenta gostote toka | J_z = Q_x - P_y | A/mm^2
 e | električni naboj | | As | v Nalogi 3
 :::
 

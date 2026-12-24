@@ -81,9 +81,13 @@ $$\int_{-h}^{h} p(x)\,dx = \frac{h}{3}(y_0 + 4y_1 + y_2)$$
 
 Za ves interval potrebujemo pare pasov, zato mora biti $n$ **sodo število**. Ko pare seštejemo, dobimo sestavljeno Simpsonovo pravilo:
 
-$$S_n = \frac{h}{3}\left(y_0 + 4y_1 + 2y_2 + 4y_3 + \dots + 4y_{n-1} + y_n\right)$$
+$$\begin{aligned} S_n = \frac{h}{3}\bigl( & y_0 + 4y_1 + 2y_2 + 4y_3 \\ & + \dots + 4y_{n-1} + y_n\bigr) \end{aligned}$$
 
-Uteži so po vrsti $1, 4, 2, 4, \dots, 4, 1$: lihi indeksi dobijo $4$, notranji sodi $2$, robova $1$. Pri žici je $S_4 = \frac{1}{3}(0 + 24 + 20 + 48 + 12) = \frac{104}{3}$. To je natančna vrednost, saj je krivulja sama parabola.
+Uteži so po vrsti $1, 4, 2, 4, \dots, 4, 1$: lihi indeksi dobijo $4$, notranji sodi $2$, robova $1$. Pri žici je
+
+$$S_4 = \frac{1}{3}(0 + 24 + 20 + 48 + 12) = \frac{104}{3}.$$
+
+To je natančna vrednost, saj je krivulja sama parabola.
 
 **Izrek (napaka Simpsonovega pravila).** Naj bo $f$ štirikrat zvezno odvedljiva na $[a;\ b]$ in $n$ sod. Potem obstaja $\xi \in [a;\ b]$, da je
 
@@ -176,8 +180,18 @@ $S_4 = \frac{h}{3}(y_0 + 4y_1 + 2y_2 + 4y_3 + y_4)$
 
 1. Korak: $h = \frac{1 - 0}{4} = 0{,}25$.
 2. Vrednosti pri $0$; $0{,}25$; $0{,}5$; $0{,}75$; $1$ so $1$; $0{,}969233$; $0{,}882497$; $0{,}754840$; $0{,}606531$.
-3. Lihi indeksi: $0{,}969233 + 0{,}754840 = 1{,}724073$, z utežjo $4$ je to $6{,}896292$. Sodi notranji z utežjo $2$: $2 \cdot 0{,}882497 = 1{,}764994$.
-4. Z robnima vrednostma $1$ in $0{,}606531$ je utežena vsota $10{,}267817$. Sledi $S_4 = \frac{0{,}25}{3} \cdot 10{,}267817 \approx 0{,}855651$.
+3. Lihi indeksi:
+
+   $$0{,}969233 + 0{,}754840 = 1{,}724073,$$
+
+   z utežjo $4$ je to $6{,}896292$. Sodi notranji z utežjo $2$:
+
+   $$2 \cdot 0{,}882497 = 1{,}764994.$$
+
+4. Z robnima vrednostma $1$ in $0{,}606531$ je utežena vsota $10{,}267817$. Sledi
+
+   $$S_4 = \frac{0{,}25}{3} \cdot 10{,}267817 \approx 0{,}855651.$$
+
 5. Pomnožimo s faktorjem pred integralom $0{,}398942$: $P \approx 0{,}34136$.
 6. Odgovor: verjetnost je približno $34{,}1\,\%$. Točna vrednost je $0{,}341345$, zato se motimo šele na peti decimalki.
 
@@ -218,7 +232,10 @@ $I - T_{2n} \approx \frac{T_{2n} - T_n}{3}$
 **Rešitev:**
 
 1. S korakom $4\,\mathrm{ms}$ uporabimo samo prvi, srednji in zadnji odčitek: $T_2 = 4 \cdot \left(\frac{0 + 8}{2} + 8\right) = 48$.
-2. S korakom $2\,\mathrm{ms}$ uporabimo vse: $T_4 = 2 \cdot (4 + 5 + 8 + 9) = 52$.
+2. S korakom $2\,\mathrm{ms}$ uporabimo vse:
+
+   $$T_4 = 2 \cdot (4 + 5 + 8 + 9) = 52.$$
+
 3. Enota je $\mathrm{kN \cdot ms} = \mathrm{N \cdot s}$, ker se tisoč in tisočina pokrajšata.
 4. Oceno napake in izboljšano vrednost izračunaj sam, nato preveri:
 
@@ -271,8 +288,18 @@ Hitrost sproščanja toplote pri gorenju zaboja opišemo s funkcijo $f(t) = t e^
 **Rešitev:**
 
 1. (a) $h = 0{,}5$. Vrednosti pri $0$; $0{,}5$; $1$; $1{,}5$; $2$ so $0$; $0{,}303265$; $0{,}367879$; $0{,}334695$; $0{,}270671$.
-2. Polovica robne vsote je $0{,}135336$, vsota notranjih vrednosti $1{,}005839$. Torej je $T_4 = 0{,}5 \cdot 1{,}141175 \approx 0{,}57059$.
-3. Lihi vrednosti dasta $4 \cdot 0{,}637960 = 2{,}551840$, sredinska $2 \cdot 0{,}367879 = 0{,}735758$, robova $0{,}270671$. Skupaj je $3{,}558269$ in $S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305$.
+2. Polovica robne vsote je $0{,}135336$, vsota notranjih vrednosti $1{,}005839$. Torej je
+
+   $$T_4 = 0{,}5 \cdot 1{,}141175 \approx 0{,}57059.$$
+
+3. Lihi vrednosti dasta
+
+   $$4 \cdot 0{,}637960 = 2{,}551840,$$
+
+   sredinska $2 \cdot 0{,}367879 = 0{,}735758$, robova $0{,}270671$. Skupaj je $3{,}558269$ in
+
+   $$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305.$$
+
 4. (b) Odvajamo: $f'(t) = (1 - t)e^{-t}$, $f''(t) = (t - 2)e^{-t}$, $f'''(t) = (3 - t)e^{-t}$, $f^{(4)}(t) = (t - 4)e^{-t}$.
 5. Na $[0;\ 2]$ je $|f''(t)| = (2 - t)e^{-t}$ zmnožek dveh nenegativnih padajočih funkcij, zato je največji pri $t = 0$: $M_2 = 2$. Enako je $|f^{(4)}(t)| = (4 - t)e^{-t}$ in $M_4 = 4$.
 6. Oceni: trapezna $\frac{2 \cdot 2}{12} \cdot 0{,}5^2 \approx 0{,}0833$, Simpsonova $\frac{2 \cdot 4}{180} \cdot 0{,}5^4 \approx 0{,}00278$.
