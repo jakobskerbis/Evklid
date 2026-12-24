@@ -335,6 +335,9 @@ test("changing only the concentration keeps the deposit on the strip; a new salt
   assert.ok(dep > 0.1);
   G.postavi(0, { c: 0.1 });
   assert.deepEqual([G.casi[0].dep, G.casi[0].t], [dep, t]);
+  G.obrusi(0);
+  assert.deepEqual([G.casi[0].dep, G.casi[0].obrusen], [0, true], "brušenje odstrani prevleko");
+  G.step(300);
   G.postavi(0, { sol: "ZnSO4" });
   assert.deepEqual([G.casi[0].dep, G.casi[0].t], [0, 0]);
 });

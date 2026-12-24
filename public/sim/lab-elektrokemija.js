@@ -706,8 +706,9 @@ export function labGalvanski(el) {
     B.step(dt);
     thL.set(num(B.lab.T, 1), "°C");
     if (B.breme === "led" && B.last.sveti) once("led", `LED sveti ${Math.abs(B.last.I) < 5e-4 ? "komaj opazno" : "šibko"}: skoznjo teče le ${num(Math.abs(B.last.I) * 1000, 1)} mA, za polno svetlost potrebuje okoli 20 mA. Tok omejuje notranji upor člena.`, "info");
-    if (B.breme === "led" && B.last.zaporno && Math.abs(B.last.E) > 0.2) once("ledobr", "LED ne sveti, ker je obrnjena v zaporno smer: njen + mora biti povezan s pozitivnim polom člena. Zamenjaj kovini med čašama.", "warn");
-    if (B.breme === "led" && !B.last.sveti && !B.last.zaporno && Math.abs(B.last.E) > 0.2) once("ledne", "LED ne sveti: potrebuje vsaj ~1,8 V in nekaj miliamperov, člen pa da premalo.", "info");
+    const sklenjen = B.last.Ri < 1e9; // z vlažnim mostom; brez njega ali s suhim je krog prekinjen
+    if (B.breme === "led" && sklenjen && B.last.zaporno && Math.abs(B.last.E) > 1.6) once("ledobr", "LED ne sveti, ker je obrnjena v zaporno smer: njen + mora biti povezan s pozitivnim polom člena. Zamenjaj kovini med čašama.", "warn");
+    if (B.breme === "led" && sklenjen && !B.last.sveti && Math.abs(B.last.E) > 0.2 && !(B.last.zaporno && Math.abs(B.last.E) > 1.6)) once("ledne", "LED ne sveti: potrebuje vsaj ~1,8 V in nekaj miliamperov, člen pa da premalo.", "info");
     if (B.breme === "motor" && !B.last.vrti) once("motor", "Motorček se ne vrti: notranji upor člena je prevelik, tok je premajhen.", "info");
     if (B.breme !== "brez" && Math.abs(B.last.E) > 0.05 && Math.abs(B.last.U) < 0.5 * Math.abs(B.last.E)) once("padec", "Z obremenitvijo napetost na sponkah močno pade: del napetosti se porabi na notranjem uporu solnega mostu in raztopin.", "info");
     if (B.casi.some((b) => b.kovina === "Mg") && B.most !== "brez") once("mg", "Magnezijev trak se prevleče z mehurčki: magnezij reagira tudi z vodo. Izmerjeni potencial je zato manj negativen od standardnega.", "info");
@@ -720,6 +721,7 @@ export function labGalvanski(el) {
   const barva = (b) => barvaRaztopine(SOLI[b.sol].ion === "Cu" ? { Cu: b.c } : SOLI[b.sol].ion === "Fe" ? { Fe: b.c } : {}, 5); // pot svetlobe skozi čašo 5 cm
   function draw() {
     // Prikazovalnika pod sliko in zaslona merilnikov na sliki kažejo isti odčitek (osvežen na 0,3 s, kot pri pravem multimetru).
+    B.solve(); // takoj po spremembi vezave, ne šele ob naslednjem koraku
     const { v, a } = (odcitek = { v: B.readV(), a: B.readA() });
     vmL.set(v.over ? "OL" : v.text, "V", `območje ${VM_RANGES[B.vmRange].max} V`);
     amL.set(a ? (a.over ? "OL" : a.text) : "", AM_RANGES[B.amRange].unit, a ? BREME[B.breme].name : "ni porabnika");

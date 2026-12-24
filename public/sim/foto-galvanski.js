@@ -87,8 +87,8 @@ export function risiGalvanski(o, meta, st, P, mehurcki) {
   const mostIme = { papir: "papir s KNO₃", suh: "suh papir", ucev: "U-cev s KNO₃" }[st.most];
   if (mostIme) label(o.g, (K.casaL[0] + K.casaD[0]) / 2, st.most === "ucev" ? 190 : 205, mostIme, "lab-ek-miza");
   if (st.am) {
-    vticnica(K.amLcd, -19, "mA");
-    vticnica(K.amLcd, 13, "COM");
+    vticnica(K.amLcd, -11, "mA");
+    vticnica(K.amLcd, 18, "COM");
     if (st.breme === "led") label(o.g, K.led[0] + 27, K.led[1] + 13, "+", "lab-ek-miza").setAttribute("style", `${BELO};font-size:14px`);
     label(o.g, K.amVrh[0] + 52, K.amVrh[1] + 10, "ampermeter", "lbl small", "start");
     label(o.g, K.porabnik[0], K.porabnik[1] - 38, st.bremeIme, "lbl small");

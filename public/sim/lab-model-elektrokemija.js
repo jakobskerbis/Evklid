@@ -519,7 +519,7 @@ export class GalvanBench {
     this.casi[i] = n;
   }
   obrusi(i) {
-    this.casi[i].obrusen = true;
+    Object.assign(this.casi[i], { obrusen: true, dep: 0, t: 0 }); // brusni papir odstrani tudi prevleko
   }
   // Kovina v raztopini tuje soli: bolj reaktivna izpodriva (prevleka), manj reaktivna ne.
   tuja(i) {
