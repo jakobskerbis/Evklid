@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -318,9 +318,9 @@ Meja primerjave: baterije v kloroplastu niso zaloga. ATP in NADPH zadoščata za
 
 ## Drugače: Uporaba v stroki
 
-- **Pridelava v rastlinjakih.** Paradižnik in kumara sta rastlini C3, zato jima v zaprtem rastlinjaku dovajajo dodatni $\mathrm{CO_2}$. Rubisko dela hitreje in se redkeje zmoti. Pri koruzi bi bil učinek majhen.
+- **Pridelava v rastlinjakih.** Paradižnik in kumara sta rastlini C3, zato jima v zaprtem rastlinjaku dovajajo dodatni $\mathrm{CO_2}$. Rubisko dela hitreje in se redkeje zmoti. Pri rastlinah C4 je učinek precej manjši.
 - **Varstvo rastlin.** Herbicid terbutilazin v PS II zasede mesto plastokinona in ustavi tok elektronov, podobno kot diuron v Nalogi 2. Koruza ga prenese, ker ga v listih hitro razgradi, mnogi pleveli pa ga ne.
-- **Biotehnologija.** V tobak so vgradili krajšo pot, ki glikolat predela kar v kloroplastu. V poljskih poskusih (objava leta 2019) so imele take rastline okoli 40 % več biomase. Ali enako velja za pridelek žit, še preverjajo.
+- **Biotehnologija.** V tobak so vgradili krajšo pot, ki glikolat predela kar v kloroplastu. V poljskih poskusih (objava leta 2019) so imele najboljše take rastline za petino do četrtino več biomase. Ali enako velja za pridelek žit, še preverjajo.
 - **Ekologija in varstvo narave.** PEP-karboksilaza težji izotop $\mathrm{^{13}C}$ zavrača manj kot rubisko, zato ga je v rastlinah C4 več kot v C3. Razlika se prenese v tkiva živali: iz dlake ali kosti lahko biolog oceni, ali se je žival hranila s koruzo ali z rastlinami C3.
 
 ## Drugače: Bolj natančno
