@@ -1,6 +1,7 @@
 // Generatorji za teme, ki prej niso imele nalog (os-fiz-kem). Merila: docs/kakovost.md §2.
 // Fizika OŠ 8–9 (merjenje, svetloba, Osončje, sile, toplota, elektrika, magnetizem) in kemija OŠ 8–9.
-import { NAMES, g } from "../rng.js";
+import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { sz } from "./tek-util.js";
@@ -764,7 +765,8 @@ export const DODATNE_OS_FIZ_KEM = [
       if (level === 1) {
         if (r.next() < 0.45) {
           const t = r.int(2, 20);
-          const ctx = r.pick([`${name} opazuje zvezdno nebo $${t}$ ur.`, `Fotograf snema nebo s kamero, ki stoji pri miru $${t}$ ur.`, `Od sončnega vzhoda do večera mine $${t}$ ur.`]);
+          const ur = verbOf(t, "uro", "uri", "ure", "ur");
+          const ctx = r.pick([`${name} opazuje zvezdno nebo $${t}$ ${ur}.`, `Fotograf snema nebo s kamero, ki stoji pri miru $${t}$ ${ur}.`, `Od sončnega vzhoda do večera mine $${t}$ ${ur}.`]);
           return {
             text: `${ctx} Za koliko stopinj se v tem času Zemlja zavrti okoli svoje osi? Zemlja se enkrat zavrti v $24$ urah.`,
             answer: num(15 * t, "°", null, [[15, "To je zasuk v eni uri. Pomnoži s številom ur."], [30 * t, "Celoten zasuk $360^\\circ$ traja 24 ur, ne 12 ur."]]),
@@ -804,14 +806,14 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Med dvema zaporednima menama mine četrtina Luninega meseca. Preštej, koliko četrtin je do iskane mene.",
             data: { given: [dat("T", "29{,}5", "dni"), T(`danes: ${PH[i]}`)], find: ["t"] },
             formula: ["t = k \\cdot \\dfrac{T}{4}"],
-            solution: `Med zaporednima menama: $\\dfrac{29{,}5}{4} = 7{,}375$ dneva\nOd ${PHG[i]} do ${PHG[j]} ${q === 4 ? "(spet ista mena) " : ""}so $k = ${q}$ ${q === 1 ? "četrtina" : q === 2 ? "četrtini" : "četrtine"}.\n$t = ${q} \\cdot 7{,}375 ${res(t, 1, "dni")}$`,
+            solution: `Med zaporednima menama: $\\dfrac{29{,}5}{4} = 7{,}375$ dneva\nOd ${PHG[i]} do ${PHG[j]} ${q === 4 ? "(spet ista mena) " : ""}${verbOf(q, "je", "sta", "so")} $k = ${q}$ ${q === 1 ? "četrtina" : q === 2 ? "četrtini" : "četrtine"}.\n$t = ${q} \\cdot 7{,}375 ${res(t, 1, "dni")}$`,
           };
         }
         if (k === 1) {
           const n = r.int(10, 120);
           const ang = (n * 360) / 365.25;
           return {
-            text: `Zemlja obkroži Sonce v $365{,}25$ dneva. Za kolikšen kot se premakne po svoji tirnici okoli Sonca v $${n}$ dneh? Zaokroži na eno decimalko.`,
+            text: `Zemlja obkroži Sonce v $365{,}25$ dneva. Za kolikšen kot se premakne po svoji tirnici okoli Sonca v $${n}$ ${verbOf(n, "dnevu", "dneh", "dneh", "dneh")}? Zaokroži na eno decimalko.`,
             answer: num(ang, "°", 1, [[n * 15, "To je vrtenje okoli osi ($15^\\circ$ na uro). Vprašanje je o kroženju okoli Sonca."], [n, "Približno $1^\\circ$ na dan je dobra ocena, a izračunaj natančno."]]),
             hint: "V $365{,}25$ dneva opiše Zemlja $360^\\circ$. Izračunaj kot za en dan in ga pomnoži s številom dni.",
             data: { given: [dat("T", "365{,}25", "dni"), dat("t", n, "dni")], find: ["\\varphi"] },
@@ -1466,7 +1468,7 @@ export const DODATNE_OS_FIZ_KEM = [
         hint: "Iz $Q = P \\cdot t$ izrazi čas. Pazi na enote: kJ v J, sekunde v minute.",
         data: { given: [dat("P", P, "W"), dat("Q", Qk, "kJ")], find: ["t"] },
         formula: [fP, "t = \\dfrac{Q}{P}"],
-        solution: `$Q = ${Qk}\\ \\mathrm{kJ} = ${qty(grp(Qk * 1000), "J")}$\n$t = \\dfrac{Q}{P} = \\dfrac{${grp(Qk * 1000)}\\ \\mathrm{J}}{${P}\\ \\mathrm{W}} ${res((Qk * 1000) / P, 1, "s")}$\n$t ${res(tMin, 1, "min")}$`,
+        solution: `$Q = ${Qk}\\ \\mathrm{kJ} = ${qty(grp(Qk * 1000), "J")}$\n$t = \\dfrac{Q}{P} = \\dfrac{${grp(Qk * 1000)}\\ \\mathrm{J}}{${P}\\ \\mathrm{W}} ${res((Qk * 1000) / P, mestaZa((Qk * 1000) / P, 1, (y) => y / 60, 1), "s")}$\n$t ${res(tMin, 1, "min")}$`,
       };
     },
   },
@@ -1526,7 +1528,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const q = gain ? q0 - nTr : q0 + nTr;
         const obj = r.pick(["Balon", "Plastično ravnilo", "Glavnik", "Kroglica elektroskopa"]);
         return {
-          text: `${obj} ima naboj $${q0 > 0 ? "+" : ""}${q0}\\, e_0$. Nato ${gain ? "prejme" : "odda"} ${nTr} elektronov. Kolikšen je ${/^Kroglica/.test(obj) ? "njen" : "njegov"} naboj zdaj (v $e_0$)? Zapiši pozitivno ali negativno število.`,
+          text: `${obj} ima naboj $${q0 > 0 ? "+" : ""}${q0}\\, e_0$. Nato ${gain ? "prejme" : "odda"} ${nOf(nTr, "elektron", "elektrona", "elektrone", "elektronov")}. Kolikšen je ${/^Kroglica/.test(obj) ? "njen" : "njegov"} naboj zdaj (v $e_0$)? Zapiši pozitivno ali negativno število.`,
           answer: num(q, null, null, [[gain ? q0 + nTr : q0 - nTr, "Elektron ima negativen naboj: če ga telo prejme, se naboj zmanjša."], [gain ? -nTr : nTr, "Upoštevaj tudi začetni naboj."]]),
           hint: "Vsak elektron ima naboj $-e_0$. Prejeti elektroni naboj zmanjšajo, oddani povečajo.",
           data: { given: [`e_z = ${q0}\\, e_0`, `N_e = ${nTr}`], find: ["e"] },
@@ -1556,7 +1558,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Število elektronov je naboj, deljen z osnovnim nabojem. Rezultat izrazi v milijardah ($10^9$).",
           data: { given: [`e = -${tx(qn)}\\ \\mathrm{nC}`, "e_0 = 1{,}6 \\cdot 10^{-19}\\ \\mathrm{As}"], find: ["N"] },
           formula: ["N = \\dfrac{|e|}{e_0}"],
-          solution: `$|e| = ${tx(qn)} \\cdot 10^{-9}\\ \\mathrm{As}$\n$N = \\dfrac{${tx(qn)} \\cdot 10^{-9}}{1{,}6 \\cdot 10^{-19}} = ${tx(roundHalfUp(qn / 1.6, 4))} \\cdot 10^{10}$\n$N ${res(N, 1)}$ milijard elektronov`,
+          solution: `$|e| = ${tx(qn)} \\cdot 10^{-9}\\ \\mathrm{As}$\n$N = \\dfrac{${tx(qn)} \\cdot 10^{-9}}{1{,}6 \\cdot 10^{-19}} = ${tx(roundHalfUp(qn / 1.6, 4))} \\cdot 10^{10}$\n$N ${res(N, 1)}$ milijarde elektronov`,
         };
       }
       const q = r.nonZero(-20, 20) * 8;
@@ -1641,7 +1643,7 @@ export const DODATNE_OS_FIZ_KEM = [
             };
           }
           return {
-            text: `${name} v svetilko zaporedno vstavi ${n} baterij z napetostjo po $${qty(tx(U1), "V")}$. Kolikšno napetost pokaže voltmeter, priključen na oba konca baterij?`,
+            text: `${name} v svetilko zaporedno vstavi ${nOf(n, "baterijo", "bateriji", "baterije", "baterij")} z napetostjo po $${qty(tx(U1), "V")}$. Kolikšno napetost pokaže voltmeter, priključen na oba konca baterij?`,
             answer: num(U, "V", null, [[U1, "Pri zaporedni vezavi se napetosti baterij seštejejo."], [roundHalfUp(U1 / n, 3), "Napetost se ne razdeli; zaporedno vezane baterije dajo večjo napetost."]]),
             hint: "Pri zaporedni vezavi baterij se njihove napetosti seštejejo.",
             data: { given: [`n = ${n}`, dat("U_1", tx(U1), "V")], find: ["U"] },
@@ -1685,7 +1687,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const val = unit === "mA" ? I * 1000 : I;
         const rT = unit === "mA" ? `${grp(range * 1000)}\\ \\mathrm{mA}` : `${tx(range)}\\ \\mathrm{A}`;
         return {
-          text: `Ampermeter ima izbrano merilno območje $${rT}$, njegova skala pa ima $${div}$ razdelkov. Kazalec se ustavi pri ${kk}. razdelku. Kolikšen tok teče? Rezultat zapiši v ${unit} in zaokroži na dve decimalki.`,
+          text: `Ampermeter ima izbrano merilno območje $${rT}$, njegova skala pa ima $${div}$ ${verbOf(div, "razdelek", "razdelka", "razdelke", "razdelkov")}. Kazalec se ustavi pri ${kk}. razdelku. Kolikšen tok teče? Rezultat zapiši v ${unit} in zaokroži na dve decimalki.`,
           answer: num(val, unit, 2, [[kk, "To je število razdelkov. Izračunaj, koliko toka pomeni en razdelek."], [unit === "mA" ? (kk * range * 1000) / 100 : (kk * range) / 100, "Skala nima 100 razdelkov; uporabi dano število razdelkov."]]),
           hint: "Najprej izračunaj, koliko toka pomeni en razdelek: merilno območje deljeno s številom razdelkov.",
           data: { given: [`I_{max} = ${rT}`, `N = ${div}`, `n = ${kk}`], find: ["I"] },
@@ -1723,7 +1725,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Polni krog ima $360^\\circ$. Sever je $0^\\circ$, vzhod $90^\\circ$, jug $180^\\circ$, zahod $270^\\circ$; vmesne smeri so na polovici.",
             data: { given: [T(`smer: ${d}`)], find: ["A"] },
             formula: ["S = 0^\\circ,\\ V = 90^\\circ,\\ J = 180^\\circ,\\ Z = 270^\\circ"],
-            solution: `Od severa v smeri urinega kazalca do smeri ${d} je ${a / 45} ${a / 45 === 1 ? "osmina" : a / 45 === 2 ? "osmini" : a / 45 <= 4 ? "osmine" : "osmin"} kroga.\n$A = ${a / 45} \\cdot 45^\\circ = ${a}^\\circ$`,
+            solution: `Od severa v smeri urinega kazalca do smeri ${d} ${verbOf(a / 45, "je", "sta", "so")} ${a / 45} ${a / 45 === 1 ? "osmina" : a / 45 === 2 ? "osmini" : a / 45 <= 4 ? "osmine" : "osmin"} kroga.\n$A = ${a / 45} \\cdot 45^\\circ = ${a}^\\circ$`,
           };
         }
         const P = r.pick([
@@ -1840,7 +1842,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const ratio = (N2 * I2) / (N1 * I1);
         if (Math.abs(ratio - 1) < 1e-9) return this.gen(level, r);
         return {
-          text: `Prva tuljava ima ${N1} ovojev in tok $${qty(tx(I1), "A")}$, druga enako dolga tuljava ima ${N2} ovojev in tok $${qty(tx(I2), "A")}$. Polje je sorazmerno s številom ovojev in s tokom. Kolikšno je razmerje med poljem v drugi in poljem v prvi tuljavi? Zaokroži na dve decimalki.`,
+          text: `Prva tuljava ima ${nOf(N1, "ovoj", "ovoja", "ovoje", "ovojev")} in tok $${qty(tx(I1), "A")}$, druga enako dolga tuljava ima ${nOf(N2, "ovoj", "ovoja", "ovoje", "ovojev")} in tok $${qty(tx(I2), "A")}$. Polje je sorazmerno s številom ovojev in s tokom. Kolikšno je razmerje med poljem v drugi in poljem v prvi tuljavi? Zaokroži na dve decimalki.`,
           answer: num(ratio, null, 2, [[1 / ratio, "Razmerje si obrnil: drugo polje deli s prvim."], [N2 / N1, "Upoštevati moraš tudi tok."], [I2 / I1, "Upoštevati moraš tudi število ovojev."]]),
           hint: "Polje je sorazmerno z zmnožkom $N \\cdot I$. Primerjaj zmnožka obeh tuljav.",
           data: { given: [`N_1 = ${N1}`, dat("I_1", tx(I1), "A"), `N_2 = ${N2}`, dat("I_2", tx(I2), "A")], find: ["\\dfrac{B_2}{B_1}"] },
@@ -2241,7 +2243,7 @@ export const DODATNE_OS_FIZ_KEM = [
             formula: q > 0 ? ["\\text{naboj} = +N(\\text{oddanih } e^-)"] : ["\\text{naboj} = -(8 - N(\\text{zunanjih } e^-))"],
             solution: q > 0
               ? `Atom ima ${v} zunanj${v === 1 ? "i elektron" : v === 2 ? "a elektrona" : "e elektrone"}, ki jih odda; prejšnja lupina postane polna.\nNastane ion $${ionTex(s, q)}$ z nabojem $+${q}$.`
-              : `Atom ima ${v} zunanjih elektronov in sprejme še $8 - ${v} = ${-q}$.\nNastane ion $${ionTex(s, q)}$ z nabojem $${q}$.`,
+              : `Atom ima ${nOf(v, "zunanji elektron", "zunanja elektrona", "zunanje elektrone", "zunanjih elektronov")} in sprejme še $8 - ${v} = ${-q}$.\nNastane ion $${ionTex(s, q)}$ z nabojem $${q}$.`,
           };
         }
         const m = r.pick(METALS);
@@ -2285,7 +2287,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Pozitiven naboj pomeni, da je atom elektrone oddal; negativen, da jih je sprejel. Število protonov se ne spremeni.",
             data: { given: [`Z = ${Z}`, `\\text{naboj} = ${Math.abs(q) === 1 ? "" : Math.abs(q)}${q > 0 ? "+" : "-"}`], find: ["N(e^-)"] },
             formula: ["N(e^-) = Z - \\text{naboj}"],
-            solution: `Atom ima $${Z}$ elektronov. ${q > 0 ? `Oddal je ${q}` : `Sprejel je ${-q}`}.\n$N(e^-) = ${Z} ${q > 0 ? "-" : "+"} ${Math.abs(q)} = ${Z - q}$`,
+            solution: `Atom ima $${Z}$ ${verbOf(Z, "elektron", "elektrona", "elektrone", "elektronov")}. ${q > 0 ? `Oddal je ${q}` : `Sprejel je ${-q}`}.\n$N(e^-) = ${Z} ${q > 0 ? "-" : "+"} ${Math.abs(q)} = ${Z - q}$`,
           };
         }
         return {
@@ -2305,11 +2307,11 @@ export const DODATNE_OS_FIZ_KEM = [
           text: askE
             ? `Pri nastanku ionske spojine $${f}$ iz atomov elementov ${nmM} in ${nmN} preidejo elektroni od kovine k nekovini. Koliko elektronov preide pri nastanku ene formulske enote?`
             : `Iz koliko ionov je sestavljena ena formulska enota spojine $${f}$ (${nmM} in ${nmN})?`,
-          answer: askE ? num(x * a, null, null, [[a, `To odda en atom kovine; v formulski enoti ${x === 1 ? "je" : "so"} ${x} ${x === 1 ? "atom" : "atomi"}.`], [x + y, "To je število ionov. Šteti moraš elektrone, ki preidejo."]]) : num(x + y, null, null, [[x * a, "To je število prenesenih elektronov."], [2, "Šteti moraš vse ione, ne le vrste ionov."]]),
+          answer: askE ? num(x * a, null, null, [[a, `To odda en atom kovine; v formulski enoti ${verbOf(x, "je", "sta", "so")} ${nOf(x, "atom", "atoma", "atomi", "atomov")}.`], [x + y, "To je število ionov. Šteti moraš elektrone, ki preidejo."]]) : num(x + y, null, null, [[x * a, "To je število prenesenih elektronov."], [2, "Šteti moraš vse ione, ne le vrste ionov."]]),
           hint: "Najprej ugotovi naboja ionov, nato iz formule preberi, koliko je katerih ionov.",
           data: { given: [`\\text{spojina: } ${f}`], find: [askE ? "N(e^-)" : "N(\\text{ionov})"] },
           formula: askE ? ["N(e^-) = x \\cdot \\text{naboj kationa}"] : ["N(\\text{ionov}) = x + y"],
-          solution: `Iona: $${ionTex(m, a)}$ in $${ionTex(n, -b)}$; v formulski enoti je ${x} kation${x === 1 ? "" : x === 2 ? "a" : "i"} in ${y} anion${y === 1 ? "" : y === 2 ? "a" : "i"}.\n${askE ? `Vsak atom kovine odda ${a} elektron${a === 1 ? "" : a === 2 ? "a" : "e"}: $N(e^-) = ${x} \\cdot ${a} = ${x * a}$` : `$N = ${x} + ${y} = ${x + y}$`}`,
+          solution: `Iona: $${ionTex(m, a)}$ in $${ionTex(n, -b)}$; v formulski enoti ${verbOf(x, "je", "sta", "so")} ${nOf(x, "kation", "kationa", "kationi", "kationov")} in ${nOf(y, "anion", "aniona", "anioni", "anionov")}.\n${askE ? `Vsak atom kovine odda ${a} elektron${a === 1 ? "" : a === 2 ? "a" : "e"}: $N(e^-) = ${x} \\cdot ${a} = ${x * a}$` : `$N = ${x} + ${y} = ${x + y}$`}`,
         };
       }
       const P = r.pick([
@@ -2348,7 +2350,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: s === "H" ? "Vodik ima en elektron, do polne prve lupine mu manjka še eden." : "Atom tvori toliko skupnih parov, kolikor elektronov mu manjka do osmih v zunanji lupini.",
             data: { given: [`\\text{skupina} = ${gr}`, `N(\\text{zunanjih } e^-) = ${v}`], find: [T("število vezi")] },
             formula: s === "H" ? ["N(\\text{vezi}) = 2 - 1"] : ["N(\\text{vezi}) = 8 - N(\\text{zunanjih } e^-)"],
-            solution: s === "H" ? "Vodiku do polne prve lupine (2 elektrona) manjka en elektron.\nTvori 1 vez." : `Atom ima ${v} zunanjih elektronov; do osmih mu jih manjka $8 - ${v} = ${n}$.\nTvori ${n} ${n === 1 ? "vez" : n === 2 ? "vezi" : "vezi"}.`,
+            solution: s === "H" ? "Vodiku do polne prve lupine (2 elektrona) manjka en elektron.\nTvori 1 vez." : `Atom ima ${nOf(v, "zunanji elektron", "zunanja elektrona", "zunanje elektrone", "zunanjih elektronov")}; do osmih mu jih manjka $8 - ${v} = ${n}$.\nTvori ${n} ${n === 1 ? "vez" : n === 2 ? "vezi" : "vezi"}.`,
           };
         }
         const cov = r.pick(["H2O", "CO2", "CH4", "NH3", "HCl", "O2", "Cl2", "N2"]);
@@ -2501,7 +2503,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Koeficient pred formulo pove število molekul (formulskih enot), indeks pa število atomov v eni.",
           data: { given: [`${T("zapis")} = ${k}\\,${ch(f)}`], find: [askAll ? "N(\\text{atomov})" : `N(\\mathrm{${e}})`] },
           formula: ["N = \\text{koeficient} \\cdot \\text{indeks}"],
-          solution: `V eni ${/OH|CO3|O3/.test(f) ? "formulski enoti" : "molekuli"} $${ch(f)}$ je ${askAll ? `${countAll(f)} atomov` : `${comp[e]} atom${comp[e] === 1 ? "" : comp[e] === 2 ? "a" : comp[e] <= 4 ? "i" : "ov"} ${e}`}.\n$N = ${k} \\cdot ${askAll ? countAll(f) : comp[e]} = ${val}$`,
+          solution: `V eni ${/OH|CO3|O3/.test(f) ? "formulski enoti" : "molekuli"} $${ch(f)}$ ${verbOf(askAll ? countAll(f) : comp[e], "je", "sta", "so")} ${askAll ? nOf(countAll(f), "atom", "atoma", "atomi", "atomov") : `${nOf(comp[e], "atom", "atoma", "atomi", "atomov")} ${e}`}.\n$N = ${k} \\cdot ${askAll ? countAll(f) : comp[e]} = ${val}$`,
         };
       }
       const P = r.pick([
@@ -2916,7 +2918,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const n = r.int(2, 8);
         if (r.next() < 0.5) {
           return {
-            text: `Molekula ${SER[s][0] === "alkan" ? "alkana" : SER[s][0] === "alken" ? "alkena" : "alkina"} ima ${Hn(s, n)} vodikovih atomov. Koliko ogljikovih atomov ima? Kako se imenuje (nerazvejana veriga)?`,
+            text: `Molekula ${SER[s][0] === "alkan" ? "alkana" : SER[s][0] === "alken" ? "alkena" : "alkina"} ima ${nOf(Hn(s, n), "vodikov atom", "vodikova atoma", "vodikove atome", "vodikovih atomov")}. Koliko ogljikovih atomov ima? Kako se imenuje (nerazvejana veriga)?`,
             answer: num(n, null, null, [[Hn(s, n) / 2, `Za ${SER[s][0]} velja posebna formula; ne deli le z 2.`], [s === "an" ? n + 1 : n - 1, "Uporabi formulo prave skupine ogljikovodikov."]]),
             hint: `Zapiši formulo skupine (${SER[s][0]}: $${fF[s]}$) in iz števila H izračunaj $n$.`,
             data: { given: [`${T("vrsta")} = ${T(SER[s][0])}`, `N(\\mathrm{H}) = ${Hn(s, n)}`], find: ["n(\\mathrm{C})"] },
@@ -3012,7 +3014,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Najprej uredi ogljik, nato vodik, kisik na koncu. Če pri kisiku dobiš polovico, vse koeficiente pomnoži z 2.",
           data: { given: [`\\text{gorivo: } ${ch(f)}`], find: [T("koeficienti")] },
           formula: [`${ch(f)} + \\mathrm{O_2} \\rightarrow ${P} + \\mathrm{H_2O}`],
-          solution: `Ogljik: ${n} atom${n === 1 ? "" : n === 2 ? "a" : n <= 4 ? "i" : "ov"} C da ${n} $${P}$; vodik: ${h} H da ${h / 2} $\\mathrm{H_2O}$.\nKisik na desni: $${full ? `2 \\cdot ${n}` : n} + ${h / 2} = ${full ? 2 * n + h / 2 : n + h / 2}$ atomov${c[0] > 1 ? `; da je število molekul $\\mathrm{O_2}$ celo, vse pomnožimo z ${c[0]}` : ""}.\n$$${t(c[0])}${ch(f)} + ${t(c[1])}\\mathrm{O_2} \\rightarrow ${t(c[2])}${P} + ${t(c[3])}\\mathrm{H_2O}$$`,
+          solution: `Ogljik: ${n} atom${n === 1 ? "" : n === 2 ? "a" : n <= 4 ? "i" : "ov"} C da ${n} $${P}$; vodik: ${h} H da ${h / 2} $\\mathrm{H_2O}$.\nKisik na desni: $${full ? `2 \\cdot ${n}` : n} + ${h / 2} = ${full ? 2 * n + h / 2 : n + h / 2}$ ${verbOf(full ? 2 * n + h / 2 : n + h / 2, "atom", "atoma", "atomi", "atomov")}${c[0] > 1 ? `; da je število molekul $\\mathrm{O_2}$ celo, vse pomnožimo z ${c[0]}` : ""}.\n$$${t(c[0])}${ch(f)} + ${t(c[1])}\\mathrm{O_2} \\rightarrow ${t(c[2])}${P} + ${t(c[3])}\\mathrm{H_2O}$$`,
         };
       };
       if (level === 1) {
@@ -3025,7 +3027,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: askW ? "Vsi vodikovi atomi preidejo v vodo; vsaka molekula vode ima 2 vodikova atoma." : "Vsi ogljikovi atomi preidejo v $\\mathrm{CO_2}$; vsaka molekula $\\mathrm{CO_2}$ ima en ogljikov atom.",
             data: { given: [`\\text{gorivo: } ${ch(`C${n > 1 ? n : ""}H${h}`)}`], find: [askW ? "N(\\mathrm{H_2O})" : "N(\\mathrm{CO_2})"] },
             formula: [askW ? "N(\\mathrm{H_2O}) = \\dfrac{N(\\mathrm{H})}{2}" : "N(\\mathrm{CO_2}) = N(\\mathrm{C})"],
-            solution: askW ? `Molekula ima ${h} vodikovih atomov.\n$N(\\mathrm{H_2O}) = \\dfrac{${h}}{2} = ${h / 2}$` : `Molekula ima ${n} ogljikov${n === 1 ? " atom" : "e atome"}.\n$N(\\mathrm{CO_2}) = ${n}$`,
+            solution: askW ? `Molekula ima ${nOf(h, "vodikov atom", "vodikova atoma", "vodikove atome", "vodikovih atomov")}.\n$N(\\mathrm{H_2O}) = \\dfrac{${h}}{2} = ${h / 2}$` : `Molekula ima ${nOf(n, "ogljikov atom", "ogljikova atoma", "ogljikove atome", "ogljikovih atomov")}.\n$N(\\mathrm{CO_2}) = ${n}$`,
           };
         }
         const P = r.pick([
@@ -3058,7 +3060,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Ogljik zgori v $\\mathrm{CO_2}$, vodik v $\\mathrm{H_2O}$. Preštej kisikove atome v produktih in jih razdeli na molekule $\\mathrm{O_2}$.",
           data: { given: [`\\text{gorivo: } ${ch(f)}`, ...(k > 1 ? [`N = ${k}`] : [])], find: ["N(\\mathrm{O_2})"] },
           formula: [`${ch(f)} + \\mathrm{O_2} \\rightarrow \\mathrm{CO_2} + \\mathrm{H_2O}`, "N(\\mathrm{O}) = 2 \\cdot N(\\mathrm{CO_2}) + N(\\mathrm{H_2O})"],
-          solution: `Iz ene molekule: ${n} $\\mathrm{CO_2}$ in ${h / 2} $\\mathrm{H_2O}$, kar je $2 \\cdot ${n} + ${h / 2} = ${2 * n + h / 2}$ atomov O.\nTo je $${tx(per)}$ molekul $\\mathrm{O_2}$ na eno molekulo goriva.\n$N(\\mathrm{O_2}) = ${k} \\cdot ${tx(per)} = ${O2}$`,
+          solution: `Iz ene molekule: ${n} $\\mathrm{CO_2}$ in ${h / 2} $\\mathrm{H_2O}$, kar ${verbOf(2 * n + h / 2, "je", "sta", "so")} $2 \\cdot ${n} + ${h / 2} = ${2 * n + h / 2}$ ${verbOf(2 * n + h / 2, "atom", "atoma", "atomi", "atomov")} O.\nTo ${Number.isInteger(per) ? verbOf(per, "je", "sta", "so") : "je"} $${tx(per)}$ ${Number.isInteger(per) ? verbOf(per, "molekula", "molekuli", "molekule", "molekul") : "molekule"} $\\mathrm{O_2}$ na eno molekulo goriva.\n$N(\\mathrm{O_2}) = ${k} \\cdot ${tx(per)} = ${O2}$`,
         };
       }
       if (r.next() < 0.5) {
@@ -3067,13 +3069,14 @@ export const DODATNE_OS_FIZ_KEM = [
         const d = r.int(4, 160) * 5;
         const V = (c * d) / 100;
         const m = V * fuel[1];
+        const k = mestaZa(V, 2, (x) => x * fuel[1], 1);
         return {
-          text: `${name} se z družino pelje $${qty(d, "km")}$ daleč z avtom, ki ima ${fuel[0]} motor in porabi $${tx(c)}$ litra goriva na $100\\ \\mathrm{km}$. Pri gorenju $1\\ \\mathrm{L}$ ${fuel[2]} nastane $${qty(tx(fuel[1]), "kg")}$ ogljikovega dioksida. Koliko kg $\\mathrm{CO_2}$ izpusti avto? Zaokroži na eno decimalko.`,
+          text: `${name} se z družino pelje $${qty(d, "km")}$ daleč z avtom, ki ima ${fuel[0]} motor in porabi $${tx(c)}$ ${Number.isInteger(c) ? verbOf(c, "liter", "litra", "litre", "litrov") : "litra"} goriva na $100\\ \\mathrm{km}$. Pri gorenju $1\\ \\mathrm{L}$ ${fuel[2]} nastane $${qty(tx(fuel[1]), "kg")}$ ogljikovega dioksida. Koliko kg $\\mathrm{CO_2}$ izpusti avto? Zaokroži na eno decimalko.`,
           answer: num(m, "kg", 1, [[c * d * fuel[1], "Poraba je na 100 km: razdaljo najprej deli s 100."], [V, "To je porabljeno gorivo v litrih; pomnoži še s CO₂ na liter."]]),
           hint: "Najprej izračunaj, koliko litrov goriva avto porabi na tej poti. Nato pomnoži z maso $\\mathrm{CO_2}$ na liter.",
           data: { given: [dat("s", d, "km"), `p = ${tx(c)}\\ \\mathrm{L}/100\\ \\mathrm{km}`, `m_1 = ${tx(fuel[1])}\\ \\mathrm{kg/L}`], find: ["m(\\mathrm{CO_2})"] },
           formula: ["V = p \\cdot \\dfrac{s}{100\\ \\mathrm{km}}", "m = V \\cdot m_1"],
-          solution: `$V = ${tx(c)}\\ \\mathrm{L} \\cdot \\dfrac{${d}}{100} ${res(V, 2, "L")}$\n$m = ${tx(roundHalfUp(V, 2))}\\ \\mathrm{L} \\cdot ${tx(fuel[1])}\\ \\mathrm{kg/L} ${res(m, 1, "kg")}$`,
+          solution: `$V = ${tx(c)}\\ \\mathrm{L} \\cdot \\dfrac{${d}}{100} ${res(V, k, "L")}$\n$m = ${tx(roundHalfUp(V, k))}\\ \\mathrm{L} \\cdot ${tx(fuel[1])}\\ \\mathrm{kg/L} ${res(m, 1, "kg")}$`,
         };
       }
       return coefTask(r.pick(FUELS.slice(0, 5)), false);
@@ -3264,13 +3267,14 @@ export const DODATNE_OS_FIZ_KEM = [
       const m = r.pick([200, 250, 400, 500, 1000]);
       const m1 = (m * w2) / w1;
       const askW = r.next() < 0.4;
+      const k = askW ? mestaZa(m1, 1, (x) => m - x, 1) : 1;
       return {
         text: `Kisova esenca vsebuje ${w1} % ocetne kisline. ${name} želi pripraviti $${qty(m, "g")}$ kisa s ${w2} % ocetne kisline. Koliko ${askW ? "gramov vode mora dodati esenci" : "gramov esence potrebuje"}? Zaokroži na eno decimalko.`,
         answer: num(askW ? m - m1 : m1, "g", 1, askW ? [[m1, "To je masa esence. Vode je preostanek do celotne mase."], [m, "Del mase kisa je esenca."]] : [[(m * w1) / w2, "Razmerje deležev si obrnil: esence je manj kot kisa."], [(m * w2) / 100, "To je masa čiste kisline; esenca pa ni čista kislina."]]),
         hint: "Masa kisline se pri redčenju ne spremeni: izračunaj, koliko kisline potrebuješ, in nato koliko esence jo vsebuje.",
         data: { given: [`w_1 = ${w1}\\ \\%`, `w_2 = ${w2}\\ \\%`, dat("m_2", m, "g")], find: [askW ? "m_v" : "m_1"] },
         formula: ["m_1 \\cdot w_1 = m_2 \\cdot w_2", "m_v = m_2 - m_1"],
-        solution: `Kisline potrebujemo: $${m}\\ \\mathrm{g} \\cdot \\dfrac{${w2}}{100} = ${qty(tx((m * w2) / 100), "g")}$\n$m_1 = \\dfrac{${tx((m * w2) / 100)}\\ \\mathrm{g}}{${tx(w1 / 100)}} ${res(m1, 1, "g")}$${askW ? `\n$m_v = ${m} - ${tx(roundHalfUp(m1, 1))} ${res(m - m1, 1, "g")}$` : ""}`,
+        solution: `Kisline potrebujemo: $${m}\\ \\mathrm{g} \\cdot \\dfrac{${w2}}{100} = ${qty(tx((m * w2) / 100), "g")}$\n$m_1 = \\dfrac{${tx((m * w2) / 100)}\\ \\mathrm{g}}{${tx(w1 / 100)}} ${res(m1, k, "g")}$${askW ? `\n$m_v = ${m} - ${tx(roundHalfUp(m1, k))} ${res(m - m1, 1, "g")}$` : ""}`,
       };
     },
   },
@@ -3405,7 +3409,7 @@ export const DODATNE_OS_FIZ_KEM = [
             hint: "Najprej izračunaj maso sladkorja v vsej pijači, nato jo deli z maso ene kocke.",
             data: { given: [`${T("sladkor")} = ${tx(c)}\\ \\mathrm{g}/100\\ \\mathrm{mL}`, dat("V", V, "mL"), dat("m_k", 4, "g")], find: ["N"] },
             formula: ["m = \\dfrac{V}{100\\ \\mathrm{mL}} \\cdot m_{100}", "N = \\dfrac{m}{m_k}"],
-            solution: `$m = \\dfrac{${V}}{100} \\cdot ${tx(c)}\\ \\mathrm{g} ${res(m, 2, "g")}$\n$N = \\dfrac{${tx(roundHalfUp(m, 2))}}{4} ${res(cubes, 1)}$ kock`,
+            solution: `$m = \\dfrac{${V}}{100} \\cdot ${tx(c)}\\ \\mathrm{g} ${res(m, 2, "g")}$\n$N = \\dfrac{${tx(roundHalfUp(m, 2))}}{4} ${res(cubes, 1)}$ kocke`,
           };
         }
         const E = r.pick([
@@ -3434,7 +3438,7 @@ export const DODATNE_OS_FIZ_KEM = [
           hint: "Nariši verigo nekaj enot in preštej vezi med njimi.",
           data: { given: [`n = ${n}`], find: ["N(\\mathrm{H_2O})"] },
           formula: ["N(\\text{vezi}) = n - 1"],
-          solution: `V verigi z $${n}$ enotami je $${n} - 1 = ${n - 1}$ vezi.\nVsaka vez izloči eno molekulo vode: $N(\\mathrm{H_2O}) = ${n - 1}$`,
+          solution: `V verigi z $${n}$ ${verbOf(n, "enoto", "enotama", "enotami", "enotami")} ${verbOf(n - 1, "je", "sta", "so")} $${n} - 1 = ${n - 1}$ ${verbOf(n - 1, "vez", "vezi", "vezi", "vezi")}.\nVsaka vez izloči eno molekulo vode: $N(\\mathrm{H_2O}) = ${n - 1}$`,
         };
       }
       if (kk === 1) {
@@ -3530,7 +3534,7 @@ export const DODATNE_OS_FIZ_KEM = [
         const H = 2 * nC - 2 * db;
         const show = r.next() < 0.5;
         return {
-          text: `${nmF[0].toUpperCase()}${nmF.slice(1)} kislina ima ${nC} ogljikovih atomov (skupaj s tistim v skupini COOH) in ${db === 0 ? "same enojne vezi (nasičena)" : `${db} dvojn${db === 1 ? "o vez" : db === 2 ? "i vezi" : "e vezi"} med ogljikovimi atomi (nenasičena)`}. Koliko vodikovih atomov ima molekula?${show ? " Nasičena maščobna kislina ima formulo $\\mathrm{C}_{n-1}\\mathrm{H}_{2n-1}\\mathrm{COOH}$." : ""}`,
+          text: `${nmF[0].toUpperCase()}${nmF.slice(1)} kislina ima ${nOf(nC, "ogljikov atom", "ogljikova atoma", "ogljikove atome", "ogljikovih atomov")} (skupaj s tistim v skupini COOH) in ${db === 0 ? "same enojne vezi (nasičena)" : `${db} dvojn${db === 1 ? "o vez" : db === 2 ? "i vezi" : "e vezi"} med ogljikovimi atomi (nenasičena)`}. Koliko vodikovih atomov ima molekula?${show ? " Nasičena maščobna kislina ima formulo $\\mathrm{C}_{n-1}\\mathrm{H}_{2n-1}\\mathrm{COOH}$." : ""}`,
           answer: num(H, null, null, [[2 * nC, "Vsaka dvojna vez zmanjša število vodikov za 2."], [2 * nC - db, "Ena dvojna vez pomeni 2 vodika manj, ne enega."], [2 * nC - 1, "Ne pozabi vodika v skupini COOH."]]),
           hint: "Nasičena kislina z $n$ ogljiki ima $2n$ vodikov (vključno s tistim v COOH). Vsaka dvojna vez odvzame 2 vodika.",
           data: { given: [`n(\\mathrm{C}) = ${nC}`, db === 0 ? `${T("vezi C–C")} = ${T("same enojne")}` : `N(\\text{dvojnih vezi}) = ${db}`], find: ["N(\\mathrm{H})"] },
@@ -3593,12 +3597,12 @@ export const DODATNE_OS_FIZ_KEM = [
           const n = r.int(3, 300);
           const askW = r.next() < 0.5;
           return {
-            text: `Peptidna veriga je sestavljena iz ${n} aminokislin. Koliko ${askW ? "molekul vode se je izločilo pri njenem nastanku" : "peptidnih vezi je v verigi"}?`,
+            text: `Peptidna veriga je sestavljena iz ${nOf(n, "aminokisline", "aminokislin", "aminokislin", "aminokislin")}. Koliko ${askW ? "molekul vode se je izločilo pri njenem nastanku" : "peptidnih vezi je v verigi"}?`,
             answer: num(n - 1, null, null, [[n, "Med n členi verige je n − 1 vezi."], [n + 1, "Vezi je ena manj, kot je členov."]]),
             hint: "Vsaka peptidna vez poveže dve sosednji aminokislini in pri tem se izloči ena molekula vode.",
             data: { given: [`n = ${n}`], find: [askW ? "N(\\mathrm{H_2O})" : "N(\\text{vezi})"] },
             formula: ["N(\\text{vezi}) = N(\\mathrm{H_2O}) = n - 1"],
-            solution: `V verigi z $${n}$ aminokislinami je $${n} - 1 = ${n - 1}$ peptidnih vezi.\n${askW ? `Pri vsaki se izloči ena molekula vode: $N(\\mathrm{H_2O}) = ${n - 1}$` : `$N(\\text{vezi}) = ${n - 1}$`}`,
+            solution: `V verigi ${sz(n)} $${n}$ ${verbOf(n, "aminokislino", "aminokislinama", "aminokislinami", "aminokislinami")} ${verbOf(n - 1, "je", "sta", "so")} $${n} - 1 = ${n - 1}$ ${verbOf(n - 1, "peptidna vez", "peptidni vezi", "peptidne vezi", "peptidnih vezi")}.\n${askW ? `Pri vsaki se izloči ena molekula vode: $N(\\mathrm{H_2O}) = ${n - 1}$` : `$N(\\text{vezi}) = ${n - 1}$`}`,
           };
         }
         const kg = r.int(30, 80);
@@ -3633,7 +3637,7 @@ export const DODATNE_OS_FIZ_KEM = [
       const P = r.pick([["Hemoglobin", 574, 4], ["Inzulin", 51, 2], ["Imunoglobulin G", 1320, 4], ["Hemoglobin ploda", 574, 4], ["Kolagen", 3150, 3]]);
       const [nm, A, cN] = P;
       return {
-        text: `${nm} je sestavljen iz ${cN} ločenih polipeptidnih verig, ki imajo skupaj ${A} aminokislin. Koliko peptidnih vezi je v vseh verigah skupaj?`,
+        text: `${nm} je sestavljen iz ${cN} ločenih polipeptidnih verig, ki ${verbOf(cN, "ima", "imata", "imajo", "imajo")} skupaj ${nOf(A, "aminokislino", "aminokislini", "aminokisline", "aminokislin")}. Koliko peptidnih vezi je v vseh verigah skupaj?`,
         answer: num(A - cN, null, null, [[A - 1, `Verige so ločene: vsaka ima eno vez manj kot aminokislin, zato odštej ${cN}.`], [A, "Vezi je manj kot aminokislin."]]),
         hint: "V vsaki verigi je vezi za ena manj kot aminokislin. Koliko je to za vse verige skupaj?",
         data: { given: [`N(\\text{AK}) = ${A}`, `N(\\text{verig}) = ${cN}`], find: ["N(\\text{vezi})"] },
@@ -3657,11 +3661,11 @@ export const DODATNE_OS_FIZ_KEM = [
           const val = (askH ? c.H : c.C) * n;
           return {
             text: `Veriga ${pn} je nastala iz ${grp(n).replace(/\\,/g, " ")} molekul monomera ${mn}a ($${ch(f)}$). Koliko ${askH ? "vodikovih" : "ogljikovih"} atomov ima veriga (konce verige zanemari)?`,
-            answer: num(val, null, null, [[n, `Vsak monomer prispeva ${askH ? c.H : c.C} atome, ne enega.`], [askH ? c.C * n : c.H * n, askH ? "To so ogljikovi atomi." : "To so vodikovi atomi."]]),
+            answer: num(val, null, null, [[n, `Vsak monomer prispeva ${nOf(askH ? c.H : c.C, "atom", "atoma", "atome", "atomov")}, ne enega.`], [askH ? c.C * n : c.H * n, askH ? "To so ogljikovi atomi." : "To so vodikovi atomi."]]),
             hint: "Pri adicijski polimerizaciji se ne izgubi noben atom: vsak monomer prispeva vse svoje atome.",
             data: { given: [`n = ${grp(n)}`, `\\text{monomer: } ${ch(f)}`], find: [askH ? "N(\\mathrm{H})" : "N(\\mathrm{C})"] },
             formula: ["N = n \\cdot N_{monomer}"],
-            solution: `En monomer $${ch(f)}$ ima ${askH ? c.H : c.C} ${askH ? "vodikove" : "ogljikove"} atome.\n$N = ${grp(n)} \\cdot ${askH ? c.H : c.C} = ${grp(val)}$`,
+            solution: `En monomer $${ch(f)}$ ima ${askH ? nOf(c.H, "vodikov atom", "vodikova atoma", "vodikove atome", "vodikovih atomov") : nOf(c.C, "ogljikov atom", "ogljikova atoma", "ogljikove atome", "ogljikovih atomov")}.\n$N = ${grp(n)} \\cdot ${askH ? c.H : c.C} = ${grp(val)}$`,
           };
         }
         const NAT = ["škrob", "celuloza", "naravni kavčuk", "svila", "volna", "beljakovine", "DNK"];

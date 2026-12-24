@@ -4,6 +4,7 @@
 // vzhodne in zahodne Afrike, Južne Afrike, Malezije, Indonezije in Vietnama.
 // Vse naključne izbire so narejene pred izbiro besedil (L), zato isto seme da v obeh jezikih isto nalogo.
 import { en, num, numM as numM0, task as baseTask, choiceWhy, bi, roundToL } from "./exam-util.js";
+import { mestaZa } from "../mesta.js";
 import { decimalke } from "./matura-util.js";
 
 // numM brez šuma plavajoče vejice (0.30000000000000004 → 0.3).
@@ -663,14 +664,14 @@ const exgDensity = {
       const M = r.pick([800, 1000, 1200, 1500]);
       const d1 = r.pick([2, 3, 4, 5]);
       const d2 = r.pick([20, 25, 30, 40]);
-      const F1 = M * 10 * (d1 / d2) ** 2;
+      const F1 = M * 10 * (d1 / d2) ** 2, dk = mestaZa((d1 / d2) ** 2, 5, (x) => M * 10 * x, 1);
       return task({
         text: L(`A car of mass ${M} kg sits on the large piston (diameter ${d2} cm) of a hydraulic lift. The small piston has a diameter of ${d1} cm. Find the least force on the small piston needed to hold the car up, in N. Take $g = 10$ m/s².${RT(F1, 1, lang)}`, `${M} kg द्रव्यमान की एक कार द्रवचालित उत्थापक के बड़े पिस्टन (व्यास ${d2} cm) पर रखी है। छोटे पिस्टन का व्यास ${d1} cm है। कार को थामे रखने के लिए छोटे पिस्टन पर आवश्यक न्यूनतम बल N में ज्ञात कीजिए। $g = 10$ m/s² लीजिए।${RT(F1, 1, lang)}`),
         answer: numM(F1, 1, [[(M * 10 * d1) / d2, L("Area grows as the square of the diameter: use $(d_1/d_2)^2$.", "क्षेत्रफल व्यास के वर्ग के अनुपात में होता है: $(d_1/d_2)^2$ लीजिए।")], [M * (d1 / d2) ** 2, L("Use the weight $mg$ of the car, not its mass.", "कार का द्रव्यमान नहीं, भार $mg$ लीजिए।")], [M * 10 * (d2 / d1) ** 2, L("The small piston needs the smaller force; the ratio is inverted.", "छोटे पिस्टन पर कम बल चाहिए; अनुपात उल्टा हो गया।")]]),
         data: { given: [q("m", M, "kg"), q("d_2", d2, "cm"), q("d_1", d1, "cm"), g10], find: ["F_1"] },
         hint: L("Equal pressure on both pistons; the area of a piston is proportional to $d^2$.", "दोनों पिस्टनों पर दाब समान है; पिस्टन का क्षेत्रफल $d^2$ के अनुपाती है।"),
         formula: "F_1 = F_2\\,\\dfrac{A_1}{A_2} = mg\\left(\\dfrac{d_1}{d_2}\\right)^2",
-        solution: `$F_2 = mg = ${M * 10}\\ \\text{N}$\n$\\dfrac{A_1}{A_2} = \\left(\\dfrac{${d1}}{${d2}}\\right)^2 ${ev((d1 / d2) ** 2, 5)}$\n$F_1 = ${M * 10} \\cdot ${en((d1 / d2) ** 2, 5)} ${ev(F1, 1)}\\ \\text{N}$`,
+        solution: `$F_2 = mg = ${M * 10}\\ \\text{N}$\n$\\dfrac{A_1}{A_2} = \\left(\\dfrac{${d1}}{${d2}}\\right)^2 ${ev((d1 / d2) ** 2, dk)}$\n$F_1 = ${M * 10} \\cdot ${en((d1 / d2) ** 2, dk)} ${ev(F1, 1)}\\ \\text{N}$`,
       });
     }
     if (v === 1) {
@@ -1183,14 +1184,14 @@ const exgElasticity = {
     const A = r.pick([1, 2, 4]);
     const F = m * 10;
     const dL = (F * Lm) / (A * 1e-6 * Y11 * 1e11);
-    const U = 0.5 * F * dL * 1000;
+    const U = 0.5 * F * dL * 1000, dm = mestaZa(dL * 1000, 4, (x) => 0.5 * F * x, 2);
     return task({
       text: L(`${An(we)} ${we} wire (Young's modulus $${en(Y11)} \\times 10^{11}$ N/m²) of length ${Lm} m and cross-sectional area ${A} mm² is stretched by hanging a ${m} kg mass from it. Find the elastic potential energy stored in the wire, in mJ. Take $g = 10$ m/s².${RT(U, 2, lang)}`, `${Lm} m लंबे और ${A} mm² अनुप्रस्थ काट क्षेत्रफल वाले ${wh} के तार (यंग गुणांक $${en(Y11)} \\times 10^{11}$ N/m²) से ${m} kg द्रव्यमान लटकाकर उसे खींचा गया। तार में संचित प्रत्यास्थ स्थितिज ऊर्जा mJ में ज्ञात कीजिए। $g = 10$ m/s² लीजिए।${RT(U, 2, lang)}`),
       answer: numM(U, 2, [[2 * U, L("The energy stored is $\\tfrac{1}{2}F\\,\\Delta L$, because the force grows from 0 to $F$.", "संचित ऊर्जा $\\tfrac{1}{2}F\\,\\Delta L$ है, क्योंकि बल 0 से $F$ तक बढ़ता है।")], [U / 10, L("Use the weight $mg$, not the mass.", "द्रव्यमान नहीं, भार $mg$ लीजिए।")]]),
       data: { given: [q("Y", `${en(Y11)} \\times 10^{11}`, "N/m^2"), q("L", Lm, "m"), q("A", A, "mm^2"), q("m", m, "kg"), g10], find: ["U"] },
       hint: L("First find the extension, then the work done by a force that grows steadily from zero.", "पहले खिंचाव ज्ञात कीजिए, फिर शून्य से समान रूप से बढ़ते बल द्वारा किया गया कार्य।"),
       formula: ["\\Delta L = \\dfrac{FL}{AY}", "U = \\tfrac{1}{2}F\\,\\Delta L"],
-      solution: `$F = ${F}\\ \\text{N}$\n$\\Delta L = \\dfrac{${F} \\cdot ${Lm}}{${A} \\times 10^{-6} \\cdot ${en(Y11)} \\times 10^{11}} ${ev(dL * 1000, 4)} \\times 10^{-3}\\ \\text{m}$\n$U = \\tfrac{1}{2} \\cdot ${F} \\cdot ${fx(dL * 1000, 4)} \\times 10^{-3}\\ \\text{J}$\n$U ${ev(U, 2)}\\ \\text{mJ}$`,
+      solution: `$F = ${F}\\ \\text{N}$\n$\\Delta L = \\dfrac{${F} \\cdot ${Lm}}{${A} \\times 10^{-6} \\cdot ${en(Y11)} \\times 10^{11}} ${ev(dL * 1000, dm)} \\times 10^{-3}\\ \\text{m}$\n$U = \\tfrac{1}{2} \\cdot ${F} \\cdot ${fx(dL * 1000, dm)} \\times 10^{-3}\\ \\text{J}$\n$U ${ev(U, 2)}\\ \\text{mJ}$`,
     });
   },
 };
@@ -1402,7 +1403,7 @@ const exgWaveOptics = {
         data: { given: [q("I_0", I0, "W/m^2"), q("\\theta", `${th}^\\circ`)], find: ["I_3"] },
         hint: L("Go step by step: after P₁, after P₂, after P₃.", "क्रम से चलिए: P₁ के बाद, P₂ के बाद, P₃ के बाद।"),
         formula: "I_3 = \\dfrac{I_0}{2}\\cos^2\\theta\\,\\cos^2(90^\\circ - \\theta)",
-        solution: `$I_1 = \\dfrac{${I0}}{2} = ${en(I0 / 2)}$\n$I_2 = ${en(I0 / 2)} \\cdot \\cos^2 ${th}^\\circ ${ev((I0 / 2) * cos2(th), 4)}$\n$I_3 = I_2 \\cos^2 ${90 - th}^\\circ ${ev(I, 2)}\\ \\text{W/m}^2$`,
+        solution: `$I_1 = \\dfrac{${I0}}{2} = ${en(I0 / 2)}$\n$I_2 = ${en(I0 / 2)} \\cdot \\cos^2 ${th}^\\circ ${ev((I0 / 2) * cos2(th), 4)}$\n$I_3 = ${en(I0 / 2)} \\cdot \\cos^2 ${th}^\\circ \\cdot \\cos^2 ${90 - th}^\\circ ${ev(I, 2)}\\ \\text{W/m}^2$`,
       });
     }
     const th = r.pick([30, 45, 60]);

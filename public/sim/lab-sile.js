@@ -510,8 +510,15 @@ export function labVzgon(el) {
     draw();
   } });
   const zeroBtn = button("Naravnaj ničlo silomera", () => {
+    const nova = !B.nicla;
     B.nicla = true;
     log.push("Valj si snel, silomer brez bremena naravnal na 0 in valj spet obesil.", "ok");
+    // Vzgon je razlika dveh odčitkov z isto ničlo: teža v zraku s prejšnjo ne sme ostati v računu (AUDIT-313).
+    if (nova && Object.keys(zrak).length) {
+      for (const k of Object.keys(zrak)) delete zrak[k];
+      log.push("Ničla je zdaj druga, zato prejšnja meritev v zraku ne velja več. Valj dvigni nad gladino in silo v zraku zapiši znova.", "warn");
+    }
+    zap.shrani();
     draw();
   });
   const sSl = slider({ label: "dno valja pod gladino", min: -3, max: 13, step: 0.5, value: -2, unit: "cm", onInput: (v) => ((B.s = v / 100), draw()) });
@@ -624,10 +631,15 @@ export function labVzgon(el) {
   }
   draw();
   zap.vezi(table, {
-    get: () => ({ meas, zrak }),
+    get: () => ({ meas, zrak, nicla: B.nicla }),
     set: (d) => {
       meas.push(...(Array.isArray(d?.meas) ? d.meas : []).filter((m) => m && typeof m === "object"));
-      if (d?.zrak && typeof d.zrak === "object") for (const [k, v] of Object.entries(d.zrak)) if (Number.isFinite(v)) zrak[k] = v;
+      // Teža v zraku velja le z ničlo, s katero je izmerjena; star zapis brez podatka o ničli je ne obnovi (AUDIT-313).
+      if (typeof d?.nicla === "boolean") {
+        B.nicla = d.nicla;
+        if (d.zrak && typeof d.zrak === "object") for (const [k, v] of Object.entries(d.zrak)) if (Number.isFinite(v)) zrak[k] = v;
+        draw();
+      } else if (Object.keys(d?.zrak || {}).length) log.push("Shranjena sila v zraku nima podatka o ničli silomera. Valj dvigni nad gladino in silo v zraku zapiši znova.", "warn");
       redraw(), sync();
     },
   });

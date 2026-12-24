@@ -1,7 +1,8 @@
 // Generatorji za teme, ki prej niso imele nalog (kem-ss). Merila: docs/kakovost.md §2.
 // Kemija v gimnaziji, 1.–4. letnik: vezi, medmolekulske sile, plini, energija, hitrost, ravnotežje,
 // kisline in baze, titracija, redoks, elektrokemija, organska kemija, ponovitev in kemijsko računanje.
-import { NAMES, g } from "../rng.js";
+import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { dodatnaMesta, mestaPot, mestaVerige, mestaZa } from "../mesta.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { decimalke } from "./matura-util.js";
@@ -412,6 +413,7 @@ const genPlini = {
         const m = r.dec(1, 100, 1);
         const n = m / M;
         const V = n * VM;
+        const k = mestaZa(n, 4, (y) => y * VM, 2);
         return mk(
           r.pick([
             `Kolikšno prostornino zavzame $${tx(m)}\\ \\mathrm{g}$ ${gen} ($${f}$) pri normalnih pogojih? Uporabi $M(${f}) = ${Mtx(M)}\\ \\mathrm{g/mol}$ in ${VM_TXT}. ${zaokr(2)}`,
@@ -420,7 +422,7 @@ const genPlini = {
           num(V, "L", 2, [[m * VM, "Si maso pomnožil z V_m, ne da bi jo prej pretvoril v množino?"], [n, "To je množina v molih; izračunaj še prostornino."], [(m / VM) * M, "Si maso delil z V_m? Najprej izračunaj n = m / M."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
           "Najprej maso pretvori v množino, nato množino v prostornino.",
           [dat("m", tx(m), "g"), dat(`M(${f})`, Mtx(M), "g/mol"), VM_DAT], ["V"], ["n = \\dfrac{m}{M}", "V = n \\cdot V_m"],
-          [`$n = \\dfrac{m}{M} = \\dfrac{${qty(tx(m), "g")}}{${qty(Mtx(M), "g/mol")}} \\approx ${qty(tx(n, 4), "mol")}$`, `$V = n \\cdot V_m = ${tx(n, 4)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
+          [`$n = \\dfrac{m}{M} = \\dfrac{${qty(tx(m), "g")}}{${qty(Mtx(M), "g/mol")}} \\approx ${qty(tx(n, k), "mol")}$`, `$V = n \\cdot V_m = ${tx(n, k)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
         );
       }
       const n = r.dec(0.2, 3, 2);
@@ -448,12 +450,13 @@ const genPlini = {
       const pk = pb * 100;
       const n = (pk * V) / (R_GAS * Tk);
       const m = n * M;
+      const k = mestaZa(n, 3, (y) => y * M, 1);
       return mk(
         `Jeklenka s prostornino $${V}\\ \\mathrm{L}$ vsebuje ${PLIN[gen]} ($${f}$) pri absolutnem tlaku $${pb}\\ \\mathrm{bar}$ in $${t}\\ {}^\\circ\\mathrm{C}$. Kolikšna je masa plina v jeklenki? $M(${f}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${R_TXT}, $1\\ \\mathrm{bar} = 100\\ \\mathrm{kPa}$. Rezultat v gramih ${ROUND[1]}.`,
         num(m, "g", 1, [[(pk * V * M) / (R_GAS * t), "Si temperaturo vstavil v °C? Uporabi kelvine."], [(pb * V * M) / (R_GAS * Tk), "Si tlak pretvoril iz bar v kPa?"], [n, "To je množina v molih; pomnoži še z molsko maso."]]),
         "Iz plinske enačbe izračunaj množino, nato maso $m = n \\cdot M$.",
         [dat("V", V, "L"), dat("p", pb, "bar"), dat("t", t, "°C"), dat(`M(${f})`, Mtx(M), "g/mol"), R_DAT], ["m"], ["pV = nRT", "m = n \\cdot M", "T = t + 273"],
-        [`$p = ${pb}\\ \\mathrm{bar} = ${pk}\\ \\mathrm{kPa}$, $T = ${Tk}\\ \\mathrm{K}$`, `$n = \\dfrac{pV}{RT} = \\dfrac{${pk} \\cdot ${V}}{8{,}314 \\cdot ${Tk}}\\ \\mathrm{mol} \\approx ${qty(tx(n, 3), "mol")}$`, `$m = n \\cdot M = ${tx(n, 3)} \\cdot ${Mtx(M)}\\ \\mathrm{g} ${res(m, 1, "g")}$`]
+        [`$p = ${pb}\\ \\mathrm{bar} = ${pk}\\ \\mathrm{kPa}$, $T = ${Tk}\\ \\mathrm{K}$`, `$n = \\dfrac{pV}{RT} = \\dfrac{${pk} \\cdot ${V}}{8{,}314 \\cdot ${Tk}}\\ \\mathrm{mol} \\approx ${qty(tx(n, k), "mol")}$`, `$m = n \\cdot M = ${tx(n, k)} \\cdot ${Mtx(M)}\\ \\mathrm{g} ${res(m, 1, "g")}$`]
       );
     }
     if (kind === 1) {
@@ -559,6 +562,7 @@ const genEnergija = {
       const n = m / t.M;
       const Q = (n / t.c) * Math.abs(t.dH);
       const d = Q < 10 ? 1 : 0;
+      const k = mestaZa(n, 4, (y) => (y / t.c) * Math.abs(t.dH), d);
       const verb = t.dH < 0 ? "sprosti" : "porabi";
       const f = sp(t.key);
       return mk(
@@ -566,7 +570,7 @@ const genEnergija = {
         num(Q, "kJ", d, [[n * Math.abs(t.dH), `Si upošteval, da ΔH velja za ${t.c} mol ${spU(t.key)} (koeficient v enačbi)?`], [(m * Math.abs(t.dH)) / t.c, "Si maso pretvoril v množino (n = m / M)?"]]),
         "Maso pretvori v množino, nato poglej koeficient snovi v enačbi: $\\Delta H$ velja za toliko molov, kot kaže koeficient.",
         [dat("m", tx(m), "g"), dat(`M(${f})`, Mtx(t.M), "g/mol"), dat("\\Delta H", tx(t.dH), "kJ")], ["Q"], ["n = \\dfrac{m}{M}", `Q = \\dfrac{n}{${t.c}} \\cdot |\\Delta H|`],
-        [`$n = \\dfrac{${tx(m)}}{${Mtx(t.M)}}\\ \\mathrm{mol} \\approx ${qty(tx(n, 4), "mol")}$`, `V enačbi je koeficient ${t.c}: $${tx(t.dH)}\\ \\mathrm{kJ}$ velja za ${t.c} mol.`, `$Q = \\dfrac{${tx(n, 4)}}{${t.c}} \\cdot ${Math.abs(t.dH)}\\ \\mathrm{kJ} ${res(Q, d, "kJ")}$ (se ${verb})`]
+        [`$n = \\dfrac{${tx(m)}}{${Mtx(t.M)}}\\ \\mathrm{mol} \\approx ${qty(tx(n, k), "mol")}$`, `V enačbi je koeficient ${t.c}: $${tx(t.dH)}\\ \\mathrm{kJ}$ velja za ${t.c} mol.`, `$Q = \\dfrac{${tx(n, k)}}{${t.c}} \\cdot ${Math.abs(t.dH)}\\ \\mathrm{kJ} ${res(Q, d, "kJ")}$ (se ${verb})`]
       );
     }
     if (r.next() < 0.6) {
@@ -590,13 +594,14 @@ const genEnergija = {
     const Q = r.int(2, 60) * 50;
     const n = (Q / Math.abs(t.dH)) * t.c;
     const m = n * t.M;
+    const k = mestaZa(n, 4, (y) => y * t.M, 1);
     const f = sp(t.key);
     return mk(
       `${name} ${g(name, "potrebuje", "potrebuje")} $${Q}\\ \\mathrm{kJ}$ toplote. Koliko gramov ${t.gen} mora sežgati? Velja\n\n$$${eqTex(t.eq)},\\quad \\Delta H = ${tx(t.dH)}\\ \\mathrm{kJ}$$\n\n$M(${f}) = ${Mtx(t.M)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
       num(m, "g", 1, [[n, "To je množina v molih; pretvori jo še v maso."], [(Q / Math.abs(t.dH)) * t.M, `Si upošteval koeficient ${t.c} pred ${spU(t.key)} v enačbi?`]]),
       "Izračunaj, koliko molov snovi da zahtevano toploto (upoštevaj koeficient), nato množino pretvori v maso.",
       [dat("Q", Q, "kJ"), dat("\\Delta H", tx(t.dH), "kJ"), dat(`M(${f})`, Mtx(t.M), "g/mol")], ["m"], [`n = ${t.c > 1 ? `${t.c} \\cdot ` : ""}\\dfrac{Q}{|\\Delta H|}`, "m = n \\cdot M"],
-      [`$n = ${t.c > 1 ? `${t.c} \\cdot ` : ""}\\dfrac{${Q}}{${Math.abs(t.dH)}}\\ \\mathrm{mol} \\approx ${qty(tx(n, 4), "mol")}$`, `$m = n \\cdot M = ${tx(n, 4)} \\cdot ${Mtx(t.M)}\\ \\mathrm{g} ${res(m, 1, "g")}$`]
+      [`$n = ${t.c > 1 ? `${t.c} \\cdot ` : ""}\\dfrac{${Q}}{${Math.abs(t.dH)}}\\ \\mathrm{mol} \\approx ${qty(tx(n, k), "mol")}$`, `$m = n \\cdot M = ${tx(n, k)} \\cdot ${Mtx(t.M)}\\ \\mathrm{g} ${res(m, 1, "g")}$`]
     );
   },
 };
@@ -665,7 +670,7 @@ const genHitrost = {
           num(factor, null, 0, [[q * steps, `Si faktorje seštel? Vsak dvig za 10 °C hitrost pomnoži s ${q}.`], [q ** (steps + 1), "Preveri število korakov po 10 °C."]]),
           "Ugotovi, kolikokrat po $10\\ {}^\\circ\\mathrm{C}$ se temperatura dvigne; faktorji se množijo.",
           [dat("t_1", t1, "°C"), dat("t_2", t2, "°C"), dat("q", q)], ["\\dfrac{v_2}{v_1}"], ["\\dfrac{v_2}{v_1} = q^{\\Delta t / 10\\,^\\circ\\mathrm{C}}"],
-          [`$\\Delta t = ${t2} - ${t1} = ${t2 - t1}\\ {}^\\circ\\mathrm{C}$, to je ${steps} koraki po $10\\ {}^\\circ\\mathrm{C}$`, `$\\dfrac{v_2}{v_1} = ${q}^{${steps}} = ${factor}$`]
+          [`$\\Delta t = ${t2} - ${t1} = ${t2 - t1}\\ {}^\\circ\\mathrm{C}$, to ${verbOf(steps, "je", "sta", "so")} ${nOf(steps, "korak", "koraka", "koraki", "korakov")} po $10\\ {}^\\circ\\mathrm{C}$`, `$\\dfrac{v_2}{v_1} = ${q}^{${steps}} = ${factor}$`]
         );
       }
       const [eq, A, cA, B, cB] = r.pick(RATE_RX);
@@ -713,7 +718,7 @@ const genHitrost = {
       num(vB, "mol/(L·s)", 4, [[vA, "To je hitrost za snov z znano spremembo; preračunaj s koeficienti."], [(vA * cA) / cB, "Si razmerje koeficientov obrnil?"], [(dc * cB) / cA, "Si pozabil deliti s časom?"]], U_RATE_S),
       "Najprej izračunaj povprečno hitrost za snov, katere spremembo poznaš, nato jo preračunaj z razmerjem koeficientov.",
       [dat(`\\Delta c(${sp(A)})`, tx(dc), "mol/L"), dat("\\Delta t", dt, "s")], [`v(${sp(B)})`], ["v = \\dfrac{|\\Delta c|}{\\Delta t}", `\\dfrac{v(${sp(B)})}{v(${sp(A)})} = \\dfrac{${cB}}{${cA}}`],
-      [`$v(${sp(A)}) = \\dfrac{${tx(dc)}}{${dt}}\\ \\mathrm{mol/(L\\cdot s)} \\approx ${tx(vA, 5)}\\ \\mathrm{mol/(L\\cdot s)}$`, `$v(${sp(B)}) = v(${sp(A)}) \\cdot \\dfrac{${cB}}{${cA}} ${res(vB, 4, "mol/(L\\cdot s)")}$`]
+      [`$v(${sp(A)}) = \\dfrac{${tx(dc)}}{${dt}}\\ \\mathrm{mol/(L\\cdot s)} \\approx ${tx(vA, 5)}\\ \\mathrm{mol/(L\\cdot s)}$`, `$v(${sp(B)}) = v(${sp(A)}) \\cdot \\dfrac{${cB}}{${cA}} = \\dfrac{${tx(dc)}}{${dt}} \\cdot \\dfrac{${cB}}{${cA}}\\ \\mathrm{mol/(L\\cdot s)} ${res(vB, 4, "mol/(L\\cdot s)")}$`]
     );
   },
 };
@@ -843,12 +848,13 @@ const genRavnotezje = {
     const cP = (n0 - y) / V, cy = y / V;
     const K = (cy * cy) / cP;
     const d = kDec(K);
+    const k = 4 + dodatnaMesta((e) => roundHalfUp(cy, 4 + e) ** 2 / roundHalfUp(cP, 4 + e), K, d);
     return mk(
       `V posodo s prostornino $${V}\\ \\mathrm{L}$ damo $${tx(n0)}\\ \\mathrm{mol}$ $\\mathrm{PCl_5}$. V ravnotežju $\\mathrm{PCl_5 \\rightleftharpoons PCl_3 + Cl_2}$ je v posodi $${tx(y)}\\ \\mathrm{mol}$ $\\mathrm{Cl_2}$. Izračunaj $K_c$. ${zaokr(d)}`,
       num(K, null, d, [[(y * y) / (n0 - y), "V izraz za K vstavi koncentracije (n / V), ne množin."], [(cy * cy) / (n0 / V), "V imenovalec vstavi ravnotežno koncentracijo PCl₅."]]),
       "Ravnotežne množine izračunaj s tabelo, nato jih deli s prostornino posode.",
       [dat("V", V, "L"), dat("n_0(\\mathrm{PCl_5})", tx(n0), "mol"), dat("n(\\mathrm{Cl_2})", tx(y), "mol")], ["K_c"], ["K_c = \\dfrac{[\\mathrm{PCl_3}][\\mathrm{Cl_2}]}{[\\mathrm{PCl_5}]}", "c = \\dfrac{n}{V}"],
-      [`$n(\\mathrm{PCl_3}) = n(\\mathrm{Cl_2}) = ${tx(y)}\\ \\mathrm{mol}$, $n(\\mathrm{PCl_5}) = ${tx(n0)} - ${tx(y)} = ${tx(n0 - y, 2)}\\ \\mathrm{mol}$`, `$[\\mathrm{Cl_2}] = [\\mathrm{PCl_3}] = \\dfrac{${tx(y)}}{${V}} = ${tx(cy, 4)}\\ \\mathrm{mol/L}$, $[\\mathrm{PCl_5}] = \\dfrac{${tx(n0 - y, 2)}}{${V}} = ${tx(cP, 4)}\\ \\mathrm{mol/L}$`, `$K_c = \\dfrac{${tx(cy, 4)}^2}{${tx(cP, 4)}} ${res(K, d)}$`]
+      [`$n(\\mathrm{PCl_3}) = n(\\mathrm{Cl_2}) = ${tx(y)}\\ \\mathrm{mol}$, $n(\\mathrm{PCl_5}) = ${tx(n0)} - ${tx(y)} = ${tx(n0 - y, 2)}\\ \\mathrm{mol}$`, `$[\\mathrm{Cl_2}] = [\\mathrm{PCl_3}] = \\dfrac{${tx(y)}}{${V}} = ${tx(cy, k)}\\ \\mathrm{mol/L}$, $[\\mathrm{PCl_5}] = \\dfrac{${tx(n0 - y, 2)}}{${V}} = ${tx(cP, k)}\\ \\mathrm{mol/L}$`, `$K_c = \\dfrac{${tx(cy, k)}^2}{${Math.abs(roundHalfUp(roundHalfUp(cy, k) ** 2 / roundHalfUp(cP, k), d) - roundHalfUp(K, d)) < 1e-9 ? tx(cP, k) : `${tx(n0 - y, 2)}/${V}`}} ${res(K, d)}$`]
     );
   },
 };
@@ -941,6 +947,7 @@ const genKislineBaze = {
       const cOH = z * c;
       const pOH = -log10(cOH);
       const pH = 14 - pOH;
+      const k = mestaZa(pOH, 3, (y) => 14 - y, 2);
       return mk(
         r.pick([
           `Izračunaj pH raztopine ${gen} ($${sp(F)}$) s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$ pri $25\\ {}^\\circ\\mathrm{C}$. Hidroksid v vodi popolnoma disociira. ${zaokr(2)}`,
@@ -949,7 +956,7 @@ const genKislineBaze = {
         num(pH, null, 2, [[pOH, "To je pOH; pH izračunaš iz pH + pOH = 14."], [-log10(c), "Si izračunal pH iz koncentracije baze, kot da bi bila kislina?"], ...(z > 1 ? [[14 + log10(c), `Iz ene formulske enote ${spU(F)} nastaneta 2 iona OH⁻.`]] : [])]),
         "Baza da ione $\\mathrm{OH^-}$: izračunaj $c(\\mathrm{OH^-})$, nato pOH in na koncu pH.",
         [dat(`c(${sp(F)})`, tx(c), "mol/L")], ["\\mathrm{pH}"], ["c(\\mathrm{OH^-}) = z \\cdot c(\\text{baza})", "\\mathrm{pOH} = -\\log c(\\mathrm{OH^-})", "\\mathrm{pH} + \\mathrm{pOH} = 14"],
-        [z > 1 ? `$c(\\mathrm{OH^-}) = ${z} \\cdot ${tx(c)} = ${qty(tx(cOH), "mol/L")}$ (vsaka formulska enota da ${z} iona OH⁻)` : `$c(\\mathrm{OH^-}) = c(${sp(F)}) = ${qty(tx(cOH), "mol/L")}$`, `$\\mathrm{pOH} = -\\log ${tx(cOH)} \\approx ${tx(pOH, 3)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, 3)} ${res(pH, 2)}$`]
+        [z > 1 ? `$c(\\mathrm{OH^-}) = ${z} \\cdot ${tx(c)} = ${qty(tx(cOH), "mol/L")}$ (vsaka formulska enota da ${z} iona OH⁻)` : `$c(\\mathrm{OH^-}) = c(${sp(F)}) = ${qty(tx(cOH), "mol/L")}$`, `$\\mathrm{pOH} = -\\log ${tx(cOH)} \\approx ${tx(pOH, k)}$`, `$\\mathrm{pH} = 14 - ${tx(pOH, k)} ${res(pH, 2)}$`]
       );
     }
     const amph = r.pick(AMPH.filter((x) => x[1] === "A"));
@@ -974,9 +981,9 @@ const WEAK_ACIDS = [["CH3COOH", "etanojske kisline", 1.8, -5], ["HCOOH", "metano
 const topnaKislina = (F, c) => (F !== "C6H5COOH" ? c : c > 0.1 ? 0.02 : 0.01);
 const kTex = (m, e) => `${tx(m, 1)} \\cdot 10^{${e}}`;
 // štiri veljavna mesta, da se da iz prikazane vrednosti izračunati odgovor (0,000004 bi dalo drug pH)
-const veljavna = (x) => {
+const veljavna = (x, v = 3) => {
   const e = Math.floor(log10(x));
-  return x >= 0.001 ? tx(x, 3 - e) : `${tx(x / 10 ** e, 3)} \\cdot 10^{${e}}`;
+  return x >= 0.001 ? tx(x, v - e) : `${tx(x / 10 ** e, v)} \\cdot 10^{${e}}`;
 };
 const BUFFERS = [["CH3COOH", "CH3COONa", "etanojske kisline", "natrijevega etanoata", 4.74], ["HCOOH", "HCOONa", "metanojske kisline", "natrijevega metanoata", 3.74], ["NH4Cl", "NH3", "amonijevega klorida", "amoniaka", 9.25], ["NaH2PO4", "Na2HPO4", "natrijevega dihidrogenfosfata", "natrijevega hidrogenfosfata", 7.21]];
 
@@ -1032,7 +1039,7 @@ const genSibke = {
         num(al, "%", d, [[(Ka / c) * 100, "Si pozabil koreniti? α = √(K_a / c)."], [Math.sqrt(Ka * c) * 100, "Stopnja protolize je √(K_a / c), ne √(K_a · c)."]]),
         "Stopnja protolize je delež molekul kisline, ki oddajo proton: $\\alpha = \\dfrac{c(\\mathrm{H_3O^+})}{c}$.",
         [`K_a = ${kTex(m, e)}`, dat("c", tx(c), "mol/L")], ["\\alpha"], ["\\alpha = \\sqrt{\\dfrac{K_a}{c}}"],
-        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${veljavna(al / 100)}$`, `$\\alpha ${res(al, d, "\\%")}$`]
+        [`$\\alpha = \\sqrt{\\dfrac{${kTex(m, e)}}{${tx(c)}}} \\approx ${veljavna(al / 100, mestaPot(al / 100, 3, (y) => y * 100, d))}$`, `$\\alpha ${res(al, d, "\\%")}$`]
       );
     }
     const kind = r.int(0, 2);
@@ -1166,12 +1173,13 @@ const genTitracija = {
     const ct = r.pick([0.1, 0.2]);
     const n = m / 126.07;
     const V = ((2 * n) / ct) * 1000;
+    const k = mestaVerige(n, 2, 6, (y) => (y / ct) * 1000, 1);
     return mk(
       `Koliko mL raztopine NaOH s koncentracijo $${tx(ct)}\\ \\mathrm{mol/L}$ potrebujemo za nevtralizacijo $${tx(m)}\\ \\mathrm{g}$ oksalne kisline dihidrata ($\\mathrm{H_2C_2O_4 \\cdot 2H_2O}$, $M = 126{,}07\\ \\mathrm{g/mol}$)? Oksalna kislina je diprotonska. ${zaokr(1)}`,
       num(V, "mL", 1, [[V / 2, "Oksalna kislina odda dva protona: n(NaOH) = 2 · n(kisline)."], [V / 1000, "Prostornino zapiši v mL."], [V * 2, "n(NaOH) = 2 · n(kisline), ne 4 ·."]], { unitAlternatives: ["ml"] }),
       "Maso pretvori v množino kisline, iz enačbe razberi množino NaOH in izračunaj prostornino.",
       [dat("m", tx(m), "g"), dat("M", "126{,}07", "g/mol"), dat("c(\\mathrm{NaOH})", tx(ct), "mol/L")], ["V(\\mathrm{NaOH})"], ["n = \\dfrac{m}{M}", "n(\\mathrm{NaOH}) = 2\\,n(\\mathrm{H_2C_2O_4})", "V = \\dfrac{n}{c}"],
-      [`$\\mathrm{H_2C_2O_4 + 2NaOH \\rightarrow Na_2C_2O_4 + 2H_2O}$`, `$n(\\text{kislina}) = \\dfrac{${tx(m)}}{126{,}07} \\approx ${qty(tx(n, 6), "mol")}$, $n(\\mathrm{NaOH}) = ${qty(tx(2 * n, 6), "mol")}$`, `$V = \\dfrac{${tx(2 * n, 6)}}{${tx(ct)}}\\ \\mathrm{L} ${res(V, 1, "mL")}$`]
+      [`$\\mathrm{H_2C_2O_4 + 2NaOH \\rightarrow Na_2C_2O_4 + 2H_2O}$`, `$n(\\text{kislina}) = \\dfrac{${tx(m)}}{126{,}07} \\approx ${qty(tx(n, k), "mol")}$, $n(\\mathrm{NaOH}) = ${qty(tx(2 * n, k), "mol")}$`, `$V = \\dfrac{${tx(2 * n, k)}}{${tx(ct)}}\\ \\mathrm{L} ${res(V, 1, "mL")}$`]
     );
   },
 };
@@ -1348,15 +1356,16 @@ const genGalvanski = {
       const tm = r.int(5, 90);
       const m = (I * tm * 60 * M) / (z * F_CONST);
       const d = m < 1 ? 3 : 2;
+      const n = (I * tm * 60) / (z * F_CONST), k = mestaZa(n, 5, (y) => y * M, d);
       return mk(
         r.pick([
           `Pri elektrolizi raztopine soli ${gen} teče tok $${tx(I)}\\ \\mathrm{A}$ ${tm} minut. Koliko gramov ${gen} se izloči na katodi? $M(\\mathrm{${El}}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $F = 96\\,500\\ \\mathrm{C/mol}$, ion ima naboj $${z}+$. ${zaokr(d)}`,
           `${name} z elektrolizo prevleče kovinski predmet: skozi raztopino ionov $${sp(`${El}^${z > 1 ? z : ""}+`)}$ ${tm} minut teče tok $${tx(I)}\\ \\mathrm{A}$. Kolikšna masa ${gen} se izloči na predmetu? $M(\\mathrm{${El}}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $F = 96\\,500\\ \\mathrm{C/mol}$. ${zaokr(d)}`,
         ]),
-        num(m, "g", d, [[(I * tm * M) / (z * F_CONST), "Si čas pretvoril v sekunde?"], [(I * tm * 60 * M) / F_CONST, `Za izločitev enega atoma ${El} so potrebni ${z} elektroni (z = ${z}).`], [(I * tm * 60) / (z * F_CONST), "To je množina v molih; pomnoži še z molsko maso."]]),
+        num(m, "g", d, [[(I * tm * M) / (z * F_CONST), "Si čas pretvoril v sekunde?"], [(I * tm * 60 * M) / F_CONST, `Za izločitev enega atoma ${El} ${verbOf(z, "je potreben", "sta potrebna", "so potrebni", "je potrebnih")} ${nOf(z, "elektron", "elektrona", "elektroni", "elektronov")} (z = ${z}).`], [(I * tm * 60) / (z * F_CONST), "To je množina v molih; pomnoži še z molsko maso."]]),
         "Izračunaj naboj $Q = I \\cdot t$ (čas v sekundah), nato množino elektronov in kovine.",
         [dat("I", tx(I), "A"), dat("t", tm, "min"), dat(`M(\\mathrm{${El}})`, Mtx(M), "g/mol"), "F = 96\\,500\\ \\mathrm{C/mol}"], ["m"], ["Q = I \\cdot t", "m = \\dfrac{Q \\cdot M}{z \\cdot F}"],
-        [`$t = ${tm}\\ \\mathrm{min} = ${tm * 60}\\ \\mathrm{s}$, $Q = ${tx(I)} \\cdot ${tm * 60} = ${qty(tx(I * tm * 60), "C")}$`, `$n(\\mathrm{${El}}) = \\dfrac{Q}{z F} = \\dfrac{${tx(I * tm * 60)}}{${z} \\cdot 96\\,500} \\approx ${qty(tx((I * tm * 60) / (z * F_CONST), 5), "mol")}$`, `$m = n \\cdot M ${res(m, d, "g")}$`]
+        [`$t = ${tm}\\ \\mathrm{min} = ${tm * 60}\\ \\mathrm{s}$, $Q = ${tx(I)} \\cdot ${tm * 60} = ${qty(tx(I * tm * 60), "C")}$`, `$n(\\mathrm{${El}}) = \\dfrac{Q}{z F} = \\dfrac{${tx(I * tm * 60)}}{${z} \\cdot 96\\,500} \\approx ${qty(tx(n, k), "mol")}$`, `$m = n \\cdot M = ${tx(n, k)} \\cdot ${Mtx(M)}\\ \\mathrm{g} ${res(m, d, "g")}$`]
       );
     }
     const kind = r.int(0, 2);
@@ -1367,10 +1376,10 @@ const genGalvanski = {
       const t = (m * z * F_CONST) / (M * I) / 60;
       return mk(
         `Koliko minut mora teči tok $${tx(I)}\\ \\mathrm{A}$, da se na katodi izloči $${tx(m)}\\ \\mathrm{g}$ ${gen} iz raztopine ionov $${sp(`${El}^${z > 1 ? z : ""}+`)}$? $M(\\mathrm{${El}}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $F = 96\\,500\\ \\mathrm{C/mol}$. ${zaokr(1)}`,
-        num(t, "min", 1, [[t * 60, "Čas v sekundah pretvori v minute."], [t / z, `Za en atom ${El} so potrebni ${z} elektroni.`]]),
+        num(t, "min", 1, [[t * 60, "Čas v sekundah pretvori v minute."], [t / z, `Za en atom ${El} ${verbOf(z, "je potreben", "sta potrebna", "so potrebni", "je potrebnih")} ${nOf(z, "elektron", "elektrona", "elektroni", "elektronov")}.`]]),
         "Izračunaj množino kovine, iz nje potrebni naboj $Q = z \\cdot n \\cdot F$ in nato čas $t = Q/I$.",
         [dat("m", tx(m), "g"), dat("I", tx(I), "A"), dat(`M(\\mathrm{${El}})`, Mtx(M), "g/mol"), "F = 96\\,500\\ \\mathrm{C/mol}"], ["t"], ["n = \\dfrac{m}{M}", "Q = z \\cdot n \\cdot F", "t = \\dfrac{Q}{I}"],
-        [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 5), "mol")}$`, `$Q = ${z} \\cdot ${tx(m / M, 5)} \\cdot 96\\,500 \\approx ${qty(tx((m * z * F_CONST) / M, 0), "C")}$`, `$t = \\dfrac{Q}{I} \\approx ${qty(tx(t * 60, 0), "s")} ${res(t, 1, "min")}$`]
+        [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, mestaZa(m / M, 5, (y) => (y * z * F_CONST) / I / 60, 1)), "mol")}$`, `$Q = ${z} \\cdot ${tx(m / M, mestaZa(m / M, 5, (y) => (y * z * F_CONST) / I / 60, 1))} \\cdot 96\\,500 \\approx ${qty(tx(t * 60 * I, mestaZa(t * 60 * I, 0, (y) => y / I / 60, 1)), "C")}$`, `$t = \\dfrac{Q}{I} \\approx ${qty(tx(t * 60, mestaZa(t * 60, 0, (y) => y / 60, 1)), "s")} ${res(t, 1, "min")}$`]
       );
     }
     if (kind === 1) {
@@ -1391,12 +1400,13 @@ const genGalvanski = {
     const tm = r.int(10, 60);
     const n = (I * tm * 60) / (gas[2] * F_CONST);
     const V = n * VM * 1000;
+    const k = mestaZa(n, 6, (y) => y * VM * 1000, 1);
     return mk(
-      `Pri elektrolizi vode (z dodatkom $\\mathrm{Na_2SO_4}$) teče tok $${tx(I)}\\ \\mathrm{A}$ ${tm} minut. Koliko mL ${gas[1]} nastane na ${gas[3]} pri normalnih pogojih? Za nastanek ene molekule $${sp(gas[0])}$ so potrebni ${gas[2]} elektroni; $F = 96\\,500\\ \\mathrm{C/mol}$, ${VM_TXT}. ${zaokr(1)}`,
-      num(V, "mL", 1, [[V / 60, "Si čas pretvoril v sekunde?"], [V * gas[2], `Za eno molekulo ${spU(gas[0])} so potrebni ${gas[2]} elektroni.`], [V / 1000, "Prostornino zapiši v mL."]], { unitAlternatives: ["ml", "cm3", "cm³"] }),
+      `Pri elektrolizi vode (z dodatkom $\\mathrm{Na_2SO_4}$) teče tok $${tx(I)}\\ \\mathrm{A}$ ${tm} minut. Koliko mL ${gas[1]} nastane na ${gas[3]} pri normalnih pogojih? Za nastanek ene molekule $${sp(gas[0])}$ ${verbOf(gas[2], "je potreben", "sta potrebna", "so potrebni", "je potrebnih")} ${nOf(gas[2], "elektron", "elektrona", "elektroni", "elektronov")}; $F = 96\\,500\\ \\mathrm{C/mol}$, ${VM_TXT}. ${zaokr(1)}`,
+      num(V, "mL", 1, [[V / 60, "Si čas pretvoril v sekunde?"], [V * gas[2], `Za eno molekulo ${spU(gas[0])} ${verbOf(gas[2], "je potreben", "sta potrebna", "so potrebni", "je potrebnih")} ${nOf(gas[2], "elektron", "elektrona", "elektroni", "elektronov")}.`], [V / 1000, "Prostornino zapiši v mL."]], { unitAlternatives: ["ml", "cm3", "cm³"] }),
       "Naboj $Q = I \\cdot t$ deli z $F$ in dobiš množino elektronov; nato upoštevaj, koliko elektronov potrebuje ena molekula plina.",
       [dat("I", tx(I), "A"), dat("t", tm, "min"), dat("z", gas[2]), "F = 96\\,500\\ \\mathrm{C/mol}", VM_DAT], ["V"], ["Q = I \\cdot t", "n = \\dfrac{Q}{z F}", "V = n \\cdot V_m"],
-      [`$Q = ${tx(I)} \\cdot ${tm * 60}\\ \\mathrm{s} = ${qty(tx(I * tm * 60), "C")}$`, `$n(${sp(gas[0])}) = \\dfrac{${tx(I * tm * 60)}}{${gas[2]} \\cdot 96\\,500} \\approx ${qty(tx(n, 6), "mol")}$`, `$V = ${tx(n, 6)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 1, "mL")}$`]
+      [`$Q = ${tx(I)} \\cdot ${tm * 60}\\ \\mathrm{s} = ${qty(tx(I * tm * 60), "C")}$`, `$n(${sp(gas[0])}) = \\dfrac{${tx(I * tm * 60)}}{${gas[2]} \\cdot 96\\,500} \\approx ${qty(tx(n, k), "mol")}$`, `$V = ${tx(n, k)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 1, "mL")}$`]
     );
   },
 };
@@ -1483,7 +1493,7 @@ const genOgljikovodiki = {
       const n = r.int(3, 12);
       const h = 2 * n + k;
       return mk(
-        r.pick([`Koliko atomov vodika ima molekula nerazvejanega ${sg} z ${n} atomi ogljika?`, `${name} ${g(name, "piše", "piše")} molekulsko formulo ${sg}, ki ima ${n} atomov ogljika. Koliko atomov H zapiše?`]),
+        r.pick([`Koliko atomov vodika ima molekula nerazvejanega ${sg} z ${n} atomi ogljika?`, `${name} ${g(name, "piše", "piše")} molekulsko formulo ${sg}, ki ima ${nOf(n, "atom", "atoma", "atome", "atomov")} ogljika. Koliko atomov H zapiše?`]),
         num(h, null, null, SERIES.filter((x) => x[0] !== s).map((x) => [2 * n + x[2], `To je formula za ${x[0]}e; ${sg} ima formulo C_nH_${k === 2 ? "2n+2" : k === 0 ? "2n" : "2n−2"}.`])),
         "Uporabi splošno formulo homologne vrste: alkani $\\mathrm{C_nH_{2n+2}}$, alkeni $\\mathrm{C_nH_{2n}}$, alkini $\\mathrm{C_nH_{2n-2}}$.",
         [dat("n(\\mathrm{C})", n)], ["n(\\mathrm{H})"], [`\\mathrm{C}_n\\mathrm{H}_{2n${k === 2 ? "+2" : k === 0 ? "" : "-2"}}`],
@@ -1529,12 +1539,13 @@ const genOgljikovodiki = {
     const M = mCH(x, y);
     const m = r.dec(1, 50, 1);
     const V = (m / M) * x * VM;
+    const k = mestaVerige(m / M, x, 4, (y) => y * VM, 2);
     return mk(
       `Koliko litrov $\\mathrm{CO_2}$ (pri normalnih pogojih) nastane pri popolnem gorenju $${tx(m)}\\ \\mathrm{g}$ ${ime.replace(/an$/, "ana").replace(/en$/, "ena").replace(/in$/, "ina")} ($${sp(F)}$)? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(2)}`,
       num(V, "L", 2, [[(m / M) * VM, `Iz 1 mol ${spU(F)} nastane ${x} mol CO₂.`], [(m / M) * (y / 2) * VM, "To je prostornina vodne pare; vprašanje je o CO₂."], [m * x * VM, "Najprej maso pretvori v množino."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
       "Maso ogljikovodika pretvori v množino; vsak atom C da eno molekulo $\\mathrm{CO_2}$.",
       [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), VM_DAT], ["V(\\mathrm{CO_2})"], ["n = \\dfrac{m}{M}", `n(\\mathrm{CO_2}) = ${x}\\,n(${sp(F)})`, "V = n \\cdot V_m"],
-      [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 4), "mol")}$`, `$n(\\mathrm{CO_2}) = ${x} \\cdot ${tx(m / M, 4)} \\approx ${qty(tx((m / M) * x, 4), "mol")}$`, `$V = ${tx((m / M) * x, 4)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
+      [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, k), "mol")}$`, `$n(\\mathrm{CO_2}) = ${x} \\cdot ${tx(m / M, k)} \\approx ${qty(tx((m / M) * x, k), "mol")}$`, `$V = ${tx((m / M) * x, k)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
     );
   },
 };
@@ -1714,12 +1725,13 @@ const genHaloAlk = {
       }
       const m = r.int(10, 500);
       const mE = (m / 180.16) * 2 * 46.07;
+      const mest = mestaVerige(m / 180.16, 2, 4, (y) => y * 46.07, 1);
       return mk(
         r.pick([`Pri alkoholnem vrenju glukoze poteče reakcija $\\mathrm{C_6H_{12}O_6 \\rightarrow 2C_2H_5OH + 2CO_2}$. Koliko gramov etanola nastane iz $${m}\\ \\mathrm{g}$ glukoze? $M(\\mathrm{C_6H_{12}O_6}) = 180{,}16\\ \\mathrm{g/mol}$, $M(\\mathrm{C_2H_5OH}) = 46{,}07\\ \\mathrm{g/mol}$. ${zaokr(1)}`, `${name} ${g(name, "pripravlja", "pripravlja")} domači jabolčnik. Sok vsebuje $${m}\\ \\mathrm{g}$ glukoze, ki popolnoma prevre: $\\mathrm{C_6H_{12}O_6 \\rightarrow 2C_2H_5OH + 2CO_2}$. Koliko gramov etanola nastane? $M(\\mathrm{C_6H_{12}O_6}) = 180{,}16\\ \\mathrm{g/mol}$, $M(\\mathrm{C_2H_5OH}) = 46{,}07\\ \\mathrm{g/mol}$. ${zaokr(1)}`]),
         num(mE, "g", 1, [[mE / 2, "Iz 1 mol glukoze nastaneta 2 mol etanola."], [(m / 180.16) * 2, "To je množina etanola; pomnoži še z molsko maso."], [m / 2, "Mase se ne delijo po koeficientih; računaj z množino."]]),
         "Maso glukoze pretvori v množino, z razmerjem iz enačbe izračunaj množino etanola in jo pretvori v maso.",
         [dat("m(\\mathrm{C_6H_{12}O_6})", m, "g"), dat("M(\\mathrm{C_6H_{12}O_6})", "180{,}16", "g/mol"), dat("M(\\mathrm{C_2H_5OH})", "46{,}07", "g/mol")], ["m(\\mathrm{C_2H_5OH})"], ["n = \\dfrac{m}{M}", "n(\\mathrm{C_2H_5OH}) = 2\\,n(\\mathrm{C_6H_{12}O_6})", "m = n \\cdot M"],
-        [`$n(\\text{glukoza}) = \\dfrac{${m}}{180{,}16} \\approx ${qty(tx(m / 180.16, 4), "mol")}$`, `$n(\\text{etanol}) = 2 \\cdot ${tx(m / 180.16, 4)} = ${qty(tx((2 * m) / 180.16, 4), "mol")}$`, `$m = ${tx((2 * m) / 180.16, 4)} \\cdot 46{,}07\\ \\mathrm{g} ${res(mE, 1, "g")}$`]
+        [`$n(\\text{glukoza}) = \\dfrac{${m}}{180{,}16} \\approx ${qty(tx(m / 180.16, mest), "mol")}$`, `$n(\\text{etanol}) = 2 \\cdot ${tx(m / 180.16, mest)} = ${qty(tx((2 * m) / 180.16, mest), "mol")}$`, `$m = ${tx((2 * m) / 180.16, mest)} \\cdot 46{,}07\\ \\mathrm{g} ${res(mE, 1, "g")}$`]
       );
     }
     const k = r.int(0, 2);
@@ -1727,12 +1739,13 @@ const genHaloAlk = {
       const V = r.int(50, 900);
       const nH2 = V / 1000 / VM;
       const m = 2 * nH2 * 46.07;
+      const mest = mestaVerige(nH2, 2, 5, (x) => x * 46.07, 2);
       return mk(
         `Natrij reagira z etanolom: $\\mathrm{2C_2H_5OH + 2Na \\rightarrow 2C_2H_5ONa + H_2}$. Koliko gramov etanola zreagira, če nastane $${V}\\ \\mathrm{mL}$ vodika (normalni pogoji)? $M(\\mathrm{C_2H_5OH}) = 46{,}07\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(2)}`,
         num(m, "g", 2, [[m / 2, "Iz 2 mol etanola nastane 1 mol H₂ – etanola je dvakrat več."], [m * 1000, "Prostornino v mL pretvori v L."], [2 * nH2, "To je množina etanola; pomnoži še z M."]]),
         "Prostornino vodika pretvori v množino; iz enačbe sledi, da je etanola dvakrat več.",
         [dat("V(\\mathrm{H_2})", V, "mL"), dat("M(\\mathrm{C_2H_5OH})", "46{,}07", "g/mol"), VM_DAT], ["m(\\mathrm{C_2H_5OH})"], ["n = \\dfrac{V}{V_m}", "n(\\mathrm{C_2H_5OH}) = 2\\,n(\\mathrm{H_2})", "m = n \\cdot M"],
-        [`$n(\\mathrm{H_2}) = \\dfrac{${tx(V / 1000)}\\ \\mathrm{L}}{22{,}4\\ \\mathrm{L/mol}} \\approx ${qty(tx(nH2, 5), "mol")}$`, `$n(\\text{etanol}) = 2 \\cdot ${tx(nH2, 5)} = ${qty(tx(2 * nH2, 5), "mol")}$`, `$m = ${tx(2 * nH2, 5)} \\cdot 46{,}07\\ \\mathrm{g} ${res(m, 2, "g")}$`]
+        [`$n(\\mathrm{H_2}) = \\dfrac{${tx(V / 1000)}\\ \\mathrm{L}}{22{,}4\\ \\mathrm{L/mol}} \\approx ${qty(tx(nH2, mest), "mol")}$`, `$n(\\text{etanol}) = 2 \\cdot ${tx(nH2, mest)} = ${qty(tx(2 * nH2, mest), "mol")}$`, `$m = ${tx(2 * nH2, mest)} \\cdot 46{,}07\\ \\mathrm{g} ${res(m, 2, "g")}$`]
       );
     }
     if (k === 1) {
@@ -1741,23 +1754,25 @@ const genHaloAlk = {
       const mth = (m1 / Ma) * Mp;
       const m2 = roundHalfUp(mth * r.dec(0.5, 0.92, 2), 1);
       const y = (m2 / mth) * 100;
+      const [k, kt] = [mestaZa(m1 / Ma, 4, (x) => (m2 / (x * Mp)) * 100, 1), mestaZa(mth, 2, (x) => (m2 / x) * 100, 1)];
       return mk(
         `Iz $${tx(m1)}\\ \\mathrm{g}$ ${alc} ${name} ${g(name, "pripravi", "pripravi")} $${tx(m2)}\\ \\mathrm{g}$ ${prod} po reakciji $\\mathrm{${eqT}}$. Kolikšen je izkoristek reakcije v %? $M(\\text{alkohol}) = ${Mtx(Ma)}\\ \\mathrm{g/mol}$, $M(\\text{produkt}) = ${Mtx(Mp)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
         num(y, "%", 1, [[(m2 / m1) * 100, "Ne primerjaj mas reaktanta in produkta; izračunaj teoretično maso produkta."], [mth, "To je teoretična masa produkta; izračunaj še izkoristek."]]),
         "Izračunaj teoretično maso produkta (razmerje 1 : 1), nato izkoristek = dejanska / teoretična masa.",
         [dat("m(\\text{alkohol})", tx(m1), "g"), dat("m(\\text{produkt})", tx(m2), "g"), dat("M(\\text{alkohol})", Mtx(Ma), "g/mol"), dat("M(\\text{produkt})", Mtx(Mp), "g/mol")], ["\\eta"], ["n(\\text{produkt}) = n(\\text{alkohol})", "\\eta = \\dfrac{m_\\text{dejanska}}{m_\\text{teoretična}} \\cdot 100\\ \\%"],
-        [`$n = \\dfrac{${tx(m1)}}{${Mtx(Ma)}} \\approx ${qty(tx(m1 / Ma, 4), "mol")}$`, `$m_\\text{teor} = ${tx(m1 / Ma, 4)} \\cdot ${Mtx(Mp)} \\approx ${qty(tx(mth, 2), "g")}$`, `$\\eta = \\dfrac{${tx(m2)}}{${tx(mth, 2)}} \\cdot 100\\ \\% ${res(y, 1, "\\%")}$`]
+        [`$n = \\dfrac{${tx(m1)}}{${Mtx(Ma)}} \\approx ${qty(tx(m1 / Ma, k), "mol")}$`, `$m_\\text{teor} = ${tx(m1 / Ma, k)} \\cdot ${Mtx(Mp)} \\approx ${qty(tx(mth, kt), "g")}$`, `$\\eta = \\dfrac{${tx(m2)}}{${tx(mth, kt)}} \\cdot 100\\ \\% ${res(y, 1, "\\%")}$`]
       );
     }
     const [alc, F, x, M] = r.pick([["etanola", "C2H5OH", 2, 46.07], ["metanola", "CH3OH", 1, 32.04], ["propan-1-ola", "C3H7OH", 3, 60.1], ["butan-1-ola", "C4H9OH", 4, 74.12]]);
     const m = r.dec(2, 100, 1);
+    const mest = mestaVerige(m / M, x, 4, (y) => y * VM, 2);
     const V = (m / M) * x * VM;
     return mk(
       `${name} ${g(name, "sežge", "sežge")} $${tx(m)}\\ \\mathrm{g}$ ${alc} ($${sp(F)}$). Koliko litrov $\\mathrm{CO_2}$ nastane pri normalnih pogojih? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(2)}`,
       num(V, "L", 2, [[(m / M) * VM, `Iz 1 mol ${spU(F)} nastane ${x} mol CO₂.`], [m * x * VM, "Najprej maso pretvori v množino."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
       "Zapiši enačbo gorenja alkohola; vsak atom C da eno molekulo $\\mathrm{CO_2}$.",
       [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), VM_DAT], ["V(\\mathrm{CO_2})"], ["n = \\dfrac{m}{M}", `n(\\mathrm{CO_2}) = ${x}\\,n(\\text{alkohol})`, "V = n \\cdot V_m"],
-      [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 4), "mol")}$`, `$n(\\mathrm{CO_2}) = ${x} \\cdot ${tx(m / M, 4)} \\approx ${qty(tx((m / M) * x, 4), "mol")}$`, `$V = ${tx((m / M) * x, 4)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
+      [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, mest), "mol")}$`, `$n(\\mathrm{CO_2}) = ${x} \\cdot ${tx(m / M, mest)} \\approx ${qty(tx((m / M) * x, mest), "mol")}$`, `$V = ${tx((m / M) * x, mest)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
     );
   },
 };
@@ -1844,34 +1859,37 @@ const genKarbonil = {
     if (k === 0) {
       const m = r.dec(0.5, 5, 2);
       const mAg = (m / M) * 2 * 107.87;
+      const mest = mestaVerige(m / M, 2, 5, (y) => y * 107.87, 2);
       return mk(
         `${name} ${g(name, "izvede", "izvede")} Tollensov preizkus s $${tx(m)}\\ \\mathrm{g}$ ${ald}: $\\mathrm{RCHO + 2Ag^+ + \\ldots \\rightarrow RCOO^- + 2Ag + \\ldots}$. Koliko gramov srebra se izloči? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $M(\\mathrm{Ag}) = 107{,}87\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
         num(mAg, "g", 2, [[mAg / 2, "Na 1 mol aldehida se izločita 2 mol srebra."], [(m / M) * 2, "To je množina srebra; pomnoži še z M(Ag)."]]),
         "Maso aldehida pretvori v množino; srebra nastane dvakrat več (molsko).",
         [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), dat("M(\\mathrm{Ag})", "107{,}87", "g/mol")], ["m(\\mathrm{Ag})"], ["n(\\mathrm{Ag}) = 2\\,n(\\text{aldehid})", "m = n \\cdot M"],
-        [`$n(\\text{aldehid}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 5), "mol")}$`, `$n(\\mathrm{Ag}) = 2 \\cdot ${tx(m / M, 5)} \\approx ${qty(tx((2 * m) / M, 5), "mol")}$`, `$m(\\mathrm{Ag}) = ${tx((2 * m) / M, 5)} \\cdot 107{,}87\\ \\mathrm{g} ${res(mAg, 2, "g")}$`]
+        [`$n(\\text{aldehid}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, mest), "mol")}$`, `$n(\\mathrm{Ag}) = 2 \\cdot ${tx(m / M, mest)} \\approx ${qty(tx((2 * m) / M, mest), "mol")}$`, `$m(\\mathrm{Ag}) = ${tx((2 * m) / M, mest)} \\cdot 107{,}87\\ \\mathrm{g} ${res(mAg, 2, "g")}$`]
       );
     }
     if (k === 1) {
       const m = r.dec(0.5, 3, 2);
       const mAg = roundHalfUp((m / M) * 2 * 107.87, 2);
       const Mx = (2 * 107.87 * m) / mAg;
+      const d = mestaZa(mAg / 107.87 / 2, 5, (y) => m / y, 1);
       return mk(
         `$${tx(m)}\\ \\mathrm{g}$ neznanega nasičenega aldehida (ne metanala) da pri Tollensovem preizkusu $${tx(mAg, 2)}\\ \\mathrm{g}$ srebra ($\\mathrm{RCHO \\rightarrow 2Ag}$). Izračunaj molsko maso aldehida. $M(\\mathrm{Ag}) = 107{,}87\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
         num(Mx, "g/mol", 1, [[Mx / 2, "Na 1 mol aldehida nastaneta 2 mol srebra; aldehida je pol manj."], [(107.87 * mAg) / m, "Preveri, kaj deliš: M = m(aldehid) / n(aldehid)."]], U_GMOL),
         "Iz mase srebra izračunaj množino srebra, iz nje množino aldehida in nato $M = m/n$.",
         [dat("m(\\text{aldehid})", tx(m), "g"), dat("m(\\mathrm{Ag})", tx(mAg, 2), "g"), dat("M(\\mathrm{Ag})", "107{,}87", "g/mol")], ["M(\\text{aldehid})"], ["n(\\text{aldehid}) = \\dfrac{1}{2}\\,n(\\mathrm{Ag})", "M = \\dfrac{m}{n}"],
-        [`$n(\\mathrm{Ag}) = \\dfrac{${tx(mAg, 2)}}{107{,}87} \\approx ${qty(tx(mAg / 107.87, 5), "mol")}$`, `$n(\\text{aldehid}) = ${qty(tx(mAg / 107.87 / 2, 5), "mol")}$`, `$M = \\dfrac{${tx(m)}}{${tx(mAg / 107.87 / 2, 5)}} ${res(Mx, 1, "g/mol")}$ (to je ${ald.replace(/a$/, "")}, $${sp(F)}$)`]
+        [`$n(\\mathrm{Ag}) = \\dfrac{${tx(mAg, 2)}}{107{,}87} \\approx ${qty(tx(mAg / 107.87, d), "mol")}$`, `$n(\\text{aldehid}) = ${qty(tx(mAg / 107.87 / 2, d), "mol")}$`, `$M = \\dfrac{${tx(m)}}{${tx(mAg / 107.87 / 2, d)}} ${res(Mx, 1, "g/mol")}$ (to je ${ald.replace(/a$/, "")}, $${sp(F)}$)`]
       );
     }
     const m = r.dec(0.5, 5, 2);
     const mCu = (m / M) * 143.09;
+    const mest = mestaZa(m / M, 5, (y) => y * 143.09, 2);
     return mk(
       `Pri Fehlingovem preizkusu ${ald} nastane rdeča oborina $\\mathrm{Cu_2O}$: $\\mathrm{RCHO + 2Cu^{2+} + \\ldots \\rightarrow RCOO^- + Cu_2O + \\ldots}$. Koliko gramov $\\mathrm{Cu_2O}$ nastane iz $${tx(m)}\\ \\mathrm{g}$ aldehida? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $M(\\mathrm{Cu_2O}) = 143{,}09\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
       num(mCu, "g", 2, [[mCu * 2, "Na 1 mol aldehida nastane 1 mol Cu₂O (v njem sta 2 atoma Cu)."], [(m / M) * 63.55 * 2, "Iščemo maso Cu₂O, ne bakra."]]),
       "Množina $\\mathrm{Cu_2O}$ je enaka množini aldehida (razmerje 1 : 1).",
       [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), dat("M(\\mathrm{Cu_2O})", "143{,}09", "g/mol")], ["m(\\mathrm{Cu_2O})"], ["n(\\mathrm{Cu_2O}) = n(\\text{aldehid})", "m = n \\cdot M"],
-      [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 5), "mol")}$`, `$m(\\mathrm{Cu_2O}) = ${tx(m / M, 5)} \\cdot 143{,}09\\ \\mathrm{g} ${res(mCu, 2, "g")}$`]
+      [`$n = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, mest), "mol")}$`, `$m(\\mathrm{Cu_2O}) = ${tx(m / M, mest)} \\cdot 143{,}09\\ \\mathrm{g} ${res(mCu, 2, "g")}$`]
     );
   },
 };
@@ -1917,24 +1935,26 @@ const genKarboksilne = {
       if (k < 0.35) {
         const m = r.dec(1, 20, 1);
         const mNa = (m / M_ACID[a]) * 40.0;
+        const d = mestaZa(m / M_ACID[a], 4, (y) => y * 40, 2);
         return mk(
           r.pick([`Koliko gramov NaOH potrebujemo za nevtralizacijo $${tx(m)}\\ \\mathrm{g}$ ${ACID_N[a]} ($${sp(ACID_F[a])}$)? $M(${sp(ACID_F[a])}) = ${Mtx(M_ACID[a])}\\ \\mathrm{g/mol}$, $M(\\mathrm{NaOH}) = 40{,}00\\ \\mathrm{g/mol}$. ${zaokr(2)}`, `${name} ${g(name, "nevtralizira", "nevtralizira")} $${tx(m)}\\ \\mathrm{g}$ ${ACID_N[a]} z natrijevim hidroksidom. Koliko gramov NaOH porabi? $M(${sp(ACID_F[a])}) = ${Mtx(M_ACID[a])}\\ \\mathrm{g/mol}$, $M(\\mathrm{NaOH}) = 40{,}00\\ \\mathrm{g/mol}$. ${zaokr(2)}`]),
           num(mNa, "g", 2, [[m, "Mase reaktantov niso enake; enake so množine (1 : 1)."], [m / M_ACID[a], "To je množina NaOH; pomnoži še z M(NaOH)."], [2 * mNa, "Monokarboksilna kislina odda en proton: razmerje 1 : 1."]]),
           "Karboksilna kislina z eno skupino COOH reagira z NaOH v razmerju 1 : 1.",
           [dat("m", tx(m), "g"), dat(`M(${sp(ACID_F[a])})`, Mtx(M_ACID[a]), "g/mol"), dat("M(\\mathrm{NaOH})", "40{,}00", "g/mol")], ["m(\\mathrm{NaOH})"], ["\\mathrm{RCOOH + NaOH \\rightarrow RCOONa + H_2O}", "n(\\mathrm{NaOH}) = n(\\mathrm{RCOOH})"],
-          [`$n = \\dfrac{${tx(m)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m / M_ACID[a], 4), "mol")}$`, `$m(\\mathrm{NaOH}) = ${tx(m / M_ACID[a], 4)} \\cdot 40{,}00\\ \\mathrm{g} ${res(mNa, 2, "g")}$`]
+          [`$n = \\dfrac{${tx(m)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m / M_ACID[a], d), "mol")}$`, `$m(\\mathrm{NaOH}) = ${tx(m / M_ACID[a], d)} \\cdot 40{,}00\\ \\mathrm{g} ${res(mNa, 2, "g")}$`]
         );
       }
       if (k < 0.7) {
         const Me = roundHalfUp(M_ACID[a] + M_ALC[b] - 18.02, 2);
         const m = r.dec(2, 30, 1);
         const mE = (m / M_ACID[a]) * Me;
+        const d = mestaZa(m / M_ACID[a], 4, (y) => y * Me, 1);
         return mk(
           `Iz $${tx(m)}\\ \\mathrm{g}$ ${ACID_N[a]} in prebitka ${ALC_GEN[b]} nastane ester ${ALKYL[b]} ${OAT[a]}. Koliko gramov estra nastane, če kislina popolnoma zreagira? $M(\\text{kislina}) = ${Mtx(M_ACID[a])}\\ \\mathrm{g/mol}$, $M(\\text{ester}) = ${Mtx(Me)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
           num(mE, "g", 1, [[m, "Masa se ne ohrani v razmerju 1 : 1; računaj z množino."], [(m / M_ACID[a]) * (Me + 18.02), "Pri estrenju se odcepi voda – uporabi dano molsko maso estra."]]),
           "Kislina in ester sta v razmerju 1 : 1 (množinsko). Maso kisline pretvori v množino in nato v maso estra.",
           [dat("m(\\text{kislina})", tx(m), "g"), dat("M(\\text{kislina})", Mtx(M_ACID[a]), "g/mol"), dat("M(\\text{ester})", Mtx(Me), "g/mol")], ["m(\\text{ester})"], ["\\mathrm{RCOOH + R'OH \\rightleftharpoons RCOOR' + H_2O}", "n(\\text{ester}) = n(\\text{kislina})"],
-          [`$n = \\dfrac{${tx(m)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m / M_ACID[a], 4), "mol")}$`, `$m(\\text{ester}) = ${tx(m / M_ACID[a], 4)} \\cdot ${Mtx(Me)}\\ \\mathrm{g} ${res(mE, 1, "g")}$`]
+          [`$n = \\dfrac{${tx(m)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m / M_ACID[a], d), "mol")}$`, `$m(\\text{ester}) = ${tx(m / M_ACID[a], d)} \\cdot ${Mtx(Me)}\\ \\mathrm{g} ${res(mE, 1, "g")}$`]
         );
       }
       const amide = r.next() < 0.3;
@@ -1978,12 +1998,13 @@ const genKarboksilne = {
     const mth = (m1 / M_ACID[a]) * Me;
     const m2 = roundHalfUp(mth * r.dec(0.45, 0.85, 2), 1);
     const y = (m2 / mth) * 100;
+    const [k, kt] = [mestaZa(m1 / M_ACID[a], 4, (x) => (m2 / (x * Me)) * 100, 1), mestaZa(mth, 2, (x) => (m2 / x) * 100, 1)];
     return mk(
       `Pri estrenju $${tx(m1)}\\ \\mathrm{g}$ ${ACID_N[a]} s prebitkom ${ALC_GEN[b]} ${name} ${g(name, "dobi", "dobi")} $${tx(m2)}\\ \\mathrm{g}$ estra ${ALKYL[b]} ${OAT[a]}a. Kolikšen je izkoristek v %? $M(\\text{kislina}) = ${Mtx(M_ACID[a])}\\ \\mathrm{g/mol}$, $M(\\text{ester}) = ${Mtx(Me)}\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
       num(y, "%", 1, [[(m2 / m1) * 100, "Ne primerjaj mas kisline in estra; izračunaj teoretično maso estra."], [mth, "To je teoretična masa estra; izračunaj še izkoristek."]]),
       "Izračunaj teoretično maso estra (razmerje kislina : ester = 1 : 1), nato izkoristek.",
       [dat("m(\\text{kislina})", tx(m1), "g"), dat("m(\\text{ester})", tx(m2), "g"), dat("M(\\text{kislina})", Mtx(M_ACID[a]), "g/mol"), dat("M(\\text{ester})", Mtx(Me), "g/mol")], ["\\eta"], ["n(\\text{ester}) = n(\\text{kislina})", "\\eta = \\dfrac{m_\\text{dejanska}}{m_\\text{teoretična}} \\cdot 100\\ \\%"],
-      [`$n = \\dfrac{${tx(m1)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m1 / M_ACID[a], 4), "mol")}$`, `$m_\\text{teor} = ${tx(m1 / M_ACID[a], 4)} \\cdot ${Mtx(Me)} \\approx ${qty(tx(mth, 2), "g")}$`, `$\\eta = \\dfrac{${tx(m2)}}{${tx(mth, 2)}} \\cdot 100\\ \\% ${res(y, 1, "\\%")}$`]
+      [`$n = \\dfrac{${tx(m1)}}{${Mtx(M_ACID[a])}} \\approx ${qty(tx(m1 / M_ACID[a], k), "mol")}$`, `$m_\\text{teor} = ${tx(m1 / M_ACID[a], k)} \\cdot ${Mtx(Me)} \\approx ${qty(tx(mth, kt), "g")}$`, `$\\eta = \\dfrac{${tx(m2)}}{${tx(mth, kt)}} \\cdot 100\\ \\% ${res(y, 1, "\\%")}$`]
     );
   },
 };
@@ -2046,12 +2067,13 @@ const genOrgReakcije = {
       const [ime, F, M, kk] = r.pick(UNSAT);
       const m = r.dec(0.5, 10, 1);
       const mBr = (m / M) * kk * 159.8;
+      const k = mestaVerige(m / M, kk, 4, (y) => y * 159.8, 1);
       return mk(
         `Koliko gramov broma ($\\mathrm{Br_2}$) se lahko adira na $${tx(m)}\\ \\mathrm{g}$ ${ime} ($${sp(F)}$) do popolne nasičenosti? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, $M(\\mathrm{Br_2}) = 159{,}80\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
         num(mBr, "g", 1, [[kk === 1 ? 2 * mBr : mBr / 2, kk === 1 ? "Na eno dvojno vez se adira ena molekula Br₂." : "Trojna vez (ali dve dvojni) adira dve molekuli Br₂."], [(m / M) * kk * 79.9, "Brom je dvoatomna molekula: M(Br₂) = 159,80 g/mol."]]),
         "Ugotovi, koliko molekul $\\mathrm{Br_2}$ se adira na eno molekulo (ena na vsako dvojno vez, dve na trojno vez).",
         [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), dat("M(\\mathrm{Br_2})", "159{,}80", "g/mol")], ["m(\\mathrm{Br_2})"], [`n(\\mathrm{Br_2}) = ${kk > 1 ? `${kk}\\,` : ""}n(${sp(F)})`, "m = n \\cdot M"],
-        [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 4), "mol")}$`, `Na molekulo se adira${kk > 1 ? "ta" : ""} ${kk} molekul${kk > 1 ? "i" : "a"} $\\mathrm{Br_2}$: $n(\\mathrm{Br_2}) \\approx ${qty(tx((m / M) * kk, 4), "mol")}$`, `$m(\\mathrm{Br_2}) = ${tx((m / M) * kk, 4)} \\cdot 159{,}80\\ \\mathrm{g} ${res(mBr, 1, "g")}$`]
+        [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, k), "mol")}$`, `Na molekulo se adira${kk > 1 ? "ta" : ""} ${kk} molekul${kk > 1 ? "i" : "a"} $\\mathrm{Br_2}$: $n(\\mathrm{Br_2}) \\approx ${qty(tx((m / M) * kk, k), "mol")}$`, `$m(\\mathrm{Br_2}) = ${tx((m / M) * kk, k)} \\cdot 159{,}80\\ \\mathrm{g} ${res(mBr, 1, "g")}$`]
       );
     }
     if (r.next() < 0.5) {
@@ -2070,12 +2092,13 @@ const genOrgReakcije = {
     const [ime, F, M, kk] = r.pick(UNSAT);
     const m = r.dec(1, 20, 1);
     const V = (m / M) * kk * VM;
+    const k = mestaVerige(m / M, kk, 4, (y) => y * VM, 2);
     return mk(
       `${name} ${g(name, "hidrogenira", "hidrogenira")} $${tx(m)}\\ \\mathrm{g}$ ${ime} ($${sp(F)}$) do nasičenega ogljikovodika. Koliko litrov vodika (normalni pogoji) se porabi? $M(${sp(F)}) = ${Mtx(M)}\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(2)}`,
       num(V, "L", 2, [[kk === 1 ? 2 * V : V / 2, kk === 1 ? "Na eno dvojno vez se adira ena molekula H₂." : "Trojna vez (ali dve dvojni) potrebuje dve molekuli H₂."], [m * kk * VM, "Najprej maso pretvori v množino."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
       "Ugotovi, koliko molekul $\\mathrm{H_2}$ se adira na eno molekulo do nasičenja; nato izračunaj množino in prostornino.",
       [dat("m", tx(m), "g"), dat(`M(${sp(F)})`, Mtx(M), "g/mol"), VM_DAT], ["V(\\mathrm{H_2})"], [`n(\\mathrm{H_2}) = ${kk > 1 ? `${kk}\\,` : ""}n(${sp(F)})`, "V = n \\cdot V_m"],
-      [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, 4), "mol")}$`, `$n(\\mathrm{H_2}) = ${kk} \\cdot ${tx(m / M, 4)} \\approx ${qty(tx((m / M) * kk, 4), "mol")}$`, `$V = ${tx((m / M) * kk, 4)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
+      [`$n(${sp(F)}) = \\dfrac{${tx(m)}}{${Mtx(M)}} \\approx ${qty(tx(m / M, k), "mol")}$`, `$n(\\mathrm{H_2}) = ${kk} \\cdot ${tx(m / M, k)} \\approx ${qty(tx((m / M) * kk, k), "mol")}$`, `$V = ${tx((m / M) * kk, k)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
     );
   },
 };
@@ -2107,11 +2130,11 @@ const genBiomolekule = {
       const n = r.int(3, 60);
       const askWater = r.next() < 0.5;
       return mk(
-        askWater ? `Koliko molekul vode se odcepi, ko se ${n} aminokislin poveže v en (nerazvejan) polipeptid?` : `Koliko peptidnih vezi je v nerazvejanem polipeptidu iz ${n} aminokislin?`,
+        askWater ? `Koliko molekul vode se odcepi, ko se ${nOf(n, "aminokislina", "aminokislini", "aminokisline", "aminokislin")} ${verbOf(n, "poveže", "povežeta", "povežejo")} v en (nerazvejan) polipeptid?` : `Koliko peptidnih vezi je v nerazvejanem polipeptidu iz ${n} aminokislin?`,
         num(n - 1, null, null, [[n, "Med n zaporednimi aminokislinami je ena vez manj, kot je aminokislin."], [n + 1, "Med n zaporednimi aminokislinami je ena vez manj, kot je aminokislin."]]),
         "Nariši verigo treh aminokislin in preštej vezi med njimi; nato posploši.",
         [dat("n", n)], [askWater ? "N(\\mathrm{H_2O})" : "N(\\text{vez})"], [askWater ? "N(\\mathrm{H_2O}) = N(\\text{vez}) = n - 1" : "N(\\text{vez}) = n - 1"],
-        [`Vsaka peptidna vez nastane s kondenzacijo (odcepi se ena molekula vode).`, `Med ${n} aminokislinami je $${n} - 1 = ${n - 1}$ vezi${askWater ? `, odcepi se ${n - 1} molekul vode` : ""}.`]
+        [`Vsaka peptidna vez nastane s kondenzacijo (odcepi se ena molekula vode).`, `Med ${n} aminokislinami je $${n} - 1 = ${n - 1}$ vezi${askWater ? `, ${verbOf(n - 1, "odcepi", "odcepita", "odcepijo")} se ${nOf(n - 1, "molekula", "molekuli", "molekule", "molekul")} vode` : ""}.`]
       );
     }
     if (level === 2) {
@@ -2119,12 +2142,13 @@ const genBiomolekule = {
       if (k === 0) {
         const m = r.int(10, 500);
         const mg = (m / 342.3) * 180.16;
+        const d = mestaZa(m / 342.3, 4, (y) => y * 180.16, 1);
         return mk(
           `Pri hidrolizi saharoze nastaneta glukoza in fruktoza: $\\mathrm{C_{12}H_{22}O_{11} + H_2O \\rightarrow C_6H_{12}O_6 + C_6H_{12}O_6}$. Koliko gramov glukoze nastane iz $${m}\\ \\mathrm{g}$ saharoze? $M(\\text{saharoza}) = 342{,}30\\ \\mathrm{g/mol}$, $M(\\text{glukoza}) = 180{,}16\\ \\mathrm{g/mol}$. ${zaokr(1)}`,
           num(mg, "g", 1, [[2 * mg, "Iz 1 mol saharoze nastane 1 mol glukoze (in 1 mol fruktoze)."], [m / 2, "Mase se ne razdelijo na pol; računaj z množino."]]),
           "Saharozo pretvori v množino; glukoze nastane enako molov.",
           [dat("m", m, "g"), dat("M(\\text{saharoza})", "342{,}30", "g/mol"), dat("M(\\text{glukoza})", "180{,}16", "g/mol")], ["m(\\text{glukoza})"], ["n(\\text{glukoza}) = n(\\text{saharoza})", "m = n \\cdot M"],
-          [`$n = \\dfrac{${m}}{342{,}30} \\approx ${qty(tx(m / 342.3, 4), "mol")}$`, `$m(\\text{glukoza}) = ${tx(m / 342.3, 4)} \\cdot 180{,}16\\ \\mathrm{g} ${res(mg, 1, "g")}$`]
+          [`$n = \\dfrac{${m}}{342{,}30} \\approx ${qty(tx(m / 342.3, d), "mol")}$`, `$m(\\text{glukoza}) = ${tx(m / 342.3, d)} \\cdot 180{,}16\\ \\mathrm{g} ${res(mg, 1, "g")}$`]
         );
       }
       if (k === 1) {
@@ -2165,12 +2189,14 @@ const genBiomolekule = {
       const m = r.dec(10, 500, 0);
       const y = r.int(60, 95);
       const mg = (m / 162.14) * 180.16 * (y / 100);
+      const mt = (m / 162.14) * 180.16;
+      const d = mestaZa(m / 162.14, 4, (x) => (x * 180.16 * y) / 100, 1);
       return mk(
         `Iz $${m}\\ \\mathrm{g}$ škroba ($\\mathrm{(C_6H_{10}O_5)_n}$, $M(\\mathrm{C_6H_{10}O_5}) = 162{,}14\\ \\mathrm{g/mol}$ na enoto) s hidrolizo pridobivamo glukozo ($M = 180{,}16\\ \\mathrm{g/mol}$). Izkoristek je $${y}\\ \\%$. Koliko gramov glukoze dobimo? ${zaokr(1)}`,
         num(mg, "g", 1, [[(m / 162.14) * 180.16, "Upoštevaj še izkoristek."], [(m * y) / 100, "Masa se pri hidrolizi poveča – vsaka enota veže molekulo vode."]]),
         "Vsaka enota $\\mathrm{C_6H_{10}O_5}$ ob hidrolizi veže vodo in da eno molekulo glukoze.",
         [dat("m", m, "g"), dat("M(\\text{enota})", "162{,}14", "g/mol"), dat("M(\\text{glukoza})", "180{,}16", "g/mol"), `\\eta = ${y}\\ \\%`], ["m(\\text{glukoza})"], ["n(\\text{glukoza}) = n(\\text{enota})", "m = n \\cdot M \\cdot \\eta"],
-        [`$n(\\text{enota}) = \\dfrac{${m}}{162{,}14} \\approx ${qty(tx(m / 162.14, 4), "mol")}$`, `$m_\\text{teor} = ${tx(m / 162.14, 4)} \\cdot 180{,}16 \\approx ${qty(tx((m / 162.14) * 180.16, 2), "g")}$`, `$m = ${tx((m / 162.14) * 180.16, 2)} \\cdot ${tx(y / 100)} ${res(mg, 1, "g")}$`]
+        [`$n(\\text{enota}) = \\dfrac{${m}}{162{,}14} \\approx ${qty(tx(m / 162.14, d), "mol")}$`, `$m_\\text{teor} = ${tx(m / 162.14, d)} \\cdot 180{,}16 \\approx ${qty(tx(mt, mestaZa(mt, 2, (x) => (x * y) / 100, 1)), "g")}$`, `$m = ${tx(mt, mestaZa(mt, 2, (x) => (x * y) / 100, 1))} \\cdot ${tx(y / 100)} ${res(mg, 1, "g")}$`]
       );
     }
     const three = [r.pick(AA), r.pick(AA), r.pick(AA)];
@@ -2267,7 +2293,7 @@ const genPolimeri = {
         num(M, "g/mol", 0, [[N * (116.21 + 146.14), "Pri vsaki amidni vezi se odcepi molekula vode."], [N * (116.21 + 146.14) - 2 * N * 18.02, `V nerazvejani verigi iz ${2 * N} molekul je ${2 * N - 1} vezi, ne ${2 * N}.`], [N * (116.21 + 146.14) - N * 18.02, `Molekul monomerov je ${2 * N}, vezi med njimi ${2 * N - 1}.`]], U_GMOL),
         "Preštej vse monomere v verigi; vezi (in odcepljenih molekul vode) je ena manj.",
         [dat("N", N), dat("M(\\text{diamin})", "116{,}21", "g/mol"), dat("M(\\text{dikislina})", "146{,}14", "g/mol"), dat("M(\\mathrm{H_2O})", "18{,}02", "g/mol")], ["M(\\text{veriga})"], ["N(\\mathrm{H_2O}) = 2N - 1", "M = N \\cdot (M_1 + M_2) - (2N - 1) \\cdot M(\\mathrm{H_2O})"],
-        [`Monomerov je ${2 * N}, amidnih vezi ${2 * N - 1} → odcepi se ${2 * N - 1} molekul vode.`, `$M = ${N} \\cdot (116{,}21 + 146{,}14) - ${2 * N - 1} \\cdot 18{,}02$`, `$M ${res(M, 0, "g/mol")}$`]
+        [`Monomerov je ${2 * N}, amidnih vezi ${2 * N - 1} → ${verbOf(2 * N - 1, "odcepi", "odcepita", "odcepijo")} se ${nOf(2 * N - 1, "molekula", "molekuli", "molekule", "molekul")} vode.`, `$M = ${N} \\cdot (116{,}21 + 146{,}14) - ${2 * N - 1} \\cdot 18{,}02$`, `$M ${res(M, 0, "g/mol")}$`]
       );
     }
     if (k === 1) {
@@ -2276,9 +2302,10 @@ const genPolimeri = {
       const M = Object.entries(comp).reduce((s, [e, kk]) => s + AR[e] * kk, 0);
       const w = ((cnt * Ar) / M) * 100;
       const els = Object.keys(comp);
+      const why = `V enoti ${verbOf(cnt, "je", "sta", "so")} ${nOf(cnt, "atom", "atoma", "atomi", "atomov")} ${El}.`;
       return mk(
         `Kolikšen je masni delež ${({ Cl: "klora", F: "fluora", C: "ogljika", N: "dušika", H: "vodika" })[El]} v ${pol}? Ponavljajoča se enota ima formulo $${sp(F)}$. ${els.map((e) => `$A_r(\\mathrm{${e}}) = ${tx(AR[e], 2)}$`).join(", ")}. Rezultat v % ${ROUND[1]}.`,
-        num(w, "%", 1, [[(Ar / M) * 100, `V enoti je ${cnt} atomov ${El}.`], [w * 0.5, "Masni delež je enak za celo verigo in za eno ponavljajočo se enoto."]].filter((x) => cnt > 1 || x[1] !== `V enoti je ${cnt} atomov ${El}.`)),
+        num(w, "%", 1, [[(Ar / M) * 100, why], [w * 0.5, "Masni delež je enak za celo verigo in za eno ponavljajočo se enoto."]].filter((x) => cnt > 1 || x[1] !== why)),
         "Masni delež v polimeru je enak kot v ponavljajoči se enoti – dolžina verige nima vpliva.",
         els.map((e) => `A_r(\\mathrm{${e}}) = ${tx(AR[e], 2)}`), [`w(\\mathrm{${El}})`], [`w(\\mathrm{${El}}) = \\dfrac{${cnt > 1 ? `${cnt} \\cdot ` : ""}A_r(\\mathrm{${El}})}{M(${sp(F)})}`],
         [`$M(${sp(F)}) = ${Object.entries(comp).map(([e, kk]) => `${kk > 1 ? `${kk} \\cdot ` : ""}${tx(AR[e], 2)}`).join(" + ")} = ${qty(tx(M, 2), "g/mol")}$`, `$w = \\dfrac{${cnt > 1 ? `${cnt} \\cdot ` : ""}${tx(Ar, 2)}}{${tx(M, 2)}} \\cdot 100\\ \\% ${res(w, 1, "\\%")}$`]
@@ -2378,12 +2405,13 @@ const genRacunanje = {
       const lim = nHCl / 2 < nZn ? "HCl" : "Zn";
       const nH2 = Math.min(nZn, nHCl / 2);
       const VH = nH2 * VM;
+      const d = mestaZa(nH2, 5, (y) => y * VM, 3);
       return mk(
         `${name} ${g(name, "da", "da")} $${tx(mZn)}\\ \\mathrm{g}$ cinka v $${V}\\ \\mathrm{mL}$ klorovodikove kisline s koncentracijo $${tx(c)}\\ \\mathrm{mol/L}$: $\\mathrm{Zn + 2HCl \\rightarrow ZnCl_2 + H_2}$. Koliko litrov vodika nastane pri normalnih pogojih? $M(\\mathrm{Zn}) = 65{,}38\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(3)}`,
         num(VH, "L", 3, [[lim === "HCl" ? nZn * VM : (nHCl / 2) * VM, "Količino produkta določa reaktant, ki ga zmanjka (omejujoči reaktant)."], [lim === "HCl" ? nHCl * VM : nZn * 2 * VM, "Iz 2 mol HCl nastane 1 mol H₂."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
         "Izračunaj množini obeh reaktantov in ugotovi, katerega zmanjka (upoštevaj razmerje 1 : 2).",
         [dat("m(\\mathrm{Zn})", tx(mZn), "g"), dat("V(\\mathrm{HCl})", V, "mL"), dat("c(\\mathrm{HCl})", tx(c), "mol/L"), dat("M(\\mathrm{Zn})", "65{,}38", "g/mol"), VM_DAT], ["V(\\mathrm{H_2})"], ["n(\\mathrm{Zn}) : n(\\mathrm{HCl}) = 1 : 2", "n(\\mathrm{H_2}) = n(\\mathrm{Zn}) = \\dfrac{n(\\mathrm{HCl})}{2}", "V = n \\cdot V_m"],
-        [`$n(\\mathrm{Zn}) = \\dfrac{${tx(mZn)}}{65{,}38} \\approx ${qty(tx(nZn, 5), "mol")}$, $n(\\mathrm{HCl}) = ${tx(c)} \\cdot ${tx(V / 1000)} = ${qty(tx(nHCl, 5), "mol")}$`, `Za ves cink bi potrebovali $${tx(2 * nZn, 5)}\\ \\mathrm{mol}$ HCl → omejujoči reaktant je ${lim === "HCl" ? "HCl" : "cink"}.`, `$n(\\mathrm{H_2}) \\approx ${qty(tx(nH2, 5), "mol")}$, $V = ${tx(nH2, 5)} \\cdot 22{,}4\\ \\mathrm{L} ${res(VH, 3, "L")}$`]
+        [`$n(\\mathrm{Zn}) = \\dfrac{${tx(mZn)}}{65{,}38} \\approx ${qty(tx(nZn, d), "mol")}$, $n(\\mathrm{HCl}) = ${tx(c)} \\cdot ${tx(V / 1000)} = ${qty(tx(nHCl, 5), "mol")}$`, `Za ves cink bi potrebovali $${tx(2 * nZn, d)}\\ \\mathrm{mol}$ HCl → omejujoči reaktant je ${lim === "HCl" ? "HCl" : "cink"}.`, `$n(\\mathrm{H_2}) \\approx ${qty(tx(nH2, d), "mol")}$, $V = ${tx(nH2, d)} \\cdot 22{,}4\\ \\mathrm{L} ${res(VH, 3, "L")}$`]
       );
     }
     if (k === 1) {
@@ -2391,12 +2419,13 @@ const genRacunanje = {
       const w = r.int(70, 98);
       const nC = (m * (w / 100)) / 100.09;
       const V = nC * VM;
+      const d = mestaZa(nC, 5, (y) => y * VM, 2);
       return mk(
         `Apnenec vsebuje $${w}\\ \\%$ $\\mathrm{CaCO_3}$, ostalo so primesi, ki s kislino ne reagirajo. Koliko litrov $\\mathrm{CO_2}$ (normalni pogoji) nastane, ko $${tx(m)}\\ \\mathrm{g}$ apnenca raztopimo v prebitku klorovodikove kisline? $M(\\mathrm{CaCO_3}) = 100{,}09\\ \\mathrm{g/mol}$, ${VM_TXT}. ${zaokr(2)}`,
         num(V, "L", 2, [[(m / 100.09) * VM, "Upoštevaj, da je CaCO₃ le del vzorca (masni delež)."], [nC * 2 * VM, "Iz 1 mol CaCO₃ nastane 1 mol CO₂."]], { unitAlternatives: ["l", "dm3", "dm³"] }),
         "Izračunaj maso čistega $\\mathrm{CaCO_3}$, nato množino; $\\mathrm{CO_2}$ nastane enako molov.",
         [`w(\\mathrm{CaCO_3}) = ${w}\\ \\%`, dat("m(\\text{apnenec})", tx(m), "g"), dat("M(\\mathrm{CaCO_3})", "100{,}09", "g/mol"), VM_DAT], ["V(\\mathrm{CO_2})"], ["\\mathrm{CaCO_3 + 2HCl \\rightarrow CaCl_2 + H_2O + CO_2}", "m(\\mathrm{CaCO_3}) = w \\cdot m(\\text{vzorec})", "V = n \\cdot V_m"],
-        [`$m(\\mathrm{CaCO_3}) = ${tx(w / 100)} \\cdot ${tx(m)} = ${qty(tx((m * w) / 100, 3), "g")}$`, `$n(\\mathrm{CO_2}) = n(\\mathrm{CaCO_3}) = \\dfrac{${tx((m * w) / 100, 3)}}{100{,}09} \\approx ${qty(tx(nC, 5), "mol")}$`, `$V = ${tx(nC, 5)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
+        [`$m(\\mathrm{CaCO_3}) = ${tx(w / 100)} \\cdot ${tx(m)} = ${qty(tx((m * w) / 100, 3), "g")}$`, `$n(\\mathrm{CO_2}) = n(\\mathrm{CaCO_3}) = \\dfrac{${tx((m * w) / 100, 3)}}{100{,}09} \\approx ${qty(tx(nC, d), "mol")}$`, `$V = ${tx(nC, d)} \\cdot 22{,}4\\ \\mathrm{L} ${res(V, 2, "L")}$`]
       );
     }
     const [ime, w, M, nC, emp] = r.pick(CHN);
@@ -2454,7 +2483,7 @@ const genTopnost = {
           num(w, "%", 1, [[S, "Topnost se nanaša na 100 g vode, masni delež pa na raztopino (voda + sol)."], [(100 * 100) / (S + 100), "To je delež vode v raztopini."]]),
           "Iz $100\\ \\mathrm{g}$ vode nastane $S + 100\\ \\mathrm{g}$ raztopine; tudi sol prispeva k masi raztopine.",
           [`S = ${tx(S)}\\ \\mathrm{g} \\text{ na } 100\\ \\mathrm{g} \\text{ vode}`], ["w"], ["w = \\dfrac{S}{S + 100\\ \\mathrm{g}}"],
-          [`Masa nasičene raztopine: $${tx(S)} + 100 = ${qty(tx(S + 100), "g")}$`, `$w = \\dfrac{${tx(S)}}{${tx(S + 100)}} ${res(w / 100, 4)}$`, `$w ${res(w, 1, "\\%")}$`]
+          [`Masa nasičene raztopine: $${tx(S)} + 100 = ${qty(tx(S + 100), "g")}$`, `$w = \\dfrac{${tx(S)}}{${tx(S + 100)}} ${res(w / 100, mestaZa(w / 100, 4, (y) => y * 100, 1))}$`, `$w ${res(w, 1, "\\%")}$`]
         );
       }
       if (k === 1) {
@@ -2619,12 +2648,13 @@ const genTopnost = {
       const ws = S / (S + 100);
       const m2 = ((w1 / 100) * m1) / ws;
       const ev = m1 - m2;
+      const d = mestaZa(m2, 1, (y) => m1 - y, 0);
       return mk(
         `V solinski bazen spustijo $${m1}\\ \\mathrm{kg}$ morske vode z $w(\\mathrm{NaCl}) = ${tx(w1, 1)}\\ \\%$. Topnost $\\mathrm{NaCl}$ pri $${t}\\ {}^\\circ\\mathrm{C}$ je $${tx(S, 1)}\\ \\mathrm{g}$ na $100\\ \\mathrm{g}$ vode. Koliko kg vode mora izhlapeti, preden začne sol kristalizirati? Druge snovi zanemari. ${zaokr(0)}`,
         num(ev, "kg", 0, [[m1 - ((w1 / 100) * m1) / (S / 100), "Topnost ni masni delež: nasičena raztopina ima w = S/(S + 100 g)."], [m2, "To je masa nasičene raztopine, ki ostane; iščemo izhlapelo vodo."]]),
         "Najprej iz topnosti izračunaj masni delež nasičene raztopine; masa soli se pri izparevanju ohrani.",
         [dat("m_1", m1, "kg"), `w_1 = ${tx(w1, 1)}\\ \\%`, `S = ${tx(S, 1)}\\ \\mathrm{g} \\text{ na } 100\\ \\mathrm{g} \\text{ vode}`], ["m(\\text{izhlapela voda})"], ["w_\\text{nas} = \\dfrac{S}{S + 100\\ \\mathrm{g}}", "w_1 m_1 = w_2 m_2"],
-        [`$w_\\text{nas} = \\dfrac{${tx(S, 1)}}{${tx(S + 100, 1)}} \\approx ${tx(ws, 4)}$`, `Sol: $${tx(w1 / 100, 3)} \\cdot ${m1} = ${qty(tx((w1 * m1) / 100, 1), "kg")}$`, `$m_2 = \\dfrac{${tx((w1 * m1) / 100, 1)}}{${tx(ws, 4)}} ${res(m2, 1, "kg")}$`, `Izhlapi $${m1} - ${tx(m2, 1)} ${res(ev, 0, "kg")}$`]
+        [`$w_\\text{nas} = \\dfrac{${tx(S, 1)}}{${tx(S + 100, 1)}} \\approx ${tx(ws, mestaZa(ws, 4, (y) => m1 - ((w1 / 100) * m1) / y, 0))}$`, `Sol: $${tx(w1 / 100, 3)} \\cdot ${m1} = ${qty(tx((w1 * m1) / 100, 1), "kg")}$`, `$m_2 = \\dfrac{${tx((w1 * m1) / 100, 1)}}{${tx(ws, mestaZa(ws, 4, (y) => m1 - ((w1 / 100) * m1) / y, 0))}} ${res(m2, d, "kg")}$`, `Izhlapi $${m1} - ${tx(m2, d)} ${res(ev, 0, "kg")}$`]
       );
     }
     if (k === 1) {
@@ -2636,12 +2666,13 @@ const genTopnost = {
       const S2 = s.S[t2];
       const stay = (S2 * mw) / 100;
       const cr = ms - stay;
+      const d = mestaZa(stay, 2, (y) => ms - y, 1);
       return mk(
         `${name} ${g(name, "ima", "ima")} $${m}\\ \\mathrm{g}$ raztopine ${s.gen} z masnim deležem $${w}\\ \\%$ pri $${t1}\\ {}^\\circ\\mathrm{C}$ in jo ${g(name, "ohladi", "ohladi")} na $${t2}\\ {}^\\circ\\mathrm{C}$, kjer je topnost $${tx(S2)}\\ \\mathrm{g}$ na $100\\ \\mathrm{g}$ vode. Koliko gramov kristalov se izloči? ${zaokr(1)}`,
         num(cr, "g", 1, [[ms - S2, "Topnost velja za 100 g vode; preračunaj jo na maso vode v raztopini."], [ms - (S2 * m) / 100, "Topnost se nanaša na maso vode, ne na maso raztopine."], [stay, "To je masa soli, ki ostane raztopljena."]].filter(([v]) => v > 0)),
         "Razdeli raztopino na sol in vodo; nato izračunaj, koliko soli ta voda zadrži pri nižji temperaturi.",
         [dat("m", m, "g"), `w = ${w}\\ \\%`, `S(${t2}\\ {}^\\circ\\mathrm{C}) = ${qty(tx(S2), "g")}`], ["m(\\text{kristali})"], ["m_\\mathrm{t} = w \\cdot m", "m_\\text{raztopljeno} = S \\cdot \\dfrac{m(\\text{voda})}{100\\ \\mathrm{g}}"],
-        [`Sol: $${tx(w / 100)} \\cdot ${m} = ${qty(tx(ms), "g")}$, voda: $${m} - ${tx(ms)} = ${qty(tx(mw), "g")}$`, `Pri $${t2}\\ {}^\\circ\\mathrm{C}$ ostane raztopljenih $${tx(S2)} \\cdot ${tx(mw / 100)} ${res(stay, 2, "g")}$`, `$m(\\text{kristali}) = ${tx(ms)} - ${tx(stay, 2)} ${res(cr, 1, "g")}$`]
+        [`Sol: $${tx(w / 100)} \\cdot ${m} = ${qty(tx(ms), "g")}$, voda: $${m} - ${tx(ms)} = ${qty(tx(mw), "g")}$`, `Pri $${t2}\\ {}^\\circ\\mathrm{C}$ ostane raztopljenih $${tx(S2)} \\cdot ${tx(mw / 100)} ${res(stay, d, "g")}$`, `$m(\\text{kristali}) = ${tx(ms)} - ${tx(stay, d)} ${res(cr, 1, "g")}$`]
       );
     }
     if (k === 2) {
@@ -2885,13 +2916,14 @@ const genElektroliti = {
       const np = Math.min(na / P.ka, nb / P.kb);
       const limA = na / P.ka < nb / P.kb;
       const m = np * P.M;
+      const d = mestaZa(np, 5, (y) => y * P.M, 3);
       const ionA = P.net.split(" ")[0], ionB = P.net.split(" ")[2].replace(/^\d/, "");
       return mk(
         `Zmešamo $${Va}\\ \\mathrm{mL}$ raztopine ${P.an} ($${tx(ca)}\\ \\mathrm{mol/L}$) in $${Vb}\\ \\mathrm{mL}$ raztopine ${P.bn} ($${tx(cb)}\\ \\mathrm{mol/L}$). Koliko gramov oborine $${sp(P.p)}$ nastane? $M = ${Mtx(P.M)}\\ \\mathrm{g/mol}$. ${zaokr(3)}`,
         num(m, "g", 3, [[(limA ? nb / P.kb : na / P.ka) * P.M, "Količino oborine določa reaktant, ki ga zmanjka (omejitveni reaktant)."], [Math.min(na, nb) * P.M, `Upoštevaj razmerje ionov v skrajšani ionski enačbi.`], [np * P.M * 1000, "Prostornine pretvori v litre."]]),
         "Zapiši skrajšano ionsko enačbo, izračunaj množini obeh ionov in poišči omejitveni reaktant.",
         [dat(`V(${sp(P.a)})`, Va, "mL"), dat(`c(${sp(P.a)})`, tx(ca), "mol/L"), dat(`V(${sp(P.b)})`, Vb, "mL"), dat(`c(${sp(P.b)})`, tx(cb), "mol/L"), dat(`M(${sp(P.p)})`, Mtx(P.M), "g/mol")], [`m(${sp(P.p)})`], [eqTex(P.net), "n = c \\cdot V", "m = n \\cdot M"],
-        [`$${eqTex(P.net)}$`, `$n(${sp(ionA)}) = ${tx(ca)} \\cdot ${tx(Va / 1000)} = ${qty(tx(na, 5), "mol")}$, $n(${sp(ionB)}) = ${tx(cb)} \\cdot ${tx(Vb / 1000)} = ${qty(tx(nb, 5), "mol")}$`, `Omejitveni reaktant: $${sp(limA ? ionA : ionB)}$${P.kb > 1 ? ` (razmerje 1 : ${P.kb})` : ""} → $n(${sp(P.p)}) = ${qty(tx(np, 5), "mol")}$`, `$m = ${tx(np, 5)} \\cdot ${Mtx(P.M)} ${res(m, 3, "g")}$`]
+        [`$${eqTex(P.net)}$`, `$n(${sp(ionA)}) = ${tx(ca)} \\cdot ${tx(Va / 1000)} = ${qty(tx(na, 5), "mol")}$, $n(${sp(ionB)}) = ${tx(cb)} \\cdot ${tx(Vb / 1000)} = ${qty(tx(nb, 5), "mol")}$`, `Omejitveni reaktant: $${sp(limA ? ionA : ionB)}$${P.kb > 1 ? ` (razmerje 1 : ${P.kb})` : ""} → $n(${sp(P.p)}) = ${qty(tx(np, d), "mol")}$`, `$m = ${tx(np, d)} \\cdot ${Mtx(P.M)} ${res(m, 3, "g")}$`]
       );
     }
     if (k === 1) {
@@ -2906,12 +2938,13 @@ const genElektroliti = {
       const c = n / (V / 1000);
       const gam = c * CASE.Mi * 1000;
       if (CASE.unit === "mol/L") {
+        const d = mestaZa(n, 6, (y) => y / (V / 1000), 4);
         return mk(
           `Vzorcu ${CASE.what} s prostornino $${V}\\ \\mathrm{mL}$ dodajo prebitek $${sp(CASE.re)}$. Posušena oborina $${sp(CASE.p)}$ ima maso $${tx(mp, 3)}\\ \\mathrm{g}$. Kolikšna je koncentracija ionov $${sp(CASE.ion)}$ v vzorcu? $M(${sp(CASE.p)}) = ${Mtx(CASE.Mp)}\\ \\mathrm{g/mol}$. ${zaokr(4)}`,
           num(c, "mol/L", 4, [[n, "To je množina; deli jo še s prostornino v litrih."], [mp / CASE.Mi / (V / 1000), "Uporabi molsko maso oborine AgCl, ne srebra."], [n / V, "Prostornino pretvori v litre."]], U_CONC),
           "Oborijo se vsi ioni srebra: $n(\\mathrm{Ag^+}) = n(\\mathrm{AgCl})$.",
           [dat("V", V, "mL"), dat(`m(${sp(CASE.p)})`, tx(mp, 3), "g"), dat(`M(${sp(CASE.p)})`, Mtx(CASE.Mp), "g/mol")], [`c(${sp(CASE.ion)})`], ["n = \\dfrac{m}{M}", "c = \\dfrac{n}{V}"],
-          [`$n(${sp(CASE.p)}) = \\dfrac{${tx(mp, 3)}}{${Mtx(CASE.Mp)}} \\approx ${qty(tx(n, 6), "mol")} = n(${sp(CASE.ion)})$`, `$c = \\dfrac{${tx(n, 6)}}{${tx(V / 1000)}} ${res(c, 4, "mol/L")}$`]
+          [`$n(${sp(CASE.p)}) = \\dfrac{${tx(mp, 3)}}{${Mtx(CASE.Mp)}} \\approx ${qty(tx(n, d), "mol")} = n(${sp(CASE.ion)})$`, `$c = \\dfrac{${tx(n, d)}}{${tx(V / 1000)}} ${res(c, 4, "mol/L")}$`]
         );
       }
       // Vmesna rezultata imata toliko mest, da izpisani račun da sprejeti odgovor.
@@ -3082,7 +3115,7 @@ const genPrehodni = {
           // ime → formula
           const zWrong = LIG[L][0] === 0 ? x + 1 : x;
           const cands = [
-            [cIon(alt), `»${C_PREF[n]}« pomeni ${n} ligandov, ne ${altN}.`],
+            [cIon(alt), `»${C_PREF[n]}« pomeni ${nOf(n, "ligand", "liganda", "ligande", "ligandov")}, ne ${altN}.`],
             [`[${cBody(c)}]${qStr(zWrong)}`, LIG[L][0] === 0 ? "Rimska številka je oksidacijsko število; nevtralni ligandi ga ne spremenijo, zato je naboj kompleksa enak oksidacijskemu številu." : "Naboj kompleksa vključuje tudi naboje ligandov, ne le oksidacijsko število."],
           ];
           const swapL = { NH3: "H2O", H2O: "OH", CN: "Cl", Cl: "CN" }[L];
@@ -3099,7 +3132,7 @@ const genPrehodni = {
         }
         // formula → ime
         const cands = [
-          [cName(c, x, altN), `V formuli je ${n} ligandov, zato »${C_PREF[n]}«.`],
+          [cName(c, x, altN), `V formuli ${verbOf(n, "je", "sta", "so")} ${nOf(n, "ligand", "liganda", "ligandi", "ligandov")}, zato »${C_PREF[n]}«.`],
           [cName(c, x < 3 ? x + 1 : x - 1), `Rimska številka je oksidacijsko število kovine; iz naboja kompleksa in ligandov sledi ${sgn(x)}.`],
           [`${C_PREF[n]}${LIG[L][1]}${z < 0 ? MET_ADJ[c[0]] : MET_AN_ALL[c[0]]}(${ROM[x]}) ion`, z < 0 ? "Kompleks je anion, zato kovina dobi latinski koren s končnico -at." : "Kompleks je kation, zato ima kovina pridevniško obliko (npr. bakrov)."],
         ];
@@ -3177,12 +3210,13 @@ const genPrehodni = {
       const m = r.dec(0.5, 3, 2);
       const n = m / M;
       const mAg = n * free * 143.32;
+      const d = mestaVerige(n, free, 5, (y) => y * 143.32, 2);
       return mk(
         r.pick([`Raztopini $${tx(m)}\\ \\mathrm{g}$ $${sp(F)}$ ($M = ${tx(M, 2)}\\ \\mathrm{g/mol}$) dodamo prebitek $\\mathrm{AgNO_3}$. Koliko gramov $\\mathrm{AgCl}$ nastane? $M(\\mathrm{AgCl}) = 143{,}32\\ \\mathrm{g/mol}$. ${zaokr(2)}`, `${name} ${g(name, "raztopi", "raztopi")} $${tx(m)}\\ \\mathrm{g}$ spojine $${sp(F)}$ ($M = ${tx(M, 2)}\\ \\mathrm{g/mol}$) in ${g(name, "doda", "doda")} prebitek srebrovega nitrata. Kolikšna je masa oborine $\\mathrm{AgCl}$ ($M = 143{,}32\\ \\mathrm{g/mol}$)? ${zaokr(2)}`]),
         num(mAg, "g", 2, [[n * tot * 143.32, "Obori se le klorid zunaj oklepaja; kloridi v oklepaju so ligandi."], [n * 143.32, `Zunaj oklepaja ${nKl(free)}; vsak da en AgCl.`], [m * free, "Maso pretvori v množino z molsko maso."]]),
         "Ugotovi, koliko kloridov je zunaj oglatega oklepaja; le ti se oborijo.",
         [dat("m", tx(m), "g"), dat("M", tx(M, 2), "g/mol"), dat("M(\\mathrm{AgCl})", "143{,}32", "g/mol")], ["m(\\mathrm{AgCl})"], ["n = \\dfrac{m}{M}", "n(\\mathrm{AgCl}) = N_\\text{prosti} \\cdot n(\\text{spojina})"],
-        [`Zunaj oklepaja: ${free} × $\\mathrm{Cl^-}$.`, `$n = \\dfrac{${tx(m)}}{${tx(M, 2)}} \\approx ${qty(tx(n, 5), "mol")}$`, `$n(\\mathrm{AgCl}) = ${free} \\cdot ${tx(n, 5)} \\approx ${qty(tx(free * n, 5), "mol")}$`, `$m = ${tx(free * n, 5)} \\cdot 143{,}32 ${res(mAg, 2, "g")}$`]
+        [`Zunaj oklepaja: ${free} × $\\mathrm{Cl^-}$.`, `$n = \\dfrac{${tx(m)}}{${tx(M, 2)}} \\approx ${qty(tx(n, d), "mol")}$`, `$n(\\mathrm{AgCl}) = ${free} \\cdot ${tx(n, d)} \\approx ${qty(tx(free * n, d), "mol")}$`, `$m = ${tx(free * n, d)} \\cdot 143{,}32 ${res(mAg, 2, "g")}$`]
       );
     }
     if (k === 2) {
@@ -3345,12 +3379,13 @@ const genAnorganske = {
         const askCl = r.next() < 0.5;
         const n = (m * 1000) / 58.44;
         const ans = askCl ? (n / 2) * 70.9 / 1000 : (n * 40.0) / 1000;
+        const d = askCl ? mestaVerige(n, 0.5, 2, (y) => (y * 70.9) / 1000, 2) : mestaZa(n, 2, (y) => (y * 40) / 1000, 2);
         return mk(
           `Koliko kg ${askCl ? "klora" : "natrijevega hidroksida"} nastane s kloralkalno elektrolizo iz $${tx(m)}\\ \\mathrm{kg}$ kuhinjske soli? $\\mathrm{2NaCl + 2H_2O \\rightarrow 2NaOH + H_2 + Cl_2}$; $M(\\mathrm{NaCl}) = 58{,}44$, $M(${askCl ? "\\mathrm{Cl_2}) = 70{,}90" : "\\mathrm{NaOH}) = 40{,}00"}\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
           num(ans, "kg", 2, askCl ? [[(n * 70.9) / 1000, "Dva klorida dasta eno molekulo Cl₂: klora je pol manj molov."], [(n * 35.45) / 1000, "Računaj z molsko maso Cl₂ (70,90 g/mol) in razmerjem 2 : 1."]] : [[(n / 2) * 40 / 1000, "Iz enačbe je n(NaOH) = n(NaCl)."], [m, "Mase se ne ohranjajo v razmerju 1 : 1; računaj z množinami."]]),
           "Maso soli pretvori v množino, nato uporabi razmerje iz enačbe.",
           [dat("m(\\mathrm{NaCl})", tx(m), "kg"), dat("M(\\mathrm{NaCl})", "58{,}44", "g/mol"), askCl ? dat("M(\\mathrm{Cl_2})", "70{,}90", "g/mol") : dat("M(\\mathrm{NaOH})", "40{,}00", "g/mol")], [askCl ? "m(\\mathrm{Cl_2})" : "m(\\mathrm{NaOH})"], ["n = \\dfrac{m}{M}", askCl ? "n(\\mathrm{Cl_2}) = \\dfrac{n(\\mathrm{NaCl})}{2}" : "n(\\mathrm{NaOH}) = n(\\mathrm{NaCl})"],
-          [`$n(\\mathrm{NaCl}) = \\dfrac{${tx(m * 1000)}\\ \\mathrm{g}}{58{,}44\\ \\mathrm{g/mol}} \\approx ${qty(tx(n, 2), "mol")}$`, askCl ? `$n(\\mathrm{Cl_2}) = \\dfrac{${tx(n, 2)}}{2} \\approx ${qty(tx(n / 2, 2), "mol")}$` : `$n(\\mathrm{NaOH}) = n(\\mathrm{NaCl}) \\approx ${qty(tx(n, 2), "mol")}$`, `$m = ${askCl ? `${tx(n / 2, 2)} \\cdot 70{,}90` : `${tx(n, 2)} \\cdot 40{,}00`}\\ \\mathrm{g} ${res(ans, 2, "kg")}$`]
+          [`$n(\\mathrm{NaCl}) = \\dfrac{${tx(m * 1000)}\\ \\mathrm{g}}{58{,}44\\ \\mathrm{g/mol}} \\approx ${qty(tx(n, d), "mol")}$`, askCl ? `$n(\\mathrm{Cl_2}) = \\dfrac{${tx(n, d)}}{2} \\approx ${qty(tx(n / 2, d), "mol")}$` : `$n(\\mathrm{NaOH}) = n(\\mathrm{NaCl}) \\approx ${qty(tx(n, d), "mol")}$`, `$m = ${askCl ? `${tx(n / 2, d)} \\cdot 70{,}90` : `${tx(n, d)} \\cdot 40{,}00`}\\ \\mathrm{g} ${res(ans, 2, "kg")}$`]
         );
       }
       if (k === 3) {
@@ -3381,12 +3416,13 @@ const genAnorganske = {
       }
       const m = r.dec(1, 50, 1);
       const mAl = (m / 101.96) * 2 * 26.98;
+      const d = mestaVerige(m / 101.96, 2, 4, (y) => y * 26.98, 2);
       return mk(
         r.pick([`Koliko ton aluminija dobijo z elektrolizo iz $${tx(m)}\\ \\mathrm{t}$ čistega $\\mathrm{Al_2O_3}$? $M(\\mathrm{Al_2O_3}) = 101{,}96$, $M(\\mathrm{Al}) = 26{,}98\\ \\mathrm{g/mol}$. ${zaokr(2)}`, `Iz Bayerjevega postopka dobijo $${tx(m)}\\ \\mathrm{t}$ $\\mathrm{Al_2O_3}$. Koliko ton aluminija lahko iz njega dobijo z elektrolizo taline? $M(\\mathrm{Al_2O_3}) = 101{,}96$, $M(\\mathrm{Al}) = 26{,}98\\ \\mathrm{g/mol}$. ${zaokr(2)}`]),
         num(mAl, "t", 2, [[(m / 101.96) * 26.98, "V Al₂O₃ sta dva atoma Al: n(Al) = 2 · n(Al₂O₃)."], [m, "Masa se ne ohrani; del mase je kisik."]]),
         "Pretvori maso oksida v množino; iz ene formulske enote nastaneta dva atoma Al.",
         [dat("m(\\mathrm{Al_2O_3})", tx(m), "t"), dat("M(\\mathrm{Al_2O_3})", "101{,}96", "g/mol"), dat("M(\\mathrm{Al})", "26{,}98", "g/mol")], ["m(\\mathrm{Al})"], ["n(\\mathrm{Al}) = 2 \\cdot n(\\mathrm{Al_2O_3})", "m = n \\cdot M"],
-        [`$n(\\mathrm{Al_2O_3}) = \\dfrac{${tx(m)}}{101{,}96} \\approx ${tx(m / 101.96, 4)} \\cdot 10^6\\ \\mathrm{mol}$`, `$n(\\mathrm{Al}) = 2 \\cdot ${tx(m / 101.96, 4)} \\approx ${tx((2 * m) / 101.96, 4)} \\cdot 10^6\\ \\mathrm{mol}$`, `$m(\\mathrm{Al}) = ${tx((2 * m) / 101.96, 4)} \\cdot 26{,}98 ${res(mAl, 2, "t")}$`]
+        [`$n(\\mathrm{Al_2O_3}) = \\dfrac{${tx(m)}}{101{,}96} \\approx ${tx(m / 101.96, d)} \\cdot 10^6\\ \\mathrm{mol}$`, `$n(\\mathrm{Al}) = 2 \\cdot ${tx(m / 101.96, d)} \\approx ${tx((2 * m) / 101.96, d)} \\cdot 10^6\\ \\mathrm{mol}$`, `$m(\\mathrm{Al}) = ${tx((2 * m) / 101.96, d)} \\cdot 26{,}98 ${res(mAl, 2, "t")}$`]
       );
     }
     // Raven 3
@@ -3394,13 +3430,14 @@ const genAnorganske = {
     if (k === 0) {
       const I = r.int(5, 30) * 10;
       const t = r.int(1, 24);
+      const ne = (I * 1000 * t * 3600) / F_CONST, d = mestaVerige(ne, 1 / 3, 0, (y) => (y * 26.98) / 1000, 1);
       const mAl = ((I * 1000 * t * 3600) / (3 * F_CONST)) * 26.98 / 1000;
       return mk(
         r.pick([`Skozi celico za elektrolizo taline $\\mathrm{Al_2O_3}$ teče tok $${I}\\ \\mathrm{kA}$ ${t} ${t === 1 ? "uro" : t === 2 ? "uri" : t < 5 ? "ure" : "ur"}. Koliko kg aluminija nastane? $\\mathrm{Al^{3+} + 3e^- \\rightarrow Al}$, $F = 96\\,500\\ \\mathrm{C/mol}$, $M(\\mathrm{Al}) = 26{,}98\\ \\mathrm{g/mol}$. ${zaokr(1)}`, `V tovarni aluminija teče skozi eno celico tok $${I}\\ \\mathrm{kA}$. Koliko kg aluminija se izloči v $${t}\\ \\mathrm{h}$? $F = 96\\,500\\ \\mathrm{C/mol}$, $M(\\mathrm{Al}) = 26{,}98\\ \\mathrm{g/mol}$. ${zaokr(1)}`]),
         num(mAl, "kg", 1, [[mAl * 3, "Za en atom Al so potrebni 3 elektroni: n(Al) = n(e⁻)/3."], [mAl / 3600, "Čas pretvori v sekunde."], [mAl * 1.5, "Al³⁺ sprejme 3 elektrone, ne 2."]]),
         "Izračunaj naboj $Q = I \\cdot t$ (v sekundah), nato množino elektronov in množino aluminija.",
         [dat("I", I, "kA"), dat("t", t, "h"), `F = 96\\,500\\ \\mathrm{C/mol}`, dat("M(\\mathrm{Al})", "26{,}98", "g/mol")], ["m(\\mathrm{Al})"], ["Q = I \\cdot t", "n(e^-) = \\dfrac{Q}{F}", "n(\\mathrm{Al}) = \\dfrac{n(e^-)}{3}"],
-        [`$Q = ${I * 1000}\\ \\mathrm{A} \\cdot ${t * 3600}\\ \\mathrm{s} = ${qty(tx((I * 1000 * t * 3600) / 1e6, 1), "MC")}$`, `$n(e^-) = \\dfrac{Q}{F} \\approx ${qty(tx((I * 1000 * t * 3600) / F_CONST, 0), "mol")}$`, `$n(\\mathrm{Al}) = \\dfrac{n(e^-)}{3} \\approx ${qty(tx((I * 1000 * t * 3600) / (3 * F_CONST), 0), "mol")}$`, `$m = n \\cdot 26{,}98\\ \\mathrm{g} ${res(mAl, 1, "kg")}$`]
+        [`$Q = ${I * 1000}\\ \\mathrm{A} \\cdot ${t * 3600}\\ \\mathrm{s} = ${qty(tx((I * 1000 * t * 3600) / 1e6), "MC")}$`, `$n(e^-) = \\dfrac{Q}{F} ${res(ne, d, "mol")}$`, `$n(\\mathrm{Al}) = \\dfrac{n(e^-)}{3} ${res(ne / 3, d, "mol")}$`, `$m = ${tx(ne / 3, d)} \\cdot 26{,}98\\ \\mathrm{g} ${res(mAl, 1, "kg")}$`]
       );
     }
     if (k === 1) {
@@ -3422,24 +3459,26 @@ const genAnorganske = {
       const m = r.int(2, 40) * 5;
       const w = r.int(40, 60);
       const mAl = (m * (w / 100) * 2 * 26.98) / 101.96;
+      const del = tx(53.96 / 101.96, mestaZa(53.96 / 101.96, 4, (y) => ((m * w) / 100) * y, 2));
       return mk(
         `Boksit vsebuje $${w}\\ \\%$ $\\mathrm{Al_2O_3}$. Koliko ton aluminija lahko največ dobijo iz $${m}\\ \\mathrm{t}$ boksita? $M(\\mathrm{Al_2O_3}) = 101{,}96$, $M(\\mathrm{Al}) = 26{,}98\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
         num(mAl, "t", 2, [[(m * (w / 100) * 26.98) / 101.96, "V Al₂O₃ sta dva atoma Al."], [(m * 2 * 26.98) / 101.96, "Boksit ni čisti Al₂O₃: upoštevaj masni delež."], [m * (w / 100), "To je masa Al₂O₃, ne aluminija."]]),
         "Najprej izračunaj maso $\\mathrm{Al_2O_3}$ v boksitu, nato maso aluminija v njem.",
         [`w(\\mathrm{Al_2O_3}) = ${w}\\ \\%`, dat("m(\\text{boksit})", m, "t"), dat("M(\\mathrm{Al_2O_3})", "101{,}96", "g/mol"), dat("M(\\mathrm{Al})", "26{,}98", "g/mol")], ["m(\\mathrm{Al})"], ["m(\\mathrm{Al_2O_3}) = w \\cdot m", "m(\\mathrm{Al}) = m(\\mathrm{Al_2O_3}) \\cdot \\dfrac{2M(\\mathrm{Al})}{M(\\mathrm{Al_2O_3})}"],
-        [`$m(\\mathrm{Al_2O_3}) = ${tx(w / 100)} \\cdot ${m} = ${qty(tx((m * w) / 100), "t")}$`, `$\\dfrac{2 \\cdot 26{,}98}{101{,}96} \\approx 0{,}5292$`, `$m(\\mathrm{Al}) = ${tx((m * w) / 100)} \\cdot 0{,}5292 ${res(mAl, 2, "t")}$`]
+        [`$m(\\mathrm{Al_2O_3}) = ${tx(w / 100)} \\cdot ${m} = ${qty(tx((m * w) / 100), "t")}$`, `$\\dfrac{2 \\cdot 26{,}98}{101{,}96} \\approx ${del}$`, `$m(\\mathrm{Al}) = ${tx((m * w) / 100)} \\cdot ${del} ${res(mAl, 2, "t")}$`]
       );
     }
     if (k === 3) {
       const m = r.int(2, 40) * 5;
       const w = r.pick([50, 55, 60, 65, 68]);
       const mNH3 = ((m * (w / 100)) / 63.01) * 17.03;
+      const d = mestaZa(mNH3 / 17.03, 4, (y) => y * 17.03, 2);
       return mk(
         `Koliko ton amoniaka porabi Ostwaldov postopek za $${m}\\ \\mathrm{t}$ dušikove kisline z masnim deležem $${w}\\ \\%$? Vsak atom N iz $\\mathrm{NH_3}$ konča v $\\mathrm{HNO_3}$. $M(\\mathrm{HNO_3}) = 63{,}01$, $M(\\mathrm{NH_3}) = 17{,}03\\ \\mathrm{g/mol}$. ${zaokr(2)}`,
         num(mNH3, "t", 2, [[(m / 63.01) * 17.03, "Raztopina ni čista HNO₃: upoštevaj masni delež."], [m * (w / 100), "To je masa HNO₃; mase se ne ohranjajo v razmerju 1 : 1."], [((m * (w / 100)) / 17.03) * 63.01, "Si obrnil razmerje molskih mas?"]]),
         "Izračunaj maso čiste $\\mathrm{HNO_3}$, njeno množino; amoniaka je enako molov.",
         [dat("m(\\text{raztopina})", m, "t"), `w = ${w}\\ \\%`, dat("M(\\mathrm{HNO_3})", "63{,}01", "g/mol"), dat("M(\\mathrm{NH_3})", "17{,}03", "g/mol")], ["m(\\mathrm{NH_3})"], ["m(\\mathrm{HNO_3}) = w \\cdot m", "n(\\mathrm{NH_3}) = n(\\mathrm{HNO_3})"],
-        [`$m(\\mathrm{HNO_3}) = ${tx(w / 100)} \\cdot ${m} = ${qty(tx((m * w) / 100), "t")}$`, `$n = \\dfrac{${tx((m * w) / 100)}}{63{,}01} \\approx ${tx((m * w) / 100 / 63.01, 4)} \\cdot 10^6\\ \\mathrm{mol}$`, `$m(\\mathrm{NH_3}) = ${tx((m * w) / 100 / 63.01, 4)} \\cdot 17{,}03 ${res(mNH3, 2, "t")}$`]
+        [`$m(\\mathrm{HNO_3}) = ${tx(w / 100)} \\cdot ${m} = ${qty(tx((m * w) / 100), "t")}$`, `$n = \\dfrac{${tx((m * w) / 100)}}{63{,}01} \\approx ${tx(mNH3 / 17.03, d)} \\cdot 10^6\\ \\mathrm{mol}$`, `$m(\\mathrm{NH_3}) = ${tx(mNH3 / 17.03, d)} \\cdot 17{,}03 ${res(mNH3, 2, "t")}$`]
       );
     }
     if (k === 4) {
@@ -4535,7 +4574,7 @@ const genLipidi = {
         "Iz mase mila izračunaj njegovo množino; ionov je pol manj kot anionov mila.",
         [dat("V", V, "L"), dat("m(\\text{milo})", tx(ms, 1), "g"), dat("M(\\text{milo})", tx(Ms, 1), "g/mol")], [`c(${ionT})`],
         ["n = \\dfrac{m}{M}", `n(${ionT}) = \\dfrac{n(\\text{milo})}{2}`, "c = \\dfrac{n}{V}"],
-        [enacba, `$n(\\text{milo}) = \\dfrac{${tx(ms, 1)}\\ \\mathrm{g}}{${tx(Ms, 1)}\\ \\mathrm{g/mol}} ${res(nS, 5, "mol")}$`, `$n(${ionT}) = ${tx(roundHalfUp(nS, 5), 5)}\\ \\mathrm{mol} : 2 ${res(nS / 2, 6, "mol")}$`, `$c = \\dfrac{${tx(roundHalfUp(nS / 2, 6), 6)}\\ \\mathrm{mol}}{${V}\\ \\mathrm{L}} ${res(c / 1000, 6, "mol/L")} ${res(c, 2, "mmol/L")}$`]
+        [enacba, `$n(\\text{milo}) = \\dfrac{${tx(ms, 1)}\\ \\mathrm{g}}{${tx(Ms, 1)}\\ \\mathrm{g/mol}} ${res(nS, 5, "mol")}$`, `$n(${ionT}) = ${tx(roundHalfUp(nS, 5), 5)}\\ \\mathrm{mol} : 2 ${res(nS / 2, 6, "mol")}$`, `$c = \\dfrac{${tx(roundHalfUp(nS / 2, 6), 6)}\\ \\mathrm{mol}}{${V}\\ \\mathrm{L}} ${res(c / 1000, mestaZa(c / 1000, 6, (y) => y * 1000, 2), "mol/L")} ${res(c, 2, "mmol/L")}$`]
       );
     };
     // Adicija broma ali joda na olje s tremi enakimi nenasičenimi kislinami.
@@ -4598,7 +4637,7 @@ const genLipidi = {
         "Nasičena veriga $\\mathrm{C}_n\\mathrm{H}_{2n+1}$ ima največ vodikov; vsaka dvojna vez jih vzame dva.",
         [`\\text{kislina} = ${sp(F)}`], ["k"],
         ["\\text{nasičena veriga: } \\mathrm{C}_n\\mathrm{H}_{2n+1}", "k = \\dfrac{(2n + 1) - N(\\mathrm{H})}{2}"],
-        [`Veriga $${sp(`C${c}H${h}`)}$ ima $${c}$ ogljikov; nasičena bi imela $2 \\cdot ${c} + 1 = ${2 * c + 1}$ vodikov.`, `Manjka $${2 * c + 1} - ${h} = ${2 * c + 1 - h}$ vodikov, vsaka dvojna vez C=C pomeni dva manj.`, `$k = ${2 * c + 1 - h} : 2 = ${k}$`]
+        [`Veriga $${sp(`C${c}H${h}`)}$ ima $${c}$ ${verbOf(c, "ogljik", "ogljika", "ogljike", "ogljikov")}; nasičena bi imela $2 \\cdot ${c} + 1 = ${2 * c + 1}$ ${verbOf(2 * c + 1, "vodik", "vodika", "vodike", "vodikov")}.`, `${verbOf(2 * c + 1 - h, "Manjka", "Manjkata", "Manjkajo")} $${2 * c + 1} - ${h} = ${2 * c + 1 - h}$ ${verbOf(2 * c + 1 - h, "vodik", "vodika", "vodiki", "vodikov")}, vsaka dvojna vez C=C pomeni dva manj.`, `$k = ${2 * c + 1 - h} : 2 = ${k}$`]
       );
     };
     // Razvrsti lipid: triglicerid, vosek, steroid ali ogljikovodik.
@@ -5180,10 +5219,10 @@ const genAminokisline = {
       const v = k ** n;
       return mk(
         `Na voljo imaš $${k}$ ${k === 2 ? "različni aminokislini" : k <= 4 ? "različne aminokisline" : "različnih aminokislin"}. Koliko različnih ${AK_PEPT[n]}ov (veriga iz $${n}$ aminokislin) lahko sestaviš, če lahko vsako aminokislino v verigi uporabiš večkrat ali pa sploh ne?`,
-        num(v, null, null, [[n ** k, `Za vsako od ${n} mest izbiraš med ${k} aminokislinami: k^n, ne n^k.`], [k >= n ? fak(k) / fak(k - n) : NaN, "Aminokisline se lahko ponovijo, zato je na vsakem mestu na voljo vseh k."], [k * n, "Možnosti na posameznih mestih zmnoži, ne seštej."]]),
+        num(v, null, null, [[n ** k, `Za vsako od ${n} mest izbiraš med ${nOf(k, "aminokislino", "aminokislinama", "aminokislinami", "aminokislinami")}: k^n, ne n^k.`], [k >= n ? fak(k) / fak(k - n) : NaN, "Aminokisline se lahko ponovijo, zato je na vsakem mestu na voljo vseh k."], [k * n, "Možnosti na posameznih mestih zmnoži, ne seštej."]]),
         "Na vsakem mestu verige lahko izbereš katero koli od danih aminokislin.",
         [`n = ${n}`, `k = ${k}`], ["N(\\text{zaporedij})"], ["N = k^n"],
-        [`Na vsakem od $${n}$ mest je $${k}$ možnosti, zaporedje je pomembno (N-konec levo).`, `$N = ${k}^${n} = ${v}$`]
+        [`Na vsakem od $${n}$ mest ${verbOf(k, "je", "sta", "so")} $${k}$ možnosti, zaporedje je pomembno (N-konec levo).`, `$N = ${k}^${n} = ${v}$`]
       );
     };
     // Branje peptida iz formule (lahko zapisane od C-konca).
