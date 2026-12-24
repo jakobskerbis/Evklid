@@ -3,7 +3,7 @@
 // 309: »4!« se je bralo kot 4. 289: pri zelo majhni rešitvi je bil »potrjen« tudi desetkratnik.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { presolve, claimNote } from "../../server/live-check.js";
+import { presolve, claimNote, codeFindings } from "../../server/live-check.js";
 import { stepVerdict } from "../../server/sodba-koraka.js";
 import { sodbaResitve } from "../../server/preverjanje/zaokrozitev.js";
 
@@ -40,6 +40,39 @@ test("AUDIT-308: prava rešitev s 16 decimalkami ostane pravilna", () => {
     ["Reši x^2 = 2.", "x = 1,4142135623730951"],
   ])
     assert.equal(sodba(naloga, korak), "pravilno", `${naloga} ${korak}`);
+});
+
+test("pregled #1676: netočen koren reševalnika ne zavrne pravilne vrednosti", () => {
+  // manjši koren iz (b − √(b² − 4))/2 izgubi števke; verifyAi pa vrednost potrdi točno
+  for (const [naloga, korak] of [
+    ["Reši x^2 - 14371x + 1 = 0.", "x = 0,000069584580"],
+    ["Reši x^2 - 4477x + 1 = 0.", "x = 0,00022336387087"],
+    ["Reši x^2 - 10000x + 1 = 0.", "x = 0,00010000000100"],
+    ["Reši x^2 - 4865x + 1 = 0.", "x = 0,000205549855"],
+  ])
+    assert.equal(sodba(naloga, korak), "pravilno", `${naloga} ${korak}`);
+  assert.notEqual(
+    sodba("Reši x^2 - 10000x + 1 = 0.", "x = 0,00010000000100000002"),
+    "napačno",
+  );
+});
+
+test("AUDIT-308: inštruktorjeva vrednost (valueIssue)", () => {
+  const f = (naloga, odgovor) =>
+    codeFindings(odgovor, presolve(naloga, { first: true }), naloga).issue;
+  assert.ok(f("Reši 3x = 2.", "Rešitev je $x = 0{,}3333333333333333$."));
+  assert.equal(
+    f("Reši 3x = 2.", "Rešitev je $x = 0{,}6666666666666666$."),
+    null,
+  );
+  assert.equal(f("Reši 3x = 2.", "Rešitev je $x = \\frac{2}{3}$."), null);
+  assert.equal(
+    f(
+      "Reši x^2 - 10000x + 1 = 0.",
+      "Rešitvi sta $x_1 = 0{,}00010000000100$ in $x_2 = 9999{,}9998999999990$.",
+    ),
+    null,
+  );
 });
 
 test("AUDIT-289 ostanek: zelo majhna rešitev, desetkratnik ni potrjen", () => {
