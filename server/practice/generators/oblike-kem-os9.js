@@ -540,7 +540,7 @@ const HIDRATI = {
       const n = r.int(200, 3000);
       const veriga = r.pick(["škroba", "celuloze", "glikogena"]);
       return st({
-        text: `Pri popolni hidrolizi se molekula ${veriga} iz $${n}$ glukoznih enot razgradi na posamezne molekule glukoze. Za prekinitev vsake vezi med enotama se porabi ena molekula vode. Koliko molekul vode se porabi?`,
+        text: `Pri popolni hidrolizi se molekula ${veriga} iz $${n}$ ${kol(n, ["glukozne enote", "glukoznih enot", "glukoznih enot", "glukoznih enot"])} razgradi na posamezne molekule glukoze. Za prekinitev vsake vezi med enotama se porabi ena molekula vode. Koliko molekul vode se porabi?`,
         value: n - 1,
         mistakes: [
           [n, "Med enotami je ena vez manj, kot je enot."],
@@ -582,7 +582,7 @@ const HIDRATI = {
       const n = r.int(20, 400);
       const v = 162 * n + 18;
       return st({
-        text: `Molekula polisaharida je nastala iz $${n}$ glukoznih enot. Molska masa glukoze je $180\\ \\mathrm{g/mol}$, vode $18\\ \\mathrm{g/mol}$; pri vsaki vezi se izloči molekula vode. Kolikšna je molska masa te molekule?`,
+        text: `Molekula polisaharida je nastala iz $${n}$ ${kol(n, ["glukozne enote", "glukoznih enot", "glukoznih enot", "glukoznih enot"])}. Molska masa glukoze je $180\\ \\mathrm{g/mol}$, vode $18\\ \\mathrm{g/mol}$; pri vsaki vezi se izloči molekula vode. Kolikšna je molska masa te molekule?`,
         value: v,
         unit: "g/mol",
         mistakes: [

@@ -3,6 +3,7 @@
 // Vse naključne izbire so pred izbiro besedil (isto seme → ista naloga v obeh jezikih).
 import { en, numM, task, choiceWhy, bi, roundToL, fracTex, fractionM, poly, sg, sco } from "./exam-util.js";
 import { gcd } from "../check.js";
+import { mestaZa } from "../mesta.js";
 
 const T = (slug) => `MAT-EXB/${slug}`;
 const R = String.raw;
@@ -2852,6 +2853,7 @@ export const EXAM_IN_MAT = [
           do { [A, dA] = qv(); [B, dB] = qv(); } while (A.every((x, i) => Math.abs(x) === Math.abs(B[i])));
           const c = dot(A, B), cosv = Math.abs(c) / (dA * dB);
           const th = (Math.acos(cosv) * 180) / Math.PI;
+          const kc = mestaZa(cosv, 4, (y) => (Math.acos(y) * 180) / Math.PI, 2);
           const sym = r.int(0, 1) === 1;
           const P1 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)], P2 = [r.int(-3, 3), r.int(-3, 3), r.int(-3, 3)];
           const lineTex = (P, v2) => ["x", "y", "z"].map((x, i) => R`\dfrac{${lin(-P[i], x)}}{${v2[i]}}`).join(" = ");
@@ -2865,7 +2867,7 @@ export const EXAM_IN_MAT = [
             formula: R`\cos\theta = \dfrac{|a_1a_2 + b_1b_2 + c_1c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\,\sqrt{a_2^2 + b_2^2 + c_2^2}}`,
             solution: S(
               R`$a_1a_2 + b_1b_2 + c_1c_2 = ${c}$, $\sqrt{a_1^2 + b_1^2 + c_1^2} = ${dA}$, $\sqrt{a_2^2 + b_2^2 + c_2^2} = ${dB}$`,
-              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, 4)}` : ""}$`,
+              R`$\cos\theta = \dfrac{${Math.abs(c)}}{${dA * dB}}${Math.abs(c) ? ` \\approx ${en(cosv, kc)}` : ""}$`,
               R`$\theta ${eqs(th)} ${f2(th)}^\circ$`,
             ),
           });
@@ -3018,7 +3020,7 @@ export const EXAM_IN_MAT = [
         const D = r.int(1, 4), s = a * ptP[0] + b * ptP[1] + c * ptP[2];
         const k1 = s + D * N, k2 = s - D * N;
         return taskL(lang, {
-          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} units. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
+          text: L(`The distance of the point (${ptP.join(", ")}) from the plane $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ is ${D} ${D === 1 ? "unit" : "units"}. Find the larger possible value of k.`, `बिंदु (${ptP.join(", ")}) की समतल $${poly([[a, "x"], [b, "y"], [c, "z"]])} = k$ से दूरी ${D} इकाई है। k का बड़ा संभव मान ज्ञात कीजिए।`),
           answer: numM(k1, null, [[k2, L("|s − k| = D·|n| has two solutions; take the larger one.", "|s − k| = D·|n| के दो हल हैं; बड़ा वाला लीजिए।")], [s + D, L("Multiply D by √(a² + b² + c²).", "D को √(a² + b² + c²) से गुणा कीजिए।")]]),
           data: { given: [`P(${ptP.join(", ")})`, `d = ${D}`], find: ["k"] },
           hint: L("Write the distance formula with k and remove the modulus: two cases.", "k सहित दूरी सूत्र लिखिए और मापांक हटाइए: दो स्थितियाँ बनती हैं।"),

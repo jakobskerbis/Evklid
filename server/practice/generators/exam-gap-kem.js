@@ -4,6 +4,8 @@
 // Indonezije in Vietnama. Molske mase so izračunane iz relativnih atomskih mas v kodi.
 // Vse naključne izbire so narejene pred izbiro besedil (L), zato isto seme da v obeh jezikih isto nalogo.
 import { en, numM as numM0, task as baseTask, choiceWhy, bi, roundToL } from "./exam-util.js";
+import { dodatnaMesta, mestaZa } from "../mesta.js";
+import { roundHalfUp } from "../check.js";
 
 const tidy = (x) => (typeof x === "number" ? +x.toPrecision(12) : x);
 const numM = (v, d, list) => numM0(tidy(v), d, list.map(([x, w]) => [tidy(x), w]));
@@ -270,13 +272,14 @@ const exgPolymers = {
       const y = r.pick([80, 85, 90, 95, 100]);
       const theo = (m / 146) * 226;
       const act = (theo * y) / 100;
+      const kt = mestaZa(theo, 2, (x) => (x * y) / 100, 2), kn = mestaZa(m / 146, 4, (x) => x * 226, kt);
       return task({
         text: L(`Nylon-6,6 is made from adipic acid (M = 146 g/mol) and excess hexamethylenediamine. The repeating unit $\\mathrm{C_{12}H_{22}N_2O_2}$ has M = 226 g/mol. What mass of nylon-6,6, in kg, is obtained from ${m} kg of adipic acid if the yield is ${y}%?${RT(act, 2, lang)}`, `नायलॉन-6,6 ऐडिपिक अम्ल (M = 146 g/mol) और आधिक्य में हेक्सामेथिलीनडाइऐमीन से बनता है। पुनरावर्ती इकाई $\\mathrm{C_{12}H_{22}N_2O_2}$ का M = 226 g/mol है। यदि लब्धि ${y}% हो, तो ${m} kg ऐडिपिक अम्ल से कितने kg नायलॉन-6,6 प्राप्त होगा?${RT(act, 2, lang)}`),
         answer: numM(act, 2, [[(m / 146) * 262 * (y / 100), L("Two water molecules (36 g/mol) leave per repeating unit: use 226, not 146 + 116.", "हर पुनरावर्ती इकाई पर दो जल अणु (36 g/mol) निकलते हैं: 146 + 116 नहीं, 226 लीजिए।")], ...(y < 100 ? [[theo, L(`Only ${y}% of the theoretical mass is obtained.`, `सैद्धांतिक द्रव्यमान का केवल ${y}% प्राप्त होता है।`)]] : []), [m * (y / 100), L("Convert through moles: 1 mol adipic acid gives 1 mol of repeating units.", "मोल के माध्यम से बदलिए: 1 mol ऐडिपिक अम्ल से 1 mol पुनरावर्ती इकाई बनती है।")]]),
         data: { given: [q("m", m, "kg"), q("M_{acid}", 146, "g/mol"), q("M_0", 226, "g/mol"), q("\\eta", `${y}\\%`)], find: ["m_{nylon}"] },
         hint: L("One adipic acid molecule ends up in each repeating unit.", "हर पुनरावर्ती इकाई में एक ऐडिपिक अम्ल अणु आता है।"),
         formula: ["n = \\dfrac{m}{M_{acid}}", "m_{nylon} = n M_0 \\cdot \\dfrac{\\eta}{100}"],
-        solution: `$n = \\dfrac{${m}}{146} ${ev(m / 146, 4)}\\ \\text{kmol}$\n$m_{theo} = ${fx(m / 146, 4)} \\cdot 226 ${ev(theo, 2)}\\ \\text{kg}$\n$m = ${fx(theo, 2)} \\cdot ${en(y / 100)} ${ev(act, 2)}\\ \\text{kg}$`,
+        solution: `$n = \\dfrac{${m}}{146} ${ev(m / 146, kn)}\\ \\text{kmol}$\n$m_{theo} = ${fx(m / 146, kn)} \\cdot 226 ${ev(theo, kt)}\\ \\text{kg}$\n$m = ${fx(theo, kt)} \\cdot ${en(y / 100)} ${ev(act, 2)}\\ \\text{kg}$`,
       });
     }
     if (v === 1) {
@@ -290,7 +293,7 @@ const exgPolymers = {
         data: { given: [q("m", m, "kg"), q("M_0", Mr, "g/mol")], find: ["m_{\\mathrm{H_2O}}"] },
         hint: L("Find the amount (kmol) of repeating units first.", "पहले पुनरावर्ती इकाइयों की मात्रा (kmol) ज्ञात कीजिए।"),
         formula: "m_{\\mathrm{H_2O}} = 2 \\cdot 18\\ \\mathrm{g/mol} \\cdot \\dfrac{m}{M_0}",
-        solution: `$n = \\dfrac{${en(m)}}{${Mr}} ${ev(m / Mr, 4)}\\ \\text{kmol}$\n$n_{\\mathrm{H_2O}} = 2n ${ev((2 * m) / Mr, 4)}\\ \\text{kmol}$\n$m_{\\mathrm{H_2O}} = ${fx((2 * m) / Mr, 4)} \\cdot 18 ${ev(w, 2)}\\ \\text{kg}$`,
+        solution: `$n = \\dfrac{${en(m)}}{${Mr}} ${ev(m / Mr, 4)}\\ \\text{kmol}$\n$n_{\\mathrm{H_2O}} = 2n ${ev((2 * m) / Mr, 4)}\\ \\text{kmol}$\n$m_{\\mathrm{H_2O}} = 2 \\cdot \\dfrac{${en(m)}}{${Mr}} \\cdot 18 ${ev(w, 2)}\\ \\text{kg}$`,
       });
     }
     if (v === 2) {
@@ -834,14 +837,14 @@ const exgEnvironmental = {
       if (v === 0) {
         const F = r.pick(FUELS);
         const m = r.pick([1, 2, 5, 10, 20]);
-        const co2 = (m / F.M) * F.c * 44;
+        const co2 = (m / F.M) * F.c * 44, k = 4 + dodatnaMesta((e) => [roundHalfUp(m / F.M, 4 + e) * F.c * 44, roundHalfUp((m / F.M) * F.c, 4 + e) * 44], co2, 2);
         return task({
           text: L(`What mass of CO₂, in kg, is produced when ${m} kg of ${F.n[0]}, $\\mathrm{${F.f}}$ (M = ${F.M} g/mol), burns completely? (M(CO₂) = 44 g/mol)${RT(co2, 2, lang)}`, `${m} kg ${F.n[1]}, $\\mathrm{${F.f}}$ (M = ${F.M} g/mol) के पूर्ण दहन से कितने kg CO₂ बनती है? (M(CO₂) = 44 g/mol)${RT(co2, 2, lang)}`),
           answer: numM(co2, 2, F.c > 1 ? [[(m / F.M) * 44, L(`Each molecule has ${F.c} C atoms, so it gives ${F.c} CO₂.`, `हर अणु में ${F.c} C परमाणु हैं, इसलिए उससे ${F.c} CO₂ बनती हैं।`)], [m, L("The mass of CO₂ is not equal to the mass of fuel; convert through moles.", "CO₂ का द्रव्यमान ईंधन के द्रव्यमान के बराबर नहीं होता; मोल के माध्यम से बदलिए।")]] : [[(m * F.M) / 44, L("The ratio of molar masses is inverted: multiply by 44/M.", "मोलर द्रव्यमानों का अनुपात उल्टा है: 44/M से गुणा कीजिए।")], [m, L("The mass of CO₂ is not equal to the mass of fuel; convert through moles.", "CO₂ का द्रव्यमान ईंधन के द्रव्यमान के बराबर नहीं होता; मोल के माध्यम से बदलिए।")]]),
           data: { given: [q("m", m, "kg"), q("M", F.M, "g/mol"), q("M(\\mathrm{CO_2})", 44, "g/mol")], find: ["m(\\mathrm{CO_2})"] },
           hint: L("Every carbon atom of the fuel ends up in one CO₂ molecule.", "ईंधन का हर कार्बन परमाणु एक CO₂ अणु में पहुँचता है।"),
           formula: `n(\\mathrm{CO_2}) = ${F.c > 1 ? F.c + "\\," : ""}n(\\mathrm{${F.f}})`,
-          solution: `$n = \\dfrac{${m}}{${F.M}} ${ev(m / F.M, 4)}\\ \\text{kmol}$\n${F.c > 1 ? `$n(\\mathrm{CO_2}) = ${F.c} \\cdot ${fx(m / F.M, 4)} ${ev((m / F.M) * F.c, 4)}\\ \\text{kmol}$` : `$n(\\mathrm{CO_2}) = n(\\mathrm{C})$`}\n$m(\\mathrm{CO_2}) = ${fx((m / F.M) * F.c, 4)} \\cdot 44 ${ev(co2, 2)}\\ \\text{kg}$`,
+          solution: `$n = \\dfrac{${m}}{${F.M}} ${ev(m / F.M, k)}\\ \\text{kmol}$\n${F.c > 1 ? `$n(\\mathrm{CO_2}) = ${F.c} \\cdot ${fx(m / F.M, k)} ${ev((m / F.M) * F.c, k)}\\ \\text{kmol}$` : `$n(\\mathrm{CO_2}) = n(\\mathrm{C})$`}\n$m(\\mathrm{CO_2}) = ${fx((m / F.M) * F.c, k)} \\cdot 44 ${ev(co2, 2)}\\ \\text{kg}$`,
         });
       }
       if (v === 1) {

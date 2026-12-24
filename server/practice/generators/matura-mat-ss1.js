@@ -3,7 +3,7 @@
 // Gaussova metoda in sistemi linearnih neenačb ter linearne enačbe, linearna funkcija in linearne neenačbe.
 // Merila: docs/kakovost.md §2. Vsi rezultati so izračunani v kodi iz istih števil, ki jih vidi dijak. Izvirne naloge, ne prepisane maturitetne. Zapisi kot v lekcijah MAT-SS-1
 // (|A × B|, \mathcal{P}(A), 1011_{(2)}, \bar{x}, \Delta x, \delta x).
-import { g } from "../rng.js";
+import { g, nOf, verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { fr, num, frA, ft, sg, pickAns, name, wrapGens, ap } from "./matura-util.js";
@@ -338,7 +338,7 @@ const GENS = [
         hint: "Izpiši elemente obeh množic. Vsak element množice je ena možna koordinata, točka pa je par.",
         data: { given: [`A = \\{x \\in \\mathbb{Z} \\mid |x| \\le ${a}\\}`, `B = \\{y \\in \\mathbb{Z} \\mid |y| < ${b}\\}`], find: ["|A \\times B|"] },
         formula: PF,
-        solution: `$A = ${setT(range(-a, a))}$, $|A| = ${2 * a + 1}$\n$B = ${setT(range(-b + 1, b - 1))}$, $|B| = ${2 * b - 1}$\nGraf ima $${2 * a + 1} \\cdot ${2 * b - 1} = ${val}$ točk.`,
+        solution: `$A = ${setT(range(-a, a))}$, $|A| = ${2 * a + 1}$\n$B = ${setT(range(-b + 1, b - 1))}$, $|B| = ${2 * b - 1}$\nGraf ima $${2 * a + 1} \\cdot ${2 * b - 1} = ${val}$ ${verbOf(val, "točko", "točki", "točke", "točk")}.`,
       };
     },
   },
@@ -408,7 +408,7 @@ const GENS = [
           ? {
               text: `Katero je največje naravno število, ki ima v dvojiškem zapisu največ ${sk(n, "števko", "števki", "števke", "števk")}? Odgovor zapiši v desetiškem sestavu.`,
               answer: num(2 ** n - 1, null, [
-                { value: 2 ** n, why: `$2^{${n}}$ je v dvojiškem sestavu enica in ${n} ničel, to je že $${n + 1}$ števk.` },
+                { value: 2 ** n, why: `$2^{${n}}$ je v dvojiškem sestavu enica in ${nOf(n, "ničla", "ničli", "ničle", "ničel")}, to ${verbOf(n + 1, "je", "sta", "so")} že $${n + 1}$ ${verbOf(n + 1, "števka", "števki", "števke", "števk")}.` },
                 { value: 2 ** (n - 1), why: "To je najmanjše število s toliko števkami. Največje ima same enice." },
                 { value: binN("1".repeat(n)), why: "Odgovor zapiši v desetiškem sestavu: same enice pretvori." },
               ]),
@@ -420,8 +420,8 @@ const GENS = [
           : {
               text: `Katero je najmanjše naravno število, ki ima v dvojiškem zapisu natanko ${sk(n, "števko", "števki", "števke", "števk")}? Odgovor zapiši v desetiškem sestavu.`,
               answer: num(2 ** (n - 1), null, [
-                { value: 2 ** n, why: `$2^{${n}}$ ima v dvojiškem zapisu že $${n + 1}$ števk.` },
-                { value: 2 ** (n - 1) - 1, why: `To število ima same enice in le $${n - 1}$ števk.` },
+                { value: 2 ** n, why: `$2^{${n}}$ ima v dvojiškem zapisu že $${n + 1}$ ${verbOf(n + 1, "števko", "števki", "števke", "števk")}.` },
+                { value: 2 ** (n - 1) - 1, why: `To število ima same enice in le $${n - 1}$ ${verbOf(n - 1, "števko", "števki", "števke", "števk")}.` },
                 { value: 10 ** (n - 1), why: "Odgovor zapiši v desetiškem sestavu: mestna vrednost prve števke je potenca števila $2$." },
               ]),
               hint: "Prva števka mora biti $1$, vse druge so lahko $0$. Kolikšna je mestna vrednost prve števke?",
@@ -492,7 +492,7 @@ const GENS = [
         return {
           text: `Koliko števk ima dvojiški zapis števila $${N}$?`,
           answer: num(k + 1, null, [
-            { value: k, why: `$2^{${k}}$ je največja potenca, ki ne preseže števila, a $2^{${k}}$ ima $${k + 1}$ števk (od $2^0$ do $2^{${k}}$).` },
+            { value: k, why: `$2^{${k}}$ je največja potenca, ki ne preseže števila, a $2^{${k}}$ ima $${k + 1}$ ${verbOf(k + 1, "števko", "števki", "števke", "števk")} (od $2^0$ do $2^{${k}}$).` },
             { value: String(N).length, why: "To je število desetiških števk." },
             { value: k + 2, why: `$2^{${k + 1}}$ je že večje od $${N}$, zato to mesto ostane prazno.` },
           ]),
@@ -523,7 +523,7 @@ const GENS = [
               answer: num(2 ** (n - 1), null, [
                 { value: 2 ** n, why: "Prva števka mora biti $1$; izbiraš lahko le preostala mesta." },
                 { value: 2 ** n - 1, why: "To so vsa števila z največ toliko števkami. Krajša števila odštej." },
-                { value: 2 ** (n - 1) - 1, why: `Šteti začneš pri $2^{${n - 1}}$: tudi to število ima ${n} števk.` },
+                { value: 2 ** (n - 1) - 1, why: `Šteti začneš pri $2^{${n - 1}}$: tudi to število ima ${nOf(n, "števko", "števki", "števke", "števk")}.` },
               ]),
               hint: "Prva števka je vedno $1$. Na koliko načinov lahko izpolniš preostala mesta?",
               data: { given: [`n = ${n}`], find: ["\\text{število naravnih števil}"] },
@@ -1026,14 +1026,14 @@ const GENS = [
           return {
             text: `Izraz $${E}$ razstavimo kot $(x ${plus ? "+" : "-"} ${c})(\\ldots)$. Koliko členov ima drugi faktor?`,
             answer: num(n, null, [
-              { value: n - 1, why: `Eksponenti v drugem faktorju gredo od $${n - 1}$ do $0$: to je $${n}$ členov.` },
+              { value: n - 1, why: `Eksponenti v drugem faktorju gredo od $${n - 1}$ do $0$: to ${verbOf(n, "je", "sta", "so")} $${n}$ ${verbOf(n, "člen", "člena", "členi", "členov")}.` },
               { value: n + 1, why: `Najvišja potenca v drugem faktorju je $x^{${n - 1}}$, ne $x^{${n}}$.` },
               { value: 3, why: "Tri člene ima drugi faktor le pri kubih." },
             ]),
             hint: `$${c ** n} = ${c}^{${n}}$. Zapiši obrazec za $a^n ${plus ? "+" : "-"} b^n$ in preštej člene.`,
             data: { given: [`${E} = (x ${plus ? "+" : "-"} ${c})(\\ldots)`], find: ["\\text{število členov}"] },
             formula: plus ? "a^n + b^n = (a + b)(a^{n-1} - a^{n-2}b + \\ldots + b^{n-1}),\\ n \\text{ lih}" : "a^n - b^n = (a - b)(a^{n-1} + a^{n-2}b + \\ldots + b^{n-1})",
-            solution: `$${E} = x^{${n}} ${plus ? "+" : "-"} ${c}^{${n}}$\nV drugem faktorju so členi $x^{${n - 1}}, x^{${n - 2}} \\cdot ${c}, \\ldots, ${c}^{${n - 1}}$.\nEksponenti pri $x$ gredo od $${n - 1}$ do $0$: to je $${n}$ členov.`,
+            solution: `$${E} = x^{${n}} ${plus ? "+" : "-"} ${c}^{${n}}$\nV drugem faktorju so členi $x^{${n - 1}}, x^{${n - 2}} \\cdot ${c}, \\ldots, ${c}^{${n - 1}}$.\nEksponenti pri $x$ gredo od $${n - 1}$ do $0$: to ${verbOf(n, "je", "sta", "so")} $${n}$ ${verbOf(n, "člen", "člena", "členi", "členov")}.`,
           };
         }
         const k = r.int(1, n - 2);
@@ -2916,7 +2916,7 @@ const LINEARNE = [
           hint: "Povprečje je vsota vseh točk, deljena s številom testov. Zapiši neenačbo za točke $x$ na zadnjem testu.",
           data: { given: [`\\text{vsota dosedanjih} = ${sc.join(" + ")}`, `\\bar{x} = ${goal}`], find: ["x_{\\min}"] },
           formula: "\\dfrac{\\text{vsota} + x}{n + 1} \\ge \\bar{x}",
-          solution: `$\\dfrac{${sum} + x}{${k + 1}} \\ge ${goal}$\n$${sum} + x \\ge ${goal * (k + 1)}$\n$x \\ge ${need}$\nNajmanj $${need}$ točk.`,
+          solution: `$\\dfrac{${sum} + x}{${k + 1}} \\ge ${goal}$\n$${sum} + x \\ge ${goal * (k + 1)}$\n$x \\ge ${need}$\nNajmanj $${need}$ ${verbOf(need, "točka", "točki", "točke", "točk")}.`,
         };
       }
       if (t === 2) {

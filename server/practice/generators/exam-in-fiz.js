@@ -2,6 +2,7 @@
 // Vsak generator ima langs: ["en", "hi"] in gen(level, r, topic, lang); besedila z L = bi(lang).
 // Vse naključne izbire so narejene pred izbiro besedil, zato da isto seme v obeh jezikih isto nalogo.
 import { en, numM, task as baseTask, choiceWhy, bi, roundToL, fracTex, fractionM, tocneDecimalke } from "./exam-util.js";
+import { mestaZa } from "../mesta.js";
 
 const T = (slug) => `FIZ-EXB/${slug}`;
 const NAMES = [
@@ -259,8 +260,8 @@ const exiMirrors = {
           hint: L("First find v from the mirror formula, then the magnification.", "पहले दर्पण सूत्र से v ज्ञात कीजिए, फिर आवर्धन।"),
           formula: [MIRROR_FORMULA, "m = -\\dfrac{v}{u} = \\dfrac{h'}{h}"],
           solution: L(
-            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "erect, diminished" : h2 < -h ? "inverted, enlarged" : h2 > -h ? "inverted, diminished" : "inverted, same size"})`,
-            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "सीधा, छोटा" : h2 < -h ? "उल्टा, बड़ा" : h2 > -h ? "उल्टा, छोटा" : "उल्टा, समान आकार"})`
+            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "erect, diminished" : h2 < -h ? "inverted, enlarged" : h2 > -h ? "inverted, diminished" : "inverted, same size"})`,
+            `$u = ${u}$ cm, $f = ${cvx ? "+" : ""}${f}$ cm\n${s1}\n$v = ${en(v)}$ cm\n$m = -\\dfrac{v}{u} = -\\dfrac{${en(v)}}{${u}} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (${cvx ? "सीधा, छोटा" : h2 < -h ? "उल्टा, बड़ा" : h2 > -h ? "उल्टा, छोटा" : "उल्टा, समान आकार"})`
           ),
         });
       }
@@ -407,8 +408,8 @@ const exiMirrors = {
         hint: L("Three steps: f from R, then v from the mirror formula, then h' from the magnification.", "तीन चरण: R से f, फिर दर्पण सूत्र से v, फिर आवर्धन से h'।"),
         formula: ["f = \\dfrac{R}{2}", MIRROR_FORMULA, "m = -\\dfrac{v}{u} = \\dfrac{h'}{h}"],
         solution: L(
-          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (screen ${en(-v)} cm in front of the mirror)\n$m = -\\dfrac{v}{u} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (real, inverted)`,
-          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (परदा दर्पण के सामने ${en(-v)} cm पर)\n$m = -\\dfrac{v}{u} ${ev(m, 3)}$\n$h' = m h ${ev(h2, 2)}$ cm (वास्तविक, उल्टा)`
+          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (screen ${en(-v)} cm in front of the mirror)\n$m = -\\dfrac{v}{u} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (real, inverted)`,
+          `$f = \\dfrac{R}{2} = ${f}$ cm\n${s1}\n$v = ${en(v)}$ cm (परदा दर्पण के सामने ${en(-v)} cm पर)\n$m = -\\dfrac{v}{u} ${ev(m, mestaZa(m, 3, (y) => y * h, 2))}$\n$h' = m h ${ev(h2, 2)}$ cm (वास्तविक, उल्टा)`
         ),
       });
     }
@@ -519,7 +520,7 @@ const exiPower = {
         const h = P >= 700 ? r.pick([0.5, 1, 1.5, 2, 3]) : r.pick([2, 3, 4, 5, 6, 8, 10]);
         const E = (P * h) / 1000;
         return task({
-          text: L(`${who} runs a ${P} W ${ap(i)} for ${en(h)} hours. How much electrical energy is used, in kWh (units)?`, `${who} के घर में ${P} W ${fem(i, "का", "की")} ${ap(i)} ${en(h)} घंटे ${fem(i, "चलता", "चलती")} है। कितनी विद्युत ऊर्जा खर्च होती है, kWh (यूनिट) में?`),
+          text: L(`${who} runs a ${P} W ${ap(i)} for ${en(h)} ${h === 1 ? "hour" : "hours"}. How much electrical energy is used, in kWh (units)?`, `${who} के घर में ${P} W ${fem(i, "का", "की")} ${ap(i)} ${en(h)} घंटे ${fem(i, "चलता", "चलती")} है। कितनी विद्युत ऊर्जा खर्च होती है, kWh (यूनिट) में?`),
           answer: numM(E, tocneDecimalke(E, 2), [
             [P * h, L("Convert watts to kilowatts before multiplying by hours.", "घंटों से गुणा करने से पहले वाट को किलोवाट में बदलिए।")],
             [P / 1000 / h, L("Energy = power × time; you divided by the time.", "ऊर्जा = शक्ति × समय; आपने समय से भाग दे दिया।")],
@@ -1040,7 +1041,7 @@ const exiMachines = {
       const eta = r.pick([60, 70, 75, 80]);
       const Ld = (E * VR * eta) / 100;
       const dL = dE / VR;
-      const waste = E * dE - Ld * dL;
+      const waste = E * dE - Ld * dL, dw = mestaZa(Ld * dL, 1, (x) => E * dE - x, 1);
       return task({
         text: L(`Using a machine, ${who} applies ${E} N through ${dE} m and raises a load of ${en(Ld)} N by ${en(dL)} m. How much energy is wasted, in J?${RT(waste, 1, lang)}`, `एक मशीन से ${who} ${E} N का आयास ${dE} m तक ${ni % 2 ? "लगाती" : "लगाता"} है और ${en(Ld)} N का भार ${en(dL)} m ऊपर ${ni % 2 ? "उठाती" : "उठाता"} है। कितनी ऊर्जा व्यर्थ होती है, J में?${RT(waste, 1, lang)}`),
         answer: numM(waste, 1, [[E * dE, L("This is the work input; subtract the useful work.", "यह निवेशी कार्य है; इसमें से उपयोगी कार्य घटाइए।")], [Ld * dL, L("This is the useful work output, not the energy wasted.", "यह उपयोगी निर्गत कार्य है, व्यर्थ ऊर्जा नहीं।")]]),
@@ -1048,8 +1049,8 @@ const exiMachines = {
         hint: L("Work input = effort × its distance; work output = load × its distance.", "निवेशी कार्य = आयास × उसकी दूरी; निर्गत कार्य = भार × उसकी दूरी।"),
         formula: ["W_{in} = E d_E,\\quad W_{out} = L d_L", "W_{waste} = W_{in} - W_{out}"],
         solution: L(
-          `$W_{in} = ${E} \\cdot ${dE} = ${E * dE}$ J\n$W_{out} = ${en(Ld)} \\cdot ${en(dL)} ${ev(Ld * dL, 1)}$ J\n$W_{waste} ${ev(waste, 1)}$ J`,
-          `$W_{in} = ${E} \\cdot ${dE} = ${E * dE}$ J\n$W_{out} = ${en(Ld)} \\cdot ${en(dL)} ${ev(Ld * dL, 1)}$ J\n$W_{waste} ${ev(waste, 1)}$ J`
+          `$W_{in} = ${E} \\cdot ${dE} = ${E * dE}$ J\n$W_{out} = ${en(Ld)} \\cdot ${en(dL)} ${ev(Ld * dL, dw)}$ J\n$W_{waste} ${ev(waste, 1)}$ J`,
+          `$W_{in} = ${E} \\cdot ${dE} = ${E * dE}$ J\n$W_{out} = ${en(Ld)} \\cdot ${en(dL)} ${ev(Ld * dL, dw)}$ J\n$W_{waste} ${ev(waste, 1)}$ J`
         ),
       });
     }
@@ -1231,7 +1232,7 @@ const exiMoments = {
         const d = r.pick([0.4, 0.5, 0.6, 0.8, 1.0, 1.2]);
         const th = r.pick([30, 60, 90, 150]);
         const s = { 30: 0.5, 60: Math.sqrt(3) / 2, 90: 1, 150: 0.5 }[th];
-        const M = F * d * s;
+        const M = F * d * s, dr = mestaZa(d * s, 3, (x) => F * x, 2);
         const c = Math.cos((th * Math.PI) / 180);
         return task({
           text: L(`A force of ${F} N is applied at the free end of a ${en(d)} m long rod hinged at the other end. The force makes an angle of ${th}° with the rod. Find the moment about the hinge, in N m.${RT(M, 2, lang)}`, `एक सिरे पर कब्ज़े से जुड़ी ${en(d)} m लंबी छड़ के मुक्त सिरे पर ${F} N का बल लगाया जाता है। बल छड़ से ${th}° का कोण बनाता है। कब्ज़े के परितः आघूर्ण N m में ज्ञात कीजिए।${RT(M, 2, lang)}`),
@@ -1240,8 +1241,8 @@ const exiMoments = {
           hint: L("Find the perpendicular distance from the hinge to the line of action of the force.", "कब्ज़े से बल की क्रिया-रेखा तक की लंबवत दूरी ज्ञात कीजिए।"),
           formula: "\\tau = F d \\sin\\theta",
           solution: L(
-            `Perpendicular distance: $d \\sin ${th}^\\circ ${ev(d * s, 3)}$ m\n$\\tau = ${F} \\cdot ${fx(d * s, 3)} ${ev(M, 2)}$ N m`,
-            `लंबवत दूरी: $d \\sin ${th}^\\circ ${ev(d * s, 3)}$ m\n$\\tau = ${F} \\cdot ${fx(d * s, 3)} ${ev(M, 2)}$ N m`
+            `Perpendicular distance: $d \\sin ${th}^\\circ ${ev(d * s, dr)}$ m\n$\\tau = ${F} \\cdot ${fx(d * s, dr)} ${ev(M, 2)}$ N m`,
+            `लंबवत दूरी: $d \\sin ${th}^\\circ ${ev(d * s, dr)}$ m\n$\\tau = ${F} \\cdot ${fx(d * s, dr)} ${ev(M, 2)}$ N m`
           ),
         });
       }
@@ -1746,8 +1747,8 @@ const exiAC = {
           hint: L("For a sinusoidal voltage, peak and rms values differ by a factor of √2.", "ज्यावक्रीय वोल्टता में शिखर और rms मानों में √2 का गुणक होता है।"),
           formula: "V_{rms} = \\dfrac{V_0}{\\sqrt{2}}",
           solution: rev
-            ? L(`$V_0 = \\sqrt{2}\\,V_{rms} = 1.414 \\cdot ${Vr}$\n$V_0 \\approx ${fx(val, 1)}$ V`, `$V_0 = \\sqrt{2}\\,V_{rms} = 1.414 \\cdot ${Vr}$\n$V_0 \\approx ${fx(val, 1)}$ V`)
-            : L(`$V_{rms} = \\dfrac{${V0}}{\\sqrt{2}} = \\dfrac{${V0}}{1.414}$\n$V_{rms} \\approx ${fx(val, 1)}$ V`, `$V_{rms} = \\dfrac{${V0}}{\\sqrt{2}} = \\dfrac{${V0}}{1.414}$\n$V_{rms} \\approx ${fx(val, 1)}$ V`),
+            ? L(`$V_0 = \\sqrt{2}\\,V_{rms} = ${en(Math.SQRT2, mestaZa(Math.SQRT2, 3, (x) => x * Vr, 1))} \\cdot ${Vr}$\n$V_0 \\approx ${fx(val, 1)}$ V`, `$V_0 = \\sqrt{2}\\,V_{rms} = ${en(Math.SQRT2, mestaZa(Math.SQRT2, 3, (x) => x * Vr, 1))} \\cdot ${Vr}$\n$V_0 \\approx ${fx(val, 1)}$ V`)
+            : L(`$V_{rms} = \\dfrac{${V0}}{\\sqrt{2}} = \\dfrac{${V0}}{${en(Math.SQRT2, mestaZa(Math.SQRT2, 3, (x) => V0 / x, 1))}}$\n$V_{rms} \\approx ${fx(val, 1)}$ V`, `$V_{rms} = \\dfrac{${V0}}{\\sqrt{2}} = \\dfrac{${V0}}{${en(Math.SQRT2, mestaZa(Math.SQRT2, 3, (x) => V0 / x, 1))}}$\n$V_{rms} \\approx ${fx(val, 1)}$ V`),
         });
       }
       if (vr === 1) {
@@ -1906,6 +1907,7 @@ const exiAC = {
       const V = r.pick([100, 200, 220, 250]);
       const I = V / Z;
       const P = I * I * R;
+      const kI = mestaZa(I, 3, (y) => y * y * R, 1);
       return task({
         text: L(`A series circuit with R = ${R} Ω, $X_L$ = ${XL} Ω and $X_C$ = ${XC} Ω is connected to ${V} V (rms) ac. Find the average power drawn, in W.${RT(P, 1, lang)}`, `R = ${R} Ω, $X_L$ = ${XL} Ω और $X_C$ = ${XC} Ω वाला एक श्रेणी परिपथ ${V} V (rms) ac से जुड़ा है। परिपथ द्वारा ली गई औसत शक्ति W में ज्ञात कीजिए।${RT(P, 1, lang)}`),
         answer: numM(P, 1, [[V * I, L("Average power includes the power factor: $P = V I \\cos\\phi$.", "औसत शक्ति में शक्ति गुणांक भी आता है: $P = V I \\cos\\phi$।")], [(V * V) / R, L("The current is limited by Z, not by R alone.", "धारा केवल R से नहीं, Z से सीमित होती है।")], [I * I * Z, L("Only the resistor dissipates power: use $I^2 R$.", "शक्ति केवल प्रतिरोधक में व्यय होती है: $I^2 R$ लीजिए।")]]),
@@ -1913,8 +1915,8 @@ const exiAC = {
         hint: L("Find Z, then I, then the power in the resistor.", "Z ज्ञात कीजिए, फिर I, फिर प्रतिरोधक में शक्ति।"),
         formula: ["Z = \\sqrt{R^2 + (X_L - X_C)^2}", "P = I_{rms}^2 R = V_{rms} I_{rms} \\cos\\phi"],
         solution: L(
-          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, 3)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R ${ev(P, 1)}$ W`,
-          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, 3)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R ${ev(P, 1)}$ W`
+          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, kI)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R = (${fx(I, kI)})^2 \\cdot ${R} ${ev(P, 1)}$ W`,
+          `$Z = \\sqrt{${R}^2 + ${X}^2} = ${Z}\\ \\Omega$\n$I = \\dfrac{${V}}{${Z}} ${ev(I, kI)}$ A, $\\cos\\phi = \\dfrac{${R}}{${Z}} ${ev(R / Z, 2)}$\n$P = I^2 R = (${fx(I, kI)})^2 \\cdot ${R} ${ev(P, 1)}$ W`
         ),
       });
     }
@@ -2096,8 +2098,8 @@ const exiRotation = {
           hint: L("Torque = F × R, then α = τ/I, then ω = αt.", "बल आघूर्ण = F × R, फिर α = τ/I, फिर ω = αt।"),
           formula: ["\\tau = F R = I\\alpha", "I = \\tfrac{1}{2}MR^2", "\\omega = \\alpha t"],
           solution: L(
-            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, 2)}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`,
-            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, 2)}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`
+            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, mestaZa(al, 2, (x) => x * t, 1))}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`,
+            `$\\tau = ${F} \\cdot ${en(Rm)} = ${en(F * Rm)}$ N m, $I = \\tfrac{1}{2} \\cdot ${M} \\cdot ${en(Rm)}^2 = ${en(I)}$ kg m²\n$\\alpha = \\dfrac{${en(F * Rm)}}{${en(I)}} ${ev(al, mestaZa(al, 2, (x) => x * t, 1))}$ rad/s²\n$\\omega = \\alpha t ${ev(w, 1)}$ rad/s`
           ),
         });
       }
