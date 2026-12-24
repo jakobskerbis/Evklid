@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="breme">
+<section class="skica" aria-label="Skica: Motor išče slip, ki zadošča bremenu">
+<div class="glava"><b class="ime">Motor išče slip, ki zadošča bremenu</b><p><b>Napovej:</b> pri 97&nbsp;N&nbsp;m se motor vrti s 1455 vrtljaji na minuto. Koliko se upočasni, če breme podvojiš? In kaj se zgodi pri 260&nbsp;N&nbsp;m? <span class="navod">Nato premakni drsnik.</span></p></div>
+<div class="upr"><label>Navor bremena = <b data-m="b"></b><input type="range" min="0" max="280" step="1" value="97"></label><button type="button" aria-pressed="false">Napetost 80 %</button></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Navorna karakteristika</b> in breme</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+<div><p class="graf"><b>Lega po enem obratu polja</b></p><svg class="il" viewBox="0 0 280 240" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Vrtilna frekvenca</span><b data-m="n"></b></div><div><span>Slip</span><b data-m="s"></b></div><div><span>Frekvenca v rotorju</span><b data-m="f"></b></div><div><span>Toplota v rotorju</span><b data-m="p"></b></div></div>
+<p class="opazi"><b>Opazi:</b> večji navor zahteva večji slip, z njim pa se povečata frekvenca tokov in segrevanje rotorja. Nad omahnim navorom ravnovesja ni.<small>Polna pika: stabilno obratovanje. Prazna pika: ravnovesje, ki ni stabilno. Motor iz Primera 3, brez trenja; obrat polja traja pri dveh polovih parih dve periodi.</small></p>
+</section>
+</template>

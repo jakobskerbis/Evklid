@@ -11,7 +11,7 @@ stanje: osnutek
 - Kazalčni diagram
   - generator $\underline E = \underline U + jX_s\underline I$
   - motor $\underline U = \underline E + jX_s\underline I$
-  - pri motorju $\underline E$ zaostaja
+  - generator $\delta > 0$, motor $\delta < 0$
 - Moč in kot
   - $P = \frac{3EU}{X_s}\sin\delta$
   - meja stabilnosti $\delta = 90^\circ$

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -26,13 +26,13 @@ V statorju so tri enaka navitja, v prostoru zamaknjena za $120^\circ$. Napajamo 
 Spodaj so prispevki faz a, b in c pri $\omega t = 60^\circ$. Tokovi so takrat $0{,}5$; $0{,}5$ in $-1$ amplitude.
 
 :::risba skica
-opis: Seštevanje polj treh faz pri kotu 60 stopinj. Prispevek faze a je dolg 0,5 in kaže vodoravno desno. Nanj je pripet prispevek faze b, dolg 0,5, pod kotom 120 stopinj. Nanj je pripet prispevek faze c, dolg 1, pod kotom 60 stopinj. Vsota je puščica dolžine 1,5 pod kotom 60 stopinj.
+opis: Seštevanje polj treh faz pri kotu 60 stopinj. Prispevek faze a je dolg 0,5 in kaže vodoravno desno. Nanj je pripet prispevek faze b, dolg 0,5, pod kotom 120 stopinj. Nanj je pripet prispevek faze c, dolg 1, pod kotom 60 stopinj. Vsota je puščica dolžine 1,5 pod kotom 60 stopinj; zaradi preglednosti je narisana vzporedno ob prispevku c.
 območje: -1,5; -1 .. 5,5; 6
 puščica: 0; 0 -> 2; 0 | a: 0,5 | pod | modra
 puščica: 2; 0 -> 1; 1,732 | b: 0,5 | desno | oranžna
 puščica: 1; 1,732 -> 3; 5,196 | c: 1 | desno | zelena
-puščica: 0; 0 -> 3; 5,196 | vsota 1,5 | levo | rdeča debelo
-podnapis: Vsota polj pri ωt = 60°: dolžina 1,5 amplitude ene faze, smer 60°
+puščica: -0,43; 0,25 -> 2,57; 5,446 | vsota 1,5 | levo | rdeča debelo
+podnapis: Vsota polj pri ωt = 60°: dolžina 1,5 amplitude ene faze, smer 60° (vsota je narisana malo ob strani)
 :::
 
 **Izrek (vrtilno magnetno polje).** Naj bodo navitja simetrična, tokovi simetrični in sinusni, polje vsakega navitja pa naj bo po obodu zračne reže porazdeljeno sinusno z amplitudo $\hat B$. Potem je skupna gostota polja pri kotu $\theta$
@@ -93,7 +93,7 @@ Od tod je tudi uporabna zveza $M = P_\delta/\Omega_s$. Slip ni le mera zaostanka
 
 ### Gradnik 4: navorna karakteristika
 
-V mirujočem rotorju bi polje induciralo napetost $E_2$. Pri slipu $s$ se zaradi manjše relativne hitrosti inducira le $sE_2$. V enakem razmerju se zmanjša tudi rotorska reaktanca, saj je sorazmerna s frekvenco. Tok je torej
+V mirujočem rotorju bi polje induciralo napetost $E_2$. Pri slipu $s$ se zaradi manjše relativne hitrosti inducira le $sE_2$. V enakem razmerju se zmanjša tudi stresana reaktanca rotorja, saj je sorazmerna s frekvenco: iz $X_2$ v mirovanju postane $sX_2$. Upornost $R_2$ ostane ista. Tok je torej
 
 $$I_2 = \frac{sE_2}{\sqrt{R_2^2 + (sX_2)^2}} = \frac{E_2}{\sqrt{(R_2/s)^2 + X_2^2}}$$
 
@@ -103,13 +103,19 @@ Desni zapis pove: vrteči se rotor je za stator isto kot mirujoči z upornostjo 
 - magnetilna veja je priključena neposredno na sponke;
 - parametri so stalni (brez nasičenja in izrivanja toka).
 
-Rotorske količine preračunamo na stator (označimo jih s črtico), obe stresani reaktanci pa združimo v $X$. S fazno napetostjo $U$ je $I_2' = U/\sqrt{(R_2'/s)^2 + X^2}$.
+Rotorske količine preračunamo na stator (označimo jih s črtico), obe stresani reaktanci pa združimo v $X$. S fazno napetostjo $U$ je
+
+$$I_2' = \frac{U}{\sqrt{(R_2'/s)^2 + X^2}}$$
 
 **Izpeljava.** Moč vrtilnega polja je moč na upornosti $R_2'/s$ v treh fazah, $P_\delta = 3 I_2'^2 R_2'/s$. Delimo z $\Omega_s$:
 
 $$M = \frac{3U^2}{\Omega_s} \cdot \frac{R_2'/s}{(R_2'/s)^2 + X^2}$$
 
-Vpeljemo $r = R_2'/s$. Izraz $\dfrac{r}{r^2 + X^2} = \dfrac{1}{r + X^2/r}$ je za $r > 0$ največji, ko je imenovalec najmanjši. Ker je $r + X^2/r \ge 2X$ z enakostjo pri $r = X$, sta **omahni slip** in **omahni navor**
+Vpeljemo $r = R_2'/s$ in ulomek krajšamo z $r$:
+
+$$\frac{r}{r^2 + X^2} = \frac{1}{r + X^2/r}$$
+
+Za $r > 0$ je ta izraz največji, ko je imenovalec najmanjši. Ker je $r + X^2/r \ge 2X$ z enakostjo pri $r = X$, sta **omahni slip** in **omahni navor**
 
 $$s_{om} = \frac{R_2'}{X}, \qquad M_{om} = \frac{3U^2}{2\Omega_s X}$$
 
@@ -119,14 +125,20 @@ $$\frac{M}{M_{om}} = \frac{2}{\dfrac{s}{s_{om}} + \dfrac{s_{om}}{s}}$$
 
 Motor iz uvoda ima $M_{om} \approx 253\,\mathrm{N\,m}$. Breme $260\,\mathrm{N\,m}$ je večje, ravnovesja ni več in rotor se ustavi (**omahne**).
 
+Poskusi sam: motorju povečuj breme in opazuj, kako si slip poišče novo vrednost. Potem znižaj napetost na $80\,\%$ in poišči breme, pri katerem motor omahne zdaj.
+
+:::skica asinhronski/breme
+opis: Interaktivna skica. Motor iz uvoda pri bremenu 97 N m se vrti s 1455 vrtljaji na minuto, slip je 3 odstotke, rotor po enem obratu polja zaostane za 10,8 stopinje. Z drsnikom spreminjamo breme od 0 do 280 N m, z gumbom napetost. Nad 253 N m, pri 80 odstotkih napetosti pa nad 162 N m, motor omahne.
+:::
+
 V aplikaciji z drsnikom spreminjaj $s_{om}$. Opazuj, kaj se premika in kaj ostane na isti višini.
 
 :::risba graf
 opis: Navorna karakteristika: navor, deljen z omahnim, v odvisnosti od relativne vrtilne frekvence n/nₛ od 0 do 1. Pri omahnem slipu {b} doseže vrh 1, nato pade na 0 pri sinhronski vrtilni frekvenci.
-x: 0 .. 1 | 0,2 | n/nₛ
+x: 0 .. 1,2 | 0,2 | n/nₛ
 y: 0 .. 1,2 | 0,2 | M/Mₒₘ
 drsnik: b | 0,1 .. 1 | 0,05 | 0,15 | omahni slip
-f: 2*(1-x)*b/((1-x)^2+b^2) | modra debelo
+f: 2*(1-x)*b/((1-x)^2+b^2) | modra debelo | 0 .. 1
 točka: 1-b; 1 | vrh | nad
 podnapis: Navorna karakteristika pri omahnem slipu {b}
 :::
@@ -149,7 +161,7 @@ Ista enačba velja tudi zunaj območja $0 < s < 1$:
 | $s < 0$ | hitreje od polja | generator |
 | $s > 1$ | v nasprotno smer od polja | zavora |
 
-Pri $s < 0$ navor zamenja predznak: pogonski stroj dovaja mehansko moč, delovna moč teče v omrežje. Magnetilni tok pa stroj še vedno jemlje iz omrežja, zato v vseh režimih porablja jalovo moč.
+Moč in navor tu štejemo pozitivno, ko ju stroj prejme oziroma razvije kot motor. Pri $s < 0$ oba zamenjata predznak: pogonski stroj dovaja mehansko moč, delovna moč teče v omrežje. Magnetilni tok pa stroj še vedno jemlje iz omrežja, zato v vseh režimih porablja jalovo moč.
 
 Ob vklopu je $s = 1$ in tok je običajno nekajkrat večji od nazivnega. Omejimo ga tako:
 
@@ -169,14 +181,19 @@ Motor ventilatorja v kotlovnici ima na ploščici $50\,\mathrm{Hz}$ in $965\,\ma
 **Iščemo:** $p$, $s$, $f_2$
 
 :::formula
-$n_s = \dfrac{f}{p}$, $s = \dfrac{n_s - n}{n_s}$, $f_2 = s f$
+$$n_s = \frac{f}{p}$$
+
+$$s = \frac{n_s - n}{n_s}$$
+
+$$f_2 = s f$$
 :::
 
 **Rešitev:**
 
 1. Nazivni slip je majhen, zato je $n_s$ prva sinhronska vrtilna frekvenca nad $965\,\mathrm{min^{-1}}$. To je $1000\,\mathrm{min^{-1}}$.
 2. Število polovih parov: $p = 3000 / 1000 = 3$.
-3. Slip: $s = (1000 - 965)/1000 = 0{,}035$.
+3. Slip:
+$$s = \frac{1000 - 965}{1000} = 0{,}035$$
 4. Frekvenca v rotorju: $f_2 = 0{,}035 \cdot 50 = 1{,}75\,\mathrm{Hz}$.
 5. Odgovor: motor ima tri polove pare, slip $3{,}5\,\%$ in rotorske tokove s frekvenco $1{,}75\,\mathrm{Hz}$.
 
@@ -188,20 +205,30 @@ $n_s = \dfrac{f}{p}$, $s = \dfrac{n_s - n}{n_s}$, $f_2 = s f$
 **Iščemo:** navor na gredi $M_2$, izkoristek $\eta$
 
 :::formula
-$P_1 = \sqrt 3\,U_L I\cos\varphi$
+$$P_1 = \sqrt 3\,U_L I\cos\varphi$$
 
-$P_{\mathrm{Cu2}} = s P_\delta$, $\eta = \dfrac{P_2}{P_1}$, $M_2 = \dfrac{P_2}{2\pi n}$
+$$P_{\mathrm{Cu2}} = s P_\delta$$
+
+$$\eta = \frac{P_2}{P_1}$$
+
+$$M_2 = \frac{P_2}{2\pi n}$$
 :::
 
 **Rešitev:**
 
 1. Sprejeta moč:
 $$P_1 = \sqrt 3 \cdot 400 \cdot 29 \cdot 0{,}85 \approx 17\,078\,\mathrm{W}$$
-2. Moč vrtilnega polja dobimo, ko odštejemo izgube statorja: $P_\delta = 17\,078 - 600 - 350 = 16\,128\,\mathrm{W}$.
-3. Slip je $s = (1500 - 1455)/1500 = 0{,}03$, zato je $P_{\mathrm{Cu2}} = 0{,}03 \cdot 16\,128 \approx 484\,\mathrm{W}$.
-4. Mehanska moč: $16\,128 - 484 = 15\,644\,\mathrm{W}$. Trenje odštejemo šele zdaj, ker nastane na vrtečem se delu: $P_2 = 15\,644 - 250 = 15\,394\,\mathrm{W}$.
+2. Moč vrtilnega polja dobimo, ko odštejemo izgube statorja:
+$$P_\delta = 17\,078 - 600 - 350 = 16\,128\,\mathrm{W}$$
+3. Slip je $s = 45/1500 = 0{,}03$, zato je
+$$P_{\mathrm{Cu2}} = 0{,}03 \cdot 16\,128 \approx 484\,\mathrm{W}$$
+4. Mehansko moč da razlika. Trenje odštejemo šele zdaj, ker nastane na vrtečem se delu:
+$$P_{\mathrm{meh}} = 16\,128 - 484 = 15\,644\,\mathrm{W}$$
+$$P_2 = 15\,644 - 250 = 15\,394\,\mathrm{W}$$
 5. Izkoristek: $\eta = 15\,394/17\,078 \approx 0{,}901$.
-6. Kotna hitrost gredi je $2\pi \cdot 1455/60 \approx 152{,}4\,\mathrm{s^{-1}}$, navor $M_2 = 15\,394/152{,}4 \approx 101\,\mathrm{N\,m}$.
+6. Kotna hitrost gredi in navor:
+$$2\pi n = 2\pi \cdot \frac{1455}{60} \approx 152{,}4\,\mathrm{s^{-1}}$$
+$$M_2 = \frac{15\,394}{152{,}4} \approx 101\,\mathrm{N\,m}$$
 7. Odgovor: motor daje na gredi približno $101\,\mathrm{N\,m}$ z izkoristkom $90{,}1\,\%$.
 
 ### Primer 3 (težji): upad napetosti
@@ -212,9 +239,11 @@ Motor iz uvoda ima $p = 2$ in je vezan v zvezdo, zato je fazna napetost $230\,\m
 **Iščemo:** $s_{om}$, $M_{om}$, $M$, zagonski navor $M_z$, nova vrtilna frekvenca $n'$
 
 :::formula
-$s_{om} = \dfrac{R_2'}{X}$, $M_{om} = \dfrac{3U^2}{2\Omega_s X}$
+$$s_{om} = \frac{R_2'}{X}$$
 
-$\dfrac{M}{M_{om}} = \dfrac{2}{s/s_{om} + s_{om}/s}$
+$$M_{om} = \frac{3U^2}{2\Omega_s X}$$
+
+$$\frac{M}{M_{om}} = \frac{2}{s/s_{om} + s_{om}/s}$$
 :::
 
 **Rešitev:**
@@ -226,10 +255,15 @@ $$M_{om} = \frac{3 \cdot 230^2}{2 \cdot 157{,}1 \cdot 2{,}0} \approx 252{,}6\,\m
 $$M = 252{,}6 \cdot \frac{2}{0{,}2 + 5} \approx 97{,}1\,\mathrm{N\,m}$$
 4. Ob zagonu je $s = 1$:
 $$M_z = 252{,}6 \cdot \frac{2}{6{,}667 + 0{,}15} \approx 74{,}1\,\mathrm{N\,m}$$
-5. Pri nižji napetosti je $M_{om}' = 0{,}80^2 \cdot 252{,}6 \approx 161{,}7\,\mathrm{N\,m}$. Omahni slip se ne spremeni, ker ni odvisen od napetosti.
-6. Označimo $x = s'/s_{om}$. Iz Klossove enačbe je $x + 1/x = 2 \cdot 161{,}7/97{,}1 \approx 3{,}33$, torej kvadratna enačba $x^2 - 3{,}33x + 1 = 0$.
+5. Omahni slip ni odvisen od napetosti, zato se ne spremeni. Omahni navor pade s kvadratom napetosti:
+$$M_{om}' = 0{,}80^2 \cdot 252{,}6 \approx 161{,}7\,\mathrm{N\,m}$$
+6. Označimo $x = s'/s_{om}$. Iz Klossove enačbe dobimo kvadratno enačbo:
+$$x + \frac{1}{x} = \frac{2 \cdot 161{,}7}{97{,}1} \approx 3{,}33$$
+$$x^2 - 3{,}33x + 1 = 0$$
 7. Rešitvi sta $x \approx 0{,}334$ in $x \approx 2{,}99$. Vzamemo manjšo, ker druga leži na nestabilnem delu.
-8. Slip je $s' = 0{,}334 \cdot 0{,}15 \approx 0{,}050$, vrtilna frekvenca $n' = 1500 \cdot (1 - 0{,}050) = 1425\,\mathrm{min^{-1}}$.
+8. Slip in vrtilna frekvenca:
+$$s' = 0{,}334 \cdot 0{,}15 \approx 0{,}050$$
+$$n' = 1500 \cdot (1 - 0{,}050) = 1425\,\mathrm{min^{-1}}$$
 9. Odgovor: motor se upočasni le na $1425\,\mathrm{min^{-1}}$, a slip in izgube v rotorju narastejo za približno dve tretjini. Pri dolgotrajnem upadu se motor pregreje. Z bremenom $97{,}1\,\mathrm{N\,m}$ tudi pri polni napetosti ne bi stekel, saj je $M_z$ le $74{,}1\,\mathrm{N\,m}$.
 
 ### Primer 4 – zdaj ti: zagon z rotorskimi upori
@@ -240,7 +274,7 @@ Motor iz Primera 3 mora zagnati breme $200\,\mathrm{N\,m}$. V vsako fazo rotorja
 **Iščemo:** $R_d'$ in novi zagonski navor
 
 :::formula
-$s_{om} = \dfrac{R_2' + R_d'}{X}$
+$$s_{om} = \frac{R_2' + R_d'}{X}$$
 :::
 
 **Rešitev:**
@@ -251,7 +285,9 @@ $s_{om} = \dfrac{R_2' + R_d'}{X}$
 :::premisli
 Kolikšna je $R_d'$ in ali motor steče?
 ---
-$R_d' = X - R_2' = 2{,}0 - 0{,}30 = 1{,}70\,\mathrm{\Omega}$. Zagonski navor je enak omahnemu, $252{,}6\,\mathrm{N\,m}$, kar je več od $200\,\mathrm{N\,m}$. Motor steče; brez uporov je dal le $74{,}1\,\mathrm{N\,m}$.
+$$R_d' = X - R_2' = 2{,}0 - 0{,}30 = 1{,}70\,\mathrm{\Omega}$$
+
+Zagonski navor je enak omahnemu, $252{,}6\,\mathrm{N\,m}$, kar je več od $200\,\mathrm{N\,m}$. Motor steče; brez uporov je dal le $74{,}1\,\mathrm{N\,m}$.
 :::
 
 ## Pogoste napake
@@ -297,14 +333,19 @@ Motor kompresorja ima podatke $30\,\mathrm{kW}$, $1470\,\mathrm{min^{-1}}$, $50\
 
 **Rešitev:**
 
-1. Kotna hitrost: $\Omega_N = 2\pi \cdot 1470/60 \approx 153{,}94\,\mathrm{s^{-1}}$. Nazivni navor: $M_N = 30\,000/153{,}94 \approx 194{,}9\,\mathrm{N\,m}$.
-2. Nazivni slip: $s_N = (1500 - 1470)/1500 = 0{,}02$.
+1. (a) Kotna hitrost in nazivni navor:
+$$\Omega_N = 2\pi \cdot \frac{1470}{60} \approx 153{,}94\,\mathrm{s^{-1}}$$
+$$M_N = \frac{30\,000}{153{,}94} \approx 194{,}9\,\mathrm{N\,m}$$
+2. Nazivni slip:
+$$s_N = \frac{1500 - 1470}{1500} = 0{,}02$$
 3. Klossovo enačbo zapišemo za nazivno točko z $y = s_{om}/s_N$. Dobimo $y + 1/y = 2 \cdot 2{,}5 = 5$, torej $y^2 - 5y + 1 = 0$.
 4. Večji koren je pravi, ker je nazivna točka na stabilnem delu ($s_{om} > s_N$):
 $$y = \frac{5 + \sqrt{21}}{2} \approx 4{,}791$$
 5. Omahni slip: $s_{om} = 4{,}791 \cdot 0{,}02 \approx 0{,}0958$.
 6. (b) Pri $1{,}5\,M_N$ je $M/M_{om} = 1{,}5/2{,}5 = 0{,}6$. Za $x = s/s_{om}$ velja $x + 1/x = 2/0{,}6 = 10/3$, stabilna rešitev je $x = 1/3$.
-7. Slip je $s = 0{,}0958/3 \approx 0{,}0319$, vrtilna frekvenca $n = 1500 \cdot (1 - 0{,}0319) \approx 1452\,\mathrm{min^{-1}}$.
+7. Slip in vrtilna frekvenca:
+$$s = \frac{0{,}0958}{3} \approx 0{,}0319$$
+$$n = 1500 \cdot (1 - 0{,}0319) \approx 1452\,\mathrm{min^{-1}}$$
 8. (c) Omahni navor je $2{,}5 \cdot 194{,}9 \approx 487{,}2\,\mathrm{N\,m}$. Pri $s = 1$ dobimo
 $$M_z = 487{,}2 \cdot \frac{2}{1/0{,}0958 + 0{,}0958} \approx 92{,}5\,\mathrm{N\,m}$$
 9. Breme zahteva $0{,}4 \cdot 194{,}9 \approx 78{,}0\,\mathrm{N\,m}$. Neposredno motor steče. V zvezdi je navor trikrat manjši, približno $30{,}8\,\mathrm{N\,m}$, zato ne steče.
@@ -328,7 +369,7 @@ $$\frac{s}{s_{om}} + \frac{s_{om}}{s} < \frac{2 - s}{s_{om}} + \frac{s_{om}}{2 -
 
 ## Drugače: Na sliki
 
-Predstavljaj si dva tekača na krožni stezi. Prvi je vrtilno polje in teče vedno enako hitro. Drugi je rotor, z njim povezan z elastiko, ki vleče samo, kadar prvi prehiteva. Čim hitreje se razmik spreminja, tem močneje elastika vleče. Če tečeta enako hitro, vleka izgine.
+Predstavljaj si dva tekača na krožni stezi. Prvi je vrtilno polje in teče vedno enako hitro. Za seboj vleče dolgo vrv. Drugi je rotor in vrv drži v rokah. Vleče ga samo, kadar mu vrv drsi skozi dlani: pri majhnem slipu tem močneje, čim hitreje drsi. Če tečeta enako hitro, vrv ne drsi in vleka izgine. Drsenje ima ceno: dlani se grejejo, kakor se greje rotor.
 
 :::risba skica
 opis: Trak moči. Z leve pride moč vrtilnega polja 100 odstotkov. Navzdol se odcepi delež s, ki greje rotor. Desno gre delež 1 minus s kot mehanska moč.
@@ -344,9 +385,9 @@ Slip določa, kako široka je spodnja veja. Pri $s = 0{,}03$ gre v toploto $3\,\
 
 ## Drugače: Uporaba v stroki
 
-- **Črpalke in ventilatorji.** Pri ventilatorju se potrebna moč spreminja približno s tretjo potenco vrtilne frekvence. Regulacija s frekvenčnim pretvornikom zato prihrani veliko več energije kot dušenje z loputo.
+- **Črpalke in ventilatorji.** Pri ventilatorju se potrebna moč spreminja približno s tretjo potenco vrtilne frekvence. Pri zmanjšanem pretoku zato pogon s frekvenčnim pretvornikom navadno porabi precej manj energije kot dušenje z loputo.
 - **Vetrne elektrarne.** Dvojno napajani asinhronski generator ima stator priključen neposredno na omrežje, rotor pa prek pretvornika, ki prenaša le del moči. Tako se turbina lahko vrti s spremenljivo hitrostjo.
-- **Dvigala in vlaki.** Pri spuščanju bremena ali zaviranju rotor prehiti polje. Stroj preide v generatorski režim in energijo vrača, če pretvornik to omogoča.
+- **Dvigala in vlaki.** Pri spuščanju bremena ali ko pretvornik med zaviranjem zniža frekvenco, rotor prehiti polje in stroj preide v generatorski režim. Energijo vrne v omrežje samo, če pretvornik to omogoča; sicer se navadno porabi v zavornem uporu.
 - **Diagnostika.** Počene palice kletke povzročijo v statorskem toku komponente pri frekvencah $(1 \pm 2s)f$. Odkrijemo jih s spektralno analizo toka, brez razstavljanja motorja.
 
 ## Drugače: Bolj natančno
@@ -364,7 +405,7 @@ Pri motorjih s kletko tudi $R_2'$ ni stalna. Ob zagonu ima tok v palicah $50\,\m
 ? Graf kaže navorno karakteristiko motorja. Kolikšen je njegov omahni slip?
 :::risba graf
 opis: Navor motorja v odvisnosti od vrtilne frekvence. Krivulja narašča do vrha 100 newtonmetrov pri 800 vrtljajih na minuto, nato strmo pade in pri 1000 vrtljajih na minuto doseže nič.
-x: 0 .. 1100 | 200 | n (min⁻¹)
+x: 0 .. 1400 | 200 | n (min⁻¹)
 y: 0 .. 120 | 20 | M (N m)
 f: 100*2*(1-x/1000)*0,2/((1-x/1000)^2+0,04) | modra debelo | 0 .. 1000
 :::
@@ -454,6 +495,7 @@ R_2' | rotorska upornost, preračunana na stator | | \Omega
 R_d' | dodana rotorska upornost, preračunana na stator | | \Omega
 X_2 | stresana reaktanca mirujočega rotorja | | \Omega
 X | skupna stresana reaktanca | | \Omega
+r | nadomestna rotorska upornost pri slipu $s$ | r = \frac{R_2'}{s} | \Omega
 R_1 | upornost statorske faze | | \Omega
 x | razmerje slipa in omahnega slipa | x = \frac{s}{s_{om}} | –
 y | razmerje omahnega in nazivnega slipa | y = \frac{s_{om}}{s_N} | –

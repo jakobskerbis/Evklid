@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -38,7 +38,7 @@ V transformatorju pretok niha v času. Tu je pretok pola $\Phi$ stalen, vendar s
 
 $$E = \frac{2\pi f N k_n\Phi}{\sqrt 2} \approx 4{,}44\,f N k_n\Phi$$
 
-Pri stalni vrtilni frekvenci je $E$ odvisna samo od pretoka, torej od vzbujalnega toka. Dokler železo ni nasičeno, velja $E \propto I_v$. Stroj z $E$ bomo imenovali *vzbujan*; $E$ je napetost, ki bi jo izmerili na odprtih sponkah.
+Pri stalni vrtilni frekvenci je $E$ odvisna samo od pretoka, torej od vzbujalnega toka. Dokler železo ni nasičeno, velja $E \propto I_v$. Napetost $E$ bi izmerili na odprtih sponkah.
 
 ### Kaj doda bremenski tok
 
@@ -77,6 +77,12 @@ napis: 1,9; -0,6 | φ | sredina
 podnapis: Generator z induktivnim bremenom (podatki iz Primera 2, napetosti v kV)
 :::
 
+Iz diagrama odčitamo komponenti $\underline E$. Padec $X_sI$ je pravokoten na tok, zato je njegov vodoravni del $X_sI\sin\varphi$, navpični pa $X_sI\cos\varphi$:
+
+$$E\cos\delta = U + X_sI\sin\varphi$$
+
+$$E\sin\delta = X_sI\cos\varphi$$
+
 Pri motorju velja $\underline E = \underline U - jX_s\underline I$. Kazalec $\underline E$ zdaj zaostaja za $\underline U$, zato je $\delta < 0$. Pri generatorju pogonski stroj rotor potiska pred skupno polje, pri motorju ga breme zadržuje za njim.
 
 :::premisli
@@ -103,7 +109,7 @@ $$\underline S = \frac{3U}{X_s}\left[E\sin\delta + j(E\cos\delta - U)\right]$$
 
 Realni del je $P$, imaginarni $Q$. $\blacksquare$
 
-Formuli veljata tudi za motor: pri $\delta < 0$ je $P < 0$, torej stroj delovno moč sprejema. Na diagramu ju kar odčitaš. Navpična komponenta $\underline E$ je merilo za $P$, vodoravna razlika do $\underline U$ pa za $Q$.
+Formuli veljata tudi za motor: pri $\delta < 0$ je $P < 0$, torej stroj delovno moč sprejema. Pazi: pri asinhronskem stroju smo delovno moč šteli obratno, pozitivno za motor. Na diagramu ju kar odčitaš. Navpična komponenta $\underline E$ je merilo za $P$, vodoravna razlika do $\underline U$ pa za $Q$.
 
 Ker smo upornost statorja zanemarili, je elektromagnetni navor $M = P/\Omega_s$ z $\Omega_s = 2\pi n_s$. Največja moč nastopi pri $\delta = 90^\circ$:
 
@@ -129,6 +135,12 @@ Iz drugega pravila sledi uporabna zveza. Pri stalni $P$ je $E\sin\delta = PX_s/(
 
 Izraza veljata enako za generator in motor. Nadvzbujen motor je za omrežje videti kot kondenzator, ki povrhu še opravlja delo.
 
+Preizkusi obe ročici. Najprej zmanjšaj samo vzbujanje, nato povečaj samo moč turbine; na koncu daj moči negativen predznak, da stroj postane motor. Tok je v skici vedno narisan iz stroja v omrežje, zato se takrat obrne v levo.
+
+:::skica sinhronski/rocici
+opis: Interaktivna skica. Kazalčni diagram generatorja 20 MVA na togem omrežju: U je 6,06 kV, E 11,33 kV, kolesni kot 27,8 stopinje, moč 16 MW, jalova moč 12 Mvar, tok 1100 A. Drsnika spreminjata moč turbine in vzbujanje. Pri stalni moči se konec kazalca E premika po vodoravnici, pri stalnem vzbujanju po krožnem loku. Če lok vodoravnice ne doseže, stroj izpade.
+:::
+
 :::premisli
 Napoved: motor poganja stalno breme, vzbujalni tok pa počasi povečujemo od zelo majhnega do zelo velikega. Kako se spreminja statorski tok?
 ---
@@ -139,7 +151,7 @@ Najprej pada, doseže najmanjšo vrednost in nato raste. Delovna komponenta toka
 
 Generator smemo priključiti na omrežje, ko je razlika napetosti na odprtem stikalu približno nič. Zato zahtevamo **štiri pogoje**: enako zaporedje faz, enako efektivno vrednost napetosti, enako frekvenco in enako fazno lego. Sicer steče velik izravnalni tok, gred pa dobi navorni sunek.
 
-Motorja ne moremo preprosto priklopiti. Polje pri $50\,\mathrm{Hz}$ in $p = 1$ naredi en obrat v $20\,\mathrm{ms}$. Mirujoči rotor zato dobiva izmenični navor s frekvenco $50\,\mathrm{Hz}$, katerega povprečje je nič. Rešitvi sta dve. V polove vgradimo kratkostično kletko, s katero motor steče kot asinhronski; blizu $n_s$ vklopimo vzbujanje in rotor **skoči v sinhronizem**. Druga pot je frekvenčni pretvornik, ki frekvenco zvezno dviga od nič. Ista kletka med obratovanjem duši nihanje rotorja.
+Motorja ne moremo preprosto priklopiti. Polje pri $50\,\mathrm{Hz}$ in $p = 1$ naredi en obrat v $20\,\mathrm{ms}$. Mirujoči rotor zato dobiva izmenični navor s frekvenco $50\,\mathrm{Hz}$, katerega povprečje je nič. Rešitvi sta dve. V polove vgradimo kratkostično kletko, kakršno ima asinhronski rotor. Z njo motor steče kot asinhronski; blizu $n_s$ vklopimo vzbujanje in rotor **skoči v sinhronizem**. Druga pot je frekvenčni pretvornik, ki frekvenco zvezno dviga od nič. Ista kletka med obratovanjem duši nihanje rotorja.
 
 ## Rešeni primeri
 
@@ -151,7 +163,11 @@ Generator rečne elektrarne daje $50\,\mathrm{Hz}$ in se vrti s $125\,\mathrm{mi
 **Iščemo:** število polov $2p$, medfazna napetost $E_L$
 
 :::formula
-$p = \dfrac{f}{n}$, $E = \dfrac{2\pi}{\sqrt 2}\,f N k_n\Phi$, $E_L = \sqrt 3\,E$
+$$p = \frac{f}{n}$$
+
+$$E = \frac{2\pi}{\sqrt 2}\,f N k_n\Phi$$
+
+$$E_L = \sqrt 3\,E$$
 :::
 
 **Rešitev:**
@@ -170,18 +186,24 @@ Trifazni generator $20\,\mathrm{MVA}$; $10{,}5\,\mathrm{kV}$ (medfazno, zvezda) 
 **Iščemo:** $E$, $\delta$, $P_{\max}$
 
 :::formula
-$E\cos\delta = U + X_s I\sin\varphi$, $E\sin\delta = X_s I\cos\varphi$
+$$E\cos\delta = U + X_s I\sin\varphi$$
 
-$P_{\max} = \dfrac{3EU}{X_s}$
+$$E\sin\delta = X_s I\cos\varphi$$
+
+$$P_{\max} = \frac{3EU}{X_s}$$
 :::
 
 **Rešitev:**
 
-1. Fazna napetost: $U = 10\,500/\sqrt 3 \approx 6062\,\mathrm{V}$. Tok: $I = 20 \cdot 10^6/(3 \cdot 6062) \approx 1100\,\mathrm{A}$.
-2. Padec na reaktanci: $X_s I = 6{,}0 \cdot 1099{,}7 \approx 6598\,\mathrm{V}$.
+1. Fazna napetost in tok:
+$$U = \frac{10\,500}{\sqrt 3} \approx 6062\,\mathrm{V}$$
+$$I = \frac{20 \cdot 10^6}{3 \cdot 6062} \approx 1100\,\mathrm{A}$$
+2. Padec na reaktanci:
+$$X_s I = 6{,}0 \cdot 1099{,}7 \approx 6598\,\mathrm{V}$$
 3. Vodoravna komponenta, ker je $\sin\varphi = 0{,}60$:
 $$E\cos\delta = 6062 + 6598 \cdot 0{,}60 \approx 10\,021\,\mathrm{V}$$
-4. Navpična komponenta: $E\sin\delta = 6598 \cdot 0{,}80 \approx 5279\,\mathrm{V}$.
+4. Navpična komponenta:
+$$E\sin\delta = 6598 \cdot 0{,}80 \approx 5279\,\mathrm{V}$$
 5. Inducirana napetost:
 $$E = \sqrt{10\,021^2 + 5279^2} \approx 11\,326\,\mathrm{V}$$
 6. Kolesni kot: $\tan\delta = 5279/10\,021 \approx 0{,}527$, torej $\delta \approx 27{,}8^\circ$.
@@ -197,23 +219,33 @@ Tovarna porablja $800\,\mathrm{kW}$ pri $\cos\varphi = 0{,}80$ ind. Novi kompres
 **Iščemo:** $Q_m$, $S_m$, $E$, $\delta$, doplačilo
 
 :::formula
-$Q = P\tan\varphi$, $S = \sqrt{P^2 + Q^2}$
+$$Q = P\tan\varphi$$
 
-$E\cos\delta = U + \dfrac{Q_m X_s}{3U}$, $E\sin\delta = -\dfrac{P_m X_s}{3U}$
+$$S = \sqrt{P^2 + Q^2}$$
+
+$$E\cos\delta = U + \frac{Q_m X_s}{3U}$$
+
+$$E\sin\delta = -\frac{P_m X_s}{3U}$$
 :::
 
 **Rešitev:**
 
 1. Tovarna porablja $Q_t = 800 \cdot 0{,}75 = 600\,\mathrm{kvar}$, ker je $\tan\varphi_t = 0{,}60/0{,}80 = 0{,}75$.
 2. Skupna delovna moč bo $1000\,\mathrm{kW}$. Pri $\cos\varphi = 0{,}95$ je $\tan\varphi \approx 0{,}3287$, zato je dovoljena jalova moč $1000 \cdot 0{,}3287 = 328{,}7\,\mathrm{kvar}$.
-3. Razliko odda motor: $Q_m = 600 - 328{,}7 = 271{,}3\,\mathrm{kvar}$.
+3. Razliko odda motor:
+$$Q_m = 600 - 328{,}7 = 271{,}3\,\mathrm{kvar}$$
 4. Navidezna moč motorja:
 $$S_m = \sqrt{200^2 + 271{,}3^2} \approx 337\,\mathrm{kVA}$$
-5. (b) Fazna napetost je $U = 6000/\sqrt 3 \approx 3464\,\mathrm{V}$. Komponenti $\underline E$ dobimo iz izreka o moči:
+5. (b) Fazna napetost je $U = 6000/\sqrt 3 \approx 3464\,\mathrm{V}$. Komponenti $\underline E$ dobimo iz izreka o moči. Motor delovno moč sprejema, zato vstavimo $P = -P_m$; jalovo oddaja, zato je $Q = Q_m$:
 $$E\cos\delta = 3464 + \frac{271\,300 \cdot 100}{3 \cdot 3464} \approx 6075\,\mathrm{V}$$
 $$E\sin\delta = -\frac{200\,000 \cdot 100}{3 \cdot 3464} \approx -1925\,\mathrm{V}$$
-6. Velikost je $E = \sqrt{6075^2 + 1925^2} \approx 6373\,\mathrm{V}$, kot $\delta \approx -17{,}6^\circ$. Minus pove, da $\underline E$ zaostaja, kot mora pri motorju.
-7. (c) Asinhronski motor bi porabil še $200 \cdot 0{,}6197 \approx 123{,}9\,\mathrm{kvar}$. Presežek bi bil $600 + 123{,}9 - 328{,}7 = 395{,}2\,\mathrm{kvar}$.
+6. Velikost je
+$$E = \sqrt{6075^2 + 1925^2} \approx 6373\,\mathrm{V}$$
+Kot je $\delta \approx -17{,}6^\circ$. Minus pove, da $\underline E$ zaostaja, kot mora pri motorju.
+7. (c) Asinhronski motor bi porabil še
+$$200 \cdot 0{,}6197 \approx 123{,}9\,\mathrm{kvar}$$
+Presežek bi bil
+$$600 + 123{,}9 - 328{,}7 = 395{,}2\,\mathrm{kvar}$$
 8. Doplačilo je $395{,}2 \cdot 500 \cdot 0{,}01 = 1976$ € na mesec.
 9. Odgovor: da, doplačilo lahko odpravijo. Potrebujejo motor za približno $337\,\mathrm{kVA}$, nadvzbujen na $E \approx 1{,}84\,U$. Za čisto delovno moč bi zadoščalo $200\,\mathrm{kVA}$, zato je pri odločitvi treba prihranek $1976$ € na mesec primerjati z višjo ceno večjega motorja in s ceno kondenzatorjev.
 
@@ -225,7 +257,9 @@ Generator iz Primera 2 je na togem omrežju. Turbina ostane pri $16\,\mathrm{MW}
 **Iščemo:** $\delta'$, $Q'$
 
 :::formula
-$E'\sin\delta' = E\sin\delta$, $Q' = \dfrac{3U(E'\cos\delta' - U)}{X_s}$
+$$E'\sin\delta' = E\sin\delta$$
+
+$$Q' = \frac{3U(E'\cos\delta' - U)}{X_s}$$
 :::
 
 **Rešitev:**
@@ -258,7 +292,7 @@ Jalova moč pade z $12$ na približno $3{,}95\,\mathrm{Mvar}$, delovna ostane $1
 - Inducirano napetost $E$ nastavljamo z vzbujalnim tokom.
 - Generator: $\underline E = \underline U + jX_s\underline I$.
 - Motor: $\underline U = \underline E + jX_s\underline I$.
-- **Kolesni kot** $\delta$ je kot med $\underline E$ in $\underline U$: pri generatorju $\underline E$ prehiteva, pri motorju zaostaja.
+- **Kolesni kot** $\delta$ je kot med $\underline E$ in $\underline U$: pri generatorju $\underline E$ prehiteva ($\delta > 0$), pri motorju zaostaja ($\delta < 0$).
 - Oddana delovna moč:
 
 $$P = \frac{3EU}{X_s}\sin\delta$$
@@ -296,10 +330,16 @@ $$E\cos\delta = 7967 + \frac{75 \cdot 10^6 \cdot 2{,}4}{3 \cdot 7967} \approx 15
 3. (a) Velikost in kot:
 $$E = \sqrt{10\,041^2 + 15\,498^2} \approx 18\,466\,\mathrm{V}$$
 $$\delta = \arctan\frac{10\,041}{15\,498} \approx 32{,}9^\circ$$
-4. (b) $E$ ostane, navpična komponenta naraste sorazmerno z močjo: $1{,}2 \cdot 10\,041 \approx 12\,049\,\mathrm{V}$. Od tod $\sin\delta = 12\,049/18\,466 \approx 0{,}6525$ in $\delta \approx 40{,}7^\circ$.
+4. (b) $E$ ostane, navpična komponenta naraste sorazmerno z močjo na
+$$1{,}2 \cdot 10\,041 \approx 12\,049\,\mathrm{V}$$
+Od tod je
+$$\sin\delta = \frac{12\,049}{18\,466} \approx 0{,}6525$$
+in $\delta \approx 40{,}7^\circ$.
 5. Vodoravna komponenta je $18\,466 \cdot \cos 40{,}7^\circ \approx 13\,994\,\mathrm{V}$. Jalova moč:
 $$Q = \frac{3 \cdot 7967 \cdot (13\,994 - 7967)}{2{,}4} \approx 60 \cdot 10^6\,\mathrm{var}$$
-6. Navidezna moč je $S = \sqrt{120^2 + 60^2} \approx 134\,\mathrm{MVA}$. To presega $125\,\mathrm{MVA}$, statorsko navitje bi se pregrevalo, zato trajno obratovanje ni dopustno. Pri $120\,\mathrm{MW}$ sme biti $Q$ največ $\sqrt{125^2 - 120^2} = 35\,\mathrm{Mvar}$, torej moramo vzbujanje zmanjšati.
+6. Navidezna moč je
+$$S = \sqrt{120^2 + 60^2} \approx 134\,\mathrm{MVA}$$
+To presega $125\,\mathrm{MVA}$, statorsko navitje bi se pregrevalo, zato trajno obratovanje ni dopustno. Pri $120\,\mathrm{MW}$ sme biti $Q$ največ $\sqrt{125^2 - 120^2} = 35\,\mathrm{Mvar}$, torej moramo vzbujanje zmanjšati.
 7. (c) $E\sin\delta = 10\,041\,\mathrm{V}$ mora ostati. Najmanjša možna $E$ je pri $\sin\delta = 1$: $E_{\min} \approx 10\,041\,\mathrm{V}$.
 8. Pri $\delta = 90^\circ$ je $E\cos\delta = 0$, zato je
 $$Q = -\frac{3U^2}{X_s} = -\frac{13\,800^2}{2{,}4} \approx -79{,}4 \cdot 10^6\,\mathrm{var}$$
@@ -317,7 +357,8 @@ $$\underline I = \frac{U - E}{jX_s} = j\,\frac{E - U}{X_s}$$
 3. Pri $E > U$ tok prehiteva napetost za $90^\circ$. Tako se obnaša kondenzator, za katerega je $\underline I = j\omega C\,\underline U$.
 4. Izenačimo toka:
 $$C = \frac{E - U}{\omega X_s U}$$
-5. Številke: $C = \dfrac{0{,}3}{314{,}2 \cdot 100} \approx 9{,}55 \cdot 10^{-6}\,\mathrm{F}$.
+5. Številke:
+$$C = \frac{0{,}3}{314{,}2 \cdot 100} \approx 9{,}55 \cdot 10^{-6}\,\mathrm{F}$$
 6. Tok je $I = 0{,}3 \cdot 3464/100 \approx 10{,}39\,\mathrm{A}$. Oddana jalova moč:
 $$Q = 3 \cdot 3464 \cdot 10{,}39 \approx 108 \cdot 10^3\,\mathrm{var}$$
 7. Pri $E < U$ tok zamenja predznak in zaostaja za $90^\circ$. Stroj se obnaša kot tuljava in jalovo moč porablja. Pri $E = U$ toka ni.
@@ -344,7 +385,7 @@ x: 0 .. 2,2 | 0,5 | E/U
 y: 0 .. 1,2 | 0,2 | I
 f: sqrt(0,25+((sqrt(x^2-0,36)-1)/1,2)^2) | modra debelo | 0,605 .. 2,1
 f: abs(x-1)/1,2 | siva črtkano | 0,1 .. 2,1
-točka: 1,166; 0,5 | cos φ = 1 | nad
+točka: 1,166; 0,5 | cos φ = 1 | pod
 podnapis: V-krivulji: polna pri moči 0,5, črtkana v praznem teku
 :::
 
@@ -352,10 +393,10 @@ Polna krivulja se na levi konča: tam je $\delta = -90^\circ$ in motor izpade.
 
 ## Drugače: Uporaba v stroki
 
-- **Elektrarne.** Skoraj vso električno energijo v termoelektrarnah, jedrskih elektrarnah in večjih hidroelektrarnah proizvedejo sinhronski generatorji. Vrteče se mase dajejo omrežju vztrajnost, ki upočasni spremembe frekvence ob izpadih.
+- **Elektrarne.** V termoelektrarnah, jedrskih elektrarnah in večjih hidroelektrarnah so generatorji praviloma sinhronski. Vrteče se mase dajejo omrežju vztrajnost, ki upočasni spremembe frekvence ob izpadih.
 - **Sinhronski kompenzator.** To je sinhronski stroj brez mehanskega bremena, ki uravnava jalovo moč in napetost. Ponovno ga nameščajo v omrežjih z veliko sončnimi in vetrnimi elektrarnami, ker doda tudi vztrajnost in kratkostično moč.
-- **Servopogoni in električna vozila.** Motorji s trajnimi magneti nimajo vzbujalnih izgub in dosegajo velik navor na enoto mase. Pretvornik iz izmerjene ali ocenjene lege rotorja določa tok, zato iz sinhronizma ne izpadejo tako kot motor na togem omrežju.
-- **Stroški velikih pogonov.** Pri velikih kompresorjih in mlinih, ki tečejo večino leta, štejeta izkoristek in jalova moč več kot nabavna cena. Zato tam pogosto izberejo sinhronski motor.
+- **Servopogoni in električna vozila.** Motorji s trajnimi magneti ne potrebujejo vzbujalnega toka, zato nimajo izgub v vzbujalnem navitju, in dosegajo velik navor na enoto mase. Pretvornik iz izmerjene ali ocenjene lege rotorja določa tok, zato iz sinhronizma ne izpadejo tako kot motor na togem omrežju.
+- **Stroški velikih pogonov.** Pri velikih kompresorjih in mlinih, ki tečejo večino leta, lahko izkoristek in jalova moč odtehtata višjo nabavno ceno. Zato je tam sinhronski motor pogosta izbira.
 
 ## Preveri se
 
