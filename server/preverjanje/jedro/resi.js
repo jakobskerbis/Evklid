@@ -84,7 +84,7 @@ export function vRf(n, x, vzorec = null, zam = null) {
 
 // ---------- pogoji definicijskega območja izvirnega zapisa ----------
 // vsak pogoj: { u: racionalna funkcija, vrsta: "ne0" | "ge0" | "gt0" }
-function pogoji(n, x, out = []) {
+export function pogoji(n, x, out = []) {
   if (!n || typeof n !== "object") return out;
   const dodaj = (u, vrsta) => out.push({ u: vRf(u, x), vrsta });
   if (n.t === "op" && n.op === "div") dodaj(n.b, "ne0");
@@ -100,7 +100,7 @@ function pogoji(n, x, out = []) {
   for (const a of n.args || []) pogoji(a, x, out);
   return out;
 }
-function vObmocju(pogs, pt) {
+export function vObmocju(pogs, pt) {
   for (const { u, vrsta } of pogs) {
     const v = rfvred(u, pt);
     if (v === null) return false;

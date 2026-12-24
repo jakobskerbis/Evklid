@@ -194,6 +194,14 @@ test("API: načrt iz obsega testa in rešenih nalog (vaja, ne test); označeno n
     for (let i = 0; i < 3; i++) naloga.run(s.id, "practice");
     const r2 = await req("GET", `/api/students/${s.id}/priprave/${p.id}/nacrt`);
     assert.equal(r2.body.dnevi[0].naloge.find((x) => x.tema?.id === "MAT-SS-4/nedoloceni-integral").opravljeno, true);
+    // AUDIT-304: naloga, odprta včeraj in prvič odgovorjena danes, šteje danes; stara, odgovorjena včeraj, ne. Tudi ko je
+    // novejših izdaj več kot 20 (poizvedba jih prebere 20, po času odgovora).
+    const nd = "MAT-SS-4/nedoloceni-integral";
+    store.db.prepare("DELETE FROM tasks WHERE topic_id = ? AND mode = 'practice'").run(nd);
+    const cas = store.db.prepare("INSERT INTO tasks (student_id, topic_id, level, payload, solved, mode, first_try_correct, created_at, answered_at) VALUES (?, ?, 1, '{}', 1, 'practice', 1, datetime('now', ?), datetime('now', ?))");
+    cas.run(s.id, nd, "-3 days", "+0 seconds");
+    for (let i = 0; i < 25; i++) cas.run(s.id, nd, "-2 days", "-2 days");
+    assert.deepEqual((await req("GET", `/api/students/${s.id}/priprave/${p.id}/nacrt`)).body.nalogDanes[nd], 1);
     // Prebrano: samo tema iz načrta te priprave.
     assert.equal((await req("POST", `/api/students/${s.id}/priprave/${p.id}/nacrt/prebrano`, { tema_id: "MAT-OS-8/pitagorov-izrek" })).status, 400);
     assert.equal((await req("POST", `/api/students/${s.id}/priprave/${p.id}/nacrt/prebrano`, { tema_id: { toString: 1 } })).status, 400);

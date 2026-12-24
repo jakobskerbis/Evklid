@@ -664,7 +664,7 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
   // rešenih nalog (topicScore, osnovne teme kot pri pripravljenosti na izpit), zgodovina vaje in rešene naloge danes.
   // Šteje vsaka odgovorjena naloga (tudi napačna) vaje, ponavljanja in vaje iz lista (kot obvladanje, progress.js
   // checkMastery), ne test ali uvrstitev.
-  // Dan naloge je dan, ko je bila izdana (created_at, UTC → slovenski dan).
+  // Dan naloge je dan prvega odgovora (answered_at, UTC → slovenski dan; AUDIT-304), pri starejših brez njega dan izdaje.
   const danLj = (sql) => (sql ? nowParts(new Date(`${String(sql).replace(" ", "T")}Z`)).date : null);
   async function temeNacrta(s, p) {
     const z = await zemljevidZa(s, p);
@@ -673,7 +673,7 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
     const danes = nowParts(new Date(now())).date;
     const zdaj = sqlCas(now());
     const naloge = db.prepare(
-      "SELECT created_at FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL AND mode IN ('practice','review','list') ORDER BY id DESC LIMIT 20",
+      "SELECT COALESCE(answered_at, created_at) AS cas FROM tasks WHERE student_id = ? AND topic_id = ? AND first_try_correct IS NOT NULL AND mode IN ('practice','review','list') ORDER BY cas DESC, id DESC LIMIT 20",
     );
     const prebrano = new Map(db.prepare("SELECT tema_id, datum FROM priprava_prebrano WHERE priprava_id = ? AND student_id = ?").all(p.id, s.id).map((r) => [r.tema_id, r.datum]));
     const teme = ids.map((id, i) => {
@@ -691,7 +691,7 @@ export function mountPriprave(app, store, { loadStudent, now = () => Date.now(),
       }
       for (const x of vse) {
         for (const r of naloge.all(s.id, x)) {
-          const d = danLj(r.created_at);
+          const d = danLj(r.cas);
           if (!zadnjic || d > zadnjic) zadnjic = d;
           if (d === danes) danesNalog++;
         }

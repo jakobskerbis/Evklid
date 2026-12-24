@@ -3369,7 +3369,7 @@ const samoMod = lenModul("./nastavitve-samodejno.js", (m) => {
     t,
     toast,
     ime: () => state.student?.name || "",
-    idProfila: () => state.student?.id,
+    idProfila: () => state.student?.id, svez: (id) => api(`/api/students/${id}`),
     solaIzbrana: () => !!levelPicker?.complete(),
     nalaga: () => courseBusy,
     cilj: () => readGoalFields($("#settings-goal")),

@@ -263,7 +263,7 @@ $x_\mathrm{t} = \dfrac{N_\mathrm{t} \cdot r_\mathrm{t}}{N_\mathrm{p} r_\mathrm{p
 :::premisli
 Kolikšen je $x_\mathrm{t}$ in kolikšen bi bil po samem štetju vodikov?
 ---
-$x_\mathrm{t} = 5 : 14 = 0{,}357$, torej $35{,}7\,\%$; ostalih $64{,}3\,\%$ je 1-kloro-2-metilpropan. Po samem štetju bi bil delež le $1 : 10$, torej $10\,\%$.
+$x_\mathrm{t} = 5 : 14 \approx 0{,}357$, torej $35{,}7\,\%$; ostalih $64{,}3\,\%$ je 1-kloro-2-metilpropan. Po samem štetju bi bil delež le $1 : 10$, torej $10\,\%$.
 :::
 
 ## Pogoste napake
@@ -406,7 +406,7 @@ napis: 7,3; 1 | Br | sredina
 ~ 40 | To je le statistično razmerje $4 : 10$. Sekundarni vodik se zamenja $3{,}8$-krat hitreje.
 ~ 28 | To je delež 1-klorobutana, ne 2-klorobutana.
 ~ 56 | Štel si le dva sekundarna vodika kot pri propanu. Butan ima dva ogljika $\mathrm{CH_2}$, torej štiri sekundarne vodike.
-> $N_\mathrm{p} = 6$, $N_\mathrm{s} = 4$: $x_\mathrm{s} = \dfrac{4 \cdot 3{,}8}{6 + 4 \cdot 3{,}8} = \dfrac{15{,}2}{21{,}2} = 0{,}717$, torej približno $72\,\%$.
+> $N_\mathrm{p} = 6$, $N_\mathrm{s} = 4$: $x_\mathrm{s} = \dfrac{4 \cdot 3{,}8}{6 + 4 \cdot 3{,}8} = \dfrac{15{,}2}{21{,}2} \approx 0{,}717$, torej približno $72\,\%$.
 
 ? Zakaj da propan z bromom ob svetlobi okoli $97\,\%$ 2-bromopropana, s klorom pa le okoli $55\,\%$ 2-kloropropana?
 - Bromov radikal je bolj reaktiven, zato hitreje najde sekundarni vodik.

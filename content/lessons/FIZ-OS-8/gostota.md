@@ -241,7 +241,7 @@ Opomba: gostota je odvisna od temperature in pri plinih tudi od tlaka, saj se pr
 
 ? Golfska žogica ima maso $46\,\text{g}$ in prostornino $40\,\text{cm}^3$. Kolikšna je njena gostota?
 - $0{,}87\,\text{g/cm}^3$
-~ To je $\dfrac{40}{46}$: prostornina, deljena z maso. Masa mora biti zgoraj.
+~ To je $\dfrac{40}{46} \approx 0{,}87$: prostornina, deljena z maso. Masa mora biti zgoraj.
 - $1840\,\text{g/cm}^3$
 ~ To je produkt $46 \cdot 40$. Gostota je količnik, ne produkt.
 + $1{,}15\,\text{g/cm}^3$

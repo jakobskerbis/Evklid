@@ -255,7 +255,18 @@ export function primerjaj(prej, potem) {
   if (pPrej != null && pPotem != null && pPotem < pPrej) slabse.push("pedagogika");
   // Zagona morata biti primerljiva: isti način, isti del nabora, isti ocenjevalec.
   const razlike = ["nacin", "del", "ocenjevalci"].filter((k) => (prej[k] ?? null) !== (potem[k] ?? null));
-  return { primerov: skupni.length, manjka, razlike, merila, pedagogika: { prej: pPrej, potem: pPotem }, poslabsani, izboljsani, slabse };
+  // Drug model sprotnega pregleda je namen primerjave (--model-mid), zato ni med »razlike«. Brez zapisa porabe pa model
+  // verjetno ni bil nikoli klican (npr. zavrnjen): ob različnem pregledu primerjava potem ne pove nič o njem.
+  const drugPregled = (prej.pregled ?? null) !== (potem.pregled ?? null);
+  const opozorila = drugPregled ? [`Različen model sprotnega pregleda: ${prej.pregled ?? "?"} → ${potem.pregled ?? "?"}.`] : [];
+  let brezPregleda = false;
+  for (const [ime, z] of [["prej", prej], ["potem", potem]]) {
+    if (!z.pregled || !z.klici) continue;
+    if (Object.keys(z.klici).some((k) => k.startsWith(`${z.pregled} preverjanje`))) continue;
+    opozorila.push(`Zagon »${ime}«: model sprotnega pregleda ${z.pregled} nima nobenega zapisa porabe.`);
+    if (drugPregled) brezPregleda = true;
+  }
+  return { primerov: skupni.length, manjka, razlike, opozorila, brezPregleda, merila, pedagogika: { prej: pPrej, potem: pPotem }, poslabsani, izboljsani, slabse };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -273,7 +284,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (r.izboljsani.length) console.log(`Izboljšani: ${r.izboljsani.join(", ")}`);
   if (r.manjka.prej.length || r.manjka.potem.length) console.log(`Ocenjeni samo v enem izidu (primerjava ni popolna): prej manjka ${r.manjka.prej.join(", ") || "nič"}; potem manjka ${r.manjka.potem.join(", ") || "nič"}`);
   if (r.razlike.length) console.log(`Zagona nista primerljiva (razlika v: ${r.razlike.join(", ")}).`);
-  const nepopolno = !r.primerov || r.manjka.potem.length || r.razlike.length;
+  for (const o of r.opozorila) console.log(o);
+  const nepopolno = !r.primerov || r.manjka.potem.length || r.razlike.length || r.brezPregleda;
   console.log(r.slabse.length ? `IZID: slabše v merilih ${r.slabse.join(", ")}` : nepopolno ? "IZID: primerjava ni popolna (glej zgoraj)" : "IZID: ni slabše v nobenem merilu");
   process.exit(r.slabse.length ? 2 : nepopolno ? 3 : 0);
 }

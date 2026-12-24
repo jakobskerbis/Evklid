@@ -64,6 +64,10 @@ function intersect(P1, P2, P3, P4) {
   return { p: [P1[0] + t * (P2[0] - P1[0]), P1[1] + t * (P2[1] - P1[1])], t, u };
 }
 const CM = 30; // 1 cm = 30 px na risbah
+// Drsnik polmera v cm: premika se po 1/10000 cm, kaže in vrne (v px risbe) stotinke, zato izpisani polmer in račun z njim
+// vedno sodita skupaj (prej korak 1 px = 1/30 cm: »π·2² ≈ 12,99«).
+const polmerCm = (label, max, r, onInput) =>
+  slider({ label, min: 1, max, step: 0.1, fino: 1000, digits: 2, value: r / CM, unit: "cm", onInput: (v) => onInput(Number(v.toFixed(2)) * CM) }); // toFixed kot napis drsnika (pri 2,005 da Math.round 2,01, napis pa 2)
 
 // ------------------------------------------------------------ točke, premice, poltraki, daljice
 export function premice(el) {
@@ -229,7 +233,7 @@ export function krog(el) {
       const d = dist(S, pts.T);
       s("line", { x1: S[0], y1: S[1], x2: pts.T[0], y2: pts.T[1], class: "guide" }, lay);
       const where = Math.abs(d - r) < 4 ? "na krožnici" : d < r ? "v krogu (znotraj krožnice)" : "zunaj kroga";
-      html = `<p>Polmer r = ${fmt(r / CM, 1)} cm, premer d = 2r = ${fmt((2 * r) / CM, 1)} cm.</p><p>Razdalja |ST| = ${fmt(d / CM, 1)} cm, zato točka T leži <b>${where}</b>.</p>
+      html = `<p>Polmer r = ${fmt(r / CM, 2)} cm, premer d = 2r = ${fmt((2 * r) / CM, 2)} cm.</p><p>Razdalja |ST| = ${fmt(d / CM, 1)} cm, zato točka T leži <b>${where}</b>.</p>
         <p class="muted">Krožnica so vse točke, ki so od središča oddaljene natanko r. Krog je krožnica skupaj z vsemi točkami znotraj nje.</p>`;
     } else {
       top.querySelectorAll(".handle").forEach((g, i) => (g.style.display = i === 0 ? "none" : ""));
@@ -250,7 +254,7 @@ export function krog(el) {
         [X1, X2].forEach((X) => s("circle", { cx: X[0], cy: X[1], r: 5, class: "pt fill-c" }, lay));
         if (dd < 3) kind += ". Gre skozi središče, zato je tetiva <b>premer</b> (najdaljša tetiva)";
       } else kind = "<b>mimobežnica</b>: nima skupnih točk s krožnico";
-      html = `<p>Razdalja središča od premice je ${fmt(dd / CM, 1)} cm, polmer ${fmt(r / CM, 1)} cm. Premica je ${kind}.</p>`;
+      html = `<p>Razdalja središča od premice je ${fmt(dd / CM, 1)} cm, polmer ${fmt(r / CM, 2)} cm. Premica je ${kind}.</p>`;
     }
     out.innerHTML = html;
     place();
@@ -258,7 +262,7 @@ export function krog(el) {
   const place = dragPoints(svg, top, pts, draw, { colors: { T: "a", P: "b", Q: "b" } });
   layout(el, {
     stage: [h("div", { class: "demo-seg-wrap" }, segmented({ options: [["tocka", "Točka in krog"], ["premica", "Premica in krožnica"]], value: mode, onChange: (v) => ((mode = v), draw()) })), svg],
-    controls: [slider({ label: "polmer r", min: 30, max: 130, value: r, format: (v) => `${fmt(v / CM, 1)} cm`, onInput: (v) => ((r = v), draw()) })],
+    controls: [polmerCm("polmer r", 4.3, r, (v) => ((r = v), draw()))],
     out,
     tryText: "Povleci premico tako, da postane tangenta. Kakšen kot oklepa s polmerom do dotikališča?",
   });
@@ -713,7 +717,7 @@ export function krogPloscina(el) {
       const p = (a) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
       return `M${cx},${cy} L${p(a0)} A${r},${r} 0 0 1 ${p(a1)} Z`;
     };
-    const w = (Math.PI * r) / (n / 2), levo = 170 - ((n - 1) / 4) * w; // w: širina enega izseka ob loku
+    const w = 2 * r * Math.sin(Math.PI / n), levo = 170 - ((n - 1) / 4) * w; // w: širina izseka (tetiva), da se stranici sosednjih izsekov pokrivata
     if (t > 0) s("circle", { cx: C[0], cy: C[1], r, class: "guide", fill: "none" }, svg); // kje je bil krog
     for (let k = 0; k < n; k++) {
       const ang0 = (2 * Math.PI * k) / n;
@@ -736,7 +740,7 @@ export function krogPloscina(el) {
     }
     const R = r / CM;
     out.innerHTML = `<p>Krog razrežemo na ${n} ${plural(n, ["izsek", "izseka", "izseke", "izsekov"])} in jih zložimo izmenično. Bolj ko so izseki ozki, bolj je lik podoben <b>pravokotniku</b> s stranicama πr (pol obsega) in r.</p>
-      ${texBlock(`p = \\pi r\\cdot r = \\pi r^2 = \\pi\\cdot ${tfmt(R, 1)}^2 \\approx ${tfmt(Math.PI * R * R)}\\,\\mathrm{cm}^2`)}
+      ${texBlock(`p = \\pi r\\cdot r = \\pi r^2 = \\pi\\cdot ${tfmt(R)}^2 \\approx ${tfmt(Math.PI * R * R)}\\,\\mathrm{cm}^2`)}
       ${texBlock(`o = 2\\pi r \\approx ${tfmt(2 * Math.PI * R)}\\,\\mathrm{cm}`)}
       <p class="muted">π ≈ 3,14 je razmerje med obsegom in premerom: vsak krog je približno 3,14-krat »daljši« okoli kot čez.</p>`;
   };
@@ -745,7 +749,7 @@ export function krogPloscina(el) {
     controls: [
       slider({ label: "število izsekov", min: 4, max: 40, step: 2, value: n, onInput: (v) => ((n = v), draw()) }),
       slider({ label: "zloži", min: 0, max: 1, step: 0.02, value: t, onInput: (v) => ((t = v), draw()), format: (v) => `${Math.round(v * 100)} %` }),
-      slider({ label: "polmer", min: 30, max: 75, value: r, format: (v) => `${fmt(v / CM, 1)} cm`, onInput: (v) => ((r = v), draw()) }),
+      polmerCm("polmer", 2.5, r, (v) => ((r = v), draw())),
     ],
     out,
     tryText: "Zloži krog s 4 izseki in nato s 40. Kdaj je lik bolj podoben pravokotniku?",
@@ -1007,6 +1011,17 @@ export function tales(el) {
     if (tilt !== v) nagib.set(tilt, true);
     draw();
   } });
+  // Prva vzporednica je vsaj 0,05 pred drugo; omejeno vrednost pokaže tudi drsnik (set brez onInput), ne le risba.
+  const prva = slider({ label: "prva vzporednica", min: 0.15, max: 0.8, step: 0.01, value: t1, onInput: (v) => {
+    t1 = Math.min(v, Math.round((t2 - 0.05) * 100) / 100);
+    if (t1 !== v) prva.set(t1, true);
+    draw();
+  }, format: (v) => fmt(v, 2) });
+  const druga = slider({ label: "druga vzporednica", min: 0.3, max: 0.95, step: 0.01, value: t2, onInput: (v) => {
+    t2 = Math.max(v, Math.round((t1 + 0.05) * 100) / 100);
+    if (t2 !== v) druga.set(t2, true);
+    draw();
+  }, format: (v) => fmt(v, 2) });
   layout(el, {
     stage: [svg],
     controls: [
@@ -1016,8 +1031,8 @@ export function tales(el) {
         draw();
       } }),
       nagib,
-      slider({ label: "prva vzporednica", min: 0.15, max: 0.8, step: 0.01, value: t1, onInput: (v) => ((t1 = Math.min(v, t2 - 0.05)), draw()), format: (v) => fmt(v, 2) }),
-      slider({ label: "druga vzporednica", min: 0.3, max: 0.95, step: 0.01, value: t2, onInput: (v) => ((t2 = Math.max(v, t1 + 0.05)), draw()), format: (v) => fmt(v, 2) }),
+      prva,
+      druga,
     ],
     out,
     tryText: { razmisli: "Kako bi s Talesovim izrekom izmeril višino drevesa s pomočjo njegove sence in palice?" },
@@ -1031,10 +1046,13 @@ export function pitagoraUporaba(el) {
   const out = readout();
   let mode = "lestev", L = 5, d = 1.5, a = 6, b = 4, c = 3;
   const ctl = h("div", { class: "demo-controls" });
+  // Lestev je vsaj 0,1 m daljša od razdalje do stene; omejeno razdaljo pokaže tudi drsnik.
+  const odStene = (v) => ((d = Math.min(v, Math.round((L - 0.1) * 10) / 10)), dSl.set(d, true), draw());
+  const dSl = slider({ label: "razdalja od stene", min: 0.2, max: 7.5, step: 0.1, value: d, unit: "m", onInput: odStene });
   const build = () => {
     ctl.replaceChildren(
       ...(mode === "lestev"
-        ? [slider({ label: "dolžina lestve", min: 2, max: 8, step: 0.1, value: L, unit: "m", onInput: (v) => ((L = v), (d = Math.min(d, L - 0.1)), draw()) }), slider({ label: "razdalja od stene", min: 0.2, max: 7.5, step: 0.1, value: d, unit: "m", onInput: (v) => ((d = Math.min(v, L - 0.1)), draw()) })]
+        ? [slider({ label: "dolžina lestve", min: 2, max: 8, step: 0.1, value: L, unit: "m", onInput: (v) => ((L = v), odStene(d)) }), dSl]
         : [slider({ label: "a", min: 1, max: 8, value: a, unit: "cm", onInput: (v) => ((a = v), draw()) }), slider({ label: "b", min: 1, max: 6, value: b, unit: "cm", onInput: (v) => ((b = v), draw()) }), ...(mode === "kvader" ? [slider({ label: "c", min: 1, max: 6, value: c, unit: "cm", onInput: (v) => ((c = v), draw()) })] : [])]),
     );
     draw();

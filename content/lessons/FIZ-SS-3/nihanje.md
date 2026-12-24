@@ -48,7 +48,7 @@ Enak. Pri dvakrat večjem odmiku je sila dvakrat večja, zato utež dvakrat dalj
 
 $$t_0 = 2\pi\sqrt{\frac{m}{k}}$$
 
-Preverimo na našem primeru: $t_0 = 2\pi\sqrt{\dfrac{0{,}4}{40}} = 0{,}628\,\mathrm{s}$, kar se ujema z meritvijo. Masa je v števcu: težja utež niha počasneje. Koeficient vzmeti je v imenovalcu: trša vzmet niha hitreje. Amplitude v enačbi ni.
+Preverimo na našem primeru: $t_0 = 2\pi\sqrt{\dfrac{0{,}4}{40}} \approx 0{,}628\,\mathrm{s}$, kar se ujema z meritvijo. Masa je v števcu: težja utež niha počasneje. Koeficient vzmeti je v imenovalcu: trša vzmet niha hitreje. Amplitude v enačbi ni.
 
 Graf odmika v odvisnosti od časa je kosinusna krivulja. Takemu nihanju pravimo **harmonično nihanje**.
 
@@ -148,8 +148,8 @@ $t_0 = 2\pi\sqrt{\dfrac{l}{g}}$, nato $\nu = \dfrac{1}{t_0}$
 **Rešitev:**
 
 1. Dolžino pretvorimo v metre, da se enote ujemajo z $g$: $l = 0{,}8\,\mathrm{m}$.
-2. $t_0 = 2\pi\sqrt{\dfrac{0{,}8\,\mathrm{m}}{9{,}81\,\mathrm{m/s^2}}} = 1{,}79\,\mathrm{s}$.
-3. $\nu = \dfrac{1}{1{,}79\,\mathrm{s}} = 0{,}56\,\mathrm{Hz}$.
+2. $t_0 = 2\pi\sqrt{\dfrac{0{,}8\,\mathrm{m}}{9{,}81\,\mathrm{m/s^2}}} \approx 1{,}79\,\mathrm{s}$.
+3. $\nu = \dfrac{1}{1{,}79\,\mathrm{s}} \approx 0{,}56\,\mathrm{Hz}$.
 4. Odgovor: nihalo naredi en nihaj v $1{,}79\,\mathrm{s}$, frekvenca je $0{,}56\,\mathrm{Hz}$.
 
 ### Primer 2: energija uteži na vzmeti
@@ -191,7 +191,7 @@ iz $t_0 = 2\pi\sqrt{\dfrac{l}{g}}$ izrazimo $l = \dfrac{g\, t_0^2}{4\pi^2}$
 :::premisli
 Kolikšna je dolžina $l$? Kako bi jo moral spremeniti za dvakrat počasnejši tempo, $60$ udarcev na minuto?
 ---
-$l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} = 0{,}248\,\mathrm{m}$, torej okoli $25\,\mathrm{cm}$. Za dvakrat počasnejši tempo mora biti nihajni čas dvakrat daljši, dolžina pa štirikrat večja: okoli $0{,}99\,\mathrm{m}$.
+$l = \dfrac{9{,}81\,\mathrm{m/s^2} \cdot (1\,\mathrm{s})^2}{4\pi^2} \approx 0{,}248\,\mathrm{m}$, torej okoli $25\,\mathrm{cm}$. Za dvakrat počasnejši tempo mora biti nihajni čas dvakrat daljši, dolžina pa štirikrat večja: okoli $0{,}99\,\mathrm{m}$.
 :::
 
 ### Primer 4: odmik, hitrost in pospešek ob danem času
@@ -208,11 +208,11 @@ $\omega = \sqrt{\dfrac{k}{m}}$, nato $x = x_0 \sin\omega t$, $v = \omega x_0 \co
 **Rešitev:**
 
 1. $\omega = \sqrt{\dfrac{40\,\mathrm{N/m}}{0{,}4\,\mathrm{kg}}} = 10\,\mathrm{s^{-1}}$, zato je $\omega t = 2$ (v radianih).
-2. $x = 0{,}05\,\mathrm{m} \cdot \sin 2 = 0{,}045\,\mathrm{m}$.
+2. $x = 0{,}05\,\mathrm{m} \cdot \sin 2 \approx 0{,}045\,\mathrm{m}$.
 3. Največja hitrost je $v_0 = \omega x_0 = 0{,}5\,\mathrm{m/s}$.
-4. $v = 0{,}5\,\mathrm{m/s} \cdot \cos 2$, to je $v = -0{,}21\,\mathrm{m/s}$.
+4. $v = 0{,}5\,\mathrm{m/s} \cdot \cos 2$, to je $v \approx -0{,}21\,\mathrm{m/s}$.
 5. Največji pospešek je $a_0 = \omega^2 x_0 = 5\,\mathrm{m/s^2}$.
-6. $a = -5\,\mathrm{m/s^2} \cdot \sin 2$, to je $a = -4{,}5\,\mathrm{m/s^2}$.
+6. $a = -5\,\mathrm{m/s^2} \cdot \sin 2$, to je $a \approx -4{,}5\,\mathrm{m/s^2}$.
 7. Odgovor: utež je $4{,}5\,\mathrm{cm}$ nad ravnovesno lego in se že vrača navzdol s hitrostjo $0{,}21\,\mathrm{m/s}$. Pospešek $4{,}5\,\mathrm{m/s^2}$ kaže navzdol, proti ravnovesni legi.
 
 ### Primer 5: energija gugalnice
@@ -228,11 +228,11 @@ $h = l(1 - \cos\varphi_0)$, $W = mgh$ in $v_0 = \sqrt{2gh}$
 
 **Rešitev:**
 
-1. Dvig v skrajni legi: $1 - \cos 30° = 0{,}134$.
+1. Dvig v skrajni legi: $1 - \cos 30° \approx 0{,}134$.
 2. $h = 2{,}5\,\mathrm{m} \cdot 0{,}134 = 0{,}335\,\mathrm{m}$.
-3. Energija: $W = 20 \cdot 9{,}81 \cdot 0{,}335\,\mathrm{J}$, to je $65{,}7\,\mathrm{J}$.
+3. Energija: $W = 20 \cdot 9{,}81 \cdot 0{,}335\,\mathrm{J}$, to je približno $65{,}7\,\mathrm{J}$.
 4. V najnižji legi je vsa energija kinetična: $v_0 = \sqrt{2gh}$.
-5. $v_0 = \sqrt{2 \cdot 9{,}81 \cdot 0{,}335}\,\mathrm{m/s}$, to je $2{,}56\,\mathrm{m/s}$.
+5. $v_0 = \sqrt{2 \cdot 9{,}81 \cdot 0{,}335}\,\mathrm{m/s}$, to je približno $2{,}56\,\mathrm{m/s}$.
 6. Odgovor: energija nihanja je $65{,}7\,\mathrm{J}$, v najnižji legi ima otrok hitrost $2{,}56\,\mathrm{m/s}$. Pri $30°$ nihanje ni več povsem harmonično, ohranitev energije pa velja pri vsakem odmiku.
 
 ## Pogoste napake
@@ -306,7 +306,7 @@ Ura z nihalom, ki niha z $10°$ namesto z $1°$, bi na dan zaostala skoraj tri m
 - $0{,}1\,\mathrm{s}$
 ~ To je le koren. Pozabil si pomnožiti z $2\pi$.
 + $0{,}63\,\mathrm{s}$
-> $t_0 = 2\pi\sqrt{\dfrac{0{,}5\,\mathrm{kg}}{50\,\mathrm{N/m}}} = 2\pi \cdot 0{,}1\,\mathrm{s} = 0{,}63\,\mathrm{s}$.
+> $t_0 = 2\pi\sqrt{\dfrac{0{,}5\,\mathrm{kg}}{50\,\mathrm{N/m}}} = 2\pi \cdot 0{,}1\,\mathrm{s} \approx 0{,}63\,\mathrm{s}$.
 
 ? Nihalna ura s kovinskim nihalom v poletni vročini zaostaja. Kaj je vzrok?
 - Toplejši zrak bolj zavira nihalo, zato je nihanje počasnejše.
@@ -375,13 +375,13 @@ točka: 0,6; -4 | C | pod
 = 0,99 s | 0,01
 ~ 9,93 | Odmik vstavi v metrih: $4\,\mathrm{cm} = 0{,}04\,\mathrm{m}$.
 ~ 0,16 | $\dfrac{a}{x}$ je $\omega^2$, ne $\omega$: najprej koreni.
-> Iz $ma = -kx$ sledi $a = -\omega^2 x$, torej $\omega^2 = \dfrac{1{,}6}{0{,}04}\,\mathrm{s^{-2}} = 40\,\mathrm{s^{-2}}$. Nato $\omega = 6{,}32\,\mathrm{s^{-1}}$ in $t_0 = \dfrac{2\pi}{\omega} = 0{,}99\,\mathrm{s}$.
+> Iz $ma = -kx$ sledi $a = -\omega^2 x$, torej $\omega^2 = \dfrac{1{,}6}{0{,}04}\,\mathrm{s^{-2}} = 40\,\mathrm{s^{-2}}$. Nato $\omega \approx 6{,}32\,\mathrm{s^{-1}}$ in $t_0 = \dfrac{2\pi}{\omega} \approx 0{,}99\,\mathrm{s}$.
 
 ? Nitno nihalo z dolžino $1{,}2\,\mathrm{m}$ odmaknemo za $20°$ in spustimo. Kolikšna je hitrost uteži v najnižji legi? Vzemi $g = 9{,}81\,\mathrm{m/s^2}$. (Na stotinko m/s.)
 = 1,19 m/s | 0,02
 ~ 4,70 | Dvig je $h = l(1 - \cos\varphi_0)$, ne $l\cos\varphi_0$.
 ~ 2,84 | Dvig je $h = l(1 - \cos\varphi_0)$, ne $l\sin\varphi_0$.
-> $h = 1{,}2\,\mathrm{m} \cdot (1 - \cos 20°) = 0{,}072\,\mathrm{m}$, nato $v_0 = \sqrt{2gh} = 1{,}19\,\mathrm{m/s}$.
+> $h = 1{,}2\,\mathrm{m} \cdot (1 - \cos 20°) \approx 0{,}072\,\mathrm{m}$, nato $v_0 = \sqrt{2gh} \approx 1{,}19\,\mathrm{m/s}$.
 
 :::simboli
 t_0 | nihajni čas | | s | čas enega celega nihaja
