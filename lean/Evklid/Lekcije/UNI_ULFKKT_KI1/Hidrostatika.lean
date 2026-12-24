@@ -1187,6 +1187,24 @@ example := gauss_desna_stran (zgled 9.81 1000 101325 5) (Icc 0 1 ×ˢ Icc 0 1 ×
 
 /-! ## Preveri se -/
 
+/-- Kviz: nadtlak na dnu treh posod (globina vode 3,0 m, glicerola 2,5 m, olja 4,0 m) je ρh krat g; največji je v olju, najmanjši v vodi.
+trditev: UNI-ULFKKT-KI1/hidrostatika#kviz-tri-posode
+besedilo: »$\rho h$: olje $3680$, glicerol $3150$, voda $3000\,\mathrm{kg/m^2}$; tlak je ta produkt, pomnožen z $g$.« -/
+theorem kviz_tri_posode {g p₀ Ho Hg Hv : ℝ} {Po Pg Pv : ℝ × ℝ × ℝ → ℝ} {Ωo Ωg Ωv : Set (ℝ × ℝ × ℝ)} (hg : 0 < g) (bo : Bazen g 920 p₀ Ho Po Ωo) (bg : Bazen g 1260 p₀ Hg Pg Ωg)
+    (bv : Bazen g 1000 p₀ Hv Pv Ωv) (o q v : ℝ × ℝ × ℝ) (ho : o ∈ closure Ωo) (hq : q ∈ closure Ωg) (hv : v ∈ closure Ωv) (zo : o.2.2 = Ho - 4.0) (zq : q.2.2 = Hg - 2.5)
+    (zv : v.2.2 = Hv - 3.0) : ((920 * 4.0 : ℝ) = 3680 ∧ (1260 * 2.5 : ℝ) = 3150 ∧ (1000 * 3.0 : ℝ) = 3000) ∧
+      (Po o - p₀ = 3680 * g ∧ Pg q - p₀ = 3150 * g ∧ Pv v - p₀ = 3000 * g) ∧ Pg q - p₀ < Po o - p₀ ∧ Pv v - p₀ < Pg q - p₀ := by
+  norm_num at zo zq zv
+  have eo : Po o - p₀ = 3680 * g := by rw [tlak bo ho, zo]; ring
+  have eg : Pg q - p₀ = 3150 * g := by rw [tlak bg hq, zq]; ring
+  have ev : Pv v - p₀ = 3000 * g := by rw [tlak bv hv, zv]; ring
+  refine ⟨by norm_num, ⟨eo, eg, ev⟩, ?_, ?_⟩
+  · rw [eo, eg]; linarith
+  · rw [eg, ev]; linarith
+
+example := kviz_tri_posode (by norm_num) (zgled 9.81 920 101325 4) (zgled 9.81 1260 101325 2.5) (zgled 9.81 1000 101325 3) (0, 0, 0) (0, 0, 0) (0, 0, 0)
+  (pod (by norm_num)) (pod (by norm_num)) (pod (by norm_num)) (by norm_num) (by norm_num) (by norm_num)
+
 /-- Isto (nestisljivo) telo, spuščeno za d, ima isti vzgon ρgV.
 trditev: UNI-ULFKKT-KI1/hidrostatika#vzgon-brez-globine
 besedilo: »$F_\mathrm{vz} = \rho g V$ ne vsebuje globine« -/

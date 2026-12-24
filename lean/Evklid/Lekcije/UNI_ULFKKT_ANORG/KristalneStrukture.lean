@@ -9,7 +9,8 @@ koordinacijsko število je število najbližjih neničelnih mrežnih točk, stik
 krogle; koordinacija je mogoča, če se anioni v ogliščih oktaedra, kocke ali tetraedra ob dotiku s kationom ne prekrivajo (`Sega`). Dolžine so v pm,
 če ni zapisano drugače; enote so izpuščene. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta, »=« pri zaokroženih vrednostih le kot ≈.
 Ni v Leanu: da je π/(3√2) največja možna gostota (Kepler, Hales) in 64 % pri stresanju; meteorit, rentgenski poskus in merjeni podatki; definicije
-baze in osnovne celice, splošne (nekubične) mreže; Millerjevi indeksi kot postopek (dokazana je razdalja med sosednjima ravninama hx + ky + lz = m·a);
+baze in osnovne celice, splošne (nekubične) mreže; da so središča osmih manjših kock vse tetraedrske luknje celice fcc
+(dokazano je, da vsako obdajajo štirje atomi); Millerjevi indeksi kot postopek (dokazana je razdalja med sosednjima ravninama hx + ky + lz = m·a);
 da pravilo razmerja polmerov res napove strukturo; izbirna pravila za fcc in intenziteta uklona; hcp razen razmerja c/a; topnost ogljika, jeklo,
 baterije, fazna analiza; risba; besedila nalog (podatki so v predpostavkah izrekov) in vprašanja.
 -/

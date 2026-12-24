@@ -720,10 +720,11 @@ example := napaka_klasicna 1 0.6 1 h0 (by norm_num) one_pos
 /-- Povzetek: γ iz svetlobne ure, čas ure in dolžina palice iz Lorentzovih transformacij.
 trditev: UNI-ULFMF-MODERNA1/posebna-teorija-relativnosti#povzetek-gama
 besedilo: »$\gamma = 1/\sqrt{1 - v^2/c^2}$; podaljšanje časa $\Delta t = \gamma\,\Delta\tau$, krčenje dolžin $L = L_0/\gamma$.« -/
-theorem povzetek_gama (v c : ℝ) (h : |v| < c) : gam v c = 1 / √(1 - v ^ 2 / c ^ 2) ∧ (∀ x₁ t₁ x₂ t₂, lx v c x₂ t₂ = lx v c x₁ t₁ → t₂ - t₁ = gam v c * (lt v c x₂ t₂ - lt v c x₁ t₁)) ∧
+theorem povzetek_gama (v c : ℝ) (h : |v| < c) : (∀ d Δτ Δt, 0 ≤ Δτ → 0 ≤ Δt → Ura v c d Δτ Δt → Δt = 1 / √(1 - v ^ 2 / c ^ 2) * Δτ) ∧
+    (∀ x₁ t₁ x₂ t₂, lx v c x₂ t₂ = lx v c x₁ t₁ → t₂ - t₁ = gam v c * (lt v c x₂ t₂ - lt v c x₁ t₁)) ∧
     ∀ x₁ x₂ t, x₂ - x₁ = (lx v c x₂ t - lx v c x₁ t) / gam v c :=
-  ⟨by rw [gam], fun x₁ t₁ x₂ t₂ => podaljsanje v c x₁ t₁ x₂ t₂ h, fun x₁ x₂ t => krcenje v c x₁ x₂ t _ _ h rfl rfl⟩
-example := povzetek_gama 0.6 1 h0
+  ⟨fun _ _ _ a b u => by have := ura_g h a b u; rwa [gam] at this, fun x₁ t₁ x₂ t₂ => podaljsanje v c x₁ t₁ x₂ t₂ h, fun x₁ x₂ t => krcenje v c x₁ x₂ t _ _ h rfl rfl⟩
+example := (povzetek_gama 0.6 1 h0).1 1 2 2.5 (by norm_num) (by norm_num) ura_p
 example := (povzetek_gama 0.6 1 h0).2.1 0 0 3 5 (by norm_num [lx])
 /-- Povzetek: transformaciji sta edini linearni zvezi, ki ustrezata načeloma; njuna limita za c → ∞.
 trditev: UNI-ULFMF-MODERNA1/posebna-teorija-relativnosti#povzetek-lorentz

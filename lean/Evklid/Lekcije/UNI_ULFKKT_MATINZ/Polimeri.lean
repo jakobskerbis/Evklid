@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MATINZ/polimeri.md
-sha256: 0f8bc4e3b0d1e339cf36ce19bcd71843c9b8a8ea11e58f46e5331e8c325a68d3
+sha256: 6de28b9e70cbad70a085ef7204c3c763223b398dacf0b1e3ee4e3a436e106312
 Model: vzorec polimera je končna množica razredov verig; N i > 0 je število (ali množina) verig, M i > 0 njihova molska masa (`Vzorec`); deleža x, w in povprečji Mn, Mw so definirani kot v
 lekciji. Molske mase so vsote po atomih enote (g/mol). Kristaliničnost izhaja iz seštevanja prostornin obeh faz. Guma: prosta energija idealnega zamreženega elastomera na enoto prostornine
 (`energija`) je −T-krat entropija verig, −R/2·(tr FᵀF − 3) na mol verig, ρ/M_c molov verig na prostornino; napetosti sta odvoda te energije po strigu in raztezku. Stena cevi je kolobar
@@ -532,13 +532,13 @@ theorem primer_4_obrazec (E ρ R T Mc : ℝ) (hE : 0 < E) (hM : 0 < Mc) (h : Has
 
 example := primer_4_obrazec _ 920 8.314 300 4.6 (by norm_num) (by norm_num) (gumijasta_napetost 920 8.314 300 4.6 _ 1 rfl one_pos).2.2
 
-/-- Molska masa med vozliščema (v kg/mol, na desetinko) in pretvorba v g/mol.
+/-- Molska masa med vozliščema (v kg/mol, na stotinko), pretvorba v g/mol in število enot izoprena.
 trditev: UNI-ULFKKT-MATINZ/polimeri#primer-4-odgovor
-besedilo: »$M_c = 6{,}88 \cdot 10^6/1{,}5 \cdot 10^6\,\mathrm{kg/mol} \approx 4{,}6\,\mathrm{kg/mol} = 4600\,\mathrm{g/mol}$« -/
-theorem primer_4_odgovor (Mc : ℝ) (h : 0 < Mc) (hE : 1.5e6 = 3 * (920 * 8.314 * 300 / Mc)) : |Mc - 4.6| < 0.05 ∧ |(6.88e6 : ℝ) / 1.5e6 - 4.6| < 0.05 ∧ |(3 : ℝ) * 920 * 8.314 * 300 - 6.88e6| < 0.005e6 ∧
-    (4.6 : ℝ) * 1000 = 4600 := by
+besedilo: »$M_c = 6{,}88 \cdot 10^6/1{,}5 \cdot 10^6\,\mathrm{kg/mol} \approx 4{,}59\,\mathrm{kg/mol} = 4590\,\mathrm{g/mol}$, kar je okoli $4590/68{,}1 \approx 67$« -/
+theorem primer_4_odgovor (Mc : ℝ) (h : 0 < Mc) (hE : 1.5e6 = 3 * (920 * 8.314 * 300 / Mc)) : |Mc - 4.59| < 0.005 ∧ |(6.88e6 : ℝ) / 1.5e6 - 4.59| < 0.005 ∧ |(3 : ℝ) * 920 * 8.314 * 300 - 6.88e6| < 0.005e6 ∧
+    (4.59 : ℝ) * 1000 = 4590 ∧ |(4590 : ℝ) / 68.1 - 67| < 0.5 := by
   have e : Mc = 3 * 920 * 8.314 * 300 / 1.5e6 := by rw [eq_div_iff (by norm_num), hE]; field_simp
-  exact ⟨by rw [e]; norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num⟩
+  exact ⟨by rw [e]; norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], by norm_num, by norm_num [abs_lt]⟩
 
 example := primer_4_odgovor (3 * 920 * 8.314 * 300 / 1.5e6) (by norm_num) (by norm_num)
 

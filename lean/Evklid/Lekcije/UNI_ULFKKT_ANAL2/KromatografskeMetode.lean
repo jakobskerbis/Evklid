@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-ANAL2/kromatografske-metode.md
-sha256: 860548ab554b062a3ab136397a5985fa1fc3e105e15ba8ed46a753676a12705e
+sha256: 726ca928207a0066c9cb7b1db6d836b065461a889e5fbab38440f89bcd06a5c3
 Model: časi v min, dolžine kolone v m, koncentracije v mg/L, površine vrhov v mAU·s kot realna števila; enote so izpuščene. `lg` je log₁₀.
 Predpostavke (zakoni in poenostavitve lekcije): vsaka snov zase prepusti delež svetlobe 10^(−εbc) in deleži se množijo; porazdelitveno ravnotežje je hitro, zato snov potuje s hitrostjo
 u · (delež množine v mobilni fazi) (`Kolona`); vrh je Gaussova krivulja; pri isti vrsti kolone sta t_R in N sorazmerna z dolžino, širina pa je 4 t_R/√N (`Podaljsek`); odziv detektorja je
@@ -941,7 +941,7 @@ example := izpit_retencija _ _ _ _ _ _ _ _ (kPrica 1 zero_le_one)
 
 /-- Gaussov vrh: w med presečiščema tangent v prevojih, w₁/₂ med točkama na polovični višini; koeficient 5,54 je zaokrožen 8 ln 2 (dokazana razlika pod 0,0055).
 trditev: UNI-ULFKKT-ANAL2/kromatografske-metode#izpit-podi
-besedilo: »zvezo $N = 16\,(t_\mathrm{R}/w)^2 = 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$ za Gaussov vrh;« -/
+besedilo: »zvezo $N = 16\,(t_\mathrm{R}/w)^2 \approx 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$ za Gaussov vrh;« -/
 theorem izpit_podi (tR σ s1 s2 h1 h2 : ℝ) (hσ : 0 < σ) (a1 : tangenta tR σ (tR - σ) s1 = 0) (a2 : tangenta tR σ (tR + σ) s2 = 0) (l : h1 < h2) (b1 : gauss tR σ h1 = 1 / 2) (b2 : gauss tR σ h2 = 1 / 2) :
     (tR / σ) ^ 2 = 16 * (tR / (s2 - s1)) ^ 2 ∧ (tR / σ) ^ 2 = 8 * Real.log 2 * (tR / (h2 - h1)) ^ 2 ∧ |8 * Real.log 2 - 5.54| < 0.0055 :=
   ⟨((sirina_tangenti tR σ hσ).2 s1 s2 _ a1 a2 rfl).2, (sirina_polovicna tR σ h1 h2 _ hσ l b1 b2 rfl).2.2.1, k554.2⟩

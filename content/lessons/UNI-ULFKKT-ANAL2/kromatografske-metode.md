@@ -189,7 +189,7 @@ Znati moraš povedati:
 
 - natančne definicije $K$, $t_\mathrm{M}$, $t_\mathrm{R}$, $k$, $\alpha$, $N$, $H$ in $R_\mathrm{s}$;
 - izpeljavo $t_\mathrm{R} = t_\mathrm{M}(1 + k)$ in $k = KV_\mathrm{S}/V_\mathrm{M}$ s pogoji;
-- zvezo $N = 16\,(t_\mathrm{R}/w)^2 = 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$ za Gaussov vrh;
+- zvezo $N = 16\,(t_\mathrm{R}/w)^2 \approx 5{,}54\,(t_\mathrm{R}/w_{1/2})^2$ za Gaussov vrh;
 - Purnellovo enačbo z izpeljavo in posledico $R_\mathrm{s} \propto \sqrt L$;
 - primerjavo GC in HPLC ter umeritev z metodo najmanjših kvadratov in z notranjim standardom.
 

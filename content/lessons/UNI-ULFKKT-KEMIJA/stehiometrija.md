@@ -123,9 +123,9 @@ Omejujoči reaktant ima najmanjše razmerje $n/\nu$. $\quad \eta = \dfrac{m_\tex
 
 ### Primer 3 (težji)
 
-Pri sežigu $0{,}2000\,\mathrm{g}$ hlapne tekočine, ki vsebuje le ogljik, vodik in kisik, nastane $0{,}3565\,\mathrm{g}$ $\mathrm{CO_2}$ in $0{,}1460\,\mathrm{g}$ $\mathrm{H_2O}$. Ko $0{,}250\,\mathrm{g}$ iste snovi povsem uparimo pri $100{,}0\,^\circ\mathrm{C}$ in $101{,}3\,\mathrm{kPa}$, zavzame para $103{,}4\,\mathrm{mL}$. Določi empirično in molekulsko formulo. $M(\mathrm{CO_2}) = 44{,}01\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) \approx 18{,}02\,\mathrm{g/mol}$, $A_\mathrm{r}$: C $12{,}01$, H $1{,}008$, O $16{,}00$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$.
+Pri sežigu $0{,}2000\,\mathrm{g}$ hlapne tekočine, ki vsebuje le ogljik, vodik in kisik, nastane $0{,}3565\,\mathrm{g}$ $\mathrm{CO_2}$ in $0{,}1460\,\mathrm{g}$ $\mathrm{H_2O}$. Ko $0{,}250\,\mathrm{g}$ iste snovi povsem uparimo pri $100{,}0\,^\circ\mathrm{C}$ in $101{,}3\,\mathrm{kPa}$, zavzame para $103{,}4\,\mathrm{mL}$. Določi empirično in molekulsko formulo. $M(\mathrm{CO_2}) = 44{,}01\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) = 18{,}02\,\mathrm{g/mol}$, $A_\mathrm{r}$: C $12{,}01$, H $1{,}008$, O $16{,}00$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$.
 
-**Podatki:** $m(\text{vzorca}) = 0{,}2000\,\mathrm{g}$, $m(\mathrm{CO_2}) = 0{,}3565\,\mathrm{g}$, $m(\mathrm{H_2O}) = 0{,}1460\,\mathrm{g}$, para: $m = 0{,}250\,\mathrm{g}$, $T = 373{,}15\,\mathrm{K}$, $p = 101{,}3\,\mathrm{kPa}$, $V = 103{,}4\,\mathrm{mL}$, $M(\mathrm{CO_2}) = 44{,}01\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) \approx 18{,}02\,\mathrm{g/mol}$, $A_\mathrm{r}(\mathrm{C}) = 12{,}01$, $A_\mathrm{r}(\mathrm{H}) = 1{,}008$, $A_\mathrm{r}(\mathrm{O}) = 16{,}00$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$
+**Podatki:** $m(\text{vzorca}) = 0{,}2000\,\mathrm{g}$, $m(\mathrm{CO_2}) = 0{,}3565\,\mathrm{g}$, $m(\mathrm{H_2O}) = 0{,}1460\,\mathrm{g}$, para: $m = 0{,}250\,\mathrm{g}$, $T = 373{,}15\,\mathrm{K}$, $p = 101{,}3\,\mathrm{kPa}$, $V = 103{,}4\,\mathrm{mL}$, $M(\mathrm{CO_2}) = 44{,}01\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) = 18{,}02\,\mathrm{g/mol}$, $A_\mathrm{r}(\mathrm{C}) = 12{,}01$, $A_\mathrm{r}(\mathrm{H}) = 1{,}008$, $A_\mathrm{r}(\mathrm{O}) = 16{,}00$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$
 **Iščemo:** empirično in molekulsko formulo
 
 :::formula
@@ -197,7 +197,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Acetilsalicilno kislino ($\mathrm{C_9H_8O_4}$, $M \approx 180{,}16\,\mathrm{g/mol}$) pripravimo iz salicilne kisline ($\mathrm{C_7H_6O_3}$, $M = 138{,}12\,\mathrm{g/mol}$) in acetanhidrida ($\mathrm{C_4H_6O_3}$, $M = 102{,}09\,\mathrm{g/mol}$, $\rho = 1{,}08\,\mathrm{g/mL}$): $\mathrm{C_7H_6O_3 + C_4H_6O_3 \to C_9H_8O_4 + CH_3COOH}$. Zmešamo $5{,}00\,\mathrm{g}$ salicilne kisline in $7{,}00\,\mathrm{mL}$ acetanhidrida in dobimo $5{,}20\,\mathrm{g}$ surovega produkta, v katerem je masni delež acetilsalicilne kisline $95{,}0\,\%$. a) Kateri reaktant je omejujoči in koliko reaktanta v presežku ostane? b) Kolikšen je izkoristek? c) Koliko salicilne kisline potrebujemo za $100\,\mathrm{g}$ čiste acetilsalicilne kisline pri enakem izkoristku?
+Acetilsalicilno kislino ($\mathrm{C_9H_8O_4}$, $M = 180{,}16\,\mathrm{g/mol}$) pripravimo iz salicilne kisline ($\mathrm{C_7H_6O_3}$, $M = 138{,}12\,\mathrm{g/mol}$) in acetanhidrida ($\mathrm{C_4H_6O_3}$, $M = 102{,}09\,\mathrm{g/mol}$, $\rho = 1{,}08\,\mathrm{g/mL}$): $\mathrm{C_7H_6O_3 + C_4H_6O_3 \to C_9H_8O_4 + CH_3COOH}$. Zmešamo $5{,}00\,\mathrm{g}$ salicilne kisline in $7{,}00\,\mathrm{mL}$ acetanhidrida in dobimo $5{,}20\,\mathrm{g}$ surovega produkta, v katerem je masni delež acetilsalicilne kisline $95{,}0\,\%$. a) Kateri reaktant je omejujoči in koliko reaktanta v presežku ostane? b) Kolikšen je izkoristek? c) Koliko salicilne kisline potrebujemo za $100\,\mathrm{g}$ čiste acetilsalicilne kisline pri enakem izkoristku?
 
 **Rešitev:**
 
@@ -266,7 +266,7 @@ Omejujoči reaktant si predstavljaj kot sestavljanje koles: vsako kolo potrebuje
 
 ## Drugače: Korak za korakom s številkami
 
-Koliko gramov vode nastane, če zmešamo $3{,}00\,\mathrm{g}$ vodika in $16{,}0\,\mathrm{g}$ kisika? Reakcija: $\mathrm{2\,H_2 + O_2 \to 2\,H_2O}$; $M(\mathrm{H_2}) = 2{,}016\,\mathrm{g/mol}$, $M(\mathrm{O_2}) = 32{,}00\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) \approx 18{,}02\,\mathrm{g/mol}$.
+Koliko gramov vode nastane, če zmešamo $3{,}00\,\mathrm{g}$ vodika in $16{,}0\,\mathrm{g}$ kisika? Reakcija: $\mathrm{2\,H_2 + O_2 \to 2\,H_2O}$; $M(\mathrm{H_2}) = 2{,}016\,\mathrm{g/mol}$, $M(\mathrm{O_2}) = 32{,}00\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) = 18{,}02\,\mathrm{g/mol}$.
 
 1. **Množini:** $n(\mathrm{H_2}) = 3{,}00/2{,}016 = 1{,}488\,\mathrm{mol}$, $n(\mathrm{O_2}) = 16{,}0/32{,}00 = 0{,}500\,\mathrm{mol}$.
 2. **Razmerji $n/\nu$:** vodik $1{,}488/2 = 0{,}744$, kisik $0{,}500/1 = 0{,}500$. Manjše je pri kisiku, zato je **kisik omejujoči**.

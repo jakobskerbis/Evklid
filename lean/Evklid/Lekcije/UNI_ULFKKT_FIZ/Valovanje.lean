@@ -381,7 +381,7 @@ theorem jakost (ρ s₀ k w x j P S : ℝ) (hk : 0 < k) (hw : 0 < w) (st sx : �
       fun t _ => (((hasDerivAt_id' t).const_mul (1 / 2)).add (ods (1 / (4 * w)) (2 * w) _ t)).congr_deriv (by field_simp; ring)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt d (by apply Continuous.intervalIntegrable; fun_prop)]
     rw [show 2 * w * (2 * π / w) + -(2 * k * x) = -(2 * k * x) + 2 * π + 2 * π by field_simp; ring, sin_add_two_pi, sin_add_two_pi, mul_zero, zero_add]
-    field_simp; ring
+    field_simp; ring_nf
   rw [hj, e, intervalIntegral.integral_const_mul, I]; field_simp
 example := jakost 1.2 1 2 3 4 _ _ 5 (by norm_num) (by norm_num) _ _ (fun t => (val_odv 1 2 3).ht 4 t) (fun t => (val_odv 1 2 3).hx 4 t) rfl (by norm_num) rfl
 

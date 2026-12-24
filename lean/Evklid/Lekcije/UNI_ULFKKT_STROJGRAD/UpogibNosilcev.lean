@@ -997,14 +997,16 @@ theorem d1_5 {S : Set (ℝ × ℝ)} {e s : ℝ} (h : Lik S) (he : Skrajna S e) (
   rw [hs, div_le_iff₀ w, div_le_iff₀ (by norm_num), mul_comm (W S e)]
 example := d1_5 (prL (b := 120) (h := 240) (by norm_num) (by norm_num)) (prS (by norm_num) (by norm_num)) (by norm_num)
   ((pr_n (by norm_num) (by norm_num) (by norm_num)).2 rfl)
-/-- Najmanjša širina b₀ (kubični koren 1 406 250) in višina 2b₀.
+/-- Pri h = 2b je W ≥ 937 500 natanko za b³ ≥ 1 406 250; za vse širine b' > 0 je to natanko b' ≥ b₀, torej sta b₀ in 2b₀ najmanjši širina in višina.
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#d1-6
 besedilo: »Pri $h = 2b$ je $W = b(2b)^2/6 = 2b^3/3$, zato $b^3 \ge 1{,}406 \cdot 10^6\,\mathrm{mm^3}$ in $b \ge 112{,}04\,\mathrm{mm}$, $h \ge 224{,}07\,\mathrm{mm}$.« -/
 theorem d1_6 {b : ℝ} (hb : 0 < b) : W (Pr b (2 * b)) (2 * b / 2) = b * (2 * b) ^ 2 / 6 ∧ b * (2 * b) ^ 2 / 6 = 2 * b ^ 3 / 3 ∧
     (937500 ≤ W (Pr b (2 * b)) (2 * b / 2) ↔ 1406250 ≤ b ^ 3) ∧ |(1406250 : ℝ) - 1.406 * 10 ^ 6| < 0.0005 * 10 ^ 6 ∧
-    ∃ b₀ : ℝ, |b₀ - 112.04| < 0.005 ∧ |2 * b₀ - 224.07| < 0.005 ∧ (1406250 ≤ b ^ 3 ↔ b₀ ≤ b) := by
-  have e := (pr hb (mul_pos two_pos hb)).2.2.2.2.2
-  refine ⟨e, by ring, by rw [e]; constructor <;> intro h <;> nlinarith, by norm_num [abs_lt], (1406250 : ℝ) ^ (1 / 3 : ℝ), ?_⟩
+    ∃ b₀ : ℝ, |b₀ - 112.04| < 0.005 ∧ |2 * b₀ - 224.07| < 0.005 ∧ ∀ b' : ℝ, 0 < b' → (937500 ≤ W (Pr b' (2 * b')) (2 * b' / 2) ↔ b₀ ≤ b') := by
+  have e : ∀ {b : ℝ}, 0 < b → W (Pr b (2 * b)) (2 * b / 2) = b * (2 * b) ^ 2 / 6 := fun hb => (pr hb (mul_pos two_pos hb)).2.2.2.2.2
+  have q : ∀ {b : ℝ}, 0 < b → (937500 ≤ W (Pr b (2 * b)) (2 * b / 2) ↔ 1406250 ≤ b ^ 3) := fun hb => by
+    rw [e hb]; constructor <;> intro h <;> nlinarith
+  refine ⟨e hb, by ring, q hb, by norm_num [abs_lt], (1406250 : ℝ) ^ (1 / 3 : ℝ), ?_⟩
   have p : 0 < (1406250 : ℝ) ^ (1 / 3 : ℝ) := by positivity
   have c : ((1406250 : ℝ) ^ (1 / 3 : ℝ)) ^ 3 = 1406250 := by rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]; norm_num
   generalize (1406250 : ℝ) ^ (1 / 3 : ℝ) = r at *
@@ -1016,8 +1018,8 @@ theorem d1_6 {b : ℝ} (hb : 0 < b) : W (Pr b (2 * b)) (2 * b / 2) = b * (2 * b)
     by_contra k
     have := pow_le_pow_left₀ (by norm_num) (not_lt.1 k) 3
     norm_num at this; linarith
-  refine ⟨by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith, ?_⟩
-  rw [← c, pow_le_pow_iff_left₀ p.le hb.le (by norm_num)]
+  refine ⟨by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith, fun b' hb' => ?_⟩
+  rw [q hb', ← c, pow_le_pow_iff_left₀ p.le hb'.le (by norm_num)]
 example := d1_6 (b := 120) (by norm_num)
 /-- Odgovor; presek 120 × 240 ustreza, 112 × 224 pa še ne.
 trditev: UNI-ULFKKT-STROJGRAD/upogib-nosilcev#d1-7

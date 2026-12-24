@@ -274,9 +274,9 @@ $$f_\mathrm{KPloC} = \frac{4 \cdot \frac{4}{3}\pi r^3}{16\sqrt{2}\,r^3} = \frac{
 > KPC: $8 \cdot \frac{1}{8} + 1 = 2$ atoma; središčni atom ima 8 najbližjih sosedov v ogliščih.
 
 ? Približno koliko osnovnih celic železa ($a \approx 0{,}29\,\mathrm{nm}$) se zvrsti v eni vrsti vzdolž $1\,\mathrm{mm}$?
-- okoli $3\,500$
+- okoli $3\,400$
 ~ Pozabil si, da je $1\,\mathrm{mm} = 10^{6}\,\mathrm{nm}$, ne $10^{3}\,\mathrm{nm}$.
-+ okoli $3{,}5$ milijona
++ okoli $3{,}4$ milijona
 - okoli $1{,}2 \cdot 10^{13}$
 ~ To bi bilo število celic v kvadratu $1\,\mathrm{mm} \times 1\,\mathrm{mm}$, ne v eni vrsti.
 > $\dfrac{10^{6}\,\mathrm{nm}}{0{,}29\,\mathrm{nm}} \approx 3{,}4 \cdot 10^{6}$ celic.

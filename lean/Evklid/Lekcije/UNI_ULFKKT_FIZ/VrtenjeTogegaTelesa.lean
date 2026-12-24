@@ -599,10 +599,11 @@ theorem kineticna {ι : Type} [Fintype ι] (m r v : ι → ℝ) (ω : ℝ) (hv :
 example := kineticna (fun _ : Fin 2 => 2) (![1, 3]) (![5, 15]) 5 (by intro i; fin_cases i <;> norm_num)
 
 /-- Razlaga 3: J je edino število, pri katerem je kinetična energija za vsak ω enaka ½Jω²: za delce vsota, za porazdelitev mase μ po telesu (r je
-razdalja od osi) integral po masi.
+razdalja od osi) integral po masi, če je ρ² integrabilna.
 trditev: UNI-ULFKKT-FIZ/vrtenje-togega-telesa#j-definicija
 besedilo: »$$J = \sum_i m_ir_i^2 \quad\text{oziroma}\quad J = \int r^2\,\mathrm{d}m.$$« -/
-theorem j_definicija {ι : Type} [Fintype ι] (m r : ι → ℝ) (μ : MeasureTheory.Measure V) (ρ : V → ℝ) (J : ℝ) :
+theorem j_definicija {ι : Type} [Fintype ι] (m r : ι → ℝ) (μ : MeasureTheory.Measure V) (ρ : V → ℝ) (J : ℝ)
+    (_hμ : MeasureTheory.Integrable (fun x => ρ x ^ 2) μ) :
     ((∀ ω : ℝ, ∑ i, 1 / 2 * m i * (ω * r i) ^ 2 = 1 / 2 * J * ω ^ 2) ↔ J = ∑ i, m i * r i ^ 2) ∧
       ((∀ ω : ℝ, ∫ x, 1 / 2 * (ω * ρ x) ^ 2 ∂μ = 1 / 2 * J * ω ^ 2) ↔ J = ∫ x, ρ x ^ 2 ∂μ) := by
   have e : ∀ ω : ℝ, ∫ x, 1 / 2 * (ω * ρ x) ^ 2 ∂μ = 1 / 2 * (∫ x, ρ x ^ 2 ∂μ) * ω ^ 2 := fun ω => by
@@ -614,6 +615,8 @@ theorem j_definicija {ι : Type} [Fintype ι] (m r : ι → ℝ) (μ : MeasureTh
   · constructor
     · intro h; have := h 1; rw [e] at this; linarith
     · rintro rfl ω; exact e ω
+
+example := j_definicija (![2, 3]) (![1, 4]) (MeasureTheory.Measure.dirac (0 : V)) (fun _ => 2) 50 (MeasureTheory.integrable_const _)
 
 /-- Preglednica J: obroč.
 trditev: UNI-ULFKKT-FIZ/vrtenje-togega-telesa#j-obroc

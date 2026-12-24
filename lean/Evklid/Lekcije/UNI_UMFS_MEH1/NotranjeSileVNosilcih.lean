@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH1/notranje-sile-v-nosilcih.md
-sha256: ee0eedeab418324d62f394aed9d43f230d59ade18e35c26fa8ce291f9f4fa9fa
+sha256: bd697daaf799bd69643f6409aede2ab4eb27b92da50cd303764f30abebb4fa34
 Model: nosilec je seznam navpičnih točkovnih sil (lega, sila; navzgor pozitivno, reakcije vključene) in zvezna obremenitev q(s) navzdol. Prerez na legi x pusti levi del [0, x]: `T` je prečna
 sila tik levo ob x, `Td` tik desno, `M` upogibni moment (∑ F_i (x − x_i) − ∫ q(s)(x − s) ds); da ju določa ravnotežje levega dela, je dokazano (`moment-vsota`), prav tako isti rezultat z desne
 strani (`dve-strani`). Ravnotežje celote (`Ravn`: vsota sil in momentov je nič) je naravni zakon; reakcije, poteki, skoki, prelomi in vrhovi so izpeljani iz njega. Osna sila `N` je ravnotežje

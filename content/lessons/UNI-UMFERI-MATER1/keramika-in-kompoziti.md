@@ -217,7 +217,7 @@ $\frac{0{,}4}{72} + \frac{0{,}6}{3} \approx 0{,}0056 + 0{,}2 = 0{,}2056\,\mathrm
 
 - **»Trda keramika je trdna in žilava.«** Trdota (odpornost proti razenju) in žilavost (odpornost proti širjenju razpoke) sta različni lastnosti. Keramika je zelo trda in malo žilava.
 - **Natezna in tlačna trdnost sta enaki.** Pri keramiki je tlačna trdnost okoli desetkrat večja, ker se razpoke v tlaku zapirajo. Keramične dele zato načrtujemo za tlak.
-- **Pravilo mešanic velja v vseh smereh.** Linearno pravilo velja le vzdolž dolgih vlaken. Prečno velja obratno (harmonično) pravilo in modul je blizu modulu matrice.
+- **Pravilo mešanic velja v vseh smereh.** Linearno pravilo velja le vzdolž dolgih vlaken. Prečno velja obratno (harmonično) pravilo in modul je precej bližje modulu matrice kot modulu vlaken.
 - **Masni delež namesto prostorninskega.** V pravilu mešanic so prostorninski deleži. Masni delež pretvoriš z gostotama faz.
 - **Kratka vlakna so enako dobra kot dolga.** Vlakno, krajše od kritične dolžine, se ne obremeni do svoje trdnosti; kompozit s prekratkimi vlakni je le malo boljši od matrice.
 

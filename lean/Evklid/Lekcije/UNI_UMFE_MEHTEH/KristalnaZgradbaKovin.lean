@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-MEHTEH/kristalna-zgradba-kovin.md
-sha256: 56cad39667b643cdb9df1a404ea9ccdebaa5b51c680fd879d2c8d9867f8cf9bc
+sha256: 9e8a29b7f79e2876e5599e2c9280d7e278b81e981b7255788dcfc89dba93d5e2
 Model: atomi so točke mreže s celimi koordinatami v enotah a/2 (`PK`, `KPC`, `KPloC`), osnovna celica je kocka [0,2]³. Atom prispeva celici delež 1/(število celic, ki ga vsebujejo).
 Trde krogle s polmerom r se dotikajo (`Dotik`), ko je najmanjša razdalja med središči dveh atomov 2r; iz tega so izpeljane zveze med a in r, sosedje in faktor zapolnitve (prostornina krogle
 je Lebesguova mera). Dolžine so v nm, kjer lekcija preračuna v cm, je 1 nm = 10⁻⁷ cm; mase so v g, molske mase v g/mol. »≈« so meje na pol enote zadnjega zapisanega mesta, za natančno vrednost

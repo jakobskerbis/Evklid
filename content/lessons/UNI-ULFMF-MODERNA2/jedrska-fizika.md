@@ -160,7 +160,7 @@ $W_v = \left[Z\,m(^1\mathrm{H}) + N\,m_n - m(^A\mathrm{X})\right]c^2$; $Q = \lef
 
 Laboratorij za molekularno biologijo kupi raztopino ${}^{32}\mathrm{P}$ z aktivnostjo $37\,\mathrm{MBq}$ ($1\,\mathrm{mCi}$) na referenčni dan. Razpolovni čas je $14{,}27\,\mathrm{d}$, atomska masa ${}^{32}\mathrm{P}$ je $31{,}973907\,\mathrm{u}$, ${}^{32}\mathrm{S}$ pa $31{,}972071\,\mathrm{u}$. Izračunaj: (a) razpadno konstanto v $\mathrm{s^{-1}}$, število jeder in maso fosforja ${}^{32}\mathrm{P}$; (b) aktivnost po $30\,\mathrm{d}$; (c) koliko dni mora odpadek stati, da aktivnost pade pod $10\,\mathrm{kBq}$; (d) največjo energijo, ki jo pri razpadu $\beta^-$ lahko odnese elektron.
 
-**Podatki:** $R_0 = 37\,\mathrm{MBq} = 3{,}7 \cdot 10^7\,\mathrm{Bq}$; $t_{1/2} = 14{,}27\,\mathrm{d}$; $m(^{32}\mathrm{P}) = 31{,}973907\,\mathrm{u}$; $m(^{32}\mathrm{S}) = 31{,}972071\,\mathrm{u}$; $1\,\mathrm{u} = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$; $t = 30\,\mathrm{d}$, meja $R_m = 10\,\mathrm{kBq}$
+**Podatki:** $R_0 = 37\,\mathrm{MBq} = 3{,}7 \cdot 10^7\,\mathrm{Bq}$; $t_{1/2} = 14{,}27\,\mathrm{d}$; $m(^{32}\mathrm{P}) = 31{,}973907\,\mathrm{u}$; $m(^{32}\mathrm{S}) = 31{,}972071\,\mathrm{u}$; $1\,\mathrm{u} \approx 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$; $t = 30\,\mathrm{d}$, meja $R_m = 10\,\mathrm{kBq}$
 **Iščemo:** $\lambda$, $N_0$, $m$; $R(30\,\mathrm{d})$; $t_m$; $Q$
 
 :::formula

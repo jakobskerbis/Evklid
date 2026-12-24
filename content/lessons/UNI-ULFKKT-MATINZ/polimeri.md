@@ -199,7 +199,7 @@ $E = 3G = \dfrac{3\rho RT}{M_c}$, torej $M_c = \dfrac{3\rho RT}{E}$
 :::premisli
 Kolikšna sta $M_c$ in število enot med vozliščema?
 ---
-$M_c = 6{,}88 \cdot 10^6/1{,}5 \cdot 10^6\,\mathrm{kg/mol} \approx 4{,}6\,\mathrm{kg/mol} = 4600\,\mathrm{g/mol}$, kar je okoli $4600/68{,}1 \approx 68$ enot izoprena. Gostejše zamreženje (manjši $M_c$) bi dalo trše tesnilo, a manj raztegljivo.
+$M_c = 6{,}88 \cdot 10^6/1{,}5 \cdot 10^6\,\mathrm{kg/mol} \approx 4{,}59\,\mathrm{kg/mol} = 4590\,\mathrm{g/mol}$, kar je okoli $4590/68{,}1 \approx 67$ enot izoprena. Gostejše zamreženje (manjši $M_c$) bi dalo trše tesnilo, a manj raztegljivo.
 :::
 
 ## Pogoste napake

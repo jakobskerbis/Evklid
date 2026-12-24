@@ -85,7 +85,7 @@ $A_y = B_y = \dfrac{F}{2}$, $\quad M_{\max} = A_y \cdot \dfrac{L}{2} = \dfrac{F 
 
 1. Breme je na sredini, zato je zaradi simetrije $A_y = B_y = \dfrac{800\,\text{N}}{2} = 400\,\text{N}$.
 2. Levo od sredine je na levem delu le $A_y$, torej $T = 400\,\text{N}$; desno se doda sila navzdol: $T = 400 - 800 = -400\,\text{N}$.
-3. $T$ zamenja predznak pod silo, zato je tam največji moment.
+3. $T$ pod silo preide iz pozitivne v negativno vrednost, zato je tam največji moment.
 4. $M_{\max} = 400\,\text{N} \cdot 1\,\text{m} = 400\,\text{N·m}$.
 5. Odgovor: prečna sila je $\pm 400\,\text{N}$, največji upogibni moment $400\,\text{N·m}$ deluje na sredini droga.
 

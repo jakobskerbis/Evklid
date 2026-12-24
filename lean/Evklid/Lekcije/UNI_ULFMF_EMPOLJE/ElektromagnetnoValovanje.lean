@@ -1052,18 +1052,19 @@ theorem lomni_dokaz (n₁ n₂ c α α' β : ℝ) (h : Meja n₁ n₂ c α α' �
   refine ⟨_, h1, q.symm, by rw [q, s], ?_, k⟩
   have : n₁ * w'' / c ≠ 0 := by positivity
   exact kot_eq b0.1 b0.2 a0.1 a0.2 (mul_left_cancel₀ this q)
-/-- pomozno -/ theorem m_vz : Meja 1 1 1 30 30 30 := ⟨one_pos, one_pos, one_pos, by norm_num, by norm_num, by norm_num, 1, 1, 2, 1, 1, 1, 0, 0, 0, one_ne_zero, one_ne_zero, two_ne_zero, one_pos, one_pos, one_pos, fun x t => by ring⟩
-example := lomni_dokaz 1 1 1 30 30 30 m_vz
+/-- pomozno -/ theorem m_vz : Meja 1 2 1 90 90 30 := ⟨one_pos, two_pos, one_pos, by norm_num, by norm_num, by norm_num, 1, 1, 2, 1, 1, 1, 0, 0, 0, one_ne_zero, one_ne_zero, two_ne_zero, one_pos, one_pos, one_pos, fun x t => by
+  rw [s90, sin_kompl, show (90 : ℝ) - 30 = 60 by norm_num, c60]; ring_nf⟩
+example := lomni_dokaz 1 2 1 90 90 30 m_vz
 /-- Odbojni in lomni zakon.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#lomni-zakon
 besedilo: »$$n_1\sin\alpha = n_2\sin\beta.$$« -/
 theorem lomni (n₁ n₂ c α α' β : ℝ) (h : Meja n₁ n₂ c α α' β) : α' = α ∧ n₁ * sin (st α) = n₂ * sin (st β) := by obtain ⟨w, -, -, -, a, b⟩ := lomni_dokaz _ _ _ _ _ _ h; exact ⟨a, b⟩
-example := lomni 1 1 1 30 30 30 m_vz
+example := lomni 1 2 1 90 90 30 m_vz
 /-- Izrek, prvi del.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#odbojni-zakon
 besedilo: »**Izrek (odbojni in lomni zakon).** Velja $\alpha' = \alpha$ in« -/
 theorem odbojni (n₁ n₂ c α α' β : ℝ) (h : Meja n₁ n₂ c α α' β) : α' = α := (lomni n₁ n₂ c α α' β h).1
-example := odbojni 1 1 1 30 30 30 m_vz
+example := odbojni 1 2 1 90 90 30 m_vz
 
 /-! ## Odbojnost -/
 
@@ -1316,7 +1317,7 @@ trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#povzetek-odboj
 besedilo: »Odboj $\alpha' = \alpha$, lom $n_1\sin\alpha = n_2\sin\beta$; pri pravokotnem vpadu $R = ((n_1 - n_2)/(n_1 + n_2))^2$.« -/
 theorem povzetek_odboj (n₁ n₂ c α α' β E₀ Er Et : ℝ) (h : Meja n₁ n₂ c α α' β) (hE : E₀ ≠ 0) (a : E₀ + Er = Et) (b : n₁ * (E₀ - Er) = n₂ * Et) : α' = α ∧ n₁ * sin (st α) = n₂ * sin (st β) ∧ (Er / E₀) ^ 2 = ((n₁ - n₂) / (n₁ + n₂)) ^ 2 := by
   have l := lomni n₁ n₂ c α α' β h; exact ⟨l.1, l.2, by rw [(odbojnost_izp 1 1 n₁ n₂ E₀ Er Et one_pos one_pos h.n1 h.n2 hE a b).1]⟩
-example := povzetek_odboj 1 1 1 30 30 30 1 0 1 m_vz one_ne_zero (by norm_num) (by norm_num)
+example := povzetek_odboj 1 2 1 90 90 30 3 (-1) 2 m_vz three_ne_zero (by norm_num) (by norm_num)
 /-- Povzetek: nad mejnim kotom, sin α_m = n₂/n₁, lomljenega žarka ni (da se odbije vsa svetloba, dokaže `totalni`); odbita amplituda vala, polariziranega v vpadni ravnini, je nič natanko pri tan α = n₂/n₁.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#povzetek-kota
 besedilo: »Totalni odboj nad $\sin\alpha_m = n_2/n_1$; Brewstrov kot $\tan\alpha_B = n_2/n_1$.« -/
@@ -1353,11 +1354,26 @@ theorem kviz_koti : |ks (1 / 2.42) - 24.4| < 0.05 ∧ |ks (1 / 1.5) - 41.8| < 0.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#vlakno-mejni-kot
 besedilo: »(a) $\sin\alpha_m = 1{,}46/1{,}48 \approx 0{,}9865$, torej $\alpha_m \approx 80{,}6^\circ$. Žarek mora na plašč vpadati zelo položno.« -/
 theorem vlakno_mejni : Lom 1.48 1.46 (ks (1.46 / 1.48)) 90 ∧ |(1.46 / 1.48 : ℝ) - 0.9865| < 0.00005 ∧ |ks (1.46 / 1.48) - 80.6| < 0.05 := ⟨(mejni 1.48 1.46 (by norm_num) (by norm_num)).2.1, by norm_num [abs_lt], bl _ _ kf (by norm_num) (by norm_num)⟩
-/-- Primer 3, korak 2: na meji jedro–plašč je vpadni kot 90° − θ₁; lomljenega žarka v plašč ni (razen mejnega) natanko pri θ₁ ≤ 90° − α_m.
+/-- Primer 3, korak 2: na meji jedro–plašč je vpadni kot 90° − θ₁; lomljenega žarka v plašč (z lomnim kotom pod 90°) ni natanko pri θ₁ ≤ 90° − α_m.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#vlakno-ujet
 besedilo: »(b) V jedru oklepa žarek z osjo kot $\theta_1$, s pravokotnico na plašč pa $90^\circ - \theta_1$. Ujet je, če je $90^\circ - \theta_1 \geq \alpha_m$, torej $\theta_1 \leq 9{,}43^\circ$.« -/
-theorem vlakno_ujet (θ₁ : ℝ) : (ks (1.46 / 1.48) ≤ 90 - θ₁ ↔ θ₁ ≤ 90 - ks (1.46 / 1.48)) ∧ |(90 - ks (1.46 / 1.48)) - 9.43| < 0.005 := by
-  have h := kf; exact ⟨by constructor <;> intro h <;> linarith, by rw [abs_lt]; constructor <;> linarith [h.1, h.2]⟩
+theorem vlakno_ujet (θ₁ : ℝ) (g0 : 0 ≤ θ₁) (g9 : θ₁ ≤ 90) : ((¬∃ y, 0 ≤ y ∧ y < 90 ∧ Lom 1.48 1.46 (90 - θ₁) y) ↔ θ₁ ≤ 90 - ks (1.46 / 1.48)) ∧ |(90 - ks (1.46 / 1.48)) - 9.43| < 0.005 := by
+  have h := kf
+  refine ⟨?_, by rw [abs_lt]; constructor <;> linarith [h.1, h.2]⟩
+  obtain ⟨a, b, c⟩ := ks_p (u := 1.46 / 1.48) (by norm_num) (by norm_num)
+  rw [← not_lt, not_iff_not]
+  constructor
+  · rintro ⟨y, y0, y9, l⟩
+    have s := sin_raste y0 y9 le_rfl; rw [s90] at s; unfold Lom at l
+    have : sin (st (90 - θ₁)) < sin (st (ks (1.46 / 1.48))) := by rw [c]; linarith
+    have := (sin_raste_iff (by linarith) (by linarith) a b).1 this; linarith
+  · intro k
+    have s := sin_raste (x := 90 - θ₁) (y := ks (1.46 / 1.48)) (by linarith) (by linarith) b; rw [c] at s
+    have s0' := sin_nn (x := 90 - θ₁) (by linarith) (by linarith)
+    have u1 : 1.48 / 1.46 * sin (st (90 - θ₁)) < 1 := by linarith
+    obtain ⟨p, -, e⟩ := ks_p (u := 1.48 / 1.46 * sin (st (90 - θ₁))) (by positivity) u1.le
+    exact ⟨_, p, ks_o (by positivity) u1, by unfold Lom; rw [e]; ring⟩
+example := (vlakno_ujet 9 (by norm_num) (by norm_num)).1.2 (by linarith [kf.2])
 /-- Primer 3, korak 3, splošno: numerična apertura.
 trditev: UNI-ULFMF-EMPOLJE/elektromagnetno-valovanje#numericna-apertura
 besedilo: »Lomni zakon na čelni ploskvi: $\sin\theta_{max} = n_1\sin\theta_{1,max} = n_1\cos\alpha_m = \sqrt{n_1^2 - n_2^2}$.« -/
@@ -1390,7 +1406,7 @@ besedilo: »$\theta_{max} \approx \arcsin 0{,}2425 \approx 14{,}0^\circ$.« -/
 theorem vlakno_kot (θ θ₁ : ℝ) (h0 : 0 ≤ θ) (h9 : θ ≤ 90) (g0 : 0 ≤ θ₁) (g9 : θ₁ ≤ 90) (l : Lom 1 1.48 θ θ₁) : (ks (1.46 / 1.48) ≤ 90 - θ₁ ↔ θ ≤ ks (√(1.48 ^ 2 - 1.46 ^ 2))) ∧ |ks (√(1.48 ^ 2 - 1.46 ^ 2)) - 14.0| < 0.05 := by
   have k := kf; have k' := kn; have m := ap_l; unfold Lom at l m
   refine ⟨?_, bl _ _ kn (by norm_num) (by norm_num)⟩
-  rw [(vlakno_ujet θ₁).1, ← not_lt, ← not_lt, ← sin_raste_iff (by linarith) (by linarith) g0 g9, ← sin_raste_iff (by linarith) (by linarith) h0 h9]
+  rw [show ks (1.46 / 1.48) ≤ 90 - θ₁ ↔ θ₁ ≤ 90 - ks (1.46 / 1.48) by constructor <;> intro h <;> linarith, ← not_lt, ← not_lt, ← sin_raste_iff (by linarith) (by linarith) g0 g9, ← sin_raste_iff (by linarith) (by linarith) h0 h9]
   constructor <;> intro h h' <;> exact h (by linarith)
 example := vlakno_kot 0 0 le_rfl (by norm_num) le_rfl (by norm_num) (by unfold Lom; rw [s0]; ring)
 /-- Primer 3, korak 6.

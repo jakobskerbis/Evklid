@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFMF-MODERNA2/jedrska-fizika.md
-sha256: fca2520cacfd1bb63337a64c6f48a5110b3d388eed8c06cf7164f25963641e19
+sha256: 5845c3286421aaed99c4e3ff5341a57a15934cbcf04942c004d1bc06ba25e40f
 Model: količine so realna števila; mase v u, energije v MeV, Eu = 931,494 MeV na u, časi in aktivnosti v enotah naloge (h, d, leta, s, Bq, MBq, GBq), pretvorbe so faktorji.
 Vezavna energija je energija, ki jo je treba dodati mirovni energiji jedra, da je enaka mirovni energiji ločenih protonov in nevtronov; atomska masa je masa jedra in Z elektronov
 (vezavna energija elektronov je zanemarjena kot v lekciji). Vrednost Q je iz ohranitve energije. Jedro v enačbi razpada je par (A, Z); `Ohrani`: vsoti A in Z sta na obeh straneh enaki.

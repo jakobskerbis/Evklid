@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-KEMIJA/stehiometrija.md
-sha256: 3ae3b6ad1c8a3f93d3b62a52149b2768eb853ae5a9dba46ffd8e5a3913001465
+sha256: f602670bf2ee257a1f9da4f672d0d4f16c95060da0af3121e1b41e58746e6366
 Model: množine so v mol, mase v g, molske mase v g/mol, prostornine plina v m³ (naloga: L), tlak v Pa, temperatura v K; `R` = 8,314 in `NA` = 6,022 140 76·10²³ iz lekcije.
 Snov je preslikava elementov v število atomov, molska masa `M` je vsota zapisanih relativnih atomskih mas (`Ar`); kjer lekcija računa z zaokroženo molsko maso
 (npr. 18,02 za vodo), je ta vstavljena kot podatek. Reakcija je izražena z ohranitvijo atomov (`Ohranitev`: porabljene množine levo, nastale desno); razmerja množin so iz nje izpeljana.
@@ -675,16 +675,16 @@ theorem napaka_manjsa_masa : nAl * M aluminij = 20 ∧ nOx * M Fe2O3 = 50 ∧ nA
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#napaka-atomi
 besedilo: »**Atomi in molekule.** $1\,\mathrm{mol}$ $\mathrm{O_2}$ vsebuje $2\,\mathrm{mol}$ atomov kisika« -/
 theorem napaka_atomi : molAtomov [(1, O2)] .O = 2 := by simp [molAtomov, O2]
-/-- Pogoste napake: enake množine produktov (a mol CO₂, b mol H₂O, 2a + b > 0) dopuščajo vzorec brez kisika in vzorec s kisikom, zato ga produkti ne določajo;
+/-- Pogoste napake: enake množine produktov (a mol CO₂, b mol H₂O, 2a + b > 0) dopuščajo vzorec brez kisika in vzorec s kisikom (obakrat z O₂ iz zraka), zato ga produkti ne določajo;
 ko poznamo maso vzorca mv, je množina kisika ena sama.
 trditev: UNI-ULFKKT-KEMIJA/stehiometrija#napaka-kisik
 besedilo: »**Kisik pri sežigni analizi.** Kisika iz mase $\mathrm{CO_2}$ in $\mathrm{H_2O}$ ne moremo izračunati, ker je del kisika prišel iz zraka; dobimo ga kot razliko do mase vzorca.« -/
 theorem napaka_kisik (a b : ℝ) (h : 0 < 2 * a + b) :
-    (∃ z z' u', u' ≠ 0 ∧ 0 < z' ∧ Ohranitev [(a, atC), (2 * b, atH), (0, atO), (z, O2)] [(a, CO2), (b, H2O)] ∧
+    (∃ z z' u', 0 < z ∧ 0 < u' ∧ 0 < z' ∧ Ohranitev [(a, atC), (2 * b, atH), (0, atO), (z, O2)] [(a, CO2), (b, H2O)] ∧
       Ohranitev [(a, atC), (2 * b, atH), (u', atO), (z', O2)] [(a, CO2), (b, H2O)]) ∧
     ∀ x y u z mv, Ohranitev [(x, atC), (y, atH), (u, atO), (z, O2)] [(a, CO2), (b, H2O)] → x * 12.01 + y * 1.008 + u * 16 = mv →
       u = (mv - a * 12.01 - 2 * b * 1.008) / 16 := by
-  refine ⟨⟨(2 * a + b) / 2, (2 * a + b) / 4, (2 * a + b) / 2, by linarith, by linarith, (o_sezig _ _ _ _ _ _).2 ⟨rfl, rfl, by ring⟩,
+  refine ⟨⟨(2 * a + b) / 2, (2 * a + b) / 4, (2 * a + b) / 2, by linarith, by linarith, by linarith, (o_sezig _ _ _ _ _ _).2 ⟨rfl, rfl, by ring⟩,
     (o_sezig _ _ _ _ _ _).2 ⟨rfl, rfl, by ring⟩⟩, fun x y u z mv h1 h2 => ?_⟩
   obtain ⟨e1, e2, -⟩ := (o_sezig _ _ _ _ _ _).1 h1
   rw [e1, e2] at h2

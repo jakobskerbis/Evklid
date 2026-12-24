@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFERI-MATER1/keramika-in-kompoziti.md
-sha256: 6744949ff4023cb983aa6e0945e6592060afb6284835a5ed765eb619637a0c23
+sha256: ddbd407152c38c6134b259af842a82af6de4602cf676003cfe6cd23d30c09344
 Model: lomna žilavost K = Yσ√(πa) (naravni zakon, predpostavka) in koncentracija napetosti 2σ√(a/ρ). Enosmerni kompozit: linearno elastični fazi (Hookov zakon), vzdolž enaka deformacija in
 seštevanje sil po prerezih, prečno enaka napetost in seštevanje raztezkov plasti; mase in prostornine faz se seštejejo (brez por). Kratko vlakno: strižna napetost meje je po vsej dolžini vlakna
 enaka trdnosti meje, sila na meji je v ravnovesju s silo v prerezu na sredini vlakna. Koordinacijsko število je razbrano iz razpredelnice razmerij polmerov, meje so izračunane iz dotika
@@ -8,7 +8,11 @@ krogel. Lekcija pri zaokroženih vrednostih piše »=«; tu so to meje na pol en
 Ni v Leanu: razdelitev in lastnosti keramike in kompozitov, zgradba silikatov, vrednosti žilavosti in poroznosti, razlaga krhkosti z dislokacijami, tlačna trdnost, sintranje, ujemanje napovedi z
 izmerjenimi strukturami, primerjava z mejo tečenja jekla, izkoristek pri 15 kritičnih dolžinah, transformacijsko ojačanje, natančnejše ocene modula, uporaba, besedila nalog.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Real
 
