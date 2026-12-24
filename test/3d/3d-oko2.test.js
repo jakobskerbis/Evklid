@@ -12,6 +12,7 @@ import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { ENO_TELO, nepokritiRobovi } from "../../scripts/atlas/preveri-sive.mjs";
 
+const platno = await import("@napi-rs/canvas").catch(() => null); // neobvezna odvisnost (bere WebP)
 const ORGANI = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli", "organi-3d");
 const j = JSON.parse(fs.readFileSync(path.join(ORGANI, "oko.json"), "utf8"));
 const DELI = ["belocnica", "rozenica", "sarenica", "leca", "steklovina", "mreznica", "zilnica", "vidni-zivec", "misice"];
@@ -58,9 +59,9 @@ test("pogledi: pokrov (-p) skrit v prerezu, rezni ploskvi in leča skriti v celo
   const pokrov = Object.keys(j.tkiva).filter((t) => t.endsWith("-p"));
   assert.ok(pokrov.length >= 10);
   for (const t of pokrov) assert.ok(j.pogledi.prerez.skrijTkiva.includes(t), t);
-  // v celoti: skriti samo rezni ploskvi ter leča z vlakni (za črno zenico); vsa druga tkiva pokrova so vidna
-  assert.deepEqual([...j.pogledi.celota.skrijTkiva].sort(), ["leča", "leča-p", "rez", "rez-steklovina", "vlakna", "vlakna-p"].sort());
-  for (const t of ["rez", "rez-steklovina"]) assert.ok(!j.pogledi.prerez.skrijTkiva.includes(t), t);
+  // v celoti: skrite samo rezne ploskve ter leča z vlakni (za črno zenico); vsa druga tkiva pokrova so vidna
+  assert.deepEqual([...j.pogledi.celota.skrijTkiva].sort(), ["leča", "leča-p", "rez", "rez-prozorno", "rez-steklovina", "vlakna", "vlakna-p"].sort());
+  for (const t of ["rez", "rez-prozorno", "rez-steklovina"]) assert.ok(!j.pogledi.prerez.skrijTkiva.includes(t), t);
   for (const [pogled, s] of Object.entries(ENO_TELO["oko.glb"])) {
     assert.deepEqual(Object.keys(j.tkiva).filter((t) => !s.viden(t)).sort(), [...j.pogledi[pogled].skrijTkiva].sort(), pogled);
   }
@@ -158,6 +159,94 @@ test("točke za oznake: vsaka leži v okviru modela (metri) in v bližini svojeg
     assert.ok(Object.keys(d.tocke || {}).length, `${d.id}: brez točk`);
     const o = okvir(deli.filter((x) => x.del === d.id));
     for (const [pogled, t] of Object.entries(d.tocke)) for (let c = 0; c < 3; c++) assert.ok(t[c] * 1000 > o[c][0] - 0.5 && t[c] * 1000 < o[c][1] + 0.5, `${d.id}, ${pogled}: ${t} m, okvir ${o.map((x) => x.map((y) => y.toFixed(1)))} mm`);
+  }
+});
+
+test("točke za oznake: najbližje vidno oglišče vsake točke pripada istemu delu (oba pogleda); prerez mišic v trebuhu, roženica stran od limbusa", async () => {
+  const deli = await beri("oko.glb");
+  for (const d of j.deli) for (const [pogled, t] of Object.entries(d.tocke)) {
+    const skrita = new Set(j.pogledi[pogled].skrijTkiva), q = t.map((x) => x * 1000);
+    let naj = Infinity, cigav = "", moje = Infinity;
+    for (const x of deli) {
+      if (skrita.has(x.tkivo)) continue;
+      for (let i = 0; i < x.p.length; i += 3) { const r = Math.hypot(x.p[i] - q[0], x.p[i + 1] - q[1], x.p[i + 2] - q[2]); if (r < naj) { naj = r; cigav = x.del; } if (x.del === d.id && r < moje) moje = r; }
+    }
+    // tanka plast (žilnica) ima oglišča samo na meji, ki si jo deli s sosednjo: enaka razdalja je prav
+    assert.ok(moje <= naj + 1e-6, `${d.id}, ${pogled}: najbližje oglišče je ${cigav} (${naj.toFixed(3)} mm), svoje ${moje.toFixed(3)} mm`);
+  }
+  const t = Object.fromEntries(j.deli.map((d) => [d.id, d.tocke.prerez.map((x) => x * 1000)]));
+  assert.ok(Math.hypot(...t.misice) > 13, `oznaka mišice ${Math.hypot(...t.misice).toFixed(1)} mm od središča: v steni zrkla`);
+  assert.ok(kot(t.rozenica) < 22, `oznaka roženice ${kot(t.rozenica).toFixed(1)}° od osi: ob limbusu`);
+});
+
+// Krog 4 (j, 24. 12.): prozorni deli na rezu niso siva ali mlečna plošča, beločnica je brez mišic in živca gladka in cela.
+test("prozorni deli na rezu: steklovina, leča in roženica prosojne in brez mlečnega sija; ciliarnik in mrežnica brez sivega roba", () => {
+  const T = j.tkiva, s = T["rez-steklovina"], p = T["rez-prozorno"];
+  assert.ok(s.prosojnost > 0 && s.prosojnost <= 0.08 && !s.zrcalo && !s.sijaj && !s.fresnel && !s.lak, "steklovina na rezu: bister gel");
+  assert.ok(p.prosojnost >= 0.4 && p.prosojnost <= 0.8 && p.globina && !p.sijaj, "leča in roženica na rezu: prosojni");
+  const voz = j.deli.flatMap((d) => d.vozlisca);
+  for (const v of ["leca (rez-prozorno)", "rozenica (rez-prozorno)"]) assert.ok(voz.includes(v), v);
+  for (const v of ["leca (rez)", "rozenica (rez)"]) assert.ok(!voz.includes(v), v);
+  for (const t of ["ciliarnik", "mrežnica", "šarenica"]) assert.ok(!T[t].sijaj && !T[t].rob, `${t}: sij in rob dasta siv nadih`);
+});
+
+test("barve: pars plana temno rjava in temnejša od mrežnice, mrežnica topla oranžnordeča; računalnik in telefon enako", { skip: !platno && "ni @napi-rs/canvas" }, async () => {
+  const { createCanvas, loadImage } = platno;
+  const povp = {};
+  for (const f of ["oko.glb", "oko-telefon.glb"]) {
+    const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(path.join(ORGANI, f));
+    const mat = doc.getRoot().listMaterials()[0], slika = await loadImage(Buffer.from(mat.getBaseColorTexture().getImage()));
+    const info = { width: slika.width, height: slika.height, channels: 4 }, ctx = createCanvas(info.width, info.height).getContext("2d");
+    ctx.drawImage(slika, 0, 0);
+    const { data } = ctx.getImageData(0, 0, info.width, info.height);
+    const barva = (tkivo, izb) => {
+      const v = [0, 0, 0]; let n = 0; const e = [0, 0, 0], u = [0, 0];
+      for (const node of doc.getRoot().listNodes()) {
+        if (node.getExtras().tkivo !== tkivo) continue;
+        const M = node.getWorldMatrix();
+        for (const pr of node.getMesh().listPrimitives()) {
+          const P = pr.getAttribute("POSITION"), U = pr.getAttribute("TEXCOORD_0");
+          for (let i = 0; i < P.getCount(); i++) {
+            P.getElement(i, e); U.getElement(i, u);
+            if (!izb([0, 1, 2].map((c) => (M[c] * e[0] + M[4 + c] * e[1] + M[8 + c] * e[2] + M[12 + c]) * 1000))) continue;
+            const o = (Math.min(info.height - 1, Math.floor(u[1] * info.height)) * info.width + Math.min(info.width - 1, Math.floor(u[0] * info.width))) * info.channels;
+            for (let c = 0; c < 3; c++) v[c] += data[o + c];
+            n++;
+          }
+        }
+      }
+      assert.ok(n > 50, `${f}, ${tkivo}: ${n} oglišč`);
+      return v.map((x) => x / n);
+    };
+    const pp = barva("ciliarnik", (p) => kot(p) > 48 && kot(p) < 58), mr = barva("mrežnica", (p) => kot(p) > 80 && kot(p) < 130);
+    assert.ok(pp[0] > 1.3 * pp[2] && pp[0] > pp[1] && Math.max(...pp) < 120, `${f}: pars plana ${pp.map(Math.round)}`);
+    assert.ok(mr[0] > 170 && mr[0] > 1.9 * mr[1] && mr[1] > mr[2], `${f}: mrežnica ${mr.map(Math.round)}`);
+    assert.ok(mr[0] > 1.7 * pp[0], `${f}: pars plana ni temnejša od mrežnice`);
+    povp[f] = [...pp, ...mr];
+  }
+  povp["oko.glb"].forEach((x, i) => assert.ok(Math.abs(x - povp["oko-telefon.glb"][i]) < 12, `kanal ${i}: računalnik in telefon se razlikujeta`));
+});
+
+test("»Ovojnice zrkla«: beločnica brez mišic in živca je gladka (brez odtisov) in cela tudi ob izstopu živca", async () => {
+  for (const f of ["oko.glb", "oko-telefon.glb"]) {
+    const vsi = await beri(f);
+    const osn = (d) => d.tkivo.replace(/-p$/, "");
+    const lupina = vsi.filter((d) => d.del === "belocnica" && (osn(d) === "beločnica" || osn(d) === "podloga"));
+    // odmik od gladke ploskve zrkla (polosi 11,95 × 11,7 × 11,2 mm; spredaj v z 1,0545-krat daljša), 5 mm za limbusom in dalje
+    const O = tocke(lupina, () => true).filter((p) => kot(p) > 45).map((p) => {
+      const L = [11.95, 11.7, p[2] > 0 ? 11.2 * 1.0545 : 11.2], k = Math.hypot(p[0] / L[0], p[1] / L[1], p[2] / L[2]);
+      return Math.hypot(...p) * (1 - 1 / k);
+    });
+    O.sort((a, b) => a - b);
+    const vecina = O[Math.floor(O.length * 0.99)], naj = O.at(-1); // najvišje so posamezne točke na rezu ob koncu kit
+    assert.ok(O.length > 1000 && vecina < 0.035 && naj < 0.09, `${f}: beločnica se dvigne ${vecina.toFixed(3)} mm (99 %) oziroma ${naj.toFixed(3)} mm nad zrklo (odtis mišice)`);
+    // odprti robovi lupine z zaporo izstopa živca: zadaj nobenega (ostane le rob ob roženici)
+    const zapora = vsi.filter((d) => osn(d) === "stik");
+    const m = zvari([...lupina, ...zapora]), r = new Map();
+    for (const t of m.F) for (let i = 0; i < 3; i++) { const k = `${t[i]},${t[(i + 1) % 3]}`; r.set(k, (r.get(k) || 0) + 1); }
+    const odprti = [...r].filter(([k, n]) => (r.get(k.split(",").reverse().join()) || 0) !== n && m.P[+k.split(",")[0]][2] < 5);
+    assert.equal(odprti.length, 0, `${f}: odprti robovi beločnice ob izstopu živca`);
+    assert.ok(zapora.some((d) => tocke([d], () => true).some((p) => p[2] < -9)), `${f}: zapora za izstopom živca`);
   }
 });
 
@@ -271,7 +360,7 @@ test("vrh očnice: prerezan živec (krem jedro z ovojnico) in kitni obroč z izv
   assert.ok(r > 1.7 && r < 2.6, `polmer živca z ovojnicami ${r.toFixed(2)} mm`);
   assert.ok(deli.some((d) => d.del === "misice" && d.tkivo === "konec"), "odrezan kitni obroč in izvori");
   const tk = Object.keys(j.tkiva);
-  for (const t of ["beločnica", "roženica", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna", "rez", "rez-steklovina"]) assert.ok(tk.includes(t), t);
+  for (const t of ["beločnica", "roženica", "šarenica", "ciliarnik", "mrežnica", "papila", "živec", "mišica", "konec", "leča", "steklovina", "vlakna", "rez", "rez-prozorno", "rez-steklovina"]) assert.ok(tk.includes(t), t);
 });
 
 test("velikost: računalnik ≤ 6 MB, telefon ≤ 1,9 MB, trikotniki v oko.json", async () => {

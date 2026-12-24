@@ -186,7 +186,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         r = np.hypot(P[m, 0], P[m, 1]); ph = np.arctan2(P[m, 1], P[m, 0]); spr = Nn[m, 2] > 0.25
         rf = foto["rp"] + (foto["ri"] - foto["rp"]) * np.clip((r - R_PUP) / (R_LIM - 0.2 - R_PUP), 0, 1.05); uvx = foto["c"][0] + rf * np.cos(ph); uvy = foto["c"][1] - rf * np.sin(ph)
         I = foto["img"]; H_, W_ = I.shape[:2]; c = I[np.clip((uvy * H_).astype(int), 0, H_ - 1), np.clip((uvx * W_).astype(int), 0, W_ - 1)] / 255.0
-        c = mix(c, (0.16, 0.10, 0.07), 0.8 * gl(R_PUP + 0.12, R_PUP, r)); b = np.where(spr[:, None], c, [0.11, 0.07, 0.055]); b = mix(b, (0.30, 0.18, 0.12), gl(5.2, 5.8, r) * spr)
+        c = mix(c, (0.16, 0.10, 0.07), 0.8 * gl(R_PUP + 0.12, R_PUP, r)); b = np.where(spr[:, None], c, [0.075, 0.046, 0.036]); b = mix(b, (0.30, 0.18, 0.12), gl(5.2, 5.8, r) * spr)
         C[m] = b; h[m] = np.where(spr, 0.06 * (c.mean(1) - 0.4), 0.02 * (s2[m] - 0.5)); R[m] = 0.5
     # ---- notranjost: ciliarnik, mrežnica, papila
     m = tk == "ciliarnik"
@@ -201,7 +201,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
     if m.any():
         th, ph = koti(P[m]); af = kot_do(P[m], D_FOV) * 0.1955; ap = kot_do(P[m], D_PAP) * 0.1955
         b = np.array([0.79, 0.315, 0.19]) * (1 + 0.10 * (s8[m] - 0.5) + 0.10 * (s30[m] - 0.5))[:, None]; tig = np.abs(sum3(SUM, P[m] * 0.8 + 3, 1.1, 2) - 0.5); b = mix(b, (0.66, 0.25, 0.15), 0.10 * gl(0.07, 0.0, tig))  # žilnica skozi mrežnico
-        b = mix(b, (0.80, 0.40, 0.25), 0.45 * gl(100, 64, th)); b = mix(b, (0.84, 0.52, 0.36), 0.5 * gl(1.4, 0.0, th - ora(ph)))
+        b = mix(b, (0.80, 0.40, 0.25), 0.45 * gl(100, 64, th)); b = mix(b, (0.84, 0.52, 0.36), 0.35 * gl(1.4, 0.0, th - ora(ph)))
         b = mix(b, (0.60, 0.215, 0.10), 0.75 * gl(2.7, 0.7, af)); b = mix(b, (0.80, 0.47, 0.13), 0.55 * gl(1.35, 0.7, af) * gl(0.25, 0.6, af)); b = mix(b, (0.36, 0.12, 0.055), 0.9 * gl(0.62, 0.20, af)); b = mix(b, (0.95, 0.74, 0.46), 0.5 * gl(0.09, 0.0, af))  # rumena pega, temnejša fovea, odsev
         pap = gl(R_PAP + 0.03, R_PAP - 0.06, ap); pc = mix(np.tile([0.95, 0.70, 0.50], (m.sum(), 1)), (0.99, 0.95, 0.86), gl(0.46, 0.36, ap)); pc = mix(pc, (0.80, 0.56, 0.42), 0.35 * gl(0.08, 0.0, np.abs(ap - 0.44)))  # rožnat živčni rob, bled izkop z ostrim robom
         b = mix(b, (0.97, 0.84, 0.66), 0.8 * gl(R_PAP + 0.16, R_PAP + 0.08, ap)); b = mix(b, (0.42, 0.20, 0.13), 0.65 * gl(0.09, 0.0, np.abs(ap - R_PAP - 0.17))); b = mix(b, pc, pap)  # bel obroček beločnice, pigmentni rob papile
@@ -225,7 +225,7 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         Pm = P[m]; x = ime[m]; b = np.zeros((m.sum(), 3)); hh = np.zeros(m.sum()); lens = dl[m] == "leca"
         st = (x == "stena") & ~lens; O = zunaj(Pm); ts, tu, trr, T, th, ph, ap, af = plasti(Pm); g = -O; zr = zrho[m]; zsm = zs[m]; zz = zun[m]; jj = jed[m]; ss = sub[m]
         lam = np.sin(g * 2 * np.pi / 0.055 + (s2[m] - 0.5) * 6)
-        rozc = np.array([0.47, 0.63, 0.75]) * (0.975 + 0.025 * lam)[:, None]; rozc = mix(rozc, (0.93, 0.97, 1.0), gl(0.075, 0.03, g)); rozc = mix(rozc, (0.86, 0.93, 0.98), gl(T - 0.05, T - 0.015, g)); rozc = mix(rozc, (0.80, 0.84, 0.86), 0.7 * gl(TH_LIM - 3.5, TH_LIM, th))  # prozorna stroma (prosojno tkivo rez-prozorno), svetla epitelij in endotelij, proti limbusu mlečna
+        rozc = np.array([0.36, 0.48, 0.57]) * (0.98 + 0.02 * lam)[:, None]; rozc = mix(rozc, (0.62, 0.76, 0.85), np.maximum(gl(0.24, 0.05, g), gl(T - 0.20, T - 0.04, g))); rozc = mix(rozc, (0.95, 0.98, 1.0), np.maximum(gl(0.07, 0.035, g), 0.8 * gl(T - 0.05, T - 0.02, g))); rozc = mix(rozc, (0.80, 0.84, 0.86), 0.7 * gl(TH_LIM - 3.0, TH_LIM, th))  # prozorna stroma (prosojno tkivo rez-prozorno), svetla epitelij in endotelij, proti limbusu mlečna
         bel = np.array([0.95, 0.93, 0.885]) * (0.96 + 0.04 * lam + 0.03 * (s8[m] - 0.5))[:, None]
         zil = np.array([0.30, 0.12, 0.10]) * (1 + 0.3 * (s8[m] - 0.5))[:, None]; lum = celice(Pm, 0.07); zil = mix(zil, (0.62, 0.16, 0.14), 0.7 * gl(0.45, 0.2, lum[:, 0])); zil = mix(zil, (0.68, 0.22, 0.18), gl(ts + tu - 0.03, ts + tu, g) * (th > ora(ph)))
         cs = sum3(SUM, np.c_[(g - ts) * 1.0, np.sin(ph) * 3, th * 0.035], 0.16, 2) - 0.5; cm_ = np.array([0.66, 0.36, 0.30]) * (1 + 0.9 * cs + 0.10 * (s8[m] - 0.5))[:, None]; cm_ = mix(cm_, (0.86, 0.66, 0.58), 0.55 * gl(0.10, 0.22, cs)); cm_ = mix(cm_, (0.42, 0.24, 0.19), gl(ts + tu * 0.55, ts + tu * 0.8, g)); cm_ = mix(cm_, (0.16, 0.08, 0.06), gl(ts + tu - 0.12 - odrastki(th, ph), ts + tu - 0.06 - odrastki(th, ph) * 0.5, g))
@@ -255,8 +255,8 @@ def slikaj(P, Nn, tk, dl, M, U, lo, k, foto):
         mc = np.array([0.63, 0.265, 0.225]) * (1 + 0.12 * pm_ + 0.1 * (s8[m] - 0.5))[:, None]; mc = mix(mc, (0.82, 0.58, 0.52), 0.22 * gl(0.16, 0.0, np.abs(pk_ - 0.1)) + 0.14 * np.clip(pm_, 0, 1)); kc = np.array([0.83, 0.82, 0.80]) * (0.97 + 0.07 * pm_)[:, None]
         mc = mix(mc, kc, ft[m]); b[ms] = mc[ms]; dst = stena(Pm)[0]; meja = np.where(ms & (kon[m] < 9), gl(0.05, 0.0, np.abs(dst - 0.02)), 0); b = mix(b, (0.74, 0.66, 0.62), 0.45 * meja * gl(0.05, 0.4, kon[m]))  # tanka episklera med kito in beločnico
         # leča
-        rl = np.hypot(Pm[:, 0], Pm[:, 1]); Lf = leca(Pm); jl = ((rl / 4.55) ** 2 + ((Pm[:, 2] - LECA_ZE + 0.4) / 2.0) ** 2); lc = np.array([0.88, 0.90, 0.86]) * (1 + 0.012 * np.sin(np.sqrt(jl) * 95) * gl(1.0, 0.7, jl))[:, None]
-        lc = mix(lc, (0.90, 0.86, 0.68), gl(0.95, 0.30, jl)); lc = mix(lc, (0.88, 0.79, 0.53), 0.75 * gl(0.62, 0.0, jl)); lc = mix(lc, (0.99, 0.99, 0.97), gl(-0.06, -0.02, Lf)); b[lens] = lc[lens]  # bistra skorja, zvezen prehod v rumenkasto jedro, tanka svetla kapsula
+        rl = np.hypot(Pm[:, 0], Pm[:, 1]); Lf = leca(Pm); jl = ((rl / 4.55) ** 2 + ((Pm[:, 2] - LECA_ZE + 0.4) / 2.0) ** 2); lc = np.array([0.80, 0.815, 0.74]) * (1 + 0.045 * np.sin(np.sqrt(jl) * 80) * gl(1.0, 0.7, jl))[:, None]
+        lc = mix(lc, (0.86, 0.81, 0.60), gl(0.95, 0.25, jl)); lc = mix(lc, (0.85, 0.74, 0.44), 0.75 * gl(0.62, 0.0, jl)); lc = mix(lc, (0.96, 0.96, 0.92), 0.8 * gl(-0.05, -0.02, Lf)); b[lens] = lc[lens]  # bistra skorja, zvezen prehod v rumenkasto jedro, tanka svetla kapsula
         C[m] = b; hh = 0.004 * pm_ * ms + 0.001 * lam * st; h[m] = hh; R[m] = 0.62
     m = tk == "rez-steklovina"
     if m.any():
