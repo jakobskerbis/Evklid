@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -45,7 +45,7 @@ podnapis: Ploščina pravokotnikov je delo, ki ga plin odda pri vmesnem tlaku {p
 
 V aplikaciji premakni drsnik in poišči vmesni tlak, pri katerem je ploščina največja. Ta je pri $\sqrt{10}\,\mathrm{bar} \approx 3{,}2\,\mathrm{bar}$, torej pri enakih **razmerjih** tlakov v obeh korakih.
 
-**5. V neskončno korakih.** Zunanji tlak naj bo ves čas le za neskončno malo manjši od tlaka plina. Tedaj smemo pisati $p_\mathrm{ex} = p = nRT/V$, stopnice pa se zlijejo z izotermo:
+**5. V neskončno mnogo korakih.** Zunanji tlak naj bo ves čas le za neskončno malo manjši od tlaka plina. Tedaj smemo pisati $p_\mathrm{ex} = p = nRT/V$, stopnice pa se zlijejo z izotermo:
 
 $$W_\mathrm{rev} = -\int_{V_1}^{V_2}\frac{nRT}{V}\,\mathrm{d}V = -nRT\ln\frac{V_2}{V_1}$$
 
@@ -56,7 +56,7 @@ Za naš argon je $W_\mathrm{rev} = -5{,}70\,\mathrm{kJ}$. **Reverzibilna** sprem
 :::premisli
 Plin spustimo v izpraznjeno posodo (vakuum), vse je toplotno izolirano. Tlak plina pade na polovico. Koliko dela odda idealni plin in kaj se zgodi z njegovo temperaturo?
 ---
-Nič dela, ker je $p_\mathrm{ex} = 0$. Tudi toplote ni, zato se energija plina ne spremeni in idealni plin ohrani temperaturo. Padec tlaka sam po sebi torej še ne pomeni ohladitve; za to mora plin oddati delo.
+Nič dela, ker je $p_\mathrm{ex} = 0$. Tudi toplote ni, zato se energija plina ne spremeni. Med delci idealnega plina ni sil, zato ostane enaka tudi temperatura (natančneje v točki 8). Padec tlaka sam po sebi torej še ne pomeni ohladitve; za to mora plin oddati delo.
 :::
 
 ### Od poskusa k zakonu
@@ -85,7 +85,7 @@ Reakcije večinoma vodimo pri stalnem tlaku zraka. Tedaj del energije vedno pobe
 
 **Izrek.** Za zaprt sistem pri stalnem tlaku ($p = p_\mathrm{ex}$), v katerem je edino delo prostorninsko, je $\Delta H = Q_p$. **Dokaz.** Pri stalnem tlaku je $\Delta H = \Delta U + p\Delta V$. Vstavimo $\Delta U = Q_p - p\Delta V$ in ostane $\Delta H = Q_p$. $\blacksquare$
 
-Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji. Začetna in končna temperatura morata biti enaki, pline obravnavamo kot idealne, prostornino trdnin in tekočin zanemarimo:
+Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji, $\Delta n_\mathrm{g}$. Iz definicije je $\Delta H = \Delta U + \Delta(pV)$. Prostornino trdnin in tekočin zanemarimo, za idealne pline je $pV = n_\mathrm{g}RT$. Če sta začetna in končna temperatura enaki, dobimo:
 
 $$\Delta H = \Delta U + \Delta n_\mathrm{g}RT$$
 
@@ -105,7 +105,7 @@ opis: Interaktivna skica. En mol argona se reverzibilno razširja z 10 bar in 29
 
 $$TV^{\gamma-1} = \text{konst.} \qquad pV^{\gamma} = \text{konst.}$$
 
-**Izpeljava.** Iz $\mathrm{d}U = \delta W$ sledi $nC_V\,\mathrm{d}T = -\frac{nRT}{V}\,\mathrm{d}V$. Ločimo spremenljivki: $\frac{\mathrm{d}T}{T} = -\frac{R}{C_V}\frac{\mathrm{d}V}{V}$. Ker je $R/C_V = \gamma - 1$, integral da $\ln T + (\gamma-1)\ln V = \text{konst.}$ Drugo zvezo dobimo s $T = pV/(nR)$. Če namesto $V$ vstavimo $nRT/p$, je
+**Izpeljava.** Iz $\mathrm{d}U = \delta W$ sledi $nC_V\,\mathrm{d}T = -\frac{nRT}{V}\,\mathrm{d}V$. Ločimo spremenljivki: $\frac{\mathrm{d}T}{T} = -\frac{R}{C_V}\frac{\mathrm{d}V}{V}$. Ker je $R/C_V = \gamma - 1$, integral da $\ln T + (\gamma-1)\ln V = \text{konst.}$ Drugo zvezo dobimo s $T = pV/(nR)$. Če v prvo zvezo namesto $V$ vstavimo $nRT/p$ in upoštevamo $(\gamma-1)/\gamma = R/C_p$, je
 
 $$T_2 = T_1\left(\frac{p_2}{p_1}\right)^{R/C_p}$$
 

@@ -1,0 +1,28 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Vodikova vez
+  - alkohol daje in sprejema, eter samo sprejema
+  - etanol $78\,^\circ\mathrm{C}$, dimetileter $-24\,^\circ\mathrm{C}$
+- Kislost OH
+  - etanol $15{,}9$, fenol $10{,}0$ ($\text{p}K_\text{a}$)
+  - fenoksid stabilizira resonanca
+- Alkoholi
+  - priprava: hidratacija alkena, redukcija, $\mathrm{RMgX}$
+  - PCC ustavi pri aldehidu
+  - terciarni se ne oksidira
+- Etri
+  - Williamson: $\mathrm{RO^-}$ + primarni halogenid, $\mathrm{S_N2}$
+  - terciarni halogenid da alken ($\mathrm{E2}$)
+  - cepitev s $\mathrm{HI}$ ali $\mathrm{HBr}$; pazi na perokside
+- Bazičnost aminov
+  - alkilamin > amoniak > anilin > amid
+  - delokaliziran prosti par: šibkejša baza
+- Naboj in pH
+  - $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$
+  - ekstrakcija: $D = P \cdot f$
+  - v kislem amin ostane v vodi
+- Priprava aminov
+  - reduktivno aminiranje, redukcija nitrila, Gabriel
+  - alkilacija $\mathrm{NH_3}$ da zmes

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -7,7 +7,7 @@ avtor: AI
 
 »Infuzijsko raztopino steriliziramo pri $121\,^\circ\mathrm{C}$. Voda vre pri $100\,^\circ\mathrm{C}$, torej je v steklenički med sterilizacijo samo še para,« pred vajami razlaga kolega. Drugi mu ugovarja, da je steklenička po postopku še vedno polna. Kdo ima prav in kaj je v stavku narobe?
 
-Oba govorita o temperaturi, nobeden pa ne omeni **tlaka**. Prav ta odloči, ali je voda pri dani temperaturi tekoča. Farmacevt z njim suši občutljiva cepiva pri $-40\,^\circ\mathrm{C}$, kemik v rotacijskem uparjalniku odstrani topilo, ne da bi uničil izvleček, metalurg pa mora vedeti, zakaj mu iz medenine v vakuumski peči izginja cink. Do konca razlage boš trditev o steklenički ovrgel s številkami.
+Oba govorita o temperaturi, nobeden pa ne omeni **tlaka**. Prav ta odloči, ali je voda pri dani temperaturi tekoča. Farmacevt pri znižanem tlaku suši občutljiva cepiva pri $-40\,^\circ\mathrm{C}$, kemik v rotacijskem uparjalniku odstrani topilo, ne da bi uničil izvleček, metalurg pa mora vedeti, zakaj mu iz medenine v vakuumski peči izginja cink. Do konca razlage boš trditev o steklenički ovrgel s številkami.
 
 ## Razlaga
 
@@ -63,7 +63,7 @@ Opazuj zdaj, koliko svobode imaš na različnih mestih slike.
 - Na krivulji, kjer sta v stiku dve fazi, z izbiro $T$ že določiš $p$: **ena** izbira.
 - V trojni točki so hkrati tri faze, temperatura in tlak pa sta natanko določena: **nobene** izbire.
 
-Preskusi to na skici. Napovej, pri katerem tlaku se led ne bo več stalil, nato pri vsakem tlaku segrevaj od leve proti desni in opazuj $F$ na mejah.
+Preskusi to na skici. Napovej, pri katerem tlaku se led ne bo več stalil, nato pri vsakem tlaku segrevaj od leve proti desni in opazuj, kako se na mejah spremeni število prostih izbir (na skici $F$).
 
 :::skica fazni-prehodi/segrevanje
 opis: Interaktivna skica. Čista voda je v posodi pod batom, ob njej je pot po faznem diagramu. Začetek je led pri −20 °C in 101,3 kPa; pri segrevanju se stali pri 0 °C in zavre pri 100 °C. Učenec spreminja zunanji tlak in temperaturo. Pri 205 kPa voda zavre pri 121 °C, pri 0,1 kPa led sublimira pri −20 °C brez tekočine, pri 0,61 kPa in 0,01 °C pa so v ravnotežju vse tri faze. Skica izpiše tudi število prostih izbir F: v področju 2, na meji 1, v trojni točki 0.
@@ -334,7 +334,7 @@ Natančno navedi pogoj ravnotežja med dvema fazama čiste snovi in iz njega izp
 
 ### Naloga 3
 
-(a) Dokaži Gibbsovo fazno pravilo. (b) Celica za umerjanje termometrov vsebuje čisto vodo, led in paro. Utemelji, zakaj je njena temperatura ponovljiva. (c) V laboratoriju pripraviš hladilno kopel iz ledu in kuhinjske soli pri stalnem tlaku. Utemelji, ali se temperatura spreminja, dokler je v njej le led z raztopino, in kaj se zgodi, ko je prisoten še trdni hidrat soli.
+(a) Dokaži Gibbsovo fazno pravilo. (b) Celica za umerjanje termometrov vsebuje čisto vodo, led in paro. Utemelji, zakaj je njena temperatura ponovljiva. (c) V laboratoriju pripraviš hladilno kopel iz ledu in kuhinjske soli pri stalnem tlaku. Utemelji, ali se temperatura spreminja, dokler je v njej le led z raztopino, in kaj se zgodi, ko je prisoten še trdni hidrat soli (kristali soli z vezano vodo).
 
 **Rešitev:**
 
@@ -364,11 +364,13 @@ $$\ln\frac{p}{p_0} = \frac{V_\mathrm{m}\,\Delta p}{RT}$$
 
 Pri vodi in dodatnih $9\,\mathrm{bar}$ je to manj kot $1\,\%$.
 
-**Dve sestavini: vzvodno pravilo.** Pri zlitinah in raztopinah narišemo diagram $T$ proti sestavi pri stalnem tlaku. Med mejama leži dvofazno območje; vodoravnica pri izbrani $T$ na njiju odčita sestavi trdne faze $w_\mathrm{s}$ in taline $w_\ell$. Naj bo $f$ delež mase, ki je v talini. Masa sestavine se ohrani, zato je celotna sestava $w = f\,w_\ell + (1 - f)\,w_\mathrm{s}$ in
+**Dve sestavini: vzvodno pravilo.** Pri zlitinah in raztopinah narišemo diagram $T$ proti sestavi pri stalnem tlaku. Med območjem trdne faze in območjem taline leži dvofazno območje. Pri izbrani $T$ potegnemo vodoravnico: na eni meji tega območja odčitamo sestavo trdne faze $w_\mathrm{s}$, na drugi sestavo taline $w_\ell$ (masna deleža iste sestavine). Naj bo $f$ delež mase, ki je v talini. Masa sestavine se ohrani, zato je celotna sestava $w = f\,w_\ell + (1 - f)\,w_\mathrm{s}$ in
 
 $$f = \frac{w - w_\mathrm{s}}{w_\ell - w_\mathrm{s}}.$$
 
-Spajka iz svinca in kositra s $40\,\%$ kositra ima tik nad $183\,^\circ\mathrm{C}$ trdno fazo z $19\,\%$ in talino z $62\,\%$ kositra. Taline je $f = \frac{40 - 19}{62 - 19} \approx 0{,}49$. Pri $183\,^\circ\mathrm{C}$ se izloči še druga trdna faza, faze so tri in $C - P + 1 = 0$: to je **evtektična točka**, temperatura med strjevanjem miruje.
+Števec in imenovalec sta razdalji na vodoravnici, kot kraka vzvoda; od tod ime.
+
+Spajka iz svinca in kositra s $40\,\%$ kositra (masni delež) ima tik nad $183\,^\circ\mathrm{C}$ trdno fazo z $19\,\%$ in talino z $62\,\%$ kositra. Taline je $f = \frac{40 - 19}{62 - 19} \approx 0{,}49$. Pri $183\,^\circ\mathrm{C}$ se izloči še druga trdna faza, faze so tri in $C - P + 1 = 0$. Temperatura zato miruje, dokler se vsa talina ne strdi. Točka diagrama, ki ustreza tej talini, je **evtektična točka**: pri njeni sestavi je tališče zlitin svinca in kositra najnižje.
 
 **Red prehoda.** Pri taljenju in vrenju se $S$ in $V$ skokoma spremenita; to so prehodi **prvega reda** in le zanje Clapeyronova enačba v tej obliki velja. Pri zveznih prehodih, npr. ko se feromagnet nad Curiejevo temperaturo razmagneti, skoka entropije ni in dobimo $0/0$.
 
@@ -469,6 +471,7 @@ n | množina snovi | | mol
 \Delta | sprememba oziroma razlika | | | $\Delta p$: dodatni zunanji tlak
 H | entalpija | | kJ/mol
 V | prostornina | | m^3/mol
+S_\mathrm{m} | molska entropija | | J\,mol^{-1}\,K^{-1}
 V_\mathrm{m} | molska prostornina | V_\mathrm{m} = \frac{V}{n} | m^3/mol
 w, w_\mathrm{s}, w_\ell | masni delež izbrane sestavine v celoti, v trdni fazi in v talini | | –
 f | delež mase, ki je v talini | f = \frac{w - w_\mathrm{s}}{w_\ell - w_\mathrm{s}} | –

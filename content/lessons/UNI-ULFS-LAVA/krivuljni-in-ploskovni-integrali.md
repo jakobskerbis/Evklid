@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -53,7 +53,7 @@ $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)
 
 Drugega pišemo tudi $\int_C P\,dx + Q\,dy + R\,dz$. Če je $\vec F$ sila, je to njeno **delo**. Pri odsekoma gladki krivulji integrale po gladkih kosih seštejemo.
 
-Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Od izbire parametrizacije, ki krivuljo prehodi enkrat, nista odvisna. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
+Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Oba integrala sta enaka za vsako parametrizacijo, ki krivuljo enkrat prehodi v isti smeri. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
 
 Integral po sklenjeni krivulji pišemo $\oint_C \vec F \cdot d\vec r$ in ga imenujemo **cirkulacija** polja. Prav to merijo tokovne klešče.
 
@@ -88,9 +88,9 @@ podnapis: Višji lok objame večjo ploščino, zato je delo večje
 :::
 
 :::premisli
-Pot po loku nadaljujemo po osi $x$ nazaj do začetka, da nastane sklenjena zanka. Na osi $x$ sila olja ne opravi dela. Zakaj je potem delo ravno dvakratnik ploščine, ki jo zanka objame?
+Pot po loku nadaljujemo po osi $x$ nazaj do začetka, da nastane sklenjena zanka. Na osi $x$ sila olja ne opravi dela, zato je delo po celi zanki $\frac{8b}{3}$. Izračunaj ploščino, ki jo zanka objame, in jo primerjaj z delom. Kje si njuno razmerje že srečal?
 ---
-Rotor je povsod enak $2$: vsak košček ploščine prispeva k cirkulaciji dvakrat svojo ploščino. Pod parabolo je ploščina $\frac{4b}{3}$, delo pa $\frac{8b}{3}$.
+Pod parabolo je ploščina $\frac{4b}{3}$, delo $\frac{8b}{3}$ je torej ravno dvakrat večje. Število $2$ je $Q_x - P_y$, rotor sile olja: vsak košček ploščine prispeva k delu dvakrat svojo ploščino. Zakaj, pove 5. točka.
 :::
 
 **4. Ploskovni integral in pretok.** Skozi okvir s ploščino $S$ teče voda s hitrostjo $\vec v$. Če stoji okvir pravokotno na tok, gre skozenj vsako sekundo prostornina $|\vec v|S$. Če ga nagnemo, šteje le komponenta hitrosti v smeri normale, torej $\vec v \cdot \vec n\,S$. Ukrivljeno ploskev razdelimo na majhne, skoraj ravne koščke in prispevke seštejemo.
@@ -126,7 +126,7 @@ spodnja in zgornja pa
 
 $$\int_a^b \left(P(x, c) - P(x, d)\right)dx = -\int_a^b\!\int_c^d P_y\,dy\,dx.$$
 
-(Osnovni izrek integralskega računa.) Cirkulacija po robu je torej dvojni integral funkcije $Q_x - P_y$.
+Obakrat smo uporabili osnovni izrek integralskega računa. Cirkulacija po robu je torej dvojni integral funkcije $Q_x - P_y$.
 
 Ko dva pravokotnika staknemo, po skupni stranici potujemo enkrat gor in enkrat dol. Prispevka se izničita in ostane samo zunanji rob.
 
@@ -163,7 +163,7 @@ $$\oint_{\partial\Sigma} \vec F \cdot d\vec r = \iint_\Sigma \operatorname{rot}\
 
 **Posledica 2.** Območje $D$ je **enostavno povezano**, če je povezano in lahko vsako sklenjeno krivuljo v njem zvezno skrčimo v točko, ne da bi zapustili $D$. Na takem območju je polje razreda $C^1$ z $\operatorname{rot}\vec F = \vec 0$ potencialno: krivulja omeji ploskev v $D$, po Stokesu je cirkulacija nič, nato uporabimo pogoj 3 iz 3. točke.
 
-Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico, in tam teče tok. Klešče zato izmerijo tok skozi zanko, ne glede na njeno obliko. Na skici teče po žici $10\,\mathrm{A}$. Žico najprej premakni tik ob rob zanke, nato zunaj nje, in vsakič prej napovej odčitek.
+Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico. Tam rotor ni nič, saj je po **Amperovem zakonu** rotor magnetnega polja enak gostoti električnega toka. Pretok rotorja skozi ploskev je zato celotni tok. Klešče izmerijo tok skozi zanko, ne glede na njeno obliko. Na skici teče po žici $10\,\mathrm{A}$. Žico najprej premakni tik ob rob zanke, nato zunaj nje, in vsakič prej napovej odčitek.
 
 :::skica tokovne-klesce/zanka
 opis: Interaktivna skica. Po žici teče tok 10 A, okoli nje je sklenjena zanka klešč. Učenec premika žico in izbere okroglo, oglato zanko ali zanko v obliki črke L. Dokler je žica v zanki, je vsota prispevkov vzdolž zanke 10 A; ko je zunaj, se pozitivni in negativni prispevki izničijo in je vsota 0 A, čeprav polje na zanki ni nič.
@@ -224,7 +224,7 @@ $W = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$; za preizkus $W = \va
 
 ### Primer 2: pretok skozi poševno rešetko v kanalu
 
-Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje $\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right)$, kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (hidrologi mu pravijo tudi pretok vodotoka, v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
+Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje $\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right)$, kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
 
 **Podatki:** širina $4\,\mathrm{m}$, globina $1{,}5\,\mathrm{m}$, $\vec v = (v_x, 0, 0)$ kot zgoraj, rešetka $x = z$
 **Iščemo:** pretok $\Phi$ in povprečno hitrost $\bar v$
@@ -345,7 +345,7 @@ Betonska kupola v obliki polkrogle s polmerom $2\,\mathrm{m}$ stoji na dnu jezer
 1. (a) Navpična komponenta sile je $F_z = -\iint_{\partial V} p\,n_z\,dS$, torej negativni pretok polja $(0, 0, p)$. Njegova divergenca je $p_z = -\rho g$.
 2. Po Gaussu je $F_z = -\iiint_V (-\rho g)\,dV = \rho g V$. Vodoravni sta nič, ker je $p_x = p_y = 0$ (Arhimedov zakon).
 3. (b) Kupola sama ni zaprta ploskev. Zapremo jo s krogom $z = 0$; dobimo polkroglo s prostornino $V = \frac23\pi \cdot 2^3 = \frac{16\pi}{3} = 16{,}76\,\mathrm{m^3}$.
-4. Z vodo povsod okoli bi bila sila $\rho g V$ navzgor. Od tega odštejemo prispevek spodnjega kroga (tlak na dnu krat ploščina), $\rho g \cdot 10 \cdot 4\pi = 40\pi\rho g$, ker tam vode ni.
+4. Z vodo povsod okoli bi bila sila $\rho g V$ navzgor. V njej je zajet tudi potisk navzgor na spodnji krog (tlak na dnu krat ploščina), $\rho g \cdot 10 \cdot 4\pi = 40\pi\rho g$. Ker pod kupolo vode ni, ga odštejemo.
 5. Zato je $F_z = \rho g\left(\frac{16\pi}{3} - 40\pi\right) = -\frac{104\pi}{3}\rho g$.
 6. S številkami: $\rho g = 9810\,\mathrm{N/m^3}$ in $\frac{104\pi}{3} = 108{,}9\,\mathrm{m^3}$, zato je $F_z \approx -1{,}07 \cdot 10^6\,\mathrm{N}$.
 7. (c) S kotom $\vartheta$ od navpičnice je $z = 2\cos\vartheta$, $n_z = \cos\vartheta$ in $dS = 4\sin\vartheta\,d\vartheta\,d\alpha$. Torej je
@@ -392,7 +392,7 @@ Točkast naboj $e = 5{,}0\,\mathrm{nC}$ v izhodišču ustvarja električno polje
 Predstavljaj si trgovsko hišo z veliko sobami.
 
 - **Gauss.** Koliko ljudi v eni minuti zapusti hišo? Pri zunanjih vratih šteješ izhode minus vhode ali pa isto razliko sešteješ po vseh sobah. Prehodi med sobami se izničijo: kdor zapusti eno sobo, vstopi v sosednjo.
-- **Stokes.** Na mizi leži veliko zobnikov, ki se vsi vrtijo v levo. Kjer se dva dotikata, se gibljeta v nasprotnih smereh. Jermen okoli vseh pa čuti vrtenje v levo. Jermen je rob, zobniki so rotor.
+- **Stokes.** Na mizi se veliko okroglih ploščic vrti v levo. Kjer se dve dotikata, drsita druga ob drugi v nasprotnih smereh, zato se njuna vpliva izničita. Jermen, napet okoli vseh, pa čuti samo zunanje ploščice in te ga vlečejo v levo. Jermen je rob, vrtenje ploščic je rotor.
 - **Potencial.** Višinska razlika med dvema kočama je enaka po vseh poteh, število korakov pa ne.
 
 ## Drugače: Uporaba v stroki

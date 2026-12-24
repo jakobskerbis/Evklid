@@ -231,10 +231,10 @@ Funkcijo $G(\mathrm{j}\omega)$ imenujemo **frekvenčni odziv**. Na **Bodejevem d
 
 $$|G(\mathrm{j}\omega)| = \frac{K}{\sqrt{1 + \omega^2T^2}}, \qquad \varphi = -\arctan\omega T$$
 
-Pri **lomni frekvenci** $\omega = 1/T$ amplituda pade na $1/\sqrt{2} \approx 0{,}707$ statične, to je za $3\,\mathrm{dB}$, izhod pa zaostaja za $45^\circ$. Daleč nad njo vsaka desetkrat višja frekvenca vzame še $20\,\mathrm{dB}$. Lomna frekvenca je kar oddaljenost pola od izhodišča: pogon A ima $2{,}5\,\mathrm{rad/s}$, pogon B $10\,\mathrm{rad/s}$.
+Pri **lomni frekvenci** $\omega = 1/T$ amplituda pade na $1/\sqrt{2} \approx 0{,}707$ statične, to je za $3\,\mathrm{dB}$, izhod pa zaostaja za $45^\circ$. Daleč nad njo vsaka desetkrat višja frekvenca vzame še $20\,\mathrm{dB}$. Lomna frekvenca je kar oddaljenost pola od izhodišča: pogon A ima $2{,}5\,\mathrm{rad/s}$, pogon B $10\,\mathrm{rad/s}$. Graf kaže ojačenji pogonov glede na njuni statični, zato se obe krivulji začneta pri $0\,\mathrm{dB}$.
 
 :::risba graf
-opis: Amplitudni del Bodejevega diagrama za pogona A in B glede na statično ojačenje. Vodoravno je krožna frekvenca v logaritemskem merilu od 0,1 do 1000 radianov na sekundo, navpično decibeli od −60 do 5. Obe krivulji sta sprva pri 0. Pogon A se prelomi pri 2,5, pogon B pri 10 radianih na sekundo; tam sta obe pri −3 decibelih, nato padata za 20 decibelov na dekado.
+opis: Amplitudni del Bodejevega diagrama za pogona A in B glede na statično ojačenje. Vodoravno je krožna frekvenca v logaritemskem merilu od 0,1 do 1000 radianov na sekundo, navpično decibeli od −60 do 10. Obe krivulji sta sprva pri 0. Pogon A se prelomi pri 2,5, pogon B pri 10 radianih na sekundo; tam sta obe pri −3 decibelih, nato padata za 20 decibelov na dekado.
 x: -1 .. 3 | 1 | ω [rad/s]
 y: -60 .. 10 | 10 | dB
 višina: 280
@@ -258,7 +258,7 @@ napis: 2; -19 | pogon B | desno | oranžna
 podnapis: Hitrejši pogon sledi tudi višjim frekvencam
 :::
 
-Pri drugem redu z malo dušenja amplituda najprej naraste, preden pade. Imenovalec $|G(\mathrm{j}\omega)|$ je najmanjši pri $\omega^2 = \omega_0^2(1 - 2\zeta^2)$, če je $\zeta < 1/\sqrt{2}$. To je **resonanca**; vrh je $\dfrac{1}{2\zeta\sqrt{1 - \zeta^2}}$-krat višji od statičnega ojačenja.
+Pri drugem redu brez ničel in z malo dušenja amplituda najprej naraste, preden pade. Imenovalec $|G(\mathrm{j}\omega)|$ je najmanjši pri $\omega^2 = \omega_0^2(1 - 2\zeta^2)$, če je $\zeta < 1/\sqrt{2}$. To je **resonanca**; vrh je $\dfrac{1}{2\zeta\sqrt{1 - \zeta^2}}$-krat višji od statičnega ojačenja.
 
 **Kaj delajo ničle?** Stabilnosti ne spremenijo, spremenijo pa obliko odziva. Če ima $G$ ničlo $\mathrm{j}\omega$, nihanja s to frekvenco sploh ne prepusti; tako deluje zaporni filter za omrežni brum. Realna ničla $z \ne 0$ prinese faktor $1 - s/z$, zato odzivu $y$ brez ničle prišteje $-y'(t)/z$. Ničla v levi polravnini odziv pospeši in lahko povzroči prenihaj tudi pri realnih polih, ničla v desni pa izhod najprej potisne v napačno smer.
 
@@ -535,16 +535,6 @@ V aplikaciji najprej nastavi $\sigma = 0$: nihanje se ponavlja z nespremenjeno a
 
 ## Preveri se
 
-? Katera trditev o prenosni funkciji LTI-sistema je pravilna?
-- Če podvojimo amplitudo vhoda, se podvoji tudi $G(s)$.
-~ Podvoji se izhod. Razmerje $Y/U$ ostane enako, zato je $G$ lastnost sistema in ne signala.
-+ Določena je z razmerjem transformirank izhoda in vhoda pri ničelnih začetnih pogojih.
-- Vsebuje tudi podatek o začetni hitrosti in legi sistema.
-~ Začetni pogoji so v definiciji postavljeni na nič; njihov prispevek k odzivu računamo posebej.
-- Je razmerje izhoda in vhoda v istem trenutku, $y(t)/u(t)$.
-~ To velja za statični element. Pri dinamičnem se razmerje $y(t)/u(t)$ s časom spreminja, čeprav je $G$ ves čas ista.
-> $G(s) = Y(s)/U(s)$ pri ničelnih začetnih pogojih. Ker je sistem linearen, od izbire vhoda ni odvisna.
-
 ? Graf kaže hitrost motorja prvega reda po vklopu stalne napetosti ob času $0$. Odčitaj časovno konstanto $T$ v sekundah.
 :::risba graf
 opis: Hitrost motorja v odvisnosti od časa. Krivulja se začne v 0 in se približuje vodoravni črtkani črti pri 100. Skozi točko s hitrostjo 63,2 gre pri času 0,3 sekunde, pri času 0,9 sekunde je pri 95.
@@ -581,6 +571,14 @@ točka: 0,9; 95,02 | 95,0 | pod desno | oranžna
 - Oba se umirita enako hitro, ker sta oba prvega reda.
 ~ Red je enak, pola $-2$ in $-6$ pa ne. Časovni konstanti sta $1/2$ in $1/6$ sekunde.
 > Ojačenji sta $25$ in $2\,\mathrm{mV/K}$, časovni konstanti $0{,}5\,\mathrm{s}$ in $1/6\,\mathrm{s}$; razmerje časov je $3$.
+
+? Senzor tlaka ima prenosno funkcijo $G(s) = \dfrac{5}{0{,}01s + 1}$ (izhod v $\mathrm{mV}$, vhod v $\mathrm{bar}$, čas v sekundah). Tlak niha sinusno z amplitudo $2\,\mathrm{bar}$ in krožno frekvenco $75\,\mathrm{rad/s}$. S kolikšno amplitudo v milivoltih niha izhod, ko prehodni pojav zamre?
+= 8 mV | 0,05
+~ 10 | To je $K \cdot 2$, kar velja za statični element. Pri $75\,\mathrm{rad/s}$ je $|G(\mathrm{j}\omega)|$ manjši od $K$.
+~ 5,7 | Seštel si $1 + \omega T$. Realni in imaginarni del se seštejeta kot pravokotni komponenti: $\sqrt{1 + \omega^2T^2}$.
+~ 6,4 | Pozabil si koren: deliti moraš z $\sqrt{1 + \omega^2T^2}$, ne z $1 + \omega^2T^2$.
+~ 4 | To je $|G(\mathrm{j}\omega)|$. Pomnoži ga še z amplitudo vhoda.
+> $\omega T = 0{,}75$, zato je $|G(\mathrm{j}\omega)| = \dfrac{5}{\sqrt{1 + 0{,}75^2}} = \dfrac{5}{1{,}25} = 4$ (v $\mathrm{mV/bar}$). Amplituda izhoda je $4 \cdot 2 = 8\,\mathrm{mV}$.
 
 ? Tehnik na pakirnem stroju povečuje ojačenje regulatorja, da bi skrajšal cikel. Trak je sprva hitrejši, nato začne nihati, na koncu nihanje narašča, dokler se stroj ne izklopi. Kaj se je zgodilo?
 - Poli motorja so se premaknili, ker se je motor segrel.
@@ -631,6 +629,8 @@ vrednost: 1.3863/0.05 | 27.73
 vrednost: sqrt(62.83^2+27.73^2) | 68.68
 vrednost: 4/27.73 | 0.144
 vrednost: 4/(2*0.404) | 4.95
+vrednost: 2*4.95 | 9.9
+vrednost: 2*5/sqrt(1+(75*0.01)^2) | 8
 vrednost: 1/sqrt(2) | 0.707
 vrednost: -10*ln(2)/ln(10) | -3.01
 enako: (0.4*s+1)*(0.1*s+1)^2 | 0.004*s^3+0.09*s^2+0.6*s+1

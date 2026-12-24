@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Infrardeči spektrometer usmerimo v kožo s temperaturo $33\,^\circ\mathrm{C}$ in pri vsaki valovni dolžini $\lambda$ določimo, koliko moči izseva kvadratni meter na mikrometer spektra. Srednji stolpec kaže vrednosti, ki jih koža doseže skoraj natanko. Desni stolpec je napoved fizike 19. stoletja, po kateri ima vsako nihanje elektromagnetnega polja v povprečju energijo $kT$.
+Infrardeči spektrometer usmerimo v kožo s temperaturo $33\,^\circ\mathrm{C}$ in pri vsaki valovni dolžini $\lambda$ določimo, koliko moči izseva kvadratni meter na mikrometer spektra. Srednji stolpec kaže vrednosti, ki jih koža doseže skoraj natanko. Desni stolpec je napoved fizike 19. stoletja, po kateri ima vsako nihanje elektromagnetnega polja v povprečju energijo $kT$ ($k$ je Boltzmannova konstanta, $T$ absolutna temperatura).
 
 | $\lambda$ [$\mu\mathrm{m}$] | koža [$\mathrm{W/(m^2\,\mu m)}$] | klasična napoved |
 |---|---|---|
@@ -142,7 +142,7 @@ napis: 10,5; 10 | 280 K | sredina
 podnapis: Spekter črnega telesa pri T = {T} K, v enotah W/(m² μm)
 :::
 
-Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ je en foton veliko dražji od povprečne toplotne energije $kT$. Tak foton nastane izredno redko. Klasična fizika je dovoljevala poljubno majhne obroke, zato te zapore ni imela. Pri dolgih valovih so obroki drobni in obe sliki se ujemata, zato sta si stolpca v tabeli z začetka najbližja pri $50\,\mu\mathrm{m}$.
+Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ en sam obrok, *foton* z energijo $hc/\lambda$, zahteva veliko več od povprečne toplotne energije $kT$. Tak foton nastane izredno redko. Klasična fizika je dovoljevala poljubno majhne obroke, zato te zapore ni imela. Pri dolgih valovih so obroki drobni in obe sliki se ujemata, zato sta si stolpca v tabeli z začetka najbližja pri $50\,\mu\mathrm{m}$.
 
 **Izpeljava Stefanovega zakona.** Ploščina pod krivuljo je $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. Vpeljemo brezdimenzijsko spremenljivko $x = \dfrac{hc}{\lambda kT}$. Potem je $\lambda = \dfrac{hc}{xkT}$ in $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$, zato
 
@@ -156,7 +156,7 @@ $$\sigma = \frac{2\pi^5k^4}{15h^3c^2}$$
 
 $$x = 5\left(1 - e^{-x}\right)$$
 
-Neničelna rešitev je $x_\mathrm{m} \approx 4{,}965$. Ker je $x_\mathrm{m}$ isto število pri vsaki temperaturi, je $\lambda_\mathrm{m}T = \dfrac{hc}{x_\mathrm{m}k}$ stalen.
+Neničelna rešitev, ki jo poiščemo numerično (Naloga 2), je $x_\mathrm{m} \approx 4{,}965$. Ker je $x_\mathrm{m}$ isto število pri vsaki temperaturi, je $\lambda_\mathrm{m}T = \dfrac{hc}{x_\mathrm{m}k}$ stalen.
 
 :::premisli
 Kos jekla segrevamo. Najprej zažari temno rdeče, nato oranžno in nazadnje skoraj belo. Zakaj ne gre skozi zeleno, čeprav vrh spektra na poti v ultravijolično prečka tudi zeleno?
@@ -218,7 +218,7 @@ $\sigma T_\odot^4 \cdot 4\pi R^2 = j_0 \cdot 4\pi r^2$, $\quad a j_\mathrm{s} = 
 
 **Rešitev:**
 
-1. Vsa moč, ki zapusti Sonce, gre skozi kroglo s polmerom $r$. Zato je $\sigma T_\odot^4 = j_0\left(\dfrac{r}{R}\right)^2 = 1361 \cdot \left(\dfrac{1{,}496 \cdot 10^{11}}{6{,}96 \cdot 10^8}\right)^2\,\mathrm{W/m^2} \approx 6{,}29 \cdot 10^7\,\mathrm{W/m^2}$.
+1. Sonce obravnavamo kot črno telo. Vsa moč, ki ga zapusti, gre skozi kroglo s polmerom $r$. Zato je $\sigma T_\odot^4 = j_0\left(\dfrac{r}{R}\right)^2 = 1361 \cdot \left(\dfrac{1{,}496 \cdot 10^{11}}{6{,}96 \cdot 10^8}\right)^2\,\mathrm{W/m^2} \approx 6{,}29 \cdot 10^7\,\mathrm{W/m^2}$.
 2. $T_\odot = \sqrt[4]{\dfrac{6{,}29 \cdot 10^7}{5{,}67 \cdot 10^{-8}}}\,\mathrm{K} \approx 5{,}77 \cdot 10^3\,\mathrm{K}$.
 3. Vrh: $\lambda_\mathrm{m} = \dfrac{2898}{5770}\,\mu\mathrm{m} \approx 0{,}502\,\mu\mathrm{m}$, sredi vidnega območja.
 4. V ravnovesju plošča odda toliko, kot vpije: $T^4 = T_o^4 + \dfrac{a j_\mathrm{s}}{\varepsilon\sigma}$. Pri tem je $T_o^4 = 293^4\,\mathrm{K^4} \approx 7{,}37 \cdot 10^9\,\mathrm{K^4}$.
@@ -409,7 +409,7 @@ točka: 10; 1 | B | nad
 ~ Moči je dovolj, oko bi zaznalo že drobec te moči. Odločilno je, pri katerih valovnih dolžinah pride.
 > Vidni foton ima okoli $2\,\mathrm{eV}$, $kT$ pri $310\,\mathrm{K}$ pa le okoli $0{,}027\,\mathrm{eV}$. Planckov faktor $1/(e^x - 1)$ je pri $x \approx 75$ neizmerno majhen.
 
-? Površina žarilne plošče pri $300\,\mathrm{K}$ izseva določen tok. Do katere temperature (v kelvinih) jo je treba segreti, da izseva $81$-krat večji tok? Emisivnost se ne spremeni.
+? Površina grelne plošče pri $300\,\mathrm{K}$ izseva določen tok. Do katere temperature (v kelvinih) jo je treba segreti, da izseva $81$-krat večji tok? Emisivnost se ne spremeni.
 = 900 K | 5
 ~ 24300 | Tok ni sorazmeren s $T$, temveč s $T^4$. Vzeti moraš četrti koren iz $81$.
 ~ 2700 | Vzel si kvadratni koren. Potrebuješ četrtega: $\sqrt[4]{81} = 3$.

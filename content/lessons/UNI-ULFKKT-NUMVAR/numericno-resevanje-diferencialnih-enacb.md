@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -59,7 +59,7 @@ podnapis: Polna krivulja je prava rešitev, lomljena črta so štirje Eulerjevi 
 
 *Preizkus:* koliko je $y_3$ pri $h = 1$? $2 + 1 \cdot (-1) = 1$.
 
-**3. Kako velika je napaka.** Ločimo dve napaki. **Lokalna** nastane v enem koraku, če začnemo na pravi rešitvi. **Globalna** je razlika $e_n = |y_n - y(t_n)|$ po vseh korakih. Lokalno napako preberemo iz Taylorjeve formule:
+**3. Kako velika je napaka.** Ločimo dve napaki. **Lokalna** nastane v enem koraku, če začnemo na pravi rešitvi. **Globalna** je razlika $e_n = |y_n - y(t_n)|$ po vseh korakih. Lokalno napako preberemo iz Taylorjeve formule, v kateri je $\xi_n$ neka točka med $t_n$ in $t_{n+1}$:
 
 $$y(t_{n+1}) = y(t_n) + h\,f(t_n, y(t_n)) + \frac{h^2}{2}y''(\xi_n)$$
 
@@ -82,7 +82,7 @@ Upoštevamo še $1 + hL \le e^{hL}$ in $nh = t_n - t_0$. $\blacksquare$
 **Definicija.** Metoda ima **red** $p$, če je pri dovolj gladki $f$ njena globalna napaka največ $Ch^p$, kjer je $C$ neodvisen od $h$. Eulerjeva metoda ima red $1$.
 
 :::premisli
-Eulerjeva napaka pri $h = 0{,}1$ je približno $0{,}08$. Koliko korakov več potrebuješ za eno dodatno pravilno decimalko in zakaj je to slaba novica?
+Eulerjeva napaka pri $h = 0{,}1$ je približno $0{,}08$. Kolikokrat več korakov potrebuješ za eno dodatno pravilno decimalko in zakaj je to slaba novica?
 ---
 Napaka je sorazmerna s $h$, zato mora biti korak desetkrat krajši, korakov pa desetkrat več. Za šest decimalk bi jih potreboval milijone, z njimi pa bi rasla tudi vsota zaokrožitvenih napak.
 :::
@@ -107,7 +107,7 @@ Pri hlapih s $h = 1$ je $k_1 = -4$, napoved $4$, $k_2 = -2$, povprečje $-3$ in 
 
 **5. Zakaj ravno povprečje.** Vzemimo splošni predpis z dvema naklonoma: $k_1 = f(t_n, y_n)$, $k_2 = f(t_n + ah,\ y_n + ahk_1)$ in $y_{n+1} = y_n + h(b_1k_1 + b_2k_2)$.
 
-**Izpeljava.** Odvod rešitve po verižnem pravilu je $y'' = f_t + f_yf$, kjer sta $f_t$ in $f_y$ parcialna odvoda. Zato je prava rešitev
+**Izpeljava.** Odvod rešitve po verižnem pravilu je $y'' = f_t + f_yf$, kjer sta $f_t$ in $f_y$ parcialna odvoda. Vse vrednosti brez argumenta so v točki $(t_n;\ y_n)$, z $O(h^3)$ pa označimo ostanek, ki je pri majhnem $h$ največ sorazmeren s $h^3$. Prava rešitev je
 
 $$y(t_{n+1}) = y + hf + \frac{h^2}{2}(f_t + f_yf) + O(h^3)$$
 
@@ -258,7 +258,7 @@ $h < \frac{2}{\lambda}$, $v_{n+1} = v_n + h\,f(t_n, v_n)$
 
 **Rešitev:**
 
-1. Odmik od končne hitrosti pojema z $\lambda = \frac{1}{0{,}05} = 20$ na sekundo. Zato mora biti $h < \frac{2}{20} = 0{,}1\,\mathrm{s}$.
+1. Pri končni hitrosti $v_k$ je $v' = 0$, zato lahko enačbo zapišemo kot $v' = -20\,(v - v_k)$. To je preizkusna enačba za odmik $v - v_k$: pojema z $\lambda = \frac{1}{0{,}05} = 20$ na sekundo. Zato mora biti $h < \frac{2}{20} = 0{,}1\,\mathrm{s}$.
 2. Prvi korak: $v_1 = 0 + 0{,}02 \cdot 9{,}81 = 0{,}1962$. Drugega naredi sam.
 
 :::premisli
@@ -476,6 +476,7 @@ c_h, c_{h/2} | rezultata s korakom $h$ in $\frac{h}{2}$ | | mg/L |
 u_n, u_{n+1} | zaporedna približka napetosti | | V |
 T_n, T_{n+1} | zaporedna približka temperature | | K |
 v_n, v_{n+1} | zaporedna približka hitrosti | | m/s |
+v_k | končna hitrost delca (Primer 4) | v' = 0 | m/s |
 R | funkcija stabilnosti | y_{n+1} = R(z)\,y_n | – |
 :::
 

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -98,7 +98,9 @@ So rešitve iz tabele tudi neodvisne? Pri treh različnih ničlah to pove determ
 
 $$\begin{aligned} W = {} & e^{(\lambda_1+\lambda_2+\lambda_3)t}(\lambda_2-\lambda_1) \\ & \cdot (\lambda_3-\lambda_1)(\lambda_3-\lambda_2). \end{aligned}$$
 
-Splošno vzemimo kombinacijo, ki je enaka $0$, in nanjo delujmo s faktorji $(D-\lambda_j)^{m_j}$ vseh ničel razen ene. Členi teh ničel izginejo, polinom ob preostali eksponentni funkciji pa ohrani stopnjo. Rezultat je $0$, zato je moral biti ta polinom nič že na začetku. To velja za vsako ničlo, torej so vse konstante enake $0$. $\square$
+Splošno vzemimo kombinacijo, ki je enaka $0$, in nanjo delujmo s faktorji $(D-\lambda_j)^{m_j}$ vseh ničel razen ene. Členi teh ničel izginejo. Polinom ob preostali funkciji $e^{\lambda t}$ ohrani stopnjo, ker ga vsak faktor spremeni v $(D+\lambda-\lambda_j)$ in je $\lambda \neq \lambda_j$. Rezultat je $0$, zato je moral biti ta polinom nič že na začetku. To velja za vsako ničlo, torej so vse konstante enake $0$.
+
+Pri paru $\alpha \pm i\beta$ to velja za $e^{(\alpha+i\beta)t}$ in $e^{(\alpha-i\beta)t}$. Funkciji s kosinusom in sinusom sta njuna polovična vsota in razlika, deljena z $2i$. Iz njiju lahko obe eksponentni funkciji spet sestavimo, zato se neodvisnost ohrani. $\square$
 
 **7. Rešitev uganke.** Karakteristična enačba zanke s tremi členi je $(\lambda+1)^3 = -K$. Pišimo $K = \kappa^3$. Ničle so
 
@@ -125,7 +127,7 @@ V aplikaciji premakni drsnik z $1{,}8$ na $2{,}2$ in opazuj ovojnico: od zamiran
 
 **8. Stabilnost.** Homogena enačba s konstantnimi koeficienti je **asimptotsko stabilna**, če gredo vse njene rešitve proti $0$, ko gre $t \to \infty$. To velja natanko tedaj, ko imajo **vse** ničle negativen realni del, saj $t^je^{\alpha t} \to 0$ natanko pri $\alpha < 0$. Za tretji red ni treba računati ničel. Hurwitzev kriterij pravi: polinom $\lambda^3 + a\lambda^2 + b\lambda + c$ z realnimi koeficienti ima vse ničle v levi polravnini natanko tedaj, ko je $a > 0$, $c > 0$ in $ab > c$. Pri naši zanki to da $9 > 1 + K$, torej spet $K < 8$.
 
-Na skici ničle premikaš ti, enačba in odziv pa jim sledita. Poišči enačbo s samimi pozitivnimi koeficienti, katere odziv vseeno narašča.
+Na naslednji skici v aplikaciji ničle premikaš ti, enačba in odziv pa jim sledita. Poišči enačbo, ki ima same pozitivne koeficiente, njen odziv pa vseeno narašča.
 
 :::skica nicle/ravnina
 opis: Interaktivna skica. Levo je kompleksna ravnina s tremi ničlami, desno odziv y od 0 do 10 ms po sunku (začetne vrednosti 0, 0 in 6). Na začetku je ojačenje zanke 1: ničle so −2 in −0,5 ± 0,87i, enačba ima koeficiente 3, 3 in 2, odziv zamre. Učenec premika realno ničlo in konjugirani par; ko par prestopi imaginarno os, odziv narašča. Pri ojačenju 8 so ničle −3 in ±1,73i, nihanje je trajno.

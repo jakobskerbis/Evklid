@@ -345,12 +345,11 @@ točka: -2,5; 125 | 125 mV | nad levo
 > Naklon je $29{,}6\,\mathrm{mV}$ na dekado, $59{,}2/29{,}6 = 2$ dekadi, torej $10^2 = 100$-krat.
 
 :::simboli
-E | napetost člena oziroma potencial elektrode | E = K + S\log a | V | pogosto v mV
+E | napetost člena oziroma potencial elektrode | E = K + S\log a | V | E°: standardni potencial (a = 1)
 E_\text{člen} | napetost merilnega člena | E_\text{člen} = E_\text{ind} - E_\text{ref} + E_\text{j} | V
 E_\text{ind} | potencial indikatorske elektrode | | V
 E_\text{ref} | potencial referenčne elektrode | | V | stalen med meritvijo
 E_\text{j} | difuzijski potencial na stiku raztopin | | V | navadno nekaj mV
-E^\circ | standardni elektrodni potencial | | V | proti standardni vodikovi elektrodi
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | 8,314
 T | absolutna temperatura | | K
 F | Faradayeva konstanta | | C/mol | 96 485

@@ -197,9 +197,13 @@ Ni. »Ni značilno« ne pomeni »je enako«, ampak le, da podatki razlike ne dok
 
 $$H = \frac{12}{N(N + 1)}\sum_{i=1}^k \frac{R_i^2}{n_i} - 3(N + 1).$$
 
-Ob $H_0$ ima $H$ približno porazdelitev hi-kvadrat s $k - 1$ prostostnimi stopnjami, zavrnemo pri velikih vrednostih. Pri sadikah so vsote rangov $25$ (A), $58{,}5$ (B) in $36{,}5$ (C), zato je $H = \frac{12}{15 \cdot 16} \cdot \frac{5379{,}5}{5} - 48 = 5{,}80$. Kritična vrednost je $5{,}99$, torej $H_0$ tu ne zavrnemo, čeprav jo je ANOVA. Rangi zavržejo del informacije; test potrebuje manj predpostavk, a pri normalnih podatkih nekoliko težje odkrije razliko.
+Ob $H_0$ ima $H$ približno porazdelitev hi-kvadrat s $k - 1$ prostostnimi stopnjami, zavrnemo pri velikih vrednostih. Pri sadikah so vsote rangov $25$ (A), $58{,}5$ (B) in $36{,}5$ (C), zato je $H = \frac{12}{15 \cdot 16} \cdot \frac{5379{,}5}{5} - 48 = 5{,}80$. Kritična vrednost hi-kvadrat je $5{,}99$ ($p = 0{,}055$), torej po tem približku $H_0$ ne zavrnemo, čeprav jo je ANOVA.
 
-**9. Dva faktorja in interakcija.** Višina sadike je odvisna od gnojila *in* od svetlobe. Če raziskujemo oba hkrati in v vsaki kombinaciji ravni zberemo $n$ meritev, naredimo **dvosmerno analizo variance**. Prvi faktor ima $a$ ravni, drugi $b$. Pričakovano povprečje kombinacije razstavimo:
+Približek pa je zanesljiv šele pri večjih skupinah; pri petih meritvah na skupino je grob. Takrat preštejemo vse razporeditve istih rangov v tri skupine po pet: $H \geq 5{,}80$ ima le $4{,}4\,\%$ razporeditev. Ta **natančni** (permutacijski) test $H_0$ pri $\alpha = 0{,}05$ zavrne. Pri majhnih vzorcih zato zahtevamo natančno $p$-vrednost, ob njej pa povemo, da je izid tik ob meji. Pri veliko enakih vrednostih programi $H$ še nekoliko povečajo s popravkom za vezane range (tu na $5{,}91$).
+
+Rangi zavržejo del informacije; test potrebuje manj predpostavk, a pri normalnih podatkih nekoliko težje odkrije razliko.
+
+**9. Dva faktorja in interakcija.** Višina sadike je odvisna od gnojila *in* od svetlobe. Če raziskujemo oba hkrati in v vsaki kombinaciji ravni zberemo $n \geq 2$ meritev, naredimo **dvosmerno analizo variance**. Prvi faktor ima $a$ ravni, drugi $b$. Pričakovano povprečje kombinacije razstavimo:
 
 $$\mu_{ij} = \mu + \tau_i + \beta_j + \gamma_{ij}.$$
 
@@ -639,7 +643,12 @@ vrednost: 2.306^2 | 5.32
 vrednost: (54/3)/(48/16) | 6
 vrednost: 25^2+58.5^2+36.5^2 | 5379.5
 vrednost: 12/(15*16)*(25^2+58.5^2+36.5^2)/5-48 | 5.80
+vrednost: exp(-5.795/2) | 0.055
+vrednost: 5.795/(1-(3*(2^3-2)+2*(3^3-3))/(15^3-15)) | 5.91
 vrednost: 10*(2^2+2^2) | 80
 vrednost: 10*(1.5^2+1.5^2) | 45
 vrednost: 5*((10-10.5-11+12.5)^2+(11-10.5-14+12.5)^2+(12-14.5-11+12.5)^2+(17-14.5-14+12.5)^2) | 20
+vrednost: 80/(64/16) | 20
+vrednost: 45/(64/16) | 11.25
+vrednost: 20/(64/16) | 5
 >>

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -11,7 +11,7 @@ $$\begin{cases} x + y = s_1 \\ x + 1{,}01\,y = s_2 \end{cases}$$
 
 V ponedeljek so odčitali $s_1 = 2{,}00$ in $s_2 = 2{,}01$, torej $x = 1$ in $y = 1$. Uro pozneje je bil drugi signal $2{,}02$. Izračun zdaj pravi $x = 0$ in $y = 2$: acetona ni več, toluena je dvakrat toliko. Signal se je premaknil le za pol odstotka.
 
-Merilnik ni pokvarjen, račun je pravilen. Izločanje neznank pove rešitev, ne pa, koliko ji zaupati. Pri tisočih neznank se pridruži še vprašanje hitrosti. Za hitrost skrbijo **LU razcep** in **iterativne metode**, skrivnost pa razkrije **število občutljivosti**.
+Merilnik ni pokvarjen, račun je pravilen. Izločanje neznank pove rešitev, ne pa, koliko ji zaupati. Pri tisočih neznank se pridruži še vprašanje hitrosti. Za hitrost skrbijo **LU razcep** in **iterativne metode**, zakaj rezultat tako poskoči, pa pove **število občutljivosti**.
 
 ## Razlaga
 
@@ -59,13 +59,13 @@ Kaj smo pridobili? Razcep stane približno $\frac{2}{3}n^3$ operacij, vsaka desn
 
 **Dokaz.** *Pogoj je potreben.* Če je $A = LU$, enaka zveza velja za zgornje leve bloke. Determinanta trikotne matrike je zmnožek diagonale, zato je $D_k = u_{11}u_{22}\cdots u_{kk}$. Ker je $A$ obrnljiva, noben $u_{ii}$ ni $0$ in tudi $D_k \ne 0$.
 
-*Pogoj zadošča.* Prvi pivot je $D_1 = a_{11} \ne 0$. Denimo, da je uspelo prvih $k - 1$ korakov eliminacije. Prištevanje večkratnikov zgornjih vrstic determinant $D_k$ ne spremeni, zato je $k$-ti pivot enak
+*Pogoj zadošča.* Prvi pivot je $D_1 = a_{11} \ne 0$. Denimo, da je uspelo prvih $k - 1$ korakov eliminacije. Prištevanje večkratnikov zgornjih vrstic determinant $D_k$ ne spremeni. Zgornji levi blok je zdaj trikoten, zato je $D_k$ zmnožek prvih $k$ pivotov, $D_{k-1}$ pa prvih $k-1$. Njun količnik je $k$-ti pivot:
 
 $$u_{kk} = \frac{D_k}{D_{k-1}}$$
 
 To ni nič in eliminacija se nadaljuje do konca. Množitelji sestavijo $L$.
 
-*Enoličnost.* Iz $L_1U_1 = L_2U_2$ sledi $L_2^{-1}L_1 = U_2U_1^{-1}$. Leva stran je spodnje trikotna z enicami na diagonali, desna zgornje trikotna. Obe sta zato enaki identiteti in razcepa se ujemata. $\blacksquare$
+*Enoličnost.* Iz $L_1U_1 = L_2U_2$ sledi $L_2^{-1}L_1 = U_2U_1^{-1}$. Leva stran je spodnje trikotna z enicami na diagonali, desna zgornje trikotna. Enaki sta lahko le, če so zunaj diagonale same ničle. Obe sta torej identiteta in razcepa se ujemata. $\blacksquare$
 
 *Preizkus:* ali ima $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ LU razcep? Ne, ker je $D_1 = 0$, čeprav je matrika obrnljiva.
 
@@ -87,7 +87,7 @@ Množitelj je $0{,}0001$. Od druge vrstice odštejemo zelo majhen večkratnik pr
 
 $$\lVert A\rVert = \max_i \sum_{j=1}^{n} |a_{ij}|$$
 
-Zanju velja $\lVert Ax\rVert \le \lVert A\rVert\,\lVert x\rVert$.
+Zanju velja $\lVert Ax\rVert \le \lVert A\rVert\,\lVert x\rVert$, ker v vsaki komponenti vsote $\sum_j a_{ij}x_j$ noben $|x_j|$ ne preseže $\lVert x\rVert$.
 
 **Definicija.** **Število občutljivosti** obrnljive matrike je
 
@@ -118,7 +118,7 @@ podnapis: Drugi signal je {b:.3}, presečišče ({2-100*(b-2):.1}; {100*(b-2):.1
 
 V aplikaciji premakni drsnik za tisočinko: premici na pogled mirujeta, presečišče pa se premakne za desetino.
 
-*Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi. Pomaga kanal, ki topili bolje loči.
+*Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi, ne v računanju.
 
 Kaj zaleže več: dvakrat natančnejši merilnik ali kanal, ki je na toluen občutljivejši za $10\,\%$ namesto za $1\,\%$? Napovej, nato premakni drsnika v skici.
 
@@ -126,7 +126,7 @@ Kaj zaleže več: dvakrat natančnejši merilnik ali kanal, ki je na toluen obč
 opis: Interaktivna skica. Premici x + y = 2 in x + 1,01y = 2,01 se sekata v (1; 1). Če je vsak signal napačen za največ 0,01, je izračunani x lahko kjer koli med −1,01 in 3,01; občutljivost je 404, relativna napaka do 201 %. Učenec spreminja občutljivost drugega kanala na toluen in napako signala. Pri polovični napaki signala ostane 100,5 %, pri koeficientu 1,10 in prvotni napaki pa le 21 %.
 :::
 
-Boljši kanal zmanjša $\kappa(A)$, natančnejši merilnik pa samo $\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
+Več zaleže boljši kanal: približno devetkrat zmanjša $\kappa(A)$. Dvakrat natančnejši merilnik samo razpolovi $\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
 
 **8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taka matrika je **redka**. LU razcep veliko ničel zapolni in pomnilnika lahko zmanjka. Druga pot je izboljševanje približka, kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
 
@@ -387,7 +387,7 @@ točka: 12; -6 | B | pod | polno
 ~ 6 | Predpostavil si eno decimalko na korak. Metoda A jo pridobi šele v štirih korakih.
 > Metoda A v $4$ korakih zmanjša napako za faktor $10$. Za šest takih zmanjšanj potrebuje $6 \cdot 4 = 24$ korakov.
 
-? Strojnica pri umerjanju merilnika sil v sistem z $\kappa(A) = 250$ vstavi meritve z relativno napako $0{,}2\,\%$. Oceni, kolikšna je lahko največ relativna napaka rešitve. Odgovor vpiši v odstotkih.
+? Strojna inženirka pri umerjanju merilnika sil v sistem z $\kappa(A) = 250$ vstavi meritve z relativno napako $0{,}2\,\%$. Oceni, kolikšna je lahko največ relativna napaka rešitve. Odgovor vpiši v odstotkih.
 = 50 % | 1
 ~ 0,2 % | Napaka podatkov se ne prenese nespremenjena; ojača se lahko do $\kappa(A)$-krat.
 ~ 0,5 % | Pri pretvorbi odstotkov si se zmotil za faktor $100$: $250 \cdot 0{,}002 = 0{,}5$, kar je $50\,\%$.

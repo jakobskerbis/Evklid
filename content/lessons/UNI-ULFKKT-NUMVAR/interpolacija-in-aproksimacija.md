@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -88,7 +88,7 @@ $$f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega(x)$$
 
 kjer je $\omega(x) = (x - x_0)(x - x_1) \cdots (x - x_n)$.
 
-**Dokaz.** V vozlih sta obe strani $0$. Če $x$ ni vozel, izberemo konstanto $K$ tako, da je $f(x) - p(x) = K\,\omega(x)$. Funkcija $g(t) = f(t) - p(t) - K\,\omega(t)$ ima potem vsaj $n + 2$ ničel: vse vozle in $x$. Po Rolleovem izreku ima med sosednjima ničlama ničlo odvod, zato ima $g'$ vsaj $n+1$ ničel, $g''$ vsaj $n$ in tako naprej do $g^{(n+1)}$, ki ima vsaj eno ničlo $\xi$. Polinom $p$ po $n+1$ odvajanjih izgine, od $\omega$ pa ostane $(n+1)!$. Iz $0 = f^{(n+1)}(\xi) - K (n+1)!$ izrazimo $K$. $\square$
+**Dokaz.** V vozlih sta obe strani $0$. Če $x$ ni vozel, izberemo konstanto $K$ tako, da je $f(x) - p(x) = K\,\omega(x)$. Funkcija $g(t) = f(t) - p(t) - K\,\omega(t)$ ima potem vsaj $n + 2$ ničel: vse vozle in $x$. Rolleov izrek pravi, da ima odvod med dvema ničlama funkcije vsaj eno ničlo. Zato ima $g'$ vsaj $n+1$ ničel, $g''$ vsaj $n$ in tako naprej do $g^{(n+1)}$, ki ima vsaj eno ničlo $\xi$. Polinom $p$ po $n+1$ odvajanjih izgine, od $\omega$ pa ostane $(n+1)!$. Iz $0 = f^{(n+1)}(\xi) - K (n+1)!$ izrazimo $K$. $\square$
 
 Za premico med sosednjima vozloma v razmiku $h$ je $|\omega(x)|$ največji na sredini in meri $\frac{h^2}{4}$. Če je $|f''(x)| \le M_2$, sledi ocena, ki jo uporabljajo sestavljavci tabel:
 
@@ -161,7 +161,7 @@ $$S' = \sum (r_i - \alpha - \beta x_i)^2 = \sum r_i^2 + \sum (\alpha + \beta x_i
 
 ker mešana člena $-2\alpha\sum r_i$ in $-2\beta\sum x_i r_i$ odpadeta. Vsota je večja od $\sum r_i^2$, razen če je $\alpha + \beta x_i = 0$ za vse $i$. Pri dveh različnih $x_i$ je to mogoče le za $\alpha = \beta = 0$. $\square$
 
-Iz $\sum r_i = 0$ sledi še uporaben preizkus: najboljša premica vedno gre skozi točko povprečij $(\bar{x}, \bar{y})$.
+Prvo normalno enačbo delimo z $N$ in dobimo $c_0 + c_1\bar{x} = \bar{y}$. To je uporaben preizkus: najboljša premica vedno gre skozi točko povprečij $(\bar{x}, \bar{y})$.
 
 :::premisli
 Kolikšen je najmanjši $S$, če premico po najmanjših kvadratih prilagodiš samo dvema točkama z različnima $x$? Kaj ti to pove o razmerju med interpolacijo in aproksimacijo?
@@ -169,7 +169,7 @@ Kolikšen je najmanjši $S$, če premico po najmanjših kvadratih prilagodiš sa
 $S = 0$. Skozi dve točki gre premica točno, zato sta oba ostanka nič. Interpolacija je mejni primer aproksimacije, ko ima model toliko koeficientov, kot je točk. Ničelna vsota kvadratov torej ne dokazuje dobrega modela, lahko pomeni le, da ima model preveč svobode.
 :::
 
-**Kdo posluša napako ene meritve?** Vrnimo se k palici. Vrednost Lagrangeovega polinoma pri $6$ je vsota meritev z utežmi $1$, $-5$, $10$, $-10$ in $5$. Tudi napoved premice je v meritvah linearna, njene uteži pri $6$ pa so le $-0{,}4$; $-0{,}1$; $0{,}2$; $0{,}5$ in $0{,}8$. Najprej napovej, za koliko se premakneta napovedi, če je meritev pri raztezku $3$ za $10\,\mathrm{MPa}$ prevelika. Nato jo premakni z drsnikom in poskusi še s preostalimi štirimi.
+**Koliko napaka ene meritve premakne napoved?** Vrnimo se k palici. Vrednost Lagrangeovega polinoma pri $6$ je vsota meritev, pomnoženih z utežmi $L_i(6)$, to je z $1$, $-5$, $10$, $-10$ in $5$. Tudi napoved premice je v meritvah linearna, njene uteži pri $6$ pa so le $-0{,}4$; $-0{,}1$; $0{,}2$; $0{,}5$ in $0{,}8$. Najprej napovej, za koliko se premakneta napovedi, če je meritev pri raztezku $3$ za $10\,\mathrm{MPa}$ prevelika. Nato jo premakni z drsnikom in poskusi še s preostalimi štirimi.
 
 :::skica napaka-meritve/palica
 opis: Interaktivna skica. Pet meritev napetosti iz uvoda, polinom četrte stopnje skozi vse točke in premica najmanjših kvadratov; pri raztezku 6 napovesta 482 in 421,1 MPa. Učenec izbere meritev in ji z drsnikom doda napako do 10 MPa. Če je meritev pri raztezku 3 prevelika za 10 MPa, se napoved polinoma poveča za 100 MPa, napoved premice pa le za 2 MPa.
@@ -183,7 +183,7 @@ Splošno: model $c_0\varphi_0(x) + \dots + c_m\varphi_m(x)$ določa matrika $\Ph
 
 $$\Phi^T\Phi\,c = \Phi^T y$$
 
-Če so stolpci matrike $\Phi$ linearno neodvisni, ima natanko eno rešitev. Matrika $\Phi^T\Phi$ je lahko slabo pogojena, zato programi pri višjih stopnjah raje uporabijo razcep $\Phi = QR$ (stolpci $Q$ so ortonormirani, $R$ je zgornje trikotna) in rešijo $Rc = Q^T y$.
+Če so stolpci matrike $\Phi$ linearno neodvisni, ima natanko eno rešitev. Matrika $\Phi^T\Phi$ je lahko slabo pogojena (majhna napaka v podatkih močno spremeni rešitev), zato programi pri višjih stopnjah raje uporabijo razcep $\Phi = QR$ (stolpci $Q$ so ortonormirani, $R$ je zgornje trikotna) in rešijo $Rc = Q^T y$.
 
 Eksponentni model $y = A e^{bx}$ v koeficientih ni linearen. Pomaga logaritem, saj velja $\ln y = \ln A + b x$. Točkam $(x_i, \ln y_i)$ prilagodimo premico. Temu pravimo **linearizacija**. Pri tem ne zmanjšujemo več kvadratov ostankov za $y$, ampak za $\ln y$, zato je rezultat nekoliko drugačen kot pri neposrednem prilagajanju.
 

@@ -5,76 +5,111 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Etanol in dimetileter imata isto bruto formulo, $\mathrm{C_2H_6O}$, in isto molsko maso. Etanol vre pri $78\,^\circ\mathrm{C}$, dimetileter pri $-24\,^\circ\mathrm{C}$: razlika je več kot $100\,^\circ\mathrm{C}$. Enaka atoma kisika, enako število atomov, popolnoma drugačna snov. Prvi je tekočina, s katero razkužuješ roke, drugi plin, ki ga stisneš v pršilo.
+Na vajah iz izolacije naravnih snovi sošolka trdi: »Nikotin je organska molekula, zato ga iz vodnega izvlečka tobaka potegne vsako organsko topilo. pH pri tem ni pomemben.« Izvleček je zakisan, zato ga stresa z etrom zaman: v etru ne najde skoraj ničesar. Ko isti izvleček ubazi, gre poskus gladko.
 
-Ta razlika ni zanimivost, ampak orodje. Ko v recepturi kreme izbiraš topilo, ko v obratu ločuješ zmes po vreliščih, ko načrtuješ, v kateri obliki bo zdravilo prešlo celično membrano, vsakič odločaš prav o tem: koliko vodikovih vezi lahko molekula tvori, kako polarna je in ali ima skupino, ki sprejme ali odda proton.
+Trditev je torej napačna, molekula pa pri tem ni izgubila niti enega ogljika. Kaj se je spremenilo? Odgovor je v dušikovem elektronskem paru, ki v kislem veže proton.
 
-Alkoholi, etri in amini so tri skupine, v katerih je ogljikov skelet vezan na kisik ali dušik z enojno vezjo. Iz njih je narejena večina topil, veliko konzervansov, skoraj vsa zdravila z dušikom in trdilci za epoksidne smole. V tej skupini je tudi tista lastnost, ki je ogljikovodiki nimajo: **kislinsko-bazno obnašanje**. Alkohol lahko odda proton, amin ga sprejme. Zato se njihova topnost, naboj in reaktivnost spreminjajo s pH, in zato jih znamo ločiti, očistiti in pripraviti v obliki, ki je obstojna.
+Isto se dogaja v celici. Stranska veriga lizina je amin in nosi pozitivni naboj, zato se beljakovina prime DNA. Serin je alkohol in sprejme fosfatno skupino. Lokalni anestetik prehaja membrano le, dokler ni protoniran. Kdor razume OH, OR in $\mathrm{NH_2}$, zna napovedati topnost, naboj in reaktivnost biološke molekule.
 
 ## Razlaga
 
-**Začnimo pri skušnjavi, da sta OH in OR skoraj isto.** Oboje je kisik z dvema vezema, torej bi pričakovali podobni snovi. Prav v tem je napaka: v skupini $\mathrm{O{-}H}$ je na kisiku vodik, ki ga molekula lahko **odda** drugi molekuli, in prav ta vodik tvori vodikovo vez. V etru so na kisiku dva ogljika; eter vodikovo vez lahko samo **sprejme**, ne pa tudi da. Druga napaka iste vrste je, da je vsak dušik enako bazičen. Oboje bomo popravili s števili.
-
-**Definicija.** **Alkohol** je spojina s hidroksilno skupino $\mathrm{OH}$, vezano na nasičen ($sp^3$) ogljikov atom. Če je $\mathrm{OH}$ vezana na aromatski obroč, govorimo o **fenolu**. **Eter** je spojina, v kateri sta na isti kisikov atom vezana dva ogljikova atoma ($\mathrm{R{-}O{-}R'}$). **Amin** je derivat amoniaka, v katerem je ena, dve ali tri vezi $\mathrm{N{-}H}$ zamenjanih z vezmi $\mathrm{N{-}C}$; po številu teh vezi je amin primaren ($\mathrm{RNH_2}$), sekundaren ($\mathrm{R_2NH}$) ali terciaren ($\mathrm{R_3N}$). Sol s štirimi vezmi $\mathrm{N{-}C}$ je **kvartarna amonijeva sol** in je trajno pozitivno nabita.
-
-Razvrstitev alkohola (primaren, sekundaren, terciaren) pove, koliko ogljikov je vezanih na *tisti* ogljik, ki nosi $\mathrm{OH}$; pri aminu pa, koliko ogljikov je vezanih na *dušik*. To je pogost vir zmede pri izpitnih nalogah.
-
-**Vodikova vez odloča o vrelišču in topnosti.** Primerjaj tri snovi s podobno molsko maso:
+**1. Tri molekule skoraj enake mase.** Primerjaj vrelišča:
 
 | spojina | $M$ [g/mol] | $T_\text{v}$ [°C] |
 |---|---|---|
-| propan | $44$ | $-42$ |
-| dimetileter | $46$ | $-24$ |
-| etanol | $46$ | $78$ |
+| propan, $\mathrm{CH_3CH_2CH_3}$ | $44$ | $-42$ |
+| dimetileter, $\mathrm{CH_3OCH_3}$ | $46$ | $-24$ |
+| etanol, $\mathrm{CH_3CH_2OH}$ | $46$ | $78$ |
 
-Propan nima polarne vezi. Dimetileter ima polaren kisik, zato dipol-dipolni privlak dvigne vrelišče za $18\,^\circ\mathrm{C}$. Etanol pa tvori vodikove vezi s samim seboj, zato mora vrelišče prekoračiti še energijo teh vezi. V vodi se oba, eter in alkohol, dobro topita, dokler je veriga kratka: oba sprejmeta vodikovo vez vode. Amini so vmes: vez $\mathrm{N{-}H}$ je šibkejši donor kot $\mathrm{O{-}H}$ (dušik je manj elektronegativen), zato ima metilamin vrelišče $-6\,^\circ\mathrm{C}$, metanol pa $65\,^\circ\mathrm{C}$. Terciarni amin vodikove vezi ne more dati, lahko pa jo sprejme.
-
-**Kislost.** Alkohol odda proton s kisika: $\mathrm{ROH} \rightleftharpoons \mathrm{RO^-} + \mathrm{H^+}$, z $\text{p}K_\text{a}$ okoli $16$ (etanol $15{,}9$). Fenol ima $\text{p}K_\text{a} \approx 10{,}0$, torej je približno milijonkrat močnejša kislina, ker se negativni naboj fenoksida razporedi po obroču (resonanca). Posledica za delo v laboratoriju: fenol se v raztopini $\mathrm{NaOH}$ raztopi kot sol, navaden alkohol pa ne. Alkoksid $\mathrm{RO^-}$ pripravimo z natrijem ali s hidridom, ne z $\mathrm{NaOH}$.
-
-**Nastanek in reakcije alkoholov.** Pripravimo jih na tri načine: z adicijo vode na alken (kislina kot katalizator, $\mathrm{OH}$ na bolj substituiran ogljik), z zamenjavo halogena ($\mathrm{R{-}X} + \mathrm{OH^-}$) in z redukcijo karbonilne skupine. Reagirajo pa kot: (1) kislina, ki da alkoksid; (2) nukleofil, ki napade elektrofilni ogljik; (3) substrat, v katerem $\mathrm{OH}$ po protonaciji izstopi kot voda in nastane halogenid ali, pri segrevanju, alken; (4) snov, ki jo oksidant pretvori — primarni alkohol v aldehid in naprej v karboksilno kislino, sekundarni v keton, terciarni pa brez cepitve vezi $\mathrm{C{-}C}$ ne oksidira, ker na ogljiku z $\mathrm{OH}$ ni vodika.
+Polarna vez $\mathrm{C{-}O}$ dvigne vrelišče le za $18\,^\circ\mathrm{C}$, vodik na kisiku pa za nadaljnjih $102\,^\circ\mathrm{C}$. Vzorec ima ime: **vodikova vez**. Alkohol jo daje in sprejema, eter jo lahko samo sprejme. Zato se oba s kratko verigo dobro topita v vodi, visoko vrelišče pa ima le alkohol.
 
 :::premisli
-Terciarni alkohol z oksidantom ne reagira, terciarni amin pa z $\mathrm{H_2O_2}$ zlahka da $N$-oksid. Zakaj se tu »terciaren« obnese različno?
+Metanol ($M = 32\,\mathrm{g/mol}$) vre pri $65\,^\circ\mathrm{C}$. Metilamin ($M = 31\,\mathrm{g/mol}$) ima vezi $\mathrm{N{-}H}$. Napovej, ali vre višje ali nižje od metanola.
 ---
-Pri alkoholu oksidacija zahteva odcep vodika z ogljika, ki nosi $\mathrm{OH}$; terciarni alkohol ga nima. Pri aminu oksidant napade prost elektronski par na dušiku, ki ga ima tudi terciarni amin; nobenega vodika ni treba odcepiti.
+Precej nižje, pri $-6\,^\circ\mathrm{C}$. Dušik je manj elektronegativen od kisika, zato je vez $\mathrm{N{-}H}$ manj polarna in vodikova vez šibkejša.
 :::
 
-**Etri: Williamsonova sinteza in inertnost.** Eter nastane iz alkoksida in halogenida po $\mathrm{S_N2}$, torej z napadom kisika z nasprotne strani, kot izstopa halogenid:
+**Definicija.** **Alkohol** ima skupino $\mathrm{OH}$ na nasičenem ($sp^3$) ogljiku; če je $\mathrm{OH}$ na aromatskem obroču, je spojina **fenol**. **Eter** ima na istem kisiku dva ogljikova ostanka, $\mathrm{R{-}O{-}R'}$. **Amin** je derivat amoniaka, v katerem so en, dva ali trije vodiki zamenjani z alkilnimi ali arilnimi skupinami.
+
+Pri alkoholu primarni, sekundarni ali terciarni pove, koliko ogljikov je vezanih na *ogljik* z $\mathrm{OH}$. Pri aminu štejemo ogljike na *dušiku*: $\mathrm{RNH_2}$, $\mathrm{R_2NH}$, $\mathrm{R_3N}$. Zato je $\mathrm{(CH_3)_3COH}$ terciarni alkohol, $\mathrm{(CH_3)_3CNH_2}$ pa primarni amin. Ion $\mathrm{R_4N^+}$ je **kvarterni amonijev ion** in je nabit pri vsakem pH.
+
+**2. Kislost.** Etanol ima $\text{p}K_\text{a} = 15{,}9$, fenol $10{,}0$. Fenol je skoraj milijonkrat močnejša kislina, ker se negativni naboj fenoksida z resonanco razporedi po obroču. V raztopini $\mathrm{NaOH}$ se zato fenol raztopi kot sol, etanol pa ostane skoraj ves neioniziran. Alkoksid $\mathrm{RO^-}$ pripravimo z natrijem ali $\mathrm{NaH}$.
+
+**3. Priprava alkoholov.**
+
+- *Iz alkena:* $\mathrm{H_2O/H^+}$ da $\mathrm{OH}$ na bolj substituiranem ogljiku (Markovnikov); hidroboriranje in oksidacija na manj substituiranem.
+- *Z redukcijo:* aldehid da primarni, keton sekundarni alkohol ($\mathrm{NaBH_4}$); estre in kisline reducira $\mathrm{LiAlH_4}$ do primarnih.
+- *Z Grignardovim reagentom* $\mathrm{RMgX}$: metanal da primarni, drug aldehid sekundarni, keton terciarni alkohol. Reagent uniči vsaka spojina z vezjo $\mathrm{O{-}H}$.
+- *Iz halogenida* z $\mathrm{OH^-}$ ($\mathrm{S_N2}$), uporabno pri metilnih in primarnih.
+
+**4. Reakcije alkoholov.** $\mathrm{OH^-}$ je slaba izstopajoča skupina. Najprej jo moramo spremeniti v boljšo: s protonacijo izstopi kot voda, s $\mathrm{SOCl_2}$ ali $\mathrm{PBr_3}$ kot del anorganskega estra.
+
+| reagent | produkt | opomba |
+|---|---|---|
+| $\mathrm{HBr}$ | $\mathrm{RBr}$ | terc. $\mathrm{S_N1}$, prim. $\mathrm{S_N2}$ |
+| $\mathrm{H_2SO_4}$, segrevanje | alken | pretežno bolj substituiran |
+| PCC | aldehid ali keton | aldehid ostane |
+| $\mathrm{H_2CrO_4}$ | kislina ali keton | prim. do kisline |
+| $\mathrm{R'COOH}$, $\mathrm{H^+}$ | ester | ravnotežje |
+
+Terciarni alkohol se v teh pogojih ne oksidira, ker ogljik z $\mathrm{OH}$ nima vodika, ki bi se odcepil. V jetrih enako pot (etanol → etanal → etanojska kislina) opravita encima dehidrogenazi z $\mathrm{NAD^+}$.
+
+**5. Etri.** Pri **Williamsonovi sintezi** alkoksid ali fenoksid napade halogenid po $\mathrm{S_N2}$:
 
 :::risba skica
-opis: Shema Williamsonove sinteze. Levo stojita natrijev fenoksid in 2-kloroetanol, puščica proti desni je označena z odcepom natrijevega klorida, desno je produkt 2-fenoksietanol. Pod puščico piše, da kisik fenoksida napade ogljik z nasprotne strani od klora.
-območje: 0; 0 .. 16; 5
-enota: 40
-napis: 3,6; 3,4 | C_6H_5–O⁻ Na⁺  +  Cl–CH_2CH_2–OH | sredina
-puščica: 7,4; 3,4 -> 9,4; 3,4 | – NaCl | nad | modra
-napis: 12,6; 3,4 | C_6H_5–O–CH_2CH_2–OH | sredina
-napis: 8,4; 2,3 | kisik napade ogljik z nasprotne strani od klora | sredina | siva
-napis: 8,4; 1,2 | zato s terciarnim halogenidom namesto etra nastane alken | sredina | siva
+opis: Williamsonova sinteza 2-fenoksietanola. Kisik fenoksida napade ogljik z leve, klor izstopi na desno. Spodaj je produkt, v katerem je kisik vezan na dva ogljika.
+območje: 0; 0 .. 16; 7,4
+enota: 19
+napis: 2; 5 | C_6H_5–O⁻ | sredina
+puščica: 4; 5 -> 6,4; 5 | napad | nad | modra
+napis: 7,6; 5 | CH_2 | sredina
+črta: 7,6; 5,6 -> 7,6; 6,3 | siva
+napis: 7,6; 6,8 | CH_2OH | sredina
+črta: 8,7; 5 -> 10,4; 5 | siva
+napis: 11,1; 5 | Cl | sredina
+puščica: 12; 5 -> 15; 5 | izstop | nad | rdeča
+puščica: 7,6; 4,2 -> 7,6; 2,2 | S_N2, – Cl⁻ | desno | siva
+napis: 7,6; 1,3 | C_6H_5–O–CH_2CH_2–OH | sredina
 :::
 
-**Izrek (izbira partnerjev pri Williamsonovi sintezi).** Če želimo nesimetričen eter $\mathrm{R{-}O{-}R'}$, mora biti halogenid metilni ali primaren, alkoksid pa poljuben. **Dokaz.** Korak je $\mathrm{S_N2}$; njegova hitrost pada z razvejanostjo ogljika, ki ga nukleofil napade, ker substituenti zastirajo pot. Pri sekundarnem in posebej terciarnem halogenidu postane konkurenčna $\mathrm{E2}$ ($\mathrm{RO^-}$ je tudi baza), zato dobimo alken. Ker je izbira para proste narave, vedno obstaja razporeditev, v kateri je napadeni ogljik manj substituiran; to izberemo. $\square$
+**Pravilo (izbira partnerjev).** Halogenid naj bo metilni ali primaren, bolj razvejani del naj pride iz alkoksida. **Utemeljitev.** Hitrost $\mathrm{S_N2}$ pada z razvejanostjo napadenega ogljika, ker skupine zastirajo pot. Alkoksid je tudi močna baza, zato s terciarnim halogenidom poteče $\mathrm{E2}$ in nastane alken. Arilni halogenid po $\mathrm{S_N2}$ ne reagira, zato mora aromatski del vedno priti iz fenoksida. Etra z dvema terciarnima skupinama tako ne moremo pripraviti.
 
-Etri so sicer skoraj neaktivni: nimajo kislega vodika, niso dobri nukleofili in jih baze, oksidanti ter reducenti pustijo pri miru. Zato so topila ($\mathrm{Et_2O}$, THF). Cepi jih le močna kislina ($\mathrm{HI}$, $\mathrm{HBr}$): kisik se protonira, nato z njega izstopi alkohol — pri primarnem ogljiku po $\mathrm{S_N2}$, pri terciarnem po $\mathrm{S_N1}$ prek karbokationa. Nevarna lastnost pri delu: etri na zraku počasi tvorijo **perokside**, ki ob destilaciji do suhega eksplodirajo; zato se etrna topila preverjajo in stabilizirajo. Napet triatomni eter, **epoksid**, je izjema od inertnosti: obroč je pod napetostjo, zato ga odpre že zmeren nukleofil.
+Etri so slabo reaktivni, zato so dobra topila. Cepita jih koncentrirana $\mathrm{HI}$ in $\mathrm{HBr}$: kisik se protonira, nato halogenid napade manj oviran ogljik ($\mathrm{S_N2}$), terciarni ostanek pa izstopi kot karbokation ($\mathrm{S_N1}$). Na zraku etri počasi tvorijo eksplozivne **perokside**, zato jih nikoli ne destiliramo do suhega. Izjema je **epoksid**: napeti tričlenski obroč odprejo že zmerni nukleofili.
 
-**Bazičnost aminov.** Amin sprejme proton s prostim elektronskim parom na dušiku. Jakost opišemo s $\text{p}K_\text{a}$ *konjugirane kisline* $\mathrm{BH^+}$ (večji $\text{p}K_\text{a}(\mathrm{BH^+})$ pomeni močnejšo bazo): metilamin $10{,}6$, amoniak $9{,}2$, anilin $4{,}6$, amid okoli $0$. Alkilna skupina odda nekaj elektronske gostote in stabilizira nastali kation, zato je alkilamin močnejša baza od amoniaka. Pri anilinu je prosti par delno vključen v aromatski obroč; če bi dušik sprejel proton, bi ta delokalizacija izginila, zato je anilin milijonkrat šibkejša baza. Pri amidu je par v konjugaciji s karbonilno skupino in amid praktično ni baza. V vodi vrstni red ni čisto enostaven: trimetilamin je šibkejša baza od dimetilamina, ker ima protonirana oblika manj vezi $\mathrm{N{-}H}$ za hidratacijo.
+**6. Bazičnost aminov.** Jakost baze $\mathrm{B}$ podamo s $\text{p}K_\text{a}$ njene konjugirane kisline $\mathrm{BH^+}$. Preden prebereš pravilo, poišči vzorec:
+
+| spojina | $\text{p}K_\text{a}(\mathrm{BH^+})$ | prosti par na N |
+|---|---|---|
+| metilamin | $10{,}6$ | na dušiku |
+| amoniak | $9{,}2$ | na dušiku |
+| anilin | $4{,}6$ | delno v obroču |
+| acetamid | okoli $0$ | v konjugaciji s $\mathrm{C{=}O}$ |
+
+**Pravilo.** Bolj ko je prosti elektronski par na voljo, močnejša je baza. Alkilna skupina odriva elektrone in stabilizira kation, zato je metilamin močnejši od amoniaka. Pri anilinu bi protonacija ukinila delokalizacijo para v obroč, zato je anilin milijonkrat šibkejša baza od metilamina. V amidu je par vezan v konjugacijo s karbonilno skupino; amid v vodi ni baza in se v močni kislini protonira na kisiku.
 
 :::premisli
-Vzemi amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$. Napovej, kolikšen delež molekul je v obliki proste (nenabite) baze pri pH $8{,}7$ — več ali manj kot desetina?
+Piridin in pirol sta oba aromatska in imata dušik v obroču. Piridin je baza ($\text{p}K_\text{a}(\mathrm{BH^+}) = 5{,}2$), pirol praktično ne. Zakaj?
 ---
-Manj kot desetina: natančno $1/(1+10^{1}) = 0{,}0909$, torej $9{,}1\,\%$. Eno enoto pod $\text{p}K_\text{a}$ je razmerje $[\mathrm{BH^+}]:[\mathrm{B}] = 10:1$.
+Pri pirolu je prosti par del aromatskega seksteta; protonacija bi uničila aromatičnost. Pri piridinu leži par v ravnini obroča, v orbitali $sp^2$, in ni del seksteta, zato je na voljo za proton.
 :::
 
-**Izpeljava (delež proste baze).** Za ravnotežje $\mathrm{BH^+} \rightleftharpoons \mathrm{B} + \mathrm{H^+}$ velja $K_\text{a} = \dfrac{[\mathrm{B}][\mathrm{H^+}]}{[\mathrm{BH^+}]}$, torej $\dfrac{[\mathrm{BH^+}]}{[\mathrm{B}]} = \dfrac{[\mathrm{H^+}]}{K_\text{a}}$. Delež proste baze je
+**7. Delež nenabite oblike.** **Izpeljava.** Za $\mathrm{BH^+} \rightleftharpoons \mathrm{B} + \mathrm{H^+}$ velja $K_\text{a} = \dfrac{[\mathrm{B}][\mathrm{H^+}]}{[\mathrm{BH^+}]}$, zato je $\dfrac{[\mathrm{BH^+}]}{[\mathrm{B}]} = \dfrac{[\mathrm{H^+}]}{K_\text{a}} = 10^{\text{p}K_\text{a} - \text{pH}}$. Delež proste baze je
 
 $$f = \frac{[\mathrm{B}]}{[\mathrm{B}] + [\mathrm{BH^+}]} = \frac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$$
 
-Enak račun velja za kislino (alkohol, fenol), le da je tam nenabita oblika $\mathrm{HA}$ in je delež nenabitega $1/(1+10^{\text{pH}-\text{p}K_\text{a}})$. Pri pH $= \text{p}K_\text{a}$ je $f = 0{,}5$, na vsako enoto razlike se razmerje spremeni za faktor $10$. $\square$
+Pri $\text{pH} = \text{p}K_\text{a}$ je $f = 0{,}5$, na vsako enoto razlike se razmerje oblik spremeni za faktor $10$. $\square$ Pri fenolu je nenabita kislina, zato se predznak v eksponentu obrne.
 
-**Izrek (ekstrakcija z nadzorom pH).** Naj bo $P$ porazdelitveni koeficient nenabite oblike med organsko in vodno fazo in $f$ delež nenabite oblike v vodni fazi. Pri enakih prostorninah faz je porazdelitveno razmerje $D = P \cdot f$, delež snovi, ki po $n$ zaporednih ekstrakcijah ostane v vodni fazi, pa $\left(\dfrac{1}{D+1}\right)^{n}$. **Dokaz.** Nabita oblika v organsko fazo praktično ne prehaja, zato je $D = \dfrac{c_\text{org}}{c_\text{vod,skupno}} = \dfrac{P\,[\mathrm{B}]_\text{vod}}{[\mathrm{B}]_\text{vod}/f} = P f$. V eni stopnji se snov razdeli v razmerju $D : 1$, torej v vodni fazi ostane delež $1/(D+1)$; stopnje so neodvisne, zato se deleži množijo. $\square$
+**8. Ekstrakcija, vodena s pH.** Naj bo $P$ porazdelitveni koeficient nenabite oblike med organsko in vodno fazo. **Izrek.** Če nabita oblika v organsko fazo ne prehaja, je porazdelitveno razmerje $D = P \cdot f$. Po $k$ ekstrakcijah z enako prostornino svežega topila v vodi ostane delež $\left(\dfrac{1}{D+1}\right)^{k}$. **Dokaz.** V vodi je skupna koncentracija $[\mathrm{B}]/f$, v organski fazi $P[\mathrm{B}]$, razmerje je $Pf$. Pri enakih prostorninah se snov razdeli kot $D : 1$, v vodi ostane $1/(D+1)$; vsaka naslednja stopnja ta delež znova pomnoži. $\square$
 
-Ta izrek je vsakdanje orodje: amin spereš v vodo s kislino, nečistoče pustiš v organski fazi, nato vodno fazo ubaziš in amin ekstrahiraš nazaj.
+Sošolkina zmota je s tem pojasnjena: v kislem je $f$ skoraj $0$, zato je tudi $D$ skoraj $0$, naj bo $P$ še tako velik.
 
-**Priprava aminov.** Neposredna alkilacija amoniaka z $\mathrm{R{-}X}$ je slaba izbira: produkt je boljši nukleofil od izhodne snovi, zato reagira naprej in dobimo zmes primarnega, sekundarnega, terciarnega amina in kvartarne soli. Uporabnejša sta **reduktivno aminiranje** (karbonilna spojina + amin dasta imin, ki ga reduciramo) in **redukcija** nitro skupine ($\mathrm{Ar{-}NO_2} \to \mathrm{Ar{-}NH_2}$) ali nitrila. Reakcije aminov: nastanek soli s kislino (trdna, obstojna, topna v vodi — zato je večina zdravilnih učinkovin z dušikom v obliki hidroklorida), aciliranje v amid, Hofmannova eliminacija kvartarne soli in oksidacija v $N$-oksid.
+**9. Priprava in reakcije aminov.** Alkilacija amoniaka z $\mathrm{RX}$ je slaba pot: nastali amin je boljši nukleofil od amoniaka in reagira naprej do zmesi vseh stopenj. Boljše poti so:
+
+- *reduktivno aminiranje:* aldehid ali keton z aminom da imin, ki ga reduciramo z $\mathrm{NaBH_3CN}$;
+- *redukcija* nitrila ali amida z $\mathrm{LiAlH_4}$ in nitroarena ($\mathrm{ArNO_2} \to \mathrm{ArNH_2}$);
+- *Gabrielova sinteza* s ftalimidom, ki da samo primarni amin.
+
+Amin s kislino tvori sol, s kislinskim kloridom amid, s halogenidom višje amine. Primarni arilamin z $\mathrm{NaNO_2/HCl}$ pri $0$–$5\,^\circ\mathrm{C}$ da diazonijevo sol, izhodišče za azobarvila. Kvarterni amonijev hidroksid pri segrevanju po Hofmannu odcepi amin in da pretežno *manj* substituiran alken.
 
 ## Rešeni primeri
 
@@ -92,8 +127,8 @@ $n = \dfrac{m}{M}$, $m = \eta \cdot n \cdot M$, $m_\text{kreme} = \dfrac{m}{w}$
 **Rešitev:**
 
 1. Množina fenola, ker je razmerje v enačbi $1:1$: $n = \dfrac{9{,}41\,\mathrm{g}}{94{,}11\,\mathrm{g/mol}} = 0{,}1000\,\mathrm{mol}$.
-2. Teoretična masa produkta, če bi vsa molekula prešla v eter: $m_\text{teor} = 0{,}1000\,\mathrm{mol} \cdot 138{,}16\,\mathrm{g/mol} = 13{,}82\,\mathrm{g}$.
-3. Dejanska masa, ker se $10\,\%$ izgubi (eliminacija, hidroliza, izguba pri izolaciji): $m = 0{,}90 \cdot 13{,}82\,\mathrm{g} = 12{,}44\,\mathrm{g}$.
+2. Teoretična masa produkta, če bi ves fenoksid prešel v eter: $m_\text{teor} = 0{,}1000\,\mathrm{mol} \cdot 138{,}16\,\mathrm{g/mol} = 13{,}82\,\mathrm{g}$.
+3. Dejanska masa, ker se $10\,\%$ izgubi (stranske reakcije, izolacija): $m = 0{,}90 \cdot 13{,}82\,\mathrm{g} = 12{,}44\,\mathrm{g}$.
 4. Masa kreme: $m_\text{kreme} = \dfrac{12{,}44\,\mathrm{g}}{0{,}010} = 1244\,\mathrm{g}$.
 5. Odgovor: dobimo $12{,}44\,\mathrm{g}$ 2-fenoksietanola, kar zadošča za približno $1{,}24\,\mathrm{kg}$ kreme.
 
@@ -113,32 +148,32 @@ $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$
 1. Zdravo tkivo: eksponent je $7{,}9 - 7{,}4 = 0{,}5$, torej $10^{0{,}5} = 3{,}162$ in $f_1 = \dfrac{1}{1 + 3{,}162} = 0{,}2403$, to je $24{,}0\,\%$.
 2. Vneto tkivo: eksponent je $7{,}9 - 6{,}5 = 1{,}4$, torej $10^{1{,}4} = 25{,}12$ in $f_2 = \dfrac{1}{1 + 25{,}12} = 0{,}03829$, to je $3{,}83\,\%$.
 3. Razmerje, ker se oba deleža nanašata na isto skupno koncentracijo: $\dfrac{f_1}{f_2} = \dfrac{0{,}2403}{0{,}03829} = 6{,}28$.
-4. Odgovor: v zdravem tkivu je prosta baza $24{,}0\,\%$ učinkovine, v vnetem $3{,}83\,\%$, torej je oblike, ki prehaja membrano, približno $6{,}3$-krat manj. Vneto tkivo je kislo, zato je amin v njem skoraj ves protoniran.
+4. Odgovor: v zdravem tkivu je prosta baza $24{,}0\,\%$ učinkovine, v vnetem $3{,}83\,\%$. Oblike, ki prehaja membrano, je torej približno $6{,}3$-krat manj. Vneto tkivo je kislo, zato je amin v njem skoraj ves protoniran.
 
 ### Primer 3 (izpitna raven): čiščenje amina z ekstrakcijo, voden s pH
 
-Surovi produkt vsebuje $0{,}0500\,\mathrm{mol}$ amina ($M = 121{,}18\,\mathrm{g/mol}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $P = 80$) in $0{,}0500\,\mathrm{mol}$ nevtralne nečistoče — aromatskega etra s $P = 300$, ki se ne protonira — raztopljenih v $100\,\mathrm{mL}$ dietiletra. Zmes dvakrat spiramo s $100\,\mathrm{mL}$ vodne kisline (pH $1$), združeni vodni fazi ubazimo na pH $13$ in dvakrat ekstrahiramo s $100\,\mathrm{mL}$ etra. Izračunaj maso izoliranega amina in njegovo molsko čistost.
+Surovi produkt vsebuje $0{,}0500\,\mathrm{mol}$ amina ($M = 121{,}18\,\mathrm{g/mol}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $P = 80$) in $0{,}0500\,\mathrm{mol}$ nevtralne nečistoče — aromatskega etra s $P = 300$, ki se ne protonira — raztopljenih v $100\,\mathrm{mL}$ dietiletra. Raztopino dvakrat ekstrahiramo s po $100\,\mathrm{mL}$ vodne kisline (pH ostane $1$). Združeni vodni fazi ($200\,\mathrm{mL}$) ubazimo na pH $13$ in dvakrat ekstrahiramo s po $200\,\mathrm{mL}$ svežega etra. Izračunaj maso izoliranega amina in njegovo čistost (množinski delež v izolirani zmesi).
 
-**Podatki:** $n_0(\mathrm{B}) = n_0(\text{eter}) = 0{,}0500\,\mathrm{mol}$, $P(\mathrm{B}) = 80$, $P(\text{eter}) = 300$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $\text{pH}_\text{spiranje} = 1$, $\text{pH}_\text{ekstrakcija} = 13$, enake prostornine faz, $n = 2$ stopnji
-**Iščemo:** maso amina $m$ in molsko čistost
+**Podatki:** $n_0(\mathrm{B}) = n_0(\text{eter}) = 0{,}0500\,\mathrm{mol}$, $P(\mathrm{B}) = 80$, $P(\text{eter}) = 300$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $\text{pH}_\text{spiranje} = 1$, $\text{pH}_\text{ekstrakcija} = 13$, v vsaki stopnji enaki prostornini faz, $k = 2$
+**Iščemo:** maso amina $m$ in množinski delež amina $x_\mathrm{B}$
 
 :::formula
-$D = P \cdot f$, $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$, delež v vodni fazi po $n$ stopnjah $= \left(\dfrac{1}{D+1}\right)^{n}$
+$D = P \cdot f$, $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$, delež v vodni fazi po $k$ stopnjah: $\left(\dfrac{1}{D+1}\right)^{k}$
 :::
 
 **Rešitev:**
 
 1. Spiranje s kislino, amin: pri pH $1$ je $f = 1/(1+10^{8{,}7}) = 2{,}0 \cdot 10^{-9}$, torej $D = 80 \cdot 2{,}0 \cdot 10^{-9} = 1{,}6 \cdot 10^{-7}$. V organski fazi ostane delež $D/(D+1) \approx 1{,}6 \cdot 10^{-7}$, kar je zanemarljivo: amin je kot sol praktično v celoti v vodi.
-2. Spiranje, nečistoča: eter se ne protonira, zato je $D = P = 300$ in v organski fazi po dveh spiranjih ostane $(300/301)^2 = 0{,}99337$. V vodo torej preide $1 - 0{,}99337 = 0{,}00663$, to je $0{,}663\,\%$ nečistoče; organsko fazo zavržemo.
+2. Spiranje, nečistoča: eter se ne protonira, zato je $D = P = 300$ in v organski fazi po dveh spiranjih ostane delež $(300/301)^2 = 0{,}99337$. V vodo torej preide $1 - 0{,}99337 = 0{,}00663$, to je $0{,}663\,\%$ nečistoče; organsko fazo zavržemo.
 3. Ekstrakcija pri pH $13$, amin: $f = 1/(1+10^{-3{,}3}) = 0{,}9995$, torej $D = 80 \cdot 0{,}9995 = 79{,}96$. V eter preide delež $1 - \left(\dfrac{1}{80{,}96}\right)^{2} = 0{,}99985$.
 4. Množina izoliranega amina: $n = 0{,}99985 \cdot 0{,}0500\,\mathrm{mol} = 0{,}049992\,\mathrm{mol}$, masa $m = 0{,}049992\,\mathrm{mol} \cdot 121{,}18\,\mathrm{g/mol} = 6{,}06\,\mathrm{g}$.
 5. Nečistoča, ki jo potegnemo nazaj: od $0{,}00663 \cdot 0{,}0500\,\mathrm{mol} = 3{,}32 \cdot 10^{-4}\,\mathrm{mol}$ v vodi se pri $P = 300$ skoraj vsa vrne v eter.
-6. Molska čistost: $\dfrac{0{,}049992}{0{,}049992 + 0{,}000332} = 0{,}9934$, torej $99{,}34\,\%$.
-7. Odgovor: izoliramo $6{,}06\,\mathrm{g}$ amina z molsko čistostjo $99{,}3\,\%$. Ločba deluje, ker sta kislo spiranje in bazična ekstrakcija stikali, ki ju ima samo amin.
+6. Čistost: $x_\mathrm{B} = \dfrac{0{,}049992}{0{,}049992 + 0{,}000332} = 0{,}9934$, torej $99{,}34\,\%$.
+7. Odgovor: izoliramo $6{,}06\,\mathrm{g}$ amina s čistostjo $99{,}3\,\%$. Ločba deluje, ker s pH preklapljamo naboj samo aminu, etru pa ne.
 
-### Primer 4 – zdaj ti: pH vodne raztopine amonijeve soli
+### Primer 4 – zdaj ti: pH raztopine metilamonijevega klorida
 
-Učinkovino iz Primera 3 formuliramo kot hidroklorid. Pripravimo $0{,}050\,\mathrm{mol/L}$ vodno raztopino soli, v kateri ima konjugirana kislina $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$. Kolikšen je pH raztopine?
+Za biokemijski poskus pripravimo vodno raztopino metilamonijevega klorida s koncentracijo $0{,}050\,\mathrm{mol/L}$. Konjugirana kislina metilamina ima $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$. Kolikšen je pH raztopine?
 
 **Podatki:** $c = 0{,}050\,\mathrm{mol/L}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$
 **Iščemo:** pH
@@ -156,90 +191,92 @@ $K_\text{a} = 10^{-\text{p}K_\text{a}}$, za šibko kislino $K_\text{a} = \dfrac{
 :::premisli
 Koliko znaša $x$ in kolikšen je pH?
 ---
-$x = \sqrt{2{,}51 \cdot 10^{-11} \cdot 0{,}050} = 1{,}12 \cdot 10^{-6}\,\mathrm{mol/L}$, torej $\text{pH} = 5{,}95$. Raztopina soli je rahlo kisla, kar je za injekcijsko obliko sprejemljivo; zato se taki pripravki pogosto pufrajo.
+$x = \sqrt{2{,}51 \cdot 10^{-11} \cdot 0{,}050} = 1{,}12 \cdot 10^{-6}\,\mathrm{mol/L}$, torej $\text{pH} = 5{,}95$. Raztopina soli je rahlo kisla. Ker nima pufrske kapacitete, ji za poskus dodamo pufer.
 :::
 
 ## Pogoste napake
 
 - **»Amin je baza, zato je raztopina njegove soli bazična.«** Sol vsebuje konjugirano *kislino* $\mathrm{BH^+}$, ne baze. Raztopina hidroklorida je kisla (Primer 4: pH $5{,}95$). Bazična je raztopina prostega amina.
-- **Zamenjava $\text{p}K_\text{a}$ baze in njene konjugirane kisline.** Amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$ ni »šibka kislina s $\text{p}K_\text{a}$ $10{,}6$«, ampak močna baza. Vedno pripiši, čigav $\text{p}K_\text{a}$ navajaš; pri uporabi obrazca $f = 1/(1+10^{\text{p}K_\text{a}-\text{pH}})$ mora biti v eksponentu $\text{p}K_\text{a}$ kisline, nenabita oblika pa baza.
+- **Zamenjava $\text{p}K_\text{a}$ baze in njene konjugirane kisline.** Amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 10{,}6$ ni kislina s $\text{p}K_\text{a}$ $10{,}6$; to je njegov ion $\mathrm{BH^+}$. Velika vrednost pomeni razmeroma močno (a še vedno ne popolnoma protonirano) bazo. Vedno pripiši, čigav $\text{p}K_\text{a}$ navajaš.
 - **»Fenol je alkohol, torej ga raztopina $\mathrm{NaOH}$ ne prime.«** Fenol ima $\text{p}K_\text{a} \approx 10{,}0$ in se z $\mathrm{NaOH}$ pretvori v fenoksid, topen v vodi. Prav na tem temelji ločba fenola od alkohola z ekstrakcijo.
-- **Napačna izbira partnerjev pri Williamsonovi sintezi.** Za terciarni butil fenil eter študent pogosto vzame fenoksid in terciarni butil klorid. Nastane izobutilen, ne eter: korak je $\mathrm{S_N2}$. Pravilno je terciarni butoksid in halogenid s primarnim (tu aromatski obroč to onemogoča — zato se tak eter dela drugače).
-- **»Pri ekstrakciji je pomembna le topnost.«** Pomembna je nabitost. Nenabita oblika gre v organsko fazo, nabita ostane v vodi; to, katere je več, določi pH prek $f$, in šele $D = Pf$ pove izid ločbe.
+- **Napačna izbira partnerjev pri Williamsonovi sintezi.** Za etil *terc*-butil eter kdo vzame etoksid in 2-kloro-2-metilpropan. Nastane 2-metilpropen, ker terciarni ogljik ne reagira po $\mathrm{S_N2}$. Pravilno: *terc*-butoksid in bromoetan.
+- **»Organska snov gre vedno v organsko fazo.«** Odloča tudi naboj. Nenabita oblika gre v organsko fazo, nabita ostane v vodi; to, katere je več, določi pH prek $f$, in šele $D = Pf$ pove izid ločbe.
 
 ## Povzetek
 
-- **Alkohol** ima $\mathrm{OH}$ na $sp^3$ ogljiku, **eter** dva ogljika na kisiku, **amin** eno do tri vezi $\mathrm{N{-}C}$; alkohol vodikovo vez da in sprejme, eter jo samo sprejme (etanol vre pri $78\,^\circ\mathrm{C}$, dimetileter pri $-24\,^\circ\mathrm{C}$).
-- Kislost: alkohol $\text{p}K_\text{a} \approx 16$, fenol $\approx 10{,}0$ (resonanca fenoksida); alkoksid pripravimo z $\mathrm{Na}$ ali hidridom.
-- Bazičnost po $\text{p}K_\text{a}(\mathrm{BH^+})$: alkilamin $\approx 10{,}6 >$ amoniak $9{,}2 >$ anilin $4{,}6 >$ amid $\approx 0$ (delokalizacija prostega para zniža bazičnost).
-- Delež nenabite oblike: $$f = \frac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$$ pri $\text{pH} = \text{p}K_\text{a}$ je $f = 0{,}5$, na enoto razlike faktor $10$.
-- Ekstrakcija: $D = P f$, v vodni fazi po $n$ stopnjah ostane $\left(1/(D+1)\right)^{n}$; kislo spiranje in bazična ekstrakcija očistita amin.
-- Williamsonova sinteza je $\mathrm{S_N2}$: halogenid naj bo metilni ali primaren. Etri so inertni (topila), cepi jih $\mathrm{HI}$/$\mathrm{HBr}$, na zraku tvorijo perokside; epoksid je reaktivna izjema.
-- Amine pripravljamo z reduktivnim aminiranjem ali redukcijo nitro skupine in nitrila, ne z alkilacijo amoniaka (prealkilacija).
+- **Alkohol** ima $\mathrm{OH}$ na ogljiku $sp^3$, **eter** dva ostanka na kisiku, **amin** ogljik na dušiku.
+- **Vodikova vez:** alkohol jo daje in sprejema, eter jo samo sprejema.
+- **Kislost:** fenol ($\text{p}K_\text{a} \approx 10$) je močnejši od alkohola ($\approx 16$).
+- **Priprava alkoholov:** hidratacija alkena, redukcija karbonila, Grignardov reagent.
+- **Oksidacija:** primarni alkohol da aldehid ali kislino, sekundarni keton, terciarni ne reagira.
+- **Williamsonova sinteza** je $\mathrm{S_N2}$: halogenid naj bo metilni ali primaren.
+- **Etre** cepita $\mathrm{HI}$ in $\mathrm{HBr}$; na zraku tvorijo perokside.
+- **Bazičnost:** alkilamin > amoniak > anilin > amid; delokaliziran prosti par je slabše dostopen.
+- **Delež proste baze:**
+
+$$f = \frac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$$
+
+- **Ekstrakcija:** $D = P \cdot f$; amin gre v kislem v vodo, v bazičnem v organsko topilo.
+- **Priprava aminov:** reduktivno aminiranje, redukcija nitrila ali nitroarena, Gabrielova sinteza.
 
 ## Za izpit
 
 Znati moraš povedati:
 
-- natančne definicije alkohola, fenola, etra, primarnega, sekundarnega in terciarnega amina ter kvartarne amonijeve soli, z razliko v štetju (ogljiki ob nosilcu $\mathrm{OH}$ proti ogljikom na dušiku);
-- razlago vrelišč in topnosti z vodikovo vezjo, z razliko med donorjem in akceptorjem vezi;
-- vrednosti $\text{p}K_\text{a}$ (alkohol $\approx 16$, fenol $\approx 10$, $\mathrm{BH^+}$ alkilamina $\approx 10{,}6$, anilinija $4{,}6$) in resonančno utemeljitev obojih odstopanj;
-- izpeljavo $f = 1/(1+10^{\text{p}K_\text{a}-\text{pH}})$ in izrek o ekstrakciji $D = Pf$ z dokazom;
-- pogoje Williamsonove sinteze z utemeljitvijo prek $\mathrm{S_N2}$ in $\mathrm{E2}$ ter mehanizem kislinske cepitve etra po $\mathrm{S_N1}$ oziroma $\mathrm{S_N2}$;
-- zakaj alkilacija amoniaka da zmes in katera metoda jo nadomesti.
+- definicije alkohola, fenola, etra in amina ter razliko v štetju primarni/sekundarni/terciarni;
+- vrelišča in topnost z razliko med donorjem in akceptorjem vodikove vezi;
+- vrednosti $\text{p}K_\text{a}$ (alkohol $\approx 16$, fenol $\approx 10$, alkilamonijev ion $\approx 10{,}6$, anilinijev $4{,}6$) z resonančno razlago;
+- reagente za pripravo in oksidacijo alkoholov ter pripravo aminov;
+- pogoje Williamsonove sinteze in mehanizem cepitve etra s $\mathrm{HBr}$;
+- izpeljavo $f$ in izrek $D = P \cdot f$ z dokazom.
 
 ### Naloga 1
 
-V obratu pripravljajo metil terciarni butil eter (MTBE, $M = 88{,}15\,\mathrm{g/mol}$) iz 2-metilpropena ($M = 56{,}11\,\mathrm{g/mol}$) in metanola ($M = 32{,}04\,\mathrm{g/mol}$) na kislem ionskem izmenjevalcu. (a) Zapiši enačbo in utemelji, zakaj nastane prav ta, in ne izomerni eter. (b) Koliko MTBE nastane iz $1{,}00\,\mathrm{t}$ 2-metilpropena pri $90\,\%$ pretvorbi in koliko metanola je za to potrebno stehiometrijsko? (c) Zakaj te sinteze ne izvedemo po Williamsonu iz natrijevega metoksida in terciarnega butil klorida? (d) MTBE kot dodatek gorivu v podtalnici razpade zelo počasi; v laboratoriju pa ga s koncentrirano $\mathrm{HBr}$ razcepimo. Zapiši produkta in mehanizem.
+V obratu pripravljajo metil terciarni butil eter (MTBE, sistematsko 2-metoksi-2-metilpropan, $M = 88{,}15\,\mathrm{g/mol}$) iz 2-metilpropena ($M = 56{,}11\,\mathrm{g/mol}$) in metanola ($M = 32{,}04\,\mathrm{g/mol}$) na kislem ionskem izmenjevalcu. (a) Zapiši enačbo in utemelji, zakaj nastane prav ta, in ne izomerni eter. (b) Koliko MTBE nastane iz $1{,}00\,\mathrm{t}$ 2-metilpropena pri $90\,\%$ pretvorbi in koliko metanola je za to potrebno stehiometrijsko? (c) Zakaj etra ne pripravimo po Williamsonu iz natrijevega metoksida in terciarnega butil klorida? (d) MTBE v podtalnici razpada zelo počasi, koncentrirana $\mathrm{HBr}$ pa ga hitro razcepi. Zapiši produkta in mehanizem ter pojasni razliko.
 
 **Rešitev:**
 
 1. (a) $\mathrm{C_4H_8} + \mathrm{CH_3OH} \to \mathrm{C_5H_{12}O}$. Kislina protonira dvojno vez po Markovnikovu, pri čemer nastane stabilnejši terciarni karbokation; metanol ga kot nukleofil ujame na terciarnem ogljiku, odcep protona pa da eter. Zato je kisik na terciarnem, ne na primarnem ogljiku.
-2. (b) $n = \dfrac{1{,}00 \cdot 10^{6}\,\mathrm{g}}{56{,}11\,\mathrm{g/mol}} = 1{,}782 \cdot 10^{4}\,\mathrm{mol}$ (v tonah: $17{,}82\,\mathrm{kmol}$). Teoretično $m = 17{,}82\,\mathrm{kmol} \cdot 88{,}15\,\mathrm{g/mol} = 1{,}571\,\mathrm{t}$, pri $90\,\%$ pretvorbi $m = 0{,}90 \cdot 1{,}571\,\mathrm{t} = 1{,}414\,\mathrm{t}$.
-3. Metanola je po stehiometriji $1:1$ potrebnih $17{,}82\,\mathrm{kmol}$, torej $17{,}82\,\mathrm{kmol} \cdot 32{,}04\,\mathrm{g/mol} = 0{,}571\,\mathrm{t}$ (ob $90\,\%$ pretvorbi se porabi $0{,}514\,\mathrm{t}$, prebitek se reciklira).
+2. (b) $n = \dfrac{1{,}00 \cdot 10^{6}\,\mathrm{g}}{56{,}11\,\mathrm{g/mol}} = 1{,}782 \cdot 10^{4}\,\mathrm{mol}$ to je $17{,}82\,\mathrm{kmol}$. Teoretično $m = 17{,}82\,\mathrm{kmol} \cdot 88{,}15\,\mathrm{g/mol} = 1{,}571\,\mathrm{t}$, pri $90\,\%$ pretvorbi $m = 0{,}90 \cdot 1{,}571\,\mathrm{t} = 1{,}414\,\mathrm{t}$.
+3. Metanola je po stehiometriji $1:1$ potrebnih $17{,}82\,\mathrm{kmol}$, torej $17{,}82\,\mathrm{kmol} \cdot 32{,}04\,\mathrm{g/mol} = 0{,}571\,\mathrm{t}$.
 4. (c) Ker bi bil napadeni ogljik terciaren: $\mathrm{S_N2}$ na njem ne poteče, metoksid kot baza pa sproži $\mathrm{E2}$ in dobimo 2-metilpropen. Obrnjena izbira (terciarni butoksid + metil halogenid) bi delovala, a je dražja od adicije na alken.
-5. (d) Kisik se protonira, nato bromid napade **primarni** (metilni) ogljik po $\mathrm{S_N2}$ ali, pogosteje pri terciarnem ogljiku, oksonijev ion razpade po $\mathrm{S_N1}$ v terciarni karbokation. Pri prebitku $\mathrm{HBr}$ nastaneta 2-bromo-2-metilpropan in metanol (ta z dodatno $\mathrm{HBr}$ preide v bromometan). V podtalnici tega ni: brez močne kisline je eter inerten, zato je MTBE obstojen onesnaževalec.
-6. Odgovor: iz $1{,}00\,\mathrm{t}$ alkena nastane $1{,}414\,\mathrm{t}$ MTBE, potrebnih je $0{,}571\,\mathrm{t}$ metanola; cepitev da terciarni bromid in metanol.
+5. (d) Kisik se protonira. Vez s terciarnim ogljikom se pretrga po $\mathrm{S_N1}$, ker nastane stabilen terciarni karbokation; izstopi metanol. Bromid ujame karbokation in nastane 2-bromo-2-metilpropan. V podtalnici ni močne kisline, eter se ne protonira in alkoksid je preslaba izstopajoča skupina, zato je MTBE obstojen.
+6. Odgovor: nastane $1{,}414\,\mathrm{t}$ MTBE, stehiometrijsko je potrebnih $0{,}571\,\mathrm{t}$ metanola.
 
 ### Naloga 2
 
-Natančno definiraj bazičnost amina prek $\text{p}K_\text{a}$ konjugirane kisline, izpelji izraz za delež proste baze in z njim ter z resonančnimi argumenti utemelji, zakaj je razmerje deležev proste baze alkilamina ($\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$) in anilina ($4{,}6$) pri fiziološkem pH tako veliko. Koliko znaša to razmerje pri pH $7{,}4$? Pojasni še, zakaj se amid v isti vrsti ne pojavi kot baza.
+Natančno definiraj jakost baze prek $\text{p}K_\text{a}$ konjugirane kisline in izpelji izraz za delež proste baze. Izračunaj, kolikokrat večji je pri pH $7{,}4$ delež proste baze pri anilinu ($\text{p}K_\text{a}(\mathrm{BH^+}) = 4{,}6$) kot pri 2-feniletanaminu ($9{,}7$). Razliko v bazičnosti utemelji z resonanco in pojasni, zakaj amid v vodi ni baza.
 
 **Rešitev:**
 
 1. **Definicija.** Baza $\mathrm{B}$ sprejme proton; jakost merimo s $K_\text{a}$ njene konjugirane kisline, $\mathrm{BH^+} \rightleftharpoons \mathrm{B} + \mathrm{H^+}$. Večji $\text{p}K_\text{a}(\mathrm{BH^+})$ pomeni močnejšo bazo, ker konjugirana kislina teže odda proton.
 2. **Izpeljava.** Iz $K_\text{a} = [\mathrm{B}][\mathrm{H^+}]/[\mathrm{BH^+}]$ sledi $[\mathrm{BH^+}]/[\mathrm{B}] = [\mathrm{H^+}]/K_\text{a} = 10^{\text{p}K_\text{a}-\text{pH}}$, zato $f = 1/(1+10^{\text{p}K_\text{a}-\text{pH}})$.
-3. Alkilamin pri pH $7{,}4$: eksponent $9{,}7 - 7{,}4 = 2{,}3$, $10^{2{,}3} = 199{,}5$, torej $f = 1/200{,}5 = 0{,}004988$.
-4. Anilin: eksponent $4{,}6 - 7{,}4 = -2{,}8$, $10^{-2{,}8} = 0{,}001585$, torej $f = 1/1{,}001585 = 0{,}99842$.
-5. Razmerje: $0{,}99842/0{,}004988 = 200{,}2$, torej je anilin pri tem pH približno $200$-krat bolj v nenabiti obliki.
+3. 2-feniletanamin pri pH $7{,}4$: eksponent je $9{,}7 - 7{,}4 = 2{,}3$. Ker je $10^{2{,}3} = 199{,}5$, dobimo $f = 1/200{,}5 = 0{,}004988$.
+4. Anilin: eksponent je $4{,}6 - 7{,}4 = -2{,}8$. Ker je $10^{-2{,}8} = 0{,}001585$, dobimo $f = 1/1{,}001585 = 0{,}99842$.
+5. Razmerje: $0{,}99842/0{,}004988 = 200{,}2$, torej je delež proste baze pri anilinu približno $200$-krat večji.
 6. **Utemeljitev.** Pri anilinu je prosti elektronski par delno delokaliziran v aromatski obroč (resonančne strukture z negativnim nabojem v orto in para legi). Protonacija to delokalizacijo ukine, zato je energijsko manj ugodna, anilinijev ion pa lažje odda proton: $\text{p}K_\text{a}$ pade s $9{,}7$ na $4{,}6$, kar je razlika $5{,}1$ enote oziroma faktor $1{,}3 \cdot 10^{5}$ v $K_\text{a}$.
-7. Amid: prosti par dušika je v konjugaciji s karbonilno skupino (vez $\mathrm{C{-}N}$ ima delni značaj dvojne vezi, dušik je planaren). Protonacija bi to konjugacijo uničila, zato se amid protonira na kisiku in šele pri močno kislem pH; kot baza v vodi se ne obnaša. Zato je v aminu dušik nukleofil, v amidu pa ne.
-
-## Drugače: Uporaba v stroki
-
-Vse tri skupine srečaš v poklicu vsak dan, le pod drugimi imeni:
-
-- **Konzervansi in topila v recepturah.** 2-fenoksietanol (eter in alkohol v isti molekuli) je konzervans v kremah in cepivih; glikolni etri so topila v lakih in čistilih, ker hkrati sprejemajo vodikovo vez in topijo nepolarne snovi.
-- **Oblika zdravilne učinkovine.** Učinkovino z aminom pripravijo kot hidroklorid: sol je trdna, obstojna in topna v vodi. V telesu se iz nje sprosti prosta baza, ki edina prehaja membrane — koliko je je, pove $f$ pri danem pH (Primer 2).
-- **Pufri v laboratoriju.** Tris je primarni amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 8{,}1$ in je zato pufer za območje okoli pH $8$. Ker je amin, se njegov pH z obratno smerjo temperature močneje spreminja kot pri fosfatnem pufru; to pri meritvah encimske aktivnosti upoštevamo.
-- **Beljakovine.** Stranska veriga lizina je primarni amin s $\text{p}K_\text{a}(\mathrm{BH^+})$ okoli $10{,}5$, serina pa alkohol. Pri pH $7{,}4$ je lizin skoraj ves protoniran in zato pozitiven, kar določa, kako se beljakovina veže na negativno nabito DNA.
-- **Materiali.** Epoksidne smole se strdijo z diaminom: vsaka skupina $\mathrm{NH_2}$ odpre dva epoksidna obroča in nastane zamrežen polimer. Zato razmerje smola : trdilec ni poljubno, ampak sledi iz števila vezi $\mathrm{N{-}H}$.
-- **Okolje.** MTBE in podobni etri so v podtalnici obstojni prav zaradi inertnosti etra; nasprotno alkohole mikroorganizmi hitro razgradijo.
+7. Amid: prosti par dušika je v konjugaciji s karbonilno skupino (vez $\mathrm{C{-}N}$ ima delni značaj dvojne vezi, dušik je planaren). Protonacija bi to konjugacijo uničila, zato se amid protonira na kisiku in šele pri močno kislem pH; kot baza v vodi se ne obnaša.
 
 ## Drugače: Korak za korakom s številkami
 
 Pripravimo $1{,}00\,\mathrm{L}$ pufra Tris s skupno koncentracijo $0{,}100\,\mathrm{mol/L}$ in pH $7{,}4$ iz proste baze Tris ($M = 121{,}14\,\mathrm{g/mol}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 8{,}1$) in klorovodikove kisline.
 
-1. **Zapiši, kaj je kislina in kaj baza.** Baza je prosti amin $\mathrm{B}$, kislina njegova protonirana oblika $\mathrm{BH^+}$. Kisline ne dodajamo kot pufra, ampak zato, da del baze pretvorimo v $\mathrm{BH^+}$.
+1. **Zapiši, kaj je kislina in kaj baza.** Baza je prosti amin $\mathrm{B}$, kislina njegova protonirana oblika $\mathrm{BH^+}$. $\mathrm{HCl}$ dodamo, da del baze pretvori v $\mathrm{BH^+}$.
 2. **Izračunaj razmerje.** $\dfrac{[\mathrm{BH^+}]}{[\mathrm{B}]} = 10^{\text{p}K_\text{a}-\text{pH}} = 10^{8{,}1-7{,}4} = 10^{0{,}7} = 5{,}01$. Protonirane oblike mora biti petkrat več, ker je ciljni pH pod $\text{p}K_\text{a}$.
 3. **Razdeli skupno koncentracijo.** $c(\mathrm{B}) = \dfrac{0{,}100\,\mathrm{mol/L}}{1 + 5{,}01} = 0{,}01663\,\mathrm{mol/L}$ in $c(\mathrm{BH^+}) = 0{,}100\,\mathrm{mol/L} - 0{,}01663\,\mathrm{mol/L} = 0{,}08337\,\mathrm{mol/L}$.
 4. **Pretvori v tehtanje.** Natehtamo vso količino kot prosto bazo: $m = 0{,}100\,\mathrm{mol} \cdot 121{,}14\,\mathrm{g/mol} = 12{,}11\,\mathrm{g}$.
 5. **Dodaj kislino.** Potrebujemo $0{,}08337\,\mathrm{mol}$ $\mathrm{HCl}$, torej $83{,}4\,\mathrm{mL}$ raztopine s koncentracijo $1{,}00\,\mathrm{mol/L}$, in dopolnimo do $1{,}00\,\mathrm{L}$.
-6. **Preveri smiselnost.** Pufer deluje najbolje pri $\text{pH} = \text{p}K_\text{a} \pm 1$; $7{,}4$ je znotraj tega okna, zato je izbira Trisa v redu. Pri pH $6$ bi bilo razmerje $10^{2{,}1} = 126$ in pufrske kapacitete praktično ne bi bilo.
+6. **Preveri smiselnost.** Pufer deluje v območju $\text{pH} = \text{p}K_\text{a} \pm 1$; $7{,}4$ je znotraj njega.
+
+## Drugače: Bolj natančno
+
+**Amini v vodi in v plinski fazi.** V plinski fazi bazičnost narašča po pričakovanju: amoniak, metilamin, dimetilamin, trimetilamin. V vodi so vrednosti $\text{p}K_\text{a}(\mathrm{BH^+})$ po vrsti $9{,}2$; $10{,}6$; $10{,}7$ in $9{,}8$. Trimetilamin izgubi prednost, ker ima njegov kation samo eno vez $\mathrm{N{-}H}$, s katero ga voda stabilizira. Bazičnost v raztopini je torej vsota dveh učinkov: odrivanja elektronov in hidratacije.
+
+**Kje se odpre epoksid.** V bazičnem nukleofil napade *manj* substituirani ogljik, ker je mehanizem čisti $\mathrm{S_N2}$. V kislem se kisik najprej protonira, vez z bolj substituiranim ogljikom se razrahlja in ta nosi več pozitivnega naboja, zato nukleofil napade *tam*. V obeh primerih pride z nasprotne strani obroča, produkt je *trans*.
 
 ## Preveri se
 
-? V recepturi piše sestavina s strukturo na sliki. V katero skupino spada in kaj to pomeni za njeno obnašanje v vodni fazi?
+? Katera trditev o spojini na sliki je pravilna?
 :::risba molekula
 opis: Strukturna formula dimetiletra: atom kisika v sredini ima dva nevezna elektronska para, nanj sta z enojnima vezema vezani metilni skupini levo in desno.
 ---
@@ -247,10 +284,10 @@ opis: Strukturna formula dimetiletra: atom kisika v sredini ima dva nevezna elek
  H3C – O – CH3
        ··
 :::
-- Alkohol, zato lahko odda proton in z $\mathrm{NaOH}$ tvori sol.
+- Je alkohol, zato vodikovo vez daje in sprejema.
 ~ Alkohol ima na kisiku vodik ($\mathrm{O{-}H}$); tu sta na kisiku dva ogljika.
-+ Eter, zato vodikovo vez lahko samo sprejme in v vodi ni ne kisel ne bazičen.
-- Amin, ker ima nevezne elektronske pare.
++ Je eter, zato lahko vodikovo vez samo sprejme.
+- Je amin, ker ima osrednji atom proste elektronske pare.
 ~ Nevezne pare ima tudi kisik. Amin bi moral imeti v sredini dušik.
 > Dva ogljika na istem kisiku pomenita eter: nima vodika na kisiku, zato ni donor vodikove vezi in ne odda protona; je pa akceptor, zato se kratkoverižni etri v vodi dobro topijo.
 
@@ -261,13 +298,13 @@ opis: Strukturna formula dimetiletra: atom kisika v sredini ima dva nevezna elek
 4. metilamin
 > Po $\text{p}K_\text{a}(\mathrm{BH^+})$: amid okoli $0$, anilin $4{,}6$, amoniak $9{,}2$, metilamin $10{,}6$. Bolj ko je prosti par delokaliziran (amid, anilin), šibkejša je baza; alkilna skupina bazičnost poveča.
 
-? Zdravilno učinkovino z $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$ iz vodne raztopine pri pH $13$ ekstrahiramo v organsko topilo. Kaj se zgodi, če pozabimo ubaziti in ekstrahiramo pri pH $1$?
-- Nič bistvenega, ekstrakcija je enako uspešna.
+? V laboratoriju iz vodnega izvlečka rastline izoliramo alkaloid, amin s $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$. Izvleček ima pH $1$. Kaj se zgodi, če ga pozabimo ubaziti in takoj ekstrahiramo z organskim topilom?
+- Nič posebnega: alkaloid je organska snov in preide v topilo.
 ~ Ekstrakcija je odvisna od nabitosti: pri pH $1$ je amin protoniran in v organsko fazo praktično ne gre.
 + Amin ostane kot sol v vodni fazi, v topilo pa gredo nevtralne nečistoče.
 - Amin preide v topilo, nečistoče pa ostanejo v vodi.
 ~ Ravno obratno: nabita sol ostane v vodi, nenabite nečistoče pa preidejo v organsko fazo.
-> Pri pH $1$ je $f = 1/(1+10^{8{,}7}) \approx 2 \cdot 10^{-9}$ in $D = Pf \approx 10^{-7}$. Prav to izkoristimo za pranje: kislo spiranje najprej odstrani nečistoče, amin pa pustimo v vodi in ga po ubazitvi ekstrahiramo nazaj.
+> Pri pH $1$ je $f = 1/(1+10^{8{,}7}) \approx 2 \cdot 10^{-9}$ in $D = Pf \approx 10^{-7}$. Prav to izkoristimo za pranje: v kislem s topilom odstranimo nevtralne nečistoče, nato izvleček ubazimo in ekstrahiramo amin.
 
 ? Iz $9{,}41\,\mathrm{g}$ fenola ($M = 94{,}11\,\mathrm{g/mol}$) po Williamsonovi sintezi pripravljamo 2-fenoksietanol ($M = 138{,}16\,\mathrm{g/mol}$). Koliko gramov produkta dobiš pri izkoristku $80\,\%$?
 = 11,05 g | 0,05
@@ -275,11 +312,15 @@ opis: Strukturna formula dimetiletra: atom kisika v sredini ima dva nevezna elek
 ~ 7,53 | Izkoristek si uporabil na masi fenola namesto na masi produkta.
 > $n = 9{,}41/94{,}11 = 0{,}1000\,\mathrm{mol}$, teoretično $0{,}1000 \cdot 138{,}16 = 13{,}82\,\mathrm{g}$, od tega $80\,\%$ je $11{,}05\,\mathrm{g}$.
 
-? Pri ekstrakciji amina je porazdelitveno razmerje $D = 9$ (enaki prostornini faz). Kolikšen delež amina ostane v vodni fazi po eni sami ekstrakciji? Odgovor vpiši v odstotkih.
-= 10 % | 0,5
-~ 90 | To je delež, ki preide v organsko fazo. V vodi ostane $1/(D+1)$.
-~ 1 | To bi veljalo po dveh ekstrakcijah: $(1/10)^2 = 0{,}01$.
-> V vodni fazi ostane $\dfrac{1}{D+1} = \dfrac{1}{10} = 0{,}10$, torej $10\,\%$; dve zaporedni ekstrakciji s polovičnima prostorninama pustita manj kot ena z vso.
+? Sošolec načrtuje etil *terc*-butil eter: »Vzamem natrijev etoksid in 2-kloro-2-metilpropan. Etoksid je močan nukleofil, zato po $\mathrm{S_N2}$ izrine klorid.« Kje je napaka?
+- V halogenu: z 2-bromo-2-metilpropanom bi eter gladko nastal.
+~ Bromid res lažje izstopi, vendar je ogljik še vedno terciaren in zastrt. Tudi tu prevlada $\mathrm{E2}$.
++ V zamenjanih vlogah: na terciarnem ogljiku poteče $\mathrm{E2}$, zato vzamemo *terc*-butoksid in bromoetan.
+- V bazi: namesto etoksida bi moral vzeti $\mathrm{NaOH}$.
+~ Tudi hidroksid je močna baza in s terciarnim halogenidom da alken; etilna skupina pa bi v produktu manjkala.
+- Napake ni, načrt je dober.
+~ $\mathrm{S_N2}$ na terciarnem ogljiku ne poteče, ker tri skupine zastirajo pot nukleofilu.
+> Pri Williamsonovi sintezi mora biti halogenid metilni ali primaren, razvejani del pride iz alkoksida.
 
 :::simboli
 f | delež nenabite (proste) oblike | f = \frac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}} | – | število med 0 in 1
@@ -290,6 +331,8 @@ x | ravnotežna koncentracija oksonijevih ionov | | mol/L
 c | začetna koncentracija soli | | mol/L
 D | porazdelitveno razmerje pri ekstrakciji | D = P \cdot f | –
 P | porazdelitveni koeficient nenabite oblike | | –
+k | število ekstrakcij | | –
+x_\mathrm{B} | množinski delež (čistost) amina | | –
 n | množina snovi | n = \frac{m}{M} | mol
 m | masa produkta | m = \eta \cdot n \cdot M | g
 M | molska masa | | g/mol
@@ -314,4 +357,13 @@ vrednost: 0.2403/0.03829 | 6.277
 vrednost: 1-(1/80.96)^2 | 0.99985
 vrednost: 1000000/56.11*88.15 | 1571000
 vrednost: 0.100/(1+10^(8.1-7.4)) | 0.01663
+molska: C8H11N | 121.18
+vrednost: 80/(1+10^(9.7-1))*10^7 | 1.6
+vrednost: 1-(300/301)^2 | 0.00663
+vrednost: 0.99985*0.0500*121.18 | 6.06
+vrednost: 0.049992/(0.049992+0.000332) | 0.9934
+vrednost: -ln(sqrt(10^(-10.6)*0.050))/ln(10) | 5.95
+vrednost: 0.90*1571 | 1413.9
+vrednost: 1000/56.11*32.04 | 571.0
+vrednost: (1/(1+10^(4.6-7.4)))/(1/(1+10^(9.7-7.4))) | 200.2
 >>

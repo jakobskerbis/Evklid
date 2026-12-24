@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -95,7 +95,7 @@ $$\frac{(b-a)\,M_4}{180}\,h^4$$
 
 Dokaz je v razdelku »Bolj natančno«. Posledica je presenetljiva: četrti odvod polinoma tretje stopnje je $0$, zato je Simpsonovo pravilo natančno za vse polinome do tretje stopnje, čeprav uporablja le parabole. Trapezno pravilo je natančno le do prve stopnje.
 
-Preden prebereš naprej, napovej, kolikokrat manjša bo posamezna napaka, če korak razpoloviš. Nato v skici premakni drsnik.
+Pri trapezih se je napaka ob razpolovitvi koraka zmanjšala na četrtino. Preden prebereš naprej, iz potence $h$ v zadnji oceni napovej, kolikokrat se zmanjša Simpsonova. V aplikaciji nato v skici premakni drsnik in poskusi še s funkcijo $\sqrt{x}$; v tisku napoved preveri v tabeli pod skico.
 
 :::skica red-napake/razpolovitev
 opis: Interaktivna skica za integral funkcije e na x od 0 do 1. Pri dveh pasovih je napaka trapeznega pravila 0,036, Simpsonovega 0,00058. Učenec z drsnikom podvaja število pasov do 16: trapezna napaka se vsakič zmanjša približno 4-krat, Simpsonova približno 16-krat. Pri korenu iz x, ki ob 0 ni gladek, se obe zmanjšata manj kot 3-krat.
@@ -117,7 +117,7 @@ Imaš šest odčitkov v enakih razmikih. Zakaj Simpsonovega pravila ne moreš up
 Šest odčitkov pomeni pet pasov, liho število, pasov pa ne moreš razdeliti v pare. Na prvih štirih pasovih uporabi Simpsonovo pravilo, zadnjega dodaj s trapeznim. Najprej torej vedno preštej pasove, ne točk.
 :::
 
-**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je korak dovolj majhen in funkcija gladka, je
+**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je korak dovolj majhen in funkcija gladka, je z isto (neznano) konstanto $K$
 
 - $I - T_n \approx K h^2$,
 - $I - T_{2n} \approx K \frac{h^2}{4}$, torej četrtina prve napake.

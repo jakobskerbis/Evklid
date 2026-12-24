@@ -74,13 +74,19 @@ SKICE.ojacenje = (root) => {
     const { konec, y } = odziv(K);
     let s = "";
     for (const v of [0, 60, 120, 180, 240]) s += `<path class="mr" d="M${X(0)} ${r2(Y(v))}H${X(CAS)}"/>` + T(34, Y(v) + 4.5, st(v, 0), "de mu");
+    // Nestabilen odziv uide iz grafa: črto na robu prekinemo in jo ob vrnitvi nadaljujemo.
+    const n = K > K_MEJA ? 1600 : 400;
     let d = "";
-    for (let i = 0; i <= 400; i++) d += `${i ? "L" : "M"}${r2(X((CAS * i) / 400))} ${r2(Y(y((CAS * i) / 400)))}`;
+    let znotraj = false;
+    for (let i = 0; i <= n; i++) {
+      const v = y((CAS * i) / n);
+      const vidna = v > -1 && v < VRH;
+      if (vidna) d += `${znotraj ? "L" : "M"}${r2(X((CAS * i) / n))} ${r2(Y(v))}`;
+      znotraj = vidna;
+    }
     s += `<path class="cilj" d="M${X(0)} ${Y(CILJ)}H${X(CAS)}"/>`;
     if (K < K_MEJA - 1e-9) s += `<path class="konec" d="M${X(0)} ${r2(Y(konec))}H${X(CAS)}"/>`;
-    s += `<clipPath id="polje"><rect x="${X(0)}" y="${Y(VRH)}" width="${r2(X(CAS) - X(0))}" height="${Y(0) - Y(VRH)}"/></clipPath><path class="kr" clip-path="url(#polje)" d="${d}"/><path class="os" d="M${X(0)} ${Y(0)}H${X(CAS)}"/>`;
-    s += T(X(CAS), 26, "črtkano: želena 120", "de ob");
-    if (K < K_MEJA - 1e-9) s += T(X(CAS), 44, `pikčasto: končna ${st(konec, 0)}`, "de ob t-konec");
+    s += `<path class="kr" d="${d}"/><path class="os" d="M${X(0)} ${Y(0)}H${X(CAS)}"/>`;
     for (const t of [0, 1, 2, 3]) s += T(X(t), Y(0) + 17, st(t, 0), "sr");
     s += T(X(1.5), H - 5, "čas (s)", "sr");
     nastavi(graf, W, s);

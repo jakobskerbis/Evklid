@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -15,7 +15,7 @@ Prvi zakon ti ne pomaga: pri obeh ponudbah se energija ohrani, preostanek pač o
 
 ### Dve funkciji stanja, dve različni pravili
 
-**1. Stari poskus, novo vprašanje.** En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel:
+**1. Stari poskus, novo vprašanje.** Poskus poznaš iz lekcije o prvem zakonu. En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$; pri poti v dveh korakih se vmes ustavi pri $4{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel:
 
 | Pot | $Q$ plina | $\Delta S$ kopeli | $\Delta S$ plina |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Zadnji stolpec je povsod enak, ker ga vedno računamo po reverzibilni poti med i
 
 $$\Delta S = \int_1^2 \frac{\delta Q_\mathrm{rev}}{T}$$
 
-Integriramo po katerikoli **reverzibilni** poti od stanja 1 do stanja 2. Enota je $\mathrm{J/K}$.
+Tu je $\delta Q_\mathrm{rev}$ majhen obrok toplote, ki ga sistem prejme pri temperaturi $T$. Integriramo po katerikoli **reverzibilni** poti od stanja 1 do stanja 2. Enota je $\mathrm{J/K}$.
 
 **Dokaz za idealni plin.** Prvi zakon za reverzibilno spremembo da $\delta Q_\mathrm{rev} = nC_V\,\mathrm{d}T + \frac{nRT}{V}\,\mathrm{d}V$. Ta izraz je odvisen od poti, saj je pri $\mathrm{d}V$ tudi $T$. Ko delimo s $T$, se spremenljivki ločita:
 
@@ -37,7 +37,7 @@ $$\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$$
 
 Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja ($C_V$ smo vzeli za stalno). $\blacksquare$
 
-**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in kopeli se ne spremeni nikoli, **skupna entropija pa se lahko poveča**.
+**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in okolice (kopel in bat) se ne spremeni nikoli, **skupna entropija pa se lahko poveča**.
 
 | | Notranja energija $U$ | Entropija $S$ |
 |---|---|---|
@@ -92,7 +92,7 @@ Tu je $x_i$ množinski delež $i$-te sestavine. Deleži so manjši od $1$, zato 
 
 ### Toplotni stroj: koliko dela smemo pričakovati
 
-**7. Bilanca stroja.** **Toplotni stroj** krožno ponavlja isto spremembo: prejme toploto $Q_\mathrm{H} > 0$ iz vročega rezervoarja, odda $Q_\mathrm{C} < 0$ hladnemu in opravi delo ($W < 0$). Po enem krogu je $\Delta U = 0$, zato je $-W = Q_\mathrm{H} + Q_\mathrm{C}$. **Izkoristek** je oddano delo na plačano toploto:
+**7. Bilanca stroja.** **Toplotni stroj** krožno ponavlja isto spremembo: prejme toploto $Q_\mathrm{H} > 0$ iz vročega rezervoarja, odda $Q_\mathrm{C} < 0$ hladnemu in opravi delo ($W < 0$). Po enem krogu je $\Delta U = 0$, zato je $-W = Q_\mathrm{H} + Q_\mathrm{C}$. **Izkoristek** je oddano delo, deljeno s prejeto toploto iz vročega rezervoarja, torej s tisto, ki jo plačamo:
 
 $$\eta = \frac{-W}{Q_\mathrm{H}} = 1 + \frac{Q_\mathrm{C}}{Q_\mathrm{H}}$$
 
@@ -135,7 +135,7 @@ $$W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup}$$
 
 Tu je $W_\mathrm{izg}$ **izgubljeno delo**, razlika med največjim možnim in dejansko oddanim delom. Vsak ustvarjeni $\mathrm{J/K}$ stane $T_\mathrm{C}$ joulov dela. Optimizacija procesa zato pomeni iskanje mest, kjer entropija nastaja: trenje, dušenje v ventilih, mešanje in prenos toplote pri veliki razliki temperatur. Povsem brez izgub pa bi stroj tekel neskončno počasi, zato inženir vedno tehta med energijo in ceno naprave.
 
-V skici teče Carnotov krog iz točke 8. Najprej napovej, kaj se zgodi pri izkoristku $70\,\%$, nato premakni prvi drsnik in primerjaj oba toka.
+V skici teče Carnotov krog iz točke 8. Najprej napovej, kaj se zgodi pri izkoristku $70\,\%$, nato premakni prvi drsnik in primerjaj oba toka. Potem z drugim drsnikom poišči hladno temperaturo, pri kateri tak stroj spet postane mogoč.
 
 :::skica entropijski-tok/bilanca
 opis: Interaktivna skica. Isti stroj je narisan dvakrat, kot tok energije in kot tok entropije. Iz rezervoarja s 600 K prejme 3,46 kJ toplote in z njo 5,76 J/K entropije. Pri izkoristku 50 % odda 1,73 kJ dela in 1,73 kJ toplote rezervoarju s 300 K, vanj odteče vseh 5,76 J/K. Učenec spreminja izkoristek in hladno temperaturo: pri manjšem izkoristku entropija nastaja, pri 70 % pa bi odteklo le 3,46 J/K, zato tak stroj ni mogoč.

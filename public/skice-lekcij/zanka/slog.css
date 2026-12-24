@@ -25,7 +25,7 @@
 .dvoje{display:grid;grid-template-columns:1fr}@container (min-width: 600px){.dvoje{grid-template-columns:1fr 1fr}}
 .il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
 .il .kr{fill:none;stroke:var(--accent);stroke-width:2.8;stroke-linejoin:round}.il .cilj{fill:none;stroke:var(--text);stroke-width:1.6;stroke-dasharray:6 5}
-.il .konec{fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:2 4}.il .t-konec{fill:var(--warm)}
+.il .konec{fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:2 4}
 .il .pas{fill:var(--s-pas)}.il .tir{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4}
 .il .pol{stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;fill:none}
 @container (max-width: 480px){.skica .meri b{font-size:18px;white-space:nowrap}}

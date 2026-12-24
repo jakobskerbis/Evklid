@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -119,7 +119,7 @@ Na vatmeter z območjema $300\,\mathrm{V}$ in $5\,\mathrm{A}$ priključiš tulja
 Najprej poglej ampermeter. Pri $230\,\mathrm{V}$ in desetini polnega odklona ($150\,\mathrm{W}$) je tok $150/(230 \cdot 0{,}1) \approx 6{,}5\,\mathrm{A}$. Tokovna veja je že zdaj preobremenjena, na nižjem območju bi jo poškodoval. Majhen odklon ne pomeni majhnega toka.
 :::
 
-### Slika 4: tri faze, tri vrata
+### Slika 4: tri faze, koliko vatmetrov?
 
 Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov potrebuješ, pove preglednica:
 
@@ -250,6 +250,8 @@ $$P = \frac{n}{c\,t}$$
 Pri velikih tokovih pred inštrument vežemo **merilne transformatorje**, ki tok ali napetost zmanjšajo v znanem razmerju. Odčitek moči ali energije pomnožimo s prestavama:
 
 $$P = k_U k_I P_m$$
+
+Transformator tok tudi malo časovno zamakne. Ta zamik je njegov **kotni pogrešek** $\delta$: vatmeter zato ne vidi pravega kota $\varphi$, ampak nekoliko drugačnega.
 
 ## Rešeni primeri
 
@@ -388,7 +390,7 @@ V delavnici za toplotno obdelavo kovin so na trivodno omrežje z medfazno napeto
 
 **Rešitev:**
 
-1. (a) Kot nič izberemo pri $\underline U_{12} = 400\,\mathrm{V}\angle 0^\circ$. Potem je $\underline U_{23} = 400\,\mathrm{V}\angle{-120^\circ}$ in $\underline U_{31} = 400\,\mathrm{V}\angle 120^\circ$, zato je $\underline U_{13} = 400\,\mathrm{V}\angle{-60^\circ}$.
+1. (a) Podčrtana črka pomeni kazalec: velikost in kot, zapisan za znakom $\angle$. Kot nič izberemo pri $\underline U_{12} = 400\,\mathrm{V}\angle 0^\circ$. Potem je $\underline U_{23} = 400\,\mathrm{V}\angle{-120^\circ}$ in $\underline U_{31} = 400\,\mathrm{V}\angle 120^\circ$, zato je $\underline U_{13} = 400\,\mathrm{V}\angle{-60^\circ}$.
 2. Tok grelnika je v fazi z $\underline U_{12}$ in ima velikost $\dfrac{400}{80} = 5$ amperov. To je tok v L1: $\underline I_1 = 5\,\mathrm{A}\angle 0^\circ$.
 3. Tok dušilke ima velikost $\dfrac{400}{100} = 4$ ampere in zaostaja za $\underline U_{23}$ za $90^\circ$: $\underline I_{23} = 4\,\mathrm{A}\angle{-210^\circ}$.
 4. Prvi vatmeter: kot med $\underline U_{13}$ in $\underline I_1$ je $60^\circ$, zato je $P_1 = 400 \cdot 5 \cdot 0{,}5 = 1000$ vatov.
@@ -417,7 +419,7 @@ Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrič
 
 ### Naloga 3
 
-Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje velik tok, zato moč ene faze merimo prek tokovnega transformatorja s prestavo $200/5$. Sekundarni tok zaradi izgub v jedru **prehiteva** pravi tok za kotni pogrešek $\delta = 0{,}50^\circ$; prestava je točna. (a) Izpelji približek za relativni pogrešek izmerjene moči. (b) Napetost je $230\,\mathrm{V}$, sekundarni tok $4{,}00\,\mathrm{A}$, pravi faktor moči $0{,}50$. Izračunaj pravo in izmerjeno moč ter relativni pogrešek. (c) Kolikšen bi bil pogrešek pri faktorju moči $0{,}10$ in kolikšen pri $0{,}95$? Kaj sledi za mesto meritve?
+Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje velik tok, zato moč ene faze merimo prek tokovnega transformatorja s prestavo $200/5$. Sekundarni tok zaradi magnetilnega toka jedra **prehiteva** pravi tok za kotni pogrešek $\delta = 0{,}50^\circ$; prestava je točna. (a) Izpelji približek za relativni pogrešek izmerjene moči. (b) Napetost je $230\,\mathrm{V}$, sekundarni tok $4{,}00\,\mathrm{A}$, pravi faktor moči $0{,}50$. Izračunaj pravo in izmerjeno moč ter relativni pogrešek. (c) Kolikšen bi bil pogrešek pri faktorju moči $0{,}10$ in kolikšen pri $0{,}95$? Kaj sledi za mesto meritve?
 
 **Rešitev:**
 

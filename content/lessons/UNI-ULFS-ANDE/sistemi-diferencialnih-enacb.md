@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -15,7 +15,7 @@ Danes je A nad načrtom za $3$ milijone, B le za $1$ milijon. Kaj pričakuješ �
 
 Obe naravni napovedi sta napačni. Odstopanji **naraščata**, prednost podjetja A pa skoraj izgine: po enem letu sta vrednosti $5{,}49$ in $5{,}39$, po dveh letih se ujemata že na dve decimalki. Umirjena dela sta skupaj sestavila neumirjeno celoto.
 
-Take povezave srečaš povsod, kjer se več količin spreminja hkrati: pri zaporednih bazenih čistilne naprave, sklopljenih masah v stroju, planetih ali parametrih modela med učenjem. Enačbe ne moremo rešiti vsake posebej, ker v prvi nastopa neznanka druge. Reševali jih bomo skupaj, kot **sistem**.
+Take povezave srečaš povsod, kjer se več količin spreminja hkrati: pri zaporednih bazenih čistilne naprave, sklopljenih masah v stroju, planetih ali parametrih modela pri strojnem učenju. Enačbe ne moremo rešiti vsake posebej, ker v prvi nastopa neznanka druge. Reševali jih bomo skupaj, kot **sistem**.
 
 ## Razlaga
 
@@ -109,7 +109,7 @@ $$\vec x = C_1\vec v_1e^{\lambda_1t} + \cdots + C_n\vec v_ne^{\lambda_nt}.$$
 
 To sledi iz prejšnjega izreka: vsak člen je rešitev, pri $t = 0$ pa dobimo neodvisne vektorje $\vec v_i$. Pogoj je gotovo izpolnjen, če so vse lastne vrednosti različne.
 
-**5. Kompleksni par.** Pri $\lambda = \alpha \pm i\beta$ vzamemo lastni vektor $\vec v = \vec p + i\vec q$ za $\alpha + i\beta$. Realni in imaginarni del rešitve $\vec v\,e^{\lambda t}$ sta realni rešitvi:
+**5. Kompleksni par.** Pri $\lambda = \alpha \pm i\beta$ vzamemo lastni vektor $\vec v = \vec p + i\vec q$ za $\alpha + i\beta$. Pri realni matriki $A$ sta tudi realni in imaginarni del rešitve $\vec v\,e^{\lambda t}$ rešitvi. Dobimo ju z Eulerjevo formulo $e^{i\beta t} = \cos\beta t + i\sin\beta t$:
 
 $$\vec x_1 = e^{\alpha t}(\vec p\cos\beta t - \vec q\sin\beta t)$$
 
@@ -149,7 +149,7 @@ Dve masi na vzmeteh opišeta dve enačbi drugega reda. Koliko enačb prvega reda
 Štiri. Stanje vsake mase določata lega **in** hitrost, zato potrebujemo dve novi neznanki na maso. Z dvema legama samima prihodnosti ne moreš napovedati: ista lega se lahko nadaljuje v levo ali v desno.
 :::
 
-**8. Nehomogeni sistem.** Tako kot pri eni enačbi je $\vec x = \vec x_h + \vec x_p$.
+**8. Nehomogeni sistem.** Tako kot pri eni enačbi je $\vec x = \vec x_h + \vec x_p$: splošni rešitvi homogenega sistema prištejemo eno **partikularno rešitev**, torej katerokoli rešitev celotnega sistema.
 
 - Če je $\vec f = \vec b$ konstanta in $\det A \neq 0$, je partikularna rešitev **ravnovesje** $\vec x^*$, kjer je $A\vec x^* + \vec b = \vec 0$.
 - Če je $\vec f = \vec g\,e^{\mu t}$ in $\mu$ **ni** lastna vrednost, vzamemo $\vec x_p = \vec w\,e^{\mu t}$ in dobimo $(A - \mu I)\vec w = -\vec g$.
@@ -329,14 +329,14 @@ Dva vozička z masama po $1\,\mathrm{kg}$ sta v vrsti. Prvi je z vzmetjo $300\,\
 
 1. (a) Na prvi voziček delujeta sili $-300x$ in $200(y - x)$, na drugega $-200(y - x)$. Zato je $x'' = -500x + 200y$ in $y'' = 200x - 200y$.
 2. Z $x_1 = x$, $x_2 = x'$, $x_3 = y$, $x_4 = y'$ dobimo $x_1' = x_2$, $x_2' = -500x_1 + 200x_3$, $x_3' = x_4$, $x_4' = 200x_1 - 200x_3$. Začetni pogoj je $(5, 0, 0, 0)$ v centimetrih in sekundah.
-3. (b) Iščemo nihanje, pri katerem oba vozička nihata enako: $(x, y) = \vec v\cos\omega t$. Vstavimo: $-\omega^2\vec v = M\vec v$, kjer ima $M$ vrstici $(-500, 200)$ in $(200, -200)$. Število $\mu = -\omega^2$ je torej lastna vrednost matrike $M$.
+3. (b) Iščemo nihanje, pri katerem oba vozička nihata z isto frekvenco (amplitudi sta lahko različni): $(x, y) = \vec v\cos\omega t$. Vstavimo: $-\omega^2\vec v = M\vec v$, kjer ima $M$ vrstici $(-500, 200)$ in $(200, -200)$. Število $\mu = -\omega^2$ je torej lastna vrednost matrike $M$.
 4. Sled je $-700$, determinanta $60000$:
 
    $$\mu^2 + 700\mu + 60000 = (\mu+100)(\mu+600).$$
 
    Dobimo $\omega_1 = 10\,\mathrm{s^{-1}}$ in $\omega_2 = \sqrt{600} \approx 24{,}5\,\mathrm{s^{-1}}$.
 5. Za $\mu = -100$: $-400v_1 + 200v_2 = 0$, vektor $(1, 2)$. Za $\mu = -600$: $100v_1 + 200v_2 = 0$, vektor $(2, -1)$.
-6. (c) Ker je začetna hitrost nič, sinusnih členov ni. Iz $a(1, 2) + b(2, -1) = (5, 0)$ dobimo $a = 1$, $b = 2$.
+6. (c) Splošno gibanje je vsota obeh nihanj. Ker je začetna hitrost nič, sinusnih členov ni. Iz $a(1, 2) + b(2, -1) = (5, 0)$ dobimo $a = 1$, $b = 2$.
 7. Odgovor (v cm): $x = \cos 10t + 4\cos(24{,}5t)$ in $y = 2\cos 10t - 2\cos(24{,}5t)$. Počasno nihanje premika vozička v isto smer, hitro v nasprotni. Sistem štirih enačb ima lastne vrednosti $\pm 10i$ in $\pm i\sqrt{600}$.
 
 ### Naloga 2
@@ -401,8 +401,8 @@ Točna rešitev je $s = e^{-t}\left(\cos 2t + \frac12\sin 2t\right)$. Pri desetk
 ## Drugače: Uporaba v stroki
 
 - **Strojništvo.** Lastne vrednosti modela vozila ali obdelovalnega stroja povejo, pri katerih frekvencah konstrukcija zaniha. Načrtovalec jih odmakne od frekvence motorja.
-- **Vodarstvo.** Verige jezer in bazenov so linearni sistemi kot v Primeru 2. Najpočasnejša lastna vrednost pove, kako dolgo okolje čuti izpust.
-- **Finance.** Povezani obrestni meri ali tečaja, ki ju trg vleče proti dolgoročnemu povprečju, imata v povprečju enako obliko kot bazena.
+- **Vodarstvo.** Verige jezer in bazenov so linearni sistemi kot v Primeru 2. Lastna vrednost, ki je najbližja nič, pripada najpočasnejšemu členu in pove, kako dolgo okolje čuti izpust.
+- **Finance.** Povezani obrestni meri ali tečaja, ki ju trg vleče proti dolgoročnemu povprečju, se v povprečju spreminjata po enačbah enake oblike kot koncentraciji v bazenih.
 - **Bioinformatika.** Količini glasniške RNA in beljakovine (prepis gena in njegov produkt) sestavljata sistem dveh enačb: RNA beljakovino ustvarja, obe pa razpadata.
 - **Astrofizika.** Gibanje $N$ teles v prostoru je sistem $6N$ enačb prvega reda: tri lege in tri hitrosti na telo.
 
@@ -412,7 +412,7 @@ Točna rešitev je $s = e^{-t}\left(\cos 2t + \frac12\sin 2t\right)$. Pri desetk
 
 $$e^{At} = I + At + \frac{A^2t^2}{2!} + \frac{A^3t^3}{3!} + \cdots$$
 
-Vrsta konvergira za vsako matriko in vsak $t$. Členoma odvajamo in dobimo $(e^{At})' = Ae^{At}$, zato je $\vec x = e^{At}\vec x_0$ rešitev začetnega problema. Matrika $e^{At}$ je fundamentalna matrika, ki je pri $t = 0$ enaka $I$.
+Vrsta konvergira za vsako matriko in vsak $t$. Odvajamo jo člen za členom in dobimo $(e^{At})' = Ae^{At}$, zato je $\vec x = e^{At}\vec x_0$ rešitev začetnega problema. Matrika $e^{At}$ je fundamentalna matrika, ki je pri $t = 0$ enaka $I$.
 
 Variacija konstant dobi obliko
 

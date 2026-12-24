@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -7,9 +7,9 @@ avtor: AI
 
 Uganka iz strojnice. Močnostne pretvornike električnega pogona hladi voda, ki jo črpalka poganja po $100\,\mathrm{m}$ jeklene cevi. Pretok mora biti $5\,\mathrm{L/s}$. Na voljo sta cev z notranjim premerom $50\,\mathrm{mm}$ in cev s premerom $100\,\mathrm{mm}$. Kolikokrat manjšo moč porabi črpalka za trenje v debelejši cevi? Zapiši svojo oceno, preden bereš naprej.
 
-Večina reče dvakrat ali štirikrat. Račun pokaže drugače: v tanjši cevi gre za trenje okoli $708\,\mathrm{W}$, v debelejši okoli $22\,\mathrm{W}$. Razmerje je približno **32**.
+Večina reče dvakrat ali štirikrat. Račun pokaže nekaj drugega: v tanjši cevi gre za trenje okoli $708\,\mathrm{W}$, v debelejši okoli $22\,\mathrm{W}$. Razmerje je približno **32**.
 
-Bernoullijeva enačba tega ne pojasni, saj trenja sploh ne pozna. Po njej bi bil v vodoravni cevi s stalnim presekom tlak povsod enak in črpalka ne bi imela dela. Ta lekcija doda manjkajoči člen. Z njim projektant izbere premer vodovoda, moč obtočne črpalke, neto padec hidroelektrarne ali tlak na požarnem hidrantu.
+Bernoullijeva enačba tega ne pojasni, saj trenja sploh ne pozna. Po njej bi bil v vodoravni cevi s stalnim presekom tlak povsod enak in črpalka ne bi imela dela. Ta lekcija doda manjkajoči člen. Z njim projektant izbere premer vodovoda, moč obtočne črpalke, padec, ki ostane turbini hidroelektrarne, ali tlak na požarnem hidrantu.
 
 ## Razlaga
 
@@ -34,7 +34,7 @@ Vzorec je $\Delta p \propto \dfrac{L}{D}\,v^2$, le da ni popoln. Odstopanji »sk
 
 ### Darcy-Weisbachova enačba
 
-**Definicija.** *Darcyjev koeficient trenja* $f$ je brezdimenzijsko število, ki pove, kolikšna je strižna napetost na steni $\tau_\mathrm{s}$ v primerjavi z dinamičnim tlakom:
+**Definicija.** *Darcyjev koeficient trenja* $f$ je brezdimenzijsko število, ki pove, kolikšna je strižna napetost na steni $\tau_\mathrm{s}$ v primerjavi z dinamičnim tlakom $\rho v^2/2$ (faktor 8 je izbran tako, da bo končna enačba brez dodatnih števil):
 
 $$f = \frac{8\tau_\mathrm{s}}{\rho v^2}$$
 
@@ -121,7 +121,7 @@ Iz diagrama preberemo tri območja:
 Med $\mathrm{Re} = 2100$ in $4000$ je tok nezanesljiv in $f$ ni enolično določen; projektant se temu območju izogne ali računa s turbulentno vrednostjo.
 
 :::premisli
-Po stari jekleni cevi teče zelo viskozen sirup z $\mathrm{Re} = 300$. Vzdrževalec predlaga, da bi cev zaradi manjšega trenja zamenjali z enako široko, a zglajeno. Koliko bi pridobili?
+Po stari jekleni cevi teče zelo viskozen sirup z $\mathrm{Re} = 300$. Vzdrževalec predlaga, da bi cev zaradi manjšega trenja zamenjali z enako široko, a zglajeno. Koliko bi pridobili in kaj bi predlagal ti?
 ---
 Skoraj nič. V laminarnem toku je $f = 64/\mathrm{Re}$ in hrapavost v formuli ne nastopa: ob steni je počasna plast, ki izbokline prekrije. Pomagala bi širša cev ali segrevanje sirupa, ki zmanjša viskoznost.
 :::
@@ -151,7 +151,7 @@ $$\Delta p_\mathrm{lok} = \frac{\rho(v_1 - v_2)^2}{2}$$
 
 $$(p_1 - p_2)A_2 = \rho A_2 v_2(v_2 - v_1)$$
 
-Izguba je razlika celotnih tlakov: $\Delta p_\mathrm{lok} = p_1 - p_2 + \dfrac{\rho(v_1^2 - v_2^2)}{2}$. Vstavimo $p_1 - p_2 = \rho v_2^2 - \rho v_1 v_2$ in dobimo $\dfrac{\rho}{2}(v_1^2 - 2v_1v_2 + v_2^2)$, kar je popolni kvadrat. Za izstop v veliko posodo je $v_2 = 0$ in $K = 1$: izgubi se vsa kinetična energija.
+Izguba je razlika celotnih tlakov $p + \rho v^2/2$ pred razširitvijo in za njo: $\Delta p_\mathrm{lok} = p_1 - p_2 + \dfrac{\rho(v_1^2 - v_2^2)}{2}$. Vstavimo $p_1 - p_2 = \rho v_2^2 - \rho v_1 v_2$ in dobimo $\dfrac{\rho}{2}(v_1^2 - 2v_1v_2 + v_2^2)$, kar je popolni kvadrat. Za izstop v veliko posodo je $v_2 = 0$ in $K = 1$: izgubi se vsa kinetična energija.
 
 ### Posplošena Bernoullijeva enačba
 

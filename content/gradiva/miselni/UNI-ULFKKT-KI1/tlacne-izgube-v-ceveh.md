@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 - Izguba zaradi trenja
   - $\Delta p_\mathrm{tr} = f\,\frac{L}{D}\,\frac{\rho v^2}{2}$ (Darcy-Weisbach)
-  - izhaja iz ravnovesja tlaka in striga na steni
+  - izhaja iz ravnovesja tlačnih in strižnih sil
   - višina: $h_\mathrm{tr} = \Delta p_\mathrm{tr}/(\rho g)$
 - Koeficient trenja
   - laminarno: $f = 64/\mathrm{Re}$, brez hrapavosti
@@ -18,8 +18,8 @@ stanje: osnutek
   - $\Delta p_\mathrm{lok} = K\rho v^2/2$
   - koleno $0{,}9$, vstop $0{,}5$, izstop $1{,}0$
   - nenadna razširitev: $\rho(v_1 - v_2)^2/2$
-- Energijska enačba
-  - Bernoulli s črpalko, turbino in izgubami
+- Posplošena Bernoullijeva enačba
+  - doda črpalko, turbino in izgube
   - $h_\mathrm{izg} = (f\,L/D + \sum K)\,v^2/(2g)$
   - zaprt krog: višina odpade
 - Vpliv premera

@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -9,7 +9,7 @@ Izpitna naloga: *V glikolizi encim pretvarja glukoza-6-fosfat (G6P) v fruktoza-6
 
 Drugi zakon pravi, da mora entropija vesolja naraščati. A kako naj iz tega za mešanico v rdeči krvnički izračunaš smer, če nimaš podatkov o okolici? In ali pozitivni predznak res pomeni, da reakcija ne teče? Mnogi študenti tu odgovorijo »ne teče« in izgubijo točke, celica pa medtem mirno razgrajuje glukozo.
 
-Isto vprašanje v drugih oblekah srečaš povsod: inženir izbira temperaturo reaktorja za metanol, metalurg zaščitni plin za peč, farmacevt meri, kako močno se učinkovina veže na receptor. Vsi uporabijo eno količino, **Gibbsovo energijo**. Zgradili jo bomo iz majhnih kosov, vsakega takoj preveriš s kratkim vprašanjem, na koncu pa rešiš nalogo o krvnički.
+Isto vprašanje v drugih oblekah srečaš povsod: inženir izbira temperaturo reaktorja za metanol, metalurg zaščitni plin za peč, farmacevt meri, kako močno se učinkovina veže na receptor. Vsi uporabijo eno količino, **Gibbsovo energijo**. Zgradili jo bomo po majhnih korakih. Vsakega boš preveril s kratkim vprašanjem, na koncu pa rešil nalogo o krvnički.
 
 ## Razlaga
 
@@ -33,7 +33,7 @@ Pri stalni temperaturi je $\mathrm{d}G = \mathrm{d}H - T\,\mathrm{d}S$, torej ra
 
 Dela je poleg prostorninskega še več vrst: električno, mišično, osmozno. Označimo ga z $w'$; pozitivno je, če ga **prejme** sistem.
 
-**Izpeljava.** Prvi zakon: $\mathrm{d}U = \mathrm{d}q - p\,\mathrm{d}V + \mathrm{d}w'$. Pri stalnem tlaku je $\mathrm{d}H = \mathrm{d}U + p\,\mathrm{d}V = \mathrm{d}q + \mathrm{d}w'$. Pri stalni temperaturi zato $\mathrm{d}G = \mathrm{d}q + \mathrm{d}w' - T\,\mathrm{d}S$. Ker je po Clausiusu $\mathrm{d}q \le T\,\mathrm{d}S$, sledi
+**Izpeljava.** Prejeto toploto pišemo z malo črko $q$, ker bo $Q$ pozneje pomenil kvocient reakcije. Prvi zakon: $\mathrm{d}U = \mathrm{d}q - p\,\mathrm{d}V + \mathrm{d}w'$. Pri stalnem tlaku je $\mathrm{d}H = \mathrm{d}U + p\,\mathrm{d}V = \mathrm{d}q + \mathrm{d}w'$. Pri stalni temperaturi zato $\mathrm{d}G = \mathrm{d}q + \mathrm{d}w' - T\,\mathrm{d}S$. Ker je po Clausiusu $\mathrm{d}q \le T\,\mathrm{d}S$, sledi
 
 $$w' \ge \Delta G.$$
 
@@ -74,7 +74,7 @@ $$\Delta_\mathrm{r}G^\circ = \Delta_\mathrm{r}H^\circ - T\,\Delta_\mathrm{r}S^\c
 
 Stehiometrično število $\nu_i$ je za produkte pozitivno, za reaktante negativno. Tvorbene vrednosti $\Delta_\mathrm{f}G^\circ$ elementov v najstabilnejši obliki so $0$.
 
-Biokemiki uporabljajo **biokemijsko standardno stanje** s $\mathrm{pH} = 7$ in oznako $\Delta_\mathrm{r}G'^\circ$; koncentracija $\mathrm{H^+}$ je že vključena, zato je v $Q$ ne pišemo.
+Biokemiki uporabljajo **biokemijsko standardno stanje** s $\mathrm{pH} = 7$ in oznako $\Delta_\mathrm{r}G'^\circ$; koncentracija $\mathrm{H^+}$ je že vključena, zato je v kvocientu reakcije $Q$ (razdelek 5) ne pišemo.
 
 *Hitro preverjanje:* reakcijo zapišeš z dvojnimi koeficienti. Kaj se zgodi z $\Delta_\mathrm{r}G^\circ$? Odgovor: podvoji se, ker je vrednost vezana na zapis enačbe.
 
@@ -96,7 +96,7 @@ kjer je $a_i$ **aktivnost**: $p_i/p^\circ$ za idealni plin, $c_i/c^\circ$ za raz
 
 $$\Delta_\mathrm{r}G = \sum_i \nu_i\,\mu_i$$
 
-Vstavimo izraz za $\mu_i$. Vsota členov $\nu_i\mu_i^\circ$ je $\Delta_\mathrm{r}G^\circ$, vsota $\nu_i\ln a_i$ pa je logaritem produkta $Q = \prod_i a_i^{\nu_i}$. Dobimo
+Vstavimo izraz za $\mu_i$. Vsota členov $\nu_i\mu_i^\circ$ je $\Delta_\mathrm{r}G^\circ$, vsota $\nu_i\ln a_i$ pa je logaritem produkta $Q = \prod_i a_i^{\nu_i}$, ki ga imenujemo **kvocient reakcije**: aktivnosti produktov so v števcu, reaktantov v imenovalcu. Dobimo
 
 $$\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q.$$
 
@@ -129,7 +129,7 @@ Zdaj pusti razliko višin pri miru in spreminjaj samo sestavo. Pred vsakim premi
 opis: Interaktivna skica. Krivulja Gibbsove energije zmesi A in B pri 25 °C ima stalno razliko višin krajišč +2 kJ/mol in dno pri dosegu 0,31. Na začetku je doseg 0,50, kvocient reakcije 1, naklon +2,0 kJ/mol in nastaja A. Učenec premika sestavo: pri dosegu 0,10 je naklon −3,4 kJ/mol in nastaja B, na dnu je naklon nič, kvocient pa enak konstanti 0,45.
 :::
 
-Lego dna lahko tudi izračunamo. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
+Lego dna lahko tudi izračunamo. **Konstanta ravnotežja** $K$ je vrednost kvocienta $Q$ v ravnotežju. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
 
 Na dnu je naklon $0$ in sestava ravnotežna, $Q = K$. Iz zadnje enačbe dobimo
 
@@ -245,7 +245,7 @@ $\ln K_1 = -\dfrac{\Delta_\mathrm{r}G^\circ}{RT_1}$; van 't Hoffova enačba za $
 2. Razlika obratnih temperatur: $\dfrac{1}{500} - \dfrac{1}{298{,}15} = -1{,}354 \cdot 10^{-3}\,\mathrm{K^{-1}}$.
 3. $-\Delta_\mathrm{r}H^\circ/R = 90\,500/8{,}314 = 10\,885\,\mathrm{K}$, zato $\ln K_2 = 10{,}126 - 10\,885 \cdot 1{,}354 \cdot 10^{-3} = -4{,}61$ in $K_2 = 9{,}9 \cdot 10^{-3}$.
 4. $Q = \dfrac{8{,}0}{12 \cdot 30^2} = 7{,}4 \cdot 10^{-4}$. Vodik je na kvadrat zaradi koeficienta $2$.
-5. $\Delta_\mathrm{r}G = 4{,}157 \cdot (-7{,}208 + 4{,}613) = -10{,}8\,\mathrm{kJ/mol}$, reakcija teče v desno.
+5. Pri $500\,\mathrm{K}$ je $RT = 4{,}157\,\mathrm{kJ/mol}$, $\ln Q$ pa $-7{,}208$. Zato je $\Delta_\mathrm{r}G = 4{,}157 \cdot (-7{,}208 + 4{,}613) = -10{,}8\,\mathrm{kJ/mol}$, reakcija teče v desno.
 6. Na meji je $\ln K = \ln Q = -7{,}208$. Iz van 't Hoffove enačbe sledi $\dfrac{1}{T} = \dfrac{1}{298{,}15} + \dfrac{-7{,}208 - 10{,}126}{10\,885} = 1{,}762 \cdot 10^{-3}\,\mathrm{K^{-1}}$, torej $T = 568\,\mathrm{K}$.
 7. Odgovor: $K$ pade z $2{,}5 \cdot 10^{4}$ na $9{,}9 \cdot 10^{-3}$, a metanol pri $500\,\mathrm{K}$ še nastaja ($\Delta_\mathrm{r}G = -10{,}8\,\mathrm{kJ/mol}$). Nad približno $568\,\mathrm{K}$ ($295\,^\circ\mathrm{C}$) bi začel razpadati. Visok tlak pomaga, ker zmanjša $Q$, segrevanje pa le pospeši reakcijo.
 
@@ -318,7 +318,7 @@ Pri razvoju zdravila izmerijo konstanto **vezave** učinkovine L na receptor R, 
 
 1. $\dfrac{1}{308{,}15} - \dfrac{1}{288{,}15} = -2{,}252 \cdot 10^{-4}\,\mathrm{K^{-1}}$, $\ln\dfrac{1{,}0}{4{,}2} = -1{,}435$.
 2. $\Delta_\mathrm{r}H^\circ = -R\,\dfrac{\ln(K_2/K_1)}{1/T_2 - 1/T_1} = -8{,}314 \cdot \dfrac{-1{,}435}{-2{,}252 \cdot 10^{-4}} = -5{,}30 \cdot 10^{4}\,\mathrm{J/mol}$, torej $-53{,}0\,\mathrm{kJ/mol}$.
-3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve: $\dfrac{1}{310{,}15} - \dfrac{1}{288{,}15} = -2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Zato $\ln K = 15{,}251 - 1{,}568 = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
+3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve: $\dfrac{1}{310{,}15} - \dfrac{1}{288{,}15} = -2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Prva meritev da $\ln(4{,}2 \cdot 10^{6}) = 15{,}251$, van 't Hoffov popravek je $-1{,}568$. Zato $\ln K = 15{,}251 - 1{,}568 = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
 4. $\Delta_\mathrm{r}G^\circ = -2{,}579 \cdot 13{,}68 = -35{,}3\,\mathrm{kJ/mol}$.
 5. $\Delta_\mathrm{r}S^\circ = \dfrac{-53{,}0 + 35{,}3}{310{,}15} = -0{,}057\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, torej $-57\,\mathrm{J\,mol^{-1}\,K^{-1}}$.
 6. Iz $K = \dfrac{[\mathrm{RL}]}{[\mathrm{R}][\mathrm{L}]}$ je zasedeni delež $\theta = \dfrac{K[\mathrm{L}]}{1 + K[\mathrm{L}]} = \dfrac{4{,}38}{5{,}38} = 0{,}81$.
@@ -447,6 +447,7 @@ T | absolutna temperatura | | K
 U | notranja energija | | kJ
 p | tlak | | bar
 V | prostornina | | L
+q | toplota, ki jo prejme sistem | | kJ
 w' | neprostorninsko delo, ki ga prejme sistem | w' \ge \Delta G | kJ | negativno, če sistem delo odda
 \Delta | sprememba (končno minus začetno stanje) | |
 \Delta_\mathrm{r} | sprememba na mol zapisane reakcije | | | $\Delta_\mathrm{r}G$: naklon $G(\xi)$; znak $^\circ$ pomeni standardno stanje

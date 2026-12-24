@@ -162,7 +162,7 @@ Ne. Zakasnitev pomnoži $F$ s številom absolutne vrednosti $1$, obrat predznaka
 
 $$\frac{\partial w}{\partial t} = D\,\frac{\partial^2w}{\partial x^2}, \qquad w(x, 0) = f(x), \qquad x \in \mathbb{R},\ t > 0.$$
 
-Transformiramo po **kraju** $x$, čas je ob tem parameter. Privzamemo, da so $w$, $w_x$, $w_{xx}$ za vsak $t$ v $L^1$ in da smemo po $t$ odvajati pod integralom. Dva odvoda po $x$ dasta faktor $(i\omega)^2 = -\omega^2$, zato pri vsakem $\omega$ ostane navadna diferencialna enačba prvega reda:
+Transformiramo po **kraju** $x$, čas je ob tem parameter. Privzamemo, da so $f$ in za vsak $t > 0$ tudi $w$, $w_x$, $w_{xx}$ v $L^1$, da smemo po $t$ odvajati pod integralom in da gre $\int|w(x, t) - f(x)|\,dx$ proti $0$, ko $t \to 0^+$ (zato gre $\hat w(\omega, t)$ proti $F(\omega)$). Dva odvoda po $x$ dasta faktor $(i\omega)^2 = -\omega^2$, zato pri vsakem $\omega$ ostane navadna diferencialna enačba prvega reda:
 
 $$\frac{\partial\hat w}{\partial t} = -D\omega^2\hat w, \quad \hat w(\omega, 0) = F(\omega) \quad \Longrightarrow \quad \hat w(\omega, t) = F(\omega)e^{-D\omega^2t}.$$
 
@@ -170,7 +170,7 @@ $$\frac{\partial\hat w}{\partial t} = -D\omega^2\hat w, \quad \hat w(\omega, 0) 
 
 $$w(x, t) = \frac{1}{\sqrt{4\pi Dt}}\int_{-\infty}^\infty f(\xi)\,e^{-\frac{(x - \xi)^2}{4Dt}}\,d\xi.$$
 
-Rešitev je drseče povprečje začetne temperature z oknom, ki se s časom širi. Postopek velja za linearne enačbe s konstantnimi koeficienti na vsej premici: transformiraj po $x$, reši navadno enačbo po $t$, vrni se s konvolucijo.
+Rešitev je uteženo drseče povprečje začetne temperature z oknom, ki se s časom širi. Postopek velja za linearne enačbe s konstantnimi koeficienti na vsej premici: transformiraj po $x$, reši navadno enačbo po $t$, vrni se s konvolucijo.
 
 **9. Uganka v eni vrstici.** Okno $T$ ima frekvenčni odziv $H(\omega) = \frac{\sin(\omega T/2)}{\omega T/2}$. Ničle ima natanko tam, kjer je $T$ celo število period, med njimi pa menja predznak. Okno $30\,\mathrm{ms}$ obsega poldrugo periodo, zato pusti $21\,\%$ bruma z obrnjenim predznakom. Merilniki zato izberejo $20\,\mathrm{ms}$ ali večkratnik, ne kar »čim več«.
 
@@ -401,13 +401,6 @@ Pri računalniški obdelavi signalov je vsota točk namesto integrala pravilo; u
 ~ Zakasnitev pomnoži $F$ z $e^{-i\omega t_0}$, ki ima absolutno vrednost $1$; spremeni se samo faza.
 > Pri $\omega = 0$ je $e^{-i\omega t} = 1$, zato je $F(0)$ ploščina pod signalom, šteta s predznakom.
 
-? Odmik blažilnika opisuje $f(t) = e^{-3|t|}$ ($t$ v sekundah). Kolikšen je spekter $F(\omega)$ pri $\omega = 4\,\mathrm{s^{-1}}$? Vpiši decimalno število.
-= 0,24 | 0
-~ 0,04 | To je $\frac{1}{a^2 + \omega^2}$; v števcu manjka $2a = 6$.
-~ 0,12 | V števcu je $a$ namesto $2a$: upošteval si le realni del ene polovice signala.
-~ 0,32 | V števcu si uporabil $2\omega = 8$ namesto $2a = 6$.
-> $F(4) = \frac{2 \cdot 3}{3^2 + 4^2} = \frac{6}{25} = 0{,}24$.
-
 ? Signal je $f(t) = e^{-2(t - 3)}$ za $t \ge 3$ in $0$ sicer. Študent računa: (1) nezakasnjeni signal $e^{-2t}$ za $t \ge 0$ ima spekter $\frac{1}{2 + i\omega}$; (2) zakasnitev za $3$ da $F(\omega) = \frac{e^{3i\omega}}{2 + i\omega}$; (3) zato je $|F(0)| = \frac12$. Kje je napaka?
 - v koraku (1)
 ~ $\int_0^\infty e^{-(2 + i\omega)t}\,dt = \frac{1}{2 + i\omega}$; korak je pravilen.
@@ -447,6 +440,15 @@ napis: 0,35; 0,45 | B | levo
 ~ 20 | To odstrani brum, vrtenje gredi pa zajame $\frac{20}{12}$ periode in ostane.
 > Okno mora vsebovati celo število obeh period. Najmanjši skupni večkratnik $20$ in $12$ je $60$: trije nihaji bruma in pet vrtljajev gredi.
 
+? Dolga izolirana palica se ohlaja po toplotni enačbi. V določenem času se je spekter temperature $\hat w$ pri $\omega = 1\,\mathrm{mm^{-1}}$ zmanjšal na $80\,\%$ začetne vrednosti. Na koliko odstotkov začetne vrednosti se je v istem času zmanjšal pri $\omega = 2\,\mathrm{mm^{-1}}$? Zaokroži na cel odstotek.
+= 41 % | 0,5
+~ 64 | Eksponent si le podvojil. V $e^{-D\omega^2t}$ nastopa $\omega^2$, zato se početveri.
+~ 80 | Delež je odvisen od frekvence: večji $\omega$ pojema hitreje.
+~ 20 | Početveril si izgubo $20\,\%$. Početveri se eksponent, zato delež potenciraš.
+~ 40 | Razpolovil si delež. Zveza med deležem in $\omega$ ni obratno sorazmerje, ampak $e^{-D\omega^2t}$.
+> Pri dvakrat večjem $\omega$ je eksponent $-D\omega^2t$ štirikrat večji, zato je delež $0{,}8^4 = 0{,}41$. Ostre podrobnosti izginejo prve.
+
+
 :::simboli
 f | signal, ki ga transformiramo | |
 F | spekter (Fourierova transformiranka) signala $f$ | F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt |
@@ -467,7 +469,7 @@ H | frekvenčni odziv | H = \mathcal{F}\{h\} |
 c | faktor raztezanja časa | | – | različen od $0$
 \tau_0 | časovna konstanta filtra | | s
 q_1, q_2, q | lastni, instrumentalni in zaznani profil črte | | nm^{-1}
-x | odmik od sredine črte; v Nalogi 1 želena pot | |
+x | kraj vzdolž palice ali slike, odmik od sredine črte; v Nalogi 1 želena pot | |
 p | sila udarca | | N
 p_0 | največja sila udarca | | N
 P | spekter sile udarca | | N\,s
@@ -513,7 +515,9 @@ odvod: exp(-s^2*w^2/2) | w | -s^2*w*exp(-s^2*w^2/2)
 enako: sqrt(0.3^2+0.4^2) | 0.5
 vrednost: 64/6 | 10.67
 vrednost: 56/6 | 9.33
-enako: 6/25 | 0.24
 vrednost: 16/24 | 0.67
+vrednost: 0.8^4 | 0.41
+vrednost: 4.4934/pi*20 | 28.6
+vrednost: sin(4.4934)/4.4934 | -0.217
 odvod: exp(-x^2/(4*k*t))/sqrt(t) | x | -x*exp(-x^2/(4*k*t))/(2*k*t*sqrt(t))
 >>
