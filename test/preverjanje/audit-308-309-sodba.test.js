@@ -57,6 +57,26 @@ test("pregled #1676: netočen koren reševalnika ne zavrne pravilne vrednosti", 
   );
 });
 
+test("pregled 2 #1676: koren, ki ga reševalnik da le približno (≈), ni napačen", () => {
+  for (const [naloga, korak] of [
+    ["Reši x^4 - 3x^2 + x = 0.", "x = 0,3472963553338607"],
+    ["Reši x^4 - 3x^2 + x = 0.", "x = 1,5320888862379561"],
+    ["Reši (x-2)(x^5 - x - 1) = 0.", "x = 1,1673039782614187"],
+  ])
+    assert.notEqual(sodba(naloga, korak), "napačno", `${naloga} ${korak}`);
+  const f = (naloga, odgovor) =>
+    codeFindings(odgovor, presolve(naloga, { first: true }), naloga).issue;
+  assert.equal(
+    f(
+      "Reši x^4 - 3x^2 + x = 0.",
+      "Rešitev je tudi $x = 0{,}3472963553338607$.",
+    ),
+    null,
+  );
+  // napačna vrednost pri isti nalogi ostane napačna (verifyAi »wrong«)
+  assert.equal(sodba("Reši x^4 - 3x^2 + x = 0.", "x = 1"), "napačno");
+});
+
 test("AUDIT-308: inštruktorjeva vrednost (valueIssue)", () => {
   const f = (naloga, odgovor) =>
     codeFindings(odgovor, presolve(naloga, { first: true }), naloga).issue;
