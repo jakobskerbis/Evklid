@@ -222,6 +222,7 @@ export function heroHtml(t, p, done = false, goalDate = "") {
 
 // Kartica na vrhu Učne poti (#xp-card): Današnji trening ali »Danes« (heroHtml) z vrsticami pod njo. o: { p (učna pot),
 // done (trening danes opravljen), scan (zaslon skenerja obstaja), games (igre vklopljene), goalDate (datum cilja) }.
+// p.xp manjka brez povezave (pot iz paketa vaj, public/offline.js): kartica brez povzetka XP (AUDIT-319).
 export function xpCardHtml(t, { p, done, scan, games, goalDate = "" }) {
   const [hero, row] = heroHtml(t, p, done, goalDate);
   return `
@@ -229,7 +230,7 @@ export function xpCardHtml(t, { p, done, scan, games, goalDate = "" }) {
     ${scan ? `<button type="button" class="next-row scan-path-row" data-scan-home><span class="eyebrow">${t("scan.title")}</span><span class="next-name">${t("scan.meSub")}</span>${icon("camera")}</button>` : ""}
     ${row}
     ${games ? `<button type="button" class="next-row dz-path-row" data-dnevna><span class="eyebrow">${t("dz.title")}</span><span class="next-name">${t("dz.statusNew")}</span>${icon("puzzle")}</button>` : ""}
-    <div class="xp-stats">${xpStatsHtml(t, p.xp)}</div>`;
+    <div class="xp-stats">${p.xp ? xpStatsHtml(t, p.xp) : ""}</div>`;
 }
 
 // Kartica »Preizkus znanja« na vrhu Učne poti (#pot-preizkus, app.js pilotCard) za člana pilota, dokler prvi preizkus

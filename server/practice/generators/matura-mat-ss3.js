@@ -3,7 +3,7 @@
 // premaknjeni legi in tangente, racionalne neenačbe.
 // Merila: docs/kakovost.md §2. Vsi rezultati so izračunani v kodi iz istih števil, ki jih vidi dijak.
 // Izvirne naloge, ne prepisane maturitetne.
-import { g } from "../rng.js";
+import { g, verbOf } from "../rng.js";
 import { gcd, roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { fr, num, frA, ft, sg, pickAns, name, wrapGens, decimalke, ap } from "./matura-util.js";
@@ -2003,7 +2003,7 @@ const TELESA = [
           hint: "Primerjaj prostornino valja s prostornino ene kroglice.",
           data: { given: [`r_v = ${uT(rv, "cm")}`, `v = ${uT(vv, "cm")}`, `r_k = ${uT(rk, "cm")}`], find: ["n"] },
           formula: ["V_v = \\pi r_v^2 v", "V_k = \\dfrac{4}{3}\\pi r_k^3", "n \\le \\dfrac{V_v}{V_k}"],
-          solution: `$V_v = \\pi \\cdot ${rv}^2 \\cdot ${vv} ${rz(Vv, "cm^3", 2)}$\n$V_k = \\dfrac{4}{3}\\pi \\cdot ${tx(rk)}^3 ${rz(Vk, "cm^3", 4)}$\n$\\dfrac{V_v}{V_k} ${ap(Vv / Vk, 2)} ${txr(Vv / Vk, 2)}$, zato dobimo $${n}$ celih kroglic.`,
+          solution: `$V_v = \\pi \\cdot ${rv}^2 \\cdot ${vv} ${rz(Vv, "cm^3", 2)}$\n$V_k = \\dfrac{4}{3}\\pi \\cdot ${tx(rk)}^3 ${rz(Vk, "cm^3", 4)}$\n$\\dfrac{V_v}{V_k} ${ap(Vv / Vk, 2)} ${txr(Vv / Vk, 2)}$, zato dobimo $${n}$ ${verbOf(n, "celo kroglico", "celi kroglici", "cele kroglice", "celih kroglic")}.`,
         };
       }
       if (t === 1) {

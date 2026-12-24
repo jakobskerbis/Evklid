@@ -1,5 +1,6 @@
 // Generatorji nalog za kemijo (OŠ in gimnazija).
 import { roundHalfUp } from "../check.js";
+import { verbOf } from "../rng.js";
 import { tx, withMistakes, choicesWhy } from "./mat.js";
 
 // Elementi: simbol, ime, Z, relativna atomska masa (zaokrožena, kot v šolskih periodnih sistemih)
@@ -156,7 +157,7 @@ export const KEM_GENERATORS = [
           hint: "Masno število = protoni + nevtroni. Vrstno število = protoni.",
           data: { given: [`A = ${A}`, `Z = ${Z}`], find: ["N(n^0)"] },
           formula: "N(n^0) = A - Z",
-          solution: `Masno število $A = ${A}$ (protoni + nevtroni), vrstno število $Z = ${Z}$ (protoni).\n$N(n^0) = A - Z = ${A} - ${Z} = ${A - Z}$ nevtronov`,
+          solution: `Masno število $A = ${A}$ (protoni + nevtroni), vrstno število $Z = ${Z}$ (protoni).\n$N(n^0) = A - Z = ${A} - ${Z} = ${A - Z}$ ${verbOf(A - Z, "nevtron", "nevtrona", "nevtroni", "nevtronov")}`,
         };
       }
       return {
@@ -168,7 +169,7 @@ export const KEM_GENERATORS = [
         hint: "Vrstno število pove število protonov. V nevtralnem atomu je elektronov enako kot protonov.",
         data: { given: [`Z = ${Z}`], find: [ask === "p" ? "N(p^+)" : "N(e^-)"] },
         formula: ask === "p" ? "N(p^+) = Z" : ["N(p^+) = Z", "N(e^-) = N(p^+)"],
-        solution: ask === "p" ? `Vrstno število pove število protonov v jedru.\n$N(p^+) = Z = ${Z}$ protonov` : `$N(p^+) = Z = ${Z}$\nAtom je nevtralen, zato je elektronov enako kot protonov: $N(e^-) = ${Z}$ elektronov`,
+        solution: ask === "p" ? `Vrstno število pove število protonov v jedru.\n$N(p^+) = Z = ${Z}$ ${verbOf(Z, "proton", "protona", "protoni", "protonov")}` : `$N(p^+) = Z = ${Z}$\nAtom je nevtralen, zato je elektronov enako kot protonov: $N(e^-) = ${Z}$ ${verbOf(Z, "elektron", "elektrona", "elektroni", "elektronov")}`,
       };
     },
   },

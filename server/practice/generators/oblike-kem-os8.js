@@ -288,7 +288,7 @@ const KISLINE_BAZE = {
       const baza = r.pick(BAZE);
       const n = r.int(5, 30);
       return st({
-        text: `V vodi se raztopi $${n}$ formulskih enot ${baza[2]} ${ff(baza[0])} in popolnoma razpade na ione. Koliko ionov $\\mathrm{OH^-}$ nastane?`,
+        text: `V vodi se ${kol(n, ["raztopi", "raztopita", "raztopijo", "raztopi"])} $${n}$ ${kol(n, ["formulska enota", "formulski enoti", "formulske enote", "formulskih enot"])} ${baza[2]} ${ff(baza[0])} in popolnoma ${kol(n, ["razpade", "razpadeta", "razpadejo", "razpade"])} na ione. Koliko ionov $\\mathrm{OH^-}$ nastane?`,
         value: n * baza[3],
         mistakes: [
           [baza[3] === 2 ? n : NaN, "V formuli sta dve skupini OH, zato nastaneta iz vsake enote dva iona."],

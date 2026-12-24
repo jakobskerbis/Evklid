@@ -52,6 +52,8 @@ export function nOf(n, ena, dve, tri, pet) {
 export function verbOf(n, ena, dve, vec, pet = ena) {
   return [ena, dve, vec, pet][oblika(n)];
 }
+// »vsako 1 minuto, vsaki 2 minuti, vsake 4 minute, vsakih 5 minut« (samostalnik ženskega spola v tožilniku).
+export const vsakih = (n, ena, dve, tri, pet) => `${verbOf(n, "vsako", "vsaki", "vsake", "vsakih")} ${nOf(n, ena, dve, tri, pet)}`;
 
 // Izbira odgovorov: pravilni + motilci, premešano. Vrne { options, index }.
 export function choices(r, correct, distractors) {
