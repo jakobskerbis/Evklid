@@ -23,6 +23,16 @@ const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."
 const MODELI = path.join(KOREN, "public", "3d", "modeli");
 const DRUGO = { misice: /^Tendon/, okostje: /^(Cartilage|Teeth-roots|Dentine)/ };
 const SIV = /^Suture/;
+// Aponevroza trebušnih mišic: ob sredini (nad premo trebušno mišico) in pod višino črevničnih grebenov je bela kitna
+// plošča. V viru ta del nima svojega materiala, zato je meja podana: rob preme trebušne mišice (m od sredine, po višini).
+const APONEVROZA = /^(External abdominal oblique|Internal abdominal oblique|Transversus abdominis)/;
+const gladko = (a, b, x) => ((x = Math.max(0, Math.min(1, (x - a) / (b - a)))), x * x * (3 - 2 * x));
+const aponevroza = (w, rob) => (w[2] > rob.z ? 1 - gladko(rob.x - 0.006, rob.x + 0.012, Math.abs(w[0]) - Math.max(0, rob.y - w[1]) * 0.9) : 0);
+// Vir je imenoval zgornji del trapezaste mišice »ascending« in spodnjega »descending«; pravilno (TA2) je obratno.
+const IMENA = {
+  "Ascending part of trapezius muscle": "Descending part of trapezius muscle",
+  "Descending part of trapezius muscle": "Ascending part of trapezius muscle",
+};
 const KORAK = 0.0012; // razmik vzorcev na ploskvah vira (m)
 const GLADI = 0.0016; // polmer glajenja roba med tkivoma (m)
 
@@ -119,6 +129,16 @@ async function datoteka(rel, izvid, T, UV, opis, sirine) {
   const { json, bin } = preberiGlb(pot);
   // položaji oglišč v prostoru (gltf-transform dekodira meshopt in kvantizacijo)
   const vozlisca = doc.getRoot().listNodes();
+  // rob preme trebušne mišice v ravni popka in višina črevničnega grebena (x od sredine, y, z sprednje stene)
+  const prema = opis["Rectus abdominis muscle.l"];
+  const robPreme = { x: 0, y: 0, z: 0 };
+  if (prema) {
+    const x = [], y = [];
+    let z = Infinity;
+    for (let t = prema.od; t < prema.od + prema.n; t++) (x.push(Math.abs(T[t * 10])), y.push(T[t * 10 + 1]), (z = Math.min(z, T[t * 10 + 2])));
+    x.sort((a, b) => a - b), y.sort((a, b) => a - b);
+    Object.assign(robPreme, { x: x[Math.floor(x.length * 0.97)], y: y[0] + (y.at(-1) - y[0]) * 0.27, z: z - 0.01 });
+  }
   const barve = new Map(); // dostopnik barve → { a: Uint8Array, id }
   const nove = []; // deli, ki so si barvo delili, a imajo različno masko: dobijo svoj dostopnik
   let najvecji = 0, brez = 0;
@@ -142,6 +162,9 @@ async function datoteka(rel, izvid, T, UV, opis, sirine) {
     // drobna mišica (očesna, grlena): glajenje mora biti manjše od njene širine, sicer izgine razlika med snopi
     const sirina = (sirine[id]?.[1] || 1000) / 1000;
     const mr = samo ? null : new Mreza(vzorci(T, UV, vir.od, vir.n, vrste, Math.min(KORAK, sirina / 12)), 0.003, Math.min(GLADI, sirina / 20));
+    // Meja s kito je mehka: maska se zgladi čez širši pas kot vlakna (vzorci na večji razdalji, druga mreža).
+    const mehko = Math.max(GLADI, Math.min(0.004, sirina / 14));
+    const mm = samo || !UV ? mr : new Mreza(vzorci(T, null, vir.od, vir.n, vrste, Math.min(0.0025, sirina / 10)), mehko * 2, mehko);
     const p = [], c = [];
     let s1 = 0, s2 = 0;
     for (let i = 0; i < P.getCount(); i++) {
@@ -153,6 +176,8 @@ async function datoteka(rel, izvid, T, UV, opis, sirine) {
       const r = mr.delez(w);
       if (!r) continue;
       if (r.d > najvecji) najvecji = r.d;
+      if (mm !== mr) r.drugo = mm.delez(w)?.drugo ?? r.drugo;
+      if (APONEVROZA.test(id)) r.drugo = Math.max(r.drugo, aponevroza(w, robPreme));
       s1 += r.drugo;
       s2 += r.siv;
       if (UV) {
@@ -238,6 +263,7 @@ if (sistem === "materiali") {
     }
   }
   const vlakna = JSON.parse(fs.readFileSync(path.join(mapa, "misice-vlakna.json"), "utf8"));
+  for (const r of vrstice) if (r.sistem === "misice" && IMENA[r.ime] && r.id.startsWith(r.ime)) r.ime = IMENA[r.ime];
   for (const r of vrstice) if (r.sistem === "misice" && vlakna[r.id]) r.vl = vlakna[r.id][2]; // število snopov čez mišico
   fs.writeFileSync(pot, JSON.stringify(vrstice));
   console.log(`${n} struktur popravljenih`);

@@ -7,7 +7,7 @@ import { THREE, ustvariSceno, kakovostNaprave, poveziGumbVrtenja } from "./scena
 import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "/vendor/three/examples/jsm/libs/meshopt_decoder.module.js";
 import { tkivo, ustvariMaterial } from "./tkiva.js";
-import { urediKozo } from "./koza-videz.js";
+import { osveziOci, urediKozo } from "./koza-videz.js";
 import { seznamDatotek, mapaTelesaNaprave } from "./modeli.js";
 import { napakaBesedilo } from "./napake.js";
 import { normalizirajViri } from "./pogodba.js";
@@ -638,7 +638,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       }
       sloj.skupine.push(bm);
       telo.add(bm);
-      if (sloj.id === "koza") urediKozo(bm, vrstice, material);
+      urediKozo(bm, sloj.id === "koza" ? vrstice : null, material);
     }
     // Vse je zdaj v BatchedMesh: geometrije iz GLB (in ves prebrani GLB) niso več potrebne.
     for (const k of kandidati) k.g = null;
@@ -731,6 +731,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       if (viden(d)) n++;
       pokaziVBatch(d);
     }
+    osveziOci(deli, viden);
     stVidnih = n;
     stevec.textContent = t("a3.visible", { n });
     stevec.classList.toggle("on", !!(samo || skrit.size || skriteSkupine.size));
@@ -761,6 +762,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       d.m.copy(d.m0).premultiply(_m.makeTranslation(_o.x, _o.y, _o.z));
       d.batch.setMatrixAt(d.inst, d.m);
     }
+    osveziOci(deli, viden);
     if (izbran && deli.has(izbran)) sij.matrix.copy(deli.get(izbran).m);
     sij.matrixWorldNeedsUpdate = true;
     globoko.premakni();
@@ -789,11 +791,11 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       const strani = jeSij || prerez.on || m.userData.dvostransko ? THREE.DoubleSide : THREE.FrontSide;
       if (m.transparent !== prosojen || m.side !== strani || (m.clippingPlanes?.length || 0) !== (ravnine?.length || 0)) {
         m.transparent = prosojen;
-        m.depthWrite = !prosojen || (m.userData.globina && !rentgen);
         m.side = strani;
         m.clippingPlanes = ravnine;
         m.needsUpdate = true;
       }
+      m.depthWrite = !prosojen || !!(m.userData.globina && !rentgen); // rentgen kože spremeni le to, ne prosojnosti
       if (!jeSij) m.opacity = osnova;
     }
     globoko.prerez(ravnine);

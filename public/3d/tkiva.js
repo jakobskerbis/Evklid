@@ -18,6 +18,8 @@ const RAZREDI = {
   vlakno: { roughness: 0.36, sheen: 1, sheenColor: "#ffffff", sheenRoughness: 0.3, clearcoat: 0.25, clearcoatRoughness: 0.3, d: { f: [900, 70, 900], b: 0.07, r: 0.55 } },
   ovojnica: { roughness: 0.3, sheen: 0.9, sheenColor: "#fff6ee", sheenRoughness: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.25, prosojno: 0.34, robna: true, d: { f: [700, 90, 700], b: 0.05, r: 0.3 } },
   misica: { roughness: 0.5, sheen: 0.25, sheenColor: "#e8a598", sheenRoughness: 0.5, clearcoat: 0.22, clearcoatRoughness: 0.38, d: { f: [380, 380, 380], b: 0, r: 0.9, s: 0.05 } },
+  // Srce (material mišice v plasti žil) nima podatka o vlaknih: progasti šum po položaju.
+  srcnica: { roughness: 0.48, sheen: 0.4, sheenColor: "#e8a598", sheenRoughness: 0.4, clearcoat: 0.25, clearcoatRoughness: 0.35, d: { f: [380, 60, 380], b: 0.18, r: 0.8, s: 0.08 } },
   vlazno: { roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.16, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.09, r: 0.28, t: 0.04, s: 0.14 } },
   sluznica: { roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.2, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.06, r: 0.28, t: 0.04, s: 0.14 } },
   pljuca: { roughness: 0.46, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: "#ffd8d0", sheenRoughness: 0.5, d: { f: [95, 95, 95], f2: 420, b: 0.1, r: 0.4, t: 0.05, s: 0.14 } },
@@ -25,7 +27,7 @@ const RAZREDI = {
   zila: { roughness: 0.3, clearcoat: 0.45, clearcoatRoughness: 0.2, sheen: 0.15, sheenColor: "#ffd6d6", sheenRoughness: 0.4, d: { f: [120, 120, 120], b: 0.05, r: 0.12, s: 0.16 } },
   zivec: { roughness: 0.34, sheen: 0.9, sheenColor: "#fff2b8", sheenRoughness: 0.3, clearcoat: 0.35, clearcoatRoughness: 0.25, d: { f: [800, 80, 800], b: 0.06, r: 0.35 } },
   steklo: { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.32 },
-  koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.5, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
+  koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.56, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
   lasje: { roughness: 0.6, sheen: 0.35, sheenColor: "#8a6a4c", sheenRoughness: 0.4, prosojno: 0.999, globina: true, d: { f: [900, 140, 900], b: 0.55, r: 0.8 } },
   oko: { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.999, globina: true, d: { f: [300, 300, 300], b: 0, r: 0 } },
 };
@@ -85,8 +87,8 @@ const TOCNO = {
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
   Peritoneum: ["steklo", "#e8c8b8"],
-  Skin: ["koza", "#dca888"],
-  "Skin-in": ["koza", "#dca888"],
+  Skin: ["koza", "#e8a27c"],
+  "Skin-in": ["koza", "#e8a27c"],
   Black: ["lasje", "#3a2a1f"],
 };
 
@@ -125,6 +127,9 @@ export function tkivo(row) {
   else if (/^Skin/.test(mat)) [razred, barva] = TOCNO.Skin;
   else if (row.sistem === "okostje" || /^Bone/.test(mat) || !mat) [razred, barva] = TOCNO.Bone;
   else if (row.sistem === "misice") [razred, barva] = ["misica", "#a8362f"];
+  // Podatek o tkivu v barvi oglišč imata samo plasti mišic in kosti (drugo_tkivo.mjs); drugod je tam siva okluzija.
+  if (razred === "misica" && row.sistem !== "misice") razred = "srcnica";
+  if (razred === "kost" && row.sistem === "zivcevje") [razred, barva] = TOCNO.Nerve; // podjezični živec ima v viru material kosti
   if (row.sistem === "organi") {
     const o = ORGANI.find(([re]) => re.test(row.ime || row.id || ""));
     if (o) barva = o[1];
@@ -135,7 +140,7 @@ export function tkivo(row) {
   c.getHSL(hsl);
   const st = Number((mat.match(/-(\d+)/) || [])[1] || 0);
   const j = (hash(row.id || mat) - 0.5) * (razred === "kost" ? 0.035 : razred === "koza" ? 0 : 0.06) + (st && razred !== "koza" ? ((st % 5) - 2) * 0.012 : 0);
-  c.setHSL(hsl.h + (razred === "misica" ? (hash(row.ime || "") - 0.5) * 0.012 : 0), hsl.s, Math.min(0.95, Math.max(0.05, hsl.l + j)));
+  c.setHSL(hsl.h + (razred === "misica" || razred === "srcnica" ? (hash(row.ime || "") - 0.5) * 0.012 : 0), hsl.s, Math.min(0.95, Math.max(0.05, hsl.l + j)));
   return { razred, barva: c };
 }
 

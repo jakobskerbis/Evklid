@@ -117,14 +117,15 @@ export function ustvariGloboko(THREE, { kit, telo, ustvariMaterial, kakovost, iz
   const SVETLO = { uAlfa: { value: 1 }, uRob: { value: 0 }, uSvetlost: { value: 1 }, uObroba: { value: 0.2 } };
   const mreze = new Map(); // id → mreža
   const deliMrez = new Map(); // id → del
-  const materiali = new Map(); // vrsta|razred|barva → material
+  const materiali = new Map(); // vrsta|razred|barva|snopi → material
   let ravnine = null;
   function material(vrsta, d) {
-    const k = `${vrsta}|${d.razred}|${d.barva.getHexString()}`;
+    const k = `${vrsta}|${d.razred}|${d.barva.getHexString()}|${d.row.vl || 16}`;
     let m = materiali.get(k);
     if (!m) {
       m = ustvariMaterial(d.razred, kakovost, vrsta === "steklo" ? STEKLO : SVETLO);
       m.color.copy(d.barva);
+      m.userData.uSnopi.value = d.row.vl || 16; // snopi mišice kot v skupini (tkiva.js)
       m.transparent = vrsta === "steklo";
       m.depthWrite = !m.transparent;
       m.opacity = 1;

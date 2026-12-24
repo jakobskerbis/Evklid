@@ -9,7 +9,7 @@ const R_ZRKLA = 0.0119; // m; beločnica modela ima polmer okrog 12 mm
 export function urediKozo(bm, vrstice, material) {
   if (bm.material.userData.razred === "lasje") bm.renderOrder = 6;
   if (bm.material.userData.razred !== "koza") return;
-  dodajOci(bm, vrstice, material("oko"));
+  if (vrstice) dodajOci(bm, vrstice, material("oko"));
   bm.renderOrder = 5; // za drugimi prosojnimi tkivi, ki jih sicer globina kože skrije
   const globina = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const pred = bm.onBeforeRender; // BatchedMesh tu pripravi seznam vidnih delov
@@ -23,20 +23,31 @@ export function urediKozo(bm, vrstice, material) {
   };
 }
 
-// Zrkli kot otroka skupine kože (z njo se pokažeta in skrijeta); smer oglišča gre v barvo oglišč za vzorec šarenice.
+// Zrkli kot otroka skupine kože; vidni sta z očesnim področjem svoje strani in se z njim razmikata (osveziOci). Smer oglišča gre v barvo oglišč za vzorec šarenice.
 function dodajOci(bm, vrstice, material) {
   const g = new THREE.SphereGeometry(R_ZRKLA, 40, 28);
   const N = g.attributes.normal;
   const c = new Float32Array(N.count * 4).fill(1);
   for (let i = 0; i < N.count; i++) for (let k = 0; k < 3; k++) c[i * 4 + 1 + k] = N.array[i * 3 + k] * 0.5 + 0.5;
   g.setAttribute("color", new THREE.BufferAttribute(c, 4));
-  for (const id of ["Sclera.r", "Sclera.l"]) {
-    const r = vrstice.get(id);
+  for (const stran of ["r", "l"]) {
+    const r = vrstice.get(`Sclera.${stran}`);
     if (!r) continue;
     const oko = new THREE.Mesh(g, material);
-    oko.position.set(r.c[0], r.c[1], r.c[2] - 0.0009);
+    oko.userData.podrocje = `Orbital region.${stran}`;
+    oko.userData.c = new THREE.Vector3(r.c[0], r.c[1], r.c[2] - 0.0009);
+    oko.position.copy(oko.userData.c);
     oko.renderOrder = 6;
     oko.raycast = () => {}; // zrklo ni struktura kože: klik gre na vek ali mimo
     bm.add(oko);
+  }
+}
+
+export function osveziOci(deli, viden) {
+  for (const o of deli.get("Orbital region.r")?.batch.children || []) {
+    const d = deli.get(o.userData.podrocje);
+    if (!d) continue;
+    o.visible = viden(d);
+    o.position.setFromMatrixPosition(d.m).sub(new THREE.Vector3().setFromMatrixPosition(d.m0)).add(o.userData.c);
   }
 }
