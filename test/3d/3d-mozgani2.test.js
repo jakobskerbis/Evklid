@@ -305,10 +305,10 @@ test("križišče vidnih živcev: gladek križ iz okroglih vrvic, spredaj raven 
     // rez: ravna okrogla ploskev, vse točke pri koncu ležijo v eni ravnini (prej raztrgane konice)
     for (const s of [-1, 1]) {
       let A = 0;
-      const N = [0, 0, 0], C = [];
-      for (const d of K) trikotniki(d, (c, n) => { const a = Math.hypot(...n); if (c[0] * s > 0 && c[2] > spr - 4 && n[2] > 0.6 * a && n[1] < 0) { A += a / 2; for (let k = 0; k < 3; k++) N[k] += n[k]; C.push(c); } });
+      const N = [0, 0, 0], C = [], os = [s * 0.33, -0.62, 0.71]; // smer živca: naprej, navzdol in navzven
+      for (const d of K) trikotniki(d, (c, n) => { const a = Math.hypot(...n); if (c[0] * s > 0 && c[2] > spr - 4 && n[0] * os[0] + n[1] * os[1] + n[2] * os[2] > 0.85 * a) { A += a / 2; for (let k = 0; k < 3; k++) N[k] += n[k]; C.push(c); } });
       const l = Math.hypot(...N), h = C.map((c) => (c[0] * N[0] + c[1] * N[1] + c[2] * N[2]) / l), sr = h.reduce((a, b) => a + b, 0) / h.length;
-      assert.ok(A > 10 && A < 24, `${f}: prerezani konec ${A.toFixed(1)} mm²`);
+      assert.ok(A > 8 && A < 20, `${f}: prerezani konec ${A.toFixed(1)} mm²`);
       assert.ok(Math.max(...h.map((x) => Math.abs(x - sr))) < 0.75, `${f}: rez živca ni raven`);
     }
     // križišče: najožji del križa; trakta segata nazaj ob možganska kraka, en sam kos, meja z drugimi deli šele za križiščem
@@ -339,7 +339,8 @@ test("vohalna betiča: ovalni vrvici, dvignjeni nad vijuge čelnega režnja (ne 
       const S = presek(C, 2, z0, (p) => p[0] * s > 1 && p[0] * s < 13 && p[1] < -20).flat(), g = (a, b) => Math.min(...S.filter((p) => p[0] * s >= a && p[0] * s <= b).map((p) => p[1]));
       const x = S.reduce((n, p) => (p[1] < n[1] ? p : n))[0] * s;
       assert.ok(x > 3.5 && x < 8, `${f}: betič ${x.toFixed(1)} mm od sredine`);
-      assert.ok(g(x + 3.2, x + 4.2) - g(x - 1, x + 1) > 0.9, `${f}: betič dvignjen ${(g(x + 3.2, x + 4.2) - g(x - 1, x + 1)).toFixed(1)} mm`);
+      const dvig = g(x + 3, x + 5.5) - g(x - 1, x + 1);
+      assert.ok(dvig > 2.2 && dvig < 5, `${f}: betič dvignjen ${dvig.toFixed(1)} mm`);
     }
   }
 });

@@ -79,6 +79,15 @@ def natancno(U, P, N):
     n = -e(U.grad(Q, 0.25)); c = (n * N).sum(1); w = gl(0.05, 0.45, c)[:, None]; return Q, e(n * w + N * (1 - w))
 
 
+def normale_teles(m, P, N):
+    """Vidna živca, hipofiza in vohalni progi (baza.py) so dani z razdaljo: normala iz nje je brez stopnic rastra."""
+    import baza
+    V = baza.nalozi_vohalne(m); N = N.copy()
+    for f in (baza.krizisce, baza.hipofiza, lambda p: baza.vohalni(p, V)):
+        q = np.flatnonzero((np.abs(P[:, 0]) < 24) & (P[:, 1] > -20) & (P[:, 1] < 53) & (P[:, 2] < -5) & (P[:, 2] > -42)); q = q[np.abs(f(P[q])) < 0.4]; g = np.stack([f(P[q] + v) - f(P[q] - v) for v in np.eye(3) * 0.25], 1); g = e(g); w = gl(0.4, 0.2, np.abs(f(P[q]))) * gl(0.4, 0.8, (g * N[q]).sum(1)); N[q] = e(N[q] * (1 - w[:, None]) + g * w[:, None])
+    return N
+
+
 def main(m, naprava, izhod):
     t0 = time.time(); ns = NAST[naprava]; W = ns["tex"]; d = pickle.load(open(f"{m}/mreza-{naprava}.pkl", "rb")); sr = Srednja(m); O = odprtost(m, sr); T = zberi(d, O, sr); print("kosi", len(T), round(time.time() - t0), "s", flush=True); zlozi(T, W, ns["pad"]); print(round(time.time() - t0), "s", flush=True)
     # vozlišča GLB: (del, tkivo); tangente se v pregledovalniku računajo po vozlišču, zato tudi tukaj
@@ -91,7 +100,7 @@ def main(m, naprava, izhod):
     o = np.cumsum([0] + [len(k["V"]) for k in K]); V, N, px, Tn = (np.vstack([k[q] for k in K]) for q in ("V", "N", "px", "T")); w = np.concatenate([k["w"] for k in K]); F = np.vstack([k["F"] + o[i] for i, k in enumerate(K)]); tkF = np.concatenate([np.full(len(k["F"]), i) for i, k in enumerate(K)])
     fid = np.full((W, W), -1, np.int64); bar = np.zeros((W, W, 2)); rastr(px, F, W, W, fid, bar); y, x = np.nonzero(fid >= 0); t = fid[y, x]; b1, b2 = bar[y, x].T; b0 = 1 - b1 - b2; ip = lambda A: A[F[t, 0]] * b0[:, None] + A[F[t, 1]] * b1[:, None] + A[F[t, 2]] * b2[:, None]; P = ip(V); n = e(ip(N)); print("pik", len(P), round(time.time() - t0), "s", flush=True)
     kos = tkF[t]; tk = np.array([osnova(k["tk"]) for k in K], object)[kos]; dl = np.array([k["del_"] for k in K], object)[kos]; leva = np.array([not k["tk"].endswith("-p") for k in K])[kos]; rez = tk == "rez"
-    B = zgosti(O, P, leva, n); Uh = visoke_normale(m); Q, nv = natancno(Uh, P, n); del Uh; jed = (tk == "bela") & np.isin(dl, slikanje.REZNJI); ne = rez | jed; nv[ne] = n[ne]; Q[ne] = P[ne]; print("normale", round(time.time() - t0), "s", flush=True)
+    B = zgosti(O, P, leva, n); Uh = visoke_normale(m); Q, nv = natancno(Uh, P, n); del Uh; jed = (tk == "bela") & np.isin(dl, slikanje.REZNJI); nv = normale_teles(m, Q, nv); ne = rez | jed; nv[ne] = n[ne]; Q[ne] = P[ne]; print("normale", round(time.time() - t0), "s", flush=True)
     C, h, R, ao = slikanje.slikaj(m, Q, nv, tk, dl, leva, B, naprava); ao = np.where(rez | jed, 1.0, senca(B) * ao); print("slikano", round(time.time() - t0), "s", flush=True)
     # tangentni prostor: relief telesa + višina slikanega (žile, špranje folijev, snopi vlaken na rezu)
     Tg = ip(Tn); Ng = v_glb(n); Tg = e(Tg - Ng * (Tg * Ng).sum(1, keepdims=True)); Bg = np.cross(Ng, Tg) * w[F[t, 0]][:, None]; g = v_glb(nv); H = np.full((W, W), np.nan, np.float32); H[y, x] = h; hx = np.nan_to_num(0.5 * (np.roll(H, -1, 1) - np.roll(H, 1, 1))[y, x]); hy = np.nan_to_num(0.5 * (np.roll(H, -1, 0) - np.roll(H, 1, 0))[y, x])
