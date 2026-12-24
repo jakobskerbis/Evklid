@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/logaritemska-funkcija-in-enacbe.md
-sha256: 3f18ab43a78a9ad4f47d169f95c2e6b89217cecadb970401d94f7c65fa5a9a54
+sha256: 4fb65d439f45c2fab72b45f776cf402f1c82837c9eab861158262e7c84a7d02d
 Model: logₐ je `Real.logb a`, desetiški log je `Real.logb 10`, aˣ je `Real.rpow`. V Leanu je `Real.logb` definiran za vsak x
   (log 0 = 0, log(−x) = log x), zato so pogoji »logaritmand > 0« predpostavke ali del množice rešitev, »logₐ(u(x)) obstaja« pa
   pomeni: obstaja eksponent y z aʸ = u(x) (`Dlog`, odtod D = {x : u(x) > 0}). `Graf f D` je množica točk (x, f(x)), x ∈ D;

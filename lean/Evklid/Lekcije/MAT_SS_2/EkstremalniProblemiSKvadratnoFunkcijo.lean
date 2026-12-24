@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/ekstremalni-problemi-s-kvadratno-funkcijo.md
-sha256: da08a036975d77190dff48e5e75d1f25dd3898381b55907e4a0ab70215ac4cf9
+sha256: e453b39952813b9186899852d2b4c530c9d5e48c01b1112238647498ae7aff6d
 Model: enote (m, dm, €, km, h) so izpuščene. Celica na krilu satelita in kolesarja so v ravnini ℂ (trikotnik 0, 8, 6i; križišče K = 0,
 vzhod = 1, sever = i, legi `kolA`, `kolB`); robovi kvadra so pari oglišč, prešteti v `vodoravni` in `navpicni`. »Maksimum« in
 »minimum« sta `IsMaxOn`, `IsMinOn`.
@@ -308,7 +308,7 @@ theorem kvadrat_najvecji (s x : ℝ) : x * (s - x) = -x ^ 2 + s * x ∧
 x(L − 2x) največja pri x = L/4 (in le tam); stranica ob steni L − 2·(L/4) = L/2 je dvakrat daljša od
 drugih dveh.
 trditev: MAT-SS-2/ekstremalni-problemi-s-kvadratno-funkcijo#ograja-ob-steni
-besedilo: »Pri ograji ob steni je stranica ob steni dvakrat daljša od drugih dveh.« -/
+besedilo: »Pri ograji ob steni je pri največji ploščini stranica ob steni dvakrat daljša od vsake od drugih dveh.« -/
 theorem ograja_ob_steni (L : ℝ) (_hL : 0 < L) :
     (∀ x : ℝ, x * (L - 2 * x) ≤ L / 4 * (L - 2 * (L / 4))) ∧
       (∀ x : ℝ, x * (L - 2 * x) = L / 4 * (L - 2 * (L / 4)) ↔ x = L / 4) ∧
