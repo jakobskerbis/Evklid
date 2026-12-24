@@ -32,7 +32,7 @@ export function ucnaBarva(d, poId = new Map()) {
 
 // Učne barve atlasa po razredu tkiva (tkiva.js) in sistemu: arterije rdeče, vene modre, živci rumeni, limfa zelena,
 // kosti svetle, mišice rdeče; vsak organ svoj jasen odtenek (po imenu), da se sosednji organi ločijo.
-const UCNE_RAZREDI = { kost: "#efe3c2", zob: "#fbf8ee", misica: "#cf3f37", zivec: "#f2c400", koza: "#f1c7a6", hrustanec: "#7fb3e0", vez: "#b9c6d6" };
+const UCNE_RAZREDI = { kost: "#efe3c2", zob: "#fbf8ee", misica: "#cf3f37", srcnica: "#cf3f37", zivec: "#f2c400", koza: "#f1c7a6", hrustanec: "#7fb3e0", vez: "#b9c6d6" };
 const UCNE_SISTEMI = { sklepi: "#7fb3e0", limfni: "#2fae5a", zivcevje: "#f2c400", koza: "#f1c7a6", okostje: "#efe3c2", misice: "#cf3f37" };
 export function ucnaBarvaTkiva(razred, row = {}) {
   const mat = String(row.material || "");
@@ -46,5 +46,6 @@ export function ucnaBarvaTkiva(razred, row = {}) {
     const hue = Math.round(((h >>> 0) % 360));
     return `hsl(${hue}, 62%, 55%)`;
   }
+  if (row.sistem === "misice" && (razred === "vlakno" || razred === "ovojnica")) return "#ece8dc"; // kite in ovojnice bele
   return UCNE_RAZREDI[razred] || UCNE_SISTEMI[row.sistem] || "#c08a80";
 }
