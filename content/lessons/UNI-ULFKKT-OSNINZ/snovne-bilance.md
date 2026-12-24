@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -42,7 +42,7 @@ S slike preberemo tabelo. Vrstica je sestavina, stolpec je tok čez mejo:
 | aceton | $0{,}50\,\mathrm{kg}$ | $0{,}01\,m_2$ | $m_3$ |
 | skupaj | $2{,}50\,\mathrm{kg}$ | $m_2$ | $m_3$ |
 
-Suha snov gre lahko samo v en izstop, zato vrstica zanjo takoj da $m_2 = 2{,}00/0{,}99 \approx 2{,}020\,\mathrm{kg}$. Iz zadnje vrstice sledi $m_3 = 2{,}50 - 2{,}02 = 0{,}48\,\mathrm{kg}$. Past jih je ujela $0{,}31\,\mathrm{kg}$; razlika je pobegnila.
+Suha snov gre lahko samo v en izstop, zato vrstica zanjo takoj da $m_2 = 2{,}00/0{,}99 \approx 2{,}020\,\mathrm{kg}$. Iz zadnje vrstice sledi $m_3 = 2{,}50 - 2{,}02 = 0{,}48\,\mathrm{kg}$. Past je ujela $0{,}31\,\mathrm{kg}$ hlapov; razlika je pobegnila.
 
 Sestavini, ki vsa preide iz enega toka v en sam drug tok, rečemo **vezna sestavina**. Kadar obstaja, začnemo pri njej.
 
@@ -180,9 +180,21 @@ $m_1 + m_2 = m$, $m_1w_1 + m_2w_2 = mw$
 **Rešitev:**
 
 1. V mešanici mora biti $5{,}00 \cdot 0{,}700 = 3{,}50\,\mathrm{kg}$ etanola.
-2. Iz celotne bilance je $m_2 = 5{,}00 - m_1$. Vstavimo v bilanco etanola: $0{,}960\,m_1 + 0{,}300\,(5{,}00 - m_1) = 3{,}50$.
-3. $m_1 = (3{,}50 - 1{,}50)/0{,}660 \approx 3{,}03\,\mathrm{kg}$ in $m_2 \approx 1{,}97\,\mathrm{kg}$.
-4. Preizkus z vodo, ki je še nismo uporabili: $0{,}040 \cdot 3{,}03 + 0{,}700 \cdot 1{,}97 \approx 1{,}50\,\mathrm{kg}$, kar je res $30\,\%$ od $5{,}00\,\mathrm{kg}$.
+2. Iz celotne bilance je $m_2 = 5{,}00 - m_1$. Vstavimo v bilanco etanola:
+
+   $$0{,}960\,m_1 + 0{,}300\,(5{,}00 - m_1) = 3{,}50$$
+
+3. Izrazimo močnejšo raztopino, šibkejša je razlika do celote:
+
+   $$m_1 = (3{,}50 - 1{,}50)/0{,}660 \approx 3{,}03\,\mathrm{kg}$$
+
+   $$m_2 \approx 1{,}97\,\mathrm{kg}$$
+
+4. Preizkus z vodo, ki je še nismo uporabili:
+
+   $$m_\mathrm{voda} = 0{,}040 \cdot 3{,}03 + 0{,}700 \cdot 1{,}97 \approx 1{,}50\,\mathrm{kg}$$
+
+   To je res $30\,\%$ od $5{,}00\,\mathrm{kg}$.
 5. Odgovor: odtehtamo $3{,}03\,\mathrm{kg}$ močnejše in $1{,}97\,\mathrm{kg}$ šibkejše raztopine.
 
 ### Primer 2: zgoščevanje soka z obvodom
@@ -198,10 +210,22 @@ $F w_F = P w_P$, $F = P + V$, $B w_F + K w_K = P w_P$, $B + K = P$
 
 **Rešitev:**
 
-1. Meja okrog celotne naprave: prečkajo jo le dotok, izdelek in vodna para. Suha snov je vezna sestavina: $P = 1000 \cdot 0{,}120/0{,}420 \approx 285{,}7\,\mathrm{kg/h}$.
-2. $V = 1000 - 285{,}7 = 714{,}3\,\mathrm{kg/h}$.
-3. Meja okrog točke mešanja, da obvod prerežemo. Vstavimo $K = P - B$: $0{,}120\,B + 0{,}600\,(285{,}7 - B) = 120$.
-4. $B = (0{,}600 \cdot 285{,}7 - 120)/0{,}480 \approx 107\,\mathrm{kg/h}$.
+1. Meja okrog celotne naprave: prečkajo jo le dotok, izdelek in vodna para. Suha snov je vezna sestavina:
+
+   $$P = 1000 \cdot 0{,}120/0{,}420 \approx 285{,}7\,\mathrm{kg/h}$$
+
+2. Razlika do dotoka je odparjena voda:
+
+   $$V = 1000 - 285{,}7 = 714{,}3\,\mathrm{kg/h}$$
+
+3. Meja okrog točke mešanja, da obvod prerežemo. Vstavimo $K = P - B$:
+
+   $$0{,}120\,B + 0{,}600\,(285{,}7 - B) = 120$$
+
+4. Izrazimo obvod:
+
+   $$B = (0{,}600 \cdot 285{,}7 - 120)/0{,}480 \approx 107\,\mathrm{kg/h}$$
+
 5. Preizkus z uparjalnikom: vanj teče $893\,\mathrm{kg/h}$ soka s $107\,\mathrm{kg/h}$ suhe snovi, iz njega $K \approx 178{,}6\,\mathrm{kg/h}$; delež je $107{,}1/178{,}6 \approx 0{,}600$.
 6. Odgovor: dobimo $286\,\mathrm{kg/h}$ izdelka, odparimo $714\,\mathrm{kg/h}$ vode, po obvodu teče $107\,\mathrm{kg/h}$, slabih $11\,\%$ soka.
 
@@ -221,11 +245,20 @@ $pM = 4$, $N = 32 + (1 - p)(1 - X)N$; $p$ je delež plina iz ločilnika, ki gre 
 1. Vodik je v svežem plinu in pri porabi v razmerju $2 : 1$ s $\mathrm{CO}$, zato je tako razmerje povsod. Na vstopu v reaktor so $N$ kmol/h $\mathrm{CO}$, $2N$ vodika in $M$ metana.
 2. Omejitev: $M = 0{,}12\,(3N + M)$, torej $M = 0{,}36N/0{,}88 \approx 0{,}4091N$.
 3. Metan lahko napravo zapusti le skozi izpust: $pM = 4$, zato $pN = 4/0{,}4091 \approx 9{,}778$.
-4. Bilanca $\mathrm{CO}$ v mešalni točki: $N = 32 + 0{,}80N - 0{,}80\,pN$. Vstavimo $pN$ in dobimo $0{,}20N = 32 - 7{,}822 = 24{,}178$.
+4. Bilanca $\mathrm{CO}$ v mešalni točki:
+
+   $$N = 32 + 0{,}80N - 0{,}80\,pN$$
+
+   Vstavimo $pN$ in preuredimo:
+
+   $$0{,}20N = 32 - 7{,}822 = 24{,}178$$
 5. Sledi $N \approx 120{,}9\,\mathrm{kmol/h}$, $M \approx 49{,}5\,\mathrm{kmol/h}$ in $p \approx 0{,}0809$.
 6. Izpust: $7{,}82$ $\mathrm{CO}$, $15{,}64$ $\mathrm{H_2}$ in $4{,}00$ metana, skupaj $P \approx 27{,}5\,\mathrm{kmol/h}$.
 7. Metanola nastane $XN = 24{,}2\,\mathrm{kmol/h}$, zato $X_\mathrm{s} = 24{,}18/32 \approx 0{,}756$.
-8. Iz ločilnika pride $2{,}4N + M \approx 339{,}6\,\mathrm{kmol/h}$ plina, zato je $R = 339{,}6 - 27{,}5 = 312{,}1\,\mathrm{kmol/h}$.
+8. Iz ločilnika pride $80\,\%$ $\mathrm{CO}$ in vodika ter ves metan: $0{,}80 \cdot 3N = 2{,}4N$ in $M$, skupaj $339{,}6\,\mathrm{kmol/h}$. Recikel je ta plin brez izpusta:
+
+   $$R = 339{,}6 - 27{,}5 = 312{,}1\,\mathrm{kmol/h}$$
+
 9. Preizkus z maso: vstopi $1089{,}5\,\mathrm{kg/h}$, izstopita $774{,}7\,\mathrm{kg/h}$ metanola in $314{,}8\,\mathrm{kg/h}$ izpusta. Vsota se ujema.
 10. Odgovor: izpuščamo $27{,}5\,\mathrm{kmol/h}$, vračamo $312\,\mathrm{kmol/h}$ in dobimo $24{,}2\,\mathrm{kmol/h}$ metanola. Recikel dvigne pretvorbo z $20\,\%$ na $75{,}6\,\%$.
 
@@ -243,7 +276,10 @@ $F = C + V$, $F w_F = C w_C + V w_V$
 **Rešitev:**
 
 1. Suhe snovi priteče $500 \cdot 0{,}020 = 10{,}0\,\mathrm{kg/h}$. Gre v oba izstopa, zato vezne sestavine tu ni in potrebujemo obe enačbi.
-2. $V = 500 - C$ vstavimo v bilanco suhe snovi: $10{,}0 = 0{,}25\,C + 0{,}0010\,(500 - C)$.
+2. V bilanco suhe snovi vstavimo $V = 500 - C$:
+
+   $$10{,}0 = 0{,}25\,C + 0{,}0010\,(500 - C)$$
+
 3. Zdaj ti: izračunaj $C$ in delež zajete suhe snovi.
 
 :::premisli
@@ -298,11 +334,25 @@ Propen pridobivamo z reakcijo $\mathrm{C_3H_8} \to \mathrm{C_3H_6} + \mathrm{H_2
 
 1. Naj bo $N$ tok propana v reaktor. Porabi se $0{,}40N$; od tega da $0{,}90 \cdot 0{,}40N = 0{,}36N$ propen in $0{,}04N$ stranska produkta.
 2. Bilanca propena za celotno napravo v stacionarnem stanju: kar nastane, izstopi. Zato $0{,}36N = 100$ in $N \approx 277{,}8\,\mathrm{kmol/h}$. Vračeni propen tu ne nastopa, ker meje ne prečka.
-3. Nepretvorjenega propana je $0{,}60N$, vrne se $0{,}95 \cdot 0{,}60N = 0{,}57N$. Bilanca mešalne točke: $F = N - 0{,}57N = 0{,}43N \approx 119{,}4\,\mathrm{kmol/h}$.
+3. Nepretvorjenega propana je $0{,}60N$, vrne se $0{,}95 \cdot 0{,}60N = 0{,}57N$. Bilanca mešalne točke da svež dotok:
+
+   $$F = N - 0{,}57N = 0{,}43N \approx 119{,}4\,\mathrm{kmol/h}$$
+
 4. V reciklu je propana $0{,}57N \approx 158{,}3\,\mathrm{kmol/h}$. Tok propena $G$ v njem dobimo iz $G = 0{,}020\,(G + 100)$, torej $G = 2{,}0/0{,}98 \approx 2{,}04\,\mathrm{kmol/h}$. Recikel je skupaj $160{,}4\,\mathrm{kmol/h}$.
-5. Skupna pretvorba: $X_\mathrm{s} = 0{,}40/0{,}43 \approx 0{,}930$. Izrek da isto: $0{,}40/(1 - 0{,}95 \cdot 0{,}60) \approx 0{,}930$.
-6. Napravo zapustijo: propan $0{,}03N \approx 8{,}33$, propen $100$, vodik $100$, eten $11{,}11$ in metan $11{,}11$, skupaj $230{,}6\,\mathrm{kmol/h}$.
-7. Preizkus z ogljikom: vstopi $3 \cdot 119{,}44 \approx 358{,}3$, izstopi $3 \cdot 8{,}33 + 3 \cdot 100 + 2 \cdot 11{,}11 + 11{,}11 \approx 358{,}3\,\mathrm{kmol/h}$.
+5. Porabi se $0{,}40N$, dovedemo $0{,}43N$, zato je skupna pretvorba
+
+   $$X_\mathrm{s} = 0{,}40/0{,}43 \approx 0{,}930.$$
+
+   Izrek da isto:
+
+   $$X_\mathrm{s} = \frac{0{,}40}{1 - 0{,}95 \cdot 0{,}60} \approx 0{,}930$$
+6. Napravo zapustijo: propan, ki se ne vrne ($0{,}60N - 0{,}57N$), $0{,}03N \approx 8{,}33$, propen $100$, vodik $100$, eten $11{,}11$ in metan $11{,}11$, skupaj $230{,}6\,\mathrm{kmol/h}$.
+7. Preizkus z ogljikom (v $\mathrm{kmol/h}$), najprej vstop, nato izstop:
+
+   $$n_\mathrm{vst} = 3 \cdot 119{,}44 \approx 358{,}3$$
+
+   $$n_\mathrm{izst} = 3 \cdot (8{,}33 + 100) + 2 \cdot 11{,}11 + 11{,}11 \approx 358{,}3$$
+
 8. Odgovor: v reaktor teče $278\,\mathrm{kmol/h}$ propana, svežega potrebujemo $119\,\mathrm{kmol/h}$, recikel je $160\,\mathrm{kmol/h}$, skupna pretvorba $93{,}0\,\%$. Množina na izstopu je skoraj dvakrat večja od vstopne, masa pa enaka.
 
 ### Naloga 2: praženje cinkovega sulfida
@@ -311,8 +361,20 @@ Pražilna peč dobi na uro $1000\,\mathrm{kg}$ koncentrata z $80{,}0\,\%$ $\math
 
 **Rešitev:**
 
-1. Osnova je ena ura. $n(\mathrm{ZnS}) = 800/97{,}44 \approx 8{,}210\,\mathrm{kmol}$, reagira $0{,}950 \cdot 8{,}210 \approx 7{,}800\,\mathrm{kmol}$.
-2. Prebitek se nanaša na **popolno** pretvorbo: potreben kisik je $1{,}5 \cdot 8{,}210 \approx 12{,}32\,\mathrm{kmol}$, dovedeni $1{,}40 \cdot 12{,}315 \approx 17{,}24\,\mathrm{kmol}$. Z njim pride $17{,}24 \cdot 0{,}79/0{,}21 \approx 64{,}86\,\mathrm{kmol}$ dušika.
+1. Osnova je ena ura. Koncentrat vsebuje $800\,\mathrm{kg}$ $\mathrm{ZnS}$:
+
+   $$n(\mathrm{ZnS}) = 800/97{,}44 \approx 8{,}210\,\mathrm{kmol}$$
+
+   Reagira $0{,}950 \cdot 8{,}210 \approx 7{,}800\,\mathrm{kmol}$.
+2. Prebitek se nanaša na **popolno** pretvorbo: potrebnega in dovedenega kisika je
+
+   $$n_\mathrm{potr} = 1{,}5 \cdot 8{,}210 \approx 12{,}32\,\mathrm{kmol}$$
+
+   $$n_\mathrm{dov} = 1{,}40 \cdot 12{,}315 \approx 17{,}24\,\mathrm{kmol}$$
+
+   Z njim pride dušik:
+
+   $$n(\mathrm{N_2}) = 17{,}24 \cdot 0{,}79/0{,}21 \approx 64{,}86\,\mathrm{kmol}$$
 3. V plinu so $\mathrm{SO_2}$: $7{,}80$; $\mathrm{O_2}$: $17{,}24 - 1{,}5 \cdot 7{,}80 = 5{,}54$; $\mathrm{N_2}$: $64{,}86$; skupaj $78{,}20\,\mathrm{kmol}$.
 4. Delež $\mathrm{SO_2}$ je $7{,}80/78{,}20 \approx 0{,}0997$.
 5. Praženec: $\mathrm{ZnO}$ $7{,}800 \cdot 81{,}38 \approx 634{,}7\,\mathrm{kg}$, nepretvorjeni $\mathrm{ZnS}$ $0{,}050 \cdot 800 = 40\,\mathrm{kg}$ in jalovina $200\,\mathrm{kg}$.
@@ -326,7 +388,10 @@ Izpelji zvezo med $X$ in $X_\mathrm{s}$ pri reciklu ter navedi pogoje. Nato utem
 
 1. Pogoji: stacionarno stanje, svež dotok $F$ je edini vir reaktanta, reaktor pretvori delež $X$ vstopnega toka $N$ ($0 < X \le 1$), vrne se delež $r$ nepretvorjenega.
 2. Bilanca mešalne točke: $N = F + r(1 - X)N$, od koder $N = F/(1 - r(1 - X))$.
-3. Porabi se $XN$, zato $X_\mathrm{s} = XN/F = X/(1 - r(1 - X))$.
+3. Porabi se $XN$, zato
+
+   $$X_\mathrm{s} = \frac{XN}{F} = \frac{X}{1 - r(1 - X)}.$$
+
 4. Za inert $\mathrm{I}$ napišemo splošno bilanco celotne naprave. Ne nastaja in se ne porablja, izstopa zanj ni: $\mathrm{d}n_\mathrm{I}/\mathrm{d}t = F_\mathrm{I}$, kjer je $F_\mathrm{I}$ njegov dotok.
 5. Ker je $F_\mathrm{I} > 0$, množina inerta v napravi ves čas enakomerno narašča. V stacionarnem stanju bi morala biti konstantna, kar je protislovje. Stacionarno stanje je mogoče šele, ko inert dobi izhod.
 
@@ -336,7 +401,7 @@ Predstavljaj si vajalnico s hodnikom. Vsako uro pride $20$ študentov, vaja pa v
 
 - Ko se stanje ustali, mora vsako uro oditi $20$ študentov. V vrsti jih je zato na uro $80$: $20$ novih in $60$ ponavljalcev. Ponavljalci so **recikel**.
 - Vratar pri vhodu v stavbo ponavljalcev ne opazi. Šteje le $20$ noter in $20$ ven, kot bilanca **celotne naprave**.
-- Včasih zaide v vrsto kdo, ki vaje sploh ne dela in samo kroži. To je **inert**. Če ga nihče ne pospremi ven, jih je v vrsti vsako uro več. Pazljivec, ki občasno izloči del vrste, je **izpust**; z zgubljenimi obiskovalci odslovi tudi kakšnega pravega študenta.
+- Včasih zaide v vrsto kdo, ki vaje sploh ne dela in samo kroži. To je **inert**. Če ga nihče ne pospremi ven, jih je v vrsti vsako uro več. Redar, ki ves čas odslavlja majhen del vrste, je **izpust**; z zgubljenimi obiskovalci odslovi tudi kakšnega pravega študenta.
 
 Analogija odpove pri reakcijah: študent ostane en študent, molekule pa se združujejo in razpadajo, zato se njihovo število spreminja.
 
@@ -414,6 +479,9 @@ m, m_1, m_2 | masa | | kg
 m_i | masa sestavine $i$ v sistemu | m_i = m\,w_i | kg
 w, w_1, w_2 | masni delež sestavine | w = \frac{m_i}{m} | –
 w_i | masni delež sestavine $i$ | w_i = \frac{m_i}{m} | –
+n, n_i | množina | | kmol
+n_\mathrm{vst}, n_\mathrm{izst} | tok ogljika na vstopu in izstopu | | kmol/h
+n_\mathrm{potr}, n_\mathrm{dov} | potrebna in dovedena množina kisika | | kmol
 R_i | hitrost nastajanja sestavine v reakcijah | | kg/s | za reaktante negativna
 t | čas | | s
 \dot n_i, \dot n_{i,0} | množinski tok sestavine $i$ | \dot n_i = \dot n_{i,0} + \nu_i\,\dot\xi | mol/s | indeks 0: na vstopu

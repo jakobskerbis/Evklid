@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -81,7 +81,10 @@ kjer je $P$ prejeta moč brez pretočnega dela (mešalo, črpalka, električni g
 
 **Izpeljava.** Zaprti sistem, za katerega že imamo zakon, naj bo snov, ki je ob času $t$ v napravi, skupaj z odsekom $\mathrm{d}m_1$, ki bo v času $\mathrm{d}t$ vstopil.
 
-1. Po času $\mathrm{d}t$ je odsek $\mathrm{d}m_1$ v napravi, odsek $\mathrm{d}m_2$ pa je izstopil. Energija opazovane snovi se je spremenila za $\mathrm{d}E + \mathrm{d}m_2\,(u_2 + v_2^2/2 + gz_2) - \mathrm{d}m_1\,(u_1 + v_1^2/2 + gz_1)$.
+1. Po času $\mathrm{d}t$ je odsek $\mathrm{d}m_1$ v napravi, odsek $\mathrm{d}m_2$ pa je izstopil. Energija opazovane snovi se je spremenila za $\mathrm{d}E + \mathrm{d}m_2\,e'_2 - \mathrm{d}m_1\,e'_1$, kjer je $e'$ energija kilograma brez pretočnega dela:
+
+   $$e' = u + \frac{v^2}{2} + gz$$
+
 2. Prejela je toploto $\Phi\,\mathrm{d}t$, delo $P\,\mathrm{d}t$ in pretočno delo $\mathrm{d}m_1\,p_1/\rho_1 - \mathrm{d}m_2\,p_2/\rho_2$.
 3. Oboje izenačimo in člena $p/\rho$ prestavimo k notranjima energijama. Povsod se pojavi $u + p/\rho = h$.
 4. Delimo z $\mathrm{d}t$ in upoštevamo $\dot m = \mathrm{d}m/\mathrm{d}t$. Pri več tokovih člene seštejemo. ∎
@@ -121,9 +124,9 @@ Tu je $\dot\xi$ hitrost napredovanja reakcije iz snovnih bilanc, $C_p$ molska to
 ### Razsodba o jeklenki
 
 :::premisli
-Zdaj presodi kolegovo trditev. Jeklenka je na začetku prazna in izolirana, plin priteka iz omrežja s stalno temperaturo. Bo v jeklenki toplejši, enako topel ali hladnejši? V kaj se pretvori pretočno delo, ko plin v jeklenki obstane?
+Kolegovo vprašanje je bilo dobro: od kod toplota, če je jeklenka izolirana? Odgovori mu s pretočnim delom. Nato premisli, ali bi se plin segrel tudi, če bi imela jeklenka na drugi strani odprt izhod in bi skoznjo enakomerno tekel.
 ---
-Toplejši bo. Plin v omrežju je vsak kilogram potisnil skozi ventil z delom $p/\rho$. Iz jeklenke ne izstopa nič, zato se to delo nikjer ne vrne. Ostane v plinu kot notranja energija in ga segreje.
+Toplota ne pride od nikoder, pride delo. Plin v omrežju je vsak kilogram potisnil skozi ventil z delom $p/\rho$. Iz jeklenke ne izstopa nič, zato se to delo nikjer ne vrne. Ostane v plinu kot notranja energija in ga segreje. Pri enakomernem pretoku se idealni plin ne bi segrel: na izstopu bi prav toliko pretočnega dela oddal, kot pri dušilnem ventilu.
 :::
 
 Preverimo z računom. Jeklenka **ni** v stacionarnem stanju, zato potrebujemo celo bilanco.
@@ -148,7 +151,7 @@ opis: Interaktivna skica. Prazno izolirano jeklenko s prostornino 10 L polnimo s
 
 ### Primer 1 (lažji): grelnik gojišča
 
-Bioreaktor z bakterijami med gojenjem dobiva zgoščeno gojišče iz hladilnice. Pretočni grelnik ga mora s $4\,^\circ\mathrm{C}$ segreti na $37\,^\circ\mathrm{C}$ pri pretoku $100\,\mathrm{mL/min}$. Gostota gojišča je $1060\,\mathrm{kg/m^3}$, specifična toplota $3{,}6\,\mathrm{kJ/(kg\,K)}$. Kolikšen toplotni tok mora prejeti gojišče?
+V majhnem bioreaktorju raste redka kultura bakterij, ki sama sprošča malo toplote. Zgoščeno gojišče dobiva iz hladilnice. Pretočni grelnik ga mora s $4\,^\circ\mathrm{C}$ segreti na $37\,^\circ\mathrm{C}$ pri pretoku $100\,\mathrm{mL/min}$. Gostota gojišča je $1060\,\mathrm{kg/m^3}$, specifična toplota $3{,}6\,\mathrm{kJ/(kg\,K)}$. Kolikšen toplotni tok mora prejeti gojišče?
 
 **Podatki:** $\dot V = 100\,\mathrm{mL/min}$, $\rho = 1060\,\mathrm{kg/m^3}$, $c_p = 3{,}6\,\mathrm{kJ/(kg\,K)}$, $T_1 = 4\,^\circ\mathrm{C}$, $T_2 = 37\,^\circ\mathrm{C}$
 **Iščemo:** toplotni tok $\Phi$
@@ -160,9 +163,15 @@ $\dot m = \rho\dot V$, $\Phi = \dot m c_p\,(T_2 - T_1)$
 **Rešitev:**
 
 1. Sistem je cevka v grelniku. Je odprt in stacionaren, dela ni, zato je $\Phi = \dot m\,(h_2 - h_1)$.
-2. $100\,\mathrm{mL}$ gojišča ima maso $0{,}106\,\mathrm{kg}$, zato $\dot m = 0{,}106/60\,\mathrm{kg/s} \approx 1{,}767 \cdot 10^{-3}\,\mathrm{kg/s}$.
-3. $\Phi = 1{,}767 \cdot 10^{-3} \cdot 3600 \cdot 33\,\mathrm{W} \approx 210\,\mathrm{W}$.
-4. Odgovor: gojišče mora prejeti $210\,\mathrm{W}$. Brez grelnika bi moral enak toplotni tok dodatno prispevati bioreaktor, sicer bi se kultura ohlajala.
+2. $100\,\mathrm{mL}$ gojišča ima maso $0{,}106\,\mathrm{kg}$ in priteče v $60\,\mathrm{s}$:
+
+   $$\dot m = 0{,}106/60\,\mathrm{kg/s} \approx 1{,}767 \cdot 10^{-3}\,\mathrm{kg/s}$$
+
+3. Specifično toploto vstavimo v $\mathrm{J/(kg\,K)}$, razlika temperatur je $33\,\mathrm{K}$:
+
+   $$\Phi = 1{,}767 \cdot 10^{-3} \cdot 3600 \cdot 33\,\mathrm{W} \approx 210\,\mathrm{W}$$
+
+4. Odgovor: gojišče mora prejeti $210\,\mathrm{W}$. Brez grelnika bi moral enak toplotni tok dodatno dovajati plašč bioreaktorja, sicer bi se kultura ohlajala.
 
 ### Primer 2: segrevanje vode za čiščenje z vbrizgom pare
 
@@ -178,9 +187,18 @@ $\dot m_2 = \dot m_1 + \dot m_p$, $\dot m_1h_1 + \dot m_ph_p = \dot m_2h_2$
 **Rešitev:**
 
 1. Tabela za paro ima referenco pri $0\,^\circ\mathrm{C}$, zato od tam računamo tudi vodo: $h_1 = 4{,}18 \cdot 20 = 83{,}6\,\mathrm{kJ/kg}$, $h_2 = 4{,}18 \cdot 80 = 334{,}4\,\mathrm{kJ/kg}$.
-2. Para se v vodi utekočini in poveča njen tok. Snovno bilanco vstavimo v energijsko: $\dot m_1h_1 + \dot m_ph_p = (\dot m_1 + \dot m_p)\,h_2$.
-3. Izrazimo $\dot m_p = \dot m_1\,\dfrac{h_2 - h_1}{h_p - h_2}$.
-4. $\dot m_p = 0{,}500 \cdot 250{,}8/2390{,}6 \approx 0{,}0525\,\mathrm{kg/s}$.
+2. Para se v vodi utekočini in poveča njen tok. Snovno bilanco vstavimo v energijsko:
+
+   $$\dot m_1h_1 + \dot m_ph_p = (\dot m_1 + \dot m_p)\,h_2$$
+
+3. Izrazimo tok pare:
+
+   $$\dot m_p = \dot m_1\,\frac{h_2 - h_1}{h_p - h_2}$$
+
+4. Vstavimo razliki entalpij:
+
+   $$\dot m_p = 0{,}500 \cdot 250{,}8/2390{,}6 \approx 0{,}0525\,\mathrm{kg/s}$$
+
 5. Odgovor: potrebujemo $0{,}0525\,\mathrm{kg/s}$ pare, izteka pa $0{,}552\,\mathrm{kg/s}$ vode. Vsak kilogram pare segreje skoraj deset kilogramov vode.
 
 ### Primer 3 (težji): zgoščevanje raztopine učinkovine
@@ -198,12 +216,29 @@ $F w_F = K w_K$, $F = K + V$, $\Phi = K h_K + V h_V - F h_F$
 
 **Rešitev:**
 
-1. Najprej snov. Učinkovina je vezna sestavina: $K = 0{,}400 \cdot 0{,}050/0{,}200 = 0{,}100\,\mathrm{kg/s}$, zato $V = 0{,}300\,\mathrm{kg/s}$.
+1. Najprej snov. Učinkovina je vezna sestavina:
+
+   $$K = 0{,}400 \cdot 0{,}050/0{,}200 = 0{,}100\,\mathrm{kg/s}$$
+
+   Ostalo odpari, zato $V = 0{,}300\,\mathrm{kg/s}$.
 2. Entalpije od $0\,^\circ\mathrm{C}$: $h_F = 4{,}00 \cdot 25 = 100\,\mathrm{kJ/kg}$, $h_K = 3{,}60 \cdot 60 = 216\,\mathrm{kJ/kg}$, $h_V = 2609\,\mathrm{kJ/kg}$.
-3. a) Raztopina prejme $\Phi = 0{,}100 \cdot 216 + 0{,}300 \cdot 2609 - 0{,}400 \cdot 100 = 764{,}3\,\mathrm{kW}$. Skoraj vse gre za izparevanje.
-4. Grelna para mora zaradi izgub oddati $764{,}3/0{,}950 \approx 804{,}5\,\mathrm{kW}$, zato $S = 804{,}5/2201 \approx 0{,}366\,\mathrm{kg/s}$.
-5. b) Nov sistem je hladilnik, le stran s paro: odda $0{,}300 \cdot (2609 - 4{,}18 \cdot 40) \approx 732{,}5\,\mathrm{kW}$.
-6. Hladilna voda sprejme isto: $\dot m_h = 732{,}5/(4{,}18 \cdot 15) \approx 11{,}7\,\mathrm{kg/s}$.
+3. a) Raztopina prejme toplotni tok (v $\mathrm{kW}$)
+
+   $$\Phi = 0{,}100 \cdot 216 + 0{,}300 \cdot 2609 - 0{,}400 \cdot 100 = 764{,}3.$$
+
+   Skoraj vse gre za izparevanje.
+4. Raztopina dobi le $95\,\%$ toplote grelne pare. Para mora zato oddati $764{,}3/0{,}950 \approx 804{,}5\,\mathrm{kW}$:
+
+   $$S = 804{,}5/2201 \approx 0{,}366\,\mathrm{kg/s}$$
+
+5. b) Nov sistem je hladilnik, le stran s paro. Ta odda
+
+   $$\Phi_h = 0{,}300 \cdot (2609 - 4{,}18 \cdot 40) \approx 732{,}5\,\mathrm{kW}.$$
+
+6. Hladilna voda sprejme isto in se segreje za $15\,\mathrm{K}$:
+
+   $$\dot m_h = 732{,}5/(4{,}18 \cdot 15) \approx 11{,}7\,\mathrm{kg/s}$$
+
 7. Odgovor: potrebujemo $0{,}366\,\mathrm{kg/s}$ grelne pare in $11{,}7\,\mathrm{kg/s}$ hladilne vode. Za kilogram odparjene vode porabimo $1{,}22\,\mathrm{kg}$ pare, skoraj vso njeno energijo pa odnese hladilna voda. Zato v industriji paro iz enega uparjalnika uporabijo za ogrevanje naslednjega.
 
 ### Primer 4 – zdaj ti: hlajenje bioreaktorja
@@ -226,7 +261,11 @@ $\dot m c_p\,(T_2 - T_1) = \Phi_\mathrm{presnova} + P - \Phi_\mathrm{izgube}$
 :::premisli
 Kolikšen je pretok? Zakaj je mešalo v bilanci, čeprav ni grelec?
 ---
-Voda mora odnesti $12 + 4{,}0 - 1{,}0 = 15\,\mathrm{kW}$, zato $\dot m = 15/(4{,}18 \cdot 6) \approx 0{,}60\,\mathrm{kg/s}$. Mešalo poganja brozgo, trenje v njej pa vse to delo pretvori v notranjo energijo.
+Voda mora odnesti $12 + 4 - 1 = 15\,\mathrm{kW}$, zato
+
+$$\dot m = 15/(4{,}18 \cdot 6) \approx 0{,}60\,\mathrm{kg/s}.$$
+
+Mešalo poganja brozgo, trenje v njej pa vse to delo pretvori v notranjo energijo.
 :::
 
 ## Pogoste napake
@@ -276,10 +315,21 @@ b) Koliko goriva prihranimo, če dimne pline z napajalno vodo ohladimo na $110\,
 
 1. Osnova je $1\,\mathrm{mol}$ metana. Dovedenega kisika je $1{,}2 \cdot 2 = 2{,}4\,\mathrm{mol}$, dušika $2{,}4 \cdot 79/21 \approx 9{,}029\,\mathrm{mol}$.
 2. Dimni plini: $1\,\mathrm{mol}$ $\mathrm{CO_2}$, $2\,\mathrm{mol}$ $\mathrm{H_2O}$, $0{,}4\,\mathrm{mol}$ $\mathrm{O_2}$ in $9{,}029\,\mathrm{mol}$ $\mathrm{N_2}$.
-3. Njihova skupna toplotna kapaciteta je $1 \cdot 40{,}6 + 2 \cdot 34{,}3 + 0{,}4 \cdot 30{,}2 + 9{,}029 \cdot 29{,}3 \approx 385{,}8\,\mathrm{J/K}$.
-4. a) Vstopna tokova sta pri referenčni temperaturi in prispevata $0$. Dimni plini odnesejo $0{,}3858 \cdot 175 \approx 67{,}5\,\mathrm{kJ}$, stene $0{,}050 \cdot 802{,}3 \approx 40{,}1\,\mathrm{kJ}$.
-5. Vodi ostane $802{,}3 - 67{,}5 - 40{,}1 = 694{,}7\,\mathrm{kJ}$ na mol metana. Izkoristek je $694{,}7/802{,}3 \approx 0{,}866$.
-6. Voda potrebuje $0{,}200 \cdot (2725 - 334{,}4) \approx 478{,}1\,\mathrm{kW}$, zato je poraba $478{,}1/694{,}7 \approx 0{,}688\,\mathrm{mol/s}$, kar je $11{,}0\,\mathrm{g/s}$.
+3. Njihova skupna toplotna kapaciteta (v $\mathrm{J/K}$) je vsota prispevkov $\mathrm{CO_2}$, vode, kisika in dušika:
+
+   $$C = 40{,}6 + 2 \cdot 34{,}3 + 0{,}4 \cdot 30{,}2 + 9{,}029 \cdot 29{,}3 \approx 385{,}8$$
+
+4. a) Vstopna tokova sta pri referenčni temperaturi in prispevata $0$. Dimni plini so $175\,\mathrm{K}$ nad njo in odnesejo $0{,}3858 \cdot 175 \approx 67{,}5\,\mathrm{kJ}$, stene $0{,}050 \cdot 802{,}3 \approx 40{,}1\,\mathrm{kJ}$.
+5. Vodi na mol metana ostane (v $\mathrm{kJ}$)
+
+   $$Q = 802{,}3 - 67{,}5 - 40{,}1 = 694{,}7.$$
+
+   Izkoristek je $694{,}7/802{,}3 \approx 0{,}866$.
+6. Voda potrebuje toplotni tok
+
+   $$\Phi = 0{,}200 \cdot (2725 - 334{,}4) \approx 478{,}1\,\mathrm{kW},$$
+
+   zato je poraba $478{,}1/694{,}7 \approx 0{,}688\,\mathrm{mol/s}$, kar je $11{,}0\,\mathrm{g/s}$.
 7. b) Dimni plini zdaj odnesejo $0{,}3858 \cdot 85 \approx 32{,}8\,\mathrm{kJ}$, vodi ostane $729{,}4\,\mathrm{kJ}$ na mol. Poraba je $478{,}1/729{,}4 \approx 0{,}655\,\mathrm{mol/s}$.
 8. Odgovor: kotel porabi $11{,}0\,\mathrm{g/s}$ metana z izkoristkom $86{,}6\,\%$; hlajenje dimnih plinov prihrani $4{,}8\,\%$ goriva.
 
@@ -289,10 +339,20 @@ V turbino vstopa $2{,}00\,\mathrm{kg/s}$ pare z $h_1 = 3214\,\mathrm{kJ/kg}$ in 
 
 **Rešitev:**
 
-1. Turbina je odprt stacionaren sistem, višini vstopa in izstopa sta enaki: $\Phi + P = \dot m\,(h_2 - h_1 + (v_2^2 - v_1^2)/2)$.
+1. Turbina je odprt stacionaren sistem, višini vstopa in izstopa sta enaki:
+
+   $$\Phi + P = \dot m\,(h_2 - h_1 + \frac{v_2^2 - v_1^2}{2})$$
+
 2. Entalpijski člen: $2600 - 3214 = -614\,\mathrm{kJ/kg}$.
-3. Kinetični člen: $(150^2 - 40^2)/2 = 10\,450\,\mathrm{J/kg}$, torej $10{,}45\,\mathrm{kJ/kg}$. Paziti moramo na pretvorbo v $\mathrm{kJ}$.
-4. $\Phi = -30\,\mathrm{kW}$, zato $P = 2{,}00 \cdot (-614 + 10{,}45) + 30 \approx -1177\,\mathrm{kW}$.
+3. Kinetični člen:
+
+   $$\frac{150^2 - 40^2}{2} = 10\,450\,\mathrm{J/kg}$$
+
+   To je $10{,}45\,\mathrm{kJ/kg}$. Paziti moramo na pretvorbo v $\mathrm{kJ}$.
+4. Turbina toploto oddaja, zato je $\Phi = -30\,\mathrm{kW}$ in
+
+   $$P = 2{,}00 \cdot (-614 + 10{,}45) + 30 \approx -1177\,\mathrm{kW}.$$
+
 5. Odgovor: turbina oddaja $1{,}18\,\mathrm{MW}$. Brez kinetičnega člena bi dobili $1198\,\mathrm{kW}$, slaba $2\,\%$ preveč; za oceno je to sprejemljivo, za natančen račun ne.
 
 ### Naloga 3: teorija
@@ -303,8 +363,8 @@ Natančno navedi energijsko bilanco odprtega sistema v stacionarnem stanju z eni
 
 1. Pogoji: stacionarno stanje, enakomerne lastnosti po prerezu vstopa in izstopa, $P$ ne vključuje pretočnega dela. Trditev: $\Phi + P = \dot m\,(e_2 - e_1)$, kjer je $e = h + v^2/2 + gz$.
 2. Opazujemo snov v napravi skupaj z odsekom $\mathrm{d}m$, ki bo v času $\mathrm{d}t$ vstopil. V stacionarnem stanju v istem času enak $\mathrm{d}m$ izstopi, energija v napravi pa je na koncu ista.
-3. Sprememba energije opazovane snovi je $\mathrm{d}m\,(u_2 + v_2^2/2 + gz_2 - u_1 - v_1^2/2 - gz_1)$.
-4. Prejela je $\Phi\,\mathrm{d}t + P\,\mathrm{d}t + \mathrm{d}m\,(p_1/\rho_1 - p_2/\rho_2)$. Izenačimo, združimo $u + p/\rho = h$ in delimo z $\mathrm{d}t$.
+3. Energija kilograma brez pretočnega dela je $e' = u + v^2/2 + gz$. Energija opazovane snovi se spremeni za $\mathrm{d}m\,(e'_2 - e'_1)$.
+4. Prejela je toploto $\Phi\,\mathrm{d}t$, delo $P\,\mathrm{d}t$ in pretočno delo $\mathrm{d}m\,(p_1/\rho_1 - p_2/\rho_2)$. Izenačimo, združimo $u + p/\rho = h$ in delimo z $\mathrm{d}t$.
 5. Ventil: izoliran je, zato $\Phi = 0$; gredi ni, zato $P = 0$; višini sta enaki, sprememba kinetične energije je zanemarljiva. Ostane $h_1 = h_2$.
 6. Za idealni plin je $p/\rho = RT/M$ ($R$ je plinska konstanta, $M$ molska masa), $u$ pa je odvisna samo od $T$. Zato je tudi $h$ funkcija same $T$. Ker je $c_p > 0$, je ta funkcija strogo naraščajoča, in iz $h_1 = h_2$ sledi $T_1 = T_2$. ∎
 
@@ -323,7 +383,7 @@ os: tok [kW]
 korak: 200
 :::
 
-Bilanca trdi, da sta skupni višini vstopnih in izstopnih stolpcev enaki: $805 + 40 = 845$ in $783 + 22 + 40 = 845$. Slika takoj pokaže, kje je denar: v paru visokih stolpcev. Boljša izolacija bi prihranila največ $40\,\mathrm{kW}$, ponovna uporaba pare pa skoraj dvajsetkrat toliko.
+Bilanca trdi, da sta skupni višini vstopnih in izstopnih stolpcev enaki: $805 + 40 = 845$ in $783 + 22 + 40 = 845$. Slika takoj pokaže, kje je denar: v obeh visokih stolpcih, torej v pari. Boljša izolacija bi prihranila največ $40\,\mathrm{kW}$, ponovna uporaba pare pa skoraj dvajsetkrat toliko.
 
 Če izbereš drugo referenco, se višine stolpcev s tokovi snovi spremenijo, enakost vsot pa ostane.
 
@@ -383,11 +443,11 @@ točka: 100; 2676 | para | levo
 ~ Padca sta okoli $2500$ in $260\,\mathrm{kJ/kg}$; razmerje je bliže deset.
 > Para odda $2676 - 155 = 2521\,\mathrm{kJ/kg}$, voda $418 - 155 = 263\,\mathrm{kJ/kg}$. Zato so opekline s paro hujše.
 
-? Grelnik v polnilnici sokov deluje z največjo močjo in segreva sok z $21\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Upravljavec pretok podvoji, moč ostane ista. S kolikšno temperaturo sok zdaj izstopa?
+? Grelnik pred gniliščem čistilne naprave deluje z največjo močjo in segreva blato z $21\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Upravljavec pretok podvoji, moč ostane ista. S kolikšno temperaturo blato zdaj izstopa?
 - $37\,^\circ\mathrm{C}$, ker moči ni spremenila
-~ Ista moč se zdaj porazdeli na dvakrat toliko soka.
+~ Ista moč se zdaj porazdeli na dvakrat toliko blata.
 - $18{,}5\,^\circ\mathrm{C}$
-~ Razpolovil si temperaturo namesto temperaturne razlike; sok ne more izstopiti hladnejši, kot je vstopil.
+~ Razpolovil si temperaturo namesto temperaturne razlike; blato ne more izstopiti hladnejše, kot je vstopilo.
 + $29\,^\circ\mathrm{C}$
 - $53\,^\circ\mathrm{C}$
 ~ Pretok in segretje sta pri isti moči obratno sorazmerna, ne premo.
@@ -404,6 +464,7 @@ E | energija v sistemu | | J
 c_V | specifična toplota pri stalni prostornini | | J/(kg\,K)
 \kappa | razmerje specifičnih toplot | \kappa = \frac{c_p}{c_V} | –
 h_\mathrm{izp} | specifična izparilna entalpija | | J/kg
+e' | energija kilograma brez pretočnega dela | e' = u + \frac{v^2}{2} + gz | J/kg
 e | energija kilograma toka | e = h + \frac{v^2}{2} + gz | J/kg
 h, h_1, h_2 | specifična entalpija | h = u + \frac{p}{\rho} | J/kg
 u | specifična notranja energija | u = h - \frac{p}{\rho} | J/kg
@@ -423,7 +484,9 @@ T_0 | referenčna temperatura | | ^\circ C | $25\,^\circ\mathrm{C}$
 \Delta H_\mathrm{r} | reakcijska entalpija | | J/mol | negativna pri eksotermni reakciji
 \dot n | množinski tok | | mol/s
 C_p | molska toplotna kapaciteta | | J/(mol\,K)
+C | toplotna kapaciteta dimnih plinov na mol metana | | J/K
 h_p | specifična entalpija pare | | J/kg
+\Phi_h | toplotni tok, ki ga odda para v hladilniku | | W
 F | dotok | F = K + V | kg/s
 K | tok koncentrata | K = F\,\frac{w_F}{w_K} | kg/s
 V | tok odparjene vode | V = F - K | kg/s | v Primeru 4: prostornina
