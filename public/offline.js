@@ -223,7 +223,7 @@ export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
   let n = 0;
   const send = (async () => {
     for (const id of ids) n += (await posljiVaje(api, id).catch(() => null))?.skipped || 0;
-    for (const id of ids) await posljiPrve(api, id);
+    for (const id of ids) await posljiPrve(api, id, undefined, PRVI_ZNOVA.length); // brez poznejših ponovitev (tudi za neodprte profile)
   })();
   if (ids.length) await Promise.race([send, new Promise((r) => setTimeout(r, rok))]);
   if (n) preskoceni(n);

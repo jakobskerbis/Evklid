@@ -139,6 +139,13 @@ test("AUDIT-330: samodejne ponovitve, dokončna zavrnitev, napaka strežnika, ro
   const c = izbirna[2] || { q: a.q, c: a.c };
   await off.prviOdgovor(o.api, o.id, TEMA, c.q, prav(c));
   assert.equal(o.vrsta().length, 1);
+  // Neuspela odjava ne pusti ponovitev v ozadju.
+  await off.odgovoriPredOdjavo(o.api, () => {});
+  const poOdjavi = o.klici;
+  t.mock.timers.tick(3600e3);
+  await pocakaj();
+  assert.equal(o.klici, poOdjavi);
+  assert.equal(o.vrsta().length, 1);
   o.izpad = null;
   await off.odgovoriPredOdjavo(o.api, () => assert.fail("nič preskočenega"));
   assert.deepEqual(o.vrsta(), []);
