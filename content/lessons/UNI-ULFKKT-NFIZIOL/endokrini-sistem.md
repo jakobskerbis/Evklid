@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -47,7 +47,7 @@ V **stacionarnem stanju** se koncentracija ne spreminja, zato je odvod nič in
 
 $$c_{ss} = \frac{S}{k\,V}$$
 
-Konstanto dobimo iz razpolovnega časa: $k = \dfrac{\ln 2}{t_{1/2}}$. Če je na začetku $c = 0$, je rešitev enačbe
+Konstanto dobimo iz razpolovnega časa: $k = \ln 2 / t_{1/2}$. Če je na začetku $c = 0$, je rešitev enačbe
 
 $$c = c_{ss}\,(1 - 2^{-t/t_{1/2}})$$
 
@@ -106,6 +106,14 @@ podnapis: Plus pomeni spodbuja, minus zavira
 
 Zdaj je izvid iz uvoda razumljiv. Ščitnica odpoveduje, T₄ pade, zavora na hipofizi popusti in TSH naraste. Visok TSH je **odgovor** na pomanjkanje, ne dokaz pretiranega dela.
 
+Kaj pa, če oslabi hipofiza? V aplikaciji najprej zmanjšaj zmogljivost ščitnice, jo vrni na $100\,\%$ in nato zmanjšaj še zmogljivost hipofize. Pred vsakim premikom napovej, kam se bo premaknil bolnik na grafu.
+
+:::skica os-scitnice/okvara
+opis: Interaktivna skica. Graf TSH proti T₄ s črto ščitnice in črto hipofize; sekata se pri 16 pmol/L in 2 mU/L, kar je zdrav človek. Učenec z drsnikoma spreminja zmogljivost obeh žlez. Ščitnica pri desetini zmogljivosti da T₄ 9,0 in TSH 11,2, hipofiza pri desetini pa T₄ 9,0 in TSH le 1,1.
+:::
+
+V obeh primerih T₄ pade. TSH pove, kje je okvara: pri oslabeli ščitnici je visok, pri oslabeli hipofizi ne. Zapomni si smeri, ne števil, ker je odziv hipofize v skici poenostavljen.
+
 Kako dobro zanka popravlja? Naj motnja brez uravnavanja premakne količino za $D$. **Ojačenje zanke** $G$ je razmerje med popravkom in odmikom, ki kljub popravku ostane.
 
 **Izrek.** Če je popravek sorazmeren s preostalim odmikom $e$ (popravek $-G\,e$, $G > 0$ stalen) in je sistem v novem stacionarnem stanju, je
@@ -119,7 +127,7 @@ Takšna zanka odmik zmanjša, a ga pri končnem $G$ ne izniči: brez odmika ne b
 :::premisli
 Bolnik več mesecev jemlje velik odmerek prednizolona, ki deluje kot kortizol. Nadledvični žlezi sta bili zdravi. Zakaj je nevarno, če tablete naenkrat opusti?
 ---
-Zdravilo zavira CRH in ACTH. Skorja nadledvične žleze brez ACTH atrofira. Po nenadni prekinitvi ni ne zdravila ne dovolj lastnega kortizola, os pa si opomore šele v tednih ali mesecih. Odmerek se zato znižuje postopoma, po navodilih zdravnika.
+Zdravilo zavira CRH in ACTH. Skorja nadledvične žleze se brez ACTH skrči (atrofira). Po nenadni prekinitvi ni ne zdravila ne dovolj lastnega kortizola, os pa si opomore šele v tednih ali mesecih. Odmerek se zato znižuje postopoma, po navodilih zdravnika.
 :::
 
 ### 6. Ščitnica, nadledvična žleza in rastni hormon
@@ -128,7 +136,7 @@ Zdravilo zavira CRH in ACTH. Skorja nadledvične žleze brez ACTH atrofira. Po n
 
 **Nadledvična žleza** sta dejansko dve žlezi v eni. **Skorja** izdeluje steroide iz holesterola:
 
-- **aldosteron**: v ledvicah zadržuje $\mathrm{Na^+}$ in pospeši izločanje $\mathrm{K^+}$; poganjata ga predvsem angiotenzin II in visok $\mathrm{K^+}$, ACTH le malo;
+- **aldosteron**: v ledvicah zadržuje $\mathrm{Na^+}$ in pospeši izločanje $\mathrm{K^+}$; poganjata ga predvsem angiotenzin II (nastaja ob nizkem krvnem tlaku) in visok $\mathrm{K^+}$, ACTH le malo;
 - **kortizol**: poganja ga ACTH; poveča glukoneogenezo in razgradnjo mišičnih beljakovin, zavira vnetje; zjutraj je visok, ponoči nizek;
 - šibki **androgeni**.
 
@@ -149,7 +157,7 @@ Otočki trebušne slinavke merijo glukozo sami, brez hipofize. V celici **β** p
 
 Inzulin nastane iz proinzulina, ki se razreže na inzulin in **C-peptid**. V kri se zato sprostita v enakih množinah.
 
-Inzulinski receptor je tirozin-kinaza. V mišici in maščevju njegov signal premakne prenašalke **GLUT4** iz mešičkov v membrano. V jetrih spodbudi sintezo glikogena in zavre glukoneogenezo; jetra glukozo privzemajo prek GLUT2, ki inzulina ne potrebuje.
+Inzulinski receptor je encim (tirozin-kinaza), ki fosfat pripne na tirozine beljakovin. V mišici in maščevju njegov signal premakne prenašalke **GLUT4** iz mešičkov v membrano. V jetrih spodbudi sintezo glikogena in zavre glukoneogenezo; jetra glukozo privzemajo prek GLUT2, ki inzulina ne potrebuje.
 
 | Proces | Inzulin | Glukagon |
 |---|---|---|
@@ -194,7 +202,7 @@ Zdrava hipofiza se odzove nasprotno od T₄: nizek T₄ da visok TSH, visok T₄
 
 **Rešitev:**
 
-1. A: T₄ je nizek, TSH visok. Hipofiza se odziva pravilno, ščitnica ne: **primarna** hipotiroza.
+1. A: T₄ je nizek, TSH visok. Hipofiza se odziva pravilno, ščitnica ne: **primarna hipotiroza** (premalo ščitničnih hormonov zaradi same ščitnice).
 2. B: T₄ je visok, TSH skoraj nič. Hipofiza zavira pravilno, ščitnica pa izloča mimo njenega nadzora: primarna hipertiroza.
 3. C: T₄ je nizek, TSH pa ni visok, čeprav bi moral biti. Okvara je nad ščitnico, v hipofizi ali hipotalamusu: **centralna** hipotiroza.
 4. Odgovor: pri A in B je okvarjena ščitnica, pri C hipofiza ali hipotalamus.
@@ -212,8 +220,11 @@ $c_{ss} = \dfrac{S}{k\,V}$, $\quad k = \dfrac{\ln 2}{t_{1/2}}$, $\quad \dfrac{c}
 
 **Rešitev:**
 
-1. Množina na dan: $S = \dfrac{80\,\mathrm{\mu g}}{777\,\mathrm{g/mol}} \approx 0{,}103\,\mathrm{\mu mol} = 103\,\mathrm{nmol}$.
-2. Konstanta: $k = \dfrac{0{,}693}{7} \approx 0{,}0990$ na dan.
+1. Na dan pride v kri $103\,\mathrm{nmol}$ hormona:
+
+$$S = \frac{80\,\mathrm{\mu g}}{777\,\mathrm{g/mol}} \approx 0{,}103\,\mathrm{\mu mol}$$
+
+2. Konstanta: $k = 0{,}693/7 \approx 0{,}0990$ na dan.
 3. Dnevne odmerke obravnavamo kot enakomeren dotok, ker je razpolovni čas veliko daljši od enega dne:
 
 $$c_{ss} = \frac{103}{0{,}0990 \cdot 10} \approx 104\,\mathrm{nmol/L}$$
@@ -234,9 +245,9 @@ $c_{ss} = \dfrac{S\,t_{1/2}}{V \ln 2}$, $\quad m = \Delta c \cdot V \cdot M$
 
 **Rešitev:**
 
-1. Pri enakih $S$ in $V$ se vse razen razpolovnih časov okrajša, zato je razmerje $\dfrac{30}{5} = 6$.
+1. Pri enakih $S$ in $V$ se vse razen razpolovnih časov okrajša, zato je razmerje $30/5 = 6$.
 2. Jetra odstranijo velik del inzulina, še preden pride v splošni obtok, C-peptida pa skoraj ne. Pravo razmerje je zato kvečjemu še večje.
-3. Izmerjeno razmerje je $\dfrac{60}{600} = 0{,}10$, torej vsaj $60$-krat premajhno.
+3. Izmerjeno razmerje je $60/600 = 0{,}10$, torej vsaj $60$-krat premajhno.
 4. Nizka glukoza bi morala izločanje zavreti. Nizek C-peptid kaže, da celice β res mirujejo: inzulin je bil vbrizgan.
 5. Prostornina: $V = 0{,}20 \cdot 70 = 14\,\mathrm{L}$; potrebna množina: $4{,}0 \cdot 14 = 56\,\mathrm{mmol}$.
 6. Masa: $m = 0{,}056 \cdot 180 \approx 10\,\mathrm{g}$.
@@ -262,7 +273,7 @@ $m_{\mathrm{Ca}} = c \cdot V \cdot M$
 :::premisli
 Kolikšno je razmerje in kaj se zgodi, če se hormonski odziv zakasni?
 ---
-V kolostrumu je $10 \cdot 2{,}1 = 21\,\mathrm{g}$, torej $\dfrac{21}{3{,}0} = 7$-krat toliko kot v plazmi. Narasti morata PTH in nato kalcitriol. Če se odziv zakasni, kalcij pade in krava ne more vstati: to je **poporodna pareza** (mlečna mrzlica).
+V kolostrumu je $10 \cdot 2{,}1 = 21\,\mathrm{g}$, torej $21/3{,}0 = 7$-krat toliko kot v plazmi. Narasti morata PTH in nato kalcitriol. Če se odziv zakasni, kalcij pade in krava ne more vstati: to je **poporodna pareza** (mlečna mrzlica).
 :::
 
 ## Pogoste napake
@@ -298,21 +309,21 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-V poenostavljenem modelu osi je $H$ koncentracija TSH in $T$ koncentracija T₄. Ščitnica daje $T = gH$, hipofiza se odziva po zvezi $H = A/T$, kjer je $A = 32\,\mathrm{pmol\,mU/L^2}$. Pri zdravem je $g = 8\,\mathrm{pmol/mU}$. (a) Izračunaj $T$ in $H$ pri zdravem. (b) Bolezen zmanjša $g$ na četrtino. Izračunaj novi vrednosti in primerjaj $T$ z vrednostjo, če bi $H$ ostal nespremenjen. (c) Tablete prispevajo stalnih $D$, tako da je $T = gH + D$. Kolikšen $D$ bolniku vrne zdravi $T$? (d) Isti $D$ pomotoma jemlje zdrav človek. Kolikšen je njegov $T$ in koliko prispeva lastna ščitnica?
+Za račun na papir vzamemo položnejši odziv hipofize kot v skici, zato se števila od skice razlikujejo, smeri pa ne. V tem modelu osi je $H$ koncentracija TSH in $T$ koncentracija T₄. Ščitnica daje $T = gH$, hipofiza se odziva po zvezi $H = A/T$, kjer je $A = 32\,\mathrm{pmol\,mU/L^2}$. Pri zdravem je $g = 8\,\mathrm{pmol/mU}$. (a) Izračunaj $T$ in $H$ pri zdravem. (b) Bolezen zmanjša $g$ na četrtino. Izračunaj novi vrednosti in primerjaj $T$ z vrednostjo, če bi $H$ ostal nespremenjen. (c) Tablete prispevajo stalnih $D$, tako da je $T = gH + D$. Kolikšen $D$ bolniku vrne zdravi $T$? (d) Isti $D$ pomotoma jemlje zdrav človek. Kolikšen je njegov $T$ in koliko prispeva lastna ščitnica?
 
 **Rešitev:**
 
 1. Združimo enačbi: če je $T = gA/T$, je $T^2 = gA$ in $T = \sqrt{gA}$ (koncentracija je pozitivna).
-2. (a) $T = \sqrt{8 \cdot 32} = 16\,\mathrm{pmol/L}$ in $H = \dfrac{32}{16} = 2\,\mathrm{mU/L}$.
-3. (b) $g = 2\,\mathrm{pmol/mU}$, zato je $T = \sqrt{2 \cdot 32} = 8\,\mathrm{pmol/L}$ in $H = \dfrac{32}{8} = 4\,\mathrm{mU/L}$. Brez odziva hipofize bi bil $T = 2 \cdot 2 = 4\,\mathrm{pmol/L}$.
+2. (a) $T = \sqrt{8 \cdot 32} = 16\,\mathrm{pmol/L}$ in $H = 32/16 = 2\,\mathrm{mU/L}$.
+3. (b) $g = 2\,\mathrm{pmol/mU}$, zato je $T = \sqrt{2 \cdot 32} = 8\,\mathrm{pmol/L}$ in $H = 32/8 = 4\,\mathrm{mU/L}$. Brez odziva hipofize bi bil $T = 2 \cdot 2 = 4\,\mathrm{pmol/L}$.
 4. (c) Pri $T = 16$ je $H = 2$, zato ščitnica da $2 \cdot 2 = 4\,\mathrm{pmol/L}$. Manjka $D = 16 - 4 = 12\,\mathrm{pmol/L}$.
-5. (d) Velja enačba $T = \dfrac{8 \cdot 32}{T} + 12$, torej $T^2 - 12T - 256 = 0$.
+5. (d) Velja enačba $T = 8 \cdot 32/T + 12$, torej $T^2 - 12T - 256 = 0$.
 6. Pozitivna rešitev:
 
 $$T = 6 + \sqrt{36 + 256} \approx 23{,}1\,\mathrm{pmol/L}$$
 
 7. Lastna ščitnica prispeva $23{,}1 - 12 = 11{,}1\,\mathrm{pmol/L}$ namesto $16$.
-8. Odgovor: (a) $16\,\mathrm{pmol/L}$ in $2\,\mathrm{mU/L}$; (b) $8\,\mathrm{pmol/L}$ in $4\,\mathrm{mU/L}$, brez zanke $4\,\mathrm{pmol/L}$; (c) $12\,\mathrm{pmol/L}$; (d) $23{,}1\,\mathrm{pmol/L}$, od tega $11{,}1$ lastnih. Tablete se ne prištejejo k $16$, ker zavrejo TSH. Pravi TSH se odziva precej strmeje kot ta model.
+8. Odgovor: (a) $16\,\mathrm{pmol/L}$ in $2\,\mathrm{mU/L}$; (b) $8\,\mathrm{pmol/L}$ in $4\,\mathrm{mU/L}$, brez zanke $4\,\mathrm{pmol/L}$; (c) $12\,\mathrm{pmol/L}$; (d) $23{,}1\,\mathrm{pmol/L}$, od tega $11{,}1$ lastnih. Tablete se ne prištejejo k $16$, ker zavrejo TSH.
 
 ### Naloga 2
 
@@ -322,7 +333,7 @@ $$T = 6 + \sqrt{36 + 256} \approx 23{,}1\,\mathrm{pmol/L}$$
 
 1. (a) Pogoji: popravek je sorazmeren s preostalim odmikom ($-G\,e$), $G > 0$ je stalen, sistem je v stacionarnem stanju.
 2. Iz $e = D - G\,e$ sledi $e = D/(1+G)$.
-3. (b) Popravek je $10 - 1{,}5 = 8{,}5\,\mathrm{mmol/L}$, zato je $G = \dfrac{8{,}5}{1{,}5} \approx 5{,}7$.
+3. (b) Popravek je $10 - 1{,}5 = 8{,}5\,\mathrm{mmol/L}$, zato je $G = 8{,}5/1{,}5 \approx 5{,}7$.
 4. (c) Ne. Pri $e = 0$ bi bil popravek $0$, motnja pa bi ostala, kar je protislovje za $D \neq 0$. Odmik je pri velikem $G$ poljubno majhen, nič pa ni.
 5. Odgovor: $e = D/(1+G)$, $G \approx 5{,}7$; sorazmerna zanka odmika ne odpravi.
 
@@ -363,7 +374,7 @@ Krivulja B ima sladkorno bolezen. Že na začetku je visoka (jetra ponoči izdel
 ## Drugače: Uporaba v stroki
 
 - **Dentalna medicina.** Lokalnemu anestetiku pogosto dodajo adrenalin: skrči žile, zato anestetik dlje ostane na mestu, krvavitve pa je manj. Pred posegom je pomemben podatek o dolgotrajnem jemanju kortikosteroidov.
-- **Reja živali.** Dotik vimena sproži oksitocin in s tem iztis mleka; prestrašena krava izloča adrenalin, ki iztis zavre.
+- **Reja živali.** Dotik vimena sproži oksitocin in s tem iztis mleka. Pri prestrašeni kravi ali v neznanem okolju možgani sproščanje oksitocina zavrejo in mleko ostane v mešičkih.
 - **Biotehnologija.** Človeški inzulin izdelujejo rekombinantne bakterije in kvasovke. Spremenjene aminokisline v analogih pospešijo ali podaljšajo njegov učinek.
 - **Zoologija.** Ščitnična hormona pri žabjih paglavcih sprožita preobrazbo. Pri žuželkah levitev sproži ekdizon, juvenilni hormon pa določa, ali bo sledila nova ličinka.
 
@@ -435,6 +446,9 @@ m_{\mathrm{Ca}} | masa kalcija | m_{\mathrm{Ca}} = c \cdot V \cdot M | g
 \Delta c | sprememba koncentracije | | mol/L
 M | molska masa | | g/mol
 T | koncentracija T₄ v modelu osi | T = g\,H | pmol/L
+H | koncentracija TSH v modelu osi | H = \frac{A}{T} | mU/L
+g | odzivnost ščitnice na TSH v modelu osi | g = \frac{T}{H} | pmol/mU
+A | konstanta odziva hipofize v modelu osi | A = T\,H | pmol mU/L^2
 :::
 
 <<RACUN

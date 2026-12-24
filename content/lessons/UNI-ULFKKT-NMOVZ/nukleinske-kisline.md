@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -32,7 +32,7 @@ Veriga ima zato **smer**: na koncu $5'$ je navadno fosfat, na koncu $3'$ skupina
 | Oblika | navadno dvojna vijačnica | navadno ena veriga z zankami |
 | Naloga | trajen zapis | prenos, gradnja, uravnavanje |
 
-**Prva razlika reši uganko.** Skupina $2'$-OH v RNA stoji tik ob fosfodiestrski vezi. Baza ji odvzame proton, nastali $2'$-$\mathrm{O^-}$ pa napade sosednji fosfor in vez se pretrga. Nastane ciklični $2',3'$-fosfat, ki se hidrolizira v $2'$- ali $3'$-fosfat. Dodatni kisik je torej **napadalec**, vgrajen v samo molekulo. DNA ga nima; lug jo razdvoji na verigi, verig pa ne razreže.
+**Prva razlika reši uganko.** Skupina $2'$-OH v RNA stoji tik ob fosfodiestrski vezi. Hidroksidni ion ji odvzame proton, nastali $2'$-$\mathrm{O^-}$ pa napade sosednji fosfor in vez se pretrga. Nastane ciklični $2',3'$-fosfat, ki se hidrolizira v $2'$- ali $3'$-fosfat. Dodatni kisik je torej **napadalec**, vgrajen v samo molekulo. DNA ga nima; lug jo razdvoji na verigi, verig pa ne razreže.
 
 **Druga razlika varuje zapis.** Citozin počasi izgublja aminsko skupino in postane uracil. V DNA uracila ne sme biti, zato ga popravljalni encimi prepoznajo in zamenjajo. Če bi DNA uracil uporabljala redno, napake ne bi ločili od pravilne baze.
 
@@ -59,7 +59,7 @@ Običajna oblika **B-DNA** je desnosučna s premerom okoli $2\,\mathrm{nm}$. Baz
 
 Vijačnico držijo vodikove vezi in predvsem **nalaganje baz**, privlačnost med ploskimi sosednjimi pari. Fosfati se odbijajo, kationi (npr. $\mathrm{Na^+}$) odboj zmanjšajo.
 
-Celica mora dolgo molekulo še zložiti. Bakterijska krožna DNA je dodatno **superzvita**. Pri evkariontih se okoli $147$ baznih parov ovije okoli osmih histonov v **nukleosom**.
+Celica mora dolgo molekulo še zložiti. Bakterijska krožna DNA je **superzvita**: vijačnica se zvije še sama okoli sebe. Pri evkariontih se okoli $147$ baznih parov ovije okoli osmih beljakovin **histonov** v **nukleosom**.
 
 ### Razdvojena in spojena DNA
 
@@ -112,6 +112,12 @@ napis: 16,5; 11 | smer vilic | sredina
 podnapis: Puščici novih verig kažeta smer sinteze od 5′ proti 3′
 :::
 
+V aplikaciji premakni vilice od $0$ do $6000$ in štej, kolikokrat mora vsaka nova veriga začeti znova. Kje na vsaki matrici nastane naslednji nukleotid?
+
+:::skica vilice/fragmenti
+opis: Interaktivna skica. Učenec premika replikacijske vilice od 0 do 6000 nukleotidov; na začetku so pri 4000. Vodilna veriga ima en začetek in je dolga 4000 nukleotidov, zaostajajoča ima dva začetka, dolga je 2500 nukleotidov. Pri 6000 ima vodilna še vedno en začetek, zaostajajoča štiri, dva spoja je naredila ligaza.
+:::
+
 | | Vodilna veriga | Zaostajajoča veriga |
 |---|---|---|
 | Smer sinteze | proti vilicam | stran od vilic |
@@ -127,7 +133,7 @@ Pri *E. coli* si delo delijo:
 5. **DNA-polimeraza I** odstrani RNA in vrzel zapolni z DNA;
 6. **DNA-ligaza** poveže fragmente s fosfodiestrsko vezjo.
 
-**Natančnost** nastane v treh stopnjah. Polimeraza vgradi napačen nukleotid približno enkrat na $10^5$. **Popravljanje med sintezo** (eksonukleaza $3' \to 5'$) napačnega takoj izreže in napake zmanjša okoli $100$-krat. **Popravljanje neujemanja** po sintezi jih zmanjša še okoli $1000$-krat, na red velikosti ene na $10^{10}$.
+**Natančnost** nastane v treh stopnjah. Polimeraza vgradi napačen nukleotid približno enkrat na $10^5$. **Popravljanje med sintezo** (encimska aktivnost eksonukleaza $3' \to 5'$ odstranjuje nukleotide s konca $3'$) napačnega takoj izreže in napake zmanjša okoli $100$-krat. **Popravljanje neujemanja** po sintezi jih zmanjša še okoli $1000$-krat, na red velikosti ene na $10^{10}$.
 
 ### Bakterija in evkariont
 
@@ -135,7 +141,7 @@ Pri *E. coli* si delo delijo:
 |---|---|---|
 | DNA | navadno krožna | linearni kromosomi |
 | Začetna mesta | eno | veliko |
-| Hitrost vilic | do okoli $1000\,\mathrm{nt/s}$ | okoli $50\,\mathrm{nt/s}$ |
+| Hitrost vilic | do okoli $1000\,\mathrm{nt/s}$ | okoli $20$–$50\,\mathrm{nt/s}$ |
 | Fragmenti | $1000$–$2000\,\mathrm{nt}$ | $100$–$200\,\mathrm{nt}$ |
 
 Od enega začetnega mesta gresta v nasprotni smeri **dvoje vilic**. Čas podvajanja kroga dolžine $L$ pri hitrosti vilic $v$ je zato
@@ -185,14 +191,20 @@ Plazmid ima $6000$ baznih parov. Očiščeno raztopino $50$-krat razredčijo in 
 **Iščemo:** dolžina $d$, koncentracija $\gamma$, število molekul $N_m$
 
 :::formula
-$d = 0{,}34\,\mathrm{nm} \cdot N$, $\quad \gamma = A_{260} \cdot 50\,\mathrm{\mu g/mL} \cdot R$, $\quad N_m = \dfrac{m}{M}\,N_A$
+$d = 0{,}34\,\mathrm{nm} \cdot N$, $\quad \gamma = A_{260} \cdot 50\,\mathrm{\mu g/mL} \cdot R$, $\quad N_m = m\,N_A/M$
 :::
 
 **Rešitev:**
 
-1. Dolžina: $d = 0{,}34 \cdot 6000 = 2040\,\mathrm{nm}$, torej okoli $2{,}0\,\mathrm{\mu m}$. To je primerljivo z dolžino cele bakterije; v celici je krog zato superzvit.
-2. Koncentracija: $\gamma = 0{,}40 \cdot 50 \cdot 50 = 1000\,\mathrm{\mu g/mL}$, to je $1{,}0\,\mathrm{mg/mL}$.
-3. Molska masa: $M = 650 \cdot 6000 = 3{,}9 \cdot 10^6\,\mathrm{g/mol}$.
+1. Dolžina: $d = 0{,}34 \cdot 6000 = 2040\,\mathrm{nm}$, torej okoli $2{,}0\,\mathrm{\mu m}$. To je primerljivo z dolžino cele bakterije; v celici je krog superzvit in zato precej manjši.
+2. Koncentracija je $1{,}0\,\mathrm{mg/mL}$:
+
+$$\gamma = 0{,}40 \cdot 50 \cdot 50 = 1000\,\mathrm{\mu g/mL}$$
+
+3. Molska masa plazmida:
+
+$$M = 650 \cdot 6000 = 3{,}9 \cdot 10^6\,\mathrm{g/mol}$$
+
 4. V $1\,\mathrm{mL}$ je $1{,}0 \cdot 10^{-3}\,\mathrm{g}$, zato
 
 $$N_m = \frac{1{,}0 \cdot 10^{-3}}{3{,}9 \cdot 10^6} \cdot 6{,}02 \cdot 10^{23} \approx 1{,}5 \cdot 10^{14}$$
@@ -212,10 +224,10 @@ $h = \dfrac{2}{2^n}$, delež lahkih molekul je $1 - h$
 
 **Rešitev:**
 
-1. (a) Srednjih je en del od štirih, zato je $h = \dfrac{1}{4}$. Iz enačbe $\dfrac{2}{2^n} = \dfrac{1}{4}$ dobimo $2^n = 8$ in $n = 3$.
-2. Podvojitveni čas: $\dfrac{60}{3} = 20\,\mathrm{min}$.
-3. (b) Pogoj $\dfrac{2}{2^n} < 0{,}05$ pomeni $2^n > 40$. Ker je $2^5 = 32$ in $2^6 = 64$, je $n = 6$.
-4. (c) Iz ene molekule je po treh generacijah $8$ molekul, torej $16$ verig. Težki sta še vedno le prvotni dve: $\dfrac{2}{16} = 0{,}125$.
+1. (a) Srednjih je en del od štirih, zato je $h = 1/4$. Iz enačbe $2/2^n = 1/4$ dobimo $2^n = 8$ in $n = 3$.
+2. Podvojitveni čas: $60/3 = 20\,\mathrm{min}$.
+3. (b) Pogoj $2/2^n < 0{,}05$ pomeni $2^n > 40$. Ker je $2^5 = 32$ in $2^6 = 64$, je $n = 6$.
+4. (c) Iz ene molekule je po treh generacijah $8$ molekul, torej $16$ verig. Težki sta še vedno le prvotni dve: $2/16 = 0{,}125$.
 5. Odgovor: (a) $3$ generacije po $20\,\mathrm{min}$; (b) po $6$ generacijah; (c) $12{,}5\,\%$ verig. Verige so ali težke ali lahke; po disperzivnem modelu bi bile vse vmesne.
 
 ### Primer 4 – zdaj ti: človeški kromosom
@@ -231,13 +243,16 @@ Eno začetno mesto v času $t$ podvoji $2vt$ baznih parov.
 
 **Rešitev:**
 
-1. Z enim mestom na sredini bi podvajanje trajalo $\dfrac{2{,}49 \cdot 10^8}{2 \cdot 50} = 2{,}49 \cdot 10^6\,\mathrm{s}$, skoraj $29$ dni.
+1. Z enim mestom na sredini bi podvajanje trajalo skoraj $29$ dni:
+
+$$t = \frac{2{,}49 \cdot 10^8}{2 \cdot 50} = 2{,}49 \cdot 10^6\,\mathrm{s}$$
+
 2. Izračunaj, koliko podvoji eno mesto v $8$ urah, in nato število mest.
 
 :::premisli
 Koliko mest potrebuje in zakaj jih je v resnici veliko več?
 ---
-Eno mesto podvoji $2 \cdot 50 \cdot 28\,800 = 2{,}88 \cdot 10^6$ baznih parov. Potrebnih je $\dfrac{249}{2{,}88} \approx 86{,}5$, torej vsaj $87$ mest. To velja le, če vsa začnejo hkrati in so enakomerno razporejena. V resnici se prožijo ob različnih časih, zato jih je veliko več.
+Eno mesto podvoji $2 \cdot 50 \cdot 28\,800 = 2{,}88 \cdot 10^6$ baznih parov. Potrebnih je $249/2{,}88 \approx 86{,}5$, torej vsaj $87$ mest. To velja le, če vsa začnejo hkrati in so enakomerno razporejena. V resnici se prožijo ob različnih časih, zato jih je veliko več.
 :::
 
 ## Pogoste napake
@@ -275,25 +290,28 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Produkcijski sev *E. coli* ima $4{,}64 \cdot 10^6$ baznih parov, vilice potujejo s $1000\,\mathrm{nt/s}$, celice se delijo vsakih $20\,\mathrm{min}$. (a) Koliko napak pričakuješ v enem podvajanju kromosoma samo z izbiro nukleotidov ($10^{-5}$ na nukleotid), koliko s popravljanjem med sintezo ($100$-krat manj) in koliko še s popravljanjem neujemanja ($1000$-krat manj)? (b) Sevu odpove popravljanje neujemanja. Kolikšna je verjetnost, da podvajanje mine brez napake, če so napake neodvisne? (c) V ustaljeni eksponentni rasti število začetnih mest v kulturi raste kot $2^{t/\tau}$. Izpelji razmerje med številom začetnih in končnih mest ter ga izračunaj.
+Produkcijski sev *E. coli* ima $4{,}64 \cdot 10^6$ baznih parov, vilice potujejo s $1000\,\mathrm{nt/s}$, celice se delijo vsakih $20\,\mathrm{min}$. (a) Koliko napak pričakuješ v enem podvajanju kromosoma samo z izbiro nukleotidov ($10^{-5}$ na nukleotid), koliko s popravljanjem med sintezo ($100$-krat manj) in koliko še s popravljanjem neujemanja ($1000$-krat manj)? (b) Sevu odpove popravljanje neujemanja. Kolikšna je verjetnost, da podvajanje mine brez napake, če so napake neodvisne? (c) V ustaljeni eksponentni rasti število začetnih mest v kulturi raste kot $2^{t/\tau}$, kjer je $\tau$ čas med delitvama. Končno mesto je tam, kjer se vilice srečajo. Izpelji razmerje med številom začetnih in končnih mest ter ga izračunaj.
 
 **Rešitev:**
 
 1. (a) Nastaneta dve novi verigi, zato se vgradi $2 \cdot 4{,}64 \cdot 10^6 = 9{,}28 \cdot 10^6$ nukleotidov.
 2. Samo izbira: $9{,}28 \cdot 10^6 \cdot 10^{-5} = 92{,}8$ napake.
-3. S popravljanjem med sintezo: $\dfrac{92{,}8}{100} = 0{,}928$. Z obema: $\dfrac{0{,}928}{1000} = 9{,}28 \cdot 10^{-4}$, približno ena napaka na $1100$ podvajanj.
-4. (b) Število redkih neodvisnih napak je Poissonovo s povprečjem $0{,}928$, zato je $P = e^{-0{,}928} \approx 0{,}40$.
-5. (c) Čas podvajanja: $C = \dfrac{4{,}64 \cdot 10^6}{2 \cdot 1000} = 2320\,\mathrm{s} \approx 38{,}7\,\mathrm{min}$.
+3. S popravljanjem med sintezo: $92{,}8/100 = 0{,}928$. Z obema: $0{,}928/1000 = 9{,}28 \cdot 10^{-4}$, približno ena napaka na $1100$ podvajanj.
+4. (b) Število redkih neodvisnih napak je porazdeljeno Poissonovo s povprečjem $\lambda = 0{,}928$. Verjetnost za nič napak je $e^{-\lambda}$, zato je $P = e^{-0{,}928} \approx 0{,}40$.
+5. (c) Čas podvajanja je približno $38{,}7\,\mathrm{min}$:
+
+$$C = \frac{4{,}64 \cdot 10^6}{2 \cdot 1000} = 2320\,\mathrm{s}$$
+
 6. Končno mesto se podvoji čas $C$ po začetnem. Končnih mest je zdaj toliko, kolikor je bilo začetnih pred časom $C$. Zato je razmerje
 
 $$r = \frac{2^{t/\tau}}{2^{(t-C)/\tau}} = 2^{C/\tau}$$
 
-7. Pri $\tau = 1200\,\mathrm{s}$ je $\dfrac{2320}{1200} \approx 1{,}93$ in $r = 2^{1{,}93} \approx 3{,}8$.
+7. Pri $\tau = 1200\,\mathrm{s}$ je $2320/1200 \approx 1{,}93$ in $r = 2^{1{,}93} \approx 3{,}8$.
 8. Odgovor: (a) $92{,}8$; $0{,}928$; $9{,}28 \cdot 10^{-4}$; (b) okoli $40\,\%$; (c) $r = 2^{C/\tau} \approx 3{,}8$. Gen ob začetnem mestu ima v hitro rastoči kulturi skoraj štirikrat več kopij kot gen ob končnem.
 
 ### Naloga 2
 
-(a) Natančno navedi in dokaži Chargaffovo pravilo. (b) DNA bakteriofaga φX174 ima $24{,}0\,\%$ A, $31{,}2\,\%$ T, $23{,}3\,\%$ G in $21{,}5\,\%$ C. Kaj sklepaš? (c) V bakteriji ob tej verigi nastane komplementarna. Izračunaj sestavo dvoverižne oblike in njen $T_m$ pri $0{,}195\,\mathrm{mol/L}$ $\mathrm{Na^+}$.
+(a) Natančno navedi in dokaži Chargaffovo pravilo. (b) DNA bakteriofaga φX174 ima $24{,}0\,\%$ A, $31{,}2\,\%$ T, $23{,}3\,\%$ G in $21{,}5\,\%$ C. Kaj sklepaš? (c) V bakteriji ob tej verigi nastane komplementarna. Izračunaj sestavo dvoverižne oblike in $T_m$ prerezanega (linearnega) kroga pri $0{,}195\,\mathrm{mol/L}$ $\mathrm{Na^+}$.
 
 **Rešitev:**
 
@@ -306,7 +324,10 @@ $$x_A = x_T = \frac{24{,}0 + 31{,}2}{2} = 27{,}6\,\%$$
 $$x_G = x_C = \frac{23{,}3 + 21{,}5}{2} = 22{,}4\,\%$$
 
 4. Delež GC je $p = 2 \cdot 22{,}4 = 44{,}8$ odstotka.
-5. Tališče: $T_m = 69{,}3 + 0{,}41 \cdot 44{,}8 \approx 87{,}7\,^\circ\mathrm{C}$.
+5. Tališče; enačba velja za verigi, ki se lahko ločita, zato krog prej prerežemo:
+
+$$T_m = 69{,}3 + 0{,}41 \cdot 44{,}8 \approx 87{,}7\,^\circ\mathrm{C}$$
+
 6. Odgovor: virusna DNA je enoverižna; dvoverižna oblika ima po $27{,}6\,\%$ A in T, po $22{,}4\,\%$ G in C ter $T_m \approx 87{,}7\,^\circ\mathrm{C}$.
 
 ### Naloga 3
@@ -439,6 +460,7 @@ M | molska masa | | g/mol
 r | razmerje začetnih in končnih mest | r = 2^{C/\tau} | –
 C | čas podvajanja kromosoma | C = \frac{L}{2v} | s
 \tau | podvojitveni čas kulture | | s
+\lambda | povprečno število napak v enem podvajanju | | –
 \mathrm{dNTP} | deoksinukleozid trifosfat | | | gradnik za sintezo DNA
 \mathrm{dNMP} | vgrajeni deoksinukleotid | |
 :::

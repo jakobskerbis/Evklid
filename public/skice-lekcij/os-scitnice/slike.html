@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="okvara">
+<section class="skica" aria-label="Skica: Kje je okvara, v ščitnici ali v hipofizi?">
+<div class="glava"><b class="ime">Kje je okvara, v ščitnici ali v hipofizi?</b><p><b>Napovej:</b> ščitnica oslabi na desetino. Ali tudi T₄ pade na desetino? In kam gre TSH? <span class="navod">Premakni prvi drsnik, nato ga vrni in poskusi z drugim.</span></p></div>
+<div class="upr"><label>Zmogljivost ščitnice: <b data-m="f"></b><input data-d="f" type="range" min="0" max="9" step="1" value="6"></label><label>Zmogljivost hipofize: <b data-m="p"></b><input data-d="p" type="range" min="0" max="6" step="1" value="6"></label></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 300" role="img"></svg></div>
+<p class="leg"><span><svg class="il" style="width:30px" viewBox="0 0 30 8" aria-hidden="true"><path class="sc" d="M0 4H30"/></svg>ščitnica: več TSH, več T₄</span><span><svg class="il" style="width:30px" viewBox="0 0 30 8" aria-hidden="true"><path class="hi" d="M0 4H30"/></svg>hipofiza: več T₄, manj TSH</span></p>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>T₄ (pmol/L)</span><b data-m="T"></b></div><div><span>TSH (mU/L)</span><b data-m="H"></b></div><div><span>T₄, če bi TSH ostal 2 mU/L</span><b data-m="B"></b></div></div>
+<p class="opazi"><b>Opazi:</b> telo se ustali tam, kjer se črti sekata. Okvara ščitnice premakne presečišče po črti hipofize, okvara hipofize pa po črti ščitnice. Zato par T₄ in TSH pove, kje je okvara.<small>Osi sta logaritemski. Osenčeno: referenčni območji. Prazen krog: zdrav človek. Poenostavljen model: ščitnica T = gH, hipofiza H = 2 · (16/T)³; pravi odziv hipofize je še strmejši.</small></p>
+</section>
+</template>
