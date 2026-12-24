@@ -235,7 +235,11 @@ $a_n = \frac2T\int_0^T \vartheta\cos n\omega_0 t\,dt$; $b_n = \frac2T\int_0^T \v
 3. Konstanta k $b_n$ ne prispeva, ostane $b_n = \frac{2}{6}\int_0^6 (-2t)\sin n\omega_0 t\,dt$.
 4. Po delih: robni člen je $-\frac{t\cos n\omega_0 t}{n\omega_0}$ med $0$ in $6$, preostali integral kosinusa čez cele periode pa je $0$. Zato je $\int_0^6 t\sin n\omega_0 t\,dt = -\frac{6}{n\omega_0}$, kar je $-\frac{18}{n\pi}$.
 5. Sledi $b_n = -\frac23 \cdot \left(-\frac{18}{n\pi}\right) = \frac{12}{n\pi}$.
-6. Vrsta: $\vartheta(t) = 56 + \frac{12}{\pi}\sum_{n=1}^\infty \frac{1}{n}\sin\frac{n\pi t}{3}$. Prvi harmonik ima amplitudo $\frac{12}{\pi} = 3{,}82\,\mathrm{°C}$.
+6. Vrsta:
+
+   $$\vartheta(t) = 56 + \frac{12}{\pi}\sum_{n=1}^\infty \frac{1}{n}\sin\frac{n\pi t}{3}$$
+
+   Prvi harmonik ima amplitudo $\frac{12}{\pi} = 3{,}82\,\mathrm{°C}$.
 7. Ob $t = 0$ temperatura skoči s $50$ na $62\,\mathrm{°C}$. Vsota vrste je $\frac{50 + 62}{2} = 56\,\mathrm{°C}$.
 8. Odgovor: vrsta ima samo sinuse z amplitudami $\frac{12}{n\pi}\,\mathrm{°C}$; ob dogrevanju da $56\,\mathrm{°C}$, čeprav gre temperatura skozi to vrednost le za hip. Koeficienti padajo kot $\frac1n$, kot se za skok spodobi.
 
@@ -254,9 +258,16 @@ $a_n = \frac{2}{\pi}\int_0^\pi h\cos n\varphi\,d\varphi$ (soda funkcija); $|u_n|
 
 1. Funkcija je soda, zato je $b_n = 0$. Povprečje: $\frac{a_0}{2} = \frac{1}{\pi}\int_0^\pi \frac{9\varphi^2}{\pi^2}\,d\varphi = 3$.
 2. Dvakrat po delih: $\int_0^\pi \varphi^2\cos n\varphi\,d\varphi = \frac{2\pi(-1)^n}{n^2}$. Pri prvem koraku robni člen odpade zaradi $\sin n\pi = 0$, pri drugem ostane $\cos n\pi = (-1)^n$.
-3. $a_n = \frac{2}{\pi} \cdot \frac{9}{\pi^2} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{36(-1)^n}{\pi^2n^2}$.
+3. Skupaj je
+
+   $$a_n = \frac{2}{\pi} \cdot \frac{9}{\pi^2} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{36(-1)^n}{\pi^2n^2}$$
+
 4. (a) Dvig je $h = 3 + \frac{36}{\pi^2}\sum \frac{(-1)^n}{n^2}\cos n\varphi$, kjer seštevamo od $n = 1$; prvi harmonik ima amplitudo $\frac{36}{\pi^2} = 3{,}65\,\mathrm{mm}$.
-5. (b) Velja $\left|\frac{36(-1)^n}{\pi^2n^2}\cos n\varphi\right| \le \frac{36}{\pi^2n^2} = M_n$ in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
+5. (b) Velja
+
+   $$\left|\frac{36(-1)^n}{\pi^2n^2}\cos n\varphi\right| \le \frac{36}{\pi^2n^2} = M_n$$
+
+   in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
 6. (c) Ker je $\frac{1}{n^2} < \frac{1}{n-1} - \frac1n$, se pri seštevanju od $N + 1$ naprej sosednji členi pokrajšajo in ostane $\sum_{n > N}\frac{1}{n^2} < \frac1N$. Ostanek po $N$ členih je največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
 7. (d) V točki $\varphi = \pi$ je $\cos n\pi = (-1)^n$, predznaka se pokrajšata: $9 = 3 + \frac{36}{\pi^2}\sum\frac{1}{n^2}$.
 8. Od tod $\sum_{n=1}^\infty\frac{1}{n^2} = \frac{6\pi^2}{36} = \frac{\pi^2}{6}$.
@@ -336,7 +347,14 @@ Navitje motorja iz uvoda ima upornost $R_0 = 2\,\Omega$ in induktivnost $L = 4\,
 3. Za desno stran $\sin n\omega_0 t$ vzamemo nastavek $\alpha\sin n\omega_0 t + \beta\cos n\omega_0 t$. Primerjava koeficientov da $R_0\alpha - n\omega_0L\beta = 1$ in $R_0\beta + n\omega_0L\alpha = 0$.
 4. Rešitev sistema: $\alpha = \frac{R_0}{Z_n^2}$, $\beta = -\frac{n\omega_0L}{Z_n^2}$, kjer je $Z_n = \sqrt{R_0^2 + (n\omega_0L)^2}$. Amplituda odziva je $\sqrt{\alpha^2 + \beta^2} = \frac{1}{Z_n}$.
 5. (a) Tok je $i(t) = 6 + \sum_{n\ \text{lih}} \frac{48}{n\pi}\,w_n(t)$, kjer je $w_n = \frac{R_0\sin n\omega_0 t - n\omega_0L\cos n\omega_0 t}{Z_n^2}$.
-6. (b) Za $L = 0{,}004\,\mathrm{H}$ je $\omega_0L = 12{,}57\,\Omega$, zato je $Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}7\,\Omega$ in $Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}8\,\Omega$.
+6. (b) Za $L = 0{,}004\,\mathrm{H}$ je $\omega_0L = 12{,}57\,\Omega$, zato je
+
+   $$Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}7\,\Omega$$
+
+   in
+
+   $$Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}8\,\Omega$$
+
 7. Amplitudi: $I_1 = \frac{15{,}28}{12{,}72} = 1{,}20\,\mathrm{A}$ in $I_3 = \frac{5{,}093}{37{,}75} = 0{,}135\,\mathrm{A}$. Povprečni tok je $6\,\mathrm{A}$.
 8. (c) Ker je $Z_n \ge n\omega_0L$, so členi po velikosti največ $\frac{48}{\pi\omega_0L} \cdot \frac{1}{n^2}$. Po Weierstrassovem kriteriju konvergira vrsta za $i$ enakomerno, njena vsota je zvezna.
 9. Vrsta odvodov ima člene reda $\frac1n$ in ne konvergira enakomerno na okolici preklopa. Enakost $L\,i' + R_0i = u$ zato velja členoma na odsekih med preklopi, kjer je $u$ zvezna.
@@ -483,7 +501,7 @@ c_{n+1} | naslednji koeficient potenčne vrste | |
 x_0 | središče potenčne vrste | |
 R_0 | upornost navitja | | Ω
 L | induktivnost navitja | | H
-Z_n | impedanca navitja pri $n$-tem harmoniku | Z_n = \sqrt{R_0^2 + (n\omega_0L)^2} | Ω
+Z_n, Z_1, Z_3 | impedanca navitja pri $n$-tem harmoniku | Z_n = \sqrt{R_0^2 + (n\omega_0L)^2} | Ω
 w_n | delež $n$-tega harmonika v toku | |
 \alpha, \beta | koeficienta nastavka v Nalogi 1; kota v formuli za produkt | |
 r | polmer manjšega zaprtega intervala | | | $0 < r < R$

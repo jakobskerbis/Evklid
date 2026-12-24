@@ -144,7 +144,11 @@ opis: Interaktivna skica. Stolpci kažejo skupno energijo za pet dni, 11, 9, 12,
 :::premisli
 Napaki $X$ in $Y$ dveh merilnikov gladine reke sta neodvisni, z disperzijama 9 in 16 mm². Zanima nas razlika gladin. Zakaj je $D(X - Y)$ enaka 25 in ne $-7$?
 ---
-Pri $a = 1$, $b = -1$ se $b$ kvadrira: $D(X - Y) = D(X) + D(Y) = 25$. Tudi vsebinsko: tudi odšteta meritev prispeva svojo napako, zato je razlika manj zanesljiva od vsake meritve posebej. Negativna disperzija sploh ni mogoča.
+Pri $a = 1$, $b = -1$ se $b$ kvadrira:
+
+$$D(X - Y) = D(X) + D(Y) = 25$$
+
+Tudi vsebinsko: tudi odšteta meritev prispeva svojo napako, zato je razlika manj zanesljiva od vsake meritve posebej. Negativna disperzija sploh ni mogoča.
 :::
 
 Kovarianca je odvisna od enot. Merilo brez enote je **korelacijski koeficient**, za katerega vedno velja $-1 \le \rho \le 1$ (pri $\sigma(X), \sigma(Y) > 0$):
@@ -182,9 +186,19 @@ $D(aX+b) = a^2 D(X)$
 
 1. Pričakovano število izklopov:
    $$E(X) = 0{,}3 \cdot 1 + 0{,}15 \cdot 2 + 0{,}05 \cdot 3 = 0{,}75$$
-2. Iz $E(X^2) = 1{,}35$ sledi $D(X) = 1{,}35 - 0{,}75^2 = 0{,}7875$.
-3. Po linearnosti je $E(S) = 200 \cdot 0{,}75 + 50 = 200$.
-4. Stalnih 50 € ne niha, zato $D(S) = 200^2 \cdot 0{,}7875 = 31500$ in $\sigma(S) = \sqrt{31500} \approx 177{,}5$.
+2. Iz $E(X^2) = 1{,}35$ sledi
+
+   $$D(X) = 1{,}35 - 0{,}75^2 = 0{,}7875$$
+
+3. Po linearnosti je
+
+   $$E(S) = 200 \cdot 0{,}75 + 50 = 200$$
+
+4. Stalnih 50 € ne niha, zato
+
+   $$D(S) = 200^2 \cdot 0{,}7875 = 31500$$
+
+   in $\sigma(S) = \sqrt{31500} \approx 177{,}5$.
 5. Odgovor: pričakovani strošek je 200 € na dan, standardni odklon približno 177,5 €.
 
 ### Primer 2: koliko serij gojišča pripraviti
@@ -243,7 +257,11 @@ $D(Z) = w^2 D(X) + (1-w)^2 D(Y) + 2w(1-w)K(X,Y)$
    $$D(Y) = 0{,}3 \cdot 4 + 0{,}4 \cdot 16 - 2{,}2^2 = 2{,}76$$
 4. Produkt zahteva skupno tabelo:
    $$E(XY) = 0{,}1 \cdot 2 + 0{,}3 \cdot 4 + 0{,}2 \cdot 6 + 0{,}1 \cdot 12 = 3{,}8$$
-5. $K(X,Y) = 3{,}8 - 2 \cdot 2{,}2 = -0{,}6$ in $\rho = \frac{-0{,}6}{\sqrt{1 \cdot 2{,}76}} \approx -0{,}36$.
+5. Kovarianca je
+
+   $$K(X,Y) = 3{,}8 - 2 \cdot 2{,}2 = -0{,}6$$
+
+   in $\rho = \frac{-0{,}6}{\sqrt{1 \cdot 2{,}76}} \approx -0{,}36$.
 6. Vstavimo v disperzijo in uredimo po $w$:
    $$D(Z) = w^2 + 2{,}76(1-w)^2 - 1{,}2w(1-w)$$
    $$D(Z) = 4{,}96w^2 - 6{,}72w + 2{,}76$$
@@ -334,7 +352,10 @@ Natančno navedi in dokaži izrek o disperziji vsote dveh slučajnih spremenljiv
 
 1. Izrek: če $E(X^2)$ in $E(Y^2)$ obstajata, je
    $$D(X+Y) = D(X) + D(Y) + 2K(X,Y)$$
-2. Dokaz: naj bo $U = X - E(X)$ in $V = Y - E(Y)$. Po linearnosti je $X + Y - E(X+Y) = U + V$.
+2. Dokaz: naj bo $U = X - E(X)$ in $V = Y - E(Y)$. Po linearnosti je
+
+   $$X + Y - E(X+Y) = U + V$$
+
 3. Zato je
    $$D(X+Y) = E((U+V)^2) = E(U^2) + 2E(UV) + E(V^2)$$
    Po definicijah so to $D(X)$, $2K(X,Y)$ in $D(Y)$.
@@ -347,7 +368,10 @@ Natančno navedi in dokaži izrek o disperziji vsote dveh slučajnih spremenljiv
 
 **Rešitev:**
 
-1. Po delih ($u = x$, $dv = \lambda e^{-\lambda x}dx$, $v = -e^{-\lambda x}$): $E(X) = \left[-x e^{-\lambda x}\right]_0^\infty + \int_0^\infty e^{-\lambda x}dx$.
+1. Po delih ($u = x$, $dv = \lambda e^{-\lambda x}dx$, $v = -e^{-\lambda x}$):
+
+   $$E(X) = \left[-x e^{-\lambda x}\right]_0^\infty + \int_0^\infty e^{-\lambda x}dx$$
+
 2. Prvi člen je 0, ker eksponentna funkcija prevlada nad $x$. Ostane $E(X) = \frac{1}{\lambda}$.
 3. Znova po delih:
    $$E(X^2) = 2\int_0^\infty x e^{-\lambda x}dx = \frac{2}{\lambda} \cdot E(X) = \frac{2}{\lambda^2}$$

@@ -58,7 +58,11 @@ $$\Phi = \alpha A\,(T_\mathrm{s} - T_\infty)$$
 
 **Definicija.** **Toplotna prestopnost** $\alpha$ je razmerje med gostoto toplotnega toka na površini in razliko med temperaturama površine in tekočine, $\alpha = q/(T_\mathrm{s} - T_\infty)$. Enota je $\mathrm{W/(m^2\,K)}$. V angleški literaturi ima oznako $h$.
 
-Pri reaktorju je $q = 18\,810/1{,}2\,\mathrm{W/m^2} = 15\,675\,\mathrm{W/m^2}$. Na strani zmesi je $\alpha = 15\,675/26{,}1 \approx 601\,\mathrm{W/(m^2\,K)}$, na strani vode $\alpha = 15\,675/29{,}0 \approx 541\,\mathrm{W/(m^2\,K)}$.
+Pri reaktorju je
+
+$$q = 18\,810/1{,}2\,\mathrm{W/m^2} = 15\,675\,\mathrm{W/m^2}$$
+
+Na strani zmesi je $\alpha = 15\,675/26{,}1 \approx 601\,\mathrm{W/(m^2\,K)}$, na strani vode $\alpha = 15\,675/29{,}0 \approx 541\,\mathrm{W/(m^2\,K)}$.
 
 Enačba je videti kot zakon narave, a je v resnici definicija količine $\alpha$. Vsa fizika toka je skrita v njej. Prevodnost $\lambda$ poiščeš v tabeli snovi, $\alpha$ pa ne: odvisna je od hitrosti, oblike in velikosti telesa ter od lastnosti tekočine.
 
@@ -180,8 +184,14 @@ $\Phi = \alpha A\,(T_\mathrm{s} - T_\infty)$
 **Rešitev:**
 
 1. V stacionarnem stanju gre vsa električna izguba v zrak. Razlika je $55 - 25 = 30\,\mathrm{K}$.
-2. $\alpha_1 = 45/(0{,}12 \cdot 30)\,\mathrm{W/(m^2\,K)} = 12{,}5\,\mathrm{W/(m^2\,K)}$.
-3. Po okvari mora skozi isto površino isti tok, zato naraste razlika: $T_\mathrm{s} - T_\infty = 45/(5{,}0 \cdot 0{,}12)\,\mathrm{K} = 75\,\mathrm{K}$.
+2. Prestopnost z ventilatorjem:
+
+   $$\alpha_1 = 45/(0{,}12 \cdot 30)\,\mathrm{W/(m^2\,K)} = 12{,}5\,\mathrm{W/(m^2\,K)}$$
+
+3. Po okvari mora skozi isto površino isti tok, zato naraste razlika:
+
+   $$T_\mathrm{s} - T_\infty = 45/(5{,}0 \cdot 0{,}12)\,\mathrm{K} = 75\,\mathrm{K}$$
+
 4. Odgovor: prestopnost z ventilatorjem je $12{,}5\,\mathrm{W/(m^2\,K)}$; brez njega se površina segreje na $25\,^\circ\mathrm{C} + 75\,\mathrm{K} = 100\,^\circ\mathrm{C}$. To je preveč za elektroniko in nevarno za roko vzdrževalca.
 
 ### Primer 2: mleko v cevi toplotne obdelave
@@ -192,16 +202,33 @@ Mleko s povprečno temperaturo $40\,^\circ\mathrm{C}$ segrevamo v cevi z notranj
 **Iščemo:** $\alpha$ in $\delta$
 
 :::formula
-$\mathrm{Re} = \dfrac{\rho vL}{\eta}$, $\mathrm{Pr} = \dfrac{\eta c_p}{\lambda}$, $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{0{,}4}$, $\alpha = \dfrac{\mathrm{Nu}\,\lambda}{L}$
+$\mathrm{Re} = \rho vL/\eta$, $\mathrm{Pr} = \eta c_p/\lambda$, $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{0{,}4}$, $\alpha = \mathrm{Nu}\,\lambda/L$
 :::
 
 **Rešitev:**
 
-1. $\mathrm{Re} = 1025 \cdot 1{,}2 \cdot 0{,}025/0{,}0010 = 30\,750$. Tok je turbulenten in nad $10^4$.
-2. $\mathrm{Pr} = 0{,}0010 \cdot 3900/0{,}57 \approx 6{,}84$, kar je znotraj območja korelacije.
-3. Mleko segrevamo, zato je $n = 0{,}4$: $\mathrm{Nu} = 0{,}023 \cdot 30\,750^{0{,}8} \cdot 6{,}84^{0{,}4} \approx 193$.
-4. $\alpha = 193 \cdot 0{,}57/0{,}025\,\mathrm{W/(m^2\,K)} \approx 4400\,\mathrm{W/(m^2\,K)}$.
-5. Film: $\delta = \lambda/\alpha = 0{,}57/4400\,\mathrm{m} \approx 1{,}3 \cdot 10^{-4}\,\mathrm{m}$.
+1. Režim:
+
+   $$\mathrm{Re} = 1025 \cdot 1{,}2 \cdot 0{,}025/0{,}0010 = 30\,750$$
+
+   Tok je turbulenten in nad $10^4$.
+2. Prandtlovo število:
+
+   $$\mathrm{Pr} = 0{,}0010 \cdot 3900/0{,}57 \approx 6{,}84,$$
+
+   kar je znotraj območja korelacije.
+3. Mleko segrevamo, zato je $n = 0{,}4$:
+
+   $$\mathrm{Nu} = 0{,}023 \cdot 30\,750^{0{,}8} \cdot 6{,}84^{0{,}4} \approx 193$$
+
+4. Prestopnost:
+
+   $$\alpha = 193 \cdot 0{,}57/0{,}025\,\mathrm{W/(m^2\,K)} \approx 4400\,\mathrm{W/(m^2\,K)}$$
+
+5. Film:
+
+   $$\delta = \lambda/\alpha = 0{,}57/4400\,\mathrm{m} \approx 1{,}3 \cdot 10^{-4}\,\mathrm{m}$$
+
 6. Odgovor: prestopnost je okoli $4{,}4\,\mathrm{kW/(m^2\,K)}$, ves upor prestopa pa je v filmu debeline $0{,}13\,\mathrm{mm}$. Tik ob steni ima mleko skoraj njeno temperaturo, zato se tam rade nalagajo beljakovine.
 
 ### Primer 3 (težji): izgube toplovoda
@@ -216,20 +243,56 @@ d) Cev obložimo s $30\,\mathrm{mm}$ izolacije ($0{,}040\,\mathrm{W/(m\,K)}$); n
 **Iščemo:** $\alpha_1$, $\Phi$ na meter, $U$, temperaturo površine, vpliv sprememb, izgubo z izolacijo
 
 :::formula
-$R_\alpha = \dfrac{1}{\alpha\pi dl}$, $R_\mathrm{c} = \dfrac{\ln(d_2/d_1)}{2\pi\lambda_\mathrm{s}l}$, $\Phi = \dfrac{T_1 - T_2}{\sum R}$
+$R_\alpha = 1/(\alpha\pi dl)$, $R_\mathrm{c} = \ln(d_2/d_1)/(2\pi\lambda_\mathrm{s}l)$, $\Phi = (T_1 - T_2)/(\sum R)$
 :::
 
 **Rešitev:**
 
-1. a) $\mathrm{Re} = 983 \cdot 0{,}80 \cdot 0{,}040/(4{,}67 \cdot 10^{-4}) \approx 67\,360$, tok je turbulenten.
-2. Voda se ohlaja, zato $n = 0{,}3$: $\mathrm{Nu} = 0{,}023 \cdot 67\,360^{0{,}8} \cdot 2{,}99^{0{,}3} \approx 233$.
-3. $\alpha_1 = 233 \cdot 0{,}651/0{,}040\,\mathrm{W/(m^2\,K)} \approx 3790\,\mathrm{W/(m^2\,K)}$.
-4. b) Upori na meter: voda $1/(3790 \cdot \pi \cdot 0{,}040) \approx 0{,}00210\,\mathrm{K/W}$; jeklo $\ln(1{,}2)/(2\pi \cdot 45) \approx 0{,}00064\,\mathrm{K/W}$; zrak $1/(15 \cdot \pi \cdot 0{,}048) \approx 0{,}4421\,\mathrm{K/W}$.
+1. a) Režim:
+
+   $$\mathrm{Re} = 983 \cdot 0{,}80 \cdot 0{,}040/(4{,}67 \cdot 10^{-4}) \approx 67\,360,$$
+
+   tok je turbulenten.
+2. Voda se ohlaja, zato $n = 0{,}3$:
+
+   $$\mathrm{Nu} = 0{,}023 \cdot 67\,360^{0{,}8} \cdot 2{,}99^{0{,}3} \approx 233$$
+
+3. Prestopnost na strani vode:
+
+   $$\alpha_1 = 233 \cdot 0{,}651/0{,}040\,\mathrm{W/(m^2\,K)} \approx 3790\,\mathrm{W/(m^2\,K)}$$
+
+4. b) Upori na meter: voda
+
+   $$1/(3790 \cdot \pi \cdot 0{,}040) \approx 0{,}00210\,\mathrm{K/W};$$
+
+   jeklo
+
+   $$\ln(1{,}2)/(2\pi \cdot 45) \approx 0{,}00064\,\mathrm{K/W};$$
+
+   zrak
+
+   $$1/(15 \cdot \pi \cdot 0{,}048) \approx 0{,}4421\,\mathrm{K/W}$$
+
 5. Vsota je $0{,}4448\,\mathrm{K/W}$, zato $\Phi = 40/0{,}4448\,\mathrm{W} \approx 89{,}9\,\mathrm{W}$ na meter.
-6. $U = 1/(0{,}4448 \cdot \pi \cdot 0{,}048)\,\mathrm{W/(m^2\,K)} \approx 14{,}9\,\mathrm{W/(m^2\,K)}$, komaj manj od $\alpha_2$.
-7. Površina: $20\,^\circ\mathrm{C} + 89{,}9 \cdot 0{,}4421\,\mathrm{K} \approx 59{,}8\,^\circ\mathrm{C}$. Zrak nosi $99\,\%$ vsega upora.
+6. Toplotna prehodnost:
+
+   $$U = 1/(0{,}4448 \cdot \pi \cdot 0{,}048)\,\mathrm{W/(m^2\,K)} \approx 14{,}9\,\mathrm{W/(m^2\,K)},$$
+
+   komaj manj od $\alpha_2$.
+7. Površina:
+
+   $$20\,^\circ\mathrm{C} + 89{,}9 \cdot 0{,}4421\,\mathrm{K} \approx 59{,}8\,^\circ\mathrm{C}$$
+
+   Zrak nosi $99\,\%$ vsega upora.
 8. c) Dvakratna hitrost poveča $\alpha_1$ za $2^{0{,}8} \approx 1{,}74$. Upor vode pade na $0{,}00121\,\mathrm{K/W}$, izguba naraste le na $90{,}1\,\mathrm{W}$. Dvakratna $\alpha_2$ prepolovi največji upor in da $178{,}7\,\mathrm{W}$.
-9. d) Izolacija: $\ln(0{,}108/0{,}048)/(2\pi \cdot 0{,}040) \approx 3{,}227\,\mathrm{K/W}$. Zrak ob njej: $1/(10 \cdot \pi \cdot 0{,}108) \approx 0{,}295\,\mathrm{K/W}$.
+9. d) Izolacija:
+
+   $$\ln(0{,}108/0{,}048)/(2\pi \cdot 0{,}040) \approx 3{,}227\,\mathrm{K/W}$$
+
+   Zrak ob njej:
+
+   $$1/(10 \cdot \pi \cdot 0{,}108) \approx 0{,}295\,\mathrm{K/W}$$
+
 10. Skupaj s prvima uporoma $3{,}524\,\mathrm{K/W}$, zato $\Phi = 40/3{,}524\,\mathrm{W} \approx 11{,}4\,\mathrm{W}$ na meter.
 11. Odgovor: gola cev izgublja $90\,\mathrm{W}$ na meter in ima skoraj temperaturo vode; hitrost vode na izgubo ne vpliva opazno, zunanji zrak pa močno. Tri centimetre izolacije izgubo zmanjšajo na osmino.
 
@@ -241,19 +304,32 @@ V laboratorijskem sušilniku piha zrak s $60\,^\circ\mathrm{C}$ in hitrostjo $3{
 **Iščemo:** maso izhlapele vode na $1\,\mathrm{m^2}$ in uro, $j$
 
 :::formula
-$\mathrm{Re} = \dfrac{vL}{\nu}$, $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}$, $j = \dfrac{\alpha\,(T_\infty - T_\mathrm{s})}{q_i}$
+$\mathrm{Re} = vL/\nu$, $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}$, $j = \alpha\,(T_\infty - T_\mathrm{s})/q_i$
 :::
 
 **Rešitev:**
 
-1. $\mathrm{Re} = 3{,}0 \cdot 0{,}20/(1{,}8 \cdot 10^{-5}) \approx 33\,300$. To je pod $5 \cdot 10^5$, zato je mejna plast ob plošči laminarna.
-2. $\mathrm{Nu} = 0{,}664 \cdot 33\,300^{1/2} \cdot 0{,}71^{1/3} \approx 108$.
+1. Režim:
+
+   $$\mathrm{Re} = 3{,}0 \cdot 0{,}20/(1{,}8 \cdot 10^{-5}) \approx 33\,300$$
+
+   To je pod $5 \cdot 10^5$, zato je mejna plast ob plošči laminarna.
+2. Nusseltovo število:
+
+   $$\mathrm{Nu} = 0{,}664 \cdot 33\,300^{1/2} \cdot 0{,}71^{1/3} \approx 108$$
+
 3. Zdaj ti: izračunaj $\alpha$, gostoto toplotnega toka in hitrost izhlapevanja.
 
 :::premisli
 Kolikšne so $\alpha$, $q$ in $j$? Ali bi dvakratna hitrost zraka sušenje podvojila?
 ---
-$\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15{,}1 \cdot 25 \approx 378\,\mathrm{W/m^2}$, $j = 378 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro. Dvakratna hitrost ga ne podvoji: pri laminarnem toku je $\alpha \propto v^{1/2}$, zato se poveča le za faktor $1{,}41$. Ko se površina osuši, hitrost zraka izgubi pomen, saj sušenje omejuje pot vode skozi les.
+$$\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)},$$
+
+$$q = 15{,}1 \cdot 25 \approx 378\,\mathrm{W/m^2},$$
+
+$$j = 378 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$$
+
+na kvadratni meter in uro. Dvakratna hitrost ga ne podvoji: pri laminarnem toku je $\alpha \propto v^{1/2}$, zato se poveča le za faktor $1{,}41$. Ko se površina osuši, hitrost zraka izgubi pomen, saj sušenje omejuje pot vode skozi les.
 :::
 
 ## Pogoste napake
@@ -311,12 +387,32 @@ d) Po pol leta je pri $1{,}0\,\mathrm{m/s}$ prehodnost le še $1600\,\mathrm{W/(
 1. a) Upora pare in stene od hitrosti vode nista odvisna; njuno vsoto označimo $R_0$. Pri turbulentnem toku je $\alpha = \alpha_0v^{0{,}8}$, kjer je $\alpha_0$ prestopnost pri $1\,\mathrm{m/s}$. Zato je $1/U = R_0 + v^{-0{,}8}/\alpha_0$: premica z naklonom $1/\alpha_0$ in odsekom $R_0$.
 2. Vrednosti $v^{-0{,}8}$: pri $0{,}50\,\mathrm{m/s}$ je $0{,}50^{-0{,}8} \approx 1{,}7411$, pri $3{,}0\,\mathrm{m/s}$ je $3{,}0^{-0{,}8} \approx 0{,}4152$.
 3. Obratni vrednosti: $1/1672 \approx 5{,}981 \cdot 10^{-4}$ in $1/3003 \approx 3{,}330 \cdot 10^{-4}$, v $\mathrm{m^2\,K/W}$.
-4. Naklon: $(5{,}981 - 3{,}330) \cdot 10^{-4}/(1{,}7411 - 0{,}4152) \approx 2{,}00 \cdot 10^{-4}$, zato $\alpha_0 \approx 5000\,\mathrm{W/(m^2\,K)}$.
-5. Odsek: $R_0 = 5{,}981 \cdot 10^{-4} - 2{,}00 \cdot 10^{-4} \cdot 1{,}7411 \approx 2{,}50 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
+4. Naklon:
+
+   $$(5{,}981 - 3{,}330) \cdot 10^{-4}/(1{,}7411 - 0{,}4152) \approx 2{,}00 \cdot 10^{-4},$$
+
+   zato $\alpha_0 \approx 5000\,\mathrm{W/(m^2\,K)}$.
+5. Odsek:
+
+   $$R_0 = 5{,}981 \cdot 10^{-4} - 2{,}00 \cdot 10^{-4} \cdot 1{,}7411 \approx 2{,}50 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$$
+
 6. Preverba pri $1{,}0\,\mathrm{m/s}$: $1/(4{,}50 \cdot 10^{-4}) \approx 2222$; pri $2{,}0\,\mathrm{m/s}$, kjer je $v^{-0{,}8} \approx 0{,}5743$: $1/(3{,}649 \cdot 10^{-4}) \approx 2741$. Oboje se ujema.
-7. b) $\mathrm{Re} = 992 \cdot 1{,}0 \cdot 0{,}020/(6{,}53 \cdot 10^{-4}) \approx 30\,380$, $\mathrm{Nu} = 0{,}023 \cdot 30\,380^{0{,}8} \cdot 4{,}32^{0{,}4} \approx 159$ in $\alpha = 159 \cdot 0{,}631/0{,}020 \approx 5020\,\mathrm{W/(m^2\,K)}$. Razlika je pod odstotkom, veliko manj od običajne negotovosti korelacije.
+7. b) Režim in prestopnost:
+
+   $$\mathrm{Re} = 992 \cdot 1{,}0 \cdot 0{,}020/(6{,}53 \cdot 10^{-4}) \approx 30\,380,$$
+
+   $$\mathrm{Nu} = 0{,}023 \cdot 30\,380^{0{,}8} \cdot 4{,}32^{0{,}4} \approx 159$$
+
+   in
+
+   $$\alpha = 159 \cdot 0{,}631/0{,}020 \approx 5020\,\mathrm{W/(m^2\,K)}$$
+
+   Razlika je pod odstotkom, veliko manj od običajne negotovosti korelacije.
 8. c) Ko $v$ raste, gre $v^{-0{,}8}$ proti $0$, zato gre $U$ proti $1/R_0 = 4000\,\mathrm{W/(m^2\,K)}$. Te meje ne preseže nobena črpalka.
-9. d) Obloga je dodaten zaporeden upor: $1/1600 - 1/2222 \approx 1{,}75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
+9. d) Obloga je dodaten zaporeden upor:
+
+   $$1/1600 - 1/2222 \approx 1{,}75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$$
+
 10. Odgovor: $R_0 \approx 2{,}5 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$, $\alpha_0 \approx 5{,}0\,\mathrm{kW/(m^2\,K)}$, meja je $4{,}0\,\mathrm{kW/(m^2\,K)}$, obloga prinaša $1{,}75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$. Graf $1/U$ proti $v^{-0{,}8}$ se imenuje Wilsonov diagram in loči prestopnosti, ne da bi merili temperaturo stene.
 
 ### Naloga 2: teorija in poskus na modelu
@@ -344,13 +440,45 @@ c) Izpelji, da pri $\mathrm{Ra} > 10^9$ prestopnost ni odvisna od višine stene.
 **Rešitev:**
 
 1. a) Ker zrak miruje, gre za naravno konvekcijo. Temperatura filma je $45\,^\circ\mathrm{C}$, $\beta = 1/318\,\mathrm{K^{-1}}$ in $\Delta T = 50\,\mathrm{K}$.
-2. $\mathrm{Gr} = 9{,}81 \cdot 50 \cdot 0{,}50^3/(318 \cdot (1{,}75 \cdot 10^{-5})^2) \approx 6{,}30 \cdot 10^8$.
-3. $\mathrm{Ra} = 6{,}30 \cdot 10^8 \cdot 0{,}705 \approx 4{,}44 \cdot 10^8$. To je pod $10^9$, zato vzamemo potenco $1/4$.
-4. $\mathrm{Nu} = 0{,}59 \cdot (4{,}44 \cdot 10^8)^{1/4} \approx 85{,}6$ in $\alpha = 85{,}6 \cdot 0{,}0276/0{,}50 \approx 4{,}73\,\mathrm{W/(m^2\,K)}$.
-5. $\Phi = 4{,}73 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}6\,\mathrm{W}$.
+2. Grashofovo število:
+
+   $$\mathrm{Gr} = 9{,}81 \cdot 50 \cdot 0{,}50^3/(318 \cdot (1{,}75 \cdot 10^{-5})^2) \approx 6{,}30 \cdot 10^8$$
+
+3. Rayleighovo število:
+
+   $$\mathrm{Ra} = 6{,}30 \cdot 10^8 \cdot 0{,}705 \approx 4{,}44 \cdot 10^8$$
+
+   To je pod $10^9$, zato vzamemo potenco $1/4$.
+4. Nusseltovo število in prestopnost:
+
+   $$\mathrm{Nu} = 0{,}59 \cdot (4{,}44 \cdot 10^8)^{1/4} \approx 85{,}6$$
+
+   in
+
+   $$\alpha = 85{,}6 \cdot 0{,}0276/0{,}50 \approx 4{,}73\,\mathrm{W/(m^2\,K)}$$
+
+5. Toplotni tok:
+
+   $$\Phi = 4{,}73 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}6\,\mathrm{W}$$
+
 6. b) Višina je trikrat večja, zato je $\mathrm{Ra}$ večji za $3^3 = 27$: $\mathrm{Ra} \approx 1{,}20 \cdot 10^{10}$. Tok je turbulenten, velja potenca $1/3$.
-7. $\mathrm{Nu} = 0{,}10 \cdot (1{,}20 \cdot 10^{10})^{1/3} \approx 229$ in $\alpha = 229 \cdot 0{,}0276/1{,}50 \approx 4{,}21\,\mathrm{W/(m^2\,K)}$.
-8. c) $\alpha = \dfrac{\lambda}{L} \cdot 0{,}10\left(\dfrac{g\beta\Delta T\,L^3\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$. Tretji koren iz $L^3$ je $L$ in se krajša z imenovalcem, zato ostane $\alpha = 0{,}10\,\lambda\left(\dfrac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$, neodvisno od $L$.
+7. Nusseltovo število in prestopnost:
+
+   $$\mathrm{Nu} = 0{,}10 \cdot (1{,}20 \cdot 10^{10})^{1/3} \approx 229$$
+
+   in
+
+   $$\alpha = 229 \cdot 0{,}0276/1{,}50 \approx 4{,}21\,\mathrm{W/(m^2\,K)}$$
+
+8. c) Iz korelacije je
+
+   $$\alpha = \frac{\lambda}{L} \cdot 0{,}10\left(\frac{g\beta\Delta T\,L^3\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$$
+
+   Tretji koren iz $L^3$ je $L$ in se krajša z imenovalcem, zato ostane
+
+   $$\alpha = 0{,}10\,\lambda\left(\frac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3},$$
+
+   neodvisno od $L$.
 9. Odgovor: stena s konvekcijo odda okoli $95\,\mathrm{W}$, prestopnost visoke stene je $4{,}2\,\mathrm{W/(m^2\,K)}$. Celotna izguba je v resnici večja, ker površina tudi seva. Kovina pri $70\,^\circ\mathrm{C}$ kožo opeče že v sekundi, zato bi varnostni pregled zahteval debelejšo izolacijo ali zaščitno mrežo.
 
 ## Drugače: Uporaba v stroki
