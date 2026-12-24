@@ -7,6 +7,7 @@ import { AM_RANGES, VM_RANGES, R_PLIN } from "./lab-model.js";
 import { pNas } from "./lab-model-toplota.js";
 import { fotoPoskus } from "./foto.js";
 import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
+import { risiElektrolizo, posodobiElektrolizo, OKNA_ELEKTROLIZA } from "./foto-elektroliza.js";
 import { risiGalvanski, osveziGalvanski, OKNA_GALVANSKI } from "./foto-galvanski.js";
 import {
   ElektrolizaBench, TEKOCINE_EL, KONC_EL, HOFMANN, ELEKTRODE, F, barometerRead, prostorninaPlina,
@@ -209,7 +210,7 @@ export function labElektroliza(el) {
   const calc = h("div", { class: "lab-ek-calc", "aria-live": "polite" });
   const qBox = h("div");
   const rows = []; // { t, I (A), Vk, Va }
-  let tekId = "h2so4", conc = 0.5, speed = 1, asked = false, nTick = 0, efekt = null;
+  let tekId = "h2so4", conc = 0.5, speed = 1, asked = false, nTick = 0, efekt = null, odcitekA = null;
   const st = { ura: false, t: 0, auto: false, next: 60 };
   const said = {};
   const once = (k, text, kind = "warn") => said[k] || ((said[k] = true), log.push(text, kind));
@@ -232,7 +233,7 @@ export function labElektroliza(el) {
   const emptyBtn = button("Izprazni in speri aparat", () => izprazni());
   const pipaT = [0, 1].map((i) => toggle(`pipa ${i ? "desno" : "levo"} odprta`, true, (v) => tap(i, v)));
   const polSeg = row("priključitev", seg("priključitev elektrod", [["L-", "levo −, desno +"], ["L+", "levo +, desno −"]], "L-", (v) => ((B.pol = v), log.push(v === "L-" ? "Leva elektroda je na negativnem polu (katoda), desna na pozitivnem (anoda)." : "Leva elektroda je zdaj na pozitivnem polu (anoda), desna na negativnem (katoda).", "info"), draw(true))));
-  const amSel = select({ label: "območje ampermetra", options: [["20m", "20 mA"], ["200m", "200 mA"], ["10", "10 A (vtičnica 10A)"]], value: B.amRange, onChange: (v) => ((B.amRange = v), draw(true)) });
+  const amSel = select({ label: "območje ampermetra", options: [["20m", "20 mA"], ["200m", "200 mA"], ["10", "10 A (vtičnica 10A)"]], value: B.amRange, onChange: (v) => ((B.amRange = v), (odcitekA = null), draw(true)) });
   const uSl = slider({ label: "napetost napajalnika", min: 0, max: 12, step: 0.1, value: 0, unit: "V", onInput: (v) => (B.U = v) });
   const iSl = slider({ label: "omejitev toka", min: 0.05, max: 1, step: 0.05, value: B.Ilim, unit: "A", onInput: (v) => (B.Ilim = v) });
   const onT = toggle("napajalnik vklopljen", false, (v) => ((B.vklop = v), log.push(v ? "Napajalnik je vklopljen." : "Napajalnik je izklopljen.", "info")));
@@ -371,7 +372,8 @@ export function labElektroliza(el) {
   function readouts() {
     const sp = B.readSupply();
     supL.set(B.vklop ? num(sp.U, 1) : "", "V", B.vklop ? `${num(sp.I, 2)}${nb}A · ${sp.cc ? "CC" : "CV"}` : "izklopljen");
-    const a = B.readA(), r = AM_RANGES[B.amRange];
+    if (!odcitekA || nTick % 2) odcitekA = B.readA(); // osvežen tik pred risanjem: ampermeter na sliki in prikazovalnik pod njo kažeta isto
+    const a = odcitekA, r = AM_RANGES[B.amRange];
     amL.set(a.over ? "OL" : a.text, r.unit, B.fuseOf().blown ? "varovalka pregorela" : `območje ${r.unit === "A" ? `10${nb}A` : `${r.max * 1000}${nb}mA`}`);
     swL.set(ura(st.t), "", st.ura ? "teče" : "ustavljena");
     const T = B.readT();
@@ -411,12 +413,30 @@ export function labElektroliza(el) {
     s("path", { d: `M${150},${H - 5} v-4 h${5 * S} v4`, class: "lab-scale lab-ek-mizacrta" }, gGlass);
     label(gGlass, 150 + 5 * S + 4, H - 8, "5 cm", "lab-ek-miza", "start");
   }
+  const foto = fotoPoskus("elektroliza", svg, el, () => draw(true), OKNA_ELEKTROLIZA);
+  // Gostota toka, preračunana na delež plina: iz nje je število mehurčkov (katoda: ves tok je vodik).
+  const gostota = (i) => (B.vklop && B.tek && B.last.If > 2e-4 ? (B.last.If / ELEKTRODE[B.elektrode].A) * (i === B.katoda ? 1 : B.last.fO2 * 0.5 + B.last.fCl2 * 0.6 + B.last.fCO2 * 0.5) : 0);
+  const stanjeFoto = (Vs, sp, a) => ({
+    poln: !!B.tek, elektrode: B.elektrode, katoda: B.katoda, pipa: [...B.pipa], V: Vs, skala: [B.naSkali(0), B.naSkali(1)], barva: [B.barva(0), B.barva(1)], barvaS: B.barvaZacetna(),
+    cl: [0, 1].map((i) => (B.tek ? B.sestava(i).Cl2 : 0)), i: [gostota(0), gostota(1)], polna: B.arms.map((x) => x.polna), vklop: B.vklop, cc: sp.cc, U0: B.U, Ilim: B.Ilim, Utxt: sp.U.toFixed(1), Itxt: sp.I.toFixed(2),
+    am: { text: a.over ? "OL" : a.text, enota: AM_RANGES[B.amRange].unit, obmocje: B.amRange, varovalka: B.fuseOf().blown }, efekt: efekt && { ...efekt, t: 2.6 - (efekt.until - performance.now()) / 1000 }, hitrost: speed, aparat: HOFMANN,
+  });
   function draw(force) {
+    const tek = B.tek, Vs = B.volumni(), sp = B.readSupply(), s0 = B.last;
+    if (efekt && performance.now() >= efekt.until) efekt = null;
+    svg.setAttribute("aria-label", `Hofmannov aparat${tek ? `, tekočina: ${TEKOCINE_EL[tek.id].name}` : ", prazen"}. Levo ${B.katoda === 0 ? "katoda" : "anoda"}, desno ${B.katoda === 1 ? "katoda" : "anoda"}. Plin levo ${num(Vs[0], 1)} mL, desno ${num(Vs[1], 1)} mL. Pipi: ${B.pipa.map((p) => (p ? "odprta" : "zaprta")).join(", ")}. Napajalnik ${B.vklop ? "vklopljen" : "izklopljen"}.`);
+    // Fotografski prikaz (foto-elektroliza.js, privzeto vklopljen).
+    const st = foto.pripravljen && stanjeFoto(Vs, sp, (odcitekA ??= B.readA()));
+    if (st && posodobiElektrolizo(svg, st)) return;
+    P.begin();
+    if (st && foto.risi((o, meta) => risiElektrolizo(o, meta, st, P, mehurcki))) {
+      for (const g of [gBack, gLiq, gGlass, gTop]) g.replaceChildren();
+      return P.commit();
+    }
+    if (!st) foto.risi(() => {}); // odstrani fotografijo, ko je prikaz izklopljen
     if (force === true || !gBack.firstChild) drawStatic();
     gLiq.replaceChildren();
-    P.begin();
     gTop.replaceChildren();
-    const tek = B.tek, Vs = B.volumni(), sp = B.readSupply(), s0 = B.last;
     const base = tek ? VODA_BARVA : null;
     const col = (i) => rgb(B.barva(i) ?? base, B.indikator ? 0.88 : 0.75);
     const yr = y0 - (tek ? (HOFMANN.h0 + ((Vs[0] + Vs[1]) * 1e-6) / HOFMANN.Arez) * 100 * S : 0);
@@ -502,7 +522,7 @@ export function labElektroliza(el) {
     label(gTop, tPlus[0], py + 72, "+", "lab-ek-panel");
     label(gTop, tMin[0], py + 72, "−", "lab-ek-panel");
     label(gTop, px + pw / 2, py - 6, "napajalnik 0–12 V", "tick small");
-    const a = B.readA(), Ir = AM_RANGES[B.amRange];
+    const a = (odcitekA ??= B.readA()), Ir = AM_RANGES[B.amRange];
     const dm = multimeter(gTop, svg, 176, 300, 58, 116, { text: a.over ? "OL" : a.text, unit: Ir.unit, kot: { "20m": 20, "200m": 45, "10": 80 }[B.amRange], ime: "ampermeter" });
     const jIn = dm.jack(B.amRange === "10" ? "10A" : "mA"), jCom = dm.jack("COM");
     // vodniki: + → ampermeter → anoda, katoda → −
@@ -515,7 +535,6 @@ export function labElektroliza(el) {
     lupaElektrod(gTop, svg, 322, 262, 50);
     P.commit();
     if (speed > 1) label(gTop, 320, H - 9, `čas teče ×${speed}`, "lab-warn small");
-    svg.setAttribute("aria-label", `Hofmannov aparat${tek ? `, tekočina: ${TEKOCINE_EL[tek.id].name}` : ", prazen"}. Levo ${B.katoda === 0 ? "katoda" : "anoda"}, desno ${B.katoda === 1 ? "katoda" : "anoda"}. Plin levo ${num(Vs[0], 1)} mL, desno ${num(Vs[1], 1)} mL. Pipi: ${B.pipa.map((p) => (p ? "odprta" : "zaprta")).join(", ")}. Napajalnik ${B.vklop ? "vklopljen" : "izklopljen"}.`);
   }
   // Povečava elektrod (~4×): mehurčki vodika so drobnejši in jih je več, kisikovi večji (mehurčki 0,1–0,5 mm, ocena po fotografijah).
   function lupaElektrod(g, svg, cx, cy, r) {

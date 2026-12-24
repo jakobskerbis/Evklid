@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Twelve experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`, `lab-hitrost`), **on by default for everyone** (j, 2026-11-24:
+Thirteen experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`, `lab-hitrost`, `lab-elektroliza`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -98,6 +98,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
 | `scripts/lab-foto/prizor_energija.py` | scene of `lab-energija` (bench view and a vertical view into the calorimeter with one id value per grain) |
 | `scripts/lab-foto/prizor_hitrost.py` | scene of `lab-hitrost` (marble on the balance, »disappearing cross«, peroxide flask in the view of `prizor_kovine.py`; marble chips with one id value each) |
+| `scripts/lab-foto/prizor_elektroliza.py` | scene of `lab-elektroliza` (Hofmann apparatus as one glass body by boolean operations, supply 0–12 V, ammeter, leads for both polarities) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
 | `scripts/lab-foto/optimiziraj.py` | PNG → `public/sim/foto/<poskus>/<layer>@{1,2,3}x.{webp,avif}` + trimmed `meta.json` (Pillow ≥ 11.3). Source PNGs never go into the repo |
@@ -112,6 +113,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
 | `public/sim/foto-energija.js` | `risiEnergijo`, `posodobiEnergijo` (reading and thermometer column only), `OKNA_ENERGIJA`, `najblizjaGladina`, `delezZrnc`, `srednjiSloj`, `kupcekSloj` for `lab-energija` |
 | `public/sim/foto-hitrost.js` | `risiMarmor`, `risiTiosulfat`, `risiPeroksid`, `posodobiHitrost` (display readings only), `prikazMarmorja`, `OKNA_HITROST` for `lab-hitrost` (Mg + HCl uses `risiKovine`) |
+| `public/sim/foto-elektroliza.js` | `risiElektrolizo`, `posodobiElektrolizo` (display readings only), `gladinaCevi`, `gladinaRezervoarja`, `vodnikiElektrolize`, `OKNA_ELEKTROLIZA` for `lab-elektroliza` |
 | `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
@@ -343,6 +345,16 @@ shows fewer chips, and during the reaction all chips shrink by (m/m₀)^(1/3), a
 disappears exactly when the model says so and the view from the side is turbid a little earlier. Estimates: catalyst grain sizes, liver pieces, colour with KI (pale yellow), KI crystals gone after ~15 s.
 Simplifications: the water bath is not in the picture (a caption says so); chips shrink towards the middle of the pile; chips lie in one layer; powder and MnO₂ stay on the bottom instead of being stirred up;
 no swirl; bubbles and foam above the peroxide are drawn. Samples: 96, denoised, 3×.
+
+`lab-elektroliza`: window 400 × 458 (as the drawing) at 0,64 units/mm, camera 6°; windows »lupa0/1« 104 × 150 (meniscus of each tube at 34 units/mL, camera
+at the level) and »el0/1« 104 × 92 (electrode, 2,56 units/mm; the left one is the mirrored right one). Dimensions from `HOFMANN`: tube bore Ø 14,1 mm (1 mL = 6,41 mm),
+reservoir 12 cm², level 4 cm above mark 0 after filling; the model counts gas from the closed tap, so mark 0 is right under the shoulder and only a capillary is above it.
+From the model only: levels in both tubes and in the reservoir, liquid colour per arm (universal indicator, Beer–Lambert, Lref = tube bore), chlorine tint, bubbles (number from
+the current density), taps, electrodes, polarity and leads, dial, all readings, CV/CC lamp, result of the gas test. The level is the full picture cut at the height from the
+model plus the strip with the meniscus rendered at 25 mL and moved there; the scale is a separate layer, so it does not move. The student reads the lower edge of the dark band,
+which on the render is 0,95 mm above the lowest point of the meniscus (`VIDNI_ROB`), so the scale is aligned with that edge. The ammeter in the picture and the display below it
+show the same reading. Estimates: glass thickness, length of the reservoir, stoppers, stand, wire. Simplifications: gas up to 0,15 mL is not shown; the colour changes in the whole arm at
+once and has a sharp border in the cross tube; the electrode is seen through the colour of the full tube; bubbles, splint, flame and litmus paper are drawn, bubbles in the tubes enlarged. Samples: 96, denoised, 3×.
 
 ## Experiments
 

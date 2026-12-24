@@ -493,6 +493,7 @@ def energija():
     for k in [f"{v}-{g}" for v in ("NaOH", "NH4NO3", "CaCl2") for g in MASE] + ["mg-2", "mg-3", "mgtrak"]:
         for t in "ds":                                                   # okolica kot pri prazni ladjici (sence enote, kabla in lončka)
             sloji.append(dict(ime=f"en-kup-{k}-{t}", pogled=P, vidno=osn + ndig[t]("stiropor") + posode["stiropor"] + ["ladjica", f"kup-{k}"], izrez=lz))
+            sloji.append(dict(ime=f"en-kup-{k}-pult-{t}", pogled=P, vidno=osn + ndig[t]("casa") + posode["casa"] + ["casa-pokrov", "ladjica", f"kup-{k}"], izrez=lz))
     # pogled od zgoraj: steklena čaša stoji na pultu, lonček v nizki posodi
     for p, zbk in (("stiropor", ["stiropor"]), ("casa", ["casa-0"])):
         zbk = zbk + ["luc-" + p]

@@ -21,6 +21,7 @@ NUJNI = {
     "slina": ["slina"],
     "energija": ["energija", "vrh-stiropor"],
     "hitrost": ["marmor"],
+    "elektroliza": ["hofmann", "lupa-prazna"],
 }
 
 

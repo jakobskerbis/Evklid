@@ -121,7 +121,7 @@ export function risiCo2(o, meta, st) {
 // Plamen trske v vratu bučke: svetel plamen saj (črno telo ~1900 K, CIE 1931 kot v foto-plamenska.js), ki v CO₂ v
 // pol sekunde ugasne; nato konica tli (~1000 K) in se ohlaja, dim se dviga. Plapolanje iz časa modela (risba se obnovi
 // 10-krat na sekundo).
-function plamenTrske(o, g, S, k, kx, T) {
+export function plamenTrske(o, g, S, k, kx, T) {
   const [tx, ty] = S.trska, f = T.faza ?? 0, t = T.t ?? 0;
   const ostane = T.out ? Math.max(0, 1 - f / 0.5) : 1;
   if (ostane > 0.02) {

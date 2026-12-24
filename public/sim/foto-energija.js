@@ -56,7 +56,7 @@ export function risiEnergijo(o, meta, st) {
   if (casa || !st.pokrov || !dig) zlij(`en-${st.posoda}-${st.pokrov ? "p" : "o"}-${t}`, 2, 5);
   if (casa && st.V > 0) sloj(`en-voda-${najblizjaGladina(st.V, meta.casa.gladine.slice(1))}-${t}`, 3);
   if (sr === "bireta") sloj("en-konica", 1);
-  if (sr === "ladjica" && !st.dodano) sloj(kupcekSloj(st.snov, t));
+  if (sr === "ladjica" && !st.dodano) sloj(kupcekSloj(st.snov, casa ? `pult-${t}` : t));
   if (!dig) zlij("en-brez-enote", 5, 0);
 
   // ---- pogled v kalorimeter od zgoraj: dno, gladina in še neraztopljena snov (toliko zrnc, kolikor je mase)
