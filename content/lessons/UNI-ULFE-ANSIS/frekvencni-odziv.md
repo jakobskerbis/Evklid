@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Na stolpu nad gozdom merilna postaja ugotavlja, koliko ogljikovega dioksida gozd vsrka. Zračni vrtinci nosijo mimo senzorjev zdaj malo bogatejši, zdaj malo revnejši zrak, nekateri le nekaj desetink sekunde. Senzor je v laboratoriju umerjen brezhibno. Pri stalni koncentraciji kaže točno, na stolpu pa izmeri premajhen pretok.
+V kanalu prezračevalne naprave senzor meri temperaturo zraka, po njej pa regulator krmili električni grelnik. Zrak se zdaj malo segreje, zdaj malo ohladi, včasih v nekaj sekundah. Senzor je v laboratoriju umerjen brezhibno. Pri stalni temperaturi kaže točno, v kanalu pa izmeri premajhno nihanje.
 
 Kriva ni umeritev, temveč hitrost. Počasnim spremembam senzor sledi, hitre pa zgladi in pokaže z zamudo. Kolikšen del signala izgubimo pri posamezni frekvenci, pove **frekvenčni odziv**. Z istim orodjem inženir določi, katere tone prepusti ojačevalnik in koliko smemo povečati ojačenje regulatorja, preden se zanka zaniha.
 
@@ -119,7 +119,7 @@ Osnovni členi so:
 
 ### Pasovna širina
 
-**Definicija.** Pri sistemu, ki prepušča nizke frekvence, je **pasovna širina** $\omega_B$ najmanjša frekvenca, pri kateri amplitudno razmerje pade na $\frac{|G(0)|}{\sqrt2}$, torej za $3\,\mathrm{dB}$. V hercih je $f_B = \frac{\omega_B}{2\pi}$. Če sistem prepušča pas med **spodnjo** in **zgornjo mejno frekvenco** $f_s$ in $f_z$ (pri obeh je amplituda $3\,\mathrm{dB}$ pod tisto v pasu), je $B = f_z - f_s$.
+**Definicija.** Pri sistemu, ki prepušča nizke frekvence, je **pasovna širina** $\omega_B$ najmanjša frekvenca, pri kateri amplitudno razmerje pade na $\frac{|G(0)|}{\sqrt2}$, torej za $3\,\mathrm{dB}$. V hercih je $f_B = \frac{\omega_B}{2\pi}$. Če sistem prepušča pas med **spodnjo** in **zgornjo mejno frekvenco** $f_1$ in $f_2$ (pri obeh je amplituda $3\,\mathrm{dB}$ pod tisto v pasu), je $B = f_2 - f_1$.
 
 Amplituda $\frac{1}{\sqrt2}$ pomeni polovično moč, saj je moč sorazmerna s kvadratom. Za člen prvega reda je $\omega_B = \frac1\tau$.
 
@@ -201,27 +201,38 @@ Merilnik v zanki pošilja podatke s stalno zakasnitvijo $T$: $y(t) = u(t - T)$. 
 Sinus se zakasni za kot $\omega T$, amplituda ostane enaka. Prenosna funkcija člena je $e^{-sT}$. Amplitudni diagram se ne spremeni, fazni se zniža za $\omega T$, vsaka točka Nyquistove krivulje pa se zavrti okoli izhodišča v smeri urnega kazalca. Presečna frekvenca $\omega_c$ je ista, zato je zanka na meji, ko je $\omega_cT = \varphi_r$ (v radianih).
 :::
 
+Spodnja zanka ima integrator in dva člena prvega reda, $P = 0$. Najprej povečuj $K$ in opazuj, kdaj krivulja objame točko $-1$. Nato vrni $K$ na $3$ in dodajaj zakasnitev.
+
+:::skica nyquistova-zanka/rezervi
+opis: Interaktivna skica. Levo je Nyquistov diagram odprte zanke K / (s (1 + 0,5s) (1 + 0,1s)), desno odziv zaprte zanke na enotsko stopnico; čas je v minutah. Na začetku je K = 3 brez zakasnitve: fazna rezerva je 32,7 stopinje, ojačevalna 4, odziv zaniha in se umiri. Učenec spreminja ojačenje od 1 do 16 in zakasnitev od 0 do 0,6 minute. Brez zakasnitve gre krivulja skozi točko −1 pri K = 12 in odziv niha brez zamiranja, pri večjem K nihanje raste. Pri K = 3 je zanka na meji pri zakasnitvi 0,28 minute.
+:::
+
 ## Rešeni primeri
 
-### Primer 1: termometer na stolpu
+### Primer 1: termometer v prezračevalnem kanalu
 
-Termometer s časovno konstanto $2{,}0\,\mathrm{s}$ in točno umeritvijo meri zrak, katerega temperatura niha okoli $15\,\mathrm{^\circ C}$ z amplitudo $1{,}5\,\mathrm{^\circ C}$ in frekvenco $0{,}10\,\mathrm{Hz}$. Kaj kaže v ustaljenem stanju, za koliko sekund zamuja in kolikšna je njegova pasovna širina?
+Termometer s časovno konstanto $2{,}0\,\mathrm{s}$ in točno umeritvijo meri dovodni zrak. Električni grelnik se izmenično vklaplja in izklaplja, zato temperatura zraka približno sinusno niha okoli $15\,\mathrm{^\circ C}$ z amplitudo $1{,}5\,\mathrm{^\circ C}$ in frekvenco $0{,}10\,\mathrm{Hz}$. Kaj kaže v ustaljenem stanju, za koliko sekund zamuja in kolikšna je njegova pasovna širina?
 
 **Podatki:** $\tau = 2{,}0\,\mathrm{s}$, $U = 1{,}5\,\mathrm{^\circ C}$, $f = 0{,}10\,\mathrm{Hz}$, srednja vrednost $15\,\mathrm{^\circ C}$
 **Iščemo:** amplitudo $Y$, zamudo $t_z$, pasovno širino $f_B$
 
 :::formula
-$Y = \dfrac{U}{\sqrt{1 + \omega^2\tau^2}}$
+$$Y = \frac{U}{\sqrt{1 + \omega^2\tau^2}}$$
 
-$t_z = \dfrac{\arctan\omega\tau}{\omega}$
+$$t_z = \frac{\arctan\omega\tau}{\omega}$$
 
-$f_B = \dfrac{1}{2\pi\tau}$
+$$f_B = \frac{1}{2\pi\tau}$$
 :::
 
 **Rešitev:**
 
 1. $\omega = 2\pi f = 0{,}628\,\mathrm{rad/s}$, zato je $\omega\tau = 1{,}257$.
-2. Amplitudno razmerje je $\frac{1}{\sqrt{1 + 1{,}257^2}} = 0{,}623$ in $Y = 0{,}623 \cdot 1{,}5\,\mathrm{^\circ C} = 0{,}93\,\mathrm{^\circ C}$.
+2. Amplitudno razmerje in amplituda prikaza:
+
+   $$\frac{1}{\sqrt{1 + 1{,}257^2}} = 0{,}623$$
+
+   $$Y = 0{,}623 \cdot 1{,}5\,\mathrm{^\circ C} = 0{,}93\,\mathrm{^\circ C}$$
+
 3. Fazni kot je $51{,}5^\circ = 0{,}899\,\mathrm{rad}$. Zamuda: $t_z = \frac{0{,}899}{0{,}628}\,\mathrm{s} = 1{,}43\,\mathrm{s}$.
 4. Srednja vrednost ima frekvenco nič, zato ostane nespremenjena.
 5. Pasovna širina je $f_B = \frac{1}{2\pi \cdot 2{,}0\,\mathrm{s}} = 0{,}080\,\mathrm{Hz}$. Nihanje je zunaj nje, zato je izguba večja od $3\,\mathrm{dB}$.
@@ -233,27 +244,35 @@ Ojačevalnik ima spodnjo mejno frekvenco $20\,\mathrm{Hz}$ (vhodni kondenzator) 
 
 $$G(s) = \frac{K\frac{s}{\omega_1}}{\left(1 + \frac{s}{\omega_1}\right)\left(1 + \frac{s}{\omega_2}\right)}$$
 
-Opiši asimptotični amplitudni diagram. Kolikšna je izhodna amplituda pri vhodu $2{,}0\,\mathrm{mV}$ s frekvenco $2{,}0\,\mathrm{Hz}$ (sunki vetra)?
+Opiši asimptotični amplitudni diagram. Kolikšna je izhodna amplituda pri vhodu $2{,}0\,\mathrm{mV}$ s frekvenco $2{,}0\,\mathrm{Hz}$ (počasno nihanje tlaka zaradi vetra)?
 
 **Podatki:** $K = 100$, $f_1 = 20\,\mathrm{Hz}$, $f_2 = 20\,\mathrm{kHz}$, $U = 2{,}0\,\mathrm{mV}$, $f = 2{,}0\,\mathrm{Hz}$
 **Iščemo:** naklone in ravni, pasovno širino $B$, amplitudo $Y$
 
 :::formula
-Pod $f_1$ vpliva zgornja meja zanemarljivo: $|G| = K\dfrac{f/f_1}{\sqrt{1 + (f/f_1)^2}}$
+Pod $f_1$ vpliva zgornja meja zanemarljivo:
+
+$$|G| = K\frac{f/f_1}{\sqrt{1 + (f/f_1)^2}}$$
 :::
 
 **Rešitev:**
 
 1. V pasu med $f_1$ in $f_2$ je $|G| \approx K$, torej $20\log100 = 40\,\mathrm{dB}$.
 2. Pod $20\,\mathrm{Hz}$ ostane člen $\frac{s}{\omega_1}$, zato graf raste za $20\,\mathrm{dB}$ na dekado. Nad $20\,\mathrm{kHz}$ pada z istim naklonom.
-3. Mejni frekvenci sta tri dekade narazen in druga na drugo skoraj ne vplivata: $B = 20\,000\,\mathrm{Hz} - 20\,\mathrm{Hz} = 19\,980\,\mathrm{Hz}$.
+3. Mejni frekvenci sta tri dekade narazen in druga na drugo skoraj ne vplivata:
+
+   $$B = 20\,000\,\mathrm{Hz} - 20\,\mathrm{Hz} = 19\,980\,\mathrm{Hz}$$
+
 4. Frekvenca $2\,\mathrm{Hz}$ je dekado pod lomom, asimptota da $40 - 20 = 20\,\mathrm{dB}$, torej desetkratno ojačenje.
-5. Natančno: $|G| = \frac{100 \cdot 0{,}1}{\sqrt{1 + 0{,}1^2}} = 9{,}95$. Daleč od loma je asimptota dovolj dobra.
+5. Daleč od loma je asimptota dovolj dobra. Natančno:
+
+   $$|G| = \frac{100 \cdot 0{,}1}{\sqrt{1 + 0{,}1^2}} = 9{,}95$$
+
 6. Odgovor: $Y = 9{,}95 \cdot 2{,}0\,\mathrm{mV} = 19{,}9\,\mathrm{mV}$; zvok v pasu bi bil ojačen na $200\,\mathrm{mV}$.
 
 ### Primer 3: gladina v zadrževalniku (izpitna raven)
 
-Zapornica uravnava gladino zadrževalnika. Zadrževalnik je integrator, pogon zapornice in merilnik pa sta člena prvega reda. Čas merimo v minutah:
+Zapornica uravnava gladino zadrževalnika pred hidroelektrarno. Zadrževalnik je integrator, pogon zapornice in merilnik pa sta člena prvega reda. Čas merimo v minutah:
 
 $$L(s) = \frac{K}{s(1 + 0{,}5s)(1 + 0{,}1s)}$$
 
@@ -263,9 +282,13 @@ $$L(s) = \frac{K}{s(1 + 0{,}5s)(1 + 0{,}1s)}$$
 **Iščemo:** mejo za $K$, $K_r$, $\varphi_r$, največjo zakasnitev $T_m$
 
 :::formula
-$\varphi(\omega) = -90^\circ - \arctan0{,}5\omega - \arctan0{,}1\omega$
+$$\varphi(\omega) = -90^\circ - \arctan0{,}5\omega - \arctan0{,}1\omega$$
 
-$K_r = \dfrac{1}{|L(j\omega_\pi)|}$, $\varphi_r = 180^\circ + \varphi(\omega_c)$, $T_m = \dfrac{\varphi_r}{\omega_c}$
+$$K_r = \frac{1}{|L(j\omega_\pi)|}$$
+
+$$\varphi_r = 180^\circ + \varphi(\omega_c)$$
+
+$$T_m = \frac{\varphi_r}{\omega_c}$$
 :::
 
 **Rešitev:**
@@ -279,7 +302,10 @@ $K_r = \dfrac{1}{|L(j\omega_\pi)|}$, $\varphi_r = 180^\circ + \varphi(\omega_c)$
    $$\omega\sqrt{1 + 0{,}25\omega^2}\sqrt{1 + 0{,}01\omega^2} = 3$$
 
    Leva stran narašča. S poskušanjem pri $\omega = 2{,}05$ dobimo $2{,}997$, zato je $\omega_c \approx 2{,}05\,\mathrm{rad/min}$.
-6. Kota sta $45{,}7^\circ$ in $11{,}6^\circ$, zato je $\varphi_r = 180^\circ - 90^\circ - 45{,}7^\circ - 11{,}6^\circ = 32{,}7^\circ$.
+6. Kota sta $45{,}7^\circ$ in $11{,}6^\circ$, zato je
+
+   $$\varphi_r = 90^\circ - 45{,}7^\circ - 11{,}6^\circ = 32{,}7^\circ$$
+
 7. (c) $32{,}7^\circ = 0{,}571\,\mathrm{rad}$ in $T_m = \frac{0{,}571}{2{,}05}\,\mathrm{min} = 0{,}28\,\mathrm{min}$.
 8. Odgovor: zanka je stabilna za $0 < K < 12\,\mathrm{min^{-1}}$. Pri $K = 3\,\mathrm{min^{-1}}$ sta rezervi $4$ in $32{,}7^\circ$, prenese pa manj kot $17\,\mathrm{s}$ zakasnitve.
 
@@ -296,27 +322,36 @@ točka: -0,25; 0 | ω_π | nad
 podnapis: Krivulja gre desno mimo točke −1
 :::
 
-### Primer 4: drog z vetromerom, zdaj ti
+### Primer 4: vitka robotska roka, zdaj ti
 
-Tanek drog z vetromerom se odziva kot člen drugega reda s statičnim ojačenjem $1$, lastno frekvenco $2{,}0\,\mathrm{Hz}$ in dušenjem $0{,}10$. Sunki vetra ga vzbujajo s $1{,}0\,\mathrm{Hz}$. Kolikokrat se odmik poveča glede na počasno obremenitev? Pri kateri frekvenci je najhuje in kolikšen je takrat faktor?
+Vitka robotska roka drži orodje, njeni sklepi so zavrti. Konica se na silo orodja odziva kot člen drugega reda z lastno frekvenco $2{,}0\,\mathrm{Hz}$ in dušenjem $0{,}10$. Odmik merimo relativno na odmik pri enaki stalni sili, zato je statično ojačenje $1$. Sila orodja niha s frekvenco $1{,}0\,\mathrm{Hz}$. Kolikokrat se odmik poveča glede na počasno obremenitev? Pri kateri frekvenci je najhuje in kolikšen je takrat faktor?
 
 **Podatki:** $f_n = 2{,}0\,\mathrm{Hz}$, $\zeta = 0{,}10$, $f = 1{,}0\,\mathrm{Hz}$
 **Iščemo:** $|G|$ pri $1{,}0\,\mathrm{Hz}$, $f_r$, $M_r$
 
 :::formula
-$|G| = \dfrac{1}{\sqrt{(1 - x)^2 + 4\zeta^2x}}$, $x = \dfrac{f^2}{f_n^2}$
+$$|G| = \frac{1}{\sqrt{(1 - x)^2 + 4\zeta^2x}}$$
+
+$$x = \frac{f^2}{f_n^2}$$
 :::
 
 **Rešitev:**
 
 1. $x = \frac{1^2}{2^2} = 0{,}25$, ker je razmerje krožnih frekvenc enako razmerju navadnih.
-2. $|G| = \frac{1}{\sqrt{0{,}75^2 + 4 \cdot 0{,}01 \cdot 0{,}25}} = 1{,}32$.
+2. Vstavimo $x$ in $\zeta$:
+
+   $$|G| = \frac{1}{\sqrt{0{,}75^2 + 4 \cdot 0{,}01 \cdot 0{,}25}} = 1{,}32$$
+
 3. Resonančno frekvenco in vrh izračunaj z obrazcema iz razlage.
 
 :::premisli
 Kolikšna sta $f_r$ in $M_r$?
 ---
-$f_r = 2{,}0\,\mathrm{Hz}\cdot\sqrt{1 - 2 \cdot 0{,}01} = 1{,}98\,\mathrm{Hz}$ in $M_r = \frac{1}{2 \cdot 0{,}1 \cdot \sqrt{0{,}99}} = 5{,}03$. Pri $1\,\mathrm{Hz}$ je odmik večji za tretjino, blizu lastne frekvence pa petkrat večji.
+$$f_r = 2{,}0\,\mathrm{Hz}\cdot\sqrt{1 - 2 \cdot 0{,}01} = 1{,}98\,\mathrm{Hz}$$
+
+$$M_r = \frac{1}{2 \cdot 0{,}1 \cdot \sqrt{0{,}99}} = 5{,}03$$
+
+Pri $1\,\mathrm{Hz}$ je odmik večji za tretjino, blizu lastne frekvence pa petkrat večji.
 :::
 
 ## Pogoste napake
@@ -357,7 +392,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Merilno verigo za vrtinčne tokove ogljikovega dioksida sestavljata dva zaporedna enaka člena $\frac{1}{1 + s\tau}$ (dovodna cev in analizator). (a) Izrazi pasovno širino verige s $\tau$. (b) Pri $2{,}0\,\mathrm{Hz}$ sme biti amplituda premajhna za največ $5\,\%$. Kolikšna sme biti $\tau$? (c) Za $\tau = 18\,\mathrm{ms}$ izračunaj $f_B$ in fazni zamik pri $2{,}0\,\mathrm{Hz}$.
+Merilno verigo za nihanje tlaka v hidravličnem vodu sestavljata dva zaporedna enaka člena $\frac{1}{1 + s\tau}$ (dušilna cevka in filter ojačevalnika). (a) Izrazi pasovno širino verige s $\tau$. (b) Pri $2{,}0\,\mathrm{Hz}$ sme biti amplituda premajhna za največ $5\,\%$. Kolikšna sme biti $\tau$? (c) Za $\tau = 18\,\mathrm{ms}$ izračunaj $f_B$ in fazni zamik pri $2{,}0\,\mathrm{Hz}$.
 
 **Rešitev:**
 
@@ -366,15 +401,18 @@ Merilno verigo za vrtinčne tokove ogljikovega dioksida sestavljata dva zaporedn
 
    $$\omega_B = \frac{\sqrt{\sqrt2 - 1}}{\tau} \approx \frac{0{,}644}{\tau}$$
 
-3. (b) Iz $\frac{1}{1 + \omega^2\tau^2} \geq 0{,}95$ sledi $\omega\tau \leq \sqrt{\frac{1}{0{,}95} - 1} = 0{,}2294$.
+3. (b) Iz $\frac{1}{1 + \omega^2\tau^2} \geq 0{,}95$ sledi
+
+   $$\omega\tau \leq \sqrt{\frac{1}{0{,}95} - 1} = 0{,}2294$$
+
 4. $\omega = 2\pi \cdot 2{,}0\,\mathrm{Hz} = 12{,}57\,\mathrm{rad/s}$, zato $\tau \leq \frac{0{,}2294}{12{,}57}\,\mathrm{s} = 0{,}0183\,\mathrm{s}$.
 5. (c) $f_B = \frac{0{,}6436}{2\pi \cdot 0{,}018\,\mathrm{s}} = 5{,}69\,\mathrm{Hz}$.
 6. $\omega\tau = 12{,}57 \cdot 0{,}018 = 0{,}226$, zato je $\varphi = -2\arctan0{,}226 = -25{,}5^\circ$.
-7. Odgovor: $\tau$ sme biti največ $18{,}3\,\mathrm{ms}$. Za $5$-odstotno točnost pri $2\,\mathrm{Hz}$ potrebujemo skoraj trikrat širši pas ($5{,}69\,\mathrm{Hz}$).
+7. Odgovor: $\tau$ sme biti največ približno $18{,}3\,\mathrm{ms}$. Za $5$-odstotno točnost pri $2\,\mathrm{Hz}$ potrebujemo skoraj trikrat širši pas ($5{,}69\,\mathrm{Hz}$).
 
 ### Naloga 2
 
-Reaktor, v katerem se pri razgradnji odpadkov sprošča toplota, se brez hlajenja pregreva: ima pol v desni polravnini. Odprta zanka temperaturne regulacije (čas v minutah) je
+Kemijski reaktor, v katerem reakcija sprošča toploto, se brez regulacije hlajenja pregreva: ima pol v desni polravnini. Odprta zanka temperaturne regulacije (čas v minutah) je
 
 $$L(s) = \frac{K}{(s - 1)(1 + 0{,}2s)}$$
 
@@ -382,10 +420,17 @@ $$L(s) = \frac{K}{(s - 1)(1 + 0{,}2s)}$$
 
 **Rešitev:**
 
-1. (a) Imenovalec je $(j\omega - 1)(1 + 0{,}2j\omega) = -(1 + 0{,}2\omega^2) + 0{,}8j\omega$. Odprta zanka ima en nestabilen pol, $P = 1$.
+1. (a) Odprta zanka ima en nestabilen pol, $P = 1$. Imenovalec $(j\omega - 1)(1 + 0{,}2j\omega)$ je enak
+
+   $$-(1 + 0{,}2\omega^2) + 0{,}8j\omega$$
+
 2. Pri $\omega = 0$ je $L = -K$. Za $\omega > 0$ sta realni in imaginarni del negativna, za $\omega \to \infty$ gre $L \to 0$. Krivulja gre od $-K$ pod realno osjo v izhodišče, njena zrcalna polovica pa nad osjo.
 3. Celotna krivulja gre pri naraščajočem $\omega$ zgoraj od $0$ do $-K$ in spodaj nazaj, torej v **nasprotni** smeri urnega kazalca. Za $K > 1$ obkroži $-1$: $N = -1$ in $Z = -1 + 1 = 0$. Za $K < 1$ je ne obkroži in $Z = 1$. Stabilna je natanko za $K > 1$.
-4. (b) $(s - 1)(1 + 0{,}2s) + K = 0{,}2s^2 + 0{,}8s + (K - 1)$. Polinom druge stopnje ima obe ničli v levi polravnini natanko tedaj, ko so vsi koeficienti istega predznaka, torej $K > 1$.
+4. (b) Polinom zaprte zanke $(s - 1)(1 + 0{,}2s) + K$ je enak
+
+   $$0{,}2s^2 + 0{,}8s + (K - 1)$$
+
+   Polinom druge stopnje ima obe ničli v levi polravnini natanko tedaj, ko so vsi koeficienti istega predznaka, torej $K > 1$.
 5. (c) Pogoj $|L| = 1$ se z $z = \omega^2$ glasi $(1 + 0{,}2z)^2 + 0{,}64z = 25$. Dobimo $0{,}04z^2 + 1{,}04z - 24 = 0$ in pozitivno rešitev $z = 14{,}73$, zato $\omega_c = 3{,}84\,\mathrm{rad/min}$.
 6. Faza $L$ je $-180^\circ + \arctan\frac{0{,}8\omega}{1 + 0{,}2\omega^2}$, zato je
 
@@ -400,18 +445,22 @@ $$L(s) = \frac{K}{(s - 1)(1 + 0{,}2s)}$$
 
 **Rešitev:**
 
-1. (a) Pogoji: $G$ racionalna z realnimi koeficienti, stopnja števca ne presega stopnje imenovalca, vsi poli z negativnim realnim delom. Sklep: odziv na $U\sin\omega t$ se približuje $|G(j\omega)|U\sin(\omega t + \arg G(j\omega))$. Stabilnost zagotovi, da členi $t^ke^{pt}$ in vpliv začetnih pogojev zamrejo.
+1. (a) Pogoji: $G$ racionalna z realnimi koeficienti, stopnja števca ne presega stopnje imenovalca, vsi poli z negativnim realnim delom. Sklep: odziv na $U\sin\omega t$ se približuje funkciji
+
+   $$|G(j\omega)|\,U\sin(\omega t + \varphi(\omega))$$
+
+   Stabilnost zagotovi, da členi $t^ke^{pt}$ in vpliv začetnih pogojev zamrejo.
 2. (b) Velja $\frac{j\omega\tau}{1 + j\omega\tau} = 1 - \frac{1}{1 + j\omega\tau}$. Naj bo $w = \frac{1}{1 + j\omega\tau}$; vemo, da je $|w - \frac12| = \frac12$.
 3. Zato je $|(1 - w) - \frac12| = |\frac12 - w| = \frac12$: ista krožnica. Imaginarni del $w$ je za $\omega > 0$ negativen, imaginarni del $1 - w$ pa pozitiven.
 4. Diagram je **zgornja** polkrožnica s središčem $\frac12$ in polmerom $\frac12$, od $0$ (pri $\omega = 0$) do $1$ (pri $\omega \to \infty$). $\blacksquare$
-5. (c) Drži. Krivulja leži v notranjosti enotskega kroga, točka $-1$ pa na njegovem robu, zato je krivulja ne more obkrožiti in $N = 0$. Ker je $P = 0$, je $Z = 0$. Pogoj je zadosten, ne pa potreben: zanka iz primera 3 je pri $K = 3$ stabilna, čeprav je pri nizkih frekvencah $|L| > 1$.
+5. (c) Drži. Krivulja leži v notranjosti enotskega kroga, točka $-1$ pa na njegovem robu, zato je krivulja ne more obkrožiti in $N = 0$. Ker je $P = 0$, je $Z = 0$. Pogoj je zadosten, ne pa potreben. Protiprimer je $L = \frac{2}{1 + s}$: ker je $|L(0)| = 2$, pogoj ni izpolnjen. Pol zaprte zanke reši $1 + s + 2 = 0$, torej $s = -3$, in zanka je vseeno stabilna.
 
 ## Drugače: Uporaba v stroki
 
 - **Elektronika.** Osciloskop ima navedeno pasovno širino pri $-3\,\mathrm{dB}$. Iz $t_r \approx \frac{0{,}35}{f_B}$ oceniš najhitrejši rob, ki ga še pokaže: pri $100\,\mathrm{MHz}$ je to okoli $3{,}5\,\mathrm{ns}$.
 - **Regulacije.** Pri načrtovanju regulatorja pogosto zahtevajo fazno rezervo med $30^\circ$ in $60^\circ$. Tako zanka ostane stabilna, tudi če se proces nekoliko spremeni.
 - **Strojništvo in mehatronika.** Stroj vzbujajo s kladivom ali stresalnikom in izmerijo frekvenčni odziv. Vrhovi pokažejo resonance, ki se jim morajo izogniti vrtljaji pogona.
-- **Okoljske meritve.** Pri merjenju pretokov plinov z vrtinčno kovarianco izgubo hitrih vrtincev ocenijo iz frekvenčnega odziva senzorjev in rezultat popravijo navzgor.
+- **Merjenje tresljajev.** Pospeškomer ima sam resonančni vrh. Zato ga običajno uporabljamo le do približno tretjine njegove resonančne frekvence, kjer je amplitudno razmerje pri majhnem dušenju največ okoli $1{,}12$.
 
 ## Drugače: Korak za korakom s številkami
 
@@ -427,7 +476,7 @@ Asimptotični diagram za $G(s) = \frac{50}{s + 5}$, brez računala:
 
 ## Preveri se
 
-? Člen prvega reda $\frac{1}{1 + s\tau}$ opazujemo pri $\omega = \frac1\tau$. Katera trditev **ne** sodi med druge, ker je napačna?
+? Člen prvega reda $\frac{1}{1 + s\tau}$ opazujemo pri $\omega = \frac1\tau$. Katera trditev je napačna?
 - Faza je $-45^\circ$.
 ~ To drži: $-\arctan1 = -45^\circ$.
 + Amplituda izhoda je polovica amplitude vhoda.
@@ -533,6 +582,8 @@ R | ostanek pri razcepu na delne ulomke | |
 L_{dB} | amplituda v decibelih | L_{dB} = 20\log\lvert G(j\omega)\rvert | dB
 t_r | čas vzpona od 10 % do 90 % | t_r = \tau\ln9 | s | zveza za prvi red
 f_B | pasovna širina v hercih | f_B = \frac{\omega_B}{2\pi} | Hz
+f_s, f_z | spodnja in zgornja mejna frekvenca | | Hz
+B | pasovna širina $f_z - f_s$; v izrekih števec prenosne funkcije | | 
 \omega_B | pasovna širina | | rad/s | meja pri $-3$ dB
 \omega_n | lastna frekvenca | | rad/s
 f_n | lastna frekvenca v hercih | f_n = \frac{\omega_n}{2\pi} | Hz

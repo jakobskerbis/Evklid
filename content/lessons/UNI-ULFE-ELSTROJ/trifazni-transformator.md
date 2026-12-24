@@ -1,17 +1,17 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Leta 1891 so na elektrotehniški razstavi v Frankfurtu svetile žarnice, ki jih je napajala hidroelektrarna v Lauffnu, oddaljena približno $175\,\mathrm{km}$. Prenos je bil trifazen, zato so na obeh koncih potrebovali napravo, ki tri napetosti hkrati zviša in nato spet zniža. Mihail Dolivo-Dobrovolski je ni sestavil iz treh ločenih transformatorjev, temveč je navitja vseh faz postavil na skupno jedro.
+Leta 1891 so na elektrotehniški razstavi v Frankfurtu svetile žarnice, ki jih je napajala hidroelektrarna v Lauffnu, oddaljena približno $175\,\mathrm{km}$. Prenos je bil trifazen, zato je bilo treba na začetku tri napetosti zvišati, na koncu pa spet znižati. To zmorejo trije ločeni transformatorji, Mihail Dolivo-Dobrovolski pa je že leta 1889 patentiral boljšo rešitev: navitja vseh treh faz na skupnem jedru.
 
-Danes tak transformator stoji v skoraj vsaki stavbi z večjo porabo, tudi za kemijskim laboratorijem s pečmi, digestoriji in napajalniki za elektrolizo. Ko laboratorij dobi nove peči, enega transformatorja zmanjka in zraven postavijo drugega. Ali ju smemo kar povezati? Odgovor je na napisnih ploščicah, v oznakah, kot je $\mathrm{Dyn5}$, in v številki z odstotki. Kdor ju spregleda, lahko ob vklopu povzroči tok, enakovreden kratkemu stiku.
+Danes tak transformator napaja tudi večje porabnike, na primer proizvodno halo z motorji, robotskimi celicami in električnimi pečmi. Ko hala dobi nove stroje, enega transformatorja zmanjka in zraven postavijo drugega. Ali ju smemo kar povezati? Odgovor je na napisnih ploščicah, v oznakah, kot je $\mathrm{Dyn5}$, in v številki z odstotki. Kdor ju spregleda, lahko ob vklopu povzroči tok, enakovreden kratkemu stiku.
 
 ## Razlaga
 
-### Mikavna napaka: »prestava je razmerje ovojev«
+### Zakaj prestava ni kar razmerje ovojev
 
 Pri enofaznem transformatorju je v prostem teku razmerje napetosti enako razmerju ovojev, $\frac{U_1}{U_2} = \frac{N_1}{N_2}$. Pri trifaznem to velja za **navitji na istem stebru jedra**. Podatek na ploščici pa je napetost med priključki, medfazna napetost, in ta je odvisna od vezave.
 
@@ -27,7 +27,7 @@ Pri simetričnih sinusnih napetostih so magnetni pretoki v stebrih enako veliki 
 
 $$\Phi_A + \Phi_B + \Phi_C = 0$$
 
-Trije enofazni transformatorji bi potrebovali tri povratne poti za pretok. Ker je vsota nič, povratnega stebra sploh ni treba: **tristebrno jedro** ima za vsako fazo en steber, ki ju na obeh koncih povezuje jarem. Prihranimo železo in izgube. Cena je občutljivost: če se pojavi pretok, ki je v vseh treh stebrih *enak* (ničelna komponenta), se mora zapreti skozi zrak in kotel.
+Trije enofazni transformatorji bi potrebovali tri povratne poti za pretok. Ker je vsota nič, povratnega stebra sploh ni treba: **tristebrno jedro** ima za vsako fazo en steber, vse tri pa na obeh koncih povezuje jarem. Prihranimo železo in izgube. Cena je občutljivost: če se pojavi pretok, ki je v vseh treh stebrih *enak* (ničelna komponenta), se mora zapreti skozi zrak in kotel.
 
 ### Vezave navitij
 
@@ -89,19 +89,19 @@ Kazalec NN faze je z njo v fazi in prehiteva $\underline U_A$ za $30^\circ$, tor
 
 ### Nesimetrična obremenitev in izbira vezave v omrežju
 
-V laboratoriju dela veliko enofaznih naprav, zato teče tok $I$ tudi po nevtralnem vodniku. Naj bo obremenjena samo ena NN faza.
+V omrežju je veliko enofaznih porabnikov, zato teče tok $I$ tudi po nevtralnem vodniku. Naj bo obremenjena samo ena NN faza.
 
 - **Yyn.** Na obremenjenem stebru je magnetna napetost $N_2I$. Na VN strani nevtralnega vodnika ni, vsota tokov je nič, zato je ne more izravnati po stebrih. Na vsakem ostane $\frac13N_2I$ v isti smeri. Nastane enak pretok v vseh stebrih, nevtralna točka se premakne in fazne napetosti postanejo neenake.
 - **Dyn.** VN navitje istega stebra dobi tok $\frac{N_2}{N_1}I$ neposredno iz dveh linijskih vodnikov. Ravnotežje je doseženo na vsakem stebru posebej.
 - **Yzn.** Tok nevtralnega vodnika teče skozi polovici na dveh stebrih v nasprotnih smereh. Vsota po stebrih je nič, zato jo zvezda na VN strani lahko izravna.
 
-Trikot ima še eno vlogo. Tretji harmoniki magnetilnega toka so v vseh fazah sočasni in v trikotu krožijo, namesto da bi popačili napetost. Zato v omrežju tipično srečamo:
+Trikot ima še eno vlogo. Tretji harmoniki magnetilnega toka so v vseh fazah sočasni in v trikotu krožijo, namesto da bi popačili napetost. Od tod izbira vezave:
 
-| Mesto | Pogosta vezava | Razlog |
+| Mesto | Primerna vezava | Razlog |
 |---|---|---|
-| generator – prenos | YNd5 | ozemljitev VN, trikot pri generatorju |
+| generator – prenos | YNd | ozemljitev VN, trikot pri generatorju |
 | $20/0{,}4$ kV | Dyn5 | nesimetrija, nevtralni vodnik |
-| $20/0{,}4$ kV, majhna moč | Yzn5 | nesimetrija, tanko VN navitje v zvezdi |
+| $20/0{,}4$ kV, druga možnost | Yzn5 | nesimetrija; v zvezdi ima VN navitje manj ovojev iz debelejše žice |
 
 ### Kratkostična napetost
 
@@ -120,11 +120,15 @@ $$I_k = \frac{I_n}{u_k}$$
 Transformatorja obratujeta **paralelno**, če sta na VN in na NN strani priključena na skupne zbiralke. Zahtevamo dvoje: v prostem teku med njima ne sme teči tok, obremenitev pa naj se razdeli sorazmerno z nazivnima močema. Od tod pogoji:
 
 1. **enak urni indeks** in isto zaporedje faz;
-2. **enaki nazivni napetosti** oziroma prestavi (razlika v območju $\pm0{,}5\,\%$);
-3. **približno enaki $u_k$** (razlika do okoli $10\,\%$ vrednosti);
-4. **razmerje nazivnih moči** največ okoli $3 : 1$, da sta tudi kota impedanc podobna.
+2. **enaki nazivni napetosti** oziroma prestavi, ker že majhna razlika požene izravnalni tok;
+3. **približno enaki $u_k$**, sicer je eden polno obremenjen prej kot drugi;
+4. **razmerje nazivnih moči** največ okoli $3 : 1$ (strožja priporočila: $2 : 1$), da sta tudi kota impedanc podobna.
 
-**Izravnalni tok.** Naj se NN napetosti v prostem teku razlikujeta za $\delta U_n$. V zanki, ki jo sestavljata transformatorja, omejujeta tok samo $Z_{k1}$ in $Z_{k2}$. Fazno napetost $\delta\frac{U_n}{\sqrt3}$ delimo z vsoto impedanc $\frac{U_n}{\sqrt3}\left(\frac{u_{k1}}{I_{n1}} + \frac{u_{k2}}{I_{n2}}\right)$ in dobimo
+**Izravnalni tok.** Naj se NN napetosti v prostem teku razlikujeta za $\delta U_n$. V zanki, ki jo sestavljata transformatorja, omejujeta tok samo $Z_{k1}$ in $Z_{k2}$. Vsota impedanc je
+
+$$Z_{k1} + Z_{k2} = \frac{U_n}{\sqrt3}\left(\frac{u_{k1}}{I_{n1}} + \frac{u_{k2}}{I_{n2}}\right)$$
+
+Z njo delimo fazno napetost $\delta\frac{U_n}{\sqrt3}$ in dobimo
 
 $$I_{iz} = \frac{\delta}{\frac{u_{k1}}{I_{n1}} + \frac{u_{k2}}{I_{n2}}}$$
 
@@ -134,6 +138,12 @@ Enačba velja pri enakih kotih impedanc. Ker je $u_k$ le nekaj odstotkov, že ma
 Enaka transformatorja z $u_k = 4\,\%$ imata isto prestavo, a eden indeks $5$ in drugi $11$. Kolikokratnik nazivnega toka bi stekel ob povezavi NN strani?
 ---
 Kazalca sta v protifazi, zato je razlika napetosti enaka dvakratni fazni: $\delta = 2$. Dobimo $\frac{2}{0{,}04 + 0{,}04} = 25$ nazivnih tokov, enako kot pri kratkem stiku na sponkah vsakega od njiju. Enaka prestava torej ne zadošča.
+:::
+
+Kaj pa, če se indeksa razlikujeta le za eno uro? Oceni tok, nato premakni drsnik na $4$ ali $6$.
+
+:::skica urni-indeks/povezava
+opis: Interaktivna skica. Dva enaka transformatorja 400 kVA, 20/0,4 kV, kratkostična napetost 4 odstotke, nevtralni točki sta povezani. Prvi ima urni indeks 5, drugemu ga učenec spreminja od 0 do 11, na začetku je 11. Levo sta kazalca faznih napetosti na uri in razlika med njima, desno njuna časovna poteka. Na začetku je razlika 462 V, izravnalni tok pa 25-kratnik nazivnega (14,4 kA). Že pri razliki ene ure je razlika 120 V in tok 6,5-kratnik nazivnega, samo pri indeksu 5 toka ni.
 :::
 
 **Izrek (delitev obremenitve).** Naj imajo paralelni transformatorji enako prestavo, enak urni indeks, enake kote kratkostičnih impedanc in zanemarljiv magnetilni tok. Pri skupni obremenitvi $S$ prevzame $i$-ti transformator
@@ -162,17 +172,17 @@ podnapis: Enak padec: 400 + 267 = 667 kVA, ne 800 kVA
 
 ## Rešeni primeri
 
-### Primer 1: transformator kemijskega laboratorija
+### Primer 1: transformator proizvodne hale
 
-Laboratorijsko stavbo napaja transformator Dyn5 z nazivno močjo $400\,\mathrm{kVA}$ in napetostma $20/0{,}4\,\mathrm{kV}$. NN navitje ima $24$ ovojev na fazo. Določi nazivna linijska tokova, tok v VN navitju in število njegovih ovojev.
+Proizvodno halo napaja transformator Dyn5 z nazivno močjo $400\,\mathrm{kVA}$ in napetostma $20/0{,}4\,\mathrm{kV}$. NN navitje ima $24$ ovojev na fazo. Določi nazivna linijska tokova, tok v VN navitju in število njegovih ovojev.
 
 **Podatki:** $S_n = 400\,\mathrm{kVA}$, $U_{1L} = 20\,\mathrm{kV}$, $U_{2L} = 0{,}4\,\mathrm{kV}$, $N_2 = 24$, vezava Dyn5
 **Iščemo:** $I_{1L}$, $I_{2L}$, tok VN navitja $I_{1n}$, $N_1$
 
 :::formula
-$I_L = \dfrac{S_n}{\sqrt3\,U_L}$
+$$I_L = \frac{S_n}{\sqrt3\,U_L}$$
 
-$N_1 = \sqrt3\,p\,N_2$
+$$N_1 = \sqrt3\,p\,N_2$$
 :::
 
 **Rešitev:**
@@ -186,13 +196,19 @@ $N_1 = \sqrt3\,p\,N_2$
 
 ### Primer 2: preklop peči iz trikota v zvezdo
 
-Peč za taljenje soli napaja transformator $400/40\,\mathrm{V}$, vezan Dy. Grelniki so trije po $0{,}50\,\Omega$ v zvezdi. Za vzdrževanje temperature VN navitja preklopimo v zvezdo, omrežje ostane $400\,\mathrm{V}$. Kako se spremenijo napetost, moč in parnost urnega indeksa?
+Električno peč za žarjenje kovinskih delov napaja transformator $400/40\,\mathrm{V}$, vezan Dy. Grelniki so trije po $0{,}50\,\Omega$ v zvezdi. Za vzdrževanje temperature VN navitja preklopimo v zvezdo, omrežje ostane $400\,\mathrm{V}$. Kako se spremenijo napetost, moč in parnost urnega indeksa?
 
 **Podatki:** $U_{1L} = 400\,\mathrm{V}$, $U_{2L} = 40\,\mathrm{V}$ pri Dy, $R = 0{,}50\,\Omega$ na fazo
 **Iščemo:** $\frac{N_1}{N_2}$, novo napetost $U_{2L}'$, moči $P$ in $P'$, parnost indeksa
 
 :::formula
-Dy: $\dfrac{N_1}{N_2} = \sqrt3\,p$; Yy: $U_{2L}' = U_{1L}\dfrac{N_2}{N_1}$; grelniki v zvezdi: $P = \dfrac{U_{2L}^2}{R}$
+Vezava Dy, vezava Yy in grelniki v zvezdi:
+
+$$\frac{N_1}{N_2} = \sqrt3\,p$$
+
+$$U_{2L}' = U_{1L}\frac{N_2}{N_1}$$
+
+$$P = \frac{U_{2L}^2}{R}$$
 :::
 
 **Rešitev:**
@@ -206,15 +222,15 @@ Dy: $\dfrac{N_1}{N_2} = \sqrt3\,p$; Yy: $U_{2L}' = U_{1L}\dfrac{N_2}{N_1}$; grel
 
 ### Primer 3: dva transformatorja, ena obremenitev (izpitna raven)
 
-Laboratorijski stavbi dodajo drugi transformator. Oba sta Dyn5, $20/0{,}4\,\mathrm{kV}$. Prvi ima $400\,\mathrm{kVA}$ in $u_k = 4\,\%$, drugi $630\,\mathrm{kVA}$ in $u_k = 6\,\%$. Kota kratkostičnih impedanc sta enaka. (a) Kako si razdelita $900\,\mathrm{kVA}$? (b) Koliko smeta prenašati skupaj? (c) Kolikšen delež skupne nazivne moči je to?
+Proizvodni hali dodajo drugi transformator. Oba sta Dyn5, $20/0{,}4\,\mathrm{kV}$. Prvi ima $400\,\mathrm{kVA}$ in $u_k = 4\,\%$, drugi $630\,\mathrm{kVA}$ in $u_k = 6\,\%$. Kota kratkostičnih impedanc sta enaka. (a) Kako si razdelita $900\,\mathrm{kVA}$? (b) Koliko smeta prenašati skupaj? (c) Kolikšen delež skupne nazivne moči je to?
 
 **Podatki:** $S_{n1} = 400\,\mathrm{kVA}$, $u_{k1} = 0{,}04$, $S_{n2} = 630\,\mathrm{kVA}$, $u_{k2} = 0{,}06$, $S = 900\,\mathrm{kVA}$
 **Iščemo:** $S_1$, $S_2$, $S_{max}$, izkoriščenost
 
 :::formula
-$S_i = S\cdot\dfrac{S_{ni}/u_{ki}}{\sum_m S_{nm}/u_{km}}$
+$$S_i = S\cdot\frac{S_{ni}/u_{ki}}{\sum_m S_{nm}/u_{km}}$$
 
-$S_{max} = u_{k,min}\sum_m\dfrac{S_{nm}}{u_{km}}$
+$$S_{max} = u_{k,min}\sum_m\frac{S_{nm}}{u_{km}}$$
 :::
 
 **Rešitev:**
@@ -222,8 +238,11 @@ $S_{max} = u_{k,min}\sum_m\dfrac{S_{nm}}{u_{km}}$
 1. $\frac{S_{n1}}{u_{k1}} = \frac{400}{0{,}04} = 10\,000\,\mathrm{kVA}$ in $\frac{S_{n2}}{u_{k2}} = \frac{630}{0{,}06} = 10\,500\,\mathrm{kVA}$, vsota je $20\,500\,\mathrm{kVA}$.
 2. (a) $S_1 = 900 \cdot \frac{10\,000}{20\,500} = 439\,\mathrm{kVA}$ in $S_2 = 900 \cdot \frac{10\,500}{20\,500} = 461\,\mathrm{kVA}$.
 3. Relativno: $\frac{439}{400} = 1{,}098$ in $\frac{461}{630} = 0{,}732$. Prvi je preobremenjen za $9{,}8\,\%$, čeprav je skupna moč pod vsoto nazivnih.
-4. (b) Omejuje prvi, ker ima manjšo $u_k$: $S_{max} = 0{,}04 \cdot 20\,500 = 820\,\mathrm{kVA}$.
-5. (c) $\frac{820}{400 + 630} = 0{,}796$.
+4. (b) Omejuje prvi, ker ima manjšo $u_k$:
+
+   $$S_{max} = 0{,}04 \cdot 20\,500\,\mathrm{kVA} = 820\,\mathrm{kVA}$$
+
+5. (c) $\frac{820}{400 + 630} = 0{,}796$. Petina zmogljivosti ostane neizkoriščena, ker pogoj o približno enakih $u_k$ ni izpolnjen.
 6. Odgovor: delita si $439$ in $461\,\mathrm{kVA}$, kar je za prvega preveč. Skupaj smeta trajno prenašati $820\,\mathrm{kVA}$, to je $79{,}6\,\%$ vsote nazivnih moči.
 
 ### Primer 4: ali odklopnik zdrži, zdaj ti
@@ -234,7 +253,9 @@ Zbiralke iz primera 3 ščiti odklopnik, ki varno prekine kratkostični tok do $
 **Iščemo:** skupni kratkostični tok na NN zbiralkah
 
 :::formula
-$I_k = \dfrac{I_n}{u_k}$, $I_n = \dfrac{S_n}{\sqrt3\,U_{2L}}$
+$$I_k = \frac{I_n}{u_k}$$
+
+$$I_n = \frac{S_n}{\sqrt3\,U_{2L}}$$
 :::
 
 **Rešitev:**
@@ -289,10 +310,13 @@ Transformatorja iz primera 3 sta zaradi različnih odcepov na VN navitju v prost
 **Rešitev:**
 
 1. (a) $\delta = \frac{410 - 400}{400} = 0{,}025$, nazivna tokova sta $577{,}4\,\mathrm{A}$ in $909{,}3\,\mathrm{A}$.
-2. Imenovalec: $\frac{0{,}04}{577{,}4} + \frac{0{,}06}{909{,}3} = 1{,}3526 \cdot 10^{-4}\,\mathrm{A^{-1}}$.
+2. Imenovalec (v $\mathrm{A^{-1}}$):
+
+   $$\frac{0{,}04}{577{,}4} + \frac{0{,}06}{909{,}3} = 1{,}3526 \cdot 10^{-4}$$
+
 3. $I_{iz} = \frac{0{,}025}{1{,}3526 \cdot 10^{-4}}\,\mathrm{A} = 184{,}8\,\mathrm{A}$. To je $32\,\%$ nazivnega toka prvega, čeprav porabnika ni.
 4. (b) Skupni tok: $I = \frac{800\,\mathrm{kVA}}{\sqrt3 \cdot 0{,}4\,\mathrm{kV}} = 1154{,}7\,\mathrm{A}$. Po izreku o delitvi gre na prvega $1154{,}7 \cdot \frac{100}{205} = 563{,}3\,\mathrm{A}$, na drugega $591{,}4\,\mathrm{A}$.
-5. Vezje je linearno, zato izravnalni tok prištejemo kot kazalec. Impedanca zanke je induktivna, zato je ta tok jalov in pravokoten na bremenskega:
+5. Vezje je linearno, zato izravnalni tok prištejemo kot kazalec. Impedanca zanke je induktivna, zato je ta tok jalov. Majhen kot med napetostjo prostega teka in napetostjo pod obremenitvijo (okoli $2^\circ$) zanemarimo, torej je pravokoten na bremenskega:
 
    $$I_1 = \sqrt{563{,}3^2 + 184{,}8^2} = 592{,}8\,\mathrm{A}$$
 
@@ -412,7 +436,7 @@ napis: 0,1; -1,5 | 30° | desno
 1. Primerjaj napisni ploščici: napetosti, urni indeks, $u_k$ in moči.
 2. V breznapetostnem stanju nastavi enaka odcepa.
 3. Vklopi VN stran drugega, NN odklopnik pusti odprt.
-4. Izmeri napetosti med istoimenskima NN priključkoma; biti morajo skoraj nič.
+4. Pri povezanih nevtralnih točkah izmeri napetosti med istoimenskimi NN priključki; biti morajo skoraj nič.
 5. Vklopi NN odklopnik.
 6. Izmeri tokova in preveri delitev obremenitve.
 > Napačen indeks ali odcep moraš odkriti pred zaprtjem NN odklopnika. Potem bi izravnalni tok že tekel.
@@ -473,6 +497,7 @@ I_1, I_2 | tokova prvega in drugega transformatorja | | A
 I_k | kratkostični tok | I_k = \frac{I_n}{u_k} | A
 I_{iz} | izravnalni tok | | A
 Z_k | kratkostična impedanca na fazo | Z_k = u_k\,\frac{U_n^2}{S_n} | \Omega
+Z_{k1}, Z_{k2} | kratkostični impedanci obeh transformatorjev | | \Omega
 u_k | relativna kratkostična napetost | | – | na ploščici v odstotkih
 u_{k1}, u_{k2}, u_{ki}, u_{km} | kratkostične napetosti posameznih transformatorjev | | –
 u_{k,min} | najmanjša kratkostična napetost | | –
