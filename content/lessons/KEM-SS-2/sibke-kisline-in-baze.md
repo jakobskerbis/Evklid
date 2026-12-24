@@ -56,7 +56,7 @@ Delež naraste. Razredčenje zmanjša vse koncentracije, ravnotežje pa se prema
 
 **3. pH šibke kisline.** Za močno kislino je bil račun en korak: $[\mathrm{H_3O^+}] = c$. Pri šibki potrebujemo $K_\mathrm{a}$. Vsaka molekula, ki odda proton, da en ion $\mathrm{H_3O^+}$ in en ion $\mathrm{A^-}$, zato je $[\mathrm{A^-}] = [\mathrm{H_3O^+}]$. Ker jih odda le majhen delež, je $[\mathrm{HA}] \approx c$. V izraz za $K_\mathrm{a}$ vstavimo in dobimo $K_\mathrm{a} \approx [\mathrm{H_3O^+}]^2 / c$, torej:
 
-$$[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$$
+$$[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$$
 
 Približek je dober, dokler odda proton manj kot okoli $5\,\%$ molekul.
 
@@ -64,7 +64,7 @@ Približek je dober, dokler odda proton manj kot okoli $5\,\%$ molekul.
 
 $$\mathrm{NH_3} + \mathrm{H_2O} \rightleftharpoons \mathrm{NH_4^+} + \mathrm{OH^-}$$
 
-Konstanta bazičnosti je $K_\mathrm{b} = \dfrac{[\mathrm{NH_4^+}] \cdot [\mathrm{OH^-}]}{[\mathrm{NH_3}]} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$. Po isti poti dobimo $[\mathrm{OH^-}] = \sqrt{K_\mathrm{b} \cdot c}$, nato pOH in $\mathrm{pH} = 14 - \mathrm{pOH}$. Čistilo za okna z $0{,}10\,\mathrm{mol/L}$ amonijaka ima zato pH okoli $11{,}1$, ne $13$ kot raztopina močne baze z enako koncentracijo.
+Konstanta bazičnosti je $K_\mathrm{b} = \dfrac{[\mathrm{NH_4^+}] \cdot [\mathrm{OH^-}]}{[\mathrm{NH_3}]} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$. Po isti poti dobimo $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c}$, nato pOH in $\mathrm{pH} = 14 - \mathrm{pOH}$. Čistilo za okna z $0{,}10\,\mathrm{mol/L}$ amonijaka ima zato pH okoli $11{,}1$, ne $13$ kot raztopina močne baze z enako koncentracijo.
 
 **5. Pufri.** Spet primerjava. V $1{,}0\,\mathrm{L}$ čiste vode dodamo $0{,}010\,\mathrm{mol}$ $\mathrm{HCl}$: pH pade s $7$ na $2$. Enako količino dodamo v liter mešanice ocetne kisline in natrijevega acetata: pH se spremeni za manj kot desetinko. Zakaj?
 
@@ -102,9 +102,9 @@ $[\mathrm{H_3O^+}] = 10^{-\mathrm{pH}}$, $K_\mathrm{a} = \dfrac{[\mathrm{H_3O^+}
 
 **Rešitev:**
 
-1. Iz pH: $[\mathrm{H_3O^+}] = 10^{-2{,}88} = 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.
-2. Vsaka molekula, ki odda proton, da tudi en acetatni ion, zato $[\mathrm{A^-}] = 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.
-3. Cele molekule: $[\mathrm{HA}] = 0{,}10 - 0{,}00132 = 0{,}0987\,\mathrm{mol/L}$, ker od začetnih molekul odštejemo tiste, ki so oddale proton.
+1. Iz pH: $[\mathrm{H_3O^+}] = 10^{-2{,}88} \approx 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.
+2. Vsaka molekula, ki odda proton, da tudi en acetatni ion, zato $[\mathrm{A^-}] \approx 1{,}32 \cdot 10^{-3}\,\mathrm{mol/L}$.
+3. Cele molekule: $[\mathrm{HA}] = 0{,}10 - 0{,}00132 \approx 0{,}0987\,\mathrm{mol/L}$, ker od začetnih molekul odštejemo tiste, ki so oddale proton.
 4. $K_\mathrm{a} = \dfrac{(1{,}32 \cdot 10^{-3})^2}{0{,}0987} \approx 1{,}77 \cdot 10^{-5}\,\mathrm{mol/L}$.
 5. Odgovor: konstanta kislosti je približno $1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$, kar se ujema z vrednostjo v tabeli.
 
@@ -116,14 +116,14 @@ Keramičar po fugiranju obriše ploščice z raztopino ocetne kisline s koncentr
 **Iščemo:** $\mathrm{pH}$
 
 :::formula
-$[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$, $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$
+$[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$, $\mathrm{pH} = -\log[\mathrm{H_3O^+}]$
 :::
 
 **Rešitev:**
 
-1. $[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}50} = 3{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$.
+1. $[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}50} = 3{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$.
 2. Preverimo približek: $\dfrac{0{,}0030}{0{,}50} = 0{,}006$, to je $0{,}6\,\%$, kar je manj od $5\,\%$. Približek $[\mathrm{HA}] \approx c$ je dober.
-3. $\mathrm{pH} = -\log(3{,}0 \cdot 10^{-3}) = 2{,}52$.
+3. $\mathrm{pH} = -\log(3{,}0 \cdot 10^{-3}) \approx 2{,}52$.
 4. Odgovor: pH raztopine je $2{,}52$. Kot močna kislina bi imela pH $0{,}30$.
 
 ### Primer 3: pufer v barvarski kopeli
@@ -142,7 +142,7 @@ $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$; 
 1. Prostornina je $1{,}0\,\mathrm{L}$, zato so koncentracije v mol/L enake množinam.
 2. Pred dodatkom: $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}10}{0{,}18} = 1{,}0 \cdot 10^{-5}\,\mathrm{mol/L}$, torej $\mathrm{pH} = 5{,}00$.
 3. Dodana kislina reagira z acetatom: $n(\mathrm{A^-}) = 0{,}18 - 0{,}010 = 0{,}17\,\mathrm{mol}$ in $n(\mathrm{HA}) = 0{,}10 + 0{,}010 = 0{,}11\,\mathrm{mol}$.
-4. Po dodatku: $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}11}{0{,}17} = 1{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$, torej $\mathrm{pH} = 4{,}93$.
+4. Po dodatku: $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}11}{0{,}17} \approx 1{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$, torej $\mathrm{pH} \approx 4{,}93$.
 5. V vodi ni nikogar, ki bi protone prestregel: $[\mathrm{H_3O^+}] = 0{,}010\,\mathrm{mol/L}$, $\mathrm{pH} = 2{,}00$.
 6. Odgovor: pH kopeli je $5{,}00$ in se po dodatku zniža le na $4{,}93$. V vodi bi isti dodatek pH znižal s $7$ na $2$.
 
@@ -159,7 +159,7 @@ $\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]} = \dfrac{K_\mathrm{a}}{[\mathrm{H_3O^+}]}
 
 **Rešitev:**
 
-1. $[\mathrm{H_3O^+}] = 10^{-4{,}50} = 3{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$.
+1. $[\mathrm{H_3O^+}] = 10^{-4{,}50} \approx 3{,}16 \cdot 10^{-5}\,\mathrm{mol/L}$.
 2. Izraz za $K_\mathrm{a}$ preuredimo tako, da je razmerje baze in kisline samo na levi (formula zgoraj).
 3. Izračunaj razmerje in nato $[\mathrm{A^-}]$ sam, nato preveri:
 
@@ -172,7 +172,7 @@ $\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]} = \dfrac{1{,}8 \cdot 10^{-5}}{3{,}16 \cdo
 ## Pogoste napake
 
 - **Šibka kislina kot močna.** Učenec za kis z $0{,}10\,\mathrm{mol/L}$ zapiše $[\mathrm{H_3O^+}] = c$ in dobi pH $1{,}00$. To velja le, če odda proton vsaka molekula. Pri šibki kislini uporabi $K_\mathrm{a}$: pH je okoli $2{,}9$ (merilnik je pokazal $2{,}88$).
-- **Pozabljen koren.** Iz $K_\mathrm{a} = [\mathrm{H_3O^+}]^2/c$ nekdo zapiše $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot c$ in dobi pH, ki je skoraj nevtralen. Na levi je kvadrat, zato moraš koreniti.
+- **Pozabljen koren.** Iz $K_\mathrm{a} \approx [\mathrm{H_3O^+}]^2/c$ nekdo zapiše $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot c$ in dobi pH, ki je skoraj nevtralen. Na levi je kvadrat, zato moraš koreniti.
 - **»Šibka« zamenjana z »razredčena«.** Moč pove delež molekul, ki oddajo proton (to meri $K_\mathrm{a}$). Koncentracija pove, koliko kisline je v litru. Koncentriran kis je še vedno šibka kislina.
 - **»Vsaka mešanica kisline in soli je pufer.«** Mešanica $\mathrm{HCl}$ in $\mathrm{NaCl}$ ni pufer: $\mathrm{Cl^-}$ je prešibka baza, da bi prestregel dodane ione $\mathrm{H_3O^+}$. Pufer sestavljata šibka kislina in njena konjugirana baza (ali šibka baza in njena konjugirana kislina).
 - **»Pufer ima pH 7.«** pH pufra je blizu $\mathrm{p}K_\mathrm{a}$ izbrane kisline: acetatni okoli $4{,}7$. Pufer pH ne nevtralizira, le drži ga pri miru.
@@ -181,7 +181,7 @@ $\dfrac{[\mathrm{A^-}]}{[\mathrm{HA}]} = \dfrac{1{,}8 \cdot 10^{-5}}{3{,}16 \cdo
 
 - Šibka kislina odda proton le delno; v vodi se vzpostavi ravnotežje $\mathrm{HA} + \mathrm{H_2O} \rightleftharpoons \mathrm{H_3O^+} + \mathrm{A^-}$.
 - Konstanta kislosti: $K_\mathrm{a} = \dfrac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}$; večja $K_\mathrm{a}$ (manjši $\mathrm{p}K_\mathrm{a} = -\log K_\mathrm{a}$) pomeni močnejšo kislino. Odvisna je le od temperature.
-- pH šibke kisline: $[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$, če odda proton manj kot okoli $5\,\%$ molekul. Za šibko bazo enako s $K_\mathrm{b}$ in $[\mathrm{OH^-}]$.
+- pH šibke kisline: $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$, če odda proton manj kot okoli $5\,\%$ molekul. Za šibko bazo enako s $K_\mathrm{b}$ in $[\mathrm{OH^-}]$.
 - Ob razredčenju delež molekul, ki oddajo proton, naraste, $[\mathrm{H_3O^+}]$ pa se vseeno zmanjša, zato pH naraste.
 - Pufer je mešanica šibke kisline in njene konjugirane baze; prestreže dodano kislino ali bazo.
 - pH pufra: $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$; pri enakih koncentracijah je $\mathrm{pH} = \mathrm{p}K_\mathrm{a}$. Razredčenje pH skoraj ne spremeni.
@@ -237,7 +237,7 @@ Beseda pufer prihaja iz nemške besede za **blažilnik**, kakršnega imajo žele
 ~ Tako dobiš, če pozabiš koreniti: $-\log(1{,}8 \cdot 10^{-4} \cdot 0{,}20)$.
 - $3{,}74$
 ~ To je $\mathrm{p}K_\mathrm{a}$, ne pH. pH je odvisen tudi od koncentracije.
-> $[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-4} \cdot 0{,}20} = 6{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(6{,}0 \cdot 10^{-3}) = 2{,}22$.
+> $[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-4} \cdot 0{,}20} = 6{,}0 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(6{,}0 \cdot 10^{-3}) \approx 2{,}22$.
 
 ? Ana je računala pH ocetne kisline s $c = 0{,}010\,\mathrm{mol/L}$: »$[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot c = 1{,}8 \cdot 10^{-7}\,\mathrm{mol/L}$, $\mathrm{pH} = 6{,}74$.« Kje je napaka?
 - Uporabiti bi morala $[\mathrm{H_3O^+}] = c$, torej pH $2{,}00$.
@@ -245,7 +245,7 @@ Beseda pufer prihaja iz nemške besede za **blažilnik**, kakršnega imajo žele
 + Pozabila je koreniti: $[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$, pH je $3{,}37$.
 - Napake ni; pH šibke kisline je blizu $7$.
 ~ Raztopina kisline z $0{,}010\,\mathrm{mol/L}$ ni skoraj nevtralna. Rezultat $6{,}74$ je znak, da je v računu napaka.
-> Iz $K_\mathrm{a} = [\mathrm{H_3O^+}]^2/c$ sledi $[\mathrm{H_3O^+}] = \sqrt{1{,}8 \cdot 10^{-7}} = 4{,}2 \cdot 10^{-4}\,\mathrm{mol/L}$ in $\mathrm{pH} = 3{,}37$.
+> Iz $K_\mathrm{a} \approx [\mathrm{H_3O^+}]^2/c$ sledi $[\mathrm{H_3O^+}] \approx \sqrt{1{,}8 \cdot 10^{-7}} \approx 4{,}2 \cdot 10^{-4}\,\mathrm{mol/L}$ in $\mathrm{pH} \approx 3{,}37$.
 
 ? Pri teku v kri prihaja mlečna kislina, pH krvi pa ostane skoraj $7{,}4$. Kaj ga drži pri miru?
 - Mlečna kislina se v krvi takoj razgradi v vodo.
@@ -259,13 +259,13 @@ Beseda pufer prihaja iz nemške besede za **blažilnik**, kakršnega imajo žele
 = 11,13 | 0,02
 ~ 2,87 | To je pOH. pH je $14 - \mathrm{pOH}$.
 ~ 13,00 | Amonijak je šibka baza: $[\mathrm{OH^-}]$ ni enaka koncentraciji baze, ampak $\sqrt{K_\mathrm{b} \cdot c}$.
-> $[\mathrm{OH^-}] = \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} = 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} = 2{,}87$, $\mathrm{pH} = 14 - 2{,}87 = 11{,}13$.
+> $[\mathrm{OH^-}] \approx \sqrt{1{,}8 \cdot 10^{-5} \cdot 0{,}10} \approx 1{,}34 \cdot 10^{-3}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 2{,}87$, $\mathrm{pH} \approx 14 - 2{,}87 = 11{,}13$.
 
 ? Pufer vsebuje ocetno kislino s koncentracijo $0{,}20\,\mathrm{mol/L}$ in acetatne ione s koncentracijo $0{,}10\,\mathrm{mol/L}$, $K_\mathrm{a} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$. Kolikšen je njegov pH?
 = 4,44 | 0,02
 ~ 5,05 | Razmerje si obrnil: $[\mathrm{H_3O^+}] = K_\mathrm{a} \cdot \dfrac{[\mathrm{HA}]}{[\mathrm{A^-}]}$, kislina je v števcu.
 ~ 4,74 | To je $\mathrm{p}K_\mathrm{a}$. Enak pH bi imel pufer le pri enakih koncentracijah kisline in baze.
-> $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}20}{0{,}10} = 3{,}6 \cdot 10^{-5}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(3{,}6 \cdot 10^{-5}) = 4{,}44$. Kisline je več, zato je pH pod $\mathrm{p}K_\mathrm{a}$.
+> $[\mathrm{H_3O^+}] = 1{,}8 \cdot 10^{-5} \cdot \dfrac{0{,}20}{0{,}10} = 3{,}6 \cdot 10^{-5}\,\mathrm{mol/L}$, $\mathrm{pH} = -\log(3{,}6 \cdot 10^{-5}) \approx 4{,}44$. Kisline je več, zato je pH pod $\mathrm{p}K_\mathrm{a}$.
 
 ? Sliki kažeta raztopini klorovodikove in ocetne kisline z enako koncentracijo; molekule vode niso narisane. Krog s $+$ je ion $\mathrm{H_3O^+}$, krog z $-$ anion kisline ($\mathrm{Cl^-}$ ali $\mathrm{CH_3COO^-}$), par H–A pa cela molekula kisline. Katera raztopina je katera?
 :::risba skica

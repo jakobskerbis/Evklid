@@ -579,6 +579,7 @@ const currentView = (p) =>
     const v = [...document.querySelectorAll("main.view:not(.in-okno)")].find((x) => !x.hidden);
     return (v?.id === "view-uci" ? [...v.querySelectorAll(".uci-pane")].find((x) => !x.hidden)?.id : v?.id) || "";
   });
+const jePogled = async (p, id, rok = Date.now() + 8000) => (await currentView(p)) === id || (Date.now() < rok && (await p.waitForTimeout(100), jePogled(p, id, rok))); // na počasni napravi se menja šele po odgovoru strežnika
 
 // Klobuk zgoraj levo: »Nadaljuj z učenjem« (public/quick-start.js). Nazaj zapre meni, vrstica odpre temo.
 async function quickStart(p) {
@@ -592,12 +593,12 @@ async function quickStart(p) {
   if (await p.locator("#quick-pop").isVisible()) throw new Error("tipka Nazaj ne zapre menija pod klobukom");
   await click(p, ".topbar .brand", { wait: 300 });
   await click(p, '#quick-pop .qs-row[data-act="new"]', { wait: 500 });
-  if ((await currentView(p)) !== "view-topic") throw new Error("»Nadaljuj« ne odpre teme");
+  if (!(await jePogled(p, "view-topic"))) throw new Error("»Nadaljuj« ne odpre teme");
   await screen(p, "nadaljuj-tema");
   // Na telefonu plošča za vnos prekrije spodnjo vrstico: nazaj s tipko Nazaj.
   await p.goBack();
   await settle(p, 300);
-  if ((await currentView(p)) !== "view-path") throw new Error("tipka Nazaj po »Nadaljuj« ne vodi na učno pot");
+  if (!(await jePogled(p, "view-path"))) throw new Error("tipka Nazaj po »Nadaljuj« ne vodi na učno pot");
 }
 
 // ---------- koraki ----------
@@ -675,7 +676,7 @@ async function intro(p, name, { interests = false, tour = "preskoci", away = fal
   });
   if (away) {
     await p.waitForTimeout(1200);
-    if ((await currentView(p)) !== "view-textbook") throw new Error(`po vprašalniku je odprt ${await currentView(p)} namesto Učbenika`);
+    if (!(await jePogled(p, "view-textbook"))) throw new Error(`po vprašalniku je odprt ${await currentView(p)} namesto Učbenika`);
     if (await p.locator("#tour").isVisible()) throw new Error("vodič se je odprl čez drug pogled");
     await tab(p, "path");
   }
@@ -770,7 +771,7 @@ async function practiceTopic(p, db) {
   if (await p.locator("#graph-overlay").isVisible()) throw new Error("kalkulator se ni zaprl");
   // Nazaj na učno pot.
   await click(p, "#back-to-path");
-  if ((await currentView(p)) !== "view-path") throw new Error("»Učna pot« z naloge ne vodi na učno pot");
+  if (!(await jePogled(p, "view-path"))) throw new Error("»Učna pot« z naloge ne vodi na učno pot");
 }
 
 async function textbook(p, label) {
@@ -1034,7 +1035,7 @@ async function calculator(p, label) {
     if (!(await p.locator(open).count())) throw new Error(`ni se odprla plast »${what}«`);
     await p.goBack();
     await settle(p, 300);
-    if ((await currentView(p)) !== "view-graph") throw new Error(`tipka Nazaj ob odprti plasti »${what}« zapre kalkulator (${await currentView(p)})`);
+    if (!(await jePogled(p, "view-graph"))) throw new Error(`tipka Nazaj ob odprti plasti »${what}« zapre kalkulator (${await currentView(p)})`);
     if (await p.locator(open).count()) throw new Error(`tipka Nazaj ne zapre plasti »${what}«`);
   }
   // Nazaj se vrne na prejšnji zavihek kalkulatorja z nedotaknjenim stanjem (j, 24. 11. 2026: povezani zavihki)
@@ -1043,8 +1044,9 @@ async function calculator(p, label) {
   await click(p, '#view-graph [data-calc-mode="tools"]', { wait: 400 });
   await p.goBack();
   await settle(p, 400);
+  await p.locator('#view-graph .calc-modes [data-calc-mode="sci"].active').waitFor({ state: "attached", timeout: 8000 }).catch(() => {});
   const active = await p.locator("#view-graph .calc-modes [data-calc-mode].active").getAttribute("data-calc-mode");
-  if ((await currentView(p)) !== "view-graph" || active !== "sci") throw new Error(`Nazaj iz Orodij ni vrnil na Znanstveni (${await currentView(p)}, ${active})`);
+  if (!(await jePogled(p, "view-graph")) || active !== "sci") throw new Error(`Nazaj iz Orodij ni vrnil na Znanstveni (${await currentView(p)}, ${active})`);
   if ((await p.locator("#view-graph .sc-input").inputValue()) !== "12 + 30") throw new Error("Nazaj na Znanstveni: vnos se je izgubil");
   await p.locator("#view-graph .sc-input").fill("");
 }
@@ -1141,7 +1143,7 @@ async function okna(p, label) {
   await click(p, "#send", { wait: 300 });
   await expectVisible(p, '.okno[data-view="graph"] #graph-slot .pse, .okno[data-view="graph"] #graph-slot > *', "kalkulator v oknu po ukazu inštruktorju", 8000);
   if (sheet !== (await p.locator(".okno-sheet").count()) > 0) throw new Error(sheet ? "na telefonu okno ni spodnji list" : "na računalniku je okno spodnji list");
-  if ((await currentView(p)) !== "view-chat") throw new Error("ukaz za okno je zamenjal glavni pogled");
+  if (!(await jePogled(p, "view-chat"))) throw new Error("ukaz za okno je zamenjal glavni pogled");
   await screen(p, `okno-kalkulator-${label}`);
   await click(p, '.okno[data-view="graph"] .okno-x');
   if (await p.locator(".okno").count()) throw new Error("okno se ni zaprlo");
@@ -1287,7 +1289,7 @@ async function competition(p, label, view = "competition") {
   if (!(await p.locator("#practice .result").isVisible())) throw new Error("trening se ni končal");
   await screen(p, `trening-konec-${label}`);
   await click(p, "#fb-back");
-  if ((await currentView(p)) !== `view-${view}`) throw new Error(`gumb na koncu treninga ne vodi na ${view}`);
+  if (!(await jePogled(p, `view-${view}`))) throw new Error(`gumb na koncu treninga ne vodi na ${view}`);
 }
 
 async function contest(p, label, view = "competition") {
@@ -1300,7 +1302,7 @@ async function contest(p, label, view = "competition") {
   await expectVisible(p, "#practice .result", "rezultat poskusnega tekmovanja");
   await screen(p, `poskusni-rezultat-${label}`);
   await click(p, "#fb-back");
-  if ((await currentView(p)) !== `view-${view}`) throw new Error(`rezultat poskusnega izpita ne vodi na ${view}`);
+  if (!(await jePogled(p, `view-${view}`))) throw new Error(`rezultat poskusnega izpita ne vodi na ${view}`);
 }
 
 // NPZ in matura (slovenska OŠ in SŠ): pripravljenost, »Vadi« pri šibki temi, pretekle pole (samo povezave na ric.si).
@@ -1349,11 +1351,11 @@ async function examsView(p, label) {
   await click(p, "#exams-content [data-er-practice]", { wait: 500 });
   await expectVisible(p, "#view-topic #practice .task", "vaja šibke teme");
   await click(p, "#back-to-path", { wait: 300 });
-  if ((await currentView(p)) !== "view-exams") throw new Error("»Nazaj« z vaje šibke teme ne vodi v NPZ in maturo");
+  if (!(await jePogled(p, "view-exams"))) throw new Error("»Nazaj« z vaje šibke teme ne vodi v NPZ in maturo");
   // »Rešuj z inštruktorjem« pri poli: nov pogovor z vnaprej napisanim sporočilom (ne pošlje ga samo).
   await click(p, "#exam-papers .pp-tutor", { wait: 500 });
-  if ((await currentView(p)) !== "view-chat") throw new Error("»Rešuj z inštruktorjem« ne odpre inštruktorja");
-  if (!(await p.inputValue("#input")).trim()) throw new Error("»Rešuj z inštruktorjem«: sporočilo ni pripravljeno");
+  if (!(await jePogled(p, "view-chat"))) throw new Error("»Rešuj z inštruktorjem« ne odpre inštruktorja");
+  await p.waitForFunction(() => document.querySelector("#input").value.trim(), null, { timeout: 8000 }).catch(() => { throw new Error("»Rešuj z inštruktorjem«: sporočilo ni pripravljeno"); });
   await p.fill("#input", "");
   await tab(p, "exams");
   await expectVisible(p, '#exam-papers .pp-row', "pretekle pole po vrnitvi");
@@ -1374,7 +1376,7 @@ async function examsView(p, label) {
   await p.locator("#exam-papers [data-pp-local]").first().setInputFiles(pdf);
   await expectVisible(p, ".pv .pv-task .pv-help", "naloga v preneseni poli", 15000);
   await click(p, ".pv .pv-task .pv-help", { wait: 800 });
-  if ((await currentView(p)) !== "view-chat") throw new Error("»Pomoč pri tej nalogi« ne odpre inštruktorja");
+  if (!(await jePogled(p, "view-chat"))) throw new Error("»Pomoč pri tej nalogi« ne odpre inštruktorja");
   await expectVisible(p, "#messages .msg.user", "sporočilo z nalogo iz pole", 10000);
   const sent = await p.locator("#messages .msg.user").last().innerText();
   if (!/1/.test(sent) || !(await p.locator("#messages .msg.user").last().locator("img, .photo-note").count())) throw new Error("»Pomoč pri tej nalogi«: v sporočilu ni naloge s sliko");
@@ -1478,7 +1480,7 @@ async function lab(p, label) {
     const naslov = ((await p.locator("#view-lab .lab-title span").textContent()) || "").trim();
     await ask.click();
     await settle(p, 300);
-    if ((await currentView(p)) !== "view-chat") throw new Error("»Vprašaj inštruktorja« v poskusu ne odpre klepeta");
+    if (!(await jePogled(p, "view-chat"))) throw new Error("»Vprašaj inštruktorja« v poskusu ne odpre klepeta");
     if (!(await p.locator("#input").inputValue()).includes(naslov)) throw new Error("v klepetu ni vpisano ime poskusa");
     await expectVisible(p, "#chat-return", "gumb »Nazaj na: …« v klepetu");
     if (!((await p.locator("#chat-return").textContent()) || "").includes(naslov)) throw new Error("gumb »Nazaj na: …« nima imena poskusa");
@@ -1497,7 +1499,7 @@ async function lab(p, label) {
     await settle(p, 500);
     if (await p.locator("#chat-kontekst").isVisible()) throw new Error("vrstica »Inštruktor bo videl …« ostane po poslanem sporočilu");
     await click(p, "#chat-return", { wait: 300 });
-    if ((await currentView(p)) !== "view-lab") throw new Error("»Nazaj na: …« ne vrne v laboratorij");
+    if (!(await jePogled(p, "view-lab"))) throw new Error("»Nazaj na: …« ne vrne v laboratorij");
     await expectVisible(p, "#view-lab .lab-mount .demo-reset", "isti poskus po vrnitvi iz klepeta");
     if (((await p.locator("#view-lab .lab-title span").textContent()) || "").trim() !== naslov) throw new Error("po vrnitvi iz klepeta je odprt drug poskus");
     // Tipka Nazaj v klepetu vodi prav tako nazaj v poskus.
@@ -1506,7 +1508,7 @@ async function lab(p, label) {
     await p.locator("#input").fill("");
     await p.goBack();
     await settle(p, 300);
-    if ((await currentView(p)) !== "view-lab" || !(await p.locator("#view-lab .lab-mount .demo-reset").count())) throw new Error("tipka Nazaj iz klepeta ne vrne v poskus");
+    if (!(await jePogled(p, "view-lab")) || !(await p.locator("#view-lab .lab-mount .demo-reset").count())) throw new Error("tipka Nazaj iz klepeta ne vrne v poskus");
   }
   // »Povečaj risbo« (ozek zaslon): tipka Nazaj zapre le povečavo, poskus ostane odprt; ozadje ni več neodzivno (inert).
   const zoom = p.locator("#view-lab .lab-mount .lab-zoom");
@@ -1531,7 +1533,7 @@ async function lab(p, label) {
   }
   await p.goBack();
   await settle(p, 300);
-  if ((await currentView(p)) !== "view-lab") throw new Error("Nazaj v poskusu ne vodi na seznam laboratorija");
+  if (!(await jePogled(p, "view-lab"))) throw new Error("Nazaj v poskusu ne vodi na seznam laboratorija");
   await expectVisible(p, "#view-lab .lab-card", "seznam po tipki Nazaj");
   await click(p, "#view-lab .lab-card [data-lab-open]", { wait: 300 });
   await expectVisible(p, opened, "odprt poskus");
@@ -1542,7 +1544,7 @@ async function lab(p, label) {
   // Tipka Nazaj iz te lekcije vrne v Laboratorij (ne na kazalo učbenika); nato znova v isto temo.
   await p.goBack();
   await settle(p, 300);
-  if ((await currentView(p)) !== "view-lab") throw new Error("Nazaj iz lekcije, odprte v laboratoriju, ne vrne v laboratorij");
+  if (!(await jePogled(p, "view-lab"))) throw new Error("Nazaj iz lekcije, odprte v laboratoriju, ne vrne v laboratorij");
   await click(p, "#view-lab .lab-card [data-lab-topic]", { wait: 300 });
   await expectVisible(p, "#view-textbook .tb-title", "tema učbenika iz laboratorija");
   // Iz lekcije en dotik nazaj v isti poskus (»Uči se«: povezava iz kataloga, textbook.js .tb-links).
@@ -1550,7 +1552,7 @@ async function lab(p, label) {
   await screen(p, `lekcija-povezave-${label}`);
   await click(p, "#view-textbook .tb-link[data-tb-lab]", { wait: 400 });
   await expectVisible(p, "#view-lab .lab-stage", "poskus iz lekcije");
-  if ((await currentView(p)) !== "view-lab") throw new Error("povezava iz lekcije ne odpre zavihka Laboratorij");
+  if (!(await jePogled(p, "view-lab"))) throw new Error("povezava iz lekcije ne odpre zavihka Laboratorij");
   await click(p, "#view-lab [data-lab-back]", { wait: 300 });
 }
 
@@ -1559,7 +1561,7 @@ async function views(p, label) {
     await step(p, `${v}-${label}`, async () => {
       await tab(p, v);
       await settle(p, 300);
-      if ((await currentView(p)) !== `view-${v}`) throw new Error(`zavihek ${v} se ni odprl`);
+      if (!(await jePogled(p, `view-${v}`))) throw new Error(`zavihek ${v} se ni odprl`);
       await screen(p, `${v}-${label}`);
     });
   }
@@ -1770,7 +1772,7 @@ async function feedback(p, label) {
   if (!(on && meTop) && !(await p.locator("#tabbar").evaluate((b) => getComputedStyle(b).display !== "none"))) return;
   await tab(p, "feedback");
   await settle(p, 300);
-  if ((await currentView(p)) !== "view-feedback") throw new Error("Mnenje se ni odprlo");
+  if (!(await jePogled(p, "view-feedback"))) throw new Error("Mnenje se ni odprlo");
   await screen(p, `mnenje-${label}`);
 }
 
@@ -1804,7 +1806,7 @@ async function desktopOS(p, app) {
   await step(p, "profil-zbirke", async () => {
     await click(p, "#profile-btn");
     await click(p, '#profile-pop [data-act="zbirke"]', { wait: 400 });
-    if ((await currentView(p)) !== "view-zbirke") throw new Error("Zbirke se iz menija profila niso odprle");
+    if (!(await jePogled(p, "view-zbirke"))) throw new Error("Zbirke se iz menija profila niso odprle");
     await tab(p, "path");
   });
   for (const m of ["review", "test", "cards"]) {
@@ -1843,7 +1845,7 @@ async function desktopOS(p, app) {
     await click(p, '#new-student-form button[type="submit"]', { wait: 400 });
     await expectVisible(p, "#onboard-form [data-onb-cancel]", "»Prekliči« na uvodu profila");
     await click(p, "#onboard-form [data-onb-cancel]", { wait: 300 });
-    if ((await currentView(p)) !== "view-settings") throw new Error("»Prekliči« ne vodi nazaj v Nastavitve");
+    if (!(await jePogled(p, "view-settings"))) throw new Error("»Prekliči« ne vodi nazaj v Nastavitve");
     if (!(await p.locator(".topbar .tabs").isVisible())) throw new Error("po preklicu so zavihki še skriti");
   });
 }
@@ -1944,7 +1946,7 @@ async function desktopProfili(p) {
 async function uciPhone(p) {
   for (const v of UCI_TABS) {
     await click(p, `#view-uci [data-uci-tab="${v}"]`, { wait: 300 });
-    if ((await currentView(p)) !== `view-${v}`) throw new Error(`zavihek »${v}« v Uči se se ni odprl`);
+    if (!(await jePogled(p, `view-${v}`))) throw new Error(`zavihek »${v}« v Uči se se ni odprl`);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 1) throw new Error(`Uči se → ${v}: vodoravno drsenje (${over} px)`);
   }
@@ -1977,7 +1979,7 @@ async function uciPhone(p) {
   await frame.locator(".k3-info .k3-vprasaj").evaluate((b) => b.click());
   await settle(p, 400);
   if (await p.locator(".uci-3d-full").count()) throw new Error("»Vprašaj inštruktorja« v 3D ne zapre okvirja");
-  if ((await currentView(p)) !== "view-chat") throw new Error("»Vprašaj inštruktorja« v 3D ne odpre klepeta");
+  if (!(await jePogled(p, "view-chat"))) throw new Error("»Vprašaj inštruktorja« v 3D ne odpre klepeta");
   if (!(await p.locator("#input").inputValue()).trim()) throw new Error("v klepetu ni vpisanega vprašanja iz 3D");
   await expectVisible(p, "#chat-return", "gumb »Nazaj na: …« po vprašanju iz 3D");
   await screen(p, "uci-3d-vprasaj");
@@ -1985,17 +1987,17 @@ async function uciPhone(p) {
   await click(p, "#chat-return", { wait: 400 });
   const nazaj3d = (await p.locator(".uci-3d-full iframe").getAttribute("src").catch(() => "")) || "";
   if (!nazaj3d.includes(`del=${encodeURIComponent(delId)}`)) throw new Error(`»Nazaj na: …« ne odpre istega modela in dela (${nazaj3d || "brez okvirja"})`);
-  if ((await currentView(p)) !== "view-3d") throw new Error(`pod 3D po vrnitvi iz klepeta je ${await currentView(p)}`);
+  if (!(await jePogled(p, "view-3d"))) throw new Error(`pod 3D po vrnitvi iz klepeta je ${await currentView(p)}`);
   await p.goBack();
   await settle(p, 300);
   if (await p.locator(".uci-3d-full").count()) throw new Error("tipka Nazaj ne zapre 3D čez cel zaslon");
-  if ((await currentView(p)) !== "view-3d") throw new Error(`po zaprtju 3D je odprt ${await currentView(p)}`);
+  if (!(await jePogled(p, "view-3d"))) throw new Error(`po zaprtju 3D je odprt ${await currentView(p)}`);
   // Laboratorij in 3D svet sta zamrznjena (j, 1. 12. 2026, public/uci-se.js UCI_ODPRI_UCBENIK): ob vrnitvi se »Uči se«
   // odpre na Učbeniku, ne na zadnjem zavihku (Laboratorij). Ko j ta dela odmrzne, spet view-lab.
   await click(p, '#view-uci [data-uci-tab="lab"]', { wait: 300 });
   await barTab(p, "path", { wait: 300 });
   await barTab(p, "uci", { wait: 300 });
-  if ((await currentView(p)) !== "view-textbook") throw new Error(`»Uči se« se ne odpre na Učbeniku (${await currentView(p)})`);
+  if (!(await jePogled(p, "view-textbook"))) throw new Error(`»Uči se« se ne odpre na Učbeniku (${await currentView(p)})`);
   // Povezave iz lekcije (katalog): »Poglej v 3D« odpre pravi model čez cel zaslon (Nazaj in Esc sta preverjena zgoraj);
   // »Poskus v laboratoriju« odpre poskus, Nazaj vrne v lekcijo (ne na seznam poskusov). Klik prek DOM in dolgi roki:
   // lekcija s 3D modelom ga gradi na glavni niti in telefon brez grafične kartice med tem skoraj ne riše.
@@ -2025,7 +2027,7 @@ async function uciPhone(p) {
   await expectVisible(p, "#view-lab .lab-stage", "poskus iz lekcije", 15000);
   await p.goBack();
   await settle(p, 300);
-  if ((await currentView(p)) !== "view-textbook") throw new Error(`Nazaj iz poskusa, odprtega v lekciji, odpre ${await currentView(p)} namesto lekcije`);
+  if (!(await jePogled(p, "view-textbook"))) throw new Error(`Nazaj iz poskusa, odprtega v lekciji, odpre ${await currentView(p)} namesto lekcije`);
   await expectVisible(p, "#view-textbook .tb-title", "lekcija po Nazaj iz poskusa");
   await closeLesson();
 }
@@ -2044,10 +2046,10 @@ async function phone(browser, app) {
   // Prvi zaslon: vrstica »Skeniraj nalogo« pod današnjim treningom odpre skener (j, 18. 11. 2026).
   await step(p, "tel-pot-skeniraj", async () => {
     await click(p, "#xp-card [data-scan-home]", { wait: 300 });
-    if ((await currentView(p)) !== "view-scan") throw new Error("»Skeniraj nalogo« na Učni poti ne odpre skenerja");
+    if (!(await jePogled(p, "view-scan"))) throw new Error("»Skeniraj nalogo« na Učni poti ne odpre skenerja");
     // »←« v skenerju vodi nazaj, od koder je učenec prišel (Učna pot), ne na Jaz.
     await click(p, "#view-scan .me-back", { wait: 300 });
-    if ((await currentView(p)) !== "view-path") throw new Error(`»←« iz skenerja, odprtega z Učne poti, odpre ${await currentView(p)}`);
+    if (!(await jePogled(p, "view-path"))) throw new Error(`»←« iz skenerja, odprtega z Učne poti, odpre ${await currentView(p)}`);
     if (await p.locator('#goal-modes [data-gm="scan"]').count()) throw new Error("»Skeniraj nalogo« je na Učni poti dvakrat (tudi med bližnjicami cilja)");
     await barTab(p, "path", { wait: 300 });
     await expectVisible(p, "#view-path #xp-card .hero", "učna pot po vrnitvi iz skenerja", 8000);
@@ -2059,7 +2061,7 @@ async function phone(browser, app) {
     await odpriSkupino(p, "#tour-again");
     await click(p, "#tour-again", { wait: 200 });
     await closeTour(p, "vse");
-    if ((await currentView(p)) !== "view-path") throw new Error("po vodiču ni odprta Učna pot");
+    if (!(await jePogled(p, "view-path"))) throw new Error("po vodiču ni odprta Učna pot");
   });
   await step(p, "tel-nastavitve-skupine", () => nastavitveTelefon(p));
   // Uči se (Učbenik | Laboratorij | 3D svet, j 4. 11.), Inštruktor in četrto mesto: Tekmovanja ali NPZ/Matura.
@@ -2099,12 +2101,11 @@ async function phone(browser, app) {
     await step(p, `jaz-${v}`, async () => {
       await barTab(p, "me", { wait: 200 });
       await click(p, `#view-me [data-go="${v}"]`, { wait: 400 });
-      if ((await currentView(p)) !== `view-${v}`) throw new Error(`»${v}« se ni odprl`);
+      if (!(await jePogled(p, `view-${v}`))) throw new Error(`»${v}« se ni odprl`);
       await screen(p, `jaz-${v}`);
       await p.goBack();
       await settle(p, 300);
-      const now = await currentView(p);
-      if (now !== "view-me") throw new Error(`tipka Nazaj z »${v}« vodi na ${now} namesto na »Jaz«`);
+      if (!(await jePogled(p, "view-me"))) throw new Error(`tipka Nazaj z »${v}« vodi na ${await currentView(p)} namesto na »Jaz«`);
     });
   }
   await step(p, "tel-naloga", async () => {
@@ -2120,12 +2121,12 @@ async function phone(browser, app) {
     if (await layer()) {
       await p.goBack();
       await settle(p, 300);
-      if ((await currentView(p)) !== "view-topic") throw new Error("tipka Nazaj ob odprti tipkovnici zapre temo namesto tipkovnice");
+      if (!(await jePogled(p, "view-topic"))) throw new Error("tipka Nazaj ob odprti tipkovnici zapre temo namesto tipkovnice");
       if (await layer()) throw new Error("tipka Nazaj ne zapre tipkovnice ali plošče za vnos");
     }
     await p.goBack();
     await settle(p, 300);
-    if ((await currentView(p)) !== "view-path") throw new Error("tipka Nazaj s teme ne vodi na učno pot");
+    if (!(await jePogled(p, "view-path"))) throw new Error("tipka Nazaj s teme ne vodi na učno pot");
   });
   await step(p, "tel-nadaljuj", () => quickStart(p));
   await step(p, "tel-klepet", () => chat(p, "tel"));
@@ -2142,12 +2143,12 @@ async function phone(browser, app) {
     if (await p.evaluate(() => document.documentElement.hasAttribute("data-zacetek"))) throw new Error("oznaka data-zacetek je ostala po zagonu");
     await p.goBack();
     await settle(p, 400);
-    if ((await currentView(p)) !== "view-me") throw new Error(`tipka Nazaj po osvežitvi v Nastavitvah vodi na ${await currentView(p)} namesto na »Jaz«`);
+    if (!(await jePogled(p, "view-me"))) throw new Error(`tipka Nazaj po osvežitvi v Nastavitvah vodi na ${await currentView(p)} namesto na »Jaz«`);
     await barTab(p, "chat", { wait: 300 });
     await p.goBack();
     await settle(p, 400);
     if (!p.url().startsWith(p.base)) throw new Error(`tipka Nazaj po osvežitvi zapre aplikacijo (${p.url()})`);
-    if ((await currentView(p)) !== "view-path") throw new Error(`tipka Nazaj po osvežitvi vodi na ${await currentView(p)}`);
+    if (!(await jePogled(p, "view-path"))) throw new Error(`tipka Nazaj po osvežitvi vodi na ${await currentView(p)}`);
   });
   await step(p, "tel-odprtje", async () => {
     // Odprta tema se po ponovnem odprtju vrne; po več kot 12 urah (ali zapisu drugega profila) se odpre Učna pot.
@@ -2238,8 +2239,7 @@ async function phone(browser, app) {
       await p.goBack();
       await settle(p, 300);
       if (!p.url().startsWith(p.base)) throw new Error(`${what}: Nazaj je zapustil aplikacijo`);
-      const now = await currentView(p);
-      if (now !== want) throw new Error(`${what}: Nazaj vodi na ${now} namesto na ${want}`);
+      if (!(await jePogled(p, want))) throw new Error(`${what}: Nazaj vodi na ${await currentView(p)} namesto na ${want}`);
     };
     await barTab(p, "path", { wait: 300 });
     await barTab(p, "chat", { wait: 300 });
@@ -2374,7 +2374,7 @@ async function accounts(browser, app) {
   await step(p, "dodaj-profil", async () => {
     await click(p, "#profile-btn");
     await click(p, '#profile-pop [data-act="add"]', { wait: 400 });
-    if ((await currentView(p)) !== "view-account") throw new Error("»Dodaj profil« ne odpre Računa");
+    if (!(await jePogled(p, "view-account"))) throw new Error("»Dodaj profil« ne odpre Računa");
   });
   await step(p, "klepet-racun", () => chat(p, "racun"));
   await step(p, "odjava-prijava", async () => {

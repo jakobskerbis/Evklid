@@ -109,11 +109,11 @@ $n = \dfrac{m}{M}$, nato primerjaj količnika $\dfrac{n}{\nu}$
 
 **Rešitev:**
 
-1. Množina magnezija: $\dfrac{2{,}43}{24{,}31} = 0{,}1000$, torej $n(\mathrm{Mg}) = 0{,}1000\,\mathrm{mol}$.
-2. Množina vode: $\dfrac{3{,}00}{18{,}02} = 0{,}1665$, torej $n(\mathrm{H_2O}) = 0{,}1665\,\mathrm{mol}$.
+1. Množina magnezija: $\dfrac{2{,}43}{24{,}31} \approx 0{,}1000$, torej $n(\mathrm{Mg}) \approx 0{,}1000\,\mathrm{mol}$.
+2. Množina vode: $\dfrac{3{,}00}{18{,}02} \approx 0{,}1665$, torej $n(\mathrm{H_2O}) \approx 0{,}1665\,\mathrm{mol}$.
 3. Količnika: pri magneziju $0{,}1000\,\mathrm{mol}$ (koeficient 1), pri vodi polovica množine, $0{,}0832\,\mathrm{mol}$ (koeficient 2). Manjši je pri vodi, zato je **voda omejitveni reaktant**, čeprav ima večjo maso.
-4. Vodika nastane pol toliko molov, kot zreagira vode: $n(\mathrm{H_2}) = 0{,}0832\,\mathrm{mol}$. Masa: $0{,}0832 \cdot 2{,}016 = 0{,}168$, torej $0{,}168\,\mathrm{g}$.
-5. Zreagira $0{,}0832\,\mathrm{mol}$ magnezija, to je $0{,}0832 \cdot 24{,}31 = 2{,}02$ grama. Ostane $2{,}43 - 2{,}02 = 0{,}41$ grama magnezija.
+4. Vodika nastane pol toliko molov, kot zreagira vode: $n(\mathrm{H_2}) \approx 0{,}0832\,\mathrm{mol}$. Masa: $0{,}0832 \cdot 2{,}016 \approx 0{,}168$, torej $0{,}168\,\mathrm{g}$.
+5. Zreagira $0{,}0832\,\mathrm{mol}$ magnezija, to je $0{,}0832 \cdot 24{,}31 \approx 2{,}02$ grama. Ostane $2{,}43 - 2{,}02 = 0{,}41$ grama magnezija.
 6. Odgovor: omejitveni reaktant je voda; nastane $0{,}168\,\mathrm{g}$ vodika, ostane $0{,}41\,\mathrm{g}$ magnezija.
 
 ### Primer 2: hladilni sprej za poškodbe
@@ -131,11 +131,11 @@ $\eta = \dfrac{m_\mathrm{dej}}{m_\mathrm{teor}} \cdot 100\,\%$, kjer $m_\mathrm{
 
 **Rešitev:**
 
-1. $\dfrac{14{,}0}{28{,}05} = 0{,}4991$, torej $n(\mathrm{C_2H_4}) = 0{,}4991\,\mathrm{mol}$.
-2. $\dfrac{20{,}0}{36{,}46} = 0{,}5485$, torej $n(\mathrm{HCl}) = 0{,}5485\,\mathrm{mol}$.
+1. $\dfrac{14{,}0}{28{,}05} \approx 0{,}4991$, torej $n(\mathrm{C_2H_4}) \approx 0{,}4991\,\mathrm{mol}$.
+2. $\dfrac{20{,}0}{36{,}46} \approx 0{,}5485$, torej $n(\mathrm{HCl}) \approx 0{,}5485\,\mathrm{mol}$.
 3. Vsi koeficienti so 1, zato primerjamo kar množini. Etena je manj: **eten je omejitveni reaktant**.
-4. Teoretično nastane $0{,}4991\,\mathrm{mol}$ kloroetana: $0{,}4991 \cdot 64{,}51 = 32{,}20$, torej $m_\mathrm{teor} = 32{,}20\,\mathrm{g}$.
-5. Izkoristek: $\dfrac{25{,}8}{32{,}20} \cdot 100 = 80{,}1$, torej $\eta = 80{,}1\,\%$.
+4. Teoretično nastane $0{,}4991\,\mathrm{mol}$ kloroetana: $0{,}4991 \cdot 64{,}51 \approx 32{,}20$, torej $m_\mathrm{teor} \approx 32{,}20\,\mathrm{g}$.
+5. Izkoristek: $\dfrac{25{,}8}{32{,}20} \cdot 100 \approx 80{,}1$, torej $\eta \approx 80{,}1\,\%$.
 6. Odgovor: izkoristek je $80{,}1\,\%$.
 
 ### Primer 3: karbid za jamarje (obratna naloga)
@@ -153,9 +153,9 @@ $n = \dfrac{m}{M}$; nazaj k reaktantu deliš z $\eta$, od čiste snovi k vzorcu 
 
 **Rešitev:**
 
-1. Želena množina etina: $\dfrac{13{,}0}{26{,}04} = 0{,}4992$, torej $0{,}4992\,\mathrm{mol}$.
-2. Zaradi izgub mora teoretično nastati več. Ker je razmerje karbid : etin enako $1 : 1$, potrebujemo $\dfrac{0{,}4992}{0{,}950} = 0{,}5255$ mola $\mathrm{CaC_2}$.
-3. Masa čistega karbida: $0{,}5255 \cdot 64{,}10 = 33{,}68$, torej $33{,}68\,\mathrm{g}$.
+1. Želena množina etina: $\dfrac{13{,}0}{26{,}04} \approx 0{,}4992$, torej $0{,}4992\,\mathrm{mol}$.
+2. Zaradi izgub mora teoretično nastati več. Ker je razmerje karbid : etin enako $1 : 1$, potrebujemo $\dfrac{0{,}4992}{0{,}950} \approx 0{,}5255$ mola $\mathrm{CaC_2}$.
+3. Masa čistega karbida: $0{,}5255 \cdot 64{,}10 \approx 33{,}68$, torej $33{,}68\,\mathrm{g}$.
 4. Čisti karbid je le del vzorca, zato vzorca potrebujemo več: $\dfrac{33{,}68}{0{,}800} = 42{,}1$, torej $m_\mathrm{vzorca} = 42{,}1\,\mathrm{g}$.
 5. Odgovor: jamar potrebuje $42{,}1\,\mathrm{g}$ tehničnega karbida. Preverba smisla: rezultat je večji od mase čistega karbida, kot mora biti.
 
@@ -172,15 +172,15 @@ $w = \dfrac{m_\mathrm{snovi}}{m_\mathrm{vzorca}}$
 
 **Rešitev:**
 
-1. Je kislina res v prebitku? Tudi če bi bil vzorec čist, bi bilo karbonata $\dfrac{5{,}00}{84{,}32} = 0{,}05930$ mola in bi potreboval dvakrat toliko, $0{,}1186\,\mathrm{mol}$ $\mathrm{HCl}$. Na voljo je $\dfrac{6{,}0}{36{,}46} = 0{,}1646$ mola. Kislina je v prebitku, omejitveni je karbonat.
-2. Zmanjšanje mase je ušli $\mathrm{CO_2}$: $\dfrac{2{,}30}{44{,}01} = 0{,}05226$, torej $n(\mathrm{CO_2}) = 0{,}05226\,\mathrm{mol}$.
+1. Je kislina res v prebitku? Tudi če bi bil vzorec čist, bi bilo karbonata $\dfrac{5{,}00}{84{,}32} \approx 0{,}05930$ mola in bi potreboval dvakrat toliko, $0{,}1186\,\mathrm{mol}$ $\mathrm{HCl}$. Na voljo je $\dfrac{6{,}0}{36{,}46} \approx 0{,}1646$ mola. Kislina je v prebitku, omejitveni je karbonat.
+2. Zmanjšanje mase je ušli $\mathrm{CO_2}$: $\dfrac{2{,}30}{44{,}01} \approx 0{,}05226$, torej $n(\mathrm{CO_2}) \approx 0{,}05226\,\mathrm{mol}$.
 3. Razmerje $\mathrm{MgCO_3} : \mathrm{CO_2} = 1 : 1$, zato je zreagiralo $0{,}05226\,\mathrm{mol}$ karbonata.
 4. Izračunaj sam maso karbonata in čistost, nato preveri:
 
 :::premisli
 Kolikšna je masa $\mathrm{MgCO_3}$ v vzorcu in kolikšen je njegov masni delež?
 ---
-$m(\mathrm{MgCO_3}) = 0{,}05226 \cdot 84{,}32 = 4{,}407$, torej $4{,}407\,\mathrm{g}$. Čistost: $\dfrac{4{,}407}{5{,}00} = 0{,}881$, torej $w = 88{,}1\,\%$. Luka je imel prav: skoraj osmina vreče je smukec.
+$m(\mathrm{MgCO_3}) = 0{,}05226 \cdot 84{,}32 \approx 4{,}407$, torej $4{,}407\,\mathrm{g}$. Čistost: $\dfrac{4{,}407}{5{,}00} \approx 0{,}881$, torej $w \approx 88{,}1\,\%$. Luka je imel prav: skoraj osmina vreče je smukec.
 :::
 
 ## Pogoste napake
@@ -188,7 +188,7 @@ $m(\mathrm{MgCO_3}) = 0{,}05226 \cdot 84{,}32 = 4{,}407$, torej $4{,}407\,\mathr
 - **Primerjanje mas.** »Vode je $3{,}00\,\mathrm{g}$, magnezija le $2{,}43\,\mathrm{g}$, torej je omejitveni magnezij.« Masa ne pove števila delcev, ker imajo snovi različne molske mase. Pravilno: pretvori v mole in primerjaj $\frac{n}{\nu}$ (Primer 1: omejitvena je voda).
 - **Pozabljen koeficient.** »Vodika in kisika je po $2\,\mathrm{mol}$, porabita se oba.« Recept zahteva dva vodika na en kisik. Pravilno: vsako množino deli s svojim koeficientom.
 - **Teoretična masa iz napačnega reaktanta.** Kdor računa iz reaktanta v prebitku, dobi preveliko teoretično maso in premajhen izkoristek. Kdor dejansko maso deli s skupno maso reaktantov, prav tako ne dobi izkoristka. Pravilno: $m_\mathrm{teor}$ vedno iz omejitvenega reaktanta.
-- **Čistost ali izkoristek v napačni smeri.** Pri obratni nalogi dijak zmnoži: $33{,}68 \cdot 0{,}800 = 26{,}9$ grama karbida. To je manj od čistega karbida, ki ga potrebujemo, kar ne more biti. Pravilno: k vzorcu in k reaktantom računaš z deljenjem, ker potrebuješ več.
+- **Čistost ali izkoristek v napačni smeri.** Pri obratni nalogi dijak zmnoži: $33{,}68 \cdot 0{,}800 \approx 26{,}9$ grama karbida. To je manj od čistega karbida, ki ga potrebujemo, kar ne more biti. Pravilno: k vzorcu in k reaktantom računaš z deljenjem, ker potrebuješ več.
 - **Nečisti vzorec kot čist.** Kdor vseh $5{,}00\,\mathrm{g}$ magnezije šteje za $\mathrm{MgCO_3}$, pričakuje $2{,}61\,\mathrm{g}$ $\mathrm{CO_2}$ in se čudi, da ga je manj. Pravilno: v reakcijo gre samo $w \cdot m_\mathrm{vzorca}$.
 
 ## Povzetek
@@ -245,7 +245,7 @@ korak: 0,1
 ? Koliko tehničnega karbida s čistostjo $80\,\%$ potrebuješ za $0{,}50\,\mathrm{mol}$ etina, če je izkoristek $100\,\%$? Rešitev ima napako. V katerem koraku?
 **1.** $n(\mathrm{CaC_2}) = n(\mathrm{C_2H_2}) = 0{,}50\,\mathrm{mol}$
 **2.** $m(\mathrm{CaC_2}) = 0{,}50 \cdot 64{,}10 = 32{,}05\,\mathrm{g}$
-**3.** $m_\mathrm{vzorca} = 32{,}05 \cdot 0{,}80 = 25{,}6\,\mathrm{g}$
+**3.** $m_\mathrm{vzorca} = 32{,}05 \cdot 0{,}80 \approx 25{,}6\,\mathrm{g}$
 - V koraku 1.
 ~ Razmerje karbid : etin je $1 : 1$. Koeficient 2 pri vodi na to ne vpliva.
 - V koraku 2.
@@ -253,13 +253,13 @@ korak: 0,1
 + V koraku 3.
 - Rešitev je pravilna.
 ~ Vzorca bi bilo manj kot čistega karbida v njem, kar je nemogoče.
-> Od čiste snovi k vzorcu deliš s čistostjo: $\frac{32{,}05}{0{,}80} = 40{,}1\,\mathrm{g}$.
+> Od čiste snovi k vzorcu deliš s čistostjo: $\frac{32{,}05}{0{,}80} \approx 40{,}1\,\mathrm{g}$.
 
 ? Iz $4{,}00\,\mathrm{g}$ vodika in $16{,}0\,\mathrm{g}$ kisika nastane $16{,}2\,\mathrm{g}$ vode. Kolikšen je izkoristek v odstotkih? ($M(\mathrm{H_2}) = 2{,}016\,\mathrm{g/mol}$, $M(\mathrm{O_2}) = 32{,}00\,\mathrm{g/mol}$, $M(\mathrm{H_2O}) = 18{,}02\,\mathrm{g/mol}$)
 = 89,9 % | 0,2
 ~ 45,3 | Teoretično maso si izračunal iz vodika, ki je v prebitku. Količnik kisika ($0{,}500$) je manjši od vodikovega ($0{,}992$).
 ~ 81 | Dejansko maso si delil s skupno maso reaktantov ($20{,}0\,\mathrm{g}$). Vsa ta masa ne more postati voda, ker del vodika ostane v prebitku.
-> Kisik je omejitveni: $0{,}500\,\mathrm{mol}$ $\mathrm{O_2}$ da $1{,}000\,\mathrm{mol}$ vode, to je $18{,}02\,\mathrm{g}$. Izkoristek: $\frac{16{,}2}{18{,}02} \cdot 100\,\% = 89{,}9\,\%$.
+> Kisik je omejitveni: $0{,}500\,\mathrm{mol}$ $\mathrm{O_2}$ da $1{,}000\,\mathrm{mol}$ vode, to je $18{,}02\,\mathrm{g}$. Izkoristek: $\frac{16{,}2}{18{,}02} \cdot 100\,\% \approx 89{,}9\,\%$.
 
 ? Razvrsti korake reševanja naloge z omejitvenim reaktantom in izkoristkom.
 1. Uredi enačbo reakcije.

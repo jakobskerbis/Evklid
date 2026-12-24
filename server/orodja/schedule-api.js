@@ -96,10 +96,10 @@ export function mountSchedule(app, store, { loadStudent, progress, usage, schedu
       let url = null;
       if (!text) ({ url, text } = await fetchIcs(req.body?.url, { fetchFn, lookup }));
       if (text.length > 3 * 1024 * 1024) return res.status(400).json({ error: "Koledar je prevelik." });
-      const out = parseIcs(text, s.settings);
-      if (!out) return res.status(400).json({ error: "To ni koledar (.ics)." });
-      // Pretekli datumi (npr. kolokviji z začetka semestra) niso več zanimivi.
+      // Pretekli datumi (npr. kolokviji z začetka semestra) in končane ure niso več zanimivi.
       const today = new Date().toISOString().slice(0, 10);
+      const out = parseIcs(text, s.settings, today);
+      if (!out) return res.status(400).json({ error: "To ni koledar (.ics)." });
       res.json({ lessons: out.lessons, events: out.events.filter((e) => e.date >= today), source: url ? { url, label: String(req.body?.label || "").slice(0, 80) } : null });
     } catch (err) {
       res.status(400).json({ error: err.message || "Koledarja ni bilo mogoče prebrati." });
@@ -114,11 +114,11 @@ export function mountSchedule(app, store, { loadStudent, progress, usage, schedu
     if (!cur.source?.url) return res.status(400).json({ error: "Urnik ni povezan s koledarjem." });
     try {
       const { text } = await fetchIcs(cur.source.url, { fetchFn, lookup });
-      const out = parseIcs(text, s.settings);
+      const today = new Date().toISOString().slice(0, 10);
+      const out = parseIcs(text, s.settings, today);
       if (!out) return res.status(400).json({ error: "To ni koledar (.ics)." });
       const hidden = new Set(cur.source.hidden || []);
       const lessons = [...cur.lessons.filter((l) => l.source !== "ics"), ...out.lessons.filter((l) => !hidden.has(l.key))];
-      const today = new Date().toISOString().slice(0, 10);
       const merged = mergeImport({ ...cur, lessons: [] }, { lessons, events: out.events.filter((e) => e.date >= today) });
       schedules.save(s.id, { ...merged, source: { ...cur.source, at: new Date().toISOString() } }, s.settings);
       res.json({ schedule: view(s), courses: courses(s) });

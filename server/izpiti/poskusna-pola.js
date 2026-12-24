@@ -74,7 +74,9 @@ const weakOf = (topics = []) =>
 
 export function mountPoskusnaPola(app, store, { loadStudent }) {
   const db = store.db;
-  // Telo: { paper, pola (številka izpitne pole ali null), points: { "1-A3b": 2, … }, izbira?: ["B1", "B3"], seconds }.
+  // Telo: { paper, pola (številka izpitne pole ali null), points: { "1-A3b": 2, … }, izbira?: ["B1", "B3"], seconds, zacetek? }.
+  // zacetek: čas začetka pisanja (ms, our-paper.js), oznaka pisanja: ponovno shranjevanje po izgubljenem odzivu zamenja
+  // rezultat istega pisanja in ne doda novega (AUDIT-304). Brez njega (starejši odjemalec) je vsak klic nov rezultat.
   app.post("/api/students/:id/exam-sim", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
@@ -87,11 +89,18 @@ export function mountPoskusnaPola(app, store, { loadStudent }) {
     const r = gradeSim(id, paper, pola, given, req.body?.izbira);
     if (!r) return res.status(400).json({ error: "Ta pola nima te izpitne pole." });
     if (r.error) return res.status(400).json({ error: r.error });
-    const today = db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE student_id = ? AND kind = 'pola' AND date(created_at) = date('now')").get(s.id).n;
+    const zacetek = Number.isSafeInteger(req.body?.zacetek) && req.body.zacetek > 0 ? req.body.zacetek : null;
+    const prej =
+      zacetek &&
+      db
+        .prepare("SELECT id FROM sessions WHERE student_id = ? AND kind = 'pola' AND json_extract(params, '$.paper') = ? AND json_extract(params, '$.pola') IS ? AND json_extract(params, '$.zacetek') = ?")
+        .get(s.id, id, pola, zacetek);
+    const today = prej ? 0 : db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE student_id = ? AND kind = 'pola' AND date(created_at) = date('now')").get(s.id).n;
     if (today >= SIM_PER_DAY) return res.status(429).json({ error: "Danes si shranil že veliko pol. Poskusi jutri." });
     const seconds = Math.max(0, Math.min(6 * 3600, Math.round(Number(req.body?.seconds) || 0)));
-    const params = { paper: id, exam: paper.exam, subject: paper.subject, pola, points: r.points, maxPoints: r.maxPoints, percent: r.percent, seconds, topics: r.topics };
-    db.prepare("INSERT INTO sessions (id, student_id, kind, params, plan, finished) VALUES (?, ?, 'pola', ?, '[]', 1)").run(randomUUID(), s.id, JSON.stringify(params));
+    const params = { paper: id, exam: paper.exam, subject: paper.subject, pola, points: r.points, maxPoints: r.maxPoints, percent: r.percent, seconds, topics: r.topics, ...(zacetek && { zacetek }) };
+    if (prej) db.prepare("UPDATE sessions SET params = ? WHERE id = ?").run(JSON.stringify(params), prej.id);
+    else db.prepare("INSERT INTO sessions (id, student_id, kind, params, plan, finished) VALUES (?, ?, 'pola', ?, '[]', 1)").run(randomUUID(), s.id, JSON.stringify(params));
     // Šibke točke: del z manj kot polovico točk je napaka; vsak del enkrat (skupaj z »Imam prav«), največ PAPER_MAX na temo.
     const map = paperTopics(id, paper);
     const perTopic = new Map();

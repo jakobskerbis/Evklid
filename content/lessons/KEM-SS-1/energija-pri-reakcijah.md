@@ -279,7 +279,7 @@ V tabelah je reakcijska entalpija pogosto podana v $\mathrm{kJ/mol}$, kar pomeni
 - Približno $890\,000\,\mathrm{kJ}$.
 ~ Vsak gram tu šteje kot en mol. Mol metana ima $16\,\mathrm{g}$, zato je molov $16$-krat manj.
 + Približno $56\,000\,\mathrm{kJ}$.
-> $n = \dfrac{1000\,\mathrm{g}}{16\,\mathrm{g/mol}} \approx 62{,}5\,\mathrm{mol}$, $Q \approx 62{,}5 \cdot 890\,\mathrm{kJ} \approx 56\,000\,\mathrm{kJ}$.
+> $n = \dfrac{1000\,\mathrm{g}}{16\,\mathrm{g/mol}} = 62{,}5\,\mathrm{mol}$, $Q = 62{,}5 \cdot 890\,\mathrm{kJ} \approx 56\,000\,\mathrm{kJ}$.
 
 ? Zakaj postane hladilna obloga z amonijevim nitratom mrzla?
 - Ker se pri raztapljanju sprošča mraz.

@@ -129,8 +129,8 @@ export const DODATNE_VRZELI_MAT = [
           [`A = ${setTex(A)}`, `B = ${setTex(B)}`], [presek ? "A \\cap B" : "A \\cup B"],
           presek ? "A \\cap B = \\{x;\\ x \\in A \\text{ in } x \\in B\\}" : "A \\cup B = \\{x;\\ x \\in A \\text{ ali } x \\in B\\}",
           presek
-            ? [`Skupni elementi: $A \\cap B = ${setTex(P)}$ (večkratniki števila ${lcm(a, b)}).`, `Presek ima $${P.length}$ elementov.`]
-            : [`$A \\cup B = ${setTex(U)}$`, `Skupnih elementov $${setTex(P)}$ ne štejemo dvakrat.`, `Unija ima $${U.length}$ elementov.`],
+            ? [`Skupni elementi: $A \\cap B = ${setTex(P)}$ (večkratniki števila ${lcm(a, b)}).`, `Presek ima $${P.length}$ ${verbOf(P.length, "element", "elementa", "elemente", "elementov")}.`]
+            : [`$A \\cup B = ${setTex(U)}$`, `Skupnih elementov $${setTex(P)}$ ne štejemo dvakrat.`, `Unija ima $${U.length}$ ${verbOf(U.length, "element", "elementa", "elemente", "elementov")}.`],
         );
       }
       if (level === 2 && k === 1) {
@@ -142,7 +142,7 @@ export const DODATNE_VRZELI_MAT = [
         ];
         const c = r.int(2, 6), a = c + r.int(3, 9), b = c + r.int(3, 8), U = a + b - c, N = U + r.int(1, 6), x = r.pick(CTX);
         return T(
-          `V razredu je ${N} učencev. ${a} jih ${x[0]}, ${b} jih ${x[1]}, ${c} pa ${c >= 5 ? `jih ${x[2]}` : vb(c, x[2])}. Koliko učencev ${x[3]}?`,
+          `V razredu ${verbOf(N, "je", "sta", "so")} ${nOf(N, "učenec", "učenca", "učenci", "učencev")}. ${a} jih ${x[0]}, ${b} jih ${x[1]}, ${c} pa ${c >= 5 ? `jih ${x[2]}` : vb(c, x[2])}. Koliko učencev ${x[3]}?`,
           num(N - U, "", null, [M(N - a - b, `Učence, ki ${vb(3, x[2])}, si odštel dvakrat. Šteti jih moraš le enkrat.`), M(U, "To je število učencev v uniji (vsaj eno od obojega). Odšteti ga moraš od vseh učencev."), M(N - a - b - c, "Presek moraš k vsoti prišteti nazaj, ne odšteti.")]),
           "Nariši Vennov diagram: v presek zapiši tiste z obojim, nato izračunaj, koliko jih je vsaj v enem krogu.",
           [`n = ${N}`, `n(A) = ${a}`, `n(B) = ${b}`, `n(A \\cap B) = ${c}`], [tt("zunaj obeh krogov")],
@@ -177,8 +177,8 @@ export const DODATNE_VRZELI_MAT = [
       if (level === 3 && k === 1) {
         const c = r.int(2, 7), a = c + r.int(3, 10), b = c + r.int(3, 9), U = a + b - c, d = r.int(1, 6), N = U + d;
         return T(
-          `V razredu je ${N} učencev. ${a} jih rado bere, ${b} jih rado riše, ${d} pa ${verbOf(d, "ne mara", "ne marata", "ne marajo")} ne branja ne risanja. Koliko učencev rado bere in riše?`,
-          num(c, "", null, [M(a + b - N, `Si pozabil na ${nOf(d, "učenca", "učenca", "učence", "učencev")}, ki ne marajo ničesar od tega? Niso v nobenem krogu.`), M(U, "To je število učencev, ki imajo radi vsaj eno. Iščemo presek."), M(N - d - a, "To je število tistih, ki le radi rišejo.")]),
+          `V razredu ${verbOf(N, "je", "sta", "so")} ${nOf(N, "učenec", "učenca", "učenci", "učencev")}. ${a} jih rado bere, ${b} jih rado riše, ${d} pa ${verbOf(d, "ne mara", "ne marata", "ne marajo")} ne branja ne risanja. Koliko učencev rado bere in riše?`,
+          num(c, "", null, [M(a + b - N, `Si pozabil na ${nOf(d, "učenca", "učenca", "učence", "učencev")}, ki ${verbOf(d, "ne mara", "ne marata", "ne marajo")} ničesar od tega? ${verbOf(d, "Ni", "Nista", "Niso")} v nobenem krogu.`), M(U, "To je število učencev, ki imajo radi vsaj eno. Iščemo presek."), M(N - d - a, "To je število tistih, ki le radi rišejo.")]),
           "Najprej izračunaj, koliko učencev je v vsaj enem krogu Vennovega diagrama.",
           [`n = ${N}`, `n(A) = ${a}`, `n(B) = ${b}`, `${tt("nobeno")} = ${d}`], ["n(A \\cap B)"],
           "n(A \\cup B) = n(A) + n(B) - n(A \\cap B)",
@@ -714,7 +714,7 @@ export const DODATNE_VRZELI_MAT = [
             "Izraz pod korenom mora biti nenegativen. Reši neenačbo.",
             [`f(x) = \\sqrt{${n * n} - x^2}`], [tt("število celih števil")],
             `${n * n} - x^2 \\ge 0`,
-            [`$x^2 \\le ${n * n} \\Rightarrow -${n} \\le x \\le ${n}$`, `Cela števila od $-${n}$ do $${n}$: $${2 * n + 1}$ števil.`],
+            [`$x^2 \\le ${n * n} \\Rightarrow -${n} \\le x \\le ${n}$`, `Cela števila od $-${n}$ do $${n}$: $${2 * n + 1}$ ${verbOf(2 * n + 1, "število", "števili", "števila", "števil")}.`],
           );
         }
         const a = r.int(-6, 3), b = a + r.int(2, 9);
@@ -1079,7 +1079,7 @@ export const DODATNE_VRZELI_MAT = [
         const direct = range(1, m).reduce((s, j) => s + term(j), 0);
         return T(
           `Trditev: $${lhs} = ${rhs}$. Preveri jo za $n = ${m}$: izračunaj vrednost leve strani.`,
-          num(direct, "", null, [M(direct - term(m), "Vsota ima člene od 1 do n, zadnjega ne izpusti."), M(direct + term(m + 1), `Sešteti moraš le ${m} členov.`)]),
+          num(direct, "", null, [M(direct - term(m), "Vsota ima člene od 1 do n, zadnjega ne izpusti."), M(direct + term(m + 1), `Sešteti moraš le ${nOf(m, "člen", "člena", "člene", "členov")}.`)]),
           "Zapiši vse člene vsote in jih seštej. Rezultat primerjaj z desno stranjo.",
           [`n = ${m}`], [tt("leva stran")], `${lhs} = ${rhs}`,
           [`Leva stran: $${range(1, m).map(term).join(" + ")} = ${direct}$`, `Desna stran: $${F(m)}$, torej trditev za $n = ${m}$ velja.`],

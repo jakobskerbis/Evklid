@@ -38,10 +38,10 @@ export const SKUPINE = {
       opisOs: "Veliki deli možganske skorje; vsak ima svoje naloge.",
       opis: "Čelni (gibanje, načrtovanje, govor), temenski (tip, prostor), senčni (sluh, spomin) in zatilni (vid); otok in limbični reženj sta v globini (okus, čustva, spomin).",
       opisStudij: "Meje: osrednja brazda (čelni/temenski), stranska brazda (senčni), temensko-zatilna brazda. Primarne skorje: motorična (Brodmann 4), somatosenzorična (3-1-2), slušna (41), vidna (17)." },
-    { id: "medmozgani", deli: ["talamus", "hipotalamus"], sinonimi: ["diencefalon", "vmesni možgani"],
+    { id: "medmozgani", deli: ["talamus", "hipotalamus", "cesarika"], sinonimi: ["diencefalon", "vmesni možgani"],
       opisOs: "Del sredi možganov, ki prenaša sporočila in uravnava telo.",
-      opis: "Talamus je postaja za skoraj vse čutne poti do skorje, hipotalamus uravnava telesno temperaturo, lakoto, žejo in hormone (prek hipofize).",
-      opisStudij: "Diencephalon obdaja tretji ventrikel; talamus ima jedrne skupine (VPL/VPM za tip, LGN za vid, MGN za sluh), hipotalamus je s hipofizo povezan prek infundibula (oksitocin, ADH, sproščajoči hormoni)." },
+      opis: "Talamus je postaja za skoraj vse čutne poti do skorje, hipotalamus uravnava telesno temperaturo, lakoto, žejo in hormone (prek hipofize), češerika pa ritem spanja.",
+      opisStudij: "Diencephalon obdaja tretji ventrikel; talamus ima jedrne skupine (VPL/VPM za tip, LGN za vid, MGN za sluh), hipotalamus je s hipofizo povezan prek infundibula (oksitocin, ADH, sproščajoči hormoni); češerika je del epitalamusa." },
   ],
   "organ-oko": [
     { id: "lomni-deli", deli: ["rozenica", "leca", "steklovina"], sinonimi: ["optični deli", "deli, ki lomijo svetlobo"],

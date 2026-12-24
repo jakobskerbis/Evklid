@@ -27,7 +27,7 @@ Radijski valovi ne potujejo s hitrostjo zvoka, ampak s **hitrostjo svetlobe** $c
 
 $$s = c \cdot t$$
 
-Ena razdalja pove le, da si nekje na površju namišljene krogle s satelitom v središču. Če pozna razdalje do vsaj štirih satelitov hkrati, telefon najde edino točko, ki ustreza vsem (četrti satelit je potreben, ker ura v telefonu ni tako natančna kot satelitske). Tam je modra pika.
+Ena razdalja pove le, da si nekje na površju namišljene krogle s satelitom v središču. Če pozna razdalje do vsaj štirih satelitov hkrati (ti ne smejo vsi ležati v isti ravnini), telefon najde edino točko, ki ustreza vsem (četrti satelit je potreben, ker ura v telefonu ni tako natančna kot satelitske). Tam je modra pika.
 
 :::premisli
 Ura na satelitu zaostaja za eno milijoninko sekunde ($0{,}000\,001\,\mathrm{s}$). Napovej: za koliko se zmoti izračunana razdalja? In koliko bi se, če bi signal potoval s hitrostjo zvoka?
@@ -179,7 +179,7 @@ $A_\mathrm{k} = 2\,\mathrm{kW} \cdot 5\,\mathrm{h} = 10\,\mathrm{kWh}$. Število
 
 ## Drugače: Bolj natančno
 
-**GPS.** Tri razdalje bi zadoščale za lego, če bi bila ura v telefonu popolna. Ni, zato telefon s četrtim satelitom izračuna še, za koliko se njegova ura zmoti. Ure na satelitih so atomske. Na višini satelitov čas teče malenkost drugače kot na tleh (to razloži teorija relativnosti), zato jih sproti popravljajo.
+**GPS.** Tri razdalje bi zadoščale za lego, če bi bila ura v telefonu popolna: ustrezata jim le dve točki, ena od njiju pa je daleč od tal. Ura v telefonu pa ni popolna, zato telefon s četrtim satelitom izračuna še, za koliko se njegova ura zmoti. Ure na satelitih so atomske. Na višini satelitov čas teče malenkost drugače kot na tleh (to razloži teorija relativnosti), zato jih sproti popravljajo.
 
 **Laser.** Atomi v laserju dobijo energijo (npr. iz električnega toka). Foton, ki gre mimo vzbujenega atoma, ga spodbudi, da izseva še en povsem enak foton: iste barve, v isti smeri, v istem taktu. Zrcali ta proces ponavljata, zato se svetloba krepi. CD bere nevidna infrardeča svetloba, Blu-ray pa modro-vijolična, ki jo lahko zberemo v manjšo piko.
 

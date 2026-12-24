@@ -143,7 +143,7 @@ $N_2 = 37 - 17 = 20$ nevtronov, dva več kot prvi atom; zato je tudi masno štev
 
 ## Pogoste napake
 
-- **»Zgornje število so protoni.«** Pri $^{23}_{11}\mathrm{Na}$ učenec reče, da ima natrij $23$ protonov. Zgoraj je masno število, ki šteje protone in nevtrone skupaj. Popravek: protoni so spodnje, manjše število $Z$.
+- **»Zgornje število so protoni.«** Pri $^{23}_{11}\mathrm{Na}$ učenec reče, da ima natrij $23$ protonov. Zgoraj je masno število, ki šteje protone in nevtrone skupaj. Popravek: protoni so spodnje število $Z$.
 - **»Nevtronov je toliko, kot je masno število.«** Masno število šteje vse nukleone, ne le nevtronov. Popravek: od masnega števila odštej protone, $N = A - Z$; nikoli ne seštevaj $A + Z$.
 - **»Elektronov je toliko kot protonov, torej prispevajo enako maso.«** Število je enako, masa pa ne: elektron ima približno $\frac{1}{1836}$ mase protona. Popravek: maso atoma določajo nukleoni, zato elektronov ne štejemo v $A$.
 - **»Več nevtronov pomeni drug element.«** Nevtroni spremenijo le maso atoma. Popravek: element določa samo število protonov; atomi z različnim $N$ in enakim $Z$ so izotopi istega elementa.

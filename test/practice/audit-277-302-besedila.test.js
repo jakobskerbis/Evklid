@@ -111,7 +111,7 @@ test("AUDIT-278: vmesni rezultati v zgledih dajo izpisani in sprejeti odgovor", 
   };
   preveri("exk-kinetics", "en", /activation energy, in kJ/, String.raw`8\.314 \\cdot ${D}\}\{${D} \\times 10\^\{-5\}\} \\approx ${D} \\times 10\^3\\ \\text\{J/mol\} = ${D}\\ \\text\{kJ`, ([a, b]) => (831.4 * a) / b, 1);
   preveri("exg-fiz-elasticity", "en", /supports a .* kg mass/, String.raw`\\dfrac\{${D} \\cdot ${D}\}\{${D} \\times 10\^\{-7\} \\cdot ${D} \\times 10\^\{11\}\} \\approx ${D} \\times 10\^\{-3\}\\ \\text\{m\} = ${D}\\ \\text\{mm`, ([F, L, A, Y]) => (F * L) / (A * Y * 10), 2);
-  preveri("exf-energy", "en", /megajoules/, String.raw`W = ${D} \\cdot ${D} \\approx ${D} \\times 10\^6\\ \\text\{J\} = ${D}\\ \\text\{MJ`, ([F, s]) => (F * s) / 1e6, 1);
+  preveri("exf-energy", "en", /megajoules/, String.raw`W = ${D} \\cdot ${D} (?:=|\\approx) ${D} \\times 10\^6\\ \\text\{J\} = ${D}\\ \\text\{MJ`, ([F, s]) => (F * s) / 1e6, 1);
   preveri("tek-fiz-lorentz", "sl", /obhodni čas/, String.raw`${S} \\cdot 10\^\{-(?:9|12)\}\\ \\mathrm\{s\} = ${S}\\ \\mathrm\{[np]s\}`, ([a]) => a, 1);
   const EL = String.raw`= ${S} \\cdot ${S}\\ \\mathrm\{g\} \\approx ${S}\\ \\mathrm\{g\} = ${S}\\ \\mathrm\{mg\}\$\n\$\\gamma = \\dfrac\{${S}\\ \\mathrm\{mg\}\}\{${S}\\ \\mathrm\{L\}\} (?:=|\\approx) ${S}\\ \\mathrm\{mg/L`;
   preveri("dod-kem-ss-2-elektroliti-ionske-reakcije", "sl", /masna koncentracija ionov/, EL, ([, , , , m, V]) => m / V, 0);
