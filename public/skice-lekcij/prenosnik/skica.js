@@ -47,7 +47,7 @@ SKICE.smer = (root) => {
     let a = `<rect class="ploskev" x="${x0}" y="${Y(65)}" width="${n(xA - x0)}" height="${Y(0) - Y(65)}"/>`;
     for (let t = 0; t <= 60; t += 10) a += `<path class="mr" d="M${x0} ${Y(t)}H${W - 56}"/>` + (t % 20 ? "" : T(20, Y(t) + 4.5, t, "de mu"));
     a += `<path class="os" d="M${x0} ${Y(65)}V${Y(0)}H${W - 56}"/><path class="rob" d="M${n(xA)} ${Y(65)}V${Y(0)}"/>` + T(4, 15, "T (°C)", "mu");
-    for (let v = 0; v <= 0.6; v += 0.2) a += `<path class="os" d="M${n(X(v))} ${Y(0)}v5"/>` + T(X(v), Y(0) + 19, st(v, v ? 1 : 0), "sr mu");
+    for (let v = 0; v < 0.7; v += 0.2) a += `<path class="os" d="M${n(X(v))} ${Y(0)}v5"/>` + T(X(v), Y(0) + 19, st(v, v ? 1 : 0), "sr mu");
     a += T(X(0.3), Y(0) + 38, "površina od vstopa tople vode (m²)", "sr mu");
     a += `<path class="mes" d="M${x0} ${Y(TM)}H${W - 56}"/>`;
     const N = 60;
@@ -71,23 +71,23 @@ SKICE.smer = (root) => {
     a += T(xA + 11, Y(s.tt2) + 4.5 - razmik, st(s.tt2), "k t-top ob") + T(xA + 11, Y(hD) + 4.5 + razmik, st(hD), "k t-hla ob");
     svg.innerHTML = a;
 
-    el.querySelector("output").textContent = `${st(A, 3)} m²`;
+    el.querySelector("output").textContent = `${st(A, 3)} m²`;
     drs.setAttribute("aria-valuetext", `${st(A, 3)} kvadratnega metra`);
     el.querySelectorAll("[data-n]").forEach((b) => b.setAttribute("aria-pressed", (b.dataset.n === "proti") === proti));
-    m("t", `${st(s.tt2)} °C`);
-    m("h", `${st(s.th2)} °C`);
-    m("k", `${st(s.d1)} in ${st(s.d2)} K`);
-    m("l", `${st(s.ln)} K`);
-    m("f", `${st(s.F / 1000, 2)} kW`);
-    const r = s.th2 - s.tt2;
+    m("t", `${st(s.tt2)} °C`);
+    m("h", `${st(s.th2)} °C`);
+    m("k", `${st(s.d1)} in ${st(s.d2)} K`);
+    m("l", `${st(s.ln)} K`);
+    m("f", `${st(s.F / 1000, 2)} kW`);
+    const r = +s.th2.toFixed(1) - +s.tt2.toFixed(1); // ujema se z izpisanima temperaturama
     const nacin = proti ? "Protitok" : "Sotok";
-    svg.setAttribute("aria-label", `${nacin}, površina ${st(A, 3)} m². Topla voda se ohladi s 60 °C na ${st(s.tt2)} °C, hladna se segreje s 15 °C na ${st(s.th2)} °C. Črtkana vodoravna črta je temperatura mešanice, 30 °C.`);
+    svg.setAttribute("aria-label", `${nacin}, površina ${st(A, 3)} m². Topla voda se ohladi s 60 °C na ${st(s.tt2)} °C, hladna se segreje s 15 °C na ${st(s.th2)} °C. Črtkana vodoravna črta je temperatura mešanice, 30 °C.`);
     el.querySelector(".stanje").textContent =
       Math.abs(r) < 0.05
-        ? `${nacin}: izstopni temperaturi sta praktično enaki, ${st(s.tt2)} °C.`
+        ? `${nacin}: izstopni temperaturi sta praktično enaki, ${st(s.tt2)} °C.`
         : r > 0
-          ? `${nacin}: hladna voda izstopi za ${st(r)} K toplejša od izstopajoče tople.`
-          : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople.${proti ? "" : " Dodatna površina to razliko manjša, prehiteti pa je ne more."}`;
+          ? `${nacin}: hladna voda izstopi za ${st(r)} K toplejša od izstopajoče tople.`
+          : `${nacin}: hladna voda izstopi za ${st(-r)} K hladnejša od izstopajoče tople.${proti ? "" : " Dodatna površina to razliko manjša, prehiteti pa je ne more."}`;
   };
 
   drs.addEventListener("input", slika);

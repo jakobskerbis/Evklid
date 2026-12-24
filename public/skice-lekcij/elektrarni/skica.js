@@ -20,8 +20,12 @@ SKICE.dnevi = (root) => {
   const sloj = () => svg.appendChild(document.createElementNS(NS, "g"));
   const spodaj = sloj();
   const bloki = VETER.map(sloj);
+  // Črta povprečja je nad bloki, številke blokov pa nad črto.
+  const crta = sloj();
+  const stevilke = VETER.map(sloj);
   const zgoraj = sloj();
-  zgoraj.style.pointerEvents = "none";
+  for (const g of [crta, ...stevilke, zgoraj]) g.style.pointerEvents = "none";
+  stevilke.forEach((g) => g.setAttribute("class", "stevilka"));
 
   const eS = pov(SONCE);
   const eV = pov(VETER);
@@ -65,12 +69,13 @@ SKICE.dnevi = (root) => {
     a += `<path class="os" d="M${z.x0} ${z.Y(0)}H${z.W - 6}"/>` + T(8, 14, "energija (MWh)", "mu");
     a += T(z.x0, z.Y(0) + 41, "produkt odmikov sonca in vetra:", "mu");
     spodaj.innerHTML = a;
-    zgoraj.innerHTML =
-      `<path class="pov" d="M${z.x0} ${n(z.Y(e))}H${z.W - 6}"/>` + vsote.map((v, i) => T(z.X(i), z.Y(v) - 7, v, "sr k ob")).join("");
+    crta.innerHTML = `<path class="pov" d="M${z.x0} ${n(z.Y(e))}H${z.W - 6}"/>`;
+    zgoraj.innerHTML = vsote.map((v, i) => T(z.X(i), z.Y(v) - 7, v, "sr k ob")).join("");
     bloki.forEach((b, i) => {
       const dan = red.indexOf(i);
       const x = vleka?.blok === i ? vleka.x : z.X(dan);
-      b.style.transform = `translate(${n(x)}px, ${n(z.Y(vsote[dan]))}px)`;
+      b.style.transform = stevilke[i].style.transform = `translate(${n(x)}px, ${n(z.Y(vsote[dan]))}px)`;
+      stevilke[i].classList.toggle("vleka", vleka?.blok === i);
       b.setAttribute("aria-valuenow", dan + 1);
       b.setAttribute("aria-valuetext", `dan ${dan + 1}, sonce ${SONCE[dan]}, skupaj ${vsote[dan]} MWh`);
     });
@@ -82,8 +87,8 @@ SKICE.dnevi = (root) => {
     el.querySelector(".stanje").textContent = nic
       ? "Kovarianca je 0: disperzija vsote je natanko 8 + 2,8 = 10,8."
       : k < 0
-        ? `Kovarianca je negativna: veter pretežno blaži nihanje sonca, zato je disperzija vsote ${st(d)} manjša od 10,8.`
-        : `Kovarianca je pozitivna: veter pretežno ojača nihanje sonca, zato je disperzija vsote ${st(d)} večja od 10,8.`;
+        ? `Kovarianca je negativna: veter pretežno blaži nihanje sonca. Disperzija vsote je ${st(d)}, vsota disperzij pa 10,8.`
+        : `Kovarianca je pozitivna: veter pretežno ojača nihanje sonca. Disperzija vsote je ${st(d)}, vsota disperzij pa 10,8.`;
   };
 
   const risi = (W) => {
@@ -105,7 +110,8 @@ SKICE.dnevi = (root) => {
         crte += `M${n(xa - b / 2)} ${n(ya)}L${n(xb - b / 2)} ${n(yb)}`;
       }
       g.innerHTML =
-        `<rect class="veter" x="${n(-b / 2)}" y="0" width="${n(b)}" height="${h}" rx="4"/><path class="crte" d="${crte}"/>` +
+        `<rect class="veter" x="${n(-b / 2)}" y="0" width="${n(b)}" height="${h}" rx="4"/><path class="crte" d="${crte}"/>`;
+      stevilke[i].innerHTML =
         `<rect x="-19" y="${h / 2 - 11}" width="38" height="22" rx="11" style="fill:var(--surface)"/>` +
         T(0, h / 2 + 5, VETER[i], "sr k") +
         `<path d="M-11 ${h / 2 - 4}l-4 4l4 4M11 ${h / 2 - 4}l4 4l-4 4" style="fill:none;stroke:var(--accent);stroke-width:2"/>`;

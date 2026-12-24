@@ -23,9 +23,10 @@
 .il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
 .il .sonce{fill:var(--s-sonce)}.il .veter{fill:var(--s-veter);stroke:var(--accent);stroke-width:1.5}.il .crte{fill:none;stroke:var(--s-crta);stroke-width:2}
 .il .pas{fill:var(--s-pas)}.il .pov{stroke:var(--s-vij);stroke-width:2;stroke-dasharray:6 4;fill:none}.il .t-vij{fill:var(--s-vij)}
-.skica .prijem{cursor:grab;touch-action:pan-y;outline:none;transition:transform .18s}.skica .prijem *{touch-action:pan-y}
-.skica .prijem.vleka{cursor:grabbing;transition:none}
+.skica .prijem{cursor:grab;touch-action:pan-y;outline:none}.skica .prijem,.skica .stevilka{transition:transform .18s}.skica .prijem *{touch-action:pan-y}
+.skica .prijem.vleka{cursor:grabbing}.skica .vleka{transition:none}
 .skica .prijem:focus-visible .veter{stroke:var(--text);stroke-width:3.5}
-@media (prefers-reduced-motion: reduce){.skica .prijem{transition:none}}
+@media (prefers-reduced-motion: reduce){.skica .prijem,.skica .stevilka{transition:none}}
+.skica .oder{max-width:680px;margin-inline:auto}
 .skica .legenda{margin:0;padding:6px 16px 0;font-size:14px;line-height:1.5;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
 .skica .legenda span{display:inline-flex;align-items:center;gap:6px}.skica .legenda svg{flex:none;width:22px;height:14px}

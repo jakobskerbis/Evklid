@@ -124,7 +124,11 @@ napis: 0,97; 34 | 15 K | levo
 podnapis: Sotok pri istih vstopnih in izstopnih temperaturah
 :::
 
-V sotoku se temperaturi bližata skupni vrednosti, zato hladna tekočina na izstopu **nikoli ne preseže** tople. V protitoku izstopajoča hladna tekočina sreča toplo ob njenem vstopu, zato ta omejitev odpade.
+V sotoku se temperaturi bližata skupni vrednosti, zato hladna tekočina na izstopu **nikoli ne preseže** tople. V protitoku izstopajoča hladna tekočina sreča toplo ob njenem vstopu, zato ta omejitev odpade. Preveri na isti cevi, tokrat s stalnima pretokoma in vstopnima temperaturama: povečuj površino v obeh načinih in opazuj izstopa. V sotoku se ustavita tik ob $30\,^\circ\mathrm{C}$, v protitoku hladna voda toplo prehiti pri približno $0{,}26\,\mathrm{m^2}$.
+
+:::skica prenosnik/smer
+opis: Interaktivna skica. Laboratorijska dvojna cev s površino 0,128 m² v protitoku: topla voda se ohladi s 60 °C na 40 °C, hladna se segreje s 15 °C na 25 °C. Učenec spreminja površino in preklaplja med protitokom in sotokom. V sotoku se izstopni temperaturi približujeta 30 °C, v protitoku je pri 0,6 m² hladna voda na izstopu pri 34,9 °C, topla pa pri 20,2 °C.
+:::
 
 **Izrek.** Pri istih vstopnih in izstopnih temperaturah, za katere sta mogoča oba načina, je $\Delta T_\mathrm{ln}$ v protitoku večja kot v sotoku, če se spremenita temperaturi obeh tekočin. Če se ena ne spreminja (kondenzacija, vrenje), sta enaki. Dokaz je v razdelku Za izpit.
 

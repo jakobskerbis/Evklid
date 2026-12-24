@@ -44,7 +44,7 @@ Pri alkoholu oksidacija zahteva odcep vodika z ogljika, ki nosi $\mathrm{OH}$; t
 :::risba skica
 opis: Shema Williamsonove sinteze. Levo stojita natrijev fenoksid in 2-kloroetanol, puščica proti desni je označena z odcepom natrijevega klorida, desno je produkt 2-fenoksietanol. Pod puščico piše, da kisik fenoksida napade ogljik z nasprotne strani od klora.
 območje: 0; 0 .. 16; 5
-enota: 40
+enota: 20
 napis: 3,6; 3,4 | C_6H_5–O⁻ Na⁺  +  Cl–CH_2CH_2–OH | sredina
 puščica: 7,4; 3,4 -> 9,4; 3,4 | – NaCl | nad | modra
 napis: 12,6; 3,4 | C_6H_5–O–CH_2CH_2–OH | sredina
@@ -209,8 +209,8 @@ Natančno definiraj bazičnost amina prek $\text{p}K_\text{a}$ konjugirane kisli
 
 1. **Definicija.** Baza $\mathrm{B}$ sprejme proton; jakost merimo s $K_\text{a}$ njene konjugirane kisline, $\mathrm{BH^+} \rightleftharpoons \mathrm{B} + \mathrm{H^+}$. Večji $\text{p}K_\text{a}(\mathrm{BH^+})$ pomeni močnejšo bazo, ker konjugirana kislina teže odda proton.
 2. **Izpeljava.** Iz $K_\text{a} = [\mathrm{B}][\mathrm{H^+}]/[\mathrm{BH^+}]$ sledi $[\mathrm{BH^+}]/[\mathrm{B}] = [\mathrm{H^+}]/K_\text{a} = 10^{\text{p}K_\text{a}-\text{pH}}$, zato $f = 1/(1+10^{\text{p}K_\text{a}-\text{pH}})$.
-3. Alkilamin pri pH $7{,}4$: eksponent $9{,}7 - 7{,}4 = 2{,}3$, $10^{2{,}3} = 199{,}5$, torej $f = 1/200{,}5 = 0{,}004988$.
-4. Anilin: eksponent $4{,}6 - 7{,}4 = -2{,}8$, $10^{-2{,}8} = 0{,}001585$, torej $f = 1/1{,}001585 = 0{,}99842$.
+3. Alkilamin pri pH $7{,}4$: eksponent $9{,}7 - 7{,}4 = 2{,}3$; $10^{2{,}3} = 199{,}5$, torej $f = 1/200{,}5 = 0{,}004988$.
+4. Anilin: eksponent $4{,}6 - 7{,}4 = -2{,}8$; $10^{-2{,}8} = 0{,}001585$, torej $f = 1/1{,}001585 = 0{,}99842$.
 5. Razmerje: $0{,}99842/0{,}004988 = 200{,}2$, torej je anilin pri tem pH približno $200$-krat bolj v nenabiti obliki.
 6. **Utemeljitev.** Pri anilinu je prosti elektronski par delno delokaliziran v aromatski obroč (resonančne strukture z negativnim nabojem v orto in para legi). Protonacija to delokalizacijo ukine, zato je energijsko manj ugodna, anilinijev ion pa lažje odda proton: $\text{p}K_\text{a}$ pade s $9{,}7$ na $4{,}6$, kar je razlika $5{,}1$ enote oziroma faktor $1{,}3 \cdot 10^{5}$ v $K_\text{a}$.
 7. Amid: prosti par dušika je v konjugaciji s karbonilno skupino (vez $\mathrm{C{-}N}$ ima delni značaj dvojne vezi, dušik je planaren). Protonacija bi to konjugacijo uničila, zato se amid protonira na kisiku in šele pri močno kislem pH; kot baza v vodi se ne obnaša. Zato je v aminu dušik nukleofil, v amidu pa ne.

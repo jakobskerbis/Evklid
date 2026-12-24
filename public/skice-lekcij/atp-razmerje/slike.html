@@ -1,0 +1,13 @@
+<template id="crpalka">
+<section class="skica" aria-label="Skica: Kdaj ATP še poganja črpalko">
+<div class="glava"><b class="ime">Kdaj ATP še poganja črpalko?</b><p><b>Napovej:</b> v mišici ostane le desetina ATP, ADP in P<sub>i</sub> pa se ne spremenita. Se kalcijeva črpalka ustavi? <span class="navod">Preizkusi, nato se vrni v mirovanje in črpalko ustavi, ne da bi se dotaknil ATP.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 370" role="img"></svg></div>
+<label class="drs"><span>[ATP]<output data-o="0"></output></span><input type="range" data-v="0" min="0" max="15" step="1" value="9"></label>
+<label class="drs"><span>[ADP]<output data-o="1"></output></span><input type="range" data-v="1" min="0" max="15" step="1" value="1"></label>
+<label class="drs"><span>[P<sub>i</sub>]<output data-o="2"></output></span><input type="range" data-v="2" min="0" max="15" step="1" value="8"></label>
+<div class="upr"><button type="button" data-g="mir">Mišica v mirovanju</button><button type="button" data-g="std">Standardni pogoji: vse 1 mol/L</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span><i>Q</i> = [ADP][P<sub>i</sub>]/[ATP]</span><b data-m="q"></b></div><div><span>Δ<i>G</i> hidrolize ATP v kJ/mol</span><b data-m="g"></b></div><div><span>Rezerva črpalke v kJ/mol</span><b data-m="r"></b></div></div>
+<p class="opazi"><b>Opazi:</b> desetkrat manj ATP, desetkrat več ADP ali desetkrat več P<sub>i</sub> naredi isto: Δ<i>G</i> se premakne za 5,9 kJ/mol proti ničli. Vez v ATP je ves čas enaka. Delo omogoča razdalja med <i>Q</i> in ravnotežjem <i>K</i>′.<small>Računano pri 37 °C z Δ<i>G</i>°′ = −30,5 kJ/mol; <i>K</i>′ je pri tej temperaturi okoli 1,4 · 10⁵. Črpalka z enim ATP prenese dva iona Ca²⁺ proti 10 000-krat večji koncentraciji, za kar potrebuje najmanj 47,5 kJ/mol. Začetne vrednosti so zaokrožene za mišico v mirovanju. Koncentracij nad nekaj deset mmol/L v celici ni; dodane so, da prideš do standardnih pogojev.</small></p>
+</section>
+</template>

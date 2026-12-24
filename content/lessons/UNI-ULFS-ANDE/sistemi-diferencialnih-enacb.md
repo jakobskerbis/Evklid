@@ -155,12 +155,12 @@ $$\vec x_p = \Phi(t)\int \Phi^{-1}(t)\vec f(t)\,dt.$$
 
 | Lastne vrednosti | Fazni portret |
 |---|---|
-| realni, enak predznak | vozel |
-| realni, nasproten predznak | sedlo, nestabilno |
+| realni, $\lambda_1\lambda_2 > 0$ | vozel |
+| realni, $\lambda_1\lambda_2 < 0$ | sedlo |
 | $\alpha \pm i\beta$, $\alpha \neq 0$ | spirala |
 | $\pm i\beta$ | središče |
 
-Pri središču so trajektorije sklenjene krivulje. Podjetji iz uvoda imata sedlo: ena smer se umirja, druga beži. Ker je determinanta $-3$ negativna, negativna sled ne pomaga.
+Sedlo je vedno nestabilno. Pri središču so trajektorije sklenjene krivulje. Podjetji iz uvoda imata sedlo: ena smer se umirja, druga beži. Ker je determinanta $-3$ negativna, negativna sled ne pomaga.
 
 ## Rešeni primeri
 
@@ -255,7 +255,11 @@ $\det(A - \lambda I) = 0$; pri $\lambda = \alpha + i\beta$ in $\vec v = \vec p +
 4. Število $-2$ ni lastna vrednost (ta je $-2 \pm i$), zato zadošča $\vec x_p = (w_1, w_2)e^{-2t}$. Vstavimo: $3w_1 - 2w_2 = -1$ in $5w_1 - 3w_2 = 0$.
 5. Rešitev tega sistema je $w_1 = 3$, $w_2 = 5$.
 6. Začetni pogoj uporabimo na celotni rešitvi: $2C_1 + 3 = 3$ da $C_1 = 0$. Iz $3C_1 - C_2 + 5 = 0$ sledi $C_2 = 5$.
-7. Dobimo $x = (3 + 10\sin t)e^{-2t}$ in $y = (5 + 15\sin t - 5\cos t)e^{-2t}$.
+7. Dobimo
+
+   $$x = (3 + 10\sin t)e^{-2t}$$
+
+   $$y = (5 + 15\sin t - 5\cos t)e^{-2t}$$
 8. Preizkus v $t = 0$: iz enačbe je $x'(0) = 3 - 0 + 1 = 4$, iz rešitve $10 - 6 = 4$.
 9. Odgovor: temperatura najprej še naraste (na okoli $3{,}34\,\mathrm{K}$ po $0{,}19$ minute, ker ventil zamuja), nato gresta obe količini proti nič. Hlajenje reaktor umiri.
 
@@ -272,7 +276,9 @@ $x' = -2x - y$, $y' = -x - 2y$; $\vec x = C_1\vec v_1e^{\lambda_1t} + C_2\vec v_
 
 **Rešitev:**
 
-1. Sled je $-4$, determinanta $4 - 1 = 3$, zato je $\lambda^2 + 4\lambda + 3 = (\lambda+1)(\lambda+3)$.
+1. Sled je $-4$, determinanta $4 - 1 = 3$, zato je
+
+   $$\lambda^2 + 4\lambda + 3 = (\lambda+1)(\lambda+3).$$
 2. Za $\lambda = -1$ je $\vec v_1 = (1, -1)$, za $\lambda = -3$ je $\vec v_2 = (1, 1)$.
 3. Določi konstanti in presodi, kateri člen ostane zadnji:
 
@@ -355,7 +361,11 @@ Pri simulaciji leta sonde program sprejme le sisteme prvega reda. (a) Natančno 
 
 **Rešitev:**
 
-1. (a) Trditev: funkcija $y$ reši $y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = f$ natanko tedaj, ko vektor $(y, y', \ldots, y^{(n-1)})$ reši sistem $x_i' = x_{i+1}$ za $i < n$ in $x_n' = -a_0x_1 - \cdots - a_{n-1}x_n + f$.
+1. (a) Trditev: funkcija $y$ reši enačbo
+
+   $$y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = f$$
+
+   natanko tedaj, ko vektor $\vec x$ s komponentami $x_i = y^{(i-1)}$ reši sistem $x_i' = x_{i+1}$ za $i < n$ in $x_n' = -a_0x_1 - \cdots - a_{n-1}x_n + f$.
 2. V prvo smer enačbe $x_i' = x_{i+1}$ veljajo po definiciji, zadnja pa je preurejena prvotna enačba. V drugo smer iz prvih $n-1$ enačb zaporedoma dobimo $x_{i+1} = x_1^{(i)}$; zadnja enačba je potem prvotna enačba za $y = x_1$.
 3. (b) Naj bo $A\vec v = \lambda\vec v$. Prvih $n-1$ vrstic da $v_2 = \lambda v_1$, $v_3 = \lambda^2v_1$, …, $v_n = \lambda^{n-1}v_1$. Če bi bil $v_1 = 0$, bi bil $\vec v = \vec 0$, kar ni dovoljeno. Zato smemo vzeti $v_1 = 1$.
 4. Zadnja vrstica pove
@@ -448,7 +458,7 @@ y: -4 .. 4 | 1 | hitrost
 enako: da
 krog: 0; 0 | 3 | oranžna črtkano
 črta: 3,00; 0 -> 2,74; -0,85 -> 2,26; -1,55 -> 1,63; -2,05 -> 0,91; -2,34 -> 0,17; -2,39 -> -0,52; -2,23 -> -1,11; -1,89 -> -1,54; -1,41 -> -1,81; -0,86 -> -1,89; -0,27 -> -1,81; 0,29 -> -1,57; 0,77 -> -1,21; 1,15 -> -0,78; 1,39 -> -0,32; 1,49 -> 0,13; 1,45 -> 0,53; 1,29 -> 0,85; 1,03 -> 1,06; 0,70 -> 1,17; 0,34 -> 1,17; -0,02 -> 1,06; -0,35 -> 0,87; -0,62 -> 0,62; -0,81 -> 0,34; -0,91 -> 0,05; -0,93 -> -0,22; -0,86 -> -0,44; -0,73 -> -0,61; -0,54 -> -0,71; -0,32 -> -0,74; -0,09 | modra
-točka: 3; 0 | začetek | desno nad
+točka: 3; 0 | začetek | levo nad
 napis: -2,4; 2,6 | A | sredina | oranžna
 napis: -1,4; 0,9 | B | sredina | modra
 :::

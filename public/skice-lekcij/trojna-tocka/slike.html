@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="voda">
+<section class="skica" aria-label="Skica: Zakaj tekočina pod trojno točko izgine">
+<div class="glava"><b class="ime">Zakaj tekočina pod trojno točko izgine</b><p><b>Napovej:</b> katera od treh črt <i>μ</i> se premakne, ko znižaš tlak? <span class="navod">Točko na spodnjem diagramu vleci gor in dol (tlak) ter levo in desno (temperatura).</span></p></div>
+<div class="oder">
+<p class="graf"><b>Kemijski potencial <i>μ</i></b> pri izbranem tlaku (kJ/mol)</p><svg class="il" data-s="mu" viewBox="0 0 440 250" role="img"></svg>
+<p class="graf"><b>Fazni diagram vode</b> (tlak v kPa, logaritemsko)</p><svg class="il" data-s="pt" viewBox="0 0 440 270" role="group" aria-label="Fazni diagram vode"><g data-r="risba"></g>
+<g class="rocaj" data-r="t" tabindex="0" role="slider" aria-label="Izbrana točka: puščici gor in dol spreminjata tlak, levo in desno temperaturo" aria-valuemin="-3" aria-valuemax="3"><circle class="prst" r="22"/><path class="smer" d="M-4 -14L0 -19L4 -14M-4 14L0 19L4 14M-14 -4L-19 0L-14 4M14 -4L19 0L14 4"/><circle class="pika" r="9"/></g></svg>
+</div>
+<div class="upr drsniki"><label><span>Tlak <b data-m="p"></b></span><input data-d="p" type="range" min="-3" max="3" step="0.02" value="2"></label><label><span>Temperatura <b data-m="t"></b></span><input data-d="t" type="range" min="-60" max="140" step="1" value="25"></label></div>
+<div class="upr"><button type="button" data-g="205">Avtoklav, 205 kPa</button><button type="button" data-g="101.325">Zrak, 101 kPa</button><button type="button" data-g="0.6117">Trojna točka</button><button type="button" data-g="0.1">Vakuum, 0,1 kPa</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Stabilno v izbrani točki</span><b data-m="f"></b></div><div><span>Prostostne stopnje <i>F</i></span><b data-m="F"></b></div><div><span>Prehodi pri tem tlaku</span><b data-m="pr"></b></div></div>
+<p class="opazi"><b>Opazi:</b> tlak premika skoraj samo črto pare. Vsako presečišče zgoraj leži natanko nad mejo spodaj, debela črta pa je vedno najnižja.<small>Črti ledu in vode se s tlakom tudi premakneta, a za manj kot debelino črte. Izhodišče za <i>μ</i> je voda v trojni točki. Izziv: pri −40 °C poišči največji tlak, pri katerem led še sublimira.</small></p>
+</section>
+</template>

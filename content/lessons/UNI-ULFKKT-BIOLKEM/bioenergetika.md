@@ -129,6 +129,12 @@ V raztopino glukoze in fosfata dodamo ATP ter encim, ki ATP samo hidrolizira v A
 Ne v merljivi količini. Vsota velja za skupno reakcijo, te pa tukaj ni, ker prenosa fosfata na glukozo nihče ne izvede. ATP razpade, raztopina se segreje. Energija se izkoristi le, če je hidroliza vgrajena v mehanizem.
 :::
 
+Koliko dela sklopljena reakcija zmore, je odvisno od vseh treh koncentracij v $Q$. V mišici kalcijeva črpalka z energijo enega ATP prenese dva iona $\mathrm{Ca^{2+}}$ iz citosola v membranski zbiralnik in za to potrebuje vsaj $47{,}5\,\mathrm{kJ/mol}$. Spreminjaj koncentracije in opazuj, kaj jo ustavi: pomanjkanje ATP ali bližina ravnotežja.
+
+:::skica atp-razmerje/crpalka
+opis: Interaktivna skica kalcijeve črpalke v mišici pri 37 °C. Učenec spreminja koncentracije ATP, ADP in fosfata. Na začetku so 10; 0,02 in 5 mmol/L, ATP da 60,2 kJ/mol, črpalka jih potrebuje 47,5 in dela. Če je ATP desetkrat manj, da 54,2 kJ/mol in črpalka še dela. V standardnih pogojih, ko je vsega po 1 mol/L, da ATP le 30,5 kJ/mol in črpalka stoji.
+:::
+
 Včasih pot do cilja poganja odstranjevanje pirofosfata. Encim pirofosfataza ga razcepi v $2\,\mathrm{P_i}$ ($\Delta G^{\circ\prime} \approx -19\,\mathrm{kJ/mol}$) in s tem potegne prejšnjo reakcijo naprej. Tako celica aktivira maščobne kisline in gradi nukleinske kisline.
 
 **7. Drugi tok energije: elektroni.** Pri oksidaciji hrane elektrone sprejmejo prenašalci, predvsem **NAD⁺**, ki preide v NADH. NADH absorbira svetlobo pri $340\,\mathrm{nm}$, NAD⁺ pa ne, zato prenos vidimo s spektrofotometrom. Pri pH $7$ zmešamo enake množine:

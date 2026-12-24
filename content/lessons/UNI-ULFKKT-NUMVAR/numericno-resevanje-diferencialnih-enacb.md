@@ -159,6 +159,12 @@ $$h < \frac{2}{\lambda}$$
 
 Pri daljšem koraku približki menjajo predznak in rastejo, čeprav prava rešitev mirno ugaša. To ni zaokroževanje, temveč lastnost metode.
 
+Mejo ima tudi vsaka druga metoda, ki smo jo spoznali. Pri Heunovi je enaka kot pri Eulerjevi, pri RK4 je korak lahko do približno $\frac{2{,}785}{\lambda}$. V aplikaciji podaljšuj korak in opazuj, katera metoda odpove prva in ali se pobeg vedno začne z menjavanjem predznaka.
+
+:::skica stabilnost-koraka/metode
+opis: Interaktivna skica. Prava rešitev 8e na −0,5t pojema proti 0, ob njej so približki treh metod. Na začetku je korak 1 ura in vse tri metode pojemajo. Učenec podaljšuje korak do 6,5 ure. Eulerjeva metoda nad 2 urama menja predznak in nad 4 urami raste, Heunova nad 4 urami raste brez menjave predznaka, RK4 začne rasti šele nad približno 5,57 ure.
+:::
+
 Sistem, v katerem nekaj ugasne v mikrosekundah, zanima pa nas dogajanje v urah, je **tog**. Najhitrejši pojav vsiljuje drobne korake še dolgo potem, ko je izginil. Pomaga **implicitna Eulerjeva metoda**, ki naklon vzame na koncu koraka:
 
 $$y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})$$

@@ -75,14 +75,14 @@ $$L[e^{\lambda t}] = P(\lambda)\,e^{\lambda t},$$
 
 kjer je $P(\lambda) = \lambda^n + a_{n-1}\lambda^{n-1} + \cdots + a_0$ **karakteristični polinom**. Ker eksponentna funkcija ni nikoli nič, je $e^{\lambda t}$ rešitev homogene enačbe natanko tedaj, ko velja **karakteristična enačba** $P(\lambda) = 0$. Diferencialna enačba se je spremenila v algebrsko.
 
-Ničel je, štetih z večkratnostjo, natanko $n$. Vsaka prispeva svoj del baze:
+Ničel je, štetih z večkratnostjo, natanko $n$. Vsaka prispeva svoj del baze ($m$ je večkratnost ničle, $j$ teče od $0$ do $m-1$):
 
 | Ničla | Rešitve v bazi |
 |---|---|
-| enojna realna $\lambda$ | $e^{\lambda t}$ |
-| $m$-kratna realna $\lambda$ | $e^{\lambda t}$, $te^{\lambda t}$, …, $t^{m-1}e^{\lambda t}$ |
-| enojni par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$ |
-| $m$-kratni par $\alpha \pm i\beta$ | zgornji par, krat $1$, $t$, …, $t^{m-1}$ |
+| realna $\lambda$ | $e^{\lambda t}$ |
+| realna, $m$-kratna | $t^je^{\lambda t}$ |
+| par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$ |
+| par, $m$-kraten | zgornji par, krat $t^j$ |
 
 Vrstica s parom sledi iz Eulerjeve formule: realni in imaginarni del rešitve $e^{(\alpha+i\beta)t}$ sta pri realnih koeficientih tudi sama rešitvi. *Preizkus:* $\lambda^2(\lambda+5) = 0$ da bazo $1$, $t$, $e^{-5t}$.
 
@@ -343,7 +343,7 @@ $y(0) = 1$, $y'(0) = 0$, $y''(0) = 0$. Izračunaj še $y\left(\frac{\pi}{3}\righ
 
    Pri $t = \frac{\pi}{3}$ je
 
-   $$1 + \ln(2+\sqrt3) - \frac{\pi}{6} - \frac{\sqrt3}{2}\ln 2 \approx 1{,}193.$$
+   $$\begin{aligned} y = {} & 1 + \ln(2+\sqrt3) - \frac{\pi}{6} \\ & - \frac{\sqrt3}{2}\ln 2 \approx 1{,}193. \end{aligned}$$
 
 ### Naloga 2
 
@@ -386,15 +386,17 @@ Vsako ničlo karakterističnega polinoma nariši kot točko v kompleksni ravnini
 opis: Kompleksna ravnina z ničlami zanke s tremi RC-členi. Ko K raste od 0, se tri ničle iz točke −1 razidejo po treh poltrakih. Ena gre levo po realni osi, dve poševno desno pod kotom 60 stopinj. Pri K = 8 sta poševni ničli na imaginarni osi v točkah 1,73i in −1,73i, tretja je v −3.
 območje: -5; -3,2 .. 2,8; 3,2
 enota: 38
-puščica: -4,8; 0 -> 2,2; 0 | Re | pod | siva
-puščica: 0; -3 -> 0; 3 | Im | desno | siva
+puščica: -4,8; 0 -> 2,2; 0 | | nad | siva
+puščica: 0; -3 -> 0; 3 | | desno | siva
 puščica: -1; 0 -> -4,3; 0 | | nad | modra
 puščica: -1; 0 -> 0,5; 2,598 | | nad | modra
 puščica: -1; 0 -> 0,5; -2,598 | | nad | modra
-točka: -1; 0 | K = 0 | pod | siva
+točka: -1; 0 | K = 0 | levo pod | siva
 točka: -3; 0 | K = 8 | nad | rdeča
 točka: 0; 1,732 | K = 8 | desno | rdeča
 točka: 0; -1,732 | K = 8 | desno | rdeča
+napis: 2; -0,4 | Re | sredina
+napis: -0,4; 2,8 | Im | sredina
 napis: -3,2; 2,4 | zamira | sredina
 napis: 1,5; 0,6 | narašča | sredina
 :::

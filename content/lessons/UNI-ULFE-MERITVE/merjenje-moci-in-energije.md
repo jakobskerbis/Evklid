@@ -54,15 +54,18 @@ $$P = UI\cos\varphi$$
 
 ### Slika 2: tabela vzorcev
 
-Usmernik, ki napaja omrežni usmerjevalnik podatkov, ne jemlje sinusnega toka. Kondenzator v njem se polni samo ob vrhu napetosti, zato tok teče v kratkih sunkih. Digitalni merilnik moči v eni periodi odčita osem parov vzorcev; druga polperioda je zrcalna:
+Usmernik, ki napaja omrežni usmerjevalnik podatkov, ne jemlje sinusnega toka. Kondenzator v njem se polni samo ob vrhu napetosti, zato tok teče v kratkih sunkih. Digitalni merilnik moči v eni periodi odčita osem parov vzorcev:
 
-| vzorec | $u_k$ [V] | $i_k$ [A] | $u_k i_k$ [W] |
+| $k$ | $u_k$ [V] | $i_k$ [A] | $u_k i_k$ [W] |
 |---|---|---|---|
 | 1 | 124 | 0 | 0 |
 | 2 | 300 | 2 | 600 |
 | 3 | 300 | 2 | 600 |
 | 4 | 124 | 0 | 0 |
-| 5 do 8 | nasprotni | nasprotni | 0; 600; 600; 0 |
+| 5 | −124 | 0 | 0 |
+| 6 | −300 | −2 | 600 |
+| 7 | −300 | −2 | 600 |
+| 8 | −124 | 0 | 0 |
 
 Povprečje zadnjega stolpca je $2400/8 = 300\,\mathrm{W}$. Splošno merilnik izračuna
 
@@ -123,11 +126,11 @@ Najprej poglej ampermeter. Pri $230\,\mathrm{V}$ in desetini polnega odklona ($1
 
 Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov potrebuješ, pove preglednica:
 
-| sistem | vatmetri | skupna moč |
+| vodniki, breme | vatmetri | moč |
 |---|---|---|
-| štirje vodniki, poljubno breme | 3 | vsota treh |
-| štirje vodniki, simetrično breme | 1 | $3P_1$ |
-| trije vodniki, poljubno breme | 2 | vsota dveh |
+| 4, poljubno | 3 | vsota treh |
+| 4, simetrično | 1 | $3P_1$ |
+| 3, poljubno | 2 | vsota dveh |
 
 **Simetrično** je breme, pri katerem so vsi fazni tokovi enako veliki in enako zamaknjeni. Takrat velja $P = 3U_f I\cos\varphi$ oziroma
 
@@ -210,12 +213,12 @@ $$Q = \sqrt{3}\,(P_3 - P_1)$$
 
 Tako se odčitka spreminjata s faznim kotom (v enotah $U_L I$):
 
-| $\varphi$ | $P_1$ | $P_3$ | kaj opaziš |
+| $\varphi$ | $P_1$ | $P_3$ | opomba |
 |---|---|---|---|
 | $0^\circ$ | 0,866 | 0,866 | enaka |
-| $30^\circ$ | 0,5 | 1 | razmerje 1 : 2 |
-| $60^\circ$ | 0 | 0,866 | en kaže nič |
-| $90^\circ$ | −0,5 | 0,5 | vsota je nič |
+| $30^\circ$ | 0,5 | 1 | 1 : 2 |
+| $60^\circ$ | 0 | 0,866 | en je nič |
+| $90^\circ$ | −0,5 | 0,5 | vsota nič |
 
 Pri $\varphi > 60^\circ$ je en odčitek negativen. To ni okvara: vsota je algebrska, zato ga odšteješ.
 
@@ -405,7 +408,7 @@ Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrič
 3. Povprečimo čez periodo. Prvi člen da odčitek vatmetra v L1, drugi odčitek vatmetra v L3.
 4. Pri simetričnem bremenu $\underline U_{12}$ prehiteva $\underline U_1$ za $30^\circ$, tok $\underline I_1$ pa zaostaja za $\varphi$. Kot med njima je $\varphi + 30^\circ$, zato je $P_1 = U_L I\cos(\varphi + 30^\circ)$.
 5. Podobno $\underline U_{32}$ zaostaja za $\underline U_3$ za $30^\circ$, zato je $P_3 = U_L I\cos(\varphi - 30^\circ)$.
-6. Adicijska izreka dasta $P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$ in $P_3 - P_1 = 2U_L I\sin\varphi\sin 30^\circ = U_L I\sin\varphi$.
+6. Adicijska izreka dasta vsoto $P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$. Razlika vsebuje faktor $2\sin 30^\circ = 1$, zato je $P_3 - P_1 = U_L I\sin\varphi$.
 7. Delimo: $\tan\varphi = \sqrt{3}\,\dfrac{P_3 - P_1}{P_3 + P_1}$.
 8. Odgovor o pretvorniku: izrek velja, ker dokaz uporablja le Kirchhoffov zakon za trenutne vrednosti in nikjer sinusne oblike. Enačba za $\tan\varphi$ pa ne velja, ker je izpeljana iz kazalcev, torej za sinusne veličine in simetrično breme. Vatmetra morata imeti tudi dovolj široko frekvenčno območje.
 
@@ -416,13 +419,13 @@ Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje 
 **Rešitev:**
 
 1. (a) Vatmeter vidi kot $\varphi - \delta$ namesto $\varphi$, zato je izmerjena moč $P' = UI\cos(\varphi - \delta)$.
-2. Razmerje: $\dfrac{P'}{P} = \dfrac{\cos\varphi\cos\delta + \sin\varphi\sin\delta}{\cos\varphi} = \cos\delta + \tan\varphi\sin\delta$.
+2. Kosinus razlike je $\cos\varphi\cos\delta + \sin\varphi\sin\delta$. Delimo s $\cos\varphi$: $\dfrac{P'}{P} = \cos\delta + \tan\varphi\sin\delta$.
 3. Za majhen $\delta$ v radianih je $\cos\delta \approx 1$ in $\sin\delta \approx \delta$. Relativni pogrešek je $e \approx \delta\tan\varphi$.
 4. (b) Prestava je $k_I = \dfrac{200}{5} = 40$, pravi tok $40 \cdot 4{,}00 = 160$ amperov.
 5. Prava moč: $P = 230 \cdot 160 \cdot 0{,}50 = 18400$ vatov.
-6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč: $P' = 230 \cdot 160 \cdot \cos 59{,}5^\circ \approx 18\,677$ vatov.
+6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč: $P' = 36800\cos 59{,}5^\circ \approx 18677$ vatov.
 7. Pogrešek je $\dfrac{18677 - 18400}{18400} \approx 0{,}0151$. Približek da enako: $\delta = 0{,}008727$ in $0{,}008727 \cdot \sqrt{3} \approx 0{,}0151$.
-8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in $e \approx 0{,}008727 \cdot 9{,}95 \approx 0{,}0868$. Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in $e \approx 0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$.
+8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in pogrešek $0{,}008727 \cdot 9{,}95 \approx 0{,}0868$. Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in $e \approx 0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$.
 9. Odgovor: izmerjena moč je $18{,}68\,\mathrm{kW}$ namesto $18{,}40\,\mathrm{kW}$ ($+1{,}5\,\%$). Pri faktorju moči $0{,}10$ bi isti transformator dal $+8{,}7\,\%$, pri $0{,}95$ le $+0{,}3\,\%$. Moč zato raje merimo na mestu, kjer je jalova moč že kompenzirana, ali pa uporabimo transformator z manjšim kotnim pogreškom.
 
 ## Drugače: Z analogijo

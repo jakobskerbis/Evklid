@@ -1,0 +1,28 @@
+/* Kalcijeva črpalka (oranžna = kar da ATP, modra = kar črpalka potrebuje) in lestvica Q do ravnotežja K′. */
+:host{--s-mreza:light-dark(rgba(20,24,33,.12),rgba(232,236,243,.15));--s-top:light-dark(#b0500a,#f0a05a);--s-mem:light-dark(#e2d3b4,#5a5140);--s-mem2:light-dark(#b59a63,#a08d64);--s-zb:light-dark(#e6eefb,#1c2a42);--s-crp:light-dark(#d5dbe2,#465160);--s-crp2:light-dark(#7d8a9a,#93a1b2)}
+.il{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit;direction:ltr}
+.il text{font-size:13px;fill:var(--text);stroke:none}
+.il .k{font-weight:700}.il .mu{fill:var(--muted)}.il .sr{text-anchor:middle}.il .de{text-anchor:end}
+.il .ob{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
+.skica{margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skica .glava{padding:14px 16px 8px}.skica .glava b.ime{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
+.skica .glava p{margin:0;font-size:16px;line-height:1.45}
+.skica .oder svg{display:block;width:100%;max-width:none}
+.skica .legenda{margin:0;padding:6px 16px 0;font-size:14px;line-height:1.5;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 16px}
+.skica .legenda span{display:inline-flex;align-items:center;gap:6px}.skica .legenda svg{flex:none;width:26px;height:14px}
+.skica .upr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px 4px}
+.skica .upr button{flex:0 1 auto;min-height:44px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1.5px solid transparent;border-radius:10px;cursor:pointer}
+.skica .upr button[aria-pressed=true]{background:var(--accent);color:var(--accent-text)}
+.skica .drs{display:block;padding:8px 16px 0;font-size:15px;line-height:1.35}.skica .drs span{display:flex;justify-content:space-between;gap:12px}.skica .drs output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skica .stanje{margin:0;padding:8px 16px 0;font-size:16px;line-height:1.4;font-weight:600;min-height:76px}
+.skica .meri{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--border);border-block:1px solid var(--border)}
+@container (max-width: 480px){.skica .meri{grid-template-columns:1fr 1fr}.skica .meri div:last-child:nth-child(odd){grid-column:span 2}}
+.skica .meri div{background:var(--surface);padding:8px 14px}
+.skica .meri span{display:block;font-size:14px;line-height:1.3;color:var(--muted)}.skica .meri b{font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+.skica .opazi{margin:0;padding:12px 16px 14px;font-size:16px;line-height:1.45}.skica .opazi small{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.il .t-top{fill:var(--s-top)}.il .t-pot{fill:var(--accent)}.il .t-ok{fill:var(--ok)}.il .t-ne{fill:var(--danger)}
+.il .zb{fill:var(--s-zb)}.il .mem{fill:var(--s-mem);stroke:var(--s-mem2)}.il .crp{fill:var(--s-crp);stroke:var(--s-crp2);stroke-width:1.5}
+.il .ion{fill:var(--accent)}.il .tok{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.il .kriz{fill:none;stroke:var(--danger);stroke-width:4;stroke-linecap:round}
+.il .da{fill:var(--s-top)}.il .rabi{fill:var(--accent)}.il .rav{fill:none;stroke:var(--text);stroke-width:2}.il .meja{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+.il .kaz{fill:var(--s-top);stroke:var(--surface);stroke-width:1.5}.il .prej{fill:none;stroke:var(--muted);stroke-width:1.6}

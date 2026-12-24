@@ -105,6 +105,12 @@ Dokaz je v razdelku »Bolj natančno«. Posledica je presenetljiva: četrti odvo
 
 Pri istih vrednostih funkcije je Simpson veliko natančnejši, a le pod pogojem izreka: funkcija mora biti dovolj gladka.
 
+V aplikaciji razpolavljaj korak in opazuj obe napaki. Najprej izberi gladko funkcijo $t e^{-t}$, ki opisuje moč pri gorenju zaboja, nato $\sqrt{x}$, ki ima pri $0$ neomejen odvod. Preveri, ali faktorja $4$ in $16$ še držita.
+
+:::skica pasovi-in-red/napaka
+opis: Interaktivna skica. Krivulja moči pri gorenju zaboja od 0 do 2 minut, pod njo štirje trapezi in dve paraboli. Trapezi se zmotijo za 0,023, parabole za 0,00095 MW·min. Na drugem grafu sta napaki v logaritemskem merilu. Učenec spreminja število pasov od 1 do 32: ob razpolovitvi koraka se napaka trapezov zmanjša približno 4-krat, napaka parabol približno 16-krat, pri funkciji √x pa obe le približno 3-krat.
+:::
+
 :::premisli
 Imaš šest odčitkov v enakih razmikih. Zakaj Simpsonovega pravila ne moreš uporabiti na vsem intervalu in kako bi si pomagal?
 ---

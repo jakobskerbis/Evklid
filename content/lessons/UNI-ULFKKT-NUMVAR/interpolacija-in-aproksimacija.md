@@ -23,20 +23,10 @@ Navadna premica gre blizu vseh petih meritev, čeprav nobene ne zadene točno. P
 
 **Kje se sodelavec zmoti.** Meritev ni prava vrednost, ampak prava vrednost z majhno napako. Kdor zahteva, da krivulja zadene vse točke, zahteva tudi, da posnema vse napake.
 
-:::risba graf
-opis: Pet meritev napetosti pri raztezkih od 1 do 5. Polna premica gre tik ob vseh točkah in pri 6 doseže 421. Črtkani polinom četrte stopnje gre skozi vse točke, pri 0 ima vrednost 67, pri 6 pa 482.
-x: 0 .. 6,5 | 1 | x
-y: 0 .. 500 | 100 | y (MPa)
-f: 70,1*x + 0,5 | modra debelo | 0 .. 6
-f: 17/12*x^4 - 103/6*x^3 + 865/12*x^2 - 154/3*x + 67 | rdeča črtkano | 0 .. 6
-točka: 1; 72 | | nad
-točka: 2; 138 | | nad
-točka: 3; 213 | | nad
-točka: 4; 279 | | nad
-točka: 5; 352 | | nad
-napis: 5,5; 465 | polinom | levo
-napis: 5,2; 330 | premica | desno
-podnapis: Med meritvami sta si modela blizu, zunaj njih, kjer ju nič ne drži, se razideta.
+Med meritvami sta si modela blizu, zunaj njih, kjer ju nič ne drži, pa se razideta. V aplikaciji meritev pri $3$ popravi za $10\,\mathrm{MPa}$: polinom napoved pri $6$ premakne za $100\,\mathrm{MPa}$, premica pa le za $2\,\mathrm{MPa}$.
+
+:::skica polinom-in-premica/napaka
+opis: Interaktivna skica. Pet meritev napetosti pri raztezkih od 1 do 5. Premica gre tik ob vseh točkah in pri 6 doseže 421,1 MPa. Polinom četrte stopnje gre skozi vse točke, pri 0 ima vrednost 67 MPa, pri 6 pa 482 MPa. Učenec vsako meritev popravi za največ 10 MPa: ob popravku srednje se polinom na obeh robovih premakne za 100 MPa, premica za 2 MPa.
 :::
 
 **Dve nalogi, dve definiciji.** Dane so točke $(x_i, y_i)$ z različnimi $x_i$, ki jim pravimo **vozli**.
@@ -79,6 +69,8 @@ Sešteješ vse Lagrangeove bazne polinome za iste vozle. Kaj dobiš? Namig: kate
 ---
 Konstanto $1$. Vsota vseh $L_i(x)$ je interpolacijski polinom za podatke $y_i = 1$. Te podatke interpolira tudi konstanta $1$ in po izreku je interpolacijski polinom en sam. Uteži se torej vedno seštejejo v $1$, čeprav je katera lahko negativna.
 :::
+
+Uteži pojasnijo tudi skico z začetka. Srednja od petih meritev ima pri $x = 6$ utež $\frac{5 \cdot 4 \cdot 2 \cdot 1}{2 \cdot 1 \cdot (-1) \cdot (-2)} = 10$, zato se njena napaka v napovedi pojavi desetkrat povečana.
 
 **Kako velika je napaka interpolacije?** Zdaj naj bodo $y_i = f(x_i)$ točne vrednosti neke funkcije $f$.
 

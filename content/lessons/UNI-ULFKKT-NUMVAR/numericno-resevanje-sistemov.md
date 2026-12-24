@@ -105,18 +105,11 @@ $$A^{-1} = \begin{pmatrix} 101 & -100 \\ -100 & 100 \end{pmatrix}$$
 
 zato je $\kappa(A) = 2{,}01 \cdot 201 = 404{,}01$. Relativna sprememba signala je $\frac{0{,}01}{2{,}01} \approx 0{,}005$, meja za spremembo rezultata pa približno $404 \cdot 0{,}005 \approx 2$, torej $200\,\%$. Dejanska je bila $100\,\%$. Premici, ki ju predstavljata enačbi, sta skoraj vzporedni, zato presečišče ob majhnem premiku zdrsne daleč. Takemu sistemu rečemo **slabo pogojen**.
 
-:::risba graf
-opis: Dve skoraj vzporedni premici signalov: x + y = 2 in x + 1,01y = b. V aplikaciji drsnik spreminja signal b od 2 do 2,02; izbrano je b = {b}, presečišče je pri x = {2-100*(b-2)} in y = {100*(b-2)}.
-x: -0,5 .. 2,5 | 0,5 | x
-y: -0,5 .. 2,5 | 0,5 | y
-drsnik: b | 2 .. 2,02 | 0,001 | 2,01 | drugi signal merilnika
-f: 2-x | modra
-f: (b-x)/1,01 | oranžna črtkano
-točka: 2-100*(b-2); 100*(b-2) | presečišče | nad desno | polno
-podnapis: Drugi signal je {b:.3}, presečišče ({2-100*(b-2):.1}; {100*(b-2):.1})
+:::skica obcutljivost/signala
+opis: Interaktivna skica. Premici x + y = 2 in x + ay = drugi signal se sekata v pravi sestavi (1; 1). Na začetku je a = 1,01 in drugi signal 2,01, premici sta skoraj vzporedni, število občutljivosti je 404,01. Učenec spreminja drugi signal: pri 2,00 je presečišče (2; 0), pri 2,02 pa (0; 2). Nato povečuje a do 3; premici se razpreta, število občutljivosti pade na 8 in presečišče skoraj miruje.
 :::
 
-V aplikaciji premakni drsnik za tisočinko: premici na pogled mirujeta, presečišče pa se premakne za desetino.
+V aplikaciji premakni drugi signal za tisočinko: premici na pogled mirujeta, presečišče pa se premakne za desetino. Nato povečaj $a$, občutljivost drugega kanala na toluen, in poskus ponovi. Pri $a = 2$ je $\kappa(A)$ le še $9$ in ista tisočinka premakne rezultat za tisočinko.
 
 *Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi. Pomaga kanal, ki topili bolje loči.
 

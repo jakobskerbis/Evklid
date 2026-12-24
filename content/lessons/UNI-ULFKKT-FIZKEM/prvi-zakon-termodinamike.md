@@ -51,6 +51,12 @@ $$W_\mathrm{rev} = -\int_{V_1}^{V_2}\frac{nRT}{V}\,\mathrm{d}V = -nRT\ln\frac{V_
 
 Za naš argon je $W_\mathrm{rev} = -5{,}70\,\mathrm{kJ}$. **Reverzibilna** sprememba poteka prek samih ravnotežnih stanj in jo neskončno majhna sprememba pogojev obrne.
 
+V skici plin po istih stopnicah tudi stisni nazaj. Najprej s premikanjem krogov poišči čim več oddanega dela, nato dodajaj stopnice in primerjaj deli za obe smeri.
+
+:::skica razsirjanje-argona/stopnice
+opis: Interaktivna skica. En mol argona pri 298 K se izotermno razširi z 10 na 1 bar, nato ga po istih stopnicah stisnemo nazaj. Na začetku sta stopnici dve, vmesni tlak je 4 bar: plin odda 3,34 kJ, za vrnitev prejme 11,15 kJ. Učenec premika vmesne tlake in dodaja stopnice. Pri tisoč stopnicah sta obe deli približno 5,7 kJ.
+:::
+
 **Izrek.** Med vsemi izotermnimi razširjanji idealnega plina od $V_1$ do $V_2$ odda plin največ dela pri reverzibilnem. **Dokaz.** Bat gre navzven le, če je $p_\mathrm{ex} \le p$. Pri $\mathrm{d}V > 0$ je zato $p_\mathrm{ex}\,\mathrm{d}V \le p\,\mathrm{d}V$; seštejemo po poti in dobimo $-W \le nRT\ln(V_2/V_1)$. Enakost velja le pri $p_\mathrm{ex} = p$. $\blacksquare$
 
 :::premisli

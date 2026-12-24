@@ -88,7 +88,7 @@ Pri dvostranskem $e^{-a|t|}$ se prišteje še zrcalna polovica: $\frac{1}{a + i\
 
 **5. Pravila računanja.** Naj bosta $f, g \in L^1$ s transformirankama $F$ in $G$.
 
-| Signal | Spekter | Ime |
+| Signal | Spekter | Pravilo |
 |---|---|---|
 | $\alpha f + \beta g$ | $\alpha F + \beta G$ | linearnost |
 | $f(t - t_0)$ | $e^{-i\omega t_0}F(\omega)$ | zakasnitev |
@@ -96,7 +96,7 @@ Pri dvostranskem $e^{-a|t|}$ se prišteje še zrcalna polovica: $\frac{1}{a + i\
 | $f(ct)$, $c \ne 0$ | $\frac{1}{\lvert c\rvert}F\left(\frac{\omega}{c}\right)$ | raztezanje |
 | $f'(t)$ | $i\omega F(\omega)$ | odvod |
 
-**Izpeljava zakasnitve.** S substitucijo $\tau = t - t_0$ je $\int f(t - t_0)e^{-i\omega t}\,dt = e^{-i\omega t_0}\int f(\tau)e^{-i\omega\tau}\,d\tau$. Ker ima $e^{-i\omega t_0}$ absolutno vrednost $1$, zakasnitev spremeni samo fazo; amplitudni spekter ne ve, **kdaj** se je signal zgodil.
+**Izpeljava zakasnitve.** Pri substituciji $\tau = t - t_0$ je $e^{-i\omega t} = e^{-i\omega t_0}e^{-i\omega\tau}$, zato se faktor $e^{-i\omega t_0}$ izpostavi iz integrala, ostane pa $F(\omega)$. Ker ima $e^{-i\omega t_0}$ absolutno vrednost $1$, zakasnitev spremeni samo fazo; amplitudni spekter ne ve, **kdaj** se je signal zgodil.
 
 **Izrek (transformiranka odvoda).** Če je $f$ zvezna in odsekoma gladka ter sta $f, f' \in L^1$, je $\mathcal{F}\{f'\} = i\omega F(\omega)$.
 
@@ -126,9 +126,9 @@ Kaj se zgodi s spektri? Poskusimo na znanem paru. Odziv $e^{-at}$ ($t \ge 0$) ko
 
 $$\mathcal{F}\{f * g\} = F(\omega) \cdot G(\omega).$$
 
-**Dokaz.** Integral $\iint|f(\tau)||g(t - \tau)|\,dt\,d\tau = \int|f|\,d\tau \cdot \int|g|\,dt$ je končen. Zato je $f * g \in L^1$ in po Fubinijevem izreku smemo zamenjati vrstni red integracije:
+**Dokaz.** Dvojni integral funkcije $|f(\tau)||g(t - \tau)|$ je enak $\int|f|\,d\tau \cdot \int|g|\,dt$ in je končen. Zato je $f * g \in L^1$ in po Fubinijevem izreku smemo zamenjati vrstni red integracije:
 
-$$\int\left(\int f(\tau)g(t - \tau)\,d\tau\right)e^{-i\omega t}\,dt = \int f(\tau)\left(\int g(t - \tau)e^{-i\omega t}\,dt\right)d\tau.$$
+$$\mathcal{F}\{f * g\} = \int f(\tau)\left(\int g(t - \tau)e^{-i\omega t}\,dt\right)d\tau.$$
 
 Notranji integral je po pravilu o zakasnitvi $e^{-i\omega\tau}G(\omega)$. Ostane $G(\omega)\int f(\tau)e^{-i\omega\tau}\,d\tau = F(\omega)G(\omega)$. $\square$
 
@@ -142,7 +142,9 @@ $$\int_{-\infty}^\infty|f(t)|^2\,dt = \frac{1}{2\pi}\int_{-\infty}^\infty|F(\ome
 
 **Dokaz** (za zvezno $f$, pri kateri je tudi $F \in L^1$). Konjugirana inverzna formula je $\overline{f(t)} = \frac{1}{2\pi}\int\overline{F(\omega)}e^{-i\omega t}\,d\omega$. Vstavimo jo v $\int f\overline f\,dt$ in zamenjamo vrstni red, kar dopušča Fubini, ker sta $f$ in $F$ absolutno integrabilni:
 
-$$\int f(t)\overline{f(t)}\,dt = \frac{1}{2\pi}\int\overline{F(\omega)}\left(\int f(t)e^{-i\omega t}\,dt\right)d\omega = \frac{1}{2\pi}\int|F(\omega)|^2\,d\omega. \quad \square$$
+$$\int|f|^2\,dt = \frac{1}{2\pi}\int\overline{F(\omega)}\left(\int f(t)e^{-i\omega t}\,dt\right)d\omega.$$
+
+V oklepaju stoji $F(\omega)$, zato je integrand $\overline{F}F = |F|^2$. $\square$
 
 Levo stran imenujemo **energija** signala. Enakost pove, da je $\frac{1}{2\pi}|F(\omega)|^2$ gostota energije po krožni frekvenci. Pri $e^{-|t|}$ na pas $|\omega| \le 1$ odpade $\frac12 + \frac1\pi = 0{,}818$, torej $82\,\%$ energije.
 
@@ -172,7 +174,7 @@ $\mathcal{F}\{e^{-at},\ t \ge 0\} = \frac{1}{a + i\omega}$; $\omega = 2\pi\nu$; 
 1. Uporabimo znani par z $a = \frac{1}{\tau_0}$ in linearnost: $H(\omega) = \frac{1}{\tau_0} \cdot \frac{1}{1/\tau_0 + i\omega} = \frac{1}{1 + i\omega\tau_0}$.
 2. Pri $50\,\mathrm{Hz}$ je $\omega = 100\pi\,\mathrm{s^{-1}}$ in $\omega\tau_0 = 100\pi \cdot 0{,}002 = 0{,}628$.
 3. Absolutna vrednost: $|H| = \frac{1}{\sqrt{1 + 0{,}628^2}} = 0{,}847$.
-4. Faza je $\arg H = -\arctan 0{,}628 = -0{,}561$. Predznak minus pomeni zaostajanje.
+4. Faza je $-\arctan 0{,}628 = -0{,}561$. Predznak minus pomeni zaostajanje.
 5. Zakasnitev: $\Delta t = \frac{0{,}561}{100\pi} = 0{,}00179\,\mathrm{s}$.
 6. Odgovor: filter prepusti $85\,\%$ amplitude bruma in ga zakasni za $1{,}8\,\mathrm{ms}$. Za odstranitev bruma je drseče povprečje čez $20\,\mathrm{ms}$ precej boljša izbira.
 
@@ -190,9 +192,9 @@ sunek na $[-a, a]$ da $\frac{2\sin a\omega}{\omega}$; $\mathcal{F}\{f(t - t_0)\}
 **Rešitev:**
 
 1. Sredina sunka je $t_0 = 4$, polovično trajanje $a = 2$. Zato je to simetrični sunek, zakasnjen za $4\,\mathrm{\mu s}$.
-2. $F(\omega) = 3e^{-4i\omega} \cdot \frac{2\sin2\omega}{\omega} = \frac{6e^{-4i\omega}\sin2\omega}{\omega}$.
+2. Višina $3$, sunek $\frac{2\sin2\omega}{\omega}$ in zakasnitev $e^{-4i\omega}$ skupaj dajo $F(\omega) = \frac{6e^{-4i\omega}\sin2\omega}{\omega}$.
 3. Preizkus pri $\omega \to 0$: $F(0) = 6 \cdot 2 = 12$, enako ploščini $3 \cdot 4 = 12$ v $\mathrm{V\,\mu s}$.
-4. Prva ničla: $2\omega = \pi$, torej $\omega = \frac{\pi}{2}\,\mathrm{\mu s^{-1}}$ in $\nu_0 = \frac{\omega}{2\pi} = 0{,}25\,\mathrm{MHz} = 250\,\mathrm{kHz}$. To je obratna vrednost trajanja $4\,\mathrm{\mu s}$.
+4. Prva ničla: $2\omega = \pi$, torej $\omega = \frac{\pi}{2}\,\mathrm{\mu s^{-1}}$ in $\nu_0 = \frac{\omega}{2\pi} = 0{,}25\,\mathrm{MHz}$, kar je $250\,\mathrm{kHz}$. To je obratna vrednost trajanja $4\,\mathrm{\mu s}$.
 5. Energija v času: $\int f^2\,dt = 3^2 \cdot 4 = 36$. Faza v $|F|^2$ odpade, zato Parseval da $36 = \frac{1}{2\pi}\int\frac{36\sin^22\omega}{\omega^2}\,d\omega$.
 6. Od tod $\int_{-\infty}^\infty\frac{\sin^22\omega}{\omega^2}\,d\omega = 2\pi$.
 7. Odgovor: $F(\omega) = \frac{6e^{-4i\omega}\sin2\omega}{\omega}$, prva ničla je pri $250\,\mathrm{kHz}$, integral je $2\pi$. Integrala z elementarno primitivno funkcijo ne bi mogli izračunati.
@@ -211,12 +213,12 @@ $\mathcal{F}\{e^{-a|t|}\} = \frac{2a}{a^2 + \omega^2}$; $\mathcal{F}\{f * g\} = 
 **Rešitev:**
 
 1. Neposredna konvolucija zahteva dolg razcep na parcialne ulomke, zato gremo v spekter. Tu ima $x$ vlogo časa.
-2. Transformiranke $q_1$ še ne poznamo, poznamo pa par v obratni smeri. Izračunamo inverz funkcije $e^{-a|\omega|}$: $\frac{1}{2\pi}\int e^{-a|\omega|}e^{i\omega x}\,d\omega = \frac{1}{2\pi} \cdot \frac{2a}{a^2 + x^2} = q_1(x)$. Integral je isti kot v znanem paru, le vlogi spremenljivk sta zamenjani.
+2. Transformiranke $q_1$ še ne poznamo, poznamo pa par v obratni smeri. Izračunamo inverz funkcije $e^{-a|\omega|}$: integral $\int e^{-a|\omega|}e^{i\omega x}\,d\omega$ je $\frac{2a}{a^2 + x^2}$, po deljenju z $2\pi$ pa dobimo ravno $q_1(x)$. Integral je isti kot v znanem paru, le vlogi spremenljivk sta zamenjani.
 3. Funkciji $q_1$ in $e^{-a|\omega|}$ sta zvezni in absolutno integrabilni, zato velja tudi $\mathcal{F}\{q_1\} = e^{-a|\omega|}$ in enako $\mathcal{F}\{q_2\} = e^{-b|\omega|}$.
-4. Izrek o konvoluciji: $\mathcal{F}\{q\} = e^{-a|\omega|}e^{-b|\omega|} = e^{-(a + b)|\omega|}$.
+4. Izrek o konvoluciji: $\mathcal{F}\{q\}$ je produkt $e^{-a|\omega|}e^{-b|\omega|}$, torej $e^{-(a + b)|\omega|}$.
 5. To je transformiranka profila iste oblike s parametrom $a + b = 0{,}07\,\mathrm{nm}$. Zaradi enoličnosti je $q(x) = \frac{0{,}07}{\pi(0{,}07^2 + x^2)}$.
 6. Na polovični višini je $x^2 = (a + b)^2$, torej $x = \pm0{,}07$ in širina $2 \cdot 0{,}07 = 0{,}14\,\mathrm{nm}$. Lastna črta ima širino $0{,}04\,\mathrm{nm}$.
-7. Parseval: $\int q^2\,dx = \frac{1}{2\pi}\int e^{-2(a+b)|\omega|}\,d\omega = \frac{1}{2\pi} \cdot \frac{1}{a + b}$.
+7. Parseval: $\int q^2\,dx = \frac{1}{2\pi}\int e^{-2(a+b)|\omega|}\,d\omega$. Integral na desni je $\frac{1}{a + b}$, zato je rezultat $\frac{1}{2\pi(a + b)}$.
 8. Vstavimo: $\frac{1}{2\pi \cdot 0{,}07} = 2{,}27\,\mathrm{nm^{-1}}$.
 9. Odgovor: zaznani profil je spet iste oblike s parametrom $0{,}07\,\mathrm{nm}$ in širino $0{,}14\,\mathrm{nm}$, integral kvadrata je $2{,}27\,\mathrm{nm^{-1}}$. Parametra se seštejeta, zato astronom lastni $a$ dobi tako, da od izmerjenega odšteje instrumentalni $b$.
 
@@ -234,9 +236,9 @@ trikotnik je konvolucija dveh pravokotnikov širine $b$; $\mathcal{F}\{f * g\} =
 **Rešitev:**
 
 1. Naj bo $r$ sunek višine $1$ na $\left[-\frac b2, \frac b2\right]$. Prekrivanje dveh takih sunkov ima dolžino $b - |t|$, zato je $p = \frac{p_0}{b}(r * r)$.
-2. Spekter $r$ je $\frac{2\sin(\omega b/2)}{\omega}$, zato je $P(\omega) = \frac{p_0}{b} \cdot \frac{4\sin^2(\omega b/2)}{\omega^2} = p_0b\left(\frac{\sin(\omega b/2)}{\omega b/2}\right)^2$.
-3. $P(0) = p_0b = 2000 \cdot 0{,}001 = 2\,\mathrm{N\,s}$, kar je sunek sile, torej ploščina trikotnika.
-4. Upoštevaj $\frac{\omega b}{2} = \pi\nu b$ ter poišči prvo ničlo in vrednost pri $500\,\mathrm{Hz}$.
+2. Spekter $r$ je $\frac{2\sin(\omega b/2)}{\omega}$, zato je $P(\omega) = \frac{p_0}{b} \cdot \frac{4\sin^2(\omega b/2)}{\omega^2}$. Z oznako $z = \frac{\omega b}{2}$ to zapišemo kot $P = p_0b\,\frac{\sin^2z}{z^2}$.
+3. $P(0) = p_0b$, torej $2000 \cdot 0{,}001 = 2\,\mathrm{N\,s}$. To je sunek sile, ploščina trikotnika.
+4. Upoštevaj $z = \frac{\omega b}{2} = \pi\nu b$ ter poišči prvo ničlo in vrednost pri $500\,\mathrm{Hz}$.
 
 :::premisli
 Kje je prva ničla in kolikšno je razmerje pri $500\,\mathrm{Hz}$? Kaj bi se zgodilo z mehkejšo konico, pri kateri udarec traja dvakrat dlje?
@@ -291,16 +293,16 @@ $$J[y] = \int_{-\infty}^\infty\left((y - x)^2 + \lambda y'^2\right)dt, \qquad \l
 
 **Rešitev:**
 
-1. (a) Odvodu ustreza $i\omega Y$, zato je $J = \frac{1}{2\pi}\int\left(|Y - X|^2 + \lambda\omega^2|Y|^2\right)d\omega$.
-2. $X$ je realna funkcija, ker je $x$ soda. Dopolnitev do kvadrata pri fiksnem $\omega$ da integrand v obliki $(1 + \lambda\omega^2)\left|Y - \frac{X}{1 + \lambda\omega^2}\right|^2 + \frac{\lambda\omega^2}{1 + \lambda\omega^2}X^2$.
+1. (a) Odvodu ustreza $i\omega Y$, zato je $2\pi J$ integral funkcije $|Y - X|^2 + \lambda\omega^2|Y|^2$ po vseh $\omega$.
+2. $X$ je realna funkcija, ker je $x$ soda. Dopolnitev do kvadrata pri fiksnem $\omega$ da integrand kot vsoto členov $(1 + \lambda\omega^2)\left|Y - \frac{X}{1 + \lambda\omega^2}\right|^2$ in $\frac{\lambda\omega^2}{1 + \lambda\omega^2}X^2$.
 3. Drugi člen od $Y$ ni odvisen, prvi je nenegativen. Najmanjša vrednost nastopi natanko tedaj, ko je prvi člen povsod $0$, torej pri $Y = \frac{X}{1 + \lambda\omega^2}$.
 4. (b) $X = \frac{2}{1 + \omega^2}$, zato je $Y = \frac{2}{(1 + \omega^2)(1 + 4\omega^2)}$.
-5. Parcialni ulomki v spremenljivki $\omega^2$: $\frac{1}{(1 + \omega^2)(1 + 4\omega^2)} = -\frac13 \cdot \frac{1}{1 + \omega^2} + \frac43 \cdot \frac{1}{1 + 4\omega^2}$.
+5. Parcialni ulomki v spremenljivki $\omega^2$: ulomek $\frac{1}{(1 + \omega^2)(1 + 4\omega^2)}$ je enak $\frac43 \cdot \frac{1}{1 + 4\omega^2} - \frac13 \cdot \frac{1}{1 + \omega^2}$.
 6. Inverza: $\frac{2}{1 + \omega^2}$ pripada $e^{-|t|}$. Iz para z $a = \frac12$, ki je $\frac{1}{1/4 + \omega^2} = \frac{4}{1 + 4\omega^2}$, sledi, da $\frac{1}{1 + 4\omega^2}$ pripada $\frac14e^{-|t|/2}$.
-7. $y(t) = -\frac13e^{-|t|} + 2 \cdot \frac43 \cdot \frac14e^{-|t|/2} = \frac23e^{-|t|/2} - \frac13e^{-|t|}$.
+7. Koeficient pri $e^{-|t|/2}$ je $2 \cdot \frac43 \cdot \frac14 = \frac23$, zato je $y(t) = \frac23e^{-|t|/2} - \frac13e^{-|t|}$.
 8. Preizkus: $y(0) = \frac23 - \frac13 = \frac13$. Ploščini sta enaki, kot zahteva $Y(0) = X(0)$: $2\left(\frac43 - \frac13\right) = 2$.
 9. (c) Najmanjša vrednost je $J_{\min} = \frac{1}{2\pi}\int X\left(X - Y\right)d\omega$, saj je $\frac{\lambda\omega^2}{1 + \lambda\omega^2}X = X - Y$. Ker sta $X$ in $Y$ realni, je to v času $\int x(x - y)\,dt$.
-10. $\int x^2\,dt = 1$ in $\int xy\,dt = 2\left(\frac23 \cdot \frac{1}{3/2} - \frac13 \cdot \frac12\right) = 2\left(\frac49 - \frac16\right) = \frac59$, torej $J_{\min} = 1 - \frac59 = \frac49$.
+10. Prvi del je $\int x^2\,dt = 1$. Drugi je $\int xy\,dt = 2\int_0^\infty\left(\frac23e^{-3t/2} - \frac13e^{-2t}\right)dt$, to je $2\left(\frac49 - \frac16\right) = \frac59$. Torej $J_{\min} = 1 - \frac59 = \frac49$.
 11. Primerjava: za $y = x$ je $J = 4\int x'^2\,dt = 4$, za $y = 0$ je $J = \int x^2\,dt = 1$.
 12. Odgovor: optimalna pot je $y = \frac23e^{-|t|/2} - \frac13e^{-|t|}$ s ceno $\frac49$. Oster vrh želene poti nadomesti nižji in zaobljen; odvod $y$ je v $0$ zvezen. Glajenje je nizkoprepustni filter $\frac{1}{1 + \lambda\omega^2}$.
 
@@ -311,10 +313,10 @@ Program za obdelavo zvoka doda odmev tako, da posnetek $f$ konvoluira z odzivom 
 **Rešitev:**
 
 1. (a) Izrek: če sta $f, g \in L^1$, potem je $f * g \in L^1$ in $\mathcal{F}\{f * g\}(\omega) = F(\omega)G(\omega)$ za vsak $\omega$.
-2. Dokaz: $\iint|f(\tau)g(t - \tau)|\,dt\,d\tau = \int|f(\tau)|\left(\int|g(t - \tau)|\,dt\right)d\tau = \int|f|\,d\tau \cdot \int|g|\,dt < \infty$. Zato je $f * g$ absolutno integrabilna in Fubinijev izrek dovoli zamenjavo vrstnega reda.
-3. $\mathcal{F}\{f * g\} = \int f(\tau)\left(\int g(t - \tau)e^{-i\omega t}\,dt\right)d\tau$. S substitucijo $s = t - \tau$ je notranji integral $e^{-i\omega\tau}G(\omega)$.
-4. Ostane $G(\omega)\int f(\tau)e^{-i\omega\tau}\,d\tau = F(\omega)G(\omega)$. $\square$
-5. (b) Množenje števil je komutativno: $\mathcal{F}\{f * g\} = FG = GF = \mathcal{F}\{g * f\}$. Konvoluciji imata isti spekter. Pri zveznih omejenih $f, g \in L^1$ sta obe konvoluciji zvezni, zato sta po enoličnosti enaki v vsaki točki.
+2. Dokaz: $|f(\tau)g(t - \tau)|$ integriramo najprej po $t$. Dobimo $|f(\tau)|\int|g|\,dt$, saj premik ploščine ne spremeni. Nato po $\tau$: rezultat $\int|f|\,d\tau \cdot \int|g|\,dt$ je končen. Zato je $f * g$ absolutno integrabilna in Fubinijev izrek dovoli zamenjavo vrstnega reda.
+3. Po zamenjavi je notranji integral $\int g(t - \tau)e^{-i\omega t}\,dt$. S substitucijo $s = t - \tau$ je enak $e^{-i\omega\tau}G(\omega)$.
+4. Ostane $G(\omega)\int f(\tau)e^{-i\omega\tau}\,d\tau$, torej $F(\omega)G(\omega)$. $\square$
+5. (b) Množenje števil je komutativno: $FG = GF$. Konvoluciji $f * g$ in $g * f$ imata zato isti spekter. Pri zveznih omejenih $f, g \in L^1$ sta obe konvoluciji zvezni, zato sta po enoličnosti enaki v vsaki točki.
 6. (c) Če je $F(\omega_1) = 0$, je tudi $F(\omega_1)G(\omega_1) = 0$, ne glede na $G$.
 7. Odgovor: konvolucija frekvenc ne ustvari; posamezno frekvenco lahko samo ojača, oslabi ali ji spremeni fazo. Če se v posnetku pojavijo nove frekvence, naprava ni linearna ali pa se s časom spreminja (popačenje).
 
@@ -339,8 +341,8 @@ Sliko zvezde vzdolž ene osi opiše profil $f_\sigma(x) = \frac{1}{\sigma\sqrt{2
 Uganko lahko ponoviš na roke. Senzor vsako sekundo zapiše temperaturo, ki niha s periodo štirih meritev: $14, 10, 6, 10, 14, 10, 6, 10, \dots$ Povprečje je $10$, amplituda nihanja $4$.
 
 1. **Okno štirih meritev.** $\frac{14 + 10 + 6 + 10}{4} = 10$. Kjerkoli začneš, je vsota enaka; nihanje izgine.
-2. **Okno šestih, začetek pri 14.** $\frac{14 + 10 + 6 + 10 + 14 + 10}{6} = \frac{64}{6} = 10{,}67$.
-3. **Okno šestih, začetek pri 6.** $\frac{6 + 10 + 14 + 10 + 6 + 10}{6} = \frac{56}{6} = 9{,}33$.
+2. **Okno šestih, začetek pri 14.** Vsota je $64$, povprečje $\frac{64}{6} = 10{,}67$.
+3. **Okno šestih, začetek pri 6.** Vsota je $56$, povprečje $\frac{56}{6} = 9{,}33$.
 4. **Kje je sredina okna?** V 2. koraku okno obsega meritve $0$ do $5$, sredina je pri $2{,}5$. Tam je signal med $6$ in $10$, torej v dolini. Povprečje pa je **nad** $10$. Nihanje se je obrnilo.
 5. **Kolikšen je faktor?** Nihanje $4\cos\frac{\pi t}{2}$ ima pri $t = 2{,}5$ vrednost $-2{,}83$, odmik povprečja je $+0{,}67$. Razmerje je $\frac{0{,}667}{-2{,}83} = -0{,}236$.
 6. **Primerjava z zveznim računom.** Okno obsega poldrugo periodo, zato zvezni faktor znaša $\frac{\sin1{,}5\pi}{1{,}5\pi} = -0{,}212$. Majhna razlika nastane, ker smo integral nadomestili s šestimi točkami.
@@ -446,6 +448,7 @@ q_1, q_2, q | lastni, instrumentalni in zaznani profil črte | | nm^{-1}
 x | odmik od sredine črte; v Nalogi 1 želena pot | |
 p | sila udarca | | N
 p_0 | največja sila udarca | | N
+z | okrajšava $\frac{\omega b}{2}$ | |
 P | spekter sile udarca | | N\,s
 r | pravokotni sunek višine $1$ | |
 J | cena poti v Nalogi 1 | |

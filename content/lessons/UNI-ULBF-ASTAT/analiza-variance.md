@@ -149,6 +149,12 @@ V drugi verigi so povprečja skupin spet $12$, $15$ in $13$, vsaka skupina ima s
 Vsote kvadratov znotraj skupin se povečajo devetkrat, $\mathrm{MS}_W = 22{,}5$, števec ostane $11{,}67$. Zato je $F = 0{,}52$ in $H_0$ ne zavrnemo. Enake razlike povprečij se zdaj izgubijo v naključnem nihanju.
 :::
 
+Napoved preveri na skici: drsnik premakni na $3$. Nato poišči, pri katerem povečanju odklonov se sklep obrne, in premakni povprečja, da razlika spet postane značilna.
+
+:::skica razprsenost-skupin/trgovine
+opis: Interaktivna skica. Petnajst trgovin v skupinah A, B in C s povprečji 12, 15 in 13; vsota kvadratov med skupinami je 23,33, znotraj skupin 30, F je 4,67 in p 0,032. Učenec premika povprečja skupin in veča odklone znotraj njih. Pri trikrat večjih odklonih in istih povprečjih je F le 0,52 in p 0,61, zato razlika ni več značilna.
+:::
+
 **5. Predpostavke in kako jih preverimo.** Izrek velja le ob treh predpostavkah. Preverjamo jih na **rezidualih** $e_{ij} = y_{ij} - \bar y_i$, ne na surovih podatkih: ti imajo lahko več vrhov samo zato, ker se povprečja razlikujejo.
 
 | predpostavka | preverjanje | če ne velja |
@@ -274,7 +280,10 @@ $\mathrm{SS}_W = (n - 1)\sum s_i^2$, $\mathrm{SS}_B = n\sum(\bar y_i - \bar y)^2
 
    in $\mathrm{MS}_B = \frac{21{,}36}{3} = 7{,}12$.
 5. $F = \frac{7{,}12}{0{,}27875} = 25{,}5$, precej več kot $3{,}10$. $H_0$ zavrnemo: odmerek vpliva na pridelek.
-6. (c) $\mathrm{HSD} = 3{,}96\sqrt{\frac{0{,}27875}{6}} = 0{,}85\,\mathrm{t/ha}$.
+6. (c) Najmanjša značilna razlika je
+
+   $$\mathrm{HSD} = 3{,}96\sqrt{\frac{0{,}27875}{6}} = 0{,}85\,\mathrm{t/ha}.$$
+
 7. Brez gnojenja je pridelek od vseh odmerkov nižji za vsaj $1{,}4$, kar je značilno. Med $60$ in $180$ je razlika $1{,}0$, tudi značilna. Razliki $0{,}8$ (med $60$ in $120$) in $0{,}2$ (med $120$ in $180$) nista.
 8. (d) Prihodek po odbitku gnojila v evrih na hektar: $200 \cdot 5{,}0 = 1000$; $200 \cdot 6{,}4 - 1{,}2 \cdot 60 = 1208$; $200 \cdot 7{,}2 - 1{,}2 \cdot 120 = 1296$; $200 \cdot 7{,}4 - 1{,}2 \cdot 180 = 1264$.
 9. Odgovor: po povprečjih je najdonosnejši odmerek $120\,\mathrm{kg/ha}$. Dodatnih $60\,\mathrm{kg}$ ne prinese dokazanega povečanja pridelka, stane pa $72\,€$ na hektar. Prednost pred $60\,\mathrm{kg/ha}$ statistično ni potrjena.
@@ -351,7 +360,14 @@ Biotehnologi primerjajo koncentracijo etanola (v $\mathrm{g/L}$) po fermentaciji
 
    $$\mathrm{SS}_W = \sum\sum y_{ij}^2 - \sum n_i\bar y_i^2.$$
 
-   Tu je $\sum n_i\bar y_i^2 = 8 \cdot 400 + 10 \cdot 576 + 7 \cdot 441 = 12047$, zato je $\mathrm{SS}_W = 12223 - 12047 = 176$.
+   Tu je
+
+   $$\sum n_i\bar y_i^2 = 8 \cdot 400 + 10 \cdot 576 + 7 \cdot 441 = 12047,$$
+
+   zato je
+
+   $$\mathrm{SS}_W = 12223 - 12047 = 176.$$
+
 3. Podobno je
 
    $$\mathrm{SS}_B = \sum n_i\bar y_i^2 - N\bar y^2 = 12047 - \frac{547^2}{25} = 78{,}64.$$
@@ -387,7 +403,11 @@ Ekolog primerja koncentracijo fosforja v jezerih s tremi vrstami rabe okoliških
 
    $$\mathrm{SS}_W = \sum_i(n_i - 1)s_i^2,$$
 
-   je $E(\mathrm{SS}_W) = \sigma^2\sum_i(n_i - 1) = (N - k)\sigma^2$. Delimo z $N - k$ in dobimo $E(\mathrm{MS}_W) = \sigma^2$. Vrednosti $\mu_i$ nismo nikjer uporabili.
+   je
+
+   $$E(\mathrm{SS}_W) = \sigma^2\sum_i(n_i - 1) = (N - k)\sigma^2.$$
+
+   Delimo z $N - k$ in dobimo $E(\mathrm{MS}_W) = \sigma^2$. Vrednosti $\mu_i$ nismo nikjer uporabili.
 7. (d) Ni prav. Vzorci iz istega jezera so si podobni, torej niso neodvisni. Raba zemljišča deluje na jezero, zato je ponovitev jezero, ne vzorec vode.
 8. Za test najprej izračunamo povprečje vsakega jezera. Ostane $N = 6$ vrednosti in $N - k = 3$ prostostne stopnje.
 9. Odgovor: vrednost $57$ je psevdoreplikacija; tak test bi prepogosto odkril razliko, ki je ni.

@@ -68,8 +68,8 @@ SKICE.hitrosti = (root) => {
     // Temperaturi površin stojita v jeklu; ko sta si blizu, ju razmaknemo.
     const y1 = Y(s.T1) - 9;
     const y2 = Math.max(Y(s.T2) + 19, y1 + 20);
-    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`) + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de");
-    a += T(X(-3), Y(0) + 18, `film ${st(s.d1, 2)} mm`, "sr") + T(X(2.5), Y(0) + 18, "5 mm", "sr") + T(X(8.5), Y(0) + 18, `film ${st(s.d2, 2)} mm`, "sr");
+    a += T(X(0) + 4, y1, `${st(s.T1, 1)} °C`) + T(X(5) - 4, y2, `${st(s.T2, 1)} °C`, "de");
+    a += T(X(-3), Y(0) + 18, `film ${st(s.d1, 2)} mm`, "sr") + T(X(2.5), Y(0) + 18, "5 mm", "sr") + T(X(8.5), Y(0) + 18, `film ${st(s.d2, 2)} mm`, "sr");
     // Trak uporov: dolžina je 1/U, merilo je največji upor pri istem hladilu.
     const merilo = (W - 20) / racun(-4, -4, h).R;
     const y = 292;
@@ -79,26 +79,26 @@ SKICE.hitrosti = (root) => {
     const xz = 10 + z.R * merilo;
     a += `<path class="prej" d="M${n(xz)} ${y - 4}V${y + 30}"/>`;
     const del = s.r.map((r) => Math.round((100 * r) / s.R));
-    a += T(10, y + 46, `<tspan class="t-top k">zmes ${del[0]} %</tspan>  ·  jeklo ${del[1]} %  ·  <tspan class="t-hla k">${h.ime} ${del[2]} %</tspan>`);
+    a += T(10, y + 46, `<tspan class="t-top k">zmes ${del[0]} %</tspan>  ·  jeklo ${del[1]} %  ·  <tspan class="t-hla k">${h.ime} ${del[2]} %</tspan>`);
     svg.innerHTML = a;
 
-    izp(1, `${st(hitrost(k1), 1)}-kratna`);
-    izp(2, `${st(hitrost(k2), 1)}-kratna`);
+    izp(1, `${st(hitrost(k1), 1)} × začetna`);
+    izp(2, `${st(hitrost(k2), 1)} × začetna`);
     izp("ime", h.drsnik);
     drs.forEach((e, i) => e.setAttribute("aria-valuetext", `${st(hitrost(i ? k2 : k1), 1)}-kratna začetna hitrost`));
     el.querySelectorAll("[data-h]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.h === vrsta));
     const dU = vrsta === "zrak" ? 1 : 0;
     const moc = (s.U * PLOSCINA * (TZ - TH)) / 1000;
     m("u", st(s.U, dU));
-    m("f", `${st(moc, 1)} kW`);
+    m("f", `${st(moc, 1)} kW`);
     m("ime", h.ime);
     m("a", `${st(s.a1)} in ${st(s.a2)}`);
-    svg.setAttribute("aria-label", `Temperatura od zmesi pri 80 °C skozi jeklo do hladila pri 20 °C. Površini stene imata ${st(s.T1, 1)} °C in ${st(s.T2, 1)} °C. Delež upora: zmes ${del[0]} %, jeklo ${del[1]} %, ${h.ime} ${del[2]} %.`);
+    svg.setAttribute("aria-label", `Temperatura od zmesi pri 80 °C skozi jeklo do hladila pri 20 °C. Površini stene imata ${st(s.T1, 1)} °C in ${st(s.T2, 1)} °C. Delež upora: zmes ${del[0]} %, jeklo ${del[1]} %, ${h.ime} ${del[2]} %.`);
     const p = Math.round((s.U / z.U - 1) * 100);
-    const sprememba = !k1 && !k2 ? `Začetno stanje: U je ${st(s.U, dU)}.` : p === 0 ? "U je skoraj enaka kot na začetku." : `U je ${p > 0 ? "večja" : "manjša"} za ${st(Math.abs(p))} % kot na začetku.`;
+    const sprememba = !k1 && !k2 ? `Začetno stanje: U je ${st(s.U, dU)}.` : p === 0 ? "U je skoraj enaka kot na začetku." : `U je za ${st(Math.abs(p))} % ${p > 0 ? "večja" : "manjša"} kot na začetku.`;
     const [vecja, delez] = s.r[0] > s.r[2] ? ["zmesi", del[0]] : [h.strani, del[2]];
     const blizu = Math.abs(del[0] - del[2]) <= 8;
-    el.querySelector(".stanje").textContent = `${sprememba} ${blizu ? "Upora obeh filmov sta podobna, zato pomaga pospešitev katere koli strani." : `Največ upora (${delez} %) je na strani ${vecja}: tam pospešitev pomaga najbolj.`}`;
+    el.querySelector(".stanje").textContent = `${sprememba} ${blizu ? "Upora obeh filmov sta podobna, zato pomaga pospešitev katere koli strani." : `Največ upora (${delez} %) je na strani ${vecja}: tam pospešitev pomaga najbolj.`}`;
   };
 
   drs.forEach((d) => d.addEventListener("input", slika));

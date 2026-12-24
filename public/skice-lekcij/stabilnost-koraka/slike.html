@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="metode">
+<section class="skica" aria-label="Skica: Kdaj račun pobegne">
+<div class="glava"><b class="ime">Kdaj račun pobegne</b><p>Hlapi v hali se redčijo po enačbi <i>y</i>′ = −0,5<i>y</i>, na začetku jih je 8 mg/m³. <b>Napovej:</b> pri kolikšnem koraku metoda ne pojema več in ali najnatančnejša RK4 zdrži pri vsakem? <span class="navod">Podaljšaj korak.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 270" role="img"></svg></div>
+<div class="upr"><label>Korak <i>h</i> = <b data-m="h"></b><input type="range" min="0.2" max="6.5" step="0.1" value="1"></label><div class="izbira" role="group" aria-label="Prikazane metode"><button type="button" data-g="euler" aria-pressed="true">Euler</button><button type="button" data-g="heun" aria-pressed="true">Heun</button><button type="button" data-g="rk4" aria-pressed="true">RK4</button></div></div>
+<p class="stanje" aria-live="polite"></p>
+<table><thead><tr><th scope="col">Metoda</th><th scope="col">Faktor na korak</th><th scope="col">Približki</th></tr></thead><tbody>
+<tr><th scope="row"><svg class="vz" viewBox="0 0 34 14" aria-hidden="true"><path class="prava" d="M1 7H33"></path></svg>Prava rešitev</th><td data-m="fp"></td><td>pojema</td></tr>
+<tr><th scope="row"><svg class="vz" viewBox="0 0 34 14" aria-hidden="true"><path class="c-euler" d="M1 7H33"></path><circle class="t-euler" cx="17" cy="7" r="4"></circle></svg>Euler</th><td data-m="f-euler"></td><td data-m="o-euler"></td></tr>
+<tr><th scope="row"><svg class="vz" viewBox="0 0 34 14" aria-hidden="true"><path class="c-heun" d="M1 7H33"></path><path class="t-heun" d="M13 3h8v8h-8z"></path></svg>Heun</th><td data-m="f-heun"></td><td data-m="o-heun"></td></tr>
+<tr><th scope="row"><svg class="vz" viewBox="0 0 34 14" aria-hidden="true"><path class="c-rk4" d="M1 7H33"></path><path class="t-rk4" d="M17 2l5 9h-10z"></path></svg>RK4</th><td data-m="f-rk4"></td><td data-m="o-rk4"></td></tr>
+</tbody></table>
+<p class="opazi"><b>Opazi:</b> pri <i>λ</i> = 0,5 na uro Euler in Heun odpovesta pri istem koraku 2/<i>λ</i> = 4 ure, RK4 pa pri približno 2,785/<i>λ</i> ≈ 5,57 ure. Višji red pomeni manjšo napako pri kratkem koraku, ne pa stabilnosti pri vsakem.<small>Približki pojemajo, dokler je faktor po absolutni vrednosti manjši od 1. Točke zunaj slike so odrezane.</small></p>
+</section>
+</template>

@@ -43,7 +43,7 @@ SKICE.oblika = (root) => {
   const graf = (svg, { xa, xb, ymax, oznakeX, oznakeY, imeX }, telo) => {
     const W = svg.clientWidth;
     if (!W) return;
-    const H = 216;
+    const H = 196;
     const X = (x) => 38 + ((x - xa) / (xb - xa)) * (W - 38 - 14);
     const Y = (y) => H - 40 - (y / ymax) * (H - 40 - 26);
     let a = "";
@@ -73,16 +73,16 @@ SKICE.oblika = (root) => {
     const desno = rep(n, n + Z * sqrt(n));
     graf(svgs[0], { xa: 0, xb: 6, ymax: 2.1, oznakeX: [0, 1, 2, 3, 4, 5, 6], oznakeY: [0, 0.5, 1, 1.5, 2], imeX: "povprečje (ms)" }, ({ X, Y, pot, pas }) => {
       const f = (t) => gostotaPovprecja(n, t);
-      return pas(f, MU - EPS, MU + EPS) + `<path class="meja" d="M${r2(X(MU))} ${Y(0)}V${Y(2.1)}"/><path class="kr" d="${n === 1 ? `M${X(0)} ${Y(0)}L${pot(f, 0, 6).slice(1)}` : pot(f, 0, 6)}"/>` + T(X(MU) + 34, Y(1.9), "pričakovana vrednost 2", "ob");
+      return pas(f, MU - EPS, MU + EPS) + `<path class="meja" d="M${r2(X(MU))} ${Y(0)}V${Y(2.1)}"/><path class="kr" d="${n === 1 ? `M${X(0)} ${Y(0)}L${pot(f, 0, 6).slice(1)}` : pot(f, 0, 6)}"/>` + T(X(MU) + 16, Y(1.75) + 4, "pričakovana vrednost 2", "ob");
     });
     // Leva meja: vsota ni negativna, zato je z ≥ −√n.
     const zl = max(-3, -sqrt(n));
-    graf(svgs[1], { xa: -3, xb: 4, ymax: 1.05, oznakeX: [-3, -2, -1, 0, 1, 2, 3, 4], oznakeY: [0, 0.5, 1], imeX: "standardizirano povprečje z" }, ({ X, Y, pot, pas }) => {
+    graf(svgs[1], { xa: -3, xb: 4, ymax: 1.05, oznakeX: [-3, -2, -1, 0, 1, 2, 3, 4], oznakeY: [0, 0.5, 1], imeX: `standardizirano povprečje <tspan class="i">z</tspan>` }, ({ X, Y, pot, pas }) => {
       const f = (z) => gostotaZ(n, z);
       return (
         pas(f, Z, 4) +
         `<path class="meja" d="M${r2(X(Z))} ${Y(0)}V${Y(0.42)}"/>` +
-        T(X(Z), Y(0.42) - 6, "z = 1,5", "sr ob") +
+        T(X(Z), Y(0.42) - 6, `<tspan class="i">z</tspan> = 1,5`, "sr ob") +
         `<path class="nor" d="${pot(normalna, -3, 4)}"/>` +
         `<path class="kr" d="M${r2(X(zl))} ${Y(0)}L${pot(f, zl, 4).slice(1)}"/>`
       );
@@ -101,7 +101,7 @@ SKICE.oblika = (root) => {
       n === 1
         ? "En sam čas: gostota pada od 0 naprej, normalni krivulji ni podobna."
         : n < 10
-          ? "Nastal je hrib, vendar je nagnjen v levo in ima dolg desni rep."
+          ? "Nastal je hrib, vendar je nesimetričen: vrh je levo od sredine, desni rep pa je dolg."
           : n < 50
             ? "Podobno normalni krivulji, vrh pa je še nekoliko levo od sredine."
             : "Krivulji se skoraj prekrivata, čeprav posamezni časi ostanejo eksponentni.";

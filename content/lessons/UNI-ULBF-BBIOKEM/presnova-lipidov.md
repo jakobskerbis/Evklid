@@ -150,6 +150,12 @@ Rastline maščobne kisline gradijo v plastidih, razgrajujejo pa jih v peroksiso
 - Glukagon in AMP-aktivirana kinaza (senzor pomanjkanja energije) povzročita fosforilacijo ACC: neaktivna, CPT1 je sproščena.
 - Citrat ACC aktivira, palmitoil-CoA jo zavira.
 
+V skici premakni hormone od obroka do stradanja in sledi vrstnemu redu: najprej ACC, nato malonil-CoA, šele potem CPT1. Nato po obroku izklopi zavoro in poglej, čemu služi.
+
+:::skica malonil-stikalo/jetra
+opis: Interaktivna skica jetrne celice s 100 molekulami acil-CoA v citosolu. Učenec premika razmerje med inzulinom in glukagonom. Po obroku je ACC povsem aktivna, malonil-CoA zavira CPT1 in skozi gre 11 molekul od 100, ketonska telesa ne nastajajo. Po dveh dneh brez hrane ACC miruje, skozi CPT1 gre vseh 100, nastane 800 acetil-CoA in iz presežka 325 ketonskih teles. Če zavoro izklopimo po obroku, sinteza in razgradnja tečeta hkrati.
+:::
+
 :::premisli
 Mišica za rezervo skoraj ne sintetizira maščobnih kislin, a vseeno vsebuje obliko ACC. Čemu ji služi malonil-CoA?
 ---

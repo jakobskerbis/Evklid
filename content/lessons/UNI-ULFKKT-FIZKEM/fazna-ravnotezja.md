@@ -89,25 +89,11 @@ $$\mathrm{d}G = (\mu^\beta - \mu^\alpha)\,\mathrm{d}n.$$
 
 Stabilna je torej faza z **najmanjšim** $\mu$. Iz $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$ preberemo, da $\mu$ z rastočo temperaturo pada z naklonom $-S_\mathrm{m}$. Najmanjšo molsko entropijo ima trdnina, največjo plin; zato je premica trdnine najbolj položna, premica plina pa najbolj strma.
 
-:::risba graf
-opis: Shema kemijskega potenciala trdnine, tekočine in plina v odvisnosti od temperature. Tri padajoče premice: trdnina najbolj položna, tekočina strmejša, plin najbolj strm. Odebeljena lomljena črta je najnižji potencial, torej stabilna faza. Trdnina in tekočina se sekata pri tališču, zadnji lom pa je prehod v plin. V aplikaciji drsnik premika premico plina, kar ustreza spremembi tlaka; izbrani premik je {d}.
-x: 0 .. 11 | 1 | T
-y: 0 .. 8 | 1 | μ
-oznake: ne
-drsnik: d | -6 .. 1 | 0,5 | 0 | premik premice plina d (navzdol pomeni nižji tlak)
-f: 6 - 0,25*x | siva črtkano
-f: 7 - 0,5*x | modra črtkano
-f: 15 + d - 1,5*x | oranžna črtkano
-f: min(min(6 - 0,25*x; 7 - 0,5*x); 15 + d - 1,5*x) | zelena debelo
-točka: 4; 5 | tališče | nad desno | siva
-točka: 7,6 + 0,9*d + 0,1*abs(d + 4); 3,6 - 0,35*d - 0,15*abs(d + 4) | prehod v plin | levo | oranžna
-napis: 0,5; 5,875 | trdnina | pod desno
-napis: 10; 2 | tekočina | nad
-napis: 9; 1,5 + d | plin | desno
-podnapis: Odebeljena črta pove, katera faza je stabilna (shema)
+:::skica trojna-tocka/voda
+opis: Interaktivna skica. Zgoraj so padajoče črte kemijskega potenciala ledu, vode in pare, spodaj fazni diagram vode z isto temperaturno osjo. Učenec vleče točko po faznem diagramu; začne pri 25 °C in 101 kPa, kjer je najnižja črta vode. Ko niža tlak, se črta pare spušča, vrelišče se bliža tališču, pri 0,61 kPa se vse tri črte sekajo v trojni točki. Pri 0,1 kPa led sublimira pri −20 °C.
 :::
 
-V aplikaciji pomakni drsnik proti $-4$, kot da nižaš tlak. Prehod v plin se bliža tališču in pri $-4$ se vse tri premice sekajo v eni točki: to je trojna točka. Še nižje premica tekočine ni nikjer najnižja, zato trdnina **sublimira**, preide naravnost v plin.
+V aplikaciji povleci točko na spodnjem diagramu navzdol, torej nižaj tlak. Premica pare se spušča, njeno presečišče s premico vode pa se bliža tališču. Pri $0{,}61\,\mathrm{kPa}$ se vse tri premice sekajo v eni točki: to je trojna točka. Še nižje premica tekočine ni nikjer najnižja, zato led **sublimira**, preide naravnost v paro. Pri $0{,}1\,\mathrm{kPa}$ se to zgodi pri $-20\,^\circ\mathrm{C}$, kot v tretjem poskusu.
 
 :::premisli
 Povečanje tlaka dvigne vsako premico za $V_\mathrm{m}\Delta p$. Led ima večjo molsko prostornino od vode. Napovej, kam se premakne tališče ledu pod velikim tlakom.
@@ -388,10 +374,10 @@ f: 0,7143 - 1364*(1/(x+273,15) - 1/216,55) | oranžna debelo | -100 .. -56,6
 f: 0,7143 - 867,5*(1/(x+273,15) - 1/216,55) | modra debelo | -56,6 .. 31
 črta: -56,6; 0,7143 -> -54,7; 2 -> -50,7; 2,477 -> -36,7; 3 | siva debelo
 točka: -56,6; 0,7143 | trojna točka | pod desno
-točka: 31; 1,868 | kritična točka | pod
+točka: 31; 1,868 | kritična točka | nad
 točka: -40; 1,5 | A | desno | zelena
 napis: -80; 1,6 | TRDNO | sredina
-napis: -8; 2,3 | TEKOČE | sredina
+napis: -24; 2,3 | TEKOČE | sredina
 napis: 20; 0,3 | PLIN | sredina
 :::
 - Pri tlaku $1\,\mathrm{bar}$ se suhi led pri segrevanju najprej stali.

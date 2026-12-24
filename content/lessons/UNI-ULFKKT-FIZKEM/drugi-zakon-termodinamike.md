@@ -135,6 +135,12 @@ $$W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup}$$
 
 Tu je $W_\mathrm{izg}$ **izgubljeno delo**, razlika med največjim možnim in dejansko oddanim delom. Vsak ustvarjeni $\mathrm{J/K}$ stane $T_\mathrm{C}$ joulov dela. Optimizacija procesa zato pomeni iskanje mest, kjer entropija nastaja: trenje, dušenje v ventilih, mešanje in prenos toplote pri veliki razliki temperatur. Povsem brez izgub pa bi stroj tekel neskončno počasi, zato inženir vedno tehta med energijo in ceno naprave.
 
+V skici povečuj delo, dokler skupna sprememba entropije ne pade na nič, in opazuj, kako se izgubljeno delo manjša. Ponudbi A in B sta iz uvodnega vprašanja; v Primeru 3 ju preveriš še z računom.
+
+:::skica toplotni-stroj/stroj
+opis: Interaktivna skica. Stroj med vodo z 90 °C in hladilno vodo s 15 °C prejme 1 kWh toplote. Na začetku odda 0,12 kWh dela: nastane 1,08 kJ/K entropije, izgubljenega dela je 0,087 kWh. Učenec spreminja delo in obe temperaturi. Pri 0,207 kWh je skupna sprememba entropije nič, nad to mejo je negativna in skica pokaže, da stroj ni mogoč.
+:::
+
 :::premisli
 Elektrarna lahko temperaturo pare zviša za $20\,\mathrm{K}$ ali temperaturo hladilne vode zniža za $20\,\mathrm{K}$. Kaj bolj poveča Carnotovo mejo?
 ---

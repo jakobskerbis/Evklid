@@ -165,6 +165,12 @@ $$\oint_{\partial\Sigma} \vec F \cdot d\vec r = \iint_\Sigma \operatorname{rot}\
 
 Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico, in tam teče tok. Klešče zato izmerijo tok skozi zanko, ne glede na njeno obliko.
 
+Preizkusi: povleci žico proti robu zanke, zanko popači, nato žico potegni ven. Opazuj, kdaj se vsota spremeni in kaj se takrat zgodi z negativnimi prispevki.
+
+:::skica tokovne-klesce/zanka
+opis: Interaktivna skica. Okrogla zanka s polmerom 6 mm obkroži žico s tokom 25,1 A, ki leži 2 mm od središča. Učenec premika žico in pet točk na zanki. Cirkulacija ostane 25,1 A pri vsaki obliki zanke, ki žico enkrat obkroži; ko je žica zunaj, se pozitivni in negativni prispevki izničijo in cirkulacija je 0.
+:::
+
 **6. Gaussov izrek.** Pri pretoku iz telesa velja podobno: kar teče iz enega koščka v sosednjega, se na skupni steni izniči. Ostane pretok skozi zunanjo površino.
 
 **Izrek (Gauss).** Naj bo $V \subset \mathbb R^3$ omejeno telo z odsekoma gladkim robom $\partial V$, orientiranim z **zunanjo** normalo, in $\vec F$ razreda $C^1$ na odprti množici, ki vsebuje $V$ in rob. Potem je
@@ -293,14 +299,21 @@ $\iint_{\partial V}\vec q \cdot d\vec S = \iiint_V \operatorname{div}\vec q\,dV$
 
    $$\pi \cdot 0{,}10^2 \cdot 0{,}20 = 0{,}002\pi\,\mathrm{m^3},$$
 
-   zato je $\Phi_{\mathrm{vse}} = 50 \cdot 0{,}002\pi = 0{,}1\pi\,\mathrm{kW} \approx 314\,\mathrm{W}$.
+   zato je
+
+   $$\Phi_{\mathrm{vse}} = 50 \cdot 0{,}002\pi = 0{,}1\pi\,\mathrm{kW} \approx 314\,\mathrm{W}.$$
+
 3. Skozi spodnjo ploskev ($z = 0$) ne teče nič, ker je tam $q_z = 0$.
 4. Pretok skozi zgornjo ploskev in skozi plašč določi sam:
 
 :::premisli
 Kolikšen je pretok skozi zgornjo ploskev in koliko ostane za plašč?
 ---
-Zgoraj je gostota toka $10 \cdot 0{,}20 = 2\,\mathrm{kW/m^2}$, ploščina $0{,}01\pi\,\mathrm{m^2}$, pretok $0{,}02\pi\,\mathrm{kW} \approx 63\,\mathrm{W}$. Za plašč ostane $\Phi_{\mathrm{pl}} = 0{,}1\pi - 0{,}02\pi = 0{,}08\pi\,\mathrm{kW} \approx 251\,\mathrm{W}$. Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/m^2}$, njegova ploščina je $0{,}04\pi\,\mathrm{m^2}$, produkt je $0{,}08\pi\,\mathrm{kW}$.
+Zgoraj je gostota toka $10 \cdot 0{,}20 = 2\,\mathrm{kW/m^2}$, ploščina $0{,}01\pi\,\mathrm{m^2}$, pretok $0{,}02\pi\,\mathrm{kW} \approx 63\,\mathrm{W}$. Za plašč ostane
+
+$$\Phi_{\mathrm{pl}} = 0{,}1\pi - 0{,}02\pi = 0{,}08\pi\,\mathrm{kW} \approx 251\,\mathrm{W}.$$
+
+Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/m^2}$, njegova ploščina je $0{,}04\pi\,\mathrm{m^2}$, produkt je $0{,}08\pi\,\mathrm{kW}$.
 :::
 
 ## Pogoste napake

@@ -118,6 +118,12 @@ Na eni strani tanke stene kondenzira para ($\alpha_1 = 10\,000$), na drugi teče
 Zdaj je $U \approx 39{,}8$. Dvojna $\alpha_1$ da $U \approx 39{,}9$, torej skoraj nič. Dvojna $\alpha_2$ da $U \approx 79{,}4$, skoraj dvakrat več. Izboljšati se splača le stran z večjim uporom; zato ima avtomobilski hladilnik rebra na strani zraka, ne na strani vode.
 :::
 
+Isto preskusi na reaktorju iz uvoda. Upora obeh filmov sta tam podobna, zato štirikrat hitrejše mešalo dvigne $U$ z $261$ na $369\,\mathrm{W/(m^2\,K)}$, ne na štirikratno vrednost. Nato vodo v plašču zamenjaj z zrakom: isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$. Opazuj, na kateri strani pade večina temperature.
+
+:::skica prestop-toplote/hitrosti
+opis: Interaktivna skica. Temperatura od zmesi pri 80 °C skozi 5 mm jekla do vode pri 20 °C; površini stene imata 53,9 °C in 49,0 °C, prehodnost je 261 W/(m² K). Učenec spreminja hitrost zmesi in hladila ter vodo zamenja z zrakom. Hitrejši tok stanjša svoj film, prehodnost pa se opazno poveča le, če pospeši stran z velikim uporom.
+:::
+
 ### Zakaj brezdimenzijska števila
 
 Prestopnost pri toku skozi cev je odvisna od šestih količin: hitrosti $v$, premera $L$, gostote $\rho$, viskoznosti $\eta$, prevodnosti $\lambda$ in specifične toplote $c_p$. Če bi vsako preskusili pri desetih vrednostih, bi potrebovali milijon meritev. Rešitev ponudi dimenzijska analiza.

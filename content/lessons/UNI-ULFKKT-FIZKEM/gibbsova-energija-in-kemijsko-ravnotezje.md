@@ -106,22 +106,13 @@ $$\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q.$$
 
 Na sliki je $G$ enega mola zmesi pri pretvorbi $\mathrm{A \rightleftharpoons B}$, za izhodišče vzamemo čisti A.
 
-:::risba graf
-opis: Graf Gibbsove energije zmesi v odvisnosti od dosega reakcije ξ od 0 (čisti A) do 1 (čisti B) pri 25 °C. Krivulja je dolina: od točke čisti A pri G = 0 pada do ravnotežja, nato raste do točke čisti B. Izbrana standardna reakcijska Gibbsova energija je {d} kJ/mol, ravnotežje je pri ξ = {1/(1+exp(d/2,48)):.2}. V aplikaciji jo spreminjamo z drsnikom.
-x: 0 .. 1 | 0,2 | ξ
-y: -8 .. 8 | 2 | G [kJ]
-drsnik: d | -6 .. 6 | 1 | 2 | standardna reakcijska Gibbsova energija d v kJ/mol
-f: d*x + 2,48*((1-x)*ln(1-x) + x*ln(x)) | modra debelo | 0,0005 .. 0,9995
-črta: 0; 0 -> 1; d | siva črtkano
-točka: 0; 0 | čisti A | nad desno | siva
-točka: 1; d | čisti B | nad levo | siva
-točka: 1/(1+exp(d/2,48)); -2,48*ln(1+exp(-d/2,48)) | ravnotežje | pod | oranžna
-podnapis: Dolina G(ξ) pri d = {d} kJ/mol; dno je pri ξ = {1/(1+exp(d/2,48)):.2}
+:::skica gibbsova-dolina/dolina
+opis: Interaktivna skica. Dolina Gibbsove energije zmesi od čistega A do čistega B pri 25 °C; začetna standardna reakcijska Gibbsova energija je 2 kJ/mol, v zmesi je 10 odstotkov B. Učenec vleče kroglico po dolini in krajišče čisti B navzgor ali navzdol. Tangenta kaže naklon, lestvica ob njej primerja Q in K. Dno je pri deležu B 0,31, kjer je naklon nič in Q enak K = 0,45. Druga možnost je pretvorba G6P v F6P pri 37 °C.
 :::
 
-Črtkana daljica bi veljala, če se A in B ne bi mešala. Mešanje zniža $G$, zato krivulja visi pod njo in ima dno **vmes**. Razlika višin krajišč je $\Delta_\mathrm{r}G^\circ$ (samo ena številka za vso reakcijo), naklon v izbrani točki pa $\Delta_\mathrm{r}G$ (drugačen pri vsaki sestavi). Levo od dna je naklon negativen in reakcija teče v desno, desno od dna je pozitiven in teče nazaj.
+Črtkana daljica bi veljala, če se A in B ne bi mešala. Mešanje zniža $G$, zato krivulja visi pod njo in ima dno **vmes**. Razlika višin krajišč je $\Delta_\mathrm{r}G^\circ$ (samo ena številka za vso reakcijo), naklon v izbrani točki pa $\Delta_\mathrm{r}G$ (drugačen pri vsaki sestavi). Levo od dna je naklon negativen in reakcija teče v desno, desno od dna je pozitiven in teče nazaj. V aplikaciji povleci kroglico čez dno: puščica $\Delta_\mathrm{r}G$ se skrči na nič in obrne, puščica $\Delta_\mathrm{r}G^\circ$ se ne premakne.
 
-V aplikaciji premakni drsnik z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: popolne pretvorbe v raztopini ali plinu ni.
+Nato povleci še krajišče »čisti B« z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: popolne pretvorbe v raztopini ali plinu ni.
 
 Lego dna lahko tudi izračunamo. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
 
@@ -266,6 +257,8 @@ Kolikšna je $\Delta_\mathrm{r}G$ v celici in kam teče reakcija?
 $\ln 0{,}169 = -1{,}78$, zato $\Delta_\mathrm{r}G = 1{,}7 + 2{,}579 \cdot (-1{,}78) = -2{,}9\,\mathrm{kJ/mol}$. Ker je $Q < K'$, reakcija teče v desno, k F6P. Pozitivna standardna vrednost pove le, da je v ravnotežju več G6P. Naslednji korak glikolize sproti porablja F6P in ohranja $Q$ majhen.
 :::
 
+Rezultat preveri v skici iz 6. razdelka: izberi $\mathrm{G6P \rightleftharpoons F6P}$ in nastavi $\xi = 14/(83 + 14) \approx 0{,}145$.
+
 ## Pogoste napake
 
 - **»Če je $\Delta_\mathrm{r}G^\circ > 0$, reakcija ne teče.«** Zamenjana sta naklon in razlika višin. Smer določa $\Delta_\mathrm{r}G$ pri dejanski sestavi; $\Delta_\mathrm{r}G^\circ$ pove le, kje je ravnotežje. Vedno primerjaj $Q$ in $K$.
@@ -354,7 +347,7 @@ x: 1,4 .. 3,4 | 0,4 | 1000/T [1/K]
 y: -12 .. 12 | 4 | ln K
 f: 10,126 + 10,885*(x - 3,354) | modra debelo
 f: -10,126 - 10,885*(x - 3,354) | oranžna črtkano
-točka: 2,424; 0 | T = 413 K | desno | zelena
+točka: 2,424; 0 | T = 413 K | nad | zelena
 napis: 2,95; 9 | nastanek | levo | modra
 napis: 2,95; -9 | razpad | levo | oranžna
 podnapis: Proti desni temperatura pada
