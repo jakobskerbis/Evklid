@@ -237,10 +237,11 @@ export function ustvariIzbor(ur) {
     if (!r.popravki) return ur.D.toast(ur.t(r.code === "mock" ? "zv.spell.off" : "zv.spell.unreadable"));
     const i = ur.strani.indexOf(stran);
     if (i < 0) return;
-    ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek, n: stevila[p.n - 1] })));
+    // obvestilo našteje le označene besede: beseda, popravljena med čakanjem, ni ne označena ne naštevana (AUDIT-305)
+    const oznaceni = ur.pogon.oznaciCrkovanje(i, r.popravki.map((p) => ({ poteze: besede[p.n - 1].poteze, popravek: p.popravek, n: stevila[p.n - 1] }))) || [];
     // »brez napak« le ob popolnem odgovoru; nepopoln (zavržen ali prekinjen) pove, da vse besede niso preverjene
-    const seznam = r.popravki.map((p) => p.popravek).join(", ");
-    if (r.popravki.length) ur.D.toast(ur.t("zv.spell.found", { seznam }) + (r.popolno ? "" : ` ${ur.t("zv.spell.partial")}`));
+    const seznam = oznaceni.join(", ");
+    if (oznaceni.length) ur.D.toast(ur.t("zv.spell.found", { seznam }) + (r.popolno ? "" : ` ${ur.t("zv.spell.partial")}`));
     else ur.D.toast(ur.t(r.popolno ? "zv.spell.ok" : "zv.spell.unchecked"));
   }
   // Preveri mojo skico (ideja 9, j 3. 12. 2026): učenec obkroži skico grafa z zapisom funkcije; Evklid prebere funkcijo

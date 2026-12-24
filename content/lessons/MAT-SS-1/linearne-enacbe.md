@@ -390,7 +390,7 @@ Splošno: enačbo $ax = b$ rešujemo takole.
 
 ? Skleda tehta $248\,\text{g}$, s štirimi enakimi jabolki pa $1052\,\text{g}$. Približno koliko tehta eno jabolko?
 - približno $260\,\text{g}$
-~ Pozabil si odšteti skledo: $1052 : 4 \approx 263$. Najprej odstrani skledo z obeh strani.
+~ Pozabil si odšteti skledo: $1052 : 4 = 263$. Najprej odstrani skledo z obeh strani.
 + približno $200\,\text{g}$
 - približno $325\,\text{g}$
 ~ Skledo si prištel namesto odštel: $(1052 + 248) : 4 = 325$. Pri prenosu se predznak spremeni.

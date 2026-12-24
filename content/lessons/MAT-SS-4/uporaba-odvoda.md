@@ -306,7 +306,7 @@ c) Izračunajte višino te posode (na milimeter) in najmanjše stroške (na cent
 6. b) Za manjši $r$ je $\pi r^3 < 1$ in $C'(r) < 0$, za večji $r$ je $C'(r) > 0$: stroški najprej padajo, nato naraščajo, zato je to minimum. Ker gredo stroški pri $r \to 0$ in pri $r \to \infty$ čez vse meje, je to tudi najmanjša vrednost na $(0, \infty)$.
 7. b) $r \doteq 0{,}683\,\mathrm{dm} \doteq 6{,}8\,\mathrm{cm}$.
 8. c) $h = \dfrac{2}{\pi r^2} \doteq \dfrac{2}{\pi \cdot 0{,}68278^2} \doteq 1{,}3656\,\mathrm{dm} \doteq 13{,}7\,\mathrm{cm}$.
-9. c) $C(0{,}68278) \doteq 0{,}8788 + 1{,}7575 = 2{,}6363$, torej približno $2{,}64\,€$.
+9. c) $C(0{,}68278) \doteq 2{,}6363$, torej približno $2{,}64\,€$.
 10. c) Če je $\pi r^3 = 1$, je $h = \dfrac{2}{\pi r^2} = \dfrac{2r^3}{r^2} = 2r$: višina je enaka premeru dna.
 11. Odgovor: stroški so najmanjši pri polmeru dna $6{,}8\,\mathrm{cm}$ in višini $13{,}7\,\mathrm{cm}$ in znašajo približno $2{,}64\,€$ na posodo; najcenejša posoda je visoka toliko, kolikor meri premer dna.
 

@@ -229,7 +229,7 @@ $$p = -\dfrac{b}{2a}$$
 - Če teme ni v območju, je ekstrem v krajišču.
 - Na $[m, n]$ primerjamo vrednosti v temenu in v obeh krajiščih.
 - Med pravokotniki z enakim obsegom ima največjo ploščino **kvadrat**.
-- Pri ograji ob steni je stranica ob steni dvakrat daljša od drugih dveh.
+- Pri ograji ob steni je pri največji ploščini stranica ob steni dvakrat daljša od vsake od drugih dveh.
 - **Odgovor** so mere, cena ali čas z enoto, ne le vrednost $q$.
 
 ## Ponovitev
@@ -365,7 +365,7 @@ Kadar je rezultat zmnožek dveh količin in ena raste, ko druga pada, je najbolj
 - **Sadovnjak.** Sadjar ima $20$ jablan, vsaka da $300$ jabolk. Vsaka dodatna jablana zasenči druge, zato da vsako drevo $10$ jabolk manj. Pri $x$ dodatnih drevesih je pridelek $(20 + x)(300 - 10x)$. Največji je pri $x = 5$: $25$ dreves po $250$ jabolk, skupaj $6250$ namesto $6000$.
 - **Ograda.** Iz enake ograje je ozek trak skoraj brez prostora, kvadrat pa ponudi največ.
 
-V vseh treh primerih en faktor pridobi, kar drugi izgubi. Teme parabole je točka ravnovesja.
+V vseh treh primerih en faktor raste, ko drugi enakomerno pada. Teme parabole je točka ravnovesja.
 
 ## Preveri se
 

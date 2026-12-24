@@ -136,7 +136,7 @@ Klub je v prvi sezoni prodal $2000$ sezonskih vstopnic, vsako naslednjo sezono $
 **Iščemo:** $a_6$ in $S_6$
 
 :::formula
-$a_n = a_1 q^{n-1}$, $S_n = a_1 \dfrac{q^n - 1}{q - 1}$
+$a_n = a_1 q^{n-1}$, $S_n = a_1 \dfrac{q^n - 1}{q - 1}$, $q \ne 1$
 :::
 
 **Rešitev:**
@@ -176,7 +176,7 @@ $S_6 \approx 13\,604$ vstopnice v šestih sezonah.
 
 $$a_n = a_1 q^{n-1}$$
 
-$$S_n = a_1 \frac{q^n - 1}{q - 1}$$
+$$S_n = a_1 \frac{q^n - 1}{q - 1}, \qquad q \ne 1$$
 
 - **Paradoks rojstnih dni:** pri $23$ ljudeh je verjetnost skupnega rojstnega dne približno $0{,}507$.
 
@@ -295,7 +295,7 @@ Vsoto zapišemo kot $S_n = a_1 + a_1 q + \dots + a_1 q^{n-1}$. Enakost pomnožim
 
 Trener ne izumi nove taktike za vsako akcijo nasprotnika. Pozna nekaj vzorcev (protinapad, prekršek pred kazenskim prostorom, kot) in za vsakega ima pripravljeno potezo. Ko prepozna vzorec, ve, kaj narediti.
 
-Maturitetna naloga je ista igra. »Najvišja točka« je protinapad: odgovor je vedno $f'(x) = 0$. »Vsaj en zadetek« je kot: odgovor je vedno nasprotni dogodek. Naloga se zdi nova, ker je oblečena v drugo zgodbo (žoga, kolesar, vstopnice), vzorec pod njo pa je star. Seznam v razlagi je tvoja knjiga potez.
+Maturitetna naloga je ista igra. »Najvišja točka« je protinapad: vedno začneš z $f'(x) = 0$ (na zaprtem intervalu preveri še krajišči). »Vsaj en zadetek« je kot: odgovor je vedno nasprotni dogodek. Naloga se zdi nova, ker je oblečena v drugo zgodbo (žoga, kolesar, vstopnice), vzorec pod njo pa je star. Seznam v razlagi je tvoja knjiga potez.
 
 ## Drugače: Bolj natančno
 

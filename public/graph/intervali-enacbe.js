@@ -3,6 +3,7 @@
 import { exactPolyIn } from "./cas.js";
 import { Q, exactRoots } from "../scan/algebra.js";
 import { walk } from "./math.js";
+import { jeNicla } from "./prave-nicle.js";
 
 const ZERO = { k: "num", v: 0 };
 const unwrap = (n) => n.k === "grp" ? unwrap(n.a) : n;
@@ -129,13 +130,58 @@ export function exactPiecewiseEquation(terms, v, scope, op = "=") {
   }
 }
 
-// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana (do 16: 2,0000000000000004)
+// rešitev tik ob luknji ali polu z dovolj mesti, da se ne izpiše kot točka, kjer F ni definirana (do 16: 2,0000000000000004),
+// ali kot celo število, ki ni rešitev (acos x = 0,00001: 0,99999999995, ne »≈ 1«; AUDIT-301)
 export function minDecOf(F, roots) {
   let minDec = 0;
+  const slabo = (x, s) => !Number.isFinite(F(s)) || (Number.isInteger(s) && s !== x && !jeNicla(F, s));
   for (const x of roots) {
     let k = 6;
-    while (k < 17 && Math.abs(x) >= 1e-3 && !Number.isFinite(F(Number(x.toFixed(k))))) k++;
-    if (k > 6) minDec = Math.max(minDec, k);
+    let celo = false; // zaokroženo na celo število: še eno mesto, da zadnje ni odrezano (0,99999999995, ne 0,9999999999)
+    for (; k < 17 && Math.abs(x) >= 1e-3 && slabo(x, Number(x.toFixed(k))); k++) celo ||= Number.isInteger(Number(x.toFixed(k))) && Number.isFinite(F(Number(x.toFixed(k))));
+    if (Math.abs(x) < 1e-3 && x !== 0 && slabo(x, 0)) k = 7; // √x = 0,00001: 10⁻¹⁰, ne »≈ 0«
+    if (k > 6) minDec = Math.max(minDec, celo ? Math.min(17, k + 1) : k);
   }
   return minDec;
+}
+
+// presek dveh seznamov intervalov { lo, loIn, hi, hiIn, loQ?, hiQ? } (urejenih, disjunktnih)
+function presek(A, B) {
+  const out = [];
+  for (const a of A)
+    for (const b of B) {
+      const [L, lIn] = a.lo > b.lo ? [a, a.loIn] : b.lo > a.lo ? [b, b.loIn] : [a, a.loIn && b.loIn];
+      const [H, hIn] = a.hi < b.hi ? [a, a.hiIn] : b.hi < a.hi ? [b, b.hiIn] : [a, a.hiIn && b.hiIn];
+      if (L.lo > H.hi || (L.lo === H.hi && !(lIn && hIn))) continue;
+      out.push({ lo: L.lo, loIn: lIn, hi: H.hi, hiIn: hIn, ...(L.loQ ? { loQ: L.loQ } : {}), ...(H.hiQ ? { hiQ: H.hiQ } : {}) });
+    }
+  return out.sort((x, y) => x.lo - y.lo);
+}
+
+// komplement urejenega seznama intervalov na ℝ
+function komplement(I) {
+  const out = [];
+  let lo = -Infinity, loIn = false, loQ = null;
+  for (const p of I) {
+    if (p.lo > lo || (p.lo === lo && !p.loIn && loIn)) out.push({ lo, loIn, hi: p.lo, hiIn: !p.loIn, ...(loQ ? { loQ } : {}), ...(p.loQ ? { hiQ: p.loQ } : {}) });
+    [lo, loIn, loQ] = [p.hi, !p.hiIn, p.hiQ ?? null];
+  }
+  if (lo < Infinity) out.push({ lo, loIn, hi: Infinity, hiIn: false, ...(loQ ? { loQ } : {}) });
+  return out.filter((p) => p.lo < p.hi || (p.loIn && p.hiIn));
+}
+
+/**
+ * Dvojna neenačba z |…| (a ≤ f ≤ b) kot presek dveh točnih enojnih in f ≠ c kot komplement točne rešitve f = c,
+ * kadar je ta interval (ravni del vsote): 0 ≤ |3x−1| + |3x+1| ≤ 2 je [−1/3; 1/3], ne [−0,33; 0,33] (AUDIT-301).
+ * Vrne rezultat kot exactPiecewiseEquation ali null (splošna pot).
+ */
+export function exactCompound(terms, ops, v, scope) {
+  if (ops.length === 1 && (ops[0] === "!=" || ops[0] === "≠")) {
+    const eq = exactPiecewiseEquation(terms, v, scope);
+    return eq?.kind === "ineq" && eq.exactEndpoints ? { kind: "ineq", v, exactEndpoints: true, intervals: komplement(eq.intervals) } : null;
+  }
+  if (ops.length !== 2) return null;
+  const a = exactPiecewiseEquation(terms.slice(0, 2), v, scope, ops[0]);
+  const b = a?.kind === "ineq" && exactPiecewiseEquation(terms.slice(1), v, scope, ops[1]);
+  return b?.kind === "ineq" ? { kind: "ineq", v, exactEndpoints: true, intervals: presek(a.intervals, b.intervals) } : null;
 }

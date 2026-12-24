@@ -12,6 +12,9 @@ export function dodatnaMesta(racun, tocno, d) {
 }
 // Ena sama vmesna vrednost x: koliko decimalk (vsaj od) potrebuje, da f(izpisani x) da pravi rezultat na d decimalk.
 export const mestaZa = (x, od, f, d) => od + dodatnaMesta((e) => f(roundHalfUp(x, od + e)), f(x), d);
+// Zadnji račun z vrednostjo x: na m decimalk izpisana x ali, kadar je izid točno na meji zaokroževanja in ne pomaga nobeno
+// število mest (86,25 → 86,2 namesto 86,3), nezaokrožen izraz zanjo.
+export const vRacun = (x, m, f, d, izpis, izraz) => (Math.abs(roundHalfUp(f(roundHalfUp(x, m)), d) - roundHalfUp(f(x), d)) < 1e-9 ? izpis : izraz);
 // Veriga x → q·x → izid f(q·x), obe vrednosti izpisani na istih mestih (množina snovi: n(A), n(B) = 2·n(A), m = n(B)·M).
 export const mestaVerige = (x, q, od, f, d) => od + dodatnaMesta((e) => [roundHalfUp(q * x, od + e), q * roundHalfUp(x, od + e)].map(f), f(q * x), d);
 // Isto za število v znanstvenem zapisu (a · 10^n): decimalke števila a.
