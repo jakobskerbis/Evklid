@@ -185,3 +185,45 @@ test("3D ameba: gumb požene celotno požiranje in potem nastane nova čaša", {
   nadzor(m.r, "pozri").ob(); assert.ok(m.X.cas.P > 0.36, "gumb brez gibanja ne pokaže naslednje faze");
   r.dispose(); m.r.dispose();
 });
+
+test("3D ameba: barva alge je odvisna le od stanja, ne od vrstnega reda drsnika in stikala", { skip }, async () => {
+  const shramba = Object.getOwnPropertyDescriptor(globalThis, "localStorage"), S = new Map();
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, writable: true, value: { getItem: (k) => S.get(k) ?? null, setItem: (k, v) => S.set(k, String(v)), removeItem: (k) => S.delete(k) } });
+  try {
+    const stanja = new Map(), vrstni = [["p36", "u1", "p100", "p36"], ["p100", "u1", "p36", "p100"], ["u1", "p100", "u0", "u1", "p36"], ["p90", "u1", "u0", "p100", "u1", "p90", "u0", "p36"]];
+    // zacetek: model odprt pri različnem poteku, stikalo je bilo lahko vklopljeno že ob prejšnjem obisku
+    for (const potek of [36, 90, 100]) for (const prej of [false, true]) for (const koraki of vrstni) {
+      S.clear(); if (prej) S.set("evklid.3d.ucbenik", "1");
+      const { r, X } = await zgradi("nizka", { potek }), telo = r.deli.find((d) => d.id === "alga").meshes[0], uc = r.nadzor.find((n) => n.tip === "stikalo");
+      let u = prej;
+      const preveri = (kje) => {
+        const a = telo.geometry.attributes.color, m = telo.material.color, v = [0, 0, 0];
+        for (let i = 0; i < a.count; i++) { v[0] += a.getX(i) * m.r / a.count; v[1] += a.getY(i) * m.g / a.count; v[2] += a.getZ(i) * m.b / a.count; }
+        const kl = `${Math.round(X.cas.P * 100)} ${u}`, prva = stanja.get(kl) || v; stanja.set(kl, prva);
+        assert.ok(v.every((y, i) => Math.abs(y - prva[i]) < 1e-3), `${kje}: ${kl}: ${v.map((y) => y.toFixed(2))} namesto ${prva.map((y) => y.toFixed(2))}`);
+      };
+      preveri(`odprto pri ${potek}`);
+      for (const k of koraki) { if (k[0] === "p") nadzor(r, "potek").ob(Number(k.slice(1))); else { u = k === "u1"; uc.ob(u); } preveri(`${potek} ${prej} ${koraki.join(" ")}, po ${k}`); }
+      r.dispose();
+    }
+    assert.equal(stanja.size, 6);
+    const [sveza, stara] = [stanja.get("36 true"), stanja.get("100 true")];
+    assert.ok(sveza[1] > 0.3 && sveza[1] < 0.5 && stara[1] < 0.5 * sveza[1], "sveža alga je učbeniško zelena, prebavljena temnejša");
+  } finally { if (shramba) Object.defineProperty(globalThis, "localStorage", shramba); else delete globalThis.localStorage; }
+});
+
+test("3D ameba: prehranjevalna čaša je na seznamu natanko takrat, ko je narisana (vsak potek 0–100)", { skip }, async () => {
+  for (const kakovost of ["visoka", "nizka"]) {
+    const { THREE, r } = await zgradi(kakovost), casa = r.deli.find((d) => d.id === "prehranjevalna-casa").meshes, vidni = [];
+    for (let v = 0; v <= 100; v++) {
+      nadzor(r, "potek").ob(v);
+      const narisana = casa.some((m) => vidna(m) && m.geometry.attributes.position?.count > 0), d = r.deli.find((x) => x.id === "prehranjevalna-casa");
+      assert.equal(!!d, narisana, `${kakovost}, potek ${v}: na seznamu ${!!d}, narisana ${narisana}`);
+      if (!d) continue;
+      vidni.push(v); const t = new THREE.Vector3(...d.tocka); let m = Infinity; oglisca(THREE, d.meshes, (p) => { m = Math.min(m, p.distanceTo(t)); });
+      assert.ok(m < 0.005, `${kakovost}, potek ${v}: točka ni na čaši`);
+    }
+    assert.ok(vidni[0] <= 12 && vidni.at(-1) >= 58 && vidni.at(-1) < 70 && vidni.length === vidni.at(-1) - vidni[0] + 1, `čaša je narisana pri ${vidni[0]}–${vidni.at(-1)}`);
+    r.dispose();
+  }
+});

@@ -422,11 +422,17 @@ export function zgradi(THREE, ctx = {}) {
   const bicki = V.vlakna([-1, 1].map((s) => new THREE.CatmullRomCurve3([v3(0.1 * s, 0.97, 0), v3(0.35 * s, 1.4, 0.1), v3(0.6 * s, 1.75, -0.1), v3(0.62 * s, 2.15, 0.05)])), 0.03, 0xd8f5b0, { seg: hi ? 24 : 10, rad: 5, sij: 0.2 });
   alga.add(algaTelo, bicki); alga.quaternion.setFromUnitVectors(v3(0, 1, 0), D); skupno.add(alga);
   const algaB = algaTelo.geometry.attributes.color.array.slice(), RJAVA = new THREE.Color(0x7a5a24).toArray(); let staro = 0;
+  function porjavi(st) { // prebavljena alga porjavi (barve oglišč)
+    if (st === staro) return;
+    staro = st; const a = algaTelo.geometry.attributes.color;
+    for (let i = 0; i < algaB.length; i++) a.array[i] = algaB[i] + (RJAVA[i % 3] - algaB[i]) * 0.85 * st;
+    a.needsUpdate = true;
+  }
+  const prebavljenost = () => gladko(0.82, 1, cas.P);
   function osveziPlen() {
     alga.position.copy(cas.alga); alga.scale.setScalar(cas.ra);
     bicki.scale.setScalar(Math.max(1e-3, 1 - gladko(0.38, 0.5, cas.P))); bicki.visible = cas.P < 0.5; // bička med požiranjem odpadeta
-    const st = gladko(0.82, 1, cas.P);
-    if (st !== staro) { staro = st; const a = algaTelo.geometry.attributes.color; for (let i = 0; i < algaB.length; i++) a.array[i] = algaB[i] + (RJAVA[i % 3] - algaB[i]) * 0.85 * st; a.needsUpdate = true; }
+    porjavi(prebavljenost());
     lizosomiNovega(); osveziUmik();
   }
 
@@ -548,7 +554,12 @@ export function zgradi(THREE, ctx = {}) {
     "krcljivi-mehurcek": { tex: null }, "prebavni-mehurcki": { tex: "zrna", rf: 160, k: 0.8 }, alga: { tex: "zrna", rf: 9, k: 0.6, ton: 0 },
     mitohondriji: { tex: null }, kristali: { tex: null, ton: 0, rough: 0.12 }, "mascobne-kapljice": { tex: null }, lizosomi: { tex: null }, golgi: { tex: null }, podlaga: { tex: "zrna", rf: 40, k: 1, ton: 0.4, cc: 0.35, rough: 0.55, sheen: 0 },
   });
-  nadzor.push(V.barveUcbenika(deli, { panozice: "#e9c9a6", uroid: "#dcb48e", ektoplazma: "#f3ead8", "hialina-kapica": "#fff6e4", "prehranjevalna-casa": "#f3dcc0", endoplazma: "#e3c29a", "krcljivi-mehurcek": "#7ccdf0", "prebavni-mehurcki": "#e2b36c", alga: "#35a83a", kristali: "#ffffff", jedrca: "#2f1e80" }));
+  // odtenek iz učbenika se računa iz povprečja barv oglišč: vedno iz sveže alge, da ni odvisen od vrstnega reda drsnika in stikala
+  porjavi(0);
+  const ucbenik = V.barveUcbenika(deli, { panozice: "#e9c9a6", uroid: "#dcb48e", ektoplazma: "#f3ead8", "hialina-kapica": "#fff6e4", "prehranjevalna-casa": "#f3dcc0", endoplazma: "#e3c29a", "krcljivi-mehurcek": "#7ccdf0", "prebavni-mehurcki": "#e2b36c", alga: "#35a83a", kristali: "#ffffff", jedrca: "#2f1e80" }), preklopi = ucbenik.ob;
+  porjavi(prebavljenost());
+  ucbenik.ob = (v) => { porjavi(0); preklopi(v); porjavi(prebavljenost()); };
+  nadzor.push(ucbenik);
 
   group.userData.preizkus = { fCel, fZun, fNot, fCit, zunajOrg, dc, fJ, J, RJ, TJ, PREB, kmStanje, utrip, UTRIP0, cas, nastaviP, C0, C1, D, RKM, ZC, robMembrane, VRSTE, mrezeVrst, TOK, osveziTovor, jcSez, OBM, OBT, bakterije, diatomeje, nitasta, YT, endM, membrana, rezM };
   return {
@@ -557,7 +568,7 @@ export function zgradi(THREE, ctx = {}) {
     // na pokončnem odru (telefon) gleda bolj od zgoraj
     pogled: (o) => (o?.pokoncno ? [-0.3, 1, 0.55] : [0.06, 0.82, 0.86]),
     okvir: { sredisce: [0.03, 0, 0.02], polmer: 0.85 },
-    get deli() { return deli.filter((d) => d.meshes.some(viden) && (d.id !== "prehranjevalna-casa" || (P > 0.1 && P < 0.6)) && (d.id !== "alga" || P < 1.1)); },
+    get deli() { return deli.filter((d) => d.meshes.some(viden) && (d.id !== "prehranjevalna-casa" || casaRez.geometry.attributes.position?.count > 0) && (d.id !== "alga" || P < 1.1)); },
     nadzor,
     korak(t, dt = 0) {
       if (!gib) return false;
