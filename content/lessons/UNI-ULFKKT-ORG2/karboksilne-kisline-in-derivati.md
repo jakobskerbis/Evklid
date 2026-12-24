@@ -9,7 +9,7 @@ Na jezeru po škropljenju sadovnjaka izmerijo ostanek insekticida. Čez poldrugi
 
 Prav ta reakcija je jedro te lekcije. Estrska in amidna vez sta tista dva sklepa, s katerima narava in industrija sestavljata velike molekule — maščobe, beljakovine, poliestrska vlakna, plastenke, zdravilne učinkovine — in ju po potrebi tudi razdreta. Ko ocenjujemo, kako dolgo ostane onesnaževalec v okolju, ali se bo zdravilo med shranjevanjem razgradilo, koliko luga porabi obrat za razgradnjo odpadne plastike in zakaj se beljakovina v vreli vodi ne razcepi, vsakič računamo z isto reakcijo: **nukleofilno acilno substitucijo**.
 
-V prejšnji lekciji je nukleofil karbonilnemu ogljiku nekaj *dodal* in je produkt obdržal vse atome. Tu bo nukleofil nekaj dodal in nato nekaj *izgnal*. Iz te ene razlike sledijo vsa pravila, ki jih bomo potrebovali.
+V prejšnji lekciji je nukleofil karbonilnemu ogljiku nekaj *dodal*, ogljik pa je obdržal obe skupini, ki ju je imel že prej. Tu bo nukleofil nekaj dodal in nato nekaj *izgnal*. Iz te ene razlike sledijo vsa pravila, ki jih bomo potrebovali.
 
 ## Razlaga
 
@@ -62,7 +62,7 @@ podnapis: Nukleofil se adira na acilni ogljik, nato izstopi skupina Z in dvojna 
 $$\text{acilklorid} > \text{anhidrid} > \text{ester} \approx \text{kislina} > \text{amid} > \text{karboksilat}$$
 **Dokaz.** Reaktivnost določata dva vpliva, ki gresta v isto smer. Prvi je stabilizacija izhodne spojine z resonanco: prosti elektronski par na $\mathrm{Z}$ se delokalizira v karbonil, kar zniža $\delta+$ na ogljiku. Dušik (amid) tak par odda najbolje, kisik estra slabše, klor zaradi slabega prekrivanja $3p$ in $2p$ orbital skoraj nič. Drugi je kakovost izstopajoče skupine: ta je tem boljša, čim šibkejša baza je ($\mathrm{Cl^-}$ s $\text{p}K_\text{a}$ konjugirane kisline $-7$ je najboljša, $\mathrm{RCOO^-}$ iz anhidrida s $4{,}8$ dobra, $\mathrm{{}^-OR}$ s $16$ slaba, $\mathrm{{}^-NR_2}$ s približno $38$ praktično nemogoča). Oba vpliva postavita acilklorid na začetek vrste, amid pa za ester in kislino. Karboksilat je čisto zadnji, ker negativni naboj nukleofil odbija. $\square$
 
-**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida estra ne moremo narediti brez vmesne hidrolize do kisline in ponovne aktivacije. V skici izberi derivat in nukleofil ter pred vsakim poskusom napovej, katera skupina bo izstopila iz vmesnega produkta: vedno odide šibkejša baza. Primerjaj ester z amoniakom in amid z alkoholom.
+**Posledica.** Reaktivnejši derivat lahko pretvorimo v manj reaktivnega, obratno pa ne neposredno. Iz acilklorida tako naredimo anhidrid, ester ali amid; iz amida pa estra ne dobimo neposredno: amid najprej hidroliziramo do kisline, to pa nato estrimo ali jo **aktiviramo**, torej pretvorimo v reaktivnejši derivat (na primer acilklorid). V skici izberi derivat in nukleofil ter pred vsakim poskusom napovej, katera skupina bo izstopila iz vmesnega produkta: vedno odide šibkejša baza. Primerjaj ester z amoniakom in amid z alkoholom.
 
 :::skica lestvica-derivatov/izstop
 opis: Interaktivna skica. Učenec izbere izhodni derivat in nukleofil. Slika pokaže tetraedrični vmesni produkt, primerja moč obeh baz v njem in na lestvici derivatov nariše dovoljeno ali prepovedano pot. Na začetku anhidrid reagira z amoniakom: izstopi karboksilat (4,8), ki je šibkejša baza od amidnega iona (38), in nastane amid. Obratna pot od amida k estru ali anhidridu ne steče, ker nukleofil spet odide.
@@ -93,7 +93,7 @@ Ker je pri $25\,^\circ\mathrm{C}$ $[\mathrm{OH^-}] = 10^{\text{pH}-14}$, se razp
 
 **Amidi.** Amidna vez je ravninska in toga: prosti par dušika je v konjugaciji s karbonilom, zato ima vez $\mathrm{C{-}N}$ delni značaj dvojne vezi in rotacija okoli nje je ovirana (prepreka okoli $75\,\mathrm{kJ/mol}$). Iz iste konjugacije sledi troje: amid je najmanj reaktiven derivat, dušik v njem ni bazičen (protonira se kisik) in amidna vez je v vodi pri nevtralnem pH obstojna stoletja — brez nje beljakovine ne bi bile mogoče. Hidrolizo amida izsilimo s koncentrirano kislino ali bazo pri povišani temperaturi, v telesu pa jo opravijo encimi.
 
-Amid pripravimo iz acilklorida ali anhidrida z aminom (reaktivni derivat, hitro in kvantitativno), iz kisline in amina pa le ob aktivaciji ali ob segrevanju soli nad $150\,^\circ\mathrm{C}$. Prav to je razlog, da se v sintezi učinkovin namesto kisline uporabi anhidrid.
+Amid pripravimo iz acilklorida ali anhidrida z aminom (reaktivni derivat, hitra reakcija; sproščeno kislino mora vezati dodana baza ali prebitek amina), iz kisline in amina pa le ob aktivaciji ali ob segrevanju soli nad $150\,^\circ\mathrm{C}$. Prav to je razlog, da se v sintezi učinkovin namesto kisline uporabi anhidrid.
 
 :::premisli
 Zakaj se amin v vodi pri pH $7$ z ocetno kislino ne poveže v amid, ampak nastane le sol?
@@ -169,7 +169,7 @@ $$m = 1{,}10 \cdot 0{,}09988\,\mathrm{mol} \cdot 102{,}09\,\mathrm{g/mol} = 11{,
 3. (b) Teoretična masa produkta:
 $$m_\text{teor} = 0{,}09988\,\mathrm{mol} \cdot 151{,}16\,\mathrm{g/mol} = 15{,}10\,\mathrm{g}$$
 4. Izkoristek: $\eta = \dfrac{12{,}1\,\mathrm{g}}{15{,}10\,\mathrm{g}} = 0{,}8013$, torej $80{,}1\,\%$.
-5. (c) Amin je mnogo močnejši nukleofil od fenola: na dušiku je prosti par bolj razpoložljiv (manjša elektronegativnost, pri fenolu pa je par delno v obroču). Poleg tega je amid stabilnejši od estra: če nekaj fenolnega estra vseeno nastane, lahko še prost amin prevzame njegovo acilno skupino, saj je fenoksid dobra izstopajoča skupina. Hitrost in stabilnost torej obe vodita k amidu.
+5. (c) Amin je mnogo močnejši nukleofil od fenola: oba prosta para sta delno vključena v obroč, a dušik je manj elektronegativen od kisika, zato svoj par lažje odda. Poleg tega je amid stabilnejši od estra: če nekaj fenolnega estra vseeno nastane, lahko še prost amin prevzame njegovo acilno skupino, saj je fenoksid dobra izstopajoča skupina. Hitrost in stabilnost torej obe vodita k amidu.
 6. (d) Pri pH $9$ bi anhidrid hitro hidroliziral z $\mathrm{OH^-}$ (tekmovalna reakcija porabi reagent), pri pH $3$ pa bi bil amin skoraj ves protoniran in ne bi bil nukleofil. $\text{p}K_\text{a}$ njegove konjugirane kisline je okoli $5{,}5$, zato je pri pH $5$ nenabita približno četrtina amina ($1/(1+10^{0{,}5}) = 0{,}24$), hidroliza anhidrida pa še počasna.
 7. Odgovor: natehtamo $11{,}22\,\mathrm{g}$ anhidrida, izkoristek je $80{,}1\,\%$; aciliranje poteče na aminu, pH okoli $5$ pa je kompromis med nukleofilnostjo amina in obstojnostjo anhidrida.
 
@@ -200,7 +200,7 @@ Desetkrat daljši, torej $460$ dni ali približno $15$ mesecev. Natančno: $k = 
 - **»Hidroliza estra je adicija vode, kot pri ketonu.«** Pri estru nastane tetraedrični vmesni produkt, ki razpade in izrine alkoholat; izid je substitucija, ne adicija. Ločilo je prisotnost izstopajoče skupine na acilnem ogljiku.
 - **»Umiljenje potrebuje le katalitsko količino baze.«** Potrebuje stehiometrijsko: nastala kislina porabi eno molekulo $\mathrm{OH^-}$ in ostane kot karboksilat (Primer 1: $416{,}3\,\mathrm{kg}$ $\mathrm{NaOH}$ na tono PET). Prav ta korak naredi reakcijo nepovratno.
 - **»Amid je bazičen, saj ima dušik.«** Prosti par dušika je v konjugaciji s karbonilom; amid se protonira na kisiku in šele pri močno kislem pH. Zato amidna vez v beljakovinah preživi, amin pa bi bil pri pH $7$ protoniran.
-- **»Ester in amid lahko pretvarjamo v obe smeri.«** Vrstni red reaktivnosti dovoljuje le prehod k manj reaktivnemu. Iz amida do estra pridemo samo prek hidrolize do kisline in nove aktivacije.
+- **»Ester in amid lahko pretvarjamo v obe smeri.«** Vrstni red reaktivnosti dovoljuje le prehod k manj reaktivnemu. Iz amida do estra pridemo samo prek hidrolize do kisline, ki jo nato estrimo ali aktiviramo.
 - **»Karboksilna kislina je kisla zaradi elektronegativnosti kisika.«** Elektronegativnost sama ne zadošča — alkohol jo ima tudi. Odločilna je resonanca karboksilata, ki naboj razdeli med dva enakovredna kisika; zato je razlika v $\text{p}K_\text{a}$ približno $11$ enot.
 
 ## Povzetek
@@ -211,7 +211,7 @@ Desetkrat daljši, torej $460$ dni ali približno $15$ mesecev. Natančno: $k = 
 - Kislina ima $\text{p}K_\text{a} \approx 4{,}8$ (alkohol $\approx 16$): resonanca karboksilata.
 - Fischerjevo estrenje je ravnotežno; bazična hidroliza je nepovratna in porabi stehiometrijsko količino baze.
 - Hitrost bazične hidrolize v naravni vodi: $$t_{1/2} = \frac{\ln 2}{k_{\mathrm{OH}} \cdot 10^{\text{pH}-14}}$$ z vsako enoto pH se skrajša desetkrat.
-- Amidna vez je ravninska in najmanj reaktivna; dušik v njej ni baza.
+- Amidna vez je ravninska, amid pa najmanj reaktiven od štirih derivatov; dušik v njej ni baza.
 - Amid delamo iz anhidrida ali acilklorida; iz kisline in amina pri pH $7$ nastane le sol.
 
 ## Za izpit
@@ -251,9 +251,9 @@ Natančno navedi izrek o vrstnem redu reaktivnosti derivatov karboksilnih kislin
 1. **Izrek.** Za nukleofilno acilno substitucijo pri istem nukleofilu in enakih pogojih velja vrstni red reaktivnosti acilklorid $>$ anhidrid $>$ ester $\approx$ kislina $>$ amid $>$ karboksilat. Pogoja: primerjamo spojine z enako acilno skupino $\mathrm{R}$ in reakcijo, katere korak, ki določa hitrost, je adicija nukleofila oziroma razpad tetraedričnega vmesnega produkta.
 2. **Dokaz, prvi člen (izhodna spojina).** Prosti par na $\mathrm{Z}$ se delokalizira v karbonil ($\mathrm{Z{=}C{-}O^-}$). Bolj ko je ta resonanca učinkovita, nižji je $\delta+$ na ogljiku in bolj stabilna je izhodna spojina, torej višja je aktivacijska energija. Učinkovitost pada od dušika (podobna velikost orbital, nizka elektronegativnost) prek kisika do klora, pri katerem se $3p$ in $2p$ orbitali slabo prekrivata.
 3. **Dokaz, drugi člen (izstopajoča skupina).** Tetraedrični vmesni produkt razpade tako, da izrine šibkejšo bazo. Bazičnost izstopajočih skupin narašča v vrsti $\mathrm{Cl^-} < \mathrm{RCOO^-} < \mathrm{{}^-OR} < \mathrm{{}^-NR_2}$ ($\text{p}K_\text{a}$ konjugiranih kislin približno $-7$; $4{,}8$; $16$; $38$), kar da isti vrstni red reaktivnosti. Karboksilat je zadnji, ker je že deprotoniran in nukleofila elektrostatsko odbija. Ker oba člena dasta isto razvrstitev, izrek drži. $\square$
-4. (a) **Mogoče.** Amoniak je nukleofil, amid pa je manj reaktiven derivat od estra, zato gremo po vrsti navzdol. Odloča drugi člen: alkoholat ($\text{p}K_\text{a}$ konjugirane kisline $16$) je šibkejša baza od amida ($38$), zato iz vmesnega produkta izstopi prav alkoholat. Reakcija je počasna in zahteva segrevanje, a poteče.
+4. (a) **Mogoče.** Amoniak je nukleofil, amid pa je manj reaktiven derivat od estra, zato gremo po vrsti navzdol. Odloča drugi člen: alkoholat ($\text{p}K_\text{a}$ konjugirane kisline $16$) je šibkejša baza od amidnega iona $\mathrm{{}^-NH_2}$ ($38$), zato iz vmesnega produkta izstopi prav alkoholat. Reakcija je počasna, zato vzamemo prebitek koncentriranega amoniaka in počakamo ali segrevamo.
 5. (b) **Ni mogoče neposredno.** Šli bi navzgor po vrsti: izstopiti bi moral $\mathrm{{}^-NH_2}$, kar je močna baza, alkohol pa je šibkejši nukleofil od amoniaka. Odločata oba člena: izhodni amid je resonančno stabiliziran, izstopajoča skupina pa nemogoča. Pot je hidroliza amida (močna kislina ali baza, toplota) do etanojske kisline in nato Fischerjevo estrenje ali pretvorba v acilklorid.
-6. Odgovor: (a) da, ker se pomikamo k manj reaktivnemu derivatu; (b) ne, potrebna je vmesna hidroliza in ponovna aktivacija.
+6. Odgovor: (a) da, ker se pomikamo k manj reaktivnemu derivatu; (b) ne, potrebna sta vmesna hidroliza in nato estrenje (ali pretvorba v acilklorid).
 
 ## Drugače: Uporaba v stroki
 
@@ -273,7 +273,7 @@ Koliko luga porabi umiljenje ene tone rastlinske masti, katere glavna sestavina 
 4. **Masa baze.** $m = 3{,}388\,\mathrm{kmol} \cdot 40{,}00\,\mathrm{g/mol} = 135{,}5\,\mathrm{kg}$.
 5. **Produkta.** Mila (natrijev oleat, $M = 304{,}45\,\mathrm{g/mol}$) nastane $3{,}388\,\mathrm{kmol} \cdot 304{,}45\,\mathrm{g/mol} = 1031{,}5\,\mathrm{kg}$, glicerola ($M = 92{,}09\,\mathrm{g/mol}$) pa $1{,}1294\,\mathrm{kmol} \cdot 92{,}09\,\mathrm{g/mol} = 104{,}0\,\mathrm{kg}$.
 6. **Preveri z maso.** Vstopilo je $1000\,\mathrm{kg} + 135{,}5\,\mathrm{kg} = 1135{,}5\,\mathrm{kg}$, izstopilo $1031{,}5\,\mathrm{kg} + 104{,}0\,\mathrm{kg} = 1135{,}5\,\mathrm{kg}$. Ujemanje pomeni, da stehiometrija drži.
-7. **Smiselnost.** Če bi kdo trdil, da zadošča nekaj kilogramov baze, bi to pomenilo katalitsko količino — ta zadošča le pri kislem estrenju, ne pri umiljenju.
+7. **Smiselnost.** Če bi kdo trdil, da zadošča nekaj kilogramov baze, bi to pomenilo katalitsko količino — ta zadošča pri Fischerjevem estrenju (tam je katalizator kislina), pri umiljenju pa ne.
 
 ## Preveri se
 
@@ -305,7 +305,7 @@ Koliko luga porabi umiljenje ene tone rastlinske masti, katere glavna sestavina 
 ~ Lahko nastane, a šele ob aktivaciji kisline ali segrevanju soli nad $150\,^\circ\mathrm{C}$.
 + Napačno je, da pri pH $7$ reakcija poteče: nastaneta karboksilat in amonijev ion, torej najmanj reaktiven derivat in nenukleofilen dušik.
 - Napačno je, da je amid manj reaktiven od estra.
-~ Ta del trditve je pravilen in je ravno razlog, da je amid končni člen vrste.
+~ Tega študent ne trdi, pa tudi sicer drži: amid je najmanj reaktiven od štirih derivatov.
 > Kislinsko-bazna reakcija je hitrejša od acilne substitucije in »pokvari« oba partnerja hkrati. Zato v praksi uporabimo anhidrid ali acilklorid (Primer 3).
 
 ? V obratu pri bazični hidrolizi poliestra po pomoti dodajo le katalitsko količino $\mathrm{NaOH}$. Kaj se zgodi in zakaj?
@@ -324,6 +324,9 @@ k_{\mathrm{OH}} | konstanta bazične hidrolize (drugi red) | | L\,mol^{-1}\,s^{-
 \text{pH} | negativni logaritem koncentracije oksonijevih ionov | | –
 \mathrm{Z} | izstopajoča skupina na acilnem ogljiku | | – | Cl, OCOR, OR ali NR₂
 \mathrm{Nu^-} | nukleofil | | –
+c | koncentracija snovi ob času t | \frac{c}{c_0} = 2^{-t/t_{1/2}} | mol/L
+c_0 | začetna koncentracija snovi | | mol/L
+t | čas od začetka razgradnje | | s
 n | množina snovi | n = \frac{m}{M} | mol
 m | masa snovi | | g
 M | molska masa | | g/mol

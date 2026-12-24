@@ -183,7 +183,11 @@ Za primerjavo *vseh* parov je natančnejši **Tukeyjev test** (HSD, angl. *hones
 
 $$\mathrm{HSD} = q_{k,\,N-k;\,1-\alpha}\sqrt{\frac{\mathrm{MS}_W}{n}}.$$
 
-Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj natanko $\alpha$. Pri trgovinah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in $\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67$. Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
+Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj natanko $\alpha$. Pri trgovinah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in
+
+$$\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67.$$
+
+Razlike so $3$ (B − A), $2$ (B − C) in $1$ (C − A). Značilno se razlikujeta le B in A.
 
 :::premisli
 C se značilno ne razlikuje ne od A ne od B, A in B pa se med seboj razlikujeta. Je to protislovje?
@@ -286,7 +290,7 @@ $\mathrm{SS}_W = (n - 1)\sum s_i^2$, $\mathrm{SS}_B = n\sum(\bar y_i - \bar y)^2
 
 7. Brez gnojenja je pridelek od vseh odmerkov nižji za vsaj $1{,}4$, kar je značilno. Med $60$ in $180$ je razlika $1{,}0$, tudi značilna. Razliki $0{,}8$ (med $60$ in $120$) in $0{,}2$ (med $120$ in $180$) nista.
 8. (d) Prihodek po odbitku gnojila v evrih na hektar: $200 \cdot 5{,}0 = 1000$; $200 \cdot 6{,}4 - 1{,}2 \cdot 60 = 1208$; $200 \cdot 7{,}2 - 1{,}2 \cdot 120 = 1296$; $200 \cdot 7{,}4 - 1{,}2 \cdot 180 = 1264$.
-9. Odgovor: po povprečjih je najdonosnejši odmerek $120\,\mathrm{kg/ha}$. Dodatnih $60\,\mathrm{kg}$ ne prinese dokazanega povečanja pridelka, stane pa $72\,€$ na hektar. Prednost pred $60\,\mathrm{kg/ha}$ statistično ni potrjena.
+9. Odgovor: po povprečjih je najdonosnejši odmerek $120\,\mathrm{kg/ha}$. Dodatnih $60\,\mathrm{kg}$ (do odmerka $180$) ne prinese dokazanega povečanja pridelka, stane pa $72\,€$ na hektar. Prednost pred $60\,\mathrm{kg/ha}$ statistično ni potrjena.
 
 ### Primer 4: zdaj ti – raba travnikov in število vrst
 
@@ -375,9 +379,19 @@ Biotehnologi primerjajo koncentracijo etanola (v $\mathrm{g/L}$) po fermentaciji
 4. Srednja kvadrata: $\mathrm{MS}_B = \frac{78{,}64}{2} = 39{,}32$ in $\mathrm{MS}_W = \frac{176}{22} = 8$.
 5. $F = \frac{39{,}32}{8} = 4{,}92 > 3{,}44$, zato $H_0$ zavrnemo ($p = 0{,}017$).
 6. (b) $\eta^2 = \frac{78{,}64}{78{,}64 + 176} = 0{,}31$: sev pojasni slabo tretjino razpršenosti.
-7. (c) B in A: $t = \frac{4}{\sqrt{8\left(\frac18 + \frac1{10}\right)}} = 2{,}98$, kar je več kot $2{,}59$.
-8. B in C: $t = \frac{3}{\sqrt{8\left(\frac1{10} + \frac17\right)}} = 2{,}15$. C in A: $t = \frac{1}{\sqrt{8\left(\frac18 + \frac17\right)}} = 0{,}68$. Oba sta pod mejo.
-9. (d) Standardna napaka razlike je $\sqrt{8\left(\frac18 + \frac1{10}\right)} = 1{,}34$, polovica širine $2{,}59 \cdot 1{,}34 = 3{,}47$. Interval je $4 \pm 3{,}47$, torej $[0{,}53;\; 7{,}47]\,\mathrm{g/L}$.
+7. (c) B in A:
+
+   $$t = \frac{4}{\sqrt{8\left(\frac18 + \frac1{10}\right)}} = 2{,}98,$$
+
+   kar je več kot $2{,}59$.
+8. B in C ter C in A:
+
+   $$t = \frac{3}{\sqrt{8\left(\frac1{10} + \frac17\right)}} = 2{,}15,$$
+
+   $$t = \frac{1}{\sqrt{8\left(\frac18 + \frac17\right)}} = 0{,}68.$$
+
+   Oba sta pod mejo.
+9. (d) Standardna napaka razlike je imenovalec iz točke 7, torej $\sqrt{1{,}8} = 1{,}34$, polovica širine $2{,}59 \cdot 1{,}34 = 3{,}47$. Interval je $4 \pm 3{,}47$, torej $[0{,}53;\; 7{,}47]\,\mathrm{g/L}$.
 10. Odgovor: dokazano se razlikujeta samo seva B in A. Interval ne vsebuje ničle, kar se ujema s testom.
 
 ### Naloga 2: teorija ob vzorcih iz jezer
@@ -419,7 +433,11 @@ Ekolog primerja koncentracijo fosforja v jezerih s tremi vrstami rabe okoliških
 **Rešitev:**
 
 1. (a) Pri enakih skupinah je $\bar y = \frac{\bar y_1 + \bar y_2}{2}$. Odklona povprečij sta zato $\pm\frac{d}{2}$, kjer je $d = \bar y_1 - \bar y_2$.
-2. $\mathrm{SS}_B = n\left(\frac{d^2}{4} + \frac{d^2}{4}\right) = \frac{n d^2}{2}$. Ker je $k - 1 = 1$, je to tudi $\mathrm{MS}_B$.
+2. Med skupinama je
+
+   $$\mathrm{SS}_B = n\left(\frac{d^2}{4} + \frac{d^2}{4}\right) = \frac{n d^2}{2}.$$
+
+   Ker je $k - 1 = 1$, je to tudi $\mathrm{MS}_B$.
 3. Skupna ocena variance v $t$-testu je $s_p^2 = \frac{\mathrm{SS}_W}{2n - 2} = \mathrm{MS}_W$, saj je $N - k = 2n - 2$.
 4. Zato je
 

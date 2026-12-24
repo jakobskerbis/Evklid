@@ -117,16 +117,16 @@ V aplikaciji premakni drugi signal za tisočinko: premici na pogled mirujeta, pr
 
 $$x_i^{(k+1)} = \frac{1}{a_{ii}}\Bigl(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Bigr)$$
 
-**Gauss-Seidlova metoda** uporabi isti predpis, le da novo vrednost vstavi takoj, ko jo ima. Za hale iz začetka $(0;\ 0;\ 0)$ dobimo:
+**Gauss-Seidlova metoda** uporabi isti predpis, le da novo vrednost vstavi takoj, ko jo ima. Za hale iz začetka $(0;\ 0;\ 0)$ dobimo približke v tabeli (J je Jacobi, GS Gauss-Seidel, številka pa korak):
 
-| metoda in korak | $c_1$ | $c_2$ | $c_3$ |
+| korak | $c_1$ | $c_2$ | $c_3$ |
 |---|---|---|---|
-| Jacobi, 1 | $40{,}0$ | $11{,}1$ | $12{,}2$ |
-| Jacobi, 3 | $47{,}9$ | $33{,}9$ | $26{,}3$ |
-| Jacobi, 6 | $49{,}7$ | $39{,}6$ | $29{,}4$ |
-| Gauss-Seidel, 1 | $40{,}0$ | $28{,}9$ | $25{,}1$ |
-| Gauss-Seidel, 3 | $49{,}4$ | $39{,}5$ | $29{,}8$ |
-| Gauss-Seidel, 6 | $50{,}0$ | $40{,}0$ | $30{,}0$ |
+| J 1 | $40{,}0$ | $11{,}1$ | $12{,}2$ |
+| J 3 | $47{,}9$ | $33{,}9$ | $26{,}3$ |
+| J 6 | $49{,}7$ | $39{,}6$ | $29{,}4$ |
+| GS 1 | $40{,}0$ | $28{,}9$ | $25{,}1$ |
+| GS 3 | $49{,}4$ | $39{,}5$ | $29{,}8$ |
+| GS 6 | $50{,}0$ | $40{,}0$ | $30{,}0$ |
 
 *Preizkus:* koliko je $c_2$ v prvem Gauss-Seidlovem koraku? $\frac{50 + 2 \cdot 40 + 0}{4{,}5} \approx 28{,}9$, ker že upoštevamo $c_1 = 40$.
 
@@ -422,8 +422,6 @@ s_2 | signal drugega kanala merilnika | s_2 = x + 1{,}01y | |
 b | desna stran sistema | | |
 b_i | $i$-ta komponenta desne strani | | |
 c_1, c_2, c_3 | koncentracije topila v halah | | mg/m^3 |
-\ell_{21} | množitelj eliminacije (vrstica 2, stolpec 1) | \ell_{21} = \frac{a_{21}}{a_{11}} | – |
-\ell_{32} | množitelj eliminacije (vrstica 3, stolpec 2) | | – |
 L | spodnje trikotna matrika množiteljev | A = LU | | na diagonali enice
 U | zgornje trikotna matrika | A = LU | |
 P | permutacijska matrika | PA = LU | | beleži zamenjave vrstic

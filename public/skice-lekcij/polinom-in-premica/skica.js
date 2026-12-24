@@ -122,6 +122,8 @@ SKICE.napaka = (root) => {
     return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
   };
   let vlece = null;
+  // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+  rocajiG.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   rocajiG.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".prijem") || vlece) return;
     // Prijemne ploskve sosednjih krogov se na ozkem zaslonu dotikajo: velja najbližji.

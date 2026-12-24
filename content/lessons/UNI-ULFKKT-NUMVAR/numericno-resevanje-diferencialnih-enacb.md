@@ -264,7 +264,7 @@ $h < \frac{2}{\lambda}$, $v_{n+1} = v_n + h\,f(t_n, v_n)$
 :::premisli
 Izračunaj $v_2$ in končno hitrost, pri kateri je $v' = 0$. Kaj bi se zgodilo pri $h = 0{,}12\,\mathrm{s}$?
 ---
-Naklon je $9{,}81 - 20 \cdot 0{,}1962 = 5{,}886$, prirastek $0{,}02 \cdot 5{,}886 \approx 0{,}118$. Zato je $v_2 \approx 0{,}1962 + 0{,}118 \approx 0{,}314\,\mathrm{m/s}$. Končna hitrost je $\frac{9{,}81}{20} \approx 0{,}49\,\mathrm{m/s}$. Pri $h = 0{,}12\,\mathrm{s}$ je faktor $1 - 2{,}4 = -1{,}4$: hitrost bi nihala okoli končne z vse večjimi odmiki.
+Naklon $9{,}81 - 20 \cdot 0{,}1962$ je $5{,}886$, prirastek $0{,}02 \cdot 5{,}886 \approx 0{,}118$. Vsota da $v_2 \approx 0{,}314\,\mathrm{m/s}$. Končna hitrost je $\frac{9{,}81}{20} \approx 0{,}49\,\mathrm{m/s}$. Pri $h = 0{,}12\,\mathrm{s}$ je faktor $1 - 2{,}4 = -1{,}4$: hitrost bi nihala okoli končne z vse večjimi odmiki.
 :::
 
 ## Pogoste napake
@@ -312,7 +312,7 @@ Jedra A razpadajo v radioaktivna jedra B, ta pa v stabilna jedra. Števili jeder
 1. (a) Prvi korak: v točki $(10;\ 0)$ sta naklona $-10$ in $10$. Napoved je $(10 - 5;\ 0 + 5) = (5;\ 5)$.
 2. Naklona v napovedi: $-5$ in $5 - 0{,}5 \cdot 5 = 2{,}5$. Povprečji sta $-7{,}5$ in $6{,}25$, zato je $x_1 = 10 - 0{,}5 \cdot 7{,}5 = 6{,}25$ in $y_1 = 0{,}5 \cdot 6{,}25 = 3{,}125$.
 3. Drugi korak: naklona sta $-6{,}25$ in $6{,}25 - 0{,}5 \cdot 3{,}125 = 4{,}6875$. Napoved je $(3{,}125;\ 5{,}46875)$.
-4. Naklona v napovedi: $-3{,}125$ in $3{,}125 - 2{,}734375 = 0{,}390625$.
+4. Naklona v napovedi: prvi je $-3{,}125$, drugi $3{,}125 - 2{,}734375$, torej $0{,}390625$.
 5. Povprečji sta $-4{,}6875$ in $2{,}5390625$. Pomnožimo ju s korakom $0{,}5$ in dobimo $x_2 = 6{,}25 - 2{,}34375 \approx 3{,}906$ ter $y_2 \approx 3{,}125 + 1{,}2695 \approx 4{,}395$.
 6. (b) Za $x$ je očitno $x' = -x$. Leva stran druge enačbe je $y' = -10e^{-0{,}5t} + 20e^{-t}$. Desna stran je $10e^{-t} - 10e^{-0{,}5t} + 10e^{-t}$, kar je enako. Tudi začetni vrednosti se ujemata.
 7. Prava vrednost $20\,(e^{-0{,}5} - e^{-1})$ je približno $4{,}773$, zato je napaka približno $0{,}378$.
@@ -327,9 +327,9 @@ Banka zneske obrestuje zvezno z letno stopnjo $5\,\%$, torej $G' = 0{,}05G$, $G(
 
 1. (a) Pogoji: $f$ je Lipschitzeva v drugi spremenljivki s konstanto $L > 0$, rešitev je dvakrat zvezno odvedljiva z $|y''| \le M$, začetna vrednost je točna. Trditev: $e_n \le \frac{hM}{2L}(e^{L(t_n - t_0)} - 1)$.
 2. Dokaz: po Taylorjevi formuli je $y(t_{n+1})$ vsota Eulerjevega koraka $y(t_n) + hf(t_n, y(t_n))$ in ostanka $\frac{h^2}{2}y''(\xi_n)$. Odštejemo Eulerjev korak in ocenimo $e_{n+1} \le e_n + hL\,e_n + \frac{h^2M}{2}$.
-3. Z indukcijo iz $e_0 = 0$ sledi $e_n \le \frac{h^2M}{2}\,S$, kjer je $S = 1 + (1 + hL) + \dots + (1 + hL)^{n-1}$. To je geometrijska vsota, $S = \frac{(1 + hL)^n - 1}{hL}$. Zato je $e_n \le \frac{hM}{2L}\bigl((1 + hL)^n - 1\bigr)$.
+3. Z indukcijo iz $e_0 = 0$ sledi $e_n \le \frac{h^2M}{2}\,S$, kjer je $S$ geometrijska vsota potenc $(1 + hL)^j$ za $j = 0, \dots, n - 1$. Velja $S = \frac{(1 + hL)^n - 1}{hL}$. Zato je $e_n \le \frac{hM}{2L}((1 + hL)^n - 1)$.
 4. Ker je $1 + hL \le e^{hL}$, je $(1 + hL)^n \le e^{nhL} = e^{L(t_n - t_0)}$ in dokaz je končan.
-5. (b) $G_{n+1} = G_n + 0{,}05G_n = 1{,}05G_n$. To je letni pripis obresti, zato $G_{10} = 10\,000 \cdot 1{,}05^{10} \approx 16\,288{,}95$.
+5. (b) Iz $G_{n+1} = G_n + 0{,}05G_n$ sledi $G_{n+1} = 1{,}05G_n$. To je letni pripis obresti, zato je $G_{10} = 10\,000 \cdot 1{,}05^{10}$, približno $16\,288{,}95$ evra.
 6. (c) Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka torej $198{,}26$ evra.
 7. Konstanti: $L = 0{,}05$, $G'' = 0{,}05^2G$, zato je $M = 0{,}05^2\,G(10) \approx 41{,}22$. Ocena je $\frac{41{,}22}{0{,}1}(e^{0{,}5} - 1) \approx 267{,}4$ evra.
 8. Odgovor: dejanska napaka $198{,}26$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.

@@ -55,7 +55,7 @@ točka: 1; 3 | (1, 3) | levo | oranžna
 
 Ravnini z osema $x$ in $y$ rečemo **fazna ravnina**, krivulji, po kateri potuje točka $(x(t), y(t))$, pa **trajektorija**.
 
-Vzorec: obstajata dve posebni smeri. Če začneš na njiju, na njiju ostaneš, vsota obeh gibanj pa opiše vse drugo. V aplikaciji to preizkusi: premikaj začetek in čas ter opazuj, kako se vsak del zase le daljša ali krajša.
+Vzorec: obstajata dve posebni smeri. Če začneš na njiju, na njiju ostaneš, vsota obeh gibanj pa opiše vse drugo. V aplikaciji to preizkusi: pusti začetek $(3, 1)$ in povečuj čas. Kateri del se daljša in kateri krajša? Nato poišči začetek, pri katerem se umirita obe odstopanji.
 
 :::skica dve-smeri/razstavitev
 opis: Interaktivna skica. Fazna ravnina podjetij A in B; učenec premika začetek (na začetku (3, 1)) in čas (na začetku 0,3 leta). Začetek se razstavi na dela ob (1, 1) in ob (1, −1). Prvi zraste z 2 na 2,70, drugi se skrči z 1 na 0,41, vsota je točka (3,11; 2,29) na trajektoriji. Obe odstopanji se umirita samo, če je začetek na premici y = −x.
@@ -166,7 +166,7 @@ $$\vec x_p = \Phi(t)\int \Phi^{-1}(t)\vec f(t)\,dt.$$
 | $\alpha \pm i\beta$, $\alpha \neq 0$ | spirala |
 | $\pm i\beta$ | središče |
 
-Sedlo je vedno nestabilno. Pri središču so trajektorije sklenjene krivulje. Podjetji iz uvoda imata sedlo: ena smer se umirja, druga beži. Ker je determinanta $-3$ negativna, negativna sled ne pomaga.
+**Fazni portret** je slika značilnih trajektorij. Pri vozlu se rešitve ravnovesju bližajo ali od njega bežijo brez kroženja, pri spirali ob tem krožijo. Sedlo je vedno nestabilno. Pri središču so trajektorije sklenjene krivulje. Podjetji iz uvoda imata sedlo: ena smer se umirja, druga beži. Ker je determinanta $-3$ negativna, negativna sled ne pomaga.
 
 ## Rešeni primeri
 
@@ -209,7 +209,7 @@ Masna bilanca: $V\,c' = $ dotok mase $-$ odtok mase $+$ nastajanje; nato $\vec c
 
 1. Bilanca prvega bazena:
 
-   $$\begin{aligned} 1000c_1' = {} & 2000 \cdot 5 \\ & + 1000c_2 - 3000c_1, \end{aligned}$$
+   $$\begin{aligned} 1000c_1' = {} & 2000 \cdot 5 \\ & + 1000c_2 \\ & - 3000c_1, \end{aligned}$$
 
    torej $c_1' = -3c_1 + c_2 + 10$.
 2. Bilanca drugega:
@@ -220,13 +220,13 @@ Masna bilanca: $V\,c' = $ dotok mase $-$ odtok mase $+$ nastajanje; nato $\vec c
 3. Ravnovesje: iz druge enačbe je $c_2 = c_1 + 2$, iz prve $2c_1 = 12$. Dobimo $c_1^* = 6$ in $c_2^* = 8$.
 4. Sled je $-5$, determinanta $6 - 2 = 4$:
 
-   $$\lambda^2 + 5\lambda + 4 = (\lambda+1)(\lambda+4).$$
+   $$\begin{aligned} & \lambda^2 + 5\lambda + 4 \\ & = (\lambda+1)(\lambda+4). \end{aligned}$$
 
    Lastni vrednosti sta $-1$ in $-4$ na dan.
 5. Za $\lambda = -1$: $-2v_1 + v_2 = 0$, vektor $(1, 2)$. Za $\lambda = -4$: $v_1 + v_2 = 0$, vektor $(1, -1)$.
 6. Začetni **odmik od ravnovesja** je
 
-   $$(3, 0) = 1\cdot(1, 2) + 2\cdot(1, -1).$$
+   $$\begin{aligned} (3, 0) = {} & 1\cdot(1, 2) \\ & + 2\cdot(1, -1). \end{aligned}$$
 
    Zato je $c_1 = 6 + e^{-t} + 2e^{-4t}$ in $c_2 = 8 + 2e^{-t} - 2e^{-4t}$.
 7. $c_2' = -2e^{-t} + 8e^{-4t} = 0$ da $e^{3t} = 4$, torej $t = \frac{\ln 4}{3} \approx 0{,}462$ dneva, približno $11$ ur. Takrat je $c_2 \approx 8{,}94\,\mathrm{g/m^3}$.
@@ -255,9 +255,9 @@ $\det(A - \lambda I) = 0$; pri $\lambda = \alpha + i\beta$ in $\vec v = \vec p +
 2. Lastni vektor za $-2 + i$: iz $(3 - i)v_1 - 2v_2 = 0$ vzamemo $\vec v = (2, 3 - i)$. Torej $\vec p = (2, 3)$ in $\vec q = (0, -1)$.
 3. Realni rešitvi sta
 
-   $$\vec x_1 = e^{-2t}(2\cos t,\ 3\cos t + \sin t)$$
+   $$\begin{aligned} \vec x_1 = e^{-2t}(& 2\cos t,  \\ & 3\cos t + \sin t) \end{aligned}$$
 
-   $$\vec x_2 = e^{-2t}(2\sin t,\ 3\sin t - \cos t)$$
+   $$\begin{aligned} \vec x_2 = e^{-2t}(& 2\sin t,  \\ & 3\sin t - \cos t) \end{aligned}$$
 4. Število $-2$ ni lastna vrednost (ta je $-2 \pm i$), zato zadošča $\vec x_p = (w_1, w_2)e^{-2t}$. Vstavimo: $3w_1 - 2w_2 = -1$ in $5w_1 - 3w_2 = 0$.
 5. Rešitev tega sistema je $w_1 = 3$, $w_2 = 5$.
 6. Začetni pogoj uporabimo na celotni rešitvi: $2C_1 + 3 = 3$ da $C_1 = 0$. Iz $3C_1 - C_2 + 5 = 0$ sledi $C_2 = 5$.
@@ -265,7 +265,7 @@ $\det(A - \lambda I) = 0$; pri $\lambda = \alpha + i\beta$ in $\vec v = \vec p +
 
    $$x = (3 + 10\sin t)e^{-2t}$$
 
-   $$y = (5 + 15\sin t - 5\cos t)e^{-2t}$$
+   $$\begin{aligned} y = (& 5 + 15\sin t \\ & - 5\cos t)e^{-2t} \end{aligned}$$
 8. Preizkus v $t = 0$: iz enačbe je $x'(0) = 3 - 0 + 1 = 4$, iz rešitve $10 - 6 = 4$.
 9. Odgovor: temperatura najprej še naraste (na okoli $3{,}34\,\mathrm{K}$ po $0{,}19$ minute, ker ventil zamuja), nato gresta obe količini proti nič. Hlajenje reaktor umiri.
 
@@ -284,7 +284,7 @@ $x' = -2x - y$, $y' = -x - 2y$; $\vec x = C_1\vec v_1e^{\lambda_1t} + C_2\vec v_
 
 1. Sled je $-4$, determinanta $4 - 1 = 3$, zato je
 
-   $$\lambda^2 + 4\lambda + 3 = (\lambda+1)(\lambda+3).$$
+   $$\begin{aligned} & \lambda^2 + 4\lambda + 3 \\ & = (\lambda+1)(\lambda+3). \end{aligned}$$
 2. Za $\lambda = -1$ je $\vec v_1 = (1, -1)$, za $\lambda = -3$ je $\vec v_2 = (1, 1)$.
 3. Določi konstanti in presodi, kateri člen ostane zadnji:
 
@@ -354,7 +354,7 @@ Trgovec spreminja ceno glede na zalogo. Naj bo $s$ odmik zaloge, $p$ odmik cene 
 1. (a) Prvo enačbo odvajamo in vstavimo drugo: $s'' = p' = -4s - ap$. Ker je $p = s'$, je $s'' = -4s - as'$, torej $s'' + as' + 4s = 0$.
 2. (b) Sled je $-a$, determinanta $4$, zato $\lambda = \frac{-a \pm \sqrt{a^2-16}}{2}$. Pri $a = 0$ je $\lambda = \pm 2i$: središče, zaloga in cena nihata brez konca s periodo $\pi$ tednov.
 3. Pri $0 < a < 4$ je realni del $-\frac{a}{2}$ negativen: stabilna spirala, dušeno nihanje. Pri $a = 4$ je $\lambda = -2$ dvojna. Pri $a > 4$ sta lastni vrednosti realni, različni in negativni: stabilen vozel brez nihanja.
-4. (c) Za $\lambda = -2$ rešimo $2v_1 + v_2 = 0$. Edina smer je $\vec v = (1, -2)$, ker matrika $A + 2I$ ni ničelna.
+4. (c) Pri $a = 4$ ima $A$ vrstici $(0, 1)$ in $(-4, -4)$, zato ima $A + 2I$ vrstici $(2, 1)$ in $(-4, -2)$. Za $\lambda = -2$ rešimo $2v_1 + v_2 = 0$. Edina smer je $\vec v = (1, -2)$, ker matrika $A + 2I$ ni ničelna.
 5. Iščemo $\vec w$ z $(A + 2I)\vec w = \vec v$: $2w_1 + w_2 = 1$ in $-4w_1 - 2w_2 = -2$. Vzamemo $\vec w = (0, 1)$.
 6. Splošna rešitev je $e^{-2t}\left[C_1\vec v + C_2(t\vec v + \vec w)\right]$. Pri $t = 0$ je $C_1 = 1$ in $-2C_1 + C_2 = 0$, torej $C_2 = 2$.
 7. Odgovor: $s = (1 + 2t)e^{-2t}$ in $p = -4te^{-2t}$. Preizkus:
@@ -392,14 +392,14 @@ Kako sistem rešuje računalnik? Vzemimo dušeno nihalo $s'' + 2s' + 5s = 0$, $s
 2. Nova $s = 1 + 0{,}1 \cdot 0 = 1$, nova $p = 0 + 0{,}1 \cdot (-5) = -0{,}5$.
 3. Zdaj je $s' = -0{,}5$ in
 
-   $$p' = -5 \cdot 1 - 2 \cdot (-0{,}5) = -4.$$
+   $$\begin{aligned} p' &= -5 \cdot 1 - 2 \cdot (-0{,}5) \\ &= -4. \end{aligned}$$
 
    Obe hitrosti izračunaj iz **starih** vrednosti.
 4. Nova $s$ in nova $p$ sta
 
    $$s = 1 + 0{,}1 \cdot (-0{,}5) = 0{,}95$$
 
-   $$p = -0{,}5 + 0{,}1 \cdot (-4) = -0{,}9$$
+   $$\begin{aligned} p &= -0{,}5 + 0{,}1 \cdot (-4) \\ &= -0{,}9 \end{aligned}$$
 
 | $t$ | $s$ Euler | $s$ točno |
 |---|---|---|

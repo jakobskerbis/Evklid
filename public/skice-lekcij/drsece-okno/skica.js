@@ -112,19 +112,38 @@ SKICE.brum = (root) => {
 
   // Rob okna sledi prstu; okno ostane simetrično okoli časa 0.
   const svg = svgs[0];
-  let vlece = false;
-  const izTocke = (e) => {
+  let vlece = null; // odmik prsta od roba v točkah, da okno ob prijemu ne skoči
+  const polozaj = (e) => {
     const r = svg.getBoundingClientRect();
-    const t = ((e.clientX - r.left - L) / (r.width - L - D)) * 2 * TMAX - TMAX;
-    nastavi(round(abs(t) * 2));
+    const sredina = L + (r.width - L - D) / 2;
+    const rob = (+drs.value / 2 / (2 * TMAX)) * (r.width - L - D);
+    return { d: abs(e.clientX - r.left - sredina), y: e.clientY - r.top, rob, naMs: (2 * TMAX) / (r.width - L - D) };
   };
+  const PRIJEM = 24;
+  const obRobu = (q) => abs(q.d - q.rob) <= PRIJEM;
+  const premakni = (e) => {
+    const q = polozaj(e);
+    nastavi(round((q.d - vlece) * q.naMs * 2));
+  };
+  // Na ročaju prst premika okno v vse smeri, drugod po sliki navpični poteg pomika stran (touch-action: pan-y).
+  svg.addEventListener(
+    "touchstart",
+    (e) => {
+      const q = polozaj(e.touches[0]);
+      if (obRobu(q) && abs(q.y - Y(-0.72)) <= PRIJEM) e.preventDefault();
+    },
+    { passive: false },
+  );
   svg.addEventListener("pointerdown", (e) => {
-    vlece = true;
+    const q = polozaj(e);
+    if (e.pointerType === "touch" && !obRobu(q)) return;
+    vlece = obRobu(q) ? q.d - q.rob : 0;
     svg.setPointerCapture(e.pointerId);
-    izTocke(e);
+    // Ob prijemu roba se nič ne nariše na novo: odstranjeni ročaj ne bi več dobil dogodka touchstart.
+    if (!obRobu(q)) premakni(e);
   });
-  svg.addEventListener("pointermove", (e) => vlece && izTocke(e));
-  for (const k of ["pointerup", "pointercancel"]) svg.addEventListener(k, () => (vlece = false));
+  svg.addEventListener("pointermove", (e) => vlece !== null && premakni(e));
+  for (const k of ["pointerup", "pointercancel"]) svg.addEventListener(k, () => (vlece = null));
 
   slika();
   let sir = 0;

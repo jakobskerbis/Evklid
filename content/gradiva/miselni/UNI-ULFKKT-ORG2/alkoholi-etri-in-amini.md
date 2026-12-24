@@ -15,7 +15,7 @@ stanje: osnutek
   - fenoksid stabilizira resonanca v obroču
   - terciarni alkohol ne oksidira: ni vodika
 - Etri
-  - Williamson je $\mathrm{S_N2}$: halogenid primaren
+  - Williamson je $\mathrm{S_N2}$: halogenid metilni ali primaren
   - inertni, cepi jih le $\mathrm{HI}$ ali $\mathrm{HBr}$
   - peroksidi na zraku; epoksid je izjema
 - Bazičnost aminov

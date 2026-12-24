@@ -139,7 +139,7 @@ SKICE.zanka = (root) => {
           ? `Zanka enkrat obkroži žico: vsota je ves njen tok, 25,1 A.${minus ? " Kar zanka izgubi na črtkanih delih, pridobi na polnih." : ""}`
           : c.ovoj === -1
             ? "Zanka obkroži žico v smeri urinega kazalca, zato je vsota nasprotno enaka toku."
-            : `Zanka je prekrižana in žico obkroži ${abs(c.ovoj)}-krat, zato je vsota ${abs(c.ovoj)}-kratnik toka.`;
+            : `Zanka je prekrižana in žico obkroži ${abs(c.ovoj)}-krat${c.ovoj < 0 ? " v smeri urinega kazalca" : ""}, zato je vsota ${c.ovoj < 0 ? "−" : ""}${abs(c.ovoj)}-kratnik toka.`;
   };
 
   const trikotnik = (razred, x, y, ux, uy, v) =>
@@ -181,6 +181,8 @@ SKICE.zanka = (root) => {
     return [((e.clientX - r.left) / r.width) * 2 * POL - POL, POL - ((e.clientY - r.top) / r.height) * 2 * POL];
   };
   let vlece = null;
+  // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+  rocajiG.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   rocajiG.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".prijem") || vlece || e.button) return;
     // Prijemne ploskve se lahko prekrivajo: velja najbližji krog na zanki, šele nato žica.

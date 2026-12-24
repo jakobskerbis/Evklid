@@ -28,3 +28,4 @@ tbody th{font-weight:600}td:nth-child(2){font-variant-numeric:tabular-nums;white
 .pobeg{font-weight:700}
 thead th:nth-child(1){width:36%}thead th:nth-child(2){width:28%}
 .skica .upr input{margin-top:6px}
+.nl{white-space:nowrap}

@@ -95,7 +95,7 @@ Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmer
 
 $$\Delta H = \Delta U + \Delta n_\mathrm{g}RT$$
 
-Pri segrevanju idealnega plina je $H = U + nRT$. Odvajamo po $T$, delimo z $n$ in dobimo **Mayerjevo zvezo** $C_p - C_V = R$.
+**Molarna toplotna kapaciteta pri stalnem tlaku** je $C_p = \frac{1}{n}\left(\frac{\partial H}{\partial T}\right)_p$. Pri idealnem plinu je $H = U + nRT$. Odvajamo po $T$, delimo z $n$ in dobimo **Mayerjevo zvezo** $C_p - C_V = R$.
 
 ### Adiabatna sprememba
 
@@ -135,12 +135,12 @@ Pri izotermi kopel sproti vrača energijo, ki jo plin odda kot delo. Pri adiabat
 
 | Sprememba | $W$ | $Q$ |
 |---|---|---|
-| izohorna ($V$ stalna) | $0$ | $nC_V\Delta T$ |
-| izobarna ($p$ stalen) | $-p\Delta V$ | $nC_p\Delta T$ |
+| izohorna | $0$ | $nC_V\Delta T$ |
+| izobarna | $-p\Delta V$ | $nC_p\Delta T$ |
 | izotermna, rev. | $-nRT\ln\frac{V_2}{V_1}$ | $nRT\ln\frac{V_2}{V_1}$ |
 | adiabatna | $nC_V\Delta T$ | $0$ |
 
-V vseh štirih vrsticah je $\Delta U = nC_V\Delta T$ in $\Delta H = nC_p\Delta T$.
+Izohorna sprememba poteka pri stalni prostornini, izobarna pri stalnem tlaku. V vseh štirih vrsticah je $\Delta U = nC_V\Delta T$ in $\Delta H = nC_p\Delta T$.
 
 ### Kako se lotiš naloge
 
@@ -212,13 +212,19 @@ Obakrat: $Q = 0$, $W = \Delta U = nC_V(T_2 - T_1)$
 
 **Rešitev:**
 
-1. Namesto $n$ izračunamo produkt $nR = \frac{p_1V_1}{T_1} = \frac{5{,}00\cdot10^5 \cdot 0{,}200}{300}\,\mathrm{J/K} \approx 333{,}3\,\mathrm{J/K}$.
+1. Namesto $n$ izračunamo produkt $nR = \frac{p_1V_1}{T_1}$:
+
+$$nR = \frac{5{,}00\cdot10^5 \cdot 0{,}200}{300}\,\mathrm{J/K} \approx 333{,}3\,\mathrm{J/K}$$
+
 2. (a) Eksponent je $\frac{R}{C_p} = \frac{2}{7}$: $T_2 = 300\,\mathrm{K}\cdot 0{,}200^{2/7} \approx 189{,}4\,\mathrm{K}$.
 3. Delo je enako spremembi notranje energije:
 
 $$W_a = \frac{5}{2} \cdot 333{,}3 \cdot (189{,}4 - 300)\,\mathrm{J} \approx -92{,}2\,\mathrm{kJ}$$
 
-4. (b) V bilanco vstavimo $V = nRT/p$ in krajšamo z $nR$: $\frac{5}{2}(T_2 - T_1) = -\left(T_2 - T_1\frac{p_2}{p_1}\right)$.
+4. (b) V bilanco vstavimo $V = nRT/p$ in krajšamo z $nR$:
+
+$$\frac{5}{2}(T_2 - T_1) = -\left(T_2 - T_1\frac{p_2}{p_1}\right)$$
+
 5. Zberemo člene s $T_2$: $\frac{7}{2}T_2 = \left(\frac{5}{2} + 0{,}200\right)T_1$, torej $T_2 = \frac{2{,}7}{3{,}5}\cdot 300\,\mathrm{K} \approx 231{,}43\,\mathrm{K}$.
 6. Delo izračunamo po isti zvezi:
 
@@ -295,7 +301,12 @@ En mol enoatomnega idealnega plina ($C_V = \frac{3}{2}R$) opravi reverzibilno kr
 
 $$W = -p\Delta V = -nR\Delta T = 8{,}314 \cdot 300\,\mathrm{J} \approx 2494\,\mathrm{J}$$
 
-4. **Preskus.** Vsota $\Delta U$ in vsota $\Delta H$ sta nič, kot mora biti pri funkcijah stanja. Skupno delo je $W = -3458\,\mathrm{J} + 2494\,\mathrm{J} = -964\,\mathrm{J}$, skupna toplota $Q = 3741\,\mathrm{J} + 3458\,\mathrm{J} - 6236\,\mathrm{J} = 963\,\mathrm{J}$ (razlika $1\,\mathrm{J}$ je posledica zaokroževanja).
+4. **Preskus.** Vsota $\Delta U$ in vsota $\Delta H$ sta nič, kot mora biti pri funkcijah stanja. Seštejemo še vse delo in vso toploto; velikosti se zaradi zaokroževanja razlikujeta za $1\,\mathrm{J}$:
+
+$$W = -3458\,\mathrm{J} + 2494\,\mathrm{J} = -964\,\mathrm{J}$$
+
+$$Q = 3741\,\mathrm{J} + 3458\,\mathrm{J} - 6236\,\mathrm{J} = 963\,\mathrm{J}$$
+
 5. Odgovor: plin v krogu odda približno $964\,\mathrm{J}$ dela in neto prejme enako toplote.
 
 ### Naloga 2
@@ -311,14 +322,21 @@ $$W = -nRT\ln\frac{V_2 - nb}{V_1 - nb} - n^2a\left(\frac{1}{V_2} - \frac{1}{V_1}
 2. Prvi člen: $\ln\frac{10{,}0 - 0{,}0427}{0{,}500 - 0{,}0427} \approx 3{,}081$, torej $-8{,}314 \cdot 310 \cdot 3{,}081\,\mathrm{J} \approx -7941\,\mathrm{J}$.
 3. Drugi člen: $-0{,}364 \cdot (100 - 2000)\,\mathrm{J} \approx 692\,\mathrm{J}$.
 4. Delo: $W = -7941\,\mathrm{J} + 692\,\mathrm{J} = -7249\,\mathrm{J}$.
-5. Notranja energija: $\Delta U = \int \frac{n^2a}{V^2}\,\mathrm{d}V = -n^2a\left(\frac{1}{V_2} - \frac{1}{V_1}\right) \approx 692\,\mathrm{J}$.
+5. Notranja energija se spremeni prav za drugi člen dela:
+
+$$\Delta U = \int \frac{n^2a}{V^2}\,\mathrm{d}V = -n^2a\left(\frac{1}{V_2} - \frac{1}{V_1}\right) \approx 692\,\mathrm{J}$$
+
 6. Toplota: $Q = \Delta U - W = 692\,\mathrm{J} + 7249\,\mathrm{J} = 7941\,\mathrm{J}$.
 7. Idealni plin bi imel $\Delta U = 0$ in $W = -8{,}314 \cdot 310 \cdot \ln 20{,}0\,\mathrm{J} \approx -7721\,\mathrm{J}$.
 8. Odgovor: $W \approx -7{,}25\,\mathrm{kJ}$, $\Delta U \approx 0{,}69\,\mathrm{kJ}$, $Q \approx 7{,}94\,\mathrm{kJ}$. Realni plin odda manj dela, ker del toplote porabi za razmikanje molekul, ki se privlačijo. Pri realnem plinu »izotermno« ne pomeni $\Delta U = 0$.
 
 ### Naloga 3
 
-Biokemik sežge glukozo v kalorimetrični bombi (zaprti jekleni posodi s kisikom): $\mathrm{C_6H_{12}O_6(s) + 6\,O_2(g) \to 6\,CO_2(g) + 6\,H_2O(l)}$. (a) Natančno navedi, katero funkcijo stanja meri bomba, in to dokaži. (b) Izpelji zvezo med $\Delta H$ in $\Delta U$ za reakcijo s plini. (c) Utemelji, ali je treba izmerjeno vrednost za glukozo popraviti, da dobimo $\Delta H$.
+Biokemik sežge glukozo v kalorimetrični bombi (zaprti jekleni posodi s kisikom):
+
+$$\mathrm{C_6H_{12}O_6(s) + 6\,O_2(g) \to 6\,CO_2(g) + 6\,H_2O(l)}$$
+
+(a) Natančno navedi, katero funkcijo stanja meri bomba, in to dokaži. (b) Izpelji zvezo med $\Delta H$ in $\Delta U$ za reakcijo s plini. (c) Utemelji, ali je treba izmerjeno vrednost za glukozo popraviti, da dobimo $\Delta H$.
 
 **Rešitev:**
 

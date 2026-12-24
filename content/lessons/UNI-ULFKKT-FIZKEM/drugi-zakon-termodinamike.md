@@ -15,13 +15,13 @@ Prvi zakon ti ne pomaga: pri obeh ponudbah se energija ohrani, preostanek pač o
 
 ### Dve funkciji stanja, dve različni pravili
 
-**1. Stari poskus, novo vprašanje.** En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel:
+**1. Stari poskus, novo vprašanje.** En mol argona se pri $298\,\mathrm{K}$ v veliki vodni kopeli izotermno razširi z $10{,}0$ na $1{,}00\,\mathrm{bar}$. Delo in toplota sta odvisna od poti (po dogovoru IUPAC sta pozitivna, kadar ju sistem prejme). Zdaj toploto delimo s temperaturo in dodamo še kopel ($Q$ je v $\mathrm{kJ}$, $\Delta S$ v $\mathrm{J/K}$):
 
 | Pot | $Q$ plina | $\Delta S$ kopeli | $\Delta S$ plina |
 |---|---|---|---|
-| en korak | $2{,}23\,\mathrm{kJ}$ | $-7{,}5\,\mathrm{J/K}$ | $19{,}1\,\mathrm{J/K}$ |
-| dva koraka | $3{,}34\,\mathrm{kJ}$ | $-11{,}2\,\mathrm{J/K}$ | $19{,}1\,\mathrm{J/K}$ |
-| reverzibilno | $5{,}70\,\mathrm{kJ}$ | $-19{,}1\,\mathrm{J/K}$ | $19{,}1\,\mathrm{J/K}$ |
+| en korak | $2{,}23$ | $-7{,}5$ | $19{,}1$ |
+| dva koraka | $3{,}34$ | $-11{,}2$ | $19{,}1$ |
+| reverzibilno | $5{,}70$ | $-19{,}1$ | $19{,}1$ |
 
 Zadnji stolpec je povsod enak, ker ga vedno računamo po reverzibilni poti med istima stanjema: $5705\,\mathrm{J}/298\,\mathrm{K} = 19{,}1\,\mathrm{J/K}$. Toplota je odvisna od poti, **reverzibilna toplota, deljena s temperaturo, pa le od začetnega in končnega stanja**.
 
@@ -39,12 +39,12 @@ Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja 
 
 **3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in kopeli se ne spremeni nikoli, **skupna entropija pa se lahko poveča**.
 
-| | Notranja energija $U$ | Entropija $S$ |
+| | energija $U$ | entropija $S$ |
 |---|---|---|
 | funkcija stanja | da | da |
-| prenos s toploto | $Q$ | $Q/T$ pri temperaturi $T$ |
+| prenos s toploto | $Q$ | $Q/T$ |
 | prenos z delom | $W$ | nič |
-| v izoliranem sistemu | se ohrani | se ohrani ali naraste |
+| v izoliranem sistemu | se ohrani | ne pade |
 
 **Izrek (drugi zakon).** Za vsako spremembo zaprtega sistema, ki prejema toploto pri temperaturi okolice $T_\mathrm{ok}$, velja **Clausiusova neenačba**
 
@@ -71,17 +71,17 @@ Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije. Poiščemo re
 | Sprememba | $\Delta S$ sistema |
 |---|---|
 | segrevanje, $p$ stalen | $nC_p\ln\frac{T_2}{T_1}$ |
-| fazni prehod pri ravnotežni $T$ | $\frac{\Delta H}{T}$ |
+| ravnotežni fazni prehod | $\frac{\Delta H}{T}$ |
 | idealni plin, $T$ in $p$ | $nC_p\ln\frac{T_2}{T_1} - nR\ln\frac{p_2}{p_1}$ |
 | reverzibilna adiabata | $0$ |
 
 Po **tretjem zakonu** je entropija popolnega kristala pri $0\,\mathrm{K}$ enaka nič. Zato v tabelah najdemo absolutne vrednosti $S^\circ$ in iz njih izračunamo reakcijsko entropijo kot vsoto produktov minus vsoto reaktantov, vsako s svojim stehiometrijskim koeficientom.
 
-**Mešanje in ločevanje.** Ko se idealni plini pri istih $T$ in $p$ pomešajo, se vsak razširi v celotno prostornino. Vsota prispevkov $nR\ln(V_2/V_1)$ da
+**Mešanje in ločevanje.** Ko se idealni plini pri istih $T$ in $p$ pomešajo, se vsak razširi v celotno prostornino. Sestavina z množino $x_in$ je imela pred mešanjem prostornino $x_iV$, zato prispeva $x_inR\ln\frac{V}{x_iV} = -nR\,x_i\ln x_i$. Vsota vseh prispevkov je
 
 $$\Delta S_\mathrm{meš} = -nR\sum_i x_i\ln x_i$$
 
-Tu je $x_i$ množinski delež $i$-te sestavine. Deleži so manjši od $1$, zato je vsota vedno pozitivna in mešanje steče samo. Za zrak ($21\,\%$ kisika, preostanek obravnavamo kot dušik) dobimo $4{,}27\,\mathrm{J/K}$ na mol. Ločevanje pri $298\,\mathrm{K}$ mora to entropijo prenesti v okolico, kar stane vsaj $298 \cdot 4{,}27\,\mathrm{J} \approx 1{,}27\,\mathrm{kJ}$ dela na mol zraka. Manj ne bo porabila nobena naprava za kisik, naj bo še tako izpopolnjena.
+Tu je $x_i$ množinski delež $i$-te sestavine, $n$ pa skupna množina. Deleži so manjši od $1$, zato je vsota vedno pozitivna in mešanje steče samo. Za zrak ($21\,\%$ kisika, preostanek obravnavamo kot dušik) dobimo $4{,}27\,\mathrm{J/K}$ na mol. Ločevanje pri $298\,\mathrm{K}$ mora to entropijo prenesti v okolico, kar stane vsaj $298 \cdot 4{,}27\,\mathrm{J} \approx 1{,}27\,\mathrm{kJ}$ dela na mol zraka. Manj ne bo porabila nobena naprava za kisik, naj bo še tako izpopolnjena.
 
 **Vrstni red dela pri nalogah.** Pri vprašanju »ali se to zgodi samo od sebe« ravnaj takole:
 
@@ -135,7 +135,7 @@ $$W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup}$$
 
 Tu je $W_\mathrm{izg}$ **izgubljeno delo**, razlika med največjim možnim in dejansko oddanim delom. Vsak ustvarjeni $\mathrm{J/K}$ stane $T_\mathrm{C}$ joulov dela. Optimizacija procesa zato pomeni iskanje mest, kjer entropija nastaja: trenje, dušenje v ventilih, mešanje in prenos toplote pri veliki razliki temperatur. Povsem brez izgub pa bi stroj tekel neskončno počasi, zato inženir vedno tehta med energijo in ceno naprave.
 
-V skici povečuj delo, dokler skupna sprememba entropije ne pade na nič, in opazuj, kako se izgubljeno delo manjša. Ponudbi A in B sta iz uvodnega vprašanja; v Primeru 3 ju preveriš še z računom.
+V skici povečuj delo, dokler skupna sprememba entropije ne pade na nič, in opazuj, kako se izgubljeno delo manjša. Nato pritisni gumba »Ponudba A« in »Ponudba B«: to sta ponudbi iz uvodnega vprašanja. Pri kateri skupna entropija pade? V Primeru 3 ju preveriš še z računom.
 
 :::skica toplotni-stroj/stroj
 opis: Interaktivna skica. Stroj med vodo z 90 °C in hladilno vodo s 15 °C prejme 1 kWh toplote. Na začetku odda 0,12 kWh dela: nastane 1,08 kJ/K entropije, izgubljenega dela je 0,087 kWh. Učenec spreminja delo in obe temperaturi. Pri 0,207 kWh je skupna sprememba entropije nič, nad to mejo je negativna in skica pokaže, da stroj ni mogoč.
@@ -166,7 +166,10 @@ $\Delta S = \dfrac{Q}{T}$, $\quad\Delta S_\mathrm{ok} = -\dfrac{Q}{T_\mathrm{ok}
 
 1. Prejeta toplota: $Q = 500 \cdot 334\,\mathrm{J} = 167\,000\,\mathrm{J}$.
 2. Led se tali pri ravnotežni temperaturi, zato je $\Delta S = \frac{167\,000}{273{,}15}\,\mathrm{J/K} \approx 611{,}4\,\mathrm{J/K}$.
-3. Prostor isto toploto odda pri višji temperaturi: $\Delta S_\mathrm{ok} = -\frac{167\,000}{293{,}15}\,\mathrm{J/K} \approx -569{,}7\,\mathrm{J/K}$.
+3. Prostor isto toploto odda pri višji temperaturi:
+
+$$\Delta S_\mathrm{ok} = -\frac{167\,000}{293{,}15}\,\mathrm{J/K} \approx -569{,}7\,\mathrm{J/K}$$
+
 4. Skupaj: $611{,}4\,\mathrm{J/K} - 569{,}7\,\mathrm{J/K} = 41{,}7\,\mathrm{J/K}$.
 5. Odgovor: entropija ledu naraste za $611\,\mathrm{J/K}$, prostora pade za $570\,\mathrm{J/K}$, skupna naraste za $42\,\mathrm{J/K}$. Taljenje v toplem prostoru je spontano.
 
@@ -189,7 +192,10 @@ $\eta_\mathrm{max} = 1 - \dfrac{T_\mathrm{C}}{T_\mathrm{H}}$, $\quad W_\mathrm{i
 
 $$\Delta S_\mathrm{skup} = -\frac{1000}{823}\,\mathrm{MJ/K} + \frac{600}{303}\,\mathrm{MJ/K} \approx 0{,}765\,\mathrm{MJ/K}$$
 
-4. Nova meja je $1 - \frac{303}{873} \approx 0{,}653$. Delež meje ostane $\frac{400}{632} \approx 0{,}633$, zato turbina odda $0{,}653 \cdot 0{,}633 \cdot 1000\,\mathrm{MJ} \approx 413\,\mathrm{MJ}$.
+4. Nova meja je $1 - \frac{303}{873} \approx 0{,}653$. Delež meje ostane $\frac{400}{632} \approx 0{,}633$, zato turbina odda
+
+$$0{,}653 \cdot 0{,}633 \cdot 1000\,\mathrm{MJ} \approx 413\,\mathrm{MJ}$$
+
 5. Odgovor: izgublja se $232\,\mathrm{MJ}$ dela; nova zlitina prinese okoli $13\,\mathrm{MJ}$ več na vsakih $1000\,\mathrm{MJ}$ toplote, torej dobre $3\,\%$ več elektrike iz istega goriva.
 
 ### Primer 3: katero ponudbo podpisati (izpitna raven)
@@ -236,7 +242,10 @@ $\Delta H(T) = \Delta H(T_\mathrm{m}) + \Delta C_p(T - T_\mathrm{m})$
 
 **Rešitev:**
 
-1. Pri $T_\mathrm{m}$ je prehod reverzibilen, zato je $\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1{,}463\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$.
+1. Pri $T_\mathrm{m}$ je prehod reverzibilen, zato je
+
+$$\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1{,}463\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
 2. Popravek na $298\,\mathrm{K}$: $6{,}3 \cdot \ln\frac{298}{348} \approx -0{,}977$, torej
 
 $$\Delta S = 1{,}463 - 0{,}977 = 0{,}486\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$

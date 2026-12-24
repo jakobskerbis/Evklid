@@ -81,7 +81,7 @@ Ničel je, štetih z večkratnostjo, natanko $n$. Vsaka prispeva svoj del baze (
 |---|---|
 | realna $\lambda$ | $e^{\lambda t}$ |
 | realna, $m$-kratna | $t^je^{\lambda t}$ |
-| par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$ in $e^{\alpha t}\sin\beta t$ |
+| par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$ |
 | par, $m$-kraten | zgornji par, krat $t^j$ |
 
 Skupaj je teh funkcij $n$ in so linearno neodvisne, zato po izreku iz točke 3 sestavljajo bazo.
@@ -104,7 +104,7 @@ $$\lambda_{2,3} = -1+\frac{\kappa}{2} \pm i\,\frac{\sqrt3}{2}\kappa.$$
 
 Realni del para je negativen za $\kappa < 2$, torej za $K < 8$. Pri $K = 8$ se polinom razstavi:
 
-$$\lambda^3 + 3\lambda^2 + 3\lambda + 9 = (\lambda+3)(\lambda^2+3).$$
+$$\begin{aligned} & \lambda^3 + 3\lambda^2 + 3\lambda + 9 \\ & = (\lambda+3)(\lambda^2+3). \end{aligned}$$
 
 Ničli $\pm i\sqrt3$ pomenita nihanje, ki ne zamre. Perioda je $2\pi/\sqrt3 \approx 3{,}63\,\mathrm{ms}$. Pri dveh členih je $(\lambda+1)^2 = -K$, zato $\lambda = -1 \pm i\sqrt K$. Realni del je $-1$ pri vsakem $K$: močnejša zanka niha hitreje, zamira pa enako hitro.
 
@@ -165,15 +165,15 @@ $P(\lambda) = 0$, pri treh enojnih ničlah $\varphi = C_1e^{\lambda_1t} + C_2e^{
 
 1. Celoštevilske ničle iščemo med delitelji števila $6$. Velja
 
-   $$P(-1) = -1 + 6 - 11 + 6 = 0.$$
+   $$\begin{aligned} P(-1) &= -1 + 6 - 11 + 6 \\ &= 0. \end{aligned}$$
 2. Delimo z $\lambda + 1$ in razstavimo:
 
-   $$P(\lambda) = (\lambda+1)(\lambda+2)(\lambda+3).$$
+   $$\begin{aligned} P(\lambda) = {} & (\lambda+1)(\lambda+2) \\ & \cdot (\lambda+3). \end{aligned}$$
 
    Ničle so $-1$, $-2$ in $-3$.
 3. Začetni pogoji dajo $C_1 + C_2 + C_3 = 0$, $-C_1 - 2C_2 - 3C_3 = 0$ in $C_1 + 4C_2 + 9C_3 = 2$. Rešitev sistema je $C_1 = 1$, $C_2 = -2$, $C_3 = 1$.
 4. Zato je $\varphi = e^{-t} - 2e^{-2t} + e^{-3t}$, kar je enako $e^{-t}(1-e^{-t})^2$.
-5. Za maksimum vpeljemo $q = e^{-t}$: funkcija $q(1-q)^2$ ima odvod $(1-q)(1-3q)$. V notranjosti je ničla $q = \frac13$, torej $t = \ln 3 \approx 1{,}10\,\mathrm{s}$.
+5. Za maksimum vpeljemo $q = e^{-t}$: funkcija $q(1-q)^2$ ima odvod $(1-q)(1-3q)$. Za $t > 0$ je $0 < q < 1$, zato pride v poštev le ničla $q = \frac13$, torej $t = \ln 3 \approx 1{,}10\,\mathrm{s}$.
 6. Največji odmik je $\varphi_{\max} = \frac13 \cdot \left(\frac23\right)^2 = \frac{4}{27} \approx 0{,}148$.
 7. Odgovor: roka se odmakne največ za $0{,}148\,\mathrm{rad}$ (okoli $8{,}5^\circ$) po $1{,}10\,\mathrm{s}$, nato se vrne brez nihanja.
 
@@ -194,7 +194,7 @@ $(D+1)^3u = 6$; trojna ničla da $e^{\lambda t}(C_1 + C_2t + C_3t^2)$
 2. Število $\mu = 0$ ni ničla, zato je nastavek konstanta: $u_p = 6$.
 3. Splošna rešitev je
 
-   $$u = 6 + e^{-t}(C_1 + C_2t + C_3t^2).$$
+   $$\begin{aligned} u = {} & 6 + e^{-t}(C_1 \\ & + C_2t + C_3t^2). \end{aligned}$$
 4. Iz $u(0) = 0$ sledi $C_1 = -6$. Pogoj $u'(0) = C_2 - C_1 = 0$ da $C_2 = -6$.
 5. Pogoj $u''(0) = C_1 - 2C_2 + 2C_3 = 0$ da $C_3 = -3$.
 6. Torej je
@@ -358,7 +358,7 @@ Načrtuješ oscilator s **štirimi** enakimi RC-členi ($RC = 1\,\mathrm{ms}$, l
 4. (a) Krožna frekvenca je $1\,\mathrm{rad/ms}$, torej $1000\,\mathrm{s^{-1}}$. Frekvenca je $\frac{1000}{2\pi} \approx 159\,\mathrm{Hz}$.
 5. (b) Splošna rešitev je
 
-   $$\begin{aligned} y = {} & C_1\cos t + C_2\sin t \\ & + e^{-2t}(C_3\cos t + C_4\sin t). \end{aligned}$$
+   $$\begin{aligned} y = {} & C_1\cos t + C_2\sin t \\ & + C_3e^{-2t}\cos t \\ & + C_4e^{-2t}\sin t. \end{aligned}$$
 6. (c) Za $0 < K < 4$ je $\kappa < \sqrt2$, zato sta oba realna dela negativna. Ničle so štiri različne, splošna rešitev je vsota členov $e^{\alpha t}\cos\beta t$ in $e^{\alpha t}\sin\beta t$ z $\alpha < 0$. Vsak je po absolutni vrednosti največ $e^{\alpha t}$, ta pa gre proti $0$. Zato gre proti $0$ tudi vsaka rešitev.
 7. Odgovor: potrebujemo $K = 4$, vezje niha s približno $159\,\mathrm{Hz}$. Štirje členi zanihajo prej kot trije, ki potrebujejo $K = 8$.
 

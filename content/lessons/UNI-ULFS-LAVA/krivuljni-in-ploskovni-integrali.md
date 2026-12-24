@@ -226,7 +226,11 @@ $W = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$; za preizkus $W = \va
 
 ### Primer 2: pretok skozi poševno rešetko v kanalu
 
-Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje $\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right)$, kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (hidrologi mu pravijo tudi pretok vodotoka, v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
+Kanal pravokotnega prereza je širok $4\,\mathrm{m}$, voda je globoka $1{,}5\,\mathrm{m}$. Meritve hitrosti (v $\mathrm{m/s}$) opiše polje
+
+$$\vec v = \left(1{,}2\left(1 - \frac{y^2}{4}\right)\sqrt{\frac{z}{1{,}5}},\, 0,\, 0\right),$$
+
+kjer je $y \in [-2, 2]$ razdalja od sredine in $z \in [0;\,1{,}5]$ višina nad dnom. Rešetka, ki lovi plavje, je nagnjena za $45^\circ$ in leži v ravnini $x = z$. Kolikšen je pretok $\Phi$ skozi rešetko (hidrologi mu pravijo tudi pretok vodotoka, v $\mathrm{m^3/s}$) in kolikšna je povprečna hitrost v prečnem prerezu?
 
 **Podatki:** širina $4\,\mathrm{m}$, globina $1{,}5\,\mathrm{m}$, $\vec v = (v_x, 0, 0)$ kot zgoraj, rešetka $x = z$
 **Iščemo:** pretok $\Phi$ in povprečno hitrost $\bar v$
@@ -240,7 +244,13 @@ $\Phi = \iint_D \vec v \cdot (\vec r_y \times \vec r_z)\,dy\,dz$, $\bar v = \fra
 1. Rešetka: $\vec r(y, z) = (z, y, z)$. Odvoda sta $\vec r_y = (0, 1, 0)$ in $\vec r_z = (1, 0, 1)$.
 2. Normala: $\vec r_y \times \vec r_z = (1, 0, -1)$. Prva komponenta je pozitivna, torej kaže v smeri toka.
 3. Skalarni produkt je $\vec v \cdot (1, 0, -1) = v_x$. Rešetka je sicer $\sqrt 2$-krat večja od prereza, a jo tok zadeva poševno.
-4. Integral razpade na produkt. Po širini: $\int_{-2}^{2}\left(1 - \frac{y^2}{4}\right)dy = 4 - \frac{4}{3} = \frac{8}{3}$. Po globini: $\int_0^{1{,}5}\sqrt{\frac{z}{1{,}5}}\,dz = \frac23 \cdot 1{,}5 = 1$.
+4. Integral razpade na produkt. Po širini:
+
+   $$\int_{-2}^{2}\left(1 - \frac{y^2}{4}\right)dy = 4 - \frac{4}{3} = \frac{8}{3},$$
+
+   po globini:
+
+   $$\int_0^{1{,}5}\sqrt{\frac{z}{1{,}5}}\,dz = \frac23 \cdot 1{,}5 = 1.$$
 5. Pretok: $\Phi = 1{,}2 \cdot \frac83 \cdot 1 = 3{,}2\,\mathrm{m^3/s}$.
 6. Prečni prerez ima ploščino $S = 4 \cdot 1{,}5 = 6\,\mathrm{m^2}$, zato je $\bar v = \frac{3{,}2}{6} = 0{,}53\,\mathrm{m/s}$.
 7. Odgovor: skozi rešetko teče $3{,}2\,\mathrm{m^3/s}$, enako kot skozi navpični prerez; povprečna hitrost je $0{,}53\,\mathrm{m/s}$.
@@ -495,6 +505,10 @@ F_z | navpična komponenta sile vode | | N
 \vec v | hitrost tekočine | | m/s
 \bar v | povprečna hitrost v prerezu | \bar v = \frac{\Phi}{S} | m/s
 \vec H | jakost magnetnega polja | | A/mm
+\vec J | gostota električnega toka | \vec J = \operatorname{rot}\vec H | A/mm^2
+\vec E | jakost električnega polja | | V/m
+e | električni naboj | | As
+p | tlak vode | p = \rho g(10 - z) | Pa | le v nalogi s kupolo
 \vec q | gostota toplotnega toka | | kW/m^2
 :::
 

@@ -98,7 +98,7 @@ SKICE.trgovine = (root) => {
         ? "Vsa povprečja so enaka, zato je F = 0 in p = 1. Domneve H₀ ne zavrnemo, naj bodo odkloni še tako majhni."
         : a.p <= ALFA
           ? "Domnevo H₀ zavrnemo: razlike med povprečji so velike v primerjavi z nihanjem znotraj skupin."
-          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: če velja, da F vsaj tolikšen v ${st(100 * a.p, 1)} % poskusov že naključje.`;
+          : `${ista ? "Povprečja so ista kot v tabeli, a domneve" : "Domneve"} H₀ ne zavrnemo: tudi če velja, dobimo vsaj tolikšen F v ${st(100 * a.p, 1)} % poskusov.`;
   };
 
   const risiTest = (a) => {
@@ -145,6 +145,8 @@ SKICE.trgovine = (root) => {
     return (Y(0) - ((e.clientY - r.top) * H) / r.height) / (Y(0) - Y(1));
   };
   let vlece = null;
+  // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+  rocajiG.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   rocajiG.addEventListener("pointerdown", (e) => {
     const i = rocaji.indexOf(e.target.closest(".prijem"));
     if (i < 0 || vlece || e.button) return;
