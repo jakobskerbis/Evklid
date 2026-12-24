@@ -30,7 +30,7 @@ import { SlinaBench, EPRUVETE, JOD_STOPNJE } from "../../public/sim/lab-model-in
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
 const FOTO = path.resolve("public/sim/foto");
 const meta = (p) => JSON.parse(fs.readFileSync(path.join(FOTO, p, "meta.json"), "utf8"));
-const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine", "galvanski", "slina", "energija"];
+const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine", "galvanski", "slina", "energija", "hitrost"];
 
 test("stikalo je privzeto vklopljeno (j, 2026-11-24) in prevedeno v vse jezike", () => {
   assert.equal(fotoIzbran(), true);
@@ -735,7 +735,7 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
   t.after(async () => { await b.close(); srv.close(); });
   // sloj, ki manjka: pri plamenski ga stanje potrebuje takoj, pri kovinah je v osnovnem prikazu
-  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"], ["lab-slina", "slina-ploscica"], ["lab-energija", "vrh-stiropor"]]) {
+  for (const [id, sloj] of [["lab-plamenska", "pl-zanka-miza"], ["lab-kovine", "k-bat-zunaj"], ["lab-prevodnost", "vzorec-baker"], ["lab-galvanski", "el-Zn-oks"], ["lab-slina", "slina-ploscica"], ["lab-energija", "vrh-stiropor"], ["lab-hitrost", "marmor"]]) {
     const p = await b.newPage();
     await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
     await p.evaluate(async (e) => { const { mountSim } = await import("/sim/index.js"); await mountSim(e, document.getElementById("m"), {}); }, id);

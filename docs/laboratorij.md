@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Eleven experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`), **on by default for everyone** (j, 2026-11-24:
+Twelve experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`, `lab-hitrost`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -97,6 +97,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_ph.py` | scene of `lab-ph` (one file per experiment from now on, registered in `PRIZORI` with one line; `paket.py` packs every `prizor_*.py`) |
 | `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
 | `scripts/lab-foto/prizor_energija.py` | scene of `lab-energija` (bench view and a vertical view into the calorimeter with one id value per grain) |
+| `scripts/lab-foto/prizor_hitrost.py` | scene of `lab-hitrost` (marble on the balance, »disappearing cross«, peroxide flask in the view of `prizor_kovine.py`; marble chips with one id value each) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
 | `scripts/lab-foto/optimiziraj.py` | PNG → `public/sim/foto/<poskus>/<layer>@{1,2,3}x.{webp,avif}` + trimmed `meta.json` (Pillow ≥ 11.3). Source PNGs never go into the repo |
@@ -110,6 +111,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
 | `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
 | `public/sim/foto-energija.js` | `risiEnergijo`, `posodobiEnergijo` (reading and thermometer column only), `OKNA_ENERGIJA`, `najblizjaGladina`, `delezZrnc`, `srednjiSloj`, `kupcekSloj` for `lab-energija` |
+| `public/sim/foto-hitrost.js` | `risiMarmor`, `risiTiosulfat`, `risiPeroksid`, `posodobiHitrost` (display readings only), `prikazMarmorja`, `OKNA_HITROST` for `lab-hitrost` (Mg + HCl uses `risiKovine`) |
 | `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
@@ -329,6 +331,18 @@ glass beaker is a separate layer, because its shadow differs from that of the cu
 shrinking; Mg powder is drawn as 0,6 mm clumps; no swirl, streaks or fog; the cylinder holds 50 mL and is empty after pouring; the level in
 the polystyrene cup is seen only from above, always as with 100 mL, and with the steel probe also when the glass thermometer is chosen; the level in the burette is above
 the picture; without the lid the thermometer and the stirrer stand by themselves; the solution stays colourless; the bubbles are drawn. Samples: 96, denoised, 3×.
+
+`lab-hitrost` (four parts, one picture each). Marble: window 400 × 300 at 1 unit/mm, camera 8°, flask 100 mL on the 0,01 g balance and the
+stopwatch of `lab-co2`; window »dnoM« 200 × 92 at 3,2 units/mm shows the bottom of the flask. Thiosulfate: 400 × 300, camera 14°, flask on an A6
+sheet with a black cross (arms 60 × 7 mm, estimate), 10 mL cylinder with the acid; window »kriz« 150 × 150 at 1,75 units/mm, camera straight down
+through the neck. Mg + HCl: the layers of `lab-kovine`, nothing new. Peroxide: stand, syringe, plunger and magnifier of `lab-kovine`, over them the flask with 25 mL
+and the catalyst (same view and scale; its crop ends before the syringe scale). From the model only: mass and time on the displays, number and size of the chips, foam,
+bubbles, turbidity, plunger position. Marble is rendered for 5 g (2 chips of 12 mm, 14 of 6 mm, 114 of 3 mm, or a pile of powder with 50 % packing) with an id layer; a smaller starting mass
+shows fewer chips, and during the reaction all chips shrink by (m/m₀)^(1/3), as the area ∝ (m/m₀)^(2/3) in the model. Turbidity is a pale yellow-white layer with opacity
+1 − v^(L/L₀): v is the visibility of the cross from the model (`vidnost()`), L the light path in that pixel from the thickness layer, L₀ the depth above the cross, so the cross
+disappears exactly when the model says so and the view from the side is turbid a little earlier. Estimates: catalyst grain sizes, liver pieces, colour with KI (pale yellow), KI crystals gone after ~15 s.
+Simplifications: the water bath is not in the picture (a caption says so); chips shrink towards the middle of the pile; chips lie in one layer; powder and MnO₂ stay on the bottom instead of being stirred up;
+no swirl; bubbles and foam above the peroxide are drawn. Samples: 96, denoised, 3×.
 
 ## Experiments
 

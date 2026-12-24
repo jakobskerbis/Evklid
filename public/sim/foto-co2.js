@@ -22,6 +22,13 @@ const lin = (tab, x) => {
   return tab[tab.length - 1][1];
 };
 export const zaslon = (v, d) => (v == null ? "" : v.toFixed(d).replace(".", ",").replace("-", "−"));
+// Besedilo na zaslonu instrumenta; vogali [levo zgoraj, desno zgoraj, levo spodaj] v enotah risbe, w × hh v mm.
+export function zaslonBesedilo(g, [lz, dz, ls], [w, hh], txt, enota, cls = "lab-foto-co2-lcd") {
+  const mx = `matrix(${(dz[0] - lz[0]) / w} ${(dz[1] - lz[1]) / w} ${(ls[0] - lz[0]) / hh} ${(ls[1] - lz[1]) / hh} ${lz[0]} ${lz[1]})`;
+  const zg = s("g", { transform: mx, fill: "rgb(24,28,24)", "font-family": "ui-monospace, Menlo, Consolas, monospace", "font-weight": 700 }, g);
+  s("text", { x: w - 9, y: hh * 0.8, "font-size": hh * velikostStevilk(txt, w - 13, hh, 0.72), "text-anchor": "end", class: cls }, zg, txt);
+  s("text", { x: w - 2, y: hh * 0.8, "font-size": hh * 0.32, "text-anchor": "end" }, zg, enota);
+}
 // Kupček sode: izris je 5 g; pri masi m je podobno telo z merilom (m / 5 g)^(1/3) (prostornina ∝ m pri isti nasipni gostoti).
 export const meriloKupcka = (g, ref) => Math.min(1.2, Math.cbrt(Math.max(0, g) / ref));
 // Višina pene nad notranjim dnom [mm]: tekočina + pena (mL) po pravi notranji obliki bučke, največ do vrha izrisane pene
@@ -98,14 +105,8 @@ export function risiCo2(o, meta, st) {
     s("circle", { cx: ex + Math.sign(b.s || 1) * (3.5 + 2.8 * Math.min(1, Math.abs(b.s))) * kx, cy: S.epruvetaDno - h * k, r: r * k, fill: "rgb(255 255 255 / 0.25)", stroke: "rgb(70 80 90 / 0.55)", "stroke-width": 0.35 }, g);
   }
   // ---- zasloni: besedilo v ravnini zaslona (afina preslikava vogalov: levo zgoraj, desno zgoraj, levo spodaj)
-  const lcd = ([lz, dz, ls], [w, hh2], txt, enota) => {
-    const mx = `matrix(${(dz[0] - lz[0]) / w} ${(dz[1] - lz[1]) / w} ${(ls[0] - lz[0]) / hh2} ${(ls[1] - lz[1]) / hh2} ${lz[0]} ${lz[1]})`;
-    const zg = s("g", { transform: mx, fill: "rgb(24,28,24)", "font-family": "ui-monospace, Menlo, Consolas, monospace", "font-weight": 700 }, g);
-    s("text", { x: w - 9, y: hh2 * 0.8, "font-size": hh2 * velikostStevilk(txt, w - 13, hh2, 0.72), "text-anchor": "end", class: "lab-foto-co2-lcd" }, zg, txt);
-    s("text", { x: w - 2, y: hh2 * 0.8, "font-size": hh2 * 0.32, "text-anchor": "end" }, zg, enota);
-  };
-  lcd(S.lcdTehtnica, meta.zasloni.tehtnica, zaslon(st.masa, 2), "g");
-  lcd(S.lcdStoparica, meta.zasloni.stoparica, zaslon(st.cas ?? 0, 1), "s");
+  zaslonBesedilo(g, S.lcdTehtnica, meta.zasloni.tehtnica, zaslon(st.masa, 2), "g");
+  zaslonBesedilo(g, S.lcdStoparica, meta.zasloni.stoparica, zaslon(st.cas ?? 0, 1), "s");
   // ---- napisi
   const yN = S.pult + 12;
   label(o.g, S.tehtnica[0], yN, "tehtnica · 0,01 g", "lbl small");

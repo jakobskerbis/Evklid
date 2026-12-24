@@ -16,11 +16,12 @@ from lab_prizori import *  # noqa: F401,F403
 import lab_modeli as M
 from prizor_co2 import PAN_Z, LCD_T, LCD_S, tehtnica, stoparica, pena_mat, steklo_senca
 from prizor_energija import id_barva
-from prizor_kovine import KOV, SONDA_TOCKA, SONDA, V_RAZ, kovine, sonda, visina_tabela
+from prizor_kovine import KOV, kovine, lomno, visina_tabela
+from prizor_slina import prozorne_sence
 
 V_KIS, V_TIO, V_PER = 40.0, 55.0, 25.0                  # mL (MARMOR.Vkis, 50 + TIO.Vkis, PEROKSID.Vskupaj)
 LREF = 40.0
-ID_MAX = 0.9
+ID_MIN, ID_MAX = 0.06, 0.9                              # 0 je rob stekla (popoln odboj), 1 ozadje
 # koščki: rob (model), masa enega (nepravilno telo ~0,6 rob³, ocena) in število pri 5 g
 MARMOR = {"veliki": dict(d=12.0, n=2), "srednji": dict(d=6.0, n=14), "mali": dict(d=3.0, n=114)}
 XS = 135.0                                              # štoparica
@@ -32,13 +33,14 @@ def kosek(ime, d, seme, mat):
     """Zdrobljen kamen: konveksna ovojnica naključnih točk v kocki z robom d, posneti robovi."""
     rnd = random.Random(seme)
     bm = bmesh.new()
-    for _ in range(16):
+    for _ in range(26):
         p = [rnd.uniform(-1, 1) for _ in range(3)]
         m_ = max(abs(c) for c in p) or 1
         bm.verts.new([c / m_ * rnd.uniform(0.86, 1.0) * d / 2 * MM for c in p])
-    r = bmesh.ops.convex_hull(bm, input=bm.verts)
-    bmesh.ops.delete(bm, geom=[g for g in r["geom_interior"] + r["geom_unused"] if isinstance(g, bmesh.types.BMVert)], context="VERTS")
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=d * 0.035 * MM, segments=1, affect="EDGES", profile=0.6)
+    bmesh.ops.convex_hull(bm, input=list(bm.verts))
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=d * 0.12 * MM)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=d * 0.03 * MM, segments=1, affect="EDGES", profile=0.6, clamp_overlap=True)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(ime); bm.to_mesh(me); bm.free()
     M.gladko(me, 28)
@@ -98,13 +100,14 @@ def hitrost():
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
     for v in bm.verts:
         d = v.co.normalized()
-        f = 1 + 0.05 * (math.sin(7 * d.x + 2 * d.z) + math.sin(6 * d.y - 3 * d.z) + math.sin(9 * d.z + 4 * d.x)) + 0.035 * mathutils.noise.noise(d * 7) + 0.02 * mathutils.noise.noise(d * 19)
+        f = 1 + 0.05 * (math.sin(7 * d.x + 2 * d.z) + math.sin(6 * d.y - 3 * d.z) + math.sin(9 * d.z + 4 * d.x)) + 0.07 * mathutils.noise.noise(d * 6) + 0.05 * mathutils.noise.noise(d * 14) + 0.03 * mathutils.noise.noise(d * 30)
         z = d.z * f * 17
         r = math.hypot(d.x, d.y) * f * (12.2 if z > 3 else 9.2 + (z + 17) * 0.02)
         a = math.atan2(d.y, d.x)
         v.co = (min(r, rv_ - t_ - 0.15 if z < 1.5 else 99) * math.cos(a) * MM, min(r, rv_ - t_ - 0.15 if z < 1.5 else 99) * math.sin(a) * MM, z * MM)
     me = bpy.data.meshes.new("vata"); bm.to_mesh(me); bm.free(); M.gladko(me, 180)
     M.predmet("vata", me, vata, "vata", (0, 0, PAN_Z + FL["h"] - 1.0))
+    bucka("mb-vata", V_KIS, "vata", PAN_Z)
     # ---- koščki marmorja na dnu
     marmor = snov("marmor", (0.84, 0.83, 0.80), 0.5, prosojnost=0.12, zrnatost=0.5, merilo=1800)
     stev = {}
@@ -121,28 +124,21 @@ def hitrost():
                 o.rotation_euler = rot; o.scale = (s_,) * 3
                 zmin = min((mathutils.Euler(rot).to_matrix() @ v.co).z for v in me.vertices) * s_
                 o.location = (x * MM, y * MM, (zdno + 0.05) * MM - zmin)
-                o.color = (ID_MAX * (k + 0.5) / len(lege), 0, 0, 1)
+                o.color = (ID_MIN + (ID_MAX - ID_MIN) * (k + 0.5) / len(lege), 0, 0, 1)
     # prah 5 g: 3,7 mL pri nasipni gostoti 50 %, razlezen kupček (nasipni kot 14° v tekočini, ocena)
     Vp = 5 / 2.71 / 0.5 * 1000; tg = math.tan(math.radians(14))
     rp = (3 * Vp / (math.pi * tg)) ** (1 / 3)
     pr_ = [(0, 0.05)] + [(rp * (1 - k / 24), 0.05 + rp * tg * (k / 24) * (1 - 0.18 * (k / 24) ** 3)) for k in range(25)]
     vrtenina("m-prah", pr_, snov("marmor-prah", (0.90, 0.89, 0.87), 0.85, zrnatost=0.8, merilo=5000), 96, "m-prah", (0, 0, zdno))
-    mid, nt, out = M._mat("id-prah")
-    tc = nt.nodes.new("ShaderNodeTexCoord"); vm = nt.nodes.new("ShaderNodeVectorMath"); vm.operation = "LENGTH"
-    sx = nt.nodes.new("ShaderNodeSeparateXYZ"); cx = nt.nodes.new("ShaderNodeCombineXYZ")
-    nt.links.new(tc.outputs["Object"], sx.inputs[0]); nt.links.new(sx.outputs[0], cx.inputs[0]); nt.links.new(sx.outputs[1], cx.inputs[1])
-    nt.links.new(cx.outputs[0], vm.inputs[0])
-    ml = nt.nodes.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = ID_MAX / (rp * MM)
-    e = nt.nodes.new("ShaderNodeEmission")
-    nt.links.new(vm.outputs["Value"], ml.inputs[0]); nt.links.new(ml.outputs[0], e.inputs["Strength"]); nt.links.new(e.outputs[0], out.inputs["Surface"])
-    vrtenina("m-prah-id", pr_, mid, 96, "m-prah-id", (0, 0, zdno))
+    vrtenina("m-prah-id", pr_, id_barva(), 96, "m-prah-id", (0, 0, zdno)).color = (0.5, 0, 0, 1)
     # steklo z lomom brez odboja pred slojem »id« (id mora biti tam, kjer se košček vidi) in belo ozadje nad vsako mejo
-    from prizor_kovine import lomno
     erlenmajerica("mb-lom", 100, G[V_KIS], "m-lom", (0, 0, PAN_Z)); lomno("m-lom")
-    kvader("id-stena", 400, 1, 400, svetilo("id-ozadje", (1, 1, 1), 1.0), "id-ozadje", (0, 60, 0))
+    belo = svetilo("id-ozadje", (1, 1, 1), 1.0)
+    for k, (sx_, sy_, sz_, p_) in enumerate(((600, 1, 600, (0, 120, -100)), (1, 500, 600, (-250, -100, -100)), (1, 500, 600, (250, -100, -100)), (600, 500, 1, (0, -100, 20)), (600, 500, 1, (0, -100, 400)))):
+        kvader(f"id-stena{k}", sx_, sy_, sz_, belo, "id-ozadje", p_)
     # ================================================================ tiosulfat: križ
     L = KRIZ
-    papir, crn = snov("papir", (0.90, 0.90, 0.88), 0.8), snov("tisk-crn", (0.015, 0.015, 0.018), 0.55)
+    papir, crn = snov("papir", (0.86, 0.86, 0.85), 0.8), snov("tisk-crn", (0.015, 0.015, 0.018), 0.55)
     kvader("list", L["list"][0], L["list"][1], 0.12, papir, "t-stalno", (0, 0, 0.02))
     for a in (45, -45):
         o = kvader(f"krak{a}", L["krak"], L["debelina"], 0.03, crn, "t-stalno", (0, 0, 0.14)); o.rotation_euler.z = math.radians(a)
@@ -161,13 +157,10 @@ def hitrost():
         M.oznake_valja("v10-crte" + zb, ro, [(d0 + V * 100 / (math.pi * ri * ri), 0.5 if V % 10 == 0 else 0.26) for V in range(10, 101, 2)], modra, zb, (vx, vy, 0), debelina=0.3)
         for V in (2, 4, 6, 8, 10):
             napis_na_valju(f"v10-{V}{zb}", str(V), ro, d0 + V * 1000 / (math.pi * ri * ri) + 2.4, modra, velikost=3.6, zb=zb, premik=(vx, vy, 0), kot=-math.pi / 2 + 0.55)
-    bpy.context.view_layer.update()
     # ================================================================ peroksid: 25 mL v bučki iz prizora kovine
-    zz = 97.7
     bucka("pb-odprta", V_PER, "p-odprta"); tek_p = bucka("pb-zaprta", V_PER, "p-zaprta")[2]
     for zb in ("p-odprta-deb", "p-zaprta-deb"):
         telo(zb + "-telo", tek_p, LREF, zb, (0, 0, 0))
-    dn = FL["dno"] if "dno" in FL else 2.0
     dn = KOV["dno"]
     # MnO₂: temno rjav do črn prah (0,5 g in 0,1 g; nasipna gostota ~1,5 g/mL, ocena), v kisiku se dviga, na dnu ostane kupček
     mno2 = snov("mno2", (0.022, 0.018, 0.016), 0.9, zrnatost=0.9, merilo=6000)
@@ -199,9 +192,14 @@ def hitrost():
     jetk = snov("jetra-kuhana", (0.27, 0.17, 0.11), 0.55, prosojnost=0.05, zrnatost=0.6, merilo=1500)
     for ime, mat in (("jetra", jet), ("jetraKuhana", jetk)):
         for k, (x, y, a) in enumerate(((-9, -8, 0.4), (2, -13, -0.3), (11, -5, 1.1))):
-            me = kosek(f"pk-{ime}-m{k}", 8.2, 60 + k, mat)
-            o = M.predmet(f"pk-{ime}-{k}", me, None, f"pk-{ime}", (x, y, dn + 3.3)); o.rotation_euler.z = a; o.scale = (1.0, 0.95, 0.8)
-            m_ = o.modifiers.new("gladko", "SUBSURF"); m_.levels = m_.render_levels = 2
+            bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1.0)
+            for v in bm.verts:                                       # narezan košček: zaobljen kvader z neravno površino
+                d = v.co.normalized()
+                f = (abs(d.x) ** 5 + abs(d.y) ** 5 + abs(d.z) ** 5) ** -0.2 * (1 + 0.10 * mathutils.noise.noise(d * 1.7 + mathutils.Vector((k, 3, 1))) + 0.03 * mathutils.noise.noise(d * 6))
+                v.co = (d.x * f * 4.6 * MM, d.y * f * 3.9 * MM, d.z * f * 2.9 * MM)
+            me = bpy.data.meshes.new(f"pk-{ime}-m{k}"); bm.to_mesh(me); bm.free(); M.gladko(me, 180)
+            o = M.predmet(f"pk-{ime}-{k}", me, mat, f"pk-{ime}", (x, y, dn + 3.0)); o.rotation_euler.z = a
+    prozorne_sence(["steklo", "meja", "gladina"], 0.93)                   # snov za steklom je osvetljena kot v resnici (brez kavstik)
     bpy.context.view_layer.update()
 
     # ---------------------------------------------------------------- pogledi in sloji
@@ -222,13 +220,13 @@ def hitrost():
     ok_v = okvir(A, -16, PAN_Z + FL["h"] - 22, 16, PAN_Z + FL["h"] + 19, y=8)
     ok_t = okvir(B, -R_ - 4, 0, R_ + 4, FL["h"] + 2, y=R_)
     ok_w = okvir(B, vx - 20, 0, vx + 20, h + 2, y=20)
-    ok_p = next(s_["izrez"] for s_ in K["sloji"] if s_["ime"] == "k-bucka-polna")
+    ok_p = (0, 172, 112, 276)                           # bučka z začetkom cevke; naprej (brizga, senca) je slika poskusa kovine
     ok_pd = okvir(P3, -R_ - 2, -2, R_ + 2, 20, y=R_)
     sloji = [
         dict(ime="marmor", pogled=A, vidno=osM + ["m-prazna"]),
         dict(ime="m-polna", pogled=A, vidno=osM + ["m-polna"], izrez=ok_b),
         dict(ime="m-pena", pogled=A, vidno=osM + ["m-pena"], izrez=ok_b),
-        dict(ime="m-vata", pogled=A, vidno=osM + ["m-polna", "vata"], izrez=ok_v),
+        dict(ime="m-vata", pogled=A, vidno=osM + ["vata"], izrez=ok_v),
         dict(ime="dnoM", pogled=Dm, vidno=osM + ["m-polna"]),
     ]
     for obl in list(MARMOR) + ["prah"]:
@@ -263,9 +261,9 @@ def hitrost():
     meta = dict(
         poskus="hitrost",
         sidra={
-            "marmor": dict(pult=pa((0, 0, 0))[1], merilo20=m20(pa), buckaDno=pa((0, 0, zdno)), buckaVrh=pa((0, 0, PAN_Z + FL["h"])), tehtnica=pa((0, fy_t, 0)), stoparica=pa((XS, -30, 0)),
+            "marmor": dict(pult=pa((0, 0, 0))[1], merilo20=m20(pa), buckaDno=pa((0, 0, zdno)), kup=pa((0, -5, zdno)), kos1=pa((-7, -8, zdno)), buckaVrh=pa((0, 0, PAN_Z + FL["h"])), tehtnica=pa((0, fy_t, 0)), stoparica=pa((XS, -30, 0)),
                            lcdTehtnica=[pa(t) for t in lcd_t], lcdStoparica=[pa(t) for t in lcd_s]),
-            "dnoM": dict(dno=pd((0, 0, zdno))),
+            "dnoM": dict(dno=pd((0, 0, zdno)), kup=pd((0, -5, zdno)), kos1=pd((-7, -8, zdno))),
             "tio": dict(pult=pb((0, 0, 0))[1], merilo20=m20(pb), buckaDno=pb((0, 0, 0.2 + dno)), buckaVrh=pb((0, 0, FL["h"])), valj=pb((vx, vy - 18, 0)), stoparica=pb((XS, -30, 0)), list=pb((0, -L["list"][1] / 2, 0)),
                         lcdStoparica=[pb(t) for t in lcd_s]),
             "kriz": dict(sredina=pc((0, 0, 0)), polmer=round(MM_KRIZ * R_, 3), vrat=round(MM_KRIZ * (rv_ - t_), 3)),
@@ -273,7 +271,7 @@ def hitrost():
         },
         merila=dict(marmor=1.0, dnoM=3.2, tio=1.0, kriz=MM_KRIZ, p=0.8, dnoP=3.2, visinaKamere=dict(marmor=8, tio=14, kriz=90, p=8), vodoravno=dict(marmor=round(A.s, 5), dnoM=round(Dm.s, 5), tio=round(B.s, 5))),
         bucka=dict(dno=dno, visina=FL["h"], VodH=VH, lref=LREF, polmer=polmer, penaMm=int(H_PENA) - 1, gladina={str(int(V)): round(g, 3) for V, g in G.items()}),
-        marmor=dict(kosci={k: dict(d=v["d"], n=stev[k]) for k, v in MARMOR.items()}, masa=5.0, idMax=ID_MAX, prah=dict(polmer=round(rp, 2), V=round(Vp, 1))),
+        marmor=dict(kosci={k: dict(d=v["d"], n=stev[k]) for k, v in MARMOR.items()}, masa=5.0, idMin=ID_MIN, idMax=ID_MAX, prah=dict(polmer=round(rp, 2), V=round(Vp, 1))),
         zasloni=dict(tehtnica=list(LCD_T), stoparica=list(LCD_S)), kriz=dict(KRIZ, list=list(KRIZ["list"])),
         optika=dict(nSteklo=N_STEKLO, nVoda=N_VODA, kapilarnaMm=KAPILARNA),
     )

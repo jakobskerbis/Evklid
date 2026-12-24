@@ -20,6 +20,7 @@ NUJNI = {
     "galvanski": ["galvanski", "debelina", "vm-2"],
     "slina": ["slina"],
     "energija": ["energija", "vrh-stiropor"],
+    "hitrost": ["marmor"],
 }
 
 

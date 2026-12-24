@@ -7,6 +7,8 @@ import { ticker, lcd, dataTable, dataGraph, conclusion, eventLog, notes, fixed, 
 import { fotoPoskus } from "./foto.js";
 import { risiPlamensko, OKNA_PLAMENSKA } from "./foto-plamenska.js";
 import { risiEnergijo, posodobiEnergijo, OKNA_ENERGIJA } from "./foto-energija.js";
+import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
+import { risiMarmor, risiTiosulfat, risiPeroksid, posodobiHitrost, oznaciStanje, OKNA_HITROST, BARVA_KI } from "./foto-hitrost.js";
 import { gradienti, plastMehurckov, steklo, tekocina, mehurcki, stojalo, ura } from "./lab-elektrokemija.js";
 import {
   MarmorBench, MagnezijBench, TiosulfatBench, PeroksidBench, MARMOR, MARMOR_OBLIKE, MARMOR_MASE, KONC_HCL, MG_TRAK, TIO, TIO_VOLUMNI, KATALIZATORJI, PEROKSID_V,
@@ -523,7 +525,6 @@ export function labHitrost(el, opts = {}) {
     const tece = !!b.ura && b.uraStop == null;
     swL.set(b.ura ? ura(b.cas()) : "", "", b.ura ? (tece ? "teče" : "ustavljena") : "ne teče");
     thL.set(num(b.T, 1), "°C", b.Tkop > b.lab.T + 0.5 ? `v raztopini; kopel ${num(b.Tkop, 0)}${nb}°C` : "v raztopini");
-    if (mode === "marmor") maL.set(b.c != null ? b.beriMaso().text : "", "g");
     if (mode === "mg" || mode === "h2o2") {
       const o = b.brizga.beri();
       const on = mode === "mg" ? !!b.K.kos : !!b.kat;
@@ -545,14 +546,53 @@ export function labHitrost(el, opts = {}) {
     draw();
   });
 
-  function draw() {
+  // Stanje za fotografski prikaz (foto-hitrost.js, foto-kovine.js): vse iz modela in izbir uporabnika.
+  function stanjeFoto(b, masa) {
+    const st = { nacin: mode, kopel: b.Tkop > b.lab.T + 0.5 ? Math.round(b.Tkop) : null, ocala: b.ocala, hitrost: speed, cas: b.ura ? b.cas() : null };
+    if (mode === "marmor") return { ...st, V: b.c != null ? MARMOR.Vkis : 0, pena: b.pena, prelito: b.prelito, vata: b.vata, kos: b.kos && { ...b.kos }, mehurcki: b.mehurcki(), masa: masa.replace(".", ",") };
+    if (mode === "tio") return { ...st, V: b.zmes ? 50 + TIO.Vkis : b.pripravljeno ? 50 : 0, zmes: b.zmes, vidnost: b.zmes ? b.vidnost() : 1 };
+    const mg = mode === "mg", nalito = mg ? b.c != null : b.V != null, zamasek = nalito && !!(mg ? b.K.kos : b.kat);
+    const brizga = { zamasek, brizga: zamasek, polozaj: zamasek ? b.brizga.x : 0, batIzpadel: b.brizga.izpadel, prevleka: 0, prevlekaBarva: null };
+    if (mg) return { ...st, ...brizga, posoda: nalito ? "bucka" : "prazna", V: nalito ? 50 : 0, barva: null, pena: b.K.pena, prelito: b.K.prelito, kos: b.K.kos, mehurcki: b.K.kos ? b.mehurcki() : 0 };
+    // KI je dobro topen: kristalčki izginejo po ~15 s (ocena), raztopina ostane rumenkasta
+    return { ...st, ...brizga, posoda: nalito ? "bucka" : "prazna", V: nalito ? 25 : 0, barva: b.kat === "ki" ? BARVA_KI : null, kat: b.kat, raztopljen: b.kat === "ki" && b.t > 15, pena: penaPeroksida(b), prelito: false, kos: null, mehurcki: b.kat ? b.mehurcki() : 0 };
+  }
+  // Surova jetra se burno penijo (ocena).
+  const penaPeroksida = (b) => (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0);
+  let fotoK = null; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
+  function narisiFoto(st) {
+    const brizga = mode === "mg" || mode === "h2o2";
+    if (brizga) fotoK ??= fotoPoskus("kovine", svg, null, () => draw(), OKNA_KOVINE);
+    const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
+    if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();
+    for (const g of svg.querySelectorAll("g.lab-foto")) g.remove(); // sloji prejšnjega načina
+    if (!pripravljeno) {
+      for (const f of potrebni) if (!f.pripravljen) f.risi(() => {}); // sproži nalaganje; do takrat risba
+      return false;
+    }
+    if (!brizga) foto.risi((o, meta) => (mode === "marmor" ? risiMarmor(o, meta, st, P, mehurcki) : risiTiosulfat(o, meta, st)));
+    else fotoK.risi((o, K) => {
+      // peroksid: osnova (stojalo, brizga, lupa) brez opozoril bučke, bučka s peroksidom pride čeznjo
+      risiKovine(o, K, mode === "mg" ? st : { ...st, V: 50, pena: 0, barva: null }, P, mehurcki);
+      if (st.kopel) label(o.g, 6, 294, `v vodni kopeli ${st.kopel}${nb}°C (kopel ni na sliki)`, "lab-ek-miza", "start");
+      if (mode === "mg") oznaciStanje(o, st);
+      else if (st.V) foto.risi((oP, meta) => risiPeroksid(oP, meta, st, K, P, mehurcki));
+      else oznaciStanje(o, st);
+    });
+    P.commit();
+    return true;
+  }
+  function draw() {
     const b = B();
+    const masa = mode === "marmor" && b.c != null ? b.beriMaso().text : ""; // isti odčitek na sliki in pod njo
+    if (mode === "marmor") maL.set(masa, "g");
+    if (narisiFoto(stanjeFoto(b, masa))) return;
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const tece = !!b.ura && b.uraStop == null;
     stoparica(gD, svg, 8, 10, b.ura ? ura(b.cas()) : "0:00,0", tece);
-    if (mode === "marmor") drawMarmor(b);
+    if (mode === "marmor") drawMarmor(b, masa);
     else if (mode === "tio") drawTio(b);
     else drawBrizga(b);
     if (!b.ocala) label(gD, 170, 14, "brez zaščitnih očal", "lab-warn");
@@ -560,8 +600,8 @@ export function labHitrost(el, opts = {}) {
     merilo(gD, 330, H - 6, S);
     P.commit();
   }
-  function drawMarmor(b) {
-    const fx = 92, yPan = tehtnica(gD, svg, fx, yB, S, b.c != null ? b.beriMaso().text : "0.00");
+  function drawMarmor(b, masa) {
+    const fx = 92, yPan = tehtnica(gD, svg, fx, yB, S, masa || "0.00");
     const liq = b.c != null ? MARMOR.Vkis : 0;
     const E = erlen(gD, svg, fx, yPan, S, { V: liq, fill: "rgb(214 230 238 / 0.62)", pena: b.pena, prelito: b.prelito });
     const m = b.mehurcki();
@@ -659,7 +699,7 @@ export function labHitrost(el, opts = {}) {
     let liqCol = "rgb(214 230 238 / 0.62)";
     if (!mg && b.kat === "ki") liqCol = `rgb(232 205 120 / 0.65)`; // malo joda obarva raztopino rumeno
     if (bath) kopel(gD, svg, fx - 40, yB, 80, 70, b.Tkop);
-    const E = erlen(gD, svg, fx, yB - 2, S, { V, fill: liqCol, pena: mg ? b.K.pena : (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0), prelito: mg && b.K.prelito });
+    const E = erlen(gD, svg, fx, yB - 2, S, { V, fill: liqCol, pena: mg ? b.K.pena : penaPeroksida(b), prelito: mg && b.K.prelito });
     const m = b.mehurcki(), yb = yB - 5;
     if (mg && b.K.kos && b.K.kos.m > 1e-6) {
       const L = 5 * S * Math.max(0.15, (b.K.kos.m / b.K.kos.m0) ** 0.5), yS = m >= 3 ? E.liqTop + 8 : yb;
@@ -688,6 +728,7 @@ export function labHitrost(el, opts = {}) {
     } else if (V) label(gD, 190, 110, "brizga čaka na zamašek", "tick small");
     label(gD, 8, yB + 12, "erlenmajerica 100 mL", "lab-ek-miza small", "start");
   }
+  const foto = fotoPoskus("hitrost", svg, el, () => draw(), OKNA_HITROST);
   sync();
 }
 
