@@ -960,6 +960,7 @@
   "gc.options": "Mogućnosti",
   "gc.delete": "Izbriši",
   "gc.colName": "Naziv stupca",
+  "gc.cell": "{col}, redak {row}",
   "gc.undefined": "nedefinirano",
   "gc.errMissing": "Nedostaje vrijednost za: {names}",
   "gc.errTwice": "»{name}« je definiran dvaput.",

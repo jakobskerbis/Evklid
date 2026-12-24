@@ -1,4 +1,4 @@
-import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { exactPiecewiseEquation, exactCompound, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
@@ -1611,7 +1611,7 @@ export function analyze(text, env = {}) {
       }
       if (U.length === 1) {
         const v = U[0];
-        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(cmp, env) : [];
+        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(ast.ops[0] === "!=" ? [cmp[0].replace(/!\s*$/, ""), ...cmp.slice(1)] : cmp, env) : []; // »abs(x)!=1«: graf abs(x), ne abs(x)!
         // istovetnost (AUDIT-048): 1/(x − 2) = 1/(x − 2), x/x = 1, √x = √x veljajo za vsak x, kjer sta strani definirani
         // L − R je konstanta c: x = x + 10⁻¹² in x/x = 2 nimata rešitve (prej »x ∈ ℝ« oziroma »x = −100«)
         const id = ast.ops.length === 1 && cmp ? identityOf(cmp, env, v, fnOf(ast.terms[0], v), fnOf(ast.terms[1], v)) : null;
@@ -1642,7 +1642,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (!periodic && ((ast.ops.length === 1 && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || exactCompound(ast.terms, ast.ops, v, scope))) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }

@@ -954,6 +954,7 @@
   "gc.options": "Optionen",
   "gc.delete": "Löschen",
   "gc.colName": "Spaltenname",
+  "gc.cell": "{col}, Zeile {row}",
   "gc.undefined": "nicht definiert",
   "gc.errMissing": "Wert fehlt für: {names}",
   "gc.errTwice": "„{name}“ ist doppelt definiert.",

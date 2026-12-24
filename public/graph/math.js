@@ -193,7 +193,7 @@ const MULTI = {
   max: (...a) => Math.max(...a),
   mod: (a, b) => ((a % b) + b) % b,
   gcd: (...a) => a.reduce(gcd2),
-  lcm: (...a) => a.reduce((x, y) => Math.abs(Math.round(x) * Math.round(y)) / gcd2(x, y)),
+  lcm: (...a) => a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y)))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
   nCr: (n, k) => genBinom(n, k, true),
   nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),

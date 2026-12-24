@@ -779,7 +779,7 @@ export function createCalculator(root, opts) {
       html += "<tr>";
       cols.forEach((c, j) => {
         const v = ref && j ? (yVals && Number.isFinite(yVals[i]) ? fmt(yVals[i], 6) : "") : c.values[i] ?? "";
-        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
+        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" aria-label="${esc(t("gc.cell", { col: c.name, row: i + 1 }))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
       });
       html += "</tr>";
     }
@@ -853,7 +853,7 @@ export function createCalculator(root, opts) {
           // dodamo novo prazno vrstico
           const tb = list.querySelector(`.gc-row[data-id="${it.id}"] tbody`);
           const tr = document.createElement("tr");
-          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
+          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" aria-label="${esc(t("gc.cell", { col: c.name, row: rows + 1 }))}" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
           tb.append(tr);
         }
       }
