@@ -41,3 +41,18 @@ export function zaokrozitevResitve(v, x, zapis, sols) {
   const izidi = sols.filter((r) => r.v === v).map((r) => zaokrozitev(x, zapis, r.x));
   return izidi.includes("da") ? "da" : izidi.includes("nejasno") ? "nejasno" : "ne";
 }
+
+/**
+ * Sodba učenčeve vrednosti x (zapis) neznanke v iz izida verifyAi r in rešitev reševalnika sols: "da", "ne" ali
+ * "nejasno" (koda ne sodi). AUDIT-308: le uspešno preverjanje je potrditev; »big« (16 decimalk, kopija s kalkulatorja:
+ * 3x = 2 z x = 0,3333333333333333), »unknown«, »kind« … niso, zato odloči primerjava z rešitvami ali nič.
+ * AUDIT-289 (ostanek): verifyAi dopušča absolutno 10⁻⁹, zato je pri zelo majhni rešitvi (10000000000000x = 1, prav
+ * 10⁻¹³) »potrjen« tudi desetkratnik; potrditev ne velja, kadar je x tik ob rešitvi, a ni njena zaokrožitev.
+ */
+export function sodbaResitve(r, v, x, zapis, sols) {
+  const mine = sols.filter((s) => s.v === v);
+  const izid = mine.length && Number.isFinite(x) ? zaokrozitevResitve(v, x, zapis, sols) : null;
+  if (r.reason === "wrong") return sols.length && !r.zunajObmocja ? zaokrozitevResitve(v, x, zapis, sols) : "ne"; // AUDIT-240: pol ni zaokrožitev
+  if (r.verified || r.reason === "missing") return izid && izid !== "da" && mine.some((s) => Math.abs(x - s.x) <= 1e-6) ? izid : "da";
+  return izid ?? "nejasno";
+}
