@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-7/tortni-prikaz.md
-sha256: fde41297c9b5b383a3c9d33fe0125ad8bec56cf245da4b5fc3977d3228a1115b
+sha256: c548962422468b9f8a3adc025153c7a7ced3f8506a5bdd009d465af063a23e4a
 Model: središčni kot izseka (v stopinjah) je realno število `kot n N = n/N · 360` (n v skupini, N vseh); iz
 odstotka p je kot p·3,6. Decimalna števila so zapisana kot ulomki (3,6 = 36/10). Ves krog je 360°. Skupine so
 g : Fin k → ℝ, celota je njihova vsota. Pravilo za kot je izpeljano iz klinov: vsak od N podatkov dobi enak klin w, N
@@ -72,7 +72,7 @@ theorem odstotek_v_kot (p k : ℝ) : p / 100 * 360 = p * 3.6 ∧ (k = p * 3.6 �
 
 /-- Primer 2 (obrazec): 100 % je 360°, zato izsek za p od 100 delov celote meri p · 3,6°.
 trditev: MAT-OS-7/tortni-prikaz#obrazec-odstotek
-besedilo: »$\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$ (ker je $100\,\% = 360^\circ$)« -/
+besedilo: »$\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$ (ker $100\,\%$ ustreza kotu $360^\circ$)« -/
 theorem obrazec_odstotek (p : ℝ) : kot p 100 = p * 3.6 ∧ kot 100 100 = 360 := by
   unfold kot; exact ⟨by ring, by norm_num⟩
 

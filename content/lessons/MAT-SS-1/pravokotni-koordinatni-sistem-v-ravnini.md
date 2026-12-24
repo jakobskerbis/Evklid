@@ -276,7 +276,7 @@ Večina napak ni v formulah, ampak v predznakih in vrstnem redu.
 - **Razpolovišče kot polovica razlike.** $\dfrac{x_B - x_A}{2}$ je polovica dolžine v smeri $x$, ne koordinata sredine. Sredina je povprečje: krajišči **seštej** in deli z $2$.
 - **Ploščina brez polovice ali z negativnim predznakom.** Izraz $u_1 v_2 - u_2 v_1$ je ploščina paralelograma s predznakom, zato je lahko negativen. Ploščina trikotnika je **polovica** njegove **absolutne vrednosti**.
 - **Zamenjane koordinate.** $T(3, -2)$ pomeni najprej $3$ v smeri $x$, nato $-2$ v smeri $y$. Točka $(-2, 3)$ je povsem druga točka.
-- **Pogoj za $x$ narisan vodoravno.** Pogoj $x \ge 2$ omeji točke na levi strani, zato je njegov rob navpična premica $x = 2$, ne vodoravna. Pri $|y| < 2$ ne pozabi na spodnjo mejo $y > -2$.
+- **Pogoj za $x$ narisan vodoravno.** Pogoj $x \ge 2$ omeji množico z leve strani (točke ležijo na premici $x = 2$ in desno od nje), zato je njen rob navpična premica $x = 2$, ne vodoravna. Pri $|y| < 2$ ne pozabi na spodnjo mejo $y > -2$.
 
 ## Povzetek
 

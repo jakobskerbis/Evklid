@@ -60,7 +60,7 @@ $$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$
 
 Prvi oklepaj postane $a + b$, v drugem pa se spremeni le srednji člen: $a \cdot (-b) = -ab$. Za znake si zapomni: v prvem oklepaju **isti** znak kot v nalogi, srednji člen **nasprotni**, zadnji člen **vedno plus**.
 
-Drugega oklepaja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej, če sta $a$ in $b$ največ prve stopnje (npr. $2x$ in $3$). To ni kvadrat dvočlenika: srednji člen je $ab$, pri kvadratu pa bi bil $2ab$. Pri višjih stopnjah preveri posebej: za $a = x^2$ in $b = 1$ je $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$.
+Drugega oklepaja $a^2 \pm ab + b^2$ z realnimi števili ne razstavimo naprej, če sta $a$ in $b$ največ prve stopnje in nimata skupnega faktorja (npr. $2x$ in $3$). To ni kvadrat dvočlenika: srednji člen je $ab$, pri kvadratu pa bi bil $2ab$. Pri višjih stopnjah preveri posebej: za $a = x^2$ in $b = 1$ je $x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)$.
 
 **3. Kje se zmotimo.** Razlika kubov ni isto kot kub razlike: $a^3 - b^3 \neq (a - b)^3$, saj ima $(a - b)^3$ štiri člene. Pri $a = 2$, $b = 1$ dobiš $8 - 1 = 7$, a $(2 - 1)^3 = 1$. Prav tako drugi oklepaj ni $(a - b)^2$ ali $(a + b)^2$.
 

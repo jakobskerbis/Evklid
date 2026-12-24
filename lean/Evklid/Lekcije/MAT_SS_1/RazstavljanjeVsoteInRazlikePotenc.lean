@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/razstavljanje-vsote-in-razlike-potenc.md
-sha256: bcfe8d441e32b921a8cae5f07c19f43e1138d6dd0628a365f1973fb67300bd83
+sha256: 2962e78162e70bcdf11ffb3ad088564773e76a0507a1748bcc81e25415e2c8c2
 Model: a, b, x so realna števila (osnovni obrazci veljajo v vsakem komutativnem kolobarju, deljivost je v ℤ oziroma ℕ);
 aⁿ⁻¹ + aⁿ⁻²b + … + bⁿ⁻¹ je vsota Σ_{i<n} aⁿ⁻¹⁻ⁱbⁱ. Kocka in votlina v Primeru 3 sta množici točk (`kvader`), prostornina je
 njuna mera; votlina je lahko kjer koli v kocki. Trimestno število je zapis `Nat.ofDigits`. Enote (cm, cm³) so izpuščene.

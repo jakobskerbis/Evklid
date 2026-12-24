@@ -90,7 +90,7 @@ Družina gradi garažo. Za material porabi $45\,\%$ denarja, za delo $35\,\%$, z
 **Iščemo:** središčne kote treh izsekov
 
 :::formula
-$\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$ (ker je $100\,\% = 360^\circ$)
+$\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$ (ker $100\,\%$ ustreza kotu $360^\circ$)
 :::
 
 **Rešitev:**

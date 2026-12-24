@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/stirikotniki-in-krog.md
-sha256: 4925b52d593e21a4cc603ae55b9223246e69eed655c7890615129b76ea126c04
+sha256: aefa511325a100128a41895d2dde2e65996f7e21c4d24ce30419025201121233
 Model: točke so v evklidskem prostoru (V, P) ali v ℂ, dolžine so `dist`/‖·‖, koti `∠` v radianih (θ° = θ·π/180), enote so
 izpuščene. Paralelogram ABCD je B − A = C − D (u = B − A, w = D − A), pravokotnik še ⟪u, w⟫ = 0, romb ‖u‖ = ‖w‖, trapez
 C − D = t(B − A) s t ≥ 0, deltoid |AB| = |AD|, |CB| = |CD|. Ploščina štirikotnika je Lebesgueova mera njegove notranjosti
@@ -8,7 +8,7 @@ C − D = t(B − A) s t ≥ 0, deltoid |AB| = |AD|, |CB| = |CD|. Ploščina št
 ploščino, `ploscina_premik`); obseg je vsota razdalj. Dolžina loka je ∫|γ′| po krožnici, izsek je množica točk kroga s kotom
 |arg z| < θ/2, krog je zaprta krogla. Točke na krožnici so `circleMap S r x` (kot x v radianih); »lok AB s kotom α« je od x do
 x + α, preostali lok je od x + α do x + 2π. »≈ a« na k decimalk je |vrednost − a| < ½·10⁻ᵏ. Naloga 2: S = 0, AB vodoravna.
-Ustno 1 je dokazano za φ ≤ 90°; φ > 90° (∠ASB je tedaj vdrti kot) pokriva `obodni_splosno`.
+Ustno 1 je dokazano za φ ≤ 90°; φ > 90° (∠ASB je tedaj udrti kot) pokriva `obodni_splosno`.
 Ni v Leanu: zgodbe, risbe, simulaciji, opisne definicije, besedila nalog, točkovanje, simboli; vsota kotov nekonveksnega
 štirikotnika (za konveksnega: `vsota_konveksni`), ploščina nekonveksnega deltoida; »štirikotnik z enakima paroma nasprotnih
 stranic je paralelogram« (dokazano je: paralelogram z enakima diagonalama je pravokotnik); rezanje papirja pri paralelogramu;
@@ -232,7 +232,7 @@ theorem vsota_kotov {A B C D : P} (hAC : A ≠ C) (hA : ∠ D A B = ∠ D A C + 
 /-- Razlaga 1: v konveksnem štirikotniku (diagonali se sekata v E) ga vsaka diagonala razreže na trikotnika, AC na ABC in ACD,
 BD na DAB in BCD; vsi imajo vsoto kotov π, štirikotnik zato 2π. (Nekonveksni štirikotnik tu ni dokazan.)
 trditev: MAT-SS-1/stirikotniki-in-krog#vsota-konveksni
-besedilo: »Vsaj ena od diagonal ga razreže na dva trikotnika (pri konveksnem štirikotniku, torej brez vdrtega kota, vsaka). Vsak trikotnik ima vsoto kotov $180^\circ$« -/
+besedilo: »Vsaj ena od diagonal ga razreže na dva trikotnika (pri konveksnem štirikotniku, torej brez udrtega kota, vsaka). Vsak trikotnik ima vsoto kotov $180^\circ$« -/
 theorem vsota_konveksni {A B C D E : P} (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) :
     ∠ C A B + ∠ A B C + ∠ B C A = π ∧ ∠ D A C + ∠ A C D + ∠ C D A = π ∧
       ∠ D A B + ∠ A B D + ∠ B D A = π ∧ ∠ B C D + ∠ C D B + ∠ D B C = π ∧

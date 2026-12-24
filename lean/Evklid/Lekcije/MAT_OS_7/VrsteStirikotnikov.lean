@@ -10,19 +10,16 @@ k = 1); enakokraki trapez: še |AD| = |BC| in k ≠ 1 (kraka nista vzporedna; pr
 pravokotni trapez: krak AD je pravokoten na osnovnico; romb: paralelogram z |AB| = |AD|; pravokotnik: paralelogram
 s pravim kotom α; kvadrat: pravokotnik in romb; deltoid: |AB| = |AD| in |CB| = |CD|.
 Lean: kot pri izrojenem oglišču (ničelni vektor) je v Mathlibu π/2; zato imajo trditve, ki to potrebujejo, pogoja
-B ≠ A, C ≠ A. Definicije zajemajo tudi izrojene like (npr. pri D = A je ∠DAB = π/2, zato je daljica
-»pravokotnik« in točka »kvadrat«); trditve zato veljajo splošneje. Računi s stopinjami v primerih, kjer lekcija uporabi vsoto kotov 360° (Primer 2, Preveri se 2), so
-dokazani s to vsoto kot predpostavko.
+B ≠ A, C ≠ A. Da os simetrije AC prezrcali B v D in razpolavlja BD, je dokazano v ravnini ℂ (v prostoru ne velja) za
+A ≠ C in B ≠ D. Definicije zajemajo tudi izrojene like (npr. pri D = A je ∠DAB = π/2, zato je daljica
+»pravokotnik« in točka »kvadrat«); trditve zato veljajo splošneje. V Preveri se 2 je vsota kotov 360° predpostavka
+računa; v Primeru 2 je izpeljana za konveksen deltoid (`primer2_k5`), v `primer2` pa predpostavka.
 Ni v Leanu: zgodovina (Herodot, Evklid, beseda trapez), risbe, simulacija, analogiji (rodbina, naslovi) in zgodbe
 (trg, regata, parcela, kolesarska pot) kot besedilo; oznake in »oglišča v nasprotni smeri urnega kazalca«
-(dogovor); vsota notranjih kotov 360° v SPLOŠNEM štirikotniku z razrezom po diagonali (v modelu V ne velja brez dodatnih
-pogojev: ne za prostorski štirikotnik in ne za nekonveksnega, ker so koti neorientirani; potrebuje ravnino in
-konveksnost; ta različica: zahtevno, še ni dokazano; dokazana je za vsak trapez in zato vsak paralelogram); da
-deltoidova os simetrije AC razpolavlja diagonalo BD in prezrcali B v D (ne velja za prostorski deltoid; potrebuje
-ravnino; ravninska različica: zahtevno, še ni dokazano; dokazani so pravokotnost diagonal, β = δ in razpolavljanje kotov
-pri A in C); »deltoid v splošnem nima vzporednih stranic« je dokazan s primerom deltoida brez vzporednih stranic;
-v Pogostih napakah 3 in 4 »kota ob isti osnovnici v splošnem trapezu nista enaka« in »v deltoidu v splošnem
-α ≠ γ« (ni dokazano s primerom; dokazana so pravila α + δ = β + γ = 180°, α = β v enakokrakem trapezu in β = δ);
+(dogovor); vsota notranjih kotov 360° v NEKONVEKSNEM štirikotniku (neorientirani kot pri vdrtem oglišču ne meri kota
+nad 180°; vsota je dokazana za vsak konveksen štirikotnik, torej tak, v katerem se diagonali sekata v točki E strogo
+med oglišči, in za vsak trapez); »deltoid v splošnem nima vzporednih stranic« je dokazan s primerom deltoida brez
+vzporednih stranic, prav tako »v splošnem trapezu α ≠ β« in »v deltoidu v splošnem α ≠ γ«;
 Pogoste napake 5 je dokazana z ekvivalencama (paralelogram ima enaki diagonali natanko kot pravokotnik in
 pravokotni natanko kot romb), ne s posebnim primerom; »okvir
 vrat«: da je lik z enakimi nasprotnimi stranicami (in enakima diagonalama) paralelogram oz. pravokotnik (v modelu V
@@ -30,7 +27,7 @@ ne velja brez dodatnih pogojev, npr. za štiri oglišča enakoploskovnega tetrae
 lik brez samopresečišč; ta različica: zahtevno, še ni dokazano; dokazano je, da je
 paralelogram z enakima diagonalama pravokotnik in obratno); škarjasto dvigalo, zmaj, znak, nasip, parkirna mesta
 kot opisi (dokazane so ustrezne lastnosti likov); vrstni red korakov v Preveri se 5 (dokazani so koraki in
-rezultat); besedilo napačnih odgovorov v Preveri se (dokazane so napačne vrednosti, ki jih razlaga navaja).
+rezultat; oštevilčenih korakov kviza se ne citira); besedilo napačnih odgovorov v Preveri se (dokazane so napačne vrednosti, ki jih razlaga navaja).
 -/
 module
 
@@ -543,6 +540,266 @@ example :=
 
 /-! ## Rešeni primeri -/
 
+/-! ## Orodja za dopolnitev: zrcaljenje, enakokraki trapez, podatki -/
+
+/-- Enakokraki trapez z osnovnicama AB in CD (vzporedni, kraka nevzporedna: k ≠ 1) in enakima krakoma AD, BC. -/
+def enakokraki (A B C D : V) : Prop :=
+  ∃ k : ℝ, 0 < k ∧ k ≠ 1 ∧ C - D = k • (B - A) ∧ dist A D = dist B C
+
+/-- Zgled enakokrakega trapeza s kotom t pri A = 0 (B = 4): oglišči C in D.
+Uporabljen je le v primerih izpolnljivosti. -/
+noncomputable def Tc (t : ℝ) : ℂ := ((4 - Real.cos t : ℝ) : ℂ) + (Real.sin t : ℂ) * Complex.I
+
+/-- Oglišče D istega zgleda. -/
+noncomputable def Td (t : ℝ) : ℂ := Complex.exp (t * Complex.I)
+
+/-- Pomožno: 0, 4, Tc t, Td t je enakokraki trapez s kotom t pri A (0 < t < π/2).
+pomozno -/
+theorem trapez_zgled (t : ℝ) (h0 : 0 < t) (h1 : t < π / 2) :
+    enakokraki (0:ℂ) 4 (Tc t) (Td t) ∧ ∠ (Td t) (0:ℂ) 4 = t ∧ ∠ (Tc t) (Td t) (0:ℂ) = π - t := by
+  have hc : 0 < Real.cos t := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], h1⟩
+  have e : enakokraki (0:ℂ) 4 (Tc t) (Td t) := by
+    refine ⟨(4 - 2 * Real.cos t) / 4, div_pos (by linarith [Real.cos_le_one t]) (by norm_num), ?_, ?_, ?_⟩
+    · intro e; linarith
+    · unfold Tc Td
+      rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Complex.real_smul]; push_cast; ring
+    · unfold Tc Td
+      rw [Complex.dist_eq, Complex.dist_eq, zero_sub, norm_neg, Complex.norm_exp_ofReal_mul_I,
+        show (4:ℂ) - (((4 - Real.cos t : ℝ) : ℂ) + (Real.sin t : ℂ) * Complex.I) =
+          ((Real.cos t : ℝ) : ℂ) + ((-Real.sin t : ℝ) : ℂ) * Complex.I by push_cast; ring,
+        Complex.norm_add_mul_I, neg_sq, Real.cos_sq_add_sin_sq, Real.sqrt_one]
+  have hα : ∠ (Td t) (0:ℂ) 4 = t := by
+    have := kot_exp t 4 (by norm_num) h0.le (by linarith [Real.pi_pos])
+    rwa [show ((4:ℝ):ℂ) = 4 by norm_num] at this
+  have e' := e
+  obtain ⟨k, hk, -, h, -⟩ := e'
+  exact ⟨e, hα, by linarith [(trapez_koti (0:ℂ) 4 (Tc t) (Td t) ⟨k, hk, h⟩).1]⟩
+
+/-- Pomožno: koti enakokrakega trapeza: α + δ = π, β = α, γ = δ.
+pomozno -/
+theorem enakokraki_koti (A B C D : V) (h : enakokraki A B C D) :
+    ∠ D A B + ∠ C D A = π ∧ ∠ A B C = ∠ D A B ∧ ∠ B C D = ∠ C D A := by
+  obtain ⟨k, hk, hk1, h, hkr⟩ := h
+  have e := enakokraki_trapez A B C D k hk hk1 h hkr
+  exact ⟨(trapez_koti A B C D ⟨k, hk, h⟩).1, e.1.symm, e.2.1⟩
+
+/-- Pomožno: če je B na premici AC (A ≠ C) in je D enako oddaljen od A in od C kot B, je D = B.
+pomozno -/
+theorem na_osi (A C B D : V) (t : ℝ) (hB : B = A + t • (C - A)) (h1 : dist A B = dist A D)
+    (h2 : dist C B = dist C D) : D = B := by
+  rw [dist_eq_norm, dist_eq_norm, norm_sub_rev, norm_sub_rev A] at h1
+  rw [dist_eq_norm, dist_eq_norm, norm_sub_rev, norm_sub_rev C] at h2
+  have e1 : B - A = t • (C - A) := by rw [hB]; abel
+  have e2 : B - C = (B - A) - (C - A) := by abel
+  have e3 : D - C = (D - A) - (C - A) := by abel
+  rw [e2, e3] at h2
+  have s1 := norm_sub_sq_real (B - A) (C - A)
+  have s2 := norm_sub_sq_real (D - A) (C - A)
+  rw [h2, h1] at s1
+  have hi : inner ℝ (D - A) (B - A) = inner ℝ (B - A) (B - A) := by
+    conv_lhs => rw [e1]
+    conv_rhs => rw [e1]
+    rw [real_inner_smul_right, real_inner_smul_right, ← e1]; congr 1; linarith
+  have s3 := norm_sub_sq_real (D - A) (B - A)
+  rw [hi, real_inner_self_eq_norm_sq, h1] at s3
+  have : ‖(D - A) - (B - A)‖ = 0 := by
+    apply pow_eq_zero_iff (n := 2) (by norm_num) |>.mp; rw [s3]; ring
+  have := norm_eq_zero.mp this
+  rw [sub_sub_sub_cancel_right] at this
+  exact sub_eq_zero.mp this
+
+/-- Pomožno: v ravnini ℂ zrcaljenje čez premico AC preslika B v D, če je ABCD deltoid (A ≠ C, B ≠ D); razpolovišče
+diagonale BD leži na premici AC.
+pomozno -/
+theorem os_simetrije (A B C D : ℂ) (h : deltoid A B C D) (hAC : A ≠ C) (hBD : B ≠ D) :
+    EuclideanGeometry.reflection line[ℝ, A, C] B = D ∧ midpoint ℝ B D ∈ line[ℝ, A, C] := by
+  obtain ⟨h1, h2⟩ := h
+  set R := EuclideanGeometry.reflection line[ℝ, A, C] B with hR
+  have r1 : dist A R = dist A B :=
+    EuclideanGeometry.dist_reflection_eq_of_mem _ (left_mem_affineSpan_pair ℝ A C) B
+  have r2 : dist C R = dist C B :=
+    EuclideanGeometry.dist_reflection_eq_of_mem _ (right_mem_affineSpan_pair ℝ A C) B
+  have hne : R ≠ B := by
+    intro e
+    have hB : B ∈ line[ℝ, A, C] := (EuclideanGeometry.reflection_eq_self_iff B).mp e
+    obtain ⟨t, ht⟩ := mem_affineSpan_pair_iff_exists_lineMap_eq.mp hB
+    refine hBD (na_osi A C B D t ?_ h1 h2).symm
+    rw [← ht, AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add, add_comm]
+  have hRD : R = D := by
+    rcases EuclideanGeometry.eq_of_dist_eq_of_dist_eq_of_finrank_eq_two (V := ℂ) (P := ℂ)
+      Complex.finrank_real_complex hAC hBD (p := R) (dist_comm B A) (by rw [dist_comm, h1])
+      (by rw [dist_comm, r1]) (dist_comm B C) (by rw [dist_comm, h2]) (by rw [dist_comm, r2]) with e | e
+    · exact absurd e hne
+    · exact e
+  refine ⟨hRD, ?_⟩
+  have hm : midpoint ℝ B D = EuclideanGeometry.orthogonalProjection line[ℝ, A, C] B := by
+    rw [← hRD, hR, EuclideanGeometry.reflection_apply', midpoint_eq_iff, AffineEquiv.pointReflection_apply]
+  rw [hm]; exact EuclideanGeometry.orthogonalProjection_mem _
+
+/-- Pomožno: kot med poltrakoma a·e^{ix} in b·e^{iy} (a, b > 0, x ≤ y ≤ x + π) je y − x.
+pomozno -/
+theorem kot_polarno {x y a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h0 : x ≤ y) (h1 : y ≤ x + π) :
+    angle ((a : ℂ) * Complex.exp (x * Complex.I)) (b * Complex.exp (y * Complex.I)) = y - x := by
+  unfold InnerProductGeometry.angle
+  rw [norm_mul, norm_mul, Complex.norm_exp_ofReal_mul_I, Complex.norm_exp_ofReal_mul_I, Complex.norm_real,
+    Complex.norm_real, Real.norm_of_nonneg ha.le, Real.norm_of_nonneg hb.le, mul_one, mul_one]
+  have hi : inner ℝ ((a : ℂ) * Complex.exp (x * Complex.I)) ((b : ℂ) * Complex.exp (y * Complex.I)) =
+      a * b * Real.cos (y - x) := by
+    rw [Complex.inner, Complex.exp_mul_I, Complex.exp_mul_I, Real.cos_sub]
+    simp [← Complex.ofReal_cos, ← Complex.ofReal_sin]; ring
+  rw [hi, mul_div_cancel_left₀ _ (by positivity), Real.arccos_cos (by linarith) (by linarith)]
+
+/-- Pomožno: kot ∠(i, P, −i) za P = −(cos s / sin s) je 2s (0 < s < π/2), za P = cos s / sin s prav tako 2s.
+pomozno -/
+theorem kot_regata (s : ℝ) (h0 : 0 < s) (h1 : s < π / 2) :
+    ∠ Complex.I ((-(Real.cos s / Real.sin s) : ℝ) : ℂ) (-Complex.I) = 2 * s ∧
+    ∠ (-Complex.I) ((Real.cos s / Real.sin s : ℝ) : ℂ) Complex.I = 2 * s := by
+  have hs : 0 < Real.sin s := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])
+  have g : ∀ x : ℝ, ((1 / Real.sin s : ℝ) : ℂ) * Complex.exp (x * Complex.I) =
+      ((Real.cos x / Real.sin s : ℝ) : ℂ) + ((Real.sin x / Real.sin s : ℝ) : ℂ) * Complex.I := by
+    intro x; rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]; push_cast; ring
+  have hq : Real.sin s / Real.sin s = 1 := div_self hs.ne'
+  constructor
+  · rw [kot, angle_comm,
+      show Complex.I - ((-(Real.cos s / Real.sin s) : ℝ) : ℂ) = ((1 / Real.sin s : ℝ) : ℂ) * Complex.exp (s * Complex.I) by
+        rw [g, hq]; push_cast; ring,
+      show -Complex.I - ((-(Real.cos s / Real.sin s) : ℝ) : ℂ) =
+          ((1 / Real.sin s : ℝ) : ℂ) * Complex.exp ((-s : ℝ) * Complex.I) by
+        rw [g, Real.sin_neg, Real.cos_neg, neg_div, hq]; push_cast; ring,
+      kot_polarno (by positivity) (by positivity) (by linarith) (by linarith)]
+    ring
+  · rw [kot, angle_comm,
+      show Complex.I - ((Real.cos s / Real.sin s : ℝ) : ℂ) =
+          ((1 / Real.sin s : ℝ) : ℂ) * Complex.exp ((π - s : ℝ) * Complex.I) by
+        rw [g, Real.sin_pi_sub, Real.cos_pi_sub, hq, neg_div]; push_cast; ring,
+      show -Complex.I - ((Real.cos s / Real.sin s : ℝ) : ℂ) =
+          ((1 / Real.sin s : ℝ) : ℂ) * Complex.exp ((π + s : ℝ) * Complex.I) by
+        rw [g, add_comm π s, Real.sin_add_pi, Real.cos_add_pi, neg_div, neg_div, hq]; push_cast; ring,
+      kot_polarno (by positivity) (by positivity) (by linarith) (by linarith)]
+    ring
+
+/-- Zgled regatne proge: A levo, C desno od diagonale BD (B = −i, D = i), kota pri A in C sta 2s in 2t. -/
+noncomputable def Ra (s : ℝ) : ℂ := ((-(Real.cos s / Real.sin s) : ℝ) : ℂ)
+
+/-- Zgled regatne proge: oglišče C. -/
+noncomputable def Rc (t : ℝ) : ℂ := ((Real.cos t / Real.sin t : ℝ) : ℂ)
+
+/-- Pomožno: ±i sta enako oddaljena od vsake točke realne osi.
+pomozno -/
+theorem dist_os (x : ℝ) : dist (x:ℂ) (-Complex.I) = dist (x:ℂ) Complex.I := by
+  rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; simp
+
+/-- Pomožno: točka na realni osi levo od 0 in točka desno od 0: 0 je strogo med njima; 0 je strogo med −i in i.
+pomozno -/
+theorem med_nic {x y : ℝ} (hx : x < 0) (hy : 0 < y) :
+    Sbtw ℝ (x:ℂ) 0 (y:ℂ) ∧ Sbtw ℝ (-Complex.I) 0 Complex.I := by
+  have hw : ∀ (u v : ℂ) (r : ℝ), 0 ≤ r → r ≤ 1 → AffineMap.lineMap u v r = (0:ℂ) → u ≠ 0 → v ≠ 0 → Sbtw ℝ u 0 v :=
+    fun u v r h0 h1 e hu hv => ⟨⟨r, ⟨h0, h1⟩, e⟩, hu.symm, hv.symm⟩
+  have hd : 0 < y - x := by linarith
+  refine ⟨hw _ _ (-x / (y - x)) (div_nonneg (by linarith) hd.le) ((div_le_one hd).mpr (by linarith)) ?_
+    (by exact_mod_cast hx.ne) (by exact_mod_cast hy.ne'), hw _ _ (1 / 2) (by norm_num) (by norm_num) ?_
+    (by simp) (by simp)⟩
+  · rw [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add, Complex.real_smul]
+    have hd' : ((y:ℂ) - x) ≠ 0 := by exact_mod_cast hd.ne'
+    push_cast; field_simp; ring
+  · rw [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add, Complex.real_smul]; push_cast; ring
+
+/-- Pomožno: regatna proga (s = 40°, t = 20°) je konveksni deltoid (diagonali se sekata v 0) s kotoma 80° in 40°.
+pomozno -/
+theorem regata : Sbtw ℝ (Ra (40 * π / 180)) 0 (Rc (20 * π / 180)) ∧ Sbtw ℝ (-Complex.I) 0 Complex.I ∧
+    deltoid (Ra (40 * π / 180)) (-Complex.I) (Rc (20 * π / 180)) Complex.I ∧
+    ∠ Complex.I (Ra (40 * π / 180)) (-Complex.I) = 80 * π / 180 ∧
+    ∠ (-Complex.I) (Rc (20 * π / 180)) Complex.I = 40 * π / 180 := by
+  have hp := Real.pi_pos
+  have q : ∀ s : ℝ, 0 < s → s < π / 2 → 0 < Real.cos s / Real.sin s := fun s h0 h1 =>
+    div_pos (Real.cos_pos_of_mem_Ioo ⟨by linarith, h1⟩) (Real.sin_pos_of_pos_of_lt_pi h0 (by linarith))
+  have q1 := q (40 * π / 180) (by positivity) (by linarith)
+  have q2 := q (20 * π / 180) (by positivity) (by linarith)
+  have m := med_nic (neg_neg_of_pos q1) q2
+  refine ⟨m.1, m.2, ⟨dist_os _, dist_os _⟩, ?_, ?_⟩
+  · unfold Ra; rw [(kot_regata (40 * π / 180) (by positivity) (by linarith)).1]; ring
+  · unfold Rc; rw [(kot_regata (20 * π / 180) (by positivity) (by linarith)).2]; ring
+
+/-! ## Vsota kotov v konveksnem štirikotniku, os simetrije deltoida -/
+
+/-- Razlaga (oznake): v konveksnem štirikotniku (diagonali AC in BD se sekata v E) diagonala AC da trikotnika ABC
+in ACD; vsak ima vsoto kotov 180° (π), koti štirikotnika so sestavljeni iz kotov obeh trikotnikov.
+trditev: MAT-OS-7/vrste-stirikotnikov#vsota-dva-trikotnika
+besedilo: »Diagonala razdeli štirikotnik na dva trikotnika, vsak ima vsoto kotov $180^\circ$, zato je« -/
+theorem vsota_dva_trikotnika (A B C D E : V) (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) :
+    ∠ C A B + ∠ A B C + ∠ B C A = π ∧ ∠ D A C + ∠ A C D + ∠ C D A = π ∧
+    ∠ D A B = ∠ D A C + ∠ C A B ∧ ∠ B C D = ∠ B C A + ∠ A C D := by
+  have hAC := h1.left_ne_right
+  have t1 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi B hAC.symm
+  have t2 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi D hAC
+  have a1 := EuclideanGeometry.angle_add_angle_eq_of_sbtw_of_sameRay (p := A) h2.symm h1.wbtw.sameRay_vsub_left hAC.symm
+  have a2 := EuclideanGeometry.angle_add_angle_eq_of_sbtw_of_sameRay (p := C) h2 h1.symm.wbtw.sameRay_vsub_left hAC
+  have e1 := EuclideanGeometry.angle_comm C A B; have e2 := EuclideanGeometry.angle_comm A B C
+  have e3 := EuclideanGeometry.angle_comm B C A; have e4 := EuclideanGeometry.angle_comm D A C
+  have e5 := EuclideanGeometry.angle_comm A C D; have e6 := EuclideanGeometry.angle_comm C D A
+  have e7 := EuclideanGeometry.angle_comm D A B; have e10 := EuclideanGeometry.angle_comm B C D
+  refine ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+/-- Predpostavki `vsota_dva_trikotnika` se dajo izpolniti (regatna proga iz Primera 2, diagonali se sekata v 0). -/
+example := vsota_dva_trikotnika _ _ _ _ _ regata.1 regata.2.1
+
+/-- Razlaga, Primer 2 (formula), Povzetek: vsota notranjih kotov konveksnega štirikotnika je 360° (2π). Nekonveksni
+štirikotnik tu ni zajet (glava).
+trditev: MAT-OS-7/vrste-stirikotnikov#vsota-360
+besedilo: »\alpha + \beta + \gamma + \delta = 360^\circ« -/
+theorem vsota_360 (A B C D E : V) (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) :
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = 360 * π / 180 := by
+  obtain ⟨t1, t2, e1, e2⟩ := vsota_dva_trikotnika A B C D E h1 h2
+  rw [e1, e2]; linarith
+
+/-- Predpostavki `vsota_360` se dajo izpolniti (regatna proga iz Primera 2). -/
+example := vsota_360 _ _ _ _ _ regata.1 regata.2.1
+
+/-- Razlaga (oznake, trapez): v vsakem trapezu z osnovnicama AB in CD sta kota ob kraku AD skupaj 180°.
+trditev: MAT-OS-7/vrste-stirikotnikov#trapez-krak-ad
+besedilo: »\alpha + \delta = 180^\circ« -/
+theorem trapez_krak_ad (A B C D : V) (h : trapez A B C D) : ∠ D A B + ∠ C D A = 180 * π / 180 := by
+  rw [(trapez_koti A B C D h).1]; ring
+
+/-- Predpostavka `trapez_krak_ad` se da izpolniti (A = 0, B = 4, C = 3 + i, D = 1 + i, k = 1/2). -/
+example :=
+  trapez_krak_ad (0:ℂ) 4 (3 + Complex.I) (1 + Complex.I) ⟨1 / 2, by norm_num, by rw [Complex.real_smul]; push_cast; ring⟩
+
+/-- Razlaga (oznake, trapez): v vsakem trapezu z osnovnicama AB in CD sta kota ob kraku BC skupaj 180°.
+trditev: MAT-OS-7/vrste-stirikotnikov#trapez-krak-bc
+besedilo: »\beta + \gamma = 180^\circ« -/
+theorem trapez_krak_bc (A B C D : V) (h : trapez A B C D) : ∠ A B C + ∠ B C D = 180 * π / 180 := by
+  rw [(trapez_koti A B C D h).2.1]; ring
+
+/-- Predpostavka `trapez_krak_bc` se da izpolniti (isti trapez). -/
+example :=
+  trapez_krak_bc (0:ℂ) 4 (3 + Complex.I) (1 + Complex.I) ⟨1 / 2, by norm_num, by rw [Complex.real_smul]; push_cast; ring⟩
+
+/-- Razlaga (premisli o deltoidu): trikotnika ABC in ADC imata enake vse tri stranice, zato sta skladna (Mathlib:
+`Congruent`), zato imata enaka kota pri B in D (∠ABC = ∠ADC); enaka sta tudi druga dva para istoležnih kotov.
+trditev: MAT-OS-7/vrste-stirikotnikov#deltoid-skladna
+besedilo: »Trikotnika $ABC$ in $ADC$ imata enake vse tri stranice: $|AB| = |AD|$, $|CB| = |CD|$, stranica $AC$ pa je skupna. Po izreku sss sta skladna, zato imata enake istoležne kote; kot pri $B$ je enak kotu pri $D$.« -/
+theorem deltoid_skladna (A B C D : V) (h1 : dist A B = dist A D) (h2 : dist C B = dist C D) :
+    Congruent ![A, B, C] ![A, D, C] ∧ ∠ A B C = ∠ A D C ∧ ∠ B C A = ∠ D C A ∧ ∠ C A B = ∠ C A D := by
+  have hc : Congruent ![A, B, C] ![A, D, C] :=
+    EuclideanGeometry.side_side_side h1 (by rw [dist_comm, h2, dist_comm]) rfl
+  exact ⟨hc, EuclideanGeometry.angle_eq_of_congruent hc 0 1 2, EuclideanGeometry.angle_eq_of_congruent hc 1 2 0,
+    EuclideanGeometry.angle_eq_of_congruent hc 2 0 1⟩
+
+/-- Predpostavki `deltoid_skladna` se dajo izpolniti (regatna proga iz Primera 2). -/
+example := deltoid_skladna _ _ _ _ regata.2.2.1.1 regata.2.2.1.2
+
+/-- Primer 1 (formula): v paralelogramu je α + β = 180°, γ = α, δ = β.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer1-formula
+besedilo: »V paralelogramu: $\alpha + \beta = 180^\circ$, $\gamma = \alpha$, $\delta = \beta$« -/
+theorem primer1_formula (A B C D : V) (h : paralelogram A B C D) :
+    ∠ D A B + ∠ A B C = 180 * π / 180 ∧ ∠ B C D = ∠ D A B ∧ ∠ C D A = ∠ A B C := by
+  obtain ⟨h1, h2, h3⟩ := par_koti A B C D h
+  exact ⟨by rw [h3]; ring, h1.symm, h2.symm⟩
+
+/-- Predpostavka `primer1_formula` se da izpolniti (A = 0, B = 1, C = 3 + i, D = 2 + i v ℂ). -/
+example := primer1_formula (0:ℂ) 1 (3 + Complex.I) (2 + Complex.I) (by unfold paralelogram; ring)
+
 /-- Primer 1: paralelogram z α = 65°: β = 180° − 65° = 115°, γ = 65°, δ = 115°; preizkus vsote
 65 + 115 + 65 + 115 = 360.
 trditev: MAT-OS-7/vrste-stirikotnikov#primer1
@@ -557,6 +814,75 @@ theorem primer1 (A B C D : V) (h : paralelogram A B C D) (hα : ∠ D A B = 65 *
 example :=
   primer1 (0:ℂ) 1 (1 + (Complex.exp ((65 * π / 180 : ℝ) * Complex.I))) (Complex.exp ((65 * π / 180 : ℝ) * Complex.I)) ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).1)
     ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).2)
+
+/-- Primer 1, korak 1: sosednja kota paralelograma sta skupaj 180°, zato pri α = 65° velja β = 180° − 65° = 115°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer1-k1
+besedilo: »Kota $\alpha$ in $\beta$ sta sosednja, zato skupaj merita $180^\circ$: $\beta = 180^\circ - 65^\circ = 115^\circ$.« -/
+theorem primer1_k1 (A B C D : V) (h : paralelogram A B C D) (hα : ∠ D A B = 65 * π / 180) :
+    ∠ D A B + ∠ A B C = 180 * π / 180 ∧ ∠ A B C = (180 - 65) * π / 180 ∧ ((180:ℝ) - 65) * π / 180 = 115 * π / 180 := by
+  have := (primer1_formula A B C D h).1
+  exact ⟨this, by linarith, by ring⟩
+
+/-- Primer 1, korak 2: nasprotna kota sta enaka: γ = α = 65°, δ = β = 115°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer1-k2
+besedilo: »Nasprotna kota sta enaka: $\gamma = \alpha = 65^\circ$ in $\delta = \beta = 115^\circ$.« -/
+theorem primer1_k2 (A B C D : V) (h : paralelogram A B C D) (hα : ∠ D A B = 65 * π / 180) :
+    (∠ B C D = ∠ D A B ∧ ∠ D A B = 65 * π / 180) ∧ ∠ C D A = ∠ A B C ∧ ∠ A B C = 115 * π / 180 := by
+  have f := primer1_formula A B C D h
+  exact ⟨⟨f.2.1, hα⟩, f.2.2, (primer1 A B C D h hα).1⟩
+
+/-- Primer 1, korak 3: vsota dobljenih kotov je 65° + 115° + 65° + 115° = 360°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer1-k3
+besedilo: »Preverimo vsoto: $65^\circ + 115^\circ + 65^\circ + 115^\circ = 360^\circ$« -/
+theorem primer1_k3 (A B C D : V) (h : paralelogram A B C D) (hα : ∠ D A B = 65 * π / 180) :
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = (65 + 115 + 65 + 115) * π / 180 ∧
+    (65:ℝ) + 115 + 65 + 115 = 360 := by
+  obtain ⟨a, b, c, -⟩ := primer1 A B C D h hα
+  exact ⟨by rw [hα, a, b, c]; ring, by norm_num⟩
+
+/-- Predpostavke `primer1_k1` se dajo izpolniti (paralelogram v ℂ s kotom 65° pri A, `par_obstaja`). -/
+example := primer1_k1 (0:ℂ) 1 (1 + Complex.exp ((65 * π / 180 : ℝ) * Complex.I))
+  (Complex.exp ((65 * π / 180 : ℝ) * Complex.I)) ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).1)
+  ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).2)
+
+/-- Predpostavke `primer1_k2` se dajo izpolniti (isti paralelogram). -/
+example := primer1_k2 (0:ℂ) 1 (1 + Complex.exp ((65 * π / 180 : ℝ) * Complex.I))
+  (Complex.exp ((65 * π / 180 : ℝ) * Complex.I)) ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).1)
+  ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).2)
+
+/-- Predpostavke `primer1_k3` se dajo izpolniti (isti paralelogram). -/
+example := primer1_k3 (0:ℂ) 1 (1 + Complex.exp ((65 * π / 180 : ℝ) * Complex.I))
+  (Complex.exp ((65 * π / 180 : ℝ) * Complex.I)) ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).1)
+  ((par_obstaja (65 * π / 180) (by positivity) (by linarith [Real.pi_pos])).2)
+
+/-- Primer 2, korak 2 (ravnina ℂ, A ≠ C, B ≠ D): pri |AB| = |AD|, |CB| = |CD| zrcaljenje čez premico AC pusti A in C pri
+miru in preslika B v D; zato je β = δ.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer2-os
+besedilo: »Enaki stranici se stikata v $A$ in v $C$, zato je os simetrije diagonala $AC$. Ta prezrcali $B$ v $D$, torej je $\beta = \delta$.« -/
+theorem primer2_os (A B C D : ℂ) (h1 : dist A B = dist A D) (h2 : dist C B = dist C D) (hAC : A ≠ C) (hBD : B ≠ D) :
+    EuclideanGeometry.reflection line[ℝ, A, C] A = A ∧ EuclideanGeometry.reflection line[ℝ, A, C] C = C ∧
+    EuclideanGeometry.reflection line[ℝ, A, C] B = D ∧ ∠ A B C = ∠ C D A :=
+  ⟨(EuclideanGeometry.reflection_eq_self_iff A).mpr (left_mem_affineSpan_pair ℝ A C),
+    (EuclideanGeometry.reflection_eq_self_iff C).mpr (right_mem_affineSpan_pair ℝ A C),
+    (os_simetrije A B C D ⟨h1, h2⟩ hAC hBD).1, (deltoid_lastnosti A B C D ⟨h1, h2⟩).1⟩
+
+/-- Predpostavke `primer2_os` se dajo izpolniti (regatna proga s kotoma 80° in 40°). -/
+example := primer2_os _ _ _ _ regata.2.2.1.1 regata.2.2.1.2 regata.1.left_ne_right regata.2.1.left_ne_right
+
+/-- Primer 2, koraki 3–5 s koti lika: v konveksnem deltoidu z α = 80° in γ = 40° je β = δ = 120°, vsota kotov pa
+80° + 120° + 40° + 120° = 360°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer2-k5
+besedilo: »Preverimo: $80^\circ + 120^\circ + 40^\circ + 120^\circ = 360^\circ$« -/
+theorem primer2_k5 (A B C D E : V) (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) (h : deltoid A B C D)
+    (hα : ∠ D A B = 80 * π / 180) (hγ : ∠ B C D = 40 * π / 180) :
+    ∠ A B C = 120 * π / 180 ∧ ∠ C D A = 120 * π / 180 ∧
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = (80 + 120 + 40 + 120) * π / 180 ∧ (80:ℝ) + 120 + 40 + 120 = 360 := by
+  have s := vsota_360 A B C D E h1 h2
+  have e := (deltoid_lastnosti A B C D h).1
+  exact ⟨by linarith, by linarith, by linarith, by norm_num⟩
+
+/-- Predpostavke `primer2_k5` se dajo izpolniti (regatna proga `regata`: B = −i, D = i, A in C na realni osi). -/
+example := primer2_k5 _ _ _ _ _ regata.1 regata.2.1 regata.2.2.1 regata.2.2.2.1 regata.2.2.2.2
 
 /-- Primer 2: v deltoidu je β = δ (`deltoid_lastnosti`); z vsoto kotov 360° in α = 80°, γ = 40° je
 β = δ natanko 120° (360 − 80 − 40 = 240, 240 : 2 = 120; preizkus 80 + 120 + 40 + 120 = 360).
@@ -603,6 +929,58 @@ example : True := by
   have := primer3 (0:ℂ) 4 C D k hk hk1 h hkr (by linarith)
   trivial
 
+/-- Primer 3, korak 3: iz α + δ = 180° in δ = 3α sledi α + 3α = 180° oziroma 4α = 180°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer3-k3
+besedilo: »Vstavimo $\delta = 3\alpha$: $\alpha + 3\alpha = 180^\circ$, torej $4\alpha = 180^\circ$.« -/
+theorem primer3_k3 (A B C D : V) (h : enakokraki A B C D) (h3 : ∠ C D A = 3 * ∠ D A B) :
+    ∠ D A B + 3 * ∠ D A B = 180 * π / 180 ∧ 4 * ∠ D A B = 180 * π / 180 := by
+  have := (enakokraki_koti A B C D h).1
+  constructor <;> linarith
+
+/-- Primer 3, korak 5: δ = 3 · 45° = 135°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer3-k5
+besedilo: »Potem je $\delta = 3 \cdot 45^\circ = 135^\circ$.« -/
+theorem primer3_k5 (A B C D : V) (h : enakokraki A B C D) (h3 : ∠ C D A = 3 * ∠ D A B) :
+    ∠ C D A = 3 * (45 * π / 180) ∧ ∠ C D A = 135 * π / 180 ∧ (3:ℝ) * 45 = 135 := by
+  have := (enakokraki_koti A B C D h).1
+  exact ⟨by linarith, by linarith, by norm_num⟩
+
+/-- Primer 3, korak 6: trapez je enakokrak, zato β = α = 45° in γ = δ = 135°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer3-k6
+besedilo: »Trapez je enakokrak, zato je $\beta = \alpha = 45^\circ$ in $\gamma = \delta = 135^\circ$.« -/
+theorem primer3_k6 (A B C D : V) (h : enakokraki A B C D) (h3 : ∠ C D A = 3 * ∠ D A B) :
+    (∠ A B C = ∠ D A B ∧ ∠ D A B = 45 * π / 180) ∧ ∠ B C D = ∠ C D A ∧ ∠ C D A = 135 * π / 180 := by
+  have := enakokraki_koti A B C D h
+  exact ⟨⟨this.2.1, by linarith [this.1]⟩, this.2.2, by linarith [this.1]⟩
+
+/-- Primer 3, korak 7: vsota dobljenih kotov je 45° + 45° + 135° + 135° = 360°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer3-k7
+besedilo: »Preverimo: $45^\circ + 45^\circ + 135^\circ + 135^\circ = 360^\circ$« -/
+theorem primer3_k7 (A B C D : V) (h : enakokraki A B C D) (h3 : ∠ C D A = 3 * ∠ D A B) :
+    (∠ D A B = 45 * π / 180 ∧ ∠ A B C = 45 * π / 180 ∧ ∠ B C D = 135 * π / 180 ∧ ∠ C D A = 135 * π / 180) ∧
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = (45 + 45 + 135 + 135) * π / 180 ∧ (45:ℝ) + 45 + 135 + 135 = 360 := by
+  obtain ⟨a, b, c⟩ := enakokraki_koti A B C D h
+  exact ⟨⟨by linarith, by linarith, by linarith, by linarith⟩, by linarith, by norm_num⟩
+
+/-- Pomožno: enakokraki trapez z δ = 3α obstaja (`trapez_zgled` s kotom 45°).
+pomozno -/
+theorem parcela : enakokraki (0:ℂ) 4 (Tc (45 * π / 180)) (Td (45 * π / 180)) ∧
+    ∠ (Tc (45 * π / 180)) (Td (45 * π / 180)) (0:ℂ) = 3 * ∠ (Td (45 * π / 180)) (0:ℂ) 4 := by
+  have z := trapez_zgled (45 * π / 180) (by positivity) (by linarith [Real.pi_pos])
+  exact ⟨z.1, by rw [z.2.1, z.2.2]; ring⟩
+
+/-- Predpostavki `primer3_k3` se dajo izpolniti (enakokraki trapez s kotom 45° pri A). -/
+example := primer3_k3 _ _ _ _ parcela.1 parcela.2
+
+/-- Predpostavki `primer3_k5` se dajo izpolniti (isti trapez). -/
+example := primer3_k5 _ _ _ _ parcela.1 parcela.2
+
+/-- Predpostavki `primer3_k6` se dajo izpolniti (isti trapez). -/
+example := primer3_k6 _ _ _ _ parcela.1 parcela.2
+
+/-- Predpostavki `primer3_k7` se dajo izpolniti (isti trapez). -/
+example := primer3_k7 _ _ _ _ parcela.1 parcela.2
+
 /-- Primer 4 (romb, kot med AC in AB 35°): α = 2 · 35° = 70°, γ = α = 70°, β = δ = 180° − 70° = 110°
 (B ≠ A, C ≠ A); preizkus 70 + 110 + 70 + 110 = 360.
 trditev: MAT-OS-7/vrste-stirikotnikov#primer4
@@ -637,12 +1015,174 @@ example : True := by
   have := primer4 (0:ℂ) 1 (1 + Complex.exp (t * Complex.I)) (Complex.exp (t * Complex.I)) hr one_ne_zero hC h35
   trivial
 
+/-- Primer 4, korak 1: diagonala AC romba razpolavlja kot α, zato je α = 2 · 35° = 70° (B ≠ A, C ≠ A).
+trditev: MAT-OS-7/vrste-stirikotnikov#primer4-k1
+besedilo: »Bližnjica $AC$ je diagonala, ki razpolavlja kot $\alpha$: $\alpha = 2 \cdot 35^\circ = 70^\circ$.« -/
+theorem primer4_k1 (A B C D : V) (h : romb A B C D) (hB : B ≠ A) (hCA : C ≠ A) (h35 : ∠ B A C = 35 * π / 180) :
+    ∠ B A C = ∠ C A D ∧ ∠ D A B = 2 * (35 * π / 180) ∧ ∠ D A B = 70 * π / 180 ∧ (2:ℝ) * 35 = 70 := by
+  have k := romb_kot A B C D h hB hCA
+  exact ⟨k.1, by rw [k.2, h35], by rw [k.2, h35]; ring, by norm_num⟩
+
+/-- Primer 4, korak 2: nasprotna kota romba sta enaka: γ = α = 70°.
+trditev: MAT-OS-7/vrste-stirikotnikov#primer4-k2
+besedilo: »Nasprotna kota sta enaka: $\gamma = \alpha = 70^\circ$.« -/
+theorem primer4_k2 (A B C D : V) (h : romb A B C D) (hB : B ≠ A) (hCA : C ≠ A) (h35 : ∠ B A C = 35 * π / 180) :
+    ∠ B C D = ∠ D A B ∧ ∠ D A B = 70 * π / 180 :=
+  ⟨(par_koti A B C D h.1).1.symm, (primer4 A B C D h hB hCA h35).1⟩
+
+/-- Pomožno: romb 0, 1, 1 + e^{i·70°}, e^{i·70°} ima ∠BAC = 35° (B ≠ A, C ≠ A).
+pomozno -/
+theorem pot : romb (0:ℂ) 1 (1 + Td (70 * π / 180)) (Td (70 * π / 180)) ∧ 1 + Td (70 * π / 180) ≠ 0 ∧
+    ∠ (1:ℂ) 0 (1 + Td (70 * π / 180)) = 35 * π / 180 := by
+  have hp := Real.pi_pos
+  obtain ⟨p, hα⟩ := par_obstaja (70 * π / 180) (by positivity) (by linarith)
+  have hr : romb (0:ℂ) 1 (1 + Td (70 * π / 180)) (Td (70 * π / 180)) :=
+    ⟨p, by unfold Td; rw [Complex.dist_eq, Complex.dist_eq, zero_sub, zero_sub, norm_neg, norm_neg, norm_one,
+      Complex.norm_exp_ofReal_mul_I]⟩
+  have hc : 0 < Real.cos (70 * π / 180) := Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have hC : 1 + Td (70 * π / 180) ≠ 0 := by
+    intro e
+    have := congrArg Complex.re e
+    unfold Td at this
+    rw [Complex.add_re, Complex.one_re, Complex.exp_ofReal_mul_I_re, Complex.zero_re] at this
+    linarith
+  refine ⟨hr, hC, ?_⟩
+  have := (romb_kot _ _ _ _ hr one_ne_zero hC).2
+  unfold Td at this ⊢
+  rw [hα] at this
+  linarith
+
+/-- Predpostavke `primer4_k1` se dajo izpolniti (romb v ℂ s kotom 70° pri A). -/
+example := primer4_k1 _ _ _ _ pot.1 one_ne_zero pot.2.1 pot.2.2
+
+/-- Predpostavke `primer4_k2` se dajo izpolniti (isti romb). -/
+example := primer4_k2 _ _ _ _ pot.1 one_ne_zero pot.2.1 pot.2.2
+
 /-! ## Pogoste napake in Preveri se -/
 
 /-- Pogoste napake 1: vsota kotov štirikotnika ni 180°, ampak 2 · 180° = 360° (dokazano za trapez in paralelogram,
 `trapez_koti`, `par_vsota`).
 pomozno – le račun 2 · 180 = 360; razrez štirikotnika na dva trikotnika ni dokazan (glava). -/
 theorem dva_trikotnika : (2:ℝ) * 180 = 360 := by norm_num
+
+/-- Pogoste napake 1: konveksni štirikotnik z diagonalo AC razpade na dva trikotnika, zato je vsota njegovih kotov
+2 · 180° = 360°, ne 180°.
+trditev: MAT-OS-7/vrste-stirikotnikov#napaka-vsota
+besedilo: »štirikotnik razpade na dva trikotnika, zato je vsota $2 \cdot 180^\circ = 360^\circ$« -/
+theorem napaka_vsota (A B C D E : V) (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) :
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A =
+      (∠ C A B + ∠ A B C + ∠ B C A) + (∠ D A C + ∠ A C D + ∠ C D A) ∧
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = 2 * (180 * π / 180) ∧ (2:ℝ) * 180 = 360 ∧
+    ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A ≠ 180 * π / 180 := by
+  obtain ⟨t1, t2, e1, e2⟩ := vsota_dva_trikotnika A B C D E h1 h2
+  have s := vsota_360 A B C D E h1 h2
+  refine ⟨by rw [e1, e2]; ring, by linarith, by norm_num, ?_⟩
+  rw [s]; intro e; have := Real.pi_pos; linarith
+
+/-- Predpostavki `napaka_vsota` se dajo izpolniti (regatna proga iz Primera 2). -/
+example := napaka_vsota _ _ _ _ _ regata.1 regata.2.1
+
+/-- Pogoste napake 3: v vsakem trapezu sta kota ob kraku skupaj 180° (α + δ in β + γ), v enakokrakem je še α = β; v
+splošnem pa ne: trapez A = 0, B = 4, C = 2 + i, D = i ima α ≠ β, α + β ≠ 180° in α ≠ γ.
+trditev: MAT-OS-7/vrste-stirikotnikov#napaka-trapez
+besedilo: »do $180^\circ$ se dopolnjujeta kota ob istem **kraku** ($\alpha + \delta$ in $\beta + \gamma$), ker sta osnovnici vzporedni. Kota ob isti osnovnici sta enaka na primer v enakokrakem trapezu, v splošnem pa ne.« -/
+theorem napaka_trapez (A B C D : V) (h : trapez A B C D) :
+    (∠ D A B + ∠ C D A = π ∧ ∠ A B C + ∠ B C D = π) ∧ (enakokraki A B C D → ∠ D A B = ∠ A B C) ∧
+    (trapez (0:ℂ) 4 (2 + Complex.I) Complex.I ∧ ∠ Complex.I (0:ℂ) 4 ≠ ∠ (0:ℂ) 4 (2 + Complex.I) ∧
+      ∠ Complex.I (0:ℂ) 4 + ∠ (0:ℂ) 4 (2 + Complex.I) ≠ π ∧ ∠ Complex.I (0:ℂ) 4 ≠ ∠ 4 (2 + Complex.I) Complex.I) := by
+  have k := trapez_koti A B C D h
+  have hz : trapez (0:ℂ) 4 (2 + Complex.I) Complex.I :=
+    ⟨1 / 2, by norm_num, by rw [Complex.real_smul]; push_cast; ring⟩
+  have hα : ∠ Complex.I (0:ℂ) 4 = π / 2 := by
+    rw [kot, ← inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; simp
+  have hβ : ∠ (0:ℂ) 4 (2 + Complex.I) ≠ π / 2 := by
+    rw [kot, Ne, ← inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; norm_num
+  have hz2 := (trapez_koti _ _ _ _ hz).2.1
+  refine ⟨⟨k.1, k.2.1⟩, fun e => (enakokraki_koti A B C D e).2.1.symm, hz, ?_, ?_, ?_⟩
+  · rw [hα]; exact hβ.symm
+  · rw [hα]; intro e; exact hβ (by linarith)
+  · rw [hα]; intro e; exact hβ (by linarith)
+
+/-- Predpostavki `napaka_trapez` se dajo izpolniti (enakokraki trapez s kotom 45°). -/
+example := (napaka_trapez _ _ _ _
+    ⟨1 / 2, by norm_num, show (3 + Complex.I) - (1 + Complex.I) = (1 / 2 : ℝ) • ((4:ℂ) - 0) by
+      rw [Complex.real_smul]; push_cast; ring⟩).2.1
+  ⟨1 / 2, by norm_num, by norm_num, by rw [Complex.real_smul]; push_cast; ring, by
+    rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num⟩
+
+/-- Pogoste napake 4 (ravnina ℂ): v deltoidu os simetrije AC prezrcali B v D, zato je β = δ; oglišči A in C sta na osi.
+Kota α in γ v splošnem nista enaka: deltoid A = −2, B = −i, C = 1, D = i ima γ = 90° in α ≠ 90°.
+trditev: MAT-OS-7/vrste-stirikotnikov#napaka-deltoid
+besedilo: »enaka sta le kota, ki ju os simetrije prezrcali enega v drugega, torej kota med različno dolgima stranicama ($\beta = \delta$).« -/
+theorem napaka_deltoid (A B C D : ℂ) (h : deltoid A B C D) (hAC : A ≠ C) (hBD : B ≠ D) :
+    EuclideanGeometry.reflection line[ℝ, A, C] B = D ∧ ∠ A B C = ∠ C D A ∧
+    (deltoid (-2:ℂ) (-Complex.I) 1 Complex.I ∧ dist (-2:ℂ) (-Complex.I) ≠ dist (1:ℂ) (-Complex.I) ∧
+      ∠ (-Complex.I) (1:ℂ) Complex.I = π / 2 ∧
+      ∠ Complex.I (-2:ℂ) (-Complex.I) ≠ ∠ (-Complex.I) (1:ℂ) Complex.I) := by
+  have hγ : ∠ (-Complex.I) (1:ℂ) Complex.I = π / 2 := by
+    rw [kot, ← inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; simp
+  refine ⟨(os_simetrije A B C D h hAC hBD).1, (deltoid_lastnosti A B C D h).1, ⟨?_, ?_⟩, ?_, hγ, ?_⟩
+  · have := dist_os (-2); push_cast at this; exact this
+  · have := dist_os 1; push_cast at this; exact this
+  · rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num
+  · rw [hγ, kot, Ne, ← inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; norm_num
+
+/-- Predpostavke `napaka_deltoid` se dajo izpolniti (regatna proga iz Primera 2). -/
+example := napaka_deltoid _ _ _ _ regata.2.2.1 regata.1.left_ne_right regata.2.1.left_ne_right
+
+/-! ## Povzetek -/
+
+/-- Povzetek (paralelogram): dva para vzporednih (in enako dolgih) stranic, B − A = C − D in D − A = C − B; α = γ,
+β = δ, α + β = 180°; diagonali se razpolavljata.
+trditev: MAT-OS-7/vrste-stirikotnikov#povzetek-paralelogram
+besedilo: »Paralelogram: dva para vzporednih stranic; $\alpha = \gamma$, $\beta = \delta$, $\alpha + \beta = 180^\circ$; diagonali se razpolavljata.« -/
+theorem povzetek_paralelogram (A B C D : V) (h : paralelogram A B C D) :
+    (B - A = C - D ∧ D - A = C - B) ∧ ∠ D A B = ∠ B C D ∧ ∠ A B C = ∠ C D A ∧ ∠ D A B + ∠ A B C = 180 * π / 180 ∧
+    midpoint ℝ A C = midpoint ℝ B D := by
+  obtain ⟨h1, h2, h3⟩ := par_koti A B C D h
+  refine ⟨⟨h, ?_⟩, h1, h2, by rw [h3]; ring, par_diagonali A B C D h⟩
+  unfold paralelogram at h
+  rw [show C = B - A + D by rw [h]; abel]; abel
+
+/-- Predpostavka `povzetek_paralelogram` se da izpolniti (A = 0, B = 1, C = 3 + i, D = 2 + i v ℂ). -/
+example := povzetek_paralelogram (0:ℂ) 1 (3 + Complex.I) (2 + Complex.I) (by unfold paralelogram; ring)
+
+/-- Povzetek (pravokotnik, romb, kvadrat): pravokotnik ima vse kote 90° in e = f; romb vse stranice enake, diagonali
+pravokotni in razpolavljata kote; kvadrat ima oboje.
+trditev: MAT-OS-7/vrste-stirikotnikov#povzetek-posebni
+besedilo: »Pravokotnik: vsi koti $90^\circ$, $e = f$. Romb: vse stranice enake, diagonali pravokotni in razpolavljata kote. Kvadrat: oboje.« -/
+theorem povzetek_posebni (A B C D : V) :
+    (pravokotnik A B C D → ∠ D A B = π / 2 ∧ ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 ∧ ∠ C D A = π / 2 ∧
+      dist A C = dist B D) ∧
+    (romb A B C D → (dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A) ∧
+      inner ℝ (C - A) (D - B) = 0 ∧
+      ∠ B A C = ∠ D A C ∧ ∠ B C A = ∠ D C A ∧ ∠ C B D = ∠ A B D ∧ ∠ C D B = ∠ A D B) ∧
+    (kvadrat A B C D ↔ pravokotnik A B C D ∧ romb A B C D) := by
+  refine ⟨fun h => ?_, fun h => ?_, Iff.rfl⟩
+  · have k := pravokotnik_diagonali A B C D h.1
+    have q := k.2 h.2
+    exact ⟨h.2, q.1, q.2.1, q.2.2, k.1.mp h.2⟩
+  · have k := romb_diagonali A B C D h.1
+    exact ⟨k.2 h.2, k.1.mp h.2, romb_razpolavlja A B C D h⟩
+
+/-- Predpostavka v `povzetek_posebni` (romb) se da izpolniti (`romb_ni_kvadrat`). -/
+example := (povzetek_posebni (0:ℂ) 5 (8 + 4 * Complex.I) (3 + 4 * Complex.I)).2.1 romb_ni_kvadrat.1
+
+/-- Povzetek (deltoid, ravnina ℂ): dva para enakih sosednjih stranic; zrcaljenje čez AC preslika B v D (os simetrije) in
+razpolovišče BD leži na AC; diagonali sta pravokotni; β = δ.
+trditev: MAT-OS-7/vrste-stirikotnikov#povzetek-deltoid
+besedilo: »Deltoid: dva para enakih sosednjih stranic; os simetrije je diagonala $AC$; diagonali pravokotni; $\beta = \delta$.« -/
+theorem povzetek_deltoid (A B C D : ℂ) (h : deltoid A B C D) (hAC : A ≠ C) (hBD : B ≠ D) :
+    (dist A B = dist A D ∧ dist C B = dist C D) ∧ EuclideanGeometry.reflection line[ℝ, A, C] B = D ∧
+    midpoint ℝ B D ∈ line[ℝ, A, C] ∧ inner ℝ (C - A) (D - B) = 0 ∧ ∠ A B C = ∠ C D A := by
+  have o := os_simetrije A B C D h hAC hBD
+  have l := deltoid_lastnosti A B C D h
+  exact ⟨h, o.1, o.2, l.2.2.2, l.1⟩
+
+/-- Predpostavke `povzetek_deltoid` se dajo izpolniti (regatna proga iz Primera 2). -/
+example := povzetek_deltoid _ _ _ _ regata.2.2.1 regata.1.left_ne_right regata.2.1.left_ne_right
+
+/-! ## Preveri se, povratne informacije -/
 
 /-- Preveri se 2: z vsoto kotov 360° in α = 90°, β = 75°, γ = 110° je δ natanko 85°; napačni odgovori
 275 (vsota danih), 75 (δ = β kot v paralelogramu) in 70 (γ + δ = 180° kot v trapezu: 180 − 110 = 70) ne
@@ -654,6 +1194,24 @@ theorem preveri2 (δ : ℝ) : (90 + 75 + 110 + δ = 360 ↔ δ = 85) ∧ (360:�
     (90:ℝ) + 75 + 110 + 70 ≠ 360 := by
   refine ⟨⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num⟩
+
+/-- Preveri se 2 (napačni odgovor 70): vrt s skice (A = 0, B = 6, C = 5,05 + 3,56i, D = 4i) nima vzporednih stranic
+(ne AB ∥ CD ne AD ∥ BC), zato γ + δ = 180° zanj ne sme veljati: iz γ = 110° bi dobil δ = 70°, vsota kotov pa bi bila 345° ≠ 360°.
+trditev: MAT-OS-7/vrste-stirikotnikov#preveri2-ni-trapez
+besedilo: »Uporabil si $\gamma + \delta = 180^\circ$ kot pri trapezu, $ABCD$ pa nima vzporednih stranic.« -/
+theorem preveri2_ni_trapez :
+    (¬ ∃ k : ℝ, (5.05 + 3.56 * Complex.I) - 4 * Complex.I = k • ((6:ℂ) - 0)) ∧
+    (¬ ∃ k : ℝ, (5.05 + 3.56 * Complex.I) - (6:ℂ) = k • (4 * Complex.I - 0)) ∧
+    (∀ δ : ℝ, 110 + δ = 180 ↔ δ = 70) ∧ (90:ℝ) + 75 + 110 + 70 = 345 ∧ (345:ℝ) ≠ 360 := by
+  refine ⟨?_, ?_, fun δ => ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num⟩
+  · rintro ⟨k, hk⟩
+    have := congrArg Complex.im hk
+    rw [Complex.real_smul] at this
+    norm_num at this
+  · rintro ⟨k, hk⟩
+    have := congrArg Complex.re hk
+    rw [Complex.real_smul] at this
+    norm_num at this
 
 /-- Preveri se 3: paralelogram z enakimi stranicami je romb: diagonali sta pravokotni, se še vedno razpolavljata,
 enako dolgi pa sta le, če je kot pravi (kvadrat).
@@ -687,6 +1245,20 @@ example : True := by
     enakokraki_obstaja (50 * π / 180) (by positivity) (by linarith [Real.pi_pos])
   have := preveri4 (0:ℂ) 4 C D k hk hk1 h hkr hα
   trivial
+
+/-- Preveri se 4 (1. korak je pravilen): v enakokrakem trapezu sta kota ob isti osnovnici enaka, β = α, γ = δ; pri
+α = 50° je zato β = 50°.
+trditev: MAT-OS-7/vrste-stirikotnikov#preveri4-korak1
+besedilo: »V enakokrakem trapezu sta kota ob isti osnovnici enaka, zato $\beta = \alpha$ drži.« -/
+theorem preveri4_korak1 (A B C D : V) (h : enakokraki A B C D) :
+    ∠ A B C = ∠ D A B ∧ ∠ B C D = ∠ C D A ∧ (∠ D A B = 50 * π / 180 → ∠ A B C = 50 * π / 180) := by
+  have k := enakokraki_koti A B C D h
+  exact ⟨k.2.1, k.2.2, fun e => by rw [k.2.1, e]⟩
+
+/-- Predpostavki `preveri4_korak1` se dajo izpolniti (enakokraki trapez s kotom 50°). -/
+example :=
+  (preveri4_korak1 _ _ _ _ (trapez_zgled (50 * π / 180) (by positivity) (by linarith [Real.pi_pos])).1).2.2
+    (trapez_zgled (50 * π / 180) (by positivity) (by linarith [Real.pi_pos])).2.1
 
 /-- Preveri se 5 in `<<RACUN`: enakokraki trapez z δ = 2α: α + 2α = 180° da α = 60°, δ = 2 · 60° = 120°,
 β = α = 60°, γ = δ = 120°.
