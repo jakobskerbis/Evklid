@@ -270,11 +270,16 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
   }
   // Okolica navedenih rešitev (ponovni pregled ChatGPT 24. 12.): 1/(x − 0,123)² = 10⁶ ima ničli 0,122 in 0,124 v istem
   // koraku mreže kot pol, zato je iskanje obe zgrešilo in »0,122« sam je dobil »Numerično«.
-  for (const x of okoli) if (fin(x)) for (let k = 1; k <= 15; k++) for (const m of [1, 2, 5]) xs.push(x - m * 10 ** -k * Math.max(1, Math.abs(x)), x + m * 10 ** -k * Math.max(1, Math.abs(x)));
+  for (const x of new Set(okoli)) if (fin(x)) for (let k = 1; k <= 15; k++) for (const m of [1, 2, 5]) xs.push(x - m * 10 ** -k * Math.max(1, Math.abs(x)), x + m * 10 ** -k * Math.max(1, Math.abs(x)));
   // Pol točno na mreži (1/(x − 1) = 1000 pri x = 1): ničla 1,001 leži v istem koraku kot pol in bi ostala skrita.
   // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁵
   // (1/x² = 10²⁰ ima ničli ±10⁻¹⁰ tik ob polu 0; MAT-04).
-  xs.sort((a, b) => a - b);
+  // brez podvojenih točk: par z isto x bi iskanje minimuma bralo kot minimum (dvojna rešitev, navedena dvakrat; pregled 3)
+  const urejeno = () => {
+    xs.sort((a, b) => a - b);
+    for (let i = xs.length - 1; i > 0; i--) if (xs[i] === xs[i - 1]) xs.splice(i, 1);
+  };
+  urejeno();
   const fx = xs.map((t) => fin(g(t)));
   // Pol je lahko tudi več sosednjih nedefiniranih točk mreže tik skupaj (okolica navedene rešitve 0,49 doda 0,49 + 0,01 = 0,5
   // ob točki mreže 0,5): štejemo jih kot en pol, sicer ničla 0,51 med polom in naslednjo točko ostane skrita
@@ -287,7 +292,7 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
     i = j;
   }
   for (const x of poli) for (let k = 2; k <= 15; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
-  xs.sort((a, b) => a - b);
+  urejeno();
   const ys = xs.map(g);
   const roots = [];
   // Odpravljiva vrzel ((x² − 1)/(x + 1) = −2 pri x = −1): iskanje najde »ničlo« tik ob točki, kjer enačba ni
@@ -342,7 +347,17 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
         const sum = 1e-12 * Math.max(1, Math.abs(L({ [v]: lo })), Math.abs(R({ [v]: lo })));
         return fin(sl) && fin(sr) && Math.abs(g(hi) - g(lo)) <= 10 * Math.max(Math.abs(sl), Math.abs(sr)) * w + sum;
       };
-      add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && gladka());
+      // Strma, a zvezna ničla (∛(x − 0,6)·(x − 3,4) = 0: naklon je v ničli neskončen, zato gladka() ne velja): |L − D| se ob
+      // približevanju manjša (skok floor(x) ostane enako velik, pri polu raste); pregled 3
+      const strma = () => {
+        const m = (lo + hi) / 2;
+        const s = Math.max(1, Math.abs(m));
+        return [-1, 1].every((z) => {
+          const [a, b] = [g(m + z * 1e-6 * s), g(m + z * 1e-12 * s)];
+          return fin(a) && fin(b) && Math.abs(b) <= 0.1 * Math.abs(a);
+        }) && g(m - 1e-12 * s) * g(m + 1e-12 * s) < 0;
+      };
+      add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && (gladka() || strma()));
     } else if (i + 1 < xs.length && fin(ys[i + 1]) && Math.abs(y) <= Math.abs(py) && Math.abs(y) <= Math.abs(ys[i + 1]) && y * ys[i + 1] > 0) {
       let a = px;
       let b = xs[i + 1];

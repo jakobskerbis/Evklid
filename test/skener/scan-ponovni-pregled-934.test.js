@@ -48,6 +48,9 @@ test("287: integral z lihim korenom negativnega števila ni »Napačno«", async
     ["∫_{-1}^{8} cbrt(x) dx", ostalo("45/4"), "ni napačno"],
     ["∫_{-1}^{1} x^(2/3) dx", ostalo("6/5"), "ni napačno"],
     ["∫_{-1}^{1} 1/cbrt(x)^2 dx", ostalo("5"), "ne potrdi"],
+    ["∫_{-8}^{-1} x^(1/5) dx", ostalo("5/6 - 20*2^(3/5)/3"), "ni napačno"],
+    ["∫_{-27}^{8} 1/cbrt(x) dx", ostalo("-15/2"), "ni napačno"],
+    ["∫_{-27}^{8} 1/cbrt(x) dx", ostalo("15/2"), "ne potrdi"],
     // napačna vrednost brez singularnosti ostane »Napačno«
     ["∫_{-1}^{8} cbrt(x) dx", ostalo("11"), "wrong"],
     ["∫_{-1}^{0} cbrt(x) dx", ostalo("3/4"), "wrong"],
@@ -103,5 +106,26 @@ test("pol ali ln 0 v navedeni množici neenačbe ni potrjen", async () => {
     ["ln(x^2)>-1000", iq("R"), "ne potrdi"],
     ["1/(x-0.3)^2>=1", iq("[-0.7,1.3]"), "ne potrdi"],
     ["exp(x)>0", iq("R"), "potrjeno"],
+  ]);
+});
+
+test("pregled: lihi koren na robu, vsota z vezano spremenljivko, dvojna rešitev, strma ničla", async () => {
+  await preveri([
+    // lihi koren je definiran tudi za negativna števila: rob √ ostane rešitev
+    ["sqrt(7-3x)*(x-4)^(1/3)=0", eq(), "wrong"],
+    ["sqrt(3x+1)*(x-2)^(1/3)=0", eq("2"), "wrong"],
+    ["sqrt(3x+1)*(x-2)^(1/3)=0", eq("2", "-1/3"), "potrjeno"],
+    // telo vsote ali integrala z vezano spremenljivko ni »nedefiniran podizraz«
+    ["sum_{k=1}^{3} k*x=12", eq(), "wrong"],
+    ["sum_{k=1}^{3} k*x=12", eq("2"), "potrjeno"],
+    ["prod_{k=1}^{2} (x+k)=12", eq(), "wrong"],
+    // dvojna rešitev, navedena dvakrat, ni »manjka rešitev«
+    ["x*ln(x+1)=0", eq("0", "0"), "potrjeno"],
+    ["(ln(x))^2=0", eq("1", "1"), "potrjeno"],
+    ["x*(exp(x)-1)*(x-0.4)=0", eq("0", "0", "0.4"), "potrjeno"],
+    ["(x-0.49)^3*(exp(x-0.49)-1)^3=0", eq("0.49"), "potrjeno"],
+    // strma, a zvezna ničla lihega korena
+    ["cbrt(x-0.6)*(x-3.4)=0", eq("0.6", "3.4"), "potrjeno"],
+    ["cbrt(x-0.6)*(x-3.4)=0", eq("3.4"), "wrong"],
   ]);
 });

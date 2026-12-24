@@ -1,7 +1,7 @@
 // Definicijsko območje pri številskem preverjanju skenerja (ponovni pregled ChatGPT 24. 12. 2026, #934 komentar
 // 8021160204): exp(ln(x)) = 0 z »0«, 1/(x − 1)² > 0 z »R«. V plavajoči vejici je exp(ln 0) = exp(−∞) = 0, zato vstavljanje
 // »potrdi« točko, kjer izraz ni definiran; točke pola mreža neenačbe ne zadene. Kjer številska pot tega ne loči, skener
-// ne sodi (ne »Numerično« ne »Napačno«); sodbo da SymPy, ki območje preveri točno.
+// ne sodi (ne »Numerično« ne »Napačno«). SymPy območje preveri točno, kjer ga zna; kjer ne (lihi koreni), velja lokalna sodba.
 import { compile, parse } from "../graph/math.js";
 import { tryPoly, withLimit, evalCs, surdOf } from "./algebra.js";
 
@@ -11,6 +11,12 @@ const LOG = new Set(["ln", "log", "logb"]);
 function vozlisca(n, out = []) {
   if (!n || typeof n !== "object") return out;
   if (typeof n.k === "string") out.push(n);
+  // vsota, produkt, integral z vezano spremenljivko (k, t): njihovo telo samo ni izraz v neznanki (pregled 2)
+  if (typeof n.k === "string" && typeof n.v === "string") {
+    vozlisca(n.lo, out);
+    vozlisca(n.hi, out);
+    return out;
+  }
   for (const c of Object.values(n)) {
     if (Array.isArray(c)) c.forEach((x) => vozlisca(x, out));
     else if (c && typeof c === "object") vozlisca(c, out);
@@ -44,7 +50,7 @@ export function nedefiniranVmes(fs, v, x) {
     try {
       y = f({ [v]: x });
     } catch {
-      return true;
+      continue; // podizraza ne znamo izračunati: to ni dokaz, da ni definiran
     }
     if (typeof y === "number" && !fin(y)) return true;
   }
@@ -132,7 +138,9 @@ function pogoji(ast) {
         ev = e ? e({}) : NaN;
       } catch {}
       if (fin(ev) && ev < 0) out.push([n.a, "ne0"]);
-      if (fin(ev) && !Number.isInteger(ev)) out.push([n.a, "nen"]);
+      // osnova ≥ 0 le pri sodem korenu (x^(1/2), x^(3/4)); lihi koren (x^(1/3)) je v ℝ definiran povsod (pregled 2)
+      const q = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12].find((d) => Math.abs(ev * d - Math.round(ev * d)) < 1e-9);
+      if (fin(ev) && !Number.isInteger(ev) && (q === undefined || q % 2 === 0)) out.push([n.a, "nen"]);
     }
   }
   return out;
