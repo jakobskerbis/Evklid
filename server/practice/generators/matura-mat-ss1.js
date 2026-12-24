@@ -5,6 +5,7 @@
 // (|A × B|, \mathcal{P}(A), 1011_{(2)}, \bar{x}, \Delta x, \delta x).
 import { g, nOf, verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
+import { dodatnaMesta } from "../mesta.js";
 import { tx } from "./mat.js";
 import { fr, num, frA, ft, sg, pickAns, name, wrapGens, ap } from "./matura-util.js";
 
@@ -817,6 +818,12 @@ const GENS = [
         const dt = r.pick([0.1, 0.2]);
         const nm = name(r);
         const dRel = ds / s + dt / tt;
+        // Izpisani relativni napaki z dovolj mesti; na meji zaokroževanja (5,45 %) vsota ulomkov.
+        const vsota = (d) => (roundHalfUp(ds / s, d) + roundHalfUp(dt / tt, d)) * 100;
+        const k = 5 + dodatnaMesta((e) => vsota(5 + e), dRel * 100, 1);
+        const [sS, sT] = [ds / s, dt / tt].map((x) => tx(roundHalfUp(x, k)));
+        const [fS, fT] = [`\\frac{${tx(ds)}}{${s}}`, `\\frac{${tx(dt)}}{${md(tt, dt)}}`];
+        const vsotaTex = roundHalfUp(vsota(k), 1) === roundHalfUp(dRel * 100, 1) ? `${sS} + ${sT}` : `${fS} + ${fT}`;
         return {
           text: `${nm} je ${g(nm, "pretekel", "pretekla")} $s = (${s} \\pm ${tx(ds)})\\ \\mathrm{m}$ v času $t = (${md(tt, dt)} \\pm ${tx(dt)})\\ \\mathrm{s}$. Oceni relativno napako povprečne hitrosti $v = \\frac{s}{t}$ v odstotkih. Zaokroži na desetinko odstotka.`,
           answer: { ...pct(dRel * 100, 1, [
@@ -827,7 +834,7 @@ const GENS = [
           hint: "Izračunaj relativni napaki poti in časa. Kaj velja za relativno napako količnika?",
           data: { given: [`s = ${s}\\ \\mathrm{m}`, `\\Delta s = ${tx(ds)}\\ \\mathrm{m}`, `t = ${md(tt, dt)}\\ \\mathrm{s}`, `\\Delta t = ${tx(dt)}\\ \\mathrm{s}`], find: ["\\delta v\\ (\\%)"] },
           formula: ["\\delta\\left(\\frac{s}{t}\\right) \\approx \\delta s + \\delta t", "\\delta s = \\frac{\\Delta s}{s}"],
-          solution: `$\\delta s = \\frac{${tx(ds)}}{${s}} \\approx ${tx(roundHalfUp(ds / s, 5))}$\n$\\delta t = \\frac{${tx(dt)}}{${md(tt, dt)}} \\approx ${tx(roundHalfUp(dt / tt, 5))}$\n$\\delta v \\approx ${tx(roundHalfUp(ds / s, 5))} + ${tx(roundHalfUp(dt / tt, 5))} \\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
+          solution: `$\\delta s = ${fS} \\approx ${sS}$\n$\\delta t = ${fT} \\approx ${sT}$\n$\\delta v \\approx ${vsotaTex} \\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
         };
       }
       // kvadrat oz. kocka: δ(a^k) ≈ k·δa
