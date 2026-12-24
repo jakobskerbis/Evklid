@@ -41,3 +41,31 @@ export function zaokrozitevResitve(v, x, zapis, sols) {
   const izidi = sols.filter((r) => r.v === v).map((r) => zaokrozitev(x, zapis, r.x));
   return izidi.includes("da") ? "da" : izidi.includes("nejasno") ? "nejasno" : "ne";
 }
+
+/**
+ * Sodba učenčeve vrednosti x (zapis) neznanke v iz izida verifyAi r in rešitev reševalnika sols: "da", "ne" ali
+ * "nejasno" (koda ne sodi). AUDIT-308: le uspešno preverjanje je potrditev; »big« (16 decimalk, kopija s kalkulatorja:
+ * 3x = 2 z x = 0,3333333333333333), »unknown«, »kind« … niso, zato odloči primerjava z rešitvami ali nič.
+ * AUDIT-289 (ostanek): verifyAi dopušča absolutno 10⁻⁹, zato je pri zelo majhni rešitvi (10000000000000x = 1, prav
+ * 10⁻¹³) »potrjen« tudi desetkratnik; ta je zdaj napačen, manjši odmik pa brez sodbe.
+ * Rešitve reševalnika so števila v plavajoči vejici in so lahko netočne (manjši koren x² − 14371x + 1 = 0 iz
+ * (14371 − 3√22947293)/2 izgubi števke, pregled #1676): kot »ni rešitev« šteje le odmik, večji od 10⁻⁶ |rešitve|;
+ * preverjena vrednost je napačna le pri odmiku nad 10⁻³ |rešitve|, česar netočnost reševalnika ne pojasni.
+ * priblizne: odgovor reševalnika ima tudi rešitve »≈«, ki jih sols nima.
+ */
+export function sodbaResitve(r, v, x, zapis, sols, priblizne = false) {
+  if (r.reason === "wrong") return sols.length && !r.zunajObmocja ? zaokrozitevResitve(v, x, zapis, sols) : "ne"; // AUDIT-240: pol ni zaokrožitev
+  const mine = sols.filter((s) => s.v === v);
+  const izid = mine.length && Number.isFinite(x) ? zaokrozitevResitve(v, x, zapis, sols) : null;
+  const dalec = (s) => Math.abs(x - s.x) > 1e-6 * Math.abs(s.x);
+  // rešitev, ki jo reševalnik da le približno (»x ≈ 0,3473«), v sols ni: brez nje »ne« ni dokazan (pregled 2 #1676)
+  const k = sodbaPreverjene(r, x, izid, mine, dalec);
+  return k === "ne" && priblizne ? "nejasno" : k;
+}
+function sodbaPreverjene(r, x, izid, mine, dalec) {
+  // potrjeno le zaradi absolutne tolerance (odmik do 10⁻⁶, a ne šum reševalnika): desetkratnik (odmik nad 10⁻³ |rešitve|)
+  // je napačen, manjši odmik brez sodbe
+  if (r.verified || r.reason === "missing")
+    return !izid || izid === "da" || !mine.some((s) => Math.abs(x - s.x) <= 1e-6) || !mine.every(dalec) ? "da" : mine.every((s) => Math.abs(x - s.x) > 1e-3 * Math.abs(s.x)) && izid === "ne" ? "ne" : "nejasno";
+  return izid === "ne" && !mine.every(dalec) ? "nejasno" : (izid ?? "nejasno");
+}
