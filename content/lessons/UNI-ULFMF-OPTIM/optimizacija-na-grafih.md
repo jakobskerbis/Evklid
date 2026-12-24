@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Gozdarka načrtuje odvoz lesa: od sečišča do tovarne vodi več cest, vsaka ima svojo ceno prevoza. Programer usmerja podatke po omrežju: med strežnikoma je več povezav, vsaka ima zakasnitev. Na papirju narišeta isto: pike, puščice med njimi in ob vsaki puščici število.
+Gozdarka načrtuje odvoz lesa: od sečišča do tovarne vodi več cest, vsaka ima svojo ceno prevoza. Skrbnik omrežja usmerja podatke: med strežnikoma je več povezav, vsaka ima zakasnitev. Na papirju narišeta isto: pike, puščice med njimi in ob vsaki puščici število.
 
 Možnih poti je lahko ogromno. Pri $20$ zaporednih razcepih z dvema možnostma jih je $2^{20}$, več kot milijon. Dobri algoritmi najdejo najboljšo brez naštevanja in zraven **dokažejo**, da boljše ni.
 
@@ -53,7 +53,7 @@ Pot z najmanj odseki, S–A–T, stane $4 + 6 = 10$. Je najcenejša? Vsakemu kra
 | C ($4$) | $3, 1$ | $4, 7$ |
 | T ($7$) | $3, 1$ | $4, 7$ |
 
-Ko na primer zapremo B, se A poceni s $4$ na $1 + 2 = 3$. Najcenejša pot je S–B–A–C–T s ceno $7$, čeprav ima največ odsekov.
+Ko na primer zapremo B, se A poceni s $4$ na $1 + 2 = 3$. Najcenejša pot je S–B–A–C–T s ceno $7$ evrov na kubični meter, čeprav ima največ odsekov.
 
 ### Posplošimo: Dijkstrov algoritem
 
@@ -85,7 +85,7 @@ $$w(P) \ge D(x) + w(xy) \ge D(y).$$
 
 Drugi neenačaj velja, ker smo ob zapiranju $x$ povezavo $xy$ upoštevali. Ker smo $u$ izbrali kot najmanjšega, je še $D(y) \ge D(u)$. Nobena pot torej ni krajša od $D(u)$. $\square$
 
-**Negativne uteži.** V *sprehodu* se smejo vozlišča ponoviti. Če iz $s$ ni dosegljiv noben cikel z negativno vsoto, je med najkrajšimi sprehodi do vsakega dosegljivega vozlišča pot, ta pa ima največ $|V| - 1$ povezav. **Bellman-Fordov algoritem** zato v $|V| - 1$ krogih popravi vse povezave: $D_k(v)$ je najmanjše od $D_{k-1}(v)$ in vseh $D_{k-1}(u) + w(uv)$. Po $k$ krogih je $D_k(v)$ najmanjša dolžina med sprehodi z največ $k$ povezavami. Če se kaj spremeni še v krogu $|V|$, obstaja dosegljiv negativen cikel in najkrajšega sprehoda do nekaterih vozlišč ni.
+**Negativne uteži.** V *sprehodu* se smejo vozlišča ponoviti; *cikel* je sklenjen sprehod, ki se vrne v začetno vozlišče, druga vozlišča obišče največ enkrat in nobene povezave ne ponovi. Če iz $s$ ni dosegljiv noben cikel z negativno vsoto, je med najkrajšimi sprehodi do vsakega dosegljivega vozlišča pot, ta pa ima največ $|V| - 1$ povezav. **Bellman-Fordov algoritem** zato v $|V| - 1$ krogih popravi vse povezave: $D_k(v)$ je najmanjše od $D_{k-1}(v)$ in vseh $D_{k-1}(u) + w(uv)$. Po $k$ krogih je $D_k(v)$ najmanjša dolžina med sprehodi z največ $k$ povezavami. Če se kaj spremeni še v krogu $|V|$, obstaja dosegljiv negativen cikel in najkrajšega sprehoda do nekaterih vozlišč ni.
 
 ### Povežimo vse: najcenejše vpeto drevo
 
@@ -99,7 +99,7 @@ Pri vodovodu: GM ($2$) da, PG ($3$) da, PM ($4$) ne, ker sklene cikel P–G–M,
 
 **Primov algoritem** namesto tega širi eno drevo: začne v poljubnem vozlišču in vsakič doda najcenejšo povezavo, ki vodi iz drevesa ven. Iz P dobi PG, GM, MK, KN, torej isto drevo.
 
-Zakaj požrešnost tu uspe? *Prerez* $(S, V \setminus S)$ je razdelitev vozlišč na neprazna dela; povezava ga *prečka*, če ima krajišči na različnih straneh.
+Oba algoritma sta *požrešna*: vsakič vzameta trenutno najcenejšo dovoljeno povezavo in izbire ne popravljata. Zakaj to tu uspe? *Prerez* $(S, V \setminus S)$ je razdelitev vozlišč na neprazna dela; povezava ga *prečka*, če ima krajišči na različnih straneh.
 
 **Izrek (o prerezu).** Naj bo $F$ podmnožica povezav nekega najcenejšega vpetega drevesa $T$ in naj nobena povezava iz $F$ ne prečka prereza $(S, V \setminus S)$. Če je $e$ najcenejša povezava, ki ga prečka, je tudi $F \cup \{e\}$ vsebovana v nekem najcenejšem vpetem drevesu.
 
@@ -121,7 +121,7 @@ Pri Kruskalu za $S$ vzamemo vozlišča tistega kosa gozda, v katerem je eno kraj
 *Vrednost* $|f|$ je iztok iz $s$, zmanjšan za pritok v $s$.
 
 :::premisli
-Povezave s → a, s → b, a → b, a → t in b → t imajo vse kapaciteto $1$. Nekdo pošlje $1$ enoto po poti s–a–b–t. Nobena druga pot od s do t nima več proste vseh povezav. Je pretok $1$ največji?
+Povezave s → a, s → b, a → b, a → t in b → t imajo vse kapaciteto $1$. Nekdo pošlje $1$ enoto po poti s–a–b–t. Na vsaki drugi poti od s do t je zdaj vsaj ena povezava že polna. Je pretok $1$ največji?
 ---
 Ne. Po poteh s–a–t in s–b–t gresta skupaj $2$ enoti. Prvo izbiro popravimo: enoto pošljemo po s–b, na a–b pretok **prekličemo** in ga iz a preusmerimo v t. Algoritem zato potrebuje »povezave nazaj«.
 :::
@@ -276,7 +276,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Prevoznik ima na voljo povezave s→a $4$, s→b $5$, b→a $-3$, a→c $2$, c→b $2$, b→t $4$, c→t $4$ (negativna cena je prihodek). (a) Z Bellman-Fordovim algoritmom poišči najcenejšo pot od s do t in preveri, da negativnega cikla ni. (b) Kaj se zgodi, če cena c→b pade na $0$?
+Prevoznik ima na voljo povezave s cenami v evrih na tono: s→a $4$, s→b $5$, b→a $-3$, a→c $2$, c→b $2$, b→t $4$, c→t $4$ (negativna cena je prihodek). (a) Z Bellman-Fordovim algoritmom poišči najcenejšo pot od s do t in preveri, da negativnega cikla ni. (b) Kaj se zgodi, če cena c→b pade na $0$?
 
 **Rešitev:**
 
@@ -336,9 +336,19 @@ Najkrajšo pot v usmerjenem grafu zapiši kot linearni program. Izpelji njegov d
 
 **Zakaj linearni program da cela števila.** Matrika, ki ima za vsako povezavo v stolpcu en $1$ in en $-1$, je *totalno unimodularna*: vsaka njena kvadratna poddeterminanta je $0$, $1$ ali $-1$. Pri celih desnih straneh so zato vsa oglišča dopustnega območja celoštevilska in celoštevilsko programiranje ni potrebno.
 
+## Drugače: Uporaba v stroki
+
+**Računalniška omrežja.** Pri usmerjevalnem protokolu OSPF vsak usmerjevalnik pozna zemljevid svojega območja in najcenejše poti izračuna z Dijkstrovim algoritmom. Starejši RIP uporablja porazdeljeno različico Bellman-Fordovega: usmerjevalnik pozna le razdalje, ki mu jih sporočijo sosedi.
+
+**Gozdarstvo.** Pri načrtovanju cest se seštejeta dva stroška. Najcenejše vpeto drevo zmanjša le strošek gradnje; pri velikih količinah lesa se lahko izplača dodatna cesta, ki skrajša odvoz.
+
+**Vodarstvo.** Najmanjši prerez pokaže, katere cevi skupaj omejujejo dobavo. Model je poenostavljen: v resničnem vodovodu pretok določajo tudi tlaki in izgube zaradi trenja, zato inženir rezultat preveri s hidravličnim izračunom.
+
+**Finance.** Valute so vozlišča, menjava po tečaju $r$ je povezava z utežjo $-\ln r$. Negativen cikel pomeni, da je produkt tečajev na njem večji od $1$: z menjavami v krogu bi brez stroškov zaslužili. Odkrije ga Bellman-Fordov algoritem.
+
 ## Preveri se
 
-? Pet naselij povežemo s petimi vodi tako, da so vsi med seboj povezani; vsi vodi imajo pozitivno ceno. Kaj zanesljivo velja?
+? Pet naselij povežemo s petimi vodi tako, da so vsa med seboj povezana; vsi vodi imajo pozitivno ceno. Kaj zanesljivo velja?
 - Omrežje je vpeto drevo.
 ~ Vpeto drevo na petih vozliščih ima natanko $5 - 1 = 4$ povezave.
 + Omrežje vsebuje cikel in ni najcenejše povezano omrežje.
@@ -348,7 +358,7 @@ Najkrajšo pot v usmerjenem grafu zapiši kot linearni program. Izpelji njegov d
 ~ To velja le za vode na ciklu. Če odstraniš vod zunaj cikla, omrežje razpade.
 > Povezan graf s petimi vozlišči in petimi povezavami ima cikel. En vod na njem lahko odstranimo in prihranimo.
 
-? Povezave usmerjenega grafa so s→a $5$, s→b $2$, b→a $1$, a→c $2$, c→d $1$, b→d $7$. V kakšnem vrstnem redu jih Dijkstrov algoritem iz s zapre?
+? Povezave usmerjenega grafa so s→a $5$, s→b $2$, b→a $1$, a→c $2$, c→d $1$, b→d $7$. V kakšnem vrstnem redu Dijkstrov algoritem iz s zapre vozlišča?
 1. s
 2. b
 3. a

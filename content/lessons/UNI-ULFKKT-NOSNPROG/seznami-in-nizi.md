@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -195,7 +195,7 @@ while L <= D:
 print(mesto)    # 3
 ```
 
-Invarianta: če je `x` v seznamu, je na enem od mest od `L` do `D`. Ko je `a[s] < x`, so zaradi urejenosti premajhni tudi vsi levo od `s`, zato jih smemo izpustiti; drugi primer je simetričen. Zanka naredi največ $\lfloor \log_2 n\rfloor + 1$ obhodov (dokaz je v Nalogi 2).
+*Invarianta* je lastnost, ki ostane resnična po vsakem obhodu zanke. Tu se glasi: če je `x` v seznamu, je na enem od mest od `L` do `D`. Ko je `a[s] < x`, so zaradi urejenosti premajhni tudi vsi levo od `s`, zato jih smemo izpustiti; drugi primer je simetričen. Zanka naredi največ $\lfloor \log_2 n\rfloor + 1$ obhodov (dokaz je v Nalogi 2).
 
 ### Urejanje z izbiranjem
 
@@ -245,7 +245,7 @@ kodon s številko $k$ ($k = 0, 1, \dots$) je `dna[3*k : 3*k + 3]`; obrnjeno `dna
 
 ### Primer 2: delež GC in kodoni
 
-Za isti niz izračunaj delež baz G in C v odstotkih ter zaporedje razreži v seznam kodonov. Na katerem mestu v seznamu je stop kodon `TAA`?
+Za isti niz izračunaj delež baz G in C v odstotkih ter zaporedje razreži v seznam kodonov. Na katerem mestu v seznamu je `TAA`, stop kodon (trojica, ki konča zapis za beljakovino)?
 
 **Podatki:** `dna = "ATGGCATTCTAA"`, $n = 12$
 **Iščemo:** delež GC, seznam kodonov, mesto `"TAA"`
@@ -274,10 +274,10 @@ print(round(gc, 1), kodoni, kodoni.index("TAA"))
 
 ### Primer 3 (težji): rangiranje kultur
 
-Čitalnik mikroplošč vrne en sam niz `"K1:0.42;K2:0.87;K3:0.15;K4:0.66;K5:0.31"`. Brez `sort` in `sorted` uredi kulture po padajoči OD, izpiši najboljši dve in mediano ter povej, koliko primerjav OD opravi urejanje.
+Čitalnik mikroplošč vrne en sam niz `"K1:0.42;K2:0.87;K3:0.15;K4:0.66;K5:0.31"`. Večja OD pomeni gostejšo kulturo. Brez `sort` in `sorted` uredi kulture po padajoči OD, izpiši najgostejši dve in mediano (srednjo vrednost urejenega seznama) ter povej, koliko primerjav OD opravi urejanje.
 
 **Podatki:** pet zapisov `ime:OD`, ločenih s `;`, vrednosti $0{,}42$; $0{,}87$; $0{,}15$; $0{,}66$; $0{,}31$
-**Iščemo:** najboljši dve imeni, mediano, število primerjav
+**Iščemo:** imeni najgostejših dveh, mediano, število primerjav
 
 :::formula
 `split(";")`, nato `split(":")`; urejanje z izbiranjem **največjega**; mediana pri lihem $n$ je element na mestu $\frac{n - 1}{2}$; primerjav je $\frac{n(n-1)}{2}$
