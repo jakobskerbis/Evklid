@@ -139,7 +139,8 @@ function pogoji(ast) {
       } catch {}
       if (fin(ev) && ev < 0) out.push([n.a, "ne0"]);
       // osnova ≥ 0 le pri sodem korenu (x^(1/2), x^(3/4)); lihi koren (x^(1/3)) je v ℝ definiran povsod (pregled 2)
-      const q = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12].find((d) => Math.abs(ev * d - Math.round(ev * d)) < 1e-9);
+      let q;
+      for (let d = 2; d <= 1000 && q === undefined; d++) if (Math.abs(ev * d - Math.round(ev * d)) < 1e-9) q = d;
       if (fin(ev) && !Number.isInteger(ev) && (q === undefined || q % 2 === 0)) out.push([n.a, "nen"]);
     }
   }
@@ -176,6 +177,23 @@ export function odprtRob(ast, v, r) {
       if ((pogoj === "ne0" && z === 0) || (pogoj === "poz" && z <= 0) || (pogoj === "nen" && z < 0)) return true;
     }
     return false;
+  }
+  return false;
+}
+
+/**
+ * Ali je pri x kak kritični podizraz (imenovalec, argument logaritma, osnova negativne potence) skoraj 0 ali nedefiniran?
+ * (3x − 1)/∛(3x − 1)² in ∛(3x − 1)·ln|3x − 1| gresta ob 1/3 proti 0, a tam nista definirana: to ni ničla (pregled 3c).
+ */
+export function kriticnoBlizu(ast, v, x) {
+  for (const d of kriticni(ast)) {
+    let y;
+    try {
+      y = d({ [v]: x });
+    } catch {
+      continue;
+    }
+    if (typeof y === "number" && (!fin(y) || Math.abs(y) <= 1e-6)) return true;
   }
   return false;
 }

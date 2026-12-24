@@ -127,5 +127,10 @@ test("pregled: lihi koren na robu, vsota z vezano spremenljivko, dvojna rešitev
     // strma, a zvezna ničla lihega korena
     ["cbrt(x-0.6)*(x-3.4)=0", eq("0.6", "3.4"), "potrjeno"],
     ["cbrt(x-0.6)*(x-3.4)=0", eq("3.4"), "wrong"],
+    // redkejši lihi koreni (1/11, 1/13) in luknja 0/0 ob ničli korena (ponovni pregled)
+    ["sqrt(3x+1)*(x-2)^(1/11)=0", eq("2"), "wrong"],
+    ["sqrt(7-3x)*(x-4)^(1/13)=0", eq(), "wrong"],
+    ["(3x-1)/cbrt(3x-1)^2=0", eq(), "ni napačno"],
+    ["cbrt(3x-1)*ln(abs(3x-1))=0", eq("0", "2/3"), "ni napačno"],
   ]);
 });

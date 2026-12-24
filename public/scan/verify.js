@@ -8,7 +8,7 @@ import { prep, splitSystem, satisfies, equalNumerically, bigLiteral, kombinatori
 import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, constQ, P, Q } from "./algebra.js";
 import { statusOf } from "./status.js";
 import { tocnoVPlavajoci, tocnoResi, imenovalecTocnoNic, mesaneVelikosti, negotovoBlizu, negotovaPotenca, stopinjeNeznanke } from "./natancnost.js";
-import { podizrazi, nedefiniranVmes, kriticneTocke, odprtRob } from "./definiranost.js";
+import { podizrazi, nedefiniranVmes, kriticneTocke, odprtRob, kriticnoBlizu } from "./definiranost.js";
 
 const fin = Number.isFinite;
 
@@ -355,7 +355,7 @@ function scanRoots(eqText, v, meja = 50, okoli = []) {
         return [-1, 1].every((z) => {
           const [a, b] = [g(m + z * 1e-6 * s), g(m + z * 1e-12 * s)];
           return fin(a) && fin(b) && Math.abs(b) <= 0.1 * Math.abs(a);
-        }) && g(m - 1e-12 * s) * g(m + 1e-12 * s) < 0;
+        }) && g(m - 1e-12 * s) * g(m + 1e-12 * s) < 0 && !kriticnoBlizu(ast, v, m);
       };
       add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && (gladka() || strma()));
     } else if (i + 1 < xs.length && fin(ys[i + 1]) && Math.abs(y) <= Math.abs(py) && Math.abs(y) <= Math.abs(ys[i + 1]) && y * ys[i + 1] > 0) {
