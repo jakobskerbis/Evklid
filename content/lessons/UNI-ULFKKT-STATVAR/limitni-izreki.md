@@ -187,7 +187,14 @@ $n \ge \frac{1{,}96^2\,p(1-p)}{\varepsilon^2}$ in $p(1-p) \le \frac{1}{4}$
    $$P(X \ge 90) \approx 1 - 0{,}8830 = 0{,}117$$
    (natančna binomska vrednost je 0,118).
 5. b) Funkcija $p(1-p)$ ima maksimum $\frac{1}{4}$ pri $p = \frac{1}{2}$. Kdor vzame ta najslabši primer, je varen pri vsakem $p$.
-6. CLI: pogoj $1{,}96 \cdot \sqrt{\frac{1}{4n}} \le 0{,}02$ da $n \ge \left(\frac{1{,}96}{2 \cdot 0{,}02}\right)^2 = 2401$.
+6. CLI: pogoj
+
+   $$1{,}96 \cdot \sqrt{\frac{1}{4n}} \le 0{,}02$$
+
+   da
+
+   $$n \ge \left(\frac{1{,}96}{2 \cdot 0{,}02}\right)^2 = 2401$$
+
 7. Čebišev: $\frac{1}{4n \cdot 0{,}02^2} \le 0{,}05$ da $n \ge \frac{1}{4 \cdot 0{,}0004 \cdot 0{,}05} = 12500$.
 8. Odgovor: a) približno 0,117; b) po CLI 2401 klopov, po Čebiševu 12 500. Čebiševa meja je dokazana za vsak $n$, ocena CLI je približek.
 
@@ -297,7 +304,7 @@ Generator naključnih bitov za šifrirne ključe neodvisno vrača 0 in 1, vsakeg
 **Rešitev:**
 
 1. Trditev je napačna. Zakon velikih števil govori o odstopanju deleža $\frac{S_n}{n}$ od $\frac{1}{2}$, ne o odstopanju števila.
-2. Odklon števila enic je $\sqrt{n \cdot \frac{1}{2} \cdot \frac{1}{2}} = \frac{\sqrt{n}}{2}$ in raste čez vse meje.
+2. Odklon števila enic je $\sqrt{n \cdot 1/2 \cdot 1/2} = \sqrt{n}/2$ in raste čez vse meje.
 3. Odstopanje 5 je zato le $5 : \frac{\sqrt{n}}{2} = \frac{10}{\sqrt{n}}$ odklona. Naj bo $\delta > 0$ poljuben. Ko je $\frac{10}{\sqrt{n}} \le \delta$, je iskana verjetnost največ verjetnost, da standardizirana vsota leži na $[-\delta, \delta]$. Ta gre po CLI proti $2\Phi(\delta) - 1$.
 4. Število $2\Phi(\delta) - 1$ je pri majhnem $\delta$ poljubno blizu 0, zato gre iskana verjetnost proti **0**, ne proti 1.
 

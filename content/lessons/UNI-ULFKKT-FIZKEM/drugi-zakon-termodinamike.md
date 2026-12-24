@@ -52,11 +52,13 @@ $$\mathrm{d}S \ge \frac{\delta Q}{T_\mathrm{ok}}$$
 
 Enačaj velja za reverzibilne, neenačaj za ireverzibilne spremembe. V izoliranem sistemu je $\delta Q = 0$, zato je $\Delta S \ge 0$. Sistem in njegova okolica skupaj sta izoliran sistem:
 
-$$\Delta S_\mathrm{skup} = \Delta S + \Delta S_\mathrm{ok} \ge 0 \qquad \Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}}$$
+$$\Delta S_\mathrm{skup} = \Delta S + \Delta S_\mathrm{ok} \ge 0$$
+
+$$\Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}}$$
 
 Izraz za okolico velja, če je ta dovolj velika, da se ji temperatura ne spremeni. Spontane so torej spremembe, pri katerih **skupna** entropija naraste.
 
-**4. Zakaj toplota teče na hladno.** Toplota $q > 0$ naj prehaja s telesa pri $T_\mathrm{H}$ na telo pri $T_\mathrm{C}$. Prvo izgubi $q/T_\mathrm{H}$ entropije, drugo dobi $q/T_\mathrm{C}$. Vsota $q\left(\frac{1}{T_\mathrm{C}} - \frac{1}{T_\mathrm{H}}\right)$ je pozitivna natanko tedaj, ko je $T_\mathrm{C} < T_\mathrm{H}$. To je **Clausiusova oblika** drugega zakona: toplota sama od sebe ne prehaja s hladnejšega na toplejše telo.
+**4. Zakaj toplota teče na hladno.** Toplota $q > 0$ naj prehaja s telesa pri $T_\mathrm{H}$ na telo pri $T_\mathrm{C}$. Prvo izgubi $q/T_\mathrm{H}$ entropije, drugo dobi $q/T_\mathrm{C}$. Vsota $q\,(1/T_\mathrm{C} - 1/T_\mathrm{H})$ je pozitivna natanko tedaj, ko je $T_\mathrm{C} < T_\mathrm{H}$. To je **Clausiusova oblika** drugega zakona: toplota sama od sebe ne prehaja s hladnejšega na toplejše telo.
 
 :::premisli
 Plin se v izolirani posodi razširi v vakuum. Toplote ni, torej je $Q/T = 0$. Ali je zato $\Delta S = 0$?
@@ -64,7 +66,11 @@ Plin se v izolirani posodi razširi v vakuum. Toplote ni, torej je $Q/T = 0$. Al
 Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije. Poiščemo reverzibilno pot med istima stanjema: izotermno razširjanje s $\Delta S = nR\ln(V_2/V_1) > 0$. Okolica se ne spremeni, skupna entropija naraste in plin se sam od sebe ne vrne.
 :::
 
-**5. Kaj entropija šteje.** Boltzmannova enačba $S = k_\mathrm{B}\ln\Omega$ poveže entropijo s številom mikrostanj $\Omega$, torej razporeditev delcev, ki dajo isto makroskopsko stanje. Če se prostornina podvoji, ima vsaka od $N_\mathrm{A}$ molekul dvakrat več mest: $\Omega$ naraste za faktor $2^{N_\mathrm{A}}$. Zato je na mol $\Delta S = k_\mathrm{B}N_\mathrm{A}\ln 2 = R\ln 2 \approx 5{,}76\,\mathrm{J/K}$, enako kot po definiciji s toploto.
+**5. Kaj entropija šteje.** Boltzmannova enačba $S = k_\mathrm{B}\ln\Omega$ poveže entropijo s številom mikrostanj $\Omega$, torej razporeditev delcev, ki dajo isto makroskopsko stanje. Če se prostornina podvoji, ima vsaka od $N_\mathrm{A}$ molekul dvakrat več mest: $\Omega$ naraste za faktor $2^{N_\mathrm{A}}$. Zato je na mol
+
+$$\Delta S = k_\mathrm{B}N_\mathrm{A}\ln 2 = R\ln 2 \approx 5{,}76\,\mathrm{J/K}$$
+
+enako kot po definiciji s toploto.
 
 **6. Kako računamo.** Izberi reverzibilno pot, tudi če je resnična sprememba ireverzibilna:
 
@@ -165,9 +171,18 @@ $\Delta S = \dfrac{Q}{T}$, $\quad\Delta S_\mathrm{ok} = -\dfrac{Q}{T_\mathrm{ok}
 **Rešitev:**
 
 1. Prejeta toplota: $Q = 500 \cdot 334\,\mathrm{J} = 167\,000\,\mathrm{J}$.
-2. Led se tali pri ravnotežni temperaturi, zato je $\Delta S = \frac{167\,000}{273{,}15}\,\mathrm{J/K} \approx 611{,}4\,\mathrm{J/K}$.
-3. Prostor isto toploto odda pri višji temperaturi: $\Delta S_\mathrm{ok} = -\frac{167\,000}{293{,}15}\,\mathrm{J/K} \approx -569{,}7\,\mathrm{J/K}$.
-4. Skupaj: $611{,}4\,\mathrm{J/K} - 569{,}7\,\mathrm{J/K} = 41{,}7\,\mathrm{J/K}$.
+2. Led se tali pri ravnotežni temperaturi, zato je
+
+   $$\Delta S = \frac{167\,000}{273{,}15}\,\mathrm{J/K} \approx 611{,}4\,\mathrm{J/K}$$
+
+3. Prostor isto toploto odda pri višji temperaturi:
+
+   $$\Delta S_\mathrm{ok} = -\frac{167\,000}{293{,}15}\,\mathrm{J/K} \approx -569{,}7\,\mathrm{J/K}$$
+
+4. Skupaj:
+
+   $$611{,}4\,\mathrm{J/K} - 569{,}7\,\mathrm{J/K} = 41{,}7\,\mathrm{J/K}$$
+
 5. Odgovor: entropija ledu naraste za $611\,\mathrm{J/K}$, prostora pade za $570\,\mathrm{J/K}$, skupna naraste za $42\,\mathrm{J/K}$. Taljenje v toplem prostoru je spontano.
 
 ### Primer 2: boljša zlitina za turbino
@@ -184,9 +199,19 @@ $\eta_\mathrm{max} = 1 - \dfrac{T_\mathrm{C}}{T_\mathrm{H}}$, $\quad W_\mathrm{i
 **Rešitev:**
 
 1. Meja: $\eta_\mathrm{max} = 1 - \frac{303}{823} \approx 0{,}632$, torej največ $632\,\mathrm{MJ}$ dela.
-2. Izgubljeno delo: $W_\mathrm{izg} = 632\,\mathrm{MJ} - 400\,\mathrm{MJ} = 232\,\mathrm{MJ}$.
-3. Preskus z entropijo. Oddana toplota je $Q_\mathrm{C} = -600\,\mathrm{MJ}$, zato je $\Delta S_\mathrm{skup} = -\frac{1000}{823}\,\mathrm{MJ/K} + \frac{600}{303}\,\mathrm{MJ/K} \approx 0{,}765\,\mathrm{MJ/K}$. Zmnožek $303 \cdot 0{,}765\,\mathrm{MJ} \approx 232\,\mathrm{MJ}$ se ujema.
-4. Nova meja je $1 - \frac{303}{873} \approx 0{,}653$. Delež meje ostane $\frac{400}{632} \approx 0{,}633$, zato turbina odda $0{,}653 \cdot 0{,}633 \cdot 1000\,\mathrm{MJ} \approx 413\,\mathrm{MJ}$.
+2. Izgubljeno delo:
+
+   $$W_\mathrm{izg} = 632\,\mathrm{MJ} - 400\,\mathrm{MJ} = 232\,\mathrm{MJ}$$
+
+3. Preskus z entropijo. Oddana toplota je $Q_\mathrm{C} = -600\,\mathrm{MJ}$, zato je
+
+   $$\Delta S_\mathrm{skup} = -\frac{1000}{823}\,\mathrm{MJ/K} + \frac{600}{303}\,\mathrm{MJ/K} \approx 0{,}765\,\mathrm{MJ/K}$$
+
+   Zmnožek $303 \cdot 0{,}765\,\mathrm{MJ} \approx 232\,\mathrm{MJ}$ se ujema.
+4. Nova meja je $1 - \frac{303}{873} \approx 0{,}653$. Delež meje ostane $\frac{400}{632} \approx 0{,}633$, zato turbina odda
+
+   $$0{,}653 \cdot 0{,}633 \cdot 1000\,\mathrm{MJ} \approx 413\,\mathrm{MJ}$$
+
 5. Odgovor: izgublja se $232\,\mathrm{MJ}$ dela; nova zlitina prinese okoli $13\,\mathrm{MJ}$ več na vsakih $1000\,\mathrm{MJ}$ toplote, torej dobre $3\,\%$ več elektrike iz istega goriva.
 
 ### Primer 3: katero ponudbo podpisati (izpitna raven)
@@ -203,9 +228,21 @@ $\Delta S_\mathrm{skup} = -\dfrac{Q_\mathrm{H}}{T_\mathrm{H}} - \dfrac{Q_\mathrm
 **Rešitev:**
 
 1. Carnotova meja: $\eta_\mathrm{max} = 1 - \frac{288{,}15}{363{,}15} \approx 0{,}207$. Ponudba A jo presega.
-2. Potrditev za A. Pri $Q_\mathrm{H} = 3600\,\mathrm{kJ}$ je $Q_\mathrm{C} = -2520\,\mathrm{kJ}$, zato je $\Delta S_\mathrm{skup} = -\frac{3600}{363{,}15}\,\mathrm{kJ/K} + \frac{2520}{288{,}15}\,\mathrm{kJ/K} \approx -1{,}17\,\mathrm{kJ/K}$. Negativna skupna entropija pomeni, da naprava ne more delovati.
-3. Za B je $Q_\mathrm{C} = -3168\,\mathrm{kJ}$ in $\Delta S_\mathrm{skup} = -\frac{3600}{363{,}15}\,\mathrm{kJ/K} + \frac{3168}{288{,}15}\,\mathrm{kJ/K} \approx 1{,}08\,\mathrm{kJ/K}$. Drugi zakon jo dovoljuje.
-4. Izgubljeno delo: $W_\mathrm{izg} = 288{,}15 \cdot 1{,}081\,\mathrm{kJ} \approx 311\,\mathrm{kJ}$, kar je približno $0{,}087\,\mathrm{kWh}$ na kilovatno uro toplote.
+2. Potrditev za A. Pri $Q_\mathrm{H} = 3600\,\mathrm{kJ}$ je $Q_\mathrm{C} = -2520\,\mathrm{kJ}$, zato je
+
+   $$\Delta S_\mathrm{skup} = -\frac{3600}{363{,}15}\,\mathrm{kJ/K} + \frac{2520}{288{,}15}\,\mathrm{kJ/K} \approx -1{,}17\,\mathrm{kJ/K}$$
+
+   Negativna skupna entropija pomeni, da naprava ne more delovati.
+3. Za B je $Q_\mathrm{C} = -3168\,\mathrm{kJ}$ in
+
+   $$\Delta S_\mathrm{skup} = -\frac{3600}{363{,}15}\,\mathrm{kJ/K} + \frac{3168}{288{,}15}\,\mathrm{kJ/K} \approx 1{,}08\,\mathrm{kJ/K}$$
+
+   Drugi zakon jo dovoljuje.
+4. Izgubljeno delo:
+
+   $$W_\mathrm{izg} = 288{,}15 \cdot 1{,}081\,\mathrm{kJ} \approx 311\,\mathrm{kJ}$$
+
+   To je približno $0{,}087\,\mathrm{kWh}$ na kilovatno uro toplote.
 5. Letni prihodek B: $20 \cdot 6000 \cdot 0{,}12 = 14\,400$ kWh, vredno $14\,400 \cdot 0{,}15 = 2160$ €.
 6. Doba vračila: $\frac{9720}{2160} = 4{,}5$ leta.
 7. Odgovor: ponudba A krši drugi zakon in je ne podpišemo ne glede na ceno. B je izvedljiva, dosega $58\,\%$ Carnotove meje in se povrne v $4{,}5$ leta (brez vzdrževanja in obresti).
@@ -227,15 +264,32 @@ $\Delta H(T) = \Delta H(T_\mathrm{m}) + \Delta C_p(T - T_\mathrm{m})$
 
 **Rešitev:**
 
-1. Pri $T_\mathrm{m}$ je prehod reverzibilen, zato je $\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1{,}463\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$.
-2. Popravek na $298\,\mathrm{K}$: $6{,}3 \cdot \ln\frac{298}{348} \approx -0{,}977$, torej $\Delta S = 1{,}463 - 0{,}977 = 0{,}486\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$.
-3. Entalpija: $\Delta H = 509 + 6{,}3 \cdot (298 - 348) = 194\,\mathrm{kJ/mol}$.
+1. Pri $T_\mathrm{m}$ je prehod reverzibilen, zato je
+
+   $$\Delta S(T_\mathrm{m}) = \frac{509}{348} \approx 1{,}463\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
+2. Popravek na $298\,\mathrm{K}$: $6{,}3 \cdot \ln\frac{298}{348} \approx -0{,}977$, torej
+
+   $$\Delta S = 1{,}463 - 0{,}977 = 0{,}486\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
+3. Entalpija:
+
+   $$\Delta H = 509 + 6{,}3 \cdot (298 - 348) = 194\,\mathrm{kJ/mol}$$
+
 4. Dodaj še okolico in presodi.
 
 :::premisli
 Kolikšni sta $\Delta S_\mathrm{ok}$ in $\Delta S_\mathrm{skup}$? Ali se lizocim razvije sam od sebe?
 ---
-$\Delta S_\mathrm{ok} = -\frac{194}{298} \approx -0{,}651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$, skupaj $0{,}486 - 0{,}651 = -0{,}165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Vsota je negativna, zato razvitje pri $25\,^\circ\mathrm{C}$ ni spontano, čeprav entropija same beljakovine z vodo naraste.
+Za okolico dobimo
+
+$$\Delta S_\mathrm{ok} = -\frac{194}{298} \approx -0{,}651\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
+skupaj pa
+
+$$0{,}486 - 0{,}651 = -0{,}165\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
+
+Vsota je negativna, zato razvitje pri $25\,^\circ\mathrm{C}$ ni spontano, čeprav entropija same beljakovine z vodo naraste.
 :::
 
 ## Pogoste napake
@@ -281,13 +335,32 @@ Pri sušenju cepiva z zamrzovanjem se voda v viali podhladi in zmrzne šele pri 
 **Rešitev:**
 
 1. Zmrzovanje podhlajene vode je ireverzibilno. Nadomestna pot: vodo segrejemo na $273{,}15\,\mathrm{K}$, jo tam zamrznemo in led ohladimo.
-2. Segrevanje: $75{,}3 \cdot \ln\frac{273{,}15}{263{,}15}\,\mathrm{J/K} \approx 2{,}81\,\mathrm{J/K}$.
+2. Segrevanje:
+
+   $$75{,}3 \cdot \ln\frac{273{,}15}{263{,}15}\,\mathrm{J/K} \approx 2{,}81\,\mathrm{J/K}$$
+
 3. Zmrzovanje: $-\frac{6010}{273{,}15}\,\mathrm{J/K} \approx -22{,}00\,\mathrm{J/K}$.
-4. Ohlajanje ledu: $37{,}7 \cdot \ln\frac{263{,}15}{273{,}15}\,\mathrm{J/K} \approx -1{,}41\,\mathrm{J/K}$.
-5. Voda: $\Delta S = 2{,}81 - 22{,}00 - 1{,}41 = -20{,}60\,\mathrm{J/K}$.
-6. Entalpija po isti poti: $\Delta H = 75{,}3 \cdot 10 - 6010 - 37{,}7 \cdot 10 = -5634\,\mathrm{J}$.
-7. Polica to toploto prejme: $\Delta S_\mathrm{ok} = \frac{5634}{263{,}15}\,\mathrm{J/K} \approx 21{,}41\,\mathrm{J/K}$.
-8. Odgovor: $\Delta S_\mathrm{skup} = 21{,}41\,\mathrm{J/K} - 20{,}60\,\mathrm{J/K} = 0{,}81\,\mathrm{J/K} > 0$. Zmrzovanje je spontano, čeprav entropija vode pade.
+4. Ohlajanje ledu:
+
+   $$37{,}7 \cdot \ln\frac{263{,}15}{273{,}15}\,\mathrm{J/K} \approx -1{,}41\,\mathrm{J/K}$$
+
+5. Voda:
+
+   $$\Delta S = 2{,}81 - 22{,}00 - 1{,}41 = -20{,}60\,\mathrm{J/K}$$
+
+6. Entalpija po isti poti:
+
+   $$\Delta H = 75{,}3 \cdot 10 - 6010 - 37{,}7 \cdot 10 = -5634\,\mathrm{J}$$
+
+7. Polica to toploto prejme:
+
+   $$\Delta S_\mathrm{ok} = \frac{5634}{263{,}15}\,\mathrm{J/K} \approx 21{,}41\,\mathrm{J/K}$$
+
+8. Odgovor:
+
+   $$\Delta S_\mathrm{skup} = 21{,}41\,\mathrm{J/K} - 20{,}60\,\mathrm{J/K} = 0{,}81\,\mathrm{J/K} > 0$$
+
+   Zmrzovanje je spontano, čeprav entropija vode pade.
 
 ### Naloga 2
 
@@ -300,9 +373,19 @@ Po šaržni reakciji (reaktor napolnimo, izpraznimo in začnemo znova) ostane $1
 
 $$W_\mathrm{max} = mc\left[(T_1 - T_0) - T_0\ln\frac{T_1}{T_0}\right]$$
 
-3. Oddana toplota vode: $1000 \cdot 4180 \cdot 75\,\mathrm{J} = 313{,}5\,\mathrm{MJ}$.
-4. Delež za okolico: $288{,}15 \cdot 1000 \cdot 4180 \cdot \ln\frac{363{,}15}{288{,}15}\,\mathrm{J} \approx 278{,}6\,\mathrm{MJ}$.
-5. $W_\mathrm{max} = 313{,}5\,\mathrm{MJ} - 278{,}6\,\mathrm{MJ} = 34{,}9\,\mathrm{MJ}$, približno $9{,}7\,\mathrm{kWh}$.
+3. Oddana toplota vode:
+
+   $$1000 \cdot 4180 \cdot 75\,\mathrm{J} = 313{,}5\,\mathrm{MJ}$$
+
+4. Delež za okolico:
+
+   $$288{,}15 \cdot 1000 \cdot 4180 \cdot \ln\frac{363{,}15}{288{,}15}\,\mathrm{J} \approx 278{,}6\,\mathrm{MJ}$$
+
+5. Največje delo je
+
+   $$W_\mathrm{max} = 313{,}5\,\mathrm{MJ} - 278{,}6\,\mathrm{MJ} = 34{,}9\,\mathrm{MJ}$$
+
+   To je približno $9{,}7\,\mathrm{kWh}$.
 6. Odgovor: dobimo največ $34{,}9\,\mathrm{MJ}$, torej $11{,}1\,\%$ toplote. Carnotova meja $20{,}7\,\%$ velja le za prvi joule; ko se voda ohlaja, se vroča temperatura niža in vsak naslednji joule je manj vreden.
 
 ### Naloga 3

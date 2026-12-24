@@ -73,7 +73,11 @@ Zapis je spet »izhod je nekaj krat vhod«. Na mestu števila $K$ zdaj stoji fun
 
 $$G(s) = \frac{Y(s)}{U(s)}$$
 
-Enačbi $a_n y^{(n)} + \dots + a_0 y = b_m u^{(m)} + \dots + b_0 u$ pripada ulomek dveh polinomov
+Enačbi
+
+$$a_n y^{(n)} + \dots + a_0 y = b_m u^{(m)} + \dots + b_0 u$$
+
+pripada ulomek dveh polinomov
 
 $$G(s) = \frac{b_m s^m + \dots + b_1 s + b_0}{a_n s^n + \dots + a_1 s + a_0}$$
 
@@ -89,7 +93,9 @@ $$p = -\frac{1}{T}$$
 
 Da ločimo njuni vlogi, damo na vhod stopnico velikosti $u_0$: vhod ob $t = 0$ skoči z $0$ na $u_0$ in tam ostane, torej je $U(s) = u_0/s$. Izhod razcepimo na parcialna ulomka:
 
-$$Y(s) = \frac{K u_0}{s(Ts + 1)} = K u_0\left(\frac{1}{s} - \frac{1}{s + 1/T}\right)$$
+$$Y(s) = \frac{K u_0}{s(Ts + 1)}$$
+
+$$Y(s) = K u_0\left(\frac{1}{s} - \frac{1}{s + 1/T}\right)$$
 
 S tabelo preberemo **odziv na stopnico**:
 
@@ -137,7 +143,7 @@ Kam gre izhod, včasih preberemo kar iz $Y(s)$, brez inverzne transformacije.
 
 $$\lim_{t \to \infty} y(t) = \lim_{s \to 0} s\,Y(s)$$
 
-Za stopnico $U(s) = u_0/s$ in sistem s samimi poli v levi polravnini dobimo $y(\infty) = G(0)\,u_0$. Pogoja ne smeš izpustiti. Pri $G(s) = \dfrac{1}{s - 1}$ bi formula dala $-u_0$, pravi odziv $u_0(e^t - 1)$ pa raste čez vse meje.
+Za stopnico $U(s) = u_0/s$ in sistem s samimi poli v levi polravnini dobimo $y(\infty) = G(0)\,u_0$. Pogoja ne smeš izpustiti. Pri $G(s) = 1/(s - 1)$ bi formula dala $-u_0$, pravi odziv $u_0(e^t - 1)$ pa raste čez vse meje.
 
 ### Četrta razlika: poli so lahko kompleksni
 
@@ -223,13 +229,17 @@ Statični element sinusno nihanje poveča $K$-krat, naj bo počasno ali hitro. D
 
 **Izrek (o frekvenčnem odzivu).** Naj bo sistem s pravilno racionalno funkcijo $G$ stabilen in $u(t) = A\sin\omega t$. Ko prehodni pojav zamre, je izhod nihanje z **isto** frekvenco:
 
-$$y(t) = A\,|G(\mathrm{j}\omega)|\,\sin(\omega t + \varphi), \qquad \varphi = \arg G(\mathrm{j}\omega)$$
+$$y(t) = A\,|G(\mathrm{j}\omega)|\,\sin(\omega t + \varphi)$$
 
-**Dokaz.** Vzemimo vhod $A e^{\mathrm{j}\omega t}$ s transformiranko $\dfrac{A}{s - \mathrm{j}\omega}$. Število $\mathrm{j}\omega$ ni pol $G$, zato je v razcepu $Y$ na parcialne ulomke natanko en člen s tem polom, $\dfrac{A\,G(\mathrm{j}\omega)}{s - \mathrm{j}\omega}$. Vsi drugi členi pripadajo polom $G$ z negativnim realnim delom in zamrejo. Ostane $A\,G(\mathrm{j}\omega)e^{\mathrm{j}\omega t} = A\,|G(\mathrm{j}\omega)|\,e^{\mathrm{j}(\omega t + \varphi)}$. Koeficienti sistema so realni, zato imaginarnemu delu vhoda, $A\sin\omega t$, pripada imaginarni del izhoda. $\blacksquare$
+$$\varphi = \arg G(\mathrm{j}\omega)$$
+
+**Dokaz.** Vzemimo vhod $A e^{\mathrm{j}\omega t}$ s transformiranko $A/(s - \mathrm{j}\omega)$. Število $\mathrm{j}\omega$ ni pol $G$, zato je v razcepu $Y$ na parcialne ulomke natanko en člen s tem polom, $A\,G(\mathrm{j}\omega)/(s - \mathrm{j}\omega)$. Vsi drugi členi pripadajo polom $G$ z negativnim realnim delom in zamrejo. Ostane $A\,G(\mathrm{j}\omega)e^{\mathrm{j}\omega t} = A\,|G(\mathrm{j}\omega)|\,e^{\mathrm{j}(\omega t + \varphi)}$. Koeficienti sistema so realni, zato imaginarnemu delu vhoda, $A\sin\omega t$, pripada imaginarni del izhoda. $\blacksquare$
 
 Funkcijo $G(\mathrm{j}\omega)$ imenujemo **frekvenčni odziv**. Na **Bodejevem diagramu** je frekvenca v logaritemskem merilu, ojačenje pa v decibelih, $20\log_{10}|G(\mathrm{j}\omega)|$; drugi del diagrama kaže fazo $\varphi$. Za prvi red dobimo
 
-$$|G(\mathrm{j}\omega)| = \frac{K}{\sqrt{1 + \omega^2T^2}}, \qquad \varphi = -\arctan\omega T$$
+$$|G(\mathrm{j}\omega)| = \frac{K}{\sqrt{1 + \omega^2T^2}}$$
+
+$$\varphi = -\arctan\omega T$$
 
 Pri **lomni frekvenci** $\omega = 1/T$ amplituda pade na $1/\sqrt{2} \approx 0{,}707$ statične, to je za $3\,\mathrm{dB}$, izhod pa zaostaja za $45^\circ$. Daleč nad njo vsaka desetkrat višja frekvenca vzame še $20\,\mathrm{dB}$. Lomna frekvenca je kar oddaljenost pola od izhodišča: pogon A ima $2{,}5\,\mathrm{rad/s}$, pogon B $10\,\mathrm{rad/s}$. Graf kaže ojačenji pogonov glede na njuni statični, zato se obe krivulji začneta pri $0\,\mathrm{dB}$.
 
@@ -258,7 +268,7 @@ napis: 2; -19 | pogon B | desno | oranžna
 podnapis: Hitrejši pogon sledi tudi višjim frekvencam
 :::
 
-Pri drugem redu brez ničel in z malo dušenja amplituda najprej naraste, preden pade. Imenovalec $|G(\mathrm{j}\omega)|$ je najmanjši pri $\omega^2 = \omega_0^2(1 - 2\zeta^2)$, če je $\zeta < 1/\sqrt{2}$. To je **resonanca**; vrh je $\dfrac{1}{2\zeta\sqrt{1 - \zeta^2}}$-krat višji od statičnega ojačenja.
+Pri drugem redu brez ničel in z malo dušenja amplituda najprej naraste, preden pade. Imenovalec $|G(\mathrm{j}\omega)|$ je najmanjši pri $\omega^2 = \omega_0^2(1 - 2\zeta^2)$, če je $\zeta < 1/\sqrt{2}$. To je **resonanca**; vrh je $1/(2\zeta\sqrt{1 - \zeta^2})$-krat višji od statičnega ojačenja.
 
 **Kaj delajo ničle?** Stabilnosti ne spremenijo, spremenijo pa obliko odziva. Če ima $G$ ničlo $\mathrm{j}\omega$, nihanja s to frekvenco sploh ne prepusti; tako deluje zaporni filter za omrežni brum. Realna ničla $z \ne 0$ prinese faktor $1 - s/z$, zato odzivu $y$ brez ničle prišteje $-y'(t)/z$. Ničla v levi polravnini odziv pospeši in lahko povzroči prenihaj tudi pri realnih polih, ničla v desni pa izhod najprej potisne v napačno smer.
 
@@ -304,7 +314,7 @@ $$\frac{Y(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$
 Poli zaprte zanke so rešitve **karakteristične enačbe** $1 + GH = 0$, ne poli $G$. Povratna zveza zato lahko pole premakne: počasen sistem pohitri, neprevidna nastavitev pa stabilnega naredi nestabilnega.
 
 :::premisli
-Motor s prenosno funkcijo $\dfrac{20}{0{,}4s + 1}$ zapreš v povratno zvezo s $H = 1$ in ojačevalnikom $K_r = 0{,}15$ pred motorjem. Ali bo zanka hitrejša ali počasnejša od samega motorja? Napovej, nato izračunaj pol.
+Motor s prenosno funkcijo $20/(0{,}4s + 1)$ zapreš v povratno zvezo s $H = 1$ in ojačevalnikom $K_r = 0{,}15$ pred motorjem. Ali bo zanka hitrejša ali počasnejša od samega motorja? Napovej, nato izračunaj pol.
 ---
 Hitrejša. Karakteristična enačba je $0{,}4s + 1 + 0{,}15 \cdot 20 = 0$, torej $0{,}4s + 4 = 0$ in $s = -10\,\mathrm{s^{-1}}$. Časovna konstanta pade z $0{,}4\,\mathrm{s}$ na $0{,}1\,\mathrm{s}$. Cena: potrebna je večja začetna napetost, statično ojačenje zanke pa je $3/4$, zato ostane trajna napaka.
 :::
@@ -336,16 +346,26 @@ $G(s) = \dfrac{K}{Ts + 1}$, $\quad \vartheta(t) = K P_0\left(1 - e^{-t/T}\right)
 
 **Rešitev:**
 
-1. Odvod nadomestimo z množenjem s $s$ in delimo s $h$, da dobimo standardno obliko: $G(s) = \dfrac{1/h}{(C/h)s + 1}$.
-2. Preberemo $K = \dfrac{1}{70} \approx 0{,}0143$ (v $\mathrm{K/W}$) in $T = \dfrac{210000}{70} = 3000$ (v sekundah, torej $50$ minut).
-3. Pol je $p = -\dfrac{1}{3000}$ (v $\mathrm{s^{-1}}$). Je negativen, sistem je stabilen, zato smemo uporabiti izrek o končni vrednosti.
-4. Končna razlika: $\vartheta(\infty) = G(0)\,P_0 = \dfrac{2800}{70} = 40$ (v kelvinih).
-5. Iz $1 - e^{-t/T} = 0{,}95$ sledi $e^{-t/T} = 0{,}05$, torej $t_{95} = T\ln 20 = 3000 \cdot \ln 20 \approx 8987$ sekund. To je pričakovanih $3T$.
+1. Odvod nadomestimo z množenjem s $s$ in delimo s $h$, da dobimo standardno obliko:
+
+   $$G(s) = \frac{1/h}{(C/h)s + 1}$$
+
+2. Preberemo $K = 1/70 \approx 0{,}0143$ (v $\mathrm{K/W}$) in $T = 210000/70 = 3000$ (v sekundah, torej $50$ minut).
+3. Pol je $p = -1/3000$ (v $\mathrm{s^{-1}}$). Je negativen, sistem je stabilen, zato smemo uporabiti izrek o končni vrednosti.
+4. Končna razlika (v kelvinih):
+
+   $$\vartheta(\infty) = G(0)\,P_0 = \frac{2800}{70} = 40$$
+
+5. Iz $1 - e^{-t/T} = 0{,}95$ sledi $e^{-t/T} = 0{,}05$, torej je čas (v sekundah)
+
+   $$t_{95} = T\ln 20 = 3000 \cdot \ln 20 \approx 8987$$
+
+   To je pričakovanih $3T$.
 6. Odgovor: voda se ustali $40\,\mathrm{K}$ nad okolico, $95\,\%$ te razlike doseže po približno $150$ minutah. Močnejši grelnik bi dal višjo končno temperaturo, časovna konstanta $50$ minut pa bi ostala.
 
 ### Primer 2: v koliko dneh se odplača hitrejši pol (proizvodnja)
 
-Pogona iz uvoda imata prenosni funkciji $G_A(s) = \dfrac{20}{0{,}4s + 1}$ in $G_B(s) = \dfrac{10}{0{,}1s + 1}$ (hitrost v $\mathrm{rad/s}$, napetost v $\mathrm{V}$). Robot po vsakem zagonu čaka, da se hitrost ustali v pasu $2\,\%$ okoli $120\,\mathrm{rad/s}$. Linija naredi $2000$ zagonov na dan, sekunda čakanja stane $0{,}01$ evra. Pogon A stane $600$, pogon B $1500$ evrov. Kolikšni napetosti potrebujeta in po koliko delovnih dneh se razlika v ceni povrne?
+Pogona iz uvoda imata prenosni funkciji $G_A(s) = 20/(0{,}4s + 1)$ in $G_B(s) = 10/(0{,}1s + 1)$ (hitrost v $\mathrm{rad/s}$, napetost v $\mathrm{V}$). Robot po vsakem zagonu čaka, da se hitrost ustali v pasu $2\,\%$ okoli $120\,\mathrm{rad/s}$. Linija naredi $2000$ zagonov na dan, sekunda čakanja stane $0{,}01$ evra. Pogon A stane $600$, pogon B $1500$ evrov. Kolikšni napetosti potrebujeta in po koliko delovnih dneh se razlika v ceni povrne?
 
 **Podatki:** $K_A = 20$ in $K_B = 10$ (v $\mathrm{rad/(V\,s)}$), $T_A = 0{,}4\,\mathrm{s}$, $T_B = 0{,}1\,\mathrm{s}$, $\omega_k = 120\,\mathrm{rad/s}$, $2000$ zagonov na dan, $0{,}01$ evra na sekundo, ceni $600$ in $1500$ evrov
 **Iščemo:** napetosti $u_A$, $u_B$ in število dni $n$
@@ -356,11 +376,11 @@ $\omega_k = K u_0$, $\quad t_{2\%} = T\ln 50$
 
 **Rešitev:**
 
-1. Napetosti: $u_A = \dfrac{120}{20} = 6$ in $u_B = \dfrac{120}{10} = 12$ (v voltih). Manjše ojačenje popravimo z večjo napetostjo.
+1. Napetosti: $u_A = 120/20 = 6$ in $u_B = 120/10 = 12$ (v voltih). Manjše ojačenje popravimo z večjo napetostjo.
 2. Umiritvena časa iz $e^{-t/T} = 0{,}02$: $t_A = 0{,}4 \cdot \ln 50 \approx 1{,}565$ in $t_B = 0{,}1 \cdot \ln 50 \approx 0{,}391$ (v sekundah).
 3. Pogon B prihrani pri zagonu $0{,}3 \cdot \ln 50 \approx 1{,}174$ sekunde, ker se odštejeta časovni konstanti.
 4. Dnevni prihranek: $2000 \cdot 1{,}174 \cdot 0{,}01 = 23{,}48$ evra.
-5. Razlika cen je $900$ evrov, zato je $n = \dfrac{900}{23{,}48} \approx 38{,}3$.
+5. Razlika cen je $900$ evrov, zato je $n = 900/23{,}48 \approx 38{,}3$.
 6. Odgovor: pogona potrebujeta $6\,\mathrm{V}$ in $12\,\mathrm{V}$; dražji pogon B se povrne v 39. delovnem dnevu. Pri linijah z malo zagoni bi bila odločitev lahko obratna.
 
 ### Primer 3: miza merilnega stroja (konstrukterstvo, izpitna raven)
@@ -371,26 +391,39 @@ Miza merilnega stroja z maso $m = 2\,\mathrm{kg}$ je pritrjena z upogibnimi vzme
 **Iščemo:** $G(s)$, $p_{1,2}$, $\zeta$, $x(\infty)$, $M_p$, $t_p$, $x_{max}$, $x(t)$, kritični $d_k$
 
 :::formula
-$m x'' + d x' + k x = F$, $\quad M_p = e^{-\pi\sigma/\omega_d}$, $\quad t_p = \dfrac{\pi}{\omega_d}$
+$m x'' + d x' + k x = F$, $\quad M_p = e^{-\pi\sigma/\omega_d}$, $\quad t_p = \pi/\omega_d$
 :::
 
 **Rešitev:**
 
-1. (a) Transformacija da $(2s^2 + 80s + 4000)X = F$, zato je $G(s) = \dfrac{1}{2s^2 + 80s + 4000} = \dfrac{0{,}5}{s^2 + 40s + 2000}$.
-2. Imenovalec dopolnimo do kvadrata: $s^2 + 40s + 2000 = (s + 20)^2 + 1600$. Pola sta $p_{1,2} = -20 \pm 40\mathrm{j}$ (v $\mathrm{s^{-1}}$), torej $\sigma = 20$ in $\omega_d = 40$.
-3. Lastna frekvenca je $\omega_0 = \sqrt{2000} \approx 44{,}72$, razmernik dušenja $\zeta = \dfrac{20}{44{,}72} \approx 0{,}447$. Ker je med $0$ in $1$, pričakujemo prenihaj.
-4. (b) Sistem je stabilen, zato je $x(\infty) = G(0)\,F_0 = \dfrac{20}{4000} = 0{,}005$ (v metrih).
-5. Prenihaj: $M_p = e^{-\pi \cdot 20/40} \approx 0{,}208$. Vrh je ob $t_p = \dfrac{\pi}{40} \approx 0{,}0785$ sekunde.
+1. (a) Transformacija da $(2s^2 + 80s + 4000)X = F$, zato je
+
+   $$G(s) = \frac{1}{2s^2 + 80s + 4000} = \frac{0{,}5}{s^2 + 40s + 2000}$$
+
+2. Imenovalec dopolnimo do kvadrata:
+
+   $$s^2 + 40s + 2000 = (s + 20)^2 + 1600$$
+
+   Pola sta $p_{1,2} = -20 \pm 40\mathrm{j}$ (v $\mathrm{s^{-1}}$), torej $\sigma = 20$ in $\omega_d = 40$.
+3. Lastna frekvenca je $\omega_0 = \sqrt{2000} \approx 44{,}72$, razmernik dušenja $\zeta = 20/44{,}72 \approx 0{,}447$. Ker je med $0$ in $1$, pričakujemo prenihaj.
+4. (b) Sistem je stabilen, zato je končni odmik (v metrih)
+
+   $$x(\infty) = G(0)\,F_0 = \frac{20}{4000} = 0{,}005$$
+
+5. Prenihaj: $M_p = e^{-\pi \cdot 20/40} \approx 0{,}208$. Vrh je ob $t_p = \pi/40 \approx 0{,}0785$ sekunde.
 6. Višina vrha: $x_{max} = 5 \cdot (1 + 0{,}208) = 6{,}04$ (v milimetrih).
-7. V splošni odziv vstavimo $\sigma/\omega_d = 0{,}5$. V milimetrih je $x(t) = 5\left[1 - e^{-20t}\left(\cos 40t + 0{,}5\sin 40t\right)\right]$.
+7. V splošni odziv vstavimo $\sigma/\omega_d = 0{,}5$. V milimetrih je
+
+   $$x(t) = 5\left[1 - e^{-20t}\left(\cos 40t + 0{,}5\sin 40t\right)\right]$$
+
 8. (c) Brez prenihaja in najhitreje je pri $\zeta = 1$. Iz $d^2 = 4mk$ sledi $d_k = 2\sqrt{2 \cdot 4000} \approx 178{,}9$ (v $\mathrm{N\,s/m}$).
 9. Odgovor: miza se ustali pri $5{,}0\,\mathrm{mm}$, prej pa po $0{,}079\,\mathrm{s}$ doseže $6{,}04\,\mathrm{mm}$ ($20{,}8\,\%$ prenihaja). Za odziv brez prenihaja bi potrebovali dušilnik s približno $179\,\mathrm{N\,s/m}$.
 
 ### Primer 4: robotski sklep, zdaj ti
 
-Zasuk sklepa majhnega robota opisuje $G(s) = \dfrac{4}{s(s + 8)}$ (kot v $\mathrm{rad}$, napetost v $\mathrm{V}$). Pred motor postavimo ojačevalnik $K_r > 0$ in zanko zapremo s $H = 1$: napetost je sorazmerna z razliko med želenim in izmerjenim kotom. Prijemalo ne sme zanihati čez cilj, sicer trči v izdelek. Kolikšen $K_r$ da najhitrejši odziv brez prenihaja?
+Zasuk sklepa majhnega robota opisuje $G(s) = 4/(s(s + 8))$ (kot v $\mathrm{rad}$, napetost v $\mathrm{V}$). Pred motor postavimo ojačevalnik $K_r > 0$ in zanko zapremo s $H = 1$: napetost je sorazmerna z razliko med želenim in izmerjenim kotom. Prijemalo ne sme zanihati čez cilj, sicer trči v izdelek. Kolikšen $K_r$ da najhitrejši odziv brez prenihaja?
 
-**Podatki:** $G(s) = \dfrac{4}{s(s + 8)}$, $H = 1$, regulator $K_r$
+**Podatki:** $G(s) = 4/(s(s + 8))$, $H = 1$, regulator $K_r$
 **Iščemo:** $K_r$ pri $\zeta = 1$ in pola zanke
 
 :::formula
@@ -414,7 +447,11 @@ Diskriminanta mora biti nič: $64 - 16K_r = 0$, torej $K_r = 4$ (v $\mathrm{V/ra
 - **»Večje ojačenje pomeni hitrejši sistem.«** Zamenjana sta $K$ in $T$. Pri višji krivulji se zdi, da se dviga hitreje, vendar ima tudi višji cilj. Hitrost odziva primerjaj po deležu končne vrednosti, torej po polih. (V povratni zvezi ojačenje na pole vpliva, a zato, ker spremeni karakteristično enačbo.)
 - **Pol prebran z napačnim predznakom.** Imenovalec $s + 5$ ima ničlo $-5$, ne $5$. Kdor pozabi enačiti z nič, stabilen sistem razglasi za nestabilnega.
 - **Izrek o končni vrednosti brez pogoja.** Formula pogosto vrne neko število tudi takrat, ko izhod pobegne v neskončnost. Najprej preveri pole, nato računaj limito.
-- **»Vsi koeficienti so pozitivni, torej je stabilen.«** To zadošča samo do drugega reda. Polinom $s^3 + s^2 + s + 6 = (s + 2)(s^2 - s + 3)$ ima same pozitivne koeficiente, a par ničel z realnim delom $0{,}5$.
+- **»Vsi koeficienti so pozitivni, torej je stabilen.«** To zadošča samo do drugega reda. Polinom
+
+  $$s^3 + s^2 + s + 6 = (s + 2)(s^2 - s + 3)$$
+
+  ima same pozitivne koeficiente, a par ničel z realnim delom $0{,}5$.
 - **Pol odprte zanke namesto zaprte.** Ko sistem zapreš v povratno zvezo, o stabilnosti odloča $1 + GH = 0$. Poli same $G$ povedo le, kako se je obnašal prej.
 
 ## Povzetek
@@ -452,33 +489,48 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti antene in zakasnitve ojačevalnika je prenosna funkcija od krmilnega signala do kota $G(s) = \dfrac{10}{s(s + 2)(s + 5)}$ (čas v sekundah). Kot vodi proporcionalni regulator z ojačenjem $K_r > 0$ v zanki z enotsko negativno povratno zvezo. (a) Za katere $K_r$ je zanka stabilna? (b) S kolikšno krožno frekvenco niha antena na meji stabilnosti in kolikšna je perioda? (c) Večji $K_r$ pomeni hitrejše sledenje satelitu, nihanje pa izgubo signala. Določi največji $K_r$, pri katerem so vsi poli še realni, in vse tri pole pri njem. (d) Kolikšna je pri tem $K_r$ končna vrednost kota, če želeni kot skoči za $1^\circ$?
+Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti antene in zakasnitve ojačevalnika je prenosna funkcija od krmilnega signala do kota $G(s) = 10/(s(s + 2)(s + 5))$ (čas v sekundah). Kot vodi proporcionalni regulator z ojačenjem $K_r > 0$ v zanki z enotsko negativno povratno zvezo. (a) Za katere $K_r$ je zanka stabilna? (b) S kolikšno krožno frekvenco niha antena na meji stabilnosti in kolikšna je perioda? (c) Večji $K_r$ pomeni hitrejše sledenje satelitu, nihanje pa izgubo signala. Določi največji $K_r$, pri katerem so vsi poli še realni, in vse tri pole pri njem. (d) Kolikšna je pri tem $K_r$ končna vrednost kota, če želeni kot skoči za $1^\circ$?
 
 **Rešitev:**
 
 1. (a) Karakteristična enačba: $s(s + 2)(s + 5) + 10K_r = 0$, torej $s^3 + 7s^2 + 10s + 10K_r = 0$.
 2. Hurwitzev kriterij: vsi koeficienti so pozitivni za $K_r > 0$, drugi pogoj pa zahteva $7 \cdot 10 > 10K_r$. Zanka je stabilna za $0 < K_r < 7$.
-3. (b) Pri $K_r = 7$ se polinom razstavi: $s^3 + 7s^2 + 10s + 70 = (s + 7)(s^2 + 10)$. Pola na imaginarni osi sta $\pm\mathrm{j}\sqrt{10}$.
-4. Krožna frekvenca je $\omega = \sqrt{10} \approx 3{,}16$ (v $\mathrm{rad/s}$), perioda $\dfrac{2\pi}{\sqrt{10}} \approx 1{,}99$ sekunde.
+3. (b) Pri $K_r = 7$ se polinom razstavi:
+
+   $$s^3 + 7s^2 + 10s + 70 = (s + 7)(s^2 + 10)$$
+
+   Pola na imaginarni osi sta $\pm\mathrm{j}\sqrt{10}$.
+4. Krožna frekvenca je $\omega = \sqrt{10} \approx 3{,}16$ (v $\mathrm{rad/s}$), perioda $2\pi/\sqrt{10} \approx 1{,}99$ sekunde.
 5. (c) Pri majhnem $K_r$ so vsi poli realni (pri $K_r = 0$ so $0$, $-2$ in $-5$). Z naraščanjem $K_r$ se prva dva približujeta in se združita v dvojni pol, nato postaneta kompleksna. V dvojnem polu je nič tudi odvod polinoma: $3s^2 + 14s + 10 = 0$.
-6. Rešitev med $-2$ in $0$ je $s_d = \dfrac{-14 + \sqrt{196 - 120}}{6} \approx -0{,}8804$. Druga rešitev, okoli $-3{,}79$, pripada negativnemu $K_r$ in odpade.
-7. Iz karakteristične enačbe je $K_r = -\dfrac{s_d(s_d + 2)(s_d + 5)}{10} \approx \dfrac{0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196}{10} \approx 0{,}406$.
+6. Rešitev med $-2$ in $0$ je
+
+   $$s_d = \frac{-14 + \sqrt{196 - 120}}{6} \approx -0{,}8804$$
+
+   Druga rešitev, okoli $-3{,}79$, pripada negativnemu $K_r$ in odpade.
+7. Iz karakteristične enačbe je
+
+   $$K_r = -\frac{s_d(s_d + 2)(s_d + 5)}{10} \approx \frac{0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196}{10} \approx 0{,}406$$
+
 8. Vsota polov je $-7$, zato je tretji pol $-7 + 2 \cdot 0{,}8804 = -5{,}2392$.
-9. (d) Zanka je stabilna in ima $\dfrac{Y}{R} = \dfrac{10K_r}{s^3 + 7s^2 + 10s + 10K_r}$. Pri $s = 0$ je razmerje $1$, zato je končna vrednost enaka želeni.
+9. (d) Zanka je stabilna in ima
+
+   $$\frac{Y}{R} = \frac{10K_r}{s^3 + 7s^2 + 10s + 10K_r}$$
+
+   Pri $s = 0$ je razmerje $1$, zato je končna vrednost enaka želeni.
 10. Odgovor: stabilna je za $0 < K_r < 7$; na meji niha s $3{,}16\,\mathrm{rad/s}$ (perioda $1{,}99\,\mathrm{s}$); največji $K_r$ s samimi realnimi poli je približno $0{,}406$, poli so $-0{,}880$ (dvojni) in $-5{,}24$ (v $\mathrm{s^{-1}}$); kot se ustali pri $1^\circ$ brez trajne napake, ker ima antena z motorjem pol v $0$.
 
 ### Naloga 2
 
-Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji, čas je v mikrosekundah: integrator z operacijskim ojačevalnikom, $G_1(s) = \dfrac{1}{s}$, in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = \dfrac{9}{s^2 + 9}$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
+Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji, čas je v mikrosekundah: integrator z operacijskim ojačevalnikom, $G_1(s) = 1/s$, in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = 9/(s^2 + 9)$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
 
 **Rešitev:**
 
 1. Definicija: sistem je BIBO stabilen, če vsakemu omejenemu vhodu pri ničelnih začetnih pogojih pripada omejen izhod.
 2. Izrek: sistem s pravilno racionalno prenosno funkcijo v okrajšani obliki je BIBO stabilen natanko tedaj, ko imajo vsi poli negativen realni del.
-3. Integrator ima pol $0$, zato po izreku ni stabilen. Omejen vhod $u = 1$ da $Y = \dfrac{1}{s^2}$, torej $y(t) = t$, kar ni omejeno.
+3. Integrator ima pol $0$, zato po izreku ni stabilen. Omejen vhod $u = 1$ da $Y = 1/s^2$, torej $y(t) = t$, kar ni omejeno.
 4. Krog ima pola $\pm 3\mathrm{j}$ z realnim delom nič, zato tudi ni stabilen. Vhod mora zadeti njegovo lastno frekvenco: vzamemo $u(t) = \cos 3t$. Izhod mora rešiti $y'' + 9y = 9\cos 3t$.
-5. Poskusimo $y(t) = \dfrac{3}{2}\,t\sin 3t$, za katero je $y(0) = 0$ in $y'(0) = 0$. Prvi odvod je $y' = \dfrac{3}{2}\sin 3t + \dfrac{9}{2}\,t\cos 3t$, drugi $y'' = 9\cos 3t - \dfrac{27}{2}\,t\sin 3t$.
-6. Ker je $9y = \dfrac{27}{2}\,t\sin 3t$, se člena s $t$ uničita in ostane $y'' + 9y = 9\cos 3t$. Amplituda $\dfrac{3}{2}t$ raste čez vse meje (resonanca).
+5. Poskusimo $y(t) = \frac{3}{2}\,t\sin 3t$, za katero je $y(0) = 0$ in $y'(0) = 0$. Prvi odvod je $y' = \frac{3}{2}\sin 3t + \frac{9}{2}\,t\cos 3t$, drugi $y'' = 9\cos 3t - \frac{27}{2}\,t\sin 3t$.
+6. Ker je $9y = \frac{27}{2}\,t\sin 3t$, se člena s $t$ uničita in ostane $y'' + 9y = 9\cos 3t$. Amplituda $\frac{3}{2}t$ raste čez vse meje (resonanca).
 7. Na enotino stopnico pa se krog odzove z $y(t) = 1 - \cos 3t$, kar je omejeno.
 8. Odgovor: nobeno od vezij ni stabilno. Odziv kroga na stopnico je omejen, čeprav krog ni stabilen; definicija zahteva omejen izhod za *vsak* omejen vhod, zato en poskus stabilnosti ne dokaže, lahko pa jo ovrže. V resnici napetost omejijo izgube v žici in napajanje ojačevalnika, česar model ne vsebuje.
 
@@ -488,14 +540,34 @@ Piezoelektrični pozicioner (keramika, ki se pod napetostjo raztegne) premika le
 
 **Rešitev:**
 
-1. (a) Iz $M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ z logaritmom in kvadriranjem dobimo $(\ln M_p)^2(1 - \zeta^2) = \pi^2\zeta^2$. Ker je $\ln M_p < 0$, je pozitivna rešitev $\zeta = \dfrac{-\ln M_p}{\sqrt{\pi^2 + (\ln M_p)^2}}$.
-2. (b) Ojačenje: $K = \dfrac{8}{2} = 4$ (v $\mathrm{\mu m/V}$).
-3. Prenihaj: $M_p = \dfrac{10 - 8}{8} = 0{,}25$, zato je $\zeta = \dfrac{1{,}3863}{\sqrt{\pi^2 + 1{,}3863^2}} \approx 0{,}404$.
-4. Iz časa vrha: $\omega_d = \dfrac{\pi}{0{,}050} \approx 62{,}83$ (v $\mathrm{rad/s}$).
-5. Realni del pola: $\sigma = \dfrac{-\ln M_p}{t_p} = \dfrac{1{,}3863}{0{,}050} \approx 27{,}73$. Potem je $\omega_0 = \sqrt{62{,}83^2 + 27{,}73^2} \approx 68{,}68$.
-6. Imenovalec: $2\sigma \approx 55{,}5$ in $\omega_0^2 \approx 4717$, števec $K\omega_0^2 \approx 18\,870$. Prenosna funkcija je $G(s) \approx \dfrac{18\,870}{s^2 + 55{,}5s + 4717}$.
-7. (c) Umiritveni čas: približno $\dfrac{4}{27{,}73} \approx 0{,}144$ sekunde.
-8. (d) Pri $s = \mathrm{j}\omega_0$ se v imenovalcu $s^2$ in $\omega_0^2$ uničita: $G(\mathrm{j}\omega_0) = \dfrac{K\omega_0^2}{2\zeta\omega_0 \cdot \mathrm{j}\omega_0} = \dfrac{K}{2\zeta\,\mathrm{j}}$. Absolutna vrednost je $\dfrac{4}{2 \cdot 0{,}404} \approx 4{,}95$ (v $\mathrm{\mu m/V}$), faza $-90^\circ$. Amplituda leče je $2 \cdot 4{,}95 = 9{,}9$ (v $\mathrm{\mu m}$).
+1. (a) Iz $M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ z logaritmom in kvadriranjem dobimo $(\ln M_p)^2(1 - \zeta^2) = \pi^2\zeta^2$. Ker je $\ln M_p < 0$, je pozitivna rešitev
+
+   $$\zeta = \frac{-\ln M_p}{\sqrt{\pi^2 + (\ln M_p)^2}}$$
+
+2. (b) Ojačenje: $K = 8/2 = 4$ (v $\mathrm{\mu m/V}$).
+3. Prenihaj: $M_p = (10 - 8)/8 = 0{,}25$, zato je
+
+   $$\zeta = \frac{1{,}3863}{\sqrt{\pi^2 + 1{,}3863^2}} \approx 0{,}404$$
+
+4. Iz časa vrha: $\omega_d = \pi/0{,}050 \approx 62{,}83$ (v $\mathrm{rad/s}$).
+5. Realni del pola:
+
+   $$\sigma = \frac{-\ln M_p}{t_p} = \frac{1{,}3863}{0{,}050} \approx 27{,}73$$
+
+   Potem je
+
+   $$\omega_0 = \sqrt{62{,}83^2 + 27{,}73^2} \approx 68{,}68$$
+
+6. Imenovalec: $2\sigma \approx 55{,}5$ in $\omega_0^2 \approx 4717$, števec $K\omega_0^2 \approx 18\,870$. Prenosna funkcija je
+
+   $$G(s) \approx \frac{18\,870}{s^2 + 55{,}5s + 4717}$$
+
+7. (c) Umiritveni čas: približno $4/27{,}73 \approx 0{,}144$ sekunde.
+8. (d) Pri $s = \mathrm{j}\omega_0$ se v imenovalcu $s^2$ in $\omega_0^2$ uničita:
+
+   $$G(\mathrm{j}\omega_0) = \frac{K\omega_0^2}{2\zeta\omega_0 \cdot \mathrm{j}\omega_0} = \frac{K}{2\zeta\,\mathrm{j}}$$
+
+   Absolutna vrednost je $4/(2 \cdot 0{,}404) \approx 4{,}95$ (v $\mathrm{\mu m/V}$), faza $-90^\circ$. Amplituda leče je $2 \cdot 4{,}95 = 9{,}9$ (v $\mathrm{\mu m}$).
 9. Odgovor: $K = 4\,\mathrm{\mu m/V}$, $\zeta \approx 0{,}40$, $\omega_0 \approx 68{,}7\,\mathrm{rad/s}$. Za $10$ pomikov na sekundo bi smel pomik trajati največ $0{,}10\,\mathrm{s}$, naprava pa potrebuje okoli $0{,}14\,\mathrm{s}$, zato brez dodatnega dušenja ali regulacije ne zmore. Pri sinusni napetosti s frekvenco $\omega_0$ leča niha z amplitudo približno $9{,}9\,\mathrm{\mu m}$, več kot bi dala enaka stalna napetost, in zaostaja za četrt nihaja.
 
 ## Drugače: Na sliki
@@ -677,6 +749,8 @@ c | konstantni del prenosne funkcije | |
 \mathrm{j} | imaginarna enota | \mathrm{j}^2 = -1 | –
 \vartheta | temperaturna razlika do okolice | | K
 P_0 | moč grelnika | | W
+C | toplotna kapaciteta vode in posode | | J/K
+h | toplotni tok skozi steno na kelvin razlike | | W/K
 \omega_k | zahtevana končna hitrost | \omega_k = K u_0 | rad/s
 t_{2\%} | umiritveni čas za pas $2\,\%$ | t_{2\%} = T\ln 50 | s
 x | odmik mize | | m

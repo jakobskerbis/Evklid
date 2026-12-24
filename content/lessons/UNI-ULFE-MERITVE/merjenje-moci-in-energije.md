@@ -42,7 +42,11 @@ $$P = \frac{1}{T}\int_0^T u(t)\,i(t)\,dt$$
 
 Enota je vat ($\mathrm{W}$). **Navidezna moč** je $S = UI$, kjer sta $U$ in $I$ efektivni vrednosti; enota je voltamper ($\mathrm{VA}$). Razmerje $P/S$ se imenuje **faktor moči**.
 
-**Izpeljava za sinusni veličini.** Naj bo $u = \sqrt{2}\,U\sin\omega t$ in $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Zveza $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$ da
+**Izpeljava za sinusni veličini.** Naj bo $u = \sqrt{2}\,U\sin\omega t$ in $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Iz zveze
+
+$$2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$$
+
+sledi
 
 $$p(t) = UI\cos\varphi - UI\cos(2\omega t - \varphi)$$
 
@@ -268,12 +272,12 @@ $P = k_W\,\alpha$, $\quad k_W = \dfrac{U_n I_n}{N_d}$, $\quad S = UI$, $\quad Q 
 
 **Rešitev:**
 
-1. Konstanta: $k_W = \dfrac{300 \cdot 5}{150} = 10$ vatov na razdelek.
+1. Konstanta: $k_W = 300 \cdot 5/150 = 10$ vatov na razdelek.
 2. Delovna moč: $P = 10 \cdot 84 = 840$ vatov.
 3. Navidezna moč: $S = 230 \cdot 4{,}60 = 1058$ voltamperov.
-4. Faktor moči: $\cos\varphi = \dfrac{840}{1058} \approx 0{,}794$.
+4. Faktor moči: $\cos\varphi = 840/1058 \approx 0{,}794$.
 5. Jalova moč pri sinusnih veličinah: $Q = \sqrt{1058^2 - 840^2} \approx 643$ varov.
-6. Polni odklon pomeni $1500\,\mathrm{W}$, zato je $\Delta P = 0{,}005 \cdot 1500 = 7{,}5$ vata, kar je $\dfrac{7{,}5}{840} \approx 0{,}0089$ odčitka.
+6. Polni odklon pomeni $1500\,\mathrm{W}$, zato je $\Delta P = 0{,}005 \cdot 1500 = 7{,}5$ vata, kar je $7{,}5/840 \approx 0{,}0089$ odčitka.
 7. Odgovor: $P = 840\,\mathrm{W}$, $S = 1058\,\mathrm{VA}$, $Q \approx 643\,\mathrm{var}$, $\cos\varphi \approx 0{,}79$. Mejni pogrešek je $7{,}5\,\mathrm{W}$ oziroma $0{,}9\,\%$ izmerjene vrednosti; pri manjšem odklonu bi bil relativno večji.
 
 ### Primer 2: sončna elektrarna in števec z lučko (okolje)
@@ -289,12 +293,12 @@ $P = \dfrac{n}{c\,t}$, $\quad W = Pt$
 
 **Rešitev:**
 
-1. Energija v času merjenja: $\dfrac{25}{1000} = 0{,}025$ kilovatne ure.
-2. Čas v urah: $\dfrac{60}{3600} = \dfrac{1}{60}$ ure.
+1. Energija v času merjenja: $25/1000 = 0{,}025$ kilovatne ure.
+2. Čas v urah: $60/3600 = 1/60$ ure.
 3. Moč: $P = 0{,}025 \cdot 60 = 1{,}5$ kilovata.
 4. Energija v šestih urah: $W = 1{,}5 \cdot 6 = 9$ kilovatnih ur, kar je $9 \cdot 3{,}6 = 32{,}4$ megajoula.
 5. Prihranek: $9 \cdot 0{,}25 = 2{,}25$ kilograma.
-6. $P$ je obratno sorazmeren s časom, zato je relativni pogrešek enak kot pri času: $\dfrac{0{,}3}{60} = 0{,}005$.
+6. $P$ je obratno sorazmeren s časom, zato je relativni pogrešek enak kot pri času: $0{,}3/60 = 0{,}005$.
 7. Odgovor: elektrarna oddaja $1{,}5\,\mathrm{kW}$ (na $0{,}5\,\%$ natančno zaradi merjenja časa), v šestih urah odda $9\,\mathrm{kWh}$ in prihrani $2{,}25\,\mathrm{kg}$ $\mathrm{CO_2}$. Štejemo razmike med utripi, ne utripov: teh je eden več.
 
 ### Primer 3: črpalka na čistilni napravi (avtomatika, izpitna raven)
@@ -312,13 +316,27 @@ $P = P_1 + P_3$, $\quad Q = \sqrt{3}\,(P_3 - P_1)$, $\quad I = \dfrac{P}{\sqrt{3
 
 1. (a) Moč: $P = 1{,}20 + 4{,}80 = 6{,}00$ kilovata.
 2. Jalova moč: $Q = \sqrt{3} \cdot 3{,}60 \approx 6{,}235$ kilovara.
-3. Navidezna moč: $S = \sqrt{6{,}00^2 + 6{,}235^2} \approx 8{,}653$ kilovoltampera, zato je $\cos\varphi = \dfrac{6{,}00}{8{,}653} \approx 0{,}693$.
-4. Tok: $I = \dfrac{8653}{\sqrt{3} \cdot 400} \approx 12{,}49$ ampera.
+3. Navidezna moč (v kilovoltamperih):
+
+   $$S = \sqrt{6{,}00^2 + 6{,}235^2} \approx 8{,}653$$
+
+   Zato je $\cos\varphi = 6{,}00/8{,}653 \approx 0{,}693$.
+4. Tok: $I = 8653/(\sqrt{3} \cdot 400) \approx 12{,}49$ ampera.
 5. (b) Pri $\cos\varphi' = 0{,}95$ je $\tan\varphi' \approx 0{,}3287$ in dovoljena jalova moč $6{,}00 \cdot 0{,}3287 \approx 1{,}972$ kilovara.
 6. Kondenzatorji dajo razliko: $Q_C = 6{,}235 - 1{,}972 = 4{,}263$ kilovara. Delovna moč motorja se ne spremeni.
-7. Novi tok: $I' = \dfrac{6000}{\sqrt{3} \cdot 400 \cdot 0{,}95} \approx 9{,}12$ ampera.
-8. (c) Izgube so sorazmerne s kvadratom toka: $\left(\dfrac{9{,}12}{12{,}49}\right)^2 \approx 0{,}533$.
-9. (d) Vsota ostane $6{,}00\,\mathrm{kW}$, razlika postane $\dfrac{1{,}972}{\sqrt{3}} \approx 1{,}139$ kilovata. Zato je $P_3' = \dfrac{6{,}00 + 1{,}139}{2} \approx 3{,}57$ in $P_1' = \dfrac{6{,}00 - 1{,}139}{2} \approx 2{,}43$ kilovata.
+7. Novi tok (v amperih):
+
+   $$I' = \frac{6000}{\sqrt{3} \cdot 400 \cdot 0{,}95} \approx 9{,}12$$
+
+8. (c) Izgube so sorazmerne s kvadratom toka: $(9{,}12/12{,}49)^2 \approx 0{,}533$.
+9. (d) Vsota ostane $6{,}00\,\mathrm{kW}$, razlika postane $1{,}972/\sqrt{3} \approx 1{,}139$ kilovata. Zato je (v kilovatih)
+
+   $$P_3' = \frac{6{,}00 + 1{,}139}{2} \approx 3{,}57$$
+
+   in
+
+   $$P_1' = \frac{6{,}00 - 1{,}139}{2} \approx 2{,}43$$
+
 10. Odgovor: motor jemlje $6{,}00\,\mathrm{kW}$ in $6{,}24\,\mathrm{kvar}$ pri $\cos\varphi \approx 0{,}69$ in $12{,}5\,\mathrm{A}$. S kondenzatorji za $4{,}26\,\mathrm{kvar}$ tok pade na $9{,}1\,\mathrm{A}$, izgube v kablu na $53\,\%$, vatmetra pa pokažeta $2{,}43\,\mathrm{kW}$ in $3{,}57\,\mathrm{kW}$.
 
 ### Primer 4: vreteno v prostem teku, zdaj ti (mehatronika)
@@ -341,7 +359,15 @@ $P_1 = U_L I\cos(\varphi + 30^\circ)$, $\quad P_3 = U_L I\cos(\varphi - 30^\circ
 :::premisli
 Kolikšni so $P_1$, $P_3$ in $P$?
 ---
-$P_1 = 2000\cos 100^\circ \approx -347\,\mathrm{W}$ in $P_3 = 2000\cos 40^\circ \approx 1532\,\mathrm{W}$. Moč je $P \approx 1185\,\mathrm{W}$. Preizkus: $\sqrt{3} \cdot 2000 \cdot \cos 70^\circ \approx 1185\,\mathrm{W}$. Kdor negativni predznak spregleda, dobi $1879\,\mathrm{W}$, skoraj $60\,\%$ preveč.
+Odčitka sta
+
+$$P_1 = 2000\cos 100^\circ \approx -347\,\mathrm{W}$$
+
+in
+
+$$P_3 = 2000\cos 40^\circ \approx 1532\,\mathrm{W}$$
+
+Moč je $P \approx 1185\,\mathrm{W}$. Preizkus: $\sqrt{3} \cdot 2000 \cdot \cos 70^\circ \approx 1185\,\mathrm{W}$. Kdor negativni predznak spregleda, dobi $1879\,\mathrm{W}$, skoraj $60\,\%$ preveč.
 :::
 
 ## Pogoste napake
@@ -391,14 +417,14 @@ V delavnici za toplotno obdelavo kovin so na trivodno omrežje z medfazno napeto
 **Rešitev:**
 
 1. (a) Podčrtana črka pomeni kazalec: velikost in kot, zapisan za znakom $\angle$. Kot nič izberemo pri $\underline U_{12} = 400\,\mathrm{V}\angle 0^\circ$. Potem je $\underline U_{23} = 400\,\mathrm{V}\angle{-120^\circ}$ in $\underline U_{31} = 400\,\mathrm{V}\angle 120^\circ$, zato je $\underline U_{13} = 400\,\mathrm{V}\angle{-60^\circ}$.
-2. Tok grelnika je v fazi z $\underline U_{12}$ in ima velikost $\dfrac{400}{80} = 5$ amperov. To je tok v L1: $\underline I_1 = 5\,\mathrm{A}\angle 0^\circ$.
-3. Tok dušilke ima velikost $\dfrac{400}{100} = 4$ ampere in zaostaja za $\underline U_{23}$ za $90^\circ$: $\underline I_{23} = 4\,\mathrm{A}\angle{-210^\circ}$.
+2. Tok grelnika je v fazi z $\underline U_{12}$ in ima velikost $400/80 = 5$ amperov. To je tok v L1: $\underline I_1 = 5\,\mathrm{A}\angle 0^\circ$.
+3. Tok dušilke ima velikost $400/100 = 4$ ampere in zaostaja za $\underline U_{23}$ za $90^\circ$: $\underline I_{23} = 4\,\mathrm{A}\angle{-210^\circ}$.
 4. Prvi vatmeter: kot med $\underline U_{13}$ in $\underline I_1$ je $60^\circ$, zato je $P_1 = 400 \cdot 5 \cdot 0{,}5 = 1000$ vatov.
 5. Drugi vatmeter meri $\underline U_{23}$ in tok $\underline I_2 = \underline I_{23} - \underline I_1$. Prispevek dušilke je nič (kot $90^\circ$). Prispevek grelnika je $-400 \cdot 5 \cdot \cos 120^\circ = 1000$ vatov.
 6. Skupna moč: $P = 1000 + 1000 = 2000$ vatov.
-7. (b) Moč porablja samo grelnik: $\dfrac{400^2}{80} = 2000$ vatov. Ujema se.
-8. Razlika odčitkov je nič, zato bi formula za simetrično breme dala $Q = 0$. Resnična jalova moč dušilke je $\dfrac{400^2}{100} = 1600$ varov. Formula tu ne velja, ker breme ni simetrično.
-9. (c) Števec izmeri $\dfrac{50}{500} = 0{,}1$ kilovatne ure v $178\,\mathrm{s}$, kar ustreza moči $\dfrac{0{,}1 \cdot 3600}{178} \approx 2{,}022$ kilovata. Odstopanje je približno $22\,\mathrm{W}$ oziroma $1{,}1\,\%$.
+7. (b) Moč porablja samo grelnik: $400^2/80 = 2000$ vatov. Ujema se.
+8. Razlika odčitkov je nič, zato bi formula za simetrično breme dala $Q = 0$. Resnična jalova moč dušilke je $400^2/100 = 1600$ varov. Formula tu ne velja, ker breme ni simetrično.
+9. (c) Števec izmeri $50/500 = 0{,}1$ kilovatne ure v $178\,\mathrm{s}$, kar ustreza moči $0{,}1 \cdot 3600/178 \approx 2{,}022$ kilovata. Odstopanje je približno $22\,\mathrm{W}$ oziroma $1{,}1\,\%$.
 10. Prava moč je zaradi vatmetrov znana le na $\pm 16\,\mathrm{W}$, torej je med $1984\,\mathrm{W}$ in $2016\,\mathrm{W}$. Glede na $2016\,\mathrm{W}$ je pogrešek števca samo okoli $0{,}3\,\%$.
 11. Odgovor: vatmetra kažeta po $1000\,\mathrm{W}$, skupna moč je $2000\,\mathrm{W}$, jalova moč pa $1600\,\mathrm{var}$ in ne nič. Neustreznosti števca s to meritvijo ne moreš dokazati, čeprav izmerjeno odstopanje presega $1\,\%$; potrebuješ točnejši referenčni merilnik.
 
@@ -413,8 +439,18 @@ Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrič
 3. Povprečimo čez periodo. Prvi člen da odčitek vatmetra v L1, drugi odčitek vatmetra v L3.
 4. Pri simetričnem bremenu $\underline U_{12}$ prehiteva $\underline U_1$ za $30^\circ$, tok $\underline I_1$ pa zaostaja za $\varphi$. Kot med njima je $\varphi + 30^\circ$, zato je $P_1 = U_L I\cos(\varphi + 30^\circ)$.
 5. Podobno $\underline U_{32}$ zaostaja za $\underline U_3$ za $30^\circ$, zato je $P_3 = U_L I\cos(\varphi - 30^\circ)$.
-6. Adicijska izreka dasta $P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$ in $P_3 - P_1 = 2U_L I\sin\varphi\sin 30^\circ = U_L I\sin\varphi$.
-7. Delimo: $\tan\varphi = \sqrt{3}\,\dfrac{P_3 - P_1}{P_3 + P_1}$.
+6. Adicijska izreka dasta
+
+   $$P_3 + P_1 = \sqrt{3}\,U_L I\cos\varphi$$
+
+   in
+
+   $$P_3 - P_1 = 2U_L I\sin\varphi\sin 30^\circ = U_L I\sin\varphi$$
+
+7. Delimo:
+
+   $$\tan\varphi = \sqrt{3}\,\frac{P_3 - P_1}{P_3 + P_1}$$
+
 8. Odgovor o pretvorniku: izrek velja, ker dokaz uporablja le Kirchhoffov zakon za trenutne vrednosti in nikjer sinusne oblike. Enačba za $\tan\varphi$ pa ne velja, ker je izpeljana iz kazalcev, torej za sinusne veličine in simetrično breme. Vatmetra morata imeti tudi dovolj široko frekvenčno območje.
 
 ### Naloga 3
@@ -424,13 +460,30 @@ Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje 
 **Rešitev:**
 
 1. (a) Vatmeter vidi kot $\varphi - \delta$ namesto $\varphi$, zato je izmerjena moč $P' = UI\cos(\varphi - \delta)$.
-2. Razmerje: $\dfrac{P'}{P} = \dfrac{\cos\varphi\cos\delta + \sin\varphi\sin\delta}{\cos\varphi} = \cos\delta + \tan\varphi\sin\delta$.
+2. Razmerje:
+
+   $$\frac{P'}{P} = \frac{\cos\varphi\cos\delta + \sin\varphi\sin\delta}{\cos\varphi} = \cos\delta + \tan\varphi\sin\delta$$
+
 3. Za majhen $\delta$ v radianih je $\cos\delta \approx 1$ in $\sin\delta \approx \delta$. Relativni pogrešek je $e \approx \delta\tan\varphi$.
-4. (b) Prestava je $k_I = \dfrac{200}{5} = 40$, pravi tok $40 \cdot 4{,}00 = 160$ amperov.
+4. (b) Prestava je $k_I = 200/5 = 40$, pravi tok $40 \cdot 4{,}00 = 160$ amperov.
 5. Prava moč: $P = 230 \cdot 160 \cdot 0{,}50 = 18400$ vatov.
-6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč: $P' = 230 \cdot 160 \cdot \cos 59{,}5^\circ \approx 18\,677$ vatov.
-7. Pogrešek je $\dfrac{18677 - 18400}{18400} \approx 0{,}0151$. Približek da enako: $\delta = 0{,}008727$ in $0{,}008727 \cdot \sqrt{3} \approx 0{,}0151$.
-8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in $e \approx 0{,}008727 \cdot 9{,}95 \approx 0{,}0868$. Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in $e \approx 0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$.
+6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč (v vatih):
+
+   $$P' = 230 \cdot 160 \cdot \cos 59{,}5^\circ \approx 18\,677$$
+
+7. Pogrešek je
+
+   $$\frac{18677 - 18400}{18400} \approx 0{,}0151$$
+
+   Približek da enako: $\delta = 0{,}008727$ in $0{,}008727 \cdot \sqrt{3} \approx 0{,}0151$.
+8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in
+
+   $$e \approx 0{,}008727 \cdot 9{,}95 \approx 0{,}0868$$
+
+   Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in
+
+   $$e \approx 0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$$
+
 9. Odgovor: izmerjena moč je $18{,}68\,\mathrm{kW}$ namesto $18{,}40\,\mathrm{kW}$ ($+1{,}5\,\%$). Pri faktorju moči $0{,}10$ bi isti transformator dal $+8{,}7\,\%$, pri $0{,}95$ le $+0{,}3\,\%$. Moč zato raje merimo na mestu, kjer je jalova moč že kompenzirana, ali pa uporabimo transformator z manjšim kotnim pogreškom.
 
 ## Drugače: Z analogijo
@@ -582,7 +635,8 @@ k_W | konstanta vatmetra | k_W = \frac{U_n I_n}{N_d} | W | na razdelek
 U_n | napetostno območje | | V
 I_n | tokovno območje | | A
 N_d | število razdelkov skale | | –
-\alpha | odklon v razdelkih | \alpha = \frac{P}{k_W} | –
+\alpha | odklon v razdelkih (v adicijskem izreku poljuben kot) | \alpha = \frac{P}{k_W} | –
+\beta | poljuben kot v adicijskem izreku | | –
 U_L | medfazna napetost | U_L = \sqrt{3}\,U_f | V
 U_f | fazna napetost | | V
 v_1, v_{N-1}, v_N | potenciali vodnikov | | V
