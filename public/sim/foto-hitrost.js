@@ -74,11 +74,12 @@ const maska = (o, sloj, filter) => {
   o.slika(sloj, s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: m.y, width: m.w, height: m.h, style: "mask-type:luminance" }, o.defs), { filter });
   return { x: m.x, y: m.y, width: m.w, height: m.h, mask: `url(#${id})` };
 };
+// valj: [x levega roba, x desnega roba] bučke pri pogledu s strani
 function motnost(o, g, debelina, k, valj, barva = ZVEPLO) {
   if (k < 0.005) return;
   let fill = `rgb(${barva.join(",")})`;
   if (valj) { // pogled s strani: okrogla bučka je ob robovih temnejša
-    const id = o.id("v"), gr = s("linearGradient", { id, x1: 0, x2: 1, y1: 0, y2: 0 }, o.defs);
+    const id = o.id("v"), gr = s("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: valj[0], x2: valj[1], y1: 0, y2: 0 }, o.defs);
     for (const [q, f] of [[0, 0.72], [0.22, 0.93], [0.45, 1], [0.75, 0.9], [1, 0.68]]) s("stop", { offset: q, "stop-color": `rgb(${barva.map((v) => Math.round(v * f)).join(",")})` }, gr);
     fill = `url(#${id})`;
   }
@@ -160,9 +161,10 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
   const hh = poln ? visinaIzProstornine(F.VodH, st.V) : 0, yL = yD - hh * k;
   o.slika("marmor", g);
   if (poln) o.slika("m-polna", o.mehko("m-polna", g));
+  const rob = (x, q) => [x - F.polmer[0][1] * q, x + F.polmer[0][1] * q];
   const kM = kos ? motnostPrahu(kos, st.mehurcki || 0, meta.marmor.masa) : 0;
   if (kos) koscki(o, g, "m", kos, pk, meta, S);
-  motnost(o, g, "m-debelina", kM, true, KREDA);
+  motnost(o, g, "m-debelina", kM, rob(cx, kx), KREDA);
   const hp = poln ? visinaPene(F, st.V, Math.min(120, st.pena || 0), null) : 0;
   if (hp - hh > 0.6) {
     const m = meta.sloji["m-pena"], id = o.id("p"), r = (h) => lin(F.polmer, h) * kx;
@@ -170,7 +172,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
     o.slika("m-pena", o.mehko("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g)));
   }
   if (poln && st.vata) o.slika("m-vata", o.mehko("m-vata", g));
-  // pena čez rob teče po bučki in čez skledo na ohišje tehtnice, zato je tehtnica ne tehta več
+  // pena čez rob teče po bučki in čez skledo na ohišje tehtnice, zato tega dela tehtnica ne tehta več
   if (st.prelito) o.slika("m-prelito", s("g", { class: "lab-foto-hit-prelito" }, g));
   if (kos && st.mehurcki) {
     const w = 2 * polKupcka(kos, pk, meta) * kx;
@@ -186,7 +188,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
     const D = meta.sidra.dnoM, kd = meta.merila.dnoM, w = o.okno("dnoM"), [ox, oy, ow, oh] = o.okna.dnoM;
     o.slika("dnoM", w);
     koscki(o, w, "dnoM", kos, pk, meta, D);
-    motnost(o, w, "dnoM-debelina", kM, true, KREDA);
+    motnost(o, w, "dnoM-debelina", kM, rob(D.dno[0], meta.merila.vodoravno.dnoM), KREDA);
     if (hp - hh > 0.6) penaPovecave(o, w, "dnoM-pena", { cx: D.dno[0], yD: D.dno[1], h0: hh, h1: hp, k: kd, kx: meta.merila.vodoravno.dnoM, polmer: F.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoM * Math.PI) / 180) });
     w.okvir();
     napis(o, ox + ow, oy + oh + 14, `dno bučke, ${String(kd / k).replace(".", ",")}×`, "lbl", "end", PISAVA);
@@ -207,7 +209,7 @@ export function risiTiosulfat(o, meta, st) {
     const h = visinaIzProstornine(F.VodH, st.V), y = yD - h * k, m = meta.sloji["t-polna"], polna = st.zmes; // izris je pri 55 mL
     const r = lin(F.polmer, h) * kx, ry = r * Math.sin(el), c = o.mehko("t-polna", polna ? g : o.izrez(m.x, y, m.w, m.y + m.h - y, g));
     o.slika("t-polna", c);
-    motnost(o, c, "t-debelina", kM, true);
+    motnost(o, c, "t-debelina", kM, [cx - F.polmer[0][1] * kx, cx + F.polmer[0][1] * kx]);
     // odsevi na steklu ostanejo pred motno raztopino
     if (kM > 0.005) {
       const id = o.id("t"), H = [0, 4, h * 0.5, h], rob = (z) => H.map((q) => `${(cx + z * lin(F.polmer, q) * kx).toFixed(2)},${(yD - q * k).toFixed(2)}`); // le na bučki, ne na listu
@@ -238,9 +240,9 @@ export function risiTiosulfat(o, meta, st) {
     const { sredina: [x, y], polmer } = meta.sidra.kriz, id = o.id("k"), gr = s("radialGradient", { id }, o.defs), a = 1 - (st.vidnost ?? 1);
     for (const [q, f] of [[0.6, 0], [0.82, 0.85], [0.96, 0.85], [1, 0]]) s("stop", { offset: q, "stop-color": `rgb(${ZVEPLO.join(",")})`, "stop-opacity": (f * a).toFixed(3) }, gr);
     s("circle", { cx: x, cy: y, r: polmer * 1.02, fill: `url(#${id})` }, w);
-    // steklo vratu je nad raztopino, zato ostane jasno; raztopina ob njem je v njegovi senci malo temnejša
+    // steklo vratu je nad raztopino, zato ostane jasno; obroč se začne zunaj odprtine, da v njej ne ostane sled križa
     const rv = meta.sidra.kriz.vrat, q = o.id("r"), krog = (r) => `M${x - r},${y} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0`;
-    s("path", { d: krog(rv + 5.6) + krog(rv - 1), "clip-rule": "evenodd" }, s("clipPath", { id: q }, o.defs));
+    s("path", { d: krog(rv + 5.6) + krog(rv + 0.7), "clip-rule": "evenodd" }, s("clipPath", { id: q }, o.defs));
     if (kM > 0.005) o.slika("kriz", s("g", { "clip-path": `url(#${q})`, opacity: 0.75 }, w));
   }
   w.dataset.motnost = (1 - (st.vidnost ?? 1)).toFixed(3); // delež, za katerega je križ zakrit

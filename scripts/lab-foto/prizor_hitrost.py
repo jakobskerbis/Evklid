@@ -95,8 +95,8 @@ def hitrost():
     G = {V: visina_tabela(VH, V) for V in (V_KIS, V_TIO, V_PER)}
     rz = lambda z: R_ - (R_ - rv_) * z / Hc_
 
-    def bucka(ime, V, zb, z0=0.0):
-        r = erlenmajerica(ime, 100, G[V] if V else None, zb, (0, 0, z0))
+    def bucka(ime, V, zb, z0=0.0, n=128):
+        r = erlenmajerica(ime, 100, G[V] if V else None, zb, (0, 0, z0), n)
         for Vc in (50, 75):
             hh = visina_tabela(VH, Vc) + r[3]
             oznake_vrtenine(f"{ime}-crta{Vc}", [(hh, rz(hh), 9.0)], emajl, zb, (0, 0, z0), sredina=-math.pi / 2 - 0.55)
@@ -119,7 +119,7 @@ def hitrost():
     M.predmet("mb-pena-mehurcki", mreza_p, None, "m-pena", (0, 0, PAN_Z)); vrtenina("mb-pena-jedro", ppj, jedro_mat(), 96, "m-pena", (0, 0, PAN_Z))
     bucka("pb-pena", None, "p-pena")[0].data.materials[0] = steklo_senca()   # za povečavo dna pri peroksidu
     M.predmet("pb-pena-mehurcki", mreza_p, None, "p-pena", (0, 0, 0)); vrtenina("pb-pena-jedro", ppj, jedro_mat(), 96, "p-pena", (0, 0, 0))
-    # ---- pena, ki je šla čez rob: po bučki in čez skledo na ohišje tehtnice (zato je tehtnica ne tehta več)
+    # ---- pena, ki je šla čez rob: po bučki in čez skledo na ohišje tehtnice (tega dela tehtnica ne tehta več)
     kot = lambda q, a, z: (q * math.cos(a), q * math.sin(a), z)
     curek = lambda a0, dol, w: [kot(rv_ + 1.6, a0, FL["h"] + 0.5) + (w + 1.0,), kot(rv_ + 1.4, a0 + 0.02, FL["h"] - 10) + (w,), kot(rv_ + 1.0, a0 + 0.05, Hc_ + 2) + (w,)] + \
         [kot(rz(z) + 0.9, a0 + 0.07 + 0.06 * math.sin(z / 11 + a0), z) + (w * (0.95 + 0.25 * math.sin(z / 6 + 3 * a0)),) for z in range(72, dol, -6)]
@@ -184,8 +184,8 @@ def hitrost():
     de = li.modifiers.new("d", "SOLIDIFY"); de.thickness = 0.35 * MM; de.offset = -1
     for a in (45, -45):
         o = kvader(f"krak{a}", L["krak"], L["debelina"], 0.03, crn, "t-stalno", (0, 0, 0.26 + 0.001 * a / 45)); o.rotation_euler.z = math.radians(a)
-    bucka("tb-prazna", None, "t-prazna", 0.35)
-    tek_t = bucka("tb-polna", V_TIO, "t-polna", 0.35)[2]
+    bucka("tb-prazna", None, "t-prazna", 0.35, 512)   # 512 ploskev: od zgoraj bi se robovi križa skozi 128 ploskev lomili v zobce
+    tek_t = bucka("tb-polna", V_TIO, "t-polna", 0.35, 512)[2]
     telo("tb-telo", tek_t, LREF, "t-deb", (0, 0, 0.35))
     # merilni valj 10 mL s 5 mL kisline (ocena mer: Ø 14 × 140 mm)
     vx, vy = -92.0, -6.0
