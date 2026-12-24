@@ -129,7 +129,10 @@ def ocisti(Q, F, dodaj=None):
             j = int(np.argmax([((Q[F[f, (q + 1) % 3]] - Q[F[f, q]]) ** 2).sum() for q in range(3)])); a, b, c = F[f, j], F[f, (j + 1) % 3], F[f, (j + 2) % 3]; o = rob.get((w[b], w[a]))
             if o is None or f in dotaknjeni or o[0] in dotaknjeni: continue
             g, q = o; b2, a2, d = F[g, q], F[g, (q + 1) % 3], F[g, (q + 2) % 3]
-            if a2 != a or b2 != b or (w[c], w[d]) in rob or (w[d], w[c]) in rob: continue  # šiv UV ali rob že obstaja
+            if a2 != a or b2 != b: continue  # šiv UV
+            if (w[c], w[d]) in rob or (w[d], w[c]) in rob:  # rob že obstaja: novo oglišče v štirikotniku (samo pred UV)
+                if dodaj is not None: m = len(Q); dodaj.append([a, b, c, d]); Q = np.vstack([Q, np.round(UTEZI @ Q[[a, b, c, d]]).astype(np.int64)]); w = np.r_[w, w.max() + 1]; F[f] = [c, a, m]; F[g] = [d, b, m]; F = np.vstack([F, [[b, c, m], [a, d, m]]]); dotaknjeni |= {f, g}
+                continue
             F[f] = [c, a, d]; F[g] = [d, b, c]; dotaknjeni |= {f, g}
         if not dotaknjeni: break
     norm = lambda t: np.cross(Q[t[1]] - Q[t[0]], Q[t[2]] - Q[t[0]]).astype(float); F = F.tolist()
