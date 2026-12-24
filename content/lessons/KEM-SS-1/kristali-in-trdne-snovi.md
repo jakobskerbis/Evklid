@@ -458,9 +458,9 @@ $r_+/r_-$: od $0{,}414$ do $0{,}732$ je KŠ $6$, nad $0{,}732$ je KŠ $8$.
 
 **Rešitev:**
 
-1. $\mathrm{NaCl}$: $102\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}564$ (enoti se pokrajšata).
+1. $\mathrm{NaCl}$: $102\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}564$ (enoti se pokrajšata).
 2. Razmerje $0{,}564$ leži med $0{,}414$ in $0{,}732$, zato je KŠ $6$.
-3. $\mathrm{CsCl}$: $167\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}923$.
+3. $\mathrm{CsCl}$: $167\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}923$.
 4. Razmerje $0{,}923$ je večje od $0{,}732$, zato je KŠ $8$.
 5. Odgovor: $\mathrm{NaCl}$ ima razmerje $0{,}564$ in KŠ $6$, $\mathrm{CsCl}$ razmerje $0{,}923$ in KŠ $8$, kot kažeta osnovni celici.
 
@@ -513,7 +513,7 @@ $r_+/r_-$: od $0{,}414$ do $0{,}732$ je KŠ $6$, nad $0{,}732$ je KŠ $8$.
 :::premisli
 Koliko je razmerje in kakšna je mreža?
 ---
-$72\,\mathrm{pm} / 140\,\mathrm{pm} = 0{,}514$. Razmerje leži med $0{,}414$ in $0{,}732$, zato je KŠ $6$ in $\mathrm{MgO}$ ima mrežo kot $\mathrm{NaCl}$.
+$72\,\mathrm{pm} / 140\,\mathrm{pm} \approx 0{,}514$. Razmerje leži med $0{,}414$ in $0{,}732$, zato je KŠ $6$ in $\mathrm{MgO}$ ima mrežo kot $\mathrm{NaCl}$.
 :::
 
 ## Pogoste napake
@@ -684,9 +684,9 @@ Levo se isti šestkotnik ponavlja brez napake: kdor pozna košček, pozna ves kr
 
 ## Drugače: Bolj natančno
 
-**Od kod meji?** Pri KŠ $6$ leži kation v središču kvadrata iz štirih od šestih anionov. Ko se anioni dotikajo med seboj in kationa, je stranica kvadrata $2r_-$, diagonala pa $2(r_+ + r_-)$. Diagonala je $\sqrt{2}$-krat daljša od stranice, zato je $r_+ + r_- = \sqrt{2}\,r_-$ in $r_+/r_- = \sqrt{2} - 1 = 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale, ki je $\sqrt{3}$-krat daljša od roba: $r_+/r_- = \sqrt{3} - 1 = 0{,}732$. Pod $0{,}414$ ima kation štiri sosede (cink v $\mathrm{ZnS}$).
+**Od kod meji?** Pri KŠ $6$ leži kation v središču kvadrata iz štirih od šestih anionov. Ko se anioni dotikajo med seboj in kationa, je stranica kvadrata $2r_-$, diagonala pa $2(r_+ + r_-)$. Diagonala je $\sqrt{2}$-krat daljša od stranice, zato je $r_+ + r_- = \sqrt{2}\,r_-$ in $r_+/r_- = \sqrt{2} - 1 \approx 0{,}414$. Pri KŠ $8$ se anioni dotikajo vzdolž roba kocke, kation pa vzdolž prostorske diagonale, ki je $\sqrt{3}$-krat daljša od roba: $r_+/r_- = \sqrt{3} - 1 \approx 0{,}732$. Pod $0{,}414$ ima kation štiri sosede (cink v $\mathrm{ZnS}$).
 
-**Pravilo je groba ocena.** Ioni niso trde kroglice. Kalijev klorid ima razmerje $138\,\mathrm{pm} / 181\,\mathrm{pm} = 0{,}762$, pa vendar mrežo kot $\mathrm{NaCl}$. Pravilo pove le, katera mreža je verjetnejša.
+**Pravilo je groba ocena.** Ioni niso trde kroglice. Kalijev klorid ima razmerje $138\,\mathrm{pm} / 181\,\mathrm{pm} \approx 0{,}762$, pa vendar mrežo kot $\mathrm{NaCl}$. Pravilo pove le, katera mreža je verjetnejša.
 
 ## Preveri se
 
@@ -891,7 +891,7 @@ krog: 5,4; 5,4 | 0,25 | modra
 ? Cezijev bromid: $r(\mathrm{Cs^+}) = 167\,\mathrm{pm}$, $r(\mathrm{Br^-}) = 196\,\mathrm{pm}$. Izračunaj razmerje polmerov $r_+/r_-$ na dve decimalki.
 = 0,85 | 0,01
 ~ 1,17 | Obrnil si razmerje. Polmer kationa gre v števec.
-> $167\,\mathrm{pm} / 196\,\mathrm{pm} = 0{,}852$, več kot $0{,}732$: $\mathrm{CsBr}$ ima KŠ $8$ in mrežo kot $\mathrm{CsCl}$.
+> $167\,\mathrm{pm} / 196\,\mathrm{pm} \approx 0{,}852$, več kot $0{,}732$: $\mathrm{CsBr}$ ima KŠ $8$ in mrežo kot $\mathrm{CsCl}$.
 
 :::simboli
 r_+ | polmer kationa | | pm

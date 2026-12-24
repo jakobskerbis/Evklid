@@ -107,7 +107,7 @@ $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$ (izohorna sprememba), $p = p_\mathrm{nad} 
 
 1. Absolutni tlak: $p_1 = 0{,}90\,\mathrm{bar} + 1{,}00\,\mathrm{bar} = 1{,}90\,\mathrm{bar}$.
 2. Absolutni temperaturi: $T_1 = 293\,\mathrm{K}$, $T_2 = 268\,\mathrm{K}$.
-3. $p_2 = p_1 \dfrac{T_2}{T_1} = 1{,}90 \cdot \dfrac{268}{293}\,\mathrm{bar} = 1{,}74\,\mathrm{bar}$.
+3. $p_2 = p_1 \dfrac{T_2}{T_1} = 1{,}90 \cdot \dfrac{268}{293}\,\mathrm{bar} \approx 1{,}74\,\mathrm{bar}$.
 4. Nazaj v nadtlak: $p_\mathrm{nad,2} = 1{,}74\,\mathrm{bar} - 1{,}00\,\mathrm{bar} = 0{,}74\,\mathrm{bar}$.
 5. Odgovor: žoga ima pri $-5\,°\mathrm{C}$ nadtlak $0{,}74\,\mathrm{bar}$, kar je več od $0{,}60\,\mathrm{bar}$. Sodnik jo bo sprejel.
 
@@ -125,8 +125,8 @@ $A_\mathrm{pl} = p\,\Delta V = nR\,\Delta T$ (izobarno), $\Delta W_n = \dfrac{3}
 **Rešitev:**
 
 1. Iz plinske enačbe pri stalnem tlaku je $p\,\Delta V = nR\,\Delta T$, zato prostornine sploh ne potrebujemo: $A_\mathrm{pl} = 0{,}10 \cdot 8{,}314 \cdot 100\,\mathrm{J} = 83{,}14\,\mathrm{J}$.
-2. Za občutek: $\Delta V = \dfrac{83{,}1\,\mathrm{J}}{100\,000\,\mathrm{Pa}} = 8{,}3 \cdot 10^{-4}\,\mathrm{m^3}$, to je $0{,}83\,\mathrm{L}$.
-3. Notranja energija enoatomnega plina: $\Delta W_n = \dfrac{3}{2}nR\,\Delta T = \dfrac{3}{2} \cdot 83{,}14\,\mathrm{J} = 124{,}7\,\mathrm{J}$.
+2. Za občutek: $\Delta V = \dfrac{83{,}1\,\mathrm{J}}{100\,000\,\mathrm{Pa}} \approx 8{,}3 \cdot 10^{-4}\,\mathrm{m^3}$, to je $0{,}83\,\mathrm{L}$.
+3. Notranja energija enoatomnega plina: $\Delta W_n = \dfrac{3}{2}nR\,\Delta T = \dfrac{3}{2} \cdot 83{,}14\,\mathrm{J} \approx 124{,}7\,\mathrm{J}$.
 4. Prvi zakon: $Q = 124{,}7\,\mathrm{J} + 83{,}1\,\mathrm{J} = 207{,}8\,\mathrm{J}$.
 5. Odgovor: plin opravi $83\,\mathrm{J}$ dela, notranja energija se poveča za $125\,\mathrm{J}$, prejeti mora $208\,\mathrm{J}$ toplote. Le $60\,\%$ toplote gre v segrevanje.
 
@@ -217,7 +217,7 @@ Zjutraj na mrazu je zgodba obrnjena. Molekule v žogi se upočasnijo, ker žoga 
 Postopek pri vsaki nalogi s prvim zakonom, na primeru: $2{,}0\,\mathrm{mol}$ zraka (dvoatomni plin) izobarno segrejemo za $10\,\mathrm{K}$.
 
 1. **Kateri proces?** Izobarni: $p$ stalen, plin se razteza.
-2. **Delo plina:** $A_\mathrm{pl} = nR\,\Delta T = 2{,}0 \cdot 8{,}314 \cdot 10\,\mathrm{J} = 166{,}3\,\mathrm{J}$.
+2. **Delo plina:** $A_\mathrm{pl} = nR\,\Delta T = 2{,}0 \cdot 8{,}314 \cdot 10\,\mathrm{J} \approx 166{,}3\,\mathrm{J}$.
 3. **Sprememba notranje energije** (dvoatomni, faktor $\frac{5}{2}$): $\Delta W_n = \frac{5}{2} \cdot 166{,}28\,\mathrm{J} = 415{,}7\,\mathrm{J}$.
 4. **Toplota:** $Q = 415{,}7\,\mathrm{J} + 166{,}3\,\mathrm{J} = 582{,}0\,\mathrm{J}$.
 5. **Preveri smiselnost:** $Q$ je večji od $\Delta W_n$, ker se plin razteza in del energije odda kot delo. Pri izohornem segrevanju za istih $10\,\mathrm{K}$ bi zadoščalo $415{,}7\,\mathrm{J}$.

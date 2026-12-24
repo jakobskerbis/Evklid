@@ -42,7 +42,7 @@ $$\bar P = \frac{P_0}{2}$$
 :::premisli
 Sošolec trdi: »Povprečna napetost v vtičnici je v enem nihaju nič, saj je pozitivni del enako velik kot negativni. Kuhalnik bi zato v povprečju moral greti nič.« Kje se moti?
 ---
-Ker je za segrevanje pomembna moč, ne napetost. Moč je $P = U I = \dfrac{U^2}{R}$, kvadrat pa je vedno pozitiven. Pozitivni in negativni del napetosti se pri moči ne odštejeta, ampak se seštejeta.
+Ker je za segrevanje pomembna moč, ne napetost. Moč je $P = U I = \dfrac{U^2}{R}$, kvadrat pa ni nikoli negativen. Pozitivni in negativni del napetosti se pri moči ne odštejeta, ampak se seštejeta.
 :::
 
 **4. Efektivna vrednost.** Kolikšna stalna (enosmerna) napetost bi na istem grelcu dala enako povprečno moč? To napetost imenujemo **efektivna napetost** $U_{\mathrm{ef}}$. Zahtevamo $\dfrac{U_{\mathrm{ef}}^2}{R} = \dfrac{1}{2}\cdot\dfrac{U_0^2}{R}$ in dobimo:
@@ -195,10 +195,10 @@ $\omega = 2\pi\nu$, $U_0 = NSB\omega$ in $U_{\mathrm{ef}} = \dfrac{U_0}{\sqrt{2}
 **Rešitev:**
 
 1. Ploskev v kvadratnih metrih: $S = 0{,}01\,\mathrm{m^2}$.
-2. $\omega = 2\pi \cdot 50\,\mathrm{Hz} = 314\,\mathrm{s^{-1}}$.
+2. $\omega = 2\pi \cdot 50\,\mathrm{Hz} \approx 314\,\mathrm{s^{-1}}$.
 3. $NSB = 200 \cdot 0{,}01 \cdot 0{,}12\,\mathrm{Vs}$, to je $0{,}24\,\mathrm{Vs}$.
-4. $U_0 = 0{,}24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, to je $75{,}4\,\mathrm{V}$.
-5. $U_{\mathrm{ef}} = \dfrac{75{,}4\,\mathrm{V}}{\sqrt{2}} = 53{,}3\,\mathrm{V}$.
+4. $U_0 = 0{,}24\,\mathrm{Vs} \cdot 314\,\mathrm{s^{-1}}$, to je približno $75{,}4\,\mathrm{V}$.
+5. $U_{\mathrm{ef}} = \dfrac{75{,}4\,\mathrm{V}}{\sqrt{2}} \approx 53{,}3\,\mathrm{V}$.
 6. Odgovor: generator da temensko napetost $75\,\mathrm{V}$ in efektivno $53\,\mathrm{V}$.
 
 ### Primer 6: energija tuljave in iskra
@@ -316,7 +316,7 @@ in od tod $\omega^2 = \dfrac{1}{LC}$ ter $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 - Na izmenični napetosti, ker tok teče v obe smeri.
 ~ Smer toka za segrevanje ni pomembna, šteje moč. Ta je pri izmenični napetosti v povprečju manjša.
 - Na izmenični se sploh ne segreva, ker je povprečna napetost nič.
-~ Povprečna napetost je res nič, a moč je sorazmerna z $U^2$ in je vedno pozitivna.
+~ Povprečna napetost je res nič, a moč je sorazmerna z $U^2$ in ni nikoli negativna.
 > Izmenična napetost s temensko vrednostjo $12\,\mathrm{V}$ ima $U_{\mathrm{ef}} \approx 8{,}5\,\mathrm{V}$. Moč je sorazmerna s kvadratom napetosti, zato je pri izmenični napetosti povprečna moč polovica moči pri enosmernih $12\,\mathrm{V}$.
 
 ? Nihajni krog ima tuljavo z $L = 2{,}0\,\mathrm{mH}$ in kondenzator s $C = 50\,\mathrm{nF}$. Kolikšna je lastna frekvenca? Rezultat vpiši v kilohercih na desetinko.
@@ -335,7 +335,7 @@ in od tod $\omega^2 = \dfrac{1}{LC}$ ter $t_0 = \dfrac{2\pi}{\omega} = 2\pi\sqrt
 = 31,4 V | 0,3
 ~ 5 | Za $\omega$ si vzel frekvenco. Krožna frekvenca je $\omega = 2\pi\nu$.
 ~ 1885 | $3000$ obratov je na minuto, ne na sekundo: $\nu = 50\,\mathrm{Hz}$.
-> $\nu = \dfrac{3000}{60\,\mathrm{s}} = 50\,\mathrm{Hz}$, $\omega = 314\,\mathrm{s^{-1}}$, $S = 0{,}0020\,\mathrm{m^2}$. Nato $U_0 = NSB\omega = 100 \cdot 0{,}0020 \cdot 0{,}50 \cdot 314\,\mathrm{V} \approx 31{,}4\,\mathrm{V}$.
+> $\nu = \dfrac{3000}{60\,\mathrm{s}} = 50\,\mathrm{Hz}$, $\omega \approx 314\,\mathrm{s^{-1}}$, $S = 0{,}0020\,\mathrm{m^2}$. Nato $U_0 = NSB\omega = 100 \cdot 0{,}0020 \cdot 0{,}50 \cdot 314\,\mathrm{V} \approx 31{,}4\,\mathrm{V}$.
 
 ? Tok skozi tuljavo brez železnega jedra podvojimo. Kaj se zgodi z njeno induktivnostjo in z energijo njenega magnetnega polja?
 - Induktivnost se podvoji, energija tudi.

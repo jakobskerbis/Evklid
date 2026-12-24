@@ -145,7 +145,7 @@ napis: 10; 30 | Δh = −26 cm | desno
 
 3. Na premici izberemo točki $A(0; 42)$ in $B(10; 16)$, ker sta daleč narazen: $k = \dfrac{16 - 42}{10 - 0} = -2{,}6$, torej $-2{,}6\,\mathrm{cm/h}$.
 4. Minus pomeni, da se debelina manjša. Vsako uro se sneg stanjša za $2{,}6\,\mathrm{cm}$.
-5. Sneg izgine, ko premica seka vodoravno os, torej ko je $42 - 2{,}6\,t = 0$: $\dfrac{42}{2{,}6} = 16{,}2$, torej po približno $16\,\mathrm{h}$.
+5. Sneg izgine, ko premica seka vodoravno os, torej ko je $42 - 2{,}6\,t = 0$: $\dfrac{42}{2{,}6} \approx 16{,}2$, torej po približno $16\,\mathrm{h}$.
 6. Napoved velja le, če ostanejo pogoji enaki. Ponoči sonca ni, zato bi se taljenje skoraj ustavilo.
 7. Odgovor: sneg se tanjša za $2{,}6\,\mathrm{cm}$ na uro; ob enakem taljenju bi izginil po približno $16$ urah.
 
@@ -171,21 +171,21 @@ Ali je nihajni čas premo sorazmeren z dolžino vrvi? Kako dolgo vrv potrebuje, 
 
 **Rešitev:**
 
-1. Preverimo premo sorazmerje: dolžina se od $0{,}50\,\mathrm{m}$ do $1{,}00\,\mathrm{m}$ podvoji, čas pa naraste le za faktor $\dfrac{2{,}01}{1{,}42} = 1{,}42$. Torej ni premo sorazmeren, graf $T(l)$ je ukrivljen.
-2. Poskusimo s kvadratom: $1{,}42^2 = 2{,}02$ in $2{,}84^2 = 8{,}07$. Ko se $l$ poveča štirikrat (z $0{,}50\,\mathrm{m}$ na $2{,}00\,\mathrm{m}$), se štirikrat poveča tudi $T^2$. Točke $(l; T^2)$ ležijo na premici skozi izhodišče.
+1. Preverimo premo sorazmerje: dolžina se od $0{,}50\,\mathrm{m}$ do $1{,}00\,\mathrm{m}$ podvoji, čas pa naraste le za faktor $\dfrac{2{,}01}{1{,}42} \approx 1{,}42$. Torej ni premo sorazmeren, graf $T(l)$ je ukrivljen.
+2. Poskusimo s kvadratom: $1{,}42^2 \approx 2{,}02$ in $2{,}84^2 \approx 8{,}07$. Ko se $l$ poveča štirikrat (z $0{,}50\,\mathrm{m}$ na $2{,}00\,\mathrm{m}$), se štirikrat poveča tudi $T^2$. Točke $(l; T^2)$ ležijo na premici skozi izhodišče.
 3. Premica najboljšega ujemanja gre skozi izhodišče in točko $(2{,}0; 8{,}06)$, zato je $k = \dfrac{8{,}06}{2{,}0} = 4{,}03$, torej $4{,}03\,\mathrm{s^2/m}$.
 4. Za želeni čas izračunamo $T^2 = 9{,}00\,\mathrm{s^2}$. Zadnji korak naredi sam.
 
 :::premisli
 Kolikšna je dolžina vrvi $l = \dfrac{T^2}{k}$? Ali je pri tem napoved zunaj merjenega območja?
 ---
-$l = \dfrac{9{,}00}{4{,}03} = 2{,}2$, torej približno $2{,}2\,\mathrm{m}$. Merili smo do $2{,}00\,\mathrm{m}$, zato premico podaljšamo le malo, kar je še zanesljivo. Nihajni čas torej ni premo sorazmeren z dolžino, njegov kvadrat pa je.
+$l = \dfrac{9{,}00}{4{,}03} \approx 2{,}2$, torej približno $2{,}2\,\mathrm{m}$. Merili smo do $2{,}00\,\mathrm{m}$, zato premico podaljšamo le malo, kar je še zanesljivo. Nihajni čas torej ni premo sorazmeren z dolžino, njegov kvadrat pa je.
 :::
 
 ## Pogoste napake
 
 - **Lomljena črta skozi vse točke.** Kdor poveže točke »od pike do pike«, misli, da je vsaka meritev točna. Vsaka ima napako, zato zakon pokaže šele premica najboljšega ujemanja, ki gre med točkami.
-- **Strmina iz ene same točke.** Pri snegu bi kdo iz točke $(2; 37)$ izračunal $\dfrac{37}{2} = 18{,}5$, torej $18{,}5\,\mathrm{cm/h}$, kar je sedemkrat preveč. Količnik $y/x$ je strmina samo, kadar gre premica skozi izhodišče. Vedno vzemi razliki med dvema točkama na premici.
+- **Strmina iz ene same točke.** Pri snegu bi kdo iz točke $(2; 37)$ izračunal $\dfrac{37}{2} = 18{,}5$, torej $18{,}5\,\mathrm{cm/h}$, kar je približno sedemkrat preveč. Količnik $y/x$ je strmina samo, kadar gre premica skozi izhodišče. Vedno vzemi razliki med dvema točkama na premici.
 - **Dve spremenljivki hkrati.** Če spremeniš širino posode in mesto, ne veš, kaj je povzročilo razliko. Pred poskusom zapiši, katere količine držiš enake.
 - **Sklep, ki ga meritve ne podpirajo.** Razlika, manjša od odstopanja, ni dokaz. Prav tako ne smeš daleč napovedovati zunaj merjenega območja: ponoči se sneg ne tali enako kot podnevi.
 - **Strmina brez enote.** Število $1{,}2$ samo ne pove ničesar; $1{,}2\,\mathrm{cm}$ dežja pa je odgovor. Enota strmine je enota navpične osi, deljena z enoto vodoravne.

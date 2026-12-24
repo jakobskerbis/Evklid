@@ -607,7 +607,23 @@ document.addEventListener(
 function oziviRisbe(root) {
   if (root?.querySelector("figure.risba-ziva")) import("./risbe-zive.js").then((m) => m.oziviRisbe(root)).catch(() => {});
   // Slike in interaktivne skice (»:::skica«): enako, brez povezave ostane opis.
-  if (root?.querySelector(".skica-lekcije")) import("./skice-lekcij/nalozi.js").then((m) => m.oziviSkice(root)).catch(() => {});
+  if (root?.querySelector(".skica-lekcije")) skice((m) => m.oziviSkice(root));
+}
+// Brez povezave ne pride niti nalagalnik skic: ko se vrne, ga prenesemo znova (?r=, kot v app.js), ta pa naloži skice v
+// odprti lekciji in obdrži mesto branja (poVrnitvi). Nalagalnik je en sam (skiceP), da se mesto ne popravi dvakrat.
+let skiceP = null;
+let skicePoskus = 0;
+let skiceCakajo = false;
+function skice(kaj) {
+  skiceP ||= import(`./skice-lekcij/nalozi.js${skicePoskus ? `?r=${skicePoskus}` : ""}`).catch((e) => ((skiceP = null), skicePoskus++, Promise.reject(e)));
+  skiceP.then(
+    (m) => kaj(m).catch(() => {}),
+    () => {
+      if (skiceCakajo) return;
+      skiceCakajo = true;
+      addEventListener("online", () => ((skiceCakajo = false), skice((m) => m.poVrnitvi())), { once: true });
+    },
+  );
 }
 
 function wireFormulas(root) {
