@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH2/upogibnica.md
-sha256: 11cf88078710ac34f8b60c40a5dcce09c11a0d7e0f14bed0f26a73ceea88eb0f
+sha256: dcabbd8367caa5b6ea762f43d311d920c15fae609e8090426d025f1600418c7b
 Model: os x teče vzdolž nosilca 0 ≤ x ≤ L (pri konzoli od vpetja, pri nosilcu na podporah od leve podpore), w je poves navzdol, v = w' zasuk v radianih. `Upog E I M L w v` je linearizirana
 enačba upogibnice: w' = v in v' = −M/(EI) na [0, L] (na krajiščih enostranska odvoda). Moment je izpeljan iz ravnovesja: `MK` iz sil desno od prereza konzole, `MP` iz sil levo od prereza
 nosilca na podporah z reakcijama A, B, ki ustrezata ravnovesju `Ravn`. Breme je enakomerna obtežba q in sila F (na prostem koncu konzole oziroma na sredini nosilca). Robni pogoji: vpetje

@@ -187,7 +187,7 @@ $R_m = \dfrac{10{,}05}{0{,}005} = 2010\,\Omega$, $R_x = 2010 - 5 = 2005\,\Omega$
 
 - **»Eden od odčitkov je pravi.«** V uganki se zdi, da je pravilna ena od vezav. V resnici ima vsaka sistematično napako, ki jo povzroči merilnik. Če poznaš $R_A$ in $R_V$, rezultat popraviš; če ju ne, izbereš vezavo z manjšo napako.
 - **Napačno merilo za izbiro vezave.** »Upornost je majhna, ker je manjša od $R_V$, torej vezava A« ni dovolj. Primerjaj $R_x$ z mejno upornostjo $\sqrt{R_A R_V}$, ker štejeta oba merilnika.
-- **Zamenjani veji mostu.** $R_x = \dfrac{R_3 R_4}{R_2}$ je napačno, ker množi sosednji veji. Pravilo: produkt nasprotnih vej je enak, $R_x R_4 = R_2 R_3$. Preveri na skrajnem primeru $R_2 = R_4$: takrat mora biti $R_x = R_3$.
+- **Zamenjani veji mostu.** $R_x = \dfrac{R_3 R_4}{R_2}$ je napačno, ker množi sosednji veji. Pravilo: produkt nasprotnih vej je enak, $R_x R_4 = R_2 R_3$. Preveri na primeru $R_2 = 10R_4$: takrat mora biti $R_x = 10R_3$.
 - **»Ravnovesje mostu je odvisno od napetosti vira.«** Ni. Napetost vpliva samo na občutljivost, ne na pogoj ravnovesja.
 - **Impedanca kot vsota.** $Z = R + X_L$ je napačno, saj sta komponenti pravokotni: $Z = \sqrt{R^2 + X_L^2}$. Napačno je tudi enačiti upornost, izmerjeno z ohmmetrom, z impedanco pri $50\,\mathrm{Hz}$.
 
@@ -224,7 +224,7 @@ Tuljavo meriš z Maxwellovim mostom. Upornika sta $R_2 = 1000\,\Omega$ in $R_3 =
 5. Tok: $I = \dfrac{U}{Z} = \dfrac{24{,}0}{62{,}15} \approx 0{,}386$ ampera.
 6. (c) $R_x$ je produkt in količnik treh upornosti: $u_r(R_x) = \sqrt{0{,}1^2 + 0{,}1^2 + 0{,}1^2} \approx 0{,}17$ odstotka.
 7. $L_x$ je produkt dveh upornosti in kapacitivnosti: $u_r(L_x) = \sqrt{0{,}1^2 + 0{,}1^2 + 1^2} \approx 1{,}01$ odstotka.
-8. Odgovor: $R_x = 50\,\Omega$, $L_x \approx 0{,}118\,\mathrm{H}$, tok pri $24\,\mathrm{V}$ in $50\,\mathrm{Hz}$ je okoli $0{,}39\,\mathrm{A}$. Negotovost $R_x$ je $0{,}17\,\%$, negotovost $L_x$ pa $1{,}0\,\%$ in jo skoraj v celoti določa kondenzator: točnejša upornika je ne bi zmanjšala, točnejši kondenzator pa bi jo. Frekvenca vira v rezultatu ne nastopa, zato k negotovosti ne prispeva.
+8. Odgovor: $R_x = 50\,\Omega$, $L_x \approx 0{,}118\,\mathrm{H}$, tok pri $24\,\mathrm{V}$ in $50\,\mathrm{Hz}$ je okoli $0{,}39\,\mathrm{A}$. Negotovost $R_x$ je $0{,}17\,\%$, negotovost $L_x$ pa $1{,}0\,\%$ in jo skoraj v celoti določa kondenzator: točnejša upornika je skoraj ne bi zmanjšala, točnejši kondenzator pa bi jo. Frekvenca vira v rezultatu ne nastopa, zato k negotovosti ne prispeva.
 
 ### Naloga 2
 

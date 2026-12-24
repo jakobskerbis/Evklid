@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/valovanje.md
-sha256: 6c42144866f1b654ef95ddd5acd41bb2c4c5a3b4a91164283decdcfe131bb88e
+sha256: ad5227f93a4b8fe0f22c4a62647bdf320b5ef6752dd31eb703fe94c93900a03f
 Model: količine so realna števila v osnovnih enotah SI. Valovanje je odmik s(x, t); sinusno valovanje `val s₀ k w x t` = s₀ sin(kx − wt).
 Valovna dolžina oziroma nihajni čas je najmanjša pozitivna perioda (`Perioda`) v x oziroma t, frekvenca je 1/t₀. Struna (`Struna μ F`):
 za vsak odsek [a, b] velja 2. Newtonov zakon ∫ μ s_tt dx = F (s_x(b) − s_x(a)) s prečno komponento sile F·s_x (majhni odmiki); valovna
@@ -791,7 +791,7 @@ example := doppler_formula 340 700 5 20 _ (by norm_num) (by norm_num) (by norm_n
 /-- Izpeljava: zaporedni fronti pred izvirom sta (legi ob istem času t) narazen λ' = (c − vᵢ)/ν; z relativno hitrostjo c + vₒ je ν' = (c + vₒ)/λ'.
 Gibanje izvira spremeni λ', gibanje opazovalca ne; pri mirujočem izviru je λ' = c/ν.
 trditev: UNI-ULFKKT-FIZ/valovanje#doppler-izpeljava
-besedilo: »*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti. Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje. Ko je hitrost« -/
+besedilo: »*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti (opazovalec se mora oddaljevati počasneje od zvoka, sicer ga fronte ne dohitijo). Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje. Ko je hitrost« -/
 theorem doppler_izpeljava (c ν vo vi ν' lam' t : ℝ) (n : ℕ) (hν : 0 < ν) (h1 : 0 < c + vo) (h2 : vi < c) (h : Doppler c ν vo vi ν')
     (hl : lam' = (vi * (n / ν) + c * (t - n / ν)) - (vi * ((n + 1) / ν) + c * (t - (n + 1) / ν))) :
     lam' = (c - vi) / ν ∧ ν' = (c + vo) / lam' ∧ (vi = 0 → lam' = c / ν) := by
@@ -1573,7 +1573,7 @@ theorem lg32 : 8.504 < logb 10 (3.2 * 10 ^ 8) ∧ logb 10 (3.2 * 10 ^ 8) < 8.506
 
 /-- Korak 4: raven na 5,0 m je ≈ 85 dB; log₁₀(3,2·10⁸) ≈ 8,50 (natančneje 8,505).
 trditev: UNI-ULFKKT-FIZ/valovanje#zvocnik-raven
-besedilo: »**Raven:** $L = 10\,\mathrm{dB} \cdot \log_{10}(3{,}2 \cdot 10^8) \approx 10\,\mathrm{dB} \cdot 8{,}50 = 85\,\mathrm{dB}$.« -/
+besedilo: »**Raven:** $L = 10\,\mathrm{dB} \cdot \log_{10}(3{,}2 \cdot 10^8) \approx 10\,\mathrm{dB} \cdot 8{,}505 \approx 85\,\mathrm{dB}$.« -/
 theorem zvocnik_raven (j : ℝ → ℝ) (h : Izvir 0.10 j) : raven (j 5.0) = 10 * logb 10 (j 5.0 / j0) ∧ |raven (j 5.0) - 85| < 0.5 ∧
     |logb 10 (3.2 * 10 ^ 8) - 8.50| < 0.01 ∧ |10 * logb 10 (3.2 * 10 ^ 8) - 85| < 0.5 := by
   obtain ⟨h1, h2⟩ := zv5r h

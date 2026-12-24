@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika.md
-sha256: e5204f4bd1d2248fb9bf879908d507f2168dd96e60b17cd3efdd4301abc8089d
+sha256: a27f25ccce4ba4c3ce0fcd5955492c7a2dd00600e69f54e28808622803d08928
 Model: koti so realna števila v stopinjah, `st x` = x·π/180 (v splošnih izrekih o valovanju je θ v radianih); `Lom n₁ n₂ x y`: n₁ sin x° = n₂ sin y°, 0 ≤ y ≤ 90; lomljenega žarka ni,
 kadar takega y ni. Lomni zakon je izpeljan iz enakih časov valovnih front in iz Fermatovega načela. Slika tanke leče (`Slika f a P b y`) je presečišče vzporednega žarka
 (po leči gre skozi gorišče) in žarka skozi središče; P je višina predmeta, y višina slike z znakom, b < 0 navidezna slika. Valovanje je sinusno, τ je čas v nihajnih časih,
@@ -765,7 +765,7 @@ example := mrezica_konstanta (0.001 / 600) (by norm_num)
     (sin_meja' 73.25 0 _ _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2 (sin_meja' 73.35 _ 1 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
 /-- Primer 3: prvi red (natančna vrednost sinusa je 0,3192).
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#mrezica-prvi-red
-besedilo: »Prvi red: $\sin\theta_1 = 5{,}32 \cdot 10^{-7}/1{,}667 \cdot 10^{-6} = 0{,}319$, $\theta_1 \approx 18{,}6^\circ$.« -/
+besedilo: »Prvi red: $\sin\theta_1 = 5{,}32 \cdot 10^{-7}/1{,}667 \cdot 10^{-6} \approx 0{,}319$, $\theta_1 \approx 18{,}6^\circ$.« -/
 theorem mrezica_prvi (θ₁ : ℝ) (h : Red lz 1 θ₁) : |(5.32 * 10 ^ (-7 : ℤ) / (1.667 * 10 ^ (-6 : ℤ)) : ℝ) - 0.319| < 0.0005 ∧ |sin (st θ₁) - 0.319| < 0.0005 ∧ |θ₁ - 18.6| < 0.05 := by
   have k := k1 h; refine ⟨by norm_num [abs_lt], by rw [z1 h]; norm_num [abs_lt], by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
 example := mrezica_prvi _ (rz 1 (by norm_num))
@@ -832,7 +832,7 @@ example := rdeca_kot (kt (0.410 / 1.00)) (1 / cos (st (kt (0.410 / 1.00)))) rkp.
 /-- pomozno -/ theorem lrp : Red (dm * sin (st (kt (0.410 / 1.00)))) 1 (kt (0.410 / 1.00)) := ⟨rkp.1, rkp.2.1, by push_cast; ring⟩
 /-- Primer 3: valovna dolžina rdečega laserja (sin θ₁' je med 0,37935 in 0,379354, na štiri decimalke 0,3794; zapisano 0,3793 je odrezano).
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#rdeca-valovna-dolzina
-besedilo: »$\lambda' = d\sin\theta_1' = 1{,}667 \cdot 10^{-6} \cdot 0{,}3793\,\mathrm{m} \approx 6{,}32 \cdot 10^{-7}\,\mathrm{m} = 632\,\mathrm{nm}$, ker je $m = 1$.« -/
+besedilo: »$\lambda' = d\sin\theta_1' = 1{,}667 \cdot 10^{-6} \cdot 0{,}3794\,\mathrm{m} \approx 6{,}32 \cdot 10^{-7}\,\mathrm{m} = 632\,\mathrm{nm}$, ker je $m = 1$.« -/
 theorem rdeca_valovna (lam x : ℝ) (h : Red lam 1 x) (ht : tan (st x) = 0.410 / 1.00) : lam = dm * sin (st x) ∧ |sin (st x) - 0.3793| < 0.0001 ∧
     |(1.667 * 10 ^ (-6 : ℤ) * 0.3793 : ℝ) - 6.32 * 10 ^ (-7 : ℤ)| < 0.005 * 10 ^ (-7 : ℤ) ∧ |lam - 632 * 10 ^ (-9 : ℤ)| < 0.5 * 10 ^ (-9 : ℤ) := by
   have s := rk h.1 h.2.1 ht; obtain ⟨e, a, b⟩ := lr h ht; refine ⟨e, by rw [abs_lt]; constructor <;> linarith [s.1, s.2], by norm_num [abs_lt], ?_⟩

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/drugi-zakon-termodinamike.md
-sha256: fe68cc64b325f2bb826cefe726ca96ff56d6ee98610ab703537ba5f7be196051
+sha256: ccb9ea61b1228c4ed2ee648d43cdf2293cb5b6c6887115c5b313f247a899ea73
 Model: količine so realna števila v osnovnih enotah SI (kJ je faktor 1000 v izreku), temperature v kelvinih, `R` = 8,314.
 Ciklična naprava med toplim (T₁) in hladnim (T₂) rezervoarjem je trojica (q₁, q₂, w): toplota, vzeta toplemu, toplota, vzeta hladnemu, in oddano delo
 (negativno število pomeni nasprotno smer). `M` je množica naprav, ki jih narava dovoli; `Svet M`: velja prvi zakon w = q₁ + q₂, dve napravi smeta teči skupaj, cikel se
@@ -542,7 +542,7 @@ besedilo: »Topli rezervoar izgubi entropijo $2000\,\mathrm{J}/600\,\mathrm{K} \
 theorem stroj_rezervoarja : |(2000 / 600 : ℝ) - 3.33| < 0.005 ∧ |(1400 / 300 : ℝ) - 4.67| < 0.005 := by norm_num [abs_lt]
 /-- Primer 1: skupna sprememba entropije; toploti sta podatka v kJ (natančna vrednost 4/3, zato 1,33, čeprav vsota zaokroženih da 1,34).
 trditev: UNI-ULFKKT-FIZ/drugi-zakon-termodinamike#stroj-entropija
-besedilo: »$\Delta S = -3{,}33\,\mathrm{J/K} + 4{,}67\,\mathrm{J/K} \approx +1{,}33\,\mathrm{J/K}$.« -/
+besedilo: »$\Delta S = -3{,}33\,\mathrm{J/K} + 4{,}67\,\mathrm{J/K} \approx +1{,}33\,\mathrm{J/K}$ (računano z nezaokroženima vrednostma).« -/
 theorem stroj_entropija (Q₁ Q₂ dS : ℝ) (h1 : Q₁ = 2.0 * 1000) (h2 : Q₂ = 1.4 * 1000) (h : dS = -(Q₁ / 600) + Q₂ / 300) :
     dS = 4 / 3 ∧ |dS - 1.33| < 0.005 ∧ |(-3.33 + 4.67 : ℝ) - 1.33| < 0.015 := by
   have e : dS = 4 / 3 := by rw [h, h1, h2]; norm_num

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NVARGRAD/sile-in-momenti.md
-sha256: 987c656a521185b75c7b82bcfdd260b8ff6e5e60d3d5e89fc377d28ef905864f
+sha256: f9af583d47ba5398d6899abfd3e60bc46449e403c53162a989597002d805053d
 Model: sile, momenti in razdalje so realna števila v enotah lekcije (N ali kN, m; pri zobu N in mm). Ravnina je ℝ × ℝ, `mom` = x F_y − y F_x (pozitivno v nasprotni
 smeri urnega kazalca), prostor je EuclideanSpace ℝ (Fin 3) z vektorskim produktom `kr`. Ročica (`Roc`, `Rocica`) je najmanjša razdalja od točke do točk nosilke.
 Obremenitev `Obt` so sile s prijemališči, dvojice in porazdeljene obtežbe (integral po parametru); `Enak` = enakovredni sistemi: enaka rezultanta in enak moment glede na

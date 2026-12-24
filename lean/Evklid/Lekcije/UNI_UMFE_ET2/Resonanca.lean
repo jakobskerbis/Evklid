@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-ET2/resonanca.md
-sha256: 86caaa69e2eceb62dcca48fbd2f24cf55fb3c1345d2cfa81e3da74522a41b3a4
+sha256: d65f3d1ff41d9984fe008c742e76914025feb6e3200d953d9393bf2a80bcaa79
 Model: veličine so realna števila v osnovnih enotah SI, enote so izpuščene; mH, µF, nF, pF, kHz, mA so faktorji potenc 10. Kazalci (kompleksne
 amplitude) so kompleksna števila, j = `Complex.I`, amplituda je norma. Naravni zakoni so predpostavke: Kirchhoffova zakona in zakoni elementov
 v kazalcih (U_R = RI, U_L = jωLI, I = jωCU_C) so polja struktur `Zaporedni` (zaporedni krog), `Vzporedni` (idealni vzporedni krog) in `Realni`

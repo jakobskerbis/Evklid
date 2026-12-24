@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/elektrostatika.md
-sha256: 7e59354b56e7683af316dcd7ba0ef6ab436c1929f75397297aedd744fd33f0f1
+sha256: e84a1bcd6421ee437d7aa17c78f9619d62bf98747d33040674b22eeed19ac811
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; cm, mm, nC, pF, µF so faktorji potenc 10. Naravna
 zakona sta predpostavki oziroma definiciji: Coulombov zakon (`silaC k q₁ q₂ A B`, sila naboja q₁ v točki A na naboj q₂ v točki B, vektor v
 evklidskem prostoru V; k = 1/(4πε), v snovi z dielektričnostjo ε_r je k/ε_r) in Gaussov zakon za valj okoli razsežne plošče
@@ -274,7 +274,7 @@ theorem kvantizacija : e0 = 1.602 * 10 ^ (-19 : ℤ) ∧
 
 /-- Točka 2: velikost Coulombove sile iz vektorskega zakona in vrednost konstante (na tri mesta).
 trditev: UNI-ULFKKT-FIZ/elektrostatika#coulomb
-besedilo: »F = \frac{1}{4\pi\varepsilon_0}\,\frac{|q_1q_2|}{r^2}, \qquad \frac{1}{4\pi\varepsilon_0} = 8{,}99 \cdot 10^9\,\mathrm{\frac{V\,m}{A\,s}},« -/
+besedilo: »F = \frac{1}{4\pi\varepsilon_0}\,\frac{|q_1q_2|}{r^2}, \qquad \frac{1}{4\pi\varepsilon_0} \approx 8{,}99 \cdot 10^9\,\mathrm{\frac{V\,m}{A\,s}},« -/
 theorem coulomb {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {ε : ℝ} (hε : 0 < ε) (q₁ q₂ : ℝ) {A B : V} (h : B ≠ A) :
     ‖silaC (1 / (4 * π * ε)) q₁ q₂ A B‖ = 1 / (4 * π * ε) * (|q₁ * q₂| / ‖B - A‖ ^ 2) ∧
       |1 / (4 * π * eps0) - 8.99 * 10 ^ 9| < 0.005 * 10 ^ 9 := by

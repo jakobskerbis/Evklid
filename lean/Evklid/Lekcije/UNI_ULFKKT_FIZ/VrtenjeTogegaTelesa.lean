@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/vrtenje-togega-telesa.md
-sha256: e8791b487c6b0455724152c99183ca58742a84a750f624558398878d3d3539fb
+sha256: 1bd2a99391156c48d1a9ac87b3667a007200e0c5fdeed919d35db1472ae77821
 Model: količine so realna števila v osnovnih enotah SI (m, kg, s, N, J); stopinje `st x` = x·π/180, obrati na sekundo ν dajo ω = 2πν. Navor v prostoru je
 vektorski produkt `kr`, v ravnini, pravokotni na os, `nav` (ravnina = kompleksna števila, os v izhodišču, pozitivno v nasprotni smeri urnega kazalca).
 Telo je končen sistem delcev (`Sistem`: 2. in 3. Newtonov zakon, notranji sili na isti nosilki); togo telo ima stalne razdalje delcev od osi in skupen kot φ(t).

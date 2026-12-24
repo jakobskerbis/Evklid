@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/newtonovi-zakoni-in-sile.md
-sha256: 227177c9f50160d2e4dc0422ef8eaa1b26b5c96e89e07273bfc1cef82e70cbef
+sha256: 4ae8486320b1ae2e6bf4cf6543821cfe382fac7ceb5b5d311f9a6e984aa56664
 Model: količine so realna števila v osnovnih enotah SI; km/h je faktor `kmh` = 1/3,6 m/s, stopinje `st x` = x·π/180. Ravnina so kompleksna števila (realna os vodoravno, imaginarna navzgor),
 sile so vektorji. Newtonovi zakoni so predpostavke (2. zakon za vsak delec, 3. zakon za notranje sile); iz njih so izpeljani zakon za telo, klanec
 (`Klanec`), vodoravna tla (`Tla`), nagnjen ovinek (`Ovinek`) in krožni tir (`Tir`, 2. zakon z gravitacijo na krožnici). Lepenje je pogoj |F| ≤ k F_N, telo
@@ -605,7 +605,7 @@ example := primer1_normalna _ _ _ ((p1.2 ⟨rfl, rfl, rfl⟩).1)
 
 /-- Primer 1, korak 2 (natančno 29,43 N).
 trditev: UNI-ULFKKT-FIZ/newtonovi-zakoni-in-sile#primer1-trenje
-besedilo: »$F_{tr} = 0{,}30 \cdot 98{,}1\,\mathrm{N} = 29{,}4\,\mathrm{N}$.« -/
+besedilo: »$F_{tr} = 0{,}30 \cdot 98{,}1\,\mathrm{N} \approx 29{,}4\,\mathrm{N}$.« -/
 theorem primer1_trenje (a FN Ft : ℝ) (h : Tla 10 9.81 (50 : ℝ) a FN Ft) (hk : Ft = 0.3 * FN) : Ft = 0.3 * 98.1 ∧ |Ft - 29.4| < 0.05 := by
   rw [(p1.1 ⟨h, hk⟩).2.2, abs_lt]; norm_num
 
@@ -1281,7 +1281,7 @@ theorem vmax : |√(80 * 9.81 * ((sin (st 15) + 0.6 * cos (st 15)) / (cos (st 15
 
 /-- Naloga 1, korak 6: števec in imenovalec iz sin 15° in cos 15° na štiri mesta (z zaokroženima 0,2588 in 0,9659 je števec 0,83834), količnik in hitrost.
 trditev: UNI-ULFKKT-FIZ/newtonovi-zakoni-in-sile#naloga1-stevilke
-besedilo: »Številke: $\dfrac{0{,}2588 + 0{,}60 \cdot 0{,}9659}{0{,}9659 - 0{,}60 \cdot 0{,}2588} = \dfrac{0{,}8384}{0{,}8106} \approx 1{,}034$, $v_{\max} = \sqrt{80 \cdot 9{,}81 \cdot 1{,}034}\,\mathrm{m/s} \approx 28{,}5\,\mathrm{m/s} \approx 103\,\mathrm{km/h}$.« -/
+besedilo: »Številke: $\dfrac{0{,}2588 + 0{,}60 \cdot 0{,}9659}{0{,}9659 - 0{,}60 \cdot 0{,}2588} = \dfrac{0{,}8383}{0{,}8106} \approx 1{,}034$, $v_{\max} = \sqrt{80 \cdot 9{,}81 \cdot 1{,}034}\,\mathrm{m/s} \approx 28{,}5\,\mathrm{m/s} \approx 103\,\mathrm{km/h}$.« -/
 theorem naloga1_stevilke : |sin (st 15) - 0.2588| < 0.00005 ∧ |cos (st 15) - 0.9659| < 0.00005 ∧
     |sin (st 15) + 0.6 * cos (st 15) - 0.8384| < 0.00005 ∧ |(0.2588 + 0.6 * 0.9659 : ℝ) - 0.8384| < 0.0001 ∧
     |cos (st 15) - 0.6 * sin (st 15) - 0.8106| < 0.00005 ∧ |(0.9659 - 0.6 * 0.2588 : ℝ) - 0.8106| < 0.00005 ∧

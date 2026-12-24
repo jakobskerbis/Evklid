@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/prvi-zakon-termodinamike.md
-sha256: c329be63b47e85f380ca798273a15d914af47fc28f2902c169812fead9715812
+sha256: 6bdf59385823f6ad76b9e8bb0df22720e477b6d54f8d186578a7758c660fc451
 Model: količine so realna števila v osnovnih enotah SI; `L` in `bar` sta faktorja, `R` = 8,314. `Plin p V n T` je plinska enačba pV = nRT.
 Prvi zakon `Prvi Q A W₁ W₂` pravi W₂ − W₁ = Q + A (`prvi_zakon` ga izpelje iz ohranitve skupne energije sistema in okolice); Q in A sta prejeta toplota in prejeto delo.
 `Delo p V₁ V₂` = −∫p dV je prejeto delo, p je tlak kot funkcija prostornine (izpeljano iz sile pS na bat v `delo_na_batu`). Notranja energija idealnega plina
@@ -1243,7 +1243,7 @@ example := adiabata_pod R 1 1 2 R_poz one_pos one_pos (by norm_num)
 /-- Uporaba, kalorimeter: A = 0 da Q_V = ΔW_n; za plinske zmesi pred in po sežigu pri isti T je Δ(pV) = Δn·RT; pri benzojski kislini se 7,5 mol O₂ porabi in
 nastane 7 mol CO₂ (voda je tekoča), pri 298,15 K je razlika okoli 1,24 kJ na mol.
 trditev: UNI-ULFKKT-FIZ/prvi-zakon-termodinamike#kalorimeter
-besedilo: »izmerimo $Q_V = \Delta W_n$ sežiga, v tabelah pa potrebujemo $\Delta H = \Delta W_n + \Delta(pV) \approx \Delta W_n + \Delta n_{\text{plin}}RT$. Pri sežigu benzojske kisline, s katero kalorimetre umerjamo, je $\Delta n_{\text{plin}} = 7 - 7{,}5 = -0{,}5$ na mol, zato se $\Delta H$ in $\Delta W_n$ razlikujeta le za okoli $1{,}24\,\mathrm{kJ/mol}$« -/
+besedilo: »izmerimo $Q_V = \Delta W_n$ sežiga, v tabelah pa potrebujemo $\Delta H = \Delta W_n + \Delta(pV) \approx \Delta W_n + \Delta n_{\text{plin}}RT$. Pri sežigu benzojske kisline, s katero kalorimetre umerjamo, je $\Delta n_{\text{plin}} = 7 - 7{,}5 = -0{,}5$ na mol, zato se $\Delta H$ in $\Delta W_n$ pri $25\,^\circ\mathrm{C}$ razlikujeta le za okoli $1{,}24\,\mathrm{kJ/mol}$« -/
 theorem kalorimeter (W₁ W₂ Q p₁ p₂ V n₁ n₂ T : ℝ) (p : ℝ → ℝ) (h : Prvi Q (Delo p V V) W₁ W₂) (a : Plin p₁ V n₁ T) (b : Plin p₂ V n₂ T) :
     Q = W₂ - W₁ ∧ H W₂ p₂ V - H W₁ p₁ V = (W₂ - W₁) + (p₂ * V - p₁ * V) ∧ H W₂ p₂ V - H W₁ p₁ V = (W₂ - W₁) + (n₂ - n₁) * R * T ∧
       (7 - 7.5 : ℝ) = -0.5 ∧ |(7 - 7.5) * R * 298.15 - (-1.24 * 1000)| < 0.005 * 1000 := by

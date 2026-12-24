@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/delo-energija-in-gibalna-kolicina.md
-sha256: fed1cab39e60d2700bf5d82ae85e82fb9c659223996af904ce117ea13efcdf2e
+sha256: 40575e7712aa0c73ad0a5656d255e832dda189199f97aeacbb92fa4472b1f4be
 Model: količine so realna števila v osnovnih enotah SI; lega r(t), hitrost v = r' in pospešek a = v' so v vektorskem prostoru s skalarnim
 produktom. Gibanje točkastega telesa (`Telo m R r v a`) zadošča 2. Newtonovemu zakonu R = m·a z rezultanto R(t). Delo sile vzdolž gibanja
 je `delo F v t₁ t₂` = ∫ F·v dt (krivuljni integral F·dr). `Spust m g e T N r v a`: na telo delujejo teža −mg·e (e enotski vektor navzgor,
@@ -1410,7 +1410,7 @@ example := kviz_enaki_krogli 1 4 0 4 2 one_pos (by norm_num) ((prozni one_pos on
 
 /-- Rešitev: dvigalo s stalno hitrostjo dvigne 500 kg za 20 m; delo vrvi je mgh = 98,1 kJ, povprečna moč v 25 s pa 3924 W ≈ 3,9 kW; brez g bi dobili 400.
 trditev: UNI-ULFKKT-FIZ/delo-energija-in-gibalna-kolicina#kviz-dvigalo
-besedilo: »$P = mgh/t = 500 \cdot 9{,}81 \cdot 20 / 25\,\mathrm{W} \approx 3924\,\mathrm{W} \approx 3{,}9\,\mathrm{kW}$. $98\,\mathrm{kW}$ je opravljeno delo v $\mathrm{kJ}$, ne moč.« -/
+besedilo: »$P = mgh/t = 500 \cdot 9{,}81 \cdot 20 / 25\,\mathrm{W} = 3924\,\mathrm{W} \approx 3{,}9\,\mathrm{kW}$. $98\,\mathrm{kW}$ je opravljeno delo v $\mathrm{kJ}$, ne moč.« -/
 theorem kviz_dvigalo (e : E) (T N r v a : ℝ → E) (h : Spust 500 9.81 e T N r v a) (h1 : ‖v 25‖ = ‖v 0‖) (h2 : ⟪r 25, e⟫ - ⟪r 0, e⟫ = 20) :
     delo T v 0 25 / 25 = 500 * 9.81 * 20 / 25 ∧ delo T v 0 25 / 25 = 3924 ∧ |delo T v 0 25 / 25 - 3.9e3| < 0.05e3 ∧ |delo T v 0 25 - 98e3| < 0.5e3 ∧
       (500 * 20 / 25 : ℝ) = 400 := by

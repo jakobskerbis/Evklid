@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/magnetno-polje-in-indukcija.md
-sha256: 521d7fe2c32eb50028609ed86aeb638667a3c5ec6392106feb22defa34cf1b0d
+sha256: 4f0fc17e33929b3fbbc4cd593a8d14bd0428b8035b5f2926d0aa6cd879542805
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; vektorji so v ℝ³ (`Fin 3 → ℝ`), dolžina `norma`, kot med
 vektorjema `Kot a b θ` (0 ≤ θ ≤ π in a·b = |a||b| cos θ). Naravni zakoni so definicije oziroma predpostavke: Lorentzova sila q(v × B)
 (`silaN`), sila na vodnik I(l × B) (`silaV`), Newtonov zakon z odvodi, Amperov zakon samo za poti, ki ju lekcija uporabi (krožnica okoli

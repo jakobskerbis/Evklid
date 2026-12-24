@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH2/primerjalne-napetosti.md
-sha256: d7b4b9beb53f159761c378c54c23fdaf7703d0c867d390741dd6168e0fa7e868
+sha256: 47b81e2d86b9f935722de25e1d7f83d7b7a5867773faf39b9c59dd3845ae02ef
 Model: napetostno stanje v točki so tri glavne napetosti (MPa); `Urej` = razvrščene po velikosti (permutacija). Napetosti na ploskvi z enotsko normalo n sta `nsig` in `ntau2` (kvadrat
 striga), največji nateg in največji strig sta največji vrednosti po vseh ploskvah. Primerjalna napetost po hipotezi je tista enoosna napetost, ki da isto odločilno količino
 (največji nateg, največji strig, energija spremembe oblike `ud`): iz tega so izpeljani σ₁, `tresca` = σ₁ − σ₃ in `mises`. `ud` je celotna elastična energija minus prostorninski del.
@@ -401,7 +401,7 @@ example := (varna_stran 80 0 (-20) 100).2 preveri_tresca.le
 
 /-- 1. Von Mises iz glavnih napetosti stanja σ = 60, τ = 40.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p1-mises
-besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{60^2 + 3 \cdot 40^2} = 91{,}65\,\mathrm{MPa}$.« -/
+besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{60^2 + 3 \cdot 40^2} \approx 91{,}65\,\mathrm{MPa}$.« -/
 theorem p1_mises (a b : ℝ) (h : Glavni 60 0 40 a b) : mises a b 0 = √(60 ^ 2 + 3 * 40 ^ 2) ∧ |mises a b 0 - 91.65| < 0.005 := by
   rw [(ut h).1]; exact ⟨rfl, kor _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 example := p1_mises _ _ (gl_ob _ _ _)
@@ -449,17 +449,17 @@ besedilo: »Tresca: $\sigma_{\mathrm{pr,T}} = 45 - 0 = 45\,\mathrm{MPa}$. Razlik
 theorem p2_tresca : tresca 45 22.5 0 = 45 - 0 ∧ tresca 45 22.5 0 = 45 ∧ (45 - 22.5 : ℝ) ≠ tresca 45 22.5 0 := by rw [p2.1]; norm_num
 /-- 3. Von Mises.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p2-mises
-besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[22{,}5^2 + 22{,}5^2 + 45^2\right]} = 38{,}97\,\mathrm{MPa}$.« -/
+besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[22{,}5^2 + 22{,}5^2 + 45^2\right]} \approx 38{,}97\,\mathrm{MPa}$.« -/
 theorem p2_mises : mises 45 22.5 0 = √(1 / 2 * (22.5 ^ 2 + 22.5 ^ 2 + 45 ^ 2)) ∧ |mises 45 22.5 0 - 38.97| < 0.005 := by
   have ⟨a, b⟩ := p2m
   exact ⟨by rw [mises]; norm_num, by rw [abs_lt]; constructor <;> linarith⟩
 /-- 4. Varnost po Tresci.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p2-varnost-t
-besedilo: »Varnost po Tresci: $\nu_{\mathrm{T}} = \dfrac{300}{45} = 6{,}67$.« -/
+besedilo: »Varnost po Tresci: $\nu_{\mathrm{T}} = \dfrac{300}{45} \approx 6{,}67$.« -/
 theorem p2_varnost_t : 300 / tresca 45 22.5 0 = 300 / 45 ∧ |300 / tresca 45 22.5 0 - 6.67| < 0.005 := by rw [p2.1]; norm_num [abs_lt]
 /-- 5. Varnost po von Misesu.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p2-varnost-m
-besedilo: »Varnost po von Misesu: $\nu_{\mathrm{M}} = \dfrac{300}{38{,}97} = 7{,}70$.« -/
+besedilo: »Varnost po von Misesu: $\nu_{\mathrm{M}} = \dfrac{300}{38{,}97} \approx 7{,}70$.« -/
 theorem p2_varnost_m : |300 / mises 45 22.5 0 - 7.70| < 0.005 ∧ |300 / 38.97 - (7.70 : ℝ)| < 0.005 := by
   have ⟨a, b⟩ := p2m
   have p : 0 < mises 45 22.5 0 := by linarith
@@ -529,7 +529,7 @@ theorem w10 : W 10 = 125 / 4 * π ∧ Wp 10 = 125 / 2 * π := by
   rw [(w_eq (by norm_num)).1, (w_eq (by norm_num)).2]; constructor <;> ring
 /-- 2. Odpornostna momenta.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p3-momenta
-besedilo: »Odpornostna momenta: $W = 98{,}17\,\mathrm{mm^3}$ in $W_p = 196{,}35\,\mathrm{mm^3}$ (polarni je dvakrat večji).« -/
+besedilo: »Odpornostna momenta: $W \approx 98{,}17\,\mathrm{mm^3}$ in $W_p \approx 196{,}35\,\mathrm{mm^3}$ (polarni je dvakrat večji).« -/
 theorem p3_momenta : |W 10 - 98.17| < 0.005 ∧ |Wp 10 - 196.35| < 0.005 ∧ Wp 10 = 2 * W 10 := by
   have ⟨a, b⟩ := pi6
   rw [w10.1, w10.2, abs_lt, abs_lt]
@@ -540,7 +540,7 @@ theorem s10 : 50.9295 < 5000 / W 10 ∧ 5000 / W 10 < 50.9297 := by
   rw [w10.1, lt_div_iff₀ (by positivity), div_lt_iff₀ (by positivity)]; constructor <;> linarith
 /-- 3. Upogibna napetost.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p3-upogib
-besedilo: »Upogibna napetost: $\sigma = \dfrac{5000}{98{,}17} = 50{,}93\,\mathrm{MPa}$.« -/
+besedilo: »Upogibna napetost: $\sigma = \dfrac{5000}{98{,}17} \approx 50{,}93\,\mathrm{MPa}$.« -/
 theorem p3_upogib : |5000 / W 10 - 50.93| < 0.005 ∧ |5000 / 98.17 - (50.93 : ℝ)| < 0.005 := by
   have ⟨a, b⟩ := s10
   exact ⟨by rw [abs_lt]; constructor <;> linarith, by norm_num [abs_lt]⟩
@@ -568,7 +568,7 @@ theorem wp10 : 196.3494 < Wp 10 ∧ Wp 10 < 196.3497 := by
   have ⟨a, b⟩ := pi6; rw [w10.2]; constructor <;> linarith
 /-- 4. Največja strižna napetost po von Misesu; brez upogiba bi bila večja.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p3-tau
-besedilo: »Iz pogoja izrazimo $\tau$: $\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{3}} = 81{,}46\,\mathrm{MPa}$. Upogib že porabi del dopustne napetosti, za torzijo ostane le preostali del.« -/
+besedilo: »Iz pogoja izrazimo $\tau$: $\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{3}} \approx 81{,}46\,\mathrm{MPa}$. Upogib že porabi del dopustne napetosti, za torzijo ostane le preostali del.« -/
 theorem p3_tau : {t | 0 ≤ t ∧ √((5000 / W 10) ^ 2 + 3 * t ^ 2) ≤ 150} = Icc 0 √((150 ^ 2 - (5000 / W 10) ^ 2) / 3) ∧ |√((150 ^ 2 - (5000 / W 10) ^ 2) / 3) - 81.46| < 0.005 ∧
     √((150 ^ 2 - (5000 / W 10) ^ 2) / 3) < √((150 ^ 2 - 0 ^ 2) / 3) := by
   have ⟨a, b⟩ := s10k
@@ -578,7 +578,7 @@ theorem p3_tau : {t | 0 ≤ t ∧ √((5000 / W 10) ^ 2 + 3 * t ^ 2) ≤ 150} = 
   simpa using this
 /-- 5. Največji torzijski moment po von Misesu (N mm in N m).
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#p3-navor
-besedilo: »Navor: $T = 81{,}46 \cdot 196{,}35 = 15994\,\mathrm{N\,mm}$, torej $T \approx 16{,}0\,\mathrm{N\,m}$.« -/
+besedilo: »Navor: $T = 81{,}46 \cdot 196{,}35 \approx 15994\,\mathrm{N\,mm}$, torej $T \approx 16{,}0\,\mathrm{N\,m}$.« -/
 theorem p3_navor : ∃ Tm, {T | 0 ≤ T ∧ grM 5000 T 10 ≤ dop 300 2} = Icc 0 Tm ∧ |Tm - 15994| < 0.5 ∧ |Tm / 1000 - 16.0| < 0.05 := by
   have ⟨a, b⟩ := s10k
   have ⟨⟨c, d⟩, _⟩ := t10
@@ -659,11 +659,11 @@ theorem n1_stevca (M T d a b : ℝ) (hd : 0 < d) (h : Glavni (M / W d) 0 (T / Wp
 example := n1_stevca 120000 200000 25 _ _ (by norm_num) (gl_ob _ _ _)
 /-- 3. Števec po von Misesu.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-stevec-m
-besedilo: »Števec po von Misesu: $\sqrt{120000^2 + 0{,}75 \cdot 200000^2} = 210713\,\mathrm{N\,mm}$.« -/
+besedilo: »Števec po von Misesu: $\sqrt{120000^2 + 0{,}75 \cdot 200000^2} \approx 210713\,\mathrm{N\,mm}$.« -/
 theorem n1_stevec_m : |√(120000 ^ 2 + 0.75 * 200000 ^ 2) - 210713| < 0.5 := by have ⟨⟨a, b⟩, _⟩ := kl; rw [abs_lt]; constructor <;> linarith
 /-- 4. Števec po Tresci.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-stevec-t
-besedilo: »Števec po Tresci: $\sqrt{120000^2 + 200000^2} = 233238\,\mathrm{N\,mm}$.« -/
+besedilo: »Števec po Tresci: $\sqrt{120000^2 + 200000^2} \approx 233238\,\mathrm{N\,mm}$.« -/
 theorem n1_stevec_t : |√(120000 ^ 2 + 200000 ^ 2) - 233238| < 0.5 := by have ⟨_, a, b⟩ := kl; rw [abs_lt]; constructor <;> linarith
 /-- Pogoj K/W ≤ 150 je spodnja meja za W in za premer.
 pomozno -/
@@ -692,7 +692,7 @@ theorem dmin : (24.276 < (32 * (√(120000 ^ 2 + 0.75 * 200000 ^ 2) / 150) / π)
   exact ⟨meja3 (by norm_num) (by norm_num) (by linarith) (by linarith), meja3 (by norm_num) (by norm_num) (by linarith) (by linarith)⟩
 /-- 5. Von Mises: pogoj trdnosti je natanko W ≥ 1404,8 oziroma d ≥ 24,28.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-premer-m
-besedilo: »Potrebni odpornostni moment po von Misesu: $W \ge \dfrac{210713}{150} = 1404{,}8\,\mathrm{mm^3}$. Iz $W = \dfrac{\pi d^3}{32}$ sledi $d \ge \sqrt[3]{\dfrac{32 \cdot 1404{,}8}{\pi}} = 24{,}28\,\mathrm{mm}$.« -/
+besedilo: »Potrebni odpornostni moment po von Misesu: $W \ge \dfrac{210713}{150} \approx 1404{,}8\,\mathrm{mm^3}$. Iz $W = \dfrac{\pi d^3}{32}$ sledi $d \ge \sqrt[3]{\dfrac{32 \cdot 1404{,}8}{\pi}} \approx 24{,}28\,\mathrm{mm}$.« -/
 theorem n1_premer_m (d : ℝ) (hd : 0 < d) : (grM 120000 200000 d ≤ 150 ↔ √(120000 ^ 2 + 0.75 * 200000 ^ 2) / 150 ≤ W d) ∧ |√(120000 ^ 2 + 0.75 * 200000 ^ 2) / 150 - 1404.8| < 0.05 ∧
     (grM 120000 200000 d ≤ 150 ↔ (32 * (√(120000 ^ 2 + 0.75 * 200000 ^ 2) / 150) / π) ^ (3 : ℝ)⁻¹ ≤ d) ∧ |(32 * (√(120000 ^ 2 + 0.75 * 200000 ^ 2) / 150) / π) ^ (3 : ℝ)⁻¹ - 24.28| < 0.005 ∧
     |(32 * 1404.8 / π) ^ (3 : ℝ)⁻¹ - 24.28| < 0.005 := by
@@ -706,7 +706,7 @@ theorem n1_premer_m (d : ℝ) (hd : 0 < d) : (grM 120000 200000 d ≤ 150 ↔ �
 example := n1_premer_m 25 (by norm_num)
 /-- 6. Tresca: W ≥ 1554,9 oziroma d ≥ 25,11.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-premer-t
-besedilo: »Po Tresci: $W \ge \dfrac{233238}{150} = 1554{,}9\,\mathrm{mm^3}$ in $d \ge \sqrt[3]{\dfrac{32 \cdot 1554{,}9}{\pi}} = 25{,}11\,\mathrm{mm}$.« -/
+besedilo: »Po Tresci: $W \ge \dfrac{233238}{150} \approx 1554{,}9\,\mathrm{mm^3}$ in $d \ge \sqrt[3]{\dfrac{32 \cdot 1554{,}9}{\pi}} \approx 25{,}11\,\mathrm{mm}$.« -/
 theorem n1_premer_t (d : ℝ) (hd : 0 < d) : (grT 120000 200000 d ≤ 150 ↔ √(120000 ^ 2 + 200000 ^ 2) / 150 ≤ W d) ∧ |√(120000 ^ 2 + 200000 ^ 2) / 150 - 1554.9| < 0.05 ∧
     (grT 120000 200000 d ≤ 150 ↔ (32 * (√(120000 ^ 2 + 200000 ^ 2) / 150) / π) ^ (3 : ℝ)⁻¹ ≤ d) ∧ |(32 * (√(120000 ^ 2 + 200000 ^ 2) / 150) / π) ^ (3 : ℝ)⁻¹ - 25.11| < 0.005 ∧
     |(32 * 1554.9 / π) ^ (3 : ℝ)⁻¹ - 25.11| < 0.005 := by
@@ -743,7 +743,7 @@ theorem w25 : 1533.98 < W 25 ∧ W 25 < 1533.982 ∧ Wp 25 = 2 * W 25 := by
   refine ⟨?_, ?_, (w_poz (by norm_num)).2⟩ <;> rw [(w_eq (by norm_num)).1] <;> norm_num <;> linarith
 /-- 8. Odpornostna momenta pri d = 25.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-momenta
-besedilo: »Za $d = 25\,\mathrm{mm}$: $W = \dfrac{\pi \cdot 25^3}{32} = 1534{,}0\,\mathrm{mm^3}$ in $W_p = 3068{,}0\,\mathrm{mm^3}$.« -/
+besedilo: »Za $d = 25\,\mathrm{mm}$: $W = \dfrac{\pi \cdot 25^3}{32} \approx 1534{,}0\,\mathrm{mm^3}$ in $W_p \approx 3068{,}0\,\mathrm{mm^3}$.« -/
 theorem n1_momenta : W 25 = π * 25 ^ 3 / 32 ∧ |W 25 - 1534.0| < 0.05 ∧ |Wp 25 - 3068.0| < 0.05 := by
   have ⟨a, b, c⟩ := w25
   exact ⟨(w_eq (by norm_num)).1, by rw [abs_lt]; constructor <;> linarith, by rw [c, abs_lt]; constructor <;> linarith⟩
@@ -752,7 +752,7 @@ theorem kvoc {K W' l u a e : ℝ} (hl : 0 < l) (h1 : l < W') (h2 : W' < u) (h3 :
   rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ (by linarith), div_lt_iff₀ (by linarith)]; constructor <;> nlinarith
 /-- 9. Napetosti pri d = 25.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-napetosti
-besedilo: »Napetosti: $\sigma = \dfrac{120000}{1534{,}0} = 78{,}23\,\mathrm{MPa}$, $\tau = \dfrac{200000}{3068{,}0} = 65{,}19\,\mathrm{MPa}$.« -/
+besedilo: »Napetosti: $\sigma = \dfrac{120000}{1534{,}0} \approx 78{,}23\,\mathrm{MPa}$, $\tau = \dfrac{200000}{3068{,}0} \approx 65{,}19\,\mathrm{MPa}$.« -/
 theorem n1_napetosti : |120000 / W 25 - 78.23| < 0.005 ∧ |120000 / 1534.0 - (78.23 : ℝ)| < 0.005 ∧ |200000 / Wp 25 - 65.19| < 0.005 ∧ |200000 / 3068.0 - (65.19 : ℝ)| < 0.005 := by
   have ⟨a, b, c⟩ := w25
   exact ⟨kvoc (by norm_num) a b (by norm_num) (by norm_num) (by norm_num) (by norm_num), by norm_num [abs_lt],
@@ -766,13 +766,13 @@ theorem g25 : (137.361 < grM 120000 200000 25 ∧ grM 120000 200000 25 < 137.364
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> nlinarith
 /-- 10. Primerjalni napetosti pri d = 25.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-primerjalni
-besedilo: »$\sigma_{\mathrm{pr,M}} = \sqrt{78{,}23^2 + 3 \cdot 65{,}19^2} = 137{,}36\,\mathrm{MPa}$, $\sigma_{\mathrm{pr,T}} = \sqrt{78{,}23^2 + 4 \cdot 65{,}19^2} = 152{,}05\,\mathrm{MPa}$.« -/
+besedilo: »$\sigma_{\mathrm{pr,M}} = \sqrt{78{,}23^2 + 3 \cdot 65{,}19^2} \approx 137{,}36\,\mathrm{MPa}$, $\sigma_{\mathrm{pr,T}} = \sqrt{78{,}23^2 + 4 \cdot 65{,}19^2} \approx 152{,}05\,\mathrm{MPa}$.« -/
 theorem n1_primerjalni : |grM 120000 200000 25 - 137.36| < 0.005 ∧ |grT 120000 200000 25 - 152.05| < 0.005 := by
   have ⟨⟨c, d⟩, e, f⟩ := g25
   rw [abs_lt, abs_lt]; exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 /-- 11. Varnostna faktorja pri d = 25.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n1-varnost
-besedilo: »Varnostna faktorja: $\nu_{\mathrm{M}} = \dfrac{360}{137{,}36} = 2{,}62$, $\nu_{\mathrm{T}} = \dfrac{360}{152{,}05} = 2{,}37$.« -/
+besedilo: »Varnostna faktorja: $\nu_{\mathrm{M}} = \dfrac{360}{137{,}36} \approx 2{,}62$, $\nu_{\mathrm{T}} = \dfrac{360}{152{,}05} \approx 2{,}37$.« -/
 theorem n1_varnost : |360 / grM 120000 200000 25 - 2.62| < 0.005 ∧ |360 / 137.36 - (2.62 : ℝ)| < 0.005 ∧ |360 / grT 120000 200000 25 - 2.37| < 0.005 ∧ |360 / 152.05 - (2.37 : ℝ)| < 0.005 := by
   have ⟨⟨c, d⟩, e, f⟩ := g25
   exact ⟨kvoc (by norm_num) c d (by norm_num) (by norm_num) (by norm_num) (by norm_num), by norm_num [abs_lt], kvoc (by norm_num) e f (by norm_num) (by norm_num) (by norm_num) (by norm_num), by norm_num [abs_lt]⟩
@@ -820,7 +820,7 @@ theorem n2_tresca (a b : ℝ) (h : Glavni 120 60 40 a b) : tresca a b 0 = 140 - 
 example := n2_tresca 140 40 ((n2 _ _).2 ⟨rfl, rfl⟩)
 /-- 5. Von Mises.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n2-mises
-besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[100^2 + 40^2 + 140^2\right]} = 124{,}90\,\mathrm{MPa}$.« -/
+besedilo: »Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[100^2 + 40^2 + 140^2\right]} \approx 124{,}90\,\mathrm{MPa}$.« -/
 theorem n2_mises (a b : ℝ) (h : Glavni 120 60 40 a b) : mises a b 0 = √(1 / 2 * (100 ^ 2 + 40 ^ 2 + 140 ^ 2)) ∧ |mises a b 0 - 124.90| < 0.005 := by
   obtain ⟨rfl, rfl⟩ := (n2 a b).1 h
   have ⟨_, a, b, c⟩ := n2v
@@ -828,7 +828,7 @@ theorem n2_mises (a b : ℝ) (h : Glavni 120 60 40 a b) : mises a b 0 = √(1 / 
 example := n2_mises 140 40 ((n2 _ _).2 ⟨rfl, rfl⟩)
 /-- 6. Varnost jekla.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n2-varnost
-besedilo: »Jeklo: $\nu_{\mathrm{T}} = \dfrac{280}{140} = 2$ in $\nu_{\mathrm{M}} = \dfrac{280}{124{,}90} = 2{,}24$.« -/
+besedilo: »Jeklo: $\nu_{\mathrm{T}} = \dfrac{280}{140} = 2$ in $\nu_{\mathrm{M}} = \dfrac{280}{124{,}90} \approx 2{,}24$.« -/
 theorem n2_varnost (a b : ℝ) (h : Glavni 120 60 40 a b) : 280 / tresca a b 0 = 2 ∧ |280 / mises a b 0 - 2.24| < 0.005 ∧ |280 / 124.90 - (2.24 : ℝ)| < 0.005 := by
   obtain ⟨rfl, rfl⟩ := (n2 a b).1 h
   have ⟨p, a, b, c⟩ := n2v
@@ -836,7 +836,7 @@ theorem n2_varnost (a b : ℝ) (h : Glavni 120 60 40 a b) : 280 / tresca a b 0 =
 example := n2_varnost 140 40 ((n2 _ _).2 ⟨rfl, rfl⟩)
 /-- 7. Varnost litine po Rankinu.
 trditev: UNI-UMFS-MEH2/primerjalne-napetosti#n2-litina
-besedilo: »$\sigma_{\mathrm{pr}} = \sigma_1 = 140\,\mathrm{MPa}$. Varnost proti lomu: $\dfrac{250}{140} = 1{,}79$.« -/
+besedilo: »$\sigma_{\mathrm{pr}} = \sigma_1 = 140\,\mathrm{MPa}$. Varnost proti lomu: $\dfrac{250}{140} \approx 1{,}79$.« -/
 theorem n2_litina (a b : ℝ) (h : Glavni 120 60 40 a b) : rankine a b 0 = a ∧ rankine a b 0 = 140 ∧ Najnateg a b 0 140 ∧ |250 / rankine a b 0 - 1.79| < 0.005 := by
   obtain ⟨rfl, rfl⟩ := (n2 a b).1 h
   have e : rankine 140 40 0 = 140 := (rankine_pr 140 40 0 0 (by norm_num) (by norm_num) le_rfl).2

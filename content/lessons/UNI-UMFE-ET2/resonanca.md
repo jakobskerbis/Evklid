@@ -289,7 +289,7 @@ Zaporedni krog $R = 10\,\Omega$, $L = 10\,\mathrm{mH}$, $C = 1\,\mu\mathrm{F}$, 
 + Tok vidi zelo veliko impedanco, zato je harmonska napetost na zbiralkah velika.
 - Harmonski tok se v resonanci izniči.
 ~ Vzporedni krog tok vira ne izniči; vir ga injicira, napetost pa je $Z_0$ krat tok.
-> Vzporedni krog ima pri resonanci največjo impedanco $Z_0 = L/(RC)$; napetost je $Q$-krat večja kot brez kondenzatorjev.
+> Vzporedni krog ima pri resonanci največjo impedanco $Z_0 = L/(RC)$; napetost je približno $Q$-krat večja kot brez kondenzatorjev.
 
 ? Trije zaporedni krogi imajo enako $\omega_0$ in enak $R$, induktivnosti pa $1\,\mathrm{mH}$, $10\,\mathrm{mH}$ in $100\,\mathrm{mH}$. Uredi jih po pasovni širini od najožje do najširše.
 + $100\,\mathrm{mH}$, $10\,\mathrm{mH}$, $1\,\mathrm{mH}$

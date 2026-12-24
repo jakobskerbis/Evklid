@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFE-MERITVE/merjenje-upornosti-in-impedance.md
-sha256: 92a66d4f5158e6db0458ee438211e7781caca0676eeb6b721bf64289737bd79e
+sha256: 033e492606918e57c5720d7ee363c4e0f5dd7489a5872b05d5642c750d43a42a
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (mA, kΩ, µF so faktorji potenc 10, odstotki so stotine). Ohmov in Kirchhoffova zakona so predpostavke:
 `VezavaA` (voltmeter vzporedno merjencu, ampermeter meri vsoto tokov), `VezavaB` (ampermeter zaporedno z merjencem, voltmeter meri vsoto napetosti), `Most` (Wheatstonov most z
 indikatorjem poljubne notranje upornosti R_G med srednjima točkama), `MostC` (isti most s kompleksnimi impedancami, V_L in V_D sta napetosti neobremenjenih delilnikov). Izmerjena
@@ -580,7 +580,7 @@ example := napacno_merilo.2.2.2 50 1 1000 (by norm_num) (by norm_num)
 
 /-- Obrazec z zamenjanima vejama se s pravim ujema le pri R₂ = R₄ (tam oba dasta R₃); pri R₂ = 10·R₄ je pravi R_x = 10·R₃.
 trditev: UNI-ULFE-MERITVE/merjenje-upornosti-in-impedance#zamenjani-veji
-besedilo: »Pravilo: produkt nasprotnih vej je enak, $R_x R_4 = R_2 R_3$. Preveri na skrajnem primeru $R_2 = R_4$: takrat mora biti $R_x = R_3$.« -/
+besedilo: »Pravilo: produkt nasprotnih vej je enak, $R_x R_4 = R_2 R_3$. Preveri na primeru $R_2 = 10R_4$: takrat mora biti $R_x = 10R_3$.« -/
 theorem zamenjani {Rx R₂ R₃ R₄ : ℝ} (h1 : 0 < Rx) (h2 : 0 < R₂) (h3 : 0 < R₃) (h4 : 0 < R₄) (h : Uravn Rx R₂ R₃ R₄) :
     Rx * R₄ = R₂ * R₃ ∧ (Rx = R₃ * R₄ / R₂ ↔ R₂ = R₄) ∧ (R₂ = R₄ → Rx = R₃) ∧ (R₂ = 10 * R₄ → Rx = 10 * R₃) := by
   have e := (ura h1 h2 h3 h4).1 h

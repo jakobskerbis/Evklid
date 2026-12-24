@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti.md
-sha256: 6ff891a90828a15ee62c76649564b045230d7aae889f223dc434df8cebb1e26d
+sha256: 72e1721a0c7c486c221421e2b25ebe9b52b0a26483bc98a7abeb3c5a58a9606b
 Model: prerez je omejena merljiva množica v ravnini (y, z) ⊂ ℝ × ℝ s ploščino > 0 (`Lik`), vse količine so integrali po njej (Lebesgueova mera):
 `Iy S c` = ∫ (z − c)² dA glede na os z = c, `Iz S c` = ∫ (y − c)² dA glede na os y = c, `Iyz`, `Sy`, težišče (`yT`, `zT`). Osi, zasukani za φ od y proti z okrog
 točke O, dajo `Iz1` = ∫ z′² dA in `D1` = ∫ y′z′ dA. Sestavljeni prerezi so unije pravokotnikov, ki se stikajo na robu. Skrajna razdalja `Skrajna` je največja
@@ -569,13 +569,13 @@ theorem p2_3 : Iy sto (zT sto) = 1 * 6 ^ 3 / 12 ∧ Iy sto (zT sto) = 18 ∧ |zT
   rw [t_z.1, t_z.2.2.1, sto_mom.1, t_I.1]; norm_num
 /-- Pasnica: lastni in Steinerjev del (0,67 je zaokroženih 2/3).
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p2-4
-besedilo: »Pasnica, lastni del: $\dfrac{8 \cdot 1^3}{12} = 0{,}67\,\mathrm{cm^4}$; Steiner z $a_2 = 1{,}5\,\mathrm{cm}$: $1{,}5^2 \cdot 8 = 18\,\mathrm{cm^4}$.« -/
+besedilo: »Pasnica, lastni del: $\dfrac{8 \cdot 1^3}{12} \approx 0{,}67\,\mathrm{cm^4}$; Steiner z $a_2 = 1{,}5\,\mathrm{cm}$: $1{,}5^2 \cdot 8 = 18\,\mathrm{cm^4}$.« -/
 theorem p2_4 : Iy pas (zT pas) = 8 * 1 ^ 3 / 12 ∧ |Iy pas (zT pas) - 0.67| < 0.005 ∧ |zT pas - zT Tp| = 1.5 ∧
     |zT pas - zT Tp| ^ 2 * mom 0 0 pas = 18 := by
   rw [t_z.1, t_z.2.2.2, pas_mom.1, t_I.2.1]; norm_num [abs_of_pos, abs_lt]
 /-- Vsota; brez Steinerjevih členov bi dobili več kot trikrat premalo.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p2-5
-besedilo: »Vsota: $I_y = 18 + 24 + 0{,}67 + 18 = 60{,}67\,\mathrm{cm^4}$. Brez Steinerjevih členov bi dobili le $18{,}67\,\mathrm{cm^4}$, torej več kot trikrat premalo.« -/
+besedilo: »Vsota: $I_y = 18 + 24 + 0{,}67 + 18 \approx 60{,}67\,\mathrm{cm^4}$. Brez Steinerjevih členov bi dobili le $18{,}67\,\mathrm{cm^4}$, torej več kot trikrat premalo.« -/
 theorem p2_5 : Iy Tp (zT Tp) = (Iy sto 3 + 2 ^ 2 * mom 0 0 sto) + (Iy pas (13 / 2) + 1.5 ^ 2 * mom 0 0 pas) ∧ |Iy Tp (zT Tp) - 60.67| < 0.005 ∧
     |Iy sto 3 + Iy pas (13 / 2) - 18.67| < 0.005 ∧ 3 * (Iy sto 3 + Iy pas (13 / 2)) < Iy Tp (zT Tp) := by
   rw [t_z.1, t_I.1, t_I.2.1, t_I.2.2, sto_mom.1, pas_mom.1]; norm_num [abs_lt]
@@ -586,7 +586,7 @@ theorem p2_6 : |0 - zT Tp| = 5 ∧ |7 - zT Tp| = 2 ∧ Skrajna Tp (fun p => p.2 
   rw [t_z.1]; exact ⟨by norm_num, by norm_num, t_e⟩
 /-- Merodajni (manjši) odpornostni moment; za zgornji rob bi bil večji.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p2-7
-besedilo: »$W_{\min} = \dfrac{60{,}67}{5} = 12{,}13\,\mathrm{cm^3}$.« -/
+besedilo: »$W_{\min} = \dfrac{60{,}67}{5} \approx 12{,}13\,\mathrm{cm^3}$.« -/
 theorem p2_7 : |Wo Tp (zT Tp) 5 - 12.13| < 0.005 ∧ Wo Tp (zT Tp) 5 < Wo Tp (zT Tp) 2 ∧ |(60.67 / 5 : ℝ) - 12.13| < 0.005 := by
   rw [Wo, Wo, t_z.1, t_I.2.2]; norm_num [abs_lt]
 /-- Odgovor; največja napetost je M / W_min.
@@ -686,12 +686,12 @@ theorem p3_2 : ((yT k1 - yT Lp, zT k1 - zT Lp) = ((-1, 1) : ℝ × ℝ) ∧ (yT 
   rw [a, b, c, d, e, f, k_I.1, k_I.2.1, k_I.2.2.1, k_I.2.2.2.1]; norm_num [abs_lt]
 /-- I_y kotnika.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-3
-besedilo: »$I_y = 18 + 1^2 \cdot 6 + 0{,}33 + 1{,}5^2 \cdot 4 = 33{,}33\,\mathrm{cm^4}$.« -/
+besedilo: »$I_y = 18 + 1^2 \cdot 6 + 0{,}33 + 1{,}5^2 \cdot 4 \approx 33{,}33\,\mathrm{cm^4}$.« -/
 theorem p3_3 : Iy Lp (zT Lp) = (Iy k1 3 + 1 ^ 2 * 6) + (Iy k2 (1 / 2) + 1.5 ^ 2 * 4) ∧ |Iy Lp (zT Lp) - 33.33| < 0.005 := by
   rw [l_t.2.1, l_I.1, k_I.1, k_I.2.1]; norm_num [abs_lt]
 /-- I_z kotnika.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-4
-besedilo: »$I_z = 0{,}5 + 1^2 \cdot 6 + 5{,}33 + 1{,}5^2 \cdot 4 = 20{,}83\,\mathrm{cm^4}$.« -/
+besedilo: »$I_z = 0{,}5 + 1^2 \cdot 6 + 5{,}33 + 1{,}5^2 \cdot 4 \approx 20{,}83\,\mathrm{cm^4}$.« -/
 theorem p3_4 : Iz Lp (yT Lp) = (Iz k1 (1 / 2) + 1 ^ 2 * 6) + (Iz k2 3 + 1.5 ^ 2 * 4) ∧ |Iz Lp (yT Lp) - 20.83| < 0.005 := by
   rw [l_t.1, l_I.2.1, k_I.2.2.1, k_I.2.2.2.1]; norm_num [abs_lt]
 /-- I_yz kotnika; lastna deviacijska momenta krakov sta 0, težišči krakov imata glede na skupno težišče koordinati nasprotnih predznakov.
@@ -703,21 +703,21 @@ theorem p3_5 : Iyz Lp (yT Lp) (zT Lp) = -1 * 1 * 6 + 1.5 * -1.5 * 4 ∧ Iyz Lp (
   rw [a, b, c, d, e, f, l_I.2.2.1, k_I.2.2.2.2.1, k_I.2.2.2.2.2]; norm_num
 /-- I_s in R.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-6
-besedilo: »$I_s = \dfrac{33{,}33 + 20{,}83}{2} = 27{,}08\,\mathrm{cm^4}$ in $R = \sqrt{6{,}25^2 + 15^2} = 16{,}25\,\mathrm{cm^4}$.« -/
+besedilo: »$I_s = \dfrac{33{,}33 + 20{,}83}{2} \approx 27{,}08\,\mathrm{cm^4}$ in $R = \sqrt{6{,}25^2 + 15^2} = 16{,}25\,\mathrm{cm^4}$.« -/
 theorem p3_6 : |Is Lp (yT Lp) (zT Lp) - 27.08| < 0.005 ∧ (Iy Lp (zT Lp) - Iz Lp (yT Lp)) / 2 = 6.25 ∧
     Rk Lp (yT Lp) (zT Lp) = √(6.25 ^ 2 + 15 ^ 2) ∧ Rk Lp (yT Lp) (zT Lp) = 16.25 := by
   rw [l_t.1, l_t.2.1, l_I.1, l_I.2.1, l_I.2.2.2.1, l_I.2.2.2.2, show (6.25 ^ 2 + 15 ^ 2 : ℝ) = (65 / 4) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   norm_num [abs_lt]
 /-- Glavna momenta kotnika.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-7
-besedilo: »$I_1 = 27{,}08 + 16{,}25 = 43{,}33\,\mathrm{cm^4}$, $I_2 = 27{,}08 - 16{,}25 = 10{,}83\,\mathrm{cm^4}$.« -/
+besedilo: »$I_1 = 27{,}08 + 16{,}25 \approx 43{,}33\,\mathrm{cm^4}$, $I_2 = 27{,}08 - 16{,}25 \approx 10{,}83\,\mathrm{cm^4}$.« -/
 theorem p3_7 : ∃ I₁ I₂, IsGreatest (Set.range (Iz1 Lp (yT Lp) (zT Lp))) I₁ ∧ IsLeast (Set.range (Iz1 Lp (yT Lp) (zT Lp))) I₂ ∧
     |I₁ - 43.33| < 0.005 ∧ |I₂ - 10.83| < 0.005 := by
   refine ⟨_, _, (glavna l_lik.omejen _ _).1, (glavna l_lik.omejen _ _).2, ?_⟩
   rw [l_t.1, l_t.2.1, l_I.2.2.2.1, l_I.2.2.2.2]; norm_num [abs_lt]
 /-- Kot glavne osi v stopinjah.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-8
-besedilo: »$\tan 2\varphi_0 = \dfrac{2 \cdot (-15)}{20{,}83 - 33{,}33} = 2{,}4$, torej $2\varphi_0 = 67{,}4^\circ$ in $\varphi_0 = 33{,}7^\circ$.« -/
+besedilo: »$\tan 2\varphi_0 = \dfrac{2 \cdot (-15)}{20{,}83 - 33{,}33} = 2{,}4$, torej $2\varphi_0 \approx 67{,}4^\circ$ in $\varphi_0 \approx 33{,}7^\circ$.« -/
 theorem p3_8 : 2 * Iyz Lp (yT Lp) (zT Lp) / (Iz Lp (yT Lp) - Iy Lp (zT Lp)) = 2.4 ∧ tan (2 * fL) = 2.4 ∧ D1 Lp (yT Lp) (zT Lp) fL = 0 ∧
     |2 * fL * 180 / π - 67.4| < 0.05 ∧ |fL * 180 / π - 33.7| < 0.05 := by
   have p1 := pi_gt_d4
@@ -729,7 +729,7 @@ theorem p3_8 : 2 * Iyz Lp (yT Lp) (zT Lp) / (Iz Lp (yT Lp) - Iy Lp (zT Lp)) = 2.
   · rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ hp, div_lt_iff₀ hp]; constructor <;> linarith [fL_meja.1, fL_meja.2]
 /-- Preizkus: os pod kotom φ₀ nosi I₁.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#p3-9
-besedilo: »Preizkus: $I_{y'} = 27{,}08 + 6{,}25 \cdot 0{,}385 + 15 \cdot 0{,}923 = 43{,}33\,\mathrm{cm^4}$. Os, zavrtena za $33{,}7^\circ$ od $y$ proti $z$, nosi $I_1$.« -/
+besedilo: »Preizkus: $I_{y'} = 27{,}08 + 6{,}25 \cdot 0{,}385 + 15 \cdot 0{,}923 \approx 43{,}33\,\mathrm{cm^4}$. Os, zavrtena za $33{,}7^\circ$ od $y$ proti $z$, nosi $I_1$.« -/
 theorem p3_9 : |cos (2 * fL) - 0.385| < 0.0005 ∧ |sin (2 * fL) - 0.923| < 0.0005 ∧ |Iz1 Lp (yT Lp) (zT Lp) fL - 43.33| < 0.005 ∧
     IsGreatest (Set.range (Iz1 Lp (yT Lp) (zT Lp))) (Iz1 Lp (yT Lp) (zT Lp) fL) ∧ |(27.08 + 6.25 * 0.385 + 15 * 0.923 : ℝ) - 43.33| < 0.005 := by
   have e : Iz1 Lp (yT Lp) (zT Lp) fL = Is Lp (yT Lp) (zT Lp) + Rk Lp (yT Lp) (zT Lp) := by
@@ -1029,14 +1029,14 @@ theorem z_6 : Is Zp (yT Zp) (zT Zp) = (246 + 61.5) / 2 ∧ Is Zp (yT Zp) (zT Zp)
   rw [z_I.1, z_I.2.1, z_IsR.1, z_I.2.2.2.1, z_I.2.2.2.2.1]; norm_num
 /-- Polmer R.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-7
-besedilo: »$R = \sqrt{92{,}25^2 + 90^2} = 128{,}88\,\mathrm{cm^4}$.« -/
+besedilo: »$R = \sqrt{92{,}25^2 + 90^2} \approx 128{,}88\,\mathrm{cm^4}$.« -/
 theorem z_7 : Rk Zp (yT Zp) (zT Zp) = √(92.25 ^ 2 + 90 ^ 2) ∧ |Rk Zp (yT Zp) (zT Zp) - 128.88| < 0.005 := by
   constructor
   · rw [z_I.1, z_I.2.1, Rk, z_I.2.2.2.1, z_I.2.2.2.2.1, z_I.2.2.2.2.2]; norm_num
   · rw [z_I.1, z_I.2.1, z_IsR.2, abs_lt]; constructor <;> linarith [q_meja.1, q_meja.2]
 /-- Glavna momenta Z-profila.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-8
-besedilo: »$I_1 = 153{,}75 + 128{,}88 = 282{,}63\,\mathrm{cm^4}$, $I_2 = 153{,}75 - 128{,}88 = 24{,}87\,\mathrm{cm^4}$.« -/
+besedilo: »$I_1 = 153{,}75 + 128{,}88 \approx 282{,}63\,\mathrm{cm^4}$, $I_2 = 153{,}75 - 128{,}88 \approx 24{,}87\,\mathrm{cm^4}$.« -/
 theorem z_8 : ∃ I₁ I₂, IsGreatest (Set.range (Iz1 Zp (yT Zp) (zT Zp))) I₁ ∧ IsLeast (Set.range (Iz1 Zp (yT Zp) (zT Zp))) I₂ ∧
     |I₁ - 282.63| < 0.005 ∧ |I₂ - 24.87| < 0.005 := by
   refine ⟨_, _, (glavna z_lik.omejen _ _).1, (glavna z_lik.omejen _ _).2, ?_⟩
@@ -1044,7 +1044,7 @@ theorem z_8 : ∃ I₁ I₂, IsGreatest (Set.range (Iz1 Zp (yT Zp) (zT Zp))) I�
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith [q_meja.1, q_meja.2]
 /-- Kot glavne osi Z-profila.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-9
-besedilo: »$\tan 2\varphi_0 = \dfrac{2 \cdot (-90)}{61{,}5 - 246} = 0{,}9756$, torej $2\varphi_0 = 44{,}29^\circ$ in $\varphi_0 = 22{,}15^\circ$.« -/
+besedilo: »$\tan 2\varphi_0 = \dfrac{2 \cdot (-90)}{61{,}5 - 246} \approx 0{,}9756$, torej $2\varphi_0 \approx 44{,}29^\circ$ in $\varphi_0 \approx 22{,}15^\circ$.« -/
 theorem z_9 : |2 * Iyz Zp (yT Zp) (zT Zp) / (Iz Zp (yT Zp) - Iy Zp (zT Zp)) - 0.9756| < 0.00005 ∧
     tan (2 * fZ) = 2 * Iyz Zp (yT Zp) (zT Zp) / (Iz Zp (yT Zp) - Iy Zp (zT Zp)) ∧ |2 * fZ * 180 / π - 44.29| < 0.005 ∧ |fZ * 180 / π - 22.15| < 0.005 := by
   have p1 := pi_gt_d6
@@ -1063,7 +1063,7 @@ theorem z_9 : |2 * Iyz Zp (yT Zp) (zT Zp) / (Iz Zp (yT Zp) - Iy Zp (zT Zp)) - 0.
   linarith
 /-- Preizkus: os pod φ₀ nosi I₁.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-10
-besedilo: »Preizkus: $\cos 44{,}29^\circ = 0{,}7158$, $\sin 44{,}29^\circ = 0{,}6983$, zato $I_{y'} = 153{,}75 + 92{,}25 \cdot 0{,}7158 + 90 \cdot 0{,}6983 = 282{,}63\,\mathrm{cm^4}$. Os, zavrtena za $22{,}15^\circ$ od $y$ proti $z$, nosi $I_1$.« -/
+besedilo: »Preizkus: $\cos 44{,}29^\circ \approx 0{,}7158$, $\sin 44{,}29^\circ \approx 0{,}6983$, zato $I_{y'} = 153{,}75 + 92{,}25 \cdot 0{,}7158 + 90 \cdot 0{,}6983 \approx 282{,}63\,\mathrm{cm^4}$. Os, zavrtena za $22{,}15^\circ$ od $y$ proti $z$, nosi $I_1$.« -/
 theorem z_10 : |cos (2 * fZ) - 0.7158| < 0.00005 ∧ |sin (2 * fZ) - 0.6983| < 0.00005 ∧ |Iz1 Zp (yT Zp) (zT Zp) fZ - 282.63| < 0.005 ∧
     |(153.75 + 92.25 * 0.7158 + 90 * 0.6983 : ℝ) - 282.63| < 0.005 ∧ IsGreatest (Set.range (Iz1 Zp (yT Zp) (zT Zp))) (Iz1 Zp (yT Zp) (zT Zp) fZ) := by
   have q := q_meja
@@ -1075,7 +1075,7 @@ theorem z_10 : |cos (2 * fZ) - 0.7158| < 0.00005 ∧ |sin (2 * fZ) - 0.6983| < 0
   · rw [z_IsR.1, z_IsR.2, abs_lt]; constructor <;> linarith
 /-- Najbolj oddaljeno vlakno od zasukane osi je oglišče (−4,5; 5), enako daleč je (4,5; −5).
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-11
-besedilo: »Najbolj oddaljeno vlakno: razdalja točke od osi $y'$ je $z' = -y\sin\varphi_0 + z\cos\varphi_0$, s $\sin 22{,}15^\circ = 0{,}3770$ in $\cos 22{,}15^\circ = 0{,}9262$. Največja je v zunanjem oglišču zgornje pasnice $(-4{,}5;\ 5)$: $e_{\max} = 4{,}5 \cdot 0{,}3770 + 5 \cdot 0{,}9262 = 6{,}328\,\mathrm{cm}$. Zaradi točkovne simetrije je enako oddaljeno oglišče $(4{,}5;\ -5)$.« -/
+besedilo: »Najbolj oddaljeno vlakno: razdalja točke od osi $y'$ je $z' = -y\sin\varphi_0 + z\cos\varphi_0$, s $\sin 22{,}15^\circ \approx 0{,}3770$ in $\cos 22{,}15^\circ \approx 0{,}9262$. Največja je v zunanjem oglišču zgornje pasnice $(-4{,}5;\ 5)$: $e_{\max} = 4{,}5 \cdot 0{,}3770 + 5 \cdot 0{,}9262 \approx 6{,}328\,\mathrm{cm}$. Zaradi točkovne simetrije je enako oddaljeno oglišče $(4{,}5;\ -5)$.« -/
 theorem z_11 : Skrajna Zp (fun p => -p.1 * sin fZ + p.2 * cos fZ) (4.5 * sin fZ + 5 * cos fZ) ∧ ((-4.5, 5) : ℝ × ℝ) ∈ Zp ∧ ((4.5, -5) : ℝ × ℝ) ∈ Zp ∧
     |-(4.5) * sin fZ + -5 * cos fZ| = 4.5 * sin fZ + 5 * cos fZ ∧ |sin fZ - 0.3770| < 0.00005 ∧ |cos fZ - 0.9262| < 0.00005 ∧
     |4.5 * sin fZ + 5 * cos fZ - 6.328| < 0.0005 ∧ |(4.5 * 0.3770 + 5 * 0.9262 : ℝ) - 6.328| ≤ 0.0005 := by
@@ -1096,7 +1096,7 @@ theorem z_11 : Skrajna Zp (fun p => -p.1 * sin fZ + p.2 * cos fZ) (4.5 * sin fZ 
   · rw [abs_lt]; constructor <;> linarith [fZ_e.1, fZ_e.2]
 /-- W₁ z zaokroženima vrednostma lekcije; točni količnik I₁/e_max se zaokroži na 44,67.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-12
-besedilo: »$W_1 = \dfrac{282{,}63}{6{,}328} = 44{,}66\,\mathrm{cm^3} = 44660\,\mathrm{mm^3}$.« -/
+besedilo: »$W_1 = \dfrac{282{,}63}{6{,}328} \approx 44{,}66\,\mathrm{cm^3} = 44660\,\mathrm{mm^3}$.« -/
 theorem z_12 : |(282.63 / 6.328 : ℝ) - 44.66| < 0.005 ∧ (44.66 * 1000 : ℝ) = 44660 ∧
     |Iz1 Zp (yT Zp) (zT Zp) fZ / (4.5 * sin fZ + 5 * cos fZ) - 44.67| < 0.005 := by
   have a := fZ_e
@@ -1109,7 +1109,7 @@ theorem z_12 : |(282.63 / 6.328 : ℝ) - 44.66| < 0.005 ∧ (44.66 * 1000 : ℝ)
   constructor <;> linarith
 /-- Dopustni moment: napetost M/W₁ ne preseže 120 MPa natanko do M = 120 W₁.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#z-13
-besedilo: »$M_{\mathrm{dop}} = \sigma_{\mathrm{dop}} W_1 = 120 \cdot 44660 = 5{,}36 \cdot 10^6\,\mathrm{N\,mm}$.« -/
+besedilo: »$M_{\mathrm{dop}} = \sigma_{\mathrm{dop}} W_1 = 120 \cdot 44660 \approx 5{,}36 \cdot 10^6\,\mathrm{N\,mm}$.« -/
 theorem z_13 : (∀ W m : ℝ, 0 < W → (m / W ≤ 120 ↔ m ≤ 120 * W)) ∧ |(120 * 44660 : ℝ) - 5.36 * 10 ^ 6| < 0.005 * 10 ^ 6 :=
   ⟨fun W m hW => div_le_iff₀ hW, by norm_num [abs_lt]⟩
 example := z_13.1 44660 1000 (by norm_num)
@@ -1229,7 +1229,7 @@ theorem n3_4 : Skrajna (Pr 6 6) (fun p => p.2 - 0) 3 ∧ Wo (Pr 6 6) 0 3 = 108 /
   rw [div_eq_iff (by linarith)]; linarith
 /-- Diagonala: najbolj oddaljeno je oglišče.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-5
-besedilo: »Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} = 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} = 25{,}45\,\mathrm{cm^3}$.« -/
+besedilo: »Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} \approx 25{,}45\,\mathrm{cm^3}$.« -/
 theorem n3_5 : Skrajna (Pr 6 6) (fun p => -(p.1 - 0) * sin (π / 4) + (p.2 - 0) * cos (π / 4)) (6 / √2) ∧ ((-3, 3) : ℝ × ℝ) ∈ Pr 6 6 ∧
     |6 / √2 - 4.243| < 0.0005 ∧ |Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2) - 25.45| < 0.01 ∧ |(108 / 4.243 : ℝ) - 25.45| < 0.005 := by
   have s := s2
@@ -1245,7 +1245,7 @@ theorem n3_5 : Skrajna (Pr 6 6) (fun p => -(p.1 - 0) * sin (π / 4) + (p.2 - 0) 
     constructor <;> linarith
 /-- Razmerje odpornostnih momentov je natanko √2.
 trditev: UNI-UMFS-MEH2/ploskovni-vztrajnostni-momenti#n3-6
-besedilo: »Razmerje: $\dfrac{36}{25{,}45} = 1{,}41$, to je $\sqrt{2}$.« -/
+besedilo: »Razmerje: $\dfrac{36}{25{,}45} \approx 1{,}41$, to je $\sqrt{2}$.« -/
 theorem n3_6 : Wo (Pr 6 6) 0 3 / (Iz1 (Pr 6 6) 0 0 (π / 4) / (6 / √2)) = √2 ∧ |√2 - 1.41| < 0.005 ∧ |(36 / 25.45 : ℝ) - 1.41| < 0.005 := by
   have s := s2
   refine ⟨?_, by rw [abs_lt]; constructor <;> linarith, by norm_num [abs_lt]⟩

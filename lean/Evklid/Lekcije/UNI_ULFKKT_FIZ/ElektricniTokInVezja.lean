@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/elektricni-tok-in-vezja.md
-sha256: 20f398db2068948be50f78781586f9439ae4d78ec287e0f737d3203047548b79
+sha256: 0298027e8264fac1c3f4d5fff7a1517d22cdd838e221858d3a7bec630b26d172
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; mm², kΩ, µF, mA, ms so faktorji potenc 10. Naravni zakoni in
 definicije so predpostavke: Kirchhoffova zakona (`Vozlisce`: vsota pritekajočih = vsota odtekajočih tokov; `Zanka`: vsota gonilnih
 napetosti = vsota padcev), Ohmov zakon U = RI za vsak upor, v točki j = σE (`Zica`), Q = CU, I = dQ/dt. Vezave so strukture enačb za posamezne

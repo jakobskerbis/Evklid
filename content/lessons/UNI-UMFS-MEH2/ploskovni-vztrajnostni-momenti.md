@@ -130,10 +130,10 @@ $z_T = \dfrac{\sum A_i z_i}{\sum A_i}$, $\quad I_y = \sum \left(I_{y_T,i} + a_i^
 1. Ploščini in težišči delov (od spodnjega roba): stojina $A_1 = 6\,\mathrm{cm^2}$, $z_1 = 3\,\mathrm{cm}$; pasnica $A_2 = 8\,\mathrm{cm^2}$, $z_2 = 6{,}5\,\mathrm{cm}$.
 2. Skupno težišče: $z_T = \dfrac{6 \cdot 3 + 8 \cdot 6{,}5}{14} = 5\,\mathrm{cm}$ od spodnjega roba.
 3. Stojina, lastni del: $\dfrac{1 \cdot 6^3}{12} = 18\,\mathrm{cm^4}$; Steiner z $a_1 = 2\,\mathrm{cm}$: $2^2 \cdot 6 = 24\,\mathrm{cm^4}$.
-4. Pasnica, lastni del: $\dfrac{8 \cdot 1^3}{12} = 0{,}67\,\mathrm{cm^4}$; Steiner z $a_2 = 1{,}5\,\mathrm{cm}$: $1{,}5^2 \cdot 8 = 18\,\mathrm{cm^4}$.
-5. Vsota: $I_y = 18 + 24 + 0{,}67 + 18 = 60{,}67\,\mathrm{cm^4}$. Brez Steinerjevih členov bi dobili le $18{,}67\,\mathrm{cm^4}$, torej več kot trikrat premalo.
+4. Pasnica, lastni del: $\dfrac{8 \cdot 1^3}{12} \approx 0{,}67\,\mathrm{cm^4}$; Steiner z $a_2 = 1{,}5\,\mathrm{cm}$: $1{,}5^2 \cdot 8 = 18\,\mathrm{cm^4}$.
+5. Vsota: $I_y = 18 + 24 + 0{,}67 + 18 \approx 60{,}67\,\mathrm{cm^4}$. Brez Steinerjevih členov bi dobili le $18{,}67\,\mathrm{cm^4}$, torej več kot trikrat premalo.
 6. Spodnji rob je $5\,\mathrm{cm}$ od težišča, zgornji $2\,\mathrm{cm}$, zato $e_{\max} = 5\,\mathrm{cm}$.
-7. $W_{\min} = \dfrac{60{,}67}{5} = 12{,}13\,\mathrm{cm^3}$.
+7. $W_{\min} = \dfrac{60{,}67}{5} \approx 12{,}13\,\mathrm{cm^3}$.
 8. Odgovor: težišče je $5\,\mathrm{cm}$ nad spodnjim robom, $I_y \approx 60{,}7\,\mathrm{cm^4}$, merodajni odpornostni moment $W_{\min} \approx 12{,}1\,\mathrm{cm^3}$ (spodnji rob).
 
 ### Primer 3 (težji): kotnik za stenski usmerjevalnik (glavne osi)
@@ -151,13 +151,13 @@ Steiner za $I_y$, $I_z$, $I_{yz}$, nato $I_{1,2} = I_s \pm R$ in $\tan 2\varphi_
 
 1. Težišče: $y_T = \dfrac{6 \cdot 0{,}5 + 4 \cdot 3}{10} = 1{,}5\,\mathrm{cm}$ in $z_T = \dfrac{6 \cdot 3 + 4 \cdot 0{,}5}{10} = 2\,\mathrm{cm}$.
 2. Odmiki težišč krakov od skupnega težišča: krak 1 $(-1;\ 1)\,\mathrm{cm}$, krak 2 $(1{,}5;\ -1{,}5)\,\mathrm{cm}$. Lastni momenti krakov po $\dfrac{b h^3}{12}$: za $I_y$ sta $18$ in $0{,}33\,\mathrm{cm^4}$, za $I_z$ pa $0{,}5$ in $5{,}33\,\mathrm{cm^4}$.
-3. $I_y = 18 + 1^2 \cdot 6 + 0{,}33 + 1{,}5^2 \cdot 4 = 33{,}33\,\mathrm{cm^4}$.
-4. $I_z = 0{,}5 + 1^2 \cdot 6 + 5{,}33 + 1{,}5^2 \cdot 4 = 20{,}83\,\mathrm{cm^4}$.
+3. $I_y = 18 + 1^2 \cdot 6 + 0{,}33 + 1{,}5^2 \cdot 4 \approx 33{,}33\,\mathrm{cm^4}$.
+4. $I_z = 0{,}5 + 1^2 \cdot 6 + 5{,}33 + 1{,}5^2 \cdot 4 \approx 20{,}83\,\mathrm{cm^4}$.
 5. $I_{yz} = (-1) \cdot 1 \cdot 6 + 1{,}5 \cdot (-1{,}5) \cdot 4 = -15\,\mathrm{cm^4}$. Kraka ležita v »drugem« in »četrtem« kvadrantu okrog težišča, zato je predznak negativen.
-6. $I_s = \dfrac{33{,}33 + 20{,}83}{2} = 27{,}08\,\mathrm{cm^4}$ in $R = \sqrt{6{,}25^2 + 15^2} = 16{,}25\,\mathrm{cm^4}$.
-7. $I_1 = 27{,}08 + 16{,}25 = 43{,}33\,\mathrm{cm^4}$, $I_2 = 27{,}08 - 16{,}25 = 10{,}83\,\mathrm{cm^4}$.
-8. $\tan 2\varphi_0 = \dfrac{2 \cdot (-15)}{20{,}83 - 33{,}33} = 2{,}4$, torej $2\varphi_0 = 67{,}4^\circ$ in $\varphi_0 = 33{,}7^\circ$.
-9. Preizkus: $I_{y'} = 27{,}08 + 6{,}25 \cdot 0{,}385 + 15 \cdot 0{,}923 = 43{,}33\,\mathrm{cm^4}$. Os, zavrtena za $33{,}7^\circ$ od $y$ proti $z$, nosi $I_1$.
+6. $I_s = \dfrac{33{,}33 + 20{,}83}{2} \approx 27{,}08\,\mathrm{cm^4}$ in $R = \sqrt{6{,}25^2 + 15^2} = 16{,}25\,\mathrm{cm^4}$.
+7. $I_1 = 27{,}08 + 16{,}25 \approx 43{,}33\,\mathrm{cm^4}$, $I_2 = 27{,}08 - 16{,}25 \approx 10{,}83\,\mathrm{cm^4}$.
+8. $\tan 2\varphi_0 = \dfrac{2 \cdot (-15)}{20{,}83 - 33{,}33} = 2{,}4$, torej $2\varphi_0 \approx 67{,}4^\circ$ in $\varphi_0 \approx 33{,}7^\circ$.
+9. Preizkus: $I_{y'} = 27{,}08 + 6{,}25 \cdot 0{,}385 + 15 \cdot 0{,}923 \approx 43{,}33\,\mathrm{cm^4}$. Os, zavrtena za $33{,}7^\circ$ od $y$ proti $z$, nosi $I_1$.
 10. Odgovor: $I_1 \approx 43{,}3\,\mathrm{cm^4}$ okrog osi pod $33{,}7^\circ$, $I_2 \approx 10{,}8\,\mathrm{cm^4}$ okrog osi pravokotno nanjo. Vsota $I_1 + I_2 = I_y + I_z = 54{,}17\,\mathrm{cm^4}$ ostane enaka.
 
 ### Primer 4 – zdaj ti: kako debela letvica?
@@ -220,13 +220,13 @@ Z-profil je sestavljen iz treh pravokotnikov. Koordinatno izhodišče je v sredi
 4. $I_z = \dfrac{10 \cdot 1^3}{12} + 2 \cdot \left(\dfrac{1 \cdot 4^3}{12} + 2{,}5^2 \cdot 4\right) = 61{,}5\,\mathrm{cm^4}$.
 5. Lastni deviacijski momenti pravokotnikov so $0$, ostaneta Steinerjeva člena pasnic: $I_{yz} = (-2{,}5) \cdot 4{,}5 \cdot 4 + 2{,}5 \cdot (-4{,}5) \cdot 4 = -90\,\mathrm{cm^4}$.
 6. $I_s = \dfrac{246 + 61{,}5}{2} = 153{,}75\,\mathrm{cm^4}$, polovična razlika $\dfrac{246 - 61{,}5}{2} = 92{,}25\,\mathrm{cm^4}$.
-7. $R = \sqrt{92{,}25^2 + 90^2} = 128{,}88\,\mathrm{cm^4}$.
-8. $I_1 = 153{,}75 + 128{,}88 = 282{,}63\,\mathrm{cm^4}$, $I_2 = 153{,}75 - 128{,}88 = 24{,}87\,\mathrm{cm^4}$.
-9. $\tan 2\varphi_0 = \dfrac{2 \cdot (-90)}{61{,}5 - 246} = 0{,}9756$, torej $2\varphi_0 = 44{,}29^\circ$ in $\varphi_0 = 22{,}15^\circ$.
-10. Preizkus: $\cos 44{,}29^\circ = 0{,}7158$, $\sin 44{,}29^\circ = 0{,}6983$, zato $I_{y'} = 153{,}75 + 92{,}25 \cdot 0{,}7158 + 90 \cdot 0{,}6983 = 282{,}63\,\mathrm{cm^4}$. Os, zavrtena za $22{,}15^\circ$ od $y$ proti $z$, nosi $I_1$.
-11. Najbolj oddaljeno vlakno: razdalja točke od osi $y'$ je $z' = -y\sin\varphi_0 + z\cos\varphi_0$, s $\sin 22{,}15^\circ = 0{,}3770$ in $\cos 22{,}15^\circ = 0{,}9262$. Največja je v zunanjem oglišču zgornje pasnice $(-4{,}5;\ 5)$: $e_{\max} = 4{,}5 \cdot 0{,}3770 + 5 \cdot 0{,}9262 = 6{,}328\,\mathrm{cm}$. Zaradi točkovne simetrije je enako oddaljeno oglišče $(4{,}5;\ -5)$.
-12. $W_1 = \dfrac{282{,}63}{6{,}328} = 44{,}66\,\mathrm{cm^3} = 44660\,\mathrm{mm^3}$.
-13. $M_{\mathrm{dop}} = \sigma_{\mathrm{dop}} W_1 = 120 \cdot 44660 = 5{,}36 \cdot 10^6\,\mathrm{N\,mm}$.
+7. $R = \sqrt{92{,}25^2 + 90^2} \approx 128{,}88\,\mathrm{cm^4}$.
+8. $I_1 = 153{,}75 + 128{,}88 \approx 282{,}63\,\mathrm{cm^4}$, $I_2 = 153{,}75 - 128{,}88 \approx 24{,}87\,\mathrm{cm^4}$.
+9. $\tan 2\varphi_0 = \dfrac{2 \cdot (-90)}{61{,}5 - 246} \approx 0{,}9756$, torej $2\varphi_0 \approx 44{,}29^\circ$ in $\varphi_0 \approx 22{,}15^\circ$.
+10. Preizkus: $\cos 44{,}29^\circ \approx 0{,}7158$, $\sin 44{,}29^\circ \approx 0{,}6983$, zato $I_{y'} = 153{,}75 + 92{,}25 \cdot 0{,}7158 + 90 \cdot 0{,}6983 \approx 282{,}63\,\mathrm{cm^4}$. Os, zavrtena za $22{,}15^\circ$ od $y$ proti $z$, nosi $I_1$.
+11. Najbolj oddaljeno vlakno: razdalja točke od osi $y'$ je $z' = -y\sin\varphi_0 + z\cos\varphi_0$, s $\sin 22{,}15^\circ \approx 0{,}3770$ in $\cos 22{,}15^\circ \approx 0{,}9262$. Največja je v zunanjem oglišču zgornje pasnice $(-4{,}5;\ 5)$: $e_{\max} = 4{,}5 \cdot 0{,}3770 + 5 \cdot 0{,}9262 \approx 6{,}328\,\mathrm{cm}$. Zaradi točkovne simetrije je enako oddaljeno oglišče $(4{,}5;\ -5)$.
+12. $W_1 = \dfrac{282{,}63}{6{,}328} \approx 44{,}66\,\mathrm{cm^3} = 44660\,\mathrm{mm^3}$.
+13. $M_{\mathrm{dop}} = \sigma_{\mathrm{dop}} W_1 = 120 \cdot 44660 \approx 5{,}36 \cdot 10^6\,\mathrm{N\,mm}$.
 14. Odgovor: $I_y = 246\,\mathrm{cm^4}$, $I_z = 61{,}5\,\mathrm{cm^4}$, $I_{yz} = -90\,\mathrm{cm^4}$; $I_1 \approx 282{,}6\,\mathrm{cm^4}$ okrog osi pod $22{,}15^\circ$, $I_2 \approx 24{,}9\,\mathrm{cm^4}$; $W_1 \approx 44{,}7\,\mathrm{cm^3}$ in $M_{\mathrm{dop}} \approx 5{,}36\,\mathrm{kN\,m}$. Kontrola: $I_1 + I_2 = I_y + I_z = 307{,}5\,\mathrm{cm^4}$.
 
 ### Naloga 2
@@ -255,8 +255,8 @@ Kvadratni prerez s stranico $a = 6\,\mathrm{cm}$ enkrat upogibamo okrog težiš�
 2. Potem je $I_s = 108\,\mathrm{cm^4}$ in $R = \sqrt{0^2 + 0^2} = 0$. Sledi $I_1 = I_2 = 108\,\mathrm{cm^4}$.
 3. Formula za zasuk da $I_{y'} = I_s + 0 \cdot \cos 2\varphi - 0 \cdot \sin 2\varphi = 108\,\mathrm{cm^4}$ pri vsakem kotu $\varphi$. Vsaka težiščna os kvadrata je torej glavna os in vztrajnostni moment okrog diagonale je enak kot okrog osi, vzporedne stranici.
 4. Odpornostni moment je odvisen še od $e_{\max}$. Os vzporedno stranici: $e_{\max} = 3\,\mathrm{cm}$, $W = \dfrac{108}{3} = 36\,\mathrm{cm^3}$.
-5. Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} = 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} = 25{,}45\,\mathrm{cm^3}$.
-6. Razmerje: $\dfrac{36}{25{,}45} = 1{,}41$, to je $\sqrt{2}$.
+5. Diagonala: najbolj oddaljeno je oglišče, $e_{\max} = \dfrac{6}{\sqrt{2}} \approx 4{,}243\,\mathrm{cm}$, $W = \dfrac{108}{4{,}243} \approx 25{,}45\,\mathrm{cm^3}$.
+6. Razmerje: $\dfrac{36}{25{,}45} \approx 1{,}41$, to je $\sqrt{2}$.
 7. Odgovor: vztrajnostna momenta sta enaka ($108\,\mathrm{cm^4}$), ker ima kvadrat $I_y = I_z$ in $I_{yz} = 0$. Nosilnost pa ni enaka: v legi s stranico vzporedno osi je $W = 36\,\mathrm{cm^3}$, na oglu le $25{,}5\,\mathrm{cm^3}$, zato kvadrat na oglu prenese $\sqrt{2}$-krat manjši moment.
 
 ## Drugače: Na sliki
