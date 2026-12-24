@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NMIKRO/mikrobna-rast.md
-sha256: ba8372f4663654fd6f7a6ed9e8b73a8b280448304c5dc51c289c0ea762252f6d
+sha256: c60fdc71a9f3f42f79ee297924b31e30da200701e19d7a8a239fa7c934090ba7
 Model: število celic N(t) je pozitivna realna funkcija časa (kot v lekciji: »število raste zvezno«), časi so realna števila v minutah (razen kjer piše h), koncentracije
 v celicah na mL ali na g; enote so izpuščene. Eksponentna rast (`Rast`) je zakon modela: specifična hitrost rasti je ves čas enaka (N' = μN z istim μ) in N(g) = 2N(0); obrazec
 N = N₀·2^(t/g), generacijski čas iz dveh meritev in μ = ln 2/g so iz njega izpeljani. `Kultura` ima pred eksponentno fazo še lag fazo s stalnim številom celic. Štetje kolonij: vsaka
@@ -692,7 +692,7 @@ theorem lg26 : 1.41492 < lg (5.2 * 10 ^ 6) - lg (2.0 * 10 ^ 5) ∧ lg (5.2 * 10 
 
 /-- Naloga 1, korak 3: logaritma, razlika, število generacij (zaokroženo in točno) ter razmerje.
 trditev: UNI-ULFKKT-NMIKRO/mikrobna-rast#naloga1-generacije
-besedilo: »Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 \approx 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.« -/
+besedilo: »Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 = 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.« -/
 theorem naloga1_generacije : |lg (1.33 * 10 ^ 9) - 9.124| < 0.0005 ∧ |lg (5.2 * 10 ^ 6) - 6.716| < 0.0005 ∧ (9.124 - 6.716 : ℝ) = 2.408 ∧
     |lg (1.33 * 10 ^ 9) - lg (5.2 * 10 ^ 6) - 2.408| < 0.0005 ∧ (2.408 / 0.301 : ℝ) = 8.0 ∧ |(lg (1.33 * 10 ^ 9) - lg (5.2 * 10 ^ 6)) / lg 2 - 8| < 0.05 ∧
     |1.33 * 10 ^ 9 / (5.2 * 10 ^ 6) - 256| < (0.5 : ℝ) ∧ (256 : ℝ) = 2 ^ 8 := by

@@ -220,7 +220,7 @@ Bučko z gojiščem ob $6.00$ nacepimo tako, da je v njej $2{,}0 \cdot 10^{5}$ C
 
 1. Ob $9.00$: $N_1 = \dfrac{52}{0{,}1 \cdot 10^{-4}} = 5{,}2 \cdot 10^{6}$ CFU/mL.
 2. Ob $12.00$: $N_2 = \dfrac{133}{0{,}1 \cdot 10^{-6}} = 1{,}33 \cdot 10^{9}$ CFU/mL. Obe plošči imata med $30$ in $300$ kolonij, zato sta štetji veljavni.
-3. Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 \approx 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.
+3. Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 = 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.
 4. Generacijski čas: $g = \dfrac{180\,\mathrm{min}}{8} = 22{,}5\,\mathrm{min}$, to je $0{,}375\,\mathrm{h}$.
 5. $\mu = \dfrac{\ln 2}{g} = \dfrac{0{,}693}{0{,}375\,\mathrm{h}} \approx 1{,}85\,\mathrm{h^{-1}}$.
 6. Lag faza: premica eksponentne faze, podaljšana nazaj, doseže $N_0 = 2{,}0 \cdot 10^{5}$ toliko generacij pred $9.00$, kolikor je $n_0 = \dfrac{\log (5{,}2 \cdot 10^{6}) - \log (2{,}0 \cdot 10^{5})}{\log 2} = \dfrac{1{,}415}{0{,}301} \approx 4{,}70$.
