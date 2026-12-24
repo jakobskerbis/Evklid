@@ -311,7 +311,7 @@ Primer je konstantno zaporedje $5, 5, 5, \ldots$ z diferenco $d = 0$ in količni
 
 Nariši točke $(n, a_n)$. Pri aritmetičnem zaporedju ležijo vse na eni premici: ko se pomakneš za eno mesto desno, se dvigneš za $d$. Diferenca je torej naklon te premice; pri negativnem $d$ premica pada.
 
-Pri geometrijskem zaporedju s $q > 1$ točke ležijo na krivulji, ki se vedno strmeje dviga. Vsak korak v desno ne doda stalne višine, ampak stalni *delež*: višina se pomnoži s $q$.
+Pri geometrijskem zaporedju s $q > 1$ in $a_1 > 0$ točke ležijo na krivulji, ki se vedno strmeje dviga. Vsak korak v desno ne doda stalne višine, ampak stalni *delež*: višina se pomnoži s $q$.
 
 Gaussovo vsoto si predstavljaj kot Tilnove stopnice iz kock: v prvem stolpcu je $a_1$ kock, v zadnjem $a_n$. Vzemi še ene enake stopnice, jih obrni na glavo in prisloni ob prve. Skupaj tvorijo pravokotnik z $n$ stolpci višine $a_1 + a_n$. Ene stopnice so polovica pravokotnika, zato je $S_n = \dfrac{n}{2}(a_1 + a_n)$.
 

@@ -2223,9 +2223,8 @@
    "o": "D"
   },
   "MAT-OS-8/realna-stevila#p0": {
-   "h": "444e038388dc",
-   "o": "D",
-   "r": "Točke so pravilne in jasne; »zaokrožil« je natančnejše od »odrezal« (zadnja števka 9 je zaokrožena)."
+   "h": "ac6faa5d5ebf",
+   "o": "D"
   },
   "MAT-OS-8/uporaba-pitagorovega-izreka#p0": {
    "h": "25057eeda871",
@@ -2415,7 +2414,7 @@
    "o": "D"
   },
   "MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#p5": {
-   "h": "e85510402625",
+   "h": "e882d39fd88a",
    "o": "D"
   },
   "MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#p1": {
@@ -2559,7 +2558,7 @@
    "o": "D"
   },
   "MAT-SS-1/naravna-in-cela-stevila#p6": {
-   "h": "0e1dd785d3d3",
+   "h": "f2f20c237eac",
    "o": "D"
   },
   "MAT-SS-1/obdelava-podatkov#p0": {
@@ -2675,7 +2674,7 @@
    "o": "D"
   },
   "MAT-SS-1/racionalna-stevila#p1": {
-   "h": "b151147ef2b4",
+   "h": "e0660e752292",
    "o": "D"
   },
   "MAT-SS-1/racionalna-stevila#p3": {
@@ -2720,7 +2719,7 @@
    "r": "točkovnik se sklicuje na razcep $2^{10} - 1$ iz lekcije (»prvi faktor«)"
   },
   "MAT-SS-1/razstavljanje-vsote-in-razlike-potenc#p3": {
-   "h": "336e5f24d5b7",
+   "h": "641c2a3e1ce3",
    "o": "D"
   },
   "MAT-SS-1/razstavljanje-vsote-in-razlike-potenc#p4": {
@@ -2939,7 +2938,7 @@
    "o": "D"
   },
   "MAT-SS-2/iracionalne-enacbe#p3": {
-   "h": "e6a717563784",
+   "h": "3cfa9fa70da3",
    "o": "D"
   },
   "MAT-SS-2/iracionalne-enacbe#p4": {
@@ -3302,7 +3301,7 @@
    "r": "sklic na prejšnji korak lekcije (n = 4)"
   },
   "MAT-SS-3/mesane-naloge-3-letnika#p3": {
-   "h": "6b78cf6b724a",
+   "h": "399528dec7c9",
    "o": "D"
   },
   "MAT-SS-3/mesane-naloge-3-letnika#p4": {
@@ -3398,7 +3397,7 @@
    "o": "D"
   },
   "MAT-SS-3/racionalne-funkcije#p3": {
-   "h": "6f37a0d32f15",
+   "h": "384973ed33ea",
    "o": "D"
   },
   "MAT-SS-3/racionalne-funkcije#p4": {
@@ -3966,7 +3965,7 @@
    "o": "D"
   },
   "MAT-SS-4/zvezne-funkcije-in-bisekcija#p5": {
-   "h": "36656670399b",
+   "h": "cf2f6d3acf86",
    "o": "D"
   },
   "MAT-TEK-OS/deljivost-in-ostanki#p1": {

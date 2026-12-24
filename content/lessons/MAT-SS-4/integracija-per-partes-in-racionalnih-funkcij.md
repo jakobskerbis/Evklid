@@ -63,6 +63,8 @@ Pomnožimo z $(x - 1)(x + 1)$ in dobimo $1 = A(x + 1) + B(x - 1)$. Pri $x = 1$ o
 
 $$\int \frac{dx}{x^2 - 1} = \frac{1}{2} \ln\lvert x - 1\rvert - \frac{1}{2} \ln\lvert x + 1\rvert + C$$
 
+Formula velja na vsakem intervalu, ki ne vsebuje $1$ in $-1$.
+
 Pomagaj si s tabelo; $k$ in $a$ sta realni števili:
 
 | ulomek | primitivna funkcija |
@@ -219,7 +221,7 @@ $$\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$$
 - $\int u\,v'\,dx = u\,v - \int u'\,v\,dx$ (priloga, višja raven)
 - $\int \ln x\,dx = x\ln x - x + C$ (na pamet)
 - Nastavek: $\frac{A}{x - a} + \frac{B}{x - b}$ (na pamet)
-- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ (na pamet)
+- $\int \frac{k}{x - a}\,dx = k\ln\lvert x - a\rvert + C$ na intervalu, ki ne vsebuje $a$ (na pamet)
 
 **Postopek**
 1. Per partes: za $u$ izberi polinom ali $\ln x$, za $v'$ pa $e^x$, $\sin x$, $\cos x$ ali $1$.

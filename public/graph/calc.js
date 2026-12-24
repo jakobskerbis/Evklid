@@ -779,7 +779,7 @@ export function createCalculator(root, opts) {
       html += "<tr>";
       cols.forEach((c, j) => {
         const v = ref && j ? (yVals && Number.isFinite(yVals[i]) ? fmt(yVals[i], 6) : "") : c.values[i] ?? "";
-        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
+        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" aria-label="${esc(t("gc.cell", { col: c.name, row: i + 1 }))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
       });
       html += "</tr>";
     }
@@ -853,7 +853,7 @@ export function createCalculator(root, opts) {
           // dodamo novo prazno vrstico
           const tb = list.querySelector(`.gc-row[data-id="${it.id}"] tbody`);
           const tr = document.createElement("tr");
-          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
+          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" aria-label="${esc(t("gc.cell", { col: c.name, row: rows + 1 }))}" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
           tb.append(tr);
         }
       }
@@ -1220,9 +1220,9 @@ export function createCalculator(root, opts) {
 
   // ---------- pojavna okna (meniji) ----------
 
-  let popAnchor = null;
+  let popAnchor = null; // meni prevzame fokus tipkovnice in ga ob zaprtju vrne gumbu ⋮ (AUDIT-301)
   function openPop(html, anchor, onClick, cls = "") {
-    pop.className = `gc-pop ${cls}`;
+    const fi = pop.hidden ? 0 : Math.max(0, [...pop.querySelectorAll("button, input, select")].indexOf(document.activeElement)); pop.className = `gc-pop ${cls}`; // prerisan meni: fokus ostane na istem mestu
     pop.innerHTML = html;
     pop.hidden = false;
     popAnchor = anchor;
@@ -1238,7 +1238,7 @@ export function createCalculator(root, opts) {
     pop.style.bottom = "";
     // če ne gre pod, odpremo nad gumbom
     requestAnimationFrame(() => {
-      const ph = pop.offsetHeight;
+      const ph = pop.offsetHeight; if (!pop.hidden && !pop.contains(document.activeElement)) (pop.querySelectorAll("button, input, select")[fi] ?? pop.querySelector("button, input, select"))?.focus({ preventScroll: true });
       if (below + ph > rr.height - 8 && r.top - rr.top - 6 - ph > 8) pop.style.top = `${r.top - rr.top - 6 - ph}px`;
       else if (below + ph > rr.height - 8) pop.style.top = `${Math.max(8, rr.height - 8 - ph)}px`;
     });
@@ -1247,7 +1247,7 @@ export function createCalculator(root, opts) {
     pop.oninput = null;
   }
   function closePop() {
-    pop.hidden = true;
+    if (pop.contains(document.activeElement)) popAnchor?.focus({ preventScroll: true }); pop.hidden = true;
     pop.innerHTML = "";
     popAnchor = null;
   }

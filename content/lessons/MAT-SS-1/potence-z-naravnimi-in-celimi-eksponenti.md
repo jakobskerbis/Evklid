@@ -43,7 +43,7 @@ Obe sta $-1$. Pri $(-1)^{2025}$ je osnova negativna, eksponent pa lih. Pri $-1^{
 - **potenca zmnožka**: $(a \cdot b)^n = a^n \cdot b^n$, npr. $(2 \cdot 5)^3 = 2^3 \cdot 5^3$;
 - **potenca količnika**: $\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$, npr. $\left(\dfrac{3}{2}\right)^2 = \dfrac{9}{4}$.
 
-Pravili za množenje in deljenje veljata samo, kadar imata potenci **isto osnovo**. Če osnovi nista enaki, ju najprej zapišemo kot potenci iste osnove, na primer $4 = 2^2$, $8 = 2^3$, $9 = 3^2$, $27 = 3^3$. Za vsoto in razliko potenc takega pravila ni: $a^m + a^n$ v splošnem ne moremo zapisati kot eno potenco, $(a + b)^n$ pa ni enako $a^n + b^n$.
+Pravili za množenje in deljenje veljata samo, kadar imata potenci **isto osnovo**. Če osnovi nista enaki, ju najprej zapišemo kot potenci iste osnove, na primer $4 = 2^2$, $8 = 2^3$, $9 = 3^2$, $27 = 3^3$. Za vsoto in razliko potenc takega pravila ni: $a^m + a^n$ v splošnem ne moremo zapisati kot eno potenco, $(a + b)^n$ pa v splošnem ni enako $a^n + b^n$.
 
 **4. Ničta potenca.** Za $a \neq 0$ definiramo $a^0 = 1$. Zakaj prav tako? Pravilo za deljenje želimo ohraniti tudi za enaka eksponenta: $a^3 : a^3 = a^{3-3} = a^0$. Količnik dveh enakih števil pa je $1$, zato mora biti $a^0 = 1$. Na turnirju to pomeni: po sedmih krogih ostane $2^7 : 2^7 = 2^0 = 1$ igralec, zmagovalec. Torej $7^0 = 1$, $(-4)^0 = 1$ in $\left(\dfrac{2}{3}\right)^0 = 1$. Izraz $0^0$ ni definiran.
 
@@ -208,7 +208,7 @@ $$(a \cdot b)^n = a^n \cdot b^n$$
 
 $$\left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n}$$
 
-- Za vsoto takega pravila ni: $(a + b)^n \neq a^n + b^n$.
+- Za vsoto takega pravila ni: v splošnem je $(a + b)^n \neq a^n + b^n$.
 - Pravila veljajo za vsa cela števila $m$ in $n$; osnove morajo biti različne od $0$.
 - Izraz $0^0$ ni definiran.
 - **Znanstveni zapis**: $a \cdot 10^n$ z $1 \le a < 10$ in celim $n$.

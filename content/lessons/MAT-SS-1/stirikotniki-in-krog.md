@@ -10,7 +10,7 @@ Mizar je zbil okvir za vrata. Oba para nasprotnih letev sta enako dolga, a ali s
 
 Poskusi še sam. Na list nariši poljuben štirikotnik in ga izreži. Odtrgaj vse štiri vogale in jih zloži skupaj, da se oglišča stikajo v eni točki. Vogali skupaj zapolnijo polni kot okoli točke, ne glede na to, kakšen štirikotnik si narisal.
 
-Pri gradnji in obrti takšna pravila uporabljajo vsak dan. Koliko ploščic gre na tla, koliko desk na trapezno steno, koliko stekla v okroglo okno? Za odgovor potrebuješ **lastnosti** štirikotnikov in kroga ter njihove **ploščine**. Pri tem ti pomaga trikotnik: diagonala vsak štirikotnik razreže na dva trikotnika.
+Pri gradnji in obrti takšna pravila uporabljajo vsak dan. Koliko ploščic gre na tla, koliko desk na trapezno steno, koliko stekla v okroglo okno? Za odgovor potrebuješ **lastnosti** štirikotnikov in kroga ter njihove **ploščine**. Pri tem ti pomaga trikotnik: vsak štirikotnik lahko z diagonalo razrežemo na dva trikotnika.
 
 ## Razlaga
 
@@ -20,7 +20,7 @@ Pri gradnji in obrti takšna pravila uporabljajo vsak dan. Koliko ploščic gre 
 - paralelogram: $120^\circ + 60^\circ + 119^\circ + 62^\circ = 361^\circ$;
 - kvadrat: $90^\circ + 90^\circ + 90^\circ + 90^\circ = 360^\circ$.
 
-Vsote se razlikujejo le za stopinjo, kar je napaka merjenja. Vzorec je jasen. Štirikotnik $ABCD$ ima štiri oglišča, štiri stranice in dve **diagonali** ($e = AC$, $f = BD$). Diagonala $AC$ ga razreže na dva trikotnika, vsak ima vsoto kotov $180^\circ$, zato velja za vsak štirikotnik:
+Vsote se razlikujejo le za stopinjo, kar je napaka merjenja. Vzorec je jasen. Štirikotnik $ABCD$ ima štiri oglišča, štiri stranice in dve **diagonali** ($e = AC$, $f = BD$). Vsaj ena od diagonal ga razreže na dva trikotnika (pri konveksnem štirikotniku, torej brez udrtega kota, vsaka). Vsak trikotnik ima vsoto kotov $180^\circ$, zato velja za vsak štirikotnik:
 
 $$\alpha + \beta + \gamma + \delta = 360^\circ$$
 
