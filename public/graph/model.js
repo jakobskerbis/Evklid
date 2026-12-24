@@ -1198,9 +1198,12 @@ function polinomZaIzpis(fit) {
   const p = fit.p;
   const sr = fit.sred;
   if (!sr) return { q: p, k: 4, c: 0 };
-  const xs = [-1, -0.5, 0, 0.5, 1].map((t) => sr.m + sr.s * t);
+  const xs = [-3, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 3].map((t) => sr.m + sr.s * t); // tudi čez podatke (napoved)
   const ys = xs.map((x) => fit.fn(x));
-  const meja = 2e-3 * Math.max(...ys.map(Math.abs), 1e-300);
+  // merilo je razpon napovedi, ne max|y|: pri y = 10000 + (x − 2018)² je odmik 4 cel trend (pregled #1680)
+  const top = Math.max(...ys.map(Math.abs));
+  const notri = ys.slice(2, 7); // razpon na območju podatkov
+  const meja = 2e-3 * Math.max(Math.max(...notri) - Math.min(...notri), 1e-9 * top, 1e-300);
   const dobro = (q, k, c) => xs.every((x, i) => Math.abs(q.reduce((a, v) => a * (x - c) + rk(v, k), 0) - ys[i]) <= meja);
   for (let k = 4; k <= 6; k++) if (dobro(p, k, 0)) return { q: p, k, c: 0 };
   // koeficienti v u = x − c iz sredinskih: Σₖ ctₖ·((u + d)/s)ᵏ, d = c − m
@@ -1213,7 +1216,6 @@ function polinomZaIzpis(fit) {
     for (let k = j, bin = 1; k <= deg; k++, bin = (bin * k) / (k - j)) v += (sr.ct[k] / sr.s ** k) * bin * d ** (k - j);
     return v;
   });
-  const top = Math.max(...ys.map(Math.abs));
   const R = Math.abs(d) + sr.s;
   const q = u.map((v, j) => (Math.abs(v) * R ** j <= 1e-12 * top ? 0 : v)).reverse(); // šum zaokroževanja (2·10⁻¹⁶) ni člen
   for (let k = 4; k <= 10; k++) if (dobro(q, k, c)) return { q, k, c };
@@ -1248,7 +1250,7 @@ function fitTex(fit, comma) {
     case "quart": {
       const zapis = (q, k, x1) => q.map((c, i) => term(c, q.length - 1 - i, i === 0 || q.slice(0, i).every((v) => rk(v, k) === 0), k, x1)).join("") || "0";
       const oblika = polinomZaIzpis(fit);
-      return `y = ${zapis(oblika.q, oblika.k, oblika.c === 0 ? "x" : `(x${oblika.c < 0 ? "+" : "-"}${n(Math.abs(oblika.c), 12)})`)}`;
+      return `y = ${zapis(oblika.q, oblika.k, oblika.c === 0 ? "x" : `(x${oblika.c < 0 ? "+" : "-"}${n(Math.abs(oblika.c), 15)})`)}`;
     }
     case "exp":
       return `y = ${fit.lnA !== undefined ? lnTex(fit.lnA, comma) : n(p[0])}\\cdot ${n(p[1])}^{x}`;

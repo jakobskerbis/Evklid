@@ -56,6 +56,22 @@ test("AUDIT-275: izpisana enačba z letnicami da pravo napoved", () => {
       2025,
       null,
     ],
+    // pregled #1680: odmik v y (merilo je razpon napovedi, ne max|y|) in veliko središče (c s 15 mesti)
+    [
+      "quad",
+      leta(2015, 2022),
+      (x) => 10000 + (x - 2018) ** 2,
+      2025,
+      "y = (x-2018)^{2}+10000",
+    ],
+    ["lin", leta(2015, 2022), (x) => 100000 + 0.37 * (x - 2018), 2025, null],
+    [
+      "quad",
+      leta(1234567890120, 1234567890130),
+      (x) => (x - 1234567890125) ** 2,
+      1234567890133,
+      null,
+    ],
     ["lin", leta(1990, 2020), (x) => 0.5 * x - 900, 2030, "y = 0.5x-900"],
   ]) {
     const t = regressionTex(regression(xs, xs.map(f), model), false);

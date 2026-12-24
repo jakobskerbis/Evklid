@@ -98,7 +98,7 @@ export function anaTools(ctx) {
           if (Number.isFinite(x0)) {
             const fx = f(x0);
             const k = odvodVTocki(f, x0, fnFromNode(d1)({ x: x0 })); // |x| pri 0: odvoda ni, ne 0 (AUDIT-323)
-            html += Number.isNaN(k) ? `<p class="muted tl-note">${esc(t("sc.errNoDeriv"))}</p>` : row(`f'(${tnum(x0)}) = ${exact(k)}`, k);
+            html += Number.isNaN(k) ? `<p class="muted tl-note">${esc(t(Number.isFinite(fx) ? "sc.errNoDeriv" : "sc.errNoDerivDomain"))}</p>` : row(`f'(${tnum(x0)}) = ${exact(k)}`, k);
             if (Number.isFinite(fx) && Number.isFinite(k)) html += `<p class="muted tl-note">${esc(t("sc.ana.tangent"))}: ${texHtml(`y = ${lineTex(k, fx - k * x0)}`)}</p>`;
           }
           out.innerHTML = card(html);
