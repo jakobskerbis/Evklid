@@ -1,12 +1,13 @@
 /-
 vir: content/lessons/MAT-SS-1/realna-stevila-in-intervali.md
-sha256: c61141bf4189d06b7c5fe7f9a09a8036cb050aae678cfca409a43ad0950492e8
+sha256: db808f1a6f082bd75d307f1a662363fe7f13beb5c40434c1585d9ba1dd97ae2c
 Ni v Leanu: zgodbe (zdravnica, izvid, Nina) kot besedilo, njihove številke so dokazane; »vsakemu realnemu številu
 pripada natanko ena točka premice in obratno« (geometrijski aksiom, ne trditev o številih); rokovanje z ravnilom in
 šestilom (dokazane so lastnosti konstruiranih točk: pravi kot, dolžini katet in hipotenuze, prenos na premico); risbe,
 krožci in simulacija (dokazani so preseki
 [1, 5] ∩ [3, 8] = [3, 5] in [1, 5) ∩ [3, 8] = [3, 5)); dogovori o zapisu: oklepaji ob ∞, podpičje med decimalnimi
 krajišči, »odprt, zaprt, polodprt« (imena; dokazano je, kaj vsak zapis vsebuje); oznaka 𝕀 (v Leanu `Irrational`);
+pomen preseka, unije in razlike (definicija; uporabljena v `operacije_rezultat` in `primer2_*`);
 besedila nalog, vprašanja, ponujeni odgovori, točkovanje, tabela simbolov.
 Model: razdalja na premici je `dist` v ℝ; ravnina pri konstrukcijah je `EuclideanSpace ℝ (Fin 2)`, številska premica v njej
 so točke (r, 0); enote (°C, mmol/L, mg, utripi na minuto) so izpuščene.
@@ -267,14 +268,14 @@ besedilo-kratko: samostojen obrazec v lekciji -/
 theorem lastnost_nasprotno (x : ℝ) : |-x| = |x| ∧ ∀ y : ℝ, |y| = |x| ↔ y = x ∨ y = -x :=
   ⟨abs_neg x, fun _ => abs_eq_abs⟩
 
-/-- Razlaga 2, lastnosti: zmnožek in količnik (b ≠ 0; |b| tedaj ni 0).
+/-- Razlaga 2, lastnosti: zmnožek in količnik (za količnik je b ≠ 0; |b| tedaj ni 0).
 trditev: MAT-SS-1/realna-stevila-in-intervali#lastnost-zmnozek
 besedilo: »$|a \cdot b| = |a| \cdot |b|$ in $\left|\dfrac{a}{b}\right| = \dfrac{|a|}{|b|}$ za $b \neq 0$,« -/
-theorem lastnost_zmnozek (a b : ℝ) (hb : b ≠ 0) : |a * b| = |a| * |b| ∧ |b| ≠ 0 ∧ |a / b| = |a| / |b| :=
-  ⟨abs_mul a b, abs_ne_zero.mpr hb, abs_div a b⟩
+theorem lastnost_zmnozek (a b : ℝ) : |a * b| = |a| * |b| ∧ (b ≠ 0 → |b| ≠ 0 ∧ |a / b| = |a| / |b|) :=
+  ⟨abs_mul a b, fun hb => ⟨abs_ne_zero.mpr hb, abs_div a b⟩⟩
 
-/-- Predpostavke `lastnost_zmnozek` se dajo izpolniti hkrati. -/
-example := lastnost_zmnozek 3 (-5) (by norm_num)
+/-- Predpostavka `lastnost_zmnozek` se da izpolniti. -/
+example := (lastnost_zmnozek 3 (-5)).2 (by norm_num)
 
 /-- Razlaga 2, lastnosti: trikotniška neenakost; stroga je npr. pri a = 3, b = −5.
 trditev: MAT-SS-1/realna-stevila-in-intervali#lastnost-trikotniska
@@ -523,12 +524,6 @@ theorem operacije_1_5_3_8 :
       · exact ⟨h1, by linarith⟩
     · rintro ⟨h1, h2⟩; exact ⟨⟨h1, by linarith⟩, Or.inl h2⟩
 
-/-- Razlaga 4: pomen preseka, unije in razlike množic realnih števil.
-trditev: MAT-SS-1/realna-stevila-in-intervali#operacije-pomen
-besedilo: »**presek** $A \cap B$ (elementi, ki so v obeh), **unija** $A \cup B$ (elementi, ki so v vsaj eni) in **razlika** $A \setminus B$ (elementi iz $A$, ki niso v $B$)« -/
-theorem operacije_pomen (A B : Set ℝ) : A ∩ B = {x | x ∈ A ∧ x ∈ B} ∧ A ∪ B = {x | x ∈ A ∨ x ∈ B} ∧
-    A \ B = {x | x ∈ A ∧ x ∉ B} := ⟨rfl, rfl, rfl⟩
-
 /-- Razlaga 4: rezultati za A = [1, 5], B = (3, 8), s krajišči: 3 ∉ A ∩ B, 5 ∈ A ∩ B, 3 ∈ A ∖ B, 8 ∉ A ∪ B.
 trditev: MAT-SS-1/realna-stevila-in-intervali#operacije-rezultat
 besedilo: »$$A \cap B = (3, 5], \qquad A \cup B = [1, 8), \qquad A \setminus B = [1, 3].$$« -/
@@ -732,17 +727,13 @@ theorem primer2 :
   · simp only [Set.mem_union, Set.mem_Ico, Set.mem_Ioc]; norm_num
   · simp only [Set.mem_inter_iff, Set.mem_Ico, Set.mem_Ioc]; norm_num
 
-/-- Primer 2, obrazec: pripadnost preseku, uniji in razliki.
-trditev: MAT-SS-1/realna-stevila-in-intervali#primer2-obrazec
-besedilo: »$x \in A \cap B \iff x \in A \text{ in } x \in B$; $\;x \in A \cup B \iff x \in A \text{ ali } x \in B$; $\;x \in A \setminus B \iff x \in A \text{ in } x \notin B$« -/
-theorem primer2_obrazec (A B : Set ℝ) (x : ℝ) : (x ∈ A ∩ B ↔ x ∈ A ∧ x ∈ B) ∧ (x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B) ∧
-    (x ∈ A \ B ↔ x ∈ A ∧ x ∉ B) := ⟨Iff.rfl, Iff.rfl, Iff.rfl⟩
-
-/-- Primer 2, korak 1: A = [−2, 4) in B = (1, 6] z neenačbami.
+/-- Primer 2, korak 1: A = [−2, 4) in B = (1, 6] z neenačbami; krajišča: −2 ∈ A, 4 ∉ A, 1 ∉ B, 6 ∈ B.
 trditev: MAT-SS-1/realna-stevila-in-intervali#primer2-korak1
 besedilo: »Z neenačbami: $A$ so števila z $-2 \le x < 4$, $B$ pa števila z $1 < x \le 6$.« -/
-theorem primer2_korak1 : Set.Ico (-2 : ℝ) 4 = {x | -2 ≤ x ∧ x < 4} ∧ Set.Ioc (1 : ℝ) 6 = {x | 1 < x ∧ x ≤ 6} :=
-  ⟨rfl, rfl⟩
+theorem primer2_korak1 : Set.Ico (-2 : ℝ) 4 = {x | -2 ≤ x ∧ x < 4} ∧ Set.Ioc (1 : ℝ) 6 = {x | 1 < x ∧ x ≤ 6} ∧
+    (-2 : ℝ) ∈ Set.Ico (-2 : ℝ) 4 ∧ (4 : ℝ) ∉ Set.Ico (-2 : ℝ) 4 ∧
+    (1 : ℝ) ∉ Set.Ioc (1 : ℝ) 6 ∧ (6 : ℝ) ∈ Set.Ioc (1 : ℝ) 6 :=
+  ⟨rfl, rfl, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Primer 2, korak 2: večja leva meja je 1 (1 ∉ B), manjša desna 4 (4 ∉ A); A ∩ B = (1, 4).
 trditev: MAT-SS-1/realna-stevila-in-intervali#primer2-presek
@@ -842,7 +833,7 @@ example := (primer4_obrazec (-3) 3).2.2 (by norm_num)
 
 /-- Primer 4, korak 1: ničli sta −1 in 3; na vsakem od treh delov premice imata x + 1 in x − 3 stalen predznak.
 trditev: MAT-SS-1/realna-stevila-in-intervali#primer4-korak1
-besedilo: »Ničli izrazov v absolutnih vrednostih sta $x = -1$ in $x = 3$. Na vsakem intervalu med njima ima vsak izraz stalen predznak.« -/
+besedilo: »Ničli izrazov v absolutnih vrednostih sta $x = -1$ in $x = 3$. Na vsakem od treh delov, na katere razdelita premico, ima vsak izraz stalen predznak.« -/
 theorem primer4_korak1 (x : ℝ) : (x + 1 = 0 ↔ x = -1) ∧ (x - 3 = 0 ↔ x = 3) ∧
     (x < -1 → x + 1 < 0 ∧ x - 3 < 0) ∧ (-1 < x → x < 3 → 0 < x + 1 ∧ x - 3 < 0) ∧ (3 < x → 0 < x + 1 ∧ 0 < x - 3) :=
   ⟨⟨fun h => by linarith, fun h => by linarith⟩, ⟨fun h => by linarith, fun h => by linarith⟩,
@@ -957,7 +948,8 @@ theorem napaka_oklepaji (x : ℝ) : (2 ≤ x ↔ x ∈ Set.Ici (2 : ℝ)) ∧ (2
 
 /-! ## Povzetek in Ponovitev -/
 
-/-- Povzetek: |x| je x za x ≥ 0 in −x za x < 0, torej vedno večje od števil x in −x.
+/-- Povzetek: |x| je x za x ≥ 0 in −x za x < 0, torej večje izmed števil x in −x (pri x = 0 sta
+enaki).
 trditev: MAT-SS-1/realna-stevila-in-intervali#povzetek-abs
 besedilo: »**Absolutna vrednost**: $|x| = x$ za $x \ge 0$, $|x| = -x$ za $x < 0$.« -/
 theorem povzetek_abs (x : ℝ) : (0 ≤ x → |x| = x) ∧ (x < 0 → |x| = -x) ∧ |x| = max x (-x) :=

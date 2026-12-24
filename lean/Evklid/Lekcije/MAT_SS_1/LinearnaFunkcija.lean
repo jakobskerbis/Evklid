@@ -617,19 +617,20 @@ theorem nicla_3x_12_napacne :
   norm_num
 
 /-- Pogoste napake 3: za točki grafa z x₁ ≠ x₂ je k = (y₂ − y₁)/(x₂ − x₁); zamenjava obeh vrstnih redov ne spremeni nič,
-zamenjava samo enega da −k, obrnjen ulomek pa 1/k.
+zamenjava samo enega da −k, obrnjen ulomek pa 1/k (pri k ≠ 0).
 trditev: MAT-SS-1/linearna-funkcija#napaka-obrnjen
 besedilo: »Napačno: $k$ pove spremembo $y$ na enoto $x$, zato je razlika $y$ v števcu. Popravek: $k = \dfrac{y_2 - y_1}{x_2 - x_1}$, obe razliki odštej v istem vrstnem redu.« -/
 theorem napaka_obrnjen (k n x₁ y₁ x₂ y₂ : ℝ) (h : x₁ ≠ x₂) (hA : (x₁, y₁) ∈ graf (lin k n))
     (hB : (x₂, y₂) ∈ graf (lin k n)) : k = (y₂ - y₁) / (x₂ - x₁) ∧ (y₁ - y₂) / (x₁ - x₂) = k ∧
-      (y₂ - y₁) / (x₁ - x₂) = -k ∧ (x₂ - x₁) / (y₂ - y₁) = 1 / k := by
+      (y₂ - y₁) / (x₁ - x₂) = -k ∧ (k ≠ 0 → (x₂ - x₁) / (y₂ - y₁) = 1 / k) := by
   have e := k_iz_dveh_tock k n x₁ y₁ x₂ y₂ h hA hB
   refine ⟨e, ?_, ?_, ?_⟩
   · rw [e, ← neg_sub y₂ y₁, ← neg_sub x₂ x₁, neg_div_neg_eq]
   · rw [e, ← neg_sub x₂ x₁, div_neg]
-  · rw [e, one_div_div]
+  · intro _; rw [e, one_div_div]
 /-- Predpostavke trditve `napaka_obrnjen` se dajo izpolniti (y = 2x − 3, točki (2, 1) in (5, 7)). -/
-example := napaka_obrnjen 2 (-3) 2 1 5 7 (by norm_num) (by rw [na_grafu]; norm_num) (by rw [na_grafu]; norm_num)
+example := (napaka_obrnjen 2 (-3) 2 1 5 7 (by norm_num) (by rw [na_grafu]; norm_num) (by rw [na_grafu]; norm_num)).2.2.2
+  (by norm_num)
 
 /-- Pogoste napake 4: točka (0, n) je na osi y, ničla pa na osi x: graf 3x − 12 seka os y natanko v (0, −12), os x natanko v
 (4, 0); točka (0, n) je na osi x samo pri n = 0.
@@ -875,19 +876,28 @@ theorem m2_d_interval (x : ℝ) : (0 ≤ x ∧ 0 ≤ -0.064 * x + 48) ↔ x ∈ 
   · rintro ⟨h1, h2⟩; exact ⟨h1, by linarith⟩
   · rintro ⟨h1, h2⟩; exact ⟨h1, by linarith⟩
 
-/-- Naloga 2, odgovor: za f(x) = −0,064x + 48 je f(285) ≈ 29,8 (na desetinko), f(x) = 7 samo pri x ≈ 641 (na enoto), ničla
-je natanko 750, pot in gorivo pa nista negativni natanko na [0, 750].
+/-- Naloga 2, odgovor: linearna funkcija z vrednostjo 48 pri 0, ki se na vsakih 100 km zmanjša za 6,4, je natanko
+f(x) = −0,064x + 48; zanjo je f(285) ≈ 29,8 (na desetinko), f(x) = 7 samo pri x ≈ 641 (na enoto), ničla je natanko 750, pot in gorivo pa nista negativni natanko na [0, 750].
 trditev: MAT-SS-1/linearna-funkcija#m2-odgovor
 besedilo: »$y = -0{,}064x + 48$; po $285\,\text{km}$ ostane približno $29{,}8$ litra; lučka zasveti po približno $641\,\text{km}$; ničla $750$ pomeni prazen rezervoar, model velja za $x \in [0, 750]$.« -/
-theorem m2_odgovor : |lin (-0.064) 48 285 - 29.8| ≤ 0.05 ∧ (∃ x, lin (-0.064) 48 x = 7) ∧
+theorem m2_odgovor : (∀ k n : ℝ, (lin k n 0 = 48 ∧ ∀ x, lin k n (x + 100) = lin k n x - 6.4) ↔
+      lin k n = lin (-0.064) 48) ∧ |lin (-0.064) 48 285 - 29.8| ≤ 0.05 ∧ (∃ x, lin (-0.064) 48 x = 7) ∧
     (∀ x, lin (-0.064) 48 x = 7 → |x - 641| ≤ 0.5) ∧ {x | lin (-0.064) 48 x = 0} = {750} ∧
     {x | 0 ≤ x ∧ 0 ≤ lin (-0.064) 48 x} = Set.Icc 0 750 := by
-  refine ⟨?_, ⟨640.625, by norm_num [lin]⟩, fun x hx => ?_, ?_, Set.ext m2_d_interval⟩
+  refine ⟨fun k n => ⟨fun ⟨h1, h2⟩ => ?_, fun h => ?_⟩, ?_, ⟨640.625, by norm_num [lin]⟩, fun x hx => ?_, ?_,
+    Set.ext m2_d_interval⟩
+  · have h3 := h2 0
+    simp only [lin] at h1 h3
+    have hn : n = 48 := by linarith
+    have hk : k = -0.064 := by linarith
+    rw [hn, hk]
+  · have h' := fun x => congrFun h x
+    exact ⟨by rw [h']; norm_num [lin], fun x => by rw [h', h']; simp only [lin]; ring⟩
   · norm_num [lin, abs_le]
   · rw [((m2_c_enacba x).1.trans (m2_c_enacba x).2).mp hx]; norm_num [abs_le]
   · rw [(nicla_obrazec _ 48).2 (by norm_num)]; norm_num
 /-- Predpostavka trditve `m2_odgovor` se da izpolniti (lučka zasveti pri x = 640,625). -/
-example := m2_odgovor.2.2.1 640.625 (by norm_num [lin])
+example := m2_odgovor.2.2.2.1 640.625 (by norm_num [lin])
 
 /-! ## Ustna vprašanja -/
 

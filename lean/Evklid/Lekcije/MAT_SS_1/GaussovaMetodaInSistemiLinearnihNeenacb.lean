@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb.md
-sha256: bcc3c184f8885173fa1d27ae0f3c3408bd0b589fff0ac9ca22e6c11e4c42d5cf
+sha256: 9c30dbf8b237a8c355311187878f58c42ada6edb9d4a73ef9b5415aa0a6b12f3
 Model: neznanke in koeficienti so realna števila (števila košev in pladnjev so števila elementov seznama), enote (ure)
 so izpuščene. »Vrstica 0 = c« je enačba 0x + 0y + 0z = c. `stopnicasti` je sistem po eliminaciji: x nastopa v prvi
 enačbi (a₁ ≠ 0), druga ima le y in z in ni protislovna, tretja je 0 = c; pravilo »0 = 0 brez vrstice 0 = c ⇒
@@ -56,8 +56,9 @@ theorem r1_model (L : List Kos) (x y z : ℤ) (hx : x = L.count .trojka) (hy : y
     | cons a L ih => cases a <;> simp [tocke] at ih ⊢ <;> omega
   rw [h1, h2, hx, hy, hz]; omega
 
-/-- Predpostavke `r1_model` se dajo izpolniti (2 dvojki in 1 prosti met). -/
-example := r1_model [.dvojka, .dvojka, .prosti] 0 2 1 rfl rfl rfl
+/-- Predpostavke `r1_model` se dajo izpolniti (podatki naloge: 6 trojk, 16 dvojk in 8 prostih metov). -/
+example := r1_model (List.replicate 6 .trojka ++ List.replicate 16 .dvojka ++ List.replicate 8 .prosti) 6 16 8
+  (by decide) (by decide) (by decide)
 
 /-- Razlaga 1: (2) − 3·(1) da −y − 2z = −32, po množenju z −1 y + 2z = 32; (3) − nova (2) da −4z = −32.
 trditev: MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#r1-koraki
@@ -411,7 +412,7 @@ def zaprta (p₀ n : ℝ × ℝ) : Set (ℝ × ℝ) := {p | ∃ t s, 0 ≤ s ∧
 /-- Povzetek: pri a, b ne oba 0 so rešitve ax + by < c, ≤, >, ≥ polravnine z istim robom, premico
 ax + by = c: stroga odprta (brez roba), nestroga zaprta (z robom), > in ≥ na nasprotni strani.
 trditev: MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#polravnina-vse
-besedilo: »**Neenačba z dvema neznankama:** rešitev je polravnina z robom $ax + by = c$.« -/
+besedilo: »**Neenačba z dvema neznankama:** rešitev je polravnina z robom $ax + by = c$ ($a$ in $b$ nista oba $0$).« -/
 theorem polravnina_vse (a b c : ℝ) (h : a ≠ 0 ∨ b ≠ 0) : ∃ p₀ n : ℝ × ℝ, n ≠ 0 ∧
     {p : ℝ × ℝ | a * p.1 + b * p.2 = c} = premica p₀ n ∧
     {p : ℝ × ℝ | a * p.1 + b * p.2 < c} = odprta p₀ n ∧ {p : ℝ × ℝ | a * p.1 + b * p.2 ≤ c} = zaprta p₀ n ∧
@@ -483,7 +484,7 @@ example := polravnina_vse 2 3 6 (by norm_num)
 
 /-- Razlaga 5: rešitev ax + by < c (a, b ne oba 0) je polravnina, ki jo omejuje premica ax + by = c.
 trditev: MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#polravnina
-besedilo: »rešitev neenačbe $ax + by < c$ je polravnina, ki jo omejuje premica $ax + by = c$.« -/
+besedilo: »rešitev neenačbe $ax + by < c$ ($a$ in $b$ nista oba $0$) je polravnina, ki jo omejuje premica $ax + by = c$.« -/
 theorem polravnina (a b c : ℝ) (h : a ≠ 0 ∨ b ≠ 0) : ∃ p₀ n : ℝ × ℝ, n ≠ 0 ∧
     {p : ℝ × ℝ | a * p.1 + b * p.2 < c} = odprta p₀ n ∧ {p : ℝ × ℝ | a * p.1 + b * p.2 = c} = premica p₀ n := by
   obtain ⟨p₀, n, hn, h1, h2, -⟩ := polravnina_vse a b c h
@@ -586,7 +587,7 @@ example := formula_rob 2 3 6 (by norm_num)
 nestrogi neenačbi; testna točka q, ki ni na premici, pove stran (rešitev je polravnina s q natanko tedaj, ko q
 ustreza); izraz ax + by − c je na eni strani povsod negativen, na drugi pozitiven, predznak se zamenja le na premici.
 trditev: MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#ustno-polravnina
-besedilo: »Vsaka neenačba $ax + by < c$ ima za rešitev polravnino, ki jo omejuje premica $ax + by = c$. Rob narišemo polno pri $\le$ ali $\ge$ in črtkano pri $<$ ali $>$, ker so točke na robu rešitve le pri nestrogi neenačbi. Stran polravnine izberemo s testno točko, ki ni na premici. Izraz $ax + by - c$ ima na vsej polravnini isti predznak, saj bi ga lahko zamenjal le na premici.« -/
+besedilo: »Vsaka neenačba $ax + by < c$, v kateri $a$ in $b$ nista oba $0$, ima za rešitev polravnino, ki jo omejuje premica $ax + by = c$. Rob narišemo polno pri $\le$ ali $\ge$ in črtkano pri $<$ ali $>$, ker so točke na robu rešitve le pri nestrogi neenačbi. Stran polravnine izberemo s testno točko, ki ni na premici. Izraz $ax + by - c$ ima na vsej polravnini isti predznak, saj bi ga lahko zamenjal le na premici.« -/
 theorem ustno_polravnina (a b c : ℝ) (h : a ≠ 0 ∨ b ≠ 0) : ∃ p₀ n : ℝ × ℝ, n ≠ 0 ∧
     {p : ℝ × ℝ | a * p.1 + b * p.2 < c} = odprta p₀ n ∧ {p : ℝ × ℝ | a * p.1 + b * p.2 = c} = premica p₀ n ∧
     (∀ p ∈ premica p₀ n, (a * p.1 + b * p.2 ≤ c ∧ a * p.1 + b * p.2 ≥ c) ∧
@@ -786,16 +787,16 @@ besedilo: »Preizkus s $T(5, 3)$: $5 + 3 = 8 \le 10$, $3 < 5$, $3 \ge 2$. Vse ve
 theorem p3_preizkus : nacrt 5 3 ∧ (5:ℝ) + 3 = 8 ∧ (8:ℝ) ≤ 10 ∧ (3:ℝ) < 5 ∧ (3:ℝ) ≥ 2 := by
   norm_num [nacrt]
 
-/-- Primer 3, korak 6: pri y = 5 je pogoj x > 5 in x ≤ 5, kar je nemogoče; pri y = 4 (celi x) ustrezata natanko
-x = 5 in x = 6.
+/-- Primer 3, korak 6: pri y = 5 je pogoj x > 5 in x ≤ 5, kar je nemogoče; v vsakem načrtu je y < 5. Pri y = 4 (celi x)
+ustrezata natanko x = 5 in x = 6, zato je 4 največji celi y med načrti s celima x in y.
 trditev: MAT-SS-1/gaussova-metoda-in-sistemi-linearnih-neenacb#p3-najvecji-y
 besedilo: »Največji $y$: pri $y = 5$ bi moralo veljati $x > 5$ in $x \le 5$, kar ni mogoče. Pri $y = 4$ ustrezata $x = 5$ in $x = 6$.« -/
-theorem p3_najvecji_y : (∀ x : ℝ, nacrt x 5 ↔ (x > 5 ∧ x ≤ 5)) ∧ (∀ x : ℝ, ¬ nacrt x 5) ∧
-    (∀ x : ℤ, nacrt x 4 ↔ (x = 5 ∨ x = 6)) := by
-  refine ⟨fun x => ?_, ?_, fun x => ?_⟩
+theorem p3_najvecji_y : (∀ x : ℝ, nacrt x 5 ↔ (x > 5 ∧ x ≤ 5)) ∧ (∀ x y : ℝ, nacrt x y → y < 5) ∧
+    (∀ x : ℤ, nacrt x 4 ↔ (x = 5 ∨ x = 6)) ∧ IsGreatest {y : ℤ | ∃ x : ℤ, nacrt x y} 4 := by
+  have h5 : ∀ x y : ℝ, nacrt x y → y < 5 := by rintro x y ⟨h1, h2, -⟩; linarith
+  refine ⟨fun x => ?_, h5, fun x => ?_, ⟨5, by norm_num [nacrt]⟩, ?_⟩
   · unfold nacrt
     exact ⟨fun ⟨h1, h2, _⟩ => ⟨h2, by linarith⟩, fun ⟨h1, h2⟩ => ⟨by linarith, h1, by norm_num⟩⟩
-  · rintro x ⟨h1, h2, -⟩; linarith
   · unfold nacrt
     constructor
     · rintro ⟨h1, h2, -⟩
@@ -803,6 +804,11 @@ theorem p3_najvecji_y : (∀ x : ℝ, nacrt x 5 ↔ (x > 5 ∧ x ≤ 5)) ∧ (�
       have h2' : 4 < x := by exact_mod_cast h2
       omega
     · rintro (rfl | rfl) <;> norm_num
+  · rintro y ⟨x, h⟩
+    have hy : y < 5 := by exact_mod_cast h5 _ _ h
+    omega
+/-- Predpostavka trditve `p3_najvecji_y` se da izpolniti (načrt (5, 3)). -/
+example := p3_najvecji_y.2.1 5 3 (by norm_num [nacrt])
 
 /-- Konveksna množica vsebuje vsako točko daljice med svojima točkama.
 pomozno -/

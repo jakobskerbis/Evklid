@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/naravna-in-cela-stevila.md
-sha256: ac262d1d563dd69da29d7dfc1b9caa2b311ab9953df68e4e7ec07388527f80c2
+sha256: 6c4c826177d8ef11b3016ab1e71fcd9e495ba53632133a9dd986cf00d909efd8
 Model: naravna števila lekcije so {n | 1 ≤ n}, ℕ₀ je Leanov ℕ, cela števila ℤ; zobnik je števec zob (po m zobeh je v
 stiku zob m mod število zob, označeni ima številko 0); škržati in plenilec so večkratniki cikla; kvadrati iz simulacije
 so seznam (število, stranica) po korakih algoritma; eksponent e praštevila p v n pomeni pᵉ ∣ n in pᵉ⁺¹ ∤ n. Enote (cm,
@@ -952,21 +952,24 @@ theorem povzetek_d_krat_v (a b : ℕ) : Nat.gcd a b * Nat.lcm a b = a * b := Nat
 pomozno -/
 def korak (x : ℕ × ℕ) : ℕ × ℕ := (x.2, x.1 % x.2)
 
-/-- Povzetek (višja raven): vsak korak ohrani D, ostanek je manjši od delitelja, in po končno mnogo korakih pridemo do
-para (D(a, b), 0): zadnji neničelni ostanek je D(a, b).
+/-- Povzetek (višja raven): vsak korak ohrani D, ostanek je manjši od delitelja, in po končno mnogo korakih prvič
+pridemo do ostanka 0, to je do para (D(a, b), 0).
 trditev: MAT-SS-1/naravna-in-cela-stevila#povzetek-algoritem
 besedilo: »(višja raven) **Evklidov algoritem:** $D(a, b) = D(b, r)$, ponavljamo do ostanka $0$.« -/
 theorem povzetek_algoritem (a b : ℕ) : Nat.gcd a b = Nat.gcd b (a % b) ∧ (0 < b → a % b < b) ∧
-    ∃ n, korak^[n] (a, b) = (Nat.gcd a b, 0) := by
+    ∃ n, korak^[n] (a, b) = (Nat.gcd a b, 0) ∧ ∀ m < n, (korak^[m] (a, b)).2 ≠ 0 := by
   have h1 : ∀ a b : ℕ, Nat.gcd a b = Nat.gcd b (a % b) := fun a b =>
     (evklid_korak a b (a / b) (a % b) (by rw [mul_comm]; exact (Nat.div_add_mod a b).symm)).2
   refine ⟨h1 a b, Nat.mod_lt a, ?_⟩
   induction b using Nat.strong_induction_on generalizing a with
   | _ b ih =>
     rcases Nat.eq_zero_or_pos b with rfl | hb
-    · exact ⟨0, by simp⟩
-    · obtain ⟨n, hn⟩ := ih (a % b) (Nat.mod_lt a hb) b
-      exact ⟨n + 1, by rw [Function.iterate_succ_apply, h1 a b]; exact hn⟩
+    · exact ⟨0, by simp, by simp⟩
+    · obtain ⟨n, hn, hm⟩ := ih (a % b) (Nat.mod_lt a hb) b
+      refine ⟨n + 1, by rw [Function.iterate_succ_apply, h1 a b]; exact hn, fun m hmn => ?_⟩
+      rcases m with _ | m
+      · exact hb.ne'
+      · rw [Function.iterate_succ_apply]; exact hm m (by omega)
 
 /-- Predpostavke `povzetek_algoritem` se dajo izpolniti hkrati. -/
 example := (povzetek_algoritem 48 18).2.1 (by norm_num)

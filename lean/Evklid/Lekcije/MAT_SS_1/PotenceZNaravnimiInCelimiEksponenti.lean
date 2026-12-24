@@ -1,11 +1,11 @@
 /-
 vir: content/lessons/MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti.md
-sha256: 076c67d0787458a8828fb8c6ce87e3dd18b4e470137cedca38f889376556c547
+sha256: 0d4b3dfa63f77be4f92ff2ea9320556b4a03bedd631e49068ae6ea444fa49133
 Model: osnove so realna števila, naravni eksponent je v ℕ, celi v ℤ (zpow), decimalna števila so točna racionalna
 števila v ℝ. »n enakih faktorjev a« je zmnožek seznama `List.replicate n a`; `Znan x a n` pomeni znanstveni zapis
 x = a · 10ⁿ z 1 ≤ a < 10. V Leanu je 0⁰ = 1 in 0⁻ⁿ = 0, zato vsa pravila s celimi eksponenti nosijo lekcijin pogoj
 a ≠ 0 (b ≠ 0), čeprav ga Lean pri nekaterih ne potrebuje; dokazano je, da pri a ≠ 0 iz pravila za deljenje oz. množenje
-sledi a⁰ = 1, pri a = 0 pa pravilo za množenje velja za vsako vrednost, zato a⁰ ne določi. Možnosti (met kocke,
+sledi a⁰ = 1, pri a = 0 pa 0ⁿ · y = 0ⁿ za n ≥ 1 velja za vsak y, zato a⁰ ne določi. Možnosti (met kocke,
 ključavnica) so funkcije Fin k → Fin m. Stolpnica: v nadstropju k piše `nad k` = 10ᵏ. Enote so faktorji ali izpuščene
 (t = 10³ kg, km = 10³ m); podatki naloge so definicije ali predpostavke. »≈« je dokazan kot napaka največ pol
 enote zadnjega mesta.
@@ -531,12 +531,12 @@ besedilo: »$10^m \cdot 10^n = 10^{m+n}$« -/
 theorem primer3_obrazec (m n : ℤ) : (10 : ℝ) ^ m * 10 ^ n = 10 ^ (m + n) :=
   (zpow_add₀ (by norm_num) m n).symm
 
-/-- Primer 3, korak 1: skupna masa je M = N · m₀ = 5,5 · 10⁴ · 5,8 · 10⁻² kg.
+/-- Primer 3, korak 1: vsota mas N enakih žogic je N · m₀ (`masa`), tu M = 5,5 · 10⁴ · 5,8 · 10⁻² kg.
 trditev: MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti#primer3-masa
 besedilo: »Skupna masa je število žogic, pomnoženo z maso ene žogice: $M = 5{,}5 \cdot 10^4 \cdot 5{,}8 \cdot 10^{-2}\,\text{kg}$.« -/
-theorem primer3_masa : (∀ N m₀ : ℝ, masa N m₀ = N * m₀) ∧
+theorem primer3_masa : (∀ (N : ℕ) (m₀ : ℝ), ∑ _i : Fin N, m₀ = masa N m₀) ∧
     masa (5.5 * 10 ^ (4 : ℤ)) (5.8 * 10 ^ (-2 : ℤ)) = 5.5 * 10 ^ (4 : ℤ) * 5.8 * 10 ^ (-2 : ℤ) :=
-  ⟨fun _ _ => rfl, by rw [masa]; norm_num⟩
+  ⟨fun N m₀ => by simp [masa], by rw [masa]; norm_num⟩
 
 /-- Primer 3, korak 2: faktorje preuredimo, (5,5 · 10⁴)(5,8 · 10⁻²) = (5,5 · 5,8)(10⁴ · 10⁻²), in 5,5 · 5,8 = 31,9.
 trditev: MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti#primer3-stevili
@@ -747,7 +747,7 @@ example := povzetek_kolicnik 3 2 (by norm_num) (by norm_num) (-2)
 
 /-- Povzetek: pravila (a + b)ⁿ = aⁿ + bⁿ ni; za a, b > 0 in n ≥ 2 je celo vedno (a + b)ⁿ > aⁿ + bⁿ, torej različno.
 trditev: MAT-SS-1/potence-z-naravnimi-in-celimi-eksponenti#povzetek-vsota
-besedilo: »Za vsoto takega pravila ni: $(a + b)^n \neq a^n + b^n$.« -/
+besedilo: »Za vsoto takega pravila ni: v splošnem je $(a + b)^n \neq a^n + b^n$.« -/
 theorem povzetek_vsota (a b : ℝ) (n : ℕ) (ha : 0 < a) (hb : 0 < b) (hn : 2 ≤ n) :
     a ^ n + b ^ n < (a + b) ^ n ∧ (a + b) ^ n ≠ a ^ n + b ^ n := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn

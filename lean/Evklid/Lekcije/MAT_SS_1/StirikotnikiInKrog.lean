@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/stirikotniki-in-krog.md
-sha256: 2d43efe7086ac883129f769d620272fc764444d9942481f2adecaa06a4b75f4c
+sha256: 4925b52d593e21a4cc603ae55b9223246e69eed655c7890615129b76ea126c04
 Model: točke so v evklidskem prostoru (V, P) ali v ℂ, dolžine so `dist`/‖·‖, koti `∠` v radianih (θ° = θ·π/180), enote so
 izpuščene. Paralelogram ABCD je B − A = C − D (u = B − A, w = D − A), pravokotnik še ⟪u, w⟫ = 0, romb ‖u‖ = ‖w‖, trapez
 C − D = t(B − A) s t ≥ 0, deltoid |AB| = |AD|, |CB| = |CD|. Ploščina štirikotnika je Lebesgueova mera njegove notranjosti
@@ -8,6 +8,7 @@ C − D = t(B − A) s t ≥ 0, deltoid |AB| = |AD|, |CB| = |CD|. Ploščina št
 ploščino, `ploscina_premik`); obseg je vsota razdalj. Dolžina loka je ∫|γ′| po krožnici, izsek je množica točk kroga s kotom
 |arg z| < θ/2, krog je zaprta krogla. Točke na krožnici so `circleMap S r x` (kot x v radianih); »lok AB s kotom α« je od x do
 x + α, preostali lok je od x + α do x + 2π. »≈ a« na k decimalk je |vrednost − a| < ½·10⁻ᵏ. Naloga 2: S = 0, AB vodoravna.
+Ustno 1 je dokazano za φ ≤ 90°; φ > 90° (∠ASB je tedaj vdrti kot) pokriva `obodni_splosno`.
 Ni v Leanu: zgodbe, risbe, simulaciji, opisne definicije, besedila nalog, točkovanje, simboli; vsota kotov nekonveksnega
 štirikotnika (za konveksnega: `vsota_konveksni`), ploščina nekonveksnega deltoida; »štirikotnik z enakima paroma nasprotnih
 stranic je paralelogram« (dokazano je: paralelogram z enakima diagonalama je pravokotnik); rezanje papirja pri paralelogramu;
@@ -228,12 +229,16 @@ theorem vsota_kotov {A B C D : P} (hAC : A ≠ C) (hA : ∠ D A B = ∠ D A C + 
   linarith [EuclideanGeometry.angle_comm C A B, EuclideanGeometry.angle_comm A B C,
     EuclideanGeometry.angle_comm B C A, EuclideanGeometry.angle_comm D A C, EuclideanGeometry.angle_comm A C D,
     EuclideanGeometry.angle_comm C D A]
-/-- Razlaga 1: trikotnika ABC in ACD imata vsoto kotov π, vsak konveksen štirikotnik (diagonali se sekata v E) zato 2π.
+/-- Razlaga 1: v konveksnem štirikotniku (diagonali se sekata v E) ga vsaka diagonala razreže na trikotnika, AC na ABC in ACD,
+BD na DAB in BCD; vsi imajo vsoto kotov π, štirikotnik zato 2π. (Nekonveksni štirikotnik tu ni dokazan.)
 trditev: MAT-SS-1/stirikotniki-in-krog#vsota-konveksni
-besedilo: »Diagonala $AC$ ga razreže na dva trikotnika, vsak ima vsoto kotov $180^\circ$« -/
+besedilo: »Vsaj ena od diagonal ga razreže na dva trikotnika (pri konveksnem štirikotniku, torej brez vdrtega kota, vsaka). Vsak trikotnik ima vsoto kotov $180^\circ$« -/
 theorem vsota_konveksni {A B C D E : P} (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D) :
     ∠ C A B + ∠ A B C + ∠ B C A = π ∧ ∠ D A C + ∠ A C D + ∠ C D A = π ∧
+      ∠ D A B + ∠ A B D + ∠ B D A = π ∧ ∠ B C D + ∠ C D B + ∠ D B C = π ∧
       ∠ D A B + ∠ A B C + ∠ B C D + ∠ C D A = 2 * π := by
+  have hBD := h2.left_ne_right; have t3 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi A hBD
+  have t4 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi C hBD.symm
   have hAC := h1.left_ne_right; have t1 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi B hAC.symm
   have t2 := EuclideanGeometry.angle_add_angle_add_angle_eq_pi D hAC
   have a1 := angle_add_angle_eq_of_sbtw_of_sameRay (p := A) h2.symm h1.wbtw.sameRay_vsub_left hAC.symm
@@ -241,7 +246,10 @@ theorem vsota_konveksni {A B C D E : P} (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E
   have e1 := EuclideanGeometry.angle_comm C A B; have e2 := EuclideanGeometry.angle_comm A B C
   have e3 := EuclideanGeometry.angle_comm B C A; have e4 := EuclideanGeometry.angle_comm D A C
   have e5 := EuclideanGeometry.angle_comm A C D; have e6 := EuclideanGeometry.angle_comm C D A
-  refine ⟨by linarith, by linarith, by linarith⟩
+  have e7 := EuclideanGeometry.angle_comm D A B; have e8 := EuclideanGeometry.angle_comm A B D
+  have e9 := EuclideanGeometry.angle_comm B D A; have e10 := EuclideanGeometry.angle_comm B C D
+  have e11 := EuclideanGeometry.angle_comm C D B; have e12 := EuclideanGeometry.angle_comm D B C
+  refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
 /-- Pomožno: 0 leži strogo med −z in z.
 pomozno – orodje za primere izpolnljivosti -/
 theorem med_nic {z : ℂ} (hz : z ≠ 0) : Sbtw ℝ (-z) 0 z := by
@@ -1336,14 +1344,74 @@ example := naloga2_korak4 (trapez2_lega.2 ⟨rfl, rfl, rfl, rfl⟩)
 example := naloga2_korak5 (trapez2_lega.2 ⟨rfl, rfl, rfl, rfl⟩)
 example := naloga2_korak6 (trapez2_lega.2 ⟨rfl, rfl, rfl, rfl⟩)
 example := naloga2_korak7 (trapez2_lega.2 ⟨rfl, rfl, rfl, rfl⟩)
-/-- Ustno vprašanje 1 (vsi koraki): enaki koti φ₁, φ₂ ob osnovnicah, zunanja kota 2φ₁, 2φ₂, φ = φ₁ + φ₂, α = 2φ (S znotraj
-kota).
+/-- Pomožno: če je S središče, D na podaljšku CS, S znotraj kota ACB in ta kot največ π/2, poltrak SD razdeli kot ASB.
+pomozno – orodje za `ustno1` (∠ASB = ∠ASD + ∠DSB je izpeljano, ne predpostavljeno) -/
+theorem sredisce_znotraj {A B C D S : P} (hA : dist S A = dist S C) (hB : dist S B = dist S C) (hD : Sbtw ℝ C S D)
+    (hC : ∠ A C B = ∠ A C S + ∠ S C B) (hφ : ∠ A C B ≤ π / 2) : ∠ A S B = ∠ A S D + ∠ D S B := by
+  have i1 := EuclideanGeometry.angle_eq_angle_of_dist_eq hA
+  have i2 := EuclideanGeometry.angle_eq_angle_of_dist_eq hB
+  have z1 := EuclideanGeometry.exterior_angle_eq_angle_add_angle (p₃ := A) D hD.symm
+  have z2 := EuclideanGeometry.exterior_angle_eq_angle_add_angle (p₃ := B) D hD.symm
+  have c1 := EuclideanGeometry.angle_comm A C S; have c2 := EuclideanGeometry.angle_comm B C S
+  have c3 := EuclideanGeometry.angle_comm D S B; have c4 := EuclideanGeometry.angle_comm S C A
+  have c5 := EuclideanGeometry.angle_comm S A C; have c6 := EuclideanGeometry.angle_comm S B C
+  have e : ∠ A S D + ∠ D S B = 2 * (∠ A C S + ∠ S C B) := by linarith
+  rw [e]
+  have hr : 0 < dist S C := dist_pos.2 hD.2.1
+  have na : ‖A -ᵥ S‖ = dist S C := by rw [← hA, dist_comm, dist_eq_norm_vsub W]
+  have nb : ‖B -ᵥ S‖ = dist S C := by rw [← hB, dist_comm, dist_eq_norm_vsub W]
+  have nc : ‖S -ᵥ C‖ = dist S C := (dist_eq_norm_vsub W S C).symm
+  have va : A -ᵥ C = (A -ᵥ S) + (S -ᵥ C) := (vsub_add_vsub_cancel _ _ _).symm
+  have vb : B -ᵥ C = (B -ᵥ S) + (S -ᵥ C) := (vsub_add_vsub_cancel _ _ _).symm
+  have q0 := InnerProductGeometry.cos_angle_mul_norm_mul_norm (A -ᵥ S) (B -ᵥ S)
+  have q1 := InnerProductGeometry.cos_angle_mul_norm_mul_norm (A -ᵥ C) (S -ᵥ C)
+  have q2 := InnerProductGeometry.cos_angle_mul_norm_mul_norm (S -ᵥ C) (B -ᵥ C)
+  have q3 := InnerProductGeometry.cos_angle_mul_norm_mul_norm (A -ᵥ C) (B -ᵥ C)
+  have m1 : ‖A -ᵥ C‖ ^ 2 = 2 * inner ℝ (A -ᵥ C) (S -ᵥ C) := by
+    rw [va, norm_add_sq_real, inner_add_left, real_inner_self_eq_norm_sq, na, nc]; ring
+  have m2 : ‖B -ᵥ C‖ ^ 2 = 2 * inner ℝ (S -ᵥ C) (B -ᵥ C) := by
+    rw [vb, norm_add_sq_real, inner_add_right, real_inner_self_eq_norm_sq, nb, nc, real_inner_comm]; ring
+  have m3 : inner ℝ (A -ᵥ C) (B -ᵥ C) = inner ℝ (A -ᵥ S) (B -ᵥ S) + inner ℝ (A -ᵥ C) (S -ᵥ C) +
+      inner ℝ (S -ᵥ C) (B -ᵥ C) - dist S C ^ 2 := by
+    rw [va, vb]; simp only [inner_add_left, inner_add_right, real_inner_self_eq_norm_sq, nc]; ring
+  change Real.cos (∠ A S B) * _ = _ at q0
+  change Real.cos (∠ A C S) * _ = _ at q1
+  change Real.cos (∠ S C B) * _ = _ at q2
+  change Real.cos (∠ A C B) * _ = _ at q3
+  rw [hC, Real.cos_add] at q3
+  rw [na, nb] at q0
+  rw [nc] at q1 q2
+  have hs1 := Real.sin_sq_add_cos_sq (∠ A C S); have hs2 := Real.sin_sq_add_cos_sq (∠ S C B)
+  generalize dist S C = r at *
+  have l1 : ‖A -ᵥ C‖ = 2 * r * Real.cos (∠ A C S) := by
+    rcases eq_or_ne ‖A -ᵥ C‖ 0 with h | h
+    · have hz : A = C := vsub_eq_zero_iff_eq.1 (norm_eq_zero.1 h)
+      rw [h, hz, EuclideanGeometry.angle_self_left, Real.cos_pi_div_two, mul_zero]
+    · apply mul_left_cancel₀ h; linear_combination m1 - 2 * q1
+  have l2 : ‖B -ᵥ C‖ = 2 * r * Real.cos (∠ S C B) := by
+    rcases eq_or_ne ‖B -ᵥ C‖ 0 with h | h
+    · have hz : B = C := vsub_eq_zero_iff_eq.1 (norm_eq_zero.1 h)
+      rw [h, hz, EuclideanGeometry.angle_self_right, Real.cos_pi_div_two, mul_zero]
+    · apply mul_left_cancel₀ h; linear_combination m2 - 2 * q2
+  rw [m3, ← q0, ← q1, ← q2, l1, l2] at q3
+  apply Real.injOn_cos ⟨EuclideanGeometry.angle_nonneg _ _ _, EuclideanGeometry.angle_le_pi _ _ _⟩
+    ⟨by linarith [EuclideanGeometry.angle_nonneg A C S, EuclideanGeometry.angle_nonneg S C B], by linarith⟩
+  rw [Real.cos_two_mul, Real.cos_add]
+  apply mul_left_cancel₀ (pow_ne_zero 2 hr.ne')
+  generalize Real.cos (∠ A C S) = x at *
+  generalize Real.cos (∠ S C B) = y at *
+  generalize Real.sin (∠ A C S) = s at *
+  generalize Real.sin (∠ S C B) = t at *
+  linear_combination -q3 - 2 * r ^ 2 * (t ^ 2 * hs1 + (1 - x ^ 2) * hs2)
+/-- Ustno vprašanje 1 (vsi koraki): enaki koti φ₁, φ₂ ob osnovnicah, zunanja kota 2φ₁, 2φ₂; ko S leži znotraj kota ACB
+(φ = φ₁ + φ₂) in je φ ≤ π/2, je α = ∠ASB = ∠ASD + ∠BSD = 2φ₁ + 2φ₂ = 2φ.
 trditev: MAT-SS-1/stirikotniki-in-krog#ustno1
 besedilo: »Trikotnika $SAC$ in $SBC$ sta enakokraka, ker sta $SA$, $SB$ in $SC$ polmeri, zato je $\angle SAC = \angle SCA = \varphi_1$ in $\angle SBC = \angle SCB = \varphi_2$. Kot $\angle ASD$ je zunanji kot trikotnika $SAC$, zato je enak vsoti nenaležnih notranjih kotov, $2\varphi_1$; enako je $\angle BSD = 2\varphi_2$. Ker leži $S$ znotraj obodnega kota, je $\varphi = \varphi_1 + \varphi_2$ in središčni kot $\alpha = \angle ASB = \angle ASD + \angle BSD = 2\varphi_1 + 2\varphi_2 = 2\varphi$, torej je obodni kot polovica središčnega.« -/
 theorem ustno1 {A B C D S : P} (hA : dist S A = dist S C) (hB : dist S B = dist S C) (hD : Sbtw ℝ C S D) (hC : ∠ A C B =
-    ∠ A C S + ∠ S C B) (hS : ∠ A S B = ∠ A S D + ∠ D S B) : ∠ S A C = ∠ S C A ∧ ∠ S B C = ∠ S C B ∧ ∠ A S D = 2 * ∠ S C
-    A ∧ ∠ B S D = 2 * ∠ S C B ∧ ∠ A C B = ∠ S C A + ∠ S C B ∧ ∠ A S B = 2 * ∠ S C A + 2 * ∠ S C B ∧ ∠ A S B = 2 * ∠ A C
-    B := by
+    ∠ A C S + ∠ S C B) (hφ : ∠ A C B ≤ π / 2) : ∠ S A C = ∠ S C A ∧ ∠ S B C = ∠ S C B ∧ ∠ A S D = 2 * ∠ S C A ∧
+      ∠ B S D = 2 * ∠ S C B ∧ ∠ A C B = ∠ S C A + ∠ S C B ∧ ∠ A S B = ∠ A S D + ∠ B S D ∧
+      ∠ A S B = 2 * ∠ S C A + 2 * ∠ S C B ∧ ∠ A S B = 2 * ∠ A C B := by
+  have hS := sredisce_znotraj hA hB hD hC hφ
   have i1 := EuclideanGeometry.angle_eq_angle_of_dist_eq hA; have i2 := EuclideanGeometry.angle_eq_angle_of_dist_eq hB
   have z1 := EuclideanGeometry.exterior_angle_eq_angle_add_angle (p₃ := A) D hD.symm
   have z2 := EuclideanGeometry.exterior_angle_eq_angle_add_angle (p₃ := B) D hD.symm
@@ -1351,8 +1419,10 @@ theorem ustno1 {A B C D S : P} (hA : dist S A = dist S C) (hB : dist S B = dist 
   have c3 := EuclideanGeometry.angle_comm D S B; have c4 := EuclideanGeometry.angle_comm S C A
   have c5 := EuclideanGeometry.angle_comm S A C; have c6 := EuclideanGeometry.angle_comm S B C
   have k := obodni_kot hA hB hD hC hS
-  refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, k⟩
-example := ustno1 lega_i.1 lega_i.2.1 lega_i.2.2.1 lega_i.2.2.2.1 lega_i.2.2.2.2
+  refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, k⟩
+example := ustno1 lega_i.1 lega_i.2.1 lega_i.2.2.1 lega_i.2.2.2.1 (by
+  have h := obodni_kot lega_i.1 lega_i.2.1 lega_i.2.2.1 lega_i.2.2.2.1 lega_i.2.2.2.2
+  linarith [EuclideanGeometry.angle_le_pi Complex.I (0 : ℂ) (-Complex.I)])
 /-- Ustno vprašanje 3: trapez T = (0, a, p + c + vi, p + vi) in T′, zasukan za 180° okoli razpolovišča kraka BC (z ↦ B + C −
 z), ležita brez prekrivanja v paralelogramu z osnovnico a + c in višino v, vsak ima polovico ploščine: S = m·v.
 trditev: MAT-SS-1/stirikotniki-in-krog#ustno3

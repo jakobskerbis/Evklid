@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/ulomljeni-izrazi.md
-sha256: c1dd3bdb09347632b58f735c4e1aa804b8b1ec3095ef9b293dd224874061c76c
+sha256: f094537cbd5c1317aa1b2ae1a0fe1646e9fc6ad513163f29d561a17467b7abe1
 Model: »izraz A/B je definiran« je `Kol A B`: obstaja natanko eno število y z y · B = A (v Leanu je x/0 = 0, zato samega
 zapisa x/0 za to ne uporabljamo); dokazano je `Kol A B ↔ B ≠ 0`, vsaka vrednost ulomka pa nosi pogoje lekcije kot
 predpostavke (brez njih bi bila marsikje napačna, npr. (3x + 6)/(x² − 4) = 3/(x − 2) pri x = −2). Trajanje n udarcev
@@ -496,18 +496,16 @@ theorem primer2_stevec (x : ℝ) : x - 2 * (x - 3) = x - 2 * x + 6 ∧ x - 2 * x
 
 open Polynomial in
 /-- Primer 2, korak 5: števec 6 − x in imenovalec (x − 3)(x + 3) sta tuja polinoma (nimata skupnega nekonstantnega
-faktorja), zato krajšanje ni mogoče; 6 − x ni ne ±(x − 3) ne ±(x + 3).
+faktorja), zato krajšanje ni mogoče; 6 − x ni večkratnik ne x − 3 ne x + 3.
 trditev: MAT-SS-1/ulomljeni-izrazi#primer2-ni-krajsanja
-besedilo: »Rezultata $\dfrac{6-x}{(x-3)(x+3)}$ ni mogoče krajšati, ker števec $6 - x$ ni enak nobenemu od faktorjev imenovalca (niti njegovemu nasprotnemu).« -/
+besedilo: »Rezultata $\dfrac{6-x}{(x-3)(x+3)}$ ni mogoče krajšati, ker števec $6 - x$ ni večkratnik nobenega od faktorjev imenovalca.« -/
 theorem primer2_ni_krajsanja : IsCoprime (6 - X : ℝ[X]) ((X - 3) * (X + 3)) ∧
-    ((6 - X : ℝ[X]) ≠ X - 3 ∧ (6 - X : ℝ[X]) ≠ -(X - 3) ∧ (6 - X : ℝ[X]) ≠ X + 3 ∧ (6 - X : ℝ[X]) ≠ -(X + 3)) := by
+    (¬ (X - 3 : ℝ[X]) ∣ 6 - X ∧ ¬ (X + 3 : ℝ[X]) ∣ 6 - X) := by
   have hc : (C (1 / 27) : ℝ[X]) * 27 = 1 := by
     rw [show (27 : ℝ[X]) = C 27 from rfl, ← C_mul]; norm_num
-  refine ⟨⟨C (1 / 27) * (X + 6), C (1 / 27), by linear_combination hc⟩, ?_, ?_, ?_, ?_⟩ <;> intro h
+  refine ⟨⟨C (1 / 27) * (X + 6), C (1 / 27), by linear_combination hc⟩, ?_, ?_⟩ <;> rintro ⟨q, h⟩
   · have := congrArg (eval 3) h; norm_num at this
-  · have := congrArg (eval 0) h; norm_num at this
-  · have := congrArg (eval 0) h; norm_num at this
-  · have := congrArg (eval 0) h; norm_num at this
+  · have := congrArg (eval (-3)) h; norm_num at this
 
 /-- Primer 2: za x ≠ ±3 je x/(x² − 9) − 2/(x + 3) = x/((x − 3)(x + 3)) − 2(x − 3)/((x − 3)(x + 3))
 = (x − 2(x − 3))/((x − 3)(x + 3)) = (6 − x)/((x − 3)(x + 3)); števec x − 2(x − 3) = x − 2x + 6 = 6 − x.
@@ -1075,17 +1073,20 @@ theorem tabela_tri : (3 : ℝ) ^ 2 - 3 - 6 = 0 ∧ (3 : ℝ) ^ 2 - 9 = 0 ∧ ¬ 
   refine ⟨by norm_num, by norm_num, ?_, by norm_num⟩
   rw [(kol_iff _ _).1]; norm_num
 
-/-- Bolj natančno: kjer je prvotni izraz definiran, se vrednosti ujemata; okrajšani izraz je definiran, prvotni pa ne,
-samo pri x = 3 (pri x = −3 ni definiran nobeden).
+/-- Bolj natančno: kjer je prvotni izraz definiran, je definiran tudi okrajšani in vrednosti se ujemata; okrajšani
+izraz je definiran, prvotni pa ne, natanko pri x = 3; nobeden ni definiran natanko pri x = −3.
 trditev: MAT-SS-1/ulomljeni-izrazi#ujemanje
-besedilo: »Vrednosti se ujemajo povsod, razen pri $x = 3$, kjer prvotni izraz ni definiran.« -/
-theorem ujemanje (x : ℝ) : (Kol (x ^ 2 - x - 6) (x ^ 2 - 9) → (x ^ 2 - x - 6) / (x ^ 2 - 9) = (x + 2) / (x + 3)) ∧
-    (Kol (x + 2) (x + 3) ∧ ¬ Kol (x ^ 2 - x - 6) (x ^ 2 - 9) ↔ x = 3) := by
+besedilo: »Vrednosti se ujemajo povsod, kjer sta oba izraza definirana. Pri $x = 3$ prvotni izraz ni definiran, okrajšani pa je; pri $x = -3$ ni definiran nobeden.« -/
+theorem ujemanje (x : ℝ) : (Kol (x ^ 2 - x - 6) (x ^ 2 - 9) →
+      Kol (x + 2) (x + 3) ∧ (x ^ 2 - x - 6) / (x ^ 2 - 9) = (x + 2) / (x + 3)) ∧
+    (Kol (x + 2) (x + 3) ∧ ¬ Kol (x ^ 2 - x - 6) (x ^ 2 - 9) ↔ x = 3) ∧
+    (¬ Kol (x + 2) (x + 3) ∧ ¬ Kol (x ^ 2 - x - 6) (x ^ 2 - 9) ↔ x = -3) := by
   have e : x ^ 2 - 9 ≠ 0 ↔ x ≠ 3 ∧ x ≠ -3 := by
     rw [show x ^ 2 - 9 = 1 * ((x - 3) * (x - -3)) by ring, dva_faktorja _ _ _ _ one_ne_zero]
   have e3 : x + 3 ≠ 0 ↔ x ≠ -3 := by rw [Ne, ← eq_neg_iff_add_eq_zero]
   rw [(kol_iff _ _).1, (kol_iff _ _).1, e, e3]
-  refine ⟨fun h => bolj_natancno x h.1 h.2, ⟨fun h => by by_contra hx; exact h.2 ⟨hx, h.1⟩, ?_⟩⟩
+  refine ⟨fun h => ⟨h.2, bolj_natancno x h.1 h.2⟩, ⟨fun h => by by_contra hx; exact h.2 ⟨hx, h.1⟩, ?_⟩,
+    fun h => not_not.mp h.1, fun h => ⟨not_not.mpr h, fun h' => h'.2 h⟩⟩
   rintro rfl
   exact ⟨by norm_num, fun h => h.1 rfl⟩
 

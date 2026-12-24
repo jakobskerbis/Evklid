@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/togi-premiki.md
-sha256: 373f03671cee456b1665b5e06b91d7f2bb410db274559d04a9b3e796921960c6
+sha256: 20a844625de89e029cc5c269216b15d286b84c6287751b4d1e1fa29f33f8ee8c
 Model: ravnina je ℂ, točka T(x, y) je x + yi (`⟨x, y⟩`), razdalja je evklidska (`dist`), koti so Mathlibov `∠`.
 Vzporedni premik za (p, q) je z ↦ z + (p + qi); vrtež okoli S je z ↦ S + e(z − S) z ‖e‖ = 1 (e = cos φ + i sin φ,
 pozitivna smer pri φ > 0; vrtež za 90° je e = i); zrcaljenje čez premico skozi točko a s smernim enotskim u je
@@ -139,7 +139,7 @@ theorem premik_koord (p q x y : ℝ) : premik p q ⟨x, y⟩ = ⟨x + p, y + q�
 
 /-- Razlaga 3, premisli 1, Povzetek: vzporedni premik za (p, q) ≠ (0, 0) ne pusti nobene točke na mestu.
 trditev: MAT-SS-1/togi-premiki#premik-brez-negibnih
-besedilo: »Pri vzporednem premiku nobena točka ne ostane na mestu.« -/
+besedilo: »Pri neničelnem vzporednem premiku ($p$ in $q$ nista oba $0$) nobena točka ne ostane na mestu.« -/
 theorem premik_brez_negibnih (p q : ℝ) (h : (p, q) ≠ (0, 0)) (z : ℂ) : premik p q z ≠ z := by
   unfold premik
   intro hz
@@ -890,11 +890,14 @@ za T ≠ O je orient(O, T, T') < 0 (negativna smer), pri pozitivni smeri pa > 0 
 trditev: MAT-SS-1/togi-premiki#kviz3-napacna-smer
 besedilo: »To je vrtež v smeri urinega kazalca: $(y, -x) = (4, 3)$. Pozitivna smer je nasprotna.« -/
 theorem kviz3_napacna_smer : (∀ x y : ℝ, vrtez 0 (-Complex.I) ⟨x, y⟩ = ⟨y, -x⟩) ∧
-    vrtez 0 (-Complex.I) ⟨-3, 4⟩ = ⟨4, 3⟩ ∧ orient 0 ⟨-3, 4⟩ ⟨4, 3⟩ < 0 ∧
-    0 < orient 0 ⟨-3, 4⟩ (vrtez 0 Complex.I ⟨-3, 4⟩) ∧ (vrtez 0 Complex.I ⟨-3, 4⟩).re = -4 := by
-  refine ⟨fun x y => by unfold vrtez; apply Complex.ext <;> simp, kviz3.2.1, by unfold orient; norm_num, ?_, ?_⟩
-  · rw [kviz3.1]; unfold orient; norm_num
-  · rw [kviz3.1]
+    vrtez 0 (-Complex.I) ⟨-3, 4⟩ = ⟨4, 3⟩ ∧
+    (∀ T : ℂ, T ≠ 0 → orient 0 T (vrtez 0 (-Complex.I) T) < 0 ∧ 0 < orient 0 T (vrtez 0 Complex.I T)) ∧
+    (vrtez 0 Complex.I ⟨-3, 4⟩).re = -4 := by
+  refine ⟨fun x y => by unfold vrtez; apply Complex.ext <;> simp, kviz3.2.1, fun T hT => ?_, by rw [kviz3.1]⟩
+  have h : 0 < T.re * T.re + T.im * T.im := Complex.normSq_pos.2 hT
+  constructor <;> simp [orient, vrtez] <;> linarith
+/-- Predpostavka trditve `kviz3_napacna_smer` se da izpolniti (T(−3, 4)). -/
+example := kviz3_napacna_smer.2.2.1 ⟨-3, 4⟩ (by simp [Complex.ext_iff])
 
 /-- Preveri se 4 in `RACUN`: T(2, −5) čez y = −x je (5, −2) (ordinata −2); razpolovišče (3,5; −3,5) leži na y = −x.
 trditev: MAT-SS-1/togi-premiki#kviz4

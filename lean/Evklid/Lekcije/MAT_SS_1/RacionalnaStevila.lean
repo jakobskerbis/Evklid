@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/racionalna-stevila.md
-sha256: 9729376c757074f721b4987f17b42a4b64955241e4ce8af70de61908e7a24d1f
+sha256: d33cd1cd84bdfabb65513b01771b55e8507ae93c507e8d56100e759d654ddeac
 Model: enote (l, %, tekme) so izpuščene ali zapisane kot faktor (odstotek = 1/100); mešano število a b/c je vsota
 a + b/c; količek z oznako r je ostanek r, korak je preslikava r ↦ 10r mod 7.
 Ni v Leanu: zgodbe (strelki, palačinke, nogomet, Lana na stezi) kot besedilo, njihovi računi so dokazani; risbe
@@ -469,9 +469,9 @@ theorem primerjava (a b c d : ℚ) (hb : 0 < b) (hd : 0 < d) : a / b < c / d ↔
 /-- Predpostavke `primerjava` se dajo izpolniti hkrati. -/
 example := primerjava 7 12 5 8 (by norm_num) (by norm_num)
 
-/-- Razlaga 6, premisli: pogoj b, d > 0 je potreben: 1/(−1) < 0/1, a 1 · 1 < (−1) · 0 ne velja.
+/-- Razlaga 6, premisli: brez pogoja b, d > 0 pravilo ne velja vedno: 1/(−1) < 0/1, a 1 · 1 < (−1) · 0 ne velja.
 trditev: MAT-SS-1/racionalna-stevila#primerjava-pogoj
-besedilo: »zato mora biti $b, d > 0$« -/
+besedilo: »zato zahtevamo $b, d > 0$ (imenovalca vzamemo pozitivna)« -/
 theorem primerjava_pogoj : (1 : ℚ) / (-1) < 0 / 1 ∧ ¬ ((1 : ℚ) * 1 < (-1) * 0) := by norm_num
 
 /-- Zakaj se tega učimo in premisli v Razlagi 6: 7 · 8 = 56 < 60 = 12 · 5, zato 7/12 < 5/8 (Maja je boljša);
@@ -1130,12 +1130,20 @@ theorem kviz1 : (8 = 2 * 2 * 2 ∧ Nat.Coprime 3 8 ∧ (3 : ℚ) / 8 = 0.375 ∧
   ⟨⟨by norm_num, by decide, koncen_3_8⟩, ⟨nekoncni_primeri.1, nekoncni_primeri.2.1, nekoncni_primeri.2.2.1⟩, by decide,
     periodicni_primeri.1, periodicni_primeri.2.2.2.2.1, periodicni_primeri.2.2.2.2.2.1⟩
 
-/-- Preveri se 2, napačna pot 9/20: to je končno število 0,45 in ni enako 0,(45).
+/-- Preveri se 2, napačna pot 9/20: to je končno število 0,45 in ni enako 0,(45). Splošno: za p > 0 in
+L ≥ 1 periodično število 0,(p)(p)… s periodo p dolžine L ni enako končnemu p/10ᴸ z istimi števkami.
 trditev: MAT-SS-1/racionalna-stevila#kviz2-koncno
 besedilo: »$\dfrac{9}{20} = 0{,}45$, brez ponavljanja. Periodično število ni enako končnemu z istimi števkami.« -/
-theorem kviz2_koncno : (9 : ℚ) / 20 = 0.45 ∧ koncen (9 / 20) ∧ rep 45 2 ≠ 0.45 := by
-  refine ⟨by norm_num, ⟨45, 2, by norm_num⟩, ?_⟩
-  rw [rep_eq _ (by norm_num : 1 ≤ 2)]; norm_num
+theorem kviz2_koncno : (9 : ℚ) / 20 = 0.45 ∧ koncen (9 / 20) ∧ rep 45 2 ≠ 0.45 ∧
+    ∀ (p : ℝ) (L : ℕ), 0 < p → 1 ≤ L → rep p L ≠ p / 10 ^ L := by
+  refine ⟨by norm_num, ⟨45, 2, by norm_num⟩, ?_, fun p L hp hL => ?_⟩
+  · rw [rep_eq _ (by norm_num : 1 ≤ 2)]; norm_num
+  · have h1 : (1 : ℝ) < 10 ^ L := one_lt_pow₀ (by norm_num) (by omega)
+    rw [rep_eq p hL]
+    exact (div_lt_div_of_pos_left hp (by linarith) (by linarith)).ne'
+
+/-- Predpostavki splošnega dela `kviz2_koncno` se dasta izpolniti (p = 45, L = 2). -/
+example := kviz2_koncno.2.2.2 45 2 (by norm_num) (by norm_num)
 
 /-- Preveri se 2: 0,(45) = 5/11 (100x = 45,(45), 99x = 45, x = 45/99); 9/20 = 0,45 in 1/2 nista.
 trditev: MAT-SS-1/racionalna-stevila#kviz2

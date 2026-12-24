@@ -959,16 +959,30 @@ besedilo: »$S = 120 \cdot 80 = 9600\,\mathrm{m^2}$.« -/
 theorem p4_ploscina : pl (prav 0 120 0 80) = 120 * 80 ∧ (120 : ℝ) * 80 = 9600 := by
   rw [pl_prav (by norm_num) (by norm_num)]; norm_num
 
+/-- Pomožno: največja možna relativna napaka |x − x̄|/x̄ meritve x̄ ± Δ (x̄ > 0) je Δ/x̄.
+pomozno – orodje za `p4_delez` -/
+theorem najv_rel {xb D : ℝ} (hx : 0 < xb) (hD : 0 ≤ D) :
+    IsGreatest {e | ∃ x ∈ Mer xb D, e = |x - xb| / xb} (delez D xb) := by
+  constructor
+  · exact ⟨xb + D, ⟨by linarith, le_rfl⟩, by rw [add_sub_cancel_left, abs_of_nonneg hD, delez, abs_of_pos hx]⟩
+  · rintro e ⟨x, hx', rfl⟩
+    rw [delez, abs_of_pos hx]
+    exact div_le_div_of_nonneg_right (mem_Mer.mp hx') hx.le
+
+/-- Predpostavki `najv_rel` se dasta izpolniti. -/
+example := najv_rel (xb := 120) (D := 1) (by norm_num) (by norm_num)
+
 /-- Primer 4, 2. korak: relativni napaki stranic 120 ± 1 in 80 ± 1 sta 1/120 in 1/80; to sta največji možni relativni
 napaki meritev.
 trditev: MAT-SS-1/priblizki-ter-absolutna-in-relativna-napaka#p4-delez
 besedilo: »$\delta a = \dfrac{1}{120}$ in $\delta b = \dfrac{1}{80}$.« -/
-theorem p4_delez : (delez 1 120 = 1 / 120 ∧ ∀ x ∈ Mer 120 1, |x - 120| / 120 ≤ 1 / 120) ∧
-    (delez 1 80 = 1 / 80 ∧ ∀ x ∈ Mer 80 1, |x - 80| / 80 ≤ 1 / 80) := by
-  refine ⟨⟨by norm_num [delez], fun x hx => ?_⟩, ⟨by norm_num [delez], fun x hx => ?_⟩⟩ <;>
-  exact div_le_div_of_nonneg_right (mem_Mer.mp hx) (by norm_num)
+theorem p4_delez : (delez 1 120 = 1 / 120 ∧ IsGreatest {e | ∃ x ∈ Mer 120 1, e = |x - 120| / 120} (1 / 120)) ∧
+    (delez 1 80 = 1 / 80 ∧ IsGreatest {e | ∃ x ∈ Mer 80 1, e = |x - 80| / 80} (1 / 80)) := by
+  have h1 : delez 1 120 = 1 / 120 := by norm_num [delez]
+  have h2 : delez 1 80 = 1 / 80 := by norm_num [delez]
+  exact ⟨⟨h1, h1 ▸ najv_rel (by norm_num) (by norm_num)⟩, ⟨h2, h2 ▸ najv_rel (by norm_num) (by norm_num)⟩⟩
 
-example := And.intro (p4_delez.1.2 121 (by norm_num [Mer])) (p4_delez.2.2 79 (by norm_num [Mer]))
+example := And.intro (p4_delez.1.2.2 ⟨121, by norm_num [Mer], rfl⟩) (p4_delez.2.2.2 ⟨79, by norm_num [Mer], rfl⟩)
 
 /-- Primer 4, Premisli, RACUN: S = 120·80 = 9600 m²; δS ≈ 1/120 + 1/80 ≈ 0,021 = 2,1 %; ΔS ≈ 9600·(1/120 + 1/80)
 = 200 m²; natančni meji 119·79 = 9401 in 121·81 = 9801 (oddaljeni 199 in 201 od 9600).

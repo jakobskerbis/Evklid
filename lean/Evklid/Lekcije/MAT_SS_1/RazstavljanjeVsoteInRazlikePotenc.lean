@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/razstavljanje-vsote-in-razlike-potenc.md
-sha256: 03d29c49f61f4a66981dd08fb93b71365da96486063217503be3c2c7649d18a6
+sha256: bcfe8d441e32b921a8cae5f07c19f43e1138d6dd0628a365f1973fb67300bd83
 Model: a, b, x so realna števila (osnovni obrazci veljajo v vsakem komutativnem kolobarju, deljivost je v ℤ oziroma ℕ);
 aⁿ⁻¹ + aⁿ⁻²b + … + bⁿ⁻¹ je vsota Σ_{i<n} aⁿ⁻¹⁻ⁱbⁱ. Kocka in votlina v Primeru 3 sta množici točk (`kvader`), prostornina je
 njuna mera; votlina je lahko kjer koli v kocki. Trimestno število je zapis `Nat.ofDigits`. Enote (cm, cm³) so izpuščene.
@@ -14,9 +14,9 @@ je, da 9 ni kub celega števila); »a⁴ + b⁴ se da razstaviti z zahtevnejšim
 analogija z zborom in metronomom kot opis (dokazano: vsota eksponentov je n − 1 in pri sodem n zapis z
 izmeničnimi znaki da aⁿ − bⁿ); besedila nalog, vprašanja in točkovanje; ponujeni odgovori in koraki v vprašanjih Preveri se
 (dokazano je, da so napačne vrednosti oz. razcepi res napačni).
-»Drugi oklepaj a² ± ab + b² se z realnimi števili ne razstavi naprej« je dokazano kot: za b ≠ 0 ni realnih m, n,
+»Drugi oklepaj a² ± ab + b² se z realnimi števili ne razstavi naprej, če sta a in b največ prve stopnje« je dokazano kot: za b ≠ 0 ni realnih m, n,
 da bi za vse a veljalo a² ± ab + b² = (a + m)(a + n) (pri b = 0 je izraz a², ki pa ni drugi oklepaj nobenega
-kuba z b ≠ 0). »Ni faktor« je dokazano močneje: ni funkcije q, da bi izraz bil (faktor)·q za vse vrednosti.
+kuba z b ≠ 0). Velja za spremenljivko a, ne za a = x² (glej x6_kuba). »Ni faktor« je dokazano močneje: ni funkcije q, da bi izraz bil (faktor)·q za vse vrednosti.
 Lean: x/0 = 0, zato krajšanje ulomkov (x⁵ − 1)/(x − 1) in A/B nosi lekcijine pogoje x ≠ 1 oz. x ≠ ±1/2
 (vrstica RACUN (8x³ + 1)/(4x² − 1) = (4x² − 2x + 1)/(2x − 1) je dokazana s tem pogojem; pri x = −1/2 bi bila
 v Leanu napačna). Odštevanje v eksponentih n − 1 − i je v ℕ, uporablja se le za i < n.

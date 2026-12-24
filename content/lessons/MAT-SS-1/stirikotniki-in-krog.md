@@ -20,7 +20,7 @@ Pri gradnji in obrti takšna pravila uporabljajo vsak dan. Koliko ploščic gre 
 - paralelogram: $120^\circ + 60^\circ + 119^\circ + 62^\circ = 361^\circ$;
 - kvadrat: $90^\circ + 90^\circ + 90^\circ + 90^\circ = 360^\circ$.
 
-Vsote se razlikujejo le za stopinjo, kar je napaka merjenja. Vzorec je jasen. Štirikotnik $ABCD$ ima štiri oglišča, štiri stranice in dve **diagonali** ($e = AC$, $f = BD$). Diagonala $AC$ ga razreže na dva trikotnika, vsak ima vsoto kotov $180^\circ$, zato velja za vsak štirikotnik:
+Vsote se razlikujejo le za stopinjo, kar je napaka merjenja. Vzorec je jasen. Štirikotnik $ABCD$ ima štiri oglišča, štiri stranice in dve **diagonali** ($e = AC$, $f = BD$). Vsaj ena od diagonal ga razreže na dva trikotnika (pri konveksnem štirikotniku, torej brez vdrtega kota, vsaka). Vsak trikotnik ima vsoto kotov $180^\circ$, zato velja za vsak štirikotnik:
 
 $$\alpha + \beta + \gamma + \delta = 360^\circ$$
 

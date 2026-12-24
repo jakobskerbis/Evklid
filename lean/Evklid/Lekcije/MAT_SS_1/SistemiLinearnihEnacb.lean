@@ -359,27 +359,32 @@ theorem tri_lege (a₁ b₁ c₁ a₂ b₂ c₂ : ℝ) (h₁ : a₁ ≠ 0 ∨ b�
 /-- Predpostavke `tri_lege` se dajo izpolniti (x + y = 3, 2x + 2y = 8). -/
 example := tri_lege 1 1 3 2 2 8 (by norm_num) (by norm_num)
 
-/-- Ponovitev: če vsota l-kratnika prve in m-kratnika druge enačbe izniči obe neznanki in da 0 = 2, sistem
-nima rešitve in premici sta vzporedni (a₁b₂ − a₂b₁ = 0).
+/-- Ponovitev: če vsota l-kratnika prve in m-kratnika druge enačbe (obe sta enačbi premic) izniči obe neznanki in da
+0 = 2, sistem nima rešitve, premici pa sta vzporedni (a₁b₂ − a₂b₁ = 0) in različni.
 trditev: MAT-SS-1/sistemi-linearnih-enacb#formula-nemogoce
 besedilo: »$0 = 2$: ni rešitve, premici sta vzporedni« -/
-theorem formula_nemogoce (a₁ b₁ c₁ a₂ b₂ c₂ l m : ℝ) (ha : l * a₁ + m * a₂ = 0) (hb : l * b₁ + m * b₂ = 0)
-    (hc : l * c₁ + m * c₂ = 2) : resitve a₁ b₁ c₁ a₂ b₂ c₂ = ∅ ∧ a₁ * b₂ - a₂ * b₁ = 0 := by
-  constructor
-  · refine Set.eq_empty_of_forall_notMem ?_
+theorem formula_nemogoce (a₁ b₁ c₁ a₂ b₂ c₂ l m : ℝ) (h₁ : a₁ ≠ 0 ∨ b₁ ≠ 0) (h₂ : a₂ ≠ 0 ∨ b₂ ≠ 0)
+    (ha : l * a₁ + m * a₂ = 0) (hb : l * b₁ + m * b₂ = 0) (hc : l * c₁ + m * c₂ = 2) :
+    resitve a₁ b₁ c₁ a₂ b₂ c₂ = ∅ ∧ a₁ * b₂ - a₂ * b₁ = 0 ∧ premica a₁ b₁ c₁ ≠ premica a₂ b₂ c₂ := by
+  have he : resitve a₁ b₁ c₁ a₂ b₂ c₂ = ∅ := by
+    refine Set.eq_empty_of_forall_notMem ?_
     rintro p ⟨e1, e2⟩
     have : (0:ℝ) = 2 := by linear_combination hc + l * e1 + m * e2 - p.1 * ha - p.2 * hb
     norm_num at this
-  · by_cases hl : l = 0
+  have hD : a₁ * b₂ - a₂ * b₁ = 0 := by
+    by_cases hl : l = 0
     · by_cases hm : m = 0
       · rw [hl, hm] at hc; norm_num at hc
       · have : m * (a₁ * b₂ - a₂ * b₁) = 0 := by linear_combination a₁ * hb - b₁ * ha
         exact (mul_eq_zero.mp this).resolve_left hm
     · have : l * (a₁ * b₂ - a₂ * b₁) = 0 := by linear_combination b₂ * ha - a₂ * hb
       exact (mul_eq_zero.mp this).resolve_left hl
+  refine ⟨he, hD, fun h => ?_⟩
+  have hi := ((lege a₁ b₁ c₁ a₂ b₂ c₂ h₁ h₂).2.2.2 h).1
+  rw [he] at hi; exact hi Set.finite_empty
 
 /-- Predpostavke `formula_nemogoce` se dajo izpolniti (x + y = 3, 2x + 2y = 8, l = −2, m = 1). -/
-example := formula_nemogoce 1 1 3 2 2 8 (-2) 1 (by norm_num) (by norm_num) (by norm_num)
+example := formula_nemogoce 1 1 3 2 2 8 (-2) 1 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Ponovitev: če vsota l-kratnika prve in m-kratnika druge enačbe (l, m nista oba 0) da 0 = 0, premici
 sovpadata in rešitev je neskončno mnogo.

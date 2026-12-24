@@ -20,7 +20,9 @@ brki kot risba) kot opis in dogovor; »mediana je odpornejša na osamelce« splo
 plač, Naloge 2 d) in Ustnega vprašanja 3); »medkvartilni razmik zajame sredinsko polovico podatkov« (opis); »metod za kvartile je
 več« in navodila za računalo (σₙ proti sₓ) kot opis; »razredna sredina je le približek« (opis); sklepanje o populaciji iz
 pristranskega vzorca (kviz 7, opis); postopek v Ponovitvi, pravili Pazi na o mediani in frekvenčni tabeli, točkovanje obeh nalog.
-Lean: x/0 = 0; splošne trditve imajo zato n ≠ 0.
+Lean: x/0 = 0; splošne trditve za podatke x : Fin n → ℝ imajo zato n ≠ 0, izreki `tehtana_sredina`, `sredini_ponovitev` in
+`formule_tabela` pa v Leanu veljajo tudi za prazno tabelo (0/0 = 0), kar za lekcijo nima pomena. Kvartila imata pomen za
+n ≥ 2; pri n ≤ 1 da definicija 0.
 -/
 module
 

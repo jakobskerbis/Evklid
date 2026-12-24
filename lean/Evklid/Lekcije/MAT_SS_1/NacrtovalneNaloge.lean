@@ -269,16 +269,16 @@ pomozno – orodje (pogoji za `lege`) -/
 theorem ostra : 0 < π / 6 ∧ π / 6 < π / 2 ∧ 0 < π / 4 ∧ π / 4 < π / 2 := by
   have := pi_pos
   refine ⟨by positivity, by linarith, by positivity, by linarith⟩
-/-- Razlaga 1: pri istih c = 6 in α = 30° da stranica a nasproti kota nič (a = 2), eno (a = 3) ali dve (a = 4) legi; če je
+/-- Razlaga 1: pri istih c = 6 in α = 30° da stranica a nasproti kota nobene lege (a = 2), eno (a = 3) ali dve (a = 4); če je
 kot nasproti daljše ali enake stranice (a ≥ c, SsK), je lega vedno ena.
 trditev: MAT-SS-1/nacrtovalne-naloge#nic-ena-dve
 besedilo: »SsK zahteva kot nasproti daljše, zato sta lahko dve rešitvi, ena ali nobena.« -/
-theorem nic_ena_dve : (Lege 6 (π / 6) 2).ncard = 0 ∧ (Lege 6 (π / 6) 3).ncard = 1 ∧ (Lege 6 (π / 6) 4).ncard = 2 ∧
+theorem nic_ena_dve : Lege 6 (π / 6) 2 = ∅ ∧ (Lege 6 (π / 6) 3).ncard = 1 ∧ (Lege 6 (π / 6) 4).ncard = 2 ∧
     ∀ a : ℝ, 6 ≤ a → (Lege 6 (π / 6) a).ncard = 1 := by
   have k := fun (a : ℝ) (ha : 0 < a) => lege (c := 6) (a := a) (by norm_num) ostra.1 ostra.2.1 ha
   rw [Real.sin_pi_div_six] at k
   refine ⟨?_, ?_, ((k 4 (by norm_num)).2.2.1 (by norm_num) (by norm_num)).2.2, fun a ha => ?_⟩
-  · rw [(k 2 (by norm_num)).1 (by norm_num), Set.ncard_empty]
+  · exact (k 2 (by norm_num)).1 (by norm_num)
   · rw [(k 3 (by norm_num)).2.1 (by norm_num), Set.ncard_singleton]
   · rw [(k a (by linarith)).2.2.2 ha, Set.ncard_singleton]
 example := nic_ena_dve.2.2.2 7 (by norm_num)
@@ -756,7 +756,7 @@ theorem primer2_opis : ∠ (7 : ℂ) 0 (4 * Complex.I) = π / 2 ∧ ∠ (7 : ℂ
     refine ⟨by simp, 4 * √2, by positivity, ?_⟩
     apply Complex.ext <;> simp [naKraku] <;> nlinarith
 /-- Primer 2, korak 3: za točko C na kraku 45° z višino 4 sta kateti |AN| in |CN| enaki, N = (4, 0) je 4 cm od A.
-trditev: MAT-SS-1/nacrtovalne-naloge#primer2-noziscce
+trditev: MAT-SS-1/nacrtovalne-naloge#primer2-nozisce
 besedilo: »Pri $\alpha = 45^\circ$ sta kateti enaki, zato je nožišče višine 4 cm od $A$.« -/
 theorem primer2_nozisce {t : ℝ} (ht : 0 < t) (h : (naKraku (π / 4) t).im = 4) :
     dist (0 : ℂ) ⟨(naKraku (π / 4) t).re, 0⟩ = dist (naKraku (π / 4) t) ⟨(naKraku (π / 4) t).re, 0⟩ ∧
@@ -864,8 +864,8 @@ theorem primer3_korak5 : let C₁ := naKraku (π / 6) (√75 - √39); let C₂ 
   have p := Real.sqrt_nonneg 39
   refine ⟨na_kraku_dist _ ladja.2.2.1.le, h1, na_kraku_dist _ (by positivity), h2, ?_, h3⟩
   rw [kraka_razdalja, abs_sub_comm, abs_of_nonneg (by linarith)]; ring
-/-- Primer 3, korak 6: krožnica se kraka le dotakne (ena sama skupna točka, nožišče D) natanko pri a = 5: pod 5 skupnih točk
-ni, med 5 in 10 sta dve.
+/-- Primer 3, korak 6: krožnica se kraka le dotakne pri a = |BD| = 5 (skupna točka je nožišče D); med vsemi a < 10 je skupna
+točka ena sama natanko pri a = 5.
 trditev: MAT-SS-1/nacrtovalne-naloge#primer3-dotik
 besedilo: »Dotik: krožnica se kraka le dotakne, ko je $a = d = 5\,\mathrm{km}$.« -/
 theorem primer3_dotik {a : ℝ} (ha : 0 < a) (h : a < 10) : dist (naKraku (π / 6) √75) (10 : ℝ) = 5 ∧
@@ -928,9 +928,9 @@ theorem primer4_podatki : dist (0 : ℂ) 5 = 5 ∧ dist (5 : ℂ) ⟨13 / 2, 3 *
 example := primer4 primer4_podatki.1 primer4_podatki.2.1 primer4_podatki.2.2
 
 /-! ## Za maturo -/
-/-- Naloga 1, korak 1: 105° = 60° + 45°.
+/-- Naloga 1, korak 1: 105° = 60° + 45°, pri čemer je 60° tretjina od 180° in 45° polovica od 90°.
 trditev: MAT-SS-1/nacrtovalne-naloge#naloga1-razstavitev
-besedilo: »$105^\circ = 60^\circ + 45^\circ$. Oba kota znamo načrtati.« -/
+besedilo: »$105^\circ = 60^\circ + 45^\circ$.« -/
 theorem naloga1_razstavitev : (105 : ℝ) = 60 + 45 ∧ (60 : ℝ) = 180 / 3 ∧ (45 : ℝ) = 90 / 2 := by norm_num
 /-- Naloga 1, korak 4: poltraki VP, VQ, VT s smermi 0°, 60°, 60° + 45° ležijo drug ob drugem: ∠PVQ = 60°, ∠QVT = 45°,
 ∠PVT = 60° + 45° = 105°.
@@ -1241,17 +1241,23 @@ theorem naloga3_ac : let D := naKraku (π / 4) (4 * √2); let C₁ := naKraku (
   have d1 : dist 0 C₁ = 4 * √2 - 2 * √2 := na_kraku_dist _ (by linarith)
   have d2 : dist 0 C₂ = 4 * √2 + 2 * √2 := na_kraku_dist _ (by positivity)
   exact ⟨legi_d.1, by rw [d0, d1]; linarith, by rw [d0, d2]; linarith, d0, d1, by ring, d2, by ring⟩
-/-- Naloga 3 (odgovor): b) |BD| = 4√2; c) število rešitev je 0 pri a < 4√2, 1 pri a = 4√2, 2 pri 4√2 < a < 8, 1 pri a ≥ 8;
+/-- Naloga 3 (odgovor): b) |BD| = 4√2; c) rešitev je končno mnogo, njihovo število je 0 pri a < 4√2, 1 pri a = 4√2, 2 pri 4√2 < a < 8, 1 pri a ≥ 8;
 d) razdalji leg od A pri a = 2√10 sta 2√2 in 6√2.
 trditev: MAT-SS-1/nacrtovalne-naloge#naloga3-odgovor
 besedilo: »b) $d = 4\sqrt{2}\,\mathrm{cm}$; c) brez rešitve pri $a < 4\sqrt{2}\,\mathrm{cm}$, ena pri $a = 4\sqrt{2}\,\mathrm{cm}$, dve pri $4\sqrt{2}\,\mathrm{cm} < a < 8\,\mathrm{cm}$ in ena pri $a \ge 8\,\mathrm{cm}$; d) $|AC_1| = 2\sqrt{2}\,\mathrm{cm}$ in $|AC_2| = 6\sqrt{2}\,\mathrm{cm}$.« -/
 theorem naloga3_odgovor {a : ℝ} (ha : 0 < a) : dist (naKraku (π / 4) (4 * √2)) (8 : ℝ) = 4 * √2 ∧
-    (Lege 8 (π / 4) a).ncard = (if a < 4 * √2 then 0 else if a = 4 * √2 then 1 else if a < 8 then 2 else 1) ∧
+    (Lege 8 (π / 4) a).Finite ∧ (Lege 8 (π / 4) a).ncard = (if a < 4 * √2 then 0 else if a = 4 * √2 then 1 else if a < 8 then 2 else 1) ∧
     dist 0 '' Lege 8 (π / 4) (2 * √10) = {2 * √2, 6 * √2} := by
   obtain ⟨k1, k2, k3, k4⟩ := lege45 ha
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · have := (nozisce_krak (c := 8) (θ := π / 4) (by norm_num) (by rw [Real.sin_pi_div_four]; positivity)).2
     rwa [Real.cos_pi_div_four, Real.sin_pi_div_four, naloga3.1] at this
+  · rcases lt_trichotomy a (4 * √2) with h | h | h
+    · rw [k1 h]; exact Set.finite_empty
+    · rw [k2 h]; exact Set.finite_singleton _
+    · rcases lt_or_ge a 8 with h' | h'
+      · exact Set.finite_of_ncard_ne_zero (by rw [(k3 h h').2.2]; norm_num)
+      · rw [k4 h']; exact Set.finite_singleton _
   · split_ifs with h1 h2 h3
     · rw [k1 h1, Set.ncard_empty]
     · rw [k2 h2, Set.ncard_singleton]
@@ -1409,15 +1415,17 @@ theorem lege8 {a : ℝ} (ha : 0 < a) : (Lege 8 (π / 6) a).ncard = (if a < 4 the
   · rw [k2 h2, Set.ncard_singleton]
   · exact (k3 (lt_of_le_of_ne (not_lt.1 h1) (Ne.symm h2)) h3).2.2
   · rw [k4 (not_lt.1 h3), Set.ncard_singleton]
-/-- Preveri se 4 (napačno 2): 3 < 8, a rešitev ni 2, temveč 0; število rešitev je pozitivno natanko pri a ≥ d = 4.
+/-- Preveri se 4 (napačno 2): 3 < 8, a rešitve ni (množica leg je prazna); pri a > 0 rešitev obstaja natanko pri a ≥ d = 4.
 trditev: MAT-SS-1/nacrtovalne-naloge#kviz4-pogoj
 besedilo: »Pogoj $a < c$ ni dovolj: krožnica mora kraka sploh doseči, $a \ge d$.« -/
-theorem kviz4_pogoj : ((3 : ℝ) < 8 ∧ (Lege 8 (π / 6) 3).ncard = 0) ∧
-    ∀ a : ℝ, 0 < a → (0 < (Lege 8 (π / 6) a).ncard ↔ 4 ≤ a) := by
-  refine ⟨⟨by norm_num, by rw [lege8 (by norm_num)]; norm_num⟩, fun a ha => ?_⟩
-  rw [lege8 ha]; split_ifs with h1
-  · exact ⟨fun h => absurd h (lt_irrefl _), fun h => absurd h1 (not_lt.2 h)⟩
-  all_goals exact ⟨fun _ => not_lt.1 h1, fun _ => by norm_num⟩
+theorem kviz4_pogoj : ((3 : ℝ) < 8 ∧ Lege 8 (π / 6) 3 = ∅) ∧
+    ∀ a : ℝ, 0 < a → ((Lege 8 (π / 6) a).Nonempty ↔ 4 ≤ a) := by
+  have prazna : ∀ a : ℝ, 0 < a → a < 4 → Lege 8 (π / 6) a = ∅ := fun a ha h =>
+    (lege (c := 8) (a := a) (by norm_num) ostra.1 ostra.2.1 ha).1 (by rw [Real.sin_pi_div_six]; linarith)
+  refine ⟨⟨by norm_num, prazna 3 (by norm_num) (by norm_num)⟩, fun a ha => ⟨fun h => ?_, fun h => ?_⟩⟩
+  · by_contra h1; rw [prazna a ha (not_le.1 h1)] at h; exact Set.not_nonempty_empty h
+  · refine Set.nonempty_of_ncard_ne_zero ?_
+    rw [lege8 ha, ite_eq_right (not_lt.2 h)]; split_ifs <;> norm_num
 example := kviz4_pogoj.2 3 (by norm_num)
 /-- Preveri se 4 (napačno 1): natanko ena rešitev je pri a = 4 ali a ≥ 8; tu je 3 < 4.
 trditev: MAT-SS-1/nacrtovalne-naloge#kviz4-ena

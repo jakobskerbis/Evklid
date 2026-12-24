@@ -203,10 +203,15 @@ besedilo: »$$|A \times B| = |A| \cdot |B|$$« -/
 theorem moc_produkta {α β : Type*} (A : Finset α) (B : Finset β) : (A ×ˢ B).card = A.card * B.card :=
   Finset.card_product A B
 
-/-- Povzetek: zapis kataloga m(A × B) = m(A) · m(B) (m je moč množice, tu `Set.ncard`).
+/-- Povzetek: zapis kataloga m(A × B) = m(A) · m(B) za končni množici (m je moč množice, tu `Set.ncard`);
+tudi A × B je končna.
 trditev: MAT-SS-1/kartezicni-produkt-in-potencna-mnozica#moc-katalog
 besedilo: »$m(A \times B) = m(A) \cdot m(B)$« -/
-theorem moc_katalog {α β : Type*} (A : Set α) (B : Set β) : (A ×ˢ B).ncard = A.ncard * B.ncard := Set.ncard_prod
+theorem moc_katalog {α β : Type*} (A : Set α) (B : Set β) (hA : A.Finite) (hB : B.Finite) :
+    (A ×ˢ B).Finite ∧ (A ×ˢ B).ncard = A.ncard * B.ncard := ⟨hA.prod hB, Set.ncard_prod⟩
+
+/-- Predpostavki `moc_katalog` se dasta izpolniti. -/
+example := moc_katalog ({1, 2} : Set ℕ) ({1, 2, 3} : Set ℕ) (Set.toFinite _) (Set.toFinite _)
 
 /-- Ponovitev: število polj tabele z |A| vrsticami in |B| stolpci (in obratno) je |A| · |B|.
 trditev: MAT-SS-1/kartezicni-produkt-in-potencna-mnozica#ponovitev-moc
@@ -605,7 +610,8 @@ theorem naloga1_odgovor (x y : ℝ) :
     (({-1, 0, 2} : Set ℝ) ×ˢ ({1, 3} : Set ℝ)).ncard = 6 := by
   constructor
   · simp only [Set.mem_prod, Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq]; tauto
-  · rw [moc_katalog, Set.ncard_pair (by norm_num), Set.ncard_insert_of_notMem (by norm_num), Set.ncard_pair (by norm_num)]
+  · rw [(moc_katalog _ _ (Set.toFinite _) (Set.toFinite _)).2, Set.ncard_pair (by norm_num),
+      Set.ncard_insert_of_notMem (by norm_num), Set.ncard_pair (by norm_num)]
 
 /-- Naloga 1: A = {−1, 0, 2}, B = {1, 3}: šest parov, 3 · 2 = 6.
 trditev: MAT-SS-1/kartezicni-produkt-in-potencna-mnozica#naloga1

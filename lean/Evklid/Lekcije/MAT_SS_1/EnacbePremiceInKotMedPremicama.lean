@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/enacbe-premice-in-kot-med-premicama.md
-sha256: f5ed8558b239aa38fea1b45be61fe6f4111058204ba4bf74f434ca46360c5cfc
+sha256: 1d4fb7a38513953dcc1b7ae438542949cdcafe8129a2e4c758070157ade1c943
 Model: premica je množica točk ravnine ℝ × ℝ: `eks k n` (y = kx + n), `spl a b c` (ax + by + c = 0), `ods m n` (x/m + y/n = 1, vedno m, n ≠ 0, ker
 je v Leanu x/0 = 0), `stocko k x₁ y₁` (y − y₁ = k(x − x₁)), `navp c` (x = c). Vzporedni premici sovpadata ali nimata skupne točke; pravokotni sta, če ima
 vsak premik po prvi z vsakim premikom po drugi skalarni produkt 0. Naklonski kot `naklon k` je arctan k (k ≥ 0) oz. π + arctan k (k < 0); dokazano je, da je to edini
@@ -984,7 +984,7 @@ theorem p4_opora (k n : ℝ) : ((0:ℝ), (0:ℝ)) ∈ eks k n ∧ ((3:ℝ), (4:�
 
 /-- Primer 4, Premisli, RACUN: opora ima k = 4/3, α = arctan(4/3) ≈ 53,13°; s steno (navpična, 90°) oklepa φ = |90° − α| = arctan(3/4) ≈ 36,87° (90 − 53,13 = 36,87).
 trditev: MAT-SS-1/enacbe-premice-in-kot-med-premicama#p4
-besedilo: »$\alpha = \tan^{-1} \dfrac{4}{3} \approx 53{,}13^\circ$, zato $\varphi = 90^\circ - 53{,}13^\circ = 36{,}87^\circ$.« -/
+besedilo: »$\alpha = \tan^{-1} \dfrac{4}{3} \approx 53{,}13^\circ$, zato $\varphi \approx 90^\circ - 53{,}13^\circ = 36{,}87^\circ$.« -/
 theorem p4 : (4:ℝ) / 3 = (4 - 0) / (3 - 0) ∧ |arctan (4 / 3) * 180 / π - 53.13| < 0.005 ∧
     ostri (π / 2 - arctan (4 / 3)) = arctan (3 / 4) ∧ |arctan (3 / 4) * 180 / π - 36.87| < 0.005 ∧ (90:ℝ) - 53.13 = 36.87 := by
   have h := stop_inv (3 / 4) (by norm_num); rw [show ((3:ℝ) / 4)⁻¹ = 4 / 3 by norm_num] at h; have e : arctan (3 / 4) = arctan 0.75 := by norm_num
@@ -1248,7 +1248,7 @@ theorem m2_top : (-0.8:ℝ) < 0 ∧ π / 2 < naklon (-0.8) ∧ naklon (-0.8) < �
 
 /-- Naloga 2 b), RACUN: k₂ = −0,8 < 0, naklonski kot je top: arctan 0,8 ≈ 38,66°, α₂ = 180° − 38,66° ≈ 141,34°.
 trditev: MAT-SS-1/enacbe-premice-in-kot-med-premicama#m2-b
-besedilo: »Naklonski kot premice $AC$: $\alpha_2 = 180^\circ - 38{,}66^\circ = 141{,}34^\circ$.« -/
+besedilo: »Naklonski kot premice $AC$: $\alpha_2 \approx 180^\circ - 38{,}66^\circ = 141{,}34^\circ$.« -/
 theorem m2_b : (-4:ℝ) / 5 = -0.8 ∧ naklon (-0.8) = π - arctan 0.8 ∧ |arctan 0.8 * 180 / π - 38.66| < 0.005 ∧
     |(π - arctan 0.8) * 180 / π - 141.34| < 0.005 := by
   refine ⟨by norm_num, ?_, st_08, ?_⟩

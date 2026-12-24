@@ -3,7 +3,8 @@ vir: content/lessons/MAT-OS-7/tortni-prikaz.md
 sha256: fde41297c9b5b383a3c9d33fe0125ad8bec56cf245da4b5fc3977d3228a1115b
 Model: središčni kot izseka (v stopinjah) je realno število `kot n N = n/N · 360` (n v skupini, N vseh); iz
 odstotka p je kot p·3,6. Decimalna števila so zapisana kot ulomki (3,6 = 36/10). Ves krog je 360°. Skupine so
-g : Fin k → ℝ, celota je njihova vsota. »Zaokroženo na celo stopinjo« je |x − a| ≤ 1/2. Enote (€, ℓ, °) so
+g : Fin k → ℝ, celota je njihova vsota. Pravilo za kot je izpeljano iz klinov: vsak od N podatkov dobi enak klin w, N
+klinov skupaj meri 360°, izsek skupine je vsota njenih n klinov. »Zaokroženo na celo stopinjo« je |x − a| ≤ 1/2. Enote (€, ℓ, °) so
 izpuščene.
 Lean: x/0 = 0; zato imajo splošne trditve pogoj N ≠ 0 (celota) oziroma kot ≠ 0, kjer se z njima deli.
 Ni v Leanu: zgodbe (hišice, garaža, omara, pleskar, rezbar, mizar Ivo) kot besedilo, njihovi računi so dokazani;
@@ -44,11 +45,43 @@ trditev: MAT-OS-7/tortni-prikaz#tretjina
 besedilo: »Ves krog razdeliš na tri enake dele: $360^\circ : 3 = 120^\circ$.« -/
 theorem tretjina : (360 : ℝ) / 3 = 120 ∧ (1 / 3 : ℝ) * 360 = 120 := by norm_num
 
+/-- Razlaga (pravilo): če krog 360° razdelimo na N enakih klinov (N ≠ 0), n klinov skupaj meri natanko n/N · 360°.
+trditev: MAT-OS-7/tortni-prikaz#pravilo
+besedilo: »$$\text{kot} = \frac{\text{število v skupini}}{\text{število vseh}} \cdot 360^\circ$$« -/
+theorem pravilo (n N : ℕ) (hN : N ≠ 0) (k : ℝ) :
+    (∃ w : ℝ, ∑ _i : Fin N, w = 360 ∧ ∑ _i : Fin n, w = k) ↔ k = (n : ℝ) / N * 360 := by
+  have h : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  constructor
+  · rintro ⟨w, hw, rfl⟩; rw [← hw]; field_simp
+  · rintro rfl; exact ⟨360 / N, by field_simp, by ring⟩
+/-- Predpostavka trditve `pravilo` se da izpolniti (12 od 24 hišic, 180°). -/
+example := pravilo 12 24 (by norm_num) 180
+
+/-- Primer 1 (obrazec): kot je n/N · 360° natanko tedaj, ko je njegov delež kroga (kot : 360°) enak deležu podatkov n : N.
+trditev: MAT-OS-7/tortni-prikaz#obrazec-delez
+besedilo: »$\text{kot} = \dfrac{\text{število v skupini}}{\text{število vseh}} \cdot 360^\circ$« -/
+theorem obrazec_delez (n N k : ℝ) : k = kot n N ↔ k / 360 = n / N := by
+  unfold kot; rw [div_eq_iff (by norm_num)]
+
 /-- Razlaga in Povzetek (1 % = 3,6°): kot iz odstotka p je (p/100)·360° = p·3,6°; obratno odstotek = kot : 3,6.
 trditev: MAT-OS-7/tortni-prikaz#odstotek-v-kot
 besedilo: »Za odstotke torej velja: $\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$.« -/
 theorem odstotek_v_kot (p k : ℝ) : p / 100 * 360 = p * 3.6 ∧ (k = p * 3.6 ↔ p = k / 3.6) ∧ (360 : ℝ) / 100 = 3.6 := by
   refine ⟨by norm_num; ring, ⟨fun h => by rw [h]; norm_num, fun h => by rw [h]; norm_num⟩, by norm_num⟩
+
+/-- Primer 2 (obrazec): 100 % je 360°, zato izsek za p od 100 delov celote meri p · 3,6°.
+trditev: MAT-OS-7/tortni-prikaz#obrazec-odstotek
+besedilo: »$\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$ (ker je $100\,\% = 360^\circ$)« -/
+theorem obrazec_odstotek (p : ℝ) : kot p 100 = p * 3.6 ∧ kot 100 100 = 360 := by
+  unfold kot; exact ⟨by ring, by norm_num⟩
+
+/-- Povzetek (risanje): kot za n od N podatkov je n/N · 360°; z odstotkom p, ki ga ima skupina (p = n/N · 100), je to
+p · 3,6°.
+trditev: MAT-OS-7/tortni-prikaz#povzetek-risanje
+besedilo: »Risanje: $\text{kot} = \dfrac{\text{število v skupini}}{\text{število vseh}} \cdot 360^\circ$; iz odstotkov $\text{kot} = \text{odstotek} \cdot 3{,}6^\circ$.« -/
+theorem povzetek_risanje (n N p : ℝ) : kot n N = n / N * 360 ∧ (p = n / N * 100 ↔ kot n N = p * 3.6) := by
+  unfold kot; exact ⟨rfl, fun h => by rw [h]; ring, fun h => by linarith⟩
 
 /-- Razlaga in Povzetek: koti vseh izsekov skupaj merijo 360° (celota ∑ gᵢ ≠ 0).
 trditev: MAT-OS-7/tortni-prikaz#vsota-kotov
@@ -81,6 +114,25 @@ theorem celota_iz_izseka (z c k : ℝ) (hk : k ≠ 0) : z = k / 360 * c ↔ c = 
 
 example := celota_iz_izseka 64 480 48 (by norm_num)
 
+/-- Primer 3 (obrazec): pri znanem znesku z in kotu k ≠ 0 je celota c = z · 360°/k; pri tej celoti c ≠ 0 je znesek
+izseka s kotom k₂ enak k₂/360° · c.
+trditev: MAT-OS-7/tortni-prikaz#obrazec-celota
+besedilo: »$\text{celota} = \text{znesek} \cdot \dfrac{360^\circ}{\text{kot}}$, nato $\text{znesek} = \dfrac{\text{kot}}{360^\circ} \cdot \text{celota}$« -/
+theorem obrazec_celota (z c k z₂ k₂ : ℝ) (hk : k ≠ 0) (hc : c ≠ 0) :
+    (k = kot z c ↔ c = z * (360 / k)) ∧ (k₂ = kot z₂ c ↔ z₂ = k₂ / 360 * c) :=
+  ⟨by rw [branje z c k hc, celota_iz_izseka z c k hk], branje z₂ c k₂ hc⟩
+/-- Predpostavki trditve `obrazec_celota` se dasta izpolniti (okovje 64 €, 48°; les 300 €, 225°). -/
+example := obrazec_celota 64 480 48 300 225 (by norm_num) (by norm_num)
+
+/-- Primer 4 (obrazec): iz kota izseka dobimo količino n = kot/360° · c (c ≠ 0) in odstotek n/c · 100 = kot : 3,6°.
+trditev: MAT-OS-7/tortni-prikaz#obrazec-kolicina
+besedilo: »$\text{količina} = \dfrac{\text{kot}}{360^\circ} \cdot \text{celota}$, $\text{odstotek} = \dfrac{\text{kot}}{3{,}6^\circ}$« -/
+theorem obrazec_kolicina (n c k : ℝ) (hc : c ≠ 0) (h : k = kot n c) : n = k / 360 * c ∧ n / c * 100 = k / 3.6 := by
+  refine ⟨(branje n c k hc).1 h, ?_⟩
+  rw [h]; unfold kot; norm_num; ring
+/-- Predpostavki trditve `obrazec_kolicina` se dasta izpolniti (strop 6 ℓ od 20 ℓ, 108°). -/
+example := obrazec_kolicina 6 20 108 (by norm_num) (by norm_num [kot])
+
 /-- Zakaj se tega učimo in Razlaga: Matic bi narisal 50° + 25° + (4/24·100)° + (2/24·100)° = 100° (odstotki kot
 stopinje), kar je manj kot tretjina kroga (120°); pravilno ima smreka 50·3,6° = 180°.
 trditev: MAT-OS-7/tortni-prikaz#matic
@@ -110,6 +162,53 @@ example := vecja_celota_manjsi_kot 7 24 30 (by norm_num) (by norm_num) (by norm_
 
 /-! ## Rešeni primeri -/
 
+/-- Primer 1: število hišic iz smreke, bukve, topola in hrasta. -/
+def hisice : Fin 4 → ℝ := ![12, 6, 4, 2]
+
+/-- Primer 1, korak 1: vseh hišic je 12 + 6 + 4 + 2 = 24; tej celoti pripada ves krog.
+trditev: MAT-OS-7/tortni-prikaz#primer1-vsota
+besedilo: »Vseh hišic je $12 + 6 + 4 + 2 = 24$. To je celota, ki ji pripada ves krog.« -/
+theorem primer1_vsota : ∑ i, hisice i = 12 + 6 + 4 + 2 ∧ (12 + 6 + 4 + 2 : ℝ) = 24 ∧ kot 24 (∑ i, hisice i) = 360 := by
+  have h : ∑ i, hisice i = 12 + 6 + 4 + 2 := by simp [hisice, Fin.sum_univ_four]
+  rw [h]; unfold kot; norm_num
+
+/-- Vseh hišic je 24.
+pomozno -/
+theorem hisic_24 : ∑ i, hisice i = 24 := by rw [primer1_vsota.1]; norm_num
+
+/-- Primer 1, korak 2: izsek za smreko je 12/24 · 360° = 180°, polovica kroga.
+trditev: MAT-OS-7/tortni-prikaz#primer1-smreka
+besedilo: »Smreka: $\dfrac{12}{24} \cdot 360^\circ = 180^\circ$, ker je to polovica.« -/
+theorem primer1_smreka : kot (hisice 0) (∑ i, hisice i) = 12 / 24 * 360 ∧ (12 : ℝ) / 24 * 360 = 180 ∧
+    (12 : ℝ) / 24 = 1 / 2 := by
+  rw [hisic_24]; norm_num [kot, hisice]
+
+/-- Primer 1, korak 3: izsek za bukev je 6/24 · 360° = 90°, četrtina kroga.
+trditev: MAT-OS-7/tortni-prikaz#primer1-bukev
+besedilo: »Bukev: $\dfrac{6}{24} \cdot 360^\circ = 90^\circ$, ker je to četrtina.« -/
+theorem primer1_bukev : kot (hisice 1) (∑ i, hisice i) = 6 / 24 * 360 ∧ (6 : ℝ) / 24 * 360 = 90 ∧
+    (6 : ℝ) / 24 = 1 / 4 := by
+  rw [hisic_24]; norm_num [kot, hisice]
+
+/-- Primer 1, korak 4: izsek za topol je 4/24 · 360° = 60°.
+trditev: MAT-OS-7/tortni-prikaz#primer1-topol
+besedilo: »Topol: $\dfrac{4}{24} \cdot 360^\circ = 60^\circ$.« -/
+theorem primer1_topol : kot (hisice 2) (∑ i, hisice i) = 4 / 24 * 360 ∧ (4 : ℝ) / 24 * 360 = 60 := by
+  rw [hisic_24]; norm_num [kot, hisice]
+
+/-- Primer 1, korak 5: izsek za hrast je 2/24 · 360° = 30°.
+trditev: MAT-OS-7/tortni-prikaz#primer1-hrast
+besedilo: »Hrast: $\dfrac{2}{24} \cdot 360^\circ = 30^\circ$.« -/
+theorem primer1_hrast : kot (hisice 3) (∑ i, hisice i) = 2 / 24 * 360 ∧ (2 : ℝ) / 24 * 360 = 30 := by
+  rw [hisic_24]; norm_num [kot, hisice]
+
+/-- Primer 1, korak 6: koti vseh štirih izsekov 180°, 90°, 60° in 30° skupaj merijo 360°.
+trditev: MAT-OS-7/tortni-prikaz#primer1-preizkus
+besedilo: »Preizkus: $180^\circ + 90^\circ + 60^\circ + 30^\circ = 360^\circ$, ves krog je razdeljen.« -/
+theorem primer1_preizkus : ∑ i, kot (hisice i) (∑ j, hisice j) = 180 + 90 + 60 + 30 ∧
+    (180 : ℝ) + 90 + 60 + 30 = 360 := by
+  rw [vsota_kotov hisice (by rw [hisic_24]; norm_num)]; norm_num
+
 /-- Primer 1: vseh je 12 + 6 + 4 + 2 = 24; smreka 12/24·360° = 180°, bukev 6/24·360° = 90°, topol 4/24·360° = 60°,
 hrast 2/24·360° = 30°; preizkus 180° + 90° + 60° + 30° = 360°; ostanek po prvih treh je 30°.
 trditev: MAT-OS-7/tortni-prikaz#primer-1
@@ -119,6 +218,40 @@ theorem primer1 :
       (180 : ℝ) + 90 + 60 + 30 = 360 ∧ (360 : ℝ) - 180 - 90 - 60 = 30 := by
   unfold kot; norm_num
 
+/-- Primer 2: odstotki stroškov za material, delo in dovoljenja. -/
+def stroski : Fin 3 → ℝ := ![45, 35, 20]
+
+/-- Primer 2, korak 1: trije odstotki skupaj so 45 + 35 + 20 = 100, torej vsa celota.
+trditev: MAT-OS-7/tortni-prikaz#primer2-vsota
+besedilo: »Preverimo, da so zajeti vsi stroški: $45 + 35 + 20 = 100$, torej $100\,\%$.« -/
+theorem primer2_vsota : ∑ i, stroski i = 45 + 35 + 20 ∧ (45 + 35 + 20 : ℝ) = 100 := by
+  exact ⟨by simp [stroski, Fin.sum_univ_three], by norm_num⟩
+
+/-- Primer 2, korak 2: izsek za material (45 od 100 delov) meri 45 · 3,6° = 162°.
+trditev: MAT-OS-7/tortni-prikaz#primer2-material
+besedilo: »Material: $45 \cdot 3{,}6^\circ = 162^\circ$.« -/
+theorem primer2_material : kot (stroski 0) (∑ i, stroski i) = 45 * 3.6 ∧ (45 : ℝ) * 3.6 = 162 := by
+  rw [primer2_vsota.1]; norm_num [kot, stroski]
+
+/-- Primer 2, korak 3: izsek za delo (35 od 100 delov) meri 35 · 3,6° = 126°.
+trditev: MAT-OS-7/tortni-prikaz#primer2-delo
+besedilo: »Delo: $35 \cdot 3{,}6^\circ = 126^\circ$.« -/
+theorem primer2_delo : kot (stroski 1) (∑ i, stroski i) = 35 * 3.6 ∧ (35 : ℝ) * 3.6 = 126 := by
+  rw [primer2_vsota.1]; norm_num [kot, stroski]
+
+/-- Primer 2, korak 4: izsek za dovoljenja (20 od 100 delov) meri 20 · 3,6° = 72°.
+trditev: MAT-OS-7/tortni-prikaz#primer2-dovoljenja
+besedilo: »Dovoljenja: $20 \cdot 3{,}6^\circ = 72^\circ$.« -/
+theorem primer2_dovoljenja : kot (stroski 2) (∑ i, stroski i) = 20 * 3.6 ∧ (20 : ℝ) * 3.6 = 72 := by
+  rw [primer2_vsota.1]; norm_num [kot, stroski]
+
+/-- Primer 2, korak 5: koti vseh treh izsekov 162°, 126° in 72° skupaj merijo 360°.
+trditev: MAT-OS-7/tortni-prikaz#primer2-preizkus
+besedilo: »Preizkus: $162^\circ + 126^\circ + 72^\circ = 360^\circ$.« -/
+theorem primer2_preizkus : ∑ i, kot (stroski i) (∑ j, stroski j) = 162 + 126 + 72 ∧
+    (162 : ℝ) + 126 + 72 = 360 := by
+  rw [vsota_kotov stroski (by rw [primer2_vsota.1]; norm_num)]; norm_num
+
 /-- Primer 2: 45 + 35 + 20 = 100; material 45·3,6° = 162°, delo 35·3,6° = 126°, dovoljenja 20·3,6° = 72°; preizkus
 162° + 126° + 72° = 360°; material ima največji izsek, a manj kot pol kroga (162° < 180°).
 trditev: MAT-OS-7/tortni-prikaz#primer-2
@@ -127,6 +260,25 @@ theorem primer2 :
     (45 : ℝ) + 35 + 20 = 100 ∧ (45 : ℝ) * 3.6 = 162 ∧ (35 : ℝ) * 3.6 = 126 ∧ (20 : ℝ) * 3.6 = 72 ∧
       (162 : ℝ) + 126 + 72 = 360 ∧ (126 : ℝ) < 162 ∧ (72 : ℝ) < 162 ∧ (162 : ℝ) < 180 := by
   norm_num
+
+/-- Primer 3, korak 1: krog je 360°/48° = 7,5-krat večji od izseka za okovje; znesek okovja z ustreza kotu 48° natanko
+tedaj, ko je tudi celota c 7,5-krat večja od z.
+trditev: MAT-OS-7/tortni-prikaz#primer3-kolikokrat
+besedilo: »Ves krog je $\dfrac{360^\circ}{48^\circ} = 7{,}5$-krat večji od izseka za okovje, zato je tudi celota $7{,}5$-krat večja.« -/
+theorem primer3_kolikokrat (z c : ℝ) : (360 : ℝ) / 48 = 7.5 ∧ (z = 48 / 360 * c ↔ c = 7.5 * z) := by
+  rw [celota_iz_izseka z c 48 (by norm_num)]
+  exact ⟨by norm_num, by rw [show (360 : ℝ) / 48 = 7.5 by norm_num, mul_comm]⟩
+
+/-- Primer 3, korak 4: pri celoti 480 € ima les z izsekom 225° natanko znesek 225/360 · 480 = 300 €.
+trditev: MAT-OS-7/tortni-prikaz#primer3-les
+besedilo: »Les: $\dfrac{225}{360} \cdot 480 = 300$, torej $300\,€$.« -/
+theorem primer3_les (z : ℝ) : (225 = kot z 480 ↔ z = 225 / 360 * 480) ∧ (225 : ℝ) / 360 * 480 = 300 :=
+  ⟨branje z 480 225 (by norm_num), by norm_num⟩
+
+/-- Primer 3, korak 5: pri celoti 480 € je znesek izseka 48° enak 64 €, kot v podatkih, in 64 € ima kot 48°.
+trditev: MAT-OS-7/tortni-prikaz#primer3-preizkus
+besedilo: »Preizkus: $\dfrac{48}{360} \cdot 480 = 64$, kar se ujema s podatkom.« -/
+theorem primer3_preizkus : (48 : ℝ) / 360 * 480 = 64 ∧ kot 64 480 = 48 := by unfold kot; norm_num
 
 /-- Primer 3: 360°/48° = 7,5; celota 64·7,5 = 480 €; les 225/360·480 = 300 €; preizkus 48/360·480 = 64.
 trditev: MAT-OS-7/tortni-prikaz#primer-3
@@ -140,6 +292,21 @@ trditev: MAT-OS-7/tortni-prikaz#primer-3-celota
 besedilo: »Celota: $64 \cdot 7{,}5 = 480$, torej $480\,€$.« -/
 theorem primer3_celota (c : ℝ) : (64 : ℝ) = 48 / 360 * c ↔ c = 480 := by
   rw [celota_iz_izseka 64 c 48 (by norm_num)]; norm_num
+
+/-- Primer 4: koti izsekov za stene, strop in vrata. -/
+def koti : Fin 3 → ℝ := ![216, 108, 36]
+
+/-- Primer 4, korak 1: koti vseh treh izsekov skupaj merijo 360°, prikaz je popoln.
+trditev: MAT-OS-7/tortni-prikaz#primer4-koti
+besedilo: »Preizkus kotov: $216^\circ + 108^\circ + 36^\circ = 360^\circ$, prikaz je popoln.« -/
+theorem primer4_koti : ∑ i, koti i = 216 + 108 + 36 ∧ (216 + 108 + 36 : ℝ) = 360 := by
+  exact ⟨by simp [koti, Fin.sum_univ_three], by norm_num⟩
+
+/-- Primer 4, korak 2: pri celoti 20 ℓ ima izsek za vrata (36°) natanko 36/360 · 20 = 2 ℓ.
+trditev: MAT-OS-7/tortni-prikaz#primer4-vrata
+besedilo: »Vrata za primerjavo: $\dfrac{36}{360} \cdot 20 = 2$, torej $2\,\ell$.« -/
+theorem primer4_vrata (n : ℝ) : (koti 2 = kot n 20 ↔ n = 36 / 360 * 20) ∧ (36 : ℝ) / 360 * 20 = 2 :=
+  ⟨branje n 20 36 (by norm_num), by norm_num⟩
 
 /-- Primer 4: 216° + 108° + 36° = 360°; vrata 36/360·20 = 2 ℓ; stene 216/360·20 = 12 ℓ; strop 108 : 3,6 = 30 %,
 to je 6 ℓ; preizkus 12 + 6 + 2 = 20.
@@ -195,6 +362,11 @@ theorem kviz4 : (90 : ℝ) / 360 = 1 / 4 ∧ (90 : ℝ) / 360 * 24 = 6 ∧ (90 :
 
 /-! ## Drugače -/
 
+/-- Korak za korakom 1: prodanih je bilo 20 skled, 15 žlic, 10 deščic in 5 skrinjic, skupaj 50 izdelkov.
+trditev: MAT-OS-7/tortni-prikaz#rezbar-vsota
+besedilo: »**Seštej vse.** $20 + 15 + 10 + 5 = 50$.« -/
+theorem rezbar_vsota : ([20, 15, 10, 5] : List ℕ).sum = 20 + 15 + 10 + 5 ∧ 20 + 15 + 10 + 5 = 50 := by decide
+
 /-- Korak za korakom: 20 + 15 + 10 + 5 = 50; deleži 20/50 = 40 %, 15/50 = 30 %, 10/50 = 20 %, 5/50 = 10 %; koti
 144°, 108°, 72°, 36°; vsota 360°.
 trditev: MAT-OS-7/tortni-prikaz#rezbar
@@ -204,6 +376,14 @@ theorem rezbar :
       (5 : ℝ) / 50 * 100 = 10 ∧ kot 20 50 = 144 ∧ kot 15 50 = 108 ∧ kot 10 50 = 72 ∧ kot 5 50 = 36 ∧
       (144 : ℝ) + 108 + 72 + 36 = 360 := by
   unfold kot; norm_num
+
+/-- Kot zgodba: 12 enakih klinov po w stopinj sestavi krog 360° natanko pri w = 360° : 12 = 30°.
+trditev: MAT-OS-7/tortni-prikaz#klin
+besedilo: »Če je vsaka deščica enak kos plošče, razrežem krog na $12$ enakih klinov. Ves krog je $360^\circ$, en klin torej $360^\circ : 12 = 30^\circ$.« -/
+theorem klin (w : ℝ) : (∑ _i : Fin 12, w = 360 ↔ w = 360 / 12) ∧ (360 : ℝ) / 12 = 30 := by
+  refine ⟨?_, by norm_num⟩
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [eq_div_iff (by norm_num), mul_comm]; norm_num
 
 /-- Kot zgodba: 12 klinov po 360° : 12 = 30°; oreh 6·30° = 180° (polovica), javor 4·30° = 120° (tretjina), češnja
 2·30° = 60° (šestina).
@@ -237,6 +417,12 @@ trditev: MAT-OS-7/tortni-prikaz#kviz-3
 besedilo: »Četrtina kroga je $\frac{1}{4} \cdot 360^\circ = 90^\circ$, pravi kot.« -/
 theorem kviz3 : (9 : ℝ) / 36 = 1 / 4 ∧ (9 : ℝ) / 36 * 100 = 25 ∧ kot 9 36 = 90 ∧ (25 : ℝ) * 3.6 = 90 ∧
     (36 : ℝ) / 9 ≠ 9 / 36 ∧ (25 : ℝ) ≠ 90 := by
+  unfold kot; norm_num
+
+/-- Kviz 3 (odgovor »napake ni«): 9 borovih od 36 desk je 25 %, kot zanje pa 25 · 3,6° = 90°, ne 25°.
+trditev: MAT-OS-7/tortni-prikaz#kviz-3-odstotek
+besedilo: »$25$ je odstotek borovih desk. Kot zanje je $25 \cdot 3{,}6^\circ = 90^\circ$.« -/
+theorem kviz3_odstotek : (9 : ℝ) / 36 * 100 = 25 ∧ kot 9 36 = 25 * 3.6 ∧ (25 : ℝ) * 3.6 = 90 ∧ kot 9 36 ≠ 25 := by
   unfold kot; norm_num
 
 /-- Kviz 5: 60°/360° = 1/6, cement 1/6·2400 = 400 €; napačno 2400 : 60 = 40 in 60 % od 2400 = 1440.

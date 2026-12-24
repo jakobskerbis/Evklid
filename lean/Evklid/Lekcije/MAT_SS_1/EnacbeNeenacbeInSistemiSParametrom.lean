@@ -3,7 +3,8 @@ vir: content/lessons/MAT-SS-1/enacbe-neenacbe-in-sistemi-s-parametrom.md
 sha256: 5a6966295f37c9f60e9c3347e1411ea26b1592236f2456b3fc4f9b325e44b365
 Model: parameter in neznanke so realna števila, rešitev neenačbe ali enačbe je ↔ oziroma množica {x | …}. Premica je množica
   točk y = kx + n (`premica`) ali ax + by = c (`premicaS`); »se sekata« = natanko ena skupna točka, »vzporedni« = različni
-  množici brez skupne točke (pri y = kx + n z enakim k), »sovpadata« = enaki množici, »neskončno rešitev« = Set.Infinite ali vse
+  množici brez skupne točke (pri y = kx + n z enakim k), »sovpadata« = enaki množici, »pravokotni« = vsak premik po prvi
+  ima z vsakim premikom po drugi skalarni produkt 0, »neskončno rešitev« = Set.Infinite ali vse
   točke iste premice. Enote (mg, h) so izpuščene, čas je t ≥ 0.
 Ni v Leanu: zgodovina (Viète) in zdravniški zgledi kot modeli, prekratka obrazca 20 + at ≥ 12 in 30 + at ≤ 45 (rešena sta v
   `r1_minus2`, `r1_plus3`, `r1_nic`, `p4`); zapisa sistemov {…} (definiciji `sistem4`, `sistemN2`); risbe, drsnik in simulacija;
@@ -1165,16 +1166,20 @@ besedilo: »Ti premici sta vzporedni in različni, zato sistem pri $m = 1$ nima 
 theorem ustno2 (x y : ℝ) : ¬ (x + 1 * y = 1 ∧ x + y = 2) := by
   rintro ⟨h1, h2⟩; linarith
 
-/-- Ustno 3: 0 = 0 velja za vsak x (rešitev enačbe 0·x = 0 je ℝ, ne le x = 0), pri sistemu premici sovpadata in rešitev je neskončno;
-0 = 5 ne velja za noben x, pri sistemu sta premici vzporedni (enak k, n₂ − n₁ = 5) in rešitve ni.
+/-- Ustno 3: 0 = 0 velja za vsak x (rešitev enačbe 0·x = 0 je ℝ, ne le x = 0); če pri sistemu y = k₁x + n₁, y = k₂x + n₂ enačba
+(k₁ − k₂)x = n₂ − n₁ postane 0 = 0, premici sovpadata in rešitev je neskončno. 0 = 5 ne velja za noben x; če pri sistemu
+nastane 0 = 5, sta premici vzporedni (enak k, različni množici) in rešitve ni.
 trditev: MAT-SS-1/enacbe-neenacbe-in-sistemi-s-parametrom#ustno3
 besedilo: »Enakost $0 = 0$ je resnična za vsako vrednost neznanke, zato je rešitev vsako realno število, pri sistemu pa je rešitev neskončno, ker premici sovpadata. Enakost $0 = 5$ ni resnična za nobeno vrednost neznanke, zato enačba ali sistem nima rešitve, pri sistemu sta premici vzporedni. Napačno je sklepati, da $0 = 0$ pomeni $x = 0$.« -/
 theorem ustno3 : {x : ℝ | 0 * x = 0} = Set.univ ∧ {x : ℝ | 0 * x = 0} ≠ {0} ∧
-    (∀ k n : ℝ, (premica k n ∩ premica k n).Infinite) ∧ (¬ ∃ x : ℝ, 0 * x = 5) ∧
-    ∀ k n : ℝ, premica k n ∩ premica k (n + 5) = ∅ :=
-  ⟨napaka_nic_nic.1, napaka_nic_nic.2.1, fun k n => (lega_sovpadata k n k n (sub_self k) (sub_self n)).2,
-    fun ⟨x, hx⟩ => enacba_nobena 5 (by norm_num) x hx,
-    fun k n => (lega_vzporedni k n k (n + 5) (sub_self k) (by rw [add_sub_cancel_left]; norm_num)).2.2⟩
+    (∀ k₁ n₁ k₂ n₂ : ℝ, k₁ - k₂ = 0 → n₂ - n₁ = 0 →
+      premica k₁ n₁ = premica k₂ n₂ ∧ (premica k₁ n₁ ∩ premica k₂ n₂).Infinite) ∧ (¬ ∃ x : ℝ, 0 * x = 5) ∧
+    ∀ k₁ n₁ k₂ n₂ : ℝ, k₁ - k₂ = 0 → n₂ - n₁ = 5 →
+      k₁ = k₂ ∧ premica k₁ n₁ ≠ premica k₂ n₂ ∧ premica k₁ n₁ ∩ premica k₂ n₂ = ∅ :=
+  ⟨napaka_nic_nic.1, napaka_nic_nic.2.1, lega_sovpadata, fun ⟨x, hx⟩ => enacba_nobena 5 (by norm_num) x hx,
+    fun k₁ n₁ k₂ n₂ hA hB => lega_vzporedni k₁ n₁ k₂ n₂ hA (by rw [hB]; norm_num)⟩
+/-- Predpostavke trditve `ustno3` se dajo izpolniti (y = 2x + 1 dvakrat; y = 2x + 1 in y = 2x + 6). -/
+example := And.intro (ustno3.2.2.1 2 1 2 1 (by norm_num) (by norm_num)) (ustno3.2.2.2.2 2 1 2 6 (by norm_num) (by norm_num))
 
 /-- Bolj natančno: če je a₁b₂ − a₂b₁ ≠ 0, ima sistem a₁x + b₁y = c₁, a₂x + b₂y = c₂ natanko eno rešitev
 (premici se sekata).
@@ -1354,19 +1359,30 @@ trditev: MAT-SS-1/enacbe-neenacbe-in-sistemi-s-parametrom#preveri2-m0
 besedilo: »Pri $m = 0$ (na sliki) se premici sekata v $(1, 1)$« -/
 theorem preveri_2_m0 : (1:ℝ) = 0 * 1 + 1 ∧ (1:ℝ) = -2 * 1 + 3 := by norm_num
 
-/-- Preveri se 2: premici y = k₁x + 1 in y = k₂x + 3 sta pravokotni (smeri (1, k₁) in (1, k₂) imata skalarni produkt 0) natanko pri
-k₁k₂ = −1, kar pri k₂ = −2 da 0,5; sistem nima rešitve natanko pri k₁ = k₂, pri 0,5 pa rešitev ima.
+/-- Preveri se 2: premici y = k₁x + 1 in y = k₂x + 3 sta pravokotni (vsak premik AB po prvi in CD po drugi imata skalarni
+produkt 0) natanko pri k₁k₂ = −1, kar pri k₂ = −2 da 0,5; sistem nima rešitve natanko pri k₁ = k₂, pri 0,5 pa rešitev ima.
 trditev: MAT-SS-1/enacbe-neenacbe-in-sistemi-s-parametrom#preveri2-pravokotnost
 besedilo: »To je pogoj za pravokotnost ($k_1 k_2 = -1$). Rešitve ni, ko sta premici vzporedni: $k_1 = k_2$.« -/
-theorem preveri_2_pravokotnost (k₁ k₂ : ℝ) : (1 * 1 + k₁ * k₂ = 0 ↔ k₁ * k₂ = -1) ∧ (k₁ * -2 = -1 ↔ k₁ = 0.5) ∧
+theorem preveri_2_pravokotnost (k₁ k₂ : ℝ) : ((∀ A ∈ premica k₁ 1, ∀ B ∈ premica k₁ 1, ∀ C ∈ premica k₂ 3,
+      ∀ D ∈ premica k₂ 3, (B.1 - A.1) * (D.1 - C.1) + (B.2 - A.2) * (D.2 - C.2) = 0) ↔ k₁ * k₂ = -1) ∧
+    (k₁ * -2 = -1 ↔ k₁ = 0.5) ∧
     ((¬ ∃ x y : ℝ, y = k₁ * x + 1 ∧ y = k₂ * x + 3) ↔ k₁ = k₂) ∧ ∃ x y : ℝ, y = 0.5 * x + 1 ∧ y = -2 * x + 3 := by
-  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ⟨fun h => by norm_num; linarith, fun h => by rw [h]; norm_num⟩,
+  refine ⟨⟨fun h => ?_, ?_⟩, ⟨fun h => by norm_num; linarith, fun h => by rw [h]; norm_num⟩,
     ⟨fun h => ?_, ?_⟩, ⟨0.8, 1.4, by norm_num, by norm_num⟩⟩
+  · have := h (0, k₁ * 0 + 1) rfl (1, k₁ * 1 + 1) rfl (0, k₂ * 0 + 3) rfl (1, k₂ * 1 + 3) rfl
+    simp only at this; linarith
+  · rintro h ⟨a, a'⟩ ha ⟨b, b'⟩ hb ⟨c, c'⟩ hc ⟨d, d'⟩ hd
+    simp only [premica, Set.mem_ofPred_eq] at ha hb hc hd
+    subst ha hb hc hd
+    simp only; linear_combination (b - a) * (d - c) * h
   · by_contra hk
     have hd : k₁ - k₂ ≠ 0 := sub_ne_zero.mpr hk
     have hc : 2 / (k₁ - k₂) * (k₁ - k₂) = 2 := div_mul_cancel₀ _ hd
     exact h ⟨2 / (k₁ - k₂), k₁ * (2 / (k₁ - k₂)) + 1, rfl, by linear_combination hc⟩
   · rintro rfl ⟨x, y, h1, h2⟩; linarith
+/-- Predpostavke trditve `preveri_2_pravokotnost` se dajo izpolniti (y = 0,5x + 1 in y = −2x + 3). -/
+example := (preveri_2_pravokotnost 0.5 (-2)).1.2 (by norm_num) (0, 1) (by norm_num [premica]) (2, 2)
+  (by norm_num [premica]) (0, 3) (by norm_num [premica]) (1, 1) (by norm_num [premica])
 
 /-- Preveri se 3: mx + 3 < 3x + m ⇔ (m − 3)x < m − 3 (koraka A, B pravilna); za m > 3 je x < 1, za m < 3
 x > 1 (korak C je napačen), za m = 3 rešitve ni (D pravilen).

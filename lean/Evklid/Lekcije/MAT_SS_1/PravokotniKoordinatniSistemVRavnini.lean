@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/pravokotni-koordinatni-sistem-v-ravnini.md
-sha256: eecd0f530b7d1aa8a6e7d5c40a851fe6900afc001d44e66566f09a70f59f8825
+sha256: 0f0dd126f57177c826180b8cf63473cc1700059c1df5fc3c1fab07065460ac65
 Model: točka je par (x, y) ∈ ℝ × ℝ; razdalja `d` je √((x_B − x_A)² + (y_B − y_A)²), dokazano je, da je to evklidska razdalja v `EuclideanSpace ℝ (Fin 2)` in
 hipotenuza trikotnika s pravim kotom pri (x_B, y_A). Razpolovišče je Mathlibov `midpoint`. Ploščina lika `pl (lik {A, B, C})` je ploščinska (Lebesgueova) mera
 konveksne ogrinjače oglišč; dokazano je, da je enaka obrazcu `ploscina` = ½|u₁v₂ − u₂v₁|. Kolinearnost je `Collinear` (pri `kolinearne`: C = A + t(B − A), A ≠ B).
@@ -484,7 +484,7 @@ theorem kvadrat_kriz (x y : ℝ) : ((|x| < 1 ∧ |y| < 1) ↔ (x, y) ∈ Set.Ioo
 
 /-- Pogoste napake 6: rob (topološka meja) množice x ≥ 2 je natanko navpična premica x = 2; (3, 0) je v polravnini, (1, 0) ne.
 trditev: MAT-SS-1/pravokotni-koordinatni-sistem-v-ravnini#rob-navpicen
-besedilo: »Pogoj $x \ge 2$ omeji točke levo in desno, zato je njegov rob navpična premica $x = 2$, ne vodoravna.« -/
+besedilo: »Pogoj $x \ge 2$ omeji točke na levi strani, zato je njegov rob navpična premica $x = 2$, ne vodoravna.« -/
 theorem rob_navpicen : frontier {T : ℝ × ℝ | T.1 ≥ 2} = {T | T.1 = 2} ∧ (3:ℝ) ≥ 2 ∧ ¬ ((1:ℝ) ≥ 2) := by
   refine ⟨?_, by norm_num, by norm_num⟩; have e : {T : ℝ × ℝ | T.1 ≥ 2} = Set.Ici 2 ×ˢ Set.univ := by ext ⟨x, y⟩; simp
   rw [e, frontier_prod_univ_eq, frontier_Ici]; ext ⟨x, y⟩; simp

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga.md
-sha256: 05bf03e498efd0811b93b4d864ccd1f663c926dcf0c962bb0f5ed6b892894e8f
+sha256: 95de273c095b408307b0ffb861d4f61153f4431880322c8f5130377683763176
 Model: `pol a b c = (a + b + c)/2` je polobseg, `heron a b c = √(s(s − a)(s − b)(s − c))`. Trikotnik je
 `Affine.Triangle ℝ P` z oglišči A, B, C = `t.points 0, 1, 2`; `Stranice t a b c` pomeni |BC| = a, |CA| = b, |AB| = c.
 S je Mathlibova ploščina `volume`, r `inradius` (I = `incenter`), R `circumradius` (O = `circumcenter`), višina iz C je
@@ -596,12 +596,10 @@ theorem razlaga2 : pol 5 5 6 = 8 ∧ heron 5 5 6 = √(8 * 3 * 3 * 2) ∧ √((8
   refine ⟨by unfold pol; norm_num, by unfold heron pol; norm_num, by norm_num, ?_⟩
   rw [show (144 : ℝ) = 12 ^ 2 by norm_num, sqrt_kv (by norm_num)]
 
-/-- Razlaga 4 in `RACUN`: R = 5·5·6/(4·12) = 150/48 = 3,125 ≈ 3,1.
+/-- Razlaga 4 in `RACUN`: R = 5·5·6/(4·12) = 150/48 = 3,125.
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#razlaga4
-besedilo: »$R = \dfrac{5 \cdot 5 \cdot 6}{4 \cdot 12} = \dfrac{150}{48} = 3{,}125$. Seči mora vsaj $3{,}125\,\text{km}$ (približno $3{,}1\,\text{km}$).« -/
-theorem razlaga4 : (5 : ℝ) * 5 * 6 / (4 * 12) = 150 / 48 ∧ (150 / 48 : ℝ) = 3125 / 1000 ∧
-    |(3125 / 1000 : ℝ) - 31 / 10| < 5 / 100 := by
-  refine ⟨by norm_num, by norm_num, ?_⟩; rw [abs_lt]; norm_num
+besedilo: »$R = \dfrac{5 \cdot 5 \cdot 6}{4 \cdot 12} = \dfrac{150}{48} = 3{,}125$. Seči mora vsaj $3{,}125\,\text{km}$.« -/
+theorem razlaga4 : (5 : ℝ) * 5 * 6 / (4 * 12) = 150 / 48 ∧ (150 / 48 : ℝ) = 3.125 := by norm_num
 
 /-- Razlaga 5 in `RACUN` (3, 4, 5): s = 6, S = √(6·3·2·1) = √36 = 6 = 3·4/2, r = 6/6 = 1,
 R = 3·4·5/(4·6) = 2,5 = 5/2.
@@ -651,21 +649,30 @@ theorem R_pravokotni {t : Affine.Triangle ℝ P} {a b c : ℝ} (h : Stranice t a
     have hS : 0 < t.volume := t.volume_pos
     rw [R_frac h, div_eq_div_iff (by positivity) (by norm_num), hs]; ring
 
+/-- Pomožno: če je R polovica stranice AB, je središče O očrtane krožnice razpolovišče te stranice.
+pomozno – orodje (O na sredini hipotenuze v `ustno3`) -/
+theorem o_sredina (u : Affine.Triangle ℝ P) {c : ℝ} (hc : dist (u.points 0) (u.points 1) = c)
+    (e : u.circumradius = c / 2) : u.circumcenter = midpoint ℝ (u.points 0) (u.points 1) := by
+  refine eq_midpoint_of_dist_eq_half ?_ ?_
+  · rw [u.dist_circumcenter_eq_circumradius, e, hc]
+  · rw [dist_comm, u.dist_circumcenter_eq_circumradius, e, hc]
+
 /-- Ustno vprašanje 3: trikotnik 3, 4, 5 ima S = 6 in R = 3·4·5/(4·6) = 2,5 = 5/2 (polovica hipotenuze); pri vsakem trikotniku s
-pravim kotom pri C je R = c/2; če pa noben kot ni pravi, je vsaka stranica krajša od premera 2R in R večji od njene polovice.
+pravim kotom pri C je R = c/2 in O je razpolovišče hipotenuze; če pa noben kot ni pravi, je vsaka stranica krajša od premera 2R in R večji od njene polovice.
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#ustno3
 besedilo: »Primer je pravokotni trikotnik s stranicami $3$, $4$ in $5$: zanj je $S = 6$ in $R = \dfrac{3 \cdot 4 \cdot 5}{4 \cdot 6} = 2{,}5$, kar je polovica hipotenuze. Po Talesovem izreku leži oglišče pravega kota na krožnici, ki ima hipotenuzo za premer. Ta krožnica gre skozi vsa tri oglišča, zato je očrtana in velja $R = \dfrac{c}{2}$. Pri drugih trikotnikih je vsaka stranica tetiva, krajša od premera, zato je $R$ večji od polovice vsake stranice.« -/
 theorem ustno3 {t u : Affine.Triangle ℝ P} {a b c : ℝ} (h : Stranice t 3 4 5) (hu : Stranice u a b c) :
     (∠ (t.points 0) (t.points 2) (t.points 1) = π / 2 ∧ t.volume = 6 ∧ t.circumradius = 3 * 4 * 5 / (4 * 6) ∧
       (3 * 4 * 5 / (4 * 6) : ℝ) = 2.5 ∧ (2.5 : ℝ) = 5 / 2) ∧
     (∠ (u.points 0) (u.points 2) (u.points 1) = π / 2 → u.circumradius = c / 2 ∧
+      u.circumcenter = midpoint ℝ (u.points 0) (u.points 1) ∧
       ∀ i, u.points i ∈ Metric.sphere u.circumcenter u.circumradius) ∧
     ((∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∠ (u.points i) (u.points k) (u.points j) ≠ π / 2) →
       ∀ i j, i ≠ j → dist (u.points i) (u.points j) < 2 * u.circumradius ∧
         dist (u.points i) (u.points j) / 2 < u.circumradius) := by
   obtain ⟨h1, -, h3⟩ := kol345 h
   refine ⟨⟨(R_pravokotni h).1 (by rw [h3]; norm_num), h1, by rw [h3]; norm_num, by norm_num, by norm_num⟩,
-    fun e => ⟨(R_pravokotni hu).2 e, fun i => u.dist_circumcenter_eq_circumradius i⟩, fun hn i j hij => ?_⟩
+    fun e => ⟨(R_pravokotni hu).2 e, o_sredina u hu.2.2 ((R_pravokotni hu).2 e), fun i => u.dist_circumcenter_eq_circumradius i⟩, fun hn i j hij => ?_⟩
   obtain ⟨k, hk1, hk2⟩ : ∃ k : Fin 3, j ≠ k ∧ i ≠ k := by revert hij; revert i j; decide
   have h4 := tetive u i j k
   have : dist (u.points i) (u.points j) < 2 * u.circumradius :=
@@ -693,13 +700,19 @@ example := (ustno3 (t := trikS 3 4 5 (by norm_num [Mozne])) (u := trikS 3 4 5 (b
 example := (ustno3 (t := trikS 3 4 5 (by norm_num [Mozne])) (u := trikS 5 5 6 (by norm_num [Mozne])) (trikS_ok _)
   (trikS_ok _)).2.2 (ni_pravega (trikS_ok _)) 0 1 (by decide)
 
-/-- Simulacija (Razlaga 4): če je kot pri C top, središče O očrtane krožnice leži zunaj trikotnika, središče I včrtane krožnice pa je
+/-- Simulacija (Razlaga 4): če je kot pri kateremkoli oglišču top (σ je poljubna razporeditev oglišč), središče O očrtane
+krožnice leži zunaj trikotnika, središče I včrtane krožnice pa je
 v vsakem trikotniku v notranjosti.
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#sredisci
 besedilo: »Opazuj, da središče očrtane krožnice pride iz trikotnika, središče včrtane krožnice (v simulaciji S) pa ostane vedno v njem.« -/
 theorem sredisci (t : Affine.Triangle ℝ V) :
-    (π / 2 < ∠ (t.points 0) (t.points 2) (t.points 1) → t.circumcenter ∉ t.closedInterior) ∧ t.incenter ∈ t.interior := by
-  refine ⟨fun h => ?_, t.incenter_mem_interior⟩
+    (∀ σ : Equiv.Perm (Fin 3), π / 2 < ∠ (t.points (σ 0)) (t.points (σ 2)) (t.points (σ 1)) →
+      t.circumcenter ∉ t.closedInterior) ∧ t.incenter ∈ t.interior := by
+  suffices H : ∀ t : Affine.Triangle ℝ V, π / 2 < ∠ (t.points 0) (t.points 2) (t.points 1) →
+      t.circumcenter ∉ t.closedInterior by
+    refine ⟨fun σ h => ?_, t.incenter_mem_interior⟩
+    simpa using H (t.reindex σ.symm) (by simpa using h)
+  intro t h
   refine (O_lega (t := t) ⟨rfl, rfl, rfl⟩).1 ?_
   have l := law_cos (t.points 0) (t.points 2) (t.points 1)
   have hc := cos_neg_of_pi_div_two_lt_of_lt h (by linarith [angle_le_pi (t.points 0) (t.points 2) (t.points 1), pi_pos])
@@ -744,17 +757,16 @@ example := primer1_s (t := trikS 11 13 20 (by norm_num [Mozne])) (trikS_ok _)
 example := primer1_ploscina (t := trikS 11 13 20 (by norm_num [Mozne])) (trikS_ok _)
 
 /-- Primer 2 in `RACUN`: 10, 17, 21: s = 24, S = √(24·14·7·3) = √7056 = 84, R = 10·17·21/(4·84) = 3570/336 =
-10,625 ≈ 10,6, r = 84/24 = 3,5; 21² = 441 > 10² + 17² = 389 (kot nasproti c je top, `kot_iz_stranic`).
+10,625, r = 84/24 = 3,5; 21² = 441 > 10² + 17² = 389 (kot nasproti c je top, `kot_iz_stranic`).
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#primer2
-besedilo: »Odgovor: oddajnik mora seči vsaj $10{,}625\,\text{km}$ (približno $10{,}6\,\text{km}$); največje krožno območje ima polmer $3{,}5\,\text{km}$.« -/
+besedilo: »Odgovor: oddajnik mora seči vsaj $10{,}625\,\text{km}$; največje krožno območje ima polmer $3{,}5\,\text{km}$.« -/
 theorem primer2 : pol 10 17 21 = 24 ∧ heron 10 17 21 = √(24 * 14 * 7 * 3) ∧ √((24 : ℝ) * 14 * 7 * 3) = √7056 ∧
     √(7056 : ℝ) = 84 ∧ (10 : ℝ) * 17 * 21 / (4 * 84) = 3570 / 336 ∧ (3570 / 336 : ℝ) = 10625 / 1000 ∧
-    |(10625 / 1000 : ℝ) - 106 / 10| < 5 / 100 ∧ (84 : ℝ) / 24 = 35 / 10 ∧ (21 : ℝ) ^ 2 = 441 ∧
+    (84 : ℝ) / 24 = 35 / 10 ∧ (21 : ℝ) ^ 2 = 441 ∧
     (10 : ℝ) ^ 2 + 17 ^ 2 = 389 ∧ (389 : ℝ) < 441 := by
-  refine ⟨by unfold pol; norm_num, by unfold heron pol; norm_num, by norm_num, ?_, by norm_num, by norm_num, ?_,
+  refine ⟨by unfold pol; norm_num, by unfold heron pol; norm_num, by norm_num, ?_, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num, by norm_num⟩
-  · rw [show (7056 : ℝ) = 84 ^ 2 by norm_num, sqrt_kv (by norm_num)]
-  · rw [abs_lt]; norm_num
+  rw [show (7056 : ℝ) = 84 ^ 2 by norm_num, sqrt_kv (by norm_num)]
 
 /-- Primer 2, korak 1: polobseg trikotnika 10, 17, 21 je 24.
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#primer2-s
@@ -799,7 +811,7 @@ example := primer2_R (t := trikS 10 17 21 (by norm_num [Mozne])) (trikS_ok _)
 example := primer2_r (t := trikS 10 17 21 (by norm_num [Mozne])) (trikS_ok _)
 
 /-- Predpostavke (primer s topim kotom pri C: 10, 17, 21). -/
-example := (sredisci (trikS 10 17 21 (by norm_num [Mozne]))).1 (primer2_R (trikS_ok _)).2.2.2.2.2.1
+example := (sredisci (trikS 10 17 21 (by norm_num [Mozne]))).1 (Equiv.refl _) (primer2_R (trikS_ok _)).2.2.2.2.2.1
 
 /-- Primer 3 in `RACUN`: 9, 10, 17 cm pri merilu 1 : 1000 so 90, 100, 170 m; s = 180, razlike 90, 80, 10,
 S = √(180·90·80·10) = √12960000 = 3600 m² = 0,36 ha; kontrola: na načrtu s = 18, S = √(18·9·8·1) = 36 cm²,
@@ -977,7 +989,7 @@ theorem meje_S : (7112355 / 1000000 : ℝ) < √(505856 / 10000) ∧ √(505856 
   · rw [Real.sqrt_lt' (by norm_num)]; norm_num
 
 /-- Naloga 2 a), b), c) in `RACUN`: s = 6,4, razlike 3,2, 1,9, 1,3; produkt 50,5856; S = √50,5856 ≈ 7,1124 ≈ 7,11;
-r = S/6,4 ≈ 1,1113 ≈ 1,11; R = 3,2·4,5·5,1/(4S) = 73,44/(4S) ≈ 73,44/28,4494 ≈ 2,5814 ≈ 2,58.
+r = S/6,4 ≈ 1,1113 ≈ 1,11; R = 3,2·4,5·5,1/(4S) = 73,44/(4S) ≈ 2,5814 ≈ 2,58 (točna 4S je ≈ 28,4494).
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#naloga2
 besedilo: »a) jadro meri približno $7{,}11\,\text{m}^2$; b) znak ima lahko polmer približno $1{,}11\,\text{m}$; c) polmer očrtane krožnice je približno $2{,}58\,\text{m}$« -/
 theorem naloga2 :
@@ -1052,23 +1064,22 @@ theorem naloga2_r {t : Affine.Triangle ℝ P} (h : Stranice t (32 / 10) (45 / 10
   refine ⟨?_, by norm_num at h3 ⊢; exact h3, by norm_num at h4 ⊢; exact h4⟩
   rw [abs_lt] at h2 ⊢; constructor <;> linarith [h2.1, h2.2]
 
-/-- Naloga 2, korak 5: R = abc/(4S) ≈ 3,2·4,5·5,1/(4·7,1124) ≈ 73,44/28,4494 ≈ 2,5814 ≈ 2,58 (3,2·4,5·5,1 = 73,44;
-4S ≈ 28,4494).
+/-- Naloga 2, korak 5: R = abc/(4S) ≈ 3,2·4,5·5,1/(4·7,1124) = 73,44/28,4496 ≈ 2,5814 ≈ 2,58 (3,2·4,5·5,1 = 73,44;
+4·7,1124 = 28,4496).
 trditev: MAT-SS-1/heronova-formula-ter-polmera-ocrtanega-in-vcrtanega-kroga#naloga2-r-velik
-besedilo: »c) $R = \dfrac{abc}{4S} \approx \dfrac{3{,}2 \cdot 4{,}5 \cdot 5{,}1}{4 \cdot 7{,}1124}\,\text{m} \approx \dfrac{73{,}44}{28{,}4494}\,\text{m} \approx 2{,}5814\,\text{m} \approx 2{,}58\,\text{m}$.« -/
+besedilo: »c) $R = \dfrac{abc}{4S} \approx \dfrac{3{,}2 \cdot 4{,}5 \cdot 5{,}1}{4 \cdot 7{,}1124}\,\text{m} = \dfrac{73{,}44}{28{,}4496}\,\text{m} \approx 2{,}5814\,\text{m} \approx 2{,}58\,\text{m}$.« -/
 theorem naloga2_R {t : Affine.Triangle ℝ P} (h : Stranice t (32 / 10) (45 / 10) (51 / 10)) :
     t.circumradius = 32 / 10 * (45 / 10) * (51 / 10) / (4 * t.volume) ∧
     |t.circumradius - 3.2 * 4.5 * 5.1 / (4 * 7.1124)| < 0.00005 ∧ (3.2 * 4.5 * 5.1 : ℝ) = 73.44 ∧
-    |4 * t.volume - 28.4494| < 0.00005 ∧ |t.circumradius - 73.44 / 28.4494| < 0.00005 ∧
+    (4 * 7.1124 : ℝ) = 28.4496 ∧ |t.circumradius - 73.44 / 28.4496| < 0.00005 ∧
     |t.circumradius - 2.5814| < 0.00005 ∧ |t.circumradius - 2.58| < 0.005 := by
-  obtain ⟨-, -, -, -, -, h1, -, -, -, -, h5, h6, h7, h8⟩ := naloga2
+  obtain ⟨-, -, -, -, -, h1, -, -, -, -, h5, -, h7, h8⟩ := naloga2
   have e := R_frac h
   have eS := (kolicine h).1
   rw [h1] at eS
   obtain ⟨l, u⟩ := meje_S
   refine ⟨e, ?_⟩
-  rw [eS] at e ⊢
-  rw [h5] at e
+  rw [eS, h5] at e
   rw [e]
   have hS : (0 : ℝ) < √(505856 / 10000) := by linarith
   have k : ∀ q : ℝ, 2.58139 < q → q < 2.58143 → |7344 / 100 / (4 * √(505856 / 10000)) - q| < 0.00005 := by
@@ -1076,7 +1087,7 @@ theorem naloga2_R {t : Affine.Triangle ℝ P} (h : Stranice t (32 / 10) (45 / 10
     have k1 : 2.58140 < 7344 / 100 / (4 * √(505856 / 10000)) := by rw [lt_div_iff₀ (by positivity)]; linarith
     have k2 : 7344 / 100 / (4 * √(505856 / 10000)) < 2.58143 := by rw [div_lt_iff₀ (by positivity)]; linarith
     rw [abs_lt]; constructor <;> linarith
-  refine ⟨k _ (by norm_num) (by norm_num), by norm_num, by norm_num at h6 ⊢; exact h6, k _ (by norm_num) (by norm_num),
+  refine ⟨k _ (by norm_num) (by norm_num), by norm_num, by norm_num, k _ (by norm_num) (by norm_num),
     by norm_num at h7 ⊢; exact h7, by norm_num at h8 ⊢; exact h8⟩
 
 /-- Naloga 2 d): jadro je ostrokoten trikotnik (kvadrat vsake stranice je manjši od vsote kvadratov drugih dveh, zato so vsi koti

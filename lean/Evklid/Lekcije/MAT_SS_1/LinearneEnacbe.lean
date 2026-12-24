@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-1/linearne-enacbe.md
-sha256: ac4301ce10664ba9d991a28eb8f2f8898950a66585be38094c873643df14c71a
+sha256: 5fddf56acfc4c1dd35041c1c59563b7b3e6c5f0f110ccf58af843c7c68858bba
 Model: enačba je izjava o realnem x, »ima iste rešitve« je ↔ pri vsakem x, množica rešitev je {x | …}. Izraz linearne
   enačbe (`Izraz`) je zgrajen iz števil, x, vsot, razlik, večkratnikov in ulomkov s številom v imenovalcu (lekcija
   imenovalec 0 izključuje, v Leanu je x/0 = 0; izreka `prevedba`, `ponovitev_postopek` veljata tudi zanj). Enote (g, ml, €,
@@ -1021,10 +1021,10 @@ theorem korak_preizkus : ((2 * 5.5 - 1) / 4 : ℝ) = 10 / 4 ∧ (10 / 4 : ℝ) =
 /-- Bolj natančno: (a − 1)x = a − 1 in x = 1 imata iste rešitve natanko tedaj, ko je a − 1 ≠ 0.
 trditev: MAT-SS-1/linearne-enacbe#natancno-deljenje
 besedilo: »V enačbi $(a-1)x = a-1$ je deljenje z izrazom $a - 1$ ekvivalentna preoblika samo, če je $a - 1 \neq 0$.« -/
-theorem natancno_deljenje (a : ℝ) : (∀ x, ((a - 1) * x = a - 1 ↔ x = (a - 1) / (a - 1))) ↔ a - 1 ≠ 0 := by
-  refine ⟨fun h ha => ?_, fun ha => (ax_b (a - 1) (a - 1)).1 ha⟩
-  have := (h 2).mp (by rw [ha]; ring)
-  rw [ha] at this; norm_num at this
+theorem natancno_deljenje (a : ℝ) : (∀ x, ((a - 1) * x = a - 1 ↔ x = 1)) ↔ a - 1 ≠ 0 := by
+  refine ⟨fun h ha => ?_, fun ha x => ⟨fun e => mul_left_cancel₀ ha (by linarith), fun e => by rw [e]; ring⟩⟩
+  have := (h 0).mp (by rw [ha]; ring)
+  norm_num at this
 
 /-- Bolj natančno: pri a = 0 je leva stran ax vedno 0; enačba velja za vse x natanko pri b = 0, za noben x natanko pri
 b ≠ 0.
@@ -1147,10 +1147,10 @@ theorem preveri6 (a : ℝ) : (a - 1) * 1 = a - 1 ∧ (a = 1 → ∀ x, (a - 1) *
 /-- Predpostavka trditve `preveri6` se da izpolniti (a = 1, x = 7). -/
 example : ((1 : ℝ) - 1) * 7 = 1 - 1 := (preveri6 1).2 rfl 7
 
-/-- Preveri se 6: deljenje z a − 1 ohrani rešitve natanko pri a ≠ 1; pri a = 1 je enačba 0·x = 0 in velja za vsak x.
+/-- Preveri se 6: deljenje z a − 1 (iz (a − 1)x = a − 1 dobimo x = 1) ohrani rešitve natanko pri a ≠ 1; pri a = 1 je enačba 0·x = 0 in velja za vsak x.
 trditev: MAT-SS-1/linearne-enacbe#preveri6-deljenje
 besedilo: »Deljenje z $a - 1$ je ekvivalentna preoblika samo za $a \ne 1$. Pri $a = 1$ dobimo $0 \cdot x = 0$, kar velja za vsak $x$.« -/
-theorem preveri6_deljenje (a : ℝ) : ((∀ x, ((a - 1) * x = a - 1 ↔ x = (a - 1) / (a - 1))) ↔ a ≠ 1) ∧
+theorem preveri6_deljenje (a : ℝ) : ((∀ x, ((a - 1) * x = a - 1 ↔ x = 1)) ↔ a ≠ 1) ∧
     ∀ x : ℝ, (((1 - 1) * x = 1 - 1 ↔ 0 * x = 0) ∧ (1 - 1) * x = 1 - 1) :=
   ⟨(natancno_deljenje a).trans sub_ne_zero, fun x => ⟨iff_of_sub (by ring), by ring⟩⟩
 
