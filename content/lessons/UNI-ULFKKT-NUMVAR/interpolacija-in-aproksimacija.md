@@ -17,7 +17,7 @@ V laboratoriju za trdnost natezajo palico iz visokotrdne aluminijeve zlitine. Pr
 
 Konstruktorja zanima napetost pri raztezku $6$, ki ga niso izmerili. Sodelavec predlaga: »Skozi pet točk gre natanko en polinom četrte stopnje. Ker zadene vse meritve, je najboljši možni model.« Njegov polinom napove $482\,\mathrm{MPa}$. Neobremenjeni palici pri raztezku $0$ pa pripiše napetost $67\,\mathrm{MPa}$, kar je nesmisel.
 
-Navadna premica skoraj povsem zgreši nobene meritve ne, čeprav nobene ne zadene točno. Pri $6$ napove $421{,}1\,\mathrm{MPa}$, pri $0$ pa $0{,}5\,\mathrm{MPa}$. Zakaj je model, ki podatke zgreši, boljši od modela, ki jih zadene? Odgovor loči dve nalogi, ki ju srečaš pri vsaki tabeli števil: **interpolacijo** in **aproksimacijo**.
+Navadna premica gre blizu vseh petih meritev, čeprav nobene ne zadene točno. Pri $6$ napove $421{,}1\,\mathrm{MPa}$, pri $0$ pa $0{,}5\,\mathrm{MPa}$. Zakaj je model, ki podatke zgreši, boljši od modela, ki jih zadene? Odgovor loči dve nalogi, ki ju srečaš pri vsaki tabeli števil: **interpolacijo** in **aproksimacijo**.
 
 ## Razlaga
 
@@ -36,10 +36,8 @@ točka: 4; 279 | | nad
 točka: 5; 352 | | nad
 napis: 5,5; 465 | polinom | levo
 napis: 5,2; 330 | premica | desno
-podnapis: Med meritvami sta si modela blizu, zunaj njih se razideta.
+podnapis: Med meritvami sta si modela blizu, zunaj njih, kjer ju nič ne drži, se razideta.
 :::
-
-Med točkama $1$ in $5$ se krivulji komaj ločita. Razlika se pokaže na robovih in zunaj njih, kjer polinoma nobena meritev več ne drži.
 
 **Dve nalogi, dve definiciji.** Dane so točke $(x_i, y_i)$ z različnimi $x_i$, ki jim pravimo **vozli**.
 
@@ -98,9 +96,9 @@ $$|f(x) - p(x)| \le \frac{M_2 h^2}{8}$$
 
 Dvakrat gostejša tabela ima štirikrat manjšo napako.
 
-**Več vozlov ni vedno bolje.** Izrek ne obljublja, da napaka z $n$ pada, saj lahko višji odvodi zelo hitro naraščajo. Znan zgled je Rungejeva funkcija $\frac{1}{1 + 25x^2}$ na $[-1;\ 1]$ z enako razmaknjenimi vozli:
+**Več vozlov ni vedno bolje.** Višji odvodi lahko z $n$ zelo hitro naraščajo. Znan zgled je Rungejeva funkcija $\frac{1}{1 + 25x^2}$ na $[-1;\ 1]$ z enako razmaknjenimi vozli. V tabeli sta največji napaki polinoma stopnje $n$ in lomljene črte skozi iste vozle:
 
-| stopnja $n$ | največja napaka polinoma | največja napaka lomljene črte |
+| $n$ | polinom | lomljena črta |
 |---|---|---|
 | 4 | 0,44 | 0,18 |
 | 8 | 1,05 | 0,064 |
@@ -133,7 +131,7 @@ točka: 1; 2 | | nad
 točka: 2; 3 | | nad
 točka: 3; 5 | | nad
 točka: 4; 6 | | nad
-podnapis: a = {a}, b = {b}, vsota kvadratov S = {30*b^2 + 20*a*b + 4*a^2 - 94*b - 32*a + 74}
+podnapis: a = {a}, b = {b}, vsota kvadratov S = {30*b*b + 20*a*b + 4*a*a - 94*b - 32*a + 74}
 :::
 
 V aplikaciji premikaj drsnika in poskusi vsoto $S$ spraviti čim niže. Pri $a = 1$, $b = 1$ je $S = 2$. Nižje od $0{,}2$ ne boš prišel, in to le z eno samo premico.
@@ -159,7 +157,7 @@ $$c_0 = \frac{\sum y_i - c_1 \sum x_i}{N}$$
 
 **Dokaz.** Označimo s $\bar{x}$ povprečje števil $x_i$. Imenovalec je $N\sum x_i^2 - (\sum x_i)^2 = N \sum (x_i - \bar{x})^2$ in je pozitiven, ker vsi $x_i$ niso enaki. Sistem ima torej natanko eno rešitev. Njeni ostanki po normalnih enačbah ustrezajo pogojema $\sum r_i = 0$ in $\sum x_i r_i = 0$. Vzemimo katerokoli drugo premico s koeficientoma $c_0 + \alpha$ in $c_1 + \beta$. Njena vsota kvadratov je
 
-$$\sum (r_i - \alpha - \beta x_i)^2 = \sum r_i^2 + \sum (\alpha + \beta x_i)^2$$
+$$S' = \sum (r_i - \alpha - \beta x_i)^2 = \sum r_i^2 + \sum (\alpha + \beta x_i)^2$$
 
 ker mešana člena $-2\alpha\sum r_i$ in $-2\beta\sum x_i r_i$ odpadeta. Vsota je večja od $\sum r_i^2$, razen če je $\alpha + \beta x_i = 0$ za vse $i$. Pri dveh različnih $x_i$ je to mogoče le za $\alpha = \beta = 0$. $\square$
 
@@ -175,11 +173,11 @@ $S = 0$. Skozi dve točki gre premica točno, zato sta oba ostanka nič. Interpo
 
 Eksponentni model $y = A e^{bx}$ v koeficientih ni linearen. Pomaga logaritem, saj velja $\ln y = \ln A + b x$. Točkam $(x_i, \ln y_i)$ prilagodimo premico. Temu pravimo **linearizacija**. Pri tem ne zmanjšujemo več kvadratov ostankov za $y$, ampak za $\ln y$, zato je rezultat nekoliko drugačen kot pri neposrednem prilagajanju.
 
-| | interpolacija | najmanjši kvadrati |
+| | interpolacija | kvadrati |
 |---|---|---|
 | točke | zadene vse | gre blizu |
 | podatki | točni | šumni |
-| koeficientov | toliko kot točk | manj kot točk |
+| koeficienti | kot točk | manj |
 | tveganje | nihanje | napačna družina |
 
 ## Rešeni primeri
@@ -198,7 +196,8 @@ $p(x) = y_0 \cdot \frac{x - x_1}{x_0 - x_1} + y_1 \cdot \frac{x - x_0}{x_1 - x_0
 **Rešitev:**
 
 1. Utež prvega vozla: $\frac{540 - 600}{500 - 600} = 0{,}6$. Utež drugega: $\frac{540 - 500}{600 - 500} = 0{,}4$. Vsota je $1$, kot mora biti.
-2. $p(540) = 0{,}78 \cdot 0{,}6 + 0{,}47 \cdot 0{,}4 = 0{,}656$.
+2. Vrednosti pomnožimo z utežema in seštejemo:
+   $$p(540) = 0{,}78 \cdot 0{,}6 + 0{,}47 \cdot 0{,}4 = 0{,}656$$
 3. Na $100\,^\circ\mathrm{C}$ se faktor zmanjša za $0{,}78 - 0{,}47 = 0{,}31$. Od $0{,}78$ do $0{,}60$ manjka $0{,}18$, zato je potreben prirastek temperature $100 \cdot \frac{0{,}18}{0{,}31} \approx 58{,}1$.
 4. Odgovor: pri $540\,^\circ\mathrm{C}$ ostane $65{,}6\,\%$ trdnosti, vrednost $0{,}60$ pa je dosežena pri približno $558\,^\circ\mathrm{C}$.
 
@@ -218,9 +217,11 @@ $p(x) = y_0 L_0(x) + y_1 L_1(x) + y_2 L_2(x)$, kjer je $L_i(x) = \prod_{j \ne i}
 1. Bazni polinomi v $x = 3$:
    $L_0(3) = \frac{(3-2)(3-5)}{(1-2)(1-5)} = -\frac{1}{2}$, $L_1(3) = \frac{(3-1)(3-5)}{(2-1)(2-5)} = \frac{4}{3}$, $L_2(3) = \frac{(3-1)(3-2)}{(5-1)(5-2)} = \frac{1}{6}$.
 2. Preizkus uteži: $-\frac{1}{2} + \frac{4}{3} + \frac{1}{6} = 1$.
-3. $p(3) = 2{,}0 \cdot \left(-\frac{1}{2}\right) + 2{,}4 \cdot \frac{4}{3} + 3{,}0 \cdot \frac{1}{6} = -1 + 3{,}2 + 0{,}5 = 2{,}7$.
+3. Prispevki treh vozlov so $2{,}0 \cdot \left(-\frac{1}{2}\right) = -1$; $2{,}4 \cdot \frac{4}{3} = 3{,}2$ in $3{,}0 \cdot \frac{1}{6} = 0{,}5$. Skupaj:
+   $$p(3) = -1 + 3{,}2 + 0{,}5 = 2{,}7$$
 4. Pri $15$ letih so uteži ogromne: $L_0(15) = \frac{13 \cdot 10}{4} = 32{,}5$, $L_1(15) = -\frac{14 \cdot 10}{3} = -\frac{140}{3}$, $L_2(15) = \frac{14 \cdot 13}{12} = \frac{91}{6}$.
-5. $p(15) = 2{,}0 \cdot 32{,}5 - 2{,}4 \cdot \frac{140}{3} + 3{,}0 \cdot \frac{91}{6} = 65 - 112 + 45{,}5 = -1{,}5$.
+5. Prispevki so $2{,}0 \cdot 32{,}5 = 65$; $-2{,}4 \cdot \frac{140}{3} = -112$ in $3{,}0 \cdot \frac{91}{6} = 45{,}5$. Skupaj:
+   $$p(15) = 65 - 112 + 45{,}5 = -1{,}5$$
 6. Odgovor: za $3$ leta je ocena $2{,}7\,\%$, kar je smiselno med $2{,}4\,\%$ in $3{,}0\,\%$. Napoved $-1{,}5\,\%$ za $15$ let je posledica ekstrapolacije in je ne smemo uporabiti.
 
 ### Primer 3: časovna konstanta izpraznjevanja kondenzatorja (izpitna raven)
@@ -246,13 +247,14 @@ $\ln U = c_0 + c_1 t$, kjer je $c_0 = \ln U_0$ in $c_1 = -\frac{1}{\tau}$; koefi
 **Rešitev:**
 
 1. Logaritmiramo, ker je model šele nato linearen v koeficientih. Vrednosti $z_i = \ln U_i$ so $2{,}313$; $1{,}856$; $1{,}459$; $1{,}030$.
-2. Vsote: $\sum t_i = 12$, $\sum t_i^2 = 0 + 4 + 16 + 36 = 56$, $\sum z_i = 2{,}313 + 1{,}856 + 1{,}459 + 1{,}030 = 6{,}658$.
-3. $\sum t_i z_i = 2 \cdot 1{,}856 + 4 \cdot 1{,}459 + 6 \cdot 1{,}030 = 15{,}728$.
-4. Naklon: $c_1 = \frac{4 \cdot 15{,}728 - 12 \cdot 6{,}658}{4 \cdot 56 - 12^2} = \frac{-16{,}984}{80} = -0{,}2123$.
+2. Vsote: $\sum t_i = 12$, $\sum t_i^2 = 56$ in $\sum z_i = 6{,}658$.
+3. Zmnožki $t_i z_i$ so $0$; $3{,}712$; $5{,}836$; $6{,}180$, zato je $\sum t_i z_i = 15{,}728$.
+4. Naklon:
+   $$c_1 = \frac{4 \cdot 15{,}728 - 12 \cdot 6{,}658}{4 \cdot 56 - 12^2} = \frac{-16{,}984}{80} = -0{,}2123$$
 5. Začetna vrednost: $c_0 = \frac{6{,}658 + 0{,}2123 \cdot 12}{4} = 2{,}3014$.
 6. Vrnemo se k prvotnim količinam: $U_0 = e^{2{,}3014} \approx 9{,}99\,\mathrm{V}$ in $\tau = \frac{1}{0{,}2123} \approx 4{,}71\,\mathrm{s}$.
 7. $C = \frac{4{,}71\,\mathrm{s}}{10^5\,\Omega} = 4{,}71 \cdot 10^{-5}\,\mathrm{F}$, torej približno $47\,\mathrm{\mu F}$, kar je običajna standardna vrednost.
-8. Pri $3\,\mathrm{s}$: $U = e^{2{,}3014 - 0{,}2123 \cdot 3} = e^{1{,}6645} \approx 5{,}28\,\mathrm{V}$. Točka leži znotraj meritev, zato je napoved zanesljiva.
+8. Pri $3\,\mathrm{s}$ je eksponent $2{,}3014 - 0{,}2123 \cdot 3 = 1{,}6645$, zato $U = e^{1{,}6645} \approx 5{,}28\,\mathrm{V}$. Točka leži med meritvami.
 9. Odgovor: $U_0 \approx 9{,}99\,\mathrm{V}$, $\tau \approx 4{,}71\,\mathrm{s}$, $C \approx 47\,\mathrm{\mu F}$ in $U(3\,\mathrm{s}) \approx 5{,}28\,\mathrm{V}$.
 
 ### Primer 4 – zdaj ti
@@ -269,19 +271,23 @@ $c_1 = \frac{N \sum x_i y_i - \sum x_i \sum y_i}{N \sum x_i^2 - (\sum x_i)^2}$
 **Rešitev:**
 
 1. Vsote: $\sum x_i = 100$, $\sum y_i = 1{,}20$, $\sum x_i^2 = 3000$.
-2. $\sum x_i y_i = 10 \cdot 0{,}13 + 20 \cdot 0{,}23 + 30 \cdot 0{,}37 + 40 \cdot 0{,}47 = 35{,}8$.
+2. Zmnožki $x_i y_i$ so $1{,}3$; $4{,}6$; $11{,}1$; $18{,}8$, zato je $\sum x_i y_i = 35{,}8$.
 3. Zadnja koraka sta tvoja: izračunaj naklon in ga deli z dolžino palice.
 
 :::premisli
 Kolikšna sta $c_1$ in koeficient raztezka?
 ---
-$c_1 = \frac{4 \cdot 35{,}8 - 100 \cdot 1{,}20}{4 \cdot 3000 - 100^2} = \frac{23{,}2}{2000} = 0{,}0116$, torej $0{,}0116\,\mathrm{mm/K}$. Deljeno s $1000\,\mathrm{mm}$ je to $1{,}16 \cdot 10^{-5}\,\mathrm{K^{-1}}$, kar se ujema z vrednostmi za konstrukcijsko jeklo (okoli $1{,}2 \cdot 10^{-5}\,\mathrm{K^{-1}}$).
+Naklon je
+
+$$c_1 = \frac{4 \cdot 35{,}8 - 100 \cdot 1{,}20}{4 \cdot 3000 - 100^2} = \frac{23{,}2}{2000} = 0{,}0116$$
+
+torej $0{,}0116\,\mathrm{mm/K}$. Deljeno s $1000\,\mathrm{mm}$ je to $1{,}16 \cdot 10^{-5}\,\mathrm{K^{-1}}$, za konstrukcijsko jeklo pričakovano (okoli $1{,}2 \cdot 10^{-5}\,\mathrm{K^{-1}}$).
 :::
 
 ## Pogoste napake
 
 - **»Krivulja, ki zadene vse točke, je najboljša.«** Pri šumnih meritvah s tem prilagodiš model napakam. Vprašaj se, ali so vrednosti točne. Če niso, izberi model z manj koeficienti, kot je točk.
-- **Zamenjana vozla v imenovalcu.** V $L_i$ je v imenovalcu vedno $x_i - x_j$, torej najprej »svoj« vozel. Kdor zapiše $x_j - x_i$, dobi pri lihem številu faktorjev napačen predznak. Hiter preizkus: $L_i(x_i)$ mora biti $1$, vsota vseh uteži pa tudi $1$.
+- **Zamenjana vozla v imenovalcu.** V $L_i$ je v imenovalcu vedno $x_i - x_j$, torej najprej »svoj« vozel. Kdor zapiše $x_j - x_i$, dobi pri lihem številu faktorjev napačen predznak. Preizkus: vsota vseh uteži mora biti $1$.
 - **Zamenjava $\sum x_i^2$ in $(\sum x_i)^2$.** Pri $x = 1$; $2$; $3$; $4$ je prvo $30$, drugo $100$. Prvo pomeni »kvadriraj, nato seštej«, drugo »seštej, nato kvadriraj«.
 - **Zaupanje v ekstrapolacijo.** Ocena napake vsebuje $\omega(x)$, ki zunaj vozlov hitro naraste. Dobro ujemanje na merjenem območju ne pove ničesar o obnašanju zunaj njega.
 - **Pozabljena vrnitev iz logaritma.** Pri linearizaciji je $c_0 = \ln U_0$ in ne $U_0$. Rezultat $2{,}30\,\mathrm{V}$ namesto $9{,}99\,\mathrm{V}$ bi moral zbuditi sum že ob pogledu na prvo meritev.
@@ -321,7 +327,7 @@ Krmilnik v merilni napravi nima vgrajene funkcije $\ln x$, zato njene vrednosti 
 
 1. (a) Ker je $\ln 1 = 0$, prvi člen odpade. Ostane $p(x) = \ln 2 \cdot L_1(x) + \ln 3 \cdot L_2(x)$ z $L_1(x) = -(x-1)(x-3)$ in $L_2(x) = \frac{1}{2}(x-1)(x-2)$.
 2. $L_1(1{,}5) = -0{,}5 \cdot (-1{,}5) = 0{,}75$ in $L_2(1{,}5) = \frac{0{,}5 \cdot (-0{,}5)}{2} = -0{,}125$.
-3. $p(1{,}5) = 0{,}75 \cdot 0{,}693147 - 0{,}125 \cdot 1{,}098612 \approx 0{,}382534$.
+3. Člena sta $0{,}75 \cdot 0{,}693147 \approx 0{,}519860$ in $0{,}125 \cdot 1{,}098612 \approx 0{,}137327$. Njuna razlika da $p(1{,}5) \approx 0{,}382534$.
 4. (b) Za $n = 2$ potrebujemo tretji odvod: $f'''(x) = \frac{2}{x^3}$. Na $[1;\ 3]$ pada, zato je $|f'''(x)| \le 2$.
 5. $|\omega(1{,}5)| = 0{,}5 \cdot 0{,}5 \cdot 1{,}5 = 0{,}375$, torej je napaka največ $\frac{2}{6} \cdot 0{,}375 = 0{,}125$.
 6. Dejanska napaka je $0{,}405465 - 0{,}382534 = 0{,}022931$. Ocena velja, je pa previdna, saj je vzela najslabši možni $\xi$.
@@ -346,7 +352,7 @@ Kamera snema navpični met žoge. Višino odčitajo na petih posnetkih v razmiku
 **Rešitev:**
 
 1. (a) Zahtevamo $\sum r_i = 0$, $\sum x_i r_i = 0$ in $\sum x_i^2 r_i = 0$. Zaradi simetričnih $x_i$ sta $\sum x_i = 0$ in $\sum x_i^3 = 0$; poleg tega je $\sum x_i^2 = 10$ in $\sum x_i^4 = 34$.
-2. Desne strani: $\sum y_i = 5{,}52$; $\sum x_i y_i = -1{,}98 - 1{,}15 + 1{,}16 + 2{,}04 = 0{,}07$; $\sum x_i^2 y_i = 3{,}96 + 1{,}15 + 1{,}16 + 4{,}08 = 10{,}35$.
+2. Desne strani: $\sum y_i = 5{,}52$; $\sum x_i y_i = 0{,}07$; $\sum x_i^2 y_i = 10{,}35$.
 3. Normalni sistem: enačba $5c_0 + 10c_2 = 5{,}52$, enačba $10c_1 = 0{,}07$ in enačba $10c_0 + 34c_2 = 10{,}35$.
 4. Iz druge je $c_1 = 0{,}007$. Od tretje odštejemo dvakratnik prve in dobimo enačbo $14c_2 = -0{,}69$, zato $c_2 \approx -0{,}04929$. Nato je $c_0 = \frac{5{,}52 + 0{,}4929}{5} \approx 1{,}2026$.
 5. (b) Pri metu je $y = y_0 + v_0 t - \frac{1}{2} g t^2$. Ker je $t = 0{,}1\,x$ (v sekundah), je $c_2 = -\frac{1}{2} g \cdot 0{,}01$, torej $g = -200\,c_2 \approx 9{,}86\,\mathrm{m/s^2}$.
@@ -371,10 +377,10 @@ Podatkovna analitičarka napoveduje porabo pomnilnika strežnika iz osmih dnevni
 
 ## Drugače: Uporaba v stroki
 
-- **Požarna varnost.** Trdnost jekla, prevodnost izolacije in dovoljene obremenitve so v standardih podane v tabelah. Program za požarno analizo vmesne vrednosti linearno interpolira tisočkrat na sekundo, ker so tabele dovolj goste.
-- **Senzorika in elektronika.** Umerjanje merilnika tlaka pomeni, da pri znanih tlakih odčitaš napetost in po najmanjših kvadratih določiš premico. Naklon je občutljivost senzorja, začetna vrednost njegov odmik od ničle.
+- **Požarna varnost.** Trdnost jekla, prevodnost izolacije in dovoljene obremenitve so v standardih podane v tabelah. Program za požarno analizo vmesne vrednosti linearno interpolira.
+- **Senzorika in elektronika.** Umerjanje merilnika tlaka pomeni, da pri znanih tlakih odčitaš napetost in po najmanjših kvadratih določiš premico. Naklon je občutljivost senzorja.
 - **Finance.** Donosnosti med trgovanimi ročnostmi se interpolirajo po kosih. Občutljivost delnice na gibanje trga (koeficient beta) pa je naklon premice najmanjših kvadratov skozi pare »donos trga, donos delnice«.
-- **Računalništvo.** Povečava slike interpolira barve med sosednjimi slikovnimi pikami. Strojno učenje je v osnovi aproksimacija; sodelavčevi napaki iz uvoda tam rečejo prekomerno prilagajanje (angl. *overfitting*).
+- **Računalništvo.** Povečava slike interpolira barve med sosednjimi slikovnimi pikami. V strojnem učenju napaki iz uvoda rečejo prekomerno prilagajanje (angl. *overfitting*).
 
 ## Drugače: Korak za korakom s številkami
 
@@ -466,6 +472,7 @@ N | število meritev | | – |
 c_0 | začetna vrednost najboljše premice | c_0 = \frac{\sum y_i - c_1 \sum x_i}{N} | |
 c_1 | naklon najboljše premice | | |
 r_i | ostanek (navpično odstopanje meritve) | r_i = y_i - (c_0 + c_1 x_i) | |
+S' | vsota kvadratov za drugo premico (v dokazu) | | |
 S | vsota kvadratov ostankov | S = \sum r_i^2 | |
 \alpha, \beta | spremembi koeficientov premice v dokazu | | |
 U | napetost kondenzatorja | U = U_0 e^{-t/\tau} | V

@@ -25,7 +25,7 @@ $$D(\bar X_n) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$$
 
 $$\sigma(\bar X_n) = \frac{\sigma}{\sqrt{n}}$$
 
-| Število meritev $n$ | odklon povprečja |
+| $n$ meritev | odklon povprečja |
 |---|---|
 | 1 | 0,2 s |
 | 4 | 0,1 s |
@@ -84,7 +84,7 @@ y: 0 .. 0,5 | 0,1 | gostota
 črta: -2,4495; 0 -> 0; 0,4082 -> 2,4495; 0 | oranžna črtkano
 f: 0,39894*exp(-x^2/2) | modra debelo
 napis: -2,5; 0,29 | n = 1 | sredina | siva
-napis: 0; 0,45 | n = 2 (črtkano) | sredina | oranžna
+napis: 1,7; 0,42 | n = 2 (črtkano) | sredina | oranžna
 napis: 2,9; 0,12 | normalna | sredina | modra
 podnapis: Standardizirana vsota ene in dveh napak ter normalna krivulja
 :::
@@ -104,6 +104,12 @@ $$S_n \approx N(n\mu,\ \sigma\sqrt{n})$$
 $$\bar X_n \approx N\left(\mu,\ \frac{\sigma}{\sqrt{n}}\right)$$
 
 **Kdaj je $n$ dovolj velik?** Splošne meje ni. Pogosto vodilo je $n \ge 30$; pri simetričnih porazdelitvah zadošča manj, pri močno nesimetričnih potrebujemo več. Za binomsko porazdelitev (de Moivre–Laplaceov izrek) navadno zahtevamo $np \ge 10$ in $n(1-p) \ge 10$.
+
+Močno nesimetričen je na primer čas, v katerem strežnik obdela en zahtevek: eksponenten, s pričakovano vrednostjo in odklonom 2 ms. V skici povečuj $n$ in primerjaj grafa. Prvi kaže, kam gre povprečje, drugi pa, kakšne oblike je njegovo nihanje.
+
+:::skica povprecja/oblika
+opis: Interaktivna skica z dvema grafoma gostote povprečja n eksponentnih časov s pričakovano vrednostjo 2 ms. Učenec spreminja n od 1 do 100. V milisekundah se krivulja zoži okrog 2, odklon pade z 2 ms na 0,2 ms. V standardnih odklonih širina ostane enaka, nesimetrična krivulja pa se približa normalni. Ploščina desno od 1,5 odklona je pri n = 1 enaka 0,082, pri n = 100 pa 0,072; pod normalno krivuljo je 0,067.
+:::
 
 **Popravek za zveznost.** Binomska spremenljivka $X$ zavzame le cela števila, normalna pa vsa. Stolpec pri celem številu $k$ sega od $k - 0{,}5$ do $k + 0{,}5$, zato
 
@@ -177,7 +183,9 @@ $n \ge \frac{1{,}96^2\,p(1-p)}{\varepsilon^2}$ in $p(1-p) \le \frac{1}{4}$
 1. a) $np = 400 \cdot 0{,}2 = 80$ in $n(1-p) = 320$, oboje je več kot 10, zato normalni približek smemo uporabiti.
 2. Odklon je $\sqrt{400 \cdot 0{,}2 \cdot 0{,}8} = 8$.
 3. S popravkom za zveznost: $z = \frac{89{,}5 - 80}{8} \approx 1{,}19$.
-4. $P(X \ge 90) \approx 1 - 0{,}8830 = 0{,}117$ (natančna binomska vrednost je 0,118).
+4. Iskana verjetnost je
+   $$P(X \ge 90) \approx 1 - 0{,}8830 = 0{,}117$$
+   (natančna binomska vrednost je 0,118).
 5. b) Funkcija $p(1-p)$ ima maksimum $\frac{1}{4}$ pri $p = \frac{1}{2}$. Kdor vzame ta najslabši primer, je varen pri vsakem $p$.
 6. CLI: pogoj $1{,}96 \cdot \sqrt{\frac{1}{4n}} \le 0{,}02$ da $n \ge \left(\frac{1{,}96}{2 \cdot 0{,}02}\right)^2 = 2401$.
 7. Čebišev: $\frac{1}{4n \cdot 0{,}02^2} \le 0{,}05$ da $n \ge \frac{1}{4 \cdot 0{,}0004 \cdot 0{,}05} = 12500$.
@@ -205,7 +213,9 @@ $z = \frac{s - n\mu}{\sigma\sqrt{n}}$
 :::premisli
 Kolikšna je verjetnost? Ali potrebuješ popravek za zveznost?
 ---
-$z = \frac{230 - 200}{20} = 1{,}5$ in $P(S_n > 230) \approx 1 - 0{,}9332 = 0{,}0668$.
+Meja je pri $z = \frac{230 - 200}{20} = 1{,}5$, zato
+
+$$P(S_n > 230) \approx 1 - 0{,}9332 = 0{,}0668$$
 
 Popravka ni, ker je čas zvezna količina.
 :::
@@ -255,10 +265,14 @@ Vrednosti: $\Phi(2{,}326) = 0{,}99$; $\Phi(1{,}645) = 0{,}95$; $\Phi(0{,}12) = 0
 
 1. Število sunkov v 100 s je vsota 100 neodvisnih Poissonovih števil po 1 s, zato velja CLI. Pri Poissonovi porazdelitvi sta pričakovana vrednost in disperzija enaki.
 2. a) Brez vira je pričakovana vrednost $4 \cdot 100 = 400$, odklon $\sqrt{400} = 20$. Zahteva: $\frac{c - 0{,}5 - 400}{20} \ge 2{,}326$.
-3. Sledi $c \ge 400{,}5 + 20 \cdot 2{,}326 = 447{,}02$, torej $c = 448$.
-4. b) Z virom je pričakovana vrednost $4{,}5 \cdot 100 = 450$, odklon $\sqrt{450} \approx 21{,}21$. Meja je pri $z = \frac{447{,}5 - 450}{21{,}21} \approx -0{,}12$, zato je verjetnost odkritja $1 - \Phi(-0{,}12) = \Phi(0{,}12) \approx 0{,}548$.
+3. Sledi
+   $$c \ge 400{,}5 + 20 \cdot 2{,}326 = 447{,}02$$
+   Najmanjše celo število je $c = 448$.
+4. b) Z virom je pričakovana vrednost $4{,}5 \cdot 100 = 450$, odklon $\sqrt{450} \approx 21{,}21$. Meja je pri $z = \frac{447{,}5 - 450}{21{,}21} \approx -0{,}12$. Verjetnost odkritja je
+   $$1 - \Phi(-0{,}12) = \Phi(0{,}12) \approx 0{,}548$$
 5. c) V času $t$ sekund mora biti ista meja hkrati $4t + 2{,}326\sqrt{4t}$ (lažni alarm) in $4{,}5t - 1{,}645\sqrt{4{,}5t}$ (odkritje).
-6. Izenačimo in delimo s $\sqrt{t}$: $0{,}5\sqrt{t} = 2{,}326 \cdot 2 + 1{,}645 \cdot \sqrt{4{,}5} \approx 8{,}142$.
+6. Izenačimo in delimo s $\sqrt{t}$:
+   $$0{,}5\sqrt{t} = 2{,}326 \cdot 2 + 1{,}645 \cdot \sqrt{4{,}5} \approx 8{,}142$$
 7. Dobimo $\sqrt{t} \approx 16{,}28$ in $t \approx 265$ s.
 8. Odgovor: alarm pri 448 sunkih odkrije vir le v približno 55 % primerov; za zanesljivo odkritje merimo približno 265 s.
 
@@ -337,10 +351,10 @@ Limita je momentno rodovna funkcija standardne normalne porazdelitve. Izrek o zv
 ~ 4 | Razmerje 12 si korenil ($\sqrt{12} \approx 3{,}5$) namesto kvadriral. Neznanka $n$ je pod korenom, zato enačbo kvadriramo.
 > $\sqrt{n} \ge \frac{0{,}6}{0{,}05} = 12$, torej $n \ge 144$.
 
-? Krivulji kažeta gostoti povprečja za dve seriji meritev z istim merilnikom. Zakaj je krivulja B ožja od krivulje A?
+? Krivulji kažeta gostoti odstopanja povprečja $d = \bar X_n - \mu$ za dve seriji meritev z istim merilnikom. Zakaj je krivulja B ožja od krivulje A?
 :::risba graf
-opis: Dve zvonasti krivulji s središčem pri 0. Krivulja A je širša, črtkana, z vrhom 0,4. Krivulja B je dvakrat ožja, polna, z vrhom 0,8.
-x: -4 .. 4 | 1 | odstopanje povprečja
+opis: Dve zvonasti krivulji s središčem pri 0; vodoravna os d je odstopanje povprečja od prave vrednosti. Krivulja A je širša, črtkana, z vrhom 0,4. Krivulja B je dvakrat ožja, polna, z vrhom 0,8.
+x: -4 .. 4 | 1 | d
 y: 0 .. 1 | 0,2 | gostota
 f: 0,39894*exp(-x^2/2) | oranžna črtkano
 f: 0,79788*exp(-2*x^2) | modra debelo

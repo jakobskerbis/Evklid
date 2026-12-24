@@ -42,7 +42,7 @@ točka: 0; 53,9 | 53,9 | levo
 točka: 5; 49 | 49,0 | desno
 napis: -3,7; 88 | zmes 80 °C
 napis: 2,5; 88 | jeklo
-napis: 9; 30 | voda 20 °C
+napis: 9; 38 | voda 20 °C
 podnapis: Temperatura od zmesi skozi steno do hladilne vode
 :::
 
@@ -108,7 +108,7 @@ y: 0 .. 1000 | 200 | U
 drsnik: a | 100 .. 900 | 100 | 400 | prestopnost α₂ v W/(m² K)
 f: x*a/(x+a) | modra debelo
 črta: 0; a -> 2000; a | siva črtkano
-točka: a; a/2 | U = {a/2} | desno
+točka: a; a/2 | U = {a/2} | pod desno
 podnapis: Prehodnost U pri α₂ = {a} W/(m² K); obe osi sta v W/(m² K)
 :::
 
@@ -206,11 +206,11 @@ b) Izračunaj izgubo na meter cevi, prehodnost glede na zunanjo ploščino in te
 c) Kako izgubo spremeni dvakratna hitrost vode in kako dvakratna zunanja prestopnost?
 d) Cev obložimo s $30\,\mathrm{mm}$ izolacije ($0{,}040\,\mathrm{W/(m\,K)}$); na njeni površini je prestopnost $10\,\mathrm{W/(m^2\,K)}$. Kolikšna je izguba zdaj?
 
-**Podatki:** $d_1 = 0{,}040\,\mathrm{m}$, $d_2 = 0{,}048\,\mathrm{m}$, $d_3 = 0{,}108\,\mathrm{m}$, $\lambda_\mathrm{s} = 45\,\mathrm{W/(m\,K)}$, $\lambda_\mathrm{iz} = 0{,}040\,\mathrm{W/(m\,K)}$, $v = 0{,}80\,\mathrm{m/s}$, $T_1 = 60\,^\circ\mathrm{C}$, $T_2 = 20\,^\circ\mathrm{C}$, $\alpha_2 = 15\,\mathrm{W/(m^2\,K)}$, z izolacijo $10\,\mathrm{W/(m^2\,K)}$, lastnosti vode kot v besedilu, dolžina $\ell = 1\,\mathrm{m}$
+**Podatki:** $d_1 = 0{,}040\,\mathrm{m}$, $d_2 = 0{,}048\,\mathrm{m}$, $d_3 = 0{,}108\,\mathrm{m}$, $\lambda_\mathrm{s} = 45\,\mathrm{W/(m\,K)}$, $\lambda_\mathrm{iz} = 0{,}040\,\mathrm{W/(m\,K)}$, $v = 0{,}80\,\mathrm{m/s}$, $T_1 = 60\,^\circ\mathrm{C}$, $T_2 = 20\,^\circ\mathrm{C}$, $\alpha_2 = 15\,\mathrm{W/(m^2\,K)}$, z izolacijo $10\,\mathrm{W/(m^2\,K)}$, lastnosti vode kot v besedilu, dolžina $l = 1\,\mathrm{m}$
 **Iščemo:** $\alpha_1$, $\Phi$ na meter, $U$, temperaturo površine, vpliv sprememb, izgubo z izolacijo
 
 :::formula
-$R_\alpha = \dfrac{1}{\alpha\pi d\ell}$, $R_\mathrm{c} = \dfrac{\ln(d_2/d_1)}{2\pi\lambda_\mathrm{s}\ell}$, $\Phi = \dfrac{T_1 - T_2}{\sum R}$
+$R_\alpha = \dfrac{1}{\alpha\pi dl}$, $R_\mathrm{c} = \dfrac{\ln(d_2/d_1)}{2\pi\lambda_\mathrm{s}l}$, $\Phi = \dfrac{T_1 - T_2}{\sum R}$
 :::
 
 **Rešitev:**
@@ -345,7 +345,7 @@ c) Izpelji, da pri $\mathrm{Ra} > 10^9$ prestopnost ni odvisna od višine stene.
 6. b) Višina je trikrat večja, zato je $\mathrm{Ra}$ večji za $3^3 = 27$: $\mathrm{Ra} \approx 1{,}20 \cdot 10^{10}$. Tok je turbulenten, velja potenca $1/3$.
 7. $\mathrm{Nu} = 0{,}10 \cdot (1{,}20 \cdot 10^{10})^{1/3} \approx 229$ in $\alpha = 229 \cdot 0{,}0276/1{,}50 \approx 4{,}21\,\mathrm{W/(m^2\,K)}$.
 8. c) $\alpha = \dfrac{\lambda}{L} \cdot 0{,}10\left(\dfrac{g\beta\Delta T\,L^3\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$. Tretji koren iz $L^3$ je $L$ in se krajša z imenovalcem, zato ostane $\alpha = 0{,}10\,\lambda\left(\dfrac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$, neodvisno od $L$.
-9. Odgovor: stena s konvekcijo odda okoli $95\,\mathrm{W}$, prestopnost visoke stene je $4{,}2\,\mathrm{W/(m^2\,K)}$. Celotna izguba je v resnici večja, ker površina tudi seva. Kovina pri $70\,^\circ\mathrm{C}$ kožo opeče v nekaj sekundah, zato bi varnostni pregled zahteval debelejšo izolacijo ali zaščitno mrežo.
+9. Odgovor: stena s konvekcijo odda okoli $95\,\mathrm{W}$, prestopnost visoke stene je $4{,}2\,\mathrm{W/(m^2\,K)}$. Celotna izguba je v resnici večja, ker površina tudi seva. Kovina pri $70\,^\circ\mathrm{C}$ kožo opeče že v sekundi, zato bi varnostni pregled zahteval debelejšo izolacijo ali zaščitno mrežo.
 
 ## Drugače: Uporaba v stroki
 
@@ -385,8 +385,6 @@ Ista cev z notranjim premerom $25\,\mathrm{mm}$, tri tekočine. Kako se spremeni
 opis: Temperatura od leve proti desni. Topla tekočina ima 90 °C, leva površina stene 80 °C, desna površina stene 75 °C, hladna tekočina 25 °C. Stena leži med x = 4 in x = 6, filma sta med x = 3 in 4 ter med x = 6 in 7.
 x: 0 .. 10 | 2 | lega (ni v merilu)
 y: 0 .. 100 | 10 | T [°C]
-oznakax: 4 | A
-oznakax: 6 | B
 pravokotnik: 4; 0 .. 6; 100 | siva
 črta: 0; 90 -> 3; 90 -> 4; 80 -> 6; 75 -> 7; 25 -> 10; 25 | modra debelo
 točka: 4; 80 | 80 °C | levo
@@ -448,10 +446,10 @@ y | razdalja od stene | | m
 U | toplotna prehodnost | | W/(m^2\,K) | manjša od najmanjše prestopnosti
 d | debelina stene ali premer cevi | | m
 d_1, d_2 | notranji in zunanji premer cevi | | m
-\ell | dolžina cevi | | m
+l | dolžina cevi | | m
 R | toplotni upor | R = \frac{\Delta T}{\Phi} | K/W
 R_\alpha | toplotni upor prestopa | R_\alpha = \frac{1}{\alpha A} | K/W
-R_\mathrm{c} | toplotni upor stene cevi | R_\mathrm{c} = \frac{\ln(d_2/d_1)}{2\pi\lambda_\mathrm{s}\ell} | K/W
+R_\mathrm{c} | toplotni upor stene cevi | R_\mathrm{c} = \frac{\ln(d_2/d_1)}{2\pi\lambda_\mathrm{s}l} | K/W
 L | značilna dolžina | | m | cev: notranji premer; stena: višina
 v | hitrost toka | | m/s
 \rho | gostota tekočine | | kg/m^3
@@ -472,8 +470,8 @@ j | masa izhlapele vode na ploščino in čas | j = \frac{q}{q_i} | kg/(m^2\,s)
 <<RACUN
 vrednost: 16*1.2*60/0.0050 | 230400
 vrednost: 0.30*4180*15 | 18810
-vrednost: 18810/1.2/26.1 | 601
-vrednost: 18810/1.2/29 | 541
+vrednost: 18810/1.2/26.1 | 600.6
+vrednost: 18810/1.2/29 | 540.5
 vrednost: 18810/1.2*0.005/16 | 4.9
 vrednost: 1/(1/10000+1/40) | 39.8
 vrednost: 1/(1/20000+1/40) | 39.9
@@ -481,22 +479,22 @@ vrednost: 1/(1/10000+1/80) | 79.4
 vrednost: 45/(0.12*30) | 12.5
 vrednost: 45/(5*0.12) | 75
 vrednost: 1025*1.2*0.025/0.001 | 30750
-vrednost: 0.023*30750^0.8*(0.001*3900/0.57)^0.4 | 193
-vrednost: 0.023*67360^0.8*2.99^0.3 | 233
+vrednost: 0.023*30750^0.8*(0.001*3900/0.57)^0.4 | 193.2
+vrednost: 0.023*67360^0.8*2.99^0.3 | 232.9
 vrednost: 40/(1/(3790*pi*0.04)+ln(1.2)/(2*pi*45)+1/(15*pi*0.048)) | 89.9
 vrednost: 40/(1/(3790*2^0.8*pi*0.04)+ln(1.2)/(2*pi*45)+1/(15*pi*0.048)) | 90.1
 vrednost: 40/(1/(3790*pi*0.04)+ln(1.2)/(2*pi*45)+1/(30*pi*0.048)) | 178.7
 vrednost: ln(0.108/0.048)/(2*pi*0.04) | 3.227
 vrednost: 40/3.524 | 11.4
-vrednost: 0.664*33300^0.5*0.71^(1/3) | 108
+vrednost: 0.664*33300^0.5*0.71^(1/3) | 108.1
 vrednost: 15.14*25*3600/2420000 | 0.56
 vrednost: (1/1672-1/3003)/(0.5^(-0.8)-3^(-0.8)) | 0.000200
-vrednost: 0.023*30380^0.8*4.32^0.4 | 159
+vrednost: 0.023*30380^0.8*4.32^0.4 | 159.2
 vrednost: 1/1600-1/2222 | 0.000175
 vrednost: 0.59*(9.81*50*0.5^3*0.705/(318*0.0000175^2))^0.25 | 85.6
-vrednost: 0.1*(9.81*50*1.5^3*0.705/(318*0.0000175^2))^(1/3) | 229
+vrednost: 0.1*(9.81*50*1.5^3*0.705/(318*0.0000175^2))^(1/3) | 228.8
 vrednost: 0.023*15625^0.8*0.71^0.4 | 45.4
 vrednost: 870*1.2*0.025/0.05 | 522
-vrednost: 3.66*0.14/0.025 | 20
+vrednost: 3.66*0.14/0.025 | 20.5
 vrednost: 800*10/50 | 160
 >>

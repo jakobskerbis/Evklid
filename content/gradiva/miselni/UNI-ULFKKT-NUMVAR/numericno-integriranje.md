@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Pasovi in korak
+  - $n$ pasov ima $n+1$ odčitkov
+  - $h = \frac{b-a}{n}$
+  - napaka: povprečje odčitkov krat dolžina
+- Trapezno pravilo
+  - krivuljo v pasu nadomesti premica
+  - robna odčitka štejeta polovično
+  - zgled: moč po času da energijo
+- Simpsonovo pravilo
+  - parabola skozi tri sosednje točke
+  - uteži $1, 4, 2, 4, 1$, vse krat $\frac{h}{3}$
+  - $n$ mora biti sod
+- Meja napake
+  - trapezno: $\frac{(b-a)M_2}{12}h^2$
+  - Simpson: $\frac{(b-a)M_4}{180}h^4$
+  - $M_2$, $M_4$: največji vrednosti na vsem intervalu
+- Red metode
+  - polovični $h$: napaka $4$-krat oziroma $16$-krat manjša
+  - Simpson je natančen do polinomov tretje stopnje
+- Rungejeva ocena
+  - $I - T_{2n} \approx \frac{T_{2n} - T_n}{3}$
+  - prišteta k $T_{2n}$ da Simpsonovo vrednost
+- Kdaj odpove
+  - $\sqrt{x}$ ob $0$: drugi odvod ni omejen
+  - šumne meritve: manjši korak ne pomaga

@@ -113,7 +113,7 @@ f: 24,776/x | modra | 2,4776 .. 24,776
 f: 45,364/x^1,66667 | oranžna debelo | 2,4776 .. 9,863
 točka: 2,4776; 10 | 298 K | desno
 točka: 24,776; 1 | 298 K | nad
-točka: 9,863; 1 | 119 K | pod
+točka: 9,863; 1 | 119 K | desno
 napis: 9; 4 | izoterma | desno | modra
 napis: 4,3; 1,6 | adiabata | sredina | oranžna
 podnapis: Izotermno in reverzibilno adiabatno razširjanje argona z 10 bar na 1 bar
@@ -135,6 +135,14 @@ Pri izotermi kopel sproti vrača energijo, ki jo plin odda kot delo. Pri adiabat
 | adiabatna | $nC_V\Delta T$ | $0$ |
 
 V vseh štirih vrsticah je $\Delta U = nC_V\Delta T$ in $\Delta H = nC_p\Delta T$.
+
+### Kako se lotiš naloge
+
+1. Določi sistem in zapiši, katero stanje je začetno in katero končno.
+2. Preberi, kaj je stalno: prostornina, tlak, temperatura ali nič od tega, ker je posoda izolirana.
+3. Vprašaj se, ali je sprememba reverzibilna. Če besedilo omenja stalen zunanji tlak ali sunkovito spremembo, računaj delo s $p_\mathrm{ex}$.
+4. Najprej zapiši člen, ki je nič ($W$, $Q$ ali $\Delta U$). Iz prvega zakona nato sledi povezava med preostalima.
+5. Na koncu preveri predznake: segreti plin ima $\Delta U > 0$, plin, ki odriva okolico, pa $W < 0$.
 
 ## Rešeni primeri
 
@@ -196,8 +204,8 @@ Obakrat: $Q = 0$, $W = \Delta U = nC_V(T_2 - T_1)$
 2. (a) Eksponent je $\frac{R}{C_p} = \frac{2}{7}$: $T_2 = 300\,\mathrm{K}\cdot 0{,}200^{2/7} \approx 189{,}4\,\mathrm{K}$.
 3. $W_a = \frac{5}{2} \cdot 333{,}3 \cdot (189{,}4 - 300)\,\mathrm{J} \approx -92{,}2\,\mathrm{kJ}$.
 4. (b) V bilanco vstavimo $V = nRT/p$ in krajšamo z $nR$: $\frac{5}{2}(T_2 - T_1) = -\left(T_2 - T_1\frac{p_2}{p_1}\right)$.
-5. Zberemo člene s $T_2$: $\frac{7}{2}T_2 = \left(\frac{5}{2} + 0{,}200\right)T_1$, torej $T_2 = \frac{2{,}7}{3{,}5}\cdot 300\,\mathrm{K} \approx 231{,}4\,\mathrm{K}$.
-6. $W_b = \frac{5}{2} \cdot 333{,}3 \cdot (231{,}4 - 300)\,\mathrm{J} \approx -57{,}2\,\mathrm{kJ}$.
+5. Zberemo člene s $T_2$: $\frac{7}{2}T_2 = \left(\frac{5}{2} + 0{,}200\right)T_1$, torej $T_2 = \frac{2{,}7}{3{,}5}\cdot 300\,\mathrm{K} \approx 231{,}43\,\mathrm{K}$.
+6. $W_b = \frac{5}{2} \cdot 333{,}3 \cdot (231{,}43 - 300)\,\mathrm{J} \approx -57{,}1\,\mathrm{kJ}$.
 7. Odgovor: (a) $189\,\mathrm{K}$ in največ $92\,\mathrm{kJ}$ oddanega dela, (b) $231\,\mathrm{K}$ in $57\,\mathrm{kJ}$. Zgornja meja ustreza približno $20\,\mathrm{g}$ TNT, zato posode raje preskušajo z vodo: ta se skoraj ne stisne in ob počenju odda zelo malo dela.
 
 ### Primer 4: zdaj ti – zrak za oblaganje tablet
@@ -259,7 +267,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-En mol enoatomnega idealnega plina ($C_V = \frac{3}{2}R$) opravi reverzibilno krožno spremembo. Iz stanja A ($300\,\mathrm{K}$, $1{,}00\,\mathrm{bar}$) ga izohorno segrejemo do B ($600\,\mathrm{K}$), nato izotermno razširimo do C ($1{,}00\,\mathrm{bar}$) in izobarno ohladimo nazaj v A. Za vsako stopnjo določi $Q$, $W$, $\Delta U$ in $\Delta H$. Koliko dela odda plin v enem krogu?
+En mol enoatomnega idealnega plina ($C_V = \frac{3}{2}R$) opravi reverzibilno krožno spremembo. Iz stanja A ($300\,\mathrm{K}$; $1{,}00\,\mathrm{bar}$) ga izohorno segrejemo do B ($600\,\mathrm{K}$), nato izotermno razširimo do C ($1{,}00\,\mathrm{bar}$) in izobarno ohladimo nazaj v A. Za vsako stopnjo določi $Q$, $W$, $\Delta U$ in $\Delta H$. Koliko dela odda plin v enem krogu?
 
 **Rešitev:**
 
@@ -305,19 +313,21 @@ Predstavljaj si akumulacijsko jezero. **Gladina** je notranja energija. Voda pri
 - Ko je voda v jezeru, ne moreš vprašati, koliko je je od dežja. Enako v plinu ni »shranjene toplote« ali »shranjenega dela«; shranjena je le energija.
 - Isto spremembo gladine dosežeš z veliko dežja in malo reke ali obratno. Zato $\Delta U$ določata začetek in konec, $Q$ in $W$ pa pot.
 - Zaprta zapornica na reki je adiabatna stena: gladina se še vedno spreminja zaradi dežja.
-- Izotermno razširjanje idealnega plina je jezero s stalno gladino: kolikor priteče po reki, toliko odteče drugje.
+- Izotermno razširjanje idealnega plina je jezero s stalno gladino: kolikor vode priteče po reki, toliko je izhlapi.
 
-Primerjava odpove pri temperaturi: gladina jezera enolično pove količino vode, pri realnih snoveh pa je energija odvisna tudi od prostornine in faze. Led in voda pri $0\,^\circ\mathrm{C}$ imata isto temperaturo in različno notranjo energijo.
+Primerjava odpove pri temperaturi: gladino jezera vidiš naravnost, notranje energije pa iz same temperature ne moreš razbrati, ker je pri realnih snoveh odvisna tudi od prostornine in agregatnega stanja. Led in voda pri $0\,^\circ\mathrm{C}$ imata isto temperaturo in različno notranjo energijo.
 
 ## Drugače: Bolj natančno
 
 **Popolni in nepopolni diferenciali.** Notranja energija ima popolni diferencial, zato je njen integral po vsaki sklenjeni poti nič: $\oint \mathrm{d}U = 0$. Za delo in toploto to ne velja; v Nalogi 1 je $\oint \delta W = -964\,\mathrm{J}$. Zato pišemo $\delta$ namesto $\mathrm{d}$ in nikoli $\Delta Q$ ali $\Delta W$.
 
-**Splošna toplotna razlika.** Za poljubno snov je
+**Razlika toplotnih kapacitet.** Za poljubno snov je
 
 $$C_p - C_V = \left[p + \left(\frac{\partial U_\mathrm{m}}{\partial V_\mathrm{m}}\right)_T\right]\left(\frac{\partial V_\mathrm{m}}{\partial T}\right)_p$$
 
 Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza. Pri tekočinah in trdninah je raztezek majhen, razlika pa prav tako večinoma majhna.
+
+**Od kod vemo, da je $U$ idealnega plina odvisna le od $T$?** Joule je plin spustil v izpraznjeno posodo, potopljeno v vodo, in spremembe temperature ni zaznal. Ker je bilo $Q = 0$ in $W = 0$, je sklepal, da se $U$ s prostornino ne spremeni. Natančnejši poskusi pri realnih plinih pokažejo majhno ohladitev: molekule se razmaknejo in pri tem premagujejo privlak, kar v Nalogi 2 opisuje člen z $a$.
 
 **Drugo delo.** Prvi zakon vključuje vsako delo, tudi električno v galvanskem členu ali delo površinske napetosti. Izrek $\Delta H = Q_p$ takrat ne velja več: pri stalnem tlaku je $\Delta H = Q_p + W_\mathrm{drugo}$.
 
@@ -331,9 +341,9 @@ Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza
 
 ## Preveri se
 
-? Isto količino učinkovine topimo pri stalnem tlaku. Prvič le mešamo in odvajamo toploto, drugič raztapljanje poganja majhen motorček. Začetno in končno stanje sta enaki. Katera količina je v obeh poskusih zagotovo enaka?
+? Isto količino učinkovine topimo pri stalnem tlaku. Prvič se raztopi sama od sebe, drugič raztopino ves čas meša motorček. Začetno in končno stanje sta enaki. Katera količina je v obeh poskusih zagotovo enaka?
 - oddana toplota $Q$
-~ Toplota je odvisna od poti: kjer je motorček opravil ali prejel delo, se mora spremeniti tudi toplota.
+~ Toplota je odvisna od poti: motorček sistemu dovaja delo, zato mora ta oddati več toplote.
 - prejeto delo $W$
 ~ Delo je odvisno od poti; prav v tem se poskusa razlikujeta.
 + sprememba notranje energije $\Delta U$
@@ -385,6 +395,7 @@ točka: 6; 1 | C | desno
 :::simboli
 U | notranja energija | \Delta U = Q + W | J | funkcija stanja
 H | entalpija | H = U + pV | J | funkcija stanja
+\delta | majhen prispevek, odvisen od poti | | | $\delta W$, $\delta Q$; ni popolni diferencial
 \Delta U | sprememba notranje energije | \Delta U = Q + W | J
 \Delta H | sprememba entalpije | \Delta H = \Delta U + \Delta(pV) | J | pri stalnem tlaku enaka $Q_p$
 Q | prejeta toplota | Q = \Delta U - W | J | negativna, če jo sistem odda
@@ -419,7 +430,7 @@ vrednost: 8.314*298/(10*10^5)*1000 | 2.48
 vrednost: -10^5*8.314*298*(1/10^5-1/10^6) | -2230
 vrednost: -4*10^5*8.314*298*(1/(4*10^5)-1/10^6)-10^5*8.314*298*(1/10^5-1/(4*10^5)) | -3345
 vrednost: -8.314*298*ln(10) | -5705
-vrednost: 298*0.1^0.4 | 119
+vrednost: 298*0.1^0.4 | 118.6
 vrednost: -2300-120 | -2420
 vrednost: 5.00/65.38 | 0.0765
 vrednost: -5.00/65.38*8.314*298 | -189

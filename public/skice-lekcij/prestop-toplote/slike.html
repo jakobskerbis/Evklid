@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="crtice" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="crt" d="M0 0V7" style="stroke:var(--s-jek2);stroke-width:1.6"/></pattern></defs></svg>
+
+<template id="hitrosti">
+<section class="skica" aria-label="Skica: Katero stran se splača pospešiti">
+<div class="glava"><b class="ime">Katero stran se splača pospešiti?</b><p><b>Napovej:</b> v reaktorju iz uvoda pospešiš samo mešalo, na štirikratno hitrost. Se bo prehodnost <i>U</i> početverila? <span class="navod">Premakni drsnika, nato vodo v plašču zamenjaj z zrakom in poskusi znova.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 340" role="img"></svg></div>
+<p class="legenda"><span><svg viewBox="0 0 26 14" aria-hidden="true"><rect width="26" height="14" style="fill:url(#crtice);stroke:var(--muted)"/></svg>nadomestni film</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H26" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4"/></svg>stanje pri začetnih hitrostih</span></p>
+<label class="drs"><span>Hitrost zmesi (mešalo)<output data-o="1"></output></span><input type="range" data-v="1" min="-4" max="8" step="1" value="0"></label>
+<label class="drs"><span><span data-o="ime"></span><output data-o="2"></output></span><input type="range" data-v="2" min="-4" max="8" step="1" value="0"></label>
+<div class="upr"><button type="button" data-h="voda">V plašču voda</button><button type="button" data-h="zrak">V plašču zrak</button><button type="button" data-g="zacetek">Začetni hitrosti</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Prehodnost <i>U</i> v W/(m² K)</span><b data-m="u"></b></div><div><span>Hladilna moč</span><b data-m="f"></b></div><div><span>Prestopnosti: zmes in <span data-m="ime" style="display:inline"></span>, v W/(m² K)</span><b data-m="a"></b></div></div>
+<p class="opazi"><b>Opazi:</b> hitrejši tok stanjša svoj film, zato na njem pade manj temperature. <i>U</i> se opazno poveča le, če pospešiš stran z velikim uporom, in nikoli ne preseže manjše od obeh prestopnosti.<small>Temperaturi tekočin daleč od stene sta stalni, 80 °C in 20 °C. Prestopnost računamo kot sorazmerno z <i>v</i><sup>0,8</sup> (turbulentni tok v cevi); v posodi z mešalom je eksponent nekoliko manjši, približno 2/3. Prevodnost zmesi je vzeta kot pri vodi, zrak ima pri začetni hitrosti prestopnost 40 W/(m² K).</small></p>
+</section>
+</template>

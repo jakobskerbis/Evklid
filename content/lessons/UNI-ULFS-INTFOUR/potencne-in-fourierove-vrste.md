@@ -33,9 +33,7 @@ Vrsta $\sum u_n(x)$ konvergira enakomerno, če enakomerno konvergira zaporedje n
 
 **Izrek (zveznost limite).** Če so $f_n$ zvezne na $D$ in konvergirajo k $f$ enakomerno, je $f$ zvezna na $D$.
 
-**Dokaz.** Naj bo $a \in D$ in $\varepsilon > 0$. Izberemo $n$, da je $|f_n - f| < \frac{\varepsilon}{3}$ na vsem $D$. Ker je $f_n$ zvezna, obstaja $\delta$, da je $|f_n(x) - f_n(a)| < \frac{\varepsilon}{3}$ za $|x - a| < \delta$. Potem je
-
-$$|f(x) - f(a)| \le |f(x) - f_n(x)| + |f_n(x) - f_n(a)| + |f_n(a) - f(a)| < \varepsilon. \quad \square$$
+**Dokaz.** Naj bo $a \in D$ in $\varepsilon > 0$. Izberemo $n$, da je $|f_n - f| < \frac{\varepsilon}{3}$ na vsem $D$. Ker je $f_n$ zvezna, obstaja $\delta$, da je $|f_n(x) - f_n(a)| < \frac{\varepsilon}{3}$ za $|x - a| < \delta$. Razliko $|f(x) - f(a)|$ ocenimo s tremi deli: $|f(x) - f_n(x)|$, $|f_n(x) - f_n(a)|$ in $|f_n(a) - f(a)|$. Vsak je manjši od $\frac{\varepsilon}{3}$, po trikotniški neenakosti je zato $|f(x) - f(a)| < \varepsilon$. $\square$
 
 **Izrek (členoma).** Naj bodo $u_n$ zvezne na $[a, b]$.
 
@@ -90,11 +88,15 @@ Pri $x = -1$ vrsta $\sum (-1)^n$ divergira (členi ne gredo proti $0$), integrir
 
 $$\int_0^T \cos^2 n\omega_0 t\,dt = \int_0^T \sin^2 n\omega_0 t\,dt = \frac{T}{2}, \quad n \ge 1.$$
 
-To sledi iz formul za produkt, na primer $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$; integral kosinusa čez celo število nihajev je nič.
+To sledi iz formul za produkt, na primer: $2\sin\alpha\sin\beta$ je enako razliki $\cos(\alpha - \beta) - \cos(\alpha + \beta)$. Integral kosinusa čez celo število nihajev je nič.
 
 **8. Koeficienti.**
 
-**Izpeljava.** Naj bo $f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty (a_n\cos n\omega_0 t + b_n\sin n\omega_0 t)$ in naj vrsta konvergira enakomerno. Pomnožimo z $\sin m\omega_0 t$ (enakomernost se ohrani, ker je sinus omejen) in integriramo členoma čez periodo. Zaradi ortogonalnosti preživi en sam člen: $\int_0^T f\sin m\omega_0 t\,dt = b_m\frac{T}{2}$. Enako gre s kosinusi. Od tod **Fourierovi koeficienti**:
+**Izpeljava.** Naj bo
+
+$$f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n\cos n\omega_0 t + b_n\sin n\omega_0 t\right)$$
+
+in naj vrsta konvergira enakomerno. Pomnožimo z $\sin m\omega_0 t$ (enakomernost se ohrani, ker je sinus omejen) in integriramo členoma čez periodo. Zaradi ortogonalnosti preživi en sam člen: $\int_0^T f\sin m\omega_0 t\,dt = b_m\frac{T}{2}$. Enako gre s kosinusi. Od tod **Fourierovi koeficienti**:
 
 $$a_n = \frac{2}{T}\int_0^T f(t)\cos n\omega_0 t\,dt$$
 
@@ -132,11 +134,11 @@ $$\frac{2}{T}\int_0^T f(t)^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^\infty\left(a_n^
 
 Gladkost se torej prebere iz hitrosti, s katero koeficienti padajo:
 
-| Funkcija | Koeficienti | Konvergenca |
+| Funkcija | $a_n$, $b_n$ | Enakomerna? |
 |---|---|---|
-| ima skok | kot $\frac1n$ | ni enakomerna |
-| zvezna, z oglišči | kot $\frac{1}{n^2}$ | enakomerna |
-| zvezen tudi odvod | kot $\frac{1}{n^3}$ ali hitreje | enakomerna, tudi za odvod |
+| skok | kot $\frac1n$ | ne |
+| oglišče | kot $\frac{1}{n^2}$ | da |
+| zvezen $f'$ | vsaj kot $\frac{1}{n^3}$ | da, tudi $f'$ |
 
 :::premisli
 Delne vsote Fourierove vrste so zvezne funkcije. Kaj iz izreka v 3. koraku takoj sledi za napetost stikala, še preden izračunaš en sam koeficient?
@@ -150,7 +152,7 @@ $$b_n = \frac{2U}{T}\int_0^{T/2}\sin n\omega_0 t\,dt = \frac{U}{n\pi}\left(1 - (
 
 Sodi harmoniki izginejo, lihi imajo $b_n = \frac{2U}{n\pi}$:
 
-$$u(t) = 12 + \frac{48}{\pi}\left(\sin\omega_0 t + \frac{\sin 3\omega_0 t}{3} + \frac{\sin 5\omega_0 t}{5} + \dots\right)$$
+$$u(t) = 12 + \frac{48}{\pi}\sum_{n\ \text{lih}}\frac{\sin n\omega_0 t}{n}$$
 
 (a) Povprečje je $12\,\mathrm{V}$. (b) Pri $500\,\mathrm{Hz}$ je amplituda $\frac{48}{\pi} = 15{,}3\,\mathrm{V}$, pri $1500\,\mathrm{Hz}$ pa $\frac{16}{\pi} = 5{,}09\,\mathrm{V}$. (c) Ob preklopu so vsi sinusi $0$, vrsta da $12\,\mathrm{V}$, sredino skoka. (d) Zaradi neenakomerne konvergence delne vsote ob skoku »prestrelijo«. To je **Gibbsov pojav**: vrh se z več členi približuje preklopu, njegova višina pa ostane pri približno $9\,\%$ skoka, tu okoli $26{,}1\,\mathrm{V}$.
 
@@ -205,7 +207,7 @@ $a_n = \frac2T\int_0^T \vartheta\cos n\omega_0 t\,dt$; $b_n = \frac2T\int_0^T \v
 1. Povprečje linearne funkcije je sredina med krajnima vrednostma: $\frac{a_0}{2} = \frac{62 + 50}{2} = 56$.
 2. Odstopanje $\vartheta - 56 = 6 - 2t$ je liho glede na sredino periode $t = 3$. Kosinusi $\cos n\omega_0 t$ so glede nanjo sodi, zato je $a_n = 0$ za $n \ge 1$.
 3. Konstanta k $b_n$ ne prispeva, ostane $b_n = \frac{2}{6}\int_0^6 (-2t)\sin n\omega_0 t\,dt$.
-4. Po delih: $\int_0^6 t\sin n\omega_0 t\,dt = \left[-\frac{t\cos n\omega_0 t}{n\omega_0}\right]_0^6 = -\frac{6}{n\omega_0} = -\frac{18}{n\pi}$, ker je preostali integral kosinusa čez periode enak $0$.
+4. Po delih: robni člen je $-\frac{t\cos n\omega_0 t}{n\omega_0}$ med $0$ in $6$, preostali integral kosinusa čez cele periode pa je $0$. Zato je $\int_0^6 t\sin n\omega_0 t\,dt = -\frac{6}{n\omega_0}$, kar je $-\frac{18}{n\pi}$.
 5. Sledi $b_n = -\frac23 \cdot \left(-\frac{18}{n\pi}\right) = \frac{12}{n\pi}$.
 6. Vrsta: $\vartheta(t) = 56 + \frac{12}{\pi}\sum_{n=1}^\infty \frac{1}{n}\sin\frac{n\pi t}{3}$. Prvi harmonik ima amplitudo $\frac{12}{\pi} = 3{,}82\,\mathrm{°C}$.
 7. Ob $t = 0$ temperatura skoči s $50$ na $62\,\mathrm{°C}$. Vsota vrste je $\frac{50 + 62}{2} = 56\,\mathrm{°C}$.
@@ -227,7 +229,7 @@ $a_n = \frac{2}{\pi}\int_0^\pi h\cos n\varphi\,d\varphi$ (soda funkcija); $|u_n|
 1. Funkcija je soda, zato je $b_n = 0$. Povprečje: $\frac{a_0}{2} = \frac{1}{\pi}\int_0^\pi \frac{9\varphi^2}{\pi^2}\,d\varphi = 3$.
 2. Dvakrat po delih: $\int_0^\pi \varphi^2\cos n\varphi\,d\varphi = \frac{2\pi(-1)^n}{n^2}$. Pri prvem koraku robni člen odpade zaradi $\sin n\pi = 0$, pri drugem ostane $\cos n\pi = (-1)^n$.
 3. $a_n = \frac{2}{\pi} \cdot \frac{9}{\pi^2} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{36(-1)^n}{\pi^2n^2}$.
-4. (a) $h(\varphi) = 3 + \frac{36}{\pi^2}\sum_{n=1}^\infty \frac{(-1)^n}{n^2}\cos n\varphi$; prvi harmonik ima amplitudo $\frac{36}{\pi^2} = 3{,}65\,\mathrm{mm}$.
+4. (a) Dvig je $h = 3 + \frac{36}{\pi^2}\sum \frac{(-1)^n}{n^2}\cos n\varphi$, kjer seštevamo od $n = 1$; prvi harmonik ima amplitudo $\frac{36}{\pi^2} = 3{,}65\,\mathrm{mm}$.
 5. (b) Velja $\left|\frac{36(-1)^n}{\pi^2n^2}\cos n\varphi\right| \le \frac{36}{\pi^2n^2} = M_n$ in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
 6. (c) Ostanek po $N$ členih je največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
 7. (d) V točki $\varphi = \pi$ je $\cos n\pi = (-1)^n$, predznaka se pokrajšata: $9 = 3 + \frac{36}{\pi^2}\sum\frac{1}{n^2}$.
@@ -236,26 +238,26 @@ $a_n = \frac{2}{\pi}\int_0^\pi h\cos n\varphi\,d\varphi$ (soda funkcija); $|u_n|
 
 ### Primer 4 – zdaj ti: ubrana struna
 
-Struno dolžine $\ell$ na sredini odmaknemo za $4\,\mathrm{mm}$ in spustimo. Začetna oblika je trikotnik: od konca do sredine odmik raste enakomerno, nato enako pada. Struna je na koncih vpeta, zato obliko liho nadaljujemo s periodo $2\ell$ in razvijemo po sinusih $\sin\frac{n\pi x}{\ell}$. Kolikšni sta amplitudi osnovnega nihanja ($n = 1$) in tretjega harmonika?
+Struno dolžine $l$ na sredini odmaknemo za $4\,\mathrm{mm}$ in spustimo. Začetna oblika je trikotnik: od konca do sredine odmik raste enakomerno, nato enako pada. Struna je na koncih vpeta, zato obliko liho nadaljujemo s periodo $2l$ in razvijemo po sinusih $\sin\frac{n\pi x}{l}$. Kolikšni sta amplitudi osnovnega nihanja ($n = 1$) in tretjega harmonika?
 
-**Podatki:** višina trikotnika $H = 4\,\mathrm{mm}$ na sredini, vpeta konca, perioda razširitve $2\ell$
+**Podatki:** višina trikotnika $H = 4\,\mathrm{mm}$ na sredini, vpeta konca, perioda razširitve $2l$
 **Iščemo:** $b_1$ in $b_3$
 
 :::formula
-$b_n = \frac{2}{\ell}\int_0^\ell y(x)\sin\frac{n\pi x}{\ell}\,dx$; za trikotnik $b_n = \frac{8H}{\pi^2n^2}\sin\frac{n\pi}{2}$
+$b_n = \frac{2}{l}\int_0^l y(x)\sin\frac{n\pi x}{l}\,dx$; za trikotnik $b_n = \frac{8H}{\pi^2n^2}\sin\frac{n\pi}{2}$
 :::
 
 **Rešitev:**
 
-1. Liha razširitev ima samo sinuse; integral čez periodo $2\ell$ je dvakratnik integrala od $0$ do $\ell$.
+1. Liha razširitev ima samo sinuse; integral čez periodo $2l$ je dvakratnik integrala od $0$ do $l$.
 2. Trikotnik je simetričen glede na sredino. Pri sodih $n$ je sinus glede na sredino lih, zato so sodi koeficienti $0$.
-3. Pri lihih $n$ integriramo $y = \frac{2Hx}{\ell}$ od $0$ do $\frac{\ell}{2}$ in rezultat podvojimo. Po delih dobimo $b_n = \frac{8H}{\pi^2n^2}\sin\frac{n\pi}{2}$.
+3. Pri lihih $n$ integriramo $y = \frac{2Hx}{l}$ od $0$ do $\frac{l}{2}$ in rezultat podvojimo. Po delih dobimo $b_n = \frac{8H}{\pi^2n^2}\sin\frac{n\pi}{2}$.
 4. Vstavi $n = 1$ in $n = 3$ ter primerjaj velikosti.
 
 :::premisli
 Koliko sta $b_1$ in $b_3$ v milimetrih in kaj pomeni predznak?
 ---
-$b_1 = \frac{32}{\pi^2} = 3{,}24\,\mathrm{mm}$ in $b_3 = -\frac{32}{9\pi^2} = -0{,}360\,\mathrm{mm}$. Tretji harmonik je devetkrat manjši od osnovnega. Minus pove, da je ob začetku na sredini strune obrnjen: ker je $\sin\frac{3\pi}{2} = -1$, tam vseeno prispeva navzgor in izostri vrh trikotnika.
+$b_1 = \frac{32}{\pi^2} = 3{,}24\,\mathrm{mm}$ in $b_3 = -\frac{32}{9\pi^2} = -0{,}360\,\mathrm{mm}$. Tretji harmonik je devetkrat manjši od osnovnega. Na sredini strune je $\sin\frac{3\pi}{2} = -1$, zato negativni koeficient tam da odmik navzgor: tretji harmonik se prišteje k osnovnemu in izostri vrh trikotnika.
 :::
 
 ## Pogoste napake
@@ -297,19 +299,19 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Navitje motorja iz uvoda ima upornost $R_n = 2\,\Omega$ in induktivnost $L = 4\,\mathrm{mH}$. Tok ustreza enačbi $L\,i' + R_n i = u(t)$, kjer je $u$ napetost stikala ($24\,\mathrm{V}$ eno milisekundo, $0$ naslednjo). (a) S Fourierovo vrsto določi periodični (ustaljeni) tok. (b) Izračunaj povprečni tok ter amplitudi pri $500\,\mathrm{Hz}$ in $1500\,\mathrm{Hz}$. (c) Dokaži, da vrsta za tok konvergira enakomerno, in pojasni, kaj to pove o toku ob preklopu.
+Navitje motorja iz uvoda ima upornost $R_0 = 2\,\Omega$ in induktivnost $L = 4\,\mathrm{mH}$. Tok ustreza enačbi $L\,i' + R_0 i = u(t)$, kjer je $u$ napetost stikala ($24\,\mathrm{V}$ eno milisekundo, $0$ naslednjo). (a) S Fourierovo vrsto določi periodični (ustaljeni) tok. (b) Izračunaj povprečni tok ter amplitudi pri $500\,\mathrm{Hz}$ in $1500\,\mathrm{Hz}$. (c) Dokaži, da vrsta za tok konvergira enakomerno, in pojasni, kaj to pove o toku ob preklopu.
 
 **Rešitev:**
 
 1. Iz razlage: $u = 12 + \sum_{n\ \text{lih}} \frac{48}{n\pi}\sin n\omega_0 t$, $\omega_0 = 1000\pi\,\mathrm{s^{-1}}$.
 2. Enačba je linearna, zato odziv na vsak člen poiščemo posebej. Na konstantnih $12\,\mathrm{V}$ je odziv $\frac{12}{2} = 6\,\mathrm{A}$.
-3. Za desno stran $\sin n\omega_0 t$ vzamemo nastavek $\alpha\sin n\omega_0 t + \beta\cos n\omega_0 t$. Primerjava koeficientov da $R_n\alpha - n\omega_0L\beta = 1$ in $R_n\beta + n\omega_0L\alpha = 0$.
-4. Rešitev sistema: $\alpha = \frac{R_n}{Z_n^2}$, $\beta = -\frac{n\omega_0L}{Z_n^2}$, kjer je $Z_n = \sqrt{R_n^2 + (n\omega_0L)^2}$. Amplituda odziva je $\sqrt{\alpha^2 + \beta^2} = \frac{1}{Z_n}$.
-5. (a) $i(t) = 6 + \sum_{n\ \text{lih}} \frac{48}{n\pi} \cdot \frac{R_n\sin n\omega_0 t - n\omega_0L\cos n\omega_0 t}{Z_n^2}$.
-6. (b) $\omega_0L = 1000\pi \cdot 0{,}004 = 12{,}57\,\Omega$, zato je $Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}7\,\Omega$ in $Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}8\,\Omega$.
+3. Za desno stran $\sin n\omega_0 t$ vzamemo nastavek $\alpha\sin n\omega_0 t + \beta\cos n\omega_0 t$. Primerjava koeficientov da $R_0\alpha - n\omega_0L\beta = 1$ in $R_0\beta + n\omega_0L\alpha = 0$.
+4. Rešitev sistema: $\alpha = \frac{R_0}{Z_n^2}$, $\beta = -\frac{n\omega_0L}{Z_n^2}$, kjer je $Z_n = \sqrt{R_0^2 + (n\omega_0L)^2}$. Amplituda odziva je $\sqrt{\alpha^2 + \beta^2} = \frac{1}{Z_n}$.
+5. (a) Tok je $i(t) = 6 + \sum_{n\ \text{lih}} \frac{48}{n\pi}\,w_n(t)$, kjer je $w_n = \frac{R_0\sin n\omega_0 t - n\omega_0L\cos n\omega_0 t}{Z_n^2}$.
+6. (b) Za $L = 0{,}004\,\mathrm{H}$ je $\omega_0L = 12{,}57\,\Omega$, zato je $Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}7\,\Omega$ in $Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}8\,\Omega$.
 7. Amplitudi: $I_1 = \frac{15{,}28}{12{,}72} = 1{,}20\,\mathrm{A}$ in $I_3 = \frac{5{,}093}{37{,}75} = 0{,}135\,\mathrm{A}$. Povprečni tok je $6\,\mathrm{A}$.
 8. (c) Ker je $Z_n \ge n\omega_0L$, so členi po velikosti največ $\frac{48}{\pi\omega_0L} \cdot \frac{1}{n^2}$. Po Weierstrassovem kriteriju konvergira vrsta za $i$ enakomerno, njena vsota je zvezna.
-9. Vrsta odvodov ima člene reda $\frac1n$ in ne konvergira enakomerno na okolici preklopa. Enakost $L\,i' + R_ni = u$ zato velja členoma na odsekih med preklopi, kjer je $u$ zvezna.
+9. Vrsta odvodov ima člene reda $\frac1n$ in ne konvergira enakomerno na okolici preklopa. Enakost $L\,i' + R_0i = u$ zato velja členoma na odsekih med preklopi, kjer je $u$ zvezna.
 10. Odgovor: tok niha okoli $6\,\mathrm{A}$ in ob preklopu nima skoka, ima pa oglišče. Navitje tretji harmonik v primerjavi s prvim oslabi še trikrat bolj, zato razmerje amplitud naraste s $3$ na $8{,}9$. Tuljava deluje kot filter.
 
 ### Naloga 2
@@ -320,12 +322,12 @@ Funkcijo $f(x) = x(\pi - x)$ na $[0, \pi]$ razvij v sinusno vrsto (liha razširi
 
 1. $b_n = \frac{2}{\pi}\int_0^\pi x(\pi - x)\sin nx\,dx$.
 2. Prvič po delih: robni člen je $0$, ker je $f(0) = f(\pi) = 0$. Ostane $\frac1n\int_0^\pi (\pi - 2x)\cos nx\,dx$.
-3. Drugič po delih: $\frac{1}{n}\left(\left[\frac{(\pi - 2x)\sin nx}{n}\right]_0^\pi + \frac{2}{n}\int_0^\pi \sin nx\,dx\right) = \frac{2}{n^2} \cdot \frac{1 - (-1)^n}{n}$.
+3. Drugič po delih: robni člen je $0$, ker je $\sin 0 = \sin n\pi = 0$. Ostane $\frac{2}{n^2}\int_0^\pi \sin nx\,dx$, kar je $\frac{2}{n^2} \cdot \frac{1 - (-1)^n}{n}$.
 4. $b_n = \frac{4\left(1 - (-1)^n\right)}{\pi n^3}$, torej $\frac{8}{\pi n^3}$ za lihe $n$ in $0$ za sode.
 5. Razširitev je zvezna in odsekoma gladka, zato je vsota povsod $f$: $x(\pi - x) = \frac{8}{\pi}\sum_{k=1}^\infty \frac{\sin(2k-1)x}{(2k-1)^3}$ na $[0, \pi]$.
 6. Vstavimo $x = \frac{\pi}{2}$, kjer je $\sin\frac{(2k-1)\pi}{2} = (-1)^{k+1}$: $\frac{\pi^2}{4} = \frac{8}{\pi}S_3$, torej $S_3 = \frac{\pi^3}{32} \approx 0{,}969$.
 7. Parsevalova enakost za liho funkcijo: $\frac{2}{\pi}\int_0^\pi x^2(\pi - x)^2\,dx = \sum b_n^2$.
-8. Integral: $\int_0^\pi (\pi^2x^2 - 2\pi x^3 + x^4)\,dx = \frac{\pi^5}{3} - \frac{\pi^5}{2} + \frac{\pi^5}{5} = \frac{\pi^5}{30}$. Leva stran je $\frac{\pi^4}{15}$.
+8. Integrand je $\pi^2x^2 - 2\pi x^3 + x^4$, integral pa $\frac{\pi^5}{3} - \frac{\pi^5}{2} + \frac{\pi^5}{5} = \frac{\pi^5}{30}$. Leva stran je $\frac{\pi^4}{15}$.
 9. Desna stran je $\frac{64}{\pi^2}S_6$, zato $S_6 = \frac{\pi^6}{960} \approx 1{,}0014$.
 10. Odgovor: $S_3 = \frac{\pi^3}{32}$, $S_6 = \frac{\pi^6}{960}$. Obe vrednosti sta smiselni: prvi člen je $1$, drugi prispeva $-\frac{1}{27}$ oziroma $\frac{1}{729}$.
 
@@ -449,7 +451,13 @@ a, b | točki na osi (krajišči intervala) | |
 M_n | zgornja meja za velikost $n$-tega člena | | | neodvisna od $x$
 K | zgornja meja členov konvergentne vrste | |
 c_n | koeficient potenčne vrste | c_n = \frac{f^{(n)}(x_0)}{n!} |
+c_{n+1} | naslednji koeficient potenčne vrste | |
 x_0 | središče potenčne vrste | |
+R_0 | upornost navitja | | Ω
+L | induktivnost navitja | | H
+Z_n | impedanca navitja pri $n$-tem harmoniku | Z_n = \sqrt{R_0^2 + (n\omega_0L)^2} | Ω
+w_n | delež $n$-tega harmonika v toku | |
+\alpha, \beta | koeficienta nastavka v Nalogi 1; kota v formuli za produkt | |
 r | polmer manjšega zaprtega intervala | | | $0 < r < R$
 \rho | razdalja točke konvergence od središča | \rho = \lvert x_1 - x_0 \rvert |
 R | konvergenčni polmer | R = \lim\left\lvert\frac{c_n}{c_{n+1}}\right\rvert |
@@ -466,7 +474,7 @@ U | napetost vira | | V | tu $24\,\mathrm{V}$
 h | dvig odmikača | | mm
 \varphi | zasuk odmikača | | rad
 H | odmik strune na sredini | | mm
-\ell | dolžina strune | | m
+l | dolžina strune | | m
 y | odmik strune | | mm
 S | sedanja vrednost rente | | €
 \pi | število pi | | | $\pi \approx 3{,}14$

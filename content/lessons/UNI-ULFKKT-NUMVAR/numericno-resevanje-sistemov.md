@@ -5,39 +5,39 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Na odvodu lakirnice merilnik hlapov topil beleži dva signala. Prvi kanal zazna aceton in toluen enako močno, drugi je na toluen malenkost občutljivejši. Če sta koncentraciji $x$ (aceton) in $y$ (toluen) v gramih na kubični meter, velja
+Na odvodu lakirnice merilnik hlapov topil beleži dva signala. Prvi kanal zazna aceton in toluen enako, drugi je na toluen malo občutljivejši. Če sta koncentraciji $x$ (aceton) in $y$ (toluen) v gramih na kubični meter, velja
 
 $$\begin{cases} x + y = s_1 \\ x + 1{,}01\,y = s_2 \end{cases}$$
 
-V ponedeljek so odčitali $s_1 = 2{,}00$ in $s_2 = 2{,}01$, torej $x = 1$ in $y = 1$. Uro pozneje je bil prvi signal enak, drugi pa $2{,}02$. Izračun zdaj pravi $x = 0$ in $y = 2$: acetona ni več, toluena je dvakrat toliko. V lakirnici se ni spremenilo nič, signal se je premaknil za pol odstotka.
+V ponedeljek so odčitali $s_1 = 2{,}00$ in $s_2 = 2{,}01$, torej $x = 1$ in $y = 1$. Uro pozneje je bil drugi signal $2{,}02$. Izračun zdaj pravi $x = 0$ in $y = 2$: acetona ni več, toluena je dvakrat toliko. Signal se je premaknil le za pol odstotka.
 
-Merilnik ni pokvarjen in tudi v računu ni napake. S srednješolskim izločanjem neznank tega ne pojasniš, ker ti pove le rešitev, ne pa, koliko ji smeš zaupati. Pri modelih s tisoči neznank se pridruži še drugo vprašanje: kako do rešitve priti dovolj hitro. V tej lekciji sestavimo orodji za oboje, **LU razcep** in **iterativne metode**, ter **število občutljivosti**, ki razkrije skrivnost lakirnice.
+Merilnik ni pokvarjen, račun je pravilen. Izločanje neznank pove rešitev, ne pa, koliko ji zaupati. Pri tisočih neznank se pridruži še vprašanje hitrosti. Za hitrost skrbijo **LU razcep** in **iterativne metode**, skrivnost pa razkrije **število občutljivosti**.
 
 ## Razlaga
 
-**1. Od bilance do matrike.** Tri proizvodne hale so povezane s prezračevalnimi kanali. V vsaki izhlapeva topilo. V ustaljenem stanju v halo vstopi toliko topila, kolikor ga z zrakom odteče. Pretoke merimo v tisoč kubičnih metrih na uro, koncentracije $c_1, c_2, c_3$ v miligramih na kubični meter, vire v gramih na uro. Bilance treh hal so:
+**1. Od bilance do matrike.** Tri proizvodne hale so povezane s prezračevalnimi kanali. V vsaki izhlapeva topilo. V ustaljenem stanju topila odteče toliko, kolikor ga pride. Pretoke merimo v tisoč kubičnih metrih na uro, koncentracije $c_1, c_2, c_3$ v miligramih na kubični meter, vire v gramih na uro. Bilance treh hal so:
 
 $$\begin{cases} 4c_1 - c_2 = 160 \\ -2c_1 + 4{,}5c_2 - c_3 = 50 \\ -2c_2 + 4{,}5c_3 = 55 \end{cases}$$
 
-Druga vrstica pove: iz hale 2 odteka $4{,}5$ enote zraka, iz hale 1 vanjo pritekata $2$ enoti, iz hale 3 pa $1$. Koeficiente zložimo v matriko $A$, vire v desno stran $b$ in sistem zapišemo kot $Ax = b$. Oznaka $a_{ij}$ pomeni koeficient v $i$-ti vrstici in $j$-tem stolpcu.
+Druga vrstica pove: iz hale 2 odteka $4{,}5$ enote zraka, iz hale 1 pritekata $2$, iz hale 3 pa $1$. Koeficiente zložimo v matriko $A$, vire v desno stran $b$ in sistem zapišemo kot $Ax = b$. Število $a_{ij}$ stoji v $i$-ti vrstici in $j$-tem stolpcu.
 
 *Preizkus:* kaj pomeni $a_{13} = 0$? Iz hale 3 zrak ne teče neposredno v halo 1.
 
-**2. Trikotni sistem je lahek.** Če so pod diagonalo same ničle, ima zadnja enačba eno samo neznanko. Izračunaš jo, vstaviš v predzadnjo in tako naprej proti vrhu. To je **obratno vstavljanje**. Pri spodnje trikotni matriki začneš zgoraj in postopku rečemo **direktno vstavljanje**. Za $n$ neznank potrebuješ približno $n^2$ računskih operacij, kar je za računalnik malenkost.
+**2. Trikotni sistem je lahek.** Če so pod diagonalo ničle, ima zadnja enačba eno neznanko. Izračunaš jo in vstavljaš proti vrhu. To je **obratno vstavljanje**. Pri spodnje trikotni matriki začneš zgoraj (**direktno vstavljanje**). Za $n$ neznank potrebuješ približno $n^2$ računskih operacij.
 
-*Preizkus:* katero neznanko najprej dobiš iz zgornje trikotnega sistema? Zadnjo.
+*Preizkus:* katero neznanko dobiš najprej pri spodnje trikotni matriki? Prvo.
 
 **3. Do trikotnika z eliminacijo.** Pri halah od druge vrstice odštejemo $\ell_{21} = \frac{-2}{4} = -0{,}5$-kratnik prve. Nova druga vrstica je $(0;\ 4;\ -1)$. Nato od tretje odštejemo $\ell_{32} = \frac{-2}{4} = -0{,}5$-kratnik nove druge in dobimo $(0;\ 0;\ 4)$. Število, s katerim delimo (tu obakrat $4$), je **pivot**. Ostane zgornje trikotna matrika
 
 $$U = \begin{pmatrix} 4 & -1 & 0 \\ 0 & 4 & -1 \\ 0 & 0 & 4 \end{pmatrix}$$
 
-Množitelje običajno pozabimo. Tokrat jih shranimo na mesta, kjer so naredili ničle, na diagonalo pa zapišemo enice:
+Množitelje shranimo na mesta, kjer so naredili ničle, na diagonalo pa zapišemo enice:
 
 $$L = \begin{pmatrix} 1 & 0 & 0 \\ -0{,}5 & 1 & 0 \\ 0 & -0{,}5 & 1 \end{pmatrix}$$
 
-Zmnoži $L$ in $U$: dobiš natanko prvotno matriko $A$. Množenje z $L$ namreč prišteje nazaj vse, kar je eliminacija odštela.
+Zmnoži $L$ in $U$: dobiš natanko prvotno matriko $A$. Množenje z $L$ prišteje nazaj, kar je eliminacija odštela.
 
-*Preizkus:* kako iz zmnožka dobiš $a_{22}$? Kot $-0{,}5 \cdot (-1) + 1 \cdot 4 = 4{,}5$.
+*Preizkus:* koliko je $a_{22}$ v zmnožku? $-0{,}5 \cdot (-1) + 1 \cdot 4 = 4{,}5$.
 
 **4. LU razcep.**
 
@@ -49,9 +49,9 @@ $$Ly = b, \qquad Ux = y$$
 
 Za hale: $y_1 = 160$, $y_2 = 50 + 0{,}5 \cdot 160 = 130$, $y_3 = 55 + 0{,}5 \cdot 130 = 120$. Od spodaj navzgor sledi $c_3 = \frac{120}{4} = 30$, $c_2 = \frac{130 + 30}{4} = 40$ in $c_1 = \frac{160 + 40}{4} = 50$ miligramov na kubični meter.
 
-Kaj smo pridobili v primerjavi z navadno eliminacijo? Razcep stane približno $\frac{2}{3}n^3$ operacij, vsaka desna stran potem le še približno $2n^2$. Pri tisoč neznankah je to okoli $670$ milijonov proti $2$ milijonoma.
+Kaj smo pridobili? Razcep stane približno $\frac{2}{3}n^3$ operacij, vsaka desna stran potem le še približno $2n^2$. Pri tisoč neznankah je to okoli $670$ milijonov proti $2$ milijonoma.
 
-*Preizkus:* v hali 2 zamenjajo lepilo in vir se poveča. Kaj moraš izračunati znova? Samo $y$ in $x$; matriki $L$ in $U$ ostaneta.
+*Preizkus:* v hali 2 se vir poveča. Kaj izračunaš znova? Samo $y$ in $x$.
 
 **5. Kdaj razcep obstaja.** Naj bo $D_k$ determinanta zgornjega levega bloka velikosti $k \times k$ (vodilna glavna poddeterminanta).
 
@@ -69,9 +69,9 @@ To ni nič in eliminacija se nadaljuje do konca. Množitelji sestavijo $L$.
 
 *Preizkus:* ali ima $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ LU razcep? Ne, ker je $D_1 = 0$, čeprav je matrika obrnljiva.
 
-**6. Pivotiranje.** Ničelni pivot ustavi račun, zelo majhen pa ga tiho pokvari. Vzemimo sistem $0{,}0001x + y = 1$ in $x + y = 2$ ter računajmo na tri veljavna mesta. Množitelj je $10\,000$. V drugi vrstici ostane $-9999y = -9998$, zaokroženo $-10\,000y = -10\,000$, zato $y = 1$. Iz prve vrstice potem sledi $x = 0$. Prava rešitev je blizu $x = 1$, $y = 1$!
+**6. Pivotiranje.** Ničelni pivot ustavi račun, zelo majhen pa ga tiho pokvari. Vzemimo sistem $0{,}0001x + y = 1$ in $x + y = 2$ ter računajmo na tri veljavna mesta. Množitelj je $10\,000$. V drugi vrstici ostane $-9999y = -9998$, zaokroženo $-10\,000y = -10\,000$, zato $y = 1$. Iz prve vrstice potem sledi $x = 0$. Prava rešitev pa je blizu $(1;\ 1)$!
 
-Kriv je velik množitelj: ko prvo vrstico pomnožimo z $10\,000$, se podatki druge vrstice pri zaokroževanju izgubijo. Zato pred vsakim korakom v stolpcu poiščemo po absolutni vrednosti največji element in njegovo vrstico zamenjamo na vrh. To je **delno pivotiranje**; vsi množitelji so tedaj po absolutni vrednosti največ $1$. Zamenjave zapiše permutacijska matrika $P$, to je identiteta s premešanimi vrsticami:
+Kriv je velik množitelj: podatki druge vrstice se pri zaokroževanju izgubijo. Zato pred vsakim korakom na vrh prestavimo vrstico, ki ima v stolpcu po absolutni vrednosti največji element. To je **delno pivotiranje**; vsi množitelji so tedaj po absolutni vrednosti največ $1$. Zamenjave zapiše permutacijska matrika $P$, identiteta s premešanimi vrsticami:
 
 $$PA = LU$$
 
@@ -80,7 +80,7 @@ $$PA = LU$$
 :::premisli
 V zgornjem sistemu zamenjaj vrstici in znova računaj na tri veljavna mesta. Zakaj se zdaj podatki ne izgubijo?
 ---
-Množitelj je $0{,}0001$. Od druge vrstice odštejemo zelo majhen večkratnik prve: $0{,}9999y = 0{,}9998$, zaokroženo $y = 1$, nato $x = 2 - 1 = 1$. Majhen množitelj podatke komaj popravi, velik jih prekrije.
+Množitelj je $0{,}0001$. Od druge vrstice odštejemo zelo majhen večkratnik prve: $0{,}9999y = 0{,}9998$, zaokroženo $y = 1$, nato $x = 2 - 1 = 1$. Majhen množitelj podatke komaj popravi.
 :::
 
 **7. Koliko smeš zaupati rešitvi.** Velikost vektorja merimo z največjo absolutno vrednostjo komponente, $\lVert x\rVert = \max_i |x_i|$. Pripadajoča norma matrike je največja vsota absolutnih vrednosti v vrstici:
@@ -103,7 +103,7 @@ Vrnimo se v lakirnico. Velja
 
 $$A^{-1} = \begin{pmatrix} 101 & -100 \\ -100 & 100 \end{pmatrix}$$
 
-zato je $\kappa(A) = 2{,}01 \cdot 201 = 404{,}01$. Relativna sprememba signala je $\frac{0{,}01}{2{,}01} \approx 0{,}005$, meja za spremembo rezultata pa približno $404 \cdot 0{,}005 \approx 2$, torej $200\,\%$. Dejanska sprememba je bila $100\,\%$. Premici, ki ju sistem predstavlja, sta skoraj vzporedni in presečišče zdrsne daleč, čim eno malo premakneš. Takemu sistemu rečemo **slabo pogojen**.
+zato je $\kappa(A) = 2{,}01 \cdot 201 = 404{,}01$. Relativna sprememba signala je $\frac{0{,}01}{2{,}01} \approx 0{,}005$, meja za spremembo rezultata pa približno $404 \cdot 0{,}005 \approx 2$, torej $200\,\%$. Dejanska je bila $100\,\%$. Premici, ki ju predstavljata enačbi, sta skoraj vzporedni, zato presečišče ob majhnem premiku zdrsne daleč. Takemu sistemu rečemo **slabo pogojen**.
 
 :::risba graf
 opis: Dve skoraj vzporedni premici signalov: x + y = 2 in x + 1,01y = b. V aplikaciji drsnik spreminja signal b od 2 do 2,02; izbrano je b = {b}, presečišče je pri x = {2-100*(b-2)} in y = {100*(b-2)}.
@@ -112,15 +112,15 @@ y: -0,5 .. 2,5 | 0,5 | y
 drsnik: b | 2 .. 2,02 | 0,001 | 2,01 | drugi signal merilnika
 f: 2-x | modra
 f: (b-x)/1,01 | oranžna črtkano
-točka: 2-100*(b-2); 100*(b-2) | presečišče | desno | polno
+točka: 2-100*(b-2); 100*(b-2) | presečišče | nad desno | polno
 podnapis: Drugi signal je {b:.3}, presečišče ({2-100*(b-2):.1}; {100*(b-2):.1})
 :::
 
-V aplikaciji premakni drsnik za en sam korak, torej za tisočinko. Premici na pogled ostaneta na mestu, presečišče pa se premakne za desetino.
+V aplikaciji premakni drsnik za tisočinko: premici na pogled mirujeta, presečišče pa se premakne za desetino.
 
-*Preizkus:* bi natančnejši računalnik pomagal? Ne, napaka prihaja iz meritve. Pomaga drugi kanal, ki topili bolje loči.
+*Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi. Pomaga kanal, ki topili bolje loči.
 
-**8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taki matriki rečemo **redka**. LU razcep ničle zapolni s števili in pomnilnika zmanjka. Druga pot je izboljševanje približka, podobno kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
+**8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taka matrika je **redka**. LU razcep veliko ničel zapolni in pomnilnika lahko zmanjka. Druga pot je izboljševanje približka, kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
 
 $$x_i^{(k+1)} = \frac{1}{a_{ii}}\Bigl(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Bigr)$$
 
@@ -146,14 +146,14 @@ $$x_i^{(k+1)} - x_i = -\frac{1}{a_{ii}}\sum_{j \ne i}a_{ij}\bigl(x_j^{(k)} - x_j
 
 Vsaka razlika v vsoti je po absolutni vrednosti največ $e_k$, zato je leva stran največ $q\,e_k$. Sledi $e_k \le q^k e_0$, kar gre proti $0$. $\blacksquare$
 
-Prave rešitve med računanjem ne poznamo, poznamo pa razliko zaporednih približkov $d = \lVert x^{(k+1)} - x^{(k)}\rVert$. Ker je $e_k \le e_{k+1} + d$, iz $e_{k+1} \le q\,e_k$ dobimo uporabno oceno
+Prave rešitve ne poznamo, poznamo pa razliko zaporednih približkov $d = \lVert x^{(k+1)} - x^{(k)}\rVert$. Ker je $e_k \le e_{k+1} + d$, iz $e_{k+1} \le q\,e_k$ dobimo uporabno oceno
 
 $$e_{k+1} \le \frac{q}{1-q}\,d$$
 
 :::premisli
 Hale imajo razmerja $\frac{1}{4}$, $\frac{3}{4{,}5}$ in $\frac{2}{4{,}5}$. Koliko je $q$? Če se zadnja približka razlikujeta za $0{,}01$, ali je napaka gotovo pod $0{,}01$?
 ---
-Največje razmerje je $q = \frac{3}{4{,}5} = \frac{2}{3}$. Ocena da $\frac{q}{1-q} \cdot 0{,}01 = 2 \cdot 0{,}01 = 0{,}02$, zato napaka pod $0{,}01$ ni zagotovljena. Majhna sprememba med korakoma lahko pomeni tudi počasno približevanje.
+Največje razmerje je $q = \frac{3}{4{,}5} = \frac{2}{3}$. Ocena da $\frac{q}{1-q} \cdot 0{,}01 = 2 \cdot 0{,}01 = 0{,}02$, zato napaka pod $0{,}01$ ni zagotovljena. Majhna sprememba lahko pomeni tudi počasno približevanje.
 :::
 
 ## Rešeni primeri
@@ -173,13 +173,13 @@ $A = LU$, nato $Ly = b$ in $Ux = y$
 
 1. Množitelj $\ell_{21} = \frac{4}{2} = 2$, novi element $u_{22} = 11 - 2 \cdot 3 = 5$. Zato je $L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ in $U = \begin{pmatrix} 2 & 3 \\ 0 & 5 \end{pmatrix}$.
 2. Prva šarža, navzdol: $y_1 = 13$, $y_2 = 41 - 2 \cdot 13 = 15$. Navzgor: $x_2 = \frac{15}{5} = 3$, $x_1 = \frac{13 - 3 \cdot 3}{2} = 2$.
-3. Druga šarža uporabi isti matriki, ker se sestava predzlitin ni spremenila: $y_1 = 12$, $y_2 = 34 - 2 \cdot 12 = 10$, $x_2 = \frac{10}{5} = 2$, $x_1 = \frac{12 - 3 \cdot 2}{2} = 3$.
+3. Druga šarža uporabi isti matriki: $y_1 = 12$, $y_2 = 34 - 2 \cdot 12 = 10$, $x_2 = \frac{10}{5} = 2$, $x_1 = \frac{12 - 3 \cdot 2}{2} = 3$.
 4. Preizkus prve šarže za baker: $4 \cdot 2 + 11 \cdot 3 = 41$.
 5. Odgovor: prva šarža potrebuje $2\,\mathrm{kg}$ predzlitine A in $3\,\mathrm{kg}$ B, druga $3\,\mathrm{kg}$ A in $2\,\mathrm{kg}$ B.
 
 ### Primer 2: temperatura v nosilni plošči
 
-Tanko jekleno ploščo modeliramo z mrežo točk. V ustaljenem stanju je temperatura notranje točke povprečje temperatur štirih sosednjih. Točka 1 ima robne sosede $100$, $50$ in $50\,\mathrm{°C}$, točka 2 pa $50$, $50$ in $0\,\mathrm{°C}$; četrti sosed vsake je druga notranja točka. Iz začetka $(0;\ 0)$ naredi tri korake Jacobijeve in dva koraka Gauss-Seidlove metode. Oceni napako tretjega Jacobijevega približka.
+V modelu tanke jeklene plošče je ustaljena temperatura notranje točke mreže povprečje štirih sosednjih. Točka 1 ima robne sosede $100$, $50$ in $50\,\mathrm{°C}$, točka 2 pa $50$, $50$ in $0\,\mathrm{°C}$; četrti sosed vsake je druga notranja točka. Iz začetka $(0;\ 0)$ naredi tri korake Jacobijeve in dva koraka Gauss-Seidlove metode. Oceni napako tretjega Jacobijevega približka.
 
 **Podatki:** $4T_1 - T_2 = 200$, $-T_1 + 4T_2 = 100$, začetek $T_1 = T_2 = 0$ (v $\mathrm{°C}$)
 **Iščemo:** približke in oceno napake $e_3$
@@ -194,14 +194,14 @@ $T_1 = \frac{200 + T_2}{4}$, $T_2 = \frac{100 + T_1}{4}$, ocena $e_{k+1} \le \fr
 2. Jacobi, prvi korak: $T_1 = \frac{200}{4} = 50$, $T_2 = \frac{100}{4} = 25$.
 3. Drugi korak iz para $(50;\ 25)$: $T_1 = \frac{225}{4} = 56{,}25$, $T_2 = \frac{150}{4} = 37{,}5$.
 4. Tretji korak: $T_1 = \frac{237{,}5}{4} = 59{,}375$, $T_2 = \frac{156{,}25}{4} = 39{,}0625$.
-5. Zadnji spremembi sta $3{,}125$ in $1{,}5625$, zato je $d = 3{,}125$. Ker je $\frac{q}{1-q} = \frac{1}{3}$, je $e_3 \le \frac{3{,}125}{3} \approx 1{,}04$.
-6. Gauss-Seidel: $T_1 = 50$, $T_2 = \frac{100 + 50}{4} = 37{,}5$, nato $T_1 = \frac{237{,}5}{4} = 59{,}375$, $T_2 = \frac{159{,}375}{4} \approx 39{,}84$.
+5. Zadnja sprememba je $d = 3{,}125$. Ker je $\frac{q}{1-q} = \frac{1}{3}$, je $e_3 \le \frac{3{,}125}{3} \approx 1{,}04$.
+6. Gauss-Seidel je natančnejši že po dveh korakih: $T_1 = 50$, $T_2 = \frac{100 + 50}{4} = 37{,}5$, nato $T_1 = \frac{237{,}5}{4} = 59{,}375$, $T_2 = \frac{159{,}375}{4} \approx 39{,}84$.
 7. Prava rešitev je $T_1 = 60$, $T_2 = 40$. Napaka Jacobijevega približka je $40 - 39{,}0625 = 0{,}9375$, kar je res pod oceno.
-8. Odgovor: po treh Jacobijevih korakih dobimo približno $59{,}4\,\mathrm{°C}$ in $39{,}1\,\mathrm{°C}$ z napako največ $1{,}04\,\mathrm{°C}$; Gauss-Seidel je že po dveh korakih natančnejši.
+8. Odgovor: približno $59{,}4\,\mathrm{°C}$ in $39{,}1\,\mathrm{°C}$ z napako največ $1{,}04\,\mathrm{°C}$.
 
 ### Primer 3: vezje z dvema viroma (izpitna raven)
 
-V enosmernem vezju tok $I_1$ teče skozi upornik $4\,\Omega$ in se v vozlišču razdeli na $I_2$ skozi upornik $2\,\Omega$ in $I_3$ skozi upornik $4\,\Omega$. Kirchhoffova zakona (vsota tokov v vozlišču, vsota napetosti v zanki) dasta sistem spodaj. (a) Poišči razcep $PA = LU$ z delnim pivotiranjem. (b) Izračunaj tokove. (c) Drugi vir izklopimo, zato je tretja desna stran $0$. Izračunaj nove tokove brez ponovnega razcepa. (d) Izračunaj $\det A$ in povej, ali bi razcep obstajal tudi brez zamenjav.
+V enosmernem vezju tok $I_1$ teče skozi upornik $4\,\Omega$ in se v vozlišču razdeli na $I_2$ skozi upornik $2\,\Omega$ in $I_3$ skozi upornik $4\,\Omega$. Kirchhoffova zakona (vsota tokov v vozlišču, vsota napetosti v zanki) dasta sistem spodaj. (a) Poišči razcep $PA = LU$ z delnim pivotiranjem. (b) Izračunaj tokove. (c) Drugi vir izklopimo (tretja desna stran je $0$). Izračunaj tokove brez ponovnega razcepa. (d) Izračunaj $\det A$ in povej, ali bi razcep obstajal tudi brez zamenjav.
 
 $$\begin{cases} I_1 - I_2 - I_3 = 0 \\ 4I_1 + 2I_2 = 24 \\ -2I_2 + 4I_3 = 8 \end{cases}$$
 
@@ -214,7 +214,7 @@ $PA = LU$, $Ly = Pb$, $Ux = y$; $\det A = (-1)^s\,u_{11}u_{22}u_{33}$, kjer je $
 
 **Rešitev:**
 
-1. V prvem stolpcu je največji element $4$, zato zamenjamo prvi dve vrstici. Množitelj za vrstico $(1;\ -1;\ -1)$ je $\frac{1}{4}$, ostane $(0;\ -1{,}5;\ -1)$. Vrstica $(0;\ -2;\ 4)$ ima množitelj $0$.
+1. V prvem stolpcu je največji element $4$, zato zamenjamo prvo in drugo vrstico. Množitelj za vrstico $(1;\ -1;\ -1)$ je $\frac{1}{4}$, ostane $(0;\ -1{,}5;\ -1)$. Vrstica $(0;\ -2;\ 4)$ ima množitelj $0$.
 2. V drugem stolpcu primerjamo $1{,}5$ in $2$. Večji je $2$, zato zamenjamo drugo in tretjo vrstico, **skupaj z že shranjenima množiteljema**. Novi množitelj je $\frac{-1{,}5}{-2} = 0{,}75$, zadnji pivot pa $-1 - 0{,}75 \cdot 4 = -4$.
 3. Vrstni red vrstic je zdaj 2, 3, 1. Dobimo
 
@@ -223,8 +223,8 @@ $$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix
 4. (b) Desno stran premešamo enako: $Pb = (24;\ 8;\ 0)$. Navzdol: $y_1 = 24$, $y_2 = 8$, $y_3 = 0 - 0{,}25 \cdot 24 - 0{,}75 \cdot 8 = -12$.
 5. Navzgor: $I_3 = \frac{-12}{-4} = 3$, $I_2 = \frac{8 - 4 \cdot 3}{-2} = 2$, $I_1 = \frac{24 - 2 \cdot 2}{4} = 5$. Preizkus v vozlišču: $5 - 2 - 3 = 0$.
 6. (c) $Pb' = (24;\ 0;\ 0)$, zato $y_3 = -0{,}25 \cdot 24 = -6$. Sledi $I_3 = \frac{-6}{-4} = 1{,}5$, $I_2 = \frac{0 - 4 \cdot 1{,}5}{-2} = 3$, $I_1 = \frac{24 - 2 \cdot 3}{4} = 4{,}5$.
-7. (d) Zamenjavi sta dve, zato je $\det A = 4 \cdot (-2) \cdot (-4) = 32$. Vodilne poddeterminante prvotne matrike so $D_1 = 1$, $D_2 = 1 \cdot 2 - (-1) \cdot 4 = 6$ in $D_3 = 32$. Nobena ni $0$, zato razcep obstaja tudi brez zamenjav; pivotiranje je tu zaradi natančnosti.
-8. Odgovor: z obema viroma so tokovi $5$, $2$ in $3\,\mathrm{A}$, brez drugega vira $4{,}5$; $3$ in $1{,}5\,\mathrm{A}$.
+7. (d) Zamenjavi sta dve, zato je $\det A = 4 \cdot (-2) \cdot (-4) = 32$. Vodilne poddeterminante prvotne matrike so $D_1 = 1$, $D_2 = 1 \cdot 2 - (-1) \cdot 4 = 6$ in $D_3 = 32$. Nobena ni $0$, zato razcep obstaja tudi brez zamenjav.
+8. Odgovor: tokovi so $5$, $2$ in $3\,\mathrm{A}$, brez drugega vira pa $4{,}5$; $3$ in $1{,}5\,\mathrm{A}$.
 
 ### Primer 4: zdaj ti
 
@@ -245,16 +245,16 @@ $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$, relativna napaka rešitve je 
 :::premisli
 Izračunaj $\lVert A^{-1}\rVert$ in $\kappa(A)$ ter napiši odgovor analitiku.
 ---
-$\lVert A^{-1}\rVert = 10 + 10 = 20$, zato je $\kappa(A) = 3{,}1 \cdot 20 = 62$. Napaka je največ $62 \cdot 0{,}1\,\% = 6{,}2\,\%$. Izplačili naložb sta si preveč podobni, zato se drobna napaka cilja močno ojača.
+$\lVert A^{-1}\rVert = 10 + 10 = 20$, zato je $\kappa(A) = 3{,}1 \cdot 20 = 62$. Napaka je največ $62 \cdot 0{,}1\,\% = 6{,}2\,\%$. Naložbi izplačujeta preveč podobno.
 :::
 
 ## Pogoste napake
 
-- **»Matriko obrnem in pomnožim z desno stranjo.«** Na papirju je $x = A^{-1}b$ pravilno. Numerično pa izračun celotnega inverza stane približno trikrat več kot razcep in navadno prinese več zaokrožitvenih napak. Razcepi in dvakrat vstavi.
-- **Zamenjava vrstic brez desne strani.** Po pivotiranju kdo reši $Ly = b$ namesto $Ly = Pb$ in dobi rešitev drugega sistema. Vsaka zamenjava velja za vrstico v $A$, shranjene množitelje in $b$.
+- **»Matriko obrnem in pomnožim z desno stranjo.«** Formula $x = A^{-1}b$ je pravilna, a inverz stane približno trikrat več kot razcep in navadno prinese več napak. Razcepi in dvakrat vstavi.
+- **Zamenjava vrstic brez desne strani.** Po pivotiranju kdo reši $Ly = b$ namesto $Ly = Pb$ in dobi rešitev drugega sistema. Zamenjava velja za $A$, shranjene množitelje in $b$.
 - **Predznak množitelja v $L$.** Kdor vrstico »prišteje s $-2$«, v $L$ zapiše $-2$. V $L$ gre število, s katerim si **odštel** večkratnik, torej $2$. Preizkus: zmnožek $LU$ mora vrniti $A$.
 - **»Majhen ostanek pomeni majhno napako.«** Približek $(0;\ 2)$ v ponedeljkovem sistemu lakirnice zgreši desno stran le za $0{,}01$, prava rešitev pa je $(1;\ 1)$. Med ostankom in napako stoji $\kappa(A)$.
-- **»Brez diagonalne dominantnosti metoda divergira.«** Pogoj je zadosten, ne potreben. Če ni izpolnjen, konvergence le ne moreš obljubiti s tem izrekom. Včasih zadošča že zamenjava vrstnega reda enačb.
+- **»Brez diagonalne dominantnosti metoda divergira.«** Pogoj je zadosten, ne potreben; metoda lahko vseeno konvergira.
 
 ## Povzetek
 
@@ -263,7 +263,7 @@ $\lVert A^{-1}\rVert = 10 + 10 = 20$, zato je $\kappa(A) = 3{,}1 \cdot 20 = 62$.
 
 $$Ly = b, \qquad Ux = y$$
 
-- Razcep stane približno $\frac{2}{3}n^3$ operacij, vsaka nova desna stran približno $2n^2$.
+- Razcep stane okoli $\frac{2}{3}n^3$ operacij, nova desna stran okoli $2n^2$.
 - Za obrnljivo $A$ razcep brez zamenjav obstaja natanko tedaj, ko so vse vodilne poddeterminante $D_k \ne 0$.
 - **Delno pivotiranje** postavi na vrh največji element stolpca in da $PA = LU$; vedno uspe za obrnljivo matriko.
 - **Število občutljivosti** $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$ pove, kolikokrat se lahko ojača relativna napaka podatkov.
@@ -275,7 +275,7 @@ $$Ly = b, \qquad Ux = y$$
 Znati moraš povedati:
 
 - definicijo LU razcepa in reševanje sistema z njim, skupaj s številom operacij;
-- izrek o obstoju in enoličnosti LU razcepa za obrnljive matrike z dokazom;
+- izrek o obstoju in enoličnosti LU razcepa z dokazom;
 - zakaj in kako delno pivotiramo ter kaj pomeni $PA = LU$;
 - definicijo števila občutljivosti in dokaz ocene $\frac{\lVert\delta x\rVert}{\lVert x\rVert} \le \kappa(A)\frac{\lVert\delta b\rVert}{\lVert b\rVert}$;
 - predpisa Jacobijeve in Gauss-Seidlove metode;
@@ -283,34 +283,34 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Trije deli stroja ležijo v vrsti. Sosednja dela povezuje vzmet s togostjo $1\,\mathrm{kN/mm}$, na ogrodje pa so pritrjeni z vzmetmi $3$, $2$ in $3\,\mathrm{kN/mm}$. Nanje delujejo sile $2$, $4$ in $10\,\mathrm{kN}$ v isti smeri. Odmiki $x_1, x_2, x_3$ v milimetrih ustrezajo sistemu z matriko $A = \begin{pmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{pmatrix}$ in desno stranjo $b = (2;\ 4;\ 10)$. (a) Poišči LU razcep in odmike. (b) Naredi dva koraka Gauss-Seidlove metode iz $(0;\ 0;\ 0)$. (c) Utemelji, da Jacobijeva metoda konvergira. Izpelji oceno $e_k \le \frac{q^k}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$ in z njo določi število korakov, ki iz ničelnega začetka zagotovi napako pod $10^{-3}\,\mathrm{mm}$.
+Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogrodjem pa vsakega svoja vzmet: $3$, $2$ in $3\,\mathrm{kN/mm}$. Nanje delujejo sile $2$, $4$ in $10\,\mathrm{kN}$. Odmiki $x_1, x_2, x_3$ v milimetrih ustrezajo sistemu z matriko $A = \begin{pmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{pmatrix}$ in desno stranjo $b = (2;\ 4;\ 10)$. (a) Poišči LU razcep in odmike. (b) Naredi dva koraka Gauss-Seidlove metode iz $(0;\ 0;\ 0)$. (c) Utemelji, da Jacobijeva metoda konvergira. Izpelji oceno $e_k \le \frac{q^k}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$ in z njo določi število korakov, ki iz ničelnega začetka zagotovi napako pod $10^{-3}\,\mathrm{mm}$.
 
 **Rešitev:**
 
 1. (a) $\ell_{21} = -\frac{1}{4}$ in $u_{22} = 4 - \frac{1}{4} = \frac{15}{4}$. Nato $\ell_{32} = \frac{-1}{15/4} = -\frac{4}{15}$ in $u_{33} = 4 - \frac{4}{15} = \frac{56}{15}$.
-2. Element $\ell_{31}$ je $0$, nad diagonalo $U$ pa ostaneta $-1$ in $-1$.
+2. $\ell_{31} = 0$, nad diagonalo $U$ ostaneta $-1$ in $-1$.
 3. Navzdol: $y_1 = 2$, $y_2 = 4 + \frac{1}{4} \cdot 2 = 4{,}5$, $y_3 = 10 + \frac{4}{15} \cdot 4{,}5 = 11{,}2$.
 4. Navzgor: $x_3 = 11{,}2 \cdot \frac{15}{56} = 3$, $x_2 = (4{,}5 + 3) \cdot \frac{4}{15} = 2$, $x_1 = \frac{2 + 2}{4} = 1$.
 5. (b) Prvi korak: $x_1 = \frac{2}{4} = 0{,}5$, $x_2 = \frac{4 + 0{,}5 + 0}{4} = 1{,}125$, $x_3 = \frac{10 + 1{,}125}{4} = 2{,}78125$.
 6. Drugi korak: $x_1 = \frac{2 + 1{,}125}{4} = 0{,}78125$, $x_2 = \frac{4 + 0{,}78125 + 2{,}78125}{4} = 1{,}890625$, $x_3 = \frac{10 + 1{,}890625}{4} \approx 2{,}9727$.
-7. (c) Velja $4 > 1$, $4 > 2$ in $4 > 1$, zato je matrika strogo diagonalno dominantna in metoda konvergira. Največje razmerje je $q = \frac{2}{4} = 0{,}5$.
+7. (c) Ker je $4 > 1$, $4 > 2$ in $4 > 1$, je matrika strogo diagonalno dominantna in metoda konvergira; $q = \frac{2}{4} = 0{,}5$.
 8. Izpeljava: $e_0 \le \lVert x^{(0)} - x^{(1)}\rVert + e_1 \le \lVert x^{(1)} - x^{(0)}\rVert + q\,e_0$, zato $e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$. Upoštevamo še $e_k \le q^k e_0$.
 9. Prvi Jacobijev približek je $(0{,}5;\ 1;\ 2{,}5)$, zato je norma razlike $2{,}5$. Zahtevamo $5 \cdot 0{,}5^k < 10^{-3}$, torej $2^k > 5000$. Ker je $2^{12} = 4096$ in $2^{13} = 8192$, zadošča $k = 13$.
-10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; po dveh Gauss-Seidlovih korakih je največja napaka približno $0{,}22\,\mathrm{mm}$, Jacobijeva metoda pa zahtevano natančnost zagotovo doseže v $13$ korakih.
+10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; napaka po dveh Gauss-Seidlovih korakih je približno $0{,}22\,\mathrm{mm}$, Jacobi potrebuje $13$ korakov.
 
 ### Naloga 2
 
-Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrstic izračuna LU razcep. (a) Natančno navedi in dokaži izrek o obstoju in enoličnosti razcepa, ki ga mora zapisati v dokumentacijo. (b) Uporabnik pošlje matriko $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$. Utemelji, ali je napaka v matriki ali v postopku, in predlagaj popravek.
+Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrstic izračuna LU razcep. (a) Za dokumentacijo natančno navedi in dokaži izrek o obstoju in enoličnosti razcepa. (b) Uporabnik pošlje matriko $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$. Utemelji, ali je napaka v matriki ali v postopku, in predlagaj popravek.
 
 **Rešitev:**
 
 1. (a) Izrek: obrnljiva matrika $A$ velikosti $n \times n$ ima razcep $A = LU$ z enicami na diagonali $L$ natanko tedaj, ko je $D_k \ne 0$ za vse $k = 1, \dots, n$. Razcep je tedaj en sam.
-2. Potrebnost: za zgornje leve bloke velja $A_k = L_kU_k$ in $\det L_k = 1$, zato je $D_k = u_{11}\cdots u_{kk}$. Ker je $\det A = u_{11}\cdots u_{nn} \ne 0$, je tudi vsak $D_k \ne 0$.
-3. Zadostnost z indukcijo: $a_{11} = D_1 \ne 0$, zato je prvi korak mogoč. Po $k - 1$ korakih se $D_k$ ni spremenil in je enak $u_{11}\cdots u_{k-1,k-1}$, pomnoženo s $k$-tim pivotom. Pivot je zato $\frac{D_k}{D_{k-1}} \ne 0$ in korak je mogoč.
-4. Enoličnost: iz $L_1U_1 = L_2U_2$ dobimo $L_2^{-1}L_1 = U_2U_1^{-1}$. Matrika, ki je hkrati spodnje trikotna z enicami in zgornje trikotna, je identiteta. Zato $L_1 = L_2$ in $U_1 = U_2$.
-5. (b) Determinanta matrike je $0 \cdot 1 - 1 \cdot 1 = -1 \ne 0$, zato je obrnljiva in vsak sistem z njo ima natanko eno rešitev. Ker je $D_1 = 0$, razcep brez zamenjav po izreku ne obstaja.
+2. Potrebnost: za zgornje leve bloke velja $A_k = L_kU_k$ in $\det L_k = 1$, zato je $D_k = u_{11}\cdots u_{kk}$. Noben faktor ni $0$, ker je $\det A \ne 0$.
+3. Zadostnost z indukcijo: $a_{11} = D_1 \ne 0$. Koraki eliminacije $D_k$ ne spremenijo, zato je $k$-ti pivot $\frac{D_k}{D_{k-1}} \ne 0$ in korak je mogoč.
+4. Enoličnost: iz $L_1U_1 = L_2U_2$ dobimo $L_2^{-1}L_1 = U_2U_1^{-1}$. Spodnje trikotna matrika z enicami, ki je hkrati zgornje trikotna, je identiteta.
+5. (b) Determinanta je $0 \cdot 1 - 1 \cdot 1 = -1 \ne 0$, zato je matrika obrnljiva. Ker je $D_1 = 0$, razcep brez zamenjav ne obstaja.
 6. Po zamenjavi vrstic nastane $PA = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, kar je že zgornje trikotno; $L$ je identiteta.
-7. Odgovor: matrika je v redu, postopek pa premalo splošen. Funkcija naj uporablja delno pivotiranje in vrne še $P$.
+7. Odgovor: matrika je v redu, funkcija pa naj uporablja delno pivotiranje in vrne še $P$.
 
 ### Naloga 3
 
@@ -320,10 +320,10 @@ Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrsti
 
 1. (a) $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$ za obrnljivo $A$. Naj bo $Ax = b \ne 0$ in $A(x + \delta x) = b + \delta b$.
 2. Odštejemo: $\delta x = A^{-1}\delta b$, torej $\lVert\delta x\rVert \le \lVert A^{-1}\rVert\,\lVert\delta b\rVert$. Iz $\lVert b\rVert \le \lVert A\rVert\,\lVert x\rVert$ sledi $\frac{1}{\lVert x\rVert} \le \frac{\lVert A\rVert}{\lVert b\rVert}$. Zmnožek da $\frac{\lVert\delta x\rVert}{\lVert x\rVert} \le \kappa(A)\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
-3. (b) Ostanek je $r = b - A\hat{x} = (2 - 2;\ 2{,}01 - 2{,}02) = (0;\ -0{,}01)$, torej je res majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka izračuna $\frac{1}{1} = 1$, to je $100\,\%$.
+3. (b) Ostanek $r = b - A\hat{x} = (2 - 2;\ 2{,}01 - 2{,}02) = (0;\ -0{,}01)$ je res majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka $\frac{1}{1} = 1$, to je $100\,\%$.
 4. Razlog je $\kappa(A) = 404{,}01$. Ostanek je sprememba desne strani, zato ocena dovoljuje relativno napako do $404{,}01 \cdot \frac{0{,}01}{2{,}01} = 2{,}01$.
-5. (c) $\lVert B\rVert = 0{,}01$ in $\lVert B^{-1}\rVert = 100$, zato je $\kappa(B) = 0{,}01 \cdot 100 = 1$. To je najmanjša mogoča vrednost, saj je $1 = \lVert BB^{-1}\rVert \le \kappa(B)$.
-6. Odgovor: laboratorij se moti, ker majhen ostanek pri velikem $\kappa$ ne pove veliko. Moti se tudi fizik: determinanta $0{,}0001$ je posledica merskih enot, sistem pa je odlično pogojen.
+5. (c) $\lVert B\rVert = 0{,}01$ in $\lVert B^{-1}\rVert = 100$, zato je $\kappa(B) = 0{,}01 \cdot 100 = 1$. Manjši ne more biti, saj je $1 = \lVert BB^{-1}\rVert \le \kappa(B)$.
+6. Odgovor: motita se oba. Majhen ostanek pri velikem $\kappa$ ne pove veliko, determinanta $0{,}0001$ pa je le posledica merskih enot.
 
 ## Drugače: Na sliki
 
@@ -337,30 +337,28 @@ f: 4*x-200 | modra | 47,5 .. 65
 f: (100+x)/4 | zelena
 črta: 0; 0 -> 50; 0 -> 50; 37,5 -> 59,375; 37,5 -> 59,375; 39,84375 | oranžna debelo
 točka: 0; 0 | začetek | nad desno
-točka: 60; 40 | rešitev | desno | polno
+točka: 60; 40 | rešitev | pod desno | polno
 podnapis: Vsaka stopnica je popravek ene neznanke
 :::
 
-Stopnice so vse krajše, ker je prva premica strma, druga pa položna. To je diagonalna dominantnost v sliki. Če enačbi zamenjaš in iz položne premice računaš $T_1$, iz strme pa $T_2$, gredo stopnice navzven in približki pobegnejo.
-
-Jacobijeva metoda v istem koraku popravi obe koordinati, a obakrat gleda staro točko, zato potrebuje približno dvakrat toliko korakov.
+Stopnice so vse krajše, ker je prva premica strma, druga pa položna: to je diagonalna dominantnost na sliki. Če iz položne premice računaš $T_1$, iz strme pa $T_2$, gredo stopnice navzven in približki pobegnejo.
 
 ## Drugače: Uporaba v stroki
 
-- **Elektrotehnika.** Program za simulacijo vezij v vsakem časovnem koraku reši sistem za napetosti v vozliščih. Vezava se med računom ne spremeni, zato se pri linearnem vezju s stalnim korakom splača shraniti $L$ in $U$.
-- **Strojništvo.** Metoda končnih elementov razreže nosilec na majhne kose in sestavi togostno matriko. Ta je redka; pri milijonih neznank jo pogosto rešujejo iterativno.
-- **Računalništvo.** Pomembnost spletne strani je odvisna od pomembnosti strani, ki nanjo kažejo. Tak sistem ima neznank toliko kot strani, zato ga rešujejo s ponavljanjem preprostega koraka.
-- **Finance.** Pri izbiri naložb z zelo podobnim gibanjem je matrika slabo pogojena. Majhna sprememba ocenjenih donosov lahko predlagani portfelj obrne na glavo.
+- **Elektrotehnika.** Simulator vezij v vsakem časovnem koraku reši sistem za napetosti v vozliščih. Pri linearnem vezju s stalnim korakom shrani $L$ in $U$.
+- **Strojništvo.** Metoda končnih elementov razreže nosilec na majhne kose. Togostna matrika je redka, velike modele zato pogosto rešujejo iterativno.
+- **Računalništvo.** Pomembnost spletnih strani, ki kažejo druga na drugo, da ogromen sistem; rešujejo ga iterativno.
+- **Finance.** Pri naložbah s podobnim gibanjem je matrika slabo pogojena, zato je predlagani portfelj zelo občutljiv na oceno donosov.
 
 ## Drugače: Bolj natančno
 
-Matriko razstavimo na $A = M - N$, kjer je $M$ lahko obrnljiva. Iteracija $Mx^{(k+1)} = Nx^{(k)} + b$ ima za napako predpis
+Matriko razstavimo na $A = M - N$, kjer je $M$ lahko obrnljiva. Za napako iteracije $Mx^{(k+1)} = Nx^{(k)} + b$ velja
 
 $$\varepsilon^{(k+1)} = G\,\varepsilon^{(k)}, \qquad G = M^{-1}N$$
 
 Pri Jacobijevi metodi je $M$ diagonala matrike $A$, pri Gauss-Seidlovi njen spodnji trikotnik skupaj z diagonalo. Metoda konvergira iz vsakega začetka **natanko tedaj**, ko je spektralni radij $\rho(G)$, to je največja absolutna vrednost lastnih vrednosti, manjši od $1$. Norma je vedno vsaj $\rho(G)$, zato je pogoj $\lVert G\rVert = q < 1$ iz našega izreka samo zadosten.
 
-Za hale je Jacobijev $\rho \approx 0{,}458$, precej manj od $q = \frac{2}{3}$. Ocena s $q$ je torej varna, a pesimistična. Pri tridiagonalnih matrikah, kakršna je naša, velja še, da je Gauss-Seidlov spektralni radij kvadrat Jacobijevega: $0{,}458^2 \approx 0{,}21$. Zato en Gauss-Seidlov korak opravi delo dveh Jacobijevih.
+Za hale je Jacobijev $\rho \approx 0{,}458$, precej manj od $q = \frac{2}{3}$. Ocena s $q$ je varna, a pesimistična. Pri tridiagonalnih matrikah je Gauss-Seidlov spektralni radij kvadrat Jacobijevega, tu $0{,}458^2 \approx 0{,}21$. En Gauss-Seidlov korak zato opravi delo dveh Jacobijevih.
 
 ## Preveri se
 
@@ -385,16 +383,14 @@ točka: 12; -6 | B | pod | polno
 = 50 % | 1
 ~ 0,2 % | Napaka podatkov se ne prenese nespremenjena; ojača se lahko do $\kappa(A)$-krat.
 ~ 0,5 % | Pri pretvorbi odstotkov si se zmotil za faktor $100$: $250 \cdot 0{,}002 = 0{,}5$, kar je $50\,\%$.
-> $\kappa(A)\,\frac{\lVert\delta b\rVert}{\lVert b\rVert} = 250 \cdot 0{,}002 = 0{,}5$, torej do $50\,\%$. To je zgornja meja, dejanska napaka je lahko manjša.
+> $\kappa(A)\,\frac{\lVert\delta b\rVert}{\lVert b\rVert} = 250 \cdot 0{,}002 = 0{,}5$, torej do $50\,\%$.
 
 ? Zakaj pri računanju z zaokroževanjem v stolpcu izberemo po absolutni vrednosti največji pivot?
 - Ker je tako manj računskih operacij.
-~ Število operacij eliminacije ostane enako, iskanje pivota jih doda celo nekaj.
+~ Število operacij ostane enako, iskanje pivota doda še primerjave.
 + Ker so potem množitelji po absolutni vrednosti največ $1$ in podatkov drugih vrstic ne prekrijejo.
 - Ker se s tem zmanjša $\kappa(A)$ in sistem postane dobro pogojen.
-~ Zamenjava vrstic občutljivosti sistema ne spremeni. Pivotiranje prepreči dodatne napake postopka, slabe pogojenosti ne odpravi.
-- Ker mora biti $U$ diagonalno dominantna.
-~ To je pogoj za konvergenco iterativnih metod in se nanaša na $A$, ne na $U$.
+~ Zamenjava vrstic občutljivosti sistema ne spremeni. Pivotiranje omeji le napake postopka.
 > Pri majhnem pivotu so množitelji ogromni in zaokroževanje izbriše podatke drugih vrstic.
 
 ? V arhivu simulacije toplotnega toka so ostali le $L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$, $U = \begin{pmatrix} 2 & 1 \\ 0 & 4 \end{pmatrix}$ in rešitev $x = (1;\ 2)$. Kakšna je bila desna stran $b$ sistema $Ax = b$?
@@ -415,7 +411,7 @@ točka: 12; -6 | B | pod | polno
 + Uporabiš iterativno metodo, na primer Gauss-Seidlovo, in ustaviš, ko je ocena napake dovolj majhna.
 - Iterativna metoda ne pride v poštev, ker potrebuje začetni približek blizu rešitve.
 ~ To velja za Newtonovo metodo. Pri strogo diagonalno dominantni matriki je začetek poljuben.
-> En korak stane le nekaj milijonov operacij, konvergenco iz vsakega začetka zagotavlja stroga diagonalna dominantnost.
+> En korak stane le nekaj milijonov operacij, konvergenca pa je zagotovljena.
 
 :::simboli
 A | matrika sistema | | | koeficienti enačb
@@ -440,13 +436,9 @@ n | število neznank | | – |
 i | številka vrstice oziroma neznanke | | – |
 j | številka stolpca | | – |
 \kappa | število občutljivosti | \kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert | – | vedno vsaj $1$
-A^{-1} | inverzna matrika | | |
-\delta x | sprememba rešitve | \delta x = A^{-1}\delta b | |
-\delta b | sprememba (napaka) desne strani | | |
-x_i | $i$-ta komponenta rešitve | | |
-x_j | $j$-ta komponenta rešitve | | |
-x_i^{(k+1)} | nova vrednost neznanke $x_i$ | | |
-x_j^{(k)} | stara vrednost neznanke $x_j$ | | |
+\delta | sprememba (napaka) količine, ki stoji za oznako | | | $\delta x$ je sprememba rešitve
+x_i | $i$-ta neznanka | | | v oklepaju zgoraj je številka koraka
+x_j | $j$-ta neznanka | | | v oklepaju zgoraj je številka koraka
 k | številka koraka | | – |
 q | faktor zmanjšanja napake | | – | pri konvergenci $q < 1$
 e_k | napaka po $k$ korakih | e_k = \lVert x^{(k)} - x\rVert | |
@@ -454,8 +446,7 @@ e_{k+1} | napaka po $k+1$ korakih | e_{k+1} \le q\,e_k | |
 d | razlika zaporednih približkov | d = \lVert x^{(k+1)} - x^{(k)}\rVert | |
 T_1, T_2 | temperaturi notranjih točk plošče | | °C |
 I_1, I_2, I_3 | tokovi v vejah vezja | | A |
-\varepsilon^{(k)} | vektor napake po $k$ korakih | \varepsilon^{(k)} = x^{(k)} - x | |
-\varepsilon^{(k+1)} | vektor napake v naslednjem koraku | \varepsilon^{(k+1)} = G\,\varepsilon^{(k)} | |
+\varepsilon | vektor napake | | | v oklepaju zgoraj je številka koraka
 G | iteracijska matrika | G = M^{-1}N | |
 M | del matrike, ki ga obrnemo | A = M - N | |
 N | preostali del matrike | N = M - A | |
@@ -476,7 +467,7 @@ vrednost: 4*(-2)*(-4) | 32
 vrednost: 3.1*20 | 62
 resi: 4*x-y=2, -x+4*y-z=4, -y+4*z=10 | x, y, z | x=1, y=2, z=3
 vrednost: 4-4/15 | 56/15
-neenacba: 5000/2^k<1 | k | (log(5000)/log(2), oo)
+vrednost: ln(5000)/ln(2) | 12.29
 vrednost: 250*0.002*100 | 50
 vrednost: sqrt(2/(4*4.5)+2/(4.5*4.5)) | 0.458
 >>

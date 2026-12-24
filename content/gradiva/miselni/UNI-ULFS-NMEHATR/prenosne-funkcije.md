@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Statično in dinamično
+  - statični element: $y = Ku$, takoj
+  - dinamični zamuja: $T y' + y = Ku$
+- Prenosna funkcija
+  - $G(s) = \dfrac{Y(s)}{U(s)}$, začetni pogoji nič
+  - odvod postane množenje s $s$
+  - lastnost sistema, ne vhoda
+- Prvi red
+  - pol $-1/T$, ojačenje $K$
+  - po $T$ $63\,\%$, po $4T$ $98\,\%$
+  - napaka: »večji $K$ je hitrejši«
+- Drugi red
+  - pola $-\sigma \pm \mathrm{j}\omega_d$
+  - $\zeta < 1$: odziv zaniha
+  - prenihaj $M_p = e^{-\pi\sigma/\omega_d}$
+- Stabilnost
+  - omejen vhod da omejen izhod
+  - vsi poli imajo negativen realni del
+  - tretji red: še pogoj $a_2 a_1 > a_3 a_0$
+- Končna vrednost
+  - $y(\infty) = G(0)\,u_0$
+  - samo pri stabilnem sistemu
+- Vezave blokov
+  - zaporedno $G_1 G_2$, vzporedno $G_1 + G_2$
+  - povratna zveza: $\dfrac{G}{1 + GH}$
+  - novi poli rešijo $1 + GH = 0$

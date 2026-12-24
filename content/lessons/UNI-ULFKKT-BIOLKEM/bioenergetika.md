@@ -44,7 +44,9 @@ Reakcijo z $\Delta G < 0$ imenujemo **eksergona**, z $\Delta G > 0$ pa **endergo
 **Izpeljava.** V ravnotežju je $\Delta G = 0$ in $Q = K'$. Zato je $0 = \Delta G^{\circ\prime} + RT\ln K'$ oziroma
 $$\Delta G^{\circ\prime} = -RT\ln K'$$
 
-Za naš primer pri $298\,\mathrm{K}$ je $RT = 2{,}478\,\mathrm{kJ/mol}$ in $\Delta G^{\circ\prime} = -2{,}478 \cdot \ln 19 \approx -7{,}3\,\mathrm{kJ/mol}$. Pri $Q = 1$ je $\Delta G = -7{,}3$, pri $Q = 19$ je $0$ in pri $Q = 100$ je $+4{,}1\,\mathrm{kJ/mol}$. Predznak se ujema s tabelo.
+Za naš primer pri $298\,\mathrm{K}$ je $RT = 2{,}478\,\mathrm{kJ/mol}$ in
+$$\Delta G^{\circ\prime} = -2{,}478 \cdot \ln 19 \approx -7{,}3\,\mathrm{kJ/mol}.$$
+Pri $Q = 1$ je $\Delta G = -7{,}3$, pri $Q = 19$ je $0$ in pri $Q = 100$ je $+4{,}1\,\mathrm{kJ/mol}$. Predznak se ujema s tabelo.
 
 :::risba graf
 opis: Graf ΔG v kJ/mol v odvisnosti od desetiškega logaritma razmerja Q pri 298 K. Premica ima naklon 5,7 kJ/mol na desetiško enoto in pri Q = 1 vrednost {d} kJ/mol. Vodoravno os seka pri log Q = {-d/5,7:.2}, to je ravnotežje. V aplikaciji drsnik spreminja standardno vrednost.
@@ -147,7 +149,7 @@ točka: 165; 202 | H^+/H_2 −0,41 | levo
 točka: 165; 188 | NAD^+/NADH −0,32 | desno
 točka: 165; 173 | SO_4/HS^- −0,22 | levo
 točka: 165; 167 | piruvat/laktat −0,19 | desno
-točka: 165; 133 | Q/QH_2 +0,05 | levo
+točka: 165; 133 | ubikinon +0,05 | levo
 točka: 165; 102 | citokrom c +0,25 | desno
 točka: 165; 77 | nitrat/nitrit +0,42 | levo
 točka: 165; 18 | O_2/H_2O +0,82 | desno
@@ -176,7 +178,7 @@ Celica to izrablja. NADH in NADPH se razlikujeta le za eno fosfatno skupino in i
 
 ### Primer 1: vrečka krvi v transfuzijskem centru
 
-Laboratorij preverja koncentrat eritrocitov za transfuzijo. V sveži vrečki je v celicah $2{,}25\,\mathrm{mmol/L}$ ATP, $0{,}25\,\mathrm{mmol/L}$ ADP in $1{,}65\,\mathrm{mmol/L}$ fosfata. Po petih tednih hladne hrambe izmerijo $0{,}90$, $0{,}40$ in $6{,}0\,\mathrm{mmol/L}$. Koliko energije da mol ATP v eni in koliko v drugi, ko celice segrejemo na telesno temperaturo?
+Laboratorij preverja koncentrat eritrocitov za transfuzijo. V sveži vrečki je v celicah $2{,}25\,\mathrm{mmol/L}$ ATP, $0{,}25\,\mathrm{mmol/L}$ ADP in $1{,}65\,\mathrm{mmol/L}$ fosfata. Po petih tednih hladne hrambe izmerijo $0{,}90$; $0{,}40$ in $6{,}0\,\mathrm{mmol/L}$. Koliko energije da mol ATP v eni in koliko v drugi, ko celice segrejemo na telesno temperaturo?
 
 **Podatki:** sveža: $2{,}25$; $0{,}25$; $1{,}65\,\mathrm{mmol/L}$; stara: $0{,}90$; $0{,}40$; $6{,}0\,\mathrm{mmol/L}$ (ATP; ADP; $\mathrm{P_i}$); $\Delta G^{\circ\prime} = -30{,}5\,\mathrm{kJ/mol}$ (vzamemo, da velja tudi pri $37\,^\circ\mathrm{C}$); $T = 310\,\mathrm{K}$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$
 **Iščemo:** $\Delta G$ hidrolize v obeh vrečkah
@@ -187,10 +189,16 @@ $\Delta G = \Delta G^{\circ\prime} + RT\ln\dfrac{[\mathrm{ADP}][\mathrm{P_i}]}{[
 
 **Rešitev:**
 
-1. $RT = 8{,}314 \cdot 310\,\mathrm{J/mol} \approx 2{,}577\,\mathrm{kJ/mol}$; joule pretvorimo, ker je $\Delta G^{\circ\prime}$ v kilojoulih.
-2. Sveža: $Q = \dfrac{0{,}25 \cdot 10^{-3} \cdot 1{,}65 \cdot 10^{-3}}{2{,}25 \cdot 10^{-3}} \approx 1{,}83 \cdot 10^{-4}$. V števcu sta dve koncentraciji, zato se faktor $10^{-3}$ ne pokrajša v celoti.
-3. $\ln Q \approx -8{,}60$, torej $\Delta G = -30{,}5 + 2{,}577 \cdot (-8{,}60) \approx -52{,}7\,\mathrm{kJ/mol}$.
-4. Stara: $Q \approx 2{,}67 \cdot 10^{-3}$, $\ln Q \approx -5{,}93$, torej $\Delta G = -30{,}5 + 2{,}577 \cdot (-5{,}93) \approx -45{,}8\,\mathrm{kJ/mol}$.
+1. Izračun:
+   $$RT = 8{,}314 \cdot 310\,\mathrm{J/mol} \approx 2{,}577\,\mathrm{kJ/mol};$$
+   joule pretvorimo, ker je $\Delta G^{\circ\prime}$ v kilojoulih.
+2. Sveža:
+   $$Q = \dfrac{0{,}25 \cdot 10^{-3} \cdot 1{,}65 \cdot 10^{-3}}{2{,}25 \cdot 10^{-3}} \approx 1{,}83 \cdot 10^{-4}.$$
+   V števcu sta dve koncentraciji, zato se faktor $10^{-3}$ ne pokrajša v celoti.
+3. $\ln Q \approx -8{,}60$, torej
+   $$\Delta G = -30{,}5 + 2{,}577 \cdot (-8{,}60) \approx -52{,}7\,\mathrm{kJ/mol}.$$
+4. Stara: $Q \approx 2{,}67 \cdot 10^{-3}$, $\ln Q \approx -5{,}93$, torej
+   $$\Delta G = -30{,}5 + 2{,}577 \cdot (-5{,}93) \approx -45{,}8\,\mathrm{kJ/mol}.$$
 5. Odgovor: mol ATP da v sveži vrečki $52{,}7\,\mathrm{kJ}$, v stari $45{,}8\,\mathrm{kJ}$. ATP je v stari vrečki manj *in* vsak je vreden manj, zato črpalke v membrani teže vzdržujejo gradiente ionov.
 
 ### Primer 2: glukoza v grozdnem moštu
@@ -207,11 +215,19 @@ $\Delta G^{\circ\prime}_3 = \Delta G^{\circ\prime}_1 + \Delta G^{\circ\prime}_2$
 **Rešitev:**
 
 1. S fosfatom: $K'_1 = e^{-13{,}8/2{,}478} \approx 3{,}8 \cdot 10^{-3}$.
-2. Razmerje je $K'_1 \cdot [\mathrm{P_i}] = 3{,}8 \cdot 10^{-3} \cdot 1{,}0 \cdot 10^{-3} = 3{,}8 \cdot 10^{-6}$. Pretvorijo se le štiri molekule od milijona, meritev bi bila nemogoča.
-3. Z ATP: $\Delta G^{\circ\prime}_3 = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$ in $K'_3 = e^{16{,}7/2{,}478} \approx 846$.
+2. Razmerje je
+   $$K'_1 \cdot [\mathrm{P_i}] = 3{,}8 \cdot 10^{-3} \cdot 1{,}0 \cdot 10^{-3} = 3{,}8 \cdot 10^{-6}.$$
+   Pretvorijo se le štiri molekule od milijona, meritev bi bila nemogoča.
+3. Z ATP:
+   $$\Delta G^{\circ\prime}_3 = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$$
+   in $K'_3 = e^{16{,}7/2{,}478} \approx 845$.
 4. Ker je $K'_3$ velika, privzamemo, da zreagira skoraj vsa glukoza: G6P in ADP po $0{,}050$, ATP $0{,}95\,\mathrm{mmol/L}$.
-5. Preostala glukoza: $\dfrac{[\mathrm{G6P}][\mathrm{ADP}]}{K'_3[\mathrm{ATP}]} = \dfrac{0{,}050 \cdot 0{,}050}{846 \cdot 0{,}95} \approx 3{,}1 \cdot 10^{-6}\,\mathrm{mmol/L}$. Privzetek je bil upravičen.
-6. Delež: $\dfrac{3{,}1 \cdot 10^{-6}}{0{,}050} = 6{,}2 \cdot 10^{-5}$, torej $0{,}006\,\%$.
+5. Preostala glukoza:
+   $$\dfrac{[\mathrm{G6P}][\mathrm{ADP}]}{K'_3[\mathrm{ATP}]} = \dfrac{0{,}050 \cdot 0{,}050}{845 \cdot 0{,}95} \approx 3{,}1 \cdot 10^{-6}\,\mathrm{mmol/L}.$$
+   Privzetek je bil upravičen.
+6. Delež:
+   $$\dfrac{3{,}1 \cdot 10^{-6}}{0{,}050} = 6{,}2 \cdot 10^{-5},$$
+   torej $0{,}006\,\%$.
 7. Odgovor: brez ATP glukoza praktično ne zreagira, z njim je ostane le okoli $0{,}006\,\%$. Drugi encim G6P še sproti odstranjuje, zato nastali NADH zanesljivo pove, koliko glukoze je bilo v moštu.
 
 ### Primer 3: konj po dirki
@@ -231,13 +247,21 @@ $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime} = -RT\ln K'$, $\quad E = E
 
 **Rešitev:**
 
-1. Piruvat elektrone sprejme, zato je akceptor: $\Delta E^{\circ\prime} = -0{,}19 - (-0{,}32) = 0{,}13\,\mathrm{V}$.
-2. $\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}13 \approx -25{,}1\,\mathrm{kJ/mol}$.
+1. Piruvat elektrone sprejme, zato je akceptor:
+   $$\Delta E^{\circ\prime} = -0{,}19 - (-0{,}32) = 0{,}13\,\mathrm{V}.$$
+2. Izračun:
+   $$\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}13 \approx -25{,}1\,\mathrm{kJ/mol}.$$
 3. $\ln K' = 25{,}09/2{,}478 \approx 10{,}13$, torej $K' \approx 2{,}5 \cdot 10^{4}$.
-4. V ravnotežju je $K' = \dfrac{[\text{laktat}]}{[\text{piruvat}]} \cdot \dfrac{[\mathrm{NAD^+}]}{[\mathrm{NADH}]}$. Neznano razmerje je zato $K'$, deljen z laktat/piruvat.
+4. V ravnotežju je
+   $$K' = \dfrac{[\text{laktat}]}{[\text{piruvat}]} \cdot \dfrac{[\mathrm{NAD^+}]}{[\mathrm{NADH}]}.$$
+   Neznano razmerje je zato $K'$, deljen z laktat/piruvat.
 5. Mirovanje: $2{,}5 \cdot 10^{4} : 10 = 2500$. Po teku: $2{,}5 \cdot 10^{4} : 50 = 500$.
-6. Mirovanje: $E = -0{,}32 + \dfrac{2{,}478}{2 \cdot 96{,}485}\ln 2500 \approx -0{,}22\,\mathrm{V}$. Po teku: $E = -0{,}32 + 0{,}01284 \cdot \ln 500 \approx -0{,}24\,\mathrm{V}$.
-7. Preizkus: v ravnotežju mora imeti par piruvat/laktat enak potencial. Res je $-0{,}19 - 0{,}01284 \cdot \ln 10 \approx -0{,}22\,\mathrm{V}$.
+6. Mirovanje:
+   $$E = -0{,}32 + \dfrac{2{,}478}{2 \cdot 96{,}485}\ln 2500 \approx -0{,}22\,\mathrm{V}.$$
+   Po teku:
+   $$E = -0{,}32 + 0{,}01284 \cdot \ln 500 \approx -0{,}24\,\mathrm{V}.$$
+7. Preizkus: v ravnotežju mora imeti par piruvat/laktat enak potencial. Res je
+   $$-0{,}19 - 0{,}01284 \cdot \ln 10 \approx -0{,}22\,\mathrm{V}.$$
 8. Odgovor: $\Delta G^{\circ\prime} \approx -25\,\mathrm{kJ/mol}$, $K' \approx 2{,}5 \cdot 10^{4}$. Razmerje $\mathrm{NAD^+/NADH}$ pade s približno $2500$ na $500$, potencial z $-0{,}22$ na $-0{,}24\,\mathrm{V}$. Citosol je po teku petkrat bolj reduciran, ker NADH nastaja hitreje, kot ga mitohondriji oksidirajo.
 
 Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je diagnostično uporabna *sprememba* razmerja.
@@ -256,13 +280,15 @@ $K' = \dfrac{[\mathrm{Cr}][\mathrm{ATP}]}{[\mathrm{PCr}][\mathrm{ADP}]}$, $\quad
 **Rešitev:**
 
 1. $K' = e^{12{,}6/2{,}478} \approx 162$; ravnotežje je močno na strani ATP.
-2. Mirovanje: $[\mathrm{ADP}] = \dfrac{9 \cdot 8{,}2}{33 \cdot 162} \approx 0{,}014\,\mathrm{mmol/L}$.
+2. Mirovanje:
+   $$[\mathrm{ADP}] = \dfrac{9 \cdot 8{,}2}{33 \cdot 162} \approx 0{,}014\,\mathrm{mmol/L}.$$
 3. Izračunaj vrednost po naporu in razloži meritev:
 
 :::premisli
 Koliko je ADP po naporu in zakaj je ATP ostal pri $8{,}2\,\mathrm{mmol/L}$?
 ---
-$[\mathrm{ADP}] = \dfrac{25 \cdot 8{,}2}{17 \cdot 162} \approx 0{,}074\,\mathrm{mmol/L}$, približno petkrat več. ATP se je spremenil le za okoli $0{,}06\,\mathrm{mmol/L}$, kar je pod natančnostjo meritve. Vsak porabljeni ATP je sproti obnovil fosfokreatin, ki stoji na lestvici višje. Fosfokreatina je izginilo $16\,\mathrm{mmol/L}$ in prav toliko je zraslo fosfata: s $4$ na $20$. Uvodna tabela je razložena.
+$$[\mathrm{ADP}] = \dfrac{25 \cdot 8{,}2}{17 \cdot 162} \approx 0{,}074\,\mathrm{mmol/L},$$
+približno petkrat več. ATP se je spremenil le za okoli $0{,}06\,\mathrm{mmol/L}$, kar je pod natančnostjo meritve. Vsak porabljeni ATP je sproti obnovil fosfokreatin, ki stoji na lestvici višje. Fosfokreatina je izginilo $16\,\mathrm{mmol/L}$ in prav toliko je zraslo fosfata: s $4$ na $20$. Uvodna tabela je razložena.
 :::
 
 ## Pogoste napake
@@ -310,12 +336,22 @@ Pri zapori koronarne arterije srčni mišici zmanjka kisika. V zdravi celici je 
 
 **Rešitev:**
 
-1. $RT = 2{,}577\,\mathrm{kJ/mol}$. Zdrava celica: $Q = \dfrac{0{,}05 \cdot 10^{-3} \cdot 1 \cdot 10^{-3}}{10 \cdot 10^{-3}} = 5 \cdot 10^{-6}$, $\ln Q \approx -12{,}21$.
-2. $\Delta G = -30{,}5 - 2{,}577 \cdot 12{,}21 \approx -62{,}0\,\mathrm{kJ/mol}$.
-3. Brez pretoka: $Q = \dfrac{0{,}20 \cdot 10^{-3} \cdot 15 \cdot 10^{-3}}{5 \cdot 10^{-3}} = 6 \cdot 10^{-4}$, $\ln Q \approx -7{,}42$, $\Delta G \approx -49{,}6\,\mathrm{kJ/mol}$.
-4. Sklopitev: skupna $\Delta G$ je $2RT\ln(c_2/c_1) + \Delta G_\text{ATP}$. Črpalka se ustavi, ko je vsota nič, zato je $\ln(c_2/c_1)_\text{max} = \dfrac{-\Delta G_\text{ATP}}{2RT}$.
-5. Zdrava celica: $\dfrac{61{,}96}{5{,}155} \approx 12{,}02$, razmerje $\approx 1{,}7 \cdot 10^{5}$, najnižje $c_1 \approx 0{,}006\,\mathrm{\mu mol/L}$.
-6. Brez pretoka: $\dfrac{49{,}62}{5{,}155} \approx 9{,}63$, razmerje $\approx 1{,}5 \cdot 10^{4}$, najnižje $c_1 \approx 0{,}066\,\mathrm{\mu mol/L}$.
+1. $RT = 2{,}577\,\mathrm{kJ/mol}$. Zdrava celica:
+   $$Q = \dfrac{0{,}05 \cdot 10^{-3} \cdot 1 \cdot 10^{-3}}{10 \cdot 10^{-3}} = 5 \cdot 10^{-6},$$
+   $\ln Q \approx -12{,}21$.
+2. Izračun:
+   $$\Delta G = -30{,}5 - 2{,}577 \cdot 12{,}21 \approx -62{,}0\,\mathrm{kJ/mol}.$$
+3. Brez pretoka:
+   $$Q = \dfrac{0{,}20 \cdot 10^{-3} \cdot 15 \cdot 10^{-3}}{5 \cdot 10^{-3}} = 6 \cdot 10^{-4},$$
+   $\ln Q \approx -7{,}42$, $\Delta G \approx -49{,}6\,\mathrm{kJ/mol}$.
+4. Sklopitev: skupna $\Delta G$ je $2RT\ln(c_2/c_1) + \Delta G_\text{ATP}$. Črpalka se ustavi, ko je vsota nič, zato je
+   $$\ln(c_2/c_1)_\text{max} = \dfrac{-\Delta G_\text{ATP}}{2RT}.$$
+5. Zdrava celica:
+   $$\dfrac{61{,}96}{5{,}155} \approx 12{,}02,$$
+   razmerje $\approx 1{,}7 \cdot 10^{5}$, najnižje $c_1 \approx 0{,}006\,\mathrm{\mu mol/L}$.
+6. Brez pretoka:
+   $$\dfrac{49{,}62}{5{,}155} \approx 9{,}63,$$
+   razmerje $\approx 1{,}5 \cdot 10^{4}$, najnižje $c_1 \approx 0{,}066\,\mathrm{\mu mol/L}$.
 7. Za $0{,}1\,\mathrm{\mu mol/L}$ je potrebno razmerje $10^{4}$, torej $2 \cdot 2{,}577 \cdot \ln 10^{4} \approx 47{,}5\,\mathrm{kJ}$ na mol ATP.
 8. Odgovor: na voljo je $62{,}0$ oziroma $49{,}6\,\mathrm{kJ/mol}$. V zdravem srcu je rezerve okoli $14{,}5\,\mathrm{kJ/mol}$, brez kisika le še okoli $2$. Polovica ATP je še v celici, pa črpalka dela tik ob meji. Srce se slabše sprošča, še preden ATP zmanjka. Odloča razmerje $[\mathrm{ATP}]/([\mathrm{ADP}][\mathrm{P_i}])$, ne količina ATP.
 
@@ -327,7 +363,11 @@ Natančno navedi, kdaj velja $\Delta G^{\circ\prime}$, izpelji zvezo z ravnotež
 
 1. $\Delta G^{\circ\prime}$ velja za topljence s koncentracijo $1\,\mathrm{mol/L}$ pri pH $7$ in navedeni temperaturi (navadno $25\,^\circ\mathrm{C}$); aktivnosti vode in $\mathrm{H^+}$ sta všteti v vrednost.
 2. $\Delta G = \Delta G^{\circ\prime} + RT\ln Q$. V ravnotežju je $\Delta G = 0$ in $Q = K'$, od tod $\Delta G^{\circ\prime} = -RT\ln K'$.
-3. $G$ je funkcija stanja, zato je $\Delta G^{\circ\prime}_3 = \Delta G^{\circ\prime}_1 + \Delta G^{\circ\prime}_2$. Vstavimo točko 2: $-RT\ln K'_3 = -RT(\ln K'_1 + \ln K'_2)$, torej $K'_3 = K'_1 K'_2$.
+3. $G$ je funkcija stanja, zato je
+   $$\Delta G^{\circ\prime}_3 = \Delta G^{\circ\prime}_1 + \Delta G^{\circ\prime}_2.$$
+   Vstavimo točko 2:
+   $$-RT\ln K'_3 = -RT(\ln K'_1 + \ln K'_2),$$
+   torej $K'_3 = K'_1 K'_2$.
 4. Encim iz reakcije izide nespremenjen. Začetno in končno stanje sta ista, zato sta ista tudi $\Delta G^{\circ\prime}$ in $K'$.
 5. Odgovor: ravnotežnega izkoristka encim ne poveča, le prej ga dosežemo. Izkoristek povečamo s presežkom cenejšega substrata, sprotnim odvzemanjem produkta ali sklopitvijo z eksergono reakcijo, npr. z obnavljanjem ATP iz PEP.
 
@@ -338,9 +378,12 @@ V blatu na dnu jezera bakterije oksidirajo organske snovi. Elektrone iz NADH naj
 **Rešitev:**
 
 1. Vsak NADH odda dva elektrona, $z = 2$.
-2. Kisik: $\Delta E^{\circ\prime} = 0{,}815 + 0{,}32 = 1{,}135\,\mathrm{V}$, $\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 1{,}135 \approx -219\,\mathrm{kJ/mol}$.
-3. Nitrat: $\Delta E^{\circ\prime} = 0{,}42 + 0{,}32 = 0{,}74\,\mathrm{V}$, $\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}74 \approx -143\,\mathrm{kJ/mol}$.
-4. Sulfat: $\Delta E^{\circ\prime} = -0{,}22 + 0{,}32 = 0{,}10\,\mathrm{V}$, $\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}10 \approx -19{,}3\,\mathrm{kJ/mol}$.
+2. Kisik: $\Delta E^{\circ\prime} = 0{,}815 + 0{,}32 = 1{,}135\,\mathrm{V}$,
+   $$\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 1{,}135 \approx -219\,\mathrm{kJ/mol}.$$
+3. Nitrat: $\Delta E^{\circ\prime} = 0{,}42 + 0{,}32 = 0{,}74\,\mathrm{V}$,
+   $$\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}74 \approx -143\,\mathrm{kJ/mol}.$$
+4. Sulfat: $\Delta E^{\circ\prime} = -0{,}22 + 0{,}32 = 0{,}10\,\mathrm{V}$,
+   $$\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}10 \approx -19{,}3\,\mathrm{kJ/mol}.$$
 5. Zgornja meja za ATP: $219/50 \approx 4{,}4$; $143/50 \approx 2{,}9$; $19{,}3/50 \approx 0{,}4$ mola na mol NADH. Pri sulfatu en NADH ne plača niti enega ATP; bakterija mora energijo več prenosov najprej zbrati, kar zmore z gradientom ionov čez membrano.
 6. Plasti: kdor uporablja akceptor z bolj pozitivnim $E^{\circ\prime}$, dobi iz iste hrane več ATP, hitreje raste in tekmece izrine. Zato se akceptorji porabijo po vrsti od kisika prek nitrata do sulfata. Pri tem dejanski potenciali ob koncentracijah v blatu nekoliko odstopajo, vrstni red pa ostane.
 7. Čistilna naprava: ob kisiku bi iste bakterije elektrone oddajale kisiku, ker je to energijsko ugodneje, nitrat pa bi ostal v vodi. Bazen zato mešajo brez zraka.
@@ -350,11 +393,15 @@ V blatu na dnu jezera bakterije oksidirajo organske snovi. Elektrone iz NADH naj
 Postopek za vsako vprašanje »ali v teh pogojih teče«:
 
 1. Zapiši enačbo in jo sestavi iz znanih delnih reakcij. Zgled iz biotehnologije: ATP v reaktorju obnavljamo s PEP, torej PEP + ADP → piruvat + ATP.
-2. Seštej standardne vrednosti. Pri obrnjeni reakciji obrni predznak: $-61{,}9 + 30{,}5 = -31{,}4\,\mathrm{kJ/mol}$.
+2. Seštej standardne vrednosti. Pri obrnjeni reakciji obrni predznak:
+   $$-61{,}9 + 30{,}5 = -31{,}4\,\mathrm{kJ/mol}.$$
 3. Izračunaj $K' = e^{31{,}4/2{,}478} \approx 3 \cdot 10^{5}$. Samo ta vrednost pove, kje se reakcija ustavi.
 4. Zapiši $Q$ v $\mathrm{mol/L}$, brez vode in $\mathrm{H^+}$. V reaktorju je razmerje piruvat/PEP $10$ in ATP/ADP $100$, zato je $Q = 1000$.
-5. $RT\ln Q = 2{,}478 \cdot \ln 1000 \approx 17{,}1\,\mathrm{kJ/mol}$.
-6. $\Delta G = -31{,}4 + 17{,}1 = -14{,}3\,\mathrm{kJ/mol}$. Predznak je negativen, obnavljanje še teče.
+5. Izračun:
+   $$RT\ln Q = 2{,}478 \cdot \ln 1000 \approx 17{,}1\,\mathrm{kJ/mol}.$$
+6. Izračun:
+   $$\Delta G = -31{,}4 + 17{,}1 = -14{,}3\,\mathrm{kJ/mol}.$$
+   Predznak je negativen, obnavljanje še teče.
 7. Presodi: $Q = 1000$ je manj kot $3 \cdot 10^{5}$, kar pove isto brez logaritma.
 
 Pri redoks reakcijah točko 2 zamenjaj z $\Delta E^{\circ\prime}$ in $-zF\,\Delta E^{\circ\prime}$, vse drugo ostane enako.
@@ -424,25 +471,17 @@ točka: 2; 0
 > $\Delta E^{\circ\prime} = 0{,}50 - 0{,}28 = 0{,}22\,\mathrm{V}$ in $z = 1$, zato je $\Delta G^{\circ\prime} \approx -21\,\mathrm{kJ/mol}$. Vitamin C se porablja namesto vitamina E.
 
 :::simboli
-\Delta G | sprememba Gibbsove proste energije | \Delta G = \Delta G^{\circ\prime} + RT\ln Q | kJ/mol | pri dejanskih koncentracijah
-\Delta G^{\circ\prime} | biokemijska standardna sprememba proste energije | \Delta G^{\circ\prime} = -RT\ln K' | kJ/mol | pH 7, topljenci 1 mol/L
-\Delta G^{\circ\prime}_1, \Delta G^{\circ\prime}_2 | standardni spremembi delnih reakcij | | kJ/mol
-\Delta G^{\circ\prime}_3 | standardna sprememba skupne reakcije | \Delta G^{\circ\prime}_3 = \Delta G^{\circ\prime}_1 + \Delta G^{\circ\prime}_2 | kJ/mol
+\Delta G | sprememba Gibbsove proste energije (z $^{\circ\prime}$: biokemijska standardna, pH 7) | \Delta G = \Delta G^{\circ\prime} + RT\ln Q | kJ/mol | indeksi 1, 2, 3 označujejo reakcije
 Q | razmerje koncentracij produktov in reaktantov | | – | koncentracije v mol/L
-K' | ravnotežna konstanta pri pH 7 | K' = e^{-\Delta G^{\circ\prime}/(RT)} | –
-K'_1, K'_2 | ravnotežni konstanti delnih reakcij | | –
-K'_3 | ravnotežna konstanta skupne reakcije | K'_3 = K'_1 \cdot K'_2 | –
+K | ravnotežna konstanta (z $'$: pri pH 7) | K' = e^{-\Delta G^{\circ\prime}/(RT)} | – | indeksi 1, 2, 3 označujejo reakcije
 R | splošna plinska konstanta | | J/(mol\,K)
 T | temperatura | | K
-E | redukcijski potencial pri dejanskem razmerju | E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{oks}]}{[\mathrm{red}]} | V
-E^{\circ\prime} | standardni redukcijski potencial pri pH 7 | | V
-\Delta E^{\circ\prime} | razlika standardnih potencialov | \Delta E^{\circ\prime} = E^{\circ\prime}_\text{akceptor} - E^{\circ\prime}_\text{donor} | V
-E^{\circ\prime}_\text{akceptor} | potencial para, ki elektrone sprejme | | V
-E^{\circ\prime}_\text{donor} | potencial para, ki elektrone odda | | V
+c_1 | koncentracija iona v citosolu | | mol/L
+c_2 | koncentracija iona v sarkoplazemskem retikulumu | | mol/L
+E | redukcijski potencial (z $^{\circ\prime}$: standardni pri pH 7) | E = E^{\circ\prime} + \frac{RT}{zF}\ln\frac{[\mathrm{oks}]}{[\mathrm{red}]} | V
+\Delta E | razlika potencialov akceptorja in donorja | | V | akceptor minus donor
 z | število prenesenih elektronov | | –
 F | Faradayeva konstanta | | C/mol
-[\mathrm{oks}] | koncentracija oksidirane oblike | | mol/L
-[\mathrm{red}] | koncentracija reducirane oblike | | mol/L
 J_+ | tok reakcije naprej | | mol/(L\,s)
 J_- | tok reakcije nazaj | | mol/(L\,s)
 e | osnova naravnega logaritma | | –
@@ -453,12 +492,12 @@ vrednost: -2.478*ln(19) | -7.3
 vrednost: 0.25*1.65/2.25*10^-3 | 1.83*10^-4
 vrednost: -30.5+2.577*ln(1.8333*10^-4) | -52.7
 vrednost: -30.5+2.577*ln(0.4*6/0.9*10^-3) | -45.8
-vrednost: exp(16.7/2.478) | 846
-vrednost: 0.05*0.05/(846*0.95) | 3.1*10^-6
+vrednost: exp(16.7/2.478) | 844.97
+vrednost: 0.05*0.05/(845*0.95) | 3.1*10^-6
 vrednost: -2*96.485*0.13 | -25.1
 vrednost: -0.32+2.478/(2*96.485)*ln(2500) | -0.22
 vrednost: -0.32+2.478/(2*96.485)*ln(500) | -0.24
-vrednost: exp(12.6/2.478) | 162
+vrednost: exp(12.6/2.478) | 161.5
 vrednost: 9*8.2/(33*162) | 0.014
 vrednost: 25*8.2/(17*162) | 0.074
 vrednost: -30.5+2.577*ln(5*10^-6) | -62.0

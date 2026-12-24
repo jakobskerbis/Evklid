@@ -1,0 +1,32 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Utripajoča moč
+  - $p = u\,i$, dvojna frekvenca
+  - delovna moč je povprečje: $P = UI\cos\varphi$
+  - navidezna $S = UI$, jalova $Q = UI\sin\varphi$
+- Digitalno merjenje
+  - povprečje produktov vzorcev
+  - celo število period
+  - velja tudi za nesinusni tok
+- Vatmeter
+  - tokovna veja zaporedno, napetostna vzporedno
+  - $P = k_W\,\alpha$
+  - napaka: območje izbrano po odklonu
+- Trifazni sistem
+  - $P = \sqrt{3}\,U_L I\cos\varphi$ za simetrično breme
+  - štirje vodniki: trije vatmetri
+- Blondelov izrek
+  - $N$ vodnikov, $N - 1$ vatmetrov
+  - razlog: vsota tokov je nič
+- Aronova vezava
+  - $P = P_1 + P_3$, algebrsko
+  - $Q = \sqrt{3}\,(P_3 - P_1)$, samo simetrično
+  - nad $60^\circ$ en odčitek negativen
+- Števec energije
+  - $1\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ}$
+  - $P = \dfrac{n}{c\,t}$, čas v urah
+- Tokovni transformator
+  - odčitek pomnoži s prestavo
+  - kotni pogrešek: $e \approx \delta\tan\varphi$

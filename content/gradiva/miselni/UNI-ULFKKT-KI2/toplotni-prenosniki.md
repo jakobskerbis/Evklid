@@ -1,0 +1,25 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Bilanca tokov
+  - $\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2})$, enako za hladni tok
+  - $C = \dot{m}c_p$ v W/K
+  - ne pove velikosti prenosnika
+- Razlika vzdolž cevi
+  - od konca do konca se spreminja
+  - majhna razlika zahteva več površine
+- Logaritemska srednja razlika
+  - $\Phi = UA\,\Delta T_\mathrm{ln}$
+  - $\Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$
+  - napaka: aritmetična sredina da premajhno površino
+- Pogoji izpeljave
+  - stacionarno, brez izgub
+  - stalna $U$ in $c_p$
+- Sotok in protitok
+  - protitok ima večjo $\Delta T_\mathrm{ln}$
+  - le v protitoku hladna izstopi toplejša
+  - pri kondenzaciji pare smer ni pomembna
+- Obloge in popravki
+  - faktor mašenja $R_f$ zmanjša $U$
+  - križni tok: popravni faktor $F \le 1$

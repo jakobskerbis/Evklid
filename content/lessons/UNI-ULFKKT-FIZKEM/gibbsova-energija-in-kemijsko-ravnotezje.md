@@ -56,7 +56,7 @@ $$\Delta G = \Delta H - T\,\Delta S.$$
 
 V zadnjih dveh vrsticah se predznak zamenja pri temperaturi $T = \Delta H/\Delta S$, če sta $\Delta H$ in $\Delta S$ v tem območju približno stalni.
 
-Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Pri telesni temperaturi je $\Delta G^\circ = 418 - 310{,}15 \cdot 1{,}25 = 30{,}3\,\mathrm{kJ/mol}$, zato ostane zvita. Pri $418/1{,}25 = 334{,}4\,\mathrm{K}$, torej pri $61\,^\circ\mathrm{C}$, je razvite in zvite oblike enako. Dve veliki števili se skoraj izničita, zato že nekaj stopinj odloči o obliki molekule.
+Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Pri telesni temperaturi je $\Delta G^\circ = 418 - 310{,}15 \cdot 1{,}25 = 30{,}3\,\mathrm{kJ/mol}$, zato ostane zvita. Pri $418/1{,}25 = 334{,}4\,\mathrm{K}$, torej pri $61\,^\circ\mathrm{C}$, je razvite in zvite oblike enako. Dve veliki števili se skoraj izničita, zato že nekaj stopinj odloči o obliki molekule. Iz istega razloga je rezultat občutljiv na napake: če entropijo določiš le za odstotek narobe, se $\Delta G^\circ$ pri telesni temperaturi spremeni za skoraj $4\,\mathrm{kJ/mol}$.
 
 :::premisli
 Zakaj povišana temperatura podpre ravno razvito obliko, čeprav se pri tem trga veliko vezi in je $\Delta H^\circ$ močno pozitivna?
@@ -121,7 +121,9 @@ podnapis: Dolina G(ξ) pri d = {d} kJ/mol; dno je pri ξ = {1/(1+exp(d/2,48)):.2
 
 Črtkana daljica bi veljala, če se A in B ne bi mešala. Mešanje zniža $G$, zato krivulja visi pod njo in ima dno **vmes**. Razlika višin krajišč je $\Delta_\mathrm{r}G^\circ$ (samo ena številka za vso reakcijo), naklon v izbrani točki pa $\Delta_\mathrm{r}G$ (drugačen pri vsaki sestavi). Levo od dna je naklon negativen in reakcija teče v desno, desno od dna je pozitiven in teče nazaj.
 
-V aplikaciji premakni drsnik z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: povsem popolne pretvorbe v raztopini ali plinu ni.
+V aplikaciji premakni drsnik z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: popolne pretvorbe v raztopini ali plinu ni.
+
+Lego dna lahko tudi izračunamo. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
 
 Na dnu je naklon $0$ in sestava ravnotežna, $Q = K$. Iz zadnje enačbe dobimo
 
@@ -155,6 +157,8 @@ $G$ je funkcija stanja, zato se pri seštevanju reakcij $\Delta_\mathrm{r}G^\cir
 
 *Hitro preverjanje:* ali zadošča, da reakciji potekata v isti posodi vsaka zase? Odgovor: ne; brez skupne snovi vsaka teče k svojemu ravnotežju.
 
+Drugi način, da neugoden korak steče, je odstranjevanje produkta. Če ga naslednja reakcija, membrana ali izločanje sproti odnaša, ostane $Q$ pod $K$. Živa celica zato ni v ravnotežju, temveč v ustaljenem stanju: koncentracije se ne spreminjajo, skozi vsak korak pa ves čas teče snov. Ko bi vse reakcije dosegle $\Delta_\mathrm{r}G = 0$, celica ne bi mogla več opravljati dela.
+
 ### 8. Konstanta in temperatura
 
 **Izpeljava.** Delimo $\Delta_\mathrm{r}G^\circ = -RT\ln K$ z $-RT$ in upoštevamo $\Delta_\mathrm{r}G^\circ = \Delta_\mathrm{r}H^\circ - T\Delta_\mathrm{r}S^\circ$:
@@ -173,7 +177,7 @@ $$\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_\mathrm{r}H^\circ}{RT^2}$$
 
 $$\ln\frac{K_2}{K_1} = -\frac{\Delta_\mathrm{r}H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).$$
 
-Predznak entalpije določi smer: pri endotermni reakciji $K$ s temperaturo raste, pri eksotermni pada. Iz konstant pri dveh temperaturah dobimo entalpijo brez kalorimetra.
+Predznak entalpije določi smer: pri endotermni reakciji $K$ s temperaturo raste, pri eksotermni pada. Iz konstant pri dveh temperaturah dobimo entalpijo brez kalorimetra. Pri tem ne pozabi na predpostavko: na razponu nekaj deset kelvinov je običajno dobra, na razponu nekaj sto kelvinov daje le oceno.
 
 *Hitro preverjanje:* kaj stori $K$ pri reakciji z $\Delta_\mathrm{r}H^\circ = 0$? Odgovor: od temperature ni odvisna.
 
@@ -415,8 +419,8 @@ točka: 0,95; -2,392 | P | levo | zelena
 ? Obratno vprašanje: konstanta vezave protitelesa se med $25\,^\circ\mathrm{C}$ in $35\,^\circ\mathrm{C}$ podvoji. Kolikšna je $\Delta_\mathrm{r}H^\circ$ v $\mathrm{kJ/mol}$?
 = 52,9 kJ/mol | 0,5
 ~ -52,9 | Predznak: če $K$ s temperaturo raste, je reakcija endotermna.
-~ 0,058 | V $1/T$ si vstavil logaritem prav, a uporabil $10\,\mathrm{K}$ kot $1/10$. Izračunaj razliko obratnih temperatur.
-~ 0,4 | V $1/T$ si vstavil Celzijeve stopinje; uporabi $298{,}15\,\mathrm{K}$ in $308{,}15\,\mathrm{K}$.
+~ 0,058 | Delil si z $1/(10\,\mathrm{K})$, torej z obratno vrednostjo razlike. Potrebuješ razliko obratnih temperatur.
+~ 0,50 | V $1/T$ si vstavil Celzijeve stopinje; uporabi $298{,}15\,\mathrm{K}$ in $308{,}15\,\mathrm{K}$.
 > $\Delta_\mathrm{r}H^\circ = \dfrac{8{,}314 \cdot \ln 2}{1/298{,}15 - 1/308{,}15} = \dfrac{5{,}763}{1{,}088 \cdot 10^{-4}} = 5{,}29 \cdot 10^{4}\,\mathrm{J/mol}$.
 
 ? V zobni sklenini lahko fluorid zamenja hidroksid: $\mathrm{Ca_5(PO_4)_3OH(s) + F^-(aq) \rightleftharpoons Ca_5(PO_4)_3F(s) + OH^-(aq)}$. Vzemi $K = 7$. V slini je $[\mathrm{OH^-}] = 1 \cdot 10^{-7}\,\mathrm{mol/L}$, po umivanju zob $[\mathrm{F^-}] = 2 \cdot 10^{-5}\,\mathrm{mol/L}$. Kaj sledi?
@@ -438,18 +442,13 @@ U | notranja energija | | kJ
 p | tlak | | bar
 V | prostornina | | L
 w' | neprostorninsko delo, ki ga prejme sistem | w' \ge \Delta G | kJ | negativno, če sistem delo odda
-\Delta | sprememba (končno minus začetno stanje) | | 
-\Delta G | sprememba Gibbsove energije | \Delta G = \Delta H - T\,\Delta S | kJ
-\Delta H | sprememba entalpije | | kJ
-\Delta S | sprememba entropije | | J/K
-\Delta_\mathrm{r}G | reakcijska Gibbsova energija | \Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q | kJ/mol | naklon $G(\xi)$ pri dani sestavi
-\Delta_\mathrm{r}G^\circ | standardna reakcijska Gibbsova energija | \Delta_\mathrm{r}G^\circ = -RT\ln K | kJ/mol
-\Delta_\mathrm{r}H^\circ | standardna reakcijska entalpija | | kJ/mol
-\Delta_\mathrm{r}S^\circ | standardna reakcijska entropija | | J\,mol^{-1}\,K^{-1}
-\Delta_\mathrm{f}G_i^\circ | standardna tvorbena Gibbsova energija snovi $i$ | | kJ/mol | za elemente v najstabilnejši obliki 0
+\Delta | sprememba (končno minus začetno stanje) | |
+\Delta_\mathrm{r} | sprememba na mol zapisane reakcije | | | $\Delta_\mathrm{r}G$: naklon $G(\xi)$; znak $^\circ$ pomeni standardno stanje
+\Delta_\mathrm{f} | sprememba pri tvorbi snovi iz elementov | | | za elemente v najstabilnejši obliki 0
+C_p | toplotna kapaciteta pri stalnem tlaku | | J\,mol^{-1}\,K^{-1} | $\Delta_\mathrm{r}C_p$: razlika produkti minus reaktanti
+e | osnova naravnega logaritma | | –
 \nu_i | stehiometrično število snovi $i$ | | – | produkti plus, reaktanti minus
 \mu_i | kemijski potencial snovi $i$ | \mu_i = \mu_i^\circ + RT\ln a_i | kJ/mol
-\mu_i^\circ | standardni kemijski potencial | | kJ/mol
 a_i | aktivnost snovi $i$ | | – | čista trdnina ali tekočina: 1
 i | zaporedna oznaka snovi | | –
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
@@ -457,7 +456,6 @@ Q | kvocient reakcije | Q = \prod_i a_i^{\nu_i} | – | s trenutnimi aktivnostmi
 K | konstanta ravnotežja | K = e^{-\Delta_\mathrm{r}G^\circ/RT} | – | odvisna le od temperature
 K_1, K_2 | konstanti ravnotežja pri temperaturah $T_1$ in $T_2$ | | –
 T_1, T_2 | temperaturi, ki ju primerjamo | | K
-\Delta_\mathrm{r}C_p | reakcijska toplotna kapaciteta | | J\,mol^{-1}\,K^{-1}
 \delta | popravek $\ln(K_2/K_1)$ zaradi toplotne kapacitete | | –
 :::
 
@@ -466,7 +464,7 @@ vrednost: 418-310.15*1.25 | 30.3
 vrednost: 418/1.25 | 334.4
 vrednost: -326+310.15*0.920 | -40.7
 vrednost: 40662/(8.314*310.15) | 15.77
-vrednost: 326/0.920 | 354
+vrednost: 326/0.920 | 354.3
 vrednost: exp(16700/(8.314*310.15)) | 650
 vrednost: exp(-13800/(8.314*310.15)) | 0.0047
 vrednost: -16.7+8.314*0.31015*ln(0.083*0.14/(5.0*1.85)) | -33.9

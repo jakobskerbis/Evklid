@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Spekter signala
+  - $F(\omega) = \int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$
+  - pogoj: $f$ absolutno integrabilna
+  - $F(0)$ je ploščina signala
+- Inverzna formula
+  - faktor $\frac{1}{2\pi}$, eksponent $e^{i\omega t}$
+  - v skoku sredina skoka
+- Trajanje in širina
+  - krajši signal, širši spekter
+  - sunek na $[-a, a]$: $\frac{2\sin a\omega}{\omega}$
+- Eksponentna para
+  - $e^{-at}$, $t \ge 0$: $\frac{1}{a + i\omega}$
+  - $e^{-a|t|}$: $\frac{2a}{a^2 + \omega^2}$
+- Pravila računanja
+  - zakasnitev: faktor $e^{-i\omega t_0}$
+  - odvod: faktor $i\omega$
+- Konvolucija
+  - $(f * g)(t) = \int f(\tau)g(t - \tau)\,d\tau$
+  - $\mathcal{F}\{f * g\} = F \cdot G$
+- Drseče povprečje
+  - $H = \frac{\sin(\omega T/2)}{\omega T/2}$
+  - ničla pri celem številu period
+- Parsevalova enakost
+  - $\int|f|^2\,dt = \frac{1}{2\pi}\int|F|^2\,d\omega$
+  - energija ostane enaka

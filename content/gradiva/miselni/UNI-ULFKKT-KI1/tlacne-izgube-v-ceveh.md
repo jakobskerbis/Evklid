@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Izguba zaradi trenja
+  - $\Delta p_\mathrm{tr} = f\,\frac{L}{D}\,\frac{\rho v^2}{2}$ (Darcy-Weisbach)
+  - izhaja iz ravnovesja tlaka in striga na steni
+  - višina: $h_\mathrm{tr} = \Delta p_\mathrm{tr}/(\rho g)$
+- Koeficient trenja
+  - laminarno: $f = 64/\mathrm{Re}$, brez hrapavosti
+  - turbulentno: odvisen od $\mathrm{Re}$ in $\varepsilon/D$
+  - pazi: Fanningov je četrtina Darcyjevega
+- Moodyjev diagram
+  - laminarno, vmesno, popolnoma hrapavo območje
+  - popolnoma hrapavo: $f$ je stalen
+  - račun: Swamee-Jain, gladko Blasius
+- Lokalne izgube
+  - $\Delta p_\mathrm{lok} = K\rho v^2/2$
+  - koleno $0{,}9$, vstop $0{,}5$, izstop $1{,}0$
+  - nenadna razširitev: $\rho(v_1 - v_2)^2/2$
+- Energijska enačba
+  - Bernoulli s črpalko, turbino in izgubami
+  - $h_\mathrm{izg} = (f\,L/D + \sum K)\,v^2/(2g)$
+  - zaprt krog: višina odpade
+- Vpliv premera
+  - pri danem pretoku $\Delta p_\mathrm{tr} \propto Q^2/D^5$
+  - dvojni premer: 32-krat manjša izguba
+- Vrstni red računa
+  - pretok, hitrost, $\mathrm{Re}$, $f$, izguba, moč
+  - neznan pretok: ponavljaj z novim $f$
