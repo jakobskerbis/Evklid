@@ -60,6 +60,11 @@ test("atlas: oči, globina kože, razredi tkiv in senčilniki", { skip: playwrig
     await p.waitForFunction(() => !window.__k.oci()[0].v, null, { timeout: 30000 });
     await p.evaluate(() => window.__atlas.izberi(null));
     await p.waitForFunction(() => window.__k.oci().every((o) => o.v), null, { timeout: 30000 });
+    // izbrana skupina predelov obraza je neprosojna: oči ostanejo, sicer bi bili očesni votlini prazni
+    await p.evaluate(() => window.__atlas.izberi("skupina:koza/Regions of head"));
+    await p.waitForFunction(() => window.__atlas.kit.scene.getObjectsByProperty("isMesh", true).some((o) => o.userData.zid === "Orbital region.r"), null, { timeout: 30000 });
+    assert.deepEqual(await vidni(), [true, true]);
+    await p.evaluate(() => window.__atlas.izberi(null));
 
     // rentgen in prerez v obeh vrstah redov: na koncu mora koža spet pisati globino
     const nastavi = (n, v) => p.evaluate(([n, v]) => window.__atlas.nastavi(n, v), [n, v]);

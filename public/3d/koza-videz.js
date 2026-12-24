@@ -44,13 +44,19 @@ function dodajOci(bm, vrstice, material) {
   }
 }
 
-// Zrklo je neprosojno, zato se umakne, ko je očesno področje kože steklo pred izbranim delom (atlas-globoko.js), sicer bi ga zakrilo.
-export function osveziOci(deli, viden, globoko, sloji) {
-  const praveOci = !!sloji.get("zivcevje")?.viden;
+// Nadomestno zrklo je neprosojno, zato se umakne pravemu očesu (živčevje) in vsemu, kar je izbrano za kožo: takrat je
+// očesno področje steklo (atlas-globoko.js). Izbrana skupina »Predeli obraza« ni steklo in oči ostanejo.
+const DELI_OCESA = ["Sclera", "Cornea", "Iris", "Lens", "Vitreous body", "Retina"];
+export function osveziOci(deli, viden, globoko) {
+  const steklo = new Set(globoko.stekleni);
   for (const o of deli.get("Orbital region.r")?.batch.children || []) {
     const d = deli.get(o.userData.podrocje);
     if (!d) continue;
-    o.visible = !praveOci && viden(d) && !globoko.ima(d.row.id);
+    const pravo = DELI_OCESA.some((ime) => {
+      const p = deli.get(`${ime}.${d.row.stran}`);
+      return p && viden(p);
+    });
+    o.visible = viden(d) && !pravo && !steklo.has(d.row.id);
     o.position.setFromMatrixPosition(d.m).sub(new THREE.Vector3().setFromMatrixPosition(d.m0)).add(o.userData.c);
   }
 }

@@ -165,11 +165,13 @@ export function ustvariGloboko(THREE, { kit, telo, ustvariMaterial, kakovost, iz
         mreze.set(d.row.id, o);
         deliMrez.set(d.row.id, d);
       }
-      o.material = material(vrsta, d);
+      const m = material(vrsta, d);
+      const spremenjen = nov || o.material !== m;
+      o.material = m;
       o.renderOrder = vrsta === "steklo" ? 1 : 0;
       o.matrix.copy(d.m);
       o.matrixWorldNeedsUpdate = true;
-      if (nov) obSpremembi(d.row.id);
+      if (spremenjen) obSpremembi(d.row.id);
     }
   }
 

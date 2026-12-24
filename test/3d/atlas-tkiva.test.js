@@ -123,6 +123,11 @@ for (const mapa of ["telo", "telo-hd"]) {
       const spredaj = (c) => c[2] > 0.06 && c[1] > 1.0 && c[1] < 1.2;
       assert.ok(meso(kosa, (c) => spredaj(c) && Math.abs(c[0]) < 0.04) < 0.15, "ob sredini je aponevroza");
       assert.ok(meso(kosa, (c) => Math.abs(c[0]) > 0.11 && c[1] > 1.05) > 0.7, "na boku je mišica");
+      // prečna trebušna: v višini popka je za premo mišico kita, pod rebri sega meso skoraj do sredine
+      const precna = await misica(f, `Transversus abdominis muscle${s}`);
+      const pas = (od, do_) => (c) => c[2] > 0.05 && c[1] > od && c[1] < do_ && Math.abs(c[0]) > 0.035 && Math.abs(c[0]) < 0.06;
+      assert.ok(meso(precna, pas(0.98, 1.05)) < 0.2, "prečna trebušna: ob popku je aponevroza");
+      assert.ok(meso(precna, pas(1.13, 1.2)) > 0.6, "prečna trebušna: pod rebri je mišica");
     }
   });
 
