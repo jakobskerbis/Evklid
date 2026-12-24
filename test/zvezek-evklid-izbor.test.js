@@ -442,7 +442,7 @@ test("Zvezek: Preveri črkovanje (ideja 48): napačna beseda rdeče podčrtana s
 
 
 test("Zvezek: Preveri črkovanje: beseda, popravljena med čakanjem na odgovor, ni podčrtana (AUDIT-305)", opts, async () => {
-  const odgovor = { popravki: [{ n: 2, popravek: "enačba" }], zamik: 2500 };
+  const odgovor = { popravki: [{ n: 2, popravek: "enačba" }, { n: 3, popravek: "šola" }], zamik: 2500 };
   await withServer(
     [],
     async ({ base, signup }) => {
@@ -463,9 +463,11 @@ test("Zvezek: Preveri črkovanje: beseda, popravljena med čakanjem na odgovor, 
         // med čakanjem strešica nad 2. besedo
         await p.locator('[data-orodje="pero"]').click();
         await poteza(p, [[176, 186], [180, 190], [184, 186]], { id: 8 });
-        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "enačba") }).waitFor({ timeout: 15000 });
+        // obvestilo našteje le besedo, ki je še označena (ostanek AUDIT-305, #934 komentar 8021160204)
+        await p.locator("#toast", { hasText: SL["zv.spell.found"].replace("{seznam}", "šola") }).waitFor({ timeout: 15000 });
         await p.waitForTimeout(200);
-        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "", "popravljena beseda ni označena");
+        assert.equal(await p.locator("#toast").textContent(), SL["zv.spell.found"].replace("{seznam}", "šola"), "popravljena beseda ni v obvestilu");
+        assert.equal(await p.locator(".zv-oder").getAttribute("data-crkovanje"), "šola", "popravljena beseda ni označena, druga je");
         assert.deepEqual(napake, []);
       } finally {
         await ctx.close();
