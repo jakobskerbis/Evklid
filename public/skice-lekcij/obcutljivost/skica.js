@@ -5,6 +5,7 @@ const KANAL = [1.01, 1.02, 1.05, 1.1, 1.2, 1.5, 2, 3];
 const NAJ = 0.01; // največja napaka drugega signala
 
 const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
+const pr = (v) => `${st(v * 100, v < 0.1 ? 2 : 1)} %`; // majhni odstotki na dve decimalki
 const r2 = (v) => +v.toFixed(2);
 const T = (x, y, s, k = "") => `<text x="${r2(x)}" y="${r2(y)}" class="${k}">${s}</text>`;
 
@@ -63,9 +64,9 @@ SKICE.signala = (root) => {
     m("a", st(a, 2));
     m("r", `(${st(x, 3)}; ${st(y, 3)})`);
     m("k", st(kapa, 2));
-    m("b", `${st(napB * 100, 2)} %`);
-    m("x", `${st(napX * 100, 1)} %`);
-    m("m", `${st(kapa * napB * 100, 1)} %`);
+    m("b", pr(napB));
+    m("x", pr(napX));
+    m("m", pr(kapa * napB));
     m("f", `${kot}°`);
     el.querySelector(".stanje").textContent = d
       ? `Napaka signala se je v rezultatu ojačala ${st((1 + a) / (a - 1), 0)}-krat.`

@@ -119,11 +119,14 @@ $$x_i^{(k+1)} = \frac{1}{a_{ii}}\Bigl(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Bigr)
 
 **Gauss-Seidlova metoda** uporabi isti predpis, le da novo vrednost vstavi takoj, ko jo ima. Za hale iz začetka $(0;\ 0;\ 0)$ dobimo:
 
-| korak | Jacobi | Gauss-Seidel |
-|---|---|---|
-| 1 | $40{,}0;\ 11{,}1;\ 12{,}2$ | $40{,}0;\ 28{,}9;\ 25{,}1$ |
-| 3 | $47{,}9;\ 33{,}9;\ 26{,}3$ | $49{,}4;\ 39{,}5;\ 29{,}8$ |
-| 6 | $49{,}7;\ 39{,}6;\ 29{,}4$ | $50{,}0;\ 40{,}0;\ 30{,}0$ |
+| metoda in korak | $c_1$ | $c_2$ | $c_3$ |
+|---|---|---|---|
+| Jacobi, 1 | $40{,}0$ | $11{,}1$ | $12{,}2$ |
+| Jacobi, 3 | $47{,}9$ | $33{,}9$ | $26{,}3$ |
+| Jacobi, 6 | $49{,}7$ | $39{,}6$ | $29{,}4$ |
+| Gauss-Seidel, 1 | $40{,}0$ | $28{,}9$ | $25{,}1$ |
+| Gauss-Seidel, 3 | $49{,}4$ | $39{,}5$ | $29{,}8$ |
+| Gauss-Seidel, 6 | $50{,}0$ | $40{,}0$ | $30{,}0$ |
 
 *Preizkus:* koliko je $c_2$ v prvem Gauss-Seidlovem koraku? $\frac{50 + 2 \cdot 40 + 0}{4{,}5} \approx 28{,}9$, ker že upoštevamo $c_1 = 40$.
 
@@ -153,9 +156,9 @@ Največje razmerje je $q = \frac{3}{4{,}5} = \frac{2}{3}$. Ocena da $\frac{q}{1-
 
 ### Primer 1: dve šarži iz enega razcepa
 
-Livarna aluminiju dodaja predzlitini, to je zlitini z veliko vsebnostjo dodatka. Kilogram predzlitine A vsebuje $20\,\mathrm{g}$ magnezija in $40\,\mathrm{g}$ bakra, kilogram predzlitine B $30\,\mathrm{g}$ magnezija in $110\,\mathrm{g}$ bakra. Prva šarža potrebuje $130\,\mathrm{g}$ magnezija in $410\,\mathrm{g}$ bakra, druga $120\,\mathrm{g}$ in $340\,\mathrm{g}$. Koliko kilogramov vsake predzlitine gre v posamezno šaržo?
+Livarna aluminiju dodaja predzlitini, to je zlitini z veliko vsebnostjo dodatka. Kilogram predzlitine A vsebuje $100\,\mathrm{g}$ magnezija in $200\,\mathrm{g}$ bakra, kilogram predzlitine B $150\,\mathrm{g}$ magnezija in $550\,\mathrm{g}$ bakra. Prva šarža (ena polnitev talilne peči) potrebuje $650\,\mathrm{g}$ magnezija in $2050\,\mathrm{g}$ bakra, druga $600\,\mathrm{g}$ in $1700\,\mathrm{g}$. Koliko kilogramov vsake predzlitine gre v posamezno šaržo?
 
-**Podatki:** v enotah po $10\,\mathrm{g}$: $A = \begin{pmatrix} 2 & 3 \\ 4 & 11 \end{pmatrix}$, prva desna stran $(13;\ 41)$, druga $(12;\ 34)$
+**Podatki:** v enotah po $50\,\mathrm{g}$: $A = \begin{pmatrix} 2 & 3 \\ 4 & 11 \end{pmatrix}$, prva desna stran $(13;\ 41)$, druga $(12;\ 34)$
 **Iščemo:** masi $x_1$ (A) in $x_2$ (B) v kilogramih za obe šarži
 
 :::formula
@@ -211,9 +214,11 @@ $PA = LU$, $Ly = Pb$, $Ux = y$; $\det A = (-1)^s\,u_{11}u_{22}u_{33}$, kjer je $
 2. V drugem stolpcu primerjamo $1{,}5$ in $2$. Večji je $2$, zato zamenjamo drugo in tretjo vrstico, **skupaj z že shranjenima množiteljema**. Novi množitelj je $\frac{-1{,}5}{-2} = 0{,}75$, zadnji pivot pa $-1 - 0{,}75 \cdot 4 = -4$.
 3. Vrstni red vrstic je zdaj 2, 3, 1. Dobimo
 
-$$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 4 & 2 & 0 \\ 0 & -2 & 4 \\ 0 & 0 & -4 \end{pmatrix}$$
+$$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix}$$
 
-4. (b) Desno stran premešamo enako: $Pb = (24;\ 8;\ 0)$. Navzdol: $y_1 = 24$, $y_2 = 8$, $y_3 = 0 - 0{,}25 \cdot 24 - 0{,}75 \cdot 8 = -12$.
+$$U = \begin{pmatrix} 4 & 2 & 0 \\ 0 & -2 & 4 \\ 0 & 0 & -4 \end{pmatrix}$$
+
+4. (b) Desno stran premešamo enako: $Pb = (24;\ 8;\ 0)$. Navzdol: $y_1 = 24$, $y_2 = 8$, $y_3 = -0{,}25 \cdot 24 - 0{,}75 \cdot 8$, torej $y_3 = -12$.
 5. Navzgor: $I_3 = \frac{-12}{-4} = 3$, $I_2 = \frac{8 - 4 \cdot 3}{-2} = 2$, $I_1 = \frac{24 - 2 \cdot 2}{4} = 5$. Preizkus v vozlišču: $5 - 2 - 3 = 0$.
 6. (c) $Pb' = (24;\ 0;\ 0)$, zato $y_3 = -0{,}25 \cdot 24 = -6$. Sledi $I_3 = \frac{-6}{-4} = 1{,}5$, $I_2 = \frac{0 - 4 \cdot 1{,}5}{-2} = 3$, $I_1 = \frac{24 - 2 \cdot 3}{4} = 4{,}5$.
 7. (d) Zamenjavi sta dve, zato je $\det A = 4 \cdot (-2) \cdot (-4) = 32$. Vodilne poddeterminante prvotne matrike so $D_1 = 1$, $D_2 = 1 \cdot 2 - (-1) \cdot 4 = 6$ in $D_3 = 32$. Nobena ni $0$, zato razcep obstaja tudi brez zamenjav.
@@ -285,9 +290,9 @@ Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogro
 3. Navzdol: $y_1 = 2$, $y_2 = 4 + \frac{1}{4} \cdot 2 = 4{,}5$, $y_3 = 10 + \frac{4}{15} \cdot 4{,}5 = 11{,}2$.
 4. Navzgor: $x_3 = 11{,}2 \cdot \frac{15}{56} = 3$, $x_2 = (4{,}5 + 3) \cdot \frac{4}{15} = 2$, $x_1 = \frac{2 + 2}{4} = 1$.
 5. (b) Prvi korak: $x_1 = \frac{2}{4} = 0{,}5$, $x_2 = \frac{4 + 0{,}5 + 0}{4} = 1{,}125$, $x_3 = \frac{10 + 1{,}125}{4} = 2{,}78125$.
-6. Drugi korak: $x_1 = \frac{2 + 1{,}125}{4} = 0{,}78125$, $x_2 = \frac{4 + 0{,}78125 + 2{,}78125}{4} = 1{,}890625$, $x_3 = \frac{10 + 1{,}890625}{4} \approx 2{,}9727$.
+6. Drugi korak: $x_1 = \frac{2 + 1{,}125}{4} = 0{,}78125$, $x_2 = \frac{4 + 0{,}78125 + 2{,}78125}{4}$, torej $x_2 = 1{,}890625$, $x_3 = \frac{10 + 1{,}890625}{4} \approx 2{,}9727$.
 7. (c) Ker je $4 > 1$, $4 > 2$ in $4 > 1$, je matrika strogo diagonalno dominantna in metoda konvergira; $q = \frac{2}{4} = 0{,}5$.
-8. Izpeljava: $e_0 \le \lVert x^{(0)} - x^{(1)}\rVert + e_1 \le \lVert x^{(1)} - x^{(0)}\rVert + q\,e_0$, zato $e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$. Upoštevamo še $e_k \le q^k e_0$.
+8. Izpeljava: po trikotniški neenakosti je $e_0 \le \lVert x^{(1)} - x^{(0)}\rVert + e_1$. Ker je $e_1 \le q\,e_0$, sledi $e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$. Upoštevamo še $e_k \le q^k e_0$.
 9. Prvi Jacobijev približek je $(0{,}5;\ 1;\ 2{,}5)$, zato je norma razlike $2{,}5$. Zahtevamo $5 \cdot 0{,}5^k < 10^{-3}$, torej $2^k > 5000$. Ker je $2^{12} = 4096$ in $2^{13} = 8192$, zadošča $k = 13$.
 10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; napaka po dveh Gauss-Seidlovih korakih je približno $0{,}22\,\mathrm{mm}$, Jacobi potrebuje $13$ korakov.
 
@@ -313,7 +318,7 @@ Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrsti
 
 1. (a) $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$ za obrnljivo $A$. Naj bo $Ax = b \ne 0$ in $A(x + \delta x) = b + \delta b$.
 2. Odštejemo: $\delta x = A^{-1}\delta b$, torej $\lVert\delta x\rVert \le \lVert A^{-1}\rVert\,\lVert\delta b\rVert$. Iz $\lVert b\rVert \le \lVert A\rVert\,\lVert x\rVert$ sledi $\frac{1}{\lVert x\rVert} \le \frac{\lVert A\rVert}{\lVert b\rVert}$. Zmnožek da $\frac{\lVert\delta x\rVert}{\lVert x\rVert} \le \kappa(A)\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
-3. (b) Ostanek $r = b - A\hat{x} = (2 - 2;\ 2{,}01 - 2{,}02) = (0;\ -0{,}01)$ je res majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka $\frac{1}{1} = 1$, to je $100\,\%$.
+3. (b) Ostanek $r = b - A\hat{x}$ ima komponenti $2 - 2 = 0$ in $2{,}01 - 2{,}02 = -0{,}01$, res je majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka $\frac{1}{1} = 1$, to je $100\,\%$.
 4. Razlog je $\kappa(A) = 404{,}01$. Ostanek je sprememba desne strani, zato ocena dovoljuje relativno napako do $404{,}01 \cdot \frac{0{,}01}{2{,}01} = 2{,}01$.
 5. (c) $\lVert B\rVert = 0{,}01$ in $\lVert B^{-1}\rVert = 100$, zato je $\kappa(B) = 0{,}01 \cdot 100 = 1$. Manjši ne more biti, saj je $1 = \lVert BB^{-1}\rVert \le \kappa(B)$.
 6. Odgovor: motita se oba. Majhen ostanek pri velikem $\kappa$ ne pove veliko, determinanta $0{,}0001$ pa je le posledica merskih enot.
@@ -349,7 +354,7 @@ Matriko razstavimo na $A = M - N$, kjer je $M$ lahko obrnljiva. Za napako iterac
 
 $$\varepsilon^{(k+1)} = G\,\varepsilon^{(k)}, \qquad G = M^{-1}N$$
 
-Pri Jacobijevi metodi je $M$ diagonala matrike $A$, pri Gauss-Seidlovi njen spodnji trikotnik skupaj z diagonalo. Metoda konvergira iz vsakega začetka **natanko tedaj**, ko je spektralni radij $\rho(G)$, to je največja absolutna vrednost lastnih vrednosti, manjši od $1$. Norma je vedno vsaj $\rho(G)$, zato je pogoj $\lVert G\rVert = q < 1$ iz našega izreka samo zadosten.
+Pri Jacobijevi metodi je $M$ diagonala matrike $A$, pri Gauss-Seidlovi njen spodnji trikotnik skupaj z diagonalo. Metoda konvergira iz vsakega začetka **natanko tedaj**, ko je spektralni radij $\rho(G)$, to je največja absolutna vrednost lastnih vrednosti, manjši od $1$. Norma je vedno vsaj $\rho(G)$, zato je pogoj $q < 1$ iz našega izreka (pri Jacobiju je $q = \lVert G\rVert$) samo zadosten.
 
 Za hale je Jacobijev $\rho \approx 0{,}458$, precej manj od $q = \frac{2}{3}$. Ocena s $q$ je varna, a pesimistična. Pri tridiagonalnih matrikah je Gauss-Seidlov spektralni radij kvadrat Jacobijevega, tu $0{,}458^2 \approx 0{,}21$. En Gauss-Seidlov korak zato opravi delo dveh Jacobijevih.
 
@@ -390,7 +395,7 @@ točka: 12; -6 | B | pod | polno
 - $(4;\ 8)$
 ~ To je $y = Ux$, vmesni vektor. Pomnožiti ga moraš še z $L$.
 + $(4;\ 20)$
-- $(9;\ 20)$
+- $(7;\ 20)$
 ~ Pomnožil si v napačnem vrstnem redu: $U(Lx)$ namesto $L(Ux)$. Množenje matrik ni komutativno.
 - $(4;\ -4)$
 ~ Množitelj si odštel, kot pri direktnem vstavljanju. Ko sestavljaš $b$ nazaj, ga prišteješ.
@@ -417,6 +422,8 @@ s_2 | signal drugega kanala merilnika | s_2 = x + 1{,}01y | |
 b | desna stran sistema | | |
 b_i | $i$-ta komponenta desne strani | | |
 c_1, c_2, c_3 | koncentracije topila v halah | | mg/m^3 |
+\ell_{21} | množitelj eliminacije (vrstica 2, stolpec 1) | \ell_{21} = \frac{a_{21}}{a_{11}} | – |
+\ell_{32} | množitelj eliminacije (vrstica 3, stolpec 2) | | – |
 L | spodnje trikotna matrika množiteljev | A = LU | | na diagonali enice
 U | zgornje trikotna matrika | A = LU | |
 P | permutacijska matrika | PA = LU | | beleži zamenjave vrstic
@@ -432,7 +439,7 @@ j | številka stolpca | | – |
 \delta | sprememba (napaka) količine, ki stoji za oznako | | | $\delta x$ je sprememba rešitve
 x_i | $i$-ta neznanka | | | v oklepaju zgoraj je številka koraka
 x_j | $j$-ta neznanka | | | v oklepaju zgoraj je številka koraka
-k | številka koraka | | – |
+k | številka koraka (pri $D_k$ velikost bloka) | | – |
 q | faktor zmanjšanja napake | | – | pri konvergenci $q < 1$
 e_k | napaka po $k$ korakih | e_k = \lVert x^{(k)} - x\rVert | |
 e_{k+1} | napaka po $k+1$ korakih | e_{k+1} \le q\,e_k | |
@@ -440,6 +447,8 @@ d | razlika zaporednih približkov | d = \lVert x^{(k+1)} - x^{(k)}\rVert | |
 T_1, T_2 | temperaturi notranjih točk plošče | | °C |
 I_1, I_2, I_3 | tokovi v vejah vezja | | A |
 \varepsilon | vektor napake | | | v oklepaju zgoraj je številka koraka
+r | ostanek | r = b - A\hat{x} | | $\hat{x}$ je izračunani približek
+\rho | spektralni radij | | – | največja absolutna vrednost lastnih vrednosti
 G | iteracijska matrika | G = M^{-1}N | |
 M | del matrike, ki ga obrnemo | A = M - N | |
 N | preostali del matrike | N = M - A | |

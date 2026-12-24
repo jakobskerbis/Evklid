@@ -1,16 +1,17 @@
 // Interaktivna skica lekcije o alkoholih, etrih in aminih: lij ločnik, v katerem pH vodne plasti določa, kje je snov.
 // Račun je isti kot v izreku o ekstrakciji: f = 1/(1 + 10^(pKa − pH)) za bazo, D = P·f, delež v etru D/(D + 1).
 const SNOVI = {
-  amin: { pk: 9.7, znak: -1, ime: "Amin", tozilnik: "amina", atom: "N", nab: "N⁺", nen: "R–NH₂, nenabit", nabit: "R–NH₃⁺, nabit" },
-  fenol: { pk: 10, znak: 1, ime: "Fenol", tozilnik: "fenola", atom: "O", nab: "O⁻", nen: "C₆H₅–OH, nenabit", nabit: "C₆H₅–O⁻, nabit" },
+  amin: { P: 80, pk: 9.7, znak: -1, ime: "Amin", tozilnik: "amina", atom: "N", nab: "N⁺", nen: "R–NH₂, nenabit", nabit: "R–NH₃⁺, nabit" },
+  fenol: { P: 40, pk: 10, znak: 1, ime: "Fenol", tozilnik: "fenola", atom: "O", nab: "O⁻", nen: "C₆H₅–OH, nenabit", nabit: "C₆H₅–O⁻, nabit" },
 };
-const P = 80;
+// Oddaljenost preklopa (D = 1) od pKa: f = 1/P.
+const odmik = (s) => Math.log10(s.P - 1);
 const N = 20;
 const PH = [1, 13];
 
 const racun = (s, ph) => {
   const f = 1 / (1 + 10 ** (s.znak * (ph - s.pk)));
-  const D = P * f;
+  const D = s.P * f;
   return { f, D, eter: D / (D + 1) };
 };
 
@@ -35,12 +36,12 @@ const L = { r: 112, vrh: 52, gladina: 66, meja: 164, dno: 178, pipa: 278 };
 const sirina = (y) => (y <= L.dno ? L.r : L.r - ((L.r - 11) * (y - L.dno)) / (L.pipa - L.dno));
 
 // Mesta za delce v mreži z rahlim zamikom; vsak delec ima v vsaki plasti svoje stalno mesto.
-const vrsta = (y, st) => {
+const vrsta = (y, st, z = 1) => {
   const k = sirina(y + 11) - 16;
-  return Array.from({ length: st }, (_, i) => [n(-k + (2 * k * i) / (st - 1) + ((i * 7 + y) % 5) - 2), y + ((i * 3 + y) % 5) - 2]);
+  return Array.from({ length: st }, (_, i) => [n(-k + (2 * k * i) / (st - 1) + z * (((i * 7 + y) % 5) - 2)), y + z * (((i * 3 + y) % 5) - 2)]);
 };
 const ETER = [vrsta(82, 8), vrsta(105, 7), vrsta(128, 8), vrsta(149, 7)].flat();
-const VODA = [vrsta(181, 8), vrsta(204, 6), vrsta(227, 4), vrsta(248, 2)].flat();
+const VODA = [vrsta(180, 8, 0.3), vrsta(203, 6, 0.3), vrsta(226, 4, 0.3), vrsta(248, 2, 0.3)].flat();
 const NECI = ETER.filter((_, i) => i % 3 === 1);
 const ETER_S = ETER.filter((_, i) => i % 3 !== 1);
 // Vrstni red, v katerem delci prehajajo, je premešan, da se plast ne prazni od enega roba.
@@ -84,9 +85,9 @@ SKICE.ph = (root) => {
     };
     a += `<path class="pka" d="M${n(X(s.pk))} ${g.y - 6}V${g.y + g.h}"/>` + T(X(s.pk), g.y - 11, "pKₐ", "sr k");
     a += `<path class="k-f" d="${krivulja("f")}"/><path class="k-eter" d="${krivulja("eter")}"/>`;
-    const pol = s.pk + s.znak * Math.log10(P - 1);
+    const pol = s.pk + s.znak * odmik(s);
     a += `<path class="raz" d="M${n(X(pol))} ${n(Y(0.5))}H${n(X(s.pk))}M${n(X(pol))} ${n(Y(0.5) - 5)}v10M${n(X(s.pk))} ${n(Y(0.5) - 5)}v10"/>`;
-    a += T((X(pol) + X(s.pk)) / 2, Y(0.5) - 8, "1,9", "sr k ob");
+    a += T((X(pol) + X(s.pk)) / 2, Y(0.5) - 8, sl(odmik(s), 1), "sr k ob");
     a += `<path class="zdaj" d="M${n(X(ph))} ${g.y}V${g.y + g.h}"/><circle cx="${n(X(ph))}" cy="${n(Y(v.f))}" r="4.5" class="t-f"/><circle cx="${n(X(ph))}" cy="${n(Y(v.eter))}" r="6" class="t-eter"/>`;
     return a;
   };
@@ -99,8 +100,8 @@ SKICE.ph = (root) => {
     let a = `<g transform="translate(${n(cx)} 0)">${lij()}`;
     a += NECI.map(([x, y]) => `<path class="neci" transform="translate(${x} ${y})" d="M0-8L8 0L0 8L-8 0Z"/>`).join("");
     a += Array.from({ length: N }, () => '<g class="mol"></g>').join("") + "</g>";
-    // Imeni plasti ob liju (na ozkem zaslonu je na vsaki strani okoli 45 px).
-    a += T(cx - L.r - 8, 112, "eter", "de k") + T(cx - L.r - 8, 176, "voda", "de k");
+    // Imeni plasti ob liju (na ozkem zaslonu je ob valju okoli 45 px, ob zoženju več).
+    a += T(cx - L.r - 8, 112, "eter", "de k") + T(cx - sirina(218) - 10, 218, "voda", "de k");
     a += '<g class="graf"></g>';
     svg.innerHTML = a;
   };
@@ -140,12 +141,12 @@ SKICE.ph = (root) => {
     m("d", stevilo(v.D));
     m("ime", `${s.ime} v etru`);
     m("e", odst(v.eter));
-    svg.setAttribute("aria-label", `Lij ločnik z etrom zgoraj in vodo spodaj pri pH ${phT}. ${s.ime} v etru: ${odst(v.eter)}. V vodi je nenabitega ${odst(v.f)}. Nečistoča je v etru. Graf ob liju kaže, da se ${s.ime.toLowerCase()} preseli pri pH ${kljuc === "amin" ? "7,8" : "11,9"}.`);
+    svg.setAttribute("aria-label", `Lij ločnik z etrom zgoraj in vodo spodaj pri pH ${phT}. ${s.ime} v etru: ${odst(v.eter)}. V vodi je nenabitega ${odst(v.f)}. Nečistoča je v etru. Graf ob liju kaže, da se ${s.ime.toLowerCase()} preseli pri pH ${sl(s.pk + s.znak * odmik(s), 1)}.`);
 
     const smer = kljuc === "amin" ? "pod" : "nad";
     let t;
     if (v.eter < 0.01) t = kljuc === "amin" ? "Praktično ves amin je nabit in ostane v vodi, nečistoča pa v etru. To je kislo spiranje iz Primera 3: plasti ločiš in amin je rešen nečistoče." : "Praktično ves fenol je v vodi.";
-    else if (Math.abs(v.eter - 0.5) < 0.06) t = `Preklop: polovica ${s.tozilnik} je v etru, čeprav je v vodi nenabitega le ${odst(v.f)}. Od pKₐ smo oddaljeni 1,9 enote (${smer} njim).`;
+    else if (Math.abs(v.eter - 0.5) < 0.06) t = `Preklop: polovica ${s.tozilnik} je v etru, čeprav je v vodi nenabitega le ${odst(v.f)}. Od pKₐ smo oddaljeni približno ${sl(odmik(s), 1)} enote (${smer} njim).`;
     else if (v.eter < 0.1) t = kljuc === "amin" ? `V eter prehaja prvih ${odst(v.eter)} amina. Spiraj pri nižjem pH, da ga ne izgubiš.` : `Fenol je kot fenoksid v vodi, etrska nečistoča ostane v etru. Tako ju ločiš z NaOH.`;
     else if (v.eter > 0.9) t = kljuc === "amin" ? "Amin je v etru, a v isti plasti je tudi nečistoča. Ta pH deluje šele, ko smo nečistočo odstranili s kislim spiranjem." : "Fenol je skoraj ves v etru, skupaj z nečistočo. Iz etra ga spraviš šele z močno bazo.";
     else t = `V vodi je nenabitega ${odst(v.f)} ${s.tozilnik}, v etru pa ga je že ${odst(v.eter)}. Pri tem pH se snov razdeli med plasti, zato ločba ni čista.`;

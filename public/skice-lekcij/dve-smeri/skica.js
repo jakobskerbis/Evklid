@@ -117,6 +117,8 @@ SKICE.razstavitev = (root) => {
     return { x: ((ev.clientX - r.left) * k - W / 2) / e(), y: (W / 2 - (ev.clientY - r.top) * k) / e() };
   };
   let vlece = null;
+  // touch-action za dele SVG ni zanesljiv: brez tega bi poteg s prstom pomaknil stran.
+  rocaj.addEventListener("touchstart", (ev) => ev.preventDefault(), { passive: false });
   rocaj.addEventListener("pointerdown", (ev) => {
     if (vlece) return;
     const q = kje(ev);

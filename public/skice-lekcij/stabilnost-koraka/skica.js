@@ -52,12 +52,15 @@ SKICE.metode = (root) => {
       const H = W < 500 ? 270 : 320;
       const X = (t) => r1(40 + (t / KONEC) * (W - 56));
       const Y = (y) => r1(24 + ((YMAX - y) / (YMAX - YMIN)) * (H - 24 - 30));
-      let s = `<clipPath id="okno"><rect x="${X(0) - 8}" y="${Y(YMAX)}" width="${r1(X(KONEC) - X(0) + 16)}" height="${r1(Y(YMIN) - Y(YMAX))}"/></clipPath>`;
+      let s = "";
       for (const y of [-20, -10, 10, 20]) s += `<path class="mr" d="M${X(0)} ${Y(y)}H${X(KONEC)}"/>`;
       for (const y of [-20, -10, 0, 10, 20]) s += T(X(0) - 11, Y(y) + 4.5, st(y, 0), "de mu");
       let d = "";
       for (let t = 0; t <= KONEC; t += 0.25) d += `${t ? "L" : "M"}${X(t)} ${Y(Y0 * exp(-LAMBDA * t))}`;
-      s += `<path class="os" d="M${X(0)} ${Y(0)}H${X(KONEC)}M${X(0)} ${Y(YMIN)}V${Y(YMAX)}"/><g clip-path="url(#okno)"><path class="prava" d="${d}"/>`;
+      s += `<path class="os" d="M${X(0)} ${Y(0)}H${X(KONEC)}M${X(0)} ${Y(YMIN)}V${Y(YMAX)}"/>`;
+      // Vgnezdeni svg odreže točke zunaj slike.
+      const okno = [r1(X(0) - 8), Y(YMAX), r1(X(KONEC) - X(0) + 16), r1(Y(YMIN) - Y(YMAX))];
+      s += `<svg x="${okno[0]}" y="${okno[1]}" width="${okno[2]}" height="${okno[3]}" viewBox="${okno.join(" ")}"><path class="prava" d="${d}"/>`;
       for (const g of gumbi) {
         if (g.getAttribute("aria-pressed") !== "true") continue;
         const k = g.dataset.g;
@@ -72,7 +75,7 @@ SKICE.metode = (root) => {
         }
         s += `<path class="c-${k}" d="${crta}"/>${tocke}`;
       }
-      s += "</g>";
+      s += "</svg>";
       for (const t of [0, 10, 20, 30]) s += T(X(t), Y(YMIN) + 18, t, "sr");
       s += T(X(15), Y(YMIN) + 18, "t (h)", "sr mu") + T(8, 14, "y (mg/m³)", "mu");
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);

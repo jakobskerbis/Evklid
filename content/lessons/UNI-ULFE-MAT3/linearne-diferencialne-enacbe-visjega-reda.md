@@ -81,7 +81,7 @@ Ničel je, štetih z večkratnostjo, natanko $n$. Vsaka prispeva svoj del baze (
 |---|---|
 | realna $\lambda$ | $e^{\lambda t}$ |
 | realna, $m$-kratna | $t^je^{\lambda t}$ |
-| par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$ |
+| par $\alpha \pm i\beta$ | $e^{\alpha t}\cos\beta t$ in $e^{\alpha t}\sin\beta t$ |
 | par, $m$-kraten | zgornji par, krat $t^j$ |
 
 Skupaj je teh funkcij $n$ in so linearno neodvisne, zato po izreku iz točke 3 sestavljajo bazo.
@@ -220,10 +220,10 @@ LC-filter: $w'' + \omega_0^2w = \omega_0^2v$, $\omega_0^2 = \frac{1}{LC}$; RC-č
 1. Velja $LC = 2{,}5 \cdot 10^{-7}\,\mathrm{s^2}$, zato je $\omega_0^2 = 4 \cdot 10^6\,\mathrm{s^{-2}}$. V milisekundah je to $\omega_0^2 = 4$.
 2. Iz $w = (D+1)u$ sledi $(D^2+4)(D+1)u = 4v$, torej
 
-   $$u''' + u'' + 4u' + 4u = 8 + 10e^{-t}.$$
+   $$\begin{aligned} & u''' + u'' + 4u' + 4u \\ & = 8 + 10e^{-t}. \end{aligned}$$
 3. Ničle so $-1$ in $\pm 2i$, zato je
 
-   $$u_h = C_1e^{-t} + C_2\cos 2t + C_3\sin 2t.$$
+   $$\begin{aligned} u_h = {} & C_1e^{-t} \\ & + C_2\cos 2t + C_3\sin 2t. \end{aligned}$$
 4. Desno stran razdelimo (superpozicija). Za $8$ je nastavek konstanta: $4A_0 = 8$, torej $A_0 = 2$.
 5. Pri $10e^{-t}$ je $\mu = -1$ enojna ničla: resonanca. Nastavek je $Ate^{-t}$. Ker je $P'(\lambda) = 3\lambda^2 + 2\lambda + 4$, dobimo $P'(-1) = 3 - 2 + 4 = 5$ in $A = \frac{10}{5} = 2$.
 6. Splošna rešitev je
@@ -265,7 +265,7 @@ $$\lambda^4 + 4\lambda^3 + 13\lambda^2 + 36\lambda + 36,$$
 
 zato je enačba
 
-$$y^{(4)} + 4y''' + 13y'' + 36y' + 36y = 0.$$
+$$\begin{aligned} & y^{(4)} + 4y''' + 13y'' \\ & + 36y' + 36y = 0. \end{aligned}$$
 
 Je četrtega reda in potrebuje štiri začetne pogoje.
 :::

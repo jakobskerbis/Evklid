@@ -7,7 +7,7 @@ const PA = 10;
 const PB = 1;
 const N = [1, 2, 3, 4, 5, 10, 30, 100, 1000];
 const ROCNO = 5; // do toliko stopnic tlake nastavlja učenec
-const RAZMIK = 0.3; // najmanjša razlika zaporednih tlakov (bar)
+const RAZMIK = 0.6; // najmanjša razlika zaporednih tlakov (bar)
 const W_REV = NRT * log(PA / PB);
 
 const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
@@ -76,7 +76,10 @@ SKICE.stopnice = (root) => {
     a += `<path class="os" d="M${X(0)} ${Y(0)}H${r2(desno)}M${X(0)} ${Y(0)}V${Y(10.6)}"/>`;
     for (const x of [0, 5, 10, 15, 20, 25]) a += T(X(x), Y(0) + 16, x, "sr");
     a += T(6, 13, "tlak (bar)", "mu") + T(desno, H - 5, "prostornina (L)", "de mu");
-    a += T(X(v[0]) + 7, Y(PA) - 6, "začetek", "ob") + T(X(v[v.length - 1]) + 6, Y(PB) - 9, "konec", "de ob");
+    // Napisa se umakneta krogu, ki pride tik do njiju.
+    const krogi = n > 1 && n <= ROCNO;
+    if (!krogi || p[0] < 8.7) a += T(X(v[0]) + 7, Y(PA) - 6, "začetek", "ob");
+    if (!krogi || X(PV / p[n - 2]) + 48 < X(v[n]) - 32) a += T(X(v[n]) + 6, Y(PB) - 9, "konec", "de ob");
     if (!nazaj) a += T(X(11), Y(PV / 11) - 14, "izoterma: tlak plina", "ob");
     svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${H}`);
     svg.setAttribute("height", H);
@@ -84,8 +87,8 @@ SKICE.stopnice = (root) => {
 
     [...rocajiG.children].forEach((g, i) => {
       g.setAttribute("transform", `translate(${r2(X(PV / p[i]))} ${r2(Y(p[i]))})`);
-      g.setAttribute("aria-valuemin", st(p[i + 1] ?? PB, 1).replace(",", "."));
-      g.setAttribute("aria-valuemax", st(p[i - 1] ?? PA, 1).replace(",", "."));
+      g.setAttribute("aria-valuemin", st((p[i + 1] ?? PB) + RAZMIK, 1).replace(",", "."));
+      g.setAttribute("aria-valuemax", st((p[i - 1] ?? PA) - RAZMIK, 1).replace(",", "."));
       g.setAttribute("aria-valuenow", p[i].toFixed(1));
       g.setAttribute("aria-valuetext", `${st(p[i], 1)} bar, plin se razširi do ${st(PV / p[i], 1)} litra`);
       g.querySelector("text").textContent = st(p[i], 1);
@@ -133,6 +136,8 @@ SKICE.stopnice = (root) => {
     return { x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k };
   };
   let vlece = null;
+  // touch-action na delih SVG ne zadošča: brez tega brskalnik poteg s prstom prekine in pomakne stran.
+  rocajiG.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   rocajiG.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".prijem") || vlece) return;
     // Prijemne ploskve sosednjih krogov se lahko prekrivajo: velja najbližji.

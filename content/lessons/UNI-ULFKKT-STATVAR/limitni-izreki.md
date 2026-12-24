@@ -33,7 +33,7 @@ $$\sigma(\bar X_n) = \frac{\sigma}{\sqrt{n}}$$
 | 100 | 0,02 s |
 
 :::premisli
-Študentka ima 25 meritev in bi rada negotovost povprečja razpolovila. Koliko meritev mora še dodati?
+Študentka ima 25 meritev in bi rada negotovost povprečja razpolovila. Sošolec predlaga, naj število meritev podvoji. Zakaj to ne zadošča in koliko jih mora zares še dodati?
 ---
 Še 75. Odklon pada s korenom iz $n$, zato polovična negotovost zahteva štirikrat toliko meritev, skupaj 100. Podvojitev na 50 bi odklon zmanjšala le za faktor $\sqrt{2}$.
 :::
@@ -97,7 +97,7 @@ $$\lim_{n \to \infty} P\left(\frac{S_n - n\mu}{\sigma\sqrt{n}} \le z\right) = \P
 
 kjer je $\Phi$ porazdelitvena funkcija standardne normalne porazdelitve. Pravimo, da standardizirana vsota **konvergira v porazdelitvi** (dokaz je skiciran v »Bolj natančno«).
 
-V praksi za dovolj velik $n$ uporabimo približka
+V praksi za dovolj velik $n$ uporabimo približka (v oklepaju sta pričakovana vrednost in standardni odklon)
 
 $$S_n \approx N(n\mu,\ \sigma\sqrt{n})$$
 
@@ -184,10 +184,12 @@ $n \ge \frac{1{,}96^2\,p(1-p)}{\varepsilon^2}$ in $p(1-p) \le \frac{1}{4}$
 2. Odklon je $\sqrt{400 \cdot 0{,}2 \cdot 0{,}8} = 8$.
 3. S popravkom za zveznost: $z = \frac{89{,}5 - 80}{8} \approx 1{,}19$.
 4. Iskana verjetnost je
-   $$P(X \ge 90) \approx 1 - 0{,}8830 = 0{,}117$$
+   $$\begin{aligned}P(X \ge 90) &\approx 1 - 0{,}8830 \\ &= 0{,}117\end{aligned}$$
    (natančna binomska vrednost je 0,118).
 5. b) Funkcija $p(1-p)$ ima maksimum $\frac{1}{4}$ pri $p = \frac{1}{2}$. Kdor vzame ta najslabši primer, je varen pri vsakem $p$.
-6. CLI: pogoj $1{,}96 \cdot \sqrt{\frac{1}{4n}} \le 0{,}02$ da $n \ge \left(\frac{1{,}96}{2 \cdot 0{,}02}\right)^2 = 2401$.
+6. CLI: pri $p = \frac{1}{2}$ je odklon deleža $\frac{1}{2\sqrt{n}}$. Zahtevamo
+   $$1{,}96 \cdot \frac{1}{2\sqrt{n}} \le 0{,}02$$
+   torej $\sqrt{n} \ge \frac{1{,}96}{0{,}04} = 49$ in $n \ge 49^2 = 2401$.
 7. Čebišev: $\frac{1}{4n \cdot 0{,}02^2} \le 0{,}05$ da $n \ge \frac{1}{4 \cdot 0{,}0004 \cdot 0{,}05} = 12500$.
 8. Odgovor: a) približno 0,117; b) po CLI 2401 klopov, po Čebiševu 12 500. Čebiševa meja je dokazana za vsak $n$, ocena CLI je približek.
 
@@ -215,7 +217,7 @@ Kolikšna je verjetnost? Ali potrebuješ popravek za zveznost?
 ---
 Meja je pri $z = \frac{230 - 200}{20} = 1{,}5$, zato
 
-$$P(S_n > 230) \approx 1 - 0{,}9332 = 0{,}0668$$
+$$\begin{aligned}P(S_n > 230) &\approx 1 - 0{,}9332 \\ &= 0{,}0668\end{aligned}$$
 
 Popravka ni, ker je čas zvezna količina.
 :::
@@ -266,13 +268,13 @@ Vrednosti: $\Phi(2{,}326) = 0{,}99$; $\Phi(1{,}645) = 0{,}95$; $\Phi(0{,}12) = 0
 1. Število sunkov v 100 s je vsota 100 neodvisnih Poissonovih števil po 1 s, zato velja CLI. Pri Poissonovi porazdelitvi sta pričakovana vrednost in disperzija enaki.
 2. a) Brez vira je pričakovana vrednost $4 \cdot 100 = 400$, odklon $\sqrt{400} = 20$. Zahteva: $\frac{c - 0{,}5 - 400}{20} \ge 2{,}326$.
 3. Sledi
-   $$c \ge 400{,}5 + 20 \cdot 2{,}326 = 447{,}02$$
+   $$\begin{aligned}c &\ge 400{,}5 + 20 \cdot 2{,}326 \\ &= 447{,}02\end{aligned}$$
    Najmanjše celo število je $c = 448$.
-4. b) Z virom je pričakovana vrednost $4{,}5 \cdot 100 = 450$, odklon $\sqrt{450} \approx 21{,}21$. Meja je pri $z = \frac{447{,}5 - 450}{21{,}21} \approx -0{,}12$. Verjetnost odkritja je
-   $$1 - \Phi(-0{,}12) = \Phi(0{,}12) \approx 0{,}548$$
-5. c) V času $t$ sekund mora biti ista meja hkrati $4t + 2{,}326\sqrt{4t}$ (lažni alarm) in $4{,}5t - 1{,}645\sqrt{4{,}5t}$ (odkritje).
+4. b) Z virom je pričakovana vrednost $4{,}5 \cdot 100 = 450$, odklon $\sqrt{450} \approx 21{,}21$. Meja s popravkom, $448 - 0{,}5$, je pri $z = \frac{447{,}5 - 450}{21{,}21} \approx -0{,}12$. Verjetnost odkritja je
+   $$\begin{aligned}1 - \Phi(-0{,}12) &= \Phi(0{,}12) \\ &\approx 0{,}548\end{aligned}$$
+5. c) V času $t$ sekund mora meja ležati 2,326 odklona nad povprečjem ozadja in 1,645 odklona pod povprečjem z virom. Ista meja je torej hkrati $4t + 2{,}326\sqrt{4t}$ (lažni alarm) in $4{,}5t - 1{,}645\sqrt{4{,}5t}$ (odkritje).
 6. Izenačimo in delimo s $\sqrt{t}$:
-   $$0{,}5\sqrt{t} = 2{,}326 \cdot 2 + 1{,}645 \cdot \sqrt{4{,}5} \approx 8{,}142$$
+   $$\begin{aligned}0{,}5\sqrt{t} &= 2{,}326 \cdot 2 \\ &\quad + 1{,}645 \cdot \sqrt{4{,}5} \\ &\approx 8{,}142\end{aligned}$$
 7. Dobimo $\sqrt{t} \approx 16{,}28$ in $t \approx 265$ s.
 8. Odgovor: alarm pri 448 sunkih odkrije vir le v približno 55 % primerov; za zanesljivo odkritje merimo približno 265 s.
 
@@ -297,8 +299,8 @@ Generator naključnih bitov za šifrirne ključe neodvisno vrača 0 in 1, vsakeg
 **Rešitev:**
 
 1. Trditev je napačna. Zakon velikih števil govori o odstopanju deleža $\frac{S_n}{n}$ od $\frac{1}{2}$, ne o odstopanju števila.
-2. Odklon števila enic je $\sqrt{n \cdot \frac{1}{2} \cdot \frac{1}{2}} = \frac{\sqrt{n}}{2}$ in raste čez vse meje.
-3. Naj bo $\delta > 0$ poljuben. Ko je $\frac{10}{\sqrt{n}} \le \delta$, je iskana verjetnost največ verjetnost, da standardizirana vsota leži na $[-\delta, \delta]$. Ta gre po CLI proti $2\Phi(\delta) - 1$.
+2. Disperzija števila enic je $n \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{n}{4}$, zato je odklon $\frac{\sqrt{n}}{2}$ in raste čez vse meje.
+3. Odstopanje 5 je $5 : \frac{\sqrt{n}}{2} = \frac{10}{\sqrt{n}}$ odklona, kar gre proti 0. Naj bo $\delta > 0$ poljuben. Ko je $\frac{10}{\sqrt{n}} \le \delta$, je iskana verjetnost največ verjetnost, da standardizirana vsota leži na $[-\delta, \delta]$. Ta gre po CLI proti $2\Phi(\delta) - 1$.
 4. Število $2\Phi(\delta) - 1$ je pri majhnem $\delta$ poljubno blizu 0, zato gre iskana verjetnost proti **0**, ne proti 1.
 
 ## Drugače: Z analogijo
@@ -315,8 +317,8 @@ Analogija ima mejo: koraki morajo biti neodvisni. Če veter vse potiska v desno,
 
 ## Drugače: Uporaba v stroki
 
-- **Mikrobiologija.** Kolonije na eni plošči so Poissonovo število. Pri 100 preštetih kolonijah je relativni odklon $\frac{1}{\sqrt{100}} = 10\,\%$, zato seštejemo več plošč.
-- **Elektronika.** Osciloskop povpreči ponovitve istega signala. Pri 16 ponovitvah se neodvisni šum zmanjša na četrtino.
+- **Mikrobiologija.** Število kolonij (skupkov bakterij, ki zrastejo vsak iz ene celice) na gojitveni plošči je Poissonovo. Pri 100 preštetih kolonijah je relativni odklon $\frac{1}{\sqrt{100}} = 10\,\%$, zato seštejemo več plošč.
+- **Elektronika.** Osciloskop, ki riše napetost v odvisnosti od časa, povpreči ponovitve istega signala. Pri 16 ponovitvah se neodvisni šum zmanjša na četrtino.
 - **Zavarovalništvo.** Z več neodvisnimi policami se povprečna škoda ustali. Ob poplavi škode niso neodvisne, zato izrek tam ne pomaga.
 
 ## Drugače: Bolj natančno
@@ -407,6 +409,7 @@ N | normalna porazdelitev | | | v oklepaju pričakovana vrednost in odklon
 p | verjetnost uspeha v enem poskusu | | –
 k | celoštevilska meja za število uspehov | | –
 a, b | krajišči intervala enakomerne porazdelitve | | 
+\delta | poljubno majhno pozitivno število (Naloga 3) | | –
 M | momentno rodovna funkcija | M(t) = E(e^{tY}) | –
 t | spremenljivka momentno rodovne funkcije | | – | v Nalogi 1 je $t$ čas
 o | člen, zanemarljiv v primerjavi z izrazom v oklepaju | | 

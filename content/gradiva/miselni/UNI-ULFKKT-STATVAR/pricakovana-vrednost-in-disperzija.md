@@ -17,7 +17,7 @@ stanje: osnutek
 - Kovarianca
   - $K(X,Y) = E(XY) - E(X)E(Y)$
   - negativna: količini nihata v nasprotno smer
-  - brez enote: $\rho = \frac{K}{\sigma_X \sigma_Y}$
+  - brez enote: $\rho = \frac{K(X,Y)}{\sigma(X)\,\sigma(Y)}$
 - Disperzija vsote
   - $D(X+Y) = D(X) + D(Y) + 2K(X,Y)$
   - primer: razpršena naložba zmanjša tveganje

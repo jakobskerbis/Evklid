@@ -206,7 +206,7 @@ Pogoja: $\frac{(b-a) M_2}{12} h^2 \le 10^{-4}$ (trapezno) in $\frac{(b-a) M_4}{1
 
 ### Primer 4 – zdaj ti
 
-Pri preskusu trka senzor na čelni pregradi meri silo med prvimi $8\,\mathrm{ms}$: ob časih $0$; $2$; $4$; $6$; $8\,\mathrm{ms}$ kaže $0$; $5$; $8$; $9$; $8\,\mathrm{kN}$. Sunek sile (integral sile po času) pove, za koliko se je spremenila gibalna količina vozila. Izračunaj $T_2$ in $T_4$, nato oceni napako $T_4$ in izboljšaj rezultat.
+V laboratoriju za varnost vozil preskusni voziček z maso nekaj deset kilogramov zadene odbojnik. Senzor meri silo med prvimi $8\,\mathrm{ms}$: ob časih $0$; $2$; $4$; $6$; $8\,\mathrm{ms}$ kaže $0$; $5$; $8$; $9$; $8\,\mathrm{kN}$. Sunek sile (integral sile po času) pove, za koliko se je spremenila gibalna količina vozička. Izračunaj $T_2$ in $T_4$, nato oceni napako $T_4$ in izboljšaj rezultat.
 
 **Podatki:** $y_i = 0$; $5$; $8$; $9$; $8$ (kN), korak $2\,\mathrm{ms}$ za $T_4$ in $4\,\mathrm{ms}$ za $T_2$
 **Iščemo:** $T_2$, $T_4$, oceno napake in izboljšani sunek sile
@@ -321,7 +321,7 @@ Zaslon svetlosti ne kodira linearno: pri korekciji gama z eksponentom $\frac{1}{
 - **Varstvo pri delu.** Izpostavljenost plinu ali hrupu je integral po času. Merilnik na delavčevem ovratniku shranjuje odčitke, program jih sešteje po trapeznem pravilu in odmerek primerja z dovoljenim. Ker so razmiki včasih neenaki, sešteva pas za pasom.
 - **Strojništvo.** Ploščina pod natezno krivuljo je energija, ki jo material vpije pred lomom. Preizkuševalni stroj zapiše več tisoč točk, zato zadošča trapezno pravilo.
 - **Elektrotehnika.** Pametni števec iz vzorcev moči računa energijo, merilnik v električnem vozilu pa iz vzorcev toka naboj baterije. Majhna stalna napaka toka se pri dolgem integriranju nabira, zato se ocena naboja občasno popravi.
-- **Finance.** Cena opcije je pričakovana vrednost, torej integral izplačila, pomnoženega z gostoto verjetnosti. Graf izplačila ima prelom, zato integral tam razdelijo na dva dela, da ostane vsak kos gladek.
+- **Finance.** Opcija je pravica do poznejšega nakupa ali prodaje po vnaprej določeni ceni. Njena vrednost je pričakovano izplačilo, preračunano na današnji dan, torej integral izplačila, pomnoženega z gostoto verjetnosti. Graf izplačila ima prelom, zato integral tam razdelijo na dva dela, da ostane vsak kos gladek.
 - **Zvok in slika.** Glasnost odseka posnetka določa povprečje kvadrata signala, izračunano iz vzorcev, ki so že od začetka v enakih razmikih.
 
 ## Drugače: Korak za korakom s številkami

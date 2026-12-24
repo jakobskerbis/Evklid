@@ -19,7 +19,7 @@ const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s
 const kriz = (x, y, k) => `<path class="${k}" d="M${r1(x - 6)} ${r1(y - 6)}l12 12m0 -12l-12 12"/>`;
 
 const stanje = (n, K, f) => {
-  if (n === 2) return `Par se pomika samo navpično, realni del ostane −1. Pri K = ${K} odmik zato zamira enako hitro kot pri vsakem drugem K, le niha drugače hitro.`;
+  if (n === 2) return `Par se pomika samo navpično, realni del ostane −1. Odmik zato pri vsakem K zamira enako hitro.`;
   if (K < 8) return `Par je levo od navpične osi: vsak nihaj je le ${st(f, 2)} prejšnjega, zato odmik zamre.`;
   if (K === 8) return "Par je natanko na navpični osi: nihaji ostajajo enako veliki, vezje trajno niha s približno 276 Hz.";
   return `Par je desno od navpične osi: vsak nihaj je ${st(f, 2)}-kratnik prejšnjega. Nihanje narašča.`;

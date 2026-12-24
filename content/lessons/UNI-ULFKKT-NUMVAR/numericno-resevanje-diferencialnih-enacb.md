@@ -61,7 +61,7 @@ podnapis: Polna krivulja je prava rešitev, lomljena črta so štirje Eulerjevi 
 
 **3. Kako velika je napaka.** Ločimo dve napaki. **Lokalna** nastane v enem koraku, če začnemo na pravi rešitvi. **Globalna** je razlika $e_n = |y_n - y(t_n)|$ po vseh korakih. Lokalno napako preberemo iz Taylorjeve formule:
 
-$$y(t_{n+1}) = y(t_n) + h\,f(t_n, y(t_n)) + \frac{h^2}{2}y''(\xi_n)$$
+$$\begin{aligned} y(t_{n+1}) = {} & y(t_n) + h\,f(t_n, y(t_n)) \\ & + \frac{h^2}{2}y''(\xi_n) \end{aligned}$$
 
 Prva dva člena sta Eulerjev korak, zato je lokalna napaka reda $h^2$. Do končnega časa naredimo približno $\frac{T - t_0}{h}$ korakov in ena potenca $h$ se izgubi.
 
@@ -101,13 +101,13 @@ Pri hlapih s $h = 1$ je $k_1 = -4$, napoved $4$, $k_2 = -2$, povprečje $-3$ in 
 
 **5. Zakaj ravno povprečje.** Vzemimo splošni predpis z dvema naklonoma: $k_1 = f(t_n, y_n)$, $k_2 = f(t_n + ah,\ y_n + ahk_1)$ in $y_{n+1} = y_n + h(b_1k_1 + b_2k_2)$.
 
-**Izpeljava.** Odvod rešitve po verižnem pravilu je $y'' = f_t + f_yf$, kjer sta $f_t$ in $f_y$ parcialna odvoda. Zato je prava rešitev
+**Izpeljava.** Naj bo $f$ dvakrat zvezno odvedljiva, korak pa začnimo na pravi rešitvi, $y_n = y(t_n)$. Vrednosti v tej točki pišemo brez argumentov. Odvod rešitve po verižnem pravilu je $y'' = f_t + f_yf$, kjer sta $f_t$ in $f_y$ parcialna odvoda. Zato je prava rešitev
 
-$$y(t_{n+1}) = y + hf + \frac{h^2}{2}(f_t + f_yf) + O(h^3)$$
+$$\begin{aligned} y(t_{n+1}) = {} & y + hf + \frac{h^2}{2}(f_t + f_yf) \\ & + O(h^3) \end{aligned}$$
 
 Razvijemo še $k_2 = f + ah(f_t + f_yf) + O(h^2)$ in vstavimo:
 
-$$y_{n+1} = y + h(b_1 + b_2)f + h^2ab_2(f_t + f_yf) + O(h^3)$$
+$$\begin{aligned} y_{n+1} = {} & y + h(b_1 + b_2)f \\ & + h^2ab_2(f_t + f_yf) + O(h^3) \end{aligned}$$
 
 Izraza se ujemata do $h^2$ natanko tedaj, ko je
 
@@ -239,10 +239,10 @@ $c_{n+1} = c_n + \frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$, $E \approx \frac{|c_h - 
 2. Sredina: $10 - 0{,}5 \cdot 5 = 7{,}5$, zato $k_2 = -\frac{45}{9{,}5} \approx -4{,}7368$.
 3. Popravljena sredina: $10 - 0{,}5 \cdot 4{,}7368 = 7{,}6316$, zato $k_3 = -\frac{6 \cdot 7{,}6316}{9{,}6316} \approx -4{,}7541$.
 4. Konec: $10 - 4{,}7541 = 5{,}2459$, zato $k_4 = -\frac{6 \cdot 5{,}2459}{7{,}2459} \approx -4{,}3439$.
-5. Utežena vsota je $-5 - 2 \cdot 4{,}7368 - 2 \cdot 4{,}7541 - 4{,}3439 = -28{,}3257$, zato je $c_1 \approx 10 - \frac{28{,}3257}{6} \approx 5{,}279$.
+5. Utežena vsota: $k_1 + k_4 \approx -9{,}3439$ in $2\,(k_2 + k_3) \approx -18{,}9818$, skupaj $-28{,}3257$. Zato je $c_1 \approx 10 - \frac{28{,}3257}{6} \approx 5{,}279$.
 6. (b) $E \approx \frac{1{,}6458 - 1{,}6303}{15} \approx 0{,}001$, kar je desetkrat manj od dovoljenega.
 7. (c) Ločimo spremenljivki: $\left(\frac{2}{c} + 1\right)dc = -6\,dt$. Integriramo od začetka: $2\ln\frac{c}{10} + c - 10 = -6t$.
-8. Pri $t = 2$ dobimo enačbo $c + 2\ln c = 2\ln 10 - 2 \approx 2{,}6052$. Newtonova metoda da $c \approx 1{,}6291$. Razlika do $1{,}6303$ je $0{,}0012$, ocena je bila torej poštena.
+8. Pri $t = 2$ dobimo enačbo $c + 2\ln c = 2\ln 10 - 2$; desna stran je približno $2{,}6052$. Newtonova metoda da $c \approx 1{,}6291$. Razlika do $1{,}6303$ je $0{,}0012$, ocena je bila torej poštena.
 9. Odgovor: po dveh urah je v bazenu približno $1{,}63\,\mathrm{mg/L}$ amonija, napaka je zagotovo pod $0{,}01\,\mathrm{mg/L}$. Uvodna naloga je rešena.
 
 ### Primer 4: zdaj ti
@@ -259,12 +259,12 @@ $h < \frac{2}{\lambda}$, $v_{n+1} = v_n + h\,f(t_n, v_n)$
 **Rešitev:**
 
 1. Odmik od končne hitrosti pojema z $\lambda = \frac{1}{0{,}05} = 20$ na sekundo. Zato mora biti $h < \frac{2}{20} = 0{,}1\,\mathrm{s}$.
-2. Prvi korak: $v_1 = 0 + 0{,}02 \cdot 9{,}81 = 0{,}1962$. Drugega naredi sam.
+2. Prvi korak: $v_1 = 0{,}02 \cdot 9{,}81 = 0{,}1962$. Drugega naredi sam.
 
 :::premisli
 Izračunaj $v_2$ in končno hitrost, pri kateri je $v' = 0$. Kaj bi se zgodilo pri $h = 0{,}12\,\mathrm{s}$?
 ---
-$v_2 = 0{,}1962 + 0{,}02\,(9{,}81 - 20 \cdot 0{,}1962) = 0{,}1962 + 0{,}11772 \approx 0{,}314\,\mathrm{m/s}$. Končna hitrost je $\frac{9{,}81}{20} \approx 0{,}49\,\mathrm{m/s}$. Pri $h = 0{,}12\,\mathrm{s}$ je faktor $1 - 2{,}4 = -1{,}4$: hitrost bi nihala okoli končne z vse večjimi odmiki.
+Naklon je $9{,}81 - 20 \cdot 0{,}1962 = 5{,}886$, prirastek $0{,}02 \cdot 5{,}886 \approx 0{,}118$. Zato je $v_2 \approx 0{,}1962 + 0{,}118 \approx 0{,}314\,\mathrm{m/s}$. Končna hitrost je $\frac{9{,}81}{20} \approx 0{,}49\,\mathrm{m/s}$. Pri $h = 0{,}12\,\mathrm{s}$ je faktor $1 - 2{,}4 = -1{,}4$: hitrost bi nihala okoli končne z vse večjimi odmiki.
 :::
 
 ## Pogoste napake
@@ -312,10 +312,10 @@ Jedra A razpadajo v radioaktivna jedra B, ta pa v stabilna jedra. Števili jeder
 1. (a) Prvi korak: v točki $(10;\ 0)$ sta naklona $-10$ in $10$. Napoved je $(10 - 5;\ 0 + 5) = (5;\ 5)$.
 2. Naklona v napovedi: $-5$ in $5 - 0{,}5 \cdot 5 = 2{,}5$. Povprečji sta $-7{,}5$ in $6{,}25$, zato je $x_1 = 10 - 0{,}5 \cdot 7{,}5 = 6{,}25$ in $y_1 = 0{,}5 \cdot 6{,}25 = 3{,}125$.
 3. Drugi korak: naklona sta $-6{,}25$ in $6{,}25 - 0{,}5 \cdot 3{,}125 = 4{,}6875$. Napoved je $(3{,}125;\ 5{,}46875)$.
-4. Naklona v napovedi: $-3{,}125$ in $3{,}125 - 0{,}5 \cdot 5{,}46875 = 0{,}390625$.
-5. $x_2 = 6{,}25 - 0{,}25 \cdot 9{,}375 \approx 3{,}906$ in $y_2 = 3{,}125 + 0{,}25 \cdot 5{,}078125 \approx 4{,}395$.
+4. Naklona v napovedi: $-3{,}125$ in $3{,}125 - 2{,}734375 = 0{,}390625$.
+5. Povprečji sta $-4{,}6875$ in $2{,}5390625$. Pomnožimo ju s korakom $0{,}5$ in dobimo $x_2 = 6{,}25 - 2{,}34375 \approx 3{,}906$ ter $y_2 \approx 3{,}125 + 1{,}2695 \approx 4{,}395$.
 6. (b) Za $x$ je očitno $x' = -x$. Leva stran druge enačbe je $y' = -10e^{-0{,}5t} + 20e^{-t}$. Desna stran je $10e^{-t} - 10e^{-0{,}5t} + 10e^{-t}$, kar je enako. Tudi začetni vrednosti se ujemata.
-7. $y(1) = 20\,(e^{-0{,}5} - e^{-1}) \approx 4{,}773$, zato je napaka približno $0{,}378$.
+7. Prava vrednost $20\,(e^{-0{,}5} - e^{-1})$ je približno $4{,}773$, zato je napaka približno $0{,}378$.
 8. (c) Red je $2$, zato je napaka približno $0{,}378 \cdot \left(\frac{h}{0{,}5}\right)^2$. Iz pogoja, da je to manj od $0{,}01$, sledi $h < 0{,}5\sqrt{\frac{0{,}01}{0{,}378}} \approx 0{,}0813$ in $\frac{1}{h} > 12{,}3$.
 9. Odgovor: po eni uri dobimo približno $3{,}91$ bilijona jeder A in $4{,}39$ bilijona jeder B z napako $0{,}38$ pri B. Za napako pod $0{,}01$ zadošča po oceni $13$ korakov.
 
@@ -326,12 +326,12 @@ Banka zneske obrestuje zvezno z letno stopnjo $5\,\%$, torej $G' = 0{,}05G$, $G(
 **Rešitev:**
 
 1. (a) Pogoji: $f$ je Lipschitzeva v drugi spremenljivki s konstanto $L > 0$, rešitev je dvakrat zvezno odvedljiva z $|y''| \le M$, začetna vrednost je točna. Trditev: $e_n \le \frac{hM}{2L}(e^{L(t_n - t_0)} - 1)$.
-2. Dokaz: Taylorjeva formula da $y(t_{n+1}) = y(t_n) + hf(t_n, y(t_n)) + \frac{h^2}{2}y''(\xi_n)$. Odštejemo Eulerjev korak in ocenimo $e_{n+1} \le e_n + hL\,e_n + \frac{h^2M}{2}$.
-3. Z indukcijo iz $e_0 = 0$ sledi $e_n \le \frac{h^2M}{2}\bigl(1 + (1 + hL) + \dots + (1 + hL)^{n-1}\bigr) = \frac{hM}{2L}\bigl((1 + hL)^n - 1\bigr)$.
+2. Dokaz: po Taylorjevi formuli je $y(t_{n+1})$ vsota Eulerjevega koraka $y(t_n) + hf(t_n, y(t_n))$ in ostanka $\frac{h^2}{2}y''(\xi_n)$. Odštejemo Eulerjev korak in ocenimo $e_{n+1} \le e_n + hL\,e_n + \frac{h^2M}{2}$.
+3. Z indukcijo iz $e_0 = 0$ sledi $e_n \le \frac{h^2M}{2}\,S$, kjer je $S = 1 + (1 + hL) + \dots + (1 + hL)^{n-1}$. To je geometrijska vsota, $S = \frac{(1 + hL)^n - 1}{hL}$. Zato je $e_n \le \frac{hM}{2L}\bigl((1 + hL)^n - 1\bigr)$.
 4. Ker je $1 + hL \le e^{hL}$, je $(1 + hL)^n \le e^{nhL} = e^{L(t_n - t_0)}$ in dokaz je končan.
-5. (b) $G_{n+1} = G_n + 1 \cdot 0{,}05G_n = 1{,}05G_n$. To je letni pripis obresti, zato $G_{10} = 10\,000 \cdot 1{,}05^{10} \approx 16\,288{,}95$.
+5. (b) $G_{n+1} = G_n + 0{,}05G_n = 1{,}05G_n$. To je letni pripis obresti, zato $G_{10} = 10\,000 \cdot 1{,}05^{10} \approx 16\,288{,}95$.
 6. (c) Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka torej $198{,}26$ evra.
-7. Konstanti: $L = 0{,}05$, $G'' = 0{,}05^2G$, zato je $M = 0{,}0025 \cdot 16\,487{,}21 \approx 41{,}22$. Ocena je $\frac{41{,}22}{0{,}1}(e^{0{,}5} - 1) \approx 267{,}4$ evra.
+7. Konstanti: $L = 0{,}05$, $G'' = 0{,}05^2G$, zato je $M = 0{,}05^2\,G(10) \approx 41{,}22$. Ocena je $\frac{41{,}22}{0{,}1}(e^{0{,}5} - 1) \approx 267{,}4$ evra.
 8. Odgovor: dejanska napaka $198{,}26$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.
 
 ### Naloga 3
@@ -473,6 +473,11 @@ c' | hitrost spreminjanja koncentracije | | |
 c_n, c_{n+1} | zaporedna približka koncentracije | | mg/L |
 c_h, c_{h/2} | rezultata s korakom $h$ in $\frac{h}{2}$ | | mg/L |
 u_n, u_{n+1} | zaporedna približka napetosti | | V |
+T | konec časovnega intervala | | | v Primeru 2 temperatura vzorca (K)
+u | napetost na kondenzatorju | u' = \frac{4-u}{2} | V |
+v | hitrost | v = x' | m/s |
+x | odmik nihala | x'' = -4x | | v Nalogi 1 število jeder A
+G | znesek na računu | G' = 0{,}05G | € |
 T_n, T_{n+1} | zaporedna približka temperature | | K |
 v_n, v_{n+1} | zaporedna približka hitrosti | | m/s |
 R | funkcija stabilnosti | y_{n+1} = R(z)\,y_n | – |

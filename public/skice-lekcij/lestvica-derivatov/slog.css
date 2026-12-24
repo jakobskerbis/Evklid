@@ -25,8 +25,9 @@
 .skica .stanje{min-height:124px}
 .skica .upr{padding-top:6px}.skica .nas{margin:0;padding:10px 16px 0;font-size:15px;line-height:1.3}
 .il .vez{stroke:var(--text);stroke-width:2;fill:none}.il .odh{stroke-dasharray:4 4}
-.il .at{font-size:15px;font-weight:700}.il .z{fill:var(--s-z)}.il .nu{fill:var(--accent)}
+.il .at{font-size:14px;font-weight:700}.il .z{fill:var(--s-z)}.il .nu{fill:var(--accent)}
 .il .pot{stroke:var(--text);stroke-width:2.5;fill:none}.il .gl{fill:var(--text)}.il .bled{opacity:.4}
 .il .ne{stroke:var(--danger);stroke-width:3;stroke-linecap:round;fill:none}.il .da{stroke:var(--ok);stroke-width:3;fill:none}.il .gda{fill:var(--ok)}.il .t-ne{fill:var(--danger)}.il .t-da{fill:var(--ok)}
 .il .st-z{fill:var(--s-z)}.il .st-nu{fill:var(--accent)}
 .il .pr{fill:var(--s-pr);stroke:var(--border)}.il .pr.iz{stroke:var(--s-z);stroke-width:2.5}.il .pr.ci{stroke:var(--accent);stroke-width:2.5}
+@container (max-width: 420px){.il .sk{font-size:12px}}

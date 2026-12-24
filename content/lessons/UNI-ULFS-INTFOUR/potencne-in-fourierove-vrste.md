@@ -40,15 +40,17 @@ Vrsta $\sum u_n(x)$ konvergira enakomerno, če enakomerno konvergira zaporedje n
 - Če $\sum u_n$ konvergira enakomerno, jo smemo na $[a, b]$ integrirati členoma: $\int_a^b \sum u_n\,dx = \sum \int_a^b u_n\,dx$.
 - Če so $u_n$ zvezno odvedljive, $\sum u_n$ konvergira vsaj v eni točki in $\sum u_n'$ konvergira **enakomerno**, smemo vrsto odvajati členoma.
 
-Pogoj pri odvodu velja za vrsto odvodov, ne za prvotno vrsto. Funkcije $\frac{\sin nx}{n}$ gredo enakomerno proti $0$, njihovi odvodi $\cos nx$ pa ne gredo nikamor.
+Prvo trditev dokaže ena ocena: razlika med integraloma vsote $s$ in delne vsote $s_N$ je po velikosti največ $(b - a)\sup|s - s_N|$, kar gre proti $0$. Drugo dobimo, če prvo uporabimo za vrsto odvodov.
+
+Pogoj pri odvodu velja za vrsto odvodov, ne za prvotno vrsto. Funkcije $\frac{\sin nx}{n}$ gredo enakomerno proti $0$, njihovi odvodi $\cos nx$ pa (razen pri večkratnikih $2\pi$) sploh ne konvergirajo.
 
 **4. Preprosto merilo.** Supremuma ostanka navadno ne znamo izračunati, znamo pa oceniti posamezen člen.
 
 **Izrek (Weierstrassov kriterij).** Če je $|u_n(x)| \le M_n$ za vse $x \in D$ in vse $n$ ter številska vrsta $\sum M_n$ konvergira, potem $\sum u_n(x)$ konvergira na $D$ absolutno in enakomerno.
 
-**Dokaz.** Po primerjalnem kriteriju vrsta pri vsakem $x$ absolutno konvergira k neki vsoti $s(x)$. Za ostanek velja
+**Dokaz.** Po primerjalnem kriteriju vrsta pri vsakem $x$ absolutno konvergira k neki vsoti $s(x)$. Ostanek $s(x) - s_N(x)$ je vsota členov $u_n(x)$ z $n > N$, zato
 
-$$|s(x) - s_N(x)| \le \sum_{n > N}|u_n(x)| \le \sum_{n > N} M_n.$$
+$$|s(x) - s_N(x)| \le \sum_{n > N} M_n.$$
 
 Desna stran ni odvisna od $x$ in gre proti $0$, ker je ostanek konvergentne vrste. $\square$
 
@@ -60,23 +62,23 @@ Desna stran ni odvisna od $x$ in gre proti $0$, ker je ostanek konvergentne vrst
 
 **Izrek (konvergenčni polmer).** Za vsako potenčno vrsto obstaja natanko en $R \in [0, \infty]$, da vrsta absolutno konvergira za $|x - x_0| < R$ in divergira za $|x - x_0| > R$. Na vsakem $[x_0 - r, x_0 + r]$ z $0 < r < R$ konvergira enakomerno. V krajiščih $x_0 \pm R$ izrek ne pove ničesar.
 
-**Dokaz.** Naj vrsta konvergira v točki $x_1 \ne x_0$ in označimo $\rho = |x_1 - x_0|$. Členi konvergentne vrste so omejeni, $|c_n|\rho^n \le K$. Za $|x - x_0| \le r < \rho$ je zato
+**Dokaz.** Naj vrsta konvergira v točki $x_1 \ne x_0$ in označimo $\rho = |x_1 - x_0|$. Členi konvergentne vrste so omejeni, $|c_n|\rho^n \le K$. Za $|x - x_0| \le r < \rho$ je $|c_n(x - x_0)^n| \le |c_n|r^n$, kar je $|c_n|\rho^n$, pomnoženo z $n$-to potenco razmerja $r/\rho$. Zato
 
-$$|c_n(x - x_0)^n| \le |c_n|\rho^n\left(\frac{r}{\rho}\right)^n \le K\left(\frac{r}{\rho}\right)^n.$$
+$$|c_n(x - x_0)^n| \le K\left(\frac{r}{\rho}\right)^n.$$
 
 Geometrijska vrsta na desni konvergira, po Weierstrassovem kriteriju je torej konvergenca na $[x_0 - r, x_0 + r]$ absolutna in enakomerna. Za $R$ vzamemo supremum vseh takih $\rho$ (oziroma $0$, če vrsta konvergira samo v središču). Konvergenca v točki zunaj $R$ bi po istem sklepu dala večji supremum, kar je protislovje. $\square$
 
-Če obstaja limita (tudi enaka $\infty$), polmer izračunaš tako:
+Če so koeficienti od nekega $n$ naprej različni od $0$ in obstaja limita (tudi enaka $\infty$), polmer izračunaš tako:
 
 $$R = \lim_{n \to \infty}\left|\frac{c_n}{c_{n+1}}\right|$$
 
 Zgled: $\sum_{n=1}^\infty \frac{(x - 2)^n}{n\,3^n}$. Tu je $R = \lim \frac{(n+1)3^{n+1}}{n\,3^n} = 3$, odprti interval je $(-1, 5)$. Krajišči preveriš **posebej**: pri $x = 5$ nastane harmonična vrsta $\sum \frac1n$, ki divergira; pri $x = -1$ alternirajoča $\sum \frac{(-1)^n}{n}$, ki konvergira. Konvergenčno območje je $[-1, 5)$.
 
-**6. S potenčno vrsto računamo kot s polinomom.** Znotraj konvergenčnega intervala jo smemo odvajati in integrirati členoma, polmer pa ostane enak. (Polmer vrste odvodov je isti, ker $\sqrt[n]{n} \to 1$; nato uporabimo izrek iz 3. koraka na manjšem zaprtem intervalu.) Iz geometrijske vrste zato takoj dobiš nove:
+**6. S potenčno vrsto računamo kot s polinomom.** Znotraj konvergenčnega intervala jo smemo odvajati in integrirati členoma, polmer pa ostane enak. (Polmer vrste odvodov je isti, ker $\sqrt[n]{n} \to 1$; nato uporabimo izrek iz 3. koraka na manjšem zaprtem intervalu.) Iz geometrijske vrste $\frac{1}{1 - x} = \sum_{n=0}^\infty x^n$ z odvajanjem takoj dobiš novo, ki prav tako velja za $|x| < 1$:
 
-$$\frac{1}{1 - x} = \sum_{n=0}^\infty x^n \;\Rightarrow\; \frac{1}{(1 - x)^2} = \sum_{n=1}^\infty n x^{n-1}, \qquad |x| < 1.$$
+$$\frac{1}{(1 - x)^2} = \sum_{n=1}^\infty n x^{n-1}.$$
 
-Hkrati je $c_n = \frac{f^{(n)}(x_0)}{n!}$, torej je vsaka potenčna vrsta Taylorjeva vrsta svoje vsote.
+Naj bo $f$ vsota potenčne vrste. Če jo $n$-krat odvajaš in vstaviš $x = x_0$, ostane en sam člen, $n!\,c_n$. Zato je $c_n = \frac{f^{(n)}(x_0)}{n!}$ in je vsaka potenčna vrsta s pozitivnim polmerom Taylorjeva vrsta svoje vsote.
 
 :::premisli
 Vrsta $\sum x^n$ in njena odvajana vrsta $\sum n x^{n-1}$ imata isti polmer $1$. Integrirana vrsta $\sum \frac{x^{n+1}}{n+1}$ prav tako, a se v točki $x = -1$ obnaša drugače kot prvotna. Kako in zakaj to ni v nasprotju z izrekom?
@@ -84,9 +86,11 @@ Vrsta $\sum x^n$ in njena odvajana vrsta $\sum n x^{n-1}$ imata isti polmer $1$.
 Pri $x = -1$ vrsta $\sum (-1)^n$ divergira (členi ne gredo proti $0$), integrirana pa je alternirajoča harmonična in konvergira. Izrek o členskem integriranju ohranja **polmer**, o krajiščih pa ne govori. Deljenje z $n + 1$ člene ravno dovolj zmanjša, da se krajišče lahko »popravi«.
 :::
 
-**7. Zakaj sinusi in kosinusi.** Potenčna vrsta dobro opiše gladko funkcijo blizu ene točke. Napetost stikala ni gladka, je pa periodična, zato so naravni gradniki nihanja s periodo $T$. Pišemo $\omega_0 = \frac{2\pi}{T}$ (**osnovna krožna frekvenca**); člen s krožno frekvenco $n\omega_0$ imenujemo **$n$-ti harmonik**. Ključ je **ortogonalnost**: integral produkta dveh različnih funkcij iz družine $1, \cos n\omega_0 t, \sin n\omega_0 t$ čez eno periodo je $0$, medtem ko je
+**7. Zakaj sinusi in kosinusi.** Potenčna vrsta dobro opiše gladko funkcijo blizu ene točke. Napetost stikala ni gladka, je pa periodična, zato so naravni gradniki nihanja s periodo $T$. Pišemo $\omega_0 = \frac{2\pi}{T}$ (**osnovna krožna frekvenca**); člen s krožno frekvenco $n\omega_0$ imenujemo **$n$-ti harmonik**. Ključ je **ortogonalnost**: integral produkta dveh različnih funkcij iz družine $1, \cos n\omega_0 t, \sin n\omega_0 t$ čez eno periodo je $0$, medtem ko je za $n \ge 1$
 
-$$\int_0^T \cos^2 n\omega_0 t\,dt = \int_0^T \sin^2 n\omega_0 t\,dt = \frac{T}{2}, \quad n \ge 1.$$
+$$\int_0^T \cos^2 n\omega_0 t\,dt = \frac{T}{2}$$
+
+in enako za $\sin^2 n\omega_0 t$.
 
 To sledi iz formul za produkt, na primer: $2\sin\alpha\sin\beta$ je enako razliki $\cos(\alpha - \beta) - \cos(\alpha + \beta)$. Integral kosinusa čez celo število nihajev je nič.
 
@@ -94,7 +98,7 @@ To sledi iz formul za produkt, na primer: $2\sin\alpha\sin\beta$ je enako razlik
 
 **Izpeljava.** Naj bo
 
-$$f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty \left(a_n\cos n\omega_0 t + b_n\sin n\omega_0 t\right)$$
+$$\begin{aligned} f(t) = \frac{a_0}{2} + \sum_{n=1}^\infty \big(&a_n\cos n\omega_0 t \\ {}+{} &b_n\sin n\omega_0 t\big) \end{aligned}$$
 
 in naj vrsta konvergira enakomerno. Pomnožimo z $\sin m\omega_0 t$ (enakomernost se ohrani, ker je sinus omejen) in integriramo členoma čez periodo. Zaradi ortogonalnosti preživi en sam člen: $\int_0^T f\sin m\omega_0 t\,dt = b_m\frac{T}{2}$. Enako gre s kosinusi. Od tod **Fourierovi koeficienti**:
 
@@ -122,7 +126,7 @@ Kjer je $f$ zvezna, je vsota enaka $f(t)$; v skoku je vsota **sredina skoka**.
 
 **Izrek (enakomerna konvergenca).** Če je $f$ poleg tega **zvezna** na vsem $\mathbb{R}$, njena Fourierova vrsta konvergira absolutno in enakomerno.
 
-**Dokaz.** Naj bosta $a_n'$, $b_n'$ koeficienta odvoda $f'$. Integracija po delih (robni členi odpadejo, ker je $f$ zvezna in periodična) da $|a_n| = \frac{|b_n'|}{n\omega_0}$ in $|b_n| = \frac{|a_n'|}{n\omega_0}$. Ker je $2xy \le x^2 + y^2$, velja
+**Dokaz.** Naj bosta $a_n'$, $b_n'$ koeficienta odvoda $f'$. Integracija po delih (robni členi odpadejo, ker je $f$ zvezna in periodična) da $|a_n| = \frac{|b_n'|}{n\omega_0}$ in $|b_n| = \frac{|a_n'|}{n\omega_0}$. V neenakost $2xy \le x^2 + y^2$ vstavimo $x = \frac{1}{n\omega_0}$ in $y = |a_n'|$, nato še $y = |b_n'|$. Seštejemo in dobimo
 
 $$|a_n| + |b_n| \le \frac{1}{n^2\omega_0^2} + \frac{a_n'^2 + b_n'^2}{2}.$$
 
@@ -132,13 +136,13 @@ Besslova neenakost pravi, da je vsota kvadratov koeficientov omejena z »energij
 
 $$\frac{2}{T}\int_0^T f(t)^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^\infty\left(a_n^2 + b_n^2\right)$$
 
-Gladkost se torej prebere iz hitrosti, s katero koeficienti padajo:
+Gladkost se torej prebere iz hitrosti, s katero koeficienti padajo. Preglednica velja za odsekoma gladke funkcije; v zadnji vrstici ima skok šele drugi odvod, zato enakomerno konvergira tudi vrsta za $f'$. Zadnji stolpec pove, ali je konvergenca enakomerna.
 
-| Funkcija | $a_n$, $b_n$ | Enakomerna? |
+| $f$ | $a_n$, $b_n$ | Enakomerna |
 |---|---|---|
 | skok | kot $\frac1n$ | ne |
 | oglišče | kot $\frac{1}{n^2}$ | da |
-| zvezen $f'$ | vsaj kot $\frac{1}{n^3}$ | da, tudi $f'$ |
+| zvezen $f'$ | kot $\frac{1}{n^3}$ | da |
 
 :::premisli
 Delne vsote Fourierove vrste so zvezne funkcije. Kaj iz izreka v 3. koraku takoj sledi za napetost stikala, še preden izračunaš en sam koeficient?
@@ -146,9 +150,9 @@ Delne vsote Fourierove vrste so zvezne funkcije. Kaj iz izreka v 3. koraku takoj
 Limita je nezvezna, zato konvergenca **ne more** biti enakomerna. Če bi bila, bi bila vsota zveznih funkcij zvezna. V bližini preklopa zato pri vsaki delni vsoti ostane napaka, ki je ne odpraviš z dodajanjem členov.
 :::
 
-**10. Odgovor na izpitno nalogo.** Perioda je $T = 2\,\mathrm{ms}$, $\omega_0 = 1000\pi\,\mathrm{s^{-1}}$, napetost je $u = U = 24\,\mathrm{V}$ na prvi polovici periode in $0$ na drugi. Vsi $a_n$ z $n \ge 1$ so $0$, za sinuse pa velja
+**10. Odgovor na izpitno nalogo.** Perioda je $T = 2\,\mathrm{ms}$, $\omega_0 = 1000\pi\,\mathrm{s^{-1}}$, napetost je $u = U = 24\,\mathrm{V}$ na prvi polovici periode in $0$ na drugi. Odstopanje $u - 12$ je liha funkcija, zato so vsi $a_n$ z $n \ge 1$ enaki $0$. Za sinuse velja
 
-$$b_n = \frac{2U}{T}\int_0^{T/2}\sin n\omega_0 t\,dt = \frac{U}{n\pi}\left(1 - (-1)^n\right).$$
+$$\begin{aligned} b_n &= \frac{2U}{T}\int_0^{T/2}\sin n\omega_0 t\,dt \\ &= \frac{U}{n\pi}\left(1 - (-1)^n\right). \end{aligned}$$
 
 Sodi harmoniki izginejo, lihi imajo $b_n = \frac{2U}{n\pi}$:
 
@@ -181,12 +185,12 @@ $R = \lim\left|\frac{c_n}{c_{n+1}}\right|$; $\sum_{n=1}^\infty n x^{n-1} = \frac
 2. Naš $x = \frac{1}{1{,}05} \approx 0{,}952$ leži znotraj konvergenčnega intervala, vsota je končna.
 3. Odvajano geometrijsko vrsto pomnožimo z $x$, da se potenca ujame: $\sum_{n=1}^\infty n x^n = \frac{x}{(1 - x)^2}$.
 4. Ulomek razširimo z $1{,}05^2$, ker se tako znebimo dvojnega ulomka: $\frac{x}{(1-x)^2} = \frac{1{,}05}{(1{,}05 - 1)^2}$.
-5. Vstavimo: $\frac{1{,}05}{0{,}05^2} = 420$, torej $S = 100 \cdot 420 = 42000\,€$.
+5. Vstavimo: $\frac{1{,}05}{0{,}05^2} = 420$, torej $S = 100 \cdot 420 = 42\,000\,€$.
 6. Odgovor: čeprav izplačila rastejo čez vse meje, je njihova skupna sedanja vrednost $42\,000\,€$. Pri obrestni meri $0\,\%$ bi bil $x = 1$, krajišče intervala, in vsota ne bi bila končna.
 
 ### Primer 2: temperatura v hranilniku toplote
 
-Hranilnik tople vode se med odvzemom enakomerno ohlaja: $\vartheta(t) = 62 - 2t$ (v $\mathrm{°C}$, $t$ v urah) za $0 < t < 6$. Nato ga toplotna črpalka zelo hitro segreje nazaj na $62\,\mathrm{°C}$ in cikel se ponovi. Razvij temperaturo v Fourierovo vrsto in povej, katero vrednost da vrsta ob $t = 0$.
+Hranilnik tople vode se med odvzemom enakomerno ohlaja: $\vartheta(t) = 62 - 2t$ (v $\mathrm{°C}$, $t$ v urah) za $0 < t < 6$. Nato ga plinski kotel zelo hitro segreje nazaj na $62\,\mathrm{°C}$ in cikel se ponovi. Razvij temperaturo v Fourierovo vrsto in povej, katero vrednost da vrsta ob $t = 0$.
 
 **Podatki:** $\vartheta(t) = 62 - 2t$ za $0 < t < 6$, perioda $T = 6\,\mathrm{h}$, $\omega_0 = \frac{\pi}{3}\,\mathrm{h^{-1}}$
 **Iščemo:** koeficiente $a_0$, $a_n$, $b_n$ in vsoto vrste pri $t = 0$
@@ -204,7 +208,7 @@ $a_n = \frac2T\int_0^T \vartheta\cos n\omega_0 t\,dt$; $b_n = \frac2T\int_0^T \v
 5. Sledi $b_n = -\frac23 \cdot \left(-\frac{18}{n\pi}\right) = \frac{12}{n\pi}$.
 6. Vrsta: $\vartheta(t) = 56 + \frac{12}{\pi}\sum_{n=1}^\infty \frac{1}{n}\sin\frac{n\pi t}{3}$. Prvi harmonik ima amplitudo $\frac{12}{\pi} = 3{,}82\,\mathrm{°C}$.
 7. Ob $t = 0$ temperatura skoči s $50$ na $62\,\mathrm{°C}$. Vsota vrste je $\frac{50 + 62}{2} = 56\,\mathrm{°C}$.
-8. Odgovor: vrsta ima samo sinuse z amplitudami $\frac{12}{n\pi}\,\mathrm{°C}$; ob dogrevanju da $56\,\mathrm{°C}$, česar termometer tam ne pokaže kot ustaljeno vrednost. Koeficienti padajo kot $\frac1n$, kot se za skok spodobi.
+8. Odgovor: vrsta ima samo sinuse z amplitudami $\frac{12}{n\pi}\,\mathrm{°C}$; ob dogrevanju da $56\,\mathrm{°C}$, sredino skoka, in ne temperature tik pred njim ali tik po njem. Koeficienti padajo kot $\frac1n$, kot se za skok spodobi.
 
 ### Primer 3 (težji): dvig odmikača
 
@@ -221,10 +225,10 @@ $a_n = \frac{2}{\pi}\int_0^\pi h\cos n\varphi\,d\varphi$ (soda funkcija); $|u_n|
 
 1. Funkcija je soda, zato je $b_n = 0$. Povprečje: $\frac{a_0}{2} = \frac{1}{\pi}\int_0^\pi \frac{9\varphi^2}{\pi^2}\,d\varphi = 3$.
 2. Dvakrat po delih: $\int_0^\pi \varphi^2\cos n\varphi\,d\varphi = \frac{2\pi(-1)^n}{n^2}$. Pri prvem koraku robni člen odpade zaradi $\sin n\pi = 0$, pri drugem ostane $\cos n\pi = (-1)^n$.
-3. $a_n = \frac{2}{\pi} \cdot \frac{9}{\pi^2} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{36(-1)^n}{\pi^2n^2}$.
+3. Pomnožimo s faktorjem $\frac{2}{\pi} \cdot \frac{9}{\pi^2} = \frac{18}{\pi^3}$ in dobimo $a_n = \frac{36(-1)^n}{\pi^2n^2}$.
 4. (a) Dvig je $h = 3 + \frac{36}{\pi^2}\sum \frac{(-1)^n}{n^2}\cos n\varphi$, kjer seštevamo od $n = 1$; prvi harmonik ima amplitudo $\frac{36}{\pi^2} = 3{,}65\,\mathrm{mm}$.
-5. (b) Velja $\left|\frac{36(-1)^n}{\pi^2n^2}\cos n\varphi\right| \le \frac{36}{\pi^2n^2} = M_n$ in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
-6. (c) Ostanek po $N$ členih je največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
+5. (b) Ker je $|\cos n\varphi| \le 1$, je $n$-ti člen po velikosti največ $M_n = \frac{36}{\pi^2n^2}$ in $\sum M_n$ konvergira. Po Weierstrassovem kriteriju je konvergenca enakomerna na $\mathbb{R}$. Ker je $h$ zvezna in odsekoma gladka, je vsota povsod $h$.
+6. (c) Vsoto $\sum_{n > N}\frac{1}{n^2}$ omeji integral $\int_N^\infty\frac{dx}{x^2} = \frac1N$. Ostanek po $N$ členih je zato največ $\frac{36}{\pi^2}\sum_{n > N}\frac{1}{n^2} < \frac{36}{\pi^2N}$. Pogoj $\frac{36}{\pi^2N} \le 0{,}01$ da $N \ge \frac{3600}{\pi^2} = 364{,}8$, torej $N = 365$.
 7. (d) V točki $\varphi = \pi$ je $\cos n\pi = (-1)^n$, predznaka se pokrajšata: $9 = 3 + \frac{36}{\pi^2}\sum\frac{1}{n^2}$.
 8. Od tod $\sum_{n=1}^\infty\frac{1}{n^2} = \frac{6\pi^2}{36} = \frac{\pi^2}{6}$.
 9. Odgovor: vrsta iz 4. koraka konvergira enakomerno, $365$ harmonikov zagotovi natančnost $0{,}01\,\mathrm{mm}$ pri vsakem zasuku, vsota obratnih kvadratov je $\frac{\pi^2}{6}$. Počasno padanje $\frac{1}{n^2}$ izda oglišče dviga pri $\varphi = \pi$, kjer bi se ventil v stroju sunkovito obrnil.
@@ -301,10 +305,10 @@ Navitje motorja iz uvoda ima upornost $R_0 = 2\,\Omega$ in induktivnost $L = 4\,
 3. Za desno stran $\sin n\omega_0 t$ vzamemo nastavek $\alpha\sin n\omega_0 t + \beta\cos n\omega_0 t$. Primerjava koeficientov da $R_0\alpha - n\omega_0L\beta = 1$ in $R_0\beta + n\omega_0L\alpha = 0$.
 4. Rešitev sistema: $\alpha = \frac{R_0}{Z_n^2}$, $\beta = -\frac{n\omega_0L}{Z_n^2}$, kjer je $Z_n = \sqrt{R_0^2 + (n\omega_0L)^2}$. Amplituda odziva je $\sqrt{\alpha^2 + \beta^2} = \frac{1}{Z_n}$.
 5. (a) Tok je $i(t) = 6 + \sum_{n\ \text{lih}} \frac{48}{n\pi}\,w_n(t)$, kjer je $w_n = \frac{R_0\sin n\omega_0 t - n\omega_0L\cos n\omega_0 t}{Z_n^2}$.
-6. (b) Za $L = 0{,}004\,\mathrm{H}$ je $\omega_0L = 12{,}57\,\Omega$, zato je $Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}7\,\Omega$ in $Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}8\,\Omega$.
+6. (b) Za $L = 0{,}004\,\mathrm{H}$ je $\omega_0L = 12{,}57\,\Omega$. Impedanci sta $Z_1 = \sqrt{2^2 + 12{,}57^2} = 12{,}72$ in $Z_3 = \sqrt{2^2 + 37{,}70^2} = 37{,}75$, obe v $\Omega$.
 7. Amplitudi: $I_1 = \frac{15{,}28}{12{,}72} = 1{,}20\,\mathrm{A}$ in $I_3 = \frac{5{,}093}{37{,}75} = 0{,}135\,\mathrm{A}$. Povprečni tok je $6\,\mathrm{A}$.
 8. (c) Ker je $Z_n \ge n\omega_0L$, so členi po velikosti največ $\frac{48}{\pi\omega_0L} \cdot \frac{1}{n^2}$. Po Weierstrassovem kriteriju konvergira vrsta za $i$ enakomerno, njena vsota je zvezna.
-9. Vrsta odvodov ima člene reda $\frac1n$ in ne konvergira enakomerno na okolici preklopa. Enakost $L\,i' + R_0i = u$ zato velja členoma na odsekih med preklopi, kjer je $u$ zvezna.
+9. Vrsta odvodov ima člene reda $\frac1n$ in v okolici preklopa ne konvergira enakomerno, sicer bi bil $i'$ tam zvezen. Tok zato zadošča enačbi $L\,i' + R_0i = u$ na odsekih med preklopi, v samem preklopu pa odvoda nima.
 10. Odgovor: tok niha okoli $6\,\mathrm{A}$ in ob preklopu nima skoka, ima pa oglišče. Navitje tretji harmonik v primerjavi s prvim oslabi še trikrat bolj, zato razmerje amplitud naraste s $3$ na $8{,}9$. Tuljava deluje kot filter.
 
 ### Naloga 2

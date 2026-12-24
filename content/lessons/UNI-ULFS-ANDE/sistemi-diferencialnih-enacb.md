@@ -188,7 +188,7 @@ $my'' + cy' + ky = F$; $x_1 = y$, $x_2 = y'$
 3. Začetni pogoj je $x_1(0) = 0{,}02$, $x_2(0) = 0$.
 4. Sled je $-40$, determinanta $300$:
 
-   $$\lambda^2 + 40\lambda + 300 = (\lambda+10)(\lambda+30).$$
+   $$\begin{aligned} & \lambda^2 + 40\lambda + 300 \\ & = (\lambda+10)(\lambda+30). \end{aligned}$$
 
    Lastni vrednosti sta $-10\,\mathrm{s^{-1}}$ in $-30\,\mathrm{s^{-1}}$.
 5. V ravnovesju sta oba odvoda nič: $x_2 = 0$ in $x_1 = \frac{15}{300} = 0{,}05\,\mathrm{m}$.
@@ -209,12 +209,12 @@ Masna bilanca: $V\,c' = $ dotok mase $-$ odtok mase $+$ nastajanje; nato $\vec c
 
 1. Bilanca prvega bazena:
 
-   $$1000c_1' = 2000 \cdot 5 + 1000c_2 - 3000c_1,$$
+   $$\begin{aligned} 1000c_1' = {} & 2000 \cdot 5 \\ & + 1000c_2 - 3000c_1, \end{aligned}$$
 
    torej $c_1' = -3c_1 + c_2 + 10$.
 2. Bilanca drugega:
 
-   $$1500c_2' = 3000c_1 - 3000c_2 + 6000,$$
+   $$\begin{aligned} 1500c_2' = {} & 3000c_1 - 3000c_2 \\ & + 6000, \end{aligned}$$
 
    torej $c_2' = 2c_1 - 2c_2 + 4$.
 3. Ravnovesje: iz druge enačbe je $c_2 = c_1 + 2$, iz prve $2c_1 = 12$. Dobimo $c_1^* = 6$ in $c_2^* = 8$.
@@ -338,7 +338,7 @@ Dva vozička z masama po $1\,\mathrm{kg}$ sta v vrsti. Prvi je z vzmetjo $300\,\
 3. (b) Iščemo nihanje, pri katerem oba vozička nihata enako: $(x, y) = \vec v\cos\omega t$. Vstavimo: $-\omega^2\vec v = M\vec v$, kjer ima $M$ vrstici $(-500, 200)$ in $(200, -200)$. Število $\mu = -\omega^2$ je torej lastna vrednost matrike $M$.
 4. Sled je $-700$, determinanta $60000$:
 
-   $$\mu^2 + 700\mu + 60000 = (\mu+100)(\mu+600).$$
+   $$\begin{aligned} & \mu^2 + 700\mu + 60000 \\ & = (\mu+100)(\mu+600). \end{aligned}$$
 
    Dobimo $\omega_1 = 10\,\mathrm{s^{-1}}$ in $\omega_2 = \sqrt{600} \approx 24{,}5\,\mathrm{s^{-1}}$.
 5. Za $\mu = -100$: $-400v_1 + 200v_2 = 0$, vektor $(1, 2)$. Za $\mu = -600$: $100v_1 + 200v_2 = 0$, vektor $(2, -1)$.
@@ -359,7 +359,7 @@ Trgovec spreminja ceno glede na zalogo. Naj bo $s$ odmik zaloge, $p$ odmik cene 
 6. Splošna rešitev je $e^{-2t}\left[C_1\vec v + C_2(t\vec v + \vec w)\right]$. Pri $t = 0$ je $C_1 = 1$ in $-2C_1 + C_2 = 0$, torej $C_2 = 2$.
 7. Odgovor: $s = (1 + 2t)e^{-2t}$ in $p = -4te^{-2t}$. Preizkus:
 
-   $$s' = 2e^{-2t} - 2(1+2t)e^{-2t} = -4te^{-2t} = p.$$
+   $$\begin{aligned} s' &= 2e^{-2t} - 2(1+2t)e^{-2t} \\ &= -4te^{-2t} = p. \end{aligned}$$
 
 ### Naloga 3
 
@@ -369,16 +369,16 @@ Pri simulaciji leta sonde program sprejme le sisteme prvega reda. (a) Natančno 
 
 1. (a) Trditev: funkcija $y$ reši enačbo
 
-   $$y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_0y = f$$
+   $$\begin{aligned} y^{(n)} &+ a_{n-1}y^{(n-1)} \\ &+ \cdots + a_0y = f \end{aligned}$$
 
    natanko tedaj, ko vektor $\vec x$ s komponentami $x_i = y^{(i-1)}$ reši sistem $x_i' = x_{i+1}$ za $i < n$ in
 
-   $$x_n' = -a_0x_1 - \cdots - a_{n-1}x_n + f.$$
+   $$\begin{aligned} x_n' = {} & -a_0x_1 - \cdots \\ & - a_{n-1}x_n + f. \end{aligned}$$
 2. V prvo smer enačbe $x_i' = x_{i+1}$ veljajo po definiciji, zadnja pa je preurejena prvotna enačba. V drugo smer iz prvih $n-1$ enačb zaporedoma dobimo $x_{i+1} = x_1^{(i)}$; zadnja enačba je potem prvotna enačba za $y = x_1$.
 3. (b) Naj bo $A\vec v = \lambda\vec v$. Prvih $n-1$ vrstic da $v_2 = \lambda v_1$, $v_3 = \lambda^2v_1$, …, $v_n = \lambda^{n-1}v_1$. Če bi bil $v_1 = 0$, bi bil $\vec v = \vec 0$, kar ni dovoljeno. Zato smemo vzeti $v_1 = 1$.
 4. Zadnja vrstica pove
 
-   $$-a_0 - a_1\lambda - \cdots - a_{n-1}\lambda^{n-1} = \lambda^n,$$
+   $$\begin{aligned} & -a_0 - a_1\lambda - \cdots \\ & - a_{n-1}\lambda^{n-1} = \lambda^n, \end{aligned}$$
 
    kar je iskana enačba. Obratno: če $\lambda$ reši to enačbo, vektor $(1, \lambda, \ldots, \lambda^{n-1})$ izpolni vse vrstice in je lastni vektor.
 5. (c) Z $x_1 = r$, $x_2 = r'$ dobimo $x_1' = x_2$ in $x_2' = -\frac{k}{x_1^2}$.
@@ -468,7 +468,7 @@ krog: 0; 0 | 3 | oranžna črtkano
 črta: 3,00; 0,00 -> 2,89; -0,80 -> 2,57; -1,47 -> 2,08; -1,97 -> 1,48; -2,29 -> 0,81; -2,42 -> 0,14; -2,35 -> -0,49; -2,11 -> -1,03; -1,73 -> -1,45; -1,26 -> -1,73; -0,73 -> -1,85; -0,18 -> -1,83; 0,33 -> -1,68; 0,78 -> -1,41; 1,13 -> -1,05; 1,37 -> -0,65; 1,49 -> -0,23; 1,49 -> 0,17; 1,37 -> 0,53; 1,17 -> 0,82; 0,89 -> 1,02; 0,57 -> 1,13; 0,23 -> 1,15; -0,10 -> 1,08; -0,39 -> 0,94; -0,63 -> 0,74; -0,81 -> 0,49; -0,91 -> 0,23; -0,93 -> -0,02; -0,88 -> -0,25; -0,77 -> -0,45; -0,62 -> -0,60; -0,42 -> -0,69; -0,22 -> -0,72; -0,01 -> -0,69; 0,18 -> -0,62; 0,34 -> -0,50; 0,47 -> -0,36; 0,55 -> -0,20; 0,58 -> -0,04; 0,56 -> 0,11; 0,51 -> 0,24; 0,42 -> 0,34; 0,31 -> 0,41; 0,18 -> 0,44; 0,05 | modra
 točka: 3; 0 | začetek | levo nad
 napis: -2,4; 2,6 | A | sredina | oranžna
-napis: -1,4; 0,9 | B | sredina | modra
+napis: -1,3; 0,4 | B | sredina | modra
 :::
 - A ima realni lastni vrednosti, B kompleksni.
 ~ Kroženje okoli izhodišča vedno pomeni kompleksni par. Realni lastni vrednosti ne dasta sklenjene krivulje.

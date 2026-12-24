@@ -28,7 +28,7 @@ function razlaga(z, nu) {
   if (nu === "ksl" && z === "ester") return "Bazi sta skoraj enako močni (15,7 in 16), zato bi reakcija ostala na pol poti. Nastala kislina pa takoj odda proton in karboksilat se ne vrne: to je umiljenje.";
   if (nu === "ksl" && z === "amid") return "OH⁻ je mnogo šibkejša baza kot ⁻NH₂, zato skoraj vedno izstopi OH⁻ in amid ostane. Le s koncentrirano bazo in segrevanjem hidroliza počasi steče.";
   if (i === "nazaj") {
-    const pot = nu === "cl" || nu === "anh" ? "Potrebna je hidroliza do kisline in nato njena aktivacija." : "Potrebni sta hidroliza do kisline in nova pot iz nje.";
+    const pot = nu === "cl" || nu === "anh" ? "Potrebna je hidroliza do kisline in nato njena aktivacija." : "Najprej je potrebna hidroliza do kisline, šele nato estrenje.";
     return `${D[nu].odide} je šibkejša baza kot ${D[z].odide} (${k(D[nu].pk)} proti ${k(D[z].pk)}), zato nukleofil spet odide in ostane ${D[z].ime}. ${pot}`;
   }
   const konec = nu === "ksl" ? "Nastala kislina v bazičnem takoj preide v karboksilat." : nu === "amid" ? `Iz ${V_TOZ[z]} nastane amid.` : `Iz ${V_TOZ[z]} nastane ${D[nu].ime}.`;
@@ -42,15 +42,15 @@ const vez = (x1, y1, x2, y2, k = "") => `<path class="vez ${k}" d="M${n(x1)} ${n
 // Karbonilna spojina: C v sredini, O navzgor, R levo spodaj, skupina desno spodaj (koti 120°).
 function karbonil(x, y, skupina, kl, naboj = false) {
   let a = vez(x - 2.5, y - 11, x - 2.5, y - 27) + vez(x + 2.5, y - 11, x + 2.5, y - 27) + T(x, y - 32, "O", "sr at");
-  a += vez(x - 9, y + 5, x - 23, y + 13) + T(x - 31, y + 24, "R", "sr at");
-  a += vez(x + 9, y + 5, x + 23, y + 13) + T(x + 25, y + 24, naboj ? "O⁻" : skupina, `at ${kl}`);
+  a += vez(x - 9, y + 5, x - 20, y + 12) + T(x - 27, y + 23, "R", "sr at");
+  a += vez(x + 9, y + 5, x + 20, y + 12) + T(x + 22, y + 23, naboj ? "O⁻" : skupina, `at sk ${kl}`);
   return a + T(x, y + 5, "C", "sr at");
 }
 // Tetraedrični vmesni produkt: O⁻ navzgor, R levo, stara skupina Z desno, nukleofil navzdol.
 function tetraeder(x, y, z, nu, odhaja) {
   let a = vez(x, y - 11, x, y - 27) + T(x - 5.5, y - 32, "O⁻", "at");
-  a += vez(x - 9, y + 5, x - 23, y + 13) + T(x - 31, y + 24, "R", "sr at");
-  a += vez(x + 9, y + 5, x + 23, y + 13, odhaja === "z" ? "odh" : "") + T(x + 25, y + 24, z, "at z");
+  a += vez(x - 9, y + 5, x - 20, y + 12) + T(x - 27, y + 23, "R", "sr at");
+  a += vez(x + 9, y + 5, x + 20, y + 12, odhaja === "z" ? "odh" : "") + T(x + 22, y + 23, z, "at sk z");
   a += vez(x, y + 11, x, y + 29, odhaja === "nu" ? "odh" : "") + T(x, y + 44, nu, "sr at nu");
   return a + T(x, y + 5, "C", "sr at");
 }
@@ -72,7 +72,7 @@ SKICE.izstop = (root) => {
 
   // Zgoraj tri strukture z reakcijskima puščicama.
   const reakcija = (w, i) => {
-    const X = [w * 0.15, w * 0.48, w * 0.8];
+    const X = w < 400 ? [36, w / 2 - 14, w - 65] : [w * 0.15, w * 0.48, w * 0.8];
     const y = 66;
     const s = D[z];
     let a = karbonil(X[0], y, s.skupina, "z", z === "ksl") + T(X[0], y + 54, `+ ${NUKLEOFIL[nu]}`, "sr at nu");

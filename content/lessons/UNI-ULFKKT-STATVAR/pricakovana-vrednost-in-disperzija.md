@@ -44,7 +44,7 @@ Ali je pri izklopih stroja $E(X^2)$ enako kvadratu števila $0{,}75$? Najprej na
 ---
 Ne:
 
-$$E(X^2) = 0{,}3 \cdot 1 + 0{,}15 \cdot 4 + 0{,}05 \cdot 9 = 1{,}35$$
+$$\begin{aligned}E(X^2) &= 0{,}3 \cdot 1 + 0{,}15 \cdot 4 \\ &\quad + 0{,}05 \cdot 9 = 1{,}35\end{aligned}$$
 
 Kvadrat pričakovane vrednosti pa je $0{,}5625$. Kvadriranje večjim vrednostim poveča vpliv, zato vrstnega reda (najprej kvadrat ali najprej povprečje) ne smemo zamenjati.
 :::
@@ -75,7 +75,7 @@ $$\sigma(X) = \sqrt{D(X)}$$
 
 **Izpeljava** računske oblike. Označimo $\mu = E(X)$. Po linearnosti je
 
-$$E(X^2 - 2\mu X + \mu^2) = E(X^2) - 2\mu \cdot \mu + \mu^2$$
+$$\begin{aligned}&E(X^2 - 2\mu X + \mu^2) \\ &\quad = E(X^2) - 2\mu \cdot \mu + \mu^2\end{aligned}$$
 
 torej
 
@@ -121,7 +121,7 @@ Velja $K(X, X) = D(X)$, $K(X, Y) = K(Y, X)$ in $K(aX + b, cY + d) = ac\,K(X, Y)$
 
 **Izrek (disperzija vsote).** Če imata $X$ in $Y$ disperzijo, je
 
-$$D(aX + bY) = a^2 D(X) + b^2 D(Y) + 2ab\,K(X, Y)$$
+$$\begin{aligned}D(aX + bY) ={} & a^2 D(X) + b^2 D(Y) \\ & + 2ab\,K(X, Y)\end{aligned}$$
 
 **Dokaz.** Označimo odmika $U = X - E(X)$ in $V = Y - E(Y)$. Odmik spremenljivke $aX + bY$ je $aU + bV$. Njegov kvadrat je $a^2U^2 + 2ab\,UV + b^2V^2$, pričakovana vrednost pa po linearnosti da trditev. $\blacksquare$
 
@@ -179,7 +179,7 @@ $D(aX+b) = a^2 D(X)$
 **Rešitev:**
 
 1. Pričakovano število izklopov:
-   $$E(X) = 0{,}3 \cdot 1 + 0{,}15 \cdot 2 + 0{,}05 \cdot 3 = 0{,}75$$
+   $$\begin{aligned}E(X) &= 0{,}3 \cdot 1 + 0{,}15 \cdot 2 \\ &\quad + 0{,}05 \cdot 3 = 0{,}75\end{aligned}$$
 2. Iz $E(X^2) = 1{,}35$ sledi $D(X) = 1{,}35 - 0{,}75^2 = 0{,}7875$.
 3. Po linearnosti je $E(S) = 200 \cdot 0{,}75 + 50 = 200$.
 4. Stalnih 50 € ne niha, zato $D(S) = 200^2 \cdot 0{,}7875 = 31500$ in $\sigma(S) = \sqrt{31500} \approx 177{,}5$.
@@ -200,14 +200,14 @@ $D(Z) = E(Z^2) - \big(E(Z)\big)^2$
 
 **Rešitev:**
 
-1. Pri $n = 2$ je dobiček 10 € (ena analiza, verjetnost 0,2) ali 60 € (verjetnost 0,8):
-   $$E(Z_2) = 0{,}2 \cdot 10 + 0{,}8 \cdot 60 = 50$$
-2. Pri $n = 3$ je dobiček $-10$ €, 40 € ali 90 € z verjetnostmi 0,2; 0,4; 0,4:
-   $$E(Z_3) = 0{,}2 \cdot (-10) + 0{,}4 \cdot 40 + 0{,}4 \cdot 90 = 50$$
+1. Pri $n = 2$ je dobiček 10 € (ena analiza, verjetnost 0,2) ali 60 € (dve naročili ali več, verjetnost 0,8):
+   $$\begin{aligned}E(Z_2) &= 0{,}2 \cdot 10 + 0{,}8 \cdot 60 \\ &= 50\end{aligned}$$
+2. Pri $n = 3$ je dobiček $-10$ €, 40 € ali 90 € (ena, dve, vsaj tri analize) z verjetnostmi 0,2; 0,4; 0,4:
+   $$\begin{aligned}E(Z_3) &= 0{,}2 \cdot (-10) + 0{,}4 \cdot 40 \\ &\quad + 0{,}4 \cdot 90 \\ &= 50\end{aligned}$$
 3. Pričakovani vrednosti sta enaki, zato odloči tveganje:
-   $$D(Z_2) = 0{,}2 \cdot 100 + 0{,}8 \cdot 3600 - 50^2 = 400$$
+   $$\begin{aligned}D(Z_2) &= 0{,}2 \cdot 100 + 0{,}8 \cdot 3600 \\ &\quad - 50^2 = 400\end{aligned}$$
 4. Pri treh serijah je
-   $$D(Z_3) = 0{,}2 \cdot 100 + 0{,}4 \cdot 1600 + 0{,}4 \cdot 8100 - 50^2 = 1400$$
+   $$\begin{aligned}D(Z_3) &= 0{,}2 \cdot 100 + 0{,}4 \cdot 1600 \\ &\quad + 0{,}4 \cdot 8100 - 50^2 \\ &= 1400\end{aligned}$$
 5. Odgovor: obe možnosti prineseta povprečno 50 €. Pri dveh serijah je standardni odklon 20 €, pri treh približno 37,4 €, zato previden laboratorij pripravi dve.
 
 ### Primer 3: dve naložbi (raven izpita)
@@ -235,12 +235,12 @@ $D(Z) = w^2 D(X) + (1-w)^2 D(Y) + 2w(1-w)K(X,Y)$
 1. Robni porazdelitvi sta vsoti vrstic in stolpcev: $X$ je 1 ali 3 z verjetnostma 0,5 in 0,5; $Y$ je 0, 2, 4 z verjetnostmi 0,3; 0,3; 0,4.
 2. Za $X$ dobimo
    $$E(X) = 0{,}5 \cdot 1 + 0{,}5 \cdot 3 = 2$$
-   $$D(X) = 0{,}5 \cdot 1 + 0{,}5 \cdot 9 - 2^2 = 1$$
+   $$\begin{aligned}D(X) &= 0{,}5 \cdot 1 + 0{,}5 \cdot 9 - 2^2 \\ &= 1\end{aligned}$$
 3. Za $Y$ dobimo
    $$E(Y) = 0{,}3 \cdot 2 + 0{,}4 \cdot 4 = 2{,}2$$
-   $$D(Y) = 0{,}3 \cdot 4 + 0{,}4 \cdot 16 - 2{,}2^2 = 2{,}76$$
-4. Produkt zahteva skupno tabelo:
-   $$E(XY) = 0{,}1 \cdot 2 + 0{,}3 \cdot 4 + 0{,}2 \cdot 6 + 0{,}1 \cdot 12 = 3{,}8$$
+   $$\begin{aligned}D(Y) &= 0{,}3 \cdot 4 + 0{,}4 \cdot 16 \\ &\quad - 2{,}2^2 = 2{,}76\end{aligned}$$
+4. Produkt zahteva skupno tabelo (celice z $Y = 0$ prispevajo 0):
+   $$\begin{aligned}E(XY) &= 0{,}1 \cdot 2 + 0{,}3 \cdot 4 \\ &\quad + 0{,}2 \cdot 6 + 0{,}1 \cdot 12 \\ &= 3{,}8\end{aligned}$$
 5. $K(X,Y) = 3{,}8 - 2 \cdot 2{,}2 = -0{,}6$ in $\rho = \frac{-0{,}6}{\sqrt{1 \cdot 2{,}76}} \approx -0{,}36$.
 6. Vstavimo v disperzijo in uredimo po $w$:
    $$D(Z) = 4{,}96w^2 - 6{,}72w + 2{,}76$$
@@ -288,14 +288,14 @@ Pričakujemo 200 m³ vode za namakanje, standardni odklon pa je $\sqrt{45000} \a
 
 - **Pričakovana vrednost** je težišče porazdelitve: $E(X) = \sum x_k P(X = x_k)$ oziroma $\int x f(x)\,dx$.
 - **Linearnost** velja tudi za odvisne spremenljivke:
-$$E(aX+bY+c) = a\,E(X) + b\,E(Y) + c$$
+$$\begin{aligned}&E(aX+bY+c) \\ &\quad = a\,E(X) + b\,E(Y) + c\end{aligned}$$
 - **Disperzija** meri razpršenost, $\sigma = \sqrt{D}$ ima enoto spremenljivke:
 $$D(X) = E(X^2) - \big(E(X)\big)^2$$
 - **Premik in faktor:** $D(aX+b) = a^2 D(X)$.
 - **Kovarianca** meri skupno nihanje:
 $$K(X,Y) = E(XY) - E(X)E(Y)$$
 - **Disperzija vsote** vsebuje kovarianco:
-$$D(X+Y) = D(X) + D(Y) + 2K(X,Y)$$
+$$\begin{aligned}D(X+Y) ={} & D(X) + D(Y) \\ & + 2K(X,Y)\end{aligned}$$
 - **Neodvisnost** da kovarianco 0; obrat ne velja.
 
 ## Za izpit
@@ -310,15 +310,15 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-V skladišču je 10 osebnih detektorjev plina, od tega 3 pokvarjeni. Varnostni inženir naključno izbere 4 detektorje **brez vračanja**. Naj bo $X$ število pokvarjenih med izbranimi. Pregled stane 10 €, popravilo vsakega pokvarjenega še 30 €. Z indikatorji izračunaj $E(X)$ in $D(X)$ ter pričakovano vrednost in standardni odklon stroška. Primerjaj disperzijo z izbiranjem z vračanjem.
+V skladišču je 10 osebnih detektorjev plina, od tega 3 pokvarjeni. Varnostni inženir naključno izbere 4 detektorje **brez vračanja**. Naj bo $X$ število pokvarjenih med izbranimi. Pregled vseh štirih skupaj stane 10 €, popravilo vsakega pokvarjenega še 30 €. Z indikatorji izračunaj $E(X)$ in $D(X)$ ter pričakovano vrednost in standardni odklon stroška. Primerjaj disperzijo z izbiranjem z vračanjem.
 
 **Rešitev:**
 
 1. Naj bo $I_i = 1$, če je $i$-ti izbrani detektor pokvarjen. Vsako mesto ima enako možnost: $E(I_i) = 0{,}3$. Zato je $E(X) = 4 \cdot 0{,}3 = 1{,}2$, čeprav so indikatorji odvisni.
 2. $D(I_i) = 0{,}3 \cdot 0{,}7 = 0{,}21$.
 3. Za $i \ne j$ je $E(I_iI_j) = \frac{3}{10} \cdot \frac{2}{9} = \frac{1}{15}$, torej $K(I_i, I_j) = \frac{1}{15} - \frac{9}{100} = -\frac{7}{300}$.
-4. Urejenih parov $i \ne j$ je $4 \cdot 3 = 12$, zato
-   $$D(X) = 4 \cdot 0{,}21 + 12 \cdot \left(-\frac{7}{300}\right) = 0{,}56$$
+4. Kot pri vsoti dveh spremenljivk k disperzijam prištejemo še kovarianco vsakega para, šteto dvakrat: kot $(i, j)$ in kot $(j, i)$. Takih urejenih parov je $4 \cdot 3 = 12$, zato
+   $$\begin{aligned}D(X) &= 4 \cdot 0{,}21 + 12 \cdot \left(-\frac{7}{300}\right) \\ &= 0{,}56\end{aligned}$$
 5. Strošek je $S = 30X + 10$: $E(S) = 30 \cdot 1{,}2 + 10 = 46$ in $\sigma(S) = 30 \cdot \sqrt{0{,}56} \approx 22{,}4$.
 6. Z vračanjem je $X$ binomska in $D(X) = 4 \cdot 0{,}3 \cdot 0{,}7 = 0{,}84$. Brez vračanja je disperzija manjša, ker vsak najdeni pokvarjeni detektor zmanjša možnost za naslednjega.
 7. Odgovor: pričakovani strošek je 46 €, standardni odklon približno 22,4 €.
@@ -330,10 +330,10 @@ Natančno navedi in dokaži izrek o disperziji vsote dveh slučajnih spremenljiv
 **Rešitev:**
 
 1. Izrek: če $E(X^2)$ in $E(Y^2)$ obstajata, je
-   $$D(X+Y) = D(X) + D(Y) + 2K(X,Y)$$
+   $$\begin{aligned}D(X+Y) ={} & D(X) + D(Y) \\ & + 2K(X,Y)\end{aligned}$$
 2. Dokaz: naj bo $U = X - E(X)$ in $V = Y - E(Y)$. Po linearnosti je $X + Y - E(X+Y) = U + V$.
 3. Zato je
-   $$D(X+Y) = E((U+V)^2) = E(U^2) + 2E(UV) + E(V^2)$$
+   $$\begin{aligned}D(X+Y) &= E((U+V)^2) \\ &= E(U^2) + 2E(UV) \\ &\quad + E(V^2)\end{aligned}$$
    Po definicijah so to $D(X)$, $2K(X,Y)$ in $D(Y)$.
 4. Enakost $D(X+Y) = D(X) + D(Y)$ pomeni natanko $K(X,Y) = 0$, torej nekoreliranost.
 5. Sklep je napačen: neodvisnost ne sledi. Protiprimer: $X \in \{-1, 0, 1\}$ z verjetnostmi $\frac{1}{3}$ in $Y = X^2$. Kovarianca je 0, vendar je $P(X = 0, Y = 0) = \frac{1}{3}$, produkt $P(X=0)P(Y=0)$ pa $\frac{1}{9}$.
@@ -347,7 +347,7 @@ Natančno navedi in dokaži izrek o disperziji vsote dveh slučajnih spremenljiv
 1. Po delih ($u = x$, $dv = \lambda e^{-\lambda x}dx$, $v = -e^{-\lambda x}$): $E(X) = \left[-x e^{-\lambda x}\right]_0^\infty + \int_0^\infty e^{-\lambda x}dx$.
 2. Prvi člen je 0, ker eksponentna funkcija prevlada nad $x$. Ostane $E(X) = \frac{1}{\lambda}$.
 3. Znova po delih:
-   $$E(X^2) = 2\int_0^\infty x e^{-\lambda x}dx = \frac{2}{\lambda} \cdot E(X) = \frac{2}{\lambda^2}$$
+   $$\begin{aligned}E(X^2) &= 2\int_0^\infty x e^{-\lambda x}dx \\ &= \frac{2}{\lambda} \cdot E(X) = \frac{2}{\lambda^2}\end{aligned}$$
 4. $D(X) = \frac{2}{\lambda^2} - \frac{1}{\lambda^2} = \frac{1}{\lambda^2}$. Standardni odklon je enak pričakovani vrednosti, torej 50 000 ur.
 5. Preživi delež $P(X > \frac{1}{\lambda}) = e^{-1} \approx 0{,}368$. Pričakovani čas torej ni zajamčena življenjska doba: dočaka ga le dobra tretjina napajalnikov.
 
@@ -445,6 +445,10 @@ D | disperzija (varianca) | D(X) = E(X^2) - (E(X))^2 | | kvadrat enote spremenlj
 \sigma | standardni odklon | \sigma(X) = \sqrt{D(X)} | | enota spremenljivke
 \mu | pričakovana vrednost, krajša oznaka | \mu = E(X) | 
 K | kovarianca | K(X,Y) = E(XY) - E(X)E(Y) | | produkt enot obeh spremenljivk
+S | strošek | S = 200X + 50 | € | v Nalogi 1 je $S = 30X + 10$
+I_i | indikator uspeha v $i$-tem poskusu | E(I_i) = p | – | 1 ob uspehu, sicer 0
+p | verjetnost uspeha v enem poskusu | | –
+M_1, M_2 | neodvisni meritvi iste mase | | mg
 U, V | odmika spremenljivk $X$ in $Y$ | U = X - E(X) | | enako $V = Y - E(Y)$
 \lambda | parameter eksponentne oziroma Poissonove porazdelitve | | 
 e | osnova naravnega logaritma | | –
@@ -458,11 +462,15 @@ X_i, X_j | spremenljivki v vsoti več členov | |
 a, b, c, d | poljubna števila (faktorji in premiki) | | 
 n | število pripravljenih serij oziroma poskusov | | –
 m | potenca v $E(X^m)$ | | –
+t | poljubno število v dokazu, da je $|\rho| \le 1$ | | 
 w | delež denarja v prvi naložbi | | – | med 0 in 1
 k, i, j | indeksi seštevanja | | –
 :::
 
 <<RACUN
+vrednost: 0.3*1+0.15*4+0.05*9 | 1.35
+vrednost: 0.1*2+0.3*4+0.2*6+0.1*12 | 3.8
+vrednost: 0.5*1+0.5*9-2^2 | 1
 vrednost: 0.3*1+0.15*2+0.05*3 | 0.75
 vrednost: 0.3+0.15*4+0.05*9-0.75^2 | 0.7875
 vrednost: 200*0.75+50 | 200

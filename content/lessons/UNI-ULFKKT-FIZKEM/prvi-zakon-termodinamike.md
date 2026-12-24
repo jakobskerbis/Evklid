@@ -184,8 +184,14 @@ $Q_V = \Delta U = \Delta H - \Delta n_\mathrm{g}RT$, $\quad\Delta H = Q_p$
 **Rešitev:**
 
 1. Množina vodika je enaka množini cinka: $\Delta n_\mathrm{g} = \frac{5{,}00}{65{,}38}\,\mathrm{mol} \approx 0{,}0765\,\mathrm{mol}$.
-2. Delo ob odrivanju zraka: $W = -\Delta n_\mathrm{g}RT = -0{,}0765 \cdot 8{,}314 \cdot 298\,\mathrm{J} \approx -190\,\mathrm{J}$.
-3. Notranja energija: $\Delta U = Q_p + W = -11{,}77\,\mathrm{kJ} - 0{,}19\,\mathrm{kJ} = -11{,}96\,\mathrm{kJ}$.
+2. Delo ob odrivanju zraka:
+
+$$W = -\Delta n_\mathrm{g}RT = -0{,}0765 \cdot 8{,}314 \cdot 298\,\mathrm{J} \approx -190\,\mathrm{J}$$
+
+3. Notranja energija:
+
+$$\Delta U = Q_p + W = -11{,}77\,\mathrm{kJ} - 0{,}19\,\mathrm{kJ} = -11{,}96\,\mathrm{kJ}$$
+
 4. V zaprti posodi dela ni, zato je $Q_V = \Delta U = -11{,}96\,\mathrm{kJ}$.
 5. Odgovor: zaprta posoda bi oddala $11{,}96\,\mathrm{kJ}$. Manjkajočih $0{,}19\,\mathrm{kJ}$ iz uvodne čaše je vodik porabil za odrivanje zraka.
 
@@ -208,10 +214,16 @@ Obakrat: $Q = 0$, $W = \Delta U = nC_V(T_2 - T_1)$
 
 1. Namesto $n$ izračunamo produkt $nR = \frac{p_1V_1}{T_1} = \frac{5{,}00\cdot10^5 \cdot 0{,}200}{300}\,\mathrm{J/K} \approx 333{,}3\,\mathrm{J/K}$.
 2. (a) Eksponent je $\frac{R}{C_p} = \frac{2}{7}$: $T_2 = 300\,\mathrm{K}\cdot 0{,}200^{2/7} \approx 189{,}4\,\mathrm{K}$.
-3. $W_a = \frac{5}{2} \cdot 333{,}3 \cdot (189{,}4 - 300)\,\mathrm{J} \approx -92{,}2\,\mathrm{kJ}$.
+3. Delo je enako spremembi notranje energije:
+
+$$W_a = \frac{5}{2} \cdot 333{,}3 \cdot (189{,}4 - 300)\,\mathrm{J} \approx -92{,}2\,\mathrm{kJ}$$
+
 4. (b) V bilanco vstavimo $V = nRT/p$ in krajšamo z $nR$: $\frac{5}{2}(T_2 - T_1) = -\left(T_2 - T_1\frac{p_2}{p_1}\right)$.
 5. Zberemo člene s $T_2$: $\frac{7}{2}T_2 = \left(\frac{5}{2} + 0{,}200\right)T_1$, torej $T_2 = \frac{2{,}7}{3{,}5}\cdot 300\,\mathrm{K} \approx 231{,}43\,\mathrm{K}$.
-6. $W_b = \frac{5}{2} \cdot 333{,}3 \cdot (231{,}43 - 300)\,\mathrm{J} \approx -57{,}1\,\mathrm{kJ}$.
+6. Delo izračunamo po isti zvezi:
+
+$$W_b = \frac{5}{2} \cdot 333{,}3 \cdot (231{,}43 - 300)\,\mathrm{J} \approx -57{,}1\,\mathrm{kJ}$$
+
 7. Odgovor: (a) $189\,\mathrm{K}$ in največ $92\,\mathrm{kJ}$ oddanega dela, (b) $231\,\mathrm{K}$ in $57\,\mathrm{kJ}$. Zgornja meja ustreza približno $20\,\mathrm{g}$ TNT, zato posode raje preskušajo z vodo: ta se skoraj ne stisne in ob počenju odda zelo malo dela.
 
 ### Primer 4: zdaj ti – zrak za oblaganje tablet
@@ -279,7 +291,10 @@ En mol enoatomnega idealnega plina ($C_V = \frac{3}{2}R$) opravi reverzibilno kr
 
 1. **A → B.** $W = 0$. $\Delta U = Q = \frac{3}{2} \cdot 8{,}314 \cdot 300\,\mathrm{J} \approx 3741\,\mathrm{J}$, $\Delta H = \frac{5}{2} \cdot 8{,}314 \cdot 300\,\mathrm{J} \approx 6236\,\mathrm{J}$. Tlak se podvoji na $2{,}00\,\mathrm{bar}$.
 2. **B → C.** $\Delta U = \Delta H = 0$. Tlak pade na polovico, prostornina se podvoji: $W = -8{,}314 \cdot 600 \cdot \ln 2\,\mathrm{J} \approx -3458\,\mathrm{J}$, $Q = +3458\,\mathrm{J}$.
-3. **C → A.** $Q = \Delta H = -6236\,\mathrm{J}$, $\Delta U = -3741\,\mathrm{J}$. Delo je $W = -p\Delta V = -nR\Delta T = 8{,}314 \cdot 300\,\mathrm{J} \approx 2494\,\mathrm{J}$.
+3. **C → A.** $Q = \Delta H = -6236\,\mathrm{J}$, $\Delta U = -3741\,\mathrm{J}$. Plin stisnemo, zato delo prejme:
+
+$$W = -p\Delta V = -nR\Delta T = 8{,}314 \cdot 300\,\mathrm{J} \approx 2494\,\mathrm{J}$$
+
 4. **Preskus.** Vsota $\Delta U$ in vsota $\Delta H$ sta nič, kot mora biti pri funkcijah stanja. Skupno delo je $W = -3458\,\mathrm{J} + 2494\,\mathrm{J} = -964\,\mathrm{J}$, skupna toplota $Q = 3741\,\mathrm{J} + 3458\,\mathrm{J} - 6236\,\mathrm{J} = 963\,\mathrm{J}$ (razlika $1\,\mathrm{J}$ je posledica zaokroževanja).
 5. Odgovor: plin v krogu odda približno $964\,\mathrm{J}$ dela in neto prejme enako toplote.
 
