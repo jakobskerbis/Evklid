@@ -1,0 +1,42 @@
+// Videz plasti kože v atlasu telesa. Koža je prosojna lupina, skozi katero se vidi notranjost. Področja kože se ob
+// robovih prekrivajo, zato se najprej vpiše samo globina in nato barva najbližje ploskve: brez svetlih črt na stikih. Oči spadajo k živčevju (svoj prenos), zato dobi koža preprosti zrkli, da očesni votlini nista
+// prazni; pravo zrklo iz živčevja je malo večje in ju prekrije.
+import { THREE } from "./scena.js";
+
+const R_ZRKLA = 0.0119; // m; beločnica modela ima polmer okrog 12 mm
+
+// Lasje in oči se rišejo za kožo: kar je za obrazom (zatilje, zrklo pod veko), skrije globina kože.
+export function urediKozo(bm, vrstice, material) {
+  if (bm.material.userData.razred === "lasje") bm.renderOrder = 6;
+  if (bm.material.userData.razred !== "koza") return;
+  dodajOci(bm, vrstice, material("oko"));
+  bm.renderOrder = 5; // za drugimi prosojnimi tkivi, ki jih sicer globina kože skrije
+  const globina = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+  const pred = bm.onBeforeRender; // BatchedMesh tu pripravi seznam vidnih delov
+  bm.onBeforeRender = function (renderer, prizor, kamera, geometrija, material, skupina) {
+    pred.call(this, renderer, prizor, kamera, geometrija, material, skupina);
+    if (material !== this.material || !material.transparent || !material.depthWrite) return;
+    globina.clippingPlanes = material.clippingPlanes;
+    globina.side = material.side;
+    this.modelViewMatrix.multiplyMatrices(kamera.matrixWorldInverse, this.matrixWorld);
+    renderer.renderBufferDirect(kamera, prizor, geometrija, globina, this, skupina);
+  };
+}
+
+// Zrkli kot otroka skupine kože (z njo se pokažeta in skrijeta); smer oglišča gre v barvo oglišč za vzorec šarenice.
+function dodajOci(bm, vrstice, material) {
+  const g = new THREE.SphereGeometry(R_ZRKLA, 40, 28);
+  const N = g.attributes.normal;
+  const c = new Float32Array(N.count * 4).fill(1);
+  for (let i = 0; i < N.count; i++) for (let k = 0; k < 3; k++) c[i * 4 + 1 + k] = N.array[i * 3 + k] * 0.5 + 0.5;
+  g.setAttribute("color", new THREE.BufferAttribute(c, 4));
+  for (const id of ["Sclera.r", "Sclera.l"]) {
+    const r = vrstice.get(id);
+    if (!r) continue;
+    const oko = new THREE.Mesh(g, material);
+    oko.position.set(r.c[0], r.c[1], r.c[2] - 0.0009);
+    oko.renderOrder = 6;
+    oko.raycast = () => {}; // zrklo ni struktura kože: klik gre na vek ali mimo
+    bm.add(oko);
+  }
+}

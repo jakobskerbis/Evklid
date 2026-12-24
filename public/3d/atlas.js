@@ -7,6 +7,7 @@ import { THREE, ustvariSceno, kakovostNaprave, poveziGumbVrtenja } from "./scena
 import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "/vendor/three/examples/jsm/libs/meshopt_decoder.module.js";
 import { tkivo, ustvariMaterial } from "./tkiva.js";
+import { urediKozo } from "./koza-videz.js";
 import { seznamDatotek, mapaTelesaNaprave } from "./modeli.js";
 import { napakaBesedilo } from "./napake.js";
 import { normalizirajViri } from "./pogodba.js";
@@ -552,19 +553,14 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       let idx;
       while (n && (idx = assoc.get(n)?.nodes) === undefined) n = n.parent;
       const node = idx !== undefined ? json.nodes[idx] : null;
-      const id = o.userData?.zid || node?.extras?.zid || node?.name || o.name;
-      const row = vrstice.get(id);
+      const row = vrstice.get(o.userData?.zid || node?.extras?.zid || node?.name || o.name);
       if (!row) return;
       const g = o.geometry;
       for (const a of Object.keys(g.attributes)) if (a !== "position" && a !== "normal" && a !== "color") g.deleteAttribute(a);
       if (!g.attributes.normal) g.computeVertexNormals();
-      // Zapečena okluzija (COLOR_0, siva RGBA8): vse geometrije v istem BatchedMesh morajo imeti iste lastnosti, zato
-      // dobi del brez nje (npr. zenski.glb) belo (brez zatemnitve) v enaki obliki.
+      // COLOR_0 (okluzija in tkivo, tkiva.js) mora imeti vsak del v BatchedMesh; kjer je ni (zenski.glb), je bela.
       if (!g.attributes.color) g.setAttribute("color", new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count * 4).fill(255), 4, true));
-      if (!g.index) {
-        const n2 = g.attributes.position.count;
-        g.setIndex([...Array(n2).keys()]);
-      }
+      if (!g.index) g.setIndex([...Array(g.attributes.position.count).keys()]);
       // Zrcalni par (».l« in ».r«) ima v izvozu lahko skupen seznam indeksov ali normal; obračanje enega bi obrnilo tudi
       // drugega (desna polovica mišic je bila zato temna), zato vsak del dobi svojo kopijo.
       if (videno.has(g.index.array)) g.setIndex(new THREE.BufferAttribute(g.index.array.slice(), 1));
@@ -609,7 +605,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       }
       if (!enako) continue;
       const C = k.g.attributes.color, D = par.g.attributes.color;
-      for (let i = 0; i < C.count; i++) C.setXYZW(i, D.getX(i), D.getY(i), D.getZ(i), D.getW(i));
+      for (let i = 0; i < C.count; i++) C.setX(i, D.getX(i)); // samo okluzija (R); GBA je tkivo
       C.needsUpdate = true;
     }
     for (const k of kandidati) {
@@ -635,15 +631,16 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
         bm.setMatrixAt(inst, k.m0);
         const barvaU = new THREE.Color(ucnaBarvaTkiva(k.razred, k.row));
         const del = { row: k.row, batch: bm, inst, geo: pogledDela(bm, gid), m0: k.m0, m: k.m0.clone(), razred: k.razred, barva: ucne ? barvaU : k.barva, barvaN: k.barva, barvaU, sloj: sloj.id };
-        bm.setColorAt(inst, del.barva);
+        bm.setColorAt(inst, new THREE.Vector4(del.barva.r, del.barva.g, del.barva.b, k.row.vl || 16)); // A = snopi mišice (tkiva.js)
         bm.userData[inst] = del;
         deli.set(k.row.id, del);
         sloj.deli.push(del);
       }
       sloj.skupine.push(bm);
       telo.add(bm);
+      if (sloj.id === "koza") urediKozo(bm, vrstice, material);
     }
-    // Geometrije iz GLB (in z njimi ves prebrani GLB) niso več potrebne: vse je v BatchedMesh.
+    // Vse je zdaj v BatchedMesh: geometrije iz GLB (in ves prebrani GLB) niso več potrebne.
     for (const k of kandidati) k.g = null;
     kandidati.length = 0;
   }
@@ -792,7 +789,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
       const strani = jeSij || prerez.on || m.userData.dvostransko ? THREE.DoubleSide : THREE.FrontSide;
       if (m.transparent !== prosojen || m.side !== strani || (m.clippingPlanes?.length || 0) !== (ravnine?.length || 0)) {
         m.transparent = prosojen;
-        m.depthWrite = !prosojen;
+        m.depthWrite = !prosojen || (m.userData.globina && !rentgen);
         m.side = strani;
         m.clippingPlanes = ravnine;
         m.needsUpdate = true;
@@ -853,6 +850,7 @@ export async function odpriAtlas(el, { zapri = null, mikroskop = null } = {}) {
     for (const o of obrisi) o.geometry = d.geo;
     if (lebdiId === izbran) oznaciLebdenje(null);
     sij.material = materialSij(d.razred);
+    sij.material.userData.uSnopi.value = d.row.vl || 16;
     sij.material.color.copy(d.barva);
     sij.material.emissive.copy(d.barva).multiplyScalar(0.06);
     sij.matrix.copy(d.m);

@@ -3,25 +3,31 @@
 // vsak del posebej (barva primerka v BatchedMesh), zato je klicev risanja malo: plast × razred. Modeli imajo zapečeno
 // okluzijo v pregibih (barva oglišč COLOR_0, siva 0,4–1): zatemni barvo in odboje okolja. Podrobnost površine (pore
 // kosti, vlakna mišic in kit, mehka lisavost organov, pore kože) je proceduralni šum v senčilniku, brez tekstur; relief
-// (motena normala iz odvodov višine) samo pri visoki kakovosti, na telefonu le rahla barvna zrnatost.
+// (motena normala iz odvodov višine) samo pri visoki kakovosti, na telefonu le barvna zrnatost. Kite, sklepni hrustanec,
+// snopi mišic, žilice in režnjiči pljuč so v tkiva-vzorci.js.
 import { THREE } from "./scena.js";
+import { vzorecTkiva } from "./tkiva-vzorci.js";
 
 // Razredi senčenja (MeshPhysicalMaterial). Pri nizki kakovosti brez sijaja (sheen) in laka (clearcoat): hitreje.
-// d = podrobnost: f = frekvenca šuma v ciklih na meter (x, y, z; vlakna so podolgovata po višini telesa), f2 = druga
+// Barva mišice, kosti in zoba je v celoti v tkiva-vzorci.js (b = 0). d = podrobnost: f = frekvenca šuma v ciklih na meter (x, y, z; vlakna so podolgovata po višini telesa), f2 = druga
 // oktava, b = barvna zrnatost, r = moč reliefa, t = topel/hladen odtenek v velikih lisah, s = mehka presevnost na robu.
 const RAZREDI = {
-  kost: { roughness: 0.74, clearcoat: 0.05, clearcoatRoughness: 0.6, sheen: 0.15, sheenColor: "#fff1d6", sheenRoughness: 0.7, d: { f: [95, 95, 95], f2: 380, b: 0.13, r: 0.75, t: 0.06 } },
+  kost: { roughness: 0.74, clearcoat: 0.05, clearcoatRoughness: 0.6, sheen: 0.15, sheenColor: "#fff1d6", sheenRoughness: 0.7, d: { f: [210, 210, 210], b: 0, r: 0.6 } },
   hrustanec: { roughness: 0.26, clearcoat: 0.5, clearcoatRoughness: 0.25, sheen: 0.6, sheenColor: "#d6e8ff", sheenRoughness: 0.4, d: { f: [60, 60, 60], b: 0.05, r: 0.12, s: 0.22 } },
-  zob: { roughness: 0.16, clearcoat: 0.9, clearcoatRoughness: 0.12 },
+  zob: { roughness: 0.16, clearcoat: 0.9, clearcoatRoughness: 0.12, d: { f: [300, 300, 300], b: 0, r: 0 } },
   vlakno: { roughness: 0.36, sheen: 1, sheenColor: "#ffffff", sheenRoughness: 0.3, clearcoat: 0.25, clearcoatRoughness: 0.3, d: { f: [900, 70, 900], b: 0.07, r: 0.55 } },
   ovojnica: { roughness: 0.3, sheen: 0.9, sheenColor: "#fff6ee", sheenRoughness: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.25, prosojno: 0.34, robna: true, d: { f: [700, 90, 700], b: 0.05, r: 0.3 } },
-  misica: { roughness: 0.48, sheen: 0.8, sheenColor: "#ff9a8c", sheenRoughness: 0.4, clearcoat: 0.18, clearcoatRoughness: 0.4, d: { f: [380, 30, 380], b: 0.15, r: 0.9, s: 0.1 } },
+  misica: { roughness: 0.5, sheen: 0.25, sheenColor: "#e8a598", sheenRoughness: 0.5, clearcoat: 0.22, clearcoatRoughness: 0.38, d: { f: [380, 380, 380], b: 0, r: 0.9, s: 0.05 } },
   vlazno: { roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.16, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.09, r: 0.28, t: 0.04, s: 0.14 } },
+  sluznica: { roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.2, sheen: 0.3, sheenColor: "#ffd0c8", sheenRoughness: 0.5, d: { f: [45, 45, 45], f2: 170, b: 0.06, r: 0.28, t: 0.04, s: 0.14 } },
+  pljuca: { roughness: 0.46, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.3, sheenColor: "#ffd8d0", sheenRoughness: 0.5, d: { f: [95, 95, 95], f2: 420, b: 0.1, r: 0.4, t: 0.05, s: 0.14 } },
   // Žile: vlažen sijaj, a zmeren lak (tanke cevke bi sicer odbijale samo okolje in bile sive namesto modre/rdeče).
   zila: { roughness: 0.3, clearcoat: 0.45, clearcoatRoughness: 0.2, sheen: 0.15, sheenColor: "#ffd6d6", sheenRoughness: 0.4, d: { f: [120, 120, 120], b: 0.05, r: 0.12, s: 0.16 } },
   zivec: { roughness: 0.34, sheen: 0.9, sheenColor: "#fff2b8", sheenRoughness: 0.3, clearcoat: 0.35, clearcoatRoughness: 0.25, d: { f: [800, 80, 800], b: 0.06, r: 0.35 } },
   steklo: { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.32 },
-  koza: { roughness: 0.52, sheen: 0.6, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.1, clearcoatRoughness: 0.45, prosojno: 0.5, d: { f: [300, 300, 300], f2: 1100, b: 0.05, r: 0.22, t: 0.03, s: 0.2 } },
+  koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.5, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
+  lasje: { roughness: 0.6, sheen: 0.35, sheenColor: "#8a6a4c", sheenRoughness: 0.4, prosojno: 0.999, globina: true, d: { f: [900, 140, 900], b: 0.55, r: 0.8 } },
+  oko: { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.999, globina: true, d: { f: [300, 300, 300], b: 0, r: 0 } },
 };
 
 const MISICE = {
@@ -38,7 +44,7 @@ const TOCNO = {
   Suture: ["kost", "#cdbd9b"],
   Teeth: ["zob", "#f3efe4"],
   "Teeth-roots": ["kost", "#e4d5b2"],
-  Cartilage: ["hrustanec", "#a9c7df"],
+  Cartilage: ["hrustanec", "#cfd9d9"],
   Nail: ["zob", "#ead3c6"],
   Ligament: ["vlakno", "#d7d4c9"],
   Tendon: ["vlakno", "#e3e1d7"],
@@ -68,20 +74,20 @@ const TOCNO = {
   Eye: ["zob", "#f0ede6"],
   Cornea: ["steklo", "#dbeeff"],
   Iris: ["vlazno", "#5e7fa0"],
-  Mucosa: ["vlazno", "#d88b8a"],
-  "Mucosa of stomach": ["vlazno", "#d98a7c"],
+  Mucosa: ["sluznica", "#d88b8a"],
+  "Mucosa of stomach": ["sluznica", "#d98a7c"],
   Gland: ["vlazno", "#d9a46c"],
   Organ: ["vlazno", "#b9564c"],
   Lymph: ["vlazno", "#78bd66"],
   Bronchi: ["hrustanec", "#e3bcb2"],
-  Lung: ["vlazno", "#e6a19e"],
-  Intestine: ["vlazno", "#d99a83"],
+  Lung: ["pljuca", "#e6a19e"],
+  Intestine: ["sluznica", "#d99a83"],
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
   Peritoneum: ["steklo", "#e8c8b8"],
-  Skin: ["koza", "#e5b79e"],
-  "Skin-in": ["koza", "#d6a08a"],
-  Black: ["vlakno", "#2b2521"],
+  Skin: ["koza", "#dca888"],
+  "Skin-in": ["koza", "#dca888"],
+  Black: ["lasje", "#3a2a1f"],
 };
 
 // Organi po imenu (material »Organ« je skupen): jetra, vranica, ledvica, srce …
@@ -119,16 +125,16 @@ export function tkivo(row) {
   else if (/^Skin/.test(mat)) [razred, barva] = TOCNO.Skin;
   else if (row.sistem === "okostje" || /^Bone/.test(mat) || !mat) [razred, barva] = TOCNO.Bone;
   else if (row.sistem === "misice") [razred, barva] = ["misica", "#a8362f"];
-  if (row.sistem === "organi" || razred === "vlazno") {
+  if (row.sistem === "organi") {
     const o = ORGANI.find(([re]) => re.test(row.ime || row.id || ""));
-    if (o && row.sistem === "organi") barva = o[1];
+    if (o) barva = o[1];
   }
   // Odtenki: zaporedna številka materiala (Bone-3) in ime dela premakneta svetlost za nekaj odstotkov.
   const c = new THREE.Color(barva);
   const hsl = {};
   c.getHSL(hsl);
   const st = Number((mat.match(/-(\d+)/) || [])[1] || 0);
-  const j = (hash(row.id || mat) - 0.5) * (razred === "kost" ? 0.035 : 0.06) + (st ? ((st % 5) - 2) * 0.012 : 0);
+  const j = (hash(row.id || mat) - 0.5) * (razred === "kost" ? 0.035 : razred === "koza" ? 0 : 0.06) + (st && razred !== "koza" ? ((st % 5) - 2) * 0.012 : 0);
   c.setHSL(hsl.h + (razred === "misica" ? (hash(row.ime || "") - 0.5) * 0.012 : 0), hsl.s, Math.min(0.95, Math.max(0.05, hsl.l + j)));
   return { razred, barva: c };
 }
@@ -169,33 +175,49 @@ export function ustvariMaterial(razred, kakovost, skupno) {
   if (r.prosojno) {
     m.transparent = true;
     m.opacity = r.prosojno;
-    m.depthWrite = false;
+    m.depthWrite = m.userData.globina = !!r.globina; // koža, lasje in oči pod vekami (koza-videz.js)
   }
-  const uniforms = { uAlfa: skupno.uAlfa, uRob: skupno.uRob, uSvetlost: skupno.uSvetlost, uObroba: skupno.uObroba || { value: 0 } };
+  const uniforms = { uAlfa: skupno.uAlfa, uRob: skupno.uRob, uSvetlost: skupno.uSvetlost, uObroba: skupno.uObroba || { value: 0 }, uSnopi: { value: 16 } };
+  m.userData.uSnopi = uniforms.uSnopi; // število mišičnih snopov, kadar del ni v BatchedMesh (izbrani del)
   const d = r.d || null;
   // Telefon: samo ena oktava barvne zrnatosti pri kosti in mišici (kot prej); računalnik: vse z reliefom.
-  const zrno = d && (visoka || razred === "kost" || razred === "misica");
+  const vzorec = vzorecTkiva(razred, visoka);
+  const zrno = d && (visoka || !!vzorec);
   const relief = zrno && visoka && d.r > 0;
   const f2 = visoka && d?.f2 ? d.f2 : 0;
   const f1 = d ? Math.max(...d.f) : 1;
   // Ko en slikovni element pokrije več kot ~pol cikla, šum zbledi proti povprečju (brez migotanja na daljavo).
-  const visina = !zrno
+  const visina = !d
     ? ""
     : `float evkFw = length(fwidth(vEvkPos));
+       float evkGlad = 0.0;
        float evkLod = clamp(1.6 - evkFw * ${fl(f1)} * 1.8, 0.0, 1.0);
-       float evkZ = mix(0.5, evkSum(vEvkPos * ${v3(d.f)}), evkLod);
-       ${f2 ? `evkZ = evkZ * 0.62 + mix(0.5, evkSum(vEvkPos * ${fl(f2)}), clamp(1.6 - evkFw * ${fl(f2)} * 2.4, 0.0, 1.0)) * 0.38;` : ""}`;
+       float evkZ = ${d.b ? `mix(0.5, evkSum(vEvkPos * ${v3(d.f)}), evkLod)` : "0.5"}; // b = 0: višino določi vzorec
+       ${f2 ? `evkZ = evkZ * 0.62 + mix(0.5, evkSum(vEvkPos * ${fl(f2)}), clamp(1.6 - evkFw * ${fl(f2)} * 2.4, 0.0, 1.0)) * 0.38;` : ""}
+       ${vzorec}`;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vEvkPos;\nvarying float vEvkAO;")
+      .replace("#include <common>", "#include <common>\nvarying vec3 vEvkPos;\nvarying float vEvkAO;\nvarying vec3 vEvkT;\nvarying float vEvkN;\nuniform float uSnopi;")
       .replace(
         "#include <color_vertex>",
-        `#include <color_vertex>
-        #if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+        // Barva oglišč ni barva, ampak podatek (R = okluzija, GBA = tkivo): v vColor gre samo barva dela.
+        `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_BATCHING_COLOR )
+          vColor = vec4( 1.0 );
+        #endif
+        vEvkN = uSnopi;
+        #ifdef USE_BATCHING_COLOR
+          vec4 evkBarva = getBatchingColor( getIndirectIndex( gl_DrawID ) );
+          vColor.rgb = evkBarva.rgb;
+          vEvkN = evkBarva.a;
+        #endif
+        vEvkAO = 1.0;
+        vEvkT = vec3( 1.0 );
+        #if defined( USE_COLOR_ALPHA )
           vEvkAO = color.r;
-        #else
-          vEvkAO = 1.0;
+          vEvkT = color.gba;
+        #elif defined( USE_COLOR )
+          vEvkAO = color.r;
         #endif`,
       )
       .replace(
@@ -208,19 +230,19 @@ export function ustvariMaterial(razred, kakovost, skupno) {
         vEvkPos = ( modelMatrix * evkP ).xyz;`,
       );
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", `#include <common>\nvarying vec3 vEvkPos;\nvarying float vEvkAO;\nuniform float uAlfa;\nuniform float uRob;\nuniform float uSvetlost;\nuniform float uObroba;\n${GLSL_SUM}`)
+      .replace("#include <common>", `#include <common>\nvarying vec3 vEvkPos;\nvarying float vEvkAO;\nvarying vec3 vEvkT;\nvarying float vEvkN;\nuniform float uAlfa;\nuniform float uRob;\nuniform float uSvetlost;\nuniform float uObroba;\n${GLSL_SUM}`)
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
-        diffuseColor.rgb *= mix( 1.0, vEvkAO, 0.75 ) / max( vEvkAO, 0.05 ); // zapečena okluzija v barvi le 75 %
         ${visina}
-        ${zrno ? `diffuseColor.rgb *= 1.0 - ${fl(d.b)} * 0.5 + ${fl(d.b)} * evkZ;` : ""}
+        diffuseColor.rgb *= mix( 1.0, vEvkAO, 0.75 ); // zapečena okluzija v barvi le 75 %
+        ${zrno && d.b ? `diffuseColor.rgb *= 1.0 - ${fl(d.b)} * 0.5 + ${fl(d.b)} * evkZ;` : ""}
         ${zrno && d.t && visoka ? `float evkT = evkSum(vEvkPos * 9.0); diffuseColor.rgb *= mix(vec3(1.0), vec3(1.0 + ${fl(d.t)}, 1.0, 1.0 - ${fl(d.t * 1.6)}), evkT);` : ""}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-        ${zrno ? "roughnessFactor = clamp(roughnessFactor + (evkZ - 0.5) * 0.14, 0.04, 1.0);" : ""}`,
+        ${zrno ? "roughnessFactor = clamp(mix(roughnessFactor, 0.3, evkGlad) + (evkZ - 0.5) * 0.14 * (1.0 - evkGlad), 0.04, 1.0);" : ""}`,
       )
       .replace(
         "#include <normal_fragment_maps>",
