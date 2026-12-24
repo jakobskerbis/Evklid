@@ -1103,12 +1103,14 @@ function solveLinear(Gs, unknowns) {
   const zero = new Array(n).fill(0);
   const c0 = at(zero);
   if (c0.some((x) => !Number.isFinite(x))) return null;
+  // šum je relativen na velikost členov |L| + |R|: 96,8(x − 88,6) = 96,8x − 8576,48 je 0 = 0 (AUDIT-301)
+  const mera = Gs.map((G) => G.mera?.(zero) ?? 1);
   const A = Gs.map(() => new Array(n).fill(0));
   for (let j = 0; j < n; j++) {
     const e = zero.slice();
     e[j] = 1;
     const cj = at(e);
-    for (let i = 0; i < Gs.length; i++) A[i][j] = Math.round(cj[i] - c0[i]) === 0 && Math.abs(cj[i] - c0[i]) >= 1e-12 ? cj[i] - c0[i] : clean(cj[i] - c0[i]); // 10⁻⁹ ni 0, šum 10⁻¹⁶ je (AUDIT-301)
+    for (let i = 0; i < Gs.length; i++) { const d = cj[i] - c0[i]; A[i][j] = Math.abs(d) < 1e-13 * Math.max(mera[i], Gs[i].mera?.(e) ?? 1) ? 0 : Math.round(d) === 0 ? d : clean(d); } // 10⁻⁹ ni 0
   }
   // linearnost: preverimo v naključni točki
   const probe = unknowns.map((_, j) => 0.73 + 1.37 * j);
@@ -1119,7 +1121,7 @@ function solveLinear(Gs, unknowns) {
   }
   // Gaussova eliminacija z delnim pivotiranjem
   const k2 = (m) => (m > 0 && Number.isFinite(m) ? 2 ** -Math.round(Math.log2(m)) : 1); // merilo vrstice: potenca 2 (točno)
-  const M = A.map((row, i) => [...row, -c0[i]].map((v) => v * k2(Math.max(...row.map(Math.abs))))); // vrstice ~1: 10⁻⁶ ob 10⁶ (AUDIT-301)
+  const M = A.map((row, i) => [...row, Math.abs(c0[i]) < 1e-13 * mera[i] ? 0 : -c0[i]].map((v) => v * k2(Math.max(...row.map(Math.abs))))); // vrstice ~1: 10⁻⁶ ob 10⁶ (AUDIT-301)
   const stolpec = A[0].map((_, j) => Math.max(...M.map((r) => Math.abs(r[j]))));
   let rank = 0;
   const pivCol = [];
@@ -1782,11 +1784,10 @@ function system(parts, env) {
     const Gs = lines.map((l) => {
       const L = l.run(l.ast.terms[0]);
       const R = l.run(l.ast.terms[1]);
-      return (vec) => {
-        const s = Object.create(l.scope);
-        U.forEach((u, j) => (s[u] = vec[j]));
-        return L(s) - R(s);
-      };
+      const sc = (vec) => Object.assign(Object.create(l.scope), Object.fromEntries(U.map((u, j) => [u, vec[j]])));
+      const G = (vec) => L(sc(vec)) - R(sc(vec));
+      G.mera = (vec) => Math.abs(L(sc(vec))) + Math.abs(R(sc(vec))); // velikost členov: merilo za šum
+      return G;
     });
     const res = solveLinear(Gs, U);
     if (res) return { ...res, tex, plot };

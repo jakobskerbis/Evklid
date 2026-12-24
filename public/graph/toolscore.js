@@ -1114,7 +1114,8 @@ export const M = {
   det(A) {
     const n = A.length;
     if (n !== A[0].length) return null;
-    const hadamard = A.reduce((s, r) => s * Math.hypot(...r), 1); // |det| ≤ Π normi vrstic: merilo za šum
+    // |det| ≤ Π norm vrstic in ≤ Π norm stolpcev: manjše je merilo za šum (en velik stolpec ne zbriše det)
+    const hadamard = Math.min(A.reduce((s, r) => s * Math.hypot(...r), 1), A[0].reduce((s, _, j) => s * Math.hypot(...A.map((r) => r[j])), 1));
     // vrstice najprej normiramo (det = Π merila · det normirane): vrstica 10⁻⁸ ob vrstici 10⁸ ni »singularna«
     let d = 1;
     const a = A.map((r) => {

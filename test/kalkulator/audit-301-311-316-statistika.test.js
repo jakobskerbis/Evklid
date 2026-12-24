@@ -358,6 +358,21 @@ test("AUDIT-301: enačba 0 = 0 z decimalkami v sistemu, slabo pogojene in singul
   assert.equal(kaj("x=1; 0.1y+0.2y=0.3y"), "many");
   assert.equal(kaj("x+y=5; 0.3(x+y)=0.1(x+y)+0.2(x+y)"), "many");
   assert.deepEqual(kaj("x+y=2; x-y=0; 0.1x+0.2x=0.3x"), [1, 1]);
+  // šum je relativen na velikost členov (8576,48 → šum 2·10⁻¹²)
+  assert.equal(kaj("x+y=1; 96.8(x-88.6)=96.8x-8576.48"), "many");
+  assert.equal(kaj("x+y=1; 96.8(x-88.6)=96.8x-8576.47"), "none");
+  assert.equal(kaj("x+y=2; 9585.1(y-8904.8)=9585.1y-85353398.48"), "many");
+  // en velik stolpec ne zbriše det
+  rel(
+    M.det([
+      [40000, -4, 3, -4],
+      [-50000, 0, 9, 8],
+      [-50000, 8, 4, -5],
+      [-20000, 0, 4, 3],
+    ]),
+    -40000,
+    "det z velikim stolpcem",
+  );
   // slabo pogojena, a obrnljiva: det = −1
   const A = [
     [1000001, 1000000],
