@@ -559,11 +559,23 @@ export function labHitrost(el, opts = {}) {
   }
   // Surova jetra se burno penijo (ocena).
   const penaPeroksida = (b) => (b.kat?.startsWith("jetra") && !KATALIZATORJI[b.kat].kuhan ? Math.min(60, b.hitrostPlina() * 12) : 0);
-  let fotoK = null; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
+  let fotoK = null, fotoKBila = false; // stojalo z brizgo iz poskusa lab-kovine: naloži se šele pri magneziju ali peroksidu
+  // Če pozneje odpove sloj stojala (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
+  const odpovedK = () => (mode === "mg" || mode === "h2o2") && fotoKBila && foto.pripravljen && !fotoK.pripravljen;
+  el.addEventListener("click", (e) => {
+    if (!e.target.closest?.(".lab-foto-gumb") || !odpovedK()) return;
+    e.stopPropagation();
+    e.target.closest(".lab-foto-gumb").setAttribute("aria-pressed", "true");
+    fotoK = null;
+    fotoKBila = false;
+    draw();
+  }, true);
   function narisiFoto(st) {
     const brizga = mode === "mg" || mode === "h2o2";
     if (brizga) fotoK ??= fotoPoskus("kovine", svg, null, () => draw(), OKNA_KOVINE);
     const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
+    if (brizga && fotoK.pripravljen) fotoKBila = true;
+    else if (odpovedK()) el.querySelector(".lab-foto-gumb")?.setAttribute("aria-pressed", "false");
     if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();

@@ -199,7 +199,7 @@ export function labElektroliza(el) {
   const gBack = s("g", {}, svg), gLiq = s("g", {}, svg), gGlass = s("g", {}, svg), gTop = s("g", {}, svg);
   const P = plastMehurckov(svg, W, H);
   const log = eventLog();
-  const supL = lcd("napajalnik"), amL = lcd("ampermeter"), swL = lcd("štoparica"), thL = lcd("termometer v bučki"), baL = lcd("barometer"), vLL = lcd("cev levo"), vRL = lcd("cev desno");
+  const supL = lcd("napajalnik"), amL = lcd("ampermeter"), swL = lcd("štoparica"), thL = lcd("tekočina"), baL = lcd("barometer"), vLL = lcd("cev levo"), vRL = lcd("cev desno");
   const table = dataTable([
     { key: "t", label: "<i>t</i> [s]" },
     { key: "I", label: "<i>I</i> [mA]" },
@@ -226,6 +226,7 @@ export function labElektroliza(el) {
   const izprazni = () => {
     const bil = B.vklop;
     B.izprazni();
+    efekt = null;
     onT.querySelector("input").checked = false;
     if (bil) log.push("Napajalnik je izklopljen.", "info");
     (said.bub = said.cl = said.hot = said.dist = said.cc = false), log.push("Aparat je prazen in spran.", "info"), sync(), draw(true);
@@ -269,6 +270,7 @@ export function labElektroliza(el) {
   }
   function fill() {
     if (B.tek) return log.push("Aparat je že poln. Najprej ga izprazni in speri.", "warn");
+    efekt = null;
     const r = B.napolni(tekId, conc);
     const ime = TEKOCINE_EL[tekId].name + (TEKOCINE_EL[tekId].konc ? ` ${cFmt(conc)} mol/L` : "");
     if (r.ujet.some(Boolean)) log.push(`Natočil si tekočino (${ime}), a ${r.ujet.every(Boolean) ? "obe pipi sta bili zaprti" : "ena pipa je bila zaprta"}: zrak je ostal ujet v cevi. Odpri pipo, da zrak uide, in jo nato zapri.`, "warn");

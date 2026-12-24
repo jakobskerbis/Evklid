@@ -22,7 +22,7 @@ export const steviloMehurckov = (i, blizu) => (i > 0 ? Math.round(blizu ? Math.m
 
 // Motor riše petkrat na sekundo: če se je spremenil le odčitek, zamenja samo besedilo na zaslonih.
 const z = (v, k) => Math.round((v || 0) * k);
-const kljuc = (st) => JSON.stringify([st.poln, st.elektrode, st.katoda, st.pipa, st.V.map((v) => z(v, 40)), st.skala.map((v) => z(v, 40)), st.barva, st.barvaS, st.cl.map((v) => z(v, 30)), st.i.map((v) => steviloMehurckov(v, true)), st.polna, st.am.obmocje, st.am.varovalka, z(st.U0, 50), z(st.Ilim, 200), st.vklop && (st.cc ? 2 : 1), st.efekt && z(st.efekt.t, 20), st.hitrost]);
+export const kljuc = (st) => JSON.stringify([st.poln, st.elektrode, st.katoda, st.pipa, st.V.map((v) => z(v, 40)), st.skala.map((v) => z(v, 40)), st.barva, st.barvaS, st.cl.map((v) => z(v, 30)), st.i.map((v) => steviloMehurckov(v, true)), st.polna, st.am.obmocje, st.am.varovalka, z(st.U0, 50), z(st.Ilim, 200), st.vklop && (st.cc ? 2 : 1), st.efekt && z(st.efekt.t, 20), st.hitrost]);
 export function posodobiElektrolizo(svg, st) {
   const g = svg.querySelector(":scope > g.lab-foto");
   if (!g || g.dataset.stanje !== kljuc(st)) return false;
@@ -43,9 +43,19 @@ export function risiElektrolizo(o, meta, st, P, mehurcki) {
   if (grafit) o.slika("h-c", o.mehko("h-c", g, 1));
   // ---- tekočina: levi krak, srednja cev z rezervoarjem, desni krak (vsak s svojo barvo)
   const m = meta.sloji["h-polna"], mc = meta.sloji["h-c-polna"], dno = m.y + m.h, pas = (A.menisk + 0.6) * mm;
-  const meja = [m.x, ...pol, m.x + m.w];
+  // V spojni cevi barva zvezno preide: srednji stolpec sega PREHOD čez mejo, stranska se čezenj postopno pojavita.
+  const PREHOD = 9, meja = [m.x, ...pol, m.x + m.w];
+  const prehod = (k) => {
+    const id = o.id("q"), gid = o.id("r"), x0 = pol[k / 2] - PREHOD, gr = s("linearGradient", { id: gid, gradientUnits: "userSpaceOnUse", x1: x0, x2: x0 + 2 * PREHOD, y1: 0, y2: 0 }, o.defs);
+    [[0, k ? "#000" : "#fff"], [1, k ? "#fff" : "#000"]].forEach(([q, c]) => s("stop", { offset: q, "stop-color": c }, gr));
+    s("rect", { x: m.x, y: 0, width: m.w, height: dno, fill: `url(#${gid})` }, s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: 0, width: m.w, height: dno, style: "mask-type:luminance" }, o.defs));
+    return s("g", { mask: `url(#${id})` }, g);
+  };
+  const razlicni = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
   const stolpec = (k, y, barva) => {
-    const x = meja[k], w = meja[k + 1] - x, del = (polna, y0, y1, x0 = x, x1 = x + w) => y1 > y0 && o.tekocina(polna, "h-debelina", barva, o.izrez(x0, y0, x1 - x0, y1 - y0, g));
+    const cez = k === 1 ? st.barva.map((b) => (razlicni(b, st.barvaS) ? PREHOD : 0)) : [0, 0], mehko = k !== 1 && razlicni(barva, st.barvaS), kam = mehko ? prehod(k) : g;
+    const x = meja[k] - (k === 1 ? cez[0] : k === 2 && mehko ? PREHOD : 0), w = meja[k + 1] + (k === 1 ? cez[1] : k === 0 && mehko ? PREHOD : 0) - x;
+    const del = (polna, y0, y1, x0 = x, x1 = x + w) => y1 > y0 && o.tekocina(polna, "h-debelina", barva, o.izrez(x0, y0, x1 - x0, y1 - y0, kam));
     del("h-polna", y, dno);
     if (grafit) del("h-c-polna", Math.max(y, mc.y + 1), mc.y + mc.h, Math.max(x, mc.x + 0.5), Math.min(x + w, mc.x + mc.w - 0.5));
   };
@@ -66,7 +76,8 @@ export function risiElektrolizo(o, meta, st, P, mehurcki) {
   o.slika("h-skala", g);
   X.forEach((x, i) => {
     const l = i === 0;
-    o.slika(st.pipa[i] ? "h-pipi-odprti" : "h-pipi-zaprti", o.izrez(l ? 0 : K.xS, 0, l ? K.xS : 200, 200, g));
+    const tece = st.pipa[i] || st.efekt?.i === i; // med preskusom plin izteka skozi odprto pipo
+    o.slika(tece ? "h-pipi-odprti" : "h-pipi-zaprti", o.izrez(l ? 0 : K.xS, 0, l ? K.xS : 200, 200, g));
     for (let v = 0; v <= 50; v += 10) napis(x + (l ? -1 : 1) * (A.ro * mm + 3), gladinaCevi(K, v), String(v), l ? "end" : "start", undefined, "font-size:11px;fill:#1f2933");
   });
   // ---- mehurčki v ceveh (roj se dviga s ~8 cm/s; v risbi povečani, da se vidijo) in v srednji cevi, ko je krak poln
@@ -100,15 +111,20 @@ export function risiElektrolizo(o, meta, st, P, mehurcki) {
   napis(OKNA_ELEKTROLIZA.lupa0[0] + 52, 170, "leva cev, 8×");
   napis(OKNA_ELEKTROLIZA.lupa1[0] + 52, 170, "desna cev, 8×");
   [0, 1].forEach((i) => napis(OKNA_ELEKTROLIZA[`el${i}`][0] + 52, 288, `${ime(i).join(" ")}, 4×`));
-  napis(X[1] + 58, K.amVrh[1] - 8, st.am.varovalka ? "varovalka!" : "ampermeter", "start").classList.toggle("lab-warn", !!st.am.varovalka);
+  if (st.am.varovalka) napis(X[1] + 58, K.amVrh[1] - 8, "varovalka!", "start", "lab-warn lab-ek-halo", "font-size:13px");
+  else napis(X[1] + 58, K.amVrh[1] - 8, "ampermeter", "start");
+  // vtičnice zakrijejo vtiči, zato so napisane nad njimi (kot pri galvanskem členu)
+  const vt = st.am.obmocje === "10" ? "10A" : "mA", yVt = K.amVticnice.COM[1] - 12, malo = BELO.replace("12px", "10.5px");
+  napis(K.amVticnice[vt][0] + 4, yVt, vt.replace("10A", "10 A"), "end", "lab-ek-miza", malo);
+  napis(K.amVticnice.COM[0] - 3, yVt, "COM", "start", "lab-ek-miza", malo);
   napis(K.psu[0] + 10, K.psuZasloni[0][0][1] - 19, "napajalnik 0–12 V");
   const d = K.merilo50[1] - K.merilo50[0];
   s("path", { d: `M8,452 V456 H${8 + d} V452`, class: "lab-scale", style: "stroke:#1f2933" }, o.g);
-  napis(8 + d + 5, 453, "5 cm", "start");
+  napis(8 + d + 5, 452, "5 cm", "start");
   if (st.hitrost > 1) napis(392, 312, `čas teče ×${st.hitrost}`, "end", "lab-warn lab-ek-halo", "font-size:13px");
 }
 
-const klor = (x) => `rgb(${[238 - 20 * x, 242 - 8 * x, 200 - 50 * x].map(Math.round).join(" ")} / ${(0.3 + 0.5 * Math.min(1, x)).toFixed(2)})`; // rumeno zelen plin
+const klor = (x) => `rgb(${[238 - 20 * x, 242 - 8 * x, 200 - 50 * x].map(Math.round).join(" ")} / ${(0.22 + 0.4 * Math.min(1, x)).toFixed(2)})`; // rumeno zelen plin
 
 // Menisk s skalo, 34 enot na mL: menisk miruje na sredini okna, razdelki po 0,1 mL se premikajo.
 function lupa(o, meta, st, i, plin) {
@@ -119,8 +135,8 @@ function lupa(o, meta, st, i, plin) {
   const r = L.desno - 5, W = L.desno - L.levo;
   for (let n = Math.max(0, Math.ceil((v - 2.3) * 10)); n <= Math.min(500, Math.floor((v + 2.3) * 10)); n++) {
     const y = L.vidna + (n / 10 - v) * k, cel = n % 10 === 0;
-    s("line", { x1: r - (cel ? 0.36 : n % 5 === 0 ? 0.25 : 0.15) * W, y1: y, x2: r, y2: y, stroke: "rgb(22,24,30)", "stroke-width": cel ? 1.5 : 1.1 }, w);
-    if (cel && y > 9 && y < 141) label(w, r - 0.4 * W, y, String(n / 10), "lab-ek-miza lab-ek-halo", "end").setAttribute("style", "font-size:15px");
+    s("line", { x1: r - (cel ? 0.5 : n % 5 === 0 ? 0.25 : 0.15) * W, y1: y, x2: r, y2: y, stroke: "rgb(22,24,30)", "stroke-width": cel ? 1.5 : 1.1 }, w);
+    if (cel && y > 9 && y < 141) label(w, L.levo + 3, y, String(n / 10), "lab-ek-miza lab-ek-halo", "start").setAttribute("style", "font-size:15px"); // ob levi steni, da ne pokrije meniska
   }
   w.okvir();
 }
@@ -140,6 +156,8 @@ function elektroda(o, meta, st, i, P, mehurcki) {
 function preskus(o, g, e, x, K, mm, napis) {
   const l = e.i === 0 ? -1 : 1, y = K.konica - 5, t = e.t;
   if (e.k === "lakmus") {
+    // pinceta drži papirček od zgoraj
+    for (const d of [-1, 1]) s("path", { d: `M${x + d * 0.7},${y - 13} L${x + d * 1.6 + 9 * l},${y - 40} L${x + 15 * l},${y - 58}`, fill: "none", stroke: d < 0 ? "#6d767e" : "#a9b2ba", "stroke-width": 1.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, g);
     s("rect", { x: x - 3, y: y - 16, width: 6, height: 17, rx: 0.6, fill: e.plin === "Cl2" ? (t < 0.8 ? "#d9707a" : "#f1ebe2") : "#5c7fb8", stroke: "rgb(40 50 60 / 0.4)", "stroke-width": 0.5 }, g);
     return;
   }
@@ -148,7 +166,7 @@ function preskus(o, g, e, x, K, mm, napis) {
   s("path", { d: `M${x + l},${y - 1.3} L${x + 38 * l},${y - 19.5} L${x + 38.8 * l},${y - 16.6} L${x + l},${y + 1.3} Z`, fill: `url(#${id})` }, g);
   s("path", { d: `M${x + l},${y - 1.3} L${x + 8 * l},${y - 5} L${x + 8 * l},${y - 2} L${x + l},${y + 1.3} Z`, fill: "#2a2320" }, g);
   const gori = e.k === "goreca" || e.plin === "O2", moc = e.plin === "O2" ? 1.35 : e.plin === "Cl2" ? 0.6 : 1;
-  if (e.plin === "H2" && t < 0.45) { // vodik ob plamenu poči: kratek bled plamen
+  if (e.k === "goreca" && e.plin === "H2" && t < 0.45) { // vodik ob plamenu poči: kratek bled plamen
     const fid = o.id("p");
     s("feGaussianBlur", { stdDeviation: 1.6 }, s("filter", { id: fid, x: -0.6, y: -0.6, width: 2.2, height: 2.2 }, o.defs));
     s("ellipse", { cx: x, cy: y, rx: 7 + 14 * t, ry: 6 + 9 * t, fill: "rgb(190,212,255)", opacity: (0.85 * (1 - t / 0.45)).toFixed(2), filter: `url(#${fid})`, style: "mix-blend-mode:screen" }, g);

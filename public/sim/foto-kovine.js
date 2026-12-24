@@ -79,7 +79,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
   const yN = S.pult + 12;
   label(o.g, 6, yN, pos === "casa" ? "čaša 100 mL" : "erlenmajerica 100 mL", "lab-ek-miza", "start");
   // bat je izpadel: opozorilo namesto napisa brizge (3 enote niže bi ga prekrilo)
-  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "tick small");
+  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "lbl small");
   if (!st.ocala) label(o.g, 255, 14, "brez zaščitnih očal", "lab-warn");
   if (st.hitrost > 1) label(o.g, 360, 30, `čas teče ×${st.hitrost}`, "lab-warn small");
   const d = S.merilo50[1] - S.merilo50[0];
@@ -103,10 +103,10 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     }
   }
   // ---- rob bata, povečano 5× (kamera v višini osi: odčitek brez paralakse)
-  if (st.brizga) {
+  if (st.brizga && !st.batIzpadel) {
     const L = meta.sidra.lupa, ul = meta.brizga.mmNaML * meta.merila.vodoravno.lupa, w = o.okno("lupa");
     o.slika("lupa", w);
-    if (!st.batIzpadel) o.slika("lupa-bat", w);
+    o.slika("lupa-bat", w);
     lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11, OKNA_KOVINE.lupa[2]);
     w.okvir();
     label(w.zunaj, 230, 12, `rob bata, povečano ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");

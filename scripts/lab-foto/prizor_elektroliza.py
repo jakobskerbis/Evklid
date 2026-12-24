@@ -19,6 +19,7 @@ HOF = dict(x=51.6, mm_ml=6.41, z0=525.0, vmax=57.0, ri=7.05, ro=8.5, spoj=140.0,
            rez_ri=19.55, rez_ro=21.2, rez_dno=(508.0, 526.0), rez_vrh=672.0, dno=117.0, zamasek=126.0, pipa=540.0, konica=574.0, el=157.0)
 Z_POLNO = 660.0                                         # gladina v rezervoarju na sliki polnega aparata
 V_MENISK = 25.0                                         # mL, gladina v ceveh na sliki z meniskom
+OMOCENJE = math.radians(25)                             # kot omočenja (navadno, ne kemijsko čisto steklo; ocena): menisk ~2 mm
 VIDNI_ROB = 0.95                                        # mm nad dnom meniska: spodnji rob temnega pasu na izrisu (tu učenec odčita gladino)
 LREF = 14.1                                             # mm: barva iz modela velja za debelino cevi
 zml = lambda V: HOF["z0"] - V * HOF["mm_ml"]
@@ -106,7 +107,7 @@ def tekoce(ime, me0, zb, do, cevi):
 
 
 def gladina_cevi(ime, x, z, R, zb, mat):
-    men = M.meniskus(R)
+    men = M.meniskus(R, theta=OMOCENJE)
     return vrtenina(ime, [(r, z + h) for r, h in reversed(men)], mat, 72, zb, (x, 0, 0), kot=60)
 
 
@@ -183,7 +184,7 @@ def elektroliza():
     H = HOF; X = H["x"]
     zb = "stalno"
     stk = steklo(); meja = steklo("meja", N_STEKLO / N_VODA); gl = steklo("gladina", N_VODA)
-    dk = lambda R: M.meniskus(R)[-1][1]                  # stik gladine s steno nad dnom meniska
+    dk = lambda R: M.meniskus(R, theta=OMOCENJE)[-1][1]                  # stik gladine s steno nad dnom meniska
     zm = zml(V_MENISK); zr = Z_POLNO
     zunaj, znotraj = telesa([H["zamasek"], zm, zm + dk(H["ri"]), H["pipa"]], [zr, zr + dk(H["rez_ri"])])
     a = trdno("zunaj", zunaj, stk); b = trdno("znotraj", znotraj, stk)
@@ -201,7 +202,7 @@ def elektroliza():
         gladina_cevi(f"ap-menisk{x}", x, zm, H["ri"], "ap-menisk", gl)
     tekoce("deb-poln", not_me, "deb", zr, H["pipa"])
     for x in (-X, X):                                    # telo z vbočeno gladino, da barva sega do stika s steno
-        men = M.meniskus(H["ri"])
+        men = M.meniskus(H["ri"], theta=OMOCENJE)
         vrtenina(f"deb-menisk{x}", [(0, zm - 60), (H["ri"], zm - 60)] + [(min(r, H["ri"]), zm + h) for r, h in reversed(men)], material_debeline(LREF), 72, "deb-menisk", (x, 0, 0), kot=60)
     # ---- skala 0–50 mL na desni strani sprednje stene, vsak mL; številke (na 10 mL) nariše aplikacija
     emajl = snov("tisk-crn", (0.03, 0.03, 0.035), 0.5)
@@ -301,7 +302,7 @@ def elektroliza():
         sidra={
             "hofmann": dict(pult=pr((0, 0, 0))[1], xL=pr((-X, 0, 0))[0], xD=pr((X, 0, 0))[0], xS=pr((0, 0, 0))[0], nic=pr((0, 0, H["z0"]))[1], pet=pr((0, 0, zml(50)))[1], gladinaRez=pr((0, 0, zr))[1], rezVrh=pr((0, 0, H["rez_vrh"]))[1],
                             menisk=pr((0, 0, zm + VIDNI_ROB))[1], pipa=pr((0, 0, H["pipa"]))[1], konica=pr((0, 0, H["konica"]))[1], spoj=pr((0, 0, H["spoj"]))[1], zamasek=pr((0, 0, H["zamasek"]))[1], elektroda=pr((0, 0, H["el"]))[1], stik=pr((0, 0, 86))[1],
-                            merilo50=[pr((0, 0, 0))[0], pr((50, 0, 0))[0]], amLcd=[pr(p) for p in am["lcd"]], amVrh=pr(am["sv"]((0, 79, 38))), am=pr((160, -66, 0)),
+                            merilo50=[pr((0, 0, 0))[0], pr((50, 0, 0))[0]], amLcd=[pr(p) for p in am["lcd"]], amVrh=pr(am["sv"]((0, 79, 38))), am=pr((160, -66, 0)), amVticnice={k: pr(am["sv"]((v[0], v[1], 20))) for k, v in am["vticnice"].items()},
                             psuZasloni=[[pr(p) for p in z] for z in psu["zasloni"]], psuGumbi=[pr(p) for p in psu["gumbi"]], psuLucke=[pr(p) for p in psu["lucke"]], psu=pr((338, -40, 122))),
             "lupa": dict(gladina=L.projekcija((X, 0, zm))[1], vidna=L.projekcija((X, 0, zm + VIDNI_ROB))[1], levo=L.projekcija((X - H["ro"], 0, zm))[0], desno=L.projekcija((X + H["ro"], 0, zm))[0], levoZnotraj=L.projekcija((X - H["ri"], 0, zm))[0], desnoZnotraj=L.projekcija((X + H["ri"], 0, zm))[0]),
             "el": dict(elektroda=E.projekcija((X, 0, H["el"])), levo=E.projekcija((X - H["ri"], 0, H["el"]))[0], desno=E.projekcija((X + H["ri"], 0, H["el"]))[0]),

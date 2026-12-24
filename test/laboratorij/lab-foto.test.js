@@ -762,6 +762,24 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     assert.equal(await gumb.getAttribute("aria-pressed"), "true", id);
     await p.close();
   }
+  // hitrost reakcije z magnezijem: stojalo z brizgo je iz poskusa kovine; ko njegov sloj odpove, gumb to pokaže in en klik poskusi znova
+  {
+    const p = await b.newPage(), stanje = (v) => p.waitForFunction((v) => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === v, v, { timeout: 15000 });
+    let zahtevkov = 0;
+    await p.route(/\/k-bat-zunaj@/, (r) => (zahtevkov++ ? r.abort() : r.continue()));
+    await p.goto(`http://127.0.0.1:${srv.address().port}/t.html`);
+    await p.evaluate(async () => { const { mountSim } = await import("/sim/index.js"); await mountSim("lab-hitrost", document.getElementById("m"), {}); });
+    await p.waitForFunction(() => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === "true");
+    zahtevkov = 1;
+    await p.locator("#m").getByText(/^Mg/).first().click();
+    await stanje("false");
+    assert.equal(await p.locator("svg.lab-foto-on image").count(), 0, "namesto nepopolne fotografije je risba");
+    await p.unroute(/\/k-bat-zunaj@/);
+    await p.locator(".lab-foto-gumb").evaluate((e) => e.click());
+    await stanje("true");
+    await p.waitForFunction(() => document.querySelectorAll("svg g.lab-foto image").length > 3);
+    await p.close();
+  }
   // štoparica na sliki in pod njo se ustavita na istem času
   const p = await b.newPage();
   await p.clock.install();

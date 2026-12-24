@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { OKNA_ELEKTROLIZA, gladinaCevi, gladinaRezervoarja, vodnikiElektrolize, steviloMehurckov } from "../../public/sim/foto-elektroliza.js";
+import { OKNA_ELEKTROLIZA, gladinaCevi, gladinaRezervoarja, vodnikiElektrolize, steviloMehurckov, kljuc } from "../../public/sim/foto-elektroliza.js";
 import { HOFMANN, ElektrolizaBench } from "../../public/sim/lab-model-elektrokemija.js";
 import { AM_RANGES } from "../../public/sim/lab-model.js";
 
@@ -26,6 +26,7 @@ test("elektroliza: anoda je na plusu, katoda na minusu, ampermeter v vtičnici z
   assert.deepEqual(vodnikiElektrolize(B.katoda, "200m"), ["vod-plus-mA", "vod-katoda-L", "vod-anoda-D"]);
   B.pol = "L+";
   assert.deepEqual(vodnikiElektrolize(B.katoda, "10"), ["vod-plus-10A", "vod-katoda-D", "vod-anoda-L"]);
+  for (const k of ["mA", "10A", "COM"]) assert.equal(K.amVticnice[k].length, 2, `mesto vtičnice ${k}`);
   for (const [ime, v] of Object.entries(m.vodniki)) assert.equal(v.barva, ime.startsWith("katoda") ? "crna" : "rdeca", ime);
 });
 
@@ -65,4 +66,12 @@ test("elektroliza: okna povečav se ne prekrivajo in ustrezajo slojem", () => {
   for (const [k, o] of okna) assert.deepEqual(o.slice(2), [m.sloji[k.startsWith("lupa") ? "lupa" : "el-pt"].w, m.sloji[k.startsWith("lupa") ? "lupa" : "el-pt"].h], k);
   for (const [k, a] of okna) for (const [l, b] of okna) if (k < l) assert.ok(a[0] + a[2] <= b[0] || b[0] + b[2] <= a[0] || a[1] + a[3] + 16 <= b[1] || b[1] + b[3] + 16 <= a[1], `${k} in ${l}`);
   for (const [k, o] of okna) (assert.ok(o[0] > K.xD + 20, `${k} ne prekrije cevi`), assert.ok(o[1] + o[3] + 16 < K.amVrh[1], `${k} ne prekrije merilnika`));
+});
+
+test("elektroliza: slika se nariše znova ob vsaki spremembi stanja, ob samem odčitku pa ne", () => {
+  const st = (d = {}) => ({ poln: true, elektrode: "pt", katoda: 0, pipa: [false, false], V: [10, 5], skala: [10, 5], barva: [null, null], barvaS: null, cl: [0, 0], i: [0.05, 0.02], polna: [false, false], vklop: true, cc: false, U0: 8, Ilim: 0.2, Utxt: "8.0", Itxt: "0.18", am: { text: "176.0", enota: "mA", obmocje: "200m", varovalka: false }, efekt: null, hitrost: 1, ...d });
+  const k0 = kljuc(st()), am = (d) => ({ am: { ...st().am, ...d } });
+  const spremembe = { pipa: { pipa: [true, false] }, "vezava": { katoda: 1 }, "območje": am({ obmocje: "10" }), varovalka: am({ varovalka: true }), "omejitev toka": { cc: true }, izklop: { vklop: false }, indikator: { barva: [[90, 60, 160], [200, 60, 50]], barvaS: [80, 150, 80] }, elektrodi: { elektrode: "grafit" }, gladina: { V: [10.2, 5] }, praznjenje: { poln: false }, preskus: { efekt: { i: 0, k: "goreca", plin: "H2", t: 0.1 } }, klor: { cl: [0, 0.5] } };
+  for (const [ime, d] of Object.entries(spremembe)) assert.notEqual(kljuc(st(d)), k0, ime);
+  for (const d of [am({ text: "176.4" }), { Utxt: "8.1" }, { Itxt: "0.19" }]) assert.equal(kljuc(st(d)), k0, JSON.stringify(d));
 });
