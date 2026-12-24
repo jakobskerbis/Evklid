@@ -6,7 +6,8 @@ odstotka p je kot p·3,6. Decimalna števila so zapisana kot ulomki (3,6 = 36/10
 g : Fin k → ℝ, celota je njihova vsota. Pravilo za kot je izpeljano iz klinov: vsak od N podatkov dobi enak klin w, N
 klinov skupaj meri 360°, izsek skupine je vsota njenih n klinov. »Zaokroženo na celo stopinjo« je |x − a| ≤ 1/2. Enote (€, ℓ, °) so
 izpuščene.
-Lean: x/0 = 0; zato imajo splošne trditve pogoj N ≠ 0 (celota) oziroma kot ≠ 0, kjer se z njima deli.
+Lean: x/0 = 0; zato imajo splošne trditve pogoj N ≠ 0 (celota) oziroma kot ≠ 0, kjer se z njima deli;
+`obrazec_delez` in `povzetek_risanje` veljata v Leanu tudi pri N = 0 (obe strani 0).
 Ni v Leanu: zgodbe (hišice, garaža, omara, pleskar, rezbar, mizar Ivo) kot besedilo, njihovi računi so dokazani;
 geometrija kroga, izseka, polmera in središčnega kota (»izsek je del kroga med polmeroma«, »polovica kroga je
 iztegnjeni kot, četrtina pravi kot, osmino dobiš z razpolovitvijo pravega kota«; dokazano 180°, 90°, 45° = 90°/2)

@@ -596,16 +596,18 @@ besedilo: »Ploščina tal: $3{,}2 \cdot 2{,}5 = 8$, torej $8\,\mathrm{m^2}$.« 
 theorem primer2_korak1 : Pl (pravokotnik 3.2 2.5) = 3.2 * 2.5 ∧ (3.2:ℝ) * 2.5 = 8 :=
   ⟨(pl_pravokotnika (by norm_num) (by norm_num)).2, by norm_num⟩
 
-/-- Primer 2, korak 2: 8 m² in še 10 % od tega je 1,1 · 8 = 8,8 m².
+/-- Primer 2, korak 2: ploščina tal (8 m²) in še 10 % od tega je 1,1 · 8 = 8,8 m².
 trditev: MAT-OS-9/mesane-naloge-npz#primer2-korak2
 besedilo: »Z dodatkom: $1{,}1 \cdot 8 = 8{,}8$, torej $8{,}8\,\mathrm{m^2}$.« -/
-theorem primer2_korak2 : 8 + odst 10 8 = 1.1 * 8 ∧ (1.1:ℝ) * 8 = 8.8 := by
-  unfold odst; norm_num
+theorem primer2_korak2 : Pl (pravokotnik 3.2 2.5) + odst 10 (Pl (pravokotnik 3.2 2.5)) = 1.1 * 8 ∧ (1.1:ℝ) * 8 = 8.8 := by
+  rw [(pl_pravokotnika (by norm_num) (by norm_num)).2]; norm_num [odst]
 
-/-- Primer 2, korak 4: 6 je najmanjše število škatel po 1,5 m², ki pokrijejo 8,8 m²; stanejo 6 · 24 = 144 €.
+/-- Primer 2, korak 4: 6 je najmanjše število škatel po 1,5 m², ki pokrijejo tla z 10 % dodatka (8,8 m²); stanejo 6 · 24 = 144 €.
 trditev: MAT-OS-9/mesane-naloge-npz#primer2-korak4
 besedilo: »Cena: $6 \cdot 24 = 144$, torej $144\,€$.« -/
-theorem primer2_korak4 : IsLeast {n : ℕ | (8.8:ℝ) ≤ n * 1.5} 6 ∧ 6 * 24 = 144 := by
+theorem primer2_korak4 : IsLeast {n : ℕ | Pl (pravokotnik 3.2 2.5) + odst 10 (Pl (pravokotnik 3.2 2.5)) ≤ n * 1.5} 6 ∧
+    6 * 24 = 144 := by
+  rw [primer2_korak2.1, primer2_korak2.2]
   refine ⟨⟨by norm_num, fun n hn => ?_⟩, by norm_num⟩
   have h : (8.8:ℝ) ≤ n * 1.5 := hn
   by_contra hc
@@ -645,7 +647,7 @@ theorem blok5 :
 /-- Blok 5 (hitro vprašanje): »vijak je zvit« je nasprotni dogodek dogodka »vijak je dober«, zato je P = 1 − 0,85 = 0,15;
 enako da štetje, 6/40.
 trditev: MAT-OS-9/mesane-naloge-npz#blok5-zvit
-besedilo: »$1 - 0{,}85 = 0{,}15$.)*« -/
+besedilo: »$1 - 0{,}85 = 0{,}15$« -/
 theorem blok5_zvit : Ver vijaki (fun i => i < 6) = 1 - Ver vijaki (fun i => ¬ i < 6) ∧
     Ver vijaki (fun i => i < 6) = 1 - 0.85 ∧ (1:ℚ) - 0.85 = 0.15 := by
   have h1 : Ver vijaki (fun i => i < 6) = 6 / 40 := by

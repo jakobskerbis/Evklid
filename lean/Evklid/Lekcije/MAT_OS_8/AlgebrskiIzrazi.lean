@@ -380,7 +380,7 @@ trditev: MAT-OS-8/algebrski-izrazi#preveri2-brez-oklepaja
 besedilo: »Napisal si $-2^2 = -4$. Negativno število vstavi v oklepaj: $(-2)^2 = 4$.« -/
 theorem preveri2_brez_oklepaja :
     -(2 : ℝ) ^ 2 = -4 ∧ (3 : ℝ) * (-2 ^ 2) - 2 * (-2) = -8 ∧ (-2 : ℝ) ^ 2 = 4 ∧
-      (3 : ℝ) * (-2) ^ 2 - 2 * (-2) ≠ -8 := by norm_num
+      (3 : ℝ) * (-2) ^ 2 - 2 * (-2) = 16 ∧ (16 : ℝ) ≠ -8 := by norm_num
 
 /-- Preveri se, 3. vprašanje: 4x + 3x = 7x za vsak x, za x = 2, y = 1 pa je 4x + 3y = 11, 7xy = 14,
 zato enakost 4x + 3y = 7xy ne velja (za vse x, y).

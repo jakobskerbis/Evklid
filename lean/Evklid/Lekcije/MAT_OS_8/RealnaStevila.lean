@@ -812,17 +812,19 @@ theorem okrajsan_ulomek (x : ℝ) : (∃ q : ℚ, (q : ℝ) = x) ↔
   · rintro ⟨m, n, hn, -, h⟩
     exact (racionalno_iff x).2 ⟨m, n, hn, h⟩
 
-/-- Bolj natančno, korak 1: če je √2 = m/n (n > 0), je 2 = m²/n², zato m² = 2n² in m² je sod. Splošno: če je x = m/n, je
-x² = m²/n² in x²·n² = m².
+/-- Bolj natančno, korak 1: če je √2 = m/n (n > 0), je 2 = m²/n², zato m² = 2n² in m² je sod. Dokazano: če je x = m/n
+(n ≠ 0), je x² = m²/n² in x²·n² = m²; (√2)² = 2; vsak m² oblike 2j (tu j = n²) je sod.
 trditev: MAT-OS-8/realna-stevila#dokaz-korak1
 besedilo: »Kvadriramo: $2 = \dfrac{m^2}{n^2}$, torej $m^2 = 2n^2$. Zato je $m^2$ sodo število.« -/
 theorem dokaz_korak1 : (∀ (x : ℝ) (m n : ℤ), n ≠ 0 → x = m / n → x ^ 2 = (m : ℝ) ^ 2 / n ^ 2 ∧ x ^ 2 * n ^ 2 = (m : ℝ) ^ 2) ∧
-    √2 ^ 2 = 2 ∧ ∀ m n : ℤ, m ^ 2 = 2 * n ^ 2 → Even (m ^ 2) := by
-  refine ⟨fun x m n hn h => ?_, Real.sq_sqrt (by norm_num), fun m n h => ⟨n ^ 2, by rw [h]; ring⟩⟩
+    √2 ^ 2 = 2 ∧ ∀ m j : ℤ, m ^ 2 = 2 * j → Even (m ^ 2) := by
+  refine ⟨fun x m n hn h => ?_, Real.sq_sqrt (by norm_num), fun m j h => ⟨j, by rw [h]; ring⟩⟩
   have : (n : ℝ) ≠ 0 := by exact_mod_cast hn
   rw [h]; exact ⟨by ring, by field_simp⟩
 /-- Predpostavki trditve `dokaz_korak1` se dasta izpolniti (1,5 = 3/2). -/
 example := dokaz_korak1.1 1.5 3 2 (by norm_num) (by norm_num)
+/-- Predpostavka zadnjega dela trditve `dokaz_korak1` se da izpolniti (6² = 2 · 18). -/
+example := dokaz_korak1.2.2 6 18 (by norm_num)
 
 /-- Bolj natančno, korak 2: kvadrat lihega števila je lih, zato je m sod, če je m² sod.
 trditev: MAT-OS-8/realna-stevila#sod-kvadrat
@@ -873,7 +875,7 @@ theorem koren2_ni_ulomek (m : ℤ) (n : ℕ) (hn : 0 < n)
   -- korak 4: skupni delitelj 2
   exact hokr 2 (by norm_num) ⟨⟨k, by rw [hk]; push_cast; ring⟩, ⟨j, by rw [hj]; push_cast; ring⟩⟩
 
-/-- Predpostavke `koren2_ni_ulomek` se dajo izpolniti (m = 1, n = 1: okrajšan ulomek). -/
+/-- Predpostavke `koren2_ni_ulomek` se dajo izpolniti (m = 7, n = 5: okrajšan ulomek 7/5). -/
 example := koren2_ni_ulomek 7 5 (by norm_num) fun d hd h => by
   have h1 : (d : ℤ) ∣ 3 * ((5 : ℕ) : ℤ) - 2 * 7 := dvd_sub (h.2.mul_left 3) (h.1.mul_left 2)
   have := Int.le_of_dvd (by norm_num) h1

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-9/tocke-premice-in-ravnine-v-prostoru.md
-sha256: 8d21ea5830b086b0a696982e557edcc22fe30ce7d189fe709a8ab1a0c23eefd0
+sha256: 831ab72f2f4e266cb1122d6910f63b8c9478d326dc05456e7b564e4507922bf3
 Model (koordinate): točke so trojice ℝ × ℝ × ℝ, `sk` je skalarni produkt, premica PQ je {P + t(Q − P)},
 ravnina je {X | n·X = c} z n ≠ 0. »Ležita v isti ravnini« pomeni, da obstaja ravnina, ki vsebuje obe
 premici; sekajoči = v isti ravnini z natanko eno skupno točko; vzporedni = v isti ravnini in brez skupne
@@ -350,9 +350,9 @@ theorem razlicni {P Q R S : V3} (hPQ : P ≠ Q) (h : sekajoci (premica P Q) (pre
   · exact Set.disjoint_left.mp h (levo P Q) (e ▸ levo P Q)
 
 /-- Razlaga (kako določimo ravnino): natanko ena ravnina gre skozi premico in točko zunaj nje, skozi dve sekajoči premici in
-skozi dve (različni) vzporedni premici.
+skozi dve različni vzporedni premici.
 trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#enako-dobro
-besedilo: »Enako dobro jo določijo premica in točka zunaj nje, dve sekajoči premici ali dve vzporedni premici.« -/
+besedilo: »Enako dobro jo določijo premica in točka zunaj nje, dve sekajoči premici ali dve različni vzporedni premici.« -/
 theorem enako_dobro (P Q R S : V3) (hPQ : P ≠ Q) (hRS : R ≠ S) :
     (R ∉ premica P Q → ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ R ∈ E) ∧
     (sekajoci (premica P Q) (premica R S) → ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ premica R S ⊆ E) ∧
@@ -367,9 +367,9 @@ example := ((enako_dobro kA kB kD kC (by simp [kA, kB, Prod.ext_iff]) (by simp [
   (by rintro ⟨t, h⟩; razvij; linarith [h.2.1])
 
 /-- Povzetek (kaj določa ravnino): tri točke, ki niso na isti premici; premica in točka zunaj nje; dve sekajoči ali dve
-(različni) vzporedni premici: vsakič natanko ena ravnina.
+različni vzporedni premici: vsakič natanko ena ravnina.
 trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#povzetek-ravnina
-besedilo: »Ravnino določajo: tri točke, ki niso na isti premici, premica in točka zunaj nje, dve sekajoči ali dve vzporedni premici.« -/
+besedilo: »Ravnino določajo: tri točke, ki niso na isti premici, premica in točka zunaj nje, dve sekajoči ali dve različni vzporedni premici.« -/
 theorem povzetek_ravnina (P Q R S : V3) (hPQ : P ≠ Q) (hRS : R ≠ S) :
     (R ∉ premica P Q → (∃! E : Set V3, Ravnina E ∧ P ∈ E ∧ Q ∈ E ∧ R ∈ E) ∧
       ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ R ∈ E) ∧
@@ -406,23 +406,26 @@ theorem skupna_ista {P Q R S X : V3} (h1 : X ∈ premica P Q) (h2 : X ∈ premic
   · rintro Y ⟨r, rfl⟩
     simp only [ravnina, Set.mem_ofPred_eq]; rw [sk_premica, hv]; linarith
 
-/-- Primer 1 (obrazec), za različni premici PQ in RS: sekajoči sta natanko tedaj, ko imata skupno točko; vzporedni natanko
-tedaj, ko sta brez skupne točke in v isti ravnini; mimobežni natanko tedaj, ko sta brez skupne točke in ne v isti ravnini.
+/-- Primer 1 (obrazec), za različni premici PQ in RS: sekajoči sta natanko tedaj, ko imata natanko eno skupno točko
+(dovolj je že, da skupna točka obstaja, saj je pri različnih premicah ena sama); vzporedni natanko tedaj, ko sta brez
+skupne točke in v isti ravnini; mimobežni natanko tedaj, ko sta brez skupne točke in ne v isti ravnini.
 trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer1-obrazec
-besedilo: »Skupna točka $\Rightarrow$ sekajoči. Brez skupne točke in v isti ravnini $\Rightarrow$ vzporedni. Brez skupne točke in ne v isti ravnini $\Rightarrow$ mimobežni.« -/
+besedilo: »Natanko ena skupna točka $\Rightarrow$ sekajoči. Brez skupne točke in v isti ravnini $\Rightarrow$ vzporedni. Brez skupne točke in ne v isti ravnini $\Rightarrow$ mimobežni.« -/
 theorem primer1_obrazec (P Q R S : V3) (hne : premica P Q ≠ premica R S) :
-    (sekajoci (premica P Q) (premica R S) ↔ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S) ∧
+    ((sekajoci (premica P Q) (premica R S) ↔ ∃! X, X ∈ premica P Q ∧ X ∈ premica R S) ∧
+      (sekajoci (premica P Q) (premica R S) ↔ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S)) ∧
     (vzporedni (premica P Q) (premica R S) ↔
       (¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S) ∧ vIstiRavnini (premica P Q) (premica R S)) ∧
     (mimobezni (premica P Q) (premica R S) ↔
       (¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S) ∧ ¬ vIstiRavnini (premica P Q) (premica R S)) := by
   have hd : Disjoint (premica P Q) (premica R S) ↔ ¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S := by
     rw [Set.disjoint_left]; push Not; rfl
-  refine ⟨⟨fun h => h.2.exists, ?_⟩, ?_, ?_⟩
-  · rintro ⟨X, h1, h2⟩
+  have hs : (∃ X, X ∈ premica P Q ∧ X ∈ premica R S) → sekajoci (premica P Q) (premica R S) := by
+    rintro ⟨X, h1, h2⟩
     refine ⟨skupna_ista h1 h2, X, ⟨h1, h2⟩, fun Y hY => ?_⟩
     by_contra h
     exact hne ((premica_iz hY.1 h1 h).trans (premica_iz hY.2 h2 h).symm)
+  refine ⟨⟨⟨fun h => h.2, fun h => hs h.exists⟩, fun h => h.2.exists, hs⟩, ?_, ?_⟩
   · rw [vzporedni, hd]; exact ⟨fun h => ⟨h.2.resolve_right hne, h.1⟩, fun h => ⟨h.2, Or.inl h.1⟩⟩
   · rw [mimobezni, hd]; exact and_comm
 example := primer1_obrazec kA kB kC kG (razlicni (by simp [kA, kB, Prod.ext_iff]) (Or.inr (by
@@ -440,7 +443,7 @@ theorem povzetek_premici (P Q R S : V3) (hPQ : P ≠ Q) :
   refine ⟨?_, fun h => ?_, fun h => h.2.1 h.1.1, fun h => h.2.1 h.1.1⟩
   · by_cases e : premica P Q = premica R S
     · exact Or.inr (Or.inl ⟨skupna_ista (levo P Q) (e ▸ levo P Q), Or.inr e⟩)
-    · obtain ⟨h1, h2, h3⟩ := primer1_obrazec P Q R S e
+    · obtain ⟨⟨-, h1⟩, h2, h3⟩ := primer1_obrazec P Q R S e
       rw [h1, h2, h3]; tauto
   · obtain ⟨X, hX, -⟩ := h.1.2
     rcases h.2.2 with d | e

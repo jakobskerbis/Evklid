@@ -464,12 +464,15 @@ theorem primer3 :
 
 example := primer3.2.2.2.2.2.2.2.2 6 (by norm_num) (by norm_num)
 
-/-- Primer 4, obrazec: postaji pošljeta hkrati t minut po 6.00 natanko tedaj, ko 15 in 20 delita t; najmanjši tak
-t > 0 je v(15, 20).
+/-- Primer 4, obrazec: prva postaja pošlje ob t = 15·i, druga ob t = 20·j minutah po 6.00; najmanjši skupni t > 0 je
+v(15, 20).
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer4-obrazec
 besedilo: »čas do naslednjega skupnega pošiljanja $=v(15, 20)$« -/
-theorem primer4_obrazec : IsLeast {t : ℕ | 0 < t ∧ 15 ∣ t ∧ 20 ∣ t} (Nat.lcm 15 20) :=
-  (primer1_obrazec 15 20 (by norm_num) (by norm_num)).2
+theorem primer4_obrazec :
+    IsLeast {t : ℕ | 0 < t ∧ (∃ i, t = i * 15) ∧ ∃ j, t = j * 20} (Nat.lcm 15 20) := by
+  refine ⟨⟨by decide, ⟨4, by decide⟩, ⟨3, by decide⟩⟩, ?_⟩
+  rintro t ⟨h0, ⟨i, hi⟩, ⟨j, hj⟩⟩
+  exact Nat.le_of_dvd h0 (Nat.lcm_dvd ⟨i, by omega⟩ ⟨j, by omega⟩)
 
 /-- Primer 4, korak 2: razcepa 15 = 3·5 in 20 = 2²·5 na prafaktorje.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer4-korak2

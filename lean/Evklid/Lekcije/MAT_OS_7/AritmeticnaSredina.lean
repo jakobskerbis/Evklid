@@ -6,7 +6,8 @@ Model: splošne trditve so za podatke x : Fin n → ℝ (`M x` = vsota/n); raču
 `Function.update x i b`, frekvenčna tabela je seznam s ponovitvami (`List.replicate`) oziroma seznam parov (frekvenca, vrednost), ki ga `razpisi`
 razpiše v vse podatke. Enote (°C, cm, €, g) so
 izpuščene, računa se s števili.
-Lean: x/0 = 0; splošne trditve imajo zato pogoj n ≠ 0 (podatkov je vsaj eden, kot v lekciji).
+Lean: x/0 = 0; splošne trditve imajo zato pogoj n ≠ 0 (podatkov je vsaj eden, kot v lekciji), razen
+`obrazec_frekvence`, ki pri prazni tabeli velja kot 0 = 0.
 Ni v Leanu: zgodbe (bonboni, žepnina, košarka, pica, poraba goriva, primerjava dveh razredov) kot besedilo;
 risbe (številska premica s palico in utežmi, stolpčni prikaz s plastelinom) in simulacija »Aritmetična sredina
 kot ravnovesje« (ravnovesje je dokazano kot vsota odmikov 0 ter enaki vsoti razdalj levo in desno na primerih);

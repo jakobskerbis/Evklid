@@ -7,7 +7,8 @@ kot pri C je ∠ACD, kjer D leži na podaljšku BC čez C (∠BCD = π, tj. C le
 potrebuje le B ≠ A, za obrat izreka o enakokrakem trikotniku pa kot pri vrhu ≠ 180° (velja v vsakem pravem
 trikotniku). Računske trditve so za kote v stopinjah kot realna števila: `Trikotnik α β γ` pomeni α, β, γ > 0 in
 α + β + γ = 180 (vsota je dokazana zgoraj; pozitivnost je dogovor, da trikotnik ni izrojen); ostri kot < 90°,
-pravi = 90°, topi > 90°. Primer 3 računa s stopinjami in minutami kot st s m = s + m/60 (ℚ). Primeri točk za
+pravi = 90°, topi > 90°. Primer 3 računa s stopinjami in minutami kot st s m = s + m/60; podatki
+so v ℚ, koti pa pravi koti trikotnika (`primer3_beta`, `primer3_gama`). Primeri točk za
 `example` so v ℂ kot evklidski ravnini.
 Neizrojen trikotnik iz točk (nekolinearne A, B, C) zadošča `Trikotnik` (`koti_trikotnika`). Zgled s kotoma α° pri 0 in
 β° pri 1 v ℂ ima tretje oglišče `vrhC α β`. V sliki z vzporednico je L = C + (A − B), R = C + (B − A).
@@ -556,10 +557,16 @@ theorem primer1_enakokrak (A B C : P) (h : B ≠ A) (hα : deg (∠ B A C) = 55)
 
 example := primer1_enakokrak 0 1 (vrhC 55 70) one_ne_zero (t55.1) (t55.2.1)
 
-/-- Primer 1, 5. korak: 55° + 70° + 55° = 180°, vsi koti so večji od 0°, torej je to res trojica kotov trikotnika.
+/-- Primer 1, 5. korak: v trikotniku A, B, C z α = 55° in β = 70° je γ = 55°, vsota njegovih kotov pa 55° + 70° + 55° = 180°.
 trditev: MAT-OS-7/vrste-trikotnikov-in-notranji-koti#primer-1-preizkus
 besedilo: »Preverimo: $55^\circ + 70^\circ + 55^\circ = 180^\circ$.« -/
-theorem primer1_preizkus : (55 : ℝ) + 70 + 55 = 180 ∧ Trikotnik 55 70 55 := by unfold Trikotnik; norm_num
+theorem primer1_preizkus (A B C : P) (h : B ≠ A) (hα : deg (∠ B A C) = 55) (hβ : deg (∠ A B C) = 70) :
+    deg (∠ A C B) = 55 ∧ deg (∠ B A C) + deg (∠ A B C) + deg (∠ A C B) = 55 + 70 + 55 ∧
+      (55 : ℝ) + 70 + 55 = 180 := by
+  have v := vsota_notranjih A B C h
+  exact ⟨by linarith, by linarith, by norm_num⟩
+
+example := primer1_preizkus 0 1 (vrhC 55 70) one_ne_zero t55.1 t55.2.1
 
 /-- Primer 1: γ = 180° − 55° − 70° = 55° (edina rešitev: Trikotnik 55 70 γ ⇔ γ = 55, torej γ = α); vsi koti
 < 90° (ostrokotni); preverimo 55° + 70° + 55° = 180°. Da iz α = γ sledi enakokrak, je splošni
@@ -597,10 +604,17 @@ theorem primer2_osnovnica (A B C : P) (h : B ≠ A) (hk : dist C A = dist C B) (
 
 example := primer2_osnovnica 0 1 (vrhC 40 40) one_ne_zero (e40.1) (e40.2)
 
-/-- Primer 2, 3. korak: koti 40°, 40°, 100° imajo vsoto 180° in so koti trikotnika.
+/-- Primer 2, 3. korak: v trikotniku A, B, C s krakoma CA = CB in kotom 100° ob vrhu C sta kota ob osnovnici 40°, vsota
+njegovih kotov pa je 40° + 40° + 100° = 180°.
 trditev: MAT-OS-7/vrste-trikotnikov-in-notranji-koti#primer-2-preizkus
 besedilo: »Preverimo: $40^\circ + 40^\circ + 100^\circ = 180^\circ$.« -/
-theorem primer2_preizkus : (40 : ℝ) + 40 + 100 = 180 ∧ Trikotnik 40 40 100 := by unfold Trikotnik; norm_num
+theorem primer2_preizkus (A B C : P) (h : B ≠ A) (hk : dist C A = dist C B) (hγ : deg (∠ A C B) = 100) :
+    (deg (∠ B A C) = 40 ∧ deg (∠ A B C) = 40) ∧
+      deg (∠ B A C) + deg (∠ A B C) + deg (∠ A C B) = 40 + 40 + 100 ∧ (40 : ℝ) + 40 + 100 = 180 := by
+  obtain ⟨v, e, -⟩ := primer2_formula A B C h hk
+  exact ⟨⟨by linarith, by linarith⟩, by linarith, by norm_num⟩
+
+example := primer2_preizkus 0 1 (vrhC 40 40) one_ne_zero e40.1 e40.2
 
 /-- Primer 2: kota ob osnovnici skupaj merita 180° − 100° = 80°, vsak 80° : 2 = 40°; preverimo
 40° + 40° + 100° = 180°. Rešitev je ena sama: α = β in α + β + 100° = 180° ⇔ α = β = 40°.
@@ -647,21 +661,48 @@ besedilo: »Minut je pri $\gamma'$ premalo, zato $1^\circ$ zamenjamo s $60'$: $1
 theorem primer3_izposoja : 15 < 25 ∧ st 1 0 = st 0 60 ∧ st 116 15 = st 115 75 ∧ 25 ≤ 75 := by
   unfold st; norm_num
 
-/-- Primer 3, 3. korak: rešitev enačbe γ' = α + β pri γ' = 116°15', α = 48°25' je β = 115°75' − 48°25' = 67°50'.
+/-- Trikotnik za `primer3_beta` in `primer3_gama`: A = 0, B = 1, pri A kot 48°25', pri B kot 67°50', D na
+podaljšku BC čez C; zunanji kot pri C je 116°15'.
+pomozno – priča za izpolnljivost -/
+theorem primer3_prica : ∠ (1 : ℂ) (vrhC (st 48 25 : ℚ) (st 67 50 : ℚ)) (2 * vrhC (st 48 25 : ℚ) (st 67 50 : ℚ) - 1) = π ∧
+    deg (∠ (0 : ℂ) (vrhC (st 48 25 : ℚ) (st 67 50 : ℚ)) (2 * vrhC (st 48 25 : ℚ) (st 67 50 : ℚ) - 1)) = (st 116 15 : ℚ) ∧
+    deg (∠ (1 : ℂ) 0 (vrhC (st 48 25 : ℚ) (st 67 50 : ℚ))) = (st 48 25 : ℚ) := by
+  have t := vrhC_koti (st 48 25 : ℚ) (st 67 50 : ℚ) (by unfold st; norm_num) (by unfold st; norm_num)
+    (by unfold st; norm_num)
+  set C := vrhC (st 48 25 : ℚ) (st 67 50 : ℚ)
+  have hC : (1 : ℂ) ≠ C := fun h => t.2.2.2 (by rw [← h]; simp [collinear_pair])
+  have p : ∠ (1 : ℂ) C (2 * C - 1) = π := kot_pi_C _ _ _ (by ring) hC
+  refine ⟨p, ?_, t.1⟩
+  have z := (zunanji_izpeljava (0 : ℂ) 1 C (2 * C - 1) one_ne_zero p).1
+  rw [z, t.2.2.1]; unfold st; norm_num
+
+/-- Primer 3, 3. korak: v trikotniku A, B, C z zunanjim kotom γ' = 116°15' pri C in α = 48°25' je
+β = 115°75' − 48°25' = 67°50'.
 trditev: MAT-OS-7/vrste-trikotnikov-in-notranji-koti#primer-3-beta
 besedilo: »$\beta = 115^\circ 75' - 48^\circ 25' = 67^\circ 50'$.« -/
-theorem primer3_beta (β : ℚ) : (st 116 15 = st 48 25 + β ↔ β = st 115 75 - st 48 25) ∧
-    st 115 75 - st 48 25 = st 67 50 := by
-  unfold st
-  exact ⟨⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩, by norm_num⟩
+theorem primer3_beta (A B C D : P) (h : B ≠ A) (hD : ∠ B C D = π) (hg : deg (∠ A C D) = (st 116 15 : ℚ))
+    (ha : deg (∠ B A C) = (st 48 25 : ℚ)) :
+    deg (∠ A B C) = (st 115 75 - st 48 25 : ℚ) ∧ st 115 75 - st 48 25 = st 67 50 := by
+  have e := (primer3_korak1 A B C D h hD).2
+  refine ⟨?_, by unfold st; norm_num⟩
+  rw [e, hg, ha]; unfold st; norm_num
 
-/-- Primer 3, 4. korak: γ in 116°15' sta sokota: γ = 180° − 116°15' = 179°60' − 116°15' = 63°45'.
+/-- Predpostavke `primer3_beta` se dajo izpolniti (`primer3_prica`). -/
+example := primer3_beta (0 : ℂ) 1 _ _ one_ne_zero primer3_prica.1 primer3_prica.2.1 primer3_prica.2.2
+
+/-- Primer 3, 4. korak: v trikotniku A, B, C z zunanjim kotom γ' = 116°15' pri C sta γ in γ' sokota (γ + γ' = 180°), zato je
+γ = 180° − 116°15' = 179°60' − 116°15' = 63°45'.
 trditev: MAT-OS-7/vrste-trikotnikov-in-notranji-koti#primer-3-gama
 besedilo: »Notranji in zunanji kot pri $C$ sta sokota: $\gamma = 180^\circ - 116^\circ 15' = 179^\circ 60' - 116^\circ 15' = 63^\circ 45'$.« -/
-theorem primer3_gama (γ : ℚ) : (γ + st 116 15 = 180 ↔ γ = 180 - st 116 15) ∧
-    180 - st 116 15 = st 179 60 - st 116 15 ∧ st 179 60 - st 116 15 = st 63 45 := by
-  unfold st
-  exact ⟨⟨fun h => by linarith, fun h => by rw [h]; ring⟩, by norm_num, by norm_num⟩
+theorem primer3_gama (A B C D : P) (h : B ≠ A) (hD : ∠ B C D = π) (hg : deg (∠ A C D) = (st 116 15 : ℚ)) :
+    deg (∠ A C B) + deg (∠ A C D) = 180 ∧ deg (∠ A C B) = (180 - st 116 15 : ℚ) ∧
+      180 - st 116 15 = st 179 60 - st 116 15 ∧ st 179 60 - st 116 15 = st 63 45 := by
+  have e := (primer3_formula A B C D h hD).2.2
+  refine ⟨by linarith, ?_, by unfold st; norm_num, by unfold st; norm_num⟩
+  rw [e, hg]; push_cast; ring
+
+/-- Predpostavke `primer3_gama` se dajo izpolniti (`primer3_prica`). -/
+example := primer3_gama (0 : ℂ) 1 _ _ one_ne_zero primer3_prica.1 primer3_prica.2.1
 
 /-- Primer 3: γ' = 116°15' = 115°75', β = γ' − α = 115°75' − 48°25' = 67°50'; γ = 180° − 116°15' = 179°60' − 116°15'
 = 63°45'; preverimo 48°25' + 67°50' + 63°45' = 178°120' = 180°.
@@ -715,13 +756,17 @@ theorem napaka_360 (γ : ℝ) :
     (89 + 88 + γ = 180 ↔ γ = 3) ∧ (89 : ℝ) + 88 = 177 ∧ (360 : ℝ) - 177 = 183 ∧ (183 : ℝ) ≠ 3 := by
   refine ⟨⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩, by norm_num, by norm_num, by norm_num⟩
 
-/-- Kviz 2: pri kotih 89° in 88° ostane za tretji kot 180° − 177° = 3°.
+/-- Kviz 2: v trikotniku A, B, C s kotoma 89° in 88° ostane za tretji kot 180° − 177° = 3°.
 trditev: MAT-OS-7/vrste-trikotnikov-in-notranji-koti#kviz-2
 besedilo: »zato za tretjega ostane le $180^\circ - 177^\circ = 3^\circ$« -/
-theorem kviz2 (γ : ℝ) : (Trikotnik 89 88 γ ↔ γ = 180 - (89 + 88)) ∧ (180 : ℝ) - (89 + 88) = 180 - 177 ∧
-    (180 : ℝ) - 177 = 3 := by
-  unfold Trikotnik
-  refine ⟨⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩, by norm_num, by norm_num⟩
+theorem kviz2 (A B C : P) (h : B ≠ A) (hα : deg (∠ B A C) = 89) (hβ : deg (∠ A B C) = 88) :
+    deg (∠ A C B) = 180 - 177 ∧ (180 : ℝ) - 177 = 3 := by
+  have v := vsota_notranjih A B C h
+  exact ⟨by linarith, by norm_num⟩
+
+example := kviz2 (0 : ℂ) 1 (vrhC 89 88) one_ne_zero
+  ((vrhC_koti 89 88 (by norm_num) (by norm_num) (by norm_num)).1)
+  ((vrhC_koti 89 88 (by norm_num) (by norm_num) (by norm_num)).2.1)
 
 /-- Kviz 5: pri krakih CA = CB in kotu 110° ob slemenu merita kota ob osnovnici skupaj 180° − 110° = 70°, vsak
 70° : 2 = 35°.

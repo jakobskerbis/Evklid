@@ -295,10 +295,17 @@ theorem plasc_formula (r v : ℝ) (hr : 0 ≤ r) (hv : 0 < v) : plValja r v = 2 
 /-- Predpostavke trditve `plasc_formula` se dajo izpolniti. -/
 example := plasc_formula 3 10 (by norm_num) (by norm_num)
 
-/-- Razlaga (površina): ploščina mreže (dva kroga in razvit plašč) je P = 2O + pl.
+/-- Razlaga (površina): spodnja in zgornja osnovna ploskev valja (preseka na višinah 0 in v) imata obe ploščino kroga O, zato je
+ploščina mreže (dva kroga in razvit plašč) P = 2O + pl.
 trditev: MAT-OS-9/valj#povrsina-mreza
 besedilo: »$$P = 2O + \mathrm{pl}$$« -/
-theorem povrsina_mreza (r v : ℝ) : povValja r v = 2 * Pl (krog r) + plValja r v := by unfold povValja; ring
+theorem povrsina_mreza (r v : ℝ) (hr : 0 ≤ r) (hv : 0 < v) :
+    Pl (presek (valj r v) 0) = Pl (krog r) ∧ Pl (presek (valj r v) v) = Pl (krog r) ∧
+    povValja r v = 2 * Pl (krog r) + plValja r v := by
+  have q := (plasti r v hr hv).1
+  exact ⟨by rw [q 0 ⟨le_rfl, hv.le⟩], by rw [q v ⟨hv.le, le_rfl⟩], by unfold povValja; ring⟩
+/-- Predpostavke trditve `povrsina_mreza` se dajo izpolniti. -/
+example := povrsina_mreza 3 10 (by norm_num) (by norm_num)
 
 /-- Razlaga (površina): P = 2πr² + 2πrv.
 trditev: MAT-OS-9/valj#povrsina-obrazec
@@ -714,7 +721,7 @@ trditev: MAT-OS-9/valj#korak-p
 besedilo: »| površina | $P = 2O + \mathrm{pl}$ | $2 \cdot 4\pi + 40\pi = 48\pi\,\text{cm}^2$ |« -/
 theorem korak_P : povValja 2 10 = 2 * Pl (krog 2) + plValja 2 10 ∧ povValja 2 10 = 2 * (4 * π) + 40 * π ∧
     2 * (4 * π) + 40 * π = 48 * π :=
-  ⟨povrsina_mreza 2 10, by rw [povrsina_obrazec 2 10 (by norm_num) (by norm_num)]; ring, by ring⟩
+  ⟨(povrsina_mreza 2 10 (by norm_num) (by norm_num)).2.2, by rw [povrsina_obrazec 2 10 (by norm_num) (by norm_num)]; ring, by ring⟩
 
 /-- Korak za korakom (r = 2, v = 10), prostornina: 4π · 10 = 40π.
 trditev: MAT-OS-9/valj#korak-v

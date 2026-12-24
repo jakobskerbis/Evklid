@@ -6,7 +6,8 @@ Model: računi so v ℚ (decimalna števila so točni ulomki, npr. (2.8 : ℚ) =
 0,666… vrsta ∑ 6/10ⁿ⁺¹). Pravilo a/c + b/c = (a + b)/c velja v Leanu brez pogoja (tudi pri c = 0, ker je
 x/0 = 0); lekcija tu pogoja ne navaja. Pravila z deljenjem imajo pogoje lekcije (b, c, d ≠ 0); pri `deljenje`
 jih Lean za dokaz ne potrebuje (enakost zaradi x/0 = 0 velja tudi brez njih), navedeni so le zaradi lekcije.
-Splošen decimalni zapis je z + ∑ cₙ/10ⁿ⁺¹ (`ostanek`) s števkami cₙ ∈ {0, …, 9}; periodičen je, če je od nekega mesta
+Splošen decimalni zapis je z + ∑ cₙ/10ⁿ⁺¹ (`ostanek`) s števkami cₙ ∈ {0, …, 9} ali nasprotna vrednost
+takega števila (negativna decimalna števila); periodičen je, če je od nekega mesta
 naprej cₙ₊ₗ = cₙ. Povprečje seznama je vsota : število členov (`povprecje`). Enota kvadratka na premici je 1/4.
 Ni v Leanu: zgodba o vremenski postaji in pomen temperatur/gladin kot podatki (dokazani so računi in
 primerjave); risbe številskih premic in simulacija (dokazane so lege kot neenakosti, razdalje in razpolovišča);
@@ -139,7 +140,8 @@ theorem ostanek_premik (c : ℕ → Fin 10) (m k : ℕ) : ∃ A : ℤ, 10 ^ k * 
     push_cast; ring_nf
 
 /-- Povzetek 1: ℚ so natanko števila a/b s celima a, b in b ≠ 0; mednje sodijo vsa cela števila, vsa končna decimalna števila
-m/10ᵏ in vsa periodična decimalna števila (števke se od mesta N naprej ponavljajo s periodo L).
+m/10ᵏ in vsa periodična decimalna števila (števke se od mesta N naprej ponavljajo s periodo L)
+skupaj z njihovimi nasprotnimi vrednostmi.
 trditev: MAT-OS-8/racionalna-stevila#povzetek-mnozica
 besedilo: »Racionalna števila $\mathbb{Q}$ so števila oblike $\frac{a}{b}$, kjer sta $a$ in $b$ celi števili, $b \neq 0$: cela števila, ulomki, končna in periodična decimalna števila.« -/
 theorem povzetek_mnozica :
@@ -147,7 +149,7 @@ theorem povzetek_mnozica :
       (∀ n : ℤ, (n : ℝ) ∈ Set.range ((↑) : ℚ → ℝ)) ∧
       (∀ (m : ℤ) (k : ℕ), (m : ℝ) / 10 ^ k ∈ Set.range ((↑) : ℚ → ℝ)) ∧
       ∀ (z : ℤ) (c : ℕ → Fin 10) (N L : ℕ), 0 < L → (∀ n, N ≤ n → c (n + L) = c n) →
-        (z : ℝ) + ostanek c 0 ∈ Set.range ((↑) : ℚ → ℝ) := by
+        (z : ℝ) + ostanek c 0 ∈ Set.range ((↑) : ℚ → ℝ) ∧ -((z : ℝ) + ostanek c 0) ∈ Set.range ((↑) : ℚ → ℝ) := by
   refine ⟨racionalno_iff, fun n => (celo_je_racionalno n).1, fun m k => ⟨m / 10 ^ k, by push_cast; rfl⟩, ?_⟩
   intro z c N L hL h
   have hT : ostanek c (N + L) = ostanek c N := tsum_congr fun n => by
@@ -157,6 +159,8 @@ theorem povzetek_mnozica :
   rw [zero_add] at hA
   rw [hT] at hB
   have h1 : (1 : ℝ) < 10 ^ L := one_lt_pow₀ (by norm_num) hL.ne'
+  suffices h : (z : ℝ) + ostanek c 0 ∈ Set.range ((↑) : ℚ → ℝ) from
+    ⟨h, by obtain ⟨q, hq⟩ := h; exact ⟨-q, by rw [← hq]; push_cast; rfl⟩⟩
   refine ⟨z + (A + B / (10 ^ L - 1)) / 10 ^ N, ?_⟩
   have hN : ostanek c N = B / (10 ^ L - 1) := by
     rw [eq_div_iff (by linarith)]; linarith

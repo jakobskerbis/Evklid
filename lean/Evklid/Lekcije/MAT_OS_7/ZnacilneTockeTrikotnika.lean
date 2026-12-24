@@ -5,8 +5,9 @@ Ni v Leanu: zgodovina (Arhimed, Evklid), zgodbe (deska, helikopterska baza, park
 »v težišču je plošča v ravnovesju«; risbe, simulacija in načrtovanje s šestilom (Preveri se 4 in 5, koraki
 1–5 v »Korak za korakom«: risanje in merjenje) kot slike oziroma postopek. O središču S: »krožnica s polmerom
 |SA| seka stranice« in »v enakostraničnem trikotniku S sovpada s T, v enakokrakem leži S na osi simetrije«
-še ni dokazano. Pri pravokotnem trikotniku »simetrala vsake katete je vzporedna drugi kateti in razpolovi
-hipotenuzo« ni dokazano kot geometrijska trditev; dokazano je, da je razpolovišče hipotenuze O in R = c/2.
+še ni dokazano, prav tako ne, da je S edina skupna točka simetral kotov. Pri pravokotnem trikotniku »simetrala
+vsake katete je vzporedna drugi kateti in razpolovi hipotenuzo« ni dokazano kot geometrijska
+trditev; dokazano je, da je razpolovišče hipotenuze O in R = c/2.
 Preveri se 1 in »točke so v splošnem različne«: za T in V dokazano na protiprimeru (`tocke_razlicne`), za S ni;
 dokazano je tudi, da je točka na simetrali stranice natanko tedaj, ko je enako oddaljena od krajišč. Besedilo
 naloge v Primeru 2, »skladišče« kot zgodba (dokazana je lega točke O).
@@ -439,28 +440,6 @@ theorem ta1_tretjina (A B C : V) :
   obtain ⟨a, b⟩ := tezisce_deli A B C
   exact ⟨b, by rw [a, b]; ring⟩
 
-/-- Povzetek: T leži na vseh treh težiščnicah in vsako deli v razmerju 2 : 1 od oglišča (|AT| = 2·|TA₁| itd.),
-|AT| = (2/3)·t_a.
-trditev: MAT-OS-7/znacilne-tocke-trikotnika#povzetek-tezisce
-besedilo: »Težiščnice (iz oglišča do sredine nasprotne stranice) se sekajo v težišču $T$, ki jih deli v razmerju $2 : 1$ od oglišča: $|AT| = \dfrac{2}{3}\, t_a$.« -/
-theorem povzetek_tezisce (A B C : V) :
-    ((1 / 3 : ℝ) • (A + B + C) = A + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (B + C) - A) ∧
-      (1 / 3 : ℝ) • (A + B + C) = B + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (A + C) - B) ∧
-      (1 / 3 : ℝ) • (A + B + C) = C + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (A + B) - C)) ∧
-    ‖(1 / 3 : ℝ) • (A + B + C) - A‖ = 2 * ‖(1 / 2 : ℝ) • (B + C) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
-    ‖(1 / 3 : ℝ) • (A + B + C) - B‖ = 2 * ‖(1 / 2 : ℝ) • (A + C) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
-    ‖(1 / 3 : ℝ) • (A + B + C) - C‖ = 2 * ‖(1 / 2 : ℝ) • (A + B) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
-    ‖(1 / 3 : ℝ) • (A + B + C) - A‖ = 2 / 3 * ‖(1 / 2 : ℝ) • (B + C) - A‖ := by
-  obtain ⟨a, a'⟩ := tezisce_deli A B C
-  obtain ⟨b, b'⟩ := tezisce_deli B A C
-  obtain ⟨c, c'⟩ := tezisce_deli C A B
-  rw [show B + A + C = A + B + C by abel] at b b'
-  rw [show C + A + B = A + B + C by abel] at c c'
-  refine ⟨tezisce_na_tezisnicah A B C, ?_, ?_, ?_, a⟩
-  · rw [a, a']; ring
-  · rw [b, b']; ring
-  · rw [c, c']; ring
-
 /-- Trikotnik v ℂ z oglišči a, b, 0 (determinanta ≠ 0) ni izrojen.
 pomozno – konkretni trikotniki za izpolnljivost -/
 theorem neodvisna (a b : ℂ) (h : a.re * b.im - a.im * b.re ≠ 0) : AffineIndependent ℝ ![a, b, 0] := by
@@ -574,6 +553,60 @@ theorem determinanta (t : Affine.Triangle ℝ V) :
       ⟪t.points 1 - t.points 2, t.points 1 - t.points 2⟫_ℝ - ⟪t.points 0 - t.points 2, t.points 1 - t.points 2⟫_ℝ *
         ⟪t.points 0 - t.points 2, t.points 1 - t.points 2⟫_ℝ) := by rw [← e]; positivity
   rw [pow_two]; exact Real.sqrt_pos.mp k
+
+/-- V trikotniku je težišče edina skupna točka premic skozi A in A₁ ter skozi B in B₁.
+pomozno – enoličnost presečišča težiščnic, orodje za `povzetek_tezisce` -/
+theorem tezisce_edino (t : Affine.Triangle ℝ V) (X : V) (r s : ℝ)
+    (h1 : X = t.points 0 + r • ((1 / 2 : ℝ) • (t.points 1 + t.points 2) - t.points 0))
+    (h2 : X = t.points 1 + s • ((1 / 2 : ℝ) • (t.points 0 + t.points 2) - t.points 1)) :
+    X = (1 / 3 : ℝ) • (t.points 0 + t.points 1 + t.points 2) := by
+  have hd := determinanta t
+  set A := t.points 0
+  set B := t.points 1
+  set C := t.points 2
+  have e : (1 - r - s / 2) • (A - C) + (r / 2 - 1 + s) • (B - C) = 0 := by
+    have : X - X = 0 := sub_self X
+    nth_rewrite 1 [h1] at this; rw [h2] at this
+    rw [← this]; module
+  have a := congrArg (fun v => ⟪v, A - C⟫_ℝ) e
+  have b := congrArg (fun v => ⟪v, B - C⟫_ℝ) e
+  simp only [(produkta _ _ _ _).1, (produkta _ _ _ _).2, inner_zero_left] at a b
+  have x0 : (1 - r - s / 2) = 0 := by
+    apply (mul_eq_zero.mp _).resolve_right hd.ne'
+    linear_combination ⟪B - C, B - C⟫_ℝ * a - ⟪A - C, B - C⟫_ℝ * b
+  have y0 : (r / 2 - 1 + s) = 0 := by
+    apply (mul_eq_zero.mp _).resolve_right hd.ne'
+    linear_combination ⟪A - C, A - C⟫_ℝ * b - ⟪A - C, B - C⟫_ℝ * a
+  have hr : r = 2 / 3 := by linarith
+  rw [h1, hr]; module
+
+/-- Povzetek: T leži na vseh treh težiščnicah in vsako deli v razmerju 2 : 1 od oglišča (|AT| = 2·|TA₁| itd.),
+|AT| = (2/3)·t_a. Če A, B, C niso na isti premici, je T edina skupna točka nosilk težiščnic iz A in iz B.
+trditev: MAT-OS-7/znacilne-tocke-trikotnika#povzetek-tezisce
+besedilo: »Težiščnice (iz oglišča do sredine nasprotne stranice) se sekajo v težišču $T$, ki jih deli v razmerju $2 : 1$ od oglišča: $|AT| = \dfrac{2}{3}\, t_a$.« -/
+theorem povzetek_tezisce (A B C : V) :
+    ((1 / 3 : ℝ) • (A + B + C) = A + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (B + C) - A) ∧
+      (1 / 3 : ℝ) • (A + B + C) = B + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (A + C) - B) ∧
+      (1 / 3 : ℝ) • (A + B + C) = C + (2 / 3 : ℝ) • ((1 / 2 : ℝ) • (A + B) - C)) ∧
+    ‖(1 / 3 : ℝ) • (A + B + C) - A‖ = 2 * ‖(1 / 2 : ℝ) • (B + C) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
+    ‖(1 / 3 : ℝ) • (A + B + C) - B‖ = 2 * ‖(1 / 2 : ℝ) • (A + C) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
+    ‖(1 / 3 : ℝ) • (A + B + C) - C‖ = 2 * ‖(1 / 2 : ℝ) • (A + B) - (1 / 3 : ℝ) • (A + B + C)‖ ∧
+    ‖(1 / 3 : ℝ) • (A + B + C) - A‖ = 2 / 3 * ‖(1 / 2 : ℝ) • (B + C) - A‖ ∧
+    (AffineIndependent ℝ ![A, B, C] → ∀ (X : V) (r s : ℝ), X = A + r • ((1 / 2 : ℝ) • (B + C) - A) →
+      X = B + s • ((1 / 2 : ℝ) • (A + C) - B) → X = (1 / 3 : ℝ) • (A + B + C)) := by
+  obtain ⟨a, a'⟩ := tezisce_deli A B C
+  obtain ⟨b, b'⟩ := tezisce_deli B A C
+  obtain ⟨c, c'⟩ := tezisce_deli C A B
+  rw [show B + A + C = A + B + C by abel] at b b'
+  rw [show C + A + B = A + B + C by abel] at c c'
+  refine ⟨tezisce_na_tezisnicah A B C, ?_, ?_, ?_, a, fun h X r s h1 h2 => tezisce_edino ⟨_, h⟩ X r s h1 h2⟩
+  · rw [a, a']; ring
+  · rw [b, b']; ring
+  · rw [c, c']; ring
+
+/-- Predpostavke zadnjega dela `povzetek_tezisce` se dajo izpolniti (oglišča 4, 2i, 0 in X = T, r = s = 2/3). -/
+example := (povzetek_tezisce (4 : ℂ) (2 * I) 0).2.2.2.2.2 oglisca_4_2i_0 _ (2 / 3) (2 / 3)
+  (tezisce_na_tezisnicah _ _ _).1 (tezisce_na_tezisnicah _ _ _).2.1
 
 /-- Koeficienti točk O in V v zapisu α·A + β·B + γ·C, pomnoženi z D > 0.
 pomozno – orodje za lego točk O in V -/

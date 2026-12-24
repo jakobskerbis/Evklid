@@ -492,12 +492,14 @@ example : ∃ t : Affine.Triangle ℝ ℂ, dist (t.points 0) (t.points 1) = 30 �
   exact ⟨t, ha, (primer2_obrazca t D 30 39 36 h ha hb hv).2⟩
 
 /-- Primer 2, korak 1: višina razpolovi osnovnico 30, zato je kateta AD = 30/2 = 15; hipotenuza trikotnika ADC (pravi kot
-pri D) je krak AC = 39.
+pri D) je krak 39, torej 39² = AD² + CD².
 trditev: MAT-OS-8/uporaba-pitagorovega-izreka#primer2-kateta
 besedilo: »Višina razpolovi osnovnico, zato je ena kateta $\dfrac{a}{2} = 15\,\text{cm}$. Hipotenuza je krak $39\,\text{cm}$.« -/
 theorem primer2_kateta (A B C D : P) (h : VisinaEnakokrakega A B C D) (ha : dist A B = 30) (hb : dist A C = 39) :
-    dist A D = dist D B ∧ dist A D = 30 / 2 ∧ (30 : ℝ) / 2 = 15 ∧ ∠ A D C = π / 2 ∧ dist A C = 39 :=
-  ⟨visina_razpolovi A B C D h.1 h.2.1 h.2.2.1, (obrazec_visina A B C D 30 39 _ h ha hb rfl).1, by norm_num, h.2.1, hb⟩
+    dist A D = dist D B ∧ dist A D = 30 / 2 ∧ (30 : ℝ) / 2 = 15 ∧ ∠ A D C = π / 2 ∧
+      39 ^ 2 = dist A D ^ 2 + dist C D ^ 2 :=
+  ⟨visina_razpolovi A B C D h.1 h.2.1 h.2.2.1, (obrazec_visina A B C D 30 39 _ h ha hb rfl).1, by norm_num, h.2.1,
+    by rw [← hb, dist_comm C D]; exact pitagora A D C h.2.1⟩
 
 /-- Predpostavke `primer2_kateta` se dajo izpolniti. -/
 example : ∃ A B C D : ℂ, dist A B = 30 ∧ dist A C = 39 ∧ dist A D = 30 / 2 := by
@@ -727,12 +729,12 @@ section Biljard
 variable {V P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
 
 /-- Korak za korakom, korak 2: v enakostraničnem trikotniku s stranico 30 je trikotnik ADC pravokoten s hipotenuzo 30,
-kateto 30/2 = 15 in drugo kateto CD (višino).
+kateto AD = 30/2 = 15 in drugo kateto CD (višino): 30² = AD² + CD².
 trditev: MAT-OS-8/uporaba-pitagorovega-izreka#biljard-kateta
 besedilo: »Pravokotni trikotnik: hipotenuza $30$, kateta $\dfrac{30}{2} = 15$, druga kateta je višina $v$.« -/
 theorem biljard_kateta (A B C D : P) (h : VisinaEnakokrakega A B C D) (ha : dist A B = 30) (hb : dist A C = 30) :
-    ∠ A D C = π / 2 ∧ dist A C = 30 ∧ dist A D = 30 / 2 ∧ (30 : ℝ) / 2 = 15 :=
-  ⟨h.2.1, hb, (obrazec_visina A B C D 30 30 _ h ha hb rfl).1, by norm_num⟩
+    ∠ A D C = π / 2 ∧ 30 ^ 2 = dist A D ^ 2 + dist C D ^ 2 ∧ dist A D = 30 / 2 ∧ (30 : ℝ) / 2 = 15 :=
+  ⟨h.2.1, by rw [← hb, dist_comm C D]; exact pitagora A D C h.2.1, (obrazec_visina A B C D 30 30 _ h ha hb rfl).1, by norm_num⟩
 
 /-- Pomožno: enakostranični trikotnik s stranico 30 in višino √675 obstaja.
 pomozno – orodje za izpolnljivost predpostavk -/
@@ -783,7 +785,7 @@ example : ∃ A B C D : ℂ, dist A B = 30 ∧ dist A C = 30 ∧ dist C D ^ 2 = 
   exact ⟨A, B, C, D, ha, hb, (biljard_odstejemo A B C D h ha hb).1⟩
 end Biljard
 
-/-- Bolj natančno: naj bo AC = BC in naj višina iz C seka nosilko osnovnice v točki D = A + t·(B − A), CD ⟂ AB (A, B ≠ D). Trikotnika
+/-- Bolj natančno: naj bo AC = BC in naj višina iz C seka nosilko osnovnice v točki D = A + t·(B − A), CD ⟂ AB (A ≠ B). Trikotnika
 ADC in BDC imata skupno stranico CD, enaka kraka (podatek) in pravi kot pri D; zato je AD = DB in D razpolovišče (t = 1/2).
 trditev: MAT-OS-8/uporaba-pitagorovega-izreka#trikotnika-adc-bdc
 besedilo: »Trikotnika $ADC$ in $BDC$ imata skupno stranico $CD$, enaka kraka $AC = BC$ in pravi kot pri $D$.« -/

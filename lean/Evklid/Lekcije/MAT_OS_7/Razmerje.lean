@@ -511,12 +511,12 @@ theorem primer3 (y : ℚ) : (1200 : ℚ) / y = 3 / 5 ↔ y = 2000 := by
 
 /-! ## Primer 4 -/
 
-/-- Obrazec v Primeru 4: z najmanjšim skupnim večkratnikom L imenovalcev q, s, u postanejo členi p/q, r/s, t/u naravna
-števila a, b, d z istimi razmerji; vsota c pri delitvi a : b : d da en del c : (a + b + d).
+/-- Obrazec v Primeru 4: z najmanjšim skupnim večkratnikom L imenovalcev q, s, u postanejo pozitivni členi p/q, r/s, t/u
+pozitivna naravna števila a, b, d z istimi razmerji; vsota c pri delitvi a : b : d da en del c : (a + b + d).
 trditev: MAT-OS-7/razmerje#ulomki-obrazec
 besedilo: »Razmerje z ulomki razširimo z najmanjšim skupnim večkratnikom imenovalcev. Nato: en del $=$ vsota $: (a + b + d)$.« -/
-theorem ulomki_obrazec (p q r s t u : ℕ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) (hu : 0 < u) :
-    ∃ L a b d : ℕ, IsLeast {k : ℕ | 0 < k ∧ q ∣ k ∧ s ∣ k ∧ u ∣ k} L ∧
+theorem ulomki_obrazec (p q r s t u : ℕ) (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) (hs : 0 < s) (ht : 0 < t)
+    (hu : 0 < u) : ∃ L a b d : ℕ, (0 < a ∧ 0 < b ∧ 0 < d) ∧ IsLeast {k : ℕ | 0 < k ∧ q ∣ k ∧ s ∣ k ∧ u ∣ k} L ∧
       (p / q : ℚ) * L = a ∧ (r / s : ℚ) * L = b ∧ (t / u : ℚ) * L = d ∧
       (a : ℚ) / b = (p / q) / (r / s) ∧ (b : ℚ) / d = (r / s) / (t / u) ∧
       ∀ c e : ℚ, a * e + b * e + d * e = c ↔ e = c / (a + b + d) := by
@@ -537,14 +537,18 @@ theorem ulomki_obrazec (p q r s t u : ℕ) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s
   have ea : (p / q : ℚ) * L = (p * a : ℕ) := by rw [ha]; push_cast; field_simp
   have eb : (r / s : ℚ) * L = (r * b : ℕ) := by rw [hb]; push_cast; field_simp
   have ed : (t / u : ℚ) * L = (t * d : ℕ) := by rw [hd]; push_cast; field_simp
-  refine ⟨L, p * a, r * b, t * d, ⟨⟨hL, ⟨a, ha⟩, ⟨b, hb⟩, ⟨d, hd⟩⟩, hmin⟩, ea, eb, ed, ?_, ?_, fun c e => ?_⟩
+  have pos : ∀ {x y z : ℕ}, 0 < x → L = y * z → 0 < x * z := fun hx h =>
+    Nat.mul_pos hx (Nat.pos_of_ne_zero (by rintro rfl; simp at h; omega))
+  refine ⟨L, p * a, r * b, t * d, ⟨pos hp ha, pos hr hb, pos ht hd⟩, ⟨⟨hL, ⟨a, ha⟩, ⟨b, hb⟩, ⟨d, hd⟩⟩, hmin⟩,
+    ea, eb, ed, ?_, ?_, fun c e => ?_⟩
   · rw [← ea, ← eb]; exact razsirjanje _ _ _ hL'
   · rw [← eb, ← ed]; exact razsirjanje _ _ _ hL'
   · refine deljenje_tri _ _ _ c e ?_
-    have : 0 < p * a := Nat.mul_pos hp (Nat.pos_of_ne_zero (by rintro rfl; simp at ha; omega))
+    have : 0 < p * a := pos hp ha
     exact_mod_cast (by omega : p * a + r * b + t * d ≠ 0)
 /-- Predpostavke trditve `ulomki_obrazec` se dajo izpolniti (1/2 : 1/3 : 1/4). -/
-example := ulomki_obrazec 1 2 1 3 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := ulomki_obrazec 1 2 1 3 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by norm_num)
 
 /-- Primer 4, korak 1: 12 je najmanjše pozitivno število, deljivo z 2, 3 in 4.
 trditev: MAT-OS-7/razmerje#primer4-veckratnik

@@ -287,10 +287,14 @@ theorem en_zidar (y : ℚ) : ((3 : ℚ) * 8 = 1 * y ↔ y = 24) ∧ (8 : ℚ) * 
   refine ⟨by constructor <;> intro h <;> linarith, by norm_num⟩
 
 /-- Korak 2: če se ena količina potroji, je druga trikrat manjša; če se zmanjša na četrtino, je druga
-štirikrat večja (k = 24, x = 2: 24/6 = 12/3 in 24/(1/2) = 4·12).
+štirikrat večja: pri vsakem obratnem sorazmerju f in x > 0 je f(3x) = f(x) : 3 in f(x/4) = 4 · f(x).
 trditev: MAT-OS-7/obratno-sorazmerje#korak2
 besedilo: »Če se ena potroji, je druga trikrat manjša. Če se ena zmanjša na četrtino, je druga štirikrat večja.« -/
-theorem korak2 : (24 : ℚ) / (3 * 2) = (24 / 2) / 3 ∧ (24 : ℚ) / (1 / 4 * 2) = 4 * (24 / 2) := by norm_num
+theorem korak2 (f : ℚ → ℚ) (hf : Obratno f) (x : ℚ) (hx : 0 < x) :
+    f (3 * x) = f x / 3 ∧ f (1 / 4 * x) = 4 * f x :=
+  ⟨hf x hx 3 (by norm_num), by rw [hf x hx (1 / 4) (by norm_num)]; ring⟩
+/-- Predpostavki trditve `korak2` se dasta izpolniti (24 : x, x = 2). -/
+example := korak2 (fun x => 24 / x) (obratno_k 24) 2 (by norm_num)
 
 /-- Korak 3 (tabela): zmnožki 1·24, 2·12, 3·8, 4·6, 6·4 so vsi 24.
 trditev: MAT-OS-7/obratno-sorazmerje#tabela
@@ -358,14 +362,17 @@ theorem deska_ni_obratno :
 
 /-! ## Primer 1 -/
 
-/-- Bolj natančno: pri x + y = 100 y vedno pade za toliko, za kolikor x zraste, zveza pa ni obratno sorazmerna (npr.
-podvojitev kosa 20 cm ostanka ne razpolovi).
+/-- Bolj natančno: za poljubna para (x₁, y₁), (x₂, y₂) z vsoto 100 je y₁ − y₂ = x₂ − x₁, torej y pade natanko za toliko,
+za kolikor x zraste; zveza y = 100 − x pa ni obratno sorazmerna (podvojitev kosa 20 cm ostanka ne razpolovi).
 trditev: MAT-OS-7/obratno-sorazmerje#deska-tretja
 besedilo: »Zveza $x + y = 100$ pri deski je tretja vrsta: stalna je vsota. Ko $x$ raste, $y$ pada vedno za enako število centimetrov, ne pa enakokrat.« -/
-theorem deska_tretja : (∀ x y d : ℚ, x + y = 100 ↔ (x + d) + (y - d) = 100) ∧ ¬ Obratno (fun x => 100 - x) := by
-  refine ⟨fun x y d => by rw [show x + d + (y - d) = x + y by ring], fun h => ?_⟩
+theorem deska_tretja : (∀ x₁ y₁ x₂ y₂ : ℚ, x₁ + y₁ = 100 → x₂ + y₂ = 100 → y₁ - y₂ = x₂ - x₁) ∧
+    ¬ Obratno (fun x => 100 - x) := by
+  refine ⟨fun x₁ y₁ x₂ y₂ h₁ h₂ => by linarith, fun h => ?_⟩
   have := h 20 (by norm_num) 2 (by norm_num)
   norm_num at this
+/-- Predpostavki v `deska_tretja` se dasta izpolniti (20 + 80 = 40 + 60 = 100). -/
+example := deska_tretja.1 20 80 40 60 (by norm_num) (by norm_num)
 
 /-- Primer 1: 20·12 = 30·8 = 40·6 = 60·4 = 240, zato sta količini obratno sorazmerni in k = 240 je edini
 koeficient, ki ustreza vsem parom.
@@ -475,8 +482,6 @@ besedilo: »Odgovor: tlakovanje traja $13$ dni, dva dneva manj kot brez pomoči.
 theorem primer3 (t : ℚ) : (8 * 5 + 10 * t = (8 : ℚ) * 15 ↔ t = 8) := by
   constructor <;> intro h <;> linarith
 
-/-! ## Primer 4 -/
-
 /-- Primer 3, korak 5: če prvih 5 dni dela 8 delavcev, nato do dneva T 10 delavcev, je delo 8 · 15 končano natanko pri
 T = 5 + 8 = 13.
 trditev: MAT-OS-7/obratno-sorazmerje#primer3-skupaj
@@ -491,6 +496,8 @@ besedilo: »Pazi: z deljenjem $120 : 10 = 12$ bi dobil napačen odgovor, ker bi 
 theorem primer3_pazi : (∀ T : ℚ, 10 * T = 120 ↔ T = 12) ∧ (120 : ℚ) / 10 = 12 ∧
     (8 : ℚ) * 5 + 10 * (12 - 5) = 110 ∧ (8 : ℚ) * 5 + 10 * (12 - 5) ≠ 120 := by
   refine ⟨fun T => ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num, by norm_num⟩
+
+/-! ## Primer 4 -/
 
 /-- Primer 4 (obrazec): y desk širine x pokrije širino x · y; isti pod pokrije y₁ desk širine x₁ in y₂ desk širine x₂
 natanko tedaj, ko je x₁ · y₁ = x₂ · y₂.
@@ -532,7 +539,7 @@ example := napaka_zan_premo (fun x => 24 / x) (fun x => 8 / 3 * x) (fun x _ n _ 
 
 /-- Pogoste napake (Žan): 6 zidarjev 16 dni ni rešitev (3·8 = 24 ≠ 6·16 = 96).
 trditev: MAT-OS-7/obratno-sorazmerje#napaka-zan
-besedilo: »Žan se je zmotil: šest zidarjev potrebuje« -/
+besedilo: »Žan se je zmotil« -/
 theorem napaka_zan : (3 : ℚ) * 8 ≠ 6 * 16 := by norm_num
 
 /-- Pogoste napake in Preveri se 4: 5 črpalk 12 minut; 10 črpalk natanko 6 minut (5·12 = 60, 60 : 10 = 6);
@@ -576,12 +583,15 @@ theorem pravokotniki_24 :
 
 /-! ## Preveri se -/
 
-/-- Preveri se 1: pri obratnem sorazmerju je stalen zmnožek (1·24 = 2·12), količnik ni (24/1 ≠ 12/2);
-ob podvojitvi x se y razpolovi, ne zmanjša za 2 (12 ≠ 24 − 2).
+/-- Preveri se 1: pri vsakem obratnem sorazmerju y = f(x) obstaja k, da je x · f(x) = k za vse x > 0 (stalen zmnožek). Na
+paru 1·24 = 2·12 količnik ni stalen (24/1 ≠ 12/2), ob podvojitvi x pa se y razpolovi, ne zmanjša za 2 (12 ≠ 24 − 2).
 trditev: MAT-OS-7/obratno-sorazmerje#kviz1
 besedilo: »Pri obratnem sorazmerju velja $x \cdot y = k$ za vse pare.« -/
-theorem kviz1 : (1 : ℚ) * 24 = 2 * 12 ∧ (24 : ℚ) / 1 ≠ 12 / 2 ∧ (24 : ℚ) / 2 = 12 ∧ (12 : ℚ) ≠ 24 - 2 := by
-  norm_num
+theorem kviz1 (f : ℚ → ℚ) (hf : Obratno f) : (∃ k, ∀ x > 0, x * f x = k) ∧
+    (1 : ℚ) * 24 = 2 * 12 ∧ (24 : ℚ) / 1 ≠ 12 / 2 ∧ (24 : ℚ) / 2 = 12 ∧ (12 : ℚ) ≠ 24 - 2 :=
+  ⟨⟨f 1, obratno_zmnozek f hf⟩, by norm_num⟩
+/-- Predpostavka trditve `kviz1` se da izpolniti (24 : x). -/
+example := kviz1 (fun x => 24 / x) (obratno_k 24)
 
 /-- Preveri se 2 (razlaga): 4 zidarji potrebujejo 6 dni, zato za 8 zidarjev velja 24 = 8 · y in y = 3 dni, manj kot 6.
 trditev: MAT-OS-7/obratno-sorazmerje#kviz2

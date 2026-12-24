@@ -8,7 +8,8 @@ Model: formule so funkcije na ℝ: `O4 a = a²` (kvadratna osnovna ploskev), `pl
 oglišča. Telesa kot množice so v prostoru `Ravnina × ℝ`: `piramida B T v` so vse daljice od točk osnovne ploskve B do vrha
 (T, v), `prizma B 0 v` pokončna prizma, `Vol` in `Pl` sta Lebesgueovi meri; V = O·v/3 je izpeljana iz ploščin presekov.
 `osnovna A` je konveksni mnogokotnik z oglišči A, `plTelesa` vsota ploščin stranskih trikotnikov, `vsTelesa` razdalja vrha od
-razpolovišča osnovnega roba, `ogl a` oglišča kvadrata; `Pravilna A R a`: oglišča na razdalji R od središča, robovi dolgi a.
+razpolovišča osnovnega roba, `ogl a` oglišča kvadrata; `Pravilna A R a`: oglišča na razdalji R od središča, robovi dolgi a
+(izpolni ga vsak pravilni n-kotnik, `pravilna_n`, pa tudi zvezdasti in izrojeni razporedi).
 Iz vᵢ² = … in vᵢ > 0 je vᵢ enolično določen (`koren_enolicno`). »≈« na dano mesto je |x − a| < pol enote
 zadnjega mesta. Količine so brez enot (cm, m, €).
 Ni v Leanu: pojmi (piramida, osnovna in stranske ploskve, robovi, plašč, poimenovanje po osnovni ploskvi, »od prizme
@@ -250,7 +251,9 @@ noncomputable def plTelesa {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (v : ℝ
 /-- Površina piramide: ena osnovna ploskev in plašč. -/
 noncomputable def povTelesa {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (v : ℝ) : ℝ := Pl (osnovna A) + plTelesa A v
 
-/-- Osnovna ploskev pravilne piramide s središčem 0: oglišča so enako oddaljena od središča, vsi osnovni robovi so dolgi a. -/
+/-- Osnovna ploskev pravilne piramide s središčem 0: oglišča so enako oddaljena od središča, vsi osnovni robovi so dolgi a.
+Pogoj, ki ga izpolni vsak pravilni n-kotnik (`pravilna_n`); dopušča tudi zvezdaste in izrojene razporede, zato izreka o plašču
+(`pl_formula`, `povzetek_pl_P`) veljata splošneje. -/
 def Pravilna {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (R a : ℝ) : Prop := (∀ i, ‖A i‖ = R) ∧ ∀ i, ‖A (i + 1) - A i‖ = a
 
 /-- Višina stranske ploskve na robu AᵢAᵢ₊₁: razdalja vrha (0, v) od razpolovišča roba. -/
@@ -352,6 +355,40 @@ theorem ogl_pravilna {a : ℝ} (ha : 0 ≤ a) : Pravilna (ogl a) √(a ^ 2 / 2) 
   · rw [← Real.sqrt_sq (norm_nonneg _), norm_kv]; congr 1; fin_cases i <;> simp [ogl] <;> ring
   · refine (sq_eq_sq₀ (norm_nonneg _) ha).1 ?_; rw [norm_kv]; fin_cases i <;> simp [ogl] <;> ring
 
+/-- Pravilni n-kotnik izpolni `Pravilna` (n ≥ 3; račun velja za vsak n ≥ 1): oglišča na krogu s polmerom R, našteta po obodu v
+korakih po 360°/n, stranica 2R·sin(180°/n).
+pomozno – `Pravilna` je izpolnljiva za vsak n (ne le za kvadrat) -/
+theorem pravilna_n (n : ℕ) [NeZero n] (R : ℝ) (hR : 0 ≤ R) :
+    Pravilna (fun i : Fin n => (!₂[R * cos (2 * π * (i : ℕ) / n), R * sin (2 * π * (i : ℕ) / n)] : Ravnina)) R (2 * R * sin (π / n)) := by
+  have hn : (n:ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne n)
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne n)
+  have hs : 0 ≤ sin (π / n) := sin_nonneg_of_nonneg_of_le_pi (by positivity) (div_le_self pi_pos.le hn1)
+  refine ⟨fun i => ?_, fun i => ?_⟩
+  · refine (pow_left_inj₀ (norm_nonneg _) hR two_ne_zero).1 ?_
+    rw [norm_kv]; simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    linear_combination R ^ 2 * sin_sq_add_cos_sq (2 * π * (i : ℕ) / n)
+  · have e : (((i + 1 : Fin n) : ℕ) : ℝ) = (i : ℕ) + 1 - n * (((i : ℕ) + 1) / n : ℕ) := by
+      have h1 : ((i + 1 : Fin n) : ℕ) = ((i : ℕ) + 1) % n := by rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod]
+      have h2 := Nat.div_add_mod ((i : ℕ) + 1) n
+      rw [h1]
+      have h3 : ((n * (((i : ℕ) + 1) / n) + ((i : ℕ) + 1) % n : ℕ) : ℝ) = ((i : ℕ) + 1 : ℕ) := by rw [h2]
+      push_cast at h3 ⊢; linarith
+    have e2 : 2 * π * ((i + 1 : Fin n) : ℕ) / n = 2 * π * (i : ℕ) / n + 2 * (π / n) - (((i : ℕ) + 1) / n : ℕ) * (2 * π) := by
+      rw [e]; field_simp
+    refine (pow_left_inj₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
+    rw [norm_kv]
+    simp only [PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, e2, cos_sub_nat_mul_two_pi, sin_sub_nat_mul_two_pi]
+    generalize 2 * π * (i : ℕ) / n = x
+    generalize π / n = y
+    rw [cos_add, sin_add, cos_two_mul, sin_two_mul]
+    have h1 := sin_sq_add_cos_sq x
+    have h2 := sin_sq_add_cos_sq y
+    have h3 : cos y ^ 2 = 1 - sin y ^ 2 := by linarith
+    have h4 : cos x ^ 2 = 1 - sin x ^ 2 := by linarith
+    ring_nf
+    simp only [show cos y ^ 4 = (cos y ^ 2) ^ 2 by ring, h3, h4]
+    ring
+
 /-- Pravilna štiristrana piramida z osnovnim robom a, višino v in v_s² = v² + (a/2)²: O, v_s, stranska ploskev, pl, P in V.
 pomozno -/
 theorem stiristrana (a v vs : ℝ) (ha : 0 < a) (hv : 0 < v) (hvs : 0 ≤ vs) (e : vs ^ 2 = v ^ 2 + (a / 2) ^ 2) :
@@ -394,6 +431,8 @@ theorem pl_formula {n : ℕ} [NeZero n] (A : Fin n → Ravnina) (R a v : ℝ) (h
     stranske A R a v _ h (Real.sqrt_nonneg _) (Real.sq_sqrt (by nlinarith [sq_nonneg v]))⟩
 /-- Predpostavka trditve `pl_formula` se da izpolniti (kvadrat s stranico 6). -/
 example := pl_formula (ogl 6) (√(6 ^ 2 / 2)) 6 4 (ogl_pravilna (by norm_num))
+/-- Zgled za `pl_formula`: pravilna šeststrana piramida (R = 3, višina 4). -/
+example := pl_formula _ _ _ 4 (pravilna_n 6 3 (by norm_num))
 
 /-- Razlaga 5: spodnji presek piramide je osnovna ploskev s ploščino O, zgornji (pri vrhu) ima ploščino 0, zato v površini
 nastopa le ena osnovna ploskev: P = O + pl.
@@ -435,16 +474,21 @@ theorem V_formula (B : Set Ravnina) (hB : IsCompact B) (T : Ravnina) (v : ℝ) (
 example := V_formula (osnovna (ogl 6)) (osnovna_komp _) 0 4 (by norm_num)
 
 /-- Razlaga 6: formula velja za vsak konveksni mnogokotnik in vsako lego vrha T na višini v, ne le za pravilno piramido; v
-formuli je višina v.
+formuli je višina v: z večjo vrednostjo v_s > v bi pri O > 0 dobili preveč.
 trditev: MAT-OS-9/piramida#vsaka-piramida
 besedilo: »To velja za vsako piramido, ne le za pravilno. V formuli je višina piramide $v$, nikoli $v_s$.« -/
 theorem vsaka_piramida {n : ℕ} (A : Fin n → Ravnina) (T : Ravnina) (v : ℝ) (hv : 0 < v) :
     Vol (piramida (osnovna A) T v) = Pl (osnovna A) * v / 3 ∧
-    3 * Vol (piramida (osnovna A) T v) = Vol (prizma (osnovna A) 0 v) := by
+    3 * Vol (piramida (osnovna A) T v) = Vol (prizma (osnovna A) 0 v) ∧
+    ∀ vs, v < vs → 0 < Pl (osnovna A) → Vol (piramida (osnovna A) T v) < Pl (osnovna A) * vs / 3 := by
   have h := vol_piramide (osnovna_komp A) T hv
-  exact ⟨h, by rw [h, vol_prizme (osnovna_komp A) 0 hv]; ring⟩
+  refine ⟨h, by rw [h, vol_prizme (osnovna_komp A) 0 hv]; ring, fun vs hs hO => ?_⟩
+  rw [h]; linarith [mul_lt_mul_of_pos_left hs hO]
 /-- Predpostavka trditve `vsaka_piramida` se da izpolniti (vrh ni nad središčem). -/
 example := vsaka_piramida (ogl 6) (EuclideanSpace.single 0 5) 4 (by norm_num)
+/-- Tudi za zadnji del trditve `vsaka_piramida` (v = 4, v_s = 5). -/
+example := (vsaka_piramida (ogl 6) 0 4 (by norm_num)).2.2 5 (by norm_num)
+  (by rw [(pl_osnovne (by norm_num)).2]; norm_num)
 
 /-- Povzetek: v_s² = v² + (a/2)² in s² = v_s² + (a/2)² za pravilno štiristrano piramido.
 trditev: MAT-OS-9/piramida#povzetek-vs

@@ -157,16 +157,25 @@ trditev: MAT-OS-9/graf-linearne-funkcije#stopnica
 besedilo: »Od tam naredimo **stopnico**: $1$ v desno in za $k$ navzgor, pri negativnem $k$ navzdol.« -/
 theorem stopnica (k n x : ℝ) : k * (x + 1) + n = (k * x + n) + k := by ring
 
-/-- Razlaga 2: pri y = −2x + 4 iz (0, 4) s stopnico (1 desno, 2 dol) v (1, 2), nato v (2, 0).
+/-- Razlaga 2: (0, 4) je na grafu y = −2x + 4; edina točka grafa 1 v desno je (0 + 1, 4 − 2) = (1, 2), od nje 1 v desno pa
+(1 + 1, 2 − 2) = (2, 0): vsakič 1 desno in 2 dol.
 trditev: MAT-OS-9/graf-linearne-funkcije#stopnici
 besedilo: »Pri $y = -2x + 4$ gremo iz $(0, 4)$ za $1$ desno in $2$ dol, v točko $(1, 2)$, in še enkrat, v $(2, 0)$.« -/
-theorem stopnici : (-2:ℝ) * 0 + 4 = 4 ∧ (4:ℝ) - 2 = 2 ∧ (-2:ℝ) * 1 + 4 = 2 ∧ (2:ℝ) - 2 = 0 ∧
-    (-2:ℝ) * 2 + 4 = 0 := by norm_num
+theorem stopnici : (0, 4) ∈ graf (-2) 4 ∧
+    (∀ y, (0 + 1, y) ∈ graf (-2) 4 ↔ y = 4 - 2) ∧ ((0:ℝ) + 1, (4:ℝ) - 2) = (1, 2) ∧
+    (∀ y, (1 + 1, y) ∈ graf (-2) 4 ↔ y = 2 - 2) ∧ ((1:ℝ) + 1, (2:ℝ) - 2) = (2, 0) := by
+  simp only [na_grafu]; norm_num
 
-/-- Razlaga 2, hitro preveri: iz (0, 1) s k = 3 prideš v (1, 1 + 3) = (1, 4); ta točka leži na y = 3x + 1.
+/-- Razlaga 2, hitro preveri: če je (0, 1) na grafu s k = 3, je edina točka grafa 1 v desno točka (0 + 1, 1 + 3) = (1, 4).
 trditev: MAT-OS-9/graf-linearne-funkcije#stopnica-k3
 besedilo: »kam prideš iz $(0, 1)$, če je $k = 3$? (V točko $(1, 4)$.)« -/
-theorem stopnica_k3 : (1:ℝ) + 3 = 4 ∧ (3:ℝ) * 1 + 1 = 4 := by norm_num
+theorem stopnica_k3 (n : ℝ) (h : (0, 1) ∈ graf 3 n) :
+    (∀ y, (0 + 1, y) ∈ graf 3 n ↔ y = 1 + 3) ∧ ((0:ℝ) + 1, (1:ℝ) + 3) = (1, 4) := by
+  have hn : 1 = 3 * 0 + n := (na_grafu _ _ _ _).1 h
+  exact ⟨fun y => (na_grafu _ _ _ _).trans ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num⟩
+
+/-- Predpostavka trditve `stopnica_k3` se da izpolniti (y = 3x + 1). -/
+example := stopnica_k3 1 ((na_grafu _ _ _ _).2 (by norm_num))
 
 /-- Razlaga 2, Premisli: pri y = ½x − 1 gre stopnica 1 v desno od vsake točke grafa le za pol enote navzgor.
 trditev: MAT-OS-9/graf-linearne-funkcije#stopnica-pol
@@ -294,18 +303,24 @@ theorem nicla_izhodisce (k x : ℝ) (hk : k ≠ 0) : k * 0 + 0 = 0 ∧ (k * x + 
 /-- Predpostavka `nicla_izhodisce` se da izpolniti (k = 2). -/
 example := nicla_izhodisce 2 0 (by norm_num)
 
-/-- Razlaga 5, Premisli: pri k ≠ 0 ima funkcija pozitivne in negativne vrednosti (v eno smer se dviga, v drugo spušča), os x
-seka natanko enkrat, v (−n/k, 0); linearna funkcija brez ničle ima zato k = 0.
+/-- Razlaga 5, Premisli: pri k ≠ 0 funkcija povsod narašča ali povsod pada, levo in desno od −n/k imata vrednosti nasprotna
+predznaka, os x seka graf natanko enkrat, v (−n/k, 0); linearna funkcija s k ≠ 0 brez ničle zato ne obstaja.
 trditev: MAT-OS-9/graf-linearne-funkcije#vedno-seka-os
 besedilo: »Ne obstaja. Pri $k \ne 0$ premica ni vodoravna: v eno smer se dviga, v drugo spušča, zato os $x$ prečka natanko enkrat. Tudi računsko vedno dobimo eno ničlo $x = -\dfrac{n}{k}$, ker s $k \ne 0$ smemo deliti.« -/
 theorem vedno_seka_os (k n : ℝ) (hk : k ≠ 0) :
-    (∃ x, 0 < f k n x) ∧ (∃ x, f k n x < 0) ∧ graf k n ∩ osX = {(-(n / k), 0)} ∧
-    ¬ ∃ a b : ℝ, a ≠ 0 ∧ graf a b ∩ osX = ∅ := by
-  have H : ∀ y, f k n ((y - n) / k) = y := fun y => by unfold f; rw [mul_div_cancel₀ _ hk]; ring
-  refine ⟨⟨(1 - n) / k, by rw [H]; norm_num⟩, ⟨(-1 - n) / k, by rw [H]; norm_num⟩, graf_osX k n hk, ?_⟩
-  rintro ⟨a, b, ha, h⟩
-  rw [graf_osX a b ha] at h
-  exact Set.singleton_ne_empty _ h
+    (StrictMono (f k n) ∨ StrictAnti (f k n)) ∧ (∀ x y, x < -(n / k) → -(n / k) < y → f k n x * f k n y < 0) ∧
+    graf k n ∩ osX = {(-(n / k), 0)} ∧ ¬ ∃ a b : ℝ, a ≠ 0 ∧ graf a b ∩ osX = ∅ := by
+  refine ⟨?_, fun x y hx hy => ?_, graf_osX k n hk, ?_⟩
+  · rcases lt_or_gt_of_ne hk with h | h
+    · exact Or.inr fun a b hab => by unfold f; nlinarith
+    · exact Or.inl fun a b hab => by unfold f; nlinarith
+  · have e : ∀ z, f k n z = k * (z - -(n / k)) := fun z => by unfold f; field_simp; ring
+    rw [e, e]
+    have h1 := mul_pos (sq_pos_of_ne_zero hk) (mul_pos (sub_pos.2 hx) (sub_pos.2 hy))
+    nlinarith
+  · rintro ⟨a, b, ha, h⟩
+    rw [graf_osX a b ha] at h
+    exact Set.singleton_ne_empty _ h
 /-- Predpostavka trditve `vedno_seka_os` se da izpolniti (k = 0,01, n = 3). -/
 example := vedno_seka_os (1 / 100) 3 (by norm_num)
 

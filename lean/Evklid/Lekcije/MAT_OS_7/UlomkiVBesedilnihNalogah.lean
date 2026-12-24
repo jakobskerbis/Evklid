@@ -247,13 +247,19 @@ besedilo: »Celota ima $5$ delov: $48 \cdot 5 = 240$ strani.« -/
 theorem primer2_celota (c : ℚ) : ((∃ x, Deli 2 x 96 ∧ Deli 5 x c) ↔ c = 240) ∧ Deli 2 48 96 ∧ (48 : ℚ) * 5 = 240 := by
   rw [deli_del 5 2 (by norm_num), deli_iff]; norm_num
 
-/-- Primer 2, korak 4: od knjige s c stranmi ostane c − 2/5 c = 3/5 c; to so 3 deli in merijo natanko 48 · 3 = 144 strani.
+/-- Primer 2, korak 4: od knjige s c stranmi ostane c − 2/5 c = 3/5 c; to so 3 od petih
+enakih delov knjige; če 2 taka dela merita 96 strani, ima knjiga natanko 240, ostanek pa natanko 48 · 3 = 144 strani.
 trditev: MAT-OS-7/ulomki-v-besedilnih-nalogah#primer2-ostanek
 besedilo: »Ostanejo mu $1 - \dfrac{2}{5} = \dfrac{3}{5}$ knjige, to so $3$ deli: $48 \cdot 3 = 144$ strani.« -/
 theorem primer2_ostanek (c o : ℚ) : c - 2 / 5 * c = 3 / 5 * c ∧ (1 : ℚ) - 2 / 5 = 3 / 5 ∧
-    ((∃ x, Deli 2 x 96 ∧ Deli 3 x o) ↔ o = 144) ∧ (48 : ℚ) * 3 = 144 := by
-  rw [deli_del 3 2 (by norm_num)]
-  exact ⟨by ring, by norm_num, by norm_num, by norm_num⟩
+    (∀ x, Deli 5 x c → Deli 3 x (c - 2 / 5 * c)) ∧
+    ((∃ x, Deli 2 x 96 ∧ Deli 5 x c ∧ Deli 3 x o) ↔ c = 240 ∧ o = 144) ∧ (48 : ℚ) * 3 = 144 := by
+  simp only [deli_iff]
+  refine ⟨by ring, by norm_num, fun x h => by push_cast at *; linarith, ⟨?_, ?_⟩, by norm_num⟩
+  · rintro ⟨x, h1, h2, h3⟩; push_cast at *; constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩; exact ⟨48, by norm_num, by norm_num, by norm_num⟩
+/-- Predpostavka v `primer2_ostanek` se da izpolniti (c = 240, del 48). -/
+example := (primer2_ostanek 240 144).2.2.1 48 (by rw [deli_iff]; norm_num)
 
 /-- Primer 2, korak 5: prebrani del 2/5 · 240 = 96 in ostanek 3/5 · 240 = 144 skupaj dasta 96 + 144 = 240.
 trditev: MAT-OS-7/ulomki-v-besedilnih-nalogah#primer2-preizkus
@@ -407,13 +413,19 @@ besedilo: »En del: $45 : 5 = 9$ km.« -/
 theorem korak_en_del (x : ℚ) : (Deli 5 x 45 ↔ x = 45 / 5) ∧ (45 : ℚ) / 5 = 9 := by
   rw [deli_en 5 (by norm_num)]; norm_num
 
-/-- Korak za korakom 6: ostane c − 5/6 c = 1/6 c, to je en del; če 5 delov meri 45 km, meri en del natanko 9 km.
+/-- Korak za korakom 6: ostane c − 5/6 c = 1/6 c, to je en od šestih enakih delov poti c;
+če 5 takih delov meri 45 km in je ostanek o = c − 45, je pot natanko 54 km, ostanek pa natanko 9 km.
 trditev: MAT-OS-7/ulomki-v-besedilnih-nalogah#korak-ostanek
 besedilo: »Ostanek: $1 - \dfrac{5}{6} = \dfrac{1}{6}$ poti, to je en del, torej $9$ km.« -/
 theorem korak_ostanek (c o : ℚ) : c - 5 / 6 * c = 1 / 6 * c ∧ (1 : ℚ) - 5 / 6 = 1 / 6 ∧
-    ((∃ x, Deli 5 x 45 ∧ Deli (6 - 5) x o) ↔ o = 9) ∧ (1 : ℚ) / 6 * 54 = 9 := by
-  rw [deli_del (6 - 5) 5 (by norm_num)]
-  exact ⟨by ring, by norm_num, by norm_num, by norm_num⟩
+    (∀ x, Deli 6 x c → x = c - 5 / 6 * c) ∧
+    ((∃ x, Deli 5 x 45 ∧ Deli 6 x c ∧ o = c - 45) ↔ c = 54 ∧ o = 9) ∧ (1 : ℚ) / 6 * 54 = 9 := by
+  simp only [deli_iff]
+  refine ⟨by ring, by norm_num, fun x h => by push_cast at *; linarith, ⟨?_, ?_⟩, by norm_num⟩
+  · rintro ⟨x, h1, h2, h3⟩; push_cast at *; constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩; exact ⟨9, by norm_num, by norm_num, by norm_num⟩
+/-- Predpostavka v `korak_ostanek` se da izpolniti (c = 54, del 9). -/
+example := (korak_ostanek 54 9).2.2.1 9 (by rw [deli_iff]; norm_num)
 
 /-- Korak za korakom 7: pri poti 54 km je 5/6 poti 45 km in 1/6 poti 9 km, skupaj 45 + 9 = 54 km.
 trditev: MAT-OS-7/ulomki-v-besedilnih-nalogah#korak-preverba

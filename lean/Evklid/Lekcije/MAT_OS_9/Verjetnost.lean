@@ -16,7 +16,8 @@ ocene, niso formalizirane; dokazano je pričakovano število 60·1/6 = 10 in 300
 vračanja (omenjene v oklepaju); zgodba z Luko kot zgodba (dokazana sta računa 100/400 = 1/4 in
 400/2 = 200); postopek v korakih kot navodilo; besedilo napačnih odgovorov (dokazano je, da napačne vrednosti
 niso pravilne). Odstotki so zapisani kot ulomki (25 % = 25/100), približki kot |točna − približek| < pol
-enote zadnjega mesta. Lean deli z 0 kot x/0 = 0, zato imajo pravila pogoj, da je Ω neprazna.
+enote zadnjega mesta. Lean deli z 0 kot x/0 = 0, zato imajo pravila pogoj, da je Ω neprazna,
+razen `mera_dogodka`, `boben_formula` in `relativna_frekvenca_poskusi`, ki pri 0 izidih veljajo kot 0 = 0.
 -/
 module
 

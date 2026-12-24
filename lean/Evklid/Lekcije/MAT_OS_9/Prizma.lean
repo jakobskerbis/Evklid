@@ -340,7 +340,7 @@ open Pointwise in
 /-- Razlaga 9: če vse dolžine izrazimo v k-krat manjši enoti (števila so k-krat večja), se plašč in površina pomnožita s k²
 (kvadratne enote), prostornina pa s k³ (kubične enote).
 trditev: MAT-OS-9/prizma#enote
-besedilo: »Plašč in površina sta v kvadratnih enotah ($\text{cm}^2$, $\text{m}^2$), prostornina v kubičnih ($\text{cm}^3$, $\text{m}^3$« -/
+besedilo: »Plašč in površina sta v kvadratnih enotah ($\text{cm}^2$, $\text{m}^2$), prostornina v kubičnih« -/
 theorem enote {n : ℕ} [NeZero n] (A : Fin n → ℝ × ℝ) (k v : ℝ) (hk : 0 ≤ k) (hv : 0 ≤ v) :
     plPrizme (k • A) (k * v) = k ^ 2 * plPrizme A v ∧ povPrizme (k • A) (k * v) = k ^ 2 * povPrizme A v ∧
     Vol (prizma (lik (k • A)) 0 (k * v)) = k ^ 3 * Vol (prizma (lik A) 0 v) := by

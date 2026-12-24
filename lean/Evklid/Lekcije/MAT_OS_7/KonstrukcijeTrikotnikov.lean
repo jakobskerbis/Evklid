@@ -18,7 +18,8 @@ konstrukcija pravokotnice in simetrale kota); koraki »Načrtamo AB = 6 cm«, »
 besedila nalog v Primerih 2 in 3 in Preveri se 2; »izmeriš a ≈ 4,6, a ≈ 4,4, b ≈ 5,4,
 a = 10« kot meritve (dokazane so s kosinusnim in sinusnim izrekom); »omrežje potrebuje še tretji oddajnik«
 (Primer 1, opis); Iz vsakdanjega življenja (okvirji, mostovi, geodeti) kot opis, dokazani so izreki sss, sks, ksk;
-razlage napačnih odgovorov v kvizih (dokazano je, da so napačne vrednosti res napačne); Pogoste napake kot opis
+razlage napačnih odgovorov v kvizih (dokazano je, da so napačne vrednosti res napačne), razen `kviz4_enajst`,
+`kviz5_dve_mesti`, `kviz5_daljica` in `kviz5_dotik`; Pogoste napake kot opis
 napak pri risanju (dokazani so pravilni računi in izreki, ki jih napake kršijo); poimenovanje izreka v Preveri se 1
 (sks je dokazan).
 -/
@@ -943,15 +944,17 @@ theorem ssk_dva_vse (t : ℝ) :
     exact Real.sqrt_sq (by norm_num)
 
 /-- Drugače: Na sliki (podatki in konstrukcija): A = 0, B = 6, torej c = 6; vsaka točka C = krak30 t (t > 0) ima pri A kot
-30°; a = |BC| = 4 < c natanko tedaj, ko je C na krožnici okoli B s polmerom 4, to pa je natanko pri t = 3√3 ± √7 —
-dve točki, zato kot nasproti krajše stranice trikotnika ne določi.
+30°; a = |BC| = 4 < c natanko tedaj, ko je C na krožnici okoli B s polmerom 4, to pa je natanko pri t = 3√3 ± √7;
+0 < 3√3 − √7 < 3√3 + √7, torej sta to dve različni točki na kraku, zato kot nasproti krajše stranice trikotnika ne določi.
 trditev: MAT-OS-7/konstrukcije-trikotnikov#ssk-slika
 besedilo: »Vzemimo $c = 6\,\text{cm}$, $\alpha = 30^\circ$ in $a = 4\,\text{cm}$, ki je krajša od $c$. V $A$ nanesemo kot $30^\circ$, okoli $B$ zarišemo krožnico s polmerom $a$:« -/
-theorem ssk_slika : dist (0 : ℂ) 6 = 6 ∧ (4 : ℝ) < 6 ∧ 3 * √3 - √7 ≠ 3 * √3 + √7 ∧
+theorem ssk_slika : dist (0 : ℂ) 6 = 6 ∧ (4 : ℝ) < 6 ∧ (0 < 3 * √3 - √7 ∧ 3 * √3 - √7 < 3 * √3 + √7) ∧
     ∀ t : ℝ, 0 < t → ∠ (6 : ℂ) 0 (krak30 t) = π / 6 ∧
       (krak30 t ∈ Metric.sphere (6 : ℂ) 4 ↔ (t = 3 * √3 - √7 ∨ t = 3 * √3 + √7)) := by
   have p7 : 0 < √7 := Real.sqrt_pos.mpr (by norm_num)
-  refine ⟨ssk_dva.1, by norm_num, fun h => by linarith, fun t ht => ⟨krak30_kot ht, ?_⟩⟩
+  have l3 : 1 < √3 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
+  have u7 : √7 < 3 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
+  refine ⟨ssk_dva.1, by norm_num, ⟨by linarith, by linarith⟩, fun t ht => ⟨krak30_kot ht, ?_⟩⟩
   rw [Metric.mem_sphere]; exact ssk_dva_vse t
 
 example := ssk_slika.2.2.2 1 one_pos

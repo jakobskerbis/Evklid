@@ -3,7 +3,8 @@ vir: content/lessons/MAT-OS-8/besedilne-naloge-z-enacbami.md
 sha256: 7952b584033b2778e459fe33414cd2dc47d769c7bfce06d828525316713a99d9
 Model: količine so realna števila brez enot (€, cm, leta so le v docstringih); decimalna števila so točni
 ulomki v ℝ (1,20 = 6/5). Reševanje enačbe je veriga `calc` ekvivalenc (↔) z vmesnimi enačbami iz lekcije, zato je
-dokazana celotna množica rešitev. Primer 4 (zaporedna naravna števila) je v ℕ. Pogoji besedila so zapisani kot sistem za
+dokazana celotna množica rešitev. Primer 4 (zaporedna naravna števila) je v ℕ; v `taksi_enacba` so
+kilometri naravno število, realni x obravnava `taksi`. Pogoji besedila so zapisani kot sistem za
 vse iskane količine (npr. b = 3a in a + b = 36), starost čez t let je današnja + t; obseg pravokotnika je vsota razdalj med
 zaporednimi oglišči v evklidski ravnini.
 Ni v Leanu: prevod zgodbe v enačbo (izbira neznanke, »kaj pomeni x«, tabela besedilo → izraz kot dogovor zapisa;
@@ -284,15 +285,15 @@ pomozno – lekcija napačne enačbe 3x + 12 = 2x ne reši (rešitve −12 ne na
 theorem cas_le_eni (x : ℝ) : 3 * x + 12 = 2 * x ↔ x = -12 := by
   constructor <;> intro h <;> linarith
 
-/-- Pogoste napake (čas le eni osebi): enačba 3x + 12 = 2x ima rešitev −12, kar ni starost; prava rešitev 12 je ne izpolni,
-pravilna enačba 3x + 12 = 2(x + 12) pa ima rešitev 12.
+/-- Pogoste napake (čas le eni osebi): enačba 3x + 12 = 2x ima natanko rešitev −12, kar ni starost (noben x ≥ 0 je
+ne izpolni, tudi prava rešitev 12 ne); pravilna enačba 3x + 12 = 2(x + 12) pa ima natanko rešitev 12.
 trditev: MAT-OS-8/besedilne-naloge-z-enacbami#cas-le-eni
 besedilo: »Pri starostih zapišeš $3x + 12 = 2x$, kot da se sin ne postara.« -/
-theorem cas_le_eni_napaka : (∀ x : ℝ, 0 ≤ x → 3 * x + 12 ≠ 2 * x) ∧ (3 : ℝ) * 12 + 12 ≠ 2 * 12 ∧
-    ∀ x : ℝ, 3 * x + 12 = 2 * (x + 12) ↔ x = 12 :=
-  ⟨fun x hx h => by linarith, by norm_num, primer3⟩
+theorem cas_le_eni_napaka : (∀ x : ℝ, 3 * x + 12 = 2 * x ↔ x = -12) ∧ (∀ x : ℝ, 0 ≤ x → 3 * x + 12 ≠ 2 * x) ∧
+    (3 : ℝ) * 12 + 12 ≠ 2 * 12 ∧ ∀ x : ℝ, 3 * x + 12 = 2 * (x + 12) ↔ x = 12 :=
+  ⟨cas_le_eni, fun x hx h => by linarith, by norm_num, primer3⟩
 /-- Predpostavka trditve `cas_le_eni_napaka` se da izpolniti (x = 12). -/
-example := cas_le_eni_napaka.1 12 (by norm_num)
+example := cas_le_eni_napaka.2.1 12 (by norm_num)
 
 /-- Pogoste napake (odgovor je samo x): x = 10 je le širina; odgovor naloge je par (dolžina, širina) = (17, 10), edini par
 (a, b) z a = b + 7 in 2a + 2b = 54, dolžina pa ni 10.

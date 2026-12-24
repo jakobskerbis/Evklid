@@ -16,8 +16,8 @@ Ni v Leanu: zgodba (kartografinja, Gozdna cesta, Lipova ulica) kot opis, dokazan
 presečišču); simulacija »Pari kotov ob premicah« in analogije (pica, škarje, geotrikotnik) kot slike: dokazana so
 pravila, ki jih ponazarjajo (sokota, sovršna kota, premik in obrat kraka); »zveza se bere s slike« (Pogoste
 napake 5, navodilo); »strog dokaz uporablja kote ob vzporednicah« (napoved); razlage napačnih odgovorov v kvizih
-(dokazano je, da napačne vrednosti niso pravilne); da sta v Primeru 3 in na Lipovi ulici kota z vzporednimi kraki
-(podatek naloge; dokazano je pravilo za kote z vzporednimi kraki in iz njega rezultat); besedilo naloge Primera 4.
+(dokazano je, da napačne vrednosti niso pravilne), razen `kviz2_sovrsni` ter računov v `kviz4_racun` in
+`kviz5_racun`; da sta v Primeru 3 in na Lipovi ulici kota z vzporednimi kraki (podatek naloge; dokazano je pravilo za kote z vzporednimi kraki in iz njega rezultat); besedilo naloge Primera 4.
 -/
 module
 

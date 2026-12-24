@@ -1082,12 +1082,12 @@ theorem napaka_vsota (A B C D E : V) (h1 : Sbtw ℝ A E C) (h2 : Sbtw ℝ B E D)
 /-- Predpostavki `napaka_vsota` se dajo izpolniti (regatna proga iz Primera 2). -/
 example := napaka_vsota _ _ _ _ _ regata.1 regata.2.1
 
-/-- Pogoste napake 3: v vsakem trapezu sta kota ob kraku skupaj 180° (α + δ in β + γ), v enakokrakem je še α = β; v
+/-- Pogoste napake 3: v vsakem trapezu sta kota ob kraku skupaj 180° (α + δ in β + γ), v enakokrakem je še α = β in γ = δ; v
 splošnem pa ne: trapez A = 0, B = 4, C = 2 + i, D = i ima α ≠ β, α + β ≠ 180° in α ≠ γ.
 trditev: MAT-OS-7/vrste-stirikotnikov#napaka-trapez
 besedilo: »do $180^\circ$ se dopolnjujeta kota ob istem **kraku** ($\alpha + \delta$ in $\beta + \gamma$), ker sta osnovnici vzporedni. Kota ob isti osnovnici sta enaka na primer v enakokrakem trapezu, v splošnem pa ne.« -/
 theorem napaka_trapez (A B C D : V) (h : trapez A B C D) :
-    (∠ D A B + ∠ C D A = π ∧ ∠ A B C + ∠ B C D = π) ∧ (enakokraki A B C D → ∠ D A B = ∠ A B C) ∧
+    (∠ D A B + ∠ C D A = π ∧ ∠ A B C + ∠ B C D = π) ∧ (enakokraki A B C D → ∠ D A B = ∠ A B C ∧ ∠ B C D = ∠ C D A) ∧
     (trapez (0:ℂ) 4 (2 + Complex.I) Complex.I ∧ ∠ Complex.I (0:ℂ) 4 ≠ ∠ (0:ℂ) 4 (2 + Complex.I) ∧
       ∠ Complex.I (0:ℂ) 4 + ∠ (0:ℂ) 4 (2 + Complex.I) ≠ π ∧ ∠ Complex.I (0:ℂ) 4 ≠ ∠ 4 (2 + Complex.I) Complex.I) := by
   have k := trapez_koti A B C D h
@@ -1098,7 +1098,8 @@ theorem napaka_trapez (A B C D : V) (h : trapez A B C D) :
   have hβ : ∠ (0:ℂ) 4 (2 + Complex.I) ≠ π / 2 := by
     rw [kot, Ne, ← inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; norm_num
   have hz2 := (trapez_koti _ _ _ _ hz).2.1
-  refine ⟨⟨k.1, k.2.1⟩, fun e => (enakokraki_koti A B C D e).2.1.symm, hz, ?_, ?_, ?_⟩
+  refine ⟨⟨k.1, k.2.1⟩, fun e => ⟨(enakokraki_koti A B C D e).2.1.symm, (enakokraki_koti A B C D e).2.2⟩, hz,
+    ?_, ?_, ?_⟩
   · rw [hα]; exact hβ.symm
   · rw [hα]; intro e; exact hβ (by linarith)
   · rw [hα]; intro e; exact hβ (by linarith)
@@ -1148,7 +1149,7 @@ theorem povzetek_paralelogram (A B C D : V) (h : paralelogram A B C D) :
 example := povzetek_paralelogram (0:ℂ) 1 (3 + Complex.I) (2 + Complex.I) (by unfold paralelogram; ring)
 
 /-- Povzetek (pravokotnik, romb, kvadrat): pravokotnik ima vse kote 90° in e = f; romb vse stranice enake, diagonali
-pravokotni in razpolavljata kote; kvadrat ima oboje.
+pravokotni in razpolavljata kote; kvadrat ima oboje: vse naštete lastnosti pravokotnika in romba.
 trditev: MAT-OS-7/vrste-stirikotnikov#povzetek-posebni
 besedilo: »Pravokotnik: vsi koti $90^\circ$, $e = f$. Romb: vse stranice enake, diagonali pravokotni in razpolavljata kote. Kvadrat: oboje.« -/
 theorem povzetek_posebni (A B C D : V) :
@@ -1157,13 +1158,20 @@ theorem povzetek_posebni (A B C D : V) :
     (romb A B C D → (dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A) ∧
       inner ℝ (C - A) (D - B) = 0 ∧
       ∠ B A C = ∠ D A C ∧ ∠ B C A = ∠ D C A ∧ ∠ C B D = ∠ A B D ∧ ∠ C D B = ∠ A D B) ∧
-    (kvadrat A B C D ↔ pravokotnik A B C D ∧ romb A B C D) := by
-  refine ⟨fun h => ?_, fun h => ?_, Iff.rfl⟩
-  · have k := pravokotnik_diagonali A B C D h.1
+    (kvadrat A B C D → (∠ D A B = π / 2 ∧ ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 ∧ ∠ C D A = π / 2 ∧ dist A C = dist B D) ∧
+      (dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A) ∧ inner ℝ (C - A) (D - B) = 0 ∧
+      ∠ B A C = ∠ D A C ∧ ∠ B C A = ∠ D C A ∧ ∠ C B D = ∠ A B D ∧ ∠ C D B = ∠ A D B) := by
+  have hp : pravokotnik A B C D → ∠ D A B = π / 2 ∧ ∠ A B C = π / 2 ∧ ∠ B C D = π / 2 ∧ ∠ C D A = π / 2 ∧
+      dist A C = dist B D := fun h => by
+    have k := pravokotnik_diagonali A B C D h.1
     have q := k.2 h.2
     exact ⟨h.2, q.1, q.2.1, q.2.2, k.1.mp h.2⟩
-  · have k := romb_diagonali A B C D h.1
+  have hr : romb A B C D → (dist A B = dist B C ∧ dist B C = dist C D ∧ dist C D = dist D A) ∧
+      inner ℝ (C - A) (D - B) = 0 ∧
+      ∠ B A C = ∠ D A C ∧ ∠ B C A = ∠ D C A ∧ ∠ C B D = ∠ A B D ∧ ∠ C D B = ∠ A D B := fun h => by
+    have k := romb_diagonali A B C D h.1
     exact ⟨k.2 h.2, k.1.mp h.2, romb_razpolavlja A B C D h⟩
+  exact ⟨hp, hr, fun h => ⟨hp h.1, hr h.2⟩⟩
 
 /-- Predpostavka v `povzetek_posebni` (romb) se da izpolniti (`romb_ni_kvadrat`). -/
 example := (povzetek_posebni (0:ℂ) 5 (8 + 4 * Complex.I) (3 + 4 * Complex.I)).2.1 romb_ni_kvadrat.1
@@ -1195,23 +1203,29 @@ theorem preveri2 (δ : ℝ) : (90 + 75 + 110 + δ = 360 ↔ δ = 85) ∧ (360:�
   refine ⟨⟨fun h => by linarith, fun h => by rw [h]; norm_num⟩, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num⟩
 
-/-- Preveri se 2 (napačni odgovor 70): vrt s skice (A = 0, B = 6, C = 5,05 + 3,56i, D = 4i) nima vzporednih stranic
-(ne AB ∥ CD ne AD ∥ BC), zato γ + δ = 180° zanj ne sme veljati: iz γ = 110° bi dobil δ = 70°, vsota kotov pa bi bila 345° ≠ 360°.
+/-- Preveri se 2 (napačni odgovor 70): štirikotnik s koti naloge nima vzporednih stranic. Če bi bil trapez z AB ∥ CD, ne bi
+moglo biti β = 75° in γ = 110° (75 + 110 ≠ 180); če bi bil trapez z BC ∥ DA, ne bi moglo biti α = 90° in β = 75°
+(90 + 75 ≠ 180). Iz γ + δ = 180° in γ = 110° bi dobil δ = 70°, vsota kotov pa bi bila 345° ≠ 360°.
 trditev: MAT-OS-7/vrste-stirikotnikov#preveri2-ni-trapez
 besedilo: »Uporabil si $\gamma + \delta = 180^\circ$ kot pri trapezu, $ABCD$ pa nima vzporednih stranic.« -/
-theorem preveri2_ni_trapez :
-    (¬ ∃ k : ℝ, (5.05 + 3.56 * Complex.I) - 4 * Complex.I = k • ((6:ℂ) - 0)) ∧
-    (¬ ∃ k : ℝ, (5.05 + 3.56 * Complex.I) - (6:ℂ) = k • (4 * Complex.I - 0)) ∧
+theorem preveri2_ni_trapez (A B C D : V) :
+    (trapez A B C D → ¬ (∠ A B C = 75 * π / 180 ∧ ∠ B C D = 110 * π / 180)) ∧
+    (trapez B C D A → ¬ (∠ D A B = 90 * π / 180 ∧ ∠ A B C = 75 * π / 180)) ∧
     (∀ δ : ℝ, 110 + δ = 180 ↔ δ = 70) ∧ (90:ℝ) + 75 + 110 + 70 = 345 ∧ (345:ℝ) ≠ 360 := by
-  refine ⟨?_, ?_, fun δ => ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num⟩
-  · rintro ⟨k, hk⟩
-    have := congrArg Complex.im hk
-    rw [Complex.real_smul] at this
-    norm_num at this
-  · rintro ⟨k, hk⟩
-    have := congrArg Complex.re hk
-    rw [Complex.real_smul] at this
-    norm_num at this
+  refine ⟨fun h e => ?_, fun h e => ?_, fun δ => ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num⟩
+  · have := trapez_krak_bc A B C D h
+    rw [e.1, e.2] at this; nlinarith [Real.pi_pos]
+  · have := trapez_krak_ad B C D A h
+    rw [e.2, e.1] at this
+    nlinarith [Real.pi_pos]
+
+/-- Predpostavka prvega dela `preveri2_ni_trapez` se da izpolniti (trapez 0, 4, 3 + i, 1 + i). -/
+example := (preveri2_ni_trapez (0:ℂ) 4 (3 + Complex.I) (1 + Complex.I)).1
+  ⟨1 / 2, by norm_num, by rw [Complex.real_smul]; push_cast; ring⟩
+
+/-- Predpostavka drugega dela `preveri2_ni_trapez` se da izpolniti (trapez z BC ∥ DA: 0, 4, 4 + i, 2i). -/
+example := (preveri2_ni_trapez (0:ℂ) 4 (4 + Complex.I) (2 * Complex.I)).2.1
+  ⟨2, by norm_num, by rw [Complex.real_smul]; push_cast; ring⟩
 
 /-- Preveri se 3: paralelogram z enakimi stranicami je romb: diagonali sta pravokotni, se še vedno razpolavljata,
 enako dolgi pa sta le, če je kot pravi (kvadrat).

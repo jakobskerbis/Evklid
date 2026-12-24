@@ -6,8 +6,9 @@ Model (geometrija): ravnina je poljuben realni normiran prostor V; kot z vrhom S
 (A bližje vrhu), B = S + b·v, D = S + d·v z b, d > 0. »AB ∥ CD« pomeni D − C = t·(B − A) za neki t ∈ ℝ.
 Dolžina XY je dist X Y. `TalesovaSlika S A C B D` je ta slika s točkami (A, C na prvem, B, D na drugem kraku, AB ∥ CD);
 priče so v ravnini ℂ. `Konstrukcija A B w T m n` pove, da je T na premici AB in na vzporednici k P_{m+n}B skozi P_m.
-Ploščina p(XYZ) v »Bolj natančno« je osnovnica · višina : 2 (višina = razdalja oglišča od premice). Pri deljenju daljice
-so P_k = A + k·w (w ni vzporeden z AB), točke na premici AB pa
+Ploščina p(XYZ) v »Bolj natančno« je osnovnica · višina : 2 (višina = razdalja oglišča od premice);
+koraka 3 in 4 veljata brez vzporednosti, enaki ploščini v koraku 1 sledita iz AB ∥ CD, da B leži med S in D ter C ≠ D, pa je
+vzeto iz `slika_k`. Pri deljenju daljice so P_k = A + k·w (w ni vzporeden z AB), točke na premici AB pa
 A + s·(B − A). Razmerje p : q je količnik p/q (Lean: x/0 = 0; sorazmerje p/q = r/x zato ni pravilno niti pri
 x = 0, ker je p, q, r ≠ 0). Števila brez enot (cm, mm, km, m so le v docstringih); decimalna števila so točni
 ulomki v ℝ (2,5 = 5/2, 1,2 = 12/10 …). »Približno« je dokazano kot |točna − približek| < meja.
@@ -483,14 +484,30 @@ example := enaki_deli (0:ℝ × ℝ) ((10:ℝ), (0:ℝ)) 5 (by norm_num) 2
 
 end Deljenje
 
-/-- Razlaga 6, preizkus: s 7 odseki na poltraku dobiš 7 enakih delov: točke T_k = A + (k/7)·(B − A) (presečišča vzporednic)
-gredo od A do B in vsaki sosednji sta oddaljeni za AB : 7.
+/-- Razlaga 6, preizkus: na poltraku so krajišča odsekov A + k·w (k = 0, …, 7), T_k pa je točka premice AB na vzporednici skozi
+k-to krajišče k zveznici zadnjega krajišča z B. Potem je T_0 = A, T_7 = B in vsaki sosednji točki sta oddaljeni za AB : 7,
+torej dobiš 7 enakih delov.
 trditev: MAT-OS-9/talesov-izrek#sedem-delov
 besedilo: »Na $7$ enakih delov.« -/
-theorem sedem_delov {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (A B : V) :
-    (∀ k : ℕ, dist (A + ((k:ℝ) / 7) • (B - A)) (A + (((k:ℝ) + 1) / 7) • (B - A)) = dist A B / 7) ∧
-    A + ((0:ℝ) / 7) • (B - A) = A ∧ A + ((7:ℝ) / 7) • (B - A) = B :=
-  ⟨fun k => (enaki_deli A B 7 (by norm_num) k).1, by simp, (enaki_deli A B 7 (by norm_num) 0).2.2⟩
+theorem sedem_delov {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (A B w : V)
+    (hi : LinearIndependent ℝ ![w, B - A]) (T : ℕ → V)
+    (h : ∀ k ≤ 7, (∃ s : ℝ, T k = A + s • (B - A)) ∧
+      ∃ r : ℝ, T k - (A + (k:ℝ) • w) = r • (B - (A + (7:ℝ) • w))) :
+    T 0 = A ∧ T 7 = B ∧ ∀ k < 7, dist (T k) (T (k + 1)) = dist A B / 7 := by
+  have t : ∀ k ≤ 7, T k = A + ((k:ℝ) / 7) • (B - A) := by
+    intro k hk
+    obtain ⟨⟨s, hs⟩, r, hr⟩ := h k hk
+    rw [hs] at hr
+    have h0 : (r * 7 - k) • w + (s - r) • (B - A) = 0 := by linear_combination (norm := module) hr
+    obtain ⟨h1, h2⟩ := LinearIndependent.pair_iff.mp hi _ _ h0
+    rw [hs, show s = (k:ℝ) / 7 by linarith]
+  refine ⟨by rw [t 0 (by norm_num)]; simp, by rw [t 7 le_rfl]; norm_num, fun k hk => ?_⟩
+  rw [t k hk.le, t (k + 1) hk, Nat.cast_add, Nat.cast_one]
+  exact_mod_cast (enaki_deli A B 7 (by norm_num) k).1
+/-- Predpostavke trditve `sedem_delov` se dajo izpolniti (daljica dolžine 10, T_k = A + (k/7)·(B − A)). -/
+example := (sedem_delov (0:ℝ × ℝ) ((10:ℝ), (0:ℝ)) ((0:ℝ), (1:ℝ)) kot_daljice
+  (fun k => (0:ℝ × ℝ) + ((k:ℝ) / 7) • (((10:ℝ), (0:ℝ)) - (0:ℝ × ℝ)))
+  (fun k _ => ⟨⟨(k:ℝ) / 7, rfl⟩, (k:ℝ) / 7, by ext <;> simp⟩)).2.2 2 (by norm_num)
 
 /-! ## Preizkusi v razlagi -/
 
@@ -1066,16 +1083,16 @@ theorem p_kriz (X Y Z : ℂ) : p X Y Z = |kriz (Y - X) (Z - X)| / 2 := by
   · simp [p, kriz, mul_comm]
   · rw [p, visina h]
 
-/-- Ploščine vseh trikotnikov s slike s P = p(SAB) in faktorjem k; ploščina ni odvisna od izbire osnovnice.
-pomozno – orodje (izračun ploščin) -/
-theorem p_slika {S A C B D : ℂ} (h : TalesovaSlika S A C B D) : ∃ P k : ℝ, 0 < P ∧ 1 < k ∧ 0 < dist S A ∧ 0 < dist S B ∧
-    dist S C = k * dist S A ∧ dist S D = k * dist S B ∧ p A S B = P ∧ p B S A = P ∧ p A S D = k * P ∧ p S A D = k * P ∧
-    p B S C = k * P ∧ p S B C = k * P ∧ p S C D = k ^ 2 * P ∧ p A C D = k * (k - 1) * P ∧ p B C D = k * (k - 1) * P := by
-  obtain ⟨⟨u, v, a, b, c, d, hi, ha, hac, hb, hd, rfl, rfl, rfl, rfl⟩, t, ht⟩ := h
-  obtain ⟨rfl, rfl⟩ := vzporednost_koef S u v hi a b c d t ht
-  have ht1 : 1 < t := by nlinarith
+/-- Ploščine na krakih kota (brez vzporednosti): SA = a·|u|, SC = c·|u|, SB = b·|v|, SD = d·|v|, K = |u × v|/2 > 0.
+pomozno – orodje (ploščine brez uporabe izreka) -/
+theorem p_kraki {S A C B D : ℂ} (h : NaKrakih S A C B D) : ∃ a b c d m n K : ℝ, 0 < a ∧ a < c ∧ 0 < b ∧ 0 < d ∧ 0 < m ∧ 0 < n ∧
+    0 < K ∧ dist S A = a * m ∧ dist S C = c * m ∧ dist S B = b * n ∧ dist S D = d * n ∧ p A S B = a * b * K ∧ p B S A = a * b * K ∧
+    p A S D = a * d * K ∧ p S A D = a * d * K ∧ p B S C = c * b * K ∧ p S B C = c * b * K ∧ p S C D = c * d * K ∧
+    p A C D = (c - a) * d * K ∧ (b < d → p B C D = c * (d - b) * K) := by
+  obtain ⟨u, v, a, b, c, d, hi, ha, hac, hb, hd, rfl, rfl, rfl, rfl⟩ := h
   have hu : 0 < ‖u‖ := norm_pos_iff.mpr (hi.ne_zero 0)
   have hv : 0 < ‖v‖ := norm_pos_iff.mpr (hi.ne_zero 1)
+  have hc : 0 < c := ha.trans hac
   have hK : kriz u v ≠ 0 := fun h0 => by
     have key : ∀ x y : ℝ, x * u.re + y * v.re = 0 → x * u.im + y * v.im = 0 → x = 0 ∧ y = 0 := fun x y h1 h2 =>
       LinearIndependent.pair_iff.mp hi x y (by apply Complex.ext <;> simp [h1, h2])
@@ -1083,30 +1100,27 @@ theorem p_slika {S A C B D : ℂ} (h : TalesovaSlika S A C B D) : ∃ P k : ℝ,
     have a1 := key v.re (-u.re) (by ring) (by linarith)
     have a2 := key v.im (-u.im) (by linarith) (by ring)
     exact hi.ne_zero 1 (Complex.ext a1.1 a2.1)
-  have hP : 0 < |kriz u v| := abs_pos.mpr hK
-  have t0 : 0 < t := by linarith
-  have t1 : 0 < t - 1 := by linarith
   have q : ∀ (X Y Z : ℂ) (r : ℝ), 0 ≤ r → (kriz (Y - X) (Z - X) = r * kriz u v ∨ kriz (Y - X) (Z - X) = -(r * kriz u v)) →
-      p X Y Z = r * |kriz u v| / 2 := fun X Y Z r hr h => by
+      p X Y Z = r * (|kriz u v| / 2) := fun X Y Z r hr h => by
     rw [p_kriz]
     rcases h with h | h <;> rw [h]
-    · rw [abs_mul, abs_of_nonneg hr]
-    · rw [abs_neg, abs_mul, abs_of_nonneg hr]
-  refine ⟨a * b * |kriz u v| / 2, t, by positivity, ht1, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [dist_vrh, abs_of_pos ha]; positivity
-  · rw [dist_vrh, abs_of_pos hb]; positivity
-  · rw [dist_vrh, dist_vrh, abs_mul, abs_of_pos t0]; ring
-  · rw [dist_vrh, dist_vrh, abs_mul, abs_of_pos t0]; ring
-  · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact q _ _ _ (a * b) (by positivity) (by right; simp [kriz]; ring)
-    · exact q _ _ _ (a * b) (by positivity) (by left; simp [kriz]; ring)
-    · rw [q _ _ _ (t * a * b) (by positivity) (by right; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t * a * b) (by positivity) (by left; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t * a * b) (by positivity) (by left; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t * a * b) (by positivity) (by right; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t ^ 2 * a * b) (by positivity) (by left; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t * (t - 1) * a * b) (by positivity) (by left; simp [kriz]; ring)]; ring
-    · rw [q _ _ _ (t * (t - 1) * a * b) (by positivity) (by left; simp [kriz]; ring)]; ring
+    · rw [abs_mul, abs_of_nonneg hr]; ring
+    · rw [abs_neg, abs_mul, abs_of_nonneg hr]; ring
+  have w : 0 < c - a := by linarith
+  refine ⟨a, b, c, d, ‖u‖, ‖v‖, |kriz u v| / 2, ha, hac, hb, hd, hu, hv, by positivity, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, fun hbd => ?_⟩
+  · rw [dist_vrh, abs_of_pos ha]
+  · rw [dist_vrh, abs_of_pos hc]
+  · rw [dist_vrh, abs_of_pos hb]
+  · rw [dist_vrh, abs_of_pos hd]
+  · exact q _ _ _ (a * b) (by positivity) (by right; simp [kriz]; ring)
+  · exact q _ _ _ (a * b) (by positivity) (by left; simp [kriz]; ring)
+  · exact q _ _ _ (a * d) (by positivity) (by right; simp [kriz]; ring)
+  · exact q _ _ _ (a * d) (by positivity) (by left; simp [kriz]; ring)
+  · exact q _ _ _ (c * b) (by positivity) (by left; simp [kriz]; ring)
+  · exact q _ _ _ (c * b) (by positivity) (by right; simp [kriz]; ring)
+  · exact q _ _ _ (c * d) (by positivity) (by left; simp [kriz]; ring)
+  · exact q _ _ _ ((c - a) * d) (by positivity) (by left; simp [kriz]; ring)
+  · exact q _ _ _ (c * (d - b)) (mul_nonneg hc.le (by linarith)) (by left; simp [kriz]; ring)
 
 /-- Bolj natančno, korak 1: trikotnika ACD in BCD imata skupno osnovnico CD in enaki višini (A in B sta enako oddaljeni
 od premice CD), zato p(ACD) = p(BCD).
@@ -1114,10 +1128,17 @@ trditev: MAT-OS-9/talesov-izrek#dokaz-1
 besedilo: »Trikotnika $ACD$ in $BCD$ imata skupno osnovnico $CD$. Ker je $AB \parallel CD$, sta $A$ in $B$ enako oddaljeni od $CD$, zato imata enaki višini in $p(ACD) = p(BCD)$.« -/
 theorem dokaz_1 {S A C B D : ℂ} (h : TalesovaSlika S A C B D) :
     Metric.infDist A (line[ℝ, C, D] : Set ℂ) = Metric.infDist B (line[ℝ, C, D] : Set ℂ) ∧ p A C D = p B C D := by
-  obtain ⟨P, k, hP, hk, h1, h2, e1, e2, -, -, -, -, -, -, -, e3, e4⟩ := p_slika h
   obtain ⟨k', hk', -, -, h3, -, -, e5, -⟩ := slika_k h
   have hCD : 0 < dist C D := by rw [e5]; positivity
-  have e := e3.trans e4.symm
+  obtain ⟨-, t, ht⟩ := h
+  have e : p A C D = p B C D := by
+    have r := congrArg Complex.re ht
+    have i := congrArg Complex.im ht
+    simp only [Complex.sub_re, Complex.sub_im, Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+      Complex.ofReal_im] at r i
+    rw [p_kriz, p_kriz]; congr 2
+    simp only [kriz, Complex.sub_re, Complex.sub_im]
+    linear_combination (B.re - A.re) * i - (B.im - A.im) * r
   refine ⟨?_, e⟩
   simp only [p] at e
   exact mul_left_cancel₀ hCD.ne' (by linarith)
@@ -1129,39 +1150,42 @@ besedilo: »Daljica $AD$ razdeli trikotnik $SCD$ na $SAD$ in $ACD$, daljica $BC$
 theorem dokaz_2 {S A C B D : ℂ} (h : TalesovaSlika S A C B D) :
     (p S C D = p S A D + p A C D ∧ p S C D = p S B C + p B C D) ∧ p S A D = p S C D - p A C D ∧
     p S C D - p A C D = p S C D - p B C D ∧ p S C D - p B C D = p S B C := by
-  obtain ⟨P, k, hP, hk, h1, h2, e1, e2, -, -, -, a1, -, a2, a3, a4, a5⟩ := p_slika h
-  rw [a1, a2, a3, a4, a5]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> ring
+  obtain ⟨a, b, c, d, m, n, K, ha, hac, hb, hd, hm, hn, hK, -, -, e1, e2, -, -, -, a1, -, a2, a3, a4, a5⟩ := p_kraki h.1
+  obtain ⟨k, hk, -, h2, -, -, e3, -⟩ := slika_k h
+  have hbd : b < d := lt_of_mul_lt_mul_right (by rw [← e1, ← e2, e3]; nlinarith : b * n < d * n) hn.le
+  have s1 : p S C D = p S A D + p A C D := by rw [a1, a3, a4]; ring
+  have s2 : p S C D = p S B C + p B C D := by rw [a2, a3, a5 hbd]; ring
+  exact ⟨⟨s1, s2⟩, by linarith, by rw [(dokaz_1 h).2], by linarith⟩
 example := dokaz_2 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1)
 
 /-- Bolj natančno, korak 3: trikotnika SAB in SAD z osnovnicama SB, SD na isti premici imata skupno višino iz A, zato je
-p(SAB) : p(SAD) = SB : SD.
+p(SAB) : p(SAD) = SB : SD (AB ∥ CD tu ni potrebno).
 trditev: MAT-OS-9/talesov-izrek#dokaz-3
 besedilo: »Trikotnika $SAB$ in $SAD$ imata skupno oglišče $A$, osnovnici $SB$ in $SD$ pa ležita na isti premici. Višina iz $A$ je skupna, zato je razmerje ploščin enako razmerju osnovnic: $p(SAB) : p(SAD) = SB : SD$.« -/
-theorem dokaz_3 {S A C B D : ℂ} (h : TalesovaSlika S A C B D) :
+theorem dokaz_3 {S A C B D : ℂ} (h : NaKrakih S A C B D) :
     Metric.infDist A (line[ℝ, S, B] : Set ℂ) = Metric.infDist A (line[ℝ, S, D] : Set ℂ) ∧
     p A S B / p A S D = dist S B / dist S D := by
-  obtain ⟨P, k, hP, hk, h1, h2, e1, e2, a1, -, a3, -⟩ := p_slika h
-  have hk0 : k ≠ 0 := by linarith
-  refine ⟨?_, by rw [a1, a3, e2]; field_simp⟩
-  simp only [p, e2] at a1 a3
-  refine mul_left_cancel₀ (mul_pos (by linarith : 0 < k) h2).ne' ?_
-  rw [← a1] at a3; linarith
-example := dokaz_3 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1)
+  obtain ⟨a, b, c, d, m, n, K, ha, hac, hb, hd, hm, hn, hK, -, -, e1, e2, a1, -, a3, -⟩ := p_kraki h
+  refine ⟨?_, by rw [a1, a3, e1, e2]; field_simp⟩
+  simp only [p, e1, e2] at a1 a3
+  refine mul_left_cancel₀ (by positivity : b * d * n ≠ 0) ?_
+  linear_combination 2 * d * a1 - 2 * b * a3
+example := dokaz_3 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1.1)
 
-/-- Bolj natančno, korak 4: enako za SAB in SBC z osnovnicama SA, SC in višino iz B: p(SAB) : p(SBC) = SA : SC.
+/-- Bolj natančno, korak 4: enako za SAB in SBC z osnovnicama SA, SC in višino iz B: p(SAB) : p(SBC) = SA : SC
+(AB ∥ CD tu ni potrebno).
 trditev: MAT-OS-9/talesov-izrek#dokaz-4
 besedilo: »Enako imata $SAB$ in $SBC$ skupno oglišče $B$ in osnovnici $SA$, $SC$ na isti premici: $p(SAB) : p(SBC) = SA : SC$.« -/
-theorem dokaz_4 {S A C B D : ℂ} (h : TalesovaSlika S A C B D) :
+theorem dokaz_4 {S A C B D : ℂ} (h : NaKrakih S A C B D) :
     Metric.infDist B (line[ℝ, S, A] : Set ℂ) = Metric.infDist B (line[ℝ, S, C] : Set ℂ) ∧
     p B S A / p B S C = dist S A / dist S C := by
-  obtain ⟨P, k, hP, hk, h1, h2, e1, e2, -, a1, -, -, a3, -⟩ := p_slika h
-  have hk0 : k ≠ 0 := by linarith
-  refine ⟨?_, by rw [a1, a3, e1]; field_simp⟩
-  simp only [p, e1] at a1 a3
-  refine mul_left_cancel₀ (mul_pos (by linarith : 0 < k) h1).ne' ?_
-  rw [← a1] at a3; linarith
-example := dokaz_4 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1)
+  obtain ⟨a, b, c, d, m, n, K, ha, hac, hb, hd, hm, hn, hK, e1, e2, -, -, -, a1, -, -, a3, -⟩ := p_kraki h
+  have hc : 0 < c := ha.trans hac
+  refine ⟨?_, by rw [a1, a3, e1, e2]; field_simp⟩
+  simp only [p, e1, e2] at a1 a3
+  refine mul_left_cancel₀ (by positivity : a * c * m ≠ 0) ?_
+  linear_combination 2 * c * a1 - 2 * a * a3
+example := dokaz_4 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1.1)
 
 /-- Bolj natančno, korak 5: ker je p(SAD) = p(SBC), sta levi strani korakov 3 in 4 enaki, zato SB : SD = SA : SC.
 trditev: MAT-OS-9/talesov-izrek#dokaz-5
@@ -1169,14 +1193,15 @@ besedilo: »Ker je $p(SAD) = p(SBC)$, sta levi strani v korakih 3 in 4 enaki. Za
 theorem dokaz_5 {S A C B D : ℂ} (h : TalesovaSlika S A C B D) : p A S D = p B S C ∧
     p A S B / p A S D = p B S A / p B S C ∧ dist S B / dist S D = dist S A / dist S C := by
   have e : p A S D = p B S C ∧ p A S B = p B S A := by
-    obtain ⟨P, k, -, -, -, -, -, -, a1, a2, a3, -, a4, -⟩ := p_slika h
-    exact ⟨a3.trans a4.symm, a1.trans a2.symm⟩
+    obtain ⟨a, b, c, d, m, n, K, -, -, -, -, -, -, -, -, -, -, -, a1, a2, a3, a4, a5, a6, -⟩ := p_kraki h.1
+    have := (dokaz_2 h).2
+    exact ⟨a3.trans (a4.symm.trans ((this.1.trans (this.2.1.trans this.2.2)).trans (a6.trans a5.symm))), a1.trans a2.symm⟩
   have f : p A S B / p A S D = p B S A / p B S C := by rw [e.1, e.2]
-  exact ⟨e.1, f, by rw [← (dokaz_3 h).2, f, (dokaz_4 h).2]⟩
+  exact ⟨e.1, f, by rw [← (dokaz_3 h.1).2, f, (dokaz_4 h.1).2]⟩
 example := dokaz_5 ((slika_i 3 4 3 (by norm_num) (by norm_num) (by norm_num)).1)
 
-/-- Bolj natančno (cel dokaz): za kot z vrhom S v ravnini iz AB ∥ CD sledi SA : SC = SB : SD, sestavljeno iz korakov 1–5;
-p(XYZ) je ploščina (osnovnica · višina : 2).
+/-- Bolj natančno (cel dokaz): za kot z vrhom S v ravnini iz AB ∥ CD sledi SA : SC = SB : SD, sestavljeno iz korakov 1–5
+(3 in 4 brez vzporednosti); p(XYZ) je ploščina (osnovnica · višina : 2).
 trditev: MAT-OS-9/talesov-izrek#dokaz-izrek
 besedilo: »Dokaz, da iz $AB \parallel CD$ sledi $SA : SC = SB : SD$.« -/
 theorem dokaz_izrek {S A C B D : ℂ} (hk : NaKrakih S A C B D) (hp : Vzporedni A B C D) :

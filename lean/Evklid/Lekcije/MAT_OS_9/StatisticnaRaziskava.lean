@@ -4,11 +4,12 @@ sha256: a13c9d03b715ca96c8e8e66fe5736bafe641c7c6cbc423bc781208633a1992b9
 Model: podatki so seznami celih števil (`List ℤ`); računa se na njihovi preslikavi v ℝ (`R l`). `sr l` je
 vsota/število, `med s` je mediana seznama s, ki je urejen (srednji podatek pri lihem n, sredina obeh srednjih pri
 sodem). »Urejeni podatki« so seznam s, ki je permutacija podatkov (`List.Perm`) in je urejen
-(`List.Pairwise (· ≤ ·)`), oboje z `decide`. Modus: podatek, ki se pojavi največkrat (`List.count`), vsaka druga
-vrednost redkeje (ali: vsi enako pogosti). Frekvenčna tabela je seznam parov (podatek, f), razpisana v seznam
+(`List.Pairwise (· ≤ ·)`), oboje z `decide`. Modus v nalogah: podatek, ki se pojavi največkrat (`List.count`), vsaka druga
+vrednost redkeje. Frekvenčna tabela je seznam parov (podatek, f), razpisana v seznam
 podatkov (`razpisi`). Frekvenca podatka a je `List.count`, dokazano enaka številu mest v seznamu, kjer stoji a;
-relativna frekvenca je `fr l a` = f/n. Kot izseka je `kot l a` = f_r · 360. `Modus l a`: a je med podatki in se noben
-podatek ne pojavi pogosteje. »≈ a« na eno decimalko je |x − a| < 1/20. Neštevilski podatki
+relativna frekvenca je `fr l a` = f/n. Kot izseka je `kot l a` = f_r · 360. `Modus l a`: a se pojavi vsaj dvakrat in se noben
+podatek ne pojavi pogosteje; če se vsak podatek pojavi enkrat, modusa ni (`modus_obstaja`).
+»≈ a« na eno decimalko je |x − a| < 1/20. Neštevilski podatki
 (vreme, smer vetra) so naštevni tipi.
 Ni v Leanu: koraki raziskave, vrste zbiranja podatkov, izbira prikaza (stolpčni, krožni, črtni diagram) in izbira
 srednje vrednosti (Razlaga 5, Povzetek) kot navodila; »modus je edina srednja vrednost za neštevilske, neurejene podatke« in
@@ -47,8 +48,8 @@ def fr {α : Type*} [DecidableEq α] (l : List α) (a : α) : ℚ := (l.count a 
 /-- Kot izseka podatka a v krožnem diagramu (v stopinjah). -/
 def kot {α : Type*} [DecidableEq α] (l : List α) (a : α) : ℚ := fr l a * 360
 
-/-- a je modus: je med podatki in noben podatek se ne pojavi pogosteje. -/
-def Modus {α : Type*} [DecidableEq α] (l : List α) (a : α) : Prop := a ∈ l ∧ ∀ b ∈ l, l.count b ≤ l.count a
+/-- a je modus: se ponovi (vsaj dvakrat) in noben podatek se ne pojavi pogosteje; če se vsak podatek pojavi enkrat, modusa ni. -/
+def Modus {α : Type*} [DecidableEq α] (l : List α) (a : α) : Prop := 1 < l.count a ∧ ∀ b ∈ l, l.count b ≤ l.count a
 
 /-- `List.count` prešteje mesta i v seznamu, na katerih stoji a.
 pomozno – opravičilo definicije frekvence -/
@@ -108,13 +109,19 @@ theorem povprecje_obrazec (l : List ℝ) (hl : l ≠ []) (c : ℝ) :
 /-- Predpostavka trditve `povprecje_obrazec` se da izpolniti (teden iz uganke). -/
 example := povprecje_obrazec [22, 23, 24, 25, 6] (by simp) 20
 
-/-- V neprazni množici podatkov obstaja modus.
+/-- Modus obstaja natanko tedaj, ko se vsaj en podatek ponovi.
 pomozno – obstoj najpogostejšega podatka -/
-theorem modus_obstaja {α : Type*} [DecidableEq α] (l : List α) (hl : l ≠ []) : ∃ a, Modus l a := by
-  obtain ⟨a, ha, h⟩ := l.toFinset.exists_max_image (l.count ·) (List.toFinset_nonempty_iff l |>.mpr hl)
-  exact ⟨a, List.mem_toFinset.mp ha, fun b hb => h b (List.mem_toFinset.mpr hb)⟩
-/-- Predpostavka trditve `modus_obstaja` se da izpolniti. -/
-example := modus_obstaja [0, 4, 0] (by simp)
+theorem modus_obstaja {α : Type*} [DecidableEq α] (l : List α) : (∃ a, Modus l a) ↔ ¬ l.Nodup := by
+  rw [List.nodup_iff_count_le_one, not_forall]
+  refine ⟨fun ⟨a, h, _⟩ => ⟨a, by omega⟩, fun ⟨c, hc⟩ => ?_⟩
+  have hc' : c ∈ l := List.count_pos_iff.1 (by omega)
+  obtain ⟨a, _, h⟩ := l.toFinset.exists_max_image (fun a => l.count a) ⟨c, List.mem_toFinset.2 hc'⟩
+  have := h c (List.mem_toFinset.2 hc')
+  exact ⟨a, by omega, fun b hb => h b (List.mem_toFinset.2 hb)⟩
+
+/-- Zgleda za `modus_obstaja`: pri 0, 4, 0 modus je, pri 7, 2, 9, 4, 5 ga ni. -/
+example : (∃ a, Modus [0, 4, 0] a) ∧ ¬ ∃ a, Modus [7, 2, 9, 4, 5] a := by
+  rw [modus_obstaja, modus_obstaja]; decide
 
 /-- V urejenem seznamu je podatek na mestu j vsaj tolikšen kot podatek na zgodnejšem mestu i.
 pomozno – orodje za mediano -/
@@ -148,21 +155,21 @@ theorem vsota_iz_sredine (l : List ℝ) (hl : l.length ≠ 0) : l.sum = sr l * l
 example := vsota_iz_sredine [22, 23, 24, 25, 6] (by simp)
 
 /-- Primer 1 (obrazec) za n = 2k + 1 urejenih podatkov s: povprečje · n je vsota; mediana je srednji podatek (na mestu k,
-šteto od 0): k podatkov pred njim ni večjih, k podatkov za njim ni manjših; modus (najpogostejši podatek) obstaja.
+šteto od 0): k podatkov pred njim ni večjih, k podatkov za njim ni manjših; modus (najpogostejši podatek)
+obstaja natanko, ko se kateri podatek ponovi.
 trditev: MAT-OS-9/statisticna-raziskava#srednje-vrednosti
 besedilo: »$\bar{x} = \dfrac{\text{vsota podatkov}}{n}$; mediana je srednji podatek urejenih podatkov; modus je najpogostejši podatek.« -/
 theorem srednje_vrednosti (s : List ℝ) (k : ℕ) (hn : s.length = 2 * k + 1) (hu : s.Pairwise (· ≤ ·)) :
     sr s = s.sum / (2 * k + 1) ∧ s.sum = sr s * (2 * k + 1) ∧ med s = s.getD k 0 ∧ (∀ i < k, s.getD i 0 ≤ med s) ∧
-      (∀ j, k < j → j < 2 * k + 1 → med s ≤ s.getD j 0) ∧ ∃ a, Modus s a := by
+      (∀ j, k < j → j < 2 * k + 1 → med s ≤ s.getD j 0) ∧ ((∃ a, Modus s a) ↔ ¬ s.Nodup) := by
   have hm : med s = s.getD k 0 := by
     unfold med
     rw [ite_eq_left (by omega), show s.length / 2 = k by omega]
   have hv := vsota_iz_sredine s (by omega)
   have hc : (s.length : ℝ) = 2 * k + 1 := by rw [hn]; push_cast; ring
-  refine ⟨by unfold sr; rw [hc], by rw [← hc]; exact hv, hm, fun i hi => ?_, fun j hj hj' => ?_, modus_obstaja s ?_⟩
+  refine ⟨by unfold sr; rw [hc], by rw [← hc]; exact hv, hm, fun i hi => ?_, fun j hj hj' => ?_, modus_obstaja s⟩
   · rw [hm]; exact urejen_mesta s hu i k hi.le (by omega)
   · rw [hm]; exact urejen_mesta s hu k j hj.le (by omega)
-  · rintro rfl; simp at hn
 /-- Predpostavke trditve `srednje_vrednosti` se dajo izpolniti (urejeni podatki Primera 1). -/
 example := srednje_vrednosti [0, 0, 0, 3, 4, 9, 12] 3 (by simp) (by norm_num)
 

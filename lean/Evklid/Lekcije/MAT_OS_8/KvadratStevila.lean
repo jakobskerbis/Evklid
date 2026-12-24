@@ -5,7 +5,7 @@ Model: števila so realna (`ℝ`), naravna števila (popolni kvadrati, zadnja š
 so točna racionalna števila v ℝ (npr. (0.3 : ℝ) = 3/10). Zadnja števka je ostanek pri deljenju z 10.
 Ploščina kvadrata s stranico a je dokazana z Mathlibovo Lebesgueovo mero kvadrata [0, a] × [0, a] v ℝ²
 (pogoj a ≥ 0). »Približno« je dokazano kot ocena napake: 529/400 = 1,3225 je od 1,32 oddaljeno manj kot
-0,005 in od 1,3 manj kot 0,05. »x ima natanko k decimalk« (`Decimalk x k`): x = m/10ᵏ z naravnim m, ki se ne konča na 0.
+0,005 in od 1,3 manj kot 0,05. »x ima natanko k decimalk« (`Decimalk x k`): x = m/10ᵏ z naravnim m, ki se pri k > 0 ne konča na 0.
 Kvadratki v mreži n × n so pari (vrstica, stolpec) iz Fin n × Fin n. Lean: a / 0 = 0, zato pravilo (a/b)² = a²/b² v Leanu velja tudi brez pogoja;
 zapisano je s pogojem b ≠ 0 iz lekcije.
 Ni v Leanu: risbe in simulacija (dokazani so računi v njih, npr. 23² = 400 + 60 + 60 + 9 = 529, in razrez
@@ -172,8 +172,9 @@ theorem decimalke_natanko (m : ℕ) (hm : ¬ 10 ∣ m) : ¬ 10 ∣ m ^ 2 := by
 /-- Predpostavka `decimalke_natanko` se da izpolniti (m = 12, kot pri 1,2). -/
 example : ¬ 10 ∣ (12:ℕ) := by norm_num
 
-/-- Število x ima natanko k decimalk: x = m/10ᵏ, pri čemer se naravno število m (zapis brez vejice) ne konča na 0. -/
-def Decimalk (x : ℝ) (k : ℕ) : Prop := ∃ m : ℕ, ¬ 10 ∣ m ∧ x = m / 10 ^ k
+/-- Število x ima natanko k decimalk: x = m/10ᵏ, pri čemer se naravno število m (zapis brez vejice) ne konča na 0; pri k = 0
+(celo število, npr. 10) zadnja števka ni omejena. -/
+def Decimalk (x : ℝ) (k : ℕ) : Prop := ∃ m : ℕ, (k = 0 ∨ ¬ 10 ∣ m) ∧ x = m / 10 ^ k
 
 /-- Število decimalk je enolično: iz m/10ᵏ = n/10ᵏ⁺ʲ⁺¹ sledi, da se n konča na 0.
 pomozno -/
@@ -185,7 +186,7 @@ theorem decimalk_enolicno (x : ℝ) (k l : ℕ) (hk : Decimalk x k) (hl : Decima
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le h
   rcases j with _ | j
   · rfl
-  · exfalso; apply hn
+  · exfalso; apply hn.resolve_left (by omega)
     have : (n : ℝ) = m * 10 ^ (j + 1) := by
       rw [e, pow_add] at f; field_simp at f; linarith
     have : n = m * 10 ^ (j + 1) := by exact_mod_cast this
@@ -197,10 +198,12 @@ besedilo: »$\left(\dfrac{a}{b}\right)^2 = \dfrac{a^2}{b^2}$; kvadrat decimalneg
 theorem decimalk_dvakrat (a b x : ℝ) (k : ℕ) (hb : b ≠ 0) (hx : Decimalk x k) :
     (a / b) ^ 2 = a ^ 2 / b ^ 2 ∧ Decimalk (x ^ 2) (2 * k) ∧ ∀ l, Decimalk (x ^ 2) l → l = 2 * k := by
   obtain ⟨m, hm, e⟩ := hx
-  have h : Decimalk (x ^ 2) (2 * k) := ⟨m ^ 2, decimalke_natanko m hm, by rw [e, decimalke]; push_cast; rfl⟩
+  have h : Decimalk (x ^ 2) (2 * k) := ⟨m ^ 2, hm.imp (by omega) (decimalke_natanko m), by rw [e, decimalke]; push_cast; rfl⟩
   exact ⟨kvadrat_ulomka a b hb, h, fun l hl => decimalk_enolicno _ _ _ hl h⟩
 /-- Predpostavki trditve `decimalk_dvakrat` se dasta izpolniti (3/5; 1,2 ima eno decimalko). -/
 example := decimalk_dvakrat 3 5 1.2 1 (by norm_num) ⟨12, by norm_num, by norm_num⟩
+/-- Tudi celo število 10 (0 decimalk) ustreza. -/
+example := decimalk_dvakrat 3 5 10 0 (by norm_num) ⟨10, by norm_num, by norm_num⟩
 
 /-- Korak 5, Premisli: 3² = 9 > 3, 1² = 1, (0,5)² = 0,25 < 0,5.
 trditev: MAT-OS-8/kvadrat-stevila#premisli-vecji

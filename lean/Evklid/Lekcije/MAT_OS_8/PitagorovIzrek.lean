@@ -1003,15 +1003,21 @@ example : ∃ A B C : EuclideanSpace ℝ (Fin 2), dist A B = 8 ∧ ∠ A C B ≠
   obtain ⟨A, B, C, ha, hb, hc⟩ := trikotnik 5 6 8 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨A, B, C, hc, (kviz4_B A B C ha hb hc).1⟩
 
-/-- Preveri se 4: ker je 5 + 6 > 8 (in 5 < 6 + 8, 6 < 5 + 8), trikotnik s stranicami 5, 6, 8 obstaja, a noben tak nima
-pravega kota nasproti 8, ker enakost kvadratov ne velja (61 ≠ 64).
+/-- Preveri se 4: ker je 5 + 6 > 8 (in 5 < 6 + 8, 6 < 5 + 8), trikotnik s stranicami 5, 6, 8 obstaja, a noben tak (v ravnini)
+nima pravega kota nasproti 8, ker enakost kvadratov ne velja (61 ≠ 64).
 trditev: MAT-OS-8/pitagorov-izrek#kviz4-obstaja
 besedilo: »$5 + 6 > 8$ pove le, da trikotnik obstaja. Za pravi kot potrebujemo enakost kvadratov.« -/
 theorem kviz4_obstaja :
     (5 : ℝ) + 6 > 8 ∧ (∃ A B C : EuclideanSpace ℝ (Fin 2), dist B C = 5 ∧ dist A C = 6 ∧ dist A B = 8 ∧
-      ∠ A C B ≠ π / 2) ∧ (5 : ℝ) ^ 2 + 6 ^ 2 ≠ 8 ^ 2 := by
+      ∠ A C B ≠ π / 2) ∧ (5 : ℝ) ^ 2 + 6 ^ 2 ≠ 8 ^ 2 ∧
+      ∀ A B C : EuclideanSpace ℝ (Fin 2), dist B C = 5 → dist A C = 6 → dist A B = 8 → ∠ A C B ≠ π / 2 := by
   obtain ⟨A, B, C, ha, hb, hc⟩ := trikotnik 5 6 8 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨by norm_num, ⟨A, B, C, ha, hb, hc, (kviz4_B A B C ha hb hc).1⟩, by norm_num⟩
+  exact ⟨by norm_num, ⟨A, B, C, ha, hb, hc, (kviz4_B A B C ha hb hc).1⟩, by norm_num,
+    fun A B C ha hb hc => (kviz4_B A B C ha hb hc).1⟩
+/-- Predpostavke zadnjega dela trditve `kviz4_obstaja` se dajo izpolniti (trikotnik 5, 6, 8). -/
+example : ∃ A B C : EuclideanSpace ℝ (Fin 2), dist A B = 8 ∧ ∠ A C B ≠ π / 2 := by
+  obtain ⟨A, B, C, ha, hb, hc⟩ := trikotnik 5 6 8 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨A, B, C, hc, kviz4_obstaja.2.2.2 A B C ha hb hc⟩
 
 /-- Preveri se 4: trikotnik A s stranicami 6, 8, 10: 36 + 64 = 100 = 10², zato je kot nasproti stranice 10 pravi.
 trditev: MAT-OS-8/pitagorov-izrek#kviz4-a

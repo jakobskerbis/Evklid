@@ -5,8 +5,9 @@ Model: ulomek a/b je racionalno število (a : ℚ) / b; števec in imenovalec ko
 splošna pravila za razširjanje in enakovrednost so v ℚ. »Enakovredna« pomeni enaka vrednost v ℚ. Krajšanje je
 deljenje v ℕ (`a / n` z n ∣ a, brez ostanka). D(a, b) je `Nat.gcd a b`, »tuji števili« je `Nat.Coprime`, okrajšan
 ulomek a/b je ulomek s `Nat.Coprime a b`.
-Lean: x/0 = 0, zato pravili razširjanja in krajšanja veljata v Leanu tudi pri b = 0 (trditvi sta zapisani brez
-pogoja b ≠ 0, torej močneje); pogoj n ≠ 0 pri razširjanju je potreben in je zapisan.
+Lean: x/0 = 0, zato izreka `razsirjanje` in `krajsanje` veljata v Leanu tudi pri b = 0 (zapisana sta brez pogoja
+b ≠ 0, torej močneje), izreki `…_obrazec` (npr. `razsirjanje_obrazec`, `krajsanje_obrazec`) pa imajo pogoj b ≠ 0 oziroma
+b > 0; pogoj n ≠ 0 pri razširjanju je potreben in je zapisan.
 Ni v Leanu: zgodbe (Egipt, hekat, medicinska sestra, farmacevt) kot opis, razen računa 2/4 = 1/2; trakovi, številska
 premica, krog, piksli in simulacija »Razširjanje in krajšanje ulomkov« kot slike (dokazane so enakosti ulomkov, ki
 jih prikazujejo); »pobarvana dolžina je ista« in »kosi so manjši« kot opis (dokazana je enaka vrednost); »po 4 kose

@@ -3,7 +3,7 @@ vir: content/lessons/MAT-OS-8/kvadratni-koren.md
 sha256: 688dceb0cb439b046bce2bd82ed18c88d88159083d8d8481922931018b23b002
 Model: koren je `Real.sqrt` (√) v ℝ; decimalna števila so točni ulomki (0,49 = 49/100, 7,1 = 71/10); enote
 (km², m) so le v docstringih. »Ni popolnega kvadrata, večjega od 1, za faktor« je zapisano kot
-∀ k, 1 < k² → ¬ k² ∣ c v ℕ. »x ima natanko k decimalk« (`Decimalk x k`): x = m/10ᵏ z naravnim m, ki se ne konča na 0;
+∀ k, 1 < k² → ¬ k² ∣ c v ℕ. »x ima natanko k decimalk« (`Decimalk x k`): x = m/10ᵏ z naravnim m, ki se pri k > 0 ne konča na 0;
 »koren se izide« pomeni, da ima √a tak zapis. Obseg kvadrata je vsota razdalj med zaporednimi oglišči v ravnini (ℂ).
 Lean: √a je definiran tudi za a < 0 (takrat √a = 0). Trditev »koren negativnega števila ne obstaja« je zato
 dokazana v obliki lekcije: nobeno realno število na kvadrat ne da negativnega števila (`ni_korena_negativnega`).
@@ -159,8 +159,9 @@ theorem decimalke :
   exact ⟨(Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num)).mpr (by norm_num), h, by rw [h]; norm_num,
     by norm_num⟩
 
-/-- Število x ima natanko k decimalk: x = m/10ᵏ, pri čemer se naravno število m (zapis brez vejice) ne konča na 0. -/
-def Decimalk (x : ℝ) (k : ℕ) : Prop := ∃ m : ℕ, ¬ 10 ∣ m ∧ x = m / 10 ^ k
+/-- Število x ima natanko k decimalk: x = m/10ᵏ, pri čemer se naravno število m (zapis brez vejice) ne konča na 0; pri k = 0
+(celo število, npr. 10) zadnja števka ni omejena. -/
+def Decimalk (x : ℝ) (k : ℕ) : Prop := ∃ m : ℕ, (k = 0 ∨ ¬ 10 ∣ m) ∧ x = m / 10 ^ k
 
 /-- Kvadrat naravnega števila, ki se ne konča na 0, se ne konča na 0.
 pomozno -/
@@ -179,7 +180,7 @@ theorem decimalk_enolicno (x : ℝ) (k l : ℕ) (hk : Decimalk x k) (hl : Decima
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le h
   rcases j with _ | j
   · rfl
-  · exfalso; apply hn
+  · exfalso; apply hn.resolve_left (by omega)
     have : (n : ℝ) = m * 10 ^ (j + 1) := by
       rw [e, pow_add] at f; field_simp at f; linarith
     have : n = m * 10 ^ (j + 1) := by exact_mod_cast this
@@ -192,7 +193,7 @@ besedilo: »Decimalke: $\sqrt{0{,}49} = 0{,}7$; koren, ki se izide, ima pol toli
 theorem pol_decimalk : Real.sqrt 0.49 = 0.7 ∧ ∀ (a : ℝ) (k n : ℕ), 0 ≤ a → Decimalk (Real.sqrt a) k → Decimalk a n →
     n = 2 * k := by
   refine ⟨kor _ _ (by norm_num) (by norm_num), fun a k n ha ⟨m, hm, e⟩ hn => ?_⟩
-  refine decimalk_enolicno a _ _ hn ⟨m ^ 2, kvadrat_brez_nicle m hm, ?_⟩
+  refine decimalk_enolicno a _ _ hn ⟨m ^ 2, hm.imp (by omega) (kvadrat_brez_nicle m), ?_⟩
   rw [← Real.sq_sqrt ha, e, div_pow, ← pow_mul, mul_comm k 2]; push_cast; rfl
 /-- Predpostavke trditve `pol_decimalk` se dajo izpolniti (√0,49 = 0,7: ena in dve decimalki). -/
 example := pol_decimalk.2 0.49 1 2 (by norm_num) ⟨7, by norm_num, by rw [pol_decimalk.1]; norm_num⟩

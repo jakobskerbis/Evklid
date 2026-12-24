@@ -237,7 +237,7 @@ example := pol_pravokotnika 10 12 5 (by norm_num) (by norm_num)
 pri katerem oglišču začnemo; `obseg` modela (osnovnica a, višina h, zamik vrha s) je prav vsota razdalj med oglišči
 (0, 0), (0, a), (h, s).
 trditev: MAT-OS-7/obseg-in-ploscina-trikotnika#obseg-vsota
-besedilo: »Obseg trikotnika: $o = a + b + c$, v enotah« -/
+besedilo: »Obseg trikotnika: $o = a + b + c$« -/
 theorem obseg_vsota (A B C : ℝ × ℝ) (a b c h s : ℝ) (ha : raz B C = a) (hb : raz C A = b) (hc : raz A B = c)
     (h0 : 0 ≤ a) : obs A B C = a + b + c ∧ obs B C A = a + b + c ∧
     obseg a h s = raz (0, 0) (0, a) + raz (0, 0) (h, s) + raz (0, a) (h, s) := by
@@ -282,7 +282,7 @@ example := ploscina_drugi (0, 0) (8, 0) (4, 3) 5 8 (24 / 5) 3 komolec.1.2.1 komo
 
 /-- Povzetek (Ploščina): ploščina je ena sama, zato so vsi trije izrazi enaki: a · v_a/2 = b · v_b/2 = c · v_c/2.
 trditev: MAT-OS-7/obseg-in-ploscina-trikotnika#ploscina-vse-tri
-besedilo: »Ploščina: $p = \dfrac{a \cdot v_a}{2} = \dfrac{b \cdot v_b}{2} = \dfrac{c \cdot v_c}{2}$, v kvadratnih« -/
+besedilo: »Ploščina: $p = \dfrac{a \cdot v_a}{2} = \dfrac{b \cdot v_b}{2} = \dfrac{c \cdot v_c}{2}$« -/
 theorem ploscina_vse_tri (A B C : ℝ × ℝ) (a b c va vb vc : ℝ) (ha : raz B C = a) (hb : raz C A = b) (hc : raz A B = c)
     (h1 : Visina B C A va) (h2 : Visina C A B vb) (h3 : Visina A B C vc) :
     pl (lik {A, B, C}) = a * va / 2 ∧ a * va / 2 = b * vb / 2 ∧ b * vb / 2 = c * vc / 2 := by
@@ -496,20 +496,22 @@ theorem obseg_raste (a h s t : ℝ) (ha : 0 < a) :
   · rw [sub_self, sub_zero]; ring
 
 /-- Korak za korakom (tabela, daleč ob strani): vrh zunaj osnovnice (s > 6 ali s < 0): 6 · 4 = 24, ploščina 12, obseg pa še
-večji kot nad ogliščem in z oddaljevanjem vrha (t dlje od s) še raste.
+večji kot nad ogliščem in z oddaljevanjem vrha še raste na obeh straneh (desno za 6 < s < t, levo za t < s < 0).
 trditev: MAT-OS-7/obseg-in-ploscina-trikotnika#tabela-dalec
 besedilo: »| daleč ob strani | $6 \cdot 4 = 24$ | $12\,\text{cm}^2$ | še večji |« -/
 theorem tabela_dalec (s t : ℝ) : (6:ℝ) * 4 = 24 ∧ volume (trikotnik 6 4 s) = ENNReal.ofReal 12 ∧
     (6 < s → obseg 6 4 0 < obseg 6 4 s) ∧ (s < 0 → obseg 6 4 0 < obseg 6 4 s) ∧
-    (6 < s → s < t → obseg 6 4 s < obseg 6 4 t) := by
-  refine ⟨by norm_num, (simulacija s).1, fun h => ?_, fun h => ?_, fun h h' => ?_⟩
+    (6 < s → s < t → obseg 6 4 s < obseg 6 4 t) ∧ (s < 0 → t < s → obseg 6 4 s < obseg 6 4 t) := by
+  refine ⟨by norm_num, (simulacija s).1, fun h => ?_, fun h => ?_, fun h h' => ?_, fun h h' => ?_⟩
   · have k := obseg_raste 6 4 6 s (by norm_num)
     rw [← k.2.2]; exact k.1 le_rfl h
   · exact (obseg_raste 6 4 0 s (by norm_num)).2.1 le_rfl h
   · exact (obseg_raste 6 4 s t (by norm_num)).1 h.le h'
+  · exact (obseg_raste 6 4 s t (by norm_num)).2.1 h.le h'
 
-/-- Predpostavke v `tabela_dalec` se dajo izpolniti (vrh pri 7 in nato pri 10). -/
-example := (tabela_dalec 7 10).2.2.2.2 (by norm_num) (by norm_num)
+/-- Predpostavke v `tabela_dalec` se dajo izpolniti (vrh pri 7 in nato pri 10; levo pri −1 in nato pri −4). -/
+example := (tabela_dalec 7 10).2.2.2.2.1 (by norm_num) (by norm_num)
+example := (tabela_dalec (-1) (-4)).2.2.2.2.2 (by norm_num) (by norm_num)
 
 /-! ## Rešeni primeri -/
 

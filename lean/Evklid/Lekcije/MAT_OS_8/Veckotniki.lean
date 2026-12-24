@@ -630,9 +630,10 @@ example := primer2_kot 0 1 (by norm_num) 0
 trditev: MAT-OS-8/veckotniki#primer2-kontrola
 besedilo: »Kontrola z zunanjim kotom: $\alpha' = \dfrac{360^\circ}{12} = 30^\circ$ in $180^\circ - 30^\circ = 150^\circ$. Drži.« -/
 theorem primer2_kontrola (s : ℂ) (r : ℝ) (hr : 0 < r) (k : ℕ) :
-    alfa' 12 = 360 / 12 ∧ (360 : ℝ) / 12 = 30 ∧ (180 : ℝ) - 30 = 150 ∧
-      stop (∠ (oglisce s r 12 k) (oglisce s r 12 (k + 1)) (oglisce s r 12 (k + 2))) = 180 - alfa' 12 := by
-  rw [(kot_pravilnega s r hr 12 k (by norm_num)).1, alfa']; norm_num
+    stop (∠ (oglisce s r 12 (k + 1) + (oglisce s r 12 (k + 1) - oglisce s r 12 k)) (oglisce s r 12 (k + 1))
+        (oglisce s r 12 (k + 2))) = 360 / 12 ∧ (360 : ℝ) / 12 = 30 ∧ (180 : ℝ) - 30 = 150 ∧
+      stop (∠ (oglisce s r 12 k) (oglisce s r 12 (k + 1)) (oglisce s r 12 (k + 2))) = 180 - 30 := by
+  rw [(kot_pravilnega s r hr 12 k (by norm_num)).1, (zunanji_kot s r hr 12 k (by norm_num)).1]; norm_num
 
 /-- Predpostavka `primer2_kontrola` se da izpolniti. -/
 example := primer2_kontrola 0 1 (by norm_num) 0
@@ -660,29 +661,47 @@ theorem primer2 :
   · simp only [alfa']; norm_num
   · rw [diagonale 12 (by norm_num)]
 
-/-- Primer 3, korak 1: notranji in zunanji kot tvorita iztegnjeni kot (180°), zato pri notranjem kotu 140° zunanji kot
-meri 180° − 140° = 40°.
+/-- Primer 3, korak 1: notranji kot ABC in zunanji kot (med podaljškom stranice AB čez B in stranico BC) skupaj merita 180°,
+zato pri pravilnem n-kotniku z notranjim kotom 140° zunanji kot meri 180° − 140° = 40°.
 trditev: MAT-OS-8/veckotniki#primer3-zunanji
 besedilo: »Zunanji kot: $\alpha' = 180^\circ - 140^\circ = 40^\circ$. Zakaj: notranji in zunanji kot tvorita iztegnjeni kot.« -/
-theorem primer3_zunanji (n : ℕ) (hn : 3 ≤ n) (h : alfa n = 140) :
-    alfa n + alfa' n = 180 ∧ alfa' n = 180 - 140 ∧ (180 : ℝ) - 140 = 40 := by
-  have e := alfa_plus_alfa' n hn
-  exact ⟨e, by linarith, by norm_num⟩
+theorem primer3_zunanji (s : ℂ) (r : ℝ) (hr : 0 < r) (n k : ℕ) (hn : 3 ≤ n)
+    (h : stop (∠ (oglisce s r n k) (oglisce s r n (k + 1)) (oglisce s r n (k + 2))) = 140) :
+    (∀ A B C : ℂ, stop (∠ A B C) + stop (∠ (B + (B - A)) B C) = 180) ∧
+      stop (∠ (oglisce s r n (k + 1) + (oglisce s r n (k + 1) - oglisce s r n k)) (oglisce s r n (k + 1))
+        (oglisce s r n (k + 2))) = 180 - 140 ∧ alfa' n = 180 - 140 ∧ (180 : ℝ) - 140 = 40 := by
+  have g : ∀ A B C : ℂ, stop (∠ A B C) + stop (∠ (B + (B - A)) B C) = 180 := fun A B C => by
+    have := Real.pi_ne_zero
+    rw [EuclideanGeometry.angle, EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, vsub_eq_sub, add_sub_cancel_left,
+      ← neg_sub A B, InnerProductGeometry.angle_neg_left, stop, stop]
+    field_simp; ring
+  have e := g (oglisce s r n k) (oglisce s r n (k + 1)) (oglisce s r n (k + 2))
+  have z := zunanji_kot s r hr n k hn
+  exact ⟨g, by linarith, by linarith [z.1, z.2.1], by norm_num⟩
 
-/-- Predpostavki `primer3_zunanji` se dasta izpolniti (n = 9). -/
-example := primer3_zunanji 9 (by norm_num) (by simp only [alfa, S]; norm_num)
+/-- Predpostavke `primer3_zunanji` se dajo izpolniti (pravilni devetkotnik). -/
+example := primer3_zunanji 0 1 one_pos 9 0 (by norm_num)
+  ((kot_pravilnega 0 1 one_pos 9 0 (by norm_num)).1.trans (by norm_num))
 
-/-- Primer 3, korak 2: n enakih zunanjih kotov skupaj meri 360°, zato je pri zunanjem kotu 40° n = 360/40 = 9.
+/-- Primer 3, korak 2: vsi zunanji koti pravilnega n-kotnika skupaj merijo 360°; če zunanji kot (pri enem oglišču) meri 40°, je
+n = 360/40 = 9.
 trditev: MAT-OS-8/veckotniki#primer3-n
 besedilo: »Vsi zunanji koti skupaj merijo $360^\circ$, zato $n = \dfrac{360^\circ}{40^\circ} = 9$.« -/
-theorem primer3_n (n : ℕ) (hn : 3 ≤ n) (h : alfa' n = 40) :
-    n * alfa' n = 360 ∧ (n : ℝ) = 360 / 40 ∧ (360 : ℝ) / 40 = 9 := by
-  have e := vsota_zunanjih_pravilni n hn
-  refine ⟨e, ?_, by norm_num⟩
-  rw [h] at e; linarith
+theorem primer3_n (s : ℂ) (r : ℝ) (hr : 0 < r) (n : ℕ) (hn : 3 ≤ n)
+    (h : stop (∠ (oglisce s r n (0 + 1) + (oglisce s r n (0 + 1) - oglisce s r n 0)) (oglisce s r n (0 + 1))
+      (oglisce s r n (0 + 2))) = 40) :
+    ∑ k ∈ range n, stop (∠ (oglisce s r n (k + 1) + (oglisce s r n (k + 1) - oglisce s r n k)) (oglisce s r n (k + 1))
+      (oglisce s r n (k + 2))) = 360 ∧
+      (n : ℝ) = 360 / 40 ∧ (360 : ℝ) / 40 = 9 := by
+  have hn0 : (n : ℝ) ≠ 0 := by positivity
+  have e := (zunanji_kot s r hr n 0 hn).1
+  rw [h, eq_div_iff hn0] at e
+  refine ⟨?_, by linarith, by norm_num⟩
+  rw [Finset.sum_congr rfl fun k _ => (zunanji_kot s r hr n k hn).1, Finset.sum_const, card_range, nsmul_eq_mul]
+  field_simp
 
-/-- Predpostavki `primer3_n` se dasta izpolniti (n = 9). -/
-example := primer3_n 9 (by norm_num) (by simp only [alfa']; norm_num)
+/-- Predpostavke `primer3_n` se dajo izpolniti (pravilni devetkotnik). -/
+example := primer3_n 0 1 one_pos 9 (by norm_num) ((zunanji_kot 0 1 one_pos 9 0 (by norm_num)).1.trans (by norm_num))
 
 /-- Primer 3: α' = 180 − 140 = 40, n = 360/40 = 9; D_9 = 9 · 6/2 = 27.
 trditev: MAT-OS-8/veckotniki#primer3-racuni
@@ -873,9 +892,10 @@ theorem petkotnik_trikotniki : #(trikotnikiPahljace 5) = 5 - 2 ∧ 5 - 2 = 3 :=
 trditev: MAT-OS-8/veckotniki#petkotnik-zunanji
 besedilo: »Zunanji kot: $360^\circ : 5 = 72^\circ$; preveri $108^\circ + 72^\circ = 180^\circ$.« -/
 theorem petkotnik_zunanji (s : ℂ) (r : ℝ) (hr : 0 < r) (k : ℕ) :
-    alfa' 5 = 360 / 5 ∧ (360 : ℝ) / 5 = 72 ∧ (108 : ℝ) + 72 = 180 ∧
+    stop (∠ (oglisce s r 5 (k + 1) + (oglisce s r 5 (k + 1) - oglisce s r 5 k)) (oglisce s r 5 (k + 1))
+        (oglisce s r 5 (k + 2))) = 360 / 5 ∧ (360 : ℝ) / 5 = 72 ∧ (108 : ℝ) + 72 = 180 ∧
       stop (∠ (oglisce s r 5 k) (oglisce s r 5 (k + 1)) (oglisce s r 5 (k + 2))) = 108 := by
-  rw [(kot_pravilnega s r hr 5 k (by norm_num)).1, alfa']; norm_num
+  rw [(kot_pravilnega s r hr 5 k (by norm_num)).1, (zunanji_kot s r hr 5 k (by norm_num)).1]; norm_num
 
 /-- Predpostavka `petkotnik_zunanji` se da izpolniti. -/
 example := petkotnik_zunanji 0 1 (by norm_num) 0

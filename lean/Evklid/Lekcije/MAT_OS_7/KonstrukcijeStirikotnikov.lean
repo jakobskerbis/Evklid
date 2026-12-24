@@ -6,8 +6,9 @@ Ni v Leanu: risanje s šestilom in ravnilom, skica, analiza in diskusija kot pos
 kazalca« (Pogoste napake 5) kot dogovor; »diagonala zaklene obliko« kot opis. »Štirikotnik je določen« pomeni, da so
 vsi liki z istimi podatki skladni (`Skladna`: ujema se vseh šest razdalj med oglišči). Dokazano je, da podatki iz tabele
 zadoščajo (kvadrat a; pravokotnik a, b; romb a, α; paralelogram a, b, α; deltoid a, b, e; trapez a, c, d, α; splošni
-a, b, c, d, e); ni dokazano, da manj podatkov ne bi zadoščalo (za paralelogram je dokazano, da a in b ne zadoščata) in
-da zadošča vsaka druga izbira istega števila podatkov. Deltoid in splošni štirikotnik sta v ravnini ℂ, B in D na
+a, b, c, d, e), pri paralelogramu in rombu pa tudi diagonala e namesto α; ni dokazano, da manj podatkov ne bi zadoščalo
+(za paralelogram je dokazano, da ne zadoščata niti a in b niti a in α) in da zadošča vsaka druga izbira istega števila
+podatkov. Deltoid in splošni štirikotnik sta v ravnini ℂ, B in D na
 nasprotnih straneh diagonale AC (`Usmerjen`). Dve rešitvi pri ssk in »se stranice ne križajo« v splošnem: zahtevno, še
 ni dokazano. Četrto oglišče kot presečišče lokov je dokazano za podatke Primerov 1, 3, 4 in Korak za korakom (natanko
 ena točka na izbrani strani; A = 0, B oziroma C na realni osi). Merjenje (|BC| = 4 cm v Primeru 3, stranica ≈ 3,6 cm
@@ -338,20 +339,58 @@ example := doloci_deltoid 0 ⟨4, -2⟩ ⟨6, 0⟩ ⟨4, 2⟩ ⟨0, 1⟩ ⟨4, -
   (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num) (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num)
   (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num) (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num)
 
-/-- Razlaga 3 (premisli): v paralelogramu sta sosednji stranici lahko različni (5 in 3), in tudi pri znanih a = 5, b = 3
-oblika ni določena (dva neskladna paralelograma); v rombu je b = a, dolžina a in kot α pa ga določata.
+/-- Pomožno: paralelograma z enakima stranicama a, b in enako diagonalo e = |AC| sta skladna (|BD|² = 2(a² + b²) − e²).
+pomozno -/
+theorem par_diag {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {A B C D A' B' C' D' : V}
+    (h : Par A B C D) (h' : Par A' B' C' D') (h1 : dist A B = dist A' B') (h2 : dist B C = dist B' C')
+    (h3 : dist A C = dist A' C') : Skladna A B C D A' B' C' D' := by
+  have g : ∀ A B C D : V, Par A B C D → dist B D ^ 2 = 2 * (dist A B ^ 2 + dist B C ^ 2) - dist A C ^ 2 := by
+    intro A B C D h
+    have hD : D = C - (B - A) := by unfold Par at h; rw [h]; abel
+    subst hD
+    have p := parallelogram_law_with_norm ℝ (B - A) (C - B)
+    rw [dist_comm A B, dist_comm B C, dist_comm A C, dist_comm B, dist_eq_norm, dist_eq_norm, dist_eq_norm, dist_eq_norm]
+    rw [show B - A + (C - B) = C - A by abel, show B - A - (C - B) = -(C - (B - A) - B) by abel, norm_neg] at p
+    nlinarith [p]
+  refine skl4 h1 h2 (by rw [(par_str h).1, (par_str h').1, h1]) (by rw [(par_str h).2, (par_str h').2, h2]) h3 ?_
+  rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, g A B C D h, g A' B' C' D' h', h1, h2, h3]
+
+/-- Razlaga 3 (premisli): pri znanih a = 5, b = 3 oblika paralelograma ni določena, prav tako ne pri znanih a in α (v obeh
+primerih obstajata dva nesploščena neskladna paralelograma); a, b in še kot α ali diagonala e ga določijo. V rombu je
+b = a, zato ga že a in podatek o obliki (kot α ali diagonala e) določita.
 trditev: MAT-OS-7/konstrukcije-stirikotnikov#zakaj-romb-dva
 besedilo: »V paralelogramu sta lahko sosednji stranici različni, zato moraš poznati $a$ in $b$ ter še en podatek o obliki (kot ali diagonalo). V rombu je $b = a$, zato je ena dolžina že znana in ostane le še podatek o obliki.« -/
 theorem zakaj_romb_dva (A B C D A' B' C' D' : ℂ) (h : Romb A B C D) (h' : Romb A' B' C' D') :
-    (∃ P Q R S P' Q' R' S' : ℂ, Par P Q R S ∧ Par P' Q' R' S' ∧ dist P Q = 5 ∧ dist P' Q' = 5 ∧ dist Q R = 3 ∧
-      dist Q' R' = 3 ∧ ¬ Skladna P Q R S P' Q' R' S') ∧
-    dist B C = dist A B ∧ (dist A B = dist A' B' → ∠ D A B = ∠ D' A' B' → Skladna A B C D A' B' C' D') := by
+    (∃ P Q R S P' Q' R' S' : ℂ, Par P Q R S ∧ Par P' Q' R' S' ∧ kriz (Q - P) (S - P) > 0 ∧
+      kriz (Q' - P') (S' - P') > 0 ∧ dist P Q = 5 ∧ dist P' Q' = 5 ∧ dist Q R = 3 ∧ dist Q' R' = 3 ∧
+      ¬ Skladna P Q R S P' Q' R' S') ∧
+    (∃ P Q R S P' Q' R' S' : ℂ, Par P Q R S ∧ Par P' Q' R' S' ∧ kriz (Q - P) (S - P) > 0 ∧
+      kriz (Q' - P') (S' - P') > 0 ∧ dist P Q = dist P' Q' ∧ ∠ S P Q = ∠ S' P' Q' ∧
+      ¬ Skladna P Q R S P' Q' R' S') ∧
+    (∀ P Q R S P' Q' R' S' : ℂ, Par P Q R S → Par P' Q' R' S' → dist P Q = dist P' Q' → dist Q R = dist Q' R' →
+      (∠ S P Q = ∠ S' P' Q' ∨ dist P R = dist P' R') → Skladna P Q R S P' Q' R' S') ∧
+    dist B C = dist A B ∧ (dist A B = dist A' B' → (∠ D A B = ∠ D' A' B' ∨ dist A C = dist A' C') →
+      Skladna A B C D A' B' C' D') := by
+  have k : ∀ P Q R S P' Q' R' S' : ℂ, Par P Q R S → Par P' Q' R' S' → dist P Q = dist P' Q' → dist Q R = dist Q' R' →
+      (∠ S P Q = ∠ S' P' Q' ∨ dist P R = dist P' R') → Skladna P Q R S P' Q' R' S' :=
+    fun _ _ _ _ _ _ _ _ p p' a b o => o.elim ((doloci_paralelogram _ _ _ _ _ _ _ _ p p').2 a b) (par_diag p p' a b)
   obtain ⟨p1, p2, p3, p4, p5, p6⟩ := par_dva
-  exact ⟨⟨_, _, _, _, _, _, _, _, p1.1, p2, p3, p3, p4, p5, p6⟩, (romb_str h).1, (doloci_romb A B C D A' B' C' D' h h').2⟩
+  refine ⟨⟨_, _, _, _, _, _, _, _, p1.1, p2, by norm_num [kriz], by norm_num [kriz], p3, p3, p4, p5, p6⟩,
+    ⟨0, ⟨5, 0⟩, ⟨5, 3⟩, ⟨0, 3⟩, 0, ⟨5, 0⟩, ⟨5, 5⟩, ⟨0, 5⟩,
+    p1.1, by unfold Par; apply Complex.ext <;> norm_num, by norm_num [kriz], by norm_num [kriz], rfl, ?_, ?_⟩,
+    k, (romb_str h).1, fun a o =>
+      k _ _ _ _ _ _ _ _ h.1 h'.1 a (by rw [(romb_str h).1, (romb_str h').1, a]) o⟩
+  · rw [p1.2, eq_comm]; unfold EuclideanGeometry.angle
+    rw [← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two, Complex.inner]; simp
+  · intro h
+    have := (congruent_iff_dist_eq.mp h) 1 2
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val] at this
+    rw [krog _ _ dist_nonneg, ← (krog _ _ dist_nonneg).mp rfl] at this
+    norm_num at this
 
 /-- Predpostavke `zakaj_romb_dva` se dajo izpolniti (kvadrat s stranico 4 in njegov premik za 1). -/
-example := (zakaj_romb_dva _ _ _ _ _ _ _ _ ((kvad_z 0).2) ((kvad_z 1).2)).2.2
-  (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num) (by rw [(kvad_z 0).1.2, (kvad_z 1).1.2])
+example := (zakaj_romb_dva _ _ _ _ _ _ _ _ ((kvad_z 0).2) ((kvad_z 1).2)).2.2.2.2
+  (by rw [Complex.dist_eq_re_im, Complex.dist_eq_re_im]; norm_num) (Or.inl (by rw [(kvad_z 0).1.2, (kvad_z 1).1.2]))
 
 /-! ## Obstoj pomožnega trikotnika (trikotniška neenakost) -/
 
@@ -581,8 +620,7 @@ example :=
 
 /-! ## Primera 2 in 3: razpolovišče romba in pomožni trikotnik trapeza -/
 
-/-- Primer 2 (formula): v rombu se diagonali sekata v skupnem razpolovišču S; |AS| = |SC| = e/2, |BS| = |SD| = f/2,
-diagonali sta pravokotni.
+/-- Primer 2 (formula): v rombu se diagonali sekata v skupnem razpolovišču S; |AS| = |SC| = e/2, |BS| = |SD| = f/2.
 trditev: MAT-OS-7/konstrukcije-stirikotnikov#romb-polovici
 besedilo: »$|AS| = |SC| = \dfrac{e}{2}$, $|BS| = |SD| = \dfrac{f}{2}$« -/
 theorem romb_polovici (A B C D S : ℂ) (h : Romb A B C D) (hS : S = midpoint ℝ A C) :
@@ -706,13 +744,13 @@ theorem deltoid (A B C : ℂ) :
     EuclideanGeometry.dist_reflection_eq_of_mem _ (right_mem_affineSpan_pair ℝ A C) B⟩
 
 /-- Primer 4, korak 2 (A = 0, C = 6): loka okoli A (polmer 5) in okoli C (polmer 3) se sekata v natanko dveh točkah
-13/3 ± (√56/3)i, eni na vsaki strani AC: ena je B, druga (zrcalna slika) D.
+13/3 ± (√56/3)i; ker je √56/3 > 0, sta različni, po ena na vsaki strani AC: ena je B, druga (zrcalna slika) D.
 trditev: MAT-OS-7/konstrukcije-stirikotnikov#primer4-oglisce-b
 besedilo: »Načrtamo $AC = 6\,\text{cm}$. Okoli $A$ zarišemo lok s polmerom $5\,\text{cm}$, okoli $C$ lok s polmerom $3\,\text{cm}$; presečišče je $B$, ker mora veljati $|AB| = a$ in $|CB| = b$.« -/
 theorem primer4_oglisce_b (B : ℂ) : dist (0:ℂ) ⟨6, 0⟩ = 6 ∧
-    ((dist 0 B = 5 ∧ dist ⟨6, 0⟩ B = 3) ↔ B = ⟨13 / 3, √56 / 3⟩ ∨ B = ⟨13 / 3, -(√56 / 3)⟩) := by
+    ((dist 0 B = 5 ∧ dist ⟨6, 0⟩ B = 3) ↔ B = ⟨13 / 3, √56 / 3⟩ ∨ B = ⟨13 / 3, -(√56 / 3)⟩) ∧ 0 < √56 / 3 := by
   have h3 : √56 ^ 2 = (56:ℝ) := Real.sq_sqrt (by norm_num)
-  refine ⟨by rw [krog _ _ (by norm_num)]; norm_num, ?_⟩
+  refine ⟨by rw [krog _ _ (by norm_num)]; norm_num, ?_, by positivity⟩
   rw [krog _ _ (by norm_num), krog _ _ (by norm_num)]
   simp only [Complex.zero_re, Complex.zero_im]
   constructor
@@ -888,7 +926,7 @@ theorem napaka_diagonala (X : ℂ) (h1 : ⟪(0:ℂ) - ⟨4, 0⟩, X - ⟨4, 0⟩
 example := napaka_diagonala ⟨4, 5⟩ (by rw [Complex.inner]; simp) (by rw [krog _ _ (by norm_num)]; norm_num)
 
 /-- Preveri se 1 (napačni odgovor 2): podatka a, b določata pravokotnik, a, α pa romb; pri paralelogramu sta znani le zvezi
-c = a, d = b: paralelograma z a = 5, b = 3 sta lahko neskladna.
+c = a, d = b: nesploščena paralelograma z enakima a in b sta lahko neskladna (a = 5, b = 3).
 trditev: MAT-OS-7/konstrukcije-stirikotnikov#kviz1-dva
 besedilo: »Dva podatka zadoščata za pravokotnik ali romb, kjer lastnost lika poda obliko ali dolžino. Pri paralelogramu sta znani le zvezi $c = a$ in $d = b$.« -/
 theorem kviz1_dva : (∀ A B C D A' B' C' D' : ℂ, Prav A B C D → Prav A' B' C' D' → dist A B = dist A' B' →
@@ -896,12 +934,13 @@ theorem kviz1_dva : (∀ A B C D A' B' C' D' : ℂ, Prav A B C D → Prav A' B' 
     (∀ A B C D A' B' C' D' : ℂ, Romb A B C D → Romb A' B' C' D' → dist A B = dist A' B' → ∠ D A B = ∠ D' A' B' →
       Skladna A B C D A' B' C' D') ∧
     (∀ A B C D : ℂ, Par A B C D → dist C D = dist A B ∧ dist D A = dist B C) ∧
-    ¬ ∀ A B C D A' B' C' D' : ℂ, Par A B C D → Par A' B' C' D' → dist A B = dist A' B' → dist B C = dist B' C' →
+    ¬ ∀ A B C D A' B' C' D' : ℂ, Par A B C D → Par A' B' C' D' → 0 < kriz (B - A) (D - A) →
+      0 < kriz (B' - A') (D' - A') → dist A B = dist A' B' → dist B C = dist B' C' →
       Skladna A B C D A' B' C' D' := by
   refine ⟨fun A B C D A' B' C' D' h h' => (doloci_pravokotnik A B C D A' B' C' D' h h').2.2,
     fun A B C D A' B' C' D' h h' => (doloci_romb A B C D A' B' C' D' h h').2, fun A B C D h => par_str h, fun H => ?_⟩
   obtain ⟨p1, p2, p3, p4, p5, p6⟩ := par_dva
-  exact p6 (H _ _ _ _ _ _ _ _ p1.1 p2 rfl (by rw [p4, p5]))
+  exact p6 (H _ _ _ _ _ _ _ _ p1.1 p2 (by norm_num [kriz]) (by norm_num [kriz]) rfl (by rw [p4, p5]))
 
 /-- Predpostavke v `kviz1_dva` se dajo izpolniti (kvadrat s stranico 4 in njegov premik za 1). -/
 example := kviz1_dva.1 _ _ _ _ _ _ _ _ ((kvad_z 0).1) ((kvad_z 1).1)

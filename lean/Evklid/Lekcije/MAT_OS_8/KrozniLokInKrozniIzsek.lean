@@ -93,7 +93,7 @@ theorem izsek_ploscina {r θ : ℝ} (hr : 0 ≤ r) (h0 : 0 ≤ θ) (h1 : θ ≤ 
   · exact (ae_restrict_iff' measurableSet_Ioo).2 (Filter.Eventually.of_forall fun x hx => hx.1.le)
 
 /-- Dolžina krožnega loka na krožnici s središčem S in polmerom r, ki se začne pri polarnem kotu φ (v radianih) in ima središčni
-kot α (v stopinjah): dolžina poti ∫ ‖γ′(t)‖ dt po loku. -/
+kot α (v stopinjah): dolžina poti ∫ ‖γ′(t)‖ dt po loku za α ≥ 0; pri α < 0 je integral predznačen (negativen). -/
 noncomputable def dolzinaLoka (S : ℂ) (r φ α : ℝ) : ℝ := ∫ t in φ..φ + α * π / 180, ‖deriv (circleMap S r) t‖
 
 /-- Ploščina krožnega izseka s polmerom r in središčnim kotom α v stopinjah: mera množice `Izsek`. -/

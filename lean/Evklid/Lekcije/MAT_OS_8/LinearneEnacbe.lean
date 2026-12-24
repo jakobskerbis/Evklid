@@ -27,13 +27,15 @@ theorem ista_enacba (x : ℝ) : 6 + 3 * x = 30 ↔ 3 * x + 6 = 30 := by
   rw [add_comm]
 
 /-- Zakaj se tega učimo: vsaka enačba ax + b = cx + d z a ≠ c ima natanko eno rešitev, (d − b)/(a − c); enačba
-2(x − 3) − 4 = 5x + 2(1 − x) je take oblike (2x − 10 = 3x + 2) in ima rešitev −12.
+2(x − 3) − 4 = 5x + 2(1 − x) je take oblike (leva stran je 2x − 10, desna 3x + 2) in ima natanko rešitev (2 + 10)/(2 − 3) = −12.
 trditev: MAT-OS-8/linearne-enacbe#isti-postopek
 besedilo: »Z istim postopkom rešiš tudi enačbe, pri katerih ugibanje ne pomaga več, na primer $2(x - 3) - 4 = 5x + 2(1 - x)$.« -/
 theorem isti_postopek :
     (∀ a b c d x : ℝ, a ≠ c → (a * x + b = c * x + d ↔ x = (d - b) / (a - c))) ∧
+      (∀ x : ℝ, 2 * (x - 3) - 4 = 2 * x + (-10) ∧ 5 * x + 2 * (1 - x) = 3 * x + 2) ∧
+      ((2 : ℝ) - (-10)) / (2 - 3) = -12 ∧
       ∀ x : ℝ, 2 * (x - 3) - 4 = 5 * x + 2 * (1 - x) ↔ x = (2 - (-10)) / (2 - 3) := by
-  refine ⟨fun a b c d x h => ?_, fun x => ?_⟩
+  refine ⟨fun a b c d x h => ?_, fun x => ⟨by ring, by ring⟩, by norm_num, fun x => ?_⟩
   · rw [eq_div_iff (sub_ne_zero.2 h)]; constructor <;> intro e <;> linarith
   · norm_num; constructor <;> intro e <;> linarith
 /-- Predpostavka trditve `isti_postopek` se da izpolniti (2x − 10 = 3x + 2). -/
@@ -168,15 +170,18 @@ theorem x_izgine (a b d : ℝ) :
 example : (2 : ℝ) * 3 + 5 = 2 * 3 + 5 ∧ (2 : ℝ) * 3 + 3 ≠ 2 * 3 + 7 :=
   ⟨(x_izgine 2 5 5).2.1 (by norm_num) 3, (x_izgine 2 3 7).2.2 (by norm_num) 3⟩
 
-/-- Razlaga 7: če po odštevanju členov z x ostane resnična enakost (ax + b = ax + b, npr. 5 = 5), je množica rešitev ves ℝ,
-torej neskončna.
+/-- Razlaga 7: ko v ax + b = ax + d odštejemo ax, ostane b = d; če je ta enakost resnična (npr. 5 = 5), je množica rešitev
+ves ℝ, torej neskončna.
 trditev: MAT-OS-8/linearne-enacbe#resnicna-enakost
 besedilo: »Ostane resnična enakost, na primer $5 = 5$: vsako število je rešitev, enačba ima **neskončno mnogo rešitev**.« -/
-theorem resnicna_enakost : (∀ a b : ℝ, {x : ℝ | a * x + b = a * x + b} = Set.univ ∧
-    {x : ℝ | a * x + b = a * x + b}.Infinite) ∧ ∀ a x : ℝ, a * x + 5 = a * x + 5 ↔ (5 : ℝ) = 5 := by
-  refine ⟨fun a b => ?_, fun a x => by simp⟩
-  have h : {x : ℝ | a * x + b = a * x + b} = Set.univ := by ext x; simp
+theorem resnicna_enakost : (∀ a b d : ℝ, b = d → {x : ℝ | a * x + b = a * x + d} = Set.univ ∧
+    {x : ℝ | a * x + b = a * x + d}.Infinite) ∧ ∀ a b d x : ℝ, a * x + b = a * x + d ↔ b = d := by
+  refine ⟨fun a b d hbd => ?_, fun a b d x => add_right_inj (a * x)⟩
+  have h : {x : ℝ | a * x + b = a * x + d} = Set.univ :=
+    Set.eq_univ_of_forall fun x => (add_right_inj (a * x)).2 hbd
   exact ⟨h, h ▸ Set.infinite_univ⟩
+/-- Predpostavka trditve `resnicna_enakost` se da izpolniti (2x + (2 + 3) = 2x + 5). -/
+example := resnicna_enakost.1 2 (2 + 3) 5 (by norm_num)
 
 /-- Razlaga 7: če ostane neresnična enakost (ax + b = ax + d z b ≠ d, npr. 3 = 7), je množica rešitev prazna.
 trditev: MAT-OS-8/linearne-enacbe#neresnicna-enakost
@@ -537,7 +542,7 @@ trditev: MAT-OS-8/linearne-enacbe#preveri3-ne-neskoncno
 besedilo: »$4 = 9$ ni resnično. Neskončno mnogo rešitev bi bilo pri enakosti, kot je $4 = 4$.« -/
 theorem preveri3_ne_neskoncno : (4 : ℝ) ≠ 9 ∧ {x : ℝ | 2 * x + 4 = 2 * x + 9} = ∅ ∧
     {x : ℝ | 2 * x + 4 = 2 * x + 4}.Infinite :=
-  ⟨by norm_num, neresnicna_enakost.1 2 4 9 (by norm_num), (resnicna_enakost.1 2 4).2⟩
+  ⟨by norm_num, neresnicna_enakost.1 2 4 9 (by norm_num), (resnicna_enakost.1 2 4 4 rfl).2⟩
 
 /-- Preveri se 4: 4x − 9 = 11 ⇔ (+9) 4x = 20 ⇔ (: 4) x = 5.
 trditev: MAT-OS-8/linearne-enacbe#preveri4

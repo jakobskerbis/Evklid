@@ -354,13 +354,24 @@ example := kateta 6 8 10 (by norm_num) (by norm_num)
 
 /-! ## Razlaga 3: plašč -/
 
-/-- Razlaga 3: vsaka točka roba odprtine (r = 7, v = 24) je od vrha oddaljena 25, zato je polmer izseka 25; lok izseka plašča
-je dolg toliko kot obseg odprtine, 2π · 7 = 14π.
+/-- Razlaga 3: vsaka točka roba odprtine (r = 7, v = 24) je od vrha oddaljena 25, zato je polmer izseka 25; lok izseka je
+dolg toliko kot obseg odprtine, 2π · 7 = 14π, natanko pri kotu 100,8°, in ploščina plašča je ploščina tega izseka.
 trditev: MAT-OS-9/stozec#megafon-izsek
 besedilo: »Njegov polmer je stranica $s = 25\,\text{cm}$, saj vsaka točka roba odprtine leži $25\,\text{cm}$ od vrha. Lok izseka se ovije okoli odprtine, zato je dolg toliko kot njen obseg: $2\pi \cdot 7 = 14\pi\,\text{cm}$« -/
-theorem megafon_izsek : (∀ p : Ravnina, ‖p‖ = 7 → razd (0, 24) (p, 0) = 25) ∧ lok 25 (2 * π * 7 / 25) = 2 * π * 7 ∧
-    2 * π * 7 = 14 * π :=
-  ⟨(mere 7 24 25 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1, by unfold lok; field_simp, by ring⟩
+theorem megafon_izsek : (∀ p : Ravnina, ‖p‖ = 7 → razd (0, 24) (p, 0) = 25) ∧
+    (∀ α : ℝ, lok 25 (st α) = 2 * π * 7 ↔ α = 100.8) ∧ plStozca 7 25 = (MeasureTheory.volume (izsek 25 (st 100.8))).toReal ∧
+    2 * π * 7 = 14 * π := by
+  refine ⟨(mere 7 24 25 (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1, fun α => ?_, ?_, by ring⟩
+  · have hp := Real.pi_pos
+    unfold lok st
+    constructor
+    · intro h
+      have : π * (α - 100.8) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h hp.ne'
+      · linarith
+    · rintro rfl; ring
+  · unfold plStozca st; congr 3; ring
 
 /-- Zgled za `megafon_izsek`: točka (7, 0) roba. -/
 example := megafon_izsek.1 (EuclideanSpace.single 0 7) (by simp)
@@ -415,11 +426,17 @@ theorem kot_obrazec (r s α : ℝ) (hs : 0 < s) : (lok s (st α) = 2 * π * r �
 /-- Predpostavka trditve `kot_obrazec` se da izpolniti. -/
 example := kot_obrazec 6 10 216 (by norm_num)
 
-/-- Razlaga 3: površina zaprtega stožca (osnovni krog in plašč) je πr² + πrs.
+/-- Razlaga 3: stožec ima spodaj krog s ploščino O, pri vrhu pa presek s ploščino 0, zato je v površini le ena osnovna ploskev:
+površina zaprtega stožca (osnovni krog in plašč) je πr² + πrs.
 trditev: MAT-OS-9/stozec#povrsina-obrazec
 besedilo: »$$P = \pi r^2 + \pi r s$$« -/
 theorem povrsina_obrazec (r v s : ℝ) (hr : 0 < r) (hv : 0 < v) (hs : 0 ≤ s) (e : s ^ 2 = r ^ 2 + v ^ 2) :
-    povStozca r s = Pl (krog r) + plStozca r s ∧ povStozca r s = π * r ^ 2 + π * r * s := ⟨rfl, (mere r v s hr hv hs e).2.2.1⟩
+    Pl (presek (stozec r v) 0) = Pl (krog r) ∧ Pl (presek (stozec r v) v) = 0 ∧
+    povStozca r s = Pl (krog r) + plStozca r s ∧ povStozca r s = π * r ^ 2 + π * r * s := by
+  have q := fun h hh => (ploscina_preseka (krog_komp r) 0 hv (h := h) hh).2
+  refine ⟨?_, ?_, rfl, (mere r v s hr hv hs e).2.2.1⟩
+  · rw [Pl, stozec, q 0 ⟨le_rfl, hv.le⟩, sub_zero, div_self hv.ne', one_pow, mul_one]; exact ENNReal.toReal_ofReal (show 0 ≤ Pl (krog r) from ENNReal.toReal_nonneg)
+  · rw [Pl, stozec, q v ⟨hv.le, le_rfl⟩, sub_self]; simp
 /-- Predpostavke trditve `povrsina_obrazec` se dajo izpolniti. -/
 example := povrsina_obrazec 7 24 25 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
