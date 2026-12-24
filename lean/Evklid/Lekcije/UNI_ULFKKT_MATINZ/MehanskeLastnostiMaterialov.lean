@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov.md
-sha256: 1d792b0b987df14cda043adc2cc3fa154bba700bd047d123b1d7ebcae2ced9ea
+sha256: 41f150d8c229002c970c4ec1a54dd9ae01e621299e5394e89cea3d140e8fe0f5
 Model: sile so v N, dolžine v mm, napetosti in modul E v MPa = N/mm², delo na enoto prostornine v MPa = MJ/m³, energije nihala v J, mase v kg, višine v m, cene v €. Prečni presek palice
 (`presek`) je ploščina kroga (Lebesguova mera v ravnini). Prožno območje (`Elast`) je Hookov zakon F/S₀ = E·(ΔL/L₀); da ga jeklo pod mejo tečenja izpolnjuje, je predpostavka. Pri
 enakomerni plastični deformaciji je predpostavka stalna prostornina S·L = S₀·L₀. Charpyjev preizkus z izgubami (`CharpyIzgube`) je ohranitev energije pri prostem nihaju in pri nihaju z epruveto,
@@ -361,17 +361,39 @@ theorem primer_2_presek : presek 8.0 = π * 8.0 ^ 2 / 4 ∧ |presek 8.0 - 50.27|
 
 /-- Sila palice iz S235 na desetice newtonov in na desetinko kilonewtona.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-2-s235
-besedilo: »S235: $F_1 = 235\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 11\,810\,\mathrm{N} = 11{,}8\,\mathrm{kN}$.« -/
+besedilo: »S235: $F_1 = 235\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 11\,810\,\mathrm{N} \approx 11{,}8\,\mathrm{kN}$.« -/
 theorem primer_2_s235 : |235 * presek 8 - 11810| < 5 ∧ |(235 : ℝ) * 50.27 - 11810| < 5 ∧ |235 * presek 8 / 1000 - 11.8| < 0.05 := by
   have a := abs_lt.1 preseki.1
   refine ⟨?_, by norm_num [abs_lt], ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [a.1, a.2]
 
-/-- Sila palice iz S355: z nezaokroženim presekom 17 844 N, torej na desetice 17 840; z zaokroženim presekom 50,27 mm² je odmik od 17 840 pod 6 N.
+/-- Sila palice iz S355 z nezaokroženim presekom: 17 844 N, torej na desetice 17 840 N in na desetinko 17,8 kN.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-2-s355
-besedilo: »S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 17\,840\,\mathrm{N} \approx 17{,}8\,\mathrm{kN}$.« -/
-theorem primer_2_s355 : |355 * presek 8 - 17840| < 5 ∧ |(355 : ℝ) * 50.27 - 17840| < 6 ∧ |355 * presek 8 / 1000 - 17.8| < 0.05 := by
+besedilo: »S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot S \approx 17\,840\,\mathrm{N} \approx 17{,}8\,\mathrm{kN}$ (z nezaokroženim $S$).« -/
+theorem primer_2_s355 : |355 * presek 8 - 17844| < 0.5 ∧ |355 * presek 8 - 17840| < 5 ∧ |355 * presek 8 / 1000 - 17.8| < 0.05 := by
   have a := pi_meji
-  refine ⟨?_, by norm_num [abs_lt], ?_⟩ <;> rw [presek_eq (by norm_num), abs_lt] <;> constructor <;> linarith [a.1, a.2]
+  refine ⟨?_, ?_, ?_⟩ <;> rw [presek_eq (by norm_num), abs_lt] <;> constructor <;> linarith [a.1, a.2]
+
+/-- Cena na kilonewton za obe palici: z zaokroženima silama 11,81 kN in 17,84 kN in z nezaokroženima.
+trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-2-cena
+besedilo: »Cena na kN: $\dfrac{2{,}40}{11{,}81} \approx 0{,}203$ € in $\dfrac{2{,}90}{17{,}84} \approx 0{,}163$ €.« -/
+theorem primer_2_cena : |235 * presek 8 / 1000 - 11.81| < 0.005 ∧ |355 * presek 8 / 1000 - 17.84| < 0.005 ∧ |(2.40 : ℝ) / 11.81 - 0.203| < 0.0005 ∧ |(2.90 : ℝ) / 17.84 - 0.163| < 0.0005 ∧
+    |2.40 / (235 * presek 8 / 1000) - 0.203| < 0.0005 ∧ |2.90 / (355 * presek 8 / 1000) - 0.163| < 0.0005 := by
+  have a := pi_meji
+  have p := presek_poz (d := 8) (by norm_num)
+  refine ⟨?_, ?_, by norm_num [abs_lt], by norm_num [abs_lt], delj (by positivity) ?_ ?_, delj (by positivity) ?_ ?_⟩ <;> rw [presek_eq (by norm_num)]
+  · rw [abs_lt]; constructor <;> linarith [a.1, a.2]
+  · rw [abs_lt]; constructor <;> linarith [a.1, a.2]
+  all_goals linarith [a.1, a.2]
+
+/-- Pri vsakem (enakem) preseku S je cena S355 na enoto sile za približno petino nižja od cene S235; razmerje mej tečenja je večje od razmerja cen.
+trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-2-odgovor
+besedilo: »dražja palica S355 je na enoto nosilnosti za približno petino cenejša, ker trdnost naraste bolj kot cena.« -/
+theorem primer_2_odgovor (S : ℝ) (hS : 0 < S) : 2.90 / (355 * S) < 2.40 / (235 * S) ∧ |(1 - 2.90 / (355 * S) / (2.40 / (235 * S))) - 1 / 5| < 0.005 ∧ (2.90 : ℝ) / 2.40 < 355 / 235 := by
+  have e : 2.90 / (355 * S) / (2.40 / (235 * S)) = (2.90 * 235 / (355 * 2.40) : ℝ) := by field_simp
+  refine ⟨?_, by rw [e]; norm_num [abs_lt], by norm_num⟩
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]; linarith
+
+example := primer_2_odgovor (presek 8) (presek_poz (by norm_num))
 
 /-- Popravek za izgube iz ohranitve energije pri obeh nihajih; KV je vsaj K natanko do višine h₀ − K/(mg); razlika cen za maso M.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-3-obrazci
@@ -393,6 +415,15 @@ theorem primer_3_brez_popravka (KV : ℝ) (h : Charpy 20.0 9.81 1.50 1.38 KV) : 
   norm_num [abs_lt]
 
 example := primer_3_brez_popravka _ ((charpy_iff (by norm_num) (by norm_num) (by norm_num)).2 rfl)
+
+/-- Energija W, ki jo izgubi prosti nihaj z višine 1,50 m na 1,49 m.
+trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-3-izgube
+besedilo: »prosti nihaj izgubi $20{,}0 \cdot 9{,}81 \cdot 0{,}01\,\mathrm{J} \approx 1{,}96\,\mathrm{J}$« -/
+theorem primer_3_izgube (W : ℝ) (h : 20.0 * 9.81 * 1.50 = W + 20.0 * 9.81 * 1.49) : W = 20.0 * 9.81 * 0.01 ∧ |W - 1.96| < 0.005 := by
+  have e : W = 20.0 * 9.81 * 0.01 := by linarith
+  exact ⟨e, by rw [e]; norm_num [abs_lt]⟩
+
+example := primer_3_izgube 1.962 (by norm_num)
 
 /-- Popravljena vrednost ne izpolni zahteve 27 J.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-3-popravljena
@@ -603,6 +634,20 @@ theorem dopustno {d : ℝ} (hd : 0 < d) : 80000 / presek d ≤ 39600 / presek 12
   · intro h
     have := mul_le_mul_of_nonneg_left h p.le
     linarith
+
+/-- Potrebni presek pri dopustni napetosti: z nezaokroženo napetostjo je na desetinko 342,7 mm², z zaokroženo 233,4 MPa pa 342,76 mm² (odmik pod 0,06).
+trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#naloga-1-potrebni-presek
+besedilo: »Potrebni presek $S = \dfrac{80\,000}{233{,}4}\,\mathrm{mm^2} \approx 342{,}7\,\mathrm{mm^2}$« -/
+theorem naloga_1_potrebni_presek (S : ℝ) (hS : 0 < S) (h : 80000 / S = 39600 / presek 12 / 1.5) : |S - 342.7| < 0.05 ∧ |(80000 : ℝ) / 233.4 - 342.7| < 0.06 := by
+  have p := pi_meji
+  have e : S = 1200 * π / 11 := by
+    have := pi_pos
+    rw [presek_eq (by norm_num)] at h
+    field_simp at h ⊢
+    norm_num at h ⊢; linarith
+  exact ⟨by rw [e, abs_lt]; constructor <;> linarith [p.1, p.2], by norm_num [abs_lt]⟩
+
+example := naloga_1_potrebni_presek (80000 / (39600 / presek 12 / 1.5)) (by have := presek_poz (d := 12) (by norm_num); positivity) (by have := presek_poz (d := 12) (by norm_num); field_simp)
 
 /-- Presek S je najmanjši, pri katerem je napetost dopustna; ustreza mu premer d = √(4S/π). Najmanjši celi premer z dopustno napetostjo je 21 mm.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#naloga-1-premer

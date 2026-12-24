@@ -408,12 +408,22 @@ theorem gostota (n M NA a : ℝ) (k : ℕ) (hk : 0 < k) (hN : 0 < NA) (ha : 0 < 
 
 example := gostota 4 63.55 6.022e23 0.362e-7 5 (by norm_num) (by norm_num) (by norm_num)
 
-/-- Izraz e^(−Q/(kT)) je pri Q > 0 strogo naraščajoč v T > 0.
+/-- Izraz e^(−Q/(kT)) je pri Q > 0 strogo naraščajoč v T > 0. Naraščanje je strmo: pri Q = 0,68 eV je pri 600 °C več kot milijonkrat večji kot pri 20 °C.
 trditev: UNI-ULFKKT-MATINZ/kristalna-zgradba-kovin#vrzeli-narascajo
 besedilo: »Delež s temperaturo strmo narašča« -/
-theorem vrzeli_narascajo (Q k T U : ℝ) (hQ : 0 < Q) (hk : 0 < k) (hT : 0 < T) (h : T < U) : exp (-Q / (k * T)) < exp (-Q / (k * U)) := by
-  rw [Real.exp_lt_exp, neg_div, neg_div, neg_lt_neg_iff]
-  gcongr
+theorem vrzeli_narascajo (Q k T U : ℝ) (hQ : 0 < Q) (hk : 0 < k) (hT : 0 < T) (h : T < U) : exp (-Q / (k * T)) < exp (-Q / (k * U)) ∧
+    10 ^ 6 * exp (-0.68 / (8.617e-5 * 293.15)) < exp (-0.68 / (8.617e-5 * 873.15)) := by
+  constructor
+  · rw [Real.exp_lt_exp, neg_div, neg_div, neg_lt_neg_iff]
+    gcongr
+  have h1 : (10 : ℝ) ^ 6 ≤ exp 14 := by
+    have := Real.exp_one_gt_d9
+    calc (10 : ℝ) ^ 6 ≤ 2.7182818283 ^ 14 := by norm_num
+      _ ≤ exp 1 ^ 14 := by gcongr
+      _ = exp 14 := by rw [← Real.exp_nat_mul]; norm_num
+  calc _ ≤ exp 14 * exp (-0.68 / (8.617e-5 * 293.15)) := by gcongr
+    _ = exp (14 + -0.68 / (8.617e-5 * 293.15)) := (Real.exp_add _ _).symm
+    _ < _ := by apply Real.exp_lt_exp.2; norm_num
 
 example := vrzeli_narascajo 0.68 8.617e-5 293 873 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
@@ -697,7 +707,7 @@ example := naloga_1_atom_bcc _ ((poz _ (by norm_num)).1) ((poz _ (by norm_num)).
 /-- Prostornina na atom v FCC (četrtina zaokrožene vrednosti je točno na polovici zadnjega mesta).
 trditev: UNI-ULFKKT-MATINZ/kristalna-zgradba-kovin#naloga-1-atom-fcc
 besedilo: »$\dfrac{a_\mathrm{F}^3}{4} = \dfrac{0{,}048461}{4}\,\mathrm{nm^3} \approx 0{,}0121153\,\mathrm{nm^3}$.« -/
-theorem naloga_1_atom_fcc (a : ℝ) (ha : 0 < a) (h : Dotik KPloC a 0.1289) : |a ^ 3 - 0.048461| < 0.0000005 ∧ |(0.048461 : ℝ) / 4 - 0.0121153| ≤ 0.00000005 ∧ |a ^ 3 / 4 - 0.0121153| < 0.0000001 := by
+theorem naloga_1_atom_fcc (a : ℝ) (ha : 0 < a) (h : Dotik KPloC a 0.1289) : |a ^ 3 - 0.048461| < 0.0000005 ∧ |(0.048461 : ℝ) / 4 - 0.0121153| ≤ 0.00000005 ∧ |a ^ 3 / 4 - 0.0121153| < 0.00000005 := by
   have b := fe_f ha h
   have c := kub (by norm_num) b.1 b.2
   norm_num at c

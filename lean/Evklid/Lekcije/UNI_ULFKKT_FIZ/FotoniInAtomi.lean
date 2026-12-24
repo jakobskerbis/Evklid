@@ -752,13 +752,13 @@ theorem obrazci3 (h m₀ e₀ U v p l : ℝ) (f : Val h m₀ e₀ U v p l) (m n 
 
 example := obrazci3 _ _ _ _ _ _ _ (val_je (h := 1) (m := 2) (e₀ := 3) (U := 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)) 3 2 _ (crta.2 ⟨by norm_num, by norm_num, rfl⟩)
 
-/-- Primer 3, korak 1: kinetična energija elektrona pri 12,5 V v eV; pri vzbuditvi na nivo m ostane elektronu nenegativen preostanek.
+/-- Primer 3, korak 1: kinetična energija elektrona pri 12,5 V v eV; pri vzbuditvi na nivo m elektronu ostane razlika; ker ta ni negativna, vzbudi le nivoje do 12,5 eV nad osnovnim.
 trditev: UNI-ULFKKT-FIZ/fotoni-in-atomi#primer3-elektron
 besedilo: »Elektron prinese kinetično energijo $W_k = e_0U = 12{,}5\,\mathrm{eV}$; pri trku atomu preda le razliko dveh nivojev, preostanek obdrži.« -/
 theorem primer3_elektron (h m₀ v p l : ℝ) (f : Val h m₀ e0K 12.5 v p l) : 1 / 2 * m₀ * v ^ 2 / e0K = 12.5 ∧
-    ∀ (m : ℕ) (K : ℝ), Nivo 1 + 12.5 = Nivo m + K → K = 12.5 - (Nivo m - Nivo 1) := by
+    ∀ (m : ℕ) (K : ℝ), 0 ≤ K → Nivo 1 + 12.5 = Nivo m + K → K = 12.5 - (Nivo m - Nivo 1) ∧ Nivo m - Nivo 1 ≤ 12.5 := by
   have := konst.2.2.1
-  exact ⟨by rw [f.delo]; field_simp, fun m K e => by linarith⟩
+  exact ⟨by rw [f.delo]; field_simp, fun m K hK e => ⟨by linarith, by linarith⟩⟩
 
 example := primer3_elektron _ _ _ _ _ (val_je konst.1 konst.2.2.2.1 konst.2.2.1 (by norm_num))
 

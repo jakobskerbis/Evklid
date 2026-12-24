@@ -239,7 +239,7 @@ Trak iz zamrežene naravne gume z gostoto $920\,\mathrm{kg/m^3}$ ima povprečno 
 **Rešitev:**
 
 1. a) $T = 293{,}15\,\mathrm{K}$: $G = \rho RT/M_c = 920 \cdot 8{,}314 \cdot 293{,}15/5{,}0\,\mathrm{Pa} \approx 4{,}48 \cdot 10^5\,\mathrm{Pa}$; $E = 3G \approx 1{,}35\,\mathrm{MPa}$, okoli $156\,000$-krat manj kot jeklo.
-2. b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}84 \cdot 10^5\,\mathrm{Pa}$.
+2. b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}84 \cdot 10^5\,\mathrm{Pa}$ (z nezaokroženim $G$ dobimo $7{,}85 \cdot 10^5\,\mathrm{Pa}$).
 3. Napetost je glede na začetni presek, zato $F = \sigma S_0 = 7{,}85 \cdot 10^5\,\mathrm{Pa} \cdot 4{,}0 \cdot 10^{-6}\,\mathrm{m^2} \approx 3{,}14\,\mathrm{N}$. Linearni Hookov zakon ($E\varepsilon = 1{,}35\,\mathrm{MPa} \cdot 1{,}0$) bi dal napačno večjo silo, ker pri velikih raztezkih ne velja.
 4. c) $G$ je sorazmeren s $T$: $F_{60} = 3{,}14\,\mathrm{N} \cdot 333{,}15/293{,}15 \approx 3{,}57\,\mathrm{N}$, okoli $14\,\%$ več.
 5. d) $\Delta L = \alpha L\Delta T = 12 \cdot 10^{-6} \cdot 1{,}0 \cdot 40\,\mathrm{m} = 4{,}8 \cdot 10^{-4}\,\mathrm{m} = 0{,}48\,\mathrm{mm}$.

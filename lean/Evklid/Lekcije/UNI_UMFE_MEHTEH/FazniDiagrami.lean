@@ -175,7 +175,7 @@ besedilo: »med strjevanjem so hkrati L, $\alpha$ in $\beta$, torej $F = 2 - 3 +
 theorem naloga2_evtektik (F : ℕ) : Ravn 2 3 F ↔ (F : ℤ) = 2 - 3 + 1 ∧ F = 0 := by
   rw [gibbs_tri_faze.1]; omega
 
-/-- Naloga 2, korak 3: L in α, F = 1; na koncu tri faze, F = 0.
+/-- Naloga 2, korak 3: L in α, F = 1.
 trditev: UNI-UMFE-MEHTEH/fazni-diagrami#naloga2-interval
 besedilo: »najprej sta prisotni le L in $\alpha$, $F = 2 - 2 + 1 = 1$.« -/
 theorem naloga2_interval (F : ℕ) : Ravn 2 2 F ↔ (F : ℤ) = 2 - 2 + 1 ∧ F = 1 := by
@@ -641,14 +641,18 @@ example := naloga3_odgovor (c₀ := 0.6868) (Wα := 0.90) (WC := 0.10) ⟨by nor
 
 /-! ## Korak za korakom s številkami: jeklo z 0,4 % C -/
 
-/-- Korak 1: 900 °C je nad črto A₃ tega jekla; edina faza z deležem W in sestavo c ima po bilanci W = 1 in c = 0,4.
+/-- Korak 1: 900 °C je nad črto A₃ jekla z 0,4 % C; če je vsa masa m avstenit (masa druge faze je 0), je po masni bilanci njegov delež 1 in sestava 0,4 % C.
 trditev: UNI-UMFE-MEHTEH/fazni-diagrami#koraki-900
 besedilo: »*$900\,^\circ\mathrm{C}$:* ves avstenit, $W_\gamma = 1$, sestava $0{,}4\,\%$ C.« -/
-theorem koraki_900 {T W c : ℝ} (t : NaA3 0.4 T) (h1 : W = 1) (h2 : c * W = 0.4) : T < 900 ∧ W = 1 ∧ c = 0.4 := by
-  rw [(a3_iff (by norm_num) (by norm_num)).1 t]
-  exact ⟨by norm_num, h1, by rw [← h2, h1, mul_one]⟩
+theorem koraki_900 {T c cB m mγ : ℝ} (t : NaA3 0.4 T) (z : Zlitina c cB 0.4 m mγ 0) : T < 900 ∧ mγ / m = 1 ∧ c = 0.4 := by
+  obtain ⟨hm, a, b⟩ := z
+  obtain ⟨_, _, h⟩ := t
+  have e : mγ = m := by linarith
+  subst e
+  refine ⟨by norm_num at h; linarith, div_self hm.ne', ?_⟩
+  exact mul_right_cancel₀ hm.ne' (by linarith)
 
-example := koraki_900 (W := 1) (c := 0.4) ((a3_iff (by norm_num) (by norm_num)).2 rfl) rfl (by norm_num)
+example := koraki_900 (c := 0.4) (cB := 6.67) (m := 1) (mγ := 1) ((a3_iff (by norm_num) (by norm_num)).2 rfl) ⟨by norm_num, by norm_num, by norm_num⟩
 
 /-- Korak 2: temperatura prvega ferita.
 trditev: UNI-UMFE-MEHTEH/fazni-diagrami#koraki-a3
@@ -768,14 +772,15 @@ theorem kviz_ogljik {c W : ℝ} (s : Vzvod 0.022 0.77 c 0.30 W) :
 
 example := kviz_ogljik (c := 0.5456) (W := 0.70) ⟨by norm_num, by norm_num⟩
 
-/-- Kviz 5: pri 7 % Si, kar je manj od evtektičnih 12,6 % in več od sestave c_α trdne raztopine na osnovi aluminija (predpostavka, lekcija vrednosti ne
-pove), je delež primarne faze z leve strani pozitiven.
+/-- Kviz 5: 7 % Si je med največjo topnostjo 1,65 % in evtektično sestavo 12,6 %; delež primarne faze z leve strani diagrama (sestava 1,65 %) je po masni
+bilanci pozitiven.
 trditev: UNI-UMFE-MEHTEH/fazni-diagrami#kviz-alsi
 besedilo: »Zlitina je podevtektična in nad največjo topnostjo silicija v aluminiju ($1{,}65 < 7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.« -/
-theorem kviz_alsi {cα W We : ℝ} (hα : cα < 7) (s : Vzvod cα 12.6 7 W We) : (7 : ℝ) < 12.6 ∧ 0 < W := by
-  refine ⟨by norm_num, ?_⟩
-  rw [((vz_iff (by linarith)).1 s).1]; exact div_pos (by norm_num) (by linarith)
+theorem kviz_alsi {W We : ℝ} (s : Vzvod 1.65 12.6 7 W We) : (1.65 : ℝ) < 7 ∧ (7 : ℝ) < 12.6 ∧ 0 < W := by
+  obtain ⟨a, b⟩ := s
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  norm_num at b ⊢; linarith
 
-example := kviz_alsi (cα := 1.6) (by norm_num) (vz_je (by norm_num) _)
+example := kviz_alsi (vz_je (by norm_num) _)
 
 end Evklid.Lekcije.UNI_UMFE_MEHTEH.FazniDiagrami

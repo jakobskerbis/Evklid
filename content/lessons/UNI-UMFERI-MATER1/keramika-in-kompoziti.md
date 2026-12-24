@@ -166,7 +166,7 @@ $\sigma_\mathrm{c} = \frac{K_\mathrm{Ic}}{Y\sqrt{\pi a}}$, $a_\mathrm{c} = \frac
 
 1. Dolžina v metrih: $a = 5 \cdot 10^{-5}\,\mathrm{m}$; $\sqrt{\pi a} \approx 0{,}01253\,\mathrm{\sqrt{m}}$.
 2. Keramika: $\sigma_\mathrm{c} = \frac{4}{0{,}01253} \approx 319\,\mathrm{MPa}$.
-3. Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} \approx 2{,}04 \cdot 10^{-5}\,\mathrm{m} = 20\,\mu\mathrm{m}$.
+3. Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} \approx 2{,}04 \cdot 10^{-5}\,\mathrm{m} \approx 20\,\mu\mathrm{m}$.
 4. Jeklo: $\sigma_\mathrm{c} = \frac{50}{0{,}01253} \approx 3990\,\mathrm{MPa}$. To je več od meje tečenja jekla, zato se jeklo pri tej razpoki ne zlomi krhko, ampak se prej plastično deformira.
 5. Odgovor: ploščica se zlomi pri okoli $320\,\mathrm{MPa}$; za $500\,\mathrm{MPa}$ morajo biti vse razpoke krajše od približno $20\,\mu\mathrm{m}$. Pri keramiki je zato kontrola napak (polirane površine, merjenje razpok) del konstrukcije.
 
@@ -249,8 +249,8 @@ Za ojačitev nosilca potrebujemo enosmerni ogljik–epoksidni kompozit ($E_\math
 2. Gostota: $\rho = 1{,}8 \cdot 0{,}426 + 1{,}2 \cdot 0{,}574 \approx 1{,}456\,\mathrm{g/cm^3}$.
 3. (b) Vzdolž je deformacija za obe fazi enaka: $\varepsilon = \frac{500\,\mathrm{MPa}}{100\,000\,\mathrm{MPa}} = 0{,}005$.
 4. Napetost v vlaknih: $230\,000 \cdot 0{,}005 = 1150\,\mathrm{MPa}$; v matrici: $3500 \cdot 0{,}005 = 17{,}5\,\mathrm{MPa}$.
-5. Preizkus ravnotežja: $0{,}426 \cdot 1150 + 0{,}574 \cdot 17{,}5 = 500\,\mathrm{MPa}$.
-6. (c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} \approx 3{,}06 \cdot 10^{-4}\,\mathrm{m} = 0{,}31\,\mathrm{mm}$.
+5. Preizkus ravnotežja: $0{,}426 \cdot 1150 + 0{,}574 \cdot 17{,}5 \approx 500\,\mathrm{MPa}$.
+6. (c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} \approx 3{,}06 \cdot 10^{-4}\,\mathrm{m} \approx 0{,}31\,\mathrm{mm}$.
 7. Vlakna z $0{,}2\,\mathrm{mm}$ so krajša od $l_\mathrm{c}$, zato se nobeno vlakno ne obremeni do trdnosti; prej popusti meja.
 8. Odgovor: potrebno je $42{,}6\,\%$ vlaken, gostota $1{,}46\,\mathrm{g/cm^3}$; pri $500\,\mathrm{MPa}$ je $\varepsilon = 0{,}5\,\%$, vlakna nosijo $1150\,\mathrm{MPa}$, matrica le $17{,}5\,\mathrm{MPa}$. Kratka vlakna niso primerna, potrebna bi bila vsaj okoli $0{,}3\,\mathrm{mm}$ dolga, za dober izkoristek pa več (okoli $15 l_\mathrm{c}$).
 

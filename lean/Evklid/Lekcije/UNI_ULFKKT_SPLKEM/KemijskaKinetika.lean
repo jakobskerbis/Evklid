@@ -367,18 +367,18 @@ theorem naslednji_razpolovni {k c₀ T τ₁ τ₂ : ℝ} {c : ℝ → ℝ} (h :
 example := naslednji_razpolovni (T := 3) (τ₁ := 1) (τ₂ := 3) (j2 3 zero_le_one (c₀ := 1) one_pos) ⟨by norm_num, by norm_num⟩ ⟨by norm_num, by norm_num⟩ one_pos
   (by norm_num) (by norm_num)
 
-/-- Razpolovitvi istega reda m z isto konstanto k iz začetnih koncentracij c in d: razpolovna časa sta τ in σ. -/
+/-- Razpolovitvi istega reda m z isto konstanto k iz začetnih koncentracij c in d (poteka x na [0, T] in y na [0, S]): razpolovna časa sta τ in σ. -/
 def Dva (m : ℕ) (k c d τ σ : ℝ) : Prop :=
-  ∃ (T : ℝ) (x y : ℝ → ℝ), Kin m k c T x ∧ Kin m k d T y ∧ τ ∈ Icc 0 T ∧ σ ∈ Icc 0 T ∧ x τ = c / 2 ∧ y σ = d / 2
+  ∃ (T S : ℝ) (x y : ℝ → ℝ), Kin m k c T x ∧ Kin m k d S y ∧ τ ∈ Icc 0 T ∧ σ ∈ Icc 0 S ∧ x τ = c / 2 ∧ y σ = d / 2
 
 /-- Vsaka razpolovitev je nov začetek z manjšo koncentracijo (d < c): pri 1. redu je razpolovni čas enak, pri 2. redu daljši, pri 0. redu krajši.
 trditev: UNI-ULFKKT-SPLKEM/kemijska-kinetika#razpolovni-stalen
 besedilo: »Stalen je le pri 1. redu. Pri 2. redu se z vsakim razpolovom podaljša, pri 0. redu skrajša.« -/
 theorem razpolovni_stalen {k₀ k₁ k₂ c d τ₀ σ₀ τ₁ σ₁ τ₂ σ₂ : ℝ} (h0 : 0 < k₀) (h1 : 0 < k₁) (h2 : 0 < k₂) (hd : d < c) (r0 : Dva 0 k₀ c d τ₀ σ₀)
     (r1 : Dva 1 k₁ c d τ₁ σ₁) (r2 : Dva 2 k₂ c d τ₂ σ₂) : σ₁ = τ₁ ∧ τ₂ < σ₂ ∧ σ₀ < τ₀ := by
-  obtain ⟨T, x, y, a, b, ta, tb, e, f⟩ := r0
-  obtain ⟨T', x', y', a', b', ta', tb', e', f'⟩ := r1
-  obtain ⟨T'', x'', y'', a'', b'', ta'', tb'', e'', f''⟩ := r2
+  obtain ⟨T, S, x, y, a, b, ta, tb, e, f⟩ := r0
+  obtain ⟨T', S', x', y', a', b', ta', tb', e', f'⟩ := r1
+  obtain ⟨T'', S'', x'', y'', a'', b'', ta'', tb'', e'', f''⟩ := r2
   have p : 0 < d := c0_poz b (tb.1.trans tb.2)
   have q : 0 < c := p.trans hd
   rw [pol0 h0 a ta] at e
@@ -391,17 +391,17 @@ theorem razpolovni_stalen {k₀ k₁ k₂ c d τ₀ σ₀ τ₁ σ₁ τ₂ σ�
   · rw [e'', f'']; exact one_div_lt_one_div_of_lt (by positivity) (mul_lt_mul_of_pos_left hd h2)
   · rw [e, f]; exact div_lt_div_of_pos_right hd (by positivity)
 
-/-- Izpolnljivost: k = 1, koncentraciji 1,5 in 1.
+/-- Izpolnljivost: k = 1, koncentraciji 2 in 1 (druga razpolovitev je nadaljevanje prve).
 pomozno -/
-theorem dva_je : Dva 0 1 1.5 1 0.75 0.5 ∧ Dva 1 1 1.5 1 (log 2) (log 2) ∧ Dva 2 1 1.5 1 (2 / 3) 1 := by
+theorem dva_je : Dva 0 1 2 1 1 0.5 ∧ Dva 1 1 2 1 (log 2) (log 2) ∧ Dva 2 1 2 1 0.5 1 := by
   have l1 : log 2 ∈ Icc (0 : ℝ) 1 := ⟨by linarith [ln2.1], by linarith [ln2.2]⟩
-  have a := j1 1 1 (c₀ := 1.5) (by norm_num)
+  have a := j1 1 1 two_pos
   have b := j1 1 1 one_pos
-  have a2 := j2 (k := 1) 1 zero_le_one (c₀ := 1.5) (by norm_num)
+  have a2 := j2 (k := 1) 1 zero_le_one two_pos
   have b2 := j2 (k := 1) 1 zero_le_one one_pos
-  refine ⟨⟨0.8, _, _, j0 zero_le_one (by norm_num), j0 zero_le_one (by norm_num), ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, by norm_num, by norm_num⟩,
-    ⟨1, _, _, a, b, l1, l1, (pol1 one_pos a l1).2 (by simp), (pol1 one_pos b l1).2 (by simp)⟩,
-    ⟨1, _, _, a2, b2, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, by norm_num, by norm_num⟩⟩
+  refine ⟨⟨1.5, 0.75, _, _, j0 zero_le_one (by norm_num), j0 zero_le_one (by norm_num), ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, by norm_num, by norm_num⟩,
+    ⟨1, 1, _, _, a, b, l1, l1, (pol1 one_pos a l1).2 (by simp), (pol1 one_pos b l1).2 (by simp)⟩,
+    ⟨1, 1, _, _, a2, b2, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩, by norm_num, by norm_num⟩⟩
 
 example := razpolovni_stalen one_pos one_pos one_pos (by norm_num) dva_je.1 dva_je.2.1 dva_je.2.2
 
@@ -981,14 +981,14 @@ theorem p4_koncentracija {T : ℝ} {c : ℝ → ℝ} (hT : 1800 ≤ T) (h : Kin 
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | (rw [abs_lt]; constructor <;> linarith) | linarith
 example := p4_koncentracija le_rfl (j1 (5.0 * 10 ^ (-4 : ℤ)) 1800 (by norm_num))
 
-/-- Povzetek zakonov: 1. red z razpolovnim časom, neodvisnim od [A]₀; 2. red; razpolovni čas pri 0. redu.
+/-- Povzetek zakonov (vsak red na svojem časovnem intervalu): 1. red z razpolovnim časom, neodvisnim od [A]₀; 2. red; razpolovni čas pri 0. redu.
 trditev: UNI-ULFKKT-SPLKEM/kemijska-kinetika#povzetek-redi
 besedilo: »1. red: $[\mathrm{A}] = [\mathrm{A}]_0e^{-kt}$, $t_{1/2} = \ln 2/k$ (neodvisen od $[\mathrm{A}]_0$); 2. red: $1/[\mathrm{A}] = 1/[\mathrm{A}]_0 + kt$, $t_{1/2} = 1/(k[\mathrm{A}]_0)$; 0. red: $t_{1/2} = [\mathrm{A}]_0/(2k)$.« -/
-theorem povzetek_redi {k c₀ T : ℝ} {x y z : ℝ → ℝ} (hk : 0 < k) (h1 : Kin 1 k c₀ T x) (h2 : Kin 2 k c₀ T y) (h0 : Kin 0 k c₀ T z) :
-    (∀ t ∈ Icc 0 T, x t = c₀ * exp (-(k * t)) ∧ (x t = c₀ / 2 ↔ t = log 2 / k)) ∧ (∀ t ∈ Icc 0 T, 1 / y t = 1 / c₀ + k * t ∧ (y t = c₀ / 2 ↔ t = 1 / (k * c₀))) ∧
-    ∀ t ∈ Icc 0 T, z t = c₀ / 2 ↔ t = c₀ / (2 * k) :=
+theorem povzetek_redi {k c₀ T₀ T₁ T₂ : ℝ} {x y z : ℝ → ℝ} (hk : 0 < k) (h1 : Kin 1 k c₀ T₁ x) (h2 : Kin 2 k c₀ T₂ y) (h0 : Kin 0 k c₀ T₀ z) :
+    (∀ t ∈ Icc 0 T₁, x t = c₀ * exp (-(k * t)) ∧ (x t = c₀ / 2 ↔ t = log 2 / k)) ∧ (∀ t ∈ Icc 0 T₂, 1 / y t = 1 / c₀ + k * t ∧ (y t = c₀ / 2 ↔ t = 1 / (k * c₀))) ∧
+    ∀ t ∈ Icc 0 T₀, z t = c₀ / 2 ↔ t = c₀ / (2 * k) :=
   ⟨fun _ ht => ⟨r1 h1 ht, pol1 hk h1 ht⟩, fun _ ht => ⟨r2 h2 ht, pol2 hk h2 ht⟩, fun _ ht => pol0 hk h0 ht⟩
-example := (povzetek_redi (T := 1) one_pos (j1 1 1 two_pos) (j2 1 zero_le_one two_pos) (j0 zero_le_one (by norm_num))).2.2 1 ⟨zero_le_one, le_rfl⟩
+example := (povzetek_redi (T₀ := 1.5) one_pos (j1 1 10 two_pos) (j2 10 zero_le_one two_pos) (j0 zero_le_one (by norm_num))).2.2 1 ⟨by norm_num, by norm_num⟩
 
 /-! ## Naloga 1: 2 NO₂ → 2 NO + O₂ -/
 

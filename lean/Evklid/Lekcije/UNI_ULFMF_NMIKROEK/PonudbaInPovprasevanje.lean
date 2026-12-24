@@ -649,13 +649,30 @@ theorem naloga3_b {a b c d C P Q : ℝ} (hb : 0 < b) (hd : 0 < d) (h : Ravn (pov
 example := (naloga3_b (C := -150) (by norm_num) (by norm_num) trg).1 0 33 540 (by constructor <;> norm_num [povp, pon]) (by norm_num)
 example := (naloga3_b (C := -150) (by norm_num) (by norm_num) trg).2 (by norm_num)
 
-/-- Naloga 3 (c): nespremenjena cena in večja količina natanko pri enakih premikih obeh krivulj desno.
+/-- pomozno -/
+theorem premik_obeh {D' S' D S : ℝ → ℝ} (hD : StrictAnti D') (hS : StrictMono S') {P Q P₁ Q₁ : ℝ} (h : Ravn D S P Q) (h1 : Ravn D' S' P₁ Q₁) :
+    (P₁ = P ∧ Q < Q₁) ↔ (D' P - D P = S' P - S P ∧ 0 < D' P - D P) := by
+  obtain ⟨a, b⟩ := h; obtain ⟨a', b'⟩ := h1
+  constructor
+  · rintro ⟨rfl, k⟩; constructor <;> linarith
+  · rintro ⟨k, l⟩
+    have : P₁ = P := by
+      rcases lt_trichotomy P₁ P with q | q | q
+      · have := hD q; have := hS q; linarith
+      · exact q
+      · have := hD q; have := hS q; linarith
+    subst this; exact ⟨rfl, by linarith⟩
+
+/-- Naloga 3 (c): pri linearnih krivuljah nespremenjena cena in večja količina natanko pri enakih premikih obeh krivulj desno (ΔA = ΔC > 0). Splošno, za strogo padajoče novo povpraševanje
+in strogo naraščajočo novo ponudbo: natanko tedaj, ko sta pri stari ceni obe količini večji za enako pozitivno število.
 trditev: UNI-ULFMF-NMIKROEK/ponudba-in-povprasevanje#naloga3-c
 besedilo: »(c) Nespremenjena cena in večja količina: obe krivulji desno, in to za enako količino pri stari ceni. Pri linearnih krivuljah to pomeni $\Delta a = \Delta c$, saj je $P^* = \dfrac{a - c}{b + d}$ odvisna le od razlike $a - c$.« -/
 theorem naloga3_c {a b c d A C P Q P₁ Q₁ : ℝ} (hb : 0 < b) (hd : 0 < d) (h : Ravn (povp a b) (pon c d) P Q) (h1 : Ravn (povp (a + A) b) (pon (c + C) d) P₁ Q₁) :
-    (P₁ = P ∧ Q < Q₁ ↔ A = C ∧ 0 < A ∧ 0 < C) ∧ P = (a - c) / (b + d) ∧ P₁ = ((a + A) - (c + C)) / (b + d) := by
+    (P₁ = P ∧ Q < Q₁ ↔ A = C ∧ 0 < A ∧ 0 < C) ∧ P = (a - c) / (b + d) ∧ P₁ = ((a + A) - (c + C)) / (b + d) ∧
+      ∀ D S D' S' : ℝ → ℝ, StrictAnti D' → StrictMono S' → ∀ P Q P₁ Q₁, Ravn D S P Q → Ravn D' S' P₁ Q₁ →
+        (P₁ = P ∧ Q < Q₁ ↔ D' P - D P = S' P - S P ∧ 0 < D' P - D P) := by
   obtain ⟨-, e, f, -⟩ := premika_zn hb hd h h1
-  refine ⟨?_, ((rav (add_pos hb hd) _ _).1 h).1, ((rav (add_pos hb hd) _ _).1 h1).1⟩
+  refine ⟨?_, ((rav (add_pos hb hd) _ _).1 h).1, ((rav (add_pos hb hd) _ _).1 h1).1, fun D S D' S' hD hS P Q P₁ Q₁ h h1 => premik_obeh hD hS h h1⟩
   rw [e, f]
   constructor
   · rintro ⟨rfl, k⟩; rw [← add_mul] at k
@@ -663,6 +680,8 @@ theorem naloga3_c {a b c d A C P Q P₁ Q₁ : ℝ} (hb : 0 < b) (hd : 0 < d) (h
     exact ⟨rfl, this, this⟩
   · rintro ⟨rfl, k, -⟩; exact ⟨rfl, by positivity⟩
 example := naloga3_c (by norm_num) (by norm_num) trg trg_oba
+example := ((naloga3_c (by norm_num) (by norm_num) trg trg_oba).2.2.2 (povp 1200 20) (pon (-300) 30) (povp 1350 20) (pon (-150) 30) (fun x y h => by simp only [povp]; linarith)
+  (fun x y h => by simp only [pon]; linarith) 30 600 30 750 trg (by constructor <;> norm_num [povp, pon])).2 (by norm_num [povp, pon])
 
 /-! ## Drugače in Preveri se -/
 

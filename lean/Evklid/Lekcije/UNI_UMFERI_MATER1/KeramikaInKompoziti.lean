@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFERI-MATER1/keramika-in-kompoziti.md
-sha256: 36df8c2ebb6ca73817796ff62428b1eb41328a36a3d404cf7600e11449c542e4
+sha256: 6744949ff4023cb983aa6e0945e6592060afb6284835a5ed765eb619637a0c23
 Model: lomna žilavost K = Yσ√(πa) (naravni zakon, predpostavka) in koncentracija napetosti 2σ√(a/ρ). Enosmerni kompozit: linearno elastični fazi (Hookov zakon), vzdolž enaka deformacija in
 seštevanje sil po prerezih, prečno enaka napetost in seštevanje raztezkov plasti; mase in prostornine faz se seštejejo (brez por). Kratko vlakno: strižna napetost meje je po vsej dolžini vlakna
 enaka trdnosti meje, sila na meji je v ravnovesju s silo v prerezu na sredini vlakna. Koordinacijsko število je razbrano iz razpredelnice razmerij polmerov, meje so izračunane iz dotika
@@ -276,7 +276,7 @@ theorem ac_meji : 2.035e-5 < ac 4 1 500 ∧ ac 4 1 500 < 2.0375e-5 := by
 
 /-- Dopustna dolžina razpoke pri 500 MPa.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-2-dolzina
-besedilo: »Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} \approx 2{,}04 \cdot 10^{-5}\,\mathrm{m} = 20\,\mu\mathrm{m}$.« -/
+besedilo: »Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} \approx 2{,}04 \cdot 10^{-5}\,\mathrm{m} \approx 20\,\mu\mathrm{m}$.« -/
 theorem primer_2_dolzina : (4 : ℝ) / 500 = 0.008 ∧ ac 4 1 500 = 0.008 ^ 2 / π ∧ |ac 4 1 500 - 2.04e-5| < 0.005e-5 ∧ |ac 4 1 500 - 20e-6| < 0.5e-6 := by
   have h := ac_meji
   refine ⟨by norm_num, by rw [ac]; field_simp; norm_num, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [h.1, h.2]
@@ -309,16 +309,16 @@ example := (primer_2_odgovor.2.1 1e-5 (by norm_num)).2 (le_trans (by norm_num) a
 
 /-! ## Primer 3: ogljik in epoksid -/
 
-/-- Trije obrazci: modula iz enake deformacije oziroma enake napetosti (deleža V in 1 − V) in gostota.
+/-- Trije obrazci: modula iz enake deformacije oziroma enake napetosti (deleža V in 1 − V) in gostota iz seštevka mas obeh faz v kompozitu s prostornino U.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-3-obrazci
 besedilo: »$E_\parallel = E_\mathrm{v}V_\mathrm{v} + E_\mathrm{m}V_\mathrm{m}$; $\frac{1}{E_\perp} = \frac{V_\mathrm{v}}{E_\mathrm{v}} + \frac{V_\mathrm{m}}{E_\mathrm{m}}$; $\rho = \rho_\mathrm{v}V_\mathrm{v} + \rho_\mathrm{m}V_\mathrm{m}$« -/
-theorem primer_3_obrazci (Ev Em ρv ρm V E₁ E₂ ρ ε σ : ℝ) (hε : ε ≠ 0) (hσ : σ ≠ 0) (h1 : E₁ * ε = Ev * ε * V + Em * ε * (1 - V)) (h2 : σ / E₂ = V * (σ / Ev) + (1 - V) * (σ / Em))
-    (h3 : ρ * 1 = ρv * V + ρm * (1 - V)) : E₁ = Ev * V + Em * (1 - V) ∧ 1 / E₂ = V / Ev + (1 - V) / Em ∧ ρ = ρv * V + ρm * (1 - V) := by
-  refine ⟨mul_right_cancel₀ hε (by linarith), mul_left_cancel₀ hσ ?_, by linarith⟩
+theorem primer_3_obrazci (Ev Em ρv ρm V E₁ E₂ ρ ε σ U : ℝ) (hε : ε ≠ 0) (hσ : σ ≠ 0) (hU : 0 < U) (h1 : E₁ * ε = Ev * ε * V + Em * ε * (1 - V)) (h2 : σ / E₂ = V * (σ / Ev) + (1 - V) * (σ / Em))
+    (h3 : ρ * U = ρv * (V * U) + ρm * ((1 - V) * U)) : E₁ = Ev * V + Em * (1 - V) ∧ 1 / E₂ = V / Ev + (1 - V) / Em ∧ ρ = ρv * V + ρm * (1 - V) := by
+  refine ⟨mul_right_cancel₀ hε (by linarith), mul_left_cancel₀ hσ ?_, mul_right_cancel₀ hU.ne' (by linarith)⟩
   calc _ = σ / E₂ := by ring
     _ = _ := by rw [h2]; ring
 
-example := primer_3_obrazci 2 6 1.8 1.2 0.5 4 3 1.5 1 12 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := primer_3_obrazci 2 6 1.8 1.2 0.5 4 3 1.5 1 12 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Delež matrice.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-3-matrica
@@ -482,7 +482,7 @@ example := naloga_1_napetosti 0.005 (by norm_num)
 
 /-- Preizkus: z zaokroženima deležema približno, z natančnim deležem natanko 500 MPa.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#naloga-1-ravnotezje
-besedilo: »Preizkus ravnotežja: $0{,}426 \cdot 1150 + 0{,}574 \cdot 17{,}5 = 500\,\mathrm{MPa}$.« -/
+besedilo: »Preizkus ravnotežja: $0{,}426 \cdot 1150 + 0{,}574 \cdot 17{,}5 \approx 500\,\mathrm{MPa}$.« -/
 theorem naloga_1_ravnotezje (V : ℝ) (h : Epar 230 3.5 V = 100) : |(0.426 : ℝ) * 1150 + 0.574 * 17.5 - 500| < 0.5 ∧ V * 1150 + (1 - V) * 17.5 = 500 := by
   refine ⟨by norm_num [abs_lt], ?_⟩
   rw [Epar] at h; linarith
@@ -491,7 +491,7 @@ example := naloga_1_ravnotezje ((100 - 3.5) / (230 - 3.5)) (by norm_num [Epar])
 
 /-- Kritična dolžina.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#naloga-1-kriticna
-besedilo: »(c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} \approx 3{,}06 \cdot 10^{-4}\,\mathrm{m} = 0{,}31\,\mathrm{mm}$.« -/
+besedilo: »(c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} \approx 3{,}06 \cdot 10^{-4}\,\mathrm{m} \approx 0{,}31\,\mathrm{mm}$.« -/
 theorem naloga_1_kriticna : IsLeast {l | doseze 3500 7e-6 40 l} (3500 * 7e-6 / (2 * 40)) ∧ |(3500 : ℝ) * 7e-6 / (2 * 40) - 3.06e-4| < 0.005e-4 ∧ |(3500 : ℝ) * 7e-6 / (2 * 40) * 1000 - 0.31| < 0.005 :=
   ⟨kriticna_dolzina _ _ _ (by norm_num) (by norm_num), by norm_num [abs_lt], by norm_num [abs_lt]⟩
 

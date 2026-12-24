@@ -11,6 +11,7 @@ Vodik: E_n = −2,179·10⁻¹⁸/n² (J), h = 6,626·10⁻³⁴, c = 2,998·10�
 »≈« in »=« pri zaokroženih vrednostih sta dokazana z mejo pol enote zadnjega zapisanega mesta.
 Ni v Leanu: zakaj zakoni veljajo (Schrödingerjeva enačba in ločitev spremenljivk, izpeljava kvantnih števil in E_n, antisimetričnost, izmenjalna
 energija, senčenje in Z_ef, energije podlupin, stabilnost d⁵ in d¹⁰, zakaj 4s odide pred 3d); načelo nedoločenosti in de Brogliejeva valovna dolžina;
+da so spini nesparjenih elektronov vzporedni (dokazano je le njihovo število);
 oblike orbital in da je vozlov res n − 1 (dokazana je le delitev na kotne in radialne); velikost jedra in atoma; magnetne lastnosti kot poskus (paramagneten
 = ima nesparjene elektrone); barve, ognjemet, AAS, EPR; risbe; besedila nalog in vprašanja.
 -/

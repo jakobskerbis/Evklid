@@ -405,10 +405,6 @@ theorem stiskanje {ι : Type} [Fintype ι] (ν c : ι → ℝ) (K s : ℝ) (hs :
 
 example := stiskanje (![-1, 2]) (fun _ => 1) 1 2 (by norm_num) (fun _ => by norm_num) (by simp [Kv])
 
-/-- Elementi v reakcijah lekcije. -/
-inductive El | C | O | N | H
-  deriving DecidableEq
-
 /-- Razlika plinastih molekul: seštejemo stehiometrična števila le pri plinih (`true`). -/
 def deltaN (r : List (ℤ × Bool)) : ℤ := (r.map fun p => if p.2 then p.1 else 0).sum
 

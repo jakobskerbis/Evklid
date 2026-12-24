@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MATINZ/polimeri.md
-sha256: f7a3808c7e79c485f64032ceca933e118797db41d8fab548bb5f496a4d9af3a0
+sha256: 0f8bc4e3b0d1e339cf36ce19bcd71843c9b8a8ea11e58f46e5331e8c325a68d3
 Model: vzorec polimera je končna množica razredov verig; N i > 0 je število (ali množina) verig, M i > 0 njihova molska masa (`Vzorec`); deleža x, w in povprečji Mn, Mw so definirani kot v
 lekciji. Molske mase so vsote po atomih enote (g/mol). Kristaliničnost izhaja iz seštevanja prostornin obeh faz. Guma: prosta energija idealnega zamreženega elastomera na enoto prostornine
 (`energija`) je −T-krat entropija verig, −R/2·(tr FᵀF − 3) na mol verig, ρ/M_c molov verig na prostornino; napetosti sta odvoda te energije po strigu in raztezku. Stena cevi je kolobar
@@ -333,10 +333,10 @@ besedilo: »Ponavljajoča enota PE je $\mathrm{C_2H_4}$: $M_0 = 2 \cdot 12{,}011
 theorem primer_1_enota_pe : CH2 + CH2 = mol 2 4 0 0 0 ∧ molska (mol 2 4 0 0 0) = 2 * 12.011 + 4 * 1.008 ∧ molska (mol 2 4 0 0 0) = 28.054 := by
   refine ⟨by funext e; cases e <;> rfl, ?_, ?_⟩ <;> norm_num [molska, mol, A]
 
-/-- Stopnja polimerizacije PE (na desetice).
+/-- Stopnja polimerizacije PE (na enoto natančno).
 trditev: UNI-ULFKKT-MATINZ/polimeri#primer-1-pe
 besedilo: »$n_\mathrm{PE} = 140\,000/28{,}054 \approx 4990$.« -/
-theorem primer_1_pe (n : ℝ) (h : 140000 = n * molska (mol 2 4 0 0 0)) : n = 140000 / 28.054 ∧ |n - 4990| < 5 := by
+theorem primer_1_pe (n : ℝ) (h : 140000 = n * molska (mol 2 4 0 0 0)) : n = 140000 / 28.054 ∧ |n - 4990| < 0.5 := by
   rw [primer_1_enota_pe.2.2] at h
   have e : n = 140000 / 28.054 := by rw [eq_div_iff (by norm_num)]; exact h.symm
   exact ⟨e, by rw [e]; norm_num [abs_lt]⟩
@@ -624,11 +624,11 @@ trditev: UNI-ULFKKT-MATINZ/polimeri#naloga-1-modula
 besedilo: »$T = 293{,}15\,\mathrm{K}$: $G = \rho RT/M_c = 920 \cdot 8{,}314 \cdot 293{,}15/5{,}0\,\mathrm{Pa} \approx 4{,}48 \cdot 10^5\,\mathrm{Pa}$; $E = 3G \approx 1{,}35\,\mathrm{MPa}$« -/
 theorem naloga_1_modula : (20 : ℝ) + 273.15 = 293.15 ∧ G20 = 920 * 8.314 * 293.15 / 5.0 ∧ |G20 - 4.48e5| < 0.005e5 ∧ |3 * G20 - 1.35e6| < 0.005e6 := by norm_num [G20, abs_lt]
 
-/-- Napetost pri dvakratni dolžini z nezaokroženim G; z G = 4,48·10⁵ Pa je račun 7,84·10⁵ Pa (odmik 0,01·10⁵).
+/-- Napetost pri dvakratni dolžini: z zaokroženim G = 4,48·10⁵ Pa je natanko 7,84·10⁵ Pa, z nezaokroženim G približno 7,85·10⁵ Pa.
 trditev: UNI-ULFKKT-MATINZ/polimeri#naloga-1-napetost
-besedilo: »b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}84 \cdot 10^5\,\mathrm{Pa}$.« -/
-theorem naloga_1_napetost : (2.0 : ℝ) - 1 / 2.0 ^ 2 = 2.0 - 0.25 ∧ (2.0 : ℝ) - 0.25 = 1.75 ∧ |G20 * (2.0 - 1 / 2.0 ^ 2) - 7.85e5| < 0.005e5 ∧ |(4.48e5 : ℝ) * 1.75 - 7.85e5| ≤ 0.01e5 := by
-  norm_num [G20, abs_lt, abs_le]
+besedilo: »b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}84 \cdot 10^5\,\mathrm{Pa}$ (z nezaokroženim $G$ dobimo $7{,}85 \cdot 10^5\,\mathrm{Pa}$).« -/
+theorem naloga_1_napetost : (2.0 : ℝ) - 1 / 2.0 ^ 2 = 2.0 - 0.25 ∧ (2.0 : ℝ) - 0.25 = 1.75 ∧ |G20 * (2.0 - 1 / 2.0 ^ 2) - 7.85e5| < 0.005e5 ∧ (4.48e5 : ℝ) * 1.75 = 7.84e5 := by
+  norm_num [G20, abs_lt]
 
 /-- Sila iz napetosti in začetnega preseka 4,0 mm²; linearni zakon z raztezkom 1 bi dal večjo.
 trditev: UNI-ULFKKT-MATINZ/polimeri#naloga-1-sila
@@ -723,7 +723,7 @@ example := carothers 1000 10 0.99 (by norm_num) (by norm_num) (by norm_num)
 /-- Stopnja polimerizacije polipropilena; množenje da 8,8·10⁶, deljenje še z 2 okoli 2500.
 trditev: UNI-ULFKKT-MATINZ/polimeri#kviz-pp
 besedilo: »$n = M_n/M_0 = 210\,000/42{,}08 \approx 4990$, torej okoli $5000$ enot.« -/
-theorem kviz_pp (n : ℝ) (h : 210000 = n * 42.08) : n = 210000 / 42.08 ∧ |n - 4990| < 5 ∧ |n - 5000| < 50 ∧ |(210000 : ℝ) * 42.08 - 8.8e6| < 0.05e6 ∧ |n / 2 - 2500| < 50 := by
+theorem kviz_pp (n : ℝ) (h : 210000 = n * 42.08) : n = 210000 / 42.08 ∧ |n - 4990| < 0.5 ∧ |n - 5000| < 50 ∧ |(210000 : ℝ) * 42.08 - 8.8e6| < 0.05e6 ∧ |n / 2 - 2500| < 50 := by
   have e : n = 210000 / 42.08 := by rw [eq_div_iff (by norm_num)]; exact h.symm
   rw [e]; norm_num [abs_lt]
 

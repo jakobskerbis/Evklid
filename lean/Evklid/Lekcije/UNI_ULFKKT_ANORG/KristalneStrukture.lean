@@ -552,14 +552,16 @@ besedilo: »Na sliki fcc je 14 krogel, zato »$Z = 14$«. Napaka: oglišča in p
 theorem stetje_krogel : (Finset.univ.filter fun p : Cel => Fcc (tc p)).card = 14 ∧ Z Fcc = 4 ∧ Z Fcc ≠ 14 := by
   refine ⟨by decide +kernel, z_fcc, by rw [z_fcc]; norm_num⟩
 
-/-- Pogoste napake: povečava vseh atomov (in s tem celice) za faktor t ≠ 0 gostote zloga ne spremeni.
+/-- Pogoste napake: povečava vseh atomov (in s tem celice) za faktor t ≠ 0 gostote zloga ne spremeni, gostoto snovi pri isti molski masi pa deli s t³.
 trditev: UNI-ULFKKT-ANORG/kristalne-strukture#vecji-atomi
 besedilo: »$r$ se v $f$ pokrajša. Prav: $f$ določa le geometrija celice; velikost atomov vpliva na gostoto $\rho$, ne na $f$.« -/
-theorem vecji_atomi (Z r a : ℝ) {t : ℝ} (ht : t ≠ 0) : zlog Z (t * r) (t * a) = zlog Z r a := by
-  unfold zlog
-  rw [mul_pow, mul_pow, show Z * (4 / 3 * π * (t ^ 3 * r ^ 3)) = t ^ 3 * (Z * (4 / 3 * π * r ^ 3)) by ring, mul_div_mul_left _ _ (pow_ne_zero 3 ht)]
+theorem vecji_atomi (Z M r a : ℝ) {t : ℝ} (ht : t ≠ 0) : zlog Z (t * r) (t * a) = zlog Z r a ∧ ro Z M (t * a) = ro Z M a / t ^ 3 := by
+  constructor
+  · unfold zlog
+    rw [mul_pow, mul_pow, show Z * (4 / 3 * π * (t ^ 3 * r ^ 3)) = t ^ 3 * (Z * (4 / 3 * π * r ^ 3)) by ring, mul_div_mul_left _ _ (pow_ne_zero 3 ht)]
+  · unfold ro; rw [mul_pow, mul_comm (t ^ 3), div_div]
 
-example := vecji_atomi 4 1 3 (t := 2) (by norm_num)
+example := vecji_atomi 4 60 1 3 (t := 2) (by norm_num)
 
 /-! ## Gostota snovi in uklon -/
 
@@ -638,17 +640,20 @@ theorem razmik_ravnin {h k l a : ℝ} (ha : 0 < a) (hk : 0 < h ^ 2 + k ^ 2 + l ^
 
 example := razmik_ravnin (h := 1) (k := 1) (l := 0) (a := 2) (by norm_num) (by norm_num)
 
-/-- Za izpit: Braggov zakon in razmik ravnin skupaj dasta sin²θ = (nλ/2a)²(h² + k² + l²).
+/-- Za izpit: d je razmik sosednjih ravnin hx + ky + lz = m·a (najmanjša razdalja točk ravnine m = 1 od izhodišča, ki leži na ravnini m = 0); enak je
+a/√(h² + k² + l²), skupaj z Braggovim zakonom pa da sin²θ = (nλ/2a)²(h² + k² + l²).
 trditev: UNI-ULFKKT-ANORG/kristalne-strukture#bragg-razmik
 besedilo: »$d_{hkl} = a/\sqrt{h^2+k^2+l^2}$.« -/
-theorem bragg_razmik {n Λ d θ a h k l : ℝ} (ha : 0 < a) (hk : 0 < h ^ 2 + k ^ 2 + l ^ 2) (hd : d = a / √(h ^ 2 + k ^ 2 + l ^ 2))
-    (b : n * Λ = 2 * d * sin θ) : sin θ ^ 2 = (n * Λ / (2 * a)) ^ 2 * (h ^ 2 + k ^ 2 + l ^ 2) := by
+theorem bragg_razmik {n Λ d θ a h k l : ℝ} (ha : 0 < a) (hk : 0 < h ^ 2 + k ^ 2 + l ^ 2)
+    (hd : IsLeast {d : ℝ | ∃ x y z, h * x + k * y + l * z = a ∧ d = √(x ^ 2 + y ^ 2 + z ^ 2)} d) (b : n * Λ = 2 * d * sin θ) :
+    d = a / √(h ^ 2 + k ^ 2 + l ^ 2) ∧ sin θ ^ 2 = (n * Λ / (2 * a)) ^ 2 * (h ^ 2 + k ^ 2 + l ^ 2) := by
+  have hd := hd.unique (razmik_ravnin ha hk)
   have s : 0 < √(h ^ 2 + k ^ 2 + l ^ 2) := Real.sqrt_pos.2 hk
   have e : sin θ = n * Λ / (2 * a) * √(h ^ 2 + k ^ 2 + l ^ 2) := by rw [b, hd]; field_simp
-  rw [e, mul_pow, Real.sq_sqrt hk.le]
+  exact ⟨hd, by rw [e, mul_pow, Real.sq_sqrt hk.le]⟩
 
-example := bragg_razmik (n := 1) (Λ := 2 * (1 / √(1 ^ 2 + 0 ^ 2 + 0 ^ 2)) * sin 1) (θ := 1) (a := 1) (h := 1) (k := 0) (l := 0) one_pos (by norm_num) rfl
-  (by ring)
+example := bragg_razmik (n := 1) (Λ := 2 * (1 / √(1 ^ 2 + 0 ^ 2 + 0 ^ 2)) * sin 1) (θ := 1) (a := 1) (h := 1) (k := 0) (l := 0) one_pos (by norm_num)
+  (razmik_ravnin one_pos (by norm_num)) (by ring)
 
 /-! ## Ionski kristali -/
 
@@ -1248,10 +1253,13 @@ theorem hcp {a h c : ℝ} (ha : 0 < a) (hh : 0 < h) (h1 : (a / 2) ^ 2 + (a * √
 example := hcp (a := 1) (h := √(2 / 3)) one_pos (by positivity)
   (by rw [Real.sq_sqrt (by norm_num), show (1 * √3 / 6) ^ 2 = √3 ^ 2 / 36 by ring, Real.sq_sqrt (by norm_num)]; norm_num) rfl
 
-/-- Izbirno pravilo za bcc: val, sipan na sredinskem atomu, ima glede na oglišče razliko faz π(h + k + l); pri lihi vsoti se valova izničita, pri sodi ne.
+/-- Izbirno pravilo za bcc: val, sipan na sredinskem atomu (½, ½, ½), ima glede na oglišče razliko faz 2π(h/2 + k/2 + l/2); pri lihi vsoti h + k + l se
+valova izničita, pri sodi ne.
 trditev: UNI-ULFKKT-ANORG/kristalne-strukture#izbirno-bcc
 besedilo: »Pri bcc se odboji z lihim $h + k + l$ izničijo, ker sredinski atom leži na pol poti med ravninami in sipa v protifazi.« -/
-theorem izbirno_bcc (n : ℤ) : (Odd n ↔ ∀ t : ℝ, cos t + cos (t + π * n) = 0) := by
+theorem izbirno_bcc (h k l : ℤ) : Odd (h + k + l) ↔ ∀ t : ℝ, cos t + cos (t + 2 * π * (h * (1 / 2) + k * (1 / 2) + l * (1 / 2))) = 0 := by
+  rw [show 2 * π * ((h : ℝ) * (1 / 2) + k * (1 / 2) + l * (1 / 2)) = π * ((h + k + l : ℤ) : ℝ) by push_cast; ring]
+  generalize h + k + l = n
   constructor
   · rintro ⟨k, rfl⟩ t
     rw [show t + π * ((2 * k + 1 : ℤ) : ℝ) = t + π + k * (2 * π) by push_cast; ring, cos_add_int_mul_two_pi, cos_add_pi]; ring

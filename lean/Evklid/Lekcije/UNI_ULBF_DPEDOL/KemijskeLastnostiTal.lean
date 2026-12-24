@@ -283,16 +283,19 @@ besedilo: »$0{,}9487 \cdot 5 + 0{,}0513 \cdot 200 \approx 15{,}0$.« -/
 theorem primer3_kontrola : |0.9487 * 5 + 0.0513 * 200 - 15.0| < (0.05 : ℝ) ∧ |10 / 195 - 0.0513| < (0.00005 : ℝ) ∧ (1 - 0.0513 : ℝ) = 0.9487 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num [abs_lt]
 
-/-- Primer 4, obrazci: ion Ca²⁺ ima naboj 2, zato je naboja dvakrat toliko kot ionov; masa Ca na kilogram je n·M, masa tal je prostornina plasti krat gostota, vse skupaj da maso kalcija v plasti.
+/-- Primer 4, obrazci: ion Ca²⁺ ima naboj 2, zato je naboja dvakrat toliko kot ionov; masa Ca na kilogram in masa tal sledita iz definicij molske mase (M = m/n) in gostote (ρ = m_tal/V, V = A·h),
+vse skupaj da maso kalcija v plasti.
 trditev: UNI-ULBF-DPEDOL/kemijske-lastnosti-tal#primer4-obrazci
 besedilo: »$n_\mathrm{Ca} = \dfrac{n(+)}{2}$, $m_\mathrm{Ca} = n_\mathrm{Ca} \cdot M$, $m_\mathrm{tal} = A \cdot h \cdot \rho$« -/
-theorem primer4_obrazci (np n m M A h ρ mt : ℝ) (e : np = skupaj [(1, Ca2)] .q * n) (hm : m = n * M) (ht : mt = (A * h) * ρ) :
-    n = np / 2 ∧ m = np / 2 * M ∧ mt = A * h * ρ ∧ mt * m = A * h * ρ * (np / 2 * M) := by
-  have k : skupaj [(1, Ca2)] .q = 2 := by decide
-  rw [k] at e; push_cast at e
-  have : n = np / 2 := by rw [e]; ring
-  exact ⟨this, by rw [hm, this], ht, by rw [ht, hm, this]⟩
-example := primer4_obrazci 0.08 0.04 1.6032 40.08 10000 0.2 1300 2600000 (by norm_num [skupaj, Ca2]) (by norm_num) (by norm_num)
+theorem primer4_obrazci (np n m M A h ρ V mt : ℝ) (hn : 0 < n) (hV : 0 < V) (e : np = skupaj [(1, Ca2)] .q * n) (hM : M = m / n) (hA : V = A * h) (hρ : ρ = mt / V) :
+    n = np / 2 ∧ m = n * M ∧ mt = A * h * ρ ∧ mt * m = A * h * ρ * (np / 2 * M) := by
+  have q : skupaj [(1, Ca2)] .q = 2 := by decide
+  rw [q] at e; push_cast at e
+  have a1 : n = np / 2 := by linarith
+  have a2 : m = n * M := by rw [hM]; field_simp
+  have a3 : mt = A * h * ρ := by rw [hρ, ← hA]; field_simp
+  exact ⟨a1, a2, a3, by rw [← a3, a2, ← a1]⟩
+example := primer4_obrazci 0.08 0.04 1.6032 40.08 10000 0.2 1300 2000 2600000 (by norm_num) (by norm_num) (by norm_num [skupaj, Ca2]) (by norm_num) (by norm_num) (by norm_num)
 
 /-- Primer 4, korak 1: n cmol Ca²⁺ na kg nosi 2n cmol(+); 1 cmol = 0,01 mol.
 trditev: UNI-ULBF-DPEDOL/kemijske-lastnosti-tal#primer4-mnozina

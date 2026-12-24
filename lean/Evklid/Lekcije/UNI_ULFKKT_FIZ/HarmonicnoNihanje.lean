@@ -54,8 +54,6 @@ structure Vsiljeno (m k b F w : ℝ) (x v a : ℝ → ℝ) : Prop where
   hx : ∀ t, HasDerivAt x (v t) t
   hv : ∀ t, HasDerivAt v (a t) t
   N : ∀ t, m * a t = -k * x t - b * v t + F * cos (w * t)
-def NihajniCas (m k T : ℝ) : Prop := ∀ x v a : ℝ → ℝ, VzmetnoNihanje m k x v a → (x 0 ≠ 0 ∨ v 0 ≠ 0) →
-  IsLeast {T | 0 < T ∧ ∀ t, x (t + T) = x t} T
 /-- Enačba dušenega nihanja po deljenju z maso. -/
 structure DusEn (β w₀ : ℝ) (x v a : ℝ → ℝ) : Prop where
   hx : ∀ t, HasDerivAt x (v t) t
@@ -1164,7 +1162,8 @@ example := (nadkriticno_dusenje 5 4 _ _ _ (by norm_num) (by norm_num) prica54 (O
 (β/ω₀)²; odvod energije je moč upora F_u v = −b v² ≤ 0.
 trditev: UNI-ULFKKT-FIZ/harmonicno-nihanje#razpolovni-cas
 besedilo: »Pri šibkem dušenju se amplituda v času $t_{1/2} = \ln 2/\beta$ razpolovi. Ker je navadno $\beta \ll \omega_0$, se krožna frekvenca zaradi dušenja skoraj ne spremeni. Energija vedno pojema, ker je moč sile upora $\dot{W} = F_uv = -bv^2 \le 0$.« -/
-theorem razpolovni_cas (β w₀ A T m k b : ℝ) (x v a : ℝ → ℝ) (hA : 0 < A) (hβ : 0 < β) (hw : β < w₀) (h : Duseno m k b x v a) :
+theorem razpolovni_cas (β w₀ A T m k b : ℝ) (x v a : ℝ → ℝ) (hA : 0 < A) (hβ : 0 < β) (hw : β < w₀) (_hb : β = b / (2 * m)) (_h0 : w₀ = om k m)
+    (h : Duseno m k b x v a) :
     (A * exp (-(β * T)) = A / 2 ↔ T = log 2 / β) ∧ √(w₀ ^ 2 - β ^ 2) < w₀ ∧ (w₀ - √(w₀ ^ 2 - β ^ 2)) / w₀ ≤ (β / w₀) ^ 2 ∧
       (∀ t, HasDerivAt (fun t => 1 / 2 * m * v t ^ 2 + 1 / 2 * k * x t ^ 2) (-b * v t * v t) t ∧ -b * v t * v t = -b * v t ^ 2) ∧
       (0 ≤ b → ∀ t, -b * v t ^ 2 ≤ 0) := by
@@ -1189,7 +1188,7 @@ theorem prica_dus : Duseno 1 25 6 (fun t => exp (-3 * t) * cos (4 * t)) (fun t =
     (fun t => exp (-3 * t) * ((3 ^ 2 - 4 ^ 2) * cos (4 * t) + 2 * 3 * 4 * sin (4 * t))) :=
   ⟨(dus_prica 3 4).1, (dus_prica 3 4).2, fun t => by ring⟩
 
-example := (razpolovni_cas 3 5 1 1 1 25 6 _ _ _ (by norm_num) (by norm_num) (by norm_num) prica_dus).2.2.2.2 (by norm_num) 0
+example := (razpolovni_cas 3 5 1 1 1 25 6 _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by unfold om; rw [div_one]; exact (koren_je (by norm_num) (by norm_num)).symm) prica_dus).2.2.2.2 (by norm_num) 0
 
 /-- Amplituda vsiljenega nihanja po obrazcu lekcije. -/
 noncomputable def vamp (F m β w₀ w : ℝ) : ℝ := F / m / √((w₀ ^ 2 - w ^ 2) ^ 2 + 4 * β ^ 2 * w ^ 2)
