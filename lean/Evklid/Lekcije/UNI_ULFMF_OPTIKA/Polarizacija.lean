@@ -7,7 +7,8 @@ linearno polariziranega dela (jakosti se seštejeta, dela nista skladna). Maluso
 zveznost tangencialnih komponent E in H na meji (`MejaS`, `MejaP`, µ = 1); Fresnelovi razmerji in Brewstrov zakon sta izpeljana. Na ploščicah se tok ohranja (kar se ne odbije, gre naprej).
 »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta, »okoli« s povedano mejo.
 Ni v Leanu: kaj svetloba je in da je naravna svetloba nepolarizirana; zvok nima polarizacije; zgradba folije, sevanje dipolov, sipanje na nebu, dvolomnost kristalov (lomna količnika sta
-podatka); polarizacijska očala in lega Sonca; LCD, fotoelastičnost, saharimetrija; besedila nalog, vprašanj in risbi.
+podatka); polarizacijska očala in lega Sonca; da je odbita svetloba blizu Brewstrovega kota skoraj povsem polarizirana
+(dokazano je pri samem kotu); da krožno polarizirano svetlobo od nepolarizirane loči šele četrtvalna ploščica; LCD, fotoelastičnost, saharimetrija; besedila nalog, vprašanj in risbi.
 -/
 module
 
@@ -551,7 +552,7 @@ theorem brew_obst (n₁ n₂ : ℝ) (h1 : 0 < n₁) (h2 : 0 < n₂) : Odboj n₁
   refine ⟨rfl, ?_⟩; field_simp; ring
 example := fresnel_s 1 1.5 _ _ _ _ o_vz (s_vz _ _ _ _ o_vz)
 example := brewster 1 1.5 _ _ _ _ o_vz p_vz (by norm_num)
-/-- Navpični vpad ni izjema: pogoj na cos(θ₁ + θ₂) velja za θ₁ = θ₂ = 30°.
+/-- Zgled z enakima snovema pri 30°: ni odboja in cos(θ₁ + θ₂) ≠ 0.
 pomozno -/
 theorem o_30 : Odboj 1 1 30 30 ∧ MejaP 1 1 30 30 0 1 ∧ cos (st (30 + 30)) ≠ 0 :=
   ⟨⟨one_pos, one_pos, by norm_num, by norm_num, by norm_num, by norm_num, rfl⟩, ⟨by norm_num, by ring⟩, by rw [show (30 : ℝ) + 30 = 60 by norm_num, c60]; norm_num⟩
@@ -575,7 +576,7 @@ theorem s_mocneje (n₁ n₂ x y rs ts rp tp : ℝ) (o : Odboj n₁ n₂ x y) (h
 example := s_mocneje 1 1.5 _ _ _ _ _ _ o_vz (s_vz _ _ _ _ o_vz) p_vz (by norm_num)
 /-- Kviz: s-komponenta se odbije močneje; pri Brewstrovem kotu se odbije samo ona in navpični (p) polarizator jo zaduši.
 trditev: UNI-ULFMF-OPTIKA/polarizacija#kviz-ribic
-besedilo: »Pri odboju se s-komponenta (vzporedna z gladino) odbije močneje; blizu Brewstrovega kota je odbita svetloba skoraj povsem vodoravno polarizirana. Navpična os jo zaduši, ribič pa vidi pod gladino.« -/
+besedilo: »Pri odboju se s-komponenta (vzporedna z gladino) odbije močneje« -/
 theorem ribic (n₁ n₂ x y rs ts rp tp A B : ℝ) (o : Odboj n₁ n₂ x y) (hs : MejaS n₁ n₂ x y rs ts) (hp : MejaP n₁ n₂ x y rp tp) (hn : n₁ ≠ n₂) :
     rp ^ 2 < rs ^ 2 ∧ (tan (st x) = n₂ / n₁ → (rs * A, rp * B) = lin (rs * A) (st 0) ∧ Pol 1 90 (rs * A, rp * B) = 0) := by
   refine ⟨s_mocneje _ _ _ _ _ _ _ _ o hs hp hn, fun h => ?_⟩
@@ -700,6 +701,12 @@ example := bk 1 1.5 60 one_pos (by norm_num) (by norm_num)
   have b := cos_meja 56.305 0.554771 0.554773 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have c := sin_meja 56.315 0.832098 0.832100 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have d := cos_meja 56.315 0.554626 0.554628 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  exact ktm (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by linarith [a.2, b.1]) (by linarith [c.1, d.2])
+/-- pomozno -/ theorem k150o : 56.3075 < kt 1.5 ∧ kt 1.5 < 56.3125 := by
+  have a := sin_meja 56.3075 0.832026 0.832028 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have b := cos_meja 56.3075 0.554735 0.554737 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have c := sin_meja 56.3125 0.832074 0.832076 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have d := cos_meja 56.3125 0.554662 0.554664 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ktm (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by linarith [a.2, b.1]) (by linarith [c.1, d.2])
 /-- pomozno -/ theorem kobr {n : ℝ} (h : 0 < n) : kt (1 / n) = 90 - kt n := by
   obtain ⟨a, b, c⟩ := kt_p h.le
@@ -996,7 +1003,41 @@ example := enaki_najboljsi [30, 60] (by simp; norm_num) (by norm_num)
   induction N, h using Nat.le_induction with
   | base => exact le_rfl
   | succ n hn ih => exact ih.trans (cn_mono1 n (by omega))
-/-- Primer 3, korak 4; enaki koraki so najboljši med vsemi izbirami N zasukov z vsoto 90°.
+/-- En korak več prepusti strogo več: ničelni in en zasuk 90°/N nadomestita dva po 45°/N, nato velja `enaki_najboljsi`.
+pomozno -/
+theorem cn_strogo1 (n : ℕ) : cN (n + 1) < cN (n + 1 + 1) := by
+  have q : (1 : ℝ) ≤ (n + 1 : ℕ) := by push_cast; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+  set a : ℝ := 90 / (n + 1 : ℕ) with ha
+  have q0 : (0 : ℝ) < (n + 1 : ℕ) := by linarith
+  have a0 : 0 < a := by positivity
+  have a9 : a ≤ 90 := by rw [ha, div_le_iff₀ q0]; linarith
+  have k := enaki_najboljsi (a / 2 :: a / 2 :: List.replicate n a) (fun d hd => by
+    rcases List.mem_cons.1 hd with rfl | hd
+    · constructor <;> linarith
+    rcases List.mem_cons.1 hd with rfl | hd
+    · constructor <;> linarith
+    · rw [List.eq_of_mem_replicate hd]; exact ⟨a0.le, a9⟩) (by
+      rw [List.sum_cons, List.sum_cons, List.sum_replicate, nsmul_eq_mul]
+      have : a * (n + 1 : ℕ) = 90 := by rw [ha]; field_simp
+      push_cast at this; linarith)
+  rw [List.map_cons, List.map_cons, List.prod_cons, List.prod_cons, List.map_replicate, List.prod_replicate, List.length_cons, List.length_cons, List.length_replicate, ← pow_mul] at k
+  refine lt_of_lt_of_le ?_ k
+  have e : cos (st a) = 2 * cos (st (a / 2)) ^ 2 - 1 := by rw [← cos_two_mul]; congr 1; unfold st; ring
+  have s1 : cos (st a) < 1 := by
+    have := sin_raste (x := 90 - a) (y := 90) (by linarith) (by linarith) le_rfl; rwa [s_k, s90] at this
+  have c' : 0 ≤ cos (st a) := by rw [← s_k]; exact sin_nn (by linarith) (by linarith)
+  have g : cos (st a) ^ 2 < cos (st (a / 2)) ^ 2 * cos (st (a / 2)) ^ 2 := by nlinarith
+  have p : 0 < cos (st a) ^ (2 * n) := by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simp
+    · have : (1 : ℝ) ≤ n := by exact_mod_cast hn
+      exact pow_pos (cos_poz a0.le (by rw [ha, div_lt_iff₀ q0]; push_cast; linarith)) _
+  rw [cN, ← ha, show 2 * (n + 1) = 2 + 2 * n by ring, pow_add, ← mul_assoc]
+  exact mul_lt_mul_of_pos_right g p
+/-- pomozno -/ theorem cn_strogo {M N : ℕ} (hM : M ≠ 0) (h : M < N) : cN M < cN N := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hM
+  exact (cn_strogo1 m).trans_le (cn_mono (by omega) h)
+/-- Primer 3, korak 4; enaki koraki so najboljši med vsemi izbirami N zasukov med 0° in 90° z vsoto 90°.
 trditev: UNI-ULFMF-OPTIKA/polarizacija#primer-tri-koraki
 besedilo: »Pri $N$ enakih korakih je vsak zasuk $90^\circ/N$; vsak od $N$ polarizatorjev za prvim prepusti delež $\cos^2(90^\circ/N)$, zato $I_N = \tfrac{I_0}{2}\cos^{2N}(90^\circ/N)$. Enaki koraki so optimalni, kar posplošuje rezultat iz (a).« -/
 theorem primer3_koraki (N : ℕ) (I₀ : ℝ) (hI : 0 ≤ I₀) : In 1 I₀ (Vn N) = I₀ / 2 * (cos (st (90 / N)) ^ 2) ^ N ∧ In 1 I₀ (Vn N) = I₀ / 2 * cos (st (90 / N)) ^ (2 * N) ∧
@@ -1155,13 +1196,13 @@ theorem kviz_stevilo (I₀ a : ℝ) (l : List ℝ) (hI : 0 ≤ I₀) : In 1 I₀
     In 1 1 [0, 45, 90] < In 1 1 [0, 30, 60, 90] := by
   refine ⟨by rw [in1 hI, in1 hI, fk, sub_self, c0]; ring, fun d => by rw [in1 hI, fk_osi], by rw [kviz_ab.1, kviz_ab.2]; norm_num⟩
 example := kviz_stevilo 1 0 [90] zero_le_one
-/-- Kviz: pri enakem skupnem zasuku 90° več enakih korakov ne prepusti manj; cos² majhnega kota se od 1 razlikuje največ za kvadrat kota.
+/-- Kviz: pri enakem skupnem zasuku 90° več enakih korakov prepusti strogo več; cos² majhnega kota se od 1 razlikuje največ za kvadrat kota.
 trditev: UNI-ULFMF-OPTIKA/polarizacija#kviz-manjsi-koraki
 besedilo: »Prepuščeni delež ni odvisen le od skupnega zasuka: več manjših korakov izgubi manj, ker je $\cos^2$ blizu $1$ pri majhnih kotih.« -/
-theorem kviz_manjsi (M N : ℕ) (hM : M ≠ 0) (h : M ≤ N) (I₀ : ℝ) (hI : 0 ≤ I₀) : In 1 I₀ (Vn M) ≤ In 1 I₀ (Vn N) ∧ In 1 1 [0, 45, 90] ≠ In 1 1 [0, 30, 60, 90] ∧ ∀ x : ℝ, 1 - x ^ 2 ≤ cos x ^ 2 := by
-  refine ⟨by rw [vn_1 M I₀ hI, vn_1 N I₀ hI]; exact mul_le_mul_of_nonneg_left (cn_mono hM h) (by positivity), by rw [kviz_ab.1, kviz_ab.2]; norm_num, fun x => ?_⟩
+theorem kviz_manjsi (M N : ℕ) (hM : M ≠ 0) (h : M < N) (I₀ : ℝ) (hI : 0 < I₀) : In 1 I₀ (Vn M) < In 1 I₀ (Vn N) ∧ In 1 1 [0, 45, 90] ≠ In 1 1 [0, 30, 60, 90] ∧ ∀ x : ℝ, 1 - x ^ 2 ≤ cos x ^ 2 := by
+  refine ⟨by rw [vn_1 M I₀ hI.le, vn_1 N I₀ hI.le]; exact mul_lt_mul_of_pos_left (cn_strogo hM h) (by positivity), by rw [kviz_ab.1, kviz_ab.2]; norm_num, fun x => ?_⟩
   have := sin_sq_add_cos_sq x; have : sin x ^ 2 ≤ x ^ 2 := sq_le_sq.2 abs_sin_le_abs; linarith
-example := kviz_manjsi 2 3 (by norm_num) (by norm_num) 1 zero_le_one
+example := kviz_manjsi 2 3 (by norm_num) (by norm_num) 1 one_pos
 
 /-! ## Naloga 1: neidealni polarizatorji -/
 
@@ -1281,10 +1322,10 @@ theorem rs_brew (n₁ n₂ y r t : ℝ) (o : Odboj n₁ n₂ (kt (n₂ / n₁)) 
 /-- Naloga 3, korak 1.
 trditev: UNI-ULFMF-OPTIKA/polarizacija#naloga-tri-kota
 besedilo: »$\theta_B = \arctan 1{,}50 \approx 56{,}31^\circ$, $\theta_2 = 90^\circ - \theta_B \approx 33{,}69^\circ$, zato $\theta_B - \theta_2 \approx 22{,}62^\circ$ in $\theta_B + \theta_2 = 90^\circ$.« -/
-theorem naloga3_kota (x y : ℝ) (hx : Bk 1 1.50 x) (o : Odboj 1 1.50 x y) : tan (st x) = 1.50 ∧ |x - 56.31| < 0.005 ∧ y = 90 - x ∧ |y - 33.69| < 0.005 ∧ |(x - y) - 22.62| < 0.01 ∧ x + y = 90 := by
+theorem naloga3_kota (x y : ℝ) (hx : Bk 1 1.50 x) (o : Odboj 1 1.50 x y) : tan (st x) = 1.50 ∧ |x - 56.31| < 0.005 ∧ y = 90 - x ∧ |y - 33.69| < 0.005 ∧ |(x - y) - 22.62| < 0.005 ∧ x + y = 90 := by
   rw [bk1 _ _ (by norm_num) (by norm_num)] at hx; subst hx
   have e := (bk 1 1.50 0 one_pos (by norm_num) (by norm_num)).2 y (by rw [div_one]; exact o)
-  rw [div_one] at e; have k : 56.305 < kt 1.50 ∧ kt 1.50 < 56.315 := by have := k150; norm_num at this ⊢; exact this
+  rw [div_one] at e; have k : 56.3075 < kt 1.50 ∧ kt 1.50 < 56.3125 := by have := k150o; norm_num at this ⊢; exact this
   refine ⟨(kt_p (by norm_num)).2.2, bl _ _ k (by norm_num) (by norm_num), e, ?_, ?_, by rw [e]; ring⟩ <;> rw [e, abs_lt] <;> constructor <;> linarith [k.1, k.2]
 example := naloga3_kota _ _ (bv 1.50 (by norm_num) (by norm_num)) (o1 1.50 (by norm_num))
 /-- Naloga 3, korak 2: r_s = −5/13, R_s = 25/169; p-komponenta gre v celoti skozi.
@@ -1423,7 +1464,7 @@ noncomputable def El (Ex Ey δ τ : ℝ) : ℝ × ℝ := (Ex * cos τ, Ey * cos 
 /-- Splošna polarizacija: konica polja je na elipsi; pri δ = 0 in π na premici, pri enakih amplitudah in δ = ±π/2 na krogu. Krožna svetloba (jakost A²) da za vsakim polarizatorjem v povprečju po času polovico,
 enako kot nepolarizirana z isto jakostjo.
 trditev: UNI-ULFMF-OPTIKA/polarizacija#elipticna
-besedilo: »Za val, ki se širi v smeri $z$, je $\vec{E} = (E_x\cos(\omega t - kz), E_y\cos(\omega t - kz + \delta))$. Pri $\delta = 0$ ali $\pi$ je svetloba linearno polarizirana, pri $E_x = E_y$ in $\delta = \pm\pi/2$ krožno, sicer eliptično. Krožno polarizirana svetloba za katerim koli linearnim polarizatorjem da $I_0/2$, tako kot nepolarizirana; ločiš ju šele s četrtvalno ploščico.« -/
+besedilo: »Za val, ki se širi v smeri $z$, je $\vec{E} = (E_x\cos(\omega t - kz), E_y\cos(\omega t - kz + \delta))$. Pri $\delta = 0$ ali $\pi$ je svetloba linearno polarizirana, pri $E_x = E_y$ in $\delta = \pm\pi/2$ krožno, sicer eliptično. Krožno polarizirana svetloba za katerim koli linearnim polarizatorjem da $I_0/2$, tako kot nepolarizirana« -/
 theorem elipticna (Ex Ey δ : ℝ) : (∀ τ, Ey * (El Ex Ey 0 τ).1 = Ex * (El Ex Ey 0 τ).2) ∧ (∀ τ, Ey * (El Ex Ey π τ).1 = -Ex * (El Ex Ey π τ).2) ∧
     (∀ A τ, (δ = π / 2 ∨ δ = -(π / 2)) → (El A A δ τ).1 ^ 2 + (El A A δ τ).2 ^ 2 = A ^ 2) ∧
       (∀ τ, (Ey * (El Ex Ey δ τ).1) ^ 2 - 2 * cos δ * (Ey * (El Ex Ey δ τ).1) * (Ex * (El Ex Ey δ τ).2) + (Ex * (El Ex Ey δ τ).2) ^ 2 = (Ex * Ey * sin δ) ^ 2) ∧

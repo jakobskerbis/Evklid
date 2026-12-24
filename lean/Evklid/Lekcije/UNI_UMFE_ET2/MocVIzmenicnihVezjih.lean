@@ -1092,7 +1092,7 @@ theorem povzetek_boucherot {N E : Type} [Fintype N] [DecidableEq N] [Fintype E] 
       ∃ U I₃ I₄ : ℂ, ‖U‖ * ‖I₃ + I₄‖ ≠ ‖U‖ * ‖I₃‖ + ‖U‖ * ‖I₄‖ :=
   ⟨(boucherot s t v u i V hu hi).2.1, (boucherot s t v u i V hu hi).2.2, 1, (navidezne (U := 0) (I₁ := 0) (I₂ := 0)).2.2.2.2⟩
 example := povzetek_boucherot (![0, 1]) (![1, 0]) (![1, 0]) _ (fun _ => 1) {1} (fun _ => rfl) zanka2
-/-- Do cos φ₂ ≥ 0 (Q ostane ≥ 0) tok in izgube padejo.
+/-- Do tan φ₂ ≥ 0 (Q ostane ≥ 0) tok in izgube padejo.
 trditev: UNI-UMFE-ET2/moc-v-izmenicnih-vezjih#povzetek-kompenzacija
 besedilo: »Kompenzacija z vzporednim kondenzatorjem: $\lvert Q_C\rvert = P(\tan\varphi_1 - \tan\varphi_2)$, $C = \lvert Q_C\rvert / (\omega U^2)$; tok in izgube padejo.« -/
 theorem povzetek_kompenzacija {U Ib : ℂ} {ω C Rv : ℝ} (φ₂ : ℝ) (hω : 0 < ω) (hC : 0 < C) (hU : U ≠ 0) (hP : 0 < Pm U Ib) (hR : 0 < Rv) (h2 : 0 ≤ tan φ₂)

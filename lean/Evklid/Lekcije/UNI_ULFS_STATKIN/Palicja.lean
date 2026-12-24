@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFS-STATKIN/palicja.md
-sha256: fc979c5f72c28fa1ae969c8db653719734220ca3108bd955260f9158981d3fbe
+sha256: c4c737a1389f5c05b0d1fc75ac0650174132230f685f72473222c6341ddd6f38
 Model: ravninsko paličje so položaji vozlišč `x`, palice `b` (pari vozlišč), osne sile `S` in zunanje sile; idealno paličje je definicija modela: palica deluje na krajišči s silo S
 v smeri osi (`prisp`, S > 0 nateg), zunanje sile so le v vozliščih, lastne teže ni. `Ravn` = v vsakem vozlišču je vektorska vsota sil nič; reakcije `reak` so neznanke z dano smerjo.
 Dvosilni element je izpeljan iz ravnotežja sil in momentov ene palice, reakcije in Ritterjeve enačbe iz ravnotežja vozlišč (`celota`, `prerez`, `levi`, `strL`). `Dol` = pri vsaki
@@ -1034,15 +1034,17 @@ theorem n3_diagonala {Ax Ay B Ax' Ay' B' : ℝ} {S S' : Fin 13 → ℝ} (h : Pra
   have A2 : Ay' = 5 := by linarith only [c', B2]
   exact ⟨⟨A1, B1, A2, B2⟩, ⟨by linarith only [d, A1], by linarith only [d, A1]⟩, by linarith only [d', A2], by linarith only [d', A2]⟩
 example := n3_diagonala n3a n3b
-/-- Naloga 3 (c): enačbe so linearne, zato nasprotna obtežba (in reakcije) ustreza nasprotnim silam palic; nateg in tlak se zamenjata.
+/-- Naloga 3 (c): enačbe so linearne, zato nasprotni obtežbi ustrezajo nasprotne reakcije in sile palic; nateg in tlak se zamenjata. Pri statično določenem paličju je to edina rešitev.
 trditev: UNI-ULFS-STATKIN/palicja#n3-srk
 besedilo: »Ravnotežne enačbe so linearne v obtežbi, zato vse sile zamenjajo predznak: napete palice postanejo tlačene in obratno.« -/
 theorem n3_srk {x : V → T} {b : P → V × V} {u : R → V × T} {S : P → ℝ} {r : R → ℝ} {q : V → T} (h : Ravn x b S (q + reak u r)) :
-    Ravn x b (-S) (-q + reak u (-r)) ∧ ∀ k, (0 < S k ↔ (-S) k < 0) ∧ (S k < 0 ↔ 0 < (-S) k) := by
-  refine ⟨?_, fun k => ⟨by simp, by simp⟩⟩
-  rw [sis_iff x b u (S, r)] at h
-  rw [sis_iff x b u (-S, -r), show ((-S, -r) : (P → ℝ) × (R → ℝ)) = -(S, r) from rfl, map_neg, h]
+    Ravn x b (-S) (-q + reak u (-r)) ∧ (Dol x b u → ∀ S' r', Ravn x b S' (-q + reak u r') → S' = -S ∧ r' = -r) ∧ ∀ k, (0 < S k ↔ (-S) k < 0) ∧ (S k < 0 ↔ 0 < (-S) k) := by
+  have m : Ravn x b (-S) (-q + reak u (-r)) := by
+    rw [sis_iff x b u (S, r)] at h
+    rw [sis_iff x b u (-S, -r), show ((-S, -r) : (P → ℝ) × (R → ℝ)) = -(S, r) from rfl, map_neg, h]
+  exact ⟨m, fun d S' r' h' => Prod.ext_iff.1 ((d (-q)).unique (y₁ := (S', r')) (y₂ := (-S, -r)) h' m), fun k => ⟨by simp, by simp⟩⟩
 example := n3_srk n3a
+example := (n3_srk n3a).2.1 pratt_stetje.2.2.2.2 _ _ (n3_srk n3a).1
 
 /-! ## Metodi vozlišč in prereza na splošno -/
 
@@ -1107,21 +1109,20 @@ theorem kviz_ritter {A O e : T} (M : ℝ) : (mom (A - A) e = 0 ∧ ∀ t t' : �
   simp only [mom, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at a b ⊢; linarith
 example := (kviz_ritter (A := (0, 0)) (O := (0, 4)) (e := (1, 0)) 2).2 (by norm_num [mom])
 
-/-- Kviz o srku: enačbe so linearne, nasprotna obtežba obrne vse sile.
+/-- Kviz o srku: enačbe so linearne, nasprotna obtežba obrne vse sile in reakcije; pri statično določenem paličju je to edina rešitev.
 trditev: UNI-ULFS-STATKIN/palicja#kviz-srk
 besedilo: »Enačbe ravnotežja so linearne, zato obrnjena obtežba obrne vse sile.« -/
-theorem kviz_srk {x : V → T} {b : P → V × V} {S : P → ℝ} {f : V → T} (h : Ravn x b S f) : Ravn x b (-S) (-f) ∧ ∀ k, 0 < S k → (-S) k < 0 := by
-  refine ⟨fun i => ?_, fun k => by simp⟩
-  have e : ∀ k, prisp x (b k) ((-S) k) i = -prisp x (b k) (S k) i := fun k => by simp only [prisp, Pi.neg_apply, neg_smul]; split_ifs <;> simp [add_comm]
-  rw [Finset.sum_congr rfl fun k _ => e k, Finset.sum_neg_distrib, Pi.neg_apply, ← neg_add, h i, neg_zero]
+theorem kviz_srk {x : V → T} {b : P → V × V} {u : R → V × T} {S : P → ℝ} {r : R → ℝ} {q : V → T} (h : Ravn x b S (q + reak u r)) :
+    Ravn x b (-S) (-q + reak u (-r)) ∧ (Dol x b u → ∀ S' r', Ravn x b S' (-q + reak u r') → S' = -S ∧ r' = -r) ∧ ∀ k, 0 < S k → (-S) k < 0 :=
+  ⟨(n3_srk h).1, (n3_srk h).2.1, fun k => ((n3_srk h).2.2 k).1.1⟩
 example := kviz_srk p2r
-/-- Reakcije se pri srku obrnejo skupaj s silami palic: sile vozlišč so povezane.
+example := (kviz_srk p2r).2.1 pratt_stetje.2.2.2.2 _ _ (kviz_srk p2r).1
+/-- Statično določeno paličje pri obrnjeni obtežbi: obrnejo se tako sile v palicah kot reakcije.
 trditev: UNI-ULFS-STATKIN/palicja#kviz-reakcije
-besedilo: »če se spremenijo reakcije, se spremenijo tudi sile.« -/
-theorem kviz_reakcije {x : V → T} {b : P → V × V} {S S' : P → ℝ} {f f' : V → T} (h : Ravn x b S f) (h' : Ravn x b S' f') (n : f ≠ f') : S ≠ S' := by
-  rintro rfl
-  exact n (funext fun i => add_left_cancel ((h i).trans (h' i).symm))
-example := kviz_reakcije p2r p3 (fun h => by have := congrArg Prod.fst (congrFun h L0); simp [q2, q3, reak, pP, Fin.sum_univ_three, L0, L4] at this)
+besedilo: »ko se pri obrnjeni obtežbi obrnejo reakcije, se obrnejo tudi sile v palicah.« -/
+theorem kviz_reakcije {x : V → T} {b : P → V × V} {u : R → V × T} {S S' : P → ℝ} {r r' : R → ℝ} {q : V → T} (d : Dol x b u) (h : Ravn x b S (q + reak u r))
+    (h' : Ravn x b S' (-q + reak u r')) : S' = -S ∧ r' = -r := (n3_srk h).2.1 d S' r' h'
+example := kviz_reakcije pratt_stetje.2.2.2.2 p2r (kviz_srk p2r).1
 
 /-! ## Naloga 1: enokapna streha -/
 

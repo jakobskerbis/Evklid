@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFMF-MODERNA2/jedrska-fizika.md
-sha256: 1adc11d6b114ea04deb09efbe323daa944d9ea7c0ee23a5e8a7ebfc7e0eec0ba
+sha256: fca2520cacfd1bb63337a64c6f48a5110b3d388eed8c06cf7164f25963641e19
 Model: količine so realna števila; mase v u, energije v MeV, Eu = 931,494 MeV na u, časi in aktivnosti v enotah naloge (h, d, leta, s, Bq, MBq, GBq), pretvorbe so faktorji.
 Vezavna energija je energija, ki jo je treba dodati mirovni energiji jedra, da je enaka mirovni energiji ločenih protonov in nevtronov; atomska masa je masa jedra in Z elektronov
 (vezavna energija elektronov je zanemarjena kot v lekciji). Vrednost Q je iz ohranitve energije. Jedro v enačbi razpada je par (A, Z); `Ohrani`: vsoti A in Z sta na obeh straneh enaki.
@@ -93,10 +93,10 @@ theorem polmer (r₀ A A' m₁ : ℝ) (h0 : 0 < r₀) (hA : 0 < A) (hA' : 0 < A'
   refine ⟨k A hA, ?_⟩
   rw [k A hA, k A' hA']; have := pi_pos; field_simp
 example := polmer 1.2 4 238 1 (by positivity) (by positivity) (by norm_num)
-/-- Razlaga: 1 u = 1,66054·10⁻²⁷ kg, c = 299 792 458 m/s in 1 MeV = 1,602176634·10⁻¹³ J (vrednosti SI) dajo 931,494 MeV z napako pod 0,001.
+/-- Razlaga: 1 u = 1,660539·10⁻²⁷ kg, c = 299 792 458 m/s in 1 MeV = 1,602176634·10⁻¹³ J (vrednosti SI) dajo 931,494 MeV z napako pod 0,0005.
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#energija-u
 besedilo: »$$E_u = (1\,\mathrm{u})\,c^2 = 931{,}494\,\mathrm{MeV}.$$« -/
-theorem energija_u : |1.66054 * 10 ^ (-27 : ℤ) * 299792458 ^ 2 / (1.602176634 * 10 ^ (-13 : ℤ)) - 931.494| < (0.001 : ℝ) := by norm_num [abs_lt]
+theorem energija_u : |1.660539 * 10 ^ (-27 : ℤ) * 299792458 ^ 2 / (1.602176634 * 10 ^ (-13 : ℤ)) - 931.494| < (0.0005 : ℝ) := by norm_num [abs_lt]
 /-- Vezavna energija iz atomskih mas, v MeV. -/
 noncomputable def Wv (Z N M : ℝ) : ℝ := (Z * 1.007825 + N * 1.008665 - M) * Eu
 /-- Razlaga: jedro z maso Mj, proton mp, elektron me; atomski masi M = Mj + Z me in mH = mp + me. Dovedena energija W jedro razstavi na proste nukleone.
@@ -312,7 +312,7 @@ besedilo: »$$R = -\frac{\mathrm{d}N}{\mathrm{d}t} = \lambda N.$$« -/
 theorem aktivnost (N : ℝ → ℝ) (l t : ℝ) (h : Razpad l N) : -deriv N t = l * N t ∧ HasDerivAt (fun s => N 0 - N s) (l * N t) t := by
   refine ⟨akt h t, ((h t).const_sub (N 0)).congr_deriv (neg_neg _)⟩
 example := aktivnost _ 2 1 (pri 5 2)
-/-- Razlaga: 1 Ci je 3,7·10¹⁰ razpadov na sekundo (1 mCi = 37 MBq); aktivnost in število jeder padata v istem razmerju.
+/-- Razlaga: aktivnost in število jeder padata v istem razmerju.
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#isti-zakon
 besedilo: »Ker je $R$ sorazmerna z $N$, pada z istim zakonom:« -/
 theorem isti_zakon (N : ℝ → ℝ) (l t : ℝ) (h : Razpad l N) (hl : 0 < l) : Akt N t / Akt N 0 = N t / N 0 := by rw [akt h, akt h, mul_div_mul_left _ _ hl.ne']
@@ -588,10 +588,10 @@ theorem masa_protona (Z N Mj mp mn me : ℝ) (hZ : 0 < Z) (he : 0 < me) : (Z * m
   have := mul_pos hZ he
   exact ⟨by ring, fun h => by linarith⟩
 example := masa_protona 2 2 4 1 1 0.1 two_pos (by norm_num)
-/-- Povzetek: A = Z + N; energija mase 1 u (z vrednostmi SI, na 0,001 MeV).
+/-- Povzetek: A = Z + N; energija mase 1 u (z vrednostmi SI, z napako pod 0,0005 MeV).
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#povzetek-jedro
 besedilo: »$Z$ protonov, $N = A - Z$ nevtronov; $1\,\mathrm{u}\,c^2 = 931{,}494\,\mathrm{MeV}$.« -/
-theorem povzetek_jedro (A Z N : ℤ) : (A = Z + N ↔ N = A - Z) ∧ |1.66054 * 10 ^ (-27 : ℤ) * 299792458 ^ 2 / (1.602176634 * 10 ^ (-13 : ℤ)) - 931.494| < (0.001 : ℝ) :=
+theorem povzetek_jedro (A Z N : ℤ) : (A = Z + N ↔ N = A - Z) ∧ |1.660539 * 10 ^ (-27 : ℤ) * 299792458 ^ 2 / (1.602176634 * 10 ^ (-13 : ℤ)) - 931.494| < (0.0005 : ℝ) :=
   ⟨by omega, energija_u⟩
 /-- Povzetek: vezavna energija iz energijske bilance; od jeder v tabeli lekcije ima železo-56 največ na nukleon, okoli 8,8 MeV.
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#povzetek-vezavna
@@ -1030,9 +1030,10 @@ example := kviz_125 _ 3 (vz1 1000 (by positivity)) (by norm_num) (vz2 1000 (by p
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#kviz-enote
 besedilo: »Pravilno $\lambda \approx 5{,}62 \cdot 10^{-7}\,\mathrm{s^{-1}}$ in $N \approx 6{,}6 \cdot 10^{13}$ – število je bilo za faktor $86\,400$ premajhno.« -/
 theorem kviz_enote (N : ℝ → ℝ) (h : Razpad (lam (14.27 * 86400)) N) (h0 : Akt N 0 = 3.7 * 10 ^ 7) : |lam (14.27 * 86400) - 5.62 * 10 ^ (-7 : ℤ)| < 0.005 * 10 ^ (-7 : ℤ) ∧
-    |N 0 - 6.6 * 10 ^ 13| < 0.05 * 10 ^ 13 ∧ N 0 = 86400 * (Akt N 0 / lam 14.27) := by
+    |N 0 - 6.6 * 10 ^ 13| < 0.05 * 10 ^ 13 ∧ N 0 = 86400 * (Akt N 0 / lam 14.27) ∧ |Akt N 0 / lam 14.27 - 7.6 * 10 ^ 8| < 0.05 * 10 ^ 8 := by
   obtain ⟨a, b⟩ := nP h h0
-  exact ⟨fosfor_lambda.2.2, by rw [abs_lt]; constructor <;> linarith, by rw [(jeder (by positivity) h 0).1, (enote_lambda _ _ (by norm_num)).2]⟩
+  have e : N 0 = 86400 * (Akt N 0 / lam 14.27) := by rw [(jeder (by positivity) h 0).1, (enote_lambda _ _ (by norm_num)).2]
+  exact ⟨fosfor_lambda.2.2, by rw [abs_lt]; constructor <;> linarith, e, by rw [abs_lt]; constructor <;> linarith⟩
 example := kviz_enote _ (vz1 (3.7 * 10 ^ 7) (by positivity)) (vz2 (3.7 * 10 ^ 7) (by positivity))
 /-- Preveri se 4, povratna informacija: pri enaki neničelni aktivnosti sta števili jeder enaki natanko pri enakem λ.
 trditev: UNI-ULFMF-MODERNA2/jedrska-fizika#kviz-razlicen-n

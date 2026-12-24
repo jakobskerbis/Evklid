@@ -15,7 +15,7 @@ Ni izginila: ko se nukleoni povežejo v jedro, se sprosti energija, in po $E = m
 
 Jedro ${}^A_Z\mathrm{X}$ ima $Z$ protonov (**vrstno število**) in $N = A - Z$ nevtronov; $A$ je **nukleonsko (masno) število**. Jedra z enakim $Z$ in različnim $N$ so **izotopi**. Polmer jedra je približno $r \approx r_0A^{1/3}$ z $r_0 \approx 1{,}2\,\mathrm{fm}$, zato je prostornina sorazmerna z $A$ in gostota jedrske snovi približno enaka za vsa jedra.
 
-Mase merimo v **atomskih masnih enotah**: $1\,\mathrm{u}$ je dvanajstina mase atoma ${}^{12}\mathrm{C}$, $1\,\mathrm{u} = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$. Energijo v jedrski fiziki merimo v $\mathrm{MeV}$, in masi $1\,\mathrm{u}$ ustreza energija
+Mase merimo v **atomskih masnih enotah**: $1\,\mathrm{u}$ je dvanajstina mase atoma ${}^{12}\mathrm{C}$, $1\,\mathrm{u} = 1{,}660539 \cdot 10^{-27}\,\mathrm{kg}$. Energijo v jedrski fiziki merimo v $\mathrm{MeV}$, in masi $1\,\mathrm{u}$ ustreza energija
 
 $$E_u = (1\,\mathrm{u})\,c^2 = 931{,}494\,\mathrm{MeV}.$$
 

@@ -153,7 +153,7 @@ $R_r = \dfrac{l_r}{\mu_0 A}$, $L = \dfrac{N^2}{R_m}$, $I_{max} = \dfrac{B_{max} 
 **Rešitev:**
 
 1. Upor reže: $R_r = 10^{-3}/(4\pi \cdot 10^{-7} \cdot 10^{-4})\,\mathrm{A/Wb} \approx 7{,}96 \cdot 10^6\,\mathrm{A/Wb}$, desetkrat več kot vse železo.
-2. Skupni upor: $7{,}96 \cdot 10^5 + 7{,}96 \cdot 10^6 \approx 8{,}75 \cdot 10^6\,\mathrm{A/Wb}$; induktivnost $L' = 500^2/(8{,}75 \cdot 10^6)\,\mathrm{H} \approx 28{,}6\,\mathrm{mH}$.
+2. Skupni upor: $7{,}96 \cdot 10^5 + 7{,}96 \cdot 10^6 \approx 8{,}75 \cdot 10^6\,\mathrm{A/Wb}$ (z nezaokroženima vrednostma); induktivnost $L' = 500^2/(8{,}75 \cdot 10^6)\,\mathrm{H} \approx 28{,}6\,\mathrm{mH}$.
 3. Največji tok brez reže: $I_{max} = 1{,}2 \cdot 10^{-4} \cdot 7{,}96 \cdot 10^5/500\,\mathrm{A} \approx 0{,}191\,\mathrm{A}$; energija $0{,}5 \cdot 0{,}314 \cdot 0{,}191^2\,\mathrm{J} \approx 5{,}73\,\mathrm{mJ}$.
 4. Z režo: $I'_{max} = 1{,}2 \cdot 10^{-4} \cdot 8{,}75 \cdot 10^6/500\,\mathrm{A} \approx 2{,}10\,\mathrm{A}$; energija $0{,}5 \cdot 0{,}0286 \cdot 2{,}10^2\,\mathrm{J} \approx 63\,\mathrm{mJ}$.
 5. Kje je energija: v reži $w = 1{,}2^2/(2\mu_0) \approx 5{,}73 \cdot 10^5\,\mathrm{J/m^3}$, krat prostornina $10^{-7}\,\mathrm{m^3}$ da $57{,}3\,\mathrm{mJ}$; v železu je gostota $1000$-krat manjša, a prostornina $100$-krat večja: $5{,}73\,\mathrm{mJ}$.

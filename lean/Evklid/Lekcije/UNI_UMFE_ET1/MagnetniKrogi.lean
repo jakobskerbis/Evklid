@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-ET1/magnetni-krogi.md
-sha256: b093e29879897e8d88821ec997bb99d03a2295251a94422aa0f2ccd55e95617d
+sha256: cccad84c3f1ee7e18b28741f319063e94d70c6edcf18b5c839560be585cbf8fe
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (cm², mm, mWb so potence 10). Naravni zakoni so
 predpostavke: na odseku jedra (`Padec l μ_r A Φ V`) je gostota po preseku enakomerna (Φ = BA), snov linearna (B = μ₀μ_rH), magnetni
 padec je V = Hl; Amperov zakon pove, da je vsota padcev po zanki enaka objetemu toku, ki je vsota tokov N ovojev (`vzb`); pretok v
@@ -11,7 +11,7 @@ nezaokroženo vrednost.
 Ni v Leanu: da zakoni veljajo (izkustvo), nasičenje železa in meja 1,5 T (merjen podatek; dokazano je le, da so izračunane gostote pod
 njo), raztros in stresani pretok, povečani presek reže (a + δ)(b + δ), histereza; Amperov zakon in ∮B·dA = 0 kot integrala (uporabljeni sta
 vsoti po odsekih); enote v tabeli analogije; iterativno reševanje; produkt 4,297·10⁶·1,2·10⁻⁴ z zaokroženim uporom je 515,64 (515,7 je
-nezaokrožena vrednost); risba; razlogi za zdrs noža; besedila nalog (podatki so v predpostavkah izrekov); seznam »Za izpit« kot navodilo.
+nezaokrožena vrednost), količnik 417,8/0,25 z zaokroženim Θ je 1671,2 (1671,1 je nezaokrožena vrednost); risba; razlogi za zdrs noža; besedila nalog (podatki so v predpostavkah izrekov); seznam »Za izpit« kot navodilo.
 -/
 module
 
@@ -578,7 +578,7 @@ example := obrat_4 obrat_je
 
 /-- Napaka 2: iz Φ = BA in ohranitve pretoka sledi zveza za gostote s preseki; seštevanje gostot je na splošno napačno.
 trditev: UNI-UMFE-ET1/magnetni-krogi#gostote
-besedilo: »Če imajo stebri različne preseke, so tudi gostote različne. Ohranja se pretok, ne gostota. Popravek: Kirchhoffov zakon zapiši za $\Phi$, gostoto v vsakem stebru izračunaj posebej z $B = \Phi/A$« -/
+besedilo: »Ohranja se pretok, ne gostota. Popravek: Kirchhoffov zakon zapiši za $\Phi$, gostoto v vsakem stebru izračunaj posebej z $B = \Phi/A$« -/
 theorem gostote : (∀ Φs Φ₁ Φ₂ As A₁ A₂ : ℝ, 0 < As → 0 < A₁ → 0 < A₂ → Φs = Φ₁ + Φ₂ → Φs / As * As = Φ₁ / A₁ * A₁ + Φ₂ / A₂ * A₂) ∧
     ∃ Φs Φ₁ Φ₂ As A₁ A₂ : ℝ, 0 < As ∧ 0 < A₁ ∧ 0 < A₂ ∧ Φs = Φ₁ + Φ₂ ∧ Φs / As ≠ Φ₁ / A₁ + Φ₂ / A₂ := by
   refine ⟨fun Φs Φ₁ Φ₂ As A₁ A₂ h h1 h2 e => ?_, 2, 1, 1, 2, 1, 1, by norm_num⟩
@@ -588,7 +588,7 @@ example := gostote.1 3 1 2 1 2 1 one_pos two_pos one_pos (by norm_num)
 
 /-- Napaka 3, pri podatkih Primera 3: srednji steber porabi del vzbujanja; Θ/R₁ je več od pravega pretoka v veji in več od pretoka celega kroga.
 trditev: UNI-UMFE-ET1/magnetni-krogi#celo-vzbujanje
-besedilo: »Študent deli $\Theta$ kar z $R_1$ in pozabi, da del magnetne napetosti porabi srednji steber. Tako dobi v veji več pretoka, kot ga je v celem krogu.« -/
+besedilo: »Študent deli $\Theta$ kar z $R_1$ in pozabi, da del magnetne napetosti porabi srednji steber. V Primeru 3 tako dobi v veji več pretoka, kot ga je v celem krogu.« -/
 theorem celo_vzbujanje {Φs Φ₁ Φ₂ : ℝ} (h : Razvejan (vzb 300 2) (2 * 10 ^ 5) (4 * 10 ^ 5) (1.2 * 10 ^ 6) Φs Φ₁ Φ₂) :
     0 < 2 * 10 ^ 5 * Φs ∧ Φ₁ < vzb 300 2 / (4 * 10 ^ 5) ∧ Φs < vzb 300 2 / (4 * 10 ^ 5) := by
   rw [(dusilka h).1, (dusilka h).2.1, vzb_eq]; norm_num
@@ -1103,13 +1103,15 @@ theorem kviz_stiri {A : ℝ} (hA : 0 < A) : (0.8 * 10 ^ (-3 : ℤ) / (0.2 / 1000
 
 example := kviz_stiri one_pos
 
-/-- Vprašanje 3: Ohmov zakon da količnik, obrnjeni obrazec R_mΘ pa ne (pri podatkih naloge).
+/-- Vprašanje 3: Ohmov zakon da količnik, obrnjeni obrazec R_mΘ pa ne; v krogu naloge je na stranskem stebru napetost 360 A in ne vstavljenih 600 A.
 trditev: UNI-UMFE-ET1/magnetni-krogi#kviz-ohm
 besedilo: »Ohmov zakon je $\Phi = \Theta/R_{\mathrm{m}}$; deljenje je pravilno. Napaka je v tem, katero napetost je vstavila.« -/
-theorem kviz_ohm {R Φ Θ : ℝ} (hR : R ≠ 0) (h : Θ = R * Φ) : Φ = Θ / R ∧ (600 / (4 * 10 ^ 5) : ℝ) ≠ 4 * 10 ^ 5 * 600 :=
-  ⟨by rw [h]; field_simp, by norm_num⟩
+theorem kviz_ohm {R Φ Θ Φs Φ₁ Φ₂ : ℝ} (hR : R ≠ 0) (h : Θ = R * Φ) (k : Razvejan 600 (2 * 10 ^ 5) (4 * 10 ^ 5) (1.2 * 10 ^ 6) Φs Φ₁ Φ₂) :
+    Φ = Θ / R ∧ (600 / (4 * 10 ^ 5) : ℝ) ≠ 4 * 10 ^ 5 * 600 ∧ 4 * 10 ^ 5 * Φ₁ = 360 ∧ (360 : ℝ) ≠ 600 := by
+  obtain ⟨a, b, c⟩ := k; norm_num at b c
+  exact ⟨by rw [h]; field_simp, by norm_num, by linarith, by norm_num⟩
 
-example := kviz_ohm (R := 2) (Φ := 3) (Θ := 6) two_ne_zero (by norm_num)
+example := kviz_ohm (R := 2) (Φ := 3) (Θ := 6) two_ne_zero (by norm_num) (by have := dusilka_je; rwa [dusilka_1.2] at this)
 
 /-- Vprašanje 3, napačna pot: 600/(4·10⁵) = 1,5 mWb bi bilo več od pretoka 1,2 mWb v srednjem stebru, veji pa ga skupaj ne presežeta.
 trditev: UNI-UMFE-ET1/magnetni-krogi#kviz-prevec

@@ -706,17 +706,18 @@ example := (zaboj_ravnotezje (π / 2) 600 1 599 1).2 (by norm_num) (by norm_num)
 /-- Najmanjša sila: pri F = μ N velja enačba, iz nje P_min; za manjši P telo ne miruje, pri P_min miruje.
 trditev: UNI-ULFS-STATKIN/trenje#zaboj-min
 besedilo: »Najmanjša sila: zaboj teži navzdol, lepenje kaže navzgor in je na meji, $F = \mu_\mathrm{l} N$. Iz $G\sin\alpha - P\cos\alpha = \mu_\mathrm{l}(G\cos\alpha + P\sin\alpha)$ sledi $P_\mathrm{min} = G\,\dfrac{\sin\alpha - \mu_\mathrm{l}\cos\alpha}{\cos\alpha + \mu_\mathrm{l}\sin\alpha}$.« -/
-theorem zaboj_min (μ α G P : ℝ) (hμ : 0 < μ) (hs : 0 ≤ sin α) (hc : 0 < cos α) (h : 0 < cos α - μ * sin α) :
+theorem zaboj_min (μ α G P : ℝ) (hG : 0 ≤ G) (hμ : 0 < μ) (hs : 0 ≤ sin α) (hc : 0 < cos α) (h : 0 < cos α - μ * sin α) :
     (Rav α (P, -G) (μ * (G * cos α + P * sin α)) (G * cos α + P * sin α) ↔ G * sin α - P * cos α = μ * (G * cos α + P * sin α)) ∧
       (G * sin α - P * cos α = μ * (G * cos α + P * sin α) ↔ P = G * ((sin α - μ * cos α) / (cos α + μ * sin α))) ∧
-      (P < G * ((sin α - μ * cos α) / (cos α + μ * sin α)) → ¬ Miruje μ α (P, -G)) := by
+      (P < G * ((sin α - μ * cos α) / (cos α + μ * sin α)) → ¬ Miruje μ α (P, -G)) ∧ Miruje μ α (G * ((sin α - μ * cos α) / (cos α + μ * sin α)), -G) := by
   have h' : 0 < cos α + μ * sin α := by positivity
-  refine ⟨?_, ?_, fun hP hm => absurd ((zab_mir μ α G P hμ hs hc h).1 hm).1 (not_le.2 hP)⟩
+  refine ⟨?_, ?_, fun hP hm => absurd ((zab_mir μ α G P hμ hs hc h).1 hm).1 (not_le.2 hP), (zab_mir μ α G _ hμ hs hc h).2 ⟨le_rfl, mul_le_mul_of_nonneg_left ?_ hG⟩⟩
   · rw [zab]; constructor
     · rintro ⟨h1, -⟩; linarith
     · intro h1; exact ⟨by linarith, rfl⟩
   · rw [mul_div_assoc', eq_div_iff h'.ne']; constructor <;> intro h <;> linarith
-example := (zaboj_min 1 0 5 (-6) (by norm_num) (by simp) (by simp) (by simp)).2.2 (by simp; norm_num)
+  · rw [div_le_div_iff₀ h' h]; nlinarith [sin_sq_add_cos_sq α]
+example := (zaboj_min 1 0 5 (-6) (by norm_num) (by norm_num) (by simp) (by simp) (by simp)).2.2.1 (by simp; norm_num)
 
 /-- pomozno -/
 theorem pmin : 87.538 < 600 * ((sin (st 25) - 0.3 * cos (st 25)) / (cos (st 25) + 0.3 * sin (st 25))) ∧

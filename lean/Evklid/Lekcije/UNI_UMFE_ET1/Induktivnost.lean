@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-ET1/induktivnost.md
-sha256: 60bd7dbc5638523981c838f89517535f196af595aacefc75581646d28e9c4d89
+sha256: 9c030e7816857ac4d91feb17ecb433e4250a74f838a1fcb06bc5575bc7395e27
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene (mm, mH, mJ, µH so potence 10). Naravni zakoni so
 predpostavke: Ohmov zakon magnetnega kroga RΦ = NI (`Krog`; NI je vsota tokov ovojev `vzb`), indukcijski zakon v porabniški smeri
 (napetost je vsota odvodov pretoka po ovojih, `Inducira`), pri sklopljenih tuljavah linearni enačbi u₁ = L₁i₁' + Mi₂', u₂ = L₂i₂' + Mi₁'
@@ -9,7 +9,8 @@ ui (`vir`; v dokazu z energijo toka naraščata enakomerno, časovno enoto sme b
 obrazci in izidi. »≈« je dokazan z mejo pol enote zadnjega zapisanega mesta za nezaokroženo vrednost.
 Ni v Leanu: da zakoni veljajo (izkustvo), nasičenje pločevine, pomen pik kot dogovora o risanju, izguba energije v diodi in upad toka skozi
 njo, dioda 0,7 V, iskra in preboj, Neumannova formula, histereza, kožni pojav; opisni deleži sklopa pri polnilnikih; produkt
-20·0,327 z zaokroženo vrednostjo je 6,54 (6,55 je nezaokrožena vrednost); analogija z maso; enote; risba; besedila nalog (podatki so v
+20·0,327 z zaokroženo vrednostjo je 6,54 (6,55 je nezaokrožena vrednost), vsota zaokroženih uporov je 8,756·10⁶ (8,75·10⁶ je nezaokrožena vrednost);
+da energija 0 pomeni, da je polje povsod 0; analogija z maso; enote; risba; besedila nalog (podatki so v
 predpostavkah izrekov); seznam »Za izpit« kot navodilo (izpeljave same so dokazane).
 -/
 module
@@ -526,7 +527,7 @@ theorem rezani_L : 500 ^ 2 / (Rm 0.1 1000 (10 ^ (-4 : ℤ)) + Rm (10 ^ (-3 : ℤ
 
 /-- Primer 2, korak 2.
 trditev: UNI-UMFE-ET1/induktivnost#primer2-2
-besedilo: »Skupni upor: $7{,}96 \cdot 10^5 + 7{,}96 \cdot 10^6 \approx 8{,}75 \cdot 10^6\,\mathrm{A/Wb}$; induktivnost $L' = 500^2/(8{,}75 \cdot 10^6)\,\mathrm{H} \approx 28{,}6\,\mathrm{mH}$.« -/
+besedilo: »Skupni upor: $7{,}96 \cdot 10^5 + 7{,}96 \cdot 10^6 \approx 8{,}75 \cdot 10^6\,\mathrm{A/Wb}$ (z nezaokroženima vrednostma); induktivnost $L' = 500^2/(8{,}75 \cdot 10^6)\,\mathrm{H} \approx 28{,}6\,\mathrm{mH}$.« -/
 theorem primer2_2 : |7.96 * 10 ^ 5 + 7.96 * 10 ^ 6 - 8.75 * 10 ^ 6| ≤ (0.01 * 10 ^ 6 : ℝ) ∧
     |Rm 0.1 1000 (10 ^ (-4 : ℤ)) + Rm (10 ^ (-3 : ℤ)) 1 (10 ^ (-4 : ℤ)) - 8.75 * 10 ^ 6| ≤ 0.005 * 10 ^ 6 ∧
     |500 ^ 2 / (8.75 * 10 ^ 6) - 28.6 * 10 ^ (-3 : ℤ)| ≤ (0.05 * 10 ^ (-3 : ℤ) : ℝ) ∧
