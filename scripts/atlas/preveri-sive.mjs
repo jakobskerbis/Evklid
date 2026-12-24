@@ -12,7 +12,7 @@ const SRCE = {
 };
 // Oko (organi-3d/oko.json, scripts/atlas/oko2): »prerez« skrije pokrov (-p), »celota« rezni ploskvi ter lečo in zonularna vlakna
 // (skrita tudi v JSON). Pokrov ima vse ploskve, zato se v obeh pogledih preverja vse, kar je vidno.
-const OKO_C = new Set(["rez", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]);
+const OKO_C = new Set(["rez", "rez-prozorno", "rez-steklovina", "leča", "leča-p", "vlakna", "vlakna-p"]);
 const OKO = { // stik: rob roženice v beločnici, na rezu viden kot plošča v prekatu, zato samo v celoti
   prerez: { viden: (t) => !t.endsWith("-p") && t !== "stik", preveri: () => true },
   celota: { viden: (t) => !OKO_C.has(t), preveri: () => true },
