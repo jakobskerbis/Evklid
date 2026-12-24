@@ -139,7 +139,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
   }
   napis(o, S.tehtnica[0], 292, "tehtnica 0,01 g");
   napis(o, S.stoparica[0], 292, "štoparica");
-  if (st.kopel) napis(o, 8, 292, `kislina iz vodne kopeli ${st.kopel} °C`, "lab-ek-miza", "start");
+  if (st.kopel) napis(o, 8, 52, `kislina iz vodne kopeli ${st.kopel} °C`, "lab-ek-miza", "start");
   opozorila(o, st, 8, 16);
   merilo(o, S, 394, 291);
   // ---- dno bučke s koščki, povečano

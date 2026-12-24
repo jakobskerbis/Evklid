@@ -250,7 +250,13 @@ def elektroliza():
         p = psu["minus"]; valj(f"vod-{ime}-v1", 4.5, 32, snov("kabel-crna", G.BARVA_PVC["crna"], 0.4, zrnatost=0.12, merilo=600), "vod-" + ime, (p[0], p[1] - 32, p[2]), os="y", posnetje=1.2, n=24)
         tk = [(p[0] - 6, p[1] - 90, 14), (p[0] - 50, -190, 2), (240, -212, 2), (120, -206, 2)] + ([(10, -170, 2), (-52, -104, 6)] if s_ < 0 else [(78, -120, 4)])
         kabel(ime, (p[0], p[1] - 31, p[2]), (0, -1, 0), tk, c, -ox, "crna")
-    M.zbirka("gradnja").hide_render = True
+    for o in list(M.zbirka("gradnja").objects):          # gradniki so že v mreži aparata (brez njih se prizor hitreje osveži)
+        bpy.data.objects.remove(o, do_unlink=True)
+    # črna zaslona ob aparatu, vidna le skozi steklo in v odsevih: cevi dobijo temne robove (fotografiranje stekla na svetlem ozadju)
+    crn = snov("zaslon-crn", (0.004, 0.004, 0.004), 0.9)
+    for s_ in (-1, 1):
+        o = kvader(f"zaslon{s_}", 1, 420, 900, crn, "studio", (s_ * 200, 110, 60))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = False
     prozorne_sence(["steklo", "meja", "gladina"], 0.93)
     bpy.context.view_layer.update()
 

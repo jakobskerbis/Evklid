@@ -104,7 +104,7 @@ export function risiEnergijo(o, meta, st) {
       s("rect", { x: 0, y: 0, width: lw, height: lh, fill: "#d9dcdc" }, c);
       s("rect", { x: 14, y: 0, width: 58, height: lh, fill: "#f3f5f4" }, c);
       s("rect", { x: 20, y: lh / 2, width: 7, height: lh / 2, fill: "#c4161c" }, c);
-      s("path", { d: `M20,0 V${lh} M27,0 V${lh}`, stroke: "#b9c0c2", "stroke-width": 0.6 }, c);
+      s("path", { d: `M20,0 V${lh} M27,0 V${lh}`, fill: "none", stroke: "#b9c0c2", "stroke-width": 0.6 }, c);
       for (let q2 = Math.ceil((T - 5) * 2); q2 <= (T + 5) * 2; q2++) {
         const yy = lh / 2 - (q2 / 2 - T) * kL;
         s("line", { x1: 30, y1: yy, x2: q2 % 2 ? 36 : q2 % 10 ? 41 : 45, y2: yy, stroke: "#1f2933", "stroke-width": 0.9 }, c);
