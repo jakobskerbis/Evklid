@@ -48,6 +48,11 @@ test("3D nevron: dendriti se tanjšajo po Rallovem pravilu in se ne križajo", {
   for (const k of KAKOVOSTI) {
     const { r, P } = await zgradi(k), { veje } = P;
     med(new Set(veje.map((w) => w.d)).size, 7, 18, "število glavnih dendritov");
+    // sprednja drevesa ostanejo vsako v svojem izseku, da se v privzetem pogledu ne prepletajo
+    for (const w of veje) if (w.d < 7 && w.stopnja) for (const p of w.T.slice(1)) {
+      const kot = Math.atan2(p.y - P.S.y, p.x - P.S.x) - P.DREVESA[w.d][0] * Math.PI / 180;
+      assert.ok(Math.abs(Math.atan2(Math.sin(kot), Math.cos(kot))) < 0.45, `${k}: dendrit ${w.d} sega v izsek sosednjega`);
+    }
     let razvejisc = 0;
     for (const w of veje) {
       assert.ok(w.r1 < w.r0, "veja se ne tanjša");
@@ -111,6 +116,11 @@ test("3D nevron: mešički so v končiču, receptorji na grebenih mišične memb
       assert.ok(P.fT(p.x, p.y, 0) < -P.RVEZ, `${k}: mešiček sega skozi membrano končiča`);
       for (let j = 0; j < i; j++) assert.ok(p.distanceTo(vsi[j]) > 1.6 * P.RVEZ, `${k}: mešička se prekrivata`);
     });
+    for (const c of s.mtK) for (const p of c.getSpacedPoints(80)) {
+      assert.ok(P.fT(p.x, p.y) < -0.02 && s.mk.every((m) => m(p.x, p.y) > 0.005), `${k}: mikrotubul gre skozi membrano ali mitohondrij`);
+      assert.ok(s.vez.every((v) => Math.hypot(v.x - p.x, v.y - p.y) > P.RVEZ + 0.005), `${k}: mikrotubul gre skozi mešiček`);
+    }
+    assert.ok(s.mtK.every((c) => c.getPoint(1).y < 0.1), `${k}: mikrotubuli se končajo nad mitohondriji`);
     for (const c of s.cs) assert.ok(P.GUBE.some((g) => Math.abs(g.p.x - c.x) < 0.03), `${k}: aktivna cona ni nad gubo`);
     assert.ok(s.rec.length > 60);
     for (const { p } of s.rec) {

@@ -3,6 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { POMOZNE_CELICE } from "../pomocniki/pomozni-moduli-3d.js";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -71,27 +72,10 @@ function preveriDele(f, M) {
   if (M.merilo) assert.ok(M.merilo.m > 0 && M.merilo.oznaka, `${f}: merilo`);
 }
 
-// Pomožni moduli velikih modelov (brez info in zgradi). Seznam je izrecen: nova datoteka, ki je ni ne tu ne v index.js,
-// podre prvi test, zato pozabljen model ne more ostati neopažen.
-const POMOZNE = {
-  "ameba-oblika.js": "ameba.js",
-  "casasta-izlocanje.js": "casasta.js",
-  "casasta-orodja.js": "casasta.js",
-  "casasta-zrnca.js": "casasta.js",
-  "palisadna-oblika.js": "palisadna.js",
-  "paramecij-oblika.js": "paramecij.js",
-  "skeletno-orodja.js": "skeletno-vlakno.js",
-  "skeletno-prikaz-vlakno.js": "skeletno-vlakno.js",
-  "skeletno-sarkomera.js": "skeletno-vlakno.js",
-  "skeletno-stik.js": "skeletno-vlakno.js",
-  "skeletno-triada.js": "skeletno-vlakno.js",
-  "zapiralka-oblika.js": "zapiralka.js",
-  "zapiralka-okolica.js": "zapiralka.js",
-};
-const datoteke = readdirSync(DIR).filter((f) => f.endsWith(".js") && f !== "index.js" && !Object.hasOwn(POMOZNE, f));
+const datoteke = readdirSync(DIR).filter((f) => f.endsWith(".js") && f !== "index.js" && !Object.hasOwn(POMOZNE_CELICE, f));
 
 test("celice: pomožni moduli obstajajo, niso modeli in jih njihov model res uporablja", () => {
-  for (const [f, model] of Object.entries(POMOZNE)) {
+  for (const [f, model] of Object.entries(POMOZNE_CELICE)) {
     const vir = readFileSync(path.join(DIR, f), "utf8");
     assert.ok(!/export (const info|function zgradi)\b/.test(vir), `${f}: to je model, sodi v index.js`);
     assert.ok(readFileSync(path.join(DIR, model), "utf8").includes(`"./${f}"`), `${model} ne uvozi ${f}`);

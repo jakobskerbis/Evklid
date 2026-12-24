@@ -270,14 +270,14 @@ export function zgradi(THREE, ctx = {}) {
 
   // ---------- dendriti: 11 dreves; vsaka vejitev po Rallu, brez križanja z drugimi vejami, aksonom in mišico ----------
   // [kot v ravnini, smer z, polmer debla, dolžina, spredaj (samo cel nevron)]
-  const DREVESA = [[128, 0.02, 0.037, 1.05, 0], [84, -0.03, 0.035, 1, 0], [42, 0.03, 0.034, 1.1, 0], [178, 0, 0.037, 1.05, 0], [226, 0.02, 0.036, 1.05, 0], [272, -0.02, 0.033, 0.85, 0], [313, 0.02, 0.03, 0.75, 0],
-    [155, -0.85, 0.032, 0.85, 0], [30, -0.9, 0.031, 0.85, 0], [100, 0.95, 0.03, 0.8, 1], [235, 1, 0.03, 0.8, 1]];
+  const DREVESA = [[131, 0.02, 0.036, 0.8, 0], [84, -0.03, 0.035, 0.82, 0], [42, 0.03, 0.034, 1.1, 0], [178, 0, 0.037, 0.85, 0], [226, 0.02, 0.036, 1.05, 0], [272, -0.02, 0.033, 0.85, 0], [313, 0.02, 0.03, 0.75, 0],
+    [205, -2.4, 0.032, 0.85, 0], [30, -0.9, 0.031, 0.85, 0], [100, 0.95, 0.03, 0.8, 1], [235, 1, 0.03, 0.8, 1]];
   const veje = [], RMIN = hi ? 0.0078 : 0.013, DOL = hi ? [0.2, 0.19, 0.17, 0.15] : [0.2, 0.22, 0.24], aksT = Array.from({ length: 70 }, (_, i) => aks.at(0.22 + (aks.L - 0.22) * i / 69).P);
   const vPrerezu = (x, y) => { const a = (x - S.x) / 0.305, b = (y - S.y) / 0.27, k = Math.hypot(a, b), l = Math.hypot(a / 0.305, b / 0.27); return l < 1e-6 ? -0.27 : k * (k - 1) / l; };
   const _d = v3(), _e = v3();
   function razdaljaVeje(w, p) { let m = 9; for (let i = 0; i < w.T.length - 1; i++) { const a = w.T[i], b = w.T[i + 1]; _d.subVectors(b, a); const t = omeji(_e.subVectors(p, a).dot(_d) / _d.lengthSq(), 0, 1); m = Math.min(m, _e.copy(a).addScaledVector(_d, t).distanceTo(p) - w.R[i] - (w.R[i + 1] - w.R[i]) * t); } return m; }
   function raste(p0, smer, r0, stopnja, drevo, dol, stars) {
-    const [, , , , spredaj] = DREVESA[drevo], L = DOL[stopnja] * dol * (0.85 + 0.3 * rnd()), n = 5, r1 = r0 * (stopnja ? 0.88 : 0.84);
+    const [kot, , , , spredaj] = DREVESA[drevo], L = DOL[stopnja] * dol * (0.85 + 0.3 * rnd()), n = 5, r1 = r0 * (stopnja ? 0.88 : 0.84);
     for (let poskus = 0; poskus < 60; poskus++) {
       const T = [p0.clone()], R = [r0], d = smer.clone().add(nakljucna(0.1 + poskus * 0.016)).normalize(), zavoj = nakljucna(stopnja ? 0.17 : 0.06); zavoj.z *= 0.6;
       let dobra = true;
@@ -287,6 +287,7 @@ export function zgradi(THREE, ctx = {}) {
         T.push(p); R.push(Math.max(RMIN, r));
         if (p.length() > 0.985 - r || Math.abs(p.z) > 0.62) dobra = false;
         else if (!stopnja) continue;
+        else if (drevo < 7 && Math.abs(Math.atan2(Math.sin(Math.atan2(p.y - S.y, p.x - S.x) - kot * Math.PI / 180), Math.cos(Math.atan2(p.y - S.y, p.x - S.x) - kot * Math.PI / 180))) > 0.42) dobra = false; // vsako drevo v svojem krožnem izseku
         else if (doMisice(p) < 0.12 + r || aksT.some((a) => a.distanceTo(p) < RF + r + 0.018) || elips(p.x, p.y, p.z) < 0.05 + r) dobra = false;
         else if (!spredaj && stopnja && p.z > -r && vPrerezu(p.x, p.y) < 0.03) dobra = false;
         else for (const w of veje) if (w !== stars && !(w.stars === stars && i < 3) && razdaljaVeje(w, p) < r + 0.014) { dobra = false; break; }
@@ -295,9 +296,9 @@ export function zgradi(THREE, ctx = {}) {
       const w = { T, R, k: stopnja ? r0 * 0.9 : 0.07, d: drevo, stopnja, stars, r0, r1, otroci: [] };
       veje.push(w); stars?.otroci.push(w);
       if (stopnja < (hi ? 3 : 2)) {
-        const os = d.clone().cross(nakljucna().addScaledVector(Z, 1.6)).normalize(), vz = d.clone().cross(os).normalize(), delez = 0.42 + 0.16 * rnd(), kot = 0.42 + 0.22 * rnd();
+        const os = d.clone().cross(nakljucna().addScaledVector(Z, 1.6)).normalize(), vz = d.clone().cross(os).normalize(), delez = 0.42 + 0.16 * rnd(), razpon = 0.42 + 0.22 * rnd();
         const konec = T[n].clone().addScaledVector(d, -r1 * 0.3);
-        for (const [sg, x] of [[1, delez], [-1, 1 - delez]]) raste(konec, d.clone().multiplyScalar(Math.cos(kot)).addScaledVector(vz, sg * Math.sin(kot)), r1 * Math.pow(x, 2 / 3), stopnja + 1, drevo, dol, w); // Rall: Σ d^1,5 se ohrani
+        for (const [sg, x] of [[1, delez], [-1, 1 - delez]]) raste(konec, d.clone().multiplyScalar(Math.cos(razpon)).addScaledVector(vz, sg * Math.sin(razpon)), r1 * Math.pow(x, 2 / 3), stopnja + 1, drevo, dol, w); // Rall: Σ d^1,5 se ohrani
       }
       return w;
     }
@@ -692,7 +693,7 @@ export function zgradi(THREE, ctx = {}) {
     const vGlob = (m, rob, f, dz, c) => { const r = mreza([], [], [], []); _c.set(c); for (const [a, b] of rob) { const A = v3(m.P[a * 3], m.P[a * 3 + 1], 0), D = v3(m.P[b * 3], m.P[b * 3 + 1], 0); if (kroglaS(A.x, A.y, 0) > -0.004) continue; const n = gradient(f, A.clone().add(D).multiplyScalar(0.5)).clone().setZ(0).normalize(), z = r.P.length / 3, s = D.clone().sub(A).cross(v3(0, 0, -dz)).dot(n) > 0; for (const p of [A, D]) for (const k of [0, -dz]) { r.P.push(p.x, p.y, k); r.N.push(n.x, n.y, 0); r.C.push(_c.r, _c.g, _c.b); } if (s) r.I.push(z, z + 2, z + 3, z, z + 3, z + 1); else r.I.push(z, z + 3, z + 2, z, z + 1, z + 3); } return r; };
     const GL = 0.07;
     // končič
-    const MITK = [[-0.33, 0.24, 0.25, 0.17, 0.075], [0.3, 0.2, -0.5, 0.18, 0.07], [0.0, 0.37, 0.1, 0.15, 0.065]], MITM = [[-0.36, -0.625, 0.1, 0.17, 0.058], [0.28, -0.635, -0.06, 0.2, 0.06]], stadij = (l) => l.map(([x, y, k, L, r]) => vMitu({ x, y }, k, L, r)), mk = stadij(MITK), mm = stadij(MITM);
+    const MITK = [[-0.4, 0.17, 0.3, 0.16, 0.07], [0.37, 0.17, -0.5, 0.17, 0.068], [-0.09, 0.375, 0.16, 0.145, 0.062]], MITM = [[-0.36, -0.625, 0.1, 0.17, 0.058], [0.28, -0.635, -0.06, 0.2, 0.06]], stadij = (l) => l.map(([x, y, k, L, r]) => vMitu({ x, y }, k, L, r)), mk = stadij(MITK), mm = stadij(MITM);
     const brez = (m, f) => f.reduce((a, x) => prerezi(a, x).zunaj, m);
     const kT = prerezi({ ...osnova, P: osnova.P.slice(), N: osnova.N.slice() }, fT), [obT, notT] = plasti(kT.noter, fT, dvo(0.011, "#4a3cae"));
     const DT = (x, y) => { const a = Math.max(0, zlij(-fT(x, y) - 0.011, -kr(x, y), 0.03)); return 0.17 * (1 - Math.exp(-0.95 * a / 0.17)); };
@@ -715,12 +716,16 @@ export function zgradi(THREE, ctx = {}) {
     const cone = [], dok = [], kalcij = [];
     for (const { p } of GUBE.slice(1, 8)) { const c = naNivo(fT, p.clone(), -0.014, 6), n = gradient(fT, c).clone().normalize(), t = v3(-n.y, n.x, 0); cone.push(lega(c.clone().setZ(-0.0065), zasuk(t, n), 1)); for (const s of [-1, 1]) { dok.push({ p: c.clone().addScaledVector(t, s * 0.022).addScaledVector(n, -(RVEZ - 0.0015)).setZ(-RVEZ - 0.002), n: n.clone() }); kalcij.push({ p: c.clone().addScaledVector(t, s * 0.036).addScaledVector(n, 0.012), n: n.clone() }); } }
     const coneM = primerki(g, new THREE.SphereGeometry(1, q(12), q(8)).scale(0.0155, 0.0062, 0.0062), mat("#160c40"), cone);
+    // mikrotubuli: snop iz aksona gre med mitohondrijema in se v končiču razpre; mešički se jim izognejo
+    const mtK = [[[0.28, 0.9], [0.215, 0.74], [0.145, 0.55], [0.099, 0.4], [0.082, 0.28], [0.02, 0.17], [-0.07, 0.09]], [[0.31, 0.89], [0.25, 0.72], [0.18, 0.54], [0.12, 0.4], [0.1, 0.27], [0.07, 0.15], [0.04, 0.05]],
+      [[0.345, 0.88], [0.285, 0.71], [0.215, 0.53], [0.142, 0.4], [0.118, 0.27], [0.125, 0.15], [0.14, 0.05]], [[0.38, 0.86], [0.32, 0.7], [0.25, 0.53], [0.165, 0.4], [0.137, 0.27], [0.18, 0.13], [0.24, 0.03]]].map((T) => new THREE.CatmullRomCurve3(T.map(([x, y]) => v3(x, y, -omeji(DT(x, y) * 0.3, 0.004, 0.02)))));
+    const mtT = mtK.flatMap((k) => k.getSpacedPoints(60)), mt = V.vlakna(mtK, 0.0052, B.citoskelet, { sij: 0.3 }); g.add(mt);
     // mešički: gosto ob aktivnih conah, redkeje više
     const vez = [], mreza2 = new Map(), KV = 0.024, prazen = (p) => { const i = Math.floor(p.x / KV), j = Math.floor(p.y / KV); for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) for (const e of mreza2.get(a * 1000 + b) || []) if (e.distanceToSquared(p) < (2 * RVEZ) ** 2) return false; const k = i * 1000 + j; if (mreza2.has(k)) mreza2.get(k).push(p); else mreza2.set(k, [p]); return true; };
     dok.forEach((d) => prazen(d.p));
     const cs = cone.map((m) => v3().setFromMatrixPosition(m));
     for (let t = 0; t < 26000 && vez.length < (hi ? 640 : 230); t++) {
-      const x = -0.68 + 1.36 * rnd(), y = -0.2 + 0.74 * rnd(), f = fT(x, y); if (f > -0.011 - RVEZ * 1.3 || mk.some((m) => m(x, y) < RVEZ * 1.3)) continue;
+      const x = -0.68 + 1.36 * rnd(), y = -0.2 + 0.74 * rnd(), f = fT(x, y); if (f > -0.011 - RVEZ * 1.3 || mk.some((m) => m(x, y) < RVEZ * 1.3) || mtT.some((m) => (m.x - x) ** 2 + (m.y - y) ** 2 < (RVEZ + 0.007) ** 2)) continue;
       let d = 9; for (const c of cs) d = Math.min(d, Math.hypot(c.x - x, c.y - y)); if (rnd() > 0.06 + Math.exp(-((d / 0.12) ** 2))) continue;
       const D = DT(x, y), p = v3(x, y, -RVEZ - 0.002 - rnd() * Math.max(0, D - RVEZ)); if (cs.some((c) => c.distanceTo(p) < 0.026) || !prazen(p)) continue; vez.push(p);
     }
@@ -730,7 +735,6 @@ export function zgradi(THREE, ctx = {}) {
     const rec = []; for (let x = -0.6; x <= 0.6; x += hi ? 0.0115 : 0.02) { const p = v3(x, -0.12, 0); for (let k = 0; k < 10; k++) p.y += (fT(p.x, p.y) - SPR) * 1; if (doGube(p.x, p.y) < 0.004 || fM0(p.x, p.y) > 0.02) continue; const w = naNivo(fMis, p.clone(), 0, 6); w.z = 0; const n = gradient(fMis, w).clone().setZ(0).normalize(); for (const z of [-0.007, -0.026, -0.045]) rec.push({ p: w.clone().addScaledVector(n, 0.002).setZ(z), n }); }
     const recM = V.beljakovine(rec, "#5fe08a", 0.0056, { visina: 1.35, razp: 0.15 }); g.add(recM);
     // mikrotubuli v aksonu, miofibrila: debela in tanka vlakna na obeh straneh Z-linije
-    const mtK = [-0.07, -0.025, 0.02, 0.065].map((d, i) => { const T = []; for (let k = 0; k <= 8; k++) { const t = k / 8, y = 0.86 - 0.42 * t, s = (y - VR0.y) / (VR1.y - VR0.y), x = VR0.x + (VR1.x - VR0.x) * s + d * (1 + 0.5 * t); T.push(v3(x, y, -omeji(DT(x, y) * 0.4, 0.004, 0.03) - 0.002 * i)); } return new THREE.CatmullRomCurve3(T); }), mt = V.vlakna(mtK, 0.0058, B.citoskelet, { sij: 0.3 }); g.add(mt);
     const palice = [], zL = 1.05 / 2, w = (y) => Math.sqrt(Math.max(0, 0.94 ** 2 - y * y)), pal = (x0, x1, y, r, c) => { const a = Math.max(x0, -w(y)), b = Math.min(x1, w(y)); if (b - a > 0.03) { const c0 = new THREE.CapsuleGeometry(r, b - a - 2 * r, 2, hi ? 7 : 5).rotateZ(Math.PI / 2).translate((a + b) / 2, y, -0.004 - r), m = mreza([...c0.attributes.position.array], [...c0.attributes.normal.array], [...c0.index.array]); c0.dispose(); palice.push(barva(m, c)); } };
     for (let i = 0; i < 6; i++) { const y = -0.735 - i * 0.036; for (const k of [-1, 1]) pal(k * zL - 0.364, k * zL + 0.364, y, 0.0075, "#5c1220"); for (const dy of [-0.012, 0.012]) pal(-0.455, 0.455, y + dy, 0.003, "#ffb59a"); }
     { const c0 = new THREE.CapsuleGeometry(0.008, 0.2, 3, 8).translate(0, -0.825, -0.011), m = mreza([...c0.attributes.position.array], [...c0.attributes.normal.array], [...c0.index.array]); c0.dispose(); palice.push(barva(m, "#3d0b16")); }
@@ -746,8 +750,8 @@ export function zgradi(THREE, ctx = {}) {
     del("miofibrila", "Miofibrila", "Tanka (aktinska) vlakna so pritrjena na Z-linijo (temna prečna črta), debela (miozinska) ležijo med njimi. Ob impulzu zdrsnejo med seboj in vlakno se skrči.", "#e08a78", [fibrila], vrh(fibrila, blizu(0, -0.75, 0.05)), cilji);
     del("mitohondriji", "Mitohondriji", "V prerezu so vidni grebeni notranje membrane. Dajejo ATP za črpalke in za polnjenje mešičkov.", B.mitohondrij, [mitoK], vrh(mitoK, blizu(MITK[0][0], MITK[0][1], 0)), cilji);
     del("koncna-schwannova-celica", "Končna Schwannova celica", "Pokriva končič z zgornje strani in ga varuje; med končič in mišico ne sega.", SCH, [schRez, schZad], vrh(schRez, blizu(-0.5, 0.52, 0)), cilji, { ovoj: false });
-    del("citoskelet", "Mikrotubuli", "Po njih mešički in mitohondriji pripotujejo iz celičnega telesa.", B.citoskelet, [mt], vrh(mt, blizu(0.24, 0.7, 0.1)), cilji);
-    return { g, dok, vez, rec, cs, pripr, kalcij, GL };
+    del("citoskelet", "Mikrotubuli", "Po njih mešički in mitohondriji pripotujejo iz celičnega telesa.", B.citoskelet, [mt], vrh(mt, blizu(0.27, 0.72, 0.1)), cilji);
+    return { g, mtK, mk, dok, vez, rec, cs, pripr, kalcij, GL };
   }
 
   // =====================================================================================================================
@@ -849,6 +853,7 @@ export function zgradi(THREE, ctx = {}) {
     group, get deli() { return POGLEDI[pogled]; }, nadzor, oder: "celica",
     get merilo() { return MERILA[pogled] || info.merilo; },
     pogled: () => (pogled === "mielin" ? [-0.42, 0.3, 1] : pogled === "sinapsa" ? [-0.14, 0.16, 1] : [-0.28, 0.24, 1]),
+    okvir: ({ pokoncno } = {}) => (pokoncno ? { sredisce: [0, 0.1, 0], polmer: 1.1 } : { sredisce: [0, 0, 0], polmer: 1 }), // na telefonu vrh ne sega pod gumbe orodij
     korak(t) {
       if (!gib || zacetek === null || !Number.isFinite(t)) return false;
       if (zacetek < 0) zacetek = t;
