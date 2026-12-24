@@ -102,7 +102,7 @@ Na zgornji poti pomnožimo: $P = \frac{10}{12} \cdot \frac{9}{11} = \frac{90}{13
 
 Preveri: kolikšna je verjetnost, da sta obe jajci počeni? ($\frac{2}{12} \cdot \frac{1}{11} = \frac{2}{132} = \frac{1}{66}$.)
 
-**7. Neodvisna dogodka (višja raven).** Dogodka $A$ in $B$ sta **neodvisna**, če informacija o enem ne spremeni verjetnosti drugega, torej $P(A/B) = P(A)$. Takrat velja
+**7. Neodvisna dogodka (višja raven).** Dogodka $A$ in $B$ sta **neodvisna**, če informacija o enem ne spremeni verjetnosti drugega, torej $P(A/B) = P(A)$ (pri $P(B) > 0$). Takrat velja
 $$P(A \cdot B) = P(A) \cdot P(B).$$
 Primer: dva zaporedna meta kovanca. Pri vlečenju brez vračanja dogodka nista neodvisna.
 
@@ -233,7 +233,7 @@ $$P(A) + P(B) - P(A \cdot B)$$
 
 - Pri **nezdružljivih** dogodkih je $P(A + B) = P(A) + P(B)$.
 
-**Višja raven:** pogojna verjetnost
+**Višja raven:** pogojna verjetnost (pri $P(B) > 0$)
 
 $$P(A/B) = \frac{P(A \cdot B)}{P(B)}$$
 
@@ -370,7 +370,7 @@ $$P(A + B) = P(A) + P(B) - P(A \cdot B).$$
 **Zakaj je pogojna verjetnost takšna (višja raven)?** Pri klasični verjetnosti ima $B$ $|B|$ izidov. Če vemo, da se je $B$ zgodil, je prostor izidov zožen na $B$, ugodni pa so izidi iz $A \cdot B$. Zato
 $$P(A/B) = \frac{|A \cdot B|}{|B|} = \frac{|A \cdot B|/n}{|B|/n} = \frac{P(A \cdot B)}{P(B)}.$$
 
-**Neodvisnost (višja raven).** Dogodka sta neodvisna natanko tedaj, ko je $P(A/B) = P(A)$, kar je po definiciji pogojne verjetnosti ekvivalentno $P(A \cdot B) = P(A) \cdot P(B)$. V Primeru 2 je $P(A \cdot B) = \dfrac{1}{3}$, medtem ko je $P(A) \cdot P(B) = \dfrac{1}{4}$. Ker se vrednosti razlikujeta, dogodka »sodo število« in »večje od $3$« nista neodvisna.
+**Neodvisnost (višja raven).** Pri $P(B) > 0$ sta dogodka neodvisna natanko tedaj, ko je $P(A/B) = P(A)$, kar je po definiciji pogojne verjetnosti ekvivalentno $P(A \cdot B) = P(A) \cdot P(B)$. V Primeru 2 je $P(A \cdot B) = \dfrac{1}{3}$, medtem ko je $P(A) \cdot P(B) = \dfrac{1}{4}$. Ker se vrednosti razlikujeta, dogodka »sodo število« in »večje od $3$« nista neodvisna.
 
 ## Preveri se
 

@@ -185,6 +185,15 @@ function ulomek(val, r) {
   return r;
 }
 
+/** Neenačba a ≤ a (holds) oziroma a < a: povsod razen v polih (racionalna: območje so izločene točke, ne pogoj). */
+export function istovetnaNeenacba(holds, poli, cond) {
+  const R = [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }];
+  return {
+    intervals: holds ? brezTock(R, poli) : [],
+    ...(poli?.length ? {} : cond),
+  };
+}
+
 /** Intervali brez točk poli (istovetnost (x − 1)²/(x − 1)² > 0 velja povsod razen v 1). */
 export function brezTock(intervals, poli) {
   let out = intervals;
@@ -206,9 +215,14 @@ export function brezTock(intervals, poli) {
  * Zapisi krajišč, ki se v običajnem prikazu (6 decimalk) ne ločijo od soseda: 1/(x − 5)² > 10¹⁶ je bil (5; 5) ∪ (5; 5),
  * 1/(x − 1/3)² > 10¹⁶ pa (0,333333; 1/3) ∪ (1/3; 0,333333). Takim krajiščem (tudi točnim, npr. 1/3) da toliko
  * veljavnih mest (8 do 17), da se vsa sosednja razlikujejo. privzeto(x) je običajni zapis (1/x > 10¹⁶: 10⁻¹⁶ se
- * izpiše kot 0). Vrne Map vrednost → TeX (prazen, če ni treba).
+ * izpiše kot 0). Vrne zapis krajišča (x, q) → TeX: razločeni zapis ali osnova(x, q).
  */
-export function razlocniKrajisca(vals, comma = true, privzeto = String) {
+export function razlocniKrajisca(
+  vals,
+  comma = true,
+  privzeto = String,
+  osnova = (x) => privzeto(x),
+) {
   const xs = [...new Set(vals.filter(Number.isFinite))].sort((a, b) => a - b);
   const prikaz = (x) =>
     Math.abs(x) >= 1e-3 || x === 0 ? x.toFixed(6) : x.toPrecision(6);
@@ -221,7 +235,8 @@ export function razlocniKrajisca(vals, comma = true, privzeto = String) {
       slabi.add(xs[i]).add(xs[i + 1]);
   for (const x of xs) if (x !== 0 && privzeto(x) === privzeto(0)) slabi.add(x); // 10⁻¹⁶ ni 0
   const out = new Map();
-  if (!slabi.size) return out;
+  const zapis = (x, q) => out.get(x) ?? osnova(x, q);
+  if (!slabi.size) return zapis;
   const z = (x, k) => String(Number(x.toPrecision(k)));
   // dovolj mest, da je vsak prikazan zapis bližje svoji vrednosti kot desetina razdalje do soseda (1,000000000000001 ni
   // »1« ob 0,999999999999999, pregled #1673)
@@ -246,5 +261,5 @@ export function razlocniKrajisca(vals, comma = true, privzeto = String) {
     return e === undefined ? mm : `${mm}\\cdot 10^{${Number(e)}}`;
   };
   for (const x of slabi) out.set(x, tex(z(x, k)));
-  return out;
+  return zapis;
 }

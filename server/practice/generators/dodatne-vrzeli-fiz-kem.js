@@ -415,7 +415,7 @@ export const DODATNE_VRZELI_FIZ_KEM = [
           num(x, "cm", 1, [M(((m * GZ) / Kw) * 100, z ? "Pri zaporedni vezavi se seštevajo obratne vrednosti koeficientov." : "Pri vzporedni vezavi se koeficienta seštejeta."), M((m * GZ) / K, "Rezultat je v metrih; pretvori ga v centimetre.")]),
           "Najprej izračunaj prožnostni koeficient vezave, nato raztezek pod težo uteži.",
           G, ["x"], [z ? "k = \\dfrac{k_1\\,k_2}{k_1 + k_2}" : "k = k_1 + k_2", "x = \\dfrac{m\\,g}{k}"],
-          [`$k ${res(K, kK, "N/m")}$`, `$x = \\dfrac{m\\,g}{k} = \\dfrac{${tx(m * GZ, 3)}\\ \\mathrm{N}}{${tx(K, kK)}\\ \\mathrm{N/m}} ${res(x / 100, mestaZa(x / 100, 4, (y) => y * 100, 1), "m")}$`, `$x ${res(x, 1, "cm")}$`],
+          [`$k ${res(K, kK, "N/m")}$`, `$x = \\dfrac{m\\,g}{k} = \\dfrac{${tx(m * GZ, m === 0.25 ? 4 : 3)}\\ \\mathrm{N}}{${tx(K, kK)}\\ \\mathrm{N/m}} ${res(x / 100, mestaZa(x / 100, 4, (y) => y * 100, 1), "m")}$`, `$x ${res(x, 1, "cm")}$`],
         );
       }
       if (k === 1) {

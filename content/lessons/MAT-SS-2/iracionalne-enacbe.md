@@ -284,7 +284,7 @@ c) Izračunajte presečišče grafa funkcije $f$ s premico $y = x - 1$. Pojasnit
 :::premisli
 (višja raven) Pojasni, zakaj pri reševanju iracionalne enačbe s kvadriranjem lahko dobimo navidezne rešitve in kako jih izločimo.
 ---
-Iz $a = b$ vedno sledi $a^2 = b^2$, iz $a^2 = b^2$ pa le $a = b$ ali $a = -b$. Kvadriranje zato ni ekvivalentno preoblikovanje: rešitev ne izgubi, lahko pa doda nove. Enačba $A = B^2$, ki jo dobimo iz $\sqrt{A} = B$, reši tudi enačbo $-\sqrt{A} = B$, zato so njene rešitve le kandidati. Navidezne rešitve izločimo s pogojem $B \ge 0$ ali s preizkusom v prvotni enačbi.
+Iz $a = b$ vedno sledi $a^2 = b^2$, iz $a^2 = b^2$ pa le $a = b$ ali $a = -b$. Kvadriranje zato ni ekvivalentno preoblikovanje: rešitev ne izgubi, lahko pa doda nove. Enačbi $A = B^2$, ki jo dobimo iz $\sqrt{A} = B$, zadoščajo tudi rešitve enačbe $-\sqrt{A} = B$, zato so rešitve enačbe $A = B^2$ le kandidati. Navidezne rešitve izločimo s pogojem $B \ge 0$ ali s preizkusom v prvotni enačbi.
 :::
 
 ### Ustno vprašanje 2

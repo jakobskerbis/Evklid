@@ -76,7 +76,7 @@ Kako primerjamo?
 :::premisli
 Tine primerja $\dfrac{7}{12}$ in $\dfrac{5}{8}$ brez kalkulatorja: $7 \cdot 8 = 56$ in $12 \cdot 5 = 60$. Zakaj sme namesto ulomkov primerjati ta zmnožka in zakaj pravilo zahteva $b, d > 0$?
 ---
-Obe strani neenakosti pomnožimo z istim pozitivnim številom $12 \cdot 8 = 96$. Iz $\dfrac{7}{12}$ dobimo $7 \cdot 8 = 56$, iz $\dfrac{5}{8}$ pa $12 \cdot 5 = 60$. Množenje s pozitivnim številom vrstnega reda ne spremeni, zato je $\dfrac{7}{12} < \dfrac{5}{8}$, ker je $56 < 60$: Majin delež je večji. Pri negativnem $bd$ bi se neenakost obrnila, zato mora biti $b, d > 0$.
+Obe strani neenakosti pomnožimo z istim pozitivnim številom $12 \cdot 8 = 96$. Iz $\dfrac{7}{12}$ dobimo $7 \cdot 8 = 56$, iz $\dfrac{5}{8}$ pa $12 \cdot 5 = 60$. Množenje s pozitivnim številom vrstnega reda ne spremeni, zato je $\dfrac{7}{12} < \dfrac{5}{8}$, ker je $56 < 60$: Majin delež je večji. Pri negativnem $bd$ bi se neenakost obrnila, zato zahtevamo $b, d > 0$ (imenovalca vzamemo pozitivna).
 :::
 
 Racionalna števila so **gosta**: med različnima $p < q$ leži vsaj njuno povprečje $\dfrac{p+q}{2}$, npr. $\dfrac{5}{12}$ med $\dfrac{1}{3}$ in $\dfrac{1}{2}$. Zato »naslednjega« racionalnega števila ni, pri celih pa za $4$ pride $5$.

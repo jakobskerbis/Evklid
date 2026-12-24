@@ -4,12 +4,13 @@ sha256: 607dd163ea335deb3c74cf25f56cfa16754108b863afbbf128a2de09dd1c0160
 Model: števila so realna števila brez enot (€, km, L, %, h so le v docstringih); decimalna števila so točni
 ulomki v ℝ (0,5 = 1/2, 0,06 = 6/100, 3,9 = 39/10). Reševanje neenačbe je veriga `calc` ekvivalenc (↔) z vmesnimi
 neenačbami iz lekcije, zato je dokazana celotna množica rešitev (obe smeri). Preizkusi so posebni računi.
-Ni v Leanu: risbe številske premice (krogci in barvanje) kot slike; dokazano je, kar risba pomeni: pri strogem
-znaku meja ni rešitev, pri nestrogem je, in rešitve so na pravi strani meje; simulacija »Linearne neenačbe«;
+Slika na premici je množica rešitev v ℝ: `Set.Ioi a` = vse desno od a brez a, `Set.Ici a` z a, `Set.Iio a` in `Set.Iic a`
+levo od a; meja je edina točka roba (`frontier`), krogec je prazen, če meja ni v množici, in poln, če je. Cena, gorivo in
+baterija so v dokazih zapisa neenačbe funkcije celega števila kilometrov z enako spremembo na kilometer.
+Ni v Leanu: risbe številske premice kot slike; simulacija »Linearne neenačbe«; vprašanja in ponujeni odgovori kviza;
 poimenovanja (stroga/nestroga, linearna neenačba, interval (−3, ∞)) in postopek v 5 korakih kot navodilo
 (odpravljanje ulomkov z najmanjšim skupnim večkratnikom je dokazano kot množenje s pozitivnim številom);
-prevod zgodb v neenačbo (»vsaj« → ≥, »največ« → ≤, kviz 1 je dokazan le kot to, da 12 izpolni d ≤ 12 in ne
-d < 12, ter da 11 izpolni d ≤ 12, ne pa d ≥ 12); smiselnost rešitev (»razdalja ne more biti negativna«: dokazana
+pomen besed »vsaj« (ne manj kot) in »največ« (ne več kot) je privzet; smiselnost rešitev (»razdalja ne more biti negativna«: dokazana
 je le množica 0 ≤ x ≤ 600 za x ≥ 0 oziroma 0 ≤ x ≤ 12); »prezrcali čez 0 na premici« kot slika (dokazano
 −2 > −5); zemljevid v merilu 1 : 100 000 je dokazan le kot račun 100 000 cm = 1 km in razdalja 10 km → 10 cm
 (»po zračni črti, cesta je daljša« je opis); »Neenačba ima običajno neskončno mnogo rešitev« je dokazana za
@@ -24,6 +25,22 @@ public section
 namespace Evklid.Lekcije.MAT_OS_9.LinearneNeenacbe
 
 /-! ## Zakaj se tega učimo in razlaga 1–3 -/
+
+/-- Količina, ki se na vsako enoto spremeni za d, je po x enotah A + d·x.
+pomozno -/
+theorem enakomerno (c : ℕ → ℝ) (A d : ℝ) (h0 : c 0 = A) (h : ∀ x, c (x + 1) = c x + d) (x : ℕ) : c x = A + d * x := by
+  induction x with
+  | zero => simp [h0]
+  | succ x ih => rw [h, ih]; push_cast; ring
+
+/-- Razlaga 1 (avtobus): če vstop stane 2 € in vsak kilometer še 0,5 €, je cena c(x) največ 8 € natanko tedaj, ko velja
+2 + 0,5x ≤ 8.
+trditev: MAT-OS-9/linearne-neenacbe#avtobus-neenacba
+besedilo: »cena vožnje mora biti manjša ali enaka $8\,€$. Če z $x$ označimo število kilometrov, je to **linearna neenačba** $2+0{,}5x \le 8$.« -/
+theorem avtobus_neenacba (c : ℕ → ℝ) (h0 : c 0 = 2) (h : ∀ x, c (x + 1) = c x + 0.5) (x : ℕ) :
+    c x ≤ 8 ↔ 2 + 0.5 * (x:ℝ) ≤ 8 := by rw [enakomerno c 2 0.5 h0 h x]
+/-- Predpostavki trditve `avtobus_neenacba` se dasta izpolniti (cena 2 + 0,5x, 10 km). -/
+example := avtobus_neenacba (fun x => 2 + 0.5 * (x:ℝ)) (by norm_num) (fun x => by push_cast; ring) 10
 
 /-- Razlaga 2: rešitve neenačbe x < 4 so med drugim 3, 0, −5 in 3,9; število 4 ni rešitev, ker 4 < 4 ne drži.
 trditev: MAT-OS-9/linearne-neenacbe#resitve-x-lt-4
@@ -62,7 +79,7 @@ theorem avtobus_meja (x : ℝ) (hx : 0 ≤ x) : (2:ℝ) + 1/2 * 12 = 8 ∧ (2 + 
   exact ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
 
 /-- Predpostavka `avtobus_meja` se da izpolniti (x = 5). -/
-example : (0:ℝ) ≤ 5 := by norm_num
+example := avtobus_meja 5 (by norm_num)
 
 /-- Razlaga 3 (pravilo): prištevanje ali odštevanje istega števila na obeh straneh ne spremeni rešitev
 (za <, ≤ in za odštevanje).
@@ -82,7 +99,7 @@ theorem mnozenje_pozitivno (a b c : ℝ) (hc : 0 < c) :
     (div_le_div_iff_of_pos_right hc).symm⟩
 
 /-- Predpostavka `mnozenje_pozitivno` se da izpolniti (c = 2). -/
-example : (0:ℝ) < 2 := by norm_num
+example := mnozenje_pozitivno 2 5 2 (by norm_num)
 
 /-! ## Razlaga 4: množenje z negativnim številom -/
 
@@ -113,7 +130,7 @@ theorem mnozenje_negativno (a b c : ℝ) (hc : c < 0) :
     (div_le_div_right_of_neg hc).symm⟩
 
 /-- Predpostavka `mnozenje_negativno` se da izpolniti (c = −1). -/
-example : (-1:ℝ) < 0 := by norm_num
+example := mnozenje_negativno 2 5 (-1) (by norm_num)
 
 /-- Razlaga 4 (zakaj): iz 2 < 5 po množenju z −1 dobimo −2 in −5, in velja −2 > −5.
 trditev: MAT-OS-9/linearne-neenacbe#obrat-primer
@@ -129,6 +146,20 @@ besedilo: »Pri **strogi** neenakosti ($<$, $>$) je na meji **prazen krogec**: m
 theorem meja (a : ℝ) : ¬ (a > a) ∧ a ≥ a ∧ ¬ (a < a) ∧ a ≤ a := by
   exact ⟨lt_irrefl a, le_refl a, lt_irrefl a, le_refl a⟩
 
+/-- Razlaga 5: pri x > a in x < a je meja a edina točka roba množice rešitev in ni rešitev (prazen krogec).
+trditev: MAT-OS-9/linearne-neenacbe#prazen-krogec
+besedilo: »Pri **strogi** neenakosti ($<$, $>$) je na meji **prazen krogec**: meja ni rešitev.« -/
+theorem prazen_krogec (a : ℝ) : (frontier {x : ℝ | x > a} = {a} ∧ a ∉ {x : ℝ | x > a}) ∧
+    (frontier {x : ℝ | x < a} = {a} ∧ a ∉ {x : ℝ | x < a}) :=
+  ⟨⟨frontier_Ioi, lt_irrefl a⟩, ⟨frontier_Iio, lt_irrefl a⟩⟩
+
+/-- Razlaga 5: pri x ≤ a in x ≥ a je meja a edina točka roba množice rešitev in je rešitev (poln krogec).
+trditev: MAT-OS-9/linearne-neenacbe#poln-krogec
+besedilo: »Pri **nestrogi** neenakosti ($\le$, $\ge$) je na meji **poln krogec**: meja je rešitev.« -/
+theorem poln_krogec (a : ℝ) : (frontier {x : ℝ | x ≤ a} = {a} ∧ a ∈ {x : ℝ | x ≤ a}) ∧
+    (frontier {x : ℝ | x ≥ a} = {a} ∧ a ∈ {x : ℝ | x ≥ a}) :=
+  ⟨⟨frontier_Iic, le_refl a⟩, ⟨frontier_Ici, le_refl a⟩⟩
+
 /-- Razlaga 5: pri x > a so rešitve desno od a (a + h za vsak h > 0 je rešitev, a − h ni).
 trditev: MAT-OS-9/linearne-neenacbe#smer-barvanja
 besedilo: »Pobarvamo del premice, kjer so rešitve: pri $x>a$ desno od $a$, pri $x<a$ levo od $a$.« -/
@@ -136,7 +167,7 @@ theorem smer_barvanja (a h : ℝ) (hh : 0 < h) : a + h > a ∧ ¬ (a - h > a) �
   refine ⟨?_, ?_, ?_, ?_⟩ <;> [linarith; (intro h'; linarith); linarith; (intro h'; linarith)]
 
 /-- Predpostavka `smer_barvanja` se da izpolniti (h = 1). -/
-example : (0:ℝ) < 1 := by norm_num
+example := smer_barvanja (-3) 1 (by norm_num)
 
 /-- Razlaga 6, korak 1: najmanjši skupni večkratnik imenovalcev je pozitiven, zato množenje z njim znaka ne
 obrne (npr. lcm(2, 3) = 6 > 0).
@@ -145,9 +176,15 @@ besedilo: »z najmanjšim skupnim večkratnikom imenovalcev, ki je pozitiven, za
 theorem nsv_pozitiven (m n : ℕ) (hm : 0 < m) (hn : 0 < n) : 0 < Nat.lcm m n := Nat.lcm_pos hm hn
 
 /-- Predpostavki `nsv_pozitiven` se dasta izpolniti (m = 2, n = 3, lcm = 6). -/
-example : 0 < 2 ∧ 0 < 3 ∧ Nat.lcm 2 3 = 6 := by decide
+example := nsv_pozitiven 2 3 (by norm_num) (by norm_num)
 
 /-! ## Rešeni primeri -/
+
+/-- Primer 1, korak 1: odštevanje 5 na obeh straneh ohrani znak in pusti x sam: x + 5 − 5 = x, 9 − 5 = 4.
+trditev: MAT-OS-9/linearne-neenacbe#primer1-korak1
+besedilo: »Na obeh straneh odštejemo $5$, da ostane $x$ sam: $x+5-5>9-5$.« -/
+theorem primer1_korak1 (x : ℝ) : (x + 5 > 9 ↔ x + 5 - 5 > 9 - 5) ∧ x + 5 - 5 = x ∧ (9:ℝ) - 5 = 4 :=
+  ⟨(sub_lt_sub_iff_right 5).symm, by ring, by norm_num⟩
 
 /-- Primer 1: x + 5 > 9 ima rešitve natanko x > 4, po korakih: x + 5 − 5 > 9 − 5, x > 4.
 trditev: MAT-OS-9/linearne-neenacbe#primer1
@@ -156,10 +193,30 @@ theorem primer1 (x : ℝ) : x + 5 > 9 ↔ x > 4 := by
   calc x + 5 > 9 ↔ x + 5 - 5 > 9 - 5 := by constructor <;> intro h <;> linarith
     _ ↔ x > 4 := by constructor <;> intro h <;> linarith
 
+/-- Primer 1, korak 3: množica rešitev je vse desno od 4, na robu je le 4, ki ni rešitev (prazen krogec).
+trditev: MAT-OS-9/linearne-neenacbe#primer1-premica
+besedilo: »Na premici: prazen krogec pri $4$, ker je znak strog; pobarvano desno, ker so rešitve večje od $4$.« -/
+theorem primer1_premica : {x : ℝ | x + 5 > 9} = Set.Ioi 4 ∧ frontier {x : ℝ | x + 5 > 9} = {4} ∧
+    (4:ℝ) ∉ {x : ℝ | x + 5 > 9} := by
+  have h : {x : ℝ | x + 5 > 9} = Set.Ioi 4 := by ext x; exact primer1 x
+  rw [h]; exact ⟨rfl, frontier_Ioi, lt_irrefl _⟩
+
 /-- Primer 1, preizkus: pri x = 5 je 5 + 5 = 10 > 9; pri x = 4 je 9 > 9 napačno.
 trditev: MAT-OS-9/linearne-neenacbe#primer1-preizkus
 besedilo: »Preizkus: pri $x=5$ je $5+5=10>9$, drži. Pri $x=4$ dobimo $9>9$, kar ne drži, zato je krogec prazen.« -/
 theorem primer1_preizkus : (5:ℝ) + 5 = 10 ∧ (10:ℝ) > 9 ∧ (4:ℝ) + 5 = 9 ∧ ¬ ((9:ℝ) > 9) := by norm_num
+
+/-- Primer 2, korak 1: prištejemo 7 na obeh straneh: 3x − 7 ≤ 8 ↔ 3x ≤ 15.
+trditev: MAT-OS-9/linearne-neenacbe#primer2-korak1
+besedilo: »Prištejemo $7$, da se znebimo $-7$ ob členu z $x$: $3x \le 15$.« -/
+theorem primer2_korak1 (x : ℝ) : 3 * x - 7 + 7 = 3 * x ∧ (8:ℝ) + 7 = 15 ∧ (3 * x - 7 ≤ 8 ↔ 3 * x ≤ 15) :=
+  ⟨by ring, by norm_num, fun h => by linarith, fun h => by linarith⟩
+
+/-- Primer 2, korak 2: 3 > 0, zato deljenje s 3 ohrani znak: 3x ≤ 15 ↔ 3x/3 ≤ 15/3 ↔ x ≤ 5.
+trditev: MAT-OS-9/linearne-neenacbe#primer2-korak2
+besedilo: »Delimo s $3$. Ker je $3$ pozitivno, se znak ne obrne: $x \le 5$.« -/
+theorem primer2_korak2 (x : ℝ) : (3:ℝ) > 0 ∧ (3 * x ≤ 15 ↔ 3 * x / 3 ≤ 15 / 3) ∧ (3 * x / 3 ≤ 15 / 3 ↔ x ≤ 5) :=
+  ⟨by norm_num, (mnozenje_pozitivno _ _ 3 (by norm_num)).2.2.2, fun h => by linarith, fun h => by linarith⟩
 
 /-- Primer 2: 3x − 7 ≤ 8 ima rešitve natanko x ≤ 5, po korakih: 3x ≤ 15, x ≤ 5.
 trditev: MAT-OS-9/linearne-neenacbe#primer2
@@ -168,12 +225,43 @@ theorem primer2 (x : ℝ) : 3 * x - 7 ≤ 8 ↔ x ≤ 5 := by
   calc 3 * x - 7 ≤ 8 ↔ 3 * x ≤ 15 := by constructor <;> intro h <;> linarith
     _ ↔ x ≤ 5 := by constructor <;> intro h <;> linarith
 
+/-- Primer 2, korak 3: množica rešitev je vse levo od 5 skupaj s 5, na robu je le 5, ki je rešitev (poln krogec).
+trditev: MAT-OS-9/linearne-neenacbe#primer2-premica
+besedilo: »Na premici: poln krogec pri $5$, ker je znak nestrog; pobarvano levo.« -/
+theorem primer2_premica : {x : ℝ | 3 * x - 7 ≤ 8} = Set.Iic 5 ∧ frontier {x : ℝ | 3 * x - 7 ≤ 8} = {5} ∧
+    (5:ℝ) ∈ {x : ℝ | 3 * x - 7 ≤ 8} := by
+  have h : {x : ℝ | 3 * x - 7 ≤ 8} = Set.Iic 5 := by ext x; exact primer2 x
+  rw [h]; exact ⟨rfl, frontier_Iic, le_refl _⟩
+
 /-- Primer 2, preizkus: 3·5 − 7 = 8 ≤ 8; pri 0 je −7 ≤ 8; pri 6 je 11 ≤ 8 napačno.
 trditev: MAT-OS-9/linearne-neenacbe#primer2-preizkus
 besedilo: »Preizkus: pri $x=5$ je $3\cdot 5-7=8 \le 8$, drži. Pri $x=0$ je $-7 \le 8$, drži. Pri $x=6$ je $11 \le 8$, ne drži.« -/
 theorem primer2_preizkus :
     (3:ℝ) * 5 - 7 = 8 ∧ (8:ℝ) ≤ 8 ∧ (3:ℝ) * 0 - 7 = -7 ∧ (-7:ℝ) ≤ 8 ∧ (3:ℝ) * 6 - 7 = 11 ∧ ¬ ((11:ℝ) ≤ 8) := by
   norm_num
+
+/-- Primer 3, obrazec: pri 45 litrih na začetku in porabi 0,06 litra na kilometer je po x kilometrih ostanek g(x) = 45 − 0,06x,
+ta pa je vsaj 9 natanko tedaj, ko velja 45 − 0,06x ≥ 9.
+trditev: MAT-OS-9/linearne-neenacbe#primer3-obrazec
+besedilo: »Ostanek goriva je $45-0{,}06x$ litrov in mora biti vsaj $9$: $45-0{,}06x \ge 9$« -/
+theorem primer3_obrazec (g : ℕ → ℝ) (h0 : g 0 = 45) (h : ∀ x, g (x + 1) = g x - 0.06) (x : ℕ) :
+    g x = 45 - 0.06 * x ∧ (g x ≥ 9 ↔ 45 - 0.06 * (x:ℝ) ≥ 9) := by
+  have e : g x = 45 - 0.06 * x := by
+    rw [enakomerno g 45 (-0.06) h0 (fun y => by rw [h]; ring) x]; ring
+  exact ⟨e, by rw [e]⟩
+/-- Predpostavki trditve `primer3_obrazec` se dasta izpolniti (g(x) = 45 − 0,06x, 100 km). -/
+example := primer3_obrazec (fun x => 45 - 0.06 * (x:ℝ)) (by norm_num) (fun x => by push_cast; ring) 100
+
+/-- Primer 3, korak 1: ostanek ni manjši od 9 (»vsaj 9«) natanko tedaj, ko je 45 − 0,06x ≥ 9.
+trditev: MAT-OS-9/linearne-neenacbe#primer3-korak1
+besedilo: »Zapišemo neenačbo, ker mora biti ostanek »vsaj« $9$, torej $\ge 9$: $45-0{,}06x \ge 9$.« -/
+theorem primer3_korak1 (x : ℝ) : ¬ (45 - 0.06 * x < 9) ↔ 45 - 0.06 * x ≥ 9 := not_lt
+
+/-- Primer 3, korak 2: odštejemo 45 na obeh straneh: −0,06x ≥ −36.
+trditev: MAT-OS-9/linearne-neenacbe#primer3-korak2
+besedilo: »Odštejemo $45$ na obeh straneh: $-0{,}06x \ge -36$.« -/
+theorem primer3_korak2 (x : ℝ) : (9:ℝ) - 45 = -36 ∧ (45 - 0.06 * x ≥ 9 ↔ -0.06 * x ≥ -36) :=
+  ⟨by norm_num, fun h => by linarith, fun h => by linarith⟩
 
 /-- Primer 3 (gorivo): 45 − 0,06x ≥ 9 ima rešitve natanko x ≤ 600, po korakih: −0,06x ≥ −36, x ≤ 600.
 trditev: MAT-OS-9/linearne-neenacbe#primer3
@@ -190,7 +278,7 @@ theorem primer3_pot (x : ℝ) (hx : 0 ≤ x) : 45 - 6/100 * x ≥ 9 ↔ 0 ≤ x 
   exact ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
 
 /-- Predpostavka `primer3_pot` se da izpolniti (x = 100). -/
-example : (0:ℝ) ≤ 100 := by norm_num
+example := primer3_pot 100 (by norm_num)
 
 /-- Primer 3, preizkus: pri 600 km ostane 45 − 36 = 9 L, pri 700 km samo 3 L (premalo).
 trditev: MAT-OS-9/linearne-neenacbe#primer3-preizkus
@@ -214,6 +302,17 @@ theorem primer4 (x : ℝ) : 5 - 2 * x < 3 * x + 15 ↔ x > -2 := by
   calc 5 - 2 * x < 3 * x + 15 ↔ 5 - 5 * x < 15 := by constructor <;> intro h <;> linarith
     _ ↔ -5 * x < 10 := by constructor <;> intro h <;> linarith
     _ ↔ x > -2 := by constructor <;> intro h <;> linarith
+
+/-- Primer 4, korak 1: odštejemo 3x na obeh straneh: 5 − 2x < 3x + 15 ↔ 5 − 5x < 15.
+trditev: MAT-OS-9/linearne-neenacbe#primer4-korak1
+besedilo: »Člene z $x$ zberemo na levi, zato na obeh straneh odštejemo $3x$: $5-5x<15$.« -/
+theorem primer4_korak1 (x : ℝ) : 5 - 2 * x < 3 * x + 15 ↔ 5 - 5 * x < 15 :=
+  ⟨fun h => by linarith, fun h => by linarith⟩
+
+/-- Primer 4, korak 2: odštejemo 5 na obeh straneh: 5 − 5x < 15 ↔ −5x < 10.
+trditev: MAT-OS-9/linearne-neenacbe#primer4-korak2
+besedilo: »Odštejemo $5$ na obeh straneh: $-5x<10$.« -/
+theorem primer4_korak2 (x : ℝ) : 5 - 5 * x < 15 ↔ -5 * x < 10 := ⟨fun h => by linarith, fun h => by linarith⟩
 
 /-- Primer 4, preizkus: pri x = 0 je 5 < 15; pri x = −3 je levo 11, desno 6, in 11 < 6 ne drži.
 trditev: MAT-OS-9/linearne-neenacbe#primer4-preizkus
@@ -247,7 +346,61 @@ besedilo: »Zamenjati strani pomeni tudi zamenjati smer znaka: $-2<x$ je isto ko
 theorem napaka_strani (x : ℝ) : (-2 < x ↔ x > -2) ∧ ((-2:ℝ) < 0) ∧ ¬ ((-2 < (0:ℝ)) ↔ (0:ℝ) < -2) := by
   refine ⟨Iff.rfl, by norm_num, by norm_num⟩
 
+/-- Pogoste napake 4: rešitve −2 < x so natanko števila, večja od −2, torej desno; 0 je med njimi, v levi množici x < −2 pa ga
+ni.
+trditev: MAT-OS-9/linearne-neenacbe#napaka-smer
+besedilo: »Rešitve so števila, večja od $-2$, torej desno. Preveri z enim številom, na primer $0$.« -/
+theorem napaka_smer : {x : ℝ | -2 < x} = Set.Ioi (-2) ∧ (0:ℝ) ∈ {x : ℝ | -2 < x} ∧ (0:ℝ) ∉ Set.Iio (-2:ℝ) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · show (-2:ℝ) < 0; norm_num
+  · show ¬ ((0:ℝ) < -2); norm_num
+
+/-! ## Povzetek -/
+
+/-- Povzetek: prištevanje, odštevanje ter množenje in deljenje s pozitivnim c ohranijo znak (za < in ≤).
+trditev: MAT-OS-9/linearne-neenacbe#povzetek-znak-ostane
+besedilo: »Prištevanje, odštevanje ter množenje in deljenje s pozitivnim številom ne spremenijo znaka.« -/
+theorem povzetek_znak_ostane (a b : ℝ) : (∀ d, (a < b ↔ a + d < b + d) ∧ (a ≤ b ↔ a + d ≤ b + d) ∧
+      (a < b ↔ a - d < b - d) ∧ (a ≤ b ↔ a - d ≤ b - d)) ∧
+    (∀ c > 0, (a < b ↔ a * c < b * c) ∧ (a ≤ b ↔ a * c ≤ b * c) ∧ (a < b ↔ a / c < b / c) ∧ (a ≤ b ↔ a / c ≤ b / c)) :=
+  ⟨fun d => pristevanje a b d, fun c hc => mnozenje_pozitivno a b c hc⟩
+
+/-- Predpostavka v trditvi `povzetek_znak_ostane` se da izpolniti (2 in 5, c = 3). -/
+example := (povzetek_znak_ostane 2 5).2 3 (by norm_num)
+
+/-- Povzetek: množenje in deljenje z negativnim c obrneta znak: a < b ↔ ac > bc, a > b ↔ ac < bc, enako pri deljenju.
+trditev: MAT-OS-9/linearne-neenacbe#povzetek-znak-obrne
+besedilo: »Množenje ali deljenje z **negativnim** številom **obrne** znak.« -/
+theorem povzetek_znak_obrne (a b c : ℝ) (hc : c < 0) : (a < b ↔ a * c > b * c) ∧ (a > b ↔ a * c < b * c) ∧
+    (a < b ↔ a / c > b / c) ∧ (a > b ↔ a / c < b / c) :=
+  ⟨(mnozenje_negativno a b c hc).1, (mnozenje_negativno b a c hc).1, (mnozenje_negativno a b c hc).2.2.1,
+    (mnozenje_negativno b a c hc).2.2.1⟩
+/-- Predpostavka trditve `povzetek_znak_obrne` se da izpolniti (2 in 5, c = −1). -/
+example := povzetek_znak_obrne 2 5 (-1) (by norm_num)
+
+/-- Povzetek: pri strogih znakih nobena točka roba ni rešitev (prazen krogec), pri nestrogih je vsaka (poln krogec).
+trditev: MAT-OS-9/linearne-neenacbe#povzetek-krogci
+besedilo: »Strogi znaki ($<$, $>$): na premici prazen krogec. Nestrogi znaki ($\le$, $\ge$): poln krogec.« -/
+theorem povzetek_krogci (a : ℝ) :
+    ({x : ℝ | x < a} ∩ frontier {x : ℝ | x < a} = ∅ ∧ {x : ℝ | x > a} ∩ frontier {x : ℝ | x > a} = ∅) ∧
+    ({x : ℝ | x ≤ a} ∩ frontier {x : ℝ | x ≤ a} = {a} ∧ {x : ℝ | x ≥ a} ∩ frontier {x : ℝ | x ≥ a} = {a}) := by
+  obtain ⟨⟨h1, h1'⟩, h2, h2'⟩ := prazen_krogec a
+  obtain ⟨⟨h3, h3'⟩, h4, h4'⟩ := poln_krogec a
+  rw [h1, h2, h3, h4]
+  exact ⟨⟨Set.inter_singleton_eq_empty.2 h2', Set.inter_singleton_eq_empty.2 h1'⟩,
+    Set.inter_eq_right.2 (Set.singleton_subset_iff.2 h3'), Set.inter_eq_right.2 (Set.singleton_subset_iff.2 h4')⟩
+
 /-! ## Drugače: Kot zgodba, korak za korakom, bolj natančno -/
+
+/-- Kot zgodba: če je baterija na začetku 100 % in na vsak kilometer porabi 4 %, ostane po x kilometrih vsaj 20 % natanko
+tedaj, ko velja 100 − 4x ≥ 20.
+trditev: MAT-OS-9/linearne-neenacbe#kolo-neenacba
+besedilo: »$$100-4x \ge 20$$« -/
+theorem kolo_neenacba (b : ℕ → ℝ) (h0 : b 0 = 100) (h : ∀ x, b (x + 1) = b x - 4) (x : ℕ) :
+    b x ≥ 20 ↔ 100 - 4 * (x:ℝ) ≥ 20 := by
+  rw [enakomerno b 100 (-4) h0 (fun y => by rw [h]; ring) x, neg_mul, ← sub_eq_add_neg]
+/-- Predpostavki trditve `kolo_neenacba` se dasta izpolniti (100 − 4x, 5 km). -/
+example := kolo_neenacba (fun x => 100 - 4 * (x:ℝ)) (by norm_num) (fun x => by push_cast; ring) 5
 
 /-- Kot zgodba: 100 − 4x ≥ 20 ima rešitve natanko x ≤ 20, po korakih: −4x ≥ −80, x ≤ 20.
 trditev: MAT-OS-9/linearne-neenacbe#kolo
@@ -274,12 +427,33 @@ trditev: MAT-OS-9/linearne-neenacbe#merilo
 besedilo: »Na zemljevidu v merilu $1 : 100\,000$ je $1\,\text{cm}$ enak $1\,\text{km}$, zato z ravnilom išče koče največ $10\,\text{cm}$ od izposojevalnice« -/
 theorem merilo : (1:ℝ) * 100000 = 1000 * 100 ∧ (10:ℝ) * 100000 / 100000 = 10 := by norm_num
 
+/-- Korak za korakom, vrstica 2: odštejemo 6, znak ostane: −4x + 6 ≥ 18 ↔ −4x ≥ 12.
+trditev: MAT-OS-9/linearne-neenacbe#korak2
+besedilo: »| 2 | $-4x \ge 12$ | odštejemo $6$, znak ostane |« -/
+theorem korak2 (x : ℝ) : (18:ℝ) - 6 = 12 ∧ (-4 * x + 6 ≥ 18 ↔ -4 * x ≥ 12) :=
+  ⟨by norm_num, fun h => by linarith, fun h => by linarith⟩
+
 /-- Korak za korakom: −4x + 6 ≥ 18 ima rešitve natanko x ≤ −3, po korakih: −4x ≥ 12, x ≤ −3.
 trditev: MAT-OS-9/linearne-neenacbe#korak
 besedilo: »| 3 | $x \le -3$ | delimo z $-4$, znak se obrne |« -/
 theorem korak (x : ℝ) : -4 * x + 6 ≥ 18 ↔ x ≤ -3 := by
   calc -4 * x + 6 ≥ 18 ↔ -4 * x ≥ 12 := by constructor <;> intro h <;> linarith
     _ ↔ x ≤ -3 := by constructor <;> intro h <;> linarith
+
+/-- Korak za korakom, vrstica 4: množica rešitev je vse levo od −3 skupaj z −3; −3 je edina točka roba in je rešitev (poln
+krogec).
+trditev: MAT-OS-9/linearne-neenacbe#korak4
+besedilo: »| 4 | poln krogec pri $-3$ | znak je nestrog, pobarvamo levo |« -/
+theorem korak4 : {x : ℝ | -4 * x + 6 ≥ 18} = Set.Iic (-3) ∧ frontier {x : ℝ | -4 * x + 6 ≥ 18} = {-3} ∧
+    (-3:ℝ) ∈ {x : ℝ | -4 * x + 6 ≥ 18} := by
+  have h : {x : ℝ | -4 * x + 6 ≥ 18} = Set.Iic (-3) := by ext x; exact korak x
+  rw [h]; exact ⟨rfl, frontier_Iic, le_refl _⟩
+
+/-- Korak za korakom: −5 in −3 izpolnita x ≤ −3, 0 pa ne; enako odloči prvotna neenačba −4x + 6 ≥ 18.
+trditev: MAT-OS-9/linearne-neenacbe#korak-ujemanje
+besedilo: »Števili $-5$ in $-3$ sta v rešitvi $x \le -3$, število $0$ pa ne. Vse se ujema.« -/
+theorem korak_ujemanje : ((-5:ℝ) ≤ -3 ∧ (-3:ℝ) ≤ -3 ∧ ¬ ((0:ℝ) ≤ -3)) ∧
+    ((-4:ℝ) * (-5) + 6 ≥ 18 ∧ (-4:ℝ) * (-3) + 6 ≥ 18 ∧ ¬ ((-4:ℝ) * 0 + 6 ≥ 18)) := by norm_num
 
 /-- Korak za korakom, preizkus s tremi števili: −5 → 26 (≥ 18), −3 → 18 (≥ 18), 0 → 6 (ni ≥ 18).
 trditev: MAT-OS-9/linearne-neenacbe#korak-preizkus
@@ -304,7 +478,7 @@ theorem obrat_dokaz (a b c : ℝ) (hab : a < b) (hc : c < 0) : a * c > b * c := 
   linarith
 
 /-- Predpostavki `obrat_dokaz` se dasta izpolniti (a = 2, b = 5, c = −1). -/
-example : (2:ℝ) < 5 ∧ (-1:ℝ) < 0 := by norm_num
+example := obrat_dokaz 2 5 (-1) (by norm_num) (by norm_num)
 
 /-- Bolj natančno: (b + c) − (a + c) = b − a, zato iz a < b sledi a + c < b + c za vsak c (pozitiven ali
 negativen).
@@ -314,7 +488,7 @@ theorem pristevanje_dokaz (a b c : ℝ) (hab : a < b) : (b + c) - (a + c) = b - 
   ⟨by ring, by linarith⟩
 
 /-- Predpostavka `pristevanje_dokaz` se da izpolniti (a = 2, b = 5). -/
-example : (2:ℝ) < 5 := by norm_num
+example := pristevanje_dokaz 2 5 (-7) (by norm_num)
 
 /-! ## Preveri se -/
 
@@ -323,12 +497,31 @@ trditev: MAT-OS-9/linearne-neenacbe#kviz1
 besedilo: »»Največ $12$« pomeni, da je tudi točno $12\,\text{km}$ dovoljeno. Strogi znak $<$ bi $12$ izključil.« -/
 theorem kviz1 : (12:ℝ) ≤ 12 ∧ ¬ ((12:ℝ) < 12) ∧ (11:ℝ) ≤ 12 ∧ ¬ ((11:ℝ) ≥ 12) := by norm_num
 
+/-- Preveri se 1, napačni d ≥ 12: »vsaj 12« (ne manj kot 12) je d ≥ 12, »največ 12« (ne več kot 12) pa d ≤ 12; obema ustreza
+le 12.
+trditev: MAT-OS-9/linearne-neenacbe#kviz1-vsaj
+besedilo: »$d \ge 12$ pomeni »vsaj $12$«, torej $12$ ali več. Mi pa želimo $12$ ali manj.« -/
+theorem kviz1_vsaj (d : ℝ) : (¬ (d < 12) ↔ d ≥ 12) ∧ (¬ (d > 12) ↔ d ≤ 12) ∧ (d ≥ 12 ∧ d ≤ 12 ↔ d = 12) :=
+  ⟨not_lt, not_lt, fun h => le_antisymm h.2 h.1, fun h => ⟨h.ge, h.le⟩⟩
+
+/-- Preveri se 1: »največ 12« je d < 12 ali d = 12, torej d ≤ 12; 12 je edina točka roba in je rešitev (poln krogec).
+trditev: MAT-OS-9/linearne-neenacbe#kviz1-najvec
+besedilo: »»Največ $12$« pomeni »manjše ali enako $12$«: $d \le 12$. Na premici je pri $12$ poln krogec.« -/
+theorem kviz1_najvec : (∀ d : ℝ, (d < 12 ∨ d = 12) ↔ d ≤ 12) ∧ frontier {d : ℝ | d ≤ 12} = {12} ∧
+    (12:ℝ) ∈ {d : ℝ | d ≤ 12} := ⟨fun _ => le_iff_lt_or_eq.symm, (poln_krogec 12).1⟩
+
 /-- Preveri se 2: 4 − 2x ≥ 10 ima rešitve natanko x ≤ −3, po korakih: −2x ≥ 6, x ≤ −3.
 trditev: MAT-OS-9/linearne-neenacbe#kviz2
 besedilo: »Odštejemo $4$: $-2x \ge 6$. Delimo z negativnim $-2$ in obrnemo znak: $x \le -3$.« -/
 theorem kviz2 (x : ℝ) : 4 - 2 * x ≥ 10 ↔ x ≤ -3 := by
   calc 4 - 2 * x ≥ 10 ↔ -2 * x ≥ 6 := by constructor <;> intro h <;> linarith
     _ ↔ x ≤ -3 := by constructor <;> intro h <;> linarith
+
+/-- Preveri se 2, neobrnjen znak: −2x ≥ 6 ↔ x ≤ −3; 0 ustreza napačnemu x ≥ −3, neenačbi 4 − 2x ≥ 10 pa ne (4 ≥ 10 ne drži).
+trditev: MAT-OS-9/linearne-neenacbe#kviz2-neobrnjen
+besedilo: »Pri deljenju z negativnim številom $-2$ je treba znak obrniti. Preizkus z $x=0$: $4 \ge 10$ ne drži, $0$ pa je večje od $-3$.« -/
+theorem kviz2_neobrnjen (x : ℝ) : (-2 * x ≥ 6 ↔ x ≤ -3) ∧ (4:ℝ) - 2 * 0 = 4 ∧ ¬ ((4:ℝ) ≥ 10) ∧ (0:ℝ) > -3 :=
+  ⟨⟨fun h => by linarith, fun h => by linarith⟩, by norm_num, by norm_num, by norm_num⟩
 
 /-- Preveri se 2, tretji (napačni) postopek: koraki 4 ≥ 10 + 2x, −6 ≥ 2x so pravilni, iz −6 ≥ 2x pa sledi
 x ≤ −3 (delimo s pozitivnim 2), ne x ≥ −3. Preizkus z x = 0 izloči x ≥ −3, preizkus z x = −3: 4 + 6 = 10 ≥ 10.
@@ -344,6 +537,18 @@ trditev: MAT-OS-9/linearne-neenacbe#kviz3
 besedilo: »Delimo s pozitivnim številom $3$, zato znak ostane: $x>-4$. Preizkus z $x=0$: $0>-12$, drži.« -/
 theorem kviz3 (x : ℝ) : (3 * x > -12 ↔ x > -4) ∧ (3:ℝ) * 0 > -12 := by
   refine ⟨by constructor <;> intro h <;> linarith, by norm_num⟩
+
+/-- Preveri se 3: množenje ali deljenje obrne znak natanko pri negativnem številu c, ohrani ga natanko pri pozitivnem.
+trditev: MAT-OS-9/linearne-neenacbe#kviz3-obrat
+besedilo: »Znak se obrne samo pri množenju ali deljenju z negativnim številom.« -/
+theorem kviz3_obrat (c : ℝ) : ((∀ a b : ℝ, a < b ↔ a * c > b * c) ↔ c < 0) ∧ ((∀ a b : ℝ, a < b ↔ a / c > b / c) ↔ c < 0) ∧
+    ((∀ a b : ℝ, a < b ↔ a * c < b * c) ↔ c > 0) := by
+  refine ⟨⟨fun h => ?_, fun h a b => (mnozenje_negativno a b c h).1⟩,
+    ⟨fun h => ?_, fun h a b => (mnozenje_negativno a b c h).2.2.1⟩, ⟨fun h => ?_, fun h a b => (mnozenje_pozitivno a b c h).1⟩⟩
+  · have := (h 0 1).1 one_pos; linarith
+  · have := (h 0 1).1 one_pos
+    rw [zero_div, one_div] at this; exact inv_lt_zero.1 this
+  · have := (h 0 1).1 one_pos; linarith
 
 /-- Preveri se 4: −3x < 12 ima rešitve natanko x > −4 (prazen krogec pri −4: −3·(−4) = 12 in 12 < 12 ne drži;
 12/(−3) = −4).
@@ -370,6 +575,25 @@ theorem kviz4_napake : ¬ (∀ x : ℝ, (-3 * x < 12 ↔ x < -4)) ∧ ¬ (∀ x 
     norm_num at this
   · have := (h 0).mp (by norm_num)
     norm_num at this
+
+/-- Preveri se 4, »pobarvano levo«: množica rešitev −3x < 12 je vse desno od −4, slika »levo« pa je množica x < −4, ki je druga.
+trditev: MAT-OS-9/linearne-neenacbe#kviz4-levo
+besedilo: »To je slika za $x<-4$: pri deljenju z $-3$ znak ni bil obrnjen.« -/
+theorem kviz4_levo : {x : ℝ | -3 * x < 12} = Set.Ioi (-4) ∧ {x : ℝ | -3 * x < 12} ≠ {x : ℝ | x < -4} := by
+  have h : {x : ℝ | -3 * x < 12} = Set.Ioi (-4) := by ext x; exact (kviz4 x).1
+  refine ⟨h, fun e => ?_⟩
+  have h0 : (0:ℝ) ∈ {x : ℝ | -3 * x < 12} := by show (-3:ℝ) * 0 < 12; norm_num
+  rw [e] at h0
+  have h1 : (0:ℝ) < -4 := h0
+  norm_num at h1
+
+/-- Preveri se 4, »poln krogec«: −4 je edina točka roba množice rešitev, a ni rešitev, ker je −3 · (−4) = 12 in 12 < 12 ne drži.
+trditev: MAT-OS-9/linearne-neenacbe#kviz4-poln
+besedilo: »Znak je strog, zato $-4$ ni rešitev in krogec je prazen. Preveri: $-3\cdot(-4)=12$, $12<12$ ne drži.« -/
+theorem kviz4_poln : (-3:ℝ) * (-4) = 12 ∧ ¬ ((12:ℝ) < 12) ∧ (-4:ℝ) ∉ {x : ℝ | -3 * x < 12} ∧
+    frontier {x : ℝ | -3 * x < 12} = {-4} := by
+  rw [kviz4_levo.1]
+  exact ⟨by norm_num, by norm_num, lt_irrefl _, frontier_Ioi⟩
 
 /-- Preveri se 5: 40 − 16t ≤ 8 ima rešitve natanko t ≥ 2, po korakih: −16t ≤ −32, t ≥ 2. Po 2 urah ostane
 točno 8 km, po 1 uri še 24 km.

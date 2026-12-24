@@ -9,7 +9,8 @@ dokazane za pozitivno število in ulomek med 0 in 1 (lekcija govori o pozitivnih
 ne veljata). Vrstni red računanja je dogovor o zapisu; Lean bere izraze po istem dogovoru, dokazane so
 vrednosti in koraki primerov.
 Ni v Leanu: trak papirja, prepogibanje in štetje osmin, slika s kvadratom in številska premica, simulacija
-(dokazani so računi: 6/8 = 3/4, 1/2 · 3/4 = 3/8, 6 · 1/8 = 3/4, 3/4 : 1/4 = 3, 1/2 · 1/3 = 1/6); pomen besede »od«
+(dokazani so računi: 6/8 = 3/4, 1/2 · 3/4 = 3/8, 6 · 1/8 = 3/4, 3/4 : 1/4 = 3; pri kvadratu 3 × 2 število pravokotnikov
+in njihova ploščina 1/6); vprašanja, ponujeni odgovori in tabela simbolov; pomen besede »od«
 kot množenje in »kolikokrat gre« kot deljenje (prevod besedila v račun); razlaga, zakaj se imenovalca zmnožita
 (rezanje na dele; dokazano je pravilo); nasveti »sproti okrajšaj«, »najprej krajšaj, nato množi«, »oceni pred
 računom«; enote (km, m, kg, skodelice) so le v docstringih; besedilo napačnih odgovorov v Preveri se (dokazane
@@ -35,6 +36,13 @@ theorem uvod : (6:ℚ) / 8 = 3 / 4 ∧ (1:ℚ) / 2 * (3 / 4) = 3 / 8 ∧ (3:ℚ)
 
 /-! ## Razlaga -/
 
+/-- Uvod: trikrat prepognjen trak ima 2 · 2 · 2 = 8 enakih delov, vsak je 1/8 poti; prvih 6 delov je 6/8 = 3/4 poti.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#uvod-osmine
+besedilo: »Pregibi so ga razdelili na $8$ enakih delov, na **osmine**. Pobarvaj prvih $6$ osmin: sonda je prepotovala $\frac{6}{8}=\frac{3}{4}$ poti.« -/
+theorem uvod_osmine : 2 * 2 * 2 = 8 ∧ (∀ x : ℚ, 8 * x = 1 ↔ x = 1 / 8) ∧ (6 : ℚ) * (1 / 8) = 6 / 8 ∧
+    (6 : ℚ) / 8 = 3 / 4 :=
+  ⟨rfl, fun x => by constructor <;> intro h <;> linarith, by norm_num, by norm_num⟩
+
 /-- Razlaga 1: 2/3 + 4/5 = 10/15 + 12/15 = 22/15.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#sestevanje-primer
 besedilo: »ulomka najprej razširiš na skupni imenovalec $15$ in dobiš $\frac{10}{15}+\frac{12}{15}=\frac{22}{15}$.« -/
@@ -50,6 +58,15 @@ theorem pravilo_mnozenja (a b c d : ℚ) (_hb : b ≠ 0) (_hd : d ≠ 0) :
 
 /-- Predpostavki `pravilo_mnozenja` se dajo izpolniti (b = 3, d = 5). -/
 example := pravilo_mnozenja 2 3 4 5 (by norm_num) (by norm_num)
+
+/-- Razlaga 1, obrazec: produkt ulomkov z b, d ≠ 0 je ulomek z imenovalcem b · d ≠ 0 in števcem a · c.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#mnozenje-obrazec
+besedilo: »$$\frac{a}{b}\cdot\frac{c}{d}=\frac{a\cdot c}{b\cdot d}$$« -/
+theorem mnozenje_obrazec (a b c d : ℚ) (hb : b ≠ 0) (hd : d ≠ 0) :
+    b * d ≠ 0 ∧ a / b * (c / d) = (a * c) / (b * d) := ⟨mul_ne_zero hb hd, div_mul_div_comm a b c d⟩
+
+/-- Predpostavki `mnozenje_obrazec` se dasta izpolniti (2/3 · 4/5). -/
+example := mnozenje_obrazec 2 3 4 5 (by norm_num) (by norm_num)
 
 /-- Razlaga 1: 2/3 · 4/5 = 8/15.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#mnozenje-primer
@@ -126,6 +143,24 @@ theorem obratna_vrednost (a b : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) :
 /-- Predpostavki `obratna_vrednost` se dajo izpolniti (a = 2, b = 5). -/
 example := obratna_vrednost 2 5 (by norm_num) (by norm_num)
 
+/-- Razlaga 5, obrazec: a/b · b/a = (a · b)/(b · a) = 1 za a, b ≠ 0; b/a je edino število s to lastnostjo.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#obratna-obrazec
+besedilo: »$$\frac{a}{b}\cdot\frac{b}{a}=\frac{a\cdot b}{b\cdot a}=1$$« -/
+theorem obratna_obrazec (a b : ℚ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    a / b * (b / a) = (a * b) / (b * a) ∧ (a * b) / (b * a) = 1 ∧ ∀ x : ℚ, a / b * x = 1 ↔ x = b / a := by
+  refine ⟨(obratna_vrednost a b ha hb).1, (obratna_vrednost a b ha hb).2, fun x => ⟨fun h => ?_, ?_⟩⟩
+  · rw [eq_div_iff ha]; field_simp at h; linarith
+  · rintro rfl; rw [(obratna_vrednost a b ha hb).1, (obratna_vrednost a b ha hb).2]
+
+/-- Predpostavki `obratna_obrazec` se dasta izpolniti (2/5). -/
+example := obratna_obrazec 2 5 (by norm_num) (by norm_num)
+
+/-- Razlaga 5: 4 = 4/1, število x z 4 · x = 1 je natanko 1/4.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#obratna-stiri
+besedilo: »Obratna vrednost $4=\frac{4}{1}$ je $\frac{1}{4}$.« -/
+theorem obratna_stiri : (4 : ℚ) = 4 / 1 ∧ ∀ x : ℚ, 4 * x = 1 ↔ x = 1 / 4 :=
+  ⟨by norm_num, fun x => by constructor <;> intro h <;> linarith⟩
+
 /-- Razlaga 5: obratna vrednost 2/5 je 5/2, od 4 = 4/1 je 1/4, od 2 1/3 = 7/3 je 3/7 (produkt je vsakič 1).
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#obratne-vrednosti
 besedilo: »Obratna vrednost $2\frac{1}{3}=\frac{7}{3}$ je $\frac{3}{7}$.« -/
@@ -157,6 +192,17 @@ theorem pravilo_deljenja (a b c d : ℚ) (_hb : b ≠ 0) (_hc : c ≠ 0) (_hd : 
 /-- Predpostavke `pravilo_deljenja` se dajo izpolniti (b = 4, c = 1, d = 8). -/
 example := pravilo_deljenja 3 4 1 8 (by norm_num) (by norm_num) (by norm_num)
 
+/-- Razlaga 6, pravilo: količnik a/b : c/d (b, c, d ≠ 0) je število, ki pomnoženo s c/d da a/b, in to je a/b · d/c.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#deljenje-obrazec
+besedilo: »$$\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}$$« -/
+theorem deljenje_obrazec (a b c d : ℚ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
+    a / b / (c / d) = a / b * (d / c) ∧ a / b * (d / c) * (c / d) = a / b :=
+  ⟨pravilo_deljenja a b c d hb hc hd, by rw [mul_assoc, (obratna_vrednost d c hd hc).1,
+    (obratna_vrednost d c hd hc).2, mul_one]⟩
+
+/-- Predpostavke `deljenje_obrazec` se dajo izpolniti (3/4 : 1/8). -/
+example := deljenje_obrazec 3 4 1 8 (by norm_num) (by norm_num) (by norm_num)
+
 /-- Razlaga 6, premisli: 3/4 : 1/8 je večje od 3/4; v splošnem deljenje pozitivnega x z ulomkom q, 0 < q < 1,
 rezultat poveča.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#deljenje-z-manjsim
@@ -167,10 +213,12 @@ theorem deljenje_z_manjsim (x q : ℚ) (hx : 0 < x) (hq0 : 0 < q) (hq1 : q < 1) 
 /-- Predpostavke `deljenje_z_manjsim` se dajo izpolniti (x = 3/4, q = 1/8). -/
 example := deljenje_z_manjsim (3 / 4) (1 / 8) (by norm_num) (by norm_num) (by norm_num)
 
-/-- Razlaga 6, premisli: 3/4 < 3/4 : 1/8. Simulacija: pri drugem imenovalcu 4 je 3/4 : 1/4 = 3.
+/-- Razlaga 6, premisli: 3/4 < 3/4 : 1/8. Simulacija: pri drugem imenovalcu 4 je 3/4 : 1/4 = 3; kos 1/4 je dvakrat
+daljši od kosa 1/8.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#premisli-deljenje
 besedilo: »Nato drugi imenovalec spremeni na $4$: kosov je samo še $3$, ker je vsak kos dvakrat daljši.« -/
-theorem premisli_deljenje : (3:ℚ) / 4 < 3 / 4 / (1 / 8) ∧ (3:ℚ) / 4 / (1 / 4) = 3 := by norm_num
+theorem premisli_deljenje : (3:ℚ) / 4 < 3 / 4 / (1 / 8) ∧ (3:ℚ) / 4 / (1 / 4) = 3 ∧ (1:ℚ) / 4 = 2 * (1 / 8) := by
+  norm_num
 
 /-- Razlaga 7, tabela: 1/2 + 1/3 = 5/6, 1/2 · 1/3 = 1/6, 1/2 : 1/3 = 3/2.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#tabela-primeri
@@ -179,6 +227,24 @@ theorem tabela : (1:ℚ) / 2 + 1 / 3 = 5 / 6 ∧ (1:ℚ) / 2 * (1 / 3) = 1 / 6 �
   norm_num
 
 /-! ## Rešeni primeri -/
+
+/-- Primer 1, obrazec: a/b od c/d (b, d ≠ 0) je produkt (a · c)/(b · d); 2/3 od 9/10 je 2/3 · 9/10, dvakrat tretjina
+od 9/10.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer1-obrazec
+besedilo: »»$\frac{2}{3}$ od $\frac{9}{10}$« je produkt: $\dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{a\cdot c}{b\cdot d}$« -/
+theorem primer1_obrazec (a b c d : ℚ) (hb : b ≠ 0) (hd : d ≠ 0) :
+    a / b * (c / d) = (a * c) / (b * d) ∧ a / b * (c / d) = a * (c / d / b) ∧ b * (c / d / b) = c / d ∧
+      (2 : ℚ) / 3 * (9 / 10) = 2 * (9 / 10 / 3) := by
+  refine ⟨(mnozenje_obrazec a b c d hb hd).2, by ring, mul_div_cancel₀ _ hb, by norm_num⟩
+
+/-- Predpostavki `primer1_obrazec` se dasta izpolniti (2/3 od 9/10). -/
+example := primer1_obrazec 2 3 9 10 (by norm_num) (by norm_num)
+
+/-- Primer 1, korak 1: 2/3 od 9/10 (dve od treh enakih delov poti) je 2/3 · 9/10 = (2 · 9)/(3 · 10).
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer1-korak1
+besedilo: »Beseda »od« pomeni množenje: $\frac{2}{3}\cdot\frac{9}{10}=\frac{2\cdot 9}{3\cdot 10}$.« -/
+theorem primer1_korak1 : (2 : ℚ) * (9 / 10 / 3) = 2 / 3 * (9 / 10) ∧ (2 : ℚ) / 3 * (9 / 10) = (2 * 9) / (3 * 10) := by
+  norm_num
 
 /-- Primer 1 (rover): 2/3 od 9/10 km: 2/3 · 9/10 = (2 · 9)/(3 · 10) = (1 · 3)/(1 · 5) = 3/5 km.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer1-rover
@@ -195,6 +261,34 @@ besedilo: »Odgovor: do kosila je vozilo prevozilo $\frac{3}{5}\,\text{km}$, to 
 theorem primer1_koraki : (9:ℚ) / 3 = 3 ∧ (3:ℚ) / 3 = 1 ∧ (2:ℚ) / 2 = 1 ∧ (10:ℚ) / 2 = 5 ∧
     (2:ℚ) * 9 = 18 ∧ (3:ℚ) * 10 = 30 ∧ (18:ℕ) = 6 * 3 ∧ (30:ℕ) = 6 * 5 ∧ (18:ℚ) / 30 = 3 / 5 ∧
     (3:ℚ) / 5 * 1000 = 600 := by norm_num
+
+/-- Primer 1, korak 4: 6 deli 18 in 30 (18 : 6 = 3, 30 : 6 = 5), zato je 18/30 = 3/5; to je enako (2 · 9)/(3 · 10).
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer1-korak4
+besedilo: »Preverimo brez krajšanja: $\frac{18}{30}=\frac{3}{5}$, ker sta $18$ in $30$ deljivi s $6$.« -/
+theorem primer1_korak4 : (6 ∣ 18 ∧ 6 ∣ 30) ∧ (18 / 6 = 3 ∧ 30 / 6 = 5) ∧ (18 : ℚ) / 30 = 3 / 5 ∧
+    ((2 : ℚ) * 9) / (3 * 10) = 18 / 30 := ⟨by decide, by decide, by norm_num, by norm_num⟩
+
+/-- Primer 2, obrazec: x · c/d = a/b natanko tedaj, ko je x = a/b · d/c, in to je količnik a/b : c/d (b, c, d ≠ 0).
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer2-obrazec
+besedilo: »$\dfrac{a}{b}:\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}$« -/
+theorem primer2_obrazec (a b c d : ℚ) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
+    a / b / (c / d) = a / b * (d / c) ∧ ∀ x : ℚ, x * (c / d) = a / b ↔ x = a / b * (d / c) := by
+  have h := pravilo_deljenja a b c d hb hc hd
+  exact ⟨h, fun x => by rw [← h, eq_div_iff (div_ne_zero hc hd)]⟩
+
+/-- Predpostavke `primer2_obrazec` se dajo izpolniti (9/4 : 3/2). -/
+example := primer2_obrazec 9 4 3 2 (by norm_num) (by norm_num) (by norm_num)
+
+/-- Primer 2, korak 1: 2 1/4 = (2 · 4 + 1)/4 = 9/4, 1 1/2 = (1 · 2 + 1)/2 = 3/2.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer2-korak1
+besedilo: »$2\frac{1}{4}=\frac{9}{4}$ in $1\frac{1}{2}=\frac{3}{2}$.« -/
+theorem primer2_korak1 : ((2 : ℚ) + 1 / 4 = (2 * 4 + 1) / 4 ∧ (2 : ℚ) + 1 / 4 = 9 / 4) ∧
+    ((1 : ℚ) + 1 / 2 = (1 * 2 + 1) / 2 ∧ (1 : ℚ) + 1 / 2 = 3 / 2) := by norm_num
+
+/-- Primer 2, korak 2: delitelj 3/2 ima obratno vrednost 2/3 (produkt 1), zato je 9/4 : 3/2 = 9/4 · 2/3.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer2-korak2
+besedilo: »Delimo, zato delitelja obrnemo: $\frac{9}{4}:\frac{3}{2}=\frac{9}{4}\cdot\frac{2}{3}$.« -/
+theorem primer2_korak2 : (3 : ℚ) / 2 * (2 / 3) = 1 ∧ (9 : ℚ) / 4 / (3 / 2) = 9 / 4 * (2 / 3) := by norm_num
 
 /-- Primer 2: 2 1/4 : 1 1/2 = 9/4 : 3/2 = 9/4 · 2/3 = (3 · 1)/(2 · 1) = 3/2 = 1 1/2.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer2-kolicnik
@@ -216,6 +310,11 @@ trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer2-preizkus
 besedilo: »Preverimo z množenjem: $\frac{3}{2}\cdot\frac{3}{2}=\frac{9}{4}=2\frac{1}{4}$.« -/
 theorem primer2_preizkus : (3:ℚ) / 2 * (3 / 2) = 9 / 4 ∧ (9:ℚ) / 4 = 2 + 1 / 4 := by norm_num
 
+/-- Primer 3, korak 1: oklepaj 1/2 + 1/3 na skupnem imenovalcu 6.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer3-korak1
+besedilo: »$\frac{1}{2}+\frac{1}{3}=\frac{3}{6}+\frac{2}{6}=\frac{5}{6}$.« -/
+theorem primer3_korak1 : (1 : ℚ) / 2 + 1 / 3 = 3 / 6 + 2 / 6 ∧ (3 : ℚ) / 6 + 2 / 6 = 5 / 6 := by norm_num
+
 /-- Primer 3: (1/2 + 1/3) : 5/12 − 1/5 · 5/2 = (3/6 + 2/6) : 5/12 − 1/5 · 5/2 = 5/6 : 5/12 − 1/5 · 5/2
 = 5/6 · 12/5 − 1/5 · 5/2 = (1 · 2)/(1 · 1) − 1/5 · 5/2 = 2 − 1/2 = 4/2 − 1/2 = 3/2 = 1 1/2.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer3-vrednost
@@ -231,10 +330,34 @@ theorem primer3 : ((1:ℚ) / 2 + 1 / 3) / (5 / 12) - 1 / 5 * (5 / 2) = 1 + 1 / 2
     _ = 3 / 2 := by norm_num
     _ = 1 + 1 / 2 := by norm_num
 
-/-- Primer 3, korak 2: krajšamo 5 in 5 s 5 ter 12 in 6 s 6: 5 : 5 = 1, 12 : 6 = 2, 6 : 6 = 1.
+/-- Primer 3, korak 2: krajšamo 5 in 5 s 5 ter 12 in 6 s 6: 5 : 5 = 1, 12 : 6 = 2, 6 : 6 = 1; od 5/6 · 12/5 ostane
+(1 · 2)/(1 · 1) = 2.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer3-krajsanje
 besedilo: »Pokrajšamo $5$ s $5$ in $12$ s $6$, ostane $\frac{1\cdot 2}{1\cdot 1}=2$.« -/
-theorem primer3_krajsanje : (5:ℚ) / 5 = 1 ∧ (12:ℚ) / 6 = 2 ∧ (6:ℚ) / 6 = 1 := by norm_num
+theorem primer3_krajsanje : (5:ℚ) / 5 = 1 ∧ (12:ℚ) / 6 = 2 ∧ (6:ℚ) / 6 = 1 ∧
+    (5:ℚ) / 6 * (12 / 5) = (1 * 2) / (1 * 1) ∧ ((1:ℚ) * 2) / (1 * 1) = 2 := by norm_num
+
+/-- Primer 3, korak 3: 1/5 · 5/2 = (1 · 5)/(5 · 2) = 1/2; petico v števcu in imenovalcu smemo krajšati, ker je
+5/5 = 1.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer3-korak3
+besedilo: »Množenje: $\frac{1}{5}\cdot\frac{5}{2}=\frac{1}{2}$, ker se petici pokrajšata.« -/
+theorem primer3_korak3 : (1 : ℚ) / 5 * (5 / 2) = (1 * 5) / (5 * 2) ∧ (1 : ℚ) / 5 * (5 / 2) = 5 / 5 * (1 / 2) ∧
+    (1 : ℚ) / 5 * (5 / 2) = 1 / 2 := by norm_num
+
+/-- Primer 3, korak 4: 2 = 4/2, zato je 2 − 1/2 = 4/2 − 1/2 = 3/2.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer3-korak4
+besedilo: »Odštevanje na koncu: $2-\frac{1}{2}=\frac{4}{2}-\frac{1}{2}=\frac{3}{2}$.« -/
+theorem primer3_korak4 : (2 : ℚ) - 1 / 2 = 4 / 2 - 1 / 2 ∧ (4 : ℚ) / 2 - 1 / 2 = 3 / 2 := by norm_num
+
+/-- Primer 4, obrazec: p kg pojedo (2/5 od 5/6), o kg ostane (p + o = 5/6), n vrečk po 1/12 kg porabi ves ostanek
+(n · 1/12 = o) natanko tedaj, ko je o = 5/6 − p in n = o : 1/12; rešitev je p = 1/3, o = 1/2, n = 6.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer4-obrazec
+besedilo: »pojedeno $=\frac{2}{5}\cdot\frac{5}{6}$; ostanek $=\frac{5}{6}-$ pojedeno; vrečk $=$ ostanek $:\frac{1}{12}$« -/
+theorem primer4_obrazec (p o n : ℚ) :
+    ((p = 2 / 5 * (5 / 6) ∧ p + o = 5 / 6 ∧ n * (1 / 12) = o) ↔
+      (p = 2 / 5 * (5 / 6) ∧ o = 5 / 6 - p ∧ n = o / (1 / 12))) ∧
+    ((p = 2 / 5 * (5 / 6) ∧ p + o = 5 / 6 ∧ n * (1 / 12) = o) ↔ (p = 1 / 3 ∧ o = 1 / 2 ∧ n = 6)) := by
+  constructor <;> constructor <;> rintro ⟨h1, h2, h3⟩ <;> refine ⟨?_, ?_, ?_⟩ <;> linarith
 
 /-- Primer 4, korak 1: pojedeno 2/5 · 5/6 = 2/6 = 1/3 kg.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#primer4-pojedeno
@@ -309,11 +432,37 @@ theorem napaka_vrstni_red : (1:ℚ) / 2 + 1 / 2 * (1 / 3) = 1 / 2 + 1 / 6 ∧ (1
 
 /-! ## Drugače -/
 
+/-- Na sliki: kvadrat s stranico 1 razdelimo na 3 stolpce širine 1/3 in 2 vrstici višine 1/2: 6 enakih pravokotnikov s
+ploščino 1/2 · 1/3 (skupaj 1), stolpec (1/3) sta dva, njegova polovica en pravokotnik od šestih, torej 1/6.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#slika-kvadrat
+besedilo: »$$\frac{1}{2}\cdot\frac{1}{3}=\frac{1}{6}$$« -/
+theorem slika_kvadrat : (Finset.univ : Finset (Fin 3 × Fin 2)).card = 6 ∧
+    ((Finset.univ : Finset (Fin 3 × Fin 2)).filter (fun p => p.1 = 0)).card = 2 ∧
+    ((Finset.univ : Finset (Fin 3 × Fin 2)).filter (fun p => p.1 = 0 ∧ p.2 = 0)).card = 1 ∧
+    (6 : ℚ) * (1 / 2 * (1 / 3)) = 1 ∧ (2 : ℚ) * (1 / 2 * (1 / 3)) = 1 / 3 ∧ (1 : ℚ) / 2 * (1 / 3) = 1 / 6 :=
+  ⟨by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
 /-- Na sliki: 1/2 · 1/3 = 1/6; 3/4 = 6/8 in šest korakov 1/8 da 3/4, zato 3/4 : 1/8 = 6.
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#na-sliki
 besedilo: »Korakov je natanko $6$, zato $\frac{3}{4}:\frac{1}{8}=6$.« -/
 theorem na_sliki : (1:ℚ) / 2 * (1 / 3) = 1 / 6 ∧ (3:ℚ) / 4 = 6 / 8 ∧ (6:ℚ) * (1 / 8) = 3 / 4 ∧
     (3:ℚ) / 4 / (1 / 8) = 6 := by norm_num
+
+/-- Iz vsakdanjega življenja (recept): 2 osebi od 4 sta polovica; polovica od 3/4 skodelice je 1/2 · 3/4 = 3/8 (dvakrat
+toliko je spet 3/4).
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#recept
+besedilo: »$$\frac{1}{2}\cdot\frac{3}{4}=\frac{3}{8}\ \text{skodelice}$$« -/
+theorem recept : (2 : ℚ) / 4 = 1 / 2 ∧ (1 : ℚ) / 2 * (3 / 4) = 3 / 8 ∧ (2 : ℚ) * (3 / 8) = 3 / 4 := by norm_num
+
+/-- Iz vsakdanjega življenja (trak): 2/3 : 1/6 = 2/3 · 6/1 = 12/3 = 4; k kosov po 1/6 m da natanko 2/3 m le pri k = 4.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#trak-kosi
+besedilo: »$$\frac{2}{3}:\frac{1}{6}=\frac{2}{3}\cdot\frac{6}{1}=\frac{12}{3}=4$$« -/
+theorem trak_kosi : ((2 : ℚ) / 3 / (1 / 6) = 2 / 3 * (6 / 1) ∧ (2 : ℚ) / 3 * (6 / 1) = 12 / 3 ∧ (12 : ℚ) / 3 = 4) ∧
+    ∀ k : ℕ, (k : ℚ) * (1 / 6) = 2 / 3 ↔ k = 4 := by
+  refine ⟨by norm_num, fun k => ⟨fun h => ?_, ?_⟩⟩
+  · have : (k : ℚ) = 4 := by linarith
+    exact_mod_cast this
+  · rintro rfl; norm_num
 
 /-- Iz vsakdanjega življenja: recept 1/2 · 3/4 = 3/8 skodelice; trak 2/3 : 1/6 = 2/3 · 6/1 = 12/3 = 4 kosi;
 2/3 = 4/6.
@@ -324,6 +473,36 @@ theorem vsakdanje : (1:ℚ) / 2 * (3 / 4) = 3 / 8 ∧ (2:ℚ) / 3 / (1 / 6) = 4 
   calc (2:ℚ) / 3 / (1 / 6) = 2 / 3 * (6 / 1) := by norm_num
     _ = 12 / 3 := by norm_num
     _ = 4 := by norm_num
+
+/-- Bolj natančno: x = a/b : c/d pomeni natanko, da je x · c/d = a/b (c, d ≠ 0).
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#kolicnik-pomen
+besedilo: »$$x\cdot\frac{c}{d}=\frac{a}{b}$$« -/
+theorem kolicnik_pomen (a b c d x : ℚ) (hc : c ≠ 0) (hd : d ≠ 0) : x = a / b / (c / d) ↔ x * (c / d) = a / b :=
+  eq_div_iff (div_ne_zero hc hd)
+
+/-- Predpostavki `kolicnik_pomen` se dasta izpolniti (3/4 : 1/8 = 6). -/
+example := kolicnik_pomen 3 4 1 8 6 (by norm_num) (by norm_num)
+
+/-- Bolj natančno: ko obe strani x · c/d = a/b pomnožimo z d/c (c, d ≠ 0), dobimo enakovredno enačbo
+x · c/d · d/c = a/b · d/c.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#kolicnik-mnozenje-strani
+besedilo: »$$x\cdot\frac{c}{d}\cdot\frac{d}{c}=\frac{a}{b}\cdot\frac{d}{c}$$« -/
+theorem kolicnik_mnozenje_strani (a b c d x : ℚ) (hc : c ≠ 0) (hd : d ≠ 0) :
+    x * (c / d) = a / b ↔ x * (c / d) * (d / c) = a / b * (d / c) := (mul_left_inj' (div_ne_zero hd hc)).symm
+
+/-- Predpostavki `kolicnik_mnozenje_strani` se dasta izpolniti (3/4 : 1/8 = 6). -/
+example := kolicnik_mnozenje_strani 3 4 1 8 6 (by norm_num) (by norm_num)
+
+/-- Bolj natančno: c/d · d/c = 1 (c, d ≠ 0), zato na levi ostane x: x · c/d · d/c = x.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#kolicnik-ostane-x
+besedilo: »Ker je $\frac{c}{d}\cdot\frac{d}{c}=1$, ostane« -/
+theorem kolicnik_ostane_x (c d x : ℚ) (hc : c ≠ 0) (hd : d ≠ 0) :
+    c / d * (d / c) = 1 ∧ x * (c / d) * (d / c) = x := by
+  have h : c / d * (d / c) = 1 := by rw [(obratna_vrednost c d hc hd).1, (obratna_vrednost c d hc hd).2]
+  exact ⟨h, by rw [mul_assoc, h, mul_one]⟩
+
+/-- Predpostavki `kolicnik_ostane_x` se dasta izpolniti (1/8, x = 6). -/
+example := kolicnik_ostane_x 1 8 6 (by norm_num) (by norm_num)
 
 /-- Bolj natančno: količnik x = a/b : c/d je edino število z x · c/d = a/b, in to je x = a/b · d/c
 (b ≠ 0, c ≠ 0, d ≠ 0).
@@ -361,6 +540,12 @@ theorem preveri1 : (2:ℚ) + 3 / 5 = (2 * 5 + 3) / 5 ∧ ((2:ℚ) * 5 + 3) / 5 =
     (13:ℚ) / 5 * (5 / 13) = 1 ∧ (13:ℚ) / 5 * (5 / 23) ≠ 1 ∧ (13:ℚ) / 5 * (13 / 5) ≠ 1 ∧
     (13:ℚ) / 5 * (2 + 5 / 3) ≠ 1 := by norm_num
 
+/-- Preveri se 1, napačni odgovor 5/23: 2 3/5 = (2 · 5 + 3)/5 = 13/5, kar ni 23/5.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#preveri1-pretvorba
+besedilo: »Mešano število $2\frac{3}{5}$ ni $\frac{23}{5}$. Pravilno: $\frac{2\cdot 5+3}{5}=\frac{13}{5}$.« -/
+theorem preveri1_pretvorba : (2 : ℚ) + 3 / 5 ≠ 23 / 5 ∧ (2 : ℚ) + 3 / 5 = (2 * 5 + 3) / 5 ∧
+    ((2 : ℚ) * 5 + 3) / 5 = 13 / 5 := by norm_num
+
 /-- Preveri se 2: 7/8 : 1/9 = 7/8 · 9 = 63/8 = 7 7/8; to je malo manj kot 9 in od 8 oddaljeno le 1/8 (več kot 1,
 ne pa 7/8 · 1/9 = 7/72).
 trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#preveri2
@@ -375,6 +560,19 @@ trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#preveri3
 besedilo: »Deljenje vpraša, kolikokrat gre delitelj v deljenca. Kos, manjši od $1$, gre vanj večkrat: $\frac{3}{4}:\frac{1}{8}=6$.« -/
 theorem preveri3 : (3:ℚ) / 4 / (1 / 8) = 3 / 4 * (8 / 1) ∧ (3:ℚ) / 4 * (8 / 1) = 6 ∧ (1:ℚ) / 8 < 1 ∧
     (3:ℚ) / 4 < 6 ∧ (3:ℚ) / 4 / (3 / 2) = 1 / 2 ∧ (1:ℚ) / 2 < 3 / 4 := by norm_num
+
+/-- Preveri se 3, napačni odgovor »vedno večje«: 3/4 : 3/2 = 1/2 < 3/4; pri pozitivnih x in q je x : q večji od x
+natanko pri q < 1 in manjši od x natanko pri q > 1.
+trditev: MAT-OS-7/mnozenje-in-deljenje-ulomkov#preveri3-ne-vedno
+besedilo: »Ne vedno: $\frac{3}{4}:\frac{3}{2}=\frac{1}{2}$ je manjše. Odloča, ali je delitelj manjši ali večji od $1$.« -/
+theorem preveri3_ne_vedno : ((3 : ℚ) / 4 / (3 / 2) = 1 / 2 ∧ (1 : ℚ) / 2 < 3 / 4) ∧
+    ∀ x q : ℚ, 0 < x → 0 < q → (x < x / q ↔ q < 1) ∧ (x / q < x ↔ 1 < q) := by
+  refine ⟨by norm_num, fun x q hx hq => ⟨?_, ?_⟩⟩
+  · rw [lt_div_iff₀ hq]; exact mul_lt_iff_lt_one_right hx
+  · rw [div_lt_iff₀ hq]; exact lt_mul_iff_one_lt_right hx
+
+/-- Predpostavki `preveri3_ne_vedno` se dasta izpolniti (x = 3/4, q = 3/2). -/
+example := preveri3_ne_vedno.2 (3 / 4) (3 / 2) (by norm_num) (by norm_num)
 
 /-- Preveri se 4: x · 3/5 = 9/20 natanko tedaj, ko je x = 9/20 : 3/5 = 9/20 · 5/3 = 3/4 (napačni odgovori:
 3/5 · 9/20 = 27/100 in 3/5 : 9/20 = 4/3).

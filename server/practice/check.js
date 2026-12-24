@@ -85,12 +85,13 @@ export function sameUnit(a, b) {
   return true;
 }
 
-// Arabske in perzijske števke (٢٫٥, ۲٫۵) → 0–9, arabsko decimalno ločilo ٫ in vejica ، → vejica,
+// Arabske, perzijske in devanagarske števke (٢٫٥, ۲٫۵, ०.०५४५) → 0–9, arabsko decimalno ločilo ٫ in vejica ، → vejica,
 // arabsko ločilo tisočic ٬ (٢٬٥٠٠) → presledek.
 export function westernDigits(s) {
   return String(s)
     .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
     .replace(/[\u06f0-\u06f9]/g, (c) => String(c.charCodeAt(0) - 0x06f0))
+    .replace(/[\u0966-\u096f]/g, (c) => String(c.charCodeAt(0) - 0x0966)) // hindijske naloge (AUDIT-302)
     .replace(/[\u066b\u060c]/g, ",")
     .replace(/\u066c/g, " ");
 }
@@ -98,10 +99,11 @@ export function westernDigits(s) {
 // Razčleni vnos, npr. "12,5 cm²", "−3", "1 200", "2.5m".
 // dot: decimalna pika (angleške izpitne naloge); takrat "0.120" ni 120 s piko za tisočice.
 // Skupina tisočic ima natanko 3 števke: "1.1484" je decimalno število, ne 1.148 z enoto "4".
+// Ločilo tisočic je tudi nedeljiv, ozki ali tanki presledek (prilepljeno ali Option+presledek na Macu, AUDIT-274).
 export function parseNumberWithUnit(input, { dot = false } = {}) {
   const s = westernDigits(String(input).trim()).replace(/−/g, "-");
   // Število in ostanek ločeno: en sam izraz za oba je bil pri dolgem vnosu s presledki počasen.
-  const st = /^[+-]?\s*(?:\d{1,3}(?:[ .]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?/.exec(s)[0];
+  const st = /^[+-]?\s*(?:\d{1,3}(?:[ \u00a0\u202f\u2009.]\d{3}(?!\d))+|\d+)?(?:[.,]\d+)?/.exec(s)[0];
   const ostanek = s.slice(st.length).trimStart();
   if (!/\d/.test(st) || /[\n\r\u2028\u2029]/.test(ostanek)) return null;
   let num = st.replace(/\s/g, "");
@@ -229,16 +231,26 @@ function exprValue(input, math, { own = true, dot = false } = {}) {
 function inInterval(ans, v) {
   const iv = ans.interval;
   if (!Array.isArray(iv) || iv.length !== 2 || !iv.every(Number.isFinite) || iv[0] > iv[1] || !Number.isFinite(v)) return false;
-  const eps = 1e-9 * Math.max(1, Math.abs(iv[0]), Math.abs(iv[1]));
+  const eps = 1e-9 * Math.max(Math.abs(iv[0]), Math.abs(iv[1])); // relativno: pri [1,9; 2,1]·10⁻¹² ni 0 v razponu (AUDIT-302)
   return v >= iv[0] - eps && v <= iv[1] + eps;
 }
+
+// Dovoljeno odstopanje od točnega rezultata e: privzeto relativno 10⁻⁹, da 0 F ni enako 2·10⁻¹² F in 0 C ni enako
+// 1,6·10⁻¹⁹ C; pri e = 0 absolutno 10⁻⁹ (rezultat s šumom, npr. 0,1 + 0,2 − 0,3, naj generator počisti);
+// avtorjeva ans.tolerance ostane kot prej (relativno nad 1, absolutno pod 1) (AUDIT-302)
+const dopusti = (ans, e) => (ans.tolerance ?? 1e-9) * (ans.tolerance == null && e !== 0 ? Math.abs(e) : Math.max(1, Math.abs(e)));
+
+// Zaokroženi na d decimalk sta enaki (razlika je 0 ali vsaj 10⁻ᵈ); meja 10⁻⁹ je pri d ≥ 7 manjša, sicer je bilo pri
+// d = 13 enako 10⁻¹⁰ F in 2·10⁻¹² F (AUDIT-302)
+const istoZaokrozeno = (a, b, d) => Math.abs(roundHalfUp(a, d) - roundHalfUp(b, d)) < meja(d);
+const meja = (d) => Math.min(1e-9, 1e-3 * 10 ** -d);
 
 // Je vrednost enaka pravemu rezultatu (točno ali, pri zahtevanem zaokroževanju, zaokroženo enako) ali v razponu?
 function sameValue(ans, v) {
   const d = ans.decimals;
   if (inInterval(ans, v)) return true;
   return [ans.value, ...(ans.alsoAccept || [])].some(
-    (e) => Math.abs(v - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) || (d !== undefined && d !== null && Math.abs(roundHalfUp(v, d) - roundHalfUp(e, d)) < 1e-9),
+    (e) => Math.abs(v - e) <= dopusti(ans, e) || (d !== undefined && d !== null && istoZaokrozeno(v, e, d)),
   );
 }
 
@@ -300,8 +312,8 @@ function checkNumber(ans, input, opts = {}) {
     // Pri zahtevanem zaokroževanju je »5/3« prav tudi, kadar je rešitev shranjena že zaokrožena (1,67).
     const d = ans.decimals;
     const same = (e) =>
-      Math.abs(q.value - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)) ||
-      (d !== undefined && d !== null && Math.abs(roundHalfUp(q.value, d) - roundHalfUp(e, d)) < 1e-9);
+      Math.abs(q.value - e) <= dopusti(ans, e) ||
+      (d !== undefined && d !== null && istoZaokrozeno(q.value, e, d));
     if (exacts.some(same) || inInterval(ans, q.value)) {
       // MAT-09: okrajšan ulomek (verjetnost »7/20«) je končen odgovor, razen ob zaokroževanju ali zahtevi po decimalnem zapisu.
       if (!q.unit && (d === undefined || d === null) && !asksDecimal(opts.text) && finalFraction(input, opts.text)) return { kind: "correct" };
@@ -324,6 +336,8 @@ function checkNumber(ans, input, opts = {}) {
       // Tudi brez števila na začetku (»(8)«, »√50«): sicer bi učenec brez poskusov ugibal, dokler ne dobi »Vrednost je prava«.
       return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
     }
+    // izraz brez vrednosti (0⁻¹, 5·ln(0), 5^(1/0)): ne beri samo števila na začetku (AUDIT-302)
+    if (p && opts.math && MATH_TAIL.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   }
   if (!p) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // »2:3:4« pri nalogi brez enote: znak za deljenje ni enota (prej je veljalo kot 2).
@@ -377,9 +391,9 @@ function checkConverted(ans, q) {
   const d = ans.decimals;
   const ok =
     d === undefined || d === null
-      ? exacts.some((e) => Math.abs(q.value - e) <= Math.max(ans.tolerance ?? 1e-9, 1e-9) * Math.max(1, Math.abs(e)))
-      : exacts.some((e) => Math.abs(roundHalfUp(q.value, d) - roundHalfUp(e, d)) < 1e-9);
-  if (ok) return { kind: "correct" };
+      ? exacts.some((e) => Math.abs(q.value - e) <= Math.max(dopusti(ans, e), 1e-9 * Math.abs(e)))
+      : exacts.some((e) => istoZaokrozeno(q.value, e, d));
+  if (ok || inInterval(ans, d === undefined || d === null ? q.value : roundHalfUp(q.value, d))) return { kind: "correct" }; // 153,4 cm v razponu [1,50; 1,54] m (AUDIT-302)
   return checkParsed({ ...ans, unitAlternatives: [] }, q);
 }
 
@@ -498,13 +512,13 @@ function checkParsed(ans, p, opts = {}) {
 
   // Brez zahtevanega zaokroževanja: točen rezultat (z drobno toleranco).
   if (d === undefined || d === null) {
-    const ok = exacts.some((e) => Math.abs(p.value - e) <= (ans.tolerance ?? 1e-9) * Math.max(1, Math.abs(e)));
+    const ok = exacts.some((e) => Math.abs(p.value - e) <= dopusti(ans, e));
     return ok ? { kind: "correct" } : { kind: "wrong", ...diagnose(ans, p) };
   }
 
   for (const e of exacts) {
     const right = roundHalfUp(e, d);
-    if (Math.abs(p.value - right) < 1e-9 && p.decimals <= d) {
+    if (Math.abs(p.value - right) < meja(d) && p.decimals <= d) {
       // Npr. 2,5 pri dveh decimalkah je enako 2,50 – sprejmemo.
       return { kind: "correct" };
     }
@@ -533,12 +547,20 @@ function checkParsed(ans, p, opts = {}) {
       params: { right: (ans.dot ? roundHalfUp(right, d).toFixed(d) : fmt(right, d)) + (ans.unit ? ` ${ans.unit}` : "") },
       message:
         `Izračun je pravilen, popraviti je treba le zaokroževanje. ${what} ${ROUNDING_RULE} ` +
-        `Tu je natančnejši rezultat ${fmt(e, Math.min(d + 3, 6))}, števka za ${d === 0 ? "enicami" : `${d}. decimalko`} je ${next}, ` +
+        `Tu je natančnejši rezultat ${fmt(e, vidno(e, d, right))}, števka za ${d === 0 ? "enicami" : `${d}. decimalko`} je ${next}, ` +
         `zato je pravilno zaokroženo ${fmt(right, d)}.`,
       reveal: fmt(right, d) + (ans.unit ? ` ${ans.unit}` : ""),
     };
   }
   return { kind: "wrong", ...diagnose(ans, p) };
+}
+
+// Koliko decimalk pokazati v »natančnejšem rezultatu«: vsaj d + 3 (največ 6), a toliko, da se iz zapisa vidi pravo
+// zaokroženje (0,2586496 ne kot 0,258650, iz katerega bi bralec zaokrožil na 0,2587; AUDIT-302).
+function vidno(e, d, right) {
+  let k = Math.max(Math.min(d + 3, 6), d + 1);
+  while (k < 12 && Math.abs(roundHalfUp(roundHalfUp(e, k), d) - right) > 1e-12) k++;
+  return k;
 }
 
 // ---------- prepoznavanje tipičnih napak ----------
@@ -548,7 +570,7 @@ function checkParsed(ans, p, opts = {}) {
 // Vrne { mistake: { message, code?, params? } } ali {}.
 function near(v, target, p) {
   const step = 10 ** -Math.max(p.decimals, 0);
-  return Math.abs(v - target) <= Math.max(step * 0.51, 0.005 * Math.abs(target)) + 1e-12;
+  return Math.abs(v - target) <= Math.max(step * 0.51, 0.005 * Math.abs(target)) + 1e-9 * Math.abs(target); // brez absolutnih 10⁻¹² (AUDIT-302)
 }
 const MISTAKE_TEXT = {
   "chk.sign": "Velikost je prava, predznak pa ne. Preveri, ali je rezultat pozitiven ali negativen.",
