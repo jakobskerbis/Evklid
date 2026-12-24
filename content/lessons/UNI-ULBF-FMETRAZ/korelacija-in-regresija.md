@@ -1,11 +1,11 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Na suhem pobočju raste bukov sestoj. Iz debel izvrtamo tanke izvrtke in pod lupo izmerimo širine letnic. Vremenska postaja v dolini ima za ista leta zapisane poletne padavine. V mokrih poletjih so letnice večinoma širše, a ne vedno: neko leto z več dežja je dalo ožjo letnico kot leto pred njim.
+Na suhem pobočju raste bukov sestoj. Iz debel izvrtamo tanke izvrtke in pod lupo izmerimo širine letnic. Vremenska postaja v dolini ima za ista leta zapisane poletne padavine. V mokrih poletjih so letnice večinoma širše, a ne vedno: neko leto z več dežja je dalo ožjo letnico kot bolj suho.
 
 Gozdar ima zdaj tri vprašanja. Kako močno sta padavine in prirast povezana? Za koliko se letnica v povprečju razširi, če pade $100\,\mathrm{mm}$ dežja več? In ali bi tak vzorec lahko nastal tudi po naključju?
 
@@ -101,6 +101,12 @@ kjer sta $\beta_0$ in $\beta_1$ neznani števili, $\varepsilon_i$ pa slučajni o
 
 Premico $\hat y = a + bx$, ki oceni model, izberemo z **metodo najmanjših kvadratov**. **Ostanek** (rezidual) je navpična razlika med meritvijo in premico, $e_i = y_i - \hat y_i$. Iščemo $a$ in $b$, pri katerih je vsota $\mathrm{SSE} = \sum e_i^2$ najmanjša.
 
+Poskusi najprej na oko. Vsak ostanek je stranica kvadrata, vsota ploščin je $\mathrm{SSE}$. Napovej, ali bo najboljša premica šla skozi prvo in zadnjo točko, nato jo z ročajema nastavi:
+
+:::skica najmanjsi-kvadrati/premica
+opis: Interaktivna skica. Razsevni diagram sedmih let in premica z dvema ročajema, pri 110 mm in 490 mm padavin. Na vsakem ostanku je narisan kvadrat. Začetna premica je vodoravna pri povprečju 2,0 mm, vsota kvadratov ostankov je 1,60. Ko učenec premika ročaja, se izpisujejo vsota kvadratov, vsota ostankov in delež pojasnjene razpršenosti. Najmanjša vsota je 0,48, ko je levi ročaj pri 1,24 mm in desni pri 2,76 mm; premica skozi prvo in zadnjo točko da 0,58.
+:::
+
 **Izrek.** Če niso vsi $x_i$ enaki, je takšna premica ena sama:
 
 $$b = \frac{S_{xy}}{S_{xx}}, \qquad a = \bar y - b\bar x.$$
@@ -118,6 +124,8 @@ Normalni enačbi povesta še: vsota ostankov je $0$ in $\sum x_i e_i = 0$.
 Pri letnicah je $b = \frac{280}{70\,000} = 0{,}004$ in $a = 2 - 0{,}004 \cdot 300 = 0{,}8$:
 
 $$\hat y = 0{,}8 + 0{,}004x.$$
+
+Njena vsota $\mathrm{SSE}$ je $0{,}48$; premica skozi prvo in zadnjo točko ima večjo, $0{,}58$.
 
 :::risba graf
 opis: Isti razsevni diagram z regresijsko premico, ki gre skozi točki (150; 1,4) in (450; 2,6). Navpične črtkane daljice od točk do premice so ostanki; največja sta 0,4 pri 250 mm in −0,4 pri 400 mm.
@@ -169,6 +177,8 @@ Ob $H_0$ in vseh predpostavkah modela ima $F$ porazdelitev $F(1, n - 2)$, $t$ pa
 $$t = \frac{r\sqrt{n - 2}}{\sqrt{1 - r^2}}.$$
 
 Pri letnicah je $F = \frac{1{,}12}{0{,}096} = 11{,}67$. Mejna vrednost pri $\alpha = 0{,}05$ je $F_{1,\,5;\,0{,}95} = 6{,}61$, zato $H_0$ zavrnemo ($p = 0{,}019$).
+
+Pravimo, da je povezanost **statistično značilna**: če bi bil pravi naklon $\beta_1$ nič, bi tako velik ali večji $F$ dobili le v približno $2\,\%$ takih vzorcev. O tem, kako močna ali pomembna je povezanost, značilnost sama ne pove ničesar.
 
 **6. Kaj povedo ostanki.** Preden testu verjamemo, narišemo ostanke glede na napovedi $\hat y$.
 
@@ -224,7 +234,7 @@ Neodvisnosti s te slike ne vidimo vedno. Letnice zaporednih let istega drevesa s
 | $y = Ae^{kx}$ | $\ln y = \ln A + kx$ | $(x, \ln y)$ |
 | $y = Ax^k$ | $\ln y = \ln A + k\ln x$ | $(\ln x, \ln y)$ |
 
-Pogoj je $y > 0$, pri potenčnem modelu tudi $x > 0$. Linearizacija je ustrezna, kadar so odkloni množilni (približno enak *odstotek* pri malih in velikih vrednostih). Če so odkloni povsod enako veliki v enotah $y$, je boljša **prava nelinearna regresija**: računalnik neposredno poišče parametra, ki dasta najmanjšo $\sum(y_i - f(x_i))^2$. Rešuje jo po korakih, zato potrebuje začetna približka; dobra da prav linearizacija. Rezultata obeh poti nista povsem enaka, ker ne zmanjšujeta iste vsote.
+Pogoj je $y > 0$, pri potenčnem modelu tudi $x > 0$. Linearizacija je ustrezna, kadar so odkloni množilni (približno enak *odstotek* pri malih in velikih vrednostih). Če so odkloni povsod enako veliki v enotah $y$, je boljša **prava nelinearna regresija**: računalnik neposredno poišče parametra, ki dasta najmanjšo $\sum(y_i - f(x_i))^2$. Rešuje jo po korakih, zato potrebuje začetna približka; dobra da prav linearizacija. Rezultata obeh poti nista povsem enaka, ker ne zmanjšujeta iste vsote. Pazi še pri vračanju iz logaritma: $e^{\widehat{\ln y}}$ oceni mediano $y$ pri danem $x$; povprečje je pri množilnih odklonih nekoliko večje.
 
 **8. Interpretacija.** Popoln odgovor za letnice: v opazovanih letih je letnica na vsakih dodatnih $100\,\mathrm{mm}$ poletnih padavin v povprečju širša za $0{,}4\,\mathrm{mm}$; padavine pojasnijo $70\,\%$ razpršenosti širin; povezanost je statistično značilna.
 
@@ -235,6 +245,8 @@ Pogoj je $y > 0$, pri potenčnem modelu tudi $x > 0$. Linearizacija je ustrezna,
 - *Da pri $0\,\mathrm{mm}$ zraste $0{,}8\,\mathrm{mm}$.* Začetna vrednost $a$ ima pomen le, če je $x = 0$ blizu podatkov.
 
 ## Rešeni primeri
+
+Podatki v primerih, nalogah in vprašanjih so zgledni.
 
 ### Primer 1: temperatura in nadmorska višina (lažji)
 
@@ -341,7 +353,11 @@ $\ln B = \ln A + k\ln d$, $S_{uv} = \sum uv - \frac{\sum u\sum v}{n}$, $t = \fra
 
    $$S_{vv} = 388{,}4368 - \frac{66{,}96^2}{12} = 14{,}8.$$
 
-2. (a) $k = \frac{6}{2{,}5} = 2{,}4$. Povprečji sta $\bar u = 3{,}2$ in $\bar v = 5{,}58$, zato je $\ln A = 5{,}58 - 2{,}4 \cdot 3{,}2 = -2{,}1$ in $A = e^{-2{,}1} = 0{,}122$.
+2. (a) Naklon je $k = \frac{6}{2{,}5} = 2{,}4$. Povprečji sta $\bar u = 3{,}2$ in $\bar v = 5{,}58$, zato je
+
+   $$\ln A = 5{,}58 - 2{,}4 \cdot 3{,}2 = -2{,}1$$
+
+   in $A = e^{-2{,}1} = 0{,}122$.
 3. (b) $\mathrm{SSR} = 2{,}4 \cdot 6 = 14{,}4$, zato je $R^2 = \frac{14{,}4}{14{,}8} = 0{,}973$. To je delež razpršenosti *logaritma* mase.
 4. (c) $\mathrm{SSE} = 14{,}8 - 14{,}4 = 0{,}4$ in $\mathrm{MSE} = \frac{0{,}4}{10} = 0{,}04$. Zdaj ne preizkušamo vrednosti $0$, ampak $2$:
 
@@ -353,7 +369,11 @@ $\ln B = \ln A + k\ln d$, $S_{uv} = \sum uv - \frac{\sum u\sum v}{n}$, $t = \fra
 :::premisli
 Kolikšno maso napove model pri $d = 30\,\mathrm{cm}$? Ali smeš isto formulo uporabiti pri premeru $90\,\mathrm{cm}$?
 ---
-$\ln 30 = 3{,}401$, zato je $\ln B = -2{,}1 + 2{,}4 \cdot 3{,}401 = 6{,}06$ in $B = e^{6{,}063} \approx 430\,\mathrm{kg}$. Pri $90\,\mathrm{cm}$ bi ekstrapolirali daleč čez največji izmerjeni premer, zato napovedi ne bi smeli zaupati.
+Ker je $\ln 30 = 3{,}401$, je
+
+$$\ln B = -2{,}1 + 2{,}4 \cdot 3{,}401 = 6{,}06.$$
+
+Zato je (z nezaokroženim logaritmom) $B \approx 430\,\mathrm{kg}$. To je ocena mediane: približno polovica bukev s tem premerom je lažja, polovica težja. Pri $90\,\mathrm{cm}$ bi ekstrapolirali daleč čez največji izmerjeni premer, zato napovedi ne bi smeli zaupati.
 :::
 
 ## Pogoste napake
@@ -405,7 +425,11 @@ V vrtini so na petih globinah izmerili poroznost glinastega sedimenta (delež po
 
 **Rešitev:**
 
-1. (a) $\bar z = 2$, $\bar\varphi = \frac{116}{5} = 23{,}2$, $S_{zz} = 4 + 1 + 0 + 1 + 4 = 10$. Ker je vsota odklonov $z$ nič, je
+1. (a) Povprečji sta $\bar z = 2$ in $\bar\varphi = \frac{116}{5} = 23{,}2$, vsota kvadratov pa je
+
+   $$S_{zz} = 4 + 1 + 0 + 1 + 4 = 10.$$
+
+   Ker je vsota odklonov $z$ nič, je
 
    $$S_{z\varphi} = -2 \cdot 48 - 31 + 11 + 2 \cdot 7 = -102.$$
 
@@ -458,8 +482,8 @@ Biologinja je na $20$ ploskvah primerjala delež odmrlega lesa in število vrst 
 1. (a) $\mathrm{SSE} = 450 - 90 = 360$ z $20 - 2 = 18$ prostostnimi stopnjami, zato je $\mathrm{MSE} = \frac{360}{18} = 20$.
 2. $F = \frac{90}{20} = 4{,}5 > 4{,}41$, torej $H_0\colon \beta_1 = 0$ zavrnemo, a komaj.
 3. (b) $R^2 = \frac{90}{450} = 0{,}2$. Naklon je pozitiven, zato je $r = +\sqrt{0{,}2} = 0{,}45$.
-4. (c) Trditev ne drži. Značilnost pove, da naklon verjetno ni nič. Kakovost napovedi pove razpršenost ostankov: $80\,\%$ razpršenosti ostane nepojasnjene, tipičen odklon je $\sqrt{20} = 4{,}5$ vrste.
-5. Odgovor: povezanost je dokazana, za napoved na eni ploskvi pa je prešibka.
+4. (c) Trditev ne drži. Značilnost pove le, da bi bil tak ali bolj strm naklon pri $\beta_1 = 0$ malo verjeten. Kakovost napovedi pove razpršenost ostankov: $80\,\%$ razpršenosti ostane nepojasnjene, tipičen odklon je $\sqrt{20} = 4{,}5$ vrste.
+5. Odgovor: povezanost je statistično značilna, za napoved na eni ploskvi pa je prešibka.
 
 ## Drugače: Z analogijo
 
@@ -478,7 +502,8 @@ Meja analogije: vzmeti ne vedo nič o normalni porazdelitvi. Za $p$-vrednost pot
 - **Dendroklimatologija:** iz zveze med širino letnic in vremenskimi meritvami ocenijo podnebje v času pred prvimi postajami.
 - **Lesarstvo:** pri strojnem razvrščanju žaganega lesa izmerijo togost deske brez porušitve in iz regresije sklepajo na trdnost.
 - **Geologija:** upadanje poroznosti sedimentov z globino pogosto opišejo z eksponentnim modelom, kot v Nalogi 1.
-- **Molekularna biologija:** pri qPCR iz premice med mejnim ciklom in desetiškim logaritmom količine DNA določijo učinkovitost; naklon okoli $-3{,}32$ pomeni podvojitev v vsakem ciklu.
+- **Molekularna biologija:** pri qPCR iz premice med mejnim ciklom in desetiškim logaritmom količine DNA določijo učinkovitost pomnoževanja; naklon okoli $-3{,}32$ pomeni podvojitev v vsakem ciklu.
+- **Medicina:** pričakovano pljučno prostornino izračunajo iz regresijske enačbe s starostjo, višino in spolom; bolnikov izvid primerjajo s to napovedjo.
 
 ## Preveri se
 
@@ -574,7 +599,7 @@ z | globina | | km
 \varphi | poroznost | \varphi = \varphi_0e^{-cz} | \% 
 \varphi_0 | poroznost na površini | | \%
 c | koeficient upadanja poroznosti | | km^{-1}
-S_{z\varphi}, S_{\varphi\varphi}, S_{z\ln\varphi} | vsote odklonov za globino in poroznost | |
+S_{zz}, S_{z\varphi}, S_{\varphi\varphi}, S_{z\ln\varphi} | vsote odklonov za globino in poroznost | |
 :::
 
 <<RACUN

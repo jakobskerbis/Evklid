@@ -1,21 +1,21 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
 ## Zakaj se tega učimo
 
-Kmetija bi rada na star jekleni nosilec v hlevu obesila težko dvigalo. Načrtov ni več in nihče ne ve, iz kakšnega jekla je nosilec. Za natančen odgovor bi iz njega izrezali vzorec in ga v laboratoriju pretrgali, a s tem bi nosilec oslabili. Trdoto površine pa izmeri prenosna naprava v minuti in pusti le drobno vdolbino.
+Agronom vse poletje spremlja rast koruze. Vsak teden bi rad vedel, kolikšna je masa nadzemnega dela rastline. Če jo požanje in stehta, dobi natančen odgovor, a naslednji teden te rastline ni več. Višino pa z merilno palico izmeri v nekaj sekundah in rastlina raste naprej.
 
-Laboratorij zato na nekaj kosih jekla izmeri oboje, trdoto in natezno trdnost, ter poišče premico, ki iz prve napove drugo. Statik ob tem postavi tri zahtevna vprašanja. Koliko trdnosti pomeni ena enota trdote? Kolikšen del razlik v trdnosti trdota sploh razloži? Za koliko se napoved lahko zmoti?
+Zato na nekaj rastlinah izmeri oboje, višino in maso, ter poišče premico, ki iz prve napove drugo. Potem ga čakajo tri zahtevna vprašanja. Koliko gramov pomeni en centimeter višine? Kolikšen del razlik v masi višina sploh razloži? Za koliko se napoved lahko zmoti?
 
-Enako nalogo ima agronom z odmerkom gnojila in pridelkom ali elektrotehnik, ki umerja senzor. V tej temi bomo račun gradili ob štirih mikavnih, a napačnih sklepih, ker prav ti pokvarijo največ poročil.
+Enako nalogo ima elektrotehnik, ki umerja senzor, ali informatik, ki iz števila zahtevkov napoveduje obremenitev strežnika. V tej temi bomo račun gradili ob štirih mikavnih, a napačnih sklepih, ker prav ti pokvarijo največ poročil.
 
 ## Razlaga
 
-**1. Mikavna misel: »Bolj strma premica pomeni močnejšo povezanost.«** Izmišljene, a smiselne meritve petih kosov jekla:
+**1. Mikavna misel: »Bolj strma premica pomeni močnejšo povezanost.«** Izmišljene, a smiselne meritve petih rastlin koruze (sveža masa nadzemnega dela):
 
-| trdota $x$ [HB] | trdnost $y$ [MPa] |
+| višina $x$ [cm] | masa $y$ [g] |
 |---|---|
 | 120 | 400 |
 | 140 | 480 |
@@ -23,7 +23,7 @@ Enako nalogo ima agronom z odmerkom gnojila in pridelkom ali elektrotehnik, ki u
 | 180 | 580 |
 | 200 | 680 |
 
-Dva inženirja obdelata iste meritve. Prvi pusti trdnost v megapaskalih in dobi premico z naklonom $3{,}3$. Drugi jo zapiše v gigapaskalih in dobi naklon $0{,}0033$. Jeklo je isto, povezanost je ista, »strmina« pa je tisočkrat manjša.
+Dva agronoma obdelata iste meritve. Prvi pusti maso v gramih in dobi premico z naklonom $3{,}3$. Drugi jo zapiše v kilogramih in dobi naklon $0{,}0033$. Rastline so iste, povezanost je ista, »strmina« pa je tisočkrat manjša.
 
 Naklon torej pove, *za koliko* se spremeni $y$, in ima enoto. Za vprašanje, *kako tesno* se točke držijo premice, potrebujemo drugo količino, brez enote. Obe zgradimo iz kovariance.
 
@@ -37,7 +37,11 @@ Pozitivna je, če se $X$ in $Y$ večinoma hkrati odklonita v isto smer, negativn
 
 $$\mathrm{Cov}(X, Y) = E(XY) - E(X)E(Y).$$
 
-**Izpeljava.** Oklepaja zmnožimo in upoštevamo linearnost $E$: $E(XY) - E(X)E(Y) - E(X)E(Y) + E(X)E(Y)$. Zadnja dva člena se uničita. $\square$
+**Izpeljava.** Oklepaja zmnožimo in upoštevamo linearnost $E$:
+
+$$E(XY) - E(X)E(Y) - E(X)E(Y) + E(X)E(Y).$$
+
+Zadnja dva člena se uničita. $\square$
 
 Iz definicije sledi $\mathrm{Cov}(X, X) = V(X)$. Dodana konstanta ne vpliva na odklone, množitelj pa gre pred kovarianco:
 
@@ -53,9 +57,13 @@ Večja. Odklona imata pogosto isti predznak in se seštejeta, namesto da bi se d
 
 $$V(X + Y) = V(X) + V(Y) + 2\,\mathrm{Cov}(X, Y).$$
 
-**Dokaz.** Odklon vsote je vsota odklonov $U + W$, kjer je $U = X - E(X)$ in $W = Y - E(Y)$. Velja $E\bigl((U + W)^2\bigr) = E(U^2) + E(W^2) + 2E(UW)$, to pa so ravno zapisani členi. $\square$
+**Dokaz.** Odklon vsote je vsota odklonov $U + W$, kjer je $U = X - E(X)$ in $W = Y - E(Y)$. Velja
 
-**3. Koeficient korelacije.** Kovarianca trdote in trdnosti ima enoto $\mathrm{HB \cdot MPa}$, zato njene velikosti ne znamo presoditi. Delimo jo s standardnima odklonoma.
+$$E\bigl((U + W)^2\bigr) = E(U^2) + E(W^2) + 2E(UW),$$
+
+to pa so ravno zapisani členi. $\square$
+
+**3. Koeficient korelacije.** Kovarianca višine in mase ima enoto $\mathrm{cm \cdot g}$, zato njene velikosti ne znamo presoditi. Delimo jo s standardnima odklonoma.
 
 **Definicija.** Če je $\sigma_X > 0$ in $\sigma_Y > 0$, je **koeficient korelacije**
 
@@ -107,7 +115,7 @@ $$b = \frac{s_{xy}}{s_x^2} = r\,\frac{s_y}{s_x}, \qquad a = \bar y - b\bar x.$$
 
 To je premica z najmanjšo vsoto kvadratov navpičnih odklonov $\sum(y_i - \hat y_i)^2$. Izrek iz 5. točke namreč uporabimo za poskus, v katerem vsak izmerjeni par izberemo z verjetnostjo $\frac1n$; faktorja $\frac1n$ in $\frac{1}{n-1}$ se v ulomku krajšata.
 
-Pri jeklu je $\bar x = 160$, $\bar y = 540$. Vsote odklonov označimo z veliko črko: $S_{xx} = \sum(x_i - \bar x)^2 = 4000$, $S_{xy} = \sum(x_i - \bar x)(y_i - \bar y) = 13\,200$, $S_{yy} = \sum(y_i - \bar y)^2 = 44\,800$. Zato je
+Pri koruzi je $\bar x = 160$, $\bar y = 540$. Vsote odklonov označimo z veliko črko: $S_{xx} = \sum(x_i - \bar x)^2 = 4000$, $S_{xy} = \sum(x_i - \bar x)(y_i - \bar y) = 13\,200$, $S_{yy} = \sum(y_i - \bar y)^2 = 44\,800$. Zato je
 
 $$b = \frac{13\,200}{4000} = 3{,}3, \qquad a = 540 - 3{,}3 \cdot 160 = 12,$$
 
@@ -119,14 +127,14 @@ $$r = \frac{13\,200}{\sqrt{4000 \cdot 44\,800}} = 0{,}986.$$
 
 $$r^2 = 1 - \frac{\sum(y_i - \hat y_i)^2}{\sum(y_i - \bar y)^2}.$$
 
-Pri $r = 0{,}7$ je pojasnjenih le $49\,\%$ razpršenosti. Pri jeklu je $r^2 = 0{,}972$: trdota pojasni $97\,\%$ razpršenosti trdnosti. Oba inženirja z začetka dobita isti $r$ in isti $r^2$.
+Pri $r = 0{,}7$ je pojasnjenih le $49\,\%$ razpršenosti. Pri koruzi je $r^2 = 0{,}972$: višina pojasni $97\,\%$ razpršenosti mase. Oba agronoma z začetka dobita isti $r$ in isti $r^2$.
 
 **8. Mikavna misel: »Premico lahko kar obrnemo.«** Tokrat presodi najprej sam.
 
 :::premisli
-Premica $\hat y = 12 + 3{,}3x$ napove trdnost iz trdote. Nekdo iz nje izrazi $x$ in rezultat razglasi za regresijsko premico, ki napove trdoto iz trdnosti. Ali je to res ista premica? Pomisli, katere odklone smo zmanjševali.
+Premica $\hat y = 12 + 3{,}3x$ napove maso iz višine. Nekdo iz nje izrazi $x$ in rezultat razglasi za regresijsko premico, ki napove višino iz mase. Ali je to res ista premica? Pomisli, katere odklone smo zmanjševali.
 ---
-Ni. Zmanjševali smo navpične odklone (v MPa), pri napovedi trdote pa bi morali vodoravne (v HB). Naklon nove regresije je $\frac{s_{xy}}{s_y^2} = \frac{13\,200}{44\,800} = 0{,}295$, obrnjena stara premica pa ima $\frac{1}{3{,}3} = 0{,}303$. Ujemata se le, če vse točke ležijo na premici.
+Ni. Zmanjševali smo navpične odklone (v gramih), pri napovedi višine pa bi morali vodoravne (v centimetrih). Naklon nove regresije je $\frac{s_{xy}}{s_y^2} = \frac{13\,200}{44\,800} = 0{,}295$, obrnjena stara premica pa ima $\frac{1}{3{,}3} = 0{,}303$. Ujemata se le, če vse točke ležijo na premici.
 :::
 
 Naj bo $b_{yx}$ naklon za napoved $y$ iz $x$ in $b_{xy}$ za napoved $x$ iz $y$. Njun produkt je
@@ -135,7 +143,13 @@ $$b_{yx}\,b_{xy} = \frac{s_{xy}^2}{s_x^2s_y^2} = r^2.$$
 
 Obe premici gresta skozi $(\bar x, \bar y)$. Čim šibkejša je povezanost, tem bolj se razpreta.
 
-**9. Koliko zaupati naklonu in napovedi.** Drugih pet kosov jekla bi dalo malo drugačno premico. Vzemimo model $Y_i = \beta_0 + \beta_1x_i + \varepsilon_i$, kjer so $x_i$ znane vrednosti (ne vse enake), odkloni $\varepsilon_i$ pa neodvisni, s pričakovano vrednostjo $0$ in enako varianco $\sigma^2$.
+Na skici napovej, preden premakneš drsnik: rastline z enako višino naj se po masi vse bolj razlikujejo. Katera od premic se bo zasukala?
+
+:::skica dve-premici/razpiranje
+opis: Interaktivna skica. Pet rastlin koruze, visokih od 120 do 200 cm, in dve regresijski premici skozi točko povprečij (160 cm, 540 g). Na začetku je naklon za napoved mase iz višine 3,3 g/cm, r je 0,986, r² je 0,972, premici se skoraj prekrivata. Drsnik povečuje odklone mase od prve premice do osemkratnih. Prva premica ostane ves čas ista, r in r² padata, premica za napoved višine iz mase pa se od nje razpira. Pri šestkratnih odklonih je r približno 0,70, pojasnjena pa je le polovica razpršenosti.
+:::
+
+**9. Koliko zaupati naklonu in napovedi.** Drugih pet rastlin bi dalo malo drugačno premico. Vzemimo model $Y_i = \beta_0 + \beta_1x_i + \varepsilon_i$, kjer so $x_i$ znane vrednosti (ne vse enake), odkloni $\varepsilon_i$ pa neodvisni, s pričakovano vrednostjo $0$ in enako varianco $\sigma^2$.
 
 **Izrek.** Tedaj je $E(b) = \beta_1$ in $V(b) = \frac{\sigma^2}{S_{xx}}$.
 
@@ -160,9 +174,9 @@ $$\hat y_0 \pm t^*s\sqrt{1 + \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}},$$
 kjer je $t^* = t_{n-2;\,1-\alpha/2}$ in $\hat y_0 = a + bx_0$. Enica pod korenom je razpršenost nove meritve same; ne izgine niti pri zelo velikem $n$.
 
 :::risba graf
-opis: Pet meritev jekla z regresijsko premico 12 + 3,3x in črtkanima mejama 95-odstotnega napovednega intervala. Pas je najožji pri povprečni trdoti 160, kjer sega približno 71 MPa nad in pod premico, na robovih pa 82 MPa.
-x: 110 .. 210 | 20 | trdota [HB]
-y: 250 .. 850 | 100 | trdnost [MPa]
+opis: Pet rastlin z regresijsko premico 12 + 3,3x in črtkanima mejama 95-odstotnega napovednega intervala. Pas je najožji pri povprečni višini 160 cm, kjer sega približno 71 g nad in pod premico, na robovih pa 82 g.
+x: 110 .. 210 | 20 | višina [cm]
+y: 250 .. 850 | 100 | masa [g]
 f: 12 + 3,3*x | oranžna debelo | 120 .. 200
 f: 12 + 3,3*x + 64,69*sqrt(1,2 + (x - 160)^2/4000) | siva črtkano | 120 .. 200
 f: 12 + 3,3*x - 64,69*sqrt(1,2 + (x - 160)^2/4000) | siva črtkano | 120 .. 200
@@ -174,13 +188,19 @@ točka: 200; 680 | | desno | modra
 podnapis: Polna črta je premica, črtkani črti sta meji napovednega intervala
 :::
 
-Pri jeklu je vsota kvadratov odklonov $1240$, zato je $s = \sqrt{\frac{1240}{3}} = 20{,}3\,\mathrm{MPa}$ in pri $95\,\%$ zaupanju $t^* = 3{,}182$. Nosilec s trdoto $170$ ima napovedano trdnost $573\,\mathrm{MPa}$, napovedni interval pa je $573 \pm 72\,\mathrm{MPa}$. Statik naj računa s spodnjo mejo, ne s sredino. Pas velja samo med $120$ in $200\,\mathrm{HB}$, kjer imamo meritve.
+Pri koruzi je vsota kvadratov odklonov $1240$, zato je
+
+$$s = \sqrt{\frac{1240}{3}} = 20{,}3\,\mathrm{g}.$$
+
+Pri $95\,\%$ zaupanju je $t^* = 3{,}182$. Za rastlino, visoko $170\,\mathrm{cm}$, napovemo maso $573\,\mathrm{g}$, napovedni interval pa je $573 \pm 72\,\mathrm{g}$. V poročilu zato za eno rastlino navedemo razpon, ne le sredine. Pas velja samo med $120$ in $200\,\mathrm{cm}$, kjer imamo meritve.
 
 ## Rešeni primeri
 
-### Primer 1: napake na deskah (lažji)
+Podatki v primerih, nalogah in vprašanjih so zgledni.
 
-Pri pregledu desk je $X$ število velikih grč, $Y$ število razpok. Verjetnosti $P(X = x, Y = y)$ so:
+### Primer 1: izpadi spletne storitve (lažji)
+
+Za vsak teden preštejejo izpade spletne storitve: $X$ je število izpadov podatkovne zbirke, $Y$ število izpadov spletnega strežnika. Verjetnosti $P(X = x, Y = y)$ so:
 
 | | $Y = 0$ | $Y = 1$ | $Y = 2$ |
 |---|---|---|---|
@@ -204,14 +224,20 @@ $\mathrm{Cov}(X, Y) = E(XY) - E(X)E(Y)$, $\rho = \frac{\mathrm{Cov}(X, Y)}{\sigm
 
    $$E(XY) = 1 \cdot 0{,}2 + 2 \cdot 0{,}2 = 0{,}6.$$
 
-4. Kovarianca: $\mathrm{Cov}(X, Y) = 0{,}6 - 0{,}5 \cdot 0{,}7 = 0{,}25$.
+4. Kovarianca:
+
+   $$\mathrm{Cov}(X, Y) = 0{,}6 - 0{,}5 \cdot 0{,}7 = 0{,}25.$$
+
 5. Varianci: $V(X) = 0{,}5 - 0{,}5^2 = 0{,}25$. Ker je $E(Y^2) = 0{,}3 + 4 \cdot 0{,}2 = 1{,}1$, je $V(Y) = 1{,}1 - 0{,}7^2 = 0{,}61$.
 6. Korelacija:
 
    $$\rho = \frac{0{,}25}{\sqrt{0{,}25 \cdot 0{,}61}} = 0{,}64.$$
 
-7. Varianca vsote: $V(X + Y) = 0{,}25 + 0{,}61 + 2 \cdot 0{,}25 = 1{,}36$.
-8. Odgovor: grče in razpoke se večinoma pojavljajo skupaj ($\rho = 0{,}64$), zato skupno število napak niha bolj ($1{,}36$), kot bi pri neodvisnih napakah ($0{,}86$).
+7. Varianca vsote:
+
+   $$V(X + Y) = 0{,}25 + 0{,}61 + 2 \cdot 0{,}25 = 1{,}36.$$
+
+8. Odgovor: izpadi zbirke in strežnika se večinoma pojavljajo v istih tednih ($\rho = 0{,}64$), zato ima skupno število izpadov večjo varianco ($1{,}36$), kot bi jo imelo pri neodvisnih izpadih ($0{,}86$).
 
 ### Primer 2: dušik in pšenica
 
@@ -282,8 +308,22 @@ $S_{xy} = \sum xy - n\bar x\bar y$, $b \pm t^*\frac{s}{\sqrt{S_{xx}}}$, $\hat y_
 
    $$S_{yy} = 1314{,}545 - 10 \cdot 10{,}05^2 = 304{,}52.$$
 
-2. (a) $b = \frac{156}{80} = 1{,}95\,\mathrm{mV/kN}$ in $a = 10{,}05 - 1{,}95 \cdot 5 = 0{,}3\,\mathrm{mV}$. Determinacija je $r^2 = \frac{156^2}{80 \cdot 304{,}52} = 0{,}999$.
-3. (b) Nepojasnjena vsota kvadratov je $S_{yy} - bS_{xy} = 304{,}52 - 304{,}2 = 0{,}32$, zato je $s = \sqrt{\frac{0{,}32}{8}} = 0{,}2\,\mathrm{mV}$.
+2. (a) Naklon in začetna vrednost sta
+
+   $$b = \frac{156}{80} = 1{,}95\,\mathrm{mV/kN},$$
+
+   $$a = 10{,}05 - 1{,}95 \cdot 5 = 0{,}3\,\mathrm{mV}.$$
+
+   Determinacija je $r^2 = \frac{156^2}{80 \cdot 304{,}52} = 0{,}999$.
+
+3. (b) Nepojasnjena vsota kvadratov je
+
+   $$S_{yy} - bS_{xy} = 304{,}52 - 304{,}2 = 0{,}32,$$
+
+   zato je
+
+   $$s = \sqrt{\frac{0{,}32}{8}} = 0{,}2\,\mathrm{mV}.$$
+
 4. Polovica širine intervala za naklon:
 
    $$2{,}306 \cdot \frac{0{,}2}{\sqrt{80}} = 0{,}052.$$
@@ -308,7 +348,7 @@ Iz $14{,}0 = 0{,}3 + 1{,}95x$ sledi $x = \frac{13{,}7}{1{,}95} = 7{,}03\,\mathrm
 - **Iz $\rho = 0$ sklepati na neodvisnost.** Drži samo obratna smer. Protiprimer $Y = X^2$ pri simetričnem $X$ si zapomni za izpit.
 - **Brati $r$ kot odstotek.** Pri $r = 0{,}5$ je pojasnjena četrtina razpršenosti, ne polovica. Prav tako $r^2 = 0{,}9$ ne pomeni, da $90\,\%$ točk leži na premici.
 - **Seštevanje varianc brez kovariance.** $V(X + Y) = V(X) + V(Y)$ velja le pri nekoreliranih spremenljivkah.
-- **Zamenjava intervalov.** Interval zaupanja za naklon opisuje premico, napovedni interval eno novo meritev. Za presojo posameznega nosilca potrebuješ drugega.
+- **Zamenjava intervalov.** Interval zaupanja za naklon opisuje premico, napovedni interval eno novo meritev. Za presojo posamezne rastline potrebuješ drugega.
 
 ## Povzetek
 
@@ -350,7 +390,7 @@ Na $27$ steblih pšenice so izmerili premer $x$ (v $\mathrm{mm}$) in upogibno si
 
    $$\frac{1{,}836}{\sqrt{6{,}5}} = 0{,}72.$$
 
-   Interval je $4{,}8 \pm 2{,}060 \cdot 0{,}72 = 4{,}8 \pm 1{,}48$, torej $[3{,}32;\ 6{,}28]\,\mathrm{N/mm}$. Ničle ne vsebuje, zato je povezanost značilna.
+   Polovica širine intervala je $2{,}060 \cdot 0{,}72 = 1{,}48$, zato je interval $[3{,}32;\ 6{,}28]\,\mathrm{N/mm}$. Ničle ne vsebuje, zato je povezanost statistično značilna pri $\alpha = 0{,}05$.
 4. (c) Zdaj napovedujemo $x$ iz $y$, obe količini pa sta slučajni. Naklon je $\frac{s_{xy}}{s_y^2} = \frac{1{,}2}{9} = 0{,}133\,\mathrm{mm/N}$, zato je
 
    $$\hat x = 4 + \frac{1{,}2}{9}(15 - 12) = 4{,}4\,\mathrm{mm}.$$
@@ -393,8 +433,16 @@ Slučajni vektor $(X, Y)$ ima gostoto $f(x, y) = x + y$ za $0 \leq x \leq 1$ in 
 **Rešitev:**
 
 1. (a) Pogoj: $X$ in $Y$ imata končni in pozitivni varianci. Trditev: $-1 \leq \rho \leq 1$, enakost natanko tedaj, ko je $Y$ z verjetnostjo $1$ linearna funkcija $X$ z neničelnim naklonom.
-2. Dokaz: $V\left(\frac{X}{\sigma_X} \pm \frac{Y}{\sigma_Y}\right) = 2 \pm 2\rho \geq 0$. Če je ena od varianc nič, je ustrezna kombinacija konstantna, torej je zveza linearna. Obrat preverimo z vstavljanjem $Y = \alpha + \beta X$.
-3. (b) Zaradi simetrije gostote je $E(X) = 0$ in $E(X^3) = 0$. Zato je $\mathrm{Cov}(X, X^2) = E(X^3) - E(X)E(X^2) = 0$: sta nekorelirani.
+2. Dokaz: velja
+
+   $$V\left(\frac{X}{\sigma_X} \pm \frac{Y}{\sigma_Y}\right) = 2 \pm 2\rho \geq 0.$$
+
+   Če je ena od varianc nič, je ustrezna kombinacija konstantna, torej je zveza linearna. Obrat preverimo z vstavljanjem $Y = \alpha + \beta X$.
+3. (b) Zaradi simetrije gostote je $E(X) = 0$ in $E(X^3) = 0$. Zato je
+
+   $$\mathrm{Cov}(X, X^2) = E(X^3) - E(X)E(X^2) = 0,$$
+
+   torej sta nekorelirani.
 4. Nista neodvisni: $P(|X| < 1 \text{ in } Y > 1) = 0$, čeprav sta verjetnosti obeh dogodkov pozitivni.
 5. (c) Kovarianco razčlenimo po linearnosti:
 
@@ -445,11 +493,11 @@ Zdaj vse vrednosti $y$ pomnoži z $10$ in ponovi. Naklon bo $25$, $r^2$ pa enak.
 ~ -0,60 | Naklona sta pozitivna, zato je pozitiven tudi $r$.
 > $r^2 = 0{,}8 \cdot 0{,}45 = 0{,}36$. Oba naklona sta pozitivna, zato je $r = +0{,}60$.
 
-? Slika kaže devet meritev trdote in trdnosti. Tehnik naslednjič izmeri le kose med črtkanima črtama ($150$ do $170\,\mathrm{HB}$). Kaj se zgodi s koeficientom korelacije in zakaj?
+? Slika kaže višino in maso devetih rastlin. Naslednjič izmerijo le rastline med črtkanima črtama (visoke od $150$ do $170\,\mathrm{cm}$). Kaj se zgodi s koeficientom korelacije in zakaj?
 :::risba graf
-opis: Devet točk raste od trdote 120 in trdnosti 423 do trdote 200 in trdnosti 672 z majhnimi odkloni od premice. Navpični črtkani črti sta pri 150 in 170; med njima so tri točke, ki skoraj ne kažejo več jasne rasti: 532, 515 in 558.
-x: 110 .. 210 | 20 | trdota [HB]
-y: 350 .. 750 | 100 | trdnost [MPa]
+opis: Devet točk raste od višine 120 cm in mase 423 g do višine 200 cm in mase 672 g z majhnimi odkloni od premice. Navpični črtkani črti sta pri 148 in 172 cm; med njima so tri točke, ki skoraj ne kažejo več jasne rasti: 532, 515 in 558.
+x: 110 .. 210 | 20 | višina [cm]
+y: 350 .. 750 | 100 | masa [g]
 črta: 148; 350 -> 148; 750 | siva črtkano
 črta: 172; 350 -> 172; 750 | siva črtkano
 točka: 120; 423 | | desno | modra
@@ -462,11 +510,11 @@ točka: 180; 626 | | desno | modra
 točka: 190; 629 | | desno | modra
 točka: 200; 672 | | desno | modra
 :::
-- Ostane enak, ker je jeklo isto.
-~ Naklon v ozadju je res isti, $r$ pa je odvisen tudi od tega, kako široko so izbrane trdote.
-+ Zmanjša se, ker trdota niha manj, odkloni od premice pa so enako veliki.
+- Ostane enak, ker je vrsta rastline ista.
+~ Naklon v ozadju je res isti, $r$ pa je odvisen tudi od tega, kako široko so izbrane višine.
++ Zmanjša se, ker višina niha manj, odkloni od premice pa so enako veliki.
 - Poveča se, ker so točke bližje skupaj.
-~ Bližje so si po trdoti, od premice pa niso nič manj oddaljene. Zato je pojasnjeni delež manjši.
+~ Bližje so si po višini, od premice pa niso nič manj oddaljene. Zato je pojasnjeni delež manjši.
 > Pri vseh devetih točkah je $r = 0{,}98$, pri treh med črtama samo $0{,}60$. Ozek razpon $x$ je pogost vzrok za nizek $r$.
 
 ? Študent ima $s_{xy} = 12$, $s_x = 2$ in $s_y = 10$. Zapiše: (1) $b = \frac{12}{4} = 3$; (2) $r = \frac{12}{2 \cdot 10} = 0{,}6$; (3) $r^2 = 0{,}36$; (4) torej $36\,\%$ točk leži na premici. Kateri korak je napačen?
@@ -498,10 +546,11 @@ V | varianca | V(X) = E(X^2) - E(X)^2 | | pogosto tudi $D$
 X', Y' | spremenljivki, deljeni s standardnim odklonom | X' = \frac{X}{\sigma_X} | –
 \alpha | začetna vrednost najboljše linearne napovedi | \alpha = E(Y) - \beta E(X) | | pri intervalih $1 - \alpha$ stopnja zaupanja
 \beta | naklon najboljše linearne napovedi | \beta = \frac{\mathrm{Cov}(X, Y)}{V(X)} |
+U, W | odklona od pričakovane vrednosti v dokazu | U = X - E(X) |
 Z | napaka linearne napovedi | Z = Y - \alpha - \beta X |
 C | krajša oznaka za kovarianco | C = \mathrm{Cov}(X, Y) |
-x, x_i | izmerjena vrednost, iz katere napovedujemo | | | pri jeklu trdota
-y, y_i | izmerjena vrednost, ki jo napovedujemo | | | pri jeklu trdnost
+x, x_i | izmerjena vrednost, iz katere napovedujemo | | | pri koruzi višina
+y, y_i | izmerjena vrednost, ki jo napovedujemo | | | pri koruzi masa
 \bar x, \bar y | povprečji meritev | |
 n | število parov meritev | | –
 i | zaporedna številka meritve | | –
