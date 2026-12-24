@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -13,7 +13,7 @@ V izjavi sta dve trditvi. Prva govori o tem, **koliko** se reakcija pospeši, dr
 
 ### Kaj povedo meritve
 
-Učinkovina v raztopini razpada po reakciji prvega reda. Konstanto hitrosti $k$ smo izmerili pri štirih temperaturah (zgledni podatki):
+Učinkovina v raztopini razpada po reakciji prvega reda. Tabela kaže konstanto hitrosti $k$ pri štirih temperaturah. Podatki so zgledni: izbrani so za učenje in ne opisujejo določenega zdravila.
 
 | $t$ [°C] | $k$ [$10^{-3}\,\mathrm{dan^{-1}}$] | glede na prejšnjo |
 |---|---|---|
@@ -116,7 +116,7 @@ Višina praga z leve je približno $E_\mathrm{a}$ reakcije v desno ($80\,\mathrm
 
 $$E_\mathrm{a} - E_\mathrm{a}' = \Delta_\mathrm{r}H^\circ.$$
 
-**Dokaz.** V ravnotežju sta hitrosti v obe smeri enaki, zato je $K = k/k'$ (enote uredimo s standardno koncentracijo). Logaritem odvajamo po $T$ in pomnožimo z $RT^2$: na desni dobimo $E_\mathrm{a} - E_\mathrm{a}'$, na levi po van 't Hoffu $\Delta_\mathrm{r}H^\circ$. $\blacksquare$
+**Dokaz.** V ravnotežju sta hitrosti v obe smeri enaki, zato je $K = k/k'$ (enote uredimo s standardno koncentracijo). Logaritem odvajamo po $T$ in pomnožimo z $RT^2$: na desni dobimo $E_\mathrm{a} - E_\mathrm{a}'$, na levi po van 't Hoffovi enačbi, $RT^2\,\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \Delta_\mathrm{r}H^\circ$, reakcijsko entalpijo. $\blacksquare$
 
 Pri plinih s konstantami hitrosti v koncentracijah stoji na desni reakcijska notranja energija $\Delta_\mathrm{r}U^\circ$.
 
@@ -127,7 +127,7 @@ Pri plinih s konstantami hitrosti v koncentracijah stoji na desni reakcijska not
 Obravnavajmo elementarno reakcijo dveh različnih delcev v plinu, A + B → produkti. Teorija ima štiri predpostavke:
 
 1. Plin je idealen in v toplotnem ravnotežju (hitrosti so porazdeljene po Maxwellu).
-2. Molekuli sta togi krogli; trčita, ko sta središči na razdalji $d = r_\mathrm{A} + r_\mathrm{B}$.
+2. Molekuli sta togi krogli; trčita, ko je razdalja med središčema enaka vsoti polmerov, $d = r_\mathrm{A} + r_\mathrm{B}$.
 3. Trk je dovolj močan, če je kinetična energija relativnega gibanja **vzdolž zveznice središč** vsaj $E_\mathrm{c}$ (na mol). To je **pražna energija**.
 4. Od dovolj močnih trkov uspe le delež $P$ s pravo medsebojno lego. $P$ je **sterični faktor**.
 
@@ -159,6 +159,12 @@ $$k = P\,N_\mathrm{A}\,\sigma\,\bar u\,e^{-E_\mathrm{c}/(RT)}$$
 
 Pri $E_\mathrm{c} = 50\,\mathrm{kJ/mol}$ in $25\,^\circ\mathrm{C}$ je $q = 1{,}7\cdot 10^{-9}$, pri $35\,^\circ\mathrm{C}$ pa $3{,}3\cdot 10^{-9}$. Trkov je skoraj enako veliko, dovolj močnih skoraj dvakrat več. **O hitrosti odloča energija trkov, ne njihovo število.**
 
+V skici premakni prag in temperaturo, a prej napovej: pri katerem pragu bo segretje najmanj pospešilo reakcijo?
+
+:::skica trki/prag
+opis: Interaktivna skica. Na začetku je prag 50 kJ/mol, plin segrejemo s 25 na 35 °C. Od desetih milijard trkov jih je dovolj močnih 17 pri 25 °C in 33 pri 35 °C. Število vseh trkov naraste 1,02-krat, delež dovolj močnih 1,92-krat, hitrost 1,96-krat. Učenec spreminja prag in višjo temperaturo; pri pragu 0 se pospeši samo število trkov.
+:::
+
 **Zveza z $E_\mathrm{a}$.** Ker je $\bar u \propto \sqrt{T}$, je $\ln k = \text{konst.} + \tfrac12\ln T - \frac{E_\mathrm{c}}{RT}$. Splošna definicija da
 
 $$E_\mathrm{a} = RT^2\left(\frac{1}{2T} + \frac{E_\mathrm{c}}{RT^2}\right) = E_\mathrm{c} + \tfrac12 RT$$
@@ -173,7 +179,7 @@ Popravek $\tfrac12RT$ je pri sobni temperaturi $1{,}2\,\mathrm{kJ/mol}$, manj od
 
 ### Primer 1: hladilnik
 
-Učinkovina iz tabele ima $E_\mathrm{a} = 85{,}0\,\mathrm{kJ/mol}$ in $k = 1{,}20\cdot 10^{-3}\,\mathrm{dan^{-1}}$ pri $25\,^\circ\mathrm{C}$. V kolikšnem času razpade $10\,\%$ učinkovine pri $25$ in v kolikšnem pri $5\,^\circ\mathrm{C}$?
+Zgledna učinkovina iz tabele ima $E_\mathrm{a} = 85{,}0\,\mathrm{kJ/mol}$ in $k = 1{,}20\cdot 10^{-3}\,\mathrm{dan^{-1}}$ pri $25\,^\circ\mathrm{C}$. V kolikšnem času razpade $10\,\%$ učinkovine pri $25$ in v kolikšnem pri $5\,^\circ\mathrm{C}$?
 
 **Podatki:** $E_\mathrm{a} = 85{,}0\,\mathrm{kJ/mol}$, $k_1 = 1{,}20\cdot 10^{-3}\,\mathrm{dan^{-1}}$, $T_1 = 298{,}15\,\mathrm{K}$, $T_2 = 278{,}15\,\mathrm{K}$, prvi red
 **Iščemo:** čas $t_{90}$, po katerem ostane $90\,\%$ učinkovine, pri obeh temperaturah
@@ -188,17 +194,24 @@ $\ln\dfrac{k_2}{k_1} = -\dfrac{E_\mathrm{a}}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{
 
 $$t_{90} = \frac{0{,}1054}{1{,}20\cdot 10^{-3}} = 87{,}8\,\mathrm{dneva}$$
 
-2. Razlika obratnih temperatur je $\frac{1}{278{,}15} - \frac{1}{298{,}15} = 2{,}412\cdot 10^{-4}\,\mathrm{K^{-1}}$. Pozitivna je, ker ohlajamo.
+2. Razlika obratnih temperatur je pozitivna, ker ohlajamo:
+
+$$\frac{1}{278{,}15} - \frac{1}{298{,}15} = 2{,}412\cdot 10^{-4}\,\mathrm{K^{-1}}$$
+
 3. Logaritem razmerja:
 
 $$\ln\frac{k_2}{k_1} = -\frac{85\,000}{8{,}314}\cdot 2{,}412\cdot 10^{-4} = -2{,}466$$
 
-4. $k_2 = 1{,}20\cdot 10^{-3}\cdot e^{-2{,}466} = 1{,}02\cdot 10^{-4}\,\mathrm{dan^{-1}}$ in $t_{90} = 1{,}03\cdot 10^{3}\,\mathrm{dni}$.
+4. Konstanta v hladilniku je
+
+$$k_2 = 1{,}20\cdot 10^{-3}\cdot e^{-2{,}466} = 1{,}02\cdot 10^{-4}\,\mathrm{dan^{-1}}$$
+
+in zato $t_{90} = 1{,}03\cdot 10^{3}\,\mathrm{dni}$.
 5. Odgovor: na sobni temperaturi približno $88$ dni, v hladilniku skoraj dvanajstkrat dlje, okrog $2{,}8$ leta.
 
 ### Primer 2: aktivacijska energija iz dveh meritev
 
-Razpad antibiotika v raztopini je prvega reda. Izmerili smo $k = 4{,}10\cdot 10^{-7}\,\mathrm{s^{-1}}$ pri $50\,^\circ\mathrm{C}$ in $3{,}05\cdot 10^{-6}\,\mathrm{s^{-1}}$ pri $70\,^\circ\mathrm{C}$. Določi $E_\mathrm{a}$ in $A$ ter napovej $t_{90}$ pri $25\,^\circ\mathrm{C}$.
+Antibiotik v raztopini razpada po reakciji prvega reda. Zgledni meritvi (ne za določeno zdravilo) sta $4{,}10\cdot 10^{-7}\,\mathrm{s^{-1}}$ pri $50\,^\circ\mathrm{C}$ in $3{,}05\cdot 10^{-6}\,\mathrm{s^{-1}}$ pri $70\,^\circ\mathrm{C}$. Določi $E_\mathrm{a}$ in $A$ ter napovej $t_{90}$ pri $25\,^\circ\mathrm{C}$.
 
 **Podatki:** $k_1 = 4{,}10\cdot 10^{-7}\,\mathrm{s^{-1}}$, $T_1 = 323{,}15\,\mathrm{K}$, $k_2 = 3{,}05\cdot 10^{-6}\,\mathrm{s^{-1}}$, $T_2 = 343{,}15\,\mathrm{K}$, $T_3 = 298{,}15\,\mathrm{K}$
 **Iščemo:** $E_\mathrm{a}$, $A$ in $t_{90}$ pri $T_3$
@@ -214,16 +227,19 @@ $E_\mathrm{a} = \dfrac{R\ln(k_2/k_1)}{1/T_1 - 1/T_2}$, $\quad A = k_1\,e^{E_\mat
 
 $$E_\mathrm{a} = \frac{8{,}314\cdot 2{,}007}{1{,}8036\cdot 10^{-4}} = 9{,}25\cdot 10^{4}\,\mathrm{J/mol}$$
 
-3. Eksponent pri $T_1$ je $\frac{E_\mathrm{a}}{RT_1} = 34{,}43$, zato je $A = 4{,}10\cdot 10^{-7}\cdot e^{34{,}43} = 3{,}7\cdot 10^{8}\,\mathrm{s^{-1}}$. Enota je ista kot pri $k$.
+3. Eksponent pri $T_1$ je $E_\mathrm{a}/(RT_1) = 34{,}43$. Faktor $A$ ima isto enoto kot $k$:
+
+$$A = 4{,}10\cdot 10^{-7}\cdot e^{34{,}43} = 3{,}7\cdot 10^{8}\,\mathrm{s^{-1}}$$
+
 4. Pri $25\,^\circ\mathrm{C}$ računamo od bližje meritve, da je napoved čim manj odvisna od napake $E_\mathrm{a}$: $k_3 = 2{,}29\cdot 10^{-8}\,\mathrm{s^{-1}}$.
 5. $t_{90} = \frac{0{,}1054}{2{,}29\cdot 10^{-8}} = 4{,}6\cdot 10^{6}\,\mathrm{s}$, to je $53$ dni.
 6. Odgovor: $E_\mathrm{a} = 92{,}5\,\mathrm{kJ/mol}$, $A = 3{,}7\cdot 10^{8}\,\mathrm{s^{-1}}$, raztopina je uporabna približno $53$ dni.
 
 ### Primer 3: sterični faktor (izpitna raven)
 
-Analizatorji izdihanega dušikovega oksida, s katerimi spremljajo vnetje pri astmi, izkoriščajo reakcijo NO + O₃ → NO₂ + O₂. Konstanta hitrosti je $4{,}47\cdot 10^{6}\,\mathrm{L\,mol^{-1}\,s^{-1}}$ pri $250\,\mathrm{K}$ in $1{,}04\cdot 10^{7}\,\mathrm{L\,mol^{-1}\,s^{-1}}$ pri $298\,\mathrm{K}$. Vzemi $d = 0{,}38\,\mathrm{nm}$ ter molski masi $30{,}0$ in $48{,}0\,\mathrm{g/mol}$. Določi $E_\mathrm{a}$, $A$, $E_\mathrm{c}$ in sterični faktor pri $298\,\mathrm{K}$.
+Analizatorji izdihanega dušikovega oksida, s katerimi spremljajo vnetje pri astmi, izkoriščajo reakcijo NO + O₃ → NO₂ + O₂. Konstanta hitrosti je $4{,}48\cdot 10^{6}\,\mathrm{L\,mol^{-1}\,s^{-1}}$ pri $250\,\mathrm{K}$ in $1{,}18\cdot 10^{7}\,\mathrm{L\,mol^{-1}\,s^{-1}}$ pri $298\,\mathrm{K}$. Vzemi $d = 0{,}38\,\mathrm{nm}$ ter molski masi $30{,}0$ in $48{,}0\,\mathrm{g/mol}$. Določi $E_\mathrm{a}$, $A$, $E_\mathrm{c}$ in sterični faktor pri $298\,\mathrm{K}$.
 
-**Podatki:** $k_1 = 4{,}47\cdot 10^{6}$ in $k_2 = 1{,}04\cdot 10^{7}\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $T_1 = 250\,\mathrm{K}$, $T_2 = 298\,\mathrm{K}$, $d = 3{,}8\cdot 10^{-10}\,\mathrm{m}$, $M_\mathrm{A} = 30{,}0$, $M_\mathrm{B} = 48{,}0\,\mathrm{g/mol}$
+**Podatki:** $k_1 = 4{,}48\cdot 10^{6}$ in $k_2 = 1{,}18\cdot 10^{7}\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $T_1 = 250\,\mathrm{K}$, $T_2 = 298\,\mathrm{K}$, $d = 3{,}8\cdot 10^{-10}\,\mathrm{m}$, $M_\mathrm{A} = 30{,}0$, $M_\mathrm{B} = 48{,}0\,\mathrm{g/mol}$
 **Iščemo:** $E_\mathrm{a}$, $A$, $E_\mathrm{c}$, $P$
 
 :::formula
@@ -234,21 +250,34 @@ $E_\mathrm{a} = E_\mathrm{c} + \tfrac12RT$, $\quad A = P\,N_\mathrm{A}\,\sigma\,
 
 1. Iz dveh temperatur:
 
-$$E_\mathrm{a} = \frac{8{,}314\cdot 0{,}8444}{6{,}443\cdot 10^{-4}} = 1{,}09\cdot 10^{4}\,\mathrm{J/mol}$$
+$$E_\mathrm{a} = \frac{8{,}314\cdot 0{,}9685}{6{,}443\cdot 10^{-4}} = 1{,}25\cdot 10^{4}\,\mathrm{J/mol}$$
 
-2. $A = k_2\,e^{E_\mathrm{a}/(RT_2)} = 1{,}04\cdot 10^{7}\cdot e^{4{,}398} = 8{,}5\cdot 10^{8}\,\mathrm{L\,mol^{-1}\,s^{-1}}$.
-3. Pražna energija je $E_\mathrm{c} = 10{,}9 - 1{,}24 = 9{,}7\,\mathrm{kJ/mol}$.
+2. Eksponent pri $T_2$ je $E_\mathrm{a}/(RT_2) = 5{,}044$. V enoti $\mathrm{L\,mol^{-1}\,s^{-1}}$ je
+
+$$A = 1{,}18\cdot 10^{7}\cdot e^{5{,}044} = 1{,}83\cdot 10^{9}$$
+
+3. Pražna energija je za $\tfrac12RT_2$ manjša:
+
+$$E_\mathrm{c} = 12{,}5 - 1{,}24 = 11{,}3\,\mathrm{kJ/mol}$$
+
 4. Presek je $\sigma = \pi d^2 = 4{,}54\cdot 10^{-19}\,\mathrm{m^2}$, reducirana masa $\mu = \frac{30{,}0\cdot 48{,}0}{78{,}0} = 18{,}46\,\mathrm{g/mol}$. V enačbo za hitrost vstavimo $\mathrm{kg/mol}$:
 
 $$\bar u = \sqrt{\frac{8\cdot 8{,}314\cdot 298}{\pi\cdot 0{,}01846}} = 585\,\mathrm{m/s}$$
 
-5. $N_\mathrm{A}\sigma\bar u = 1{,}60\cdot 10^{8}\,\mathrm{m^3\,mol^{-1}\,s^{-1}} = 1{,}60\cdot 10^{11}\,\mathrm{L\,mol^{-1}\,s^{-1}}$. Pomnožimo z $e^{1/2} = 1{,}649$ in dobimo $2{,}63\cdot 10^{11}\,\mathrm{L\,mol^{-1}\,s^{-1}}$.
-6. $P = \frac{8{,}5\cdot 10^{8}}{2{,}63\cdot 10^{11}} = 3{,}2\cdot 10^{-3}$.
-7. Odgovor: $E_\mathrm{a} = 10{,}9\,\mathrm{kJ/mol}$, $A = 8{,}5\cdot 10^{8}\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $E_\mathrm{c} = 9{,}7\,\mathrm{kJ/mol}$ in $P \approx 0{,}003$. Od tisoč dovolj močnih trkov so uspešni približno trije.
+5. Zmnožek preseka in hitrosti, preračunan na mol, je
+
+$$N_\mathrm{A}\,\sigma\,\bar u = 1{,}60\cdot 10^{8}\,\mathrm{m^3\,mol^{-1}\,s^{-1}}$$
+
+V litrih je to tisočkrat večje število, $1{,}60\cdot 10^{11}$. Pomnožimo z $e^{1/2} = 1{,}649$ in dobimo $2{,}63\cdot 10^{11}$ (v $\mathrm{L\,mol^{-1}\,s^{-1}}$).
+6. Sterični faktor je razmerje izmerjenega $A$ in te vrednosti:
+
+$$P = \frac{1{,}83\cdot 10^{9}}{2{,}63\cdot 10^{11}} = 7{,}0\cdot 10^{-3}$$
+
+7. Odgovor: $E_\mathrm{a} = 12{,}5\,\mathrm{kJ/mol}$, $A = 1{,}83\cdot 10^{9}\,\mathrm{L\,mol^{-1}\,s^{-1}}$, $E_\mathrm{c} = 11{,}3\,\mathrm{kJ/mol}$ in $P \approx 0{,}007$. Od tisoč dovolj močnih trkov jih je uspešnih približno sedem.
 
 ### Primer 4: zdaj ti
 
-Encim zniža aktivacijsko energijo razgradnje s $75$ na $50\,\mathrm{kJ/mol}$. Kolikokrat se reakcija pri $37\,^\circ\mathrm{C}$ pospeši, če privzamemo enak $A$?
+Encim zniža aktivacijsko energijo neke razgradnje s $75$ na $50\,\mathrm{kJ/mol}$ (zgledni vrednosti). Kolikokrat se reakcija pri $37\,^\circ\mathrm{C}$ pospeši, če privzamemo enak $A$?
 
 **Podatki:** $E_{\mathrm{a},1} = 75\,\mathrm{kJ/mol}$, $E_{\mathrm{a},2} = 50\,\mathrm{kJ/mol}$, $T = 310{,}15\,\mathrm{K}$, enak $A$
 **Iščemo:** razmerje $k_2/k_1$
@@ -307,7 +336,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Pri pospešenem testu stabilnosti tablet razpad sledi prvemu redu. Po $90$ dneh pri $40\,^\circ\mathrm{C}$ ostane $95{,}0\,\%$ učinkovine, po $60$ dneh pri $50\,^\circ\mathrm{C}$ $90{,}4\,\%$ in po $40$ dneh pri $60\,^\circ\mathrm{C}$ $83{,}5\,\%$. (a) Določi $E_\mathrm{a}$ in preveri, ali podatki sledijo Arrheniusu. (b) Napovej $t_{90}$ pri $25\,^\circ\mathrm{C}$. (c) Pošiljka je bila $5$ dni v vozilu pri $55\,^\circ\mathrm{C}$. Koliko dnem pri $25\,^\circ\mathrm{C}$ to ustreza?
+Zgledni podatki pospešenega testa stabilnosti tablet (ne za določeno zdravilo): razpad sledi prvemu redu. Po $90$ dneh pri $40\,^\circ\mathrm{C}$ ostane $95{,}0\,\%$ učinkovine, po $60$ dneh pri $50\,^\circ\mathrm{C}$ $90{,}4\,\%$ in po $40$ dneh pri $60\,^\circ\mathrm{C}$ $83{,}5\,\%$. (a) Določi $E_\mathrm{a}$ in preveri, ali podatki sledijo Arrheniusu. (b) Napovej $t_{90}$ pri $25\,^\circ\mathrm{C}$. (c) Pošiljka je bila $5$ dni v vozilu pri $55\,^\circ\mathrm{C}$. Koliko dnem pri $25\,^\circ\mathrm{C}$ to ustreza?
 
 **Rešitev:**
 
@@ -321,7 +350,12 @@ $$E_\mathrm{a} = 8{,}314\cdot 1{,}079\cdot 10^{4} = 8{,}97\cdot 10^{4}\,\mathrm{
 
 $$\ln k = -6{,}420 - 10\,790\cdot 2{,}575\cdot 10^{-4} = -9{,}198$$
 
-5. $k = 1{,}01\cdot 10^{-4}\,\mathrm{dan^{-1}}$ in $t_{90} = 0{,}1054/k = 1{,}04\cdot 10^{3}\,\mathrm{dni}$.
+5. Od tod dobimo konstanto in rok:
+
+$$k = e^{-9{,}198} = 1{,}01\cdot 10^{-4}\,\mathrm{dan^{-1}}$$
+
+$$t_{90} = \frac{0{,}1054}{k} = 1{,}04\cdot 10^{3}\,\mathrm{dni}$$
+
 6. (c) Razmerje konstant pri $55$ in $25\,^\circ\mathrm{C}$ je
 
 $$e^{10\,790\,(1/298{,}15 - 1/328{,}15)} = 27{,}3$$
@@ -348,7 +382,7 @@ $$e^{\frac{50\,000}{8{,}314}(1/298{,}15 - 1/308{,}15)} = 1{,}92$$
 
 ### Naloga 3
 
-Pri zdravljenju z vdihavanjem NO v dihalnem sistemu poteka 2 NO + O₂ → 2 NO₂. Predlagan mehanizem: 2 NO ⇌ N₂O₂ je hitro ravnotežje s konstanto $K_1$ in reakcijsko notranjo energijo $\Delta_\mathrm{r}U_1$, nato počasi N₂O₂ + O₂ → 2 NO₂ s $k_2$ in $E_2$. (a) Izpelji zakon hitrosti in izmerjeno $E_\mathrm{a}$. (b) Utemelji, ali je $E_\mathrm{a}$ lahko negativna. (c) Izmerjena je $-4{,}4\,\mathrm{kJ/mol}$. Kako se spremeni $k$, ko se plin ohladi s $37$ na $20\,^\circ\mathrm{C}$?
+Pri zdravljenju z vdihavanjem NO v dihalnem sistemu poteka 2 NO + O₂ → 2 NO₂. Predlagan mehanizem: 2 NO ⇌ N₂O₂ je hitro ravnotežje s konstanto $K_1$ in reakcijsko notranjo energijo $\Delta_\mathrm{r}U_1$, nato počasi N₂O₂ + O₂ → 2 NO₂ s $k_2$ in $E_2$. (a) Izpelji zakon hitrosti in izmerjeno $E_\mathrm{a}$. (b) Utemelji, ali je $E_\mathrm{a}$ lahko negativna. (c) Vzemi $E_\mathrm{a} = -4{,}4\,\mathrm{kJ/mol}$. Kako se spremeni $k$, ko se plin ohladi s $37$ na $20\,^\circ\mathrm{C}$?
 
 **Rešitev:**
 
@@ -364,20 +398,23 @@ $$\ln\frac{k(293)}{k(310)} = \frac{4400}{8{,}314}\left(\frac{1}{293{,}15} - \fra
 
 ## Drugače: Korak za korakom s številkami
 
-Zdravilo se hrani pri $8\,^\circ\mathrm{C}$ in ima tam $t_{90} = 24$ mesecev. Pacient ga je tri dni pustil na $30\,^\circ\mathrm{C}$. Koliko roka je izgubil, če je $E_\mathrm{a} = 95\,\mathrm{kJ/mol}$?
+Vzemimo izmišljeno zdravilo, ki se hrani pri $8\,^\circ\mathrm{C}$ in ima tam $t_{90} = 24$ mesecev. Pacient ga je tri dni pustil na $30\,^\circ\mathrm{C}$. Koliko roka je izgubil, če je $E_\mathrm{a} = 95\,\mathrm{kJ/mol}$?
 
 1. **Kelvini:** $281{,}15\,\mathrm{K}$ in $303{,}15\,\mathrm{K}$.
-2. **Obratni vrednosti odštej:** $\frac{1}{281{,}15} - \frac{1}{303{,}15} = 2{,}581\cdot 10^{-4}\,\mathrm{K^{-1}}$.
+2. **Obratni vrednosti odštej:**
+
+$$\frac{1}{281{,}15} - \frac{1}{303{,}15} = 2{,}581\cdot 10^{-4}\,\mathrm{K^{-1}}$$
+
 3. **Pomnoži z $E_\mathrm{a}/R$:** $\frac{95\,000}{8{,}314} = 11\,427\,\mathrm{K}$, produkt je $2{,}949$.
 4. **Preveri predznak:** segrevamo, eksponent mora biti pozitiven.
 5. **Potenciraj:** $e^{2{,}949} = 19{,}1$. Vsak dan na toplem šteje za $19$ dni v hladilniku.
 6. **Prevedi v čas:** $3\cdot 19{,}1 = 57$ dni, torej skoraj dva meseca od štiriindvajsetih.
 
-Račun velja za kemijski razpad z znano $E_\mathrm{a}$. Beljakovinsko zdravilo se lahko pri povišani temperaturi razvije ali zlepi, česar ta številka ne zajame.
+Račun velja za kemijski razpad z znano $E_\mathrm{a}$. Za pravo zdravilo velja navodilo proizvajalca, ne ta račun. Beljakovinsko zdravilo se lahko pri povišani temperaturi razvije ali zlepi, česar ta številka ne zajame.
 
 ## Drugače: Bolj natančno
 
-**Teorija prehodnega stanja.** Namesto togih krogel obravnava ravnotežje med reaktanti in aktiviranim kompleksom. Eyringova enačba (zapisana za prvi red) je
+**Teorija prehodnega stanja.** Namesto togih krogel obravnava ravnotežje med reaktanti in aktiviranim kompleksom, to je skupkom atomov v prehodnem stanju. Eyringova enačba (zapisana za prvi red) je
 
 $$k = \frac{k_\mathrm{B}T}{h}\,e^{\Delta^\ddagger S^\circ/R}\,e^{-\Delta^\ddagger H^\circ/(RT)}$$
 
@@ -392,7 +429,7 @@ Iz splošne definicije za reakcijo v raztopini sledi $E_\mathrm{a} = \Delta^\dda
 - **Farmacija:** pospešeno testiranje pri $40\,^\circ\mathrm{C}$ in $75\,\%$ relativni vlažnosti v šestih mesecih pokaže spremembe, ki bi pri sobni temperaturi trajale precej dlje.
 - **Laboratorijska biomedicina:** aktivnost encimov v serumu merijo pri nadzorovani temperaturi, navadno $37\,^\circ\mathrm{C}$, ker že majhno odstopanje spremeni rezultat.
 - **Kemijsko inženirstvo:** hitrost sproščanja toplote raste s $T$ eksponentno, odvajanje skozi steno približno linearno. Zato lahko eksotermna reakcija uide nadzoru.
-- **Materiali:** difuzija v trdnih kovinah sledi enaki obliki, $D = D_0\,e^{-Q/(RT)}$; iz nje določijo temperaturo in čas žarjenja.
+- **Materiali:** difuzija v trdnih kovinah sledi enaki obliki, $D = D_0\,e^{-Q/(RT)}$, kjer je $D$ difuzijski koeficient, $Q$ pa aktivacijska energija difuzije; iz nje določijo temperaturo in čas žarjenja.
 - **Bioinformatika:** konstante hitrosti iz podatkovnih zbirk so izmerjene pri različnih temperaturah; pred uporabo v modelu presnove jih je treba uskladiti.
 
 ## Preveri se
@@ -421,7 +458,7 @@ napis: 1,75; 13 | produkti | sredina
 ~ Katalizator spremeni le pot in višino praga, začetka in konca ne.
 > Z desne je do vrha $60 - 20 = 40\,\mathrm{kJ/mol}$. Preizkus: $60 - 40 = 20\,\mathrm{kJ/mol}$, kar je reakcijska entalpija.
 
-? Vzorec krvi je namesto v prostoru z $20\,^\circ\mathrm{C}$ stal pri $37\,^\circ\mathrm{C}$. Kolikokrat hitreje je razpadal analit z $E_\mathrm{a} = 60\,\mathrm{kJ/mol}$? Zaokroži na dve decimalki.
+? Vzorec krvi je namesto v prostoru z $20\,^\circ\mathrm{C}$ stal pri $37\,^\circ\mathrm{C}$. Kolikokrat hitreje je razpadal analit, če vzamemo zgledno vrednost $E_\mathrm{a} = 60\,\mathrm{kJ/mol}$? Zaokroži na dve decimalki.
 = 3,85 | 0,03
 ~ 1,00 | Aktivacijsko energijo si pustil v kilojoulih. Pretvori v $60\,000\,\mathrm{J/mol}$.
 ~ 0,26 | Predznak: pri višji temperaturi mora biti razpad hitrejši, razmerje je večje od $1$.
@@ -445,7 +482,7 @@ napis: 1,75; 13 | produkti | sredina
 4. $E_\mathrm{a} = 120\,\mathrm{kJ/mol}$, začetna temperatura $25\,^\circ\mathrm{C}$
 > Faktorji so $1{,}18$; $1{,}92$; $3{,}04$ in $4{,}81$. Občutljivost raste z $E_\mathrm{a}$ in pada s temperaturo.
 
-? Biološko zdravilo (beljakovina) testirajo pri $25$, $35$, $45$ in $75\,^\circ\mathrm{C}$. Prve tri točke na Arrheniusovem grafu ležijo na premici, četrta je visoko nad njo, ker se beljakovina pri $75\,^\circ\mathrm{C}$ razvije. Kako napovedati rok pri $5\,^\circ\mathrm{C}$?
+? Zgled: biološko zdravilo (beljakovino) testirajo pri $25$, $35$, $45$ in $75\,^\circ\mathrm{C}$. Prve tri točke na Arrheniusovem grafu ležijo na premici, četrta je visoko nad njo, ker se beljakovina pri $75\,^\circ\mathrm{C}$ razvije. Kako napovedati rok pri $5\,^\circ\mathrm{C}$?
 - Skozi vse štiri točke potegniti premico, saj več podatkov pomeni manjšo napako.
 ~ Četrta točka pripada drugemu procesu. Premica bi postala prestrma in rok pri $5\,^\circ\mathrm{C}$ predolg.
 - Uporabiti le točki pri $25$ in $75\,^\circ\mathrm{C}$, ker sta najbolj narazen.
@@ -453,24 +490,32 @@ napis: 1,75; 13 | produkti | sredina
 + Uporabiti prve tri točke in napoved potrditi z dolgotrajnim testom pri $5\,^\circ\mathrm{C}$.
 - Privzeti, da se hitrost na vsakih $10\,^\circ\mathrm{C}$ podvoji, in računati od $25\,^\circ\mathrm{C}$.
 ~ Faktor $2$ velja le za posebno vrednost $E_\mathrm{a}$. Tu jo lahko določimo iz meritev.
-> Arrheniusova enačba zahteva isti mehanizem na vsem območju. Tudi raztezanje na $5\,^\circ\mathrm{C}$ je predpostavka, zato jo potrdi meritev.
+> Arrheniusova enačba zahteva isti mehanizem na vsem območju. Temperatura $5\,^\circ\mathrm{C}$ je zunaj izmerjenega območja, zato mora napoved potrditi še meritev.
 
 :::simboli
 k | konstanta hitrosti reakcije | k = A\,e^{-E_\mathrm{a}/(RT)} | | enota je odvisna od reda reakcije
+k' | konstanta hitrosti obratne reakcije | | | v ravnotežju je $K = k/k'$
 k_1, k_2, k_3 | konstante hitrosti pri različnih temperaturah | | | v Nalogi 3 je $k_2$ konstanta drugega koraka
 A | predeksponentni faktor | | | enota kot pri $k$
 E_\mathrm{a} | aktivacijska energija | E_\mathrm{a} = RT^2\,\frac{\mathrm{d}\ln k}{\mathrm{d}T} | J/mol
 E_\mathrm{a}' | aktivacijska energija obratne reakcije | | J/mol
 E_{\mathrm{a},1}, E_{\mathrm{a},2} | aktivacijska energija brez encima in z njim | | J/mol
+E_2 | aktivacijska energija drugega koraka (Naloga 3) | | J/mol
 E_\mathrm{c} | pražna energija trka | | J/mol | energija vzdolž zveznice središč
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
 T | absolutna temperatura | | K
 T_1, T_2, T_3 | absolutne temperature meritev | | K
+v | hitrost reakcije | | | pri reakciji A + B je $v = k[\mathrm{A}][\mathrm{B}]$
+K, K_1 | ravnotežna konstanta | | | $K_1$: nastanek dimera v Nalogi 3
+t | čas (v tabeli meritev temperatura v °C) | | dan
+w | preostali delež učinkovine | | –
 t_{90} | čas, po katerem ostane $90\,\%$ učinkovine | t_{90} = \frac{\ln(1/0{,}90)}{k} | dan
 P | sterični faktor | | – | delež trkov s pravo lego
 N_\mathrm{A} | Avogadrova konstanta | | mol^{-1}
 \sigma | sipalni presek trka | \sigma = \pi d^2 | m^2
 d | razdalja središč ob trku | d = r_\mathrm{A} + r_\mathrm{B} | m
+r_\mathrm{A}, r_\mathrm{B} | polmera delcev A in B | | m
+b | zamik med potema delcev ob trku | | m | pri $b = 0$ je trk čelen
 \bar u | povprečna relativna hitrost molekul | \bar u = \sqrt{\frac{8RT}{\pi\mu}} | m/s
 \mu | reducirana masa para na mol | \mu = \frac{M_\mathrm{A}M_\mathrm{B}}{M_\mathrm{A} + M_\mathrm{B}} | kg/mol
 M_\mathrm{A}, M_\mathrm{B} | molski masi delcev A in B | | kg/mol
@@ -481,7 +526,12 @@ q | delež dovolj močnih trkov | q = e^{-E_\mathrm{c}/(RT)} | –
 x | energija nad pragom, deljena z $RT$ | x = \frac{\varepsilon - E_\mathrm{c}}{RT} | –
 \Delta_\mathrm{r} | sprememba pri reakciji (na mol) | | | $\Delta_\mathrm{r}H^\circ$: standardna reakcijska entalpija
 H | entalpija | | J/mol
+U, U_1 | notranja energija | | J/mol | $\Delta_\mathrm{r}U_1$: sprememba pri nastanku dimera
 S | entropija | | J\,mol^{-1}\,K^{-1}
+D, D_0 | difuzijski koeficient in njegov predeksponentni faktor | D = D_0\,e^{-Q/(RT)} | m^2/s
+Q | aktivacijska energija difuzije | | J/mol
+c | poljubna konstanta v eksponentni funkciji $e^{cT}$ | | K^{-1}
+\pi | razmerje med obsegom in premerom kroga | | – | približno $3{,}142$
 e | osnova naravnega logaritma | | – | približno $2{,}718$
 k_\mathrm{B} | Boltzmannova konstanta | | J/K
 h | Planckova konstanta | | J\,s
@@ -505,11 +555,13 @@ vrednost: 8.314*ln(3.05/0.41)/(1/323.15-1/343.15)/1000 | 92.5
 vrednost: 4.1e-7*exp(34.43) | 3.7*10^8
 vrednost: 4.1e-7*exp(-92504/8.314*(1/298.15-1/323.15)) | 2.29*10^-8
 vrednost: ln(1/0.9)/(2.285*10^(-8)*86400) | 53.4
-vrednost: 8.314*ln(10.4/4.47)/(1/250-1/298)/1000 | 10.9
-vrednost: 1.04e7*exp(4.398) | 8.5*10^8
+vrednost: 3.0*10^(-12)*exp(-1500/250)*6.022*10^20 | 4.48*10^6
+vrednost: 3.0*10^(-12)*exp(-1500/298)*6.022*10^20 | 1.18*10^7
+vrednost: 8.314*ln(11.8/4.48)/(1/250-1/298)/1000 | 12.5
+vrednost: 1.18e7*exp(5.044) | 1.83*10^9
 vrednost: sqrt(8*8.314*298/(pi*0.01846)) | 585
 vrednost: 6.022*10^23*pi*(3.8*10^(-10))^2*585*1000 | 1.60*10^11
-vrednost: 8.5*10^8/(2.63*10^11) | 0.0032
+vrednost: 1.83*10^9/(2.63*10^11) | 0.0070
 vrednost: exp(25000/(8.314*310.15)) | 1.6*10^4
 vrednost: ln(1/0.95)/90 | 5.70*10^-4
 vrednost: ln(1/0.904)/60 | 1.68*10^-3
