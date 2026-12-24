@@ -20,7 +20,7 @@ $$\sigma_x = \frac{M\,z}{I_y},$$
 kjer je $z$ razdalja od nevtralne osi, $I_y$ pa vztrajnostni moment prereza. Na nevtralni osi so nič, na robu največje. Če se moment vzdolž nosilca spreminja, pa nosilec prenaša tudi **prečno silo** $T = \mathrm{d}M/\mathrm{d}x$. Kje v prerezu so strižne napetosti, ki jo prenašajo?
 
 - **Normalne napetosti $\sigma_x$:** vzrok je moment $M$; po višini so linearne, največje na robu, nič na nevtralni osi.
-- **Strižne napetosti $\tau_{xz}$:** vzrok je prečna sila $T$; po višini so parabolične, nič na robu, največje na nevtralni osi.
+- **Strižne napetosti $\tau_{xz}$:** vzrok je prečna sila $T$; na robu so nič; pri pravokotnem prerezu so po višini parabolične in največje na nevtralni osi.
 
 Primerjavo zdaj utemeljimo.
 
@@ -200,7 +200,7 @@ $\tau_{max} = \frac{4}{3} \cdot 21{,}2\,\mathrm{MPa} \approx 28{,}3\,\mathrm{MPa
 - Pravokotnik: parabola, $\tau_{max} = 1{,}5\,T/A$; poln krog $\tfrac{4}{3}T/A$; tanka cev $2T/A$.
 - Strižni tok $q = T S_y/I_y$ (N/m); razmik spojnih sredstev $s = F_1/q$.
 - I-profil: stojina nosi skoraj vso prečno silo, $\tau \approx T/(h_s t_s)$; v pasovih teče strižni tok vodoravno.
-- Normalne napetosti so linearne in največje na robu, strižne parabolične in največje na nevtralni osi.
+- Normalne napetosti so linearne in največje na robu, strižne so pri pravokotnem prerezu parabolične in največje na nevtralni osi.
 
 ## Za izpit
 

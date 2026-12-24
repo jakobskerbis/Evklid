@@ -146,9 +146,9 @@ $n_i = m_i/M_i$, $x_i = n_i/n$, $p = \dfrac{nRT}{V}$, $p_i = x_i\,p = \dfrac{n_i
 3. Skupni tlak: $T = 300{,}15\,\mathrm{K}$, $V = 1{,}00 \cdot 10^{-2}\,\mathrm{m^3}$, $p = \dfrac{1{,}499 \cdot 8{,}314 \cdot 300{,}15}{1{,}00 \cdot 10^{-2}}\,\mathrm{Pa} \approx 3{,}74 \cdot 10^5\,\mathrm{Pa} = 374\,\mathrm{kPa}$.
 4. Parcialna tlaka (po Daltonu je vsak sorazmeren z množinskim deležem): $p(\mathrm{He}) = 0{,}667 \cdot 374\,\mathrm{kPa} \approx 249\,\mathrm{kPa}$, $p(\mathrm{O_2}) = 0{,}333 \cdot 374\,\mathrm{kPa} \approx 125\,\mathrm{kPa}$.
 5. Preizkus: $p(\mathrm{O_2}) = \dfrac{0{,}500 \cdot 8{,}314 \cdot 300{,}15}{1{,}00 \cdot 10^{-2}}\,\mathrm{Pa} \approx 125\,\mathrm{kPa}$ in $249 + 125 = 374\,\mathrm{kPa}$.
-6. Obratni račun: za $500\,\mathrm{kPa}$ potrebujemo skupno množino $n' = \dfrac{5{,}00 \cdot 10^5 \cdot 1{,}00 \cdot 10^{-2}}{8{,}314 \cdot 300{,}15}\,\mathrm{mol} \approx 2{,}0037\,\mathrm{mol}$.
-7. Dodati moramo $n(\mathrm{N_2}) = 2{,}0037 - 1{,}4993 = 0{,}5044\,\mathrm{mol}$ (množini helija in kisika se ne spremenita), to je $m = 0{,}5044 \cdot 28{,}02\,\mathrm{g} \approx 14{,}1\,\mathrm{g}$.
-8. Parcialni tlak kisika ostane $125\,\mathrm{kPa}$, ker so $n(\mathrm{O_2})$, $V$ in $T$ enaki; delež kisika pa pade na $0{,}500/2{,}0037 \approx 0{,}250$, in res $0{,}250 \cdot 500\,\mathrm{kPa} = 125\,\mathrm{kPa}$.
+6. Obratni račun: za $500\,\mathrm{kPa}$ potrebujemo skupno množino $n' = \dfrac{5{,}00 \cdot 10^5 \cdot 1{,}00 \cdot 10^{-2}}{8{,}314 \cdot 300{,}15}\,\mathrm{mol} \approx 2{,}00365\,\mathrm{mol}$.
+7. Dodati moramo $n(\mathrm{N_2}) = 2{,}00365 - 1{,}49925 \approx 0{,}5044\,\mathrm{mol}$ (množini helija in kisika se ne spremenita), to je $m = 0{,}5044 \cdot 28{,}02\,\mathrm{g} \approx 14{,}1\,\mathrm{g}$.
+8. Parcialni tlak kisika ostane $125\,\mathrm{kPa}$, ker so $n(\mathrm{O_2})$, $V$ in $T$ enaki; delež kisika pa pade na $0{,}500/2{,}0036 \approx 0{,}250$, in res $0{,}250 \cdot 500\,\mathrm{kPa} = 125\,\mathrm{kPa}$.
 9. Odgovor: $x(\mathrm{He}) \approx 0{,}667$ in $x(\mathrm{O_2}) \approx 0{,}333$, parcialna tlaka sta približno $249\,\mathrm{kPa}$ in $125\,\mathrm{kPa}$, skupni tlak pa $374\,\mathrm{kPa}$. Dodati moramo okoli $14{,}1\,\mathrm{g}$ dušika; parcialni tlak kisika ostane $125\,\mathrm{kPa}$.
 
 ### Primer 4 – zdaj ti

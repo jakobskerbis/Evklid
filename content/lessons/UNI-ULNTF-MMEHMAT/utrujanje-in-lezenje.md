@@ -214,7 +214,7 @@ Pri $823\,\mathrm{K}$ in $100\,\mathrm{MPa}$ je izmerjena hitrost stacionarnega 
 2. b) Napetostni faktor: $(120/100)^5 = 1{,}2^5 \approx 2{,}49$.
 3. Temperaturni faktor: $e^{\frac{Q}{R_p}\left(\frac{1}{823} - \frac{1}{873}\right)}$; eksponent je $\frac{280\,000}{8{,}314} \cdot 6{,}96 \cdot 10^{-5} \approx 2{,}34$, faktor $e^{2{,}34} \approx 10{,}4$.
 4. $\dot\varepsilon_s \approx 1{,}0 \cdot 10^{-11} \cdot 2{,}49 \cdot 10{,}4\,\mathrm{s^{-1}} \approx 2{,}6 \cdot 10^{-10}\,\mathrm{s^{-1}}$.
-5. Raztezek: $2{,}6 \cdot 10^{-10} \cdot 3{,}6 \cdot 10^8 \approx 0{,}093$, okoli $9\,\%$: cev bi se nedopustno raztegnila, verjetno bi prešla v terciarno lezenje.
+5. Raztezek: $2{,}6 \cdot 10^{-10} \cdot 3{,}6 \cdot 10^8 \approx 0{,}094$, okoli $9\,\%$: cev bi se nedopustno raztegnila, verjetno bi prešla v terciarno lezenje.
 6. c) Dopustna hitrost: $0{,}01/(3{,}6 \cdot 10^8\,\mathrm{s}) \approx 2{,}78 \cdot 10^{-11}\,\mathrm{s^{-1}}$.
 7. Pri isti temperaturi je $\dot\varepsilon_s \propto \sigma^5$: $\sigma = 100\,\mathrm{MPa} \cdot (2{,}78)^{1/5} \approx 123\,\mathrm{MPa}$.
 8. Odgovor: a) $0{,}36\,\%$; b) okoli $2{,}6 \cdot 10^{-10}\,\mathrm{s^{-1}}$ in $9\,\%$; c) največ okoli $123\,\mathrm{MPa}$. Za $20\,\%$ večja napetost in $50\,\mathrm{K}$ višja temperatura povečata hitrost lezenja za faktor okoli $26$.

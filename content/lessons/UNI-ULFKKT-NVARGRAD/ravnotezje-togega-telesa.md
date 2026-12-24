@@ -110,7 +110,7 @@ Trikotnik s šrafirano podlago je nepomični členek (dve reakciji), trikotnik n
 
 - $n < 3$: telo je **mehanizem** (labilno), ravnotežje je mogoče le pri posebnih obtežbah.
 - $n = 3$ in podpore so pravilno razporejene: telo je **statično določeno**, reakcije dobimo iz treh enačb.
-- $n > 3$: telo je **statično nedoločeno**; enačbe ravnotežja niso dovolj, potrebujemo še deformacije (pri trdnosti).
+- $n > 3$ (in podpore preprečijo vse premike): telo je **statično nedoločeno**; enačbe ravnotežja niso dovolj, potrebujemo še deformacije (pri trdnosti).
 
 Pogoj $n = 3$ je potreben, ni pa zadosten. Če se nosilke treh reakcij sekajo v isti točki ali so vse tri vzporedne, je telo **geometrijsko labilno**: zasuk okoli presečišča (ali premik pravokotno na vzporedne nosilke) ne povzroči nobene reakcije.
 
@@ -124,7 +124,7 @@ $$A_y = \frac{F\,b}{l}, \qquad B = \frac{F\,a}{l}.$$
 
 Preizkus: $A_y + B = F(a + b)/l = F$, kar mora veljati po $\sum F_y = 0$.
 
-Podpora bližje bremenu nosi več, kar je ravno nasprotno od »vsak pol«. Polovico nosi vsaka le, če je breme na sredini ali je obtežba simetrična. Za več bremen se reakcije seštejejo (**načelo superpozicije**, ker so enačbe linearne). Porazdeljeno obtežbo pred računom nadomestimo z rezultanto v težišču diagrama.
+Podpora bližje bremenu nosi več, kar je ravno nasprotno od »vsak pol«. Polovico nosi vsaka le, če gre rezultanta bremen skozi sredino razpona (pri enem bremenu: če je breme na sredini). Za več bremen se reakcije seštejejo (**načelo superpozicije**, ker so enačbe linearne). Porazdeljeno obtežbo pred računom nadomestimo z rezultanto v težišču diagrama.
 
 ### Konzola
 
@@ -230,7 +230,7 @@ $B\cdot 4{,}0 - 4{,}5 \cdot 1{,}5 = 0$, torej $B = 6{,}75/4{,}0\,\mathrm{kN} \ap
 
 ## Pogoste napake
 
-- **»Vsaka podpora nosi polovico.«** To velja le pri simetrični obtežbi. Popravek: vedno zapiši momentno enačbo okoli ene podpore; dobiš reakcijo druge.
+- **»Vsaka podpora nosi polovico.«** To velja le, če gre rezultanta obtežbe skozi sredino razpona, npr. pri simetrični obtežbi. Popravek: vedno zapiši momentno enačbo okoli ene podpore; dobiš reakcijo druge.
 - **Pozabljen moment vpetja.** Pri konzoli so reakcije tri, med njimi moment $M_A$. Brez njega momentna enačba nima rešitve, element pa bi »visel« le na sili.
 - **Pomična podpora z dvema reakcijama.** Valjčna podpora ne more prevzeti sile vzdolž podlage. Če pri poševni podlagi to pozabiš, napačno izračunaš vodoravno reakcijo v nepomični podpori.
 - **Porazdeljena obtežba v momentni enačbi.** Študent vstavi $q$ namesto $q\,l$ ali postavi rezultanto trikotne obtežbe na sredino. Popravek: najprej rezultanta (ploščina) in njena lega (težišče), šele nato moment.
@@ -241,7 +241,7 @@ $B\cdot 4{,}0 - 4{,}5 \cdot 1{,}5 = 0$, torej $B = 6{,}75/4{,}0\,\mathrm{kN} \ap
 - Ravnotežje: $\sum\vec{F} = 0$ in $\sum\vec{M} = 0$; v ravnini tri enačbe, npr. $\sum F_x = 0$, $\sum F_y = 0$, $\sum M_A = 0$.
 - Druge oblike: dve momentni in ena projekcijska ($AB$ ni pravokotna na smer projekcije) ali tri momentne (točke niso kolinearne).
 - Podpore: pomična 1 reakcija, nepomična členkasta 2, togo vpetje 3 (2 sili in moment).
-- Statično določeno: $n = 3$ pravilno razporejenih reakcij; $n < 3$ mehanizem, $n > 3$ nedoločeno.
+- Statično določeno: $n = 3$ pravilno razporejenih reakcij; $n < 3$ mehanizem, $n > 3$ (in podpore preprečijo vse premike) nedoločeno.
 - Prostoležeči nosilec: $A_y = F\,b/l$, $B = F\,a/l$.
 - Konzola: $A_y = F$, $M_A = F\,a$; moment vpetja raste z ročico.
 - Momentno enačbo piši okoli točke, skozi katero gre čim več neznank.

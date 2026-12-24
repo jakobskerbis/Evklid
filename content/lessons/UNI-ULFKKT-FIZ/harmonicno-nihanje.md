@@ -316,7 +316,7 @@ Pri $\varphi_0 = 20^\circ$ ($0{,}35\,\mathrm{rad}$) je popravek manj kot $1\,\%$
 
 **Fizično nihalo.** Togo telo, ki niha okoli vodoravne osi na razdalji $d$ od masnega središča, ima enačbo $J\ddot{\varphi} = -mgd\sin\varphi$ in pri majhnih odklonih $t_0 = 2\pi\sqrt{J/(mgd)}$. Za točkasto maso je $J = ml^2$ in $d = l$, kar da formulo za matematično nihalo.
 
-**Zakaj je harmonično nihanje tako splošno.** Potencialno energijo okoli minimuma pri $x = 0$ razvijemo v Taylorjevo vrsto: $W_p(x) \approx W_p(0) + \tfrac{1}{2}W_p''(0)x^2$, ker je $W_p'(0) = 0$. Sila $F = -W_p'(x) \approx -W_p''(0)x$ je v prvem približku harmonična s $k = W_p''(0)$.
+**Zakaj je harmonično nihanje tako splošno.** Potencialno energijo okoli minimuma pri $x = 0$ razvijemo v Taylorjevo vrsto: $W_p(x) \approx W_p(0) + \tfrac{1}{2}W_p''(0)x^2$, ker je $W_p'(0) = 0$. Sila $F = -W_p'(x) \approx -W_p''(0)x$ je v prvem približku harmonična s $k = W_p''(0)$, če je $W_p''(0) > 0$.
 
 ## Preveri se
 

@@ -131,7 +131,7 @@ $c(\mathrm{Ca}+\mathrm{Mg}) = \dfrac{c(\mathrm{EDTA})\, V_{10}}{V(\text{vzorec})
 
 1. Skupaj: $0{,}01000 \cdot 18{,}40 = 0{,}1840$, torej $0{,}1840\ \mathrm{mmol}$ v $0{,}1000\ \mathrm{L}$, kar je $1{,}840\ \mathrm{mmol/L}$.
 2. Pri $\mathrm{pH}\ 12{,}5$ je magnezij oborjen, zato druga titracija zajame le kalcij: $0{,}01000 \cdot 13{,}10 = 0{,}1310$, torej $1{,}310\ \mathrm{mmol/L}$.
-3. Kalcij v mg/L: $1{,}310 \cdot 40{,}08 = 52{,}50$, torej $\gamma(\mathrm{Ca}) = 52{,}50\ \mathrm{mg/L}$.
+3. Kalcij v mg/L: $1{,}310 \cdot 40{,}08 \approx 52{,}50$, torej $\gamma(\mathrm{Ca}) \approx 52{,}50\ \mathrm{mg/L}$.
 4. Magnezij iz razlike: $1{,}840 - 1{,}310 = 0{,}530$, torej $0{,}530\ \mathrm{mmol/L}$.
 5. $\gamma(\mathrm{Mg}) = 0{,}530 \cdot 24{,}31 \approx 12{,}9$, torej $12{,}9\ \mathrm{mg/L}$. Razlika ima le tri značilne števke, ker smo odštevali.
 6. Pri $\mathrm{pH}\ 12{,}5$ je $\mathrm{pOH} = 14{,}00 - 12{,}5 = 1{,}5$ in $[\mathrm{OH^-}]^2 = 10^{-3{,}0} = 1{,}0 \cdot 10^{-3}$. V raztopini lahko ostane največ $[\mathrm{Mg^{2+}}] = 5{,}6 \cdot 10^{-12} / 1{,}0 \cdot 10^{-3} = 5{,}6 \cdot 10^{-9}\ \mathrm{mol/L}$.

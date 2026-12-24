@@ -99,7 +99,7 @@ $F_N = mg$, $F_{tr} = k_t F_N$, $\sum F_x = F - F_{tr} = ma$
 **Rešitev:**
 
 1. Navpično ni pospeška: $F_N = mg = 10\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2} = 98{,}1\,\mathrm{N}$.
-2. Zaboj drsi, zato velja kinetično trenje: $F_{tr} = 0{,}30 \cdot 98{,}1\,\mathrm{N} = 29{,}4\,\mathrm{N}$.
+2. Zaboj drsi, zato velja kinetično trenje: $F_{tr} = 0{,}30 \cdot 98{,}1\,\mathrm{N} \approx 29{,}4\,\mathrm{N}$.
 3. Vodoravno trenje kaže nasproti vlečni sili: $ma = 50\,\mathrm{N} - 29{,}4\,\mathrm{N} = 20{,}6\,\mathrm{N}$.
 4. $a = 20{,}6\,\mathrm{N} / 10\,\mathrm{kg} \approx 2{,}06\,\mathrm{m/s^2}$.
 5. Odgovor: zaboj se giblje s pospeškom približno $2{,}06\,\mathrm{m/s^2}$ v smeri vlečne sile.
@@ -208,7 +208,7 @@ Ovinek ceste na dirkališču s polmerom $80\,\mathrm{m}$ je nagnjen za $15^\circ
 3. (b) Pri večji hitrosti avto teži navzven, zato lepenje kaže navzdol po cesti; pri največji hitrosti je $F_l = k_lF_N$.
 4. Navpično: $F_N\cos\alpha - k_lF_N\sin\alpha - mg = 0$, torej $F_N = \dfrac{mg}{\cos\alpha - k_l\sin\alpha}$.
 5. Radialno: $F_N\sin\alpha + k_lF_N\cos\alpha = mv^2/r$, zato $v_{\max}^2 = rg\,\dfrac{\sin\alpha + k_l\cos\alpha}{\cos\alpha - k_l\sin\alpha}$; masa se pokrajša. Izraz velja, če je $\cos\alpha > k_l\sin\alpha$ (tu je $\cos\alpha - k_l\sin\alpha \approx 0{,}81$); sicer avto ne zdrsne navzven pri nobeni hitrosti.
-6. Številke: $\dfrac{0{,}2588 + 0{,}60 \cdot 0{,}9659}{0{,}9659 - 0{,}60 \cdot 0{,}2588} = \dfrac{0{,}8384}{0{,}8106} \approx 1{,}034$, $v_{\max} = \sqrt{80 \cdot 9{,}81 \cdot 1{,}034}\,\mathrm{m/s} \approx 28{,}5\,\mathrm{m/s} \approx 103\,\mathrm{km/h}$.
+6. Številke: $\dfrac{0{,}2588 + 0{,}60 \cdot 0{,}9659}{0{,}9659 - 0{,}60 \cdot 0{,}2588} = \dfrac{0{,}8383}{0{,}8106} \approx 1{,}034$, $v_{\max} = \sqrt{80 \cdot 9{,}81 \cdot 1{,}034}\,\mathrm{m/s} \approx 28{,}5\,\mathrm{m/s} \approx 103\,\mathrm{km/h}$.
 7. (c) Pri $v = 0$ je to ravnovesje na klancu: avto miruje natanko, ko $\tan\alpha \le k_l$. Ker je $\tan 15^\circ \approx 0{,}268 \le 0{,}60$, avto ne zdrsne.
 8. Odgovor: brez lepenja pelje avto s hitrostjo okoli $52\,\mathrm{km/h}$, največja hitrost je $v_{\max} = \sqrt{rg(\sin\alpha + k_l\cos\alpha)/(\cos\alpha - k_l\sin\alpha)} \approx 103\,\mathrm{km/h}$, stoječ avto pa ne zdrsne.
 

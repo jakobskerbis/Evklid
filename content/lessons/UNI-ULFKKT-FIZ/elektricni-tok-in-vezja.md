@@ -177,7 +177,7 @@ $\tau = RC$, $U_C(t) = U_0\,e^{-t/\tau}$
 :::premisli
 Kolikšna je napetost na kondenzatorju po $3{,}0\,\mathrm{s}$?
 ---
-$U_C = 12\,\mathrm{V} \cdot e^{-1{,}36} \approx 12\,\mathrm{V} \cdot 0{,}256 \approx 3{,}1\,\mathrm{V}$. Ker je $3{,}0\,\mathrm{s}$ nekaj več kot $\tau$, je ostalo manj kot $37\,\%$ začetne napetosti, okoli $26\,\%$.
+$U_C = 12\,\mathrm{V} \cdot e^{-1{,}36} \approx 12\,\mathrm{V} \cdot 0{,}257 \approx 3{,}1\,\mathrm{V}$. Ker je $3{,}0\,\mathrm{s}$ nekaj več kot $\tau$, je ostalo manj kot $37\,\%$ začetne napetosti, okoli $26\,\%$.
 :::
 
 ## Pogoste napake

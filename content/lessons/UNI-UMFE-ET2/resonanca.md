@@ -172,7 +172,7 @@ $\omega_0 = \sqrt{\dfrac{1}{LC} - \dfrac{R^2}{L^2}}$, $Z_0 = \dfrac{L}{RC}$, $Q 
 3. Impedanca pri resonanci: $Z_0 = 5{,}0 \cdot 10^{-4}/(0{,}020 \cdot 8{,}1 \cdot 10^{-4})\,\Omega \approx 30{,}9\,\Omega$.
 4. Harmonska napetost z baterijo: $U_5 = 2{,}0 \cdot 30{,}9\,\mathrm{V} \approx 62\,\mathrm{V}$, to je $62/230 \approx 27\,\%$ fazne napetosti.
 5. Brez baterije teče harmonski tok le skozi omrežje: reaktanca $\omega L = 1571 \cdot 5{,}0 \cdot 10^{-4}\,\Omega \approx 0{,}785\,\Omega$ in $Z_L = \sqrt{0{,}020^2 + 0{,}785^2}\,\Omega \approx 0{,}786\,\Omega$, zato $U_5 \approx 1{,}57\,\mathrm{V}$, okoli $0{,}7\,\%$.
-6. Kvaliteta: $Q = 1571 \cdot 5{,}0 \cdot 10^{-4}/0{,}020 \approx 39$. Razmerje obeh napetosti, $62/1{,}57 \approx 39$, je enako $Q$.
+6. Kvaliteta: $Q = 1571 \cdot 5{,}0 \cdot 10^{-4}/0{,}020 \approx 39$. Razmerje obeh napetosti, $62/1{,}57 \approx 39$, je približno $Q$.
 7. Odgovor: resonanca je pri $250\,\mathrm{Hz}$; baterija harmonsko napetost poveča z $1{,}6\,\mathrm{V}$ na okoli $62\,\mathrm{V}$, kar je okoli $39$-kratno povečanje (kvaliteta kroga). Standard kakovosti napetosti dovoljuje za peto harmonsko komponento okoli $6\,\%$; zato baterijam dodajo dušilke, ki resonanco premaknejo pod $250\,\mathrm{Hz}$.
 
 ### Primer 4 – zdaj ti
@@ -214,7 +214,7 @@ $Q = 20\,000/628 \approx 31{,}8$ (pri vzporednem krogu je $Q$ večja, če je $R$
 - Pasovna širina (padec moči na polovico): $B = \omega_2 - \omega_1 = \omega_0/Q$, zaporedno $R/L$; $\omega_1\omega_2 = \omega_0^2$.
 - Idealni vzporedni krog: pri $\omega_0$ je $Z = R$ največja, tok vira najmanjši, $I_L = I_C = QI$; $Q = R/(\omega_0 L)$, $B = 1/(RC)$.
 - Realni vzporedni krog (upornost v tuljavi): $\omega_0 = \sqrt{1/(LC) - R^2/L^2}$, $Z_0 = L/(RC)$.
-- Kondenzatorske baterije in induktivnost omrežja lahko tvorijo resonanco na harmonski frekvenci in harmonsko napetost povečajo $Q$-krat.
+- Kondenzatorske baterije in induktivnost omrežja lahko tvorijo resonanco na harmonski frekvenci in harmonsko napetost povečajo približno $Q$-krat.
 
 ## Za izpit
 
@@ -289,7 +289,7 @@ Zaporedni krog $R = 10\,\Omega$, $L = 10\,\mathrm{mH}$, $C = 1\,\mu\mathrm{F}$, 
 + Tok vidi zelo veliko impedanco, zato je harmonska napetost na zbiralkah velika.
 - Harmonski tok se v resonanci izniči.
 ~ Vzporedni krog tok vira ne izniči; vir ga injicira, napetost pa je $Z_0$ krat tok.
-> Vzporedni krog ima pri resonanci največjo impedanco $Z_0 = L/(RC)$; napetost je $Q$-krat večja kot brez kondenzatorjev.
+> Vzporedni krog ima pri resonanci največjo impedanco $Z_0 = L/(RC)$; napetost je približno $Q$-krat večja kot brez kondenzatorjev.
 
 ? Trije zaporedni krogi imajo enako $\omega_0$ in enak $R$, induktivnosti pa $1\,\mathrm{mH}$, $10\,\mathrm{mH}$ in $100\,\mathrm{mH}$. Uredi jih po pasovni širini od najožje do najširše.
 + $100\,\mathrm{mH}$, $10\,\mathrm{mH}$, $1\,\mathrm{mH}$

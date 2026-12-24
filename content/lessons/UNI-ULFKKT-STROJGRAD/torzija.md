@@ -91,7 +91,7 @@ $\tau_{\max} = \dfrac{16\,T}{\pi d^3}$, $\quad \tau(\rho) = \tau_{\max}\,\dfrac{
 
 1. Navor pretvorimo v $\mathrm{N\,mm}$, da dobimo napetost v $\mathrm{N/mm^2} = \mathrm{MPa}$.
 2. $\tau_{\max} = \dfrac{16 \cdot 150\,000\,\mathrm{N\,mm}}{\pi \cdot (20\,\mathrm{mm})^3} \approx 95{,}5\,\mathrm{MPa}$.
-3. Točka $5\,\mathrm{mm}$ od osi leži na polovici polmera, zato je $\tau \approx 95{,}5\,\mathrm{MPa} / 2 \approx 47{,}7\,\mathrm{MPa}$.
+3. Točka $5\,\mathrm{mm}$ od osi leži na polovici polmera, zato je $\tau \approx 95{,}5\,\mathrm{MPa} / 2 \approx 47{,}7\,\mathrm{MPa}$ (z nezaokroženo napetostjo).
 4. Odgovor: na površini je $\tau_{\max} \approx 95{,}5\,\mathrm{MPa}$, na polovici polmera pa okoli $47{,}7\,\mathrm{MPa}$.
 
 ### Primer 2: za koliko se gred zasuče
@@ -153,7 +153,7 @@ $\tau_{\max} = \dfrac{16\,T}{\pi d^3} \le \tau_{\text{dop}}$ $\;\Rightarrow\;$ $
 :::premisli
 Koliko je $d^3$ in koliko $d$?
 ---
-$d^3 \approx 3395\,\mathrm{mm^3}$, $d = \sqrt[3]{3395}\,\mathrm{mm} \approx 15{,}0\,\mathrm{mm}$. Snov ($G$) pri trdnosti ne nastopa; vpliva le na kot zasuka.
+$d^3 \approx 3395\,\mathrm{mm^3}$, torej $d \ge \sqrt[3]{3395}\,\mathrm{mm} \approx 15{,}03\,\mathrm{mm}$; izberemo $16\,\mathrm{mm}$ ($15\,\mathrm{mm}$ bi bil malenkost premalo). Snov ($G$) pri trdnosti ne nastopa; vpliva le na kot zasuka.
 :::
 
 ## Pogoste napake
@@ -250,7 +250,7 @@ Za neokrogle prereze (pravokotnik, profil I) prerezi niso več ravni, ampak se v
 ~ Tudi v cevi napetost raste z $\rho$; razlika je le, da manjka del z majhno napetostjo.
 + Ker snov blizu osi nosi majhno napetost in malo prispeva k $J$, zato jo lahko odstranimo z malo izgube trdnosti.
 - Ker je votla gred pri enakem zunanjem premeru močnejša od polne.
-~ Pri enakem zunanjem premeru ima cev manjši $J$ in je malo šibkejša. Prednost je v razmerju trdnosti in mase.
+~ Pri enakem zunanjem premeru ima cev manjši $J$ in je šibkejša (pri $d/D = 0{,}75$ za okoli $32\,\%$). Prednost je v razmerju trdnosti in mase.
 > Prispevek k $J$ je sorazmeren z $\rho^2$, zato sredica skoraj nič ne nosi, pa veliko tehta.
 
 ? Katera razporeditev strižne napetosti po polmeru ustreza polni okrogli gredi pri torziji?

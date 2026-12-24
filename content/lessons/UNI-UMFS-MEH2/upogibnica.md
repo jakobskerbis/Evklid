@@ -149,7 +149,7 @@ Poves je premo sorazmeren s silo, ta pa z $g$. Razmerje je $9{,}81/1{,}62 \appro
 - **»Dvakrat daljši nosilec, dvakrat večji poves.«** Videti je logično, a moment raste z dolžino in hkrati deluje na daljši ročici. Pri sili na koncu poves raste z $L^3$, pri enakomerni obtežbi celo z $L^4$.
 - **Zasuk na členkasti podpori je nič.** Kdor tako misli, pri prostoležečem nosilcu postavi $w'(0) = 0$. Členek se prosto vrti, zato velja le $w = 0$. Pogoj $w' = 0$ velja samo na togem vpetju ali na simetrijski osi.
 - **Napačen predznak.** Če zapišeš $E I\, w'' = +M$ ob $w$ navzdol, dobiš poves navzgor. Popravek: izberi smer $w$ in jo uskladi s predznakom momenta. Preveri: nosilec mora pasti v smeri obtežbe.
-- **Mešanje enot.** Vstaviš $E$ v $\mathrm{GPa}$ in $I$ v $\mathrm{cm^4}$, rezultat pa je napačen za mnogo velikostnih redov. Popravek: vse v $\mathrm{N}$, $\mathrm{m}$, $\mathrm{Pa}$, $\mathrm{m^4}$.
+- **Mešanje enot.** Vstaviš $E$ v $\mathrm{GPa}$ in $I$ v $\mathrm{cm^4}$, rezultat pa je napačen za neko potenco števila $10$ (katero, je odvisno od enot sile in dolžine). Popravek: vse v $\mathrm{N}$, $\mathrm{m}$, $\mathrm{Pa}$, $\mathrm{m^4}$.
 - **Zasuk v stopinjah.** Formula da zasuk v radianih. Kdor ga razume kot stopinje, ga podceni za faktor $57$.
 
 ## Povzetek

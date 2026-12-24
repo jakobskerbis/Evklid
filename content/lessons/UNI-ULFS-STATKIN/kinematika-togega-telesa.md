@@ -25,7 +25,7 @@ Obe sliki sta napačni, a vsaka vsebuje polovico resnice. Posnetek lučke pokaž
 
 Ločimo tri vrste ravninskega gibanja:
 
-- **translacija** ($\omega = 0$): vse točke imajo v danem trenutku enako hitrost in enak pospešek; daljica v telesu ostaja vzporedna sama sebi (tudi kadar točke potujejo po krivuljah, kot gugalnica, obešena na dveh vzporednih enako dolgih drogovih, ali kabina panoramskega kolesa);
+- **translacija** ($\omega = 0$ ves čas): vse točke imajo v danem trenutku enako hitrost in enak pospešek; daljica v telesu ostaja vzporedna sama sebi (tudi kadar točke potujejo po krivuljah, kot gugalnica, obešena na dveh vzporednih enako dolgih drogovih, ali kabina panoramskega kolesa);
 - **vrtenje okoli nepremične osi**: točke krožijo, $v = \omega r$;
 - **splošno ravninsko gibanje**: kolo, ojnica v motorju, lestev, ki drsi ob steni.
 
@@ -122,7 +122,7 @@ $P$ = presečišče navpičnice skozi $A$ in vodoravnice skozi $B$; $\omega = \d
 
 1. Hitrost $A$ je vodoravna, zato pol leži na navpičnici skozi $A$; hitrost $B$ je navpična, zato pol leži na vodoravnici skozi $B$. Presečišče je oglišče pravokotnika s stranicama $L\cos\varphi$ in $L\sin\varphi$.
 2. $r_{PA} = L\sin\varphi = 5{,}0 \cdot 0{,}643\,\mathrm{m} \approx 3{,}21\,\mathrm{m}$, $r_{PB} = L\cos\varphi \approx 3{,}83\,\mathrm{m}$.
-3. $\omega = v_A/r_{PA} = 1{,}2/3{,}21\,\mathrm{s^{-1}} \approx 0{,}373\,\mathrm{s^{-1}}$.
+3. $\omega = v_A/r_{PA} = 1{,}2/3{,}214\,\mathrm{s^{-1}} \approx 0{,}373\,\mathrm{s^{-1}}$.
 4. $v_B = \omega\,r_{PB} = 0{,}373 \cdot 3{,}83\,\mathrm{m/s} \approx 1{,}43\,\mathrm{m/s}$, navzdol. Isto da $v_A\cot\varphi = 1{,}2 \cdot 1{,}192\,\mathrm{m/s}$.
 5. Sredina $M$ je od pola oddaljena za polovico diagonale pravokotnika, torej $L/2$: $v_M = 0{,}373 \cdot 2{,}5\,\mathrm{m/s} \approx 0{,}93\,\mathrm{m/s}$.
 6. Preizkus s projekcijami na $AB$: $v_A\cos\varphi = 1{,}2 \cdot 0{,}766 \approx 0{,}919\,\mathrm{m/s}$ in $v_B\sin\varphi = 1{,}43 \cdot 0{,}643 \approx 0{,}919\,\mathrm{m/s}$. ✓
@@ -147,7 +147,7 @@ $v_A = \omega_1 r$, $\omega_2 = \dfrac{v_A}{r_{PA}}$, $v_B = \omega_2 r_{PB}$; $
 4. **Preizkus s projekcijami** na $AB$ ($\vec{e}_{AB} \approx (0{,}976;\ -0{,}217)$): $\vec{v}_A = (-1{,}732;\ 1{,}0)\,\mathrm{m/s}$ da $-1{,}69 - 0{,}22 \approx -1{,}91\,\mathrm{m/s}$; $\vec{v}_B = (-1{,}954;\ 0)$ da $-1{,}954 \cdot 0{,}976 \approx -1{,}91\,\mathrm{m/s}$. ✓
 5. **Pospešek $A$.** Ročica se vrti enakomerno, zato ima $A$ le centripetalni pospešek proti $O$: $\omega_1^2 r = 400 \cdot 0{,}10\,\mathrm{m/s^2} = 40\,\mathrm{m/s^2}$, $\vec{a}_A = (-20;\ -34{,}64)\,\mathrm{m/s^2}$.
 6. **Enačba pospeškov.** Z $\vec{\alpha}_2 = \alpha_2\vec{k}$ je $\vec{\alpha}_2 \times \vec{r}_{AB} = (0{,}0866\,\alpha_2;\ 0{,}3905\,\alpha_2)$, $\omega_2^2 \approx 6{,}557\,\mathrm{s^{-2}}$ in $\omega_2^2\vec{r}_{AB} \approx (2{,}561;\ -0{,}568)\,\mathrm{m/s^2}$. Pospešek bata je vodoraven, $\vec{a}_B = (a_B;\ 0)$.
-7. Komponenta $y$: $0 = -34{,}64 + 0{,}3905\,\alpha_2 + 0{,}568$, zato $\alpha_2 = 34{,}07/0{,}3905\,\mathrm{s^{-2}} \approx 87{,}3\,\mathrm{s^{-2}}$ (pozitivna smer).
+7. Komponenta $y$: $0 = -34{,}64 + 0{,}3905\,\alpha_2 + 0{,}568$, zato $\alpha_2 = 34{,}073/0{,}39051\,\mathrm{s^{-2}} \approx 87{,}3\,\mathrm{s^{-2}}$ (pozitivna smer).
 8. Komponenta $x$: $a_B = -20 + 0{,}0866 \cdot 87{,}25 - 2{,}561\,\mathrm{m/s^2} \approx -20 + 7{,}56 - 2{,}56 = -15{,}0\,\mathrm{m/s^2}$.
 9. Odgovor: ojnica se vrti z $2{,}56\,\mathrm{s^{-1}}$ v smeri urinega kazalca, bat se giblje z $1{,}95\,\mathrm{m/s}$ proti $O$; kotni pospešek ojnice je $87{,}3\,\mathrm{s^{-2}}$ v pozitivni smeri (nasprotno od urinega kazalca, ojnica se torej vrti vse počasneje), pospešek bata $15{,}0\,\mathrm{m/s^2}$ proti $O$. Čeprav se ročica vrti enakomerno, se bat ne giblje enakomerno.
 
@@ -297,7 +297,7 @@ Lestev iz Primera 2 še enkrat, brez pola, le z vektorsko enačbo. Izhodišče v
 
 1. $\vec{r}_{AB} = (-3{,}83;\ 3{,}21)\,\mathrm{m}$.
 2. $\vec{\omega} \times \vec{r}_{AB} = (-3{,}21\,\omega;\ -3{,}83\,\omega)$.
-3. Komponenta $x$ enačbe $\vec{v}_B = \vec{v}_A + \vec{\omega} \times \vec{r}_{AB}$: $0 = 1{,}2 - 3{,}21\,\omega$, zato $\omega \approx 0{,}373\,\mathrm{s^{-1}}$ (pozitivna smer).
+3. Komponenta $x$ enačbe $\vec{v}_B = \vec{v}_A + \vec{\omega} \times \vec{r}_{AB}$: $0 = 1{,}2 - 3{,}214\,\omega$, zato $\omega \approx 0{,}373\,\mathrm{s^{-1}}$ (pozitivna smer).
 4. Komponenta $y$: $v_{By} = -3{,}83 \cdot 0{,}373\,\mathrm{m/s} \approx -1{,}43\,\mathrm{m/s}$, navzdol.
 5. Isti rezultat kot s polom: pol je le geometrijska bližnjica do iste enačbe.
 

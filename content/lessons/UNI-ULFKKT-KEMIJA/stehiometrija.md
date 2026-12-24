@@ -15,7 +15,7 @@ Iz enačbe $\mathrm{2\,H_2 + O_2 \to 2\,H_2O}$ hočeš izračunati, koliko kisik
 
 $$N = n\,N_\mathrm{A}.$$
 
-**2. Molska masa.** Molska masa $M$ je masa enega mola snovi, $M = m/n$, enota $\mathrm{g/mol}$. Številsko je enaka relativni molekulski masi $M_\mathrm{r}$, ki jo dobimo kot vsoto relativnih atomskih mas iz periodnega sistema. Za vodo: $M(\mathrm{H_2O}) = 2 \cdot 1{,}008 + 16{,}00 = 18{,}02\,\mathrm{g/mol}$. Najpogostejša pretvorba je
+**2. Molska masa.** Molska masa $M$ je masa enega mola snovi, $M = m/n$, enota $\mathrm{g/mol}$. Številsko je enaka relativni molekulski masi $M_\mathrm{r}$, ki jo dobimo kot vsoto relativnih atomskih mas iz periodnega sistema. Za vodo: $M(\mathrm{H_2O}) = 2 \cdot 1{,}008 + 16{,}00 \approx 18{,}02\,\mathrm{g/mol}$. Najpogostejša pretvorba je
 
 $$n = \frac{m}{M}.$$
 
@@ -95,7 +95,7 @@ $n = \dfrac{m}{M}$, $\quad n(\mathrm{CO_2}) = 6\,n(\mathrm{C_6H_{12}O_6})$, $\qu
 
 **Rešitev:**
 
-1. Molski masi: $M(\mathrm{C_6H_{12}O_6}) = 6 \cdot 12{,}01 + 12 \cdot 1{,}008 + 6 \cdot 16{,}00 = 180{,}16\,\mathrm{g/mol}$, $M(\mathrm{CO_2}) = 12{,}01 + 2 \cdot 16{,}00 = 44{,}01\,\mathrm{g/mol}$.
+1. Molski masi: $M(\mathrm{C_6H_{12}O_6}) = 6 \cdot 12{,}01 + 12 \cdot 1{,}008 + 6 \cdot 16{,}00 \approx 180{,}16\,\mathrm{g/mol}$, $M(\mathrm{CO_2}) = 12{,}01 + 2 \cdot 16{,}00 = 44{,}01\,\mathrm{g/mol}$.
 2. Množina glukoze (enačba povezuje množine, ne mase): $n = 45{,}0\,\mathrm{g} / 180{,}16\,\mathrm{g/mol} = 0{,}2498\,\mathrm{mol}$.
 3. Iz enačbe (koeficient $6$ pri $\mathrm{CO_2}$ proti $1$ pri glukozi): $n(\mathrm{CO_2}) = 6 \cdot 0{,}2498\,\mathrm{mol} = 1{,}499\,\mathrm{mol}$.
 4. Masa: $m(\mathrm{CO_2}) = 1{,}499\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 66{,}0\,\mathrm{g}$.
@@ -139,7 +139,7 @@ $n(\mathrm{C}) = n(\mathrm{CO_2})$, $\quad n(\mathrm{H}) = 2\,n(\mathrm{H_2O})$,
 3. Kisik kot razlika, ker je del kisika v produktih prišel iz zraka: $m(\mathrm{O}) = 0{,}2000 - 0{,}097\,29 - 0{,}016\,33 = 0{,}086\,38\,\mathrm{g}$, $n(\mathrm{O}) = 0{,}086\,38/16{,}00 = 0{,}005\,399\,\mathrm{mol}$.
 4. Delimo z najmanjšo množino ($0{,}005\,399$): $\mathrm{C} : \mathrm{H} : \mathrm{O} = 1{,}500 : 3{,}001 : 1{,}000$. Razmerje $1{,}5$ ni zaokrožitvena napaka, zato vse pomnožimo z $2$: $3 : 6 : 2$. Empirična formula je $\mathrm{C_3H_6O_2}$.
 5. Molska masa iz plinske enačbe (para se pri teh pogojih obnaša približno idealno): $M = \dfrac{0{,}250\,\mathrm{g} \cdot 8{,}314\,\mathrm{J/(mol\,K)} \cdot 373{,}15\,\mathrm{K}}{101{,}3 \cdot 10^3\,\mathrm{Pa} \cdot 1{,}034 \cdot 10^{-4}\,\mathrm{m^3}} \approx 74{,}0\,\mathrm{g/mol}$.
-6. $M(\mathrm{C_3H_6O_2}) = 3 \cdot 12{,}01 + 6 \cdot 1{,}008 + 2 \cdot 16{,}00 = 74{,}08\,\mathrm{g/mol}$, $k = 74{,}0/74{,}08 \approx 1$.
+6. $M(\mathrm{C_3H_6O_2}) = 3 \cdot 12{,}01 + 6 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 74{,}08\,\mathrm{g/mol}$, $k = 74{,}0/74{,}08 \approx 1$.
 7. Odgovor: empirična in molekulska formula sta enaki, $\mathrm{C_3H_6O_2}$ (npr. metil acetat ali etil formiat; sama formula izomerov ne loči).
 
 ### Primer 4 – zdaj ti
@@ -155,8 +155,8 @@ $n = \dfrac{m}{M}$, $\quad n(\mathrm{CO_2}) = 3\,n(\mathrm{C_3H_8})$, $\quad m =
 
 **Rešitev:**
 
-1. Molska masa (vsota atomskih mas po formuli): $M(\mathrm{C_3H_8}) = 3 \cdot 12{,}01 + 8 \cdot 1{,}008 = 44{,}09\,\mathrm{g/mol}$.
-2. Množina propana, ker enačba povezuje množine: $n = 220\,\mathrm{g} / 44{,}09\,\mathrm{g/mol} = 4{,}990\,\mathrm{mol}$.
+1. Molska masa (vsota atomskih mas po formuli): $M(\mathrm{C_3H_8}) = 3 \cdot 12{,}01 + 8 \cdot 1{,}008 \approx 44{,}09\,\mathrm{g/mol}$.
+2. Množina propana, ker enačba povezuje množine: $n = 220\,\mathrm{g} / 44{,}09\,\mathrm{g/mol} \approx 4{,}990\,\mathrm{mol}$.
 3. Iz enačbe (trije atomi C dajo tri molekule $\mathrm{CO_2}$): $n(\mathrm{CO_2}) = 3 \cdot 4{,}990\,\mathrm{mol} = 14{,}97\,\mathrm{mol}$.
 4. Maso $\mathrm{CO_2}$ izračunaj sam.
 
@@ -270,7 +270,7 @@ Koliko gramov vode nastane, če zmešamo $3{,}00\,\mathrm{g}$ vodika in $16{,}0\
 
 1. **Množini:** $n(\mathrm{H_2}) = 3{,}00/2{,}016 = 1{,}488\,\mathrm{mol}$, $n(\mathrm{O_2}) = 16{,}0/32{,}00 = 0{,}500\,\mathrm{mol}$.
 2. **Razmerji $n/\nu$:** vodik $1{,}488/2 = 0{,}744$, kisik $0{,}500/1 = 0{,}500$. Manjše je pri kisiku, zato je **kisik omejujoči**.
-3. **Produkt:** $n(\mathrm{H_2O}) = 2 \cdot 0{,}500 = 1{,}000\,\mathrm{mol}$, $m(\mathrm{H_2O}) = 18{,}02\,\mathrm{g}$.
+3. **Produkt:** $n(\mathrm{H_2O}) = 2 \cdot 0{,}500 = 1{,}000\,\mathrm{mol}$, $m(\mathrm{H_2O}) \approx 18{,}02\,\mathrm{g}$.
 4. **Presežek:** porabi se $2 \cdot 0{,}500 = 1{,}000\,\mathrm{mol}$ $\mathrm{H_2}$, ostane $0{,}488\,\mathrm{mol}$, kar je $0{,}488 \cdot 2{,}016 \approx 0{,}98\,\mathrm{g}$.
 5. **Preizkus z zakonom o ohranitvi mase:** pred reakcijo $3{,}00 + 16{,}0 = 19{,}0\,\mathrm{g}$, po reakciji $18{,}02 + 0{,}98 = 19{,}0\,\mathrm{g}$. Ujema se.
 

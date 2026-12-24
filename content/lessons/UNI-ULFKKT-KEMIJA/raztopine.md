@@ -149,7 +149,7 @@ $\Delta T_t = K_k\,b$, $b = \dfrac{n}{m(\text{topila})}$, $M = \dfrac{m}{n}$, $\
 4. Množina topljenca v osnovi: $n = 0{,}500\,\mathrm{mol/kg} \cdot 0{,}09524\,\mathrm{kg} = 0{,}04762\,\mathrm{mol}$.
 5. Molska masa: $M = \dfrac{4{,}76\,\mathrm{g}}{0{,}04762\,\mathrm{mol}} \approx 100\,\mathrm{g/mol}$.
 6. Zvišanje vrelišča (ista molalnost): $\Delta T_v = 0{,}512 \cdot 0{,}500\,\mathrm{K} = 0{,}256\,\mathrm{K}$, torej $t_v \approx 100{,}26\,^\circ\mathrm{C}$.
-7. Za osmozni tlak potrebujemo $c$, ne $b$. Prostornina osnove: $V = 100{,}0\,\mathrm{g} / 1{,}016\,\mathrm{g/mL} = 98{,}43\,\mathrm{mL}$, zato $c = 0{,}04762\,\mathrm{mol} / 0{,}09843\,\mathrm{L} = 0{,}4838\,\mathrm{mol/L} = 483{,}8\,\mathrm{mol/m^3}$.
+7. Za osmozni tlak potrebujemo $c$, ne $b$. Prostornina osnove: $V = 100{,}0\,\mathrm{g} / 1{,}016\,\mathrm{g/mL} \approx 98{,}43\,\mathrm{mL}$, zato $c = 0{,}04762\,\mathrm{mol} / 0{,}09843\,\mathrm{L} \approx 0{,}4838\,\mathrm{mol/L} = 483{,}8\,\mathrm{mol/m^3}$.
 8. $\Pi = 483{,}8\,\mathrm{mol/m^3} \cdot 8{,}314\,\mathrm{J/(mol\,K)} \cdot 298{,}15\,\mathrm{K} \approx 1{,}20 \cdot 10^6\,\mathrm{Pa}$.
 9. Odgovor: molska masa snovi je $100\,\mathrm{g/mol}$, raztopina vre pri približno $100{,}26\,^\circ\mathrm{C}$, njen osmozni tlak pri $25\,^\circ\mathrm{C}$ je okoli $1{,}20\,\mathrm{MPa}$. Znižanje tališča je več kot trikrat večje od zvišanja vrelišča, zato je krioskopija natančnejša metoda; $c$ in $b$ se tu razlikujeta že za okoli $3\,\%$.
 
@@ -211,10 +211,10 @@ V $100{,}0\,\mathrm{g}$ vode raztopimo $2{,}41\,\mathrm{g}$ magnezijevega sulfat
 
 **Rešitev:**
 
-1. Množina in molalnost: $n = 2{,}41/120{,}37\,\mathrm{mol} = 0{,}02002\,\mathrm{mol}$, $b = 0{,}02002\,\mathrm{mol}/0{,}1000\,\mathrm{kg} = 0{,}2002\,\mathrm{mol/kg}$.
+1. Množina in molalnost: $n = 2{,}41/120{,}37\,\mathrm{mol} \approx 0{,}02002\,\mathrm{mol}$, $b \approx 0{,}02002\,\mathrm{mol}/0{,}1000\,\mathrm{kg} \approx 0{,}2002\,\mathrm{mol/kg}$.
 2. Van 't Hoffov faktor: $i = \dfrac{\Delta T_t}{K_k b} = \dfrac{0{,}484}{1{,}86 \cdot 0{,}2002} \approx 1{,}30$.
 3. $\mathrm{MgSO_4}$ razpade na $\nu = 2$ iona, zato iz $i = 1 + \alpha(\nu - 1)$ sledi $\alpha = i - 1 \approx 0{,}30$. Dvakrat nabita iona tvorita veliko ionskih parov $\mathrm{Mg^{2+}SO_4^{2-}}$, zato je $i$ daleč od $2$.
-4. b) Za glukozo je $i = 1$: $b = 0{,}484/1{,}86\,\mathrm{mol/kg} = 0{,}2602\,\mathrm{mol/kg}$, $n = 0{,}02602\,\mathrm{mol}$, $m = 0{,}02602 \cdot 180{,}16\,\mathrm{g} \approx 4{,}69\,\mathrm{g}$.
+4. b) Za glukozo je $i = 1$: $b = 0{,}484/1{,}86\,\mathrm{mol/kg} \approx 0{,}2602\,\mathrm{mol/kg}$, $n = 0{,}02602\,\mathrm{mol}$, $m = 0{,}02602 \cdot 180{,}16\,\mathrm{g} \approx 4{,}69\,\mathrm{g}$.
 5. c) $c \approx 0{,}2002\,\mathrm{mol/L} = 200{,}2\,\mathrm{mol/m^3}$; $\Pi = i\,cRT = 1{,}30 \cdot 200{,}2 \cdot 8{,}314 \cdot 298{,}15\,\mathrm{Pa} \approx 6{,}45 \cdot 10^5\,\mathrm{Pa}$.
 6. Odgovor: $i \approx 1{,}30$, navidezna stopnja disociacije je okoli $0{,}30$; potrebujemo okoli $4{,}69\,\mathrm{g}$ glukoze; osmozni tlak je okoli $0{,}65\,\mathrm{MPa}$.
 
