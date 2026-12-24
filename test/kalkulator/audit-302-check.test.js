@@ -63,6 +63,22 @@ test("AUDIT-302: razpon pri zelo majhnih vrednostih ([1,9; 2,1]·10⁻¹² F)", 
   // pri e = 0 ostane majhna absolutna meja
   assert.equal(sodba({ value: 0 }, "0"), "correct");
   assert.equal(sodba({ value: 0 }, "0,0000000000001"), "correct");
+  // šum v plavajoči vejici pri rezultatu 0 (0,1 + 0,2 − 0,3, cos(π/2)): 0 ostane pravilno
+  assert.equal(sodba({ value: 0.1 + 0.2 - 0.3 }, "0"), "correct");
+  assert.equal(sodba({ value: Math.cos(Math.PI / 2) }, "0"), "correct");
+});
+
+test("AUDIT-302: pri zelo majhnih vrednostih ni lažnih namigov (predznak, 2-krat, 10-krat)", () => {
+  const F = { value: 2e-12, unit: "F", interval: [1.9e-12, 2.1e-12] };
+  const namig = (v) =>
+    checkAnswer({ type: "number", ...F }, v, { math: MATH, convert: true })
+      .mistake?.code ?? "";
+  for (const v of ["-3·10^-12 F", "3,05·10^-12 F", "5·10^-13 F", "0,9 pF"])
+    assert.equal(namig(v), "", v);
+  // pravi namigi ostanejo
+  assert.equal(namig("-2·10^-12 F"), "chk.sign");
+  assert.equal(namig("4·10^-12 F"), "chk.factor2Big");
+  assert.equal(namig("2·10^-11 F"), "chk.magnitudeBig");
 });
 
 test("AUDIT-302: pretvorjena vrednost v razponu je pravilna (153,4 cm v [1,50; 1,54] m)", () => {

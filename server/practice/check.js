@@ -234,9 +234,10 @@ function inInterval(ans, v) {
   return v >= iv[0] - eps && v <= iv[1] + eps;
 }
 
-// Dovoljeno odstopanje od točnega rezultata e: privzeto relativno 10⁻⁹ (pri e = 0 absolutno), da 0 F ni enako 2·10⁻¹² F;
+// Dovoljeno odstopanje od točnega rezultata e: privzeto relativno 10⁻⁹, da 0 F ni enako 2·10⁻¹² F; pri e = 0 ali šumu
+// |e| < 10⁻¹⁵ (0,1 + 0,2 − 0,3) absolutno 10⁻⁹;
 // avtorjeva ans.tolerance ostane kot prej (relativno nad 1, absolutno pod 1) (AUDIT-302)
-const dopusti = (ans, e) => (ans.tolerance ?? 1e-9) * (ans.tolerance == null && e !== 0 ? Math.abs(e) : Math.max(1, Math.abs(e)));
+const dopusti = (ans, e) => (ans.tolerance ?? 1e-9) * (ans.tolerance == null && Math.abs(e) >= 1e-15 ? Math.abs(e) : Math.max(1, Math.abs(e)));
 
 // Zaokroženi na d decimalk sta enaki (razlika je 0 ali vsaj 10⁻ᵈ); meja 10⁻⁹ je pri d ≥ 7 manjša, sicer je bilo pri
 // d = 13 enako 10⁻¹⁰ F in 2·10⁻¹² F (AUDIT-302)
@@ -568,7 +569,7 @@ function vidno(e, d, right) {
 // Vrne { mistake: { message, code?, params? } } ali {}.
 function near(v, target, p) {
   const step = 10 ** -Math.max(p.decimals, 0);
-  return Math.abs(v - target) <= Math.max(step * 0.51, 0.005 * Math.abs(target)) + 1e-12;
+  return Math.abs(v - target) <= Math.max(step * 0.51, 0.005 * Math.abs(target)) + 1e-9 * Math.abs(target); // brez absolutnih 10⁻¹² (AUDIT-302)
 }
 const MISTAKE_TEXT = {
   "chk.sign": "Velikost je prava, predznak pa ne. Preveri, ali je rezultat pozitiven ali negativen.",
