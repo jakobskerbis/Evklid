@@ -927,6 +927,7 @@ export function odpriModel(el, mod, opts = {}) {
             seznam.scrollIntoView?.({ block: "nearest" });
             document.addEventListener("pointerdown", zunaj, true);
           };
+          pocisti.push(() => zapri(false)); // model, zaprt z odprtim seznamom: poslušalec na dokumentu ga ne sme držati v pomnilniku
           sel.addEventListener("click", () => (seznam.hidden ? odpri() : zapri(false)));
           sel.addEventListener("keydown", (ev) => {
             if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); odpri(); }
@@ -1093,7 +1094,10 @@ export function odpriModel(el, mod, opts = {}) {
           namig.classList.add("skrit");
           if (naPlosci) namig.remove();
         };
-        if (!naPlosci) setTimeout(skrij, 9000);
+        if (!naPlosci) {
+          const cakaNamig = setTimeout(skrij, 9000);
+          pocisti.push(() => clearTimeout(cakaNamig));
+        }
         kit.canvas.addEventListener("pointerdown", skrij, { once: true });
         kit.canvas.addEventListener("wheel", skrij, { once: true, passive: true });
       }
@@ -1362,6 +1366,8 @@ export function odpriModel(el, mod, opts = {}) {
       matObrisa?.dispose();
       try {
         model?.dispose?.();
+        // InstancedMesh ima svoj poslušalec izrisovalnika: nesproščen primerek bi držal platno in ves pregledovalnik
+        model?.group?.traverse((o) => o.isInstancedMesh && o.dispose());
       } catch {}
       kit?.unici();
       el.replaceChildren();
