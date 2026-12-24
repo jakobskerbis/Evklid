@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -127,7 +127,7 @@ $$\sin z = \frac{e^{iz} - e^{-iz}}{2i}$$
 
 Obe funkciji sta celi, $(\sin z)' = \cos z$ in $(\cos z)' = -\sin z$. Adicijski izreki in $\sin^2z + \cos^2z = 1$ ostanejo.
 
-Enako razširimo hiperbolični funkciji, $\cosh z = \frac{e^z + e^{-z}}2$ in $\sinh z = \frac{e^z - e^{-z}}2$. Tudi ti sta celi. Iz definicij sledi $\cos(iy) = \cosh y$ in $\sin(iy) = i\sinh y$, zato je
+Enako razširimo hiperbolični funkciji, $\cosh z = \frac{e^z + e^{-z}}2$ in $\sinh z = \frac{e^z - e^{-z}}2$. Tudi ti sta celi. Iz definicij sledi $\cos(iy) = \cosh y$ in $\sin(iy) = i\sinh y$. Adicijski izrek za $\sin(x + iy)$ zato da
 
 $$\sin z = \sin x\cosh y + i\cos x\sinh y$$
 
@@ -185,7 +185,7 @@ $u_x = v_y$, $\quad u_y = -v_x$, $\quad f' = u_x + iv_x$
 
 ### Primer 2: pol digitalnega filtra
 
-Merilni signal vzorčimo na $T = 0{,}010\,\mathrm{s}$. Digitalni filter ima pol v $z_0 = 0{,}5i$. Zveza z zveznim časom je $z = e^{sT}$. Poišči vse $s$, ki dajo ta pol, in tistega z $|\operatorname{Im}s| < \frac\pi T$.
+Merilni signal vzorčimo na $T = 0{,}010\,\mathrm{s}$. Digitalni filter ima pol v $z_0 = 0{,}5i$; pol je točka, v kateri imenovalec prenosne funkcije filtra postane nič. Kompleksna krožna frekvenca $s$ opisuje isti odziv $e^{st}$ v zveznem času, zveza je $z = e^{sT}$. Poišči vse $s$, ki dajo ta pol, in tistega z $|\operatorname{Im}s| < \frac\pi T$.
 
 **Podatki:** $T = 0{,}010\,\mathrm{s}$, $e^{sT} = 0{,}5i$
 **Iščemo:** vse $s$ in glavno vrednost
@@ -329,7 +329,7 @@ Naj bo $D$ območje (odprta povezana množica) in $f = u + iv$ holomorfna na $D$
 
 Splošna gladka preslikava ravnine je kot raztegljiva folija: v okolici točke jo lahko v eno smer potegneš bolj kot v drugo, jo zasučeš ali prezrcališ. Majhen krogec postane elipsa. Za opis potrebuješ štiri neodvisna števila $u_x, u_y, v_x, v_y$.
 
-Holomorfna funkcija je kot povečava s fotokopirnim strojem na zasukanem papirju: vse smeri se raztegnejo enako in se zasučejo za isti kot. Zadoščata dve števili, povečava in kot, ki ju nosi $f'(z_0)$. Cauchy-Riemannovi enačbi sta natanko pogoja, ki iz štirih števil naredita dve. Konjugiranje $\bar z$ je zrcalo: razdalje ohrani, usmerjenost obrne, zato ni holomorfno.
+Holomorfna funkcija je kot povečava na fotokopirnem stroju, v katerega list položiš zasukan: vse smeri se raztegnejo enako in se zasučejo za isti kot. Zadoščata dve števili, povečava in kot, ki ju nosi $f'(z_0)$. Cauchy-Riemannovi enačbi sta natanko pogoja, ki iz štirih števil naredita dve. Konjugiranje $\bar z$ je zrcalo: razdalje ohrani, usmerjenost obrne, zato ni holomorfno.
 
 Meja analogije: kopirni stroj povečuje povsod enako, pri holomorfni funkciji pa se povečava in kot od točke do točke spreminjata. Pri $f'(z_0) = 0$ slika odpove. Funkcija $z^2$ v izhodišču kote podvoji.
 
@@ -349,7 +349,7 @@ $$\frac{\partial f}{\partial\bar z} = \frac12(f_x + if_y)$$
 
 - **Elektrotehnika in mehatronika.** Prenosna funkcija $H(s) = \frac1{1 + s\tau}$ je holomorfna povsod razen v polu $s = -\frac1\tau$. Lega polov pove, ali je sistem stabilen.
 - **Tokovi in polja.** Pri ravninskem toku idealne tekočine je $u$ potencial, $v$ pa tokovna funkcija. Pravokotni družini krivulj sta ekvipotencialne črte in tokovnice.
-- **Strojno računanje.** Kompleksni korak se uporablja pri optimizaciji oblik, na primer kril in lopatic, kjer so potrebni zelo natančni odvodi.
+- **Strojništvo in letalstvo.** Kompleksni korak se uporablja pri optimizaciji oblik, na primer kril in lopatic, kjer so potrebni zelo natančni odvodi.
 
 ## Preveri se
 

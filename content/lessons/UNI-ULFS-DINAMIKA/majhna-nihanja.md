@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -33,7 +33,7 @@ $$x_1 = \frac A2(\cos\omega_1t + \cos\omega_2t)$$
 
 $$x_2 = \frac A2(\cos\omega_1t - \cos\omega_2t)$$
 
-Vsoto in razliko kosinusov pretvorimo v produkt:
+Vsoto in razliko kosinusov pretvorimo v produkt. V njem nastopata polovična razlika in polovična vsota obeh frekvenc, $0{,}1$ in $3{,}1$ (v $\mathrm{s^{-1}}$):
 
 $$x_1 = A\cos(0{,}1\,t)\cos(3{,}1\,t)$$
 
@@ -98,7 +98,7 @@ $$T = \frac12\dot{\vec\eta}^{\,T}M\dot{\vec\eta}$$
 
 $$V = V_0 + \frac12\vec\eta^{\,T}K\vec\eta$$
 
-Tu je $M$ **masna matrika**, izračunana v ravnovesju, $K$ pa **togostna matrika** z elementi $K_{ij} = \frac{\partial^2V}{\partial q_i\partial q_j}$ v ravnovesju. Obe sta simetrični.
+Tu je $M$ **masna matrika**, izračunana v ravnovesju, $K$ pa **togostna matrika** z elementi $K_{ij} = \frac{\partial^2V}{\partial q_i\partial q_j}$ v ravnovesju. Obe sta simetrični. Zgornji indeks $T$ ob vektorju pomeni transponiranje, ne kinetične energije.
 
 Enačbe gibanja dajo **Lagrangeeve enačbe**. Za $L = T - V$ in vsako koordinato velja
 
@@ -116,7 +116,7 @@ Neničelni $\vec a$ obstaja natanko tedaj, ko je
 
 $$\det(K - \omega^2M) = 0$$
 
-**Izrek (lastni načini).** Naj bosta $M$ in $K$ realni simetrični matriki $n \times n$, $M$ pozitivno definitna, $K$ pozitivno semidefinitna. Potem velja:
+**Izrek (lastni načini).** Naj bosta $M$ in $K$ realni simetrični matriki $n \times n$, $M$ pozitivno definitna, $K$ pozitivno semidefinitna. (Pozitivno definitna pomeni $\vec a^{\,T}M\vec a > 0$ za vsak $\vec a \neq \vec 0$, pri semidefinitni je dovoljena tudi ničla.) Potem velja:
 
 1. vse rešitve $\lambda = \omega^2$ so realne in $\lambda \geq 0$; če je $K$ pozitivno definitna (dovolj za stabilno ravnovesje), je $\lambda > 0$;
 2. lastna vektorja $\vec a, \vec b$ z različnima $\lambda$ sta pravokotna glede na $M$: $\vec a^{\,T}M\vec b = 0$;
@@ -394,7 +394,14 @@ Kosa iz začetka lekcije, vzmet pa pripeta na sredini drogov. Raztezek je $\frac
 
 **Vsiljeno nihanje.** Sila $\vec F\cos\Omega t$ vzbuja $j$-ti način sorazmerno z $\vec a_j^{\,T}\vec F$. Če je ta produkt nič, pri $\Omega = \omega_j$ resonance ni. Sila v vozlu oblike torej tega načina ne vzbudi.
 
-**Meja približka.** Zanemarili smo višje člene. Pri nihalu z amplitudo $\varphi_0$ je pravi nihajni čas daljši za faktor približno $1 + \frac{\varphi_0^2}{16}$, kar je pri $0{,}14\,\mathrm{rad}$ le dobra desetinka odstotka.
+**Meja približka.** Zanemarili smo višje člene. Pri nihalu z amplitudo $\varphi_0$ je pravi nihajni čas daljši za faktor približno $1 + \frac{\varphi_0^2}{16}$, kar je pri $0{,}14\,\mathrm{rad}$ (največji kot v primeru 3) le dobra desetinka odstotka.
+
+## Drugače: Uporaba v stroki
+
+- **Strojništvo.** Pri modalni analizi konstrukcijo vzbudijo z merilnim kladivom ali stresalnikom in s pospeškomeri izmerijo odziv. Iz njega določijo lastne frekvence in oblike ter jih primerjajo z računskim modelom.
+- **Energetika.** Rotor vetrnice stolp vzbuja s frekvenco vrtenja in s frekvenco, s katero gredo lopatice mimo stolpa. Stolp zato načrtujejo tako, da njegova najnižja lastna frekvenca ni blizu nobeni od njiju.
+- **Mehatronika.** Motor in robotska roka, ki ju povezuje podajen reduktor, sta sistem dveh vztrajnosti kot v primeru 2. Neničelna lastna frekvenca omejuje, kako hitro sme krmilnik popravljati lego, ne da bi roka zanihala.
+- **Fizika molekul.** Pri $\mathrm{CO_2}$ simetrični vzdolžni način, pri katerem ogljik miruje, ne spreminja električnega dipolnega momenta, zato ne absorbira infrardeče svetlobe. Nesimetrični vzdolžni način jo absorbira. K učinku tople grede največ prispeva upogibni način, ki ga model samo z vzdolžnimi premiki ne zajame.
 
 ## Preveri se
 
