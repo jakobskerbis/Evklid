@@ -45,14 +45,15 @@ for (const [text, want, cond] of CASES)
     }
   });
 
-// neenačbe: a ≤ a velja v vsem območju, a < a nikjer; konstanta c: velja, če velja c op 0
+// neenačbe: a ≤ a velja v vsem območju, a < a nikjer; konstanta c: velja, če velja c op 0. Pri racionalnih
+// izrazih je območje v intervalih (ℝ brez ničel imenovalcev, AUDIT-271 ponovni pregled), drugje kot pogoj.
 const INEQ = [
   ["ln(x^2)<=2ln(x)", "R", "x > 0"],
-  ["1/(x-2)>=1/(x-2)", "R", "x \\ne 2"],
-  ["(x²−4)/(x−2)<=x+2", "R", "x \\ne 2"],
+  ["1/(x-2)>=1/(x-2)", "x \\in (-\\infty;\\,2) \\cup (2;\\,\\infty)", ""],
+  ["(x²−4)/(x−2)<=x+2", "x \\in (-\\infty;\\,2) \\cup (2;\\,\\infty)", ""],
   ["x/x<1", "0", ""],
   ["sqrt(x)<sqrt(x)", "0", ""],
-  ["x/x<2", "R", "x \\ne 0"],
+  ["x/x<2", "x \\in (-\\infty;\\,0) \\cup (0;\\,\\infty)", ""],
   ["x/x>2", "0", ""],
 ];
 for (const [text, want, cond] of INEQ)
@@ -62,7 +63,11 @@ for (const [text, want, cond] of INEQ)
     if (want === "R") {
       assert.equal(intervalsTex(r), "x \\in \\mathbb{R}");
       assert.equal(r.cond || "", cond);
-    } else assert.equal(intervalsTex(r), "x \\in \\varnothing");
+    } else if (want === "0") assert.equal(intervalsTex(r), "x \\in \\varnothing");
+    else {
+      assert.equal(intervalsTex(r), want);
+      assert.equal(r.cond || "", cond);
+    }
   });
 
 // navadne enačbe ostanejo, kot so bile
