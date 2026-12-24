@@ -4,7 +4,7 @@
 set -e
 S=$(cd "$(dirname "$0")" && pwd); O="$S/../../../public/3d/modeli/organi-3d"; export PYTHONPATH="$S"; mkdir -p "$1"; cd "$1"
 [ -f v200.npy ] || python3 "$S/prenesi.py" .
-for k in rezni polja sredina telo popravki foliji zile; do python3 "$S/$k.py" .; done
+for k in rezni polja sredina telo popravki foliji baza zile; do python3 "$S/$k.py" .; done
 for n in racunalnik telefon; do python3 "$S/mreza.py" . $n; done
 python3 "$S/tekstura.py" . racunalnik "$O/mozgani.glb"
 python3 "$S/tekstura.py" . telefon "$O/mozgani-telefon.glb"

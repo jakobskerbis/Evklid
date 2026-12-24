@@ -257,6 +257,117 @@ test("lekcije, mere in besedila: hipofiza ni del hipotalamusa, velikost se ujema
   assert.ok(!lek.includes("Opazi temnejšo skorjo ob površini"), "prerez teče po medpolobelni razpoki");
 });
 
+// Presek kosov z ravnino (os c, vrednost v, mm): usmerjene daljice v drugih dveh oseh. Ploščina po usmerjenih daljicah je
+// neodvisna od vrstnega reda; razmerje do izbočene ovojnice pove, ali je obris gladko okrogel (konice in zareze ga zmanjšajo).
+function presek(deli, c, v, f = () => true) {
+  const [a, b] = [0, 1, 2].filter((k) => k !== c), S = [];
+  for (const d of deli) for (let i = 0; i < d.idx.length; i += 3) {
+    const T = [0, 1, 2].map((k) => Array.from(d.p.subarray(d.idx[i + k] * 3, d.idx[i + k] * 3 + 3))), R = [];
+    for (let k = 0; k < 3; k++) {
+      const P = T[k], Q = T[(k + 1) % 3];
+      if (P[c] < v === Q[c] < v) continue;
+      const t = (v - P[c]) / (Q[c] - P[c]), X = [P[a] + t * (Q[a] - P[a]), P[b] + t * (Q[b] - P[b])];
+      if (P[c] < v) R[0] = X;
+      else R[1] = X;
+    }
+    if (R[0] && R[1] && f(R[0])) S.push(R);
+  }
+  return S;
+}
+const ploscina = (S) => Math.abs(S.reduce((s, [p, q]) => s + p[0] * q[1] - p[1] * q[0], 0) / 2);
+function ovojnica(S) {
+  const P = S.flat().sort((p, q) => p[0] - q[0] || p[1] - q[1]), kr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+  const pol = (T) => T.reduce((H, p) => { while (H.length > 1 && kr(H.at(-2), H.at(-1), p) <= 0) H.pop(); H.push(p); return H; }, []);
+  const H = [...pol(P).slice(0, -1), ...pol([...P].reverse()).slice(0, -1)];
+  return Math.abs(H.reduce((s, p, i) => { const q = H[(i + 1) % H.length]; return s + p[0] * q[1] - p[1] * q[0]; }, 0) / 2);
+}
+const sirina = (S, k) => razpon(S.flat().map((p) => [p[0], p[1], 0]), k);
+const zunaj = (deli, id) => deli.filter((d) => d.del === id && d.tkivo !== "rez");
+// Robovi kosov brez para (obod dela), zvarjeni po legi: [začetek, konec].
+function obod(deli) {
+  const id = new Map(), P = [], E = new Map();
+  for (const d of deli) {
+    const o = Array.from({ length: d.p.length / 3 }, (_, i) => { const p = Array.from(d.p.subarray(i * 3, i * 3 + 3)), k = p.map((x) => Math.round(x * 1e4)).join(); if (!id.has(k)) id.set(k, P.push(p) - 1); return id.get(k); });
+    for (let i = 0; i < d.idx.length; i += 3) for (let k = 0; k < 3; k++) { const a = o[d.idx[i + k]], b = o[d.idx[i + ((k + 1) % 3)]]; if (a !== b) E.set(`${a},${b}`, [a, b]); }
+  }
+  return { P, E: [...E.values()].filter(([a, b]) => !E.has(`${b},${a}`)) };
+}
+
+test("križišče vidnih živcev: gladek križ iz okroglih vrvic, spredaj raven okrogel rez, brez konic (računalnik in telefon)", async () => {
+  for (const f of DATOTEKE) {
+    const K = zunaj(await beri(f), "krizisce"), T = tocke(K), [zad, spr] = obseg(T, 2);
+    // živca pred križiščem: vsak presek je en sam izbočen, skoraj okrogel obris
+    for (const dz of [2.5, 4, 5.5]) for (const s of [-1, 1]) {
+      const S = presek(K, 2, spr - dz, (p) => p[0] * s > 0), r = ploscina(S) / ovojnica(S);
+      assert.ok(r > 0.95, `${f}: presek živca ${dz} mm za rezom ni okrogel (${r.toFixed(2)})`);
+      assert.ok(sirina(S, 0) > 4 && sirina(S, 0) < 6.2, `${f}: živec širok ${sirina(S, 0).toFixed(1)} mm (poševno)`);
+    }
+    // rez: ravna okrogla ploskev, vse točke pri koncu ležijo v eni ravnini (prej raztrgane konice)
+    for (const s of [-1, 1]) {
+      let A = 0;
+      const N = [0, 0, 0], C = [];
+      for (const d of K) trikotniki(d, (c, n) => { const a = Math.hypot(...n); if (c[0] * s > 0 && c[2] > spr - 4 && n[2] > 0.6 * a && n[1] < 0) { A += a / 2; for (let k = 0; k < 3; k++) N[k] += n[k]; C.push(c); } });
+      const l = Math.hypot(...N), h = C.map((c) => (c[0] * N[0] + c[1] * N[1] + c[2] * N[2]) / l), sr = h.reduce((a, b) => a + b, 0) / h.length;
+      assert.ok(A > 10 && A < 24, `${f}: prerezani konec ${A.toFixed(1)} mm²`);
+      assert.ok(Math.max(...h.map((x) => Math.abs(x - sr))) < 0.75, `${f}: rez živca ni raven`);
+    }
+    // križišče: najožji del križa; trakta segata nazaj ob možganska kraka, en sam kos, meja z drugimi deli šele za križiščem
+    let naj = Infinity;
+    for (let z = spr - 14; z < spr - 7; z += 0.5) naj = Math.min(naj, sirina(presek(K, 2, z), 0));
+    assert.ok(naj > 10.5 && naj < 15.5, `${f}: križišče široko ${naj.toFixed(1)} mm`);
+    assert.ok(spr - zad > 22, `${f}: živca s traktoma ${(spr - zad).toFixed(0)} mm spredaj–zadaj`);
+    const { P, E } = obod(K);
+    const pred = E.filter(([a, b]) => Math.max(P[a][2], P[b][2]) > spr - 8);
+    assert.equal(pred.length, 0, `${f}: živca se spredaj dotikata možganov (rob dela ${pred.length} robov)`);
+  }
+});
+
+test("hipofiza: 13 × 9 × 6 mm velika ovalna žleza na tankem peclju, brez reže po sredini", async () => {
+  for (const f of DATOTEKE) {
+    const H = zunaj(await beri(f), "hipofiza"), T = tocke(H), [dno] = obseg(T, 1), Z = T.filter((p) => p[1] < dno + 5);
+    assert.ok(Math.abs(razpon(Z, 0) - 13) < 1 && Math.abs(razpon(Z, 2) - 9) < 1, `${f}: ${razpon(Z, 0).toFixed(1)} × ${razpon(Z, 2).toFixed(1)} mm`);
+    for (const y of [1, 2, 3, 4.5]) { const S = presek(H, 1, dno + y), r = ploscina(S) / ovojnica(S); assert.ok(r > 0.96, `${f}: obris žleze ${y} mm nad dnom ${r.toFixed(2)}`); }
+    const p = presek(H, 1, dno + 8.5); // pecelj
+    assert.ok(sirina(p, 0) > 1.4 && sirina(p, 0) < 3 && sirina(p, 1) < 3, `${f}: pecelj ${sirina(p, 0).toFixed(1)} mm`);
+  }
+});
+
+test("vohalna betiča: ovalni vrvici, dvignjeni nad vijuge čelnega režnja (ne naslikana trakova)", async () => {
+  for (const f of DATOTEKE) {
+    const deli = await beri(f), z0 = obseg(tocke(zunaj(deli, "krizisce")), 2)[1] + 24.5, C = zunaj(deli, "celni");
+    for (const s of [-1, 1]) {
+      const S = presek(C, 2, z0, (p) => p[0] * s > 1 && p[0] * s < 13 && p[1] < -20).flat(), g = (a, b) => Math.min(...S.filter((p) => p[0] * s >= a && p[0] * s <= b).map((p) => p[1]));
+      const x = S.reduce((n, p) => (p[1] < n[1] ? p : n))[0] * s;
+      assert.ok(x > 3.5 && x < 8, `${f}: betič ${x.toFixed(1)} mm od sredine`);
+      assert.ok(g(x + 3.2, x + 4.2) - g(x - 1, x + 1) > 0.9, `${f}: betič dvignjen ${(g(x + 3.2, x + 4.2) - g(x - 1, x + 1)).toFixed(1)} mm`);
+    }
+  }
+});
+
+test("tretji prekat na rezu: medtalamični stik do 1 cm z gladkim robom, obod votline brez raztrganih zob", async () => {
+  for (const f of DATOTEKE) {
+    const rez = (await beri(f)).filter((d) => d.tkivo === "rez"), t = rez.filter((d) => d.del === "talamus"), { P, E } = obod(t), S = E.map(([a, b]) => [P[a].slice(1), P[b].slice(1)]);
+    const A = ploscina(S), L = Math.max(sirina(S, 0), sirina(S, 1));
+    assert.ok(A > 25 && A < 60 && L < 10.5, `${f}: stik ${A.toFixed(0)} mm², ${L.toFixed(1)} mm`);
+    assert.ok(A / ovojnica(S) > 0.95, `${f}: rob stika ${(A / ovojnica(S)).toFixed(2)}`);
+    // obod reza ob prekatu in pod forniksom: zaporedna robova se nikjer ne zlomita za več kot 75°
+    const o = obod(rez), naprej = new Map(o.E.map(([a, b]) => [a, b])), hip = obseg(tocke(rez.filter((d) => d.del === "hipofiza")), 1)[1], [z0, z1] = obseg(tocke(t), 2), zobje = [];
+    for (const [a, b] of o.E) {
+      const c = naprej.get(b), p = o.P[b];
+      if (c === undefined || p[1] < hip + 14 || p[2] < z0 - 3 || p[2] > z1 + 6 || p[1] > obseg(tocke(t), 1)[1] + 10) continue;
+      const u = [1, 2].map((k) => p[k] - o.P[a][k]), v = [1, 2].map((k) => o.P[c][k] - p[k]);
+      if ((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v)) < Math.cos((75 * Math.PI) / 180)) zobje.push(p.map((x) => +x.toFixed(1)));
+    }
+    assert.deepEqual(zobje, [], `${f}: zobje na robu prekata`);
+  }
+});
+
+test("dotik in masa: vsa tkiva se izbirajo po pravi mreži (naRezu), masa je v merah in podrobnostih enaka", () => {
+  for (const [k, t] of Object.entries(j.tkiva)) assert.equal(t.naRezu, true, k);
+  const masa = j.mere.find((m) => /kg/.test(m.vrednost)).vrednost.match(/\d,\d/g), bes = j.podrobnosti.odseki[0].besedilo.match(/(\d,\d) do (\d,\d) kilograma/);
+  assert.deepEqual(masa, bes.slice(1, 3));
+});
+
 test("velikost: računalnik ≤ 6 MB, telefon ≤ 1,9 MB, trikotniki v mozgani.json; stare slike reza niso več v paketu", async () => {
   for (const [f, k, meja] of [["mozgani.glb", "racunalnik", 6291456], ["mozgani-telefon.glb", "telefon", 1992294]]) {
     const b = fs.statSync(path.join(ORGANI, f)).size;

@@ -25,7 +25,10 @@ def odprtost(m, sr):
     return O
 
 
-def zgosti(O, P, leva): return np.stack([np.where(leva, b(P), a(P)) for a, b in O], 1)
+def zgosti(O, P, leva, N=None):
+    """Zasedenost celega telesa ali (medialna ploskev ohranjene poloble) samo leve strani; spodnja stran medmožganov in debla, ki
+    gleda navzdol (normale N), računa s celim telesom, da ob srednji črti ni svetlega šiva."""
+    w = np.asarray(leva, float); w = w if N is None else w * (1 - gl(-9, -12, P[:, 2]) * gl(16, 10, np.abs(P[:, 0])) * gl(0.75, 0.45, np.abs(N[:, 0]))); return np.stack([b(P) * w + a(P) * (1 - w) for a, b in O], 1)
 
 
 def senca(B): return np.clip(1 - 0.38 * gl(0.52, 0.95, B[:, 0]) - 0.42 * gl(0.52, 0.92, B[:, 1]) - 0.30 * gl(0.50, 0.90, B[:, 2]), 0.06, 1)
@@ -88,7 +91,7 @@ def main(m, naprava, izhod):
     o = np.cumsum([0] + [len(k["V"]) for k in K]); V, N, px, Tn = (np.vstack([k[q] for k in K]) for q in ("V", "N", "px", "T")); w = np.concatenate([k["w"] for k in K]); F = np.vstack([k["F"] + o[i] for i, k in enumerate(K)]); tkF = np.concatenate([np.full(len(k["F"]), i) for i, k in enumerate(K)])
     fid = np.full((W, W), -1, np.int64); bar = np.zeros((W, W, 2)); rastr(px, F, W, W, fid, bar); y, x = np.nonzero(fid >= 0); t = fid[y, x]; b1, b2 = bar[y, x].T; b0 = 1 - b1 - b2; ip = lambda A: A[F[t, 0]] * b0[:, None] + A[F[t, 1]] * b1[:, None] + A[F[t, 2]] * b2[:, None]; P = ip(V); n = e(ip(N)); print("pik", len(P), round(time.time() - t0), "s", flush=True)
     kos = tkF[t]; tk = np.array([osnova(k["tk"]) for k in K], object)[kos]; dl = np.array([k["del_"] for k in K], object)[kos]; leva = np.array([not k["tk"].endswith("-p") for k in K])[kos]; rez = tk == "rez"
-    B = zgosti(O, P, leva); Uh = visoke_normale(m); Q, nv = natancno(Uh, P, n); del Uh; jed = (tk == "bela") & np.isin(dl, slikanje.REZNJI); ne = rez | jed; nv[ne] = n[ne]; Q[ne] = P[ne]; print("normale", round(time.time() - t0), "s", flush=True)
+    B = zgosti(O, P, leva, n); Uh = visoke_normale(m); Q, nv = natancno(Uh, P, n); del Uh; jed = (tk == "bela") & np.isin(dl, slikanje.REZNJI); ne = rez | jed; nv[ne] = n[ne]; Q[ne] = P[ne]; print("normale", round(time.time() - t0), "s", flush=True)
     C, h, R, ao = slikanje.slikaj(m, Q, nv, tk, dl, leva, B, naprava); ao = np.where(rez | jed, 1.0, senca(B) * ao); print("slikano", round(time.time() - t0), "s", flush=True)
     # tangentni prostor: relief telesa + višina slikanega (žile, špranje folijev, snopi vlaken na rezu)
     Tg = ip(Tn); Ng = v_glb(n); Tg = e(Tg - Ng * (Tg * Ng).sum(1, keepdims=True)); Bg = np.cross(Ng, Tg) * w[F[t, 0]][:, None]; g = v_glb(nv); H = np.full((W, W), np.nan, np.float32); H[y, x] = h; hx = np.nan_to_num(0.5 * (np.roll(H, -1, 1) - np.roll(H, 1, 1))[y, x]); hy = np.nan_to_num(0.5 * (np.roll(H, -1, 0) - np.roll(H, 1, 0))[y, x])
@@ -103,7 +106,7 @@ def main(m, naprava, izhod):
     if os.environ.get("SHRANI"): [q.save(f"{m}/{naprava}-{i}.png") for q, i in zip(img, ("barva", "normala", "orm"))]
     for q, kv in zip(img, ns["kv"]): bb = io.BytesIO(); q.save(bb, "WEBP", quality=kv, method=5); webp.append(bb.getvalue())
     print("slike", [len(q) // 1024 for q in webp], "kB", round(time.time() - t0), "s", flush=True)
-    for k in K: lv = np.full(len(k["V"]), not k["tk"].endswith("-p")); k["ao"] = np.ones(len(k["V"])) if k["tk"] == "rez" or k["tk"].startswith("bela") and k["del_"] in slikanje.REZNJI else senca(zgosti(O, k["V"], lv))
+    for k in K: lv = np.full(len(k["V"]), not k["tk"].endswith("-p")); k["ao"] = np.ones(len(k["V"])) if k["tk"] == "rez" or k["tk"].startswith("bela") and k["del_"] in slikanje.REZNJI else senca(zgosti(O, k["V"], lv, k["N"]))
     zapisi(K, webp, izhod, W)
 
 

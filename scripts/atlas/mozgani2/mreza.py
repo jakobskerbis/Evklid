@@ -6,11 +6,11 @@ from scipy.ndimage import gaussian_filter as gf, map_coordinates
 from skimage.measure import marching_cubes
 from orodja import *
 from cisti import strni, napni, odprti, odpleti, porocilo
-from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza, otocki, reza_iz_ploskve, zgladi, TKIVO
+from deli import oznake_oglisc, polja_delov, deli_ploskve, deli_reza, otocki, reza_iz_ploskve, zgladi, pretin, TKIVO, VDOLB
 
 TU = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(TU, "..", "srce56"))
-import zapri
+import zapri, baza
 
 
 def nalozi(ime, pot):
@@ -25,13 +25,15 @@ def nalozi(ime, pot):
 
 
 OK = nalozi("oko2_mreza", os.path.join(TU, "..", "oko2", "mreza.py"))  # razrezi, normale, komponente_ploskev, zanke, vstavi_izpuscene, brez_ploscatih, vsili_robove
-CILJ = {"racunalnik": dict(telo=156000, rez=1.8, jedro=3000), "telefon": dict(telo=41500, rez=3.2, jedro=700)}
+CILJ = {"racunalnik": dict(telo=156000, rez=1.8, jedro=3000, baza=2.2), "telefon": dict(telo=41500, rez=3.2, jedro=700, baza=3.0)}
 
 
 class Srednja:
     """m(y, z) in odvoda."""
 
-    def __init__(self, m): s = np.load(f"{m}/sredina.npz"); self.M = s["M"]; self.o = s["o"]; self.h = float(s["h"]); self.W = s["W"]
+    def __init__(self, m):
+        s = np.load(f"{m}/sredina.npz"); self.o = s["o"]; self.h = float(s["h"]); self.W = s["W"]; n = s["M"].shape; zz, yy = np.meshgrid(self.o[1] + self.h * np.arange(n[0]), self.o[0] + self.h * np.arange(n[1]), indexing="ij")
+        self.M = s["M"] - VDOLB * pretin(np.c_[yy.ravel(), zz.ravel()]).reshape(n)  # prozorni pretin je na rezu ugreznjen
 
     def __call__(self, Y, Z): return map_coordinates(self.M, [(np.asarray(Z) - self.o[1]) / self.h, (np.asarray(Y) - self.o[0]) / self.h], order=1, mode="nearest").astype(float)
 
@@ -40,7 +42,7 @@ def telo_s_polom(m, d=20):
     """Telo 0,2 mm z dodanim pasom d vokslov zadaj: raster delov se konča pri y = −108 mm, levi zatilni pol pa sega ≈ 1 mm čez
     (v tem pasu je na posnetku samo tkivo pola in tekočina, zato zadošča prag). Vrne (T, izhodišče)."""
     from scipy.ndimage import binary_dilation
-    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200f.npy", mmap_mode="r"); V = np.load(f"{m}/v200.npy", mmap_mode="r"); A = np.load(f"{m}/v200-A.npy"); k = np.round((o - A[:, 3]) / h).astype(int); nz, ny, nx = T.shape; z0 = max(-k[2], 0); nz1 = min(nz, V.shape[0] - k[2])
+    p = np.load(f"{m}/polja-a.npz"); o = p["o"]; h = float(p["h"]); T = np.load(f"{m}/telo200b.npy", mmap_mode="r"); V = np.load(f"{m}/v200.npy", mmap_mode="r"); A = np.load(f"{m}/v200-A.npy"); k = np.round((o - A[:, 3]) / h).astype(int); nz, ny, nx = T.shape; z0 = max(-k[2], 0); nz1 = min(nz, V.shape[0] - k[2])
     S = np.zeros((nz, d, nx), np.uint8); S[z0:nz1] = V[k[2] + z0 : k[2] + nz1, k[1] - d : k[1], k[0] : k[0] + nx]; meja = np.asarray(T[:, 0]); prag = 0.5 * (np.median(np.asarray(V[k[2] + z0 : k[2] + nz1, k[1], k[0] : k[0] + nx])[meja[z0:nz1]]) + 45) if meja.any() else 255
     D = np.repeat(binary_dilation(meja, iterations=4)[:, None], d, 1) & (gf(S.astype(np.float32), 0.7) > prag)
     for y in range(d - 2, -1, -1): D[:, y] &= binary_dilation(D[:, y + 1], iterations=1)  # samo nadaljevanje pola
@@ -127,11 +129,11 @@ def jedro(m, U, sr, cilj):
 def main(m, naprava):
     t = time.time(); c = CILJ[naprava]; sr = Srednja(m); U = polje(m); X = U.os(); zz, yy = np.meshgrid(X[2], X[1], indexing="ij"); fi = X[0][None, None] - sr(yy, zz)[..., None]
     B2 = Raster(gf(U.D, 7).astype(np.float32), U.o, U.h); BL = Raster(gf(U.D * (fi < 0), 7).astype(np.float32), U.o, U.h)  # odprtost ploskve (σ 2,8 mm): celo telo in samo leva stran (prerez)
-    B3 = Raster(gf(U.D, 4).astype(np.float32), U.o, U.h)
+    VO = baza.nalozi_vohalne(m); B3 = Raster(gf(U.D, 4).astype(np.float32), U.o, U.h)
     V, F, _, _ = marching_cubes(U.D, 0.5, method="lewiner"); V = V[:, ::-1] * U.h + U.o; F = F[:, ::-1].astype(np.int64); print("polna", len(F), round(time.time() - t), "s", flush=True)
 
     def w(P):
-        L = P[:, 0] - sr(P[:, 1], P[:, 2]) < 0.3; b = np.where(L, np.minimum(BL(P), B2(P)), B2(P)); u = 1 - 0.94 * gl(0.50, 0.80, b); u *= np.where((P[:, 2] < 2) & (P[:, 1] < -38), 1.8, 1.0); u = np.where((np.abs(P[:, 0]) < 6) & (P[:, 1] > -47) & (P[:, 1] < 12) & (P[:, 2] > -45) & (P[:, 2] < 17), np.maximum(u, 1.0), u); return u ** 2 + 0.003
+        L = P[:, 0] - sr(P[:, 1], P[:, 2]) < 0.3; b = np.where(L, np.minimum(BL(P), B2(P)), B2(P)); u = 1 - 0.94 * gl(0.50, 0.80, b); u *= np.where((P[:, 2] < 2) & (P[:, 1] < -38), 1.8, 1.0); u = np.where((np.abs(P[:, 0]) < 6) & (P[:, 1] > -47) & (P[:, 1] < 12) & (P[:, 2] > -45) & (P[:, 2] < 17), np.maximum(u, 1.0), u); q = np.abs(P[:, 0]) < 24; q[q] = baza.blizina(P[q], VO) < 1.0; u = np.where(q, np.maximum(u, c["baza"]), u); return u ** 2 + 0.003
     V, F = poenostavi(V, F, w, c["telo"]); st = zapri.zvari(V, 0.006); F = zapri.popravi(V, st[F]); k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
     l = OK.komponente_ploskev(F); n = np.bincount(l); F = F[n[l] >= 200]; k, i = np.unique(F, return_inverse=True); V, F = V[k], i.reshape(-1, 3)
     nn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); q = V[F].mean(1); g = U.grad(q)

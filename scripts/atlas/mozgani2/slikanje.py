@@ -5,9 +5,11 @@ from scipy.ndimage import gaussian_filter as gf, grey_closing
 from orodja import *
 from sumi import sum3, SUM
 from telo import vir_kabla, kabel_koord, DOLZINA, CORD
-from popravki import dodano, cev1, elipsoid, HIPOFIZA, VODOVOD
-from deli import PRETIN, _razdalja
+from popravki import mamilarno, VODOVOD
+from baza import dodano, vohalni, nalozi_vohalne, konec_zivca, obris, prekat, stik, elipsoid, HIPOFIZA, ZIVEC
+from deli import PRETIN_G as PRETIN, VDOLB, pretin, _razdalja
 
+KONEC = ZIVEC[-1]
 # obris tretjega prekata v ravnini (y, z); četrti prekat in vodovod: popravki.VODOVOD
 TRETJI = np.array([(-23, -5), (-17, -4.5), (-10, -9.5), (-6.5, -14.5), (-2, -16.5), (1.5, -18.2), (5.4, -18.5), (5.6, -12), (4.9, -6), (2.2, -4.5), (0.2, 0), (-2, 6), (-6, 11), (-11, 14), (-17, 12.5), (-22, 9), (-25, 4), (-25, -1)], float)
 
@@ -21,12 +23,19 @@ BELA, SIVA = np.array([0.93, 0.875, 0.795]), np.array([0.70, 0.485, 0.425])
 
 def od_roba(m, P, d=0.7):
     """Točke ob robu reza premakni proti notranjosti (delni volumen ob tekočini bi dal svetel rob)."""
-    p = np.load(f"{m}/polja-a.npz"); T = np.load(f"{m}/telo200f.npy", mmap_mode="r"); lo = np.maximum(((P.min(0) - p["o"]) / 0.2).astype(int) - 9, 0); hi = np.minimum(((P.max(0) - p["o"]) / 0.2).astype(int) + 10, T.shape[::-1]); U = Raster(gf(T[lo[2] : hi[2], lo[1] : hi[1], lo[0] : hi[0]].astype(np.float32), 2.0), p["o"] + 0.2 * lo, 0.2)
+    p = np.load(f"{m}/polja-a.npz"); T = np.load(f"{m}/telo200b.npy", mmap_mode="r"); lo = np.maximum(((P.min(0) - p["o"]) / 0.2).astype(int) - 9, 0); hi = np.minimum(((P.max(0) - p["o"]) / 0.2).astype(int) + 10, T.shape[::-1]); U = Raster(gf(T[lo[2] : hi[2], lo[1] : hi[1], lo[0] : hi[0]].astype(np.float32), 2.0), p["o"] + 0.2 * lo, 0.2)
     u = U(P); g = U.grad(P, 0.2); g[:, 0] = 0; return P + e(g) * (d * gl(0.97, 0.55, u))[:, None]
 
 
+def od_prekata(P):
+    """Spodnji rob forniksa: barva iz notranjosti snopa (ob robu je na posnetku temna reža in žilni pletež)."""
+    f = lambda yz: -prekat(yz); q = np.flatnonzero((P[:, 1] > -26) & (P[:, 1] < 6) & (P[:, 2] > -5) & (P[:, 2] < 21) & (np.abs(P[:, 0]) < 2)); q = q[-stik(P[q, 1:]) < -1]; d = f(P[q, 1:]); q, d = q[d < 1.7], d[d < 1.7]; P = P.copy()
+    if len(q): yz = P[q, 1:]; g = np.stack([f(yz + v) - f(yz - v) for v in ([0.3, 0], [0, 0.3])], 1); P[q, 1:] += e(g) * (1.7 - d)[:, None]
+    return P
+
+
 def rez_barva(m, P, dl):
-    P0 = P; P = od_roba(m, P)
+    P0 = P; P = od_roba(m, P); P[:, 0] += VDOLB * pretin(P0[:, 1:]); P = od_prekata(P)
     M = np.load(f"{m}/pas100.npy", mmap_mode="r"); q = np.load(f"{m}/pas100-meta.npz"); o = q["A"][:, 3] + [0.1 * int(q["i0"]), 0, 0]; Q, s = vir_kabla(P); lo = np.maximum(((Q.min(0) - o) / 0.1).astype(int) - 12, 0); hi = np.minimum(((Q.max(0) - o) / 0.1).astype(int) + 13, M.shape[::-1])
     D = np.asarray(M[lo[2] : hi[2], lo[1] : hi[1], lo[0] : hi[0]]); f = Raster(D, o + 0.1 * lo, 0.1); I = f(Q) * 0.6 + 0.2 * (f(Q + [0.12, 0, 0]) + f(Q - [0.12, 0, 0]))  # drobna debelina rezine: manj šuma
     g = Raster(gf(D.astype(np.float32), [5, 5, 2]).astype(np.float32), f.o, 0.1)(Q); g2 = Raster(gf(D.astype(np.float32), [22, 22, 4]).astype(np.float32), f.o, 0.1)(Q); a = np.array([RAVNI.get(x, (105, 200))[0] for x in dl], float); b = np.array([RAVNI.get(x, (105, 200))[1] for x in dl], float)
@@ -41,7 +50,7 @@ def rez_barva(m, P, dl):
         w = (d[ime] < 0.25) & (k | bool(vse)); B = np.tile(np.array(b), (len(P), 1))
         if ime in ("hipofiza", "ceserika"): z1, z2, z3 = sum3(SUM, P0, 0.45, 3) - 0.5, sum3(SUM, P0, 1.3, 3) - 0.5, sum3(SUM, P0, 3.5, 3) - 0.5; B *= (1 + 0.16 * z1 + 0.22 * z2 + 0.14 * z3)[:, None]
         if ime == "hipofiza":  # prednji reženj rdečkast in zrnat, zadnji svetlejši z vlakni, med njima ozka špranja; na robu ovojnica
-            q = P0[:, 1] - 0.4 - 0.10 * (P0[:, 2] + 31.4) ** 2 + 0.9 * z3; B = mix(B, np.array([0.86, 0.73, 0.65]) * (1 + 0.08 * z1[:, None]), gl(0.35, -0.35, q)); B = mix(B, (0.56, 0.35, 0.31), 0.55 * np.exp(-((q / 0.16) ** 2))); B = mix(B, (0.83, 0.70, 0.63), 0.8 * gl(-0.45, -0.10, elipsoid(P0, *HIPOFIZA)))
+            q = P0[:, 1] - HIPOFIZA[0][1] + 1.7 - 0.10 * (P0[:, 2] - HIPOFIZA[0][2]) ** 2 + 0.9 * z3; B = mix(B, np.array([0.86, 0.73, 0.65]) * (1 + 0.08 * z1[:, None]), gl(0.35, -0.35, q)); B = mix(B, (0.56, 0.35, 0.31), 0.55 * np.exp(-((q / 0.16) ** 2))); B = mix(B, (0.83, 0.70, 0.63), 0.8 * gl(-0.45, -0.10, elipsoid(P0, *HIPOFIZA)))
         if ime == "ceserika": B = mix(B, (0.90, 0.85, 0.77), 0.8 * gl(0.17, 0.27, z2 + 0.4 * z1)); B = mix(B, (0.55, 0.37, 0.33), 0.5 * gl(0.14, 0.26, -z2)); B = mix(B, (0.82, 0.67, 0.60), 0.8 * gl(-0.5, -0.1, d[ime]))  # drobna apnena zrna, režnjiči, ovojnica
         C[w] = (B * sum_)[w]; pot = np.where(w, 0, pot); r = np.where(w, 0, r); t = np.where(w, 0.5, t)
     # zapolnjena slepa jamica med mostom in srednjimi možgani (popravki.zapri): na posnetku so tam žile in ovojnice, zato enakomerna barva
@@ -57,6 +66,14 @@ def konec(c, P):
     if not q.any(): return
     x, n = np.abs(x[q]) / CORD[0], n[q] / CORD[1]; se = lambda a, b, r: np.hypot(x - np.clip(((x - a[0]) * (b[0] - a[0]) + (n - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2), 0, 1) * (b[0] - a[0]) - a[0], n - np.clip(((x - a[0]) * (b[0] - a[0]) + (n - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2), 0, 1) * (b[1] - a[1]) - a[1]) - r
     d = np.minimum(np.minimum(se((0, 0.02), (0.28, 0.05), 0.10), se((0.28, 0.05), (0.36, 0.42), 0.15)), se((0.28, 0.05), (0.42, -0.62), 0.09)); c[q] = mix(np.tile(BELA, (q.sum(), 1)), SIVA, gl(0.04, -0.04, d))
+
+
+def baza(m, P, tk, dl, C, h, R, ao, r, s1):
+    """Dodana telesa na spodnji strani: raven rez živca s svetlejšimi snopi in ovojnico, hipofiza z rdečkastim prednjim in
+    svetlejšim zadnjim režnjem, vohalni progi z betičema (barva in senca ob njih). Žilice čez nje ne tečejo."""
+    q = np.flatnonzero((np.abs(P[:, 0]) < 16) & (P[:, 1] > 6) & (P[:, 1] < 52) & (P[:, 2] < -14) & np.isin(tk, ["skorja", "deblo", "medmozgani"])); d = vohalni(P[q], nalozi_vohalne(m)); w = gl(0.50, 0.22, d); C[q] *= (1 - 0.45 * gl(1.6, 0.3, d) * (1 - w))[:, None]; b = np.array([0.90, 0.815, 0.715]) - np.array([0.02, 0.05, 0.05]) * gl(36, 40, P[q, 1])[:, None]; C[q] += (b * r[q, None] - C[q]) * (0.96 * w)[:, None]; h[q] *= 1 - w; R[q] += (0.45 - R[q]) * w; ao[q] *= 1 - 0.25 * gl(1.4, 0.3, d) * (1 - w)
+    q = np.flatnonzero((dl == "krizisce") & (tk != "rez")); k = gl(-0.45, -0.20, konec_zivca(P[q])) * (P[q, 1] > 12); rob = np.hypot(*(lambda K: (np.abs(P[q, 0]) - K[0], (P[q, 1] - K[1]) * 0.45 - (P[q, 2] - K[2]) * 0.89))(KONEC)); c = np.array([0.955, 0.905, 0.80]) * (0.94 + 0.12 * s1[q])[:, None]; c = mix(c, (0.70, 0.52, 0.45), 0.85 * gl(1.75, 2.05, rob)); C[q] += (c - C[q]) * k[:, None]
+    q = np.flatnonzero((dl == "hipofiza") & (tk != "rez")); z = P[q, 2]; y = P[q, 1] - HIPOFIZA[0][1] + 0.022 * P[q, 0] ** 2; zl = gl(-26.6, -28.2, z); c = mix(np.tile([0.83, 0.62, 0.54], (len(q), 1)), (0.765, 0.515, 0.445), zl); c = mix(c, (0.85, 0.68, 0.59), 0.7 * zl * gl(1.15, 0.75, np.hypot(P[q, 0] / 4.6, (y + 4.6) / 3.0))); C[q] = c * (r[q] * (0.95 + 0.10 * s1[q]))[:, None]
 
 
 def slikaj(m, P, N, tk, dl, leva, B, naprava):
@@ -81,12 +98,11 @@ def slikaj(m, P, N, tk, dl, leva, B, naprava):
         a = I(P[q] - 0.6 * N[q]); c = np.tile([0.80, 0.625, 0.56], (q.sum(), 1)); c = mix(c, (0.89, 0.79, 0.70), 0.6 * gl(150, 100, a)); c = mix(c, (0.55, 0.33, 0.29), 0.7 * br[q]); c *= (1 + 0.10 * (s3[q] - 0.5) + 0.05 * (s1[q] - 0.5))[:, None]; C[q] = c; R[q] = 0.45
     q = (tk == "rez") & ~np.isin(dl, REZNJI)
     if q.any(): C[q], h[q], _ = rez_barva(m, P[q], dl[q]); R[q] = 0.55
-    bela = np.array([0.915, 0.85, 0.77]); r = (1 + 0.07 * (s3 - 0.5))[:, None]; V = np.load(f"{m}/vohalni.npy"); q = (P[:, 1] > 6) & (P[:, 1] < 52) & (np.abs(P[:, 0]) < 14) & (P[:, 2] < -14) & (tk != "rez")  # vohalni progi in betiča, mamilarni telesci
-    if q.any(): w = np.zeros(n); w[q] = 0.92 * gl(0.45, 0.20, np.minimum(*(cev1(P[q], [(c[:3], c[3]) for c in L]) for L in V))); C = C + (np.array([0.90, 0.80, 0.70]) * r - C) * (w * (1 - 0.2 * gl(36, 39, P[:, 1])))[:, None]; h *= 1 - w
+    bela = np.array([0.915, 0.85, 0.77]); r = (1 + 0.07 * (s3 - 0.5))[:, None]
     q = (tk == "medmozgani") & (P[:, 2] < -12)
-    if q.any(): w = np.zeros(n); w[q] = gl(0.6, 0.0, dodano(P[q])["mamilarno"]); C = C + (bela * r - C) * 0.85 * w[:, None]
+    if q.any(): w = np.zeros(n); w[q] = gl(0.6, 0.0, mamilarno(P[q])); C = C + (bela * r - C) * 0.85 * w[:, None]
     # stene prekatov (ependim): hladnejši, temnejši odtenek, da se votlina loči od rezne ploskve (barva je risba, ne posnetek)
     q = (tk != "rez") & (np.abs(P[:, 0]) < 13) & (P[:, 1] > -54) & (P[:, 1] < 8) & (P[:, 2] > -50) & (P[:, 2] < 16)
-    if q.any(): w = np.zeros(n); a3, a4 = _razdalja(TRETJI, P[q][:, 1:]), _razdalja(np.array(VODOVOD, float), P[q][:, 1:]); x = np.abs(P[q][:, 0]); w[q] = np.maximum(gl(-0.6, 0.5, a3) * gl(7, 4.5, x), gl(-0.8, 0.4, a4) * gl(12.5, 9, x)); C = C + (np.array([0.45, 0.46, 0.55]) * r - C) * 0.54 * w[:, None]; R = R - 0.10 * w
+    if q.any(): w = np.zeros(n); a3, a4 = _razdalja(obris(TRETJI), P[q][:, 1:]), _razdalja(np.array(VODOVOD, float), P[q][:, 1:]); x = np.abs(P[q][:, 0]); w[q] = np.maximum(gl(-0.6, 0.5, a3) * gl(7, 4.5, x), gl(-0.8, 0.4, a4) * gl(12.5, 9, x)); C = C + (np.array([0.45, 0.46, 0.55]) * r - C) * 0.54 * w[:, None]; R = R - 0.10 * w
     if os.path.exists(f"{m}/zile.npz") and not os.environ.get("BREZ_ZIL"): import zile; zile.narisi(m, P, tk, leva, C, h, R, naprava)
-    return np.clip(C, 0, 1), h, np.clip(R, 0.08, 1), ao
+    baza(m, P, tk, dl, C, h, R, ao, r[:, 0], s1); return np.clip(C, 0, 1), h, np.clip(R, 0.08, 1), ao

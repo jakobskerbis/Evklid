@@ -6,8 +6,9 @@ from tekstura import v_glb, MERILO
 
 VIR = ("Ena zaprta ploskev iz posnetka 7T MRI celih človeških možganov z ločljivostjo 0,1 mm (Edlow in sod. 2019, OpenNeuro ds002179, CC0): skorja, mali možgani, deblo, "
        "medmožgani, žuljevo telo in barva reza; režnji po FreeSurferjevih oznakah 16 oseb (fMRIPrep, OpenNeuro ds000001, CC0). Dodano po anatomskih merah: ravna vratna hrbtenjača "
-       "pod podaljšano hrbtenjačo, gladka češerika, hipofiza s pecljem, dopolnjena vidna živca, vohalni progi z betičema in mamilarni telesci, žleb na mostu, narisane površinske "
-       "žilice in hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene; gradnja scripts/atlas/mozgani2")
+       "pod podaljšano hrbtenjačo, gladka češerika, hipofiza s pecljem, "
+       "vidna živca s križiščem in traktoma (potek po posnetku, okrogel presek), vohalni progi z betičema in mamilarni telesci, žleb na mostu, narisane površinske "
+       "žilice in hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene; stena tretjega prekata je zglajena in med stisnjenima talamusoma razprta, zato je stik med njima prikazan le tam, kjer je na posnetku zares zraščen (≈ 10 × 5 mm); gradnja scripts/atlas/mozgani2")
 TOCKE = dict(celni=dict(celota=(-54, 28, 18)), temenski=dict(celota=(-56, -45, 44)), senceni=dict(celota=(-68, -20, -12)), zatilni=dict(celota=(-34, -92, -2)), mali=dict(celota=(-42, -66, -44), prerez=(0, -59, -23)),
              deblo=dict(celota=(-7, -43, -66), prerez=(0, -23, -36)), zuljevo=dict(prerez=(0, 2, 24)), forniks=dict(prerez=(0, 17, 10)), hipofiza=dict(prerez=(0, 3.5, -31.4)), cesarika=dict(prerez=(0, -28.6, 0.6)), talamus=dict(prerez=(0, -13, 6)), hipotalamus=dict(prerez=(-3, -2, -9)), limbicni=dict(prerez=(-4, 6, 34)))
 
@@ -26,6 +27,7 @@ def main(izhod, rac, tel, m):
           "bela": dict(barva="#ead9c6", lak=0.14, lakHrap=0.5, **skupno), "medmozgani": dict(barva="#cfa394", lak=0.14, lakHrap=0.5, **skupno)}
     for k in list(TK): TK[k + "-p"] = dict(TK[k])
     TK["rez"] = dict(barva="#e6d6c4", lak=0.10, lakHrap=0.55, sijaj=0.03, rob=0.0, spekular=0.5, aoPbr=0.0, aoTekstura=0.0, zrno=0, relief=0)
+    for t in TK.values(): t["naRezu"] = True  # tap po pravi mreži: groba mreža je na rezu zamenjala tanke dele (forniks, pretin, komisure)
     sre = lambda q: [round(float(x), 4) for x in (lambda X: (X.max(0) + X.min(0)) / 2)(np.vstack([v_glb(k["V"][k["F"][q(k)]].reshape(-1, 3)) for k in K])) * MERILO / 1000]  # središče vidnega (vrtenje v prerezu okoli ohranjene poloble)
     sc = sre(lambda k: k["tk"] != "rez"); sp = sre(lambda k: ~np.char.endswith(k["tk"].astype(str), "-p")); sp[0] = round(sp[0] * 0.8, 4); sp[1] = round(sp[1] - 0.002, 4)
     izh = dict(organ="mozgani", vir=VIR, tkiva=TK, deli=deli,

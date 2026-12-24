@@ -13,6 +13,12 @@ VRH = [(95, 480), (100, 360), (140, 270), (195, 225), (235, 185), (300, 150), (4
 RAZMIK = [(920, 500), (850, 400), (720, 338), (600, 312), (480, 330), (380, 390), (330, 470)]
 ZULJ = zx(VRH + RAZMIK + [(312, 535), (240, 568), (140, 560)])
 PRETIN = zx([(1262, 652), (1330, 625), (1400, 580), (1400, 510), (1330, 420), (1230, 330), (1120, 265), (980, 215), (850, 192), (740, 205), (780, 262), (860, 310), (930, 370), (990, 450), (1035, 550), (1058, 652)])  # prozorni pretin med žuljevim telesom in forniksom
+def _obli(P, krogov=2):
+    for _ in range(krogov): N = np.roll(P, -1, 0); P = np.stack([0.75 * P + 0.25 * N, 0.25 * P + 0.75 * N], 1).reshape(-1, 2)
+    return P
+
+
+PRETIN_G = _obli(PRETIN)  # zaobljen obris
 # forniks s prozornim pretinom: zgoraj temna špranja pod žuljevim telesom in zgornji rob pretina, spodaj razmik do stropa 3. prekata
 SVOD = zx([(400, 352), (392, 312), (440, 283), (500, 262), (600, 243), (700, 232), (740, 205), (850, 192), (980, 215), (1120, 265), (1230, 330), (1330, 420), (1400, 510), (1400, 580), (1330, 625), (1262, 657), (1100, 664), (1062, 668), (1040, 745), (1005, 742), (985, 660), (965, 610)] + RAZMIK[:-1])
 TALAM = np.vstack([zx([(330, 470), (380, 390), (480, 330), (600, 312), (720, 338), (850, 400), (920, 500), (965, 610)]), px([(850, 585), (770, 592), (690, 612), (612, 628), (603, 575), (560, 592), (505, 582), (500, 530)])])
@@ -75,20 +81,25 @@ def _razdalja(p, yz):
     return np.where(Path(p).contains_points(yz), d, -d)
 
 
-PECELJ_Z = -20.0  # meja med dnom hipotalamusa in hipofiznim pecljem (z, mm)
+PECELJ_Z = -19.6  # meja med dnom hipotalamusa in hipofiznim pecljem (z, mm)
 GLOBINA = dict(zuljevo=9.0, forniks=9.0, talamus=8.0, hipotalamus=7.0)
+VDOLB = 0.8  # za toliko (mm) je na rezu ugreznjen prozorni pretin: tanka opna med debelima snopoma žuljevega telesa in forniksa
+
+
+def pretin(yz): return gl(0.1, 1.1, _razdalja(PRETIN_G, yz))
 
 
 def polje_krizisca(P):
-    """Križišče, vidna živca in začetek trakta: ob telesu cevi iz popravki.py (+ znotraj)."""
-    from popravki import cev, ZIVEC, TRAKT
-    return 1.1 - np.minimum(np.minimum(cev(P, ZIVEC), cev(P, TRAKT)), cev(P, [ZIVEC[-1], ((18.0, 27.0, -33.0), 2.4)]))
+    """Križišče, vidna živca in trakta: tesno ob gladkem telesu iz baza.py (+ znotraj)."""
+    from baza import krizisce
+    return 0.42 - krizisce(P)
 
 
 def polja_zlez(P):
-    """Hipofiza s pecljem (pod dnom hipotalamusa) in češerika: ob telesih iz popravki.py (+ znotraj)."""
-    from popravki import cev, elipsoid, ceserika, PECELJ, HIPOFIZA
-    return np.minimum(0.55 - np.minimum(cev(P, PECELJ), elipsoid(P, *HIPOFIZA)), PECELJ_Z - P[:, 2]), 0.45 - ceserika(P)
+    """Hipofiza s pecljem (pod dnom hipotalamusa) in češerika: ob telesih iz baza.py in popravki.py (+ znotraj)."""
+    from baza import hipofiza
+    from popravki import ceserika
+    return np.minimum(0.55 - hipofiza(P), PECELJ_Z - P[:, 2]), 0.45 - ceserika(P)
 
 
 def polja_delov(P, sr):
@@ -109,7 +120,8 @@ def deli_reza(C, meje=False):
     """Del za točke rezne ploskve; meje=True: točke na mejah delov (za triangulacijo)."""
     if meje:
         T = []
-        for p in (ZULJ, SVOD, TALAM, HIPO, MALI, np.array([[-2.5, PECELJ_Z], [1.5, PECELJ_Z]])): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.45); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
+        c = PRETIN_G.mean(0); noter = PRETIN_G + 1.2 * e(c - PRETIN_G)  # ob robu ugreznjenega pretina dve vrsti točk
+        for p in (ZULJ, SVOD, TALAM, HIPO, MALI, PRETIN_G, noter, np.array([[-3.5, PECELJ_Z], [0.0, PECELJ_Z]])): q = np.vstack([p, p[:1]]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; t = np.arange(0, s[-1], 0.45); T.append(np.c_[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])])
         return np.vstack(T)
     yz = C[:, 1:]; d = np.full(len(C), "deblo", object); ob = np.where(yz[:, 1] > -9, 6.3, 8.8); d[(yz[:, 1] > 2) | (yz[:, 0] > ob)] = "limbicni"; d[(yz[:, 0] > -2.5) & (yz[:, 0] <= ob) & (yz[:, 1] <= 2)] = "hipotalamus"; d[_v["mali"].contains_points(yz)] = "mali"
     for k in RAZR[:4]: d[_v[k].contains_points(yz)] = k

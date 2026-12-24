@@ -1,6 +1,6 @@
 {
  "organ": "mozgani",
- "vir": "Ena zaprta ploskev iz posnetka 7T MRI celih človeških možganov z ločljivostjo 0,1 mm (Edlow in sod. 2019, OpenNeuro ds002179, CC0): skorja, mali možgani, deblo, medmožgani, žuljevo telo in barva reza; režnji po FreeSurferjevih oznakah 16 oseb (fMRIPrep, OpenNeuro ds000001, CC0). Dodano po anatomskih merah: ravna vratna hrbtenjača pod podaljšano hrbtenjačo, gladka češerika, hipofiza s pecljem, dopolnjena vidna živca, vohalni progi z betičema in mamilarni telesci, žleb na mostu, narisane površinske žilice in hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene; gradnja scripts/atlas/mozgani2",
+ "vir": "Ena zaprta ploskev iz posnetka 7T MRI celih človeških možganov z ločljivostjo 0,1 mm (Edlow in sod. 2019, OpenNeuro ds002179, CC0): skorja, mali možgani, deblo, medmožgani, žuljevo telo in barva reza; režnji po FreeSurferjevih oznakah 16 oseb (fMRIPrep, OpenNeuro ds000001, CC0). Dodano po anatomskih merah: ravna vratna hrbtenjača pod podaljšano hrbtenjačo, gladka češerika, hipofiza s pecljem, vidna živca s križiščem in traktoma (potek po posnetku, okrogel presek), vohalni progi z betičema in mamilarni telesci, žleb na mostu, narisane površinske žilice in hladnejši odtenek sten možganskih prekatov; brazde spodnjega čelnega režnja so poudarjene; stena tretjega prekata je zglajena in med stisnjenima talamusoma razprta, zato je stik med njima prikazan le tam, kjer je na posnetku zares zraščen (≈ 10 × 5 mm); gradnja scripts/atlas/mozgani2",
  "tkiva": {
   "skorja": {
    "barva": "#d9a79a",
@@ -13,7 +13,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "mali": {
    "barva": "#c4917f",
@@ -26,7 +27,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "deblo": {
    "barva": "#dfbba7",
@@ -39,7 +41,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "bela": {
    "barva": "#ead9c6",
@@ -52,7 +55,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "medmozgani": {
    "barva": "#cfa394",
@@ -65,7 +69,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "skorja-p": {
    "barva": "#d9a79a",
@@ -78,7 +83,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "mali-p": {
    "barva": "#c4917f",
@@ -91,7 +97,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "deblo-p": {
    "barva": "#dfbba7",
@@ -104,7 +111,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "bela-p": {
    "barva": "#ead9c6",
@@ -117,7 +125,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "medmozgani-p": {
    "barva": "#cfa394",
@@ -130,7 +139,8 @@
    "aoTekstura": 0.9,
    "spekular": 0.6,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   },
   "rez": {
    "barva": "#e6d6c4",
@@ -142,7 +152,8 @@
    "aoPbr": 0.0,
    "aoTekstura": 0.0,
    "zrno": 0,
-   "relief": 0
+   "relief": 0,
+   "naRezu": true
   }
  },
  "deli": [
@@ -164,9 +175,9 @@
    ],
    "tocke": {
     "celota": [
-     0.05191,
-     0.01628,
-     0.02487
+     0.05178,
+     0.01589,
+     0.02479
     ]
    }
   },
@@ -187,9 +198,9 @@
    ],
    "tocke": {
     "celota": [
-     0.05132,
-     0.03917,
-     -0.04197
+     0.0521,
+     0.03871,
+     -0.04181
     ]
    }
   },
@@ -210,9 +221,9 @@
    ],
    "tocke": {
     "celota": [
-     0.06289,
-     -0.01049,
-     -0.01794
+     0.06275,
+     -0.01091,
+     -0.01787
     ]
    }
   },
@@ -233,9 +244,9 @@
    ],
    "tocke": {
     "celota": [
-     0.03112,
-     -0.00243,
-     -0.08659
+     0.03211,
+     -0.00302,
+     -0.08595
     ]
    }
   },
@@ -255,9 +266,9 @@
    ],
    "tocke": {
     "prerez": [
-     0.00105,
-     0.03119,
-     0.00473
+     0.00098,
+     0.0309,
+     0.00483
     ]
    }
   },
@@ -290,14 +301,14 @@
    ],
    "tocke": {
     "celota": [
-     0.0429,
-     -0.04388,
+     0.04262,
+     -0.04387,
      -0.06298
     ],
     "prerez": [
      -0.0,
-     -0.02143,
-     -0.05364
+     -0.02144,
+     -0.05366
     ]
    }
   },
@@ -316,14 +327,14 @@
    ],
    "tocke": {
     "celota": [
-     0.006,
-     -0.06077,
-     -0.03937
+     0.00598,
+     -0.06083,
+     -0.03936
     ],
     "prerez": [
      -0.0,
      -0.033,
-     -0.02141
+     -0.02144
     ]
    }
   },
@@ -344,7 +355,7 @@
     "prerez": [
      -0.0,
      0.02153,
-     0.00255
+     0.00252
     ]
    }
   },
@@ -363,9 +374,9 @@
    ],
    "tocke": {
     "prerez": [
-     -0.0,
-     0.0094,
-     0.01604
+     0.00062,
+     0.00937,
+     0.01579
     ]
    }
   },
@@ -385,8 +396,8 @@
    "tocke": {
     "prerez": [
      -0.0,
-     0.00501,
-     -0.01233
+     0.00551,
+     -0.01256
     ]
    }
   },
@@ -405,9 +416,9 @@
    ],
    "tocke": {
     "prerez": [
-     0.00162,
-     -0.00771,
-     -0.0024
+     0.0016,
+     -0.00789,
+     -0.00239
     ]
    }
   },
@@ -431,9 +442,9 @@
    ],
    "tocke": {
     "prerez": [
-     5e-05,
-     -0.0291,
-     0.00309
+     0.0001,
+     -0.02868,
+     0.00274
     ]
    }
   },
@@ -454,7 +465,7 @@
     "prerez": [
      -0.0,
      5e-05,
-     -0.02637
+     -0.0264
     ]
    }
   },
@@ -499,7 +510,7 @@
    "okvir": {
     "sredisce": [
      -0.0001,
-     0.0034,
+     0.0033,
      -0.0152
     ],
     "polmer": 1.02
@@ -542,7 +553,7 @@
   "odseki": [
    {
     "naslov": "Zgradba",
-    "besedilo": "Možgani odraslega človeka tehtajo okoli 1,3 do 1,4 kilograma. Sestavljajo jih veliki možgani, mali možgani in možgansko deblo. Veliki možgani imajo levo in desno poloblo, ki ju povezuje žuljevo telo. Površino pokriva možganska skorja iz sive možganovine, debela le 2 do 4 milimetre in nagubana v vijuge in brazde; pod njo je bela možganovina iz živčnih vlaken. Vsaka polobla ima čelni, temenski, senčni in zatilni reženj."
+    "besedilo": "Možgani odraslega človeka tehtajo okoli 1,2 do 1,4 kilograma. Sestavljajo jih veliki možgani, mali možgani in možgansko deblo. Veliki možgani imajo levo in desno poloblo, ki ju povezuje žuljevo telo. Površino pokriva možganska skorja iz sive možganovine, debela le 2 do 4 milimetre in nagubana v vijuge in brazde; pod njo je bela možganovina iz živčnih vlaken. Vsaka polobla ima čelni, temenski, senčni in zatilni reženj."
    },
    {
     "naslov": "Delovanje",
@@ -564,8 +575,8 @@
  },
  "velikost": 0.2678,
  "trikotniki": {
-  "racunalnik": 181934,
-  "telefon": 52705
+  "racunalnik": 181317,
+  "telefon": 52263
  },
  "luci": [
   {
