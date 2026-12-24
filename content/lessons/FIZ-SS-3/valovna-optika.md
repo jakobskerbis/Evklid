@@ -26,7 +26,7 @@ V prvi vrstici se napovedi ujemata, v ostalih ne. To so trije pojavi valovne opt
 
 **2. Uklon.** Zvok slišiš izza odprtih vrat, čeprav govorca ne vidiš. Zvok ima valovno dolžino okoli metra, podobno širini vrat, zato se za vrati razširi na vse strani. Temu rečemo **uklon**: valovanje se za robom ali odprtino širi tudi v območje, ki bi bilo po ravnih črtah v senci. Svetloba ima okoli milijonkrat krajšo valovno dolžino, zato se opazno ukloni šele na reži, široki manj kot milimeter.
 
-Kot $\varphi$ merimo od prvotne smeri svetlobe. Pri reži s širino $b$ je v smeri $\varphi_1$ prvi temni pas ob osrednjem svetlem pasu. Velja enačba:
+Kot $\varphi$ merimo od prvotne smeri svetlobe. Pri reži s širino $b$ je v smeri $\varphi_1$ prvi temni pas ob osrednjem svetlem pasu. Za $\lambda \le b$ velja enačba:
 
 $$\sin\varphi_1 = \frac{\lambda}{b}$$
 
@@ -102,9 +102,9 @@ $d \sin\varphi = N\lambda$, torej $\sin\varphi_N = \dfrac{N\lambda}{d}$
 
 **Rešitev:**
 
-1. Za $N = 1$: $\sin\varphi_1 = \dfrac{0{,}65\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}406$, torej $\varphi_1 = 24{,}0^\circ$.
-2. Za $N = 2$: $\sin\varphi_2 = \dfrac{1{,}30\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}8125$, torej $\varphi_2 = 54{,}3^\circ$.
-3. Za $N = 3$ bi bil $\sin\varphi_3 = 1{,}22$. Sinus ne more biti večji od $1$, zato tretjega reda ni.
+1. Za $N = 1$: $\sin\varphi_1 = \dfrac{0{,}65\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} \approx 0{,}406$, torej $\varphi_1 \approx 24{,}0^\circ$.
+2. Za $N = 2$: $\sin\varphi_2 = \dfrac{1{,}30\,\mathrm{\mu m}}{1{,}6\,\mathrm{\mu m}} = 0{,}8125$, torej $\varphi_2 \approx 54{,}3^\circ$.
+3. Za $N = 3$ bi bil $\sin\varphi_3 \approx 1{,}22$. Sinus ne more biti večji od $1$, zato tretjega reda ni.
 4. Odgovor: ojačitve so pri $24{,}0^\circ$ in $54{,}3^\circ$; na vsako stran od osrednje vidimo po dve.
 
 ### Primer 3 (težji): telefon in sončna očala
@@ -196,7 +196,7 @@ Polna in črtkana črta vodita od vsake reže do istega svetlega pasu. Črtkana 
 + $3{,}9\,\mathrm{mm}$
 > $\Delta x = \dfrac{\lambda L}{d} = \dfrac{520\cdot10^{-9}\,\mathrm{m} \cdot 1{,}5\,\mathrm{m}}{0{,}20\cdot10^{-3}\,\mathrm{m}} = 3{,}9\,\mathrm{mm}$.
 
-? Učenka računa ojačitve za mrežico s $500$ režami na milimeter in svetlobo $600\,\mathrm{nm}$. (1) $d = \dfrac{1\,\mathrm{mm}}{500} = 2{,}0\,\mathrm{\mu m}$. (2) $\sin\varphi_1 = \dfrac{\lambda}{d} = 0{,}30$. (3) $\varphi_1 = 17{,}5^\circ$. (4) Za $N = 4$ je $\sin\varphi_4 = 1{,}2$, zato vidimo po štiri ojačitve na vsako stran. Kje je napaka?
+? Učenka računa ojačitve za mrežico s $500$ režami na milimeter in svetlobo $600\,\mathrm{nm}$. (1) $d = \dfrac{1\,\mathrm{mm}}{500} = 2{,}0\,\mathrm{\mu m}$. (2) $\sin\varphi_1 = \dfrac{\lambda}{d} = 0{,}30$. (3) $\varphi_1 \approx 17{,}5^\circ$. (4) Za $N = 4$ je $\sin\varphi_4 = 1{,}2$, zato vidimo po štiri ojačitve na vsako stran. Kje je napaka?
 - v koraku (1)
 ~ Pri $500$ režah na milimeter je razmik res $\dfrac{1}{500}\,\mathrm{mm} = 2{,}0\,\mathrm{\mu m}$.
 - v koraku (2)
@@ -228,7 +228,7 @@ Polna in črtkana črta vodita od vsake reže do istega svetlega pasu. Črtkana 
 = 3
 ~ 3,85 | Red ojačitve je celo število. Vzemi največje celo $N$, pri katerem je $\dfrac{N\lambda}{d} \le 1$.
 ~ 4 | Pri $N = 4$ bi bil $\sin\varphi = 1{,}04 > 1$, zato četrtega reda ni.
-> $d = \dfrac{1\,\mathrm{mm}}{400} = 2{,}5\,\mathrm{\mu m}$. Iz $\dfrac{N\lambda}{d} \le 1$ sledi $N \le \dfrac{2{,}5\cdot10^{-6}\,\mathrm{m}}{6{,}5\cdot10^{-7}\,\mathrm{m}} = 3{,}85$, torej je najvišji red $N = 3$.
+> $d = \dfrac{1\,\mathrm{mm}}{400} = 2{,}5\,\mathrm{\mu m}$. Iz $\dfrac{N\lambda}{d} \le 1$ sledi $N \le \dfrac{2{,}5\cdot10^{-6}\,\mathrm{m}}{6{,}5\cdot10^{-7}\,\mathrm{m}} \approx 3{,}85$, torej je najvišji red $N = 3$.
 
 ? Nepolarizirana svetloba z jakostjo $80\,\mathrm{W/m^2}$ gre skozi dva polarizatorja. Njuni prepustni smeri oklepata $60^\circ$. Kolikšna jakost pride skozi oba?
 = 10 W/m² | 0,1
