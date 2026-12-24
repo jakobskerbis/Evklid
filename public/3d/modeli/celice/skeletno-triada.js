@@ -38,7 +38,7 @@ export function prikazTriada(THREE, V, T, { hi, B, krc }) {
   const premakni = (x, m, vrsta, s) => (vrsta ? m + ((x - m) * ((L0 * s) / 2 - POLA - CIST)) / (POL_I - CIST) / s : m + (x - m) / s);
   function sestavi(geos, material) {
     const A = geos.flatMap((g) => Array.from(g.userData.m)), g = zdruzi(geos), p0 = g.attributes.position.array.slice();
-    krci.push((s) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, premakni(p0[i * 3], A[i * 2], A[i * 2 + 1], s)); p.needsUpdate = true; });
+    krci.push((s) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, premakni(p0[i * 3], A[i * 2], A[i * 2 + 1], s)); p.needsUpdate = true; g.computeBoundingSphere(); g.boundingBox = null; });
     return new THREE.Mesh(g, material);
   }
 

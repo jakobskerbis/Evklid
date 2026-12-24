@@ -483,9 +483,9 @@ export function zgradi(THREE, ctx = {}) {
   const nadzor = [
     { tip: "drsnik", id: "turgor", oznaka: "Turgor", min: 0, max: 1, korak: 0.01, vrednost: tau, ob: (v) => { const t = Math.min(1, Math.max(0, +v)); if (t !== tau) { tau = t; posodobi(); } } },
     { tip: "izpis", id: "reza", oznaka: "Reža", vrednost: () => { const w = Z.st.w; return w < 0.5 ? "zaprta (večina K⁺ je zunaj zapiralk)" : `${w < 4 ? "priprta" : "odprta"}, široka ≈ ${w.toFixed(1).replace(".", ",")} µm`; } },
-    { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Košček lista"], ["cela", "Samo povrhnjica"]], vrednost: "prerez", ob: (v) => { prerez = v !== "cela"; for (const m of GOBASTO) m.visible = prerez; } },
+    { tip: "izbira", id: "prikaz", oznaka: "Prikaz", moznosti: [["prerez", "Košček lista"], ["povrhnjica", "Samo povrhnjica"]], vrednost: "prerez", ob: (v) => { prerez = v !== "povrhnjica"; for (const m of GOBASTO) m.visible = prerez; } },
   ];
-  if (ctx.zacetek?.prikaz) { nadzor[2].vrednost = ctx.zacetek.prikaz === "cela" ? "cela" : "prerez"; nadzor[2].ob(nadzor[2].vrednost); }
+  if (ctx.zacetek?.prikaz) { nadzor[2].vrednost = ctx.zacetek.prikaz === "povrhnjica" ? "povrhnjica" : "prerez"; nadzor[2].ob(nadzor[2].vrednost); }
 
   // ---------- skupni videz ----------
   const rf = (o) => ({ ...o, rf: o.rf / ENOTA, k: o.k / ENOTA, ...(o.f ? { f: o.f / ENOTA } : {}) }); // geometrija je v µm

@@ -255,7 +255,7 @@ export function prikazVlakno(THREE, V, T, { hi, B, krc }) {
   G.add(srM, tM, porM);
   krci.push(() => { for (const t of [pTex, sosTex, srTex]) t.userData.osvezi(); });
   // ob krčenju ostane meja pasov A in I enako daleč od sredine sarkomere: x' = m + (x − m) / s (skupina se skrči za s)
-  for (const x of [tM, porM]) { const g = x.geometry, p0 = g.attributes.position.array.slice(), m = g.attributes.m.array; g.deleteAttribute("m"); krci.push((s) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, m[i] + (p0[i * 3] - m[i]) / s); p.needsUpdate = true; }); }
+  for (const x of [tM, porM]) { const g = x.geometry, p0 = g.attributes.position.array.slice(), m = g.attributes.m.array; g.deleteAttribute("m"); krci.push((s) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, m[i] + (p0[i * 3] - m[i]) / s); p.needsUpdate = true; g.computeBoundingSphere(); g.boundingBox = null; }); }
 
   // ---------- glikogen: zrnca med miofibrilami ----------
   const glT = [];

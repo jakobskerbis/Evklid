@@ -161,7 +161,7 @@ test("3D zapiralka: povrhnjica se tesno prilega zapiralkama, gobasto tkivo se do
 test("3D zapiralka: pogledi, točke delov, meje in sprostitev pomnilnika", { skip }, async () => {
   for (const [kakovost, meja] of [["visoka", 350000], ["nizka", 60000]]) {
     const { THREE, r, p } = await zgradi(0.85, kakovost), a = new THREE.Vector3(), M = new THREE.Matrix4();
-    for (const prikaz of ["prerez", "cela"]) for (const t of STANJA) {
+    for (const prikaz of ["prerez", "povrhnjica"]) for (const t of STANJA) {
       r.nadzor[0].ob(t); r.nadzor.find((x) => x.id === "prikaz").ob(prikaz); r.group.updateMatrixWorld(true);
       const m = izmeri(r.group); assert.ok(m.tri <= meja && m.klici <= 60 && m.polmer <= 1.1, JSON.stringify(m));
       assert.equal(r.deli.some((d) => d.id === "gobasto-tkivo"), prikaz === "prerez");
@@ -178,4 +178,11 @@ test("3D zapiralka: pogledi, točke delov, meje in sprostitev pomnilnika", { ski
     const vse = new Set(), prost = new Set(); r.group.traverse((x) => { for (const y of [x.geometry, x.material, x.isInstancedMesh ? x : null]) if (y) { vse.add(y); y.addEventListener("dispose", () => prost.add(y)); } });
     r.dispose(); assert.equal([...vse].filter((x) => !prost.has(x)).length, 0, "dispose ne sprosti vsega");
   }
+});
+
+test("listna reža: stara povezava prikaz=cela še vedno odpre cel košček lista", { skip }, async () => {
+  const { r } = await zgradi(0.85, "nizka", { prikaz: "cela" });
+  assert.equal(r.nadzor.find((x) => x.id === "prikaz").vrednost, "prerez");
+  assert.ok(r.deli.some((d) => d.id === "gobasto-tkivo"));
+  r.dispose();
 });

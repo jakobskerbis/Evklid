@@ -791,7 +791,6 @@ export function zgradi(THREE, ctx = {}) {
     okvir: ({ pokoncno } = {}) => ({ sredisce: [0, pokoncno ? 0.12 : 0, 0], polmer: prikaz === "prerez" ? (pokoncno ? 0.82 : 0.85) : pokoncno ? 0.92 : 1 }),
     pogled: () => (prikaz === "cela" ? [-0.3, 0.5, 0.81] : prikaz === "vrh" ? [-0.2, 0.22, 0.95] : [-0.3, 0.27, 0.91]),
     get merilo() { return prikaz === "vrh" ? { m: 2e-6 / vrh.s, oznaka: "4,2 µm" } : info.merilo; },
-    povzetek: () => "", // pregledovalnik ob njem po vsaki spremembi osveži merilo
     korak(t, dt) {
       if (!gib) return false;
       group.rotation.y = Math.sin(t * 0.15) * 0.04;

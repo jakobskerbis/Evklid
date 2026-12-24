@@ -194,3 +194,21 @@ test("skeletno vlakno: dispose sprosti vse prikaze, barve učbenika veljajo tudi
   assert.ok(skupaj.size > 100); r.dispose();
   assert.equal(cakajo.size, 0, `nesproščeno: ${[...cakajo].map((x) => x.type || x.constructor.name).join(", ")}`);
 });
+
+test("skeletno vlakno: meja za dotik zajame vsa oglišča tudi po krčenju", { skip }, async () => {
+  const { r, n } = await zgradi("nizka");
+  const p = new THREE.Vector3();
+  for (const k of POGLEDI) {
+    n("pogled").ob(k);
+    for (const o of r.deli.flatMap((d) => d.meshes)) if (o.isMesh && !o.isInstancedMesh) o.geometry.computeBoundingSphere(); // kot jo izračuna prvi dotik
+    for (const krc of [1, 0]) {
+      n("krcenje").ob(krc);
+      for (const d of r.deli) for (const o of d.meshes) {
+        const s = o.isMesh && !o.isInstancedMesh && o.geometry.boundingSphere, a = o.geometry.attributes.position;
+        if (!s) continue;
+        for (let i = 0; i < a.count; i++) assert.ok(p.fromBufferAttribute(a, i).distanceTo(s.center) <= s.radius + 1e-4, `${k}/${d.id}: oglišče zunaj meje (krčenje ${krc})`);
+      }
+    }
+  }
+  r.dispose();
+});
