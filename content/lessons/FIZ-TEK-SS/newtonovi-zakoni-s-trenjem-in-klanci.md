@@ -104,7 +104,7 @@ Pogoj mirovanja $\tan\alpha \le k_\mathrm{l}$; pri drsenju $a = g\,(\sin\alpha -
 
 1. Primerjamo: $\tan 25^\circ \approx 0{,}466$, kar je več od $k_\mathrm{l} = 0{,}40$. Lepenje kovčka ne zadrži, zato zdrsne.
 2. Komponenti: $\sin 25^\circ \approx 0{,}4226$ in $\cos 25^\circ \approx 0{,}9063$.
-3. Pospešek: $a = 9{,}81 \cdot (0{,}4226 - 0{,}30 \cdot 0{,}9063) = 1{,}48\,\mathrm{m/s^2}$. Masa se ne pojavi, ker sta obe sili sorazmerni z njo.
+3. Pospešek: $a = 9{,}81 \cdot (0{,}4226 - 0{,}30 \cdot 0{,}9063) \approx 1{,}48\,\mathrm{m/s^2}$. Masa se ne pojavi, ker sta obe sili sorazmerni z njo.
 4. Odgovor: kovček zdrsne s pospeškom približno $1{,}5\,\mathrm{m/s^2}$.
 
 ### Primer 2: tovorna žičnica do planinske koče
@@ -120,7 +120,7 @@ $m_2 g - F_\mathrm{v} = m_2 a$ in $F_\mathrm{v} - m_1 g\sin\alpha - k_\mathrm{tr
 
 **Rešitev:**
 
-1. Smer: utež vleče s silo $m_2 g = 29{,}43\,\mathrm{N}$. Zaboju vzdolž pobočja nasprotujeta $m_1 g\sin\alpha = 19{,}62\,\mathrm{N}$ in trenje $k_\mathrm{tr} m_1 g\cos\alpha = 6{,}80\,\mathrm{N}$, skupaj $26{,}42\,\mathrm{N}$. Utež je močnejša, zato gre zaboj navzgor in trenje nanj kaže navzdol.
+1. Smer: utež vleče s silo $m_2 g = 29{,}43\,\mathrm{N}$. Zaboju vzdolž pobočja nasprotujeta $m_1 g\sin\alpha = 19{,}62\,\mathrm{N}$ in trenje $k_\mathrm{tr} m_1 g\cos\alpha \approx 6{,}80\,\mathrm{N}$, skupaj $26{,}42\,\mathrm{N}$. Utež je močnejša, zato gre zaboj navzgor in trenje nanj kaže navzdol.
 2. Enačbi seštejemo, sila vrvi se odšteje: $(m_1 + m_2)\,a = 29{,}43\,\mathrm{N} - 26{,}42\,\mathrm{N} = 3{,}01\,\mathrm{N}$.
 3. $a = \dfrac{3{,}01\,\mathrm{N}}{7{,}0\,\mathrm{kg}} = 0{,}43\,\mathrm{m/s^2}$.
 4. Sila vrvi iz enačbe za utež: $F_\mathrm{v} = m_2\,(g - a) = 3{,}0 \cdot (9{,}81 - 0{,}43) = 28{,}14\,\mathrm{N}$.
@@ -143,7 +143,7 @@ Pojemek $a = g\,(k_\mathrm{tr}\cos\alpha - \sin\alpha)$, nato $v_0^2 = 2as$
 **Rešitev:**
 
 1. Kot iz naklona: $\alpha = \arctan 0{,}12 \approx 6{,}84^\circ$, zato $\sin\alpha \approx 0{,}1191$ in $\cos\alpha \approx 0{,}9929$.
-2. Trenje kaže navzgor in avto ustavlja, komponenta teže vzdolž ceste pa ga žene naprej. Pojemek je razlika: $a = 9{,}81 \cdot (0{,}70 \cdot 0{,}9929 - 0{,}1191) = 5{,}65\,\mathrm{m/s^2}$.
+2. Trenje kaže navzgor in avto ustavlja, komponenta teže vzdolž ceste pa ga žene naprej. Pojemek je razlika: $a = 9{,}81 \cdot (0{,}70 \cdot 0{,}9929 - 0{,}1191) \approx 5{,}65\,\mathrm{m/s^2}$.
 3. Gibanje je enakomerno pojemajoče do mirovanja, zato velja $v_0^2 = 2as$.
 4. Izračunaj sam $v_0$ in ga pretvori v km/h.
 
@@ -186,12 +186,12 @@ Kvader z maso $2{,}0\,\mathrm{kg}$ leži na klancu z $\alpha = 30^\circ$, $k_\ma
 
 1. Teža: $F_\mathrm{g} = 2{,}0 \cdot 9{,}81 = 19{,}62\,\mathrm{N}$.
 2. Vzdolž klanca: $19{,}62 \cdot \sin 30^\circ = 19{,}62 \cdot 0{,}5 = 9{,}81\,\mathrm{N}$.
-3. Pravokotno: $F_\mathrm{N} = 19{,}62 \cdot \cos 30^\circ = 19{,}62 \cdot 0{,}866 = 16{,}99\,\mathrm{N}$.
-4. Največje lepenje: $0{,}5 \cdot 16{,}99 = 8{,}50\,\mathrm{N}$. To je manj kot $9{,}81\,\mathrm{N}$, zato kvader zdrsne.
-5. Trenje med drsenjem: $0{,}4 \cdot 16{,}99 = 6{,}80\,\mathrm{N}$.
-6. Rezultanta: $9{,}81 - 6{,}80 = 3{,}01\,\mathrm{N}$, pospešek $3{,}01 / 2{,}0 = 1{,}51\,\mathrm{m/s^2}$.
+3. Pravokotno: $F_\mathrm{N} = 19{,}62 \cdot \cos 30^\circ \approx 19{,}62 \cdot 0{,}866 \approx 16{,}99\,\mathrm{N}$.
+4. Največje lepenje: $0{,}5 \cdot 16{,}99 \approx 8{,}50\,\mathrm{N}$. To je manj kot $9{,}81\,\mathrm{N}$, zato kvader zdrsne.
+5. Trenje med drsenjem: $0{,}4 \cdot 16{,}99 \approx 6{,}80\,\mathrm{N}$.
+6. Rezultanta: $9{,}81 - 6{,}80 = 3{,}01\,\mathrm{N}$, pospešek $3{,}01 / 2{,}0 \approx 1{,}51\,\mathrm{m/s^2}$.
 
-Kontrola s formulo: $9{,}81 \cdot (0{,}5 - 0{,}4 \cdot 0{,}866) = 1{,}51\,\mathrm{m/s^2}$.
+Kontrola s formulo: $9{,}81 \cdot (0{,}5 - 0{,}4 \cdot 0{,}866) \approx 1{,}51\,\mathrm{m/s^2}$.
 
 ## Preveri se
 
@@ -220,7 +220,7 @@ Kontrola s formulo: $9{,}81 \cdot (0{,}5 - 0{,}4 \cdot 0{,}866) = 1{,}51\,\mathr
 
 ? Kvader z maso $2{,}0\,\mathrm{kg}$ leži na vodoravni mizi, $k_\mathrm{tr} = 0{,}25$. Vrv gre čez škripec na robu mize do viseče uteži z maso $1{,}0\,\mathrm{kg}$. Kolikšen je pospešek sistema v $\mathrm{m/s^2}$? Vzemi $g = 9{,}81\,\mathrm{m/s^2}$.
 = 1,64 m/s² | 0,02
-~ 3,27 | Pozabil si na trenje: $9{,}81 / 3$. Trenje na kvadru je $0{,}25 \cdot 2{,}0 \cdot 9{,}81 = 4{,}91\,\mathrm{N}$.
+~ 3,27 | Pozabil si na trenje: $9{,}81 / 3$. Trenje na kvadru je $0{,}25 \cdot 2{,}0 \cdot 9{,}81 \approx 4{,}91\,\mathrm{N}$.
 ~ 4,91 | Rezultanto si delil le z maso uteži. Pospešiti je treba obe telesi, skupaj $3{,}0\,\mathrm{kg}$.
 > $a = \dfrac{m_2 g - k_\mathrm{tr} m_1 g}{m_1 + m_2} = \dfrac{9{,}81 - 4{,}905}{3{,}0} \approx 1{,}64\,\mathrm{m/s^2}$.
 

@@ -18,11 +18,13 @@ export function cistZacetni(dn) {
 export const masa = (r) => stevilo(celica(r, /^m\b/));
 export const podaljsek = (r) => stevilo(celica(r, /^podaljšek/));
 export const mehka = (c) => kjer(c, /^vzmet/, /mehka/);
+// Brez meritev na trajno raztegnjeni vzmeti (»mehka *«, lab-sile.js → record): tudi motor jih ne šteje v premico.
+export const prozna = (c) => mehka(c).filter((r) => !/\*/.test(celica(r, /^vzmet/)));
 
 // Najnovejša meritev pri vsaki masi (> 0 g) na mehki vzmeti: ponovljena meritev nadomesti napačno.
-export function zadnjePoMasi(c) {
+export function zadnjePoMasi(c, vrstice = prozna(c)) {
   const po = new Map();
-  for (const r of mehka(c)) if (masa(r) > 0 && Number.isFinite(podaljsek(r))) po.set(masa(r), r);
+  for (const r of vrstice) if (masa(r) > 0 && Number.isFinite(podaljsek(r))) po.set(masa(r), r);
   return [...po.values()];
 }
 // Prožnostni koeficient (N/m) kot v motorju: premica skozi izhodišče, k = Σ F x / Σ x² (x v cm).
@@ -49,7 +51,7 @@ export function lepaVrsta(c) {
 export function pravilenK(c) {
   const izbira = c.par("kaj računaš");
   if (izbira && !/mehka/.test(izbira)) return false;
-  const k = koeficient(mehka(c)), v = stevilo(c.par("tvoj rezultat [N/m]"));
+  const k = koeficient(prozna(c)), v = stevilo(c.par("tvoj rezultat [N/m]"));
   return Number.isFinite(k) && Number.isFinite(v) && Math.abs(v - k) <= 0.06 * k;
 }
 

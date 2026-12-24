@@ -83,7 +83,7 @@ $$m_{\text{voda}}\,c_{\text{voda}}\,(t_{\text{voda}} - t_k) = m_{\text{Fe}}\,c_{
 
 Na obeh straneh je pozitivna toplota: od večje temperature odštejemo manjšo. S $c_{\text{voda}} = 4200\,\text{J/(kg\,K)}$ in $c_{\text{Fe}} = 450\,\text{J/(kg\,K)}$ za $1\,\text{kg}$ vsake snovi dobimo $4200\,(80 - t_k) = 450\,(t_k - 20)$. Člene s $t_k$ zberemo na eni strani:
 
-$$t_k = \frac{4200 \cdot 80 + 450 \cdot 20}{4200 + 450}\,^\circ\text{C} = 74{,}2\,^\circ\text{C}$$
+$$t_k = \frac{4200 \cdot 80 + 450 \cdot 20}{4200 + 450}\,^\circ\text{C} \approx 74{,}2\,^\circ\text{C}$$
 
 Voda se ohladi le za $5{,}8\,\text{K}$, železo se segreje za $54{,}2\,\text{K}$, toplota pa je na obeh straneh približno $24\,\text{kJ}$. V simulaciji »Toplotna bilanca pri mešanju« spodaj nastavi $m_1 = 1\,\text{kg}$ vode z $80\,^\circ\text{C}$ in za drugo snov $1\,\text{kg}$ železa z $20\,^\circ\text{C}$. Nato železo zamenjaj z vodo: končna temperatura je $50\,^\circ\text{C}$, točno na sredini, ker sta $m$ in $c$ na obeh straneh enaka.
 

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { createApp } from "../../server/app.js";
 import { openDb } from "../../server/db.js";
-import { razlika, telo, samodejno, vNapravi } from "../../public/nastavitve-samodejno.js";
+import { poVrsti, razlika, telo, samodejno, vNapravi } from "../../public/nastavitve-samodejno.js";
 
 const require = createRequire(import.meta.url);
 let playwright = null;
@@ -29,7 +29,7 @@ test("razlika: samo spremenjena polja, neveljavna polja se ne pošljejo", () => 
   assert.deepEqual(telo({ manual_weaknesses: "ulomki" }), { manual_weaknesses: "ulomki" });
 });
 
-function primer(odgovori, shramba = vNapravi()) {
+function primer(odgovori, shramba = vNapravi(), ostalo = {}) {
   const polja = { name: "Ana", games: "on", xp_goal: 50 };
   const klici = [];
   const stanja = [];
@@ -45,7 +45,8 @@ function primer(odgovori, shramba = vNapravi()) {
       if (napaka) throw napaka;
       return { id };
     },
-    shranjeno: (x) => shranjeni.push(x.id),
+    shranjeno: (x) => shranjeni.push(ostalo.svez ? x : x.id),
+    ...ostalo,
     napolni: () => (stanja.push("napolni"), s.izpolnjen()),
     stanje: (k) => (o.vrstica = k) !== "tiho" && stanja.push(k),
     shramba,
@@ -186,6 +187,82 @@ test("dva zavihka: stara čakajoča vrednost ne prepiše novejše; po enem dnevu
   assert.equal(d.o.vrstica, "tiho");
 });
 
+test("AUDIT-304: v enem brskalniku pošilja nastavitve profila en zavihek naenkrat; brez zaklepov in po izteku čakanja gre kot prej", async () => {
+  const vrste = {};
+  const imena = [];
+  // Posnetek navigator.locks: vrsta za vsako ime, čakanje se da prekiniti s signalom.
+  const locks = {
+    request(ime, { signal }, delo) {
+      imena.push(ime);
+      const prej = vrste[ime] || Promise.resolve();
+      const prekinjen = new Promise((_, ne) => signal.addEventListener("abort", () => ne(new Error("AbortError"))));
+      const moj = Promise.race([prej.catch(() => {}), prekinjen]).then(() => delo());
+      vrste[ime] = Promise.allSettled([prej, moj]);
+      return moj;
+    },
+  };
+  const dnevnik = [];
+  const naloga = (ime, ms) => async () => {
+    dnevnik.push(`${ime} začne`);
+    await new Promise((r) => setTimeout(r, ms));
+    dnevnik.push(`${ime} konča`);
+    return ime;
+  };
+  assert.deepEqual(await Promise.all([poVrsti(1, naloga("a", 30), { locks }), poVrsti(1, naloga("b", 1), { locks }), poVrsti(2, naloga("c", 1), { locks })]), ["a", "b", "c"]);
+  assert.deepEqual(dnevnik.filter((x) => !x.startsWith("c")), ["a začne", "a konča", "b začne", "b konča"]);
+  assert.ok(dnevnik.indexOf("c konča") < dnevnik.indexOf("a konča"), "drug profil ne čaka");
+  assert.deepEqual(imena, ["evklid.nastavitve.1", "evklid.nastavitve.1", "evklid.nastavitve.2"]);
+  // Zavihek, ki obvisi, drugega ne ustavi; napaka dela pride do klicatelja in se dela ne ponovi.
+  dnevnik.length = 0;
+  await Promise.all([poVrsti(1, naloga("a", 60), { locks }), poVrsti(1, naloga("b", 1), { locks, cakaj: 10 })]);
+  assert.deepEqual(dnevnik, ["a začne", "b začne", "b konča", "a konča"]);
+  let klicev = 0;
+  await assert.rejects(poVrsti(3, async () => (klicev++, Promise.reject(new Error("izpad"))), { locks }), /izpad/);
+  assert.equal(klicev, 1);
+  assert.equal(await poVrsti(1, async () => "brez", { locks: undefined }), "brez");
+});
+
+test("AUDIT-304: zavihek, ki mu je spremembo poslal drug zavihek, prevzame shranjeni profil", async () => {
+  // Sprememba čaka na zaklep; preden pride na vrsto, jo pošlje drug zavihek.
+  const skupna = vNapravi();
+  const svez = async (id) => ({ id, settings: { xp_goal: 100 } });
+  const a = primer([], skupna, { svez, vrstniRed: async (id, delo) => (skupna.pisi(id, {}), delo()) });
+  a.polja.xp_goal = 100;
+  a.s.preveri();
+  await tik(), await tik();
+  assert.deepEqual([a.klici, a.shranjeni], [[], [{ id: 1, settings: { xp_goal: 100 } }]]);
+  // Po izpadu v tem zavihku enako; brez povezave ostane, kot je bilo, brez napake.
+  for (const [branje, prevzeto] of [[svez, 1], [async () => Promise.reject(new Error("izpad")), 0]]) {
+    const c = vNapravi();
+    const b = primer([napaka(0)], c, { svez: branje });
+    b.polja.xp_goal = 100;
+    b.s.preveri();
+    await tik(), await tik();
+    assert.equal(b.o.vrstica, "napaka");
+    c.pisi(1, {});
+    await b.s.poslji();
+    assert.deepEqual([b.klici.length, b.shranjeni.length, b.o.vrstica], [1, prevzeto, "tiho"]);
+    assert.equal(b.stanja.includes("napolni"), !!prevzeto, "odprt obrazec pokaže prevzeto");
+  }
+  // Nova izbira ali drug profil med počasnim branjem: star odziv ne velja, nova izbira se pošlje.
+  for (const drugProfil of [false, true]) {
+    const c = vNapravi();
+    let odziv;
+    const b = primer([napaka(0), null], c, { svez: () => new Promise((ok) => (odziv = ok)) });
+    b.polja.xp_goal = 100;
+    b.s.preveri();
+    await tik(), await tik();
+    c.pisi(1, {});
+    const konec = b.s.poslji();
+    if (drugProfil) b.o.id = 2;
+    else (b.polja.xp_goal = 200), b.s.preveri();
+    odziv({ id: 1, settings: { xp_goal: 50 } });
+    await konec;
+    assert.ok(!b.shranjeni.some((x) => x.settings?.xp_goal === 50));
+    assert.deepEqual(b.klici.slice(1), drugProfil ? [] : [{ id: 1, settings: { xp_goal: 200 } }]);
+  }
+});
+
 async function nastavitve(settings, fn) {
   const store = openDb(":memory:");
   const s = store.createStudent("Ana", { educational_track: "SREDNJA_SOLA", study_program: "GIMNAZIJA", curriculum_level: "2. letnik", subject: "MAT", tour_version: 99, interests: ["space", "math"], interests_asked: true, ...settings });
@@ -276,6 +353,49 @@ test("telefon: izbira, stikalo, cilj, šola in ime se shranijo brez gumba; po iz
     await p.locator("#settings-state button").tap();
     await cakaj((x) => x.settings.data_mode === "lite", "po izpadu");
     await p.waitForFunction(() => document.querySelector("#settings-state button").hidden);
+  }),
+);
+
+test("AUDIT-304: dva zavihka: starejša zahteva, ki je še na poti, ne prepiše novejše izbire iz drugega zavihka", ui, () =>
+  nastavitve({}, async ({ p, ctx, profil, cakaj }) => {
+    const izbira = "#settings-form [name=xp_goal]";
+    const drugi = await ctx.newPage();
+    await drugi.goto(p.url());
+    await drugi.waitForFunction(() => {
+      if (document.querySelector("#settings-form [data-goal]")) return true;
+      document.querySelector('#view-me [data-go="settings"]')?.click();
+      return false;
+    }, null, { polling: 500 });
+    await drugi.evaluate(() => document.querySelectorAll("#view-settings details").forEach((d) => (d.open = true)));
+    // Prva zahteva prvega zavihka obstane v omrežju.
+    let spusti;
+    const caka = new Promise((ok) => (spusti = ok));
+    const poslano = [];
+    await ctx.route("**/api/students/*", async (r) => {
+      if (r.request().method() !== "PUT") return r.continue();
+      poslano.push(r.request().postDataJSON().settings?.xp_goal);
+      if (poslano.length === 1) await caka;
+      return r.continue();
+    });
+    await p.bringToFront();
+    await p.selectOption(izbira, "100");
+    for (let i = 0; i < 100 && !poslano.length; i++) await p.waitForTimeout(50);
+    assert.deepEqual(poslano, [100]);
+    await drugi.bringToFront();
+    await drugi.selectOption(izbira, "200");
+    await drugi.waitForTimeout(700);
+    spusti();
+    await p.waitForFunction(() => !Object.keys(localStorage).some((k) => k.startsWith("evklid.nastavitve.")));
+    await p.waitForTimeout(500);
+    assert.equal(profil().settings.xp_goal, 200, `poslano po vrsti: ${poslano}`);
+    await cakaj((x) => x.settings.xp_goal === 200, "zadnja izbira");
+    // Tudi zavihek, ki mu je izbiro poslal drugi, po ponovnem odprtju kaže shranjeno (public/app.js: svez).
+    for (const z of [p, drugi]) {
+      await z.bringToFront();
+      await z.evaluate(() => window.evklid.showView("path"));
+      await z.evaluate(() => window.evklid.showView("settings"));
+      await z.waitForFunction((s) => document.querySelector(s)?.value === "200", izbira);
+    }
   }),
 );
 

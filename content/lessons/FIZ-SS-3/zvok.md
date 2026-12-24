@@ -80,7 +80,7 @@ podnapis: Pred izvirom (A) so vrhovi zgoščeni, za njim (B) razredčeni
 
 Ker je $t_0 = \dfrac{1}{\nu}$, za izvir, ki se giblje s hitrostjo $v$, sledi:
 
-$$\nu' = \nu\,\frac{c}{c - v} \quad \text{(izvir se približuje)}$$
+$$\nu' = \nu\,\frac{c}{c - v} \quad \text{(izvir se približuje, } v < c\text{)}$$
 
 $$\nu' = \nu\,\frac{c}{c + v} \quad \text{(izvir se oddaljuje)}$$
 
@@ -186,7 +186,7 @@ Sirena reševalnega vozila oddaja ton $700\,\mathrm{Hz}$. Ko vozilo pelje proti 
 **Iščemo:** hitrost vozila $v$
 
 :::formula
-$\nu' = \nu\,\dfrac{c}{c - v}$, od tod $v = c\left(1 - \dfrac{\nu}{\nu'}\right)$
+$\nu' = \nu\,\dfrac{c}{c - v}$ (za $v < c$), od tod $v = c\left(1 - \dfrac{\nu}{\nu'}\right)$
 :::
 
 **Rešitev:**
@@ -214,9 +214,9 @@ $\sin\alpha = \dfrac{c}{v}$, nato $\tan\alpha = \dfrac{h}{d}$
 
 **Rešitev:**
 
-1. $\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0{,}68$, zato je $\alpha = 42{,}8°$.
+1. $\sin\alpha = \dfrac{340\,\mathrm{m/s}}{500\,\mathrm{m/s}} = 0{,}68$, zato je $\alpha \approx 42{,}8°$.
 2. Plašč gre od letala nazaj in navzdol pod kotom $\alpha$ glede na smer leta. Višina $h$ in razdalja $d$ sta kateti, zato je $\tan\alpha = \dfrac{h}{d}$.
-3. $d = \dfrac{h}{\tan\alpha}$, to je $d = \dfrac{6{,}0\,\mathrm{km}}{\tan 42{,}8°} = 6{,}5\,\mathrm{km}$.
+3. $d = \dfrac{h}{\tan\alpha}$, to je $d = \dfrac{6{,}0\,\mathrm{km}}{\tan 42{,}8°} \approx 6{,}5\,\mathrm{km}$.
 4. Odgovor: kot stožca je $42{,}8°$. Ko opazovalec zasliši pok, je že $6{,}5\,\mathrm{km}$ (vodoravno) za letalom: letalo ga je že preletelo.
 
 ## Pogoste napake
@@ -232,7 +232,7 @@ $\sin\alpha = \dfrac{c}{v}$, nato $\tan\alpha = \dfrac{h}{d}$
 - Brez snovi ni zvoka: zvok je vzdolžno valovanje snovi, v zraku okoli $340\,\mathrm{m/s}$, na Marsu okoli $240\,\mathrm{m/s}$. Slišimo od $20\,\mathrm{Hz}$ do $20\,\mathrm{kHz}$.
 - Jakost zvoka je moč na enoto površine, $j = \dfrac{P}{S}$, enota $\mathrm{W/m^2}$. Za točkast izvir $j = \dfrac{P}{4\pi r^2}$: dvakrat dlje, štirikrat manj.
 - Raven jakosti $L = 10\,\mathrm{dB} \cdot \log \dfrac{j}{j_0}$, $j_0 = 10^{-12}\,\mathrm{W/m^2}$. $+10\,\mathrm{dB}$ pomeni desetkratno jakost, $+3\,\mathrm{dB}$ dvakratno. Bolečina pri okoli $120\,\mathrm{dB}$.
-- Dopplerjev pojav: izvir se približuje, $\nu' = \nu\,\dfrac{c}{c - v}$ (višji ton); oddaljuje, $c + v$ (nižji ton). Gibajoči se opazovalec: $\nu' = \nu\,\dfrac{c \pm u}{c}$.
+- Dopplerjev pojav: izvir se približuje, $\nu' = \nu\,\dfrac{c}{c - v}$ (za $v < c$, višji ton); oddaljuje, $c + v$ (nižji ton). Gibajoči se opazovalec: $\nu' = \nu\,\dfrac{c \pm u}{c}$.
 - Nadzvočni izvir ($v > c$) vleče za seboj Machov stožec: $\sin\alpha = \dfrac{c}{v}$; udarni val slišimo kot pok.
 - Astronomija: premik svetlobe zvezd k modri ali rdeči pove, ali se približujejo ali oddaljujejo; izmenično nihanje razkrije planete.
 
@@ -321,7 +321,7 @@ Danes isto počnejo astronomi z ogromnimi teleskopi. Namesto trobentačev je zve
 ~ 66,4 | To je kot, katerega kosinus je $\dfrac{c}{v}$. Na prilogi je $\sin\alpha = \dfrac{c}{v}$.
 ~ 21,8 | Zveza je sinus, ne tangens: $\sin\alpha = \dfrac{c}{v}$.
 ~ 47,2 | To je celotna odprtina stožca. Kot $\alpha$ meriš od smeri gibanja do plašča.
-> $\sin\alpha = \dfrac{340}{850} = 0{,}40$, zato je $\alpha = 23{,}6°$. Hitrejši izvir ima ožji stožec.
+> $\sin\alpha = \dfrac{340}{850} = 0{,}40$, zato je $\alpha \approx 23{,}6°$. Hitrejši izvir ima ožji stožec.
 
 :::simboli
 j | jakost zvoka | j = \dfrac{P}{S} | W/m^2 | moč na enoto površine

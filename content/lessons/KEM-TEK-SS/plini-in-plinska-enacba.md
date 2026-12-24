@@ -48,7 +48,7 @@ Temperatura bi padla na nič, torej bi morala pasti na nič tudi prostornina: ba
 
 $$pV = nRT$$
 
-kjer je $R = 8{,}314\,\mathrm{\dfrac{kPa \cdot L}{mol \cdot K}}$ splošna plinska konstanta. Če tlak vstaviš v kilopaskalih in prostornino v litrih, se enote ujemajo. Iz nje sledi tudi molski volumen: pri $273{,}15\,\mathrm{K}$ in $101{,}3\,\mathrm{kPa}$ je $\frac{RT}{p} = 22{,}4\,\mathrm{L/mol}$.
+kjer je $R = 8{,}314\,\mathrm{\dfrac{kPa \cdot L}{mol \cdot K}}$ splošna plinska konstanta. Če tlak vstaviš v kilopaskalih in prostornino v litrih, se enote ujemajo. Iz nje sledi tudi molski volumen: pri $273{,}15\,\mathrm{K}$ in $101{,}3\,\mathrm{kPa}$ je $\frac{RT}{p} \approx 22{,}4\,\mathrm{L/mol}$.
 
 Kadar se množina plina ne spremeni (zaprta žoga, pnevmatika), je $\frac{pV}{T}$ stalen, saj je enak $nR$. Za začetno (1) in končno (2) stanje velja
 
@@ -102,8 +102,8 @@ $n = \dfrac{m}{M}$, nato $V = n \cdot V_m$
 
 **Rešitev:**
 
-1. Množina: $\dfrac{16{,}0}{44{,}01} = 0{,}3636$, torej $n = 0{,}3636\,\mathrm{mol}$.
-2. Pri $25\,\mathrm{°C}$ velja $V_m = 24{,}5\,\mathrm{L/mol}$, ne $22{,}4\,\mathrm{L/mol}$: $0{,}3636 \cdot 24{,}5 = 8{,}91$.
+1. Množina: $\dfrac{16{,}0}{44{,}01} \approx 0{,}3636$, torej $n \approx 0{,}3636\,\mathrm{mol}$.
+2. Pri $25\,\mathrm{°C}$ velja $V_m = 24{,}5\,\mathrm{L/mol}$, ne $22{,}4\,\mathrm{L/mol}$: $0{,}3636 \cdot 24{,}5 \approx 8{,}91$.
 3. Odgovor: plin bi zavzel $8{,}91\,\mathrm{L}$, več kot prostornina košarkarske žoge.
 
 ### Primer 2: tlak v pnevmatiki
@@ -120,7 +120,7 @@ $p = \dfrac{nRT}{V}$
 **Rešitev:**
 
 1. Temperatura v kelvinih: $15 + 273{,}15 = 288{,}15$, torej $T = 288{,}15\,\mathrm{K}$.
-2. Vstavimo: $\dfrac{0{,}3636 \cdot 8{,}314 \cdot 288{,}15}{1{,}10} = 792$.
+2. Vstavimo: $\dfrac{0{,}3636 \cdot 8{,}314 \cdot 288{,}15}{1{,}10} \approx 792$.
 3. Enote: $\mathrm{mol} \cdot \frac{\mathrm{kPa \cdot L}}{\mathrm{mol \cdot K}} \cdot \mathrm{K} / \mathrm{L}$ da kPa.
 4. Odgovor: tlak v zračnici je $792\,\mathrm{kPa}$, to je okoli osemkrat več od zunanjega zračnega tlaka, kar ustreza cestnemu kolesu.
 
@@ -157,19 +157,19 @@ $\bar{M} = x_1 M_1 + x_2 M_2$, nato $\rho = \dfrac{pM}{RT}$
 **Rešitev:**
 
 1. $T = 30 + 273{,}15 = 303{,}15$, torej $T = 303{,}15\,\mathrm{K}$.
-2. Molski delež suhega zraka je $1 - 0{,}030 = 0{,}970$. Povprečna molska masa vlažnega zraka: $0{,}970 \cdot 28{,}96 + 0{,}030 \cdot 18{,}02 = 28{,}63$, torej $\bar{M} = 28{,}63\,\mathrm{g/mol}$.
+2. Molski delež suhega zraka je $1 - 0{,}030 = 0{,}970$. Povprečna molska masa vlažnega zraka: $0{,}970 \cdot 28{,}96 + 0{,}030 \cdot 18{,}02 \approx 28{,}63$, torej $\bar{M} \approx 28{,}63\,\mathrm{g/mol}$.
 3. Izračunaj sam obe gostoti, nato preveri:
 
 :::premisli
 Kolikšni sta gostoti suhega in vlažnega zraka v $\mathrm{g/L}$?
 ---
-Suhi zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}96}{8{,}314 \cdot 303{,}15} = 1{,}164$, torej $1{,}164\,\mathrm{g/L}$. Vlažni zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}63}{8{,}314 \cdot 303{,}15} = 1{,}151$, torej $1{,}151\,\mathrm{g/L}$. Vlažni zrak je za približno $1\,\%$ lažji, ker lažje molekule vode zamenjajo težje molekule dušika in kisika.
+Suhi zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}96}{8{,}314 \cdot 303{,}15} \approx 1{,}164$, torej $1{,}164\,\mathrm{g/L}$. Vlažni zrak: $\rho = \dfrac{101{,}3 \cdot 28{,}63}{8{,}314 \cdot 303{,}15} \approx 1{,}151$, torej $1{,}151\,\mathrm{g/L}$. Vlažni zrak je za približno $1\,\%$ lažji, ker lažje molekule vode zamenjajo težje molekule dušika in kisika.
 :::
 
 ## Pogoste napake
 
 - **Stopinje Celzija v enačbi.** Kdor vstavi $20$ namesto $293{,}15$, dobi množino, ki je skoraj petnajstkrat prevelika. Pravilno: v plinskih zakonih je $T$ vedno v kelvinih.
-- **$22{,}4\,\mathrm{L/mol}$ povsod.** Ta vrednost velja samo pri $0\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$ in samo za pline, ne za tekočo vodo. Pri drugih pogojih uporabi $pV = nRT$ ali $V_m = \frac{RT}{p}$.
+- **$22{,}4\,\mathrm{L/mol}$ povsod.** Ta vrednost velja pri $0\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$ in samo za pline, ne za tekočo vodo. Pri drugih pogojih uporabi $pV = nRT$ ali $V_m = \frac{RT}{p}$.
 - **Nadtlak namesto tlaka.** Manometer na tlačilki kaže, za koliko je tlak večji od zunanjega. V enačbo spada absolutni tlak: nadtlak prištej zunanjemu tlaku.
 - **Pomešane enote.** Z $R = 8{,}314$ in kPa mora biti prostornina v litrih, s pascali pa v kubičnih metrih. Pa in L skupaj dajo rezultat, ki je tisočkrat napačen.
 - **Masni delež namesto molskega.** Delni tlak je sorazmeren s številom molekul, ne z maso. V zmesi z enako maso vodika in kisika ima vodik šestnajstkrat večji delni tlak.
@@ -214,7 +214,7 @@ V telovadnici sta dve ekipi. Vsaka ekipa prispeva svoje udarce ne glede na drugo
 3. metan $\mathrm{CH_4}$
 4. dušik $\mathrm{N_2}$
 5. ogljikov dioksid $\mathrm{CO_2}$
-> Prostornina je sorazmerna z množino $n = \frac{m}{M}$. Pri enaki masi ima največ molov plin z najmanjšo molsko maso: $10\,\mathrm{g}$ vodika je skoraj $5\,\mathrm{mol}$, $10\,\mathrm{g}$ $\mathrm{CO_2}$ le $0{,}23\,\mathrm{mol}$.
+> Prostornina je sorazmerna z množino $n = \frac{m}{M}$. Pri enaki masi ima največ molov plin z najmanjšo molsko maso: $10\,\mathrm{g}$ vodika je $5\,\mathrm{mol}$, $10\,\mathrm{g}$ $\mathrm{CO_2}$ le $0{,}23\,\mathrm{mol}$.
 
 ? Kaj se zgodi s tlakom v zaprti jeklenki, če jo segrejemo z $10\,\mathrm{°C}$ na $20\,\mathrm{°C}$?
 - Podvoji se, ker se je temperatura podvojila.
@@ -222,7 +222,7 @@ V telovadnici sta dve ekipi. Vsaka ekipa prispeva svoje udarce ne glede na drugo
 + Poveča se za približno $3{,}5\,\%$.
 - Ostane enak, ker se prostornina jeklenke ne spremeni.
 ~ Pri stalni prostornini je tlak sorazmeren s temperaturo v kelvinih, zato se z njo poveča.
-> Pri stalnih $n$ in $V$ velja $\frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{293{,}15}{283{,}15} = 1{,}035$.
+> Pri stalnih $n$ in $V$ velja $\frac{p_2}{p_1} = \frac{T_2}{T_1} = \frac{293{,}15}{283{,}15} \approx 1{,}035$.
 
 ? Stolpci kažejo delne tlake plinov v jeklenki. Kolikšen je molski delež kisika?
 :::risba stolpci
@@ -243,7 +243,7 @@ korak: 30
 ~ 6,06 | Temperaturo si vstavil v stopinjah Celzija. V plinski enačbi je $T = 293{,}15\,\mathrm{K}$.
 ~ 0,181 | Uporabil si nadtlak ($180 - 101{,}3$). Podatek je že absolutni tlak.
 ~ 0,25 | Prostornino si delil z $22{,}4\,\mathrm{L/mol}$, ki velja le pri $0\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$.
-> $n = \frac{pV}{RT} = \frac{180 \cdot 5{,}6}{8{,}314 \cdot 293{,}15} = 0{,}414\,\mathrm{mol}$.
+> $n = \frac{pV}{RT} = \frac{180 \cdot 5{,}6}{8{,}314 \cdot 293{,}15} \approx 0{,}414\,\mathrm{mol}$.
 
 <<RACUN
 vrednost: 8.314*273.15/101.3 | 22.4
