@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Točni ali šumni podatki
+  - točni: interpolacija, zadene vse točke
+  - šumni: aproksimacija, gre blizu točk
+- Lagrangeov polinom
+  - $p(x) = \sum y_i L_i(x)$
+  - $L_i$ je v svojem vozlu $1$, v drugih $0$
+  - vsota uteži je vedno $1$
+- Obstoj in enoličnost
+  - $n+1$ različnih vozlov, stopnja največ $n$
+  - dokaz: razlika ima preveč ničel
+- Napaka interpolacije
+  - linearna: največ $\frac{M_2 h^2}{8}$
+  - polovični razmik $h$, četrtina napake
+- Nevarnosti
+  - Rungejev pojav: visoka stopnja zaniha ob robovih
+  - ekstrapolacija: donosnost $-1{,}5\,\%$ za 15 let
+- Najmanjši kvadrati
+  - ostanek $r_i = y_i - (c_0 + c_1 x_i)$
+  - najmanjša vsota $S = \sum r_i^2$
+  - pazi: $\sum x_i^2$ ni $(\sum x_i)^2$
+- Linearizacija
+  - $y = A e^{bx}$ postane $\ln y = \ln A + bx$
+  - zgled: kondenzator, $\tau = -\frac{1}{c_1}$

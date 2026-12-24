@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Film ob steni
+  - površina nima temperature tekočine
+  - v tanki mirujoči plasti le prevod
+- Toplotna prestopnost
+  - $\Phi = \alpha A(T_\mathrm{s} - T_\infty)$
+  - $\alpha$ v W/(m² K), ni snovna lastnost
+  - $\alpha = \frac{\lambda}{\delta}$, tanjši film, večja prestopnost
+- Toplotna prehodnost
+  - $\frac{1}{U} = \frac{1}{\alpha_1} + \frac{d}{\lambda_\mathrm{s}} + \frac{1}{\alpha_2}$
+  - $U$ manjša od najmanjše $\alpha$
+  - primer: rebra na strani zraka
+- Brezdimenzijska števila
+  - $\mathrm{Nu} = \frac{\alpha L}{\lambda}$, prevodnost tekočine, ne stene
+  - $\mathrm{Re} = \frac{\rho vL}{\eta}$ določa vrsto toka
+  - $\mathrm{Pr} = \frac{\eta c_p}{\lambda}$ je lastnost snovi
+- Prisilna konvekcija
+  - turbulentno v cevi $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^n$
+  - laminarno v cevi $\mathrm{Nu} = 3{,}66$
+  - napaka: korelacija zunaj njenega območja
+- Naravna konvekcija
+  - poganja jo vzgon, $\mathrm{Gr}$ nadomesti $\mathrm{Re}$
+  - $\mathrm{Ra} = \mathrm{Gr}\,\mathrm{Pr}$ izbere potenco $1/4$ ali $1/3$

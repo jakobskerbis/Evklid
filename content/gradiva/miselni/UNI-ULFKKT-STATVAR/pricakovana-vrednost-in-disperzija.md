@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Pričakovana vrednost
+  - $E(X) = \sum x_k P(X = x_k)$
+  - težišče porazdelitve, ni nujno mogoč izid
+- Linearnost
+  - $E(aX + bY + c) = a\,E(X) + b\,E(Y) + c$
+  - velja tudi za odvisne spremenljivke
+- Disperzija
+  - $D(X) = E(X^2) - (E(X))^2$
+  - $\sigma = \sqrt{D}$ ima enoto spremenljivke
+- Premik in faktor
+  - $D(aX + b) = a^2 D(X)$
+  - napaka: faktor brez kvadrata
+- Kovarianca
+  - $K(X,Y) = E(XY) - E(X)E(Y)$
+  - negativna: količini nihata v nasprotno smer
+  - brez enote: $\rho = \frac{K}{\sigma_X \sigma_Y}$
+- Disperzija vsote
+  - $D(X+Y) = D(X) + D(Y) + 2K(X,Y)$
+  - primer: razpršena naložba zmanjša tveganje
+- Neodvisnost
+  - da kovarianco 0, disperzije se seštejejo
+  - obrat ne velja: $Y = X^2$
+- Znane porazdelitve
+  - binomska: $np$ in $np(1-p)$
+  - Poissonova: $\lambda$ in $\lambda$
+  - eksponentna: $\frac{1}{\lambda}$ in $\frac{1}{\lambda^2}$
