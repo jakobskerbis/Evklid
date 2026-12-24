@@ -77,13 +77,13 @@ SKICE.zacetek = (root) => {
   };
 
   const narisiGraf = () => {
-    const H = 206;
+    const H = 210;
     const X = (s) => 30 + (s / T_MAX) * (W - 30 - 14);
-    const sred = [47, 135];
-    const Y = (i, v) => sred[i] - (v / X_MAX) * 36;
+    const sred = [54, 141];
+    const Y = (i, v) => sred[i] - (v / X_MAX) * 32;
     let a = "";
-    for (let s = 0; s <= T_MAX; s += 8) a += `<path class="mr" d="M${r2(X(s))} 8V174"/>` + T(X(s), 189, st(s, 0), s === T_MAX ? "de" : "sr");
-    a += T(X(20), 203, "čas (s)", "sr");
+    for (let s = 0; s <= T_MAX; s += 8) a += `<path class="mr" d="M${r2(X(s))} 22V178"/>` + T(X(s), 192, st(s, 0), s === T_MAX ? "de" : "sr");
+    a += T(X(20), 206, "čas (s)", "sr");
     const crta = (f, i, n) => {
       let d = "";
       for (let j = 0; j <= n; j++) d += `${j ? "L" : "M"}${r2(X((T_MAX * j) / n))} ${r2(Y(i, f((T_MAX * j) / n)))}`;
@@ -94,9 +94,9 @@ SKICE.zacetek = (root) => {
       for (const v of [4, 0, -4]) a += T(25, Y(i, v) + 4.5, st(v, 0), "de mu");
       a += `<path class="ov" d="${crta((s) => ovojnica(i, s), i, 200)}"/><path class="ov" d="${crta((s) => -ovojnica(i, s), i, 200)}"/>`;
       a += `<path class="c${i + 1}" d="${crta((s) => odmik(i, s), i, 640)}"/>`;
-      a += T(X(T_MAX) - 2, sred[i] - 26, `kos ${i + 1}`, "de k ob");
+      a += T(X(T_MAX), sred[i] - 37, `kos ${i + 1}`, "de k");
     }
-    a += `<path class="zdaj" d="M${r2(X(t))} 8V174"/>`;
+    a += `<path class="zdaj" d="M${r2(X(t))} 22V178"/>`;
     a += `<circle class="kos k1" cx="${r2(X(t))}" cy="${r2(Y(0, odmik(0, t)))}" r="5"/><rect class="kos k2" x="${r2(X(t) - 5)}" y="${r2(Y(1, odmik(1, t)) - 5)}" width="10" height="10"/>`;
     graf.setAttribute("viewBox", `0 0 ${W} ${H}`);
     graf.innerHTML = a;

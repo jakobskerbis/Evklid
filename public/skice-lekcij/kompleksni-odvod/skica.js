@@ -41,6 +41,7 @@ SKICE.smeri = (root) => {
   const sredisce = () => [W / 2, 156];
 
   const opis = (h) => {
+    if (f !== "kvadrat" && h > 0.1) return "Količniki različnih smeri so daleč narazen. Zmanjšaj korak: se krivulja skrči?";
     if (f === "konj") return "Krog količnikov ostane enako velik pri vsakem koraku. Limite ni, funkcija v tej točki ni odvedljiva.";
     if (f === "abs") return "Krivulja se ne skrči: realna smer gre proti 4, imaginarna proti −2i. Limite ni.";
     return h > 0.05 ? "Količniki ležijo na krogu s polmerom h okrog 4 + 2i. Zmanjšaj korak." : "Vse smeri dajejo skoraj isto število: odvod je 4 + 2i, torej 2z v točki 2 + i.";
@@ -56,7 +57,7 @@ SKICE.smeri = (root) => {
     const rob = naKrogu(R);
     ozadje.innerHTML =
       `<path class="mr" d="M${cx - R - 28} ${cy}H${cx + R + 28}M${cx} ${cy - R - 28}V${cy + R + 28}"/><circle class="krog" cx="${cx}" cy="${cy}" r="${R}"/>` +
-      T(cx + R + 8, cy + 38, "realna", "sr") + T(cx + R + 8, cy + 53, "smer", "sr") + T(cx, cy - R - 32, "imaginarna smer", "sr") +
+      T(cx + R + 18, cy + 18, "realna") + T(cx + R + 18, cy + 33, "smer") + T(cx, cy - R - 32, "imaginarna smer", "sr") +
       `<path class="zarek" d="M${cx} ${cy}L${rob}"/><path class="kor" d="M${cx} ${cy}L${konec}"/><circle class="sred" cx="${cx}" cy="${cy}" r="4"/>` +
       T(cx - 10, cy + 20, "2 + i", "de ob");
     rocaj.setAttribute("transform", `translate(${rob})`);
@@ -64,12 +65,12 @@ SKICE.smeri = (root) => {
     rocaj.setAttribute("aria-valuetext", `${stop} stopinj`);
 
     // Količniki: 1 enota je na obeh oseh enako dolga.
-    const e = min((W - 40) / 7.2, (V - 26) / 7);
+    const e = min((W - 40) / 7.2, (V - 44) / 7);
     const X = (x) => W / 2 + (x - 2) * e;
     const Y = (y) => 12 + (3.1 - y) * e;
     let a = "";
-    for (let x = -1; x <= 5; x++) a += `<path class="${x ? "mr" : "os"}" d="M${r2(X(x))} ${r2(Y(3.1))}V${r2(Y(-3.9))}"/>` + (x ? T(X(x), Y(0) + 16, st(x, 0), "sr mu ob") : "");
-    for (let y = -3; y <= 3; y++) a += `<path class="${y ? "mr" : "os"}" d="M${r2(X(-1.5))} ${r2(Y(y))}H${r2(X(5.5))}"/>` + (y ? T(X(0) - 6, Y(y) + 4.5, `${abs(y) === 1 ? (y < 0 ? "−" : "") : st(y, 0)}i`, "de mu ob") : "");
+    for (let x = -1; x <= 5; x++) a += `<path class="${x ? "mr" : "os"}" d="M${r2(X(x))} ${r2(Y(3.1))}V${r2(Y(-3.9))}"/>` + T(X(x), Y(-3.9) + 16, st(x, 0), "sr mu");
+    for (let y = -3; y <= 3; y++) a += `<path class="${y ? "mr" : "os"}" d="M${r2(X(-1.5))} ${r2(Y(y))}H${r2(X(5.5))}"/>` + T(X(-1.5) - 6, Y(y) + 4.5, y ? `${abs(y) === 1 ? (y < 0 ? "−" : "") : st(y, 0)}i` : "0", "de mu");
     const tocke = Array.from({ length: 360 }, (_, i) => kolicnik(f, h, (i * PI) / 180));
     const razlika = tocke.reduce((d, p, i) => tocke.slice(i + 1).reduce((n, q) => Math.max(n, hypot(p[0] - q[0], p[1] - q[1])), d), 0);
     a += `<path class="vse" d="M${tocke.map((p) => `${r2(X(p[0]))} ${r2(Y(p[1]))}`).join("L")}Z"/>`;
