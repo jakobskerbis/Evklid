@@ -1,7 +1,7 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
-import { brezTock, nicleObTocnemPolu, poliImenovalcev } from "./domena-polov.js"; // poli racionalnih izrazov iz domene (AUDIT-271)
+import { brezTock, nicleObTocnemPolu, poliImenovalcev, razlocniKrajisca } from "./domena-polov.js"; // poli racionalnih izrazov iz domene (AUDIT-271)
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -1001,15 +1001,14 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
         if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) pts.push(clean(re));
       }
     if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
-    else if (dom) pts.push(...criticalPoints(F, -RANGE, RANGE, SAMPLES), ...farPoints(F, RANGE)); // racionalen: poli iz domene (spodaj)
+    else if (dom) pts.push(...(dom.nicle[i] ? (zeros[i].push(...dom.nicle[i]), dom.nicle[i]) : [...criticalPoints(F, -RANGE, RANGE, SAMPLES), ...farPoints(F, RANGE)])); // racionalen: točne ničle števca (sicer številsko) in poli (spodaj)
     else {
       const near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }
   }
-  const obPolu = new Set(dom ? dom.poli.flatMap((p) => (poles.push(p), Fs.flatMap((F, i) => nicleObTocnemPolu(F, p, dom.poli).map((z) => (zeros[i].push(z), z))))) : []); // tudi ±10⁻⁸ ob polu 0
-  pts.push(...poles, ...[...obPolu].filter((z) => !pts.some((x) => Math.abs(x - z) <= 1e-12 * Math.abs(z)))); // mreža je ničlo že našla
+  const obPolu = new Set(dom ? [...dom.nicle.flatMap((n) => n || []), ...dom.poli.flatMap((p) => (poles.push(p), Fs.flatMap((F, i) => (dom.nicle[i] ? [] : nicleObTocnemPolu(F, p, dom.poli).map((z) => (zeros[i].push(z), z))))))] : []); pts.push(...poles, ...[...obPolu].filter((z) => !pts.some((x) => Math.abs(x - z) <= 1e-12 * Math.abs(z)))); // ničle ob polu, ki jih mreža zgreši (±10⁻⁸ pri 1/x² > 10¹⁶)
   const exactAll = !period && pairs.every((_, i) => rootLists[i]);
   // meja goste mreže (±RANGE) ni kritična točka, če tam ni ničle ne menjave predznaka (e^x > 0 se ne razdeli pri −100)
   const realPoint = (x) =>
@@ -1021,7 +1020,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
       return y === 0 || typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || Math.sign(a) !== Math.sign(b);
     });
   pts = pts
-    .map((x) => (obPolu.has(x) ? x : poles.find((p) => near(p, x, 1e-12)) ?? x)).filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
+    .map((x) => (obPolu.has(x) || poles.includes(x) ? x : poles.find((p) => near(p, x, 1e-12)) ?? x)).filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
     .filter((x) => x > LO && x < HI && !(period && near(x, HI, 1e-9)))
     .sort((a, b) => a - b)
     .filter((x, i, a) => i === 0 || (exactAll || [x, a[i - 1]].some((y) => obPolu.has(y) || poles.includes(y)) ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
@@ -1075,7 +1074,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
   }
   if (cur) out.push(cur);
   // interval brez širine ((a; a) ali skoraj) ni rešitev; točka {a} je le, če je zaprta
-  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)) || (((poles.includes(r.lo) && obPolu.has(r.hi)) || (obPolu.has(r.lo) && poles.includes(r.hi))) && r.hi > r.lo)); // pas ob polu: 1/x > 10¹⁶
+  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)) || ([r.lo, r.hi].every((y) => poles.includes(y) || obPolu.has(y)) && r.hi > r.lo)); // pas ob polu: 1/x > 10¹⁶
   // velja na vsej periodi → velja za vsak x
   if (period && out.length === 1 && out[0].lo === LO && out[0].loIn && out[0].hi === HI) out = [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }];
   return { kind: "ineq", v, intervals: out };
@@ -1086,8 +1085,9 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   const I = r.intervals;
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
-  const end = (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
-  const one = (i, k) => { const dolg = [I[k - 1]?.hi, i.lo, i.hi, I[k + 1]?.lo].some((x, j, a) => j && x !== undefined && a[j - 1] !== undefined && x !== a[j - 1] && end(x) === end(a[j - 1])); const e12 = (x, q) => (dolg && Number.isFinite(x) ? decTex(x, comma, mode, 12) : end(x, q)); const [l, h] = [e12(i.lo, i.loQ), e12(i.hi, i.hiQ)]; return i.lo === i.hi ? `\\{${l}\\}` : `${i.loIn ? "[" : "("}${l}${comma ? ";\\," : ",\\,"}${h}${i.hiIn ? "]" : ")"}`; }; // pas ob polu 5 ± 10⁻⁸ ni (5; 5)
+  const zap = r.exactEndpoints ? new Map() : razlocniKrajisca(I.flatMap((i) => [i.lo, i.hi]), comma, (x) => plainTex(x, comma, mode)); // pas ob polu 5 ± 10⁻⁸ ni (5; 5)
+  const end = (x, q) => zap.get(x) ?? (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
+  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo, i.loQ)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo, i.loQ)}${comma ? ";\\," : ",\\,"}${end(i.hi, i.hiQ)}${i.hiIn ? "]" : ")"}`);
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";
   if (I.length === 1 && I[0].lo !== I[0].hi) {

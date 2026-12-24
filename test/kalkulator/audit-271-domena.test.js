@@ -66,6 +66,31 @@ test("AUDIT-271: zelo ozek pas ob polu (1/x² > 10¹⁶) in odpravljiva nezvezno
   );
 });
 
+test("AUDIT-271 pregled #1673: odpravljive nezveznosti brez drobcev, preliv ni ničla, bližnji poli", () => {
+  enako("(x^2-4)/(x-2)>=4", [iv(2, Infinity)]);
+  enako("(x^2-4)/(x-2)<=4", [iv(-Infinity, 2)]);
+  enako("(x^2-1)/(x-1)<=2", [iv(-Infinity, 1)]);
+  enako("x^2/x>=0", [iv(0, Infinity)]);
+  enako("x^3/x^2>=0", [iv(0, Infinity)]);
+  enako("1/(1/x^2)>0", R(0));
+  enako("1/(1/x)>=0", [iv(0, Infinity)]);
+  enako("x/(x^2-10^(-30))<0", [iv(-Infinity, -1e-15), iv(0, 1e-15)]);
+  enako("1/(x^2-10^(-40))<0", [iv(-1e-20, 1e-20)]);
+  enako("0<1/x<10^16", [iv(1e-16, Infinity)]);
+  // zapis: krajišča, ki se v običajnem prikazu ne ločijo, dobijo več mest (tudi točna 1/3 in 0 ob 10⁻¹⁶)
+  const T = (s) => intervalsTex(analyze(s, { vars: {}, comma: true }));
+  assert.equal(
+    T("1/x>10^16"),
+    "0 < x < 1\\cdot 10^{-16} \\quad\\Leftrightarrow\\quad x \\in (0;\\,1\\cdot 10^{-16})",
+  );
+  assert.doesNotMatch(T("1/(x-1/3)^2>10^16"), /frac/);
+  assert.match(T("1/(x-120)^2>10^26"), /119\{,\}9999999999999;/);
+  assert.equal(
+    T("x^2<4"),
+    "-2 < x < 2 \\quad\\Leftrightarrow\\quad x \\in (-2;\\,2)",
+  );
+});
+
 test("AUDIT-271: kontrole, ki so že bile prav, ostanejo", () => {
   enako("-9/(x+3)^2<=-4", [iv(-4.5, -3, true), iv(-3, -1.5, false, true)]);
   enako("1/((x-2)*(x+3))^2>0", R(-3, 2));
