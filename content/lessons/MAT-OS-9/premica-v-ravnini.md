@@ -174,7 +174,7 @@ $4 = -1 \cdot 1 + n$, torej $n = 5$ in $q\colon y = -x + 5$. Preizkus: $-1 + 5 =
 - **Obrnjen ulomek.** Kdor računa $\dfrac{x_2 - x_1}{y_2 - y_1}$, dobi pri $(3, 10)$ in $(7, 22)$ namesto $k = 3$ število $\dfrac{1}{3}$. Spremembo $y$ (gor) vedno pišeš v števec, spremembo $x$ (desno) v imenovalec.
 - **Mešan vrstni red.** V števcu $y_2 - y_1$, v imenovalcu pa $x_1 - x_2$: dobiš nasprotni predznak. Obe razliki začni pri isti točki.
 - **Pozabljeno deljenje.** Razlika $y$ sama ni smerni koeficient: pove, za koliko se $y$ spremeni na celi poti v desno, ne na korak $1$. Deliti moraš z razliko $x$.
-- **$n$ je kar koordinata $y$ točke.** Pri točki $(1, 5)$ to ni res: $n$ je vrednost $y$ pri $x = 0$. Velja le, če točka leži na osi $y$, na primer $(0, 4)$. Sicer $n$ izračunaj z vstavitvijo.
+- **$n$ je kar koordinata $y$ točke.** Pri točki $(1, 5)$ to na splošno ni res: $n$ je vrednost $y$ pri $x = 0$. Velja le, če točka leži na osi $y$, na primer $(0, 4)$, ali če je premica vodoravna ($k = 0$). Sicer $n$ izračunaj z vstavitvijo.
 - **Vzporedni = enak $n$.** Vzporedni premici imata enak $k$. Pri enakem $n$ in različnem $k$ se premici sekata na osi $y$.
 
 ## Povzetek

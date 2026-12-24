@@ -185,7 +185,7 @@ $|u| = u$ za $u \ge 0$ in $|u| = -u$ za $u < 0$; $\;|u| = a$ z $a > 0$ $\iff u =
 
 **Rešitev:**
 
-1. Ničli izrazov v absolutnih vrednostih sta $x = -1$ in $x = 3$. Na vsakem intervalu med njima ima vsak izraz stalen predznak.
+1. Ničli izrazov v absolutnih vrednostih sta $x = -1$ in $x = 3$. Na vsakem od treh delov, na katere razdelita premico, ima vsak izraz stalen predznak.
 2. Za $-1 \le x < 3$ je $x + 1 \ge 0$ in $x - 3 < 0$, zato je $E = (x + 1) + (3 - x) = 4$. Preizkus z $x = 0$: $|1| + |-3| = 4$.
 3. Za $x \ge 3$ sta oba izraza nenegativna, zato je $E = (x + 1) + (x - 3) = 2x - 2$. Preizkus z $x = 5$: $|6| + |2| = 8 = 2 \cdot 5 - 2$.
 4. Na premici je $E$ vsota razdalj točke $x$ od $-1$ in od $3$. Za točke med njima je ta vsota enaka razdalji $4$ med $-1$ in $3$.

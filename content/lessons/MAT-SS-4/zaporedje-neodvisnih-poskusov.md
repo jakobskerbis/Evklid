@@ -282,7 +282,7 @@ Verjetnosti $P_n(k) = \binom{n}{k}p^k q^{n-k}$ so natanko členi razvoja potence
 
 Predstavljaj si mešalno mizo s petimi stikali. Vsako stikalo je lahko gor (uspeh) ali dol (neuspeh). Bernoullijeva formula odgovori na dve ločeni vprašanji. Prvo: na koliko načinov lahko postaviš točno štiri stikala gor? To je $\binom{5}{4} = 5$. Drugo: kako verjetna je ena taka postavitev? To je $p^4 q$. Zmnožek obeh je verjetnost, da so gor točno štiri stikala, ne glede na to, katera.
 
-Analogija tudi pokaže, zakaj potrebujemo neodvisnost: če bi bila stikala povezana (dvigneš eno, se dvigne še sosednje), postavitve ne bi bile več enako verjetne.
+Analogija tudi pokaže, zakaj potrebujemo neodvisnost: če bi bila stikala povezana (dvigneš eno, se dvigne še sosednje), postavitve s štirimi stikali gor ne bi bile več enako verjetne.
 
 ## Drugače: Bolj natančno
 

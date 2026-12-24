@@ -309,7 +309,7 @@ Izračunajte limito $\lim\limits_{x \to 3} \dfrac{x^2 - 9}{x^2 - 3x}$.
 
 **Rešitev:** (razstavljanje + limita funkcije)
 
-1. Vstavljanje $x = 3$ da $\frac{0}{0}$, zato števec in imenovalec razstavimo: $\dfrac{(x - 3)(x + 3)}{x(x - 3)} = \dfrac{x + 3}{x}$ za $x \neq 3$.
+1. Vstavljanje $x = 3$ da $\frac{0}{0}$, zato števec in imenovalec razstavimo: $\dfrac{(x - 3)(x + 3)}{x(x - 3)} = \dfrac{x + 3}{x}$ za $x \neq 3$ in $x \neq 0$.
 2. $\lim\limits_{x \to 3} \dfrac{x + 3}{x} = \dfrac{6}{3} = 2$.
 3. Odgovor: limita je $2$.
 

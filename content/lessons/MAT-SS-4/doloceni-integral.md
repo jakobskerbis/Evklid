@@ -180,7 +180,7 @@ $\int_0^{30} \frac{x^2}{9}\,dx = \frac{x^3}{27}\Big|_0^{30} = \frac{27000}{27} =
 
 - **Integral je kar ploščina.** »Izračunal sem $\int_0^4 f(x)\,dx$, to je ploščina.« Če graf prečka os, se deli pod osjo odštejejo (v Primeru 2 bi dobil $-\frac{20}{3}$ namesto $\frac{34}{3}$). Najprej poišči ničle, integriraj po delih in seštej absolutne vrednosti.
 - **Meji v napačnem vrstnem redu.** $F(a) - F(b)$ da nasprotno predznačen rezultat. Vedno je »zgornja minus spodnja«: $F(b) - F(a)$.
-- **$F(0)$ je vedno $0$.** Pri potencah drži, pri drugih funkcijah ne: za $F(x) = -\cos x$ je $F(0) = -1$, za $F(x) = e^x$ je $F(0) = 1$. Spodnjo mejo vedno izračunaj.
+- **$F(0)$ je vedno $0$.** Pri potencah z naravnim eksponentom drži, pri drugih funkcijah ne: za $F(x) = -\cos x$ je $F(0) = -1$, za $F(x) = e^x$ je $F(0) = 1$. Spodnjo mejo vedno izračunaj.
 - **Prostornina brez kvadrata (višja raven).** Kdor piše $V = \pi \int_a^b f(x)\,dx$, rezini pripiše ploskev $\pi r$ namesto ploščine kroga $\pi r^2$. Rezina je valj s ploščino osnovne ploskve $\pi f(x)^2$, zato pride $f$ pod integral na kvadrat. Pomaga preizkus s stožcem: formula mora dati $\frac{\pi r^2 h}{3}$.
 - **Pri ploščini med krivuljama spodnja minus zgornja.** Rezultat je negativen. Odštevaj vedno graf, ki je višje, minus graf, ki je nižje.
 
@@ -346,7 +346,7 @@ Podobno računa aplikacija za kolesarjenje porabljeno energijo: moč v vatih kra
 - Pospešek kolesarja ob koncu prve minute.
 ~ Pospešek je odvod hitrosti, ne integral. Integriranje gre v nasprotno smer: od hitrosti k poti.
 - Največjo hitrost, ki jo kolesar doseže.
-~ Največjo hitrost bi poiskal z odvodom ($v' = 0$). Integral sešteva vse hitrosti, pomnožene s časom.
+~ Največjo hitrost bi poiskal z odvodom ($v' = 0$) in pregledom krajišč. Integral sešteva vse hitrosti, pomnožene s časom.
 > Integral hitrosti po času je ploščina pod grafom $v(t)$, enota je $\mathrm{m/s} \cdot \mathrm{s} = \mathrm{m}$: to je prevožena pot.
 
 ? Razvrsti integrale $I_1 = \int_0^1 x\,dx$, $I_2 = \int_0^1 x^2\,dx$ in $I_3 = \int_0^1 x^3\,dx$ od najmanjšega do največjega.

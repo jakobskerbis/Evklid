@@ -199,7 +199,7 @@ $k = \tan\alpha$; pri navpični premici $\varphi = |90^\circ - \alpha|$
 :::premisli
 Koliko sta $\alpha$ in $\varphi$?
 ---
-$\alpha = \tan^{-1} \dfrac{4}{3} \approx 53{,}13^\circ$, zato $\varphi = 90^\circ - 53{,}13^\circ = 36{,}87^\circ$. Opora oklepa s steno približno $36{,}87^\circ$.
+$\alpha = \tan^{-1} \dfrac{4}{3} \approx 53{,}13^\circ$, zato $\varphi \approx 90^\circ - 53{,}13^\circ = 36{,}87^\circ$. Opora oklepa s steno približno $36{,}87^\circ$.
 :::
 
 ## Pogoste napake
@@ -289,7 +289,7 @@ c) Izračunajte notranji kot trikotnika pri oglišču $A$. Rezultat zaokrožite 
 1. a) $k_1 = \dfrac{4 - 1}{4 - (-2)} = \dfrac{1}{2}$; skozi $A$: $y - 1 = \dfrac{1}{2}(x + 2)$, torej $2y - 2 = x + 2$ in $AB\colon x - 2y + 4 = 0$.
 2. a) $k_2 = \dfrac{-3 - 1}{3 - (-2)} = -\dfrac{4}{5}$; skozi $A$: $y - 1 = -\dfrac{4}{5}(x + 2)$, torej $5y - 5 = -4x - 8$ in $AC\colon 4x + 5y + 3 = 0$.
 3. b) Ker je $k_2 = -0{,}8 < 0$, je naklonski kot top. Za $|k_2| = 0{,}8$ dobimo $\tan^{-1} 0{,}8 \approx 38{,}66^\circ$.
-4. b) Naklonski kot premice $AC$: $\alpha_2 = 180^\circ - 38{,}66^\circ = 141{,}34^\circ$.
+4. b) Naklonski kot premice $AC$: $\alpha_2 \approx 180^\circ - 38{,}66^\circ = 141{,}34^\circ$.
 5. c) $\tan\varphi = \left|\dfrac{-\frac{4}{5} - \frac{1}{2}}{1 + \frac{1}{2} \cdot \left(-\frac{4}{5}\right)}\right| = \dfrac{\frac{13}{10}}{\frac{3}{5}} = \dfrac{13}{6}$, zato $\varphi = \tan^{-1} \dfrac{13}{6} \approx 65{,}22^\circ$.
 6. c) Točki $B$ in $C$ ležita desno od $A$: poltrak $AB$ se dviga pod kotom $\tan^{-1} 0{,}5 \approx 26{,}57^\circ$, poltrak $AC$ pa se spušča pod kotom $38{,}66^\circ$ glede na vodoravnico. Kot med poltrakoma je približno $26{,}57^\circ + 38{,}66^\circ \approx 65{,}2^\circ$, kar je manj kot $90^\circ$, zato je notranji kot oster in enak $\varphi$.
 7. Odgovor: $AB\colon x - 2y + 4 = 0$, $AC\colon 4x + 5y + 3 = 0$; naklonski kot premice $AC$ je približno $141{,}34^\circ$; notranji kot pri $A$ je približno $65{,}22^\circ$.
