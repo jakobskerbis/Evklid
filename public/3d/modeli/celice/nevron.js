@@ -765,7 +765,7 @@ export function zgradi(THREE, ctx = {}) {
   // [točka, polmer, čas, trajanje]: vrstni red je smer signala
   const POT_AP = [
     ...vir.map((s, i) => ({ kaj: "sinapsa", p: s.p, r: 0.026, t: 0.1 + 0.02 * i, s: 0.13 })), { kaj: "telo", p: S, r: 0.2, t: 0.55, s: 0.16 }, { kaj: "zacetni-odsek", p: naOsi(0.46), r: 0.062, t: ZAC_T, s: 0.1 },
-    ...zazemki.map((s, i) => ({ kaj: "zazemek", s, p: aks.at(s - (i === N_OD - 1 ? 0.005 : 0)).P, r: 0.055, t: ZAC_T + KORAK * (i + 1), s: 0.1 })), ...koncici.map((p) => ({ kaj: "koncic", p, r: 0.031, t: ZAC_T + KORAK * (N_OD + 0.8), s: 0.13 })),
+    ...zazemki.map((s, i) => ({ kaj: "zazemek", p: aks.at(s - (i === N_OD - 1 ? 0.005 : 0)).P, r: 0.055, t: ZAC_T + KORAK * (i + 1), s: 0.1 })), ...koncici.map((p) => ({ kaj: "koncic", p, r: 0.031, t: ZAC_T + KORAK * (N_OD + 0.8), s: 0.13 })),
   ];
   const T_MIS = ZAC_T + KORAK * (N_OD + 1.5), KONEC = T_MIS + 1.1;
   const apSij = dodajSij(glavni, new THREE.SphereGeometry(1, q(16), q(12)), sijMat(0x47d4ff, 0.5), POT_AP.length), misSij = dodajSij(glavni, new THREE.TorusGeometry(1, 0.075, 6, q(48)).rotateY(Math.PI / 2), sijMat(0xffb060, 0.55), 4);
