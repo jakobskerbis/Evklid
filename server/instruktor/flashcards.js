@@ -111,10 +111,13 @@ export class Flashcards {
     return { cards: rows, total: rows.length, due: rows.filter((c) => c.is_due).length, next_due: next || null };
   }
 
-  // ok = true (znal sem) | false (še ne znam).
-  review(studentId, id, ok) {
+  // ok = true (znal sem) | false (še ne znam). seen: število ponovitev (reviews) kartice, ki jo je učenec videl; če je bila
+  // medtem že ocenjena (druga naprava ali zavihek), razpored ostane in kartica dobi stale: true (AUDIT-321).
+  // Brez seen (starejši odjemalec) ocena velja kot prej.
+  review(studentId, id, ok, seen = null) {
     const c = this.get(studentId, id);
     if (!c) return null;
+    if (Number.isInteger(seen) && seen !== c.reviews) return { ...c, stale: true };
     if (ok) {
       const box = Math.min(c.box + 1, INTERVALS.length);
       this.db

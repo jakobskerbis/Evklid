@@ -250,6 +250,7 @@ export default {
   "cards.start": "Začni ponavljanje",
   "cards.practiceAll": "Vadi vseeno",
   "cards.practiceNote": "Vaja: te kartice danes niso na vrsti, zato se njihov razpored ne spremeni.",
+  "cards.alreadyGraded": "Ta kartica je bila medtem že ocenjena, zato njen razpored ostane enak.",
   "cards.practiceTag": "vaja",
   "cards.sets": "Sklopi",
   "cards.setsHint": "Tapni sklop, da vadiš samo njegove kartice.",
