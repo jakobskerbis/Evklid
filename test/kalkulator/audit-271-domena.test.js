@@ -91,6 +91,34 @@ test("AUDIT-271 pregled #1673: odpravljive nezveznosti brez drobcev, preliv ni n
   );
 });
 
+test("AUDIT-271 pregled 2 #1673: pola 10⁻¹³ narazen, natančen prikaz, hitrost pri stopnji 60", () => {
+  const p = 1 + 1e-13;
+  enako("1/(x-1)>=1/(x-1-10^(-13))", [iv(1, p)]);
+  enako("1/(x-1)<1/(x-1-10^(-13))", [iv(-Infinity, 1), iv(p, Infinity)]);
+  enako("1/((x-1)*(x-1-10^(-13)))>=1/((x-1)*(x-1-10^(-13)))", [
+    iv(-Infinity, 1),
+    iv(1, p),
+    iv(p, Infinity),
+  ]);
+  const T = (s) => intervalsTex(analyze(s, { vars: {}, comma: true }));
+  assert.match(
+    T("((x-1)^2-10^(-30))/(x-5)>0"),
+    /\(0\{,\}999999999999999;\\,1\{,\}000000000000001\)/,
+  );
+  assert.match(
+    T("((x-1)^2-10^(-30))/(x-5)<0"),
+    /\(1\{,\}000000000000001;\\,5\)/,
+  );
+  for (const s of [
+    "1<1/((x-1)^20*(x-2)^20*(x-3)^20)<2",
+    "1/(x^4-10x^2+1)^15>1",
+  ]) {
+    const t = performance.now();
+    analyze(s, { vars: {}, comma: true });
+    assert.ok(performance.now() - t < 2000, s);
+  }
+});
+
 test("AUDIT-271: kontrole, ki so že bile prav, ostanejo", () => {
   enako("-9/(x+3)^2<=-4", [iv(-4.5, -3, true), iv(-3, -1.5, false, true)]);
   enako("1/((x-2)*(x+3))^2>0", R(-3, 2));
