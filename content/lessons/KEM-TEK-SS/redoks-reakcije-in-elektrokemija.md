@@ -153,7 +153,7 @@ $\Delta E^\circ = E^\circ_\mathrm{katoda} - E^\circ_\mathrm{anoda}$; $n = c \cdo
 :::premisli
 Koliko molov in gramov bakra raztopi raztopina?
 ---
-Na 2 mola $\mathrm{Fe^{3+}}$ se raztopi 1 mol bakra: $n(\mathrm{Cu}) = \frac{0{,}250}{2} = 0{,}125$, torej $0{,}125\,\mathrm{mol}$. Masa: $m = 0{,}125 \cdot 63{,}55 = 7{,}94$, torej $7{,}94\,\mathrm{g}$ bakra.
+Na 2 mola $\mathrm{Fe^{3+}}$ se raztopi 1 mol bakra: $n(\mathrm{Cu}) = \frac{0{,}250}{2} = 0{,}125$, torej $0{,}125\,\mathrm{mol}$. Masa: $m = 0{,}125 \cdot 63{,}55 \approx 7{,}94$, torej $7{,}94\,\mathrm{g}$ bakra.
 :::
 
 ## Pogoste napake
@@ -234,14 +234,14 @@ napis: 10,3; 5 | Y | desno
 
 ? Člen je sestavljen iz bakrene elektrode ($E^\circ(\mathrm{Cu^{2+}/Cu}) = +0{,}34\,\mathrm{V}$) in neznane kovine M v raztopini ionov $\mathrm{M^{2+}}$. Kovina M je anoda, izmerjena standardna napetost je $0{,}78\,\mathrm{V}$. Kolikšen je $E^\circ(\mathrm{M^{2+}/M})$ v voltih?
 = -0,44 V | 0,01
-~ 0,44 | Pozabil si na predznak. Anoda ima manjši potencial kot katoda, ta pa je $+0{,}34\,\mathrm{V}$, zato mora biti $E^\circ$ kovine M negativen.
+~ 0,44 | Pozabil si na predznak. Anoda ima za $0{,}78\,\mathrm{V}$ manjši potencial kot katoda. To je več kot $0{,}34\,\mathrm{V}$, zato mora biti $E^\circ$ kovine M negativen.
 ~ 1,12 | Tako dobiš, če M obravnavaš kot katodo. M je anoda: $E^\circ_\mathrm{anoda} = E^\circ_\mathrm{katoda} - \Delta E^\circ$.
 > $0{,}78 = 0{,}34 - E^\circ(\mathrm{M})$, torej $E^\circ(\mathrm{M}) = -0{,}44\,\mathrm{V}$. To je železo.
 
 ? Odpadno tiskano vezje telefona vsebuje približno $2{,}0\,\mathrm{g}$ bakra. Oceni, koliko mililitrov raztopine $\mathrm{FeCl_3}$ s $c(\mathrm{Fe^{3+}}) = 1{,}0\,\mathrm{mol/L}$ potrebuješ vsaj, da ves baker raztopiš ($M(\mathrm{Cu}) = 63{,}55\,\mathrm{g/mol}$).
 = 63 mL | 3
 ~ 31 | Pozabil si, da en atom bakra potrebuje dva iona $\mathrm{Fe^{3+}}$: $\mathrm{Cu + 2\,Fe^{3+} \rightarrow Cu^{2+} + 2\,Fe^{2+}}$.
-> $n(\mathrm{Cu}) = \frac{2{,}0}{63{,}55} = 0{,}031\,\mathrm{mol}$, $n(\mathrm{Fe^{3+}}) = 0{,}063\,\mathrm{mol}$, $V = \frac{0{,}063}{1{,}0} = 0{,}063\,\mathrm{L}$, torej približno $63\,\mathrm{mL}$.
+> $n(\mathrm{Cu}) = \frac{2{,}0}{63{,}55} \approx 0{,}031\,\mathrm{mol}$, $n(\mathrm{Fe^{3+}}) \approx 0{,}063\,\mathrm{mol}$, $V = \frac{0{,}063}{1{,}0} = 0{,}063\,\mathrm{L}$, torej približno $63\,\mathrm{mL}$.
 
 ? Nosilec antene je iz jekla (železa), prevlečenega s cinkom. Prevleka se opraska in železo pride v stik z vlažnim zrakom. Kaj se zgodi? $E^\circ(\mathrm{Zn^{2+}/Zn}) = -0{,}76\,\mathrm{V}$, $E^\circ(\mathrm{Fe^{2+}/Fe}) = -0{,}44\,\mathrm{V}$.
 - Na mestu praske takoj zarjavi železo, ker je izpostavljeno zraku.
