@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/iracionalne-enacbe.md
-sha256: 4a1d8aea968924e7e2c8a664ee23220e495da508bafd76bc50af472dacb1d951
+sha256: 583fcafdb8ca8ea44804908e2113113c7e140cd80e64d3322d72185d62a02885
 Model: enote (cm, kg, m²) so izpuščene; »je približno« pomeni zaokrožitev na eno decimalko (napaka < 0,05). »Koren obstaja«
 pomeni, da obstaja y ≥ 0 z y² = A. Presečišče dveh krivulj je točka (x, y), ki leži na obeh grafih (`Presecisca`).
 Ni v Leanu: besedila nalog, vprašanja in ponujeni odgovori, seznama simbolov in podatkov, zapisa »enačbo zapišemo v obliki
@@ -1110,7 +1110,7 @@ theorem matura3_odgovor : {x : ℝ | 0 ≤ x + 5} = Set.Ici (-5) ∧ {x : ℝ | 
 /-- Ustno vprašanje 1: enačba A = B², dobljena iz √A = B, reši tudi −√A = B (glej `kvadriranje_obe_krivulji`);
 navidezne rešitve izloči pogoj B ≥ 0 (glej `kor_eq`).
 trditev: MAT-SS-2/iracionalne-enacbe#ustno1
-besedilo: »Enačbi $A = B^2$, ki jo dobimo iz $\sqrt{A} = B$, zadoščajo tudi rešitve enačbe $-\sqrt{A} = B$, zato so njene rešitve le kandidati. Navidezne rešitve izločimo s pogojem $B \ge 0$ ali s preizkusom v prvotni enačbi.« -/
+besedilo: »Enačbi $A = B^2$, ki jo dobimo iz $\sqrt{A} = B$, zadoščajo tudi rešitve enačbe $-\sqrt{A} = B$, zato so rešitve enačbe $A = B^2$ le kandidati. Navidezne rešitve izločimo s pogojem $B \ge 0$ ali s preizkusom v prvotni enačbi.« -/
 theorem ustno1 {A B : ℝ} (hA : 0 ≤ A) : (√A = B → A = B ^ 2) ∧ (-√A = B → A = B ^ 2) ∧ (√A = B ↔ A = B ^ 2 ∧ 0 ≤ B) := by
   refine ⟨fun h => ((kor_eq hA).mp h).1, fun h => ?_, kor_eq hA⟩
   rw [← h, neg_sq, Real.sq_sqrt hA]

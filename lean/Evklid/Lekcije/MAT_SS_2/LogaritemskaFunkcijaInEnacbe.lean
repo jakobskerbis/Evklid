@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-SS-2/logaritemska-funkcija-in-enacbe.md
-sha256: 4fb65d439f45c2fab72b45f776cf402f1c82837c9eab861158262e7c84a7d02d
+sha256: ff54f27c225ad993c2fa345fef9cf4c9d9c5823ecd3d3424782c5b63cf19ca4d
 Model: logₐ je `Real.logb a`, desetiški log je `Real.logb 10`, aˣ je `Real.rpow`. V Leanu je `Real.logb` definiran za vsak x
   (log 0 = 0, log(−x) = log x), zato so pogoji »logaritmand > 0« predpostavke ali del množice rešitev, »logₐ(u(x)) obstaja« pa
   pomeni: obstaja eksponent y z aʸ = u(x) (`Dlog`, odtod D = {x : u(x) > 0}). `Graf f D` je množica točk (x, f(x)), x ∈ D;
@@ -382,7 +382,7 @@ example := (razteg_graf 2 (-3)).2.2.2 (by norm_num)
 /-- Razlaga 5: za vsako funkcijo f na D in k > 0 je graf f(kx) slika grafa f pri (x, y) ↦ (x/k, y): pri k > 1 so točke k-krat bliže osi y
 (skrčitev), pri 0 < k < 1 dlje (razteg); posebej za logₐ na (0, ∞).
 trditev: MAT-SS-2/logaritemska-funkcija-in-enacbe#skrcitev-graf
-besedilo: »Pri $g(x) = \log_a (kx)$ s $k > 0$ se graf v smeri osi $x$ skrči s faktorjem $k$ (pri $0 < k < 1$ se raztegne) (kot pri vsaki funkciji).« -/
+besedilo: »Pri $g(x) = \log_a (kx)$ s $k > 0$ se graf v smeri osi $x$ pri $k > 1$ skrči s faktorjem $k$, pri $0 < k < 1$ pa raztegne s faktorjem $\frac{1}{k}$ (kot pri vsaki funkciji).« -/
 theorem skrcitev_graf (a k : ℝ) (hk : 0 < k) :
     (∀ (f : ℝ → ℝ) (D : Set ℝ), Graf (fun x => f (k * x)) {x | k * x ∈ D} = (fun T : ℝ × ℝ => (T.1 / k, T.2)) '' Graf f D) ∧
     Graf (fun x => logb a (k * x)) (Set.Ioi 0) = (fun T : ℝ × ℝ => (T.1 / k, T.2)) '' Graf (logb a) (Set.Ioi 0) ∧
