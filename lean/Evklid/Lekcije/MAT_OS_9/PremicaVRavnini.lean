@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-9/premica-v-ravnini.md
-sha256: 15503b1782acc64efbb127f00f4d88e65690929764f1370e2394b2e9d6ae6869
+sha256: f9b0331c5f8c8c38992dc8d1149dde15a7bfc5171e2bbed6b1f22699263faac7
 Model: premica y = kx + n je množica točk (x, y) z y = kx + n; točka »leži na premici«, ko njeni koordinati
 izpolnita enačbo. »Vzporedni« pomeni po lekciji: premici nimata skupne točke ali sovpadata (sovpadajoči štejeta
 za vzporedni); pravilo je dokazano tudi za geometrijski premici `premica k n` = `line[ℝ, (0, n), (1, k + n)]` v ℝ × ℝ z
@@ -560,7 +560,7 @@ theorem napaka_deljenje : (22:ℝ) - 10 = 12 ∧ ((22:ℝ) - 10) / (7 - 3) = 3 �
 /-- Pogoste napake 4: n ni kar koordinata y točke (1, 5): za premico skozi (1, 5) je n = 5 − k, torej n = 5 le pri k = 0. Splošno je
 pri točki (x, y) na premici n = y natanko tedaj, ko je x = 0 ali k = 0; za točko (0, 4) je n = 4.
 trditev: MAT-OS-9/premica-v-ravnini#napaka-n
-besedilo: »Pri točki $(1, 5)$ to ni res: $n$ je vrednost $y$ pri $x = 0$. Velja le, če točka leži na osi $y$, na primer $(0, 4)$, ali če je premica vodoravna ($k = 0$).« -/
+besedilo: »Pri točki $(1, 5)$ to na splošno ni res: $n$ je vrednost $y$ pri $x = 0$. Velja le, če točka leži na osi $y$, na primer $(0, 4)$, ali če je premica vodoravna ($k = 0$).« -/
 theorem napaka_n (k n : ℝ) :
     (NaPremici k n 1 5 → n = 5 - k ∧ (n = 5 ↔ k = 0)) ∧ (NaPremici k n 0 4 → n = 4) ∧
     ∀ x y : ℝ, NaPremici k n x y → (n = y ↔ x = 0 ∨ k = 0) := by

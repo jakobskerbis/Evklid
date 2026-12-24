@@ -36,7 +36,7 @@ oznaka: 0 | 0
 skok: -6 -> -15 | skok za 9 v levo
 :::
 
-Iz teh primerov sledi pravilo. Pri **enakih predznakih** absolutni vrednosti seštejemo in predznak obdržimo. Pri **različnih predznakih** manjšo absolutno vrednost odštejemo od večje, rezultat pa dobi predznak števila z večjo absolutno vrednostjo; če sta absolutni vrednosti enaki, je vsota $0$. Vseh 45 minut skupaj: $(-6) + 12 + (-9) = -3$. Res, iz $83\,\%$ smo prišli na $80\,\%$.
+Iz teh primerov sledi pravilo. Pri **enakih predznakih** absolutni vrednosti seštejemo in predznak obdržimo. Pri **različnih predznakih** manjšo absolutno vrednost odštejemo od večje, rezultat pa dobi predznak števila z večjo absolutno vrednostjo; če sta absolutni vrednosti enaki, je vsota $0$, na primer $(-5) + 5 = 0$. Vseh 45 minut skupaj: $(-6) + 12 + (-9) = -3$. Res, iz $83\,\%$ smo prišli na $80\,\%$.
 
 V simulaciji spodaj (Računanje s celimi števili) nastavi račun, v katerem prišteješ negativno število, na primer $3 + (-5)$. Opazuj, v katero smer skoči točka in kje pristane glede na $0$.
 
@@ -178,7 +178,7 @@ Več, ker odštevanje $-8$ doda $8$, $-5$ pa odvzame le $5$. $12 + 8 + (-5) = 20
 ## Povzetek
 
 - Odštevanje je seštevanje nasprotnega števila: $a - b = a + (-b)$.
-- Seštevanje: enaka predznaka, absolutni vrednosti seštejemo, predznak ostane. Različna predznaka, absolutni vrednosti odštejemo, predznak ima število z večjo absolutno vrednostjo.
+- Seštevanje: enaka predznaka, absolutni vrednosti seštejemo, predznak ostane. Različna predznaka, absolutni vrednosti odštejemo, predznak ima število z večjo absolutno vrednostjo. Vsota nasprotnih števil je $0$.
 - Množenje in deljenje: enaka predznaka dasta $+$, različna dasta $-$.
 - Z $0$ ne delimo.
 - Vrstni red: oklepaji, množenje in deljenje, seštevanje in odštevanje.

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-9/graf-linearne-funkcije.md
-sha256: 1484bc4f0bb6558484327e0f86f7fd44ed9b4f2b263b21c398faa407afc31ee4
+sha256: 6c5b221cddda4659ebbc2611b11e557b078b966b83b65426ace7c3156e7c3710
 Model: linearna funkcija je `f k n x = k·x + n` na ℝ, njen graf je množica `graf k n` vseh točk (x, f k n x) v ℝ × ℝ, osi sta
 množici `osX` (y = 0) in `osY` (x = 0); premica skozi A in B je `line[ℝ, A, B]` (vse točke A + t(B − A)).
 Ni v Leanu: risbe, drsniki in simulacija kot slike (dokazano je, kar slike trdijo računsko: presečišči z osema,
@@ -576,7 +576,7 @@ example := (slika_nicla 2).1 1 (by norm_num)
 /-- Na sliki: pri stalnem n ≠ 0 je ničla bolj strme premice bližje osi y (|k₁| < |k₂|, k₁ ≠ 0 ⇒
 |−n/k₂| < |−n/k₁|).
 trditev: MAT-OS-9/graf-linearne-funkcije#slika-strmejsa
-besedilo: »ničla pa se pri $n \neq 0$ in bolj strmi premici približa osi $y$.« -/
+besedilo: »Če je $n \ne 0$, se ničla pri bolj strmi premici približa osi $y$.« -/
 theorem slika_strmejsa (n k₁ k₂ : ℝ) (hn : n ≠ 0) (hk₁ : k₁ ≠ 0) (hk : |k₁| < |k₂|) :
     |-n / k₂| < |-n / k₁| := by
   have h1 : 0 < |k₁| := abs_pos.mpr hk₁

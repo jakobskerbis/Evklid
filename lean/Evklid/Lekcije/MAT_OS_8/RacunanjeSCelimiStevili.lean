@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-8/racunanje-s-celimi-stevili.md
-sha256: c2af49d9ae2821e58a3c73f628ae2c2b114b2cde82157de81e26178a3cc49351
+sha256: 375d35d955463c67b6e54135609a2683c99e0a44c1c3232767c7186b61ab0937
 Model: cela števila so `ℤ`. Deljenje »a : b« je Leanovo `a / b` v `ℤ` (zaokroži navzdol); lekcija deli le
 takrat, ko je deljenje brez ostanka, in tam se ujema z navadnim deljenjem (pravilo deljenja je dokazano s
 pogojema b ≠ 0 in b ∣ a). Lean: a / 0 = 0, zato je »z 0 ne delimo« dokazano kot »ni števila x z x · 0 = 5«.

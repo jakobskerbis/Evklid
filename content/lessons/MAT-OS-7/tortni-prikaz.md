@@ -195,7 +195,7 @@ Ko gostje pogledajo mizo, takoj vidijo, katerega lesa je največ. To je tortni p
 
 ? Katera trditev o tortnem prikazu drži?
 - Izsek za $10\,\%$ podatkov ima središčni kot $10^\circ$.
-~ Odstotek ni stopinja. Ves krog je $360^\circ$, zato je $10\,\%$ enako $36^\circ$.
+~ Odstotek ni stopinja. Ves krog je $360^\circ$, zato $10\,\%$ ustreza kotu $36^\circ$.
 + Središčni koti vseh izsekov skupaj merijo $360^\circ$.
 - Središčni kot izseka je enak številu podatkov v skupini.
 ~ Kot je odvisen od dela celote, ne od števila samega. $5$ od $10$ je pol kroga, $5$ od $100$ pa majhen izsek.

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-7/tortni-prikaz.md
-sha256: c548962422468b9f8a3adc025153c7a7ced3f8506a5bdd009d465af063a23e4a
+sha256: aa2d791ba7d3d9216e579cb1e064aaa972833b1fe39dfdef2a23a0b4df4585d5
 Model: središčni kot izseka (v stopinjah) je realno število `kot n N = n/N · 360` (n v skupini, N vseh); iz
 odstotka p je kot p·3,6. Decimalna števila so zapisana kot ulomki (3,6 = 36/10). Ves krog je 360°. Skupine so
 g : Fin k → ℝ, celota je njihova vsota. Pravilo za kot je izpeljano iz klinov: vsak od N podatkov dobi enak klin w, N
@@ -400,7 +400,7 @@ theorem mizar_ivo :
 /-- Kviz 1: izsek za 10 % ima kot 36°, ne 10°; 5 od 10 je pol kroga (180°), 5 od 100 le 18° (kot ni število
 podatkov); pravilna trditev (vsota kotov 360°) je `vsota_kotov`.
 trditev: MAT-OS-7/tortni-prikaz#kviz-1
-besedilo: »Ves krog je $360^\circ$, zato je $10\,\%$ enako $36^\circ$.« -/
+besedilo: »Ves krog je $360^\circ$, zato $10\,\%$ ustreza kotu $36^\circ$.« -/
 theorem kviz1 : (10 : ℝ) * 3.6 = 36 ∧ (36 : ℝ) ≠ 10 ∧ kot 5 10 = 180 ∧ kot 5 100 = 18 := by
   unfold kot; norm_num
 
