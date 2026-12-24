@@ -8,7 +8,8 @@ višina je r·e), sila N, ki je pravokotna na hitrost (podlaga, vrvica), in še 
 gibanje naprej s stalnim trenjem μmg. `Sistem`: N teles z notranjimi silami F i j = −F j i in zunanjimi silami. Trk: ohranitev gibalne
 količine (`Trk`), prožni trk z mirujočim telesom še ohranitev kinetične energije in u₁ ≠ v₁ (`Prozni`). Potencialna energija sile F je
 funkcija W z dW = −F·dr (`Potencialna`). Zaokrožene vrednosti so dokazane z mejami, ki ustrezajo zapisanim mestom.
-Ni v Leanu: da zakoni veljajo za resnična telesa, od kod notranja energija (segrevanje, deformacija, mišice), da je delo trenja za vsako pot
+Ni v Leanu: da sta gravitacija in električna sila v prostoru konservativni (za gravitacijo je dokazan le radialni del), ohranitev celotne
+energije skupaj z notranjo, da zakoni veljajo za resnična telesa, od kod notranja energija (segrevanje, deformacija, mišice), da je delo trenja za vsako pot
 negativno, definicije enot, udarna žilavost kot lastnost snovi, spektrometer na čas preleta kot naprava, stabilnost ravnovesja, besedila
 nalog, navodila za risanje in simulacije.
 -/
@@ -316,7 +317,8 @@ theorem vz_pot (k : ℝ) : Potencialna (fun x : ℝ => -k * x) (fun x => 1 / 2 *
     convert this using 1
     ext; simp; ring
 
-/-- Konservativna sila: delo je enako po vseh poteh med istima legama, po sklenjeni poti nič; W_p(r) = −∫F·dr od referenčne lege, A = −ΔW_p.
+/-- Predpostavimo, da ima sila potencial W (dW = −F·dr); da obstaja, če je delo po sklenjenih poteh nič, dokaže `gradient`. Tedaj je delo enako po
+vseh poteh med istima legama, po sklenjeni poti nič; W_p(r) = −∫F·dr od referenčne lege, A = −ΔW_p.
 trditev: UNI-ULFKKT-FIZ/delo-energija-in-gibalna-kolicina#konservativna-sila
 besedilo: »**4. Konservativne sile in potencialna energija.** Sila $\vec{F}(\vec{r})$, ki je odvisna le od lege, je **konservativna**, če je njeno delo med poljubnima legama enako po vseh poteh; enakovredno: delo po vsaki sklenjeni poti je nič (teža, sila vzmeti, gravitacija, električna sila). Za takšno silo izberemo referenčno lego $\vec{r}_0$ in definiramo **potencialno energijo** $W_p(\vec{r}) = -\int_{\vec{r}_0}^{\vec{r}}\vec{F}\cdot\mathrm{d}\vec{r}$; tedaj je $A_{\text{kons}} = -\Delta W_p$:« -/
 theorem konservativna_sila (F : E → E) (W : E → ℝ) (h : Potencialna F W) (r v q w : ℝ → E) (hr : ∀ t, HasDerivAt r (v t) t) (hv : Continuous v)
@@ -396,15 +398,18 @@ theorem energijska_enacba (m : ℝ) (F : E → E) (W : E → ℝ) (N r v a : ℝ
   exact ⟨k, by rw [wk h]; linarith⟩
 example := energijska_enacba 1 _ _ _ _ _ _ (vz_pot 1) continuous_const nihaj 0 3
 
-/-- Pri A' = 0 je Δ(W_k + W_p) = 0; sila proti gibanju (trenje, N·v ≤ 0) mehansko energijo zmanjša, sila v smeri gibanja (motor) jo poveča.
+/-- Pri A' = 0 je Δ(W_k + W_p) = 0; pri A' < 0 se mehanska energija zmanjša, pri A' > 0 poveča. Delo sile, ki ves čas kaže proti gibanju
+(trenje, N·v ≤ 0), je ne poveča, delo sile v smeri gibanja (motor, N·v ≥ 0) pa ne zmanjša.
 trditev: UNI-ULFKKT-FIZ/delo-energija-in-gibalna-kolicina#trenje-in-motor
-besedilo: »pri $A' = 0$ pa $\Delta(W_k + W_p) = 0$. Trenje mehansko energijo zmanjša ($A' < 0$), motor ali mišice jo povečajo ($A' > 0$). Celotna energija, ki vključuje tudi notranjo energijo, pa se ohrani vedno: »izgubljena« mehanska energija se pretvori v notranjo energijo (segrevanje).« -/
+besedilo: »pri $A' = 0$ pa $\Delta(W_k + W_p) = 0$. Trenje mehansko energijo zmanjša ($A' < 0$), motor ali mišice jo povečajo ($A' > 0$).« -/
 theorem trenje_in_motor (m : ℝ) (F : E → E) (W : E → ℝ) (N r v a : ℝ → E) (hW : Potencialna F W) (hN : Continuous N) (h : Telo m (fun t => F (r t) + N t) r v a)
     (t₁ t₂ : ℝ) (ht : t₁ ≤ t₂) : (delo N v t₁ t₂ = 0 → Wk m ‖v t₂‖ + W (r t₂) - (Wk m ‖v t₁‖ + W (r t₁)) = 0) ∧
+      (delo N v t₁ t₂ < 0 → Wk m ‖v t₂‖ + W (r t₂) < Wk m ‖v t₁‖ + W (r t₁)) ∧
+      (0 < delo N v t₁ t₂ → Wk m ‖v t₁‖ + W (r t₁) < Wk m ‖v t₂‖ + W (r t₂)) ∧
       ((∀ t, ⟪N t, v t⟫ ≤ 0) → Wk m ‖v t₂‖ + W (r t₂) ≤ Wk m ‖v t₁‖ + W (r t₁)) ∧
       ((∀ t, 0 ≤ ⟪N t, v t⟫) → Wk m ‖v t₁‖ + W (r t₁) ≤ Wk m ‖v t₂‖ + W (r t₂)) := by
   have k := en_pot hW hN h t₁ t₂
-  refine ⟨fun h0 => by linarith, fun h0 => ?_, fun h0 => ?_⟩
+  refine ⟨fun h0 => by linarith, fun h0 => by linarith, fun h0 => by linarith, fun h0 => ?_, fun h0 => ?_⟩
   · have : delo N v t₁ t₂ ≤ 0 := by
       have : 0 ≤ ∫ t in t₁..t₂, -⟪N t, v t⟫ := intervalIntegral.integral_nonneg ht fun t _ => neg_nonneg.2 (h0 t)
       rw [intervalIntegral.integral_neg] at this; rw [delo]; linarith

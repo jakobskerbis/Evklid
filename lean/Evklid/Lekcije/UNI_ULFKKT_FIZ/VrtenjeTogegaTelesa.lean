@@ -1,13 +1,13 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/vrtenje-togega-telesa.md
-sha256: 1bd2a99391156c48d1a9ac87b3667a007200e0c5fdeed919d35db1472ae77821
+sha256: c223d79c8965f713e68030d977a42996add66d4286818838427f93a11915da1d
 Model: količine so realna števila v osnovnih enotah SI (m, kg, s, N, J); stopinje `st x` = x·π/180, obrati na sekundo ν dajo ω = 2πν. Navor v prostoru je
 vektorski produkt `kr`, v ravnini, pravokotni na os, `nav` (ravnina = kompleksna števila, os v izhodišču, pozitivno v nasprotni smeri urnega kazalca).
 Telo je končen sistem delcev (`Sistem`: 2. in 3. Newtonov zakon, notranji sili na isti nosilki); togo telo ima stalne razdalje delcev od osi in skupen kot φ(t).
 Iz tega so izpeljani dΓ/dt = ΣM, ΣM = Jα in ohranitev Γ. Homogena telesa (`Jobroc`, `Jkolut`, `Jkrogla`, `Jpalica`) so integrali ∫ r² dm. Steinerjev izrek
 je v ravnini, pravokotni na osi (za delce) in za palico (integral). `Utez`, `Miza`, `Kotali` so enačbe gibanja iz primerov. »≈« so meje na zapisana mesta
 (pri 4,905 ≈ 4,91 točno polovica zadnjega mesta), tudi za račun z zaokroženimi vmesnimi vrednostmi, kjer ga lekcija zapiše.
-Ni v Leanu: enote in pravilo desne roke, definicija togega telesa, Steinerjev izrek in zakon vrtenja za zvezno porazdelitev mase (razen palice),
+Ni v Leanu: ravnovesje za vrtenje okoli poljubne osi v prostoru (dokazano je za os s stalno smerjo), enote in pravilo desne roke, definicija togega telesa, Steinerjev izrek in zakon vrtenja za zvezno porazdelitev mase (razen palice),
 obstoj glavnih osi tenzorja in opletanje, korak 2 primera 1 (0,217 · 80 = 17,36 se ne zaokroži na 17,3), W_k2 v koraku 4 primera 3 (½ · 2,0 · 9,42² = 88,74 se ne zaokroži na
 88,8; vrednost 88,8 je dokazana iz 9π²), vrtljivi stol in kolo, centrifuga (ravnoteženje), vztrajniki, spektri, besedila nalog, risba, navodila.
 -/
@@ -573,14 +573,19 @@ theorem rocica_sin (r F : V) (hF : F ≠ 0) (d : ℝ) : Rocica r F d ↔ d = ‖
 
 example := rocica_sin (WithLp.toLp 2 ![1, 0, 0]) (WithLp.toLp 2 ![0, 1, 0]) (fun h => by simpa using congrArg (fun x : V => x 1) h) 1
 
-/-- Razlaga 2: če nosilka r + tF vsebuje os (izhodišče), je navor nič.
+/-- Razlaga 2: če nosilka r + tF vsebuje izhodišče, je navor nič; če seka os skozi izhodišče s smerjo e, je nič komponenta navora vzdolž osi.
 trditev: UNI-ULFKKT-FIZ/vrtenje-togega-telesa#skozi-os
 besedilo: »Sila, katere nosilka gre skozi os, nima navora.« -/
-theorem skozi_os (r F : V) (h : ∃ t : ℝ, r + t • F = 0) : kr r F = 0 := by
-  obtain ⟨t, h⟩ := h
+theorem skozi_os : (∀ r F : V, (∃ t : ℝ, r + t • F = 0) → kr r F = 0) ∧
+    ∀ (e r F : V) (t c : ℝ), r + t • F = c • e → inner ℝ e (kr r F) = 0 := by
+  refine ⟨fun r F ⟨t, h⟩ => ?_, fun e r F t c h => ?_⟩
+  swap
+  · rw [eq_sub_of_add_eq h]
+    simp [kr_apply, crossProduct, PiLp.inner_apply, Fin.sum_univ_three]; ring
   rw [eq_neg_of_add_eq_zero_left h, map_neg, map_smul, LinearMap.neg_apply, LinearMap.smul_apply, kr_self]; simp
 
-example := skozi_os (WithLp.toLp 2 ![-3, 0, 0]) (WithLp.toLp 2 ![1, 0, 0]) ⟨3, by ext i; fin_cases i <;> simp⟩
+example := skozi_os.1 (WithLp.toLp 2 ![-3, 0, 0]) (WithLp.toLp 2 ![1, 0, 0]) ⟨3, by ext i; fin_cases i <;> simp⟩
+example := skozi_os.2 (WithLp.toLp 2 ![0, 0, 1]) (WithLp.toLp 2 ![-3, 0, 2]) (WithLp.toLp 2 ![1, 0, 0]) 3 2 (by ext i; fin_cases i <;> simp)
 
 /-! ## Vztrajnostni moment -/
 
@@ -1412,20 +1417,25 @@ theorem zgled4 : Sistem kr (fun _ : Fin 1 => 2) (fun _ t => WithLp.toLp 2 ![1, 0
 
 example := (izpit_ohranitev zgled4).2 (by simp) 1 0
 
-/-- Izpit: moč sil F i na delce togega telesa (hitrost iωr) je Mω, delo stalnega navora je M(φ₂ − φ₁) = ∫ M dφ, energija kotaljenja iz delcev.
+/-- Izpit: moč sil F i na delce togega telesa (hitrost iωr) je Mω, delo navora N(φ), ∫ P dt, je ∫ N dφ (pri stalnem M je to
+M(φ₂ − φ₁)), energija kotaljenja iz delcev.
 trditev: UNI-ULFKKT-FIZ/vrtenje-togega-telesa#izpit-energija
 besedilo: »izpeljavo $A = \int M\,\mathrm{d}\varphi$, $P = M\omega$ in kinetične energije kotaljenja.« -/
 theorem izpit_energija {ι : Type} [Fintype ι] (m : ι → ℝ) (r F q : ι → ℂ) (v ω M p₁ p₂ : ℝ) (hM : M = ∑ i, nav (r i) (F i))
     (hT : ∑ i, m i • (q i - 0) = 0) : ∑ i, ((F i).re * (Complex.I * ω * r i).re + (F i).im * (Complex.I * ω * r i).im) = M * ω ∧
       ∫ _p in p₁..p₂, M = M * (p₂ - p₁) ∧
+      (∀ N φ w : ℝ → ℝ, Continuous N → Continuous w → (∀ t, HasDerivAt φ (w t) t) →
+        ∀ t₁ t₂, ∫ t in t₁..t₂, N (φ t) * w t = ∫ p in φ t₁..φ t₂, N p) ∧
       ∑ i, 1 / 2 * m i * ‖(v : ℂ) - Complex.I * ω * q i‖ ^ 2 = 1 / 2 * (∑ i, m i) * v ^ 2 + 1 / 2 * Jos m q 0 * ω ^ 2 := by
-  refine ⟨?_, by rw [intervalIntegral.integral_const, smul_eq_mul]; ring, (kotaljenje_energija m q v ω 1 hT).1⟩
+  refine ⟨?_, by rw [intervalIntegral.integral_const, smul_eq_mul]; ring, fun N φ w hN hw hφ t₁ t₂ =>
+    intervalIntegral.integral_comp_mul_deriv (fun t _ => hφ t) hw.continuousOn hN, (kotaljenje_energija m q v ω 1 hT).1⟩
   rw [hM, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => by rw [nav_apply]; simp; ring
 
 example := izpit_energija (fun _ : Fin 2 => 1) (![1, 2]) (![Complex.I, Complex.I]) (![1, -1]) 1 1 3 0 1 (by simp [nav_apply]; norm_num) (by simp)
 
-/-- Povzetek, 6. alineja: pogoja za mirovanje togega telesa, ki na začetku miruje; glede na drugo točko je pogoj za navore isti.
+/-- Povzetek, 6. alineja: pogoja sta enakovredna ničelnemu pospešku masnega središča in ničelnemu kotnemu pospešku; mirovanje skozi čas je v
+`ravnovesje`; glede na drugo točko je pogoj za navore isti.
 trditev: UNI-ULFKKT-FIZ/vrtenje-togega-telesa#povzetek-ravnovesje
 besedilo: »Ravnovesje: $\sum\vec{F} = 0$ in $\sum\vec{M} = 0$.« -/
 theorem povzetek_ravnovesje {ι : Type} [Fintype ι] (m J : ℝ) (r F : ι → V) (hm : m ≠ 0) (hJ : J ≠ 0) (a : V) (α : ℝ) (e : V) (he : e ≠ 0)

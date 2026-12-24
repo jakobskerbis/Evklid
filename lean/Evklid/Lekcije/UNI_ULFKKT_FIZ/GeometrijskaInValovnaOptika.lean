@@ -780,16 +780,16 @@ example := mrezica_drugi _ _ (rz 1 (by norm_num)) (rz 2 (by norm_num))
   tan_m (a := 0.319199) (b := 0.319201) _ _ h.1 h.2.1 (by rw [z1 h]; norm_num) (by rw [z1 h]; norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 /-- pomozno -/ theorem t2 {x : ℝ} (h : Red lz 2 x) : 0.8294 < tan (st x) ∧ tan (st x) < 0.82942 :=
   tan_m (a := 0.638399) (b := 0.638401) _ _ h.1 h.2.1 (by rw [z2 h]; norm_num) (by rw [z2 h]; norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-/-- Primer 3: odmika y = L tan θ pri L = 1,00 m za prava kota; iz zaokroženih kotov da tan 18,6° isto 0,337, tan 39,7° pa 0,830 (0,829 je iz nezaokroženega kota).
+/-- Primer 3: odmika y = L tan θ pri L = 1,00 m za prava kota; iz zaokroženih kotov dasta tan 18,6° in tan 39,67° isto, 0,337 in 0,829.
 Približek mλL/d da 0,319 oziroma 0,638, kar je premalo.
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#mrezica-odmika
-besedilo: »$y_1 = 1{,}00\,\mathrm{m} \cdot \tan 18{,}6^\circ \approx 0{,}337\,\mathrm{m}$« -/
+besedilo: »$y_1 = 1{,}00\,\mathrm{m} \cdot \tan 18{,}6^\circ \approx 0{,}337\,\mathrm{m}$, $y_2 = 1{,}00\,\mathrm{m} \cdot \tan 39{,}67^\circ \approx 0{,}829\,\mathrm{m}$.« -/
 theorem mrezica_odmika (θ₁ θ₂ : ℝ) (h : Red lz 1 θ₁) (h' : Red lz 2 θ₂) : |1.00 * tan (st θ₁) - 0.337| < 0.0005 ∧ |1.00 * tan (st 18.6) - 0.337| < 0.0005 ∧
-    |1.00 * tan (st θ₂) - 0.829| < 0.0005 ∧ |1.00 * tan (st 39.7) - 0.830| < 0.0005 ∧ 1 * lz * 1.00 / dm < 1.00 * tan (st θ₁) - 0.01 ∧ 2 * lz * 1.00 / dm < 1.00 * tan (st θ₂) - 0.1 := by
+    |1.00 * tan (st θ₂) - 0.829| < 0.0005 ∧ |1.00 * tan (st 39.67) - 0.829| < 0.0005 ∧ 1 * lz * 1.00 / dm < 1.00 * tan (st θ₁) - 0.01 ∧ 2 * lz * 1.00 / dm < 1.00 * tan (st θ₂) - 0.1 := by
   have a := t1 h; have b := t2 h'; have s := sin_meja 18.6 0.31895 0.31897 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have s' := sin_meja 39.7 0.63876 0.63877 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have s' := sin_meja 39.67 0.63835 0.63837 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have c := tan_m (x := 18.6) 0.3365 0.3366 (by norm_num) (by norm_num) s.1 s.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have c' := tan_m (x := 39.7) 0.8301 0.8303 (by norm_num) (by norm_num) s'.1 s'.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have c' := tan_m (x := 39.67) 0.8292 0.8294 (by norm_num) (by norm_num) s'.1 s'.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have e1 : 1 * lz * 1.00 / dm = 0.3192 := by norm_num [lz, dm]
   have e2 : 2 * lz * 1.00 / dm = 0.6384 := by norm_num [lz, dm]
   rw [e1, e2]; refine ⟨?_, ?_, ?_, ?_, by linarith [a.1], by linarith [b.1]⟩ <;> rw [abs_lt] <;> constructor <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2, c'.1, c'.2]
@@ -830,11 +830,11 @@ example := rdeca_kot (kt (0.410 / 1.00)) (1 / cos (st (kt (0.410 / 1.00)))) rkp.
   have s := rk h.1 h.2.1 ht; have e : lam = dm * sin (st x) := by rw [h.2.2]; push_cast; ring
   refine ⟨e, ?_, ?_⟩ <;> rw [e, dm] <;> norm_num <;> linarith [s.1, s.2]
 /-- pomozno -/ theorem lrp : Red (dm * sin (st (kt (0.410 / 1.00)))) 1 (kt (0.410 / 1.00)) := ⟨rkp.1, rkp.2.1, by push_cast; ring⟩
-/-- Primer 3: valovna dolžina rdečega laserja (sin θ₁' je med 0,37935 in 0,379354, na štiri decimalke 0,3794; zapisano 0,3793 je odrezano).
+/-- Primer 3: valovna dolžina rdečega laserja (sin θ₁' je na štiri decimalke 0,3794).
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#rdeca-valovna-dolzina
 besedilo: »$\lambda' = d\sin\theta_1' = 1{,}667 \cdot 10^{-6} \cdot 0{,}3794\,\mathrm{m} \approx 6{,}32 \cdot 10^{-7}\,\mathrm{m} = 632\,\mathrm{nm}$, ker je $m = 1$.« -/
-theorem rdeca_valovna (lam x : ℝ) (h : Red lam 1 x) (ht : tan (st x) = 0.410 / 1.00) : lam = dm * sin (st x) ∧ |sin (st x) - 0.3793| < 0.0001 ∧
-    |(1.667 * 10 ^ (-6 : ℤ) * 0.3793 : ℝ) - 6.32 * 10 ^ (-7 : ℤ)| < 0.005 * 10 ^ (-7 : ℤ) ∧ |lam - 632 * 10 ^ (-9 : ℤ)| < 0.5 * 10 ^ (-9 : ℤ) := by
+theorem rdeca_valovna (lam x : ℝ) (h : Red lam 1 x) (ht : tan (st x) = 0.410 / 1.00) : lam = dm * sin (st x) ∧ |sin (st x) - 0.3794| < 0.00005 ∧
+    |(1.667 * 10 ^ (-6 : ℤ) * 0.3794 : ℝ) - 6.32 * 10 ^ (-7 : ℤ)| < 0.005 * 10 ^ (-7 : ℤ) ∧ |lam - 632 * 10 ^ (-9 : ℤ)| < 0.5 * 10 ^ (-9 : ℤ) := by
   have s := rk h.1 h.2.1 ht; obtain ⟨e, a, b⟩ := lr h ht; refine ⟨e, by rw [abs_lt]; constructor <;> linarith [s.1, s.2], by norm_num [abs_lt], ?_⟩
   rw [abs_lt]; norm_num at a b ⊢; constructor <;> linarith
 example := rdeca_valovna _ _ lrp rkp.2.2
@@ -1091,11 +1091,22 @@ theorem vlakno_celo (n₁ n₂ a t : ℝ) (h2 : 0 < n₂) (h : n₂ < n₁) (a0 
 /-- pomozno -/ theorem celp : 1.00 * sin (st (ks (1.48 * sin (st (90 - ks (1.46 / 1.48)))))) = 1.48 * sin (st (90 - ks (1.46 / 1.48))) := by
   rw [(ks_p cel.1 cel.2.le).2.2]; norm_num
 example := vlakno_celo 1.48 1.46 _ _ (by norm_num) (by norm_num) mf_p.1 (ks_o (by norm_num) (by norm_num)) mf_p.2.2 celp
-/-- Naloga 1: največji vpadni kot na čelu.
+/-- Vpadni kot t, pri katerem je kot z osjo v jedru ravno 90° − a, je največji: žarek z vpadnim kotom x (v jedru g) ostane ujet natanko tedaj, ko je x ≤ t.
+pomozno -/
+theorem vlakno_vstop (a t : ℝ) (a0 : 0 ≤ a) (a9 : a < 90) (ha : Lom 1.48 1.46 a 90) (p0 : 0 ≤ t) (p9 : t ≤ 90) (ht : 1.00 * sin (st t) = 1.48 * sin (st (90 - a))) :
+    ∀ x g, 0 ≤ x → x ≤ 90 → Lom 1.00 1.48 x g → ((¬∃ y, y < 90 ∧ Lom 1.48 1.46 (90 - g) y) ↔ x ≤ t) := by
+  intro x g x0 x9 l
+  rw [(vlakno_ujet a a0 a9.le ha).2 g l.2.1 l.2.2, ← not_lt, ← not_lt, not_iff_not, ← sin_raste_iff (by linarith) (by linarith) l.2.1 l.2.2, ← sin_raste_iff p0 p9 x0 x9]
+  have := l.1
+  constructor <;> intro h <;> linarith
+example := vlakno_vstop _ _ mf_p.1 (ks_o (by norm_num) (by norm_num)) mf_p.2.2 celk.1 celk.2 celp 10 _ (by norm_num) (by norm_num)
+  (lom_prica' 1.00 1.48 10 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+/-- Naloga 1: vpadni kot t na čelu je največji, pri katerem žarek ostane ujet (x je vpadni kot, g kot z osjo v jedru); njegova vrednost.
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#vlakno-vpadni-kot
 besedilo: »$\sin\theta_0 = \sqrt{1{,}48^2 - 1{,}46^2} = \sqrt{0{,}0588} \approx 0{,}242$, torej $\theta_0 \approx 14{,}0^\circ$.« -/
 theorem vlakno_vpadni (a t : ℝ) (a0 : 0 ≤ a) (a9 : a < 90) (ha : Lom 1.48 1.46 a 90) (t0 : 0 ≤ t) (t9 : t ≤ 90) (ht : 1.00 * sin (st t) = 1.48 * sin (st (90 - a))) :
-    sin (st t) = √(1.48 ^ 2 - 1.46 ^ 2) ∧ (1.48 ^ 2 - 1.46 ^ 2 : ℝ) = 0.0588 ∧ |√(0.0588 : ℝ) - 0.242| < 0.0005 ∧ |t - 14.0| < 0.05 := by
+    sin (st t) = √(1.48 ^ 2 - 1.46 ^ 2) ∧ (1.48 ^ 2 - 1.46 ^ 2 : ℝ) = 0.0588 ∧ |√(0.0588 : ℝ) - 0.242| < 0.0005 ∧ |t - 14.0| < 0.05 ∧
+    ∀ x g, 0 ≤ x → x ≤ 90 → Lom 1.00 1.48 x g → ((¬∃ y, y < 90 ∧ Lom 1.48 1.46 (90 - g) y) ↔ x ≤ t) := by
   obtain ⟨e1, e2, e3⟩ := vlakno_celo 1.48 1.46 a t (by norm_num) (by norm_num) a0 a9 ha ht
   have e : sin (st t) = √(1.48 ^ 2 - 1.46 ^ 2) := by rw [← e3, ← e2, ← e1]; norm_num
   have f : (1.48 ^ 2 - 1.46 ^ 2 : ℝ) = 0.0588 := by norm_num
@@ -1104,7 +1115,7 @@ theorem vlakno_vpadni (a t : ℝ) (a0 : 0 ≤ a) (a9 : a < 90) (ha : Lom 1.48 1.
   have k := kot 13.95 14.05 t0 t9 (e.trans (by rw [f])) (by norm_num) (by norm_num) (by norm_num)
     ((sin_meja 13.95 0 0.2424 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).2.trans l)
     (u.trans (sin_meja 14.05 0.2425 1 _ rfl (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1)
-  exact ⟨e, f, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
+  exact ⟨e, f, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith [k.1, k.2], vlakno_vstop a t a0 a9 ha t0 t9 ht⟩
 example := vlakno_vpadni _ _ mf_p.1 (ks_o (by norm_num) (by norm_num)) mf_p.2.2 celk.1 celk.2 celp
 /-- Naloga 1: čas osnega žarka (pot L = 1000 m s hitrostjo v = c₀/n₁).
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#vlakno-osni
@@ -1135,12 +1146,13 @@ theorem vlakno_zamik (t₀ t₁ : ℝ) (h0 : t₀ = 1000 / (c0 / 1.48)) (h1 : t�
   refine ⟨(zamik t₀ t₁ h0 h1).1, by rw [h0, c0]; norm_num [abs_lt], by norm_num [abs_lt], by norm_num [abs_lt], ?_⟩
   rw [h1, h0, c0]; norm_num [abs_lt]
 example := vlakno_zamik _ _ rfl rfl
-/-- Naloga 1, odgovor.
+/-- Naloga 1, odgovor: mejni kot a; žarek ostane ujet natanko pri vpadnih kotih do t ≈ 14,0°; zamik.
 trditev: UNI-ULFKKT-FIZ/geometrijska-in-valovna-optika#vlakno-odgovor
 besedilo: »mejni kot je okoli $80{,}6^\circ$, žarek mora vpasti pod kotom največ okoli $14{,}0^\circ$ glede na os, najbolj poševen ujet žarek pa po $1\,\mathrm{km}$ zamuja okoli $68\,\mathrm{ns}$« -/
 theorem vlakno_odgovor (a t t₀ t₁ : ℝ) (a0 : 0 ≤ a) (a9 : a < 90) (ha : Lom 1.48 1.46 a 90) (p0 : 0 ≤ t) (p9 : t ≤ 90) (ht : 1.00 * sin (st t) = 1.48 * sin (st (90 - a)))
-    (h0 : t₀ = 1000 / (c0 / 1.48)) (h1 : t₁ = t₀ * 1.48 / 1.46) : |a - 80.6| < 0.05 ∧ |t - 14.0| < 0.05 ∧ |t₁ - t₀ - 68 * 10 ^ (-9 : ℤ)| < 0.5 * 10 ^ (-9 : ℤ) := by
-  refine ⟨(vlakno_mejni a a0 a9.le ha).2.2.1, (vlakno_vpadni a t a0 a9 ha p0 p9 ht).2.2.2, ?_⟩
+    (h0 : t₀ = 1000 / (c0 / 1.48)) (h1 : t₁ = t₀ * 1.48 / 1.46) : |a - 80.6| < 0.05 ∧ |t - 14.0| < 0.05 ∧
+    (∀ x g, 0 ≤ x → x ≤ 90 → Lom 1.00 1.48 x g → ((¬∃ y, y < 90 ∧ Lom 1.48 1.46 (90 - g) y) ↔ x ≤ t)) ∧ |t₁ - t₀ - 68 * 10 ^ (-9 : ℤ)| < 0.5 * 10 ^ (-9 : ℤ) := by
+  refine ⟨(vlakno_mejni a a0 a9.le ha).2.2.1, (vlakno_vpadni a t a0 a9 ha p0 p9 ht).2.2.2.1, vlakno_vstop a t a0 a9 ha p0 p9 ht, ?_⟩
   rw [h1, h0, c0]; norm_num [abs_lt]
 example := vlakno_odgovor _ _ _ _ mf_p.1 (ks_o (by norm_num) (by norm_num)) mf_p.2.2 celk.1 celk.2 celp rfl rfl
 

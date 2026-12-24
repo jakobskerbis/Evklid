@@ -10,7 +10,7 @@ vzdolž gladke poti) oziroma v eni dimenziji E = −dφ/dx. Vezave so podane z e
 V računih je 1/(4πε₀) = 8,99·10⁹ (`K0`), ε₀ = 8,85·10⁻¹² (`eps0`), e₀ = 1,602·10⁻¹⁹ (`e0`), kot v lekciji. »≈« je dokazan z mejo
 pol enote zadnjega zapisanega mesta (pri 0,885 → 0,89 z ≤); tudi »=« pri zaokroženih vrednostih v lekciji je dokazan le kot ≈.
 Ni v Leanu: da zakoni veljajo za resnična telesa (izkustvo); Gaussov zakon za poljubno zaprto ploskev (v prevodniku je predpostavka);
-zakaj smemo robove zanemariti; da influenca pri zaporedni vezavi da vsem
+zakaj smemo robove zanemariti; da je kapaciteta neodvisna od naboja pri poljubni obliki prevodnikov (dokazano le za ploščati kondenzator); da influenca pri zaporedni vezavi da vsem
 enak naboj (predpostavka); v Nalogi 1 stalnost vzdolžne hitrosti (predpostavka l = v₀T); enačbi ∮E·ds = 0 in njen pomen za obstoj potenciala; pogoji veljavnosti (točkastost, homogen dielektrik) kot
 opis; mikroskopska razlaga dielektričnosti, raztapljanje soli, influenca, Faradayeva kletka; silnice kot risba; vektor polja iz risbe je
 izračunan v Primeru 2; pojemanje potenciala in polja dipola z 1/r² in 1/r³; elektroforeza, iskra, zapestnice; definicije enot;
@@ -375,9 +375,9 @@ theorem poljska_jakost {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ 
 example : ∃ E : ℝ, ∀ q, q ≠ 0 → E = q⁻¹ • ∑ i, silaC 1 (![1, 2] i) q (![0, 1] i) (3 : ℝ) :=
   poljska_jakost (V := ℝ) 1 (![1, 2]) (![0, 1]) 3 (fun q => ∑ i, silaC 1 (![1, 2] i) q (![0, 1] i) (3 : ℝ)) (fun _ => rfl)
 
-/-- Točka 3: polje točkastega naboja iz Coulombovega zakona, smer in velikost.
+/-- Točka 3: polje točkastega naboja iz Coulombovega zakona in njegova smer.
 trditev: UNI-ULFKKT-FIZ/elektrostatika#polje-tockastega
-besedilo: »Polje točkastega naboja $Q$ dobimo iz Coulombovega zakona s $q_1 = Q$, $q_2 = q$ in delimo s $q$: kaže radialno navzven (za $Q > 0$) ali navznoter (za $Q < 0$) in ima velikost« -/
+besedilo: »Polje točkastega naboja $Q$ dobimo iz Coulombovega zakona s $q_1 = Q$, $q_2 = q$ in delimo s $q$: kaže radialno navzven (za $Q > 0$) ali navznoter (za $Q < 0$)« -/
 theorem polje_tockastega {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {ε Q q : ℝ} (hε : 0 < ε) (hq : q ≠ 0) {A P : V} (h : P ≠ A) :
     q⁻¹ • silaC (1 / (4 * π * ε)) Q q A P = polje (1 / (4 * π * ε)) Q A P ∧
       (0 < Q → ∃ a : ℝ, 0 < a ∧ polje (1 / (4 * π * ε)) Q A P = a • (P - A)) ∧
@@ -699,7 +699,7 @@ theorem kapaciteta {U : ℝ} (hU : U ≠ 0) (C Q : ℝ) : C = Q / U ↔ Q = C * 
 
 example := kapaciteta (U := 3) (by norm_num) 2 6
 
-/-- Točka 7: isti plošči z različnima nabojema: kapaciteta je enaka, torej odvisna le od S, d in snovi.
+/-- Točka 7, le za ploščati kondenzator: isti plošči z različnima nabojema imata enako kapaciteto, torej je odvisna le od S, d in snovi.
 trditev: UNI-ULFKKT-FIZ/elektrostatika#kapaciteta-neodvisna
 besedilo: »odvisna je le od oblike in lege prevodnikov ter snovi med njima, ne od $Q$.« -/
 theorem kapaciteta_neodvisna {ε S d Q Q' U U' C C' : ℝ} {E E' : ℝ → ℝ} (hε : 0 < ε) (hS : 0 < S) (hd : 0 < d) (hU : U ≠ 0) (hU' : U' ≠ 0)
@@ -1323,7 +1323,7 @@ theorem povzetek_polje {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ 
 
 example := povzetek_polje (V := ℝ) (n := 1) (ε₀ := 1) (q := 2) one_pos two_ne_zero (fun _ => 1) (fun _ => 0) 1 (fun _ => one_ne_zero)
 
-/-- Povzetek: potencial točkastega naboja iz integrala polja, delo in napetost, E_x = −dφ/dx, homogeno polje.
+/-- Povzetek: delo in napetost, E_x = −dφ/dx, homogeno polje.
 trditev: UNI-ULFKKT-FIZ/elektrostatika#povzetek-potencial
 besedilo: »napetost $U = \varphi_A - \varphi_B$, delo $A = qU$; $E_x = -\mathrm{d}\varphi/\mathrm{d}x$, homogeno polje $E = U/d$.« -/
 theorem povzetek_potencial {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {φ : V → ℝ} {E : V → V} {γ γ' : ℝ → V}

@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/harmonicno-nihanje.md
-sha256: 307b0dad14879238934790f46dc0c585527204c2b7867fb7b40478ec1219d779
+sha256: 99ac876ae235d933396ea52d500f3306a81582353fbd57810c1edd108ea2d384
 Model: količine so realna števila v osnovnih enotah SI (kg, N/m, m, s, J, rad); cm je faktor `cm`, stopinje `st x` = x·π/180.
 Gibanja so rešitve 2. Newtonovega zakona: nedušeno m·a = −k·x (`VzmetnoNihanje`), dušeno m·a = −k·x − b·v (`Duseno`, upor
 sorazmeren s hitrostjo), oziroma po deljenju z m: a + 2βv + ω₀²x = 0 (`DusEn`), vsiljeno še s silo F·cos(ω t) (`Vsiljeno`); v je
@@ -8,9 +8,9 @@ odvod x, a odvod v. `om k m` = √(k/m). Nihajni čas (`NihCas x T`) je najmanj�
 (`Najv f M`) je največji element množice |f(t)|; oba sta torej lastnosti gibanja, obrazci zanju so izpeljani. `Izpust m k A …` je
 nihanje, spuščeno iz mirovanja v legi x(0) = A. Matematično nihalo: 2. Newtonov zakon v ravnini s silo vrvice vzdolž vrvice; pri
 majhnih odklonih je sin φ zamenjan s φ (predpostavka modela, m·a = −(mg/l)·x vzdolž loka). »Najhitreje« pri kritičnem dušenju
-pomeni največjo eksponentno hitrost pojemanja (`poj`), »brez nihanja« največ en prehod skozi ravnovesno lego. Zaokrožene
+pomeni: vsako kritično gibanje pojema hitreje od e^(−p·t), kjer je p = `poj` hitrost pojemanja najpočasnejših gibanj pri drugem dušenju, »brez nihanja« največ en prehod skozi ravnovesno lego. Zaokrožene
 vrednosti so dokazane z mejami, ki ustrezajo zapisanim mestom. Atomske mase H, D, Cl (1,008, 2,014, 35,45 u) so tabelirani podatki.
-Ni v Leanu: da zakoni sile veljajo za resnične vzmeti in upor, da je sin φ ≈ φ dober približek (dokazana je napaka pri 10°) in da
+Ni v Leanu: da posebna nadkritična gibanja (samo člen e^(−q·t), q = β + √(β² − ω₀²)) pojemajo hitreje kot kritična; da zakoni sile veljajo za resnične vzmeti in upor, da je sin φ ≈ φ dober približek (dokazana je napaka pri 10°) in da
 nihajni čas matematičnega nihala z amplitudo narašča (eliptični integral, vrsta 1 + φ₀²/16 + …, popravek pri 20°), periodičnost pri
 velikih odklonih, umerjanje mikroskopa AFM (ekviparticijski izrek), kvarčna mikrotehtnica, izolacija tresljajev, definicije pojmov
 same, besedila nalog, zgodbe, risba in simulacije.
@@ -1080,15 +1080,52 @@ example := sibko_dusenje 3 5 1 _ _ _ (by norm_num) (by norm_num) prica35
 pri nadkritičnem. -/
 noncomputable def poj (β w₀ : ℝ) : ℝ := if β ≤ w₀ then β else β - √(β ^ 2 - w₀ ^ 2)
 
-/-- Razlaga 7, kritično dušenje: telo se vrača v ravnovesno lego in gre skozi njo največ enkrat (ne niha); pri danem ω₀ je
-eksponentna hitrost pojemanja `poj` pri β = ω₀ večja kot pri vsakem drugem dušenju.
+/-- Kritično gibanje pojema hitreje od vsake eksponentne funkcije e^{−pt} s p < β.
+pomozno -/
+theorem krit_hitreje {β p : ℝ} {x v a : ℝ → ℝ} (hp : p < β) (h : DusEn β β x v a) : x =o[atTop] fun t => exp (-(p * t)) := by
+  rw [Asymptotics.isLittleO_iff_tendsto fun t ht => absurd ht (exp_pos _).ne']
+  have := ((exp_nic (sub_pos.2 hp)).const_mul (x 0)).add ((t_exp_nic (sub_pos.2 hp)).const_mul (v 0 + β * x 0))
+  simp only [mul_zero, add_zero] at this
+  refine this.congr fun t => ?_
+  have e : exp (-(β * t)) = exp (-((β - p) * t)) * exp (-(p * t)) := by rw [← exp_add]; ring_nf
+  rw [kriticno h t, e, eq_div_iff (exp_pos _).ne']; ring
+/-- Pri vsakem dušenju obstaja gibanje, ki ne pojema hitreje od e^{−pt}, p = `poj`.
+pomozno -/
+theorem poj_dosezen {β w₀ : ℝ} (hw : 0 < w₀) (hβ : 0 < β) : ∃ y u b, DusEn β w₀ y u b ∧ ¬ y =o[atTop] fun t => exp (-(poj β w₀ * t)) := by
+  rcases lt_or_ge β w₀ with hh | hh
+  · have hs : 0 < √(w₀ ^ 2 - β ^ 2) := Real.sqrt_pos.2 (by nlinarith)
+    have hs2 : √(w₀ ^ 2 - β ^ 2) ^ 2 = w₀ ^ 2 - β ^ 2 := Real.sq_sqrt (by nlinarith)
+    generalize √(w₀ ^ 2 - β ^ 2) = w at *
+    refine ⟨_, _, _, ⟨(dus_prica β w).1, (dus_prica β w).2, fun t => by linear_combination (-(exp (-β * t) * cos (w * t))) * hs2⟩, fun ho => ?_⟩
+    have hT : Tendsto (fun n : ℕ => (n : ℝ) * (2 * π / w)) atTop atTop := tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity)
+    obtain ⟨n, hn⟩ := (hT.eventually (ho.bound (show (0 : ℝ) < 1 / 2 by norm_num))).exists
+    have e : w * ((n : ℝ) * (2 * π / w)) = n * (2 * π) := by field_simp
+    rw [e, cos_nat_mul_two_pi, mul_one, poj, ite_eq_left hh.le, ← neg_mul, Real.norm_of_nonneg (exp_pos _).le] at hn
+    linarith [exp_pos (-β * ((n : ℝ) * (2 * π / w)))]
+  · have hs2 : √(β ^ 2 - w₀ ^ 2) ^ 2 = β ^ 2 - w₀ ^ 2 := Real.sq_sqrt (by nlinarith)
+    have e : poj β w₀ = β - √(β ^ 2 - w₀ ^ 2) := by
+      rw [poj]; split_ifs with h1
+      · rw [le_antisymm h1 hh]; simp
+      · rfl
+    rw [e]
+    generalize √(β ^ 2 - w₀ ^ 2) = s at *
+    refine ⟨fun t => exp (-(β - s) * t), fun t => -(β - s) * exp (-(β - s) * t), fun t => -(β - s) * (-(β - s) * exp (-(β - s) * t)),
+      ⟨fun t => odvod_exp _ t, fun t => (odvod_exp _ t).const_mul _, fun t => by linear_combination exp (-(β - s) * t) * hs2⟩, fun ho => ?_⟩
+    obtain ⟨t, ht⟩ := (ho.bound (show (0 : ℝ) < 1 / 2 by norm_num)).exists
+    rw [← neg_mul, Real.norm_of_nonneg (exp_pos _).le] at ht
+    linarith [exp_pos (-(β - s) * t)]
+
+/-- Razlaga 7, kritično dušenje: telo se vrača v ravnovesno lego in gre skozi njo največ enkrat (ne niha). Pri vsakem drugem dušenju β z istim ω₀
+je hitrost pojemanja p = `poj` manjša: kritično gibanje pojema hitreje od e^{−pt}, pri dušenju β pa obstaja gibanje, ki od e^{−pt} ne pojema hitreje.
 trditev: UNI-ULFKKT-FIZ/harmonicno-nihanje#kriticno-dusenje
 besedilo: »**kritično dušenje** ($\beta = \omega_0$): telo se najhitreje vrne v ravnovesno lego brez nihanja;« -/
 theorem kriticno_dusenje (w₀ : ℝ) (x v a : ℝ → ℝ) (hw : 0 < w₀) (h : DusEn w₀ w₀ x v a) (h0 : x 0 ≠ 0 ∨ v 0 ≠ 0) :
-    Tendsto x atTop (𝓝 0) ∧ (∀ s t, x s = 0 → x t = 0 → s = t) ∧ ∀ β, 0 < β → β ≠ w₀ → poj β w₀ < poj w₀ w₀ := by
-  refine ⟨v_nic hw hw h, fun s t hs ht => krit_nicla h h0 hs ht, fun β _ hne => ?_⟩
+    Tendsto x atTop (𝓝 0) ∧ (∀ s t, x s = 0 → x t = 0 → s = t) ∧ ∀ β, 0 < β → β ≠ w₀ → poj β w₀ < poj w₀ w₀ ∧
+      x =o[atTop] (fun t => exp (-(poj β w₀ * t))) ∧ ∃ y u b, DusEn β w₀ y u b ∧ ¬ y =o[atTop] fun t => exp (-(poj β w₀ * t)) := by
+  refine ⟨v_nic hw hw h, fun s t hs ht => krit_nicla h h0 hs ht, fun β hβ hne => ?_⟩
   have e : poj w₀ w₀ = w₀ := by simp [poj]
-  rw [e, poj]
+  suffices hp : poj β w₀ < w₀ from ⟨by rwa [e], krit_hitreje hp h, poj_dosezen hw hβ⟩
+  rw [poj]
   split_ifs with hh
   · exact lt_of_le_of_ne hh hne
   · exact (korena hw (not_le.1 hh)).2.1
@@ -1096,18 +1133,32 @@ theorem kriticno_dusenje (w₀ : ℝ) (x v a : ℝ → ℝ) (hw : 0 < w₀) (h :
 example := (kriticno_dusenje 1 _ _ _ (by norm_num) prica11 (Or.inl (by simp))).2.2 2 (by norm_num) (by norm_num)
 example := (kriticno_dusenje 1 _ _ _ (by norm_num) prica11 (Or.inl (by simp))).2.1 (-1) (-1) (by simp) (by simp)
 
-/-- Razlaga 7, nadkritično dušenje: telo se vrača v ravnovesno lego, gre skozi njo največ enkrat (ne niha), pojema pa počasneje kot pri
-kritičnem dušenju.
+/-- Razlaga 7, nadkritično dušenje: telo se vrača v ravnovesno lego, gre skozi njo največ enkrat (ne niha). Če je v₀ ≠ −q x₀,
+q = β + √(β² − ω₀²) (rešitev vsebuje počasnejši člen), pojema počasneje kot vsako kritično gibanje z istim ω₀.
 trditev: UNI-ULFKKT-FIZ/harmonicno-nihanje#nadkriticno-dusenje
 besedilo: »**nadkritično dušenje** ($\beta > \omega_0$): telo se počasi, brez nihanja, plazi v ravnovesno lego.« -/
 theorem nadkriticno_dusenje (β w₀ : ℝ) (x v a : ℝ → ℝ) (hw : 0 < w₀) (hβ : w₀ < β) (h : DusEn β w₀ x v a) (h0 : x 0 ≠ 0 ∨ v 0 ≠ 0) :
-    Tendsto x atTop (𝓝 0) ∧ (∀ s t, x s = 0 → x t = 0 → s = t) ∧ poj β w₀ < poj w₀ w₀ := by
+    Tendsto x atTop (𝓝 0) ∧ (∀ s t, x s = 0 → x t = 0 → s = t) ∧ poj β w₀ < poj w₀ w₀ ∧
+      (v 0 + (β + √(β ^ 2 - w₀ ^ 2)) * x 0 ≠ 0 → ∀ y u b, DusEn w₀ w₀ y u b → y =o[atTop] x) := by
   obtain ⟨-, h2, h3, h4, h5⟩ := korena hw hβ
-  refine ⟨v_nic (hw.trans hβ) hw h, fun s t hs ht => nad_nicla h3 h4 h5 h h0 hs ht, ?_⟩
-  rw [poj, poj]; simpa [not_le.2 hβ] using h2
+  refine ⟨v_nic (hw.trans hβ) hw h, fun s t hs ht => nad_nicla h3 h4 h5 h h0 hs ht, ?_, fun hC y u b hy => (krit_hitreje h2 hy).trans_isBigO ?_⟩
+  · rw [poj, poj]; simpa [not_le.2 hβ] using h2
+  · generalize β - √(β ^ 2 - w₀ ^ 2) = p at *
+    generalize β + √(β ^ 2 - w₀ ^ 2) = q at *
+    have hd : 0 < q - p := sub_pos.2 h3
+    have ht : Tendsto (fun t => x t / exp (-(p * t))) atTop (𝓝 ((v 0 + q * x 0) / (q - p))) := by
+      have := ((exp_nic hd).const_mul ((v 0 + p * x 0) / (q - p))).const_sub ((v 0 + q * x 0) / (q - p))
+      rw [mul_zero, sub_zero] at this
+      refine this.congr fun t => ?_
+      have e : exp (-(q * t)) = exp (-((q - p) * t)) * exp (-(p * t)) := by rw [← exp_add]; ring_nf
+      rw [nadkriticno h3 h4 h5 h t, e, eq_div_iff (exp_pos _).ne']; ring
+    exact Asymptotics.isBigO_of_div_tendsto_nhds_of_ne_zero ht (div_ne_zero hC hd.ne')
 
 example := (nadkriticno_dusenje 5 4 _ _ _ (by norm_num) (by norm_num) prica54 (Or.inl (by norm_num))).2.1
   (log (1 / 4) / 6) (log (1 / 4) / 6)
+example := (nadkriticno_dusenje 5 4 _ _ _ (by norm_num) (by norm_num) prica54 (Or.inl (by norm_num))).2.2.2 (by
+  have : √((5 : ℝ) ^ 2 - 4 ^ 2) = 3 := koren_je (by norm_num) (by norm_num)
+  rw [this]; norm_num)
 
 /-- Razlaga 7: amplituda x₀ e^{−βt} pade na polovico natanko po ln 2/β; frekvenca ω = √(ω₀² − β²) se od ω₀ relativno razlikuje za največ
 (β/ω₀)²; odvod energije je moč upora F_u v = −b v² ≤ 0.
@@ -2268,7 +2319,7 @@ theorem trije_primeri (m k b : ℝ) (x v a : ℝ → ℝ) (hm : 0 < m) (hk : 0 <
       · right; rw [h]; ring
       · left; rw [h]; ring
       · right; rw [h]; ring
-    · rw [nadkriticno h3 h4 h5 hd t, neg_mul, neg_mul]; ring
+    · rw [nadkriticno h3 h4 h5 hd t, neg_mul, neg_mul]; ring_nf
   · have : 0 ≤ b * v t ^ 2 := by positivity
     linarith
 /-- pomozno -/
@@ -2305,17 +2356,26 @@ example := (fizicno_nihalo (1 * 4 ^ 2) 1 1 4 _ _ _ (by norm_num) (by norm_num) (
   ((prica 4 1 1 (by norm_num) (by norm_num) (by norm_num)).niha.hv) (fun t => by linear_combination 4 * (prica 4 1 1 (by norm_num) (by norm_num) (by norm_num)).niha.N t)
   (Or.inl (by norm_num [px]))).2 4 rfl rfl
 
-/-- V minimumu pri x = 0 je W_p'(0) = 0; odstopanje W_p od W_p(0) + W_p''(0)x²/2 je majhno v primeri z x², odstopanje sile −W_p' od
-−W_p''(0)x pa majhno v primeri z x.
+/-- V minimumu pri x = 0 s K = W_p''(0) > 0 je W_p'(0) = 0; odstopanje W_p od W_p(0) + W_p''(0)x²/2 je majhno v primeri z x², odstopanje sile −W_p' od
+−W_p''(0)x pa majhno v primeri z x; blizu minimuma sila zato res vleče nazaj proti x = 0.
 trditev: UNI-ULFKKT-FIZ/harmonicno-nihanje#razvoj-potenciala
-besedilo: »**Zakaj je harmonično nihanje tako splošno.** Potencialno energijo okoli minimuma pri $x = 0$ razvijemo v Taylorjevo vrsto: $W_p(x) \approx W_p(0) + \tfrac{1}{2}W_p''(0)x^2$, ker je $W_p'(0) = 0$. Sila $F = -W_p'(x) \approx -W_p''(0)x$ je v prvem približku harmonična s $k = W_p''(0)$.« -/
-theorem razvoj_potenciala (W W' : ℝ → ℝ) (K : ℝ) (h1 : ∀ x, HasDerivAt W (W' x) x) (h2 : HasDerivAt W' K 0) (hmin : IsLocalMin W 0) :
-    W' 0 = 0 ∧ (fun x => W x - (W 0 + 1 / 2 * K * x ^ 2)) =o[𝓝 0] (fun x => x ^ 2) ∧ (fun x => -W' x - -K * x) =o[𝓝 0] (fun x => x) := by
+besedilo: »**Zakaj je harmonično nihanje tako splošno.** Potencialno energijo okoli minimuma pri $x = 0$ razvijemo v Taylorjevo vrsto: $W_p(x) \approx W_p(0) + \tfrac{1}{2}W_p''(0)x^2$, ker je $W_p'(0) = 0$. Sila $F = -W_p'(x) \approx -W_p''(0)x$ je v prvem približku harmonična s $k = W_p''(0)$, če je $W_p''(0) > 0$.« -/
+theorem razvoj_potenciala (W W' : ℝ → ℝ) (K : ℝ) (hK : 0 < K) (h1 : ∀ x, HasDerivAt W (W' x) x) (h2 : HasDerivAt W' K 0) (hmin : IsLocalMin W 0) :
+    W' 0 = 0 ∧ (fun x => W x - (W 0 + 1 / 2 * K * x ^ 2)) =o[𝓝 0] (fun x => x ^ 2) ∧ (fun x => -W' x - -K * x) =o[𝓝 0] (fun x => x) ∧
+      ∀ᶠ x in 𝓝 0, x ≠ 0 → -W' x * x < 0 := by
   have e0 : W' 0 = 0 := hmin.hasDerivAt_eq_zero (h1 0)
   have o1 : (fun x => W' x - K * x) =o[𝓝 0] (fun x : ℝ => x) := by
     have := h2.isLittleO
     simpa [e0, mul_comm] using this
-  refine ⟨e0, ?_, by simpa [neg_mul, ← sub_eq_add_neg, neg_add_eq_sub] using o1.neg_left⟩
+  refine ⟨e0, ?_, by simpa [neg_mul, ← sub_eq_add_neg, neg_add_eq_sub] using o1.neg_left, ?_⟩
+  swap
+  · filter_upwards [o1.bound (half_pos hK)] with x hx h0
+    rw [Real.norm_eq_abs, Real.norm_eq_abs] at hx
+    have hp : 0 < x ^ 2 := by positivity
+    have h3 : |(W' x - K * x) * x| ≤ K / 2 * x ^ 2 := by
+      rw [abs_mul, ← sq_abs x, pow_two, ← mul_assoc]; gcongr
+    have := (abs_le.1 h3).1
+    nlinarith
   rw [Asymptotics.isLittleO_iff] at o1 ⊢
   intro c hc
   obtain ⟨r, hr, hb⟩ := Metric.eventually_nhds_iff.1 (o1 hc)
@@ -2334,7 +2394,7 @@ theorem razvoj_potenciala (W W' : ℝ → ℝ) (K : ℝ) (h1 : ∀ x, HasDerivAt
   simp only [sub_zero, Real.norm_eq_abs] at this ⊢
   rw [abs_pow, pow_two |y|, ← mul_assoc]
   simpa using this
-example := razvoj_potenciala (fun x => 5 + 3 * x ^ 2) (fun x => 6 * x) 6
+example := razvoj_potenciala (fun x => 5 + 3 * x ^ 2) (fun x => 6 * x) 6 (by norm_num)
   (fun x => (((hasDerivAt_pow 2 x).const_mul 3).const_add 5).congr_deriv (by push_cast; ring))
   (((hasDerivAt_id' (0 : ℝ)).const_mul 6).congr_deriv (by ring))
   (Filter.Eventually.of_forall fun x => by have : 0 ≤ x ^ 2 := sq_nonneg x

@@ -12,7 +12,7 @@ Toplota je iz prvega zakona Q = ΔW_n + pΔV (`Izohora`, `Izobara`); C_V in C_p 
 Ni v Leanu: da resnični plini ubogajo te zakone in koliko od njih odstopajo; dokaz ekviparticijskega izreka in njegove kvantne meje
 (vrstice o nihanju vezi); van der Waalsova enačba (samo zapisana); definiciji C_V in C_p kot vrstica; da so hitrosti molekul porazdeljene po Maxwellu
 (dokazano je, da je obrazec produkt treh normalnih gostot in ploščine krogle ter kar iz njega sledi); Arrheniusova odvisnost;
-postopno štetje trkov s steno v razdelku »Bolj natančno« (dokazan je izid); besedilne razlage, risba, zgodba, besedila nalog.
+obratna sorazmernost srednje proste poti s tlakom (predpostavka); postopno štetje trkov s steno v razdelku »Bolj natančno« (dokazan je izid); besedilne razlage, risba, zgodba, besedila nalog.
 -/
 module
 
@@ -1205,9 +1205,10 @@ theorem molska_masa_pare : (∀ p V n T M ρ : ℝ, 0 < p → 0 < V → 0 < T �
 example := molska_masa_pare.1 R 1 1 1 2 2 R_poz one_pos one_pos (by unfold Plin; ring) (by norm_num)
 example := molska_masa_pare.2 1 (101 * kPa / (R * K 20)) _ one_pos
   (by have := R_poz; unfold Plin K; field_simp) rfl
-/-- Uporaba: srednja prosta pot l je pri stalni T obratno sorazmerna s tlakom; pri 101325 Pa je 70 nm, pri 10⁻⁴ Pa med 10 m in 100 m.
+/-- Uporaba: predpostavki sta l = c/p (srednja prosta pot je pri stalni T obratno sorazmerna s tlakom) in l(101325 Pa) = 70 nm; iz njiju sledi, da je pri 10⁻⁴ Pa
+prosta pot med 10 m in 100 m.
 trditev: UNI-ULFKKT-FIZ/idealni-plin-in-kineticna-teorija#prosta-pot
-besedilo: »Srednja prosta pot molekule je pri stalni temperaturi obratno sorazmerna s tlakom. Pri atmosferskem tlaku meri okoli $70\,\mathrm{nm}$ (difuzija je zato počasna), pri $10^{-4}\,\mathrm{Pa}$ v masnem spektrometru pa desetine metrov« -/
+besedilo: »Pri atmosferskem tlaku meri okoli $70\,\mathrm{nm}$ (difuzija je zato počasna), pri $10^{-4}\,\mathrm{Pa}$ v masnem spektrometru pa desetine metrov« -/
 theorem prosta_pot (l : ℝ → ℝ) (c : ℝ) (h : ∀ p, 0 < p → l p = c / p) (h0 : l 101325 = 70 / 10 ^ 9) :
     (∀ p k, 0 < p → 0 < k → l (k * p) = l p / k) ∧ 10 < l (1 / 10 ^ 4) ∧ l (1 / 10 ^ 4) < 100 := by
   have e : c = 70 / 10 ^ 9 * 101325 := by rw [h _ (by norm_num)] at h0; norm_num at h0 ⊢; linarith
@@ -1365,20 +1366,21 @@ theorem kviz4_celzij (p₁ p₂ V n : ℝ) (hV : 0 < V) (hp : 0 < p₁) (a : Pli
   have h := napaka_celzij p₁ p₂ V n hV hp a b
   exact ⟨by norm_num [abs_lt], by rw [h.1]; norm_num [K], by rw [h.1]; norm_num⟩
 example := kviz4_celzij (R * K 27) (R * K 127) 1 1 one_pos (by have := R_poz; unfold K; positivity) (by unfold Plin; ring) (by unfold Plin; ring)
-/-- Vprašanje 4, napačna pot 1,15: razmerje efektivnih hitrosti, ne tlakov.
+/-- Vprašanje 4, napačna pot 1,15: razmerje efektivnih hitrosti, ne tlakov; razmerje tlakov je njegov kvadrat.
 trditev: UNI-ULFKKT-FIZ/idealni-plin-in-kineticna-teorija#kviz4-koren
 besedilo: »To je $\sqrt{T_2/T_1}$, za kolikor naraste efektivna hitrost molekul; tlak je sorazmeren z $\langle v^2\rangle$, torej s $T$.« -/
 theorem kviz4_koren (M p₁ p₂ V n : ℝ) (hM : 0 < M) (hV : 0 < V) (hp : 0 < p₁) (a : Plin p₁ V n (K 27)) (b : Plin p₂ V n (K 127)) :
     vef M (K 127) / vef M (K 27) = √(K 127 / K 27) ∧ |√(K 127 / K 27) - 1.15| < 0.005 ∧ p₂ / p₁ = K 127 / K 27 ∧
-      p₂ / p₁ ≠ √(K 127 / K 27) := by
+      p₂ / p₁ = (vef M (K 127) / vef M (K 27)) ^ 2 ∧ p₂ / p₁ ≠ √(K 127 / K 27) := by
   have k1 : 0 < K 27 := by norm_num [K]
   have k2 : 0 < K 127 := by norm_num [K]
   have m : |√(K 127 / K 27) - 1.15| < 0.005 := koren_meja _ _ (by norm_num) (by norm_num) (by norm_num [K]) (by norm_num [K])
   have q := (kviz4_celzij p₁ p₂ V n hV hp a b).2.1
-  refine ⟨?_, m, q, fun h => ?_⟩
-  · have := vef_k M (K 27) (K 127 / K 27) (by positivity)
+  have e : vef M (K 127) / vef M (K 27) = √(K 127 / K 27) := by
+    have := vef_k M (K 27) (K 127 / K 27) (by positivity)
     rw [div_mul_cancel₀ _ k1.ne'] at this
     rw [this, mul_div_cancel_right₀ _ (vef_poz M _ hM k1).ne']
+  refine ⟨e, m, q, by rw [e, sq_sqrt (by positivity), q], fun h => ?_⟩
   · rw [q] at h; rw [← h] at m; norm_num [abs_lt, K] at m
 example := kviz4_koren 0.028 (R * K 27) (R * K 127) 1 1 (by norm_num) one_pos (by have := R_poz; unfold K; positivity)
   (by unfold Plin; ring) (by unfold Plin; ring)

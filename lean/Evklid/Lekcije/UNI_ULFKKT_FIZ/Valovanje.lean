@@ -150,7 +150,7 @@ example := sinusno_valovanje (val 2 3 12) 2 3 4 12 (fun x => by simp [val]) (fun
 
 /-- Iz valovne dolžine λ (najmanjša perioda v x) in frekvence ν = 1/t₀ (t₀ najmanjša perioda v t) sledi k = 2π/λ, ω = 2πν; s₀ je največji odmik.
 trditev: UNI-ULFKKT-FIZ/valovanje#valovno-stevilo
-besedilo: »Pri tem je $s_0$ amplituda, $\omega = 2\pi\nu$ krožna frekvenca, $k = 2\pi/\lambda$ **valovno število**, $\lambda$ **valovna dolžina**. Točka z enako fazo (npr. vrh vala) se premika s **hitrostjo valovanja** (fazno hitrostjo): iz $kx - \omega t = \text{konst.}$ sledi $k\,\mathrm{d}x = \omega\,\mathrm{d}t$, torej« -/
+besedilo: »Pri tem je $s_0$ amplituda, $\omega = 2\pi\nu$ krožna frekvenca, $k = 2\pi/\lambda$ **valovno število**, $\lambda$ **valovna dolžina**.« -/
 theorem valovno_stevilo (s₀ k w lam t₀ ν x t : ℝ) (hs : 0 < s₀) (hk : 0 < k) (hw : 0 < w) (hl : Perioda (fun x => val s₀ k w x t) lam)
     (ht : Perioda (fun t => val s₀ k w x t) t₀) (hν : ν = 1 / t₀) :
     w = 2 * π * ν ∧ k = 2 * π / lam ∧ IsGreatest (Set.range fun x => |val s₀ k w x t|) s₀ := by
@@ -273,7 +273,7 @@ theorem dal_odv {f f' f'' g g' g'' : ℝ → ℝ} (c : ℝ) (h1 : ∀ u, HasDeri
 
 /-- Vsaka dvakrat odvedljiva funkcija f(x − ct) + g(x + ct) reši valovno enačbo; oblika f potuje nespremenjena s hitrostjo c.
 trditev: UNI-ULFKKT-FIZ/valovanje#dalembert
-besedilo: »To je **valovna enačba**. Rešitev je vsaka dvakrat odvedljiva funkcija oblike $s = f(x - ct) + g(x + ct)$; za $s = f(x - ct)$ je namreč $\partial^2 s/\partial t^2 = c^2f''$ in $\partial^2 s/\partial x^2 = f''$. Motnja« -/
+besedilo: »To je **valovna enačba**. Rešitev je vsaka dvakrat odvedljiva funkcija oblike $s = f(x - ct) + g(x + ct)$; za $s = f(x - ct)$ je namreč $\partial^2 s/\partial t^2 = c^2f''$ in $\partial^2 s/\partial x^2 = f''$.« -/
 theorem dalembert (f f' f'' g g' g'' : ℝ → ℝ) (c : ℝ) (h1 : ∀ u, HasDerivAt f (f' u) u) (h2 : ∀ u, HasDerivAt f' (f'' u) u)
     (g1 : ∀ u, HasDerivAt g (g' u) u) (g2 : ∀ u, HasDerivAt g' (g'' u) u) :
     ∃ st stt sx sxx, Odvodi (fun x t => f (x - c * t) + g (x + c * t)) st stt sx sxx ∧ (∀ x t, stt x t = c ^ 2 * sxx x t) ∧
@@ -341,7 +341,7 @@ theorem sin_struna {μ F s₀ k w lam t₀ : ℝ} {st stt sx sxx : ℝ → ℝ �
 
 /-- Ista struna, višja frekvenca (krajši nihajni čas): hitrost λ/t₀ je v obeh primerih √(F/μ), valovna dolžina λ = c/ν pa je krajša.
 trditev: UNI-ULFKKT-FIZ/valovanje#hitreje-tresemo
-besedilo: »Ne. Hitrost določata le sila v vrvi in njena dolžinska gostota, $c = \sqrt{F/\mu}$. Večja frekvenca da pri isti hitrosti« -/
+besedilo: »Ne. Hitrost določata le sila v vrvi in njena dolžinska gostota, $c = \sqrt{F/\mu}$. Večja frekvenca da pri isti hitrosti krajšo valovno dolžino, $\lambda = c/\nu$.« -/
 theorem hitreje_tresemo (μ F s₀ k w lam t₀ s₀' k' w' lam' t₀' : ℝ) (st stt sx sxx st' stt' sx' sxx' : ℝ → ℝ → ℝ) (hμ : 0 < μ)
     (hs : s₀ ≠ 0) (hk : 0 < k) (hw : 0 < w) (hs' : s₀' ≠ 0) (hk' : 0 < k') (hw' : 0 < w') (h : Struna μ F (val s₀ k w) st stt sx sxx)
     (h' : Struna μ F (val s₀' k' w') st' stt' sx' sxx') (hl : Perioda (fun x => val s₀ k w x 0) lam) (ht : Perioda (fun t => val s₀ k w 0 t) t₀)
@@ -363,7 +363,7 @@ example := hitreje_tresemo 1 4 3 1 2 _ _ 3 2 4 _ _ _ _ _ _ _ _ _ _ (by norm_num)
 /-- Gostota energije sinusnega valovanja (kinetična + prožna, c = ω/k) je v povprečju čez nihajni čas ½ρω²s₀²; jakost je c-kratnik te gostote,
 j = ½ρcω²s₀², torej sorazmerna s s₀² in ω²; jakost je moč na površino.
 trditev: UNI-ULFKKT-FIZ/valovanje#jakost
-besedilo: »**Gostota energijskega toka** (jakost) $j$ je moč, ki preteče skozi enoto površine pravokotno na smer širjenja, $j = P/S$, enota $\mathrm{W/m^2}$. Za sinusno valovanje je $j \propto s_0^2\omega^2$; za zvok v snovi z gostoto $\rho$ je $j = \tfrac12\rho c\,\omega^2s_0^2$. Naj točkast« -/
+besedilo: »**Gostota energijskega toka** (jakost) $j$ je moč, ki preteče skozi enoto površine pravokotno na smer širjenja, $j = P/S$, enota $\mathrm{W/m^2}$. Za sinusno valovanje je $j \propto s_0^2\omega^2$; za zvok v snovi z gostoto $\rho$ je $j = \tfrac12\rho c\,\omega^2s_0^2$.« -/
 theorem jakost (ρ s₀ k w x j P S : ℝ) (hk : 0 < k) (hw : 0 < w) (st sx : ℝ → ℝ) (hst : ∀ t, HasDerivAt (fun t => val s₀ k w x t) (st t) t)
     (hsx : ∀ t, HasDerivAt (fun x => val s₀ k w x t) (sx t) x) (hj : j = w / k * ((1 / (2 * π / w)) * ∫ t in (0 : ℝ)..2 * π / w, 1 / 2 * ρ * st t ^ 2 + 1 / 2 * (ρ * (w / k) ^ 2) * sx t ^ 2))
     (hS : S ≠ 0) (hP : P = j * S) : j = 1 / 2 * ρ * (w / k) * w ^ 2 * s₀ ^ 2 ∧ j = P / S := by
@@ -500,7 +500,7 @@ example := vozli_in_hrbti 1 2 3 _ (by norm_num) (by norm_num) (by norm_num) ((va
 
 /-- Vpeta struna: prvi pogoj je izpolnjen sam po sebi, drugi zahteva sin kl = 0, to je kl = nπ, l = nλ/2.
 trditev: UNI-ULFKKT-FIZ/valovanje#robna-pogoja
-besedilo: »**8. Lastna nihanja.** Naj bo struna z dolžino $l$ vpeta na obeh koncih: $s(0, t) = s(l, t) = 0$ za vsak $t$. Stoječe valovanje $2s_0\sin(kx)\cos(\omega t)$ izpolni prvi pogoj samo po sebi, drugi pa zahteva $\sin kl = 0$, torej $kl = n\pi$. Na dolžino gre celo število polovic valovne dolžine, $l = n\lambda_n/2$, zato so **lastne« -/
+besedilo: »**8. Lastna nihanja.** Naj bo struna z dolžino $l$ vpeta na obeh koncih: $s(0, t) = s(l, t) = 0$ za vsak $t$. Stoječe valovanje $2s_0\sin(kx)\cos(\omega t)$ izpolni prvi pogoj samo po sebi, drugi pa zahteva $\sin kl = 0$, torej $kl = n\pi$. Na dolžino gre celo število polovic valovne dolžine, $l = n\lambda_n/2$« -/
 theorem robna_pogoja (s₀ k w l lam : ℝ) (hs : s₀ ≠ 0) (hk : 0 < k) (hw : 0 < w) (hL : 0 < l) (hl : Perioda (fun x => val s₀ k w x 0) lam) :
     (∀ t, val s₀ k w 0 t + val s₀ k (-w) 0 t = 0) ∧ ((∀ t, val s₀ k w l t + val s₀ k (-w) l t = 0) ↔ sin (k * l) = 0) ∧
       (sin (k * l) = 0 ↔ ∃ n : ℕ, 1 ≤ n ∧ k * l = n * π) ∧ ∀ n : ℕ, k * l = n * π ↔ l = n * lam / 2 := by
@@ -791,7 +791,7 @@ example := doppler_formula 340 700 5 20 _ (by norm_num) (by norm_num) (by norm_n
 /-- Izpeljava: zaporedni fronti pred izvirom sta (legi ob istem času t) narazen λ' = (c − vᵢ)/ν; z relativno hitrostjo c + vₒ je ν' = (c + vₒ)/λ'.
 Gibanje izvira spremeni λ', gibanje opazovalca ne; pri mirujočem izviru je λ' = c/ν.
 trditev: UNI-ULFKKT-FIZ/valovanje#doppler-izpeljava
-besedilo: »*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti (opazovalec se mora oddaljevati počasneje od zvoka, sicer ga fronte ne dohitijo). Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje. Ko je hitrost« -/
+besedilo: »*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti (opazovalec se mora oddaljevati počasneje od zvoka, sicer ga fronte ne dohitijo). Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje.« -/
 theorem doppler_izpeljava (c ν vo vi ν' lam' t : ℝ) (n : ℕ) (hν : 0 < ν) (h1 : 0 < c + vo) (h2 : vi < c) (h : Doppler c ν vo vi ν')
     (hl : lam' = (vi * (n / ν) + c * (t - n / ν)) - (vi * ((n + 1) / ν) + c * (t - (n + 1) / ν))) :
     lam' = (c - vi) / ν ∧ ν' = (c + vo) / lam' ∧ (vi = 0 → lam' = c / ν) := by
@@ -936,7 +936,7 @@ example := piscal_druga _ _ _ rfl ((zaprta12 zv0 (by norm_num)).1) ((zaprta12 zv
 
 /-- Mirujoč opazovalec: pri približevanju je ν·c/(c − vᵢ), pri oddaljevanju ν·c/(c + vᵢ); splošno ν(c + vₒ)/(c − vᵢ) = (c + vₒ)/λ'.
 trditev: UNI-ULFKKT-FIZ/valovanje#resilec-obrazci
-besedilo: »Mirujoč opazovalec: $\nu_\mathrm{p} = \nu\,\dfrac{c}{c - v_i}$, $\nu_\mathrm{o} = \nu\,\dfrac{c}{c + v_i}$; splošno $\nu' = \nu\,\dfrac{c + v_o}{c - v_i}$, $\lambda' =« -/
+besedilo: »Mirujoč opazovalec: $\nu_\mathrm{p} = \nu\,\dfrac{c}{c - v_i}$, $\nu_\mathrm{o} = \nu\,\dfrac{c}{c + v_i}$; splošno $\nu' = \nu\,\dfrac{c + v_o}{c - v_i}$« -/
 theorem resilec_obrazci (c ν v vo νp νo νk : ℝ) (hν : 0 < ν) (hv : 0 ≤ v) (h1 : v < c) (h2 : 0 < c + vo) (hp : Doppler c ν 0 v νp) (ho : Doppler c ν 0 (-v) νo)
     (hk : Doppler c ν vo v νk) : νp = ν * (c / (c - v)) ∧ νo = ν * (c / (c + v)) ∧ νk = ν * ((c + vo) / (c - v)) ∧ νk = (c + vo) / ((c - v) / ν) := by
   have k := (dop hν h2 h1).1 hk
@@ -1190,7 +1190,7 @@ example := izpit_definicije 1 2 3 _ _ (by norm_num) (by norm_num) (by norm_num) 
 
 /-- Za izpit: adiabatno stiskanje da √(κRT/M), izotermno (pV = konst.) pa le √(RT/M), kar je pri κ > 1 premalo.
 trditev: UNI-ULFKKT-FIZ/valovanje#izpit-zvok
-besedilo: »izpeljavo hitrosti zvoka v plinu $c = \sqrt{\kappa RT/M}$ in zakaj je stiskanje adiabatno;« -/
+besedilo: »izpeljavo hitrosti zvoka v plinu $c = \sqrt{\kappa RT/M}$« -/
 theorem izpit_zvok (p q : ℝ → ℝ) (κ C D V R T M ρ : ℝ) (h : ∀ V, 0 < V → p V * V ^ κ = C) (h' : ∀ V, 0 < V → q V * V ^ (1 : ℝ) = D) (hV : 0 < V)
     (hq : q V = p V) (hp : 0 < p V) (hρ : ρ = p V * M / (R * T)) (hR : 0 < R) (hT : 0 < T) (hM : 0 < M) (hκ : 1 < κ) :
     √(-V * deriv p V / ρ) = √(κ * R * T / M) ∧ √(-V * deriv q V / ρ) = √(R * T / M) ∧ √(R * T / M) < √(κ * R * T / M) := by
@@ -1565,17 +1565,17 @@ theorem zvocnik_razmerje (j : ℝ → ℝ) (h : Izvir 0.10 j) : |j 5.0 / j0 - 3.
 example := zvocnik_razmerje _ (izvir_prica 0.10)
 
 /-- pomozno -/
-theorem lg32 : 8.504 < logb 10 (3.2 * 10 ^ 8) ∧ logb 10 (3.2 * 10 ^ 8) < 8.506 := by
+theorem lg32 : 8.5045 < logb 10 (3.2 * 10 ^ 8) ∧ logb 10 (3.2 * 10 ^ 8) < 8.5055 := by
   obtain ⟨h1, h2⟩ := log2
   have e : logb 10 (3.2 * 10 ^ 8) = 5 * logb 10 2 + 7 := by
     rw [show (3.2 * 10 ^ 8 : ℝ) = 2 ^ 5 * 10 ^ 7 by norm_num, logb_mul (by norm_num) (by norm_num), logb_pow, logb_pow, logb_self_eq_one (by norm_num)]; norm_num
   rw [e]; constructor <;> linarith
 
-/-- Korak 4: raven na 5,0 m je ≈ 85 dB; log₁₀(3,2·10⁸) ≈ 8,50 (natančneje 8,505).
+/-- Korak 4: raven na 5,0 m je ≈ 85 dB; log₁₀(3,2·10⁸) ≈ 8,505.
 trditev: UNI-ULFKKT-FIZ/valovanje#zvocnik-raven
 besedilo: »**Raven:** $L = 10\,\mathrm{dB} \cdot \log_{10}(3{,}2 \cdot 10^8) \approx 10\,\mathrm{dB} \cdot 8{,}505 \approx 85\,\mathrm{dB}$.« -/
 theorem zvocnik_raven (j : ℝ → ℝ) (h : Izvir 0.10 j) : raven (j 5.0) = 10 * logb 10 (j 5.0 / j0) ∧ |raven (j 5.0) - 85| < 0.5 ∧
-    |logb 10 (3.2 * 10 ^ 8) - 8.50| < 0.01 ∧ |10 * logb 10 (3.2 * 10 ^ 8) - 85| < 0.5 := by
+    |logb 10 (3.2 * 10 ^ 8) - 8.505| < 0.0005 ∧ |10 * logb 10 (3.2 * 10 ^ 8) - 85| < 0.5 := by
   obtain ⟨h1, h2⟩ := zv5r h
   obtain ⟨k1, k2⟩ := lg32
   exact ⟨rfl, med (by linarith) (by linarith), med (by linarith) (by linarith), med (by linarith) (by linarith)⟩
@@ -1624,7 +1624,7 @@ theorem parc {s : ℝ × ℝ → ℝ} (hs : ContDiff ℝ 2 s) (v : ℝ × ℝ) {
 /-- D'Alembertova rešitev je splošna: s spremenljivkama ξ = x − ct, η = x + ct je mešani odvod nič, zato je vsaka dvakrat zvezno odvedljiva
 rešitev valovne enačbe oblike f(x − ct) + g(x + ct); in vsaka takšna vsota je rešitev.
 trditev: UNI-ULFKKT-FIZ/valovanje#dalembertova-resitev
-besedilo: »Z novima spremenljivkama $\xi = x - ct$ in $\eta = x + ct$ se valovna enačba prevede v $\partial^2s/\partial\xi\,\partial\eta = 0$, katere splošna rešitev je $s = f(\xi) + g(\eta)$. Funkciji« -/
+besedilo: »Z novima spremenljivkama $\xi = x - ct$ in $\eta = x + ct$ se valovna enačba prevede v $\partial^2s/\partial\xi\,\partial\eta = 0$, katere splošna rešitev je $s = f(\xi) + g(\eta)$.« -/
 theorem dalembertova_resitev (s : ℝ × ℝ → ℝ) (st stt sx sxx : ℝ → ℝ → ℝ) (c : ℝ) (hc : c ≠ 0) (hs : ContDiff ℝ 2 s) (h : Odvodi (fun x t => s (x, t)) st stt sx sxx) :
     (∀ x t, stt x t = c ^ 2 * sxx x t) ↔ ∃ f g : ℝ → ℝ, ContDiff ℝ 2 f ∧ ContDiff ℝ 2 g ∧ ∀ x t, s (x, t) = f (x - c * t) + g (x + c * t) := by
   constructor

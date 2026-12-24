@@ -353,13 +353,13 @@ theorem broglie_obrazec (h m e₀ U v p lam : ℝ) (f : Val h m e₀ U v p lam) 
 
 example := broglie_obrazec _ _ _ _ _ _ _ (val_je (h := 1) (m := 2) (e₀ := 3) (U := 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
-/-- Mirovna energija elektrona v keV; relativistično je p² = 2mW(1 + W/(2mc²)), zato je pri W ≪ mc² (popravek ε) p² med 2mW in 2mW(1 + ε); nerelativistično p = √(2mW), W = e₀U.
+/-- Mirovna energija elektrona v keV, s c = 2,998·10⁸ m/s; relativistično je p² = 2mW(1 + W/(2mc²)), zato je pri W ≪ mc² (popravek ε) p² med 2mW in 2mW(1 + ε); nerelativistično p = √(2mW), W = e₀U.
 trditev: UNI-ULFKKT-FIZ/fotoni-in-atomi#gibalna-iz-energije
 besedilo: »Za nerelativističen delec ($W_k \ll mc^2$, za elektron $mc^2 = 511\,\mathrm{keV}$) s kinetično energijo $W_k$ je $W_k = p^2/(2m)$, torej $p = \sqrt{2mW_k}$. Elektron, ki ga pospešimo iz mirovanja z napetostjo $U$, dobi od polja delo $e_0U$, zato $W_k = e_0U$ in« -/
-theorem gibalna_iz_energije : |meK * cK ^ 2 / e0K / 1000 - 511| < 1 ∧
+theorem gibalna_iz_energije : |meK * (2.998 * 10 ^ 8) ^ 2 / e0K / 1000 - 511| < 0.5 ∧
     (∀ m c p W ε : ℝ, 0 < m → 0 < c → 0 < W → W ≤ 2 * ε * (m * c ^ 2) → (W + m * c ^ 2) ^ 2 = p ^ 2 * c ^ 2 + m ^ 2 * c ^ 4 → 2 * m * W < p ^ 2 ∧ p ^ 2 ≤ 2 * m * W * (1 + ε)) ∧
     ∀ h m e₀ U v p lam : ℝ, Val h m e₀ U v p lam → 1 / 2 * m * v ^ 2 = p ^ 2 / (2 * m) ∧ p = √(2 * m * (1 / 2 * m * v ^ 2)) ∧ 1 / 2 * m * v ^ 2 = e₀ * U := by
-  refine ⟨by unfold meK cK e0K; rw [abs_lt]; norm_num, fun m c p W ε hm hc hW hε e => ?_, fun h m e₀ U v p lam f => ?_⟩
+  refine ⟨by unfold meK e0K; rw [abs_lt]; norm_num, fun m c p W ε hm hc hW hε e => ?_, fun h m e₀ U v p lam f => ?_⟩
   · have k : p ^ 2 * c ^ 2 = 2 * m * W * c ^ 2 + W ^ 2 := by linear_combination -e
     have hc2 : 0 < c ^ 2 := by positivity
     constructor

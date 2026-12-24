@@ -5,7 +5,7 @@ Model: količine so realna števila v osnovnih enotah SI; km/h je faktor `kmh` =
 sile so vektorji. Newtonovi zakoni so predpostavke (2. zakon za vsak delec, 3. zakon za notranje sile); iz njih so izpeljani zakon za telo, klanec
 (`Klanec`), vodoravna tla (`Tla`), nagnjen ovinek (`Ovinek`) in krožni tir (`Tir`, 2. zakon z gravitacijo na krožnici). Lepenje je pogoj |F| ≤ k F_N, telo
 »ne zdrsne«, kadar obstajata F_N in F, ki 2. zakonu in temu pogoju zadoščata. Pospešek pri kroženju je drugi odvod lege. »≈« so meje na zapisana mesta, tudi za
-račune z zaokroženimi vmesnimi vrednostmi, kot jih zapiše lekcija; zapis »= 29,4 N« (natančno 29,43) je dokazan kot približek.
+račune z zaokroženimi vmesnimi vrednostmi, kot jih zapiše lekcija.
 Ni v Leanu: da zakoni veljajo za resnična telesa, obstoj inercialnih sistemov, izrek o lupini, neodvisnost trenja od hitrosti in ploskve, Hookov zakon in enota newton
 (definiciji), ABS, tehtanje, posedanje v centrifugi, drugi primeri radialne sile, odhod po tangenti, zgodovina, risba, besedila nalog, navodila.
 -/
@@ -1279,13 +1279,13 @@ theorem vmax : |√(80 * 9.81 * ((sin (st 15) + 0.6 * cos (st 15)) / (cos (st 15
   · rw [mul_div_assoc', lt_div_iff₀ d]; norm_num; linarith
   · rw [mul_div_assoc', div_lt_iff₀ d]; norm_num; linarith
 
-/-- Naloga 1, korak 6: števec in imenovalec iz sin 15° in cos 15° na štiri mesta (z zaokroženima 0,2588 in 0,9659 je števec 0,83834), količnik in hitrost.
+/-- Naloga 1, korak 6: števec 0,8383 in imenovalec 0,8106 iz zaokroženih 0,2588 in 0,9659 (z nezaokroženima sin in cos je števec 0,8384), količnik in hitrost.
 trditev: UNI-ULFKKT-FIZ/newtonovi-zakoni-in-sile#naloga1-stevilke
 besedilo: »Številke: $\dfrac{0{,}2588 + 0{,}60 \cdot 0{,}9659}{0{,}9659 - 0{,}60 \cdot 0{,}2588} = \dfrac{0{,}8383}{0{,}8106} \approx 1{,}034$, $v_{\max} = \sqrt{80 \cdot 9{,}81 \cdot 1{,}034}\,\mathrm{m/s} \approx 28{,}5\,\mathrm{m/s} \approx 103\,\mathrm{km/h}$.« -/
 theorem naloga1_stevilke : |sin (st 15) - 0.2588| < 0.00005 ∧ |cos (st 15) - 0.9659| < 0.00005 ∧
-    |sin (st 15) + 0.6 * cos (st 15) - 0.8384| < 0.00005 ∧ |(0.2588 + 0.6 * 0.9659 : ℝ) - 0.8384| < 0.0001 ∧
+    |sin (st 15) + 0.6 * cos (st 15) - 0.8384| < 0.00005 ∧ |(0.2588 + 0.6 * 0.9659 : ℝ) - 0.8383| < 0.00005 ∧
     |cos (st 15) - 0.6 * sin (st 15) - 0.8106| < 0.00005 ∧ |(0.9659 - 0.6 * 0.2588 : ℝ) - 0.8106| < 0.00005 ∧
-    |(0.8384 / 0.8106 : ℝ) - 1.034| < 0.0005 ∧ |√(80 * 9.81 * 1.034) - 28.5| < 0.05 ∧
+    |(0.8383 / 0.8106 : ℝ) - 1.034| < 0.0005 ∧ |√(80 * 9.81 * 1.034) - 28.5| < 0.05 ∧
     |√(80 * 9.81 * ((sin (st 15) + 0.6 * cos (st 15)) / (cos (st 15) - 0.6 * sin (st 15)))) - 28.5| < 0.05 ∧ |28.5 / kmh - 103| < 0.5 := by
   obtain ⟨s1, s2, c1, c2, -, -⟩ := koti15
   have v := abs_lt.1 vmax

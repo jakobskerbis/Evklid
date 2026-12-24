@@ -1,12 +1,12 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/kinematika.md
-sha256: 771d6281ab123c56ccc79188bf63ca147b31f40199e14b53d15acd1c26eef74d
+sha256: 81616831507062e76e264bd419adfcd657a9557bed0df43c669260e598c42341
 Model: količine so realna števila v osnovnih enotah SI (m, s, rad); km/h je faktor `kmh` = 1000/3600, stopinje `st x` = x·π/180.
 Lega je funkcija časa v vektorskem prostoru s skalarnim produktom (splošni izreki) oziroma v ravnini `Rav` (komponenti `!₂[x, y]`);
 hitrost je odvod lege, pospešek odvod hitrosti, pot je dolžina krivulje ∫|v| dt. Gibanje s stalnim pospeškom `Stalni a x₀ v₀ x v` in
 poševni met `Met` sta dana z odvodi in začetnimi vrednostmi, obrazci so izpeljani; čas leta je prvi pozitivni čas z y = 0, največja
 višina največja vrednost y(t). Krivinski polmer tira je R = |v|/|de_t/dt| (dolžina loka na enoto zasuka tangente), smer e_n je smer
-odvoda de_t/dt. Čas je v obeh opazovalnih sistemih enak (Galilejeva transformacija). Zaokrožene vrednosti so dokazane z mejami, ki
+odvoda de_t/dt; razcep z e_n in R velja, kjer je tir ukrivljen (de_t/dt ≠ 0), pri ravnem tiru je a_r = 0. Čas je v obeh opazovalnih sistemih enak (Galilejeva transformacija). Zaokrožene vrednosti so dokazane z mejami, ki
 ustrezajo zapisanim mestom.
 Ni v Leanu: definicije pojmov same (povprečna hitrost, kotna hitrost, kotni pospešek), zgodbe in navodila za reševanje, da so vsi
 inercialni sistemi enakovredni, met z zračnim uporom (najugodnejši kot pod 45°), sledenje delcem in šum, načrtovanje varnostnih razdalj,
@@ -414,7 +414,8 @@ theorem norma_vsote {e n : E} (h1 : ‖e‖ = 1) (h2 : ‖n‖ = 1) (h : ⟪e, n
   rw [norm_smul, norm_smul, h1, h2, inner_smul_left, inner_smul_right, h]
   simp
 
-/-- Razlaga 6: del pospeška, pravokoten na hitrost, ima velikost v²/R in smer e_n; velikosti hitrosti ne spreminja.
+/-- Razlaga 6: del pospeška, pravokoten na hitrost, ima, kjer je tir ukrivljen (de_t/dt ≠ 0), velikost v²/R in smer e_n;
+ker je pravokoten na v, velikosti hitrosti ne spreminja (njen odvod je a·e_t, glej `tangentni_pospesek`).
 trditev: UNI-ULFKKT-FIZ/kinematika#radialni-pospesek
 besedilo: »**radialni (normalni) pospešek** $a_r = v^2/R$ (pravokotno na hitrost, proti središču ukrivljenosti s polmerom $R$, spreminja smer).« -/
 theorem radialni_pospesek (v : ℝ → E) (a : E) (t : ℝ) (hv : HasDerivAt v a t) (h0 : v t ≠ 0) (he : deriv (et v) t ≠ 0) :
@@ -438,17 +439,27 @@ theorem krog23_et : deriv (et fun t : ℝ => (!₂[2 * 3 * -sin (3 * t), 2 * 3 *
   norm_num
 example := radialni_pospesek _ _ 0 (krog23.2.1 0) krog23_ne krog23_et
 
-/-- Izrek o razcepu pospeška: a = (dv/dt) e_t + (v²/R) e_n, velikost √(a_t² + a_r²); ker je |e_t| = 1, je odvod e_t pravokoten na e_t.
+/-- Izrek o razcepu pospeška: a = (dv/dt) e_t + (v²/R) e_n, velikost √(a_t² + a_r²), kjer je tir ukrivljen (de_t/dt ≠ 0); kjer ni
+(de_t/dt = 0), je a = (dv/dt) e_t. Ker je |e_t| = 1, je odvod e_t pravokoten na e_t.
 trditev: UNI-ULFKKT-FIZ/kinematika#razcep-pospeska
-besedilo: »**Izrek.** Naj bo $\vec{e}_t = \vec{v}/v$ enotski tangentni vektor ($v \neq 0$) in $\vec{e}_n$ enotski vektor proti središču ukrivljenosti. Potem je $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t + \dfrac{v^2}{R}\vec{e}_n$ in velikost celotnega pospeška $a = \sqrt{a_t^2 + a_r^2}$. *Skica dokaza:* odvajamo $\vec{v} = v\vec{e}_t$ kot produkt; ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$« -/
-theorem razcep_pospeska (v : ℝ → E) (a : E) (t : ℝ) (hv : HasDerivAt v a t) (h0 : v t ≠ 0) (he : deriv (et v) t ≠ 0) :
-    a = deriv (fun t => ‖v t‖) t • et v t + (‖v t‖ ^ 2 / krivR v t) • en v t ∧
-      ‖a‖ = √(deriv (fun t => ‖v t‖) t ^ 2 + (‖v t‖ ^ 2 / krivR v t) ^ 2) ∧ ‖et v t‖ = 1 ∧ ⟪et v t, deriv (et v) t⟫ = 0 := by
+besedilo: »**Izrek.** Naj bo $\vec{e}_t = \vec{v}/v$ enotski tangentni vektor ($v \neq 0$) in, kjer je tir ukrivljen, $\vec{e}_n$ enotski vektor proti središču ukrivljenosti. Potem je $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t + \dfrac{v^2}{R}\vec{e}_n$ in velikost celotnega pospeška $a = \sqrt{a_t^2 + a_r^2}$. Kjer tir ni ukrivljen, je $a_r = 0$ in $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t$. *Skica dokaza:* odvajamo $\vec{v} = v\vec{e}_t$ kot produkt; ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$« -/
+theorem razcep_pospeska (v : ℝ → E) (a : E) (t : ℝ) (hv : HasDerivAt v a t) (h0 : v t ≠ 0) :
+    (deriv (et v) t ≠ 0 → a = deriv (fun t => ‖v t‖) t • et v t + (‖v t‖ ^ 2 / krivR v t) • en v t ∧
+      ‖a‖ = √(deriv (fun t => ‖v t‖) t ^ 2 + (‖v t‖ ^ 2 / krivR v t) ^ 2)) ∧
+      (deriv (et v) t = 0 → a = deriv (fun t => ‖v t‖) t • et v t) ∧ ‖et v t‖ = 1 ∧ ⟪et v t, deriv (et v) t⟫ = 0 := by
+  have n0 := norm_ne_zero_iff.2 h0
+  obtain ⟨s', e', k1, k2, -, k4, k5⟩ := razcep hv h0
+  have hd : deriv (et v) t = e' := k2.deriv
+  refine ⟨fun he => ?_, fun he => ?_, by rw [et, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ n0], by rw [hd]; exact k5⟩
+  swap
+  · rw [hd] at he
+    rw [he, smul_zero, add_zero] at k4
+    rw [k1.deriv]; exact k4
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := razcep2 hv h0 he
   have k : a = deriv (fun t => ‖v t‖) t • et v t + (‖v t‖ ^ 2 / krivR v t) • en v t := by rw [← h4]; exact h5
-  refine ⟨k, ?_, h1, h6⟩
+  refine ⟨k, ?_⟩
   nth_rewrite 1 [k]; exact norma_vsote h1 h2 h3 _ _
-example := razcep_pospeska _ _ 0 (krog23.2.1 0) krog23_ne krog23_et
+example := (razcep_pospeska _ _ 0 (krog23.2.1 0) krog23_ne).1 krog23_et
 
 /-- Razlaga 7: koordinati poševnega meta iz pospeška (0, −g) in začetne hitrosti v₀(cos α, sin α).
 trditev: UNI-ULFKKT-FIZ/kinematika#posevni-met-lega
@@ -711,9 +722,9 @@ theorem p1 {a : ℝ} {s v : ℝ → ℝ} (h : Stalni a 0 0 s v) (h8 : v 8.0 = 10
   have e : a = 100 * kmh / 8.0 := by rw [h1, mul_div_cancel_right₀ _ (by norm_num)]
   exact ⟨by rw [e, kmh]; norm_num, by rw [h2, zero_mul, add_zero, zero_add]⟩
 
-/-- Primer 1, korak 2: iz mirovanja v 8,0 s do 100 km/h: a = (v − v₀)/t ≈ 3,47 m/s².
+/-- Primer 1, korak 2: iz mirovanja v 8,0 s do 100 km/h: a = (v − v₀)/t ≈ 3,47 m/s² (z nezaokroženo hitrostjo).
 trditev: UNI-ULFKKT-FIZ/kinematika#primer1-pospesek
-besedilo: »Pospešek je stalen, zato iz $v = v_0 + at$ sledi $a = (v - v_0)/t = 27{,}8\,\mathrm{m/s} / 8{,}0\,\mathrm{s} \approx 3{,}47\,\mathrm{m/s^2}$.« -/
+besedilo: »Pospešek je stalen, zato iz $v = v_0 + at$ sledi $a = (v - v_0)/t = 27{,}8\,\mathrm{m/s} / 8{,}0\,\mathrm{s} \approx 3{,}47\,\mathrm{m/s^2}$ (računano z nezaokroženo hitrostjo).« -/
 theorem primer1_pospesek (a : ℝ) (s v : ℝ → ℝ) (h : Stalni a 0 0 s v) (h8 : v 8.0 = 100 * kmh) :
     a = (v 8.0 - v 0) / 8.0 ∧ |a - 3.47| < 0.005 := by
   obtain ⟨h1, -⟩ := p1 h h8
@@ -754,7 +765,7 @@ example := primer2_obrazci 20 1 9.81 _ _ _ _ _ _ _ _ (by norm_num) (by norm_num)
 
 /-- Meje za cos 20° iz cos 60° = 4c³ − 3c, za sin 20° iz sin² + cos² = 1.
 pomozno -/
-theorem dvajset : 0.9396 < cos (st 20) ∧ cos (st 20) < 0.9398 ∧ 0.3418 < sin (st 20) ∧ sin (st 20) < 0.3422 := by
+theorem dvajset : 0.93967 < cos (st 20) ∧ cos (st 20) < 0.93971 ∧ 0.34195 < sin (st 20) ∧ sin (st 20) < 0.34207 := by
   have hp := pi_pos
   have h3 : cos (st 20) * (4 * cos (st 20) ^ 2 - 3) = 1 / 2 := by
     have := cos_three_mul (st 20)
@@ -773,20 +784,20 @@ theorem dvajset : 0.9396 < cos (st 20) ∧ cos (st 20) < 0.9398 ∧ 0.3418 < sin
     by_contra hh
     have : 4 * c ^ 2 - 3 ≤ 0 := by nlinarith
     nlinarith
-  have c1 : 0.9396 < c := by
+  have c1 : 0.93967 < c := by
     by_contra hh
-    have a1 : 4 * c ^ 2 - 3 ≤ 4 * 0.9396 ^ 2 - 3 := by nlinarith
+    have a1 : 4 * c ^ 2 - 3 ≤ 4 * 0.93967 ^ 2 - 3 := by nlinarith
     have a2 : 0 < 4 * c ^ 2 - 3 := by by_contra h'; nlinarith
     nlinarith
-  have c2 : c < 0.9398 := by
+  have c2 : c < 0.93971 := by
     by_contra hh
-    have a1 : 4 * 0.9398 ^ 2 - 3 ≤ 4 * c ^ 2 - 3 := by nlinarith
+    have a1 : 4 * 0.93971 ^ 2 - 3 ≤ 4 * c ^ 2 - 3 := by nlinarith
     nlinarith
   refine ⟨c1, c2, ?_, ?_⟩ <;> nlinarith
 /-- Meje za sin 35°, cos 35° iz dvojnega kota 70° = 90° − 20°.
 pomozno -/
-theorem petintrideset : 0.57349 < sin (st 35) ∧ sin (st 35) < 0.57368 ∧ 0.81908 < cos (st 35) ∧ cos (st 35) < 0.81922 ∧
-    0.9396 < sin (2 * st 35) ∧ sin (2 * st 35) < 0.9398 := by
+theorem petintrideset : 0.57352 < sin (st 35) ∧ sin (st 35) < 0.57363 ∧ 0.81908 < cos (st 35) ∧ cos (st 35) < 0.81922 ∧
+    0.93967 < sin (2 * st 35) ∧ sin (2 * st 35) < 0.93971 := by
   have hp := pi_pos
   obtain ⟨h1, h2, h3, h4⟩ := dvajset
   have e : 2 * st 35 = π / 2 - st 20 := by unfold st; ring
@@ -856,11 +867,11 @@ theorem p2_domet {T : ℝ} {x y vx vy : ℝ → ℝ} (h : Met 20 (st 35) 9.81 0 
   obtain ⟨h1, -, h3, -⟩ := met_tla (by norm_num) (by norm_num) (by linarith) h
   have e : x T = 20 ^ 2 * sin (2 * st 35) / 9.81 := by rw [hT.unique h1]; exact h3
   exact ⟨by rw [(met h T).1, h.vx0], e, by rw [e]; exact med_del (by norm_num) (by linarith) (by linarith)⟩
-/-- Primer 2, korak 4: domet v_x t_let ≈ 38,3 m.
+/-- Primer 2, korak 4: domet v_x t_let ≈ 38,3 m, t_let ≈ 2,339 s.
 trditev: UNI-ULFKKT-FIZ/kinematika#primer2-domet
 besedilo: »Vodoravno je gibanje enakomerno: $D = v_x t_{\text{let}} = 16{,}38\,\mathrm{m/s} \cdot 2{,}339\,\mathrm{s} \approx 38{,}3\,\mathrm{m}$.« -/
 theorem primer2_domet (T : ℝ) (x y vx vy : ℝ → ℝ) (h : Met 20 (st 35) 9.81 0 x y vx vy) (hT : CasLeta y T) :
-    x T = vx 0 * T ∧ |vx 0 - 16.38| < 0.005 ∧ |T - 2.339| < 0.001 ∧ |x T - 38.3| < 0.05 := by
+    x T = vx 0 * T ∧ |vx 0 - 16.38| < 0.005 ∧ |T - 2.339| < 0.0005 ∧ |x T - 38.3| < 0.05 := by
   obtain ⟨s1, s2, c1, c2, -⟩ := petintrideset
   have h1 := (primer2_cas T x y vx vy h hT).2.1
   rw [h.vy0] at h1
@@ -1242,7 +1253,7 @@ theorem povzetek_stalni (a x₀ v₀ : ℝ) (x v : ℝ → ℝ) (h : Stalni a x�
   rw [h.x0]; exact stalni_pospesek a x₀ v₀ x v h t
 example := povzetek_stalni 2 3 1 _ _ (st_prica 2 3 1) 5
 
-/-- Povzetek: tangentni del pospeška je odvod velikosti hitrosti, radialni v²/R.
+/-- Povzetek: tangentni del pospeška je odvod velikosti hitrosti, radialni pa, kjer je tir ukrivljen (de_t/dt ≠ 0), v²/R.
 trditev: UNI-ULFKKT-FIZ/kinematika#povzetek-razcep
 besedilo: »$a_t = \mathrm{d}v/\mathrm{d}t$, $a_r = v^2/R$.« -/
 theorem povzetek_razcep (v : ℝ → E) (a : E) (t : ℝ) (hv : HasDerivAt v a t) (h0 : v t ≠ 0) (he : deriv (et v) t ≠ 0) :
@@ -1407,11 +1418,11 @@ theorem naloga1_razdalja (T : ℝ) (x y vx vy : ℝ → ℝ) (h : Met 15 (st 30)
   rw [(e T).1]; exact med (by nlinarith) (by nlinarith)
 example := naloga1_razdalja _ _ _ _ _ (met_prica 15 (st 30) 9.81 12) ((n1 (met_prica 15 (st 30) 9.81 12)).2)
 
-/-- Naloga 1, korak 4: navpična hitrost ≈ −17,08 m/s, velikost ≈ 21,5 m/s; ista vrednost iz v² = v₀² + 2gh.
+/-- Naloga 1, korak 4: navpična hitrost ≈ −17,08 m/s, velikost ≈ 21,5 m/s; T ≈ 2,5055 s; ista vrednost iz v² = v₀² + 2gh.
 trditev: UNI-ULFKKT-FIZ/kinematika#naloga1-hitrost
-besedilo: »Navpična hitrost ob pristanku: $v_y = 7{,}5 - 9{,}81 \cdot 2{,}505\,\mathrm{m/s} \approx -17{,}08\,\mathrm{m/s}$, zato $v = \sqrt{12{,}99^2 + 17{,}08^2}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. Preizkus z $v^2 = v_0^2 + 2gh$: $\sqrt{225 + 2 \cdot 9{,}81 \cdot 12}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. ✓« -/
+besedilo: »Navpična hitrost ob pristanku: $v_y = 7{,}5 - 9{,}81 \cdot 2{,}5055\,\mathrm{m/s} \approx -17{,}08\,\mathrm{m/s}$, zato $v = \sqrt{12{,}99^2 + 17{,}08^2}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. Preizkus z $v^2 = v_0^2 + 2gh$: $\sqrt{225 + 2 \cdot 9{,}81 \cdot 12}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. ✓« -/
 theorem naloga1_hitrost (T : ℝ) (x y vx vy : ℝ → ℝ) (h : Met 15 (st 30) 9.81 12 x y vx vy) (hT : CasLeta y T) :
-    vy T = 7.5 - 9.81 * T ∧ |vy T + 17.08| < 0.005 ∧ ‖(!₂[vx T, vy T] : Rav)‖ = √(225 + 2 * 9.81 * 12) ∧ |‖(!₂[vx T, vy T] : Rav)‖ - 21.5| < 0.05 := by
+    vy T = 7.5 - 9.81 * T ∧ |T - 2.5055| < 0.00005 ∧ |vy T + 17.08| < 0.005 ∧ ‖(!₂[vx T, vy T] : Rav)‖ = √(225 + 2 * 9.81 * 12) ∧ |‖(!₂[vx T, vy T] : Rav)‖ - 21.5| < 0.05 := by
   obtain ⟨-, h2, h3, h4⟩ := n1T h hT
   obtain ⟨r1, r2, r3⟩ := k291
   obtain ⟨-, -, q3⟩ := koren3
@@ -1419,7 +1430,7 @@ theorem naloga1_hitrost (T : ℝ) (x y vx vy : ℝ → ℝ) (h : Met 15 (st 30) 
   have n : ‖(!₂[vx T, vy T] : Rav)‖ = √(225 + 2 * 9.81 * 12) := by
     rw [norma2, h4, (e T).2.2.1, neg_sq, r3, mul_pow, q3]; norm_num
   obtain ⟨s1, s2⟩ := koren_med (u := 225 + 2 * 9.81 * 12) (lo := 21.457) (hi := 21.459) (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨(e T).2.2.2, by rw [h4]; exact abs_lt.2 ⟨by linarith, by linarith⟩, n, by rw [n]; exact med (by linarith) (by linarith)⟩
+  exact ⟨(e T).2.2.2, med (by linarith) (by linarith), by rw [h4]; exact abs_lt.2 ⟨by linarith, by linarith⟩, n, by rw [n]; exact med (by linarith) (by linarith)⟩
 example := naloga1_hitrost _ _ _ _ _ (met_prica 15 (st 30) 9.81 12) ((n1 (met_prica 15 (st 30) 9.81 12)).2)
 
 /-- Naloga 1, korak 5: kot β pod vodoravnico ima tan β = |v_y|/v_x ≈ 1,315, torej β ≈ 52,7°.
@@ -1747,17 +1758,20 @@ example : ∃ r v a : ℝ → Rav, (∀ t, r t = !₂[3.0 * t, 4.0 * t - 1.0 * t
 
 /-! ## Bolj natančno -/
 
-/-- Izpeljava enačb za stalni pospešek; hitrost kot funkcija lege w(x(t)) = v(t) zadošča a = v·dv/dx, od tod ½(v² − v₀²) = a(x − x₀).
+/-- Izpeljava enačb za stalni pospešek; če je v okolici časa t hitrost funkcija lege, w(x(s)) = v(s), in je w odvedljiva v x(t), je a = v·dw/dx; za ves čas
+velja ½(v² − v₀²) = a(x − x₀).
 trditev: UNI-ULFKKT-FIZ/kinematika#natancno-enacbe
 besedilo: »**Izpeljava enačb za stalni pospešek.** Iz $\dot{v} = a$ z integriranjem dobimo $v(t) = v_0 + at$, iz $\dot{x} = v$ pa $x(t) = x_0 + v_0 t + \tfrac{1}{2}at^2$. Če zapišemo $a = \frac{\mathrm{d}v}{\mathrm{d}t} = \frac{\mathrm{d}v}{\mathrm{d}x}\frac{\mathrm{d}x}{\mathrm{d}t} = v\frac{\mathrm{d}v}{\mathrm{d}x}$ in integriramo po $x$, dobimo $\tfrac{1}{2}(v^2 - v_0^2) = a(x - x_0)$.« -/
-theorem natancno_enacbe (a x₀ v₀ : ℝ) (x v w : ℝ → ℝ) (h : Stalni a x₀ v₀ x v) (hw : Differentiable ℝ w) (hwx : ∀ t, w (x t) = v t) (t : ℝ) :
+theorem natancno_enacbe (a x₀ v₀ : ℝ) (x v w : ℝ → ℝ) (h : Stalni a x₀ v₀ x v) (t : ℝ) (hw : DifferentiableAt ℝ w (x t))
+    (hwx : ∀ᶠ s in 𝓝 t, w (x s) = v s) :
     v t = v₀ + a * t ∧ x t = x₀ + v₀ * t + 1 / 2 * a * t ^ 2 ∧ a = v t * deriv w (x t) ∧ 1 / 2 * (v t ^ 2 - v₀ ^ 2) = a * (x t - x₀) := by
   refine ⟨(st_resi h t).1, (st_resi h t).2, ?_, by have := st_kv h t; linarith⟩
-  have k := (hw (x t)).hasDerivAt.comp t (h.hx t)
-  have e : w ∘ x = v := funext hwx
-  rw [e] at k
-  rw [mul_comm]; exact (h.hv t).unique k
-example := natancno_enacbe 0 1 5 _ _ (fun _ => 5 + 0 * 0) (st_prica 0 1 5) (differentiable_const _) (fun t => by simp) 2
+  have k := hw.hasDerivAt.comp t (h.hx t)
+  rw [mul_comm]; exact (h.hv t).unique (k.congr_of_eventuallyEq (hwx.mono fun s hs => hs.symm))
+example := natancno_enacbe 2 0 1 _ _ (fun y => √(1 + 4 * y)) (st_prica 2 0 1) 2
+  (DifferentiableAt.sqrt (by fun_prop) (by norm_num)) (by
+    filter_upwards [eventually_gt_nhds (show (0 : ℝ) < 2 by norm_num)] with s hs
+    exact koren_je (by linarith) (by ring))
 
 /-- Razcep pospeška: iz v = v e_t je a = (dv/dt) e_t + v (de_t/dt).
 trditev: UNI-ULFKKT-FIZ/kinematika#natancno-razcep
@@ -1785,9 +1799,9 @@ theorem krog23_vsi (t : ℝ) : (!₂[2 * 3 * -sin (3 * t), 2 * 3 * cos (3 * t)] 
   rw [this]; norm_num
 example := natancno_razcep_enacba _ _ krog23.2.1 krog23_vsi
 
-/-- Odvod enotskega tangentnega vektorja je pravokoten nanj in ima velikost v/R; zato je a = a_t e_t + (v²/R) e_n.
+/-- Kjer je tir ukrivljen (de_t/dt ≠ 0): odvod enotskega tangentnega vektorja je pravokoten nanj in ima velikost v/R; zato je a = a_t e_t + (v²/R) e_n.
 trditev: UNI-ULFKKT-FIZ/kinematika#natancno-pravokotnost
-besedilo: »Ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$; njegova velikost je $v/R$, kjer je $R$ krivinski polmer tira. Tako dobimo $\vec{a} = a_t\vec{e}_t + \frac{v^2}{R}\vec{e}_n$.« -/
+besedilo: »Ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$; njegova velikost je $v/R$, kjer je $R$ krivinski polmer tira. Kjer je tir ukrivljen, tako dobimo $\vec{a} = a_t\vec{e}_t + \frac{v^2}{R}\vec{e}_n$.« -/
 theorem natancno_pravokotnost (v : ℝ → E) (a : E) (t : ℝ) (hv : HasDerivAt v a t) (h0 : v t ≠ 0) (he : deriv (et v) t ≠ 0) :
     ⟪et v t, deriv (et v) t⟫ = 0 ∧ 0 < krivR v t ∧ ‖deriv (et v) t‖ = ‖v t‖ / krivR v t ∧
       a = deriv (fun t => ‖v t‖) t • et v t + (‖v t‖ ^ 2 / krivR v t) • en v t := by

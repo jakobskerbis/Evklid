@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZ/magnetno-polje-in-indukcija.md
-sha256: 4f0fc17e33929b3fbbc4cd593a8d14bd0428b8035b5f2926d0aa6cd879542805
+sha256: e3bca12b1f985c703eca33ef9d0419fb6f58d80afff0bcc68c2715397d412dbe
 Model: količine so realna števila v osnovnih enotah SI, enote so izpuščene; vektorji so v ℝ³ (`Fin 3 → ℝ`), dolžina `norma`, kot med
 vektorjema `Kot a b θ` (0 ≤ θ ≤ π in a·b = |a||b| cos θ). Naravni zakoni so definicije oziroma predpostavke: Lorentzova sila q(v × B)
 (`silaN`), sila na vodnik I(l × B) (`silaV`), Newtonov zakon z odvodi, Amperov zakon samo za poti, ki ju lekcija uporabi (krožnica okoli
@@ -1502,9 +1502,9 @@ theorem n1_moc {B l R m g α v : ℝ} (hR : 0 < R) (h : m * g * sin α = B ^ 2 *
 
 example := n1_moc (B := 1) (l := 1) (R := 1) (m := 1) (g := 0) (α := 0) (v := 0) one_pos (by simp)
 
-/-- Korak 7: končna hitrost, h kateri palica teži, tok in izenačenje moči teže s toplotno močjo.
+/-- Korak 7: končna hitrost, h kateri palica teži, tok pri njej in izenačenje moči teže s toplotno močjo pri končni hitrosti.
 trditev: UNI-ULFKKT-FIZ/magnetno-polje-in-indukcija#n1-odgovor
-besedilo: »Odgovor: $v_k = mgR\sin\alpha/(B^2l^2\cos^2\alpha) \approx 2{,}84\,\mathrm{m/s}$, tok je okoli $1{,}18\,\mathrm{A}$; vsa sproščena potencialna energija se pretvori v toploto na uporu.« -/
+besedilo: »Odgovor: $v_k = mgR\sin\alpha/(B^2l^2\cos^2\alpha) \approx 2{,}84\,\mathrm{m/s}$, tok je okoli $1{,}18\,\mathrm{A}$; pri končni hitrosti se vsa sproščena potencialna energija pretvori v toploto na uporu.« -/
 theorem n1_odgovor {v : ℝ → ℝ} (h : Klanec 0.60 0.40 0.50 0.050 9.81 (π / 6) v) : Filter.Tendsto v Filter.atTop (nhds (vk 0.60 0.40 0.50 0.050 9.81 (π / 6))) ∧
     |vk 0.60 0.40 0.50 0.050 9.81 (π / 6) - 2.84| < 0.005 ∧ |Ik - 1.18| < 0.005 ∧
     0.050 * 9.81 * sin (π / 6) * vk 0.60 0.40 0.50 0.050 9.81 (π / 6) = Ik ^ 2 * 0.50 := by

@@ -655,6 +655,13 @@ theorem lnB {Tk : ℝ} (h : |Tk - 326.519| < 0.0011) : -0.078409 < log (Tk / 353
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2, d.1, d.2]
 /-- pomozno -/
 theorem mes_b {Tk : ℝ} (h : Mesanje Tk) : |Tk - 326.519| < 0.0011 := by rw [mes h]; norm_num [abs_lt]
+/-- Ožji meji za logaritma pri natančni T_k.
+pomozno -/
+theorem lnC {Tk : ℝ} (h : Mesanje Tk) : -0.0784069 < log (Tk / 353.15) ∧ log (Tk / 353.15) < -0.0784065 ∧ 0.1784648 < log (Tk / 273.15) ∧ log (Tk / 273.15) < 0.1784654 := by
+  have a := ln_meja (353.15 / Tk) _ 0.0784065 0.0784069 (by rw [mes h]; norm_num) rfl (by rw [mes h]; norm_num) (by rw [mes h]; norm_num)
+  have b := ln_meja (Tk / 273.15) _ 0.1784648 0.1784654 (by rw [mes h]; norm_num) rfl (by rw [mes h]; norm_num) (by rw [mes h]; norm_num)
+  rw [← inv_div Tk 353.15, log_inv] at a
+  exact ⟨by linarith [a.2], by linarith [a.1], b.1, b.2⟩
 /-- Primer 3: topla voda se ohladi (z zaokroženo in z natančno T_k).
 trditev: UNI-ULFKKT-FIZ/drugi-zakon-termodinamike#mesanje-voda
 besedilo: »$\Delta S_1 = 4186 \cdot \ln(326{,}52/353{,}15)\,\mathrm{J/K} \approx -328{,}2\,\mathrm{J/K}$.« -/
@@ -681,13 +688,13 @@ example := mesanje_staljena _ mes_p
 trditev: UNI-ULFKKT-FIZ/drugi-zakon-termodinamike#mesanje-skupaj
 besedilo: »Skupaj: $\Delta S = -328{,}2 + 244{,}6 + 149{,}4 \approx +65{,}8\,\mathrm{J/K}$. Led prejema toploto pri nižji temperaturi, kot jo topla voda oddaja, zato njegova entropija naraste bolj, kot entropija vode pade.« -/
 theorem mesanje_skupaj (Tk : ℝ) (h : Mesanje Tk) : |(-328.2 + 244.6 + 149.4 : ℝ) - 65.8| < 0.05 ∧
-    |1.0 * 4186 * log (Tk / 353.15) + 0.20 * 334000 / 273.15 + 0.20 * 4186 * log (Tk / 273.15) - 65.8| < 0.1 ∧
+    |1.0 * 4186 * log (Tk / 353.15) + 0.20 * 334000 / 273.15 + 0.20 * 4186 * log (Tk / 273.15) - 65.8| < 0.05 ∧
     -(1.0 * 4186 * log (Tk / 353.15)) < 0.20 * 334000 / 273.15 + 0.20 * 4186 * log (Tk / 273.15) := by
   have a := abs_lt.1 (mesanje_voda Tk h).2.2
   have b := abs_lt.1 (mesanje_staljena Tk h).2.2
   have c : (244.554 : ℝ) < 0.20 * 334000 / 273.15 ∧ (0.20 * 334000 / 273.15 : ℝ) < 244.555 := by norm_num
   refine ⟨by norm_num [abs_lt], ?_, by linarith [a.1, b.1, c.1]⟩
-  obtain ⟨a, b, a', b'⟩ := lnB (mes_b h)
+  obtain ⟨a, b, a', b'⟩ := lnC h
   rw [abs_lt]; constructor <;> linarith [c.1, c.2]
 example := mesanje_skupaj _ mes_p
 /-- Primer 3, odgovor: na cele stopinje in cele J/K; entropija izoliranega sistema je narasla.
@@ -869,6 +876,27 @@ theorem telesi_delo (Tk Q₁ Q₂ A W : ℝ) (h : Telesi Tk) (h1 : Q₁ = 1.0 * 
   · have p : 0 < Q₁ := by linarith [q.1]
     rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ p, div_lt_iff₀ p]; constructor <;> linarith [a.1, a.2, q.1, q.2]
 example := telesi_delo _ _ _ _ 0 tel_p rfl rfl (by rw [sub_self, sub_self])
+/-- Naloga 1: 11,7 kJ je največje delo. Na koncu imata telesi skupno temperaturo T; predpostavka je drugi zakon (skupna entropija teles se ne zmanjša). Delo
+mc(T₁ − T) − mc(T − T₂) je tedaj največ mc(T₁ + T₂ − 2√(T₁T₂)); povratni stroj (T = T_k, 48,6 °C) to vrednost doseže.
+trditev: UNI-ULFKKT-FIZ/drugi-zakon-termodinamike#telesi-najvecje-delo
+besedilo: »s povratnim strojem je končna temperatura $48{,}6\,^\circ\mathrm{C}$ in največje delo okoli $11{,}7\,\mathrm{kJ}$« -/
+theorem telesi_najvecje_delo : (∀ m c T₁ T₂ T : ℝ, 0 < m → 0 < c → 0 < T₁ → 0 < T₂ → 0 < T → 0 ≤ m * c * log (T / T₁) + m * c * log (T / T₂) →
+      m * c * (T₁ - T) - m * c * (T - T₂) = m * c * (T₁ + T₂ - 2 * T) ∧ m * c * (T₁ + T₂ - 2 * T) ≤ m * c * (T₁ + T₂ - 2 * √(T₁ * T₂))) ∧
+    ∀ Tk, Telesi Tk → |Tk - 273.15 - 48.6| < 0.05 ∧
+      1.0 * 4186 * (353.15 + 293.15 - 2 * Tk) = 1.0 * 4186 * (353.15 + 293.15 - 2 * √(353.15 * 293.15)) ∧
+      |1.0 * 4186 * (353.15 + 293.15 - 2 * Tk) - 11.7 * 1000| < 0.05 * 1000 := by
+  refine ⟨fun m c T₁ T₂ T hm hc h1 h2 hT h => ⟨by ring, ?_⟩, fun Tk h => ⟨(telesi_temperatura Tk h).2.2, by rw [tel h], ?_⟩⟩
+  · have k : 0 < m * c := by positivity
+    rw [← mul_add, ← log_mul (by positivity) (by positivity), show T / T₁ * (T / T₂) = T ^ 2 / (T₁ * T₂) by field_simp] at h
+    have g := (log_nonneg_iff (by positivity)).1 (nonneg_of_mul_nonneg_right h k)
+    rw [one_le_div (by positivity)] at g
+    have := (sqrt_le_left hT.le).2 g
+    exact mul_le_mul_of_nonneg_left (by linarith) k.le
+  · obtain ⟨l, u⟩ := tk_m
+    rw [tel h, abs_lt]; constructor <;> linarith
+example := telesi_najvecje_delo.1 1 4186 353.15 293.15 353.15 one_pos (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  (by rw [div_self (by norm_num), log_one, mul_zero, zero_add]; exact mul_nonneg (by norm_num) (log_nonneg (by norm_num)))
+example := telesi_najvecje_delo.2 _ tel_p
 /-- Naloga 1, neposredno mešanje: T iz enačbe oddane in prejete toplote, prirast entropije in razlika notranje energije glede na povratni stroj.
 trditev: UNI-ULFKKT-FIZ/drugi-zakon-termodinamike#telesi-mesanje
 besedilo: »končna temperatura je $50\,^\circ\mathrm{C}$, entropija pa naraste za $4186 \cdot \ln(323{,}15/353{,}15) + 4186 \cdot \ln(323{,}15/293{,}15) \approx 36{,}2\,\mathrm{J/K}$. Neizkoriščenih $11{,}7\,\mathrm{kJ}$ ostane v vodi kot notranja energija: $2 \cdot 4186 \cdot (323{,}15 - 321{,}75)\,\mathrm{J} \approx 11{,}7\,\mathrm{kJ}$.« -/

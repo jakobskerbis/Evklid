@@ -93,7 +93,7 @@ Zavrti se v nasprotno smer. Med teboj in kolesom delujejo le notranje sile, zato
 
 ### Ravnovesje in postopek
 
-**7. Ravnovesje togega telesa.** Togo telo miruje, če sta izpolnjena oba pogoja:
+**7. Ravnovesje togega telesa.** Togo telo, ki na začetku miruje, ostane na miru, če sta ves čas izpolnjena oba pogoja:
 
 $$\sum\vec{F} = 0, \qquad \sum\vec{M} = 0.$$
 
