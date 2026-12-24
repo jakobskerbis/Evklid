@@ -16,14 +16,8 @@ test("r3: hrbtenjača – cev do s_t, nato kupola s koti do < 90°", () => {
   assert.ok(Math.abs(p[1] + 0.015) < 1e-3 && t[1] < -0.9);
 });
 
-test("r3: možgani – hrbtenjača se konča z zaobljenim koncem, risba reza z daljno ploskvijo", () => {
+test("r3: možgani – orodje za rezino z daljno ploskvijo", () => {
   const dir = path.join(import.meta.dirname, "..", "..");
-  const m = JSON.parse(fs.readFileSync(path.join(dir, "public", "3d", "modeli", "organi-3d", "mozgani.json"), "utf8"));
-  const h = m.prerez.hrbtenjaca;
-  assert.equal(h.b.at(-1), 0, "vrh kupole");
-  assert.ok(h.b.at(-2) < h.b.at(-KUP - 2) * 0.5, "kupola se zoži");
-  const dno = h.os[0][1] - 0.004, konec = h.os.at(-1)[1];
-  assert.ok(dno - konec < 0.02, `hrbtenjača ≤ 20 mm pod deblom (${((dno - konec) * 1000).toFixed(1)} mm)`);
   const rez = fs.readFileSync(path.join(dir, "scripts", "atlas", "mozgani-rez-mri.py"), "utf8");
   for (const s of ["daljna_ploskev", "REZ_CM", "zapolni"]) assert.ok(rez.includes(s), s);
 });

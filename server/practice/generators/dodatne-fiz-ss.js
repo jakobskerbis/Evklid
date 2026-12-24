@@ -1,7 +1,7 @@
 // Generatorji za teme, ki prej niso imele nalog (fiz-ss). Merila: docs/kakovost.md §2.
 // Gimnazija, 1.–4. letnik. Vsaka naloga: besedilo, odgovor (s tipičnimi napakami), namig, podatki, formula, rešitev po korakih.
 import { NAMES, g, makeRng, nOf, verbOf } from "../rng.js";
-import { dodatnaMesta, mestaIzpisa, mestaPot, mestaZa, zaokPot } from "../mesta.js";
+import { dodatnaMesta, mestaIzpisa, mestaPot, mestaZa, vRacun, zaokPot } from "../mesta.js";
 import { roundHalfUp, fmt } from "../check.js";
 import { tx } from "./mat.js";
 import { sz } from "./tek-util.js";
@@ -3346,7 +3346,8 @@ export const DODATNE_FIZ_SS = [
       const X = roundHalfUp(((k - 1) * lam * 1e-9 * Lz) / (dmm * 1e-3) * 1000, 1);
       const lr = ((X / 1000) * (dmm * 1e-3)) / ((k - 1) * Lz) * 1e9;
       const dX = X / (k - 1);
-      const dd = mestaZa(dX, 3, (y) => (dmm * y * 1000) / Lz, 0);
+      const izX = (y) => (dmm * y * 1000) / Lz, dd = mestaZa(dX, 3, izX, 0);
+      const dxTex = vRacun(dX, dd, izX, 0, tx(dX, dd), `\\frac{${tx(X, 1)}}{${k - 1}}`);
       return T(
         `Pri Youngovem poskusu (razdalja med režama $${qty(tx(dmm), "mm")}$, zaslon $${qty(tx(Lz), "m")}$ daleč) ${n} izmeri, da je razdalja med 1. in ${k}. svetlo progo $${qty(tx(X, 1), "mm")}$. Kolikšna je valovna dolžina svetlobe? Zaokroži na celo število.`,
         num(lr, "nm", 0, [M(((X / 1000) * (dmm * 1e-3)) / (k * Lz) * 1e9, `Med 1. in ${k}. progo ${verbOf(k - 1, "je", "sta", "so")} ${nOf(k - 1, "razmik", "razmika", "razmiki", "razmikov")}, ne ${k}.`), M(((X / 1000) * (dmm * 1e-3)) / Lz * 1e9, "Izmerjeno razdaljo najprej deli s številom razmikov med progami.")]),
@@ -3354,7 +3355,7 @@ export const DODATNE_FIZ_SS = [
         [dat("d", tx(dmm), "mm"), dat("L", tx(Lz), "m"), dat("x", tx(X, 1), "mm"), `k = ${k}`],
         ["\\lambda"],
         ["\\Delta x = \\dfrac{x}{k - 1}", "\\lambda = \\dfrac{d\\,\\Delta x}{L}"],
-        [`$\\Delta x = \\dfrac{${tx(X, 1)}}{${k - 1}}\\ \\mathrm{mm} ${res(dX, dd, "mm")}$`, `$\\lambda = \\dfrac{d\\,\\Delta x}{L} = \\dfrac{${tx(dmm)} \\cdot 10^{-3} \\cdot ${tx(dX, dd)} \\cdot 10^{-3}}{${tx(Lz)}}\\ \\mathrm{m} ${res(lr, 0, "nm")}$`],
+        [`$\\Delta x = \\dfrac{${tx(X, 1)}}{${k - 1}}\\ \\mathrm{mm} ${res(dX, dd, "mm")}$`, `$\\lambda = \\dfrac{d\\,\\Delta x}{L} = \\dfrac{${tx(dmm)} \\cdot 10^{-3} \\cdot ${dxTex} \\cdot 10^{-3}}{${tx(Lz)}}\\ \\mathrm{m} ${res(lr, 0, "nm")}$`],
       );
     },
   },
