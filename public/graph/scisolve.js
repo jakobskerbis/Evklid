@@ -464,7 +464,9 @@ function criticalPoints(f, a, b, n = SAMPLES, poles = null, tocno = false) {
   const pts = [];
   const add = (x) => {
     const c = clean(x), fc = Math.abs(val(c)), fx = Math.abs(val(x)); // zaokrožen kandidat le, če ni slabši: acos(x) = 10⁻⁵ (AUDIT-301)
-    x = tocno && Number.isFinite(fc) && fc > 1e-9 && fc > 1e3 * fx ? x : c; // le pri enačbah (neenačbe: krajišče ob robu)
+    const h = Math.abs(x - c) / 2; // nezaokrožen le pri enačbah in le ob pravi ničli (predznak se zamenja, ne skok floor)
+    const [fa, fb] = tocno && h ? [val(x - h), val(x + h)] : [0, 0]; // nad šumom: floor(x) + eˣ = x/2 pri −5·10⁻¹⁷ ni ničla
+    x = Number.isFinite(fc) && fc > 1e-9 && fc > 1e3 * fx && fa * fb < 0 && Math.min(Math.abs(fa), Math.abs(fb)) > 1e-12 * fc ? x : c;
     const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
     if (q === undefined) pts.push(x);
     return q ?? x;

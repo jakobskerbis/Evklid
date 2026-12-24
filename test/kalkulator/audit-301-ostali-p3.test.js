@@ -91,6 +91,11 @@ test("AUDIT-301: acos(x) = 0,00001 in √(1 − x) = 0,00001 najdeta rešitev ti
   assert.equal(b.length, 1);
   assert.ok(Math.abs(b[0] - (1 - 1e-10)) < 1e-15, String(b));
   assert.deepEqual(analyze("x^2=4", {}).roots, [-2, 2]);
+  // ob skoku floor/ceil ni lažne ničle (prvi pregled)
+  assert.deepEqual(analyze("floor(x)=2x-1", {}).roots, [0.5, 1]);
+  assert.deepEqual(analyze("ceil(x)=2x", {}).roots, [0, 0.5]);
+  assert.deepEqual(analyze("floor(x)+e^x=0", {}).roots, []);
+  assert.deepEqual(analyze("floor(x)+e^x=x/2", {}).roots, []);
 });
 
 const PUB = path.resolve("public");
