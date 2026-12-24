@@ -1,6 +1,6 @@
 // Generatorji nalog za matematiko v OŠ (6.–9. razred).
 // Vsak generator izračuna števila in pravilen odgovor v kodi.
-import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { NAMES, g, nOf, verbOf, vsakih } from "../rng.js";
 import { fmt, gcd, roundHalfUp } from "../check.js";
 import { tocneDecimalke } from "./tek-util.js";
 
@@ -115,10 +115,10 @@ export const MAT_GENERATORS = [
       }
       if (mode === "dopolni") {
         const ctx = r.pick([
-          ["jajc", "škatel", [6, 10, 12], (n, k) => `${name} ima ${n} jajc in jih pakira v škatle po ${k}. Najmanj koliko jajc mora še dodati, da bodo vse škatle polne?`],
-          ["učencev", "skupin", [4, 5, 6, 8], (n, k) => `Na športni dan pride ${n} učencev. Razporedijo jih v skupine po ${k}. Najmanj koliko učencev bi moralo še priti, da bi bile vse skupine polne?`],
-          ["steklenic", "zabojev", [6, 12, 20, 24], (n, k) => `V skladišču je ${n} steklenic. Zlagajo jih v zaboje po ${k}. Najmanj koliko steklenic manjka, da bodo vsi zaboji polni?`],
-          ["sličic", "strani", [8, 9, 12], (n, k) => `${name} ima ${n} sličic. Na stran albuma jih gre ${k}. Najmanj koliko sličic mora še dobiti, da bodo vse začete strani polne?`],
+          ["jajc", "škatel", [6, 10, 12], (n, k) => `${name} ima ${nOf(n, "jajce", "jajci", "jajca", "jajc")} in jih pakira v škatle po ${k}. Najmanj koliko jajc mora še dodati, da bodo vse škatle polne?`],
+          ["učencev", "skupin", [4, 5, 6, 8], (n, k) => `Na športni dan ${verbOf(n, "pride", "prideta", "pridejo")} ${nOf(n, "učenec", "učenca", "učenci", "učencev")}. Razporedijo jih v skupine po ${k}. Najmanj koliko učencev bi moralo še priti, da bi bile vse skupine polne?`],
+          ["steklenic", "zabojev", [6, 12, 20, 24], (n, k) => `V skladišču ${verbOf(n, "je", "sta", "so")} ${nOf(n, "steklenica", "steklenici", "steklenice", "steklenic")}. Zlagajo jih v zaboje po ${k}. Najmanj koliko steklenic manjka, da bodo vsi zaboji polni?`],
+          ["sličic", "strani", [8, 9, 12], (n, k) => `${name} ima ${nOf(n, "sličico", "sličici", "sličice", "sličic")}. Na stran albuma jih gre ${k}. Najmanj koliko sličic mora še dobiti, da bodo vse začete strani polne?`],
         ]);
         const k = r.pick(ctx[2]);
         let n = r.int(40, 400);
@@ -214,7 +214,7 @@ export const MAT_GENERATORS = [
         text: r.pick([
           `Ali je število $${n}$ deljivo ${prep(k)} $${k}$?`,
           `Ali je število $${n}$ večkratnik števila $${k}$?`,
-          `${name} ima ${n} frnikol. Ali jih lahko razdeli v vrečke po ${k}, da ne ostane nobena?`,
+          `${name} ima ${nOf(n, "frnikolo", "frnikoli", "frnikole", "frnikol")}. Ali jih lahko razdeli v vrečke po ${k}, da ne ostane nobena?`,
         ]),
         answer: { type: "choice", ...c },
         hint: {
@@ -435,8 +435,8 @@ export const MAT_GENERATORS = [
           [`V razredih je ${a} deklic in ${b} dečkov. Razdeliti jih želimo v čim več enakih skupin, da je v vsaki enako deklic in enako dečkov. Največ koliko skupin lahko naredimo?`, "n_{\\text{deklice}}", "n_{\\text{dečki}}", "", "skupin"],
         ];
         const ctxV = [
-          [`Avtobus številka 1 odpelje s postaje vsakih ${a} minut, avtobus številka 6 pa vsakih ${b} minut. Ob 7.00 odpeljeta hkrati. Čez koliko minut spet odpeljeta hkrati?`, "t_1", "t_2", "min"],
-          [`${name} hodi na trening vsakih ${a} dni, ${g(name, "njegov", "njena")} prijatelj${g(name, "", "ica")} pa vsakih ${b} dni. Danes sta trenirala skupaj. Čez koliko dni bosta spet trenirala na isti dan?`, "t_1", "t_2", "\\text{dni}"],
+          [`Avtobus številka 1 odpelje s postaje ${vsakih(a, "minuto", "minuti", "minute", "minut")}, avtobus številka 6 pa ${vsakih(b, "minuto", "minuti", "minute", "minut")}. Ob 7.00 odpeljeta hkrati. Čez koliko minut spet odpeljeta hkrati?`, "t_1", "t_2", "min"],
+          [`${name} hodi na trening ${verbOf(a, "vsak", "vsaka", "vsake", "vsakih")} ${nOf(a, "dan", "dneva", "dni", "dni")}, ${g(name, "njegov", "njena")} prijatelj${g(name, "", "ica")} pa ${verbOf(b, "vsak", "vsaka", "vsake", "vsakih")} ${nOf(b, "dan", "dneva", "dni", "dni")}. Danes sta trenirala skupaj. Čez koliko dni bosta spet trenirala na isti dan?`, "t_1", "t_2", "\\text{dni}"],
           [`Dva tekača tečeta po krožni progi. Prvi preteče krog v ${a} s, drugi v ${b} s. Startata hkrati. Čez koliko sekund sta prvič spet skupaj na startu?`, "t_1", "t_2", "s"],
         ];
         const [text, s1, s2, unit] = r.pick(askD ? ctxD : ctxV);
@@ -465,7 +465,7 @@ export const MAT_GENERATORS = [
           data: { given: [dat(s1, `${a}`, unit), dat(s2, `${b}`, unit)], find: [askD ? `D(${a}, ${b})` : `v(${a}, ${b})`] },
           formula: askD ? "D(a, b) = \\text{produkt skupnih prafaktorjev}" : "v(a, b) = \\dfrac{a \\cdot b}{D(a, b)}",
           solution: askD
-            ? `${razcep}\nSkupni prafaktorji: $D(${a}, ${b}) = ${D}$\n${text.includes("cm") ? `Najdaljši kos meri $${qty(D, "cm")}$.` : `Največ je $${D}$ skupin oz. zapestnic.`}`
+            ? `${razcep}\nSkupni prafaktorji: $D(${a}, ${b}) = ${D}$\n${text.includes("cm") ? `Najdaljši kos meri $${qty(D, "cm")}$.` : `${verbOf(D, "Nastane", "Nastaneta", "Nastanejo")} največ $${D}$ ${verbOf(D, "skupina oz. zapestnica", "skupini oz. zapestnici", "skupine oz. zapestnice", "skupin oz. zapestnic")}.`}`
             : `${razcep}\n$D(${a}, ${b}) = ${D}$\n$v(${a}, ${b}) = \\dfrac{${a} \\cdot ${b}}{${D}} = \\dfrac{${a * b}}{${D}} = ${v}$\nSpet hkrati sta čez $${v}$ ${unit === "min" ? "minut" : unit === "s" ? "sekund" : "dni"}.`,
         };
       }
@@ -722,22 +722,25 @@ export const MAT_GENERATORS = [
       const kind = level === 1 ? "del" : level === 2 ? r.pick(["del", "popust"]) : r.pick(["popust", "osnova", "odstotek"]);
       const p = r.pick(level === 1 ? [10, 20, 25, 50] : [5, 12, 15, 20, 25, 30, 35, 40]);
       const base = level === 1 ? r.int(2, 20) * 10 : r.dec(8, 250, r.int(0, 2));
-      const part = Math.round(base * p) / 100;
+      // AUDIT-320: 36,3 · 25 je v dvojiškem zapisu 907,499…; roundHalfUp 9,075 pravilno zaokroži na 9,08.
+      const tocno = roundHalfUp((base * p) / 100, 4); // točen del: osnova ima največ dve decimalki
+      const part = roundHalfUp(tocno, 2);
       const pDat = dat("p", `${p}`, PCT);
       const cDat = dat("c", tx(base), EUR);
       const partFormula = "d = \\dfrac{p}{100} \\cdot c";
       if (kind === "del")
         return {
-          text: `Koliko je $${p}\\ \\%$ od $${tx(base)}$ €?`,
-          answer: withMistakes({ type: "number", value: part, unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
+          // AUDIT-279: kadar izid ni na cent natančen, naloga pove zaokroževanje (prej je bila točna vrednost brez navodila napačna).
+          text: `Koliko je $${p}\\ \\%$ od $${tx(base)}$ €?${needsRounding(tocno, 2) ? " Rezultat zaokroži na cente." : ""}`,
+          answer: withMistakes({ type: "number", value: tocno, unit: "€", decimals: 2, unitAlternatives: ["eur", "evrov"] }, [
             [base / p, "Z odstotkom ne deliš: odstotek pretvori v delež in ga pomnoži z osnovo."],
-            [base - part, "To je, koliko ostane po odštetju; vprašali smo po delu."],
+            [base - tocno, "To je, koliko ostane po odštetju; vprašali smo po delu."],
             [base * p, "Odstotek je stotinka: deliti moraš še s 100."],
           ]),
           hint: "Odstotek pretvori v decimalno število (npr. 20 % = 0,20) in ga pomnoži z osnovo.",
           data: { given: [pDat, cDat], find: ["d"] },
           formula: partFormula,
-          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, qty(tx(part), EUR)),
+          solution: eqs("d", "\\dfrac{p}{100} \\cdot c", `\\dfrac{${p}}{100} \\cdot ${qty(tx(base), EUR)}`, `${tx(p / 100)} \\cdot ${qty(tx(base), EUR)}`, `${needsRounding(tocno, 2) ? `= ${qty(tx(tocno), EUR)} \\approx` : "="} ${qty(tx(part), EUR)}`),
         };
       if (kind === "popust") {
         // AUDIT-267: vmesnih rezultatov ne zaokrožujemo (pravilo mature); zaokrožimo samo končno ceno,
@@ -763,7 +766,7 @@ export const MAT_GENERATORS = [
         const d = (c * p) / 100;
         const one = c / 100;
         return {
-          text: `$${p}\\ \\%$ učencev šole je šlo na izlet, to je $${d}$ učencev. Koliko učencev ima šola?`,
+          text: `$${p}\\ \\%$ učencev šole je šlo na izlet, to ${verbOf(d, "je", "sta", "so")} $${d}$ ${verbOf(d, "učenec", "učenca", "učenci", "učencev")}. Koliko učencev ima šola?`,
           answer: withMistakes({ type: "number", value: c }, [
             [(d * p) / 100, "Iščeš celoto, ne dela: z odstotkom deliš, ne množiš."],
             [d / p, "To je 1 % učencev; pomnoži še s 100."],
@@ -779,7 +782,7 @@ export const MAT_GENERATORS = [
       const got = r.int(1, total - 1);
       const pct = (got / total) * 100;
       return {
-        text: `Na testu je bilo $${total}$ točk. ${name} je ${g(name, "dosegel", "dosegla")} $${got}$ točk. Koliko odstotkov je to? Zaokroži na eno decimalko.`,
+        text: `Na testu je bilo $${total}$ točk. ${name} je ${g(name, "dosegel", "dosegla")} $${got}$ ${verbOf(got, "točko", "točki", "točke", "točk")}. Koliko odstotkov je to? Zaokroži na eno decimalko.`,
         answer: withMistakes({ type: "number", value: pct, decimals: 1, unit: "%", unitAlternatives: ["odstotkov"] }, [
           [(total / got) * 100, "Deliti moraš dosežene točke z vsemi točkami, ne obratno."],
           [((total - got) / total) * 100, "To je odstotek izgubljenih točk, ne doseženih."],

@@ -236,7 +236,7 @@ const NEKOVINE = {
         given: [`N = ${n}`, `\\text{skupina} = ${e.sk}`],
         find: ["N(e^-)"],
         formula: "N(e^-) = N \\cdot (8 - N(\\text{zunanjih } e^-))",
-        solution: `Atom ${e.rod} ima $${e.sk} - 10 = ${8 + q}$ zunanjih elektronov, zato mu jih manjka $8 - ${8 + q} = ${-q}$.\n$N(e^-) = ${n} \\cdot ${-q} = ${-q * n}$`,
+        solution: `Atom ${e.rod} ima $${e.sk} - 10 = ${8 + q}$ ${kol(8 + q, ["zunanji elektron", "zunanja elektrona", "zunanje elektrone", "zunanjih elektronov"])}, zato mu jih manjka $8 - ${8 + q} = ${-q}$.\n$N(e^-) = ${n} \\cdot ${-q} = ${-q * n}$`,
       });
     },
     (r) => {
@@ -293,7 +293,7 @@ const NEKOVINE = {
       const [k, q] = r.pick([["Na", 1], ["K", 1], ["Mg", 2], ["Ca", 2]]);
       const mol = (n * q) / 2;
       return st({
-        text: `$${n}$ atomov ${el(k).rod} popolnoma zreagira ${/^[fk]/.test(ime) ? "s" : "z"} ${ime}om v spojino ${ff(`${k}${s}${q === 2 ? "2" : ""}`)}. Koliko dvoatomnih molekul $\\mathrm{${s}_2}$ se porabi?`,
+        text: `$${n}$ ${kol(n, ["atom", "atoma", "atomi", "atomov"])} ${el(k).rod} popolnoma ${kol(n, ["zreagira", "zreagirata", "zreagirajo", "zreagira"])} ${/^[fk]/.test(ime) ? "s" : "z"} ${ime}om v spojino ${ff(`${k}${s}${q === 2 ? "2" : ""}`)}. Koliko dvoatomnih molekul $\\mathrm{${s}_2}$ se porabi?`,
         value: mol,
         mistakes: [
           [n * q, "To je število atomov halogena; v vsaki molekuli sta dva."],
@@ -511,7 +511,7 @@ const IONSKA = {
       const isciAnion = r.next() < 0.5;
       const [dano, isk, nd, ni] = isciAnion ? [k, a, nk, na] : [a, k, na, nk];
       return st({
-        text: `V drobnem kristalu spojine ${ff(form)} je $${nd * m}$ ionov $${ion(dano[0], dano[1])}$. Koliko ionov $${ion(isk[0], isk[1])}$ je v njem?`,
+        text: `V drobnem kristalu spojine ${ff(form)} ${kol(nd * m, ["je", "sta", "so", "je"])} $${nd * m}$ ${kol(nd * m, ["ion", "iona", "ioni", "ionov"])} $${ion(dano[0], dano[1])}$. Koliko ionov $${ion(isk[0], isk[1])}$ je v njem?`,
         value: ni * m,
         mistakes: [
           [nd * m, "Razmerje ionov preberi iz indeksov v formuli; tu ni 1 : 1."],
@@ -711,7 +711,7 @@ const KOVALENTNA = {
         given: [`N = ${n}`],
         find: ["N(e^-)"],
         formula: "N(e^-) = N \\cdot N_1(e^-)",
-        solution: `Atomi ene molekule ${ff(g)} imajo skupaj $${2 * (vez + nev)}$ zunanjih elektronov.\n$N(e^-) = ${n} \\cdot ${2 * (vez + nev)} = ${2 * n * (vez + nev)}$`,
+        solution: `Atomi ene molekule ${ff(g)} imajo skupaj $${2 * (vez + nev)}$ ${kol(2 * (vez + nev), ["zunanji elektron", "zunanja elektrona", "zunanje elektrone", "zunanjih elektronov"])}.\n$N(e^-) = ${n} \\cdot ${2 * (vez + nev)} = ${2 * n * (vez + nev)}$`,
       });
     },
   ],

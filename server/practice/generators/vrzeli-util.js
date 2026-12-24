@@ -15,7 +15,7 @@ export const dat = (sym, v, u) => `${sym} = ${qty(v, u)}`;
 const needsR = (x, d) => d != null && Math.abs(x - roundHalfUp(x, d)) > 1e-9;
 export const eq = (x, d) => (needsR(x, d) ? "\\approx" : "=");
 export const res = (x, d, u) => `${eq(x, d)} ${qty(tx(x, d), u)}`;
-export const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : `na ${d} decimalke`);
+export const dw = (d) => (d === 0 ? "na celo število" : d === 1 ? "na eno decimalko" : d === 2 ? "na dve decimalki" : `na ${d} ${d < 5 ? "decimalke" : "decimalk"}`);
 export const M = (value, why) => ({ value, why });
 // Število v znanstvenem zapisu za TeX: sci(6.67e-11) → "6{,}67 \cdot 10^{-11}".
 export function sci(x, dm = 2) {

@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { MeshoptDecoder } from "meshoptimizer";
-import { prostorOrgana, brezPregrad } from "../../public/3d/organ-prostor.js";
+import * as THREE from "three";
+import { prostorOrgana, brezPregrad, zarekPoBlokih } from "../../public/3d/organ-prostor.js";
 import { analiziraj } from "../../scripts/atlas/preveri-mreze.mjs";
 
 const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -95,4 +96,28 @@ test("pregrada na stiku: par nasprotno navitih trikotnikov z istimi oglišči od
   // enako navit dvojnik (ista ploskev dvakrat) ni pregrada
   assert.equal(brezPregrad(p.slice(0, 12), Uint32Array.from([0, 1, 2, 0, 1, 2])), null);
   assert.equal(brezPregrad(p.slice(0, 12), idx.slice(0, 12)), null);
+});
+
+test("žarek po blokih (tkivo.naRezu) vrne iste zadetke kot pregled vseh trikotnikov, tudi pri obeh straneh", () => {
+  const g = new THREE.TorusKnotGeometry(1, 0.3, 200, 24); // 9600 trikotnikov, žarek jih seka do 6-krat
+  for (const side of [THREE.FrontSide, THREE.DoubleSide]) {
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side }));
+    m.position.set(0.2, -0.1, 0.3);
+    m.rotation.set(0.3, 0.5, 0.1);
+    m.scale.setScalar(1.3);
+    m.updateMatrixWorld(true);
+    let zadetih = 0;
+    for (let i = 0; i < 400; i++) {
+      const k = i * 2.399963, y = 1 - (2 * (i + 0.5)) / 400, r = Math.sqrt(1 - y * y), izvor = new THREE.Vector3(5 * r * Math.cos(k), 5 * y, 5 * r * Math.sin(k));
+      const cilj = new THREE.Vector3(Math.sin(i), Math.cos(i * 1.7), Math.sin(i * 0.7)), rc = new THREE.Raycaster(izvor, cilj.sub(izvor).normalize());
+      const vsi = [], bloki = [];
+      m.raycast(rc, vsi);
+      zarekPoBlokih.call(m, rc, bloki, THREE.Mesh.prototype.raycast);
+      const kl = (h) => h.map((x) => `${x.faceIndex}:${x.distance.toFixed(9)}`).sort();
+      assert.deepEqual(kl(bloki), kl(vsi));
+      zadetih += vsi.length;
+    }
+    assert.ok(zadetih > 200, `zadetkov ${zadetih}`);
+    assert.equal(m.geometry, g, "geometrija mreže ostane");
+  }
 });

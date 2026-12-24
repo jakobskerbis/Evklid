@@ -1,6 +1,6 @@
 // Generatorji za teme, ki prej niso imele nalog (mat-os). Merila: docs/kakovost.md §2.
 // Vsak generator izračuna števila in pravilen odgovor v kodi iz istih (zaokroženih) števil, kot so v besedilu.
-import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { NAMES, g, nOf, verbOf, vsakih } from "../rng.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
 
@@ -18,6 +18,9 @@ const fr = (n, d) => `\\frac{${n}}{${d}}`;
 const dfr = (n, d) => `\\dfrac{${n}}{${d}}`;
 // Veliko število s presledki med skupinami po tri števke: big(1234567) → "1\,234\,567" (TeX), bigT → "1 234 567".
 const big = (n) => (Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : String(n));
+// Oblika ob številu, ki je že izpisano (»46\\,403« → prebivalce).
+const stv = (s, ...oblike) => verbOf(Number(String(s).replace(/\D/g, "")), ...oblike);
+const dni = (x) => (Number.isInteger(x) ? verbOf(x, "dan", "dneva", "dnevi", "dni") : "dneva");
 const sum = (a) => a.reduce((s, x) => s + x, 0);
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const coprimes = (d, lo, hi) => range(lo, hi).filter((k) => gcd(k, d) === 1);
@@ -141,12 +144,12 @@ export const DODATNE_MAT_OS = [
     topics: ["MAT-OS-6/zapis-in-urejanje-velikih-stevil"],
     gen(level, r) {
       const CTX = [
-        (s) => `Mesto ima $${s}$ prebivalcev.`,
-        (s) => `Spletni posnetek si je ogledalo $${s}$ ljudi.`,
-        (s) => `Na tekmah lige je bilo v sezoni skupaj $${s}$ gledalcev.`,
+        (s) => `Mesto ima $${s}$ ${stv(s, "prebivalca", "prebivalca", "prebivalce", "prebivalcev")}.`,
+        (s) => `Spletni posnetek ${stv(s, "si je ogledal", "sta si ogledala", "so si ogledali", "si je ogledalo")} $${s}$ ${stv(s, "človek", "človeka", "ljudje", "ljudi")}.`,
+        (s) => `Na tekmah lige ${stv(s, "je bil", "sta bila", "so bili", "je bilo")} v sezoni skupaj $${s}$ ${stv(s, "gledalec", "gledalca", "gledalci", "gledalcev")}.`,
         (s) => `Hiša stane $${s}$ €.`,
         (s) => `Tovornjak je v svoji življenjski dobi prevozil $${s}$ km.`,
-        (s) => `V knjižnici hranijo $${s}$ knjig.`,
+        (s) => `V knjižnici hranijo $${s}$ ${stv(s, "knjigo", "knjigi", "knjige", "knjig")}.`,
       ];
       const name = r.pick(NAMES);
       if (level === 1) {
@@ -698,8 +701,8 @@ export const DODATNE_MAT_OS = [
         } while (a === b || gcd(a, b) === 1 || a % b === 0 || b % a === 0);
         const v = lcm(a, b);
         const [ctx, unit, what] = r.pick([
-          [`Z avtobusne postaje odpelje avtobus št. 1 vsakih ${a} minut, avtobus št. 2 pa vsakih ${b} minut. Ob 7.00 odpeljeta hkrati. Čez koliko minut bosta spet odpeljala hkrati?`, "min", "minut"],
-          [`Dve lučki na novoletni jelki utripata: prva vsakih ${a} sekund, druga vsakih ${b} sekund. Pravkar sta utripnili skupaj. Čez koliko sekund bosta spet utripnili hkrati?`, "s", "sekund"],
+          [`Z avtobusne postaje odpelje avtobus št. 1 ${vsakih(a, "minuto", "minuti", "minute", "minut")}, avtobus št. 2 pa ${vsakih(b, "minuto", "minuti", "minute", "minut")}. Ob 7.00 odpeljeta hkrati. Čez koliko minut bosta spet odpeljala hkrati?`, "min", "minut"],
+          [`Dve lučki na novoletni jelki utripata: prva ${vsakih(a, "sekundo", "sekundi", "sekunde", "sekund")}, druga ${vsakih(b, "sekundo", "sekundi", "sekunde", "sekund")}. Pravkar sta utripnili skupaj. Čez koliko sekund bosta spet utripnili hkrati?`, "s", "sekund"],
           [`${name} prevozi krog na kolesarski stezi v ${a} minutah, prijatelj pa v ${b} minutah. Hkrati začneta na startu. Čez koliko minut bosta spet hkrati na startu?`, "min", "minut"],
         ]);
         return T({
@@ -746,7 +749,7 @@ export const DODATNE_MAT_OS = [
       }
       if (t === 2) {
         return T({
-          text: `Učiteljica ima ${a} bombonov in ${b} lizik. Razdeliti jih želi v čim več enakih paketov, tako da porabi vse. Koliko lizik bo v enem paketu?`,
+          text: `Učiteljica ima ${nOf(a, "bombon", "bombona", "bombone", "bombonov")} in ${nOf(b, "liziko", "liziki", "lizike", "lizik")}. Razdeliti jih želi v čim več enakih paketov, tako da porabi vse. Koliko lizik bo v enem paketu?`,
           answer: num(n, null, null, [
             [gg, "To je število paketov – vprašanje je, koliko lizik je v enem paketu."],
             [m, "To je število bombonov v paketu."],
@@ -791,10 +794,10 @@ export const DODATNE_MAT_OS = [
         const rest = r.next() < 0.4;
         const k = rest ? d - n : n;
         const text = r.pick([
-          `${name} razreže pico na ${d} enakih kosov in poje ${nOf(n, "kos", "kosa", "kose", "kosov")}. Kolikšen del pice ${rest ? "ostane" : g(name, "je pojedel", "je pojedla")}?`,
-          `Vrt je razdeljen na ${d} enakih gredic. Solata raste na ${n} od ${d} gredic. Kolikšen del vrta ${rest ? "je brez solate" : "je posajen s solato"}?`,
-          `Krog je razdeljen na ${d} enakih izsekov, ${nOf(n, "izsek je pobarvan", "izseka sta pobarvana", "izseki so pobarvani", "izsekov je pobarvanih")}. Kolikšen del kroga ${rest ? "ni pobarvan" : "je pobarvan"}?`,
-          `Čokolada ima ${d} enakih koščkov. ${name} ${g(name, "je pojedel", "je pojedla")} ${nOf(n, "košček", "koščka", "koščke", "koščkov")}. Kolikšen del čokolade ${rest ? "je ostal" : g(name, "je pojedel", "je pojedla")}?`,
+          `${name} razreže pico na ${nOf(d, "enak kos", "enaka kosa", "enake kose", "enakih kosov")} in poje ${nOf(n, "kos", "kosa", "kose", "kosov")}. Kolikšen del pice ${rest ? "ostane" : g(name, "je pojedel", "je pojedla")}?`,
+          `Vrt je razdeljen na ${nOf(d, "enako gredico", "enaki gredici", "enake gredice", "enakih gredic")}. Solata raste na ${n} od ${d} gredic. Kolikšen del vrta ${rest ? "je brez solate" : "je posajen s solato"}?`,
+          `Krog je razdeljen na ${nOf(d, "enak izsek", "enaka izseka", "enake izseke", "enakih izsekov")}, ${nOf(n, "izsek je pobarvan", "izseka sta pobarvana", "izseki so pobarvani", "izsekov je pobarvanih")}. Kolikšen del kroga ${rest ? "ni pobarvan" : "je pobarvan"}?`,
+          `Čokolada ima ${nOf(d, "enak košček", "enaka koščka", "enake koščke", "enakih koščkov")}. ${name} ${g(name, "je pojedel", "je pojedla")} ${nOf(n, "košček", "koščka", "koščke", "koščkov")}. Kolikšen del čokolade ${rest ? "je ostal" : g(name, "je pojedel", "je pojedla")}?`,
         ]);
         return T({
           text: `${text} Zapiši z ulomkom.`,
@@ -804,8 +807,8 @@ export const DODATNE_MAT_OS = [
           find: ["\\text{del celote}"],
           formula: FORM,
           steps: [
-            `Celota je razdeljena na ${d} enakih delov, en del je $${fr(1, d)}$ celote.`,
-            rest ? `Ostane $${d} - ${n} = ${k}$ delov.` : `Štejemo ${n} od ${d} delov.`,
+            `Celota je razdeljena na ${nOf(d, "enak del", "enaka dela", "enake dele", "enakih delov")}, en del je $${fr(1, d)}$ celote.`,
+            rest ? `${verbOf(k, "Ostane", "Ostaneta", "Ostanejo")} $${d} - ${n} = ${k}$ ${verbOf(k, "del", "dela", "deli", "delov")}.` : `Štejemo ${n} od ${d} delov.`,
             `Del celote: $${fr(k, d)}$`,
           ],
         });
@@ -817,15 +820,15 @@ export const DODATNE_MAT_OS = [
           const P = r.pick(["A", "B", "T", "M"]);
           const over = k > d;
           return T({
-            text: `Na številski premici je daljica od 0 do 1 razdeljena na ${d} enakih delov${over ? ", enako razdeljena je tudi daljica od 1 do 2" : ""}. Točka ${P} leži na ${k}. delilni črtici desno od 0. Kateri ulomek ji pripada?`,
+            text: `Na številski premici je daljica od 0 do 1 razdeljena na ${nOf(d, "enak del", "enaka dela", "enake dele", "enakih delov")}${over ? ", enako razdeljena je tudi daljica od 1 do 2" : ""}. Točka ${P} leži na ${k}. delilni črtici desno od 0. Kateri ulomek ji pripada?`,
             answer: frac(k, d),
-            hint: `Enota (od 0 do 1) je razdeljena na ${d} enakih delov, zato en razmik meri $${fr(1, d)}$.`,
+            hint: `Enota (od 0 do 1) je razdeljena na ${nOf(d, "enak del", "enaka dela", "enake dele", "enakih delov")}, zato en razmik meri $${fr(1, d)}$.`,
             given: [`\\text{število delov} = ${d}`, `\\text{zaporedna črtica} = ${k}`],
             find: [`${P}`],
             formula: "\\text{en razmik} = \\dfrac{1}{\\text{število delov enote}}",
             steps: [
               `En razmik meri $${fr(1, d)}$.`,
-              `${P} je ${k} razmikov od 0: $${k} \\cdot ${fr(1, d)} = ${fr(k, d)}$`,
+              `${P} je ${nOf(k, "razmik", "razmika", "razmike", "razmikov")} od 0: $${k} \\cdot ${fr(1, d)} = ${fr(k, d)}$`,
               ...(over ? [`To je več kot 1: $${fr(k, d)} = ${Math.floor(k / d)}\\,${fr(k % d, d)}$`] : []),
             ],
           });
@@ -836,7 +839,7 @@ export const DODATNE_MAT_OS = [
           const t = r.int(0, 3);
           if (t === 0) {
             const q2 = r.int(3, 14);
-            return [`Na šolskem tekmovanju je ${d * q2} učencev. $${fr(n, d)}$ jih je iz šestega razreda. Koliko učencev je iz šestega razreda?`, null, q2];
+            return [`Na šolskem tekmovanju ${verbOf(d * q2, "je", "sta", "so")} ${nOf(d * q2, "učenec", "učenca", "učenci", "učencev")}. $${fr(n, d)}$ jih je iz šestega razreda. Koliko učencev je iz šestega razreda?`, null, q2];
           }
           if (t === 1) {
             const q2 = r.int(2, 12);
@@ -847,7 +850,7 @@ export const DODATNE_MAT_OS = [
             return [`${name} ima $${d * q2}$ € prihrankov. Za knjigo porabi $${fr(n, d)}$ denarja. Koliko evrov stane knjiga?`, "€", q2];
           }
           const q2 = r.int(5, 30);
-          return [`Knjiga ima ${d * q2} strani. ${name} je ${g(name, "prebral", "prebrala")} $${fr(n, d)}$ knjige. Koliko strani je ${g(name, "prebral", "prebrala")}?`, null, q2];
+          return [`Knjiga ima ${nOf(d * q2, "stran", "strani", "strani", "strani")}. ${name} je ${g(name, "prebral", "prebrala")} $${fr(n, d)}$ knjige. Koliko strani je ${g(name, "prebral", "prebrala")}?`, null, q2];
         })();
         const X = d * q;
         return T({
@@ -860,7 +863,7 @@ export const DODATNE_MAT_OS = [
           given: [`\\text{celota} = ${unit ? qty(X, unit === "€" ? EUR : unit) : X}`, `\\text{del} = ${fr(n, d)}`],
           find: [`${fr(n, d)} \\text{ celote}`],
           formula: "\\dfrac{n}{d} \\text{ od } X = X : d \\cdot n",
-          steps: [`En del: $${X} : ${d} = ${q}$`, `${n} delov: $${q} \\cdot ${n} = ${n * q}$`],
+          steps: [`En del: $${X} : ${d} = ${q}$`, `${nOf(n, "del", "dela", "deli", "delov")}: $${q} \\cdot ${n} = ${n * q}$`],
         });
       }
       // raven 3
@@ -874,7 +877,7 @@ export const DODATNE_MAT_OS = [
         } while (gcd(a, d) !== 1 || gcd(b, d) !== 1 || gcd(d - a - b, d) !== 1 || a === b);
         const [A, B] = name2(r);
         return T({
-          text: `${A} in ${B} si delita torto, razrezano na ${d} enakih kosov. ${A} poje $${fr(a, d)}$ torte, ${B} pa $${fr(b, d)}$ torte. Kolikšen del torte ostane? Zapiši z ulomkom.`,
+          text: `${A} in ${B} si delita torto, razrezano na ${nOf(d, "enak kos", "enaka kosa", "enake kose", "enakih kosov")}. ${A} poje $${fr(a, d)}$ torte, ${B} pa $${fr(b, d)}$ torte. Kolikšen del torte ostane? Zapiši z ulomkom.`,
           answer: frac(d - a - b, d),
           hint: `Cela torta je $${fr(d, d)}$. Najprej seštej, koliko sta pojedla skupaj.`,
           given: [`\\text{${A}: } ${fr(a, d)}`, `\\text{${B}: } ${fr(b, d)}`],
@@ -889,12 +892,12 @@ export const DODATNE_MAT_OS = [
         const went = r.next() < 0.5;
         const ans = went ? d * k - k : d * k;
         return T({
-          text: `Na šolski izlet ni šlo ${k} učencev, kar je $${fr(1, d)}$ vseh šestošolcev. ${went ? "Koliko šestošolcev je šlo na izlet?" : "Koliko je vseh šestošolcev?"}`,
+          text: `Na šolski izlet ${verbOf(k, "ni šel", "nista šla", "niso šli", "ni šlo")} ${nOf(k, "učenec", "učenca", "učenci", "učencev")}, kar je $${fr(1, d)}$ vseh šestošolcev. ${went ? "Koliko šestošolcev je šlo na izlet?" : "Koliko je vseh šestošolcev?"}`,
           answer: num(ans, null, null, [
             went ? [d * k, "To so vsi šestošolci – odštej še tiste, ki niso šli."] : [d * k - k, "To so tisti, ki so šli – iščemo vse."],
-            [d + k, `Če je $${fr(1, d)}$ celote ${k} učencev, je cela ${d}-krat večja.`],
+            [d + k, `Če je $${fr(1, d)}$ celote ${nOf(k, "učenec", "učenca", "učenci", "učencev")}, je cela ${d}-krat večja.`],
           ]),
-          hint: `$${fr(1, d)}$ pomeni en del od ${d} enakih delov. Če en del šteje ${k} učencev, koliko jih štejejo vsi deli?`,
+          hint: `$${fr(1, d)}$ pomeni en del od ${d} enakih delov. Če en del šteje ${nOf(k, "učenca", "učenca", "učence", "učencev")}, koliko jih štejejo vsi deli?`,
           given: [`${fr(1, d)} \\text{ vseh} = ${k}`],
           find: [went ? "\\text{učenci na izletu}" : "\\text{vsi učenci}"],
           formula: "\\text{celota} = \\text{en del} \\cdot \\text{število delov}",
@@ -905,9 +908,9 @@ export const DODATNE_MAT_OS = [
       const k = r.pick(coprimes(d, 1, d - 1));
       const w = r.int(1, 4);
       return T({
-        text: `Na številski premici je daljica med ${w} in ${w + 1} razdeljena na ${d} enakih delov. Točka B leži na ${k}. delilni črtici desno od ${w}. Kateri ulomek ji pripada? Zapiši ga kot nepravi ulomek ali mešano število.`,
+        text: `Na številski premici je daljica med ${w} in ${w + 1} razdeljena na ${nOf(d, "enak del", "enaka dela", "enake dele", "enakih delov")}. Točka B leži na ${k}. delilni črtici desno od ${w}. Kateri ulomek ji pripada? Zapiši ga kot nepravi ulomek ali mešano število.`,
         answer: frac(w * d + k, d),
-        hint: `Do točke ${w} je ${w} celih, nato še ${k} razmikov po $${fr(1, d)}$.`,
+        hint: `Do točke ${w} ${verbOf(w, "je", "sta", "so")} ${nOf(w, "cela", "celi", "cele", "celih")}, nato še ${nOf(k, "razmik", "razmika", "razmiki", "razmikov")} po $${fr(1, d)}$.`,
         given: [`\\text{začetek} = ${w}`, `\\text{število delov} = ${d}`, `\\text{zaporedna črtica} = ${k}`],
         find: ["B"],
         formula: "\\text{mešano število} = \\text{cela} + \\text{ulomek}",
@@ -1041,12 +1044,12 @@ export const DODATNE_MAT_OS = [
         const text =
           t === 0
             ? r.pick([
-                `Na premici je ${n} različnih točk. Koliko daljic s krajišči v teh točkah je narisanih na premici?`,
-                `Ob ravni progi je ${n} postaj. Za vsak par postaj natisnejo eno vrsto vozovnice, ki velja v obe smeri. Koliko vrst vozovnic natisnejo?`,
+                `Na premici ${verbOf(n, "je", "sta", "so")} ${nOf(n, "točka", "različni točki", "različne točke", "različnih točk")}. Koliko daljic s krajišči v teh točkah je narisanih na premici?`,
+                `Ob ravni progi ${verbOf(n, "je", "sta", "so")} ${nOf(n, "postaja", "postaji", "postaje", "postaj")}. Za vsak par postaj natisnejo eno vrsto vozovnice, ki velja v obe smeri. Koliko vrst vozovnic natisnejo?`,
               ])
             : r.pick([
-                `Na listu je ${n} točk, od katerih nobene tri ne ležijo na isti premici. Koliko različnih premic lahko narišemo skozi po dve od teh točk?`,
-                `${name} na tablo nariše ${n} točk, nobene tri niso na isti premici. Vsak par točk poveže s premico. Koliko premic nariše?`,
+                `Na listu ${verbOf(n, "je", "sta", "so")} ${nOf(n, "točka", "točki", "točke", "točk")}, od katerih nobene tri ne ležijo na isti premici. Koliko različnih premic lahko narišemo skozi po dve od teh točk?`,
+                `${name} na tablo nariše ${nOf(n, "točko", "točki", "točke", "točk")}, nobene tri niso na isti premici. Vsak par točk poveže s premico. Koliko premic nariše?`,
               ]);
         return T({
           text,
@@ -1058,7 +1061,7 @@ export const DODATNE_MAT_OS = [
           given: [`n = ${n} \\text{ točk}`],
           find: [t === 0 ? "\\text{število daljic}" : "\\text{število premic}"],
           formula: "\\text{število parov} = \\dfrac{n \\cdot (n - 1)}{2}",
-          steps: [`Iz vsake točke gre ${n - 1} povezav: $${n} \\cdot ${n - 1} = ${n * (n - 1)}$`, `Vsako povezavo smo šteli dvakrat: $${n * (n - 1)} : 2 = ${ans}$`],
+          steps: [`Iz vsake točke ${verbOf(n - 1, "gre", "gresta", "gredo")} ${nOf(n - 1, "povezava", "povezavi", "povezave", "povezav")}: $${n} \\cdot ${n - 1} = ${n * (n - 1)}$`, `Vsako povezavo smo šteli dvakrat: $${n * (n - 1)} : 2 = ${ans}$`],
         });
       }
       const y = r.dec(1.5, 4.5, 1);
@@ -1226,7 +1229,7 @@ export const DODATNE_MAT_OS = [
         const k = r.int(2, n - 1);
         const ans = (360 * k) / n;
         return T({
-          text: `${name} razreže okroglo pico na ${n} enakih kosov in poje ${nOf(k, "kos", "kosa", "kose", "kosov")}. Kolikšen kot pri središču pice pripada delu, ki ga je ${g(name, "pojedel", "pojedla")}?`,
+          text: `${name} razreže okroglo pico na ${nOf(n, "enak kos", "enaka kosa", "enake kose", "enakih kosov")} in poje ${nOf(k, "kos", "kosa", "kose", "kosov")}. Kolikšen kot pri središču pice pripada delu, ki ga je ${g(name, "pojedel", "pojedla")}?`,
           answer: num(ans, "°", null, [
             [360 / n, "To je kot enega kosa – pomnoži ga s številom kosov."],
             [(180 * k) / n, "Cela pica pri središču tvori polni kot (360°)."],
@@ -1235,7 +1238,7 @@ export const DODATNE_MAT_OS = [
           given: [`n = ${n} \\text{ kosov}`, `k = ${k}`],
           find: ["\\text{kot}"],
           formula: "\\text{kot enega kosa} = 360^\\circ : n",
-          steps: [`En kos: $360^\\circ : ${n} = ${deg(360 / n)}$`, `${k} kosov: $${k} \\cdot ${deg(360 / n)} = ${deg(ans)}$`],
+          steps: [`En kos: $360^\\circ : ${n} = ${deg(360 / n)}$`, `${nOf(k, "kos", "kosa", "kosi", "kosov")}: $${k} \\cdot ${deg(360 / n)} = ${deg(ans)}$`],
         });
       }
       let S, k;
@@ -1250,9 +1253,9 @@ export const DODATNE_MAT_OS = [
         text: `Kota $\\alpha$ in $\\beta$ skupaj tvorita ${Sname} kot. Kot $\\alpha$ je ${k}-krat večji od kota $\\beta$. Koliko meri kot $\\alpha$?`,
         answer: num(ans, "°", null, [
           [b, "To je kot β – iščemo α."],
-          [S / k, `Skupaj je ${k + 1} enakih delov (${k} za α in 1 za β).`],
+          [S / k, `Skupaj ${verbOf(k + 1, "je", "sta", "so")} ${nOf(k + 1, "enak del", "enaka dela", "enaki deli", "enakih delov")} (${k} za α in 1 za β).`],
         ]),
-        hint: `Kot β je en del, kot α je ${k} takih delov. Koliko je vseh delov?`,
+        hint: `Kot β je en del, kot α ${verbOf(k, "je", "sta", "so")} ${nOf(k, "tak del", "taka dela", "taki deli", "takih delov")}. Koliko je vseh delov?`,
         given: [`\\alpha + \\beta = \\text{${Sname} kot}`, `\\alpha = ${k} \\cdot \\beta`],
         find: ["\\alpha"],
         formula: [`\\text{${Sname} kot} = ${S}^\\circ`, "\\beta = \\dfrac{\\alpha + \\beta}{k + 1}"],
@@ -1375,7 +1378,7 @@ export const DODATNE_MAT_OS = [
         const rr = r.dec(8.5, 13.5, 1);
         const ans = roundHalfUp((k * 2 * rr) / 10, 2);
         return T({
-          text: `${name} položi ${k} enakih kovancev s polmerom $${tx(rr)}\\ \\mathrm{mm}$ v vrsto, tako da se sosednja dotikata. Koliko centimetrov je dolga vrsta?`,
+          text: `${name} položi ${nOf(k, "kovanec", "enaka kovanca", "enake kovance", "enakih kovancev")} s polmerom $${tx(rr)}\\ \\mathrm{mm}$ v vrsto, tako da se sosednja dotikata. Koliko centimetrov je dolga vrsta?`,
           answer: num(ans, "cm", null, [
             [(k * rr) / 10, "Vsak kovanec zavzame dolžino premera, ne polmera."],
             [k * 2 * rr, "Rezultat pretvori v centimetre."],
@@ -1622,7 +1625,7 @@ export const DODATNE_MAT_OS = [
             given: [`\\text{lik: ${s}}`],
             find: ["\\text{število simetral}"],
             formula: "\\text{simetrala: premica, čez katero se lik prezrcali sam vase}",
-            steps: [`Preizkusimo prepogibanje lika ${s}.`, n ? `Polovici se pokrijeta pri ${n} različnih premicah.` : "Nobena premica ga ne razdeli na dve zrcalni polovici.", `Simetral je ${n}.`],
+            steps: [`Preizkusimo prepogibanje lika ${s}.`, n ? `Polovici se pokrijeta pri ${n === 1 ? "1 premici" : `${n} različnih premicah`}.` : "Nobena premica ga ne razdeli na dve zrcalni polovici.", `Simetral je ${n}.`],
           });
         }
         const d = r.dec(1.2, 6.5, 1);
@@ -1978,7 +1981,7 @@ export const DODATNE_MAT_OS = [
           const hl = S.cats.map((c, k) => `${c} ${hs[k]}`).join(", ");
           return T({
             text: `V stolpčnem prikazu »${S.title}« en kvadratek pomeni ${nOf(s, "enoto", "enoti", "enote", "enot")}. Stolpci so visoki (v kvadratkih): ${hl}. ${tot ? "Koliko enot je skupaj?" : `Za koliko enot je vrednost pri »${S.cats[i]}« večja kot pri »${S.cats[j]}«?`}`,
-            answer: num(ans, null, null, tot ? [[sum(hs), `Upoštevaj merilo: en kvadratek pomeni ${s} enot.`]] : [[hs[i] - hs[j], `Upoštevaj merilo: en kvadratek pomeni ${s} enot.`], [s * hs[i], "Iščemo razliko med stolpcema."]]),
+            answer: num(ans, null, null, tot ? [[sum(hs), `Upoštevaj merilo: en kvadratek pomeni ${nOf(s, "enoto", "enoti", "enote", "enot")}.`]] : [[hs[i] - hs[j], `Upoštevaj merilo: en kvadratek pomeni ${nOf(s, "enoto", "enoti", "enote", "enot")}.`], [s * hs[i], "Iščemo razliko med stolpcema."]]),
             hint: "Najprej odčitaj število kvadratkov, nato ga pomnoži z merilom.",
             given: [`1\\ \\text{kvadratek} = ${s}`, ...S.cats.map((c, k) => `\\text{${c}}: ${hs[k]}`)],
             find: [tot ? "\\text{skupaj}" : "\\text{razlika}"],
@@ -2068,7 +2071,7 @@ export const DODATNE_MAT_OS = [
           given: [`\\text{${A}}: ${m}`, `\\text{${B}}: ${n}`],
           find: ["\\text{število možnosti}"],
           formula: "\\text{možnosti} = m \\cdot n",
-          steps: [`Prva stopnja drevesa: ${m} možnosti; iz vsake izhaja ${n} možnosti druge stopnje.`, `$${m} \\cdot ${n} = ${m * n}$`],
+          steps: [`Prva stopnja drevesa: ${nOf(m, "možnost", "možnosti", "možnosti", "možnosti")}; iz vsake ${verbOf(n, "izhaja", "izhajata", "izhajajo")} ${nOf(n, "možnost", "možnosti", "možnosti", "možnosti")} druge stopnje.`, `$${m} \\cdot ${n} = ${m * n}$`],
         });
       }
       if (level === 2) {
@@ -2108,7 +2111,7 @@ export const DODATNE_MAT_OS = [
         const n = r.int(4, 12);
         const ans = (n * (n - 1)) / 2;
         return T({
-          text: r.pick([`Na srečanju se ${n} prijateljev rokuje vsak z vsakim natanko enkrat. Koliko rokovanj je bilo?`, `V skupini je ${n} igralcev namiznega tenisa. Vsak igra z vsakim natanko eno tekmo. Koliko tekem odigrajo?`]),
+          text: r.pick([`Na srečanju se ${nOf(n, "prijatelj rokuje", "prijatelja rokujeta", "prijatelji rokujejo", "prijateljev rokuje")} vsak z vsakim natanko enkrat. Koliko rokovanj je bilo?`, `V skupini ${verbOf(n, "je", "sta", "so")} ${nOf(n, "igralec", "igralca", "igralci", "igralcev")} namiznega tenisa. Vsak igra z vsakim natanko eno tekmo. Koliko tekem odigrajo?`]),
           answer: num(ans, null, null, [
             [n * (n - 1), "Vsak par si štel dvakrat (A z B je isto kot B z A)."],
             [n * n, "Nihče se ne rokuje (ne igra) sam s sabo."],
@@ -2117,7 +2120,7 @@ export const DODATNE_MAT_OS = [
           given: [`n = ${n}`],
           find: ["\\text{število parov}"],
           formula: "\\dfrac{n \\cdot (n - 1)}{2}",
-          steps: [`Vsak ima ${n - 1} partnerjev: $${n} \\cdot ${n - 1} = ${n * (n - 1)}$`, `Vsak par smo šteli dvakrat: $${n * (n - 1)} : 2 = ${ans}$`],
+          steps: [`Vsak ima ${nOf(n - 1, "partnerja", "partnerja", "partnerje", "partnerjev")}: $${n} \\cdot ${n - 1} = ${n * (n - 1)}$`, `Vsak par smo šteli dvakrat: $${n * (n - 1)} : 2 = ${ans}$`],
         });
       }
       if (t === 1) {
@@ -2156,7 +2159,7 @@ export const DODATNE_MAT_OS = [
       }
       const n = r.int(4, 10);
       return T({
-        text: `V ligi igra ${n} ekip. Vsaka ekipa igra z vsako drugo dvakrat (enkrat doma, enkrat v gosteh). Koliko tekem odigrajo v ligi?`,
+        text: `V ligi ${verbOf(n, "igra", "igrata", "igrajo")} ${nOf(n, "ekipa", "ekipi", "ekipe", "ekip")}. Vsaka ekipa igra z vsako drugo dvakrat (enkrat doma, enkrat v gosteh). Koliko tekem odigrajo v ligi?`,
         answer: num(n * (n - 1), null, null, [
           [(n * (n - 1)) / 2, "Vsak par ekip igra dvakrat."],
           [2 * n, "Vsaka ekipa ima več nasprotnikov – preštej vse pare."],
@@ -2165,7 +2168,7 @@ export const DODATNE_MAT_OS = [
         given: [`n = ${n} \\text{ ekip}`, "\\text{vsak par} = \\text{dve tekmi}"],
         find: ["\\text{število tekem}"],
         formula: "n \\cdot (n - 1)",
-        steps: [`Vsaka ekipa ima ${n - 1} domačih tekem.`, `$${n} \\cdot ${n - 1} = ${n * (n - 1)}$`],
+        steps: [`Vsaka ekipa ima ${nOf(n - 1, "domačo tekmo", "domači tekmi", "domače tekme", "domačih tekem")}.`, `$${n} \\cdot ${n - 1} = ${n * (n - 1)}$`],
       });
     },
   },
@@ -2326,7 +2329,7 @@ export const DODATNE_MAT_OS = [
         const rest = r.next() < 0.35;
         const ans = rest ? (d - n) * q : n * q;
         const [text, unit] = r.pick([
-          [`Razred ima ${X} učencev. $${fr(n, d)}$ jih hodi v šolo peš. Koliko učencev ${rest ? "ne hodi v šolo peš" : "hodi v šolo peš"}?`, null],
+          [`Razred ima ${nOf(X, "učenca", "učenca", "učence", "učencev")}. $${fr(n, d)}$ jih hodi v šolo peš. Koliko učencev ${rest ? "ne hodi v šolo peš" : "hodi v šolo peš"}?`, null],
           [`${name} ima $${X}$ € žepnine. $${fr(n, d)}$ denarja porabi za kino. Koliko evrov ${rest ? "mu ostane" : "porabi za kino"}?`, "€"],
           [`Kolesarska pot je dolga $${X}\\ \\mathrm{km}$. Prvi dan prevozimo $${fr(n, d)}$ poti. Koliko kilometrov ${rest ? "ostane za drugi dan" : "prevozimo prvi dan"}?`, "km"],
           [`V vreči je $${X}\\ \\mathrm{kg}$ krompirja. $${fr(n, d)}$ ga porabimo za kosilo. Koliko kilogramov ${rest ? "ostane" : "porabimo"}?`, "kg"],
@@ -2337,7 +2340,7 @@ export const DODATNE_MAT_OS = [
             [q, "To je šele en del – pomnoži ga s številom delov."],
             [rest ? n * q : (d - n) * q, rest ? "To je porabljeni del, ne ostanek." : "To je preostanek, ne iskani del."],
           ]),
-          hint: rest ? `Ostane $${fr(d - n, d)}$ celote.` : `Celoto razdeli na ${d} enakih delov in vzemi ${n} od njih.`,
+          hint: rest ? `Ostane $${fr(d - n, d)}$ celote.` : `Celoto razdeli na ${nOf(d, "enak del", "enaka dela", "enake dele", "enakih delov")} in vzemi ${n} od njih.`,
           given: [`\\text{celota} = ${unit ? qty(X, unit === "€" ? EUR : unit) : X}`, `\\text{del} = ${fr(n, d)}`],
           find: [rest ? "\\text{preostanek}" : `${fr(n, d)} \\text{ celote}`],
           formula: "\\dfrac{n}{d} \\text{ od } X = \\dfrac{X}{d} \\cdot n",
@@ -2351,10 +2354,10 @@ export const DODATNE_MAT_OS = [
         const Y = n * q;
         const ans = d * q;
         const [text, unit] = r.pick([
-          [`${name} je ${g(name, "prebral", "prebrala")} $${fr(n, d)}$ knjige, to je ${Y} strani. Koliko strani ima knjiga?`, null],
+          [`${name} je ${g(name, "prebral", "prebrala")} $${fr(n, d)}$ knjige, to ${verbOf(Y, "je", "sta", "so")} ${nOf(Y, "stran", "strani", "strani", "strani")}. Koliko strani ima knjiga?`, null],
           [`V rezervoarju je $${Y}\\ \\mathrm{L}$ goriva, kar je $${fr(n, d)}$ njegove prostornine. Koliko litrov drži poln rezervoar?`, "L"],
           [`Do zdaj smo prehodili $${Y}\\ \\mathrm{km}$, kar je $${fr(n, d)}$ celotne poti. Koliko kilometrov je dolga vsa pot?`, "km"],
-          [`$${fr(n, d)}$ učencev šole trenira kak šport, to je ${Y} učencev. Koliko učencev ima šola?`, null],
+          [`$${fr(n, d)}$ učencev šole trenira kak šport, to ${verbOf(Y, "je", "sta", "so")} ${nOf(Y, "učenec", "učenca", "učenci", "učencev")}. Koliko učencev ima šola?`, null],
         ]);
         return T({
           text,
@@ -2425,7 +2428,7 @@ export const DODATNE_MAT_OS = [
       const V = (k * n) / d;
       if (!Number.isInteger(V * 10)) return this.gen(3, r);
       return T({
-        text: `Steklenica drži $${fr(n, d)}$ litra soka. Koliko steklenic napolnimo s $${tx(V)}$ litra soka?`,
+        text: `Steklenica drži $${fr(n, d)}$ litra soka. Koliko steklenic napolnimo s $${tx(V)}$ ${Number.isInteger(V) ? verbOf(V, "litrom", "litroma", "litri", "litri") : "litra"} soka?`,
         answer: num(k, null, null, [
           [(V * n) / d, "Ne množi z ulomkom – ugotavljaš, kolikokrat gre ena steklenica v vso količino."],
           [V * n, `Z ulomkom delimo tako, da množimo z obratno vrednostjo $${fr(d, n)}$.`],
@@ -2453,7 +2456,7 @@ export const DODATNE_MAT_OS = [
         const [a, b] = [p * k, q * k];
         const text = r.pick([
           `Okrajšaj razmerje $${a} : ${b}$ do konca.`,
-          `Na tekmovanju je ${a} deklet in ${b} fantov. Zapiši okrajšano razmerje dekleta : fantje.`,
+          `Na tekmovanju ${verbOf(a, "je", "sta", "so")} ${nOf(a, "dekle", "dekleti", "dekleta", "deklet")} in ${nOf(b, "fant", "fanta", "fantje", "fantov")}. Zapiši okrajšano razmerje dekleta : fantje.`,
           `Za testo potrebujemo $${a}0\\ \\mathrm{g}$ sladkorja in $${b}0\\ \\mathrm{g}$ moke. Zapiši okrajšano razmerje sladkor : moka.`,
         ]);
         return T({
@@ -2486,9 +2489,9 @@ export const DODATNE_MAT_OS = [
             answer: num(ans, money ? "€" : "dl", null, [
               [second ? k * p : k * q, "To je delež drugega člena razmerja."],
               [T0 / 2, "Razmerje ni 1 : 1 – vsota ni razdeljena na pol."],
-              [second ? T0 / q : T0 / p, `Celoto razdeli na $${p} + ${q} = ${p + q}$ enakih delov.`],
+              [second ? T0 / q : T0 / p, `Celoto razdeli na $${p} + ${q} = ${p + q}$ ${verbOf(p + q, "enak del", "enaka dela", "enake dele", "enakih delov")}.`],
             ]),
-            hint: `Celota ima $${p} + ${q} = ${p + q}$ enakih delov. Koliko je en del?`,
+            hint: `Celota ima $${p} + ${q} = ${p + q}$ ${verbOf(p + q, "enak del", "enaka dela", "enake dele", "enakih delov")}. Koliko je en del?`,
             given: [`\\text{celota} = ${qty(T0, money ? EUR : "dl")}`, `\\text{razmerje} = ${p} : ${q}`],
             find: ["\\text{delež}"],
             formula: "\\text{en del} = \\dfrac{\\text{celota}}{p + q}",
@@ -2574,14 +2577,14 @@ export const DODATNE_MAT_OS = [
         return T({
           text: `${A} in ${B} imata denar v razmerju $${p} : ${q}$. ${B} ima $${d}$ € več kot ${A}. Koliko evrov imata skupaj?`,
           answer: num(tot, "€", null, [
-            [d * (p + q), `Razlika ${d} € ni en del – razlika predstavlja $${q} - ${p} = ${q - p}$ delov.`],
+            [d * (p + q), `Razlika ${d} € ni en del – razlika predstavlja $${q} - ${p} = ${q - p}$ ${verbOf(q - p, "del", "dela", "dele", "delov")}.`],
             [q * k, `To ima samo ${B}.`],
           ]),
-          hint: `Razlika med členoma je $${q} - ${p} = ${q - p}$ delov. Koliko je en del?`,
+          hint: `Razlika med členoma je $${q} - ${p} = ${q - p}$ ${verbOf(q - p, "del", "dela", "deli", "delov")}. Koliko je en del?`,
           given: [`${A} : ${B} = ${p} : ${q}`, `\\text{razlika} = ${qty(d, EUR)}`],
           find: ["\\text{skupaj}"],
           formula: "\\text{en del} = \\dfrac{\\text{razlika}}{q - p}",
-          steps: [`$${q - p}$ delov $= ${d}$ €, en del: $${d} : ${q - p} = ${k}$ €`, `Skupaj: $(${p} + ${q}) \\cdot ${k} = ${qty(tot, EUR)}$`],
+          steps: [`$${q - p}$ ${verbOf(q - p, "del", "dela", "deli", "delov")} $= ${d}$ €, en del: $${d} : ${q - p} = ${k}$ €`, `Skupaj: $(${p} + ${q}) \\cdot ${k} = ${qty(tot, EUR)}$`],
         });
       }
       const k = r.int(3, 9);
@@ -2767,7 +2770,7 @@ export const DODATNE_MAT_OS = [
       } while ((60 * D + M) % k !== 0);
       const part = (60 * D + M) / k;
       return T({
-        text: `Kot $${dmR(D, M)}$ razdelimo na ${k} enake dele. Koliko kotnih minut meri en del? Vpiši samo število minut.`,
+        text: `Kot $${dmR(D, M)}$ razdelimo na ${nOf(k, "enak del", "enaka dela", "enake dele", "enakih delov")}. Koliko kotnih minut meri en del? Vpiši samo število minut.`,
         answer: num(part, null, null, [
           [(100 * D + M) / k, "1° = 60', ne 100'."],
           [(60 * D) / k + M, "Deliti moraš ves kot, tudi minute."],
@@ -3273,7 +3276,7 @@ export const DODATNE_MAT_OS = [
           text: `V paralelogramu je kot $\\alpha$ ${k}-krat večji od kota $\\beta$. Koliko meri kot $\\alpha$?`,
           answer: num(k * be, "°", null, [
             [be, "To je kot β."],
-            [180 / k, `Sosednja kota skupaj tvorita ${k + 1} enakih delov.`],
+            [180 / k, `Sosednja kota skupaj tvorita ${nOf(k + 1, "enak del", "enaka dela", "enake dele", "enakih delov")}.`],
             [(360 / (k + 1)) * k, "Sosednja kota paralelograma skupaj merita 180°, ne 360°."],
           ]),
           hint: "Sosednja kota paralelograma skupaj merita 180°.",
@@ -3458,7 +3461,7 @@ export const DODATNE_MAT_OS = [
         { lo: 2, hi: 12, unit: "km", txt: (v) => `${name} je v ${v.length} dneh ${g(name, "pretekel", "pretekla")} ${v.map((x) => `${x} km`).join(", ")}.`, q: `Koliko kilometrov je v povprečju ${g(name, "pretekel", "pretekla")} na dan?` },
         { lo: 8, hi: 24, unit: "°C", txt: (v) => `Temperature ob 7. uri so bile v ${v.length} zaporednih dneh: ${v.map((x) => `${x} °C`).join(", ")}.`, q: "Kolikšna je bila povprečna temperatura?" },
         { lo: 5, hi: 30, unit: null, txt: (v) => `Košarkarica je na ${v.length} tekmah dosegla ${v.join(", ")} točk.`, q: "Koliko točk je v povprečju dosegla na tekmo?" },
-        { lo: 120, hi: 220, unit: "g", txt: (v) => `${name} je stehtal${g(name, "", "a")} ${v.length} jabolk: ${v.map((x) => `${x} g`).join(", ")}.`, q: "Kolikšna je povprečna masa jabolka?" },
+        { lo: 120, hi: 220, unit: "g", txt: (v) => `${name} je stehtal${g(name, "", "a")} ${nOf(v.length, "jabolko", "jabolki", "jabolka", "jabolk")}: ${v.map((x) => `${x} g`).join(", ")}.`, q: "Kolikšna je povprečna masa jabolka?" },
       ];
       const C = r.pick(CTX);
       if (level === 1) {
@@ -3530,7 +3533,7 @@ export const DODATNE_MAT_OS = [
         } while (n * m - sum(v) < 5 || n * m - sum(v) > 25);
         const x = n * m - sum(v);
         return T({
-          text: `${name} je pisal${g(name, "", "a")} ${n} testov. Povprečno število točk je ${m}. Na prvih ${n - 1} testih je dosegel${g(name, "", "a")} ${v.join(", ")} točk. Koliko točk je dosegel${g(name, "", "a")} na zadnjem testu?`,
+          text: `${name} je pisal${g(name, "", "a")} ${nOf(n, "test", "testa", "teste", "testov")}. Povprečno število točk je ${m}. Na prvih ${n - 1} testih je dosegel${g(name, "", "a")} ${v.join(", ")} točk. Koliko točk je dosegel${g(name, "", "a")} na zadnjem testu?`,
           answer: num(x, null, null, [
             [m, "Manjkajoči podatek ni enak povprečju."],
             [(n - 1) * m - sum(v), `Vsota vseh ${n} testov je ${n} · povprečje.`],
@@ -3550,7 +3553,7 @@ export const DODATNE_MAT_OS = [
         const m2 = m1 + r.int(3, 10);
         const avg = (n1 * m1 + n2 * m2) / (n1 + n2);
         return T({
-          text: `V razredu je ${n1} deklet s povprečno višino ${m1} cm in ${n2} fantov s povprečno višino ${m2} cm. Kolikšna je povprečna višina vseh učencev? Zaokroži na eno decimalko.`,
+          text: `V razredu ${verbOf(n1, "je", "sta", "so")} ${nOf(n1, "dekle", "dekleti", "dekleta", "deklet")} s povprečno višino ${m1} cm in ${nOf(n2, "fant", "fanta", "fantje", "fantov")} s povprečno višino ${m2} cm. Kolikšna je povprečna višina vseh učencev? Zaokroži na eno decimalko.`,
           answer: num(avg, "cm", 1, [[(m1 + m2) / 2, "Skupini nista enako veliki – upoštevaj število učencev."]]),
           hint: "Najprej izračunaj skupno višino vseh deklet in vseh fantov.",
           given: [`n_1 = ${n1}`, `\\bar{x}_1 = ${qty(m1, "cm")}`, `n_2 = ${n2}`, `\\bar{x}_2 = ${qty(m2, "cm")}`],
@@ -3711,9 +3714,9 @@ export const DODATNE_MAT_OS = [
         text: `V tortnem prikazu (${topic}, ${N} učencev) je izsek »${cats[0]}« ${m}-krat večji od izseka »${cats[1]}«. Skupaj merita $${S}^\\circ$. Koliko učencev je izbralo »${cats[0]}«?`,
         answer: num(ans, null, null, [
           [big1, "To je kot izseka – pretvori ga v število učencev."],
-          [(S * N) / 360 / m, `Oba izseka skupaj tvorita ${m + 1} enakih delov.`],
+          [(S * N) / 360 / m, `Oba izseka skupaj tvorita ${nOf(m + 1, "enak del", "enaka dela", "enake dele", "enakih delov")}.`],
         ]),
-        hint: `Kota razdeli: manjši izsek je en del, večji ${m} delov. Nato kot pretvori v število učencev.`,
+        hint: `Kota razdeli: manjši izsek je en del, večji ${nOf(m, "del", "dela", "deli", "delov")}. Nato kot pretvori v število učencev.`,
         given: [`N = ${N}`, `\\alpha_1 + \\alpha_2 = ${S}^\\circ`, `\\dfrac{\\alpha_1}{\\alpha_2} = ${m}`],
         find: ["k_1"],
         formula: ["\\alpha_2 = \\dfrac{\\alpha_1 + \\alpha_2}{m + 1}", "k = \\dfrac{\\alpha}{360^\\circ} \\cdot N"],
@@ -3782,14 +3785,14 @@ export const DODATNE_MAT_OS = [
           return T({
             text: `Oče je ${k}-krat starejši od sina. Skupaj sta stara ${S} let. Koliko let je star sin?`,
             answer: num(x, null, null, [
-              [S / k, `Skupaj sta oče in sin – to je ${k + 1} enakih delov.`],
+              [S / k, `Skupaj sta oče in sin – to ${verbOf(k + 1, "je", "sta", "so")} ${nOf(k + 1, "enak del", "enaka dela", "enaki deli", "enakih delov")}.`],
               [k * x, "To je očetova starost."],
             ]),
             hint: `Sinovo starost označi z x; oče je star ${k}x.`,
             given: [`\\text{oče} = ${k} \\cdot \\text{sin}`, `\\text{skupaj} = ${S}`],
             find: ["x \\text{ (sin)}"],
             formula: `x + ${k}x = ${S}`,
-            steps: [`$x + ${k}x = ${S}$`, `$${k + 1}x = ${S}$`, `$x = ${x}$ let`],
+            steps: [`$x + ${k}x = ${S}$`, `$${k + 1}x = ${S}$`, `$x = ${x}$ ${verbOf(x, "leto", "leti", "leta", "let")}`],
           });
         }
         if (t === 2) {
@@ -3848,7 +3851,7 @@ export const DODATNE_MAT_OS = [
           given: [`\\text{${mom[0].toLowerCase()}} = ${M}`, `\\text{${mom[1]}} = ${C}`, `\\text{čez } x \\text{ let} = ${k}\\text{-krat}`],
           find: ["x"],
           formula: `${M} + x = ${k}(${C} + x)`,
-          steps: [`$${M} + x = ${k}(${C} + x)$`, `$${M} + x = ${k * C} + ${k}x$`, `$${M - k * C} = ${k - 1}x$`, `$x = ${x}$ let`],
+          steps: [`$${M} + x = ${k}(${C} + x)$`, `$${M} + x = ${k * C} + ${k}x$`, `$${M - k * C} = ${k - 1}x$`, `$x = ${x}$ ${verbOf(x, "leto", "leti", "leta", "let")}`],
         });
       }
       if (t === 1) {
@@ -3858,7 +3861,7 @@ export const DODATNE_MAT_OS = [
         const x = r.int(10, N - 10);
         const S = p1 * (N - x) + p2 * x;
         return T({
-          text: `Za predstavo so prodali ${N} vstopnic. Vstopnica za odraslega stane $${p1}$ €, za otroka pa $${p2}$ €. Iztržili so $${S}$ €. Koliko otroških vstopnic so prodali?`,
+          text: `Za predstavo so prodali ${nOf(N, "vstopnico", "vstopnici", "vstopnice", "vstopnic")}. Vstopnica za odraslega stane $${p1}$ €, za otroka pa $${p2}$ €. Iztržili so $${S}$ €. Koliko otroških vstopnic so prodali?`,
           answer: num(x, null, null, [
             [N - x, "To je število vstopnic za odrasle."],
             [S / (p1 + p2), "Število otroških in odraslih vstopnic ni enako."],
@@ -3954,7 +3957,7 @@ export const DODATNE_MAT_OS = [
             given: [`\\text{lik} = \\text{${nm(n)}}`],
             find: ["d"],
             formula: "d = \\dfrac{n(n - 3)}{2}",
-            steps: [`Iz vsakega oglišča: $${n} - 3 = ${n - 3}$ diagonal`, `$d = \\dfrac{${n} \\cdot ${n - 3}}{2} = ${D}$`],
+            steps: [`Iz vsakega oglišča: $${n} - 3 = ${n - 3}$ ${verbOf(n - 3, "diagonala", "diagonali", "diagonale", "diagonal")}`, `$d = \\dfrac{${n} \\cdot ${n - 3}}{2} = ${D}$`],
           });
         }
         const n = r.int(5, 6);
@@ -4011,7 +4014,7 @@ export const DODATNE_MAT_OS = [
       const n = r.int(5, 15);
       const D = (n * (n - 3)) / 2;
       return T({
-        text: `Večkotnik ima ${D} diagonal. Koliko oglišč ima?`,
+        text: `Večkotnik ima ${nOf(D, "diagonalo", "diagonali", "diagonale", "diagonal")}. Koliko oglišč ima?`,
         answer: num(n, null, null, [
           [D + 3, "Iz enega oglišča gre n − 3 diagonal, vseh pa je n(n − 3)/2."],
           [Math.round(Math.sqrt(2 * D)), "Preveri: n(n − 3)/2 mora biti natanko število diagonal."],
@@ -4340,7 +4343,7 @@ export const DODATNE_MAT_OS = [
           const x = r.int(3, N - 3);
           const S = 2 * x + 0.5 * (N - x);
           return T({
-            text: `V hranilniku je ${N} kovancev: nekaj po 2 € in ostali po 50 centov. Skupaj je v hranilniku $${tx(S)}$ €. Koliko je kovancev po 2 €?`,
+            text: `V hranilniku ${verbOf(N, "je", "sta", "so")} ${nOf(N, "kovanec", "kovanca", "kovanci", "kovancev")}: nekaj po 2 € in ostali po 50 centov. Skupaj je v hranilniku $${tx(S)}$ €. Koliko je kovancev po 2 €?`,
             answer: num(x, null, null, [
               [N - x, "To je število kovancev po 50 centov."],
               [S / 2.5, "Kovancev obeh vrst ni enako veliko."],
@@ -4432,7 +4435,7 @@ export const DODATNE_MAT_OS = [
         given: [`\\text{skupaj danes} = ${S}`, `\\text{pred } ${n} \\text{ leti: oče} = ${k} \\cdot \\text{sin}`],
         find: ["x"],
         formula: `${S} - x - ${n} = ${k}(x - ${n})`,
-        steps: [`$${S} - x - ${n} = ${k}(x - ${n})$`, `$${S - n} - x = ${k}x - ${k * n}$`, `$${S - n + k * n} = ${k + 1}x$`, `$x = ${s}$ let`],
+        steps: [`$${S} - x - ${n} = ${k}(x - ${n})$`, `$${S - n} - x = ${k}x - ${k * n}$`, `$${S - n + k * n} = ${k + 1}x$`, `$x = ${s}$ ${verbOf(s, "leto", "leti", "leta", "let")}`],
       });
     },
   },
@@ -4797,7 +4800,7 @@ export const DODATNE_MAT_OS = [
             given: [`n_1 = ${w1}`, `t_1 = ${d1}\\ \\text{dni}`, `n_2 = ${w2}`],
             find: ["t_2"],
             formula: "n_1 \\cdot t_1 = n_2 \\cdot t_2",
-            steps: [`$${w1} \\cdot ${d1} = ${w1 * d1}$ delavec-dni`, `$t_2 = ${w1 * d1} : ${w2} = ${ans}$ dni`],
+            steps: [`$${w1} \\cdot ${d1} = ${w1 * d1}$ delavec-dni`, `$t_2 = ${w1 * d1} : ${w2} = ${ans}$ ${dni(ans)}`],
           });
         }
         let s, m;
@@ -4878,7 +4881,7 @@ export const DODATNE_MAT_OS = [
           given: [`n = ${w}`, `t = ${D}\\ \\text{dni}`, `\\text{čas do pridružitve} = ${d}\\ \\text{${d === 1 ? "dan" : "dni"}}`, `\\text{novi delavci} = ${e}`],
           find: ["t_{\\text{skupaj}}"],
           formula: "n_1 \\cdot t_1 = n_2 \\cdot t_2",
-          steps: [`Celo delo: $${w} \\cdot ${D} = ${w * D}$ delavec-dni`, `Ostane: $${w} \\cdot ${D - d} = ${w * (D - d)}$ delavec-dni`, `$${w * (D - d)} : ${w + e} = ${tx(rest)}$ dni`, `Skupaj: $${d} + ${tx(rest)} = ${tx(tot)}$ dni`],
+          steps: [`Celo delo: $${w} \\cdot ${D} = ${w * D}$ delavec-dni`, `Ostane: $${w} \\cdot ${D - d} = ${w * (D - d)}$ delavec-dni`, `$${w * (D - d)} : ${w + e} = ${tx(rest)}$ ${dni(rest)}`, `Skupaj: $${d} + ${tx(rest)} = ${tx(tot)}$ ${dni(tot)}`],
         });
       }
       let x, b, dd;

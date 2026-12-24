@@ -1,8 +1,10 @@
 // Tekmovalne naloge iz matematike za SŠ (Vegovo priznanje, matematična olimpijada).
 // Odgovori so izračunani v kodi; kjer gre, s pregledom vseh možnosti.
 import {
-  tx, res, num, fracAns, fracTex, binom, modpow, divisors, factorize, factorTex, gcd, phi, par,
+  tx, res, num, fracAns, fracTex, binom, modpow, divisors, factorize, factorTex, gcd, phi, par, roundHalfUp,
 } from "./tek-util.js";
+import { dodatnaMesta, mestaIzpisa, mestaZa } from "../mesta.js";
+import { nOf, verbOf } from "../rng.js";
 
 const T = (slug) => `MAT-TEK-SS/${slug}`;
 const sq = (x) => Number.isInteger(Math.sqrt(x));
@@ -106,7 +108,7 @@ export const TEK_MAT_SS = [
           hint: `Ostanki $i^{${k}}$ pri deljenju s ${m} se ponavljajo s periodo ${m}. Seštej en cel krog in pomnoži s številom krogov.`,
           data: { given: [`N = ${N}`, `k = ${k}`, `m = ${m}`], find: ["\\text{ostanek}"] },
           formula: "(i + m)^k \\equiv i^k \\pmod m",
-          solution: `V enem krogu (od 1 do ${m}) je vsota ostankov $${Array.from({ length: m }, (_, i) => modpow(i + 1, k, m)).join(" + ")}$. Krogov je $${Math.floor(N / m)}$, ostane še ${N % m} členov.\nSkupaj je ostanek $${s}$.`,
+          solution: `V enem krogu (od 1 do ${m}) je vsota ostankov $${Array.from({ length: m }, (_, i) => modpow(i + 1, k, m)).join(" + ")}$. Krogov je $${Math.floor(N / m)}$, ${verbOf(N % m, "ostane", "ostaneta", "ostanejo")} še ${nOf(N % m, "člen", "člena", "členi", "členov")}.\nSkupaj je ostanek $${s}$.`,
         };
       }
       if (r.next() < 0.5) {
@@ -578,7 +580,7 @@ export const TEK_MAT_SS = [
           data: { given: [`n = ${n}`, `k = ${k}`], find: ["\\text{število rešitev}"] },
           formula: pos ? "\\binom{n-1}{k-1}" : "\\binom{n+k-1}{k-1}",
           solution: pos
-            ? `Med ${n} zvezdicami je ${n - 1} vrzeli, izberemo ${k - 1} za paličice: $\\binom{${n - 1}}{${k - 1}} = ${ans}$.`
+            ? `Med ${n} zvezdicami ${verbOf(n - 1, "je", "sta", "so")} ${nOf(n - 1, "vrzel", "vrzeli", "vrzeli", "vrzeli")}, izberemo ${k - 1} za paličice: $\\binom{${n - 1}}{${k - 1}} = ${ans}$.`
             : `Razporejamo ${n} zvezdic in ${k - 1} ${k - 1 === 2 ? "paličici" : "paličice"} v vrsto: $\\binom{${n + k - 1}}{${k - 1}} = ${ans}$.`,
         };
       }
@@ -602,7 +604,7 @@ export const TEK_MAT_SS = [
         const D = [1, 0];
         for (let i = 2; i <= n; i++) D.push((i - 1) * (D[i - 1] + D[i - 2]));
         return {
-          text: `${n} prijateljev napiše vsak svoje ime na listek, listke premešajo in vsak izvleče enega. Na koliko načinov se lahko zgodi, da nihče ne izvleče svojega imena?`,
+          text: `${nOf(n, "prijatelj", "prijatelja", "prijatelji", "prijateljev")} ${verbOf(n, "napiše", "napišeta", "napišejo")} vsak svoje ime na listek, listke premešajo in vsak izvleče enega. Na koliko načinov se lahko zgodi, da nihče ne izvleče svojega imena?`,
           answer: num(D[n]),
           hint: "To so razporeditve brez negibnih točk (premestitve). Velja $D_n = (n-1)(D_{n-1} + D_{n-2})$.",
           data: { given: [`n = ${n}`], find: ["D_n"] },
@@ -636,7 +638,7 @@ export const TEK_MAT_SS = [
           hint: "Vsako število zapiši kot $2^k \\cdot m$, kjer je $m$ liho. Koliko je možnih lihih delov $m$?",
           data: { given: [`2n = ${2 * n}`], find: ["\\text{najmanjše število}"] },
           formula: "x = 2^k m, \\; m \\text{ lih}",
-          solution: `Lihih delov $m$ je ${n} ($1, 3, \\ldots, ${2 * n - 1}$). Med $${n + 1}$ števili imata dve enak lih del, zato manjše deli večje.\nŠtevila $${n + 1}, ${n + 2}, \\ldots, ${2 * n}$ (${n} števil) nimajo takega para. Odgovor: $${n + 1}$.`,
+          solution: `Lihih delov $m$ je ${n} ($1, 3, \\ldots, ${2 * n - 1}$). Med $${n + 1}$ števili imata dve enak lih del, zato manjše deli večje.\nŠtevila $${n + 1}, ${n + 2}, \\ldots, ${2 * n}$ (${nOf(n, "število", "števili", "števila", "števil")}) nimajo takega para. Odgovor: $${n + 1}$.`,
         };
       }
       if (level === 2) {
@@ -646,7 +648,7 @@ export const TEK_MAT_SS = [
           hint: "Sosednji števili sta vedno tuji. Razdeli množico v pare zaporednih števil.",
           data: { given: [`2n = ${2 * n}`], find: ["\\text{najmanjše število}"] },
           formula: "D(k, k+1) = 1",
-          solution: `Pari $\\{1, 2\\}, \\{3, 4\\}, \\ldots, \\{${2 * n - 1}, ${2 * n}\\}$: ${n} parov. Med $${n + 1}$ izbranimi sta dve iz istega para, torej zaporedni in tuji.\nVsa soda števila (${n} jih je) nimajo tujega para. Odgovor: $${n + 1}$.`,
+          solution: `Pari $\\{1, 2\\}, \\{3, 4\\}, \\ldots, \\{${2 * n - 1}, ${2 * n}\\}$: ${nOf(n, "par", "para", "pari", "parov")}. Med $${n + 1}$ izbranimi sta dve iz istega para, torej zaporedni in tuji.\nVsa soda števila (${n} jih je) nimajo tujega para. Odgovor: $${n + 1}$.`,
         };
       }
       const k = r.int(3, 9), box = r.pick([7, 12]);
@@ -790,7 +792,7 @@ export const TEK_MAT_SS = [
           do d = r.int(2, n - 2);
           while ((n * d) % 2);
           return {
-            text: `Na turnirju je ${n} ekip in vsaka igra natanko ${d} tekem (vsaka tekma je med dvema ekipama). Koliko tekem je odigranih?`,
+            text: `Na turnirju ${verbOf(n, "je", "sta", "so")} ${nOf(n, "ekipa", "ekipi", "ekipe", "ekip")} in vsaka igra natanko ${nOf(d, "tekmo", "tekmi", "tekme", "tekem")} (vsaka tekma je med dvema ekipama). Koliko tekem je odigranih?`,
             answer: num((n * d) / 2),
             hint: "Seštej število tekem vseh ekip. Kolikokrat si štel vsako tekmo?",
             data: { given: [`n = ${n}`, `d = ${d}`], find: ["\\text{število tekem}"] },
@@ -799,7 +801,7 @@ export const TEK_MAT_SS = [
           };
         }
         return {
-          text: `Na zabavi je ${n / 2 === Math.floor(n / 2) ? n : n + 1} ljudi: ${n / 2 === Math.floor(n / 2) ? n / 2 : (n + 1) / 2} parov. Vsak se rokuje z vsemi, razen s seboj in svojim partnerjem. Koliko je rokovanj?`,
+          text: `Na zabavi je ${n / 2 === Math.floor(n / 2) ? n : n + 1} ljudi: ${nOf(Math.ceil(n / 2), "par", "para", "pari", "parov")}. Vsak se rokuje z vsemi, razen s seboj in svojim partnerjem. Koliko je rokovanj?`,
           answer: num(((n % 2 ? n + 1 : n) * ((n % 2 ? n + 1 : n) - 2)) / 2),
           hint: "Vsak se rokuje z $n - 2$ ljudmi. Vsako rokovanje vključuje dva človeka.",
           data: { given: [`n = ${n % 2 ? n + 1 : n}`], find: ["\\text{število rokovanj}"] },
@@ -845,7 +847,7 @@ export const TEK_MAT_SS = [
         hint: "Mantelov izrek: največ povezav ima polni dvodelni graf z delom čim bolj enakih velikosti.",
         data: { given: [`n = ${n}`], find: ["|E|_{\\max}"] },
         formula: "|E| \\le \\left\\lfloor \\dfrac{n^2}{4} \\right\\rfloor",
-        solution: `Polni dvodelni graf $K_{${Math.floor(n / 2)}, ${Math.ceil(n / 2)}}$ nima trikotnikov in ima $${Math.floor(n / 2)} \\cdot ${Math.ceil(n / 2)} = ${ans}$ povezav; več po Mantelovem izreku ni mogoče.`,
+        solution: `Polni dvodelni graf $K_{${Math.floor(n / 2)}, ${Math.ceil(n / 2)}}$ nima trikotnikov in ima $${Math.floor(n / 2)} \\cdot ${Math.ceil(n / 2)} = ${ans}$ ${verbOf(ans, "povezavo", "povezavi", "povezave", "povezav")}; več po Mantelovem izreku ni mogoče.`,
       };
     },
   },
@@ -926,13 +928,14 @@ export const TEK_MAT_SS = [
       while (false);
       const x = Math.sqrt((rr * rr - d * d) / k);
       const chord = (k + 1) * x;
+      const mest = mestaZa(x, 3, (y) => (k + 1) * y, 2);
       return {
         text: `Točka $P$ leži v krogu s polmerom ${rr} cm, ${d} cm od središča. Skozi $P$ narišemo tetivo $AB$, ki jo $P$ deli v razmerju $PA : PB = 1 : ${k}$. Kolikšna je dolžina tetive $AB$? Zaokroži na dve decimalki.`,
         answer: num(chord, "cm", 2),
         hint: "Potenca točke $P$ je $r^2 - d^2$ in je enaka $PA \\cdot PB$ za vsako tetivo skozi $P$.",
         data: { given: [`r = ${rr}\\ \\mathrm{cm}`, `d = ${d}\\ \\mathrm{cm}`, `PA : PB = 1 : ${k}`], find: ["AB"] },
         formula: "PA \\cdot PB = r^2 - d^2",
-        solution: `$PA = x$, $PB = ${k}x$, $x \\cdot ${k}x = ${rr}^2 - ${d}^2 = ${rr * rr - d * d}$, torej $x = \\sqrt{${fracTex(rr * rr - d * d, k)}} \\approx ${tx(x, 3)}$ cm.\n$AB = ${k + 1}x ${res(chord, 2, "cm")}$.`,
+        solution: `$PA = x$, $PB = ${k}x$, $x \\cdot ${k}x = ${rr}^2 - ${d}^2 = ${rr * rr - d * d}$, torej $x = \\sqrt{${fracTex(rr * rr - d * d, k)}} \\approx ${tx(x, mest)}$ cm.\n$AB = ${k + 1}x ${res(chord, 2, "cm")}$.`,
       };
     },
   },
@@ -1022,13 +1025,14 @@ export const TEK_MAT_SS = [
       const oi2 = R * R - 2 * R * rin;
       const oi = Math.sqrt(Math.max(oi2, 0));
       if (oi < 0.05) return null;
+      const k = 4 + dodatnaMesta((e) => { const [x, y] = [R, rin].map((v) => roundHalfUp(v, 4 + e)); return [oi2, x * x - 2 * x * y].map((v) => Math.sqrt(roundHalfUp(v, 4 + e))); }, oi, 2);
       return {
         text: `${intro} Kolikšna je razdalja med središčem očrtane in središčem včrtane krožnice? Zaokroži na dve decimalki.`,
         answer: num(oi, "cm", 2),
         hint: "Eulerjeva formula: $OI^2 = R^2 - 2Rr$. Najprej izračunaj $R$ in $r$.",
         data: { given, find: ["OI"] },
         formula: ["R = \\dfrac{abc}{4p}", "r = \\dfrac{p}{s}", "OI^2 = R^2 - 2Rr"],
-        solution: `${heron}. $R = \\dfrac{abc}{4p} \\approx ${tx(R, 4)}$ cm, $r = \\dfrac{p}{s} \\approx ${tx(rin, 4)}$ cm.\n$OI = \\sqrt{R^2 - 2Rr} = \\sqrt{${tx(oi2, 4)}} ${res(oi, 2, "cm")}$.`,
+        solution: `${heron}. $R = \\dfrac{abc}{4p} ${res(R, mestaIzpisa(R, 2, k), "cm")}$, $r = \\dfrac{p}{s} ${res(rin, mestaIzpisa(rin, 2, k), "cm")}$.\n$OI = \\sqrt{R^2 - 2Rr} = \\sqrt{${tx(oi2, k)}} ${res(oi, 2, "cm")}$.`,
       };
     },
   },

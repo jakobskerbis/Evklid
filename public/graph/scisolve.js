@@ -1,4 +1,5 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
@@ -461,8 +462,9 @@ function exactByFactors(L, R, scope, v, val) {
 
 /** Točke na [a, b], kjer f spremeni predznak, ima ničlo ali se začne/konča definicijsko območje. */
 function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
-  const pts = [];
+  const pts = Object.assign([], { surovo: new Map() }); // zaokrožen kandidat → nezaokrožen (za enačbe, AUDIT-301)
   const add = (x) => {
+    if (clean(x) !== x) pts.surovo.set(clean(x), x);
     x = clean(x);
     const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
     if (q === undefined) pts.push(x);
@@ -571,7 +573,7 @@ function farPoints(f, R, perDecade = 200) {
           if (cls(yv) === c0) lo = m;
           else hi = m;
         }
-        side.push(clean((lo + hi) / 2));
+        side.push(blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2))); // nezaokrožen, če zaokroženi ni ničla
       } else if (Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1) && Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1)) {
         // morda dotik (dvojna ničla) daleč od 0: (x − 5000)² = 0
         let lo = Math.min(xm, x1);
@@ -583,7 +585,7 @@ function farPoints(f, R, perDecade = 200) {
           if (g(m1) < g(m2)) hi = m2;
           else lo = m1;
         }
-        const r = clean((lo + hi) / 2);
+        const r = blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2));
         if (isRoot(f, r)) side.push(r);
       }
       [xm, ym, x0, y0] = [x0, y0, x1, y1];
@@ -593,14 +595,7 @@ function farPoints(f, R, perDecade = 200) {
   return pts.sort((a, b) => a - b);
 }
 
-const isRoot = (f, x) => {
-  const y = f(x);
-  if (typeof y !== "number" || !Number.isFinite(y)) return false;
-  // AUDIT-081: sosed zunaj definicijskega območja (√x pri x = 0) je NaN in ne šteje; prej je bil Math.max(…, NaN)
-  // NaN in ničla na robu območja (√x = 0, √(x − 4) = 0) se je izgubila
-  const s = Math.max(1, ...[f(x + 1e-3), f(x - 1e-3)].filter((t) => typeof t === "number" && Number.isFinite(t)).map(Math.abs));
-  return Math.abs(y) < 1e-7 * s;
-};
+const isRoot = jeNicla; // AUDIT-081, 272, 273: prave-nicle.js
 
 // ---------- luknje v definicijskem območju (AUDIT-080) ----------
 // (x² − 1)/(x − 1) = 2 je pri x = 1 nedefinirana, drugje pa velja x − 1 = 0: pravilno je »ni rešitve«. Številsko iskanje
@@ -720,7 +715,8 @@ function onDomain(F, x) {
 const uniq = (xs) => xs.filter((x, i) => xs.findIndex((y) => near(x, y, 1e-9)) === i).sort((a, b) => a - b);
 /** Izloči kandidate v luknjah in doda rešitve tik ob njih (AUDIT-080). Vrne { roots, holes }. */
 function withoutHoles(F, cands0, w) {
-  const cands = cands0.map((x) => onDomain(F, x));
+  const kand = (x) => onDomain(F, sredinaDotika(F, blizjiKandidat(F, cands0.surovo?.get(x) ?? x, x)));
+  const cands = uniq(cands0.map(kand).map((x) => (isRoot(F, x) ? x : (blizjaNicla(F, x) ?? x))));
   const holes = [];
   for (const b of cands) {
     const c = holeAt(F, b);
@@ -834,7 +830,8 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
   let roots = withoutHoles(F, near0, 2 * step).roots;
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
   // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
-  if (roots.length > 12) {
+  if (roots.length > 12 || near0.length > 1000) {
+    const r0 = roots.length > 12 ? [] : roots; // mreža prekinjena (e^(−x²) = 0 pri |x| > 27): najdene rešitve ostanejo
     const lim = unit === "rad" ? 20 : (20 * PERIOD[unit]) / (2 * Math.PI);
     // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
     // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
@@ -842,7 +839,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
       pts = criticalPoints(F, -w, w);
       roots = pts.length > 1000 ? [] : withoutHoles(F, pts, (4 * w) / SAMPLES).roots;
     }
-    roots = roots.filter((x) => Math.abs(x) <= lim).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
+    roots = uniq([...r0, ...roots.filter((x) => Math.abs(x) <= lim)]).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
   }
   // zunaj ±R iščemo samo, kjer funkcija blizu 0 ne niha (sin x = x/1000 ima stotine rešitev: ostane, kot je bilo)
   else if (near0.length <= 12) {
@@ -1001,7 +998,9 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       }
     if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
     else {
-      const near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
+      let near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
+      // ravni del (e^(−x²) = 0 za |x| > 27): 1000 ničel z leve ne seže do 0; manjše okno, rep presodi znakRepa (AUDIT-273)
+      for (let w = RANGE / 4; near0.length > 1000 && near0.filter((x, i) => F(x) === 0 && F((x + near0[i - 1]) / 2) === 0).length > 500 && w > 1e-6; w /= 4) near0 = criticalPoints(F, -w, w, SAMPLES, poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }
@@ -1030,10 +1029,11 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
         const b = R(x);
         if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || (point && poles.includes(x))) return false;
         let d = a - b;
+        if (!point && d === 0) d = znakRepa(Fs[i], x); // a = b le zaradi zaokrožitve (x/√(x² + 1) ≥ 1 pri 10⁸)
         if (point && zeros[i].includes(x)) d = 0;
         else if (point) {
           const s = Math.max(1, Math.abs(a), Math.abs(b));
-          if (Math.abs(d) <= 1e-9 * s) d = 0;
+          if (Math.abs(d) <= 1e-9 * s) d = jeNicla(Fs[i], x) ? 0 : d || znakRepa(Fs[i], x); // šum ni ničla (tanh x ≥ 1 pri 17)
           else if (Math.abs(d) > 1e9 * Math.max(1, Math.min(Math.abs(a), Math.abs(b)))) return false;
         }
         return CMP_OK[ops[i]]?.(d) === true;
