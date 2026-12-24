@@ -1071,7 +1071,7 @@ export class GraphView {
     if (!fn || !o.deriv) return;
     const x0 = o.src.tools.tangent;
     const y0 = toNum(fn(x0));
-    const k = toNum(o.deriv.fn(x0));
+    const k = toNum((o.deriv.at ?? o.deriv.fn)(x0)); // NaN, kjer odvoda ni: brez premice (AUDIT-323)
     if (!Number.isFinite(y0)) return;
     const color = this.colorOf(o, C);
     const v = this.view;
@@ -1095,7 +1095,7 @@ export class GraphView {
     ctx.stroke();
     this.handles.push({ kind: "tangent", id: o.id, x: px, y: py, r: 24 });
     const L = this.hooks.label;
-    this.pointLabel(ctx, C, px, py, `${L("slope")} = ${this.hooks.fmt(k, 4)}`, C.text);
+    this.pointLabel(ctx, C, px, py, `${L("slope")} = ${Number.isFinite(k) ? this.hooks.fmt(k, 4) : "—"}`, C.text);
   }
 
   drawArea(ctx, o, C) {

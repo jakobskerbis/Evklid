@@ -1,0 +1,146 @@
+// AUDIT-323: tangenta v točki brez odvoda. Simbolni odvod |x| je sign(x), floor(x) ima odvod 0, zato sta graf in
+// vrstica pri x = 0 kazala »y = 0x«. Odvod v točki zdaj preveri levi in desni odvod (derivCheck iz math.js).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import {
+  buildModel,
+  derivativeOf,
+  emptyState,
+} from "../../public/graph/model.js";
+import { odvodVTocki } from "../../public/graph/odvod-tocka.js";
+
+const vrstica = (text) => {
+  const model = buildModel({
+    ...emptyState(),
+    items: [{ id: "a", type: "expr", text }],
+  });
+  const o = model.items[0];
+  return derivativeOf(o, model);
+};
+
+test("AUDIT-323: brez tangente, kjer odvoda ni", () => {
+  for (const [f, x] of [
+    ["y = abs(x)", 0],
+    ["y = floor(x)", 0],
+    ["y = abs(x - 2)", 2],
+    ["y = sqrt(x^2)", 0],
+    ["y = x^(1/3)", 0],
+    ["y = abs(sin(x))", Math.PI],
+  ]) {
+    const d = vrstica(f);
+    assert.ok(d?.at, f);
+    assert.ok(Number.isNaN(d.at(x)), `${f} pri ${x}: ${d.at(x)}`);
+  }
+});
+
+test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
+  for (const [f, x, k] of [
+    ["y = x^2", 1, 2],
+    ["y = abs(x)", 1, 1],
+    ["y = abs(x)", -3, -1],
+    ["y = floor(x)", 0.5, 0],
+    ["y = sin(x)", 0, 1],
+    ["y = e^x", 0, 1],
+    ["y = x^3", 0, 0],
+  ]) {
+    const d = vrstica(f);
+    assert.ok(Math.abs(d.at(x) - k) < 1e-9, `${f} pri ${x}: ${d.at(x)}`);
+    assert.ok(Math.abs(d.fn(x) - k) < 1e-9, f);
+  }
+});
+
+test("AUDIT-323: odvodVTocki ne vrže napake", () => {
+  assert.ok(Number.isNaN(odvodVTocki((x) => Math.abs(x), 0, 0)));
+  assert.equal(
+    odvodVTocki((x) => x * x, 3, 6),
+    6,
+  );
+  assert.ok(Number.isNaN(odvodVTocki((x) => Math.log(x), -1, -1)));
+});
+
+// Vrstica v pravem brskalniku: pri |x| v 0 sporočilo namesto »y = 0x«, pri x² v 1 tangenta ostane.
+const require = createRequire(import.meta.url);
+let playwright = null;
+try {
+  playwright = require("playwright");
+} catch {}
+const PUB = path.resolve("public");
+const KX = path.resolve("node_modules/katex/dist");
+const TYPES = {
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".woff2": "font/woff2",
+};
+const PAGE = `<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script>
+<div id="g" style="width: 900px; height: 700px"></div>
+<script type="module">
+import { createCalculator } from "/graph/calc.js";
+localStorage.setItem("t-323", JSON.stringify({ v: 1, items: [
+  { id: "a", type: "expr", text: "y=abs(x)", color: 0, tools: { tangent: 0 } },
+  { id: "b", type: "expr", text: "y=floor(x)", color: 1, tools: { tangent: 0 } },
+  { id: "c", type: "expr", text: "y=x^2", color: 2, tools: { tangent: 1 } },
+], view: { xmin: -5, xmax: 5, ymin: -5, ymax: 5 }, settings: { grid: true, axes: true, deg: false, square: false } }));
+window.graph = createCalculator(document.getElementById("g"), { t: (k) => k, icon: () => "", locale: () => "sl", toast() {}, storageKey: () => "t-323", studentId: () => null });
+window.ready = true;
+</script>`;
+
+test(
+  "AUDIT-323: vrstica s tangento v brskalniku",
+  { skip: playwright ? false : "Playwright ni nameščen" },
+  async (t) => {
+    const server = http.createServer((req, res) => {
+      const url = decodeURIComponent(req.url.split("?")[0]);
+      if (url === "/t.html")
+        return res
+          .writeHead(200, { "content-type": "text/html; charset=utf-8" })
+          .end(PAGE);
+      const file = url.startsWith("/vendor/katex/")
+        ? path.join(KX, url.slice(14))
+        : path.join(PUB, path.normalize(url));
+      if (
+        !(file.startsWith(PUB) || file.startsWith(KX)) ||
+        !fs.existsSync(file) ||
+        fs.statSync(file).isDirectory()
+      )
+        return res.writeHead(404).end();
+      res
+        .writeHead(200, {
+          "content-type":
+            TYPES[path.extname(file)] || "application/octet-stream",
+        })
+        .end(fs.readFileSync(file));
+    });
+    await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+    const browser = await playwright.chromium.launch();
+    t.after(async () => {
+      await browser.close();
+      server.close();
+    });
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`http://127.0.0.1:${server.address().port}/t.html`);
+    await page.waitForFunction(
+      () => window.ready && document.querySelectorAll(".gc-row").length >= 3,
+    );
+    await page.waitForTimeout(300);
+    const vrstice = await page.evaluate(() =>
+      [...document.querySelectorAll(".gc-row")].map((r) =>
+        [...r.querySelectorAll(".gc-val")]
+          .map((v) => v.textContent)
+          .join(" | "),
+      ),
+    );
+    for (const i of [0, 1]) {
+      assert.match(vrstice[i], /gc\.tangent: sc\.errNoDeriv/, vrstice[i]);
+      assert.doesNotMatch(vrstice[i], /0x/, vrstice[i]);
+    }
+    assert.match(vrstice[2], /gc\.tangent: .*y\s*=\s*2x/, vrstice[2]);
+    assert.deepEqual(errors, []);
+  },
+);
