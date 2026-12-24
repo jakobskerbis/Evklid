@@ -47,7 +47,7 @@ export function risiElektrolizo(o, meta, st, P, mehurcki) {
   const stolpec = (k, y, barva) => {
     const x = meja[k], w = meja[k + 1] - x, del = (polna, y0, y1, x0 = x, x1 = x + w) => y1 > y0 && o.tekocina(polna, "h-debelina", barva, o.izrez(x0, y0, x1 - x0, y1 - y0, g));
     del("h-polna", y, dno);
-    if (grafit) del("h-c-polna", Math.max(y, mc.y), mc.y + mc.h, Math.max(x, mc.x + 0.5), Math.min(x + w, mc.x + mc.w - 0.5));
+    if (grafit) del("h-c-polna", Math.max(y, mc.y + 1), mc.y + mc.h, Math.max(x, mc.x + 0.5), Math.min(x + w, mc.x + mc.w - 0.5));
   };
   // pas z gladino, premaknjen na pravo višino
   const menisk = (sloj, debelina, barva, yS, y, x, w) => o.tekocina(sloj, debelina, barva, s("g", { transform: `translate(0 ${(y - yS).toFixed(2)})` }, o.izrez(x, y - pas, w, pas + 0.5, g)));
