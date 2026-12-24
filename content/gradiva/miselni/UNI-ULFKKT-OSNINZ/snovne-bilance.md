@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Shema z mejo
+  - štejemo samo tokove, ki prečkajo mejo
+  - vezna sestavina gre v en sam izstop
+- Splošna bilanca
+  - kopičenje = vstop − izstop + nastajanje − poraba
+  - stacionarno stanje nima kopičenja
+  - masa se ohranja, skupna množina ne vedno
+- Neodvisne enačbe
+  - pri $N$ sestavinah največ $N$ bilanc
+  - odvečna enačba je preizkus
+- Mešanje tokov
+  - $w = \frac{\dot m_1 w_1 + \dot m_2 w_2}{\dot m_1 + \dot m_2}$
+  - pravilo vzvoda, težji tok bliže podpori
+- Stopnja pretvorbe
+  - porabljeni delež dovedenega omejujočega reaktanta
+  - izkoristek = pretvorba · selektivnost
+- Recikel
+  - $X_\mathrm{s} = \frac{X}{1 - r(1 - X)}$
+  - napaka: $X$ množimo s svežim dotokom
+- Izpust in obvod
+  - izpust odvaja inert
+  - obvod natančno nastavi končno sestavo

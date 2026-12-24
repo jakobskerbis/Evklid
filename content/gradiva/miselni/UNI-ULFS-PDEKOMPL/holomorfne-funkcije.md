@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Limita in odvod
+  - $z$ se bliža $z_0$ z vseh strani
+  - $\bar z$: smeri dasta $1$ in $-1$, odvoda ni
+- Holomorfna funkcija
+  - odvedljiva v vsaki točki odprte množice
+  - cela: holomorfna na $\mathbb C$
+- Cauchy-Riemannovi enačbi
+  - $u_x = v_y$, $u_y = -v_x$
+  - $u$ in $v$ morata biti diferenciabilni
+  - $f' = u_x + iv_x$
+- Zasuk in razteg
+  - razteg $|f'|$, zasuk $\arg f'$
+  - pri $f' \neq 0$ se koti ohranijo
+- Harmonični funkciji
+  - $u_{xx} + u_{yy} = 0$
+  - $v$ dobimo z integriranjem, dodamo $c(x)$
+- Eksponentna in trigonometrične
+  - $e^{z + 2\pi i} = e^z$, brez ničel
+  - $\sin z$ in $\cos z$ sta na $\mathbb C$ neomejeni
+- Kompleksni logaritem
+  - $\operatorname{Log}z = \ln|z| + i\operatorname{Arg}z$
+  - holomorfen na $\mathbb C \setminus (-\infty, 0]$

@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Kvadratni približek
+  - okrog ravnovesja je $V$ parabola
+  - $\omega^2 = \frac{V''(q_0)}{\mu(q_0)}$, pogoj $V''(q_0) > 0$
+- Lastni način
+  - ena frekvenca, stalno razmerje odmikov
+  - oblika $\vec a$, amplitudo določi začetek
+- Matriki $M$ in $K$
+  - $M$ iz kinetične, $K$ iz potencialne energije
+  - $M\ddot{\vec\eta} + K\vec\eta = \vec 0$
+- Lastne frekvence
+  - $\det(K - \omega^2M) = 0$
+  - neznanka je $\omega^2$, na koncu koreni
+  - $\omega = 0$: premik ali vrtenje celote
+- Pravokotnost oblik
+  - $\vec a^{\,T}M\vec b = 0$ pri različnih frekvencah
+  - napaka: navaden skalarni produkt
+- Sklopljeni nihali
+  - sočasno: $\omega_1^2 = \frac gl$
+  - nasprotno: $\omega_2^2 = \frac gl + \frac{2k}{m}$
+- Utripanje
+  - odmaknemo le eno nihalo
+  - energija se preseli v času $\frac{\pi}{\omega_2 - \omega_1}$

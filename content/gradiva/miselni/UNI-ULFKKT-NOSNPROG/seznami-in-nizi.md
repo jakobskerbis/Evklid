@@ -1,0 +1,25 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Indeksi
+  - od $0$ do $n - 1$
+  - `s[-1]` je zadnji element
+- Rezine
+  - `s[a:b]` ima $b - a$ elementov
+  - `s[::-1]` obrne zaporedje
+- Spremenljivost
+  - seznam da, niz ne
+  - `b = a` ni kopija, `a[:]` je
+- Metode
+  - `s.upper()` vrne nov niz
+  - `a.sort()` spremeni seznam, vrne `None`
+- Iteracija
+  - po elementih, mestih ali z `enumerate`
+  - med sprehodom seznama ne krajšaj
+- Iskanje
+  - zaporedno do $n$ primerjav
+  - dvojiško le v urejenem seznamu
+- Urejanje z izbiranjem
+  - najmanjšega zamenjaj na začetek
+  - $\frac{n(n-1)}{2}$ primerjav

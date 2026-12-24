@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Skupna porazdelitev
+  - $F(x,y) = P(X \le x, Y \le y)$
+  - diskretno: tabela $p_{ij}$ z vsoto 1
+  - zvezno: gostota, verjetnost je prostornina
+- Robni porazdelitvi
+  - tabela: vsote vrstic in stolpcev
+  - $f_X(x) = \int f(x,y)\,dy$, meje iz slike
+  - napaka: iz robnih ne dobiš skupne
+- Neodvisnost
+  - $F(x,y) = F_X(x)\,F_Y(y)$ za vse $x$, $y$
+  - ena celica brez produkta: odvisni
+  - območje gostote ni pravokotno: odvisni
+- Kovarianca
+  - $K(X,Y) = E(XY) - E(X)E(Y)$
+  - pozitivna: odmika imata pretežno enak predznak
+  - odvisna od enot
+- Korelacijski koeficient
+  - $\rho = \frac{K(X,Y)}{\sigma(X)\sigma(Y)}$, brez enote
+  - vedno $-1 \le \rho \le 1$
+  - $|\rho| = 1$: linearna zveza $Y = aX + b$
+- Nekoreliranost
+  - neodvisni s končnima disperzijama: $K = 0$
+  - obrat ne velja: oddajnik s štirimi točkami
+- Disperzija vsote
+  - $D(X+Y) = D(X) + D(Y) + 2K(X,Y)$
+  - primer: porabi dveh delov računalnika

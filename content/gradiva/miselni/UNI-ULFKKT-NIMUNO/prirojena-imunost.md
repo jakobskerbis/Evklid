@@ -1,0 +1,35 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Prirojena obramba
+  - receptorji zapisani v genomu
+  - odziv v minutah do urah
+  - prva ovira so epiteliji
+- Receptorji PRR
+  - vežejo PAMP ali DAMP
+  - TLR4 veže LPS, TLR9 DNA s CpG
+  - napaka: »sterilno pomeni varno«
+- Signal v celici
+  - TLR, MyD88, NF-κB
+  - TNF, IL-1β, IL-6
+  - virusi: interferoni tipa I
+- Fagociti
+  - makrofagi, nevtrofilci, dendritične celice
+  - fagosom in lizosom dasta fagolizosom
+  - superoksid, H₂O₂, nato HOCl
+- Kritična koncentracija
+  - $P_k = \frac{g}{k}$
+  - nad njo okužba upada
+  - začetno število bakterij ne odloča
+- Akutno vnetje
+  - rdečina, toplota, oteklina, bolečina
+  - kotaljenje, aktivacija, pritrditev, prehod
+  - sproži ga tudi poškodba brez mikrobov
+- Komplement
+  - klasična, lektinska, alternativna pot
+  - skupni korak je cepitev C3
+  - opsonizacija, vnetje, pora MAC
+- Zaščita lastnih celic
+  - DAF, CD59, faktorja H in I
+  - zanka ugasne pri $R < 1$

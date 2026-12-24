@@ -1,0 +1,28 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Calvinov cikel
+  - stroma: karboksilacija, redukcija, regeneracija RuBP
+  - na $\mathrm{CO_2}$: 3 ATP in 2 NADPH
+  - trije obrati dajo eno triozo za izvoz
+- Svetlobne reakcije
+  - tilakoide: voda, PS II, b₆f, PS I, $\mathrm{NADP^+}$
+  - $\mathrm{O_2}$ nastane iz vode, ne iz $\mathrm{CO_2}$
+  - linearni tok: 8 fotonov na $\mathrm{O_2}$
+- Nastanek ATP
+  - protoni iz lumna tečejo skozi ATP-sintazo
+  - ciklični tok da samo ATP
+- Fotorespiracija
+  - rubisko namesto $\mathrm{CO_2}$ veže $\mathrm{O_2}$
+  - kloroplast, peroksisom, mitohondrij
+  - $A = V_c - 0{,}5\,V_o - R_d$
+- Vročina in suša
+  - $\varphi = \frac{V_o}{V_c}$ naraste
+  - nižja specifičnost, manj $\mathrm{CO_2}$, priprte reže
+- Rastline C4
+  - prostorska ločitev: mezofil in žilni ovoj
+  - 5 ATP na $\mathrm{CO_2}$; koruza, sirek
+- Rastline CAM
+  - časovna ločitev: reže odprte ponoči
+  - opuncija, ananas; varčujejo z vodo

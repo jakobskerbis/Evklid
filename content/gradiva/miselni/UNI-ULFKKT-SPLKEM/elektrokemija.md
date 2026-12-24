@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Galvanski člen
+  - anoda oksidacija, katoda redukcija
+  - elektroni po žici, ioni po mostu
+  - zapis: anoda levo, katoda desno
+- Standardna napetost
+  - $E^\circ = E^\circ_\text{katode} - E^\circ_\text{anode}$
+  - primerjava s standardno vodikovo elektrodo
+  - napaka: potenciale množimo s koeficienti
+- Delo in spontanost
+  - $\Delta_\mathrm{r}G = -zFE$, reverzibilno
+  - $E > 0$: reakcija je spontana
+  - $\Delta_\mathrm{r}S = zF(\partial E/\partial T)_p$
+- Nernstova enačba
+  - $E = E^\circ - \frac{RT}{zF}\ln Q$
+  - koncentracijski člen: $E^\circ = 0$, $E \neq 0$
+  - ravnotežje: $E = 0$, $Q = K$
+- Elektroliza
+  - zunanji vir, $\Delta_\mathrm{r}G > 0$
+  - anoda je pozitivni pol
+  - v raztopini tekmuje voda, natrij le iz taline
+- Prenapetost
+  - elektrolizer potrebuje več kot $1{,}23\,\mathrm{V}$
+  - gorivna celica vrne manj kot $1{,}23\,\mathrm{V}$
+- Faradayev zakon
+  - $n = \frac{\eta_I\,I\,t}{zF}$
+  - isti naboj: masa sorazmerna z $M/z$
+  - napaka: pozabljen $z$ ali čas v urah

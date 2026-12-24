@@ -5,9 +5,9 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Hidrologinja potopi elektrodo v vrtino s podtalnico in z voltmetra prebere, ali nitrat z okoliških njiv presega mejo za pitno vodo. Nevrofiziolog meri napetost na membrani živčne celice in dobi okoli $-89\,\mathrm{mV}$, čeprav celica nima nobene baterije.
+Sanitarna inženirka potopi elektrodo v vrtino s podtalnico in z voltmetra prebere, ali nitrat z okoliških njiv presega mejo za pitno vodo. Biokemik meri napetost na membrani mirujoče mišične celice in dobi skoraj $-90\,\mathrm{mV}$, čeprav celica nima nobene baterije.
 
-Na prvi pogled ju ne druži nič. V resnici oba opazujeta isto: **membrano, ki prepušča samo eno vrsto ionov**, z različnima koncentracijama teh ionov na obeh straneh. Celica ima znotraj približno $140\,\mathrm{mmol/L}$ kalija, zunaj $5\,\mathrm{mmol/L}$. Hidrologinja ima znotraj elektrode znano raztopino nitrata, zunaj podtalnico. Napetost v obeh primerih opiše ista enačba.
+Na prvi pogled ju ne druži nič. V resnici oba opazujeta isto: **membrano, ki prepušča skoraj samo eno vrsto ionov**, z različnima koncentracijama teh ionov na obeh straneh. Celica ima znotraj približno $140\,\mathrm{mmol/L}$ kalija, zunaj $5\,\mathrm{mmol/L}$. Inženirka ima znotraj elektrode znano raztopino nitrata, zunaj podtalnico. Napetost v obeh primerih opiše ista enačba.
 
 Pri spektrometriji je koncentracijo izdala svetloba, tu jo izda napetost. **Elektroanalizne metode** iz napetosti, toka ali naboja določijo, koliko snovi je v raztopini. Najpogostejša med njimi je potenciometrija; vanjo spada vsak pH-meter.
 
@@ -25,7 +25,11 @@ Koncentracija se vsakič *pomnoži* z $10$, napetost pa se vsakič *zmanjša za 
 
 $$E = 20{,}0\,\mathrm{mV} - 59{,}2\,\mathrm{mV} \cdot \log c$$
 
-Podtalnica pokaže $210{,}0\,\mathrm{mV}$. Od tod je $\log c = (20{,}0 - 210{,}0)/59{,}2 = -3{,}209$ in $c = 6{,}17 \cdot 10^{-4}\,\mathrm{mol/L}$. Z molsko maso $62{,}00\,\mathrm{g/mol}$ je to $38{,}3\,\mathrm{mg/L}$, pod mejo $50\,\mathrm{mg/L}$. Nalogo smo rešili, ne da bi vedeli, od kod $59{,}2\,\mathrm{mV}$. To je naslednje vprašanje.
+Podtalnica pokaže $210{,}0\,\mathrm{mV}$. Od tod je
+
+$$\log c = \frac{20{,}0 - 210{,}0}{59{,}2} = -3{,}209$$
+
+in $c = 6{,}17 \cdot 10^{-4}\,\mathrm{mol/L}$. Z molsko maso $62{,}00\,\mathrm{g/mol}$ je to $38{,}3\,\mathrm{mg/L}$, pod mejo $50\,\mathrm{mg/L}$. Nalogo smo rešili, ne da bi vedeli, od kod $59{,}2\,\mathrm{mV}$. To je naslednje vprašanje.
 
 :::premisli
 Kalijeva elektroda se odziva na kation $\mathrm{K^+}$. Napovej: ali njena napetost ob desetkratnem povečanju koncentracije naraste ali pade in približno za koliko?
@@ -87,7 +91,13 @@ V elektrodi je $a_\text{not}$ stalna, zato jo skupaj z referenčnimi potenciali 
 
 $$E = K + \frac{0{,}05916\,\mathrm{V}}{z}\log a$$
 
-Naboj $z$ vključuje predznak: za $\mathrm{NO_3^-}$ in $\mathrm{F^-}$ je $z = -1$ in napetost z aktivnostjo pada, za $\mathrm{Ca^{2+}}$ je korak na dekado le $+29{,}6\,\mathrm{mV}$. Za živčno celico pri $37\,^\circ\mathrm{C}$ ista formula da $61{,}5\,\mathrm{mV}\cdot\log(5/140) = -89\,\mathrm{mV}$: vprašanje iz uvoda je rešeno.
+Naboj $z$ vključuje predznak: za $\mathrm{NO_3^-}$ in $\mathrm{F^-}$ je $z = -1$ in napetost z aktivnostjo pada, za $\mathrm{Ca^{2+}}$ je korak na dekado le $+29{,}6\,\mathrm{mV}$. Za mišično celico pri $37\,^\circ\mathrm{C}$ ista formula da $61{,}5\,\mathrm{mV}\cdot\log(5/140) = -89\,\mathrm{mV}$: vprašanje iz uvoda je rešeno.
+
+Preizkusi na skici: izberi ion, povečaj aktivnost v vzorcu $10$-krat in primerjaj korak napetosti. Začetna točka je nitrat v podtalnici iz 1. točke.
+
+:::skica membrana-elektrode/napetost
+opis: Interaktivna skica. Membrana loči vzorec od notranje raztopine z aktivnostjo 0,001. Začetek je nitrat z aktivnostjo 0,000617, napetost membrane +12,4 mV. Študent izbere nitrat, kalij ali kalcij in spreminja aktivnost v vzorcu; ob desetkratnem povečanju se napetost spremeni za −59,2 mV, +59,2 mV oziroma +29,6 mV.
+:::
 
 | ion | membrana |
 |---|---|
@@ -118,9 +128,10 @@ V kislem nastaja $\mathrm{HF}$, ki ga elektroda ne zazna, zato je rezultat preni
 **8. Kje je potenciometrija med drugimi metodami.**
 
 - **Potenciometrija** meri napetost pri $I \approx 0$ (pH, ISE, titracije).
-- **Kulometrija** meri naboj $Q$. Množina snovi je $Q/(zF)$, kjer je $z$ tu število izmenjanih elektronov (sledovi vode po Karlu Fischerju).
+- **Kulometrija** meri naboj $Q$. Množina snovi je $Q/(nF)$, kjer je $n$ število izmenjanih elektronov (sledovi vode po Karlu Fischerju).
 - **Voltametrija** meri tok v odvisnosti od napetosti (kovine v sledovih).
 - **Konduktometrija** meri prevodnost raztopine (čistost vode).
+
 **Potenciometrična titracija** uporabi elektrodo le za iskanje skoka napetosti. Točna vrednost $K$ tam ni pomembna, zato je natančnejša od neposredne meritve.
 
 ## Rešeni primeri
@@ -139,9 +150,11 @@ $E_\text{ind} = E^\circ + \dfrac{0{,}05916\,\mathrm{V}}{n}\log a$, nato $E_\text
 **Rešitev:**
 
 1. Baker je trdna snov z $a = 1$, zato v logaritmu ostane samo aktivnost ionov: $\log(2{,}5 \cdot 10^{-4}) = -3{,}602$.
-2. $E_\text{ind} = 0{,}340\,\mathrm{V} + 0{,}02958\,\mathrm{V} \cdot (-3{,}602) = 0{,}2335\,\mathrm{V}$.
-3. Voltmeter kaže razliko do referenčne elektrode: $E_\text{člen} = 0{,}2335\,\mathrm{V} - 0{,}197\,\mathrm{V} = 0{,}0365\,\mathrm{V}$.
-4. Odgovor: voltmeter pokaže približno $36\,\mathrm{mV}$.
+2. Naklon za dvakrat nabit ion je $0{,}05916/2 = 0{,}02958$, v voltih na dekado. Potencial žice, v voltih:
+   $$E_\text{ind} = 0{,}340 + 0{,}02958 \cdot (-3{,}602) = 0{,}2335$$
+3. Voltmeter kaže razliko do referenčne elektrode, v voltih:
+   $$E_\text{člen} = 0{,}2335 - 0{,}197 = 0{,}0365$$
+4. Odgovor: voltmeter pokaže približno $36{,}5\,\mathrm{mV}$.
 
 ### Primer 2: pH morske vode
 
@@ -156,9 +169,11 @@ $S = \dfrac{E_2 - E_1}{\text{pH}_2 - \text{pH}_1}$, $\text{pH}_x = \text{pH}_1 +
 
 **Rešitev:**
 
-1. $S = \dfrac{-176{,}7 - (-2{,}1)}{10{,}01 - 7{,}00} = -58{,}01$, torej $-58{,}01\,\mathrm{mV}$ na enoto pH.
+1. Naklon premice skozi točki obeh pufrov, v milivoltih na enoto pH:
+   $$S = \dfrac{-176{,}7 - (-2{,}1)}{10{,}01 - 7{,}00} = -58{,}01$$
 2. Primerjava s teoretičnim naklonom: $58{,}01/59{,}16 = 0{,}981$. Elektroda ima $98\,\%$ teoretičnega odziva; če bi ta padel pod približno $95\,\%$, bi jo očistili ali zamenjali.
-3. Od prvega pufra se premaknemo po premici: $\text{pH}_x = 7{,}00 + \dfrac{-66{,}5 + 2{,}1}{-58{,}01} = 7{,}00 + 1{,}11 = 8{,}11$.
+3. Od prvega pufra se premaknemo po premici:
+   $$\text{pH}_x = 7{,}00 + \dfrac{-66{,}5 + 2{,}1}{-58{,}01} = 7{,}00 + 1{,}11 = 8{,}11$$
 4. Odgovor: pH vzorca je $8{,}11$. Leži med pufroma, zato premice nismo podaljševali čez umerjeno območje.
 
 ### Primer 3 (izpitna raven): fluorid s standardnim dodatkom
@@ -166,7 +181,7 @@ $S = \dfrac{E_2 - E_1}{\text{pH}_2 - \text{pH}_1}$, $\text{pH}_x = \text{pH}_1 +
 $50{,}0\,\mathrm{mL}$ izvirske vode zmešamo s $50{,}0\,\mathrm{mL}$ TISAB. Fluoridna elektroda pokaže $112{,}4\,\mathrm{mV}$. Dodamo $1{,}00\,\mathrm{mL}$ standarda $\mathrm{NaF}$ s koncentracijo $1{,}00 \cdot 10^{-2}\,\mathrm{mol/L}$; napetost pade na $76{,}7\,\mathrm{mV}$. Naklon elektrode je $-58{,}5\,\mathrm{mV}$ na dekado. (a) Kolikšna je masna koncentracija fluorida v vodi ($M = 19{,}00\,\mathrm{g/mol}$)? Meja za pitno vodo je $1{,}5\,\mathrm{mg/L}$. (b) Do katerega pH v merjeni raztopini $\mathrm{OH^-}$ povzroči največ $1\,\%$ napake, če je $K_{\mathrm{F,OH}} = 0{,}10$?
 
 **Podatki:** $V = 100{,}0\,\mathrm{mL}$, $V_\text{s} = 1{,}00\,\mathrm{mL}$, $c_\text{s} = 1{,}00 \cdot 10^{-2}\,\mathrm{mol/L}$, $E_1 = 112{,}4\,\mathrm{mV}$, $E_2 = 76{,}7\,\mathrm{mV}$, $S = -58{,}5\,\mathrm{mV}$, $K_{\mathrm{F,OH}} = 0{,}10$
-**Iščemo:** $\gamma_\mathrm{F}$ v vodi; največji pH
+**Iščemo:** masno koncentracijo fluorida v vodi; največji pH
 
 :::formula
 $E_1 = K + S\log c_x$
@@ -178,11 +193,20 @@ Napaka zaradi $\mathrm{OH^-}$: $K_{\mathrm{F,OH}}\,c(\mathrm{OH^-}) \le 0{,}01\,
 
 **Rešitev:**
 
-1. Enačbi odštejemo, da neznani $K$ odpade, in dobimo razmerje koncentracij: $q = 10^{(E_2-E_1)/S} = 10^{-35{,}7/(-58{,}5)} = 10^{0{,}61026} = 4{,}076$.
-2. Torej je $c_x V + c_\text{s}V_\text{s} = q\,c_x\,(V + V_\text{s})$ in iz tega $c_x = \dfrac{c_\text{s}V_\text{s}}{q\,(V + V_\text{s}) - V}$.
-3. $c_x = \dfrac{1{,}00 \cdot 10^{-2} \cdot 1{,}00}{4{,}076 \cdot 101{,}0 - 100{,}0} = 3{,}21 \cdot 10^{-5}$, v $\mathrm{mol/L}$.
-4. TISAB je vodo razredčil na polovico, zato je v vodi $2 \cdot 3{,}21 \cdot 10^{-5}\,\mathrm{mol/L} = 6{,}42 \cdot 10^{-5}\,\mathrm{mol/L}$, masno $6{,}42 \cdot 10^{-5} \cdot 19{,}00\,\mathrm{g/L} = 1{,}22\,\mathrm{mg/L}$.
-5. (b) $c(\mathrm{OH^-}) \le \dfrac{0{,}01 \cdot 3{,}21 \cdot 10^{-5}}{0{,}10} = 3{,}21 \cdot 10^{-6}$, zato je $\text{pOH} \ge 5{,}49$ in $\text{pH} \le 8{,}51$.
+1. Enačbi odštejemo, da neznani $K$ odpade, in dobimo razmerje koncentracij po dodatku in pred njim:
+   $$q = 10^{(E_2-E_1)/S}$$
+   $$q = 10^{-35{,}7/(-58{,}5)} = 10^{0{,}61026} = 4{,}076$$
+2. Množina po dodatku je $c_x V + c_\text{s}V_\text{s} = q\,c_x\,(V + V_\text{s})$. Izrazimo neznanko:
+   $$c_x = \dfrac{c_\text{s}V_\text{s}}{q\,(V + V_\text{s}) - V}$$
+3. Prostornini v mililitrih se krajšata, rezultat je v $\mathrm{mol/L}$:
+   $$c_x = \dfrac{1{,}00 \cdot 10^{-2} \cdot 1{,}00}{4{,}076 \cdot 101{,}0 - 100{,}0} = 3{,}21 \cdot 10^{-5}$$
+4. TISAB je vodo razredčil na polovico, zato je v vodi dvakrat več, v $\mathrm{mol/L}$:
+   $$2 \cdot 3{,}21 \cdot 10^{-5} = 6{,}42 \cdot 10^{-5}$$
+   Množimo z $M$ in s $1000$, da dobimo $\mathrm{mg/L}$:
+   $$6{,}42 \cdot 10^{-5} \cdot 19{,}00 \cdot 1000 = 1{,}22$$
+5. (b) Iz pogoja za napako dobimo zgornjo mejo, v $\mathrm{mol/L}$:
+   $$c(\mathrm{OH^-}) \le \dfrac{0{,}01 \cdot 3{,}21 \cdot 10^{-5}}{0{,}10} = 3{,}21 \cdot 10^{-6}$$
+   Zato je $\text{pOH} \ge 5{,}49$ in $\text{pH} \le 8{,}51$.
 6. Odgovor: voda vsebuje $1{,}22\,\mathrm{mg/L}$ fluorida, kar je pod mejo. $\mathrm{OH^-}$ ne moti do pH $8{,}5$; TISAB drži pH precej niže.
 
 ### Primer 4 – zdaj ti: kalij v serumu
@@ -199,13 +223,14 @@ $E_x - E_\text{st} = S\log\dfrac{c_x}{c_\text{st}}$
 **Rešitev:**
 
 1. Ker merimo razliko do standarda, konstanta $K$ odpade.
-2. Izrazimo logaritem: $\log\dfrac{c_x}{c_\text{st}} = \dfrac{2{,}9}{61{,}5} = 0{,}0472$.
+2. Izrazimo logaritem:
+   $$\log\dfrac{c_x}{c_\text{st}} = \dfrac{2{,}9}{61{,}5} = 0{,}0472$$
 3. Dokončaj: izračunaj razmerje in $c_x$.
 
 :::premisli
 Kolikšna je koncentracija kalija?
 ---
-$c_x = 4{,}00\,\mathrm{mmol/L} \cdot 10^{0{,}0472} = 4{,}00 \cdot 1{,}115\,\mathrm{mmol/L} = 4{,}46\,\mathrm{mmol/L}$. Vrednost je v običajnem območju (približno $3{,}5$ do $5{,}1\,\mathrm{mmol/L}$). Že $3\,\mathrm{mV}$ pomeni razliko $11\,\%$.
+Razmerje je $10^{0{,}0472} = 1{,}115$, zato je $c_x = 4{,}00 \cdot 1{,}115 = 4{,}46$, v $\mathrm{mmol/L}$. Vrednost je v običajnem območju (približno $3{,}5$ do $5{,}1\,\mathrm{mmol/L}$). Že $3\,\mathrm{mV}$ pomeni razliko $12\,\%$.
 :::
 
 ## Pogoste napake
@@ -251,12 +276,19 @@ Nitratna elektroda pokaže v standardih $1{,}00 \cdot 10^{-4}$ in $1{,}00 \cdot 
 
 **Rešitev:**
 
-1. (a) Med standardoma sta dve dekadi: $S = \dfrac{138{,}0 - 254{,}0}{2} = -58{,}0$, torej $-58{,}0\,\mathrm{mV}$ na dekado.
-2. $K = 254{,}0 - (-58{,}0) \cdot (-4) = 22{,}0$, torej $K = 22{,}0\,\mathrm{mV}$.
-3. (b) Navidezna koncentracija je celoten izraz v logaritmu: $\log c' = \dfrac{200{,}4 - 22{,}0}{-58{,}0} = -3{,}0759$, $c' = 8{,}40 \cdot 10^{-4}\,\mathrm{mol/L}$, to je $52{,}1\,\mathrm{mg/L}$.
-4. Oba iona imata $z = -1$, zato klorid prispeva $5{,}0 \cdot 10^{-3} \cdot 2{,}0 \cdot 10^{-2} = 1{,}0 \cdot 10^{-4}$, v $\mathrm{mol/L}$.
-5. $c = 8{,}40 \cdot 10^{-4}\,\mathrm{mol/L} - 1{,}0 \cdot 10^{-4}\,\mathrm{mol/L} = 7{,}40 \cdot 10^{-4}\,\mathrm{mol/L}$, to je $45{,}9\,\mathrm{mg/L}$.
-6. (c) Napaka $1{,}0\,\mathrm{mV}$ pomnoži $c'$ s faktorjem $10^{1/58{,}0} = 1{,}0405$. Najneugodneje je $c' = 1{,}0405 \cdot 52{,}1\,\mathrm{mg/L} = 54{,}2\,\mathrm{mg/L}$; po odštetju kloridnega prispevka ($6{,}2\,\mathrm{mg/L}$) ostane $48{,}0\,\mathrm{mg/L}$.
+1. (a) Med standardoma sta dve dekadi, zato je naklon v milivoltih na dekado
+   $$S = \dfrac{138{,}0 - 254{,}0}{2} = -58{,}0$$
+2. Konstanto dobimo iz prvega standarda, kjer je $\log c = -4$, v milivoltih:
+   $$K = 254{,}0 - (-58{,}0) \cdot (-4) = 22{,}0$$
+3. (b) Navidezna koncentracija je celoten izraz v logaritmu:
+   $$\log c' = \dfrac{200{,}4 - 22{,}0}{-58{,}0} = -3{,}0759$$
+   Zato je $c' = 8{,}40 \cdot 10^{-4}\,\mathrm{mol/L}$, to je $52{,}1\,\mathrm{mg/L}$.
+4. Oba iona imata $z = -1$, zato klorid prispeva, v $\mathrm{mol/L}$:
+   $$5{,}0 \cdot 10^{-3} \cdot 2{,}0 \cdot 10^{-2} = 1{,}0 \cdot 10^{-4}$$
+5. Ta prispevek odštejemo, v $\mathrm{mol/L}$:
+   $$c = 8{,}40 \cdot 10^{-4} - 1{,}0 \cdot 10^{-4} = 7{,}40 \cdot 10^{-4}$$
+   To je $45{,}9\,\mathrm{mg/L}$.
+6. (c) Napaka $1{,}0\,\mathrm{mV}$ pomnoži $c'$ s faktorjem $10^{1/58{,}0} = 1{,}0405$. Najneugodneje je $c'$ enak $1{,}0405 \cdot 52{,}1 = 54{,}2$, v $\mathrm{mg/L}$; po odštetju kloridnega prispevka ($6{,}2\,\mathrm{mg/L}$) ostane $48{,}0\,\mathrm{mg/L}$.
 7. Odgovor: navidezno je nitrata $52{,}1\,\mathrm{mg/L}$, v resnici $45{,}9\,\mathrm{mg/L}$. Glede na navedeno negotovost napetosti meja ni presežena, rezerva pa je majhna. Upoštevati bi morali še negotovost $K_{ij}$, zato bi rezultat potrdili z ionsko kromatografijo.
 
 ### Naloga 2
@@ -265,10 +297,15 @@ Izpelji, kako je potencial elektrode $\mathrm{Ag/AgCl}$ odvisen od aktivnosti kl
 
 **Rešitev:**
 
-1. Srebro je v ravnotežju s sledovi $\mathrm{Ag^+}$: $E = E^\circ(\mathrm{Ag^+/Ag}) + 0{,}05916\,\mathrm{V}\cdot\log a(\mathrm{Ag^+})$.
+1. Srebro je v ravnotežju s sledovi $\mathrm{Ag^+}$. Pišimo $s = 0{,}05916\,\mathrm{V}$ in $E^\circ_\mathrm{Ag} = E^\circ(\mathrm{Ag^+/Ag})$:
+   $$E = E^\circ_\mathrm{Ag} + s\log a(\mathrm{Ag^+})$$
 2. Raztopina je nasičena z $\mathrm{AgCl}$, zato je $a(\mathrm{Ag^+}) = K_\text{sp}/a(\mathrm{Cl^-})$.
-3. Vstavimo: $E = E^\circ(\mathrm{Ag^+/Ag}) + 0{,}05916\,\mathrm{V}\cdot\log K_\text{sp} - 0{,}05916\,\mathrm{V}\cdot\log a(\mathrm{Cl^-})$. Prva dva člena sta skupaj $E^\circ(\mathrm{AgCl/Ag})$, ker pri $a(\mathrm{Cl^-}) = 1$ zadnji člen odpade.
-4. $\log K_\text{sp} = \dfrac{0{,}2223 - 0{,}7996}{0{,}05916} = -9{,}758$, torej $K_\text{sp} = 1{,}7 \cdot 10^{-10}$.
+3. Vstavimo:
+   $$E = E^\circ_\mathrm{Ag} + s\log K_\text{sp} - s\log a(\mathrm{Cl^-})$$
+   Prva dva člena sta skupaj $E^\circ(\mathrm{AgCl/Ag})$, ker pri $a(\mathrm{Cl^-}) = 1$ zadnji člen odpade.
+4. Iz enakosti $E^\circ(\mathrm{AgCl/Ag}) = E^\circ_\mathrm{Ag} + s\log K_\text{sp}$ izrazimo topnostni produkt:
+   $$\log K_\text{sp} = \dfrac{0{,}2223 - 0{,}7996}{0{,}05916} = -9{,}758$$
+   Torej je $K_\text{sp} = 1{,}7 \cdot 10^{-10}$.
 5. Kot referenčna je primerna, ker v nasičenem $\mathrm{KCl}$ s trdnim $\mathrm{KCl}$ in $\mathrm{AgCl}$ aktivnost klorida ostane stalna tudi ob majhnem toku ali izhlapevanju: presežek trdne soli jo popravi. Reakcija je poleg tega hitra in povratna.
 
 ### Naloga 3
@@ -277,19 +314,32 @@ Izpelji zvezo med napako napetosti $\Delta E$ in relativno napako koncentracije 
 
 **Rešitev:**
 
-1. Iz $E = K + \dfrac{RT}{zF}\ln c$ z odvajanjem dobimo $\dfrac{\mathrm{d}E}{\mathrm{d}c} = \dfrac{RT}{zF}\cdot\dfrac{1}{c}$.
-2. Za majhne napake je $\dfrac{\Delta c}{c} = \dfrac{zF}{RT}\,\Delta E$. Relativna napaka ni odvisna od koncentracije.
-3. Pri $25\,^\circ\mathrm{C}$ in $\Delta E = 1\,\mathrm{mV}$ je $\dfrac{\ln 10}{59{,}16} = 0{,}0389$: $3{,}9\,\%$ za enkrat in $7{,}8\,\%$ za dvakrat nabit ion.
+1. Odvajamo zvezo $E = K + \frac{RT}{zF}\ln c$ po koncentraciji:
+   $$\dfrac{\mathrm{d}E}{\mathrm{d}c} = \dfrac{RT}{zF}\cdot\dfrac{1}{c}$$
+2. Za majhne napake odvod nadomestimo s kvocientom:
+   $$\dfrac{\Delta c}{c} = \dfrac{zF}{RT}\,\Delta E$$
+   Relativna napaka ni odvisna od koncentracije.
+3. Pri $25\,^\circ\mathrm{C}$ in $\Delta E = 1\,\mathrm{mV}$ relativna napaka
+   $$\dfrac{\ln 10}{59{,}16} = 0{,}0389$$
+   To je $3{,}9\,\%$ za enkrat in $7{,}8\,\%$ za dvakrat nabit ion.
 4. Za $0{,}1\,\%$ bi pri $|z| = 1$ potrebovali $\Delta E \approx 0{,}1/3{,}89 = 0{,}026\,\mathrm{mV}$. Že nihanje difuzijskega potenciala je precej večje.
 5. Odgovor: neposredna metoda za to ni primerna; uporabimo potenciometrično titracijo, kjer je pomembna prostornina ob skoku napetosti, ne njena točna vrednost.
 
 ## Drugače: Z analogijo
 
-Predstavljaj si dvorano in hodnik, med njima pa vrtljiva vrata, skozi katera smejo le ljudje v modrih majicah. V dvorani jih je veliko, na hodniku malo, zato jih na začetku več odide kot pride. Vsak odnese s seboj »naboj«, zato se med prostoroma kopiči privlak, ki jih vleče nazaj. Ko privlak ravno uravnoteži gnečo, je tokov v obe smeri enako.
+Predstavljaj si dvorano in hodnik, med njima pa vrtljiva vrata, skozi katera smejo le ljudje v modrih majicah. V dvorani jih je veliko, na hodniku malo, zato jih na začetku več odide kot pride. Vsak odnese s seboj »naboj«, zato se med prostoroma kopiči privlak, ki jih vleče nazaj. Ko privlak ravno uravnoteži gnečo, sta tokova v obe smeri enaka.
 
 Privlak je napetost, gneča je aktivnost. Za desetkrat večje razmerje gneče je potreben vedno enak dodaten privlak, ne desetkrat večji. Če vsak nosi dvojni naboj, za isto ravnotežje zadošča polovična napetost: to je delitev z $z$. Vratar, ki včasih spusti skozi temno vijolično majico, je selektivnostni koeficient.
 
 Analogija odpove pri številu prehodov: v resnici membrano prestopi tako malo ionov, da se koncentraciji merljivo ne spremenita.
+
+## Drugače: Uporaba v stroki
+
+- **Klinični laboratorij.** Analizator krvi ima v pretočni celici ISE za $\mathrm{Na^+}$, $\mathrm{K^+}$, $\mathrm{Ca^{2+}}$ in $\mathrm{Cl^-}$ ter stekleno elektrodo za pH. Kalcijeva zazna samo prosti $\mathrm{Ca^{2+}}$, ne tistega na albuminu. To je prednost, ker fiziološko deluje prav prosti ion.
+- **Farmacija.** Vsebnost učinkovine, ki je šibka baza ali kislina, določijo s potenciometrično titracijo. Barvni indikator bi v obarvani ali nevodni raztopini odpovedal. Vodo v prašku izmerijo po Karlu Fischerju.
+- **Živilstvo.** V siru in mesninah določijo sol s titracijo klorida z $\mathrm{AgNO_3}$ in srebrovo elektrodo, pri fermentaciji jogurta pa pH spremljajo neprekinjeno.
+- **Nadzor vode in okolja.** Fluorid in amonij merijo z ISE na terenu, brez drage opreme. Kadar je vrednost blizu mejne, rezultat potrdijo v laboratoriju z ionsko kromatografijo (Naloga 1).
+- **Kemijska industrija.** Elektroda pH je del krmiljenja nevtralizacije odpadne vode. Ker se zveza $E(\text{pH})$ s časom premika, jo v obratu redno umerjajo s pufri.
 
 ## Drugače: Bolj natančno
 
@@ -328,10 +378,11 @@ Analogija odpove pri številu prehodov: v resnici membrano prestopi tako malo io
 :::risba graf
 opis: Umeritvena premica kalcijeve elektrode. Vodoravno je logaritem koncentracije v mol/L od −5 do −1, navpično napetost v mV. Premica narašča; pri napetosti 125 mV ima točko z vodoravno koordinato −2,5.
 x: -5 .. -1 | 0,5 | log c
-y: 40 .. 180 | 20 | E [mV]
+y: 40 .. 180 | 20 | E
 f: 28*x + 195 | modra
 črta: -5; 125 -> -2,5; 125 -> -2,5; 40 | siva | črtkano
 točka: -2,5; 125 | 125 mV | nad levo
+podnapis: Napetost E je v mV, koncentracija c v mol/L.
 :::
 = 3,2 mmol/L | 0,1
 ~ 2,5 | To je velikost logaritma, ne koncentracija. Izračunaj $10^{-2{,}5}$.
@@ -363,6 +414,8 @@ a_i, a_j | aktivnost merjenega oziroma motilnega iona | | –
 \varphi_\text{zun}, \varphi_\text{not} | električni potencial zunaj oziroma znotraj membrane | | V
 K | konstanta elektrode, določena z umeritvijo | | V
 S | naklon elektrode na dekado | S = \frac{RT\ln 10}{zF} | V
+q | razmerje koncentracij po dodatku standarda in pred njim | q = 10^{(E_2 - E_1)/S} | –
+s | faktor pred desetiškim logaritmom pri 25 °C (Naloga 2) | | V | 0,05916 V
 K_{ij} | selektivnostni koeficient za motilni ion j | | – | manjši pomeni manj motenj
 K_{\mathrm{F,OH}} | selektivnostni koeficient fluoridne elektrode za $\mathrm{OH^-}$ | | –
 c | množinska koncentracija merjenega iona | | mol/L

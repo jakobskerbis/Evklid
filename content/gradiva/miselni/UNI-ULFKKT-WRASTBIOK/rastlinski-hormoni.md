@@ -1,0 +1,33 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Rastlinski hormon
+  - majhna molekula, nizka koncentracija, receptor
+  - učinek odvisen od tkiva in razmerja
+- Avksin IAA
+  - predhodnik je triptofan
+  - kisla rast: protoni zrahljajo steno
+  - optimum korenine je nižji od stebla
+- Ionska past
+  - HA vstopi, anion ostane
+  - PIN določi smer toka
+  - pH $5{,}5$ in $7{,}0$: $27$-krat več znotraj
+- Citokinini
+  - derivati adenina, npr. zeatin
+  - delitev celic, zadržano staranje
+  - veliko citokinina: poganjki; veliko avksina: korenine
+- Giberelini
+  - GID1 sproži razgradnjo DELLA
+  - dolgi členki, kalitev, α-amilaza
+- Abscizinska kislina
+  - nastane iz karotenoidov
+  - depolarizacija, izguba kalija, zaprta reža
+  - napaka: »odmeče liste«
+- Etilen
+  - metionin, SAM, ACC, etilen
+  - vezava izklopi receptor ETR1
+  - avtokataliza pri klimakterijskih plodovih
+- Skupni vzorec
+  - hormon pogosto odstrani zavoro
+  - kalitev: GA proti ABA

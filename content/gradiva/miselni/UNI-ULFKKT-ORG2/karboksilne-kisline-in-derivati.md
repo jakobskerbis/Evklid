@@ -1,0 +1,33 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Derivati kislin
+  - skupni del je acil $\mathrm{R{-}CO{-}}$
+  - klorid, anhidrid, ester, amid, nitril
+  - hidroliza vse vrne v kislino
+- Nukleofilna acilna substitucija
+  - adicija, tetraedrični intermediat, eliminacija
+  - napaka: »izrine kot pri $\mathrm{S_N2}$«
+  - aldehid nima skupine, ki bi izstopila
+- Lestvica reaktivnosti
+  - klorid > anhidrid > tioester > ester > amid
+  - izstopi šibkejša baza
+  - resonanca z dušikom amid stabilizira
+- Karboksilne kisline
+  - $\text{p}K_\text{a} \approx 5$, naboj na dveh kisikih
+  - priprava: oksidacija, $\mathrm{RMgX + CO_2}$, nitril
+- Fischerjevo zaestrenje
+  - $K \approx 4$, enake množine: $x = 2/3$
+  - prebitek ali odvzem vode poveča izkoristek
+  - napaka: »več katalizatorja, več estra«
+- Umiljenje
+  - nepovratno, en $\mathrm{OH^-}$ na estrsko skupino
+  - maščoba porabi $3\,\mathrm{NaOH}$
+- Amidi
+  - ravninski, nebazični, slabo reaktivni
+  - klorid potrebuje $2$ ekvivalenta amina
+  - kislina in amin na hladnem: sol
+- Hidridi in Grignard
+  - ester z $2\,\mathrm{RMgX}$: terciarni alkohol
+  - $\mathrm{LiAlH_4}$: ester v alkohol, amid v amin

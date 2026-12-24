@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Zaprti in odprti sistem
+  - zaprti izmenjuje samo energijo
+  - odprti izmenjuje tudi snov
+- Pretočno delo
+  - snov v cevi potiska snov pred seboj
+  - $p/\rho$ na kilogram
+- Entalpija toka
+  - $h = u + p/\rho$
+  - $\dot H = \dot m h$ v vatih
+  - napaka: pretočno delo prištejemo še enkrat
+- Stacionarna bilanca
+  - $\Phi + P = \sum_{\mathrm{izst}} \dot m h - \sum_{\mathrm{vst}} \dot m h$
+  - prejeto je pozitivno
+  - pri turbini preveri kinetično energijo
+- Referenčno stanje
+  - isto za isto snov v vseh tokovih
+  - segrevanje $c_p\,\Delta T$, izparevanje $h_\mathrm{izp}$
+- Posebni primeri
+  - dušilni ventil ohranja entalpijo
+  - mešalnik da tehtano povprečje
+- Polnjenje jeklenke
+  - ni stacionarno
+  - $T_2 = \kappa T_1$, temperatura v kelvinih

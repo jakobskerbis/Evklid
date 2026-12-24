@@ -1,0 +1,25 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Dijkstrov algoritem
+  - zapri vozlišče z najmanjšim $D$
+  - $D(v) = \min\{D(v), D(u) + w(uv)\}$
+  - le za uteži $w \ge 0$
+- Negativne uteži
+  - Bellman-Ford v $|V| - 1$ krogih
+  - sprememba v krogu $|V|$ pomeni negativen cikel
+- Najcenejše vpeto drevo
+  - $|V| - 1$ povezav, brez ciklov
+  - ne vsebuje nujno najkrajših poti
+- Kruskal in Prim
+  - Kruskal dodaja najcenejše brez cikla
+  - Prim širi eno drevo
+- Izrek o prerezu
+  - najcenejša povezava čez prerez je varna
+- Pretok
+  - $0 \le f(uv) \le c(uv)$ in ohranitev
+  - povečujoča pot sme uporabiti povezave nazaj
+- Najmanjši prerez
+  - $\max |f| = \min c(S, T)$
+  - štejejo le povezave iz $S$ v $T$
