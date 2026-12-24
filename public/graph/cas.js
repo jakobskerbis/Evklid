@@ -971,6 +971,41 @@ export function exactRationalIn(L, Rn, scope, v, ms = LIVE_MS) {
 }
 
 /**
+ * Imenovalci izraza L − R (AUDIT-271, ponovni pregled): če je izraz racionalen v v z racionalnimi koeficienti, seznam
+ * imenovalcev z v (koeficienti od najvišje potence kot pri exactPolyIn; tudi notranji, npr. 1/(1/x)), sicer null.
+ * Ničle imenovalcev niso v definicijskem območju izvirnega izraza, drugih polov racionalni izraz nima: o izključitvi
+ * točk tako odloča domena, ne številska rast (1/(1 + (10⁹x)²) pri 0 ni pol, 1/(x − 123)² pri 123 je).
+ */
+export function imenovalciIn(L, Rn, scope, v, ms = LIVE_MS) {
+  const saved = deadline;
+  try {
+    deadline = Date.now() + ms;
+    return withLimit(10n ** 400n, () => {
+      const ctx = { scope, dens: [], dec: false };
+      const a = rat(L, ctx);
+      const b = rat(Rn, ctx);
+      const dens = [a.d, b.d, ...ctx.dens].filter((d) => !d.isConst());
+      if ([a.n, b.n, ...dens].some((d) => d.vars().some((w) => w !== v))) return null;
+      return dens.map((D) => {
+        const deg = D.degree(v);
+        if (deg > 60) throw new Error("stopnja");
+        const out = [];
+        for (let k = deg; k >= 0; k--) {
+          const c = coefIn(D, v, k);
+          const q = c.zero ? Q.ZERO : c.constValue();
+          out.push({ n: q.n, d: q.d });
+        }
+        return out;
+      });
+    });
+  } catch {
+    return null;
+  } finally {
+    deadline = saved;
+  }
+}
+
+/**
  * Kot exactPolyIn, a s π in e kot simboloma: L − R ∈ ℚ[π, e][v]. Vrne koeficiente od najvišje potence, vsak kot
  * seznam členov [{ n, d, pi, e }] (n/d·π^pi·e^e), ali null. Za AUDIT-044 (toolscore polyRootsSym).
  */

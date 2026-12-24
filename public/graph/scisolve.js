@@ -1,6 +1,7 @@
 import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
 import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
+import { brezTock, nicleObTocnemPolu, poliImenovalcev } from "./domena-polov.js"; // poli racionalnih izrazov iz domene (AUDIT-271)
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -979,7 +980,7 @@ const CMP_OK = { "<": (d) => d < 0, ">": (d) => d > 0, "<=": (d) => d <= 0, ">="
  * pairs: [[L, R], …] (strani verige a < b ≤ c …), ops: primerjave med njimi.
  * period: rešujemo samo na [0, period) (trigonometrične neenačbe), sicer na vsej realni osi.
  */
-function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
+function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
   const Fs = pairs.map(([L, R]) => (x) => L(x) - R(x));
   const LO = period ? 0 : -Infinity;
   const HI = period || Infinity;
@@ -1000,12 +1001,15 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
         if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) pts.push(clean(re));
       }
     if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
+    else if (dom) pts.push(...criticalPoints(F, -RANGE, RANGE, SAMPLES), ...farPoints(F, RANGE)); // racionalen: poli iz domene (spodaj)
     else {
       const near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }
   }
+  const obPolu = new Set(dom ? dom.poli.flatMap((p) => (poles.push(p), Fs.flatMap((F, i) => nicleObTocnemPolu(F, p, dom.poli).map((z) => (zeros[i].push(z), z))))) : []); // tudi ±10⁻⁸ ob polu 0
+  pts.push(...poles, ...[...obPolu].filter((z) => !pts.some((x) => Math.abs(x - z) <= 1e-12 * Math.abs(z)))); // mreža je ničlo že našla
   const exactAll = !period && pairs.every((_, i) => rootLists[i]);
   // meja goste mreže (±RANGE) ni kritična točka, če tam ni ničle ne menjave predznaka (e^x > 0 se ne razdeli pri −100)
   const realPoint = (x) =>
@@ -1017,10 +1021,10 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return y === 0 || typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || Math.sign(a) !== Math.sign(b);
     });
   pts = pts
-    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
+    .map((x) => (obPolu.has(x) ? x : poles.find((p) => near(p, x, 1e-12)) ?? x)).filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
     .filter((x) => x > LO && x < HI && !(period && near(x, HI, 1e-9)))
     .sort((a, b) => a - b)
-    .filter((x, i, a) => i === 0 || (exactAll ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
+    .filter((x, i, a) => i === 0 || (exactAll || [x, a[i - 1]].some((y) => obPolu.has(y) || poles.includes(y)) ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
   // V točki (ničla, pol, rob definicijskega območja) je razlika strani lahko 1e-16 namesto 0
   // in tan(90°) je 1,6·10^16 namesto pola: ničlo zaokrožimo na 0, pol ni rešitev.
   const test = (x, point) => {
@@ -1071,7 +1075,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
   }
   if (cur) out.push(cur);
   // interval brez širine ((a; a) ali skoraj) ni rešitev; točka {a} je le, če je zaprta
-  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)));
+  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)) || (((poles.includes(r.lo) && obPolu.has(r.hi)) || (obPolu.has(r.lo) && poles.includes(r.hi))) && r.hi > r.lo)); // pas ob polu: 1/x > 10¹⁶
   // velja na vsej periodi → velja za vsak x
   if (period && out.length === 1 && out[0].lo === LO && out[0].loIn && out[0].hi === HI) out = [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }];
   return { kind: "ineq", v, intervals: out };
@@ -1083,7 +1087,7 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
   const end = (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
-  const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo, i.loQ)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo, i.loQ)}${comma ? ";\\," : ",\\,"}${end(i.hi, i.hiQ)}${i.hiIn ? "]" : ")"}`);
+  const one = (i, k) => { const dolg = [I[k - 1]?.hi, i.lo, i.hi, I[k + 1]?.lo].some((x, j, a) => j && x !== undefined && a[j - 1] !== undefined && x !== a[j - 1] && end(x) === end(a[j - 1])); const e12 = (x, q) => (dolg && Number.isFinite(x) ? decTex(x, comma, mode, 12) : end(x, q)); const [l, h] = [e12(i.lo, i.loQ), e12(i.hi, i.hiQ)]; return i.lo === i.hi ? `\\{${l}\\}` : `${i.loIn ? "[" : "("}${l}${comma ? ";\\," : ",\\,"}${h}${i.hiIn ? "]" : ")"}`; }; // pas ob polu 5 ± 10⁻⁸ ni (5; 5)
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";
   if (I.length === 1 && I[0].lo !== I[0].hi) {
@@ -1617,8 +1621,8 @@ export function analyze(text, env = {}) {
           const op = ast.ops[0];
           const cond = holds && id.cond ? { cond: id.cond } : {};
           if (op === "=") return holds ? { kind: "solve", v, all: true, roots: [], complex: [], ...cond, tex, plot } : { kind: "solve", v, none: true, roots: [], complex: [], tex, plot };
-          // a ≤ a velja povsod v definicijskem območju, a < a nikjer
-          return { kind: "ineq", v, intervals: holds ? [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }] : [], ...cond, tex, plot };
+          const pd = holds ? poliImenovalcev(ast.terms, v, scope)?.poli : null; // a ≤ a velja povsod v območju, a < a nikjer; racionalna: območje so izločene točke, ne pogoj (AUDIT-271)
+          return { kind: "ineq", v, intervals: holds ? brezTock([{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }], pd) : [], ...(pd?.length ? {} : cond), tex, plot };
         }
         if (ast.ops.length === 1 && ast.ops[0] === "=") {
           const L = fnOf(ast.terms[0], v);
@@ -1638,7 +1642,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists, periodic ? null : poliImenovalcev(ast.terms, v, scope));
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }
