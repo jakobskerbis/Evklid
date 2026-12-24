@@ -39,7 +39,7 @@ $3$ ure so $9$ podvojitev, zato je celic $1000 \cdot 2^9 = 512\,000$. S prištev
 
 $$N = N_0 \cdot 2^n, \qquad n = \frac{t}{g}.$$
 
-*Izpeljava.* Po vsaki generaciji iz vsake celice nastaneta dve, zato je $N_k = 2N_{k-1}$. Po $n$ generacijah je $N_n = 2 \cdot 2 \cdots 2 \cdot N_0 = 2^n N_0$. Celice v kulturi se ne delijo hkrati, zato število raste zvezno in se v vsakem intervalu dolžine $g$ podvoji; enačba zato velja tudi za necele $n = t/g$.
+*Izpeljava.* Po vsaki generaciji iz vsake celice nastaneta dve, zato je $N_k = 2N_{k-1}$. Po $n$ generacijah je $N_n = 2 \cdot 2 \cdots 2 \cdot N_0 = 2^n N_0$. Celice v kulturi se ne delijo hkrati, zato število raste zvezno in s stalno specifično hitrostjo ter se v vsakem intervalu dolžine $g$ podvoji; enačba zato velja tudi za necele $n = t/g$.
 
 Pogosto poznamo $N_0$ in $N$, iščemo pa $g$. Takrat enačbo logaritmiramo z desetiškim logaritmom ($\log = \log_{10}$, zato $\log 2 \approx 0{,}301$): $\log N = \log N_0 + n \log 2$, torej
 
@@ -112,7 +112,7 @@ $n = \dfrac{t}{g}$, $N = N_0 \cdot 2^n$
 
 **Rešitev:**
 
-1. Število generacij: $n = \dfrac{120\,\mathrm{min}}{20\,\mathrm{min}} = 6$.
+1. Število generacij: $n = \dfrac{120\,\mathrm{min}}{20\,\mathrm{min}} \approx 6$.
 2. Celice se v vsaki generaciji podvojijo: $2^6 = 64$.
 3. $N = 500 \cdot 64 = 32\,000$.
 4. Odgovor: po dveh urah je v kulturi $32\,000$ celic.
@@ -130,9 +130,9 @@ $n = \dfrac{\log N - \log N_0}{\log 2}$, $g = \dfrac{t}{n}$
 
 **Rešitev:**
 
-1. Logaritma: $\log N = 6{,}107$ in $\log N_0 = 4{,}301$.
+1. Logaritma: $\log N \approx 6{,}107$ in $\log N_0 \approx 4{,}301$.
 2. Razlika: $6{,}107 - 4{,}301 = 1{,}806$.
-3. Število generacij: $n = \dfrac{1{,}806}{0{,}301} = 6$.
+3. Število generacij: $n = \dfrac{1{,}806}{0{,}301} \approx 6$.
 4. Preverba brez logaritmov: $\dfrac{1{,}28 \cdot 10^{6}}{2{,}0 \cdot 10^{4}} = 64 = 2^6$, torej res $6$ podvojitev.
 5. $g = \dfrac{240\,\mathrm{min}}{6} = 40\,\mathrm{min}$.
 6. Odgovor: generacijski čas je $40\,\mathrm{min}$.
@@ -175,7 +175,7 @@ $n = \dfrac{\log N - \log N_0}{\log 2}$, $t = n \cdot g$
 
 **Rešitev:**
 
-1. Logaritma sta okrogla: $\log N - \log N_0 = 9 - 3 = 6$.
+1. Logaritma sta okrogla: $\log N - \log N_0 = 9 - 3 \approx 6$.
 2. Sam izračunaj število generacij in iz njega čas, nato preveri:
 
 :::premisli
@@ -220,7 +220,7 @@ Bučko z gojiščem ob $6.00$ nacepimo tako, da je v njej $2{,}0 \cdot 10^{5}$ C
 
 1. Ob $9.00$: $N_1 = \dfrac{52}{0{,}1 \cdot 10^{-4}} = 5{,}2 \cdot 10^{6}$ CFU/mL.
 2. Ob $12.00$: $N_2 = \dfrac{133}{0{,}1 \cdot 10^{-6}} = 1{,}33 \cdot 10^{9}$ CFU/mL. Obe plošči imata med $30$ in $300$ kolonij, zato sta štetji veljavni.
-3. Število generacij: $\log N_2 - \log N_1 = 9{,}124 - 6{,}716 = 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} = 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.
+3. Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 \approx 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.
 4. Generacijski čas: $g = \dfrac{180\,\mathrm{min}}{8} = 22{,}5\,\mathrm{min}$, to je $0{,}375\,\mathrm{h}$.
 5. $\mu = \dfrac{\ln 2}{g} = \dfrac{0{,}693}{0{,}375\,\mathrm{h}} \approx 1{,}85\,\mathrm{h^{-1}}$.
 6. Lag faza: premica eksponentne faze, podaljšana nazaj, doseže $N_0 = 2{,}0 \cdot 10^{5}$ toliko generacij pred $9.00$, kolikor je $n_0 = \dfrac{\log (5{,}2 \cdot 10^{6}) - \log (2{,}0 \cdot 10^{5})}{\log 2} = \dfrac{1{,}415}{0{,}301} \approx 4{,}70$.

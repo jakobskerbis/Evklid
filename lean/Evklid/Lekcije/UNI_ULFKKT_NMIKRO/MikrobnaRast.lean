@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NMIKRO/mikrobna-rast.md
-sha256: 32cdb3a110e91ab726c20569de9db7cc83b70ef5b995a1f4d2ba48db87fa0556
+sha256: 7e9fd28b813b52926b8d484da94632f6785d9dab501b4479b6ab1ca8a8ff91ac
 Model: število celic N(t) je pozitivna realna funkcija časa (kot v lekciji: »število raste zvezno«), časi so realna števila v minutah (razen kjer piše h), koncentracije
 v celicah na mL ali na g; enote so izpuščene. Eksponentna rast (`Rast`) je zakon modela: specifična hitrost rasti je ves čas enaka (N' = μN z istim μ) in N(g) = 2N(0); obrazec
 N = N₀·2^(t/g), generacijski čas iz dveh meritev in μ = ln 2/g so iz njega izpeljani. `Kultura` ima pred eksponentno fazo še lag fazo s stalnim številom celic. Štetje kolonij: vsaka
@@ -411,7 +411,7 @@ example := primer2_obrazca (zgled (g := 20) (N₀ := 1000) (by norm_num) (by nor
 
 /-- Primer 2, korak 1: logaritma obeh meritev, zaokrožena na tri decimalke.
 trditev: UNI-ULFKKT-NMIKRO/mikrobna-rast#primer2-logaritma
-besedilo: »Logaritma: $\log N = 6{,}107$ in $\log N_0 = 4{,}301$.« -/
+besedilo: »Logaritma: $\log N \approx 6{,}107$ in $\log N_0 \approx 4{,}301$.« -/
 theorem primer2_logaritma : |lg (1.28 * 10 ^ 6) - 6.107| < 0.0005 ∧ |lg (2.0 * 10 ^ 4) - 4.301| < 0.0005 :=
   ⟨lgt 28 121 171 739 (by norm_num), lgt 103 73 443 314 (by norm_num)⟩
 
@@ -692,7 +692,7 @@ theorem lg26 : 1.41492 < lg (5.2 * 10 ^ 6) - lg (2.0 * 10 ^ 5) ∧ lg (5.2 * 10 
 
 /-- Naloga 1, korak 3: logaritma, razlika, število generacij (zaokroženo in točno) ter razmerje.
 trditev: UNI-ULFKKT-NMIKRO/mikrobna-rast#naloga1-generacije
-besedilo: »Število generacij: $\log N_2 - \log N_1 = 9{,}124 - 6{,}716 = 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} = 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.« -/
+besedilo: »Število generacij: $\log N_2 - \log N_1 \approx 9{,}124 - 6{,}716 \approx 2{,}408$, $n = \dfrac{2{,}408}{0{,}301} \approx 8{,}0$. Preverba: $N_2/N_1 \approx 256 = 2^{8}$.« -/
 theorem naloga1_generacije : |lg (1.33 * 10 ^ 9) - 9.124| < 0.0005 ∧ |lg (5.2 * 10 ^ 6) - 6.716| < 0.0005 ∧ (9.124 - 6.716 : ℝ) = 2.408 ∧
     |lg (1.33 * 10 ^ 9) - lg (5.2 * 10 ^ 6) - 2.408| < 0.0005 ∧ (2.408 / 0.301 : ℝ) = 8.0 ∧ |(lg (1.33 * 10 ^ 9) - lg (5.2 * 10 ^ 6)) / lg 2 - 8| < 0.05 ∧
     |1.33 * 10 ^ 9 / (5.2 * 10 ^ 6) - 256| < (0.5 : ℝ) ∧ (256 : ℝ) = 2 ^ 8 := by

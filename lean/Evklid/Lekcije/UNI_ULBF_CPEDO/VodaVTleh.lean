@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULBF-CPEDO/voda-v-tleh.md
-sha256: 7ded6b172ea9d3c6b3bcc84386de021ae73c07662da820e813843df57c682627
+sha256: 0cabe31f9031935c6546d6c312ba6548a688425e2ba50877ff459bbac1f6992e
 Model: vodni potenciali so realna števila v Pa (1 kPa = 1000 Pa), deleži so števila med 0 in 1 (kjer piše %, stotine), debeline plasti v mm (kjer piše m, v metrih), volumske gostote v
 g/cm³, koncentracije v mol/m³. Zakoni modela so: višina vodnega stolpca iz |Ψ| = ρgh z ρ = 1000 kg/m³ in g = 9,81 m/s², van 't Hoffova enačba Ψ_o = −icRT z R = 8,314 J/(mol K) in i = 2
 za NaCl, skupni potencial kot vsota delov, voda teče od višjega k nižjemu skupnemu potencialu (`Tece`). Zaloga vode v plasti je prostornina vode na površino. »≈« so meje na pol
@@ -256,7 +256,7 @@ example := (primer4_izid 40).2.2 (by norm_num)
 
 /-- Masni delež v obrazcu za RDV da premalo vode natanko tedaj, ko je volumska gostota tal večja od gostote vode (v lekciji 1,35–1,5 g/cm³); pri podatkih primera 2 je 56 mm namesto 78,4 mm.
 trditev: UNI-ULBF-CPEDO/voda-v-tleh#napaka-masni-delez
-besedilo: »Če vstaviš $w = 25\,\%$ neposredno v formulo za RDV, dobiš premalo vode. Najprej pomnoži z volumsko gostoto tal.« -/
+besedilo: »Če vstaviš $w = 25\,\%$ neposredno v formulo za RDV, dobiš pri tleh z volumsko gostoto nad $1\,\mathrm{g/cm^3}$ premalo vode. Najprej pomnoži z volumsko gostoto tal.« -/
 theorem napaka_masni_delez (wpk wtv ρv z : ℝ) (hw : wtv < wpk) (hz : 0 < z) : (rdv wpk wtv z < rdv (teta wpk ρv) (teta wtv ρv) z ↔ 1 < ρv) ∧
     rdv 0.25 0.11 400 = 56 ∧ rdv 0.25 0.11 400 < rdv (teta 0.25 1.4) (teta 0.11 1.4) 400 := by
   refine ⟨?_, by norm_num [rdv], by norm_num [rdv, teta]⟩

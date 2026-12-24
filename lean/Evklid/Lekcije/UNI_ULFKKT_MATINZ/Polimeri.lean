@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MATINZ/polimeri.md
-sha256: ef2b0271f914a7221851738ea887d2d52f2ebeb70480ab6894fc44b8a0b836cf
+sha256: f7a3808c7e79c485f64032ceca933e118797db41d8fab548bb5f496a4d9af3a0
 Model: vzorec polimera je končna množica razredov verig; N i > 0 je število (ali množina) verig, M i > 0 njihova molska masa (`Vzorec`); deleža x, w in povprečji Mn, Mw so definirani kot v
 lekciji. Molske mase so vsote po atomih enote (g/mol). Kristaliničnost izhaja iz seštevanja prostornin obeh faz. Guma: prosta energija idealnega zamreženega elastomera na enoto prostornine
 (`energija`) je −T-krat entropija verig, −R/2·(tr FᵀF − 3) na mol verig, ρ/M_c molov verig na prostornino; napetosti sta odvoda te energije po strigu in raztezku. Stena cevi je kolobar
@@ -626,7 +626,7 @@ theorem naloga_1_modula : (20 : ℝ) + 273.15 = 293.15 ∧ G20 = 920 * 8.314 * 2
 
 /-- Napetost pri dvakratni dolžini z nezaokroženim G; z G = 4,48·10⁵ Pa je račun 7,84·10⁵ Pa (odmik 0,01·10⁵).
 trditev: UNI-ULFKKT-MATINZ/polimeri#naloga-1-napetost
-besedilo: »b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}85 \cdot 10^5\,\mathrm{Pa}$.« -/
+besedilo: »b) Pri $\lambda = 2{,}0$: $\lambda - 1/\lambda^2 = 2{,}0 - 0{,}25 = 1{,}75$; $\sigma = 4{,}48 \cdot 10^5 \cdot 1{,}75\,\mathrm{Pa} \approx 7{,}84 \cdot 10^5\,\mathrm{Pa}$.« -/
 theorem naloga_1_napetost : (2.0 : ℝ) - 1 / 2.0 ^ 2 = 2.0 - 0.25 ∧ (2.0 : ℝ) - 0.25 = 1.75 ∧ |G20 * (2.0 - 1 / 2.0 ^ 2) - 7.85e5| < 0.005e5 ∧ |(4.48e5 : ℝ) * 1.75 - 7.85e5| ≤ 0.01e5 := by
   norm_num [G20, abs_lt, abs_le]
 

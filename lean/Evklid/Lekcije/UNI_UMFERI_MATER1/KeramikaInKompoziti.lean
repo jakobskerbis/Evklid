@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFERI-MATER1/keramika-in-kompoziti.md
-sha256: 37030d8372ae09dbde9dfe6127cd0fdf7ef598fa6eee509aa939a924317986ff
+sha256: 36df8c2ebb6ca73817796ff62428b1eb41328a36a3d404cf7600e11449c542e4
 Model: lomna žilavost K = Yσ√(πa) (naravni zakon, predpostavka) in koncentracija napetosti 2σ√(a/ρ). Enosmerni kompozit: linearno elastični fazi (Hookov zakon), vzdolž enaka deformacija in
 seštevanje sil po prerezih, prečno enaka napetost in seštevanje raztezkov plasti; mase in prostornine faz se seštejejo (brez por). Kratko vlakno: strižna napetost meje je po vsej dolžini vlakna
 enaka trdnosti meje, sila na meji je v ravnovesju s silo v prerezu na sredini vlakna. Koordinacijsko število je razbrano iz razpredelnice razmerij polmerov, meje so izračunane iz dotika
@@ -199,17 +199,17 @@ theorem kst8 {r : ℝ} (a : 0.732 ≤ r) (b : r < 1) (k : ℕ) : Kst r k ↔ k =
 
 /-- MgO: razmerje in edino koordinacijsko število iz razpredelnice.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-1-mgo
-besedilo: »MgO: $\frac{0{,}072}{0{,}140} = 0{,}514$, v območju za $6$« -/
+besedilo: »MgO: $\frac{0{,}072}{0{,}140} \approx 0{,}514$, v območju za $6$« -/
 theorem primer_1_mgo : |(0.072 : ℝ) / 0.140 - 0.514| < 0.0005 ∧ ∀ k, Kst (0.072 / 0.140) k ↔ k = 6 := ⟨by norm_num [abs_lt], kst6 (by norm_num) (by norm_num)⟩
 
 /-- SiO₂.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-1-sio2
-besedilo: »$\mathrm{SiO_2}$: $\frac{0{,}040}{0{,}140} = 0{,}286$, v območju za $4$« -/
+besedilo: »$\mathrm{SiO_2}$: $\frac{0{,}040}{0{,}140} \approx 0{,}286$, v območju za $4$« -/
 theorem primer_1_sio2 : |(0.040 : ℝ) / 0.140 - 0.286| < 0.0005 ∧ ∀ k, Kst (0.040 / 0.140) k ↔ k = 4 := ⟨by norm_num [abs_lt], kst4 (by norm_num) (by norm_num)⟩
 
 /-- CsCl.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-1-cscl
-besedilo: »CsCl: $\frac{0{,}170}{0{,}181} = 0{,}939$, v območju za $8$« -/
+besedilo: »CsCl: $\frac{0{,}170}{0{,}181} \approx 0{,}939$, v območju za $8$« -/
 theorem primer_1_cscl : |(0.170 : ℝ) / 0.181 - 0.939| < 0.0005 ∧ ∀ k, Kst (0.170 / 0.181) k ↔ k = 8 := ⟨by norm_num [abs_lt], kst8 (by norm_num) (by norm_num)⟩
 
 /-- Odgovor za tri spojine po razpredelnici.
@@ -244,7 +244,7 @@ theorem koren_meji : 0.012532 < √(π * 5e-5) ∧ √(π * 5e-5) < 0.0125335 :=
 
 /-- Koren za razpoko 50 µm.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-2-koren
-besedilo: »a = 5 \cdot 10^{-5}\,\mathrm{m}$; $\sqrt{\pi a} = 0{,}01253\,\mathrm{\sqrt{m}}$.« -/
+besedilo: »a = 5 \cdot 10^{-5}\,\mathrm{m}$; $\sqrt{\pi a} \approx 0{,}01253\,\mathrm{\sqrt{m}}$.« -/
 theorem primer_2_koren : (50e-6 : ℝ) = 5e-5 ∧ |√(π * 5e-5) - 0.01253| < 0.000005 := by
   have h := koren_meji
   refine ⟨by norm_num, ?_⟩
@@ -258,7 +258,7 @@ theorem sc_meji (K : ℝ) (hK : 0 < K) : K / 0.0125335 < sc K 1 5e-5 ∧ sc K 1 
 
 /-- Kritična napetost keramike, natančno in z zaokroženim korenom.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-2-keramika
-besedilo: »Keramika: $\sigma_\mathrm{c} = \frac{4}{0{,}01253} = 319\,\mathrm{MPa}$.« -/
+besedilo: »Keramika: $\sigma_\mathrm{c} = \frac{4}{0{,}01253} \approx 319\,\mathrm{MPa}$.« -/
 theorem primer_2_keramika : |sc 4 1 5e-5 - 319| < 0.5 ∧ |(4 : ℝ) / 0.01253 - 319| < 0.5 := by
   have h := sc_meji 4 (by norm_num)
   norm_num at h
@@ -276,14 +276,14 @@ theorem ac_meji : 2.035e-5 < ac 4 1 500 ∧ ac 4 1 500 < 2.0375e-5 := by
 
 /-- Dopustna dolžina razpoke pri 500 MPa.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-2-dolzina
-besedilo: »Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} = 2{,}04 \cdot 10^{-5}\,\mathrm{m} = 20\,\mu\mathrm{m}$.« -/
+besedilo: »Za $500\,\mathrm{MPa}$: $\frac{K_\mathrm{Ic}}{\sigma} = \frac{4}{500} = 0{,}008\,\mathrm{\sqrt{m}}$; $a_\mathrm{c} = \frac{0{,}008^2}{\pi} \approx 2{,}04 \cdot 10^{-5}\,\mathrm{m} = 20\,\mu\mathrm{m}$.« -/
 theorem primer_2_dolzina : (4 : ℝ) / 500 = 0.008 ∧ ac 4 1 500 = 0.008 ^ 2 / π ∧ |ac 4 1 500 - 2.04e-5| < 0.005e-5 ∧ |ac 4 1 500 - 20e-6| < 0.5e-6 := by
   have h := ac_meji
   refine ⟨by norm_num, by rw [ac]; field_simp; norm_num, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [h.1, h.2]
 
 /-- Kritična napetost jekla z enako razpoko.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-2-jeklo
-besedilo: »Jeklo: $\sigma_\mathrm{c} = \frac{50}{0{,}01253} = 3990\,\mathrm{MPa}$« -/
+besedilo: »Jeklo: $\sigma_\mathrm{c} = \frac{50}{0{,}01253} \approx 3990\,\mathrm{MPa}$« -/
 theorem primer_2_jeklo : |sc 50 1 5e-5 - 3990| < 1 ∧ |(50 : ℝ) / 0.01253 - 3990| < 1 := by
   have h := sc_meji 50 (by norm_num)
   norm_num at h
@@ -334,7 +334,7 @@ theorem primer_3_vzdolz : Epar 230 3.5 0.6 = 230 * 0.6 + 3.5 * 0.4 ∧ Epar 230 
 
 /-- Modul prečno. Vsota 0,11690 je vsota zaokroženih členov; nezaokrožena vsota je 0,116894, zato je tu meja ena enota zadnjega mesta.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-3-precno
-besedilo: »Prečno: $\frac{0{,}6}{230} + \frac{0{,}4}{3{,}5} = 0{,}00261 + 0{,}11429 = 0{,}11690\,\mathrm{GPa^{-1}}$, torej $E_\perp = 8{,}55\,\mathrm{GPa}$.« -/
+besedilo: »Prečno: $\frac{0{,}6}{230} + \frac{0{,}4}{3{,}5} \approx 0{,}00261 + 0{,}11429 \approx 0{,}11690\,\mathrm{GPa^{-1}}$, torej $E_\perp \approx 8{,}55\,\mathrm{GPa}$.« -/
 theorem primer_3_precno : |(0.6 : ℝ) / 230 - 0.00261| < 0.000005 ∧ |(0.4 : ℝ) / 3.5 - 0.11429| < 0.000005 ∧ (0.00261 : ℝ) + 0.11429 = 0.11690 ∧ |(0.6 : ℝ) / 230 + 0.4 / 3.5 - 0.11690| < 0.00001 ∧
     1 / Eper 230 3.5 0.6 = 0.6 / 230 + 0.4 / 3.5 ∧ |Eper 230 3.5 0.6 - 8.55| < 0.005 ∧ |(1 : ℝ) / 0.11690 - 8.55| < 0.005 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [Eper, abs_lt]
@@ -348,12 +348,12 @@ example := primer_3_gostota 1.56 (by norm_num)
 
 /-- Delež sile v vlaknih.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-3-delez
-besedilo: »Delež sile v vlaknih: $\frac{230 \cdot 0{,}6}{139{,}4} = 0{,}990$.« -/
+besedilo: »Delež sile v vlaknih: $\frac{230 \cdot 0{,}6}{139{,}4} \approx 0{,}990$.« -/
 theorem primer_3_delez : |230 * 0.6 / Epar 230 3.5 0.6 - 0.990| < 0.0005 := by norm_num [Epar, abs_lt]
 
 /-- Specifične togosti.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-3-specificna
-besedilo: »Specifična togost (v $\mathrm{GPa\,cm^3/g}$): kompozit vzdolž $\frac{139{,}4}{1{,}56} = 89{,}4$, prečno $\frac{8{,}55}{1{,}56} = 5{,}5$; jeklo $\frac{210}{7{,}85} = 26{,}8$; aluminij $\frac{70}{2{,}7} = 25{,}9$.« -/
+besedilo: »Specifična togost (v $\mathrm{GPa\,cm^3/g}$): kompozit vzdolž $\frac{139{,}4}{1{,}56} \approx 89{,}4$, prečno $\frac{8{,}55}{1{,}56} \approx 5{,}5$; jeklo $\frac{210}{7{,}85} \approx 26{,}8$; aluminij $\frac{70}{2{,}7} \approx 25{,}9$.« -/
 theorem primer_3_specificna : |Epar 230 3.5 0.6 / 1.56 - 89.4| < 0.05 ∧ |Eper 230 3.5 0.6 / 1.56 - 5.5| < 0.05 ∧ |(210 : ℝ) / 7.85 - 26.8| < 0.05 ∧ |(70 : ℝ) / 2.7 - 25.9| < 0.05 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num [Epar, Eper, abs_lt]
 
@@ -387,7 +387,7 @@ example := primer_4_vzdolz 0.6 (by norm_num)
 
 /-- Modul prečno; člen matrice je več kot tridesetkrat večji od člena vlaken.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#primer-4-precno
-besedilo: »$\frac{0{,}4}{72} + \frac{0{,}6}{3} = 0{,}0056 + 0{,}2 = 0{,}2056\,\mathrm{GPa^{-1}}$, $E_\perp = 4{,}86\,\mathrm{GPa}$. Prevlada člen matrice« -/
+besedilo: »$\frac{0{,}4}{72} + \frac{0{,}6}{3} \approx 0{,}0056 + 0{,}2 = 0{,}2056\,\mathrm{GPa^{-1}}$, $E_\perp \approx 4{,}86\,\mathrm{GPa}$. Prevlada člen matrice« -/
 theorem primer_4_precno : |(0.4 : ℝ) / 72 - 0.0056| < 0.00005 ∧ (0.6 : ℝ) / 3 = 0.2 ∧ |(0.4 : ℝ) / 72 + 0.6 / 3 - 0.2056| < 0.00005 ∧ |Eper 72 3 0.4 - 4.86| < 0.005 ∧
     |(1 : ℝ) / 0.2056 - 4.86| < 0.005 ∧ 30 * ((0.4 : ℝ) / 72) < 0.6 / 3 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [Eper, abs_lt]
@@ -448,7 +448,7 @@ example := povzetek_pravilo 2 6 0.5 4 3 1 12 4 1 2 1 (by norm_num) (by norm_num)
 
 /-- Prostorninski delež vlaken za modul 100 GPa.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#naloga-1-delez
-besedilo: »(a) Iz $100 = 230V_\mathrm{v} + 3{,}5(1 - V_\mathrm{v})$ sledi $V_\mathrm{v} = \frac{100 - 3{,}5}{230 - 3{,}5} = 0{,}426$.« -/
+besedilo: »(a) Iz $100 = 230V_\mathrm{v} + 3{,}5(1 - V_\mathrm{v})$ sledi $V_\mathrm{v} = \frac{100 - 3{,}5}{230 - 3{,}5} \approx 0{,}426$.« -/
 theorem naloga_1_delez (V : ℝ) : (100 = 230 * V + 3.5 * (1 - V) ↔ V = (100 - 3.5) / (230 - 3.5)) ∧ |((100 : ℝ) - 3.5) / (230 - 3.5) - 0.426| < 0.0005 := by
   refine ⟨?_, by norm_num [abs_lt]⟩
   rw [eq_div_iff (by norm_num)]
@@ -456,7 +456,7 @@ theorem naloga_1_delez (V : ℝ) : (100 = 230 * V + 3.5 * (1 - V) ↔ V = (100 -
 
 /-- Gostota, z zaokroženim in z natančnim deležem.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#naloga-1-gostota
-besedilo: »Gostota: $\rho = 1{,}8 \cdot 0{,}426 + 1{,}2 \cdot 0{,}574 = 1{,}456\,\mathrm{g/cm^3}$.« -/
+besedilo: »Gostota: $\rho = 1{,}8 \cdot 0{,}426 + 1{,}2 \cdot 0{,}574 \approx 1{,}456\,\mathrm{g/cm^3}$.« -/
 theorem naloga_1_gostota (V : ℝ) (h : Epar 230 3.5 V = 100) : (1 : ℝ) - 0.426 = 0.574 ∧ |(1.8 : ℝ) * 0.426 + 1.2 * 0.574 - 1.456| < 0.0005 ∧ |1.8 * V + 1.2 * (1 - V) - 1.456| < 0.0005 := by
   have e : V = (100 - 3.5) / (230 - 3.5) := (naloga_1_delez V).1.1 h.symm
   refine ⟨by norm_num, by norm_num [abs_lt], by rw [e]; norm_num [abs_lt]⟩
@@ -491,7 +491,7 @@ example := naloga_1_ravnotezje ((100 - 3.5) / (230 - 3.5)) (by norm_num [Epar])
 
 /-- Kritična dolžina.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#naloga-1-kriticna
-besedilo: »(c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} = 3{,}06 \cdot 10^{-4}\,\mathrm{m} = 0{,}31\,\mathrm{mm}$.« -/
+besedilo: »(c) Kritična dolžina: $l_\mathrm{c} = \frac{3500 \cdot 7 \cdot 10^{-6}}{2 \cdot 40} \approx 3{,}06 \cdot 10^{-4}\,\mathrm{m} = 0{,}31\,\mathrm{mm}$.« -/
 theorem naloga_1_kriticna : IsLeast {l | doseze 3500 7e-6 40 l} (3500 * 7e-6 / (2 * 40)) ∧ |(3500 : ℝ) * 7e-6 / (2 * 40) - 3.06e-4| < 0.005e-4 ∧ |(3500 : ℝ) * 7e-6 / (2 * 40) * 1000 - 0.31| < 0.005 :=
   ⟨kriticna_dolzina _ _ _ (by norm_num) (by norm_num), by norm_num [abs_lt], by norm_num [abs_lt]⟩
 
@@ -637,7 +637,7 @@ example := kviz_razpoka 4 1 5e-5 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Razmerje 0,556 da edino koordinacijsko število 6.
 trditev: UNI-UMFERI-MATER1/keramika-in-kompoziti#kviz-razmerje
-besedilo: »$\frac{0{,}100}{0{,}180} = 0{,}556$, kar je med $0{,}414$ in $0{,}732$« -/
+besedilo: »$\frac{0{,}100}{0{,}180} \approx 0{,}556$, kar je med $0{,}414$ in $0{,}732$« -/
 theorem kviz_razmerje : |(0.100 : ℝ) / 0.180 - 0.556| < 0.0005 ∧ (0.414 : ℝ) < 0.100 / 0.180 ∧ (0.100 : ℝ) / 0.180 < 0.732 ∧ ∀ k, Kst (0.100 / 0.180) k ↔ k = 6 :=
   ⟨by norm_num [abs_lt], by norm_num, by norm_num, kst6 (by norm_num) (by norm_num)⟩
 

@@ -354,7 +354,7 @@ Ravnotežni diagram predpostavlja, da ima difuzija dovolj časa. Pri hitrem strj
 - Primarni kristali silicija.
 ~ Primarni silicij ima nadevtektična zlitina z več kot $12{,}6\,\%$ Si.
 + Primarni kristali trdne raztopine na osnovi aluminija, nato pri $577\,^\circ\mathrm{C}$ evtektik.
-> Zlitina je podevtektična ($7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.
+> Zlitina je podevtektična in nad največjo topnostjo silicija v aluminiju ($1{,}65 < 7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.
 
 :::simboli
 F | število prostostnih stopenj | F = K - P + 1 | – | pri stalnem tlaku

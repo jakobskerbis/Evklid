@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULNTF-MMEHMAT/utrujanje-in-lezenje.md
-sha256: 19693fc3fb41033078c5b5459f56d38ec3eb7448ad33aa140558734dd6366655
+sha256: 9a63c172a4c2de700c682af295128390ef1cbdd3afc973b6f294fcfc03789df2
 Model: količine so realna števila; napetosti v MPa, temperature v kelvinih, čas do loma v urah, čas lezenja v sekundah, enote so izpuščene. Izkustveni
 zakoni so predpostavke modela: Wöhlerjeva premica (v dvojno logaritemskem diagramu, `W`), Goodmanova premica mejnih stanj, linearno seštevanje
 poškodb (Miner), Nortonov zakon z Arrheniusovim členom (`nor`) in stalen Larson-Millerjev parameter (`LM`). Obremenitev, ki niha med dvema mejama

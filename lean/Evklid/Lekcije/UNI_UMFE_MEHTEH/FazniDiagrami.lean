@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-UMFE-MEHTEH/fazni-diagrami.md
-sha256: 33fac8abaa564272410490f34dc7a925f9b14c54c1196206777760587bb05360
+sha256: 6bc601f2c8fb865c4f936e940adf7f63c2f4a7b8cea96bf97bd36fd45e0e9661
 Model: sestave so v masnih odstotkih, temperature v °C, mase v kg, deleži so števila med 0 in 1; enote so izpuščene. `Vzvod cA cB c₀ WA WB` je
 masna bilanca zlitine s sestavo c₀ iz dveh faz (ali sestavin) s sestavama cA in cB: deleža imata vsoto 1 in ohrani se masa druge komponente;
 `Zlitina` je ista bilanca z masami. Vsi deleži v primerih so izpeljani iz nje. Pravilo faz: `Ravn K P F` pomeni, da je v okolici ravnotežja
@@ -771,7 +771,7 @@ example := kviz_ogljik (c := 0.5456) (W := 0.70) ⟨by norm_num, by norm_num⟩
 /-- Kviz 5: pri 7 % Si, kar je manj od evtektičnih 12,6 % in več od sestave c_α trdne raztopine na osnovi aluminija (predpostavka, lekcija vrednosti ne
 pove), je delež primarne faze z leve strani pozitiven.
 trditev: UNI-UMFE-MEHTEH/fazni-diagrami#kviz-alsi
-besedilo: »Zlitina je podevtektična ($7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.« -/
+besedilo: »Zlitina je podevtektična in nad največjo topnostjo silicija v aluminiju ($1{,}65 < 7 < 12{,}6$), zato se kot pri spajki Ag-Cu najprej izloča faza z leve strani diagrama.« -/
 theorem kviz_alsi {cα W We : ℝ} (hα : cα < 7) (s : Vzvod cα 12.6 7 W We) : (7 : ℝ) < 12.6 ∧ 0 < W := by
   refine ⟨by norm_num, ?_⟩
   rw [((vz_iff (by linarith)).1 s).1]; exact div_pos (by norm_num) (by linarith)

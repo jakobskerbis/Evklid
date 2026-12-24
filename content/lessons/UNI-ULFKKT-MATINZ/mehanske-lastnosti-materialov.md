@@ -85,7 +85,7 @@ $F = R_e \cdot S$, $S = \dfrac{\pi d^2}{4}$; cena na kN $= \dfrac{\text{cena}}{F
 
 1. Presek: $S = \dfrac{\pi \cdot 8{,}0^2}{4} \approx 50{,}27\,\mathrm{mm^2}$.
 2. S235: $F_1 = 235\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 11\,810\,\mathrm{N} = 11{,}8\,\mathrm{kN}$.
-3. S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 17\,840\,\mathrm{N} = 17{,}8\,\mathrm{kN}$.
+3. S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 17\,840\,\mathrm{N} \approx 17{,}8\,\mathrm{kN}$.
 4. Cena na kN: $\dfrac{2{,}40}{11{,}81} \approx 0{,}203$ € in $\dfrac{2{,}90}{17{,}84} \approx 0{,}163$ €.
 5. Odgovor: dražja palica S355 je na enoto nosilnosti za približno petino cenejša, ker trdnost naraste bolj kot cena.
 

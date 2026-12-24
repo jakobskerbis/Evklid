@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov.md
-sha256: 08f86ce982df227e71bb0b448e962959813f14e08667303c799b7bc844f9d6ae
+sha256: 1d792b0b987df14cda043adc2cc3fa154bba700bd047d123b1d7ebcae2ced9ea
 Model: sile so v N, dolžine v mm, napetosti in modul E v MPa = N/mm², delo na enoto prostornine v MPa = MJ/m³, energije nihala v J, mase v kg, višine v m, cene v €. Prečni presek palice
 (`presek`) je ploščina kroga (Lebesguova mera v ravnini). Prožno območje (`Elast`) je Hookov zakon F/S₀ = E·(ΔL/L₀); da ga jeklo pod mejo tečenja izpolnjuje, je predpostavka. Pri
 enakomerni plastični deformaciji je predpostavka stalna prostornina S·L = S₀·L₀. Charpyjev preizkus z izgubami (`CharpyIzgube`) je ohranitev energije pri prostem nihaju in pri nihaju z epruveto,
@@ -368,7 +368,7 @@ theorem primer_2_s235 : |235 * presek 8 - 11810| < 5 ∧ |(235 : ℝ) * 50.27 - 
 
 /-- Sila palice iz S355: z nezaokroženim presekom 17 844 N, torej na desetice 17 840; z zaokroženim presekom 50,27 mm² je odmik od 17 840 pod 6 N.
 trditev: UNI-ULFKKT-MATINZ/mehanske-lastnosti-materialov#primer-2-s355
-besedilo: »S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 17\,840\,\mathrm{N} = 17{,}8\,\mathrm{kN}$.« -/
+besedilo: »S355: $F_2 = 355\,\mathrm{N/mm^2} \cdot 50{,}27\,\mathrm{mm^2} \approx 17\,840\,\mathrm{N} \approx 17{,}8\,\mathrm{kN}$.« -/
 theorem primer_2_s355 : |355 * presek 8 - 17840| < 5 ∧ |(355 : ℝ) * 50.27 - 17840| < 6 ∧ |355 * presek 8 / 1000 - 17.8| < 0.05 := by
   have a := pi_meji
   refine ⟨?_, by norm_num [abs_lt], ?_⟩ <;> rw [presek_eq (by norm_num), abs_lt] <;> constructor <;> linarith [a.1, a.2]
