@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="izkoristek">
+<section class="skica" aria-label="Skica: Kaj zares da več estra">
+<div class="glava"><b class="ime">Kaj zares da več estra</b><p><b>Napovej:</b> podvojiš katalizator. Se krivulja ustavi višje ali le prej? <span class="navod">Preveri, nato poskusi še s prebitkom kisline in z odstranjevanjem vode.</span></p></div>
+<div class="upr" role="group" aria-label="Količina katalizatorja"><span class="ime-s">Katalizator</span><button type="button" data-kat="1">1-krat</button><button type="button" data-kat="2">2-krat</button><button type="button" data-kat="4">4-krat</button></div>
+<div class="upr"><label>Kislina na 1 mol alkohola: <i>r</i> = <b data-m="r"></b><input type="range" min="1" max="5" step="1" value="1"></label><button type="button" data-voda aria-pressed="false">Dvakrat odstrani vodo</button></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Ester skozi čas</b> v molih</p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+<div><p class="graf"><b>Zmes na koncu</b> v molih</p><svg class="il" viewBox="0 0 400 230" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Pretvorjeni alkohol na koncu</span><b data-m="x"></b></div><div><span>Čas do 0,60 mol estra (enote na osi)</span><b data-m="t"></b></div><div><span>Kvocient na koncu</span><b data-m="q"></b></div></div>
+<p class="opazi"><b>Opazi:</b> katalizator spremeni strmino, končne višine ne. Prebitek kisline in odvzem vode jo dvigneta, kvocient pa se vsakič ustavi pri <i>K</i> = 4.<small>Črtkano: <i>r</i> = 1, enkratni katalizator, voda ostane. Krogec: 0,60 mol estra. Model: hitrost je sorazmerna s količino katalizatorja in koncentracijama reaktantov, prostornina je stalna, časovna enota poljubna.</small></p>
+</section>
+</template>

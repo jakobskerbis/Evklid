@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="izpust">
+<section class="skica" aria-label="Skica: Kaj naredi izpust">
+<div class="glava"><b class="ime">Kaj naredi izpust</b><p><b>Napovej:</b> izpust pripremo na polovico, z 8,1 % na 4 %. Bo metanola več ali manj? Koliko metana bo v reaktorju? <span class="navod">Nato premakni drsnik.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 260" role="img"></svg>
+<p class="legenda"><span><svg width="26" height="14" aria-hidden="true"><path d="M0 7H26" stroke="var(--s-plin)" stroke-width="13"/></svg>ves plin</span><span><svg width="26" height="14" aria-hidden="true"><path d="M0 7H26" stroke="var(--s-inert)" stroke-width="5" stroke-dasharray="6 2"/></svg>od tega metan (inert)</span><span>Tokovi so v kmol/h.</span></p></div>
+<div class="upr"><label>V izpust gre <b data-m="p"></b> plina iz ločilnika<input type="range" min="0" max="12" step="1" value="5"></label></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Metan na vstopu v reaktor</span><b data-m="x"></b></div><div><span>Skupna pretvorba CO</span><b data-m="xs"></b></div><div><span>Metanol (kmol/h)</span><b data-m="me"></b></div><div><span>Tok v reaktor (kmol/h)</span><b data-m="n"></b></div></div>
+<div class="upr" role="group" aria-label="Izberi mejo sistema"><button type="button" data-meja="naprava">Meja: naprava</button><button type="button" data-meja="mesanje">Meja: mešanje</button><button type="button" data-meja="reaktor">Meja: reaktor</button></div>
+<div class="bil"><table><caption data-m="cap"></caption><thead><tr><th scope="col">kmol/h</th><th scope="col">vstop</th><th scope="col">izstop</th><th scope="col">poraba</th></tr></thead><tbody></tbody></table></div>
+<p class="opazi"><b>Opazi:</b> skozi izpust gredo vedno 4 kmol/h metana, kolikor ga priteče. Če izpust pripremo, se mora metan v njem zgostiti. Pretvorba zraste, reaktor pa mora prenesti večji tok.<small>V enem prehodu reagira 20 % CO, metana ne reagira nič. Pri meji okrog cele naprave recikla v tabeli ni, ker meje ne prečka.</small></p>
+</section>
+</template>

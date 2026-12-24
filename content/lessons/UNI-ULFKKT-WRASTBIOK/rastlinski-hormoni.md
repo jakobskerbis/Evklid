@@ -58,6 +58,12 @@ $$R = \frac{1 + 10^{\mathrm{pH}_n - \mathrm{p}K_a}}{1 + 10^{\mathrm{pH}_z - \mat
 
 **Izpeljava.** Iz Henderson-Hasselbalchove enačbe je $[\mathrm{A^-}] = [\mathrm{HA}] \cdot 10^{\mathrm{pH} - \mathrm{p}K_a}$. Skupna koncentracija na eni strani je $[\mathrm{HA}] + [\mathrm{A^-}] = [\mathrm{HA}]\,(1 + 10^{\mathrm{pH} - \mathrm{p}K_a})$. Skupni koncentraciji delimo; ker je $[\mathrm{HA}]$ na obeh straneh enaka, se okrajša. $\blacksquare$
 
+Na skici najprej napovej, kaj se zgodi z avksinom v celici, če se protonska črpalka ustavi; nato premakni drsnik proti pH $7{,}0$.
+
+:::skica avksin/ionska-past
+opis: Interaktivna skica celične stene in citosola s pikami za molekule avksina. V steni je vedno 5 pik. Na začetku je pH stene 5,5 in pH citosola 7,0: v steni je nevtralnih 15 odstotkov molekul, v citosolu pa se nabere 27-krat več avksina, skoraj ves kot anion. Učenec spreminja pH stene od 5,0 do 7,0. Pri pH 5,0 je razmerje 64, pri pH 7,0, ko črpalka stoji, pa 1: past izgine.
+:::
+
 Avksin se torej nabira v citosolu. Ven gre le skozi prenašalke **PIN**; te sedijo na eni strani celice, zato je tok usmerjen. To je **polarni transport**. V steblu teče od vršička proti koreninam (bazipetalno). Ko svetloba ali težnost prenašalke premesti, se avksin nabere na eni strani organa:
 
 - **fototropizem:** na senčni strani stebla ga je več, ta raste hitreje, steblo se ukrivi k svetlobi;
@@ -91,7 +97,7 @@ V tkivni kulturi odloča *razmerje* med avksinom in citokininom (Skoog in Miller
 
 ### Giberelini: višina in kalitev
 
-**Giberelini (GA)** so diterpenoidi. Nastanejo iz geranilgeranil-difosfata prek *ent*-kaurena; dejavni so le nekateri, npr. $\mathrm{GA_1}$, $\mathrm{GA_3}$ in $\mathrm{GA_4}$. Podaljšujejo členke stebla, spodbujajo kalitev, pri mnogih rastlinah cvetenje, večajo jagode grozdja brez pečk.
+**Giberelini (GA)** so diterpenoidi. Nastanejo iz geranilgeranil-difosfata prek *ent*-kaurena; dejavni so le nekateri, npr. $\mathrm{GA_1}$, $\mathrm{GA_3}$ in $\mathrm{GA_4}$. Podaljšujejo členke stebla (internodije, dele med dvema kolencema), spodbujajo kalitev, pri mnogih rastlinah cvetenje, večajo jagode grozdja brez pečk.
 
 Tudi tu je ključ represor. Beljakovine **DELLA** zavirajo rast. Giberelin se veže na receptor **GID1**, kompleks prime DELLA, ubikvitin-ligaza jo označi, proteasom razgradi, rast steče.
 
@@ -139,7 +145,7 @@ Etilen pospešuje zorenje, staranje in **odpadanje** listov in plodov, v poplavl
 | odprtost rež | citokinin (šibkeje) | ABA |
 | zorenje jabolka | etilen | avksin |
 
-Skupni vzorec petih poti: hormon pogosto ne »prižge« rasti, ampak **odstrani zavoro** (Aux/IAA, DELLA, PP2C, dejavni receptor etilena). Poleg petih klasičnih skupin rastline uporabljajo še brasinosteroide, jasmonate, salicilno kislino in strigolaktone.
+Skupni vzorec štirih od petih poti: hormon odziva ne »prižge« neposredno, ampak **odstrani zavoro** (Aux/IAA, DELLA, PP2C, dejavni receptor etilena). Izjema je citokinin, ki svoj receptor vklopi. Poleg petih klasičnih skupin rastline uporabljajo še brasinosteroide, jasmonate, salicilno kislino in strigolaktone.
 
 ## Rešeni primeri
 
@@ -182,7 +188,7 @@ $x = \dfrac{1}{1 + 10^{\mathrm{pH}_z - \mathrm{p}K_a}}$, $\quad R = \dfrac{1 + 1
 
 ### Primer 3: izpad elektrike v hladilnici
 
-Zdaj reši nalogo iz uvoda. V komori je $800\,\mathrm{m^3}$ zraka in $200\,\mathrm{t}$ jabolk, ki pri $1\,^\circ\mathrm{C}$ oddajajo $0{,}50\,\mathrm{\mu L}$ etilena na kilogram na uro. (a) S kolikšnim tokom svežega zraka ohranjaš $0{,}50\,\mathrm{\mu L/L}$? (b) Med osemurnim izpadom zračenja ni, zaradi ogrevanja pa računaj s trikratnim oddajanjem. Kolikšna je koncentracija na koncu? (c) Koliko časa so jabolka skupno nad $1{,}0\,\mathrm{\mu L/L}$, če se po vrnitvi toka takoj vzpostavi začetno stanje oddajanja in zračenja? Zorenje se nepovratno sproži po približno $10\,\mathrm{h}$ nad to mejo (podatek za to nalogo).
+Zdaj reši nalogo iz uvoda. V komori je $800\,\mathrm{m^3}$ zraka in $200\,\mathrm{t}$ jabolk, ki pri $1\,^\circ\mathrm{C}$ oddajajo $0{,}50\,\mathrm{\mu L}$ etilena na kilogram na uro. (a) S kolikšnim tokom svežega zraka ohranjaš $0{,}50\,\mathrm{\mu L/L}$? (b) Med osemurnim izpadom zračenja ni, zaradi ogrevanja pa računaj s trikratnim oddajanjem. Kolikšna je koncentracija na koncu? (c) Koliko časa so jabolka skupno nad $1{,}0\,\mathrm{\mu L/L}$, če se po vrnitvi toka takoj vzpostavi začetno stanje oddajanja in zračenja? Računaj, da se zorenje nepovratno sproži po $10\,\mathrm{h}$ nad to mejo. Oddajanje, trikratno povečanje in $10\,\mathrm{h}$ so modelski podatki: v resnici so odvisni od sorte, zrelosti in temperature. Meja okoli $1\,\mathrm{\mu L/L}$ je običajno priporočilo za skladiščenje jabolk.
 
 **Podatki:** $V = 800\,\mathrm{m^3} = 8{,}0 \cdot 10^5\,\mathrm{L}$, $m = 2{,}0 \cdot 10^5\,\mathrm{kg}$, oddajanje $0{,}50\,\mathrm{\mu L\,kg^{-1}\,h^{-1}}$, izpad $8\,\mathrm{h}$, meja $1{,}0\,\mathrm{\mu L/L}$
 **Iščemo:** tok $Q$, koncentracijo po izpadu, skupni čas nad mejo
@@ -208,7 +214,7 @@ $c(t) = c_s + (c_0 - c_s)\,e^{-Qt/V}$
 5. (c) Meja je dosežena po $\dfrac{1{,}0 - 0{,}50}{0{,}375} \approx 1{,}33\,\mathrm{h}$, zato so med izpadom nad njo $6{,}67\,\mathrm{h}$.
 6. Po vrnitvi toka: $1{,}0 = 0{,}50 + 3{,}0\,e^{-t/4}$, ker je $\dfrac{V}{Q} = \dfrac{800}{200} = 4\,\mathrm{h}$. Sledi $t = 4\,\ln 6 \approx 7{,}17\,\mathrm{h}$.
 7. Skupaj $6{,}67 + 7{,}17 \approx 13{,}8\,\mathrm{h}$.
-8. Odgovor: jabolka so bila nad mejo okoli $14\,\mathrm{h}$, več kot polovico tega časa že po vrnitvi elektrike. Medtem je stekla avtokataliza: etilen je v plodovih povečal nastajanje ACS in ACO, zato jabolka zdaj sama vzdržujejo signal. Zračenje odstrani plin iz komore, ne pa novih encimov iz celic.
+8. Odgovor: jabolka so bila nad mejo okoli $14\,\mathrm{h}$, torej dlje od $10\,\mathrm{h}$ in več kot polovico tega časa že po vrnitvi elektrike. Medtem je stekla avtokataliza: etilen je v plodovih povečal nastajanje ACS in ACO, zato jabolka zdaj sama vzdržujejo signal. Zračenje odstrani plin iz komore, ne pa novih encimov iz celic.
 
 ### Primer 4: zdaj ti
 
@@ -268,7 +274,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-V hladilnici ($V = 8{,}0 \cdot 10^5\,\mathrm{L}$) jabolka že zorijo, zato je oddajanje etilena odvisno od njegove koncentracije: $q = q_0 + s\,c$, kjer je $q_0 = 1{,}0 \cdot 10^5\,\mathrm{\mu L/h}$ in $s = 1{,}2 \cdot 10^5\,\mathrm{L/h}$. Zračimo s $Q = 3{,}2 \cdot 10^5\,\mathrm{L/h}$. (a) Izpelji pogoj, da se koncentracija ustali, in izračunaj ustaljeno vrednost. (b) Kolikšna je po $8\,\mathrm{h}$ brez zračenja pri nespremenjeni temperaturi? (c) Ogretim jabolkom se $q_0$ in $s$ potrojita. Ali stari tok zadošča? Kolikšen tok ohrani prejšnjo ustaljeno vrednost in kolikokrat več moči potrebuje isti ventilator, če je moč sorazmerna s $Q^3$?
+V hladilnici ($V = 8{,}0 \cdot 10^5\,\mathrm{L}$) jabolka že zorijo, zato je oddajanje etilena odvisno od njegove koncentracije: $q = q_0 + s\,c$, kjer je $q_0 = 1{,}0 \cdot 10^5\,\mathrm{\mu L/h}$ in $s = 1{,}2 \cdot 10^5\,\mathrm{L/h}$ (modelska podatka). Zračimo s $Q = 3{,}2 \cdot 10^5\,\mathrm{L/h}$. (a) Izpelji pogoj, da se koncentracija ustali, in izračunaj ustaljeno vrednost. (b) Kolikšna je po $8\,\mathrm{h}$ brez zračenja pri nespremenjeni temperaturi? (c) Ogretim jabolkom se $q_0$ in $s$ potrojita. Ali stari tok zadošča? Kolikšen tok ohrani prejšnjo ustaljeno vrednost in kolikokrat več moči potrebuje isti ventilator, če je moč sorazmerna s $Q^3$?
 
 **Rešitev:**
 
@@ -318,7 +324,7 @@ napis: 2; 30 | grozdje | sredina
 podnapis: Shematski potek dihanja: polna črta klimakterijski, črtkana neklimakterijski plod
 :::
 
-Vrh polne črte je trenutek, ko etilen poganja lasten nastanek. Levo od njega lahko zorenje še zadržiš s hlajenjem, zračenjem ali 1-MCP. Ko se črta začne strmo dvigati, je odločitev padla. Grozdje takega praga nima, zato po obiranju ne postane slajše.
+Na strmem delu polne črte etilen poganja lasten nastanek. Pred tem delom lahko zorenje še zadržiš s hlajenjem, zračenjem ali 1-MCP; ko se črta začne strmo dvigati, je odločitev padla. Grozdje takega praga nima, zato po obiranju ne postane slajše.
 
 ## Drugače: Bolj natančno
 
@@ -328,6 +334,14 @@ Zakaj avksin iz celice ne potrebuje neposredno ATP? Za anion sta pomembna koncen
 - električni del (naboj $-1$, izstop z negativne strani): $-96\,485 \cdot 0{,}120 \approx -11{,}6\,\mathrm{kJ/mol}$.
 
 Skupaj okoli $-20\,\mathrm{kJ/mol}$: izstop skozi PIN je pasiven. Energijo je že prej vložila $\mathrm{H^+}$-ATPaza, ki vzdržuje pH in napetost. To je **kemiosmotski model** polarnega transporta. V resnici vstop pospešuje še prenašalka AUX1, ki z IAA⁻ prenaša protone, nekaj avksina pa črpajo ven prenašalke ABCB, ki ATP porabljajo neposredno.
+
+## Drugače: Uporaba v stroki
+
+- **Sadjarstvo in skladiščenje.** Zaviralec 1-MCP zasede receptorje za etilen in jabolkom podaljša skladiščenje. Obratno banane potujejo zelene, pred prodajo pa jih v zorilnicah izpostavijo etilenu, da dozorijo hkrati.
+- **Poljedelstvo.** Klormekvat in trineksapak-etil zavirata sintezo giberelinov. Žito ima zato krajše in trdnejše steblo ter redkeje poleže.
+- **Vrtnarstvo.** Prašek za ukoreninjenje potaknjencev vsebuje avksin, najpogosteje indol-3-masleno kislino (IBA), ki je obstojnejša od IAA.
+- **Rastlinska biotehnologija.** Bakterija *Agrobacterium tumefaciens* v rastlinsko celico vnese gene za sintezo avksina in citokinina, zato nastane tumor. V laboratoriju te gene zamenjajo z želenimi, rastlino pa iz spremenjenih celic vzgojijo z izbiro razmerja hormonov v gojišču.
+- **Molekularna biologija.** V kvasne ali živalske celice vnesejo TIR1, preučevano beljakovino pa označijo z delom Aux/IAA. Ko dodajo avksin, celica to beljakovino hitro razgradi in raziskovalec vidi, kaj brez nje odpove.
 
 ## Preveri se
 

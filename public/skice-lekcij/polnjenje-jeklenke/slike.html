@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="polnjenje">
+<section class="skica" aria-label="Skica: Kam gre pretočno delo">
+<div class="glava"><b class="ime">Kam gre pretočno delo</b><p><b>Napovej:</b> jeklenka je napolnjena do polovice. Bo plin ob koncu polnjenja toplejši, enako topel ali hladnejši kot zdaj? <span class="navod">Nato premakni drsnik.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 300" role="img"></svg></div>
+<div class="upr"><label>V jeklenko je vstopilo <b data-m="d"></b> plina<input type="range" min="0" max="100" step="5" value="50"></label></div>
+<div class="upr" role="group" aria-label="Izberi plin"><button type="button" data-plin="kisik">kisik</button><button type="button" data-plin="argon">argon</button><button type="button" data-plin="co2">ogljikov dioksid</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Temperatura v jeklenki</span><b data-m="T"></b></div><div><span>Tlak v jeklenki</span><b data-m="p"></b></div><div><span>Prinesena notranja energija</span><b data-m="u"></b></div><div><span>Pretočno delo</span><b data-m="w"></b></div></div>
+<p class="opazi"><b>Opazi:</b> vsak del plina prinese enako notranje energije in enako pretočnega dela na kilogram, zato je temperatura ves čas ista. Raste le tlak.<small>Idealni plin, jeklenka 10 L brez izgub, omrežje 10 bar in 20 °C. Bat ponazarja plin, ki v cevi potiska od zadaj. Ploščini plina sta sorazmerni prostorninama: v polni jeklenki je plin pri istem tlaku toplejši in zavzame več prostora kot v cevi.</small></p>
+</section>
+</template>

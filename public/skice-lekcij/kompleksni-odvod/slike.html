@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="smeri">
+<section class="skica" aria-label="Skica: Diferenčni količnik v vseh smereh">
+<div class="glava"><b class="ime">Isti korak, vse smeri</b><p><b>Napovej:</b> pri kateri od treh funkcij se količniki vseh smeri zberejo v eno samo število, ko korak <i>h</i> manjšaš? <span class="navod">Povleci ročaj po krogu in premakni drsnik.</span></p></div>
+<div class="upr izbor"><button type="button" data-f="kvadrat" aria-pressed="true"><i>z</i>²</button><button type="button" data-f="konj" aria-pressed="false" aria-label="konjugirano število z"><i class="pre">z</i></button><button type="button" data-f="abs" aria-pressed="false">|<i>z</i>|²</button><label>Dolžina koraka <i>h</i> = <b data-m="h"></b><input type="range" min="0" max="7" step="1" value="0"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Korak Δ<i>z</i></b> iz točke 2 + i</p><svg class="il" data-s="korak" viewBox="0 0 400 300" role="group" aria-label="Smer koraka"><g data-s="oz"></g><g class="rocaj" tabindex="0" role="slider" aria-label="Smer koraka v stopinjah" aria-valuemin="0" aria-valuemax="355"><circle class="prijem" r="24"/><circle class="gumb" r="11"/></g></svg></div>
+<div><p class="graf"><b>Količnik Δ<i>f</i> : Δ<i>z</i></b> za vse smeri</p><svg class="il" data-s="kol" viewBox="0 0 400 300" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Izbrana smer: <span data-m="kot" class="vr"></span></span><b data-m="q"></b></div><div><span>Realna smer</span><b data-m="re"></b></div><div><span>Imaginarna smer</span><b data-m="im"></b></div><div><span>Največja razlika med dvema smerema</span><b data-m="d"></b></div></div>
+<p class="opazi"><b>Opazi:</b> odvod obstaja le, če se cela krivulja količnikov skrči v točko. Ujemanje v eni sami smeri, na primer realni, ne zadošča.<small>Oranžna krivulja: količniki vseh smeri pri izbranem koraku. Kvadratek: realna smer. Trikotnik: imaginarna smer. Krog: izbrana smer.</small></p>
+</section>
+</template>

@@ -70,7 +70,7 @@ Ob anodi nastajajo kationi, zato most tja dovaja anione. Brez njega bi se raztop
 
 Platina v plinskem in redoks polčlenu samo prevaja in katalizira.
 
-**2. Standardna celična napetost.** Potenciala ene same elektrode ne moremo izmeriti, voltmeter vedno pokaže razliko. Zato vse primerjamo s standardno vodikovo elektrodo, ki ji po dogovoru pripišemo $E^\circ = 0$. **Standardna celična napetost** je napetost člena brez toka, ko imajo vse snovi aktivnost $1$:
+**2. Standardna celična napetost.** Potenciala ene same elektrode ne moremo izmeriti, voltmeter vedno pokaže razliko. Zato vse primerjamo s **standardno vodikovo elektrodo**: platino v raztopini z $a(\mathrm{H^+}) = 1$ obliva vodik pri $1\,\mathrm{bar}$. Po dogovoru ji pripišemo $E^\circ = 0$. **Standardna celična napetost** je napetost člena brez toka, ko imajo vse snovi aktivnost $1$:
 
 $$E^\circ = E^\circ_\text{katode} - E^\circ_\text{anode}$$
 
@@ -136,6 +136,12 @@ Nato je $\Delta_\mathrm{r}H = \Delta_\mathrm{r}G + T\Delta_\mathrm{r}S$. Z voltm
 | katoda (redukcija) | pozitivni pol | negativni pol |
 
 Oksidacija ostane na anodi v obeh. Obrne se le predznak pola, ker elektrone zdaj z anode vleče vir.
+
+Člen lahko z dovolj močnim virom tudi obrnemo. V skici povečuj $U$ od $0$ prek $1{,}10\,\mathrm{V}$ in spremljaj cinkovo elektrodo; najprej napovej, kdaj postane katoda.
+
+:::skica clen-in-elektroliza/obrat
+opis: Interaktivna skica. Člen cink–baker z napetostjo 1,10 V je vezan nasproti nastavljivemu viru, na začetku je U = 0,60 V. Učenec spreminja U: pod 1,10 V je cink anoda in se tanjša, pri 1,10 V tok ne teče, nad 1,10 V je cink katoda in se debeli. Pri 0 V gre vseh 219 kJ na mol cinka v toploto, pri 1,10 V je delo 212 kJ in toplota 7 kJ.
+:::
 
 :::premisli
 Skozi vodno raztopino $\mathrm{NaCl}$ poženemo tok. Kaj pričakuješ na katodi: natrij ali kaj drugega? Pomisli, kaj vse je v raztopini.
@@ -319,7 +325,7 @@ V celici svinčevega akumulatorja poteka $\mathrm{Pb + PbO_2 + 2\,H_2SO_4 \to 2\
 2. Na anodi en atom $\mathrm{Pb}$ odda dva elektrona: $m(\mathrm{Pb}) = \dfrac{2{,}239}{2} \cdot 207{,}2 = 232\,\mathrm{g}$.
 3. Za dva elektrona se porabita dve molekuli kisline, torej $n(\mathrm{H_2SO_4}) = 2{,}239\,\mathrm{mol}$.
 4. Ostane $5{,}0 \cdot 0{,}90 - 2{,}239 = 2{,}261\,\mathrm{mol}$, $c = \dfrac{2{,}261}{0{,}90} = 2{,}5\,\mathrm{mol/L}$.
-5. Kislina je reaktant: med praznjenjem se porablja, nastaja voda, zato gostota pada sorazmerno z odvzetim nabojem. Po Nernstovi enačbi pada tudi napetost.
+5. Kislina je reaktant: med praznjenjem se porablja, nastaja voda, zato gostota pada približno sorazmerno z odvzetim nabojem. Po Nernstovi enačbi pada tudi napetost.
 6. Odgovor: porabi se $232\,\mathrm{g}$ svinca, koncentracija kisline pade s $5{,}0$ na $2{,}5\,\mathrm{mol/L}$.
 
 ## Drugače: Na sliki
@@ -390,7 +396,7 @@ točka: 37,16; 0 | A | nad
 2. železo iz raztopine $\mathrm{Fe^{2+}}$
 3. baker iz raztopine $\mathrm{Cu^{2+}}$
 4. srebro iz raztopine $\mathrm{Ag^+}$
-> Pri istem naboju je masa sorazmerna z $M/z$: $9{,}0$; $27{,}9$; $31{,}8$; $107{,}9$.
+> Pri istem naboju je masa sorazmerna z $M/z$: $9{,}0$; $28{,}0$; $31{,}8$; $107{,}9$.
 
 ? Vzdrževalec sončne elektrarne na jeklene nosilce ($E^\circ(\mathrm{Fe^{2+}/Fe}) = -0{,}44\,\mathrm{V}$) v vlažni zemlji prevodno pritrdi bloke cinka ($E^\circ(\mathrm{Zn^{2+}/Zn}) = -0{,}76\,\mathrm{V}$). Kaj se zgodi?
 - Cink postane katoda, zato se jeklo ne raztaplja.
@@ -459,4 +465,5 @@ vrednost: 4.2*3*96485/(0.95*0.02698*3600000) | 13.175
 vrednost: 61.54*ln(28)/ln(10) | 89.06
 vrednost: 0.34-0.0296*3 | 0.2512
 vrednost: 2*1.10/0.0592 | 37.16
+vrednost: 219-2*96485*1.10/1000 | 6.73
 >>

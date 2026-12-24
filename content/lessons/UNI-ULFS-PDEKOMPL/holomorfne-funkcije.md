@@ -49,6 +49,12 @@ V programu za umerjanje nastopa $|x|^2$. Za realna števila je to isto kot $x^2$
 Za $z^2$ je $(3+ih)^2 = 9 - h^2 + 6ih$, trik vrne pravilnih $6$. Za $|z|^2$ dobimo $9 + h^2$. Imaginarnega dela ni, zato program brez opozorila vrne $0$. Funkciji se ujemata na realni osi, v ravnini pa ne.
 :::
 
+Realna in imaginarna smer sta le dve od neskončno mnogih. Spodaj izberi funkcijo, zavrti smer koraka in ga nato krajšaj: opazuj, ali se količniki vseh smeri zberejo v eni točki.
+
+:::skica kompleksni-odvod/smeri
+opis: Interaktivna skica diferenčnega količnika v točki 2 + i. Na začetku je izbrana funkcija z na kvadrat in korak 0,5 v realni smeri; količnik je 4,5 + 2i, v imaginarni smeri 4 + 2,5i. Učenec spreminja funkcijo, smer in dolžino koraka. Pri z na kvadrat se krog količnikov skrči v 4 + 2i, pri konjugiranju ostane krog s polmerom 1, pri kvadratu absolutne vrednosti gre realna smer proti 4, imaginarna pa proti −2i.
+:::
+
 **4. Cauchy-Riemannovi enačbi.** Primerjavo dveh smeri zapišimo za splošno funkcijo. Korak v realno smer spremeni le $x$, korak v imaginarno le $y$:
 
 $$f'(z_0) = u_x + i\,v_x$$
@@ -121,6 +127,10 @@ $$\sin z = \frac{e^{iz} - e^{-iz}}{2i}$$
 
 Obe funkciji sta celi, $(\sin z)' = \cos z$ in $(\cos z)' = -\sin z$. Adicijski izreki in $\sin^2z + \cos^2z = 1$ ostanejo.
 
+Enako razširimo hiperbolični funkciji, $\cosh z = \frac{e^z + e^{-z}}2$ in $\sinh z = \frac{e^z - e^{-z}}2$. Tudi ti sta celi. Iz definicij sledi $\cos(iy) = \cosh y$ in $\sin(iy) = i\sinh y$, zato je
+
+$$\sin z = \sin x\cosh y + i\cos x\sinh y$$
+
 :::premisli
 Za realni $x$ je $|\sin x| \leq 1$. Ali meja velja tudi za $\sin(10i)$? Oceni velikost iz definicije.
 ---
@@ -150,7 +160,7 @@ Tabela povzame, kje so funkcije holomorfne (»prerezana« pomeni brez $(-\infty,
 | $\operatorname{Log}z$ | prerezana $\mathbb C$ | $\frac1z$ |
 | $\bar z$, $\lvert z\rvert$ | nikjer | – |
 
-**10. Nazaj v laboratorij.** Naj bo $f$ holomorfna v okolici realne točke $x$ in na realni osi realna. Potem je $f(x + ih) \approx f(x) + ih\,f'(x)$, kjer sta $f(x)$ in $f'(x)$ realna. Imaginarni del je $h\,f'(x)$, kar je natanko tretji stolpec tabele.
+**10. Nazaj v laboratorij.** Naj bo $f$ holomorfna v okolici realne točke $x$ in na realni osi realna. Potem je $f(x + ih) \approx f(x) + ih\,f'(x)$, kjer sta $f(x)$ in $f'(x)$ realna. Imaginarni del je približno $h\,f'(x)$. Ko ga delimo s $h$, dobimo tretji stolpec tabele.
 
 ## Rešeni primeri
 
@@ -417,6 +427,7 @@ vrednost: ln(2+sqrt(3)) | 1.317
 vrednost: (e^10-e^(-10))/2 | 11013.2
 odvod: e^x*cos(y) | y | -e^x*sin(y)
 enako: (1-i)^2/(1+i)^2 | -1
+enako: ((2+i+1/2)^2-(2+i)^2)*2 | 9/2+2*i
 >>
 
 :::simboli

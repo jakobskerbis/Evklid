@@ -147,6 +147,15 @@ SKICE.napetost = (root) => {
     zadnji = null;
     slika();
   });
+  // Korak drsnika je zaradi začetne točke drobcen, zato puščice na tipkovnici premikajo po desetinki dekade.
+  drs.addEventListener("keydown", (e) => {
+    const s = { ArrowRight: 0.1, ArrowUp: 0.1, ArrowLeft: -0.1, ArrowDown: -0.1 }[e.key];
+    if (!s) return;
+    e.preventDefault();
+    drs.value = String(min(-1, max(-5, +drs.value + s)));
+    zadnji = null;
+    slika();
+  });
 
   let sir = 0;
   new ResizeObserver(() => {

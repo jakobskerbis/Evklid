@@ -67,29 +67,33 @@ Dve. V vsaki vrstici zadošča ena, ker drugo da vsota vrstice; v zadnji vrstici
 
 **Definicija.** Naj bosta $X$ in $Y$ slučajni spremenljivki na istem verjetnostnem prostoru. Par $(X, Y)$ je **slučajni vektor**, njegova **skupna porazdelitvena funkcija** je
 
-$$F(x, y) = P(X \le x,\ Y \le y), \qquad x, y \in \mathbb{R}.$$
+$$F(x, y) = P(X \le x,\ Y \le y)$$
 
-Vejica pomeni »in hkrati«. Na sliki je $F(x,y)$ teža vseh uteži levo in spodaj od točke $(x, y)$, vključno z robom. Na plošči A je $F(1, 0) = 0{,}40 + 0{,}15 = 0{,}55$. Enako definiramo vektor $(X_1, \dots, X_n)$ z $n$ komponentami.
+za vse $x, y \in \mathbb{R}$. Vejica v oklepaju pomeni »in hkrati«. Na sliki je $F(x,y)$ teža vseh uteži levo in spodaj od točke $(x, y)$, vključno z robom. Na plošči A je $F(1, 0) = 0{,}40 + 0{,}15 = 0{,}55$. Enako definiramo vektor $(X_1, \dots, X_n)$ z $n$ komponentami.
 
 Težo pravokotnika dobimo z odštevanjem dveh pasov; vogal, ki smo ga odšteli dvakrat, enkrat prištejemo. Za $a < b$ in $c < d$ je
 
-$$P(a < X \le b,\ c < Y \le d) = F(b,d) - F(a,d) - F(b,c) + F(a,c).$$
+$$\begin{aligned} &P(a < X \le b,\ c < Y \le d) \\ &\quad = F(b,d) - F(a,d) \\ &\qquad - F(b,c) + F(a,c). \end{aligned}$$
 
 Robni porazdelitveni funkciji dobimo, ko drugi komponenti pustimo vse možnosti:
 
-$$F_X(x) = \lim_{y \to \infty} F(x, y), \qquad F_Y(y) = \lim_{x \to \infty} F(x, y).$$
+$$F_X(x) = \lim_{y \to \infty} F(x, y)$$
+$$F_Y(y) = \lim_{x \to \infty} F(x, y).$$
 
 **Diskretni vektor** ima končno ali števno mnogo vrednosti $(x_i, y_j)$ z verjetnostmi $p_{ij} = P(X = x_i, Y = y_j)$. Te so nenegativne in imajo vsoto 1. Robni verjetnosti sta
 
-$$P(X = x_i) = \sum_j p_{ij}, \qquad P(Y = y_j) = \sum_i p_{ij}.$$
+$$P(X = x_i) = \sum_j p_{ij}$$
+$$P(Y = y_j) = \sum_i p_{ij}.$$
 
 **Zvezni vektor** namesto posameznih uteži nosi pesek, raztresen po ravnini. **Skupna gostota** $f(x, y) \ge 0$ je višina peska nad točko, verjetnost območja $A$ pa prostornina nad njim:
 
-$$P\big((X, Y) \in A\big) = \iint_A f(x, y)\,dx\,dy, \qquad \iint_{\mathbb{R}^2} f(x,y)\,dx\,dy = 1.$$
+$$P\big((X, Y) \in A\big) = \iint_A f(x, y)\,dx\,dy$$
+$$\iint_{\mathbb{R}^2} f(x,y)\,dx\,dy = 1$$
 
 Robno gostoto dobimo, ko ves pesek nad navpičnico pri izbranem $x$ »zmetemo« na os $x$. Vsoto torej zamenja integral:
 
-$$f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy, \qquad f_Y(y) = \int_{-\infty}^{\infty} f(x, y)\,dx.$$
+$$f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy$$
+$$f_Y(y) = \int_{-\infty}^{\infty} f(x, y)\,dx.$$
 
 ### Dva zahtevka v isti sekundi
 
@@ -130,7 +134,7 @@ $$P(X = x_i,\ Y = y_j) = P(X = x_i)\,P(Y = y_j).$$
 
 **Dokaz.** ($\Leftarrow$) Seštejemo po vseh $x_i \le x$ in $y_j \le y$. Dvojna vsota produktov razpade na produkt vsot, torej $F(x,y) = F_X(x) F_Y(y)$. ($\Rightarrow$) Formula za pravokotnik in definicija dasta za $a < x_i$, $c < y_j$
 
-$$P(a < X \le x_i,\ c < Y \le y_j) = \big(F_X(x_i) - F_X(a)\big)\big(F_Y(y_j) - F_Y(c)\big).$$
+$$\begin{aligned} &P(a < X \le x_i,\ c < Y \le y_j) \\ &\quad = \big(F_X(x_i) - F_X(a)\big) \\ &\qquad \cdot \big(F_Y(y_j) - F_Y(c)\big). \end{aligned}$$
 
 Ko gresta $a \to x_i$ in $c \to y_j$ od spodaj, se pravokotnik skrči v točko (verjetnost je zvezna na padajočem zaporedju dogodkov). Leva stran gre proti $P(X = x_i, Y = y_j)$, desna proti produktu robnih verjetnosti. $\blacksquare$
 
@@ -149,11 +153,13 @@ V točki $(E(X), E(Y))$ ploščo razdelimo na štiri kvadrante. V desnem zgornje
 
 **Definicija.** Če imata $X$ in $Y$ končni disperziji, je njuna **kovarianca**
 
-$$K(X, Y) = E\big((X - E(X))(Y - E(Y))\big) = E(XY) - E(X)\,E(Y).$$
+$$K(X, Y) = E\big((X - E(X))(Y - E(Y))\big)$$
+$$K(X, Y) = E(XY) - E(X)\,E(Y)$$
 
-Druga oblika sledi iz linearnosti: zmnožimo oklepaja, srednja člena in zadnji dajo $-2E(X)E(Y) + E(X)E(Y)$. Pri tem je
+Druga oblika sledi iz linearnosti: zmnožimo oklepaja, srednja člena in zadnji dajo $-2E(X)E(Y) + E(X)E(Y)$. Pri tem v diskretnem in v zveznem primeru velja
 
-$$E(XY) = \sum_{i,j} x_i y_j\, p_{ij} \quad \text{oziroma} \quad E(XY) = \iint xy\,f(x,y)\,dx\,dy.$$
+$$E(XY) = \sum_{i,j} x_i y_j\, p_{ij}$$
+$$E(XY) = \iint xy\,f(x,y)\,dx\,dy$$
 
 Na plošči A prispevata le celici z $Y = 1$ in $X \ge 1$: $E(XY) = 0{,}15 + 2 \cdot 0{,}15 = 0{,}45$. Ker je $E(X) = 0{,}7$ in $E(Y) = 0{,}4$, je $K = 0{,}45 - 0{,}28 = 0{,}17$. Izpadi se radi pojavijo skupaj.
 
@@ -181,7 +187,11 @@ kar da $\rho \le 1$ in $\rho \ge -1$. Če je $\rho = 1$, je $D(V - U) = 0$. Spre
 
 **Izrek.** Če sta $X$ in $Y$ neodvisni in imata končni disperziji, je $K(X, Y) = 0$; če sta disperziji tudi pozitivni, je $\rho = 0$.
 
-**Dokaz.** V diskretnem primeru je $E(XY) = \sum_{i,j} x_i y_j P(X = x_i) P(Y = y_j)$, kar razpade na $E(X)\,E(Y)$. V zveznem primeru vsoti zamenjamo z integraloma. $\blacksquare$
+**Dokaz.** V diskretnem primeru je
+
+$$E(XY) = \sum_{i,j} x_i y_j\, P(X = x_i)\, P(Y = y_j),$$
+
+kar razpade na $E(X)\,E(Y)$. V zveznem primeru vsoti zamenjamo z integraloma. $\blacksquare$
 
 Spremenljivkama s $K(X, Y) = 0$ rečemo **nekorelirani**.
 
@@ -193,7 +203,7 @@ Možne točke so $(1, 0)$, $(-1, 0)$, $(0, 1)$ in $(0, -1)$. Vedno je $XY = 0$, 
 
 Obrat izreka torej ne velja: $\rho$ meri samo **linearno** povezanost.
 
-Zdaj premikaj uteži sam. Robovi plošče A so pribiti, prosti ostaneta le dve verjetnosti. Najprej napovej, ali kovarianca 0 pri teh robovih že pomeni ploščo B, nato poskusi najti še kakšno drugo ploščo s $K = 0$.
+Zdaj premikaj uteži sam. Robovi plošče A so pribiti, prosti ostaneta le dve verjetnosti. Najprej napovej, koliko plošč s temi robovi ima kovarianco 0: samo plošča B ali tudi katera druga? Nato z drsnikoma išči $K = 0$ in vsakič poglej, ali se uteži ujemajo s črtkanimi krogi.
 
 :::skica skupna-porazdelitev/utezi
 opis: Interaktivna skica. Plošča s šestimi utežmi in stalnimi robnimi verjetnostmi 0,50; 0,30; 0,20 za X in 0,60; 0,40 za Y. Na začetku kaže ploščo A s kovarianco 0,17 in korelacijskim koeficientom 0,44; črtkani krogi so uteži ob neodvisnosti (plošča B). Drsnika spreminjata verjetnosti parov (0, 1) in (1, 1), druge se prilagodijo. Kovarianca 0 nastane tudi pri 0,16 in 0,20, čeprav uteži niso produkti robov.
@@ -244,9 +254,14 @@ $\iint f\,dx\,dy = 1$, $f_X(x) = \int f(x,y)\,dy$, $\rho = \dfrac{E(XY) - E(X)E(
 1. $\int_0^1 (x + y)\,dy = x + \frac{1}{2}$, integral tega po $x$ od 0 do 1 je $\frac{1}{2} + \frac{1}{2} = 1$. Zato je $c = 1$.
 2. Prvi integral je že robna gostota: $f_X(x) = x + \frac{1}{2}$. Zaradi simetrije je $f_Y(y) = y + \frac{1}{2}$.
 3. V točki $(0, 0)$ je $f = 0$, produkt robnih pa $\frac{1}{4}$. Funkciji sta tam zvezni, zato se razlikujeta v celi okolici in obremenitvi sta odvisni.
-4. $E(X) = \int_0^1 x\left(x + \frac{1}{2}\right)dx = \frac{1}{3} + \frac{1}{4} = \frac{7}{12}$ in $E(X^2) = \frac{1}{4} + \frac{1}{6} = \frac{5}{12}$.
+4. Pričakovani vrednosti $X$ in $X^2$ sta
+$$E(X) = \int_0^1 x\left(x + \tfrac{1}{2}\right)dx = \frac{1}{3} + \frac{1}{4} = \frac{7}{12}$$
+$$E(X^2) = \frac{1}{4} + \frac{1}{6} = \frac{5}{12}$$
 5. $D(X) = \frac{5}{12} - \frac{49}{144} = \frac{11}{144}$, enako za $Y$.
-6. $E(XY) = \iint (x^2 y + x y^2)\,dx\,dy = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}$, zato $K = \frac{1}{3} - \frac{49}{144} = -\frac{1}{144}$.
+6. Integriramo po kvadratu:
+$$E(XY) = \iint (x^2 y + x y^2)\,dx\,dy$$
+$$E(XY) = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}$$
+Zato je $K = \frac{1}{3} - \frac{49}{144} = -\frac{1}{144}$.
 7. Odgovor: $c = 1$, $\rho = -\frac{1}{11} \approx -0{,}09$. Obremenitvi sta odvisni, a skoraj nekorelirani.
 
 ### Primer 3: okvari napajalnika
@@ -264,11 +279,17 @@ $\int_0^\infty x^n e^{-x/2}\,dx = n!\,2^{n+1}$ (večkratna integracija po delih)
 
 1. Najprej integriramo po $y$, ker gostota od njega ni odvisna: $\int_0^x c\,e^{-x/2}\,dy = c\,x\,e^{-x/2}$. Integral po $x$ je $4c$, zato $c = \frac{1}{4}$.
 2. Robna gostota za $X$ je $f_X(x) = \frac{x}{4}\,e^{-x/2}$, $x > 0$.
-3. Pri danem $y$ teče $x$ od $y$ naprej: $f_Y(y) = \int_y^\infty \frac{1}{4} e^{-x/2}\,dx = \frac{1}{2} e^{-y/2}$, $y > 0$. To je eksponentna porazdelitev s parametrom $\frac{1}{2}$.
+3. Pri danem $y$ teče $x$ od $y$ naprej, zato je za $y > 0$
+$$f_Y(y) = \int_y^\infty \frac{1}{4} e^{-x/2}\,dx = \frac{1}{2} e^{-y/2}$$
+To je eksponentna porazdelitev s parametrom $\frac{1}{2}$.
 4. Območje $y < x$ ni pravokotno, zato sta časa odvisna.
-5. Po delih: $P(X \le 6) = \int_0^6 \frac{x}{4} e^{-x/2}\,dx = 1 - 4e^{-3} \approx 0{,}80$.
+5. Integriramo po delih:
+$$P(X \le 6) = \int_0^6 \frac{x}{4} e^{-x/2}\,dx$$
+$$P(X \le 6) = 1 - 4e^{-3} \approx 0{,}80$$
 6. $E(X) = \frac{1}{4} \cdot 16 = 4$, $E(X^2) = \frac{1}{4} \cdot 96 = 24$, torej $D(X) = 24 - 16 = 8$. Za eksponentno $Y$ je $E(Y) = 2$ in $D(Y) = 4$.
-7. $E(XY) = \int_0^\infty \frac{x}{4} e^{-x/2} \left(\int_0^x y\,dy\right) dx = \frac{1}{8}\int_0^\infty x^3 e^{-x/2}\,dx = \frac{96}{8} = 12$.
+7. Notranji integral je $\int_0^x y\,dy = \frac{x^2}{2}$, zato
+$$E(XY) = \int_0^\infty \frac{x}{4} e^{-x/2} \cdot \frac{x^2}{2}\,dx$$
+$$E(XY) = \frac{1}{8}\int_0^\infty x^3 e^{-x/2}\,dx = \frac{96}{8} = 12$$
 8. $K = 12 - 4 \cdot 2 = 4$ in $\rho = \frac{4}{\sqrt{8 \cdot 4}} = \frac{1}{\sqrt{2}} \approx 0{,}71$.
 9. Odgovor: v šestih letih pride do druge okvare z verjetnostjo približno $0{,}80$; časa sta močno pozitivno korelirana, saj je čakanje na prvo okvaro del čakanja na drugo.
 
@@ -285,14 +306,17 @@ $D(R - (S+T)) = D(R) + D(S + T)$, ker je $R$ neodvisna od $(S, T)$; $K(S, T) = \
 
 **Rešitev:**
 
-1. Pričakovana vrednost je linearna: $E(Z) = 50 - 20 - 12 = 18\,\mathrm{W}$.
-2. $K(S, T) = 0{,}25 \cdot 3 \cdot 4 = 3\,\mathrm{W^2}$.
+1. Pričakovana vrednost je linearna:
+$$E(Z) = 50 - 20 - 12 = 18\,\mathrm{W}$$
+2. Kovarianca porab je
+$$K(S, T) = 0{,}25 \cdot 3 \cdot 4 = 3\,\mathrm{W^2}$$
 3. Dokončaj sam:
 
 :::premisli
 Kolikšna sta $D(S + T)$ in $\sigma(Z)$? Ali bi bil odklon rezerve brez upoštevanja korelacije precenjen ali podcenjen?
 ---
-$D(S + T) = 9 + 16 + 2 \cdot 3 = 31$, zato je $D(Z) = 25 + 31 = 56\,\mathrm{W^2}$ in $\sigma(Z) \approx 7{,}5\,\mathrm{W}$. Brez korelacije bi dobili $\sqrt{50} \approx 7{,}1\,\mathrm{W}$: tveganje preobremenitve bi podcenili.
+$$D(S + T) = 9 + 16 + 2 \cdot 3 = 31$$
+Zato je $D(Z) = 25 + 31 = 56\,\mathrm{W^2}$ in $\sigma(Z) \approx 7{,}5\,\mathrm{W}$. Brez korelacije bi dobili $\sqrt{50} \approx 7{,}1\,\mathrm{W}$: tveganje preobremenitve bi podcenili.
 :::
 
 ## Pogoste napake
@@ -333,16 +357,27 @@ Vektor $(X, Y)$ ima gostoto $f(x, y) = c\,xy$ za $0 < y < x < 1$ in $0$ drugje. 
 
 **Rešitev:**
 
-1. $\int_0^1 \int_0^x c\,xy\,dy\,dx = c\int_0^1 \frac{x^3}{2}\,dx = \frac{c}{8}$, zato $c = 8$.
-2. $f_X(x) = \int_0^x 8xy\,dy = 4x^3$ za $0 < x < 1$; $f_Y(y) = \int_y^1 8xy\,dx = 4y(1 - y^2)$ za $0 < y < 1$.
+1. Integral gostote mora biti 1:
+$$\int_0^1 \int_0^x c\,xy\,dy\,dx = c\int_0^1 \frac{x^3}{2}\,dx = \frac{c}{8}$$
+Zato je $c = 8$.
+2. Robni gostoti sta za $0 < x < 1$ in $0 < y < 1$
+$$f_X(x) = \int_0^x 8xy\,dy = 4x^3$$
+$$f_Y(y) = \int_y^1 8xy\,dx = 4y(1 - y^2)$$
 3. Nista neodvisni: na trikotniku $0 < x < y < 1$ je $f = 0$, produkt $f_X f_Y$ pa pozitiven.
 4. Pogoja $y < x$ in $x \le 1 - y$ sta hkrati mogoča le za $y < \frac{1}{2}$. Pri takem $y$ teče $x$ od $y$ do $1 - y$:
-$$\int_y^{1-y} 8xy\,dx = 4y\big((1-y)^2 - y^2\big) = 4y(1 - 2y)$$
-5. $P(X + Y \le 1) = \int_0^{1/2} (4y - 8y^2)\,dy = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}$.
+$$\begin{aligned} \int_y^{1-y} 8xy\,dx &= 4y\big((1-y)^2 - y^2\big) \\ &= 4y(1 - 2y) \end{aligned}$$
+5. To integriramo še po $y$:
+$$P(X + Y \le 1) = \int_0^{1/2} (4y - 8y^2)\,dy$$
+$$P(X + Y \le 1) = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}$$
 6. $E(X) = \int_0^1 4x^4\,dx = \frac{4}{5}$ in $E(X^2) = \frac{2}{3}$, zato $D(X) = \frac{2}{3} - \frac{16}{25} = \frac{2}{75}$.
 7. $E(Y) = 4\left(\frac{1}{3} - \frac{1}{5}\right) = \frac{8}{15}$ in $E(Y^2) = 4\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{3}$, zato $D(Y) = \frac{1}{3} - \frac{64}{225} = \frac{11}{225}$.
-8. $E(XY) = \int_0^1 \int_0^x 8x^2y^2\,dy\,dx = \frac{8}{3}\int_0^1 x^5\,dx = \frac{4}{9}$, zato $K = \frac{4}{9} - \frac{32}{75} = \frac{4}{225}$.
-9. Ker je $\sqrt{\frac{2}{75} \cdot \frac{11}{225}} = \frac{\sqrt{66}}{225}$, je $\rho = \frac{4}{\sqrt{66}} \approx 0{,}49$.
+8. Pričakovana vrednost produkta je
+$$E(XY) = \int_0^1 \int_0^x 8x^2y^2\,dy\,dx$$
+$$E(XY) = \frac{8}{3}\int_0^1 x^5\,dx = \frac{4}{9}$$
+Zato je $K = \frac{4}{9} - \frac{32}{75} = \frac{4}{225}$.
+9. Produkt standardnih odklonov je
+$$\sigma(X)\,\sigma(Y) = \sqrt{\frac{2}{75} \cdot \frac{11}{225}} = \frac{\sqrt{66}}{225}$$
+Zato je $\rho = \frac{4}{\sqrt{66}} \approx 0{,}49$.
 
 ### Naloga 2
 
@@ -362,7 +397,10 @@ V škatli so 4 upori, 3 kondenzatorji in 2 diodi. Na slepo hkrati vzamemo 2 elem
 3. $E(X) = \frac{32}{36} = \frac{8}{9}$, $E(X^2) = \frac{44}{36} = \frac{11}{9}$, $D(X) = \frac{11}{9} - \frac{64}{81} = \frac{35}{81}$.
 4. $E(Y) = \frac{24}{36} = \frac{2}{3}$, $E(Y^2) = \frac{30}{36} = \frac{5}{6}$, $D(Y) = \frac{5}{6} - \frac{4}{9} = \frac{7}{18}$.
 5. Produkt $XY$ ni 0 le pri $(1, 1)$: $E(XY) = \frac{12}{36} = \frac{1}{3}$, zato $K = \frac{1}{3} - \frac{16}{27} = -\frac{7}{27}$.
-6. $\rho = -\frac{7}{27} : \sqrt{\frac{35}{81} \cdot \frac{7}{18}} = -\sqrt{\frac{2}{5}} \approx -0{,}63$. Predznak je negativen, ker imamo le dve mesti: vsak vzeti upor zasede mesto, ki bi ga lahko dobil kondenzator.
+6. Kovarianco delimo s produktom odklonov:
+$$\rho = -\frac{7}{27} : \sqrt{\frac{35}{81} \cdot \frac{7}{18}}$$
+$$\rho = -\sqrt{\frac{2}{5}} \approx -0{,}63$$
+Predznak je negativen, ker imamo le dve mesti: vsak vzeti upor zasede mesto, ki bi ga lahko dobil kondenzator.
 
 ### Naloga 3
 
@@ -370,15 +408,17 @@ V škatli so 4 upori, 3 kondenzatorji in 2 diodi. Na slepo hkrati vzamemo 2 elem
 
 **Rešitev:**
 
-1. (a) $X$ in $Y$ sta nekorelirani, če je $K(X, Y) = E(XY) - E(X)E(Y) = 0$.
+1. (a) $X$ in $Y$ sta nekorelirani, če je $K(X, Y) = 0$, torej
+$$E(XY) - E(X)\,E(Y) = 0$$
 2. Zaradi neodvisnosti je $p_{ij} = P(X = x_i)P(Y = y_j)$, zato
-$$E(XY) = \sum_i x_i P(X = x_i) \sum_j y_j P(Y = y_j) = E(X)\,E(Y).$$
+$$E(XY) = \sum_i x_i P(X = x_i) \sum_j y_j P(Y = y_j)$$
+$$E(XY) = E(X)\,E(Y)$$
 Vsoti konvergirata absolutno, ker sta disperziji končni, zato smemo vrstni red seštevanja menjati. Sledi $K(X,Y) = 0$.
 3. (b) Tu obrat **velja**. Pišimo $a = P(X = 1)$, $b = P(Y = 1)$. Ker je $XY = 1$ samo pri $X = Y = 1$, je $E(XY) = P(X = 1, Y = 1)$, poleg tega $E(X) = a$ in $E(Y) = b$.
 4. Iz $K = 0$ sledi $P(X = 1, Y = 1) = ab$. Preostale celice določijo robovi:
-$$P(X = 1, Y = 0) = a - ab = a(1 - b)$$
-$$P(X = 0, Y = 1) = b - ab = (1-a)b$$
-$$P(X = 0, Y = 0) = 1 - a - b + ab = (1-a)(1-b)$$
+$$\begin{aligned} P(X = 1, Y = 0) &= a - ab \\ &= a(1 - b) \end{aligned}$$
+$$\begin{aligned} P(X = 0, Y = 1) &= b - ab \\ &= (1-a)b \end{aligned}$$
+$$\begin{aligned} P(X = 0, Y = 0) &= 1 - a - b + ab \\ &= (1-a)(1-b) \end{aligned}$$
 5. Vse štiri celice so produkti robnih verjetnosti, torej sta $X$ in $Y$ neodvisni. Pri več vrednostih sklep odpove, kot pokaže oddajnik s štirimi točkami: tam je prostih celic več, enačba $K = 0$ pa ena sama.
 
 ## Drugače: Z analogijo

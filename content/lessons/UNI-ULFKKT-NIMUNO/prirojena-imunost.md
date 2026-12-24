@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Obrat za infuzijske raztopine je imel onesnaženo vodo. Tehnolog je raztopino pretočil skozi filter s porami $0{,}22\,\mathrm{\mu m}$, ki zadrži vse bakterije. Test sterilnosti je bil brezhiben: v štirinajstih dneh ni zraslo nič. Kljub temu bi bolnik uro po infuziji dobil mrzlico in $39\,^\circ\mathrm{C}$.
+Obrat za infuzijske raztopine je imel onesnaženo vodo. Tehnolog je raztopino pretočil skozi filter s porami $0{,}22\,\mathrm{\mu m}$, ki zadrži bakterije. Test sterilnosti je bil brezhiben: v štirinajstih dneh ni zraslo nič. Kljub temu bi bolnik uro po infuziji dobil mrzlico in $39\,^\circ\mathrm{C}$.
 
 Živega mikroba v steklenici ni. Kaj je torej sprožilo obrambo? Zapiši svojo domnevo, preden bereš naprej.
 
@@ -44,7 +44,7 @@ Mikrob se hitro spreminja, receptor v genomu pa ne. Zato se splača prepoznavati
 
 Poleg celičnih obstajajo **topni** receptorji v krvi: lektin, ki veže manozo (MBL), fikolini in C-reaktivni protein (CRP).
 
-**Od vezave do odziva.** TLR se ob vezavi združita v dimer. Adapter MyD88 sproži kinaze, te pa razgradnjo zaviralca IκB. Sproščeni dejavnik **NF-κB** vstopi v jedro in prižge gene za citokine TNF, IL-6 in pro-IL-1β. Virusna nukleinska kislina prek dejavnikov IRF sproži **interferone tipa I**, ki v sosednjih celicah zavrejo razmnoževanje virusov in okrepijo **celice NK**. Te ubijajo okužene celice, ki so izgubile molekule MHC razreda I.
+**Od vezave do odziva.** Dva TLR se ob vezavi združita v dimer. Adapter MyD88 (pri TLR3 namesto njega TRIF) sproži kinaze, te pa razgradnjo zaviralca IκB. Sproščeni dejavnik **NF-κB** vstopi v jedro in prižge gene za citokine TNF, IL-6 in pro-IL-1β. Virusna nukleinska kislina prek dejavnikov IRF sproži **interferone tipa I**, ki v sosednjih celicah zavrejo razmnoževanje virusov in okrepijo **celice NK**. Te ubijajo okužene celice, ki so izgubile molekule MHC razreda I.
 
 IL-1β potrebuje še drugi signal: receptor NLRP3 zgradi **inflamasom**, ta aktivira kaspazo-1, ki odreže pro-IL-1β v delujočo obliko.
 
@@ -58,14 +58,14 @@ Srečeval bi lastno DNA iz odmrlih celic. Tudi ta ima nekaj nemetiliranih CpG, z
 
 ### 3. Fagociti
 
-**Definicija.** Fagocitoza je privzem delca, večjega od približno $0{,}5\,\mathrm{\mu m}$, z od aktina odvisnim objemom membrane. **Fagociti** so celice, specializirane zanjo:
+**Definicija.** Fagocitoza je privzem delca, večjega od približno $0{,}5\,\mathrm{\mu m}$: celica ga s pomočjo aktinskega ogrodja objame z membrano. **Fagociti** so celice, specializirane zanjo:
 
 - **makrofagi** živijo v tkivih, prvi opazijo vdor, izločajo citokine in počistijo ostanke;
 - **nevtrofilci** krožijo v krvi, v tkivo pridejo prvi v velikem številu in po nekaj dneh odmrejo (gnoj);
 - **monociti** iz krvi v tkivu dozorijo v makrofage ali dendritičnim podobne celice;
 - **dendritične celice** požrejo malo, a antigen odnesejo v bezgavko in tako povežejo prirojeno imunost s pridobljeno.
 
-Iste korake opraviš pri vsaki fagocitozi:
+Vsaka fagocitoza poteka v petih korakih:
 
 1. **Kemotaksa:** celica sledi gradientu C5a, IL-8 ali bakterijskih formilnih peptidov.
 2. **Vezava:** neposredno na PRR ali prek opsonina. **Opsonin** je molekula, ki prekrije delec in jo fagocit prepozna, npr. C3b (receptor CR1) in IgG (receptor Fc).
@@ -99,6 +99,12 @@ Oklepaj $r = g - kP$ je po predpostavki konstanten, zato je rešitev $N(t) = N(0
 
 Število bakterij $N(0)$ v pogoju ne nastopa: odloča *koncentracija fagocitov*, ne razmerje med njimi in bakterijami. Izrek odpove, ko je bakterij toliko, da so fagociti nasičeni.
 
+Preveri napoved na skici: poišči koncentracijo, pri kateri se črta obrne navzdol, nato zmanjšaj začetno število bakterij in poglej, ali se meja premakne.
+
+:::skica fagociti/okuzba
+opis: Interaktivna skica s podatki Primera 3. Zgoraj je lestvica koncentracije nevtrofilcev z mejo 385 000 na mililiter, spodaj število bakterij v šestih urah v logaritemski lestvici. Na začetku je izbran bolnik s 150 000 nevtrofilci na mililiter in 100 000 bakterijami: bakterije se podvojijo v 147 minutah. Učenec spreminja koncentracijo nevtrofilcev in začetno število bakterij. Pri zdravem človeku s 4 milijoni nevtrofilcev na mililiter se število bakterij v 96 minutah zmanjša tisočkrat. Če je bakterij na začetku stokrat manj, se črta le premakne navzdol, meja pa ostane ista.
+:::
+
 *Preizkus: kaj se zgodi pri $P = P_k$? Rast in pobiranje se izravnata, $N$ ostane enak.*
 
 ### 5. Vnetje: kako fagociti pridejo na kraj
@@ -115,9 +121,9 @@ Oklepaj $r = g - kP$ je po predpostavki konstanten, zato je rešitev $N(t) = N(0
 | IL-8 (CXCL8) | privabi nevtrofilce |
 | IL-10, lipoksini | utišanje vnetja |
 
-Razširjene arteriole dajo rdečino in toploto, uhajanje plazme oteklino, prostaglandini in bradikinin bolečino.
+Histamin sprostijo mastociti. Razširjene arteriole dajo rdečino in toploto, uhajanje plazme oteklino, prostaglandini in bradikinin bolečino.
 
-Nevtrofilec zapusti žilo v štirih korakih: **kotaljenje** po selektinih (šibke vezi), **aktivacija** s kemokinom, **trdna pritrditev** integrinov na ICAM-1 in **prehod** med endotelijskimi celicami.
+Nevtrofilec zapusti žilo v štirih korakih: **kotaljenje** po selektinih (šibke vezi), **aktivacija** s kemokinom, **trdna pritrditev** integrinov na ICAM-1 (beljakovino na površini endotelija) in **prehod** med endotelijskimi celicami.
 
 Citokini delujejo tudi na daljavo. V hipotalamusu sprožijo nastanek prostaglandina E₂, ki zviša nastavljeno telesno temperaturo; zato ibuprofen vročino zniža. Če TNF preplavi ves krvni obtok, se žile razširijo povsod, tlak pade: to je pot v septični šok.
 
@@ -201,7 +207,7 @@ $D = \dfrac{c\,V}{m\,t}$, $\quad c_m = \dfrac{D_m\,m\,t}{V}$
 
 ### Primer 2: sterilno, a nevarno
 
-Onesnažena raztopina iz uvoda je imela $2{,}0 \cdot 10^5$ bakterij *E. coli* na mililiter. Vse so razpadle, filter je zadržal celične ostanke, LPS pa je v celoti prešel. Ena bakterija ima približno $2{,}0 \cdot 10^6$ molekul LPS z molsko maso okoli $10\,000\,\mathrm{g/mol}$; $1\,\mathrm{EU}$ ustreza približno $100\,\mathrm{pg}$. Kolikokrat je presežena meja $0{,}7\,\mathrm{EU/mL}$?
+Onesnažena raztopina iz uvoda je imela $2{,}0 \cdot 10^5$ bakterij *E. coli* na mililiter. Vse so razpadle, filter je zadržal celične ostanke, LPS pa je v celoti prešel. Ena bakterija ima približno $2{,}0 \cdot 10^6$ molekul LPS z molsko maso okoli $10\,000\,\mathrm{g/mol}$; $1\,\mathrm{EU}$ ustreza približno $100\,\mathrm{pg}$. Koncentracija bakterij in popoln prehod LPS sta modelska podatka, število in masa molekul pa sta reda velikosti za *E. coli*. Kolikokrat je presežena meja $0{,}7\,\mathrm{EU/mL}$?
 
 **Podatki:** $n_b = 2{,}0 \cdot 10^5\,\mathrm{mL^{-1}}$, $n_L = 2{,}0 \cdot 10^6$, $M = 10\,000\,\mathrm{g/mol}$, $1\,\mathrm{EU} \approx 100\,\mathrm{pg}$
 **Iščemo:** koncentracijo endotoksina in razmerje z mejo
@@ -228,7 +234,7 @@ $m_1 = \dfrac{n_L\,M}{N_A}$, $\quad \gamma = n_b\,m_1$
 
 ### Primer 3: bolnik z malo nevtrofilci
 
-Bakterija se v tkivu podvoji v $90\,\mathrm{min}$. Konstanta pobiranja je $k = 2{,}0 \cdot 10^{-8}\,\mathrm{mL\,min^{-1}}$ na nevtrofilec. (a) Izračunaj kritično koncentracijo. (b) Kaj se dogaja z okužbo pri bolniku po kemoterapiji s $P = 1{,}5 \cdot 10^5\,\mathrm{mL^{-1}}$? (c) V kolikšnem času zdrav človek s $P = 4{,}0 \cdot 10^6\,\mathrm{mL^{-1}}$ zmanjša število bakterij $1000$-krat?
+Bakterija se v tkivu podvoji v $90\,\mathrm{min}$. Konstanta pobiranja je $k = 2{,}0 \cdot 10^{-8}\,\mathrm{mL\,min^{-1}}$ na nevtrofilec (izmerjeno v suspenziji zunaj telesa; vzamemo, da velja tudi v tkivu in da je tam nevtrofilcev toliko kot v krvi). (a) Izračunaj kritično koncentracijo. (b) Kaj se dogaja z okužbo pri bolniku po kemoterapiji s $P = 1{,}5 \cdot 10^5\,\mathrm{mL^{-1}}$? (c) V kolikšnem času zdrav človek s $P = 4{,}0 \cdot 10^6\,\mathrm{mL^{-1}}$ zmanjša število bakterij $1000$-krat?
 
 **Podatki:** $t_2 = 90\,\mathrm{min}$, $k = 2{,}0 \cdot 10^{-8}\,\mathrm{mL\,min^{-1}}$, obe koncentraciji $P$
 **Iščemo:** $P_k$; podvojitveni čas pri bolniku; čas za $1000$-kratno zmanjšanje
@@ -312,7 +318,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Konvertaza C3bBb cepi C3 po Michaelis-Mentenovi enačbi s $k_{kat} = 1{,}8\,\mathrm{s^{-1}}$ in $K_M = 5{,}8\,\mathrm{\mu mol/L}$. V plazmi je $1{,}2\,\mathrm{g/L}$ C3 z molsko maso $185\,000\,\mathrm{g/mol}$. Konvertaza razpada eksponentno z razpolovnim časom $90\,\mathrm{s}$. (a) Koliko molekul C3 povprečno razcepi ena konvertaza? (b) Na bakterijo se veže $10\,\%$ nastalega C3b, polovica vezanega naredi novo konvertazo. Na lastni celici zaradi DAF in faktorja H konvertazo naredi le $5\,\%$ vezanega C3b, njen razpolovni čas pa je $9\,\mathrm{s}$. Za obe površini izračunaj, koliko novih konvertaz da ena (faktor $R$), in razloži izid. (c) Pri kateri koncentraciji C3 se zanka na bakteriji neha širiti?
+Konvertaza C3bBb cepi C3 po Michaelis-Mentenovi enačbi s $k_{kat} = 1{,}8\,\mathrm{s^{-1}}$ in $K_M = 5{,}8\,\mathrm{\mu mol/L}$. V plazmi je $1{,}2\,\mathrm{g/L}$ C3 z molsko maso $185\,000\,\mathrm{g/mol}$. Konvertaza razpada eksponentno z razpolovnim časom $90\,\mathrm{s}$. (a) Koliko molekul C3 povprečno razcepi ena konvertaza? (b) Na bakterijo se veže $10\,\%$ nastalega C3b, polovica vezanega naredi novo konvertazo. Na lastni celici zaradi DAF in faktorja H konvertazo naredi le $5\,\%$ vezanega C3b, njen razpolovni čas pa je $9\,\mathrm{s}$. Za obe površini izračunaj, koliko novih konvertaz da ena (faktor $R$), in razloži izid. (c) Pri kateri koncentraciji C3 se zanka na bakteriji neha širiti? Podatki $k_{kat}$, $K_M$ in $90\,\mathrm{s}$ so blizu izmerjenim za čisto konvertazo; deleži vezanega C3b in $9\,\mathrm{s}$ so modelski podatki.
 
 **Rešitev:**
 
@@ -328,7 +334,7 @@ Konvertaza C3bBb cepi C3 po Michaelis-Mentenovi enačbi s $k_{kat} = 1{,}8\,\mat
 6. Lastna celica: življenjski čas je $10$-krat krajši, zato je cepitev le $12{,}3$:
 
    $$R = 12{,}3 \cdot 0{,}10 \cdot 0{,}05 \approx 0{,}062$$
-7. Pri $R > 1$ število konvertaz raste kot $R^n$ (po štirih krogih na bakteriji že okoli $1450$), pri $R < 1$ zanka ugasne. Regulatorji torej ne preprečijo prvega C3b, ampak verižno širjenje.
+7. Pri $R > 1$ število konvertaz raste kot $R^n$ (po štirih krogih na bakteriji z nezaokroženim $R$ že okoli $1450$), pri $R < 1$ zanka ugasne. Regulatorji torej ne preprečijo prvega C3b, ampak verižno širjenje.
 8. (c) Meja $R = 1$ zahteva $v\tau = \dfrac{1}{0{,}10 \cdot 0{,}50} = 20$ cepitev, torej $v = \dfrac{20}{129{,}8} \approx 0{,}154\,\mathrm{s^{-1}}$.
 9. Iz Michaelis-Mentenove enačbe:
 
@@ -388,6 +394,14 @@ $$P > \frac{g}{k}\left(1 + \frac{N}{K}\right)$$
 Pri majhnem $N$ dobimo izrek iz razlage. Pri velikem odmerku pa okužba uide tudi pri številu fagocitov, ki bi majhen odmerek počistilo. Zato pomaga čiščenje rane: zmanjša $N$, ne da bi spremenilo $P$.
 
 **Brez spomina, a ne brez sledi.** Po nekaterih dražljajih (npr. cepivu BCG) se monociti več mesecev odzivajo močneje zaradi epigenetskih sprememb. To je **trenirana imunost**: ni klonska in ni vezana na en antigen.
+
+## Drugače: Uporaba v stroki
+
+- **Farmacevtska proizvodnja.** Endotoksin v infuzijah in vodi za injekcije merijo s testom LAL, ki izkorišča prirojeno imunost ostvarja: izvleček njegovih krvnih celic se ob LPS strdi. Zamenjuje ga rekombinantni faktor C, ena od beljakovin iste kaskade. Steklovino pred polnjenjem segrevajo na okoli $250\,^\circ\mathrm{C}$, ker običajno avtoklaviranje LPS ne uniči zanesljivo.
+- **Biotehnologija.** Beljakovina, pridobljena v *E. coli*, je po razbitju celic onesnažena z LPS. Odstranijo ga npr. z ionsko izmenjevalno kromatografijo, saj je močno negativno nabit.
+- **Laboratorijska diagnostika.** CRP v krvi naraste v nekaj urah po začetku vnetja, zato z njim spremljajo potek bolezni in uspeh zdravljenja. Ob sumu na okvaro komplementa izmerijo CH50, AH50, C3 in C4.
+- **Klinična medicina.** Ekulizumab, protitelo proti C5, zavre nastanek MAC pri paroksizmalni nočni hemoglobinuriji. Bolnika pred zdravljenjem praviloma cepijo proti meningokokom; razlog poznaš iz Primera 4.
+- **Dermatologija in cepiva.** Imikvimod v kremi aktivira TLR7 in z vnetjem odstranjuje virusne bradavice in aktinične keratoze. Nekatera cepiva vsebujejo razstrupljen del LPS, ki prek TLR4 okrepi odziv.
 
 ## Preveri se
 

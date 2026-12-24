@@ -5,19 +5,19 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-»Kisik v bolnišničnem omrežju ima $20\,^\circ\mathrm{C}$. Če z njim hitro napolnimo prazno, toplotno izolirano jeklenko, bo imel tudi v njej $20\,^\circ\mathrm{C}$. Od kod pa naj bi prišla toplota?« Tako je med pripravo na izpit sklepal kolega in nihče mu ni znal ugovarjati.
+»Kisik v omrežju polnilnice plinov ima $20\,^\circ\mathrm{C}$. Če z njim hitro napolnimo prazno, toplotno izolirano jeklenko, bo imel tudi v njej $20\,^\circ\mathrm{C}$. Od kod pa naj bi prišla toplota?« Tako je med pripravo na izpit sklepal kolega in nihče mu ni znal ugovarjati.
 
 Sklep zveni trdno, a je napačen, in to krepko: brez izgub bi se plin segrel na skoraj $140\,^\circ\mathrm{C}$. Napaka ni v številkah. Kolega je uporabil energijski zakon, ki velja za **zaprt** sistem, jeklenka med polnjenjem pa je **odprt**. Skozi ventil ne prihaja samo snov z energijo, ampak tudi delo.
 
-Isti račun potrebujemo za grelnik krvi v operacijski dvorani, za uparjalnik v tovarni zdravil in za parno turbino. Izpeljali ga bomo iz razlike med obema sistemoma in z njim razsodili spor.
+Isti račun potrebujemo za pasterizator v mlekarni, za uparjalnik v tovarni zdravil in za parno turbino. Izpeljali ga bomo iz razlike med obema sistemoma in z njim razsodili spor.
 
 ## Razlaga
 
 ### Dva sistema drug ob drugem
 
-Vzemimo raztopino v zataljeni ampuli in raztopino, ki teče skozi grelnik infuzije.
+Vzemimo sok, ki ga segrevamo v zaprti steklenici, in sok, ki teče skozi pasterizator.
 
-| | ampula | grelnik infuzije |
+| | steklenica | pasterizator |
 |---|---|---|
 | vrsta sistema | zaprt | odprt |
 | snov čez mejo | ne | da |
@@ -134,15 +134,21 @@ Preverimo z računom. Jeklenka **ni** v stacionarnem stanju, zato potrebujemo ce
 
 Za kisik je $\kappa \approx 1{,}40$, zato $T_2 = 1{,}40 \cdot 293\,\mathrm{K} \approx 410\,\mathrm{K}$, približno $137\,^\circ\mathrm{C}$. Prava jeklenka se segreje precej manj, ker plin medtem greje težko kovinsko steno. Pojav je kljub temu tako izrazit, da jeklenke s kisikom polnijo počasi.
 
+V dokazu se je masa $m$ krajšala. Kaj to pomeni za temperaturo med polnjenjem? Napovej, nato na skici potisni v jeklenko še preostali plin in zamenjaj kisik z argonom.
+
+:::skica polnjenje-jeklenke/polnjenje
+opis: Interaktivna skica. Prazno izolirano jeklenko s prostornino 10 L polnimo s kisikom iz omrežja pri 10 bar in 20 °C. Bat v cevi ponazarja plin, ki potiska. Na začetku je vstopila polovica plina: tlak v jeklenki je 5 bar, temperatura 137 °C; plin je prinesel 8,9 kJ notranje energije in 3,6 kJ pretočnega dela. Učenec spreminja vstopljeni delež od 0 do 100 % in plin (kisik, argon, ogljikov dioksid). Temperatura je med polnjenjem ves čas ista, 137 °C pri kisiku, 216 °C pri argonu in 105 °C pri ogljikovem dioksidu; raste le tlak.
+:::
+
 ### Postopek
 
 (1) Nariši sistem z mejo in napiši snovno bilanco. (2) Presodi: zaprt ali odprt, stacionaren ali ne. (3) Izberi eno referenčno stanje. (4) Prečrtaj člene, ki so nič ali zanemarljivi, in povej zakaj. (5) Izračunaj neznanko. (6) Preveri predznak: ali naprava res prejema oziroma oddaja toploto?
 
 ## Rešeni primeri
 
-### Primer 1 (lažji): grelnik krvi
+### Primer 1 (lažji): grelnik gojišča
 
-Pri veliki krvavitvi bolnik dobiva kri iz hladilnika. Grelnik jo mora s $4\,^\circ\mathrm{C}$ segreti na $37\,^\circ\mathrm{C}$ pri pretoku $100\,\mathrm{mL/min}$. Gostota krvi je $1060\,\mathrm{kg/m^3}$, specifična toplota $3{,}6\,\mathrm{kJ/(kg\,K)}$. Kolikšen toplotni tok mora prejeti kri?
+Bioreaktor z bakterijami med gojenjem dobiva zgoščeno gojišče iz hladilnice. Pretočni grelnik ga mora s $4\,^\circ\mathrm{C}$ segreti na $37\,^\circ\mathrm{C}$ pri pretoku $100\,\mathrm{mL/min}$. Gostota gojišča je $1060\,\mathrm{kg/m^3}$, specifična toplota $3{,}6\,\mathrm{kJ/(kg\,K)}$. Kolikšen toplotni tok mora prejeti gojišče?
 
 **Podatki:** $\dot V = 100\,\mathrm{mL/min}$, $\rho = 1060\,\mathrm{kg/m^3}$, $c_p = 3{,}6\,\mathrm{kJ/(kg\,K)}$, $T_1 = 4\,^\circ\mathrm{C}$, $T_2 = 37\,^\circ\mathrm{C}$
 **Iščemo:** toplotni tok $\Phi$
@@ -154,9 +160,9 @@ $\dot m = \rho\dot V$, $\Phi = \dot m c_p\,(T_2 - T_1)$
 **Rešitev:**
 
 1. Sistem je cevka v grelniku. Je odprt in stacionaren, dela ni, zato je $\Phi = \dot m\,(h_2 - h_1)$.
-2. $100\,\mathrm{mL}$ krvi ima maso $0{,}106\,\mathrm{kg}$, zato $\dot m = 0{,}106/60\,\mathrm{kg/s} \approx 1{,}767 \cdot 10^{-3}\,\mathrm{kg/s}$.
+2. $100\,\mathrm{mL}$ gojišča ima maso $0{,}106\,\mathrm{kg}$, zato $\dot m = 0{,}106/60\,\mathrm{kg/s} \approx 1{,}767 \cdot 10^{-3}\,\mathrm{kg/s}$.
 3. $\Phi = 1{,}767 \cdot 10^{-3} \cdot 3600 \cdot 33\,\mathrm{W} \approx 210\,\mathrm{W}$.
-4. Odgovor: kri mora prejeti $210\,\mathrm{W}$. Bolnikovo telo v mirovanju oddaja le okoli $100\,\mathrm{W}$, zato bi ga hladna kri nevarno podhladila.
+4. Odgovor: gojišče mora prejeti $210\,\mathrm{W}$. Brez grelnika bi moral enak toplotni tok dodatno prispevati bioreaktor, sicer bi se kultura ohlajala.
 
 ### Primer 2: segrevanje vode za čiščenje z vbrizgom pare
 
@@ -262,7 +268,7 @@ Znati moraš povedati:
 
 ### Naloga 1: parni kotel na zemeljski plin
 
-Bolnišnični kotel daje $0{,}200\,\mathrm{kg/s}$ nasičene pare z $h = 2725\,\mathrm{kJ/kg}$ iz napajalne vode z $h = 334{,}4\,\mathrm{kJ/kg}$. Kurimo metan z $20\,\%$ prebitkom zraka ($21\,\%$ $\mathrm{O_2}$, $79\,\%$ $\mathrm{N_2}$), metan in zrak vstopata pri $25\,^\circ\mathrm{C}$. Poteka $\mathrm{CH_4} + 2\,\mathrm{O_2} \to \mathrm{CO_2} + 2\,\mathrm{H_2O}(g)$ z $\Delta H_\mathrm{r} = -802{,}3\,\mathrm{kJ/mol}$, zgorevanje je popolno. Dimni plini izstopajo pri $200\,^\circ\mathrm{C}$. Povprečne $C_p$ v $\mathrm{J/(mol\,K)}$ so: $\mathrm{CO_2}$ $40{,}6$; $\mathrm{H_2O}(g)$ $34{,}3$; $\mathrm{O_2}$ $30{,}2$; $\mathrm{N_2}$ $29{,}3$. Skozi stene kotla se izgubi $5{,}0\,\%$ sproščene toplote.
+Kotel v mlekarni daje $0{,}200\,\mathrm{kg/s}$ nasičene pare z $h = 2725\,\mathrm{kJ/kg}$ iz napajalne vode z $h = 334{,}4\,\mathrm{kJ/kg}$. Kurimo metan z $20\,\%$ prebitkom zraka ($21\,\%$ $\mathrm{O_2}$, $79\,\%$ $\mathrm{N_2}$), metan in zrak vstopata pri $25\,^\circ\mathrm{C}$. Poteka $\mathrm{CH_4} + 2\,\mathrm{O_2} \to \mathrm{CO_2} + 2\,\mathrm{H_2O}(g)$ z $\Delta H_\mathrm{r} = -802{,}3\,\mathrm{kJ/mol}$, zgorevanje je popolno. Dimni plini izstopajo pri $200\,^\circ\mathrm{C}$. Povprečne $C_p$ v $\mathrm{J/(mol\,K)}$ so: $\mathrm{CO_2}$ $40{,}6$; $\mathrm{H_2O}(g)$ $34{,}3$; $\mathrm{O_2}$ $30{,}2$; $\mathrm{N_2}$ $29{,}3$. Skozi stene kotla se izgubi $5{,}0\,\%$ sproščene toplote.
 a) Določi porabo metana in izkoristek kotla.
 b) Koliko goriva prihranimo, če dimne pline z napajalno vodo ohladimo na $110\,^\circ\mathrm{C}$ (voda ostane v plinastem stanju)? Stanje vode pred napravo za izrabo toplote je isto.
 
@@ -323,7 +329,7 @@ Bilanca trdi, da sta skupni višini vstopnih in izstopnih stolpcev enaki: $805 +
 
 ## Drugače: Uporaba v stroki
 
-- **Medicina.** Vlažilnik v ventilatorju segreva in vlaži vdihani zrak. Večina njegove moči gre v izparevanje vode, ne v segrevanje zraka.
+- **Tehniška varnost.** Iz energijske bilance reaktorja z eksotermno reakcijo ocenijo, kako hitro bi temperatura naraščala, če hlajenje odpove, in koliko časa ostane za ukrepanje.
 - **Farmacija.** Pri sušenju granulata za tablete iz vlage in temperature zraka na izstopu sproti računajo, koliko vode je še v zrnih.
 - **Biotehnologija.** V velikih bioreaktorjih hlajenje omeji hitrost rasti: toplota presnove raste s prostornino, hladilna površina plašča pa počasneje.
 - **Živilstvo.** Pasterizator dotekajoče mleko greje z iztekajočim. Entalpija, ki bi odtekla, se tako vrne v postopek.
@@ -341,14 +347,14 @@ Bilanca trdi, da sta skupni višini vstopnih in izstopnih stolpcev enaki: $805 +
 ~ To velja le, če sta $\Phi$ in $P$ skupaj nič, na primer v dušilnem ventilu.
 > V stacionarnem stanju je $\mathrm{d}E/\mathrm{d}t = 0$: kar priteče, tudi odteče.
 
-? Naprava za hemodializo segreva $500\,\mathrm{mL/min}$ raztopine s $15\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Gostota je $1{,}00\,\mathrm{kg/L}$, $c_p = 4180\,\mathrm{J/(kg\,K)}$. Kolikšno moč v vatih mora prejeti raztopina?
+? Pretočni grelnik pred fermentorjem segreva $500\,\mathrm{mL/min}$ razredčenega gojišča s $15\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Gostota je $1{,}00\,\mathrm{kg/L}$, $c_p = 4180\,\mathrm{J/(kg\,K)}$. Kolikšno moč v vatih mora prejeti gojišče?
 = 766 W | 5
 ~ 45980 | Pretok je na minuto; moč potrebuje kilograme na sekundo, deli s $60$.
 ~ 1289 | Uporabil si končno temperaturo $37$ namesto razlike $22\,\mathrm{K}$.
 ~ 0,766 | To je vrednost v kilovatih; vprašanje sprašuje po vatih.
 > $\Phi = (0{,}500/60) \cdot 4180 \cdot 22 \approx 766\,\mathrm{W}$.
 
-? Kompresor za medicinski zrak stiska $0{,}020\,\mathrm{kg/s}$ zraka, ki se pri tem segreje z $20\,^\circ\mathrm{C}$ na $120\,^\circ\mathrm{C}$. Izgub ni. Študent zapiše: (1) sistem je odprt in stacionaren; (2) $\Phi = 0$; (3) $P = \dot m c_V\,\Delta T = 0{,}020 \cdot 718 \cdot 100 = 1436\,\mathrm{W}$. Kje je napaka?
+? Kompresor za prezračevanje bioreaktorja stiska $0{,}020\,\mathrm{kg/s}$ zraka, ki se pri tem segreje z $20\,^\circ\mathrm{C}$ na $120\,^\circ\mathrm{C}$. Izgub ni. Študent zapiše: (1) sistem je odprt in stacionaren; (2) $\Phi = 0$; (3) $P = \dot m c_V\,\Delta T = 0{,}020 \cdot 718 \cdot 100 = 1436\,\mathrm{W}$. Kje je napaka?
 - v koraku 1
 ~ Zrak ves čas teče skozi kompresor in tokovi so stalni, zato korak drži.
 - v koraku 2
@@ -377,11 +383,11 @@ točka: 100; 2676 | para | levo
 ~ Padca sta okoli $2500$ in $260\,\mathrm{kJ/kg}$; razmerje je bliže deset.
 > Para odda $2676 - 155 = 2521\,\mathrm{kJ/kg}$, voda $418 - 155 = 263\,\mathrm{kJ/kg}$. Zato so opekline s paro hujše.
 
-? Grelnik infuzije deluje z največjo močjo in segreva raztopino z $21\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Medicinska sestra pretok podvoji, moč ostane ista. S kolikšno temperaturo raztopina zdaj izstopa?
+? Grelnik v polnilnici sokov deluje z največjo močjo in segreva sok z $21\,^\circ\mathrm{C}$ na $37\,^\circ\mathrm{C}$. Upravljavec pretok podvoji, moč ostane ista. S kolikšno temperaturo sok zdaj izstopa?
 - $37\,^\circ\mathrm{C}$, ker moči ni spremenila
-~ Ista moč se zdaj porazdeli na dvakrat toliko raztopine.
+~ Ista moč se zdaj porazdeli na dvakrat toliko soka.
 - $18{,}5\,^\circ\mathrm{C}$
-~ Razpolovil si temperaturo namesto temperaturne razlike; raztopina ne more izstopiti hladnejša, kot je vstopila.
+~ Razpolovil si temperaturo namesto temperaturne razlike; sok ne more izstopiti hladnejši, kot je vstopil.
 + $29\,^\circ\mathrm{C}$
 - $53\,^\circ\mathrm{C}$
 ~ Pretok in segretje sta pri isti moči obratno sorazmerna, ne premo.
@@ -422,6 +428,8 @@ F | dotok | F = K + V | kg/s
 K | tok koncentrata | K = F\,\frac{w_F}{w_K} | kg/s
 V | tok odparjene vode | V = F - K | kg/s | v Primeru 4: prostornina
 w_F, w_K | masni delež učinkovine | | –
+S | tok grelne pare | S = \frac{\Phi}{0{,}95\,h_\mathrm{izp}} | kg/s
+c_F, c_K | specifična toplota dotoka in koncentrata | | J/(kg\,K)
 h_F, h_K, h_V | entalpija dotoka, koncentrata in pare | | J/kg
 \Phi_\mathrm{presnova} | toplota, ki jo sprošča presnova, na sekundo | | W
 \Phi_\mathrm{izgube} | toplotne izgube na sekundo | | W

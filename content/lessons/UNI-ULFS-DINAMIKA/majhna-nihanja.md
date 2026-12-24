@@ -68,6 +68,12 @@ Polno amplitudo doseže, a pozneje. Razstavitev začetka na $(1, 1)$ in $(1, -1)
 
 Oblika pove le razmerje amplitud. Velikost in fazo določi začetek gibanja.
 
+Spodaj kosa odmakni po svoje. Poišči oba začetka, pri katerih se amplituda ne seli, nato poskusi še začetek, ki ni ne eden ne drugi, na primer $(4, 2)$.
+
+:::skica sklopljeni-nihali/zacetek
+opis: Interaktivna skica. Dva enaka kosa na drogovih povezuje vzmet s koeficientom 6,2 N/m; prvi je na začetku odmaknjen za 4 cm, drugi za 0. Deleža sočasnega in nasprotnega načina sta 2 cm, amplituda se v celoti preseli na drugi kos v 15,7 s. Učenec spreminja začetna odmika, čas in vzmet. Pri enakih ali nasprotno enakih odmikih ostane le en način in se amplitudi ne spreminjata.
+:::
+
 **3. Zakaj je blizu ravnovesja skoraj vse harmonično.** Naj lego sistema opisuje ena koordinata $q$, sile pa naj imajo potencialno energijo $V(q)$, ki je dvakrat zvezno odvedljiva. Ravnovesje $q_0$ je tam, kjer je $V'(q_0) = 0$. Pišimo $q = q_0 + \eta$ in razvijmo:
 
 $$V(q_0 + \eta) \approx V(q_0) + \frac12V''(q_0)\,\eta^2$$
@@ -357,7 +363,7 @@ Trije vozički z masami $2\,\mathrm{kg}$, $1\,\mathrm{kg}$, $2\,\mathrm{kg}$ sto
 
 ### Naloga 3
 
-(a) Natančno navedi izrek o frekvenci majhnega nihanja za eno koordinato. (b) Dokaži: pri več koordinatah je energija vsota energij lastnih načinov, brez mešanih členov. (c) Utemelji, ali je vsako gibanje sistema z dvema lastnima frekvencama periodično.
+(a) Natančno navedi izrek o frekvenci majhnega nihanja za eno koordinato. (b) Dokaži: pri več koordinatah je energija vsota energij lastnih načinov, brez mešanih členov. (c) Utemelji, ali je vsako gibanje sistema z dvema neničelnima lastnima frekvencama periodično.
 
 **Rešitev:**
 

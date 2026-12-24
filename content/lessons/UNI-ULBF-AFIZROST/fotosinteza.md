@@ -89,7 +89,7 @@ $$\mathrm{2\,H_2O + 2\,NADP^+ \rightarrow O_2 + 2\,NADPH + 2\,H^+}$$
 
 in stane vsaj 8 fotonov. Kisik izvira iz vode, ne iz $\mathrm{CO_2}$; to so potrdili z označenim izotopom $\mathrm{^{18}O}$.
 
-**Kako nastane ATP.** Pri razpadu vode in delu kompleksa b₆f se na 4 elektrone v lumnu nabere približno 12 protonov. Lumen postane kisel (pH okoli 6), stroma bazična (pH okoli 8). Protoni se vračajo skozi **ATP-sintazo**, ki pri tem vrti rotor in v stromi sintetizira ATP. To je **fotofosforilacija**. Kloroplastna sintaza porabi okoli 14 protonov za 3 ATP, zato 8 fotonov da
+**Kako nastane ATP.** Pri razpadu vode in delu kompleksa b₆f se na 4 elektrone (torej na 8 fotonov) v lumnu nabere približno 12 protonov. Lumen postane kisel (pH okoli 6), stroma bazična (pH okoli 8). Protoni se vračajo skozi **ATP-sintazo**, ki pri tem vrti rotor in v stromi sintetizira ATP. To je **fotofosforilacija**. Kloroplastna sintaza porabi okoli 14 protonov za 3 ATP, zato 8 fotonov da
 
 $$n(\mathrm{ATP}) \approx \frac{12 \cdot 3}{14} \approx 2{,}6$$
 
@@ -101,7 +101,7 @@ List hkrati diha. **Neto fotosinteza** $A$ je vezava $\mathrm{CO_2}$, zmanjšana
 
 Presežna vzbujenost bi pri močnem soncu poškodovala PS II. List jo zato delno odda kot toploto, pri čemer sodelujejo karotenoidi (ksantofilski cikel).
 
-Svetloba nadzira tudi Calvinov cikel. Osvetljena stroma ima višji pH in več $\mathrm{Mg^{2+}}$, kar aktivira rubisko, feredoksin pa prek tioredoksina vklopi več encimov cikla. Rubisko odpira še pomožna beljakovina, rubisko-aktivaza, ki je občutljiva na vročino.
+Svetloba nadzira tudi Calvinov cikel. Osvetljena stroma ima višji pH in več $\mathrm{Mg^{2+}}$, kar aktivira rubisko, feredoksin pa prek male beljakovine tioredoksina vklopi več encimov cikla. Rubisko odpira še pomožna beljakovina, rubisko-aktivaza, ki je občutljiva na vročino.
 
 ### Napaka rubiska: fotorespiracija
 
@@ -147,10 +147,10 @@ Na vroč in suh dan se $\varphi$ poveča iz treh razlogov: specifičnost $S$ s t
 
 Calvinov cikel in rubisko imajo **vse tri** skupine; C4 in CAM sta dodani črpalki, ne nadomestili.
 
-Kdaj se črpalka C4 izplača? Napovej: ali je na vroč dan koruza cenejša že zaradi same vročine ali šele, ko pšenica pripre reže? Najprej preklopi na 38 °C, nato zmanjšuj $\mathrm{CO_2}$ ob rubisku. Skica računa po enačbah za $\varphi$, $A$ (brez $R_d$) in $V_{\mathrm{ATP}}$.
+Kdaj se črpalka C4 izplača? Napovej: ali koruza na vroč dan porabi manj ATP kot pšenica že zaradi same vročine ali šele, ko pšenica pripre reže? Najprej preklopi na 38 °C, nato zmanjšuj $\mathrm{CO_2}$ ob rubisku. Skica računa po enačbah za $\varphi$, $A$ (brez $R_d$) in $V_{\mathrm{ATP}}$.
 
 :::skica fotorespiracija/cena-napake
-opis: Interaktivna skica. Rubisko pšenice pri 25 °C in 10 µmol/L ogljikovega dioksida: od 100 reakcij je 20 napačnih, razmerje oksigenacij in karboksilacij je 0,25, obdržani ogljikov dioksid stane 4,4 ATP, pri koruzi 5 ATP. Učenec izbere 25 ali 38 °C in spreminja koncentracijo ogljikovega dioksida ob rubisku. Pri 38 °C in 10 µmol/L je pšenica s 4,8 ATP še cenejša, pri 7,5 µmol/L pa stane 5,5 ATP. Meja je pri razmerju ena tretjina.
+opis: Interaktivna skica. Rubisko pšenice pri 25 °C in 10 µmol/L ogljikovega dioksida: od 100 reakcij je 20 napačnih, razmerje oksigenacij in karboksilacij je 0,25, obdržani ogljikov dioksid stane 4,4 ATP, pri koruzi 5 ATP. Učenec izbere 25 ali 38 °C in spreminja koncentracijo ogljikovega dioksida ob rubisku. Pri 38 °C in 10 µmol/L pšenica s 4,8 ATP še porabi manj, pri 7,5 µmol/L pa stane 5,5 ATP. Meja je pri razmerju ena tretjina.
 :::
 
 :::premisli
@@ -195,7 +195,9 @@ $A = V_c - 0{,}5V_o - R_d$, $V_{\mathrm{ATP}} = 3V_c + 3{,}5V_o$, $V_{\mathrm{NA
 
 1. Fotorespiracija sprosti pol $\mathrm{CO_2}$ na oksigenacijo: $0{,}5 \cdot 10 = 5$.
 2. $A = 40 - 5 - 1 = 34$.
-3. $V_{\mathrm{ATP}} = 3 \cdot 40 + 3{,}5 \cdot 10 = 155$ in $V_{\mathrm{NADPH}} = 80 + 20 = 100$.
+3. Porabi sta
+$$V_{\mathrm{ATP}} = 3 \cdot 40 + 3{,}5 \cdot 10 = 155$$
+$$V_{\mathrm{NADPH}} = 80 + 20 = 100$$
 4. Brez oksigenacije bi 40 karboksilacij stalo 120 ATP. Razmerje je $\frac{155}{120} \approx 1{,}29$.
 5. Odgovor: neto fotosinteza je $34\,\mathrm{\mu mol\,m^{-2}\,s^{-1}}$. List porabi $29\,\%$ več ATP, hkrati pa obdrži manj ogljika: izguba je dvojna.
 
@@ -238,7 +240,9 @@ V listu C3 teče linearni tok $160\,\mathrm{\mu mol}$ elektronov na $\mathrm{m^2
 :::premisli
 Kolikšna sta $V_c$ in $A$?
 ---
-$V_c = \frac{80}{2 \cdot 1{,}25} = 32$ in $A = 32 \cdot 0{,}875 - 2 = 26\,\mathrm{\mu mol\,m^{-2}\,s^{-1}}$. Od 40, kolikor bi omogočil tok elektronov brez oksigenacije in dihanja, ostane 26.
+$$V_c = \frac{80}{2 \cdot 1{,}25} = 32$$
+$$A = 32 \cdot 0{,}875 - 2 = 26$$
+Obe vrednosti sta v $\mathrm{\mu mol\,m^{-2}\,s^{-1}}$. Od 40, kolikor bi omogočil tok elektronov brez oksigenacije in dihanja, ostane 26.
 :::
 
 ## Pogoste napake
@@ -278,8 +282,11 @@ Za rubisko rastline C3 pri 25 °C velja $S = 100$, $V_{\max} = 100\,\mathrm{\mu 
 **Rešitev:**
 
 1. (a) Pogoj je $V_c = 0{,}5V_o$, torej $\varphi = 2$. Iz $\frac{[\mathrm{O_2}]}{S\,[\mathrm{CO_2}]} = 2$ sledi
-$$\Gamma^* = \frac{[\mathrm{O_2}]}{2S} = \frac{250}{200} = 1{,}25\,\mathrm{\mu mol/L}$$
-2. (b) Kompetitivni zaviralec poveča navidezno konstanto: $K' = K_c\left(1 + \frac{[\mathrm{O_2}]}{K_o}\right) = 10 \cdot 1{,}625 = 16{,}25\,\mathrm{\mu mol/L}$.
+$$\Gamma^* = \frac{[\mathrm{O_2}]}{2S}$$
+$$\Gamma^* = \frac{250}{200} = 1{,}25\,\mathrm{\mu mol/L}$$
+2. (b) Kompetitivni zaviralec poveča navidezno konstanto:
+$$K' = K_c\left(1 + \frac{[\mathrm{O_2}]}{K_o}\right)$$
+$$K' = 10 \cdot 1{,}625 = 16{,}25\,\mathrm{\mu mol/L}$$
 3. Pri 10 µmol/L: $V_c = \frac{100 \cdot 10}{10 + 16{,}25} \approx 38{,}1$ in $\varphi = 0{,}25$, zato $A = 38{,}1 \cdot 0{,}875 \approx 33{,}3$.
 4. Pri 14 µmol/L: $V_c = \frac{100 \cdot 14}{14 + 16{,}25} \approx 46{,}3$ in $\varphi = \frac{250}{1400} \approx 0{,}179$, zato $A = 46{,}3 \cdot 0{,}911 \approx 42{,}1$.
 5. $\frac{42{,}1}{33{,}3} \approx 1{,}26$: neto vezava se poveča za približno $26\,\%$. Prispevata oba učinka, hitrejša karboksilacija in manjši delež oksigenacije.
@@ -303,11 +310,18 @@ Izoliranim osvetljenim tilakoidam z dovolj $\mathrm{NADP^+}$, ADP in fosfata dod
 
 Kloroplast je delavnica z elektrarno. Elektrarna (tilakoide) polni dve vrsti baterij, ATP in NADPH, odpadek je kisik. V delavnici (stroma) delavec rubisko sestavlja izdelke iz dostavljenih delov.
 
-Delavec je počasen in kratkoviden: s traku občasno vzame napačen del ($\mathrm{O_2}$). Napačen izdelek romuje skozi tri oddelke popravljalnice, vrnejo ga, a z manjkajočim koščkom. To je fotorespiracija. V vročini se dostavna vrata (reže) priprejo in na traku je pravih delov manj, zato je napak več.
+Delavec je počasen in kratkoviden: s traku občasno vzame napačen del ($\mathrm{O_2}$). Napačen izdelek roma skozi tri oddelke popravljalnice, vrnejo ga, a z manjkajočim koščkom. To je fotorespiracija. V vročini se dostavna vrata (reže) priprejo in na traku je pravih delov manj, zato je napak več.
 
 C4 zaposli vratarja z dobrim vidom, ki prave dele pobira spredaj in jih nosi v zaprto sobo k delavcu. Vratar stane 2 bateriji ATP na del. CAM dele pobira ponoči, ko so vrata lahko odprta brez škode, in jih čez dan porabi za zaprtimi vrati.
 
 Meja primerjave: baterije v kloroplastu niso zaloga. ATP in NADPH zadoščata za nekaj sekund, zato delavnica ob izpadu elektrarne hitro obstane.
+
+## Drugače: Uporaba v stroki
+
+- **Pridelava v rastlinjakih.** Paradižnik in kumara sta rastlini C3, zato jima v zaprtem rastlinjaku dovajajo dodatni $\mathrm{CO_2}$. Rubisko dela hitreje in se redkeje zmoti. Pri koruzi bi bil učinek majhen.
+- **Varstvo rastlin.** Herbicid terbutilazin v PS II zasede mesto plastokinona in ustavi tok elektronov, podobno kot diuron v Nalogi 2. Koruza ga prenese, ker ga v listih hitro razgradi, mnogi pleveli pa ga ne.
+- **Biotehnologija.** V tobak so vgradili krajšo pot, ki glikolat predela kar v kloroplastu. V poljskih poskusih (objava leta 2019) so imele take rastline okoli 40 % več biomase. Ali enako velja za pridelek žit, še preverjajo.
+- **Ekologija in varstvo narave.** PEP-karboksilaza težji izotop $\mathrm{^{13}C}$ zavrača manj kot rubisko, zato ga je v rastlinah C4 več kot v C3. Razlika se prenese v tkiva živali: iz dlake ali kosti lahko biolog oceni, ali se je žival hranila s koruzo ali z rastlinami C3.
 
 ## Drugače: Bolj natančno
 

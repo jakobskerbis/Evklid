@@ -1,0 +1,14 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="okuzba">
+<section class="skica" aria-label="Skica: Kdaj fagociti zmagajo">
+<div class="glava"><b class="ime">Kdaj fagociti zmagajo</b><p><b>Napovej:</b> bolnik ima premalo nevtrofilcev in okužba raste. Ali bi zmagal, če bi bilo bakterij na začetku 100-krat manj? <span class="navod">Preizkusi, nato premakni drsnik.</span></p></div>
+<div class="upr"><label>Nevtrofilci <i>P</i> = <b data-m="p"></b><input type="range" min="0" max="16" step="1" value="2"></label><button type="button" data-p="2">Bolnik</button><button type="button" data-p="16">Zdrav človek</button><button type="button" data-n aria-pressed="false">100-krat manj bakterij</button></div>
+<div class="oder">
+<p class="graf"><b>Koncentracija nevtrofilcev</b> v 10⁵ na mililiter</p><svg class="il" viewBox="0 0 400 78" role="img"></svg>
+<p class="graf"><b>Število bakterij <i>N</i></b> na mililiter, vsaka črta mreže je 10-krat več</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Rast <i>g</i> (na minuto)</span><b data-m="g"></b></div><div><span>Pobiranje <i>kP</i> (na minuto)</span><b data-m="kp"></b></div><div><span>Razlika <i>r</i> = <i>g</i> − <i>kP</i></span><b data-m="r"></b></div><div><span data-m="tn"></span><b data-m="t"></b></div></div>
+<p class="opazi"><b>Opazi:</b> začetno število bakterij črto le dvigne ali spusti, njenega naklona ne spremeni. O zmagi odloča, na kateri strani meje <i>g</i>/<i>k</i> je koncentracija nevtrofilcev.<small>Polna črta: število bakterij. Črtkana siva: rast brez nevtrofilcev. Model velja, dokler fagociti niso nasičeni.</small></p>
+</section>
+</template>

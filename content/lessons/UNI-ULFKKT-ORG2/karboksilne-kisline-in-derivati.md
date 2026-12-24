@@ -128,7 +128,13 @@ $$K = \frac{x^2}{(1 - x)(r - x)}$$
 
 $$x = \frac{\sqrt{K}}{1 + \sqrt{K}}$$
 
-Pri $K = 4$ je $x = 2/3$. Zdaj je jasno, kaj je bilo narobe z nasvetom iz uvoda. Katalizator zniža aktivacijsko energijo v obe smeri enako, $K$ pa je odvisna le od temperature. Več žveplove kisline pomeni hitrejšo pot do *istih* dveh tretjin. Izkoristek dvigneta večji $r$ ali odvzem vode.
+Pri $K = 4$ je $x = 2/3$. V skici najprej podvoji katalizator, nato vrni začetno stanje in spreminjaj $r$ ali odstrani vodo. Vsakič prej napovej, kje se bo krivulja ustavila.
+
+:::skica zaestrenje/izkoristek
+opis: Interaktivna skica. Množina estra skozi čas za 1 mol alkohola in r mol kisline, K = 4. Na začetku je r = 1 in krivulja se ustavi pri 0,667 mol. Učenec spreminja količino katalizatorja (krivulja je strmejša, konec ostane 0,667 mol), razmerje r (pri r = 3 je konec pri 0,903 mol) in odstranjuje vodo (po prvem odvzemu 0,822, po drugem 0,883 mol).
+:::
+
+Zdaj je jasno, kaj je bilo narobe z nasvetom iz uvoda. Katalizator zniža aktivacijsko energijo v obe smeri enako, $K$ pa je odvisna le od temperature. Več žveplove kisline pomeni hitrejšo pot do *istih* dveh tretjin. Izkoristek dvigneta večji $r$ ali odvzem vode.
 
 **Hidroliza estra** v kislem je ista reakcija nazaj, torej tudi ravnotežje. V bazičnem (**umiljenje**) gre drugače. $\mathrm{OH^-}$ napade ester, izstopi $\mathrm{R'O^-}$, ta pa kislini takoj odvzame proton. Zadnji korak ima konstanto $10^{15{,}9 - 4{,}76} \approx 1{,}4 \cdot 10^{11}$, karboksilat pa zaradi negativnega naboja nukleofila ne sprejme več. Umiljenje je zato **nepovratno**, baza pa se porabi: en mol na mol estrskih skupin.
 
@@ -230,9 +236,9 @@ $n(\mathrm{NaOH}) = 3 \cdot n(\text{umiljena maščoba})$; $\quad m = n \cdot M$
 2. Zadnja koraka naredi sam, nato preveri.
 
 :::premisli
-Koliko molov $\mathrm{NaOH}$ potrebuje ena molekula maščobe? Izračunaj obe masi.
+Koliko molov $\mathrm{NaOH}$ potrebuje en mol maščobe? Izračunaj obe masi.
 ---
-Tri, ker ima tri estrske skupine. $n(\mathrm{NaOH}) = 3 \cdot 1{,}177 = 3{,}531\,\mathrm{mol}$, kar je $3{,}531 \cdot 40{,}00 = 141\,\mathrm{g}$. Nastane enaka množina palmitata: $3{,}531 \cdot 278{,}4 = 983\,\mathrm{g}$.
+Tri, ker ima molekula tri estrske skupine. $n(\mathrm{NaOH}) = 3 \cdot 1{,}177 = 3{,}531\,\mathrm{mol}$, kar je $3{,}531 \cdot 40{,}00 = 141\,\mathrm{g}$. Nastane enaka množina palmitata: $3{,}531 \cdot 278{,}4 = 983\,\mathrm{g}$.
 :::
 
 ## Pogoste napake
@@ -292,7 +298,7 @@ $$x = \frac{4(1 + r) - \sqrt{16(1 + r)^2 - 48r}}{6}$$
 
 ### Naloga 2
 
-Utemelji z mehanizmom, ali trditve držijo. (a) Iz acetamida in $\mathrm{NaCl}$ s segrevanjem dobimo acetil klorid. (b) Pri umiljenju metil benzoata z $\mathrm{Na^{18}OH}$ v navadni vodi najdemo težki kisik v metanolu. (c) Trifluoroetil acetat, $\mathrm{CH_3COOCH_2CF_3}$, z aminom reagira hitreje kot etil acetat ($\text{p}K_\text{a}$ trifluoroetanola je $12{,}4$). (d) En mol benzoil klorida in en mol etilamina brez dodane baze dasta en mol amida.
+Utemelji z mehanizmom, ali trditve držijo. (a) Iz acetamida in $\mathrm{NaCl}$ s segrevanjem dobimo acetil klorid. (b) Pri umiljenju metil benzoata z $\mathrm{Na^{18}OH}$ v vodi $\mathrm{H_2{}^{18}O}$ najdemo težki kisik v metanolu. (c) Trifluoroetil acetat, $\mathrm{CH_3COOCH_2CF_3}$, z aminom reagira hitreje kot etil acetat ($\text{p}K_\text{a}$ trifluoroetanola je $12{,}4$). (d) En mol benzoil klorida in en mol etilamina brez dodane baze dasta en mol amida.
 
 **Rešitev:**
 
@@ -440,4 +446,5 @@ vrednost: 0.2292+0.10209*1.20 | 0.3517
 vrednost: 0.0900*0.85*149.19 | 11.41
 vrednost: (10/3-sqrt(100/9-16/3))/6 | 0.1549
 vrednost: 4.50/150.17/2.00*1000 | 14.98
+vrednost: ((8-0.8216)-sqrt((8-0.8216)^2-48))/6 | 0.8833
 >>

@@ -1,0 +1,12 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="crnilo">
+<section class="skica" aria-label="Skica: Črnilo išče najcenejšo pot">
+<div class="glava"><b class="ime">Črnilo išče najcenejšo pot</b><p><b>Napovej:</b> po kateri povezavi črnilo prvo pride do A in kdaj se obarva T? <span class="navod">Premikaj čas, nato spremeni ceno povezave B → A.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 400 260" role="img"></svg></div>
+<div class="upr"><label>Čas = <b data-m="t"></b><input data-d="t" type="range" min="0" max="8" step="0.5" value="2"></label><label>Cena B → A = <b data-m="w"></b><input data-d="w" type="range" min="0" max="5" step="1" value="2"></label></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Obarvana (zaprta) vozlišča</span><b data-m="z"></b></div><div><span>Najmanjši <i>D</i> med odprtimi</span><b data-m="o"></b></div><div><span>Najcenejša pot do T</span><b data-m="p"></b></div><div><span>Njena cena</span><b data-m="c"></b></div></div>
+<p class="opazi"><b>Opazi:</b> črnilo doseže vozlišča po naraščajoči razdalji, zato je ob obarvanju vrednost <i>D</i> dokončna.<small>Cena povezave je čas, v katerem jo črnilo preteče. Debela polna črta: črnilo še teče do odprtega vozlišča ali pa je po njej prišlo prvo. Tanka pikčasta: vozlišče na koncu se je obarvalo po drugi poti. Ob vozlišču je trenutni <i>D</i>.</small></p>
+</section>
+</template>

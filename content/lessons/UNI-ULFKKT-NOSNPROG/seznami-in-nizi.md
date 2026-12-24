@@ -17,7 +17,7 @@ dna.upper()
 print(druga[0], tretja[0], dna)
 ```
 
-Spremenljivk `druga` in `tretja` po nastanku nihče ne omeni več, pa se ena od njiju vseeno spremeni. Niz `dna` dobi ukaz za velike črke, a ga na videz presliši. Napiši svojo napoved na list; v Primeru 4 jo boš preveril.
+Spremenljivk `druga` in `tretja` do izpisa nihče ne omeni več, pa se ena od njiju vseeno spremeni. Niz `dna` dobi ukaz za velike črke, a ga na videz presliši. Napiši svojo napoved na list; v Primeru 4 jo boš preveril.
 
 Zaporedja podatkov so povsod: baze v DNA, odčitki spektrofotometra, vzorci napetosti. Python jih hrani v **seznamih** in **nizih**.
 
@@ -88,6 +88,12 @@ Klic `s[7]` pri `s = "ATGGC"` sproži napako. Kaj pričakuješ od `s[2:7]` in ka
 Napake ni. Python meje rezine prireže na območje od $0$ do $n$: `s[2:7]` je `"GGC"`, `s[7:9]` pa prazen niz `""`. Indeks zahteva določen element, zato mora ta obstajati; rezina vrne, kar je med mejama, tudi nič. Prekratka rezina te zato ne opozori na napako v podatkih.
 :::
 
+Meji si predstavljaj kot reza **med** predali: rez $a$ je levo od predala $a$, rez $b$ levo od predala $b$. Napovej, kaj ostane med njima, če zamenjata vrstni red ($a > b$) in če $b$ potisneš čez konec niza. Nato ju premakni.
+
+:::skica rezina/meji
+opis: Interaktivna skica. Niz ATGGC v petih predalih in reza a = 1 in b = 4 med predali; med njima je rezina s[1:4], torej TGG, dolžine 3. Učenec reza premika od 0 do 7: čez konec Python mejo prireže na 5, pri a, ki ni manjši od b, je rezina prazna.
+:::
+
 **Trditev.** Za vsak $k$ z $0 \le k \le n$ velja `s[:k] + s[k:] == s`.
 
 **Dokaz.** Prva rezina ima elemente z indeksi $0, \dots, k - 1$, druga $k, \dots, n - 1$. Vsak indeks se pojavi natanko enkrat in vrstni red ostane. $\square$ Prav zato je izključena desna meja priročna: sosednji rezini se stikata brez prekrivanja.
@@ -118,7 +124,7 @@ Prirejanje `druga = od` seznama **ne prepiše**. Ime je le nalepka, zato po tej 
 | vrne | rezultat | `None` |
 | raba | `t = s.upper()` | `a.sort()` |
 
-Tako delujejo tudi `append`, `insert`, `remove` in `reverse`; izjema je `pop`, ki seznam spremeni in vrne odstranjeni element.
+Tako delujejo tudi `append`, `insert`, `remove` in `reverse`; izjema je `pop`, ki seznam spremeni in vrne odstranjeni element. Metode `count`, `index` in `copy` seznam le preberejo in vrnejo rezultat.
 
 Najpogostejše metode nizov: `upper`, `lower`, `replace(staro, novo)`, `strip` (odreže presledke in prelome na robovih), `find(podniz)` (prvi indeks ali $-1$), `split(ločilo)` (niz v seznam nizov) in `ločilo.join(seznam)` (obratno).
 
@@ -534,7 +540,10 @@ korak: 1
 n | dolžina zaporedja | | | vrne jo `len`
 n_G | število baz G | | – |
 n_C | število baz C | | – |
-k | številka kodona | | | šteje od 0
+k | celo število: številka kodona, mesto reza ali dolžina podniza | | | kodone štejemo od 0
+a | začetna meja rezine | | | vključena
+b | končna meja rezine | | | ni vključena
+i | indeks (mesto) | | | od 0 do $n - 1$
 :::
 
 <<RACUN

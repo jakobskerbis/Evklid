@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -79,7 +79,7 @@ Aktivnosti nastopajo s stehiometrijskimi eksponenti, čista trdna snov ima $a = 
 - *Druge vrste:* kovina, prevlečena s svojo slabo topno soljo. $\mathrm{Ag/AgCl}$ se odziva na $\mathrm{Cl^-}$: $E = E^\circ - 0{,}05916\log a(\mathrm{Cl^-})$. V nasičenem $\mathrm{KCl}$ je $a(\mathrm{Cl^-})$ stalna, zato je potencial stalen.
 - *Inertna (Pt):* samo prevaja elektrone in kaže razmerje oblik, npr. $\mathrm{Fe^{3+}/Fe^{2+}}$.
 
-**5. Ionoselektivne elektrode (ISE).** Tu ni prenosa elektronov. Membrana loči vzorec od notranje raztopine in prepušča (ali veže) predvsem en ion z nabojem $z$. **Izpeljava.** Ion prehaja, dokler se njegov elektrokemijski potencial na obeh straneh ne izenači:
+**5. Ionoselektivne elektrode (ISE).** Tu ni prenosa elektronov. Membrana loči vzorec od notranje raztopine in prepušča (ali veže) predvsem en ion z nabojem $z$. **Izpeljava.** Elektrokemijski potencial iona sešteje vpliv aktivnosti ($RT\ln a$) in vpliv električnega potenciala $\varphi$ na naboj ($zF\varphi$). Ion prehaja, dokler se ta vsota na obeh straneh ne izenači:
 
 $$RT\ln a_\text{zun} + zF\varphi_\text{zun} = RT\ln a_\text{not} + zF\varphi_\text{not}$$
 
@@ -93,7 +93,7 @@ $$E = K + \frac{0{,}05916\,\mathrm{V}}{z}\log a$$
 
 Naboj $z$ vključuje predznak: za $\mathrm{NO_3^-}$ in $\mathrm{F^-}$ je $z = -1$ in napetost z aktivnostjo pada, za $\mathrm{Ca^{2+}}$ je korak na dekado le $+29{,}6\,\mathrm{mV}$. Za mišično celico pri $37\,^\circ\mathrm{C}$ ista formula da $61{,}5\,\mathrm{mV}\cdot\log(5/140) = -89\,\mathrm{mV}$: vprašanje iz uvoda je rešeno.
 
-Preizkusi na skici: izberi ion, povečaj aktivnost v vzorcu $10$-krat in primerjaj korak napetosti. Začetna točka je nitrat v podtalnici iz 1. točke.
+Preizkusi na skici: izberi ion, povečaj aktivnost v vzorcu $10$-krat in primerjaj korak napetosti pri vseh treh ionih. Začetna točka je nitrat v podtalnici iz 1. točke.
 
 :::skica membrana-elektrode/napetost
 opis: Interaktivna skica. Membrana loči vzorec od notranje raztopine z aktivnostjo 0,001. Začetek je nitrat z aktivnostjo 0,000617, napetost membrane +12,4 mV. Študent izbere nitrat, kalij ali kalcij in spreminja aktivnost v vzorcu; ob desetkratnem povečanju se napetost spremeni za −59,2 mV, +59,2 mV oziroma +29,6 mV.
@@ -103,7 +103,7 @@ opis: Interaktivna skica. Membrana loči vzorec od notranje raztopine z aktivnos
 |---|---|
 | $\mathrm{H^+}$ | tanko steklo |
 | $\mathrm{F^-}$ | kristal $\mathrm{LaF_3}$ |
-| $\mathrm{K^+}$ | PVC z valinomicinom |
+| $\mathrm{K^+}$ | PVC z nosilcem valinomicinom |
 | $\mathrm{Ca^{2+}}$ | PVC z nosilcem |
 | $\mathrm{NO_3^-}$ | PVC z izmenjevalcem |
 
@@ -124,6 +124,8 @@ Zakaj pri fluoridu pH ne sme biti ne prenizek ne previsok?
 ---
 V kislem nastaja $\mathrm{HF}$, ki ga elektroda ne zazna, zato je rezultat prenizek. V bazičnem je preveč $\mathrm{OH^-}$, ki je po velikosti in naboju podoben fluoridu in moti na membrani $\mathrm{LaF_3}$: rezultat je previsok.
 :::
+
+Včasih s standardi ne moremo posnemati vsega, kar je v vzorcu poleg merjenega iona (**matrice**). Tedaj uporabimo **standardni dodatek**: izmerimo napetost vzorca, vanj dodamo znano majhno množino standarda in izmerimo znova. Matrica je obakrat skoraj enaka, zato sta enaka tudi $K$ in $\gamma$ in pri odštevanju odpadeta (Primer 3).
 
 **8. Kje je potenciometrija med drugimi metodami.**
 
@@ -319,7 +321,7 @@ Izpelji zvezo med napako napetosti $\Delta E$ in relativno napako koncentracije 
 2. Za majhne napake odvod nadomestimo s kvocientom:
    $$\dfrac{\Delta c}{c} = \dfrac{zF}{RT}\,\Delta E$$
    Relativna napaka ni odvisna od koncentracije.
-3. Pri $25\,^\circ\mathrm{C}$ in $\Delta E = 1\,\mathrm{mV}$ relativna napaka
+3. Pri $25\,^\circ\mathrm{C}$ in $\Delta E = 1\,\mathrm{mV}$ je relativna napaka za enkrat nabit ion
    $$\dfrac{\ln 10}{59{,}16} = 0{,}0389$$
    To je $3{,}9\,\%$ za enkrat in $7{,}8\,\%$ za dvakrat nabit ion.
 4. Za $0{,}1\,\%$ bi pri $|z| = 1$ potrebovali $\Delta E \approx 0{,}1/3{,}89 = 0{,}026\,\mathrm{mV}$. Že nihanje difuzijskega potenciala je precej večje.
@@ -327,9 +329,9 @@ Izpelji zvezo med napako napetosti $\Delta E$ in relativno napako koncentracije 
 
 ## Drugače: Z analogijo
 
-Predstavljaj si dvorano in hodnik, med njima pa vrtljiva vrata, skozi katera smejo le ljudje v modrih majicah. V dvorani jih je veliko, na hodniku malo, zato jih na začetku več odide kot pride. Vsak odnese s seboj »naboj«, zato se med prostoroma kopiči privlak, ki jih vleče nazaj. Ko privlak ravno uravnoteži gnečo, sta tokova v obe smeri enaka.
+Predstavljaj si dvorano in hodnik, med njima pa vrtljiva vrata, skozi katera smejo le ljudje v modrih majicah. V dvorani jih je veliko, na hodniku malo, zato jih na začetku več odide, kot jih pride. Vsak odnese s seboj »naboj«, zato se med prostoroma kopiči privlak, ki jih vleče nazaj. Ko privlak ravno uravnoteži gnečo, sta tokova v obe smeri enaka.
 
-Privlak je napetost, gneča je aktivnost. Za desetkrat večje razmerje gneče je potreben vedno enak dodaten privlak, ne desetkrat večji. Če vsak nosi dvojni naboj, za isto ravnotežje zadošča polovična napetost: to je delitev z $z$. Vratar, ki včasih spusti skozi temno vijolično majico, je selektivnostni koeficient.
+Privlak je napetost, gneča je aktivnost. Za desetkrat večje razmerje gneče je potreben vedno enak dodaten privlak, ne desetkrat večji. Če vsak nosi dvojni naboj, za isto ravnotežje zadošča polovična napetost: to je delitev z $z$. Vrata včasih spustijo skozi tudi koga v vijolični majici; kako pogosto, pove selektivnostni koeficient.
 
 Analogija odpove pri številu prehodov: v resnici membrano prestopi tako malo ionov, da se koncentraciji merljivo ne spremenita.
 

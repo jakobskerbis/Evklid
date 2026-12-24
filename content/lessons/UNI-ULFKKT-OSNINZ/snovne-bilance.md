@@ -7,7 +7,7 @@ avtor: AI
 
 V laboratorijski sušilnik smo dali $2{,}50\,\mathrm{kg}$ kristalov, mokrih od acetona. Aceton je predstavljal $20\,\%$ mase. Iz sušilnika smo vzeli kristale, ki imajo le še $1{,}0\,\%$ acetona, v hladni pasti za hlape pa se je nabralo $0{,}31\,\mathrm{kg}$ tekočine. Je s sušilnikom vse v redu?
 
-Tehtnica pri vratih in svinčnik zadoščata za odgovor. Nekje manjka $0{,}17\,\mathrm{kg}$ acetona, kar je približno $70\,\mathrm{L}$ vnetljivih hlapov v prostoru. Puščanja nismo ne videli ne zavohali. Izračunali smo ga.
+Tehtnica pri vratih in svinčnik zadoščata za odgovor. Nekje manjka $0{,}17\,\mathrm{kg}$ acetona, kar je približno $70\,\mathrm{L}$ vnetljivih hlapov v prostoru. Mesta puščanja ne poznamo, koliko pušča, pa smo izračunali.
 
 Račun, ki to zmore, je **snovna bilanca**. Z njo se začne načrtovanje vsake naprave, od čistilne naprave do pražilne peči, in z njo se konča iskanje napak v njej.
 
@@ -151,6 +151,12 @@ $$X_\mathrm{s} = \frac{X}{1 - r(1 - X)}.$$
 **Dokaz.** Iz reaktorja izstopa $(1 - X)N$ reaktanta, vrne se $r(1 - X)N$. Bilanca mešalne točke je $N = F + r(1 - X)N$, zato $N = F/(1 - r(1 - X))$; imenovalec je vsaj $X > 0$. Porabi se $XN$, in ker je $X_\mathrm{s} = XN/F$, formula sledi. ∎
 
 Vrnimo se k dotoku iz prakse, ki ni čist. Vsebuje **inert**, snov, ki ne reagira. Če gre v celoti v recikel, zanj ni izhoda in se v napravi nabira, dokler ne izrine reaktantov. Zato del recikla ves čas odvajamo kot **izpust** (angl. *purge*). V stacionarnem stanju skozenj odteče natanko toliko inerta, kolikor ga priteče s svežim dotokom. Z izpustom izgubimo tudi nekaj reaktanta: majhen izpust pomeni malo izgub in veliko inerta v reaktorju, velik izpust obratno.
+
+Skica kaže tako napravo za sintezo metanola; računali jo bomo v Primeru 3. Napovej, kaj se zgodi z metanom in z izgubami $\mathrm{CO}$, če izpust pripreš na polovico, nato poskusi. Pri vsaki meji preveri še, ali se bilanca izide.
+
+:::skica recikel/izpust
+opis: Interaktivna skica. Naprava za metanol dobi 100 kmol/h svežega plina: 32 CO, 64 vodika in 4 metana, ki ne reagira. V enem prehodu reagira 20 % CO. Na začetku gre v izpust 8,1 % plina iz ločilnika: v reaktor teče 412 kmol/h plina z 12 % metana, recikel je 312, izpust 27,5 in metanola nastane 24,2 kmol/h, skupna pretvorba je 75,6 %. Učenec spreminja delež izpusta in izbira mejo: celotna naprava, mešalna točka ali reaktor. Pri izpustu 4 % je metana v reaktorju 19,5 %, skupna pretvorba pa 86,2 %.
+:::
 
 Sorodna rešitev je **obvod** (angl. *bypass*): del toka napravo preskoči in se ji pridruži šele za njo. Z njim natančno nastavimo končno sestavo.
 
@@ -384,15 +390,15 @@ puščica: 6; 2,8 -> 6; 4,6 | para = ? | desno
 ~ Prav zato, ker ne reagira, je izpust zanj edini izhod in odprtost ventila določa njegov delež.
 > Argona mora odteči toliko, kolikor ga priteče. Pri manjšem toku izpusta je to mogoče le, če je v njem delež argona večji.
 
-? Bombažno tkanino z maso $100\,\mathrm{kg}$ in $50\,\%$ vlage sušimo do $10\,\%$ vlage. Študent računa: (1) suhe snovi je $50\,\mathrm{kg}$; (2) po sušenju je vode $10\,\%$ od $100\,\mathrm{kg}$, torej $10\,\mathrm{kg}$; (3) odparimo razliko obeh mas vode. Kje je napaka?
+? Stisnjen kazein (mlečna beljakovina) z maso $100\,\mathrm{kg}$ in $50\,\%$ vlage sušimo do $10\,\%$ vlage. Študent računa: (1) suhe snovi je $50\,\mathrm{kg}$; (2) po sušenju je vode $10\,\%$ od $100\,\mathrm{kg}$, torej $10\,\mathrm{kg}$; (3) odparimo razliko obeh mas vode. Kje je napaka?
 - v koraku 1
 ~ Ta je pravilen: druga polovica mase je suha snov.
 + v koraku 2
 - v koraku 3
 ~ Zamisel je pravilna: odparjena voda je res razlika med začetno in končno vodo.
 - napake ni
-~ Preveri delež v izdelku: $10\,\mathrm{kg}$ vode na $60\,\mathrm{kg}$ tkanine je skoraj $17\,\%$, ne $10\,\%$.
-> Delež $10\,\%$ se nanaša na maso posušene tkanine: $50/0{,}90 \approx 55{,}6\,\mathrm{kg}$. V njej je $5{,}6\,\mathrm{kg}$ vode, odparimo je $44{,}4\,\mathrm{kg}$.
+~ Preveri delež v izdelku: $10\,\mathrm{kg}$ vode v $60\,\mathrm{kg}$ kazeina je skoraj $17\,\%$, ne $10\,\%$.
+> Delež $10\,\%$ se nanaša na maso posušenega kazeina: $50/0{,}90 \approx 55{,}6\,\mathrm{kg}$. V njem je $5{,}6\,\mathrm{kg}$ vode, odparimo je $44{,}4\,\mathrm{kg}$.
 
 ? Razvrsti korake pri reševanju naloge z reciklom v smiseln vrstni red.
 1. Narišem shemo in vpišem znane tokove in sestave.
@@ -423,6 +429,7 @@ M | tok metana na vstopu v reaktor | | kmol/h
 p | delež plina, ki gre v izpust | | –
 P | tok izdelka | P = \frac{F w_F}{w_P} | kg/h | v Primeru 3: izpust
 V | tok odstranjene vode | V = F - P | kg/h
+R | recikel | | kmol/h
 B | obvod | | kg/h
 K | koncentrat iz uparjalnika | K = P - B | kg/h
 C | tok pogače | | kg/h

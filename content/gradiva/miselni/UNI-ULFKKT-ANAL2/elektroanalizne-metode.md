@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 - Napetost namesto svetlobe
   - $E$ linearna z $\log c$, ne s $c$
-  - ISE in živčna celica: ista enačba
+  - ISE in mišična celica: ista enačba
 - Merilni člen
   - $E_\text{člen} = E_\text{ind} - E_\text{ref} + E_\text{j}$
   - tok zanemarljiv, $I \approx 0$

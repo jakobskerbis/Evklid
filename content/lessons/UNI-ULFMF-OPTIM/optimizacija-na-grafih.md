@@ -5,17 +5,17 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Kemičarka načrtuje sintezo. Od izhodne snovi do produkta vodi več zaporedij reakcij, vsaka reakcija ima ceno. Gozdar načrtuje odvoz lesa: od sečišča do žage vodi več cest, vsaka ima dolžino. Na papirju narišeta isto: pike, puščice med njimi in ob vsaki puščici število.
+Gozdarka načrtuje odvoz lesa: od sečišča do tovarne vodi več cest, vsaka ima svojo ceno prevoza. Programer usmerja podatke po omrežju: med strežnikoma je več povezav, vsaka ima zakasnitev. Na papirju narišeta isto: pike, puščice med njimi in ob vsaki puščici število.
 
-Možnih poti je lahko ogromno. Pri $20$ zaporednih stopnjah z dvema možnostma jih je $2^{20}$, več kot milijon. Dobri algoritmi najdejo najboljšo brez naštevanja in zraven **dokažejo**, da boljše ni.
+Možnih poti je lahko ogromno. Pri $20$ zaporednih razcepih z dvema možnostma jih je $2^{20}$, več kot milijon. Dobri algoritmi najdejo najboljšo brez naštevanja in zraven **dokažejo**, da boljše ni.
 
 Tri vprašanja bomo rešili: kako najceneje od točke do točke (**najkrajša pot**), kako najceneje povezati vse točke (**najcenejše vpeto drevo**) in koliko največ gre skozi omrežje (**največji pretok**).
 
 ## Razlaga
 
-### Primer: najcenejša sinteza
+### Primer: najcenejši odvoz lesa
 
-Iz izhodne snovi S želimo produkt T prek vmesnih spojin A, B in C. Število ob puščici je cena reakcije v evrih na gram.
+Les s sečišča S vozimo v tovarno T prek križišč A, B in C. Ceste so enosmerne, število ob puščici je cena prevoza v evrih na kubični meter.
 
 :::risba skica
 opis: Usmerjen graf s petimi vozlišči. Povezave in cene: S do A 4, S do B 1, B do A 2, A do C 1, B do C 5, A do T 6, C do T 3.
@@ -40,10 +40,10 @@ napis: 3,3; 1,6 | 1 | sredina
 napis: 3; -0,3 | 5 | sredina
 napis: 4,1; 2,6 | 6 | sredina
 napis: 5,2; 0,5 | 3 | sredina
-podnapis: Možne reakcije in njihove cene
+podnapis: Ceste in cene prevoza po njih
 :::
 
-Pot z najmanj reakcijami, S–A–T, stane $4 + 6 = 10$. Je najcenejša? Vsaki spojini pripišimo najnižjo doslej znano ceno $D$. Nato ponavljamo: med še odprtimi vozlišči **zapremo** tisto z najmanjšim $D$ in preverimo, ali prek njega ceneje pridemo do sosedov.
+Pot z najmanj odseki, S–A–T, stane $4 + 6 = 10$. Je najcenejša? Vsakemu kraju pripišimo najnižjo doslej znano ceno $D$. Nato ponavljamo: med še odprtimi vozlišči **zapremo** tisto z najmanjšim $D$ in preverimo, ali prek njega ceneje pridemo do sosedov.
 
 | Zapremo | $D$ za A, B | $D$ za C, T |
 |---|---|---|
@@ -53,7 +53,7 @@ Pot z najmanj reakcijami, S–A–T, stane $4 + 6 = 10$. Je najcenejša? Vsaki s
 | C ($4$) | $3, 1$ | $4, 7$ |
 | T ($7$) | $3, 1$ | $4, 7$ |
 
-Ko na primer zapremo B, se A poceni s $4$ na $1 + 2 = 3$. Najcenejša pot je S–B–A–C–T s ceno $7$, čeprav ima največ reakcij.
+Ko na primer zapremo B, se A poceni s $4$ na $1 + 2 = 3$. Najcenejša pot je S–B–A–C–T s ceno $7$, čeprav ima največ odsekov.
 
 ### Posplošimo: Dijkstrov algoritem
 
@@ -63,10 +63,16 @@ Ko na primer zapremo B, se A poceni s $4$ na $1 + 2 = 3$. Najcenejša pot je S�
 
 $$D(v) = \min\{D(v),\ D(u) + w(uv)\}.$$
 
-Zapomni si predhodnika, prek katerega je $D(v)$ nazadnje padel; od cilja nazaj po predhodnikih prebereš pot.
+Zapomni si predhodnika, prek katerega je $D(v)$ nazadnje padel; od cilja nazaj po predhodnikih prebereš pot. Vozlišča, ki ostanejo odprta, iz $s$ niso dosegljiva.
+
+Isti potek lahko vidiš kot širjenje: cene naj bodo časi, iz S spustimo črnilo v vse povezave hkrati. Najprej napovej vrstni red, v katerem se vozlišča obarvajo; nato premikaj čas in poišči ceno povezave B → A, pri kateri ovinek prek B ni več boljši od neposredne povezave S → A.
+
+:::skica najkrajsa-pot/crnilo
+opis: Interaktivna skica. Graf iz primera (S–A 4, S–B 1, B–A 2, A–C 1, B–C 5, A–T 6, C–T 3), črnilo teče iz S. Učenec premika čas od 0 do 8 in ceno povezave B–A od 0 do 5. Začetni čas je 2. Pri ceni 2 se vozlišča obarvajo ob časih S 0, B 1, A 3, C 4, T 7, kar so njihove razdalje.
+:::
 
 :::premisli
-Reakcija B → A ustvari stranski produkt, ki ga prodamo, zato je njena »cena« negativna. Vzemi samo povezave S → A ($2$), S → B ($3$) in B → A ($-2$). Kaj vrne algoritem za A in kaj je res?
+Na odseku B → A tovornjak pelje še tuj, dobro plačan tovor, zato je »cena« odseka negativna. Vzemi samo povezave S → A ($2$), S → B ($3$) in B → A ($-2$). Kaj vrne algoritem za A in kaj je res?
 ---
 Najprej zapre S, nato A z $D = 2$ in ga ne popravi več. Prek B pa pridemo do A za $3 - 2 = 1$. Zapiranje je varno le, če nadaljevanje poti cene ne more znižati.
 :::
@@ -83,13 +89,13 @@ Drugi neenačaj velja, ker smo ob zapiranju $x$ povezavo $xy$ upoštevali. Ker s
 
 ### Povežimo vse: najcenejše vpeto drevo
 
-Drugo vprašanje v istem laboratoriju: plinska postaja P mora z dušikom oskrbeti inštrumente G, M, N in K. Možni vodi v metrih: GM $2$, PG $3$, PM $4$, NK $4$, MK $5$, MN $6$, GK $7$. Plin sme teči prek drugega inštrumenta. Na ciklu bi bil en vod odveč.
+Drugo vprašanje je iz oskrbe z vodo: črpališče P mora oskrbeti naselja G, M, N in K. Možni vodi v kilometrih: GM $2$, PG $3$, PM $4$, NK $4$, MK $5$, MN $6$, GK $7$. Voda sme teči prek drugega naselja. Na ciklu bi bil en vod odveč.
 
 **Definicija.** *Drevo* je povezan graf brez ciklov. *Vpeto drevo* povezanega neusmerjenega grafa $G$ je drevo, ki vsebuje vsa vozlišča in le povezave iz $G$; ima natanko $|V| - 1$ povezav. *Najcenejše (minimalno) vpeto drevo* ima med njimi najmanjšo vsoto uteži.
 
 **Kruskalov algoritem.** Povezave uredi po naraščajoči uteži. Po vrsti dodaj vsako, ki z že izbranimi ne sklene cikla.
 
-Pri plinu: GM ($2$) da, PG ($3$) da, PM ($4$) ne, ker sklene cikel P–G–M, NK ($4$) da, MK ($5$) da. Štiri povezave za pet vozlišč zadoščajo; dolžina je $2 + 3 + 4 + 5 = 14\,\mathrm{m}$.
+Pri vodovodu: GM ($2$) da, PG ($3$) da, PM ($4$) ne, ker sklene cikel P–G–M, NK ($4$) da, MK ($5$) da. Štiri povezave za pet vozlišč zadoščajo; dolžina je $2 + 3 + 4 + 5 = 14\,\mathrm{km}$.
 
 **Primov algoritem** namesto tega širi eno drevo: začne v poljubnem vozlišču in vsakič doda najcenejšo povezavo, ki vodi iz drevesa ven. Iz P dobi PG, GM, MK, KN, torej isto drevo.
 
@@ -158,9 +164,9 @@ Kruskal: po naraščajoči uteži dodaj povezavo, če ne sklene cikla; konec pri
 5. Cena: $4 + 5 + 6 + 7 + 9 = 31$.
 6. Odgovor: utrdimo teh pet odsekov, skupaj za $31$ tisoč evrov.
 
-### Primer 2: pot vzorca
+### Primer 2: pot podatkov
 
-Vzorec potuje iz sprejema L v enoto E po dvosmernih hodnikih. Časi v minutah: LA $7$, LB $3$, AB $2$, AC $4$, BC $8$, BD $5$, CD $2$, CE $5$, DE $9$. Poišči najkrajše čase do vseh enot in pot do E.
+Podatkovni paket potuje od strežnika L do strežnika E po dvosmernih povezavah. Zakasnitve v milisekundah: LA $7$, LB $3$, AB $2$, AC $4$, BC $8$, BD $5$, CD $2$, CE $5$, DE $9$. Poišči najkrajše čase do vseh strežnikov in pot do E.
 
 **Podatki:** neusmerjen graf z zgornjimi utežmi, začetek L
 **Iščemo:** $d(L, v)$ za vsa vozlišča, pot do E
@@ -184,11 +190,11 @@ $D(v) = \min\{D(v),\ D(u) + w(uv)\}$, zapiramo najmanjši $D$
 | E ($14$) | – |
 
 3. Pri D vozlišče C ostane pri $9$, ker je $8 + 2 = 10 > 9$. Predhodnik vozlišča je tisti, ob katerem se je $D$ nazadnje spremenil; od E nazaj so to C, A, B, L.
-4. Odgovor: razdalje so B $3$, A $5$, D $8$, C $9$, E $14$ minut; pot je L–B–A–C–E ($3 + 2 + 4 + 5 = 14$).
+4. Odgovor: razdalje so B $3$, A $5$, D $8$, C $9$, E $14$ milisekund; pot je L–B–A–C–E ($3 + 2 + 4 + 5 = 14$).
 
-### Primer 3 (težji): hladilna voda
+### Primer 3 (težji): vodovodno omrežje
 
-Hladilna voda teče od priključka s do reaktorja t. Kapacitete cevi v litrih na minuto: s→a $8$, s→b $6$, a→c $3$, a→d $5$, b→c $3$, b→d $4$, c→t $7$, d→t $6$. Določi največji pretok in dokaži, da večjega ni.
+Voda teče od vodohrana s do naselja t. Kapacitete cevi v litrih na sekundo: s→a $8$, s→b $6$, a→c $3$, a→d $5$, b→c $3$, b→d $4$, c→t $7$, d→t $6$. Določi največji pretok in dokaži, da večjega ni.
 
 **Podatki:** omrežje z $8$ cevmi in zgornjimi kapacitetami
 **Iščemo:** največji pretok $|f|$ in najmanjši prerez
@@ -213,7 +219,7 @@ $\delta = $ najmanjša residualna kapaciteta na povečujoči poti; na koncu $|f|
 4. Končni pretok: s→a $6$, s→b $6$, a→c $3$, a→d $3$, b→c $3$, b→d $3$, c→t $6$, d→t $6$.
 5. Iz s dosežemo a (prosto $2$), nato d (prosto $2$) in nazaj b. Do c ne pridemo, ker sta a→c in b→c polni, do t pa ne, ker je polna d→t. Torej je $S = \{s, a, b, d\}$, $T = \{c, t\}$.
 6. Kapaciteta prereza je $3 + 3 + 6 = 12$, enako kot $|f|$.
-7. Odgovor: največji pretok je $12$ litrov na minuto; prerez iz cevi a→c, b→c in d→t dokazuje, da večjega ni.
+7. Odgovor: največji pretok je $12$ litrov na sekundo; prerez iz cevi a→c, b→c in d→t dokazuje, da večjega ni.
 
 ### Primer 4 – zdaj ti: katero cev zamenjati
 
@@ -235,12 +241,12 @@ $|f| \le c(S, T)$ za **vsak** prerez
 :::premisli
 Poišči novo mejo in pretok, ki jo doseže.
 ---
-Prerez $S = \{s\}$ ima kapaciteto $8 + 6 = 14$. Dosežemo jo: s→a $8$, s→b $6$, a→c $3$, a→d $5$, b→c $3$, b→d $3$, c→t $6$, d→t $8$. Najbolje je zamenjati d→t (zadošča kapaciteta $8$), pretok zraste z $12$ na $14$ litrov na minuto.
+Prerez $S = \{s\}$ ima kapaciteto $8 + 6 = 14$. Dosežemo jo: s→a $8$, s→b $6$, a→c $3$, a→d $5$, b→c $3$, b→d $3$, c→t $6$, d→t $8$. Najbolje je zamenjati d→t (zadošča kapaciteta $8$), pretok zraste z $12$ na $14$ litrov na sekundo.
 :::
 
 ## Pogoste napake
 
-- **»Najkrajša pot ima najmanj povezav.«** Šteje vsota uteži: v uvodni sintezi so štiri reakcije ($7$) cenejše od dveh ($10$).
+- **»Najkrajša pot ima najmanj povezav.«** Šteje vsota uteži: pri odvozu lesa so štirje odseki ($7$) cenejši od dveh ($10$).
 - **Dijkstra pri negativnih utežeh.** Zaprtega vozlišča ne popravi več. Uporabi Bellman-Fordov algoritem.
 - **»Najcenejše vpeto drevo vsebuje najkrajše poti.«** Drevo zmanjša skupno vsoto, ne posameznih razdalj. V trikotniku z utežmi $2$, $2$, $3$ izpusti povezavo $3$, ki je najkrajša pot med svojima krajiščema.
 - **Povečevanje le po prostih ceveh naprej.** Tako se lahko ustaviš prezgodaj (v Primeru 3 pri $11$). Upoštevaj povezave nazaj.
@@ -270,7 +276,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Procesni graf ima povezave s→a $4$, s→b $5$, b→a $-3$, a→c $2$, c→b $2$, b→t $4$, c→t $4$ (negativna cena je prihodek). (a) Z Bellman-Fordovim algoritmom poišči najcenejšo pot od s do t in preveri, da negativnega cikla ni. (b) Kaj se zgodi, če cena c→b pade na $0$?
+Prevoznik ima na voljo povezave s→a $4$, s→b $5$, b→a $-3$, a→c $2$, c→b $2$, b→t $4$, c→t $4$ (negativna cena je prihodek). (a) Z Bellman-Fordovim algoritmom poišči najcenejšo pot od s do t in preveri, da negativnega cikla ni. (b) Kaj se zgodi, če cena c→b pade na $0$?
 
 **Rešitev:**
 
@@ -316,7 +322,7 @@ Najkrajšo pot v usmerjenem grafu zapiši kot linearni program. Izpelji njegov d
 
 ## Drugače: Z analogijo
 
-**Najkrajša pot: razlito črnilo.** Povezave so tanke cevke, utež je čas, ki ga črnilo potrebuje skoznje. Iz s ga spustimo v vse cevke hkrati. Vrstni red, v katerem se vozlišča obarvajo, je vrstni red zapiranja pri Dijkstri.
+**Najkrajša pot: razlito črnilo.** Povezave so tanke cevke, utež je čas, ki ga črnilo potrebuje skoznje. Iz s ga spustimo v vse cevke hkrati, kot na skici v Razlagi. Vrstni red, v katerem se vozlišča obarvajo, je vrstni red zapiranja pri Dijkstri.
 
 **Vpeto drevo: otoki in mostovi.** Na začetku je vsako vozlišče svoj otok. Vedno zgradiš najcenejši most med različnima otokoma, mostove znotraj otoka preskočiš.
 
@@ -332,14 +338,14 @@ Najkrajšo pot v usmerjenem grafu zapiši kot linearni program. Izpelji njegov d
 
 ## Preveri se
 
-? Pet inštrumentov povežemo s petimi vodi tako, da so vsi med seboj povezani; vsi vodi imajo pozitivno ceno. Kaj zanesljivo velja?
+? Pet naselij povežemo s petimi vodi tako, da so vsi med seboj povezani; vsi vodi imajo pozitivno ceno. Kaj zanesljivo velja?
 - Omrežje je vpeto drevo.
 ~ Vpeto drevo na petih vozliščih ima natanko $5 - 1 = 4$ povezave.
 + Omrežje vsebuje cikel in ni najcenejše povezano omrežje.
 - Omrežje je najcenejše, če smo vode dodajali po naraščajoči ceni.
 ~ Kruskal zavrne povezavo, ki sklene cikel.
-- Najcenejšega omrežja ni mogoče določiti, ker ne poznamo cen.
-~ Res ne vemo, katero je; vemo pa, da ima štiri vode, ne pet.
+- Odstranimo lahko kateri koli vod in naselja ostanejo povezana.
+~ To velja le za vode na ciklu. Če odstraniš vod zunaj cikla, omrežje razpade.
 > Povezan graf s petimi vozlišči in petimi povezavami ima cikel. En vod na njem lahko odstranimo in prihranimo.
 
 ? Povezave usmerjenega grafa so s→a $5$, s→b $2$, b→a $1$, a→c $2$, c→d $1$, b→d $7$. V kakšnem vrstnem redu jih Dijkstrov algoritem iz s zapre?
@@ -406,7 +412,9 @@ u, v, x, y | vozlišča grafa | | |
 V | množica vozlišč | | |
 S | množica vozlišč na strani izvora | | |
 T | množica vozlišč na strani ponora | | | v dokazu o drevesu: drevo
-L | začetno vozlišče (sprejem) | | |
+E | množica povezav | | | v Primeru 2: ciljni strežnik
+R | množica prej zaprtih vozlišč | | |
+L | začetno vozlišče (strežnik) | | |
 d | razdalja (dolžina najkrajše poti) | | |
 f | pretok | | |
 e | povezava | | |
