@@ -196,7 +196,15 @@ $x = \dfrac{1}{1 + 10^{\mathrm{pH}_z - \mathrm{p}K_a}}$, $\quad R = \dfrac{1 + 1
 
 ### Primer 3: izpad elektrike v hladilnici
 
-Zdaj reši nalogo iz uvoda. V komori je $800\,\mathrm{m^3}$ zraka in $200\,\mathrm{t}$ jabolk, ki pri $1\,^\circ\mathrm{C}$ oddajajo $0{,}50\,\mathrm{\mu L}$ etilena na kilogram na uro. (a) S kolikšnim tokom svežega zraka ohranjaš $0{,}50\,\mathrm{\mu L/L}$? (b) Med osemurnim izpadom zračenja ni, zaradi ogrevanja pa računaj s trikratnim oddajanjem. Kolikšna je koncentracija na koncu? (c) Koliko časa so jabolka skupno nad $1{,}0\,\mathrm{\mu L/L}$, če se po vrnitvi toka takoj vzpostavi začetno stanje oddajanja in zračenja? Računaj, da se zorenje nepovratno sproži po $10\,\mathrm{h}$ nad to mejo. Oddajanje, trikratno povečanje in $10\,\mathrm{h}$ so modelski podatki: v resnici so odvisni od sorte, zrelosti in temperature. Meja okoli $1\,\mathrm{\mu L/L}$ je običajno priporočilo za skladiščenje jabolk.
+Zdaj reši nalogo iz uvoda. V komori je $800\,\mathrm{m^3}$ zraka in $200\,\mathrm{t}$ jabolk, ki pri $1\,^\circ\mathrm{C}$ oddajajo $0{,}50\,\mathrm{\mu L}$ etilena na kilogram na uro.
+
+(a) S kolikšnim tokom svežega zraka ohranjaš $0{,}50\,\mathrm{\mu L/L}$?
+
+(b) Med osemurnim izpadom zračenja ni, zaradi ogrevanja pa računaj s trikratnim oddajanjem. Kolikšna je koncentracija na koncu?
+
+(c) Koliko časa so jabolka skupno nad $1{,}0\,\mathrm{\mu L/L}$, če se po vrnitvi toka takoj vzpostavi začetno stanje oddajanja in zračenja?
+
+Računaj, da se zorenje nepovratno sproži po $10\,\mathrm{h}$ nad to mejo. Oddajanje, trikratno povečanje in $10\,\mathrm{h}$ so modelski podatki: v resnici so odvisni od sorte, zrelosti in temperature. Meja okoli $1\,\mathrm{\mu L/L}$ je običajno priporočilo za skladiščenje jabolk.
 
 **Podatki:** $V = 800\,\mathrm{m^3} = 8{,}0 \cdot 10^5\,\mathrm{L}$, $m = 2{,}0 \cdot 10^5\,\mathrm{kg}$, oddajanje $0{,}50\,\mathrm{\mu L\,kg^{-1}\,h^{-1}}$, izpad $8\,\mathrm{h}$, meja $1{,}0\,\mathrm{\mu L/L}$
 **Iščemo:** tok $Q$, koncentracijo po izpadu, skupni čas nad mejo

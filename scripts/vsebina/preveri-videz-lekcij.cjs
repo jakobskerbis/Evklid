@@ -242,8 +242,19 @@ async function odzivi() {
           window.dispatchEvent(new Event("beforeprint"));
           document.querySelector("#tb-alt-btn")?.click();
           document.querySelectorAll("#view-textbook details").forEach((d) => (d.open = true));
+          // Skrite korake pokaži že tu in ne šele v measure(): public/sirina.js formulo zloži, ko jo prvič vidi.
+          document.querySelectorAll("#view-textbook .tb-step[hidden]").forEach((s) => (s.hidden = false));
         });
-        await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 40)))));
+        // Počakaj, da se širine umirijo (enake štirikrat zapored, največ 5 s), sicer meritev prehiti zlaganje.
+        await p.evaluate(async () => {
+          const stanje = () => [...document.querySelectorAll("#view-textbook :is(.katex-display, p, li)")].map((e) => e.scrollWidth).join();
+          for (let i = 0, enakih = 0, prej = ""; i < 50 && enakih < 4; i++) {
+            await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 100)));
+            const zdaj = stanje();
+            enakih = zdaj === prej ? enakih + 1 : 0;
+            prej = zdaj;
+          }
+        });
         const found = await p.evaluate(`(() => { ${zaman}; return (${measure})(); })()`);
         // Odzivi samo na telefonu: tam je prostora najmanj, na računalniku pa lekcija s 3D modelom ob vsakem kliku
         // izriše novo sliko (brez grafične kartice več sekund).
