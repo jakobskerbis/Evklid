@@ -34,7 +34,11 @@ Cev zato v mislih razrežemo na pet odsekov, od katerih vsak prenese petino toka
 | 4 | $28$ | $0{,}0271$ |
 | 5 | $26$ | $0{,}0292$ |
 
-Vsota je približno $0{,}128\,\mathrm{m^2}$. Odseki niso enaki: kjer je razlika manjša, je za isti tok potrebne več površine. Če bi hoteli isto površino dobiti z eno samo »srednjo« razliko, bi morala biti $\Delta T_\mathrm{sr} = 4180/(1100 \cdot 0{,}128)\,\mathrm{K} \approx 29{,}7\,\mathrm{K}$. To je malo **manj** od aritmetične sredine $30\,\mathrm{K}$, ker odseki z majhno razliko zavzamejo več cevi.
+Vsota je približno $0{,}128\,\mathrm{m^2}$. Odseki niso enaki: kjer je razlika manjša, je za isti tok potrebne več površine. Če bi hoteli isto površino dobiti z eno samo »srednjo« razliko, bi morala biti
+
+$$\Delta T_\mathrm{sr} = 4180/(1100 \cdot 0{,}128)\,\mathrm{K} \approx 29{,}7\,\mathrm{K}$$
+
+To je malo **manj** od aritmetične sredine $30\,\mathrm{K}$, ker odseki z majhno razliko zavzamejo več cevi.
 
 :::risba graf
 opis: Protitok. Vodoravno je delež površine od 0 do 1, navpično temperatura. Topla voda se od leve proti desni ohladi s 60 °C na 40 °C. Hladna teče od desne proti levi in se segreje s 15 °C na 25 °C. Razlika je levo 35 K, desno 25 K.
@@ -93,12 +97,23 @@ $$\frac{\mathrm{d}(\Delta T)}{\mathrm{d}\varphi} = \frac{\Delta T_2 - \Delta T_1
 
 $$\frac{\mathrm{d}(\Delta T)}{\Delta T} = \frac{\Delta T_2 - \Delta T_1}{\Phi}\,U\,\mathrm{d}A.$$
 
-4. Integriramo po vsej površini: $\ln(\Delta T_2/\Delta T_1) = (\Delta T_2 - \Delta T_1)\,UA/\Phi$.
+4. Integriramo po vsej površini:
+
+   $$\ln(\Delta T_2/\Delta T_1) = (\Delta T_2 - \Delta T_1)\,UA/\Phi$$
+
 5. Izrazimo $\Phi$ in obrnemo oba predznaka, kar da izrek. ∎
 
 V izpeljavi nismo nikjer uporabili smeri toka. Vzrok je korak 1: v sotoku in v protitoku je $\Delta T$ linearna v $\varphi$. Smer določi samo, **kateri temperaturi se srečata na istem koncu**.
 
-Za laboratorijsko cev je $\Delta T_\mathrm{ln} = (35 - 25)/\ln(35/25) \approx 29{,}72\,\mathrm{K}$ in $A = 4180/(1100 \cdot 29{,}72)\,\mathrm{m^2} \approx 0{,}128\,\mathrm{m^2}$. Pet odsekov je dalo praktično isto.
+Za laboratorijsko cev je
+
+$$\Delta T_\mathrm{ln} = (35 - 25)/\ln(35/25) \approx 29{,}72\,\mathrm{K}$$
+
+in
+
+$$A = 4180/(1100 \cdot 29{,}72)\,\mathrm{m^2} \approx 0{,}128\,\mathrm{m^2}$$
+
+Pet odsekov je dalo praktično isto.
 
 :::premisli
 Izrek primer $\Delta T_1 = \Delta T_2$ obravnava posebej. Vstavi v formulo razliki iz regeneratorja v uvodu ($3{,}4\,\mathrm{K}$ in $3{,}4\,\mathrm{K}$): zakaj je posebna obravnava potrebna? Nato iz koraka 1 izpeljave utemelji vrednost, ki jo navaja izrek.
@@ -108,7 +123,11 @@ Formula da $0/0$, torej ničesar. Izpeljava pa pove vse: naklon v koraku 1 je $0
 
 ### Sotok ali protitok
 
-Isto cev priključimo tako, da obe vodi vstopita na istem koncu, in zahtevamo iste vstopne in izstopne temperature. Na vstopu je razlika $60 - 15 = 45\,\mathrm{K}$, na izstopu $40 - 25 = 15\,\mathrm{K}$. Zato je $\Delta T_\mathrm{ln} = (45 - 15)/\ln(45/15) \approx 27{,}31\,\mathrm{K}$ in potrebna površina $0{,}139\,\mathrm{m^2}$, devet odstotkov več.
+Isto cev priključimo tako, da obe vodi vstopita na istem koncu, in zahtevamo iste vstopne in izstopne temperature. Na vstopu je razlika $60 - 15 = 45\,\mathrm{K}$, na izstopu $40 - 25 = 15\,\mathrm{K}$. Zato je
+
+$$\Delta T_\mathrm{ln} = (45 - 15)/\ln(45/15) \approx 27{,}31\,\mathrm{K}$$
+
+in potrebna površina $0{,}139\,\mathrm{m^2}$, devet odstotkov več.
 
 :::risba graf
 opis: Sotok pri istih temperaturah. Obe tekočini vstopita levo. Topla se ohladi s 60 °C na 40 °C, hladna segreje s 15 °C na 25 °C. Krivulji se približujeta druga drugi; razlika je levo 45 K, desno 15 K. Črtkana vodoravna črta pri 30 °C je temperatura, ki bi jo obe dosegli v neskončno dolgi cevi.
@@ -164,15 +183,25 @@ V kalilnici žareče jeklene dele potapljajo v olje, ki se pri tem greje. Olje (
 **Iščemo:** površino $A$
 
 :::formula
-$\Phi = \dot{m}_tc_p\,(T_\mathrm{t1} - T_\mathrm{t2})$, $\Delta T_\mathrm{ln} = \dfrac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$
+$\Phi = \dot{m}_tc_p\,(T_\mathrm{t1} - T_\mathrm{t2})$, $\Delta T_\mathrm{ln} = \dfrac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$, $A = \Phi/(U\Delta T_\mathrm{ln})$
 :::
 
 **Rešitev:**
 
-1. Olje odda $\Phi = 1{,}2 \cdot 2000 \cdot 40\,\mathrm{W} = 96\,000\,\mathrm{W}$.
+1. Olje odda
+
+   $$\Phi = 1{,}2 \cdot 2000 \cdot 40\,\mathrm{W} = 96\,000\,\mathrm{W}$$
+
 2. V protitoku vstopajoče olje sreča izstopajočo vodo: $\Delta T_1 = 90 - 40 = 50\,\mathrm{K}$. Na drugem koncu je $\Delta T_2 = 50 - 20 = 30\,\mathrm{K}$.
-3. $\Delta T_\mathrm{ln} = (50 - 30)/\ln(50/30) \approx 39{,}2\,\mathrm{K}$, malo pod aritmetično sredino $40\,\mathrm{K}$.
-4. Odgovor: $A = 96\,000/(350 \cdot 39{,}15)\,\mathrm{m^2} \approx 7{,}0\,\mathrm{m^2}$.
+3. Srednja razlika:
+
+   $$\Delta T_\mathrm{ln} = (50 - 30)/\ln(50/30) \approx 39{,}2\,\mathrm{K}$$
+
+   To je malo pod aritmetično sredino $40\,\mathrm{K}$.
+
+4. Odgovor:
+
+   $$A = 96\,000/(350 \cdot 39{,}15)\,\mathrm{m^2} \approx 7{,}0\,\mathrm{m^2}$$
 
 ### Primer 2: segrevanje vode s paro
 
@@ -182,17 +211,36 @@ V kotlovnici se $0{,}50\,\mathrm{kg/s}$ vode segreva z $20\,^\circ\mathrm{C}$ na
 **Iščemo:** dolžino cevi $L$ in porabo pare
 
 :::formula
-$\Phi = \dot{m}_hc_p\,(T_\mathrm{h2} - T_\mathrm{h1})$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$, $L = \dfrac{A}{\pi D}$, $\dot{m}_p = \dfrac{\Phi}{q_i}$
+$\Phi = \dot{m}_hc_p\,(T_\mathrm{h2} - T_\mathrm{h1})$, $A = \Phi/(U\Delta T_\mathrm{ln})$, $L = A/(\pi D)$, $\dot{m}_p = \Phi/q_i$
 :::
 
 **Rešitev:**
 
-1. $\Phi = 0{,}50 \cdot 4180 \cdot 60\,\mathrm{W} = 125\,400\,\mathrm{W}$.
+1. Toplotni tok:
+
+   $$\Phi = 0{,}50 \cdot 4180 \cdot 60\,\mathrm{W} = 125\,400\,\mathrm{W}$$
+
 2. Para je povsod pri $120\,^\circ\mathrm{C}$, zato $\Delta T_1 = 120 - 20 = 100\,\mathrm{K}$ in $\Delta T_2 = 120 - 80 = 40\,\mathrm{K}$. Smer toka vode ni pomembna.
-3. $\Delta T_\mathrm{ln} = (100 - 40)/\ln(100/40) \approx 65{,}5\,\mathrm{K}$. Aritmetična sredina $70\,\mathrm{K}$ bi dala prekratko cev.
-4. $A = 125\,400/(1500 \cdot 65{,}48)\,\mathrm{m^2} \approx 1{,}277\,\mathrm{m^2}$.
-5. $L = 1{,}277/(\pi \cdot 0{,}025)\,\mathrm{m} \approx 16{,}3\,\mathrm{m}$.
-6. Para: $\dot{m}_p = 125\,400/(2{,}20 \cdot 10^6)\,\mathrm{kg/s} = 0{,}0570\,\mathrm{kg/s}$, kar je približno $205\,\mathrm{kg}$ na uro.
+3. Srednja razlika:
+
+   $$\Delta T_\mathrm{ln} = (100 - 40)/\ln(100/40) \approx 65{,}5\,\mathrm{K}$$
+
+   Aritmetična sredina $70\,\mathrm{K}$ bi dala prekratko cev.
+
+4. Površina:
+
+   $$A = 125\,400/(1500 \cdot 65{,}48)\,\mathrm{m^2} \approx 1{,}277\,\mathrm{m^2}$$
+
+5. Dolžina:
+
+   $$L = 1{,}277/(\pi \cdot 0{,}025)\,\mathrm{m} \approx 16{,}3\,\mathrm{m}$$
+
+6. Para:
+
+   $$\dot{m}_p = 125\,400/(2{,}20 \cdot 10^6)\,\mathrm{kg/s} = 0{,}0570\,\mathrm{kg/s}$$
+
+   To je približno $205\,\mathrm{kg}$ na uro.
+
 7. Odgovor: potrebujemo $16{,}3\,\mathrm{m}$ cevi (zvite v več prehodov) in $205\,\mathrm{kg}$ pare na uro.
 
 ### Primer 3 (težji): hlajenje toluena
@@ -207,20 +255,75 @@ d) Zaradi varčevanja z vodo naj izstopa pri $50\,^\circ\mathrm{C}$. Ali je to m
 **Iščemo:** $\dot{m}_h$, $U$, $A$, število cevi $N$, površine za b), c) in d)
 
 :::formula
-$\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{s}} + \dfrac{1}{\alpha_\mathrm{h}}$, $A = \dfrac{\Phi}{U\Delta T_\mathrm{ln}}$, $N = \dfrac{A}{\pi DL}$
+$$\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{s}} + \dfrac{1}{\alpha_\mathrm{h}}$$
+
+$A = \Phi/(U\Delta T_\mathrm{ln})$, $N = A/(\pi DL)$
 :::
 
 **Rešitev:**
 
-1. a) $\Phi = 2{,}0 \cdot 1850 \cdot 50\,\mathrm{W} = 185\,000\,\mathrm{W}$. Pretok vode: $\dot{m}_h = 185\,000/(4180 \cdot 20)\,\mathrm{kg/s} \approx 2{,}21\,\mathrm{kg/s}$.
-2. Upori na kvadratni meter: $1/900 + 2 \cdot 0{,}00020 + 0{,}0020/50 + 1/3000 \approx 0{,}001884\,\mathrm{m^2\,K/W}$, zato $U \approx 531\,\mathrm{W/(m^2\,K)}$.
-3. Konca protitoka: $\Delta T_1 = 95 - 38 = 57\,\mathrm{K}$, $\Delta T_2 = 45 - 18 = 27\,\mathrm{K}$; $\Delta T_\mathrm{ln} = (57 - 27)/\ln(57/27) \approx 40{,}15\,\mathrm{K}$.
-4. $A = 185\,000/(530{,}7 \cdot 40{,}15)\,\mathrm{m^2} \approx 8{,}68\,\mathrm{m^2}$.
+1. a) Toplotni tok:
+
+   $$\Phi = 2{,}0 \cdot 1850 \cdot 50\,\mathrm{W} = 185\,000\,\mathrm{W}$$
+
+   Pretok vode:
+
+   $$\dot{m}_h = 185\,000/(4180 \cdot 20)\,\mathrm{kg/s} \approx 2{,}21\,\mathrm{kg/s}$$
+
+2. Upori na kvadratni meter:
+
+   $$1/900 + 2 \cdot 0{,}00020 + 0{,}0020/50 + 1/3000 \approx 0{,}001884\,\mathrm{m^2\,K/W}$$
+
+   zato $U \approx 531\,\mathrm{W/(m^2\,K)}$.
+
+3. Konca protitoka:
+
+   $$\Delta T_1 = 95 - 38 = 57\,\mathrm{K}$$
+
+   $$\Delta T_2 = 45 - 18 = 27\,\mathrm{K}$$
+
+   $$\Delta T_\mathrm{ln} = (57 - 27)/\ln(57/27) \approx 40{,}15\,\mathrm{K}$$
+
+4. Površina:
+
+   $$A = 185\,000/(530{,}7 \cdot 40{,}15)\,\mathrm{m^2} \approx 8{,}68\,\mathrm{m^2}$$
+
 5. Ena cev ima $\pi \cdot 0{,}025 \cdot 4{,}0 \approx 0{,}3142\,\mathrm{m^2}$, zato $N = 8{,}68/0{,}3142 \approx 27{,}6$. Zaokrožimo navzgor na $28$ cevi.
-6. b) Brez oblog ostane upor $0{,}001884 - 0{,}00040 = 0{,}001484\,\mathrm{m^2\,K/W}$, prehodnost je $674\,\mathrm{W/(m^2\,K)}$ in površina $185\,000 \cdot 0{,}001484/40{,}15 \approx 6{,}84\,\mathrm{m^2}$. Obloge zahtevajo $27\,\%$ dodatne površine.
-7. c) V sotoku: $\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$, $\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (77 - 7)/\ln(77/7) \approx 29{,}2\,\mathrm{K}$. Površina je $A = 185\,000/(530{,}7 \cdot 29{,}19)\,\mathrm{m^2} \approx 11{,}9\,\mathrm{m^2}$.
+6. b) Brez oblog ostane upor
+
+   $$0{,}001884 - 0{,}00040 = 0{,}001484\,\mathrm{m^2\,K/W}$$
+
+   Prehodnost je $674\,\mathrm{W/(m^2\,K)}$ in površina
+
+   $$185\,000 \cdot 0{,}001484/40{,}15 \approx 6{,}84\,\mathrm{m^2}$$
+
+   Obloge zahtevajo $27\,\%$ dodatne površine.
+
+7. c) V sotoku:
+
+   $$\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$$
+
+   $$\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$$
+
+   $$\Delta T_\mathrm{ln} = (77 - 7)/\ln(77/7) \approx 29{,}2\,\mathrm{K}$$
+
+   Površina je
+
+   $$A = 185\,000/(530{,}7 \cdot 29{,}19)\,\mathrm{m^2} \approx 11{,}9\,\mathrm{m^2}$$
+
 8. d) V sotoku ni mogoče: voda bi izstopila pri $50\,^\circ\mathrm{C}$, toplejša od toluena s $45\,^\circ\mathrm{C}$. V protitoku sta razliki $95 - 50 = 45\,\mathrm{K}$ in $45 - 18 = 27\,\mathrm{K}$.
-9. $\Delta T_\mathrm{ln} = (45 - 27)/\ln(45/27) \approx 35{,}2\,\mathrm{K}$, zato $A = 185\,000/(530{,}7 \cdot 35{,}24)\,\mathrm{m^2} \approx 9{,}89\,\mathrm{m^2}$. Pretok vode pade na $185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1{,}38\,\mathrm{kg/s}$.
+9. Srednja razlika:
+
+   $$\Delta T_\mathrm{ln} = (45 - 27)/\ln(45/27) \approx 35{,}2\,\mathrm{K}$$
+
+   zato
+
+   $$A = 185\,000/(530{,}7 \cdot 35{,}24)\,\mathrm{m^2} \approx 9{,}89\,\mathrm{m^2}$$
+
+   Pretok vode pade na
+
+   $$185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1{,}38\,\mathrm{kg/s}$$
+
 10. Odgovor: potrebujemo $2{,}2\,\mathrm{kg/s}$ vode in $28$ cevi; čist prenosnik bi imel $6{,}8\,\mathrm{m^2}$, sotok $11{,}9\,\mathrm{m^2}$. Za $14\,\%$ več površine prihranimo $37{,}5\,\%$ vode, a le v protitoku. (Pri manjšem pretoku vode bi se $U$ nekoliko zmanjšal, zato je zadnja površina spodnja ocena.)
 
 ### Primer 4 – zdaj ti: stekleni hladilnik pri destilaciji
@@ -236,14 +339,23 @@ $U = \dfrac{\Phi}{A\,\Delta T_\mathrm{ln}}$
 
 **Rešitev:**
 
-1. $\Phi = 0{,}020 \cdot 4180 \cdot 5\,\mathrm{W} = 418\,\mathrm{W}$.
+1. Toplotni tok:
+
+   $$\Phi = 0{,}020 \cdot 4180 \cdot 5\,\mathrm{W} = 418\,\mathrm{W}$$
+
 2. Razliki na koncih: $78 - 15 = 63\,\mathrm{K}$ in $78 - 20 = 58\,\mathrm{K}$.
 3. Zdaj ti: izračunaj $\Delta T_\mathrm{ln}$ in $U$.
 
 :::premisli
 Kolikšna sta $\Delta T_\mathrm{ln}$ in $U$? Ali bi tu smel vzeti aritmetično sredino?
 ---
-$\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60{,}47\,\mathrm{K}$ in $U = 418/(0{,}020 \cdot 60{,}47) \approx 346\,\mathrm{W/(m^2\,K)}$. Aritmetična sredina je $60{,}5\,\mathrm{K}$, razlika je manjša od desetinke odstotka. Kadar sta končni razliki skoraj enaki, je napaka zanemarljiva; pri razmerju $2$ je približno $4\,\%$, pri $10$ že $41\,\%$.
+$$\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60{,}47\,\mathrm{K}$$
+
+in
+
+$$U = 418/(0{,}020 \cdot 60{,}47) \approx 346\,\mathrm{W/(m^2\,K)}$$
+
+Aritmetična sredina je $60{,}5\,\mathrm{K}$, razlika je manjša od desetinke odstotka. Kadar sta končni razliki skoraj enaki, je napaka zanemarljiva; pri razmerju $2$ je približno $4\,\%$, pri $10$ že $41\,\%$.
 :::
 
 ## Pogoste napake
@@ -256,7 +368,10 @@ $\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60{,}47\,\mathrm{K}$ in $U 
 
 ## Povzetek
 
-- **Bilanca** brez izgub, $C = \dot{m}c_p$: $\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2}) = C_\mathrm{h}(T_\mathrm{h2} - T_\mathrm{h1})$.
+- **Bilanca** brez izgub, $C = \dot{m}c_p$:
+
+  $$\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2}) = C_\mathrm{h}(T_\mathrm{h2} - T_\mathrm{h1})$$
+
 - **Enačba prenosa** z logaritemsko srednjo temperaturno razliko:
 
 $$\Phi = UA\,\Delta T_\mathrm{ln}$$
@@ -289,15 +404,64 @@ c) Linija deluje $4000$ ur na leto, toplota stane $0{,}08\,€$ za kilovatno uro
 
 **Rešitev:**
 
-1. a) Kapaciteti tokov: $C_\mathrm{t} = 0{,}50 \cdot 4180 = 2090\,\mathrm{W/K}$, $C_\mathrm{h} = 0{,}80 \cdot 4180 = 3344\,\mathrm{W/K}$. Izstopnih temperatur ne poznamo, zato ju izrazimo s $\Phi$.
-2. Na vstopu tople vode je $\Delta T_1 = T_\mathrm{t1} - T_\mathrm{h2} = 68 - \Phi/C_\mathrm{h}$, na izstopu $\Delta T_2 = T_\mathrm{t2} - T_\mathrm{h1} = 68 - \Phi/C_\mathrm{t}$ (v kelvinih).
-3. Odštejemo: $\Delta T_1 - \Delta T_2 = \Phi\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$. Vstavimo v $\Phi = UA\Delta T_\mathrm{ln}$; tok $\Phi$ se krajša in ostane $\ln(\Delta T_1/\Delta T_2) = UA\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$.
-4. $UA = 1250 \cdot 2{,}0 = 2500\,\mathrm{W/K}$. Desna stran je $2500 \cdot (1/2090 - 1/3344) \approx 0{,}4486$, zato je $\Delta T_2/\Delta T_1 = \mathrm{e}^{-0{,}4486} \approx 0{,}6385$; razmerje označimo z $E$.
-5. Iz $68 - \Phi/C_\mathrm{t} = E\,(68 - \Phi/C_\mathrm{h})$ sledi $\Phi = \dfrac{68\,(1 - E)}{1/C_\mathrm{t} - E/C_\mathrm{h}}$. Številsko je $\Phi \approx 85{,}5\,\mathrm{kW}$.
-6. Izstopa: $T_\mathrm{t2} = 80 - 85\,490/2090 \approx 39{,}1\,^\circ\mathrm{C}$ in $T_\mathrm{h2} = 12 + 85\,490/3344 \approx 37{,}6\,^\circ\mathrm{C}$.
+1. a) Kapaciteti tokov:
+
+   $$C_\mathrm{t} = 0{,}50 \cdot 4180 = 2090\,\mathrm{W/K}$$
+
+   $$C_\mathrm{h} = 0{,}80 \cdot 4180 = 3344\,\mathrm{W/K}$$
+
+   Izstopnih temperatur ne poznamo, zato ju izrazimo s $\Phi$.
+
+2. Na vstopu tople vode je (v kelvinih)
+
+   $$\Delta T_1 = T_\mathrm{t1} - T_\mathrm{h2} = 68 - \Phi/C_\mathrm{h}$$
+
+   na izstopu
+
+   $$\Delta T_2 = T_\mathrm{t2} - T_\mathrm{h1} = 68 - \Phi/C_\mathrm{t}$$
+
+3. Odštejemo:
+
+   $$\Delta T_1 - \Delta T_2 = \Phi\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$$
+
+   Vstavimo v $\Phi = UA\Delta T_\mathrm{ln}$; tok $\Phi$ se krajša in ostane
+
+   $$\ln(\Delta T_1/\Delta T_2) = UA\,(1/C_\mathrm{t} - 1/C_\mathrm{h})$$
+
+4. Izračunamo:
+
+   $$UA = 1250 \cdot 2{,}0 = 2500\,\mathrm{W/K}$$
+
+   Desna stran je
+
+   $$2500 \cdot (1/2090 - 1/3344) \approx 0{,}4486$$
+
+   zato je
+
+   $$\Delta T_2/\Delta T_1 = \mathrm{e}^{-0{,}4486} \approx 0{,}6385$$
+
+   Razmerje označimo z $E$.
+
+5. Iz $68 - \Phi/C_\mathrm{t} = E\,(68 - \Phi/C_\mathrm{h})$ sledi
+
+   $$\Phi = \dfrac{68\,(1 - E)}{1/C_\mathrm{t} - E/C_\mathrm{h}}$$
+
+   Številsko je $\Phi \approx 85{,}5\,\mathrm{kW}$.
+
+6. Izstopa:
+
+   $$T_\mathrm{t2} = 80 - 85\,490/2090 \approx 39{,}1\,^\circ\mathrm{C}$$
+
+   in
+
+   $$T_\mathrm{h2} = 12 + 85\,490/3344 \approx 37{,}6\,^\circ\mathrm{C}$$
+
 7. Preverba: razliki sta $42{,}4\,\mathrm{K}$ in $27{,}1\,\mathrm{K}$, $\Delta T_\mathrm{ln} \approx 34{,}2\,\mathrm{K}$, zmnožek $2500 \cdot 34{,}2 = 85\,500\,\mathrm{W}$ se ujema.
 8. b) $UA = 900 \cdot 2{,}0 = 1800\,\mathrm{W/K}$, $E = \mathrm{e}^{-0{,}3230} \approx 0{,}7240$ in po isti formuli $\Phi \approx 71{,}6\,\mathrm{kW}$.
-9. Faktor mašenja (obeh strani skupaj): $R_f = 1/900 - 1/1250 \approx 3{,}1 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.
+9. Faktor mašenja (obeh strani skupaj):
+
+   $$R_f = 1/900 - 1/1250 \approx 3{,}1 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$$
+
 10. c) Izgubljeni tok je $85{,}5 - 71{,}6 = 13{,}9\,\mathrm{kW}$, na leto približno $13{,}9 \cdot 4000 = 55\,600\,\mathrm{kWh}$, kar stane okoli $4400\,€$.
 11. Odgovor: čist prenosnik vrne $85{,}5\,\mathrm{kW}$, voda izstopi pri $37{,}6\,^\circ\mathrm{C}$. Prehodnost je zaradi oblog padla za $28\,\%$, tok pa le za $16\,\%$, ker se je hkrati povečala $\Delta T_\mathrm{ln}$. Čiščenje se izplača, če stane manj kot $4400\,€$ na leto.
 
@@ -311,9 +475,20 @@ Natančno navedi pogoje in izpelji $\Phi = UA\,\Delta T_\mathrm{ln}$ za sotok, t
 2. Bilanci na $\mathrm{d}A$: topla se ohladi, $\mathrm{d}T_\mathrm{t} = -\mathrm{d}\Phi/C_\mathrm{t}$, hladna se segreje, $\mathrm{d}T_\mathrm{h} = \mathrm{d}\Phi/C_\mathrm{h}$.
 3. Za $\Delta T = T_\mathrm{t} - T_\mathrm{h}$ je $\mathrm{d}(\Delta T) = -K\,\mathrm{d}\Phi$, kjer je $K = 1/C_\mathrm{t} + 1/C_\mathrm{h}$.
 4. Z $\mathrm{d}\Phi = U\Delta T\,\mathrm{d}A$ dobimo $\mathrm{d}(\Delta T)/\Delta T = -KU\,\mathrm{d}A$, po integraciji pa $\ln(\Delta T_2/\Delta T_1) = -KUA$.
-5. Celotni bilanci dasta $\Delta T_1 - \Delta T_2 = K\Phi$. Izrazimo $K = (\Delta T_1 - \Delta T_2)/\Phi$, vstavimo in dobimo $\Phi = UA\,(\Delta T_1 - \Delta T_2)/\ln(\Delta T_1/\Delta T_2)$.
+5. Celotni bilanci dasta $\Delta T_1 - \Delta T_2 = K\Phi$. Izrazimo $K = (\Delta T_1 - \Delta T_2)/\Phi$, vstavimo in dobimo
+
+   $$\Phi = UA\,(\Delta T_1 - \Delta T_2)/\ln(\Delta T_1/\Delta T_2)$$
+
 6. Neskončen prenosnik: $\Delta T_2 = \Delta T_1\,\mathrm{e}^{-KUA} \to 0$, zato je $T_\mathrm{t2} = T_\mathrm{h2} = T_\mathrm{m}$.
-7. Bilanca $C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{m}) = C_\mathrm{h}(T_\mathrm{m} - T_\mathrm{h1})$ da $T_\mathrm{m} = \dfrac{C_\mathrm{t}T_\mathrm{t1} + C_\mathrm{h}T_\mathrm{h1}}{C_\mathrm{t} + C_\mathrm{h}}$, kar je ravno temperatura mešanice. Sotok torej ne more prenesti več kot mešanje.
+7. Bilanca
+
+   $$C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{m}) = C_\mathrm{h}(T_\mathrm{m} - T_\mathrm{h1})$$
+
+   da
+
+   $$T_\mathrm{m} = \dfrac{C_\mathrm{t}T_\mathrm{t1} + C_\mathrm{h}T_\mathrm{h1}}{C_\mathrm{t} + C_\mathrm{h}}$$
+
+   kar je ravno temperatura mešanice. Sotok torej ne more prenesti več kot mešanje.
 
 ### Naloga 3: varnostni pregled hladilnika
 
@@ -324,15 +499,48 @@ c) Dokaži, da bi bila pri istih štirih temperaturah $\Delta T_\mathrm{ln}$ v p
 
 **Rešitev:**
 
-1. a) Naj bo $a > b > 0$ in $r = a/b > 1$. Dokazujemo $\dfrac{a - b}{\ln(a/b)} < \dfrac{a + b}{2}$, kar je enakovredno $\ln r > \dfrac{2(r - 1)}{r + 1}$.
-2. Vzemimo $f(r) = \ln r - \dfrac{2(r - 1)}{r + 1}$. Velja $f(1) = 0$ in $f'(r) = \dfrac{1}{r} - \dfrac{4}{(r + 1)^2} = \dfrac{(r - 1)^2}{r(r + 1)^2}$.
+1. a) Naj bo $a > b > 0$ in $r = a/b > 1$. Dokazujemo
+
+   $$\dfrac{a - b}{\ln(a/b)} < \dfrac{a + b}{2}$$
+
+   kar je enakovredno
+
+   $$\ln r > \dfrac{2(r - 1)}{r + 1}$$
+
+2. Vzemimo
+
+   $$f(r) = \ln r - \dfrac{2(r - 1)}{r + 1}$$
+
+   Velja $f(1) = 0$ in
+
+   $$f'(r) = \dfrac{1}{r} - \dfrac{4}{(r + 1)^2} = \dfrac{(r - 1)^2}{r(r + 1)^2}$$
+
 3. Odvod je za $r > 1$ pozitiven, zato $f$ narašča in je $f(r) > 0$. ∎
-4. b) V sotoku sta razliki $80 - 10 = 70\,\mathrm{K}$ in $45 - 35 = 10\,\mathrm{K}$. Aritmetična sredina je $40\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (70 - 10)/\ln(70/10) \approx 30{,}8\,\mathrm{K}$.
+4. b) V sotoku sta razliki $80 - 10 = 70\,\mathrm{K}$ in $45 - 35 = 10\,\mathrm{K}$. Aritmetična sredina je $40\,\mathrm{K}$, logaritemska srednja razlika pa
+
+   $$\Delta T_\mathrm{ln} = (70 - 10)/\ln(70/10) \approx 30{,}8\,\mathrm{K}$$
+
 5. Površina je obratno sorazmerna s srednjo razliko, zato ima hladilnik le $30{,}8/40 \approx 77\,\%$ potrebne površine. Ocena ni na varni strani: hladilnik toplote ne bi mogel odvesti in temperatura zmesi bi rasla.
 6. c) V sotoku sta razliki $a = T_\mathrm{t1} - T_\mathrm{h1}$ in $b = T_\mathrm{t2} - T_\mathrm{h2}$, v protitoku $a' = T_\mathrm{t1} - T_\mathrm{h2}$ in $b' = T_\mathrm{t2} - T_\mathrm{h1}$. Vsoti sta enaki: $a + b = a' + b'$.
 7. Označimo spremembi z $x = T_\mathrm{t1} - T_\mathrm{t2} > 0$ in $y = T_\mathrm{h2} - T_\mathrm{h1} > 0$. Potem je $a - b = x + y$ in $a' - b' = x - y$, zato $|a' - b'| < a - b$. Razliki sta v protitoku manj razmaknjeni.
-8. Pri stalni vsoti $S$ zapišemo $a = S(1 + s)/2$, $b = S(1 - s)/2$, kjer je $0 < s < 1$. Tedaj je $\Delta T_\mathrm{ln} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$. Ker je $\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$ naraščajoča funkcija $s$, $\Delta T_\mathrm{ln}$ z razmikom $s$ pada. Protitok ima manjši $s$, zato večjo $\Delta T_\mathrm{ln}$. ∎
-9. Številsko: $a' = 80 - 35 = 45\,\mathrm{K}$, $b' = 45 - 10 = 35\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (45 - 35)/\ln(45/35) \approx 39{,}8\,\mathrm{K}$.
+8. Pri stalni vsoti $S$ zapišemo $a = S(1 + s)/2$, $b = S(1 - s)/2$, kjer je $0 < s < 1$. Tedaj je
+
+   $$\Delta T_\mathrm{ln} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$$
+
+   Ker je
+
+   $$\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$$
+
+   naraščajoča funkcija $s$, $\Delta T_\mathrm{ln}$ z razmikom $s$ pada. Protitok ima manjši $s$, zato večjo $\Delta T_\mathrm{ln}$. ∎
+
+9. Številsko:
+
+   $$a' = 80 - 35 = 45\,\mathrm{K}$$
+
+   $$b' = 45 - 10 = 35\,\mathrm{K}$$
+
+   $$\Delta T_\mathrm{ln} = (45 - 35)/\ln(45/35) \approx 39{,}8\,\mathrm{K}$$
+
 10. Odgovor: hladilnik je skoraj za četrtino premajhen. Najcenejši popravek je zamenjava priključkov vode v protitok; pri istem $U$ bi potem isti površini manjkalo le še pol odstotka.
 
 ## Drugače: Z analogijo
@@ -450,6 +658,13 @@ C_\mathrm{min}, C_\mathrm{max} | manjša in večja od obeh kapacitet toka | | W/
 \varepsilon | učinkovitost prenosnika | \varepsilon = \frac{\Phi}{C_\mathrm{min}(T_\mathrm{t1} - T_\mathrm{h1})} | –
 \mathrm{NTU} | število prenosnih enot | \mathrm{NTU} = \frac{UA}{C_\mathrm{min}} | –
 C_r | razmerje kapacitet tokov | C_r = \frac{C_\mathrm{min}}{C_\mathrm{max}} | – | med 0 in 1
+E | razmerje temperaturnih razlik na koncih | E = \frac{\Delta T_2}{\Delta T_1} | –
+a, b | temperaturni razliki na koncih pri sotoku | | K
+a', b' | temperaturni razliki na koncih pri protitoku | | K
+r | razmerje razlik na koncih | r = \frac{a}{b} | –
+f, f' | pomožna funkcija v dokazu in njen odvod | f(r) = \ln r - \frac{2(r - 1)}{r + 1} | –
+S | vsota razlik na koncih | S = a + b | K
+s | relativni razmik razlik | s = \frac{a - b}{S} | –
 :::
 
 <<RACUN

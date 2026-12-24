@@ -201,8 +201,11 @@ $D = \dfrac{c\,V}{m\,t}$, $\quad c_m = \dfrac{D_m\,m\,t}{V}$
 **Rešitev:**
 
 1. V eni uri bolnik prejme $0{,}25 \cdot 500 = 125\,\mathrm{EU}$.
-2. Na kilogram: $\dfrac{125}{70} \approx 1{,}8\,\mathrm{EU\,kg^{-1}\,h^{-1}}$, kar je manj od $5$.
-3. Meja za to infuzijo: $\dfrac{5 \cdot 70}{500} = 0{,}7\,\mathrm{EU/mL}$.
+2. Na kilogram: $125/70 \approx 1{,}8\,\mathrm{EU\,kg^{-1}\,h^{-1}}$, kar je manj od $5$.
+3. Meja za to infuzijo:
+
+   $$\dfrac{5 \cdot 70}{500} = 0{,}7\,\mathrm{EU/mL}$$
+
 4. Odgovor: serija je pod mejo; dovoljeno bi bilo do $0{,}7\,\mathrm{EU/mL}$.
 
 ### Primer 2: sterilno, a nevarno
@@ -228,8 +231,8 @@ $m_1 = \dfrac{n_L\,M}{N_A}$, $\quad \gamma = n_b\,m_1$
    $$\gamma = 2{,}0 \cdot 10^5 \cdot 3{,}32 \cdot 10^{-14} = 6{,}64 \cdot 10^{-9}\,\mathrm{g/mL}$$
 
    To je $6{,}64\,\mathrm{ng}$ oziroma $6640\,\mathrm{pg}$.
-3. V enotah aktivnosti: $\dfrac{6640}{100} = 66{,}4\,\mathrm{EU/mL}$.
-4. Razmerje: $\dfrac{66{,}4}{0{,}7} \approx 95$.
+3. V enotah aktivnosti: $6640/100 = 66{,}4\,\mathrm{EU/mL}$.
+4. Razmerje: $66{,}4/0{,}7 \approx 95$.
 5. Odgovor: meja je presežena približno $95$-krat, čeprav ni nobene žive bakterije. Obrat mora endotoksin odstraniti posebej, npr. z destilacijo ali ultrafiltracijo.
 
 ### Primer 3: bolnik z malo nevtrofilci
@@ -245,7 +248,10 @@ $g = \dfrac{\ln 2}{t_2}$, $\quad P_k = \dfrac{g}{k}$, $\quad r = g - kP$
 
 **Rešitev:**
 
-1. Hitrost rasti: $g = \dfrac{\ln 2}{90} \approx 0{,}00770\,\mathrm{min^{-1}}$.
+1. Hitrost rasti:
+
+   $$g = \dfrac{\ln 2}{90} \approx 0{,}00770\,\mathrm{min^{-1}}$$
+
 2. (a) Kritična koncentracija:
 
    $$P_k = \frac{0{,}00770}{2{,}0 \cdot 10^{-8}} = 3{,}85 \cdot 10^5\,\mathrm{mL^{-1}}$$
@@ -255,11 +261,14 @@ $g = \dfrac{\ln 2}{t_2}$, $\quad P_k = \dfrac{g}{k}$, $\quad r = g - kP$
 
    $$r = 0{,}0077 - 0{,}0030 = 0{,}0047\,\mathrm{min^{-1}}$$
 
-   Ker je $r > 0$, okužba raste, podvoji se v $\dfrac{\ln 2}{0{,}0047} \approx 147\,\mathrm{min}$.
+   Ker je $r > 0$, okužba raste, podvoji se v $(\ln 2)/0{,}0047 \approx 147\,\mathrm{min}$.
 4. (c) Pri zdravem človeku:
 
    $$r = 0{,}0077 - 0{,}0800 = -0{,}0723\,\mathrm{min^{-1}}$$
-5. Iz $e^{rt} = \dfrac{1}{1000}$ sledi $t = \dfrac{\ln 1000}{0{,}0723} \approx 96\,\mathrm{min}$.
+5. Iz $e^{rt} = 1/1000$ sledi
+
+   $$t = \dfrac{\ln 1000}{0{,}0723} \approx 96\,\mathrm{min}$$
+
 6. Odgovor: kritična koncentracija je okoli $3{,}9 \cdot 10^5\,\mathrm{mL^{-1}}$. Bolnik je pod njo, zato fagociti okužbo le upočasnijo; zdrav človek jo počisti v dobri uri in pol. Model razloži, zakaj zdravniki pod približno $5 \cdot 10^5\,\mathrm{mL^{-1}}$ govorijo o hudi nevtropeniji.
 
 ### Primer 4: zdaj ti
@@ -327,15 +336,18 @@ Konvertaza C3bBb cepi C3 po Michaelis-Mentenovi enačbi s $k_{kat} = 1{,}8\,\mat
    $$S = \frac{1{,}2}{185\,000} \approx 6{,}49 \cdot 10^{-6}\,\mathrm{mol/L}$$
 
    To je $6{,}49\,\mathrm{\mu mol/L}$.
-2. Hitrost ene konvertaze: $v = \dfrac{1{,}8 \cdot 6{,}49}{5{,}8 + 6{,}49} \approx 0{,}950\,\mathrm{s^{-1}}$.
-3. Delež še delujočih konvertaz je $e^{-t/\tau}$, kjer je $\tau = \dfrac{90}{\ln 2} \approx 129{,}8\,\mathrm{s}$. Povprečno število cepitev je $\int_0^\infty v\,e^{-t/\tau}\,dt$, torej $v\tau$.
+2. Hitrost ene konvertaze:
+
+   $$v = \dfrac{1{,}8 \cdot 6{,}49}{5{,}8 + 6{,}49} \approx 0{,}950\,\mathrm{s^{-1}}$$
+
+3. Delež še delujočih konvertaz je $e^{-t/\tau}$, kjer je $\tau = 90/\ln 2 \approx 129{,}8\,\mathrm{s}$. Povprečno število cepitev je $\int_0^\infty v\,e^{-t/\tau}\,dt$, torej $v\tau$.
 4. (a) $0{,}950 \cdot 129{,}8 \approx 123$ molekul C3.
 5. (b) Bakterija: $R = 123 \cdot 0{,}10 \cdot 0{,}50 \approx 6{,}2$.
 6. Lastna celica: življenjski čas je $10$-krat krajši, zato je cepitev le $12{,}3$:
 
    $$R = 12{,}3 \cdot 0{,}10 \cdot 0{,}05 \approx 0{,}062$$
 7. Pri $R > 1$ število konvertaz raste kot $R^n$ (po štirih krogih na bakteriji z nezaokroženim $R$ že okoli $1450$), pri $R < 1$ zanka ugasne. Regulatorji torej ne preprečijo prvega C3b, ampak verižno širjenje.
-8. (c) Meja $R = 1$ zahteva $v\tau = \dfrac{1}{0{,}10 \cdot 0{,}50} = 20$ cepitev, torej $v = \dfrac{20}{129{,}8} \approx 0{,}154\,\mathrm{s^{-1}}$.
+8. (c) Meja $R = 1$ zahteva $v\tau = 1/(0{,}10 \cdot 0{,}50) = 20$ cepitev, torej $v = 20/129{,}8 \approx 0{,}154\,\mathrm{s^{-1}}$.
 9. Iz Michaelis-Mentenove enačbe:
 
    $$S = \frac{0{,}154 \cdot 5{,}8}{1{,}8 - 0{,}154} \approx 0{,}54\,\mathrm{\mu mol/L}$$
@@ -469,6 +481,7 @@ P | koncentracija fagocitov | | mL^{-1}
 P_k | kritična koncentracija fagocitov | P_k = \frac{g}{k} | mL^{-1}
 R | število novih konvertaz na eno konvertazo | | – | nad 1 se zanka širi
 S | koncentracija C3 | | \mu mol/L
+v | hitrost cepitve C3 na eno konvertazo | v = \frac{k_{kat}\,S}{K_M + S} | s^{-1}
 r | neto hitrost spreminjanja števila bakterij | r = g - kP | min^{-1} | negativna, ko okužba upada
 K | število bakterij, pri katerem je pobiranje na pol nasičeno | | –
 D | odmerek endotoksina na kilogram na uro | D = \frac{c\,V}{m\,t} | EU\,kg^{-1}\,h^{-1}

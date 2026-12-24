@@ -67,7 +67,11 @@ To ni nič in eliminacija se nadaljuje do konca. Množitelji sestavijo $L$.
 
 *Enoličnost.* Iz $L_1U_1 = L_2U_2$ sledi $L_2^{-1}L_1 = U_2U_1^{-1}$. Leva stran je spodnje trikotna z enicami na diagonali, desna zgornje trikotna. Enaki sta lahko le, če so zunaj diagonale same ničle. Obe sta torej identiteta in razcepa se ujemata. $\blacksquare$
 
-*Preizkus:* ali ima $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ LU razcep? Ne, ker je $D_1 = 0$, čeprav je matrika obrnljiva.
+*Preizkus:* ali ima
+
+$$\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$$
+
+LU razcep? Ne, ker je $D_1 = 0$, čeprav je matrika obrnljiva.
 
 **6. Pivotiranje.** Ničelni pivot ustavi račun, zelo majhen pa ga tiho pokvari. Vzemimo sistem $0{,}0001x + y = 1$ in $x + y = 2$ ter računajmo na tri veljavna mesta. Množitelj je $10\,000$. V drugi vrstici ostane $-9999y = -9998$, zaokroženo $-10\,000y = -10\,000$, zato $y = 1$. Iz prve vrstice potem sledi $x = 0$. Prava rešitev pa je blizu $(1;\ 1)$!
 
@@ -170,7 +174,12 @@ Največje razmerje je $q = \frac{3}{4{,}5} = \frac{2}{3}$. Ocena da $\frac{q}{1-
 
 Livarna aluminiju dodaja predzlitini, to je zlitini z veliko vsebnostjo dodatka. Kilogram predzlitine A vsebuje $20\,\mathrm{g}$ magnezija in $40\,\mathrm{g}$ bakra, kilogram predzlitine B $30\,\mathrm{g}$ magnezija in $110\,\mathrm{g}$ bakra. Prva šarža potrebuje $130\,\mathrm{g}$ magnezija in $410\,\mathrm{g}$ bakra, druga $120\,\mathrm{g}$ in $340\,\mathrm{g}$. Koliko kilogramov vsake predzlitine gre v posamezno šaržo?
 
-**Podatki:** v enotah po $10\,\mathrm{g}$: $A = \begin{pmatrix} 2 & 3 \\ 4 & 11 \end{pmatrix}$, prva desna stran $(13;\ 41)$, druga $(12;\ 34)$
+**Podatki:** v enotah po $10\,\mathrm{g}$:
+
+$$A = \begin{pmatrix} 2 & 3 \\ 4 & 11 \end{pmatrix}$$
+
+prva desna stran $(13;\ 41)$, druga $(12;\ 34)$
+
 **Iščemo:** masi $x_1$ (A) in $x_2$ (B) v kilogramih za obe šarži
 
 :::formula
@@ -179,7 +188,14 @@ $A = LU$, nato $Ly = b$ in $Ux = y$
 
 **Rešitev:**
 
-1. Množitelj $\ell_{21} = \frac{4}{2} = 2$, novi element $u_{22} = 11 - 2 \cdot 3 = 5$. Zato je $L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ in $U = \begin{pmatrix} 2 & 3 \\ 0 & 5 \end{pmatrix}$.
+1. Množitelj $\ell_{21} = \frac{4}{2} = 2$, novi element $u_{22} = 11 - 2 \cdot 3 = 5$. Zato je
+
+   $$L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$$
+
+   in
+
+   $$U = \begin{pmatrix} 2 & 3 \\ 0 & 5 \end{pmatrix}$$
+
 2. Prva šarža, navzdol: $y_1 = 13$, $y_2 = 41 - 2 \cdot 13 = 15$. Navzgor: $x_2 = \frac{15}{5} = 3$, $x_1 = \frac{13 - 3 \cdot 3}{2} = 2$.
 3. Druga šarža uporabi isti matriki: $y_1 = 12$, $y_2 = 34 - 2 \cdot 12 = 10$, $x_2 = \frac{10}{5} = 2$, $x_1 = \frac{12 - 3 \cdot 2}{2} = 3$.
 4. Preizkus prve šarže za baker: $4 \cdot 2 + 11 \cdot 3 = 41$.
@@ -213,7 +229,12 @@ V enosmernem vezju tok $I_1$ teče skozi upornik $4\,\Omega$ in se v vozlišču 
 
 $$\begin{cases} I_1 - I_2 - I_3 = 0 \\ 4I_1 + 2I_2 = 24 \\ -2I_2 + 4I_3 = 8 \end{cases}$$
 
-**Podatki:** $A = \begin{pmatrix} 1 & -1 & -1 \\ 4 & 2 & 0 \\ 0 & -2 & 4 \end{pmatrix}$, $b = (0;\ 24;\ 8)$, nato $b' = (0;\ 24;\ 0)$; tokovi v amperih, napetosti v voltih
+**Podatki:**
+
+$$A = \begin{pmatrix} 1 & -1 & -1 \\ 4 & 2 & 0 \\ 0 & -2 & 4 \end{pmatrix}$$
+
+$b = (0;\ 24;\ 8)$, nato $b' = (0;\ 24;\ 0)$; tokovi v amperih, napetosti v voltih
+
 **Iščemo:** $P$, $L$, $U$, tokove v obeh primerih in $\det A$
 
 :::formula
@@ -226,9 +247,14 @@ $PA = LU$, $Ly = Pb$, $Ux = y$; $\det A = (-1)^s\,u_{11}u_{22}u_{33}$, kjer je $
 2. V drugem stolpcu primerjamo $1{,}5$ in $2$. Večji je $2$, zato zamenjamo drugo in tretjo vrstico, **skupaj z že shranjenima množiteljema**. Novi množitelj je $\frac{-1{,}5}{-2} = 0{,}75$, zadnji pivot pa $-1 - 0{,}75 \cdot 4 = -4$.
 3. Vrstni red vrstic je zdaj 2, 3, 1. Dobimo
 
-$$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 4 & 2 & 0 \\ 0 & -2 & 4 \\ 0 & 0 & -4 \end{pmatrix}$$
+$$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix}$$
 
-4. (b) Desno stran premešamo enako: $Pb = (24;\ 8;\ 0)$. Navzdol: $y_1 = 24$, $y_2 = 8$, $y_3 = 0 - 0{,}25 \cdot 24 - 0{,}75 \cdot 8 = -12$.
+$$U = \begin{pmatrix} 4 & 2 & 0 \\ 0 & -2 & 4 \\ 0 & 0 & -4 \end{pmatrix}$$
+
+4. (b) Desno stran premešamo enako: $Pb = (24;\ 8;\ 0)$. Navzdol: $y_1 = 24$, $y_2 = 8$,
+
+   $$y_3 = 0 - 0{,}25 \cdot 24 - 0{,}75 \cdot 8 = -12$$
+
 5. Navzgor: $I_3 = \frac{-12}{-4} = 3$, $I_2 = \frac{8 - 4 \cdot 3}{-2} = 2$, $I_1 = \frac{24 - 2 \cdot 2}{4} = 5$. Preizkus v vozlišču: $5 - 2 - 3 = 0$.
 6. (c) $Pb' = (24;\ 0;\ 0)$, zato $y_3 = -0{,}25 \cdot 24 = -6$. Sledi $I_3 = \frac{-6}{-4} = 1{,}5$, $I_2 = \frac{0 - 4 \cdot 1{,}5}{-2} = 3$, $I_1 = \frac{24 - 2 \cdot 3}{4} = 4{,}5$.
 7. (d) Zamenjavi sta dve, zato je $\det A = 4 \cdot (-2) \cdot (-4) = 32$. Vodilne poddeterminante prvotne matrike so $D_1 = 1$, $D_2 = 1 \cdot 2 - (-1) \cdot 4 = 6$ in $D_3 = 32$. Nobena ni $0$, zato razcep obstaja tudi brez zamenjav.
@@ -238,7 +264,12 @@ $$L = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0{,}25 & 0{,}75 & 1 \end{pmatrix
 
 Finančni analitik želi z dvema naložbama posnemati izplačilo tretje. V ugodnem scenariju enota prve naložbe izplača $2$, enota druge $1$ evro, v neugodnem pa $2$ in $1{,}1$ evra. Ciljni izplačili pozna z relativno napako največ $0{,}1\,\%$. Kolikšna je lahko relativna napaka izračunanih količin?
 
-**Podatki:** $A = \begin{pmatrix} 2 & 1 \\ 2 & 1{,}1 \end{pmatrix}$, $\frac{\lVert\delta b\rVert}{\lVert b\rVert} \le 0{,}001$
+**Podatki:**
+
+$$A = \begin{pmatrix} 2 & 1 \\ 2 & 1{,}1 \end{pmatrix}$$
+
+$\frac{\lVert\delta b\rVert}{\lVert b\rVert} \le 0{,}001$
+
 **Iščemo:** zgornjo mejo za $\frac{\lVert\delta x\rVert}{\lVert x\rVert}$
 
 :::formula
@@ -247,7 +278,10 @@ $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$, relativna napaka rešitve je 
 
 **Rešitev:**
 
-1. $\det A = 2 \cdot 1{,}1 - 1 \cdot 2 = 0{,}2$, zato je $A^{-1} = \begin{pmatrix} 5{,}5 & -5 \\ -10 & 10 \end{pmatrix}$.
+1. $\det A = 2 \cdot 1{,}1 - 1 \cdot 2 = 0{,}2$, zato je
+
+   $$A^{-1} = \begin{pmatrix} 5{,}5 & -5 \\ -10 & 10 \end{pmatrix}$$
+
 2. Vsoti absolutnih vrednosti v vrsticah $A$ sta $3$ in $3{,}1$. Zadnja dva koraka naredi sam.
 
 :::premisli
@@ -291,7 +325,11 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogrodjem pa vsakega svoja vzmet: $3$, $2$ in $3\,\mathrm{kN/mm}$. Nanje delujejo sile $2$, $4$ in $10\,\mathrm{kN}$. Odmiki $x_1, x_2, x_3$ v milimetrih ustrezajo sistemu z matriko $A = \begin{pmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{pmatrix}$ in desno stranjo $b = (2;\ 4;\ 10)$. (a) Poišči LU razcep in odmike. (b) Naredi dva koraka Gauss-Seidlove metode iz $(0;\ 0;\ 0)$. (c) Utemelji, da Jacobijeva metoda konvergira. Izpelji oceno $e_k \le \frac{q^k}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$ in z njo določi število korakov, ki iz ničelnega začetka zagotovi napako pod $10^{-3}\,\mathrm{mm}$.
+Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogrodjem pa vsakega svoja vzmet: $3$, $2$ in $3\,\mathrm{kN/mm}$. Nanje delujejo sile $2$, $4$ in $10\,\mathrm{kN}$. Odmiki $x_1, x_2, x_3$ v milimetrih ustrezajo sistemu z matriko
+
+$$A = \begin{pmatrix} 4 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 4 \end{pmatrix}$$
+
+in desno stranjo $b = (2;\ 4;\ 10)$. (a) Poišči LU razcep in odmike. (b) Naredi dva koraka Gauss-Seidlove metode iz $(0;\ 0;\ 0)$. (c) Utemelji, da Jacobijeva metoda konvergira. Izpelji oceno $e_k \le \frac{q^k}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$ in z njo določi število korakov, ki iz ničelnega začetka zagotovi napako pod $10^{-3}\,\mathrm{mm}$.
 
 **Rešitev:**
 
@@ -300,15 +338,35 @@ Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogro
 3. Navzdol: $y_1 = 2$, $y_2 = 4 + \frac{1}{4} \cdot 2 = 4{,}5$, $y_3 = 10 + \frac{4}{15} \cdot 4{,}5 = 11{,}2$.
 4. Navzgor: $x_3 = 11{,}2 \cdot \frac{15}{56} = 3$, $x_2 = (4{,}5 + 3) \cdot \frac{4}{15} = 2$, $x_1 = \frac{2 + 2}{4} = 1$.
 5. (b) Prvi korak: $x_1 = \frac{2}{4} = 0{,}5$, $x_2 = \frac{4 + 0{,}5 + 0}{4} = 1{,}125$, $x_3 = \frac{10 + 1{,}125}{4} = 2{,}78125$.
-6. Drugi korak: $x_1 = \frac{2 + 1{,}125}{4} = 0{,}78125$, $x_2 = \frac{4 + 0{,}78125 + 2{,}78125}{4} = 1{,}890625$, $x_3 = \frac{10 + 1{,}890625}{4} \approx 2{,}9727$.
+6. Drugi korak:
+
+   $$x_1 = \frac{2 + 1{,}125}{4} = 0{,}78125$$
+
+   $$x_2 = \frac{4 + 0{,}78125 + 2{,}78125}{4} = 1{,}890625$$
+
+   $$x_3 = \frac{10 + 1{,}890625}{4} \approx 2{,}9727$$
+
 7. (c) Ker je $4 > 1$, $4 > 2$ in $4 > 1$, je matrika strogo diagonalno dominantna in metoda konvergira; $q = \frac{2}{4} = 0{,}5$.
-8. Izpeljava: $e_0 \le \lVert x^{(0)} - x^{(1)}\rVert + e_1 \le \lVert x^{(1)} - x^{(0)}\rVert + q\,e_0$, zato $e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$. Upoštevamo še $e_k \le q^k e_0$.
+8. Izpeljava:
+
+   $$e_0 \le \lVert x^{(0)} - x^{(1)}\rVert + e_1 \le \lVert x^{(1)} - x^{(0)}\rVert + q\,e_0$$
+
+   zato
+
+   $$e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$$
+
+   Upoštevamo še $e_k \le q^k e_0$.
+
 9. Prvi Jacobijev približek je $(0{,}5;\ 1;\ 2{,}5)$, zato je norma razlike $2{,}5$. Zahtevamo $5 \cdot 0{,}5^k < 10^{-3}$, torej $2^k > 5000$. Ker je $2^{12} = 4096$ in $2^{13} = 8192$, zadošča $k = 13$.
 10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; napaka po dveh Gauss-Seidlovih korakih je približno $0{,}22\,\mathrm{mm}$, Jacobi potrebuje $13$ korakov.
 
 ### Naloga 2
 
-Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrstic izračuna LU razcep. (a) Za dokumentacijo natančno navedi in dokaži izrek o obstoju in enoličnosti razcepa. (b) Uporabnik pošlje matriko $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$. Utemelji, ali je napaka v matriki ali v postopku, in predlagaj popravek.
+Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrstic izračuna LU razcep. (a) Za dokumentacijo natančno navedi in dokaži izrek o obstoju in enoličnosti razcepa. (b) Uporabnik pošlje matriko
+
+$$\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$$
+
+Utemelji, ali je napaka v matriki ali v postopku, in predlagaj popravek.
 
 **Rešitev:**
 
@@ -317,18 +375,32 @@ Programer v knjižnico za linearno algebro doda funkcijo, ki brez zamenjav vrsti
 3. Zadostnost z indukcijo: $a_{11} = D_1 \ne 0$. Koraki eliminacije $D_k$ ne spremenijo, zato je $k$-ti pivot $\frac{D_k}{D_{k-1}} \ne 0$ in korak je mogoč.
 4. Enoličnost: iz $L_1U_1 = L_2U_2$ dobimo $L_2^{-1}L_1 = U_2U_1^{-1}$. Spodnje trikotna matrika z enicami, ki je hkrati zgornje trikotna, je identiteta.
 5. (b) Determinanta je $0 \cdot 1 - 1 \cdot 1 = -1 \ne 0$, zato je matrika obrnljiva. Ker je $D_1 = 0$, razcep brez zamenjav ne obstaja.
-6. Po zamenjavi vrstic nastane $PA = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, kar je že zgornje trikotno; $L$ je identiteta.
+6. Po zamenjavi vrstic nastane
+
+   $$PA = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$$
+
+   kar je že zgornje trikotno; $L$ je identiteta.
+
 7. Odgovor: matrika je v redu, funkcija pa naj uporablja delno pivotiranje in vrne še $P$.
 
 ### Naloga 3
 
-(a) Definiraj število občutljivosti in dokaži oceno za vpliv napake desne strani. (b) Laboratorij za varstvo pri delu trdi: »Naš izračun koncentracij $(0;\ 2)$ je dober, saj enačbi $x + y = 2$ in $x + 1{,}01y = 2{,}01$ zgreši za največ $0{,}01$.« Presodi trditev z računom. (c) Fizik ima dva popolnoma neodvisna senzorja z matriko $B = \begin{pmatrix} 0{,}01 & 0 \\ 0 & 0{,}01 \end{pmatrix}$ in pravi: »Determinanta je skoraj nič, zato je sistem slabo pogojen.« Ima prav?
+(a) Definiraj število občutljivosti in dokaži oceno za vpliv napake desne strani. (b) Laboratorij za varstvo pri delu trdi: »Naš izračun koncentracij $(0;\ 2)$ je dober, saj enačbi $x + y = 2$ in $x + 1{,}01y = 2{,}01$ zgreši za največ $0{,}01$.« Presodi trditev z računom. (c) Fizik ima dva popolnoma neodvisna senzorja z matriko
+
+$$B = \begin{pmatrix} 0{,}01 & 0 \\ 0 & 0{,}01 \end{pmatrix}$$
+
+in pravi: »Determinanta je skoraj nič, zato je sistem slabo pogojen.« Ima prav?
 
 **Rešitev:**
 
 1. (a) $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$ za obrnljivo $A$. Naj bo $Ax = b \ne 0$ in $A(x + \delta x) = b + \delta b$.
 2. Odštejemo: $\delta x = A^{-1}\delta b$, torej $\lVert\delta x\rVert \le \lVert A^{-1}\rVert\,\lVert\delta b\rVert$. Iz $\lVert b\rVert \le \lVert A\rVert\,\lVert x\rVert$ sledi $\frac{1}{\lVert x\rVert} \le \frac{\lVert A\rVert}{\lVert b\rVert}$. Zmnožek da $\frac{\lVert\delta x\rVert}{\lVert x\rVert} \le \kappa(A)\frac{\lVert\delta b\rVert}{\lVert b\rVert}$.
-3. (b) Ostanek $r = b - A\hat{x} = (2 - 2;\ 2{,}01 - 2{,}02) = (0;\ -0{,}01)$ je res majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka $\frac{1}{1} = 1$, to je $100\,\%$.
+3. (b) Ostanek
+
+   $$r = b - A\hat{x} = (2 - 2;\ 2{,}01 - 2{,}02) = (0;\ -0{,}01)$$
+
+   je res majhen. Prava rešitev pa je $(1;\ 1)$, zato je relativna napaka $\frac{1}{1} = 1$, to je $100\,\%$.
+
 4. Razlog je $\kappa(A) = 404{,}01$. Ostanek je sprememba desne strani, zato ocena dovoljuje relativno napako do $404{,}01 \cdot \frac{0{,}01}{2{,}01} = 2{,}01$.
 5. (c) $\lVert B\rVert = 0{,}01$ in $\lVert B^{-1}\rVert = 100$, zato je $\kappa(B) = 0{,}01 \cdot 100 = 1$. Manjši ne more biti, saj je $1 = \lVert BB^{-1}\rVert \le \kappa(B)$.
 6. Odgovor: motita se oba. Majhen ostanek pri velikem $\kappa$ ne pove veliko, determinanta $0{,}0001$ pa je le posledica merskih enot.
@@ -451,6 +523,7 @@ k | številka koraka | | – |
 q | faktor zmanjšanja napake | | – | pri konvergenci $q < 1$
 e_k | napaka po $k$ korakih | e_k = \lVert x^{(k)} - x\rVert | |
 e_{k+1} | napaka po $k+1$ korakih | e_{k+1} \le q\,e_k | |
+e_0, e_1 | napaki začetnega in prvega približka | | |
 d | razlika zaporednih približkov | d = \lVert x^{(k+1)} - x^{(k)}\rVert | |
 T_1, T_2 | temperaturi notranjih točk plošče | | °C |
 I_1, I_2, I_3 | tokovi v vejah vezja | | A |
@@ -459,6 +532,8 @@ G | iteracijska matrika | G = M^{-1}N | |
 \rho | spektralni radij: največja absolutna vrednost lastnih vrednosti | | – | konvergenca natanko tedaj, ko je $\rho(G) < 1$
 M | del matrike, ki ga obrnemo | A = M - N | |
 N | preostali del matrike | N = M - A | |
+B | matrika, ki jo v nalogi primerjamo z $A$ | | |
+r | ostanek približka $\hat{x}$ | r = b - A\hat{x} | |
 :::
 
 <<RACUN

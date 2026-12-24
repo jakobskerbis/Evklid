@@ -86,7 +86,9 @@ Konstanto $1$. Vsota vseh $L_i(x)$ je interpolacijski polinom za podatke $y_i = 
 
 $$f(x) - p(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega(x)$$
 
-kjer je $\omega(x) = (x - x_0)(x - x_1) \cdots (x - x_n)$.
+kjer je
+
+$$\omega(x) = (x - x_0)(x - x_1) \cdots (x - x_n)$$
 
 **Dokaz.** V vozlih sta obe strani $0$. Če $x$ ni vozel, izberemo konstanto $K$ tako, da je $f(x) - p(x) = K\,\omega(x)$. Funkcija $g(t) = f(t) - p(t) - K\,\omega(t)$ ima potem vsaj $n + 2$ ničel: vse vozle in $x$. Rolleov izrek pravi, da ima odvod med dvema ničlama funkcije vsaj eno ničlo. Zato ima $g'$ vsaj $n+1$ ničel, $g''$ vsaj $n$ in tako naprej do $g^{(n+1)}$, ki ima vsaj eno ničlo $\xi$. Polinom $p$ po $n+1$ odvajanjih izgine, od $\omega$ pa ostane $(n+1)!$. Iz $0 = f^{(n+1)}(\xi) - K (n+1)!$ izrazimo $K$. $\square$
 
@@ -339,12 +341,34 @@ Krmilnik v merilni napravi nima vgrajene funkcije $\ln x$, zato njene vrednosti 
 
 **Rešitev:**
 
-1. (a) Ker je $\ln 1 = 0$, prvi člen odpade. Ostane $p(x) = \ln 2 \cdot L_1(x) + \ln 3 \cdot L_2(x)$ z $L_1(x) = -(x-1)(x-3)$ in $L_2(x) = \frac{1}{2}(x-1)(x-2)$.
-2. $L_1(1{,}5) = -0{,}5 \cdot (-1{,}5) = 0{,}75$ in $L_2(1{,}5) = \frac{0{,}5 \cdot (-0{,}5)}{2} = -0{,}125$.
+1. (a) Ker je $\ln 1 = 0$, prvi člen odpade. Ostane
+
+   $$p(x) = \ln 2 \cdot L_1(x) + \ln 3 \cdot L_2(x)$$
+
+   z $L_1(x) = -(x-1)(x-3)$ in $L_2(x) = \frac{1}{2}(x-1)(x-2)$.
+
+2. Uteži:
+
+   $$L_1(1{,}5) = -0{,}5 \cdot (-1{,}5) = 0{,}75$$
+
+   in
+
+   $$L_2(1{,}5) = \frac{0{,}5 \cdot (-0{,}5)}{2} = -0{,}125$$
+
 3. Člena sta $0{,}75 \cdot 0{,}693147 \approx 0{,}519860$ in $0{,}125 \cdot 1{,}098612 \approx 0{,}137327$. Njuna razlika da $p(1{,}5) \approx 0{,}382534$.
 4. (b) Za $n = 2$ potrebujemo tretji odvod: $f'''(x) = \frac{2}{x^3}$. Na $[1;\ 3]$ pada, zato je $|f'''(x)| \le 2$.
-5. $|\omega(1{,}5)| = 0{,}5 \cdot 0{,}5 \cdot 1{,}5 = 0{,}375$, torej je napaka največ $\frac{2}{6} \cdot 0{,}375 = 0{,}125$.
-6. Dejanska napaka je $0{,}405465 - 0{,}382534 = 0{,}022931$. Ocena velja, je pa previdna, saj je vzela najslabši možni $\xi$.
+5. V formuli za napako je
+
+   $$|\omega(1{,}5)| = 0{,}5 \cdot 0{,}5 \cdot 1{,}5 = 0{,}375$$
+
+   torej je napaka največ $\frac{2}{6} \cdot 0{,}375 = 0{,}125$.
+
+6. Dejanska napaka je
+
+   $$0{,}405465 - 0{,}382534 = 0{,}022931$$
+
+   Ocena velja, je pa previdna, saj je vzela najslabši možni $\xi$.
+
 7. (c) $f''(x) = -\frac{1}{x^2}$, zato je $M_2 = 1$. Pogoj $\frac{h^2}{8} \le 10^{-4}$ da $h \le \sqrt{8 \cdot 10^{-4}} \approx 0{,}02828$.
 8. Število podintervalov je vsaj $\frac{2}{0{,}02828} \approx 70{,}7$, torej $71$.
 9. Odgovor: $\ln 1{,}5 \approx 0{,}3825$ z napako $0{,}023$ (ocena $0{,}125$); tabela potrebuje $71$ podintervalov oziroma $72$ vrednosti.
@@ -373,7 +397,11 @@ Kamera snema navpični met žoge. Višino odčitajo na petih posnetkih v razmiku
 6. (c) Ostanki so približno $-0{,}0014$; $0{,}0037$; $-0{,}0026$; $-0{,}0003$; $0{,}0006$ (m). Vsota njihovih kvadratov je $S \approx 2{,}3 \cdot 10^{-5}\,\mathrm{m^2}$.
 7. Najboljša premica ima pri teh simetričnih $x_i$ koeficienta $c_0 = \frac{5{,}52}{5} = 1{,}104$ in $c_1 = 0{,}007$. Njeni ostanki so $-0{,}100$; $0{,}053$; $0{,}096$; $0{,}049$; $-0{,}098$, vsota kvadratov pa $0{,}034\,\mathrm{m^2}$, približno $1500$-krat večja.
 8. Ostanki premice niso razpršeni naključno, ampak imajo lok: minus na robovih, plus v sredini. To je znak napačne družine funkcij.
-9. Odgovor: $y \approx 1{,}2026 + 0{,}007x - 0{,}0493x^2$, $g \approx 9{,}86\,\mathrm{m/s^2}$, kar je $0{,}5\,\%$ nad tabelirano vrednostjo $9{,}81\,\mathrm{m/s^2}$.
+9. Odgovor:
+
+   $$y \approx 1{,}2026 + 0{,}007x - 0{,}0493x^2$$
+
+   $g \approx 9{,}86\,\mathrm{m/s^2}$, kar je $0{,}5\,\%$ nad tabelirano vrednostjo $9{,}81\,\mathrm{m/s^2}$.
 
 ### Naloga 3
 

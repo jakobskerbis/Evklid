@@ -29,7 +29,7 @@ Nabiti delci v snovi se zaradi toplotnega gibanja ves čas pospešujejo, zato od
 
 $$j = \frac{P}{S}$$
 
-Enota je $\mathrm{W/m^2}$. *Spektralna gostota* $j_\lambda = \dfrac{\mathrm{d}j}{\mathrm{d}\lambda}$ pove, kako je ta tok razporejen po valovnih dolžinah; ploščina pod grafom $j_\lambda(\lambda)$ je ves $j$.
+Enota je $\mathrm{W/m^2}$. *Spektralna gostota* $j_\lambda = \mathrm{d}j/\mathrm{d}\lambda$ pove, kako je ta tok razporejen po valovnih dolžinah; ploščina pod grafom $j_\lambda(\lambda)$ je ves $j$.
 
 *Hitra preverba:* ali kos ledu seva? Da, saj ima temperaturo nad absolutno ničlo. Izseva le manj kot tvoja roka, zato se roka ob njem hladi.
 
@@ -87,7 +87,11 @@ $$P_\mathrm{neto} = \varepsilon\sigma S\,(T^4 - T_o^4)$$
 
 Pogoja za ta zapis sta torej enotna temperatura sten in enaka $\varepsilon$ in $a$ za obe sevanji. Če telo obseva Sonce, mu vpiti sončni tok prištejemo posebej, saj je $a$ pri kratkih valovih drugačen (Primer 3).
 
-Pri majhni razliki $T - T_o$ izraz razstavimo: $T^4 - T_o^4 = (T^2 + T_o^2)(T + T_o)(T - T_o)$. Če je $\bar T$ povprečje obeh temperatur, dobimo priročen približek
+Pri majhni razliki $T - T_o$ izraz razstavimo:
+
+$$T^4 - T_o^4 = (T^2 + T_o^2)(T + T_o)(T - T_o)$$
+
+Če je $\bar T$ povprečje obeh temperatur, dobimo priročen približek
 
 $$P_\mathrm{neto} \approx 4\varepsilon\sigma S\bar T^3\,(T - T_o)$$
 
@@ -144,7 +148,7 @@ podnapis: Spekter črnega telesa pri T = {T} K, v enotah W/(m² μm)
 
 Zakaj krivulja pri kratkih valovih pade? Pri $\lambda \ll hc/(kT)$ en sam obrok, *foton* z energijo $hc/\lambda$, zahteva veliko več od povprečne toplotne energije $kT$. Tak foton nastane izredno redko. Klasična fizika je dovoljevala poljubno majhne obroke, zato te zapore ni imela. Pri dolgih valovih so obroki drobni in obe sliki se ujemata, zato sta si stolpca v tabeli z začetka najbližja pri $50\,\mu\mathrm{m}$.
 
-**Izpeljava Stefanovega zakona.** Ploščina pod krivuljo je $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. Vpeljemo brezdimenzijsko spremenljivko $x = \dfrac{hc}{\lambda kT}$. Potem je $\lambda = \dfrac{hc}{xkT}$ in $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$, zato
+**Izpeljava Stefanovega zakona.** Ploščina pod krivuljo je $j = \int_0^\infty j_\lambda\,\mathrm{d}\lambda$. Vpeljemo brezdimenzijsko spremenljivko $x = hc/(\lambda kT)$. Potem je $\lambda = hc/(xkT)$ in $|\mathrm{d}\lambda| = hc\,\mathrm{d}x/(kTx^2)$, zato
 
 $$j = \frac{2\pi k^4T^4}{h^3c^2}\int_0^\infty \frac{x^3}{e^x - 1}\,\mathrm{d}x$$
 
@@ -152,11 +156,11 @@ Integral je samo število, $\pi^4/15$. Vsa odvisnost od temperature je v $T^4$, 
 
 $$\sigma = \frac{2\pi^5k^4}{15h^3c^2}$$
 
-**Izpeljava Wienovega zakona.** Z isto spremenljivko je $j_\lambda$ pri stalni $T$ sorazmeren z $\dfrac{x^5}{e^x - 1}$. V vrhu je odvod nič, od koder sledi enačba
+**Izpeljava Wienovega zakona.** Z isto spremenljivko je $j_\lambda$ pri stalni $T$ sorazmeren z $x^5/(e^x - 1)$. V vrhu je odvod nič, od koder sledi enačba
 
 $$x = 5\left(1 - e^{-x}\right)$$
 
-Neničelna rešitev, ki jo poiščemo numerično (Naloga 2), je $x_\mathrm{m} \approx 4{,}965$. Ker je $x_\mathrm{m}$ isto število pri vsaki temperaturi, je $\lambda_\mathrm{m}T = \dfrac{hc}{x_\mathrm{m}k}$ stalen.
+Neničelna rešitev, ki jo poiščemo numerično (Naloga 2), je $x_\mathrm{m} \approx 4{,}965$. Ker je $x_\mathrm{m}$ isto število pri vsaki temperaturi, je $\lambda_\mathrm{m}T = hc/(x_\mathrm{m}k)$ stalen.
 
 :::premisli
 Kos jekla segrevamo. Najprej zažari temno rdeče, nato oranžno in nazadnje skoraj belo. Zakaj ne gre skozi zeleno, čeprav vrh spektra na poti v ultravijolično prečka tudi zeleno?
@@ -180,9 +184,20 @@ $\lambda_\mathrm{m} = \dfrac{k_\mathrm{W}}{T}$, $\quad P = \varepsilon\sigma S T
 **Rešitev:**
 
 1. Oba zakona zahtevata absolutno temperaturo: $T = 250 + 273 = 523\,\mathrm{K}$.
-2. Vrh spektra: $\lambda_\mathrm{m} = \dfrac{2898}{523}\,\mu\mathrm{m} \approx 5{,}54\,\mu\mathrm{m}$, srednje infrardeče območje. Voda v testu to sevanje močno vpija, zato se segreva predvsem tanka površinska plast.
-3. Gostota toka črnega telesa: $\sigma T^4 = 5{,}67 \cdot 10^{-8} \cdot 523^4\,\mathrm{W/m^2} \approx 4242\,\mathrm{W/m^2}$.
-4. Moč: $P = 0{,}90 \cdot 0{,}50 \cdot 4242\,\mathrm{W} \approx 1909\,\mathrm{W}$.
+2. Vrh spektra:
+
+   $$\lambda_\mathrm{m} = \dfrac{2898}{523}\,\mu\mathrm{m} \approx 5{,}54\,\mu\mathrm{m}$$
+
+   To je srednje infrardeče območje. Voda v testu to sevanje močno vpija, zato se segreva predvsem tanka površinska plast.
+
+3. Gostota toka črnega telesa:
+
+   $$\sigma T^4 = 5{,}67 \cdot 10^{-8} \cdot 523^4\,\mathrm{W/m^2} \approx 4242\,\mathrm{W/m^2}$$
+
+4. Moč:
+
+   $$P = 0{,}90 \cdot 0{,}50 \cdot 4242\,\mathrm{W} \approx 1909\,\mathrm{W}$$
+
 5. Odgovor: stena najmočneje seva pri $5{,}5\,\mu\mathrm{m}$ in izseva približno $1{,}9\,\mathrm{kW}$. Neto moč, ki jo dobi kruh, je manjša, ker tudi sam seva nazaj.
 
 ### Primer 2: toplotno ugodje delavca
@@ -199,10 +214,26 @@ $P_\mathrm{neto} = \varepsilon\sigma S\,(T^4 - T_o^4)$
 **Rešitev:**
 
 1. V kelvinih: $T = 306\,\mathrm{K}$, $T_o = 295\,\mathrm{K}$.
-2. Izsevana moč: $P = 0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 306^4\,\mathrm{W} \approx 731\,\mathrm{W}$.
-3. Prejeta moč od sten: $0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 295^4\,\mathrm{W} \approx 631\,\mathrm{W}$.
-4. Neto: $P_\mathrm{neto} = 730{,}8 - 631{,}2 = 99{,}6\,\mathrm{W}$, zaokroženo $100\,\mathrm{W}$.
-5. Kontrola s približkom: $\bar T = 300{,}5\,\mathrm{K}$ in $4 \cdot 0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 300{,}5^3 \cdot 11\,\mathrm{W} \approx 99{,}5\,\mathrm{W}$. Ujemanje je odlično.
+2. Izsevana moč:
+
+   $$P = 0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 306^4\,\mathrm{W} \approx 731\,\mathrm{W}$$
+
+3. Prejeta moč od sten:
+
+   $$0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 295^4\,\mathrm{W} \approx 631\,\mathrm{W}$$
+
+4. Neto:
+
+   $$P_\mathrm{neto} = 730{,}8 - 631{,}2 = 99{,}6\,\mathrm{W}$$
+
+   Zaokroženo je to $100\,\mathrm{W}$.
+
+5. Kontrola s približkom: $\bar T = 300{,}5\,\mathrm{K}$ in
+
+   $$4 \cdot 0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 300{,}5^3 \cdot 11\,\mathrm{W} \approx 99{,}5\,\mathrm{W}$$
+
+   Ujemanje je odlično.
+
 6. Odgovor: človek izseva okoli $730\,\mathrm{W}$, zaradi sevanja sten pa neto odda le okoli $100\,\mathrm{W}$. To je red velikosti celotne presnovne moči mirujočega človeka, zato hladne stene neprijetno občutimo tudi v toplem zraku.
 
 ### Primer 3: temperatura Sonca in sončni sprejemnik
@@ -218,12 +249,40 @@ $\sigma T_\odot^4 \cdot 4\pi R^2 = j_0 \cdot 4\pi r^2$, $\quad a j_\mathrm{s} = 
 
 **Rešitev:**
 
-1. Sonce obravnavamo kot črno telo. Vsa moč, ki ga zapusti, gre skozi kroglo s polmerom $r$. Zato je $\sigma T_\odot^4 = j_0\left(\dfrac{r}{R}\right)^2 = 1361 \cdot \left(\dfrac{1{,}496 \cdot 10^{11}}{6{,}96 \cdot 10^8}\right)^2\,\mathrm{W/m^2} \approx 6{,}29 \cdot 10^7\,\mathrm{W/m^2}$.
-2. $T_\odot = \sqrt[4]{\dfrac{6{,}29 \cdot 10^7}{5{,}67 \cdot 10^{-8}}}\,\mathrm{K} \approx 5{,}77 \cdot 10^3\,\mathrm{K}$.
-3. Vrh: $\lambda_\mathrm{m} = \dfrac{2898}{5770}\,\mu\mathrm{m} \approx 0{,}502\,\mu\mathrm{m}$, sredi vidnega območja.
-4. V ravnovesju plošča odda toliko, kot vpije: $T^4 = T_o^4 + \dfrac{a j_\mathrm{s}}{\varepsilon\sigma}$. Pri tem je $T_o^4 = 293^4\,\mathrm{K^4} \approx 7{,}37 \cdot 10^9\,\mathrm{K^4}$.
-5. Črna barva: $T^4 = 7{,}37 \cdot 10^9 + \dfrac{0{,}95 \cdot 800}{0{,}95 \cdot 5{,}67 \cdot 10^{-8}} \approx 2{,}15 \cdot 10^{10}$ (v $\mathrm{K^4}$), torej $T \approx 383\,\mathrm{K} = 110\,^\circ\mathrm{C}$.
-6. Selektivna prevleka: $T^4 = 7{,}37 \cdot 10^9 + \dfrac{0{,}95 \cdot 800}{0{,}10 \cdot 5{,}67 \cdot 10^{-8}} \approx 1{,}41 \cdot 10^{11}$ (v $\mathrm{K^4}$), torej $T \approx 613\,\mathrm{K} = 340\,^\circ\mathrm{C}$.
+1. Sonce obravnavamo kot črno telo. Vsa moč, ki ga zapusti, gre skozi kroglo s polmerom $r$. Zato je
+
+   $$\sigma T_\odot^4 = j_0\left(\dfrac{r}{R}\right)^2 = 1361 \cdot \left(\dfrac{1{,}496 \cdot 10^{11}}{6{,}96 \cdot 10^8}\right)^2\,\mathrm{W/m^2} \approx 6{,}29 \cdot 10^7\,\mathrm{W/m^2}$$
+
+2. Temperatura površine:
+
+   $$T_\odot = \sqrt[4]{\dfrac{6{,}29 \cdot 10^7}{5{,}67 \cdot 10^{-8}}}\,\mathrm{K} \approx 5{,}77 \cdot 10^3\,\mathrm{K}$$
+
+3. Vrh:
+
+   $$\lambda_\mathrm{m} = \dfrac{2898}{5770}\,\mu\mathrm{m} \approx 0{,}502\,\mu\mathrm{m}$$
+
+   To je sredi vidnega območja.
+
+4. V ravnovesju plošča odda toliko, kot vpije:
+
+   $$T^4 = T_o^4 + \dfrac{a j_\mathrm{s}}{\varepsilon\sigma}$$
+
+   Pri tem je
+
+   $$T_o^4 = 293^4\,\mathrm{K^4} \approx 7{,}37 \cdot 10^9\,\mathrm{K^4}$$
+
+5. Črna barva (v $\mathrm{K^4}$):
+
+   $$T^4 = 7{,}37 \cdot 10^9 + \dfrac{0{,}95 \cdot 800}{0{,}95 \cdot 5{,}67 \cdot 10^{-8}} \approx 2{,}15 \cdot 10^{10}$$
+
+   Sledi $T \approx 383\,\mathrm{K} = 110\,^\circ\mathrm{C}$.
+
+6. Selektivna prevleka (v $\mathrm{K^4}$):
+
+   $$T^4 = 7{,}37 \cdot 10^9 + \dfrac{0{,}95 \cdot 800}{0{,}10 \cdot 5{,}67 \cdot 10^{-8}} \approx 1{,}41 \cdot 10^{11}$$
+
+   Sledi $T \approx 613\,\mathrm{K} = 340\,^\circ\mathrm{C}$.
+
 7. To ne nasprotuje Kirchhoffu: $a = 0{,}95$ velja pri valovnih dolžinah okoli $0{,}5\,\mu\mathrm{m}$, $\varepsilon = 0{,}10$ pa pri nekaj mikrometrih, kjer seva plošča.
 8. Odgovor: Sonce ima približno $5770\,\mathrm{K}$ in vrh pri $0{,}50\,\mu\mathrm{m}$. Črna plošča doseže okoli $110\,^\circ\mathrm{C}$, selektivna okoli $340\,^\circ\mathrm{C}$; v resnici nekaj manj, ker z nosilci izgublja tudi s prevajanjem.
 
@@ -240,13 +299,20 @@ $T = \sqrt[4]{\dfrac{P}{\varepsilon\sigma S}}$, $\quad \lambda_\mathrm{m} = \dfr
 
 **Rešitev:**
 
-1. Iz Stefanovega zakona: $T^4 = \dfrac{1000}{0{,}90 \cdot 5{,}67 \cdot 10^{-8} \cdot 0{,}020}\,\mathrm{K^4} \approx 9{,}80 \cdot 10^{11}\,\mathrm{K^4}$.
+1. Iz Stefanovega zakona:
+
+   $$T^4 = \dfrac{1000}{0{,}90 \cdot 5{,}67 \cdot 10^{-8} \cdot 0{,}020}\,\mathrm{K^4} \approx 9{,}80 \cdot 10^{11}\,\mathrm{K^4}$$
+
 2. Četrti koren in vrh spektra izračunaj sam.
 
 :::premisli
 Kolikšna sta $T$ in $\lambda_\mathrm{m}$? Ali smeš sevanje okolice s sobno temperaturo zanemariti?
 ---
-$T \approx 995\,\mathrm{K}$ in $\lambda_\mathrm{m} = \dfrac{2898}{995}\,\mu\mathrm{m} \approx 2{,}91\,\mu\mathrm{m}$. Okolica pri $293\,\mathrm{K}$ bi k $T^4$ prispevala $7{,}4 \cdot 10^9\,\mathrm{K^4}$, manj kot odstotek, zato je zanemaritev upravičena. V vroči peči to ne velja več.
+$T \approx 995\,\mathrm{K}$ in
+
+$$\lambda_\mathrm{m} = \dfrac{2898}{995}\,\mu\mathrm{m} \approx 2{,}91\,\mu\mathrm{m}$$
+
+Okolica pri $293\,\mathrm{K}$ bi k $T^4$ prispevala $7{,}4 \cdot 10^9\,\mathrm{K^4}$, manj kot odstotek, zato je zanemaritev upravičena. V vroči peči to ne velja več.
 :::
 
 ## Pogoste napake
@@ -291,47 +357,112 @@ Pred sušenjem z zamrzovanjem (liofilizacijo, pri kateri led v vakuumu sublimira
 
 **Rešitev:**
 
-1. Notranja energija se zmanjšuje zaradi izsevane moči: $mc\,\dfrac{\mathrm{d}T}{\mathrm{d}t} = -\varepsilon\sigma S T^4$. Tu je $c$ specifična toplota.
-2. Za kroglo je $\dfrac{m}{S} = \dfrac{\rho \cdot \frac{4}{3}\pi r^3}{4\pi r^2} = \dfrac{\rho r}{3}$, zato $\dfrac{\mathrm{d}T}{\mathrm{d}t} = -\dfrac{3\varepsilon\sigma}{\rho r c}\,T^4$.
-3. (a) Imenovalec: $\rho r c = 920 \cdot 0{,}0050 \cdot 1900 = 8740\,\mathrm{J/(m^2\,K)}$. Začetna hitrost: $\dfrac{3 \cdot 0{,}95 \cdot 5{,}67 \cdot 10^{-8} \cdot 260^4}{8740}\,\mathrm{K/s} \approx 0{,}0845\,\mathrm{K/s}$, približno $5\,\mathrm{K}$ na minuto.
+1. Notranja energija se zmanjšuje zaradi izsevane moči: $mc\,\mathrm{d}T/\mathrm{d}t = -\varepsilon\sigma S T^4$. Tu je $c$ specifična toplota.
+2. Za kroglo je $m/S = \rho \cdot \frac{4}{3}\pi r^3/(4\pi r^2)$, kar je $\rho r/3$, zato
+
+   $$\dfrac{\mathrm{d}T}{\mathrm{d}t} = -\dfrac{3\varepsilon\sigma}{\rho r c}\,T^4$$
+
+3. (a) Imenovalec:
+
+   $$\rho r c = 920 \cdot 0{,}0050 \cdot 1900 = 8740\,\mathrm{J/(m^2\,K)}$$
+
+   Začetna hitrost:
+
+   $$\dfrac{3 \cdot 0{,}95 \cdot 5{,}67 \cdot 10^{-8} \cdot 260^4}{8740}\,\mathrm{K/s} \approx 0{,}0845\,\mathrm{K/s}$$
+
+   To je približno $5\,\mathrm{K}$ na minuto.
+
 4. (b) Hitrost z ohlajanjem pada, zato ne smemo kar deliti; spremenljivki ločimo in integriramo:
 
 $$\int_{T_2}^{T_1}\frac{\mathrm{d}T}{T^4} = \frac{3\varepsilon\sigma}{\rho r c}\,t$$
 
-5. Integral je $\dfrac{1}{3}\left(\dfrac{1}{T_2^3} - \dfrac{1}{T_1^3}\right)$, torej $t = \dfrac{\rho r c}{9\varepsilon\sigma}\left(\dfrac{1}{T_2^3} - \dfrac{1}{T_1^3}\right)$.
-6. Oklepaj: $\dfrac{1}{200^3} - \dfrac{1}{260^3} \approx 6{,}81 \cdot 10^{-8}$ (v $\mathrm{K^{-3}}$).
-7. Čas: $t = \dfrac{8740 \cdot 6{,}81 \cdot 10^{-8}}{9 \cdot 0{,}95 \cdot 5{,}67 \cdot 10^{-8}}\,\mathrm{s} \approx 1{,}23 \cdot 10^3\,\mathrm{s}$, približno $20\,\mathrm{min}$.
+5. Integral je
+
+   $$\dfrac{1}{3}\left(\dfrac{1}{T_2^3} - \dfrac{1}{T_1^3}\right)$$
+
+   torej
+
+   $$t = \dfrac{\rho r c}{9\varepsilon\sigma}\left(\dfrac{1}{T_2^3} - \dfrac{1}{T_1^3}\right)$$
+
+6. Oklepaj (v $\mathrm{K^{-3}}$):
+
+   $$\dfrac{1}{200^3} - \dfrac{1}{260^3} \approx 6{,}81 \cdot 10^{-8}$$
+
+7. Čas:
+
+   $$t = \dfrac{8740 \cdot 6{,}81 \cdot 10^{-8}}{9 \cdot 0{,}95 \cdot 5{,}67 \cdot 10^{-8}}\,\mathrm{s} \approx 1{,}23 \cdot 10^3\,\mathrm{s}$$
+
+   To je približno $20\,\mathrm{min}$.
+
 8. (c) Razmerje prejetega in izsevanega toka je $(77/T)^4$: na začetku $0{,}8\,\%$, na koncu $(77/200)^4 \approx 0{,}022$, torej $2{,}2\,\%$. Čas bi se podaljšal le za odstotek ali dva.
 9. Odgovor: kroglica se začne hladiti z $0{,}085\,\mathrm{K/s}$, do $200\,\mathrm{K}$ potrebuje približno $20\,\mathrm{min}$; sevanje sten je zanemarljivo.
 
 ### Naloga 2
 
-Zapiši Planckov zakon za $j_\lambda$ in iz njega izpelji Stefanov ter Wienov zakon. Privzemi $\int_0^\infty \dfrac{x^3}{e^x-1}\,\mathrm{d}x = \dfrac{\pi^4}{15}$. Pokaži še, da pri dolgih valovih dobimo klasično napoved $j_\lambda = 2\pi ckT/\lambda^4$.
+Zapiši Planckov zakon za $j_\lambda$ in iz njega izpelji Stefanov ter Wienov zakon. Privzemi
+
+$$\int_0^\infty \dfrac{x^3}{e^x-1}\,\mathrm{d}x = \dfrac{\pi^4}{15}$$
+
+Pokaži še, da pri dolgih valovih dobimo klasično napoved $j_\lambda = 2\pi ckT/\lambda^4$.
 
 **Rešitev:**
 
-1. $j_\lambda = \dfrac{2\pi hc^2}{\lambda^5}\cdot\dfrac{1}{e^x - 1}$, kjer je $x = \dfrac{hc}{\lambda kT}$.
-2. Iz $\lambda = \dfrac{hc}{xkT}$ sledi $\dfrac{1}{\lambda^5} = \left(\dfrac{xkT}{hc}\right)^5$ in $|\mathrm{d}\lambda| = \dfrac{hc}{kT}\dfrac{\mathrm{d}x}{x^2}$. Meji se zamenjata, kar porabi negativni predznak.
-3. $j = 2\pi hc^2\left(\dfrac{kT}{hc}\right)^4\int_0^\infty\dfrac{x^3}{e^x-1}\,\mathrm{d}x = \dfrac{2\pi^5k^4}{15h^3c^2}\,T^4$. To je Stefanov zakon in hkrati izraz za $\sigma$.
-4. Pri stalni $T$ iščemo vrh funkcije $g(x) = \dfrac{x^5}{e^x-1}$. Iz $g'(x) = 0$ sledi $5(e^x - 1) = xe^x$ ali $x = 5(1 - e^{-x})$.
+1. Planckov zakon:
+
+   $$j_\lambda = \dfrac{2\pi hc^2}{\lambda^5}\cdot\dfrac{1}{e^x - 1}$$
+
+   kjer je $x = hc/(\lambda kT)$.
+
+2. Iz $\lambda = hc/(xkT)$ sledi $1/\lambda^5 = (xkT/(hc))^5$ in $|\mathrm{d}\lambda| = hc\,\mathrm{d}x/(kTx^2)$. Meji se zamenjata, kar porabi negativni predznak.
+3. Ploščina pod krivuljo:
+
+   $$j = 2\pi hc^2\left(\dfrac{kT}{hc}\right)^4\int_0^\infty\dfrac{x^3}{e^x-1}\,\mathrm{d}x = \dfrac{2\pi^5k^4}{15h^3c^2}\,T^4$$
+
+   To je Stefanov zakon in hkrati izraz za $\sigma$.
+
+4. Pri stalni $T$ iščemo vrh funkcije $g(x) = x^5/(e^x-1)$. Iz $g'(x) = 0$ sledi $5(e^x - 1) = xe^x$ ali $x = 5(1 - e^{-x})$.
 5. Začnemo z $x = 5$ in ponavljamo: $4{,}966$; $4{,}965$; vrednost se ustali pri $x_\mathrm{m} \approx 4{,}965$. Ker gre $g$ proti nič pri $x \to 0$ in $x \to \infty$, je to maksimum.
-6. $\lambda_\mathrm{m}T = \dfrac{hc}{x_\mathrm{m}k} = \dfrac{6{,}626 \cdot 10^{-34} \cdot 2{,}998 \cdot 10^8}{4{,}965 \cdot 1{,}381 \cdot 10^{-23}}\,\mathrm{m\,K} \approx 2{,}90 \cdot 10^{-3}\,\mathrm{m\,K}$.
-7. Dolgi valovi pomenijo $x \ll 1$ in $e^x - 1 \approx x$. Tedaj je $j_\lambda \approx \dfrac{2\pi hc^2}{\lambda^5}\cdot\dfrac{\lambda kT}{hc} = \dfrac{2\pi ckT}{\lambda^4}$. Planckova konstanta se pokrajša, zato je klasična fizika tu uspešna.
+6. Za vrh torej velja:
+
+   $$\lambda_\mathrm{m}T = \dfrac{hc}{x_\mathrm{m}k} = \dfrac{6{,}626 \cdot 10^{-34} \cdot 2{,}998 \cdot 10^8}{4{,}965 \cdot 1{,}381 \cdot 10^{-23}}\,\mathrm{m\,K} \approx 2{,}90 \cdot 10^{-3}\,\mathrm{m\,K}$$
+
+7. Dolgi valovi pomenijo $x \ll 1$ in $e^x - 1 \approx x$. Tedaj je
+
+   $$j_\lambda \approx \dfrac{2\pi hc^2}{\lambda^5}\cdot\dfrac{\lambda kT}{hc} = \dfrac{2\pi ckT}{\lambda^4}$$
+
+   Planckova konstanta se pokrajša, zato je klasična fizika tu uspešna.
+
 8. Odgovor: $j = \sigma T^4$ in $\lambda_\mathrm{m}T = 2{,}90 \cdot 10^{-3}\,\mathrm{m\,K}$ sta posledici Planckovega zakona, klasična napoved pa njegova limita za $hc/\lambda \ll kT$.
 
 ### Naloga 3
 
-V vakuumski peči za toplotno obdelavo orodnih jekel je vroča stena pri $1200\,\mathrm{K}$, zunanja pri $400\,\mathrm{K}$. Med velikima vzporednima ploščama brez dotika postavimo $N$ tankih sevalnih zaslonov. Vse površine obravnavaj kot črne. Dokaži, da zasloni zmanjšajo neto tok na $\dfrac{1}{N+1}$ prvotnega. Izračunaj tok brez zaslonov, tok s tremi zasloni in temperaturo zaslona ob vroči steni.
+V vakuumski peči za toplotno obdelavo orodnih jekel je vroča stena pri $1200\,\mathrm{K}$, zunanja pri $400\,\mathrm{K}$. Med velikima vzporednima ploščama brez dotika postavimo $N$ tankih sevalnih zaslonov. Vse površine obravnavaj kot črne. Dokaži, da zasloni zmanjšajo neto tok na $1/(N+1)$ prvotnega. Izračunaj tok brez zaslonov, tok s tremi zasloni in temperaturo zaslona ob vroči steni.
 
 **Rešitev:**
 
 1. Med velikima vzporednima črnima ploščama pade vse sevanje ene na drugo, zato je neto gostota toka $q = \sigma(T_\mathrm{a}^4 - T_\mathrm{b}^4)$.
 2. V stacionarnem stanju zaslon ne kopiči energije. Skozi vseh $N+1$ vmesnih prostorov teče isti tok $q_N$.
-3. Za zaporedne površine s temperaturami $T_0, T_1, \dots, T_{N+1}$ velja $T_{i}^4 - T_{i+1}^4 = \dfrac{q_N}{\sigma}$. Ko enačbe seštejemo, vmesne temperature odpadejo: $T_0^4 - T_{N+1}^4 = (N+1)\dfrac{q_N}{\sigma}$.
-4. Torej je $q_N = \dfrac{\sigma(T_0^4 - T_{N+1}^4)}{N+1} = \dfrac{q_0}{N+1}$, kar je bilo treba dokazati.
-5. Brez zaslonov: $q_0 = 5{,}67 \cdot 10^{-8} \cdot (1200^4 - 400^4)\,\mathrm{W/m^2} \approx 1{,}16 \cdot 10^5\,\mathrm{W/m^2}$.
-6. S tremi: $q_3 = \dfrac{116{,}1}{4}\,\mathrm{kW/m^2} \approx 29{,}0\,\mathrm{kW/m^2}$.
-7. Prvi zaslon: $T_1^4 = 1200^4 - \dfrac{1}{4}(1200^4 - 400^4) \approx 1{,}56 \cdot 10^{12}$ (v $\mathrm{K^4}$), torej $T_1 \approx 1118\,\mathrm{K}$.
+3. Za zaporedne površine s temperaturami $T_0, T_1, \dots, T_{N+1}$ velja $T_{i}^4 - T_{i+1}^4 = q_N/\sigma$. Ko enačbe seštejemo, vmesne temperature odpadejo: $T_0^4 - T_{N+1}^4 = (N+1)\,q_N/\sigma$.
+4. Torej je
+
+   $$q_N = \dfrac{\sigma(T_0^4 - T_{N+1}^4)}{N+1} = \dfrac{q_0}{N+1}$$
+
+   kar je bilo treba dokazati.
+
+5. Brez zaslonov:
+
+   $$q_0 = 5{,}67 \cdot 10^{-8} \cdot (1200^4 - 400^4)\,\mathrm{W/m^2} \approx 1{,}16 \cdot 10^5\,\mathrm{W/m^2}$$
+
+6. S tremi:
+
+   $$q_3 = \dfrac{116{,}1}{4}\,\mathrm{kW/m^2} \approx 29{,}0\,\mathrm{kW/m^2}$$
+
+7. Prvi zaslon (v $\mathrm{K^4}$):
+
+   $$T_1^4 = 1200^4 - \dfrac{1}{4}(1200^4 - 400^4) \approx 1{,}56 \cdot 10^{12}$$
+
+   Sledi $T_1 \approx 1118\,\mathrm{K}$.
+
 8. Odgovor: tok pade s $116$ na $29\,\mathrm{kW/m^2}$, prvi zaslon ima okoli $1120\,\mathrm{K}$. Zasloni iz polirane kovine bi zaradi majhne emisivnosti tok zmanjšali še veliko bolj.
 
 ## Drugače: Na sliki
