@@ -5,7 +5,7 @@
 // (|A × B|, \mathcal{P}(A), 1011_{(2)}, \bar{x}, \Delta x, \delta x).
 import { g, nOf, verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
-import { dodatnaMesta } from "../mesta.js";
+import { dodatnaMesta, mestaZa, vRacun } from "../mesta.js";
 import { tx } from "./mat.js";
 import { fr, num, frA, ft, sg, pickAns, name, wrapGens, ap } from "./matura-util.js";
 
@@ -818,12 +818,10 @@ const GENS = [
         const dt = r.pick([0.1, 0.2]);
         const nm = name(r);
         const dRel = ds / s + dt / tt;
-        // Izpisani relativni napaki z dovolj mesti; na meji zaokroževanja (5,45 %) vsota ulomkov.
+        // Izpisani relativni napaki z dovolj mesti, da njuna vsota da pravi odstotek.
         const vsota = (d) => (roundHalfUp(ds / s, d) + roundHalfUp(dt / tt, d)) * 100;
         const k = 5 + dodatnaMesta((e) => vsota(5 + e), dRel * 100, 1);
         const [sS, sT] = [ds / s, dt / tt].map((x) => tx(roundHalfUp(x, k)));
-        const [fS, fT] = [`\\frac{${tx(ds)}}{${s}}`, `\\frac{${tx(dt)}}{${md(tt, dt)}}`];
-        const vsotaTex = roundHalfUp(vsota(k), 1) === roundHalfUp(dRel * 100, 1) ? `${sS} + ${sT}` : `${fS} + ${fT}`;
         return {
           text: `${nm} je ${g(nm, "pretekel", "pretekla")} $s = (${s} \\pm ${tx(ds)})\\ \\mathrm{m}$ v času $t = (${md(tt, dt)} \\pm ${tx(dt)})\\ \\mathrm{s}$. Oceni relativno napako povprečne hitrosti $v = \\frac{s}{t}$ v odstotkih. Zaokroži na desetinko odstotka.`,
           answer: { ...pct(dRel * 100, 1, [
@@ -834,7 +832,7 @@ const GENS = [
           hint: "Izračunaj relativni napaki poti in časa. Kaj velja za relativno napako količnika?",
           data: { given: [`s = ${s}\\ \\mathrm{m}`, `\\Delta s = ${tx(ds)}\\ \\mathrm{m}`, `t = ${md(tt, dt)}\\ \\mathrm{s}`, `\\Delta t = ${tx(dt)}\\ \\mathrm{s}`], find: ["\\delta v\\ (\\%)"] },
           formula: ["\\delta\\left(\\frac{s}{t}\\right) \\approx \\delta s + \\delta t", "\\delta s = \\frac{\\Delta s}{s}"],
-          solution: `$\\delta s = ${fS} \\approx ${sS}$\n$\\delta t = ${fT} \\approx ${sT}$\n$\\delta v \\approx ${vsotaTex} \\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
+          solution: `$\\delta s = \\frac{${tx(ds)}}{${s}} \\approx ${sS}$\n$\\delta t = \\frac{${tx(dt)}}{${md(tt, dt)}} \\approx ${sT}$\n$\\delta v \\approx ${sS} + ${sT} \\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
         };
       }
       // kvadrat oz. kocka: δ(a^k) ≈ k·δa
@@ -842,6 +840,8 @@ const GENS = [
       const a = r.int(20, 150) / 10;
       const da = r.pick([0.1, 0.05, 0.2]);
       const dRel = (k * da) / a;
+      const izA = (x) => k * x * 100, m = mestaZa(da / a, 5, izA, 1), dTex = tx(roundHalfUp(da / a, m));
+      const aTex = `\\frac{${tx(da)}}{${md(a, da)}}`;
       const what = k === 2 ? "ploščine kvadrata" : "prostornine kocke";
       return {
         text: `${k === 2 ? "Stranico kvadrata" : "Rob kocke"} smo izmerili: $a = (${md(a, da)} \\pm ${tx(da)})\\ \\mathrm{cm}$. Oceni relativno napako ${what} v odstotkih. Zaokroži na desetinko odstotka.`,
@@ -853,7 +853,7 @@ const GENS = [
         hint: `$a^${k}$ je produkt ${k === 2 ? "dveh" : "treh"} enakih faktorjev. Kaj se zgodi z relativnimi napakami pri produktu?`,
         data: { given: [`a = ${md(a, da)}\\ \\mathrm{cm}`, `\\Delta a = ${tx(da)}\\ \\mathrm{cm}`], find: [`\\delta(a^${k})\\ (\\%)`] },
         formula: ["\\delta(a \\cdot b) \\approx \\delta a + \\delta b", `\\delta(a^${k}) \\approx ${k}\\,\\delta a`],
-        solution: `$\\delta a = \\frac{${tx(da)}}{${md(a, da)}} \\approx ${tx(roundHalfUp(da / a, 5))}$\n$a^${k}$ ima ${k === 2 ? "dva enaka faktorja" : "tri enake faktorje"}, zato $\\delta(a^${k}) \\approx ${k} \\cdot ${tx(roundHalfUp(da / a, 5))}$\n$\\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
+        solution: `$\\delta a = ${aTex} \\approx ${dTex}$\n$a^${k}$ ima ${k === 2 ? "dva enaka faktorja" : "tri enake faktorje"}, zato $\\delta(a^${k}) \\approx ${k} \\cdot ${vRacun(da / a, m, izA, 1, dTex, aTex)}$\n$\\approx ${tx(roundHalfUp(dRel * 100, 1), 1)}\\ \\%$`,
       };
     },
   },

@@ -64,7 +64,7 @@ const POPRAVLJENI = `
   dod-kem-ss-4-splosna-ponovitev 2 5510; dod-mat-ss12-kotne-funkcije 3 37; dod-mat-ss12-kotne-funkcije 3 52; dod-mat-ss12-kotne-funkcije 3 132
   dod-fiz-ss-elektricno-polje 2 20764; dod-fiz-ss-prozni-trki 2 20775; dod-kem-ss-kemijsko-ravnotezje 3 20475; exg-mat-correlation 3 4681; gim-krozenje-dop 3 20710; gim-newton-dop 3 21375
   gim-nihanje-dop 3 20712; gim-stehiometrija-dop 2 1251; tek-fiz-zrcala-lece 3 20215; vrz-prevajanje 1 30001; vrz-zvezde 3 30022; dod-fiz-ss-atom 2 30008
-  tek-fiz-povprecna-hitrost 1 30173; tek-fiz-kirchhoff 1 30833; vrz-proznost 3 30842; dod-fiz-ss-valovna-optika 3 30421; mat-ss1-matura-priblizki-napake 3 30724
+  tek-fiz-povprecna-hitrost 1 30173; tek-fiz-kirchhoff 1 30833; vrz-proznost 3 30842; dod-fiz-ss-valovna-optika 3 30421; mat-ss1-matura-priblizki-napake 3 30724; mat-ss1-matura-priblizki-napake 3 30192
 `;
 
 test("AUDIT-312: zadnji prikazani račun da sprejet odgovor pri vseh generatorjih", () => {
@@ -92,7 +92,7 @@ test("AUDIT-312: primeri, ki so bili napačni pred popravkom", () => {
 });
 
 test("AUDIT-312: rešitve z vstavljenimi števili res pokažejo račun (prej ga ni bilo kaj preveriti)", () => {
-  for (const [id, level, seme, najmanj] of [["vrz-prevajanje", 1, 30001, 2], ["vrz-zvezde", 3, 30022, 1], ["dod-fiz-ss-atom", 2, 30008, 1]]) {
+  for (const [id, level, seme, najmanj] of [["vrz-prevajanje", 1, 30001, 2], ["vrz-zvezde", 3, 30022, 1], ["dod-fiz-ss-atom", 2, 30008, 1], ["mat-ss1-matura-priblizki-napake", 3, 30192, 1]]) {
     const { verige } = zadnjiKorak(naloga(gen.get(id), level, seme));
     assert.ok(verige >= najmanj, `${id} ${level} ${seme}: prebranih računov ${verige}`);
   }
@@ -112,6 +112,10 @@ test("AUDIT-312: preverjalnik ujame premalo mest in sprejme dovolj mest ali neza
   const kot = (sin) => ({ ...t([`$\\sin\\beta = \\dfrac{\\sin\\alpha}{n} \\approx ${sin}$`, "$\\beta \\approx 21{,}6^\\circ$"]), answer: { type: "number", value: 21.6014, unit: "°", decimals: 1 } });
   assert.equal(zadnjiKorak(kot("0{,}37")).napake.length, 1);
   assert.deepEqual(zadnjiKorak(kot("0{,}3682")).napake, []);
+  // račun se nadaljuje v novi vrstici: »$a \cdot b$« in nato »$\approx c$«
+  const nova = (sin) => ({ text: "", answer: { type: "number", value: 6.25, unit: "%", decimals: 1 }, solution: `$\\delta \\approx 3 \\cdot ${sin}$\n$\\approx 6{,}3\\ \\%$` });
+  assert.equal(zadnjiKorak(nova("0{,}02083")).napake.length, 1);
+  assert.deepEqual(zadnjiKorak(nova("\\frac{0{,}2}{9{,}6}")), { verige: 1, napake: [], neznano: [] });
   const blizu = (tex, v) => assert.ok(Math.abs(vrednost(tex) - v) < 1e-9, `${tex}: ${vrednost(tex)}`);
   blizu(String.raw`3{,}74 + \log\dfrac{0{,}44}{0{,}29}`, 3.74 + Math.log10(0.44 / 0.29));
   blizu(String.raw`2 \cdot 10^{-3}\ \mathrm{m} \cdot \sin 30^\circ`, 1e-3);
