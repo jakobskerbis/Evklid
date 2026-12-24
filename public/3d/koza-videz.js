@@ -1,6 +1,7 @@
 // Videz plasti kože v atlasu telesa. Koža je prosojna lupina, skozi katero se vidi notranjost. Področja kože se ob
-// robovih prekrivajo, zato se najprej vpiše samo globina in nato barva najbližje ploskve: brez svetlih črt na stikih. Oči spadajo k živčevju (svoj prenos), zato dobi koža preprosti zrkli, da očesni votlini nista
-// prazni; pravo zrklo iz živčevja je malo večje in ju prekrije.
+// robovih prekrivajo, zato se najprej vpiše samo globina in nato barva najbližje ploskve: brez svetlih črt na stikih.
+// Oči spadajo k živčevju (svoj prenos), zato dobi koža preprosti zrkli, da očesni votlini nista prazni. Pravi očesi
+// ju nadomestita, ko je prikazano živčevje.
 import { THREE } from "./scena.js";
 
 const R_ZRKLA = 0.0119; // m; beločnica modela ima polmer okrog 12 mm
@@ -43,11 +44,13 @@ function dodajOci(bm, vrstice, material) {
   }
 }
 
-export function osveziOci(deli, viden) {
+// Zrklo je neprosojno, zato se umakne, ko je očesno področje kože steklo pred izbranim delom (atlas-globoko.js), sicer bi ga zakrilo.
+export function osveziOci(deli, viden, globoko, sloji) {
+  const praveOci = !!sloji.get("zivcevje")?.viden;
   for (const o of deli.get("Orbital region.r")?.batch.children || []) {
     const d = deli.get(o.userData.podrocje);
     if (!d) continue;
-    o.visible = viden(d);
+    o.visible = !praveOci && viden(d) && !globoko.ima(d.row.id);
     o.position.setFromMatrixPosition(d.m).sub(new THREE.Vector3().setFromMatrixPosition(d.m0)).add(o.userData.c);
   }
 }

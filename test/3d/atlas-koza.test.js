@@ -49,8 +49,17 @@ test("atlas: oči, globina kože, razredi tkiv in senčilniki", { skip: playwrig
     const k = (ime) => p.evaluate((ime) => window.__k[ime](), ime);
     assert.deepEqual(await k("tuji"), []);
     assert.equal(await k("srce"), true);
+    const vidni = async () => (await k("oci")).map((o) => o.v);
+    assert.deepEqual(await vidni(), [false, false], "z živčevjem sta prikazani pravi očesi");
+    await p.evaluate(() => window.__atlas.preklopiSloj("zivcevje", false));
     const oci = await k("oci");
     assert.deepEqual(oci.map((o) => o.v), [true, true]);
+
+    // izbran del za kožo očesa: koža je steklo, nadomestno zrklo ga ne sme zakriti; po izbiri je spet tam
+    await p.evaluate(() => window.__atlas.izberi("Medial rectus muscle.r"));
+    await p.waitForFunction(() => !window.__k.oci()[0].v, null, { timeout: 30000 });
+    await p.evaluate(() => window.__atlas.izberi(null));
+    await p.waitForFunction(() => window.__k.oci().every((o) => o.v), null, { timeout: 30000 });
 
     // rentgen in prerez v obeh vrstah redov: na koncu mora koža spet pisati globino
     const nastavi = (n, v) => p.evaluate(([n, v]) => window.__atlas.nastavi(n, v), [n, v]);

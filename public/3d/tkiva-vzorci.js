@@ -75,7 +75,7 @@ const pljuca = () => `
 // Koža: rahla rdečica in pegasta polt v velikih, mehkih lisah.
 const koza = () => `
   { float a = evkSum(vEvkPos * 11.0), b = evkSum(vEvkPos * 60.0);
-    diffuseColor.rgb *= mix(vec3(1.04, 0.90, 0.85), vec3(1.0, 1.02, 1.0), 0.6 * a + 0.4 * b);
+    diffuseColor.rgb *= mix(vec3(1.08, 0.88, 0.80), vec3(1.05, 0.96, 0.93), 0.6 * a + 0.4 * b);
     diffuseColor.rgb *= mix(vec3(0.80, 0.56, 0.48), vec3(1.0), smoothstep(0.35, 0.9, vEvkAO)); }`;
 
 // Zrklo pod kožo (koza-videz.js): vEvkT je smer oglišča; naprej (+z) šarenica z zenico in temnim robom.

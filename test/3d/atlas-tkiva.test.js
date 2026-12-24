@@ -25,6 +25,37 @@ async function barve(rel) {
   }
   return izid;
 }
+// Mišica v prostoru modela (m; x desna–leva, y gor, z naprej), z barvo oglišč in trikotniki.
+async function misica(rel, id) {
+  await MeshoptDecoder.ready;
+  const doc = await (odprto[rel] ||= new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder }).read(path.join(ROOT, "public/3d/modeli", rel)));
+  const n = doc.getRoot().listNodes().find((x) => x.getMesh() && (x.getExtras()?.zid || x.getName()) === id);
+  const prim = n.getMesh().listPrimitives()[0], M = n.getWorldMatrix(), P = prim.getAttribute("POSITION");
+  const toc = [], p = [];
+  for (let i = 0; i < P.getCount(); i++) {
+    P.getElement(i, p);
+    toc.push([0, 1, 2].map((k) => M[k] * p[0] + M[4 + k] * p[1] + M[8 + k] * p[2] + M[12 + k]));
+  }
+  return { toc, barva: prim.getAttribute("COLOR_0").getArray(), idx: prim.getIndices().getArray() };
+}
+const odprto = {};
+// Povprečni naklon vlaken (stopinje, −90 … 90): 0 = vodoravno, + = navzgor in stran od sredine telesa. Gledano od
+// spredaj, z `okrog` pa po obodu trupa (na boku je »stran od sredine« proti hrbtu). Vlakno teče tam, kjer je G enak.
+function naklon({ toc, barva, idx }, pas = () => true, okrog = false) {
+  let s = 0, c = 0;
+  for (let i = 0; i < idx.length; i += 3) {
+    const t = [idx[i], idx[i + 1], idx[i + 2]];
+    const q = t.map((j) => toc[j]);
+    if (!pas([0, 1, 2].map((k) => (q[0][k] + q[1][k] + q[2][k]) / 3))) continue;
+    const e1 = q[1].map((v, k) => v - q[0][k]), e2 = q[2].map((v, k) => v - q[0][k]);
+    const d1 = barva[t[1] * 4 + 1] - barva[t[0] * 4 + 1], d2 = barva[t[2] * 4 + 1] - barva[t[0] * 4 + 1];
+    const f = e1.map((v, k) => v * d2 - e2[k] * d1); // smer v ploskvi z enakim G
+    const stran = Math.sign(q[0][0]) || 1, r = okrog ? Math.hypot(q[0][0], q[0][2]) : 1;
+    const x = okrog ? ((f[0] * q[0][2] - f[2] * q[0][0]) / r) * stran : f[0] * stran, y = f[1];
+    s += 2 * x * y, c += x * x - y * y;
+  }
+  return (Math.atan2(s, c) * 90) / Math.PI;
+}
 const delez = (a, k, pogoj) => {
   let n = 0;
   for (let i = k; i < a.length; i += 4) if (pogoj(a[i])) n++;
@@ -36,6 +67,13 @@ test("nobena mišica ni v celoti narisana kot kita (trapezasta mišica, upogibal
   assert.deepEqual(napacne, []);
   for (const id of ["Ascending part of trapezius muscle.l", "Flexor digitorum profundus.r", "Semitendinosus muscle.l"])
     assert.notEqual(vrstice.find((r) => r.id === id)?.material, "Tendon", id);
+});
+
+test("trapezasta mišica: zgornji del je padajoči, spodnji vzpenjajoči (TA2; v viru zamenjana)", () => {
+  for (const s of ["l", "r"]) {
+    const del = (ime) => vrstice.find((r) => r.ime === `${ime} part of trapezius muscle` && r.stran === s).c[1];
+    assert.ok(del("Descending") > del("Transverse") && del("Transverse") > del("Ascending"));
+  }
 });
 
 for (const mapa of ["telo", "telo-hd"]) {
@@ -61,6 +99,31 @@ for (const mapa of ["telo", "telo-hd"]) {
     }
     assert.deepEqual(brezVlaken, [], "prečna koordinata vlaken mora segati čez mišico");
     assert.ok(temnih > 200, `zapečena okluzija (R) je ostala: ${temnih} mišic`);
+  });
+
+  test(`${mapa}: vlakna trupnih mišic tečejo v pravo smer, trebušne aponevroze so ob sredini`, async () => {
+    const f = `${mapa}/misice.glb`;
+    for (const s of [".l", ".r"]) {
+      const med = (ime, od, do_, pas) => async () => {
+        const a = naklon(await misica(f, ime + s), pas, !!pas);
+        assert.ok(a >= od && a <= do_, `${ime + s}: naklon ${a.toFixed(0)}°, pričakovan ${od} … ${do_}`);
+      };
+      // spodnji del trapezaste mišice (v viru »descending«): od trnov navzgor in vstran, vzporedno z zunanjim robom
+      await med("Descending part of trapezius muscle", 50, 88)();
+      await med("Transversus thoracis muscle", 20, 75)();
+      // na boku: zunanja poševna navzdol proti sredini (roke v žepih), notranja navzgor proti sredini
+      const bok = (c) => Math.abs(c[0]) > 0.09 && c[1] > 1.02 && c[1] < 1.12;
+      const kosa = await misica(f, `External abdominal oblique muscle${s}`);
+      await med("External abdominal oblique muscle", 25, 80, bok)();
+      await med("Internal abdominal oblique muscle", -80, -25, bok)();
+      const meso = (m, pogoj) => {
+        const i = m.toc.map((_, j) => j).filter((j) => pogoj(m.toc[j]));
+        return i.reduce((v, j) => v + m.barva[j * 4 + 3], 0) / i.length / 255;
+      };
+      const spredaj = (c) => c[2] > 0.06 && c[1] > 1.0 && c[1] < 1.2;
+      assert.ok(meso(kosa, (c) => spredaj(c) && Math.abs(c[0]) < 0.04) < 0.15, "ob sredini je aponevroza");
+      assert.ok(meso(kosa, (c) => Math.abs(c[0]) > 0.11 && c[1] > 1.05) > 0.7, "na boku je mišica");
+    }
   });
 
   test(`${mapa}: kosti imajo sklepni hrustanec, lobanja šive, zobje korenine`, async () => {

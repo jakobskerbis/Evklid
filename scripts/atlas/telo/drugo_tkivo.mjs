@@ -27,8 +27,10 @@ const SIV = /^Suture/;
 // plošča. V viru ta del nima svojega materiala, zato je meja podana: rob preme trebušne mišice (m od sredine, po višini).
 const APONEVROZA = /^(External abdominal oblique|Internal abdominal oblique|Transversus abdominis)/;
 const gladko = (a, b, x) => ((x = Math.max(0, Math.min(1, (x - a) / (b - a)))), x * x * (3 - 2 * x));
-// spodaj sega čez ves bok samo pri zunanji poševni; notranja poševna in prečna sta tam mesnati
-const aponevroza = (id, w, rob) => (w[2] > rob.z ? 1 - gladko(rob.x - 0.006, rob.x + 0.012, Math.abs(w[0]) - (id[0] === "E" ? Math.max(0, rob.y - w[1]) * 0.9 : 0)) : 0);
+// Spodaj sega čez ves bok samo pri zunanji poševni; notranja poševna in prečna sta tam mesnati. Prečna je zgoraj mesnata
+// tudi za premo trebušno mišico: rob se od popka proti rebrom približa sredini (polmesečasta črta).
+const premik = { E: (w, rob) => Math.max(0, rob.y - w[1]) * 0.9, I: () => 0, T: (w, rob) => -Math.min(rob.x - 0.018, Math.max(0, w[1] - rob.y - 0.05) * 0.3) };
+const aponevroza = (id, w, rob) => (w[2] > rob.z ? 1 - gladko(rob.x - 0.006, rob.x + 0.012, Math.abs(w[0]) - premik[id[0]](w, rob)) : 0);
 // Še dva popravka po anatomiji: široka hrbtna mišica izrašča iz ledvene ovojnice (bel trikotnik od prsnih vretenc do
 // medenice; v viru le ozek pas), krojaška mišica pa ima zgoraj samo kratko kito (v viru 15 cm).
 const POPRAVKI = [

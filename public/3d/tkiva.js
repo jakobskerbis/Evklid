@@ -27,7 +27,7 @@ const RAZREDI = {
   zila: { roughness: 0.3, clearcoat: 0.45, clearcoatRoughness: 0.2, sheen: 0.15, sheenColor: "#ffd6d6", sheenRoughness: 0.4, d: { f: [120, 120, 120], b: 0.05, r: 0.12, s: 0.16 } },
   zivec: { roughness: 0.34, sheen: 0.9, sheenColor: "#fff2b8", sheenRoughness: 0.3, clearcoat: 0.35, clearcoatRoughness: 0.25, d: { f: [800, 80, 800], b: 0.06, r: 0.35 } },
   steklo: { roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.32 },
-  koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.56, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
+  koza: { roughness: 0.55, sheen: 0.35, sheenColor: "#ffd9c7", sheenRoughness: 0.45, clearcoat: 0.08, clearcoatRoughness: 0.5, prosojno: 0.67, globina: true, d: { f: [420, 420, 420], f2: 1500, b: 0.04, r: 0.2, s: 0.1 } },
   lasje: { roughness: 0.6, sheen: 0.35, sheenColor: "#8a6a4c", sheenRoughness: 0.4, prosojno: 0.999, globina: true, d: { f: [900, 140, 900], b: 0.55, r: 0.8 } },
   oko: { roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, prosojno: 0.999, globina: true, d: { f: [300, 300, 300], b: 0, r: 0 } },
 };
@@ -87,8 +87,8 @@ const TOCNO = {
   Gallbladder: ["vlazno", "#5f9040"],
   Ductus: ["vlazno", "#a3bf5c"],
   Peritoneum: ["steklo", "#e8c8b8"],
-  Skin: ["koza", "#e8a27c"],
-  "Skin-in": ["koza", "#e8a27c"],
+  Skin: ["koza", "#f6ad84"],
+  "Skin-in": ["koza", "#f6ad84"],
   Black: ["lasje", "#3a2a1f"],
 };
 

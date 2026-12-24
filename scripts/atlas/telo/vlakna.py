@@ -38,6 +38,9 @@ SMERI = [
     (r"^Hyoglossus", "stalna", (0, 1, 0.1)),
     (r"^Superficial part of masseter", "stalna", (0, -0.85, -0.5)),
     (r"^Adductor magnus", "pahljača", (0.0, 1.0, 0.5)),
+    # spodnji del trapezaste mišice (v viru zmotno »descending«): od trnov prsnih vretenc navzgor in vstran h grebenu lopatice
+    (r"^Descending part of trapezius", "pahljača", (0.55, 1.0, 0.5)),
+    (r"^Transversus thoracis", "pahljača", (0.0, -0.1, 0.8)),   # od spodnje prsnice navzgor in vstran k rebrom 2–6
     (r"^Genioglossus", "pahljača", (0.5, 0.0, 1.0)),
     (r"^Diaphragm", "kupola", 0),
     (r"^Orbicularis oris|orbicularis oculi|anal sphincter", "obroč", 0),
