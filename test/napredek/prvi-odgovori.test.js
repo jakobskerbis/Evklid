@@ -91,6 +91,7 @@ test("AUDIT-330: ponovitev po izgubljenem odzivu ne šteje dvakrat, tudi nasledn
   assert.equal(o.vrsta().length, 1);
   o.izpad = null;
   await off.syncOffline(o.api, o.id);
+  await off.posljiPrve(o.api, o.id);
   assert.deepEqual(o.zapis(), { n: 1, wrong: 1 });
   assert.deepEqual(o.vrsta(), []);
   // Odgovor od včeraj: strežnik ga šteje pod včerajšnjim dnem, zato druga ponovitev ne šteje.
@@ -119,13 +120,13 @@ test("AUDIT-330: samodejne ponovitve, dokončna zavrnitev, napaka strežnika, ro
   await off.posljiPrve(o.api, o.id);
   assert.deepEqual(o.zapis(), { n: 1, wrong: 1 });
   // Napaka strežnika in omejitev hitrosti: počaka. Neznano vprašanje: gre iz vrste in ne ustavi naslednjih.
-  for (const koda of [500, 429, 401]) {
+  for (const koda of [500, 429, 401, 403, 409, 423]) {
     o.izpad = koda;
     await off.prviOdgovor(o.api, o.id, TEMA, b.q, narobe(b));
     assert.equal(o.vrsta().length, 1, String(koda));
   }
   o.izpad = null;
-  m.set(`evklid.offline.prvi.${o.id}`, JSON.stringify([{ topic: TEMA, q: 999, dan: iso(0), o: 0 }, ...o.vrsta(), { topic: TEMA, q: a.q, dan: iso(-9), ...narobe(a) }]));
+  m.set(`evklid.offline.prvi.${o.id}`, JSON.stringify([null, 7, { topic: TEMA, q: 999, dan: iso(0), o: 0 }, ...o.vrsta(), { topic: TEMA, q: a.q, dan: iso(-9), ...narobe(a) }]));
   await off.posljiPrve(o.api, o.id);
   assert.deepEqual(o.vrsta(), []);
   assert.deepEqual(o.zapis(), { n: 2, wrong: 2 }, "prestar odgovor se ne pošlje");
@@ -143,10 +144,50 @@ test("AUDIT-330: samodejne ponovitve, dokončna zavrnitev, napaka strežnika, ro
   assert.deepEqual(o.vrsta(), []);
 });
 
+test("AUDIT-330: po menjavi profila se v ozadju ne pošilja, pet hitrih odgovorov ne porabi ponovitev", async (t) => {
+  const o = await okolje(t);
+  const pocakaj = async () => {
+    for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+  };
+  let odprt = o.id;
+  const kdo = () => odprt;
+  o.izpad = "pred";
+  for (let q = 0; q < 6; q++) await off.prviOdgovor(o.api, o.id, TEMA, q, { o: 0 }, kdo);
+  assert.equal(o.vrsta().length, 6);
+  let klici = o.klici;
+  t.mock.timers.tick(5000);
+  await pocakaj();
+  assert.equal(o.klici, klici + 1, "po zadnjem odgovoru spet čez 5 s");
+  // Drug profil na isti napravi: časovnik ne pošlje ničesar, odgovori počakajo.
+  odprt = o.id + 1;
+  klici = o.klici;
+  t.mock.timers.tick(3600e3);
+  await pocakaj();
+  assert.equal(o.klici, klici);
+  assert.equal(o.vrsta().length, 6);
+  // Profil odprt na drugi napravi (409): počaka brez samodejnih ponovitev, ob naslednjem odprtju gre.
+  odprt = o.id;
+  o.izpad = 409;
+  await off.posljiPrve(o.api, o.id, kdo);
+  klici = o.klici;
+  t.mock.timers.tick(3600e3);
+  await pocakaj();
+  assert.equal(o.klici, klici);
+  assert.equal(o.vrsta().length, 6);
+  assert.equal(off.deviceData([o.id]).lesson_answers[o.id].length, 6);
+  o.izpad = null;
+  await off.posljiPrve(o.api, o.id, kdo);
+  assert.deepEqual(o.vrsta(), []);
+});
+
 test("AUDIT-330: dan odgovora velja do 8 dni nazaj in 1 dan naprej, sicer danes", () => {
   const zdaj = Date.parse("2026-12-24T12:00:00Z");
   for (const [dan, prav] of [["2026-12-23", "2026-12-23"], ["2026-12-16", "2026-12-16"], ["2026-12-25", "2026-12-25"], ["2026-12-15", "2026-12-24"], ["2026-12-26", "2026-12-24"], ["2026-12-2x", "2026-12-24"], [undefined, "2026-12-24"], [20261224, "2026-12-24"], [["2026-12-23"], "2026-12-24"]])
     assert.equal(danOdgovora(dan, zdaj), prav, String(dan));
+  // Ob novem letu neobstoječ mesec ali dan po abecedi pade v rok, a ne velja.
+  const jan = Date.parse("2027-01-03T12:00:00Z");
+  for (const dan of ["2026-13-00", "2026-99-99", "2026-12-32"]) assert.equal(danOdgovora(dan, jan), "2027-01-03", dan);
+  assert.equal(danOdgovora("2026-12-31", jan), "2026-12-31");
 });
 
 test("AUDIT-330: učbenik v brskalniku, prvi dve zahtevi padeta s 503 (prijava ChatGPT)", { skip, timeout: 120000 }, async () => {

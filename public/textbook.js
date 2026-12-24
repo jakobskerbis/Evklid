@@ -904,13 +904,13 @@ async function renderLesson(topicId, name = "", y = 0) {
   $("#tb-upgrade")?.addEventListener("click", () => document.querySelector("#account-tab")?.click());
   // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost);
   // nepotrjeni prejšnji odgovori gredo znova (AUDIT-330).
-  if (ctx.getStudent()?.id) posljiPrve(ctx.api, ctx.getStudent().id);
+  if (ctx.getStudent()?.id) posljiPrve(ctx.api, ctx.getStudent().id, () => ctx.getStudent()?.id);
   const answered = new Set();
   const sendFirst = (qi, body) => {
     const sid = ctx.getStudent()?.id;
     if (sid && !answered.has(qi)) {
       answered.add(qi);
-      prviOdgovor(ctx.api, sid, L.id, qi, body);
+      prviOdgovor(ctx.api, sid, L.id, qi, body, () => ctx.getStudent()?.id);
     }
   };
   // Formule, risbe, »Razloži drugače« in »Preveri se« v delu lekcije: ob odprtju v vsem izrisanem, nato v vsakem

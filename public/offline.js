@@ -135,9 +135,9 @@ export async function refreshPack(api, sid, pathKey, { force = false } = {}) {
 }
 
 // Pošlje odgovore iz vrste. Vrne { synced, correct, xp } ali null, če ni česa poslati.
-export async function syncOffline(api, sid) {
-  const [out] = await Promise.all([posljiVaje(api, sid), posljiPrve(api, sid)]);
-  return out;
+export function syncOffline(api, sid, kdo) {
+  posljiPrve(api, sid, kdo); // na prve odgovore v učbeniku vaje ne čakajo
+  return posljiVaje(api, sid);
 }
 async function posljiVaje(api, sid) {
   const queue = read(QUEUE(sid), []);
@@ -157,50 +157,56 @@ const PRVI = (sid) => `evklid.offline.prvi.${sid}`;
 const PRVI_DNI = 7;
 const PRVI_ZNOVA = [5e3, 30e3, 120e3, 600e3]; // ponovitve ob kratkem izpadu strežnika, ko dogodka »online« ni
 const prviTece = new Map(); // profil → pošiljanje v teku
-const prviZnova = new Map(); // profil → { timer, n }
+const prviZnova = new Map(); // profil → časovnik ponovitve
 const danes = (zamik = 0) => new Date(Date.now() - zamik * DAY).toISOString().slice(0, 10);
 const prvi = (sid) => {
   const list = read(PRVI(sid), []);
-  return Array.isArray(list) ? list : [];
+  return Array.isArray(list) ? list.filter((x) => typeof x?.topic === "string" && typeof x.dan === "string") : [];
 };
 const istiPrvi = (a, b) => a.topic === b.topic && a.q === b.q && a.dan === b.dan;
 const prviKlic = (api, sid, x) => api(`/api/students/${sid}/lesson-check`, { method: "POST", body: x, ozadje: true });
-export function prviOdgovor(api, sid, topic, q, odgovor) {
+// kdo: () → id odprtega profila; za drug profil se v ozadju ne pošilja (strežnik bi ga odprl na tej napravi).
+export function prviOdgovor(api, sid, topic, q, odgovor, kdo) {
   const x = { ...odgovor, topic, q, dan: danes() };
   const list = prvi(sid);
   // Brez prostora na napravi: pošlji enkrat, kot prej.
   if (!list.some((y) => istiPrvi(x, y)) && !write(PRVI(sid), [...list, x])) return prviKlic(api, sid, x).catch(() => {});
-  return posljiPrve(api, sid);
+  return posljiPrve(api, sid, kdo);
 }
-export function posljiPrve(api, sid) {
+export function posljiPrve(api, sid, kdo, n = 0) {
   const id = String(sid);
   if (!prvi(id).length) return Promise.resolve();
   if (!prviTece.has(id)) {
-    clearTimeout(prviZnova.get(id)?.timer);
-    prviTece.set(id, poskusiPrve(api, id).finally(() => prviTece.delete(id)));
+    clearTimeout(prviZnova.get(id));
+    prviTece.set(id, poskusiPrve(api, id, () => !kdo || String(kdo()) === id, kdo, n).finally(() => prviTece.delete(id)));
   }
   return prviTece.get(id);
 }
-async function poskusiPrve(api, id) {
+async function poskusiPrve(api, id, odprt, kdo, n) {
   const poslani = [];
-  for (let x; (x = prvi(id).find((y) => !poslani.some((z) => istiPrvi(y, z)))); ) {
+  let znova = true;
+  for (let x; odprt() && (x = prvi(id).find((y) => !poslani.some((z) => istiPrvi(y, z)))); ) {
     poslani.push(x);
     if (x.dan >= danes(PRVI_DNI)) {
       try {
         await prviKlic(api, id, x);
       } catch (e) {
-        if (!e?.status) break; // ni povezave ali strežnika: drugi počakajo
-        // Dokončna zavrnitev (npr. vprašanja ni več) gre iz vrste; prijava, omejitev hitrosti in napaka strežnika počakajo.
-        if (e.status >= 500 || [401, 408, 429].includes(e.status)) continue;
+        // Iz vrste gre samo dokončna zavrnitev: vprašanja ali profila ni (400, 404). Profil, odprt drugje (409) ali zaklenjen
+        // (423), in prijava (401, 403) počakajo na naslednje odprtje, brez samodejnih ponovitev.
+        const s = e?.status;
+        if (s >= 500) continue;
+        if (![400, 404].includes(s)) {
+          znova = !s || s === 408 || s === 429;
+          break;
+        }
       }
     }
     const ostali = prvi(id).filter((y) => !istiPrvi(x, y));
     if (ostali.length) write(PRVI(id), ostali);
     else localStorage.removeItem(PRVI(id));
   }
-  const n = prvi(id).length ? prviZnova.get(id)?.n || 0 : -1;
-  if (n < 0 || n >= PRVI_ZNOVA.length) return void prviZnova.delete(id); // sicer ob vrnitvi povezave ali odprtju lekcije
-  prviZnova.set(id, { n: n + 1, timer: setTimeout(() => posljiPrve(api, id), PRVI_ZNOVA[n]) });
+  // Pozneje ob vrnitvi povezave, odprtju profila ali lekcije in ob naslednjem odgovoru.
+  if (znova && n < PRVI_ZNOVA.length && prvi(id).length) prviZnova.set(id, setTimeout(() => odprt() && posljiPrve(api, id, kdo, n + 1), PRVI_ZNOVA[n]));
 }
 
 // Pred odjavo (public/account.js) pošlje čakajoče odgovore vseh profilov na tej napravi, ker jih clearPrivate izbriše. Napaka
@@ -216,7 +222,8 @@ export async function odgovoriPredOdjavo(api, preskoceni, rok = 6000) {
   const ids = [...vsi];
   let n = 0;
   const send = (async () => {
-    for (const id of ids) n += (await syncOffline(api, id).catch(() => null))?.skipped || 0;
+    for (const id of ids) n += (await posljiVaje(api, id).catch(() => null))?.skipped || 0;
+    for (const id of ids) await posljiPrve(api, id);
   })();
   if (ids.length) await Promise.race([send, new Promise((r) => setTimeout(r, rok))]);
   if (n) preskoceni(n);
@@ -345,13 +352,13 @@ export function offlineBootApi(url, opts = {}) {
 // zgodovina skenerja, neposlani odgovori, kalkulatorja, zapisi postopka pri nalogah, meritve v laboratoriju in začete pole.
 export function deviceData(ids = []) {
   const own = new Set(ids.map(String));
-  const out = { scanner_history: {}, offline_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {}, exam_sims: {} };
+  const out = { scanner_history: {}, offline_answers: {}, lesson_answers: {}, calculator: {}, task_work: {}, lab_measurements: {}, lab_matura: {}, exam_sims: {} };
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      const m = /^evklid\.(scan|offline\.queue|graph|sci)\.(.+)$/.exec(k);
+      const m = /^evklid\.(scan|offline\.queue|offline\.prvi|graph|sci)\.(.+)$/.exec(k);
       if (m && own.has(m[2])) {
-        const box = { scan: "scanner_history", "offline.queue": "offline_answers" }[m[1]];
+        const box = { scan: "scanner_history", "offline.queue": "offline_answers", "offline.prvi": "lesson_answers" }[m[1]];
         if (box) out[box][m[2]] = read(k, []);
         else (out.calculator[m[2]] ||= {})[m[1]] = read(k, null);
       }

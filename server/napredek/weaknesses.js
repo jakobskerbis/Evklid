@@ -273,7 +273,8 @@ export function recordUstno(db, studentId, sejaId, rezultati = []) {
 // Dan odgovora, ki ga pošlje aplikacija (odgovor lahko čaka na povezavo do 7 dni, AUDIT-330); brez njega ali zunaj roka danes.
 export function danOdgovora(dan, zdaj = Date.now()) {
   const d = (n) => new Date(zdaj + n * 86400000).toISOString().slice(0, 10);
-  return typeof dan === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dan) && dan >= d(-8) && dan <= d(1) ? dan : d(0);
+  for (let n = -8; n <= 1; n++) if (dan === d(n)) return dan; // samo pravi datumi (ne »2026-13-01«)
+  return d(0);
 }
 export function mountSkillChecks(app, store, { loadStudent }) {
   const db = store.db;
