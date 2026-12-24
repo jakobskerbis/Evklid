@@ -2,6 +2,7 @@
 // hitrost, pospesek, newton2 in energija v fiz.js so imeli na kaki ravni samo eno obliko naloge; tu dobijo poleg njih
 // še »…-oblike« z drugačnimi nalogami iste teme in ravni. Račun izvede koda; rešitev ga prikaže, preverita pa ga
 // lesson-math in SymPy (status generatorjev).
+import { verbOf } from "../rng.js";
 import { stevilo, izberi, tx, eqs, qty, dat, res, G, G_TEX } from "./oblike-pomocniki.js";
 
 const lvl = (l) => Math.min(3, Math.max(1, l || 1));
@@ -471,7 +472,7 @@ const NEWTON2 = {
         given: [dat("m", m, "kg"), dat("F", F, "N"), dat("t", t, "s")],
         find: ["v"],
         formula: ["a = \\dfrac{F}{m}", "v = a \\cdot t"],
-        solution: `$a = \\dfrac{${qty(F, "N")}}{${qty(m, "kg")}} = ${qty(tx(F / m, 4), "m/s^2")}$\n${eqs("v", "a \\cdot t", `${qty(tx(F / m, 4), "m/s^2")} \\cdot ${qty(t, "s")}`, res(v, 1, "m/s"))}`,
+        solution: `$a = \\dfrac{${qty(F, "N")}}{${qty(m, "kg")}} = ${qty(tx(F / m, 4), "m/s^2")}$\n${eqs("v", "a \\cdot t", `\\dfrac{${qty(F, "N")}}{${qty(m, "kg")}} \\cdot ${qty(t, "s")}`, res(v, 1, "m/s"))}`,
       });
     },
   ],
@@ -494,7 +495,7 @@ const NEWTON2 = {
         given: [dat("m", m, "kg"), dat("v", v, "m/s"), dat("t", t, "s")],
         find: ["F"],
         formula: ["a = \\dfrac{v}{t}", "F = m \\cdot a"],
-        solution: `$a = \\dfrac{${qty(v, "m/s")}}{${qty(t, "s")}} = ${qty(tx(v / t, 4), "m/s^2")}$\n${eqs("F", "m \\cdot a", `${qty(m, "kg")} \\cdot ${qty(tx(v / t, 4), "m/s^2")}`, res(F, 0, "N"))}`,
+        solution: `$a = \\dfrac{${qty(v, "m/s")}}{${qty(t, "s")}} = ${qty(tx(v / t, 4), "m/s^2")}$\n${eqs("F", "m \\cdot a", `${qty(m, "kg")} \\cdot \\dfrac{${qty(v, "m/s")}}{${qty(t, "s")}}`, res(F, 0, "N"))}`,
       });
     },
     (r) => {
@@ -757,7 +758,7 @@ const MOC = {
       const t = r.pick([2, 3, 4, 5, 8, 10]);
       const E = (P * t) / 1000;
       return stevilo({
-        text: `Električni grelnik z močjo $${P}\\ \\mathrm{W}$ deluje $${t}$ ur. Koliko kilovatnih ur ($\\mathrm{kWh}$) električne energije porabi?`,
+        text: `Električni grelnik z močjo $${P}\\ \\mathrm{W}$ deluje $${t}$ ${verbOf(t, "uro", "uri", "ure", "ur")}. Koliko kilovatnih ur ($\\mathrm{kWh}$) električne energije porabi?`,
         value: E,
         unit: "kWh",
         decimals: 2,

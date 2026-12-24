@@ -90,6 +90,29 @@ se podatki ali zahtevana natančnost lahko spremenili pri `dod-kem-ss-1-topnost-
 `dod-fiz-ss-plinska-enacba`; samo besedilo pri `tek-delo-hitrost`, `tek-fiz-graf-gibanja`, `exi-mat-solids`, `exi-mat-gst`,
 `dod-kem-ss-plini`, `tek-fiz-plin`, `tek-fiz-energija-izkoristek`, `dod-mat-os-kocka-kvader`, `mat-ss4-matura-bernoulli`
 in nalogah o oblikah energije.
+Isti dan se je zaradi oblike ob številu (AUDIT-318) pri 69 generatorjih spremenilo samo besedilo; podatki in odgovori so
+isti, v javnem delu je osveženih 12 odtisov računskih nalog. Popravek zadnjih korakov rešitve (AUDIT-312) besedila in
+odgovora ne spremeni. Generatorji z novim besedilom:
+`bio-dna`, `bio-piramida`, `bio-populacije`, `deljivost`, `dod-fiz-ss-gravitacija`, `dod-fiz-ss-krozenje`,
+`dod-fiz-ss-razpolovni-cas`, `dod-fiz-ss-transformator`, `dod-fiz-ss-zvok-jakost`, `dod-kem-ss-4-organska-ponovitev`,
+`dod-kem-ss-4-splosna-ponovitev`, `dod-kem-ss-galvanski-cleni-in-elektroliza`,
+`dod-kem-ss-ogljikovi-hidrati-lipidi-beljakovine`, `dod-kem-ss-ogljikovodiki`, `dod-mat-os-aritmeticna-sredina`,
+`dod-mat-os-enacbe-besedilne`, `dod-mat-os-geometrijski-pojmi`, `dod-mat-os-kombinatorika`, `dod-mat-os-krog-kroznica`,
+`dod-mat-os-racunanje-s-koti`, `dod-mat-os-razmerje`, `dod-mat-os-ulomek-del-celote`, `dod-mat-os-ulomki-besedilne`,
+`dod-mat-os-veckratniki-delitelji`, `dod-mat-os-velika-stevila`, `dod-mat-ss12-deljivost`,
+`dod-mat-ss12-kvadratna-funkcija`, `dod-mat-ss12-podatki`, `dod-mat-ss12-sistemi`,
+`dod-mat-ss34-elipsa-hiperbola-parabola`, `dod-mat-ss34-kombinatorika`, `dod-mat-ss34-mesane-maturitetne-naloge`,
+`dod-mat-ss34-obrestni-racun`, `dod-os-alkani-alkeni-alkini`, `dod-os-beljakovine`, `dod-os-elektricni-tok-napetost`,
+`dod-os-mascobe`, `dod-os-nafta-zemeljski-plin`, `dod-os-nebo-in-osoncje`, `energija-druge`, `ex-binomial`,
+`exi-bio-biotech-calc`, `exi-fiz-electric-power`, `exi-mat-3d-plane`, `gim-kombinatorika-dop`,
+`mat-ss4-matura-pogojna-verjetnost`, `mat-ss4-matura-verjetnost`, `nsd-nsv`, `odstotki`, `odstotki-druge`,
+`ogljikovi-hidrati-druge`, `tek-bijekcije`, `tek-diofant-os`, `tek-dirichlet-os`, `tek-fermi`, `tek-fiz-elektrika-dom`,
+`tek-fiz-gravitacija`, `tek-grafi`, `tek-igre-vzigalice`, `tek-kem-redoks`, `tek-poti-liki`, `tek-prestevanje`,
+`tek-razporeditve`, `uni-binomska`, `uni-kombinatorika`, `uni-razpad`, `vrz-em-valovanje`, `vrz-proznost` in `vrz-zvezde`.
+23. 12. 2026 (AUDIT-320) se je spremenil sprejeti odgovor pri `odstotki` in `mat-ss4-matura-anuitete` (natančna polovica centa se
+zaokroži navzgor, redka semena) ter podatki in odgovor pri `telesa-druge` (piramida 20, 24, 26 namesto 10, 24, 26).
+Pri `odstotki` ima vrsta »Koliko je p % od c« ob necelih centih še novo besedilo (»Rezultat zaokroži na cente.«, AUDIT-279). V javnem delu
+ni nobene take naloge, zato odtisov ni bilo treba osvežiti; skriti del pred meritvijo primerjaj kot zgoraj.
 
 ## Pravila za meritev inštruktorja (pred prvo meritvijo)
 
