@@ -77,7 +77,7 @@ once (deduped by engine + opts) with the topics it belongs to; a new experiment 
 
 ## Fotografski prikaz (photo view; j, 2026-11-10: »fotorealističen videz in fizikalna točnost«)
 
-Eight experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`), **on by default for everyone** (j, 2026-11-24:
+Thirteen experiments so far (`lab-titracija`, `lab-dokaz`, `lab-ohm`, `lab-ph`, `lab-plamenska`, `lab-co2`, `lab-prevodnost`, `lab-kovine`, `lab-galvanski`, `lab-slina`, `lab-energija`, `lab-hitrost`, `lab-elektroliza`), **on by default for everyone** (j, 2026-11-24:
 »vklopi vsem«, »dokončaj vse poskuse«; the others follow, chemistry first). The experiment models (`lab-model*.js`) are untouched: level,
 colour, wiring and readings still come from the model and are laid over pre-rendered layers. Switch: the button
 »Fotografski prikaz« (`sim.lab.foto`, camera icon, `.lab-foto-gumb`) at the top of the experiment's controls, not over the
@@ -93,7 +93,13 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `scripts/lab-foto/prizor_plamenska.py` | scene of `lab-plamenska` |
 | `scripts/lab-foto/prizor_co2.py` | scene of `lab-co2` |
 | `scripts/lab-foto/prizor_kovine.py` | scene of `lab-kovine` |
+| `scripts/lab-foto/prizor_galvanski.py` | scene of `lab-galvanski` (own crocodile clip `sponka`, C² cable spline `zlepek` with a checked bend radius) |
 | `scripts/lab-foto/prizor_ph.py` | scene of `lab-ph` (one file per experiment from now on, registered in `PRIZORI` with one line; `paket.py` packs every `prizor_*.py`) |
+| `scripts/lab-foto/prizor_slina.py` | scene of `lab-slina` (two cameras: tubes in the baths, close-up of the spot plate) |
+| `scripts/lab-foto/prizor_energija.py` | scene of `lab-energija` (bench view and a vertical view into the calorimeter with one id value per grain) |
+| `scripts/lab-foto/prizor_hitrost.py` | scene of `lab-hitrost` (marble on the balance, »disappearing cross«, peroxide flask in the view of `prizor_kovine.py`; marble chips with one id value each) |
+| `scripts/lab-foto/prizor_pena.py` | foam (thousands of thin-film bubbles in front of a white core), foam that ran over the rim, cotton wool with fibres; used by `prizor_hitrost.py` |
+| `scripts/lab-foto/prizor_elektroliza.py` | scene of `lab-elektroliza` (Hofmann apparatus as one glass body by boolean operations, supply 0–12 V, ammeter, leads for both polarities) |
 | `scripts/lab-foto/bpy_zagon.py` | runs `lab_izris.py` with the Python module `bpy` instead of the `blender` program (`python bpy_zagon.py -- <poskus> <dir> …`, same arguments; previews on machines without Blender) |
 | `scripts/lab-foto/lab_izris.py` | `blender -b --factory-startup --python scripts/lab-foto/lab_izris.py -- <poskus> <dir> [--vzorci 512] [--merilo 3] [--naprava OPTIX\|CUDA\|CPU]` → one PNG per layer + `meta.json`; a rerun skips finished layers |
 | `scripts/lab-foto/optimiziraj.py` | PNG → `public/sim/foto/<poskus>/<layer>@{1,2,3}x.{webp,avif}` + trimmed `meta.json` (Pillow ≥ 11.3). Source PNGs never go into the repo |
@@ -104,7 +110,12 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-co2.js` | `risiCo2`, `OKNA_CO2`, `BARVE_TEKOCIN`, `visinaPene`, `meriloKupcka` for `lab-co2` |
 | `scripts/lab-foto/prizor_prevodnost.py`, `public/sim/foto-prevodnost.js` | scene and overlay of `lab-prevodnost` (one file each per experiment from now on; registered with one line in `PRIZORI`, `paket.py` packs every `prizor_*.py`) |
 | `public/sim/foto-kovine.js` | `risiKovine`, `OKNA_KOVINE`, `prikazKovine`, `F0` for `lab-kovine` |
-| `test/laboratorij/lab-foto.test.js` | switch off by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
+| `public/sim/foto-galvanski.js` | `risiGalvanski`, `osveziGalvanski` (readings only), `OKNA_GALVANSKI`, `vodnikiGalvanski`, `elektrodaSloj`, `siceVrsta` for `lab-galvanski` |
+| `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
+| `public/sim/foto-energija.js` | `risiEnergijo`, `posodobiEnergijo` (reading and thermometer column only), `OKNA_ENERGIJA`, `najblizjaGladina`, `delezZrnc`, `srednjiSloj`, `kupcekSloj` for `lab-energija` |
+| `public/sim/foto-hitrost.js` | `risiMarmor`, `risiTiosulfat`, `risiPeroksid`, `posodobiHitrost` (display readings only), `prikazMarmorja`, `OKNA_HITROST` for `lab-hitrost` (Mg + HCl uses `risiKovine`) |
+| `public/sim/foto-elektroliza.js` | `risiElektrolizo`, `posodobiElektrolizo` (display readings only), `gladinaCevi`, `gladinaRezervoarja`, `vodnikiElektrolize`, `OKNA_ELEKTROLIZA` for `lab-elektroliza` |
+| `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 
 If any layer fails to load, the experiment falls back to the drawing (`Oder.napaka`) until the photo view is switched on again.
 LCD digits are sized to the display with `velikostStevilk`, crops get a soft edge with `Oder.mehko`.
@@ -266,6 +277,85 @@ floats in reality); shavings (»ostružki« for Mg granules in the engine) are s
 not per metal; the coating is a uniform colour (no copper sponge or silver needles as in the drawing's magnifier); the
 syringe scale in the magnifier at 0–4 mL ignores the barrel's end wall; the stopper's holes and the clamp's screw are
 not modelled; no balance on the bench (the balance and stopwatch are the LCDs under the picture, as in the drawing).
+
+`lab-galvanski` (window 400 × 346 at 1,1 units/mm as the drawing, camera 28°): two low beakers 100 mL (ISO 3819, Ø 50 × 70 mm, wall
+1,2 mm; `CASA100`) 95 mm apart, level 39 mm above the inner bottom (the drawing's 4,1 cm above the bench); strips 15 × 90 × 1 mm (size from the
+drawing, thickness ocena) standing on the bottom and leaning on the back rim (25,6°); salt bridge = filter-paper strip 10 × 0,3 mm (wet or dry)
+or agar U-tube Ø 8 mm (ocena); voltmeter and ammeter = the multimeter of `lab-ohm` on its rear stand (45°), the dial on 2/20 V and 20/200 mA; load
+on an 80 × 44 × 12 mm base: resistor 0,5 W 9,0 × Ø 3,3 mm (as `lab-ohm`) with IEC 60062 bands, 5 mm LED or a Ø 24 × 30 mm motor with a fan (ocena); 50 mm
+crocodile clips (ocena), leads Ø 3 mm as clamped cubic splines with a bend radius ≥ 13 mm (in `meta.vodniki`, tested). The right electrode
+is the left one's layer shifted by `premikD` (same position in the beaker, orthographic camera). From the model only: metal and oxide film
+(polished or not: twelve layers), solution colour `barvaRaztopine(c, 5 cm)` at Lref = 50 mm, bridge, wiring, dial positions, both readings
+(refreshed every 0,3 s together with the meters below: one reading for both), LED light (`svetlostLed`: opacity ∝ √I, full at 2 mA) and motor, Mg bubbles, and the deposited metal (`dep`: white rough layer × `PREVLEKA` colour on
+the immersed part, opacity 0,92·dep). The colour in front of the electrode and the bridge uses its own thickness layers (`el-pot`,
+`pot-trak`, `pot-ucev`): length of the last ray segment from the liquid boundary to the object, with refraction, so the metal is tinted
+less near the surface and near the front wall. Polarity: V is on the red electrode, COM on the black one; the current from the red electrode enters the
+ammeter at mA and leaves at COM, so both readings have the same sign (`vodnikiGalvanski`, tested for every bridge, load and polarity).
+Metal colours: F0 of Fe, Pb, Cu, Ag from physicallybased.info; Mg and Zn ocena; oxide films ocena from photos of school strips. FeSO₄ 1 mol/L is a more saturated
+green than real pale green solutions because the photo keeps the model's absorptivities (ocena in the model).
+Simplifications: the solution colour behind the objects ignores refraction (straight rays); all solutions share n = 1,333; the strips cast no shadow (the soft
+studio light gives none measurable); the glass reflection in front of electrode and bridge is a separate layer (`odsev`), not traced with them; the deposit
+is an even colour without crystals; the two clips on one strip do not touch; leads hang as elastic curves, their weight is not computed; bubbles are drawn.
+Samples: 128 (el-Zn, U-tube, base plate and one lead 256, other load leads 96, voltmeter leads 64), denoised, 3×.
+
+`lab-slina` (photo 400 × 313 with two caption lines below, taller than the 400 × 238 drawing, so the engine swaps the viewBox; window »slina« 400 × 182 at
+0,9 units/mm, camera 33°; window »ploscica« 400 × 88 at 1,7 units/mm = 1,9×, camera 60°, the same bench just in front of the
+upper window). The spot plate is the result, so it has its own close-up: every well is exactly under its tube (beakers 58 mm apart,
+wells 58 · 0,9/1,7 = 30,7 mm apart) and one label between the windows serves both; the drops are
+~21 px and the labels 11 px on a 390 px phone. Real dimensions: test tube 16 × 160 mm with 5 mL starch, 6 mL after the saliva
+(hemisphere + cylinder), leaning on the rim of a low beaker 100 mL (ISO 3819, Ø 50 × 70 mm, `CASA100`) with water to 50 mm, so
+all the starch is below the bath level; ice cubes n = 1,31 floating in the 0 °C bath (0,917 of the volume below the surface); well Ø 21 × 7 mm (Flinn Scientific, Spot Plates
+Porcelain), 0,6 mL per well (estimate; spherical cap + meniscus); plate outline, one row of six wells (catalogue plates have
+2 × 3 or 3 × 4), thin alcohol thermometer Ø 4,6 × 140 mm (0,8 mm/°C), 50 mL amber dropper bottle, 1 mL pipette and stopwatch are
+estimates. From the model only: bath temperatures `EPRUVETE[].T` (thermometer columns; boiled saliva and the control are at 37 °C),
+turbidity from the remaining starch `S` of each tube, drop colour `JOD_STOPNJE` of the last sample (plain iodine before the first
+one) and the time on the stopwatch. Turbidity: the tubes are rendered with 0, 1 and 5 % starch (real volume scattering,
+12 bounces, 96 samples per pixel, the other layers 128; μs = 0,13 mm⁻¹ per 1 %, g = 0,6, estimates) and cross-faded per tube by 1 − e^(−μs·S·d), so the 37 °C tube clears first.
+Drop colour: Beer–Lambert on the thickness layer of the drops (Lref = half the depth, light goes in and out), reflections of the lamps are a separate
+`screen` layer. The dark silicone mat makes turbidity visible. Simplifications: scattering proportional to starch (dextrins still
+scatter a little); the tube does not get darker or yellower from saliva; the level does not fall when samples are taken (~0,05 mL each);
+the plate shows only the last sample, a real one would be refilled or rinsed; hot plate/water bath heating is not shown, the baths
+stay at their temperature. The thermometers and tubes look bent at the water line because of real refraction.
+
+`lab-energija` (window 400 × 300 at 1 unit/mm vertically, 1,022 horizontally, camera 12°; window »vrh« 132 × 132 at 1,45 units/mm, camera
+straight down into the calorimeter without its lid). Real dimensions: glass beaker 400 mL (Ø 79,6 × 110 mm, inner Ø 76 mm as `KALORIMETRI`),
+measuring cylinder 100 mL (~250 mm high, inner Ø 27 mm), Mg ribbon 3 × 0,2 mm (0,3 g = 288 mm). Estimates: polystyrene cup
+Ø 76–88 × 95 mm in a low glass dish, weighing boat 74 × 52 × 8 mm, glass thermometer (1,6 mm/°C; the column shows above the polystyrene
+lid from 11 °C, the coldest run, 10 g NH₄NO₃, stays above that), hand-held digital thermometer, grain sizes (NaOH pellet 0,15 g, NH₄NO₃ prill
+Ø 3,4 mm, CaCl₂ Ø 4 mm) and bulk densities; a pile on the boat has the volume of its mass, a 27° slope and rests on the walls. The probe ends
+2 mm and the thermometer bulb 3 mm above the bottom, so both reach into 25 mL (5,5 mm deep in the beaker); the 13 mm bulb is covered completely
+only from ~75 mL. From the model only: vessel, lid, thermometer, reading (display, or column and magnifier; the column includes the fixed error of the
+thermometer, the reading below it also the random one and rounding to 0,5 °C, so they agree within 0,35 °C), level in the glass beaker (nearest of 25, 37, 50, 62, 75,
+100 mL, 1 mL is 0,22 mm, so ≤ 2,8 mm off; above 100 mL in a long titration the 100 mL picture stays), what is still on the boat, undissolved mass and
+bubble intensity. The solid at the bottom is rendered for 10 g (Mg 0,3 g) with an id layer (background brighter than any id, so a hidden grain
+leaves no rim); a threshold shows as many whole grains as there is undissolved mass, the ribbon shortens from its outer end. Camera straight down and
+orthographic: a flat surface does not shift the picture of the bottom. Neighbouring layers overlap by 10 units and are cross-faded; the bench beside the
+glass beaker is a separate layer, because its shadow differs from that of the cup. Simplifications: grains disappear one by one instead of
+shrinking; Mg powder is drawn as 0,6 mm clumps; no swirl, streaks or fog; the cylinder holds 50 mL and is empty after pouring; the level in
+the polystyrene cup is seen only from above, always as with 100 mL, and with the steel probe also when the glass thermometer is chosen; the level in the burette is above
+the picture; without the lid the thermometer and the stirrer stand by themselves; the solution stays colourless; the bubbles are drawn. Samples: 96, denoised, 3×.
+
+`lab-hitrost` (four parts, one picture each). Marble: window 400 × 300 at 1 unit/mm, camera 8°, flask 100 mL on the 0,01 g balance and the
+stopwatch of `lab-co2`; window »dnoM« 200 × 92 at 3,2 units/mm shows the bottom of the flask. Thiosulfate: 400 × 300, camera 14°, flask on an A6
+sheet with a black cross (arms 100 × 8 mm, estimate; they reach out from under the flask), 10 mL cylinder with the acid; window »kriz« 150 × 150 at 1,75 units/mm, camera straight down
+through the neck. Mg + HCl: the layers of `lab-kovine`, nothing new. Peroxide: stand, syringe, plunger and magnifier of `lab-kovine`, over them the flask with 25 mL
+and the catalyst (same view and scale; its crop ends before the syringe scale). From the model only: mass and time on the displays, number and size of the chips, foam,
+bubbles, turbidity, plunger position. Marble is rendered for 5 g (2 chips of 12 mm, 14 of 6 mm, 114 of 3 mm, or a pile of powder with 50 % packing) with an id layer; a smaller starting mass
+shows fewer chips, and during the reaction all chips shrink by (m/m₀)^(1/3), as the area ∝ (m/m₀)^(2/3) in the model. Turbidity is a pale yellow-white layer with opacity
+1 − v^(L/L₀): v is the visibility of the cross from the model (`vidnost()`), L the light path in that pixel from the thickness layer, L₀ the depth above the cross, so the cross
+disappears exactly when the model says so and the view from the side is turbid a little earlier. Foam bubbles are 0,7–5 mm wide films, clear in front and white at the side; foam over the rim (layer »m-prelito«) runs over the pan onto the housing of the balance; the part on the housing is not weighed (the model takes off a fixed mass). Two black cards beside the flask, visible only through glass, give it dark edges (not in the peroxide views, which must match `lab-kovine`, nor from above). The corners of the sheet are slightly raised. With marble powder the acid is milky while it reacts fast (`motnostPrahu`, estimate). Estimates: foam bubble sizes, the path of the spilled foam, catalyst grain sizes, liver pieces, colour with KI (pale yellow), KI crystals gone after ~15 s.
+Simplifications: the water bath is not in the picture (a caption says so); chips shrink towards the middle of the pile; chips lie in one layer; the pile of powder stays on the bottom while the acid turns milky, MnO₂ is not stirred up;
+no swirl; bubbles and foam above the peroxide are drawn. Samples: 96, denoised, 3×.
+
+`lab-elektroliza`: window 400 × 458 (as the drawing) at 0,64 units/mm, camera 6°; windows »lupa0/1« 104 × 150 (meniscus of each tube at 34 units/mL, camera
+at the level) and »el0/1« 104 × 92 (electrode, 2,56 units/mm; the left one is the mirrored right one). Dimensions from `HOFMANN`: tube bore Ø 14,1 mm (1 mL = 6,41 mm),
+reservoir 12 cm², level 4 cm above mark 0 after filling; the model counts gas from the closed tap, so mark 0 is right under the shoulder and only a capillary is above it.
+From the model only: levels in both tubes and in the reservoir, liquid colour per arm (universal indicator, Beer–Lambert, Lref = tube bore), chlorine tint, bubbles (number from
+the current density), taps, electrodes, polarity and leads, dial, all readings, CV/CC lamp, result of the gas test. The level is the full picture cut at the height from the
+model plus the strip with the meniscus rendered at 25 mL and moved there; the scale is a separate layer, so it does not move. The student reads the lower edge of the dark band,
+which on the render is 0,95 mm above the lowest point of the meniscus (`VIDNI_ROB`), so the scale is aligned with that edge. The ammeter in the picture and the display below it
+show the same reading. Estimates: glass thickness, length of the reservoir, stoppers, stand, wire. Simplifications: gas up to 0,15 mL is not shown; the colour changes in the whole arm at
+once and has a sharp border in the cross tube; the electrode is seen through the colour of the full tube; bubbles, splint, flame and litmus paper are drawn, bubbles in the tubes enlarged. Samples: 96, denoised, 3×.
 
 ## Experiments
 
@@ -481,10 +571,10 @@ NaCl Cl₂ share > 0,8 at 1 M (less at 0,1 M), ratio > 2,5, pH > 11 / < 4; graph
 Two 100 mL beakers, strips of Mg, Zn, Fe, Pb, Cu, Ag (polish with sandpaper or not), any of six salt solutions (0,001–1 mol/L), salt bridge: none, filter paper with KNO₃ (8 kΩ, ocena), dry paper (5 GΩ), agar U-tube (0,4 kΩ);
 voltmeter 10 MΩ ±(0,5 % + 2), red/black lead on either beaker, load (100 Ω–100 kΩ, red LED, small motor) with ammeter. Model: Nernst with activities a = γ± c (`GAMA`, 25 °C, Robinson & Stokes 1959 app. 8.10 and CRC »Mean activity coefficients«: CuSO₄ 0,74 / 0,41 / 0,150 / 0,0423 at 0,001 / 0,01 / 0,1 / 1 mol/L, ZnSO₄, MgSO₄, AgNO₃; Pb(NO₃)₂ outside 0,1 M and FeSO₄ ocena; log interpolation, γ = 1 at 10⁻⁵ M); `napovedNernst` is the ideal (concentration) prediction, `napovedAktivnost` the activity one; they cancel in a Daniell cell with equal c, a Cu 0,01 | Cu 1 cell gives 0,030 V instead of the ideal 0,059 V, E° at 25 °C with RT/zF at the lab temperature;
 Mg mixed potential −1,55 V vs SHE (Song & Atrens 1999 give ~−1,7 V vs SCE ≈ −1,46 V vs SHE in dilute chloride; school Mg | Cu 1,7–2,0 V; weak c dependence and ±15 mV drift, ocena); oxide film on unpolished metals (ocena); metal in a foreign salt: coated (drifts to the deposited metal's potential, τ 90 s) or undefined (trace ions 10⁻⁶ M, drift);
-internal resistance = bridge + solutions (κ ≈ κ₁·c^0,8, ocena); terminal voltage from (E − U)/Ri = U/R_V + I_load(U); LED exponential (Vf 1,8 V at 20 mA), motor starts at 15 mA (ocena); open input floats ±6 mV.
+internal resistance = bridge + solutions (κ ≈ κ₁·c^0,8, ocena); terminal voltage from (E − U)/Ri = U/R_V + I_load(U); LED exponential (Vf 1,8 V at 20 mA), one-way: its anode »+« is fixed on the side of the right beaker, so it stays dark when the positive pole is on the left; motor starts at 15 mA (ocena); open input floats ±6 mV.
 Table pairs, U, ΔE°; graph U vs ΔE° with y = x (Mg below); graph U (mV) vs lg(c ratio) for concentration cells: ideal Nernst line RT ln10/2F, activity prediction (triangles) and measured points below the line; two conclusion questions (negative pole and series distance; concentration cell).
 Tests: Daniell 1,10 ± 0,01 V (EMF and reading, also at 0,01 | 0,01); ideal Nernst slope 0,0296 ± 0,0005 V (n = 2) and 0,0592 (Ag); with activities Zn 1 | Cu 1→0,001 drops 0,052 ± 0,003 V and Ag 0,0497 ± 0,002 V per decade; Cu 0,01 | Cu 1 = 0,030 ± 0,003 V (γ± uncertainty ~10 %), ideal 0,059; same metal and c < 5 mV; no or dry bridge |U| < 0,01 V (100 seeds × 20 readings);
-swapped leads negative, negative pole is the more reactive metal, U grows with series distance; Mg ≥ 0,5 V below E° prediction, unpolished Zn lower; 1 kΩ load drops U to 0,05–0,3 V and I = E/(Ri + R) ± 2 µA, LED and motor off for Daniell, LED faintly on for Mg | Ag, OL on 2 V;
+swapped leads negative, negative pole is the more reactive metal, U grows with series distance; Mg ≥ 0,5 V below E° prediction, unpolished Zn lower; 1 kΩ load drops U to 0,05–0,3 V and I = E/(Ri + R) ± 2 µA, LED and motor off for Daniell, LED faintly on for Mg | Ag (also with swapped meter leads), dark for Ag | Mg, OL on 2 V;
 Zn in CuSO₄ drifts > 0,9 V towards Cu; voltmeter within spec (500 seeds).
 
 ### `lab-kovine` – metals in acids and salt solutions (KEM-OS-8 kovine; KEM-SS-2 redoks reakcije; KEM-TEK-SS redoks in elektrokemija)

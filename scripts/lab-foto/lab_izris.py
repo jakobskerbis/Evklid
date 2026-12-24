@@ -110,6 +110,8 @@ def main():
     meta = pr["meta"]; meta["sloji"] = {}; meta["merilo"] = merilo; meta["vzorci"] = vzorci; meta["blender"] = bpy.app.version_string
     if "--blend" in a:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(mapa, poskus + ".blend"))
+    sence = [(n, tuple(n.inputs["Color"].default_value)) for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == "BSDF_TRANSPARENT"
+             and any(l.to_node.type == "MIX_SHADER" and l.to_node.inputs[0].links and l.to_node.inputs[0].links[0].from_node.type == "LIGHT_PATH" for l in n.outputs[0].links)]
     for i, s in enumerate(sloji, 1):
         Pg = s["pogled"]; vrsta = s.get("vrsta", "slika")
         x0, y0, x1, y1 = s.get("izrez") or (0, 0, Pg.W, Pg.H)
@@ -129,13 +131,20 @@ def main():
         r.use_border = True; r.use_crop_to_border = True
         r.border_min_x = x0 / Pg.W; r.border_max_x = x1 / Pg.W; r.border_min_y = 1 - y1 / Pg.H; r.border_max_y = 1 - y0 / Pg.H
         if vrsta == "debelina":
-            scene.world = bel; scene.cycles.samples = 16; scene.cycles.use_denoising = False
+            scene.world = crn if s.get("crno") else bel; scene.cycles.samples = 32 if s.get("crno") else 16; scene.cycles.use_denoising = False
             scene.view_settings.view_transform = "Raw"; r.film_transparent = False
         else:
             scene.world = svet; scene.cycles.samples = max(16, int(vzorci * s.get("vzorci", 1.0))); scene.cycles.use_denoising = True
             scene.view_settings.view_transform = "Standard"; r.film_transparent = vrsta == "prosojno"
+        scene.cycles.volume_bounces = s.get("odbojiProstornine", 0)   # večkratno sipanje v motni tekočini (lab-slina)
         # predmet za steklom (kovina v bučki): steklo z lomom brez odboja je na prozornem ozadju prozorno
         scene.cycles.film_transparent_glass = bool(s.get("prozornoSteklo"))
+        scene.cycles.caustics_refractive = scene.cycles.caustics_reflective = s.get("kavstike", True)   # brez: svetloba skozi steklo le po prozornih sencah
+        for n, privzeto in sence:                                          # senčni žarki skozi steklo (prozorne_sence); sloj jih lahko oslabi drugače
+            n.inputs["Color"].default_value = (*[s["prepustnost"]] * 3, 1) if "prepustnost" in s else privzeto
+        for o in bpy.data.objects:                                         # luči brez odseva na gladini in steklu v tem sloju
+            if o.type == "LIGHT":
+                o.visible_glossy = o.visible_transmission = o.name not in s.get("brezOdseva", ())
         r.filepath = pot
         bpy.ops.render.render(write_still=True)
         if s.get("maska"):

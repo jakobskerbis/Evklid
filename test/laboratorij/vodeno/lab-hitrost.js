@@ -15,7 +15,7 @@ export default async () => {
       const m = (x.getAttribute("fill") || "").match(/^rgb\(246 242 214 \/ ([\d.]+)\)$/);
       if (m) return Number(m[1]);
     }
-    return 0;
+    return Number(document.querySelector("svg.lab-foto-on [data-motnost]")?.dataset.motnost || 0); // fotografski prikaz
   };
   const tio = async (V, hitrost) => {
     await izbira("hitrost časa", hitrost);

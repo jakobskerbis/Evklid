@@ -17,6 +17,11 @@ NUJNI = {
     "co2": ["co2"],
     "prevodnost": ["prevodnost"],
     "kovine": ["kovine", "k-bucka", "lupa"],
+    "galvanski": ["galvanski", "debelina", "vm-2"],
+    "slina": ["slina"],
+    "energija": ["energija", "vrh-stiropor"],
+    "hitrost": ["marmor"],
+    "elektroliza": ["hofmann", "lupa-prazna"],
 }
 
 

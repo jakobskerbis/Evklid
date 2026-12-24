@@ -849,6 +849,15 @@ a.ref-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
   .demo.lab:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-meters:has(> :nth-child(4)):not(:has(> :nth-child(5))) .lab-lcd-val { font-size: 0.92rem; letter-spacing: 0; }
   .demo.lab:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-meters:has(> :nth-child(4)):not(:has(> :nth-child(5))) .lab-lcd-unit { font-size: 0.72rem; }
   .demo.lab:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-meters:has(> :nth-child(4)):not(:has(> :nth-child(5))) .lab-lcd-note { grid-area: 2 / 1; align-self: start; font-size: 0.64rem; line-height: 1.15; min-height: 0; -webkit-line-clamp: 3; } /* »porcelanska skodelica s pokrovčkom« (ohlajanje) ima v ~66 px tri vrstice */
+  /* elektroliza ima sedem merilnikov: 4 + 3 v dveh nizkih vrstah namesto 3 + 3 + 1, prihranjeno višino dobi pokončna slika aparata */
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-meters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd { padding: 3px 4px; gap: 1px; justify-content: flex-start; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage svg.demo-svg:not(.lab-foto-on) { margin-inline: 0 auto; } /* desna povečava meniska ne gre pod gumba zgoraj desno */
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd-name { font-size: 0.66rem; white-space: normal; text-overflow: clip; line-height: 1.1; hyphens: manual; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd-screen { min-height: 1.6em; padding: 1px 3px; gap: 2px; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd-val { font-size: 0.86rem; letter-spacing: 0; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd-unit { font-size: 0.68rem; }
+  .demo.lab.demo-lab-elektroliza:not(.lab-odpeto):not(.lab-nizko) .lab-tit-top > .demo-stage .lab-lcd-note { font-size: 0.64rem; line-height: 1.15; min-height: 0; -webkit-line-clamp: 2; }
 }
 }
 /* Telefon ležeče (nizek zaslon): risba levo pripeta in cela vidna, kontrole desno. */
@@ -1176,6 +1185,7 @@ a.ref-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
 /* risba z razredom .lab-bench ima odmik (lab.css): plast nad njo (plamen, mehurčki) mora imeti enakega, sicer se zamakne */
 .lab-ek-risba > .lab-bench + .lab-ek-ov { padding: 14px; }
 @media (max-width: 480px) { .lab-ek-risba > .lab-bench + .lab-ek-ov { padding: 10px; } }
+.demo-svg .lab-foto-mehurcki .lab-ek-bub { stroke: none; } /* rob je v prelivu (foto-hitrost.js) */
 .demo-svg .lab-ek-bubst { stroke: rgb(90 120 145 / 0.55); stroke-width: 0.3; }
 @keyframes lab-ek-up { from { transform: translate(0, 0); opacity: 0.95; } 85% { opacity: 0.95; } to { transform: translate(var(--dx, 0px), var(--d)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .demo-svg .lab-ek-bub { animation: none; transform: translate(0, calc(var(--d) * var(--f))); } }

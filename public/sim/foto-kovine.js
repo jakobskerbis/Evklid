@@ -79,7 +79,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
   const yN = S.pult + 12;
   label(o.g, 6, yN, pos === "casa" ? "čaša 100 mL" : "erlenmajerica 100 mL", "lab-ek-miza", "start");
   // bat je izpadel: opozorilo namesto napisa brizge (3 enote niže bi ga prekrilo)
-  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "tick small");
+  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "lbl small");
   if (!st.ocala) label(o.g, 255, 14, "brez zaščitnih očal", "lab-warn");
   if (st.hitrost > 1) label(o.g, 360, 30, `čas teče ×${st.hitrost}`, "lab-warn small");
   const d = S.merilo50[1] - S.merilo50[0];
@@ -93,7 +93,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.tekocina(ime, `${ime}-debelina`, st.barva, w);
     kovina(o, w, meta, "dno", pos, pk, st, `${ime}-debelina`);
     w.okvir();
-    label(w.zunaj, 75, 13, `kovina, povečano ${Math.round(kd / k)}×`, "lbl small");
+    label(w.zunaj, 75, 13, `kovina, ${Math.round(kd / k)}×`, "lbl small");
     if (st.mehurcki > 0) {
       const [ox, oy, ow, oh] = OKNA_KOVINE.dno, yl = (pos === "casa" ? D.casaDno : D.buckaDno) - visinaIzProstornine(Bm.VodH, st.V) * kd;
       const [xa, xb, yt] = meta.kovina.obseg[`dno-${pos}-${pk.obl}`];
@@ -103,13 +103,13 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     }
   }
   // ---- rob bata, povečano 5× (kamera v višini osi: odčitek brez paralakse)
-  if (st.brizga) {
+  if (st.brizga && !st.batIzpadel) {
     const L = meta.sidra.lupa, ul = meta.brizga.mmNaML * meta.merila.vodoravno.lupa, w = o.okno("lupa");
     o.slika("lupa", w);
-    if (!st.batIzpadel) o.slika("lupa-bat", w);
+    o.slika("lupa-bat", w);
     lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11, OKNA_KOVINE.lupa[2]);
     w.okvir();
-    label(w.zunaj, 230, 12, `rob bata, povečano ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
+    label(w.zunaj, 230, 12, `rob bata, ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
   }
 }
 
@@ -141,7 +141,7 @@ function mehkiRob(o, g, m) {
   return s("g", { mask: `url(#${id})` }, g);
 }
 // Izrez plasti mehurčkov (pravokotnik okna povečave).
-function okvirPlasti(P, x, y, w, hh) {
+export function okvirPlasti(P, x, y, w, hh) {
   const id = `${P.g._uid}-o${x}`;
   P.g._sig.push(`o${x},${y}`);
   s("rect", { x, y, width: w, height: hh, rx: 8 }, s("clipPath", { id }, P.g));
@@ -188,8 +188,8 @@ function kovina(o, g, meta, pre, pos, pk, st, deb) {
   }
 }
 
-// Pena nad gladino (model: prostornina pene v mL): bel pas med gladino in višino, ki ustreza V + pena, ob stenah posode.
-function pena(g, meta, pos, st, S, k, kx) {
+// Obris pene nad gladino (model: prostornina pene v mL): pas med gladino in višino, ki ustreza V + pena, ob stenah posode.
+export function obrisPene(meta, pos, st, S, k, kx) {
   const B = pos === "casa" ? meta.casa : meta.bucka, yD = pos === "casa" ? S.casaDno : S.buckaDno;
   const h0 = visinaIzProstornine(B.VodH, st.V), h1 = Math.min(B.visina - B.dno - 1, visinaIzProstornine(B.VodH, st.V + Math.min(st.pena, 120)));
   const r = (h) => (pos === "casa" ? B.notranjiPolmer : lin(B.polmer, h + B.dno)) * kx;
@@ -199,11 +199,15 @@ function pena(g, meta, pos, st, S, k, kx) {
     L.push(`${(S.os - r(h)).toFixed(2)},${y.toFixed(2)}`);
     R.unshift(`${(S.os + r(h)).toFixed(2)},${y.toFixed(2)}`);
   }
-  s("path", { d: `M${L.join(" L")} L${R.join(" L")} Z`, fill: "rgb(250,252,253)", "fill-opacity": 0.72, class: "lab-ek-foam" }, g);
+  return { d: `M${L.join(" L")} L${R.join(" L")} Z`, h0, h1, yD, r };
+}
+function pena(g, meta, pos, st, S, k, kx) {
+  const { d, h0, h1, yD, r } = obrisPene(meta, pos, st, S, k, kx);
+  s("path", { d, fill: "rgb(250,252,253)", "fill-opacity": 0.72, class: "lab-ek-foam" }, g);
   const n = Math.min(40, Math.round(st.pena));
   for (let i = 0; i < n; i++) {
-    const h = h0 + ((i * 0.377) % 1) * (h1 - h0), w = r(h) * 0.9;
-    s("circle", { cx: S.os - w + ((i * 0.618) % 1) * 2 * w, cy: yD - h * k, r: 0.5 + ((i * 0.29) % 1) * 0.9, class: "lab-ek-foam-b" }, g);
+    const h = h0 + ((i * 0.5698 + 0.3) % 1) * (h1 - h0), w = r(h) * 0.9; // R2-zaporedje: prej so mehurčki ležali na eni črti
+    s("circle", { cx: S.os - w + ((i * 0.7549 + 0.5) % 1) * 2 * w, cy: yD - h * k, r: 0.5 + ((i * 0.29) % 1) * 0.9, class: "lab-ek-foam-b" }, g);
   }
 }
 const lin = (tab, x) => {
