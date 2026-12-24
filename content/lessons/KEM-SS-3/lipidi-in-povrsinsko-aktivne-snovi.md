@@ -228,7 +228,7 @@ $n_1 = \dfrac{m_1}{M_1}$, $n_2 = n_3 = 3 \cdot n_1$, $m = n \cdot M$
 2. Tri estrske vezi, zato $n_2 = 3 \cdot 0{,}100\,\mathrm{mol} = 0{,}300\,\mathrm{mol}$. Enaka je množina mila $n_3$.
 3. Masa $\mathrm{NaOH}$: $m_2 = 0{,}300\,\mathrm{mol} \cdot 40{,}0\,\mathrm{g/mol} = 12{,}0\,\mathrm{g}$.
 4. Masa mila: $m_3 = 0{,}300\,\mathrm{mol} \cdot 304{,}4\,\mathrm{g/mol} \approx 91{,}3\,\mathrm{g}$.
-5. Odgovor: potrebujemo $12{,}0\,\mathrm{g}$ $\mathrm{NaOH}$, nastane $91{,}3\,\mathrm{g}$ mila. Pozor, $\mathrm{NaOH}$ je jedek: delamo z očali in rokavicami.
+5. Odgovor: potrebujemo $12{,}0\,\mathrm{g}$ $\mathrm{NaOH}$, nastane približno $91{,}3\,\mathrm{g}$ mila. Pozor, $\mathrm{NaOH}$ je jedek: delamo z očali in rokavicami.
 
 ### Primer 3: milo, ki ga vzame trda voda
 
@@ -299,7 +299,7 @@ opis: Levo napačna predstava: milo naj bi razrezalo molekule maščobe. Desno p
 |---|---|---|
 | maščoba | 3 | da |
 | vosek | 1 | da |
-| steroidi, vitamini A, D, E, K | 0 | ne |
+| steroidi, vitamini A, D, E, K (nezaestreni) | 0 | ne |
 
 - **Umiljenje** maščobe da glicerol in milo:
 
@@ -318,7 +318,7 @@ $$n_{\mathrm{NaOH}} = 3 \cdot n_{\mathrm{m}}$$
 opis: Štiri poenostavljene zgradbe. 1, maščoba: glicerol s tremi estrskimi vezmi E in tremi repi. 2, vosek: ena estrska vez E med dvema dolgima verigama. 3, steroid: trije šestčlenski in en petčlenski obroč, brez E. 4, milo: en rep in nabita glava z znakom minus.
 :::
 
-Štej črke E: tolikokrat lahko $\mathrm{NaOH}$ prereže molekulo. Maščoba razpade na štiri dele (glicerol in trije repi z glavo, torej tri mila), vosek na dva, steroid na nobenega. Samo četrta zgradba ima na enem koncu naboj, zato edina hkrati »drži« vodo in maščobo.
+Štej črke E: tolikokrat lahko $\mathrm{NaOH}$ prereže molekulo. Maščoba razpade na štiri dele (glicerol in trije repi z glavo, torej tri mila), vosek na dva, steroid ostane cel. Samo četrta zgradba ima na enem koncu naboj, zato edina hkrati »drži« vodo in maščobo.
 
 ## Drugače: Iz vsakdanjega življenja
 
@@ -367,7 +367,7 @@ opis: Kapljica maščobe v vodi. Okoli nje je osem enakih delcev iz krogca in č
 + vosek
 - holesterol
 ~ Holesterol nima estrske vezi, zato ni umiljiv in $\mathrm{NaOH}$ ne porabi.
-> Razmerje $1 : 1$ pomeni eno estrsko vez. Alkohol v njej ni glicerol, torej je to vosek.
+> Razmerje $1 : 1$ pomeni eno estrsko vez. Alkohol v njej ni glicerol, torej je med ponujenimi to vosek.
 
 ? Z maščobo namažeš zgib stojala za telefon in ga pustiš na zraku in svetlobi. Razvrsti maščobe od tiste, ki bo postala žarka najpočasneje, do tiste, ki bo najhitreje.
 1. triglicerid stearinske kisline (brez dvojnih vezi v verigah)

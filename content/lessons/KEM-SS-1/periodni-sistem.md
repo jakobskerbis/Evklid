@@ -182,7 +182,7 @@ Bolj polarna je vez $\mathrm{O{-}H}$ ($1{,}2 > 0{,}8$). Obe vezi sta polarni kov
 - **»Več elektronov, večji atom.«** Napačno: »$\mathrm{Cl}$ ima več elektronov kot $\mathrm{Na}$, zato je večji.« V isti periodi se število lupin ne spremeni, naboj jedra pa raste, zato se atom manjša. V isti skupini o polmeru odloča število lupin, v isti periodi pa naboj jedra.
 - **Mešanje polmera in elektronegativnosti.** Po periodi se polmer *manjša*, elektronegativnost pa *veča*. Trenda sta nasprotna, zato ju ne prenašaj z ene lastnosti na drugo.
 - **Napačno razmišljanje o številu lupin.** Številka periode pove število lupin, številka skupine pa (pri glavnih skupinah) število valenčnih elektronov, ne obratno. Pri skupinah 13 do 18 je število valenčnih elektronov številka skupine minus $10$.
-- **Pozabljena absolutna vrednost pri $\Delta\mathrm{EN}$.** Napačno: »$1{,}3 - 3{,}4 = -2{,}1$ je manj od nič, torej je vez nepolarna.« Razlika je vedno pozitivna: $\Delta\mathrm{EN} = |\mathrm{EN}_1 - \mathrm{EN}_2|$; vrstni red atomov ni pomemben.
+- **Pozabljena absolutna vrednost pri $\Delta\mathrm{EN}$.** Napačno: »$1{,}3 - 3{,}4 = -2{,}1$ je manj od nič, torej je vez nepolarna.« Razlika ni nikoli negativna: $\Delta\mathrm{EN} = |\mathrm{EN}_1 - \mathrm{EN}_2|$; vrstni red atomov ni pomemben.
 - **Preveliko zaupanje v meje.** Meje med nepolarno, polarno in ionsko vezjo so le orientacijske, vezi so v resnici zvezen prehod. Vez z $\Delta\mathrm{EN} = 1{,}6$ ni bistveno drugačna od vezi z $\Delta\mathrm{EN} = 1{,}8$.
 
 ## Povzetek
@@ -301,7 +301,7 @@ Paulingova lestvica je zasnovana tako, da elektronegativnost povezuje z energijo
 - Polarna kovalentna, ker je $\Delta\mathrm{EN}$ srednje velika.
 ~ $\Delta\mathrm{EN} = 2{,}1$ je nad mejo približno $1{,}7$, zato vez ni več polarna kovalentna, ampak ionska.
 - Nepolarna, ker je $1{,}3 - 3{,}4$ negativno.
-~ Pozabil si absolutno vrednost. $\Delta\mathrm{EN} = |1{,}3 - 3{,}4| = 2{,}1$ je vedno pozitivna.
+~ Pozabil si absolutno vrednost. $\Delta\mathrm{EN} = |1{,}3 - 3{,}4| = 2{,}1$, razlika ni nikoli negativna.
 > $\Delta\mathrm{EN} = |1{,}3 - 3{,}4| = 2{,}1 > 1{,}7$, zato je vez ionska: magnezij odda dva elektrona kisiku ($\mathrm{Mg^{2+}}$ in $\mathrm{O^{2-}}$).
 
 ? Koliko valenčnih elektronov ima atom elementa, ki je v 3. periodi in 15. skupini?

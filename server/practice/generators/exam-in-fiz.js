@@ -1,7 +1,7 @@
 // Indija: izpitne naloge iz fizike (CBSE/NCERT, ICSE/ISC, državne šole, JEE, NEET), angleško in hindijsko.
 // Vsak generator ima langs: ["en", "hi"] in gen(level, r, topic, lang); besedila z L = bi(lang).
 // Vse naključne izbire so narejene pred izbiro besedil, zato da isto seme v obeh jezikih isto nalogo.
-import { en, numM, task as baseTask, choiceWhy, bi, roundToL, fracTex, fractionM } from "./exam-util.js";
+import { en, numM, task as baseTask, choiceWhy, bi, roundToL, fracTex, fractionM, tocneDecimalke } from "./exam-util.js";
 
 const T = (slug) => `FIZ-EXB/${slug}`;
 const NAMES = [
@@ -520,7 +520,7 @@ const exiPower = {
         const E = (P * h) / 1000;
         return task({
           text: L(`${who} runs a ${P} W ${ap(i)} for ${en(h)} hours. How much electrical energy is used, in kWh (units)?`, `${who} के घर में ${P} W ${fem(i, "का", "की")} ${ap(i)} ${en(h)} घंटे ${fem(i, "चलता", "चलती")} है। कितनी विद्युत ऊर्जा खर्च होती है, kWh (यूनिट) में?`),
-          answer: numM(E, 2, [
+          answer: numM(E, tocneDecimalke(E, 2), [
             [P * h, L("Convert watts to kilowatts before multiplying by hours.", "घंटों से गुणा करने से पहले वाट को किलोवाट में बदलिए।")],
             [P / 1000 / h, L("Energy = power × time; you divided by the time.", "ऊर्जा = शक्ति × समय; आपने समय से भाग दे दिया।")],
           ]),

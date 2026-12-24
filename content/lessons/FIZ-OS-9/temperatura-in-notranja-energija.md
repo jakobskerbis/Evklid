@@ -47,7 +47,7 @@ Poleg tekočinskih poznamo še druge termometre. **Digitalni** ima elektronski s
 
 | Dogodek | Celzij [$^\circ\mathrm{C}$] | Kelvin [$\mathrm{K}$] | Fahrenheit [$^\circ\mathrm{F}$] |
 |---|---|---|---|
-| absolutna ničla | $-273$ | $0$ | $-459$ |
+| absolutna ničla | $-273$ | $0$ | $-460$ |
 | voda zmrzne | $0$ | $273$ | $32$ |
 | zdravo telo | $37$ | $310$ | $98{,}6$ |
 | voda vre | $100$ | $373$ | $212$ |

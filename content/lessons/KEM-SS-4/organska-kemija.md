@@ -24,7 +24,7 @@ Snovi z enako molekulsko formulo in različno zgradbo so **izomeri**. Pri $\math
 
 Popravek napake: molekulska formula pove le *kaj* je v molekuli. Za lastnosti potrebuješ **strukturno** (ali racionalno) formulo, ki pove tudi *kako* je povezano.
 
-**2. Ogljikovodiki.** Najpreprostejše organske spojine so iz ogljika in vodika. Če so med ogljiki le enojne vezi, so **alkani** ($\mathrm{C_nH_{2n+2}}$), **nasičeni**, ker ne morejo sprejeti več vodika. Z eno dvojno vezjo so **alkeni** ($\mathrm{C_nH_{2n}}$), s trojno **alkini** ($\mathrm{C_nH_{2n-2}}$). Ti dve skupini sta **nenasičeni**.
+**2. Ogljikovodiki.** Najpreprostejše organske spojine so iz ogljika in vodika. Če so med ogljiki le enojne vezi, so **alkani** ($\mathrm{C_nH_{2n+2}}$), **nasičeni**, ker ne morejo sprejeti več vodika. Z eno dvojno vezjo so **alkeni** ($\mathrm{C_nH_{2n}}$), s trojno **alkini** ($\mathrm{C_nH_{2n-2}}$). Ti dve skupini sta **nenasičeni**. Formule veljajo za molekule brez obročev.
 
 Alkani tvorijo **homologno vrsto**: vsak naslednji člen ima eno skupino $\mathrm{CH_2}$ več. Lastnosti se spreminjajo postopno:
 
@@ -163,7 +163,7 @@ $M = 4 \cdot 12 + 8 \cdot 1 + 2 \cdot 16 = 88\,\mathrm{g/mol}$, $m = 0{,}10\,\ma
 
 - Ogljik tvori štiri kovalentne vezi in verige; zgradba določa lastnosti.
 - Izomeri: enaka molekulska formula, različna zgradba (etanol in metoksimetan, $\mathrm{C_2H_6O}$).
-- Alkani $\mathrm{C_nH_{2n+2}}$ (nasičeni), alkeni $\mathrm{C_nH_{2n}}$, alkini $\mathrm{C_nH_{2n-2}}$ (nenasičeni). V homologni vrsti vrelišče raste z dolžino verige.
+- Alkani $\mathrm{C_nH_{2n+2}}$ (nasičeni), alkeni $\mathrm{C_nH_{2n}}$, alkini $\mathrm{C_nH_{2n-2}}$ (nenasičeni); formule veljajo za molekule brez obročev. V homologni vrsti vrelišče raste z dolžino verige.
 - Funkcionalne skupine: $-\mathrm{OH}$ alkoholi, $\mathrm{C{=}O}$ ketoni, $-\mathrm{COOH}$ karboksilne kisline, $-\mathrm{COO}-$ estri. Vodikove vezi dvignejo vrelišče.
 - Reakcije: adicija (alkeni, bromovica), substitucija (alkani, svetloba), eliminacija, estrenje (ravnotežje), gorenje do $\mathrm{CO_2}$ in $\mathrm{H_2O}$.
 - Iz masnih deležev in molske mase določiš molekulsko formulo; pri gorenju $n(\mathrm{CO_2})$ = število C krat $n(\text{gorivo})$.
@@ -234,7 +234,7 @@ Postopek za molekulsko formulo na drugi snovi iz kuhinje, ki ima oster kisel von
 = 3
 ~ 1 | To velja za empirično formulo $\mathrm{CH_2}$. Molekulsko dobiš, ko z $M$ izračunaš, kolikokrat je empirična enota v molekuli.
 ~ 7 | Masni delež si delil z $12$ in dobil le razmerje množin v $100\,\mathrm{g}$, ne število atomov v molekuli.
-> V $100\,\mathrm{g}$: $n(\mathrm{C}) = \dfrac{85{,}7}{12} = 7{,}14\,\mathrm{mol}$, $n(\mathrm{H}) = 14{,}3\,\mathrm{mol}$; razmerje $1 : 2$, empirična formula $\mathrm{CH_2}$ ($14\,\mathrm{g/mol}$). $\dfrac{42}{14} = 3$, molekula je $\mathrm{C_3H_6}$.
+> V $100\,\mathrm{g}$: $n(\mathrm{C}) = \dfrac{85{,}7}{12} \approx 7{,}14\,\mathrm{mol}$, $n(\mathrm{H}) = 14{,}3\,\mathrm{mol}$; razmerje $1 : 2$, empirična formula $\mathrm{CH_2}$ ($14\,\mathrm{g/mol}$). $\dfrac{42}{14} = 3$, molekula je $\mathrm{C_3H_6}$.
 
 ? Koliko litrov kisika pri normalnih pogojih ($V_m = 22{,}4\,\mathrm{L/mol}$) porabi popolno gorenje $8{,}0\,\mathrm{g}$ metana ($M = 16\,\mathrm{g/mol}$)? $\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O}$
 = 22,4 L | 0,1

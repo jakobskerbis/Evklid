@@ -178,7 +178,7 @@ Za lupino N ostane $20 - 2 - 8 - 8 = 2$ elektrona. Ca: $2, 8, 8, 2$; kalcij ima 
 - Lupina K sprejme največ $2$ elektrona, L največ $8$; pri prvih 20 elementih M največ $8$, nato se začne N.
 - Lupine se polnijo od notranje navzven; zapis razporeditve: Na: $2, 8, 1$.
 - Zunanji (valenčni) elektroni so v zadnji zasedeni lupini in odločajo o kemijskih lastnostih.
-- Perioda = število zasedenih lupin; skupina = število zunanjih elektronov (pri skupinah 13 do 18 številka minus $10$).
+- Perioda = število zasedenih lupin; skupina = število zunanjih elektronov (pri skupinah 13 do 18 številka minus $10$, razen pri heliju).
 - Žlahtni plini imajo polno zunanjo lupino, zato skoraj ne reagirajo.
 
 ## Drugače: Kot zgodba

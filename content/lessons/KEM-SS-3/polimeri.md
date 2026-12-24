@@ -249,7 +249,7 @@ Torej $84{,}2\,\%$; ostalo je voda.
 = 85,7 % | 0,1
 ~ 14,3 | To je masni delež vodika.
 ~ 50,0 | Atomov C in H ni enako: na vsak ogljik prideta dva vodika, pa tudi atomi so različno težki. Računaj z masami.
-> Delež ni odvisen od $n$, zato računaš z eno enoto $\mathrm{C_2H_4}$: $w(\mathrm{C}) = \dfrac{2 \cdot 12}{28} = 0{,}857 = 85{,}7\,\%$.
+> Delež ni odvisen od $n$, zato računaš z eno enoto $\mathrm{C_2H_4}$: $w(\mathrm{C}) = \dfrac{2 \cdot 12}{28} \approx 0{,}857 = 85{,}7\,\%$.
 
 ? Ponavljajoča se enota naravnega kavčuka je $\mathrm{{-}CH_2{-}C(CH_3){=}CH{-}CH_2{-}}$. Iz katerega monomera nastane?
 - 2-metilbut-2-en $\mathrm{CH_3{-}C(CH_3){=}CH{-}CH_3}$

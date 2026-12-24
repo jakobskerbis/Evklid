@@ -19,7 +19,7 @@ Preverimo. V $100\,\mathrm{g}$ brona je $80\,\mathrm{g}$ bakra in $20\,\mathrm{g
 
 $$n = \frac{m}{M}$$
 
-$n(\mathrm{Cu}) = \dfrac{80\,\mathrm{g}}{63{,}55\,\mathrm{g/mol}} = 1{,}26\,\mathrm{mol}$, $n(\mathrm{Sn}) = \dfrac{20\,\mathrm{g}}{118{,}71\,\mathrm{g/mol}} = 0{,}168\,\mathrm{mol}$.
+$n(\mathrm{Cu}) = \dfrac{80\,\mathrm{g}}{63{,}55\,\mathrm{g/mol}} \approx 1{,}26\,\mathrm{mol}$, $n(\mathrm{Sn}) = \dfrac{20\,\mathrm{g}}{118{,}71\,\mathrm{g/mol}} \approx 0{,}168\,\mathrm{mol}$.
 
 Kositrovih atomov je torej le približno $12\,\%$, en na vsakih osem do devet atomov. Atom kositra je skoraj dvakrat težji od bakrovega, zato $20\,\%$ mase pomeni manj kot $20\,\%$ delcev. Masni delež in delež delcev sta različni stvari.
 
@@ -52,7 +52,7 @@ V balonu z $\mathrm{SF_6}$, sedemkrat več. Helij je enoatomen, vsaka molekula $
 
 Tu je $c$ **množinska koncentracija**: množina topljenca v litru raztopine.
 
-**4. Tretja skušnjava: koeficienti so grami.** Pri reakciji $\mathrm{Zn} + 2\,\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ za $3{,}27\,\mathrm{g}$ cinka **ne** potrebuješ dvakrat več gramov kisline, $6{,}54\,\mathrm{g}$. Koeficienti povedo razmerje množin. Cinka je $\dfrac{3{,}27}{65{,}38} = 0{,}0500\,\mathrm{mol}$, ta porabi $0{,}100\,\mathrm{mol}$ $\mathrm{HCl}$ ($M = 36{,}46\,\mathrm{g/mol}$), kar je $3{,}65\,\mathrm{g}$. Med snovmi v enačbi se vedno premikaš z moli.
+**4. Tretja skušnjava: koeficienti so grami.** Pri reakciji $\mathrm{Zn} + 2\,\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ za $3{,}27\,\mathrm{g}$ cinka **ne** potrebuješ dvakrat več gramov kisline, $6{,}54\,\mathrm{g}$. Koeficienti povedo razmerje množin. Cinka je $\dfrac{3{,}27}{65{,}38} \approx 0{,}0500\,\mathrm{mol}$, ta porabi $0{,}100\,\mathrm{mol}$ $\mathrm{HCl}$ ($M = 36{,}46\,\mathrm{g/mol}$), kar je $3{,}65\,\mathrm{g}$. Med snovmi v enačbi se vedno premikaš z moli.
 
 **5. Kdo se porabi prvi.** Če sta dana oba reaktanta, se eden porabi prej, drugi pa ostane. Prvemu rečemo **omejitveni reaktant**, drugemu **reaktant v prebitku**. Produkt računaš samo iz omejitvenega. Kateri je to, ne pove manjša masa in ne manjše število molov, ampak primerjava z razmerjem koeficientov.
 
@@ -75,7 +75,7 @@ $n = c \cdot V$, nato $m = n \cdot M$
 
 1. Prostornino pretvorimo v litre, ker je koncentracija v mol/L: $500\,\mathrm{mL} = 0{,}500\,\mathrm{L}$.
 2. Množina kisline: $n = 0{,}200 \cdot 0{,}500 = 0{,}100\,\mathrm{mol}$.
-3. Masa: $m = 0{,}100 \cdot 192{,}12 = 19{,}2\,\mathrm{g}$.
+3. Masa: $m = 0{,}100 \cdot 192{,}12 \approx 19{,}2\,\mathrm{g}$.
 4. Odgovor: natehtati mora $19{,}2\,\mathrm{g}$ citronske kisline in jo raztopiti v vodi do $500\,\mathrm{mL}$.
 
 ### Primer 2: dva balona za koncert
@@ -94,10 +94,10 @@ $n = \dfrac{p \cdot V}{R \cdot T}$, nato $m = n \cdot M$
 1. Temperaturo pretvorimo v kelvine, ker plinska enačba zahteva absolutno temperaturo: $T = 20 + 273 = 293\,\mathrm{K}$.
 2. Množina je za oba plina ista, saj so $p$, $V$ in $T$ enaki:
 
-$$n = \frac{101{,}3 \cdot 5{,}00}{8{,}314 \cdot 293} = 0{,}208\,\mathrm{mol}$$
+$$n = \frac{101{,}3 \cdot 5{,}00}{8{,}314 \cdot 293} \approx 0{,}208\,\mathrm{mol}$$
 
-3. Masa helija: $m = 0{,}208 \cdot 4{,}003 = 0{,}833\,\mathrm{g}$.
-4. Masa $\mathrm{SF_6}$: $m = 0{,}208 \cdot 146{,}1 = 30{,}4\,\mathrm{g}$.
+3. Masa helija: $m = 0{,}208 \cdot 4{,}003 \approx 0{,}833\,\mathrm{g}$.
+4. Masa $\mathrm{SF_6}$: $m = 0{,}208 \cdot 146{,}1 \approx 30{,}4\,\mathrm{g}$.
 5. Odgovor: v balonu je $0{,}833\,\mathrm{g}$ helija oziroma $30{,}4\,\mathrm{g}$ $\mathrm{SF_6}$. Molekul je v obeh enako, mase pa sta v razmerju molskih mas, približno $36 : 1$.
 
 ### Primer 3 (težji): kdo se porabi prvi
@@ -113,13 +113,13 @@ $n(\mathrm{Zn}) = \dfrac{m}{M}$, $n(\mathrm{HCl}) = c \cdot V$; razmerje $n(\mat
 
 **Rešitev:**
 
-1. Množina cinka: $n(\mathrm{Zn}) = \dfrac{3{,}27}{65{,}38} = 0{,}0500\,\mathrm{mol}$.
+1. Množina cinka: $n(\mathrm{Zn}) = \dfrac{3{,}27}{65{,}38} \approx 0{,}0500\,\mathrm{mol}$.
 2. Množina kisline: $n(\mathrm{HCl}) = 2{,}0 \cdot 0{,}040 = 0{,}080\,\mathrm{mol}$.
 3. Za ves cink bi potrebovali dvakrat več kisline: $2 \cdot 0{,}0500 = 0{,}100\,\mathrm{mol}$. Imamo le $0{,}080\,\mathrm{mol}$, zato se kislina porabi prva in je omejitveni reaktant, čeprav je molov kisline več kot molov cinka.
 4. Iz omejitvenega reaktanta: na $2$ mola $\mathrm{HCl}$ nastane $1$ mol vodika, torej $n(\mathrm{H_2}) = \dfrac{0{,}080}{2} = 0{,}040\,\mathrm{mol}$.
 5. Prostornina pri $T = 298\,\mathrm{K}$:
 
-$$V = \frac{0{,}040 \cdot 8{,}314 \cdot 298}{101{,}3} = 0{,}978\,\mathrm{L}$$
+$$V = \frac{0{,}040 \cdot 8{,}314 \cdot 298}{101{,}3} \approx 0{,}978\,\mathrm{L}$$
 
 6. Odgovor: nastane približno $0{,}98\,\mathrm{L}$ vodika; del cinka ostane neraztopljen.
 
@@ -136,14 +136,14 @@ $n = \dfrac{m}{M}$; vsak atom C da eno molekulo $\mathrm{CO_2}$; $m = n \cdot M$
 
 **Rešitev:**
 
-1. Množina kisline: $n = \dfrac{0{,}605}{302{,}4} = 0{,}00200\,\mathrm{mol}$.
+1. Množina kisline: $n = \dfrac{0{,}605}{302{,}4} \approx 0{,}00200\,\mathrm{mol}$.
 2. Molekula ima $20$ atomov ogljika, zato je $n(\mathrm{CO_2}) = 20 \cdot n$.
 3. Izračunaj $n(\mathrm{CO_2})$ in maso sam. Preden računaš, napovej: bo masa $\mathrm{CO_2}$ večja ali manjša od mase zgorele kisline?
 
 :::premisli
 Koliko gramov $\mathrm{CO_2}$ nastane in zakaj ga je po masi več, kot je zgorelo kisline?
 ---
-$n(\mathrm{CO_2}) = 20 \cdot 0{,}00200\,\mathrm{mol} = 0{,}0400\,\mathrm{mol}$, $m = 0{,}0400\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} = 1{,}76\,\mathrm{g}$. Nastane skoraj trikrat več mase, kot je zgorelo kisline, ker se ogljik veže s kisikom iz zraka.
+$n(\mathrm{CO_2}) = 20 \cdot 0{,}00200\,\mathrm{mol} = 0{,}0400\,\mathrm{mol}$, $m = 0{,}0400\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 1{,}76\,\mathrm{g}$. Nastane skoraj trikrat več mase, kot je zgorelo kisline, ker se ogljik veže s kisikom iz zraka.
 :::
 
 ## Pogoste napake
@@ -175,10 +175,10 @@ Kdor poskuša grame zamenjati neposredno v litre, ga na meji zavrnejo. Pot vedno
 
 Nov primer: $1{,}2\,\mathrm{g}$ magnezija ($M = 24{,}31\,\mathrm{g/mol}$) v $50\,\mathrm{mL}$ kisline $\mathrm{HCl}$ s $c = 1{,}0\,\mathrm{mol/L}$; reakcija $\mathrm{Mg} + 2\,\mathrm{HCl} \rightarrow \mathrm{MgCl_2} + \mathrm{H_2}$, pogoji $25\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$.
 
-1. **Vse v mole.** $n(\mathrm{Mg}) = \dfrac{1{,}2}{24{,}31} = 0{,}0494\,\mathrm{mol}$; $n(\mathrm{HCl}) = 1{,}0 \cdot 0{,}050 = 0{,}050\,\mathrm{mol}$.
+1. **Vse v mole.** $n(\mathrm{Mg}) = \dfrac{1{,}2}{24{,}31} \approx 0{,}0494\,\mathrm{mol}$; $n(\mathrm{HCl}) = 1{,}0 \cdot 0{,}050 = 0{,}050\,\mathrm{mol}$.
 2. **Deli s koeficienti.** Za magnezij $\dfrac{0{,}0494}{1} = 0{,}0494$, za kislino $\dfrac{0{,}050}{2} = 0{,}025$. Manjši količnik ima kislina, zato je omejitveni reaktant.
 3. **Prenesi na produkt.** $n(\mathrm{H_2}) = 0{,}025\,\mathrm{mol}$.
-4. **Iz molov v iskano enoto.** $V = \dfrac{0{,}025 \cdot 8{,}314 \cdot 298}{101{,}3} = 0{,}61\,\mathrm{L}$.
+4. **Iz molov v iskano enoto.** $V = \dfrac{0{,}025 \cdot 8{,}314 \cdot 298}{101{,}3} \approx 0{,}61\,\mathrm{L}$.
 5. **Preveri smisel.** En mol plina pri sobnih pogojih zavzame približno $24\,\mathrm{L}$ (to da $pV = nRT$ za $n = 1\,\mathrm{mol}$); četrtina desetinke mola je dobrih $0{,}6\,\mathrm{L}$. Ustreza.
 
 ## Preveri se
@@ -209,7 +209,7 @@ Nov primer: $1{,}2\,\mathrm{g}$ magnezija ($M = 24{,}31\,\mathrm{g/mol}$) v $50\
 + Množina ostane enaka, prostornina se zmanjša za približno $10\,\%$.
 - Nič se ne spremeni, saj je v balonu še vedno isti plin.
 ~ Po plinski enačbi je pri stalnem $n$ in $p$ prostornina sorazmerna s temperaturo v kelvinih.
-> Pri stalnih $n$ in $p$ velja $V \propto T$: $\dfrac{263}{293} = 0{,}898$, torej se balon s $5{,}0\,\mathrm{L}$ skrči na približno $4{,}5\,\mathrm{L}$.
+> Pri stalnih $n$ in $p$ velja $V \propto T$: $\dfrac{263}{293} \approx 0{,}898$, torej se balon s $5{,}0\,\mathrm{L}$ skrči na približno $4{,}5\,\mathrm{L}$.
 
 ? V $250\,\mathrm{mL}$ raztopine je raztopljenih $4{,}0\,\mathrm{g}$ $\mathrm{NaOH}$ ($M = 40{,}00\,\mathrm{g/mol}$). Kolikšna je množinska koncentracija?
 - $16\,\mathrm{mol/L}$
@@ -229,19 +229,19 @@ Nov primer: $1{,}2\,\mathrm{g}$ magnezija ($M = 24{,}31\,\mathrm{g/mol}$) v $50\
 + $18\,\mathrm{g}$
 - $9{,}0\,\mathrm{g}$
 ~ To dobiš, če vzameš $n(\mathrm{H_2O}) = n(\mathrm{O_2})$. Po enačbi da en mol kisika dva mola vode.
-> $n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 = 18\,\mathrm{g}$.
+> $n(\mathrm{O_2}) = \dfrac{16}{32{,}00} = 0{,}50\,\mathrm{mol}$ je omejitveni reaktant; $n(\mathrm{H_2O}) = 2 \cdot 0{,}50 = 1{,}0\,\mathrm{mol}$, $m = 1{,}0 \cdot 18{,}02 \approx 18\,\mathrm{g}$.
 
 ? Kolikšna je masa $2{,}00\,\mathrm{L}$ ogljikovega dioksida ($M = 44{,}01\,\mathrm{g/mol}$) pri $25\,\mathrm{°C}$ in $101{,}3\,\mathrm{kPa}$? ($R = 8{,}314\,\mathrm{kPa\,L/(mol\,K)}$) Rezultat vpiši na stotinko grama.
 = 3,60 g | 0,02
 ~ 42,9 | Temperatura mora biti v kelvinih: $T = 25 + 273 = 298\,\mathrm{K}$.
 ~ 0,082 | To je množina v molih. Pomnoži jo še z molsko maso.
-> $n = \dfrac{pV}{RT} = \dfrac{101{,}3 \cdot 2{,}00}{8{,}314 \cdot 298}\,\mathrm{mol} = 0{,}0818\,\mathrm{mol}$, $m = 0{,}0818\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 3{,}60\,\mathrm{g}$.
+> $n = \dfrac{pV}{RT} = \dfrac{101{,}3 \cdot 2{,}00}{8{,}314 \cdot 298}\,\mathrm{mol} \approx 0{,}0818\,\mathrm{mol}$, $m = 0{,}0818\,\mathrm{mol} \cdot 44{,}01\,\mathrm{g/mol} \approx 3{,}60\,\mathrm{g}$.
 
 ? Koliko mililitrov klorovodikove kisline s koncentracijo $0{,}50\,\mathrm{mol/L}$ potrebuješ, da popolnoma raztopiš $1{,}31\,\mathrm{g}$ cinka ($M = 65{,}38\,\mathrm{g/mol}$)? $\mathrm{Zn + 2\,HCl \rightarrow ZnCl_2 + H_2}$
 = 80 mL | 1
 ~ 40 | Pozabil si na koeficient $2$: en mol cinka porabi dva mola $\mathrm{HCl}$.
 ~ 0,08 | To je prostornina v litrih. Pretvori jo v mililitre.
-> $n(\mathrm{Zn}) = \dfrac{1{,}31}{65{,}38}\,\mathrm{mol} = 0{,}0200\,\mathrm{mol}$, $n(\mathrm{HCl}) = 0{,}0400\,\mathrm{mol}$, $V = \dfrac{0{,}0400\,\mathrm{mol}}{0{,}50\,\mathrm{mol/L}} = 0{,}080\,\mathrm{L} = 80\,\mathrm{mL}$.
+> $n(\mathrm{Zn}) = \dfrac{1{,}31}{65{,}38}\,\mathrm{mol} \approx 0{,}0200\,\mathrm{mol}$, $n(\mathrm{HCl}) \approx 0{,}0400\,\mathrm{mol}$, $V = \dfrac{0{,}0400\,\mathrm{mol}}{0{,}50\,\mathrm{mol/L}} = 0{,}080\,\mathrm{L} = 80\,\mathrm{mL}$.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol | število delcev, izraženo v molih
