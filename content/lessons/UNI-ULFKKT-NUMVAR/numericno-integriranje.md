@@ -447,7 +447,7 @@ T_n, T_{2n}, T_2, T_4 | približek po trapeznem pravilu | | | indeks je število
 S_n, S_{2n}, S_2, S_4, S_8 | približek po Simpsonovem pravilu | | | število pasov mora biti sodo
 I | točna vrednost integrala | I = \int_a^b f(x)\,dx | |
 K | konstanta pri vodilnem členu napake | | |
-M_2 | zgornja meja za $|f''|$ na intervalu | | |
+M_2 | zgornja meja za $\lvert f'' \rvert$ na intervalu | | |
 M_4 | zgornja meja za $|f^{(4)}|$ na intervalu | | |
 \xi, \xi_x | neka točka v intervalu | | |
 P | verjetnost (v Primeru 2) | | – |
