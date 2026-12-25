@@ -141,7 +141,7 @@ $$\dfrac{f_1}{f_2} = \dfrac{0{,}2403}{0{,}03829} = 6{,}28$$
 
 ### Primer 3 (izpitna raven): čiščenje amina z ekstrakcijo, voden s pH
 
-Surovi produkt vsebuje $0{,}0500\,\mathrm{mol}$ amina ($M = 121{,}18\,\mathrm{g/mol}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $P = 80$) in $0{,}0500\,\mathrm{mol}$ nevtralne nečistoče — aromatskega etra s $P = 300$, ki se ne protonira — raztopljenih v $100\,\mathrm{mL}$ dietiletra. Zmes dvakrat spiramo s po $100\,\mathrm{mL}$ vodne kisline v prebitku (pH ostane $1$), združeni vodni fazi ($200\,\mathrm{mL}$) ubazimo na pH $13$ in dvakrat ekstrahiramo s po $200\,\mathrm{mL}$ etra. Izračunaj maso izoliranega amina in njegovo molsko čistost.
+Surovi produkt vsebuje $0{,}0500\,\mathrm{mol}$ amina (vrednosti so izbrane za vajo: $M = 121{,}18\,\mathrm{g/mol}$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $P = 80$) in $0{,}0500\,\mathrm{mol}$ nevtralne nečistoče — aromatskega etra s $P = 300$, ki se ne protonira — raztopljenih v $100\,\mathrm{mL}$ dietiletra. Zmes dvakrat spiramo s po $100\,\mathrm{mL}$ vodne kisline v prebitku (pH ostane $1$), združeni vodni fazi ($200\,\mathrm{mL}$) ubazimo na pH $13$ in dvakrat ekstrahiramo s po $200\,\mathrm{mL}$ etra. Izračunaj maso izoliranega amina in njegovo molsko čistost.
 
 **Podatki:** $n_0(\mathrm{B}) = n_0(\text{eter}) = 0{,}0500\,\mathrm{mol}$, $P(\mathrm{B}) = 80$, $P(\text{eter}) = 300$, $\text{p}K_\text{a}(\mathrm{BH^+}) = 9{,}7$, $\text{pH}_\text{spiranje} = 1$, $\text{pH}_\text{ekstrakcija} = 13$, v vsaki stopnji enaki prostornini faz, $n = 2$ stopnji
 **Iščemo:** maso amina $m$ in molsko čistost
