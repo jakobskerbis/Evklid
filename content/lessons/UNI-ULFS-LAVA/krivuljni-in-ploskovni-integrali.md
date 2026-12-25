@@ -53,7 +53,7 @@ $$\int_C \vec F \cdot d\vec r = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)
 
 Drugega pišemo tudi $\int_C P\,dx + Q\,dy + R\,dz$. Če je $\vec F$ sila, je to njeno **delo**. Pri odsekoma gladki krivulji integrale po gladkih kosih seštejemo.
 
-Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Od izbire parametrizacije nista odvisna. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
+Prvi integral da pri $f = 1$ dolžino krivulje, pri dolžinski gostoti pa maso žice. Od izbire parametrizacije nista odvisna, če krivuljo vsakič prehodimo enkrat in v isti smeri. Razlikujeta se pri **orientaciji**: če krivuljo prehodimo v nasprotni smeri, se integral vektorskega polja pomnoži z $-1$, integral skalarnega polja pa ostane enak (dolžina poti nima smeri).
 
 Integral po sklenjeni krivulji pišemo $\oint_C \vec F \cdot d\vec r$ in ga imenujemo **cirkulacija** polja. Prav to merijo tokovne klešče.
 
@@ -73,7 +73,7 @@ $$\int_C \nabla\varphi \cdot d\vec r = \varphi(B) - \varphi(A).$$
 
 **Dokaz.** (1 ⇒ 3) Pri sklenjeni krivulji je $A = B$, zato je razlika potencialov nič. (3 ⇒ 2) Dve poti od $A$ do $B$, prva naprej in druga nazaj, tvorita sklenjeno krivuljo; ker je njen integral nič, sta integrala po obeh poteh enaka. (2 ⇒ 1) Izberemo $A$ in definiramo $\varphi(\vec r) = \int_A^{\vec r} \vec F \cdot d\vec r$. Pot do točke $(x + h, y, z)$ naj gre skozi $(x, y, z)$ in nato po daljici v smeri osi $x$. Tedaj je $\frac{\varphi(x + h, y, z) - \varphi(x, y, z)}{h} = \frac1h\int_x^{x+h} P(u, y, z)\,du$, kar gre zaradi zveznosti proti $P(x, y, z)$. Torej je $\varphi_x = P$, enako za $y$ in $z$. $\square$
 
-Sila olja ima $Q_x - P_y = 1 - (-1) = 2 \neq 0$, zato ni potencialna. Na spodnjem grafu jo preizkusi še na drugih poteh.
+Pri potencialnem ravninskem polju razreda $C^1$ je $Q_x = \varphi_{yx} = \varphi_{xy} = P_y$. Sila olja ima $Q_x - P_y = 1 - (-1) = 2 \neq 0$, zato ni potencialna. Na spodnjem grafu jo preizkusi še na drugih poteh.
 
 :::risba graf
 opis: Pot od točke (1, 0) do točke (−1, 0) po paraboli y = b(1 − x²). Izbrano je b = {b}, delo sile F = (−y, x) je {8*b/3:.2} J. V aplikaciji drsnik spreminja višino loka b; pri b = 0 je pot ravna in delo 0.
@@ -95,7 +95,7 @@ Rotor je povsod enak $2$: vsak košček ploščine prispeva k cirkulaciji dvakra
 
 **4. Ploskovni integral in pretok.** Skozi okvir s ploščino $S$ teče voda s hitrostjo $\vec v$. Če stoji okvir pravokotno na tok, gre skozenj vsako sekundo prostornina $|\vec v|S$. Če ga nagnemo, šteje le komponenta hitrosti v smeri normale, torej $\vec v \cdot \vec n\,S$. Ukrivljeno ploskev razdelimo na majhne, skoraj ravne koščke in prispevke seštejemo.
 
-**Definicija.** Ploskev $\Sigma$ je **gladka**, če ima parametrizacijo $\vec r(u, v)$, $(u, v) \in D$, razreda $C^1$ z $\vec r_u \times \vec r_v \neq \vec 0$. Vektor $\vec r_u \times \vec r_v$ je pravokoten na ploskev, njegova dolžina pa je faktor, s katerim se poveča ploščina: $dS = |\vec r_u \times \vec r_v|\,du\,dv$. Zato je za zvezno polje $f$
+**Definicija.** Ploskev $\Sigma$ je **gladka**, če ima parametrizacijo $\vec r(u, v)$, $(u, v) \in D$, razreda $C^1$ z $\vec r_u \times \vec r_v \neq \vec 0$, ki vsako točko ploskve opiše enkrat (izjeme so dovoljene na robu $D$, npr. na polu sfere). Vektor $\vec r_u \times \vec r_v$ je pravokoten na ploskev, njegova dolžina pa je faktor, s katerim se poveča ploščina: $dS = |\vec r_u \times \vec r_v|\,du\,dv$. Zato je za zvezno polje $f$
 
 $$\iint_\Sigma f\,dS = \iint_D f(\vec r(u, v))\,|\vec r_u \times \vec r_v|\,du\,dv.$$
 
@@ -113,9 +113,9 @@ $$\vec r_x \times \vec r_y = (-g_x, -g_y, 1).$$
 
 | integral | računamo | pomen |
 |---|---|---|
-| $\int_C f\,ds$ | z $\lvert\dot{\vec r}\rvert\,dt$ | dolžina, masa žice |
+| $\int_C f\,ds$ | z $\lvert\dot{\vec r}\rvert\,dt$ | dolžina, masa |
 | $\int_C \vec F \cdot d\vec r$ | z $\dot{\vec r}\,dt$ | delo, cirkulacija |
-| $\iint_\Sigma f\,dS$ | z $\lvert\vec r_u \times \vec r_v\rvert\,du\,dv$ | površina, masa lupine |
+| $\iint_\Sigma f\,dS$ | z $\lvert\vec r_u \times \vec r_v\rvert\,du\,dv$ | površina, masa |
 | $\iint_\Sigma \vec F \cdot d\vec S$ | z $\vec r_u \times \vec r_v\,du\,dv$ | pretok |
 
 **5. Od roba v notranjost: Greenova in Stokesova formula.** Vzemimo pravokotnik $[a, b] \times [c, d]$ in ravninsko polje $(P, Q)$ razreda $C^1$. Obkrožimo ga v nasprotni smeri urinega kazalca. Desna in leva stranica skupaj prispevata
@@ -155,13 +155,13 @@ $$\oint_{\partial D} P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dx\,dy.$$
 
 Enako zlaganje koščkov deluje na ukrivljeni ploskvi v prostoru; vlogo $Q_x - P_y$ prevzame komponenta rotorja v smeri normale.
 
-**Izrek (Stokes).** Naj bo $\Sigma$ odsekoma gladka orientirana ploskev z odsekoma gladkim sklenjenim robom $\partial\Sigma$ in $\vec F$ razreda $C^1$ na odprti množici, ki vsebuje $\Sigma$. Če sta orientaciji usklajeni po pravilu desne roke (palec kaže v smeri $\vec n$, prsti v smeri obhoda roba), je
+**Izrek (Stokes).** Naj bo $\Sigma$ omejena odsekoma gladka orientirana ploskev z odsekoma gladkim sklenjenim robom $\partial\Sigma$ in $\vec F$ razreda $C^1$ na odprti množici, ki vsebuje $\Sigma$ in rob. Če sta orientaciji usklajeni po pravilu desne roke (palec kaže v smeri $\vec n$, prsti v smeri obhoda roba), je
 
 $$\oint_{\partial\Sigma} \vec F \cdot d\vec r = \iint_\Sigma \operatorname{rot}\vec F \cdot d\vec S.$$
 
-**Posledica 1.** Dve ploskvi z istim, enako orientiranim robom imata enak pretok rotorja. Izbereš tisto, ki je za račun lažja.
+**Posledica 1.** Dve ploskvi z istim, enako orientiranim robom imata enak pretok rotorja, če je $\vec F$ razreda $C^1$ v okolici obeh. Izbereš tisto, ki je za račun lažja.
 
-**Posledica 2.** Območje $D$ je **enostavno povezano**, če je povezano in lahko vsako sklenjeno krivuljo v njem zvezno skrčimo v točko, ne da bi zapustili $D$. Na takem območju je polje razreda $C^1$ z $\operatorname{rot}\vec F = \vec 0$ potencialno: krivulja omeji ploskev v $D$, po Stokesu je cirkulacija nič, nato uporabimo pogoj 3 iz 3. točke.
+**Posledica 2.** Območje $D$ je **enostavno povezano**, če je povezano in lahko vsako sklenjeno krivuljo v njem zvezno skrčimo v točko, ne da bi zapustili $D$. Na takem območju je polje razreda $C^1$ z $\operatorname{rot}\vec F = \vec 0$ potencialno: krivulja pri krčenju opiše ploskev v $D$, po Stokesu je cirkulacija nič, nato uporabimo pogoj 3 iz 3. točke.
 
 Zdaj znamo razložiti klešče. Zanke okoli žice zunaj nje ne moremo skrčiti, zato prostor brez žice *ni* enostavno povezan. Vsaka ploskev, napeta na zanko, seka žico, in tam teče tok. Klešče zato izmerijo tok skozi zanko, ne glede na njeno obliko.
 
@@ -187,7 +187,7 @@ $$\iiint_V R_z\,dV = \iint_D \left(R(x, y, g_2) - R(x, y, g_1)\right)dx\,dy.$$
 
 Na zgornji ploskvi je zunanja normala $(-g_{2x}, -g_{2y}, 1)$, na spodnji nasprotna $(g_{1x}, g_{1y}, -1)$, na navpičnem plašču pa nima komponente $z$. Desna stran je zato ravno pretok polja $(0, 0, R)$ skozi $\partial V$. Enako obravnavamo $P$ in $Q$ in telo po potrebi razrežemo. $\square$
 
-Na majhni krogli, deljeno z njeno prostornino, da izrek pomen divergence: pretok navzven na enoto prostornine.
+Izrek uporabimo na majhni krogli, delimo z njeno prostornino in polmer pošljemo proti nič. Tako dobimo pomen divergence v točki: pretok navzven na enoto prostornine.
 
 :::premisli
 Skozi zaprto mrežasto kletko v reki voda teče nemoteno, $\operatorname{div}\vec v = 0$. Kletko zamenjamo z dvakrat večjo in jo še zasukamo. Kaj se zgodi s skupnim pretokom skozi njeno površino in zakaj?
@@ -212,12 +212,12 @@ $W = \int_a^b \vec F(\vec r(t)) \cdot \dot{\vec r}(t)\,dt$; za preizkus $W = \va
 
 1. Daljico parametriziramo z
 
-   $$\vec r(t) = A + t(B - A) = (0{,}1 + 0{,}2t;\; 0{,}4t;\; 0{,}5t),$$
+   $$\begin{aligned}\vec r(t) &= A + t(B - A) \\ &= (0{,}1 + 0{,}2t;\; 0{,}4t;\; 0{,}5t),\end{aligned}$$
 
    $0 \leq t \leq 1$. Odvod je $\dot{\vec r} = (0{,}2;\; 0{,}4;\; 0{,}5)$.
 2. Vzmet:
 
-   $$-200\left((0{,}1 + 0{,}2t) \cdot 0{,}2 + 0{,}4t \cdot 0{,}4\right) = -200(0{,}02 + 0{,}2t) = -4 - 40t.$$
+   $$\begin{aligned}&-200\left((0{,}1 + 0{,}2t) \cdot 0{,}2 + 0{,}4t \cdot 0{,}4\right) \\ &= -200(0{,}02 + 0{,}2t) \\ &= -4 - 40t.\end{aligned}$$
 
 3. Teža: $mg = 2 \cdot 9{,}81 = 19{,}62\,\mathrm{N}$, skalarni produkt je $-19{,}62 \cdot 0{,}5 = -9{,}81$.
 4. Integriramo po $t$ od $0$ do $1$: vzmet da $-4 - 20 = -24\,\mathrm{J}$, teža $-9{,}81\,\mathrm{J}$.
@@ -279,7 +279,7 @@ $$\oint_{\partial\Sigma}\vec H \cdot d\vec r = \iint_\Sigma \operatorname{rot}\v
 3. Za $\Sigma$ vzamemo kos ravnine $z = x$ nad krogom $x^2 + y^2 \leq 1$. Normala navzgor je $(-1, 0, 1)$ in je po pravilu desne roke usklajena s $C$. Zato je $\vec J \cdot (-1, 0, 1) = 4 - (x^2 + y^2)$.
 4. V polarnih koordinatah:
 
-   $$\oint_C \vec H \cdot d\vec r = \int_0^{2\pi}\!\int_0^1 (4 - \rho^2)\rho\,d\rho\,d\alpha = 2\pi\left(2 - \frac14\right) = \frac{7\pi}{2} \approx 11{,}0\,\mathrm{A}.$$
+   $$\begin{aligned}\oint_C \vec H \cdot d\vec r &= \int_0^{2\pi}\!\int_0^1 (4 - \rho^2)\rho\,d\rho\,d\alpha \\ &= 2\pi\left(2 - \frac14\right) \\ &= \frac{7\pi}{2} \approx 11{,}0\,\mathrm{A}.\end{aligned}$$
 
 5. Neposredno: $\vec r(t) = (\cos t, \sin t, \cos t)$, $0 \leq t \leq 2\pi$. Na $C$ je $\vec H = 2 \cdot \frac78(-\sin t, \cos t, 0)$ in $\vec H \cdot \dot{\vec r} = \frac74$. Integral je $\frac74 \cdot 2\pi = \frac{7\pi}{2}$, kot prej.
 6. Celotni tok dobimo z integralom do polmera $2$:
@@ -328,7 +328,7 @@ Preizkus: na plašču je $\vec q \cdot \vec n = 20 \cdot 0{,}10 = 2\,\mathrm{kW/
 
 ## Pogoste napake
 
-- **»Rotor je nič, torej je cirkulacija nič.«** To sledi samo, če lahko na krivuljo napneš ploskev, na kateri je polje povsod definirano in razreda $C^1$. Pri žici take ploskve ni.
+- **»Rotor je nič, torej je cirkulacija nič.«** To sledi samo, če lahko na krivuljo napneš ploskev, na kateri je polje povsod razreda $C^1$ in ima *povsod* rotor nič. Pri zanki okoli žice take ploskve ni: vsaka seka žico.
 - **Gaussov izrek na odprti ploskvi.** Polkrogelna lupina ali plašč valja nista rob telesa. Ploskev najprej zapri s pokrovom, izračunaj skupni pretok in nato odštej pretok skozi pokrov.
 - **Izgubljena velikost normale.** Kdor pri pretoku vzame enotsko normalo in $du\,dv$, pozabi na faktor ploščine. V $\vec r_u \times \vec r_v$ sta smer in faktor že združena; vektorja ne normiraj.
 - **Neusklajena orientacija.** Nasprotna smer obhoda spremeni predznak rezultata. Pri Stokesu vedno uporabi pravilo desne roke, pri Gaussu zunanjo normalo.
@@ -353,7 +353,7 @@ Znati moraš povedati:
 - definicijo pretoka in normalo grafa funkcije,
 - Greenovo formulo z dokazom za pravokotnik in Stokesov izrek z vsemi pogoji,
 - Gaussov izrek z vsemi pogoji in dokazom za člen z $R$,
-- zakaj $\operatorname{rot}\vec F = \vec 0$ zadošča za potencial le na enostavno povezanem območju.
+- zakaj $\operatorname{rot}\vec F = \vec 0$ na enostavno povezanem območju zadošča za potencial, drugje pa ne nujno.
 
 ### Naloga 1: sila vode na podvodno kupolo
 
@@ -369,14 +369,16 @@ Betonska kupola v obliki polkrogle s polmerom $2\,\mathrm{m}$ stoji na dnu jezer
 6. S številkami: $\rho g = 9810\,\mathrm{N/m^3}$ in $\frac{104\pi}{3} = 108{,}9\,\mathrm{m^3}$, zato je $F_z \approx -1{,}07 \cdot 10^6\,\mathrm{N}$.
 7. (c) S kotom $\vartheta$ od navpičnice je $z = 2\cos\vartheta$, $n_z = \cos\vartheta$ in $dS = 4\sin\vartheta\,d\vartheta\,d\alpha$. Torej je
 
-   $$F_z = -\rho g \cdot 8\pi\int_0^{\pi/2}(10 - 2\cos\vartheta)\cos\vartheta\sin\vartheta\,d\vartheta.$$
+   $$F_z = -8\pi\rho g\,K,$$
 
-8. Vrednost integrala je $10 \cdot \frac12 - 2 \cdot \frac13 = \frac{13}{3}$, zato je $F_z = -\frac{104\pi}{3}\rho g$, enako kot v točki 5.
+   $$K = \int_0^{\pi/2}(10 - 2\cos\vartheta)\cos\vartheta\sin\vartheta\,d\vartheta.$$
+
+8. Vrednost integrala je $K = 10 \cdot \frac12 - 2 \cdot \frac13 = \frac{13}{3}$, zato je $F_z = -\frac{104\pi}{3}\rho g$, enako kot v točki 5.
 9. Odgovor: voda pritiska kupolo ob dno s silo približno $1{,}07\,\mathrm{MN}$.
 
 ### Naloga 2: ploščina parcele iz koordinat
 
-(a) Natančno navedi Greenovo formulo in iz nje izpelji $S = \frac12\oint_{\partial D} x\,dy - y\,dx$. (b) Izpelji obrazec za ploščino mnogokotnika z oglišči $(x_i, y_i)$, naštetimi v nasprotni smeri urinega kazalca. (c) Geodet je izmeril lomne točke parcele (v metrih): $(0, 0)$, $(40, 0)$, $(50, 30)$, $(20, 45)$, $(-5, 25)$. Izračunaj ploščino.
+(a) Natančno navedi Greenovo formulo in iz nje izpelji $S = \frac12\oint_{\partial D} x\,dy - y\,dx$. (b) Izpelji obrazec za ploščino mnogokotnika, katerega stranice se ne sekajo, z oglišči $(x_i, y_i)$, naštetimi v nasprotni smeri urinega kazalca. (c) Geodet je izmeril lomne točke parcele (v metrih): $(0, 0)$, $(40, 0)$, $(50, 30)$, $(20, 45)$, $(-5, 25)$. Izračunaj ploščino.
 
 **Rešitev:**
 
@@ -394,7 +396,7 @@ Betonska kupola v obliki polkrogle s polmerom $2\,\mathrm{m}$ stoji na dnu jezer
 
 ### Naloga 3: naboj v zaprti ploskvi
 
-Točkast naboj $e = 5{,}0\,\mathrm{nC}$ v izhodišču ustvarja električno polje $\vec E = \frac{e}{4\pi\varepsilon_0}\frac{\vec r}{r^3}$, kjer je $\varepsilon_0 = 8{,}854 \cdot 10^{-12}\,\mathrm{As/(Vm)}$. Zunaj izhodišča je $\operatorname{div}\vec E = 0$. (a) Izračunaj pretok $\vec E$ skozi sfero s polmerom $a$ in središčem v izhodišču. (b) Utemelji, ali je to v nasprotju z Gaussovim izrekom. (c) Dokaži, da je pretok enak skozi vsako zaprto gladko ploskev, ki objame naboj. (d) Kolikšen je pretok skozi eno ploskev kocke, ki ima naboj v središču?
+Točkast naboj $e = 5{,}0\,\mathrm{nC}$ v izhodišču ustvarja električno polje $\vec E = \frac{e}{4\pi\varepsilon_0}\frac{\vec r}{r^3}$, kjer je $\varepsilon_0 = 8{,}854 \cdot 10^{-12}\,\mathrm{As/(Vm)}$. Zunaj izhodišča je $\operatorname{div}\vec E = 0$. (a) Izračunaj pretok $\vec E$ skozi sfero s polmerom $a$ in središčem v izhodišču. (b) Utemelji, ali je to v nasprotju z Gaussovim izrekom. (c) Dokaži, da je pretok navzven enak skozi vsako zaprto odsekoma gladko ploskev, ki objame naboj. (d) Kolikšen je pretok skozi eno ploskev kocke, ki ima naboj v središču?
 
 **Rešitev:**
 
@@ -411,7 +413,7 @@ Točkast naboj $e = 5{,}0\,\mathrm{nC}$ v izhodišču ustvarja električno polje
 Predstavljaj si trgovsko hišo z veliko sobami.
 
 - **Gauss.** Koliko ljudi v eni minuti zapusti hišo? Pri zunanjih vratih šteješ izhode minus vhode ali pa isto razliko sešteješ po vseh sobah. Prehodi med sobami se izničijo: kdor zapusti eno sobo, vstopi v sosednjo.
-- **Stokes.** Na mizi leži veliko zobnikov, ki se vsi vrtijo v levo. Kjer se dva dotikata, se gibljeta v nasprotnih smereh. Jermen okoli vseh pa čuti vrtenje v levo. Jermen je rob, zobniki so rotor.
+- **Stokes.** Na mizi leži veliko gladkih koles, ki se vsa vrtijo v levo in drsijo drugo ob drugem. Kjer se dve dotikata, se njuna roba gibljeta v nasprotnih smereh. Jermen okoli vseh pa vsa vlečejo v levo. Jermen je rob, kolesa so rotor.
 - **Potencial.** Višinska razlika med dvema kočama je enaka po vseh poteh, število korakov pa ne.
 
 ## Drugače: Uporaba v stroki
@@ -502,6 +504,7 @@ I | električni tok | I = \iint_\Sigma \vec J \cdot d\vec S | A
 \alpha | polarni kot | | rad
 \vartheta | kot od navpičnice | | rad
 F_z | navpična komponenta sile vode | | N
+K | vrednost integrala po kotu | | – | le v nalogi s kupolo
 \vec v | hitrost tekočine | | m/s
 \bar v | povprečna hitrost v prerezu | \bar v = \frac{\Phi}{S} | m/s
 \vec H | jakost magnetnega polja | | A/mm

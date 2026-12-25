@@ -132,7 +132,7 @@ opis: Interaktivna skica. Laboratorijska dvojna cev s površino 0,128 m² v prot
 
 **Izrek.** Pri istih vstopnih in izstopnih temperaturah, za katere sta mogoča oba načina, je $\Delta T_\mathrm{ln}$ v protitoku večja kot v sotoku, če se spremenita temperaturi obeh tekočin. Če se ena ne spreminja (kondenzacija, vrenje), sta enaki. Dokaz je v razdelku Za izpit.
 
-Sotok kljub temu ni brez pomena. Stena ima v njem najbolj izenačeno temperaturo, hladna tekočina pa nikjer ne pride v stik z zelo vročo steno. To izkoristijo pri snoveh, ki se zažgejo.
+Sotok kljub temu ni brez pomena. Stena ima v njem najbolj izenačeno temperaturo, hladna tekočina pa nikjer ne pride v stik z zelo vročo steno. To izkoristijo pri snoveh, ki se na vroči steni prismodijo ali razgradijo.
 
 :::premisli
 V prenosniku na eni strani kondenzira para pri $120\,^\circ\mathrm{C}$, na drugi se segreva voda. Sodelavec želi zamenjati priključka vode, da bi »dobil protitok«. Napovej, za koliko se bo tok povečal.
@@ -219,7 +219,7 @@ $\dfrac{1}{U} = \dfrac{1}{\alpha_\mathrm{t}} + 2R_f + \dfrac{d}{\lambda_\mathrm{
 7. c) V sotoku: $\Delta T_1 = 95 - 18 = 77\,\mathrm{K}$, $\Delta T_2 = 45 - 38 = 7\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (77 - 7)/\ln(77/7) \approx 29{,}2\,\mathrm{K}$. Površina je $A = 185\,000/(530{,}7 \cdot 29{,}19)\,\mathrm{m^2} \approx 11{,}9\,\mathrm{m^2}$.
 8. d) V sotoku ni mogoče: voda bi izstopila pri $50\,^\circ\mathrm{C}$, toplejša od toluena s $45\,^\circ\mathrm{C}$. V protitoku sta razliki $95 - 50 = 45\,\mathrm{K}$ in $45 - 18 = 27\,\mathrm{K}$.
 9. $\Delta T_\mathrm{ln} = (45 - 27)/\ln(45/27) \approx 35{,}2\,\mathrm{K}$, zato $A = 185\,000/(530{,}7 \cdot 35{,}24)\,\mathrm{m^2} \approx 9{,}89\,\mathrm{m^2}$. Pretok vode pade na $185\,000/(4180 \cdot 32)\,\mathrm{kg/s} \approx 1{,}38\,\mathrm{kg/s}$.
-10. Odgovor: potrebujemo $2{,}2\,\mathrm{kg/s}$ vode in $28$ cevi; čist prenosnik bi imel $6{,}8\,\mathrm{m^2}$, sotok $11{,}9\,\mathrm{m^2}$. Za $14\,\%$ več površine prihranimo $37\,\%$ vode, a le v protitoku. (Pri manjšem pretoku vode bi se $U$ nekoliko zmanjšal, zato je zadnja površina spodnja ocena.)
+10. Odgovor: potrebujemo $2{,}2\,\mathrm{kg/s}$ vode in $28$ cevi; čist prenosnik bi imel $6{,}8\,\mathrm{m^2}$, sotok $11{,}9\,\mathrm{m^2}$. Za $14\,\%$ več površine prihranimo $37{,}5\,\%$ vode, a le v protitoku. (Pri manjšem pretoku vode bi se $U$ nekoliko zmanjšal, zato je zadnja površina spodnja ocena.)
 
 ### Primer 4 – zdaj ti: stekleni hladilnik pri destilaciji
 
@@ -329,7 +329,7 @@ c) Dokaži, da bi bila pri istih štirih temperaturah $\Delta T_\mathrm{ln}$ v p
 5. Površina je obratno sorazmerna s srednjo razliko, zato ima hladilnik le $30{,}8/40 \approx 77\,\%$ potrebne površine. Ocena ni na varni strani: hladilnik toplote ne bi mogel odvesti in temperatura zmesi bi rasla.
 6. c) V sotoku sta razliki $a = T_\mathrm{t1} - T_\mathrm{h1}$ in $b = T_\mathrm{t2} - T_\mathrm{h2}$, v protitoku $a' = T_\mathrm{t1} - T_\mathrm{h2}$ in $b' = T_\mathrm{t2} - T_\mathrm{h1}$. Vsoti sta enaki: $a + b = a' + b'$.
 7. Označimo spremembi z $x = T_\mathrm{t1} - T_\mathrm{t2} > 0$ in $y = T_\mathrm{h2} - T_\mathrm{h1} > 0$. Potem je $a - b = x + y$ in $a' - b' = x - y$, zato $|a' - b'| < a - b$. Razliki sta v protitoku manj razmaknjeni.
-8. Pri stalni vsoti $S$ zapišemo $a = S(1 + s)/2$, $b = S(1 - s)/2$, kjer je $0 < s < 1$. Tedaj je $\Delta T_\mathrm{ln} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$. Ker je $\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$ naraščajoča funkcija $s$, $\Delta T_\mathrm{ln}$ z razmikom $s$ pada. Protitok ima manjši $s$, zato večjo $\Delta T_\mathrm{ln}$. ∎
+8. Pri stalni vsoti $S$ zapišemo $a = S(1 + s)/2$, $b = S(1 - s)/2$, kjer je $0 < s < 1$ (pri $s = 0$ je $\Delta T_\mathrm{ln} = S/2$, največ, kar je mogoče). Tedaj je $\Delta T_\mathrm{ln} = \dfrac{Ss}{\ln\frac{1 + s}{1 - s}}$. Ker je $\dfrac{1}{s}\ln\dfrac{1 + s}{1 - s} = 2\left(1 + \dfrac{s^2}{3} + \dfrac{s^4}{5} + \dots\right)$ naraščajoča funkcija $s$, $\Delta T_\mathrm{ln}$ z razmikom $s$ pada. Protitok ima manjši $s$, zato večjo $\Delta T_\mathrm{ln}$. ∎
 9. Številsko: $a' = 80 - 35 = 45\,\mathrm{K}$, $b' = 45 - 10 = 35\,\mathrm{K}$, $\Delta T_\mathrm{ln} = (45 - 35)/\ln(45/35) \approx 39{,}8\,\mathrm{K}$.
 10. Odgovor: hladilnik je skoraj za četrtino premajhen. Najcenejši popravek je zamenjava priključkov vode v protitok; pri istem $U$ bi potem isti površini manjkalo le še pol odstotka.
 

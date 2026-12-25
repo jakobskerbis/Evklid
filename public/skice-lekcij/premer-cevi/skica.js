@@ -18,7 +18,7 @@ function racun(D, { rho, mu }) {
   const f = lam ? 64 / re : 0.25 / log10(HRAP / D / 3.7 + 5.74 / re ** 0.9) ** 2;
   return { v, re, f, lam, prehod: !lam && re < 4000, P: (Q * f * (L / d) * rho * v * v) / 2 };
 }
-// Premer, pri katerem Re pade na 2100.
+// Premer, pri katerem Re pade na 2100; pri vodi je daleč desno od grafa, zato je tam ves tok turbulenten.
 const mejaD = ({ rho, mu }) => (1000 * 4 * Q * rho) / (PI * mu * 2100);
 
 const st = (v, d = 0) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -76,10 +76,11 @@ SKICE.cev = (root) => {
     const X = (d) => x0 + (log(d / DMIN) / log(DMAX / DMIN)) * (x1 - x0);
     const Y = (p) => yd - (log10(p / 5) / log10(6000 / 5)) * (yd - 10);
     const M = mejaD(tek);
+    const pas = M < DMAX;
     let a = "";
-    if (M > DMIN) {
+    if (pas) {
       a += `<rect class="pas" x="${x0}" y="10" width="${n(X(M) - x0)}" height="${yd - 10}"/><path class="meja" d="M${n(X(M))} 10V${yd}"/>`;
-      a += T(x0 + 4, yd - 8, "prehodno", "ob") + T(X(78), yd - 8, "laminarno", "sr");
+      a += `<text transform="translate(${n((x0 + X(M)) / 2 + 4)} ${yd - 8}) rotate(-90)" class="ob">prehodno</text>` + T(X(78), yd - 8, "laminarno", "sr");
     } else a += T(X(60), yd - 8, "turbulentno", "sr");
     for (const p of [10, 100, 1000]) a += `<path class="mr" d="M${x0} ${n(Y(p))}H${x1}"/>` + T(x0 - 6, Y(p) + 4.5, st(p), "de mu");
     for (const d of [40, 50, 60, 80, 100, 120]) a += `<path class="mr" d="M${n(X(d))} 10V${yd}"/>` + T(X(d), yd + 17, d, "sr mu");
@@ -92,14 +93,16 @@ SKICE.cev = (root) => {
       }
       return `<path class="moc ${k}" d="${d}"/>`;
     };
-    if (M > DMIN) a += veja(DMIN, M - 1e-6, "ocena") + veja(M + 1e-6, DMAX, "");
+    if (pas) a += veja(DMIN, M - 1e-6, "ocena") + veja(M + 1e-6, DMAX, "");
     else a += veja(DMIN, DMAX, "");
     const P0 = racun(D0, tek).P;
     a += `<path class="peta" d="M${n(X(D0))} ${n(Y(P0))}L${n(X(DMAX))} ${n(Y(P0 * (D0 / DMAX) ** 5))}"/>`;
-    if (D !== D0) a += `<circle class="t0" cx="${n(X(D0))}" cy="${n(Y(P0))}" r="4.5"/>` + T(X(D0) + (D < D0 ? 10 : -8), Y(P0) + (D < D0 ? 2 : 18), vat(P0), D < D0 ? "ob mu" : "ob mu de");
+    if (D !== D0) a += `<circle class="t0" cx="${n(X(D0))}" cy="${n(Y(P0))}" r="4.5"/>`;
+    // Vrednost izhodišča izpišemo le, kadar je gibljiva točka dovolj daleč, da se napisa ne prekrijeta.
+    if (D < 44 || D > 64) a += T(X(D0) + 9, Y(P0) - 7, vat(P0), "ob mu");
     a += `<circle class="t1" cx="${n(X(D))}" cy="${n(Y(s.P))}" r="7"/>`;
     const ob = D > 96;
-    a += T(X(D) + (ob ? 4 : 11), Y(s.P) - (ob ? 14 : 8), vat(s.P), `k ob t-m${ob ? " sr" : ""}`);
+    a += T(ob ? min(X(D) + 4, W - 24) : X(D) + 11, max(Y(s.P) - (ob ? 14 : 8), 14), vat(s.P), `k ob t-m${ob ? " sr" : ""}`);
     vstavi(graf, W, 230, a, `Moč za trenje v odvisnosti od premera. Pri ${D} mm je ${vat(s.P)}, pri 50 mm ${vat(P0)}.`);
   };
 
@@ -115,7 +118,7 @@ SKICE.cev = (root) => {
     drs.setAttribute("aria-valuetext", `${D} milimetrov`);
     el.querySelectorAll("[data-t]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === vrsta));
     m("v", `${st(s.v, 2)} m/s`);
-    m("re", `${st(s.re < 10000 ? s.re : Math.round(s.re / 1000) * 1000)}, ${s.lam ? "laminarno" : s.prehod ? "prehodno" : "turbulentno"}`);
+    m("re", `${st(s.re < 10000 ? s.re : Math.round(s.re / 1000) * 1000).replace(".", "\u202f")}, ${s.lam ? "laminarno" : s.prehod ? "prehodno" : "turbulentno"}`);
     m("f", st(s.f, 4));
     m("p", vat(s.P));
     const sirsa = D > D0;
@@ -123,7 +126,7 @@ SKICE.cev = (root) => {
     const prvi =
       D === D0
         ? `Izhodišče: ${vat(s.P)} pri 50 mm.`
-        : `Cev je ${st(max(D / D0, D0 / D), 2).replace(/0$/, "")}-krat ${sirsa ? "širša" : "ožja"}: hitrost je ${k(s.v / z.v)}, moč ${k(s.P / z.P)} ${sirsa ? "manjša" : "večja"}.`;
+        : `Cev je ${st(max(D / D0, D0 / D), 2).replace(/,?0+$/, "")}-krat ${sirsa ? "širša" : "ožja"}: hitrost je ${k(s.v / z.v)}, moč ${k(s.P / z.P)} ${sirsa ? "manjša" : "večja"}.`;
     const drugi = s.lam
       ? "Tok je laminaren, f je obratno sorazmeren z Re."
       : s.prehod

@@ -143,7 +143,7 @@ SKICE.napaka = (root) => {
     drs.setAttribute("aria-valuetext", `${n}`);
     pol.disabled = 2 * n > NAJ;
     let s;
-    if (n % 2) s = `Pri n = ${n} Simpsonovo pravilo ne gre: ${n === 1 ? "en pas nima para" : "zadnji pas ostane brez para"}. Pasov mora biti sodo mnogo.`;
+    if (n % 2) s = `Pri n = ${n} Simpsonovo pravilo ne gre: ${n === 1 ? "en pas nima para" : "zadnji pas ostane brez para"}. Število pasov mora biti sodo.`;
     else {
       const p = napaki(n / 2);
       s = `Pol manjši korak kot pri n = ${n / 2}: napaka trapezov je manjša ${krat(p.t / z.t)}, `;

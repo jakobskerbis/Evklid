@@ -266,7 +266,10 @@ $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{sub}H}{R}\left(\dfrac{1}{T_2} - \d
 **Rešitev:**
 
 1. Uporabimo sublimacijsko entalpijo, ker tekočine v procesu ni.
-2. $\dfrac{1}{233{,}15} - \dfrac{1}{273{,}16} = 6{,}282 \cdot 10^{-4}\,\mathrm{K^{-1}}$.
+2. Razlika obratnih temperatur:
+
+$$\frac{1}{233{,}15} - \frac{1}{273{,}16} = 6{,}282 \cdot 10^{-4}\,\mathrm{K^{-1}}$$
+
 3. Izračunaj logaritem in tlak ter pojasni, kaj se zgodi, če črpalka odpove.
 
 :::premisli
@@ -488,6 +491,7 @@ n | množina snovi | | mol
 \Delta_\mathrm{fus} | sprememba pri taljenju (na mol) | | | $\Delta_\mathrm{fus}H$: talilna entalpija
 \Delta | sprememba oziroma razlika | | | $\Delta p$: dodatni zunanji tlak
 H | entalpija | | kJ/mol
+S | entropija (na mol) | | J\,mol^{-1}\,K^{-1}
 V | prostornina | | m^3/mol
 V_\mathrm{m} | molska prostornina | V_\mathrm{m} = \frac{V}{n} | m^3/mol
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$

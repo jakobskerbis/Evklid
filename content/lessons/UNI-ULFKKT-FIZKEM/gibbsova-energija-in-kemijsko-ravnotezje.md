@@ -218,7 +218,10 @@ $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G'^\circ + RT\ln Q$, kjer je $Q = \dfrac{
 $$\Delta_\mathrm{r}G'^\circ = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$$
 
 2. Pri $37\,^\circ\mathrm{C}$ je $RT = 2579\,\mathrm{J/mol}$, zato $\ln K' = 16\,700/2579 = 6{,}48$ in $K' \approx 650$. Brez sklopitve bi bil le $0{,}0047$.
-3. $Q = \dfrac{0{,}083 \cdot 0{,}14}{5{,}0 \cdot 1{,}85} = 1{,}26 \cdot 10^{-3}$. Milimoli se okrajšajo, ker sta v števcu in imenovalcu po dva faktorja.
+3. Milimoli se okrajšajo, ker sta v števcu in imenovalcu po dva faktorja:
+
+$$Q = \frac{0{,}083 \cdot 0{,}14}{5{,}0 \cdot 1{,}85} = 1{,}26 \cdot 10^{-3}$$
+
 4. Prispevek sestave:
 
 $$RT\ln Q = 2{,}579 \cdot (-6{,}68) = -17{,}2\,\mathrm{kJ/mol}$$
@@ -343,7 +346,7 @@ $$\frac{1}{308{,}15} - \frac{1}{288{,}15} = -2{,}252 \cdot 10^{-4}\,\mathrm{K^{-
 
 $$\Delta_\mathrm{r}H^\circ = -8{,}314 \cdot \frac{-1{,}435}{-2{,}252 \cdot 10^{-4}} = -5{,}30 \cdot 10^{4}\,\mathrm{J/mol}$$
 
-3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve, razlika obratnih temperatur je zdaj $-2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Zato $\ln K = 15{,}251 - 1{,}568 = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
+3. Do $310{,}15\,\mathrm{K}$ računamo od prve meritve, razlika obratnih temperatur je zdaj $-2{,}462 \cdot 10^{-4}\,\mathrm{K^{-1}}$. Od $\ln K_1 = 15{,}251$ odštejemo $1{,}568$: $\ln K = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.
 4. Standardna Gibbsova energija:
 
 $$\Delta_\mathrm{r}G^\circ = -2{,}579 \cdot 13{,}68 = -35{,}3\,\mathrm{kJ/mol}$$
@@ -519,6 +522,7 @@ i | zaporedna oznaka snovi | | –
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
 Q | kvocient reakcije | Q = \prod_i a_i^{\nu_i} | – | s trenutnimi aktivnostmi
 K | konstanta ravnotežja | K = e^{-\Delta_\mathrm{r}G^\circ/RT} | – | odvisna le od temperature
+\theta | delež zasedenih receptorjev | | – | med 0 in 1
 K_1, K_2 | konstanti ravnotežja pri temperaturah $T_1$ in $T_2$ | | –
 T_1, T_2 | temperaturi, ki ju primerjamo | | K
 \delta | popravek $\ln(K_2/K_1)$ zaradi toplotne kapacitete | | –

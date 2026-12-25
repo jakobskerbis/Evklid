@@ -101,7 +101,7 @@ SKICE.jetra = (root) => {
     svg.setAttribute("aria-label", `Jetrna celica, ${obdobje(k)}. Aktivnost ACC ${st(100 * s.acc)} %. Od 100 acil-CoA jih gre ${s.vstop} skozi CPT1, drugi v triacilglicerole. Iz β-oksidacije nastane ${st(s.acetil)} acetil-CoA in iz njih ${st(s.ketoni)} ketonskih teles.${zavora ? "" : " Malonil-CoA ne zavira CPT1."}`);
     let t;
     if (!zavora && s.acc >= 0.5) t = "Sinteza in razgradnja tečeta hkrati: celica reže verige, ki jih je pravkar sestavila, in pri tem izgublja ATP.";
-    else if (!zavora) t = s.acc > 0 ? "CPT1 je odprt ne glede na malonil-CoA. Manj ko je ACC aktivna, manj je krožnega toka." : "Malonil-CoA ni, zato je vseeno, ali zavora deluje. Slika je enaka kot pri zdravi celici.";
+    else if (!zavora) t = s.acc > 0 ? "CPT1 je odprt ne glede na malonil-CoA. Manj ko je ACC aktivna, manj je krožnega toka." : "Malonil-CoA ni, zato je vseeno, ali zavora deluje. Slika je enaka kot z delujočo zavoro.";
     else if (k <= 1) t = "ACC dela, malonil-CoA je veliko: sinteza teče, CPT1 je skoraj zaprt.";
     else if (s.ketoni) t = k === 10 ? "Malonil-CoA ni, CPT1 je odprt. Acetil-CoA je preveč za citratni cikel, zato gre večina v ketonska telesa." : "Malonil-CoA je malo in CPT1 se odpira. Prvi presežek acetil-CoA že gre v ketonska telesa.";
     else t = "Malonil-CoA pada, CPT1 se počasi odpira. Citratni cikel in sinteza še porabita ves acetil-CoA.";

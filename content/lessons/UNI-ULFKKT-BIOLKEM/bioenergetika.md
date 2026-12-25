@@ -14,7 +14,7 @@ Prostovoljec leži v magnetu in dve minuti stiska ročaj dinamometra. Spektromet
 | kreatin | $9$ | $25$ |
 | fosfat $\mathrm{P_i}$ | $4$ | $20$ |
 
-Mišica je ves čas porabljala ATP, njegova koncentracija pa se ni premaknila. Izginil je fosfokreatin, ki ga krčenje sploh ne porablja. Encimska kinetika pove, *kako hitro* encim dela. Ne pove pa, *v katero smer* reakcija teče in zakaj se ena spojina žrtvuje za drugo.
+Mišica je ves čas porabljala ATP, njegova koncentracija pa se ni premaknila. Izginil je fosfokreatin, ki ga krčenje neposredno ne porablja. Encimska kinetika pove, *kako hitro* encim dela. Ne pove pa, *v katero smer* reakcija teče in zakaj se ena spojina žrtvuje za drugo.
 
 Za odgovor potrebujemo računovodstvo energije v celici. Isto računovodstvo uporabljajo tisti, ki ocenjujejo starost krvne konzerve, merijo sladkor v moštu, spremljajo tekmovalne konje ali vodijo čistilno napravo. Na koncu rešenih primerov se vrnemo k mišici.
 
@@ -32,7 +32,7 @@ Encim je povsod isti, smer pa ne. V vseh treh epruvetah se razmerje na koncu ust
 
 **2. Vzorec dobi ime.** Oddaljenost od ravnotežja izrazimo z energijo.
 
-**Definicija.** **Sprememba Gibbsove proste energije** $\Delta G$ je sprememba proste energije na mol pretvorbe pri danih koncentracijah. Njena negativna vrednost je največje koristno delo, ki ga reakcija lahko opravi pri stalni temperaturi in stalnem tlaku.
+**Definicija.** **Sprememba Gibbsove proste energije** $\Delta G$ je sprememba proste energije na mol pretvorbe pri danih koncentracijah. Njena negativna vrednost je največje koristno delo (brez dela zaradi spremembe prostornine), ki ga reakcija lahko opravi pri stalni temperaturi in stalnem tlaku.
 
 **Izrek (smer reakcije).** Pri stalni temperaturi in tlaku ter brez dovedenega dela reakcija spontano teče v smeri, v kateri je $\Delta G < 0$. Pri $\Delta G = 0$ je v ravnotežju, pri $\Delta G > 0$ teče v obratno smer. Velja
 $$\Delta G = \Delta G^{\circ\prime} + RT\ln Q$$
@@ -75,7 +75,7 @@ z $\Delta G^{\circ\prime} = -30{,}5\,\mathrm{kJ/mol}$. Lahko se odcepita tudi dv
 
 Od kod energija? Ne iz cepitve vezi, saj ta energijo vedno *porabi*. Produkti so stabilnejši od reaktantov, in to iz treh razlogov:
 
-- štirje negativni naboji v ATP se odbijajo, po hidrolizi se razmaknejo;
+- negativni naboji v ATP (pri pH $7$ jih je med tri in štiri) se odbijajo, po hidrolizi se razmaknejo;
 - prosti fosfat je resonančno bolj stabiliziran kot vezani;
 - ADP in $\mathrm{P_i}$ sta bolje hidratirana.
 
@@ -129,7 +129,7 @@ V raztopino glukoze in fosfata dodamo ATP ter encim, ki ATP samo hidrolizira v A
 Ne v merljivi količini. Vsota velja za skupno reakcijo, te pa tukaj ni, ker prenosa fosfata na glukozo nihče ne izvede. ATP razpade, raztopina se segreje. Energija se izkoristi le, če je hidroliza vgrajena v mehanizem.
 :::
 
-Koliko dela sklopljena reakcija zmore, je odvisno od vseh treh koncentracij v $Q$. V mišici kalcijeva črpalka z energijo enega ATP prenese dva iona $\mathrm{Ca^{2+}}$ iz citosola v membranski zbiralnik in za to potrebuje vsaj $47{,}5\,\mathrm{kJ/mol}$. Spreminjaj koncentracije in opazuj, kaj jo ustavi: pomanjkanje ATP ali bližina ravnotežja.
+Koliko dela sklopljena reakcija zmore, je odvisno od vseh treh koncentracij v $Q$. V mišici kalcijeva črpalka z energijo enega ATP prenese dva iona $\mathrm{Ca^{2+}}$ iz citosola v membranski zbiralnik in za to potrebuje vsaj $47{,}5\,\mathrm{kJ/mol}$. Spreminjaj koncentracije in opazuj, kaj jo ustavi: pomanjkanje ATP ali bližina ravnotežja. Skica pove samo, ali je energije dovolj, ne pa, kako hitro črpalka dela.
 
 :::skica atp-razmerje/crpalka
 opis: Interaktivna skica kalcijeve črpalke v mišici pri 37 °C. Učenec spreminja koncentracije ATP, ADP in fosfata. Na začetku so 10; 0,02 in 5 mmol/L, ATP da 60,2 kJ/mol, črpalka jih potrebuje 47,5 in dela. Če je ATP desetkrat manj, da 54,2 kJ/mol in črpalka še dela. V standardnih pogojih, ko je vsega po 1 mol/L, da ATP le 30,5 kJ/mol in črpalka stoji.
@@ -184,7 +184,7 @@ Celica to izrablja. NADH in NADPH se razlikujeta le za eno fosfatno skupino in i
 
 ### Primer 1: vrečka krvi v transfuzijskem centru
 
-Laboratorij preverja koncentrat eritrocitov za transfuzijo. V sveži vrečki je v celicah $2{,}25\,\mathrm{mmol/L}$ ATP, $0{,}25\,\mathrm{mmol/L}$ ADP in $1{,}65\,\mathrm{mmol/L}$ fosfata. Po petih tednih hladne hrambe izmerijo $0{,}90$; $0{,}40$ in $6{,}0\,\mathrm{mmol/L}$. Koliko energije da mol ATP v eni in koliko v drugi, ko celice segrejemo na telesno temperaturo?
+Laboratorij preverja koncentrat eritrocitov za transfuzijo. V sveži vrečki je v celicah $2{,}25\,\mathrm{mmol/L}$ ATP, $0{,}25\,\mathrm{mmol/L}$ ADP in $1{,}65\,\mathrm{mmol/L}$ fosfata. Po petih tednih hladne hrambe izmerijo $0{,}90$; $0{,}40$ in $6{,}0\,\mathrm{mmol/L}$. Koliko energije da mol ATP v eni in koliko v drugi, ko celice segrejemo na telesno temperaturo? Privzemi, da se koncentracije med segrevanjem še ne spremenijo in da so to proste, na beljakovine nevezane oblike.
 
 **Podatki:** sveža: $2{,}25$; $0{,}25$; $1{,}65\,\mathrm{mmol/L}$; stara: $0{,}90$; $0{,}40$; $6{,}0\,\mathrm{mmol/L}$ (ATP; ADP; $\mathrm{P_i}$); $\Delta G^{\circ\prime} = -30{,}5\,\mathrm{kJ/mol}$ (vzamemo, da velja tudi pri $37\,^\circ\mathrm{C}$); $T = 310\,\mathrm{K}$, $R = 8{,}314\,\mathrm{J/(mol\,K)}$
 **Iščemo:** $\Delta G$ hidrolize v obeh vrečkah
@@ -205,7 +205,7 @@ $\Delta G = \Delta G^{\circ\prime} + RT\ln\dfrac{[\mathrm{ADP}][\mathrm{P_i}]}{[
    $$\Delta G = -30{,}5 + 2{,}577 \cdot (-8{,}60) \approx -52{,}7\,\mathrm{kJ/mol}.$$
 4. Stara: $Q \approx 2{,}67 \cdot 10^{-3}$, $\ln Q \approx -5{,}93$, torej
    $$\Delta G = -30{,}5 + 2{,}577 \cdot (-5{,}93) \approx -45{,}8\,\mathrm{kJ/mol}.$$
-5. Odgovor: mol ATP da v sveži vrečki $52{,}7\,\mathrm{kJ}$, v stari $45{,}8\,\mathrm{kJ}$. ATP je v stari vrečki manj *in* vsak je vreden manj, zato črpalke v membrani teže vzdržujejo gradiente ionov.
+5. Odgovor: mol ATP da v sveži vrečki $52{,}7\,\mathrm{kJ}$, v stari $45{,}8\,\mathrm{kJ}$. ATP je v stari vrečki manj *in* vsak je vreden manj, zato imajo črpalke v membrani manj energijske rezerve za vzdrževanje gradientov ionov.
 
 ### Primer 2: glukoza v grozdnem moštu
 
@@ -270,7 +270,7 @@ $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime} = -RT\ln K'$, $\quad E = E
    $$-0{,}19 - 0{,}01284 \cdot \ln 10 \approx -0{,}22\,\mathrm{V}.$$
 8. Odgovor: $\Delta G^{\circ\prime} \approx -25\,\mathrm{kJ/mol}$, $K' \approx 2{,}5 \cdot 10^{4}$. Razmerje $\mathrm{NAD^+/NADH}$ pade s približno $2500$ na $500$, potencial z $-0{,}22$ na $-0{,}24\,\mathrm{V}$. Citosol je po teku petkrat bolj reduciran, ker NADH nastaja hitreje, kot ga mitohondriji oksidirajo.
 
-Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je diagnostično uporabna *sprememba* razmerja.
+Ocena je občutljiva: iz neposredno izmerjene $K' \approx 9 \cdot 10^{3}$ dobimo za mirovanje okoli $900$. Razlika ustreza vsega $0{,}013\,\mathrm{V}$ v $\Delta E^{\circ\prime}$. Petkratni padec je neodvisen od izbire $K'$, zato je *sprememba* razmerja zanesljivejša od posamezne vrednosti. Velja pa le pri stalnem pH: med hudim naporom se mišica zakisa, $K'$ se poveča in dejanski padec je manjši.
 
 ### Primer 4: zdaj ti (mišica v magnetu)
 
@@ -379,7 +379,7 @@ Natančno navedi, kdaj velja $\Delta G^{\circ\prime}$, izpelji zvezo z ravnotež
 
 ### Naloga 3
 
-V blatu na dnu jezera bakterije oksidirajo organske snovi. Elektrone iz NADH najprej oddajajo kisiku, globlje, kjer ga zmanjka, nitratu ($\mathrm{NO_3^-}$ v $\mathrm{NO_2^-}$) in šele nato sulfatu, iz katerega nastane smrdeč sulfid. Dano: $E^{\circ\prime}$ za $\mathrm{NAD^+/NADH}$ $-0{,}32$; $\mathrm{O_2/H_2O}$ $+0{,}815$; $\mathrm{NO_3^-/NO_2^-}$ $+0{,}42$; $\mathrm{SO_4^{2-}/HS^-}$ $-0{,}22\,\mathrm{V}$. (a) Izračunaj $\Delta G^{\circ\prime}$ na mol NADH za vse tri. (b) Največ koliko molov ATP bi lahko nastalo, če jih sinteza v celici stane $50\,\mathrm{kJ/mol}$? (c) Razloži plasti v blatu in povej, zakaj upravljavec čistilne naprave v bazen za odstranjevanje nitrata ne sme vpihovati zraka.
+V blatu na dnu jezera bakterije oksidirajo organske snovi. Elektrone iz NADH najprej oddajajo kisiku, globlje, kjer ga zmanjka, nitratu ($\mathrm{NO_3^-}$ v $\mathrm{NO_2^-}$) in šele nato sulfatu, iz katerega nastane smrdeč sulfid. Dano: $E^{\circ\prime}$ za $\mathrm{NAD^+/NADH}$ $-0{,}32$; $\mathrm{O_2/H_2O}$ $+0{,}815$; $\mathrm{NO_3^-/NO_2^-}$ $+0{,}42$; $\mathrm{SO_4^{2-}/HS^-}$ $-0{,}22\,\mathrm{V}$. (a) Izračunaj $\Delta G^{\circ\prime}$ na mol NADH za vse tri. (b) Največ koliko molov ATP bi po teh standardnih vrednostih lahko nastalo, če jih sinteza v celici stane $50\,\mathrm{kJ/mol}$? (c) Razloži plasti v blatu in povej, zakaj upravljavec čistilne naprave v bazen za odstranjevanje nitrata ne sme vpihovati zraka.
 
 **Rešitev:**
 
@@ -391,7 +391,7 @@ V blatu na dnu jezera bakterije oksidirajo organske snovi. Elektrone iz NADH naj
 4. Sulfat: $\Delta E^{\circ\prime} = -0{,}22 + 0{,}32 = 0{,}10\,\mathrm{V}$,
    $$\Delta G^{\circ\prime} = -2 \cdot 96{,}485 \cdot 0{,}10 \approx -19{,}3\,\mathrm{kJ/mol}.$$
 5. Zgornja meja za ATP: $219/50 \approx 4{,}4$; $143/50 \approx 2{,}9$; $19{,}3/50 \approx 0{,}4$ mola na mol NADH. Pri sulfatu en NADH ne plača niti enega ATP; bakterija mora energijo več prenosov najprej zbrati, kar zmore z gradientom ionov čez membrano.
-6. Plasti: kdor uporablja akceptor z bolj pozitivnim $E^{\circ\prime}$, dobi iz iste hrane več ATP, hitreje raste in tekmece izrine. Zato se akceptorji porabijo po vrsti od kisika prek nitrata do sulfata. Pri tem dejanski potenciali ob koncentracijah v blatu nekoliko odstopajo, vrstni red pa ostane.
+6. Plasti: kdor uporablja akceptor z bolj pozitivnim $E^{\circ\prime}$, dobi iz iste hrane več ATP, hitreje raste in tekmece izrine. Zato se akceptorji porabijo po vrsti od kisika prek nitrata do sulfata. Pri tem dejanski potenciali ob koncentracijah v blatu odstopajo od standardnih, vrstni red treh akceptorjev pa praviloma ostane.
 7. Čistilna naprava: ob kisiku bi iste bakterije elektrone oddajale kisiku, ker je to energijsko ugodneje, nitrat pa bi ostal v vodi. Bazen zato mešajo brez zraka.
 
 ## Drugače: Korak za korakom s številkami
@@ -414,20 +414,20 @@ Pri redoks reakcijah točko 2 zamenjaj z $\Delta E^{\circ\prime}$ in $-zF\,\Delt
 
 ## Drugače: Uporaba v stroki
 
-- **Diagnostika.** Večina avtomatskih testov za glukozo, laktat ali aktivnost jetrnih encimov je sklopljena z nastankom ali porabo NADH in odčitana pri $340\,\mathrm{nm}$.
+- **Diagnostika.** Veliko avtomatskih testov za glukozo, laktat ali aktivnost jetrnih encimov je sklopljena z nastankom ali porabo NADH in odčitana pri $340\,\mathrm{nm}$.
 - **Higiena v živilstvu.** Bris površine zmešajo z encimom luciferazo, ki ob porabi ATP oddaja svetlobo. Več svetlobe pomeni več celic in ostankov hrane, rezultat je znan v pol minute.
-- **Kozmetika in farmacija.** V serumih kombinirajo vitamina C in E. Radikal vitamina E ima višji potencial, zato ga vitamin C obnovi z enim elektronom. Izdelek ostane dlje učinkovit.
-- **Ekologija.** Redukcijski potencial prsti, izmerjen s platinsko elektrodo, pove, ali v močvirju poteka dihanje s kisikom, denitrifikacija ali nastajanje sulfida.
+- **Kozmetika in farmacija.** V serumih kombinirajo vitamina C in E. Radikal vitamina E ima višji potencial, zato ga vitamin C lahko obnovi z enim elektronom. Namesto vitamina E se porablja vitamin C, ta pa je v vodi občutljiv na zrak in svetlobo, zato je pomembna tudi embalaža.
+- **Ekologija.** Redukcijski potencial prsti, izmerjen s platinsko elektrodo, nakaže, ali v močvirju poteka dihanje s kisikom, denitrifikacija ali nastajanje sulfida.
 
 ## Drugače: Bolj natančno
 
 **Zakaj oznaka »pri pH 7« spremeni vrednosti.** Kemijski standard ima $[\mathrm{H^+}] = 1\,\mathrm{mol/L}$. Za par $\mathrm{2H^+/H_2}$ je tedaj $E^\circ = 0$. Pri pH $7$ Nernstova enačba da premik za $-0{,}0591 \cdot 7 \approx -0{,}41\,\mathrm{V}$. Premik dobijo le pari, pri katerih redukcija porabi protone; pri $\mathrm{NAD^+/NADH}$ (en $\mathrm{H^+}$ na dva elektrona) je pol manjši, pri citokromu $c$ ga skoraj ni.
 
-**ATP in magnezij.** V celici je večina ATP vezana na $\mathrm{Mg^{2+}}$, encimi pa sprejmejo prav ta kompleks. $\Delta G^{\circ\prime}$ je zato odvisna tudi od koncentracije magnezija in ionske moči; v učbenikih najdeš vrednosti od $-30$ do $-36\,\mathrm{kJ/mol}$. Pri nalogah uporabi dano.
+**ATP in magnezij.** V celici je večina ATP vezana na $\mathrm{Mg^{2+}}$, večina encimov, ki ATP porabljajo, pa sprejme prav ta kompleks. $\Delta G^{\circ\prime}$ je zato odvisna tudi od koncentracije magnezija in ionske moči; v učbenikih najdeš vrednosti od $-30$ do $-36\,\mathrm{kJ/mol}$. Pri nalogah uporabi dano.
 
 **Hitrost in ravnotežje sta povezana.** Pri elementarni reakciji je razmerje med tokom naprej $J_+$ in tokom nazaj $J_-$ enako
 $$\frac{J_+}{J_-} = e^{-\Delta G/(RT)}$$
-Pri $\Delta G = -5{,}9\,\mathrm{kJ/mol}$ in $37\,^\circ\mathrm{C}$ je tok naprej desetkrat večji. Pri vrednosti blizu nič sta tokova skoraj enaka, zato takega koraka ne moremo uspešno uravnavati z aktivnostjo encima. Celica uravnava korake daleč od ravnotežja.
+Pri $\Delta G = -5{,}9\,\mathrm{kJ/mol}$ in $37\,^\circ\mathrm{C}$ je tok naprej desetkrat večji. Pri vrednosti blizu nič sta tokova skoraj enaka, zato sprememba aktivnosti encima na neto tok skozi tak korak malo vpliva. Celica praviloma uravnava korake daleč od ravnotežja.
 
 ## Preveri se
 
@@ -446,7 +446,7 @@ točka: 2; 0
 ~ 0,01 | Zamenjal si predznak logaritma. Premica seka os pri $+2$, ne pri $-2$.
 > V ravnotežju je $\Delta G = 0$, kar je pri $\log Q = 2$, torej $K' = 10^2 = 100$. Do tega razmerja reakcija teče naprej.
 
-? NADH ($-0{,}32\,\mathrm{V}$) odda dva elektrona citokromu $c$ ($+0{,}25\,\mathrm{V}$). Oceni $\Delta G^{\circ\prime}$ v kJ/mol, s predznakom.
+? NADH ($-0{,}32\,\mathrm{V}$) odda dva elektrona, vsakega svoji molekuli citokroma $c$ ($+0{,}25\,\mathrm{V}$). Oceni $\Delta G^{\circ\prime}$ v kJ/mol, s predznakom.
 = -110 | 3
 ~ 110 | Velikost je prava. Elektroni tečejo k bolj pozitivnemu potencialu, zato je reakcija eksergona in $\Delta G^{\circ\prime}$ negativna.
 ~ -55 | Računal si z enim elektronom. NADH odda dva.

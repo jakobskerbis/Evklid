@@ -37,9 +37,9 @@ $$\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$$
 
 Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja ($C_V$ smo vzeli za stalno). $\blacksquare$
 
-**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in kopeli se ne spremeni nikoli, **skupna entropija pa se lahko poveča**.
+**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in kopeli se ne spremeni nikoli, **skupna entropija pa se lahko poveča**. Primerjajmo notranjo energijo $U$ in entropijo $S$; $T$ je temperatura, pri kateri toplota prehaja:
 
-| | energija $U$ | entropija $S$ |
+| | $U$ | $S$ |
 |---|---|---|
 | funkcija stanja | da | da |
 | prenos s toploto | $Q$ | $Q/T$ |

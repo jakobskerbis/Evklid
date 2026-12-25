@@ -259,7 +259,7 @@ $\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15
 ## Pogoste napake
 
 - **Površina ima temperaturo tekočine.** Napaka iz uvoda. Približno drži le ob strani z zelo majhnim uporom (voda v Primeru 3). Na strani z velikim uporom je razlika med površino in tekočino lahko skoraj vsa razpoložljiva razlika.
-- **Prevodnost stene v Nusseltovem številu.** V $\mathrm{Nu} = \alpha L/\lambda$ je $\lambda$ prevodnost **tekočine**, ker opisuje film. Kdor vstavi jeklo, pri vodi dobi skoraj stokrat preveliko $\alpha$.
+- **Prevodnost stene v Nusseltovem številu.** V $\mathrm{Nu} = \alpha L/\lambda$ je $\lambda$ prevodnost **tekočine**, ker opisuje film. Kdor v Primeru 3 vstavi jeklo, dobi skoraj sedemdesetkrat preveliko $\alpha$.
 - **Korelacija brez preverjenih pogojev.** Olje v ozki cevi pogosto teče laminarno. Dittus–Boelterjeva enačba tudi tedaj vrne število, a napačno. Najprej $\mathrm{Re}$, nato izbira enačbe.
 - **Seštevanje prestopnosti.** Prestopa z obeh strani stene sta zaporedna upora, zato seštevamo $1/\alpha$. Prehodnost $U$ ne more preseči manjše od obeh prestopnosti.
 - **Izboljševanje napačne strani.** »Pospešimo vodo, pa bo grelo bolje« ne pomaga, če je $99\,\%$ upora v zraku. Pred ukrepom primerjaj upore.
@@ -452,6 +452,8 @@ y | razdalja od stene | | m
 U | toplotna prehodnost | | W/(m^2\,K) | manjša od najmanjše prestopnosti
 d | debelina stene ali premer cevi | | m
 d_1, d_2 | notranji in zunanji premer cevi | | m
+d_3 | zunanji premer izolacije | | m
+R_0 | upor pare in stene skupaj na enoto ploščine | | m^2\,K/W
 l | dolžina cevi | | m
 R | toplotni upor | R = \frac{\Delta T}{\Phi} | K/W
 R_\alpha | toplotni upor prestopa | R_\alpha = \frac{1}{\alpha A} | K/W
@@ -502,5 +504,9 @@ vrednost: 0.1*(9.81*50*1.5^3*0.705/(318*0.0000175^2))^(1/3) | 228.8
 vrednost: 0.023*15625^0.8*0.71^0.4 | 45.4
 vrednost: 870*1.2*0.025/0.05 | 522
 vrednost: 3.66*0.14/0.025 | 20.5
+vrednost: 1/(1/(600.6*4^0.8)+0.005/16+1/540.5) | 369
+vrednost: 1/(1/600.6+0.005/16+1/40) | 37.1
+vrednost: 1/(1/(600.6*4^0.8)+0.005/16+1/40) | 38.7
+vrednost: 1/(1/600.6+0.005/16+1/(40*4^0.8)) | 97.8
 vrednost: 800*10/50 | 160
 >>

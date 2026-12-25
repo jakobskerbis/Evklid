@@ -9,7 +9,7 @@ Izpitno vprašanje, ki ga zdaj še ne moreš rešiti:
 
 *Enoletno deklico po virozi, med katero skoraj ni jedla, zaspano pripeljejo na urgenco. Glukoza v krvi je $1{,}7\,\mathrm{mmol/L}$ (normalno nad $3{,}5$). Prostih maščobnih kislin je veliko, ketonskih teles nenavadno malo. V krvi najdejo oktanoilkarnitin, spojino z osmimi ogljiki v verigi. Kateri encim ne dela, koliko energije celica izgubi in zakaj je padla prav glukoza?*
 
-Dojenčkov z okvaro tega encima je približno eden na petnajst tisoč. Presejalni test iz pete jo odkrije, zdravljenje pa je preprosto: otrok ne sme dolgo stradati. Da boš odgovor znal izpeljati, moraš vedeti, kako celica maščobno kislino razreže, kaj nastane iz kosov in kako jo iz istih kosov spet sestavi.
+Dojenčkov z okvaro tega encima je približno eden na petnajst tisoč. Presejalni test iz pete jo odkrije že v prvih dneh življenja, najnevarnejše za take otroke pa je dolgo stradanje. Zdravljenje vodijo specialisti za presnovne bolezni; tu nas zanima biokemija. Da boš odgovor znal izpeljati, moraš vedeti, kako celica maščobno kislino razreže, kaj nastane iz kosov in kako jo iz istih kosov spet sestavi.
 
 Iste poti odločajo o ketozi krav molznic, kalitvi sončnice, donosu mikrobnega olja in delovanju lojnic. V Primeru 4 se vrnemo k deklici.
 
@@ -19,19 +19,19 @@ Gradimo po majhnih korakih. Po vsakem je kratek preizkus; če nanj ne znaš odgo
 
 **1. Iz zaloge v kri.** Maščobno tkivo hrani **triacilglicerole**: tri maščobne kisline, zaestrene z glicerolom. Gram maščobe da okoli $37\,\mathrm{kJ}$, gram ogljikovih hidratov okoli $17$. Ogljiki v maščobi so namreč bolj reducirani, poleg tega se maščoba shranjuje brez vode.
 
-Med stradanjem glukagon in adrenalin prek cAMP in proteinske kinaze A sprožita **lipolizo**: lipaze odcepijo maščobne kisline. Te po krvi potujejo vezane na albumin. Glicerol gre v jetra, kjer iz njega nastane glukoza. Inzulin lipolizo zavira.
+Med stradanjem inzulin pade, adrenalin (pri nekaterih živalih izrazito tudi glukagon) pa prek cAMP in proteinske kinaze A sproži **lipolizo**: lipaze odcepijo maščobne kisline. Te po krvi potujejo vezane na albumin. Glicerol gre v jetra, kjer iz njega nastane glukoza. Inzulin lipolizo zavira.
 
 *Preizkus:* kateri del triacilglicerola lahko postane glukoza? (Glicerol.)
 
-**2. Aktivacija.** V citosolu acil-CoA-sintetaza maščobno kislino veže na koencim A:
+**2. Aktivacija.** Acil-CoA-sintetaza na zunanji mitohondrijski membrani maščobno kislino s citosolne strani veže na koencim A:
 $$\begin{gathered}\mathrm{R{-}COOH + CoA + ATP}\\ \mathrm{\to R{-}CO{-}CoA + AMP + PP_i}\end{gathered}$$
 Pirofosfat se takoj razcepi, zato je korak nepovraten. ATP pri tem razpade do AMP. Da iz AMP spet nastane ADP, je potreben še en ATP, zato štejemo **strošek dveh ATP**.
 
 *Preizkus:* ali se strošek poveča pri daljši verigi? (Ne, aktivacija je ena sama.)
 
-**3. Skozi membrano.** Dolgoverižni acil-CoA ne prehaja notranje mitohondrijske membrane. **Karnitinski čolniček** ga prenese v treh korakih: karnitin-palmitoiltransferaza 1 (CPT1) na zunanji strani prestavi acil s CoA na karnitin, translokaza acilkarnitin zamenja za prosti karnitin, CPT2 v matriksu acil vrne na CoA.
+**3. Skozi membrano.** Dolgoverižni acil-CoA ne prehaja notranje mitohondrijske membrane. **Karnitinski čolniček** ga prenese v treh korakih: karnitin-palmitoiltransferaza 1 (CPT1) v zunanji mitohondrijski membrani prestavi acil s CoA na karnitin, translokaza acilkarnitin zamenja za prosti karnitin, CPT2 v matriksu acil vrne na CoA.
 
-CPT1 je glavna kontrolna točka razgradnje. Zavira jo **malonil-CoA**, prvi intermediat sinteze. Kisline z do približno $12$ ogljiki lahko vstopijo tudi brez čolnička.
+CPT1 je glavna kontrolna točka razgradnje. Zavira jo **malonil-CoA**, prvi intermediat sinteze. Kratke in srednje dolge kisline (do približno $12$ ogljikov) lahko vstopijo tudi brez čolnička; na CoA se vežejo šele v matriksu.
 
 *Preizkus:* kaj se nabira v citosolu, če karnitina primanjkuje? (Dolgoverižni acil-CoA, iz katerega spet nastajajo triacilgliceroli.)
 
@@ -91,7 +91,7 @@ Pravilo velja ob razmerjih P/O $2{,}5$ in $1{,}5$. Palmitat da $7 \cdot 16 - 6 =
 :::premisli
 Mišica pri vsakem krogu porabi eno molekulo vode, celotna oksidacija maščobe pa vodo sprošča. Od kod pride?
 ---
-Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane voda. Teh je mnogo več kot porabljenih molekul pri adiciji. Kamela in kitova mladica tako del vode dobita iz maščobe.
+Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane voda. Teh je mnogo več kot porabljenih molekul pri adiciji. Medved med zimskim spanjem ne pije: vodo dobi predvsem iz lastne maščobe.
 :::
 
 **6. Dvojne vezi in liho število ogljikov.** Naravne dvojne vezi so *cis* in pogosto na napačnem mestu, encimi pa zahtevajo *trans*-Δ².
@@ -119,7 +119,7 @@ Poraba (mišica, srce, ledvica, možgani): 3-hidroksibutirat se oksidira v aceto
 
 *Preizkus:* koliko ATP da en 3-hidroksibutirat? ($2{,}5 + 2 \cdot 10 - 1 = 21{,}5$.)
 
-Acetoacetat in 3-hidroksibutirat sta aniona kislin. Ob pomanjkanju inzulina se lipoliza in ketogeneza ne ustavita, zato koncentracija ketonskih teles preseže zmogljivost pufrov in nastane **ketoacidoza**. Pri običajnem stradanju tega ni: ketoni sprožijo nekaj inzulina, ta pa lipolizo zavre.
+Acetoacetat in 3-hidroksibutirat sta aniona kislin. Ob pomanjkanju inzulina se lipoliza in ketogeneza ne ustavita, zato koncentracija ketonskih teles preseže zmogljivost pufrov in nastane **ketoacidoza**. Pri zdravem človeku med stradanjem tega navadno ni: nekaj inzulina se še izloča in lipolizo drži pod nadzorom.
 
 **8. Sinteza ni obratna razgradnja.** Kadar je glukoze dovolj, jetra in maščobno tkivo gradita maščobne kisline v citosolu. Snov za gradnjo, acetil-CoA, je v mitohondriju in ne more ven. Zato potuje kot **citrat**: v citosolu ga ATP-citrat-liaza ob porabi enega ATP razcepi v acetil-CoA in oksaloacetat.
 
@@ -146,7 +146,7 @@ Rastline maščobne kisline gradijo v plastidih, razgrajujejo pa jih v peroksiso
 
 **Pravilo (vzajemno uravnavanje).** Ko je ACC aktivna, nastaja malonil-CoA, ki je hkrati gradnik sinteze *in* zaviralec CPT1. Zato v isti celici sinteza in razgradnja ne tečeta hkrati s polno hitrostjo.
 
-- Inzulin sproži defosforilacijo ACC: aktivna, sinteza teče.
+- Inzulin spodbudi defosforilacijo ACC: aktivna, sinteza teče.
 - Glukagon in AMP-aktivirana kinaza (senzor pomanjkanja energije) povzročita fosforilacijo ACC: neaktivna, CPT1 je sproščena.
 - Citrat ACC aktivira, palmitoil-CoA jo zavira.
 
@@ -246,7 +246,7 @@ $N = 4 \cdot (\text{število krogov}) + 10 \cdot (\text{število acetil-CoA}) - 
 :::premisli
 Koliko ATP nastane in zakaj je glukoza nizka?
 ---
-$4 \cdot 4 + 4 \cdot 10 - 2 = 54$ ATP, torej $54/106 \approx 51\,\%$. V resnici je še manj, ker ujeti CoA zavira tudi druge korake. Acetil-CoA primanjkuje, zato nastane malo ketonskih teles. Glukoneogenezi manjkajo ATP, NADH in acetil-CoA, ki aktivira piruvat-karboksilazo; hkrati tkiva brez maščob in ketonov porabijo več glukoze. Ukrep: takoj glukoza, naprej pa redni obroki brez dolgega stradanja in brez pripravkov s srednjeverižnimi maščobami.
+$4 \cdot 4 + 4 \cdot 10 - 2 = 54$ ATP, torej $54/106 \approx 51\,\%$. V resnici je še manj, ker ujeti CoA zavira tudi druge korake. Acetil-CoA primanjkuje, zato nastane malo ketonskih teles. Glukoneogenezi manjkajo ATP, NADH in acetil-CoA, ki aktivira piruvat-karboksilazo; hkrati tkiva brez maščob in ketonov porabijo več glukoze. Od tod tudi logika bolnišnične oskrbe: dovedena glukoza nadomesti manjkajoče gorivo in z inzulinom zavre lipolizo, zato oktanoil-CoA neha nastajati. Načrt prehrane določi specialist.
 :::
 
 ## Pogoste napake
@@ -283,7 +283,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Bolnik po operaciji prebavil dva tedna skoraj ne je. Njegova jetra na dan izločijo $150\,\mathrm{g}$ 3-hidroksibutirata ($M = 104{,}1\,\mathrm{g/mol}$), ki ga možgani in mišice v celoti oksidirajo. (a) Koliko gramov palmitinske kisline ($256{,}4\,\mathrm{g/mol}$) jetra za to porabijo na dan? (b) Koliko molov ATP pri tem dobijo jetra in koliko druga tkiva? (c) Koliko glukoze ($32$ ATP, $180{,}2\,\mathrm{g/mol}$) bi druga tkiva sicer morala oksidirati? (d) Koliko telesnih beljakovin to prihrani, če je za $1\,\mathrm{g}$ glukoze potrebnih okoli $1{,}75\,\mathrm{g}$ beljakovin?
+V klinični raziskavi stradanja pod stalnim zdravniškim nadzorom udeleženec že dva tedna ne uživa hrane. Njegova jetra na dan izločijo $150\,\mathrm{g}$ 3-hidroksibutirata ($M = 104{,}1\,\mathrm{g/mol}$), ki ga možgani in mišice v celoti oksidirajo. (a) Koliko gramov palmitinske kisline ($256{,}4\,\mathrm{g/mol}$) jetra za to porabijo na dan? (b) Koliko molov ATP pri tem dobijo jetra in koliko druga tkiva? (c) Koliko glukoze ($32$ ATP, $180{,}2\,\mathrm{g/mol}$) bi druga tkiva sicer morala oksidirati? (d) Koliko telesnih beljakovin to prihrani, če je za $1\,\mathrm{g}$ glukoze potrebnih okoli $1{,}75\,\mathrm{g}$ beljakovin?
 
 **Rešitev:**
 
@@ -305,12 +305,12 @@ Natančno opiši reakcijo acetil-CoA-karboksilaze in njeno uravnavanje. Utemelji
 2. Aktivirata ga citrat (znak obilja acetil-CoA) in inzulin prek defosforilacije. Zavirata ga palmitoil-CoA (končni produkt) in fosforilacija, ki jo spodbujata glukagon in AMP-aktivirana kinaza.
 3. Produkt malonil-CoA zavre CPT1. Ko sinteza teče, nove verige ne morejo v mitohondrij, zato jih celica ne razgradi sproti.
 4. V obratni smeri: ob nizkem malonil-CoA sinteza nima gradnika, CPT1 pa je sproščena. Isti metabolit torej poti preklopi nasprotno. Brez tega bi krožni proces samo porabljal ATP.
-5. Zdravilo: malonil-CoA pade, zato se hkrati zmanjša sinteza in poveča β-oksidacija. Maščoba v jetrih se zmanjša po obeh poteh. Ker nastane več acetil-CoA, lahko narastejo tudi ketonska telesa.
+5. Zdravilo: malonil-CoA pade, zato se hkrati zmanjša sinteza in poveča β-oksidacija. Maščoba v jetrih se zato lahko zmanjša po obeh poteh. Ker nastane več acetil-CoA, lahko narastejo tudi ketonska telesa.
 6. Možen stranski učinek: malonil-CoA je potreben tudi za podaljševanje večkrat nenasičenih kislin. Kadar teh primanjkuje, jetra sproščajo več triacilglicerolov v kri.
 
 ### Naloga 3
 
-Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja. Glavna kislina je linolna (18 C, *cis*-Δ⁹,Δ¹², $M = 280{,}4\,\mathrm{g/mol}$). (a) Koliko ATP da popolna oksidacija linolne kisline v človeški mišici po obroku s sončničnim oljem? (b) V semenu se acetil-CoA prek glioksilatnega cikla pretvori v sladkor: iz štirih acetil-CoA nastane ena glukoza. Koliko gramov glukoze da $1\,\mathrm{g}$ linolne kisline? (c) Zakaj tega človek ne zmore, krava pa iz nekaj odstotkov mlečnih kislin s $17$ ogljiki vseeno lahko dobi glukozo?
+Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja. Glavna kislina je linolna (18 C, *cis*-Δ⁹,Δ¹², $M = 280{,}4\,\mathrm{g/mol}$). (a) Koliko ATP da popolna oksidacija linolne kisline v človeški mišici po obroku s sončničnim oljem? (b) V semenu se acetil-CoA prek glioksilatnega cikla pretvori v sladkor: iz štirih acetil-CoA nastane ena glukoza. Koliko gramov glukoze da $1\,\mathrm{g}$ linolne kisline? (c) Zakaj tega človek ne zmore, krava pa iz maščobnih kislin s $17$ ogljiki (v njeni maščobi jih je okoli odstotek) vseeno lahko dobi glukozo?
 
 **Rešitev:**
 
@@ -328,10 +328,10 @@ Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja.
 
 ## Drugače: Na sliki
 
-Obe poti nariši v isto celico in poišči edino mesto, kjer se vidita.
+Obe poti nariši v isto celico in poišči mesto, kjer ena vpliva na drugo. Mitohondrijski membrani sta narisani kot en pas; CPT1 je v resnici v zunanji.
 
 :::risba skica
-opis: Shema jetrne celice. Vodoravni pas je notranja mitohondrijska membrana, zgoraj citosol, spodaj matriks. Levo gre acil-CoA iz citosola skozi CPT1 v matriks, kjer β-oksidacija naredi acetil-CoA. Desno gre citrat iz matriksa v citosol, kjer nastane malonil-CoA in iz njega palmitat. Črtkana puščica od malonil-CoA do CPT1 pomeni zaviranje.
+opis: Shema jetrne celice. Vodoravni pas poenostavljeno združuje zunanjo in notranjo mitohondrijsko membrano, zgoraj citosol, spodaj matriks. Levo gre acil-CoA iz citosola skozi CPT1 v matriks, kjer β-oksidacija naredi acetil-CoA. Desno gre citrat iz matriksa v citosol, kjer nastane malonil-CoA in iz njega palmitat. Črtkana puščica od malonil-CoA do CPT1 pomeni zaviranje.
 območje: 0; 0 .. 330; 240
 pravokotnik: 0; 98 .. 330; 118 | siva
 napis: 60; 214 | acil-CoA
@@ -358,16 +358,16 @@ napis: 292; 62 | matriks
 
 Sledi z očmi trem prizorom:
 
-1. **Po obroku.** Citrata je veliko, desni tok teče navzgor v palmitat. Malonil-CoA s črtkano puščico zapre CPT1, leva stran miruje.
-2. **Ponoči.** Glukagon ugasne ACC. Črtkana puščica izgine, CPT1 se odpre, levi tok teče v acetil-CoA.
+1. **Po obroku.** Citrata je veliko, desni tok teče navzgor v palmitat. Malonil-CoA s črtkano puščico skoraj zapre CPT1, leva stran komaj teče.
+2. **Ponoči.** Glukagon zavira ACC. Črtkana puščica zbledi, CPT1 se odpre, levi tok teče v acetil-CoA.
 3. **Po dveh dneh brez hrane.** Levi tok je tako močan, da acetil-CoA preseže zmogljivost cikla. Citrata skoraj ni, ker manjka oksaloacetata. Presežek gre v ketonska telesa.
 
 ## Drugače: Uporaba v stroki
 
 - **Presejanje novorojencev.** Iz kaplje krvi s pete masni spektrometer izmeri acilkarnitine različnih dolžin. Dolžina, ki se kopiči, pove, kateri encim ne dela.
-- **Reja živine.** Prosta maščobna kislina in 3-hidroksibutirat v krvi pokažeta energijski primanjkljaj črede, še preden pade količina mleka. Živali dajo propilenglikol, iz katerega v jetrih nastane glukoza.
-- **Farmacija.** Zaviralci prenašalca SGLT2 z urinom odstranjujejo glukozo in znižajo inzulin. Redko sprožijo ketoacidozo ob skoraj normalni glukozi, zato farmacevt bolnika opozori na slabost in hitro dihanje.
-- **Nega kože.** Lojnice same sintetizirajo maščobne kisline za loj. Zaviranje ACC v koži so preizkušali kot pristop k zdravljenju aken.
+- **Reja živine.** Proste maščobne kisline in 3-hidroksibutirat v krvi pokažejo energijski primanjkljaj črede, še preden pade količina mleka. Veterinar lahko predpiše propilenglikol, iz katerega v jetrih nastane glukoza.
+- **Farmacija.** Zaviralci prenašalca SGLT2 z urinom odstranjujejo glukozo in znižajo inzulin. Redko sprožijo ketoacidozo ob skoraj normalni glukozi, zato farmacevt bolnika pouči, da slabost, bruhanje ali hitro dihanje zahtevajo takojšen stik z zdravnikom.
+- **Nega kože.** Lojnice same sintetizirajo maščobne kisline za loj. Zaviranje ACC v koži so preizkušali kot pristop k zdravljenju aken, a v velikih kliničnih raziskavah učinka niso potrdili.
 - **Rastline.** Nekateri herbicidi zavirajo plastidno ACC trav. Širokolistne rastline imajo večinoma drugačno obliko encima in škropljenje preživijo.
 
 ## Drugače: Bolj natančno
@@ -419,7 +419,7 @@ napis: 5,6; 5,1 | 3-hidroksibutirat
 ~ 6 | To je število krogov, ne ogljikov.
 > En $\mathrm{FADH_2}$ na krog pomeni $6$ krogov in $7$ acetil-CoA, torej $7 \cdot 2 = 14$ ogljikov (miristinska kislina).
 
-? Krema proti aknam v celicah lojnic zavre acetil-CoA-karboksilazo. Kaj pričakuješ v teh celicah?
+? Poskusna krema v celicah lojnic zavre acetil-CoA-karboksilazo. Kaj pričakuješ v teh celicah?
 - Manj sinteze in manj β-oksidacije, ker sta poti povezani.
 ~ Povezani sta nasprotno: malonil-CoA eno omogoča, drugo zavira.
 - Več sinteze, ker se acetil-CoA ne porablja za malonil-CoA.

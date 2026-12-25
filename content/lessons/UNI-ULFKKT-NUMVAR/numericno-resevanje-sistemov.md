@@ -69,7 +69,7 @@ To ni nič in eliminacija se nadaljuje do konca. Množitelji sestavijo $L$.
 
 *Preizkus:* ali ima $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$ LU razcep? Ne, ker je $D_1 = 0$, čeprav je matrika obrnljiva.
 
-**6. Pivotiranje.** Ničelni pivot ustavi račun, zelo majhen pa ga tiho pokvari. Vzemimo sistem $0{,}0001x + y = 1$ in $x + y = 2$ ter računajmo na tri veljavna mesta. Množitelj je $10\,000$. V drugi vrstici ostane $-9999y = -9998$, zaokroženo $-10\,000y = -10\,000$, zato $y = 1$. Iz prve vrstice potem sledi $x = 0$. Prava rešitev pa je blizu $(1;\ 1)$!
+**6. Pivotiranje.** Ničelni pivot ustavi račun, zelo majhen pa ga lahko tiho pokvari. Vzemimo sistem $0{,}0001x + y = 1$ in $x + y = 2$ ter računajmo na tri veljavna mesta. Množitelj je $10\,000$. V drugi vrstici ostane $-9999y = -9998$, zaokroženo $-10\,000y = -10\,000$, zato $y = 1$. Iz prve vrstice potem sledi $x = 0$. Prava rešitev pa je blizu $(1;\ 1)$!
 
 Kriv je velik množitelj: podatki druge vrstice se pri zaokroževanju izgubijo. Zato pred vsakim korakom na vrh prestavimo vrstico, ki ima v stolpcu po absolutni vrednosti največji element. To je **delno pivotiranje**; vsi množitelji so tedaj po absolutni vrednosti največ $1$. Zamenjave zapiše permutacijska matrika $P$, identiteta s premešanimi vrsticami:
 
@@ -113,7 +113,7 @@ V aplikaciji premakni drugi signal za tisočinko: premici na pogled mirujeta, pr
 
 *Preizkus:* bi pomagal natančnejši računalnik? Ne, napaka je v meritvi. Pomaga kanal, ki topili bolje loči.
 
-**8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taka matrika je **redka**. LU razcep veliko ničel zapolni in pomnilnika lahko zmanjka. Druga pot je izboljševanje približka, kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
+**8. Iterativne metode.** V velikih modelih ima vsaka enačba le nekaj neničelnih koeficientov; taka matrika je **redka**. LU razcep lahko veliko ničel zapolni, zato pri velikem modelu včasih zmanjka pomnilnika. Druga pot je izboljševanje približka, kot pri Newtonovi metodi. Iz $i$-te enačbe izrazimo $i$-to neznanko in na desno vstavimo stari približek. To je **Jacobijeva metoda**:
 
 $$x_i^{(k+1)} = \frac{1}{a_{ii}}\Bigl(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Bigr)$$
 
@@ -294,7 +294,7 @@ Tri dele stroja v vrsti povezujejo vzmeti s togostjo $1\,\mathrm{kN/mm}$, z ogro
 7. (c) Ker je $4 > 1$, $4 > 2$ in $4 > 1$, je matrika strogo diagonalno dominantna in metoda konvergira; $q = \frac{2}{4} = 0{,}5$.
 8. Izpeljava: po trikotniški neenakosti je $e_0 \le \lVert x^{(1)} - x^{(0)}\rVert + e_1$. Ker je $e_1 \le q\,e_0$, sledi $e_0 \le \frac{1}{1-q}\lVert x^{(1)} - x^{(0)}\rVert$. Upoštevamo še $e_k \le q^k e_0$.
 9. Prvi Jacobijev približek je $(0{,}5;\ 1;\ 2{,}5)$, zato je norma razlike $2{,}5$. Zahtevamo $5 \cdot 0{,}5^k < 10^{-3}$, torej $2^k > 5000$. Ker je $2^{12} = 4096$ in $2^{13} = 8192$, zadošča $k = 13$.
-10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; napaka po dveh Gauss-Seidlovih korakih je približno $0{,}22\,\mathrm{mm}$, Jacobi potrebuje $13$ korakov.
+10. Odgovor: odmiki so $1$, $2$ in $3\,\mathrm{mm}$; napaka po dveh Gauss-Seidlovih korakih je približno $0{,}22\,\mathrm{mm}$, Jacobijevi metodi po oceni zagotovo zadošča $13$ korakov.
 
 ### Naloga 2
 
@@ -350,13 +350,13 @@ Stopnice so vse krajše, ker je prva premica strma, druga pa položna: to je dia
 
 ## Drugače: Bolj natančno
 
-Matriko razstavimo na $A = M - N$, kjer je $M$ lahko obrnljiva. Za napako iteracije $Mx^{(k+1)} = Nx^{(k)} + b$ velja
+Matriko razstavimo na $A = M - N$, kjer je $M$ obrnljiva in je sisteme z njo preprosto rešiti. Za napako iteracije $Mx^{(k+1)} = Nx^{(k)} + b$ velja
 
 $$\varepsilon^{(k+1)} = G\,\varepsilon^{(k)}, \qquad G = M^{-1}N$$
 
 Pri Jacobijevi metodi je $M$ diagonala matrike $A$, pri Gauss-Seidlovi njen spodnji trikotnik skupaj z diagonalo. Metoda konvergira iz vsakega začetka **natanko tedaj**, ko je spektralni radij $\rho(G)$, to je največja absolutna vrednost lastnih vrednosti, manjši od $1$. Norma je vedno vsaj $\rho(G)$, zato je pogoj $q < 1$ iz našega izreka (pri Jacobiju je $q = \lVert G\rVert$) samo zadosten.
 
-Za hale je Jacobijev $\rho \approx 0{,}458$, precej manj od $q = \frac{2}{3}$. Ocena s $q$ je varna, a pesimistična. Pri tridiagonalnih matrikah je Gauss-Seidlov spektralni radij kvadrat Jacobijevega, tu $0{,}458^2 \approx 0{,}21$. En Gauss-Seidlov korak zato opravi delo dveh Jacobijevih.
+Za hale je Jacobijev $\rho \approx 0{,}458$, precej manj od $q = \frac{2}{3}$. Ocena s $q$ je varna, a pesimistična. Pri tridiagonalnih matrikah je Gauss-Seidlov spektralni radij kvadrat Jacobijevega, tu $0{,}458^2 \approx 0{,}21$. En Gauss-Seidlov korak zato po veliko korakih zaleže približno za dva Jacobijeva.
 
 ## Preveri se
 
@@ -389,7 +389,7 @@ točka: 12; -6 | B | pod | polno
 + Ker so potem množitelji po absolutni vrednosti največ $1$ in podatkov drugih vrstic ne prekrijejo.
 - Ker se s tem zmanjša $\kappa(A)$ in sistem postane dobro pogojen.
 ~ Zamenjava vrstic občutljivosti sistema ne spremeni. Pivotiranje omeji le napake postopka.
-> Pri majhnem pivotu so množitelji ogromni in zaokroževanje izbriše podatke drugih vrstic.
+> Pri zelo majhnem pivotu so množitelji lahko ogromni in zaokroževanje lahko izbriše podatke drugih vrstic.
 
 ? V arhivu simulacije toplotnega toka so ostali le $L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$, $U = \begin{pmatrix} 2 & 1 \\ 0 & 4 \end{pmatrix}$ in rešitev $x = (1;\ 2)$. Kakšna je bila desna stran $b$ sistema $Ax = b$?
 - $(4;\ 8)$

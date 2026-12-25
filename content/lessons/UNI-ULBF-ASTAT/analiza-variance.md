@@ -122,15 +122,17 @@ $$F = \frac{\mathrm{MS}_B}{\mathrm{MS}_W}$$
 
 $H_0$ zavrnemo, če je $F$ prevelik, torej pri $F \geq F_{k-1,\,N-k;\,1-\alpha}$. Test je vedno **desnostranski**: razlike med povprečji, navzgor ali navzdol, števec samo povečajo.
 
-Za naše trgovine je $\mathrm{MS}_B = \frac{23{,}33}{2} = 11{,}67$ in $\mathrm{MS}_W = \frac{30}{12} = 2{,}5$. Rezultate zberemo v **tabelo ANOVA**:
+Za naše trgovine je $\mathrm{MS}_B = \frac{23{,}33}{2} = 11{,}67$ in $\mathrm{MS}_W = \frac{30}{12} = 2{,}5$. Rezultate zberemo v **tabelo ANOVA** (pr. st. so prostostne stopnje):
 
-| vir | SS | prostostne stopnje | MS |
+| vir | SS | pr. st. | MS |
 |---|---|---|---|
 | med skupinami | 23,33 | 2 | 11,67 |
 | znotraj skupin | 30,00 | 12 | 2,50 |
 | skupaj | 53,33 | 14 | |
 
 Statistika je $F = \frac{11{,}67}{2{,}5} = 4{,}67$, kritična vrednost pri $\alpha = 0{,}05$ pa $F_{2,\,12;\,0{,}95} = 3{,}89$. Ker je $4{,}67 > 3{,}89$, $H_0$ zavrnemo ($p = 0{,}032$).
+
+**$p$-vrednost** je verjetnost, da bi ob resnični $H_0$ in izpolnjenih predpostavkah dobili tolikšen ali še večji $F$. To *ni* verjetnost, da $H_0$ velja. Pogoj $p \leq \alpha$ pomeni isto kot $F$ nad kritično vrednostjo.
 
 :::risba graf
 opis: Gostota porazdelitve F z 2 in 12 prostostnimi stopnjami pada od 1 proti 0. Navpična črta je pri F = {a:.1}; ploščina pod krivuljo desno od nje je p-vrednost {exp(-6*ln(1+a/6)):.3}. V aplikaciji drsnik premika črto.
@@ -157,17 +159,15 @@ opis: Interaktivna skica. Petnajst trgovin v skupinah A, B in C s povprečji 12,
 
 **5. Predpostavke in kako jih preverimo.** Izrek velja le ob treh predpostavkah. Preverjamo jih na **rezidualih** $e_{ij} = y_{ij} - \bar y_i$, ne na surovih podatkih: ti imajo lahko več vrhov samo zato, ker se povprečja razlikujejo.
 
-| predpostavka | preverjanje | če ne velja |
-|---|---|---|
-| neodvisnost meritev | načrt poskusa, naključna razporeditev | nov načrt ali drug model |
-| normalnost odklonov | Q–Q graf rezidualov, Shapiro–Wilkov test | transformacija, Kruskal–Wallisov test |
-| enake variance | graf rezidualov, Levenov test | Welcheva ANOVA, transformacija |
+- **Neodvisnost meritev** zagotavljamo z načrtom poskusa: enote naključno razporedimo in vsako štejemo za eno samo ponovitev. Če ne velja, potrebujemo nov načrt ali drug model.
+- **Normalnost odklonov** presodimo na Q–Q grafu rezidualov (točke naj ležijo blizu premice) ali s Shapiro–Wilkovim testom. Če ne velja, podatke transformiramo ali uporabimo Kruskal–Wallisov test, ki primerja range, ne povprečij.
+- **Enake variance** presodimo na grafu rezidualov ali z Levenovim testom. Če ne veljajo, uporabimo Welchevo ANOVA ali transformacijo.
 
-Najnevarnejša je kršitev neodvisnosti. Če ekolog iz istega jezera vzame deset vzorcev vode, nima desetih ponovitev »jezera«, ampak eno, izmerjeno desetkrat. Temu rečemo **psevdoreplikacija**; $\mathrm{MS}_W$ je premajhen in $F$ prevelik.
+Najnevarnejša je kršitev neodvisnosti. Če ekolog iz istega jezera vzame deset vzorcev vode, nima desetih ponovitev »jezera«, ampak eno, izmerjeno desetkrat. Temu rečemo **psevdoreplikacija**; $\mathrm{MS}_W$ je zato praviloma premajhen in $F$ prevelik.
 
 Na zmerno nenormalnost je test pri večjih in enako velikih skupinah precej neobčutljiv, saj so povprečja po centralnem limitnem izreku približno normalna. Za enakost varianc je uporabno hitro pravilo: največji vzorčni standardni odklon naj ne bo več kot dvakrat večji od najmanjšega. Pri koncentracijah in številu bakterijskih kolonij razpršenost pogosto raste s povprečjem; takrat pomaga logaritmiranje podatkov.
 
-**6. Post-hoc primerjave.** Zavrnjena $H_0$ pove, da niso vsa povprečja enaka, ne pa, katera se razlikujejo. Pri $k$ skupinah je $m = \binom k2$ parov. **Družinska napaka** je verjetnost, da med $m$ testi naredimo vsaj eno napako 1. vrste. Prav ta je v uvodni uganki zrasla na $0{,}44$.
+**6. Post-hoc primerjave.** Ko $H_0$ zavrnemo, sklepamo, da niso vsa povprečja enaka, ne vemo pa, katera se razlikujejo. Pri $k$ skupinah je $m = \binom k2$ parov. **Družinska napaka** je verjetnost, da med $m$ testi naredimo vsaj eno napako 1. vrste. Prav ta je v uvodni uganki zrasla na $0{,}44$.
 
 **Izrek (Bonferroni).** Če vsakega od $m$ testov opravimo pri stopnji značilnosti $\frac{\alpha}{m}$, je družinska napaka največ $\alpha$, tudi če testi niso neodvisni.
 
@@ -183,7 +183,7 @@ Za primerjavo *vseh* parov je natančnejši **Tukeyjev test** (HSD, angl. *hones
 
 $$\mathrm{HSD} = q_{k,\,N-k;\,1-\alpha}\sqrt{\frac{\mathrm{MS}_W}{n}}.$$
 
-Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj natanko $\alpha$. Pri trgovinah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in
+Kvantil $q$ studentiziranega razpona preberemo iz tabele. Opisuje razliko med *največjim* in *najmanjšim* od $k$ povprečij, zato je družinska napaka vseh parov skupaj natanko $\alpha$, če so vsa povprečja $\mu_i$ enaka, sicer pa kvečjemu $\alpha$. Pri trgovinah je $q_{3,\,12;\,0{,}95} = 3{,}77$ in
 
 $$\mathrm{HSD} = 3{,}77\sqrt{\frac{2{,}5}{5}} = 2{,}67.$$
 
@@ -242,7 +242,7 @@ $\mathrm{SS}_B = \sum n_i(\bar y_i - \bar y)^2$, $\mathrm{SS}_W = \sum\sum(y_{ij
 2. Skupno povprečje je tehtano z velikostmi skupin: $\bar y = \frac{48 + 76 + 80}{12} = 17$. Povprečje treh povprečij bi bilo tu napačno, ker skupine niso enako velike.
 3. Med skupinami:
 
-   $$\mathrm{SS}_B = 3 \cdot (-1)^2 + 4 \cdot 2^2 + 5 \cdot (-1)^2 = 24.$$
+   $$\begin{aligned}\mathrm{SS}_B &= 3 \cdot (-1)^2 + 4 \cdot 2^2 + 5 \cdot (-1)^2 \\ &= 24.\end{aligned}$$
 
 4. Znotraj skupin: v A je vsota $1 + 1 + 0 = 2$, v B $0 + 1 + 1 + 0 = 2$, v C $0 + 1 + 1 + 4 + 4 = 10$; skupaj $\mathrm{SS}_W = 14$.
 5. Srednja kvadrata: $\mathrm{MS}_B = \frac{24}{2} = 12$ in $\mathrm{MS}_W = \frac{14}{9} = 1{,}56$.
@@ -253,7 +253,7 @@ $\mathrm{SS}_B = \sum n_i(\bar y_i - \bar y)^2$, $\mathrm{SS}_W = \sum\sum(y_{ij
 
 Agronomi so pšenico gnojili s štirimi odmerki dušika, vsakega na šestih naključno izbranih parcelah. Pridelek (v $\mathrm{t/ha}$):
 
-| odmerek [kg/ha] | povprečje | standardni odklon |
+| odmerek [kg/ha] | povpr. | st. odklon |
 |---|---|---|
 | 0 | 5,0 | 0,50 |
 | 60 | 6,4 | 0,60 |
@@ -274,13 +274,13 @@ $\mathrm{SS}_W = (n - 1)\sum s_i^2$, $\mathrm{SS}_B = n\sum(\bar y_i - \bar y)^2
 1. (a) Največji in najmanjši odklon sta v razmerju $\frac{0{,}60}{0{,}45} = 1{,}33$, kar je manj kot $2$. Predpostavka je sprejemljiva.
 2. (b) Znotraj skupin:
 
-   $$\mathrm{SS}_W = 5(0{,}25 + 0{,}36 + 0{,}3025 + 0{,}2025) = 5 \cdot 1{,}115 = 5{,}575,$$
+   $$\begin{aligned}\mathrm{SS}_W &= 5(0{,}25 + 0{,}36 + 0{,}3025 + 0{,}2025) \\ &= 5 \cdot 1{,}115 = 5{,}575,\end{aligned}$$
 
    zato je $\mathrm{MS}_W = \frac{5{,}575}{20} = 0{,}279$.
 3. Skupine so enako velike, zato je $\bar y = \frac{5{,}0 + 6{,}4 + 7{,}2 + 7{,}4}{4} = 6{,}5$.
 4. Med skupinami:
 
-   $$\mathrm{SS}_B = 6(2{,}25 + 0{,}01 + 0{,}49 + 0{,}81) = 6 \cdot 3{,}56 = 21{,}36$$
+   $$\begin{aligned}\mathrm{SS}_B &= 6(2{,}25 + 0{,}01 + 0{,}49 + 0{,}81) \\ &= 6 \cdot 3{,}56 = 21{,}36\end{aligned}$$
 
    in $\mathrm{MS}_B = \frac{21{,}36}{3} = 7{,}12$.
 5. $F = \frac{7{,}12}{0{,}27875} = 25{,}5$, precej več kot $3{,}10$. $H_0$ zavrnemo: odmerek vpliva na pridelek.
@@ -349,7 +349,7 @@ Znati moraš povedati:
 
 Biotehnologi primerjajo koncentracijo etanola (v $\mathrm{g/L}$) po fermentaciji s tremi sevi kvasovk. Iz neodvisnih fermentacij so ohranili le povzetke; vsota kvadratov vseh $25$ meritev je $\sum\sum y_{ij}^2 = 12223$.
 
-| sev | število fermentacij | vsota meritev |
+| sev | fermentacij | vsota meritev |
 |---|---|---|
 | A | 8 | 160 |
 | B | 10 | 240 |
@@ -366,7 +366,7 @@ Biotehnologi primerjajo koncentracijo etanola (v $\mathrm{g/L}$) po fermentaciji
 
    Tu je
 
-   $$\sum n_i\bar y_i^2 = 8 \cdot 400 + 10 \cdot 576 + 7 \cdot 441 = 12047,$$
+   $$\begin{aligned}\sum n_i\bar y_i^2 &= 8 \cdot 400 + 10 \cdot 576 + 7 \cdot 441 \\ &= 12047,\end{aligned}$$
 
    zato je
 
@@ -374,7 +374,7 @@ Biotehnologi primerjajo koncentracijo etanola (v $\mathrm{g/L}$) po fermentaciji
 
 3. Podobno je
 
-   $$\mathrm{SS}_B = \sum n_i\bar y_i^2 - N\bar y^2 = 12047 - \frac{547^2}{25} = 78{,}64.$$
+   $$\begin{aligned}\mathrm{SS}_B &= \sum n_i\bar y_i^2 - N\bar y^2 \\ &= 12047 - \frac{547^2}{25} = 78{,}64.\end{aligned}$$
 
 4. Srednja kvadrata: $\mathrm{MS}_B = \frac{78{,}64}{2} = 39{,}32$ in $\mathrm{MS}_W = \frac{176}{22} = 8$.
 5. $F = \frac{39{,}32}{8} = 4{,}92 > 3{,}44$, zato $H_0$ zavrnemo ($p = 0{,}017$).
@@ -419,7 +419,7 @@ Ekolog primerja koncentracijo fosforja v jezerih s tremi vrstami rabe okoliških
 
    je
 
-   $$E(\mathrm{SS}_W) = \sigma^2\sum_i(n_i - 1) = (N - k)\sigma^2.$$
+   $$\begin{aligned}E(\mathrm{SS}_W) &= \sigma^2\sum_i(n_i - 1) \\ &= (N - k)\sigma^2.\end{aligned}$$
 
    Delimo z $N - k$ in dobimo $E(\mathrm{MS}_W) = \sigma^2$. Vrednosti $\mu_i$ nismo nikjer uporabili.
 7. (d) Ni prav. Vzorci iz istega jezera so si podobni, torej niso neodvisni. Raba zemljišča deluje na jezero, zato je ponovitev jezero, ne vzorec vode.

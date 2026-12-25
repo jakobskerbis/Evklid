@@ -42,7 +42,11 @@ $$P = \frac{1}{T}\int_0^T u(t)\,i(t)\,dt$$
 
 Enota je vat ($\mathrm{W}$). **Navidezna moč** je $S = UI$, kjer sta $U$ in $I$ efektivni vrednosti; enota je voltamper ($\mathrm{VA}$). Razmerje $P/S$ se imenuje **faktor moči**.
 
-**Izpeljava za sinusni veličini.** Napetost je $u = \sqrt{2}\,U\sin\omega t$, tok pa $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Zveza $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$ da
+**Izpeljava za sinusni veličini.** Napetost je $u = \sqrt{2}\,U\sin\omega t$, tok pa $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Zveza
+
+$$\begin{aligned}2\sin\alpha\sin\beta = {}&\cos(\alpha - \beta) \\ &- \cos(\alpha + \beta)\end{aligned}$$
+
+da
 
 $$p(t) = UI\cos\varphi - UI\cos(2\omega t - \varphi)$$
 
@@ -315,13 +319,13 @@ $P = P_1 + P_3$, $\quad Q = \sqrt{3}\,(P_3 - P_1)$, $\quad I = \dfrac{P}{\sqrt{3
 
 1. (a) Moč: $P = 1{,}20 + 4{,}80 = 6{,}00$ kilovata.
 2. Jalova moč: $Q = \sqrt{3} \cdot 3{,}60 \approx 6{,}235$ kilovara.
-3. Navidezna moč: $S = \sqrt{6{,}00^2 + 6{,}235^2} \approx 8{,}653$ kilovoltampera, zato je $\cos\varphi = 6{,}00/8{,}653 \approx 0{,}693$.
+3. Navidezna moč: $S = \sqrt{P^2 + Q^2}$, torej $\sqrt{6{,}00^2 + 6{,}235^2} \approx 8{,}653$ kilovoltampera, zato je $\cos\varphi = 6{,}00/8{,}653 \approx 0{,}693$.
 4. Tok: $I = 8653/(\sqrt{3} \cdot 400) \approx 12{,}49$ ampera.
 5. (b) Pri $\cos\varphi' = 0{,}95$ je $\tan\varphi' \approx 0{,}3287$ in dovoljena jalova moč $6{,}00 \cdot 0{,}3287 \approx 1{,}972$ kilovara.
 6. Kondenzatorji dajo razliko: $Q_C = 6{,}235 - 1{,}972 = 4{,}263$ kilovara. Delovna moč motorja se ne spremeni.
-7. Novi tok: $I' = 6000/(\sqrt{3} \cdot 400 \cdot 0{,}95) \approx 9{,}12$ ampera.
+7. Novi tok: $I' = 6000/(\sqrt{3} \cdot 400 \cdot 0{,}95)$, kar je $9{,}12$ ampera.
 8. (c) Izgube so sorazmerne s kvadratom toka: $(9{,}12/12{,}49)^2 \approx 0{,}533$.
-9. (d) Vsota ostane $6{,}00\,\mathrm{kW}$, razlika postane $1{,}972/\sqrt{3} \approx 1{,}139$ kilovata. Zato je $P_3' = (6{,}00 + 1{,}139)/2 \approx 3{,}57$ in $P_1' = (6{,}00 - 1{,}139)/2 \approx 2{,}43$ kilovata.
+9. (d) Vsota ostane $6{,}00\,\mathrm{kW}$, razlika postane $1{,}972/\sqrt{3} \approx 1{,}139$ kilovata. Polovična vsota in razlika dasta $(6{,}00 + 1{,}139)/2 \approx 3{,}57$ za $P_3'$ in $(6{,}00 - 1{,}139)/2 \approx 2{,}43$ za $P_1'$ (v kilovatih).
 10. Odgovor: motor jemlje $6{,}00\,\mathrm{kW}$ in $6{,}24\,\mathrm{kvar}$ pri $\cos\varphi \approx 0{,}69$ in $12{,}5\,\mathrm{A}$. S kondenzatorji za $4{,}26\,\mathrm{kvar}$ tok pade na $9{,}1\,\mathrm{A}$, izgube v kablu na $53\,\%$, vatmetra pa pokažeta $2{,}43\,\mathrm{kW}$ in $3{,}57\,\mathrm{kW}$.
 
 ### Primer 4: vreteno v prostem teku, zdaj ti (mehatronika)
@@ -344,7 +348,7 @@ $P_1 = U_L I\cos(\varphi + 30^\circ)$, $\quad P_3 = U_L I\cos(\varphi - 30^\circ
 :::premisli
 Kolikšni so $P_1$, $P_3$ in $P$?
 ---
-$P_1 = 2000\cos 100^\circ \approx -347\,\mathrm{W}$ in $P_3 = 2000\cos 40^\circ \approx 1532\,\mathrm{W}$. Moč je $P \approx 1185\,\mathrm{W}$. Preizkus: $\sqrt{3} \cdot 2000 \cdot \cos 70^\circ \approx 1185\,\mathrm{W}$. Kdor negativni predznak spregleda, dobi $1879\,\mathrm{W}$, skoraj $60\,\%$ preveč.
+$P_1 = 2000\cos 100^\circ$, kar je $-347\,\mathrm{W}$, in $P_3 = 2000\cos 40^\circ$, kar je $1532\,\mathrm{W}$. Moč je $P \approx 1185\,\mathrm{W}$. Preizkus: $\sqrt{3} \cdot 2000 \cdot \cos 70^\circ \approx 1185\,\mathrm{W}$. Kdor negativni predznak spregleda, dobi $1879\,\mathrm{W}$, skoraj $60\,\%$ preveč.
 :::
 
 ## Pogoste napake
@@ -431,9 +435,9 @@ Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje 
 3. Za majhen $\delta$ v radianih je $\cos\delta \approx 1$ in $\sin\delta \approx \delta$. Relativni pogrešek je $e \approx \delta\tan\varphi$.
 4. (b) Prestava je $k_I = 200/5 = 40$, pravi tok $40 \cdot 4{,}00 = 160$ amperov.
 5. Prava moč: $P = 230 \cdot 160 \cdot 0{,}50 = 18400$ vatov.
-6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč: $P' = 36800\cos 59{,}5^\circ \approx 18677$ vatov.
-7. Pogrešek je $(18677 - 18400)/18400 \approx 0{,}0151$. Približek da enako: $\delta = 0{,}008727$ in $0{,}008727 \cdot \sqrt{3} \approx 0{,}0151$.
-8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in pogrešek $0{,}008727 \cdot 9{,}95 \approx 0{,}0868$. Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in $e \approx 0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$.
+6. Pravi kot je $60^\circ$, izmerjeni $59{,}5^\circ$. Izmerjena moč: $P' = 36800\cos 59{,}5^\circ$, kar je $18677$ vatov.
+7. Vatmeter kaže $18677 - 18400 = 277$ vatov preveč, relativno $277/18400 \approx 0{,}0151$. Približek da enako: $\delta = 0{,}008727$ in $0{,}008727 \cdot \sqrt{3} \approx 0{,}0151$.
+8. (c) Pri faktorju moči $0{,}10$ je $\tan\varphi \approx 9{,}95$ in pogrešek $0{,}008727 \cdot 9{,}95 \approx 0{,}0868$. Pri $0{,}95$ je $\tan\varphi \approx 0{,}3287$ in pogrešek $0{,}008727 \cdot 0{,}3287 \approx 0{,}0029$.
 9. Odgovor: izmerjena moč je $18{,}68\,\mathrm{kW}$ namesto $18{,}40\,\mathrm{kW}$ ($+1{,}5\,\%$). Pri faktorju moči $0{,}10$ bi isti transformator dal $+8{,}7\,\%$, pri $0{,}95$ le $+0{,}3\,\%$. Moč zato raje merimo na mestu, kjer je jalova moč že kompenzirana, ali pa uporabimo transformator z manjšim kotnim pogreškom.
 
 ## Drugače: Z analogijo

@@ -79,7 +79,7 @@ $$e_n \le \frac{h^2M}{2} \cdot \frac{(1 + hL)^n - 1}{hL}$$
 
 Upoštevamo še $1 + hL \le e^{hL}$ in $nh = t_n - t_0$. $\blacksquare$
 
-**Definicija.** Metoda ima **red** $p$, če je pri dovolj gladki $f$ njena globalna napaka največ $Ch^p$, kjer je $C$ neodvisen od $h$. Eulerjeva metoda ima red $1$.
+**Definicija.** Metoda ima **red** $p$, če je $p$ največje število, za katero je pri vsaki dovolj gladki $f$ globalna napaka pri kratkih korakih največ $Ch^p$; $C$ ni odvisen od $h$. Eulerjeva metoda ima red $1$.
 
 :::premisli
 Eulerjeva napaka pri $h = 0{,}1$ je približno $0{,}08$. Koliko korakov več potrebuješ za eno dodatno pravilno decimalko in zakaj je to slaba novica?
@@ -109,7 +109,7 @@ Razvijemo še $k_2 = f + ah(f_t + f_yf) + O(h^2)$ in vstavimo:
 
 $$\begin{aligned} y_{n+1} = {} & y + h(b_1 + b_2)f \\ & + h^2ab_2(f_t + f_yf) + O(h^3) \end{aligned}$$
 
-Izraza se ujemata do $h^2$ natanko tedaj, ko je
+Izraza se za vse take $f$ ujemata do vključno člena s $h^2$ natanko tedaj, ko je
 
 $$b_1 + b_2 = 1, \qquad ab_2 = \frac{1}{2}$$
 
@@ -346,7 +346,7 @@ Digitalni krmilnik računa odziv grelnika po modelu $y' = -50y$, čas je v sekun
 4. (b) Tu je $z = 50 \cdot 0{,}05 = 2{,}5$. Faktorji so $1 - 2{,}5 = -1{,}5$, nato $1 - 2{,}5 + 3{,}125 = 1{,}625$ in $\frac{1}{3{,}5} \approx 0{,}286$. Le zadnji je po absolutni vrednosti manjši od $1$.
 5. (c) $1 - z + \frac{z^2}{2} = \frac{1}{2}(z - 1)^2 + \frac{1}{2}$ je vedno pozitivno, zato zadošča pogoj $1 - z + \frac{z^2}{2} < 1$.
 6. Ta je enakovreden $z\left(\frac{z}{2} - 1\right) < 0$. Ker je $z > 0$, je to natanko $z < 2$, torej $h < \frac{2}{\lambda}$.
-7. Odgovor: uporabna je implicitna metoda. Heunova je natančnejša od Eulerjeve, meja stabilnosti pa je pri obeh enaka, tu $0{,}04\,\mathrm{s}$.
+7. Odgovor: uporabna je implicitna metoda. Heunova je pri kratkih korakih praviloma natančnejša od Eulerjeve, meja stabilnosti pa je pri obeh enaka, tu $0{,}04\,\mathrm{s}$.
 
 ## Drugače: Na sliki
 
@@ -370,7 +370,7 @@ Na začetku je korak $1$ ura. Vsaka razpolovitev Eulerju prinese približno $0{,
 ## Drugače: Uporaba v stroki
 
 - **Strojništvo.** Nihanje podvozja opišejo enačbe drugega reda za vsako maso; program jih prevede v sistem in rešuje s spremenljivim korakom.
-- **Elektrotehnika.** Vezja imajo časovne konstante od nanosekund do sekund. So toga, zato simulatorji uporabljajo implicitne metode.
+- **Elektrotehnika.** Vezja imajo časovne konstante od nanosekund do sekund. Taka vezja so toga, zato simulatorji praviloma uporabljajo implicitne metode.
 - **Okolje.** Modeli kakovosti zraka računajo reakcije, od katerih nekatere trajajo delčke sekunde, druge dneve.
 - **Požarna varnost.** Model požara v prostoru po korakih računa temperaturo in debelino plasti dima ter iz njiju čas za umik.
 
