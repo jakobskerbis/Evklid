@@ -126,7 +126,7 @@ opis: Interaktivna skica. Temperatura od zmesi pri 80 °C skozi 5 mm jekla do vo
 
 ### Zakaj brezdimenzijska števila
 
-Prestopnost pri toku skozi cev je odvisna od šestih količin: hitrosti $v$, premera $L$, gostote $\rho$, viskoznosti $\eta$, prevodnosti $\lambda$ in specifične toplote $c_p$. Če bi vsako preskusili pri desetih vrednostih, bi potrebovali milijon meritev. Rešitev ponudi dimenzijska analiza.
+Prestopnost pri toku skozi cev je odvisna od šestih količin: hitrosti $v$, premera $L$, gostote $\rho$, viskoznosti $\eta$ (pogosta je tudi oznaka $\mu$), prevodnosti $\lambda$ in specifične toplote $c_p$. Če bi vsako preskusili pri desetih vrednostih, bi potrebovali milijon meritev. Rešitev ponudi dimenzijska analiza.
 
 **Izrek (Buckinghamov izrek Π).** Če je zveza med $n$ količinami neodvisna od izbire enot in v njih nastopa $k$ neodvisnih osnovnih dimenzij, jo lahko zapišemo kot zvezo med $n - k$ neodvisnimi brezdimenzijskimi števili.
 
@@ -154,7 +154,7 @@ kjer je $\nu = \eta/\rho$ kinematična viskoznost, $\beta$ temperaturni koeficie
 **Korelacija** je enačba, prilagojena meritvam. Zunaj območja, za katero je bila določena, ne velja. Za to lekcijo zadoščajo štiri vrste toka:
 
 - **Turbulentni tok v cevi** (Dittus–Boelter): $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{n}$, kjer je $n = 0{,}4$ pri segrevanju in $n = 0{,}3$ pri ohlajanju tekočine. Pogoji: gladka cev, $\mathrm{Re} > 10^4$, $0{,}6 < \mathrm{Pr} < 160$, cev daljša od desetih premerov, zmerne temperaturne razlike.
-- **Laminarni tok v cevi** ($\mathrm{Re} < 2300$), razvit tok: $\mathrm{Nu} = 3{,}66$ pri stalni temperaturi stene in $4{,}36$ pri stalni gostoti toplotnega toka.
+- **Laminarni tok v cevi** ($\mathrm{Re} < 2300$; meja je dogovorna, nekateri viri navajajo $2100$), razvit tok: $\mathrm{Nu} = 3{,}66$ pri stalni temperaturi stene in $4{,}36$ pri stalni gostoti toplotnega toka.
 - **Laminarni tok vzdolž plošče** ($\mathrm{Re} < 5 \cdot 10^5$, $\mathrm{Pr} > 0{,}6$), povprečje po vsej dolžini: $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}$.
 - **Naravna konvekcija ob navpični steni** z višino $L$: $\mathrm{Nu} = 0{,}59\,\mathrm{Ra}^{1/4}$ za $10^4 < \mathrm{Ra} < 10^9$ in $\mathrm{Nu} = 0{,}10\,\mathrm{Ra}^{1/3}$ za $10^9 < \mathrm{Ra} < 10^{13}$.
 

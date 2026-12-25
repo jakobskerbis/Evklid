@@ -17,7 +17,7 @@ function bilanca(korak, zavora) {
   const ketoni = Math.floor((acetil - cikel - nazaj) / 2);
   return { acc, vstop, acetil, cikel, sinteza, nazaj, ketoni, glukoza: sinteza - nazaj };
 }
-const obdobje = (k) => (k <= 1 ? "po obroku" : k <= 6 ? "med obroki" : k <= 9 ? "ponoči" : "dva dni brez hrane");
+const obdobje = (k) => (k <= 1 ? "po obroku" : k <= 6 ? "med obroki" : k <= 9 ? "ponoči" : "2 dni brez hrane");
 
 // Ravna puščica s širino toka; brez toka ostane tanka pikčasta sled.
 function tok(x1, y1, x2, y2, delez, vrsta) {
@@ -79,16 +79,16 @@ SKICE.jetra = (root) => {
     a += `<rect class="mem" x="-2" y="${M1}" width="${n(L - 27 + 2)}" height="24"/><rect class="mem" x="${n(L + 27)}" y="${M1}" width="${n(W - L - 25)}" height="24"/>`;
     a += `<rect class="vr" x="${n(L - 32)}" y="${M1 - 4}" width="${n(32 - reza / 2 - 1)}" height="32" rx="3"/><rect class="vr" x="${n(L + reza / 2 + 1)}" y="${M1 - 4}" width="${n(32 - reza / 2 - 1)}" height="32" rx="3"/>`;
     a += T(L - 38, M1 + 17, "CPT1", "de k") + T(L - 14, 160, `${s.vstop}`, "de k ob") + T(L - 14, 176, "od 100", "de mu ob");
-    a += T(L + 14, 268, "β-oksidacija", "ob");
     // Matriks: acetil-CoA → cikel, nazaj v citrat ali v ketonska telesa.
     a += T(L, 302, "acetil-CoA", "sr k");
     const cx = D;
-    a += tok(L + 42, 298, cx - 36, 298, s.cikel / 800, "raz") + T((L + 42 + cx - 36) / 2, 286, st(s.cikel), "sr mu ob");
+    a += tok(L + 42, 298, cx - 36, 298, s.cikel / 800, "raz");
     a += T(cx, 295, "citratni", "sr k ob") + T(cx, 310, "cikel", "sr k ob");
     a += tok(L + 40, 286, cx - 22, 206, s.nazaj / 800, "sin");
     a += tok(cx, 280, cx, 202, s.glukoza / 800, "glu");
     a += tok(cx, 378, cx, 318, s.glukoza / 800, "glu") + T(cx, 394, "glukoza", "sr k");
     a += tok(L, 312, L, 370, s.ketoni / 400, "ket") + T(L, 388, "ketonska telesa", "sr k") + T(L, 405, s.ketoni ? `${st(s.ketoni)}, v kri` : "ne nastajajo", "sr mu");
+    a += T(L + 14, 268, "β-oksidacija", "ob") + T((L + 42 + cx - 36) / 2, 318, st(s.cikel), "sr mu ob"); // napisi nad puščicami
     svg.innerHTML = a;
 
     el.querySelector('[data-o="h"]').textContent = obdobje(k);

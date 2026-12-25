@@ -86,11 +86,11 @@ $$\omega(x) = (x - x_0)(x - x_1) \cdots (x - x_n)$$
 
 **Dokaz.** V vozlih sta obe strani $0$. Če $x$ ni vozel, izberemo konstanto $K$ tako, da je $f(x) - p(x) = K\,\omega(x)$. Funkcija $g(t) = f(t) - p(t) - K\,\omega(t)$ ima potem vsaj $n + 2$ ničel: vse vozle in $x$. Po Rolleovem izreku ima med sosednjima ničlama ničlo odvod, zato ima $g'$ vsaj $n+1$ ničel, $g''$ vsaj $n$ in tako naprej do $g^{(n+1)}$, ki ima vsaj eno ničlo $\xi$. Polinom $p$ po $n+1$ odvajanjih izgine, od $\omega$ pa ostane $(n+1)!$. Iz $0 = f^{(n+1)}(\xi) - K (n+1)!$ izrazimo $K$. $\square$
 
-Za premico med sosednjima vozloma v razmiku $h$ je $|\omega(x)|$ največji na sredini in meri $\frac{h^2}{4}$. Če je $|f''(x)| \le M_2$, sledi ocena, ki jo uporabljajo sestavljavci tabel:
+Vzemimo premico skozi sosednja vozla v razmiku $h$. Med njima je $|\omega(x)|$ največji na sredini in meri $\frac{h^2}{4}$. Če je tam povsod $|f''(x)| \le M_2$, za vsak $x$ med vozloma sledi ocena, ki jo uporabljajo sestavljavci tabel:
 
 $$|f(x) - p(x)| \le \frac{M_2 h^2}{8}$$
 
-Dvakrat gostejša tabela ima štirikrat manjšo napako.
+Pri dvakrat gostejši tabeli je ta meja napake štirikrat manjša.
 
 **Več vozlov ni vedno bolje.** Višji odvodi lahko z $n$ zelo hitro naraščajo. Znan zgled je Rungejeva funkcija $\frac{1}{1 + 25x^2}$ na $[-1;\ 1]$ z enako razmaknjenimi vozli. V tabeli sta največji napaki polinoma stopnje $n$ in lomljene črte skozi iste vozle:
 
@@ -100,7 +100,7 @@ Dvakrat gostejša tabela ima štirikrat manjšo napako.
 | 8 | 1,05 | 0,064 |
 | 16 | 14,4 | 0,054 |
 
-Polinom visoke stopnje ob robovih divje zaniha, čeprav so podatki povsem točni. Zato v praksi raje uporabimo po kosih nizke stopnje: lomljeno črto ali zlepek (gladko sestavljene polinome tretje stopnje).
+Polinom visoke stopnje tu ob robovih divje zaniha, čeprav so podatki povsem točni. Zato v praksi območje raje razdelimo na kose in na vsakem uporabimo polinom nizke stopnje: lomljeno črto ali zlepek (gladko sestavljene polinome tretje stopnje).
 
 **Aproksimacija: katera premica je najboljša?** Vrnimo se k šumnim podatkom. Izberemo premico $y = c_0 + c_1 x$ in za vsako od $N$ meritev izračunamo **ostanek**, to je navpično odstopanje meritve od premice:
 
@@ -130,7 +130,7 @@ točka: 4; 6 | | nad
 podnapis: a = {a}, b = {b}, vsota kvadratov S = {30*b*b + 20*a*b + 4*a*a - 94*b - 32*a + 74}
 :::
 
-V aplikaciji premikaj drsnika in poskusi vsoto $S$ spraviti čim niže. Pri $a = 1$, $b = 1$ je $S = 2$. Nižje od $0{,}2$ ne boš prišel, in to le z eno samo premico.
+V aplikaciji premikaj drsnika in poskusi vsoto $S$ spraviti čim niže. Pri $a = 1$, $b = 1$ je $S = 2$. Nižje od $0{,}2$ ne boš prišel, vrednost $0{,}2$ pa doseže ena sama premica.
 
 **Izpeljava normalnih enačb.** V najmanjši vrednosti morata biti oba parcialna odvoda (odvod po enem koeficientu, drugi miruje) enaka $0$:
 
@@ -165,9 +165,9 @@ Kolikšen je najmanjši $S$, če premico po najmanjših kvadratih prilagodiš sa
 $S = 0$. Skozi dve točki gre premica točno, zato sta oba ostanka nič. Interpolacija je mejni primer aproksimacije, ko ima model toliko koeficientov, kot je točk. Ničelna vsota kvadratov torej ne dokazuje dobrega modela, lahko pomeni le, da ima model preveč svobode.
 :::
 
-**Drugi modeli.** Za parabolo $y = c_0 + c_1 x + c_2 x^2$ po istem postopku dobimo tri enačbe za tri koeficiente: ostanke pomnožimo z $1$, $x_i$ in $x_i^2$, vsaka vsota mora biti $0$. Sistem je še vedno linearen, zato ga rešiš z Gaussovo eliminacijo.
+**Drugi modeli.** Za parabolo $y = c_0 + c_1 x + c_2 x^2$ po istem postopku dobimo tri enačbe za tri koeficiente: ostanke pomnožimo z $1$, $x_i$ in $x_i^2$, vsaka vsota mora biti $0$. Sistem je še vedno linearen, zato ga rešiš z Gaussovo eliminacijo. Rešitev je ena sama, če so vsaj trije $x_i$ različni.
 
-Eksponentni model $y = A e^{bx}$ v koeficientih ni linearen. Pomaga logaritem, saj velja $\ln y = \ln A + b x$. Točkam $(x_i, \ln y_i)$ prilagodimo premico. Temu pravimo **linearizacija**. Pri tem ne zmanjšujemo več kvadratov ostankov za $y$, ampak za $\ln y$, zato je rezultat nekoliko drugačen kot pri neposrednem prilagajanju.
+Eksponentni model $y = A e^{bx}$ v koeficientih ni linearen. Če je $A > 0$ in so vse izmerjene vrednosti $y_i$ pozitivne, pomaga logaritem, saj velja $\ln y = \ln A + b x$. Točkam $(x_i, \ln y_i)$ prilagodimo premico. Temu pravimo **linearizacija**. Pri tem ne zmanjšujemo več kvadratov ostankov za $y$, ampak za $\ln y$, zato je rezultat nekoliko drugačen kot pri neposrednem prilagajanju.
 
 Obe nalogi se ločita v štirih stvareh:
 
@@ -222,7 +222,7 @@ $p(x) = y_0 L_0(x) + y_1 L_1(x) + y_2 L_2(x)$, kjer je $L_i(x) = \prod_{j \ne i}
 
 ### Primer 3: časovna konstanta izpraznjevanja kondenzatorja (izpitna raven)
 
-Kondenzator se prazni skozi upornik $R = 100\,\mathrm{k\Omega}$. Napetost pada po zakonu $U = U_0 e^{-t/\tau}$, kjer je $\tau = RC$ časovna konstanta (čas, v katerem napetost pade na približno $37\,\%$). Osciloskop pokaže:
+Kondenzator se prazni skozi upornik $R = 100\,\mathrm{k\Omega}$. Napetost pada po zakonu $U = U_0 e^{-t/\tau}$, kjer je $\tau = RC$ časovna konstanta (čas, v katerem napetost pade na približno $37\,\%$). Osciloskop, ki ima notranjo upornost veliko večjo od $R$ in zato praznjenja skoraj ne moti, pokaže:
 
 | $t$ (s) | $U$ (V) |
 |---|---|
@@ -285,7 +285,7 @@ torej $0{,}0116\,\mathrm{mm/K}$. Deljeno s $1000\,\mathrm{mm}$ je to $1{,}16 \cd
 - **»Krivulja, ki zadene vse točke, je najboljša.«** Pri šumnih meritvah s tem prilagodiš model napakam. Vprašaj se, ali so vrednosti točne. Če niso, izberi model z manj koeficienti, kot je točk.
 - **Zamenjana vozla v imenovalcu.** V $L_i$ je v imenovalcu vedno $x_i - x_j$, torej najprej »svoj« vozel. Kdor zapiše $x_j - x_i$, dobi pri lihem številu faktorjev napačen predznak. Preizkus: vsota vseh uteži mora biti $1$.
 - **Zamenjava $\sum x_i^2$ in $(\sum x_i)^2$.** Pri $x = 1$; $2$; $3$; $4$ je prvo $30$, drugo $100$. Prvo pomeni »kvadriraj, nato seštej«, drugo »seštej, nato kvadriraj«.
-- **Zaupanje v ekstrapolacijo.** Ocena napake vsebuje $\omega(x)$, ki zunaj vozlov hitro naraste. Dobro ujemanje na merjenem območju ne pove ničesar o obnašanju zunaj njega.
+- **Zaupanje v ekstrapolacijo.** Ocena napake vsebuje $\omega(x)$, ki zunaj vozlov hitro naraste. Dobro ujemanje na merjenem območju ne jamči za obnašanje zunaj njega.
 - **Pozabljena vrnitev iz logaritma.** Pri linearizaciji je $c_0 = \ln U_0$ in ne $U_0$. Rezultat $2{,}30\,\mathrm{V}$ namesto $9{,}99\,\mathrm{V}$ bi moral zbuditi sum že ob pogledu na prvo meritev.
 
 ## Povzetek
@@ -297,7 +297,7 @@ torej $0{,}0116\,\mathrm{mm/K}$. Deljeno s $1000\,\mathrm{mm}$ je to $1{,}16 \cd
 $$p(x) = \sum_{i=0}^{n} y_i L_i(x)$$
 
 - Skozi $n+1$ točk z različnimi $x_i$ gre natanko en polinom stopnje največ $n$.
-- **Napaka linearne interpolacije** je največ $\frac{M_2 h^2}{8}$.
+- **Napaka linearne interpolacije** je med sosednjima vozloma največ $\frac{M_2 h^2}{8}$, če je tam $|f''(x)| \le M_2$.
 - Visoka stopnja in ekstrapolacija sta tvegani.
 - **Najmanjši kvadrati** zmanjšajo $S = \sum r_i^2$; naklon premice je
 

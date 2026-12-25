@@ -386,7 +386,7 @@ Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti ante
 4. Krožna frekvenca je $\omega = \sqrt{10} \approx 3{,}16$ (v $\mathrm{rad/s}$), perioda $2\pi/\sqrt{10} \approx 1{,}99$ sekunde.
 5. (c) Pri majhnem $K_r$ so vsi poli realni (pri $K_r = 0$ so $0$, $-2$ in $-5$). Z naraščanjem $K_r$ se prva dva približujeta in se združita v dvojni pol, nato postaneta kompleksna. V dvojnem polu je nič tudi odvod polinoma: $3s^2 + 14s + 10 = 0$.
 6. Rešitev med $-2$ in $0$ je $s_d = (-14 + \sqrt{76})/6$, približno $-0{,}8804$. Druga rešitev, okoli $-3{,}79$, pripada negativnemu $K_r$ in odpade.
-7. Iz karakteristične enačbe je $10K_r = -s_d(s_d + 2)(s_d + 5)$. Desna stran je $0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196 \approx 4{,}061$, zato je $K_r \approx 0{,}406$.
+7. Iz karakteristične enačbe sledi, da je $10K_r$ nasprotna vrednost produkta $s_d(s_d + 2)(s_d + 5)$, torej $0{,}8804 \cdot 1{,}1196 \cdot 4{,}1196$ ali $4{,}061$, zato je $K_r \approx 0{,}406$.
 8. Vsota polov je $-7$, zato je tretji pol $-7 + 2 \cdot 0{,}8804 = -5{,}2392$.
 9. (d) Zanka je stabilna in ima $\dfrac{Y}{R} = \dfrac{10K_r}{s^3 + 7s^2 + 10s + 10K_r}$. Pri $s = 0$ je razmerje $1$, zato je končna vrednost enaka želeni.
 10. Odgovor: stabilna je za $0 < K_r < 7$; na meji niha s $3{,}16\,\mathrm{rad/s}$ (perioda $1{,}99\,\mathrm{s}$); največji $K_r$ s samimi realnimi poli je približno $0{,}406$, poli so $-0{,}880$ (dvojni) in $-5{,}24$ (v $\mathrm{s^{-1}}$); kot se ustali pri $1^\circ$ brez trajne napake, ker ima antena z motorjem pol v $0$.

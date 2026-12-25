@@ -14,7 +14,7 @@ stanje: osnutek
   - dokaz: razlika ima preveč ničel
 - Napaka interpolacije
   - linearna: največ $\frac{M_2 h^2}{8}$
-  - polovični razmik $h$, četrtina napake
+  - polovični razmik $h$, četrtina meje napake
 - Nevarnosti
   - Rungejev pojav: visoka stopnja zaniha ob robovih
   - ekstrapolacija: donosnost $-1{,}5\,\%$ za 15 let

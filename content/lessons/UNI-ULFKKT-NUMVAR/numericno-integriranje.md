@@ -37,7 +37,7 @@ točke delitve so $x_i = a + i h$ za $i = 0, 1, \dots, n$, vrednosti funkcije v 
 
 $$T_n = h\left(\frac{y_0 + y_n}{2} + y_1 + y_2 + \dots + y_{n-1}\right)$$
 
-Naših pet odčitkov leži na krivulji $f(x) = 7x - x^2$, zato poznamo tudi pravo vrednost, $\int_0^4 (7x - x^2)\,dx = \frac{104}{3} \approx 34{,}67$.
+Naših pet odčitkov leži na krivulji $f(x) = 7x - x^2$. Skozi iste točke gre sicer še veliko drugih krivulj. Da bomo lahko preverjali napako, privzemimo, da ta opisuje silo tudi med odčitki. Potem poznamo pravo vrednost, $\int_0^4 (7x - x^2)\,dx = \frac{104}{3} \approx 34{,}67$.
 
 :::risba graf
 opis: Krivulja sile v odvisnosti od raztezka gre skozi točke (0, 0), (1, 6), (2, 10), (3, 12) in (4, 12). Pod njo je osenčen lik iz n trapezov, na začetku iz dveh z oglišči v 0, 2 in 4. Trapezi ostanejo pod krivuljo. V aplikaciji n spreminjaš z drsnikom od 1 do 8.
@@ -52,9 +52,9 @@ podnapis: Pasov: {n}. Trapezno pravilo da {104/3 - 32/(3*n*n):.2}, prava plošč
 V aplikaciji premikaj drsnik: pri $n = 2$ dobiš $32$, pri $n = 4$ pa $34$. Vrzel med trapezi in krivuljo se ob podvojitvi števila pasov zmanjša na četrtino.
 
 :::premisli
-Trapezi na risbi ostanejo pod krivuljo pri vsakem $n$. Kakšna mora biti krivulja, da bo trapezno pravilo dalo preveliko vrednost?
+Trapezi na risbi ostanejo pod krivuljo pri vsakem $n$. Pri kakšni krivulji bo trapezno pravilo zagotovo dalo preveliko vrednost, ne glede na $n$?
 ---
-Konveksna (ukrivljena navzgor, $f'' > 0$), na primer $x^2$. Tetiva konveksne krivulje leži nad njo, zato je vsak trapez prevelik. Na risbi je $f'' = -2 < 0$, krivulja je konkavna in tetive so pod njo. Predznak $f''$ torej pove, v katero smer se motiš.
+Pri konveksni (ukrivljeni navzgor, $f'' > 0$), na primer $x^2$. Tetiva konveksne krivulje leži nad njo, zato je vsak trapez prevelik. Na risbi je $f'' = -2 < 0$, krivulja je konkavna in tetive so pod njo. Če ima $f''$ na vsem intervalu enak predznak, ta torej pove, v katero smer se motiš.
 :::
 
 **Izrek (napaka trapeznega pravila).** Naj bo $f$ dvakrat zvezno odvedljiva na $[a;\ b]$. Potem obstaja $\xi \in [a;\ b]$, da je
@@ -89,7 +89,11 @@ $$1, 4, 2, 4, \dots, 4, 1$$
 
 Lihi indeksi dobijo $4$, notranji sodi $2$, robova $1$.
 
-Pri žici je $S_4 = \frac{1}{3}(0 + 24 + 20 + 48 + 12) = \frac{104}{3}$. To je natančna vrednost, saj je krivulja sama parabola.
+Pri žici je
+
+$$S_4 = \frac{1}{3}(0 + 24 + 20 + 48 + 12) = \frac{104}{3}$$
+
+To je natančna vrednost, saj je krivulja sama parabola.
 
 **Izrek (napaka Simpsonovega pravila).** Naj bo $f$ štirikrat zvezno odvedljiva na $[a;\ b]$ in $n$ sod. Potem obstaja $\xi \in [a;\ b]$, da je
 
@@ -101,7 +105,7 @@ $$\frac{(b-a)\,M_4}{180}\,h^4$$
 
 Dokaz je v razdelku »Bolj natančno«. Posledica je presenetljiva: četrti odvod polinoma tretje stopnje je $0$, zato je Simpsonovo pravilo natančno za vse polinome do tretje stopnje, čeprav uporablja le parabole. Trapezno pravilo je natančno le do prve stopnje.
 
-**Red metode.** Trapezna napaka je sorazmerna s $h^2$ (drugi red), Simpsonova s $h^4$ (četrti red). Ko korak razpoloviš, se prva zmanjša približno $4$-krat, druga $16$-krat. Napake za $\int_0^1 e^x\,dx = e - 1$ to potrdijo:
+**Red metode.** Pri dovolj gladki funkciji in majhnem koraku je trapezna napaka približno sorazmerna s $h^2$ (drugi red), Simpsonova s $h^4$ (četrti red). Ko korak razpoloviš, se prva zmanjša približno $4$-krat, druga $16$-krat. Velikosti napak (brez predznaka) za $\int_0^1 e^x\,dx = e - 1$ to potrdijo:
 
 | $n$ | napaka $T_n$ | napaka $S_n$ |
 |---|---|---|
@@ -109,7 +113,7 @@ Dokaz je v razdelku »Bolj natančno«. Posledica je presenetljiva: četrti odvo
 | 4 | $8{,}9 \cdot 10^{-3}$ | $3{,}7 \cdot 10^{-5}$ |
 | 8 | $2{,}2 \cdot 10^{-3}$ | $2{,}3 \cdot 10^{-6}$ |
 
-Pri istih vrednostih funkcije je Simpson veliko natančnejši, a le pod pogojem izreka: funkcija mora biti dovolj gladka.
+Pri istih vrednostih funkcije je Simpson praviloma veliko natančnejši, če je funkcija dovolj gladka in korak dovolj majhen.
 
 V aplikaciji razpolavljaj korak in opazuj obe napaki. Najprej izberi gladko funkcijo $t e^{-t}$, ki opisuje moč pri gorenju zaboja, nato $\sqrt{x}$, ki ima pri $0$ neomejen odvod. Preveri, ali faktorja $4$ in $16$ še držita.
 
@@ -123,7 +127,7 @@ Imaš šest odčitkov v enakih razmikih. Zakaj Simpsonovega pravila ne moreš up
 Šest odčitkov pomeni pet pasov, liho število, pasov pa ne moreš razdeliti v pare. Na prvih štirih pasovih uporabi Simpsonovo pravilo, zadnjega dodaj s trapeznim. Najprej torej vedno preštej pasove, ne točk.
 :::
 
-**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je korak dovolj majhen, je
+**Ocena napake brez odvodov.** Pri meritvah odvodov ne poznaš. Pomagaš si z dvema izračunoma, s korakom $h$ in s $\frac{h}{2}$. Označimo integral z $I$. Če je funkcija dovolj gladka in korak dovolj majhen, je
 
 - $I - T_n \approx K h^2$,
 - $I - T_{2n} \approx K \frac{h^2}{4}$, torej četrtina prve napake.
@@ -140,7 +144,7 @@ Oceno lahko prišteješ k $T_{2n}$ in dobiš boljši približek. Temu pravimo Ri
 
 $$S_{2n} = \frac{4T_{2n} - T_n}{3}$$
 
-**Meritve z neenakim korakom.** Formuli za $T_n$ in $S_n$ zahtevata enako široke pasove. Če so razmiki različni, seštej trapeze vsakega posebej, $\frac{y_i + y_{i+1}}{2}(x_{i+1} - x_i)$. Pri močno šumnih podatkih manjši korak ne pomaga več, ker prevlada napaka meritev.
+**Meritve z neenakim korakom.** Formuli za $T_n$ in $S_n$ zahtevata enako široke pasove. Če so razmiki različni, seštej trapeze vsakega posebej, $\frac{y_i + y_{i+1}}{2}(x_{i+1} - x_i)$. Pri močno šumnih podatkih faktorja $4$ in $16$ ne držita več, ker prevlada napaka meritev.
 
 ## Rešeni primeri
 
@@ -212,7 +216,7 @@ Pogoja: $\frac{(b-a) M_2}{12} h^2 \le 10^{-4}$ (trapezno) in $\frac{(b-a) M_4}{1
 6. Za $n = 8$ je $h = 0{,}125$. Vsota lihih vrednosti: $\frac{8}{9} + \frac{8}{11} + \frac{8}{13} + \frac{8}{15} \approx 2{,}764880$. Vsota notranjih sodih: $\frac{8}{10} + \frac{8}{12} + \frac{8}{14} \approx 2{,}038095$.
 7. Z utežema $4$ in $2$ dobimo $11{,}059520$ in $4{,}076190$, z robnima vrednostma $1$ in $0{,}5$ skupaj $16{,}635710$. Zato je
    $$S_8 = \frac{0{,}125}{3} \cdot 16{,}635710 \approx 0{,}693155$$
-8. Odgovor: trapezno pravilo potrebuje $41$ pasov, Simpsonovo $8$. Podaljšek je $\Delta L \approx 0{,}6932\,\mathrm{mm}$. Točna vrednost je $\ln 2 \approx 0{,}693147$ milimetra, napaka je krepko pod dovoljeno.
+8. Odgovor: po oceni napake zahtevano natančnost zagotavlja $41$ pasov pri trapeznem in $8$ pri Simpsonovem pravilu. V resnici bi jih lahko zadoščalo že manj, ker ocena vzame najslabši možni odvod. Podaljšek je $\Delta L \approx 0{,}6932\,\mathrm{mm}$. Točna vrednost je $\ln 2 \approx 0{,}693147$ milimetra, napaka je krepko pod dovoljeno.
 
 ### Primer 4 – zdaj ti
 
@@ -277,7 +281,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Hitrost sproščanja toplote pri gorenju zaboja opišemo s funkcijo $f(t) = t e^{-t}$ (v MW), čas $t$ je v minutah. Sproščena energija v prvih dveh minutah je $I = \int_0^2 t e^{-t}\,dt$. (a) Izračunaj $T_4$ in $S_4$. (b) Z izrekoma oceni obe napaki. (c) Izračunaj $I$ natančno, primerjaj dejanski napaki z ocenama in energijo izrazi v megajoulih. (d) Najmanj koliko pasov zagotavlja, da je napaka Simpsonovega pravila največ $10^{-6}$?
+Hitrost sproščanja toplote pri gorenju zaboja opišemo s funkcijo $f(t) = t e^{-t}$ (v MW), čas $t$ je v minutah. Sproščena energija v prvih dveh minutah je $I = \int_0^2 t e^{-t}\,dt$. (a) Izračunaj $T_4$ in $S_4$. (b) Z izrekoma oceni obe napaki. (c) Izračunaj $I$ natančno, primerjaj dejanski napaki z ocenama in energijo izrazi v megajoulih. (d) Najmanj koliko pasov mora biti, da ocena iz izreka zagotovi napako Simpsonovega pravila največ $10^{-6}$?
 
 **Rešitev:**
 
@@ -285,7 +289,8 @@ Hitrost sproščanja toplote pri gorenju zaboja opišemo s funkcijo $f(t) = t e^
 2. Seštejemo polovico robne vsote in notranje vrednosti:
    $$0{,}135336 + 1{,}005839 = 1{,}141175$$
    Torej je $T_4 = 0{,}5 \cdot 1{,}141175 \approx 0{,}57059$.
-3. Lihi vrednosti z utežjo $4$ dasta $2{,}551840$. Sredinska vrednost da $2 \cdot 0{,}367879 = 0{,}735758$, robova pa $0{,}270671$. Skupaj je $3{,}558269$ in $S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305$.
+3. Lihi vrednosti z utežjo $4$ dasta $2{,}551840$. Sredinska vrednost da $2 \cdot 0{,}367879 = 0{,}735758$, robova pa $0{,}270671$. Skupaj je $3{,}558269$, zato je
+   $$S_4 = \frac{0{,}5}{3} \cdot 3{,}558269 \approx 0{,}59305$$
 4. (b) Odvajamo: $f'(t) = (1 - t)e^{-t}$, $f''(t) = (t - 2)e^{-t}$, $f'''(t) = (3 - t)e^{-t}$, $f^{(4)}(t) = (t - 4)e^{-t}$.
 5. Na $[0;\ 2]$ je $|f''(t)| = (2 - t)e^{-t}$ zmnožek dveh nenegativnih padajočih funkcij, zato je največji pri $t = 0$: $M_2 = 2$. Enako je $|f^{(4)}(t)| = (4 - t)e^{-t}$ in $M_4 = 4$.
 6. Oceni: trapezna $\frac{2 \cdot 2}{12} \cdot 0{,}5^2 \approx 0{,}0833$, Simpsonova $\frac{2 \cdot 4}{180} \cdot 0{,}5^4 \approx 0{,}00278$.

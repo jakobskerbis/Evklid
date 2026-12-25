@@ -63,8 +63,8 @@ SKICE.voda = (root) => {
       return s;
     };
 
-    // Oznake osi pridejo nazadnje, da jih navpičnice ne prečrtajo.
-    const oznT = (y) => [-40, 0, 40, 100].map((c) => T(X(c), y + 17, st(c), "sr mu ob")).join("") + T(D, y + 17, "T [°C]", "de mu ob");
+    // Oznake osi pridejo nazadnje, da jih navpičnice ne prečrtajo. Na telefonu ob 100 ostane prostor le za enoto.
+    const oznT = (y) => [-40, 0, 40, 100].map((c) => T(X(c), y + 17, st(c), "sr mu ob")).join("") + T(D, y + 17, W < 430 ? "°C" : "T [°C]", "de mu ob");
 
     // Zgoraj: μ(T)
     const H1 = 250;

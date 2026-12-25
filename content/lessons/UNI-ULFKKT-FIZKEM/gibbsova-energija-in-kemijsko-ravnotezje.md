@@ -56,7 +56,7 @@ $$\Delta G = \Delta H - T\,\Delta S.$$
 
 V zadnjih dveh vrsticah se predznak zamenja pri temperaturi $T = \Delta H/\Delta S$, če sta $\Delta H$ in $\Delta S$ v tem območju približno stalni.
 
-Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$. Pri telesni temperaturi ostane zvita, saj je
+Vzemi beljakovino, ki se razvije s $\Delta H^\circ = 418\,\mathrm{kJ/mol}$ in $\Delta S^\circ = 1{,}25\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$; vzemimo, da sta obe vrednosti stalni. Pri telesni temperaturi ostane zvita, saj je
 
 $$\Delta G^\circ = 418 - 310{,}15 \cdot 1{,}25 = 30{,}3\,\mathrm{kJ/mol}.$$
 
@@ -70,7 +70,7 @@ Temperatura množi entropijski člen. Razvita veriga ima mnogo več možnih obli
 
 ### 4. Standardna reakcijska Gibbsova energija
 
-**Definicija.** $\Delta_\mathrm{r}G^\circ$ je sprememba $G$ na mol reakcije, kot je zapisana, ko **čisti** reaktanti v standardnem stanju povsem preidejo v **čiste** produkte v standardnem stanju ($p^\circ = 1\,\mathrm{bar}$, za topljence $c^\circ = 1\,\mathrm{mol/L}$, idealno obnašanje). Izračunamo jo na dva načina:
+**Definicija.** $\Delta_\mathrm{r}G^\circ$ je sprememba $G$ na mol reakcije, kot je zapisana, ko **ločeni** (nepomešani) reaktanti v standardnem stanju pri isti temperaturi povsem preidejo v **ločene** produkte v standardnem stanju ($p^\circ = 1\,\mathrm{bar}$, za topljence $c^\circ = 1\,\mathrm{mol/L}$, idealno obnašanje). Izračunamo jo na dva načina:
 
 $$\Delta_\mathrm{r}G^\circ = \sum_i \nu_i\,\Delta_\mathrm{f}G_i^\circ$$
 
@@ -84,7 +84,7 @@ Biokemiki uporabljajo **biokemijsko standardno stanje** s $\mathrm{pH} = 7$ in o
 
 ### 5. Kako je G odvisna od sestave
 
-Iz $G = U + pV - TS$ in $\mathrm{d}U = T\,\mathrm{d}S - p\,\mathrm{d}V$ dobimo
+Naj bo sestava najprej stalna. Iz $G = U + pV - TS$ in $\mathrm{d}U = T\,\mathrm{d}S - p\,\mathrm{d}V$ dobimo
 
 $$\mathrm{d}G = V\,\mathrm{d}p - S\,\mathrm{d}T.$$
 
@@ -94,7 +94,7 @@ Pri stalni temperaturi za en mol idealnega plina velja $V_\mathrm{m} = RT/p$. In
 
 $$\mu_i = \mu_i^\circ + RT\ln a_i,$$
 
-kjer je $a_i$ **aktivnost**: $p_i/p^\circ$ za idealni plin, $c_i/c^\circ$ za razredčen topljenec in $1$ za čisto trdnino ali tekočino.
+kjer je $a_i$ **aktivnost**: $p_i/p^\circ$ za idealni plin, $c_i/c^\circ$ za razredčen topljenec in $1$ za čisto trdnino ali tekočino (če tlak ni zelo velik).
 
 **Izpeljava ($\Delta_\mathrm{r}G$ in $Q$).** Ko reakcija napreduje za $\mathrm{d}\xi$ (doseg reakcije v molih), se množine spremenijo za $\mathrm{d}n_i = \nu_i\,\mathrm{d}\xi$. Zato je $\mathrm{d}G = \sum_i \nu_i\mu_i\,\mathrm{d}\xi$. Naklon krivulje $G(\xi)$ imenujemo **reakcijska Gibbsova energija**:
 
@@ -108,7 +108,7 @@ $$\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q.$$
 
 ### 6. Ravnotežje je dno doline
 
-Na sliki je $G$ enega mola zmesi pri pretvorbi $\mathrm{A \rightleftharpoons B}$, za izhodišče vzamemo čisti A.
+Na sliki je $G$ enega mola idealne zmesi pri pretvorbi $\mathrm{A \rightleftharpoons B}$, za izhodišče vzamemo čisti A.
 
 :::skica gibbsova-dolina/dolina
 opis: Interaktivna skica. Dolina Gibbsove energije zmesi od čistega A do čistega B pri 25 °C; začetna standardna reakcijska Gibbsova energija je 2 kJ/mol, v zmesi je 10 odstotkov B. Učenec vleče kroglico po dolini in krajišče čisti B navzgor ali navzdol. Tangenta kaže naklon, lestvica ob njej primerja Q in K. Dno je pri deležu B 0,31, kjer je naklon nič in Q enak K = 0,45. Druga možnost je pretvorba G6P v F6P pri 37 °C.
@@ -116,7 +116,7 @@ opis: Interaktivna skica. Dolina Gibbsove energije zmesi od čistega A do čiste
 
 Črtkana daljica bi veljala, če se A in B ne bi mešala. Mešanje zniža $G$, zato krivulja visi pod njo in ima dno **vmes**. Razlika višin krajišč je $\Delta_\mathrm{r}G^\circ$ (samo ena številka za vso reakcijo), naklon v izbrani točki pa $\Delta_\mathrm{r}G$ (drugačen pri vsaki sestavi). Levo od dna je naklon negativen in reakcija teče v desno, desno od dna je pozitiven in teče nazaj. V aplikaciji povleci kroglico čez dno: puščica $\Delta_\mathrm{r}G$ se skrči na nič in obrne, puščica $\Delta_\mathrm{r}G^\circ$ se ne premakne.
 
-Nato povleci še krajišče »čisti B« z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: popolne pretvorbe v raztopini ali plinu ni.
+Nato povleci še krajišče »čisti B« z $2$ na $-6$. Dno se pomakne k čistemu B, vendar ga nikoli ne doseže: dokler sta A in B v isti raztopini ali plinu, popolne pretvorbe ni.
 
 Lego dna lahko tudi izračunamo. Pri dosegu $\xi$ je v zmesi $1 - \xi$ mola A in $\xi$ molov B, zato je v ravnotežju $K = \dfrac{\xi}{1 - \xi}$. Pri standardni vrednosti $2\,\mathrm{kJ/mol}$ je $K = 0{,}45$ in $\xi = 0{,}45/1{,}45 = 0{,}31$. Skoraj tretjina snovi se torej pretvori, čeprav je čisti B energijsko višje od čistega A.
 
@@ -141,9 +141,9 @@ Predznak je torej odvisen le od tega, ali je $Q$ manjši ali večji od $K$. Pri 
 Vsakih $5{,}7\,\mathrm{kJ/mol}$ ($RT\ln 10$) spremeni $K$ za faktor $10$.
 
 :::premisli
-Reakcija ima $\Delta_\mathrm{r}G^\circ = +10\,\mathrm{kJ/mol}$, v posodi pa so samo reaktanti. Napovej: se bo sploh kaj zgodilo?
+Reakcija v raztopini ima $\Delta_\mathrm{r}G^\circ = +10\,\mathrm{kJ/mol}$, v posodi pa so samo reaktanti. Napovej: se bo sploh kaj zgodilo?
 ---
-Da. Brez produktov je $Q = 0$, zato $\ln Q$ pada proti $-\infty$ in je $\Delta_\mathrm{r}G$ negativna. Nekaj produkta nastane vedno, le ravnotežje je blizu reaktantov, saj je $K = 0{,}018$.
+Da. Brez produktov je $Q = 0$, zato $\ln Q$ pada proti $-\infty$ in je $\Delta_\mathrm{r}G$ negativna. Nekaj raztopljenega produkta zato nastane vedno, le ravnotežje je blizu reaktantov, saj je $K = 0{,}018$.
 :::
 
 ### 7. Sklopljene reakcije
@@ -174,7 +174,7 @@ $$\ln\frac{K_2}{K_1} = -\frac{\Delta_\mathrm{r}H^\circ}{R}\left(\frac{1}{T_2} - 
 
 Predznak entalpije določi smer: pri endotermni reakciji $K$ s temperaturo raste, pri eksotermni pada. Iz konstant pri dveh temperaturah dobimo entalpijo brez kalorimetra. Pri tem ne pozabi na predpostavko: na razponu nekaj deset kelvinov je običajno dobra, na razponu nekaj sto kelvinov daje le oceno.
 
-*Hitro preverjanje:* kaj stori $K$ pri reakciji z $\Delta_\mathrm{r}H^\circ = 0$? Odgovor: od temperature ni odvisna.
+*Hitro preverjanje:* kaj stori $K$ pri reakciji z $\Delta_\mathrm{r}H^\circ = 0$? Odgovor: dokler entalpija ostane nič, od temperature ni odvisna.
 
 ## Rešeni primeri
 
@@ -197,8 +197,8 @@ $\Delta_\mathrm{r}G^\circ = \Delta_\mathrm{r}H^\circ - T\Delta_\mathrm{r}S^\circ
 $$\Delta_\mathrm{r}G^\circ = -326 + 310{,}15 \cdot 0{,}920 = -40{,}7\,\mathrm{kJ/mol}$$
 
 3. Iz $\ln K = 40\,662/2579 = 15{,}77$ sledi $K = 7{,}1 \cdot 10^{6}$ ($2579\,\mathrm{J/mol}$ je $RT$).
-4. $T_0 = 326/0{,}920 = 354\,\mathrm{K}$, to je $81\,^\circ\mathrm{C}$.
-5. Odgovor: pri $37\,^\circ\mathrm{C}$ je vijačnica stabilna ($\Delta_\mathrm{r}G^\circ = -40{,}7\,\mathrm{kJ/mol}$). V epruveti se razklene že pod $81\,^\circ\mathrm{C}$, ker so verige mnogo bolj razredčene od $1\,\mathrm{mol/L}$ in $Q$ ni $1$.
+4. Če sta entalpija in entropija stalni, je $T_0 = 326/0{,}920 = 354\,\mathrm{K}$, to je $81\,^\circ\mathrm{C}$.
+5. Odgovor: pri $37\,^\circ\mathrm{C}$ je v standardnem stanju stabilna vijačnica ($\Delta_\mathrm{r}G^\circ = -40{,}7\,\mathrm{kJ/mol}$). V epruveti se razklene že pod $81\,^\circ\mathrm{C}$, ker so verige mnogo bolj razredčene od $1\,\mathrm{mol/L}$ in $Q$ ni $1$.
 
 ### Primer 2: kako celica ujame glukozo
 
@@ -230,7 +230,7 @@ $$RT\ln Q = 2{,}579 \cdot (-6{,}68) = -17{,}2\,\mathrm{kJ/mol}$$
 
 $$\Delta_\mathrm{r}G = -16{,}7 - 17{,}2 = -33{,}9\,\mathrm{kJ/mol}$$
 
-6. Odgovor: $K' \approx 650$, v celici je $\Delta_\mathrm{r}G = -33{,}9\,\mathrm{kJ/mol}$. Ker je $Q$ daleč pod $K'$, korak teče praktično samo v eno smer in glukoza ostane ujeta v celici.
+6. Odgovor: $K' \approx 650$, v celici je $\Delta_\mathrm{r}G = -33{,}9\,\mathrm{kJ/mol}$. Ker je $Q$ daleč pod $K'$, korak teče praktično samo v eno smer. Glukoza ostane ujeta v celici, ker prenašalec za glukozo G6P ne prenese skozi membrano.
 
 ### Primer 3 (izpitna raven): reaktor za metanol
 
@@ -300,7 +300,7 @@ Rezultat preveri v skici iz 6. razdelka: izberi $\mathrm{G6P \rightleftharpoons 
 - **»V ravnotežju je $\Delta_\mathrm{r}G^\circ = 0$.«** Nič je $\Delta_\mathrm{r}G$. Standardna vrednost je nič samo, če je $K = 1$.
 - **Mešanje J in kJ.** Entropija je v tabelah v joulih, entalpija v kilojoulih. Če v eksponent vstaviš kilojoule in $R$ v joulih, dobiš $K \approx 1$ za skoraj vsako reakcijo. Tak rezultat je opozorilni znak.
 - **Celzijeve stopinje v $RT$ ali $1/T$.** Vse enačbe zahtevajo absolutno temperaturo. Tudi $\dfrac{1}{T_2} - \dfrac{1}{T_1}$ ni enako $\dfrac{1}{T_2 - T_1}$.
-- **»Negativna $\Delta_\mathrm{r}G$ pomeni hitro reakcijo.«** Termodinamika pove smer in mejo, o hitrosti ne ve ničesar. ATP je v vodi brez encima obstojen, čeprav je njegova hidroliza močno ugodna.
+- **»Negativna $\Delta_\mathrm{r}G$ pomeni hitro reakcijo.«** Termodinamika pove smer in mejo, o hitrosti ne ve ničesar. ATP v nevtralni vodi brez encima razpada zelo počasi, čeprav je njegova hidroliza močno ugodna.
 
 ## Povzetek
 
@@ -318,7 +318,7 @@ $$\Delta_\mathrm{r}G^\circ = -RT\ln K$$
 
 - **Smer:** pri $Q < K$ v desno, pri $Q > K$ v levo.
 - **Sklopitev:** $\Delta_\mathrm{r}G^\circ$ se seštevajo, konstante množijo.
-- **Van 't Hoffova enačba** velja pri stalni $\Delta_\mathrm{r}H^\circ$; $K$ endotermne reakcije s $T$ raste, eksotermne pada:
+- **Integrirana van 't Hoffova enačba** velja pri stalni $\Delta_\mathrm{r}H^\circ$; $K$ endotermne reakcije s $T$ raste, eksotermne pada:
 
 $$\ln\frac{K_2}{K_1} = -\frac{\Delta_\mathrm{r}H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)$$
 
@@ -328,13 +328,13 @@ Znati moraš povedati:
 
 - definicijo $G$ in merilo spontanosti z vsemi pogoji (zaprt sistem, stalna $T$ in $p$, samo prostorninsko delo);
 - dokaz, da je $w' \ge \Delta G$, in pomen za največje delo, ki ga sistem odda;
-- razliko med $\Delta_\mathrm{r}G$ (naklon pri dani sestavi) in $\Delta_\mathrm{r}G^\circ$ (razlika med čistimi snovmi);
+- razliko med $\Delta_\mathrm{r}G$ (naklon pri dani sestavi) in $\Delta_\mathrm{r}G^\circ$ (razlika med ločenimi snovmi v standardnem stanju);
 - izpeljavo $\Delta_\mathrm{r}G = \Delta_\mathrm{r}G^\circ + RT\ln Q$ iz kemijskih potencialov;
 - Gibbs-Helmholtzovo in van 't Hoffovo enačbo s predpostavkami.
 
 ### Naloga 1
 
-Pri razvoju zdravila izmerijo konstanto **vezave** učinkovine L na receptor R, $\mathrm{R + L \rightleftharpoons RL}$: $4{,}2 \cdot 10^{6}$ pri $15\,^\circ\mathrm{C}$ in $1{,}0 \cdot 10^{6}$ pri $35\,^\circ\mathrm{C}$ ($c^\circ = 1\,\mathrm{mol/L}$). Določi $\Delta_\mathrm{r}H^\circ$. Izračunaj $K$, $\Delta_\mathrm{r}G^\circ$ in $\Delta_\mathrm{r}S^\circ$ pri $37\,^\circ\mathrm{C}$. Kolikšen delež receptorjev je pri tej temperaturi zaseden, če je koncentracija proste učinkovine $5{,}0\,\mathrm{\mu mol/L}$? Kaj poganja vezavo, entalpija ali entropija?
+Pri razvoju zdravila izmerijo konstanto **vezave** učinkovine L na receptor R, $\mathrm{R + L \rightleftharpoons RL}$: $4{,}2 \cdot 10^{6}$ pri $15\,^\circ\mathrm{C}$ in $1{,}0 \cdot 10^{6}$ pri $35\,^\circ\mathrm{C}$ ($c^\circ = 1\,\mathrm{mol/L}$). Določi $\Delta_\mathrm{r}H^\circ$ in vzemi, da je stalna. Izračunaj $K$, $\Delta_\mathrm{r}G^\circ$ in $\Delta_\mathrm{r}S^\circ$ pri $37\,^\circ\mathrm{C}$. Kolikšen delež receptorjev je pri tej temperaturi zaseden, če je koncentracija proste učinkovine $5{,}0\,\mathrm{\mu mol/L}$? Kaj poganja vezavo, entalpija ali entropija?
 
 **Rešitev:**
 
@@ -355,7 +355,7 @@ $$\Delta_\mathrm{r}G^\circ = -2{,}579 \cdot 13{,}68 = -35{,}3\,\mathrm{kJ/mol}$$
 
 $$\Delta_\mathrm{r}S^\circ = \frac{-53{,}0 + 35{,}3}{310{,}15} = -0{,}057\,\mathrm{kJ\,mol^{-1}\,K^{-1}}$$
 
-6. Konstanta je $K = [\mathrm{RL}]/([\mathrm{R}][\mathrm{L}])$, zmnožek $K[\mathrm{L}]$ pa $4{,}38$. Zasedeni delež je
+6. S koncentracijami v $\mathrm{mol/L}$ je $K = [\mathrm{RL}]/([\mathrm{R}][\mathrm{L}])$, zmnožek $K[\mathrm{L}]$ pa $4{,}38$. Zasedeni delež je
 
 $$\theta = \frac{[\mathrm{RL}]}{[\mathrm{R}] + [\mathrm{RL}]} = \frac{K[\mathrm{L}]}{1 + K[\mathrm{L}]} = \frac{4{,}38}{5{,}38} = 0{,}81$$
 
@@ -414,7 +414,7 @@ $$\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_\mathrm{r}H^\circ}{RT^2}$$
 
 ## Drugače: Na sliki
 
-Na navpično os nanesemo $\ln K$, na vodoravno $1000/T$. Van 't Hoffova enačba je zdaj premica z naklonom $-\Delta_\mathrm{r}H^\circ/R$.
+Na navpično os nanesemo $\ln K$, na vodoravno $1000/T$. Van 't Hoffova enačba je zdaj premica. Proti $1/T$ bi imela naklon $-\Delta_\mathrm{r}H^\circ/R$, na osi $1000/T$ pa je naklon tisočkrat manjši: $10{,}885$ namesto $10\,885\,\mathrm{K}$.
 
 :::risba graf
 opis: Van 't Hoffov graf: ln K v odvisnosti od 1000/T. Polna rastoča premica je nastanek metanola (eksotermna reakcija), črtkana padajoča premica njegov razpad (endotermna). Sekata se pri 1000/T = 2,42 in ln K = 0, torej pri 413 K.
@@ -428,7 +428,7 @@ napis: 2,95; -9 | razpad | levo | oranžna
 podnapis: Proti desni temperatura pada
 :::
 
-Toplo je na **levi**, hladno na desni. Pri eksotermnem nastanku metanola premica proti desni raste: hlajenje povečuje $K$. Obratna reakcija ima zrcalno premico, ker je njena $\ln K$ nasprotna. V presečišču je $K = 1$; takrat je $T = \Delta_\mathrm{r}H^\circ/\Delta_\mathrm{r}S^\circ$. Strmejša premica pomeni večjo reakcijsko entalpijo in močnejši vpliv temperature.
+Toplo je na **levi**, hladno na desni. Pri eksotermnem nastanku metanola premica proti desni raste: hlajenje povečuje $K$. Obratna reakcija ima zrcalno premico, ker je njena $\ln K$ nasprotna. V presečišču je $K = 1$; takrat je $T = \Delta_\mathrm{r}H^\circ/\Delta_\mathrm{r}S^\circ$. Strmejša premica pomeni po absolutni vrednosti večjo reakcijsko entalpijo in močnejši vpliv temperature.
 
 ## Drugače: Bolj natančno
 
@@ -442,7 +442,7 @@ Van 't Hoffov graf je tedaj ukrivljen. Pri razvijanju beljakovin je $\Delta_\mat
 
 ## Drugače: Uporaba v stroki
 
-- **Laboratorijska diagnostika:** pri encimskih testih se neugodna reakcija sklopi z drugo, ki sproti odstrani produkt. $Q$ ostane majhen in vsa snov iz vzorca zreagira.
+- **Laboratorijska diagnostika:** pri encimskih testih se neugodna reakcija sklopi z drugo, ki sproti odstrani produkt. $Q$ ostane majhen in zreagira skoraj vsa snov iz vzorca.
 - **Zobozdravstvo:** ob nizkem $\mathrm{pH}$ ioni $\mathrm{H^+}$ porabljajo fosfat in $\mathrm{OH^-}$ iz raztopine ob sklenini. $Q$ raztapljanja pade pod $K$ in mineral se topi.
 - **Materiali:** diagram premic $\Delta_\mathrm{r}G^\circ(T)$ za okside pokaže, s čim lahko pri dani temperaturi reduciramo rudo.
 

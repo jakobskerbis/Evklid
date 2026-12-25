@@ -26,4 +26,4 @@ stanje: osnutek
   - prišteta k $T_{2n}$ da Simpsonovo vrednost
 - Kdaj odpove
   - $\sqrt{x}$ ob $0$: drugi odvod ni omejen
-  - šumne meritve: manjši korak ne pomaga
+  - šumne meritve: faktorja $4$ in $16$ ne držita

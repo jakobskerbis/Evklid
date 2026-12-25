@@ -13,7 +13,7 @@ Oba govorita o temperaturi, nobeden pa ne omeni **tlaka**. Prav ta odloči, ali 
 
 ### Kaj štejemo za fazo
 
-**Definicija.** Faza je del sistema, ki je povsod enak po kemijski sestavi in fizikalnem stanju ter je od drugih delov ločen z mejo. Deset kock ledu v vodi so dve fazi, ne enajst: vse kocke so ista faza. Plini se vedno mešajo v eno samo fazo.
+**Definicija.** Faza je del sistema, ki je povsod enak po kemijski sestavi in fizikalnem stanju ter je od drugih delov ločen z mejo. Deset kock ledu v vodi so dve fazi, ne enajst: vse kocke so ista faza. Plini se pri običajnih tlakih vedno zmešajo v eno samo fazo.
 
 **Definicija.** Število komponent $C$ je najmanjše število neodvisnih snovi, s katerimi opišemo sestavo vseh faz. Pri čisti vodi je $C = 1$, pri raztopini kuhinjske soli $C = 2$.
 
@@ -73,7 +73,7 @@ $$F = C - P + 2.$$
 
 $$2 + P(C - 1) - C(P - 1) = C - P + 2.$$
 
-Če je tlak predpisan, npr. ker je posoda odprta, izgubimo eno izbiro in ostane $C - P + 1$.
+Če je tlak predpisan, npr. ker je posoda odprta, izgubimo eno izbiro in ostane $C - P + 1$. Zraka nad vzorcem tedaj ne štejemo ne med faze ne med komponente.
 
 ### Zakaj meja sploh obstaja
 
@@ -87,7 +87,7 @@ $$\mathrm{d}G = (\mu^\beta - \mu^\alpha)\,\mathrm{d}n.$$
 
 Če potenciala nista enaka, lahko s prehodom v pravo smer $G$ še zmanjšamo, zato ravnotežja ni. Če sta enaka, je $\mathrm{d}G = 0$ za vsak $\mathrm{d}n$.
 
-Stabilna je torej faza z **najmanjšim** $\mu$. Iz $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$ preberemo, da $\mu$ z rastočo temperaturo pada z naklonom $-S_\mathrm{m}$. Najmanjšo molsko entropijo ima trdnina, največjo plin; zato je premica trdnine najbolj položna, premica plina pa najbolj strma.
+Stabilna je torej faza z **najmanjšim** $\mu$. Iz $\mathrm{d}\mu = -S_\mathrm{m}\,\mathrm{d}T + V_\mathrm{m}\,\mathrm{d}p$ preberemo, da $\mu$ z rastočo temperaturo pada z naklonom $-S_\mathrm{m}$. Entropija se s temperaturo le počasi spreminja, zato so črte skoraj premice. Najmanjšo molsko entropijo ima trdnina, največjo plin; zato je premica trdnine najbolj položna, premica plina pa najbolj strma.
 
 :::skica trojna-tocka/voda
 opis: Interaktivna skica. Zgoraj so padajoče črte kemijskega potenciala ledu, vode in pare, spodaj fazni diagram vode z isto temperaturno osjo. Učenec vleče točko po faznem diagramu; začne pri 25 °C in 101 kPa, kjer je najnižja črta vode. Ko niža tlak, se črta pare spušča, vrelišče se bliža tališču, pri 0,61 kPa se vse tri črte sekajo v trojni točki. Pri 0,1 kPa led sublimira pri −20 °C.
@@ -96,9 +96,9 @@ opis: Interaktivna skica. Zgoraj so padajoče črte kemijskega potenciala ledu, 
 V aplikaciji povleci točko na spodnjem diagramu navzdol, torej nižaj tlak. Premica pare se spušča, njeno presečišče s premico vode pa se bliža tališču. Pri $0{,}61\,\mathrm{kPa}$ se vse tri premice sekajo v eni točki: to je trojna točka. Še nižje premica tekočine ni nikjer najnižja, zato led **sublimira**, preide naravnost v paro. Pri $0{,}1\,\mathrm{kPa}$ se to zgodi pri $-20\,^\circ\mathrm{C}$, kot v tretjem poskusu.
 
 :::premisli
-Povečanje tlaka dvigne vsako premico za $V_\mathrm{m}\Delta p$. Led ima večjo molsko prostornino od vode. Napovej, kam se premakne tališče ledu pod velikim tlakom.
+Led in voda sta skoraj nestisljiva, zato povečanje tlaka dvigne njuni premici za $V_\mathrm{m}\Delta p$. Led ima večjo molsko prostornino od vode. Napovej, kam se premakne tališče ledu pod velikim tlakom.
 ---
-Premica ledu se dvigne bolj kot premica vode, zato se presečišče pomakne v levo: tališče se **zniža**. Pri večini snovi je trdnina gostejša od tekočine in se tališče s tlakom zviša.
+Premica ledu se dvigne bolj kot premica vode, zato se presečišče pomakne v levo: tališče se **zniža** (pri navadnem ledu do približno $200\,\mathrm{MPa}$). Pri večini snovi je trdnina gostejša od tekočine in se tališče s tlakom zviša.
 :::
 
 ### Kako strma je meja
@@ -148,12 +148,12 @@ Naklon premice je $-\Delta_\mathrm{vap}H/R$. Iz izmerjenih $-5272$ do $-5004\,\m
 :::premisli
 Zakaj je v trojni točki krivulja sublimacije vedno bolj strma od krivulje izparevanja?
 ---
-Entalpija je funkcija stanja: pot trdnina → plin je enaka poti trdnina → tekočina → plin. V trojni točki zato velja $\Delta_\mathrm{sub}H = \Delta_\mathrm{fus}H + \Delta_\mathrm{vap}H$. Talilna entalpija je pozitivna, torej je sublimacijska večja, z njo pa tudi naklon.
+Entalpija je funkcija stanja: pot trdnina → plin je enaka poti trdnina → tekočina → plin. V trojni točki zato velja $\Delta_\mathrm{sub}H = \Delta_\mathrm{fus}H + \Delta_\mathrm{vap}H$. Talilna entalpija je pozitivna, torej je sublimacijska večja. Obe krivulji imata tam isti $T$ in skoraj enako spremembo prostornine $RT/p$, zato je po Clapeyronovi enačbi večji tudi naklon.
 :::
 
 ### Kaj je vrelišče in kdo ima prav
 
-Tekočina **izhlapeva** s površine pri vsaki temperaturi. **Vre** šele, ko njen parni tlak doseže zunanji tlak; takrat lahko mehurčki pare obstanejo v notranjosti. **Normalno vrelišče** je temperatura, pri kateri je parni tlak $101{,}325\,\mathrm{kPa}$. Vrelišče brez podatka o tlaku je nedokončan stavek.
+Tekočina **izhlapeva** s površine pri vsaki temperaturi, dokler para nad njo ni nasičena. **Vre** šele, ko njen parni tlak doseže zunanji tlak; takrat lahko mehurčki pare obstanejo v notranjosti. **Normalno vrelišče** je temperatura, pri kateri je parni tlak $101{,}325\,\mathrm{kPa}$. Vrelišče brez podatka o tlaku je nedokončan stavek.
 
 Kolegova napaka je zdaj očitna: $100\,^\circ\mathrm{C}$ velja le pri normalnem tlaku. Avtoklav, tlačna posoda za sterilizacijo, je napolnjen z nasičeno paro pri približno $205\,\mathrm{kPa}$. Ta točka leži natanko na krivulji izparevanja, zato lahko voda pri $121\,^\circ\mathrm{C}$ ostane tekoča. V steklenički z malo zraka je tlak celo večji od parnega in raztopina sploh ne vre.
 
@@ -321,7 +321,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Iz sušilnika odteka dušik, pri $20\,^\circ\mathrm{C}$ nasičen s hlapi acetona. Vsako uro steče $1000\,\mathrm{mol}$ dušika, skupni tlak je $101{,}3\,\mathrm{kPa}$. Parni tlak acetona je $24{,}6\,\mathrm{kPa}$ pri $20\,^\circ\mathrm{C}$ in $56{,}2\,\mathrm{kPa}$ pri $40\,^\circ\mathrm{C}$. (a) Določi $\Delta_\mathrm{vap}H$ in normalno vrelišče. (b) Kolikšen delež acetona se utekočini v hladilniku pri $-20\,^\circ\mathrm{C}$? (c) Koliko kilogramov je to na uro ($M = 58{,}08\,\mathrm{g/mol}$) in koliko toplote odda samo utekočinjanje?
+Iz sušilnika odteka dušik, pri $20\,^\circ\mathrm{C}$ nasičen s hlapi acetona. Vsako uro odteče $1000\,\mathrm{mol}$ dušika, skupni tlak je $101{,}3\,\mathrm{kPa}$. Parni tlak acetona je $24{,}6\,\mathrm{kPa}$ pri $20\,^\circ\mathrm{C}$ in $56{,}2\,\mathrm{kPa}$ pri $40\,^\circ\mathrm{C}$. (a) Določi $\Delta_\mathrm{vap}H$ in normalno vrelišče. (b) Kolikšen delež acetona se utekočini v hladilniku pri $-20\,^\circ\mathrm{C}$, če plin izstopa nasičen in pri istem skupnem tlaku? (c) Koliko kilogramov je to na uro ($M = 58{,}08\,\mathrm{g/mol}$) in koliko toplote odda samo utekočinjanje? Hlapi naj bodo idealni plin, $\Delta_\mathrm{vap}H$ stalna.
 
 **Rešitev:**
 
@@ -383,11 +383,11 @@ $$\frac{8{,}314}{40\,700} \cdot 0{,}341 = 6{,}97 \cdot 10^{-5}\,\mathrm{K^{-1}}$
 
 5. **Prištej k $1/T_1$** (vse v $10^{-3}\,\mathrm{K^{-1}}$): $2{,}6799 + 0{,}0697 = 2{,}7496$.
 6. **Obrni:** $T = 363{,}7\,\mathrm{K}$, kar je $90{,}5\,^\circ\mathrm{C}$.
-7. **Primerjaj z oceno:** med $80$ in $100\,^\circ\mathrm{C}$. Prekuhavanje je zato manj učinkovito kot v dolini, zanesljivo pomaga le tlačna posoda.
+7. **Primerjaj z oceno:** med $80$ in $100\,^\circ\mathrm{C}$. Prekuhavanje je zato manj učinkovito kot v dolini; vročo vodo nad to temperaturo dobiš šele v tlačni posodi.
 
 ## Drugače: Bolj natančno
 
-**Vpliv drugega plina.** Če nad tekočino pritiska še zrak, se njen $\mu$ poveča za $V_\mathrm{m}\Delta p$, zato se rahlo poveča tudi parni tlak $p$ glede na vrednost $p_0$ brez dodatnega tlaka:
+**Vpliv drugega plina.** Če nad tekočino pritiska še zrak, ki se v njej skoraj ne raztaplja, se njen $\mu$ poveča za $V_\mathrm{m}\Delta p$, zato se rahlo poveča tudi parni tlak $p$ (idealna para) glede na vrednost $p_0$ brez dodatnega tlaka:
 
 $$\ln\frac{p}{p_0} = \frac{V_\mathrm{m}\,\Delta p}{RT}$$
 
@@ -399,7 +399,7 @@ Pri vodi in dodatnih $9\,\mathrm{bar}$ je to manj kot $1\,\%$.
 
 ## Drugače: Uporaba v stroki
 
-- **Farmacija:** ista učinkovina lahko kristalizira v več oblikah (polimorfih). Vsaka je svoja faza s svojim $\mu$; oblika z večjim $\mu$ se hitreje raztaplja, a se sčasoma pretvori v stabilno.
+- **Farmacija:** ista učinkovina lahko kristalizira v več oblikah (polimorfih). Vsaka je svoja faza s svojim $\mu$; oblika z večjim $\mu$ se hitreje raztaplja, a se lahko sčasoma pretvori v stabilno.
 - **Procesna tehnika:** nadkritični $\mathrm{CO_2}$ (nad $31\,^\circ\mathrm{C}$ in $74\,\mathrm{bar}$) izluži kofein; ko tlak spustiš, topilo odide kot plin.
 - **Bioinformatika:** simulacije beljakovin napovejo, pri kateri koncentraciji in temperaturi se raztopina loči v dve tekoči fazi. Rezultat preberemo s faznega diagrama kot tu.
 

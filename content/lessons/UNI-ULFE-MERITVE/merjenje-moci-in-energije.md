@@ -42,11 +42,11 @@ $$P = \frac{1}{T}\int_0^T u(t)\,i(t)\,dt$$
 
 Enota je vat ($\mathrm{W}$). **Navidezna moč** je $S = UI$, kjer sta $U$ in $I$ efektivni vrednosti; enota je voltamper ($\mathrm{VA}$). Razmerje $P/S$ se imenuje **faktor moči**.
 
-**Izpeljava za sinusni veličini.** Napetost je $u = \sqrt{2}\,U\sin\omega t$, tok pa $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Zveza
+**Izpeljava za sinusni veličini.** Napetost je $u = \sqrt{2}\,U\sin\omega t$, tok pa $i = \sqrt{2}\,I\sin(\omega t - \varphi)$. Produkt sinusov je polovica razlike kosinusov (kosinus razlike kotov minus kosinus vsote):
 
-$$\begin{aligned}2\sin\alpha\sin\beta = {}&\cos(\alpha - \beta) \\ &- \cos(\alpha + \beta)\end{aligned}$$
+$$\begin{aligned}2\sin\omega t\,&\sin(\omega t - \varphi) \\ &= \cos\varphi - \cos(2\omega t - \varphi)\end{aligned}$$
 
-da
+Zato je
 
 $$p(t) = UI\cos\varphi - UI\cos(2\omega t - \varphi)$$
 

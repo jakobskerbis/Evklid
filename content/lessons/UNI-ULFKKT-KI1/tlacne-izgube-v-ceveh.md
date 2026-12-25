@@ -210,9 +210,20 @@ $\mathrm{Re} = \dfrac{\rho v D}{\mu}$, laminarno $f = \dfrac{64}{\mathrm{Re}}$, 
 
 1. Najprej režim, ker določa formulo za $f$: $\mathrm{Re} = \dfrac{915 \cdot 0{,}80 \cdot 0{,}040}{0{,}060} = 488$. Tok je laminaren.
 2. Koeficient trenja: $f = \dfrac{64}{488} \approx 0{,}1311$.
-3. Dinamični tlak: $\dfrac{\rho v^2}{2} = \dfrac{915 \cdot 0{,}80^2}{2}\,\mathrm{Pa} = 292{,}8\,\mathrm{Pa}$.
-4. Izguba: $\Delta p_\mathrm{tr} = 0{,}1311 \cdot \dfrac{15}{0{,}040} \cdot 292{,}8\,\mathrm{Pa} \approx 1{,}44 \cdot 10^4\,\mathrm{Pa}$.
-5. Kontrola s Hagen-Poiseuillovim zakonom: $\dfrac{32 \cdot 0{,}060 \cdot 15 \cdot 0{,}80}{0{,}040^2}\,\mathrm{Pa} = 14\,400\,\mathrm{Pa}$. Poti se ujemata.
+3. Dinamični tlak:
+
+$$\dfrac{\rho v^2}{2} = \dfrac{915 \cdot 0{,}80^2}{2}\,\mathrm{Pa} = 292{,}8\,\mathrm{Pa}$$
+
+4. Izguba:
+
+$$\begin{aligned}\Delta p_\mathrm{tr} &= 0{,}1311 \cdot \dfrac{15}{0{,}040} \cdot 292{,}8\,\mathrm{Pa} \\ &\approx 1{,}44 \cdot 10^4\,\mathrm{Pa}\end{aligned}$$
+
+5. Kontrola s Hagen-Poiseuillovim zakonom:
+
+$$\begin{aligned}&\dfrac{32 \cdot 0{,}060 \cdot 15 \cdot 0{,}80}{0{,}040^2}\,\mathrm{Pa} \\ &\quad = 14\,400\,\mathrm{Pa}\end{aligned}$$
+
+Poti se ujemata.
+
 6. Odgovor: zaradi trenja se tlak zmanjša za približno $14{,}4\,\mathrm{kPa}$.
 
 ### Primer 2: obtočna črpalka za ogrevanje stavbe
@@ -229,16 +240,33 @@ $\Delta p = \left(f\,\dfrac{L}{D} + \sum K\right)\dfrac{\rho v^2}{2}$, $\quad P 
 **Rešitev:**
 
 1. V zaprtem krogu se voda vrne na isto višino, zato se člena z višino izničita in podatek $12\,\mathrm{m}$ ne vpliva. Črpalka premaguje samo izgube.
-2. Hitrost: $v = \dfrac{4 \cdot 1{,}2 \cdot 10^{-3}}{\pi \cdot 0{,}040^2}\,\mathrm{m/s} \approx 0{,}955\,\mathrm{m/s}$.
+2. Hitrost:
+
+$$\begin{aligned}v &= \dfrac{4 \cdot 1{,}2 \cdot 10^{-3}}{\pi \cdot 0{,}040^2}\,\mathrm{m/s} \\ &\approx 0{,}955\,\mathrm{m/s}\end{aligned}$$
+
 3. Režim: $\mathrm{Re} = \dfrac{983 \cdot 0{,}955 \cdot 0{,}040}{4{,}67 \cdot 10^{-4}} \approx 8{,}04 \cdot 10^4$, turbulentno.
 4. Relativna hrapavost je $\dfrac{\varepsilon}{D} = \dfrac{0{,}05}{40} = 0{,}00125$. Vstavimo jo v Swamee-Jainov približek:
 
-$$f = \frac{0{,}25}{\left[\log_{10}\left(\dfrac{0{,}00125}{3{,}7} + \dfrac{5{,}74}{80\,400^{0{,}9}}\right)\right]^2} \approx 0{,}0236$$
+$$\begin{aligned}f &= \frac{0{,}25}{\left[\log_{10}\left(\dfrac{0{,}00125}{3{,}7} + \dfrac{5{,}74}{80\,400^{0{,}9}}\right)\right]^2} \\ &\approx 0{,}0236\end{aligned}$$
 
-5. Trenje: $f\,\dfrac{L}{D} = 0{,}02363 \cdot \dfrac{80}{0{,}040} \approx 47{,}3$. Lokalno: $\sum K = 6 \cdot 0{,}9 + 2 \cdot 0{,}2 + 4{,}0 = 9{,}8$.
-6. Dinamični tlak: $\dfrac{983 \cdot 0{,}955^2}{2}\,\mathrm{Pa} \approx 448\,\mathrm{Pa}$.
-7. Skupaj: $\Delta p = (47{,}3 + 9{,}8) \cdot 448\,\mathrm{Pa} \approx 2{,}56 \cdot 10^4\,\mathrm{Pa}$.
-8. Moč: $P = \dfrac{1{,}2 \cdot 10^{-3} \cdot 2{,}56 \cdot 10^4}{0{,}60}\,\mathrm{W} \approx 51\,\mathrm{W}$.
+5. Trenje:
+
+$$f\,\dfrac{L}{D} = 0{,}02363 \cdot \dfrac{80}{0{,}040} \approx 47{,}3$$
+
+Lokalno: $\sum K = 6 \cdot 0{,}9 + 2 \cdot 0{,}2 + 4{,}0 = 9{,}8$.
+
+6. Dinamični tlak:
+
+$$\dfrac{983 \cdot 0{,}955^2}{2}\,\mathrm{Pa} \approx 448\,\mathrm{Pa}$$
+
+7. Skupaj:
+
+$$\begin{aligned}\Delta p &= (47{,}3 + 9{,}8) \cdot 448\,\mathrm{Pa} \\ &\approx 2{,}56 \cdot 10^4\,\mathrm{Pa}\end{aligned}$$
+
+8. Moč:
+
+$$\begin{aligned}P &= \dfrac{1{,}2 \cdot 10^{-3} \cdot 2{,}56 \cdot 10^4}{0{,}60}\,\mathrm{W} \\ &\approx 51\,\mathrm{W}\end{aligned}$$
+
 9. Odgovor: črpalka mora ustvariti približno $25{,}6\,\mathrm{kPa}$ in potrebuje okoli $51\,\mathrm{W}$; lokalne izgube prispevajo slabo petino.
 
 ### Primer 3: tlačni cevovod male hidroelektrarne
@@ -255,12 +283,18 @@ $h_\mathrm{t} = z_1 - z_2 - h_\mathrm{izg}$, $\quad h_\mathrm{izg} = \left(f\,\d
 **Rešitev:**
 
 1. Točki izberemo na obeh gladinah: tam je tlak zračni, hitrost pa zanemarljiva. Od Bernoullijeve enačbe ostane $z_1 - z_2 = h_\mathrm{t} + h_\mathrm{izg}$.
-2. Hitrost: $v = \dfrac{4 \cdot 0{,}20}{\pi \cdot 0{,}40^2}\,\mathrm{m/s} \approx 1{,}592\,\mathrm{m/s}$.
+2. Hitrost:
+
+$$v = \dfrac{4 \cdot 0{,}20}{\pi \cdot 0{,}40^2}\,\mathrm{m/s} \approx 1{,}592\,\mathrm{m/s}$$
+
 3. $\mathrm{Re} = \dfrac{vD}{\nu} = \dfrac{1{,}592 \cdot 0{,}40}{1{,}31 \cdot 10^{-6}} \approx 4{,}86 \cdot 10^5$ in $\dfrac{\varepsilon}{D} = \dfrac{0{,}10}{400} = 0{,}00025$, zato po Swamee-Jainu $f \approx 0{,}0160$.
 4. Seštejemo: $f\,\dfrac{L}{D} \approx 0{,}0160 \cdot 1000 = 16{,}0$ in $\sum K = 0{,}5 + 0{,}6 + 0{,}2 + 1{,}0 = 2{,}3$.
-5. Hitrostna višina: $\dfrac{v^2}{2g} = \dfrac{1{,}592^2}{2 \cdot 9{,}81}\,\mathrm{m} \approx 0{,}129\,\mathrm{m}$.
+5. Hitrostna višina:
+
+$$\dfrac{v^2}{2g} = \dfrac{1{,}592^2}{2 \cdot 9{,}81}\,\mathrm{m} \approx 0{,}129\,\mathrm{m}$$
+
 6. (a) $h_\mathrm{izg} = (16{,}0 + 2{,}3) \cdot 0{,}129\,\mathrm{m} \approx 2{,}36\,\mathrm{m}$, kar je $3{,}9\,\%$ bruto padca.
-7. (b) $h_\mathrm{t} = 60 - 2{,}36 = 57{,}64\,\mathrm{m}$ in $P = 0{,}85 \cdot 1000 \cdot 9{,}81 \cdot 0{,}20 \cdot 57{,}64\,\mathrm{W} \approx 9{,}61 \cdot 10^4\,\mathrm{W}$.
+7. (b) Neto padec je $h_\mathrm{t} = 60 - 2{,}36 = 57{,}64\,\mathrm{m}$. Moč: $P = 0{,}85 \cdot 1000 \cdot 9{,}81 \cdot 0{,}20 \cdot 57{,}64\,\mathrm{W} \approx 9{,}61 \cdot 10^4\,\mathrm{W}$.
 8. (c) Pri $D = 0{,}50\,\mathrm{m}$ je $v \approx 1{,}019\,\mathrm{m/s}$, $\mathrm{Re} \approx 3{,}89 \cdot 10^5$, $f \approx 0{,}0159$, zato $h_\mathrm{izg} = (12{,}7 + 2{,}3) \cdot 0{,}0529\,\mathrm{m} \approx 0{,}79\,\mathrm{m}$.
 9. Nova moč je $P = 0{,}85 \cdot 1000 \cdot 9{,}81 \cdot 0{,}20 \cdot 59{,}21\,\mathrm{W} \approx 9{,}87 \cdot 10^4\,\mathrm{W}$.
 10. Odgovor: izguba je $2{,}36\,\mathrm{m}$, moč $96{,}1\,\mathrm{kW}$. Širša cev bi dodala približno $2{,}6\,\mathrm{kW}$; ali se izplača, odločita cena cevi in število obratovalnih ur.
@@ -334,9 +368,15 @@ Požarni bazen napaja iztok za gasilsko vozilo po pocinkanem cevovodu z dolžino
 5. Drugi približek: $v = \sqrt{\dfrac{156{,}96}{0{,}0208 \cdot 2000 + 5{,}3}}\,\mathrm{m/s} \approx 1{,}83\,\mathrm{m/s}$, $\mathrm{Re} \approx 2{,}74 \cdot 10^5$, $f \approx 0{,}0208$. Vrednost se ne spremeni več.
 6. (a) $Q = \dfrac{\pi \cdot 0{,}150^2}{4} \cdot 1{,}828\,\mathrm{m^3/s} \approx 0{,}0323\,\mathrm{m^3/s}$, torej $32{,}3\,\mathrm{L/s}$.
 7. (b) Pri dvojnem pretoku je $v = 3{,}656\,\mathrm{m/s}$, $\mathrm{Re} \approx 5{,}48 \cdot 10^5$ in $f \approx 0{,}0203$.
-8. Potrebna višina: $\left(0{,}0203 \cdot 2000 + 5{,}3\right) \cdot \dfrac{3{,}656^2}{2 \cdot 9{,}81}\,\mathrm{m} \approx 31{,}3\,\mathrm{m}$.
+8. Potrebna višina:
+
+$$\begin{aligned}&\left(0{,}0203 \cdot 2000 + 5{,}3\right) \cdot \dfrac{3{,}656^2}{2 \cdot 9{,}81}\,\mathrm{m} \\ &\quad \approx 31{,}3\,\mathrm{m}\end{aligned}$$
+
 9. Bazen prispeva $8{,}0\,\mathrm{m}$, črpalka preostanek: $h_\mathrm{č} \approx 23{,}3\,\mathrm{m}$.
-10. Moč: $P = \dfrac{998 \cdot 9{,}81 \cdot 0{,}0646 \cdot 23{,}3}{0{,}70}\,\mathrm{W} \approx 2{,}1 \cdot 10^4\,\mathrm{W}$.
+10. Moč:
+
+$$\begin{aligned}P &= \dfrac{998 \cdot 9{,}81 \cdot 0{,}0646 \cdot 23{,}3}{0{,}70}\,\mathrm{W} \\ &\approx 2{,}1 \cdot 10^4\,\mathrm{W}\end{aligned}$$
+
 11. Odgovor: brez črpalke teče $32{,}3\,\mathrm{L/s}$. Za dvojni pretok potrebujemo črpalko z višino okoli $23{,}3\,\mathrm{m}$ in močjo okoli $21\,\mathrm{kW}$.
 
 ### Naloga 2
@@ -359,11 +399,22 @@ V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče razt
 
 **Rešitev:**
 
-1. Kontinuiteta: $v_2 = v_1\left(\dfrac{D_1}{D_2}\right)^2 = 3{,}0 \cdot \left(\dfrac{50}{100}\right)^2\,\mathrm{m/s} = 0{,}75\,\mathrm{m/s}$.
-2. Borda-Carnotova izguba: $\Delta p_\mathrm{lok} = \dfrac{1000 \cdot (3{,}0 - 0{,}75)^2}{2}\,\mathrm{Pa} \approx 2531\,\mathrm{Pa}$.
+1. Kontinuiteta:
+
+$$\begin{aligned}v_2 &= v_1\left(\dfrac{D_1}{D_2}\right)^2 \\ &= 3{,}0 \cdot \left(\dfrac{50}{100}\right)^2\,\mathrm{m/s} \\ &= 0{,}75\,\mathrm{m/s}\end{aligned}$$
+
+2. Borda-Carnotova izguba:
+
+$$\begin{aligned}\Delta p_\mathrm{lok} &= \dfrac{1000 \cdot (3{,}0 - 0{,}75)^2}{2}\,\mathrm{Pa} \\ &\approx 2531\,\mathrm{Pa}\end{aligned}$$
+
 3. Brez izgube bi se tlak dvignil za $\dfrac{1000 \cdot (3{,}0^2 - 0{,}75^2)}{2}\,\mathrm{Pa} \approx 4219\,\mathrm{Pa}$, ker se tekočina upočasni.
 4. Dejanski dvig: $p_2 - p_1 = 4219 - 2531 = 1688\,\mathrm{Pa}$.
-5. Kontrola iz gibalne količine: $\rho v_2(v_1 - v_2) = 1000 \cdot 0{,}75 \cdot 2{,}25\,\mathrm{Pa} = 1687{,}5\,\mathrm{Pa}$. Ujema se.
+5. Kontrola iz gibalne količine:
+
+$$\begin{aligned}\rho v_2(v_1 - v_2) &= 1000 \cdot 0{,}75 \cdot 2{,}25\,\mathrm{Pa} \\ &= 1687{,}5\,\mathrm{Pa}\end{aligned}$$
+
+Ujema se.
+
 6. Odgovor: tlak res naraste za okoli $1{,}69\,\mathrm{kPa}$, kljub temu se izgubi $2{,}53\,\mathrm{kPa}$. Sklep je napačen: izgubo kaže celotni tlak $p + \rho v^2/2$, ne statični tlak na manometru.
 
 ## Drugače: Uporaba v stroki
@@ -380,11 +431,19 @@ V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče razt
 
 Uganka z začetka, tanjša cev: $Q = 5\,\mathrm{L/s}$, $L = 100\,\mathrm{m}$, $D = 50\,\mathrm{mm}$, voda $\rho = 998\,\mathrm{kg/m^3}$, $\mu = 1{,}0\,\mathrm{mPa\cdot s}$, $\varepsilon = 0{,}05\,\mathrm{mm}$.
 
-1. **Hitrost** iz pretoka: $v = \dfrac{4 \cdot 0{,}005}{\pi \cdot 0{,}050^2}\,\mathrm{m/s} \approx 2{,}55\,\mathrm{m/s}$.
+1. **Hitrost** iz pretoka:
+
+$$v = \dfrac{4 \cdot 0{,}005}{\pi \cdot 0{,}050^2}\,\mathrm{m/s} \approx 2{,}55\,\mathrm{m/s}$$
+
 2. **Režim**: $\mathrm{Re} = \dfrac{998 \cdot 2{,}546 \cdot 0{,}050}{0{,}0010} \approx 1{,}27 \cdot 10^5$, turbulentno.
 3. **Koeficient**: $\varepsilon/D = 0{,}001$ in $f \approx 0{,}0219$.
-4. **Izguba**: $\Delta p_\mathrm{tr} = 0{,}0219 \cdot 2000 \cdot \dfrac{998 \cdot 2{,}546^2}{2}\,\mathrm{Pa} \approx 1{,}42 \cdot 10^5\,\mathrm{Pa}$.
-5. **Moč** za trenje: $Q\,\Delta p_\mathrm{tr} = 0{,}005 \cdot 1{,}416 \cdot 10^5\,\mathrm{W} \approx 708\,\mathrm{W}$.
+4. **Izguba**:
+
+$$\Delta p_\mathrm{tr} = 0{,}0219 \cdot 2000 \cdot \dfrac{998 \cdot 2{,}546^2}{2}\,\mathrm{Pa} \approx 1{,}42 \cdot 10^5\,\mathrm{Pa}$$
+
+5. **Moč** za trenje:
+
+$$Q\,\Delta p_\mathrm{tr} = 0{,}005 \cdot 1{,}416 \cdot 10^5\,\mathrm{W} \approx 708\,\mathrm{W}$$
 
 Ponovi s $D = 100\,\mathrm{mm}$: hitrost je štirikrat manjša ($0{,}637\,\mathrm{m/s}$), Re dvakrat manjši, $f \approx 0{,}0218$ skoraj enak. Dobiš $\Delta p_\mathrm{tr} \approx 4{,}40\,\mathrm{kPa}$ in $22\,\mathrm{W}$. Vrstni red **pretok, hitrost, Re, $f$, izguba, moč** ustreza vsaki nalogi z znanim pretokom.
 
@@ -475,6 +534,8 @@ enako: (v1-v2)^2/2 | v2^2-v1*v2+(v1^2-v2^2)/2
 vrednost: 1000*(3.0-0.75)^2/2/1000 | 2.53
 vrednost: 0.0219*2000*998*2.546^2/2/1000 | 141.7
 vrednost: 0.020*250/0.100*1000*1.5^2/2 | 56250
+vrednost: 1000*0.75*(3.0-0.75) | 1687.5
+vrednost: 1050*1.2*0.016/0.0025 | 8064
 vrednost: (20/16)^5 | 3.05
 >>
 
