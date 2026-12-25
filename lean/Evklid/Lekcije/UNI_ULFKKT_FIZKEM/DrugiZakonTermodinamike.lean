@@ -8,7 +8,7 @@ dS ≥ Q/T_ok), plinska enačba, U(T) z odvodom n·C_V in Boltzmannova enačba. 
 0 = (Q_H + Q_C) + W; entropija rezervoarjev je `dSrez`. »≈« je dokazan z mejo napake.
 Ni v Leanu: drugi in tretji zakon ter Boltzmannova enačba kot naravni zakoni, entropija kot funkcija stanja za poljubno snov (dokazana je
 za idealni plin), model stroja z največjo močjo (samo številski vrednosti), lastnosti zlitin, beljakovin in zdravil, vzdrževanje in
-obresti, zgodbe, risba Carnotovega kroga v diagramu p(V) in interaktivna skica.
+obresti, zgodbe, primerjalna tabela U in S, risba Carnotovega kroga v diagramu p(V) in interaktivna skica.
 -/
 module
 
@@ -197,6 +197,25 @@ theorem pot_b : Pot (fun s => 1 + 2 * s - s ^ 3) (fun s => 1 + s) (fun s => 2 - 
 
 example := entropija_plina 1 1 1 _ _ _ _ pot_a
 
+/-- `dSplin` je res sprememba entropije po definiciji ∫ δQ_rev/T: poljubni stanji s pozitivnima T in V povezuje reverzibilna pot, po vsaki taki
+poti pa je integral enak `dSplin`.
+pomozno -/
+theorem dSplin_pot (n R CV T₁ V₁ T₂ V₂ : ℝ) (t₁ : 0 < T₁) (v₁ : 0 < V₁) (t₂ : 0 < T₂) (v₂ : 0 < V₂) :
+    (∃ T V T' V' : ℝ → ℝ, Pot T V T' V' ∧ T 0 = T₁ ∧ V 0 = V₁ ∧ T 1 = T₂ ∧ V 1 = V₂) ∧
+    ∀ T V T' V' : ℝ → ℝ, Pot T V T' V' → T 0 = T₁ → V 0 = V₁ → T 1 = T₂ → V 1 = V₂ →
+      dSpot (dQ n R CV T V T' V') T = dSplin n R CV T₁ V₁ T₂ V₂ := by
+  have d : ∀ a b s : ℝ, HasDerivAt (fun s => a + s * (b - a)) (b - a) s := fun a b s => by
+    simpa using ((hasDerivAt_id' s).mul_const (b - a)).const_add a
+  have p : ∀ a b : ℝ, 0 < a → 0 < b → ∀ s ∈ Set.uIcc (0 : ℝ) 1, 0 < a + s * (b - a) := fun a b ha hb s hs => by
+    rw [Set.uIcc_of_le zero_le_one] at hs
+    rcases le_total a b with h | h
+    · nlinarith [mul_nonneg hs.1 (sub_nonneg.2 h)]
+    · nlinarith [mul_nonneg (sub_nonneg.2 hs.2) (sub_nonneg.2 h)]
+  refine ⟨⟨fun s => T₁ + s * (T₂ - T₁), fun s => V₁ + s * (V₂ - V₁), fun _ => T₂ - T₁, fun _ => V₂ - V₁,
+    ⟨fun s _ => d _ _ s, fun s _ => d _ _ s, p _ _ t₁ t₂, p _ _ v₁ v₂, continuousOn_const, continuousOn_const⟩,
+    by simp, by simp, by simp, by simp⟩, fun T V T' V' h a b c e => ?_⟩
+  rw [entropija_plina n R CV T V T' V' h, a, b, c, e, dSplin]
+
 /-- 2. Funkcija stanja: dve reverzibilni poti med istima stanjema dasta isto ΔS, toplota pa je lahko različna.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#funkcija-stanja
 besedilo: »Toplota je odvisna od poti, **reverzibilna toplota, deljena s temperaturo, pa le od začetnega in končnega stanja**.« -/
@@ -229,11 +248,9 @@ theorem funkcija_stanja : (∀ (n R CV : ℝ) (T V T' V' S W S' W' : ℝ → ℝ
 
 example := funkcija_stanja.1 1 1 1 _ _ _ _ _ _ _ _ pot_a pot_b (by norm_num) rfl (by norm_num) rfl
 
-/-- 1. Tabela: toplota je Q = 0,9 nRT, 1,35 nRT in nRT ln 10 (izotermno z 10 na 1 bar, vmes 4 bar); kopel dobi −Q/T, plin R ln 10.
-Vrednosti so na 0,05 J/K, toplote na 5 J.
-trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#tabela-poti
-besedilo: »| reverzibilno | $5{,}70$ | $-19{,}1$ | $19{,}1$ |« -/
-theorem tabela_poti : (|R0 * 298 * (1 - 1 / 10) - 2230| ≤ 5 ∧ |dSok (R0 * 298 * (1 - 1 / 10)) 298 - -7.5| ≤ 0.05) ∧
+/-- Številske vrednosti toplot in entropij za tri izotermne poti.
+pomozno -/
+theorem tabela_st : (|R0 * 298 * (1 - 1 / 10) - 2230| ≤ 5 ∧ |dSok (R0 * 298 * (1 - 1 / 10)) 298 - -7.5| ≤ 0.05) ∧
     (|R0 * 298 * ((1 - 4 / 10) + (1 - 1 / 4)) - 3340| ≤ 5 ∧ |dSok (R0 * 298 * ((1 - 4 / 10) + (1 - 1 / 4))) 298 - -11.2| ≤ 0.05) ∧
     (|R0 * 298 * Real.log 10 - 5700| ≤ 5 ∧ |dSok (R0 * 298 * Real.log 10) 298 - -19.1| ≤ 0.05) ∧
     (∀ CV V : ℝ, 0 < V → dSplin 1 R0 CV 298 V 298 (10 * V) = R0 * Real.log 10) ∧ |R0 * Real.log 10 - 19.1| ≤ 0.05 := by
@@ -250,14 +267,36 @@ theorem tabela_poti : (|R0 * 298 * (1 - 1 / 10) - 2230| ≤ 5 ∧ |dSok (R0 * 29
     rw [dSplin, mul_div_cancel_right₀ _ hV.ne', div_self (by norm_num), Real.log_one]; ring
   · rw [R0, abs_le]; constructor <;> linarith
 
-example := tabela_poti.2.2.2.1 1 1 one_pos
+/-- 1. Tabela: izotermno je ΔU = 0, zato prvi zakon da Q iz dela (tlaki v barih, V = K/p, K = nRT): en korak proti 1 bar, dva koraka prek
+4 bar, reverzibilno. Kopel dobi −Q/T, plin R ln 10. Vrednosti so na 0,05 J/K, toplote na 5 J.
+trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#tabela-poti
+besedilo: »| reverzibilno | $5{,}70$ | $-19{,}1$ | $19{,}1$ |« -/
+theorem tabela_poti (K Q₁ Q₂ Q₃ : ℝ) (hK : K = 1.00 * R0 * 298) (h₁ : Prvi 0 Q₁ (-(1 * (K / 1 - K / 10))))
+    (h₂ : Prvi 0 Q₂ (-(4 * (K / 4 - K / 10)) + -(1 * (K / 1 - K / 4)))) (h₃ : Prvi 0 Q₃ (-∫ V in (K / 10)..(K / 1), K / V)) :
+    (Q₁ = R0 * 298 * (1 - 1 / 10) ∧ Q₂ = R0 * 298 * ((1 - 4 / 10) + (1 - 1 / 4)) ∧ Q₃ = R0 * 298 * Real.log 10) ∧
+    (|Q₁ - 2230| ≤ 5 ∧ |dSok Q₁ 298 - -7.5| ≤ 0.05) ∧ (|Q₂ - 3340| ≤ 5 ∧ |dSok Q₂ 298 - -11.2| ≤ 0.05) ∧
+    (|Q₃ - 5700| ≤ 5 ∧ |dSok Q₃ 298 - -19.1| ≤ 0.05) ∧
+    (∀ CV V : ℝ, 0 < V → dSplin 1 R0 CV 298 V 298 (10 * V) = R0 * Real.log 10) ∧ |R0 * Real.log 10 - 19.1| ≤ 0.05 := by
+  have k0 : 0 < K := by rw [hK]; norm_num [R0]
+  have k : K = R0 * 298 := by rw [hK]; norm_num
+  rw [Prvi] at h₁ h₂ h₃
+  rw [int_c _ _ _ (by positivity) (by positivity), show K / 1 / (K / 10) = 10 by field_simp] at h₃
+  have q₁ : Q₁ = R0 * 298 * (1 - 1 / 10) := by rw [← k]; linarith
+  have q₂ : Q₂ = R0 * 298 * ((1 - 4 / 10) + (1 - 1 / 4)) := by rw [← k]; linarith
+  have q₃ : Q₃ = R0 * 298 * Real.log 10 := by rw [← k]; linarith
+  refine ⟨⟨q₁, q₂, q₃⟩, ?_⟩
+  rw [q₁, q₂, q₃]
+  exact tabela_st
+
+example := tabela_poti _ _ _ _ rfl (add_neg_cancel _).symm (neg_add_cancel _).symm
+  (add_neg_cancel _).symm
 
 /-- 1. Zadnji stolpec: 5705/298 = 19,1 (na 0,05).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#zadnji-stolpec
 besedilo: »$5705\,\mathrm{J}/298\,\mathrm{K} = 19{,}1\,\mathrm{J/K}$« -/
 theorem zadnji_stolpec : |(5705 / 298 : ℝ) - 19.1| ≤ 0.05 := by rw [abs_le]; constructor <;> norm_num
 
-/-- 3. Skupna entropija plina in kopeli po treh poteh: 0, +7,9 in +11,7 J/K (na 0,05).
+/-- 3. Skupna entropija plina in kopeli po treh poteh (toplote iz `tabela_poti`): 0, +7,9 in +11,7 J/K (na 0,05).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#skupna-entropija-poti
 besedilo: »Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$.« -/
 theorem skupna_poti : R0 * Real.log 10 + dSok (R0 * 298 * Real.log 10) 298 = 0 ∧
@@ -782,7 +821,7 @@ theorem naloga1_odgovor (dS : ℝ) (h : dS = 75.3 * Real.log (273.15 / 263.15) -
 
 example := naloga1_odgovor _ rfl
 
-/-- Naloga 2, koraka 1 in 2: voda mase m odda mc(T₁ − T₀), okolica prejme Q₀, delo je razlika. Drugi zakon omeji delo z W_max, enačaj velja
+/-- Naloga 2, koraka 1 in 2: voda mase m odda mc(T₁ − T₀), okolica prejme Q₀, delo je razlika (prvi zakon, `hW`). Drugi zakon omeji delo z W_max, enačaj velja
 natanko pri ΔS_skup = 0, ko okolica prejme T₀mc ln(T₁/T₀).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#naloga2-najvecje-delo
 besedilo: »$$W_\mathrm{max} = mc\left[(T_1 - T_0) - T_0\ln\frac{T_1}{T_0}\right]$$« -/
@@ -862,7 +901,8 @@ theorem naloga3_adiabati (TH TC γ VA VB VC VD : ℝ) (hH : 0 < TH) (hC : 0 < TC
 
 example := naloga3_adiabati 2 1 2 1 2 4 2 two_pos one_pos (by norm_num) one_pos two_pos (by norm_num) two_pos (by norm_num) (by norm_num)
 
-/-- Naloga 3 (b), 4. korak: izkoristek Carnotovega kroga brez entropije, 1 − T_C/T_H (V_A < V_B).
+/-- Naloga 3 (b), 4. korak: izkoristek Carnotovega kroga brez entropije, 1 − T_C/T_H (V_A < V_B). Enačbi reverzibilnih adiabat sta predpostavki
+(dokazani v lekciji o prvem zakonu, `adiabata_TV`).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#naloga3-izkoristek
 besedilo: »Izkoristek je $\eta = 1 + \frac{Q_\mathrm{C}}{Q_\mathrm{H}} = 1 - \frac{T_\mathrm{C}}{T_\mathrm{H}}$.« -/
 theorem naloga3_izkoristek (n R TH TC γ VA VB VC VD QH QC W : ℝ) (hK : 0 < n * R) (hH : 0 < TH) (hC : 0 < TC) (hγ : 1 < γ) (a : 0 < VA)

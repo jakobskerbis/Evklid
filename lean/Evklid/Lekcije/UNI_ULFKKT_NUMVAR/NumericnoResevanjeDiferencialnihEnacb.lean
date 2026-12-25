@@ -1089,11 +1089,36 @@ besedilo: »$E \approx \frac{1{,}6458 - 1{,}6303}{15} \approx 0{,}001$, kar je d
 theorem primer3_ocena : |pr (kR fA) 1 0 10 2 - 1.6458| < 0.00005 ∧ |pr (kR fA) 0.5 0 10 4 - 1.6303| < 0.00005 ∧ |((1.6458 - 1.6303) / 15 : ℝ) - 0.001| < 0.00005 ∧ (0.001 * 10 : ℝ) = 0.01 := by
   refine ⟨?_, ?_, ?_, by norm_num⟩ <;> rw [abs_lt] <;> constructor <;> norm_num <;> linarith [bz1.1, bz1.2, bz2.1, bz2.2]
 
-/-- Uvod in Primer 3 c: vsaka pozitivna rešitev c' = −6c/(2 + c), c(0) = 10 zadošča c + 2 ln c = 10 + 2 ln 10 − 6t oziroma 2 ln(c/10) + c − 10 = −6t.
+/-- pomozno -/
+theorem poz {c : ℝ → ℝ} {T : ℝ} (h : Resi fA 0 T 10 c) : ∀ t ∈ Icc 0 T, 0 < c t := by
+  intro t ht
+  by_contra hn
+  have cont : ContinuousOn c (Icc 0 T) := fun t ht => (h.2 t ht).continuousWithinAt
+  have hK : IsCompact (Icc 0 T ∩ c ⁻¹' Iic 0) :=
+    isCompact_Icc.of_isClosed_subset (cont.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) inter_subset_left
+  obtain ⟨s, ⟨hs, hs0⟩, hm⟩ := hK.exists_isLeast ⟨t, ht, not_lt.mp hn⟩
+  have hss : Icc 0 s ⊆ Icc 0 T := Icc_subset_Icc_right hs.2
+  have hd : ∀ r ∈ Icc 0 s, HasDerivWithinAt (fun r => c r * exp (3 * r)) (fA r (c r) * exp (3 * r) + c r * (exp (3 * r) * 3)) (Icc 0 s) r := fun r hr =>
+    ((h.2 r (hss hr)).mono hss).mul ((((hasDerivAt_id r).const_mul 3).exp.congr_deriv (by simp)).hasDerivWithinAt)
+  have hM := monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 s) (fun r hr => (hd r hr).continuousWithinAt)
+    (fun r hr => (hd r (interior_subset hr)).mono interior_subset) (fun r hr => by
+      rw [interior_Icc] at hr
+      have hc : 0 < c r := by
+        by_contra hx
+        exact absurd (hm ⟨⟨hr.1.le, hr.2.le.trans hs.2⟩, not_lt.mp hx⟩) (not_le.mpr hr.2)
+      have e : fA r (c r) * exp (3 * r) + c r * (exp (3 * r) * 3) = 3 * c r ^ 2 / (2 + c r) * exp (3 * r) := by unfold fA; field_simp; ring
+      rw [e]; positivity)
+  have h1 := hM (left_mem_Icc.mpr hs.1) (right_mem_Icc.mpr hs.1) hs.1
+  simp only [h.1, mul_zero, Real.exp_zero, mul_one] at h1
+  have h2 := mul_nonpos_of_nonpos_of_nonneg hs0 (Real.exp_pos (3 * s)).le
+  linarith
+
+/-- Uvod in Primer 3 c: vsaka rešitev c' = −6c/(2 + c), c(0) = 10 (ki je nujno pozitivna) zadošča c + 2 ln c = 10 + 2 ln 10 − 6t oziroma 2 ln(c/10) + c − 10 = −6t.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#implicitna-resitev
 besedilo: »Integriramo od začetka: $2\ln\frac{c}{10} + c - 10 = -6t$.« -/
-theorem implicitna_resitev {c : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T) (h : Resi fA 0 T 10 c) (hp : ∀ t ∈ Icc 0 T, 0 < c t) {t : ℝ} (ht : t ∈ Icc 0 T) :
+theorem implicitna_resitev {c : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T) (h : Resi fA 0 T 10 c) {t : ℝ} (ht : t ∈ Icc 0 T) :
     c t + 2 * log (c t) = 10 + 2 * log 10 - 6 * t ∧ 2 * log (c t / 10) + c t - 10 = -6 * t := by
+  have hp := poz h
   have hd : ∀ s ∈ Icc 0 T, HasDerivWithinAt (fun s => c s + 2 * log (c s) + 6 * s) 0 (Icc 0 T) s := fun s hs => by
     have hc := hp s hs
     refine (((h.2 s hs).add (((h.2 s hs).log hc.ne').const_mul 2)).add ((hasDerivWithinAt_id s _).const_mul 6)).congr_deriv ?_
@@ -1150,8 +1175,8 @@ theorem bazen_obstaja (T : ℝ) (hT : 0 ≤ T) : ∃ c, Resi fA 0 T 10 c ∧ ∀
 
 /-- pomozno -/
 theorem implicitna_resitev_izpolnljivo : ∃ c : ℝ → ℝ, c 2 + 2 * log (c 2) = 10 + 2 * log 10 - 6 * 2 := by
-  obtain ⟨c, h1, h2⟩ := bazen_obstaja 2 (by norm_num)
-  exact ⟨c, (implicitna_resitev (by norm_num) h1 h2 ⟨by norm_num, le_rfl⟩).1⟩
+  obtain ⟨c, h1, -⟩ := bazen_obstaja 2 (by norm_num)
+  exact ⟨c, (implicitna_resitev (by norm_num) h1 ⟨by norm_num, le_rfl⟩).1⟩
 
 /-- pomozno -/
 theorem koren {c : ℝ} (hc : 0 < c) (h : c + 2 * log c = 2 * log 10 - 2) : 1.62905 < c ∧ c < 1.62915 := by
@@ -1215,21 +1240,21 @@ theorem primer3_desna_stran : |2 * log 10 - 2 - 2.6052| < 0.00005 := by
 /-- Primer 3, odgovor: prava rešitev je po dveh urah približno 1,63, napaka RK4 s korakom 0,5 pa pod 0,01.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#primer3-odgovor
 besedilo: »po dveh urah je v bazenu približno $1{,}63\,\mathrm{mg/L}$ amonija, napaka je zagotovo pod $0{,}01\,\mathrm{mg/L}$.« -/
-theorem primer3_odgovor {c : ℝ → ℝ} (h : Resi fA 0 2 10 c) (hp : ∀ t ∈ Icc (0 : ℝ) 2, 0 < c t) : |c 2 - 1.63| < 0.005 ∧ |pr (kR fA) 0.5 0 10 4 - c 2| < 0.01 := by
+theorem primer3_odgovor {c : ℝ → ℝ} (h : Resi fA 0 2 10 c) : |c 2 - 1.63| < 0.005 ∧ |pr (kR fA) 0.5 0 10 4 - c 2| < 0.01 := by
   have h2 : (2 : ℝ) ∈ Icc (0 : ℝ) 2 := ⟨by norm_num, le_rfl⟩
-  have h1 := (implicitna_resitev (by norm_num) h hp h2).1
-  have h3 := koren (hp 2 h2) (by linarith)
+  have h1 := (implicitna_resitev (by norm_num) h h2).1
+  have h3 := koren (poz h 2 h2) (by linarith)
   constructor <;> rw [abs_lt] <;> constructor <;> linarith [h3.1, h3.2, bz2.1, bz2.2]
 
 /-- pomozno -/
 theorem primer3_odgovor_izpolnljivo : ∃ c : ℝ → ℝ, Resi fA 0 2 10 c ∧ |c 2 - 1.63| < 0.005 := by
-  obtain ⟨c, h1, h2⟩ := bazen_obstaja 2 (by norm_num)
-  exact ⟨c, h1, (primer3_odgovor h1 h2).1⟩
+  obtain ⟨c, h1, -⟩ := bazen_obstaja 2 (by norm_num)
+  exact ⟨c, h1, (primer3_odgovor h1).1⟩
 
 /-- pomozno -/
 theorem primer3_koren_izpolnljivo : ∃ c : ℝ, |c - 1.6291| < 0.00005 := by
   obtain ⟨c, h1, h2⟩ := bazen_obstaja 2 (by norm_num)
-  have h3 := (implicitna_resitev (by norm_num) h1 h2 (t := 2) ⟨by norm_num, le_rfl⟩).1
+  have h3 := (implicitna_resitev (by norm_num) h1 (t := 2) ⟨by norm_num, le_rfl⟩).1
   exact ⟨c 2, (primer3_koren (h2 2 ⟨by norm_num, le_rfl⟩) (by linarith)).1⟩
 
 /-- Uvod: pri veliki koncentraciji gre hitrost razgradnje 6c/(2 + c) proti 6, pri majhni proti 0.
@@ -1464,15 +1489,28 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#kviz-rk4
 besedilo: »Napaka se zmanjša približno $2^4 = 16$-krat: $\frac{0{,}0032}{16} = 0{,}0002$.« -/
 theorem kviz_rk4 : (2 ^ 4 : ℝ) = 16 ∧ (0.0032 / 16 : ℝ) = 0.0002 := by norm_num
 
-/-- Preveri se, 3. vprašanje: pri konveksni krivulji tangenta leži pod njo, zato je Eulerjev korak kvečjemu pod krivuljo.
+/-- Preveri se, 3. vprašanje: pri strogo konveksni krivulji tangenta leži pod njo, zato Eulerjev korak pristane strogo prenizko; pri ohlajanju y' = −λy (y je razlika do okolice) s kratkim korakom hλ ≤ 1 je prenizek vsak približek.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#kviz-tangenta
 besedilo: »Krivulja je konveksna, zato tangenta leži pod njo in vsak korak pristane prenizko.« -/
-theorem kviz_tangenta {y : ℝ → ℝ} {d t h : ℝ} (hc : ConvexOn ℝ univ y) (hd : HasDerivAt y d t) (hh : 0 < h) : y t + h * d ≤ y (t + h) := by
-  have := hc.le_slope_of_hasDerivAt (mem_univ t) (mem_univ (t + h)) (by linarith) hd
-  rw [slope_def_field, add_sub_cancel_left, le_div_iff₀ hh] at this
-  linarith
+theorem kviz_tangenta : (∀ (y : ℝ → ℝ) (d t h : ℝ), StrictConvexOn ℝ univ y → HasDerivAt y d t → 0 < h → y t + h * d < y (t + h)) ∧
+    (∀ l y₀ : ℝ, 0 < l → 0 < y₀ → StrictConvexOn ℝ univ fun t => y₀ * exp (-(l * t))) ∧
+    ∀ l h y₀ : ℝ, 0 < h * l → h * l ≤ 1 → 0 < y₀ → ∀ n : ℕ, 0 < n → pr (kE (fL l)) h 0 y₀ n < y₀ * exp (-(l * (n * h))) := by
+  refine ⟨fun y d t h hc hd hh => ?_, fun l y₀ hl hy => ?_, fun l h y₀ hz hz1 hy n hn => ?_⟩
+  · have := hc.lt_slope_of_hasDerivAt (mem_univ t) (mem_univ (t + h)) (by linarith) hd
+    rw [slope_def_field, add_sub_cancel_left, lt_div_iff₀ hh] at this
+    linarith
+  · refine ⟨convex_univ, fun u _ v _ huv a b ha hb hab => ?_⟩
+    have := strictConvexOn_exp.2 (mem_univ (-(l * u))) (mem_univ (-(l * v))) (fun e => huv (mul_left_cancel₀ hl.ne' (neg_injective e))) ha hb hab
+    simp only [smul_eq_mul] at this ⊢
+    rw [show -(l * (a * u + b * v)) = a * -(l * u) + b * -(l * v) by ring]
+    nlinarith [mul_lt_mul_of_pos_left this hy]
+  · rw [prE, show -(l * (n * h)) = (n : ℕ) * -(h * l) by ring, Real.exp_nat_mul, mul_comm]
+    refine mul_lt_mul_of_pos_left (pow_lt_pow_left₀ ?_ (by linarith) hn.ne') hy
+    linarith [Real.add_one_lt_exp (neg_ne_zero.mpr hz.ne')]
 
-example := kviz_tangenta (y := fun _ => 0) (d := 0) (t := 0) (h := 1) (convexOn_const _ convex_univ) (hasDerivAt_const _ _) (by norm_num)
+example := kviz_tangenta.1 _ _ 0 1 (kviz_tangenta.2.1 1 1 one_pos one_pos) (((hasDerivAt_id (0 : ℝ)).const_mul 1).neg.exp.const_mul 1) one_pos
+
+example := kviz_tangenta.2.2 0.5 1 8 (by norm_num) (by norm_num) (by norm_num) 2 (by norm_num)
 
 /-- Preveri se, 4. vprašanje: iz 1 − 0,5λ = −0,5 sledi λ = 3; zaporedje je res 10, −5, 2,5 in račun je stabilen, ker je 0,5 < 2/3.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#kviz-lambda

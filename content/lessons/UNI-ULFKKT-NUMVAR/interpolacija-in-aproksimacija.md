@@ -466,7 +466,7 @@ p | interpolacijski polinom | p(x) = \sum_{i=0}^{n} y_i L_i(x) | |
 L_i, L_0, L_1, L_2 | Lagrangeov bazni polinom (utež vozla) | L_i(x) = \prod_{j \ne i} \frac{x - x_j}{x_i - x_j} | – | v svojem vozlu $1$, v drugih $0$
 n | največja stopnja polinoma | | – | vozlov je $n+1$
 f | funkcija, ki jo interpoliramo | | |
-M_2 | zgornja meja za $|f''|$ | | |
+M_2 | zgornja meja za $\lvert f'' \rvert$ | | |
 h | razmik med sosednjima vozloma | | |
 \xi | neka točka v intervalu $[a;\ b]$ | | | obstaja po Rolleovem izreku
 \omega | zmnožek razlik do vozlov | \omega(x) = (x - x_0)(x - x_1) \cdots (x - x_n) | |

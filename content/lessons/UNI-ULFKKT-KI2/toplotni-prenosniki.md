@@ -413,7 +413,7 @@ puščica: 0,4; 25 -> 0,6; 29 | hladna | pod | modra
 > Levo je $80 - 20 = 60\,\mathrm{K}$, desno $50 - 40 = 10\,\mathrm{K}$. $\Delta T_\mathrm{ln} = 50/\ln 6 \approx 27{,}9\,\mathrm{K}$.
 
 ? Vodo za čiščenje živilske linije segrevamo z $20\,^\circ\mathrm{C}$ na $60\,^\circ\mathrm{C}$, pretok je $0{,}35\,\mathrm{kg/s}$, $c_p = 4180\,\mathrm{J/(kg\,K)}$. Greje jo para, ki kondenzira pri $100\,^\circ\mathrm{C}$, prehodnost je $2000\,\mathrm{W/(m^2\,K)}$. Kolikšna je potrebna površina v $\mathrm{m^2}$ na dve decimalki?
-= 0,51 m^2 | 0,01
+= 0,51 m² | 0,01
 ~ 0,49 | Uporabil si aritmetično sredino 60 K namesto logaritemske.
 ~ 0,73 | Za temperaturno razliko si vzel segretje vode (40 K). V enačbi prenosa nastopa razlika med paro in vodo.
 ~ 0,37 | Vzel si samo razliko na vstopu vode (80 K), ta pa vzdolž cevi pada.

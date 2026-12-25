@@ -462,7 +462,7 @@ X_i, X_j | spremenljivki v vsoti več členov | |
 a, b, c, d | poljubna števila (faktorji in premiki) | | 
 n | število pripravljenih serij oziroma poskusov | | –
 m | potenca v $E(X^m)$ | | –
-t | poljubno število v dokazu, da je $|\rho| \le 1$ | | 
+t | poljubno število v dokazu, da je $\lvert \rho \rvert \le 1$ | | 
 w | delež denarja v prvi naložbi | | – | med 0 in 1
 k, i, j | indeksi seštevanja | | –
 :::

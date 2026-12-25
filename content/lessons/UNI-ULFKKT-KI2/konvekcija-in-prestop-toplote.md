@@ -398,7 +398,7 @@ točka: 6; 75 | 75 °C | desno
 napis: 1,5; 96 | 90 °C
 napis: 8,5; 31 | 25 °C
 :::
-= 160 W/(m^2 K) | 1
+= 160 W/(m² K) | 1
 ~ 800 | Enak je na obeh straneh toplotni tok, ne prestopnost. Na desni pade petkrat več stopinj.
 ~ 4000 | Razmerje si obrnil: večji padec temperature pomeni večji upor in manjšo prestopnost.
 ~ 145 | Na desni si vzel padec od leve površine stene (55 K), zato si vključil še upor stene.

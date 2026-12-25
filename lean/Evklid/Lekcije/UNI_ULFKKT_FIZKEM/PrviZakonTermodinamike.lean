@@ -801,7 +801,59 @@ theorem primer3b_W (n R : ℝ) (hnR : 5.00 * 10 ^ 5 * 0.200 = n * R * 300) :
 
 example := primer3b_W 1 (1000 / 3) (by norm_num)
 
-/-- Primer 3, odgovor: 189 K in 92 kJ, 231 K in 57 kJ; reverzibilno delo je zgornja meja.
+/-- Primer 3 (a), zgornja meja: med vsemi adiabatnimi razširjanji od prostornine a do b s p_ex ≤ p, ki se končajo pri tlaku p₂, je končna
+temperatura najmanj T₁ (p₂/p₁)^(R/C_p), oddano delo −ΔU pa največ tolikšno kot pri reverzibilnem. Prvi zakon je `hW`: dU = −p_ex dV.
+trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#primer3-zgornja-meja
+besedilo: »(a) $189\,\mathrm{K}$ in največ $92\,\mathrm{kJ}$ oddanega dela« -/
+theorem adiabata_meja (U T T' pz : ℝ → ℝ) (n R CV a b p₁ p₂ : ℝ) (hn : 0 < n) (hR : 0 < R) (hC : 0 < CV) (hU : KapV U n CV) (ha : 0 < a)
+    (hab : a ≤ b) (hT0 : ∀ V ∈ Set.Icc a b, 0 < T V) (hT : ∀ V ∈ Set.Icc a b, HasDerivAt T (T' V) V)
+    (hW : ∀ V ∈ Set.Icc a b, HasDerivAt (fun v => U (T v)) (-pz V) V) (hp : ∀ V ∈ Set.Icc a b, pz V ≤ tlak n R (T V) V)
+    (e₁ : p₁ = tlak n R (T a) a) (e₂ : p₂ = tlak n R (T b) b) :
+    T a * (p₂ / p₁) ^ (R / (CV + R)) ≤ T b ∧
+      -(U (T b) - U (T a)) ≤ -(n * CV * (T a * (p₂ / p₁) ^ (R / (CV + R)) - T a)) := by
+  have ma : a ∈ Set.Icc a b := ⟨le_rfl, hab⟩
+  have mb : b ∈ Set.Icc a b := ⟨hab, le_rfl⟩
+  have b0 := ha.trans_le hab
+  have ta := hT0 a ma
+  have tb := hT0 b mb
+  have d : ∀ V ∈ Set.Icc a b, HasDerivAt (fun v => Real.log (T v) + R / CV * Real.log v) (T' V / T V + R / CV * V⁻¹) V := fun V hV =>
+    ((hT V hV).log (hT0 V hV).ne').add ((Real.hasDerivAt_log (ha.trans_le hV.1).ne').const_mul (R / CV))
+  have nn : ∀ V ∈ Set.Icc a b, 0 ≤ T' V / T V + R / CV * V⁻¹ := fun V hV => by
+    have v0 := ha.trans_le hV.1
+    have t0 := hT0 V hV
+    have e : n * CV * T' V = -pz V := ((hU (T V) t0).comp V (hT V hV)).unique (hW V hV)
+    have k : T' V / T V + R / CV * V⁻¹ = (tlak n R (T V) V - pz V) / (n * CV * T V) := by
+      rw [sub_eq_add_neg, ← e, tlak]; field_simp; ring
+    rw [k]
+    exact div_nonneg (sub_nonneg.2 (hp V hV)) (by positivity)
+  have m : MonotoneOn (fun v => Real.log (T v) + R / CV * Real.log v) (Set.Icc a b) :=
+    monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a b) (fun V hV => (d V hV).continuousAt.continuousWithinAt)
+      (fun V hV => (d V (interior_subset hV)).hasDerivWithinAt) fun V hV => nn V (interior_subset hV)
+  have f : Real.log (T a) + R / CV * Real.log a ≤ Real.log (T b) + R / CV * Real.log b := m ma mb hab
+  have q1 : 0 < p₁ := by rw [e₁, tlak]; positivity
+  have q2 : 0 < p₂ := by rw [e₂, tlak]; positivity
+  have l : Real.log (p₂ / p₁) = Real.log (T b) - Real.log b - (Real.log (T a) - Real.log a) := by
+    rw [Real.log_div q2.ne' q1.ne', e₁, e₂, tlak, tlak, Real.log_div (by positivity) b0.ne', Real.log_div (by positivity) ha.ne',
+      Real.log_mul (by positivity) tb.ne', Real.log_mul (by positivity) ta.ne']
+    ring
+  have g : T a * (p₂ / p₁) ^ (R / (CV + R)) ≤ T b := by
+    rw [← Real.log_le_log_iff (by positivity) tb, Real.log_mul ta.ne' (by positivity), Real.log_rpow (by positivity), l]
+    have h := mul_le_mul_of_nonneg_left f hC.le
+    have e : ∀ x y : ℝ, CV * (x + R / CV * y) = CV * x + R * y := fun x y => by field_simp
+    rw [e, e] at h
+    rw [← sub_nonneg, show Real.log (T b) - (Real.log (T a) + R / (CV + R) * (Real.log (T b) - Real.log b - (Real.log (T a) - Real.log a))) =
+      (CV * Real.log (T b) + R * Real.log b - (CV * Real.log (T a) + R * Real.log a)) / (CV + R) by field_simp; ring]
+    exact div_nonneg (sub_nonneg.2 h) (by positivity)
+  refine ⟨g, ?_⟩
+  rw [dU_plin U n CV _ _ hU ta tb]
+  have := mul_le_mul_of_nonneg_left g (mul_pos hn hC).le
+  linarith
+
+example := adiabata_meja (fun T => 1 * 1 * T) (fun _ => 1) (fun _ => 0) (fun _ => 0) 1 1 1 1 2 _ _ one_pos one_pos one_pos (kap_lin 1 1)
+  one_pos (by norm_num) (fun _ _ => one_pos) (fun V _ => hasDerivAt_const V 1) (fun V _ => by simpa using hasDerivAt_const V (1 : ℝ))
+  (fun V hV => by have : (0 : ℝ) < V := lt_of_lt_of_le one_pos hV.1; unfold tlak; positivity) rfl rfl
+
+/-- Primer 3, odgovor: 189 K in 92 kJ, 231 K in 57 kJ; v (b) plin odda manj (splošna zgornja meja je `adiabata_meja`).
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#primer3-odgovor
 besedilo: »Odgovor: (a) $189\,\mathrm{K}$ in največ $92\,\mathrm{kJ}$ oddanega dela, (b) $231\,\mathrm{K}$ in $57\,\mathrm{kJ}$.« -/
 theorem primer3_odgovor : |300 * (0.200 : ℝ) ^ (2 / 7 : ℝ) - 189| ≤ 0.5 ∧ |2.7 / 3.5 * 300 - (231 : ℝ)| ≤ 0.5 ∧
@@ -1019,15 +1071,16 @@ theorem naloga3a (pz : ℝ → ℝ) (dU QV V : ℝ) (h : Prvi dU QV (Delo pz V V
 
 example := naloga3a (fun _ => 5) 3 3 1 (by simp [Prvi, Delo])
 
-/-- Naloga 3 (c): enačba gorenja glukoze je urejena (C, H, O), Δn_g = 6 − 6 = 0, zato je ΔH = ΔU; pri Δn_g < 0 je ΔH < ΔU.
+/-- Naloga 3 (c): enačba gorenja glukoze je urejena (C, H, O), plina je prej in potem 6 mol (pV = 6RT), zato je ΔH = ΔU; pri Δn_g < 0 je ΔH < ΔU.
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#naloga3-glukoza
 besedilo: »Odgovor: pri glukozi je v tem približku $\Delta H = \Delta U$ in popravek ni potreben.« -/
 theorem naloga3c (R T : ℝ) (hR : 0 < R) (hT : 0 < T) : (6 = 6 * 1 ∧ 12 = 6 * 2 ∧ 6 + 6 * 2 = 6 * 2 + 6 * 1) ∧
-    (∀ dH dU : ℝ, dH = dU + (6 - 6) * R * T → dH = dU) ∧ ∀ dH dU dn : ℝ, dn < 0 → dH = dU + dn * R * T → dH < dU := by
-  refine ⟨by norm_num, fun dH dU h => by rw [h]; ring, fun dH dU dn hn h => ?_⟩
+    (∀ U₁ U₂ p₁ p₂ V₁ V₂ : ℝ, p₁ * V₁ = 6 * R * T → p₂ * V₂ = 6 * R * T → Ent U₂ p₂ V₂ - Ent U₁ p₁ V₁ = U₂ - U₁) ∧ ∀ dH dU dn : ℝ, dn < 0 → dH = dU + dn * R * T → dH < dU := by
+  refine ⟨by norm_num, fun U₁ U₂ p₁ p₂ V₁ V₂ h₁ h₂ => by
+    rw [dH_dU U₁ U₂ p₁ p₂ V₁ V₂ 6 6 R T h₁ h₂]; ring, fun dH dU dn hn h => ?_⟩
   nlinarith [mul_pos (mul_pos (neg_pos.2 hn) hR) hT]
 
-example := (naloga3c 1 1 one_pos one_pos).2.1 1 1 (by norm_num)
+example := (naloga3c 1 1 one_pos one_pos).2.1 0 1 6 6 1 1 (by norm_num) (by norm_num)
 example := (naloga3c 1 1 one_pos one_pos).2.2 0 1 (-1) (by norm_num) (by norm_num)
 
 /-! ## Bolj natančno -/
