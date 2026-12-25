@@ -53,12 +53,14 @@ $$f(z) = -\frac{1}{z^2}\cdot\frac{1}{1 - \frac1z} = -\frac{1}{z^2} - \frac{1}{z^
 Ista funkcija ima v različnih kolobarjih različni vrsti. Vedno povej, v katerem računaš.
 
 :::risba skica
-opis: Kompleksna ravnina s točkama 0 in 1, kjer funkcija ni definirana. Skozi točko 1 gre črtkana krožnica s polmerom 1. V notranjem kolobarju med 0 in krožnico velja ena vrsta, zunaj krožnice druga.
+opis: Kompleksna ravnina s točkama 0 in 1, kjer funkcija ni definirana. Skozi točko 1 gre krožnica s polmerom 1. V notranjem kolobarju med 0 in krožnico velja ena vrsta, zunaj krožnice druga.
 območje: -2,3; -1,8 .. 2,5; 1,9
 enota: 58
-puščica: -2,2; 0 -> 2,4; 0 | Re | nad levo
-puščica: 0; -1,7 -> 0; 1,8 | Im | desno
-krog: 0; 0 | 1 | modra črtkano
+puščica: -2,2; 0 -> 2,4; 0
+napis: 2,25; 0,25 | Re | sredina
+puščica: 0; -1,7 -> 0; 1,8
+napis: 0,3; 1,75 | Im | sredina
+krog: 0; 0 | 1 | modra
 točka: 0; 0 | 0 | desno pod | rdeča
 točka: 1; 0 | 1 | desno pod | rdeča
 napis: -0,5; 0,45 | A | sredina
@@ -124,8 +126,8 @@ enota: 58
 puščica: -2,5; 0 -> 2,5; 0
 puščica: 0; -1,4 -> 0; 2,5
 črta: -2; 0 -> 2; 0 | modra debelo
-črta: 2; 0 -> 1,902; 0,618 -> 1,618; 1,176 -> 1,176; 1,618 -> 0,618; 1,902 -> 0; 2 -> -0,618; 1,902 -> -1,176; 1,618 -> -1,618; 1,176 -> -1,902; 0,618 -> -2; 0 | modra debelo
-puščica: 1,618; 1,176 -> 1,176; 1,618 | | desno | modra
+črta: 2; 0 -> 1,989; 0,209 -> 1,956; 0,416 -> 1,902; 0,618 -> 1,827; 0,813 -> 1,732; 1 -> 1,618; 1,176 -> 1,486; 1,338 -> 1,338; 1,486 -> 1,176; 1,618 -> 1; 1,732 -> 0,813; 1,827 -> 0,618; 1,902 -> 0,416; 1,956 -> 0,209; 1,989 -> 0; 2 -> -0,209; 1,989 -> -0,416; 1,956 -> -0,618; 1,902 -> -0,813; 1,827 -> -1; 1,732 -> -1,176; 1,618 -> -1,338; 1,486 -> -1,486; 1,338 -> -1,618; 1,176 -> -1,732; 1 -> -1,827; 0,813 -> -1,902; 0,618 -> -1,956; 0,416 -> -1,989; 0,209 -> -2; 0 | modra debelo
+puščica: 1,486; 1,338 -> 1,338; 1,486 | | desno | modra
 puščica: -1,3; 0 -> -0,8; 0 | | nad | modra
 točka: 0; 1 | i | desno | rdeča
 točka: 0; -1 | −i | desno | rdeča

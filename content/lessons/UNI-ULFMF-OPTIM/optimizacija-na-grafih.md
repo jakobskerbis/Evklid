@@ -62,7 +62,7 @@ podnapis: Omrežje prehodov med gozdovi; števila so cene
 
 **Trditev.** Naj graf nima ciklov z negativno dolžino. Če gre najkrajša pot od $s$ do $v$ skozi $u$, je njen del od $s$ do $u$ najkrajša pot od $s$ do $u$.
 
-**Dokaz.** Če bi obstajal krajši del od $s$ do $u$, bi ga vstavili namesto starega in dobili krajši sprehod od $s$ do $v$. Iz sprehoda lahko odstranimo cikle; ker nobeden nima negativne dolžine, se dolžina ne poveča. Dobimo krajšo pot, kar je protislovje. $\square$
+**Dokaz.** Če bi obstajal krajši del od $s$ do $u$, bi ga vstavili namesto starega in dobili krajši sprehod od $s$ do $v$ (**sprehod** sme vozlišča ponavljati, pot ne). Iz sprehoda lahko odstranimo cikle; ker nobeden nima negativne dolžine, se dolžina ne poveča. Dobimo krajšo pot, kar je protislovje. $\square$
 
 Razdalj zato ni treba iskati za vsako pot posebej: gradimo jih iz že znanih.
 
@@ -117,7 +117,7 @@ Zakaj drevo? Če so uteži pozitivne in bi izbrane povezave vsebovale cikel, bi 
 
 Iz izreka dobimo dva požrešna algoritma:
 
-- **Kruskal:** povezave uredi po uteži; vsako dodaj, če z že izbranimi ne sklene cikla.
+- **Kruskal:** povezave uredi po uteži; vsako dodaj, če z že izbranimi ne sklene cikla. Največ dela je z urejanjem, $O(m \log m)$.
 - **Prim:** začni v enem vozlišču; vsakič dodaj najlažjo povezavo, ki vodi iz zgrajenega dela ven.
 
 Pri Primu je prerez kar zgrajeni del. Pri Kruskalu je $S$ kos, v katerem leži eno krajišče dodane povezave: lažje povezave iz tega kosa ven bi algoritem že dodal.
@@ -479,11 +479,11 @@ Pretok si predstavljaj kot vodo v ceveh. Čez pokrajino potegni črto, ki loči 
 
 ## Drugače: Uporaba v stroki
 
-- **Varstvo narave.** Ekologi iz karte rabe tal izračunajo najcenejše poti med zaplatami habitata in tam predlagajo ekodukte. Najmanjši prerez pokaže najmanjši nabor prehodov, katerih izguba bi zaplati ločila.
+- **Varstvo narave.** Ekologi iz karte rabe tal izračunajo najcenejše poti med zaplatami habitata in tam predlagajo ekodukte (zelene mostove za živali čez cesto). Najmanjši prerez pokaže najmanjši nabor prehodov, katerih izguba bi zaplati ločila.
 - **Gozdarstvo.** Kje potegniti gozdne ceste, da bodo sečišča povezana z malo gradnje, je sorodno vpetemu drevesu. Če smemo dodajati nova križišča, dobimo težji Steinerjev problem.
 - **Vodarstvo.** S prerezi ocenimo, koliko vode omrežje prenese ob izpadu cevi. Podrobni izračun upošteva še tlake in upor cevi, zato je pretočni model le zgornja ocena.
 - **Računalništvo.** Usmerjevalni protokol OSPF v vsakem usmerjevalniku požene Dijkstrov algoritem, starejši RIP pa temelji na Bellman–Fordovi zamisli.
-- **Finance.** Iskanje arbitraže med valutami je iskanje negativnega cikla iz Naloge 3.
+- **Finance.** Iskanje arbitraže (zaslužka brez tveganja) med valutami je iskanje negativnega cikla iz Naloge 3.
 
 ## Drugače: Bolj natančno
 
@@ -568,7 +568,7 @@ n | število vozlišč | | |
 m | število povezav | | |
 w | utež povezave | | | cena, dolžina ali čas
 d | razdalja $d(s, v)$ | | | dolžina najkrajše poti
-D | začasna razdalja vozlišča | | | v Primerih 2 in 3 tudi vozlišče
+D | začasna razdalja vozlišča | | | v grafih tudi ime vozlišča
 s, t | izvor in ponor | | |
 u, v | vozlišči | | |
 S | množica vozlišč na strani izvora | | | določa prerez

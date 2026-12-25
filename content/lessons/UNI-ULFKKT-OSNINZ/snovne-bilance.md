@@ -104,6 +104,8 @@ interval: 62,4 .. 93,8 | 31,4
 
 Razdalja do vode je približno dvakrat daljša, zato potrebujemo približno dvakrat več etanola kot vode. Daljši krak pripada *nasprotnemu* toku.
 
+Isto pravilo velja, kadar se tok z deležem $w$ *razdeli* na tokova z deležema $w_1$ in $w_2$: bilanci sta enaki, le puščice so obrnjene.
+
 Seštevamo mase, ne prostornin. Etanol in voda se pri mešanju skrčita, zato je prostornina zmesi manjša od vsote. Prostornine se seštejejo pri idealnih zmeseh, na primer pri idealnih plinih z istim tlakom in temperaturo.
 
 ### Reakcija: doseg in stopnja pretvorbe
@@ -169,7 +171,7 @@ V aplikaciji premakni $X$ na $0{,}05$: velik del koristi recikla se pokaže šel
 :::premisli
 Recikel v skupni bilanci ne nastopa. Ali je torej vseeno, ali je velik ali majhen?
 ---
-Ni vseeno. Skupna bilanca pove, koliko surovine porabimo in koliko produkta dobimo, ne pa, kako veliki so tokovi v notranjosti. Ti določajo velikost reaktorja, cevi in črpalk ter porabo energije za ločevanje. Pri $X = 0{,}05$ in popolnem reciklu skozi reaktor teče dvajsetkrat toliko reaktanta A, kot ga je v svežem toku.
+Ni vseeno. Skupna bilanca pove, koliko surovine porabimo in koliko produkta dobimo, ne pa, kako veliki so tokovi v notranjosti. Ti določajo velikost reaktorja, cevi in črpalk ter porabo energije za ločevanje. Pri $X = 0{,}05$ in popolnem reciklu ($\varphi = 1$, zato $\dot n_1 = \dot n_0/X$) skozi reaktor teče dvajsetkrat toliko reaktanta A, kot ga je v svežem toku.
 :::
 
 Kaj pa, če surovina vsebuje nekaj **inerta**, snovi, ki ne reagira? Če inert ne izstopa niti s produktom niti drugje, se v zanki kopiči in stacionarno stanje ne obstaja. Zato del recikla odvajamo; ta tok je **izpust** (angl. *purge*). Ko je izpust edina pot iz procesa, je v stacionarnem stanju
@@ -178,7 +180,7 @@ $$\dot n_0\,y_0 = \dot n_{\mathrm{izp}}\,y_\mathrm{izp},$$
 
 kjer sta $y_0$ in $y_\mathrm{izp}$ množinska deleža inerta v svežem toku in v izpustu.
 
-Skica kaže zanko za sintezo amonijaka, v katero z $100\,\mathrm{kmol/h}$ svežega plina priteka $1\,\mathrm{kmol/h}$ argona (računsko jo obravnava Primer 3). Najprej zapri izpust in opazuj argon, recikel in skupno pretvorbo. Nato nastavi izpust na $4\,\mathrm{kmol/h}$ in počakaj, da se zanka ustali.
+Skica kaže zanko za sintezo amonijaka, v katero z $100\,\mathrm{kmol/h}$ svežega plina priteka $1\,\mathrm{kmol/h}$ argona (računsko jo obravnava Primer 3). Najprej zapri izpust in opazuj argon, recikel in skupno pretvorbo. Nato nastavi izpust na $4\,\mathrm{kmol/h}$ in pritiskaj »Še 100 obhodov«, dokler skica ne sporoči, da je zanka ustaljena. Koliko argona takrat odteka z izpustom?
 
 :::skica zanka-z-izpustom/amonijak
 opis: Interaktivna skica zanke za sintezo amonijaka. Na začetku je izpust 8 kmol/h, v reciklu je 12,5 % argona, recikel je 307 kmol/h, skupna pretvorba dušika 92,9 %. Učenec z zapornico spreminja izpust od 0 do 20 kmol/h in opazuje, kako se delež argona po obhodih spreminja. Pri zaprtem izpustu delež raste in se ne ustali.
@@ -370,7 +372,7 @@ Industrijski gorilnik kuri metan z zrakom ($21\,\%$ $\mathrm{O_2}$, $79\,\%$ $\m
 2. Suhi plini: $1$ mol $\mathrm{CO_2}$, $a - 2$ mol $\mathrm{O_2}$ in $\frac{79}{21}a$ mol $\mathrm{N_2}$. Skupaj $\frac{100}{21}a - 1$ mol.
 3. Pogoj analizatorja: enačba $a - 2 = 0{,}050\left(\frac{100}{21}a - 1\right)$ da $a = 1{,}95/(1 - 5/21) \approx 2{,}559$.
 4. Presežek zraka: $(2{,}559 - 2)/2 \approx 0{,}28$.
-5. Suhih plinov je $12{,}1875 - 1 = 11{,}1875\,\mathrm{mol}$. Delež $\mathrm{CO_2}$: $1/11{,}1875 \approx 0{,}0894$; delež $\mathrm{N_2}$: $9{,}628/11{,}1875 \approx 0{,}861$.
+5. Suhih plinov je $\frac{100}{21}a - 1 = 12{,}1875 - 1 = 11{,}1875\,\mathrm{mol}$, od tega dušika $\frac{79}{21}a \approx 9{,}628\,\mathrm{mol}$. Delež $\mathrm{CO_2}$: $1/11{,}1875 \approx 0{,}0894$; delež $\mathrm{N_2}$: $9{,}628/11{,}1875 \approx 0{,}861$.
 6. Kontrola: $8{,}94\,\% + 5{,}00\,\% + 86{,}06\,\% = 100\,\%$.
 7. Vlažnih plinov je $11{,}1875 + 2 = 13{,}1875\,\mathrm{mol}$, vodne pare $2/13{,}1875 \approx 0{,}152$.
 8. Odgovor: presežek zraka je približno $28\,\%$; suhi plini vsebujejo $8{,}9\,\%$ $\mathrm{CO_2}$ in $86{,}1\,\%$ $\mathrm{N_2}$, vlažni $15{,}2\,\%$ vodne pare. Prevelik presežek zraka pomeni, da kurimo tudi za segrevanje odvečnega plina.

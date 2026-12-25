@@ -331,8 +331,10 @@ opis: Kompleksna ravnina z mrežo. Točka z₀ leži eno enoto levo od izhodiš�
 območje: -2,4; -0,8 .. 1,6; 2
 enota: 70
 mreža: da
-puščica: -2,3; 0 -> 1,4; 0 | Re | nad
-puščica: 0; -0,7 -> 0; 1,8 | Im | desno
+puščica: -2,3; 0 -> 1,4; 0
+napis: 1,4; 0,25 | Re | sredina
+puščica: 0; -0,7 -> 0; 1,8
+napis: 0,3; 1,75 | Im | sredina
 točka: 0; 0 | 0 | desno pod
 točka: 1; 0 | 1 | pod
 točka: 0; 1 | i | desno
@@ -405,7 +407,7 @@ h | kompleksni prirastek | h = s + it
 s | realni del prirastka
 t | imaginarni del prirastka
 \Delta f | prirastek funkcije
-o | člen, zanemarljiv proti $|h|$
+o | člen, zanemarljiv proti $\lvert h\rvert$
 w | kompleksno število, druga spremenljivka | | | pri logaritmu iskana vrednost, v nalogi 3 $e^{i\beta}$
 k | celo število (veja logaritma) | | | v primeru 1 konstanta curka, v nalogi 3 valovno število
 F | kompleksni potencial | F = \varphi + i\psi | m^2/s
@@ -418,7 +420,7 @@ T | temperatura plošče | | {}^\circ C
 T_x, T_y | parcialna odvoda temperature | | K/dm
 S | harmonična konjugiranka temperature | | K | nivojnice so črte toplotnega toka
 S_x, S_y | parcialna odvoda funkcije $S$ | | K/dm
-q | gostota toplotnega toka | q = \lambda\,|\nabla T| | W/m^2
+q | gostota toplotnega toka | q = \lambda\,\lvert\nabla T\rvert | W/m^2
 \lambda | toplotna prevodnost | | W/(m\,K) | v nalogi 3 valovna dolžina
 a | parameter eksponenta v potencialu
 b | parameter polinoma v potencialu

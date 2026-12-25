@@ -463,11 +463,18 @@ vrednost: 150*4*3600/96485 | 22.39
 vrednost: 0.85*150*4*3600*63.55/(2*96485) | 605
 vrednost: (10-9.514)/500*63.55*1000 | 61.8
 vrednost: 0.399/0.0592 | 6.74
+vrednost: 0.01*10^(-6.74)*0.1 | 1.82*10^(-10)
+vrednost: 0.80+0.0592*ln(1.8*10^(-10))/ln(10) | 0.22
 vrednost: 1.85*2*96485*1000/2.016/3600000 | 49.2
 vrednost: (285830-298.15*163.34)/(2*96485) | 1.229
 vrednost: (285830-353.15*163.34)/(2*96485) | 1.182
 vrednost: 1.182+8.314*353.15/(2*96485)*ln(2*sqrt(0.42)) | 1.186
 vrednost: 100*3600/(2*96485)*2.016 | 3.76
+vrednost: 1.866*285830/3600-70 | 78
+vrednost: 0.34+0.0592/2*ln(0.05)/ln(10) | 0.301
+vrednost: 1.23-0.0592-0.301 | 0.87
+vrednost: 0.34+0.0592/2*ln(5*10^(-6))/ln(10) | 0.183
+vrednost: -0.26+0.0592/2*ln(0.05)/ln(10) | -0.299
 vrednost: 2*96485*10/(0.9*200) | 10720.6
 vrednost: 0.5*30*86400*65.38/(2*96485) | 439
 kemija: 2 NaCl + 2 H2O -> Cl2 + H2 + 2 NaOH
@@ -499,5 +506,7 @@ W | električna energija | W = Uq | J
 m | masa produkta | m = \varepsilon\frac{ItM}{zF} | g
 M | molska masa | | g/mol
 n | množina snovi | n = \frac{m}{M} | mol
+V | prostornina raztopine | | L
+c_0 | začetna koncentracija | | mol/L
 K_\mathrm{sp} | topnostni produkt | | –
 :::

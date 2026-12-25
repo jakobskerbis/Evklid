@@ -19,7 +19,7 @@ stanje: osnutek
   - turbina: $\dot W_t < 0$, moč odda
 - Entalpija toka
   - $h = c_p(T - T_\mathrm{ref})$
-  - fazna sprememba doda latentno entalpijo
+  - fazna sprememba doda talilno ali izparilno entalpijo
   - ista snov, ista referenca
 - Reakcija v toku
   - člen $\dot\xi\,\Delta_\mathrm{r}H$

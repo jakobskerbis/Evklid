@@ -57,7 +57,7 @@ $$h = u + p\hat V.$$
 
 Enota je $\mathrm{J/kg}$. Entalpija je veličina stanja, ker so take $u$, $p$ in $\hat V$. V toku ima nazoren pomen: energija, ki jo kilogram tekočine nosi s seboj (brez kinetične in potencialne), skupaj z delom, s katerim ga potisnemo čez mejo.
 
-Zdaj lahko preverimo kolega. Za nasičeno paro pri $5\,\mathrm{bar}$ je $\hat V = 0{,}3748\,\mathrm{m^3/kg}$ in $p\hat V \approx 187{,}4\,\mathrm{kJ/kg}$; pri vodi je ta člen le okoli $0{,}5\,\mathrm{kJ/kg}$. Na $100\,\mathrm{kg/h}$ znese razlika približno $5{,}2\,\mathrm{kW}$. To je moč, s katero para na izstopu odriva paro pred seboj.
+Zdaj lahko preverimo kolega. Za nasičeno paro pri $5\,\mathrm{bar}$ je $\hat V = 0{,}3748\,\mathrm{m^3/kg}$ in $p\hat V = 500\,\mathrm{kPa} \cdot 0{,}3748\,\mathrm{m^3/kg} \approx 187{,}4\,\mathrm{kJ/kg}$; pri vodi je ta člen le okoli $0{,}5\,\mathrm{kJ/kg}$. Na $100\,\mathrm{kg/h}$ znese razlika približno $5{,}2\,\mathrm{kW}$. To je moč, s katero para na izstopu odriva paro pred seboj.
 
 V skici izvleci kilogram pare iz generatorja in opazuj, kako raste ploščina pod silo. Nato zamenjaj tlak: najprej napovej, ali bo delo pri $10\,\mathrm{bar}$ dvakrat tolikšno kot pri $5\,\mathrm{bar}$.
 
@@ -151,9 +151,9 @@ Zato je snovna bilanca prvi korak energijske in zato ne smeš mešati tabel z ra
 
 Reaktanti in produkti so različne snovi, zato se konstante ne pokrajšajo. Z $\bar h_i$ označimo molsko entalpijo snovi $i$ glede na *isto snov* pri $25\,^\circ\mathrm{C}$.
 
-Entalpijo mešanja zanemarimo. Vsaki $\bar h_i$ prištejemo tvorbeno entalpijo $\Delta_\mathrm{tv}H_i$ snovi v istem referenčnem stanju.
+Entalpijo mešanja zanemarimo. Da bodo različne snovi primerljive, vsaki $\bar h_i$ prištejemo **tvorbeno entalpijo** $\Delta_\mathrm{tv}H_i$: spremembo entalpije, ko mol snovi pri $25\,^\circ\mathrm{C}$ nastane iz elementov.
 
-**Izpeljava.** Iz snovne bilance je $\dot n_{i,\mathrm{izst}} - \dot n_{i,\mathrm{vst}} = \nu_i\dot\xi$. Tvorbene entalpije v razliki izstop − vstop zato dajo $\dot\xi\sum_i\nu_i\Delta_\mathrm{tv}H_i = \dot\xi\,\Delta_\mathrm{r}H$, kjer je $\Delta_\mathrm{r}H$ reakcijska entalpija pri $25\,^\circ\mathrm{C}$. Dobimo
+**Izpeljava.** Iz snovne bilance je $\dot n_{i,\mathrm{izst}} - \dot n_{i,\mathrm{vst}} = \nu_i\dot\xi$, kjer je $\dot\xi$ doseg reakcije na časovno enoto, $\nu_i$ pa stehiometrijski koeficient (reaktanti negativni). Tvorbene entalpije v razliki izstop − vstop zato dajo $\dot\xi\sum_i\nu_i\Delta_\mathrm{tv}H_i = \dot\xi\,\Delta_\mathrm{r}H$, kjer je $\Delta_\mathrm{r}H$ reakcijska entalpija pri $25\,^\circ\mathrm{C}$. Dobimo
 
 $$\dot Q + \dot W_t = \sum_\mathrm{izst}\dot n_i\bar h_i - \sum_\mathrm{vst}\dot n_i\bar h_i + \dot\xi\,\Delta_\mathrm{r}H.$$
 

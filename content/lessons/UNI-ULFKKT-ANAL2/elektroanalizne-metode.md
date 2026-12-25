@@ -434,9 +434,14 @@ vrednost: 10^(-4.405) | 3.94*10^(-5)
 vrednost: 3.94*10^(-5)*19*1000 | 0.75
 vrednost: 10^(31.9/58.5) | 3.51
 vrednost: 0.02/(3.51*51-50) | 1.55*10^(-4)
+vrednost: 1.55*10^(-4)*0.1*19*1000/0.0002 | 1472.5
+vrednost: -ln(0.05*4.35*10^(-8)/20)/ln(10) | 9.96
 vrednost: 10^(-6)/22.99 | 4.35*10^(-8)
 vrednost: 11.8/(ln(1.6)/ln(10)) | 57.8
 vrednost: 100*10^(10.3/57.8) | 150.7
+vrednost: 0.93*150.7 | 140
+vrednost: 0.80*150.7 | 121
+vrednost: 0.0200*14.10*35.45/0.1 | 100
 vrednost: 8.314*310.15*ln(10)/(2*96485) | 0.0308
 vrednost: 0.0592*(-6.864)+0.602 | 0.196
 vrednost: 0.0592*(-4.872)+0.602 | 0.314
@@ -463,6 +468,7 @@ a, a_i, a_j | aktivnost analita in motečega iona | a_i = \gamma_i\frac{c_i}{c^\
 \Delta a | napaka aktivnosti | | –
 a_\mathrm{ox}, a_\mathrm{red} | aktivnost oksidirane in reducirane oblike | | –
 \gamma_i | aktivnostni koeficient iona | | –
+\gamma | masna koncentracija | | mg/L
 k_{ij} | koeficient selektivnosti | | – | odziv na $j$ glede na $i$
 k_{\mathrm{Na,H}} | koeficient selektivnosti natrijeve elektrode za $\mathrm{H^+}$ | | –
 z | število elektronov v polreakciji | | –
@@ -479,6 +485,9 @@ c_x | koncentracija analita v vzorcu | | mol/L
 c_s | koncentracija dodanega standarda | | mol/L
 V_x | prostornina vzorca | | mL
 V_s | prostornina dodanega standarda | | mL
+V_b | prostornina bučke z raztopljeno pasto | | mL
+m | masa vzorca | | g
+M | molska masa | | g/mol
 r | razmerje koncentracij po dodatku in pred njim | r = 10^{\Delta E/S} | –
 \mathrm{pH}, \mathrm{pH}_x | pH raztopine, pH vzorca | \mathrm{pH} = -\log a(\mathrm{H^+}) | –
 I_\mathrm{c} | ionska moč | | mol/L

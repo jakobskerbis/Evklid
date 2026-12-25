@@ -185,7 +185,7 @@ Pri $u = 0$ zadnja neenačba izsili $x = 0$, pri $u = 1$ pa ne prepove ničesar 
 
 ### Primer 1: hlodovina na tovornjakih
 
-Žaga mora v enem dnevu s sečišča pripeljati $118\,\mathrm{t}$ hlodovine. Velik tovornjak odpelje $25\,\mathrm{t}$ in stane $300$ €, majhen odpelje $10\,\mathrm{t}$ in stane $140$ €. Vsakega lahko najame poljubno mnogo in ga ne napolni nujno. Določi najcenejši prevoz in dokaži, da je najcenejši.
+Žaga mora v enem dnevu s sečišča pripeljati $118\,\mathrm{t}$ hlodovine. Velik tovornjak odpelje $25\,\mathrm{t}$ in stane $300$ €, majhen odpelje $10\,\mathrm{t}$ in stane $140$ €. Obeh vrst lahko najame poljubno mnogo, tovornjaki pa niso nujno polni. Določi najcenejši prevoz in dokaži, da je najcenejši.
 
 **Podatki:** $25x + 10y \ge 118$; cena $300x + 140y$; $x, y$ nenegativni celi števili
 **Iščemo:** optimalna $x$ in $y$ ter najmanjšo ceno
@@ -255,7 +255,7 @@ sprostitev $0 \le x_j \le 1$ rešimo tako, da jemljemo po padajočem količniku 
 
 Tovarna pohištva razmišlja o dveh serijah. Stoli: zagon $900$ €, $25$ € dobička na kos, največ $60$ kosov, $2$ uri na kos. Mizice: zagon $300$ €, $40$ € na kos, največ $20$ kosov, $4$ ure na kos. Na voljo je $120$ ur. Katere serije naj zažene?
 
-**Podatki:** $x$ stolov, $y$ mizic; $u, v \in \{0, 1\}$ povesta, ali serijo zaženemo
+**Podatki:** $x$ stolov, $y$ mizic (celi števili, $x, y \ge 0$); $u, v \in \{0, 1\}$ povesta, ali serijo zaženemo
 **Iščemo:** optimalni proizvodni načrt
 
 :::formula
@@ -407,8 +407,8 @@ Ostaneta dva manjša kosa, vsak s svojim najvišjim ogliščem. Ti oglišči sta
 
 ## Drugače: Uporaba v stroki
 
-- **Finance.** Izbor projektov pri omejenem proračunu, najmanjši lot pri nakupu obveznic in omejitev števila naložb v portfelju so celoštevilski pogoji. Zapišemo jih z binarnimi spremenljivkami kot v Primeru 4.
-- **Gozdarstvo.** Pri načrtu sečenj binarna spremenljivka pove, ali sestoj posekamo v danem obdobju. Pogoj $x_i + x_j \le 1$ prepreči, da bi v istem obdobju posekali sosednja sestoja in ustvarili preveliko goloseko.
+- **Finance.** Izbor projektov pri omejenem proračunu, najmanjši lot (količina, pod katero se ne trguje) pri nakupu obveznic in omejitev števila naložb v portfelju so celoštevilski pogoji. Zapišemo jih z binarnimi spremenljivkami kot v Primeru 4.
+- **Gozdarstvo.** Pri načrtu sečenj binarna spremenljivka pove, ali sestoj posekamo v danem obdobju. Pogoj $x_i + x_j \le 1$ prepreči, da bi v istem obdobju posekali sosednja sestoja in ustvarili preveliko poseko.
 - **Lesarstvo.** Pri razrezu plošč štejemo, kolikokrat uporabimo posamezen vzorec razreza. Cilj je najmanjše število porabljenih plošč, vzorci pa se ponovijo celo število krat.
 - **Računalništvo.** Reševalniki, kot so CPLEX, Gurobi, HiGHS in CBC, združujejo vejitev in omejevanje z rezi in s hitrim iskanjem začetnih rešitev. V izpisu ves čas kažejo rekord, mejo in vrzel (*gap*).
 
