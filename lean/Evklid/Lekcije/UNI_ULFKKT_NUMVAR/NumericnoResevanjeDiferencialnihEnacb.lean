@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb.md
-sha256: 10dd1d992a69a79af6819842a34aa537648a715df86ad47e848f7a89287dcdff
+sha256: 736fe8a06cfdb472c06f4f21e4222cc550f7fde524c8ba642f58d379f8c9186e
 Model: `pr Φ h t₀ y₀ n` je približek yₙ metode s korakom Φ v času tₙ = t₀ + nh; `kE`, `kH`, `kR`, `kP a b₁ b₂` so koraki Eulerjeve, Heunove, RK4 in splošne metode z dvema
 naklonoma (tudi za vektorske y). `Resi f t₀ T y₀ y` pomeni, da y reši začetni problem na [t₀; T] (odvod na intervalu, v krajiščih enostranski). `Pogoji` so predpostavke izreka o
 konvergenci Eulerja, y₂ je drugi odvod rešitve. `Lok` je gladka f z rešitvijo v okolici τ; f_t, f_y sta parcialna odvoda. `fL λ` je preizkusna enačba y' = −λy. Izrek o obstoju je dokazan
@@ -371,11 +371,17 @@ theorem euler_red_ena : (∀ (f : ℝ → ℝ → ℝ) (y y₂ : ℝ → ℝ) (t
 example := euler_red_ena.1 _ _ _ _ _ _ _ naloga2_konstanti.1
 example := euler_red_ena.2 4 (by norm_num)
 
-/-- Razlaga 3, premisli: pri napaki Ch da desetkrat krajši korak (desetkrat več korakov) desetkrat manjšo napako; 0,8 · 0,1 = 0,08.
+/-- Razlaga 3, premisli: pri napaki Ch da desetkrat krajši korak (desetkrat več korakov) desetkrat manjšo napako; Eulerjeva napaka po dveh urah pri h = 0,1 (20 korakov) je približno 0,08.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#desetkrat-vec
 besedilo: »Napaka je sorazmerna s $h$, zato mora biti korak desetkrat krajši, korakov pa desetkrat več.« -/
-theorem desetkrat_vec (C h T : ℝ) : C * (h / 10) = C * h / 10 ∧ T / (h / 10) = 10 * (T / h) ∧ (0.8 * 0.1 : ℝ) = 0.08 := by
-  refine ⟨by ring, by rw [div_div_eq_mul_div]; ring, by norm_num⟩
+theorem desetkrat_vec (C h T : ℝ) : C * (h / 10) = C * h / 10 ∧ T / (h / 10) = 10 * (T / h) ∧ |(8 * exp (-1) - pr (kE fH) 0.1 0 8 20) - 0.08| < 0.005 := by
+  have h0 : ∀ n : ℕ, pr (kE fH) 0.1 0 8 n = 0.95 ^ n * 8 := fun n => by
+    induction n with
+    | zero => simp [pr]
+    | succ n ih => simp only [pr, ih, kE, fH, smul_eq_mul]; ring
+  have h1 := h0 20
+  refine ⟨by ring, by rw [div_div_eq_mul_div]; ring, ?_⟩
+  rw [h1, abs_lt]; constructor <;> norm_num <;> linarith [em1.1, em1.2]
 
 /-! ## Heunova metoda in pogoji reda 2 -/
 
@@ -678,6 +684,24 @@ theorem rk4_premaga_eulerja : |pr (kR fH) 1 0 8 2 - 8 * exp (-1)| < |pr (kE fH) 
   have h2 := abs_lt.mp tabela_h025.1
   rw [abs_of_pos (by linarith [h1.1]), abs_of_neg (by linarith [h2.1])]; linarith [h1.2, h2.1]
 
+/-- Razlaga 6, pod tabelo: razmerja točnih napak hlapov po dveh urah ob obeh razpolovitvah (1 → 0,5 → 0,25): Euler med 2 in 2,4, Heun med 4 in 5, RK4 med 16 in 20.
+trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#razpolovitev-hlapi
+besedilo: »Ko korak razpolovimo, se napaka zmanjša približno $2$-krat, $4$-krat oziroma $16$-krat, kar je $2^p$.« -/
+theorem razpolovitev_hlapi {a : ℝ} (ha : a = 8 * exp (-1)) :
+    (2 * (a - pr (kE fH) 0.5 0 8 4) < a - pr (kE fH) 1 0 8 2 ∧ a - pr (kE fH) 1 0 8 2 < 2.4 * (a - pr (kE fH) 0.5 0 8 4)) ∧
+    (2 * (a - pr (kE fH) 0.25 0 8 8) < a - pr (kE fH) 0.5 0 8 4 ∧ a - pr (kE fH) 0.5 0 8 4 < 2.4 * (a - pr (kE fH) 0.25 0 8 8)) ∧
+    (4 * (pr (kH fH) 0.5 0 8 4 - a) < pr (kH fH) 1 0 8 2 - a ∧ pr (kH fH) 1 0 8 2 - a < 5 * (pr (kH fH) 0.5 0 8 4 - a)) ∧
+    (4 * (pr (kH fH) 0.25 0 8 8 - a) < pr (kH fH) 0.5 0 8 4 - a ∧ pr (kH fH) 0.5 0 8 4 - a < 5 * (pr (kH fH) 0.25 0 8 8 - a)) ∧
+    (16 * (pr (kR fH) 0.5 0 8 4 - a) < pr (kR fH) 1 0 8 2 - a ∧ pr (kR fH) 1 0 8 2 - a < 20 * (pr (kR fH) 0.5 0 8 4 - a)) ∧
+    (16 * (pr (kR fH) 0.25 0 8 8 - a) < pr (kR fH) 0.5 0 8 4 - a ∧ pr (kR fH) 0.5 0 8 4 - a < 20 * (pr (kR fH) 0.25 0 8 8 - a)) := by
+  have h1 : 8 * 0.367879441 < a := by rw [ha]; linarith [em1.1]
+  have h2 : a < 8 * 0.367879442 := by rw [ha]; linarith [em1.2]
+  rw [fHL]
+  simp only [prE, prH, prR, Rz]
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> norm_num at h1 h2 ⊢ <;> linarith
+
+example := razpolovitev_hlapi (a := 8 * exp (-1)) rfl
+
 /-- pomozno -/
 theorem tel {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) (n : ℕ) : |a ^ n - b ^ n| ≤ n * |a - b| := by
   induction n with
@@ -723,7 +747,7 @@ theorem Rred {z : ℝ} (h0 : 0 ≤ z) (h1 : z ≤ 1) : |(1 - z) - exp (-z)| ≤ 
 
 /-- Razlaga 3 do 6: pri y' = −λy in hλ ≤ 1 je globalna napaka Eulerja, Heuna in RK4 po času tₙ največ |y₀|·λtₙ·(hλ)ᵖ za p = 1, 2, 4.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#redi-preizkusna
-besedilo: »Ko korak razpolovimo, se napaka zmanjša približno $2$-krat, $4$-krat oziroma $16$-krat, kar je $2^p$.« -/
+besedilo: »Lokalna napaka je zato reda $h^5$, globalna pa $h^4$.« -/
 theorem redi_preizkusna {l h : ℝ} (hz : 0 ≤ h * l) (hz1 : h * l ≤ 1) (y₀ : ℝ) (n : ℕ) :
     |pr (kE (fL l)) h 0 y₀ n - y₀ * exp (-(l * (n * h)))| ≤ 1 * |y₀| * (l * (n * h)) * (h * l) ^ 1 ∧
     |pr (kH (fL l)) h 0 y₀ n - y₀ * exp (-(l * (n * h)))| ≤ 1 * |y₀| * (l * (n * h)) * (h * l) ^ 2 ∧
@@ -735,10 +759,12 @@ theorem redi_preizkusna {l h : ℝ} (hz : 0 ≤ h * l) (hz1 : h * l ≤ 1) (y₀
 
 example := redi_preizkusna (l := 0.5) (h := 1) (by norm_num) (by norm_num) 8 2
 
-/-- Povzetek: Heunov red ni večji od 2 in red RK4 ni večji od 4; pri y' = 3t² oziroma y' = 5t⁴, y(0) = 0 je napaka ob t = 1 s korakom h = 1/n natanko h²/2 oziroma h⁴/24.
+/-- Povzetek: Heunov red ni večji od 2 in red RK4 ni večji od 4; pri y' = 3t² oziroma y' = 5t⁴, y(0) = 0 je napaka ob t = 1 s korakom h = 1/n natanko h²/2 oziroma h⁴/24, zato se ob razpolovitvi koraka zmanjša natanko 2²-krat oziroma 2⁴-krat.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#red-ni-vecji
 besedilo: »**Red** $p$: ob razpolovitvi koraka se napaka zmanjša približno $2^p$-krat.« -/
-theorem red_ni_vecji {n : ℕ} (hn : 0 < n) : pr (kH fun t _ => 3 * t ^ 2) (1 / n) 0 0 n - 1 = (1 / (n : ℝ)) ^ 2 / 2 ∧ pr (kR fun t _ => 5 * t ^ 4) (1 / n) 0 0 n - 1 = (1 / (n : ℝ)) ^ 4 / 24 := by
+theorem red_ni_vecji {n : ℕ} (hn : 0 < n) : pr (kH fun t _ => 3 * t ^ 2) (1 / n) 0 0 n - 1 = (1 / (n : ℝ)) ^ 2 / 2 ∧ pr (kR fun t _ => 5 * t ^ 4) (1 / n) 0 0 n - 1 = (1 / (n : ℝ)) ^ 4 / 24 ∧
+    pr (kH fun t _ => 3 * t ^ 2) (1 / n) 0 0 n - 1 = 2 ^ 2 * (pr (kH fun t _ => 3 * t ^ 2) (1 / n / 2) 0 0 (2 * n) - 1) ∧
+    pr (kR fun t _ => 5 * t ^ 4) (1 / n) 0 0 n - 1 = 2 ^ 4 * (pr (kR fun t _ => 5 * t ^ 4) (1 / n / 2) 0 0 (2 * n) - 1) := by
   have h1 : ∀ (h : ℝ) (m : ℕ), pr (kH fun t _ => 3 * t ^ 2) h 0 0 m = (m * h) ^ 3 + m * h * (h ^ 2 / 2) := by
     intro h m
     induction m with
@@ -750,7 +776,8 @@ theorem red_ni_vecji {n : ℕ} (hn : 0 < n) : pr (kH fun t _ => 3 * t ^ 2) (1 / 
     | zero => simp [pr]
     | succ m ih => simp only [pr, (rk4_simpson _ _ _ _).2, ih]; push_cast; ring
   have hn' : (n : ℝ) ≠ 0 := by positivity
-  rw [h1, h2, mul_one_div_cancel hn']; constructor <;> ring
+  have h3 : ((2 * n : ℕ) : ℝ) * (1 / n / 2) = 1 := by push_cast; field_simp
+  rw [h1, h2, h1, h2, h3, mul_one_div_cancel hn']; refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
 
 example := red_ni_vecji (n := 3) (by norm_num)
 
@@ -975,13 +1002,16 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#primer2-heun
 besedilo: »$T_2 = 50 + \frac{75 + 137{,}5}{2} = 156{,}25$.« -/
 theorem primer2_heun_drugi : fJ 1 50 = 75 ∧ (50 + 75 : ℝ) = 125 ∧ fJ 2 125 = 137.5 ∧ pr (kH fJ) 1 0 0 2 = 50 + (75 + 137.5) / 2 ∧ pr (kH fJ) 1 0 0 2 = 156.25 := by norm_num [pr, kH, fJ]
 
-/-- Primer 2, korak 5: napaki glede na zaokroženo vrednost 147,2 sta 47,2 in 9,05; glede na točno vrednost je Heun več kot petkrat natančnejši.
+/-- Primer 2, korak 5: prava vrednost je 147,15 (na dve decimalki), napaki sta 47,15 in 9,10 (tudi pri računu s točno vrednostjo); Heun je več kot petkrat natančnejši.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#primer2-napaki
-besedilo: »Napaki: Euler $147{,}2 - 100 = 47{,}2$, Heun $156{,}25 - 147{,}2 = 9{,}05$.« -/
-theorem primer2_napaki : (147.2 - 100 : ℝ) = 47.2 ∧ (156.25 - 147.2 : ℝ) = 9.05 ∧
+besedilo: »Napaki: Euler $147{,}15 - 100 = 47{,}15$, Heun $156{,}25 - 147{,}15 = 9{,}10$.« -/
+theorem primer2_napaki : |200 * 2 - 400 + 400 * exp (-0.5 * 2) - 147.15| < 0.005 ∧ (147.15 - 100 : ℝ) = 47.15 ∧ (156.25 - 147.15 : ℝ) = 9.10 ∧
+    |((200 * 2 - 400 + 400 * exp (-0.5 * 2)) - pr (kE fJ) 1 0 0 2) - 47.15| < 0.005 ∧ |(pr (kH fJ) 1 0 0 2 - (200 * 2 - 400 + 400 * exp (-0.5 * 2))) - 9.10| < 0.005 ∧
     5 * |pr (kH fJ) 1 0 0 2 - (200 * 2 - 400 + 400 * exp (-0.5 * 2))| < |pr (kE fJ) 1 0 0 2 - (200 * 2 - 400 + 400 * exp (-0.5 * 2))| := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  rw [primer2_euler.2.2, primer2_heun_drugi.2.2.2.2, show (-0.5 * 2 : ℝ) = -1 by norm_num, abs_of_pos (by linarith [em1.2]), abs_of_neg (by linarith [em1.1])]
+  rw [primer2_euler.2.2, primer2_heun_drugi.2.2.2.2, show (-0.5 * 2 : ℝ) = -1 by norm_num]
+  refine ⟨by rw [abs_lt]; constructor <;> linarith [em1.1, em1.2], by norm_num, by norm_num, by rw [abs_lt]; constructor <;> linarith [em1.1, em1.2],
+    by rw [abs_lt]; constructor <;> linarith [em1.1, em1.2], ?_⟩
+  rw [abs_of_pos (by linarith [em1.2]), abs_of_neg (by linarith [em1.1])]
   linarith [em1.1]
 
 /-- Pogoste napake: s starim časom bi bil k₂ = 100 − 62,5 = 37,5 namesto 137,5.
@@ -1300,15 +1330,15 @@ theorem naloga1_prava : (∀ t, HasDerivAt (fun t => 10 * exp (-t)) (fR t (10 * 
 /-- Naloga 1 b, korak 7: prava vrednost ≈ 4,773, napaka ≈ 0,378.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#naloga1-napaka
 besedilo: »Prava vrednost $20\,(e^{-0{,}5} - e^{-1})$ je približno $4{,}773$, zato je napaka približno $0{,}378$.« -/
-theorem naloga1_napaka : |20 * (exp (-0.5) - exp (-1)) - 4.773| < 0.0005 ∧ |(20 * (exp (-0.5) - exp (-1)) - (pr (kH fR) 0.5 0 (10, 0) 2).2) - 0.378| < 0.001 := by
+theorem naloga1_napaka : |20 * (exp (-0.5) - exp (-1)) - 4.773| < 0.0005 ∧ |(20 * (exp (-0.5) - exp (-1)) - (pr (kH fR) 0.5 0 (10, 0) 2).2) - 0.378| < 0.0005 := by
   rw [hR2]
   constructor <;> rw [abs_lt] <;> constructor <;> linarith [em1.1, em1.2, em2.1, em2.2]
 
-/-- Naloga 1 c: iz 0,378·(h/0,5)² < 0,01 sledi h < 0,5√(0,01/0,378) ≈ 0,0813, 1/h > 12,3; pri h = 1/n je pogoj izpolnjen natanko za n ≥ 13.
+/-- Naloga 1 c: iz 0,378·(h/0,5)² < 0,01 sledi h < 0,5√(0,01/0,378) ≈ 0,0813, 1/h je večje od obratne vrednosti te meje, ki je približno 12,3 (12,296); pri h = 1/n je pogoj izpolnjen natanko za n ≥ 13.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#naloga1-stevilo-korakov
-besedilo: »sledi $h < 0{,}5\sqrt{\frac{0{,}01}{0{,}378}} \approx 0{,}0813$ in $\frac{1}{h} > 12{,}3$.« -/
+besedilo: »sledi $h < 0{,}5\sqrt{\frac{0{,}01}{0{,}378}} \approx 0{,}0813$, zato mora biti $\frac{1}{h}$ večje od približno $12{,}3$.« -/
 theorem naloga1_stevilo_korakov : (∀ h : ℝ, 0 < h → (0.378 * (h / 0.5) ^ 2 < 0.01 ↔ h < 0.5 * √(0.01 / 0.378))) ∧ |0.5 * √(0.01 / 0.378) - 0.0813| < 0.00005 ∧
-    (∀ h : ℝ, 0 < h → 0.378 * (h / 0.5) ^ 2 < 0.01 → 1 / h > 12.29) ∧ |1 / (0.5 * √(0.01 / 0.378)) - 12.3| < 0.05 ∧ ∀ n : ℕ, 0 < n → (0.378 * (1 / (n : ℝ) / 0.5) ^ 2 < 0.01 ↔ 13 ≤ n) := by
+    (∀ h : ℝ, 0 < h → 0.378 * (h / 0.5) ^ 2 < 0.01 → 1 / h > 1 / (0.5 * √(0.01 / 0.378))) ∧ |1 / (0.5 * √(0.01 / 0.378)) - 12.3| < 0.01 ∧ ∀ n : ℕ, 0 < n → (0.378 * (1 / (n : ℝ) / 0.5) ^ 2 < 0.01 ↔ 13 ≤ n) := by
   have s1 : 0.16264 < √(0.01 / 0.378) := Real.lt_sqrt_of_sq_lt (by norm_num)
   have s2 : √(0.01 / 0.378) < 0.16266 := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
   have h1 : ∀ h : ℝ, 0 < h → (0.378 * (h / 0.5) ^ 2 < 0.01 ↔ h < 0.5 * √(0.01 / 0.378)) := by
@@ -1317,7 +1347,7 @@ theorem naloga1_stevilo_korakov : (∀ h : ℝ, 0 < h → (0.378 * (h / 0.5) ^ 2
     rw [this, Real.lt_sqrt (by positivity), lt_div_iff₀ (by norm_num), mul_comm]
   refine ⟨h1, by rw [abs_lt]; constructor <;> linarith, fun h hh hc => ?_, ?_, fun n hn => ?_⟩
   · have h2 := (h1 h hh).mp hc
-    rw [gt_iff_lt, lt_div_iff₀ hh]; linarith
+    exact one_div_lt_one_div_of_lt hh h2
   · have hp : 0 < 0.5 * √(0.01 / 0.378) := by linarith
     rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ hp, div_lt_iff₀ hp]; constructor <;> linarith
   · have hn' : (0 : ℝ) < n := by positivity
@@ -1343,16 +1373,16 @@ theorem naloga2_letno : (∀ t G : ℝ, kE fG 1 t G = G + 0.05 * G ∧ kE fG 1 t
   refine ⟨h, ?_, by norm_num [abs_lt]⟩
   rw [prF (fun t G => (h t G).2)]; ring
 
-/-- Naloga 2 c: prava vrednost ≈ 16 487,21, dejanska napaka ≈ 198,26 (seštevka zaokroženih števil; natančneje 198,27).
+/-- Naloga 2 c: prava vrednost ≈ 16 487,21, dejanska napaka (iz nezaokroženih vrednosti) ≈ 198,27.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#naloga2-dejanska
-besedilo: »Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka torej $198{,}26$ evra.« -/
-theorem naloga2_dejanska : |10000 * exp 0.5 - 16487.21| < 0.005 ∧ (16487.21 - 16288.95 : ℝ) = 198.26 ∧ |(10000 * exp 0.5 - pr (kE fG) 1 0 10000 10) - 198.26| < 0.01 := by
+besedilo: »Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka (iz nezaokroženih vrednosti) torej približno $198{,}27$ evra.« -/
+theorem naloga2_dejanska : |10000 * exp 0.5 - 16487.21| < 0.005 ∧ |(10000 * exp 0.5 - pr (kE fG) 1 0 10000 10) - 198.27| < 0.005 := by
   rw [naloga2_letno.2.1]
-  refine ⟨?_, by norm_num, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num <;> linarith [ep2.1, ep2.2]
+  refine ⟨?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> norm_num <;> linarith [ep2.1, ep2.2]
 
 /-- Naloga 2 c: ocena iz izreka je ≈ 267,4 in dejanska napaka je pod njo.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-diferencialnih-enacb#naloga2-primerjava
-besedilo: »dejanska napaka $198{,}26$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.« -/
+besedilo: »dejanska napaka $198{,}27$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.« -/
 theorem naloga2_primerjava : |1 * (0.05 ^ 2 * (10000 * exp 0.5)) / (2 * 0.05) * (exp 0.5 - 1) - 267.4| < 0.05 ∧ |(41.22 / 0.1 : ℝ) * (exp 0.5 - 1) - 267.4| < 0.05 ∧
     |pr (kE fG) 1 0 10000 10 - 10000 * exp 0.5| ≤ 1 * (0.05 ^ 2 * (10000 * exp 0.5)) / (2 * 0.05) * (exp 0.5 - 1) := by
   have a := ep2

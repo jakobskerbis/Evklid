@@ -7,7 +7,7 @@ največja absolutna vrednost komponente, norma matrike največja vsota absolutni
 nenegativnih številih). Število operacij je vsota po korakih postopka, kot jo opiše docstring, ne model programa. Zaokroževanje na tri mesta je `Z3`. Enote so izpuščene.
 Ni v Leanu: zgodbe in ali podane enačbe opisujejo resnični pojav (razen povprečja sosed v Primeru 2), dejavnik 3 pri ceni inverza in da prinese več napak, natančnost
 računalniškega računa na splošno, redke matrike, zapolnjevanje ničel in poraba pomnilnika, trditve o uporabi v stroki, geometrijski opis premic (dokazani so premiki presečišča),
-risbi in skica kot sliki, nasveti v kvizu (izbira metode).
+da en Gauss-Seidlov korak zaleže za približno dva Jacobijeva (dokazano je ρ_GS = ρ_J²), risbi in skica kot sliki, nasveti v kvizu (izbira metode).
 -/
 module
 
@@ -1600,15 +1600,25 @@ theorem primer3_determinanta : Ve.det = 4 * (-2) * (-4) ∧ (4 * (-2) * (-4) : �
   · rw [h2]; norm_num
   · rw [h3]; norm_num
 
-/-- Primer 3, formula: iz PA = LU, kjer P naredi s zamenjav, sledi det A = (−1)ˢ·u₁₁⋯uₙₙ.
+/-- Primer 3, formula: iz PA = LU, kjer je P permutacijska matrika sestava s zamenjav po dveh vrstic (seznam l dolžine s), sledi det A = (−1)ˢ·u₁₁⋯uₙₙ.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#determinanta-zamenjave
-besedilo: »kjer je $s$ število zamenjav« -/
-theorem determinanta_zamenjave {n s : ℕ} {A P L U : Matrix (Fin n) (Fin n) ℝ} (hP : P.det = (-1) ^ s) (h : JeLU (P * A) L U) : A.det = (-1) ^ s * ∏ i, U i i := by
-  have h1 : (P * A).det = ∏ i, U i i := by rw [h.2.2, Matrix.det_mul, dsp h.1, dzg h.2.1, one_mul]
+besedilo: »$\det A = (-1)^s\,u_{11}u_{22}u_{33}$, kjer je $s$ število zamenjav« -/
+theorem determinanta_zamenjave {n s : ℕ} {A L U : Matrix (Fin n) (Fin n) ℝ} {l : List (Equiv.Perm (Fin n))} (hl : ∀ σ ∈ l, σ.IsSwap) (hs : l.length = s)
+    (h : JeLU (l.prod.permMatrix ℝ * A) L U) : A.det = (-1) ^ s * ∏ i, U i i := by
+  have hP : (l.prod.permMatrix ℝ).det = (-1) ^ s := by rw [Matrix.det_permutation, Equiv.Perm.sign_prod_list_swap hl, hs]; push_cast; rfl
+  have h1 : (l.prod.permMatrix ℝ * A).det = ∏ i, U i i := by rw [h.2.2, Matrix.det_mul, dsp h.1, dzg h.2.1, one_mul]
   rw [Matrix.det_mul, hP] at h1
   rw [← h1, ← mul_assoc, ← mul_pow]; norm_num
 
-example := determinanta_zamenjave (s := 2) (by unfold Pv; rw [Matrix.det_fin_three]; norm_num [Matrix.cons_val_two]) primer3_razcep.2
+/-- Permutacijska matrika sestava zamenjav vrstic 1, 2 in 2, 3.
+pomozno -/
+theorem pvz : ([Equiv.swap 0 1, Equiv.swap 1 2] : List (Equiv.Perm (Fin 3))).prod.permMatrix ℝ = Pv := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Pv, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Equiv.swap_apply_def]
+
+example := determinanta_zamenjave (s := 2) (l := [Equiv.swap 0 1, Equiv.swap 1 2]) (A := Ve)
+  (by simp only [List.mem_cons, List.not_mem_nil, or_false]; rintro σ (rfl | rfl)
+      · exact ⟨0, 1, by decide, rfl⟩
+      · exact ⟨1, 2, by decide, rfl⟩) rfl (pvz ▸ primer3_razcep.2)
 
 /-- Primer 4, korak 1: det A = 0,2 in zapisani inverz.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#primer4-inverz

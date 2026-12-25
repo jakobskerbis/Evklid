@@ -219,7 +219,7 @@ $k_1 = f(t_n, T_n)$, $k_2 = f(t_n + h, T_n + hk_1)$, $T_{n+1} = T_n + \frac{h}{2
 2. Heun, prvi korak: $k_1 = 0$, napoved $0$, $k_2 = 100 \cdot 1 - 0 = 100$, zato $T_1 = \frac{0 + 100}{2} = 50$.
 3. Drugi korak: $k_1 = 100 - 0{,}5 \cdot 50 = 75$, napoved $50 + 75 = 125$. Pazi na čas: $k_2$ računamo pri $t = 2$, torej $k_2 = 200 - 0{,}5 \cdot 125 = 137{,}5$.
 4. $T_2 = 50 + \frac{75 + 137{,}5}{2} = 156{,}25$.
-5. Napaki: Euler $147{,}2 - 100 = 47{,}2$, Heun $156{,}25 - 147{,}2 = 9{,}05$.
+5. Prava vrednost na dve decimalki je $147{,}15$. Napaki: Euler $147{,}15 - 100 = 47{,}15$, Heun $156{,}25 - 147{,}15 = 9{,}10$.
 6. Odgovor: Euler da $100\,\mathrm{K}$, Heun $156\,\mathrm{K}$ nad sobno temperaturo. Heun je petkrat natančnejši za dvakrat več računanja naklonov.
 
 ### Primer 3: bazen čistilne naprave (izpitna raven)
@@ -316,7 +316,7 @@ Jedra A razpadajo v radioaktivna jedra B, ta pa v stabilna jedra. Števili jeder
 5. Povprečji sta $-4{,}6875$ in $2{,}5390625$. Pomnožimo ju s korakom $0{,}5$ in dobimo $x_2 = 6{,}25 - 2{,}34375 \approx 3{,}906$ ter $y_2 \approx 3{,}125 + 1{,}2695 \approx 4{,}395$.
 6. (b) Za $x$ je očitno $x' = -x$. Leva stran druge enačbe je $y' = -10e^{-0{,}5t} + 20e^{-t}$. Desna stran je $10e^{-t} - 10e^{-0{,}5t} + 10e^{-t}$, kar je enako. Tudi začetni vrednosti se ujemata.
 7. Prava vrednost $20\,(e^{-0{,}5} - e^{-1})$ je približno $4{,}773$, zato je napaka približno $0{,}378$.
-8. (c) Red je $2$, zato je napaka približno $0{,}378 \cdot \left(\frac{h}{0{,}5}\right)^2$. Iz pogoja, da je to manj od $0{,}01$, sledi $h < 0{,}5\sqrt{\frac{0{,}01}{0{,}378}} \approx 0{,}0813$ in $\frac{1}{h} > 12{,}3$.
+8. (c) Red je $2$, zato je napaka približno $0{,}378 \cdot \left(\frac{h}{0{,}5}\right)^2$. Iz pogoja, da je to manj od $0{,}01$, sledi $h < 0{,}5\sqrt{\frac{0{,}01}{0{,}378}} \approx 0{,}0813$, zato mora biti $\frac{1}{h}$ večje od približno $12{,}3$.
 9. Odgovor: po eni uri dobimo približno $3{,}91$ bilijona jeder A in $4{,}39$ bilijona jeder B z napako $0{,}38$ pri B. Za napako pod $0{,}01$ zadošča po oceni $13$ korakov.
 
 ### Naloga 2
@@ -330,9 +330,9 @@ Banka zneske obrestuje zvezno z letno stopnjo $5\,\%$, torej $G' = 0{,}05G$, $G(
 3. Z indukcijo iz $e_0 = 0$ sledi $e_n \le \frac{h^2M}{2}\,S$, kjer je $S$ geometrijska vsota potenc $(1 + hL)^j$ za $j = 0, \dots, n - 1$. Velja $S = \frac{(1 + hL)^n - 1}{hL}$. Zato je $e_n \le \frac{hM}{2L}((1 + hL)^n - 1)$.
 4. Ker je $1 + hL \le e^{hL}$, je $(1 + hL)^n \le e^{nhL} = e^{L(t_n - t_0)}$ in dokaz je končan.
 5. (b) Iz $G_{n+1} = G_n + 0{,}05G_n$ sledi $G_{n+1} = 1{,}05G_n$. To je letni pripis obresti, zato je $G_{10} = 10\,000 \cdot 1{,}05^{10}$, približno $16\,288{,}95$ evra.
-6. (c) Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka torej $198{,}26$ evra.
+6. (c) Prava vrednost je $10\,000\,e^{0{,}5} \approx 16\,487{,}21$, dejanska napaka (iz nezaokroženih vrednosti) torej približno $198{,}27$ evra.
 7. Konstanti: $L = 0{,}05$, $G'' = 0{,}05^2G$, zato je $M = 0{,}05^2\,G(10) \approx 41{,}22$. Ocena je $\frac{41{,}22}{0{,}1}(e^{0{,}5} - 1) \approx 267{,}4$ evra.
-8. Odgovor: dejanska napaka $198{,}26$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.
+8. Odgovor: dejanska napaka $198{,}27$ evra je pod mejo $267{,}4$ evra; ocena velja in je istega velikostnega reda.
 
 ### Naloga 3
 
@@ -489,6 +489,7 @@ vrednost: 8*exp(-0.5) | 4.8522
 vrednost: 8+(-4-2*3-2*3.25-2.375)/6 | 4.8542
 vrednost: 4*(1-exp(-1.5)) | 3.107
 vrednost: 400*exp(-1) | 147.15
+vrednost: 156.25-400*exp(-1) | 9.10
 odvod: 200*t-400+400*exp(-t/2) | t | 100*t-(200*t-400+400*exp(-t/2))/2
 vrednost: 10+(-5-2*4.7368-2*4.7541-4.3439)/6 | 5.279
 vrednost: 2*ln(10)-2 | 2.6052
@@ -499,6 +500,7 @@ odvod: 20*(exp(-t/2)-exp(-t)) | t | 10*exp(-t)-10*(exp(-t/2)-exp(-t))
 vrednost: 20*(exp(-0.5)-exp(-1)) | 4.773
 vrednost: 10000*1.05^10 | 16288.95
 vrednost: 10000*exp(0.5) | 16487.21
+vrednost: 10000*exp(0.5)-10000*1.05^10 | 198.27
 neenacba: 1-z+z^2/2<1 | z | (0, 2)
 resi: 1-0.5*x=-0.5 | x | 3
 >>

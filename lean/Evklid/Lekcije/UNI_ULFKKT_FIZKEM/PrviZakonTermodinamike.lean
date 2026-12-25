@@ -935,7 +935,7 @@ theorem naloga2_W (n R T a b V₁ V₂ : ℝ) (hb : 0 ≤ n * b) (h₁ : n * b <
     intro v hv
     have := (((hasDerivAt_id v).sub_const (n * b)).log (k v hv).2).const_mul (n * R * T)
     convert this.sub (odvod_a n a v (k v hv).1) using 1
-    · ext v; simp only [Pi.sub_apply, id]; ring
+    · ext v; simp only [Pi.sub_apply, id]
     · simp only [pvdW, id]; ring
   have c : ContinuousOn (pvdW n R T a b) (Set.uIcc V₁ V₂) :=
     (ContinuousOn.div continuousOn_const (by fun_prop) fun v hv => (k v hv).2).sub
