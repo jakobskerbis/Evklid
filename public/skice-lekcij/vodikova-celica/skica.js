@@ -78,9 +78,9 @@ SKICE.napetost = (root) => {
     let a = `<rect class="delo" x="18" y="7" width="16" height="12"/>` + T(39, 18, smer < 0 ? "odda elektriko" : smer ? "prejme elektriko" : "elektrika");
     if (toplota) a += `<rect class="vrzel" x="${r1(W / 2 + 14)}" y="7" width="16" height="12" fill="url(#vc-crte)"/>` + T(W / 2 + 35, 18, toplota < 0 ? "odda toploto" : "vzame toploto");
     for (const v of [0, 100, 200, 300, 400]) a += `<path class="mr" d="M${r1(X(v))} 52V108"/>` + T(X(v), 124, v, "sr mu");
-    a += `<rect class="delo" x="${X(0)}" y="60" width="${r1(X(w) - X(0))}" height="38"/>`;
-    if (toplota) a += `<rect class="vrzel" x="${r1(X(min(w, DH)))}" y="60" width="${r1(abs(X(DH) - X(w)))}" height="38" fill="url(#vc-crte)"/>`;
-    a += T(X(w / 2), 84, `${st(w, 0)} kJ`, "sr na");
+    a += `<rect class="delo" x="${X(0)}" y="54" width="${r1(X(w) - X(0))}" height="25"/>`;
+    if (toplota) a += `<rect class="vrzel" x="${r1(X(min(w, DH)))}" y="82" width="${r1(abs(X(DH) - X(w)))}" height="22" fill="url(#vc-crte)"/>`;
+    a += T(X(min(w, DG) / 2), 71, `${st(w, 0)} kJ`, "sr na");
     a += `<path class="meja crt" d="M${r1(X(DG))} 50V108"/><path class="meja" d="M${r1(X(DH))} 50V108"/>`;
     a += T(X(DG) + 3, 44, "1,23 V", "de") + T(X(DH) - 3, 44, "1,48 V", "k");
     a += `<path class="os" d="M${X(0)} 108H${r1(X(400))}"/>` + T(X(400) + 8, 143, "energija na mol vodika (kJ)", "de mu");
@@ -88,11 +88,11 @@ SKICE.napetost = (root) => {
   };
 
   const stanje = (smer, toplota) => {
-    if (smer < 0) return "Gorivna celica: 286 kJ iz reakcije se razdeli na elektriko in toploto. Nižja ko je napetost, več je toplote.";
-    if (!smer) return "Ravnotežje: tok ne teče. Malo pod to napetostjo celica odda približno 49 kJ toplote na mol, malo nad njo jih toliko vzame.";
-    if (toplota > 0) return "Elektrolizer se hladi: elektrika prinese manj kot 286 kJ, preostanek vzame iz okolice kot toploto.";
-    if (!toplota) return "Termonevtralna napetost: elektrika prinese ravno 286 kJ. Celica se ne hladi in ne greje.";
-    return "Elektrolizer se greje: elektrika prinese več kot 286 kJ, presežek celica odda kot toploto.";
+    if (smer < 0) return "Gorivna celica: 286 kJ iz reakcije se razdeli na elektriko in toploto. Nižja ko je napetost, več je toplote.";
+    if (!smer) return "Ravnotežje: tok ne teče. Malo pod to napetostjo celica odda približno 49 kJ toplote na mol, malo nad njo jih toliko vzame.";
+    if (toplota > 0) return "Elektrolizer se hladi: elektrika prinese manj kot 286 kJ, preostanek vzame iz okolice kot toploto.";
+    if (!toplota) return "Termonevtralna napetost: elektrika prinese ravno 286 kJ. Celica se ne hladi in ne greje.";
+    return "Elektrolizer se greje: elektrika prinese več kot 286 kJ, presežek celica odda kot toploto.";
   };
 
   const slika = () => {
@@ -104,8 +104,8 @@ SKICE.napetost = (root) => {
     const q = toplota ? abs(DH - w) : 0;
     m("U", `${st(U, 2)} V`);
     m("n", smer < 0 ? "gorivna celica" : smer ? "elektrolizer" : "ne deluje");
-    m("w", smer ? `${smer < 0 ? "odda" : "prejme"} ${st(w, 0)} kJ` : "brez toka");
-    m("q", toplota ? `${toplota < 0 ? "odda" : "vzame"} ${st(q, 0)} kJ` : smer ? "0 kJ" : "brez toka");
+    m("w", smer ? `${smer < 0 ? "odda" : "prejme"} ${st(w, 0)} kJ` : "brez toka");
+    m("q", toplota ? `${toplota < 0 ? "odda" : "vzame"} ${st(q, 0)} kJ` : smer ? "0 kJ" : "brez toka");
     m("i", smer ? `${st(100 * (smer < 0 ? w / DH : DH / w), 0)} %` : "–");
     drs.setAttribute("aria-valuetext", `${st(U, 2)} volta`);
     for (const g of gumbi) g.setAttribute("aria-pressed", +g.dataset.u === U);

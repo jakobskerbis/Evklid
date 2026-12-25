@@ -1,0 +1,35 @@
+/* Skica o vejitvi in omejevanju: modro = območje izbranega podproblema, črtasto = izrezani pas, oranžno = optimum sprostitve in rekord. */
+:host{--s-mreza:light-dark(rgba(20,24,33,.1),rgba(232,236,243,.13));--s-obm:light-dark(rgba(35,83,209,.17),rgba(110,155,255,.26))}
+.il{display:block;width:100%;height:auto;margin:0 auto;font-family:inherit;direction:ltr}
+.skica{margin:24px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skica .glava{padding:14px 16px 8px}.skica .glava b.ime{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
+.skica .glava p{margin:0;font-size:16px;line-height:1.45}
+.skica .graf{padding:6px 16px 2px;margin:0;font-size:15px;line-height:1.4}
+.skica .meri div{background:var(--surface);padding:8px 14px}
+.skica .meri span{display:block;font-size:14px;line-height:1.3;color:var(--muted)}.skica .meri b{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
+.il text{font-size:14px;fill:var(--text);stroke:none;font-variant-numeric:tabular-nums}
+.il .k{font-weight:700}.il .mu{fill:var(--muted)}.il .sr{text-anchor:middle}.il .de{text-anchor:end}
+.il .ob{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.il .mr{stroke:var(--s-mreza);stroke-width:1;fill:none}.il .os{stroke:var(--text);stroke-width:1.4;fill:none}
+.il .celo{fill:none;stroke:var(--muted);stroke-width:1.6}
+.il .obm{fill:var(--s-obm);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.il .pas{fill:url(#r-crte);stroke:none}.crta{stroke:var(--text);stroke-width:1.4;stroke-opacity:.6}
+.il .cela{fill:var(--text)}.il .zunaj{fill:none;stroke:var(--muted);stroke-width:1.5}
+.il .opt{fill:var(--warm);stroke:var(--surface);stroke-width:2}
+.il .rek{fill:none;stroke:var(--warm);stroke-width:2.6}.il .nivo{stroke:var(--warm);stroke-width:2.2;stroke-dasharray:8 5;fill:none}
+.il .warm{fill:var(--warm);font-weight:700}
+.dvoje{display:grid;grid-template-columns:1fr}@container (min-width: 600px){.dvoje{grid-template-columns:1fr 1fr}}
+.skica .oder{user-select:none;-webkit-user-select:none}
+.skica .upr{display:flex;flex-wrap:wrap;gap:8px 12px;padding:12px 16px 4px}
+.skica .upr button{min-height:44px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.25;color:var(--accent);background:var(--accent-soft);border:1.5px solid transparent;border-radius:10px;cursor:pointer;touch-action:manipulation}
+.skica .upr .glavni{color:var(--accent-text);background:var(--accent)}
+.skica .upr button[aria-disabled=true]{color:var(--muted);background:transparent;border:1.5px dashed var(--muted);cursor:default}
+.skica .stanje{margin:0;padding:8px 16px 0;font-size:16px;line-height:1.4;font-weight:600;min-height:76px}
+@container (max-width: 600px){.skica .stanje{min-height:122px}}
+.skica .meri{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-block:1px solid var(--border)}
+.skica .drevo{list-style:none;margin:0;padding:2px 16px 6px}
+.skica .drevo li{margin:0;padding-left:calc(var(--g) * 15px);background:repeating-linear-gradient(90deg,var(--border) 0 2px,transparent 2px 15px) 7px 0/calc(var(--g) * 15px - 7px) 100% no-repeat}
+.skica .drevo button{display:grid;grid-template-columns:auto 1fr auto;gap:0 8px;align-items:center;width:100%;min-height:42px;margin:0;padding:4px 8px;font:inherit;font-size:15px;line-height:1.25;text-align:start;color:var(--text);background:transparent;border:1.5px solid transparent;border-radius:10px;cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums}
+.skica .drevo .odprt{border-color:var(--accent);font-weight:600}
+.skica .drevo [aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.skica .drevo .st{font-size:14px;text-align:end}.skica .drevo .zaprt .st,.skica .drevo .razvejan .st{color:var(--muted)}.skica .drevo .rekord .st{color:var(--warm);font-weight:700}

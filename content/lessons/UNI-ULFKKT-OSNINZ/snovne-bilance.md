@@ -178,6 +178,14 @@ $$\dot n_0\,y_0 = \dot n_{\mathrm{izp}}\,y_\mathrm{izp},$$
 
 kjer sta $y_0$ in $y_\mathrm{izp}$ množinska deleža inerta v svežem toku in v izpustu.
 
+Skica kaže zanko za sintezo amonijaka, v katero z $100\,\mathrm{kmol/h}$ svežega plina priteka $1\,\mathrm{kmol/h}$ argona (računsko jo obravnava Primer 3). Najprej zapri izpust in opazuj argon, recikel in skupno pretvorbo. Nato nastavi izpust na $4\,\mathrm{kmol/h}$ in počakaj, da se zanka ustali.
+
+:::skica zanka-z-izpustom/amonijak
+opis: Interaktivna skica zanke za sintezo amonijaka. Na začetku je izpust 8 kmol/h, v reciklu je 12,5 % argona, recikel je 307 kmol/h, skupna pretvorba dušika 92,9 %. Učenec z zapornico spreminja izpust od 0 do 20 kmol/h in opazuje, kako se delež argona po obhodih spreminja. Pri zaprtem izpustu delež raste in se ne ustali.
+:::
+
+Pri zaprtem izpustu se skupna pretvorba približa $100\,\%$, a argona je po $100$ obhodih v reciklu že skoraj tretjina in še narašča. Pri izpustu $4\,\mathrm{kmol/h}$ se delež ustali pri $1/4 = 25\,\%$: šele tedaj z izpustom odteče toliko argona, kot ga priteče.
+
 ### Postopek
 
 (1) Nariši shemo in vsak tok označi s količino in sestavo; neznane označi s črkami. (2) Izberi osnovo. (3) Zapiši reakcije in dodatne podatke. (4) Preštej neznanke in neodvisne enačbe. (5) Začni pri meji z najmanj neznankami; pri reciklu je to pogosto celoten proces. (6) Preveri z enačbo, ki je še nisi uporabil.

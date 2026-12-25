@@ -53,7 +53,7 @@ SKICE.dodatek = (root) => {
     a += `<path class="pom" d="M${r1(X(CX))} ${r1(Y(e1))}H${x2}"/><path class="krak" d="M${x2} ${r1(Y(e1))}V${r1(Y(e2))}"/>`;
     a += T(x2 + 8, Y((e1 + e2) / 2) - (e1 - e2 < 14 ? 14 : 0) + 4, "ΔE", "k ob");
     a += `<circle class="t-sd" cx="${r1(X(CX))}" cy="${r1(Y(e1))}" r="6.5"/><circle class="t-sd" cx="${x2}" cy="${r1(Y(e2))}" r="6.5"/>`;
-    a += T(X(CX) - 10, Y(e1) + 20, "1", "de k ob") + T(x2 - 9, Y(e2) + 18, "2", "de k ob");
+    a += (x2 - X(CX) < 26 ? T(X(CX) - 4, Y(e1) - 12, "1", "sr k ob") : T(X(CX) - 10, Y(e1) + 20, "1", "de k ob")) + T(x2 - 9, Y(e2) + 18, "2", "de k ob");
     if (dK) a += `<path class="t-um" d="M${r1(X(cUm))} ${r1(Y(e1) - 7)}l7 7l-7 7l-7 -7Z"/>`;
     a += `<path class="zdaj" d="M${W - 150} 13h22"/>` + T(W - 122, 18, "elektroda zdaj");
     if (dK) a += `<path class="jutro" d="M${W - 150} 31h22"/>` + T(W - 122, 36, "umeritev zjutraj", "ob");
@@ -63,7 +63,7 @@ SKICE.dodatek = (root) => {
   const narisiLestvico = (um, sd) => {
     const W = lestvica.clientWidth;
     const X = (v) => 18 + ((v - 900) / 1400) * (W - 40);
-    let a = `<path class="dekl" d="M${r1(X(1450))} 22V148"/>` + T(X(1450), 15, "deklaracija 1450", "sr mu");
+    let a = `<path class="dekl" d="M${r1(X(1450))} 22V36M${r1(X(1450))} 56V94M${r1(X(1450))} 112V148"/>` + T(X(1450), 15, "deklaracija 1450", "sr mu");
     for (const v of [1000, 1400, 1800, 2200]) a += `<path class="os" d="M${r1(X(v))} 148v5"/>` + T(X(v), 168, v, "sr mu");
     a += `<path class="os" d="M18 148H${W - 22}"/>` + T(W - 14, 185, "fluorid (mg/kg), črta: ±1 mV", "de mu");
     const vrsta = (y, ime, [lo, x, hi], k) =>
@@ -76,10 +76,10 @@ SKICE.dodatek = (root) => {
 
   const stanje = (dK, dE, odst) => {
     const premik = dK
-      ? `Umeritvena premica zdaj kaže ${dK > 0 ? "premalo" : "preveč"} fluorida, dodatek pa še vedno prav. `
+      ? `Umeritvena premica zdaj kaže ${dK > 0 ? "premalo" : "preveč"} fluorida, standardnega dodatka pa premik ne pokvari. `
       : "Konstanta se ni premaknila, zato se metodi ujemata. ";
-    if (dE < 15) return premik + `ΔE je majhna: zaradi 1 mV bi se dodatek lahko zmotil za ${odst} %.`;
-    return premik + (odst < 5 ? `Napaka 1 mV pomeni približno ${odst} %, večji dodatek tega skoraj ne izboljša več.` : `Napaka 1 mV pomeni do ${odst} %.`);
+    if (dE < 15) return premik + `ΔE je majhna: napaka 1 mV pomeni do ${odst} %.`;
+    return premik + (odst < 5 ? `Napaka 1 mV pomeni približno ${odst} %, večji dodatek skoraj ne pomaga več.` : `Napaka 1 mV pomeni do ${odst} %.`);
   };
 
   const slika = () => {
@@ -94,7 +94,7 @@ SKICE.dodatek = (root) => {
     m("K", dK ? `${dK > 0 ? "+" : ""}${st(dK, 0)} mV` : "0 mV");
     m("V", `${st(V, 2)} mL`);
     m("dE", `${st(dE, 1)} mV`);
-    m("um", `${naDeset(um[1])} mg/kg`);
+    m("um", `${naDeset(um[1])} mg/kg`);
     m("sd", `${naDeset(sd[1])} mg/kg`);
     m("ob", `${naDeset(sd[0])} do ${naDeset(sd[2])}`);
     drsK.setAttribute("aria-valuetext", `${st(dK, 0)} milivoltov`);

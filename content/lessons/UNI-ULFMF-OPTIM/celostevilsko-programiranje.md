@@ -70,7 +70,7 @@ Dopustne rešitve CLP so pike, dopustno območje sprostitve pa ves štirikotnik.
 $$z = 3 \cdot 1{,}5 + 2 \cdot 4{,}5 = 13{,}5$$
 V sosednjih ogliščih $(4{,}2; 0)$ in $(0; 5{,}4)$ dobimo le $12{,}6$ in $10{,}8$, zato je to optimum sprostitve.
 
-**Izrek (meja iz sprostitve).** Naj ima maksimizacijski CLP optimalno vrednost $z^*$ in njegova linearna sprostitev optimalno vrednost $\bar z$. Potem:
+**Izrek (meja iz sprostitve).** Naj bo $z^*$ optimalna vrednost maksimizacijskega CLP, $\bar z$ pa optimalna vrednost njegove linearne sprostitve, kadar obstajata. Potem:
 (a) $z^* \le \bar z$;
 (b) če je kakšna optimalna rešitev sprostitve celoštevilska, je optimalna tudi za CLP;
 (c) če sprostitev nima dopustne rešitve, je nima niti CLP.
@@ -147,6 +147,12 @@ podnapis: Drevo vejitve: ob vozliščih so meje, ob vejah dodani pogoji
 :::
 
 $P_4$ zapremo zaradi nedopustnosti: že $x = 2$ in $y = 4$ zahtevata $22$ ur. $P_6$ je celoštevilski in da rekord $z_r = 13$. $P_5$ je celoštevilski, a slabši. $P_1$ zapremo zaradi meje, saj je $12{,}6 \le 13$. Odprtih podproblemov ni več, zato je $(3, 2)$ optimum: tri omare, dve mizi, $1300$ €.
+
+Velikost drevesa je odvisna od vrstnega reda. V skici najprej ponovi vejitve iz tabele: rešiš $7$ podproblemov. Nato začni znova in koren veji po $y$ ali pa pred $P_2$ razveji $P_1$. Optimum ostane isti, drevo pa zraste, ker dober rekord najdeš pozneje.
+
+:::skica mizarski-rez/vejitev
+opis: Interaktivna skica. Območje sprostitve mizarstva z optimumom (1,5; 4,5) in mejo 13,5. Učenec izbere podproblem v drevesu in vejo po x ali y; pas brez celih točk se izreže, v drevesu se pojavita podproblema z mejama. Po tabeli je rešenih 7 podproblemov, ob slabši izbiri 9, 11 ali 13.
+:::
 
 :::premisli
 Kaj bi se spremenilo, če bi točko $(3, 2)$ poznali že pred začetkom, na primer iz izkušenj delavnice?
@@ -327,7 +333,7 @@ Natančno navedi izrek o meji iz linearne sprostitve za **minimizacijski** CLP i
 
 **Rešitev:**
 
-1. Izrek: naj ima minimizacijski CLP optimalno vrednost $C^*$ in njegova sprostitev $\bar C$. Potem je $\bar C \le C^*$; če je optimalna rešitev sprostitve celoštevilska, je optimalna za CLP; če je sprostitev nedopustna, je nedopusten tudi CLP.
+1. Izrek: naj bo $C^*$ optimalna vrednost minimizacijskega CLP, $\bar C$ pa optimalna vrednost njegove sprostitve, kadar obstajata. Potem je $\bar C \le C^*$; če je optimalna rešitev sprostitve celoštevilska, je optimalna za CLP; če je sprostitev nedopustna, je nedopusten tudi CLP.
 2. Dokaz: dopustna množica $S$ programa CLP je podmnožica dopustne množice $R$ sprostitve. Minimum po večji množici $R$ ni večji od minimuma po $S$, torej $\bar C \le C^*$. Če je $R$ prazna, je prazna tudi $S$. Celoštevilski optimum sprostitve leži v $S$, zato je $C^* \le \bar C$ in velja enakost.
 3. (a) Ne drži. Pogoja $1 \le 4x \le 3$ dopuščata $x = \frac{1}{2}$, celega $x$ pa ni.
 4. (b) Drži. Vrednost vsake dopustne rešitve je celo število. Boljša rešitev bi imela vrednost vsaj $58$, to pa presega mejo $57{,}9$.

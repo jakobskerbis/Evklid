@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="r-crte" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="crta" d="M0 0V7"></path></pattern></defs></svg>
+
+<template id="vejitev">
+<section class="skica" aria-label="Skica: Vejitev in omejevanje v mizarstvu">
+<div class="glava"><b class="ime">Kateri podproblem najprej?</b><p>Mizarstvo išče največji <i>z</i> = 3<i>x</i> + 2<i>y</i> med celimi točkami. <b>Napovej:</b> koliko podproblemov bo treba rešiti? <span class="navod">Izberi odprt podproblem v drevesu in veji po <i>x</i> ali <i>y</i>.</span></p></div>
+<div class="dvoje">
+<div class="oder"><svg class="il" viewBox="0 0 400 320" role="img"></svg></div>
+<div class="krmila"><p class="graf"><b>Drevo podproblemov</b></p><ul class="drevo"></ul></div>
+</div>
+<div class="upr"><button type="button" class="glavni" data-os="0">Veji po <i>x</i></button><button type="button" class="glavni" data-os="1">Veji po <i>y</i></button><button type="button" data-g="znova">Začni znova</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Rešeni podproblemi</span><b data-m="n"></b></div><div><span>Rekord</span><b data-m="rekord"></b></div><div><span>Najvišja odprta meja</span><b data-m="meja"></b></div></div>
+<p class="opazi"><b>Opazi:</b> črtasti pas, ki ga vejitev izreže, nima nobene cele točke. Rekord na sliki potegne črto <i>z</i> = rekord: podproblem, ki je ves pod njo, zapremo brez vejitve. Čim prej najdeš dober rekord, tem manjše je drevo.</p>
+</section>
+</template>

@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Integral po krivulji
+  - $\oint \frac{dz}{z - a} = 2\pi i$
+  - druge cele potence $z - a$ dajo $0$
+  - holomorfna v notranjosti: integral $0$
+- Laurentova vrsta
+  - tudi negativne potence, na kolobarju
+  - orodje: geometrijska vrsta
+  - drug kolobar, druga vrsta
+- Vrste singularnosti
+  - odpravljiva: $\frac{\sin z}{z}$
+  - pol stopnje $m$: $\frac{\cos z}{z^2}$, $m = 2$
+  - bistvena: $e^{1/z}$
+- Residuum
+  - koeficient $c_{-1}$ tik okoli $a$
+  - enostavni pol: $\frac{p(a)}{q'(a)}$
+  - bistvena singularnost: preberi iz vrste
+- Izrek o residuih
+  - $\oint_C f\,dz = 2\pi i\sum \operatorname{Res}(f, a_k)$
+  - štejejo samo singularnosti znotraj $C$
+  - napaka: pozabljen faktor $2\pi i$
+- Integrali po osi
+  - polkrožnica, poli z $\operatorname{Im} z > 0$
+  - pogoj $\deg Q \ge \deg P + 2$
+  - kosinus: računaj z $e^{iz}$
+- Integrali po kotu
+  - $z = e^{i\theta}$, $d\theta = \frac{dz}{iz}$
+  - štejejo poli z $|z| < 1$

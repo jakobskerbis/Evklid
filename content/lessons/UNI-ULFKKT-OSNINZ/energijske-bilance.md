@@ -59,6 +59,14 @@ Enota je $\mathrm{J/kg}$. Entalpija je veličina stanja, ker so take $u$, $p$ in
 
 Zdaj lahko preverimo kolega. Za nasičeno paro pri $5\,\mathrm{bar}$ je $\hat V = 0{,}3748\,\mathrm{m^3/kg}$ in $p\hat V \approx 187{,}4\,\mathrm{kJ/kg}$; pri vodi je ta člen le okoli $0{,}5\,\mathrm{kJ/kg}$. Na $100\,\mathrm{kg/h}$ znese razlika približno $5{,}2\,\mathrm{kW}$. To je moč, s katero para na izstopu odriva paro pred seboj.
 
+V skici izvleci kilogram pare iz generatorja in opazuj, kako raste ploščina pod silo. Nato zamenjaj tlak: najprej napovej, ali bo delo pri $10\,\mathrm{bar}$ dvakrat tolikšno kot pri $5\,\mathrm{bar}$.
+
+:::skica tlacno-delo/para
+opis: Interaktivna skica. Kilogram nasičene pare pri 5 bar izteka iz generatorja v cev s presekom 100 cm² in odriva paro pred seboj s silo 5 kN na poti 37,5 m, kar je 187 kJ dela. Učenec premika čelo pare in izbira tlak 2, 5 ali 10 bar. Stolpca primerjata toploto z upoštevanim tlačnim delom in kolegov račun samo z notranjo energijo.
+:::
+
+Pri $10\,\mathrm{bar}$ je sila dvakrat večja, pot pa skoraj za polovico krajša, zato se tlačno delo poveča le s $187$ na $194\,\mathrm{kJ/kg}$. Kolegov primanjkljaj torej ni posebnost izbranega tlaka: pri 2, 5 in 10 barih mu manjka približno $5\,\mathrm{kW}$.
+
 ### Energijska bilanca odprtega sistema
 
 **Izrek.** Naj bodo v vsakem vstopnem in izstopnem preseku lastnosti toka enakomerne, druge oblike energije (električna v polju, jedrska, površinska) pa zanemarljive. Za energijo $E$ snovi v sistemu velja

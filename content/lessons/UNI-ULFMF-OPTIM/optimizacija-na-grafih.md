@@ -183,7 +183,7 @@ Pot od $s$ do $t$ v rezidualnem omrežju je **povečujoča pot**. Tu je $s \to b
 
 **Dokaz.** (1)⇒(2): povečujoča pot bi pretok povečala. (2)⇒(3): naj bo $S$ množica vozlišč, dosegljivih iz $s$ v rezidualnem omrežju; $t$ ni v njej. Vsaka povezava iz $S$ ven je zasičena, vsaka v $S$ pa ima pretok $0$, sicer bi bilo dosegljivo še kakšno vozlišče. Zato je $|f| = c(S)$. (3)⇒(1): po lemi noben pretok ne preseže $c(S)$. $\square$
 
-Če so kapacitete cela števila, vsaka povečujoča pot doda vsaj $1$, zato se algoritem konča, največji pretok pa ima cele vrednosti na povezavah.
+Če so kapacitete cela števila in začnemo s pretokom $0$, vsaka povečujoča pot doda celo število, vsaj $1$. Algoritem se zato konča, največji pretok, ki ga najde, pa ima na povezavah cele vrednosti.
 
 **8. Povezava s celoštevilskim programiranjem.** Največji pretok je linearni program: spremenljivke so $f(e)$, omejitve pa (i) in (ii). Pri celih kapacitetah ima celoštevilsko optimalno rešitev brez vejitve in omejevanja. Tudi najkrajšo pot z nenegativnimi utežmi lahko zapišemo kot pošiljanje ene enote od $s$ do $t$ z najmanjšo ceno. Graf nam torej prihrani drevo podproblemov.
 
@@ -266,34 +266,11 @@ Kruskal: odseke jemljemo po naraščajoči ceni in izpustimo tiste, ki sklenejo 
 
 Vodarna V oskrbuje mesto M prek razdelilnih postaj A, B, C in D. Največji pretoki cevi v litrih na sekundo so na sliki; črpalke zmorejo vsak pretok do teh mej, izgub ni. (a) Kolikšen je največji pretok v mesto? (b) Dokaži, da večji ni mogoč. (c) Zakupimo lahko povečavo ene same cevi. Katere cevi pridejo v poštev?
 
-:::risba skica
-opis: Usmerjeno vodovodno omrežje. Cevi in kapacitete v litrih na sekundo: V v A 8, V v B 7, B v A 2, A v C 6, A v D 5, B v D 6, C v M 7, D v M 8.
-območje: -0,7; -0,9 .. 8,7; 4,9
-enota: 31
-puščica: 0,22; 2,17 -> 2,38; 3,83
-napis: 1,08; 3,29 | 8 | sredina
-puščica: 0,22; 1,83 -> 2,38; 0,17
-napis: 1,08; 0,71 | 7 | sredina
-puščica: 2,6; 0,28 -> 2,6; 3,72
-napis: 2,24; 2 | 2 | sredina
-puščica: 2,88; 4 -> 5,12; 4
-napis: 4; 4,36 | 6 | sredina
-puščica: 2,76; 3,77 -> 5,24; 0,23
-napis: 4,29; 2,21 | 5 | sredina
-puščica: 2,88; 0 -> 5,12; 0
-napis: 4; -0,36 | 6 | sredina
-puščica: 5,62; 3,83 -> 7,78; 2,17
-napis: 6,92; 3,29 | 7 | sredina
-puščica: 5,62; 0,17 -> 7,78; 1,83
-napis: 6,92; 0,71 | 8 | sredina
-točka: 0; 2 | V | levo
-točka: 2,6; 4 | A | nad
-točka: 2,6; 0 | B | pod
-točka: 5,4; 4 | C | nad
-točka: 5,4; 0 | D | pod
-točka: 8; 2 | M | desno
-podnapis: Kapacitete cevi v L/s
+:::skica vodovod-prerez/pretok
+opis: Interaktivna skica vodovoda. Cevi in kapacitete v litrih na sekundo: V v A 8, V v B 7, B v A 2, A v C 6, A v D 5, B v D 6, C v M 7, D v M 8. Na začetku po ceveh ne teče nič. Učenec izbira postaje na poti od V do M, tudi proti smeri cevi, v kateri že teče voda, in pošilja vodo. Ko poti ni več, se pokaže prerez.
 :::
+
+V skici najprej pošlji vodo po poti V–A–D–M, nato išči naprej, dokler gre. Opazuj trenutek, ko poti v smeri cevi zmanjka, pretok pa še ni največji. Šele nato preberi rešitev.
 
 **Podatki:** kapacitete VA $8$, VB $7$, BA $2$, AC $6$, AD $5$, BD $6$, CM $7$, DM $8$ (L/s)
 **Iščemo:** največji pretok, najmanjši prerez, cevi, katerih povečava pomaga
