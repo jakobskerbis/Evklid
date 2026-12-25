@@ -4696,6 +4696,24 @@
    "h": "ac8fcb861bc3",
    "o": "D"
   },
+  "UNI-ULBF-ASTAT/analiza-variance#p1": {
+   "h": "988e1c552c96",
+   "o": "I",
+   "r": "ne pove, kaj so A, B in C (skupine iz primera v lekciji)"
+  },
+  "UNI-ULBF-BBIOKEM/presnova-lipidov#p0": {
+   "h": "028116b70045",
+   "o": "D",
+   "r": "primerjava količin in medved nista vprašana",
+   "k": [
+    "Iz dihalne verige",
+    "NADH in $\\mathrm{FADH_2}$ oddata elektrone kisiku in nastane voda"
+   ]
+  },
+  "UNI-ULBF-BBIOKEM/presnova-lipidov#p1": {
+   "h": "30e3916dad5c",
+   "o": "D"
+  },
   "UNI-ULBF-BBIOL/osnove-ekologije#p0": {
    "h": "fa3279237941",
    "o": "I",
@@ -4752,6 +4770,34 @@
   "UNI-ULBF-DRACPRAK/osnove-programiranja#p1": {
    "h": "d733159c4bfc",
    "o": "D"
+  },
+  "UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#p0": {
+   "h": "815ad1c57b07",
+   "o": "I",
+   "r": "ne pove, kateri izrek je mišljen"
+  },
+  "UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#p1": {
+   "h": "a5f4054eb41b",
+   "o": "I",
+   "r": "sklic na regulacijsko zanko iz lekcije"
+  },
+  "UNI-ULFE-MERITVE/merjenje-moci-in-energije#p0": {
+   "h": "b7b60d933fff",
+   "o": "D",
+   "r": "ampermeter ni vprašan",
+   "k": [
+    "Tokovna veja je že zdaj preobremenjena, na nižjem območju bi jo poškodoval",
+    "Majhen odklon ne pomeni majhnega toka"
+   ]
+  },
+  "UNI-ULFE-MERITVE/merjenje-moci-in-energije#p1": {
+   "h": "619c0371163b",
+   "o": "D",
+   "r": "simetrično breme ni vprašano",
+   "k": [
+    "Po N teče tok, torej $i_1 + i_2 + i_3 \\neq 0$ in dokaz odpove",
+    "Vodniki so štirje, izrek zato zahteva tri vatmetre"
+   ]
   },
   "UNI-ULFE-MERITVE/merjenje-upornosti-in-impedance#p0": {
    "h": "5831ea22e37a",
@@ -4860,6 +4906,19 @@
   "UNI-ULFKKT-BIOLKEM/aminokisline-in-proteini#p1": {
    "h": "42d8075baf32",
    "o": "D"
+  },
+  "UNI-ULFKKT-BIOLKEM/bioenergetika#p0": {
+   "h": "8b286eea61eb",
+   "o": "D"
+  },
+  "UNI-ULFKKT-BIOLKEM/bioenergetika#p1": {
+   "h": "e2b059e1a349",
+   "o": "D",
+   "r": "segrevanje in izkoristek energije nista vprašana",
+   "k": [
+    "Ne v merljivi količini",
+    "Vsota velja za skupno reakcijo, te pa tukaj ni, ker prenosa fosfata na glukozo nihče ne izvede"
+   ]
   },
   "UNI-ULFKKT-BIOLKEM/encimska-kinetika#p1": {
    "h": "65a11da844b1",
@@ -4982,6 +5041,34 @@
    "h": "39cc270defb4",
    "o": "D"
   },
+  "UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#p0": {
+   "h": "e9215286425a",
+   "o": "D",
+   "r": "okolica ni vprašana",
+   "k": [
+    "Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije",
+    "Poiščemo reverzibilno pot med istima stanjema: izotermno razširjanje s $\\Delta S = nR\\ln(V_2/V_1) > 0$"
+   ]
+  },
+  "UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#p1": {
+   "h": "fafff29a78c8",
+   "o": "I",
+   "r": "drugi pojem (praksa v elektrarnah) ni vprašan, ostane en sam"
+  },
+  "UNI-ULFKKT-FIZKEM/fazna-ravnotezja#p0": {
+   "h": "2abda45f0e06",
+   "o": "I",
+   "r": "drugi pojem (večina snovi) ni vprašan, ostane en sam"
+  },
+  "UNI-ULFKKT-FIZKEM/fazna-ravnotezja#p1": {
+   "h": "9873b3ef0c16",
+   "o": "D"
+  },
+  "UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#p0": {
+   "h": "e0e93368bfa8",
+   "o": "I",
+   "r": "ne pove, da gre za beljakovino iz lekcije"
+  },
   "UNI-ULFKKT-KEMIJA/kemijsko-ravnotezje#p0": {
    "h": "353ceba79e18",
    "o": "D"
@@ -5014,8 +5101,16 @@
    "h": "e5c183c4ef61",
    "o": "D"
   },
+  "UNI-ULFKKT-KI1/tlacne-izgube-v-ceveh#p1": {
+   "h": "3f5a28b7bc9d",
+   "o": "D"
+  },
   "UNI-ULFKKT-KI1/viskoznost-in-reynoldsovo-stevilo#p1": {
    "h": "fda62ece25bd",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#p0": {
+   "h": "1fc3c41ddd10",
    "o": "D"
   },
   "UNI-ULFKKT-KI2/prevod-toplote#p0": {
@@ -5241,6 +5336,33 @@
    "h": "e6874874e54e",
    "o": "D"
   },
+  "UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#p0": {
+   "h": "2bb9c55f88ef",
+   "o": "D",
+   "r": "predznak uteži ni vprašan",
+   "k": [
+    "Konstanto $1$. Vsota vseh $L_i(x)$ je interpolacijski polinom za podatke $y_i = 1$",
+    "Te podatke interpolira tudi konstanta $1$ in po izreku je interpolacijski polinom en sam"
+   ]
+  },
+  "UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#p1": {
+   "h": "c06b2d2e0f01",
+   "o": "D",
+   "r": "kakovost modela ni vprašana",
+   "k": [
+    "$S = 0$. Skozi dve točki gre premica točno, zato sta oba ostanka nič",
+    "Interpolacija je mejni primer aproksimacije, ko ima model toliko koeficientov, kot je točk"
+   ]
+  },
+  "UNI-ULFKKT-NUMVAR/numericno-integriranje#p1": {
+   "h": "4a648d9c6f78",
+   "o": "D",
+   "r": "splošno pravilo ni vprašano",
+   "k": [
+    "Šest odčitkov pomeni pet pasov, liho število, pasov pa ne moreš razdeliti v pare",
+    "Na prvih štirih pasovih uporabi Simpsonovo pravilo, zadnjega dodaj s trapeznim"
+   ]
+  },
   "UNI-ULFKKT-NUMVAR/resevanje-nelinearnih-enacb#p1": {
    "h": "00c2bdb9b59b",
    "o": "D"
@@ -5308,6 +5430,19 @@
     "Spojina je nearomatski dien"
    ]
   },
+  "UNI-ULFKKT-ORG2/alkoholi-etri-in-amini#p0": {
+   "h": "5147be2993ca",
+   "o": "D"
+  },
+  "UNI-ULFKKT-ORG2/karboksilne-kisline-in-derivati#p0": {
+   "h": "a5b7efd13e79",
+   "o": "I",
+   "r": "sklic na vrsto reaktivnosti iz lekcije"
+  },
+  "UNI-ULFKKT-ORG2/karboksilne-kisline-in-derivati#p1": {
+   "h": "a8a545bb48c3",
+   "o": "D"
+  },
   "UNI-ULFKKT-ORG2/karbonilne-spojine#p1": {
    "h": "2003e3a612ef",
    "o": "D"
@@ -5327,6 +5462,10 @@
   },
   "UNI-ULFKKT-STATVAR/cenilke#p1": {
    "h": "d3ca6331008d",
+   "o": "D"
+  },
+  "UNI-ULFKKT-STATVAR/limitni-izreki#p1": {
+   "h": "19e9640d3202",
    "o": "D"
   },
   "UNI-ULFKKT-STATVAR/slucajne-spremenljivke-in-porazdelitve#p1": {
@@ -5559,6 +5698,34 @@
    "h": "442f23f1db05",
    "o": "D"
   },
+  "UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#p0": {
+   "h": "fa0268036c71",
+   "o": "I",
+   "r": "sklic na podjetji in sistem iz lekcije"
+  },
+  "UNI-ULFS-ANDE/sistemi-diferencialnih-enacb#p2": {
+   "h": "1eff4b800e0d",
+   "o": "I",
+   "r": "ne poda sistema enačb"
+  },
+  "UNI-ULFS-INTFOUR/fourierova-transformacija#p0": {
+   "h": "b20511a57d69",
+   "o": "D",
+   "r": "cena hitrejšega prenosa ni vprašana",
+   "k": [
+    "Pas se podvoji, saj je produkt trajanja in prve ničle stalen",
+    "$F(0)$ se razpolovi: enaka je ploščini sunka $\\int f\\,dt$"
+   ]
+  },
+  "UNI-ULFS-INTFOUR/fourierova-transformacija#p1": {
+   "h": "46663985c2cb",
+   "o": "D",
+   "r": "obnova signala ni vprašana",
+   "k": [
+    "Ne. Zakasnitev pomnoži $F$ s številom absolutne vrednosti $1$, obrat predznaka z $-1$",
+    "$|F(\\omega)|^2$ ostane isti pri vsaki frekvenci"
+   ]
+  },
   "UNI-ULFS-INTFOUR/laplaceova-transformacija#p0": {
    "h": "96db78b1351b",
    "o": "I",
@@ -5568,8 +5735,27 @@
    "h": "bbbd814d7fb3",
    "o": "D"
   },
+  "UNI-ULFS-INTFOUR/potencne-in-fourierove-vrste#p0": {
+   "h": "a321d9324196",
+   "o": "I",
+   "r": "ne pove, kateri izrek je mišljen"
+  },
+  "UNI-ULFS-INTFOUR/potencne-in-fourierove-vrste#p1": {
+   "h": "be3f69eac183",
+   "o": "I",
+   "r": "sklic na izrek v 3. koraku lekcije"
+  },
   "UNI-ULFS-LAVA/gradient-divergenca-in-rotor#p1": {
    "h": "a89190b2fc00",
+   "o": "D"
+  },
+  "UNI-ULFS-LAVA/krivuljni-in-ploskovni-integrali#p0": {
+   "h": "dcc5dcb33260",
+   "o": "I",
+   "r": "sklic na pot in silo olja iz lekcije"
+  },
+  "UNI-ULFS-LAVA/krivuljni-in-ploskovni-integrali#p1": {
+   "h": "e3a26a50e1e3",
    "o": "D"
   },
   "UNI-ULFS-NTEHRIS/pravokotne-projekcije#p1": {
