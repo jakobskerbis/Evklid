@@ -135,13 +135,13 @@ puščica: 172; 120 -> 205; 120
 pravokotnik: 205; 98 .. 283; 142 | zelena
 napis: 244; 120 | ločevanje
 puščica: 283; 120 -> 342; 120
-napis: 320; 134 | produkt
+napis: 321; 134 | produkt
 črta: 244; 98 -> 244; 55 -> 60; 55
 puščica: 60; 55 -> 60; 112
 napis: 105; 68 | recikel
 puščica: 185; 55 -> 185; 6
 napis: 193; 16 | izpust | desno
-črta: 34; 32 -> 294; 32 -> 294; 160 -> 34; 160 -> 34; 32 | siva črtkano
+črta: 34; 32 -> 291; 32 -> 291; 160 -> 34; 160 -> 34; 32 | siva črtkano
 napis: 164; 174 | meja celotnega procesa
 :::
 
@@ -379,7 +379,7 @@ Kje analogija odpove: denar lahko natisnejo, mase pa brez jedrskih reakcij ni mo
 
 **Tehniška varnost.** V delavnici izhlapeva topilo s tokom $\dot m_g$, prezračevanje dovaja čist zrak s prostorninskim tokom $\dot V$. Če je zrak v prostoru dobro premešan, je v stacionarnem stanju koncentracija hlapov $c = \dot m_g/\dot V$. Prostornina prostora vanjo ne vstopa; vpliva le na to, kako hitro se to stanje vzpostavi. Ob viru je koncentracija lahko precej višja od povprečne, zato hlape po možnosti zajamemo že pri viru.
 
-**Biotehnologija.** V kemostatu s prostornino $V$ in pretokom $\dot V$ celice rastejo s specifično hitrostjo $\mu$. Če je dotok sterilen, vsebina premešana in odmiranje zanemarljivo, je bilanca biomase s koncentracijo $c_X$ v stacionarnem stanju $0 = -\dot Vc_X + \mu c_XV$. Od tod $\mu = \dot V/V$: hitrost rasti celic nastavimo kar s črpalko. Če pretok preseže največjo hitrost rasti, se celice izperejo.
+**Biotehnologija.** V kemostatu s prostornino $V$ in pretokom $\dot V$ celice rastejo s specifično hitrostjo $\mu$. Če je dotok sterilen, vsebina premešana in odmiranje zanemarljivo, je bilanca biomase s koncentracijo $c_X$ v stacionarnem stanju $0 = -\dot Vc_X + \mu c_XV$. Od tod $\mu = \dot V/V$: hitrost rasti celic nastavimo kar s črpalko. Če razmerje $\dot V/V$ preseže največjo specifično hitrost rasti, se celice izperejo.
 
 **Inženirstvo materialov.** Talilec meša odpadno medenino s čistim bakrom, da zadene predpisani delež cinka. Zlitina je zmes tokov po pravilu vzvoda; popraviti mora še za cink, ki med taljenjem delno izhlapi. Nečistoče, ki jih pri taljenju ne odstranimo, se z večkratnim recikliranjem kopičijo, zato odpadku dodajajo primarno kovino.
 

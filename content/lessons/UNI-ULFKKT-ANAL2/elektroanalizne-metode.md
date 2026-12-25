@@ -7,11 +7,11 @@ avtor: AI
 
 Uganka za začetek. Stekleno elektrodo za pH in referenčno elektrodo potopimo v pufer s $\mathrm{pH} = 4$. Par bi moral dati okoli $177\,\mathrm{mV}$. Namesto pH-metra vzamemo soliden ročni multimeter z notranjo upornostjo $10\,\mathrm{M\Omega}$ in odčitamo $8\,\mathrm{mV}$. Zamenjamo pufer, očistimo priključke, vzamemo drug multimeter istega tipa: spet $8\,\mathrm{mV}$. Elektroda je brezhibna, multimeter tudi. Kam je izginilo $95\,\%$ napetosti? Preden bereš naprej, poskusi odgovoriti z Ohmovim zakonom. Namig: steklena membrana ima upornost okoli $200\,\mathrm{M\Omega}$.
 
-Kdor uganko reši, razume, zakaj je v pH-metru poseben ojačevalnik. Enako merilno verigo najdeš v elektrarni, kjer v napajalni vodi parnega kotla iščejo sled natrija, preden ta poškoduje turbino, v bolnišnici, kjer izmerijo natrij in kalij v krvi, in v laboratoriju za pitno vodo, kjer določajo fluorid. Pri vseh signal ni svetloba kot pri spektrometriji, ampak nekaj milivoltov.
+Kdor uganko reši, razume, zakaj je v pH-metru poseben ojačevalnik. Enako merilno verigo najdeš v elektrarni, kjer v napajalni vodi parnega kotla iščejo sled natrija, preden ta poškoduje turbino, v bolnišnici, kjer izmerijo natrij in kalij v krvi, in v laboratoriju za pitno vodo, kjer določajo fluorid. Pri vseh signal ni svetloba kot pri spektrometriji, ampak napetost, od nekaj milivoltov do nekaj sto milivoltov.
 
 ## Razlaga
 
-Metodo sestavimo iz majhnih blokov. Za vsakim je vrstica **Preizkus**, s katero preveriš, ali blok drži.
+Metodo sestavimo iz majhnih blokov. Večina se konča z vrstico **Preizkus**, s katero preveriš, ali blok drži.
 
 ### Blok 1: kaj sploh merimo
 

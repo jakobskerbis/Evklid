@@ -392,7 +392,8 @@ točka: 3; 0
 točka: 3; 1
 točka: 4; 0
 točka: 3; 2 | (3, 2) | desno | oranžna
-točka: 1,5; 4,5 | (1,5; 4,5) | nad desno | rdeča
+točka: 1,5; 4,5
+napis: 2,95; 4,5 | (1,5; 4,5) | sredina | rdeča
 podnapis: Po vejitvi: levo x ≤ 1, desno x ≥ 2, v pasu med njima ni celih točk
 :::
 

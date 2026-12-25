@@ -25,7 +25,7 @@ Za zaprt sistem, ki miruje, je $Q + W = \Delta U$. Pri odprtem se spremenita dve
 Druge točke kolega ni upošteval.
 
 :::risba skica
-opis: Odprt sistem s stacionarnim tokom. V škatlo z leve vstopa masni tok s tlakom p₁, hitrostjo v₁, višino z₁ in entalpijo h₁, desno izstopa z vrednostmi p₂, v₂, z₂, h₂. Od spodaj v sistem vstopa toplotni tok, od zgoraj tehnična moč po gredi. Črtkana črta je meja sistema.
+opis: Odprt sistem s stacionarnim tokom. V škatlo z leve vstopa masni tok z entalpijo h₁, hitrostjo v₁ in višino z₁, desno izstopa z vrednostmi h₂, v₂, z₂. Od spodaj v sistem vstopa toplotni tok, od zgoraj tehnična moč po gredi. Črtkana črta je meja sistema.
 območje: 0; 0 .. 330; 200
 pravokotnik: 118; 65 .. 212; 135 | modra
 napis: 165; 108 | odprt
@@ -82,10 +82,10 @@ Primerjaj stari in novi zapis:
 | | Zaprt | Odprt |
 |---|---|---|
 | veličina | $\Delta U$ | $\dot m\,\Delta h$ |
-| $\Delta$ | konec − začetek | izstop − vstop |
+| primerja | čas | kraj |
 | delo | vse | tehnično |
 
-Prvi stolpec velja za mirujoč sistem ($Q + W = \Delta U$), drugi za stacionaren tok z zanemarljivima spremembama kinetične in potencialne energije ($\dot Q + \dot W_t = \dot m\,\Delta h$).
+Prvi stolpec velja za mirujoč sistem ($Q + W = \Delta U$), drugi za stacionaren tok z zanemarljivima spremembama kinetične in potencialne energije ($\dot Q + \dot W_t = \dot m\,\Delta h$). V prvem $\Delta$ pomeni konec minus začetek (dva trenutka), v drugem izstop minus vstop (dve mesti).
 
 Entalpijo si srečal že pri zaprtem sistemu: pri stalnem tlaku in samo prostorninskem delu je $Q = \Delta H$. Oznaka je ista, razlog drugačen. Tam mora biti tlak stalen, v odprtem sistemu pa ne: entalpija v bilanci nastopa zaradi tlačnega dela na vstopu in izstopu, tudi kadar je $p_1 \neq p_2$.
 
@@ -187,7 +187,7 @@ $\Phi = \dot m_1c_p(T_1 - T_2) = \dot m_hc_p\,\Delta T_h$
 
 V živilskem obratu paradižnikovo kašo segrevajo z neposrednim vbrizgom pare. Dotok je $2000\,\mathrm{kg/h}$ kaše pri $20\,^\circ\mathrm{C}$ s $6{,}0\,\%$ suhe snovi, para je nasičena pri $3\,\mathrm{bar}$ ($h_p = 2724{,}9\,\mathrm{kJ/kg}$) in se v kaši vsa utekočini. Izstop naj ima $85\,^\circ\mathrm{C}$. Mešalnik je izoliran, entalpijo mešanja zanemari. Koliko pare je potrebno in kolikšen je končni delež suhe snovi?
 
-**Podatki:** $\dot m_k = 2000\,\mathrm{kg/h}$, $w_k = 0{,}060$, $c_{p,k} = 3{,}9\,\mathrm{kJ/(kg\,K)}$, $T_1 = 20\,^\circ\mathrm{C}$, $T_2 = 85\,^\circ\mathrm{C}$, $h_p = 2724{,}9\,\mathrm{kJ/kg}$, voda pri $85\,^\circ\mathrm{C}$: $h_v = 356{,}0\,\mathrm{kJ/kg}$ (parne tabele)
+**Podatki:** $\dot m_k = 2000\,\mathrm{kg/h}$, $w_k = 0{,}060$, $c_{p,k} = 4{,}0\,\mathrm{kJ/(kg\,K)}$, $T_1 = 20\,^\circ\mathrm{C}$, $T_2 = 85\,^\circ\mathrm{C}$, $h_p = 2724{,}9\,\mathrm{kJ/kg}$, voda pri $85\,^\circ\mathrm{C}$: $h_v = 356{,}0\,\mathrm{kJ/kg}$ (parne tabele)
 **Iščemo:** tok pare $\dot m_p$, končni delež $w$
 
 :::formula
@@ -197,17 +197,17 @@ $\dot m_kc_{p,k}(T_2 - T_1) = \dot m_p(h_p - h_v)$, $w = \dfrac{\dot m_kw_k}{\do
 **Rešitev:**
 
 1. Adiabatno mešanje: kar kaša prejme, para odda. Para se utekoči in ohladi do $85\,^\circ\mathrm{C}$, zato kilogram odda $2724{,}9 - 356{,}0 = 2368{,}9\,\mathrm{kJ}$. Obe entalpiji sta iz istih tabel, torej z isto referenco.
-2. Kaša potrebuje $2000 \cdot 3{,}9 \cdot 65 = 507\,000\,\mathrm{kJ/h}$.
+2. Kaša potrebuje $2000 \cdot 4{,}0 \cdot 65 = 520\,000\,\mathrm{kJ/h}$.
 3. Para:
-   $$\dot m_p = \frac{507\,000}{2368{,}9}\,\mathrm{kg/h} \approx 214\,\mathrm{kg/h}$$
-4. Snovna bilanca suhe snovi: $w = 120/2214 \approx 0{,}054$.
-5. Odgovor: potrebujejo približno $214\,\mathrm{kg/h}$ pare, kaša pa se razredči s $6{,}0\,\%$ na $5{,}4\,\%$ suhe snovi. To vodo je treba pozneje izpariti ali jo upoštevati v recepturi.
+   $$\dot m_p = \frac{520\,000}{2368{,}9}\,\mathrm{kg/h} \approx 220\,\mathrm{kg/h}$$
+4. Snovna bilanca suhe snovi: $w = 120/2220 \approx 0{,}054$.
+5. Odgovor: potrebujejo približno $220\,\mathrm{kg/h}$ pare, kaša pa se razredči s $6{,}0\,\%$ na $5{,}4\,\%$ suhe snovi. To vodo je treba pozneje izpariti ali jo upoštevati v recepturi.
 
 ### Primer 3 (težji)
 
-V parno turbino priteka $12{,}0\,\mathrm{kg/s}$ pare pri $40\,\mathrm{bar}$ in $400\,^\circ\mathrm{C}$ ($h_1 = 3214{,}5\,\mathrm{kJ/kg}$) s hitrostjo $50\,\mathrm{m/s}$. Izteka mokra para pri $0{,}10\,\mathrm{bar}$ s suhostjo $0{,}90$ (masni delež nasičene pare) in hitrostjo $150\,\mathrm{m/s}$. Pri tem tlaku ima vrela voda $h' = 191{,}8\,\mathrm{kJ/kg}$, izparilna entalpija je $\Delta h_\mathrm{izp} = 2392{,}1\,\mathrm{kJ/kg}$. Ohišje oddaja okolici $120\,\mathrm{kW}$ toplote. Višinsko razliko zanemari. a) Kolikšno moč daje gred? b) V kondenzatorju se para pri istem tlaku vsa utekočini do vrele vode. Koliko hladilne vode potrebujemo, če se sme segreti za $10\,\mathrm{K}$? Kinetično energijo pri b) zanemari.
+V parno turbino priteka $12{,}0\,\mathrm{kg/s}$ pare pri $40\,\mathrm{bar}$ in $400\,^\circ\mathrm{C}$ ($h_1 = 3214{,}4\,\mathrm{kJ/kg}$) s hitrostjo $50\,\mathrm{m/s}$. Izteka mokra para pri $0{,}10\,\mathrm{bar}$ s suhostjo $0{,}90$ (masni delež nasičene pare) in hitrostjo $150\,\mathrm{m/s}$. Pri tem tlaku ima vrela voda $h' = 191{,}8\,\mathrm{kJ/kg}$, izparilna entalpija je $\Delta h_\mathrm{izp} = 2392{,}1\,\mathrm{kJ/kg}$. Ohišje oddaja okolici $120\,\mathrm{kW}$ toplote. Višinsko razliko zanemari. a) Kolikšno moč daje gred? b) V kondenzatorju se para pri istem tlaku vsa utekočini do vrele vode. Koliko hladilne vode potrebujemo, če se sme segreti za $10\,\mathrm{K}$? Kinetično energijo pri b) zanemari.
 
-**Podatki:** $\dot m = 12{,}0\,\mathrm{kg/s}$, $h_1 = 3214{,}5\,\mathrm{kJ/kg}$, $v_1 = 50\,\mathrm{m/s}$, $v_2 = 150\,\mathrm{m/s}$, $x = 0{,}90$, $h' = 191{,}8\,\mathrm{kJ/kg}$, $\Delta h_\mathrm{izp} = 2392{,}1\,\mathrm{kJ/kg}$, $\dot Q = -120\,\mathrm{kW}$, $\Delta T_h = 10\,\mathrm{K}$, $c_p = 4{,}19\,\mathrm{kJ/(kg\,K)}$
+**Podatki:** $\dot m = 12{,}0\,\mathrm{kg/s}$, $h_1 = 3214{,}4\,\mathrm{kJ/kg}$, $v_1 = 50\,\mathrm{m/s}$, $v_2 = 150\,\mathrm{m/s}$, $x = 0{,}90$, $h' = 191{,}8\,\mathrm{kJ/kg}$, $\Delta h_\mathrm{izp} = 2392{,}1\,\mathrm{kJ/kg}$, $\dot Q = -120\,\mathrm{kW}$, $\Delta T_h = 10\,\mathrm{K}$, $c_p = 4{,}19\,\mathrm{kJ/(kg\,K)}$
 **Iščemo:** tehnično moč $\dot W_t$, tok hladilne vode $\dot m_h$
 
 :::formula
@@ -218,11 +218,11 @@ $\dot Q + \dot W_t = \dot m\left[h_2 - h_1 + \dfrac{v_2^2 - v_1^2}{2}\right]$, $
 
 1. Izstopna entalpija je utežena po masi obeh faz:
    $$h_2 = 191{,}8 + 0{,}90 \cdot 2392{,}1 \approx 2344{,}7\,\mathrm{kJ/kg}$$
-2. Sprememba entalpije: $2344{,}7 - 3214{,}5 = -869{,}8\,\mathrm{kJ/kg}$.
+2. Sprememba entalpije: $2344{,}7 - 3214{,}4 = -869{,}7\,\mathrm{kJ/kg}$.
 3. Sprememba kinetične energije: $(150^2 - 50^2)/2 = 10\,000\,\mathrm{J/kg}$, torej $+10{,}0\,\mathrm{kJ/kg}$.
 4. Desna stran bilance:
-   $$12{,}0 \cdot (-869{,}8 + 10{,}0)\,\mathrm{kW} \approx -10\,318\,\mathrm{kW}$$
-5. Tehnična moč: $\dot W_t = -10\,318 + 120 = -10\,198\,\mathrm{kW}$. Negativen predznak pomeni, da turbina moč *odda*.
+   $$12{,}0 \cdot (-869{,}7 + 10{,}0)\,\mathrm{kW} \approx -10\,316\,\mathrm{kW}$$
+5. Tehnična moč: $\dot W_t = -10\,316 + 120 = -10\,196\,\mathrm{kW}$. Negativen predznak pomeni, da turbina moč *odda*.
 6. b) Kondenzator, meja okoli pare: $\dot Q = 12{,}0 \cdot (191{,}8 - 2344{,}7) \approx -25\,835\,\mathrm{kW}$.
 7. Hladilna voda:
    $$\dot m_h = \frac{25\,835}{4{,}19 \cdot 10}\,\mathrm{kg/s} \approx 617\,\mathrm{kg/s}$$
@@ -232,7 +232,7 @@ $\dot Q + \dot W_t = \dot m\left[h_2 - h_1 + \dfrac{v_2^2 - v_1^2}{2}\right]$, $
 
 Pri polkontinuirnem litju aluminija priteka $0{,}50\,\mathrm{kg/s}$ taline pri $700\,^\circ\mathrm{C}$, palica zapušča hlajeno območje pri $100\,^\circ\mathrm{C}$. Aluminij se strjuje pri $660\,^\circ\mathrm{C}$. Hladilna voda se segreje za $20\,\mathrm{K}$, ne izpareva, druge izgube zanemari. Obravnavaj ustaljeno litje. Koliko vode potrebujemo?
 
-**Podatki:** $\dot m = 0{,}50\,\mathrm{kg/s}$, $c_{p,l} = 1{,}18\,\mathrm{kJ/(kg\,K)}$ (talina), $c_{p,s} = 1{,}03\,\mathrm{kJ/(kg\,K)}$ (povprečje za trdno), $\Delta h_\mathrm{tal} = 397\,\mathrm{kJ/kg}$, voda $c_p = 4{,}19\,\mathrm{kJ/(kg\,K)}$, $\Delta T_h = 20\,\mathrm{K}$
+**Podatki:** $\dot m = 0{,}50\,\mathrm{kg/s}$, $c_{p,l} = 1{,}18\,\mathrm{kJ/(kg\,K)}$ (talina), $c_{p,s} = 1{,}07\,\mathrm{kJ/(kg\,K)}$ (povprečje za trdno), $\Delta h_\mathrm{tal} = 397\,\mathrm{kJ/kg}$, voda $c_p = 4{,}19\,\mathrm{kJ/(kg\,K)}$, $\Delta T_h = 20\,\mathrm{K}$
 **Iščemo:** tok hladilne vode $\dot m_h$
 
 :::formula
@@ -243,13 +243,13 @@ $-\Delta h = c_{p,l}(T_1 - T_t) + \Delta h_\mathrm{tal} + c_{p,s}(T_t - T_2)$, $
 
 1. Pot izberemo skozi tališče. Hlajenje taline: $1{,}18 \cdot 40 = 47{,}2\,\mathrm{kJ/kg}$.
 2. Strjevanje odda $397\,\mathrm{kJ/kg}$.
-3. Hlajenje trdnega: $1{,}03 \cdot 560 = 576{,}8\,\mathrm{kJ/kg}$.
+3. Hlajenje trdnega: $1{,}07 \cdot 560 = 599{,}2\,\mathrm{kJ/kg}$.
 4. Zdaj ti: izračunaj oddani toplotni tok in tok vode.
 
 :::premisli
 Kolikšen je $\dot m_h$? Kolikšen del toplote bi izpustil, če bi pozabil na strjevanje?
 ---
-Skupaj $47{,}2 + 397 + 576{,}8 = 1021\,\mathrm{kJ/kg}$, toplotni tok $0{,}50 \cdot 1021 \approx 510{,}5\,\mathrm{kW}$. Vode je $510{,}5/(4{,}19 \cdot 20) \approx 6{,}1\,\mathrm{kg/s}$. Strjevanje prispeva $397/1021 \approx 39\,\%$; brez njega bi bilo hlajenje močno poddimenzionirano.
+Skupaj $47{,}2 + 397 + 599{,}2 \approx 1043\,\mathrm{kJ/kg}$, toplotni tok $0{,}50 \cdot 1043{,}4 = 521{,}7\,\mathrm{kW}$. Vode je $521{,}7/(4{,}19 \cdot 20) \approx 6{,}2\,\mathrm{kg/s}$. Strjevanje prispeva $397/1043 \approx 38\,\%$; brez njega bi bilo hlajenje močno poddimenzionirano.
 :::
 
 ## Pogoste napake
@@ -293,19 +293,19 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-V kontinuirni fermentor priteka $1000\,\mathrm{kg/h}$ raztopine glukoze pri $20\,^\circ\mathrm{C}$. Pri $32\,^\circ\mathrm{C}$ reagira $135\,\mathrm{kg/h}$ glukoze ($M = 180{,}16\,\mathrm{g/mol}$) po enačbi $\mathrm{C_6H_{12}O_6} \to 2\,\mathrm{C_2H_5OH} + 2\,\mathrm{CO_2}$. Tvorbene entalpije pri $25\,^\circ\mathrm{C}$ so v $\mathrm{kJ/mol}$: glukoza(s) $-1273{,}3$; etanol(l) $-277{,}6$; $\mathrm{CO_2}$(g) $-393{,}5$. Mešalo oddaja vsebini $2{,}0\,\mathrm{kW}$. Specifična toplotna kapaciteta dotoka je $4{,}0\,\mathrm{kJ/(kg\,K)}$, vsi iztoki imajo $32\,^\circ\mathrm{C}$. Zanemari rast biomase, izhlapevanje, entalpije raztapljanja, izgube skozi stene in odvisnost reakcijske entalpije od temperature. Kolikšno hladilno moč potrebuje fermentor? Kolikšna bi bila pri enaki hitrosti reakcije v šaržnem fermentorju pri stalnih $32\,^\circ\mathrm{C}$? Do katere temperature bi se kontinuirni dotok v ustaljenem stanju segrel brez hlajenja, če bi kvasovke delale enako?
+V kontinuirni fermentor priteka $1000\,\mathrm{kg/h}$ raztopine glukoze pri $20\,^\circ\mathrm{C}$. Pri $32\,^\circ\mathrm{C}$ reagira $135\,\mathrm{kg/h}$ glukoze ($M = 180{,}16\,\mathrm{g/mol}$) po enačbi $\mathrm{C_6H_{12}O_6} \to 2\,\mathrm{C_2H_5OH} + 2\,\mathrm{CO_2}$. Tvorbene entalpije pri $25\,^\circ\mathrm{C}$ so v $\mathrm{kJ/mol}$: glukoza(aq) $-1262{,}2$; etanol(aq) $-288{,}3$; $\mathrm{CO_2}$(g) $-393{,}5$. Mešalo oddaja vsebini $2{,}0\,\mathrm{kW}$. Specifična toplotna kapaciteta dotoka je $3{,}8\,\mathrm{kJ/(kg\,K)}$, vsi iztoki imajo $32\,^\circ\mathrm{C}$. Zanemari rast biomase, izhlapevanje, izgube skozi stene in odvisnost reakcijske entalpije od temperature. Kolikšno hladilno moč potrebuje fermentor? Kolikšna bi bila pri enaki hitrosti reakcije v šaržnem fermentorju pri stalnih $32\,^\circ\mathrm{C}$? Do katere temperature bi se kontinuirni dotok v ustaljenem stanju segrel brez hlajenja, če bi kvasovke delale enako?
 
 **Rešitev:**
 
 1. Reakcijska entalpija:
-   $$\Delta_\mathrm{r}H = 2 \cdot (-277{,}6) + 2 \cdot (-393{,}5) + 1273{,}3 = -68{,}9\,\mathrm{kJ/mol}$$
-2. Doseg: $\dot\xi = 135/180{,}16 \approx 0{,}7493\,\mathrm{kmol/h}$. Reakcija sprošča $0{,}7493 \cdot 68\,900/3600 \approx 14{,}34\,\mathrm{kW}$.
-3. Izberemo pot: dotok najprej segrejemo na $32\,^\circ\mathrm{C}$, nato reagira pri tej temperaturi. Segrevanje porabi $1000 \cdot 4{,}0 \cdot 12/3600 \approx 13{,}33\,\mathrm{kW}$.
-4. Bilanca $\dot Q + \dot W_t = 13{,}33 - 14{,}34$ z $\dot W_t = 2{,}0\,\mathrm{kW}$ da
-   $$\dot Q = 13{,}33 - 14{,}34 - 2{,}0 \approx -3{,}0\,\mathrm{kW}$$
-5. Šaržno ni hladnega dotoka, ki bi porabljal toploto. Odvajati je treba reakcijsko toploto in moč mešala: $14{,}34 + 2{,}0 \approx 16{,}3\,\mathrm{kW}$. (Pri stalnem tlaku nastali $\mathrm{CO_2}$ odriva okolico, zato tudi tu računamo z entalpijo.)
-6. Brez hlajenja se ves presežek porabi za segrevanje dotoka: $\Delta T = 16{,}34 \cdot 3600/(1000 \cdot 4{,}0) \approx 14{,}7\,\mathrm{K}$, torej približno do $34{,}7\,^\circ\mathrm{C}$. Toplotna kapaciteta produktov je pri tem ocenjena s kapaciteto dotoka.
-7. Odgovor: kontinuirni fermentor potrebuje približno $3\,\mathrm{kW}$ hlajenja, šaržni pri enaki hitrosti reakcije približno $16\,\mathrm{kW}$. Največ hlajenja v kontinuirnem opravi hladen dotok; hlajenje je še vedno potrebno, da ostane temperatura pri $32\,^\circ\mathrm{C}$.
+   $$\Delta_\mathrm{r}H = 2 \cdot (-288{,}3) + 2 \cdot (-393{,}5) + 1262{,}2 = -101{,}4\,\mathrm{kJ/mol}$$
+2. Doseg: $\dot\xi = 135/180{,}16 \approx 0{,}7493\,\mathrm{kmol/h}$. Reakcija sprošča $0{,}7493 \cdot 101\,400/3600 \approx 21{,}11\,\mathrm{kW}$.
+3. Izberemo pot: dotok najprej segrejemo na $32\,^\circ\mathrm{C}$, nato reagira pri tej temperaturi. Segrevanje porabi $1000 \cdot 3{,}8 \cdot 12/3600 \approx 12{,}67\,\mathrm{kW}$.
+4. Bilanca $\dot Q + \dot W_t = 12{,}67 - 21{,}11$ z $\dot W_t = 2{,}0\,\mathrm{kW}$ da
+   $$\dot Q = 12{,}67 - 21{,}11 - 2{,}0 \approx -10{,}4\,\mathrm{kW}$$
+5. Šaržno ni hladnega dotoka, ki bi porabljal toploto. Odvajati je treba reakcijsko toploto in moč mešala: $21{,}11 + 2{,}0 \approx 23{,}1\,\mathrm{kW}$. (Pri stalnem tlaku nastali $\mathrm{CO_2}$ odriva okolico, zato tudi tu računamo z entalpijo.)
+6. Brez hlajenja se ves presežek porabi za segrevanje dotoka: $\Delta T = 23{,}11 \cdot 3600/(1000 \cdot 3{,}8) \approx 21{,}9\,\mathrm{K}$, torej približno do $41{,}9\,^\circ\mathrm{C}$. Toplotna kapaciteta produktov je pri tem ocenjena s kapaciteto dotoka.
+7. Odgovor: kontinuirni fermentor potrebuje približno $10\,\mathrm{kW}$ hlajenja, šaržni pri enaki hitrosti reakcije približno $23\,\mathrm{kW}$. Več kot polovico sproščene energije v kontinuirnem prevzame hladen dotok; hlajenje je še vedno potrebno, da ostane temperatura pri $32\,^\circ\mathrm{C}$.
 
 ### Naloga 2
 
@@ -436,7 +436,7 @@ napis: 268; 89 | T = ?
 2. pospešitev iz mirovanja na $20\,\mathrm{m/s}$
 3. segretje za $1\,\mathrm{K}$
 4. uparjanje pri $100\,^\circ\mathrm{C}$
-> Po vrsti: približno $0{,}1$; $0{,}2$; $4{,}2$ in $2257\,\mathrm{kJ}$. Zato v prenosnikih toplote hitrost in višino navadno zanemarimo, fazne spremembe pa ne.
+> Po vrsti: približno $0{,}1$; $0{,}2$; $4{,}2$ in $2256\,\mathrm{kJ}$. Zato v prenosnikih toplote hitrost in višino navadno zanemarimo, fazne spremembe pa ne.
 
 ? Reševalci bolniku z veliko izgubo krvi hitro dovajajo infuzijo, $120\,\mathrm{mL/min}$ ($2{,}0\,\mathrm{g/s}$, $c_p \approx 4{,}19\,\mathrm{J/(g\,K)}$) z začetno temperaturo $10\,^\circ\mathrm{C}$. Grelnik ima največjo moč $200\,\mathrm{W}$ in je nastavljen na $37\,^\circ\mathrm{C}$, izgube so zanemarljive. S kolikšno temperaturo tekočina izstopa v ustaljenem stanju?
 - $37\,^\circ\mathrm{C}$, ker je tako nastavljen regulator
@@ -455,18 +455,18 @@ vrednost: 4190/9.81 | 427.1
 vrednost: 120.2+(2748.1-2706.2)/(2769.1-2706.2)*(150-120.2) | 140.1
 vrednost: 1200/3600*4.19*55 | 76.8
 vrednost: 1200*55/6 | 11000
-vrednost: 507000/2368.9 | 214.0
-vrednost: 120/2214 | 0.0542
+vrednost: 2000*4.0*65/2368.9 | 219.5
+vrednost: 120/2220 | 0.0541
 vrednost: 191.8+0.9*2392.1 | 2344.7
-vrednost: 12*(2344.69-3214.5+10)+120 | -10197.7
+vrednost: 12*(2344.69-3214.4+10)+120 | -10196.5
 vrednost: 12*(2344.69-191.8)/41.9 | 616.6
-vrednost: 1.18*40+397+1.03*560 | 1021
-vrednost: 510.5/(4.19*20) | 6.09
+vrednost: 1.18*40+397+1.07*560 | 1043.4
+vrednost: 521.7/(4.19*20) | 6.23
 kemija: C6H12O6 -> 2 C2H5OH + 2 CO2
-vrednost: 2*(-277.6)+2*(-393.5)+1273.3 | -68.9
-vrednost: 135/180.16*68900/3600 | 14.34
-vrednost: 48000/3600-14.34-2 | -3.0
-vrednost: 16.34*3600/4000 | 14.7
+vrednost: 2*(-288.3)+2*(-393.5)+1262.2 | -101.4
+vrednost: 135/180.16*101400/3600 | 21.11
+vrednost: 3800*12/3600-21.11-2 | -10.44
+vrednost: 23.11*3600/3800 | 21.9
 kemija: CH4 + 2 O2 -> CO2 + 2 H2O
 vrednost: (40+2*34+0.56*30+9.63*29)*0.155 | 62.6
 vrednost: 30/739.7 | 0.0406
