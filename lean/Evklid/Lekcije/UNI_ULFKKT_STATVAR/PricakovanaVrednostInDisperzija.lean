@@ -684,6 +684,32 @@ theorem linearnost {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabi
   simp
 example := linearnost (Measure.dirac ()) (fun _ => 1) (fun _ => 2) (integrable_const _) (integrable_const _) 3 4 5
 
+/-- Pomožno: E(g(X, Y)) je dvojna vsota po skupni tabeli.
+pomozno -/
+theorem dvojna {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X Y : Ω → ℝ) (hX : Measurable X)
+    (hY : Measurable Y) {m n : ℕ} (x : Fin m → ℝ) (y : Fin n → ℝ) (hx : Function.Injective x) (hy : Function.Injective y)
+    (hvx : ∀ ω, ∃ i, X ω = x i) (hvy : ∀ ω, ∃ j, Y ω = y j) (g : ℝ → ℝ → ℝ) :
+    ∫ ω, g (X ω) (Y ω) ∂P = ∑ i, ∑ j, g (x i) (y j) * P.real {ω | X ω = x i ∧ Y ω = y j} := by
+  have hm : ∀ i j, MeasurableSet {ω | X ω = x i ∧ Y ω = y j} := fun i j =>
+    (hX (measurableSet_singleton (x i))).inter (hY (measurableSet_singleton (y j)))
+  have e : (fun ω => g (X ω) (Y ω)) =
+      fun ω => ∑ i, ∑ j, {ω | X ω = x i ∧ Y ω = y j}.indicator (fun _ => g (x i) (y j)) ω := by
+    ext ω
+    obtain ⟨i, hi⟩ := hvx ω
+    obtain ⟨j, hj⟩ := hvy ω
+    rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
+    · rw [Set.indicator_of_mem (show ω ∈ {ω | X ω = x i ∧ Y ω = y j} from ⟨hi, hj⟩), hi, hj]
+    · exact fun l _ hl => Set.indicator_of_notMem (fun h : X ω = x i ∧ Y ω = y l => hl (hy (h.2.symm.trans hj))) _
+    · intro h; exact absurd (Finset.mem_univ j) h
+    · exact fun k _ hk => Finset.sum_eq_zero fun l _ =>
+        Set.indicator_of_notMem (fun h : X ω = x k ∧ Y ω = y l => hk (hx (h.1.symm.trans hi))) _
+    · intro h; exact absurd (Finset.mem_univ i) h
+  rw [e, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [integral_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [integral_indicator_const _ (hm i j), smul_eq_mul, mul_comm]
+
 /-- Dokaz linearnosti s skupno tabelo p_ij (končno vrednosti).
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#linearnost-dokaz
 besedilo: »Potem je pričakovana vrednost enaka $\sum_{i,j} (a x_i + b y_j + c)\,p_{ij}$. Vsoto razdelimo na tri. V prvi seštejemo najprej po $j$ in dobimo $\sum_j p_{ij} = P(X = x_i)$, zato je prva vsota $a\,E(X)$. Enako je druga $b\,E(Y)$. Tretja je $c$, ker je vsota vseh $p_{ij}$ enaka 1. $\blacksquare$« -/
@@ -699,25 +725,8 @@ theorem linearnost_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsP
     ∑ i, ∑ j, p i j = 1 ∧ ∑ i, ∑ j, c * p i j = c := by
   have hm : ∀ i j, MeasurableSet {ω | X ω = x i ∧ Y ω = y j} := fun i j =>
     (hX (measurableSet_singleton (x i))).inter (hY (measurableSet_singleton (y j)))
-  have hE : ∀ g : ℝ → ℝ → ℝ, ∫ ω, g (X ω) (Y ω) ∂P = ∑ i, ∑ j, g (x i) (y j) * p i j := by
-    intro g
-    have e : (fun ω => g (X ω) (Y ω)) =
-        fun ω => ∑ i, ∑ j, {ω | X ω = x i ∧ Y ω = y j}.indicator (fun _ => g (x i) (y j)) ω := by
-      ext ω
-      obtain ⟨i, hi⟩ := hvx ω
-      obtain ⟨j, hj⟩ := hvy ω
-      rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
-      · rw [Set.indicator_of_mem (show ω ∈ {ω | X ω = x i ∧ Y ω = y j} from ⟨hi, hj⟩), hi, hj]
-      · exact fun l _ hl => Set.indicator_of_notMem (fun h : X ω = x i ∧ Y ω = y l => hl (hy (h.2.symm.trans hj))) _
-      · intro h; exact absurd (Finset.mem_univ j) h
-      · exact fun k _ hk => Finset.sum_eq_zero fun l _ =>
-          Set.indicator_of_notMem (fun h : X ω = x k ∧ Y ω = y l => hk (hx (h.1.symm.trans hi))) _
-      · intro h; exact absurd (Finset.mem_univ i) h
-    rw [e, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [integral_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [integral_indicator_const _ (hm i j), smul_eq_mul, hp, mul_comm]
+  have hE : ∀ g : ℝ → ℝ → ℝ, ∫ ω, g (X ω) (Y ω) ∂P = ∑ i, ∑ j, g (x i) (y j) * p i j := fun g => by
+    simp_rw [hp]; exact dvojna P X Y hX hY x y hx hy hvx hvy g
   have h1 : ∑ i, ∑ j, p i j = 1 := by simpa using (hE fun _ _ => 1).symm
   refine ⟨hE fun u v => a * u + b * v + c, ?_, fun i => ?_, ?_, ?_, ?_, h1, ?_⟩
   · simp_rw [add_mul, Finset.sum_add_distrib]
@@ -894,10 +903,9 @@ example := (neodvisnost (mPi 2 ![1 / 2, 1 / 2]) _ _ ((zPm_D 2 1 one_pos 0).1.int
   ((zPm_D 2 1 one_pos 1).1.integrable one_le_two) ((zPm 2 1 one_pos).1.indepFun (by decide : (0 : Fin 2) ≠ 1))).2.2
   ((zPm_D 2 1 one_pos 0).1) ((zPm_D 2 1 one_pos 1).1)
 
-/-- Dokaz izreka o neodvisnosti: dvojna vsota razpade na produkt.
-trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#neodvisnost-dokaz
-besedilo: »Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot. $\blacksquare$« -/
-theorem neodvisnost_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X Y : Ω → ℝ) (h : IndepFun X Y P) {m n : ℕ}
+/-- Pomožno: pri neodvisnih je p_ij produkt robnih, zato dvojna vsota razpade.
+pomozno -/
+theorem neodv_tabela {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X Y : Ω → ℝ) (h : IndepFun X Y P) {m n : ℕ}
     (x : Fin m → ℝ) (y : Fin n → ℝ) :
     (∀ i j, P.real {ω | X ω = x i ∧ Y ω = y j} = P.real {ω | X ω = x i} * P.real {ω | Y ω = y j}) ∧
     ∑ i, ∑ j, x i * y j * P.real {ω | X ω = x i ∧ Y ω = y j} =
@@ -911,8 +919,32 @@ theorem neodvisnost_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X 
   refine ⟨h1, ?_⟩
   simp_rw [h1, Finset.sum_mul_sum]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-example := neodvisnost_dokaz (mPi 2 ![1 / 2, 1 / 2]) _ _ ((zPm 2 1 one_pos).1.indepFun (by decide : (0 : Fin 2) ≠ 1))
-  ![-1, 1] ![-1, 1]
+
+/-- Dokaz izreka o neodvisnosti: E(XY) je dvojna vsota, ta razpade na produkt vsot, ki sta E(X) in E(Y).
+trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#neodvisnost-dokaz
+besedilo: »Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot. $\blacksquare$« -/
+theorem neodvisnost_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X Y : Ω → ℝ) (hX : Measurable X)
+    (hY : Measurable Y) {m n : ℕ} (x : Fin m → ℝ) (y : Fin n → ℝ) (hx : Function.Injective x) (hy : Function.Injective y)
+    (hvx : ∀ ω, ∃ i, X ω = x i) (hvy : ∀ ω, ∃ j, Y ω = y j) (h : IndepFun X Y P) :
+    (∀ i j, P.real {ω | X ω = x i ∧ Y ω = y j} = P.real {ω | X ω = x i} * P.real {ω | Y ω = y j}) ∧
+    ∫ ω, X ω * Y ω ∂P = ∑ i, ∑ j, x i * y j * P.real {ω | X ω = x i ∧ Y ω = y j} ∧
+    ∑ i, ∑ j, x i * y j * P.real {ω | X ω = x i ∧ Y ω = y j} =
+      (∑ i, x i * P.real {ω | X ω = x i}) * ∑ j, y j * P.real {ω | Y ω = y j} ∧
+    ∑ i, x i * P.real {ω | X ω = x i} = ∫ ω, X ω ∂P ∧ ∑ j, y j * P.real {ω | Y ω = y j} = ∫ ω, Y ω ∂P := by
+  obtain ⟨a, b⟩ := neodv_tabela P X Y h x y
+  have one : ∀ {k : ℕ} (Z : Ω → ℝ) (z : Fin k → ℝ), Measurable Z → Function.Injective z → (∀ ω, ∃ i, Z ω = z i) →
+      ∑ i, z i * P.real {ω | Z ω = z i} = ∫ ω, Z ω ∂P := by
+    intro k Z z hZ hz hv
+    have d := dvojna P Z (fun _ => 0) hZ measurable_const z (fun _ : Fin 1 => 0) hz (fun _ _ _ => Subsingleton.elim _ _) hv
+      (fun _ => ⟨0, rfl⟩) fun u _ => u
+    simpa using d.symm
+  exact ⟨a, dvojna P X Y hX hY x y hx hy hvx hvy fun u v => u * v, b, one X x hX hx hvx, one Y y hY hy hvy⟩
+example := by
+  have v : ∀ i : Fin 2, ∀ ω : Fin 2 → Fin 2, ∃ j, (![-1, 1] : Fin 2 → ℝ) (ω i) = (![-1, 1] : Fin 2 → ℝ) j := fun i ω => ⟨ω i, rfl⟩
+  have q : Function.Injective (![-1, 1] : Fin 2 → ℝ) := by intro i j; fin_cases i <;> fin_cases j <;> norm_num
+  exact neodvisnost_dokaz (mPi 2 ![1 / 2, 1 / 2]) _ _ ((measurable_of_finite _).comp (measurable_pi_apply 0))
+    ((measurable_of_finite _).comp (measurable_pi_apply 1)) _ _ q q (v 0) (v 1)
+    ((zPm 2 1 one_pos).1.indepFun (by decide : (0 : Fin 2) ≠ 1))
 
 /-- Pomožno: protiprimer Y = X², vse količine.
 pomozno -/
@@ -930,7 +962,7 @@ theorem proti {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ
   · norm_num [xTri, tretjina, Fin.sum_univ_succ]
   · norm_num [xTri, tretjina, Fin.sum_univ_succ]
   · norm_num [xTri, tretjina, Fin.sum_univ_succ]
-  · have h1 := (neodvisnost_dokaz P X _ hi (m := 1) (n := 1) (fun _ => 0) (fun _ => 0)).1 0 0
+  · have h1 := (neodv_tabela P X _ hi (m := 1) (n := 1) (fun _ => 0) (fun _ => 0)).1 0 0
     rw [e3, e2, e1] at h1
     norm_num at h1
 

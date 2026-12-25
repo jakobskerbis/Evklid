@@ -5,9 +5,9 @@ Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, σ(X) = `sd 
 `S X n` je vsota prvih n, `pov X n` povprečje. `Zap P X μ v`: neodvisne, končen drugi moment, E = μ, D = v (= σ²);
 `Enake`: poleg tega enako porazdeljene; `Ber P X p`: neodvisni poskusi z vrednostma 0 in 1, P(X_i = 1) = p. `Zvezna P X f` je
 zvezna spremenljivka z gostoto f. Φ je `Fi`, integral standardne normalne gostote; tabelirane vrednosti so dokazane z mejami.
-Zapis »≈ N(…)« je v Leanu limita ustrezne verjetnosti pri n → ∞. Približki pri končnem n (primeri 1, 2, 3a, 4, naloga 1) so
+Zapis »≈ N(…)« je v Leanu limita ustrezne verjetnosti pri n → ∞. Približki pri končnem n (primeri 1, 2, 3a, 4, naloga 1, kviz 4) so
 dokazani kot račun s Φ, ne kot ocena napake; pri primeru 3a je posebej dokazana natančna binomska verjetnost.
-Enote so izpuščene. Približki imajo mejo polovice zadnjega mesta (ali manjšo), razen Φ(1,19) = 0,8830 (meja 0,0001) in
+Enote so izpuščene. Približki imajo mejo polovice zadnjega mesta (ali manjšo), razen
 2·(1 − Φ(2)) ≈ 0,046 (meja 0,0006; natančno 0,0455, lekcija računa z zaokroženo Φ(2)).
 Ni v Leanu: zgodovina, risbe, simulacija povprečij (gama porazdelitev); velikost napake normalnega približka pri končnem n in
 vodili n ≥ 30, np ≥ 10; popravek za zveznost kot utemeljen približek (uporabljen je v računih); razvoj M(t) = 1 + t²/2 + o(t²)
@@ -723,7 +723,7 @@ theorem Ber.zap {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilit
 
 /-- Pomožno: tabela Φ.
 pomozno -/
-theorem Fi_tab : (0.8829 < Fi 1.19 ∧ Fi 1.19 < 0.88302) ∧ (0.93318 < Fi 1.5 ∧ Fi 1.5 < 0.9332) ∧
+theorem Fi_tab : (0.88296 < Fi 1.19 ∧ Fi 1.19 < 0.88302) ∧ (0.93318 < Fi 1.5 ∧ Fi 1.5 < 0.9332) ∧
     (0.975 < Fi 1.96 ∧ Fi 1.96 < 0.97501) ∧ (0.97724 < Fi 2 ∧ Fi 2 < 0.97724995) := by
   refine ⟨Fi_meje 7 _ _ _ ?_ ?_ ?_ ?_, Fi_meje 9 _ _ _ ?_ ?_ ?_ ?_, Fi_meje 10 _ _ _ ?_ ?_ ?_ ?_,
     Fi_meje 11 _ _ _ ?_ ?_ ?_ ?_⟩ <;> norm_num [Av, Finset.sum_range_succ, Nat.factorial]
@@ -1026,7 +1026,7 @@ example := stoparica_cli 16 (by norm_num)
 /-- Tabelirane vrednosti Φ.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#vrednosti-fi
 besedilo: »Vrednosti: $\Phi(1{,}19) = 0{,}8830$; $\Phi(1{,}5) = 0{,}9332$; $\Phi(1{,}96) = 0{,}975$; $\Phi(2) = 0{,}9772$.« -/
-theorem vrednosti_fi : |Fi 1.19 - 0.8830| < 0.0001 ∧ |Fi 1.5 - 0.9332| < 0.00005 ∧ |Fi 1.96 - 0.975| < 0.0005 ∧
+theorem vrednosti_fi : |Fi 1.19 - 0.8830| < 0.00005 ∧ |Fi 1.5 - 0.9332| < 0.00005 ∧ |Fi 1.96 - 0.975| < 0.00005 ∧
     |Fi 2 - 0.9772| < 0.00005 := by
   obtain ⟨a, b, c, d⟩ := Fi_tab
   refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2, d.1, d.2]
@@ -1403,9 +1403,22 @@ theorem naloga1_prag : (∀ c : ℝ, (c - 0.5 - 400) / 20 ≥ 2.326 ↔ c ≥ 40
 
 /-- Tabelirane vrednosti Φ(2,326), Φ(1,645) in Φ(0,12).
 pomozno – vrednosti so podane kot podatek -/
-theorem naloga1_vrednosti : |Fi 2.326 - 0.99| < 0.00005 ∧ |Fi 1.645 - 0.95| < 0.00005 ∧ |Fi 0.12 - 0.5478| < 0.00006 := by
+theorem naloga1_vrednosti : |Fi 2.326 - 0.99| < 0.00005 ∧ |Fi 1.645 - 0.95| < 0.00005 ∧ |Fi 0.12 - 0.5478| < 0.00005 := by
   obtain ⟨a, b, c, -⟩ := Fi_tab2
   refine ⟨?_, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2]
+
+/-- Naloga 1b: z virom je število sunkov v 100 s vsota Poissonovih s parametrom 4,5.
+trditev: UNI-ULFKKT-STATVAR/limitni-izreki#naloga1-vir
+besedilo: »Z virom je pričakovana vrednost $4{,}5 \cdot 100 = 450$, odklon $\sqrt{450} \approx 21{,}21$.« -/
+theorem naloga1_vir {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (N : ℕ → Ω → ℕ) (r : ℝ≥0)
+    (hr : (r : ℝ) = 4.5) (hi : iIndepFun N P) (h : ∀ i, HasLaw (N i) (poissonMeasure r) P) :
+    ∫ ω, S (fun i ω => (N i ω : ℝ)) 100 ω ∂P = 4.5 * 100 ∧ (4.5 * 100 : ℝ) = 450 ∧
+    sd P (S (fun i ω => (N i ω : ℝ)) 100) = √450 ∧ |√450 - 21.21| < 0.005 := by
+  obtain ⟨-, a, b⟩ := (poi_zap hi h).zap.vsota 100
+  have k := koren 450 21.213 21.214 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨by rw [a, hr]; norm_num, by norm_num, ?_, by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
+  rw [sd, b, hr]; norm_num
+example := naloga1_vir _ _ (9 / 2) (by norm_num) ((zPo (9 / 2)).1) ((zPo (9 / 2)).2)
 
 /-- Naloga 1b: moč alarma.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#naloga1-odkritje
@@ -1892,6 +1905,15 @@ besedilo: »Dvakrat več meritev zoži krivuljo le za faktor $\sqrt{2} \approx 1
 theorem kviz_dvakrat (σ n : ℝ) : σ / √(2 * n) = σ / √n / √2 ∧ |√2 - 1.4| < 0.05 := by
   have k := koren 2 1.41 1.42 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨by rw [Real.sqrt_mul two_pos.le, div_div, mul_comm], by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
+
+/-- Kviz 5: pričakovana vrednost in odklon števila uspehov.
+trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-binomska
+besedilo: »Izračunaj pričakovano vrednost $np$ in odklon $\sqrt{np(1-p)}$.« -/
+theorem kviz_binomska {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ) (p : ℝ)
+    (h : Ber P X p) (n : ℕ) : ∫ ω, S X n ω ∂P = n * p ∧ sd P (S X n) = √(n * p * (1 - p)) := by
+  obtain ⟨-, a, b⟩ := h.zap.zap.vsota n
+  exact ⟨a, by rw [sd, b, mul_assoc]⟩
+example := kviz_binomska _ _ _ zB 400
 
 /-- Kviz 4: pravilni odklon, z in verjetnost.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-napaka
