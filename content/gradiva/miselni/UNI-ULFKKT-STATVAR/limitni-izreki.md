@@ -1,0 +1,24 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Povprečje meritev
+  - odklon povprečja $\frac{\sigma}{\sqrt{n}}$
+  - pol manjši odklon: štirikrat več meritev
+- Neenakost Čebiševa
+  - $P(|Y - E(Y)| \ge \varepsilon) \le \frac{D(Y)}{\varepsilon^2}$
+  - velja za vsako obliko, zato je previdna
+- Zakon velikih števil
+  - $\bar X_n$ v verjetnosti konvergira k $\mu$
+  - relativna frekvenca se približa $p$
+  - napaka: »izravnava mora priti«
+- Centralni limitni izrek
+  - neodvisne, enako porazdeljene, $0 < \sigma^2 < \infty$
+  - $S_n \approx N(n\mu, \sigma\sqrt{n})$
+  - normalna postane vsota, ne posamezni podatek
+- Binomski približek
+  - pogoja $np \ge 10$ in $n(1-p) \ge 10$
+  - popravek za zveznost: mejo premakni za $0{,}5$
+- Meje uporabe
+  - sistematične napake ponavljanje ne odpravi
+  - Cauchyjeva porazdelitev nima pričakovane vrednosti

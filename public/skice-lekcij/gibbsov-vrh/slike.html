@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="harmoniki">
+<section class="skica" aria-label="Skica: Napetost stikala iz harmonikov">
+<div class="glava"><b class="ime">Napetost stikala iz harmonikov</b><p><b>Napovej:</b> ali vrh ob preklopu izgine, če dodaš dovolj harmonikov? <span class="navod">Povečaj število harmonikov, nato posamezne izklopi s pritiskom na stolpec.</span></p></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Cela perioda:</b> 12 V in vklopljeni harmoniki</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+<div><p class="graf"><b>Povečava tik po preklopu</b> (prvih 0,3 ms)</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+</div>
+<div class="upr"><label>Vklopljeni lihi harmoniki: <b data-m="n"></b><input type="range" min="1" max="30" step="1" value="3"></label></div>
+<p class="graf">Prvih šest: frekvenca v Hz in amplituda v V</p>
+<div class="stolpci" role="group" aria-label="Posamezni harmoniki"></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Najvišja vrednost vsote</span><b data-m="vrh"></b></div><div><span>Presežek glede na skok</span><b data-m="pres"></b></div><div><span>Trajanje vrha nad 24 V</span><b data-m="cas"></b></div><div><span>Odstopanje na sredini (0,5 ms)</span><b data-m="sred"></b></div></div>
+<p class="opazi"><b>Opazi:</b> na sredini ravnega dela napaka izginja, vrh ob preklopu pa se samo oži in pomika k preklopu. Njegova višina se ustali pri 26,1 V, približno 9 % skoka nad 24 V. Zato konvergenca ni enakomerna.<small>Prazni krogi na povečavi so vrhovi že preizkušenih vsot prvih nekaj harmonikov.</small></p>
+</section>
+</template>

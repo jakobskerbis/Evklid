@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Toplotno sevanje
+  - seva vsako telo nad $0\,\mathrm{K}$, tudi skozi vakuum
+  - gostota toka $j = P/S$, enota $\mathrm{W/m^2}$
+- Črno telo
+  - vpije vse: $a = 1$
+  - zgled: majhna odprtina v votlini
+  - spekter določa samo temperatura
+- Emisivnost
+  - Kirchhoff: $\varepsilon_\lambda = a_\lambda$
+  - koža okoli $0{,}98$, poliran aluminij okoli $0{,}05$
+  - pazi: vidna barva ne pove $\varepsilon$ v infrardečem
+- Stefanov zakon
+  - $P = \varepsilon\sigma S T^4$, vedno v kelvinih
+  - neto: $P = \varepsilon\sigma S(T^4 - T_o^4)$
+  - dvojna $T$: 16-krat večji tok
+- Wienov zakon
+  - $\lambda_\mathrm{m}T = 2898\,\mu\mathrm{m\,K}$
+  - koža $9{,}5\,\mu\mathrm{m}$, Sonce $0{,}50\,\mu\mathrm{m}$
+  - vrh ni isto kot barva
+- Planckov zakon
+  - obroki energije $h\nu$, kratkovalovni fotoni so redki
+  - ploščina da Stefanov, vrh Wienov zakon
+  - dolgi valovi: klasična napoved drži
+- Sevanje v praksi
+  - sončna plošča: velik $a$, majhna $\varepsilon$
+  - $N$ črnih zaslonov: tok $1/(N+1)$
+  - pirometer: nastavi pravo emisivnost

@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Začetni problem
+  - $y' = f(t, y)$, $y(t_0) = y_0$
+  - $f$ pove naklon v vsaki točki
+  - Lipschitzev pogoj zagotovi eno samo rešitev
+- Eulerjeva metoda
+  - $y_{n+1} = y_n + h\,f(t_n, y_n)$
+  - ves korak sledimo začetni tangenti
+  - napaka: pozabljen množitelj $h$
+- Napaka in red
+  - lokalna reda $h^2$, globalna reda $h$
+  - red $p$: polovični korak, $2^p$-krat manjša napaka
+- Heunova metoda
+  - povprečje naklonov na začetku in koncu
+  - red $2$, sorodna trapeznemu pravilu
+  - napaka: $k_2$ pri starem času
+- Metoda RK4
+  - štirje nakloni, uteži $1, 2, 2, 1$
+  - red $4$, sorodna Simpsonovemu pravilu
+- Ocena napake
+  - ponovi račun s polovičnim korakom
+  - razliko deli z $2^p - 1$, pri RK4 s $15$
+- Stabilnost
+  - Euler pri $y' = -\lambda y$: $h < \frac{2}{\lambda}$
+  - tog problem: implicitna metoda
+- Sistemi enačb
+  - $x'' = -4x$ postane $x' = v$, $v' = -4x$
+  - vse naklone računaj iz starih vrednosti

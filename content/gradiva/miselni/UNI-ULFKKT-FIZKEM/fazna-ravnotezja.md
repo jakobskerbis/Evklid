@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Fazni diagram
+  - področja so faze, krivulje so meje
+  - trojna točka vode: $0{,}01\,^\circ\mathrm{C}$; $0{,}61\,\mathrm{kPa}$
+  - krivulja izparevanja se konča v kritični točki
+- Fazno pravilo
+  - $F = C - P + 2$
+  - čista snov: področje 2, meja 1, trojna točka 0
+- Pogoj ravnotežja
+  - $\mu^\alpha = \mu^\beta$
+  - stabilna je faza z najmanjšim $\mu$
+- Clapeyronova enačba
+  - $\dfrac{\mathrm{d}p}{\mathrm{d}T} = \dfrac{\Delta_\mathrm{tr}H}{T\,\Delta_\mathrm{tr}V}$
+  - natančna, velja tudi za taljenje
+  - led: tališče pod tlakom pada
+- Clausius-Clapeyronova enačba
+  - $\ln\dfrac{p_2}{p_1} = -\dfrac{\Delta_\mathrm{vap}H}{R}\left(\dfrac{1}{T_2} - \dfrac{1}{T_1}\right)$
+  - idealna para, stalna entalpija, zanemarjena prostornina tekočine
+  - napaka: stopinje Celzija v $1/T$
+- Vrelišče
+  - parni tlak je enak zunanjemu
+  - avtoklav: $121\,^\circ\mathrm{C}$ pri $205\,\mathrm{kPa}$
+- Sublimacija
+  - pod tlakom trojne točke ni tekočine
+  - $\Delta_\mathrm{sub}H = \Delta_\mathrm{fus}H + \Delta_\mathrm{vap}H$
+  - sušenje zamrznjenih zdravil

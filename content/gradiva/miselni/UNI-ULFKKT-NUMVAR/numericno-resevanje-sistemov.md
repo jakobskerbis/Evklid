@@ -1,0 +1,30 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Matrični zapis
+  - $Ax = b$: koeficienti, neznanke, desna stran
+  - primer: bilance topila v treh halah
+- LU razcep
+  - $A = LU$, množitelji gredo v $L$
+  - $Ly = b$, nato $Ux = y$
+  - razcep $\frac{2}{3}n^3$, desna stran $2n^2$ operacij
+- Obstoj razcepa
+  - obrnljiva $A$: vsi $D_k \ne 0$
+  - pivot $u_{kk} = \frac{D_k}{D_{k-1}}$
+- Delno pivotiranje
+  - največji element stolpca gre na vrh
+  - $PA = LU$, nato $Ly = Pb$
+  - napaka: desna stran ostane nepremešana
+- Občutljivost sistema
+  - $\kappa(A) = \lVert A\rVert\,\lVert A^{-1}\rVert$
+  - relativna napaka se ojača največ $\kappa(A)$-krat
+  - majhen ostanek še ne pomeni majhne napake
+- Iterativne metode
+  - Jacobi vstavlja stare vrednosti
+  - Gauss-Seidel vstavlja sproti nove
+  - primerne za velike redke matrike
+- Konvergenca
+  - zadošča stroga diagonalna dominantnost
+  - $e_{k+1} \le q\,e_k$, $q < 1$
+  - ocena $e_{k+1} \le \frac{q}{1-q}\,d$

@@ -1,0 +1,34 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Tri skupine
+  - alkohol OH na $sp^3$ ogljiku, fenol na obroču
+  - eter dva ogljika na kisiku
+  - amin: primaren, sekundaren, terciaren
+- Vodikova vez
+  - alkohol jo da in sprejme, eter le sprejme
+  - etanol vre pri $78\,^\circ\mathrm{C}$, dimetileter pri $-24\,^\circ\mathrm{C}$
+  - napaka: »OH in OR sta skoraj isto«
+- Kislost in reakcije alkoholov
+  - alkohol $\text{p}K_\text{a} \approx 16$, fenol $\approx 10$
+  - fenoksid stabilizira resonanca v obroču
+  - terciarni alkohol ne oksidira: ni vodika
+- Etri
+  - Williamson je $\mathrm{S_N2}$: halogenid metilni ali primaren
+  - inertni, cepi jih le $\mathrm{HI}$ ali $\mathrm{HBr}$
+  - peroksidi na zraku; epoksid je izjema
+- Bazičnost aminov
+  - metilamin $10{,}6$, amoniak $9{,}2$, anilin $4{,}6$
+  - delokaliziran prosti par zniža bazičnost
+  - sol učinkovine je kisla, ne bazična
+- Delež proste baze
+  - $f = \dfrac{1}{1 + 10^{\text{p}K_\text{a} - \text{pH}}}$
+  - pri $\text{pH} = \text{p}K_\text{a}$ je $f = 0{,}5$
+  - vneto tkivo pH $6{,}5$: le $3{,}83\,\%$
+- Ekstrakcija s pH
+  - $D = P \cdot f$, v vodi ostane $\left(\dfrac{1}{D+1}\right)^{n}$
+  - kislo spiranje, nato bazična ekstrakcija
+- Priprava aminov
+  - reduktivno aminiranje, redukcija nitro skupine
+  - alkilacija amoniaka da zmes produktov

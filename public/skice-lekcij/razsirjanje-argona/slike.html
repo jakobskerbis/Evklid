@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="ra-crte" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" style="stroke:var(--warm);stroke-width:2.4"/></pattern>
+</defs></svg>
+
+<template id="stopnice">
+<section class="skica" aria-label="Skica: Tja in nazaj po stopnicah">
+<div class="glava"><b class="ime">Tja in nazaj po stopnicah</b><p><b>Napovej:</b> argon se razširi z 10 na 1 bar in ga nato po istih stopnicah stisneš nazaj. Ali dobiš vloženo delo povrnjeno? <span class="navod">Povleci kroge (ali uporabi puščici gor in dol), nato dodaj stopnice.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 300" role="group"><g data-g="slika"></g><g data-g="rocaji"></g></svg></div>
+<div class="upr"><label>Število stopnic <i>n</i> = <b data-m="n"></b><input type="range" min="0" max="8" step="1" value="1"></label></div>
+<div class="upr"><button type="button" data-g="razmerja">Enaka razmerja tlakov</button><button type="button" data-g="nazaj" aria-pressed="false">Pokaži vrnitev</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Razširjanje: plin odda delo</span><b data-m="o"></b></div><div><span>Vrnitev: plin prejme delo</span><b data-m="v"></b></div><div><span>Razlika, ki jo kopel dobi kot toploto</span><b data-m="r"></b></div><div><span>Reverzibilno, v obe smeri</span><b data-m="w"></b></div></div>
+<p class="opazi"><b>Opazi:</b> z dodajanjem stopnic oddano delo raste, delo za vrnitev pa pada. Obe se bližata isti vrednosti. Šele tam se plin in kopel vrneta v začetno stanje brez izgube, zato spremembo imenujemo reverzibilna.<small>1 mol argona pri 298 K. Osenčeno: delo, ki ga plin odda. Črtasto med črtkano potjo vrnitve in stopnicami: delo, ki ga moraš za vrnitev še doložiti. Število ob krogu je zunanji tlak v barih.</small></p>
+</section>
+</template>
