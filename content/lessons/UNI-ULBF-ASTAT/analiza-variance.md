@@ -221,7 +221,7 @@ $\mathrm{SS}_B = \mathrm{SS}_T - \mathrm{SS}_W$, $F = \frac{\mathrm{SS}_B/(k - 1
 
 ### Primer 2: antibiotiki in inhibicijska cona
 
-Mikrobiolog na plošče z bakterijo položi diske treh antibiotikov in izmeri premer **inhibicijske cone** (kroga okoli diska, kjer bakterija ne raste) v milimetrih. Nekaj plošč je bilo okuženih, zato skupine niso enako velike.
+Mikrobiolog na plošče z bakterijo položi diske treh antibiotikov (na vsako ploščo en disk) in izmeri premer **inhibicijske cone** (kroga okoli diska, kjer bakterija ne raste) v milimetrih. Nekaj plošč je bilo okuženih, zato skupine niso enako velike.
 
 - A: 15, 17, 16
 - B: 19, 18, 20, 19
@@ -510,7 +510,7 @@ Debele črte so levo in desno enako visoko. Navpični razponi so levo kratki in 
 + Vsaj dve sorti imata različen povprečni pridelek; kateri, povedo post-hoc primerjave.
 > $p \leq \alpha$, zato $H_0$ zavrnemo. ANOVA ne pove, kateri par se razlikuje.
 
-? V poskusu s $4$ gojišči po $5$ kolonij dobijo $\mathrm{SS}_B = 54$ in $\mathrm{SS}_W = 48$. Izračunaj $F$.
+? V poskusu s $4$ gojišči, vsakim na $5$ neodvisnih ploščah, dobijo $\mathrm{SS}_B = 54$ in $\mathrm{SS}_W = 48$. Izračunaj $F$.
 = 6 | 0,05
 ~ 1,125 | Delil si vsoti kvadratov, ne srednjih kvadratov. Vsako najprej deli s prostostnimi stopnjami.
 ~ 4,5 | Števec si delil s $k = 4$ namesto s $k - 1 = 3$.

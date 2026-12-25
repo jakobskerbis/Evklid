@@ -64,7 +64,7 @@ $$0 \le P(|\bar X_n - \mu| \ge \varepsilon) \le \frac{\sigma^2}{n\varepsilon^2}$
 
 Desna stran gre proti 0, zato gre proti 0 tudi verjetnost. $\blacksquare$
 
-**Posledica (Bernoulli).** Naj bo $X_i = 1$ ob dogodku $A$ v $i$-tem poskusu in 0 sicer. Potem je $\mu = p$, povprečje pa je **relativna frekvenca** $\frac{S_n}{n}$, kjer je $S_n = X_1 + \dots + X_n$ število uspehov. Relativna frekvenca v verjetnosti konvergira k $p$. To je Bernoulli iskal.
+**Posledica (Bernoulli).** Poskus neodvisno ponavljamo, dogodek $A$ ima vsakič verjetnost $p$. Naj bo $X_i = 1$ ob dogodku $A$ v $i$-tem poskusu in 0 sicer. Potem je $\mu = p$, povprečje pa je **relativna frekvenca** $\frac{S_n}{n}$, kjer je $S_n = X_1 + \dots + X_n$ število uspehov. Relativna frekvenca v verjetnosti konvergira k $p$. To je Bernoulli iskal.
 
 :::premisli
 Detektor je v prvih 10 poskusih zaznal 10 delcev, čeprav je verjetnost zaznave $0{,}5$. Zakaj zakon velikih števil ne pomeni, da bo zdaj nekaj časa zaznaval manj?
@@ -313,7 +313,7 @@ Predstavljaj si človeka v gosti megli. Vsako sekundo vrže kovanec in stopi kor
 
 Megla razloži tudi »izravnavo«: človek, ki je zašel 10 korakov v desno, ne ve, kje je izhodišče, in ga nič ne vleče nazaj. Enako naključno gibanje molekul opazimo kot difuzijo.
 
-Analogija ima mejo: koraki morajo biti neodvisni. Če veter vse potiska v desno, se povprečni korak približa jakosti vetra, ne 0. Tako deluje sistematična napaka.
+Analogija ima mejo: koraki morajo biti neodvisni in brez prednostne smeri. Če veter vse potiska v desno, se povprečni korak približa povprečnemu zanosu vetra, ne 0. Tako deluje sistematična napaka.
 
 ## Drugače: Uporaba v stroki
 
@@ -329,7 +329,7 @@ $$\left(M\left(\frac{t}{\sqrt{n}}\right)\right)^n = \left(1 + \frac{t^2}{2n} + o
 
 Limita je momentno rodovna funkcija standardne normalne porazdelitve. Izrek o zveznosti pove, da zato konvergirajo tudi porazdelitvene funkcije. Splošni dokaz uporabi karakteristične funkcije, ki vedno obstajajo.
 
-**Hitrost.** Če obstaja $E(|X_i - \mu|^3)$, je napaka normalnega približka največ reda $\frac{1}{\sqrt{n}}$ (Berry–Esseenova neenakost). Konstanta raste z nesimetričnostjo, zato splošno vodilo $n \ge 30$ ni jamstvo.
+**Hitrost.** Če obstaja $E(|X_i - \mu|^3)$, je napaka normalnega približka največ reda $\frac{1}{\sqrt{n}}$ (Berry–Esseenova neenakost). Meja raste z razmerjem $\frac{E(|X_i - \mu|^3)}{\sigma^3}$, ki je pri močno nesimetričnih porazdelitvah veliko, zato splošno vodilo $n \ge 30$ ni jamstvo.
 
 **Krepki zakon.** Za neodvisne, enako porazdeljene spremenljivke s pričakovano vrednostjo $\mu$ velja celo $P(\lim \bar X_n = \mu) = 1$. Disperzija za to ni potrebna, pričakovana vrednost pa je.
 
@@ -383,10 +383,10 @@ napis: 0,9; 0,7 | B | sredina | modra
 ? Razvrsti korake za izračun $P(X \ge k)$ pri binomski porazdelitvi z normalnim približkom.
 1. Preveri, da sta $np$ in $n(1-p)$ dovolj velika.
 2. Izračunaj pričakovano vrednost $np$ in odklon $\sqrt{np(1-p)}$.
-3. Zaradi celih števil premakni mejo na $k - 0{,}5$.
-4. Premaknjeno mejo standardiziraj v $z$.
+3. Zaradi celih števil premakni mejo na $k - 0{,}5$ in od nje odštej $np$.
+4. Razliko deli z odklonom, da dobiš $z$.
 5. Odčitaj $\Phi(z)$ in izračunaj $1 - \Phi(z)$.
-> Pogoj preverimo pred računom. Popravek naredimo pred standardizacijo, ker je 0,5 izražena v enotah števila uspehov, ne v odklonih.
+> Pogoj preverimo pred računom. Popravek naredimo pred deljenjem z odklonom, ker je 0,5 izražena v enotah števila uspehov, ne v odklonih.
 
 :::simboli
 X_i, X_1, X_2 | posamezna meritev oziroma člen vsote | | | enoto pove primer

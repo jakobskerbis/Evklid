@@ -136,7 +136,7 @@ Besslova neenakost pravi, da je vsota kvadratov koeficientov omejena z »energij
 
 $$\frac{2}{T}\int_0^T f(t)^2\,dt = \frac{a_0^2}{2} + \sum_{n=1}^\infty\left(a_n^2 + b_n^2\right)$$
 
-Gladkost se torej prebere iz hitrosti, s katero koeficienti padajo. Preglednica velja za odsekoma gladke funkcije; v zadnji vrstici ima skok šele drugi odvod, zato enakomerno konvergira tudi vrsta za $f'$. Zadnji stolpec pove, ali je konvergenca enakomerna.
+Gladkost se torej prebere iz hitrosti, s katero koeficienti padajo. Preglednica velja, če sta tudi prvi in drugi odvod odsekoma gladka; v zadnji vrstici ima skok šele drugi odvod, zato enakomerno konvergira tudi vrsta za $f'$. Zadnji stolpec pove, ali je konvergenca enakomerna.
 
 | $f$ | $a_n$, $b_n$ | Enakomerna |
 |---|---|---|
@@ -344,7 +344,7 @@ Programer v knjižnici računa $\frac{1}{1 - x}$ kot delno vsoto $s_N(x) = \sum_
 
 ## Drugače: Na sliki
 
-Predstavljaj si graf limitne funkcije kot cesto in okoli nje pas širine $2\varepsilon$. Enakomerna konvergenca pomeni, da od nekega $N$ dalje vsak graf $s_N$ po vsej dolžini ostane v pasu. Pri konvergenci po točkah v vsakem kraju ceste nekoč pride v pas, a noben $N$ ne ustreza celi cesti hkrati.
+Predstavljaj si graf limitne funkcije kot cesto in okoli nje pas širine $2\varepsilon$. Enakomerna konvergenca pomeni, da od nekega $N$ dalje vsak graf $s_N$ po vsej dolžini ostane v pasu. Če je konvergenca samo po točkah, graf v vsakem kraju ceste nekoč ostane v pasu, pri dovolj ozkem pasu pa noben $N$ ne ustreza celi cesti hkrati.
 
 Spodaj so grafi $x^2$, $x^6$ in $x^{20}$ s pasom višine $0{,}2$ nad ničlo.
 
@@ -361,7 +361,7 @@ napis: 0,75; 0,3 | x^6 | levo
 napis: 0,9; 0,08 | x^20 | levo
 :::
 
-Vsak graf pred točko $1$ zapusti pas. Mesto izstopa se pomika v desno, izgine pa nikoli. Ista slika pojasni Gibbsov vrh: tudi ta se ob skoku stiska v vedno ožji prostor, ne da bi se znižal. Če odrežeš okolico težavne točke, na primer ostaneš na $[0; 0{,}9]$, postane konvergenca enakomerna.
+Vsak graf pred točko $1$ zapusti pas. Mesto izstopa se pomika v desno, izgine pa nikoli. Ista slika pojasni Gibbsov vrh: tudi ta se ob skoku stiska v vedno ožji prostor, ne da bi izginil. Če odrežeš okolico težavne točke, na primer ostaneš na $[0; 0{,}9]$, postane konvergenca enakomerna.
 
 ## Drugače: Uporaba v stroki
 

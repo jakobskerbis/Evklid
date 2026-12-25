@@ -402,7 +402,7 @@ Pri dveh členih se ničli iz $-1$ premikata navpično gor in dol, zato imaginar
 
 ## Drugače: Uporaba v stroki
 
-- **Telekomunikacije.** Butterworthov nizkoprepustni filter tretjega reda ima normiran polinom $\lambda^3 + 2\lambda^2 + 2\lambda + 1 = (\lambda+1)(\lambda^2+\lambda+1)$. Vse ničle ležijo v levi polravnini na krožnici s polmerom $1$, zato je prepustni pas čim bolj raven.
+- **Telekomunikacije.** Butterworthov nizkoprepustni filter tretjega reda ima normiran polinom $\lambda^3 + 2\lambda^2 + 2\lambda + 1 = (\lambda+1)(\lambda^2+\lambda+1)$. Vse ničle ležijo v levi polravnini na krožnici s polmerom $1$ v razmikih po $60^\circ$; prav ta razporeditev da čim bolj raven prepustni pas.
 - **Energetika.** Zveza med turbino, regulatorjem in generatorjem je sistem višjega reda. Preveliko ojačenje regulatorja frekvence povzroči nihanje moči v omrežju, čeprav je vsak del zase stabilen.
 - **Mehatronika.** Navitje motorja, vrtilna hitrost in zasuk prispevajo vsak po en red. Načrtovalec izbere ojačenja tako, da ničle pristanejo na želenih mestih, kot v Primeru 1.
 - **Elektronika.** Ojačevalnikom namerno dodajo počasen člen (frekvenčna kompenzacija), da ničle ne uidejo v desno polravnino.

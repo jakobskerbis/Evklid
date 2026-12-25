@@ -504,7 +504,7 @@ I | električni tok | I = \iint_\Sigma \vec J \cdot d\vec S | A
 \alpha | polarni kot | | rad
 \vartheta | kot od navpičnice | | rad
 F_z | navpična komponenta sile vode | | N
-K | vrednost integrala po kotu | | – | le v nalogi s kupolo
+K | vrednost integrala po kotu | | m | le v nalogi s kupolo
 \vec v | hitrost tekočine | | m/s
 \bar v | povprečna hitrost v prerezu | \bar v = \frac{\Phi}{S} | m/s
 \vec H | jakost magnetnega polja | | A/mm

@@ -7,7 +7,7 @@ avtor: AI
 
 Uganka iz merilnice. Šibka stalna napetost senzorja je prekrita z brumom omrežja: prišteje se ji nihanje s frekvenco $50\,\mathrm{Hz}$, torej s periodo $20\,\mathrm{ms}$. Vsako vrednost zato nadomestiš s povprečjem čez časovno okno, ki drsi vzdolž signala. Okno $20\,\mathrm{ms}$ brum odstrani popolnoma. Kolega predlaga okno $30\,\mathrm{ms}$: »Daljše povprečje, še bolj gladko.« Kaj se bo zgodilo z brumom?
 
-Preden bereš naprej, izberi: (A) tudi izgine; (B) ostane, a je manjši; (C) ostane in je povrhu **obrnjen**, tako da so vrhovi tam, kjer so bile doline.
+Preden bereš naprej, izberi: (A) tudi izgine; (B) ostane manjši, z vrhovi na istih mestih; (C) ostane manjši in je povrhu **obrnjen**, tako da so vrhovi tam, kjer so bile doline.
 
 Pravilen je (C), in noben pogled na sam časovni potek ti tega ne pove zlahka. V jeziku frekvenc pa je odgovor ena vrstica. Isti jezik uporabljajo telekomunikacije, ko določajo, koliko frekvenčnega pasu porabi bit, astronomi pri širini spektralnih črt in strojniki, ko z udarcem kladiva preizkušajo konstrukcijo. Orodje se imenuje **Fourierova transformacija**. Fourierovo vrsto za periodične signale že poznaš; zdaj isto zamisel razširimo na signale, ki se ne ponavljajo.
 
@@ -228,7 +228,7 @@ $\mathcal{F}\{e^{-a|t|}\} = \frac{2a}{a^2 + \omega^2}$; $\mathcal{F}\{f * g\} = 
 
 ### Primer 4 – zdaj ti: udarec z merilnim kladivom
 
-Strojnik udari po konstrukciji s kladivom, ki meri silo, in opazuje, katera nihanja vzbudi. Sila je trikotni sunek $p(t) = p_0(1 - |t|/b)$ za $|t| \le b$ in $0$ sicer, kjer sta $p_0 = 2000\,\mathrm{N}$ in $b = 1\,\mathrm{ms}$. Do katere frekvence sunek sploh vzbuja in kolikšen je spekter pri $500\,\mathrm{Hz}$ v primerjavi s $P(0)$?
+Strojnik udari po konstrukciji s kladivom, ki meri silo, in opazuje, katera nihanja vzbudi. Sila je trikotni sunek $p(t) = p_0(1 - |t|/b)$ za $|t| \le b$ in $0$ sicer, kjer sta $p_0 = 2000\,\mathrm{N}$ in $b = 1\,\mathrm{ms}$. Do katere frekvence sunek izrazito vzbuja in kolikšen je spekter pri $500\,\mathrm{Hz}$ v primerjavi s $P(0)$?
 
 **Podatki:** $p_0 = 2000\,\mathrm{N}$, $b = 1\,\mathrm{ms} = 0{,}001\,\mathrm{s}$, frekvenca $500\,\mathrm{Hz}$
 **Iščemo:** $P(\omega)$, prvo ničlo in razmerje $\frac{P}{P(0)}$ pri $500\,\mathrm{Hz}$
@@ -247,7 +247,7 @@ trikotnik je konvolucija dveh pravokotnikov širine $b$; $\mathcal{F}\{f * g\} =
 :::premisli
 Kje je prva ničla in kolikšno je razmerje pri $500\,\mathrm{Hz}$? Kaj bi se zgodilo z mehkejšo konico, pri kateri udarec traja dvakrat dlje?
 ---
-Ničla: $\pi\nu b = \pi$, torej $\nu = \frac1b = 1000\,\mathrm{Hz}$. Pri $500\,\mathrm{Hz}$ je $\pi\nu b = \frac\pi2$ in razmerje $\frac{4}{\pi^2} = 0{,}405$, zato je $P = 0{,}81\,\mathrm{N\,s}$. Mehkejša konica da ničlo že pri $500\,\mathrm{Hz}$: počasnejši udarec visokih frekvenc ne vzbudi.
+Ničla: $\pi\nu b = \pi$, torej $\nu = \frac1b = 1000\,\mathrm{Hz}$. Pri $500\,\mathrm{Hz}$ je $\pi\nu b = \frac\pi2$ in razmerje $\frac{4}{\pi^2} = 0{,}405$, zato je $P = 0{,}81\,\mathrm{N\,s}$. Mehkejša konica da ničlo že pri $500\,\mathrm{Hz}$: počasnejši udarec visoke frekvence vzbudi le še šibko.
 :::
 
 ## Pogoste napake

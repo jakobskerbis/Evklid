@@ -337,7 +337,7 @@ Zaslon svetlosti ne kodira linearno: pri korekciji gama z eksponentom $\frac{1}{
 ## Drugače: Uporaba v stroki
 
 - **Varstvo pri delu.** Izpostavljenost plinu ali hrupu je integral po času. Merilnik na delavčevem ovratniku shranjuje odčitke, program jih sešteje po trapeznem pravilu in odmerek primerja z dovoljenim. Ker so razmiki včasih neenaki, sešteva pas za pasom.
-- **Strojništvo.** Ploščina pod natezno krivuljo je energija, ki jo material vpije pred lomom. Preizkuševalni stroj zapiše več tisoč točk, zato zadošča trapezno pravilo.
+- **Strojništvo.** Ploščina pod krivuljo sile v odvisnosti od raztezka je energija, ki jo preizkušanec vpije do loma. Preizkuševalni stroj zapiše več tisoč točk, zato zadošča trapezno pravilo.
 - **Elektrotehnika.** Pametni števec iz vzorcev moči računa energijo, merilnik v električnem vozilu pa iz vzorcev toka naboj baterije. Majhna stalna napaka toka se pri dolgem integriranju nabira, zato se ocena naboja občasno popravi.
 - **Finance.** Opcija je pravica do poznejšega nakupa ali prodaje po vnaprej določeni ceni. Njena vrednost je pričakovano izplačilo, preračunano na današnji dan, torej integral izplačila, pomnoženega z gostoto verjetnosti. Graf izplačila ima prelom, zato integral tam razdelijo na dva dela, da ostane vsak kos gladek.
 - **Zvok in slika.** Glasnost odseka posnetka določa povprečje kvadrata signala, izračunano iz vzorcev, ki so že od začetka v enakih razmikih.

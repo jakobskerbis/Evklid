@@ -109,7 +109,7 @@ podnapis: Dnevna energija sonca in vetra (v MWh); črtkani črti sta povprečji
 
 Kadar je sonce nad povprečjem, je veter večinoma pod njim. Produkt obeh odmikov je takrat negativen. Povprečni produkt odmikov zato meri, ali količini nihata v isto ali v nasprotno smer.
 
-**Definicija.** Kovarianca je
+**Definicija.** Če imata $X$ in $Y$ disperzijo, je njuna kovarianca
 
 $$K(X, Y) = E\big((X - E(X))(Y - E(Y))\big)$$
 
@@ -135,7 +135,7 @@ opis: Interaktivna skica. Stolpci kažejo skupno energijo za pet dni, 11, 9, 12,
 
 **Izrek (neodvisnost).** Če sta $X$ in $Y$ neodvisni in imata pričakovani vrednosti, je $E(XY) = E(X)\,E(Y)$. Zato je $K(X, Y) = 0$ in, če disperziji obstajata, $D(X + Y) = D(X) + D(Y)$.
 
-**Dokaz.** Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot. $\blacksquare$
+**Dokaz** (diskretni primer). Zaradi neodvisnosti je $p_{ij} = P(X = x_i)\,P(Y = y_j)$, zato dvojna vsota $\sum_{i,j} x_i y_j\, p_{ij}$ razpade na produkt dveh vsot. $\blacksquare$
 
 **Obrat ne velja.** Naj $X$ zavzame $-1$, $0$, $1$ z verjetnostjo $\frac{1}{3}$ in naj bo $Y = X^2$. Potem je $E(X) = 0$ in $E(XY) = E(X^3) = 0$, torej je kovarianca 0. Vendar $X$ povsem določa $Y$. Takima spremenljivkama rečemo **nekorelirani**, neodvisni pa nista.
 
@@ -273,7 +273,7 @@ $D(X) = \frac{1}{2} - \left(\frac{2}{3}\right)^2 = \frac{1}{18}$.
 
 $E(Z) = 900 \cdot \frac{2}{3} - 400 = 200$ in $D(Z) = 900^2 \cdot \frac{1}{18} = 45000$.
 
-Pričakujemo 200 m³ vode za namakanje, standardni odklon pa je $\sqrt{45000} \approx 212{,}1$ m³. Odklon je večji od pričakovane vrednosti, zato je primanjkljaj povsem mogoč.
+Pričakujemo 200 m³ vode za namakanje, standardni odklon pa je $\sqrt{45000} \approx 212{,}1$ m³. Primanjkljaj ni redek: nastane pri $X < \frac{4}{9}$, torej z verjetnostjo $\left(\frac{4}{9}\right)^2 \approx 0{,}20$.
 :::
 
 ## Pogoste napake
@@ -372,7 +372,7 @@ Izračunajmo vse tri količine za elektrarni. Odmika od povprečij 6 in 5 sta $u
 
 ## Drugače: Uporaba v stroki
 
-- **Biologija in mikrobiologija.** Pri naključno razporejenih osebkih je število na vzorčno ploskev Poissonovo, zato sta povprečje in disperzija enaka. Če je disperzija precej večja od povprečja, osebki živijo v gručah.
+- **Biologija in mikrobiologija.** Pri naključno razporejenih osebkih je število na vzorčno ploskev Poissonovo, zato sta povprečje in disperzija enaka. Če je disperzija precej večja od povprečja, osebki niso razporejeni naključno in enakomerno; pogosto živijo v gručah.
 - **Elektronika.** Moč šuma s pričakovano vrednostjo 0 je sorazmerna z disperzijo napetosti. Neodvisnim virom šuma zato seštevamo moči, ne napetosti.
 - **Finance.** Standardni odklon donosa je mera tveganja. Razpršitev naložb pomaga najbolj, kadar so kovariance majhne ali negativne.
 - **Vodarstvo.** Visoki vodi dveh pritokov po istem dežju imata pozitivno kovarianco. Kdor ju obravnava kot neodvisni, podceni nihanje pretoka pod sotočjem.
@@ -492,6 +492,7 @@ integral: 2*x^3 | x | 0 | 1 | 1/2
 enako: 1/2-(2/3)^2 | 1/18
 vrednost: 900*2/3-400 | 200
 vrednost: sqrt(900^2/18) | 212.1
+vrednost: (4/9)^2 | 0.20
 vrednost: 4*0.21+12*(3/10*2/9-0.09) | 0.56
 vrednost: 30*1.2+10 | 46
 vrednost: 30*sqrt(0.56) | 22.4

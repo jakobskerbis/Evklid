@@ -9,7 +9,7 @@ Na odvodu lakirnice merilnik hlapov topil beleži dva signala. Prvi kanal zazna 
 
 $$\begin{cases} x + y = s_1 \\ x + 1{,}01\,y = s_2 \end{cases}$$
 
-V ponedeljek so odčitali $s_1 = 2{,}00$ in $s_2 = 2{,}01$, torej $x = 1$ in $y = 1$. Uro pozneje je bil drugi signal $2{,}02$. Izračun zdaj pravi $x = 0$ in $y = 2$: acetona ni več, toluena je dvakrat toliko. Signal se je premaknil le za pol odstotka.
+V ponedeljek so odčitali $s_1 = 2{,}00$ in $s_2 = 2{,}01$, torej $x = 1$ in $y = 1$. Uro pozneje je bil prvi signal enak, drugi pa $2{,}02$. Izračun zdaj pravi $x = 0$ in $y = 2$: acetona ni več, toluena je dvakrat toliko. Signal se je premaknil le za pol odstotka.
 
 Merilnik ni pokvarjen, račun je pravilen. Izločanje neznank pove rešitev, ne pa, koliko ji zaupati. Pri tisočih neznank se pridruži še vprašanje hitrosti. Za hitrost skrbijo **LU razcep** in **iterativne metode**, skrivnost pa razkrije **število občutljivosti**.
 
@@ -409,7 +409,7 @@ točka: 12; -6 | B | pod | polno
 + Uporabiš iterativno metodo, na primer Gauss-Seidlovo, in ustaviš, ko je ocena napake dovolj majhna.
 - Iterativna metoda ne pride v poštev, ker potrebuje začetni približek blizu rešitve.
 ~ To velja za Newtonovo metodo. Pri strogo diagonalno dominantni matriki je začetek poljuben.
-> En korak stane le nekaj milijonov operacij, konvergenca pa je zagotovljena.
+> En korak stane le okoli $13$ milijonov operacij, konvergenca pa je zagotovljena.
 
 :::simboli
 A | matrika sistema | | | koeficienti enačb

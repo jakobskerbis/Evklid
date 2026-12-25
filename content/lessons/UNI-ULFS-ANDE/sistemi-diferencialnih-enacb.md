@@ -139,7 +139,7 @@ $$\begin{aligned} x_n' = {} & -a_0x_1 - a_1x_2 - \cdots \\ & - a_{n-1}x_n + f(t)
 
 Pri $n = 2$ ima matrika vrstici $(0, 1)$ in $(-q, -p)$, sled $-p$ in determinanto $q$. Lastne vrednosti rešijo $\lambda^2 + p\lambda + q = 0$: to je karakteristična enačba, ki jo že poznaš. Lastni vektor za $\lambda$ je $(1, \lambda)$, saj je pri $y = e^{\lambda t}$ odvod $\lambda$-krat večji.
 
-Prevedba deluje tudi za **nelinearne** enačbe. Nihalo $\varphi'' = -\frac{g}{l}\sin\varphi$ postane $x_1' = x_2$, $x_2' = -\frac{g}{l}\sin x_1$. Računalniški reševalniki zahtevajo prav to obliko.
+Prevedba deluje tudi za **nelinearne** enačbe. Nihalo $\varphi'' = -\frac{g}{l}\sin\varphi$ postane $x_1' = x_2$, $x_2' = -\frac{g}{l}\sin x_1$. Večina računalniških reševalnikov zahteva prav to obliko.
 
 *Obratna pot* je **eliminacija**: iz prve enačbe sistema $2 \times 2$ izrazimo $y$ (če je $b \neq 0$), ga vstavimo v drugo in dobimo enačbo drugega reda za $x$.
 
@@ -157,7 +157,7 @@ Dve masi na vzmeteh opišeta dve enačbi drugega reda. Koliko enačb prvega reda
 
 $$\vec x_p = \Phi(t)\int \Phi^{-1}(t)\vec f(t)\,dt.$$
 
-**9. Kam gre rešitev?** Ravnovesje homogenega sistema je **asimptotsko stabilno**, če gredo vse rešitve proti njemu. To velja natanko tedaj, ko imajo vse lastne vrednosti negativen realni del. Za $2 \times 2$ je pogoj preprost: sled $< 0$ in determinanta $> 0$.
+**9. Kam gre rešitev?** Ravnovesje $\vec 0$ homogenega sistema s konstantno matriko je **asimptotsko stabilno**, če gredo vse rešitve proti njemu. To velja natanko tedaj, ko imajo vse lastne vrednosti negativen realni del. Za $2 \times 2$ je pogoj preprost: sled $< 0$ in determinanta $> 0$.
 
 | Lastne vrednosti | Fazni portret |
 |---|---|
@@ -230,7 +230,7 @@ Masna bilanca: $V\,c' = $ dotok mase $-$ odtok mase $+$ nastajanje; nato $\vec c
 
    Zato je $c_1 = 6 + e^{-t} + 2e^{-4t}$ in $c_2 = 8 + 2e^{-t} - 2e^{-4t}$.
 7. $c_2' = -2e^{-t} + 8e^{-4t} = 0$ da $e^{3t} = 4$, torej $t = \frac{\ln 4}{3} \approx 0{,}462$ dneva, približno $11$ ur. Takrat je $c_2 \approx 8{,}94\,\mathrm{g/m^3}$.
-8. Odgovor: koncentraciji se vrneta na $6$ in $8\,\mathrm{g/m^3}$. Drugi bazen je ob okvari že v ravnovesju, a vseeno naraste do $8{,}94\,\mathrm{g/m^3}$, ker onesnaženje pride z zamudo.
+8. Odgovor: koncentraciji se vrneta na $6$ in $8\,\mathrm{g/m^3}$. Koncentracija v drugem bazenu je na začetku že enaka ravnovesni, a vseeno naraste do $8{,}94\,\mathrm{g/m^3}$, ker onesnaženje pride z zamudo.
 
 ### Primer 3: hlajenje reaktorja (izpitna raven)
 
@@ -353,7 +353,7 @@ Trgovec spreminja ceno glede na zalogo. Naj bo $s$ odmik zaloge, $p$ odmik cene 
 
 1. (a) Prvo enačbo odvajamo in vstavimo drugo: $s'' = p' = -4s - ap$. Ker je $p = s'$, je $s'' = -4s - as'$, torej $s'' + as' + 4s = 0$.
 2. (b) Sled je $-a$, determinanta $4$, zato $\lambda = \frac{-a \pm \sqrt{a^2-16}}{2}$. Pri $a = 0$ je $\lambda = \pm 2i$: središče, zaloga in cena nihata brez konca s periodo $\pi$ tednov.
-3. Pri $0 < a < 4$ je realni del $-\frac{a}{2}$ negativen: stabilna spirala, dušeno nihanje. Pri $a = 4$ je $\lambda = -2$ dvojna. Pri $a > 4$ sta lastni vrednosti realni, različni in negativni: stabilen vozel brez nihanja.
+3. Pri $0 < a < 4$ je realni del $-\frac{a}{2}$ negativen: stabilna spirala, dušeno nihanje. Pri $a = 4$ je $\lambda = -2$ dvojna: vozel je stabilen, nihanja ni več. Pri $a > 4$ sta lastni vrednosti realni, različni in negativni: stabilen vozel brez nihanja.
 4. (c) Pri $a = 4$ ima $A$ vrstici $(0, 1)$ in $(-4, -4)$, zato ima $A + 2I$ vrstici $(2, 1)$ in $(-4, -2)$. Za $\lambda = -2$ rešimo $2v_1 + v_2 = 0$. Edina smer je $\vec v = (1, -2)$, ker matrika $A + 2I$ ni ničelna.
 5. Iščemo $\vec w$ z $(A + 2I)\vec w = \vec v$: $2w_1 + w_2 = 1$ in $-4w_1 - 2w_2 = -2$. Vzamemo $\vec w = (0, 1)$.
 6. Splošna rešitev je $e^{-2t}\left[C_1\vec v + C_2(t\vec v + \vec w)\right]$. Pri $t = 0$ je $C_1 = 1$ in $-2C_1 + C_2 = 0$, torej $C_2 = 2$.
@@ -430,7 +430,7 @@ Variacija konstant dobi obliko
 
 $$\vec x(t) = e^{At}\vec x_0 + \int_0^t e^{A(t-\tau)}\vec f(\tau)\,d\tau.$$
 
-**Opozorilo.** Pravilo $e^{A+B} = e^Ae^B$ v splošnem velja le, kadar matriki komutirata, $AB = BA$. Zato pri spremenljivi matriki $A(t)$ rešitev praviloma **ni** $e^{\int A(t)\,dt}\vec x_0$, čeprav to pri eni sami enačbi drži.
+**Opozorilo.** Pravilo $e^{A+B} = e^Ae^B$ zanesljivo velja, kadar matriki komutirata, $AB = BA$, sicer pa praviloma ne. Zato pri spremenljivi matriki $A(t)$ rešitev praviloma **ni** $e^{\int A(t)\,dt}\vec x_0$, čeprav to pri eni sami enačbi drži.
 
 **Zakaj sled in determinanta zadoščata?** Pri $2 \times 2$ je sled vsota, determinanta pa produkt lastnih vrednosti. Pri realnih lastnih vrednostih pozitiven produkt pomeni isti predznak, negativna vsota pa, da je ta predznak minus. Pri paru $\alpha \pm i\beta$ je produkt $\alpha^2 + \beta^2$ vedno pozitiven, vsota je $2\alpha$ in odloča o stabilnosti.
 
