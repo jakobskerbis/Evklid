@@ -54,11 +54,11 @@ Drugi člen niha z dvojno frekvenco in ima povprečje nič. Ostane
 
 $$P = UI\cos\varphi$$
 
-**Jalova moč** $Q = UI\sin\varphi$ (enota $\mathrm{var}$) meri energijo, ki med virom in bremenom samo niha. Za sinusne veličine velja $S^2 = P^2 + Q^2$, faktor moči pa je enak $\cos\varphi$.
+**Jalova moč** $Q = UI\sin\varphi$ (enota $\mathrm{var}$) je amplituda tistega dela trenutne moči, ki med virom in bremenom samo niha in ima povprečje nič. Za sinusne veličine velja $S^2 = P^2 + Q^2$, faktor moči pa je enak $\cos\varphi$.
 
 ### Slika 2: tabela vzorcev
 
-Usmernik, ki napaja omrežni usmerjevalnik podatkov, ne jemlje sinusnega toka. Kondenzator v njem se polni samo ob vrhu napetosti, zato tok teče v kratkih sunkih. Digitalni merilnik moči v eni periodi odčita osem parov vzorcev:
+Usmernik, ki napaja velik omrežni usmerjevalnik v podatkovnem centru, ne jemlje sinusnega toka. Kondenzator v njem se polni samo ob vrhu napetosti, zato tok teče v kratkih sunkih. Digitalni merilnik moči v eni periodi odčita osem parov vzorcev:
 
 | $k$ | $u_k$ [V] | $i_k$ [A] | $u_k i_k$ [W] |
 |---|---|---|---|
@@ -118,17 +118,17 @@ Iz slike sledijo tri pravila:
 
 - **Območji izbereš po $U$ in $I$, ne po moči.** Pri majhnem $\cos\varphi$ je odklon majhen, čeprav je tokovna veja že preobremenjena. Zato ob vatmetru priključiš še ampermeter in voltmeter.
 - **Zvezdici pravilno.** Zvezdica tokovne veje gleda proti omrežju, zvezdica napetostne je na istem vodniku kot tokovna veja. Če eno vejo obrneš, se odklonu zamenja predznak.
-- **Merilnik porablja.** Pri vezavi s slike teče skozi tokovno vejo tudi tok napetostne veje, zato inštrument pokaže za $U^2/R_V$ preveč. Če napetostno vejo priključiš pred tokovno, pokaže preveč za $I^2 R_A$. Popravek je pomemben pri majhnih močeh, na primer pri porabi naprave v pripravljenosti.
+- **Merilnik porablja.** Pri vezavi s slike teče skozi tokovno vejo tudi tok napetostne veje, zato inštrument pokaže za $U^2/R_V$ preveč. Če napetostno vejo priključiš pred tokovno, pokaže preveč za $I^2 R_A$. Pri tem je $R_V$ upornost napetostne, $R_A$ pa upornost tokovne veje. Popravek je pomemben pri majhnih močeh, na primer pri porabi naprave v pripravljenosti.
 
 :::premisli
-Na vatmeter z območjema $300\,\mathrm{V}$ in $5\,\mathrm{A}$ priključiš tuljavo s $\cos\varphi = 0{,}1$. Kazalec kaže komaj desetino skale. Smeš preklopiti na tokovno območje $1\,\mathrm{A}$, da bo odčitek natančnejši?
+Na vatmeter z območjema $300\,\mathrm{V}$ in $5\,\mathrm{A}$ priključiš tuljavo s $\cos\varphi = 0{,}1$, ki je na napetosti $230\,\mathrm{V}$. Kazalec kaže komaj desetino skale. Oceni tok skozi tuljavo. Smeš preklopiti na tokovno območje $1\,\mathrm{A}$, da bo odčitek natančnejši?
 ---
 Najprej poglej ampermeter. Pri $230\,\mathrm{V}$ in desetini polnega odklona ($150\,\mathrm{W}$) je tok $150/(230 \cdot 0{,}1) \approx 6{,}5\,\mathrm{A}$. Tokovna veja je že zdaj preobremenjena, na nižjem območju bi jo poškodoval. Majhen odklon ne pomeni majhnega toka.
 :::
 
 ### Slika 4: tri faze, tri vrata
 
-Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov ($n_W$) potrebuješ pri danem številu vodnikov, pove preglednica:
+Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N. Napetost faze proti N je **fazna napetost** $U_f$, med dvema fazama je **medfazna napetost** $U_L$. V simetričnem omrežju je $U_L = \sqrt{3}\,U_f$ (v nizkonapetostnem omrežju $230\,\mathrm{V}$ in $400\,\mathrm{V}$). Skupna moč je vsota moči vseh faz. Koliko vatmetrov ($n_W$) potrebuješ pri danem številu vodnikov, pove preglednica:
 
 | vodi, breme | $n_W$ | moč |
 |---|---|---|
@@ -136,7 +136,7 @@ Trifazni sistem ima fazne vodnike L1, L2 in L3, lahko pa tudi nevtralni vodnik N
 | 4, simetrično | 1 | $3P_1$ |
 | 3, poljubno | 2 | vsota dveh |
 
-**Simetrično** je breme, pri katerem so vsi fazni tokovi enako veliki in enako zamaknjeni. Takrat velja $P = 3U_f I\cos\varphi$ oziroma
+**Simetrično** je breme, pri katerem so vsi fazni tokovi enako veliki in enako zamaknjeni. Takrat pri sinusnih veličinah velja $P = 3U_f I\cos\varphi$, kjer je $\varphi$ kot med *fazno* napetostjo in tokom iste faze, oziroma
 
 $$P = \sqrt{3}\,U_L I\cos\varphi$$
 
@@ -211,7 +211,7 @@ Vsota da $2\cos\varphi\cos 30^\circ = \sqrt{3}\cos\varphi$, torej res
 
 $$P_1 + P_3 = \sqrt{3}\,U_L I\cos\varphi$$
 
-Razlika $P_3 - P_1 = U_L I\sin\varphi$ pa vsebuje jalovo moč. Za **simetrično** breme in fazno zaporedje L1, L2, L3 velja
+Razlika $P_3 - P_1 = U_L I\sin\varphi$ pa vsebuje jalovo moč. Za **simetrično** breme, sinusne veličine in fazno zaporedje L1, L2, L3 velja
 
 $$Q = \sqrt{3}\,(P_3 - P_1)$$
 
@@ -233,9 +233,9 @@ opis: Interaktivna skica. Učenec na kazalčnem diagramu vrti tokova in spreminj
 :::
 
 :::premisli
-Aronovo vezavo uporabiš v omrežju, kjer je priključen tudi N in po njem teče tok. Zakaj vsota dveh vatmetrov ni več prava moč?
+Aronovo vezavo uporabiš v omrežju, kjer je priključen tudi N in po njem teče tok. Zakaj vsota dveh vatmetrov v splošnem ni več prava moč?
 ---
-Po N teče tok, torej $i_1 + i_2 + i_3 \neq 0$ in dokaz odpove. Vodniki so štirje, izrek zato zahteva tri vatmetre. Če je breme simetrično, je tok v N nič in vsota je slučajno spet prava.
+Po N teče tok, torej $i_1 + i_2 + i_3 \neq 0$ in dokaz odpove. Vodniki so štirje, izrek zato zahteva tri vatmetre. Če je breme simetrično in so tokovi sinusni, je tok v N nič in vsota je slučajno spet prava.
 :::
 
 ### Slika 6: od moči k energiji
@@ -411,7 +411,7 @@ V delavnici za toplotno obdelavo kovin so na trivodno omrežje z medfazno napeto
 
 ### Naloga 2
 
-Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrično breme izpelji odčitka v Aronovi vezavi ter enačbo za $\tan\varphi$ iz obeh odčitkov. Utemelji, ali izrek velja tudi, kadar trifazni frekvenčni pretvornik (elektronska naprava za spreminjanje hitrosti motorja) iz omrežja jemlje nesinusne tokove.
+Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrično breme izpelji odčitka v Aronovi vezavi ter enačbo za $\tan\varphi$ iz obeh odčitkov. Utemelji, ali izrek velja tudi, kadar trifazni frekvenčni pretvornik (elektronska naprava za spreminjanje hitrosti motorja) iz omrežja po treh vodnikih (brez N) jemlje nesinusne tokove.
 
 **Rešitev:**
 
@@ -426,7 +426,7 @@ Natančno navedi Blondelov izrek in ga dokaži za tri vodnike. Nato za simetrič
 
 ### Naloga 3
 
-Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje velik tok, zato moč ene faze merimo prek tokovnega transformatorja s prestavo $200/5$. Sekundarni tok zaradi izgub v jedru **prehiteva** pravi tok za kotni pogrešek $\delta = 0{,}50^\circ$; prestava je točna. (a) Izpelji približek za relativni pogrešek izmerjene moči. (b) Napetost je $230\,\mathrm{V}$, sekundarni tok $4{,}00\,\mathrm{A}$, pravi faktor moči $0{,}50$. Izračunaj pravo in izmerjeno moč ter relativni pogrešek. (c) Kolikšen bi bil pogrešek pri faktorju moči $0{,}10$ in kolikšen pri $0{,}95$? Kaj sledi za mesto meritve?
+Indukcijska talilna peč (kovino talijo tokovi, ki jih inducira tuljava) jemlje velik tok, zato moč ene faze merimo prek tokovnega transformatorja s prestavo $200/5$. Sekundarni tok zaradi magnetilnega toka jedra **prehiteva** pravi tok za kotni pogrešek $\delta = 0{,}50^\circ$; prestava je točna. (a) Izpelji približek za relativni pogrešek izmerjene moči. (b) Napetost je $230\,\mathrm{V}$, sekundarni tok $4{,}00\,\mathrm{A}$, pravi faktor moči $0{,}50$. Izračunaj pravo in izmerjeno moč ter relativni pogrešek. (c) Kolikšen bi bil pogrešek pri faktorju moči $0{,}10$ in kolikšen pri $0{,}95$? Kaj sledi za mesto meritve?
 
 **Rešitev:**
 
@@ -592,6 +592,8 @@ N_d | število razdelkov skale | | –
 \alpha | odklon v razdelkih | \alpha = \frac{P}{k_W} | –
 U_L | medfazna napetost | U_L = \sqrt{3}\,U_f | V
 U_f | fazna napetost | | V
+R_V | upornost napetostne veje vatmetra | | \Omega
+R_A | upornost tokovne veje vatmetra | | \Omega
 v_1, v_{N-1}, v_N | potenciali vodnikov | | V
 i_1, i_{N-1} | trenutni tokovi vodnikov | | A
 P_1 | odčitek vatmetra v L1 | P_1 = U_L I\cos(\varphi + 30^\circ) | W

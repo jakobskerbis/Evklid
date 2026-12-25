@@ -1139,8 +1139,8 @@ theorem bin_90 : 0.1175 < (binomial 400 ⟨1 / 5, p5⟩).real {k | 90 ≤ k} ∧
   obtain ⟨h1, h2, h3⟩ := bin_stevec
   rw [c, probReal_compl_eq_one_sub (Finset.measurableSet _), s]
   generalize ∑ k ∈ Finset.range 90, 400 !/(k ! * (400 - k)!) * 4 ^ (400 - k) = N at h1 h2 h3 ⊢
-  have p0 : 0 < 5 ^ 400 := Nat.pow_pos (by norm_num)
-  generalize 5 ^ 400 = M at h1 h2 h3 p0 ⊢
+  generalize 5 ^ 400 = M at h1 h2 h3 ⊢
+  have p0 : 0 < M := by omega
   have p : (0 : ℝ) < M := by exact_mod_cast p0
   have h4 : (1175 : ℝ) * M < 10000 * (M - N) := by rw [← Nat.cast_sub h3]; exact_mod_cast h1
   have h5 : 10000 * (M - (N : ℝ)) < 1185 * M := by rw [← Nat.cast_sub h3]; exact_mod_cast h2
@@ -1290,9 +1290,8 @@ theorem napaka_zamik {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProba
     refine le_trans (measureReal_mono fun ω _ => ?_) (measureReal_union_le _ _)
     by_contra q
     rw [Set.mem_union, not_or] at q
-    have q1 := not_le.mp q.1
-    have q2 := not_le.mp q.2
-    have q3 := abs_sub_abs_le_abs_sub b 0
+    have q1 : |pov (fun i ω => X i ω + b) n ω - (μ + b)| < |b| / 2 := not_le.mp fun a => q.1 a
+    have q2 : |pov (fun i ω => X i ω + b) n ω - μ| < |b| / 2 := not_le.mp fun a => q.2 a
     have q4 := abs_sub (pov (fun i ω => X i ω + b) n ω - μ) (pov (fun i ω => X i ω + b) n ω - (μ + b))
     rw [show pov (fun i ω => X i ω + b) n ω - μ - (pov (fun i ω => X i ω + b) n ω - (μ + b)) = b by ring] at q4
     linarith
@@ -1373,8 +1372,8 @@ theorem naloga1_prag : (∀ c : ℝ, (c - 0.5 - 400) / 20 ≥ 2.326 ↔ c ≥ 40
     have b := Fi_mono 2.375 (((c : ℝ) - 0.5 - 400) / 20) (by rw [le_div_iff₀ (by norm_num)]; linarith)
     linarith [Fi_tab2.2.2.2.2.1]
 
-/-- Naloga 1, tabelirane vrednosti (so med podatki naloge).
-pomozno – vrednosti so podane v besedilu naloge -/
+/-- Tabelirane vrednosti Φ(2,326), Φ(1,645) in Φ(0,12).
+pomozno – vrednosti so podane kot podatek -/
 theorem naloga1_vrednosti : |Fi 2.326 - 0.99| < 0.00005 ∧ |Fi 1.645 - 0.95| < 0.00005 ∧ |Fi 0.12 - 0.5478| < 0.00006 := by
   obtain ⟨a, b, c, -⟩ := Fi_tab2
   refine ⟨?_, ?_, ?_⟩ <;> rw [abs_lt] <;> constructor <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2]
@@ -1426,7 +1425,7 @@ besedilo: »Dobimo $\sqrt{t} \approx 16{,}28$ in $t \approx 265$ s.« -/
 theorem naloga1_cas (t : ℝ) (ht : 0 < t) (h : 4 * t + 2.326 * √(4 * t) = 4.5 * t - 1.645 * √(4.5 * t)) :
     |√t - 16.28| < 0.005 ∧ |t - 265| < 0.5 := by
   have a := (naloga1_enacba t ht).1.mp h
-  have k := koren 4.5 2.1213 2.1214 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have k := koren 4.5 2.1213 2.12133 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have b1 : 16.2828 < √t := by linarith [k.1]
   have b2 : √t < 16.2834 := by linarith [k.2]
   have e : √t * √t = t := Real.mul_self_sqrt ht.le
@@ -1645,7 +1644,7 @@ theorem naloga3_sklep {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProb
     refine (e.pas (by norm_num) 5).2.congr fun n => ?_
     rw [mul_one_div]
   refine ⟨?_, a, fun b => zero_ne_one (tendsto_nhds_unique a b)⟩
-  have w := ((Fi_zv.const_mul 2).sub continuous_const (y := (1 : ℝ))).tendsto 0
+  have w := (show Continuous fun δ => 2 * Fi δ - 1 from (Fi_zv.const_mul 2).sub continuous_const).tendsto 0
   rw [Fi_0] at w; norm_num at w; exact w
 example := naloga3_sklep _ _ zB
 
@@ -1703,10 +1702,12 @@ theorem mgf_produkt {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbab
   have mg : Measurable fun x : ℝ => (x - μ) / σ := by fun_prop
   have e : (fun ω => (S X n ω - n * μ) / (σ * √n)) = fun ω => (√n)⁻¹ * (∑ k ∈ Finset.range n, fun ω => (X k ω - μ) / σ) ω := by
     ext ω; rw [stand X μ σ hσ, Finset.sum_apply]
-  rw [e, mgf_const_mul, (h.zap.neodvisne.comp (fun _ x => (x - μ) / σ) fun _ => mg).mgf_sum fun i => mg.comp (hm i),
-    Finset.prod_congr rfl fun i _ => (((h.enake i).comp mg).comp (u := fun y => Real.exp ((√n)⁻¹ * t * y)) (by fun_prop)).integral_eq,
-    Finset.prod_const, Finset.card_range, div_eq_inv_mul]
-  rfl
+  have s : mgf (∑ k ∈ Finset.range n, fun ω => (X k ω - μ) / σ) P ((√n)⁻¹ * t) =
+      ∏ k ∈ Finset.range n, mgf (fun ω => (X k ω - μ) / σ) P ((√n)⁻¹ * t) :=
+    (h.zap.neodvisne.comp (fun _ x => (x - μ) / σ) fun _ => mg).mgf_sum (fun i => mg.comp (hm i)) _
+  have u : ∀ i, mgf (fun ω => (X i ω - μ) / σ) P ((√n)⁻¹ * t) = mgf (fun ω => (X 0 ω - μ) / σ) P ((√n)⁻¹ * t) := fun i =>
+    (((h.enake i).comp mg).comp (u := fun y => Real.exp ((√n)⁻¹ * t * y)) (by fun_prop)).integral_eq
+  rw [e, mgf_const_mul, s, Finset.prod_congr rfl fun i _ => u i, Finset.prod_const, Finset.card_range, div_eq_inv_mul]
 example := mgf_produkt _ _ 1 2 two_pos (fun i => by fun_prop) (zN 1 2) 3 0.5
 
 /-- Limita produktov: (1 + t²/(2n) + o(1/n))^n → e^(t²/2).
@@ -1802,10 +1803,9 @@ example := kviz_krivulji 2 two_pos 1 4 (by norm_num) (by norm_num)
 /-- Kviz 3, povratna informacija: dvakrat več meritev zoži le za √2.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-dvakrat
 besedilo: »Dvakrat več meritev zoži krivuljo le za faktor $\sqrt{2} \approx 1{,}4$, ne za 2.« -/
-theorem kviz_dvakrat (σ n : ℝ) (hn : 0 ≤ n) : σ / √(2 * n) = σ / √n / √2 ∧ |√2 - 1.4| < 0.05 := by
+theorem kviz_dvakrat (σ n : ℝ) : σ / √(2 * n) = σ / √n / √2 ∧ |√2 - 1.4| < 0.05 := by
   have k := koren 2 1.41 1.42 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨by rw [Real.sqrt_mul two_pos.le, div_div, mul_comm], by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
-example := kviz_dvakrat 1 4 (by norm_num)
 
 /-- Kviz 4: pravilni odklon, z in verjetnost.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-napaka

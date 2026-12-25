@@ -34,9 +34,9 @@ $$T y'(t) + y(t) = K u(t)$$
 
 Ko se hitrost ustali, je $y' = 0$ in ostane natanko stari statični opis $y = Ku$. Novi člen $T y'$ torej opiše samo prehod. Število $T > 0$ ima enoto sekunde in se imenuje **časovna konstanta**.
 
-**Definicija.** Sistem z vhodom $u$ in izhodom $y$ je **linearen in časovno nespremenljiv** (LTI), če
+**Definicija.** Sistem z vhodom $u$ in izhodom $y$ je **linearen in časovno nespremenljiv** (LTI), če pri ničelnem začetnem stanju velja:
 
-- vhodu $c_1 u_1 + c_2 u_2$ pri ničelnem začetnem stanju pripada izhod $c_1 y_1 + c_2 y_2$ (superpozicija);
+- vhodu $c_1 u_1 + c_2 u_2$ pripada izhod $c_1 y_1 + c_2 y_2$ (superpozicija);
 - zakasnjenemu vhodu $u(t - t_0)$ pripada enako zakasnjen izhod $y(t - t_0)$.
 
 Linearna diferencialna enačba s konstantnimi koeficienti ima obe lastnosti. Enačba s členom $y^2$ nima prve, enačba s koeficientom, ki se s časom spreminja, nima druge.
@@ -240,17 +240,17 @@ Nova je vezava, pri kateri se izhod vrne na vhod. Naj bo $R$ želena vrednost, $
 
 $$\frac{Y(s)}{R(s)} = \frac{G(s)}{1 + G(s)H(s)}$$
 
-Poli zaprte zanke so rešitve **karakteristične enačbe** $1 + GH = 0$, ne poli $G$. Povratna zveza zato lahko pole premakne: počasen sistem pohitri, neprevidna nastavitev pa stabilnega naredi nestabilnega.
+Taki vezavi rečemo **zaprta zanka**. Blok, ki iz razlike $E$ določi vhod naprave, je **regulator**; proporcionalni regulator razliko samo pomnoži z ojačenjem $K_r$. Poli zaprte zanke so rešitve **karakteristične enačbe** $1 + GH = 0$, ne poli $G$. Povratna zveza zato lahko pole premakne: počasen sistem pohitri, neprevidna nastavitev pa stabilnega naredi nestabilnega.
 
 :::premisli
-Motor s prenosno funkcijo $\dfrac{20}{0{,}4s + 1}$ zapreš v povratno zvezo s $H = 1$ in ojačevalnikom $K_r = 0{,}15$ pred motorjem. Ali bo zanka hitrejša ali počasnejša od samega motorja? Napovej, nato izračunaj pol.
+Motor s prenosno funkcijo $\dfrac{20}{0{,}4s + 1}$ zapreš v povratno zvezo s $H = 1$ in ojačevalnikom $K_r = 0{,}15$ pred motorjem. Ali se hitrost ustali točno pri želeni vrednosti? In kolikokrat hitrejša od samega motorja je zanka? Najprej napovej, nato izračunaj pol in statično ojačenje.
 ---
-Hitrejša. Karakteristična enačba je $0{,}4s + 1 + 0{,}15 \cdot 20 = 0$, torej $0{,}4s + 4 = 0$ in $s = -10\,\mathrm{s^{-1}}$. Časovna konstanta pade z $0{,}4\,\mathrm{s}$ na $0{,}1\,\mathrm{s}$. Cena: potrebna je večja začetna napetost, statično ojačenje zanke pa je $3/4$, zato ostane trajna napaka.
+Želene vrednosti ne doseže, zanka pa je štirikrat hitrejša. Karakteristična enačba je $0{,}4s + 1 + 0{,}15 \cdot 20 = 0$, torej $0{,}4s + 4 = 0$ in $s = -10\,\mathrm{s^{-1}}$. Časovna konstanta pade z $0{,}4\,\mathrm{s}$ na $0{,}1\,\mathrm{s}$. Cena: potrebna je večja začetna napetost, statično ojačenje zanke pa je $3/4$, zato ostane trajna napaka.
 :::
 
 ## Rešeni primeri
 
-### Primer 1: pretočni grelnik vode (energetika)
+### Primer 1: grelnik vode s stalnim pretokom (energetika)
 
 V dobro izolirani posodi je $50\,\mathrm{l}$ vode, ki jo električni grelnik z močjo $P$ segreva, mešalo pa meša. Njena toplotna kapaciteta je $C = 210\,\mathrm{kJ/K}$ (toliko toplote jo segreje za $1\,\mathrm{K}$). Vsako minuto priteče $1\,\mathrm{l}$ vode s temperaturo okolice, prav toliko segrete odteče. Odtok zato odnaša $h = 70\,\mathrm{W}$ na vsak kelvin razlike do okolice. Za temperaturno razliko do okolice $\vartheta$ velja $C\vartheta' + h\vartheta = P$. Na začetku ima voda temperaturo okolice. Določi prenosno funkcijo od moči do $\vartheta$, pol, končno razliko pri $2800\,\mathrm{W}$ in čas, v katerem doseže $95\,\%$ te razlike.
 
@@ -376,7 +376,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti antene in zakasnitve ojačevalnika je prenosna funkcija od krmilnega signala do kota $G(s) = \dfrac{10}{s(s + 2)(s + 5)}$ (čas v sekundah). Kot vodi proporcionalni regulator z ojačenjem $K_r > 0$ v zanki z enotsko negativno povratno zvezo. (a) Za katere $K_r$ je zanka stabilna? (b) S kolikšno krožno frekvenco niha antena na meji stabilnosti in kolikšna je perioda? (c) Večji $K_r$ pomeni hitrejše sledenje satelitu, nihanje pa izgubo signala. Določi največji $K_r$, pri katerem so vsi poli še realni, in vse tri pole pri njem. (d) Kolikšna je pri tem $K_r$ končna vrednost kota, če želeni kot skoči za $1^\circ$?
+Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti antene in zakasnitve ojačevalnika je prenosna funkcija od krmilnega signala do kota $G(s) = \dfrac{10}{s(s + 2)(s + 5)}$ (čas v sekundah). Kot vodi proporcionalni regulator z ojačenjem $K_r > 0$ v zanki z enotsko negativno povratno zvezo ($H = 1$). (a) Za katere $K_r$ je zanka stabilna? (b) S kolikšno krožno frekvenco niha antena na meji stabilnosti in kolikšna je perioda? (c) Večji $K_r$ pomeni hitrejše sledenje satelitu, nihanje pa izgubo signala. Določi največji $K_r$, pri katerem so vsi poli še realni, in vse tri pole pri njem. (d) Kolikšna je pri tem $K_r$ končna vrednost kota, če želeni kot skoči za $1^\circ$?
 
 **Rešitev:**
 
@@ -393,7 +393,7 @@ Velika satelitska antena se obrača z motorjem. Ob upoštevanju vztrajnosti ante
 
 ### Naloga 2
 
-Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji (čas je v mikrosekundah): integrator z operacijskim ojačevalnikom, $G_1(s) = \dfrac{1}{s}$, in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = \dfrac{9}{s^2 + 9}$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
+Natančno navedi definicijo BIBO stabilnosti in izrek, ki jo poveže s poli. Nato obravnavaj dve elektronski vezji (čas je v mikrosekundah): integrator z operacijskim ojačevalnikom, $G_1(s) = \dfrac{1}{s}$ (morebitni obrat predznaka izpustimo), in krog iz tuljave in kondenzatorja brez izgub, pri katerem je izhod napetost na kondenzatorju, $G_2(s) = \dfrac{9}{s^2 + 9}$. Za vsako vezje poišči omejeno vhodno napetost z neomejenim izhodom ali dokaži, da je ni. Zakaj meritev odziva na eno samo stopnico ne dokaže stabilnosti?
 
 **Rešitev:**
 
