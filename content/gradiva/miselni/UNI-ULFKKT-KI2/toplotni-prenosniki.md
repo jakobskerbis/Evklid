@@ -18,7 +18,7 @@ stanje: osnutek
   - stalna $U$ in $c_p$
 - Sotok in protitok
   - protitok ima večjo $\Delta T_\mathrm{ln}$
-  - le v protitoku hladna izstopi toplejša
+  - v protitoku lahko hladna izstopi toplejša, v sotoku nikoli
   - pri kondenzaciji pare smer ni pomembna
 - Obloge in popravki
   - faktor mašenja $R_f$ zmanjša $U$

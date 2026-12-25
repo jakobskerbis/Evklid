@@ -57,7 +57,7 @@ V skici plin po istih stopnicah tudi stisni nazaj. Najprej s premikanjem krogov 
 opis: Interaktivna skica. En mol argona pri 298 K se izotermno razširi z 10 na 1 bar, nato ga po istih stopnicah stisnemo nazaj. Na začetku sta stopnici dve, vmesni tlak je 4 bar: plin odda 3,34 kJ, za vrnitev prejme 11,15 kJ. Učenec premika vmesne tlake in dodaja stopnice. Pri tisoč stopnicah sta obe deli približno 5,7 kJ.
 :::
 
-**Izrek.** Med vsemi izotermnimi razširjanji idealnega plina od $V_1$ do $V_2$ odda plin največ dela pri reverzibilnem. **Dokaz.** Bat gre navzven le, če je $p_\mathrm{ex} \le p$. Pri $\mathrm{d}V > 0$ je zato $p_\mathrm{ex}\,\mathrm{d}V \le p\,\mathrm{d}V$; seštejemo po poti in dobimo $-W \le nRT\ln(V_2/V_1)$. Enakost velja le pri $p_\mathrm{ex} = p$. $\blacksquare$
+**Izrek.** Med vsemi izotermnimi razširjanji idealnega plina od $V_1$ do $V_2$ odda plin največ dela pri reverzibilnem. **Dokaz.** Bat naj bo tako lahek, da njegove kinetične energije ne štejemo. Tedaj gre navzven le, če je $p_\mathrm{ex} \le p$. Pri $\mathrm{d}V > 0$ je zato $p_\mathrm{ex}\,\mathrm{d}V \le p\,\mathrm{d}V$; seštejemo po poti in dobimo $-W \le nRT\ln(V_2/V_1)$. Enakost velja le pri $p_\mathrm{ex} = p$. $\blacksquare$
 
 :::premisli
 Plin spustimo v izpraznjeno posodo (vakuum), vse je toplotno izolirano. Tlak plina pade na polovico. Koliko dela odda idealni plin in kaj se zgodi z njegovo temperaturo?
@@ -91,7 +91,7 @@ Reakcije večinoma vodimo pri stalnem tlaku zraka. Tedaj del energije vedno pobe
 
 **Izrek.** Za zaprt sistem pri stalnem tlaku ($p = p_\mathrm{ex}$), v katerem je edino delo prostorninsko, je $\Delta H = Q_p$. **Dokaz.** Pri stalnem tlaku je $\Delta H = \Delta U + p\Delta V$. Vstavimo $\Delta U = Q_p - p\Delta V$ in ostane $\Delta H = Q_p$. $\blacksquare$
 
-Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji (prostornino trdnin in tekočin zanemarimo):
+Pri stalni prostornini je $W = 0$, zato je $\Delta U = Q_V$. Zaprta posoda izmeri $\Delta U$, odprta čaša $\Delta H$. Povezuje ju sprememba množine plinov v reakciji. Pri isti začetni in končni temperaturi velja (plini so idealni, prostornino trdnin in tekočin zanemarimo):
 
 $$\Delta H = \Delta U + \Delta n_\mathrm{g}RT$$
 
@@ -131,7 +131,7 @@ Zakaj adiabata doseže $1\,\mathrm{bar}$ pri manjši prostornini kot izoterma, �
 Pri izotermi kopel sproti vrača energijo, ki jo plin odda kot delo. Pri adiabati te toplote ni, plin se ohladi na $119\,\mathrm{K}$, hladnejši plin pa ima pri istem tlaku manjšo prostornino ($V = nRT/p$).
 :::
 
-**Pregled za idealni plin:**
+**Pregled za idealni plin s stalno $C_V$:**
 
 | Sprememba | $W$ | $Q$ |
 |---|---|---|
@@ -269,7 +269,7 @@ $W = 24{,}53\,\mathrm{kJ} \cdot \ln 7{,}00 \approx +47{,}7\,\mathrm{kJ}$ (plin d
 
 $$\Delta U = Q + W$$
 
-- **Delo** pri razširjanju določa zunanji tlak: $\delta W = -p_\mathrm{ex}\,\mathrm{d}V$. Plin odda največ dela pri reverzibilni izotermni spremembi.
+- **Delo** pri razširjanju določa zunanji tlak: $\delta W = -p_\mathrm{ex}\,\mathrm{d}V$. Med izotermnimi razširjanji med istima stanjema odda idealni plin največ dela pri reverzibilnem.
 - $U$ in $H$ sta **funkciji stanja**, $Q$ in $W$ sta odvisna od poti.
 - **Zaprta posoda** meri $Q_V = \Delta U$, **odprta čaša** $Q_p = \Delta H$.
 
@@ -364,7 +364,7 @@ Primerjava odpove pri temperaturi: gladino jezera vidiš naravnost, notranje ene
 
 $$C_p - C_V = \left[p + \left(\frac{\partial U_\mathrm{m}}{\partial V_\mathrm{m}}\right)_T\right]\left(\frac{\partial V_\mathrm{m}}{\partial T}\right)_p$$
 
-Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza. Pri tekočinah in trdninah je raztezek majhen, razlika pa prav tako večinoma majhna.
+Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza. Pri trdninah in pri vodi blizu sobne temperature je razlika majhna, pri organskih tekočinah pa ne: pri benzenu je okoli $30\,\%$ vrednosti $C_p$. Raztezek je sicer majhen, a prvi odvod je pri tekočinah zelo velik.
 
 **Od kod vemo, da je $U$ idealnega plina odvisna le od $T$?** Joule je plin spustil v izpraznjeno posodo, potopljeno v vodo, in spremembe temperature ni zaznal. Ker je bilo $Q = 0$ in $W = 0$, je sklepal, da se $U$ s prostornino ne spremeni. Natančnejši poskusi pri realnih plinih pokažejo majhno ohladitev: molekule se razmaknejo in pri tem premagujejo privlak, kar v Nalogi 2 opisuje člen z $a$.
 

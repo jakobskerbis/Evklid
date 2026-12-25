@@ -492,7 +492,7 @@ n | množina snovi | | mol
 \Delta | sprememba oziroma razlika | | | $\Delta p$: dodatni zunanji tlak
 H | entalpija | | kJ/mol
 S | entropija (na mol) | | J\,mol^{-1}\,K^{-1}
-V | prostornina | | m^3/mol
+V | prostornina | | m^3 | $V^\alpha$ in $\Delta_\mathrm{tr}V$: na mol
 V_\mathrm{m} | molska prostornina | V_\mathrm{m} = \frac{V}{n} | m^3/mol
 R | splošna plinska konstanta | | J\,mol^{-1}\,K^{-1} | $8{,}314$
 :::

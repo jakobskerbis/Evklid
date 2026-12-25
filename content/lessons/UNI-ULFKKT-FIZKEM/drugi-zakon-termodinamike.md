@@ -37,7 +37,7 @@ $$\Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$$
 
 Rezultat vsebuje le začetne in končne vrednosti, torej je $S$ funkcija stanja ($C_V$ smo vzeli za stalno). $\blacksquare$
 
-**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina in kopeli se ne spremeni nikoli, **skupna entropija pa se lahko poveča**. Primerjajmo notranjo energijo $U$ in entropijo $S$; $T$ je temperatura, pri kateri toplota prehaja:
+**3. Kje se entropija loči od energije.** V tabeli seštej zadnja stolpca. Pri reverzibilni poti dobiš $0$, pri dveh korakih $+7{,}9\,\mathrm{J/K}$, pri enem $+11{,}7\,\mathrm{J/K}$. Skupna energija plina, kopeli in okolice, ki prejme delo, se ne spremeni nikoli, **skupna entropija pa se lahko poveča**. Primerjajmo notranjo energijo $U$ in entropijo $S$; $T$ je temperatura, pri kateri toplota prehaja:
 
 | | $U$ | $S$ |
 |---|---|---|
@@ -59,12 +59,12 @@ Izraz za okolico velja, če je ta dovolj velika, da se ji temperatura ne spremen
 **4. Zakaj toplota teče na hladno.** Toplota $q > 0$ naj prehaja s telesa pri $T_\mathrm{H}$ na telo pri $T_\mathrm{C}$. Prvo izgubi $q/T_\mathrm{H}$ entropije, drugo dobi $q/T_\mathrm{C}$. Vsota $q\left(\frac{1}{T_\mathrm{C}} - \frac{1}{T_\mathrm{H}}\right)$ je pozitivna natanko tedaj, ko je $T_\mathrm{C} < T_\mathrm{H}$. To je **Clausiusova oblika** drugega zakona: toplota sama od sebe ne prehaja s hladnejšega na toplejše telo.
 
 :::premisli
-Plin se v izolirani posodi razširi v vakuum. Toplote ni, torej je $Q/T = 0$. Ali je zato $\Delta S = 0$?
+Idealni plin se v izolirani posodi razširi v vakuum. Toplote ni, torej je $Q/T = 0$. Ali je zato $\Delta S = 0$?
 ---
 Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije. Poiščemo reverzibilno pot med istima stanjema: izotermno razširjanje s $\Delta S = nR\ln(V_2/V_1) > 0$. Okolica se ne spremeni, skupna entropija naraste in plin se sam od sebe ne vrne.
 :::
 
-**5. Kaj entropija šteje.** Boltzmannova enačba $S = k_\mathrm{B}\ln\Omega$ poveže entropijo s številom mikrostanj $\Omega$, torej razporeditev delcev, ki dajo isto makroskopsko stanje. Če se prostornina podvoji, ima vsaka od $N_\mathrm{A}$ molekul dvakrat več mest: $\Omega$ naraste za faktor $2^{N_\mathrm{A}}$. Zato je na mol $\Delta S = k_\mathrm{B}N_\mathrm{A}\ln 2 = R\ln 2 \approx 5{,}76\,\mathrm{J/K}$, enako kot po definiciji s toploto.
+**5. Kaj entropija šteje.** Boltzmannova enačba $S = k_\mathrm{B}\ln\Omega$ poveže entropijo s številom mikrostanj $\Omega$, torej razporeditev delcev, ki dajo isto makroskopsko stanje. Če se molu idealnega plina pri stalni temperaturi prostornina podvoji, ima vsaka od $N_\mathrm{A}$ molekul dvakrat več mest: $\Omega$ naraste za faktor $2^{N_\mathrm{A}}$. Zato je na mol $\Delta S = k_\mathrm{B}N_\mathrm{A}\ln 2 = R\ln 2 \approx 5{,}76\,\mathrm{J/K}$, enako kot po definiciji s toploto.
 
 **6. Kako računamo.** Izberi reverzibilno pot, tudi če je resnična sprememba ireverzibilna:
 
@@ -75,7 +75,7 @@ Ne. Sprememba je ireverzibilna, zato $Q/T$ ni sprememba entropije. Poiščemo re
 | idealni plin | $nC_p\ln\frac{T_2}{T_1} - nR\ln\frac{p_2}{p_1}$ |
 | rev. adiabata | $0$ |
 
-Izraz za segrevanje velja pri stalnem tlaku, izraz za fazni prehod pa pri ravnotežni temperaturi $T$. Pri idealnem plinu se lahko spremenita temperatura in tlak hkrati.
+Toplotna kapaciteta $C_p$ naj bo stalna. Izraz za segrevanje velja pri stalnem tlaku, izraz za fazni prehod pa pri ravnotežni temperaturi $T$. Pri idealnem plinu se lahko spremenita temperatura in tlak hkrati.
 
 Po **tretjem zakonu** je entropija popolnega kristala pri $0\,\mathrm{K}$ enaka nič. Zato v tabelah najdemo absolutne vrednosti $S^\circ$ in iz njih izračunamo reakcijsko entropijo kot vsoto produktov minus vsoto reaktantov, vsako s svojim stehiometrijskim koeficientom.
 
@@ -83,7 +83,7 @@ Po **tretjem zakonu** je entropija popolnega kristala pri $0\,\mathrm{K}$ enaka 
 
 $$\Delta S_\mathrm{meš} = -nR\sum_i x_i\ln x_i$$
 
-Tu je $x_i$ množinski delež $i$-te sestavine, $n$ pa skupna množina. Deleži so manjši od $1$, zato je vsota vedno pozitivna in mešanje steče samo. Za zrak ($21\,\%$ kisika, preostanek obravnavamo kot dušik) dobimo $4{,}27\,\mathrm{J/K}$ na mol. Ločevanje pri $298\,\mathrm{K}$ mora to entropijo prenesti v okolico, kar stane vsaj $298 \cdot 4{,}27\,\mathrm{J} \approx 1{,}27\,\mathrm{kJ}$ dela na mol zraka. Manj ne bo porabila nobena naprava za kisik, naj bo še tako izpopolnjena.
+Tu je $x_i$ množinski delež $i$-te sestavine, $n$ pa skupna množina. Deleži so manjši od $1$, zato je vsota vedno pozitivna in mešanje steče samo. Za zrak ($21\,\%$ kisika, preostanek obravnavamo kot dušik) dobimo $4{,}27\,\mathrm{J/K}$ na mol. Popolno ločevanje pri $298\,\mathrm{K}$ mora to entropijo prenesti v okolico, kar stane vsaj $298 \cdot 4{,}27\,\mathrm{J} \approx 1{,}27\,\mathrm{kJ}$ dela na mol zraka. Manj za popolno ločitev ne bo porabila nobena naprava, naj bo še tako izpopolnjena.
 
 **Vrstni red dela pri nalogah.** Pri vprašanju »ali se to zgodi samo od sebe« ravnaj takole:
 
@@ -227,7 +227,7 @@ $$\Delta S_\mathrm{skup} = -\frac{3600}{363{,}15}\,\mathrm{kJ/K} + \frac{3168}{2
 6. Doba vračila: $\frac{9720}{2160} = 4{,}5$ leta.
 7. Odgovor: ponudba A krši drugi zakon in je ne podpišemo ne glede na ceno. B je izvedljiva, dosega $58\,\%$ Carnotove meje in se povrne v $4{,}5$ leta (brez vzdrževanja in obresti).
 
-Preden podpišeš, preveri še tretjo možnost. Če obrat hkrati kupuje toploto za ogrevanje po $0{,}08$ €/kWh, je kilovatna ura vroče vode kot toplota vredna $0{,}08$ €, kot elektrika iz naprave B pa le $0{,}12 \cdot 0{,}15 = 0{,}018$ €. Toploto z nizko temperaturo je najbolje porabiti kot toploto.
+Preden podpišeš, preveri še tretjo možnost. Če obrat hkrati kupuje toploto za ogrevanje po $0{,}08$ €/kWh, je kilovatna ura vroče vode kot toplota vredna $0{,}08$ €, kot elektrika iz naprave B pa le $0{,}12 \cdot 0{,}15 = 0{,}018$ €. Toploto z nizko temperaturo je pogosto najbolje porabiti kot toploto.
 
 ### Primer 4: zdaj ti – ali se lizocim pri 25 °C razvije?
 

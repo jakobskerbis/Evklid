@@ -65,7 +65,7 @@ $$\Phi = C_\mathrm{t}\,(T_\mathrm{t1} - T_\mathrm{t2})$$
 
 $$\Phi = C_\mathrm{h}\,(T_\mathrm{h2} - T_\mathrm{h1})$$
 
-To je bilanca. Velja za vsak prenosnik brez izgub, ne pove pa nič o velikosti. Velikost doda šele enačba za prenos.
+To je bilanca prenosnika brez izgub, v katerem se tekočinama spreminja le temperatura. Če para kondenzira, za njeno stran namesto tega velja $\Phi = \dot{m}_pq_i$, kjer je $\dot{m}_p$ pretok pare in $q_i$ specifična toplota kondenzacije. O velikosti bilanca ne pove nič. Velikost doda šele enačba za prenos.
 
 ### Od petih odsekov do logaritma
 
@@ -135,7 +135,7 @@ opis: Interaktivna skica. Laboratorijska dvojna cev s površino 0,128 m² v prot
 Sotok kljub temu ni brez pomena. Stena ima v njem najbolj izenačeno temperaturo, hladna tekočina pa nikjer ne pride v stik z zelo vročo steno. To izkoristijo pri snoveh, ki se na vroči steni prismodijo ali razgradijo.
 
 :::premisli
-V prenosniku na eni strani kondenzira para pri $120\,^\circ\mathrm{C}$, na drugi se segreva voda. Sodelavec želi zamenjati priključka vode, da bi »dobil protitok«. Napovej, za koliko se bo tok povečal.
+V prenosniku na eni strani kondenzira para pri $120\,^\circ\mathrm{C}$, na drugi se segreva voda. Sodelavec želi zamenjati priključka vode, da bi »dobil protitok«. Za koliko se bo tok povečal? Utemelji z razlikama na obeh koncih pred zamenjavo in po njej.
 ---
 Nič. Para ima vzdolž vse površine isto temperaturo, zato sta razliki na koncih v obeh primerih isti, le zamenjani. $\Delta T_\mathrm{ln}$ se ob zamenjavi $\Delta T_1$ in $\Delta T_2$ ne spremeni.
 :::
@@ -254,7 +254,7 @@ $\Delta T_\mathrm{ln} = (63 - 58)/\ln(63/58) \approx 60{,}47\,\mathrm{K}$ in $U 
 
 ## Povzetek
 
-- **Bilanca** brez izgub, $C = \dot{m}c_p$: $\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2}) = C_\mathrm{h}(T_\mathrm{h2} - T_\mathrm{h1})$.
+- **Bilanca** brez izgub in brez faznih sprememb, $C = \dot{m}c_p$: $\Phi = C_\mathrm{t}(T_\mathrm{t1} - T_\mathrm{t2}) = C_\mathrm{h}(T_\mathrm{h2} - T_\mathrm{h1})$.
 - **Enačba prenosa** z logaritemsko srednjo temperaturno razliko:
 
 $$\Phi = UA\,\Delta T_\mathrm{ln}$$
@@ -264,7 +264,7 @@ $$\Delta T_\mathrm{ln} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_
 - $\Delta T_1$ in $\Delta T_2$ sta razliki **med tekočinama** na obeh koncih prenosnika; če sta enaki, je $\Delta T_\mathrm{ln}$ kar ta vrednost.
 - Pogoji: stacionarno, brez izgub, stalna $U$ in $c_p$, čisti sotok ali protitok.
 - $\Delta T_\mathrm{ln}$ ni nikoli večja od aritmetične sredine.
-- **Protitok** ima pri istih temperaturah večjo $\Delta T_\mathrm{ln}$; le v njem lahko hladna tekočina izstopi toplejša od izstopajoče tople.
+- **Protitok** ima pri istih temperaturah večjo $\Delta T_\mathrm{ln}$, če se spreminjata obe temperaturi. V njem lahko hladna tekočina izstopi toplejša od izstopajoče tople, v sotoku nikoli.
 - **Obloge** dodajo zaporedna upora $R_f$ in zmanjšajo $U$; zapletene tokove popravi faktor $F \le 1$.
 
 ## Za izpit
@@ -347,7 +347,7 @@ Meja analogije: opeke se štejejo, toplota pa teče zaradi razlike **temperatur*
 
 ## Drugače: Bolj natančno
 
-**Zakaj ravno logaritemska.** Potrebna površina je $A = \dfrac{1}{U}\displaystyle\int_0^\Phi \dfrac{\mathrm{d}\varphi}{\Delta T}$. Srednja razlika je zato $\Phi$, deljen s tem integralom, torej **harmonična sredina** razlike po prenesenem toku. Pet odsekov iz razlage je bilo numerični približek prav tega integrala. Če $U$ ali $c_p$ nista stalna, zaprta formula odpade, integral pa ostane in ga računalnik sešteje po odsekih.
+**Zakaj ravno logaritemska.** Potrebna površina je $A = \dfrac{1}{U}\displaystyle\int_0^\Phi \dfrac{\mathrm{d}\varphi}{\Delta T}$. Srednja razlika je zato $\Phi$, deljen s tem integralom, torej **harmonična sredina** razlike po prenesenem toku. Pet odsekov iz razlage je bilo numerični približek prav tega integrala. Če $U$ ali $c_p$ nista stalna, zaprta formula odpade. Integral ostane, le da spremenljivi $U$ stoji pod njim, $A = \displaystyle\int_0^\Phi \dfrac{\mathrm{d}\varphi}{U\,\Delta T}$, in ga računalnik sešteje po odsekih.
 
 **Učinkovitost in število prenosnih enot.** Kadar izstopnih temperatur ne poznamo, je pripravneje primerjati dejanski tok z največjim možnim. Največjo spremembo $T_\mathrm{t1} - T_\mathrm{h1}$ lahko doživi le tok z manjšo kapaciteto $C_\mathrm{min}$, zato je **učinkovitost** $\varepsilon = \Phi/(C_\mathrm{min}(T_\mathrm{t1} - T_\mathrm{h1}))$. Odvisna je od **števila prenosnih enot** $\mathrm{NTU} = UA/C_\mathrm{min}$ in razmerja $C_r = C_\mathrm{min}/C_\mathrm{max}$. Za protitok velja
 

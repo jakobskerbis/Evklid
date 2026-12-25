@@ -118,7 +118,7 @@ Na eni strani tanke stene kondenzira para ($\alpha_1 = 10\,000$), na drugi teče
 Zdaj je $U \approx 39{,}8$. Dvojna $\alpha_1$ da $U \approx 39{,}9$, torej skoraj nič. Dvojna $\alpha_2$ da $U \approx 79{,}4$, skoraj dvakrat več. Izboljšati se splača le stran z večjim uporom; zato ima avtomobilski hladilnik rebra na strani zraka, ne na strani vode.
 :::
 
-Isto preskusi na reaktorju iz uvoda. Upora obeh filmov sta tam podobna, zato štirikrat hitrejše mešalo dvigne $U$ z $261$ na $369\,\mathrm{W/(m^2\,K)}$, ne na štirikratno vrednost. Nato vodo v plašču zamenjaj z zrakom: isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$. Opazuj, na kateri strani pade večina temperature.
+Isto preskusi na reaktorju iz uvoda. Privzemimo, da je $\alpha$ sorazmerna z $v^{0{,}8}$, kot pri turbulentnem toku v cevi (zakaj, izveš pri korelacijah). Upora obeh filmov sta tam podobna, zato štirikrat hitrejše mešalo dvigne $U$ z $261$ na $369\,\mathrm{W/(m^2\,K)}$, ne na štirikratno vrednost. Nato vodo v plašču zamenjaj z zrakom: isti ukrep zdaj spremeni $U$ le s $37{,}1$ na $38{,}7\,\mathrm{W/(m^2\,K)}$, štirikrat hitrejši zrak pa bi jo sam dvignil na $97{,}8\,\mathrm{W/(m^2\,K)}$. Opazuj, na kateri strani pade večina temperature.
 
 :::skica prestop-toplote/hitrosti
 opis: Interaktivna skica. Temperatura od zmesi pri 80 °C skozi 5 mm jekla do vode pri 20 °C; površini stene imata 53,9 °C in 49,0 °C, prehodnost je 261 W/(m² K). Učenec spreminja hitrost zmesi in hladila ter vodo zamenja z zrakom. Hitrejši tok stanjša svoj film, prehodnost pa se opazno poveča le, če pospeši stran z velikim uporom.
@@ -126,7 +126,7 @@ opis: Interaktivna skica. Temperatura od zmesi pri 80 °C skozi 5 mm jekla do vo
 
 ### Zakaj brezdimenzijska števila
 
-Prestopnost pri toku skozi cev je odvisna od šestih količin: hitrosti $v$, premera $L$, gostote $\rho$, viskoznosti $\eta$ (pogosta je tudi oznaka $\mu$), prevodnosti $\lambda$ in specifične toplote $c_p$. Če bi vsako preskusili pri desetih vrednostih, bi potrebovali milijon meritev. Rešitev ponudi dimenzijska analiza.
+Prestopnost pri toku skozi dolgo gladko cev je odvisna od šestih količin: hitrosti $v$, premera $L$, gostote $\rho$, viskoznosti $\eta$ (pogosta je tudi oznaka $\mu$), prevodnosti $\lambda$ in specifične toplote $c_p$. Če bi vsako preskusili pri desetih vrednostih, bi potrebovali milijon meritev. Rešitev ponudi dimenzijska analiza.
 
 **Izrek (Buckinghamov izrek Π).** Če je zveza med $n$ količinami neodvisna od izbire enot in v njih nastopa $k$ neodvisnih osnovnih dimenzij, jo lahko zapišemo kot zvezo med $n - k$ neodvisnimi brezdimenzijskimi števili.
 
@@ -134,7 +134,7 @@ Prestopnost pri toku skozi cev je odvisna od šestih količin: hitrosti $v$, pre
 
 $$\mathrm{Nu} = \frac{\alpha L}{\lambda} \qquad \mathrm{Re} = \frac{\rho vL}{\eta} \qquad \mathrm{Pr} = \frac{\eta c_p}{\lambda}$$
 
-Neodvisna so, ker $\alpha$ nastopa le v prvem, $v$ le v drugem in $c_p$ le v tretjem. Zato je $\mathrm{Nu} = f(\mathrm{Re}, \mathrm{Pr})$. Milijon meritev se skrči na nekaj deset, rezultat pa velja za vodo, mleko in zrak ter za cev vsakega premera.
+Neodvisna so, ker $\alpha$ nastopa le v prvem, $v$ le v drugem in $c_p$ le v tretjem. Zato je $\mathrm{Nu} = f(\mathrm{Re}, \mathrm{Pr})$. Pri desetih vrednostih vsakega števila se milijon meritev skrči na sto, rezultat pa velja za vodo, mleko in zrak ter za cev vsakega premera.
 
 | Število | Kaj primerja |
 |---|---|
@@ -154,8 +154,8 @@ kjer je $\nu = \eta/\rho$ kinematična viskoznost, $\beta$ temperaturni koeficie
 **Korelacija** je enačba, prilagojena meritvam. Zunaj območja, za katero je bila določena, ne velja. Za to lekcijo zadoščajo štiri vrste toka:
 
 - **Turbulentni tok v cevi** (Dittus–Boelter): $\mathrm{Nu} = 0{,}023\,\mathrm{Re}^{0{,}8}\,\mathrm{Pr}^{n}$, kjer je $n = 0{,}4$ pri segrevanju in $n = 0{,}3$ pri ohlajanju tekočine. Pogoji: gladka cev, $\mathrm{Re} > 10^4$, $0{,}6 < \mathrm{Pr} < 160$, cev daljša od desetih premerov, zmerne temperaturne razlike.
-- **Laminarni tok v cevi** ($\mathrm{Re} < 2300$; meja je dogovorna, nekateri viri navajajo $2100$), razvit tok: $\mathrm{Nu} = 3{,}66$ pri stalni temperaturi stene in $4{,}36$ pri stalni gostoti toplotnega toka.
-- **Laminarni tok vzdolž plošče** ($\mathrm{Re} < 5 \cdot 10^5$, $\mathrm{Pr} > 0{,}6$), povprečje po vsej dolžini: $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}$.
+- **Laminarni tok v cevi** ($\mathrm{Re} < 2300$; meja je dogovorna, nekateri viri navajajo $2100$), razvit tok: $\mathrm{Nu} = 3{,}66$ pri stalni temperaturi stene in $4{,}36$ pri stalni gostoti toplotnega toka. Tok je toplotno razvit šele po približno $0{,}05\,\mathrm{Re}\,\mathrm{Pr}$ premerih cevi; pri oljih z velikim $\mathrm{Pr}$ je to lahko več sto metrov. V krajši cevi je $\mathrm{Nu}$ večji.
+- **Laminarni tok vzdolž plošče** ($\mathrm{Re} < 5 \cdot 10^5$, $\mathrm{Pr} > 0{,}6$), stalna temperatura površine, povprečje po vsej dolžini: $\mathrm{Nu} = 0{,}664\,\mathrm{Re}^{1/2}\,\mathrm{Pr}^{1/3}$.
 - **Naravna konvekcija ob navpični steni** z višino $L$: $\mathrm{Nu} = 0{,}59\,\mathrm{Ra}^{1/4}$ za $10^4 < \mathrm{Ra} < 10^9$ in $\mathrm{Nu} = 0{,}10\,\mathrm{Ra}^{1/3}$ za $10^9 < \mathrm{Ra} < 10^{13}$.
 
 Dolžina $L$ v številih se imenuje **značilna dolžina**. Pri cevi je to notranji premer, pri plošči dolžina v smeri toka, pri navpični steni višina. Snovne lastnosti odčitamo pri povprečni temperaturi tekočine v cevi, pri plošči in naravni konvekciji pa pri **temperaturi filma** $(T_\mathrm{s} + T_\infty)/2$. Korelacije navadno napovejo $\alpha$ na $10$ do $25\,\%$ natančno, zato več kot dve ali tri veljavne števke nimajo pomena.
@@ -202,11 +202,11 @@ $\mathrm{Re} = \dfrac{\rho vL}{\eta}$, $\mathrm{Pr} = \dfrac{\eta c_p}{\lambda}$
 3. Mleko segrevamo, zato je $n = 0{,}4$: $\mathrm{Nu} = 0{,}023 \cdot 30\,750^{0{,}8} \cdot 6{,}84^{0{,}4} \approx 193$.
 4. $\alpha = 193 \cdot 0{,}57/0{,}025\,\mathrm{W/(m^2\,K)} \approx 4400\,\mathrm{W/(m^2\,K)}$.
 5. Film: $\delta = \lambda/\alpha = 0{,}57/4400\,\mathrm{m} \approx 1{,}3 \cdot 10^{-4}\,\mathrm{m}$.
-6. Odgovor: prestopnost je okoli $4{,}4\,\mathrm{kW/(m^2\,K)}$, ves upor pa je v plasti debeline $0{,}13\,\mathrm{mm}$. V njej ima mleko skoraj temperaturo stene, zato se tam rade nalagajo beljakovine.
+6. Odgovor: prestopnost je okoli $4{,}4\,\mathrm{kW/(m^2\,K)}$, ves upor pa je v plasti debeline $0{,}13\,\mathrm{mm}$. Tik ob steni ima mleko njeno temperaturo; če ta preseže približno $70\,^\circ\mathrm{C}$, se tam začnejo nalagati beljakovine.
 
 ### Primer 3 (težji): izgube toplovoda
 
-Skozi jekleno cev v toplotni postaji (prostoru, kjer stavba prevzame toploto iz omrežja) teče voda s $60\,^\circ\mathrm{C}$ in hitrostjo $0{,}80\,\mathrm{m/s}$. Notranji premer je $40\,\mathrm{mm}$, zunanji $48\,\mathrm{mm}$, prevodnost jekla $45\,\mathrm{W/(m\,K)}$. Zrak v prostoru ima $20\,^\circ\mathrm{C}$, prestopnost na zunanji strani je $15\,\mathrm{W/(m^2\,K)}$. Za vodo pri $60\,^\circ\mathrm{C}$ velja: $\rho = 983\,\mathrm{kg/m^3}$, $\eta = 4{,}67 \cdot 10^{-4}\,\mathrm{Pa\,s}$, $\lambda = 0{,}651\,\mathrm{W/(m\,K)}$, $\mathrm{Pr} = 2{,}99$.
+Skozi jekleno cev v toplotni postaji (prostoru, kjer stavba prevzame toploto iz omrežja) teče voda s $60\,^\circ\mathrm{C}$ in hitrostjo $0{,}80\,\mathrm{m/s}$. Notranji premer je $40\,\mathrm{mm}$, zunanji $48\,\mathrm{mm}$, prevodnost jekla $45\,\mathrm{W/(m\,K)}$. Zrak v prostoru ima $20\,^\circ\mathrm{C}$, prestopnost na zunanji strani (konvekcija in sevanje skupaj) je $15\,\mathrm{W/(m^2\,K)}$. Za vodo pri $60\,^\circ\mathrm{C}$ velja: $\rho = 983\,\mathrm{kg/m^3}$, $\eta = 4{,}67 \cdot 10^{-4}\,\mathrm{Pa\,s}$, $\lambda = 0{,}651\,\mathrm{W/(m\,K)}$, $\mathrm{Pr} = 2{,}99$.
 a) Izračunaj prestopnost na strani vode.
 b) Izračunaj izgubo na meter cevi, prehodnost glede na zunanjo ploščino in temperaturo zunanje površine.
 c) Kako izgubo spremeni dvakratna hitrost vode in kako dvakratna zunanja prestopnost?
@@ -371,8 +371,8 @@ Ista cev z notranjim premerom $25\,\mathrm{mm}$, tri tekočine. Kako se spremeni
 2. **Zrak pri $10\,\mathrm{m/s}$.** Vzamemo $\nu = 1{,}6 \cdot 10^{-5}\,\mathrm{m^2/s}$, $\lambda = 0{,}026\,\mathrm{W/(m\,K)}$, $\mathrm{Pr} = 0{,}71$. Najprej $\mathrm{Re} = 10 \cdot 0{,}025/(1{,}6 \cdot 10^{-5}) = 15\,625$.
 3. Tok je turbulenten, zrak segrevamo: $\mathrm{Nu} = 0{,}023 \cdot 15\,625^{0{,}8} \cdot 0{,}71^{0{,}4} \approx 45{,}4$ in $\alpha = 45{,}4 \cdot 0{,}026/0{,}025 \approx 47\,\mathrm{W/(m^2\,K)}$.
 4. **Hidravlično olje pri $1{,}2\,\mathrm{m/s}$.** Vzamemo $\rho = 870\,\mathrm{kg/m^3}$, $\eta = 0{,}050\,\mathrm{Pa\,s}$, $\lambda = 0{,}14\,\mathrm{W/(m\,K)}$. Zdaj je $\mathrm{Re} = 870 \cdot 1{,}2 \cdot 0{,}025/0{,}050 = 522$.
-5. Tok je laminaren, zato potence $0{,}8$ ne smemo uporabiti. V dolgi cevi s stalno temperaturo stene je $\mathrm{Nu} = 3{,}66$ in $\alpha = 3{,}66 \cdot 0{,}14/0{,}025 \approx 20\,\mathrm{W/(m^2\,K)}$.
-6. **Primerjava.** Mleko ima skoraj stokrat večjo $\alpha$ kot zrak, čeprav teče osemkrat počasneje. Olje je kljub gostoti slabše od zraka, ker ga viskoznost zadrži v laminarnem toku. Zato v oljnih hladilnikih vgrajujejo vložke, ki tok zmešajo.
+5. Tok je laminaren, zato potence $0{,}8$ ne smemo uporabiti. Za razvit tok pri stalni temperaturi stene je $\mathrm{Nu} = 3{,}66$ in $\alpha = 3{,}66 \cdot 0{,}14/0{,}025 \approx 20\,\mathrm{W/(m^2\,K)}$.
+6. **Primerjava.** Mleko ima skoraj stokrat večjo $\alpha$ kot zrak, čeprav teče osemkrat počasneje. Olje je v razvitem toku kljub gostoti slabše od zraka, ker ga viskoznost zadrži v laminarnem toku. Do razvitega toka pa bi tu potrebovalo več sto metrov cevi; v nekaj metrov dolgi cevi je njegova $\alpha$ nekajkrat večja od izračunane, a še vedno veliko manjša kot pri mleku. Zato v oljnih hladilnikih vgrajujejo vložke, ki tok zmešajo.
 
 ## Preveri se
 
