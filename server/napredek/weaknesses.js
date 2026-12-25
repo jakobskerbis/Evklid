@@ -270,6 +270,12 @@ export function recordUstno(db, studentId, sejaId, rezultati = []) {
 }
 
 // ---------- Zapis iz brskalnika: »Preveri se« v učbeniku in »Imam prav« na naši poli ----------
+// Dan odgovora, ki ga pošlje aplikacija (odgovor lahko čaka na povezavo do 7 dni, AUDIT-330); brez njega ali zunaj roka danes.
+export function danOdgovora(dan, zdaj = Date.now()) {
+  const d = (n) => new Date(zdaj + n * 86400000).toISOString().slice(0, 10);
+  for (let n = -8; n <= 1; n++) if (dan === d(n)) return dan; // samo pravi datumi (ne »2026-13-01«)
+  return d(0);
+}
 export function mountSkillChecks(app, store, { loadStudent }) {
   const db = store.db;
   // Prvi odgovor na vprašanje »Preveri se« (en na dan za vprašanje); pravilnost preveri strežnik iz lekcije.
@@ -290,7 +296,7 @@ export function mountSkillChecks(app, store, { loadStudent }) {
     } else check = all?.[q] || null;
     const ok = check ? answerOk(check, req.body) : null;
     if (ok === null) return res.status(400).json({ error: "Neznano vprašanje." });
-    const counted = firstTime(db, s.id, `L|${topicId}|${src}|${new Date().toISOString().slice(0, 10)}`);
+    const counted = firstTime(db, s.id, `L|${topicId}|${src}|${danOdgovora(req.body?.dan)}`);
     if (counted) recordSkill(db, s.id, { source: "lesson", topicId, n: 1, wrong: ok ? 0 : 1 });
     res.json({ counted });
   });

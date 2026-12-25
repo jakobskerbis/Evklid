@@ -3234,7 +3234,7 @@ function syncOfflineBanner() {
 }
 async function sendOffline() {
   if (!state.student || !navigator.onLine) return;
-  const out = await syncOffline(api, state.student.id).catch(() => null);
+  const out = await syncOffline(api, state.student.id, () => state.student?.id).catch(() => null);
   const msg = [out?.synced && t("off.synced", { n: out.synced }), out?.skipped && t("off.skipped", { n: out.skipped })].filter(Boolean).join(" ");
   if (msg) toast(msg, out.synced ? "cloud-upload" : "info");
   if (out?.synced) refreshXp().catch(() => null);
