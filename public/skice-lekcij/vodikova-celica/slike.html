@@ -1,0 +1,15 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="vc-crte" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" style="stroke:var(--warm);stroke-width:2.4"/></pattern>
+</defs></svg>
+
+<template id="napetost">
+<section class="skica" aria-label="Skica: Ena celica od 0,5 do 2 V">
+<div class="glava"><b class="ime">Ena celica od 0,5 do 2 V</b><p><b>Napovej:</b> celica najprej deluje kot gorivna in oddaja toploto. Kolikokrat se smer toplote obrne, ko napetost dvigneš do 2 V? <span class="navod">Premikaj drsnik ali izberi napetost.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 304" role="img"></svg><svg class="il" viewBox="0 0 440 150" role="img"></svg></div>
+<div class="upr"><label>Napetost na celici <i>U</i> = <b data-m="U"></b><input type="range" min="0.5" max="2" step="0.01" value="0.7"></label></div>
+<div class="upr"><div class="izbire" role="group" aria-label="Izbrane napetosti"><button type="button" data-u="0.7">0,70 V</button><button type="button" data-u="1.23">1,23 V</button><button type="button" data-u="1.4">1,40 V</button><button type="button" data-u="1.48">1,48 V</button><button type="button" data-u="1.85">1,85 V</button></div></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Celica deluje kot</span><b data-m="n"></b></div><div><span>Elektrika na mol vodika</span><b data-m="w"></b></div><div><span>Toplota na mol vodika</span><b data-m="q"></b></div><div><span>Izkoristek glede na entalpijo</span><b data-m="i"></b></div></div>
+<p class="opazi"><b>Opazi:</b> toplota je vedno razlika med elektriko in 286 kJ, kolikor znaša entalpija reakcije. Pri 1,23 V se obrne reakcija in z njo toplota, pri 1,48 V se obrne samo toplota.<small>Tekoča voda, 25 °C, 1 bar, tokovni izkoristek 100 %. Skica kaže smeri in energijo na mol vodika, ne pa, kako hitro reakcija teče. Med 1,23 in 1,48 V je pri 25 °C tok prave celice zelo majhen.</small></p>
+</section>
+</template>

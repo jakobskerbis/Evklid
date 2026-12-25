@@ -1,0 +1,10 @@
+<template id="dodatek">
+<section class="skica" aria-label="Skica: Koliko standarda dodati?">
+<div class="glava"><b class="ime">Koliko standarda dodati?</b><p><b>Napovej:</b> elektroda se je po jutranjem umerjanju premaknila za nekaj milivoltov. Kateri rezultat se pokvari: tisti z umeritvene premice ali tisti s standardnim dodatkom? <span class="navod">Premakni najprej konstanto <i>K</i>, nato spreminjaj prostornino dodatka.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 290" role="img"></svg><svg class="il" viewBox="0 0 440 190" role="img"></svg></div>
+<div class="upr"><label>Premik konstante <i>K</i> od jutra: <b data-m="K"></b><input data-v="K" type="range" min="-10" max="10" step="1" value="0"></label><label>Dodatek standarda <i>V</i><sub>s</sub> = <b data-m="V"></b><input data-v="V" type="range" min="0" max="10" step="1" value="6"></label></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Sprememba napetosti Δ<i>E</i></span><b data-m="dE"></b></div><div><span>Z umeritvene premice</span><b data-m="um"></b></div><div><span>S standardnim dodatkom</span><b data-m="sd"></b></div><div><span>Dodatek, če se Δ<i>E</i> zmoti za 1 mV</span><b data-m="ob"></b></div></div>
+<p class="opazi"><b>Opazi:</b> premik konstante dvigne ali spusti obe točki enako, zato se Δ<i>E</i> in rezultat dodatka ne spremenita. Dodatek pa mora biti dovolj velik: pri majhni Δ<i>E</i> že 1 mV močno spremeni rezultat.<small>50,0 mL raztopine zobne paste, standard NaF 0,0200 mol/L, naklon −58,5 mV na dekado. Začetna napetost 100 mV je izbrana. Predpostavljamo, da dodatek ne spremeni ionske moči in naklona.</small></p>
+</section>
+</template>

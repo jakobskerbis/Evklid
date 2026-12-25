@@ -142,6 +142,12 @@ $$\frac{\Delta a}{a} \approx \frac{\ln 10}{|S|}\,\Delta E$$
 
 Pri $1\,\mathrm{mV}$ je to približno $3{,}9\,\%$ za enovalentni in $7{,}8\,\%$ za dvovalentni ion. Napaka je **relativna**, enaka pri veliki in majhni aktivnosti, dokler smo na ravnem delu krivulje.
 
+Pri standardnem dodatku iz razlike dveh napetosti $K$ odpade, napaka pa je odvisna tudi od velikosti dodatka. V skici je vzorec zobne paste iz primera 3. Najprej premakni konstanto $K$ in primerjaj metodi, nato zmanjšaj dodatek in opazuj, kako se območje rezultata razširi.
+
+:::skica standardni-dodatek/dodatek
+opis: Interaktivna skica. Učenec spreminja premik konstante elektrode od −10 do +10 mV in dodatek standarda od 0,05 do 5 mL. Na začetku je premik 0, dodatek 1,00 mL, sprememba napetosti −31,9 mV, obe metodi dasta 1470 mg/kg fluorida. Pri premiku +10 mV umeritvena premica pokaže le 990 mg/kg, standardni dodatek še vedno 1470. Pri dodatku 0,10 mL se napetost spremeni le za 5,8 mV in napaka 1 mV da rezultat med 1230 in 1810 mg/kg.
+:::
+
 :::premisli
 Naklon elektrode je sorazmeren s $T$. pH-meter ima temperaturno tipalo in naklon sam popravi. Umeril si ga pri $25\,^\circ\mathrm{C}$, zdaj meriš vročo kotlovno vodo pri $60\,^\circ\mathrm{C}$. Ali prikaže pH, ki bi ga ista voda imela pri $25\,^\circ\mathrm{C}$?
 ---

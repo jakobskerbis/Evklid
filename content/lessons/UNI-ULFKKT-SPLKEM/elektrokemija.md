@@ -125,7 +125,13 @@ $$\frac{237\,100}{2 \cdot 96\,485} = 1{,}23$$
 
 $$\frac{285\,800}{2 \cdot 96\,485} = 1{,}48$$
 
-Obe števili sta v voltih. Pri $1{,}23\,\mathrm{V}$ elektrika dovede ravno $\Delta_\mathrm{r}G^\circ$ za razcep vode, preostanek do entalpije pa mora celica dobiti kot toploto iz okolice. Pri **termonevtralni napetosti** $1{,}48\,\mathrm{V}$ vso entalpijo dovede elektrika. Med njima se elektrolizer hladi, nad njo greje.
+Obe števili sta v voltih. Pri $1{,}23\,\mathrm{V}$ elektrika dovede ravno $\Delta_\mathrm{r}G^\circ$ za razcep vode, preostanek do entalpije pa mora celica dobiti kot toploto iz okolice. Pri **termonevtralni napetosti** $1{,}48\,\mathrm{V}$ vso entalpijo dovede elektrika. Med obema napetostma se elektrolizer hladi, nad $1{,}48\,\mathrm{V}$ se greje.
+
+V skici začni pri gorivni celici in napetost počasi dviguj čez obe meji. Opazuj, kdaj se obrneta reakcija in toplota in kdaj samo toplota.
+
+:::skica vodikova-celica/napetost
+opis: Interaktivna skica. Učenec spreminja napetost iste vodikove celice od 0,5 do 2,0 V; na začetku je 0,70 V in celica je gorivna, na mol vodika odda 135 kJ elektrike in 151 kJ toplote. Nad 1,23 V se elektroni in ioni H⁺ obrnejo, anoda in katoda zamenjata imeni, celica je elektrolizer in jemlje toploto. Nad 1,48 V elektrolizer toploto oddaja; pri 1,85 V prejme 357 kJ elektrike in odda 71 kJ toplote.
+:::
 
 :::premisli
 Gorivna celica na vodik in kisik daje pri $80\,^\circ\mathrm{C}$ drugačno standardno napetost kot pri $25\,^\circ\mathrm{C}$. Večjo ali manjšo, če nastaja tekoča voda? Sklepaj iz števila molov plina.
