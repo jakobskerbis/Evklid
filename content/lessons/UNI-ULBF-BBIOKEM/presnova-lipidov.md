@@ -37,7 +37,7 @@ CPT1 je glavna kontrolna točka razgradnje. Zavira jo **malonil-CoA**, prvi inte
 
 **4. En krog β-oksidacije.**
 
-**Definicija.** **β-oksidacija** je ponavljajoče se zaporedje štirih reakcij v mitohondrijskem matriksu, ki oksidira ogljik β (C3) acil-CoA in od karboksilnega konca odcepi acetil-CoA. Veriga se pri vsakem krogu skrajša za dva ogljika.
+**Definicija.** **β-oksidacija** je ponavljajoče se zaporedje štirih reakcij, pri živalih predvsem v mitohondrijskem matriksu, ki oksidira ogljik β (C3) acil-CoA in od karboksilnega konca odcepi acetil-CoA. Veriga se pri vsakem krogu skrajša za dva ogljika.
 
 | Korak | Encim | Nastane |
 |---|---|---|
@@ -94,7 +94,7 @@ Mišica pri vsakem krogu porabi eno molekulo vode, celotna oksidacija maščobe 
 Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane voda. Teh je mnogo več kot porabljenih molekul pri adiciji. Medved med zimskim spanjem ne pije: vodo dobi predvsem iz lastne maščobe.
 :::
 
-**6. Dvojne vezi in liho število ogljikov.** Naravne dvojne vezi so *cis* in pogosto na napačnem mestu, encimi pa zahtevajo *trans*-Δ².
+**6. Dvojne vezi in liho število ogljikov.** Naravne dvojne vezi so večinoma *cis* in pogosto na napačnem mestu, encimi pa zahtevajo *trans*-Δ².
 
 - Pri dvojni vezi na **lihem** ogljiku (Δ⁹ v oleinski kislini) enoil-CoA-izomeraza premakne vez v *trans*-Δ². Prvi korak tega kroga odpade in z njim en $\mathrm{FADH_2}$: $-1{,}5$ ATP.
 - Pri dvojni vezi na **sodem** ogljiku (Δ¹² v linolni kislini) je potrebna še 2,4-dienoil-CoA-reduktaza, ki porabi en NADPH. Štejemo ga kot NADH: $-2{,}5$ ATP.
@@ -104,7 +104,7 @@ Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane 
 
 **7. Ketonska telesa.** Med stradanjem jetra porabljajo oksaloacetat za glukoneogenezo. Acetil-CoA iz β-oksidacije nastaja hitreje, kot ga lahko sprejme citratni cikel. Jetrni mitohondriji ga zato pretvorijo v topno gorivo za druge organe.
 
-**Definicija.** **Ketonska telesa** so acetoacetat, 3-hidroksibutirat in aceton. Prva dva sta goriva, aceton nastane s spontano dekarboksilacijo acetoacetata in se izdiha.
+**Definicija.** **Ketonska telesa** so acetoacetat, 3-hidroksibutirat in aceton. Prva dva sta goriva, aceton nastane s spontano dekarboksilacijo acetoacetata in se deloma izdiha.
 
 Nastanek (**ketogeneza**, jetrni matriks):
 
@@ -310,7 +310,7 @@ Natančno opiši reakcijo acetil-CoA-karboksilaze in njeno uravnavanje. Utemelji
 
 ### Naloga 3
 
-Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja. Glavna kislina je linolna (18 C, *cis*-Δ⁹,Δ¹², $M = 280{,}4\,\mathrm{g/mol}$). (a) Koliko ATP da popolna oksidacija linolne kisline v človeški mišici po obroku s sončničnim oljem? (b) V semenu se acetil-CoA prek glioksilatnega cikla pretvori v sladkor: iz štirih acetil-CoA nastane ena glukoza. Koliko gramov glukoze da $1\,\mathrm{g}$ linolne kisline? (c) Zakaj tega človek ne zmore, krava pa iz maščobnih kislin s $17$ ogljiki (v njeni maščobi jih je okoli odstotek) vseeno lahko dobi glukozo?
+Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja. Glavna kislina je linolna (18 C, *cis*-Δ⁹,Δ¹², $M = 280{,}4\,\mathrm{g/mol}$). (a) Koliko ATP da popolna oksidacija linolne kisline v človeški mišici med dolgo hojo? (b) V semenu se acetil-CoA prek glioksilatnega cikla pretvori v sladkor: iz štirih acetil-CoA nastane ena glukoza. Koliko gramov glukoze da $1\,\mathrm{g}$ linolne kisline? (c) Zakaj tega človek ne zmore, krava pa iz maščobnih kislin s $17$ ogljiki (v njeni maščobi jih je okoli odstotek) vseeno lahko dobi glukozo?
 
 **Rešitev:**
 
@@ -322,7 +322,7 @@ Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja.
 6. Masa:
    $$\dfrac{2{,}25 \cdot 180{,}2}{280{,}4} \approx 1{,}45\,\mathrm{g}$$
    glukoze na gram. Masa naraste, ker se v molekulo vgradi kisik; suha snov kalečega semena zato lahko začasno zraste.
-7. (c) Glioksilatni cikel z izocitrat-liazo in malat-sintazo obide koraka, v katerih se sprosti $\mathrm{CO_2}$. Človek teh encimov nima. Za vsaka dva ogljika, ki vstopita kot acetil, dva izstopita kot $\mathrm{CO_2}$, zato dodatni oksaloacetat ne nastane.
+7. (c) Glioksilatni cikel z izocitrat-liazo in malat-sintazo obide koraka, v katerih se sprosti $\mathrm{CO_2}$. Človek tega cikla nima. Za vsaka dva ogljika, ki vstopita kot acetil, dva izstopita kot $\mathrm{CO_2}$, zato dodatni oksaloacetat ne nastane.
 8. Kislina s $17$ C da sedem acetil-CoA in en propionil-CoA ($7 \cdot 2 + 3 = 17$). Propionil-CoA postane sukcinil-CoA in nato oksaloacetat; dva taka data eno glukozo. Isto pot krava uporablja za propionat iz vampa, ki je njen glavni vir glukoze.
 9. Odgovor: $116$ ATP; okoli $1{,}45\,\mathrm{g}$ glukoze; človek nima glioksilatnega cikla, liha veriga pa vstopi v cikel kot sukcinil-CoA.
 

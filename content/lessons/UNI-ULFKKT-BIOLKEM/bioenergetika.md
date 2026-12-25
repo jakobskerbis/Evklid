@@ -39,7 +39,7 @@ $$\Delta G = \Delta G^{\circ\prime} + RT\ln Q$$
 
 Reakcijo z $\Delta G < 0$ imenujemo **eksergona**, z $\Delta G > 0$ pa **endergona**.
 
-**Definicija.** **Biokemijska standardna sprememba proste energije** $\Delta G^{\circ\prime}$ velja, ko so vse topljene snovi v koncentraciji $1\,\mathrm{mol/L}$, pH pa je $7$. Aktivnosti vode in ionov $\mathrm{H^+}$ (pri pH $7$) sta že všteti v $\Delta G^{\circ\prime}$, zato ju v $Q$ ne pišemo. Koncentracije v $Q$ vedno vstavimo v $\mathrm{mol/L}$. Vrednosti v tabelah so navadno za $25\,^\circ\mathrm{C}$.
+**Definicija.** **Biokemijska standardna sprememba proste energije** $\Delta G^{\circ\prime}$ velja, ko so vse topljene snovi v koncentraciji $1\,\mathrm{mol/L}$, plini pri tlaku $1\,\mathrm{bar}$, pH pa je $7$. Aktivnosti vode in ionov $\mathrm{H^+}$ (pri pH $7$) sta že všteti v $\Delta G^{\circ\prime}$, zato ju v $Q$ ne pišemo. Koncentracije v $Q$ vedno vstavimo v $\mathrm{mol/L}$. Vrednosti v tabelah so navadno za $25\,^\circ\mathrm{C}$.
 
 **Izpeljava.** V ravnotežju je $\Delta G = 0$ in $Q = K'$. Zato je $0 = \Delta G^{\circ\prime} + RT\ln K'$ oziroma
 $$\Delta G^{\circ\prime} = -RT\ln K'$$
@@ -129,7 +129,7 @@ V raztopino glukoze in fosfata dodamo ATP ter encim, ki ATP samo hidrolizira v A
 Ne v merljivi količini. Vsota velja za skupno reakcijo, te pa tukaj ni, ker prenosa fosfata na glukozo nihče ne izvede. ATP razpade, raztopina se segreje. Energija se izkoristi le, če je hidroliza vgrajena v mehanizem.
 :::
 
-Koliko dela sklopljena reakcija zmore, je odvisno od vseh treh koncentracij v $Q$. V mišici kalcijeva črpalka z energijo enega ATP prenese dva iona $\mathrm{Ca^{2+}}$ iz citosola v membranski zbiralnik in za to potrebuje vsaj $47{,}5\,\mathrm{kJ/mol}$. Spreminjaj koncentracije in opazuj, kaj jo ustavi: pomanjkanje ATP ali bližina ravnotežja. Skica pove samo, ali je energije dovolj, ne pa, kako hitro črpalka dela.
+Koliko dela sklopljena reakcija zmore, je odvisno od vseh treh koncentracij v $Q$. V mišici kalcijeva črpalka z energijo enega ATP prenese dva iona $\mathrm{Ca^{2+}}$ iz citosola v membranski zbiralnik in za to v sproščeni mišici ($0{,}1\,\mathrm{\mu mol/L}$ v citosolu, $1\,\mathrm{mmol/L}$ v zbiralniku) potrebuje vsaj $47{,}5\,\mathrm{kJ/mol}$. Spreminjaj koncentracije in opazuj, kaj jo ustavi: pomanjkanje ATP ali bližina ravnotežja. Skica pove samo, ali je energije dovolj, ne pa, kako hitro črpalka dela.
 
 :::skica atp-razmerje/crpalka
 opis: Interaktivna skica kalcijeve črpalke v mišici pri 37 °C. Učenec spreminja koncentracije ATP, ADP in fosfata. Na začetku so 10; 0,02 in 5 mmol/L, ATP da 60,2 kJ/mol, črpalka jih potrebuje 47,5 in dela. Če je ATP desetkrat manj, da 54,2 kJ/mol in črpalka še dela. V standardnih pogojih, ko je vsega po 1 mol/L, da ATP le 30,5 kJ/mol in črpalka stoji.
@@ -223,7 +223,7 @@ $\Delta G^{\circ\prime}_3 = \Delta G^{\circ\prime}_1 + \Delta G^{\circ\prime}_2$
 1. S fosfatom: $K'_1 = e^{-13{,}8/2{,}478} \approx 3{,}8 \cdot 10^{-3}$.
 2. Razmerje je
    $$K'_1 \cdot [\mathrm{P_i}] = 3{,}8 \cdot 10^{-3} \cdot 1{,}0 \cdot 10^{-3} = 3{,}8 \cdot 10^{-6}.$$
-   Pretvorijo se le štiri molekule od milijona, meritev bi bila nemogoča.
+   Pretvorijo se le štiri molekule od milijona, zato drugi encim skoraj ne bi imel substrata.
 3. Z ATP:
    $$\Delta G^{\circ\prime}_3 = 13{,}8 - 30{,}5 = -16{,}7\,\mathrm{kJ/mol}$$
    in $K'_3 = e^{16{,}7/2{,}478} \approx 845$.
