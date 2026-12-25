@@ -633,6 +633,15 @@ theorem splosna_homogena {n : ℕ} (hn : 0 < n) {I : Set ℝ} (hI : IsOpen I) (h
   obtain ⟨t₀, h0⟩ := hne
   simpa using zgr hn hI hc ha hy (enacba_nic I a) h0 ((wronski hn hI hc ⟨t₀, h0⟩ ha hy).1.1 hL t₀ h0) hz
 
+/-- Konstanta 1 reši y' = 0 in je neodvisna.
+pomozno -/
+theorem prim1 : (∀ _ : Fin 1, Enacba univ (fun (_ : Fin 1) _ => 0) (fun _ => 0) (fun _ => 1)) ∧ ∀ C : Fin 1 → ℝ, (∀ t ∈ (univ : Set ℝ), ∑ j, C j * (fun _ : ℝ => (1 : ℝ)) t = 0) → C = 0 := by
+  refine ⟨fun _ => ⟨fun k hk t _ => ?_, fun t _ => by simp⟩, fun C h => ?_⟩
+  · interval_cases k; simp
+  · ext i; fin_cases i; simpa using h 0 (mem_univ 0)
+
+example := splosna_homogena one_pos isOpen_univ isPreconnected_univ ⟨0, mem_univ 0⟩ (fun _ => continuousOn_const) (y := fun _ _ => 1) prim1.1 prim1.2
+
 /-- Splošna rešitev nehomogene enačbe je y_h + y_p.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#splosna-nehomogena
 besedilo: »Splošna rešitev nehomogene enačbe je $y = y_h + y_p$, kjer je $y_p$ katerakoli **partikularna** (ena sama) rešitev.« -/
@@ -714,6 +723,8 @@ theorem wronski_dokaz {n : ℕ} (hn : 0 < n) {I : Set ℝ} (hI : IsOpen I) (hc :
     (W y t₀ = 0 → ∃ C : Fin n → ℝ, C ≠ 0 ∧ ∀ s ∈ I, ∑ j, C j * y j s = 0) ∧
       ((∃ C : Fin n → ℝ, C ≠ 0 ∧ ∀ s ∈ I, ∑ j, C j * y j s = 0) → ∀ t ∈ I, W y t = 0) :=
   ⟨(W_nic hn hI hc ha hy h0).1, fun h _ ht => (W_nic hn hI hc ha hy ht).2 h⟩
+
+example := wronski_dokaz one_pos isOpen_univ isPreconnected_univ (fun _ => continuousOn_const) (y := fun _ _ => 1) prim1.1 (mem_univ 0)
 
 /-- Liouvillova formula: W' = −a_{n−1}W in W(t) = W(t₀)·exp(−∫a_{n−1}).
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#liouville
@@ -2453,11 +2464,9 @@ theorem n1_korak5 {t : ℝ} (ht : t ∈ Ioo (-(π / 2)) (π / 2)) : HasDerivAt (
 
 example := n1_korak5 (t := 0) ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
 
-/-- Koraki 6–8: partikularna rešitev in edina rešitev začetnega problema na (−π/2, π/2).
-trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#n1-odgovor
-besedilo: »$$\begin{aligned} y = {} & 1 + \ln\left(\frac{1}{\cos t} + \tan t\right) \\ & - t\cos t + \sin t\,\ln\cos t. \end{aligned}$$« -/
-theorem n1_odgovor (y : ℝ → ℝ) (hy : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) y) (h0 : y 0 = 1) (h1 : deriv y 0 = 0) (h2 : iteratedDeriv 2 y 0 = 0) :
-    ∀ t ∈ Ioo (-(π / 2)) (π / 2), y t = 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t) := by
+/-- Funkcija 1 + ln(1/cos t + tan t) − t cos t + sin t ln cos t reši y''' + y' = 1/cos t z začetnimi vrednostmi 1, 0, 0.
+pomozno -/
+theorem n1_ver : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) (fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t)) ∧ (fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t)) 0 = 1 ∧ deriv (fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t)) 0 = 0 ∧ iteratedDeriv 2 (fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t)) 0 = 0 := by
   obtain ⟨v1, v2⟩ := ver3 (I := Ioo (-(π / 2)) (π / 2)) (a := 0) (b := 1) (c := 0) (f := fun t => 1 / cos t) (g := fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t))
     (g₁ := fun t => t * sin t + cos t * log (cos t)) (g₂ := fun t => t * cos t - sin t * log (cos t)) isOpen_Ioo fun t ht => by
       obtain ⟨-, d2, d1⟩ := n1_korak5 ht
@@ -2469,27 +2478,24 @@ theorem n1_odgovor (y : ℝ → ℝ) (hy : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0
       · rw [tan_eq_sin_div_cos]; field_simp; linear_combination -s
       · rw [tan_eq_sin_div_cos]; field_simp; ring
       · rw [tan_eq_sin_div_cos]; field_simp; linear_combination s
-  have m0 : (0 : ℝ) ∈ Ioo (-(π / 2)) (π / 2) := ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
-  have e := v2 0 m0
-  refine enol (by norm_num) isOpen_Ioo isPreconnected_Ioo (fun i => by fin_cases i <;> exact continuousOn_const) (red3.1 hy) (red3.1 v1) m0 fun i => ?_
-  fin_cases i
-  · simp [h0]
-  · show iteratedDeriv 1 y 0 = iteratedDeriv 1 _ 0
-    rw [iteratedDeriv_one, iteratedDeriv_one, h1, e.1]; simp
-  · show iteratedDeriv 2 y 0 = iteratedDeriv 2 _ 0
-    rw [h2, e.2]; simp
+  have e := v2 0 ⟨by linarith [pi_pos], by linarith [pi_pos]⟩
+  exact ⟨v1, by simp, e.1.trans (by simp), e.2.trans (by simp)⟩
 
-example := n1_odgovor _ (ver3 (I := Ioo (-(π / 2)) (π / 2)) (a := 0) (b := 1) (c := 0) (f := fun t => 1 / cos t) (g := fun t => 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t))
-    (g₁ := fun t => t * sin t + cos t * log (cos t)) (g₂ := fun t => t * cos t - sin t * log (cos t)) isOpen_Ioo fun t ht => by
-      obtain ⟨-, d2, d1⟩ := n1_korak5 ht
-      have hc := (n1_poz ht).1
-      have s := sin_sq_add_cos_sq t
-      refine ⟨(((d1.const_add 1).sub ((hasDerivAt_id' t).mul (hasDerivAt_cos t))).add ((hasDerivAt_sin t).mul d2)).congr_deriv ?_,
-        (((hasDerivAt_id' t).mul (hasDerivAt_sin t)).add ((hasDerivAt_cos t).mul d2)).congr_deriv ?_,
-        (((hasDerivAt_id' t).mul (hasDerivAt_cos t)).sub ((hasDerivAt_sin t).mul d2)).congr_deriv ?_⟩
-      · rw [tan_eq_sin_div_cos]; field_simp; linear_combination -s
-      · rw [tan_eq_sin_div_cos]; field_simp; ring
-      · rw [tan_eq_sin_div_cos]; field_simp; linear_combination s).1
+/-- Koraki 6–8: partikularna rešitev in edina rešitev začetnega problema na (−π/2, π/2).
+trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#n1-odgovor
+besedilo: »$$\begin{aligned} y = {} & 1 + \ln\left(\frac{1}{\cos t} + \tan t\right) \\ & - t\cos t + \sin t\,\ln\cos t. \end{aligned}$$« -/
+theorem n1_odgovor (y : ℝ → ℝ) (hy : Red3 (Ioo (-(π / 2)) (π / 2)) 0 1 0 (fun t => 1 / cos t) y) (h0 : y 0 = 1) (h1 : deriv y 0 = 0) (h2 : iteratedDeriv 2 y 0 = 0) :
+    ∀ t ∈ Ioo (-(π / 2)) (π / 2), y t = 1 + log (1 / cos t + tan t) - t * cos t + sin t * log (cos t) := by
+  obtain ⟨v1, e0, e1, e2⟩ := n1_ver
+  refine enol (by norm_num) isOpen_Ioo isPreconnected_Ioo (fun i => by fin_cases i <;> exact continuousOn_const) (red3.1 hy) (red3.1 v1) (t₀ := 0)
+    ⟨by linarith [pi_pos], by linarith [pi_pos]⟩ fun i => ?_
+  fin_cases i
+  · exact h0.trans e0.symm
+  · show iteratedDeriv 1 y 0 = iteratedDeriv 1 _ 0
+    rw [iteratedDeriv_one, iteratedDeriv_one, h1, e1]
+  · exact h2.trans e2.symm
+
+example := n1_odgovor _ n1_ver.1 n1_ver.2.1 n1_ver.2.2.1 n1_ver.2.2.2
 
 /-- Vrednost pri π/3.
 trditev: UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#n1-vrednost

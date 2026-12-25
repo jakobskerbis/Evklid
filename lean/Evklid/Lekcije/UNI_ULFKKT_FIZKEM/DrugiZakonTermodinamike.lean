@@ -172,12 +172,6 @@ theorem entropija_plina (n R CV : ℝ) (T V T' V' : ℝ → ℝ) (h : Pot T V T'
     Real.log_div (h.V0 1 m1).ne' (h.V0 0 m0).ne']
   ring
 
-/-- Stalna pot (priča za izpolnljivost).
-pomozno -/
-theorem pot_stalna : Pot (fun _ => 1) (fun _ => 1) (fun _ => 0) (fun _ => 0) :=
-  ⟨fun s _ => hasDerivAt_const s 1, fun s _ => hasDerivAt_const s 1, fun _ _ => one_pos, fun _ _ => one_pos, continuousOn_const,
-    continuousOn_const⟩
-
 /-- Pot T = V = 1 + s.
 pomozno -/
 theorem pot_a : Pot (fun s => 1 + s) (fun s => 1 + s) (fun _ => 1) (fun _ => 1) := by
@@ -415,7 +409,17 @@ theorem rev_adiabata (n R CV : ℝ) (T V T' V' : ℝ → ℝ) (h : Pot T V T' V'
     simp
   exact ⟨e, by rw [dSplin, ← entropija_plina n R CV _ _ _ _ h, e]⟩
 
-example := rev_adiabata 1 1 1 _ _ _ _ pot_stalna (fun s _ => by norm_num [dQ])
+/-- Reverzibilna adiabata T = 1/(1 + s), V = 1 + s za n = R = C_V = 1 (T V = 1).
+pomozno -/
+theorem pot_c : Pot (fun s => (1 + s)⁻¹) (fun s => 1 + s) (fun s => -((1 + s) ^ 2)⁻¹) (fun _ => 1) := by
+  refine ⟨fun s hs => ?_, pot_a.hV, fun s hs => inv_pos.2 (pot_a.V0 s hs), pot_a.V0, ?_, continuousOn_const⟩
+  · convert (pot_a.hV s hs).inv (pot_a.V0 s hs).ne' using 1
+    ring
+  · exact (ContinuousOn.inv₀ (by fun_prop) fun s hs => pow_ne_zero 2 (pot_a.V0 s hs).ne').neg
+
+example := rev_adiabata 1 1 1 _ _ _ _ pot_c (fun s hs => by
+  have : 1 + s ≠ 0 := (pot_a.V0 s hs).ne'
+  simp only [dQ]; field_simp; ring)
 
 /-- Mešanje idealnih plinov: vsaka sestavina se izotermno razširi z x_i V na V; vsota je −nR Σ x_i ln x_i in je pri deležih med 0 in 1 pozitivna.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#mesanje
@@ -712,8 +716,8 @@ theorem primer4_obrazca (H Sr : ℝ → ℝ) (dC Tm T : ℝ) (hm : 0 < Tm) (hT :
   rw [int_c _ _ _ hm hT] at b
   exact ⟨by linarith, by linarith⟩
 
-example := primer4_obrazca (fun _ => 1) (fun _ => 1) 0 1 2 one_pos two_pos (fun t _ => hasDerivAt_const t 1)
-  (fun t _ => by simpa using hasDerivAt_const t (1 : ℝ)) (by norm_num)
+example := primer4_obrazca (fun t => t) (fun t => Real.log t + 1) 1 1 2 one_pos two_pos (fun t _ => hasDerivAt_id' t)
+  (fun t ht => by simpa using (Real.hasDerivAt_log ht.ne').add_const 1) (by norm_num)
 
 /-- Primer 4, koraka 1 in 2: entropija razvitja pri 348 K in pri 298 K (na 0,001 kJ/(mol K)).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#primer4-entropija
@@ -838,7 +842,8 @@ theorem naloga2 (m c T₀ T₁ Q₀ W dS : ℝ) (h₀ : 0 < T₀) (h₁ : 0 < T�
   · have : Q₀ / T₀ = m * c * Real.log (T₁ / T₀) := by linarith
     rw [div_eq_iff h₀.ne'] at this; linarith
 
-example := naloga2 1 1 1 1 0 0 0 one_pos one_pos (by simp) (by norm_num) (by norm_num)
+example := naloga2 1 1 1 2 1 0 (-Real.log 2) one_pos two_pos
+  (by rw [int_c _ _ _ two_pos one_pos, one_div, Real.log_inv]; ring) (by norm_num) (by linarith [Real.log_two_lt_d9])
 
 /-- Naloga 2, koraki 3 do 5: 313,5 MJ, 278,6 MJ in 34,9 MJ (na 0,05 MJ), to je 9,7 kWh (na 0,05).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#naloga2-vrednost
@@ -883,7 +888,7 @@ theorem naloga3_izoterma (n R T V₁ V₂ Q : ℝ) (h₁ : 0 < V₁) (h₂ : 0 <
     Q = n * R * T * Real.log (V₂ / V₁) := by
   rw [Prvi, int_c _ _ _ h₁ h₂] at h; linarith
 
-example := naloga3_izoterma 1 1 1 1 1 0 one_pos one_pos (by norm_num [Prvi])
+example := naloga3_izoterma 1 1 1 1 2 _ one_pos two_pos (add_neg_cancel _).symm
 
 /-- Naloga 3 (b), 3. korak: iz enačb adiabat sledi enako razmerje prostornin.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#naloga3-adiabati

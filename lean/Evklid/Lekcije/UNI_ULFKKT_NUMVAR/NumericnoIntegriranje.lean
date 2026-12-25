@@ -5,7 +5,7 @@ Model: `Td h y n` in `Sd h y n` sta trapezno in Simpsonovo pravilo za odčitke y
 [a; b] sta `iteratedDerivWithin` (na robu enostranski odvod), »k-krat zvezno odvedljiva na [a; b]« je `ContDiffOn`. »Približno sorazmerna« in Rungejevi oceni »≈« so
 dokazane kot limite, ko gre n → ∞ (za razmerja je pogoj ∫f'' ≠ 0 oziroma ∫f⁽⁴⁾ ≠ 0). Številski približki so meje za pol zadnje zapisane decimalke, razen
 kjer trditev pove drugače. Enote so izpuščene.
-Ni v Leanu: da e^(−x²) nima elementarne primitivne funkcije, zgodbe in enote, meritve z neenakim korakom in vpliv šuma, sodba »Simpson praviloma natančnejši«, reda
+Ni v Leanu: da e^(−x²) nima elementarne primitivne funkcije, nasvet za šest odčitkov (Simpson na štirih pasovih, trapez na zadnjem), zgodbe in enote, meritve z neenakim korakom in vpliv šuma, sodba »Simpson praviloma natančnejši«, reda
 napak pri √x v skici, uporaba v stroki, preglednice kot navodila, risbe in skica.
 -/
 module
@@ -990,7 +990,7 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#integral-exp
 besedilo: »$\int_0^1 e^x\,dx = e - 1$« -/
 theorem exp_int : ∫ x in (0 : ℝ)..1, Real.exp x = Real.exp 1 - 1 := by rw [integral_exp, Real.exp_zero]
 
-/-- Premisli: šest odčitkov je pet pasov, liho število; na prvih štirih Simpson, na zadnjem trapez da natančno vrednost pri premici.
+/-- Premisli: šest odčitkov je pet pasov, liho število.
 trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#premisli-sest-odcitkov
 besedilo: »Šest odčitkov pomeni pet pasov, liho število, pasov pa ne moreš razdeliti v pare.« -/
 theorem sest : 6 - 1 = 5 ∧ Odd 5 ∧ ¬ ∃ m : ℕ, 5 = 2 * m := ⟨rfl, by decide, by omega⟩

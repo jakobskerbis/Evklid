@@ -6,7 +6,7 @@ kvadratov, NS normalni sistem, k₀ in k₁ koeficienta po formulah lekcije. f�
 odvedljiva na [a; b]« je `ContDiffOn`. »Največja napaka« v Rungejevi tabeli je supremum na [−1; 1], dokazan na natančnost zapisa. Približki »≈« so meje
 za pol zadnje zapisane decimalke, razen kjer trditev pove drugače. Enote so izpuščene.
 Ni v Leanu: zgodbe, izbira med interpolacijo in aproksimacijo, tveganost ekstrapolacije in učinek osamelca kot splošni sodbi, zlepki, razlika med linearizacijo
-in neposrednim prilagajanjem, primerjava s 37 % in standardnimi vrednostmi elementov, razpršenost ostankov, preizkus z odloženimi podatki, uporaba v stroki, risbe in skica.
+in neposrednim prilagajanjem, primerjava s standardnimi vrednostmi elementov in snovi, razpršenost ostankov, preizkus z odloženimi podatki, uporaba v stroki, risbe in skica.
 -/
 module
 

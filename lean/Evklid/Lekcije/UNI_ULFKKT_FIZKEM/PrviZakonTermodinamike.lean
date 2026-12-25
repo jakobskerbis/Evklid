@@ -352,13 +352,14 @@ example := vakuum _ 1 1 1 1 1 1 2 0 (by norm_num) (by norm_num) (by norm_num) (k
 
 /-! ## Razlaga 6 do 8: prvi zakon in idealni plin -/
 
-/-- 6. Tri poti med istima stanjema dajo različna dela; zato ni funkcije stanja F, katere razlika bi bila delo za vsak zunanji tlak.
+/-- 6. Tri poti med istima stanjema dajo različna dela; zato ni funkcije stanja F, katere razlika bi bila delo za vsak zunanji tlak
+(že pri pozitivnih prostorninah).
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#delo-ni-funkcija-stanja
 besedilo: »Naše tri poti povezujejo isti stanji, dela pa so $-2{,}23$; $-3{,}34$ in $-5{,}70\,\mathrm{kJ}$: **delo ni funkcija stanja**.« -/
 theorem delo_ni_funkcija_stanja (K : ℝ) (hK : 0 < K) :
     Delo (fun _ => 1) (K / 10) (K / 1) ≠ Delo (fun _ => 4) (K / 10) (K / 4) + Delo (fun _ => 1) (K / 4) (K / 1) ∧
     Delo (tlak 1 K 1) (K / 10) (K / 1) < Delo (fun _ => 4) (K / 10) (K / 4) + Delo (fun _ => 1) (K / 4) (K / 1) ∧
-    ¬∃ F : ℝ → ℝ, ∀ (pz : ℝ → ℝ) (V₁ V₂ : ℝ), Continuous pz → Delo pz V₁ V₂ = F V₂ - F V₁ := by
+    ¬∃ F : ℝ → ℝ, ∀ (pz : ℝ → ℝ) (V₁ V₂ : ℝ), Continuous pz → 0 < V₁ → 0 < V₂ → Delo pz V₁ V₂ = F V₂ - F V₁ := by
   refine ⟨?_, ?_, ?_⟩
   · rw [delo_korak, delo_korak, delo_korak] <;> norm_num
     intro h; linarith
@@ -367,8 +368,8 @@ theorem delo_ni_funkcija_stanja (K : ℝ) (hK : 0 < K) :
     have := ln10
     nlinarith
   · rintro ⟨F, hF⟩
-    have a := hF (fun _ => 1) 0 1 continuous_const
-    have b := hF (fun _ => 0) 0 1 continuous_const
+    have a := hF (fun _ => 1) 1 2 continuous_const one_pos two_pos
+    have b := hF (fun _ => 0) 1 2 continuous_const one_pos two_pos
     rw [delo_stalen] at a b
     linarith
 
@@ -663,7 +664,7 @@ theorem pregled_izotermna (U : ℝ → ℝ) (n R T V₁ V₂ Q : ℝ) (h₁ : 0 
   have e := (delo_rev n R T V₁ V₂ h₁ h₂).2
   exact ⟨e, by rw [(izotermna U T T Q _ rfl h).2, e, neg_neg]⟩
 
-example := pregled_izotermna id 1 1 1 1 1 0 one_pos one_pos (by norm_num [Prvi, Delo])
+example := pregled_izotermna id 1 1 1 1 2 _ one_pos two_pos (by rw [Prvi, sub_self]; exact (neg_add_cancel _).symm)
 
 /-- Pregled, adiabatna vrstica.
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#pregled-adiabatna
@@ -940,30 +941,47 @@ besedilo: »$$W = -p\Delta V = -nR\Delta T = 8{,}314 \cdot 300\,\mathrm{J} \appr
 theorem naloga1_CA (U : ℝ → ℝ) (Q p VC VA : ℝ) (hU : KapV U 1 (3 / 2 * R0)) (eC : p * VC = 1 * R0 * 600) (eA : p * VA = 1 * R0 * 300)
     (h : Prvi (U 300 - U 600) Q (Delo (fun _ => p) VC VA)) :
     Delo (fun _ => p) VC VA = 8.314 * 300 ∧ |8.314 * 300 - (2494 : ℝ)| ≤ 0.5 ∧ Q = Ent (U 300) p VA - Ent (U 600) p VC ∧
+      Q = -(5 / 2 * 8.314 * 300) ∧
       |Q - -6236| ≤ 0.5 ∧ |U 300 - U 600 - -3741| ≤ 0.5 := by
   have w : Delo (fun _ => p) VC VA = 8.314 * 300 := by rw [delo_stalen, mul_sub, eC, eA, R0]; norm_num
   have q := (pregled_izobarna U 1 R0 (3 / 2 * R0) (5 / 2 * R0) 600 300 p VC VA Q hU (by ring) (by norm_num) (by norm_num) eC eA h).2
-  refine ⟨w, by rw [abs_le]; constructor <;> norm_num, (entalpija _ _ p VC VA Q h).2.2.symm, ?_, ?_⟩
+  refine ⟨w, by rw [abs_le]; constructor <;> norm_num, (entalpija _ _ p VC VA Q h).2.2.symm, by rw [q, R0]; norm_num, ?_, ?_⟩
   · rw [q, R0, abs_le]; constructor <;> norm_num
   · rw [dU_plin U 1 _ 600 300 hU (by norm_num) (by norm_num), R0, abs_le]; constructor <;> norm_num
 
 example := naloga1_CA _ (5 / 2 * R0 * (-300)) 1 (R0 * 600) (R0 * 300) (kap_lin 1 (3 / 2 * R0)) (by ring) (by ring)
   (by rw [delo_stalen]; norm_num [Prvi, R0])
 
-/-- Naloga 1, preskus in odgovor: vsoti ΔU in ΔH sta 0; skupno prejeto delo je −964 J, neto prejeta toplota je natanko nasprotna
-(na 1 J, zaokroženi vsoti −964 in 963 sta točni).
+/-- Delo celega kroga iz naloge 1 (izohora, izoterma pri 600 K, izobara pri p).
+pomozno -/
+theorem krog_delo (pz : ℝ → ℝ) (p V : ℝ) (hV : 0 < V) (h : p * V = 1 * R0 * 300) :
+    Delo pz V V + Delo (tlak 1 R0 600) V (2 * V) + Delo (fun _ => p) (2 * V) V = -(8.314 * 600 * Real.log 2) + 8.314 * 300 := by
+  rw [(delo_rev 1 R0 600 V (2 * V) hV (by positivity)).2, mul_div_cancel_right₀ _ hV.ne', delo_stalen,
+    show Delo pz V V = 0 by simp [Delo]]
+  rw [R0] at h ⊢; linear_combination h
+
+/-- Naloga 1, preskus in odgovor: vsoti ΔU in ΔH sta 0; skupno prejeto delo korakov A → B → C → A je −964 J, neto prejeta toplota je po
+prvem zakonu natanko nasprotna (na 1 J, zaokroženi vsoti −964 in 963 sta točni).
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#naloga1-krog
 besedilo: »Odgovor: plin v krogu odda približno $964\,\mathrm{J}$ dela in neto prejme enako toplote.« -/
 theorem naloga1_krog : (∀ U H : ℝ → ℝ, (U 600 - U 300) + (U 600 - U 600) + (U 300 - U 600) = 0 ∧
       (H 600 - H 300) + (H 600 - H 600) + (H 300 - H 600) = 0) ∧
-    (∀ Q W : ℝ, W = 0 + -(8.314 * 600 * Real.log 2) + 8.314 * 300 →
-      Q = 3 / 2 * 8.314 * 300 + 8.314 * 600 * Real.log 2 - 5 / 2 * 8.314 * 300 → Q = -W ∧ |W - -964| ≤ 1 ∧ |Q - 964| ≤ 1) ∧
+    (∀ (U pz : ℝ → ℝ) (V Q₁ Q₂ Q₃ W : ℝ), 0 < V → 1.00 * bar * V = 1 * R0 * 300 →
+      W = Delo pz V V + Delo (tlak 1 R0 600) V (2 * V) + Delo (fun _ => 1.00 * bar) (2 * V) V →
+      Prvi (U 600 - U 300) Q₁ (Delo pz V V) → Prvi (U 600 - U 600) Q₂ (Delo (tlak 1 R0 600) V (2 * V)) →
+      Prvi (U 300 - U 600) Q₃ (Delo (fun _ => 1.00 * bar) (2 * V) V) →
+        Q₁ + Q₂ + Q₃ = -W ∧ |W - -964| ≤ 1 ∧ |Q₁ + Q₂ + Q₃ - 964| ≤ 1) ∧
     -3458 + 2494 = (-964 : ℝ) ∧ 3741 + 3458 - 6236 = (963 : ℝ) := by
   have := Real.log_two_gt_d9; have := Real.log_two_lt_d9
-  refine ⟨fun U H => ⟨by ring, by ring⟩, fun Q W hW hQ => ⟨by linarith, ?_, ?_⟩, by norm_num, by norm_num⟩ <;>
-    rw [abs_le] <;> constructor <;> linarith
+  refine ⟨fun U H => ⟨by ring, by ring⟩, fun U pz V Q₁ Q₂ Q₃ W hV hp hW h₁ h₂ h₃ => ?_, by norm_num, by norm_num⟩
+  have q : Q₁ + Q₂ + Q₃ = -W := by unfold Prvi at h₁ h₂ h₃; linarith
+  have w := hW.trans (krog_delo pz _ V hV hp)
+  refine ⟨q, ?_, ?_⟩
+  · rw [w, abs_le]; constructor <;> linarith
+  · rw [q, w, abs_le]; constructor <;> linarith
 
-example := naloga1_krog.2.1 _ _ rfl rfl
+example := naloga1_krog.2.1 id (fun _ => 0) (R0 * 300 / bar) _ _ _ _ (by norm_num [R0, bar]) (by norm_num [R0, bar]) rfl
+  (sub_add_cancel _ _).symm (sub_add_cancel _ _).symm (sub_add_cancel _ _).symm
 
 /-- Tlak po van der Waalsovi enačbi. -/
 noncomputable def pvdW (n R T a b V : ℝ) : ℝ := n * R * T / (V - n * b) - n ^ 2 * a / V ^ 2
@@ -1085,16 +1103,22 @@ example := (naloga3c 1 1 one_pos one_pos).2.2 0 1 (-1) (by norm_num) (by norm_nu
 
 /-! ## Bolj natančno -/
 
-/-- Integral dU po sklenjeni poti (V(0) = V(1), T(0) = T(1)) je nič; za delo to ne velja (krog iz naloge 1: −964 J).
+/-- Integral dU po sklenjeni poti (V(0) = V(1), T(0) = T(1)) je nič; za delo to ne velja: krog iz naloge 1 (V = nRT/p pri
+300 K in 1 bar) ima delo −964 J (na 1 J), ki ni nič.
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#sklenjena-pot
 besedilo: »Notranja energija ima popolni diferencial, zato je njen integral po vsaki sklenjeni poti nič: $\oint \mathrm{d}U = 0$. Za delo in toploto to ne velja; v Nalogi 1 je $\oint \delta W = -964\,\mathrm{J}$.« -/
 theorem sklenjena_pot (U : ℝ × ℝ → ℝ) (c : ℝ → ℝ × ℝ) (u' : ℝ → ℝ) (h : c 1 = c 0)
     (hd : ∀ s ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt (fun s => U (c s)) (u' s) s) (hi : IntervalIntegrable u' volume 0 1) :
-    (∫ s in (0 : ℝ)..1, u' s) = 0 ∧ -(8.314 * 600 * Real.log 2) + 8.314 * 300 ≠ 0 := by
+    (∫ s in (0 : ℝ)..1, u' s) = 0 ∧ ∃ V W : ℝ, 0 < V ∧ 1.00 * bar * V = 1 * R0 * 300 ∧
+      W = Delo (tlak 1 R0 300) V V + Delo (tlak 1 R0 600) V (2 * V) + Delo (fun _ => 1.00 * bar) (2 * V) V ∧ |W - -964| ≤ 1 ∧ W ≠ 0 := by
   constructor
   · rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd hi, h, sub_self]
-  · have := Real.log_two_gt_d9
-    intro e; linarith
+  · have := Real.log_two_gt_d9; have := Real.log_two_lt_d9
+    have v : 0 < 1 * R0 * 300 / (1.00 * bar) := by norm_num [R0, bar]
+    have e : 1.00 * bar * (1 * R0 * 300 / (1.00 * bar)) = 1 * R0 * 300 := by norm_num [R0, bar]
+    refine ⟨_, _, v, e, rfl, ?_, ?_⟩ <;> rw [krog_delo _ _ _ v e]
+    · rw [abs_le]; constructor <;> linarith
+    · intro k; linarith
 
 example := sklenjena_pot (fun x => x.1) (fun s => (s * (1 - s), 0)) (fun s => 1 - 2 * s) (by norm_num)
   (fun s _ => by convert (hasDerivAt_id' s).mul ((hasDerivAt_id' s).const_sub 1) using 1; ring)
@@ -1117,11 +1141,12 @@ theorem razlika_kapacitet (U : ℝ × ℝ → ℝ) (D : ℝ × ℝ →L[ℝ] ℝ
 example := razlika_kapacitet (fun x => x.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (fun t => t) 1 1 1 1 0 2 hasFDerivAt_fst (hasDerivAt_id 1)
   (hasDerivAt_const 1 1) (hasDerivAt_id 1) (by convert (hasDerivAt_id (1 : ℝ)).const_mul 2 using 1 <;> [(ext t; simp; ring); norm_num])
 
-/-- Za idealni plin je (∂U/∂V)_T = 0 in V = RT/p, torej (∂V/∂T)_p = R/p; ostane Mayerjeva zveza.
+/-- Za idealni plin je U funkcija same T, zato (∂U/∂V)_T = 0, in V = RT/p, torej (∂V/∂T)_p = R/p; ostane Mayerjeva zveza.
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#razlika-kapacitet-plin
 besedilo: »Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza.« -/
-theorem razlika_plin (p R T : ℝ) (hp : p ≠ 0) : HasDerivAt (fun t => R * t / p) (R / p) T ∧ (p + 0) * (R / p) = R := by
-  constructor
+theorem razlika_plin (p R T : ℝ) (hp : p ≠ 0) : HasDerivAt (fun t => R * t / p) (R / p) T ∧ (p + 0) * (R / p) = R ∧
+    ∀ (U : ℝ → ℝ) (V : ℝ), HasDerivAt (fun _ : ℝ => U T) 0 V := by
+  refine ⟨?_, ?_, fun U V => hasDerivAt_const V (U T)⟩
   · simpa using ((hasDerivAt_id T).const_mul R).div_const p
   · rw [add_zero]; field_simp
 
@@ -1185,13 +1210,13 @@ theorem preveri_diagram (pz : ℝ → ℝ) : Delo (fun _ => 4 * bar) (2 * L) (6 
   have z : Delo pz (6 * L) (6 * L) = 0 := by simp [Delo]
   rw [z, delo_stalen]; norm_num [bar, L]
 
-/-- Preveri se, žganje apnenca: Δn_g = 1, ΔU ≈ 160,9 kJ (na 0,05 kJ); enačba je urejena.
+/-- Preveri se, žganje apnenca: Δn_g = 1, ΔU ≈ 160,9 kJ (na 0,05 kJ); enačba je urejena (Ca, C, O).
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#preveri-apnenec
 besedilo: »$\Delta n_\mathrm{g} = 1$, torej $\Delta U = 170{,}0\,\mathrm{kJ} - 8{,}314\cdot10^{-3} \cdot 1100\,\mathrm{kJ} \approx 160{,}9\,\mathrm{kJ}$.« -/
 theorem preveri_apnenec (dU : ℝ) (h : 170.0 = dU + 1 * (8.314 * 10 ^ (-3 : ℤ)) * 1100) :
-    dU = 170.0 - 8.314 * 10 ^ (-3 : ℤ) * 1100 ∧ |dU - 160.9| ≤ 0.05 := by
+    (1 = 1 ∧ 1 = 1 ∧ 3 = 1 + 2) ∧ dU = 170.0 - 8.314 * 10 ^ (-3 : ℤ) * 1100 ∧ |dU - 160.9| ≤ 0.05 := by
   have e : dU = 170.0 - 8.314 * 10 ^ (-3 : ℤ) * 1100 := by linarith
-  refine ⟨e, ?_⟩
+  refine ⟨by norm_num, e, ?_⟩
   rw [e, abs_le]; constructor <;> norm_num
 
 example := preveri_apnenec (170.0 - 8.314 * 10 ^ (-3 : ℤ) * 1100) (by norm_num)
