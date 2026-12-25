@@ -288,8 +288,7 @@ theorem tabela_poti (K Q₁ Q₂ Q₃ : ℝ) (hK : K = 1.00 * R0 * 298) (h₁ : 
   rw [q₁, q₂, q₃]
   exact tabela_st
 
-example := tabela_poti _ _ _ _ rfl (add_neg_cancel _).symm (neg_add_cancel _).symm
-  (add_neg_cancel _).symm
+example := (tabela_poti _ _ _ _ rfl (Eq.symm (add_neg_cancel _)) (Eq.symm (neg_add_cancel _)) (Eq.symm (add_neg_cancel _))).2.2.2.2.1 1 1 one_pos
 
 /-- 1. Zadnji stolpec: 5705/298 = 19,1 (na 0,05).
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#zadnji-stolpec
