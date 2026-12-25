@@ -195,7 +195,7 @@ $\Phi = \dot{m}_hc_p\,(T_\mathrm{h2} - T_\mathrm{h1})$, $A = \dfrac{\Phi}{U\Delt
 
 ### Primer 3 (težji): hlajenje toluena
 
-Toluen (vnetljivo organsko topilo, $c_p = 1850\,\mathrm{J/(kg\,K)}$) s pretokom $2{,}0\,\mathrm{kg/s}$ hladimo s $95\,^\circ\mathrm{C}$ na $45\,^\circ\mathrm{C}$ v plaščno-cevnem prenosniku z enim prehodom in čistim protitokom. Hladilna voda ($4180\,\mathrm{J/(kg\,K)}$) se segreje z $18\,^\circ\mathrm{C}$ na $38\,^\circ\mathrm{C}$. Prestopnosti sta $900\,\mathrm{W/(m^2\,K)}$ na strani toluena in $3000\,\mathrm{W/(m^2\,K)}$ na strani vode, faktor mašenja je na vsaki strani $2{,}0 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$. Jeklena stena je debela $2{,}0\,\mathrm{mm}$ ($50\,\mathrm{W/(m\,K)}$); računaj jo kot ravno.
+Toluen (vnetljivo organsko topilo, $c_p = 1850\,\mathrm{J/(kg\,K)}$) s pretokom $2{,}0\,\mathrm{kg/s}$ hladimo s $95\,^\circ\mathrm{C}$ na $45\,^\circ\mathrm{C}$ v plaščno-cevnem prenosniku z enim prehodom in čistim protitokom. Hladilna voda ($4180\,\mathrm{J/(kg\,K)}$) se segreje z $18\,^\circ\mathrm{C}$ na $38\,^\circ\mathrm{C}$. Toluen teče po ceveh s spiralnimi vložki, ki tok zmešajo, voda pa v plašču med pregradami. Izmerjeni prestopnosti sta $900\,\mathrm{W/(m^2\,K)}$ na strani toluena in $3000\,\mathrm{W/(m^2\,K)}$ na strani vode, faktor mašenja je na vsaki strani $2{,}0 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$. Jeklena stena je debela $2{,}0\,\mathrm{mm}$ ($50\,\mathrm{W/(m\,K)}$); računaj jo kot ravno.
 a) Določi pretok vode, prehodnost, površino in število cevi dolžine $4{,}0\,\mathrm{m}$ s premerom $25\,\mathrm{mm}$.
 b) Kolikšna površina bi zadoščala za povsem čist prenosnik?
 c) Kolikšno površino bi zahteval sotok?
