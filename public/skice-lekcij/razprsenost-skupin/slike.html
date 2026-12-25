@@ -1,0 +1,18 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="rs-crte" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" style="stroke:var(--accent);stroke-width:2.4"/></pattern>
+</defs></svg>
+
+<template id="trgovine">
+<section class="skica" aria-label="Skica: Ista povprečja, drug sklep">
+<div class="glava"><b class="ime">Ista povprečja, drug sklep</b><p><b>Napovej:</b> povprečja 12, 15 in 13 ostanejo, odkloni trgovin od njih pa zrastejo. Kdaj razlika ne bo več značilna? <span class="navod">Premakni drsnik, nato vleci še povprečja (ali uporabi puščici gor in dol).</span></p></div>
+<div class="upr"><label>Odkloni znotraj skupin: <b data-m="c"></b>-krat toliko kot v tabeli<input type="range" min="0.2" max="3" step="0.1" value="1"></label></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Prodaja v 15 trgovinah</b> (v 100 €)</p><svg class="il" viewBox="0 0 400 300" role="group" aria-label="Prodaja po trgovinah v skupinah A, B in C, povprečja skupin in skupno povprečje"><g data-g="slika"></g><g data-g="rocaji"></g></svg></div>
+<div><p class="graf"><b>Kaj iz tega izračuna test</b></p><svg class="il" data-g="test" viewBox="0 0 400 300" role="img" aria-label="Deleža vsote kvadratov med skupinami in znotraj njih ter gostota porazdelitve F z izračunano in kritično vrednostjo"></svg></div>
+</div>
+<div class="upr"><button type="button" data-g="enaka">Izenači povprečja</button><button type="button" data-g="zacetek">Podatki iz tabele</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>SS<sub>B</sub>, med skupinami</span><b data-m="b"></b></div><div><span>SS<sub>W</sub>, znotraj skupin</span><b data-m="w"></b></div><div><span>Statistika <i>F</i></span><b data-m="f"></b></div><div><span><i>p</i>-vrednost</span><b data-m="p"></b></div></div>
+<p class="opazi"><b>Opazi:</b> drsnik spreminja samo SS<sub>W</sub>, vlečenje povprečij samo SS<sub>B</sub>. O sklepu odloča njuno razmerje. Pri povprečjih iz tabele se sklep obrne že, ko odklone povečaš na 1,1-kratnik.<small>Pike: trgovine. Debele črte: povprečja skupin. Črtkano: skupno povprečje. Oranžne navpičnice: odmiki povprečij skupin od skupnega. Črtasta ploščina desno od <i>F</i> je <i>p</i>, izračunan iz porazdelitve <i>F</i>(2, 12); pri njej je kritična vrednost 3,89.</small></p>
+</section>
+</template>

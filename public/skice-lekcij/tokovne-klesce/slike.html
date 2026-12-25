@@ -1,0 +1,17 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="tk-crte" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" style="stroke:var(--warm);stroke-width:2.6"/></pattern>
+</defs></svg>
+
+<template id="zanka">
+<section class="skica" aria-label="Skica: Kaj izmerijo klešče">
+<div class="glava"><b class="ime">Kaj izmerijo klešče</b><p><b>Napovej:</b> žico premakneš tik do roba zanke, zanko pa še popačiš. Se vsota po zanki spremeni? Kaj pa, ko je žica zunaj? <span class="navod">Povleci žico ali modre kroge na zanki (ali uporabi puščice na tipkovnici).</span></p></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Zanka okoli žice</b>, gledano vzdolž žice</p><svg class="il" viewBox="0 0 400 400" role="group" aria-label="Prerez žice, silnice magnetnega polja okoli nje in sklenjena zanka"><g data-g="slika"></g><g data-g="rocaji"></g></svg></div>
+<div><p class="graf"><b>Polje vzdolž zanke</b>, od kroga 1 naprej</p><svg class="il" data-g="graf" viewBox="0 0 400 300" role="img" aria-label="Komponenta polja v smeri zanke v odvisnosti od prehojene dolžine"></svg></div>
+</div>
+<div class="upr"><button type="button" data-g="zunaj">Žica poleg zanke</button><button type="button" data-g="zacetek">Začetna lega</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Dolžina zanke</span><b data-m="l"></b></div><div><span>Prispevek v smeri polja (polna črta)</span><b data-m="p"></b></div><div><span>Prispevek proti polju (črtkana črta)</span><b data-m="n"></b></div><div><span>Vsota: cirkulacija, odčitek klešč</span><b data-m="c"></b></div></div>
+<p class="opazi"><b>Opazi:</b> polje vzdolž zanke in njena dolžina se spreminjata, vsota pa ne. Ta se spremeni samo takrat, ko zanka prečka žico.<small>Žica je vodnik iz primera 3: polmer 2 mm, tok 8π ≈ 25,1 A teče proti tebi. Polje je zunaj žice obratno sorazmerno z razdaljo od njene osi. Tanki krogi so silnice, trikotniki na zanki kažejo smer obhoda. Ploščina na grafu je prispevek k cirkulaciji: nad osjo pozitiven, pod osjo negativen.</small></p>
+</section>
+</template>

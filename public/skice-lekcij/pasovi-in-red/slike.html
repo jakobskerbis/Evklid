@@ -1,0 +1,16 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="napaka">
+<section class="skica" aria-label="Skica: Kaj prinese polovični korak">
+<div class="glava"><b class="ime">Kaj prinese polovični korak</b><p><b>Napovej:</b> ob polovičnem koraku je napaka trapezov približno 4-krat manjša, napaka parabol 16-krat. Bo tako tudi pri funkciji √x? <span class="navod">Razpolavljaj korak najprej pri gorenju zaboja, nato pri korenu.</span></p></div>
+<div class="upr"><button type="button" data-f="0" aria-pressed="true">Gorenje: t · e⁻ᵗ</button><button type="button" data-f="1" aria-pressed="false">Koren: √x</button></div>
+<div class="upr"><label>Število pasov <i>n</i> = <b data-m="n"></b><input type="range" min="1" max="32" step="1" value="4"></label><button type="button" data-g="pol">Razpolovi korak</button></div>
+<div class="dvoje oder">
+<div><p class="graf"><b>Trapezi in parabole</b> nad istimi pasovi</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+<div><p class="graf"><b>Napaka</b> za že preizkušena števila pasov</p><svg class="il" viewBox="0 0 400 240" role="img"></svg></div>
+</div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Trapezno pravilo</span><b data-m="t"></b></div><div><span>Simpsonovo pravilo</span><b data-m="s"></b></div><div><span>Napaka trapeznega</span><b data-m="et"></b></div><div><span>Napaka Simpsonovega</span><b data-m="es"></b></div></div>
+<p class="opazi"></p>
+</section>
+</template>

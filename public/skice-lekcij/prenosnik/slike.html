@@ -1,0 +1,14 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="smer">
+<section class="skica" aria-label="Skica: Sotok in protitok pri različnih površinah">
+<div class="glava"><b class="ime">Lahko hladna voda izstopi toplejša od tople?</b><p><b>Napovej:</b> laboratorijsko cev podaljšaš na štirikratno površino. V katerem načinu bo hladna voda na izstopu prehitela toplo? <span class="navod">Spreminjaj površino in preklapljaj med načinoma.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 300" role="img"></svg></div>
+<p class="legenda"><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="topla" d="M0 7H26" style="stroke-width:3"/></svg>topla</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="hladna" d="M0 7H26" style="stroke-width:3;stroke-dasharray:7 4"/></svg>hladna</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><circle cx="13" cy="7" r="5" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/></svg>vstop</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><circle cx="13" cy="7" r="6" style="fill:var(--muted)"/></svg>izstop</span><span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="mes" d="M0 7H26" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 4"/></svg>mešanica, 30&nbsp;°C</span></p>
+<label class="drs"><span>Površina prenosnika<output></output></span><input type="range" min="0.08" max="0.6" step="0.004" value="0.128"></label>
+<div class="upr"><button type="button" data-n="proti">Protitok</button><button type="button" data-n="so">Sotok</button><button type="button" data-g="zacetek">Površina 0,128 m²</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Izstop tople</span><b data-m="t"></b></div><div><span>Izstop hladne</span><b data-m="h"></b></div><div><span>Δ<i>T</i><sub>ln</sub> (na koncih <span data-m="k" style="display:inline"></span>)</span><b data-m="l"></b></div><div><span>Preneseni tok</span><b data-m="f"></b></div></div>
+<p class="opazi"><b>Opazi:</b> v sotoku dodatna cev samo nadaljuje krivulji, ki se bližata 30 °C, temperaturi mešanice. V protitoku se s površino premakneta obe krivulji in izstopa se lahko prehitita. Na istem mestu cevi je topla voda vedno toplejša od hladne.<small>Topla voda: 0,050 kg/s, vstop 60 °C. Hladna: 0,100 kg/s, vstop 15 °C. Prehodnost je 1100 W/(m² K). Izziv: poišči površino, pri kateri sta izstopni temperaturi v protitoku enaki.</small></p>
+</section>
+</template>

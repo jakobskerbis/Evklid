@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Entropija
+  - $\Delta S = \int \frac{\delta Q_\mathrm{rev}}{T}$, enota J/K
+  - funkcija stanja, toplota pa ni
+  - $S = k_\mathrm{B}\ln\Omega$
+- Drugi zakon
+  - $\Delta S_\mathrm{skup} \ge 0$
+  - enačaj: reverzibilna sprememba
+  - napaka: gledaš samo sistem, brez okolice
+- Računanje po poti
+  - izberi reverzibilno nadomestno pot
+  - fazni prehod: $\Delta S = \frac{\Delta H}{T}$
+  - okolica: $\Delta S_\mathrm{ok} = -\frac{Q}{T_\mathrm{ok}}$
+- Toplotni stroj
+  - $\eta = \frac{-W}{Q_\mathrm{H}}$
+  - entropijo mora oddati hladnemu rezervoarju
+- Carnotova meja
+  - $\eta \le 1 - \frac{T_\mathrm{C}}{T_\mathrm{H}}$
+  - temperaturi v kelvinih
+  - enaka za vsako delovno snov
+- Izgubljeno delo
+  - $W_\mathrm{izg} = T_\mathrm{C}\,\Delta S_\mathrm{skup}$
+  - vzroki: trenje, dušenje, velika razlika temperatur

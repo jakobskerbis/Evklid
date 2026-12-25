@@ -1,0 +1,13 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="dnevi">
+<section class="skica" aria-label="Skica: Prerazporedi veter po dnevih">
+<div class="glava"><b class="ime">Prerazporedi veter po dnevih</b><p><b>Napovej:</b> isti veter naj piha na druge dni. Se bo spremenilo povprečje skupne energije ali njeno nihanje? <span class="navod">Povleci črtast blok na drug dan ali ga izberi in pritisni puščico levo ali desno. Bloka zamenjata mesti.</span></p></div>
+<div class="oder"><svg class="il" viewBox="0 0 440 340" role="group"></svg></div>
+<p class="legenda"><span><svg viewBox="0 0 22 14" aria-hidden="true"><rect width="22" height="14" rx="3" style="fill:var(--s-sonce)"/></svg>sonce</span><span><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="3" style="fill:var(--s-veter);stroke:var(--accent);stroke-width:1.5"/><path d="M4 11L11 3M11 11L18 3" style="stroke:var(--s-crta);stroke-width:2"/></svg>veter</span><span><svg viewBox="0 0 22 14" aria-hidden="true"><rect width="22" height="14" style="fill:var(--s-pas)"/><path d="M0 7H22" style="stroke:var(--s-vij);stroke-width:2;stroke-dasharray:6 4"/></svg>povprečje vsote ± standardni odklon</span></p>
+<div class="upr"><button type="button" data-g="tabela">Dnevi iz tabele</button><button type="button" data-g="skupaj">Največ vetra ob največ sonca</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Povprečje vsote (MWh)</span><b data-m="e"></b></div><div><span>Kovarianca: povprečje petih produktov</span><b data-m="k"></b></div><div><span>Disperzija vsote: <span data-m="r" style="display:inline"></span></span><b data-m="d"></b></div></div>
+<p class="opazi"><b>Opazi:</b> disperziji sonca (8) in vetra (2,8) ter povprečje vsote (11) so pri vsakem razporedu enaki. Spreminja se samo kovarianca, z njo pa disperzija vsote.<small>Številke v blokih in nad njimi so v MWh. Izziv: poišči razpored, pri katerem je kovarianca 0.</small></p>
+</section>
+</template>

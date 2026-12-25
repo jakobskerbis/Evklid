@@ -1,0 +1,33 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Acilni ogljik
+  - derivati: acilklorid, anhidrid, ester, amid
+  - ključna je izstopajoča skupina $\mathrm{Z}$
+  - keton je nima: samo adicija
+- Nukleofilna acilna substitucija
+  - adicija, tetraedrični vmesni produkt, izstop $\mathrm{Z}$
+  - napaka: »hidroliza estra je adicija vode«
+- Vrstni red reaktivnosti
+  - acilklorid > anhidrid > ester > amid > karboksilat
+  - resonanca izhodne spojine in bazičnost $\mathrm{Z}$
+  - pretvarjamo le k manj reaktivnemu
+- Kislost kislin
+  - $\text{p}K_\text{a} \approx 4{,}8$, alkohol $\approx 16$
+  - resonanca karboksilata med dvema kisikoma
+- Estrenje in hidroliza
+  - Fischerjevo estrenje je ravnotežno
+  - bazična hidroliza nepovratna: nastane karboksilat
+  - baza se porabi stehiometrijsko, ni katalizator
+- Hitrost v naravni vodi
+  - $t_{1/2} = \dfrac{\ln 2}{k_{\mathrm{OH}} \cdot 10^{\text{pH}-14}}$
+  - enota pH pomeni faktor deset
+  - jezero pH $8{,}2$: $46$ dni
+- Amidna vez
+  - konjugacija: ravninska, ovirana rotacija
+  - dušik ni baza, protonira se kisik
+  - obstojna; v telesu jo cepijo encimi
+- Priprava amida
+  - iz anhidrida ali acilklorida z aminom
+  - iz kisline in amina pri pH $7$ le sol
