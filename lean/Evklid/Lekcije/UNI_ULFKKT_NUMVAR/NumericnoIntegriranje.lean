@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/numericno-integriranje.md
-sha256: dc0b11e0757439c58b963b5130f097fcef59b4f71359248b9ea18579693d13e8
+sha256: a4aef8bfb5c487caf15dc19ee3ef7d653677557d9dd078b87c9385049f380cf8
 Model: `Td h y n` in `Sd h y n` sta trapezno in Simpsonovo pravilo za odčitke y₀, …, yₙ, `T f a b n` in `Sn f a b n` približka za funkcijo f na [a; b]. f'' in f⁽⁴⁾ na
 [a; b] sta `iteratedDerivWithin` (na robu enostranski odvod), »k-krat zvezno odvedljiva na [a; b]« je `ContDiffOn`. »Približno sorazmerna« in Rungejevi oceni »≈« so
 dokazane kot limite, ko gre n → ∞ (za razmerja je pogoj ∫f'' ≠ 0 oziroma ∫f⁽⁴⁾ ≠ 0). Številski približki so meje za pol zadnje zapisane decimalke, razen
@@ -22,7 +22,7 @@ open scoped Nat
 /-- pomozno -/
 theorem pol_glad (r : ℝ[X]) (k : ℕ) : ContDiff ℝ k fun t => r.eval t := by simpa [coe_aeval_eq_eval] using contDiff_aeval (𝕜 := ℝ) r k
 
-/-- pomozno: k-ti odvod polinoma stopnje največ k -/
+/-- pomozno – k-ti odvod polinoma stopnje največ k -/
 theorem pol_odv (k : ℕ) (r : ℝ[X]) : iteratedDeriv k (fun t => r.eval t) = fun t => (derivative^[k] r).eval t := by
   induction k generalizing r with
   | zero => simp
@@ -45,7 +45,7 @@ theorem odv_razl {a b : ℝ} (hab : a < b) {k : ℕ} {f : ℝ → ℝ} (hf : Con
   rw [iteratedDerivWithin_eq_iteratedDeriv hu hc.contDiffAt hξ, pol_odv] at this
   rw [← pol_vod hr ξ]; exact this
 
-/-- pomozno: Rolleov izrek med zaporednimi ničlami; nove ničle odvoda niso med starimi -/
+/-- pomozno – Rolleov izrek med zaporednimi ničlami; nove ničle odvoda niso med starimi -/
 theorem rolle_korak {a b u w : ℝ} (hs : Icc u w ⊆ Icc a b) (n : ℕ) (g : ℝ → ℝ) (hg : ContinuousOn g (Icc a b)) (Z : Finset ℝ)
     (hZ : ∀ z ∈ Z, z ∈ Icc u w ∧ g z = 0) (hc : Z.card = n + 2) :
     ∃ Y : Finset ℝ, Y.card = n + 1 ∧ (∀ y ∈ Y, y ∉ Z) ∧ ∀ y ∈ Y, y ∈ Icc u w ∧ derivWithin g (Icc a b) y = 0 := by
@@ -75,7 +75,7 @@ theorem rolle_korak {a b u w : ℝ} (hs : Icc u w ⊆ Icc a b) (n : ℕ) (g : �
   · obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hy
     exact ⟨⟨(he _).1.1.trans (hc i).1.le, (hc i).2.le.trans (he _).1.2⟩, hc0 i⟩
 
-/-- pomozno: Rolleov izrek, uporabljen n-krat; ničle in ξ so v [u; w] ⊆ [a; b] -/
+/-- pomozno – Rolleov izrek, uporabljen n-krat; ničle in ξ so v [u; w] ⊆ [a; b] -/
 theorem rolle_n {a b u w : ℝ} (hab : a < b) (hs : Icc u w ⊆ Icc a b) : ∀ (n : ℕ) (g : ℝ → ℝ), ContDiffOn ℝ n g (Icc a b) → ∀ Z : Finset ℝ,
     (∀ z ∈ Z, z ∈ Icc u w ∧ g z = 0) → Z.card = n + 1 → ∃ ξ ∈ Icc u w, iteratedDerivWithin n g (Icc a b) ξ = 0
   | 0, g, _, Z, hZ, hc => by
@@ -86,7 +86,7 @@ theorem rolle_n {a b u w : ℝ} (hab : a < b) (hs : Icc u w ⊆ Icc a b) : ∀ (
     rw [iteratedDerivWithin_succ']
     exact rolle_n hab hs n _ (hg.derivWithin (uniqueDiffOn_Icc hab) (by norm_cast)) Y h3 h1
 
-/-- pomozno: spodnja in zgornja meja za exp r, 0 ≤ r ≤ 1 -/
+/-- pomozno – spodnja in zgornja meja za exp r, 0 ≤ r ≤ 1 -/
 noncomputable def elo (r : ℝ) : ℝ := ∑ m ∈ Finset.range 9, r ^ m / m !
 /-- pomozno -/
 noncomputable def ehi (r : ℝ) : ℝ := elo r + r ^ 9 * 10 / (9 ! * 9)
@@ -130,7 +130,7 @@ theorem pol3 (a b c d x : ℝ) : (derivative (C a + C b * X + C c * X ^ 2 + C d 
 /-- pomozno -/
 theorem pol2 (a b c : ℝ) : (C a + C b * X + C c * X ^ 2 : ℝ[X]).coeff 2 = c := by simp
 
-/-- pomozno: utežena povprečna vrednost za nepozitivno utež -/
+/-- pomozno – utežena povprečna vrednost za nepozitivno utež -/
 theorem utezeno {u w : ℝ} (huw : u ≤ w) {g D W : ℝ → ℝ} (hg : ContinuousOn g (Icc u w)) (hD : ContinuousOn D (Icc u w)) (hW : ContinuousOn W (Icc u w))
     (hW0 : ∀ x ∈ Icc u w, W x ≤ 0) (h : ∀ x ∈ Icc u w, ∃ ξ ∈ Icc u w, D x = g ξ * W x) :
     ∃ ξ ∈ Icc u w, ∫ x in u..w, D x = g ξ * ∫ x in u..w, W x := by
@@ -157,7 +157,7 @@ theorem utezeno {u w : ℝ} (huw : u ≤ w) {g D W : ℝ → ℝ} (hg : Continuo
     exact ⟨ξ, hξ, by rw [e, div_mul_cancel₀ _ h0.ne]⟩
   · exact ⟨p, hp, by rw [h0, mul_zero] at h1 h2 ⊢; exact le_antisymm h1 h2⟩
 
-/-- pomozno: povprečje vrednosti zvezne funkcije je njena vrednost -/
+/-- pomozno – povprečje vrednosti zvezne funkcije je njena vrednost -/
 theorem povp {a b : ℝ} {g : ℝ → ℝ} (hg : ContinuousOn g (Icc a b)) {n : ℕ} (hn : 0 < n) (ξ : ℕ → ℝ) (hξ : ∀ i < n, ξ i ∈ Icc a b) :
     ∃ t ∈ Icc a b, ∑ i ∈ Finset.range n, g (ξ i) = n * g t := by
   have hne : (Icc a b).Nonempty := ⟨_, hξ 0 hn⟩
@@ -245,7 +245,7 @@ example := utezi 4 1 (by decide)
 example := (utezi 4 1 (by decide)).2.2.1 (by decide)
 example := (utezi 4 2 (by decide)).2.2.2 (by decide) (by decide) (by decide)
 
-/-- pomozno: napaka premice na pasu [u; w] ⊆ [a; b] -/
+/-- pomozno – napaka premice na pasu [u; w] ⊆ [a; b] -/
 theorem lin_tocka {a b u w : ℝ} (hab : a < b) (huw : u < w) (hs : Icc u w ⊆ Icc a b) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 2 f (Icc a b)) (x : ℝ) (hx : x ∈ Icc u w) :
     ∃ ξ ∈ Icc u w, f x - (f u + (f w - f u) / (w - u) * (x - u)) = 1 / 2 * iteratedDerivWithin 2 f (Icc a b) ξ * (x - u) * (x - w) := by
   have hn : w - u ≠ 0 := sub_ne_zero.mpr huw.ne'
@@ -272,7 +272,7 @@ theorem lin_tocka {a b u w : ℝ} (hab : a < b) (huw : u < w) (hs : Icc u w ⊆ 
   rw [show iteratedDerivWithin 2 f (Icc a b) ξ = 2 * K by norm_num [Nat.factorial] at h; linarith, hK]
   field_simp
 
-/-- pomozno: napaka enega trapeza -/
+/-- pomozno – napaka enega trapeza -/
 theorem en_pas {a b u w : ℝ} (hab : a < b) (huw : u < w) (hs : Icc u w ⊆ Icc a b) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 2 f (Icc a b)) :
     ∃ ξ ∈ Icc u w, (∫ x in u..w, f x) - (w - u) * ((f u + f w) / 2) = -((w - u) ^ 3 / 12) * iteratedDerivWithin 2 f (Icc a b) ξ := by
   have hn : w - u ≠ 0 := sub_ne_zero.mpr huw.ne'
@@ -293,7 +293,7 @@ theorem en_pas {a b u w : ℝ} (hab : a < b) (huw : u < w) (hs : Icc u w ⊆ Icc
   rw [i1, intervalIntegral.integral_sub (ContinuousOn.intervalIntegrable_of_Icc huw.le hfc) (Continuous.intervalIntegrable (by fun_prop) _ _), i2] at h
   rw [h]; ring
 
-/-- pomozno: pas i je v [a; b] -/
+/-- pomozno – pas i je v [a; b] -/
 theorem pas {a b : ℝ} (hab : a < b) {n i : ℕ} (hi : i < n) : a + i * ((b - a) / n) < a + (i + 1 : ℕ) * ((b - a) / n) ∧
     Icc (a + i * ((b - a) / n)) (a + (i + 1 : ℕ) * ((b - a) / n)) ⊆ Icc a b := by
   have hN : (0 : ℝ) < n := by exact_mod_cast (Nat.zero_le i).trans_lt hi
@@ -303,7 +303,7 @@ theorem pas {a b : ℝ} (hab : a < b) {n i : ℕ} (hi : i < n) : a + i * ((b - a
   have : ((i + 1 : ℕ) : ℝ) * ((b - a) / n) ≤ n * ((b - a) / n) := by gcongr
   rw [mul_div_cancel₀ _ hN.ne'] at this; linarith
 
-/-- pomozno: integral kot vsota po pasovih -/
+/-- pomozno – integral kot vsota po pasovih -/
 theorem int_pasovi {a b : ℝ} (hab : a < b) {n : ℕ} (hn : 0 < n) {f : ℝ → ℝ} (hf : ContinuousOn f (Icc a b)) :
     ∑ i ∈ Finset.range n, ∫ x in (a + i * ((b - a) / n))..(a + (i + 1 : ℕ) * ((b - a) / n)), f x = ∫ x in a..b, f x := by
   have hN : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
@@ -311,7 +311,7 @@ theorem int_pasovi {a b : ℝ} (hab : a < b) {n : ℕ} (hn : 0 < n) {f : ℝ →
     fun i hi => ContinuousOn.intervalIntegrable_of_Icc (pas hab hi).1.le (hf.mono (pas hab hi).2)
   rw [this, mul_div_cancel₀ _ hN]; simp
 
-/-- pomozno: napaka trapeznega pravila kot vsota po pasovih -/
+/-- pomozno – napaka trapeznega pravila kot vsota po pasovih -/
 theorem trap_vsota {a b : ℝ} (hab : a < b) {n : ℕ} (hn : 0 < n) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 2 f (Icc a b)) :
     ∃ ξ : ℕ → ℝ, (∀ i < n, ξ i ∈ Icc (a + i * ((b - a) / n)) (a + (i + 1 : ℕ) * ((b - a) / n))) ∧
       (∫ x in a..b, f x) - T f a b n = -(((b - a) / n) ^ 3 / 12) * ∑ i ∈ Finset.range n, iteratedDerivWithin 2 f (Icc a b) (ξ i) := by
@@ -355,7 +355,7 @@ theorem ocena_T (a b : ℝ) (hab : a < b) (n : ℕ) (hn : 0 < n) (f : ℝ → �
 
 example := ocena_T 0 1 one_pos 1 one_pos (fun _ => 0) contDiffOn_const 0 (fun x _ => by simp)
 
-/-- pomozno: Simpsonova izpeljava, napaka v točki (dvojna ničla v sredini c) -/
+/-- pomozno – Simpsonova izpeljava, napaka v točki (dvojna ničla v sredini c) -/
 theorem kub_tocka {a b c h : ℝ} (hab : a < b) (hh : 0 < h) (hs : Icc (c - h) (c + h) ⊆ Icc a b) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 4 f (Icc a b))
     (q : ℝ[X]) (hq : q.natDegree ≤ 3) (q1 : q.eval (c - h) = f (c - h)) (q2 : q.eval c = f c) (q3 : q.eval (c + h) = f (c + h))
     (q4 : (derivative q).eval c = derivWithin f (Icc a b) c) (x : ℝ) (hx : x ∈ Icc (c - h) (c + h)) :
@@ -411,7 +411,7 @@ theorem kub_tocka {a b c h : ℝ} (hab : a < b) (hh : 0 < h) (hs : Icc (c - h) (
   rw [show iteratedDerivWithin 4 f (Icc a b) ξ = 24 * K by rw [h4] at h5; norm_num [Nat.factorial] at h5; linarith, hK]
   field_simp
 
-/-- pomozno: polinom q obstaja -/
+/-- pomozno – polinom q obstaja -/
 theorem kub_obstaja (c h : ℝ) (hh : 0 < h) (f0 f1 f2 d : ℝ) : ∃ q : ℝ[X], q.natDegree ≤ 3 ∧ q.eval (c - h) = f0 ∧ q.eval c = f1 ∧ q.eval (c + h) = f2 ∧
     (derivative q).eval c = d ∧ ∫ x in (c - h)..(c + h), q.eval x = h / 3 * (f0 + 4 * f1 + f2) := by
   have hn := hh.ne'
@@ -429,7 +429,7 @@ theorem kub_obstaja (c h : ℝ) (hh : 0 < h) (f0 f1 f2 d : ℝ) : ∃ q : ℝ[X]
       ext x; simp [q], q5]
     linear_combination (2 / 3) * h * eA
 
-/-- pomozno: napaka na enem paru pasov -/
+/-- pomozno – napaka na enem paru pasov -/
 theorem en_par {a b c h : ℝ} (hab : a < b) (hh : 0 < h) (hs : Icc (c - h) (c + h) ⊆ Icc a b) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 4 f (Icc a b)) :
     ∃ ξ ∈ Icc (c - h) (c + h), (∫ x in (c - h)..(c + h), f x) - h / 3 * (f (c - h) + 4 * f c + f (c + h)) =
       -(h ^ 5 / 90) * iteratedDerivWithin 4 f (Icc a b) ξ := by
@@ -450,7 +450,7 @@ theorem en_par {a b c h : ℝ} (hab : a < b) (hh : 0 < h) (hs : Icc (c - h) (c +
     (6 * c ^ 2 - h ^ 2) / 24 * x ^ 2 + (-4 * c) / 24 * x ^ 3 + 1 / 24 * x ^ 4 by ext x; ring, q5]
   ring
 
-/-- pomozno: napaka Simpsonovega pravila kot vsota po parih, n = 2m -/
+/-- pomozno – napaka Simpsonovega pravila kot vsota po parih, n = 2m -/
 theorem simp_vsota {a b : ℝ} (hab : a < b) {m : ℕ} (hm : 0 < m) {f : ℝ → ℝ} (hf : ContDiffOn ℝ 4 f (Icc a b)) :
     ∃ ξ : ℕ → ℝ, (∀ i < m, ξ i ∈ Icc (a + i * ((b - a) / m)) (a + (i + 1 : ℕ) * ((b - a) / m))) ∧
       (∫ x in a..b, f x) - Sn f a b (2 * m) = -(((b - a) / (2 * m)) ^ 5 / 90) * ∑ i ∈ Finset.range m, iteratedDerivWithin 4 f (Icc a b) (ξ i) := by
@@ -508,7 +508,7 @@ theorem ocena_S (a b : ℝ) (hab : a < b) (n : ℕ) (hn : 0 < n) (he : Even n) (
 
 example := ocena_S 0 1 one_pos 2 two_pos even_two (fun _ => 0) contDiffOn_const 0 (fun x _ => by simp)
 
-/-- pomozno: Riemannove vsote zvezne funkcije -/
+/-- pomozno – Riemannove vsote zvezne funkcije -/
 theorem rie {a b : ℝ} (hab : a < b) {g : ℝ → ℝ} (hg : ContinuousOn g (Icc a b)) (ξ : ℕ → ℕ → ℝ)
     (hξ : ∀ n : ℕ, ∀ i : ℕ, i < n → ξ n i ∈ Icc (a + i * ((b - a) / n)) (a + (i + 1 : ℕ) * ((b - a) / n))) :
     Tendsto (fun n : ℕ => (b - a) / n * ∑ i ∈ Finset.range n, g (ξ n i)) atTop (𝓝 (∫ x in a..b, g x)) := by
@@ -587,7 +587,7 @@ theorem red_S (a b : ℝ) (hab : a < b) (f : ℝ → ℝ) (hf : ContDiffOn ℝ 4
 
 example := red_S 0 1 one_pos (fun _ => 0) contDiffOn_const
 
-/-- pomozno: razmerje in Rungejeva ocena iz limite E(n)/(H/n)^p → K ≠ 0 -/
+/-- pomozno – razmerje in Rungejeva ocena iz limite E(n)/(H/n)^p → K ≠ 0 -/
 theorem runge_lim {H K : ℝ} (hH : H ≠ 0) (hK : K ≠ 0) (p : ℕ) (hp : 0 < p) (E : ℕ → ℝ) (h : Tendsto (fun n : ℕ => E n / (H / n) ^ p) atTop (𝓝 K)) :
     Tendsto (fun n : ℕ => E n / E (2 * n)) atTop (𝓝 (2 ^ p)) ∧
     Tendsto (fun n : ℕ => E (2 * n) / ((E n - E (2 * n)) / (2 ^ p - 1))) atTop (𝓝 1) := by
@@ -616,12 +616,12 @@ theorem runge_lim {H K : ℝ} (hH : H ≠ 0) (hK : K ≠ 0) (p : ℕ) (hp : 0 < 
   simp only [Pi.div_apply]
   rw [div_eq_div_iff h3 (div_ne_zero h4 h5)]; field_simp
 
-/-- pomozno: razpisano trapezno pravilo za 2, 4, 5 in 8 pasov -/
+/-- pomozno – razpisano trapezno pravilo za 2, 4, 5 in 8 pasov -/
 theorem td (h : ℝ) (y : ℕ → ℝ) : Td h y 2 = h * ((y 0 + y 2) / 2 + y 1) ∧ Td h y 4 = h * ((y 0 + y 4) / 2 + (y 1 + y 2 + y 3)) ∧
     Td h y 8 = h * ((y 0 + y 8) / 2 + (y 1 + y 2 + y 3 + y 4 + y 5 + y 6 + y 7)) := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [Td, Finset.sum_Ico_eq_sum_range, Finset.sum_range_succ]
 
-/-- pomozno: razpisano Simpsonovo pravilo -/
+/-- pomozno – razpisano Simpsonovo pravilo -/
 theorem sd (h : ℝ) (y : ℕ → ℝ) : Sd h y 2 = h / 3 * (y 0 + 4 * y 1 + y 2) ∧ Sd h y 4 = h / 3 * (y 0 + 4 * y 1 + 2 * y 2 + 4 * y 3 + y 4) ∧
     Sd h y 8 = h / 3 * (y 0 + 4 * y 1 + 2 * y 2 + 4 * y 3 + 2 * y 4 + 4 * y 5 + 2 * y 6 + 4 * y 7 + y 8) := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [Sd, ut, Finset.sum_range_succ]
@@ -673,7 +673,7 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#zica-tocke
 besedilo: »Naših pet odčitkov leži na krivulji $f(x) = 7x - x^2$.« -/
 theorem zica_tocke : zf 0 = 0 ∧ zf 1 = 6 ∧ zf 2 = 10 ∧ zf 3 = 12 ∧ zf 4 = 12 := by norm_num [zf]
 
-/-- pomozno: drugi odvod krivulje sile je −2 -/
+/-- pomozno – drugi odvod krivulje sile je −2 -/
 theorem zf2 (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 4) : iteratedDerivWithin 2 zf (Icc 0 4) x = -2 := by
   have e : zf = fun x => (C 0 + C 7 * X + C (-1) * X ^ 2 : ℝ[X]).eval x := by ext x; simp [zf]; ring
   rw [e, iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc (by norm_num)) (pol_glad _ 2).contDiffAt hx, pol_odv]
@@ -851,7 +851,7 @@ theorem faktorja (a b : ℝ) (hab : a < b) (f : ℝ → ℝ) (hf : ContDiffOn �
   norm_num at t1 t2
   exact ⟨t1, t2⟩
 
-/-- pomozno: odvodi eksponentne funkcije na intervalu -/
+/-- pomozno – odvodi eksponentne funkcije na intervalu -/
 theorem expW (k : ℕ) (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : iteratedDerivWithin k Real.exp (Icc 0 1) x = Real.exp x := by
   rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc one_pos) Real.contDiff_exp.contDiffAt hx, iteratedDeriv_eq_iterate, Real.iter_deriv_exp]
 
@@ -863,7 +863,7 @@ theorem expI (k : ℕ) : ∫ x in (0 : ℝ)..1, iteratedDerivWithin k Real.exp (
 
 example := faktorja 0 1 one_pos Real.exp Real.contDiff_exp.contDiffOn (expI 2) (expI 4)
 
-/-- pomozno: q = e^(1/8) -/
+/-- pomozno – q = e^(1/8) -/
 theorem q8 : (11331484530667/10^13 : ℝ) < Real.exp (1 / 8) ∧ Real.exp (1 / 8) < 11331484530670/10^13 := by
   have a := emeje (1 / 8) (by norm_num) (by norm_num) 1
   rw [Nat.cast_one, one_mul, pow_one, pow_one] at a
@@ -872,7 +872,7 @@ theorem q8 : (11331484530667/10^13 : ℝ) < Real.exp (1 / 8) ∧ Real.exp (1 / 8
 /-- pomozno -/
 theorem nes (x v d : ℝ) (h : x < 0) (h1 : |(-x - v)| < d) : |(|x| - v)| < d := by rwa [abs_of_neg h]
 
-/-- pomozno: vrednosti e^(i/8) kot potence -/
+/-- pomozno – vrednosti e^(i/8) kot potence -/
 theorem qpot (i : ℕ) (x : ℝ) (h : x = i * (1 / 8)) : Real.exp x = Real.exp (1 / 8) ^ i := by rw [h, Real.exp_nat_mul]
 
 /-- Tabela napak za ∫₀¹eˣdx, n = 2.
@@ -1088,7 +1088,7 @@ theorem p1_povprecna : (4.9 / 2 : ℝ) = 2.45 := by norm_num
 /-- Funkcija iz primera 2. -/
 noncomputable def gau (z : ℝ) : ℝ := Real.exp (-z ^ 2 / 2)
 
-/-- pomozno: p = e^(−1/32) -/
+/-- pomozno – p = e^(−1/32) -/
 theorem p32 : (9692332344762/10^13 : ℝ) < Real.exp (-(1 / 32)) ∧ Real.exp (-(1 / 32)) < 9692332344765/10^13 := by
   have a := emeje (1 / 32) (by norm_num) (by norm_num) 1
   rw [Nat.cast_one, one_mul, pow_one, pow_one] at a
@@ -1162,7 +1162,7 @@ theorem p2_S : |(0.25 / 3 * 10.267817 : ℝ) - 0.855651| < 0.0000005 ∧ |Sn gau
   push_cast
   rw [abs_lt]; constructor <;> linarith
 
-/-- pomozno: faktor pred integralom -/
+/-- pomozno – faktor pred integralom -/
 theorem fak : 0.3989422 < 1 / √(2 * π) ∧ 1 / √(2 * π) < 0.3989424 := by
   have h0 : 0 < √(2 * π) := Real.sqrt_pos.mpr (by positivity)
   have a : 2.506628 < √(2 * π) := Real.lt_sqrt_of_sq_lt (by linarith [Real.pi_gt_d6])
@@ -1377,7 +1377,7 @@ besedilo: »utežena vsota je $0 + 20 + 16 + 36 + 8 = 80$ in $S_4 = \frac{2}{3} 
 theorem p4_S : (0 + 20 + 16 + 36 + 8 : ℝ) = 80 ∧ Sd 2 sun 4 = 2 / 3 * 80 ∧ |(2 / 3 * 80 : ℝ) - 53.33| < 0.005 ∧ Sd 2 sun 4 = 52 + (52 - 48) / 3 := by
   rw [(sd _ _).2.1]; norm_num [sun, abs_lt]
 
-/-- pomozno: oblika (A + Bt)e^(−t) in njen odvod -/
+/-- pomozno – oblika (A + Bt)e^(−t) in njen odvod -/
 theorem gor_d (A B : ℝ) : deriv (fun t : ℝ => (A + B * t) * Real.exp (-t)) = fun t => ((B - A) + (-B) * t) * Real.exp (-t) := by
   ext t
   have h : HasDerivAt (fun t : ℝ => (A + B * t) * Real.exp (-t)) (B * Real.exp (-t) + (A + B * t) * (Real.exp (-t) * -1)) t := by
@@ -1398,7 +1398,7 @@ theorem gor_gl (k : ℕ) : ContDiff ℝ k gor := by unfold gor; fun_prop
 theorem gorW (k : ℕ) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 2) : iteratedDerivWithin k gor (Icc 0 2) t = iteratedDeriv k gor t :=
   iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc two_pos) (gor_gl k).contDiffAt ht
 
-/-- pomozno: p = e^(−1/2) in potence -/
+/-- pomozno – p = e^(−1/2) in potence -/
 theorem pol_e : 0.60653064 < Real.exp (-(1 / 2)) ∧ Real.exp (-(1 / 2)) < 0.60653067 ∧ 0.36787941 < Real.exp (-1) ∧ Real.exp (-1) < 0.36787948 ∧
     0.22313013 < Real.exp (-1.5) ∧ Real.exp (-1.5) < 0.22313020 ∧ 0.13533526 < Real.exp (-2) ∧ Real.exp (-2) < 0.13533532 := by
   have a := emeje (1 / 2) (by norm_num) (by norm_num) 1
@@ -1639,7 +1639,7 @@ trditev: UNI-ULFKKT-NUMVAR/numericno-integriranje#naloga-3-faktorja
 besedilo: »$\frac{0{,}06312}{0{,}02339} \approx 2{,}70$ in $\frac{0{,}02339}{0{,}00854} \approx 2{,}74$.« -/
 theorem n3_faktorja : |(0.06312 / 0.02339 : ℝ) - 2.70| < 0.005 ∧ |(0.02339 / 0.00854 : ℝ) - 2.74| < 0.005 := by norm_num [abs_lt]
 
-/-- pomozno: drugi odvod korena -/
+/-- pomozno – drugi odvod korena -/
 theorem kor2 (x : ℝ) (hx : 0 < x) : iteratedDeriv 2 Real.sqrt x = -(1 / (4 * x * √x)) := by
   have hs : 0 < √x := Real.sqrt_pos.mpr hx
   have h1 : deriv Real.sqrt =ᶠ[𝓝 x] fun y => (2 * √y)⁻¹ := by

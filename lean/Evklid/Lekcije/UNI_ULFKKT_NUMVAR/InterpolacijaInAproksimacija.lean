@@ -71,7 +71,7 @@ theorem stopnja {n : ℕ} (v y : Fin (n + 1) → ℝ) (hv : Function.Injective v
   refine ⟨h, natDegree_sum_le_of_forall_le _ _ fun i _ => ?_⟩
   exact (natDegree_C_mul_le _ _).trans (h i).le
 
-example := stopnja ![0, 1] ![2, 3] (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+example := stopnja (![0, 1]) (![2, 3]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)
 
 /-- Dokaz obstoja, vrednosti v vozlih.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#dokaz-obstoj
@@ -83,7 +83,7 @@ theorem v_vozlih {n : ℕ} (v y : Fin (n + 1) → ℝ) (hv : Function.Injective 
   refine ⟨h0, h1, ?_⟩
   rw [lagrangeov, Finset.sum_eq_single k (fun i _ hi => by rw [h0 i hi, mul_zero]) (by simp), h1, mul_one]
 
-example := v_vozlih ![0, 1] ![2, 3] (by intro i j; fin_cases i <;> fin_cases j <;> simp) 0
+example := v_vozlih (![0, 1]) (![2, 3]) (by intro i j; fin_cases i <;> fin_cases j <;> simp) 0
 
 /-- Dokaz enoličnosti, število ničel.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#dokaz-enolicnost
@@ -97,8 +97,8 @@ theorem enolicnost {n : ℕ} (v : Fin (n + 1) → ℝ) (hv : Function.Injective 
     exact (Multiset.toFinset_card_le _).trans ((card_roots' r).trans hn)
   · exact Polynomial.eq_of_degrees_lt_of_eval_index_eq Finset.univ hv.injOn (deg_lt hp) (deg_lt hq) fun i _ => h i
 
-example := (enolicnost ![0, 1] (by intro i j; fin_cases i <;> fin_cases j <;> simp)).1 X X_ne_zero natDegree_X_le
-example := (enolicnost ![0, 1] (by intro i j; fin_cases i <;> fin_cases j <;> simp)).2 X X natDegree_X_le natDegree_X_le fun _ => rfl
+example := (enolicnost (![0, 1]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)).1 X X_ne_zero natDegree_X_le
+example := (enolicnost (![0, 1]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)).2 X X natDegree_X_le natDegree_X_le fun _ => rfl
 
 /-- Izrek o obstoju in enoličnosti.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#obstoj-in-enolicnost
@@ -108,7 +108,7 @@ theorem obstoj_enolicnost {n : ℕ} (v y : Fin (n + 1) → ℝ) (hv : Function.I
   ⟨P v y, ⟨(stopnja v y hv).2, fun i => (v_vozlih v y hv i).2.2⟩, fun q hq => sub_eq_zero.mp
     ((enolicnost v hv).2 q (P v y) hq.1 (stopnja v y hv).2 fun i => by rw [hq.2 i, (v_vozlih v y hv i).2.2])⟩
 
-example := obstoj_enolicnost ![0, 1] ![2, 3] (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+example := obstoj_enolicnost (![0, 1]) (![2, 3]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)
 
 /-- pomozno -/
 theorem je_P {n : ℕ} {v y : Fin (n + 1) → ℝ} (hv : Function.Injective v) {p : ℝ[X]} (hp : p.natDegree ≤ n) (h : ∀ i, p.eval (v i) = y i) :
@@ -122,8 +122,8 @@ theorem razlicni {n : ℕ} (v : Fin (n + 1) → ℝ) (i j : Fin (n + 1)) (_hij :
     v i - v j = 0 ∧ ∀ y : Fin (n + 1) → ℝ, y i ≠ y j → ¬ ∃ p : ℝ[X], ∀ k, p.eval (v k) = y k :=
   ⟨sub_eq_zero.mpr h, fun _ hy ⟨_, hp⟩ => hy (by rw [← hp i, ← hp j, h])⟩
 
-example := razlicni ![1, 1] 0 1 (by decide) rfl
-example := (razlicni ![1, 1] 0 1 (by decide) rfl).2 ![0, 1] (by simp)
+example := razlicni (![1, 1]) 0 1 (by decide) rfl
+example := (razlicni (![1, 1]) 0 1 (by decide) rfl).2 (![0, 1]) (by simp)
 
 /-- Tri točke na isti premici: polinom iz izreka ima stopnjo 1 (naklon k ≠ 0) in ne 2.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#najvec-n
@@ -133,7 +133,7 @@ theorem na_premici (v : Fin 3 → ℝ) (hv : Function.Injective v) (k m : ℝ) (
   rw [← je_P (n := 2) hv (p := C k * X + C m) (natDegree_linear_le.trans (by norm_num)) (by simp)]
   exact natDegree_linear hk
 
-example := na_premici ![0, 1, 2] (by intro i j; fin_cases i <;> fin_cases j <;> simp) 1 0 one_ne_zero
+example := na_premici (![0, 1, 2]) (by intro i j; fin_cases i <;> fin_cases j <;> simp) 1 0 one_ne_zero
 
 /-- Premisli: vsota vseh baznih polinomov.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#vsota-utezi
@@ -144,7 +144,7 @@ theorem vsota_utezi {n : ℕ} (v : Fin (n + 1) → ℝ) (hv : Function.Injective
   have h := congrArg (eval x) (Lagrange.sum_basis (s := Finset.univ) hv.injOn Finset.univ_nonempty)
   rwa [eval_finsetSum, eval_one] at h
 
-example := vsota_utezi ![0, 1] (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+example := vsota_utezi (![0, 1]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)
 
 /-- Premisli, razlaga: vsota je polinom za podatke y_i = 1.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#vsota-je-interpolant
@@ -152,12 +152,12 @@ besedilo: »Vsota vseh $L_i(x)$ je interpolacijski polinom za podatke $y_i = 1$.
 theorem vsota_interpolant {n : ℕ} (v : Fin (n + 1) → ℝ) (hv : Function.Injective v) : ∑ i, L v i = P v (fun _ => 1) ∧ P v (fun _ => 1) = 1 :=
   ⟨by simp [P], (je_P hv (by simp) (by simp)).symm⟩
 
-example := vsota_interpolant ![0, 1] (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+example := vsota_interpolant (![0, 1]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)
 
 /-- pomozno -/
 theorem pol_glad (r : ℝ[X]) (k : ℕ) : ContDiff ℝ k fun t => r.eval t := by simpa [coe_aeval_eq_eval] using contDiff_aeval (𝕜 := ℝ) r k
 
-/-- pomozno: k-ti odvod polinoma stopnje največ k -/
+/-- pomozno – k-ti odvod polinoma stopnje največ k -/
 theorem pol_odv (k : ℕ) (r : ℝ[X]) : iteratedDeriv k (fun t => r.eval t) = fun t => (derivative^[k] r).eval t := by
   induction k generalizing r with
   | zero => simp
@@ -180,7 +180,7 @@ theorem odv_razl {a b : ℝ} (hab : a < b) {k : ℕ} {f : ℝ → ℝ} (hf : Con
   rw [iteratedDerivWithin_eq_iteratedDeriv hu hc.contDiffAt hξ, pol_odv] at this
   rw [← pol_vod hr ξ]; exact this
 
-/-- pomozno: Rolleov izrek, uporabljen n-krat; ničle in ξ so v [u; w] ⊆ [a; b] -/
+/-- pomozno – Rolleov izrek, uporabljen n-krat; ničle in ξ so v [u; w] ⊆ [a; b] -/
 theorem rolle_n {a b u w : ℝ} (hab : a < b) (hs : Icc u w ⊆ Icc a b) : ∀ (n : ℕ) (g : ℝ → ℝ), ContDiffOn ℝ n g (Icc a b) → ∀ Z : Finset ℝ,
     (∀ z ∈ Z, z ∈ Icc u w ∧ g z = 0) → n + 1 ≤ Z.card → ∃ ξ ∈ Icc u w, iteratedDerivWithin n g (Icc a b) ξ = 0
   | 0, g, _, Z, hZ, hc => by
@@ -244,7 +244,7 @@ theorem napaka {n : ℕ} {a b : ℝ} (hab : a < b) (v : Fin (n + 1) → ℝ) (hv
     rw [show iteratedDerivWithin (n + 1) f (Icc a b) ξ = (n + 1)! * K by linarith, hK]
     field_simp
 
-example := napaka (n := 1) zero_lt_one ![0, 1] (by intro i j; fin_cases i <;> fin_cases j <;> simp)
+example := napaka (n := 1) zero_lt_one (![0, 1]) (by intro i j; fin_cases i <;> fin_cases j <;> simp)
   (by intro i; fin_cases i <;> simp) (fun x => x) contDiff_id.contDiffOn 1 (by norm_num)
 
 /-- pomozno -/
@@ -260,7 +260,7 @@ theorem p5 (g : Fin (4 + 1) → ℝ) : ∏ i, g i = g 0 * g 1 * g 2 * g 3 * g 4 
 /-- pomozno -/
 theorem s5 (g : Fin (4 + 1) → ℝ) : ∑ i, g i = g 0 + g 1 + g 2 + g 3 + g 4 := Fin.sum_univ_five g
 
-/-- pomozno: injektivnost naraščajočega nabora vozlov -/
+/-- pomozno – injektivnost naraščajočega nabora vozlov -/
 theorem inj2 {a b : ℝ} (h : a ≠ b) : Function.Injective ![a, b] := by
   intro i j; fin_cases i <;> fin_cases j <;> simp [h, h.symm]
 
@@ -310,7 +310,7 @@ example := blize 0 1 0 1 le_rfl one_pos le_rfl
 theorem inj5 : Function.Injective (![1, 2, 3, 4, 5] : Fin 5 → ℝ) := by
   intro i j; fin_cases i <;> fin_cases j <;> norm_num
 
-/-- pomozno: napetosti iz tabele -/
+/-- pomozno – napetosti iz tabele -/
 theorem polinom_6 (y : Fin 5 → ℝ) : (P ![1, 2, 3, 4, 5] y).eval 6 = y 0 - 5 * y 1 + 10 * y 2 - 10 * y 3 + 5 * y 4 ∧
     (P ![1, 2, 3, 4, 5] y).eval 0 = 5 * y 0 - 10 * y 1 + 10 * y 2 - 5 * y 3 + y 4 := by
   constructor <;>
@@ -510,7 +510,7 @@ theorem naklon {ι : Type*} [Fintype ι] (x y : ι → ℝ) (hx : ∃ i j, x i �
     c₁ = (Fintype.card ι * ∑ i, x i * y i - (∑ i, x i) * ∑ i, y i) / (Fintype.card ι * ∑ i, x i ^ 2 - (∑ i, x i) ^ 2) :=
   ((res x y hx c₀ c₁).mp h).1
 
-example := naklon (![0, 1] : Fin 2 → ℝ) ![0, 0] ⟨0, 1, by simp⟩ 0 0 (by simp [NS])
+example := naklon (![0, 1] : Fin 2 → ℝ) (![0, 0]) ⟨0, 1, by simp⟩ 0 0 (by simp [NS])
 
 /-- Formula za začetno vrednost.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#zacetna-vrednost
@@ -519,7 +519,7 @@ theorem zacetna {ι : Type*} [Fintype ι] (x y : ι → ℝ) [Nonempty ι] (c₀
   have hN : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   rw [eq_div_iff hN]; linear_combination h.1
 
-example := zacetna (![0, 1] : Fin 2 → ℝ) ![0, 0] 0 0 (by simp [NS])
+example := zacetna (![0, 1] : Fin 2 → ℝ) (![0, 0]) 0 0 (by simp [NS])
 
 /-- Dokaz: vsota kvadratov za drugo premico (r_i so ostanki rešitve normalnega sistema).
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#razcep-vsote
@@ -534,7 +534,7 @@ theorem razcep {ι : Type*} [Fintype ι] (x y : ι → ℝ) (c₀ c₁ α β : �
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [e, hp.1, hp.2]; ring
 
-example := razcep (![0, 1] : Fin 2 → ℝ) ![0, 0] 0 0 1 1 (by simp [NS]) (fun _ => 0) (by intro i; fin_cases i <;> simp)
+example := razcep (![0, 1] : Fin 2 → ℝ) (![0, 0]) 0 0 1 1 (by simp [NS]) (fun _ => 0) (by intro i; fin_cases i <;> simp)
 
 /-- Dokaz: kdaj je dodana vsota nič.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#le-nicelna-sprememba
@@ -562,7 +562,7 @@ theorem najboljsa {ι : Type*} [Fintype ι] (x y : ι → ℝ) (hx : ∃ i j, x 
   have h2 := le_nic x hx _ _ fun i => pow_eq_zero_iff two_ne_zero |>.mp (h1 i (Finset.mem_univ i))
   exact Prod.ext (sub_eq_zero.mp h2.1) (sub_eq_zero.mp h2.2)
 
-example := najboljsa (![0, 1] : Fin 2 → ℝ) ![0, 0] ⟨0, 1, by simp⟩
+example := najboljsa (![0, 1] : Fin 2 → ℝ) (![0, 0]) ⟨0, 1, by simp⟩
 
 /-- Točka povprečij leži na najboljši premici.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#tocka-povprecij
@@ -572,7 +572,7 @@ theorem povprecji {ι : Type*} [Fintype ι] (x y : ι → ℝ) [Nonempty ι] (c�
   have hN : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   field_simp; linear_combination h.1
 
-example := povprecji (![0, 1] : Fin 2 → ℝ) ![0, 0] 0 0 (by simp [NS])
+example := povprecji (![0, 1] : Fin 2 → ℝ) (![0, 0]) 0 0 (by simp [NS])
 
 /-- Vsota kvadratov za parabolo. -/
 noncomputable def S₂ {ι : Type*} [Fintype ι] (x y : ι → ℝ) (c₀ c₁ c₂ : ℝ) : ℝ := ∑ i, (y i - (c₀ + c₁ * x i + c₂ * x i ^ 2)) ^ 2
@@ -645,7 +645,7 @@ theorem parabola {ι : Type*} [Fintype ι] (x y : ι → ℝ) (hx : ∃ i j k, x
     obtain ⟨e1, e2, e3⟩ := par0 x hx _ _ _ fun i => pow_eq_zero_iff two_ne_zero |>.mp (h5 i (Finset.mem_univ i))
     exact ⟨sub_eq_zero.mp e1, sub_eq_zero.mp e2, sub_eq_zero.mp e3⟩
 
-example := parabola (![0, 1, 2] : Fin 3 → ℝ) ![0, 0, 0] ⟨0, 1, 2, by simp, by simp, by simp⟩
+example := parabola (![0, 1, 2] : Fin 3 → ℝ) (![0, 0, 0]) ⟨0, 1, 2, by simp, by simp, by simp⟩
 
 /-- Premisli: premica najmanjših kvadratov skozi dve točki.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#dve-tocki
@@ -662,7 +662,7 @@ theorem dve_tocki (x y : Fin 2 → ℝ) (h : x 0 ≠ x 1) : (∃ c₀ c₁, S x 
   have := pow_eq_zero_iff two_ne_zero |>.mp ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).mp e i (Finset.mem_univ i))
   linarith
 
-example := (dve_tocki ![0, 1] ![0, 0] (by simp)).2 0 0 fun d₀ d₁ => by simp [S]; positivity
+example := (dve_tocki (![0, 1]) (![0, 0]) (by simp)).2 0 0 fun d₀ d₁ => by simp [S]; positivity
 
 /-- Rungejeva funkcija. -/
 noncomputable def R (x : ℝ) : ℝ := 1 / (1 + 25 * x ^ 2)
@@ -1571,7 +1571,7 @@ theorem runge_16 : |sSup ((fun x => |R x - (P (vo 16) fun i => R (vo 16 i)).eval
       have b := rl16_15b x (by linarith) (by linarith)
       norm_num [lin, R]; constructor <;> linarith
 
-/-- pomozno: spodnja in zgornja meja za exp r, 0 ≤ r ≤ 1 -/
+/-- pomozno – spodnja in zgornja meja za exp r, 0 ≤ r ≤ 1 -/
 noncomputable def elo (r : ℝ) : ℝ := ∑ m ∈ Finset.range 9, r ^ m / m !
 /-- pomozno -/
 noncomputable def ehi (r : ℝ) : ℝ := elo r + r ^ 9 * 10 / (9 ! * 9)
@@ -1613,7 +1613,7 @@ theorem popravek (y : Fin 5 → ℝ) :
   · rw [(polinom_6 _).1, (polinom_6 _).1]; simp; ring
   · simp only [k₀, k₁, Fin.sum_univ_five]; simp; norm_num; ring
 
-/-- pomozno: nosilec -/
+/-- pomozno – nosilec -/
 theorem nos (a b : ℝ) : S (![1, 2, 3, 4] : Fin 4 → ℝ) ![2, 3, 5, 6] a b = 4 * (a - 0.5 + 2.5 * (b - 1.4)) ^ 2 + 5 * (b - 1.4) ^ 2 + 0.2 := by
   simp [S, Fin.sum_univ_four]; ring
 
@@ -1666,7 +1666,7 @@ theorem p1_odgovor : lin 500 600 0.78 0.47 540 = 65.6 / 100 ∧ (∀ x, lin 500 
   refine ⟨by norm_num [lin], fun x => ?_, by norm_num [abs_lt]⟩
   norm_num [lin]; constructor <;> intro h <;> linarith
 
-/-- pomozno: trije vozli -/
+/-- pomozno – trije vozli -/
 theorem tri (a b c x : ℝ) : (L ![a, b, c] (0 : Fin (2 + 1))).eval x = (x - b) / (a - b) * ((x - c) / (a - c)) ∧
     (L ![a, b, c] (1 : Fin (2 + 1))).eval x = (x - a) / (b - a) * ((x - c) / (b - c)) ∧
     (L ![a, b, c] (2 : Fin (2 + 1))).eval x = (x - a) / (c - a) * ((x - b) / (c - b)) := by
@@ -1846,7 +1846,7 @@ theorem nap_predznak {n : ℕ} (v : Fin (n + 1) → ℝ) (i : Fin (n + 1)) (x : 
     rw [← neg_sub (v i) (v j), div_neg, neg_one_mul]
   exact ⟨h, fun ho => by rw [h, ho.neg_one_pow, neg_one_mul]⟩
 
-example := (nap_predznak ![0, 1] 0 2).2 odd_one
+example := (nap_predznak (![0, 1]) 0 2).2 odd_one
 
 /-- Vsota kvadratov in kvadrat vsote.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#napaka-vsota-kvadratov
@@ -1884,7 +1884,7 @@ trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#naloga-1-priblizek
 besedilo: »Člena sta $0{,}75 \cdot 0{,}693147 \approx 0{,}519860$ in $0{,}125 \cdot 1{,}098612 \approx 0{,}137327$. Njuna razlika da $p(1{,}5) \approx 0{,}382534$.« -/
 theorem n1_priblizek : |(0.75 * 0.693147 : ℝ) - 0.519860| ≤ 0.0000005 ∧ |(0.125 * 1.098612 : ℝ) - 0.137327| ≤ 0.0000005 ∧ |(0.75 * 0.693147 - 0.125 * 1.098612 : ℝ) - 0.382534| ≤ 0.0000005 := by norm_num [abs_le]
 
-/-- pomozno: odvodi logaritma -/
+/-- pomozno – odvodi logaritma -/
 theorem log_odv (k : ℕ) : iteratedDeriv (k + 1) Real.log = fun x : ℝ => (-1 : ℝ) ^ k * (k ! : ℝ) * x ^ (-1 - k : ℤ) := by
   rw [iteratedDeriv_succ', Real.deriv_log', iteratedDeriv_eq_iterate]
   exact iter_deriv_inv' k
@@ -2117,8 +2117,8 @@ besedilo: »To velja vedno: v $x_i$ sta števec in imenovalec vsakega faktorja e
 theorem kviz_1_a {n : ℕ} (v : Fin (n + 1) → ℝ) (hv : Function.Injective v) (i : Fin (n + 1)) : (L v i).eval (v i) = 1 ∧ ∀ j ≠ i, (v i - v j) / (v i - v j) = 1 :=
   ⟨(v_vozlih v 0 hv i).2.1, fun _ hj => div_self (sub_ne_zero.mpr fun h => hj (hv h).symm)⟩
 
-example := kviz_1_a ![0, 1] (inj2 zero_ne_one) 0
-example := (kviz_1_a ![0, 1] (inj2 zero_ne_one) 0).2 1 (by decide)
+example := kviz_1_a (![0, 1]) (inj2 zero_ne_one) 0
+example := (kviz_1_a (![0, 1]) (inj2 zero_ne_one) 0).2 1 (by decide)
 
 /-- Kviz 1: v drugih vozlih je L_i enak 0.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#kviz-1-drugi-vozli
@@ -2126,14 +2126,14 @@ besedilo: »To velja vedno: v vozlu $x_j$ je faktor $x - x_j$ enak nič.« -/
 theorem kviz_1_b {n : ℕ} (v : Fin (n + 1) → ℝ) (i j : Fin (n + 1)) (hij : j ≠ i) : v j - v j = 0 ∧ (L v i).eval (v j) = 0 :=
   ⟨sub_self _, Lagrange.eval_basis_of_ne hij.symm (Finset.mem_univ j)⟩
 
-example := kviz_1_b ![0, 1] 0 1 (by decide)
+example := kviz_1_b (![0, 1]) 0 1 (by decide)
 
 /-- Kviz 1: vsota interpolira konstantne podatke 1.
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#kviz-1-vsota
 besedilo: »To velja vedno: vsota interpolira podatke, ki so vsi enaki $1$, torej je konstanta $1$.« -/
 theorem kviz_1_c {n : ℕ} (v : Fin (n + 1) → ℝ) (hv : Function.Injective v) : ∑ i, L v i = 1 := (vsota_interpolant v hv).1.trans (vsota_interpolant v hv).2
 
-example := kviz_1_c ![0, 1] (inj2 zero_ne_one)
+example := kviz_1_c (![0, 1]) (inj2 zero_ne_one)
 
 /-- Kviz 1, razlaga: pri dveh vozlih sta uteži med vozloma med 0 in 1, pri treh je lahko utež negativna (x = 3 leži med vozloma 2 in 5).
 trditev: UNI-ULFKKT-NUMVAR/interpolacija-in-aproksimacija#kviz-1
