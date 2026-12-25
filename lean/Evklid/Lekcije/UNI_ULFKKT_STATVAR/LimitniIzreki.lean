@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/limitni-izreki.md
-sha256: 1efe18785097eb1ad270067915185e31f42418c25674df8e57eee097f1ccb64b
+sha256: b4c8605390824af2c806a6095efa0e3d0f5905d10969510fa47a30c25c8feaa1
 Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, σ(X) = `sd P X`. X₁, X₂, … so v Leanu X 0, X 1, …;
 `S X n` je vsota prvih n, `pov X n` povprečje. `Zap P X μ v`: neodvisne, končen drugi moment, E = μ, D = v (= σ²);
 `Enake`: poleg tega enako porazdeljene; `Ber P X p`: neodvisni poskusi z vrednostma 0 in 1, P(X_i = 1) = p. `Zvezna P X f` je
@@ -886,12 +886,10 @@ example := razvodenitev _ _ (by have := zB; norm_num at this ⊢; exact this)
 
 /-! ## Centralni limitni izrek -/
 
-/-- Vsota dveh enakomernih napak ima trikotno gostoto.
-trditev: UNI-ULFKKT-STATVAR/limitni-izreki#trikotnik
-besedilo: »Ena napaka je ploščata, dve dasta trikotnik« -/
-theorem trikotnik : (∀ x : ℝ, -(1 / 2) ≤ x → x ≤ 1 / 2 → fen (-(1 / 2)) (1 / 2) x = 1) ∧
-    ∀ s : ℝ, ∫ u, fen (-(1 / 2)) (1 / 2) u * fen (-(1 / 2)) (1 / 2) (s - u) = max (1 - |s|) 0 := by
-  refine ⟨fun x h1 h2 => by rw [fen, ite_eq_left ⟨h1, h2⟩]; norm_num, fun s => ?_⟩
+/-- Pomožno: konvolucija dveh enakomernih gostot je trikotna.
+pomozno -/
+theorem trik (s : ℝ) : Integrable (fun u => fen (-(1 / 2)) (1 / 2) u * fen (-(1 / 2)) (1 / 2) (s - u)) ∧
+    ∫ u, fen (-(1 / 2)) (1 / 2) u * fen (-(1 / 2)) (1 / 2) (s - u) = max (1 - |s|) 0 := by
   have e : (fun u => fen (-(1 / 2)) (1 / 2) u * fen (-(1 / 2)) (1 / 2) (s - u)) =
       (Icc (max (-(1 / 2)) (s - 1 / 2)) (min (1 / 2) (s + 1 / 2))).indicator 1 := by
     ext u
@@ -906,12 +904,43 @@ theorem trikotnik : (∀ x : ℝ, -(1 / 2) ≤ x → x ≤ 1 / 2 → fen (-(1 / 
           h ⟨max_le h1.1 (by linarith [h3.2]), le_min h1.2 (by linarith [h3.1])⟩
         rw [fen, fen, ite_eq_right h2, mul_zero]
       · rw [fen, ite_eq_right h1, zero_mul]
+  refine ⟨?_, ?_⟩
+  · rw [e]
+    exact (integrable_indicator_iff measurableSet_Icc).mpr
+      (integrableOn_const (C := (1 : ℝ)) (by rw [Real.volume_Icc]; exact ENNReal.ofReal_ne_top))
   rw [e, integral_indicator_one measurableSet_Icc, Real.volume_real_Icc]
   congr 1
   rcases le_total 0 s with h | h
   · rw [abs_of_nonneg h, max_eq_right (by linarith), min_eq_left (by linarith)]; ring
   · rw [abs_of_nonpos h, max_eq_left (by linarith), min_eq_right (by linarith)]; ring
-example := trikotnik.1 0 (by norm_num) (by norm_num)
+
+/-- Gostota ene napake je na [−1/2, 1/2] enaka 1, vsota dveh neodvisnih enakomernih napak pa ima trikotno gostoto.
+trditev: UNI-ULFKKT-STATVAR/limitni-izreki#trikotnik
+besedilo: »Ena napaka je ploščata, dve dasta trikotnik« -/
+theorem trikotnik {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X Y : Ω → ℝ) (hX : Zvezna P X (fen (-(1 / 2)) (1 / 2)))
+    (hY : Zvezna P Y (fen (-(1 / 2)) (1 / 2))) (h : IndepFun X Y P) :
+    (∀ x : ℝ, -(1 / 2) ≤ x → x ≤ 1 / 2 → fen (-(1 / 2)) (1 / 2) x = 1) ∧
+    Zvezna P (fun ω => X ω + Y ω) fun s => max (1 - |s|) 0 := by
+  have := hX.mera
+  refine ⟨fun x h1 h2 => by rw [fen, ite_eq_left ⟨h1, h2⟩]; norm_num, hX.mera, hX.merljiva.add hY.merljiva, by fun_prop,
+    fun x => le_max_right _ _, ?_⟩
+  have hf : Measurable fun x => ENNReal.ofReal (fen (-(1 / 2)) (1 / 2) x) := hX.gostota.ennreal_ofReal
+  change P.map (X + Y) = _
+  rw [h.map_add_eq_map_conv_map hX.merljiva hY.merljiva, hX.zakon, hY.zakon, conv_withDensity_eq_lconvolution hf hf]
+  congr 1
+  ext s
+  rw [lconvolution_def, ← (trik s).2, ofReal_integral_eq_lintegral_ofReal (trik s).1
+    (ae_of_all _ fun u => mul_nonneg (hX.nenegativna _) (hX.nenegativna _))]
+  refine lintegral_congr fun u => ?_
+  rw [ENNReal.ofReal_mul (hX.nenegativna _), show -u + s = s - u by ring]
+example := by
+  have h := zEn (-(1 / 2)) (1 / 2) (by norm_num)
+  have := h.mera
+  have hp := fun i : ℕ => measurePreserving_eval_infinitePi (fun _ : ℕ =>
+    (volume : Measure ℝ).withDensity fun x => ENNReal.ofReal (fen (-(1 / 2)) (1 / 2) x)) i
+  have hz := fun i : ℕ => (⟨inferInstance, (hp i).measurable, h.gostota, h.nenegativna, (hp i).map_eq⟩ : Zvezna
+    (mI ((volume : Measure ℝ).withDensity fun x => ENNReal.ofReal (fen (-(1 / 2)) (1 / 2) x))) (fun ω => ω i) _)
+  exact trikotnik _ _ _ (hz 0) (hz 1) ((iIndepFun_infinitePi (X := fun _ x => x) fun _ => measurable_id).indepFun zero_ne_one)
 
 /-- Centralni limitni izrek.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#cli
@@ -1737,17 +1766,74 @@ theorem mgf_normalna {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (Z : Ω 
   rw [mgf_gaussianReal h]; congr 1; simp
 example := mgf_normalna (gaussianReal 0 1) id HasLaw.id 1
 
-/-- Krepki zakon velikih števil (disperzija ni potrebna).
+/-- Pomožno: |x| ≤ 1 + število naravnih n z n + 1 < |x|.
+pomozno -/
+theorem stej (x : ℝ) : ENNReal.ofReal |x| ≤ 1 + ∑' n : ℕ, {y : ℝ | (n : ℝ) + 1 < |y|}.indicator 1 x := by
+  have h1 : ENNReal.ofReal |x| ≤ 1 + ((⌈|x|⌉₊ - 1 : ℕ) : ENNReal) := by
+    refine (ENNReal.ofReal_le_ofReal (Nat.le_ceil |x|)).trans ?_
+    rw [ENNReal.ofReal_natCast]
+    exact_mod_cast (by omega : ⌈|x|⌉₊ ≤ 1 + (⌈|x|⌉₊ - 1))
+  refine h1.trans (add_le_add le_rfl (le_trans ?_ (sum_le_tsum (Finset.range (⌈|x|⌉₊ - 1)))))
+  have h0 : ∀ n ∈ Finset.range (⌈|x|⌉₊ - 1), {y : ℝ | (n : ℝ) + 1 < |y|}.indicator (1 : ℝ → ENNReal) x = 1 := by
+    intro n hn
+    refine Set.indicator_of_mem (show (n : ℝ) + 1 < |x| from ?_) 1
+    have h2 : n + 1 < ⌈|x|⌉₊ := by have := Finset.mem_range.mp hn; omega
+    have h3 := Nat.lt_ceil.mp h2
+    push_cast at h3; exact h3
+  rw [Finset.sum_congr rfl h0]; simp
+
+/-- Pomožno: če povprečja skoraj gotovo konvergirajo, pričakovana vrednost obstaja (Borel–Cantelli).
+pomozno -/
+theorem krepki_obrat {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ} {μ : ℝ}
+    (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X P) (hd : ∀ i, IdentDistrib (X i) (X 0) P P)
+    (h : ∀ᵐ ω ∂P, Tendsto (fun n => pov X n ω) atTop (𝓝 μ)) : Integrable (X 0) P := by
+  have hs : ∀ n : ℕ, MeasurableSet {y : ℝ | (n : ℝ) + 1 < |y|} := fun n => measurableSet_lt measurable_const measurable_id.abs
+  have ha : ∀ᵐ ω ∂P, ω ∉ limsup (fun n : ℕ => X n ⁻¹' {y : ℝ | (n : ℝ) + 1 < |y|}) atTop := by
+    filter_upwards [h] with ω hω
+    have h1 : Tendsto (fun n : ℕ => pov X (n + 1) ω - pov X n ω * ((n : ℝ) / (n + 1))) atTop (𝓝 0) := by
+      have := ((tendsto_add_atTop_iff_nat 1).mpr hω).sub (hω.mul (tendsto_natCast_div_add_atTop (1 : ℝ)))
+      simpa using this
+    have h2 := h1.eventually (Metric.ball_mem_nhds (0 : ℝ) one_pos)
+    rw [mem_limsup_iff_frequently_mem, not_frequently]
+    filter_upwards [h2, eventually_gt_atTop 0] with n hn h0
+    have h0' : (0 : ℝ) < n := by exact_mod_cast h0
+    have h3 : pov X (n + 1) ω - pov X n ω * ((n : ℝ) / (n + 1)) = X n ω / (n + 1) := by
+      unfold pov S; rw [Finset.sum_range_succ]; push_cast; field_simp; ring
+    rw [h3, dist_zero_right, Real.norm_eq_abs, abs_div, abs_of_pos (by linarith : (0 : ℝ) < n + 1),
+      div_lt_one (by linarith)] at hn
+    exact not_lt.mpr hn.le
+  have ht : ∑' n : ℕ, P (X n ⁻¹' {y : ℝ | (n : ℝ) + 1 < |y|}) ≠ ⊤ := by
+    intro ht
+    have h1 := measure_limsup_eq_one (fun n => hm n (hs n))
+      ((iIndepSet_iff_meas_biInter fun n => hm n (hs n)).mpr fun T => hi.measure_inter_preimage_eq_mul T fun n _ => hs n) ht
+    have h2 := measure_eq_zero_iff_ae_notMem.mpr ha
+    rw [h1] at h2
+    exact one_ne_zero h2
+  refine ⟨(hm 0).aestronglyMeasurable, hasFiniteIntegral_iff_eNorm.mpr ?_⟩
+  calc ∫⁻ ω, ‖X 0 ω‖ₑ ∂P ≤ ∫⁻ ω, (1 + ∑' n : ℕ, (X 0 ⁻¹' {y : ℝ | (n : ℝ) + 1 < |y|}).indicator 1 ω) ∂P :=
+        lintegral_mono fun ω => by rw [Real.eNorm_eq_ofReal_abs]; exact stej (X 0 ω)
+    _ = 1 + ∑' n : ℕ, P (X n ⁻¹' {y : ℝ | (n : ℝ) + 1 < |y|}) := by
+        rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one,
+          lintegral_tsum fun n => (measurable_one.indicator (hm 0 (hs n))).aemeasurable]
+        congr 1
+        refine tsum_congr fun n => ?_
+        rw [lintegral_indicator_one (hm 0 (hs n)), (hd n).measure_mem_eq (hs n)]
+    _ < ⊤ := ENNReal.add_lt_top.mpr ⟨ENNReal.one_lt_top, ht.lt_top⟩
+
+/-- Krepki zakon velikih števil: disperzija ni potrebna, pričakovana vrednost pa je (če povprečja skoraj gotovo konvergirajo
+h kakemu številu, E(X₁) obstaja).
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#krepki-zakon
 besedilo: »Za neodvisne, enako porazdeljene spremenljivke s pričakovano vrednostjo $\mu$ velja celo $P(\lim \bar X_n = \mu) = 1$. Disperzija za to ni potrebna, pričakovana vrednost pa je.« -/
-theorem krepki_zakon {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ) (μ : ℝ)
-    (hi : iIndepFun X P) (hd : ∀ i, IdentDistrib (X i) (X 0) P P) (hE : Integrable (X 0) P) (hμ : ∫ ω, X 0 ω ∂P = μ) :
-    ∀ᵐ ω ∂P, Tendsto (fun n => pov X n ω) atTop (𝓝 μ) := by
+theorem krepki_zakon {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
+    (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X P) (hd : ∀ i, IdentDistrib (X i) (X 0) P P) :
+    (∀ μ, Integrable (X 0) P → ∫ ω, X 0 ω ∂P = μ → ∀ᵐ ω ∂P, Tendsto (fun n => pov X n ω) atTop (𝓝 μ)) ∧
+    ∀ c, (∀ᵐ ω ∂P, Tendsto (fun n => pov X n ω) atTop (𝓝 c)) → Integrable (X 0) P := by
+  refine ⟨fun μ hE hμ => ?_, fun c hc => krepki_obrat hm hi hd hc⟩
   have h := strong_law_ae_real X hE (fun i j hij => hi.indepFun hij) hd
   rw [hμ] at h
   exact h
-example := krepki_zakon _ _ 1 ((zN 1 2).zap.neodvisne) ((zN 1 2).enake) (((zN 1 2).zap.kvadrat 0).integrable one_le_two)
-  ((zN 1 2).zap.pricakovana 0)
+example := (krepki_zakon _ _ (fun i => by fun_prop) ((zN 1 2).zap.neodvisne) ((zN 1 2).enake)).1 1
+  (((zN 1 2).zap.kvadrat 0).integrable one_le_two) ((zN 1 2).zap.pricakovana 0)
 
 /-- Cauchyjeva porazdelitev nima pričakovane vrednosti.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#cauchy

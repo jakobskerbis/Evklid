@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija.md
-sha256: e118fbc262282834702fc5b6d041c037ccd0abe5ab80a0679f662887441a6df5
+sha256: 91a35e7ee743ec10ef03b1d9e9b827ee0b4096c7c4e103049636241b81658005
 Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, K(X, Y) = `cov[X, Y; P]`, σ(X) = `sd P X`, ρ = `rho P X Y`.
 »X ima disperzijo« je `MemLp X 2 P`. `Por P X x p` je tabela: X zavzame različne vrednosti x_i z verjetnostmi p_i z vsoto 1
 (vrednosti so lahko pari, torej skupna tabela). `Zvezna P X f` je zvezna spremenljivka z gostoto f. Da se E(X) ujema z vsoto po
@@ -592,14 +592,40 @@ theorem stevna {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbability
   rw [setIntegral_congr_fun (hm k) (g := fun _ => g (x k)) (fun ω (hω : X ω = x k) => by simp only [hω]), setIntegral_const,
     smul_eq_mul, mul_comm]
 
-/-- Definicija E(X) za diskretno spremenljivko: integral po meri je vsota po vrednostih (tudi pri števno mnogo vrednostih).
+/-- Definicija E(X) za diskretno spremenljivko: integral po meri je vsota po vrednostih (tudi pri števno mnogo
+vrednostih); E(X) obstaja natanko tedaj, ko vrsta absolutno konvergira.
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#e-diskretna
 besedilo: »$$E(X) = \sum_k x_k\, P(X = x_k)$$« -/
 theorem e_diskretna {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → ℝ) (hX : Measurable X)
-    (x : ℕ → ℝ) (hx : Function.Injective x) (hv : ∀ ω, ∃ k, X ω = x k) (hE : Integrable X P) :
-    ∫ ω, X ω ∂P = ∑' k, x k * P.real {ω | X ω = x k} := stevna hX hx hv (fun x => x) hE
-example := e_diskretna (Measure.dirac ()) (fun _ => 0) measurable_const (fun k => (k : ℝ)) Nat.cast_injective
-  (fun _ => ⟨0, by simp⟩) (integrable_const _)
+    (x : ℕ → ℝ) (hx : Function.Injective x) (hv : ∀ ω, ∃ k, X ω = x k) :
+    (Integrable X P ↔ Summable fun k => |x k| * P.real {ω | X ω = x k}) ∧
+    (Integrable X P → ∫ ω, X ω ∂P = ∑' k, x k * P.real {ω | X ω = x k}) := by
+  refine ⟨?_, fun hE => stevna hX hx hv (fun x => x) hE⟩
+  have hm : ∀ k, MeasurableSet {ω | X ω = x k} := fun k => hX (measurableSet_singleton _)
+  have hd : Pairwise (Function.onFun Disjoint fun k => {ω | X ω = x k}) := by
+    intro i j hij
+    rw [Function.onFun, Set.disjoint_left]
+    intro ω h1 h2
+    exact hij (hx (h1.symm.trans h2))
+  have hu : ⋃ k, {ω | X ω = x k} = univ := by
+    ext ω; simp only [mem_iUnion, mem_ofPred_eq, mem_univ, iff_true]; exact hv ω
+  have h : ∫⁻ ω, ‖X ω‖ₑ ∂P = ∑' k, ENNReal.ofReal (|x k| * P.real {ω | X ω = x k}) := by
+    rw [← setLIntegral_univ, ← hu, lintegral_iUnion hm hd]
+    refine tsum_congr fun k => ?_
+    rw [setLIntegral_congr_fun (hm k) (g := fun _ => ‖x k‖ₑ) (fun ω (hω : X ω = x k) => by simp only [hω]),
+      setLIntegral_const, ENNReal.ofReal_mul (abs_nonneg _), ofReal_measureReal, Real.eNorm_eq_ofReal_abs]
+  have h0 : ∀ k, 0 ≤ |x k| * P.real {ω | X ω = x k} := fun k => by positivity
+  constructor
+  · intro hi
+    have h1 : ∫⁻ ω, ‖X ω‖ₑ ∂P ≠ ⊤ := (hasFiniteIntegral_iff_eNorm.mp hi.2).ne
+    rw [h] at h1
+    exact (ENNReal.summable_toReal h1).congr fun k => ENNReal.toReal_ofReal (h0 k)
+  · intro hs
+    refine ⟨hX.aestronglyMeasurable, hasFiniteIntegral_iff_eNorm.mpr ?_⟩
+    rw [h]
+    exact hs.tsum_ofReal_lt_top
+example := (e_diskretna (Measure.dirac ()) (fun _ => 0) measurable_const (fun k => (k : ℝ)) Nat.cast_injective
+  (fun _ => ⟨0, by simp⟩)).2 (integrable_const _)
 
 /-- Definicija E(X) za zvezno spremenljivko; E(X) obstaja natanko tedaj, ko je x f(x) absolutno integrabilna.
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#e-zvezna
@@ -661,17 +687,56 @@ example := linearnost (Measure.dirac ()) (fun _ => 1) (fun _ => 2) (integrable_c
 /-- Dokaz linearnosti s skupno tabelo p_ij (končno vrednosti).
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#linearnost-dokaz
 besedilo: »Potem je pričakovana vrednost enaka $\sum_{i,j} (a x_i + b y_j + c)\,p_{ij}$. Vsoto razdelimo na tri. V prvi seštejemo najprej po $j$ in dobimo $\sum_j p_{ij} = P(X = x_i)$, zato je prva vsota $a\,E(X)$. Enako je druga $b\,E(Y)$. Tretja je $c$, ker je vsota vseh $p_{ij}$ enaka 1. $\blacksquare$« -/
-theorem linearnost_dokaz {m n : ℕ} (x : Fin m → ℝ) (y : Fin n → ℝ) (p : Fin m → Fin n → ℝ) (hp : ∑ i, ∑ j, p i j = 1)
-    (a b c : ℝ) : ∑ i, ∑ j, (a * x i + b * y j + c) * p i j =
+theorem linearnost_dokaz {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X Y : Ω → ℝ) (hX : Measurable X)
+    (hY : Measurable Y) {m n : ℕ} (x : Fin m → ℝ) (y : Fin n → ℝ) (hx : Function.Injective x) (hy : Function.Injective y)
+    (hvx : ∀ ω, ∃ i, X ω = x i) (hvy : ∀ ω, ∃ j, Y ω = y j) (p : Fin m → Fin n → ℝ)
+    (hp : ∀ i j, p i j = P.real {ω | X ω = x i ∧ Y ω = y j}) (a b c : ℝ) :
+    ∫ ω, (a * X ω + b * Y ω + c) ∂P = ∑ i, ∑ j, (a * x i + b * y j + c) * p i j ∧
+    ∑ i, ∑ j, (a * x i + b * y j + c) * p i j =
       ∑ i, ∑ j, a * x i * p i j + ∑ i, ∑ j, b * y j * p i j + ∑ i, ∑ j, c * p i j ∧
-    ∑ i, ∑ j, a * x i * p i j = a * ∑ i, x i * ∑ j, p i j ∧ ∑ i, ∑ j, b * y j * p i j = b * ∑ j, y j * ∑ i, p i j ∧
-    ∑ i, ∑ j, c * p i j = c := by
-  refine ⟨?_, ?_, ?_, ?_⟩
+    (∀ i, ∑ j, p i j = P.real {ω | X ω = x i}) ∧ ∑ i, ∑ j, a * x i * p i j = a * ∑ i, x i * ∑ j, p i j ∧
+    ∑ i, ∑ j, a * x i * p i j = a * ∫ ω, X ω ∂P ∧ ∑ i, ∑ j, b * y j * p i j = b * ∫ ω, Y ω ∂P ∧
+    ∑ i, ∑ j, p i j = 1 ∧ ∑ i, ∑ j, c * p i j = c := by
+  have hm : ∀ i j, MeasurableSet {ω | X ω = x i ∧ Y ω = y j} := fun i j =>
+    (hX (measurableSet_singleton (x i))).inter (hY (measurableSet_singleton (y j)))
+  have hE : ∀ g : ℝ → ℝ → ℝ, ∫ ω, g (X ω) (Y ω) ∂P = ∑ i, ∑ j, g (x i) (y j) * p i j := by
+    intro g
+    have e : (fun ω => g (X ω) (Y ω)) =
+        fun ω => ∑ i, ∑ j, {ω | X ω = x i ∧ Y ω = y j}.indicator (fun _ => g (x i) (y j)) ω := by
+      ext ω
+      obtain ⟨i, hi⟩ := hvx ω
+      obtain ⟨j, hj⟩ := hvy ω
+      rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
+      · rw [Set.indicator_of_mem (show ω ∈ {ω | X ω = x i ∧ Y ω = y j} from ⟨hi, hj⟩), hi, hj]
+      · exact fun l _ hl => Set.indicator_of_notMem (fun h : X ω = x i ∧ Y ω = y l => hl (hy (h.2.symm.trans hj))) _
+      · intro h; exact absurd (Finset.mem_univ j) h
+      · exact fun k _ hk => Finset.sum_eq_zero fun l _ =>
+          Set.indicator_of_notMem (fun h : X ω = x k ∧ Y ω = y l => hk (hx (h.1.symm.trans hi))) _
+      · intro h; exact absurd (Finset.mem_univ i) h
+    rw [e, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [integral_finsetSum _ fun j _ => (integrable_const _).indicator (hm i j)]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [integral_indicator_const _ (hm i j), smul_eq_mul, hp, mul_comm]
+  have h1 : ∑ i, ∑ j, p i j = 1 := by simpa using (hE fun _ _ => 1).symm
+  refine ⟨hE fun u v => a * u + b * v + c, ?_, fun i => ?_, ?_, ?_, ?_, h1, ?_⟩
   · simp_rw [add_mul, Finset.sum_add_distrib]
+  · simp_rw [hp]
+    rw [← measureReal_iUnion_fintype _ fun j => hm i j]
+    · congr 1; ext ω
+      simp only [mem_iUnion, mem_ofPred_eq]
+      exact ⟨fun ⟨_, h, _⟩ => h, fun h => (hvy ω).imp fun _ hj => ⟨h, hj⟩⟩
+    · intro j k hjk
+      rw [Function.onFun, Set.disjoint_left]
+      intro ω h1 h2
+      exact hjk (hy (h1.2.symm.trans h2.2))
   · simp_rw [Finset.mul_sum, mul_assoc]
-  · rw [Finset.sum_comm]; simp_rw [Finset.mul_sum, mul_assoc]
-  · simp_rw [← Finset.mul_sum]; rw [hp, mul_one]
-example := linearnost_dokaz (m := 1) (n := 1) (fun _ => 2) (fun _ => 3) (fun _ _ => 1) (by simp) 1 1 1
+  · rw [hE fun u _ => u]; simp_rw [Finset.mul_sum, mul_assoc]
+  · rw [hE fun _ v => v]; simp_rw [Finset.mul_sum, mul_assoc]
+  · simp_rw [← Finset.mul_sum]; rw [h1, mul_one]
+example := linearnost_dokaz (Measure.dirac ()) (fun _ => 2) (fun _ => 3) measurable_const measurable_const (m := 1) (n := 1)
+  (fun _ => 2) (fun _ => 3) (fun _ _ _ => Subsingleton.elim _ _) (fun _ _ _ => Subsingleton.elim _ _) (fun _ => ⟨0, rfl⟩)
+  (fun _ => ⟨0, rfl⟩) _ (fun _ _ => rfl) 1 1 1
 
 /-- Robna porazdelitev je vsota skupnih verjetnosti.
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#robna
@@ -1361,16 +1426,16 @@ theorem primer4_z {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : Ω →
   rw [f.1, f.2, (primer4_e P X h).1, (primer4_e P X h).2, (lin_ED h).2.2]; norm_num
 example := primer4_z _ _ zLin
 
-/-- Primer 4, odgovor; primanjkljaj ima pozitivno verjetnost.
+/-- Primer 4, odgovor; verjetnost primanjkljaja.
 trditev: UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija#primer4-odgovor
-besedilo: »Pričakujemo 200 m³ vode za namakanje, standardni odklon pa je $\sqrt{45000} \approx 212{,}1$ m³. Odklon je večji od pričakovane vrednosti, zato je primanjkljaj povsem mogoč.« -/
+besedilo: »Pričakujemo 200 m³ vode za namakanje, standardni odklon pa je $\sqrt{45000} \approx 212{,}1$ m³. Primanjkljaj ni redek: nastane pri $X < \frac{4}{9}$, torej z verjetnostjo $\left(\frac{4}{9}\right)^2 \approx 0{,}20$.« -/
 theorem primer4_odgovor {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (X : Ω → ℝ) (h : Zvezna P X flin) :
     ∫ ω, (900 * X ω - 400) ∂P = 200 ∧ sd P (fun ω => 900 * X ω - 400) = √45000 ∧ |√45000 - 212.1| < 0.05 ∧
-    (200 : ℝ) < √45000 ∧ P.real {ω | 900 * X ω - 400 < 0} = (4 / 9) ^ 2 ∧ (0 : ℝ) < (4 / 9) ^ 2 := by
+    (∀ ω, 900 * X ω - 400 < 0 ↔ X ω < 4 / 9) ∧ P.real {ω | 900 * X ω - 400 < 0} = (4 / 9) ^ 2 ∧ |((4 / 9) ^ 2 : ℝ) - 0.20| < 0.005 := by
   have z := primer4_z P X h
   have k := koren 45000 212.05 212.15 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   refine ⟨z.1.trans z.2.1, by rw [sd, z.2.2.1, z.2.2.2], by rw [abs_lt]; constructor <;> linarith [k.1, k.2],
-    by linarith [k.1], ?_, by norm_num⟩
+    fun ω => ⟨fun h => by linarith, fun h => by linarith⟩, ?_, by norm_num [abs_lt]⟩
   have := h.mera
   have hs : MeasurableSet {ω | 900 * X ω - 400 < 0} := measurableSet_lt ((h.merljiva.const_mul 900).sub_const 400) measurable_const
   have m : Measurable fun x : ℝ => if 900 * x - 400 < 0 then (1 : ℝ) else 0 :=
