@@ -81,6 +81,8 @@ test("Učna pot se izriše brez lenih datotek, brez manjkajočih besedil; nato s
     try {
       await ctx.addCookies(Object.entries(jar).map(([name, value]) => ({ name, value, url: base })));
       await ctx.addInitScript(() => {
+        // Privzeti medpomnilnik hrani 250 vnosov, aplikacija jih napolni: pozno naložene datoteke bi manjkale na seznamu spodaj.
+        performance.setResourceTimingBufferSize(2000);
         localStorage.setItem("evklid.tour", "done");
         localStorage.setItem("evklid.interests.asked", "1");
       });
