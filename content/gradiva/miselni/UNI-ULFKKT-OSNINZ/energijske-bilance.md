@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Zaprt in odprt sistem
+  - zaprt: $Q + W = \Delta U$
+  - odprt izmenjuje tudi snov
+- Tlačno delo
+  - $p\hat V$ na kilogram toka
+  - obstaja tudi brez gredi
+- Specifična entalpija
+  - $h = u + p\hat V$
+  - napaka: $\Delta u$ namesto $\Delta h$
+- Stacionarna bilanca
+  - $\dot Q + \dot W_t = \dot m\,\Delta h$
+  - dodaj $\frac{v^2}{2}$ in $gz$, če štejeta
+- Naprave
+  - dušilni ventil: $h_2 = h_1$
+  - turbina: $\dot W_t < 0$, moč odda
+- Entalpija toka
+  - $h = c_p(T - T_\mathrm{ref})$
+  - fazna sprememba doda latentno entalpijo
+  - ista snov, ista referenca
+- Reakcija v toku
+  - člen $\dot\xi\,\Delta_\mathrm{r}H$
+  - eksotermna: $\Delta_\mathrm{r}H < 0$
