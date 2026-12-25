@@ -188,7 +188,7 @@ opis: Interaktivna skica. Po 100 m jeklene cevi teče 5 L/s; učenec spreminja p
 V laminarnem toku je $f = 64/\mathrm{Re}$ sorazmeren z $D$ (pri stalnem $Q$ je $\mathrm{Re} \propto 1/D$), zato od pete potence ostane četrta: olju dvojni premer zmanjša izgubo $2^4 = 16$-krat.
 
 :::premisli
-Ker reakcija po novem sprošča več toplote, potrebuje isti reaktor dvojni pretok hladilne vode; cev ostane ista in je popolnoma hrapava. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
+Ker reakcija po novem sprošča več toplote, potrebuje isti reaktor dvojni pretok hladilne vode; cev ostane ista. Za oceno vzemi, da je tok v popolnoma hrapavem območju. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
 ---
 Osemkrat. Izguba tlaka naraste s kvadratom pretoka, torej štirikrat. Moč je $P = Q\,\Delta p$, zato se zraven podvoji še $Q$: $2 \cdot 4 = 8$.
 :::
@@ -327,7 +327,7 @@ $f = \dfrac{0{,}316}{8064^{0{,}25}} \approx 0{,}0333$ in $\Delta p_\mathrm{tr} =
 - **»Dvakrat širša cev, dvakrat manjša izguba.«** V enačbi je res $L/D$, vendar se pri istem pretoku spremeni tudi hitrost. Ta v $v^2$ prinese še $D^{-4}$. Pri predpisanem pretoku razmišljaj z $D^5$.
 - **Formula $64/\mathrm{Re}$ za vsak tok.** Pri $\mathrm{Re} = 60\,000$ bi dala $f \approx 0{,}001$, skoraj dvajsetkrat premalo. Velja samo za laminarni tok, zato je prvi korak vedno izračun Re.
 - **Zamenjan koeficient.** Fanningov $f$ iz tuje tabele, vstavljen v Darcy-Weisbachovo enačbo, da štirikrat premajhno izgubo. Preveri laminarno formulo v viru: $64/\mathrm{Re}$ je Darcyjev, $16/\mathrm{Re}$ Fanningov.
-- **»Razlika tlakov je isto kot izguba.«** To drži le v vodoravni cevi s stalnim premerom brez črpalke. V navpični cevi tlak pada tudi zaradi višine, v razširitvi pa lahko kljub izgubi celo naraste (Naloga 3).
+- **»Razlika tlakov je isto kot izguba.«** To drži le v vodoravni cevi s stalnim premerom brez črpalke. V cevi, ki se dviga, tlak pada tudi zaradi višine, v razširitvi pa lahko kljub izgubi celo naraste (Naloga 3).
 - **Višina v zaprtem krogu.** Kdor v Primeru 2 prišteje $12\,\mathrm{m}$, izbere veliko premočno črpalko. Kar voda pridobi pri spuščanju, pokrije dvig.
 
 ## Povzetek
@@ -395,7 +395,7 @@ Natančno navedi Darcy-Weisbachovo enačbo s pogoji in jo izpelji. Dokaži, da j
 
 ### Naloga 3
 
-V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče raztopina z gostoto $1000\,\mathrm{kg/m^3}$. Dovodna cev s premerom $50\,\mathrm{mm}$ se nenadoma razširi v reaktorsko cev s premerom $100\,\mathrm{mm}$; hitrost v dovodni cevi je $3{,}0\,\mathrm{m/s}$. Manometer za razširitvijo kaže višji tlak kot pred njo, zato tehnik sklepa, da izgube ni. Izračunaj izgubo in spremembo tlaka ter sklep presodi.
+V cevni reaktor (cev, v kateri med pretokom poteka kemijska reakcija) teče raztopina z gostoto $1000\,\mathrm{kg/m^3}$. Dovodna cev s premerom $50\,\mathrm{mm}$ se nenadoma razširi v reaktorsko cev s premerom $100\,\mathrm{mm}$; hitrost v dovodni cevi je $3{,}0\,\mathrm{m/s}$, tok je turbulenten. Manometer za razširitvijo kaže višji tlak kot pred njo, zato tehnik sklepa, da izgube ni. Izračunaj izgubo in spremembo tlaka ter sklep presodi.
 
 **Rešitev:**
 

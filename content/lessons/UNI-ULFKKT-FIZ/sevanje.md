@@ -114,7 +114,7 @@ Tudi žarnica z nitko ima vrh še v infrardečem; vidimo le kratkovalovni rob nj
 
 ### Korak 6: celoten spekter – Planckov zakon
 
-Oba zakona sta posledici ene krivulje. Planck je dobil pravo obliko šele s predpostavko, da se energija med stenami votline in valovanjem s frekvenco $\nu$ izmenjuje v obrokih $h\nu = hc/\lambda$.
+Oba zakona sta posledici ene krivulje. Planck je pravo obliko izpeljal šele s predpostavko, da se energija med stenami votline in valovanjem s frekvenco $\nu$ izmenjuje v obrokih $h\nu = hc/\lambda$.
 
 **Izrek (Planck).** Spektralna gostota toka črnega telesa je
 
@@ -267,7 +267,7 @@ Torej je $T \approx 613\,\mathrm{K} = 340\,^\circ\mathrm{C}$.
 
 ### Primer 4: zdaj ti – grelni element za sintranje
 
-Pri sintranju se prah pod tališčem zraste v trden kos. Grelni element iz silicijevega karbida za tako peč pred vgradnjo preizkusijo v hladnem prostoru. S sevanjem oddaja $1000\,\mathrm{W}$, ima površino $0{,}020\,\mathrm{m^2}$ in emisivnost $0{,}90$. Oceni temperaturo elementa in $\lambda_\mathrm{m}$, če sevanje okolice zanemariš.
+Pri sintranju se prah pod tališčem zraste v trden kos. Grelni element iz silicijevega karbida za tako peč pred vgradnjo preizkusijo zunaj peči, v prostoru s sobno temperaturo. S sevanjem oddaja $1000\,\mathrm{W}$, ima površino $0{,}020\,\mathrm{m^2}$ in emisivnost $0{,}90$. Oceni temperaturo elementa in $\lambda_\mathrm{m}$, če sevanje okolice zanemariš.
 
 **Podatki:** $P = 1000\,\mathrm{W}$, $S = 0{,}020\,\mathrm{m^2}$, $\varepsilon = 0{,}90$, $\sigma = 5{,}67 \cdot 10^{-8}\,\mathrm{W/(m^2\,K^4)}$
 **Iščemo:** $T$ in $\lambda_\mathrm{m}$
@@ -328,7 +328,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Pred sušenjem z zamrzovanjem (liofilizacijo, pri kateri led v vakuumu sublimira) moramo ohladiti kroglico zamrznjene suspenzije kvasovk. Polmer kroglice je $5{,}0\,\mathrm{mm}$, gostota $920\,\mathrm{kg/m^3}$, specifična toplota $1900\,\mathrm{J/(kg\,K)}$, emisivnost $0{,}95$. V tankem tesnem ovoju, ki med hlajenjem prepreči sublimacijo, je obešena v vakuumu med stenami, hlajenimi s tekočim dušikom ($77\,\mathrm{K}$). (a) Kako hitro se začne ohlajati pri $260\,\mathrm{K}$? (b) V kolikšnem času se ohladi z $260\,\mathrm{K}$ na $200\,\mathrm{K}$, če zanemariš sevanje sten, maso ovoja in razlike temperature v kroglici? (c) Utemelji zanemaritev sevanja sten.
+Pred sušenjem z zamrzovanjem (liofilizacijo, pri kateri led v vakuumu sublimira) moramo ohladiti kroglico zamrznjene suspenzije kvasovk. Polmer kroglice je $5{,}0\,\mathrm{mm}$, gostota $920\,\mathrm{kg/m^3}$, specifična toplota $1900\,\mathrm{J/(kg\,K)}$. V tankem, tesno prilegajočem se ovoju z emisivnostjo $0{,}95$, ki med hlajenjem prepreči sublimacijo, je obešena v vakuumu med stenami, hlajenimi s tekočim dušikom ($77\,\mathrm{K}$). (a) Kako hitro se začne ohlajati pri $260\,\mathrm{K}$? (b) V kolikšnem času se ohladi z $260\,\mathrm{K}$ na $200\,\mathrm{K}$, če zanemariš sevanje sten, maso ovoja in razlike temperature v kroglici? (c) Utemelji zanemaritev sevanja sten.
 
 **Rešitev:**
 
