@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov.md
-sha256: 4165942686e82becf443f19889b42644e4349ba5696f8f90cccea3fbde9556b6
+sha256: e121fe6973624a6d24ac446059ef7b251ddbd481ef73b06a0bb3c43b17e201a2
 Model: matrike so `Matrix (Fin n) (Fin n) ℝ`, indeksi v Leanu se začnejo z 0. `JeLU A L U` je definicija LU razcepa, `Dm A k` je Dₖ. Norma vektorja je
 največja absolutna vrednost komponente, norma matrike največja vsota absolutnih vrednosti v vrstici (dokazano v `norma_vektorja`, `norma_matrike`). `jac A b` in
 `gs A b` sta koraka Jacobijeve in Gauss-Seidlove metode, `F^[k] x₀` je približek po k korakih, `qD A` je q iz izreka. ρ(G) je spektralni radij matrike nad ℂ (v razširjenih
@@ -1617,21 +1617,27 @@ theorem primer4_inverz : (!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ).det = 2
     (!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹ = !![5.5, -5; -10, 10] :=
   ⟨Matrix.det_fin_two_of _ _ _ _, by norm_num, inv2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 
-/-- Primer 4: normi 3,1 in 20, κ(A) = 62, napaka je največ 62 · 0,1 % = 6,2 % (za vsako spremembo desne strani z relativno velikostjo do 0,001).
+/-- Primer 4: normi 3,1 in 20, κ(A) = 62, napaka je največ 62 · 0,1 % = 6,2 %.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#primer4-obcutljivost
-besedilo: »zato je $\kappa(A) = 3{,}1 \cdot 20 = 62$. Napaka je največ $62 \cdot 0{,}1\,\% = 6{,}2\,\%$.« -/
+besedilo: »zato je $\kappa(A) = 3{,}1 \cdot 20 = 62$.« -/
 theorem primer4_obcutljivost : (|2| + |1| : ℝ) = 3 ∧ (|2| + |1.1| : ℝ) = 3.1 ∧ ‖(!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)‖ = 3.1 ∧
-    ‖(!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹‖ = 20 ∧ kap !![2, 1; 2, 1.1] = 62 ∧
-    ∀ x dx b db : Fin 2 → ℝ, !![2, 1; 2, 1.1] *ᵥ x = b → b ≠ 0 → !![2, 1; 2, 1.1] *ᵥ (x + dx) = b + db → ‖db‖ / ‖b‖ ≤ 0.001 → ‖dx‖ / ‖x‖ ≤ 0.062 := by
+    ‖(!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹‖ = 20 ∧ kap !![2, 1; 2, 1.1] = 62 ∧ (62 * 0.1 : ℝ) = 6.2 := by
   have h1 : ‖(!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)‖ = 3.1 := by rw [nm2]; norm_num [abs_of_pos]
   have h2 : ‖(!![2, 1; 2, 1.1] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹‖ = 20 := by rw [primer4_inverz.2.2, nm2]; norm_num [abs_of_pos]
   have h3 : kap !![2, 1; 2, 1.1] = 62 := by unfold kap; rw [h1, h2]; norm_num
-  refine ⟨by norm_num, by norm_num [abs_of_pos], h1, h2, h3, fun x dx b db e1 e2 e3 e4 => ?_⟩
+  exact ⟨by norm_num, by norm_num [abs_of_pos], h1, h2, h3, by norm_num⟩
+
+/-- Primer 4, odgovor: pri relativni napaki izplačil do 0,001 je relativna napaka količin največ 0,062.
+trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#primer4-meja
+besedilo: »Napaka je največ $62 \cdot 0{,}1\,\% = 6{,}2\,\%$.« -/
+theorem primer4_meja (x dx b db : Fin 2 → ℝ) (e1 : !![2, 1; 2, 1.1] *ᵥ x = b) (e2 : b ≠ 0) (e3 : !![2, 1; 2, 1.1] *ᵥ (x + dx) = b + db)
+    (e4 : ‖db‖ / ‖b‖ ≤ 0.001) : ‖dx‖ / ‖x‖ ≤ 0.062 := by
   have := (ocena_obcutljivosti (by rw [primer4_inverz.1]; norm_num) e1 e2 e3).2.2.2
-  rw [h3] at this
+  rw [primer4_obcutljivost.2.2.2.2.1] at this
   linarith
 
-example := primer4_obcutljivost.2.2.2.2.2 ![1, 0] 0 ![2, 2] 0 (by rw [mv2, v2]; norm_num) (fun h => by simpa using congrFun h 0) (by rw [add_zero, add_zero, mv2, v2]; norm_num) (by rw [norm_zero, zero_div]; norm_num)
+example := primer4_meja (x := ![1, 0]) (dx := 0) (b := ![2, 2]) (db := 0) (e1 := by rw [mv2, v2]; norm_num) (e2 := fun h => by simpa using congrFun h 0)
+  (e3 := by rw [add_zero, add_zero, mv2, v2]; norm_num) (e4 := by rw [norm_zero, zero_div]; norm_num)
 
 /-- Pogoste napake: matrika (1 2; 0 1) ni strogo diagonalno dominantna, Jacobijeva metoda pa po dveh korakih zadene rešitev iz vsakega začetka.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#ni-potreben
@@ -1837,7 +1843,7 @@ theorem kviz_koraki (k : ℝ) : (-1 / 4 * k = -6 ↔ k = 24) ∧ (6 * 4 : ℕ) =
 
 /-- Preveri se, 2. vprašanje: 250 · 0,002 = 0,5, torej 50 %.
 trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#kviz-geodet
-besedilo: »$= 250 \cdot 0{,}002 = 0{,}5$, torej do $50\,\%$.« -/
+besedilo: »250 \cdot 0{,}002 = 0{,}5$, torej do $50\,\%$.« -/
 theorem kviz_geodet : (250 * 0.002 : ℝ) = 0.5 ∧ (0.5 * 100 : ℝ) = 50 := by norm_num
 
 /-- Preveri se, 4. vprašanje: Ux = (4; 8), b = L(Ux) = (4; 20), kar je tudi (LU)x.
@@ -1855,5 +1861,10 @@ besedilo: »imel bi bilijon elementov, kar je pri 8 bajtih na število 8 terabaj
 theorem kviz_velikost : ((10 ^ 6) ^ 2 : ℕ) = 10 ^ 12 ∧ (8 * (10 ^ 6) ^ 2 : ℕ) = 8 * 10 ^ 12 ∧ |(2 / 3 * (10 ^ 6) ^ 3 : ℝ) - 7 * 10 ^ 17| < 0.5 * 10 ^ 17 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [abs_lt]; constructor <;> norm_num
+
+/-- Preveri se, 5. vprašanje: pri sedmih neničelnih koeficientih je v vrstici 6 množenj, 6 odštevanj in 1 deljenje, za milijon vrstic 13 milijonov operacij.
+trditev: UNI-ULFKKT-NUMVAR/numericno-resevanje-sistemov#kviz-korak-stane
+besedilo: »En korak stane le okoli $13$ milijonov operacij, konvergenca pa je zagotovljena.« -/
+theorem kviz_korak_stane : (10 ^ 6 * (6 + 6 + 1) : ℕ) = 13 * 10 ^ 6 := by norm_num
 
 end Evklid.Lekcije.UNI_ULFKKT_NUMVAR.NumericnoResevanjeSistemov

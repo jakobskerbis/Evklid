@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike.md
-sha256: 036199327a5e63e5ddc66771a4940d483bc1c2e9b38ab61a8675cf7d215b6eb0
+sha256: 3e6e6428c8fb76625a121d7e6d1ed42ded9cc4aad8e8d6afc6c0a308e7dde2fc
 Model: količine so realna števila v osnovnih enotah SI (Pa, m³, J, K, mol), enote so izpuščene; `L` in `bar` sta faktorja, `R0` = 8,314.
 `Delo pz V₁ V₂` = −∫ pz dV je delo, ki ga sistem prejme pri zunanjem tlaku pz (IUPAC); da je to delo sile na bat, dokaže `delo_na_meji`.
 Naravni zakoni so predpostavke izrekov: prvi zakon `Prvi dU Q W` (dU = Q + W), plinska enačba p·V = n·R·T, notranja energija idealnega
@@ -78,8 +78,8 @@ theorem ln20 : 2.995732 ≤ Real.log 20 ∧ Real.log 20 ≤ 2.995733 := by
 theorem ln7 : 1.94591 ≤ Real.log 7 ∧ Real.log 7 ≤ 1.94592 := by
   have e : Real.log 7 = 3 * Real.log 2 - Real.log (8 / 7) := by
     rw [show (7 : ℝ) = 2 ^ 3 / (8 / 7) by norm_num, Real.log_div (by norm_num) (by norm_num), Real.log_pow]; norm_num
-  have h : 0.133531 ≤ Real.log (8 / 7) ∧ Real.log (8 / 7) ≤ 0.133532 :=
-    ln_meje 4 (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+  have h : 0.1335313 ≤ Real.log (8 / 7) ∧ Real.log (8 / 7) ≤ 0.1335315 :=
+    ln_meje 5 (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
   have := Real.log_two_gt_d9; have := Real.log_two_lt_d9
   rw [e]; constructor <;> linarith
 
@@ -432,7 +432,8 @@ besedilo: »Odvajamo po $T$, delimo z $n$ in dobimo **Mayerjevo zvezo** $C_p - C
 theorem mayer (U : ℝ → ℝ) (n R CV Cp T : ℝ) (hn : n ≠ 0) (hU : HasDerivAt U (n * CV) T)
     (hH : HasDerivAt (fun t => U t + n * R * t) (n * Cp) T) : Cp - CV = R := by
   have h : HasDerivAt (fun t => U t + n * R * t) (n * CV + n * R) T := by
-    simpa using hU.add ((hasDerivAt_id T).const_mul (n * R))
+    have k := hU.add ((hasDerivAt_id' T).const_mul (n * R))
+    rw [mul_one] at k; exact k
   have e := hH.unique h
   have := mul_left_cancel₀ hn (by linarith : n * Cp = n * (CV + R))
   linarith
@@ -592,7 +593,7 @@ theorem irev_toplejsa (n R CV T₁ T₂ p₁ p₂ V₁ V₂ : ℝ) (hn : 0 < n) 
   have r1 : p₂ / p₁ < 1 := (div_lt_one p1).2 hp
   have q0 : 0 < R / (CV + R) := by positivity
   have q1 : R / (CV + R) < 1 := (div_lt_one (by positivity)).2 (by linarith)
-  have b := Real.rpow_one_add_lt_one_add_mul_self (s := p₂ / p₁ - 1) (by linarith) (by linarith) q0 q1
+  have b := rpow_one_add_lt_one_add_mul_self (s := p₂ / p₁ - 1) (by linarith) (by linarith) q0 q1
   rw [add_sub_cancel] at b
   have a : T₁ * (p₂ / p₁) ^ (R / (CV + R)) < T₂ := by rw [e]; exact mul_lt_mul_of_pos_left b t₁
   refine ⟨a, ?_, ?_⟩
@@ -775,12 +776,17 @@ theorem primer3b_T (n R T₂ p₁ p₂ V₁ V₂ : ℝ) (hnR : n * R ≠ 0) (hp�
     (n * (5 / 2 * R) * (T₂ - 300) = -p₂ * (V₂ - V₁) ↔ 5 / 2 * (T₂ - 300) = -(T₂ - 300 * (p₂ / p₁))) ∧
     (5 / 2 * (T₂ - 300) = -(T₂ - 300 * (p₂ / p₁)) ↔ 7 / 2 * T₂ = (5 / 2 + 0.200) * 300) ∧
     (7 / 2 * T₂ = (5 / 2 + 0.200) * 300 ↔ T₂ = 2.7 / 3.5 * 300) ∧ |2.7 / 3.5 * 300 - (231.43 : ℝ)| ≤ 0.005 := by
-  subst hp₁ hp₂ e₁ e₂
+  have hp₁' : p₁ = 500000 := by rw [hp₁]; norm_num
+  have hp₂' : p₂ = 100000 := by rw [hp₂]; norm_num
+  clear hp₁ hp₂
+  subst hp₁' hp₂' e₁ e₂
   refine ⟨⟨fun h => mul_left_cancel₀ hnR ?_, fun h => ?_⟩, ?_, ?_, by rw [abs_le]; constructor <;> norm_num⟩
   · linear_combination h
   · linear_combination n * R * h
-  · constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
-  · constructor <;> intro h <;> norm_num at h ⊢ <;> linarith
+  · rw [show (100000 / 500000 : ℝ) = 1 / 5 by norm_num, show (0.200 : ℝ) = 1 / 5 by norm_num]
+    constructor <;> intro h <;> linarith
+  · rw [show (0.200 : ℝ) = 1 / 5 by norm_num, show (2.7 / 3.5 : ℝ) = 27 / 35 by norm_num]
+    constructor <;> intro h <;> linarith
 
 example := primer3b_T 1 1 200 _ _ _ _ (by norm_num) rfl rfl rfl rfl
 
@@ -914,7 +920,8 @@ noncomputable def pvdW (n R T a b V : ℝ) : ℝ := n * R * T / (V - n * b) - n 
 pomozno -/
 theorem odvod_a (n a V : ℝ) (h : V ≠ 0) : HasDerivAt (fun v => -(n ^ 2 * a / v)) (n ^ 2 * a / V ^ 2) V := by
   convert ((hasDerivAt_inv h).const_mul (n ^ 2 * a)).neg using 1
-  ring
+  · ext v; simp [div_eq_mul_inv]
+  · simp [div_eq_mul_inv]
 
 /-- Naloga 2, korak 1: izotermno reverzibilno delo van der Waalsovega plina (nb < V₁ ≤ V₂).
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#naloga2-delo
@@ -928,7 +935,8 @@ theorem naloga2_W (n R T a b V₁ V₂ : ℝ) (hb : 0 ≤ n * b) (h₁ : n * b <
     intro v hv
     have := (((hasDerivAt_id v).sub_const (n * b)).log (k v hv).2).const_mul (n * R * T)
     convert this.sub (odvod_a n a v (k v hv).1) using 1
-    simp [pvdW, div_eq_mul_inv]
+    · ext v; simp only [Pi.sub_apply, id]; ring
+    · simp only [pvdW, id]; ring
   have c : ContinuousOn (pvdW n R T a b) (Set.uIcc V₁ V₂) :=
     (ContinuousOn.div continuousOn_const (by fun_prop) fun v hv => (k v hv).2).sub
       (ContinuousOn.div continuousOn_const (by fun_prop) fun v hv => pow_ne_zero 2 (k v hv).1)
@@ -1036,7 +1044,7 @@ theorem sklenjena_pot (U : ℝ × ℝ → ℝ) (c : ℝ → ℝ × ℝ) (u' : �
     intro e; linarith
 
 example := sklenjena_pot (fun x => x.1) (fun s => (s * (1 - s), 0)) (fun s => 1 - 2 * s) (by norm_num)
-  (fun s _ => by convert (hasDerivAt_id s).mul ((hasDerivAt_id s).const_sub 1) using 1; simp; ring)
+  (fun s _ => by convert (hasDerivAt_id' s).mul ((hasDerivAt_id' s).const_sub 1) using 1; ring)
   (Continuous.intervalIntegrable (by fun_prop) _ _)
 
 /-- Razlika toplotnih kapacitet za poljubno snov. U(T, V) je odvedljiva z delnima odvodoma C_V in UV, V(T) je prostornina pri stalnem p
