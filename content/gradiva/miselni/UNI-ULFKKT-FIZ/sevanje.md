@@ -22,7 +22,7 @@ stanje: osnutek
   - koža $9{,}5\,\mu\mathrm{m}$, Sonce $0{,}50\,\mu\mathrm{m}$
   - vrh ni isto kot barva
 - Planckov zakon
-  - obroki energije $h\nu$, kratki valovi so redki
+  - obroki energije $h\nu$, kratkovalovni fotoni so redki
   - ploščina da Stefanov, vrh Wienov zakon
   - dolgi valovi: klasična napoved drži
 - Sevanje v praksi

@@ -23,8 +23,8 @@ stanje: osnutek
   - $h_\mathrm{izg} = (f\,L/D + \sum K)\,v^2/(2g)$
   - zaprt krog: višina odpade
 - Vpliv premera
-  - pri danem pretoku $\Delta p_\mathrm{tr} \propto Q^2/D^5$
-  - dvojni premer: 32-krat manjša izguba
+  - dan pretok, stalen $f$: $\Delta p_\mathrm{tr} \propto Q^2/D^5$
+  - dvojni premer: 32-krat manj, laminarno 16-krat
 - Vrstni red računa
   - pretok, hitrost, $\mathrm{Re}$, $f$, izguba, moč
   - neznan pretok: ponavljaj z novim $f$

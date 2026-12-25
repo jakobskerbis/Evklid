@@ -71,7 +71,7 @@ SKICE.crpalka = (root) => {
     a += `<path class="prej" d="M${n(x0)} ${os - 13}V${os}"/>`;
     a += `<path class="kaz" d="M${n(xq)} ${os}l-8 -14h16z"/>` + T(xq + (xq < 40 ? 12 : -12), os - 5, "Q", `k i t-top ob ${xq < 40 ? "" : "de"}`);
     a += T(xm - 7, os + 39, "◂ črpalka dela", `de ${dela ? "k t-ok" : "mu"}`) + T(xm + 7, os + 39, "črpalka stoji ▸", dela ? "mu" : "k t-ne");
-    a += T(W / 2, os + 60, "razmerje Q (vsak korak je 10-krat)", "sr mu");
+    a += T(W / 2, os + 60, "razmerje Q (med črtama je 10 000-krat)", "sr mu");
     return a;
   };
 

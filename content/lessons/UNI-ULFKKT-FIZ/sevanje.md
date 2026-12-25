@@ -220,7 +220,7 @@ $$\begin{aligned}&4 \cdot 0{,}98 \cdot 5{,}67 \cdot 10^{-8} \cdot 1{,}5 \cdot 30
 
 Ujemanje je odlično.
 
-6. Odgovor: človek izseva okoli $730\,\mathrm{W}$, zaradi sevanja sten pa neto odda le okoli $100\,\mathrm{W}$. To je red velikosti celotne presnovne moči mirujočega človeka, zato hladne stene neprijetno občutimo tudi v toplem zraku.
+6. Odgovor: človek izseva okoli $730\,\mathrm{W}$, zaradi sevanja sten pa neto odda le okoli $100\,\mathrm{W}$. To je red velikosti celotne presnovne moči mirujočega človeka, zato hladne stene neprijetno občutimo tudi v toplem zraku. Račun velja za golo kožo; površina obleke je hladnejša, zato oblečen delavec odda manj.
 
 ### Primer 3: temperatura Sonca in sončni sprejemnik
 
@@ -267,7 +267,7 @@ Torej je $T \approx 613\,\mathrm{K} = 340\,^\circ\mathrm{C}$.
 
 ### Primer 4: zdaj ti – grelni element za sintranje
 
-Pri sintranju se prah pod tališčem zraste v trden kos. Grelni element iz silicijevega karbida v taki peči oddaja s sevanjem $1000\,\mathrm{W}$, ima površino $0{,}020\,\mathrm{m^2}$ in emisivnost $0{,}90$. Oceni temperaturo elementa in $\lambda_\mathrm{m}$, če sevanje okolice zanemariš.
+Pri sintranju se prah pod tališčem zraste v trden kos. Grelni element iz silicijevega karbida za tako peč pred vgradnjo preizkusijo v hladnem prostoru. S sevanjem oddaja $1000\,\mathrm{W}$, ima površino $0{,}020\,\mathrm{m^2}$ in emisivnost $0{,}90$. Oceni temperaturo elementa in $\lambda_\mathrm{m}$, če sevanje okolice zanemariš.
 
 **Podatki:** $P = 1000\,\mathrm{W}$, $S = 0{,}020\,\mathrm{m^2}$, $\varepsilon = 0{,}90$, $\sigma = 5{,}67 \cdot 10^{-8}\,\mathrm{W/(m^2\,K^4)}$
 **Iščemo:** $T$ in $\lambda_\mathrm{m}$
@@ -328,7 +328,7 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Pred sušenjem z zamrzovanjem (liofilizacijo, pri kateri led v vakuumu sublimira) moramo ohladiti kroglico zamrznjene suspenzije kvasovk. Polmer kroglice je $5{,}0\,\mathrm{mm}$, gostota $920\,\mathrm{kg/m^3}$, specifična toplota $1900\,\mathrm{J/(kg\,K)}$, emisivnost $0{,}95$. Obešena je v vakuumu med stenami, hlajenimi s tekočim dušikom ($77\,\mathrm{K}$). (a) Kako hitro se začne ohlajati pri $260\,\mathrm{K}$? (b) V kolikšnem času se ohladi z $260\,\mathrm{K}$ na $200\,\mathrm{K}$, če zanemariš sevanje sten, sublimacijo in razlike temperature v kroglici? (c) Utemelji zanemaritev sevanja sten.
+Pred sušenjem z zamrzovanjem (liofilizacijo, pri kateri led v vakuumu sublimira) moramo ohladiti kroglico zamrznjene suspenzije kvasovk. Polmer kroglice je $5{,}0\,\mathrm{mm}$, gostota $920\,\mathrm{kg/m^3}$, specifična toplota $1900\,\mathrm{J/(kg\,K)}$, emisivnost $0{,}95$. V tankem tesnem ovoju, ki med hlajenjem prepreči sublimacijo, je obešena v vakuumu med stenami, hlajenimi s tekočim dušikom ($77\,\mathrm{K}$). (a) Kako hitro se začne ohlajati pri $260\,\mathrm{K}$? (b) V kolikšnem času se ohladi z $260\,\mathrm{K}$ na $200\,\mathrm{K}$, če zanemariš sevanje sten, maso ovoja in razlike temperature v kroglici? (c) Utemelji zanemaritev sevanja sten.
 
 **Rešitev:**
 
@@ -436,7 +436,7 @@ Beri sliko od desne proti levi. Desno so fotoni drobni in krivulji se zbližujet
 
 **Živilstvo.** Infrardeči termometer nadzira hladno verigo brez dotika. Nad bleščečo aluminijasto folijo zataji, ker vidi odsev okolice; meriti je treba matiran del embalaže ali nalepko.
 
-**Materiali in proizvodnja.** Pirometer, merilnik temperature iz sevanja, spremlja talino in valjanec. Dvobarvni pirometer meri razmerje tokov pri dveh valovnih dolžinah, zato se neznana emisivnost v veliki meri pokrajša.
+**Materiali in proizvodnja.** Pirometer, merilnik temperature iz sevanja, spremlja talino in valjanec. Dvobarvni pirometer meri razmerje tokov pri dveh bližnjih valovnih dolžinah. Če je emisivnost pri obeh približno enaka, se pokrajša in je ni treba poznati.
 
 **Energetika in astrofizika.** Selektivne prevleke, stekla z nizkoemisijskim nanosom in večplastna izolacija satelitov izkoriščajo isto zamisel: majhna $\varepsilon$ tam, kjer telo toplotno seva. Astronom iz spektra zvezde razbere temperaturo, iz izseva pa nato polmer.
 
@@ -446,7 +446,7 @@ Beri sliko od desne proti levi. Desno so fotoni drobni in krivulji se zbližujet
 
 **Smer in geometrija.** Črna površina seva po Lambertovem zakonu: moč na prostorski kot je sorazmerna s kosinusom kota od pravokotnice. Iz tega pride faktor $\pi$ v Planckovem zakonu za polprostor. Kadar okolica telesa ne obdaja v celoti, v neto tok vstopi še *vidni faktor*, delež izsevanega toka, ki zadene drugo površino.
 
-**Siva telesa.** Enačba za neto moč privzame, da $\varepsilon$ ni odvisna od valovne dolžine; tako telo je *sivo*. Med dvema velikima vzporednima sivima ploščama se tok zmanjša za faktor $\dfrac{1}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$, ker se sevanje med njima večkrat odbije.
+**Siva telesa.** Enačba za neto moč privzame, da $\varepsilon$ ni odvisna od valovne dolžine; tako telo je *sivo*. Med dvema velikima vzporednima sivima ploščama tok med črnima pomnožimo s faktorjem $\dfrac{1}{1/\varepsilon_1 + 1/\varepsilon_2 - 1}$, ker se sevanje med njima večkrat odbije.
 
 ## Preveri se
 

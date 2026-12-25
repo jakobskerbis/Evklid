@@ -99,7 +99,7 @@ S tabelo preberemo **odziv na stopnico**:
 
 $$y(t) = K u_0\left(1 - e^{-t/T}\right)$$
 
-Ojačenje $K$ je zunaj oklepaja in samo raztegne graf navpično. Čas nastopa le v razmerju $t/T$. Zato velja za vsak sistem prvega reda ista tabela:
+Ojačenje $K$ je zunaj oklepaja in samo raztegne graf navpično. Čas nastopa le v razmerju $t/T$. Zato velja za vsak sistem prvega reda s tako prenosno funkcijo (brez ničle) ista tabela:
 
 | $t$ | delež končne vrednosti |
 |---|---|

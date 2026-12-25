@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Uganka iz strojnice. Močnostne pretvornike električnega pogona hladi voda, ki jo črpalka poganja po $100\,\mathrm{m}$ jeklene cevi. Pretok mora biti $5\,\mathrm{L/s}$. Na voljo sta cev z notranjim premerom $50\,\mathrm{mm}$ in cev s premerom $100\,\mathrm{mm}$. Kolikokrat manjšo moč porabi črpalka za trenje v debelejši cevi? Zapiši svojo oceno, preden bereš naprej.
+Uganka iz kemijskega obrata. Reaktor, v katerem se pri reakciji sprošča toplota, hladi voda, ki jo črpalka poganja po $100\,\mathrm{m}$ jeklene cevi. Pretok mora biti $5\,\mathrm{L/s}$. Na voljo sta cev z notranjim premerom $50\,\mathrm{mm}$ in cev s premerom $100\,\mathrm{mm}$. Kolikokrat manjšo moč porabi črpalka za trenje v debelejši cevi? Zapiši svojo oceno, preden bereš naprej.
 
 Večina reče dvakrat ali štirikrat. Račun pokaže drugače: v tanjši cevi gre za trenje okoli $708\,\mathrm{W}$, v debelejši okoli $22\,\mathrm{W}$. Razmerje je približno **32**.
 
@@ -85,7 +85,7 @@ V njej $f$ nastopa na obeh straneh, zato jo rešujemo s poskušanjem. Na roke je
 
 $$f = \frac{0{,}25}{\left[\log_{10}\left(\dfrac{\varepsilon/D}{3{,}7} + \dfrac{5{,}74}{\mathrm{Re}^{0{,}9}}\right)\right]^2}$$
 
-Za hidravlično **gladko** cev in $\mathrm{Re} < 10^5$ zadošča še krajša Blasiusova formula $f = \dfrac{0{,}316}{\mathrm{Re}^{0{,}25}}$. Vse to združi **Moodyjev diagram**. V spodnji sliki je Reynoldsovo število na logaritemski osi; v aplikaciji z drsnikom spreminjaš relativno hrapavost.
+Za hidravlično **gladko** cev in $4000 < \mathrm{Re} < 10^5$ zadošča še krajša Blasiusova formula $f = \dfrac{0{,}316}{\mathrm{Re}^{0{,}25}}$. Vse to združi **Moodyjev diagram**. V spodnji sliki je Reynoldsovo število na logaritemski osi; v aplikaciji z drsnikom spreminjaš relativno hrapavost.
 
 :::risba graf
 opis: Moodyjev diagram. Vodoravna os je Re od 10³ do 10⁷ v logaritemskem merilu, navpična koeficient trenja f. Laminarna krivulja 64/Re strmo pada do f = 0,03 pri Re = 2100. Turbulentna krivulja za gladko cev pada do 0,008. Krivulja za relativno hrapavost {r} se pri velikem Re zravna.
@@ -121,7 +121,7 @@ Iz diagrama preberemo tri območja:
 Med $\mathrm{Re} = 2100$ in $4000$ je tok nezanesljiv in $f$ ni enolično določen; projektant se temu območju izogne ali računa s turbulentno vrednostjo.
 
 :::premisli
-Po stari jekleni cevi teče zelo viskozen sirup z $\mathrm{Re} = 300$. Vzdrževalec predlaga, da bi cev zaradi manjšega trenja zamenjali z enako široko, a zglajeno. Koliko bi pridobili?
+Po stari jekleni cevi teče zelo viskozen sirup z $\mathrm{Re} = 300$. Vzdrževalec predlaga, da bi cev zaradi manjšega trenja zamenjali z enako široko, a zglajeno. Koliko bi pridobili in s čim bi izgubo zares zmanjšali?
 ---
 Skoraj nič. V laminarnem toku je $f = 64/\mathrm{Re}$ in hrapavost v formuli ne nastopa: ob steni je počasna plast, ki izbokline prekrije. Pomagala bi širša cev ali segrevanje sirupa, ki zmanjša viskoznost.
 :::
@@ -141,7 +141,7 @@ $$\Delta p_\mathrm{lok} = K\,\frac{\rho v^2}{2}$$
 | odprt krogelni ventil | $0{,}1$ do $0{,}2$ |
 | izstop v posodo | $1{,}0$ |
 
-Vrednosti v tabeli so značilne; izmerjene so in se med izdelovalci razlikujejo. Namesto $K$ katalog včasih navede **ekvivalentno dolžino** $L_\mathrm{e} = KD/f$: toliko metrov ravne cevi povzroči enako izgubo.
+Vrednosti v tabeli so značilne za turbulentni tok; izmerjene so in se med izdelovalci razlikujejo. Namesto $K$ katalog včasih navede **ekvivalentno dolžino** $L_\mathrm{e} = KD/f$: toliko metrov ravne cevi povzroči enako izgubo.
 
 **Izrek (Borda-Carnot).** Pri nenadni razširitvi s preseka $A_1$ na $A_2$ v turbulentnem toku je izguba
 
@@ -188,7 +188,7 @@ opis: Interaktivna skica. Po 100 m jeklene cevi teče 5 L/s; učenec spreminja p
 V laminarnem toku je $f = 64/\mathrm{Re}$ sorazmeren z $D$ (pri stalnem $Q$ je $\mathrm{Re} \propto 1/D$), zato od pete potence ostane četrta: olju dvojni premer zmanjša izgubo $2^4 = 16$-krat.
 
 :::premisli
-Za večje hladilne potrebe v isti strojnici potrebujemo dvojni pretok, cev pa ostane ista in je popolnoma hrapava. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
+Ker reakcija po novem sprošča več toplote, potrebuje isti reaktor dvojni pretok hladilne vode; cev ostane ista in je popolnoma hrapava. Kolikokrat se poveča moč, ki jo tekočina porabi za trenje?
 ---
 Osemkrat. Izguba tlaka naraste s kvadratom pretoka, torej štirikrat. Moč je $P = Q\,\Delta p$, zato se zraven podvoji še $Q$: $2 \cdot 4 = 8$.
 :::
@@ -299,9 +299,9 @@ $$\dfrac{v^2}{2g} = \dfrac{1{,}592^2}{2 \cdot 9{,}81}\,\mathrm{m} \approx 0{,}12
 9. Nova moč je $P = 0{,}85 \cdot 1000 \cdot 9{,}81 \cdot 0{,}20 \cdot 59{,}21\,\mathrm{W} \approx 9{,}87 \cdot 10^4\,\mathrm{W}$.
 10. Odgovor: izguba je $2{,}36\,\mathrm{m}$, moč $96{,}1\,\mathrm{kW}$. Širša cev bi dodala približno $2{,}6\,\mathrm{kW}$; ali se izplača, odločita cena cevi in število obratovalnih ur.
 
-### Primer 4: zdaj ti – hlajenje robotskega pogona
+### Primer 4: zdaj ti – hlajenje laboratorijskega reaktorja
 
-Pretvornik robotskega pogona hladi mešanica vode in glikola ($\rho = 1050\,\mathrm{kg/m^3}$, $\mu = 2{,}5\,\mathrm{mPa\cdot s}$). Teče s hitrostjo $1{,}2\,\mathrm{m/s}$ po $8{,}0\,\mathrm{m}$ gladke cevke z notranjim premerom $16\,\mathrm{mm}$. Določi izgubo tlaka zaradi trenja.
+Stekleni reaktor v laboratoriju hladi mešanica vode in glikola iz hladilnika ($\rho = 1050\,\mathrm{kg/m^3}$, $\mu = 2{,}5\,\mathrm{mPa\cdot s}$). Teče s hitrostjo $1{,}2\,\mathrm{m/s}$ po $8{,}0\,\mathrm{m}$ gladke cevke z notranjim premerom $16\,\mathrm{mm}$. Določi izgubo tlaka zaradi trenja.
 
 **Podatki:** $\rho = 1050\,\mathrm{kg/m^3}$, $\mu = 2{,}5 \cdot 10^{-3}\,\mathrm{Pa\cdot s}$, $v = 1{,}2\,\mathrm{m/s}$, $L = 8{,}0\,\mathrm{m}$, $D = 0{,}016\,\mathrm{m}$
 **Iščemo:** $\Delta p_\mathrm{tr}$
@@ -319,7 +319,7 @@ $f = \dfrac{0{,}316}{\mathrm{Re}^{0{,}25}}$ za gladko cev, nato $\Delta p_\mathr
 :::premisli
 Kolikšna sta $f$ in $\Delta p_\mathrm{tr}$?
 ---
-$f = \dfrac{0{,}316}{8064^{0{,}25}} \approx 0{,}0333$ in $\Delta p_\mathrm{tr} = 0{,}0333 \cdot \dfrac{8{,}0}{0{,}016} \cdot 756\,\mathrm{Pa} \approx 12{,}6\,\mathrm{kPa}$. Hitri priključki in kanali v hladilni plošči bi dodali še lokalne izgube, ki so v takih krogih pogosto večje od trenja.
+$f = \dfrac{0{,}316}{8064^{0{,}25}} \approx 0{,}0333$ in $\Delta p_\mathrm{tr} = 0{,}0333 \cdot \dfrac{8{,}0}{0{,}016} \cdot 756\,\mathrm{Pa} \approx 12{,}6\,\mathrm{kPa}$. Priključki in hladilni plašč reaktorja bi dodali še lokalne izgube, ki so v takih krogih pogosto večje od trenja.
 :::
 
 ## Pogoste napake
@@ -457,6 +457,8 @@ Ponovi s $D = 100\,\mathrm{mm}$: hitrost je štirikrat manjša ($0{,}637\,\mathr
 
 **Vstopna dolžina.** Izrek zahteva polno razvit tok. Ta se v turbulentnem toku vzpostavi po nekaj deset premerih, v laminarnem šele po približno $0{,}06\,\mathrm{Re}\,D$. V krajših ceveh je izguba večja od izračunane.
 
+**Plini.** Gostota plina se s tlakom spreminja. Enačbo zato uporabimo le, če je izguba majhna v primerjavi z absolutnim tlakom, po praktičnem pravilu do približno $10\,\%$; sicer cev razdelimo na krajše odseke.
+
 ## Preveri se
 
 ? Katera trditev o Darcyjevem koeficientu trenja $f$ je pravilna?
@@ -469,7 +471,7 @@ Ponovi s $D = 100\,\mathrm{mm}$: hitrost je štirikrat manjša ($0{,}637\,\mathr
 ~ Izguba raste zaradi $v^2$. Sam $f$ s hitrostjo pada ali v hrapavem območju ostane stalen.
 > Pri dovolj velikem Re se krivulje v Moodyjevem diagramu zravnajo: šteje le še $\varepsilon/D$.
 
-? Vročevod ima ravni odsek z dolžino $250\,\mathrm{m}$ in notranjim premerom $100\,\mathrm{mm}$. Voda ($\rho = 1000\,\mathrm{kg/m^3}$) teče s hitrostjo $1{,}5\,\mathrm{m/s}$, $f = 0{,}020$. Kolikšna je izguba tlaka v kilopaskalih?
+? Cevovod za hladilno vodo ima ravni odsek z dolžino $250\,\mathrm{m}$ in notranjim premerom $100\,\mathrm{mm}$. Voda ($\rho = 1000\,\mathrm{kg/m^3}$) teče s hitrostjo $1{,}5\,\mathrm{m/s}$, $f = 0{,}020$. Kolikšna je izguba tlaka v kilopaskalih?
 = 56,25 kPa | 0,5
 ~ 112,5 | Pozabil si na polovico v dinamičnem tlaku $\rho v^2/2$.
 ~ 14,06 | Računal si s četrtino, kot da bi bil podan Fanningov koeficient. V tej enačbi je $f$ Darcyjev.
