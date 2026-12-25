@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 - Fazni diagram
   - področja so faze, krivulje so meje
-  - trojna točka vode: $0{,}01\,^\circ\mathrm{C}$, $0{,}61\,\mathrm{kPa}$
+  - trojna točka vode: $0{,}01\,^\circ\mathrm{C}$; $0{,}61\,\mathrm{kPa}$
   - krivulja izparevanja se konča v kritični točki
 - Fazno pravilo
   - $F = C - P + 2$
