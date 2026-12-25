@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/limitni-izreki.md
-sha256: b4c8605390824af2c806a6095efa0e3d0f5905d10969510fa47a30c25c8feaa1
+sha256: 243320f3e80b9a6b1f711a089732a5d554aebc2fab490fef325a54bfad76b733
 Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, σ(X) = `sd P X`. X₁, X₂, … so v Leanu X 0, X 1, …;
 `S X n` je vsota prvih n, `pov X n` povprečje. `Zap P X μ v`: neodvisne, končen drugi moment, E = μ, D = v (= σ²);
 `Enake`: poleg tega enako porazdeljene; `Ber P X p`: neodvisni poskusi z vrednostma 0 in 1, P(X_i = 1) = p. `Zvezna P X f` je
@@ -1134,6 +1134,17 @@ theorem primer3_formula (p ε : ℝ) (h0 : 0 ≤ p) (h1 : p ≤ 1) (hε : 0 < ε
   · rw [div_pow, div_mul_eq_mul_div, le_div_iff₀ (by norm_num)]; linarith
 example := primer3_formula (1 / 2) 0.02 (by norm_num) (by norm_num) (by norm_num) 2401 (by norm_num)
 
+/-- Primer 3, formula za z: np in √(np(1 − p)) sta pričakovana vrednost in odklon števila uspehov.
+trditev: UNI-ULFKKT-STATVAR/limitni-izreki#primer3-formula-z
+besedilo: »$z = \frac{k - 0{,}5 - np}{\sqrt{np(1-p)}}$« -/
+theorem primer3_formula_z {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ) (p : ℝ)
+    (h : Ber P X p) (n : ℕ) (k : ℝ) : ∫ ω, S X n ω ∂P = n * p ∧ sd P (S X n) = √(n * p * (1 - p)) ∧
+    (k - 0.5 - ∫ ω, S X n ω ∂P) / sd P (S X n) = (k - 0.5 - n * p) / √(n * p * (1 - p)) := by
+  obtain ⟨-, a, b⟩ := h.zap.zap.vsota n
+  have c : sd P (S X n) = √(n * p * (1 - p)) := by rw [sd, b, mul_assoc]
+  exact ⟨a, c, by rw [a, c]⟩
+example := primer3_formula_z _ _ _ zB 400 90
+
 /-- Primer 3a, koraka 1 in 2.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#primer3-odklon
 besedilo: »$np = 400 \cdot 0{,}2 = 80$ in $n(1-p) = 320$, oboje je več kot 10, zato normalni približek smemo uporabiti. 2. Odklon je $\sqrt{400 \cdot 0{,}2 \cdot 0{,}8} = 8$.« -/
@@ -1905,15 +1916,6 @@ besedilo: »Dvakrat več meritev zoži krivuljo le za faktor $\sqrt{2} \approx 1
 theorem kviz_dvakrat (σ n : ℝ) : σ / √(2 * n) = σ / √n / √2 ∧ |√2 - 1.4| < 0.05 := by
   have k := koren 2 1.41 1.42 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   exact ⟨by rw [Real.sqrt_mul two_pos.le, div_div, mul_comm], by rw [abs_lt]; constructor <;> linarith [k.1, k.2]⟩
-
-/-- Kviz 5: pričakovana vrednost in odklon števila uspehov.
-trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-binomska
-besedilo: »Izračunaj pričakovano vrednost $np$ in odklon $\sqrt{np(1-p)}$.« -/
-theorem kviz_binomska {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ) (p : ℝ)
-    (h : Ber P X p) (n : ℕ) : ∫ ω, S X n ω ∂P = n * p ∧ sd P (S X n) = √(n * p * (1 - p)) := by
-  obtain ⟨-, a, b⟩ := h.zap.zap.vsota n
-  exact ⟨a, by rw [sd, b, mul_assoc]⟩
-example := kviz_binomska _ _ _ zB 400
 
 /-- Kviz 4: pravilni odklon, z in verjetnost.
 trditev: UNI-ULFKKT-STATVAR/limitni-izreki#kviz-napaka

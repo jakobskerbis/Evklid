@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULFKKT-STATVAR/pricakovana-vrednost-in-disperzija.md
-sha256: 91a35e7ee743ec10ef03b1d9e9b827ee0b4096c7c4e103049636241b81658005
+sha256: 03aaac2df2a48c2d5d2e5c6e2cc5b27de5ecaeebf2872396cb18d0dc9a5258f9
 Model: P je verjetnostna mera, E(X) = ∫ X dP, D(X) = `Var[X; P]`, K(X, Y) = `cov[X, Y; P]`, σ(X) = `sd P X`, ρ = `rho P X Y`.
 »X ima disperzijo« je `MemLp X 2 P`. `Por P X x p` je tabela: X zavzame različne vrednosti x_i z verjetnostmi p_i z vsoto 1
 (vrednosti so lahko pari, torej skupna tabela). `Zvezna P X f` je zvezna spremenljivka z gostoto f. Da se E(X) ujema z vsoto po
