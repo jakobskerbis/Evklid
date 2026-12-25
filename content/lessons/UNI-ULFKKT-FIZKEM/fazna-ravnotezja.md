@@ -211,8 +211,8 @@ $$\frac{8{,}314}{38\,600} \cdot 2{,}316 = 4{,}988 \cdot 10^{-4}\,\mathrm{K^{-1}}
 
 Parni tlak cinka opišeta enačbi (tlak v $\mathrm{Pa}$, $T$ v $\mathrm{K}$):
 
-- nad trdnim cinkom $\ln p = 24{,}55 - 14\,750/T$,
-- nad tekočim cinkom $\ln p = 23{,}28 - 13\,870/T$.
+- nad trdnim cinkom $\ln p = 24{,}86 - 15\,120/T$,
+- nad tekočim cinkom $\ln p = 23{,}59 - 14\,240/T$.
 
 Poišči trojno točko, vse tri entalpije prehodov, talilno entropijo in normalno vrelišče. Nato oceni, ali se trdni cink pri $400\,^\circ\mathrm{C}$ v peči s tlakom $1\,\mathrm{Pa}$ ohrani.
 
@@ -227,30 +227,30 @@ V trojni točki sta parna tlaka enaka; naklon $\ln p$ proti $1/T$ je $-\Delta H/
 
 1. V trojni točki so v ravnotežju vse tri faze, zato enačbi izenačimo. Dobimo $T_3 = 880/1{,}27 = 692{,}9\,\mathrm{K}$ ($419{,}8\,^\circ\mathrm{C}$):
 
-$$24{,}55 - 23{,}28 = \frac{14\,750 - 13\,870}{T_3}$$
+$$24{,}86 - 23{,}59 = \frac{15\,120 - 14\,240}{T_3}$$
 
-2. Vstavimo v prvo enačbo in dobimo $p_3 = 26\,\mathrm{Pa}$:
+2. Vstavimo v prvo enačbo in dobimo $p_3 = 21\,\mathrm{Pa}$:
 
-$$\ln p_3 = 24{,}55 - \frac{14\,750}{692{,}9} = 3{,}263$$
+$$\ln p_3 = 24{,}86 - \frac{15\,120}{692{,}9} = 3{,}039$$
 
-3. Naklona pomnožimo z $R$. Rezultata sta $122{,}6$ in $115{,}3\,\mathrm{kJ/mol}$:
+3. Naklona pomnožimo z $R$. Rezultata sta $125{,}7$ in $118{,}4\,\mathrm{kJ/mol}$:
 
-$$\Delta_\mathrm{sub}H = 14\,750 \cdot 8{,}314 = 122\,630\,\mathrm{J/mol}$$
+$$\Delta_\mathrm{sub}H = 15\,120 \cdot 8{,}314 = 125\,708\,\mathrm{J/mol}$$
 
-$$\Delta_\mathrm{vap}H = 13\,870 \cdot 8{,}314 = 115\,315\,\mathrm{J/mol}$$
+$$\Delta_\mathrm{vap}H = 14\,240 \cdot 8{,}314 = 118\,391\,\mathrm{J/mol}$$
 
 4. Razlika je talilna entalpija, količnik s $T_3$ pa talilna entropija:
 
-$$\Delta_\mathrm{fus}H = 122{,}6 - 115{,}3 = 7{,}3\,\mathrm{kJ/mol}$$
+$$\Delta_\mathrm{fus}H = 125{,}7 - 118{,}4 = 7{,}3\,\mathrm{kJ/mol}$$
 
 $$\Delta_\mathrm{fus}S = \frac{7316}{692{,}9} = 10{,}6\,\mathrm{J\,mol^{-1}\,K^{-1}}$$
 
 5. Pri vrelišču ($907\,^\circ\mathrm{C}$) je $\ln p$ enak $\ln 101\,300 = 11{,}526$:
 
-$$T = \frac{13\,870}{23{,}28 - 11{,}526} = 1180\,\mathrm{K}$$
+$$T = \frac{14\,240}{23{,}59 - 11{,}526} = 1180\,\mathrm{K}$$
 
-6. Pri $673{,}15\,\mathrm{K}$, pod tališčem, vzamemo enačbo za trdnino: $\ln p = 24{,}55 - 21{,}91 = 2{,}64$ in $p = 14\,\mathrm{Pa}$. Tlak v peči je manjši, zato je stabilna para.
-7. Odgovor: trojna točka je pri $692{,}9\,\mathrm{K}$ in $26\,\mathrm{Pa}$, vrelišče pri $1180\,\mathrm{K}$. V peči cink sublimira, še preden se stali. Medenina, zlitina bakra in cinka, zato v vakuumu ob površini izgublja cink; pomaga zaščitni plin.
+6. Pri $673{,}15\,\mathrm{K}$, pod tališčem, vzamemo enačbo za trdnino: $\ln p = 24{,}86 - 22{,}46 = 2{,}40$ in $p = 11\,\mathrm{Pa}$. Tlak v peči je manjši, zato je stabilna para.
+7. Odgovor: trojna točka je pri $692{,}9\,\mathrm{K}$ in $21\,\mathrm{Pa}$, vrelišče pri $1180\,\mathrm{K}$. V peči cink sublimira, še preden se stali. Medenina, zlitina bakra in cinka, zato v vakuumu ob površini izgublja cink; pomaga zaščitni plin.
 
 ### Primer 4 – zdaj ti: sušenje zamrznjenega encima
 
@@ -504,13 +504,13 @@ vrednost: 8.314*ln(7.38/2.34)/(1/293.15-1/313.15)/1000 | 43.8
 vrednost: 8.314*ln(101.3/47.4)/(1/353.15-1/373.15)/1000 | 41.6
 vrednost: 101.3*exp(40700/8.314*(1/373.15-1/394.15)) | 204
 vrednost: 1/(1/351.45+8.314/38600*ln(101.3/10.0)) | 299
-resi: 24.55-14750/x=23.28-13870/x | x | 692.9
-vrednost: exp(24.55-14750/692.9) | 26.1
-vrednost: 14750*8.314/1000 | 122.6
-vrednost: 13870*8.314/1000 | 115.3
+resi: 24.86-15120/x=23.59-14240/x | x | 692.9
+vrednost: exp(24.86-15120/692.9) | 20.9
+vrednost: 15120*8.314/1000 | 125.7
+vrednost: 14240*8.314/1000 | 118.4
 vrednost: 880*8.314/692.9 | 10.6
-vrednost: 13870/(23.28-ln(101300)) | 1180
-vrednost: exp(24.55-14750/673.15) | 14.0
+vrednost: 14240/(23.59-ln(101300)) | 1180
+vrednost: exp(24.86-15120/673.15) | 11.0
 vrednost: 611.7*exp(-51100/8.314*(1/233.15-1/273.16)) | 12.9
 vrednost: 8.314*ln(56.2/24.6)/(1/293.15-1/313.15)/1000 | 31.5
 vrednost: 1/(1/293.15-8.314/31500*ln(101.3/24.6)) | 329
