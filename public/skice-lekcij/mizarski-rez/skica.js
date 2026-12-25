@@ -41,7 +41,7 @@ SKICE.vejitev = (root) => {
   };
   const vrsta = (v) => (v.otroka ? "razvejan" : v === rekord ? "rekord" : !v.t || v.t.every(cel) || (rekord && v.z <= rekord.z + EPS) ? "zaprt" : "odprt");
   const razlog = (v) =>
-    ({ razvejan: "razvejan", rekord: "rekord", odprt: "odprt" })[vrsta(v)] || (!v.t ? "nedopusten" : v.t.every(cel) ? "celoštevilski" : `${st(v.z)} ≤ ${st(rekord.z)}`);
+    ({ razvejan: "razvejan", rekord: "rekord", odprt: "odprt" })[vrsta(v)] || (!v.t ? "nedopusten" : v.t.every(cel) ? "cela točka" : `${st(v.z)} ≤ ${st(rekord.z)}`);
   const odprti = () => vozlisca.filter((v) => vrsta(v) === "odprt");
 
   const opis = (v) => {
@@ -108,7 +108,7 @@ SKICE.vejitev = (root) => {
     const o = odprti();
     m("n", vozlisca.length);
     m("rekord", rekord ? st(rekord.z) : "–");
-    m("meja", o.length ? st(max(...o.map((v) => v.z))) : "ni odprtih");
+    m("meja", o.length ? st(max(...o.map((v) => v.z))) : "–");
     el.querySelector(".stanje").textContent = sporocilo;
     gumbi.forEach((g, os) => g.setAttribute("aria-disabled", String(vrsta(izbran) !== "odprt" || cel(izbran.t[os]))));
     // Drevo v vrstnem redu obhoda; fokus tipkovnice ostane na istem podproblemu.

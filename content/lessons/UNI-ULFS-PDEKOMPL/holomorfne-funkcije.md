@@ -119,11 +119,13 @@ Rešitev je neskončno mnogo. **Glavna vrednost** $\operatorname{Ln} z$ vzame ar
 
 Splošna potenca je za $z \ne 0$ določena kot $z^a = e^{a \ln z}$ in ima lahko več vrednosti. Glavno dobimo z $\operatorname{Ln}$. Pri celem $a$ je vrednost ena sama.
 
-| funkcija | holomorfna na | posebnost |
+Kje so funkcije holomorfne:
+
+| funkcija | območje | posebnost |
 |---|---|---|
 | $e^z$ | $\mathbb{C}$ | perioda $2\pi i$ |
-| $\sin z$, $\cos z$ | $\mathbb{C}$ | neomejeni |
-| $\frac1z$ | $\mathbb{C} \setminus \{0\}$ | v $0$ ni definirana |
+| $\sin z$, $\cos z$ | $\mathbb{C}$ | nista omejeni |
+| $\frac1z$ | $\mathbb{C} \setminus \{0\}$ | brez $z = 0$ |
 | $\operatorname{Ln} z$ | $\mathbb{C} \setminus (-\infty, 0]$ | skok $2\pi i$ |
 
 *Hiter preizkus:* koliko je $\operatorname{Ln}(-1)$? ($i\pi$, saj je $|-1| = 1$ in $\operatorname{Arg}(-1) = \pi$.)

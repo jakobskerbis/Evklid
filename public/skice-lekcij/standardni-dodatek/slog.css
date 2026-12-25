@@ -32,4 +32,4 @@
 .il .t-sd{fill:var(--accent);stroke:var(--surface);stroke-width:2}.il .t-um{fill:var(--warm);stroke:var(--surface);stroke-width:2}
 .il .r-sd{stroke:var(--accent);stroke-width:4;stroke-linecap:round}.il .r-um{stroke:var(--warm);stroke-width:4;stroke-linecap:round}
 .il .dekl{stroke:var(--text);stroke-width:1.6;stroke-dasharray:4 4}
-@container (max-width: 480px){.skica .stanje{min-height:122px}.skica .meri div{padding:8px 10px}.skica .meri b{font-size:18px}}
+@container (max-width: 480px){.skica .stanje{min-height:142px}.skica .meri div{padding:8px 10px}.skica .meri b{font-size:18px}}

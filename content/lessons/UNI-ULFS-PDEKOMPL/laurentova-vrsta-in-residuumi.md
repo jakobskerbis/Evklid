@@ -68,13 +68,15 @@ podnapis: A: 0 < |z| < 1. B: |z| > 1. V vsakem velja druga vrsta.
 
 *Hiter preizkus:* na katerem kolobarju okoli $0$, ki se začne pri $0$, velja Laurentova vrsta za $\frac{1}{z(z - 5)}$? (Na $0 < |z| < 5$.)
 
-**4. Singularnosti.** **Definicija.** Točka $a$ je **izolirana singularnost**, če je $f$ holomorfna na $0 < |z - a| < R$ za neki $R > 0$, v $a$ pa ni holomorfna ali ni definirana. Vrsto preberemo iz glavnega dela Laurentove vrste v tem kolobarju tik okoli $a$.
+**4. Singularnosti.** **Definicija.** Točka $a$ je **izolirana singularnost**, če je $f$ holomorfna na $0 < |z - a| < R$ za neki $R > 0$, v $a$ pa ni holomorfna ali ni definirana. Vrsto preberemo iz glavnega dela Laurentove vrste v tem kolobarju tik okoli $a$. Zgledi v tabeli imajo singularnost v $0$.
 
-| vrsta | glavni del | zgled v $0$ |
+| vrsta | glavni del | zgled |
 |---|---|---|
 | odpravljiva | prazen | $\frac{\sin z}{z}$ |
-| pol stopnje $m$ | zadnji člen $\frac{c_{-m}}{(z-a)^m}$, $c_{-m} \ne 0$ | $\frac{\cos z}{z^2}$, $m = 2$ |
-| bistvena | neskončno členov | $e^{1/z}$ |
+| pol stopnje $m$ | do $(z-a)^{-m}$ | $\frac{\cos z}{z^2}$ |
+| bistvena | neskončen | $e^{1/z}$ |
+
+Pri polu stopnje $m$ je $c_{-m} \ne 0$, vsi koeficienti z nižjim indeksom pa so $0$. V zgledu je $m = 2$.
 
 Odpravljivo singularnost popravimo tako, da funkciji v $a$ priredimo vrednost $c_0$. V polu gre $|f(z)| \to \infty$. V bistveni singularnosti limite ni, niti neskončne: $e^{1/z}$ gre proti $\infty$, če se ničli približujemo po pozitivni realni osi, in proti $0$, če se ji po negativni.
 
@@ -93,7 +95,7 @@ Računamo ga po vrsti singularnosti.
 - **Pol 1. stopnje:** $\operatorname{Res}(f, a) = \lim_{z \to a}(z - a)f(z)$.
 - **Kvocient** $f = \frac{p}{q}$, kjer sta $p$ in $q$ holomorfni v $a$, $q(a) = 0$ in $q'(a) \ne 0$: $\operatorname{Res}(f, a) = \frac{p(a)}{q'(a)}$.
 - **Pol stopnje $m$:**
-$$\operatorname{Res}(f, a) = \frac{1}{(m-1)!}\lim_{z \to a}\frac{d^{m-1}}{dz^{m-1}}\left[(z - a)^m f(z)\right].$$
+$$\operatorname{Res}(f, a) = \lim_{z \to a}\frac{g^{(m-1)}(z)}{(m-1)!}, \qquad g(z) = (z - a)^m f(z).$$
 - **Bistvena singularnost:** razvijemo v vrsto in preberemo $c_{-1}$.
 
 **Izpeljava** zadnje formule za pol: $(z-a)^m f(z) = c_{-m} + c_{-m+1}(z-a) + \dots + c_{-1}(z-a)^{m-1} + \dots$ Po $m - 1$ odvajanjih prvi členi izginejo, $c_{-1}$ dobi faktor $(m-1)!$, višji členi pa gredo v limiti proti $0$. Formula za kvocient sledi iz $\frac{(z-a)\,p(z)}{q(z) - q(a)} \to \frac{p(a)}{q'(a)}$.
@@ -137,17 +139,13 @@ $$\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}\,dx = 2\pi i\sum_{\operatorname{Im} a
 
 **Dokaz.** Za dovolj velik $M$ pot objame vse pole zgornje polravnine. Na loku je $\left|\frac{P}{Q}\right| \le \frac{K}{M^2}$ za neko konstanto $K$, dolžina loka je $\pi M$. Prispevek loka je zato po absolutni vrednosti največ $\frac{\pi K}{M}$, kar gre proti $0$. $\square$
 
-Ostale pogoste vrste povzame tabela.
+**Integral z nihanjem.** Naj $Q$ spet nima realnih ničel in naj bo $\omega > 0$. Če je $\deg Q \ge \deg P + 1$, tudi integral
+$$\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}\,e^{i\omega x}\,dx$$
+izračunamo z residuumi v zgornji polravnini, le da ti pripadajo funkciji $\frac{P}{Q}\,e^{i\omega z}$. Pri razliki stopenj vsaj $2$ lok izgine z isto oceno, ker je v zgornji polravnini $|e^{i\omega z}| = e^{-\omega \operatorname{Im} z} \le 1$. Pri razliki stopenj $1$ je potrebna natančnejša ocena, Jordanova lema (»Bolj natančno«). Integral s kosinusom dobimo kot realni del, če imata $P$ in $Q$ realne koeficiente.
 
-| integral | prijem | pogoj |
-|---|---|---|
-| $\int_{-\infty}^{\infty}\frac{P}{Q}\,dx$ | zgornji poli | $\deg Q \ge \deg P + 2$ |
-| $\int_{-\infty}^{\infty}\frac{P}{Q}\,e^{i\omega x}\,dx$ | zgornji poli, $\omega > 0$ | $\deg Q \ge \deg P + 1$ |
-| $\int_0^{2\pi} g(\cos\theta, \sin\theta)\,d\theta$ | $z = e^{i\theta}$ | brez polov na $\lvert z\rvert = 1$ |
-
-V prvih dveh vrsticah $Q$ nima realnih ničel, v tretji je $g$ racionalna. V drugi vrstici lok izgine, ker je v zgornji polravnini $|e^{i\omega z}| = e^{-\omega \operatorname{Im} z} \le 1$. Pri razliki stopenj $1$ je potrebna natančnejša ocena, Jordanova lema (»Bolj natančno«). Integral s kosinusom dobimo kot realni del, če imata $P$ in $Q$ realne koeficiente.
-
-V tretji vrstici uporabimo $\cos\theta = \frac12\left(z + \frac1z\right)$, $\sin\theta = \frac{1}{2i}\left(z - \frac1z\right)$ in $d\theta = \frac{dz}{iz}$.
+**Integral od $0$ do $2\pi$.** Racionalno funkcijo kosinusa in sinusa z zamenjavo $z = e^{i\theta}$ prevedemo na integral po enotski krožnici:
+$$\cos\theta = \frac12\left(z + \frac1z\right), \quad \sin\theta = \frac{1}{2i}\left(z - \frac1z\right), \quad d\theta = \frac{dz}{iz}.$$
+Štejejo poli z $|z| < 1$, na sami krožnici polov ne sme biti.
 
 *Hiter preizkus:* izračunaj $\int_{-\infty}^{\infty}\frac{dx}{1 + x^2}$ z residuumom v $i$. ($2\pi i\cdot\frac{1}{2i} = \pi$, enako kot z arkus tangensom.)
 
@@ -455,6 +453,6 @@ S_0 | spektralna gostota | | m^2/s^3 | v nalogi 3 faktor spektra moči
 S | spekter nihanja moči
 I | vrednost integrala
 M | polmer polkrožnice
-g | funkcija pod integralom | | | v tabeli racionalna funkcija kosinusa in sinusa
+g | pomožna funkcija | g(z) = (z - a)^m f(z) | | v Jordanovi lemi funkcija pod integralom
 d | diferencial
 :::

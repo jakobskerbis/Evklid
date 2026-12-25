@@ -78,7 +78,7 @@ SKICE.pretok = (root) => {
     };
     const koraki = pot.slice(1).map((v, i) => [pot[i], v]);
     const naPoti = new Set(koraki.map(([u, v]) => korak(f, u, v).cev));
-    for (const ime of Object.keys(CEVI)) if (!naPoti.has(ime)) a += puscica(ime[0], ime[1], 0.86, 6, "smer");
+    for (const ime of Object.keys(CEVI)) if (!naPoti.has(ime)) a += puscica(ime[0], ime[1], 0.86, 6, "smer-rob") + puscica(ime[0], ime[1], 0.86, 6, "smer");
     for (const [u, v] of koraki) {
       const nazaj = korak(f, u, v).nazaj;
       const d = `M${r1(L[u][0])} ${r1(L[u][1])}L${r1(L[v][0])} ${r1(L[v][1])}`;
@@ -98,45 +98,45 @@ SKICE.pretok = (root) => {
 
   const navodilo = () => {
     const u = pot.at(-1);
-    if (vCilju()) return `Na tej poti je prostora za ${ozko()} L/s. Pošlji vodo.`;
+    if (vCilju()) return `Na tej poti je prostora za ${ozko()} L/s. Pošlji vodo.`;
     const moznosti = VOZLISCA.filter((v) => !pot.includes(v)).map((v) => ({ v, ...korak(f, u, v) })).filter((k) => k.r > 0);
     const naprej = moznosti.filter((k) => !k.nazaj);
     if (naprej.length) return `Si v ${u}. Prosto naprej: ${nastej(naprej.map((k) => `${k.v} (še ${k.r})`))}.`;
     if (moznosti.length) {
       const { v, cev, r } = moznosti[0];
-      return `Iz ${u} v smeri cevi ne gre več. Poglej cev ${cev}: iz ${v} v ${u} teče ${r} L/s. Tapni ${v} in del te vode preusmeri.`;
+      return `Iz ${u} v smeri cevi ne gre več. Poglej cev ${cev}: iz ${v} v ${u} teče ${r} L/s. Tapni ${v} in del te vode preusmeri.`;
     }
     return `Iz ${u} ne gre nikamor več. Tapni prejšnjo postajo na poti in poskusi drugače.`;
   };
   const poPosiljki = () => {
     if (koncano()) {
       const s = poslane.some((p) => p.nazaj.length) ? "" : " Zdaj začni znova s potjo V–A–D–M in poglej, kaj se spremeni.";
-      return `Poti ni več. Iz V še dosežeš A, B in D. Ven vodita le AC in DM, obe polni: 6 + 8 = 14 L/s. Več ne gre.${s}`;
+      return `Poti ni več. Iz V še dosežeš A, B in D. Ven vodita le AC in DM, obe polni: 6 + 8 = 14 L/s. Več ne gre.${s}`;
     }
-    if (!dosegljiva(f, true).includes("M")) return `Skupaj ${skupaj()} L/s. Poti samo v smeri cevi ni več. Je to že največ? Pojdi, do koder gre, in poglej, katero vodo lahko preusmeriš.`;
-    return `Skupaj ${skupaj()} L/s. Poišči naslednjo pot od V do M.`;
+    if (!dosegljiva(f, true).includes("M")) return `Skupaj ${skupaj()} L/s. Poti samo v smeri cevi ni več. Je to že največ? Pojdi, do koder gre, in poglej, katero vodo lahko preusmeriš.`;
+    return `Skupaj ${skupaj()} L/s. Poišči naslednjo pot od V do M.`;
   };
 
   const slika = () => {
     const konec = koncano();
     const S = konec ? dosegljiva(f) : null;
     const pripravljen = vCilju();
-    m("f", `${skupaj()} L/s`);
+    m("f", `${skupaj()} L/s`);
     m("pot", pot.length > 1 ? pot.join("–") : "–");
-    m("ozko", pot.length > 1 ? `${ozko()} L/s` : "–");
-    m("prerez", konec ? `${Object.entries(CEVI).reduce((a, [e, c]) => a + (S.includes(e[0]) && !S.includes(e[1]) ? c : 0), 0)} L/s` : "še iščemo");
-    poslji.textContent = pripravljen ? `Pošlji ${ozko()} L/s` : "Pošlji";
+    m("ozko", pot.length > 1 ? `${ozko()} L/s` : "–");
+    m("prerez", konec ? `${Object.entries(CEVI).reduce((a, [e, c]) => a + (S.includes(e[0]) && !S.includes(e[1]) ? c : 0), 0)} L/s` : "še iščemo");
+    poslji.textContent = pripravljen ? `Pošlji ${ozko()} L/s` : "Pošlji";
     poslji.setAttribute("aria-disabled", String(!pripravljen));
     el.querySelector(".stanje").textContent = sporocilo;
     let vsota = 0;
     el.querySelector(".poti").innerHTML =
-      poslane.map((p) => `<li>${p.pot.join("–")}${p.nazaj.length ? ` (po ${p.nazaj.join(", ")} nazaj)` : ""}: ${p.r} L/s, skupaj ${(vsota += p.r)}</li>`).join("") || `<li class="prazno">Še nobene.</li>`;
+      poslane.map((p) => `<li>${p.pot.join("–")}${p.nazaj.length ? ` (po ${p.nazaj.join(", ")} nazaj)` : ""}: ${p.r} L/s, skupaj ${(vsota += p.r)}</li>`).join("") || `<li class="prazno">Še nobene.</li>`;
     for (const [v, g] of vozli) {
       g.classList.toggle("napoti", pot.length > 1 ? pot.includes(v) : v === "V" && !konec);
       g.classList.toggle("konec", v === pot.at(-1) && !konec);
       g.classList.toggle("vs", !!S?.includes(v));
       const k = v !== pot.at(-1) && !pot.includes(v) && korak(f, pot.at(-1), v);
-      g.setAttribute("aria-label", `${IMENA[v] || `postaja ${v}`}${S ? (S.includes(v) ? ", v prerezu" : ", zunaj prereza") : pot.includes(v) ? ", na poti" : k ? `, prostora za ${k.r} L/s${k.nazaj ? " nazaj" : ""}` : ""}`);
+      g.setAttribute("aria-label", `${IMENA[v] || `postaja ${v}`}${S ? (S.includes(v) ? ", v prerezu" : ", zunaj prereza") : pot.includes(v) ? ", na poti" : k ? `, prostora za ${k.r} L/s${k.nazaj ? " nazaj" : ""}` : ""}`);
     }
     const W = svg.clientWidth;
     if (!W) return;
@@ -157,7 +157,7 @@ SKICE.pretok = (root) => {
     else if (!k) sporocilo = `Med ${u} in ${v} ni cevi. ${navodilo()}`;
     else if (k.r > 0) {
       pot.push(v);
-      sporocilo = (k.nazaj ? `Po cevi ${k.cev} greš proti puščici: preusmeriš lahko največ ${k.r} L/s. ` : "") + navodilo();
+      sporocilo = (k.nazaj ? `Po cevi ${k.cev} greš proti puščici: preusmeriš lahko največ ${k.r} L/s. ` : "") + navodilo();
     } else sporocilo = k.nazaj ? `Cev ${k.cev} vodi iz ${v} v ${u} in po njej ne teče nič, zato ni česa preusmeriti.` : `Cev ${k.cev} je polna (${f[k.cev]}/${CEVI[k.cev]}). ${navodilo()}`;
     slika();
   };

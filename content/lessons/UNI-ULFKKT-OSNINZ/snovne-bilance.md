@@ -417,7 +417,7 @@ podnapis: Koncentracija hlapov pri pretoku zraka {q} m³/h
 
 **Atomske bilance.** Pri več hkratnih reakcijah, katerih poteka ne poznamo (zgorevanje z nastankom $\mathrm{CO}$, uplinjanje biomase), zapišemo bilance elementov. Neodvisnih je toliko, kolikor je rang matrike s številom atomov vsakega elementa v vsaki snovi; ta je kvečjemu enak številu elementov, lahko pa je manjši.
 
-**Nejasni podatki.** Izmerjeni tokovi imajo napake, zato se bilance merjenega obrata skoraj nikoli ne ujemajo na zadnjo decimalko. Če je meritev več, kot jih potrebujemo, jih z metodo najmanjših kvadratov popravimo tako, da bilancam zadostijo (*usklajevanje podatkov*); velik popravek pri enem merilniku nakaže njegovo okvaro ali puščanje.
+**Merske napake.** Izmerjeni tokovi imajo napake, zato se bilance merjenega obrata skoraj nikoli ne ujemajo na zadnjo decimalko. Če je meritev več, kot jih potrebujemo, jih z metodo najmanjših kvadratov popravimo tako, da bilancam zadostijo (*usklajevanje podatkov*); velik popravek pri enem merilniku nakaže njegovo okvaro ali puščanje.
 
 ## Preveri se
 
@@ -517,6 +517,7 @@ vrednost: 1-exp(-3) | 0.950
 m | masa | | kg
 m_i | masa sestavine $i$ v sistemu | | kg
 t | čas | | s
+N | število sestavin | | –
 \dot m | masni tok | | kg/s | tudi kg/h
 \dot m_i | masni tok sestavine $i$ | \dot m_i = w_i\,\dot m | kg/s
 \dot n | množinski tok | | mol/s | tudi kmol/h
@@ -561,4 +562,7 @@ c | koncentracija hlapov | | g/m^3
 V | prostornina prostora ali posode | | m^3
 \dot V | prostorninski tok | | m^3/s | tudi m³/h
 \dot m_g | masni tok izhlapelega topila | | g/h
+\mu | specifična hitrost rasti celic | \mu = \frac{\dot V}{V} | h^{-1} | zveza velja za kemostat v stacionarnem stanju
+c_X | koncentracija biomase | | g/L
+a | množina dovedenega kisika na 1 mol metana | | mol
 :::

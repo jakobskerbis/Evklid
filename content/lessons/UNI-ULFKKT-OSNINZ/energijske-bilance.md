@@ -93,7 +93,7 @@ Primerjaj stari in novi zapis:
 | primerja | čas | kraj |
 | delo | vse | tehnično |
 
-Prvi stolpec velja za mirujoč sistem ($Q + W = \Delta U$), drugi za stacionaren tok z zanemarljivima spremembama kinetične in potencialne energije ($\dot Q + \dot W_t = \dot m\,\Delta h$). V prvem $\Delta$ pomeni konec minus začetek (dva trenutka), v drugem izstop minus vstop (dve mesti).
+Stolpec »Zaprt« velja za mirujoč sistem ($Q + W = \Delta U$), stolpec »Odprt« za stacionaren tok z zanemarljivima spremembama kinetične in potencialne energije ($\dot Q + \dot W_t = \dot m\,\Delta h$). Pri zaprtem $\Delta$ pomeni konec minus začetek (dva trenutka), pri odprtem izstop minus vstop (dve mesti).
 
 Entalpijo si srečal že pri zaprtem sistemu: pri stalnem tlaku in samo prostorninskem delu je $Q = \Delta H$. Oznaka je ista, razlog drugačen. Tam mora biti tlak stalen, v odprtem sistemu pa ne: entalpija v bilanci nastopa zaradi tlačnega dela na vstopu in izstopu, tudi kadar je $p_1 \neq p_2$.
 
@@ -386,7 +386,7 @@ Pri $150\,\mathrm{W}$ se koleno pojavi pri približno $80\,\mathrm{mL/min}$. Pri
 
 ## Drugače: Bolj natančno
 
-**Polnjenje posode.** Bilanca z akumulacijo pojasni, zakaj se jeklenka pri hitrem polnjenju segreje. V togo, izolirano in na začetku izpraznjeno posodo priteka idealni plin s temperaturo $T_v$ iz voda s stalnim tlakom. Toplote in tehničnega dela ni, iztoka ni, kinetično energijo v vodu zanemarimo:
+**Polnjenje posode.** Bilanca z akumulacijo pojasni, zakaj se jeklenka pri hitrem polnjenju segreje. V togo, izolirano in na začetku izpraznjeno posodo priteka idealni plin s temperaturo $T_v$ iz cevovoda s stalnim tlakom. Toplote in tehničnega dela ni, iztoka ni, kinetično energijo v cevovodu zanemarimo:
 
 $$\frac{\mathrm{d}(mu)}{\mathrm{d}t} = \dot m\,h_v.$$
 
@@ -394,11 +394,11 @@ Ker je $h_v$ stalna, integracija da $m\,u_k = m\,h_v$, torej $u_k = h_v$. Pri st
 
 $$T_k = \frac{c_p}{c_V}\,T_v.$$
 
-Za zrak ($c_p/c_V \approx 1{,}4$) z $293\,\mathrm{K}$ dobimo približno $410\,\mathrm{K}$, okoli $137\,^\circ\mathrm{C}$. Resnična jeklenka se segreje manj, ker del energije prevzame stena; model je zgornja ocena za izpraznjeno posodo. Dvig temperature je tlačno delo voda, ujeto v posodi.
+Za zrak ($c_p/c_V \approx 1{,}4$) z $293\,\mathrm{K}$ dobimo približno $410\,\mathrm{K}$, okoli $137\,^\circ\mathrm{C}$. Resnična jeklenka se segreje manj, ker del energije prevzame stena; model je zgornja ocena za izpraznjeno posodo. Dvig temperature je posledica tlačnega dela, s katerim plin v cevovodu potiska polnitev v posodo.
 
 **Segrevanje premešane posode.** Posoda s stalno maso $m$ in pretokom $\dot m$ ima bilanco $mc_p\,\mathrm{d}T/\mathrm{d}t = \dot mc_p(T_v - T) + \dot Q$ (tekočina, popolno mešanje). Temperatura se eksponentno približuje vrednosti $T_v + \dot Q/(\dot mc_p)$ s časovno konstanto $m/\dot m$, enako kot koncentracija v premešanem prostoru.
 
-**Bernoullijeva enačba.** Za nestisljivo tekočino brez trenja, toplote in tehničnega dela ostane $u$ nespremenjena, zato bilanca preide v $p/\rho + v^2/2 + gz = $ konst. Trenje del mehanske energije spremeni v notranjo; energijska bilanca še vedno velja, Bernoullijeva v tej obliki pa ne.
+**Bernoullijeva enačba.** Pri stacionarnem toku nestisljive tekočine brez trenja, toplote in tehničnega dela ostane $u$ nespremenjena, zato bilanca preide v $p/\rho + v^2/2 + gz = $ konst. Trenje del mehanske energije spremeni v notranjo; energijska bilanca še vedno velja, Bernoullijeva v tej obliki pa ne.
 
 ## Preveri se
 
@@ -518,7 +518,7 @@ T, T_1, T_2 | temperatura | | K | tudi v °C
 T_\mathrm{ref} | referenčna temperatura | | K
 T_t | temperatura tališča | | K
 \Phi | preneseni toplotni tok | | W
-\dot m_1 | tok tople vode | | kg/s
+\dot m_1, \dot m_2 | masni tok na vstopu in izstopu | | kg/s | Primer 1: $\dot m_1$ je tok tople vode
 \dot m_h | tok hladilne vode | | kg/s
 \Delta T_h | segretje hladilne vode | | K
 \dot m_k | tok kaše | | kg/h
@@ -526,7 +526,7 @@ T_t | temperatura tališča | | K
 c_{p,k} | specifična toplotna kapaciteta kaše | | kJ/(kg\,K)
 c_{p,l}, c_{p,s} | specifična toplotna kapaciteta taline in trdnega aluminija | | kJ/(kg\,K)
 h_p | specifična entalpija pare | | kJ/kg
-h_v | specifična entalpija na vstopu oziroma vode | | kJ/kg | Primer 2: voda; polnjenje: vod
+h_v | specifična entalpija na vstopu oziroma vode | | kJ/kg | Primer 2: voda; polnjenje posode: plin v cevovodu
 w | masni delež suhe snovi v zmesi | | –
 w_k | masni delež suhe snovi v kaši | | –
 x | suhost pare | | – | masni delež nasičene pare
