@@ -46,7 +46,7 @@ CPT1 je glavna kontrolna točka razgradnje. Zavira jo **malonil-CoA**, prvi inte
 | 3. oksidacija | 3-hidroksiacil-CoA-dehidrogenaza | 3-ketoacil-CoA, NADH |
 | 4. tioliza | tiolaza | acetil-CoA in krajši acil-CoA |
 
-Prvi trije koraki ponovijo logiko citratnega cikla od sukcinata do oksaloacetata: dvojna vez, voda, keto skupina. Nova keto skupina oslabi vez med C2 in C3, zato jo lahko CoA v četrtem koraku prereže.
+Zapis Δ² pomeni, da je dvojna vez med C2 in C3. Prvi trije koraki ponovijo logiko citratnega cikla od sukcinata do oksaloacetata: dvojna vez, voda, keto skupina. Nova keto skupina oslabi vez med C2 in C3, zato jo lahko CoA v četrtem koraku prereže.
 
 Prvi korak opravljajo različni encimi za različno dolge verige: za zelo dolge, srednje dolge (okoli $6$ do $10$ C) in kratke. To si zapomni za deklico.
 
@@ -109,7 +109,7 @@ Iz dihalne verige. NADH in $\mathrm{FADH_2}$ oddata elektrone kisiku in nastane 
 Nastanek (**ketogeneza**, jetrni matriks):
 
 1. dva acetil-CoA → acetoacetil-CoA (tiolaza);
-2. + acetil-CoA → HMG-CoA (**HMG-CoA-sintaza**, uravnavani korak);
+2. + acetil-CoA → 3-hidroksi-3-metilglutaril-CoA, krajše HMG-CoA (**HMG-CoA-sintaza**, uravnavani korak);
 3. HMG-CoA → acetoacetat + acetil-CoA (HMG-CoA-liaza);
 4. acetoacetat + NADH ⇌ 3-hidroksibutirat + $\mathrm{NAD^+}$.
 
@@ -201,7 +201,7 @@ $N_\text{jetra} = 7 \cdot 4 - 2 - 2{,}5 \cdot N_\text{HB}$, $\quad N_\text{miši
 2. Jetra: $7 \cdot 4 - 2 = 26$ ATP iz krogov po aktivaciji. Redukcija štirih acetoacetatov porabi $4$ NADH: $4 \cdot 2{,}5 = 10$. Ostane $26 - 10 = 16$ ATP.
 3. Mišice: $4 \cdot 21{,}5 = 86$ ATP.
 4. Skupaj $16 + 86 = 102$ ATP. Razlika $106 - 102 = 4$ ATP je cena štirih aktivacij s tioforazo.
-5. Odgovor: jetra dobijo $16$, mišice $86$ ATP; ovinek stane le $4$ ATP, manj kot $4\,\%$. Zato je ketogeneza dober način izvoza energije. Nevarna postane šele, ko nastajanje preseže porabo. Pri kravi del 3-hidroksibutirata izvira tudi iz butirata, ki nastane v vampu.
+5. Odgovor: jetra dobijo $16$, mišice $86$ ATP; ovinek stane le $4$ ATP, manj kot $4\,\%$. Zato je ketogeneza dober način izvoza energije. Nevarna lahko postane, ko nastajanje močno in dalj časa presega porabo. Pri kravi del 3-hidroksibutirata izvira tudi iz butirata, ki nastane v vampu.
 
 ### Primer 3: olje iz kvasovke
 
@@ -224,7 +224,7 @@ $n_\text{g} = n_\text{ogljik} + n_\text{NADPH}$, $\quad Y = \dfrac{M_\text{p}}{n
 5. Poraba ATP: $8$ (izvoz) $+ 7$ (ACC) $+ 1{,}167$ (pentozafosfatna pot) $= 16{,}17$. Glikoliza jih da $4 \cdot 2 = 8$.
 6. NADH: $8$ iz glikolize (z malatom vstopijo v mitohondrij) in $8$ iz piruvat-dehidrogenaze, torej $16 \cdot 2{,}5 = 40$ ATP. Bilanca: $8 + 40 - 16{,}17 \approx +31{,}8$ ATP.
 7. Preizkus ogljika: noter $5{,}167 \cdot 6 = 31$ C; ven $16$ v palmitatu, $8$ kot $\mathrm{CO_2}$ iz piruvat-dehidrogenaze in $7$ iz pentozafosfatne poti, skupaj $31$.
-8. Odgovor: največ okoli $0{,}275\,\mathrm{g}$ palmitinske kisline na gram glukoze, torej vsaj $363\,\mathrm{kg}$ glukoze za $100\,\mathrm{kg}$. ATP ne omejuje, saj ga nastane presežek. Omejujeta ogljik in NADPH, zato biotehnologi iščejo cenejši vir NADPH.
+8. Odgovor: ob teh privzetkih največ okoli $0{,}275\,\mathrm{g}$ palmitinske kisline na gram glukoze, torej vsaj $363\,\mathrm{kg}$ glukoze za $100\,\mathrm{kg}$. ATP ne omejuje, saj ga nastane presežek. Omejujeta ogljik in NADPH, zato biotehnologi iščejo cenejši vir NADPH.
 
 ### Primer 4: zdaj ti (deklica iz uvoda)
 
@@ -244,7 +244,7 @@ $N = 4 \cdot (\text{število krogov}) + 10 \cdot (\text{število acetil-CoA}) - 
 3. Dokončaj sam: izračunaj ATP in razloži glukozo ter ketone.
 
 :::premisli
-Koliko ATP nastane in zakaj je glukoza nizka?
+Koliko ATP nastane ter zakaj je malo glukoze in ketonskih teles?
 ---
 $4 \cdot 4 + 4 \cdot 10 - 2 = 54$ ATP, torej $54/106 \approx 51\,\%$. V resnici je še manj, ker ujeti CoA zavira tudi druge korake. Acetil-CoA primanjkuje, zato nastane malo ketonskih teles. Glukoneogenezi manjkajo ATP, NADH in acetil-CoA, ki aktivira piruvat-karboksilazo; hkrati tkiva brez maščob in ketonov porabijo več glukoze. Od tod tudi logika bolnišnične oskrbe: dovedena glukoza nadomesti manjkajoče gorivo in z inzulinom zavre lipolizo, zato oktanoil-CoA neha nastajati. Načrt prehrane določi specialist.
 :::
@@ -253,9 +253,9 @@ $4 \cdot 4 + 4 \cdot 10 - 2 = 54$ ATP, torej $54/106 \approx 51\,\%$. V resnici 
 
 - **Osem krogov za osem acetil-CoA.** Zadnji rez da dva kosa naenkrat, zato je krogov $\frac{n}{2} - 1$. Kdor šteje osem krogov, pri palmitatu dobi $4$ ATP preveč.
 - **Aktivacija stane en ATP.** Porabi se res ena molekula, a do AMP. Obnova AMP v ADP porabi še eno, zato odštej $2$.
-- **»Iz maščobe nastane glukoza.«** Acetil-CoA v ciklu izgubi dva ogljika kot $\mathrm{CO_2}$, preden nastane oksaloacetat, zato neto glukoze ni. Izjeme so glicerol, propionil-CoA in organizmi z glioksilatnim ciklom.
+- **»Iz maščobe nastane glukoza.«** Za vsak acetil, ki vstopi v citratni cikel, se sprostita dva $\mathrm{CO_2}$, preden se obnovi oksaloacetat. Dodatnega oksaloacetata za glukozo zato ni. Izjeme so glicerol, propionil-CoA in organizmi z glioksilatnim ciklom.
 - **»Sinteza je obrnjena β-oksidacija.«** Razlikujejo se prostor, nosilec, prenašalec elektronov in gradnik. Prav zato ju celica lahko uravnava ločeno.
-- **Ketoza in ketoacidoza sta isto.** Med stradanjem je ketonskih teles nekaj $\mathrm{mmol/L}$ in pH ostane blizu normalnega. Pri ketoacidozi ni zavore inzulina, koncentracije so večkrat višje in pH pade.
+- **Ketoza in ketoacidoza sta isto.** Med stradanjem je ketonskih teles nekaj $\mathrm{mmol/L}$ in pH ostane blizu normalnega. Pri ketoacidozi je zavora inzulina prešibka, koncentracije so navadno precej višje in pH pade.
 
 ## Povzetek
 
@@ -322,7 +322,7 @@ Sončnično seme med kalitvijo še nima zelenih listov, sadiko pa gradi iz olja.
 6. Masa:
    $$\dfrac{2{,}25 \cdot 180{,}2}{280{,}4} \approx 1{,}45\,\mathrm{g}$$
    glukoze na gram. Masa naraste, ker se v molekulo vgradi kisik; suha snov kalečega semena zato lahko začasno zraste.
-7. (c) Glioksilatni cikel z izocitrat-liazo in malat-sintazo obide koraka, v katerih se sprosti $\mathrm{CO_2}$. Človek teh encimov nima, zato se ogljika acetila izgubita, preden bi nastal neto oksaloacetat.
+7. (c) Glioksilatni cikel z izocitrat-liazo in malat-sintazo obide koraka, v katerih se sprosti $\mathrm{CO_2}$. Človek teh encimov nima. Za vsaka dva ogljika, ki vstopita kot acetil, dva izstopita kot $\mathrm{CO_2}$, zato dodatni oksaloacetat ne nastane.
 8. Kislina s $17$ C da sedem acetil-CoA in en propionil-CoA ($7 \cdot 2 + 3 = 17$). Propionil-CoA postane sukcinil-CoA in nato oksaloacetat; dva taka data eno glukozo. Isto pot krava uporablja za propionat iz vampa, ki je njen glavni vir glukoze.
 9. Odgovor: $116$ ATP; okoli $1{,}45\,\mathrm{g}$ glukoze; človek nima glioksilatnega cikla, liha veriga pa vstopi v cikel kot sukcinil-CoA.
 
@@ -360,7 +360,7 @@ Sledi z očmi trem prizorom:
 
 1. **Po obroku.** Citrata je veliko, desni tok teče navzgor v palmitat. Malonil-CoA s črtkano puščico skoraj zapre CPT1, leva stran komaj teče.
 2. **Ponoči.** Glukagon zavira ACC. Črtkana puščica zbledi, CPT1 se odpre, levi tok teče v acetil-CoA.
-3. **Po dveh dneh brez hrane.** Levi tok je tako močan, da acetil-CoA preseže zmogljivost cikla. Citrata skoraj ni, ker manjka oksaloacetata. Presežek gre v ketonska telesa.
+3. **Po dveh dneh brez hrane.** Levi tok je tako močan, da acetil-CoA preseže zmogljivost cikla. Citrata nastaja malo, ker primanjkuje oksaloacetata. Presežek gre v ketonska telesa.
 
 ## Drugače: Uporaba v stroki
 
@@ -396,7 +396,7 @@ napis: 5,6; 5,1 | 3-hidroksibutirat
 ~ 3 | Tretji dan se glukoza ustali, ketonska telesa pa so še pod njo.
 ~ 3,6 | To je koncentracija v presečišču (navpična os). Čas odčitaš na vodoravni osi.
 ~ 8 | Osmi dan je 3-hidroksibutirat najvišji na grafu. Glukozo je presegel že prej.
-> Črti se sekata pri $4$ dneh in $3{,}6\,\mathrm{mmol/L}$. Glukoza se ustali, ker jo možgani delno nadomestijo s ketonskimi telesi.
+> Črti se sekata pri $4$ dneh in $3{,}6\,\mathrm{mmol/L}$. Glukoza se ustali, ker jo jetra sproti izdelujejo, možgani pa jo delno nadomestijo s ketonskimi telesi.
 
 ? Oceni, koliko ATP da popolna oksidacija arahidinske kisline iz arašidovega olja ($20$ C, nasičena).
 = 134 | 1

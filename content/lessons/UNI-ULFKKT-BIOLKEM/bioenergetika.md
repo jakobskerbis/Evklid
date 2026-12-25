@@ -32,7 +32,7 @@ Encim je povsod isti, smer pa ne. V vseh treh epruvetah se razmerje na koncu ust
 
 **2. Vzorec dobi ime.** Oddaljenost od ravnotežja izrazimo z energijo.
 
-**Definicija.** **Sprememba Gibbsove proste energije** $\Delta G$ je sprememba proste energije na mol pretvorbe pri danih koncentracijah. Njena negativna vrednost je največje koristno delo (brez dela zaradi spremembe prostornine), ki ga reakcija lahko opravi pri stalni temperaturi in stalnem tlaku.
+**Definicija.** **Sprememba Gibbsove proste energije** $\Delta G$ je sprememba proste energije na mol pretvorbe pri danih koncentracijah. Pri stalni temperaturi in tlaku je $-\Delta G$ največje koristno delo, ki ga reakcija lahko opravi (dela zaradi spremembe prostornine ne štejemo).
 
 **Izrek (smer reakcije).** Pri stalni temperaturi in tlaku ter brez dovedenega dela reakcija spontano teče v smeri, v kateri je $\Delta G < 0$. Pri $\Delta G = 0$ je v ravnotežju, pri $\Delta G > 0$ teče v obratno smer. Velja
 $$\Delta G = \Delta G^{\circ\prime} + RT\ln Q$$
@@ -121,7 +121,7 @@ Enako se seštejejo tudi dejanske vrednosti $\Delta G$.
 
 **Definicija.** Reakciji sta **sklopljeni**, če ju povezuje skupni intermediat ali isti encimski mehanizem, tako da ena ne more poteči brez druge.
 
-Izrek pove, koliko energije je na voljo, definicija pa, kdaj jo res izkoristimo. Heksokinaza fosfat prenese *neposredno* z ATP na glukozo. Če bi ATP v isti epruveti hidroliziral ločen encim, bi se energija sprostila kot toplota in glukoza bi ostala nedotaknjena.
+Izrek pove, koliko energije je na voljo, definicija pa, kdaj jo res izkoristimo. Heksokinaza fosfat prenese *neposredno* z ATP na glukozo.
 
 :::premisli
 V raztopino glukoze in fosfata dodamo ATP ter encim, ki ATP samo hidrolizira v ADP in $\mathrm{P_i}$. Heksokinaze ni. Ali bo nastal glukoza-6-fosfat, saj je vsota obeh $\Delta G^{\circ\prime}$ negativna?
@@ -140,8 +140,8 @@ Včasih pot do cilja poganja odstranjevanje pirofosfata. Encim pirofosfataza ga 
 **7. Drugi tok energije: elektroni.** Pri oksidaciji hrane elektrone sprejmejo prenašalci, predvsem **NAD⁺**, ki preide v NADH. NADH absorbira svetlobo pri $340\,\mathrm{nm}$, NAD⁺ pa ne, zato prenos vidimo s spektrofotometrom. Pri pH $7$ zmešamo enake množine:
 
 - NADH in piruvat (ob encimu): absorbanca pade, nastane laktat;
-- NAD⁺ in laktat: absorbanca se skoraj ne spremeni;
-- NADH in kisik (ob dihalni verigi): absorbanca pade do nič.
+- NAD⁺ in laktat (ob istem encimu): absorbanca se skoraj ne spremeni;
+- NADH in kisik (ob dihalni verigi): absorbanca pade praktično na nič.
 
 Elektroni gredo rade volje z NADH na piruvat, nazaj pa ne. Vsak par oksidirane in reducirane oblike ima torej svojo »željo« po elektronih.
 
@@ -294,7 +294,7 @@ $K' = \dfrac{[\mathrm{Cr}][\mathrm{ATP}]}{[\mathrm{PCr}][\mathrm{ADP}]}$, $\quad
 Koliko je ADP po naporu in zakaj je ATP ostal pri $8{,}2\,\mathrm{mmol/L}$?
 ---
 $$[\mathrm{ADP}] = \dfrac{25 \cdot 8{,}2}{17 \cdot 162} \approx 0{,}074\,\mathrm{mmol/L},$$
-približno petkrat več. ATP se je spremenil le za okoli $0{,}06\,\mathrm{mmol/L}$, kar je pod natančnostjo meritve. Vsak porabljeni ATP je sproti obnovil fosfokreatin, ki stoji na lestvici višje. Fosfokreatina je izginilo $16\,\mathrm{mmol/L}$ in prav toliko je zraslo fosfata: s $4$ na $20$. Uvodna tabela je razložena.
+približno petkrat več. ATP se je spremenil le za okoli $0{,}06\,\mathrm{mmol/L}$, kar je pod natančnostjo meritve. Porabljeni ATP se je sproti obnavljal: del v presnovi goriv, del iz fosfokreatina, ki stoji na lestvici višje. Fosfokreatina je izginilo $16\,\mathrm{mmol/L}$ in prav toliko je zraslo fosfata: s $4$ na $20$. Uvodna tabela je razložena.
 :::
 
 ## Pogoste napake
@@ -415,7 +415,7 @@ Pri redoks reakcijah točko 2 zamenjaj z $\Delta E^{\circ\prime}$ in $-zF\,\Delt
 ## Drugače: Uporaba v stroki
 
 - **Diagnostika.** Veliko avtomatskih testov za glukozo, laktat ali aktivnost jetrnih encimov je sklopljena z nastankom ali porabo NADH in odčitana pri $340\,\mathrm{nm}$.
-- **Higiena v živilstvu.** Bris površine zmešajo z encimom luciferazo, ki ob porabi ATP oddaja svetlobo. Več svetlobe pomeni več celic in ostankov hrane, rezultat je znan v pol minute.
+- **Higiena v živilstvu.** Bris površine zmešajo z encimom luciferazo in njenim substratom luciferinom. Reakcija porablja ATP in oddaja svetlobo. Več svetlobe pomeni več celic in ostankov hrane, rezultat je znan v pol minute.
 - **Kozmetika in farmacija.** V serumih kombinirajo vitamina C in E. Radikal vitamina E ima višji potencial, zato ga vitamin C lahko obnovi z enim elektronom. Namesto vitamina E se porablja vitamin C, ta pa je v vodi občutljiv na zrak in svetlobo, zato je pomembna tudi embalaža.
 - **Ekologija.** Redukcijski potencial prsti, izmerjen s platinsko elektrodo, nakaže, ali v močvirju poteka dihanje s kisikom, denitrifikacija ali nastajanje sulfida.
 
