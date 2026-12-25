@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/UNI-ULBF-ASTAT/analiza-variance.md
-sha256: d21d27a66a14dd9bc078d08238bca03b4f666c21a0ac7944999b1519f80a032e
+sha256: cc06292117f96f6faf53349f55842c69b7a72c140c27feb1ca6ce4ebb9f93af2
 Model: podatki so `y : (i : Fin k) → Fin (n i) → ℝ` (k skupin, i-ta ima n i meritev), `pov` je povprečje n števil, `SK` vsota kvadratov
 odklonov od povprečja, `skupno` povprečje vseh meritev, `SSB`, `SSW`, `SST` vsote kvadratov po definicijah iz lekcije, `MSB`, `MSW`, `Fst`
 srednja kvadrata in statistika F, `eta2` delež η². Verjetnostni model je Y_ij = μ_i + ε_ij, kjer je `Odkloni P ε v` družina neodvisnih

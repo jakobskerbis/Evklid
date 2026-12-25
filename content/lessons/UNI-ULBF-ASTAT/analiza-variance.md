@@ -239,7 +239,7 @@ $\mathrm{SS}_B = \sum n_i(\bar y_i - \bar y)^2$, $\mathrm{SS}_W = \sum\sum(y_{ij
 **Rešitev:**
 
 1. Povprečja: $\bar y_A = \frac{48}{3} = 16$, $\bar y_B = \frac{76}{4} = 19$, $\bar y_C = \frac{80}{5} = 16$.
-2. Skupno povprečje je tehtano z velikostmi skupin: $\bar y = \frac{48 + 76 + 80}{12} = 17$. Povprečje treh povprečij bi bilo tu napačno, ker skupine niso enako velike.
+2. Skupno povprečje je tehtano z velikostmi skupin: $\bar y = \frac{48 + 76 + 80}{12} = 17$. Skupine niso enako velike, zato navadno povprečje treh povprečij v splošnem ni pravo; tu se z njim le po naključju ujema.
 3. Med skupinami:
 
    $$\begin{aligned}\mathrm{SS}_B &= 3 \cdot (-1)^2 + 4 \cdot 2^2 + 5 \cdot (-1)^2 \\ &= 24.\end{aligned}$$
