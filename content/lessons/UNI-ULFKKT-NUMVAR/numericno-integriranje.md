@@ -448,7 +448,7 @@ S_n, S_{2n}, S_2, S_4, S_8 | približek po Simpsonovem pravilu | | | število pa
 I | točna vrednost integrala | I = \int_a^b f(x)\,dx | |
 K | konstanta pri vodilnem členu napake | | |
 M_2 | zgornja meja za $\lvert f'' \rvert$ na intervalu | | |
-M_4 | zgornja meja za $|f^{(4)}|$ na intervalu | | |
+M_4 | zgornja meja za $\lvert f^{(4)} \rvert$ na intervalu | | |
 \xi, \xi_x | neka točka v intervalu | | |
 P | verjetnost (v Primeru 2) | | – |
 z | število standardnih odklonov | | – |
