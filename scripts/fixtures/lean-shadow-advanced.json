@@ -1,0 +1,2102 @@
+[
+  {
+    "claim": {
+      "id": "advanced-1",
+      "vrsta": "enacba",
+      "besedilo": "(x-3)*(x+4)=0; x in {-4,3}",
+      "zapis": "resi: (x-3)*(x+4)=0 | x | -4,3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-3)*(x+4)=0",
+        "x",
+        "-4,3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-2",
+      "vrsta": "enacba",
+      "besedilo": "(x-3)*(x+4)=0; x in {3}",
+      "zapis": "resi: (x-3)*(x+4)=0 | x | 3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-3)*(x+4)=0",
+        "x",
+        "3"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-3",
+      "vrsta": "enacba",
+      "besedilo": "(x-3)*(x+4)=0; x in {-4,3,5}",
+      "zapis": "resi: (x-3)*(x+4)=0 | x | -4,3,5",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-3)*(x+4)=0",
+        "x",
+        "-4,3,5"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-4",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=9; x in [-3,3]",
+      "zapis": "neenacba: x^2<=9 | x | [-3,3]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=9",
+        "x",
+        "[-3,3]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-5",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=9; x in (-3,3)",
+      "zapis": "neenacba: x^2<=9 | x | (-3,3)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=9",
+        "x",
+        "(-3,3)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-6",
+      "vrsta": "odvod",
+      "besedilo": "diff(3*x^3,x)=9*x^2; x in R",
+      "zapis": "odvod: 3*x^3 | x | 9*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "3*x^3",
+        "x",
+        "9*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-7",
+      "vrsta": "odvod",
+      "besedilo": "diff(3*x^3,x)=9*x; x in R",
+      "zapis": "odvod: 3*x^3 | x | 9*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "3*x^3",
+        "x",
+        "9*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-8",
+      "vrsta": "integral",
+      "besedilo": "int(3*x^2,x)=3*x^3/3; x in R",
+      "zapis": "integral: 3*x^2 | x | 3*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "3*x^2",
+        "x",
+        "3*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-9",
+      "vrsta": "integral",
+      "besedilo": "int(3*x^2,x)=3*x^3/2; x in R",
+      "zapis": "integral: 3*x^2 | x | 3*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "3*x^2",
+        "x",
+        "3*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-10",
+      "vrsta": "enacba",
+      "besedilo": "(x-4)*(x+5)=0; x in {-5,4}",
+      "zapis": "resi: (x-4)*(x+5)=0 | x | -5,4",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-4)*(x+5)=0",
+        "x",
+        "-5,4"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-11",
+      "vrsta": "enacba",
+      "besedilo": "(x-4)*(x+5)=0; x in {4}",
+      "zapis": "resi: (x-4)*(x+5)=0 | x | 4",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-4)*(x+5)=0",
+        "x",
+        "4"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-12",
+      "vrsta": "enacba",
+      "besedilo": "(x-4)*(x+5)=0; x in {-5,4,6}",
+      "zapis": "resi: (x-4)*(x+5)=0 | x | -5,4,6",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-4)*(x+5)=0",
+        "x",
+        "-5,4,6"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-13",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=16; x in [-4,4]",
+      "zapis": "neenacba: x^2<=16 | x | [-4,4]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=16",
+        "x",
+        "[-4,4]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-14",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=16; x in (-4,4)",
+      "zapis": "neenacba: x^2<=16 | x | (-4,4)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=16",
+        "x",
+        "(-4,4)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-15",
+      "vrsta": "odvod",
+      "besedilo": "diff(4*x^3,x)=12*x^2; x in R",
+      "zapis": "odvod: 4*x^3 | x | 12*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "4*x^3",
+        "x",
+        "12*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-16",
+      "vrsta": "odvod",
+      "besedilo": "diff(4*x^3,x)=12*x; x in R",
+      "zapis": "odvod: 4*x^3 | x | 12*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "4*x^3",
+        "x",
+        "12*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-17",
+      "vrsta": "integral",
+      "besedilo": "int(4*x^2,x)=4*x^3/3; x in R",
+      "zapis": "integral: 4*x^2 | x | 4*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "4*x^2",
+        "x",
+        "4*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-18",
+      "vrsta": "integral",
+      "besedilo": "int(4*x^2,x)=4*x^3/2; x in R",
+      "zapis": "integral: 4*x^2 | x | 4*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "4*x^2",
+        "x",
+        "4*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-19",
+      "vrsta": "enacba",
+      "besedilo": "(x-5)*(x+6)=0; x in {-6,5}",
+      "zapis": "resi: (x-5)*(x+6)=0 | x | -6,5",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-5)*(x+6)=0",
+        "x",
+        "-6,5"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-20",
+      "vrsta": "enacba",
+      "besedilo": "(x-5)*(x+6)=0; x in {5}",
+      "zapis": "resi: (x-5)*(x+6)=0 | x | 5",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-5)*(x+6)=0",
+        "x",
+        "5"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-21",
+      "vrsta": "enacba",
+      "besedilo": "(x-5)*(x+6)=0; x in {-6,5,7}",
+      "zapis": "resi: (x-5)*(x+6)=0 | x | -6,5,7",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-5)*(x+6)=0",
+        "x",
+        "-6,5,7"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-22",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=25; x in [-5,5]",
+      "zapis": "neenacba: x^2<=25 | x | [-5,5]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=25",
+        "x",
+        "[-5,5]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-23",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=25; x in (-5,5)",
+      "zapis": "neenacba: x^2<=25 | x | (-5,5)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=25",
+        "x",
+        "(-5,5)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-24",
+      "vrsta": "odvod",
+      "besedilo": "diff(5*x^3,x)=15*x^2; x in R",
+      "zapis": "odvod: 5*x^3 | x | 15*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "5*x^3",
+        "x",
+        "15*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-25",
+      "vrsta": "odvod",
+      "besedilo": "diff(5*x^3,x)=15*x; x in R",
+      "zapis": "odvod: 5*x^3 | x | 15*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "5*x^3",
+        "x",
+        "15*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-26",
+      "vrsta": "integral",
+      "besedilo": "int(5*x^2,x)=5*x^3/3; x in R",
+      "zapis": "integral: 5*x^2 | x | 5*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "5*x^2",
+        "x",
+        "5*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-27",
+      "vrsta": "integral",
+      "besedilo": "int(5*x^2,x)=5*x^3/2; x in R",
+      "zapis": "integral: 5*x^2 | x | 5*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "5*x^2",
+        "x",
+        "5*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-28",
+      "vrsta": "enacba",
+      "besedilo": "(x-6)*(x+7)=0; x in {-7,6}",
+      "zapis": "resi: (x-6)*(x+7)=0 | x | -7,6",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-6)*(x+7)=0",
+        "x",
+        "-7,6"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-29",
+      "vrsta": "enacba",
+      "besedilo": "(x-6)*(x+7)=0; x in {6}",
+      "zapis": "resi: (x-6)*(x+7)=0 | x | 6",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-6)*(x+7)=0",
+        "x",
+        "6"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-30",
+      "vrsta": "enacba",
+      "besedilo": "(x-6)*(x+7)=0; x in {-7,6,8}",
+      "zapis": "resi: (x-6)*(x+7)=0 | x | -7,6,8",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-6)*(x+7)=0",
+        "x",
+        "-7,6,8"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-31",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=36; x in [-6,6]",
+      "zapis": "neenacba: x^2<=36 | x | [-6,6]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=36",
+        "x",
+        "[-6,6]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-32",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=36; x in (-6,6)",
+      "zapis": "neenacba: x^2<=36 | x | (-6,6)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=36",
+        "x",
+        "(-6,6)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-33",
+      "vrsta": "odvod",
+      "besedilo": "diff(6*x^3,x)=18*x^2; x in R",
+      "zapis": "odvod: 6*x^3 | x | 18*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "6*x^3",
+        "x",
+        "18*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-34",
+      "vrsta": "odvod",
+      "besedilo": "diff(6*x^3,x)=18*x; x in R",
+      "zapis": "odvod: 6*x^3 | x | 18*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "6*x^3",
+        "x",
+        "18*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-35",
+      "vrsta": "integral",
+      "besedilo": "int(6*x^2,x)=6*x^3/3; x in R",
+      "zapis": "integral: 6*x^2 | x | 6*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "6*x^2",
+        "x",
+        "6*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-36",
+      "vrsta": "integral",
+      "besedilo": "int(6*x^2,x)=6*x^3/2; x in R",
+      "zapis": "integral: 6*x^2 | x | 6*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "6*x^2",
+        "x",
+        "6*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-37",
+      "vrsta": "enacba",
+      "besedilo": "(x-7)*(x+8)=0; x in {-8,7}",
+      "zapis": "resi: (x-7)*(x+8)=0 | x | -8,7",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-7)*(x+8)=0",
+        "x",
+        "-8,7"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-38",
+      "vrsta": "enacba",
+      "besedilo": "(x-7)*(x+8)=0; x in {7}",
+      "zapis": "resi: (x-7)*(x+8)=0 | x | 7",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-7)*(x+8)=0",
+        "x",
+        "7"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-39",
+      "vrsta": "enacba",
+      "besedilo": "(x-7)*(x+8)=0; x in {-8,7,9}",
+      "zapis": "resi: (x-7)*(x+8)=0 | x | -8,7,9",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-7)*(x+8)=0",
+        "x",
+        "-8,7,9"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-40",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=49; x in [-7,7]",
+      "zapis": "neenacba: x^2<=49 | x | [-7,7]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=49",
+        "x",
+        "[-7,7]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-41",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=49; x in (-7,7)",
+      "zapis": "neenacba: x^2<=49 | x | (-7,7)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=49",
+        "x",
+        "(-7,7)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-42",
+      "vrsta": "odvod",
+      "besedilo": "diff(7*x^3,x)=21*x^2; x in R",
+      "zapis": "odvod: 7*x^3 | x | 21*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "7*x^3",
+        "x",
+        "21*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-43",
+      "vrsta": "odvod",
+      "besedilo": "diff(7*x^3,x)=21*x; x in R",
+      "zapis": "odvod: 7*x^3 | x | 21*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "7*x^3",
+        "x",
+        "21*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-44",
+      "vrsta": "integral",
+      "besedilo": "int(7*x^2,x)=7*x^3/3; x in R",
+      "zapis": "integral: 7*x^2 | x | 7*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "7*x^2",
+        "x",
+        "7*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-45",
+      "vrsta": "integral",
+      "besedilo": "int(7*x^2,x)=7*x^3/2; x in R",
+      "zapis": "integral: 7*x^2 | x | 7*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "7*x^2",
+        "x",
+        "7*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-46",
+      "vrsta": "enacba",
+      "besedilo": "(x-8)*(x+9)=0; x in {-9,8}",
+      "zapis": "resi: (x-8)*(x+9)=0 | x | -9,8",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-8)*(x+9)=0",
+        "x",
+        "-9,8"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-47",
+      "vrsta": "enacba",
+      "besedilo": "(x-8)*(x+9)=0; x in {8}",
+      "zapis": "resi: (x-8)*(x+9)=0 | x | 8",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-8)*(x+9)=0",
+        "x",
+        "8"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-48",
+      "vrsta": "enacba",
+      "besedilo": "(x-8)*(x+9)=0; x in {-9,8,10}",
+      "zapis": "resi: (x-8)*(x+9)=0 | x | -9,8,10",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-8)*(x+9)=0",
+        "x",
+        "-9,8,10"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-49",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=64; x in [-8,8]",
+      "zapis": "neenacba: x^2<=64 | x | [-8,8]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=64",
+        "x",
+        "[-8,8]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-50",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=64; x in (-8,8)",
+      "zapis": "neenacba: x^2<=64 | x | (-8,8)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=64",
+        "x",
+        "(-8,8)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-51",
+      "vrsta": "odvod",
+      "besedilo": "diff(8*x^3,x)=24*x^2; x in R",
+      "zapis": "odvod: 8*x^3 | x | 24*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "8*x^3",
+        "x",
+        "24*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-52",
+      "vrsta": "odvod",
+      "besedilo": "diff(8*x^3,x)=24*x; x in R",
+      "zapis": "odvod: 8*x^3 | x | 24*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "8*x^3",
+        "x",
+        "24*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-53",
+      "vrsta": "integral",
+      "besedilo": "int(8*x^2,x)=8*x^3/3; x in R",
+      "zapis": "integral: 8*x^2 | x | 8*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "8*x^2",
+        "x",
+        "8*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-54",
+      "vrsta": "integral",
+      "besedilo": "int(8*x^2,x)=8*x^3/2; x in R",
+      "zapis": "integral: 8*x^2 | x | 8*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "8*x^2",
+        "x",
+        "8*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-55",
+      "vrsta": "enacba",
+      "besedilo": "(x-9)*(x+10)=0; x in {-10,9}",
+      "zapis": "resi: (x-9)*(x+10)=0 | x | -10,9",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-9)*(x+10)=0",
+        "x",
+        "-10,9"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-56",
+      "vrsta": "enacba",
+      "besedilo": "(x-9)*(x+10)=0; x in {9}",
+      "zapis": "resi: (x-9)*(x+10)=0 | x | 9",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-9)*(x+10)=0",
+        "x",
+        "9"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-57",
+      "vrsta": "enacba",
+      "besedilo": "(x-9)*(x+10)=0; x in {-10,9,11}",
+      "zapis": "resi: (x-9)*(x+10)=0 | x | -10,9,11",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-9)*(x+10)=0",
+        "x",
+        "-10,9,11"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-58",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=81; x in [-9,9]",
+      "zapis": "neenacba: x^2<=81 | x | [-9,9]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=81",
+        "x",
+        "[-9,9]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-59",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=81; x in (-9,9)",
+      "zapis": "neenacba: x^2<=81 | x | (-9,9)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=81",
+        "x",
+        "(-9,9)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-60",
+      "vrsta": "odvod",
+      "besedilo": "diff(9*x^3,x)=27*x^2; x in R",
+      "zapis": "odvod: 9*x^3 | x | 27*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "9*x^3",
+        "x",
+        "27*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-61",
+      "vrsta": "odvod",
+      "besedilo": "diff(9*x^3,x)=27*x; x in R",
+      "zapis": "odvod: 9*x^3 | x | 27*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "9*x^3",
+        "x",
+        "27*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-62",
+      "vrsta": "integral",
+      "besedilo": "int(9*x^2,x)=9*x^3/3; x in R",
+      "zapis": "integral: 9*x^2 | x | 9*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "9*x^2",
+        "x",
+        "9*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-63",
+      "vrsta": "integral",
+      "besedilo": "int(9*x^2,x)=9*x^3/2; x in R",
+      "zapis": "integral: 9*x^2 | x | 9*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "9*x^2",
+        "x",
+        "9*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-64",
+      "vrsta": "enacba",
+      "besedilo": "(x-10)*(x+11)=0; x in {-11,10}",
+      "zapis": "resi: (x-10)*(x+11)=0 | x | -11,10",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-10)*(x+11)=0",
+        "x",
+        "-11,10"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-65",
+      "vrsta": "enacba",
+      "besedilo": "(x-10)*(x+11)=0; x in {10}",
+      "zapis": "resi: (x-10)*(x+11)=0 | x | 10",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-10)*(x+11)=0",
+        "x",
+        "10"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-66",
+      "vrsta": "enacba",
+      "besedilo": "(x-10)*(x+11)=0; x in {-11,10,12}",
+      "zapis": "resi: (x-10)*(x+11)=0 | x | -11,10,12",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x-10)*(x+11)=0",
+        "x",
+        "-11,10,12"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "enacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-67",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=100; x in [-10,10]",
+      "zapis": "neenacba: x^2<=100 | x | [-10,10]",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=100",
+        "x",
+        "[-10,10]"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-68",
+      "vrsta": "neenacba",
+      "besedilo": "x^2<=100; x in (-10,10)",
+      "zapis": "neenacba: x^2<=100 | x | (-10,10)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "x^2<=100",
+        "x",
+        "(-10,10)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "neenacbe"
+  },
+  {
+    "claim": {
+      "id": "advanced-69",
+      "vrsta": "odvod",
+      "besedilo": "diff(10*x^3,x)=30*x^2; x in R",
+      "zapis": "odvod: 10*x^3 | x | 30*x^2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "10*x^3",
+        "x",
+        "30*x^2"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-70",
+      "vrsta": "odvod",
+      "besedilo": "diff(10*x^3,x)=30*x; x in R",
+      "zapis": "odvod: 10*x^3 | x | 30*x",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "diff",
+      "args": [
+        "10*x^3",
+        "x",
+        "30*x"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "odvodi"
+  },
+  {
+    "claim": {
+      "id": "advanced-71",
+      "vrsta": "integral",
+      "besedilo": "int(10*x^2,x)=10*x^3/3; x in R",
+      "zapis": "integral: 10*x^2 | x | 10*x^3/3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "10*x^2",
+        "x",
+        "10*x^3/3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-72",
+      "vrsta": "integral",
+      "besedilo": "int(10*x^2,x)=10*x^3/2; x in R",
+      "zapis": "integral: 10*x^2 | x | 10*x^3/2",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "int",
+      "args": [
+        "10*x^2",
+        "x",
+        "10*x^3/2"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "primitive"
+  },
+  {
+    "claim": {
+      "id": "advanced-73",
+      "vrsta": "enacba",
+      "besedilo": "x/x=1; x in R",
+      "zapis": "resi: x/x=1 | x | all",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "x/x=1",
+        "x",
+        "all"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-74",
+      "vrsta": "enacba",
+      "besedilo": "(x^2-9)/(x-3)=0; x in {-3}",
+      "zapis": "resi: (x^2-9)/(x-3)=0 | x | -3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x^2-9)/(x-3)=0",
+        "x",
+        "-3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-75",
+      "vrsta": "enacba",
+      "besedilo": "(x^2-9)/(x-3)=0; x in {-3,3}",
+      "zapis": "resi: (x^2-9)/(x-3)=0 | x | -3,3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "(x^2-9)/(x-3)=0",
+        "x",
+        "-3,3"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-76",
+      "vrsta": "enacba",
+      "besedilo": "sqrt(x+6)=x; x in {3}",
+      "zapis": "resi: sqrt(x+6)=x | x | 3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "sqrt(x+6)=x",
+        "x",
+        "3"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-77",
+      "vrsta": "enacba",
+      "besedilo": "sqrt(x+6)=x; x in {-2,3}",
+      "zapis": "resi: sqrt(x+6)=x | x | -2,3",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "sqrt(x+6)=x",
+        "x",
+        "-2,3"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-78",
+      "vrsta": "enacba",
+      "besedilo": "ln(x)-ln(x)=0; x in R",
+      "zapis": "resi: ln(x)-ln(x)=0 | x | all",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "ln(x)-ln(x)=0",
+        "x",
+        "all"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-79",
+      "vrsta": "neenacba",
+      "besedilo": "1/(x-3)>0; x in (3,oo)",
+      "zapis": "neenacba: 1/(x-3)>0 | x | (3,oo)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "1/(x-3)>0",
+        "x",
+        "(3,oo)"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-80",
+      "vrsta": "neenacba",
+      "besedilo": "1/(x-3)>0; x in [3,oo)",
+      "zapis": "neenacba: 1/(x-3)>0 | x | [3,oo)",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "ineq",
+      "args": [
+        "1/(x-3)>0",
+        "x",
+        "[3,oo)"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "domena"
+  },
+  {
+    "claim": {
+      "id": "advanced-81",
+      "vrsta": "enacba",
+      "besedilo": "cos(x)=1/2; x in {1/3*pi+2*k*pi,-1/3*pi+2*k*pi}; k in Z",
+      "zapis": "resi: cos(x)=1/2 | x | 1/3*pi+2*k*pi,-1/3*pi+2*k*pi",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "cos(x)=1/2",
+        "x",
+        "1/3*pi+2*k*pi,-1/3*pi+2*k*pi"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "trigonometrija"
+  },
+  {
+    "claim": {
+      "id": "advanced-82",
+      "vrsta": "enacba",
+      "besedilo": "cos(x)=1/2; x in {1/3*pi+2*k*pi}; k in Z",
+      "zapis": "resi: cos(x)=1/2 | x | 1/3*pi+2*k*pi",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "cos(x)=1/2",
+        "x",
+        "1/3*pi+2*k*pi"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "trigonometrija"
+  },
+  {
+    "claim": {
+      "id": "advanced-83",
+      "vrsta": "enacba",
+      "besedilo": "sin(3*x)=0; x in {0*pi+1/3*k*pi}; k in Z",
+      "zapis": "resi: sin(3*x)=0 | x | 0*pi+1/3*k*pi",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "sin(3*x)=0",
+        "x",
+        "0*pi+1/3*k*pi"
+      ]
+    },
+    "truth": "drzi",
+    "topic": "trigonometrija"
+  },
+  {
+    "claim": {
+      "id": "advanced-84",
+      "vrsta": "enacba",
+      "besedilo": "sin(3*x)=0; x in {0*pi+2/3*k*pi}; k in Z",
+      "zapis": "resi: sin(3*x)=0 | x | 0*pi+2/3*k*pi",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [],
+      "dokaz": null
+    },
+    "cas": {
+      "op": "solve",
+      "args": [
+        "sin(3*x)=0",
+        "x",
+        "0*pi+2/3*k*pi"
+      ]
+    },
+    "truth": "ne_drzi",
+    "topic": "trigonometrija"
+  }
+]

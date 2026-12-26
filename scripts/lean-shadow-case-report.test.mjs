@@ -1,0 +1,6 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {makeCase,validateCases} from "./lean-shadow-case-report.mjs";
+const row={claim:{id:"advanced-1"},topic:"trigonometrija",truth:"drzi",casMode:"numeric",casVerdict:"ne_drzi",casReason:"synthetic",casOp:"solve",casInputNormalized:false};
+test("raw wrong numerical verdict is not exact evidence",()=>{const r=makeCase(row,{diagnostika:"drzi",primerjava:"ni_primerljivo"});assert.equal(r.casRaw,"incorrect");assert.equal(r.casExact,"excluded");assert.equal(r.shadow,"correct");});
+test("all per-case counters reproduce aggregates",()=>{const cases=Array.from({length:84},(_,i)=>makeCase({...row,claim:{id:"advanced-"+(i+1)}},{diagnostika:"drzi",primerjava:"ni_primerljivo"}));const b={total:84,shadowCorrect:84,shadowIncorrect:0,shadowAbstained:0,casCorrect:0,casIncorrect:84,casUndecided:0};const args=[{trigonometrija:b},{numeric:b},{agreement:0,disagreement:0,incomparable:84}];validateCases(cases,...args);assert.throws(()=>validateCases(cases.map((c,i)=>i===0?{...c,casExact:"incorrect"}:c),...args));assert.throws(()=>validateCases(cases.map((c,i)=>i===1?{...c,id:"advanced-1"}:c),...args));assert.throws(()=>validateCases(cases,...args.slice(0,2),{agreement:84,disagreement:0,incomparable:0}));});

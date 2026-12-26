@@ -1,0 +1,922 @@
+[
+  {
+    "claim": {
+      "id": "conflict-1-false",
+      "vrsta": "racun",
+      "besedilo": "5/6+7/8=82/48",
+      "zapis": "vrednost: 5/6+7/8 | 82/48",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-1-true",
+      "vrsta": "racun",
+      "besedilo": "5/6+7/8=83/48",
+      "zapis": "vrednost: 5/6+7/8 | 83/48",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-2-false",
+      "vrsta": "racun",
+      "besedilo": "6/7+8/9=110/63",
+      "zapis": "vrednost: 6/7+8/9 | 110/63",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-2-true",
+      "vrsta": "racun",
+      "besedilo": "6/7+8/9=111/63",
+      "zapis": "vrednost: 6/7+8/9 | 111/63",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-3-false",
+      "vrsta": "racun",
+      "besedilo": "7/8+9/10=142/80",
+      "zapis": "vrednost: 7/8+9/10 | 142/80",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-3-true",
+      "vrsta": "racun",
+      "besedilo": "7/8+9/10=143/80",
+      "zapis": "vrednost: 7/8+9/10 | 143/80",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-4-false",
+      "vrsta": "racun",
+      "besedilo": "8/9+10/11=178/99",
+      "zapis": "vrednost: 8/9+10/11 | 178/99",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-4-true",
+      "vrsta": "racun",
+      "besedilo": "8/9+10/11=179/99",
+      "zapis": "vrednost: 8/9+10/11 | 179/99",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-5-false",
+      "vrsta": "racun",
+      "besedilo": "9/10+11/12=218/120",
+      "zapis": "vrednost: 9/10+11/12 | 218/120",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-5-true",
+      "vrsta": "racun",
+      "besedilo": "9/10+11/12=219/120",
+      "zapis": "vrednost: 9/10+11/12 | 219/120",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-6-false",
+      "vrsta": "racun",
+      "besedilo": "10/11+12/13=262/143",
+      "zapis": "vrednost: 10/11+12/13 | 262/143",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-6-true",
+      "vrsta": "racun",
+      "besedilo": "10/11+12/13=263/143",
+      "zapis": "vrednost: 10/11+12/13 | 263/143",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-7-false",
+      "vrsta": "racun",
+      "besedilo": "11/12+13/14=310/168",
+      "zapis": "vrednost: 11/12+13/14 | 310/168",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-7-true",
+      "vrsta": "racun",
+      "besedilo": "11/12+13/14=311/168",
+      "zapis": "vrednost: 11/12+13/14 | 311/168",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-8-false",
+      "vrsta": "racun",
+      "besedilo": "12/13+14/15=362/195",
+      "zapis": "vrednost: 12/13+14/15 | 362/195",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-8-true",
+      "vrsta": "racun",
+      "besedilo": "12/13+14/15=363/195",
+      "zapis": "vrednost: 12/13+14/15 | 363/195",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-9-false",
+      "vrsta": "racun",
+      "besedilo": "13/14+15/16=418/224",
+      "zapis": "vrednost: 13/14+15/16 | 418/224",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-9-true",
+      "vrsta": "racun",
+      "besedilo": "13/14+15/16=419/224",
+      "zapis": "vrednost: 13/14+15/16 | 419/224",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-10-false",
+      "vrsta": "racun",
+      "besedilo": "14/15+16/17=478/255",
+      "zapis": "vrednost: 14/15+16/17 | 478/255",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-10-true",
+      "vrsta": "racun",
+      "besedilo": "14/15+16/17=479/255",
+      "zapis": "vrednost: 14/15+16/17 | 479/255",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-11-false",
+      "vrsta": "racun",
+      "besedilo": "15/16+17/18=542/288",
+      "zapis": "vrednost: 15/16+17/18 | 542/288",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-11-true",
+      "vrsta": "racun",
+      "besedilo": "15/16+17/18=543/288",
+      "zapis": "vrednost: 15/16+17/18 | 543/288",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-12-false",
+      "vrsta": "racun",
+      "besedilo": "16/17+18/19=610/323",
+      "zapis": "vrednost: 16/17+18/19 | 610/323",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-12-true",
+      "vrsta": "racun",
+      "besedilo": "16/17+18/19=611/323",
+      "zapis": "vrednost: 16/17+18/19 | 611/323",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-13-false",
+      "vrsta": "racun",
+      "besedilo": "17/18+19/20=682/360",
+      "zapis": "vrednost: 17/18+19/20 | 682/360",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-13-true",
+      "vrsta": "racun",
+      "besedilo": "17/18+19/20=683/360",
+      "zapis": "vrednost: 17/18+19/20 | 683/360",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-14-false",
+      "vrsta": "racun",
+      "besedilo": "18/19+20/21=758/399",
+      "zapis": "vrednost: 18/19+20/21 | 758/399",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-14-true",
+      "vrsta": "racun",
+      "besedilo": "18/19+20/21=759/399",
+      "zapis": "vrednost: 18/19+20/21 | 759/399",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-15-false",
+      "vrsta": "racun",
+      "besedilo": "19/20+21/22=838/440",
+      "zapis": "vrednost: 19/20+21/22 | 838/440",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-15-true",
+      "vrsta": "racun",
+      "besedilo": "19/20+21/22=839/440",
+      "zapis": "vrednost: 19/20+21/22 | 839/440",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-16-false",
+      "vrsta": "racun",
+      "besedilo": "20/21+22/23=922/483",
+      "zapis": "vrednost: 20/21+22/23 | 922/483",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-16-true",
+      "vrsta": "racun",
+      "besedilo": "20/21+22/23=923/483",
+      "zapis": "vrednost: 20/21+22/23 | 923/483",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-17-false",
+      "vrsta": "racun",
+      "besedilo": "21/22+23/24=1010/528",
+      "zapis": "vrednost: 21/22+23/24 | 1010/528",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-17-true",
+      "vrsta": "racun",
+      "besedilo": "21/22+23/24=1011/528",
+      "zapis": "vrednost: 21/22+23/24 | 1011/528",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-18-false",
+      "vrsta": "racun",
+      "besedilo": "22/23+24/25=1102/575",
+      "zapis": "vrednost: 22/23+24/25 | 1102/575",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-18-true",
+      "vrsta": "racun",
+      "besedilo": "22/23+24/25=1103/575",
+      "zapis": "vrednost: 22/23+24/25 | 1103/575",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-19-false",
+      "vrsta": "racun",
+      "besedilo": "23/24+25/26=1198/624",
+      "zapis": "vrednost: 23/24+25/26 | 1198/624",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-19-true",
+      "vrsta": "racun",
+      "besedilo": "23/24+25/26=1199/624",
+      "zapis": "vrednost: 23/24+25/26 | 1199/624",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-20-false",
+      "vrsta": "racun",
+      "besedilo": "24/25+26/27=1298/675",
+      "zapis": "vrednost: 24/25+26/27 | 1298/675",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": false,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "drzi"
+  },
+  {
+    "claim": {
+      "id": "conflict-20-true",
+      "vrsta": "racun",
+      "besedilo": "24/25+26/27=1299/675",
+      "zapis": "vrednost: 24/25+26/27 | 1299/675",
+      "predpostavke": [],
+      "obmocje": "",
+      "enote": "",
+      "prejsnji": null,
+      "pravilo": "",
+      "dokazi": [
+        {
+          "motor": "aritmetika",
+          "holds": true,
+          "how": "exact",
+          "complete": "na"
+        }
+      ],
+      "dokaz": null
+    },
+    "truth": "ne_drzi"
+  }
+]

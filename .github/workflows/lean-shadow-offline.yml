@@ -1,0 +1,119 @@
+name: Lean shadow offline integration
+on:
+  push:
+    branches: [chatgpt/lean-jedro-integracija-rev]
+    paths:
+      - 'scripts/lean-shadow-*.mjs'
+      - 'scripts/lean-shadow-*.py'
+      - 'scripts/fixtures/lean-shadow-*.json'
+      - '.github/workflows/lean-shadow-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          ref: c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          path: core-checkout
+          persist-credentials: false
+      - run: node --test scripts/lean-shadow-metrics.test.mjs scripts/lean-shadow-interval.test.mjs scripts/lean-shadow-input.test.mjs scripts/lean-shadow-display.test.mjs scripts/lean-shadow-holdout.test.mjs scripts/lean-shadow-case-report.test.mjs
+      - run: node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 scripts/fixtures/lean-shadow-smoke.json
+
+      - run: node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 scripts/fixtures/lean-shadow-comparison.json
+      - name: Require detection of deliberately inverted baseline verdicts
+        run: |
+          result="$(mktemp)"
+          trap 'rm -f "$result"' EXIT
+          rc=0
+          node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 scripts/fixtures/lean-shadow-conflict.json > "$result" || rc=$?
+          cat "$result"
+          test "$rc" -eq 1
+          node --input-type=module - "$result" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { coreSha, metrics, abstentionReasons } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.equal(coreSha, 'c603f6ec9f64ca36e5daec253792cb61c0d9bb67');
+          assert.deepEqual(metrics, {total:40,decided:40,abstained:0,agreement:0,disagreement:40,incomparable:0,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:0,labelledTotal:40,unlabelledTotal:0,unlabelledAbstained:0});
+          assert.deepEqual(abstentionReasons, {});
+          console.log('All 40 deliberately inverted verdicts detected; no false shadow verdict.');
+          JS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/lean-shadow-supervisor-test.py
+      - run: python3 -m pip install sympy==1.14.0
+      - run: python3 scripts/lean-shadow-periodic-test.py
+      - name: Compare actual symbolic CAS verdicts
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/lean-shadow-cas.mjs core-checkout scripts/fixtures/lean-shadow-comparison.json "$work/measured.json"
+          node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 "$work/measured.json" > "$work/result.json"
+          cat "$work/result.json"
+          node --input-type=module - "$work/result.json" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { metrics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.deepEqual(metrics, {total:80,decided:40,abstained:40,agreement:40,disagreement:0,incomparable:40,invalid:0,correct:40,incorrect:0,unlabelled:0,labelledAbstained:40,labelledTotal:80,unlabelledTotal:0,unlabelledAbstained:0});
+          JS
+      - name: Measure advanced symbolic CAS and shadow verdicts
+        run: |
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/lean-shadow-cas.mjs core-checkout scripts/fixtures/lean-shadow-advanced.json "$work/measured.json"
+          rc=0
+          node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 "$work/measured.json" > "$work/result.json" || rc=$?
+          cat "$work/result.json"
+          node --input-type=module - "$work/result.json" "$rc" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { metrics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.equal(metrics.total,84);
+          assert.ok(metrics.decided>=83, 'regression: baseline coverage 83/84');
+          assert.equal(metrics.invalid,0);
+          assert.equal(metrics.incorrect,0);
+          assert.equal(metrics.decided+metrics.abstained,84);
+          assert.equal(metrics.correct,metrics.decided);
+          assert.equal(metrics.agreement+metrics.disagreement+metrics.incomparable,84);
+          assert.equal(Number(process.argv[3]),metrics.disagreement?1:0);
+          JS
+      - name: Compare interval-normalized CAS separately from original baseline
+        run: |
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          node scripts/lean-shadow-cas.mjs core-checkout scripts/fixtures/lean-shadow-advanced.json "$work/measured.json" --normalize-intervals
+          rc=0
+          node scripts/lean-shadow-bounded.mjs core-checkout c603f6ec9f64ca36e5daec253792cb61c0d9bb67 "$work/measured.json" > "$work/result.json" || rc=$?
+          cat "$work/result.json"
+          node --input-type=module - "$work/result.json" "$rc" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const { metrics, advancedDiagnostics } = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          assert.equal(metrics.total,84);
+          assert.equal(metrics.invalid,0);
+          assert.equal(metrics.incorrect,0);
+          assert.ok(metrics.decided>=83);
+          assert.equal(advancedDiagnostics.byTopic.neenacbe.casCorrect,16);
+          assert.equal(Number(process.argv[3]),metrics.disagreement?1:0);
+          JS
+      - name: Run 300 development cases (not independent holdout)
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          timeout 45s node --max-old-space-size=256 scripts/lean-shadow-development.mjs core-checkout scripts/fixtures/lean-shadow-development.json scripts/fixtures/lean-shadow-development-extra.json
+      - name: Measure real core in isolated cgroup (cold process per claim)
+        run: |
+          docker run --rm --network none --memory 256m --memory-swap 256m --cpus 1 --pids-limit 64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -v "$PWD:/work:ro" -w /work node:22-bookworm sh -ec 'python3 scripts/lean-shadow-core-bench.py core-checkout'
+      - name: Measure 300 development claims under the same isolated limit
+        run: |
+          test "$(git -C core-checkout rev-parse HEAD)" = c603f6ec9f64ca36e5daec253792cb61c0d9bb67
+          docker run --rm --network none --memory 256m --memory-swap 256m --cpus 1 --pids-limit 64 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m -v "$PWD:/work:ro" -w /work node:22-bookworm sh -ec 'python3 scripts/lean-shadow-core-bench.py core-checkout development'
