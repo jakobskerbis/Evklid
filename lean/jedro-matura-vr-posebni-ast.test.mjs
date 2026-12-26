@@ -60,6 +60,10 @@ function testPosebne(){
  check("racionalna regresija",O("eq",O("div",X,X),N(1)),hole(k(0)),"drzi");
  check("racionalna regresija",O("eq",O("pow",X,N(2)),N(1)),[point(k(-1)),point(k(1))],"drzi");
  check("racionalna regresija",O("eq",O("pow",N(-2),N(2)),N(4)),all,"drzi");
+ check("korenska domena",O("eq",O("sqrt",X),O("sqrt",X)),[iv(k(0),null,true,false)],"drzi");
+ check("korenska domena",O("eq",O("sqrt",X),O("sqrt",X)),[],"ne_drzi");
+ check("korenska domena",O("eq",O("sqrt",X),O("sqrt",X)),all,"ne_drzi");
+ check("korenska domena",O("eq",O("sqrt",X),O("sqrt",X)),[iv(k(0),null)],"ne_drzi");
  for(const t of [
   O("eq",O("log",N(1),X),N(2)),
   O("eq",O("log",N(-2),X),N(2)),
@@ -72,7 +76,6 @@ function testPosebne(){
   O("eq",O("pow",N(-2),X),N(4)),
   O("eq",O("sqrt",O("div",X,X)),N(1)),
   O("eq",O("sqrt",X),O("pow",X,N(2))),
-  O("eq",O("sqrt",X),O("sqrt",X)),
   O("eq",O("sqrt",O("pow",X,N(3))),N(0))
  ])check("nepodprto",t,[],"brez_sodbe");
  check("nepodprto",O("eq",O("log",N(2),X),N(1)),[point(k(2))],"brez_sodbe",{izlocitve:[]});
