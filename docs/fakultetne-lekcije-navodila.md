@@ -110,3 +110,6 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 - After hamiltonov-formalizem: Hamilton-Jacobi, action-angle variables, perturbations; the variational principle (WMEH2/hamiltonov-princip).
 - After maxwellove-enacbe: radiation (retarded potentials, dipole, antennas), relativistic form of the field, waveguides, dispersion, momentum and stress tensor of the field, higher multipoles.
 - After the KVANT introduction: potential step, finite well, probability current, derivation of barrier transmission, coherent states; rotation and rotation-vibration spectra of molecules.
+- MODERNA1/vodikov-atom-in-kvantna-stevila (formalism is in KVANT): orbital shapes, spectral series and level diagram, history of the Bohr model, descriptive use of quantum numbers.
+- MODERNA1/spin-in-vecelektronski-atomi: screening, configurations, periodic system, Hund's rules, terms, spin-orbit coupling, Zeeman effect.
+- NFIZPRAK5/jedrska-magnetna-resonanca: T₁, T₂, echo, chemical shift. KVANT/perturbacijska-teorija: fine and hyperfine structure, exchange energy.

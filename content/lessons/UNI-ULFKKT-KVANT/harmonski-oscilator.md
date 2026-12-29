@@ -209,6 +209,12 @@ $$G(v) = \tilde\nu_e\left(v + \tfrac{1}{2}\right) - \tilde\nu_ex_e\left(v + \tfr
 
 Harmonski približek je dober za najnižje stanje in prvi prehod, slab pa blizu razpada vezi. Če je v minimumu $V'' = 0$, ga ni mogoče uporabiti niti za majhne odmike.
 
+V skici sta oba približka za vodikov klorid. Najprej pri paraboli napovej, kaj se premakne, ko vodik zamenjaš z devterijem, nato parabolo zamenjaj z Morsejevo krivuljo. Na koncu primerjaj še zamenjavo klora $\mathrm{^{35}Cl}$ s $\mathrm{^{37}Cl}$: zakaj je premik tako majhen?
+
+:::skica ista-krivulja/izotop
+opis: Interaktivna skica. Potencialna energija vezi v vodikovem kloridu z nihajnimi nivoji in infrardečo črto. Učenec napove, kaj se spremeni, ko vodik zamenja z devterijem. Parabola ostane ista, najnižji nivo se zniža s 1495 na 1072, črta se premakne z 2990 na 2144 recipročnih centimetrov. Pri Morsejevi krivulji z globino 42 981 je črta H-35-Cl pri 2886, črta D-35-Cl pri 2091; energija za razcep iz najnižjega nivoja je 41 499 oziroma 41 916. Pri zamenjavi klora 35 s klorom 37 se črta premakne le za približno 2.
+:::
+
 ## Rešeni primeri
 
 V primerih so $\hbar = 1{,}05457 \cdot 10^{-34}\,\mathrm{J\,s}$, $c = 2{,}99792 \cdot 10^{10}\,\mathrm{cm/s}$, atomska enota mase $u = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$ in $1\,\mathrm{eV}$ ustreza $8065{,}54\,\mathrm{cm^{-1}}$.

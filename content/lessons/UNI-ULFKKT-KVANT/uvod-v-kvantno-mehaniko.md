@@ -17,6 +17,12 @@ Z istim računom načrtujejo plasti v polprevodniških laserjih, z njegovim nada
 
 Dve dejstvi že poznaš. Pri **fotoefektu** svetloba energijo oddaja v obrokih $h\nu$. Delcu z gibalno količino $p$ pa pripada **de Brogliejeva valovna dolžina** $\lambda = h/p$, zato curek elektronov na kristalu tvori uklonsko sliko.
 
+Kaj pa, če elektrone skozi dve reži pošiljamo tako redko, da je v napravi hkrati le eden? Preden prebereš naprej, v skici napovej, kaj bo na zaslonu po enem, po desetih in po tisoč elektronih. Nato eno režo zapri in poglej, kaj se zgodi na prej temnih mestih.
+
+:::skica pika-za-piko/rezi
+opis: Interaktivna skica. Elektroni z valovno dolžino 50 pm gredo posamič skozi dve reži, razmaknjeni za 250 nm, zaslon na razdalji 1,0 m pa beleži zadetke. Učenec napove, kaj bo na zaslonu po 1, 10 in 1000 elektronih. En elektron pusti eno piko, deset elektronov deset pik brez vidnega vzorca, po tisoč elektronih so vidne proge z razmikom 0,20 mm. Nato je ena reža zaprta: prog ni, na prej temnih mestih pa je zadetkov več. Učenec lahko izbira odprti reži in poskus ponovi z drugimi elektroni.
+:::
+
 Kako gre to dvoje skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
 
 Elektron torej ni valovanje v smislu razmazane snovi in tudi ne klasična kroglica, ki ji samo ne poznamo poti. Valovno se obnaša nekaj drugega: količina, ki določa *verjetnost* za piko.
