@@ -102,7 +102,7 @@ Velja tudi obratno: iz prve in četrte enačbe kontinuitetna enačba sledi. Ohra
 :::premisli
 Prevodna kroglica z nabojem stoji sama v slabo prevodni tekočini in se enakomerno na vse strani razelektruje. Tok teče radialno navzven. Kolikšno magnetno polje ustvarja?
 ---
-Nobenega. Zaradi krogelne simetrije bi moral biti $\vec B$ radialen, radialno polje pa bi imelo pretok skozi kroglo, kar prepoveduje $\nabla\cdot\vec B = 0$. Četrta enačba je izpolnjena: polje $E$ zunaj kroglice pada in v tekočini s prevodnostjo $\sigma$ in dielektričnostjo $\varepsilon$ je premikalni tok $\varepsilon\,\partial\vec E/\partial t$ natanko nasproten prevodnemu toku $\sigma\vec E$.
+Nobenega. Zaradi krogelne simetrije bi moral biti $\vec B$ radialen, radialno polje pa bi imelo pretok skozi kroglo, kar prepoveduje $\nabla\cdot\vec B = 0$. Tudi Ampere-Maxwellov zakon je izpolnjen. Kroglica izgublja naboj, zato polje $\vec E$ okoli nje s časom slabi. V tekočini s prevodnostjo $\sigma$ in dielektričnostjo $\varepsilon$ je zato premikalni tok $\varepsilon\,\partial\vec E/\partial t$ natanko nasproten prevodnemu toku $\sigma\vec E$.
 :::
 
 ### Enačbe v snovi
@@ -202,11 +202,11 @@ V snovi s prevodnostjo $\sigma$ četrta enačba vsebuje še $\sigma\vec E$. Za v
 
 $$k^2 = \mu\varepsilon\omega^2 + \mathrm i\mu\sigma\omega$$
 
-Člena sta v razmerju premikalnega in prevodnega toka. V **dobrem prevodniku** je $\sigma \gg \omega\varepsilon$ in $k = (1 + \mathrm i)/\delta$, kjer je
+Člena sta v razmerju premikalnega in prevodnega toka. V **dobrem prevodniku** je $\sigma \gg \omega\varepsilon$, zato prvi člen zanemarimo. Ker je $\sqrt{\mathrm i} = (1 + \mathrm i)/\sqrt2$, sledi $k = (1 + \mathrm i)/\delta$, kjer je
 
 $$\delta = \sqrt{\frac{2}{\mu\sigma\omega}}$$
 
-**Vdorna globina** $\delta$ je razdalja, na kateri amplituda pade na $1/\mathrm e$. $\vec E$ prehiteva $\vec H$ za $45^\circ$, razmerje amplitud pa je $\sqrt2R_s$ s **površinsko upornostjo** $R_s = 1/(\sigma\delta)$.
+Val vsebuje faktor $\mathrm e^{-z/\delta}$. **Vdorna globina** $\delta$ je torej razdalja, na kateri amplituda pade na $1/\mathrm e$. $\vec E$ prehiteva $\vec H$ za $45^\circ$, razmerje amplitud pa je $\sqrt2R_s$ s **površinsko upornostjo** $R_s = 1/(\sigma\delta)$.
 
 | Snov | Frekvenca | $\delta$ |
 |---|---|---|
@@ -273,7 +273,7 @@ $j_D = \varepsilon_0\,\dfrac{\Delta E}{\Delta t}$, $\quad I = j_DS$, $\quad \Del
 2. Gostota premikalnega toka: $8{,}8542 \cdot 10^{-12} \cdot 2{,}0 \cdot 10^7 \approx 1{,}77 \cdot 10^{-4}$ (v $\mathrm{A/m^2}$).
 3. V zraku teče le premikalni tok, v kovini le prevodni. Vsota obeh nima izvirov, zato je tok v dovodu $I = 1{,}77 \cdot 10^{-4} \cdot 0{,}25 \approx 4{,}4 \cdot 10^{-5}$ (v $\mathrm A$).
 4. Naboj je $\Delta Q = 4{,}43 \cdot 10^{-5} \cdot 3{,}0 \cdot 10^{-4} \approx 1{,}3 \cdot 10^{-8}$ (v $\mathrm{A\,s}$). Enako da robni pogoj: $\sigma_q = \varepsilon_0E$ na površini prevodnika.
-5. Odgovor: $j_D \approx 0{,}18\,\mathrm{mA/m^2}$, merilnik pokaže $44\,\mathrm{\mu A}$, steče $13\,\mathrm{nAs}$. Tako ploščate antene res zaznavajo spremembe polja ob strelah, čeprav se plošče ne dotakne noben naboj iz oblaka.
+5. Odgovor: $j_D \approx 0{,}18\,\mathrm{mA/m^2}$, merilnik pokaže $44\,\mathrm{\mu A}$, steče $13\,\mathrm{nAs}$. S takimi ploščatimi antenami res zaznavajo spremembe polja ob strelah, čeprav se plošče ne dotakne noben naboj iz oblaka.
 
 ### Primer 2: signal navigacijskega satelita
 
@@ -317,12 +317,12 @@ $H(s) = \dfrac{s}{2}\left(\sigma E + \varepsilon\dfrac{\partial E}{\partial t}\r
 5. (b) $\vec E$ kaže vzdolž osi, $\vec H$ obkroža os, zato je $\vec S$ **radialen**. Energija ne priteka skozi plošči, ampak skozi plašč. Tok skozi plašč navznoter je $E\,H(R)\cdot2\pi Rd$.
 6. Vstavimo $H(R)$: moč je $\pi R^2d\left(\sigma E^2 + \varepsilon E\dfrac{\partial E}{\partial t}\right)$. Prvi člen je Joulova moč v prostornini $\pi R^2d$, drugi pa $\dfrac{\mathrm d}{\mathrm dt}\left(\frac{1}{2}\varepsilon E^2\cdot\pi R^2d\right)$. To je Poyntingov izrek brez magnetne energije.
 7. V povprečju po nihaju drugi člen izgine. Vstopa $\frac{1}{2} \cdot 2{,}0 \cdot 22{,}62 \approx 22{,}6$ (v $\mathrm{mW}$) in vse se spremeni v toploto.
-8. (c) Največja električna energija je $\frac{1}{2}\varepsilon E_0^2\pi R^2d \approx 2{,}00 \cdot 10^{-10}\,\mathrm J$. Ker je $H \propto s$, je največja magnetna $\dfrac{\mu_0I_0^2d}{16\pi} \approx 8{,}4 \cdot 10^{-14}\,\mathrm J$, kjer je $I_0 = 25{,}9\,\mathrm{mA}$.
+8. (c) Največja električna energija je $\frac{1}{2}\varepsilon E_0^2\pi R^2d \approx 2{,}00 \cdot 10^{-10}\,\mathrm J$. Med ploščama je $H = I_0s/(2\pi R^2)$; integral gostote $\frac{1}{2}\mu_0H^2$ po prostornini da največjo magnetno energijo $\dfrac{\mu_0I_0^2d}{16\pi} \approx 8{,}4 \cdot 10^{-14}\,\mathrm J$, kjer je $I_0 = 25{,}9\,\mathrm{mA}$.
 9. Odgovor: skozi plašč priteka povprečno $22{,}6\,\mathrm{mW}$, kolikor znaša Joulova moč. Magnetna energija je približno $4 \cdot 10^{-4}$ električne, zato kvazistatični račun zadošča. Vlaga vpliva predvsem na premikalni tok, slanost pa na prevodnega.
 
 ### Primer 4 – zdaj ti: zveza pod morjem
 
-Tipalo na morskem dnu, $100\,\mathrm m$ pod gladino, naj prejme radijski signal. Amplituda sme v vodi pasti na največ stotino vrednosti tik pod gladino. Kolikšna je najvišja dovoljena frekvenca? Vzemi $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$, $\mu = \mu_0$, in preveri, ali je voda pri tej frekvenci dober prevodnik.
+Tipalo na morskem dnu, $100\,\mathrm m$ pod gladino, naj prejme radijski signal. Amplituda pri tipalu mora biti vsaj stotina vrednosti tik pod gladino. Kolikšna je najvišja dovoljena frekvenca? Vzemi $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$, $\mu = \mu_0$, in preveri, ali je voda pri tej frekvenci dober prevodnik.
 
 **Podatki:** globina $h = 100\,\mathrm m$, dovoljeno razmerje amplitud $1/100$, $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$
 **Iščemo:** najvišja frekvenca $\nu$, razmerje $\omega\varepsilon/\sigma$
@@ -338,7 +338,7 @@ $\dfrac{E(h)}{E(0)} = \mathrm e^{-h/\delta}$, $\quad \nu = \dfrac{1}{\pi\mu_0\si
 3. Naprej sam: izračunaj frekvenco, nato preveri pogoj.
 
 :::premisli
-Amplituda radijskega vala sme v morski vodi ($\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$) na $100\,\mathrm m$ pasti na stotino. Kolikšna je najvišja frekvenca in ali je voda pri njej dober prevodnik?
+Radijski val potuje skozi $100\,\mathrm m$ morske vode ($\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$, $\mu = \mu_0$). Na koncu poti mora biti njegova amplituda vsaj stotina začetne. Kolikšna je najvišja dovoljena frekvenca in ali je voda pri njej dober prevodnik?
 ---
 Vdorna globina mora biti vsaj $21{,}71\,\mathrm m$. Iz $\nu = \dfrac{1}{\pi\mu_0\sigma\delta^2}$ sledi $\nu \approx 125\,\mathrm{Hz}$. Razmerje $\omega\varepsilon/\sigma$ je približno $1{,}2 \cdot 10^{-7}$, približek je odličen. Pri tako nizki frekvenci lahko prenesemo le zelo malo podatkov na sekundo, zato pod vodo za hitrejšo zvezo uporabljajo zvok ali kabel.
 :::

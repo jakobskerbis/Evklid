@@ -429,7 +429,7 @@ SKICE.energija = (root) => {
     const prav = krog ? "ven" : "noter";
     if (o.faza === "napoved") s = krog ? "Tok smo obrnili, kondenzator se bo praznil. V katero smer zdaj teče energija?" : "Kondenzator je prazen. V katero smer bo tekla energija, ko vklopimo tok?";
     else if (o.faza === "tece") s = o.pavza ? "Ustavljeno." : krog ? "Kondenzator se prazni …" : "Kondenzator se polni …";
-    else s = `Tvoja napoved: ${SMERI[ugib]}. ${ugib === prav ? "Drži: energija" : "Energija"} ${krog ? "je med praznjenjem tekla" : "teče"} ${SMERI[prav]}, skozi plašč ${krog ? "ven" : "med ploščama"}.`;
+    else s = `Tvoja napoved: ${SMERI[ugib]}. ${ugib === prav ? "Drži: energija" : "Energija"} ${krog ? "je med praznjenjem tekla" : "teče"} ${SMERI[prav]}, skozi plašč ${krog ? "ven" : "v prostor med ploščama"}.`;
     o.stanje(s);
     for (const b of el.querySelectorAll("[data-v]")) b.setAttribute("aria-pressed", b.dataset.v === ugib);
     gumb("pozeni").disabled = !ugib;

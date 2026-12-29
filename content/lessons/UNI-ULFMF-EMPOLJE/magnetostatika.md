@@ -128,7 +128,7 @@ Kos žice sam zase ni stacionarna porazdelitev toka: na koncih se kopiči naboj,
 
 Točka opazovanja naj bo daleč od omejenega toka, $r \gg r'$. Razvijemo $\dfrac{1}{\lvert\vec r - \vec r\,'\rvert} \approx \dfrac{1}{r} + \dfrac{\vec r\cdot\vec r\,'}{r^3}$.
 
-Prvi člen da $\int\vec j\,\mathrm dV'$. Ker je $j_i = \nabla'\cdot(x_i'\,\vec j)$, je ta integral po Gaussovem izreku nič: magnetnega »naboja« ni. Podobno iz $\nabla'\cdot(x_i'x_l'\,\vec j) = x_l'j_i + x_i'j_l$ sledi, da je $\int(x_l'j_i + x_i'j_l)\,\mathrm dV' = 0$. V drugem členu zato ostane le antisimetrični del:
+Prvi člen da $\int\vec j\,\mathrm dV'$. Ker je $j_i = \nabla'\cdot(x_i'\,\vec j)$, je ta integral po Gaussovem izreku nič: magnetnega »naboja« ni. Podobno iz $\nabla'\cdot(x_i'x_l'\,\vec j) = x_l'j_i + x_i'j_l$ sledi, da je $\int(x_l'j_i + x_i'j_l)\,\mathrm dV' = 0$. V drugem členu simetrični del zato odpade. Ostane antisimetrični, ki ga zaradi $(\vec r\,'\times\vec j)\times\vec r = (\vec r\cdot\vec r\,')\,\vec j - (\vec r\cdot\vec j)\,\vec r\,'$ zapišemo z vektorskim produktom:
 
 $$\int(\vec r\cdot\vec r\,')\,\vec j\,\mathrm dV' = \vec m\times\vec r$$
 
@@ -228,7 +228,7 @@ Jekleni krogli z $\mu_r = 300$ in brez trajne magnetizacije zamenjamo jeklo z dr
 Za manj kot odstotek. Pri krogli je $M = 3\frac{\mu_r - 1}{\mu_r + 2}H_0$. Ulomek je v prvem primeru $0{,}990$, v drugem $0{,}999$. Desetkrat bolj dovzetna snov ima približno desetkrat manjši $H$ v notranjosti, $M$ pa ostane skoraj $3H_0$.
 :::
 
-Kaj pa oblika? Kroglo iz istega jekla v mislih preoblikujemo v podolgovat elipsoid z razmerjem osi $5 : 1$ in enako prostornino, polje je vzdolž njegove osi. Najprej napovej odklon $2{,}00\,\mathrm m$ nad središčem in zapelji čoln čez telo. Nato pri isti obliki spreminjaj $\mu_r$, potem pa pri istem $\mu_r$ obliko. Bodi pozoren, pri kateri obliki se zamenjava snovi najbolj pozna, in to razloži s produktom $N\chi$.
+Kaj pa oblika? Kroglo iz jekla z $\mu_r = 300$ v mislih preoblikujemo v podolgovat elipsoid z razmerjem osi $5 : 1$ in enako prostornino, polje je vzdolž njegove osi. Najprej napovej odklon $2{,}00\,\mathrm m$ nad središčem in zapelji čoln čez telo. Nato pri isti obliki spreminjaj $\mu_r$, potem pa pri istem $\mu_r$ obliko. Bodi pozoren, pri kateri obliki se zamenjava snovi najbolj pozna, in to razloži s produktom $N\chi$.
 
 :::skica oblika-in-jeklo/odklon
 opis: Interaktivna skica. Levo je jekleno telo v Zemljinem polju 48,3 mikrotesla s silnicami skozi telo, desno graf odklona, ki ga izmeri magnetometer na čolnu 2 m nad središčem telesa. Učenec izbere obliko od plošče 1 : 5 prek krogle do palice 5 : 1 z enako prostornino in relativno permeabilnost od 30 do 3000, napove odklon in zapelje čoln. Krogla da pri 300 odklon 40,3 nT, pri 3000 pa 40,7 nT; palica 5 : 1 da 243 in 256 nT, plošča 1 : 5 obakrat približno 18 nT.
@@ -285,8 +285,8 @@ $M = \dfrac{\chi H_0}{1 + \chi/3} = 3\,\dfrac{\mu_r - 1}{\mu_r + 2}\,H_0$, $\qua
 1. (a) Zunanje polje je $H_0 = B_0/\mu_0 = 48{,}3 \cdot 10^{-6}/(1{,}25664 \cdot 10^{-6}) \approx 38{,}4$ (v $\mathrm{A/m}$).
 2. Krogla je elipsoid z $N = 1/3$, zato je $M = 3 \cdot \frac{299}{302} \cdot 38{,}44 \approx 114{,}2$ (v $\mathrm{A/m}$).
 3. Prostornina je $0{,}01414\,\mathrm{m^3}$, moment $m = 114{,}2 \cdot 0{,}01414 \approx 1{,}61$ (v $\mathrm{A\,m^2}$).
-4. (b) Zunaj krogle je polje natanko dipolno. Na osi je $\Delta B = 2 \cdot 10^{-7} \cdot 1{,}614/2{,}00^3 \approx 4{,}0 \cdot 10^{-8}$ (v $\mathrm T$).
-5. (c) Iz $\Delta B \propto r^{-3}$ sledi $r_{\mathrm{max}} = 2{,}00 \cdot 40{,}35^{1/3} \approx 6{,}9$ (v metrih).
+4. (b) Zunaj krogle je polje natanko dipolno. Na osi je $\Delta B = 2 \cdot 10^{-7} \cdot 1{,}614/2{,}00^3 \approx 4{,}035 \cdot 10^{-8}$ (v $\mathrm T$), torej $40{,}35\,\mathrm{nT}$.
+5. (c) Odklon sme pasti za faktor $40{,}35$, do $1{,}0\,\mathrm{nT}$. Iz $\Delta B \propto r^{-3}$ sledi $r_{\mathrm{max}} = 2{,}00 \cdot 40{,}35^{1/3} \approx 6{,}9$ (v metrih).
 6. Odgovor: moment je $1{,}61\,\mathrm{A\,m^2}$, odklon na $2\,\mathrm m$ je $40\,\mathrm{nT}$, doseg $6{,}9\,\mathrm m$. Za dvakrat večji doseg bi potrebovali osemkrat občutljivejši merilnik. Odklon zavisi od $\mu_r$ le malo, od prostornine pa sorazmerno.
 
 ### Primer 3 (izpitna raven): jekleni oklep podmorskega kabla
@@ -428,7 +428,7 @@ Elektrostatika in magnetostatika imata sorodne enačbe, le da sta izvir in vrtin
 | potencial | $\varphi$ | $\vec A$ |
 | od daleč | $1/r^2$ | $1/r^3$ |
 
-Tretja vrstica velja za omejen vir: prvi člen električnega polja da skupni naboj, če ni nič, magnetnega pa dipol.
+Tretja vrstica velja za omejen vir. Vodilni člen električnega polja da skupni naboj (kadar ni nič), vodilni člen magnetnega pa dipol.
 
 **Reka in vrtinci.** Električno polje je kot voda, ki priteka iz izvirov in ponikne v požiralnikih. Magnetno polje je kot voda, ki jo mešajo vrteče se palice: nikjer je ne nastane več, okoli vsake palice pa kroži. Palica je vodnik, hitrost mešanja tok. Amperov zakon šteje palice znotraj poti.
 
@@ -476,7 +476,7 @@ kjer je $\delta^3$ Diracova funkcija delta. Ta člen ni računska podrobnost: v 
 5. enaki bližnji zanki z nasprotnima momentoma
 > Po vrsti: ne pada, $1/r$, $1/r^2$, $1/r^3$ in $1/r^4$. Vsakič ko se vodilna prispevka odštejeta, se eksponent poveča za ena.
 
-? Trajno namagneteno kroglo nadomestimo z enako močno namagneteno snovjo, torej z enako $\vec M$, a druge oblike: vzamemo dolgo tanko palico, namagneteno vzdolž osi. Kaj se zgodi z $\vec B$ v sredini?
+? Trajno namagneteno kroglo zamenjamo z dolgo tanko palico, ki ima enako magnetizacijo $\vec M$, usmerjeno vzdolž osi palice. Kaj se zgodi z $\vec B$ v sredini?
 - Ostane enak, ker je $\vec M$ enaka.
 ~ $\vec B$ je odvisen tudi od razmagnetilnega polja, to pa od oblike.
 + Poveča se z $\frac{2}{3}\mu_0M$ na približno $\mu_0M$.
