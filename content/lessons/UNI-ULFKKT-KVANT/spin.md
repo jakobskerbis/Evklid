@@ -36,6 +36,12 @@ napis: 10,4; 5,6 | zaslon | sredina
 podnapis: Stern-Gerlachov poskus
 :::
 
+Zgornji curek lahko pošljemo še skozi drug tak magnet, zasukan v drugo smer. Preden prebereš naprej, v skici napovej, kaj pokaže zaporedje $z$, $x$, $z$. Potem zadnjega obrni v smer $-z$ in opazuj, zakaj vmesni magnet prepusti več atomov kot nobeden. Na koncu sestavi svojo verigo.
+
+:::skica veriga-analizatorjev/veriga
+opis: Interaktivna skica. Atomi, izbrani v smeri +z, gredo posamič skozi verigo analizatorjev, ki prepustijo le izid plus vzdolž svoje osi. Učenec pred vsakim poskusom napove izid. V zaporedju z, x, z da zadnji analizator plus pri približno polovici atomov, ki pridejo do njega. Skozi en sam analizator v smeri −z ne pride noben atom, z vmesnim analizatorjem x približno četrtina. Šest analizatorjev v korakih po 30 stopinj prepusti približno 66 odstotkov, osemnajst v korakih po 10 stopinj približno 87. Ob izmerjenem deležu je izračunani. Učenec lahko analizatorje vstavlja, odstranjuje in vrti.
+:::
+
 Napravo, ki curek razdeli po smeri $z$, imenujmo **analizator** $z$. Še več pove zaporedje analizatorjev. Iz prvega vzamemo le zgornji curek in ga pošljemo v naslednjega:
 
 | zaporedje | delež zgoraj na zadnjem |

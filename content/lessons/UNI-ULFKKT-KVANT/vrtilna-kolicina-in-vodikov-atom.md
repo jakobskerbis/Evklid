@@ -177,6 +177,12 @@ Pri vezanem stanju je $E < 0$. Vpeljimo $\kappa = \frac{\sqrt{-2\mu E}}{\hbar}$,
 
 $$\frac{\mathrm d^2u}{\mathrm d\rho^2} = \left[1 - \frac{\rho_0}{\rho} + \frac{l(l + 1)}{\rho^2}\right]u$$
 
+Kaj pa energije med vrednostmi iz tabele? V skici enačbo rešujemo za $l = 0$ od jedra navzven. Pri $\rho_0 = 6$ se rep umiri pri nič. Najprej napovej, kaj naredi, če energijo zgrešimo le malo, v eno in v drugo smer. Nato poišči še drugi dve vrednosti $\rho_0$ med $1{,}5$ in $7$, pri katerih se rep umiri. Pri tem opazuj, kdaj se smer bega obrne in kdaj krivulja dobi novo ničlo.
+
+:::skica rep-krivulje/rep
+opis: Interaktivna skica. Funkcija u za l = 0 v odvisnosti od brezrazsežne razdalje, od 0 do 15, pri izbranem parametru energije. Pri vrednosti 6, ki ustreza energiji −1,51 eV, se rep umiri pri nič. Učenec napove, kaj se zgodi pri 5,9 in 6,1. Pri 5,9 je krivulja do razdalje 5 podobna, nato pobegne navzgor; pri 6,1 pobegne navzdol. Učenec nato z drsnikom išče druge vrednosti. Med 1,5 in 7 se rep umiri le pri 2, 4 in 6, z 0, 1 in 2 ničlama, pri energijah −13,6; −3,40 in −1,51 eV. Ob prehodu čez vsako od njih rep zamenja smer.
+:::
+
 **Izrek.** Energije vezanih stanj so natanko
 
 $$E_n = -\frac{\hbar^2Z^2}{2\mu a^2}\,\frac{1}{n^2}$$
