@@ -5,12 +5,13 @@
 //   themes      – tematska področja s seznamom virov (npr. »Organska kemija«)
 //   courses     – predmet (ključ poti UNI-…) → id-ji tem
 //   courseItems – gradivo, objavljeno prav za ta predmet (npr. skripta fakultete)
+//   topicItems  – viri prav za eno temo (id teme UNI-…/slug): poglavje, posnetek predavanja, zapiski
 // Branje ne stane nič; povezave preveri `node scripts/vsebina/preveri-reference.js`.
 import "../env.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getPath, getProgram, listProgramPaths } from "./curriculum.js";
+import { getPath, getProgram, getTopic, listProgramPaths, sameTopics } from "./curriculum.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REFERENCES_DIR = process.env.EVKLID_REFERENCES || path.join(here, "..", "..", "content", "references");
@@ -19,7 +20,7 @@ export const REF_TYPES = ["ucbenik", "zapiski", "video", "naloge", "tecaj", "pri
 
 // Naloži in združi vse datoteke. Napake v podatkih javi takoj (ob zagonu in v testih).
 export function loadReferences(dir = REFERENCES_DIR) {
-  const data = { themes: {}, courses: {}, courseItems: {}, files: [] };
+  const data = { themes: {}, courses: {}, courseItems: {}, topicItems: {}, files: [] };
   let files = [];
   try {
     files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
@@ -35,6 +36,10 @@ export function loadReferences(dir = REFERENCES_DIR) {
     }
     for (const [k, ids] of Object.entries(d.courses || {})) data.courses[k] = [...new Set([...(data.courses[k] || []), ...ids])];
     for (const [k, items] of Object.entries(d.courseItems || {})) data.courseItems[k] = [...(data.courseItems[k] || []), ...items];
+    for (const [id, items] of Object.entries(d.topicItems || {})) {
+      if (data.topicItems[id]) throw new Error(`reference: viri teme ${id} so v več datotekah (${f})`);
+      data.topicItems[id] = items;
+    }
   }
   return data;
 }
@@ -77,6 +82,23 @@ export function referencesFor(courseKey) {
   return out;
 }
 
+// Viri na koncu fakultetne lekcije: najprej prav za to temo (tudi ko ima ista tema lekcijo pri drugem predmetu),
+// nato viri predmeta, brez podvojenih povezav. Zunaj fakultete null.
+export function topicReferences(topicId) {
+  const t = getTopic(topicId);
+  if (!t?.path.startsWith("UNI-")) return null;
+  const d = data();
+  const seen = new Set();
+  const topic = [];
+  for (const id of [t.id, ...sameTopics(t.id)])
+    for (const it of d.topicItems[id] || []) {
+      if (seen.has(it.url)) continue;
+      seen.add(it.url);
+      topic.push(pick(it, t.name));
+    }
+  return { topic, course: referencesFor(t.path).filter((it) => !seen.has(it.url)) };
+}
+
 // Teme predmeta (za oznako »Področje«).
 export function themesFor(courseKey) {
   const d = data();
@@ -101,7 +123,7 @@ export function programReferences(programId) {
 // Povzetek za preverjanje in README: koliko tem, virov, slovenskih virov.
 export function referenceStats() {
   const d = data();
-  const items = [...Object.values(d.themes).flatMap((t) => t.items), ...Object.values(d.courseItems).flat()];
+  const items = [...Object.values(d.themes).flatMap((t) => t.items), ...Object.values(d.courseItems).flat(), ...Object.values(d.topicItems).flat()];
   const urls = new Set(items.map((i) => i.url));
   return {
     themes: Object.keys(d.themes).length,
@@ -110,6 +132,7 @@ export function referenceStats() {
     slovenian: items.filter((i) => i.lang === "sl").length,
     courses: Object.keys(d.courses).length,
     courseItems: Object.values(d.courseItems).flat().length,
+    topics: Object.keys(d.topicItems).length,
   };
 }
 
@@ -119,5 +142,6 @@ export function allReferenceItems() {
   return [
     ...Object.values(d.themes).flatMap((t) => t.items.map((it) => ({ ...it, where: `tema ${t.id}` }))),
     ...Object.entries(d.courseItems).flatMap(([k, items]) => items.map((it) => ({ ...it, where: `predmet ${k}` }))),
+    ...Object.entries(d.topicItems).flatMap(([id, items]) => items.map((it) => ({ ...it, where: `tema ${id}` }))),
   ];
 }

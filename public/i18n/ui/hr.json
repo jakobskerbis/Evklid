@@ -877,6 +877,7 @@
   "refs.onlySl": "Samo na slovenskom",
   "refs.area": "Područje: {areas}",
   "refs.faculty": "Gradivo fakulteta",
+  "refs.forCourse": "Izvori za cijeli predmet ({count})",
   "refs.license": "Licenca: {license}",
   "refs.showAll": "Prikaži sve ({count})",
   "refs.showLess": "Prikaži manje",

@@ -871,6 +871,7 @@
   "refs.onlySl": "Csak szlovénul",
   "refs.area": "Terület: {areas}",
   "refs.faculty": "Kari anyag",
+  "refs.forCourse": "Források a teljes tantárgyhoz ({count})",
   "refs.license": "Licenc: {license}",
   "refs.showAll": "Összes mutatása ({count})",
   "refs.showLess": "Kevesebb mutatása",
