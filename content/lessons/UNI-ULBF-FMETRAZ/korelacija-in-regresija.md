@@ -370,6 +370,12 @@ Osem smrek ima med premerom in višino korelacijo $0{,}97$. Dodamo deveto, zelo 
 $S_{xy} = 6172 + 68 \cdot 14 - 9 \cdot 36 \cdot 22 = -4$, zato je $r = -4/\sqrt{1824 \cdot 200} \approx -0{,}007$. Ena točka daleč od $\bar x$ lahko premico močno pritegne. Brisanje samo zato, ker točka kvari rezultat, ni dopustno. Preveri zapis in drevo. Če je vrh odlomljen, naša vprašanja pa zadevajo nepoškodovana drevesa, ga lahko izločimo s pravilom, ki velja za vsa drevesa, in to v poročilu navedemo. Sicer poročamo oba izračuna.
 :::
 
+V skici deveto smreko premikaš po razsevnem grafikonu, premica prvotnih osmih pa ostane narisana. Najprej napovej: kaj bi se zgodilo z naklonom in z $r$, če bi bila smreka, visoka $14\,\mathrm{m}$, debela le $32\,\mathrm{cm}$, torej ravno toliko kot povprečna? Nato jo postavi tja in jo pri isti višini počasi vleci proti $68\,\mathrm{cm}$. Primerjaj še, kako se odzove Spearmanov koeficient.
+
+:::skica deveta-smreka/vzvod
+opis: Interaktivna skica. Razsevni grafikon osmih smrek s prvotno premico in deveta smreka, ki jo učenec premika. Na začetku je deveta v povprečni točki, 32 cm in 23 m: premici se ujemata, r je 0,968, naklon 0,423. Pri 32 cm in 14 m se premica le spusti, naklon ostane 0,423, r pade na 0,775. Pri 68 cm in 14 m je premica skoraj vodoravna, r je −0,007, Spearmanov koeficient pa 0,383.
+:::
+
 ## Pogoste napake
 
 - **»$r = 0{,}9$ je strma premica.«** Strmino pove $b_1$, ki je odvisen od enot. Točke tik ob skoraj vodoravni premici imajo lahko $r$ blizu $1$.

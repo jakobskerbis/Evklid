@@ -159,6 +159,12 @@ kjer je $K = K(X, Y)$. Najmanjši je, ko je oklepaj $0$. Ostane $D(Y) - K^2/D(X)
 
 Napaka ni negativna, zato takoj sledi $|\rho| \le 1$. Pri $|\rho| = 1$ je napaka $0$: tedaj je $Y = aX + b$ z verjetnostjo $1$. Pri $\rho = 0$ premica ne pomaga nič; najboljša linearna napoved je kar $E(Y)$. Morda pa pomaga krivulja: če je $X$ standardno normalna in $Y = X^2$, je $\rho = 0$, krivulja $y = x^2$ pa $Y$ napove brez napake. Na rezini je zaradi simetrije $K(X, Y) = 0$ in tudi krivulja ne pomaga, saj je sredina vsake tetive pri $y = 0$. Koordinati sta vseeno odvisni: $x$ določa, kako dolga je tetiva.
 
+Meja $|\rho| \le 1$ velja za vsak par z disperzijama, ne pove pa, ali jo dani robni porazdelitvi sploh lahko dosežeta. V skici sta spet strežnika iz uvoda. Izpad drugega premikaš tako, da vsak še vedno stoji $10\,\%$ časa; spreminja se le, koliko se izpada prekrivata. Najprej napovej: ali $\rho$ doseže $-1$, ko izpada povsem razmakneš? Kaj se med premikanjem zgodi s povprečnim številom izpadlih strežnikov in kaj z disperzijo tega števila? Nato preizkusi obe skrajni legi in opazuj tabelo.
+
+:::skica dva-izpada/prekrivanje
+opis: Interaktivna skica. Prvi strežnik stoji 10 % časa, drugi 10 % ali 30 %; učenec spreminja, koliko časa stojita oba hkrati, robni verjetnosti pa ostaneta enaki. Na začetku sta strežnika neodvisna: oba stojita 1 % časa, ρ je 0, disperzija števila izpadlih je 0,18. Pri prekrivanju 8 % je ρ približno 0,78 in disperzija 0,32. Pri robovih 10 % in 10 % gre ρ od −0,11 do 1, pri 10 % in 30 % od −0,22 do 0,51. Povprečno število izpadlih je ves čas isto.
+:::
+
 ### Dvorazsežna normalna porazdelitev
 
 **Definicija.** Naj bo $\sigma_X, \sigma_Y > 0$, $|\rho| < 1$ in $u = \frac{x - \mu_X}{\sigma_X}$, $v = \frac{y - \mu_Y}{\sigma_Y}$. Vektor $(X, Y)$ je **dvorazsežno normalen**, če ima gostoto
