@@ -4771,6 +4771,22 @@
    "h": "d733159c4bfc",
    "o": "D"
   },
+  "UNI-ULBF-FMETRAZ/korelacija-in-regresija#p0": {
+   "h": "3cac37219327",
+   "o": "D"
+  },
+  "UNI-ULBF-FMETRAZ/korelacija-in-regresija#p1": {
+   "h": "e09d2edca0eb",
+   "o": "D"
+  },
+  "UNI-ULFE-ANSIS/frekvencni-odziv#p0": {
+   "h": "65329d0abbf6",
+   "o": "D"
+  },
+  "UNI-ULFE-ANSIS/frekvencni-odziv#p1": {
+   "h": "023ea9a4bf96",
+   "o": "D"
+  },
   "UNI-ULFE-MAT3/linearne-diferencialne-enacbe-visjega-reda#p0": {
    "h": "815ad1c57b07",
    "o": "I",
@@ -5746,6 +5762,14 @@
    "o": "I",
    "r": "ne poda sistema enačb"
   },
+  "UNI-ULFS-DINAMIKA/majhna-nihanja#p0": {
+   "h": "ad9d5b9a4bf0",
+   "o": "D"
+  },
+  "UNI-ULFS-DINAMIKA/majhna-nihanja#p1": {
+   "h": "c3200d600eaf",
+   "o": "D"
+  },
   "UNI-ULFS-INTFOUR/fourierova-transformacija#p0": {
    "h": "b20511a57d69",
    "o": "D",
@@ -5961,6 +5985,10 @@
   },
   "UNI-UMFNM-NVEKMAT/premice-in-ravnine-v-prostoru#p1": {
    "h": "421b8bce64c5",
+   "o": "D"
+  },
+  "UNI-UMFNM-NVER/slucajni-vektorji#p1": {
+   "h": "7e81aa58d2cd",
    "o": "D"
   },
   "UNI-UMFS-LA/kvadratne-forme#p0": {
