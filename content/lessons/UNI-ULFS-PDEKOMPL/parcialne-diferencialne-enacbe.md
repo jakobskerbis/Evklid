@@ -43,7 +43,7 @@ V ravnini ima toplotna enačba na desni $a\left(\frac{\partial^2u}{\partial x^2}
 
 $$\frac{\partial^2u}{\partial x^2} + \frac{\partial^2u}{\partial y^2} = 0$$
 
-Zadošča ji stacionarna temperatura, električni potencial v praznem prostoru in gladina oziroma tlačna višina pri ustaljenem toku podtalnice v homogeni zemljini. Njene dvakrat zvezno odvedljive rešitve so **harmonične funkcije**.
+Zadošča ji stacionarna temperatura, električni potencial v praznem prostoru in tlačna višina pri ustaljenem toku podtalnice v homogeni zemljini, ki v vse smeri enako prepušča vodo. Njene dvakrat zvezno odvedljive rešitve so **harmonične funkcije**.
 
 ### Red, linearnost in tip
 
@@ -51,7 +51,7 @@ Odvode krajše pišemo z indeksi: $u_t$, $u_{xx}$, $u_{xy}$.
 
 **Definicija.** **Red** enačbe je red najvišjega odvoda. Enačba je **linearna**, če je oblike $\mathcal L u = f$, kjer za operator velja $\mathcal L(\alpha u + \beta v) = \alpha\mathcal Lu + \beta\mathcal Lv$, in **homogena**, če je še $f = 0$. **Klasična rešitev** ima vse odvode, ki nastopajo, zvezne in enačbi zadošča v vsaki točki območja.
 
-Pri homogeni linearni enačbi je vsota rešitev spet rešitev. To je **superpozicija**; na njej stoji vse, kar sledi.
+Pri homogeni linearni enačbi so vsota rešitev in njihovi večkratniki spet rešitve. To je **superpozicija**; na njej stoji vse, kar sledi.
 
 **Definicija.** Enačba $Au_{xx} + 2Bu_{xy} + Cu_{yy} + \dots = 0$, kjer so izpuščeni členi nižjega reda, je v dani točki
 
@@ -80,7 +80,7 @@ Izoliran konec palice pomeni $u_x = 0$, konec v ledeni vodi pa $u = 0\,^\circ\ma
 
 **Definicija (Hadamard).** Naloga je **dobro postavljena**, če (1) rešitev obstaja, (2) je ena sama in (3) je zvezno odvisna od podatkov: majhna napaka podatkov povzroči majhno napako rešitve. Kaj je majhno, pove izbrana mera, na primer največje odstopanje.
 
-Dobro postavljene so pri običajnih zahtevah o gladkosti toplotna enačba z enim začetnim pogojem in enim pogojem na vsakem robu, valovna z dvema začetnima in Laplaceova z Dirichletovim pogojem po vsem robu omejenega območja. Če je po vsem robu predpisan le tok, je rešitev Laplaceove enačbe določena do konstante, skupni tok skozi rob pa mora biti nič.
+Dobro postavljene so pri običajnih zahtevah o gladkosti toplotna enačba z enim začetnim pogojem in enim pogojem na vsakem robu, valovna z dvema začetnima in enim pogojem na vsakem robu ter Laplaceova z Dirichletovim pogojem po vsem robu omejenega območja. Če je po vsem robu predpisan le tok, je rešitev Laplaceove enačbe določena do konstante, skupni tok skozi rob pa mora biti nič.
 
 ### Separacija spremenljivk
 
@@ -114,7 +114,7 @@ $\blacksquare$
 
 **Dokaz (jedro).** Tedaj $\sum|b_n|$ konvergira, zato Weierstrassov kriterij da enakomerno konvergenco za $t \ge 0$. Pri $t \ge t_0 > 0$ členi odvodov dobijo potence $n$, a jih eksponentna funkcija $e^{-a(n\pi/L)^2t_0}$ preglasi. Vrsto smemo členoma odvajati, vsak člen pa enačbi zadošča. $\blacksquare$
 
-Ključ slike je $n^2$ v eksponentu. Drobni detajli profila izginejo hitro, ostane prvi sinus. Pri enotni začetni temperaturi $1$ in robovih na $0$ je videti tako:
+Ključ slike je $n^2$ v eksponentu. Drobni detajli profila izginejo hitro, najdlje vztraja prvi sinus, če je $b_1 \ne 0$. Pri enotni začetni temperaturi $1$ in robovih na $0$ je videti tako:
 
 :::risba graf
 opis: Temperaturni profil plošče, ki ima na začetku povsod temperaturo 1, robova pa 0. Vodoravno je lega x/L od 0 do 1, navpično temperatura. Izbran je čas at/L² = {s}. Pri 0,01 je sredina še ploska in blizu 1, pri 0,05 je na sredini približno 0,77 in profil že podoben sinusu, pri 0,2 približno 0,18.
@@ -154,7 +154,7 @@ $$u(x, t) = \frac{\varphi(x - ct) + \varphi(x + ct)}{2} + \frac{1}{2c}\int_{x-ct
 **Dokaz.** Začetna pogoja sta $G + F_1 = \varphi$ in $c(G' - F_1') = \psi$. Drugega integriramo, $G - F_1 = \frac1c\int_0^x\psi\,\mathrm ds + C$, izrazimo $G$ in $F_1$ ter vstavimo $x \pm ct$. Konstanta $C$ se uniči. Ker je vsaka rešitev vsota $G$ in $F_1$, druge rešitve ni. $\blacksquare$
 
 :::risba graf
-opis: Neomejena struna, ki jo na začetku v obliki zvona dvignemo za 1 in spustimo. Pri premiku ct = {s} sta nastala dva zvona, vsak z višino približno 0,5, eden pri −{s} in drugi pri {s}. Modra polna krivulja je struna, siva črtkana začetna lega.
+opis: Neomejena struna, ki jo na začetku v obliki zvona dvignemo za 1 in spustimo. Prikazan je premik ct = {s}. Od premika približno 2 naprej sta to dva ločena zvona z višino približno 0,5, eden se pomika v levo in drugi v desno; pri manjših premikih se še prekrivata. Modra polna krivulja je struna, siva črtkana začetna lega.
 x: -6 .. 6 | 2 | x
 y: 0 .. 1,2 | 0,2 | odmik
 drsnik: s | 0 .. 4 | 0,25 | 3 | prepotovana razdalja ct
@@ -204,7 +204,7 @@ $u = \displaystyle\sum b_n\sin\frac{n\pi x}{L}\,e^{-a(n\pi/L)^2t}$
 
 ### Primer 2: tlačni udar v dovodni cevi
 
-Po dovodni cevi hidroelektrarne dolžine $L = 600\,\mathrm{m}$ teče voda s hitrostjo $v_0 = 2{,}5\,\mathrm{m/s}$. Turbinski ventil na spodnjem koncu se zapre skoraj v trenutku. Tlačni val v cevi potuje s $c = 1000\,\mathrm{m/s}$, gostota vode je $\rho = 1000\,\mathrm{kg/m^3}$. Trenje zanemarimo. Za odstopanje tlaka $p$ od začetnega in hitrost $v$ velja $\rho v_t = -p_x$ in $p_t = -\rho c^2v_x$. Za koliko naraste tlak ob ventilu in po kolikšnem času ga razbremeni odboj od jezera?
+Po dovodni cevi hidroelektrarne dolžine $L = 600\,\mathrm{m}$ teče voda s hitrostjo $v_0 = 2{,}5\,\mathrm{m/s}$. Dolžina in hitrost sta izbrani vrednosti. Turbinski ventil na spodnjem koncu se zapre skoraj v trenutku. Tlačni val v cevi potuje s $c = 1000\,\mathrm{m/s}$, gostota vode je $\rho = 1000\,\mathrm{kg/m^3}$. Trenje zanemarimo. Za odstopanje tlaka $p$ od začetnega in hitrost $v$ velja $\rho v_t = -p_x$ in $p_t = -\rho c^2v_x$. Za koliko naraste tlak ob ventilu in po kolikšnem času ga razbremeni odboj od jezera?
 
 **Podatki:** $L = 600\,\mathrm{m}$, $v_0 = 2{,}5\,\mathrm{m/s}$, $c = 1000\,\mathrm{m/s}$, $\rho = 1000\,\mathrm{kg/m^3}$
 **Iščemo:** skok tlaka $\Delta p$, čas $t_o$
@@ -223,7 +223,7 @@ $p = G(x + ct)$, $\quad v = v_0 - \dfrac{G(x + ct)}{\rho c}$
 
 ### Primer 3 (izpitna raven): glinena pregrada pod odlagališčem
 
-Pod odlagališčem je nasičena plast gline debeline $L = 0{,}60\,\mathrm{m}$, pod njo neprepustna folija. Izcedna voda na vrhu vzdržuje stalno koncentracijo klorida $C_0$, na začetku ga v glini ni. Voda miruje, klorid se širi le z difuzijo z $D = 5{,}0 \cdot 10^{-10}\,\mathrm{m^2/s}$. Določi koncentracijo $u(x, t)$ in čas, v katerem doseže ob foliji polovico $C_0$.
+Pod odlagališčem je nasičena plast gline debeline $L = 0{,}60\,\mathrm{m}$ (izbrana vrednost), pod njo neprepustna folija. Izcedna voda na vrhu vzdržuje stalno koncentracijo klorida $C_0$, na začetku ga v glini ni. Voda miruje, klorid se širi le z difuzijo z $D = 5{,}0 \cdot 10^{-10}\,\mathrm{m^2/s}$. Določi koncentracijo $u(x, t)$ in čas, v katerem doseže ob foliji polovico $C_0$.
 
 **Podatki:** $L = 0{,}60\,\mathrm{m}$, $D = 5{,}0 \cdot 10^{-10}\,\mathrm{m^2/s}$, $u(0, t) = C_0$, $u_x(L, t) = 0$, $u(x, 0) = 0$
 **Iščemo:** $u(x, t)$, čas $t_{1/2}$
@@ -327,7 +327,7 @@ Dolg betonski nosilec ima pravokoten presek $0 \le x \le L$, $0 \le y \le H$ s $
 
 ### Naloga 2
 
-Jeklena palica dolžine $L = 2{,}0\,\mathrm{m}$ je pri $x = 0$ vpeta, na prostem koncu jo vlečemo tako, da je v njej natezna napetost $\sigma_0 = 100\,\mathrm{MPa}$. Ob $t = 0$ vlečna sila v trenutku izgine. Vzdolžni odmik $u$ zadošča $u_{tt} = c^2u_{xx}$ s $c = \sqrt{E/\rho}$, $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, napetost je $\sigma = Eu_x$. Dušenje zanemari. (a) Zapiši začetna in robna pogoja. (b) Poišči $u(x, t)$ kot vrsto. (c) Izračunaj nihajni čas in frekvenco. (d) Kdaj se napetost ob vpetju prvič spremeni in kolikšna je takrat?
+Jeklena palica dolžine $L = 2{,}0\,\mathrm{m}$ je pri $x = 0$ vpeta, na prostem koncu jo vlečemo tako, da je v njej natezna napetost $\sigma_0 = 100\,\mathrm{MPa}$ (dolžina in napetost sta izbrani vrednosti). Ob $t = 0$ vlečna sila v trenutku izgine. Vzdolžni odmik $u$ zadošča $u_{tt} = c^2u_{xx}$ s $c = \sqrt{E/\rho}$, $E = 210\,\mathrm{GPa}$, $\rho = 7850\,\mathrm{kg/m^3}$, napetost je $\sigma = Eu_x$. Dušenje zanemari. (a) Zapiši začetna in robna pogoja. (b) Poišči $u(x, t)$ kot vrsto. (c) Izračunaj nihajni čas in frekvenco. (d) Kdaj se napetost ob vpetju prvič spremeni in kolikšna je takrat?
 
 **Rešitev:**
 
@@ -337,7 +337,7 @@ Jeklena palica dolžine $L = 2{,}0\,\mathrm{m}$ je pri $x = 0$ vpeta, na prostem
    $$b_n = \frac{2\epsilon}{L}\int_0^Lx\sin k_nx\,\mathrm dx = \frac{2\epsilon}{L}\,\frac{\sin k_nL}{k_n^2} = \frac{8\epsilon L(-1)^{n+1}}{(2n-1)^2\pi^2}$$
 4. Rešitev:
    $$u = \sum_{n=1}^\infty b_n\sin(k_nx)\cos(ck_nt)$$
-5. (c) $c = \sqrt{210 \cdot 10^9/7850} \approx 5172$ (v $\mathrm{m/s}$). Najdaljši nihajni čas ima $n = 1$: $t_1 = 4L/c = 8{,}0/5172 \approx 1{,}55 \cdot 10^{-3}$ (v $\mathrm{s}$), frekvenca je $646\,\mathrm{Hz}$. Frekvence drugih členov so lihi večkratniki te, zato je gibanje periodično s $t_1$.
+5. (c) $c = \sqrt{210 \cdot 10^9/7850} \approx 5172$ (v $\mathrm{m/s}$). Najdaljši nihajni čas ima $n = 1$: $t_1 = 4L/c = 8{,}0/5172 \approx 1{,}55 \cdot 10^{-3}$ (v $\mathrm{s}$), frekvenca je $647\,\mathrm{Hz}$. Frekvence drugih členov so lihi večkratniki te, zato je gibanje periodično s $t_1$.
 6. (d) Od prostega konca potuje razbremenilni val napetosti $-\sigma_0$ s hitrostjo $c$ in do vpetja pride po $L/c = 2{,}0/5172 \approx 3{,}87 \cdot 10^{-4}$ (v $\mathrm{s}$).
 7. Na vpetju se odmik odbije obrnjen, njegov odvod $u_x$ pa z istim predznakom. Napetost je zato $\sigma_0 - 2\sigma_0 = -\sigma_0$.
 8. Isto da vrsta: $u_x(0, t) = \epsilon\sum\frac{4(-1)^{n+1}}{(2n-1)\pi}\cos ck_nt$ je pravokotni val, ki skače med $\epsilon$ in $-\epsilon$. Ker ima $u_x$ skoke, je to posplošena in ne klasična rešitev.
@@ -392,9 +392,9 @@ Zadnja misel je hkrati računski postopek. Na mreži vsako notranjo vrednost ve�
 
 ## Drugače: Uporaba v stroki
 
-**Energetika in strojništvo.** Pri zagonu parnih turbin je hitrost segrevanja omejena. V debeli steni se temperatura izravnava s časom reda $L^2/a$, prehiter zagon ustvari velike gradiente in toplotne napetosti. Čas zapiranja ventilov na cevovodih določijo iz $2L/c$.
+**Energetika in strojništvo.** Pri zagonu parnih turbin je hitrost segrevanja omejena. V debeli steni se temperatura izravnava s časom reda $L^2/a$, prehiter zagon ustvari velike gradiente in toplotne napetosti. Pri izbiri časa zapiranja ventilov na cevovodih je izhodišče čas $2L/c$.
 
-**Vodarstvo in okolje.** Ustaljen tok podtalnice pod pregrado sledi Laplaceovi enačbi za tlačno višino: vodotesna temeljna plošča je Neumannov rob, dno jezera Dirichletov. Difuzijska enačba z dodanim členom za tok vode opiše oblak onesnaženja v reki.
+**Vodarstvo in okolje.** Ustaljen tok podtalnice pod pregrado v homogeni zemljini sledi Laplaceovi enačbi za tlačno višino: vodotesna temeljna plošča je Neumannov rob, dno jezera Dirichletov. Difuzijska enačba z dodanim členom za tok vode opiše oblak onesnaženja v reki.
 
 **Astrofizika.** Fotoni skozi notranjost Sonca prenašajo energijo podobno kot difuzija, z zelo počasnim uhajanjem. Nihanja površja so lastni načini valovnih enačb v krogli; iz njihovih frekvenc sklepajo o notranjosti.
 
@@ -539,7 +539,7 @@ vrednost: 160/(5*pi)/(2*cosh(5*pi/4)) | 0.2006
 vrednost: -160/(7*pi)/(2*cosh(7*pi/4)) | -0.0298
 vrednost: sqrt(210*10^9/7850) | 5172.2
 vrednost: 8/5172.2*1000 | 1.5467
-vrednost: 5172.2/8 | 646.5
+vrednost: sqrt(210*10^9/7850)/8 | 646.52
 vrednost: 2/5172.2*1000 | 0.38668
 enako: 2*900/1200 | 1.5
 enako: (4+0)/2 | 2

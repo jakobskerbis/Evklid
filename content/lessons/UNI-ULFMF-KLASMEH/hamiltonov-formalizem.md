@@ -29,7 +29,7 @@ $$H(q, p, t) = \sum_jp_j\dot q_j - L$$
 
 pri čemer so na desni **vse hitrosti izražene z impulzi**.
 
-Lokalno zadošča, da determinanta matrike $\frac{\partial^2L}{\partial\dot q_j\,\partial\dot q_k}$ ni nič. Pri mehanskih sistemih, kjer vsako gibanje koordinat premika maso, je ta matrika pozitivno definitna in razrešitev obstaja povsod. V zgornjem zgledu je $H_1 = \frac{1}{2}p^2$ in $H_2 = \frac{1}{2}p^2 - 3p$. Zdaj ju ločimo.
+Lokalno zadošča, da determinanta matrike $\frac{\partial^2L}{\partial\dot q_j\,\partial\dot q_k}$ ni nič. Pri mehanskih sistemih z $L = T - V$, kjer vsako gibanje koordinat premika maso, $V$ pa je v hitrostih kvečjemu linearna, je ta matrika pozitivno definitna in razrešitev obstaja povsod. V zgornjem zgledu je $H_1 = \frac{1}{2}p^2$ in $H_2 = \frac{1}{2}p^2 - 3p$. Zdaj ju ločimo.
 
 Po vrednosti je $H$ kar energijska funkcija $h$. Razlika je v tem, od česa je odvisna, in prav ta razlika odloča pri parcialnih odvodih.
 
@@ -155,7 +155,9 @@ lik: -2,5; -1 -> -0,5; -1 -> 2,5; 1 -> 0,5; 1 | oranžna debelo
 podnapis: Prosti let oblak nagne, ploščina ostane enaka
 :::
 
-Zdaj odgovorimo tehniku. Naj bo gibanje v smeri $x$, tu navpični, neodvisno od drugih dveh in naj imajo vsi protoni enak impulz $p_0$ vzdolž curka. Za majhne kote je prečni impulz $p_x \approx p_0x'$, kjer je $x'$ kot smeri. V najožjem mestu je oblak pokončna elipsa s ploščino $\pi p_0x_mx_m'$. Produkt $x_mx_m'$ je zato v vsakem najožjem mestu enak, $2{,}0 \cdot 5{,}0 = 10$ (v $\mathrm{mm\,mrad}$). Pri $0{,}5\,\mathrm{mm}$ znaša kot $20\,\mathrm{mrad}$. Tehnikova obljuba je nemogoča.
+Zdaj odgovorimo tehniku. Naj bo gibanje v smeri $x$, tu navpični, neodvisno od drugih dveh in naj imajo vsi protoni enak impulz $p_0$ vzdolž curka. Za majhne kote je prečni impulz $p_x \approx p_0x'$, kjer je $x'$ kot smeri. V najožjem mestu naj bo oblak pokončna elipsa s ploščino $\pi p_0x_mx_m'$. Običajne leče odklanjajo sorazmerno z odmikom in elipso preslikajo v elipso. Produkt $x_mx_m'$ je zato v vsakem najožjem mestu enak, $2{,}0 \cdot 5{,}0 = 10$ (v $\mathrm{mm\,mrad}$). Pri $0{,}5\,\mathrm{mm}$ znaša kot $20\,\mathrm{mrad}$.
+
+Kaj pa drugačni magneti, ki elipso popačijo? Obljubljeni oblak bi moral ležati v pravokotniku z $\lvert x\rvert \le 0{,}5\,\mathrm{mm}$ in $\lvert x'\rvert \le 5{,}0\,\mathrm{mrad}$. Ta ima ploščino $1{,}0 \cdot 10 = 10$, oblak pa $10\pi \approx 31$ (oboje v $\mathrm{mm\,mrad}$). Tehnikova obljuba je nemogoča pri vsaki postavitvi.
 
 :::premisli
 Zaslonka z luknjico $\pm 0{,}5\,\mathrm{mm}$ prepusti ozek curek, kot pa se skoznjo skoraj ne poveča. Ali je zaslonka prekršila Liouvillov izrek?
@@ -236,9 +238,9 @@ $H = \dfrac{p_x^2 + (p_y - eBx)^2}{2m}$
 2. Vpeljemo stalno število $x_0 = p_y/(eB)$ in $\omega_c = \lvert e\rvert B/m$. Tedaj je
    $$H = \frac{p_x^2}{2m} + \tfrac{1}{2}m\omega_c^2(x - x_0)^2$$
 3. To je Hamiltonova funkcija harmoničnega nihala okoli $x_0$. Kroženje se je prevedlo na nihanje v eni smeri, $x_0$ je koordinata središča kroga.
-4. Kotna hitrost je $\omega_c = \dfrac{1{,}602 \cdot 10^{-19} \cdot 1{,}2}{1{,}6744 \cdot 10^{-27}} \approx 1{,}148 \cdot 10^8$ (v $\mathrm{s^{-1}}$), frekvenca $\nu = \omega_c/(2\pi) \approx 18{,}3\,\mathrm{MHz}$. Od energije ni odvisna.
+4. Kotna hitrost je $\omega_c = \dfrac{1{,}602 \cdot 10^{-19} \cdot 1{,}2}{1{,}6744 \cdot 10^{-27}} \approx 1{,}148 \cdot 10^8$ (v $\mathrm{s^{-1}}$), frekvenca $\nu = \omega_c/(2\pi) \approx 18{,}3\,\mathrm{MHz}$. V nerelativističnem približku od energije ni odvisna.
 5. Energija je $T = 11 \cdot 10^6 \cdot 1{,}602 \cdot 10^{-19} \approx 1{,}762 \cdot 10^{-12}$ (v $\mathrm{J}$). Amplituda nihanja je polmer tira: $R = \dfrac{\sqrt{2mT}}{\lvert e\rvert B} = \dfrac{\sqrt{2 \cdot 1{,}6744 \cdot 10^{-27} \cdot 1{,}762 \cdot 10^{-12}}}{1{,}602 \cdot 10^{-19} \cdot 1{,}2} \approx 0{,}40\,\mathrm{m}$.
-6. Preizkus privzetka: hitrost je približno $0{,}15$ svetlobne, relativistični popravek polmera je pod enim odstotkom.
+6. Preizkus privzetka: hitrost je približno $0{,}15$ svetlobne, relativistični popravek polmera je pod enim odstotkom, frekvenca pri končni energiji pa je manjša za približno $1{,}2\,\%$.
 7. Odgovor: ioni krožijo s frekvenco $18{,}3\,\mathrm{MHz}$, končni polmer je $0{,}40\,\mathrm{m}$. Magnetno polje energije ne poveča; to naredi izmenična napetost, usklajena s kroženjem.
 
 ### Primer 3 (izpitna raven): ion v pasti masnega spektrometra
@@ -272,7 +274,7 @@ $\{q, p\}$ po $Q, P$ enak $1$; $\quad p = \dfrac{\partial F}{\partial q}$, $\qua
 
 ### Primer 4 – zdaj ti: pika na tumorju in pot do nje
 
-Curek iz uvoda ima v najožjem mestu elipso s polosema $2{,}0\,\mathrm{mm}$ in $5{,}0\,\mathrm{mrad}$. Leče ga preslikajo v novo najožje mesto s polosjo $0{,}5\,\mathrm{mm}$. Kako širok je curek $1{,}0\,\mathrm{m}$ za vsakim od obeh najožjih mest, če tam leti prosto?
+Curek iz uvoda ima v najožjem mestu elipso s polosema $2{,}0\,\mathrm{mm}$ in $5{,}0\,\mathrm{mrad}$. Leče jo preslikajo v elipso, ki ima v novem najožjem mestu v smeri lege polos $0{,}5\,\mathrm{mm}$. Kako širok je curek $1{,}0\,\mathrm{m}$ za vsakim od obeh najožjih mest, če tam leti prosto?
 
 **Podatki:** $x_m = 2{,}0\,\mathrm{mm}$, $x_m' = 5{,}0\,\mathrm{mrad}$; novo $x_m = 0{,}5\,\mathrm{mm}$; $d = 1{,}0\,\mathrm{m}$
 **Iščemo:** polovični širini na razdalji $d$
@@ -386,7 +388,7 @@ a) Iz definicije $H$ izpelji kanonični enačbi za eno prostostno stopnjo in nav
 
 ## Drugače: Na sliki
 
-Fazni prostor si predstavljaj kot reko, gledano z mostu. Vsaka točka gladine je eno možno stanje, tok pa pove, kam se to stanje pomika. Hamiltonova funkcija je kot zemljevid višin: tok teče **vzdolž** plastnic, ne navzdol po pobočju. Zato se $H$ ob gibanju ne spremeni.
+Fazni prostor si predstavljaj kot reko, gledano z mostu. Vsaka točka gladine je eno možno stanje, tok pa pove, kam se to stanje pomika. Hamiltonova funkcija brez časa je kot zemljevid višin: tok teče **vzdolž** plastnic, ne navzdol po pobočju. Zato se $H$ ob gibanju ne spremeni.
 
 Na vodo vržemo prgišče listja. Tok ga raztegne, zasuka in zvije v dolge pramene. Površina, ki jo pokriva, ostane enaka, ker voda ni stisljiva. To je Liouvillov izrek.
 
@@ -403,13 +405,13 @@ puščica: 0,7; -3,3 -> -0,9; -3,3
 podnapis: Pri nihalu na vzmeti stanja krožijo po plastnicah
 :::
 
-Pri nihalu na vzmeti so plastnice elipse, ki jih z izbiro meril spremenimo v kroge. Vse se zavrtijo v enakem času, zato nihajni čas ni odvisen od amplitude. Pri nihalu na palici zunanji tirni potrebujejo dlje, ob separatrisi poljubno dolgo. Listje se tam zato zvije v spiralo.
+Pri nihalu na vzmeti so plastnice elipse, ki jih z izbiro meril spremenimo v kroge. Vse se zavrtijo v enakem času, zato nihajni čas ni odvisen od amplitude. Pri nihalu na palici tiri dlje od središča potrebujejo več časa, tik ob separatrisi poljubno dolgo. Listje se tam zato zvije v spiralo.
 
 Dušenje je odtok sredi reke. Listje se zbira ob njem in površina se manjša.
 
 ## Drugače: Uporaba v stroki
 
-**Medicina in pospeševalniki.** Ploščina, ki jo curek zasede v ravnini lege in kota, se imenuje **emitanca**. Naprave jo navajajo kot podatek, ker je leče, ki prečnih smeri ne mešajo, ne morejo zmanjšati. Pri pospeševanju se zmanjšuje kot, ker vzdolžni impulz raste; ohranja se produkt z njim.
+**Medicina in pospeševalniki.** Ploščina, ki jo curek zasede v ravnini lege in kota, se imenuje **emitanca** (pogosto jo delijo s $\pi$). Naprave jo navajajo kot podatek, ker je leče, ki prečnih smeri ne mešajo in ne spremenijo energije, ne morejo zmanjšati. Pri pospeševanju se zmanjšuje kot, ker vzdolžni impulz raste; ohranja se produkt z njim.
 
 **Astronomija.** Gibanje planetov računajo s postopki, ki v vsakem koraku naredijo kanonično transformacijo (**simplektični** postopki). Energija pri njih niha okoli prave vrednosti in se tudi v zelo dolgih računih običajno ne odmika v eno smer.
 
@@ -451,7 +453,7 @@ f: -12*sqrt(1-(x/4)^2) | modra debelo | -4 .. 4
 ~ 0,3 | Izračunal si $p_m/q_m$, to je $m\omega$; deli še z maso.
 > Na elipsi je $p_m = m\omega q_m$, zato je $\omega = \dfrac{0{,}012}{0{,}050 \cdot 0{,}040} = 6{,}0\,\mathrm{s^{-1}}$.
 
-? Curek ionov ima v najožjem mestu polovično širino $4{,}0\,\mathrm{mm}$ in polovični kot $3{,}0\,\mathrm{mrad}$. Naslednja naprava sprejme kote do $15\,\mathrm{mrad}$. Najmanj kolikšno polovično širino v milimetrih lahko dobiš z lečami, ne da bi izgubil ione? Leče energije ne spreminjajo in ne mešajo gibanj v obeh prečnih smereh.
+? Curek ionov ima v najožjem mestu polovično širino $4{,}0\,\mathrm{mm}$ in polovični kot $3{,}0\,\mathrm{mrad}$. Naslednja naprava sprejme kote do $15\,\mathrm{mrad}$. Najmanj kolikšno polovično širino v milimetrih lahko dobiš z lečami, ne da bi izgubil ione? V fazni ravnini je curek elipsa, leče jo preslikajo v elipso. Energije ne spreminjajo in ne mešajo gibanj v obeh prečnih smereh.
 = 0,8 | 0,02
 ~ 20 | Razmerje kotov si obrnil: večji kot dovoli ožji curek.
 ~ 4 | Ohranja se ploščina v fazni ravnini, ne širina curka.
@@ -465,7 +467,7 @@ f: -12*sqrt(1-(x/4)^2) | modra debelo | -4 .. 4
 ~ To je Liouvillov izrek. O križanju posameznih trajektorij ne odloča.
 + Ker točka določa celotno stanje, iz enega stanja pa gre gibanje naprej na en sam način.
 - Ker je impulz enolična funkcija lege.
-~ Pri isti legi je impulz lahko pozitiven ali negativen; zato je trajektorija nihala sklenjena krivulja.
+~ Pri isti legi je impulz lahko pozitiven ali negativen: nihalo gre skozi najnižjo točko v levo in v desno.
 > Kanonične enačbe so prvega reda, začetna točka zato določi rešitev. V presečišču bi imeli dve različni rešitvi z istim začetkom.
 
 ? Neki sistem ima Hamiltonovo funkcijo $H = \dfrac{p^2}{2m} + up$, kjer je $u$ stalna hitrost. Kaj je $p$, izraženo s hitrostjo $\dot q$?
@@ -552,6 +554,9 @@ vrednost: sqrt(2*4.143/3.24)/0.9425 | 1.6967
 vrednost: 2*pi*4.143/0.9425 | 27.62
 vrednost: 2.762*10/6.626 | 4.168
 enako: 2*5/0.5 | 20
+enako: 2*0.5*2*5 | 10
+vrednost: 10*pi | 31.416
+vrednost: 100*11/938.8 | 1.172
 vrednost: sqrt(2^2+5^2) | 5.385
 vrednost: sqrt(0.5^2+20^2) | 20.006
 vrednost: sqrt(9.81*5) | 7.0036
