@@ -33,3 +33,8 @@ One file per lesson in `lean/Evklid/Lekcije/`, pattern: the finished files in `U
 
 ## Lean fidelity review and attack
 Fidelity: does each Lean statement say what the lesson says (hypotheses, units, rounding)? Attack: try to show that a statement is vacuous, trivially true through its definitions, or weaker than its docstring. Fix the Lean file; never edit the lesson, report it.
+
+## Division of close topics
+- `UNI-ULBF-FMETRAZ/korelacija-in-regresija` (written): scatter plot, r and Spearman, fitted line by completing the square, SE of the slope, intervals, residuals, traps in field data.
+- `UNI-ULBF-CSTAT/linearna-regresija` (to write): normal equations by partial derivatives, SST = SSR + SSE, ANOVA table and F-test, intercept, multiple regression.
+- `UNI-UMFKBV-BIOMET/regresija-in-korelacija` (to write): experiments with a chosen x (fertiliser dose), quadratic response and optimum dose, replicates and lack of fit, calibration, comparing slopes.

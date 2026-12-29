@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Razsevni grafikon
+  - smer, oblika, raztros, posebneži, razpon
+  - nariši ga pred računom
+- Pearsonov koeficient
+  - $r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$, med $-1$ in $1$
+  - meri tesnost premice, ne strmine
+- Spearmanov koeficient
+  - Pearsonov koeficient rangov
+  - zazna ukrivljen, a dosleden trend
+- Regresijska premica
+  - $b_1 = \frac{S_{xy}}{S_{xx}}$, $b_0 = \bar y - b_1\bar x$
+  - najmanjša vsota kvadratov ostankov
+  - $r^2$ je pojasnjeni delež
+- Negotovost naklona
+  - $\mathrm{SE}(b_1) = \frac{s}{\sqrt{S_{xx}}}$
+  - širši razpon $x$, natančnejši naklon
+- Dva intervala
+  - ožji za povprečje enot
+  - širši za eno novo enoto
+- Pregled ostankov
+  - brez vzorca je model primeren
+  - lok ali lijak je opozorilo
+- Terenske pasti
+  - združena rastišča, povezane meritve
+  - korelacija sama ne dokaže vzroka
