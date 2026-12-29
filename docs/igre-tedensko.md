@@ -37,7 +37,7 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
   liki, risbe in imena, nikoli imena ali liki tujih iger. Vzorec: `public/games/retro.js`.
 - Nova vrsta igre: motor v `public/games/*.js` z `added: "YYYY-MM-DD"` (oznaka »Novo« 7 dni),
   `PACE` v `unlock.js`, vzorec ploščice `.gm-k-<id>` v `games.css`, ikona (`scripts/slike/build-icons.js`
-  NAMES + ročni vnos v `public/icons.js`), ključa `games.e.<id>` in `.how` v vseh 33 jezikih.
+  NAMES + ročni vnos v `public/icons.js`), ključa `games.e.<id>` in `.how` v 6 živih jezikih (`LIVE_UI_LANGUAGES`).
 - Zvrst prestavi iz `WISHES` (`wishes.js`) v `GENRES` (`childhood.js`, ključ `games.g.<id>`); ključ
   `games.w.<id>` lahko ostane; ključne besede lahko ostanejo v `WISH_HINTS` (`matchTitle` jih potem
   šteje kot zvrst). Seznam želja dopolni z novo zvrstjo, da jih ostane vsaj 12.

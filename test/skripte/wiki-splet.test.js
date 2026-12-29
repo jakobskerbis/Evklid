@@ -56,9 +56,9 @@ test("wiki-splet: lastnosti na vrhu strani se preberejo in ne pridejo v besedilo
   assert.deepEqual(meta.aliases, ["Pot", "Od ideje do objave"]);
   assert.equal(md, "# Naslov\n");
   assert.deepEqual(lastnosti("# Brez\n"), { meta: {}, md: "# Brez\n" });
-  const p = zberi().strani.find((s) => s.rel === "wiki/Pravila.md");
+  const p = zberi().strani.find((s) => s.rel === "wiki/Procesi.md");
   assert.equal(p.razdelek, "Kako delamo");
-  assert.ok(p.md.startsWith("# Pravila razvoja"));
+  assert.ok(p.md.startsWith("# Načrtovanje in izpeljava"));
 });
 
 test("wiki: vsaka ročna stran ima razdelek, pot do Domov in »Glej tudi« (enotna oblika, j 20. 12. 2026)", () => {

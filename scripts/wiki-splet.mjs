@@ -69,7 +69,7 @@ export function zberi() {
 
 // Razdelki menija (polje »razdelek« na vrhu strani) in vrstni red strani v njih, kot na strani Domov.
 export const RAZDELKI = ["Začetek", "Kako delamo", "Evklid", "Zgodovina", "Tvoj prostor"];
-const RED = ["Domov", "Navodila", "Slovar", "Obsidian", "Pot-spremembe", "Pravila", "Procesi", "Preizkusi", "Recepti", "Zgradba", "Stanje", "Odlocitve", "Zgodovina", "README"];
+const RED = ["Domov", "Navodila", "Slovar", "Obsidian", "Pot-spremembe", "Procesi", "Preizkusi", "Recepti", "Zgradba", "Odlocitve", "Zgodovina", "README"];
 
 // Povratne povezave (kot »Backlinks« v Obsidianu): za vsako stran id-ji strani, ki se povezujejo nanjo, ročne strani wikija
 // najprej. Upoštevane so relativne povezave Markdown na .md (tudi v blokih kode, kar ni škodljivo); samodejni seznami

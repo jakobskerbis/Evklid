@@ -19,6 +19,10 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 | Datum | Odločitev | Vir |
 |---|---|---|
+| 29. 12. 2026 | Pravila poenotena: vsako ima en vir, podvojene strani wikija (Pravila razvoja, Stanje) izbrisane | [Domov](Domov.md) »Kako je wiki urejen« |
+| 29. 12. 2026 | Največ 2 pomočnika naenkrat na nit | B15d, [Navodila](Navodila.md) |
+| 24. 12. 2026 | Laboratorij in atlas se nadaljujeta | kartica, #1669 |
+| 24. 12. 2026 | Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 programih | živi del koordinacije |
 | 23. 12. 2026 | Oko in možgane v 3D zgraditi na novo namesto nadaljnjih popravkov starih mrež (dva kroga popravkov nista dvignila ocene); združitev na svoji kartici | kartica, [3D](../3d.md) »Current eye«, »Current brain« |
 | 23. 12. 2026 | Popravi vse napake preverjanja iz najdb ChatGPT 23. 12. (skener in inštruktor, AUDIT-283–290 in 303): decimalke v nalogi so točna števila, definicijsko območje se bere pred okrajšanjem, sistem z neskončno rešitvami mora pokriti vse veje, divergentni integral »ne obstaja«/∞, znak ≠. Poziv inštruktorja ostane enak, plačanih meritev ni; združitev na svoji kartici | `docs/revizija/najdbe-539-2026-12-23.md` (veja `review/chatgpt-audit`), `test/skener/scan-najdbe-539.test.js` |
 | 23. 12. 2026 | Soglasje ob ustvarjanju profila ostane slovensko in tako se shrani; v drugih živih jezikih je pod njim prevod za razumevanje | kartica, UX-117 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
@@ -38,7 +42,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 | 20. 12. 2026 | Wiki za razvoj v Obsidianu in na iPadu; orodje za stanje CI | #1573 |
 | 10. 12. 2026 | Ležeč iPad in večji zasloni na dotik dobijo postavitev kot računalnik | #1483 |
 | 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
-| 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37a |
+| 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37 |
 | 7. 12. 2026 | Lean odmrznjen | B30 |
 | 1. 12. 2026 | Pospešitve brez spremembe vedenja ne potrebujejo kartice (B1a); kartica ostane za vse drugo | [Koordinacija](../koordinacija.md) §4 |
 | 1. 12. 2026 | Koordinacijska plošča: lastniške niti, živi del na veji `review/chatgpt-audit` | [Koordinacija](../koordinacija.md) |
@@ -71,4 +75,4 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 - [Tvoja veljavna navodila](Navodila.md)
 - [Zgodovina](Zgodovina.md)
-- [Pravila razvoja](Pravila.md)
+- [Koordinacija](../koordinacija.md)

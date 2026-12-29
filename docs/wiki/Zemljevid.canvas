@@ -135,13 +135,13 @@
 			"color": "3"
 		},
 		{
-			"id": "f-pravila",
+			"id": "f-navodila",
 			"type": "file",
 			"x": 440,
 			"y": 920,
 			"width": 400,
 			"height": 440,
-			"file": "wiki/Pravila.md",
+			"file": "wiki/Navodila.md",
 			"color": "3"
 		},
 		{
@@ -168,18 +168,8 @@
 			"x": 1760,
 			"y": 920,
 			"width": 360,
-			"height": 210,
+			"height": 440,
 			"file": "wiki/Odlocitve.md",
-			"color": "3"
-		},
-		{
-			"id": "f-stanje",
-			"type": "file",
-			"x": 1760,
-			"y": 1150,
-			"width": 360,
-			"height": 210,
-			"file": "wiki/Stanje.md",
 			"color": "3"
 		},
 		{
@@ -322,15 +312,15 @@
 			"toSide": "bottom"
 		},
 		{
-			"id": "f-pot-f-pravila",
+			"id": "f-pot-f-navodila",
 			"fromNode": "f-pot",
 			"fromSide": "right",
-			"toNode": "f-pravila",
+			"toNode": "f-navodila",
 			"toSide": "left"
 		},
 		{
-			"id": "f-pravila-f-koord",
-			"fromNode": "f-pravila",
+			"id": "f-navodila-f-koord",
+			"fromNode": "f-navodila",
 			"fromSide": "right",
 			"toNode": "f-koord",
 			"toSide": "left"

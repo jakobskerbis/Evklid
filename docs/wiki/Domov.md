@@ -28,8 +28,8 @@ najdeš trenutno stanje**. Namenjen je j in vsaki niti Claude, ki začne delati 
 | Stran | Kaj izveš |
 |---|---|
 | [Pot spremembe](Pot-spremembe.md) | od ideje do evklid.app: veja, PR, testi, pregledi, kartica, objava |
-| [Pravila razvoja](Pravila.md) | stalna pravila za kodo, preglede in lastništvo področij |
-| [Procesi](Procesi.md) | načrtovanje in izpeljava večjih stvari, knjižnica procesov, samodejna pomoč |
+| [Koordinacija](../koordinacija.md) | niti, lastništvo datotek, kaj sme nit sama in kaj potrdi j |
+| [Procesi](Procesi.md) | načrtovanje in izpeljava večjih stvari, kje je kateri postopek, samodejna pomoč |
 | [Preizkusi](Preizkusi.md) | testno območje: s Claudom preizkusiš več pristopov, preden kaj pride v Evklid |
 | [Recepti](Recepti.md) | ukazi za pogosta opravila (zagon, testi, lekcije, premik datotek) |
 
@@ -39,7 +39,22 @@ najdeš trenutno stanje**. Namenjen je j in vsaki niti Claude, ki začne delati 
 |---|---|
 | [Zgradba](Zgradba.md) | iz katerih delov je Evklid in kje v kodi je kaj |
 | [Zemljevid](Zemljevid.canvas) | platno z vsemi deli Evklida in povezavami nanje |
-| [Stanje](Stanje.md) | kje je **živo** stanje dela (wiki ga ne prepisuje, ker bi zastarelo) |
+
+## Kje je živo stanje
+
+Stanje dela zastari v nekaj urah, zato ga wiki ne prepisuje. Tu je samo, **kje** je živo.
+
+| Kaj | Kje |
+|---|---|
+| kdo kaj dela, najave, kartice, ki čakajo j, blokade | [živi del koordinacije](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/koordinacija-stanje.md) (veja `review/chatgpt-audit`) |
+| odprte napake in ugotovitve (AUDIT, P0–P3) | [register revizije](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/revizija/register.md) |
+| odprti PR | [GitHub: Pull requests](https://github.com/jakobskerbis/Evklid/pulls) |
+| ali so testi zeleni | [GitHub: Actions](https://github.com/jakobskerbis/Evklid/actions) |
+| katera različica teče na evklid.app | [evklid.app/healthz/stanje](https://evklid.app/healthz/stanje) (polje `razlicica` = commit v `main`) |
+| pogoji za pilot | [Pilot](../pilot-pripravljenost.md) |
+| merila kakovosti (150 meril) | [Kakovost](../kakovost/README.md) |
+| zadnje meritve | [Meritve](../meritve/README.md) |
+| dnevnik med profiloma | [#539](https://github.com/jakobskerbis/Evklid/issues/539) (dnevnik, ne vir stanja) |
 
 ## Zgodovina
 
@@ -69,7 +84,6 @@ znova ustvari.
 
 Wiki povzema, podrobnosti so v dokumentih v mapi `docs/`:
 
-- [Koordinacija](../koordinacija.md): niti, lastništvo datotek in pravila sodelovanja.
 - [Pregled](../pregled.md): trije pregledi vsake spremembe.
 - [Token rules](../token-rules.md): kakovost pred porabo, kako delajo agenti.
 - [Preverjanje](../preverjanje.md): kaj pomeni »preverjeno« in skupni statusi matematike.
@@ -81,6 +95,9 @@ Wiki povzema, podrobnosti so v dokumentih v mapi `docs/`:
 
 ## Kako je wiki urejen
 
+- **Vsako pravilo ima en vir.** Kaj j naroča: [Navodila](Navodila.md). Kdo česa ne sme spreminjati in kaj potrdi j:
+  [Koordinacija](../koordinacija.md). Pregledi: [Pregled](../pregled.md). Agenti in poraba:
+  [Token rules](../token-rules.md). Drugje je samo povezava, ne prepis.
 - Vsaka stran ima na vrhu **pot** (Domov › razdelek), kratek povzetek in na dnu **Glej tudi**.
 - Povezave so navadne povezave Markdown z relativno potjo, zato delujejo v Obsidianu, na GitHubu in na spletni
   strani za iPad.

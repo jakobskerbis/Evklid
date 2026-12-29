@@ -254,6 +254,9 @@ Dogovori:
 - **D212** 8. 12. (koordinator B, kartica). Zvezek pošlje vsako stran AI v prepis, zasebnost tega ne omenja: »Dopolni zasebnost« / »Izklopi samodejni prepis« / »Zvezek ni v pilotu« (brez priporočila) → j: »Dopolni zasebnost«. Izboljšave UI po pilotu (izbira več): j izbere vse štiri (c9). Vir: ta nit.
 - **D213** 9. 12. (koordinator B). j: »združi #1383 in releasaj zvezek«. Kartica o obsegu: »Vsem članom pilota« / »Vsem uporabnikom« (opis: »Večje tveganje: AI prepis otroških strani … Ne priporočam pred pilotom.«) / »Samo seznam v Renderju« → j: »Vsem uporabnikom«. Prvič širša možnost pri osebnih podatkih (izjema od c6); takoj nato ožje varovalo za mladoletne (D214). Vir: ta nit.
 - **D214** 9. 12. (koordinator B, kartica, 3 vprašanja, vsa priporočena izbrana). Obvestilo o zasebnosti vsem: »Da, obvestilo vsem (Recommended)«; prepis za iskanje pod 15 let: »Izklop za <15, starš vklopi (Recommended)« (vzor B24 glas); neskladnosti Zvezka: »Register, po pilotu (Recommended)«. Vir: ta nit.
+- **D215** 29. 12. Novo stalno pravilo. j: »Najvec 2 subagenta na nit«. Nadomešča »Odpravi limit na stevilo subagentov« (21. 12.) in čim več pomočnikov pri fakultetnih lekcijah (24. 12.). Vir: živi del koordinacije.
+- **D216** 22. 12. (koordinator B). j: »Odmrzni 3d svet«. Atlas, mikroskop in modeli pod `/3d`. Vir: živi del koordinacije, `docs/wiki/Odlocitve.md`.
+- **D217** 22. in 24. 12. Laboratorij odmrznjen za korake načrta boljših modelov (#994), nato na kartici »Nadaljuj laboratorij in atlas«. Vir: `docs/wiki/Odlocitve.md`, opis #1669.
 
 ## Štetje kartic (za SKILL.md, razdelek »Kartice«)
 
