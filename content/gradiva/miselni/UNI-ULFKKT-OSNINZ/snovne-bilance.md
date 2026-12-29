@@ -1,0 +1,28 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Shema in meja
+  - tokovi, ki mejo prečkajo
+  - masni delež $w_i$, množinski delež $y_i$
+- Splošna bilanca
+  - akumulacija = vtok − iztok + nastanek − poraba
+  - stacionarno stanje: akumulacija je nič
+- Ohranjene količine
+  - masa in atomi, brez jedrskih reakcij
+  - napaka: ohranjanje skupnih molov
+- Neodvisne enačbe
+  - $N$ sestavin, največ $N$ bilanc
+  - preštej neznanke pred računom
+- Mešanje
+  - $\dot m_1(w - w_1) = \dot m_2(w_2 - w)$
+  - seštevaj mase, ne prostornin
+- Stopnja pretvorbe
+  - delež vstopnega reaktanta, ki reagira
+  - $\dot n_{i,\mathrm{izst}} = \dot n_{i,\mathrm{vst}} + \nu_i\dot\xi$
+- Recikel
+  - $X_\mathrm{sk} = \frac{X}{1 - \varphi(1 - X)}$
+  - skupna meja recikla ne seka
+- Izpust
+  - odvaja inert iz zanke
+  - $\dot n_0y_0 = \dot n_\mathrm{izp}y_\mathrm{izp}$
