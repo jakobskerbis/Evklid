@@ -124,6 +124,16 @@
         "type": "ucbenik",
         "desc": "Detektorji v teleskopih od fotografske plošče do CCD in uporaba spektrometra; opisna raven.",
         "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 4 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/4-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o uklonu; sklop 4.5 je o ločljivosti teleskopov in drugih okroglih odprtin.",
+        "license": "CC BY-NC-SA 4.0"
       }
     ],
     "UNI-ULFMF-NASTRO1/sevanje-zvezd": [
@@ -158,13 +168,13 @@
         "license": "CC BY-NC-SA 4.0"
       },
       {
-        "title": "Problem Set 6 (8.282J)",
-        "url": "https://ocw.mit.edu/courses/8-282j-introduction-to-astronomy-spring-2006/resources/ps6/",
+        "title": "Problem Set 5 (8.282J)",
+        "url": "https://ocw.mit.edu/courses/8-282j-introduction-to-astronomy-spring-2006/resources/ps5/",
         "source": "MIT OpenCourseWare",
         "author": "Saul Rappaport",
         "lang": "en",
         "type": "naloge",
-        "desc": "Naloge o Planckovem spektru zvezde in prasevanja ter o dvojnih zvezdah; nekaj nalog se sklicuje na učbenik Zeilika in Gregoryja, rešitev ni.",
+        "desc": "Naloge o izpeljavi Stefanovega in Wienovega zakona iz Planckovega zakona, magnitudah in razdalji do kopice Hiade; naloge o magnitudah se sklicujejo na učbenik, rešitev ni.",
         "license": "CC BY-NC-SA 4.0"
       }
     ],

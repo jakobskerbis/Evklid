@@ -31,6 +31,48 @@
         "desc": "Naloge o tlaku na meji troposfere in stratosfere, potencialni temperaturi in določanju višine iz tlaka; brez rešitev.",
         "license": "CC BY-NC-SA 4.0"
       }
+    ],
+    "UNI-ULFMF-NOSNMET/splosna-cirkulacija": [
+      {
+        "title": "Hadley Cells and Zonally Symmetric Circulations (12.810)",
+        "url": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2023/resources/mit12_810_s23_hadley_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Paul O'Gorman",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o Hadleyjevi celici: opazovanja, ohranitev vrtilne količine in teorija osno simetričnega kroženja; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "General Circulation of the Atmosphere (12.810)",
+        "url": "https://ocw.mit.edu/courses/12-810-dynamics-of-the-atmosphere-spring-2023/resources/mit12_810_s23_circulation_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Paul O'Gorman",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o splošni cirkulaciji: vetrni stržen, prizemni zahodni vetrovi v zmernih širinah in vloga vrtincev; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Angular Momentum and Kinetic Energy Budgets (12.812, 3. razdelek)",
+        "url": "https://ocw.mit.edu/courses/12-812-general-circulation-of-the-earths-atmosphere-fall-2005/resources/section3/",
+        "source": "MIT OpenCourseWare",
+        "author": "Peter Stone",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Povprečni zahodni in poldnevniški vetrovi, Hadleyjeva in Ferrelova celica ter bilanca vrtilne količine; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Atmospheric Circulation (12.003, 7. domača naloga)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework7/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o Hadleyjevi celici, subtropskem vetrnem strženu, pasatih in vplivu vrtenja Zemlje na kroženje ozračja; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
     ]
   }
 }

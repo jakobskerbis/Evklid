@@ -83,6 +83,90 @@
         "desc": "Naloge o adiabatnem dvigu zraka, potencialni temperaturi in nasičeni specifični vlažnosti; brez rešitev.",
         "license": "CC BY-NC-SA 4.0"
       }
+    ],
+    "UNI-ULFMF-WFIZATM/vlaga-in-oblaki": [
+      {
+        "title": "Vlažnost zraka in rosišče (Toplota, od str. 10)",
+        "url": "https://users.fmf.uni-lj.si/seliger/toplota.pdf#page=10",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Kratek slovenski uvod: nasičeni parni tlak v odvisnosti od temperature, absolutna in relativna vlažnost ter rosišče.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Humidity, Evaporation, and Boiling (College Physics 2e)",
+        "url": "https://openstax.org/books/college-physics-2e/pages/13-6-humidity-evaporation-and-boiling",
+        "source": "OpenStax",
+        "author": "Paul Peter Urone, Roger Hinrichs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Relativna vlažnost, nasičeni parni tlak in rosišče z računskimi zgledi; uvodna raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Aerosol and Clouds II (12.335)",
+        "url": "https://ocw.mit.edu/courses/12-335-experimental-atmospheric-chemistry-fall-2014/resources/mit12_335f14_lecture3_2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Karin Ardon-Dryer, Sarvesh Garimella",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o nastanku oblačnih kapljic: prenasičenje, kondenzacijska jedra in Köhlerjeva krivulja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5: Convection and Moist Processes (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o konvekciji suhega in nasičenega zraka ter o tem, zakaj oblačna kapljica samo s kondenzacijo ne zraste v dežno; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WFIZATM/sevanje-v-atmosferi": [
+      {
+        "title": "Radiative-Convective Equilibrium I (12.340, 8. predavanje)",
+        "url": "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/resources/mit12_340s12_lec8/",
+        "source": "MIT OpenCourseWare",
+        "author": "Kerry Emanuel",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o sevalnem ravnovesju: večplastni model ozračja, emisivnost ter temperatura tal in stratosfere.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Mechanisms of Heat Transfer (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Razdelek o prenosu toplote; zadnji del obravnava Stefanov zakon, emisivnost in učinek tople grede na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Emission Temperatures and Greenhouse Models (12.003)",
+        "url": "https://ocw.mit.edu/courses/12-003-atmosphere-ocean-and-climate-dynamics-fall-2008/resources/homework2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Raffaele Ferrari",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o ravnovesni temperaturi planetov in enoplastnem modelu tople grede z različno količino ogljikovega dioksida; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Radiative Transfer and the Greenhouse Effect (12.340)",
+        "url": "https://ocw.mit.edu/courses/12-340-global-warming-science-spring-2012/resources/mit12_340s12_ps2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Kerry Emanuel, Daniel Cziczo, David McGee, Sara Seager",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o Planckovem, Wienovem in Stefanovem zakonu, spektru Zemljinega sevanja in modelih tople grede za tri planete; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
     ]
   }
 }

@@ -1,0 +1,120 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NRACPRAKF/numericno-racunanje-z-numpy": [
+      {
+        "title": "NumPy (Introduction to Python Programming)",
+        "url": "https://openstax.org/books/introduction-python-programming/pages/15-2-numpy",
+        "source": "OpenStax",
+        "author": "Udayan Das, Aubrey Lawson, Chris Mayfield, Narges Norouzi",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Ustvarjanje tabel ndarray in osnovne operacije z njimi s kratkimi vprašanji za utrjevanje; uvodna raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Arrays (Computational Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/03%3A_Numbers_Arrays_and_Scaling/3.03%3A_Arrays",
+        "source": "LibreTexts",
+        "author": "Y. D. Chong",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Zapis tabele v pomnilniku, podatkovni tipi, vektorizacija namesto zank in rezine.",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Numerical Linear Algebra (Computational Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/04%3A_Numerical_Linear_Algebra",
+        "source": "LibreTexts",
+        "author": "Y. D. Chong",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vektorji in matrike kot tabele ter reševanje sistemov linearnih enačb v Pythonu; poglavje ima naloge.",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NRACPRAKF/napake-in-prilagajanje": [
+      {
+        "title": "Kombiniranje napak (Uvod v meritve, od str. 39)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=39",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta za Fizikalni praktikum I: napaka vsote, produkta in poljubne funkcije izmerjenih količin z računskimi primeri.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Analitično določanje napak (Uvod v meritve, od str. 52)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=52",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: metoda najmanjših kvadratov, smerni koeficient in presečišče premice z napakama ter korelacijski koeficient.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Linear regression (18.05, 26. srečanje)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26-prep_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Premica po metodi najmanjših kvadratov, prilagajanje drugih krivulj in predpostavke linearne regresije.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Class 26 in-class problems (18.05)",
+        "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/mit18_05_s22_class26_pset_pdf/",
+        "source": "MIT OpenCourseWare",
+        "author": "Jeremy Orloff, Jonathan Bloom",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o prilagajanju premice, parabole in eksponentne funkcije trem točkam; rešitve so na strani z gradivi istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NRACPRAKF/numericno-resevanje-diferencialnih-enacb": [
+      {
+        "title": "Numerično reševanje diferencialnih enačb (Štiri poglavja iz numerične analize, od str. 72)",
+        "url": "https://users.fmf.uni-lj.si/groseljj/gradiva/pra_nm2_gradivo.pdf#page=72",
+        "source": "UL FMF",
+        "author": "Jan Grošelj",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovensko gradivo: Eulerjevi metodi, metode Runge-Kutta in sistemi diferencialnih enačb s primeri in rešenimi nalogami v Matlabu.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Diferencialne enačbe (Uvod v numerične metode: zbirka nalog z rešitvami, od str. 139)",
+        "url": "https://users.fmf.uni-lj.si/groseljj/gradiva/unm_zbirka_nalog.pdf#page=139",
+        "source": "UL FMF",
+        "author": "Jan Grošelj",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovenska zbirka z rešitvami: Butcherjeve sheme, red metode in izboljšana Eulerjeva metoda.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Numerical Integration of ODEs (Computational Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/10%3A_Numerical_Integration_of_ODEs",
+        "source": "LibreTexts",
+        "author": "Y. D. Chong",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Začetni problem v fiziki, Eulerjeva metoda, stabilnost, metode Runge-Kutta in reševanje s knjižnico Scipy.",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Numerical Methods (18.03SC)",
+        "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/numerical-methods/",
+        "source": "MIT OpenCourseWare",
+        "author": "Arthur Mattuck, Haynes Miller, Jeremy Orloff, John Lewis",
+        "lang": "en",
+        "type": "tecaj",
+        "desc": "Učna enota o Eulerjevi metodi, njeni napaki in boljših metodah s posnetki in nalogami z rešitvami.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

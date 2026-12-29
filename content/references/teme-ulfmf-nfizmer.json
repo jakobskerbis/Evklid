@@ -76,6 +76,16 @@
     ],
     "UNI-ULFMF-NFIZMER/sum-in-razmerje-signal-sum": [
       {
+        "title": "Šumi",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/PDFji/Sumi.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski za predavanja: velikost in spektralna gostota šuma, termični, zrnati in rožnati šum ter razmerje signal-šum v vezjih.",
+        "license": "prost dostop"
+      },
+      {
         "title": "Johnson Noise and Shot Noise (8.13-14, navodila za vajo)",
         "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp43/",
         "source": "MIT OpenCourseWare",
