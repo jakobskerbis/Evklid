@@ -139,7 +139,7 @@ $$\mathbf\Sigma_Y = \mathbf A\,\mathbf\Sigma\,\mathbf A^{\mathsf T}$$
 
 **Dokaz.** Prvi del je linearnost po vrsticah. Naj bo $\mathbf U = \mathbf X - E(\mathbf X)$ stolpec odmikov; tedaj je $\mathbf\Sigma = E(\mathbf U\mathbf U^{\mathsf T})$. Odmik vektorja $\mathbf Y$ je $\mathbf A\mathbf U$, zato je njegova kovariančna matrika $E(\mathbf A\mathbf U\mathbf U^{\mathsf T}\mathbf A^{\mathsf T}) = \mathbf A\,\mathbf\Sigma\,\mathbf A^{\mathsf T}$. ∎
 
-Če je $\mathbf A$ ena sama vrstica $\mathbf a^{\mathsf T}$, dobimo $D(\mathbf a^{\mathsf T}\mathbf X) = \mathbf a^{\mathsf T}\mathbf\Sigma\,\mathbf a \ge 0$. Kovariančna matrika je zato pozitivno semidefinitna. Vsaka simetrična tabela števil torej ni kovariančna matrika.
+Če je $\mathbf A$ ena sama vrstica $\mathbf a^{\mathsf T}$, dobimo $D(\mathbf a^{\mathsf T}\mathbf X) = \mathbf a^{\mathsf T}\mathbf\Sigma\,\mathbf a \ge 0$. Kovariančna matrika je zato pozitivno semidefinitna. Zato ni vsaka simetrična tabela števil kovariančna matrika.
 
 ### Kaj meri korelacijski koeficient
 
@@ -157,7 +157,7 @@ $$D(W) = D(X)\left(a - \frac{K}{D(X)}\right)^2 + D(Y) - \frac{K^2}{D(X)}$$
 
 kjer je $K = K(X, Y)$. Najmanjši je, ko je oklepaj $0$. Ostane $D(Y) - K^2/D(X) = D(Y)(1 - \rho^2)$. ∎
 
-Napaka ni negativna, zato takoj sledi $|\rho| \le 1$. Pri $|\rho| = 1$ je napaka $0$: tedaj je $Y = aX + b$ z verjetnostjo $1$. Pri $\rho = 0$ premica ne pomaga nič; najboljša napoved je kar $E(Y)$. Morda pa pomaga kakšna krivulja. Na rezini je zaradi simetrije $K(X, Y) = 0$, koordinati pa sta odvisni.
+Napaka ni negativna, zato takoj sledi $|\rho| \le 1$. Pri $|\rho| = 1$ je napaka $0$: tedaj je $Y = aX + b$ z verjetnostjo $1$. Pri $\rho = 0$ premica ne pomaga nič; najboljša linearna napoved je kar $E(Y)$. Morda pa pomaga krivulja: če je $X$ standardno normalna in $Y = X^2$, je $\rho = 0$, krivulja $y = x^2$ pa $Y$ napove brez napake. Na rezini je zaradi simetrije $K(X, Y) = 0$ in tudi krivulja ne pomaga, saj je sredina vsake tetive pri $y = 0$. Koordinati sta vseeno odvisni: $x$ določa, kako dolga je tetiva.
 
 ### Dvorazsežna normalna porazdelitev
 
@@ -317,9 +317,9 @@ Ne. Faktor je $a = 9/12 = 0{,}75$, najboljša linearna ocena je $0{,}75\,Y$. Kor
 
 - **Skupna porazdelitev kot produkt robnih.** Kdor zapiše $0{,}1 \cdot 0{,}1 = 0{,}01$ za hkratni izpad, je predpostavil neodvisnost. Pri skupnem napajanju je verjetnost $0{,}08$. Produkt smeš uporabiti šele, ko neodvisnost poznaš ali utemeljiš.
 - **Pozabljeno območje.** $f(x, y) = 4e^{-2y}$ za $0 < x < y$ ni oblike $g(x)h(y)$ na vsej ravnini. Območje sodi k formuli; najprej ga nariši.
-- **Napačne meje.** Pri $f_X$ integriramo po $y$ in meje so odvisne od $x$. Če v rezultatu za $f_X(x)$ ostane $y$, je meja napačna.
+- **Napačne meje.** Pri $f_X$ integriramo po $y$, meje pa so lahko odvisne od $x$. Če v rezultatu za $f_X(x)$ ostane $y$, je napačna meja ali spremenljivka integracije.
 - **Iz $\rho = 0$ v neodvisnost.** Sklep velja za dvorazsežno normalen vektor. Pri drobcu na rezini je $\rho = 0$, koordinati pa sta odvisni.
-- **Velika kovarianca kot močna povezanost.** Če metre zamenjaš z milimetri, se kovarianca poveča tisočkrat, povezanost pa ostane enaka. Primerjaj $\rho$.
+- **Velika kovarianca kot močna povezanost.** Če pri eni od količin metre zamenjaš z milimetri, se kovarianca poveča tisočkrat, povezanost pa ostane enaka. Primerjaj $\rho$.
 
 ## Povzetek
 
@@ -411,9 +411,9 @@ Kje analogija odpove: senca pove le, ali je na žarku kaj snovi. Robna porazdeli
 
 ## Drugače: Uporaba v stroki
 
-**Elektrotehnika.** Motnji na dveh sosednjih vodnikih istega kabla sta pogosto močno korelirani. Diferencialni ojačevalnik meri razliko napetosti: v $D(X - Y) = D(X) + D(Y) - 2K(X, Y)$ se skupna motnja skoraj izniči.
+**Elektrotehnika.** Motnji na dveh sosednjih vodnikih istega kabla sta pogosto močno korelirani. Diferencialni ojačevalnik meri razliko napetosti: iz $D(X - Y) = D(X) + D(Y) - 2K(X, Y)$ vidimo, da od motnje ostane malo, če sta disperziji skoraj enaki in je $\rho$ blizu $1$.
 
-**Avtomatika in robotika.** Pri združevanju meritev s Kalmanovim filtrom ima negotovost lege obliko kovariančne matrike. Ob vsakem premiku se preračuna z $\mathbf A\mathbf\Sigma\mathbf A^{\mathsf T}$ in prištejejo ji negotovost premika.
+**Avtomatika in robotika.** Pri združevanju meritev s Kalmanovim filtrom ima negotovost lege obliko kovariančne matrike. V linearnem modelu se ob vsakem premiku preračuna z $\mathbf A\mathbf\Sigma\mathbf A^{\mathsf T}$ in prištejejo ji negotovost premika.
 
 **Računalništvo.** Analiza glavnih komponent poišče lastne vektorje kovariančne matrike. V teh smereh so koordinate nekorelirane, kot sta bili $U$ in $V$ v Primeru 2. Naivni Bayesov klasifikator predpostavi neodvisnost značilk pri danem razredu; račun je zato hiter, predpostavka pa pogosto le približek.
 
@@ -425,7 +425,7 @@ Kje analogija odpove: senca pove le, ali je na žarku kaj snovi. Robna porazdeli
 
 $$F(b, d) - F(a, d) - F(b, c) + F(a, c).$$
 
-Pri zadnjem členu je plus, ker smo ga odšteli dvakrat. Kjer je gostota zvezna, je $f = \frac{\partial^2F}{\partial x\,\partial y}$.
+Pri zadnjem členu je plus, ker smo ga odšteli dvakrat. Kjer je gostota zvezna in mešani odvod obstaja, je $f = \frac{\partial^2F}{\partial x\,\partial y}$.
 
 **Zvezni komponenti, a brez skupne gostote.** Če je $X$ enakomerna na $[0, 1]$ in $Y = X$, sta obe komponenti zvezni. Vektor pa z verjetnostjo $1$ leži na diagonali, ki ima ploščino $0$. Skupna gostota zato ne obstaja.
 
@@ -465,7 +465,7 @@ točka: 2; 1 | (2; 1) | nad
 ? Kovariančna matrika vektorja $(X, Y)$ ima disperziji $D(X) = 4$, $D(Y) = 9$ in kovarianco $K(X, Y) = 3$. Kolikšna je disperzija $D(2X - Y)$?
 = 13
 ~ 37 | Predznak mešanega člena: $2 \cdot 2 \cdot (-1) \cdot 3 = -12$, ne $+12$.
-~ 25 | Izpustil si kovarianco. Sam vsoto $4 \cdot 4 + 9$ dobiš pri nekoreliranih spremenljivkah.
+~ 25 | Izpustil si kovarianco. Samo vsoto $4 \cdot 4 + 9$ dobiš pri nekoreliranih spremenljivkah.
 ~ 19 | V mešanem členu manjka faktor 2: $2ab\,K$ in ne $ab\,K$.
 > $\mathbf a = (2, -1)^{\mathsf T}$: $4 \cdot 4 + 9 - 2 \cdot 2 \cdot 3 = 13$.
 

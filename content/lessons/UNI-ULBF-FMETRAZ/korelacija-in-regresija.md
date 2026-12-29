@@ -69,9 +69,9 @@ Pri smrekah je $\bar x = 32$, $\bar y = 23$, $S_{xx} = 672$, $S_{yy} = 128$ in $
 
 Lastnosti: $r$ nima enote in leži med $-1$ in $1$ (dokaz sledi). Če $x$ in $y$ zamenjaš, ostane enak. Ostane enak tudi, če centimetre pretvoriš v milimetre. Predznak pove smer, velikost pa, kako tesno se točke držijo **premice**.
 
-Zato $r \approx 0$ ne pomeni »ni povezave«, temveč »ni linearnega trenda«. Rast rastlin je na primer pogosto največja pri srednji vlažnosti tal; simetrična grbasta krivulja da $r = 0$.
+Zato $r \approx 0$ ne pomeni »ni povezave«, temveč »ni linearnega trenda«. Rast rastlin je na primer pogosto največja pri srednji vlažnosti tal; če je krivulja simetrična grba in so izbrane vlažnosti simetrične okoli njenega vrha, je $r = 0$.
 
-**Spearmanov koeficient** $r_S$ je Pearsonov koeficient **rangov**: vsako vrednost nadomestimo z njenim mestom po velikosti. Meri, ali $y$ z $x$ dosledno raste ali pada, tudi če po krivulji. Posamezna skrajna vrednost nanj vpliva manj. Če enakih vrednosti ni in je $d_i$ razlika rangov pri isti enoti, je
+**Spearmanov koeficient** $r_S$ je Pearsonov koeficient **rangov**: vsako vrednost nadomestimo z njenim mestom po velikosti. Meri, ali $y$ z $x$ dosledno raste ali pada, tudi če po krivulji. Posamezna skrajna vrednost nanj praviloma vpliva manj. Če enakih vrednosti ni in je $d_i$ razlika rangov pri isti enoti, je
 
 $$r_S = 1 - \frac{6\sum d_i^2}{n(n^2 - 1)}$$
 
@@ -92,6 +92,7 @@ f: 23 + k*(x-32) | modra debelo
 črta: 18; 16 -> 18; 23 - 14*k | oranžna
 črta: 22; 19 -> 22; 23 - 10*k | oranžna
 črta: 26; 20 -> 26; 23 - 6*k | oranžna
+črta: 30; 23 -> 30; 23 - 2*k | oranžna
 črta: 34; 25 -> 34; 23 + 2*k | oranžna
 črta: 38; 26 -> 38; 23 + 6*k | oranžna
 črta: 42; 28 -> 42; 23 + 10*k | oranžna
@@ -155,7 +156,7 @@ Grški črki sta neznana koeficienta populacije, $b_0$ in $b_1$ sta njuni oceni.
 - povprečje $y$ se z $x$ spreminja **linearno**;
 - odmiki $\varepsilon_i$ so med seboj **neodvisni**;
 - njihova pričakovana vrednost je $0$, standardni odklon $\sigma$ pa pri vseh $x$ **enak**;
-- odmiki so **normalni** (pomembno predvsem pri majhnem $n$).
+- odmiki so **normalni** (za sklepe o naklonu pomembno predvsem pri majhnem $n$, za napoved ene enote pri vsakem).
 
 $\sigma$ ocenimo s **standardnim odklonom ostankov**. Delimo z $n - 2$, ker smo iz podatkov ocenili dva koeficienta:
 
@@ -236,29 +237,29 @@ Konca sta spodaj, sredina zgoraj: to je lahko sled ukrivljenosti. Osem dreves je
 **Združene skupine.** Na dveh rastiščih smo na treh ploskvah izmerili gostoto dreves in njihov povprečni premer.
 
 :::risba graf
-opis: Šest ploskev. Revno rastišče: gostote 4, 5, 6 sto dreves na hektar in premeri 30, 28, 26 cm. Rodovitno rastišče: gostote 8, 9, 10 in premeri 40, 38, 36 cm. V vsaki skupini premer z gostoto pada, skupna črtkana premica pa raste.
+opis: Šest ploskev. Revno rastišče: gostote 4, 5, 6 sto dreves na hektar in premeri 20, 18, 16 cm. Rodovitno rastišče: gostote 8, 9, 10 in premeri 30, 28, 26 cm. V vsaki skupini premer z gostoto pada, skupna črtkana premica pa raste.
 x: 3 .. 11 | 1 | gostota [100/ha]
-y: 22 .. 44 | 4 | premer [cm]
-f: 20 + 13/7*x | siva črtkano | 3 .. 11
-črta: 4; 30 -> 6; 26 | oranžna
-črta: 8; 40 -> 10; 36 | modra
-točka: 4; 30
-točka: 5; 28
-točka: 6; 26
-točka: 8; 40
-točka: 9; 38
-točka: 10; 36
-napis: 5,2; 24 | revno | sredina
-napis: 9,4; 42 | rodovitno | sredina
-napis: 3,3; 34 | vse skupaj | desno
-črta: 5; 33,2 -> 6; 31,4 | siva
+y: 12 .. 34 | 4 | premer [cm]
+f: 10 + 13/7*x | siva črtkano | 3 .. 11
+črta: 4; 20 -> 6; 16 | oranžna
+črta: 8; 30 -> 10; 26 | modra
+točka: 4; 20
+točka: 5; 18
+točka: 6; 16
+točka: 8; 30
+točka: 9; 28
+točka: 10; 26
+napis: 5,2; 14 | revno | sredina
+napis: 9,4; 32 | rodovitno | sredina
+napis: 3,3; 24 | vse skupaj | desno
+črta: 5; 23,2 -> 6; 21,4 | siva
 podnapis: Skupni trend je nasproten trendu na vsakem rastišču
 :::
 
 :::premisli
 Na revnem in na rodovitnem rastišču imajo gostejši sestoji tanjša drevesa ($r = -1$ na vsakem). Ko združimo vse ploskve, dobimo $r \approx 0{,}76$. Od kod pozitivna korelacija in katero število bi uporabil pri odločanju o redčenju?
 ---
-Rodovitnost je **moteča spremenljivka**: na boljšem rastišču je dreves več in so tudi debelejša. Skupni $r$ zato meri predvsem razliko med rastiščema. Pri redčenju ostanemo na istem rastišču, zato je pomembnejši odnos znotraj rastišča. Pojavu, pri katerem se smer ob združitvi obrne, pravimo Simpsonov paradoks.
+Rodovitnost je **moteča spremenljivka**: na teh ploskvah je na boljšem rastišču dreves več in so tudi debelejša. Skupni $r$ zato meri predvsem razliko med rastiščema. Pri redčenju ostanemo na istem rastišču, zato je pomembnejši odnos znotraj rastišča. Pojavu, pri katerem se smer ob združitvi obrne, pravimo Simpsonov paradoks.
 :::
 
 **Povezane meritve.** Deset vej istega drevesa ni deset neodvisnih dreves. Podobno velja za sosednje točke na transektu ali več pregledov istega bolnika. Če jih štejemo kot neodvisne, je standardna napaka navadno prenizka. Analiziraj povprečje drevesa ali uporabi model, ki povezanost upošteva.
@@ -366,7 +367,7 @@ $S_{xy} = \sum x_iy_i - n\,\bar x\,\bar y$, $\quad S_{xx} = \sum x_i^2 - n\,\bar
 :::premisli
 Osem smrek ima med premerom in višino korelacijo $0{,}97$. Dodamo deveto, zelo debelo ($68\,\mathrm{cm}$) in le $14\,\mathrm{m}$ visoko; korelacija pade skoraj na nič. Ali smemo to drevo izbrisati?
 ---
-$S_{xy} = 6172 + 68 \cdot 14 - 9 \cdot 36 \cdot 22 = -4$, zato je $r = -4/\sqrt{1824 \cdot 200} \approx -0{,}007$. Ena točka daleč od $\bar x$ premico močno pritegne. Brisanje samo zato, ker točka kvari rezultat, ni dopustno. Preveri zapis in drevo. Če je vrh odlomljen, naša vprašanja pa zadevajo nepoškodovana drevesa, ga lahko izločimo s pravilom, ki velja za vsa drevesa, in to v poročilu navedemo. Sicer poročamo oba izračuna.
+$S_{xy} = 6172 + 68 \cdot 14 - 9 \cdot 36 \cdot 22 = -4$, zato je $r = -4/\sqrt{1824 \cdot 200} \approx -0{,}007$. Ena točka daleč od $\bar x$ lahko premico močno pritegne. Brisanje samo zato, ker točka kvari rezultat, ni dopustno. Preveri zapis in drevo. Če je vrh odlomljen, naša vprašanja pa zadevajo nepoškodovana drevesa, ga lahko izločimo s pravilom, ki velja za vsa drevesa, in to v poročilu navedemo. Sicer poročamo oba izračuna.
 :::
 
 ## Pogoste napake
@@ -423,7 +424,7 @@ V vrtini so na sedmih globinah izmerili poroznost glinavca. Globina $x$ je v sto
 7. (c) $\hat y_0 = 35{,}714 - 2{,}1786 \cdot 4{,}5 \approx 25{,}9$. Za povprečje je koren $\sqrt{1/7 + 0{,}25/28} \approx 0{,}3896$ in polovična širina $2{,}571 \cdot 1{,}192 \cdot 0{,}3896 \approx 1{,}19$.
 8. Za posamezno meritev je koren $\sqrt{1 + 1/7 + 0{,}25/28} \approx 1{,}0732$ in polovična širina $2{,}571 \cdot 1{,}192 \cdot 1{,}0732 \approx 3{,}29$.
 9. (d) $x = 35{,}714/2{,}1786 \approx 16{,}4$, torej $1640\,\mathrm{m}$. To je ekstrapolacija daleč zunaj razpona. Pod njo bi premica napovedala negativno poroznost, zato linearni model tam ne more veljati; smiselnejša je krivulja, ki se ničli le približuje, na primer eksponentna.
-10. Odgovor: poroznost pada za približno $2{,}2$ odstotne točke na $100\,\mathrm{m}$. Na $450\,\mathrm{m}$ pričakujemo povprečje od $24{,}7$ do $27{,}1\,\%$, posamezno meritev pa od $22{,}6$ do $29{,}2\,\%$. Meritve iste vrtine so lahko med seboj odvisne; tedaj so intervali preozki.
+10. Odgovor: poroznost pada za približno $2{,}2$ odstotne točke na $100\,\mathrm{m}$. Na $450\,\mathrm{m}$ pričakujemo povprečje od $24{,}7$ do $27{,}1\,\%$, posamezno meritev pa od $22{,}6$ do $29{,}2\,\%$. Meritve iste vrtine so lahko med seboj odvisne; tedaj so ti intervali navadno preozki.
 
 ### Naloga 2
 
@@ -481,13 +482,13 @@ podnapis: Točke na krivulji, r = 0 (izmišljeni podatki)
 
 Premica je vodoravna, ker se vzpon na levi in spust na desni izničita. Graf ostankov bi grbo takoj pokazal.
 
-**Vzvod.** Predstavljaj si premico kot desko, podprto v točki $(\bar x, \bar y)$, točke pa kot vzmeti, ki jo vlečejo navpično k sebi. Točka tik ob podpori deske skoraj ne zasuče. Točka daleč na robu ima dolgo ročico; zato je deveta smreka iz Primera 4 obrnila celotno sliko.
+**Vzvod.** Predstavljaj si premico kot desko, podprto v točki $(\bar x, \bar y)$, točke pa kot vzmeti, ki jo vlečejo navpično k sebi. Točka tik ob podpori deske skoraj ne zasuče. Točka daleč na robu ima dolgo ročico; zato je deveta smreka iz Primera 4 premico zasukala skoraj v vodoravno lego.
 
 ## Drugače: Uporaba v stroki
 
 **Gozdarstvo.** Zvezo med premerom in višino opisujejo z **višinsko krivuljo**. Ker je po širokem razponu premerov ukrivljena, pogosto uporabijo logaritem premera ali drugo nelinearno funkcijo. Naša premica je uporaben približek v ozkem razponu.
 
-**Lesarstvo.** Trdnosti vgrajenega nosilca ne izmeriš, ne da bi ga porušil. Zato jo ocenijo iz količin, ki lesa ne poškodujejo, na primer gostote ali hitrosti zvoka. Za varnost posameznega kosa je pomembna spodnja meja napovednega intervala, ne povprečje.
+**Lesarstvo.** Trdnosti vgrajenega nosilca ne izmeriš, ne da bi ga porušil. Zato jo ocenijo iz količin, ki lesa ne poškodujejo, na primer gostote ali hitrosti zvoka. Za varnost ni odločilno povprečje, temveč šibki kosi: evropski trdnostni razredi (EN 338) uporabljajo 5. percentil upogibne trdnosti, torej vrednost, pod katero je $5\,\%$ kosov.
 
 **Varstvena biologija.** Število vrst v odvisnosti od površine otoka ali gozdne zaplate pogosto opišejo s potenčno zvezo $S = cA^z$, ki je v logaritmih premica z naklonom $z$.
 
