@@ -40,6 +40,8 @@ function ogrodje(root) {
   };
   let anim = 0;
   const ustavi = () => cancelAnimationFrame(anim);
+  // Gumb za zagon je na telefonu precej pod sliko, zato jo ob zagonu pripeljemo v pogled skupaj z gumbi pod njo.
+  const pokazi = () => el.querySelector(".oder").scrollIntoView({ block: "nearest", behavior: o.mirno.matches ? "auto" : "smooth" });
   /** korak(dt) premakne sliko in vrne true, ko je konec; konec(takoj) nariše končno stanje. */
   o.pozeni = (korak, konec, povej, naKoncu) => {
     const koncaj = () => {
@@ -63,7 +65,10 @@ function ogrodje(root) {
       o.gumb("pavza").textContent = "Ustavi";
       povej();
     };
-    if (o.mirno.matches) return koncaj();
+    if (o.mirno.matches) {
+      koncaj();
+      return pokazi();
+    }
     o.nastavi("tece");
     o.gumb("pavza").onclick = () => {
       if (o.pavza) return teci();
@@ -73,6 +78,7 @@ function ogrodje(root) {
       povej();
     };
     teci();
+    pokazi();
     o.gumb("pavza").focus({ preventScroll: true });
   };
   /** Ob spremembi širine nariše znova. */
@@ -138,7 +144,7 @@ SKICE.tok = (root) => {
     a += `<ellipse class="zanka" cx="${M.z}" cy="${YS}" rx="8" ry="${r}"/>`;
     a += puscica(26, YS - 12, 20, "d", "tok", "tokk") + T(6, YS - 20, "I", "k") + puscica(W - 4, YS - 12, 20, "d", "tok", "tokk");
     a += T(4, YS - r - 8, `zanka, s = ${s} mm`, "ob");
-    a += T(M.c, YS - R * K - 8, "E", "sr k");
+    a += T(M.d - 12, YS - R * K - 8, "E", "sr k");
     if (r < R * K) {
       let b = "";
       for (const sm of [-1, 1]) {
@@ -177,7 +183,10 @@ SKICE.tok = (root) => {
     a += T(M.z - 6, Y1 + 4.5, "1 mA", "de mu") + T(M.z - 6, Y0 + 4.5, "0", "de mu");
     let b = pasovi(M.konec);
     b += T((M.z + M.l) / 2, 63, "prevodni", "sr bel");
-    if (f > 0.2) b += T(M.c, Y(1 - f / 2) + 4.5, "premikalni", "sr bel");
+    // Napis se umakne črti z napovedjo.
+    const yn = Y(1 - f / 2) + 4.5;
+    const precrtan = f > 0.4 && sUgiba === s && abs(Y(1 - ugib) - yn + 4.5) < 11;
+    if (f > 0.2) b += T(M.c, precrtan ? Y(1 - ugib) - 6 : yn, "premikalni", "sr bel");
     a += `<g class="odg">${b}</g>`;
     if (o.faza === "tece") a += `<g class="tece">${pasovi(x)}</g>`;
     if (o.faza === "napoved") a += `<g class="navod pred">${T((M.z + M.l) / 2, 63, "?", "sr mu")}</g>`;
@@ -367,10 +376,11 @@ SKICE.energija = (root) => {
 
   const graf = () => {
     const W = svgG.clientWidth;
+    const HG = W > 0.7 * el.clientWidth ? 210 : H; // pod prerezom je graf nižji, da sta na telefonu vidna oba
     const L = 40;
     const D = 14;
     const X = (v) => L + (v / (2 * T1)) * (W - L - D);
-    const Y = (w) => 138 - w * 96;
+    const Y = (w) => HG / 2 - w * (HG / 2 - 42);
     let a = "";
     for (const w of [1, 0.5, -0.5, -1]) a += `<path class="mr" d="M${L} ${Y(w)}H${W - D}"/>` + T(L - 6, Y(w) + 4.5, st(w, w % 1 ? 1 : 0), "de mu");
     a += T(L, 18, "moč skozi plašč [W]", "mu") + T(L - 6, Y(0) + 4.5, "0", "de mu") + T(L + 6, Y(-1) - 24, "pod osjo energija", "mu") + T(L + 6, Y(-1) - 8, "odteka", "mu");
@@ -388,9 +398,11 @@ SKICE.energija = (root) => {
       a += `<circle class="enk" cx="${r1(X(t))}" cy="${r1(Y(moc(t, prazni())))}" r="5"/>`;
     }
     a += `<path class="os" d="M${L} ${Y(0)}H${W - D}"/>`;
-    for (const v of [5, 10]) a += T(X(v), Y(0) + 17, v === 10 ? "10 μs" : "5", v === 10 ? "de mu ob" : "sr mu ob");
+    // Desna oznaka je nad osjo, ker se pod njo tam konča premica praznjenja.
+    a += T(X(5), Y(0) + 17, "5", "sr mu ob") + T(X(10), Y(0) - 7, "10 μs", "de mu ob");
     if (!krog || o.faza === "napoved") a += T(X(krog ? 7.5 : 2.2), Y(krog ? -0.5 : 0.5) + 4.5, "?", "sr mu pred navod");
-    svgG.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svgG.setAttribute("viewBox", `0 0 ${W} ${HG}`);
+    svgG.setAttribute("height", HG);
     svgG.setAttribute("aria-label", o.faza === "napoved" ? "Osi za moč skozi plašč. Krivulja se pokaže po napovedi." : krog ? "Moč med polnjenjem raste do 1 W, ob obratu toka skoči na −1 W in se vrne na nič." : "Moč med polnjenjem enakomerno raste od 0 do 1 W.");
     g("moc").innerHTML = a;
   };

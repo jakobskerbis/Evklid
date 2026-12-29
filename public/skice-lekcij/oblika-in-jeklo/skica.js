@@ -173,7 +173,7 @@ SKICE.odklon = (root) => {
       }
       return d;
     };
-    a += `<path class="krogla" d="${krivulja(KROGLA, DOSEG)}"/>` + T(De, Y(40) - 8, "krogla, 300", "de mu");
+    a += `<path class="krogla" d="${krivulja(KROGLA, DOSEG)}"/>` + T(De, Y(0) + 17, "siva: krogla", "de mu");
     // jezero
     a += `<path class="voda" d="M${L} ${yg}H${De}V${r1(dno)}H${L}z"/><path class="gladina" d="M${L} ${yg}H${De}"/><path class="dno" d="M${L} ${r1(dno)}H${De}V${V}H${L}z"/>`;
     a += elipsa(X(0), ys, k, "jeklo");
@@ -273,16 +273,20 @@ SKICE.odklon = (root) => {
   drs("q").addEventListener("input", spremeni);
   drs("mu").addEventListener("input", spremeni);
   drs("ug").addEventListener("input", () => nastaviUgib(+drs("ug").value));
+  // Gumb za zagon je na telefonu precej pod sliko, zato jo ob zagonu pripeljemo v pogled skupaj z gumbi pod njo.
+  const pokazi = () => el.querySelector(".oder").scrollIntoView({ block: "nearest", behavior: mirno.matches ? "auto" : "smooth" });
   gumb("meri").addEventListener("click", () => {
     zaUgib = kljuc();
     x = -DOSEG;
     if (mirno.matches) {
       koncaj();
+      pokazi();
       return gumb("nova").focus({ preventScroll: true });
     }
     nastaviFazo("tece");
     slika();
     teci();
+    pokazi();
     gumb("pavza").focus({ preventScroll: true });
   });
   gumb("pavza").addEventListener("click", () => {

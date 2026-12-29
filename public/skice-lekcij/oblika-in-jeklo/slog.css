@@ -46,3 +46,7 @@ sub{line-height:0}
 .skica .stanje{min-height:54px}@container (max-width: 600px){.skica .stanje{min-height:98px}}
 .skica .upr button.glavni{color:var(--accent-text);background:var(--accent)}
 .skica .upr button:disabled{opacity:.55;cursor:default}
+
+/* Ob zagonu se pogled pomakne na sliko; rob pusti prostor za vrsto gumbov pod njo. */
+.skica .oder{scroll-margin-bottom:68px}
+.skica[data-faza=napoved] .med{display:none!important}

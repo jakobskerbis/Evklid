@@ -84,7 +84,7 @@ $$\oint\vec E\cdot\mathrm d\vec l = -\frac{\mathrm d}{\mathrm dt}\int\vec B\cdot
 
 $$\oint\vec B\cdot\mathrm d\vec l = \mu_0I + \mu_0\varepsilon_0\frac{\mathrm d}{\mathrm dt}\int\vec E\cdot\mathrm d\vec a$$
 
-$Q$ je naboj v zaprti ploskvi, $I$ tok skozi ploskev, napeto na zanko.
+$Q$ je naboj v zaprti ploskvi, $I$ tok skozi ploskev, napeto na zanko, $\mathrm d\vec a$ pa element ploskve (črko $\vec A$ potrebujemo za potencial).
 
 | Enačba | Kaj pove |
 |---|---|
