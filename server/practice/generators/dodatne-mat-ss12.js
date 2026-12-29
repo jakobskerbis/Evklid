@@ -1,7 +1,7 @@
 // Generatorji za teme, ki prej niso imele nalog (mat-ss12: gimnazija, 1. in 2. letnik). Merila: docs/kakovost.md §2.
 // Vsak generator izračuna števila in pravilen odgovor v kodi iz istih (zaokroženih) števil, kot so v besedilu.
 // Kadar je rezultat izraz, ga vprašamo kot število (koeficient, vrednost pri danem x, eksponent) ali kot izbiro (options_tex).
-import { NAMES, g, nOf, verbOf } from "../rng.js";
+import { NAMES, g, verbOf } from "../rng.js";
 import { dodatnaMesta, mestaZa } from "../mesta.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";

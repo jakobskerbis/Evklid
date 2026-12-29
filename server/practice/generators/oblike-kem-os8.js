@@ -3,10 +3,7 @@
 import { tx } from "./mat.js";
 import { EQUATIONS, atomCount } from "./kem.js";
 import { qty, dat } from "./oblike-pomocniki.js";
-import { f, ff, ion, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, nabojOzn, lupine, protone, nevtrone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
-
-const MOLEKUL = ["molekula", "molekuli", "molekule", "molekul"];
-const vMolekulah = (n) => (n === 1 ? "v $1$ molekuli" : `v $${n}$ molekulah`);
+import { f, ff, kol, rez, ulomek, vpr, st, trditve, gen, EL20, el, IONI, naboj, nabojOzn, lupine, protone, nevtrone, elektrone, predlogSZ } from "./oblike-kem-pomocniki.js";
 
 // ------------------------------------------------------------ pH in kisline ter baze
 const PH_T = [

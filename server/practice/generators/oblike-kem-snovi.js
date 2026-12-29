@@ -563,7 +563,7 @@ const IONSKA = {
     },
     (r) => {
       const [k, a] = ionskiPar(r.pick(KATIONI), r.pick(ANIONI));
-      const { nk, na, form } = spojina(k, a);
+      const { nk, form } = spojina(k, a);
       const n = r.int(5, 30);
       return st({
         text: `Koliko elektronov skupaj preide z atomov ${el(k[0]).rod} na atome ${el(a[0]).rod}, ko nastane $${n}$ formulskih enot ${ff(form)}?`,

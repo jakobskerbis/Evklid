@@ -25,8 +25,6 @@ const dat = (sym, val, unit) => `${sym} = ${unit ? qty(val, unit) : val}`;
 // Rezultat: "= 4{,}5\ \mathrm{cm}" oz. "\approx 4{,}51\ \mathrm{cm}", kadar ga je bilo treba zaokrožiti na d decimalk.
 const needsRounding = (x, d) => Math.abs(x - roundHalfUp(x, d)) > 1e-9;
 const res = (x, d, unit) => `${needsRounding(x, d) ? "\\approx" : "="} ${qty(tx(x, d), unit)}`;
-// Zaokrožena vrednost za natančnim rezultatom: " \approx 10{,}81\ \mathrm{cm^2}" ali prazen niz, če zaokroževanje ni potrebno.
-const rnd = (x, d, unit) => (needsRounding(x, d) ? ` \\approx ${qty(tx(x, d), unit)}` : "");
 // Negativno število v oklepaju: par(-3) → "(-3)".
 const par = (x) => (x < 0 ? `(${x})` : `${x}`);
 const EUR = "\\text{€}";
