@@ -170,6 +170,12 @@ $$\eta_s(0) = \frac{\mathbf a_s^{\mathsf T}\mathbf M\,\mathbf q(0)}{\mathbf a_s^
 
 za $\dot\eta_s(0)$ v števec vstavimo $\dot{\mathbf q}(0)$. Pri črpalkah si energijo izmenjujeta *masi*, *načina* pa nikoli. To je odgovor na uganko iz uvoda.
 
+V skici je isto gibanje zapisano dvakrat: po črpalkah in po načinih. Najprej napovej: odmakneš A za $10\,\mathrm{mm}$, B v isto smer za $5\,\mathrm{mm}$. Ali bo A med nihanjem spet skoraj obstala in kateri način dobi več energije? Nato črpalki povleci v to lego, ju spusti in opazuj oba energijska trakova. Na koncu spremeni še togost cevi: kaj se zgodi s časom selitve?
+
+:::skica dve-crpalki/cev
+opis: Interaktivna skica. Učenec izbere začetna odmika črpalk A in B in togost cevi; isto gibanje vidi po črpalkah in po načinih, vsakič z energijskim trakom. Na začetku je A odmaknjena za 10 mm, B miruje: prvi način ima ves čas 25,0 J, drugi 30,3 J, med črpalkama pa se energija seli in po 0,63 s je A skoraj brez nje. Pri odmikih 10 in 5 mm dobi prvi način 56,3 J, drugi 7,6 J, amplituda A pade le na 5 mm.
+:::
+
 Če je $\omega_s = 0$, enačba da $\eta_s = \eta_s(0) + \dot\eta_s(0)\,t$: gibanje poteka brez povračilne sile, ker se vzmeti pri njem ne deformirajo. Tak je na primer prosti zasuk cele gredi v ležajih.
 
 :::premisli
@@ -493,6 +499,7 @@ F | stolpec amplitud sil | | N
 \lambda | lastna vrednost | \lambda = \omega^2 | s^{-2}
 \eta_s, \eta_r | normalna koordinata | | |
 \ddot\eta_s | drugi odvod normalne koordinate po času | | |
+d | znak za odvajanje | | | $\frac{\mathrm d}{\mathrm dt}$: odvod po času
 \varphi | začetna faza, v Primeru 3 zasuk telesa | | rad
 l | dolžina nihala | | m
 h | razdalja vzmeti od obesišča | | m

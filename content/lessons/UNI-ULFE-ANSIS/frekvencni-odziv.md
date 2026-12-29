@@ -221,6 +221,12 @@ V regulacijski zanki zamenjaš senzor z enako občutljivim, ki isti signal pošl
 Zakasnitev $\tau$ amplitude ne spremeni, fazi pa odšteje $\omega\tau$. Prehodna frekvenca ostane ista, fazna rezerva se zmanjša za $\omega_c\tau$. Ko pade na nič, je $L(\mathrm{j}\omega_c) = -1$ in zanka niha. Pri enaki fazni rezervi velja: čim višja je $\omega_c$, tem manj zakasnitve zanka prenese.
 :::
 
+Poskusi na skici. V njej je zanka z zgornje slike, ki krmili nagib lopatice vetrnice (računa jo Primer 3), senzorju pa lahko dodaš zakasnitev. Najprej napovej: katera krivulja Bodejevega diagrama se bo premaknila in pri kolikšni zakasnitvi bo zanka s $K = 15$ postala nestabilna? Pomagaj si s fazno rezervo in prehodno frekvenco. Nato zakasnitev vrni na nič, povečuj ojačenje do meje in primerjaj, kako se obakrat spremeni Nyquistova krivulja.
+
+:::skica rezerve-zanke/lopatica
+opis: Interaktivna skica. Učenec spreminja ojačenje K od 3 do 75 in zakasnitev senzorja od 0 do 80 ms; Bodejev in Nyquistov diagram odprte zanke ter odziv zaprte zanke na skok se spreminjajo hkrati. Na začetku je K = 15 brez zakasnitve: amplitudna rezerva je 4, fazna 32,7 stopinje. Pri K = 60 gre krivulja skozi točko −1 in nihanje ne zamre. Pri K = 15 zanka prenese približno 55,6 ms zakasnitve, pri 56 ms nihanje že raste.
+:::
+
 ## Rešeni primeri
 
 ### Primer 1 (lažji): filter pred merilnikom napetosti

@@ -1,0 +1,18 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+
+<template id="lopatica">
+<section class="skica" aria-label="Skica: Koliko zakasnitve prenese zanka">
+<div class="glava"><b class="ime">Koliko zakasnitve prenese zanka</b><p>Zanka nastavlja nagib lopatice vetrnice. Senzorju dodaš zakasnitev τ, ojačenje pustiš pri 15. <b>Napovej:</b> katera krivulja Bodejevega diagrama se premakne in katera ostane? Pri kolikšni τ začne nihanje naraščati?</p></div>
+<div class="upr izbira"><button type="button" data-v="bode" aria-pressed="true">Bode</button><button type="button" data-v="nyq" aria-pressed="false">Nyquist</button></div>
+<div class="oder" data-vidno="bode">
+<div class="bode"><p class="graf"><b>Bodejev diagram</b> odprte zanke</p><svg class="il" viewBox="0 0 328 270" role="img"></svg></div>
+<div class="nyq"><p class="graf"><b>Nyquistov diagram</b> odprte zanke</p><svg class="il" viewBox="0 0 328 270" role="img"></svg></div>
+<div class="odz"><p class="graf"><b>Odziv zaprte zanke</b> na skok za 1°</p><svg class="il" viewBox="0 0 328 160" role="img"></svg></div>
+</div>
+<div class="upr"><label>Ojačenje <i>K</i>: <b data-m="K"></b><input type="range" min="3" max="75" step="1" value="15" data-d="K"></label><label>Zakasnitev τ: <b data-m="tau"></b><input type="range" min="0" max="80" step="1" value="0" data-d="tau"></label></div>
+<div class="upr"><button type="button" data-p="15;0"><i>K</i> = 15</button><button type="button" data-p="60;0"><i>K</i> = 60</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Fazna rezerva</span><b data-m="fm"></b></div><div><span>Amplitudna rezerva</span><b data-m="gm"></b></div><div><span>Prehodna frekvenca</span><b data-m="wc"></b></div><div><span>Meja za <i>K</i> pri tej τ</span><b data-m="km"></b></div><div><span>Dodatna τ do meje</span><b data-m="se"></b></div><div><span>Prenihaj</span><b data-m="mp"></b></div></div>
+<p class="opazi"><b>Opazi:</b> zakasnitev amplitudne krivulje ne premakne, spusti le fazo, bolj pri višjih frekvencah. Ojačenje naredi obratno: dvigne amplitudo, faze ne spremeni. Ko povečuješ eno ali drugo, se Nyquistova krivulja stabilne zanke bliža točki −1.<small>Modra je povsod fazna rezerva (tam je amplituda 1), oranžna amplitudna rezerva (tam je faza −180°). Nyquistov diagram kaže del za pozitivne frekvence. Zakasnitev je v senzorju, zato se lopatica na skok odzove takoj.</small></p>
+</section>
+</template>
