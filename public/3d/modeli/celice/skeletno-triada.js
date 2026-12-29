@@ -3,7 +3,7 @@
 import { L0, POLA, BARVE_M as C } from "./skeletno-orodja.js";
 
 export function prikazTriada(THREE, V, T, { hi, B, krc }) {
-  const { v3, q, nakljucje, hash, sum, mesano, mat, rezMat, ploskev, cev, krivulja, zdruzi, barvno, primerki, mnogokotniki, tekstura, pasPri, copic, mitoRez, hex } = T;
+  const { v3, nakljucje, hash, sum, mesano, mat, rezMat, ploskev, cev, krivulja, zdruzi, barvno, primerki, mnogokotniki, tekstura, pasPri, copic, mitoRez, hex } = T;
   const G = new THREE.Group(), rnd = nakljucje(97), krci = [], PI = Math.PI, W1 = v3(0, 0, 0), XM = 1.5 * L0; // Z-linije pri ±0,5 in ±1,5 L0
   const SRED = [-L0, 0, L0]; // sredine sarkomer
 

@@ -10,7 +10,6 @@ export const D_PEL = 1.1 * UM, D_EKTO = 5.2 * UM, D_USTA = 1.5 * UM;
 
 export function oblikaParamecija(THREE) {
   const polje = poljeCelic(THREE);
-  const { naPloskev } = polje;
   const DOL = X1 - X0;
   // Trup je vrtenina okoli rahlo upognjene osi: R(x)² = A(x) = t(1 − t)·c(t). c(t) določi top sprednji konec (polmer
   // krivine 28 µm), ožjo sprednjo tretjino, največjo širino (63 µm) za sredino in bolj koničast zadnji konec (8 µm).
