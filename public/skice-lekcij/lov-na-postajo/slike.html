@@ -1,0 +1,14 @@
+<template id="obhod">
+<section class="skica" data-napoved aria-label="Skica: Kako ujeti postajo">
+<div class="glava"><b class="ime">Kako ujeti postajo</b><p>Kapsula in postaja krožita 400 km nad Zemljo, kapsula 10 km zadaj. Z motorjem za hip potisneš naprej ali zavreš. <b>Napovej:</b> kje glede na postajo bo kapsula po enem svojem obhodu? <span class="navod pred">Izberi spremembo hitrosti, povleci črtkani krog na osi in vžgi motor.</span></p></div>
+<i class="zivo navod"></i>
+<div class="dvoje oder">
+<div><p class="graf"><b>Tir okoli Zemlje:</b> potisk in razmik sta 100‑krat povečana, Zemlja je pomanjšana</p><svg class="il" viewBox="0 0 328 250" height="250" role="img"><g data-g="tir"></g></svg></div>
+<div><p class="graf"><b>Pogled s postaje:</b> v pravem merilu</p><svg class="il vleci" viewBox="0 0 328 250" height="250" role="img"><g data-g="pogled"></g><g class="rocaj navod pred"><circle class="prst" r="24"/><circle class="telo" r="13"/><path class="smer" d="M-3-4.5l-4.5 4.5 4.5 4.5M3-4.5l4.5 4.5-4.5 4.5"/></g></svg></div>
+</div>
+<div class="upr"><label>Sprememba hitrosti: <b data-m="dv"></b><input type="range" min="-6" max="6" step="0.1" value="3" data-d="dv"></label><label class="pred">Tvoja napoved: <b data-m="ug"></b><input type="range" min="-120" max="100" step="1" value="0" data-d="ug"></label><button type="button" class="glavni pred" data-a="vzgi">Vžgi motor</button><span class="hitro" role="group" aria-label="Potisk iz lekcije in enako zaviranje"><button type="button" data-v="5">+5 m/s</button><button type="button" data-v="-5">−5 m/s</button></span><button type="button" class="odg" data-a="pavza">Ustavi</button><button type="button" class="odg" data-a="nova">Nova napoved</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Sprememba obhodnega časa</span><b class="pred navod">?</b><b class="odg" data-m="T"></b></div><div><span data-m="skrajna">Najvišje nad krožnico</span><b class="pred navod">?</b><b class="odg" data-m="h"></b></div><div><span>Premik glede na postajo</span><b class="pred navod">?</b><b class="odg" data-m="D"></b></div><div><span>Razdalja po obhodu</span><b class="pred navod">?</b><b class="odg" data-m="x"></b></div></div>
+<p class="opazi odg"><b>Opazi:</b> po potisku naprej se kapsula postaji za hip res približa. Nato se dvigne na daljši tir, tam potuje počasneje in zaostane. Zaviranje naredi obratno.<span class="navod"> Poišči še spremembo hitrosti, pri kateri je kapsula po enem obhodu ob postaji.</span><small>Prava sprememba tira se ne bi videla: pri 5 m/s je najvišja točka le 18 km nad krožnico s polmerom 6778 km. Novi tir je torej zares skoraj enak krožnici. V pogledu s postaje je vodoravno razdalja vzdolž krožnice, navpično višina nad njo ali pod njo.</small></p>
+</section>
+</template>

@@ -22,6 +22,9 @@ One package per lesson in `public/skice-lekcij/<name>/` (pattern: `public/skice-
 - Touch: `touchstart` handler with preventDefault (non-passive), otherwise the page scroll cuts off the drag. Do not redraw the handle on `pointerdown` or during a drag.
 - Check with real touch at 360 px and mouse at 1280 px, light and dark, keyboard, targets of at least 40 px, no covered labels. Regenerate `tisk.html` with `scripts/**/skice-tisk.cjs`.
 
+## References (j, 2026-12-29: »Naj ima vsaka tema tudi referencni material v učbeniku«)
+Every topic gets 2 to 5 freely and legally available sources for exactly this topic in `content/references/teme-<subject>.json` (`topicItems`, format and rules in `content/references/README.md`; shown at the end of the lesson). Link straight to the chapter, lecture or notes, not to the book's front page. Slovenian sources first where they exist, at least one with exercises if possible. Open every page (curl): copy title, author and licence from the page, never from memory; HTTP 200. The source must match the lesson's content, notation differences are fine. Check: `node --test test/vsebina/references.test.js`.
+
 ## Review
 Run `node scripts/vsebina/lesson-brief.js --review <ids>`. Check method, level, missing definitions, notation, sketch against text. After the truth check only spot-check numbers. Say whether each lesson is at least as good as the existing ones.
 
@@ -39,7 +42,52 @@ Fidelity: does each Lean statement say what the lesson says (hypotheses, units, 
 - `UNI-ULBF-CSTAT/linearna-regresija` (to write): normal equations by partial derivatives, SST = SSR + SSE, ANOVA table and F-test, intercept, multiple regression.
 - `UNI-UMFKBV-BIOMET/regresija-in-korelacija` (to write): experiments with a chosen x (fertiliser dose), quadratic response and optimum dose, replicates and lack of fit, calibration, comparing slopes.
 
-## Queue (j, 2026-12-29: »nadaljuj z naslednjimi temami po seznamu«)
+## Queue 1: all of physics at UL FMF (j, 2026-12-29: »najprej do konca pokrij fiziko na UL FMF«)
+88 topics (`node scripts/vsebina/fakultetne-lekcije.js --program UL-FMF-FIZ`), pairs in study order. Course prefix `UNI-ULFMF-` unless given.
+1. MEHANIKA1: centralne-sile-in-keplerjev-problem + lagrangeov-formalizem
+2. KLASMEH/hamiltonov-formalizem + UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe
+3. EMPOLJE: magnetostatika + maxwellove-enacbe
+4. UNI-ULFKKT-KVANT: uvod-v-kvantno-mehaniko + harmonski-oscilator
+5. UNI-ULFKKT-KVANT: vrtilna-kolicina-in-vodikov-atom + spin
+6. MODERNA1: vodikov-atom-in-kvantna-stevila + spin-in-vecelektronski-atomi
+7. UNI-ULFKKT-KVANT/perturbacijska-teorija + MODERNA2/molekule-in-trdna-snov
+8. STATTERMO: boltzmannova-porazdelitev + particijska-funkcija
+9. STATTERMO/kvantni-plini + FTS/kristalne-strukture
+10. FTS: rentgenska-difrakcija + fononi-in-toplotna-kapaciteta
+11. FTS/pasovna-struktura + WELEKTR1/diode
+12. WELEKTR1: linearna-vezja + izmenicni-tok
+13. WELEKTR1: tranzistorji + idealni-operacijski-ojacevalnik
+14. WELEKTR1/uporaba-operacijskih-ojacevalnikov + NFIZMER/operacijski-ojacevalnik
+15. NFIZMER: fourierova-analiza-signalov + sum-in-razmerje-signal-sum
+16. NFIZMER/detektorji-svetlobe + UNI-ULFS-NMEHATR/delovanje-laserja
+17. NJEDRA: modeli-jedra + razpadi-alfa-beta-in-gama
+18. NJEDRA: jedrske-reakcije + interakcija-sevanja-s-snovjo
+19. NJEDRA: sibka-interakcija + kvarki-in-hadroni
+20. MODERNA2/osnovni-delci + NFIZPRAK4/detektorji-sevanja
+21. NMEHKONT: tenzor-napetosti + tenzor-deformacij
+22. NMEHKONT: hookov-zakon-za-izotropno-snov + elasticni-valovi
+23. NMEHKONT: navier-stokesova-enacba + vrtincnost-in-potencialni-tok
+24. NASTRO1: nebesne-koordinate + keplerjevi-zakoni
+25. NASTRO1: teleskopi + sevanje-zvezd
+26. NASTRO1: hertzsprung-russellov-diagram + galaksije
+27. NASTRO1/kozmologija + NOSNMET/sestava-in-plasti-atmosfere
+28. WFIZATM: sile-v-atmosferi + suhoadiabatni-in-vlaznoadiabatni-gradient
+29. WFIZATM: vlaga-in-oblaki + sevanje-v-atmosferi
+30. NOSNMET/splosna-cirkulacija + UNI-ULFS-NMERITVE/merjenje-temperature
+31. UNI-ULFS-NMERITVE: merilni-sistem + zajem-in-vzorcenje-signalov
+32. NFIZPRAK1/zapis-meritev-in-porocilo + UNI-ULFKKT-NPRFIZ/statisticna-obdelava-rezultatov
+33. UNI-ULFKKT-NPRFIZ/napake-in-prilagajanje + UNI-ULFKKT-NOSNPROG/graficni-prikaz-in-obdelava-podatkov
+34. NRACPRAK/latex + NRACPRAKF/numericno-racunanje-z-numpy
+35. NFIZPRAK2/specificna-toplota-in-kalorimetrija + NFIZPRAK3/osciloskop-in-merilni-instrumenti
+36. NFIZPRAK3/nihajni-krog + NFIZPRAK5/interferometrija
+37. NFIZPRAK4: franck-hertzov-poskus + hallov-pojav
+38. NFIZPRAK5: molekulska-spektroskopija + spektroskopija-zarkov-gama
+39. NFIZPRAK5: jedrska-magnetna-resonanca + superprevodnost
+40. MAT4/posebne-funkcije + MATFIZ/posebne-funkcije
+
+Close to existing lessons of other courses (check first whether the existing lesson can serve the topic; write only what is missing): MATFIZ/{gradient-divergenca-in-rotor, krivuljni-in-ploskovni-integrali, parcialne-diferencialne-enacbe, potencne-in-fourierove-vrste}, NRACPRAKF/{napake-in-prilagajanje, numericno-resevanje-diferencialnih-enacb}, VERJFIZ/{klasicna-verjetnost, slucajne-spremenljivke-in-porazdelitve}.
+
+## Queue 2, after physics (j, 2026-12-29: »nadaljuj z naslednjimi temami po seznamu«)
 Pairs in writing order; new topics come before more Lean proofs. After these pairs continue with `node scripts/vsebina/fakultetne-lekcije.js --json` (`programs` ≥ 5, most programmes first).
 1. WRASTBIOK/rastlinski-hormoni + AFIZROST/fotosinteza
 2. NIMUNO/prirojena-imunost + NFIZIOL/endokrini-sistem
