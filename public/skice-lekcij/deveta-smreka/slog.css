@@ -13,7 +13,7 @@
 .il .stara{stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5;fill:none}.il .nova{stroke:var(--s-p);stroke-width:3;fill:none}
 .il .odmik{stroke:var(--s-9);stroke-width:1.6;stroke-dasharray:3 3;fill:none}.il .drevo{fill:var(--text);stroke:var(--surface);stroke-width:1.5}
 .deveta{cursor:grab;touch-action:none}.deveta .prst{fill:var(--s-9);opacity:.16}.deveta .jedro{fill:var(--s-9);stroke:var(--surface);stroke-width:2}.il .t9{fill:var(--s-9)}
-.deveta:focus-visible{outline:none}.deveta:focus-visible .prst{opacity:.3;stroke:var(--text);stroke-width:2.5}
+.deveta:focus{outline:none}.deveta:focus-visible .prst{opacity:1;fill-opacity:.3;stroke:var(--text);stroke-width:2.5}
 .skica .legenda{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;padding:4px 16px;font-size:15px;line-height:1.4}
 .legenda span::before{content:"";display:inline-block;width:26px;margin-right:7px;vertical-align:middle;border-top:3px solid var(--s-p)}.legenda .l1::before{border-top:2px dashed var(--muted)}
 .skica .upr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px 0}
