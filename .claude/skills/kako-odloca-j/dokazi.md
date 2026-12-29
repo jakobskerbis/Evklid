@@ -257,6 +257,8 @@ Dogovori:
 - **D215** 29. 12. Novo stalno pravilo. j: »Najvec 2 subagenta na nit«. Nadomešča »Odpravi limit na stevilo subagentov« (21. 12.) in čim več pomočnikov pri fakultetnih lekcijah (24. 12.). Vir: živi del koordinacije.
 - **D216** 22. 12. (koordinator B). j: »Odmrzni 3d svet«. Atlas, mikroskop in modeli pod `/3d`. Vir: živi del koordinacije, `docs/wiki/Odlocitve.md`.
 - **D217** 22. in 24. 12. Laboratorij odmrznjen za korake načrta boljših modelov (#994), nato na kartici »Nadaljuj laboratorij in atlas«. Vir: `docs/wiki/Odlocitve.md`, opis #1669.
+- **D218** 29. 12. Vprašanje, ali nočna objava velja za vse ali jo koordinator B sme preskočiti. j: »Nocna objava velja za vse«. Vir: seja ponedeljkovega opomnika.
+- **D219** 29. 12. Vprašanje, kdo ima UI/UX. j: »Ui/ux ima profil a«. Vir: ista seja.
 
 ## Štetje kartic (za SKILL.md, razdelek »Kartice«)
 

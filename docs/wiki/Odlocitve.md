@@ -20,6 +20,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 | Datum | Odločitev | Vir |
 |---|---|---|
 | 29. 12. 2026 | Pravila poenotena: vsako ima en vir, podvojene strani wikija (Pravila razvoja, Stanje) izbrisane | [Domov](Domov.md) »Kako je wiki urejen« |
+| 29. 12. 2026 | Nočna objava (3–5 h) velja za vse; izjema koordinatorja B z dne 10. 12. ne velja več | B10, [Posodobitve](../posodobitve.md) |
 | 29. 12. 2026 | UI/UX ima profil A (prej nit profila B) | [Koordinacija](../koordinacija.md) §2 |
 | 29. 12. 2026 | Največ 2 pomočnika naenkrat na nit | B15d, [Navodila](Navodila.md) |
 | 24. 12. 2026 | Laboratorij in atlas se nadaljujeta | kartica, #1669 |

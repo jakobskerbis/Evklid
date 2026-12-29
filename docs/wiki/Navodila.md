@@ -67,7 +67,7 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Objava samo ponoči med 3. in 5. uro; `[nujno]` takoj; hitra vrnitev na prejšnjo različico. Izjema: za koordinatorja B si 10. 12. rekel »Ignoriraj prepoved objav« (objava takoj po zelenih testih) | 10. 12. 2026 | B10, [Posodobitve](../posodobitve.md) |
+| Objava samo ponoči med 3. in 5. uro, za vse niti obeh profilov; `[nujno]` takoj; hitra vrnitev na prejšnjo različico. | 10. 12. 2026, za vse potrjeno 29. 12. 2026 | B10, [Posodobitve](../posodobitve.md) |
 
 ## Denar in stroški
 
@@ -120,6 +120,7 @@ Claudovih omejitvah porabe.
 | Prej | Zamenjano z |
 |---|---|
 | Nit sme navaden PR po enem pregledu in zelenem CI združiti sama (10. 11.) | B1: združitev samo na kartici (25. 11.) |
+| Izjema za koordinatorja B: objava takoj po zelenih testih (»Ignoriraj prepoved objav«, 10. 12.) | nočna objava velja za vse (29. 12.) |
 | Objava takoj po zelenih testih (24. 11.) | objava samo ponoči (od 10. 12.) |
 | Največ 2 agenta na nit (do 7. 12.) | B15a: največ en pomočnik naenkrat, več samo na tvojo prošnjo |
 | Največ en pomočnik naenkrat, več samo na tvojo prošnjo (7. 12.) | B15b: brez omejitve števila pomočnikov (21. 12.) |

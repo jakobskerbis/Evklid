@@ -5,7 +5,7 @@ description: "Kako j (lastnik Evklida) odloča in kaj pričakuje. Uporabi pred v
 
 # Kako odloča j
 
-Napoved iz 217 dokazov v `dokazi.md` (D001–D217, 29. 10.–29. 12. 2026). Številke D… kažejo tja.
+Napoved iz 219 dokazov v `dokazi.md` (D001–D219, 29. 10.–29. 12. 2026). Številke D… kažejo tja.
 »Sklep« pomeni, da j tega ni izrekel; to je razlaga iz dokazov.
 
 ## a) Kako uporabljati
@@ -64,7 +64,7 @@ Izrecna pravila z dokazi; velja novejše, prejšnja različica je v oklepaju. Kr
 - B7 Lean (`docs/lean.md`): navaden PR 2 pregleda in varovala v CI; 4 pregledi za lean.yml, toolchain, pot do prikaza dokazov Lean (do 21. 12. »Formalno dokazano«), PV-15, PV-16 in vsa varovala (lean-lekcije.mjs/.yml, lean-aksiomi.mjs) (26. 11. D129, D136; prej 25. 11. vsi 4, D119).
 - B8 Vsak popravek ima regresijski test. Zelen CI ni dokaz matematične ali pedagoške pravilnosti (1. 12. D171; 26. 11. D154).
 - B9 CI ob vsakem PR, nov push prekliče star zagon, veja mora biti pred združitvijo usklajena z main (6. 11. D029; 24. 11. D090; 1. 12. D185, D189).
-- B10 Objava do 10. 12. takoj po zelenih testih, od 10. 12. samo 3–5 h ponoči (za koordinatorja B j 10. 12.: »Ignoriraj prepoved objav«); [nujno] in ročni zagon takoj; hitra vrnitev VRNI_NA (26. 11. D160; prej 24. 11. »Takoj, vedno« D094, 19. 11. noč D074). Po združitvi sporoči preverjen čas objave, ne ugibaj (D047).
+- B10 Objava do 10. 12. takoj po zelenih testih, od 10. 12. samo 3–5 h ponoči za vse niti (29. 12. D218: »Nocna objava velja za vse«; izjema za koordinatorja B z dne 10. 12. ne velja več); [nujno] in ročni zagon takoj; hitra vrnitev VRNI_NA (26. 11. D160; prej 24. 11. »Takoj, vedno« D094, 19. 11. noč D074). Po združitvi sporoči preverjen čas objave, ne ugibaj (D047).
 - B11 Potrjen načrt ni potrjena koda; odobrena izvedba ni odobrena združitev (D103, D113).
 - B12 PR z novim modulom pove, kaj nadomesti ali zakaj nič ne more iti (19. 11. D073).
 
