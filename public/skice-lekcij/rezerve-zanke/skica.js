@@ -143,9 +143,12 @@ SKICE.lopatica = (root) => {
     vstavi(el.querySelector(".odz svg"), s, W, 154, opis);
   };
 
+  // Zakasnitev do meje je odgovor na napoved, zato jo pokažemo šele, ko učenec prvič premakne τ.
+  let poskusil = false;
   const slika = () => {
     const [K, ms] = [+vnos.K.value, +vnos.tau.value];
     const tau = ms / 1000;
+    poskusil ||= ms > 0;
     const r = rezervi(K, tau);
     const y = odziv(K, tau);
     const st0 = r.fm * KOT;
@@ -159,7 +162,7 @@ SKICE.lopatica = (root) => {
     m("gm", st(r.gm, mest(r)));
     m("wc", `${st(r.wc, 1)} s⁻¹`);
     m("km", `${st(K * r.gm, 1)} s⁻¹`);
-    m("se", stabilna ? `${st((r.fm / r.wc) * 1000, 1)} ms` : meja ? "nič" : "–");
+    m("se", !poskusil && stabilna ? "napovej" : stabilna ? `${st((r.fm / r.wc) * 1000, 1)} ms` : meja ? "nič" : "–");
     m("mp", !stabilna ? "–" : prenihaj < 0.0005 ? "ga ni" : `${st(prenihaj * 100, 0)} %`);
     const opis = meja
       ? "Meja stabilnosti: krivulja gre skozi −1. Nihanje ne zamre in ne raste."

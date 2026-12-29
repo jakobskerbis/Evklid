@@ -52,7 +52,7 @@ Koeficient pri prvem ulomku dobimo z množenjem s $s - \mathrm{j}\omega$ in vsta
 :::premisli
 Sistem s prenosno funkcijo $G(s) = \dfrac{1}{s - 1}$ ima $|G(\mathrm{j}\omega)| = \dfrac{1}{\sqrt{1 + \omega^2}}$, enako kot stabilen $\dfrac{1}{s + 1}$. Ali bi z meritvijo s sinusnim vhodom dobil isti amplitudni graf?
 ---
-Ne. Pol $s = 1$ v odzivu praviloma pusti člen z $e^{t}$, ki raste in sinus kmalu preglasi. $G(\mathrm{j}\omega)$ lahko izračunaš, ustaljenega sinusa pa ne izmeriš. Pogoj o polih v izreku ni formalnost. Nestabilne naprave zato merijo v stabilni zaprti zanki.
+Ne. Pol $s = 1$ v odzivu praviloma pusti člen z $e^{t}$, ki raste in sinus kmalu preglasi. $G(\mathrm{j}\omega)$ lahko izračunaš, ustaljenega sinusa pa ne izmeriš. Izrek o frekvenčnem odzivu velja le, če imajo vsi poli negativen realni del; ta pogoj ni formalnost. Nestabilne naprave zato merijo v stabilni zaprti zanki.
 :::
 
 ### Bodejev diagram: množenje postane seštevanje
@@ -218,10 +218,10 @@ $$g_m = \frac{1}{|L(\mathrm{j}\omega_\pi)|}.$$
 :::premisli
 V regulacijski zanki zamenjaš senzor z enako občutljivim, ki isti signal pošlje z zakasnitvijo. Statično ojačenje je nespremenjeno. Zakaj lahko zanka vseeno zaniha?
 ---
-Zakasnitev $\tau$ amplitude ne spremeni, fazi pa odšteje $\omega\tau$. Prehodna frekvenca ostane ista, fazna rezerva se zmanjša za $\omega_c\tau$. Ko pade na nič, je $L(\mathrm{j}\omega_c) = -1$ in zanka niha. Pri enaki fazni rezervi velja: čim višja je $\omega_c$, tem manj zakasnitve zanka prenese.
+Zakasnitev $\tau$ amplitude ne spremeni, fazi pa odšteje $\omega\tau$. Prehodna frekvenca $\omega_c$, pri kateri je amplituda odprte zanke $L$ enaka $1$, zato ostane ista, fazna rezerva se zmanjša za $\omega_c\tau$. Ko pade na nič, je $L(\mathrm{j}\omega_c) = -1$ in zanka niha. Pri enaki fazni rezervi velja: čim višja je $\omega_c$, tem manj zakasnitve zanka prenese.
 :::
 
-Poskusi na skici. V njej je zanka z zgornje slike, ki krmili nagib lopatice vetrnice (računa jo Primer 3), senzorju pa lahko dodaš zakasnitev. Najprej napovej: katera krivulja Bodejevega diagrama se bo premaknila in pri kolikšni zakasnitvi bo zanka s $K = 15$ postala nestabilna? Pomagaj si s fazno rezervo in prehodno frekvenco. Nato zakasnitev vrni na nič, povečuj ojačenje do meje in primerjaj, kako se obakrat spremeni Nyquistova krivulja.
+Poskusi na skici. V njej je zanka z zgornje slike, ki krmili nagib lopatice vetrnice (računa jo Primer 3), senzorju pa lahko dodaš zakasnitev. Najprej napovej: katera krivulja Bodejevega diagrama se bo premaknila in pri kolikšni zakasnitvi bo zanka s $K = 15$ postala nestabilna? Fazno rezervo in prehodno frekvenco prebereš pod skico, zakasnitev do meje pa izračunaj sam. Nato zakasnitev vrni na nič, povečuj ojačenje do meje in primerjaj, kako se obakrat spremeni Nyquistova krivulja.
 
 :::skica rezerve-zanke/lopatica
 opis: Interaktivna skica. Učenec spreminja ojačenje K od 3 do 75 in zakasnitev senzorja od 0 do 80 ms; Bodejev in Nyquistov diagram odprte zanke ter odziv zaprte zanke na skok se spreminjajo hkrati. Na začetku je K = 15 brez zakasnitve: amplitudna rezerva je 4, fazna 32,7 stopinje. Pri K = 60 gre krivulja skozi točko −1 in nihanje ne zamre. Pri K = 15 zanka prenese približno 55,6 ms zakasnitve, pri 56 ms nihanje že raste.
@@ -284,7 +284,7 @@ $\arg L = -90^\circ - \arctan\omega T_1 - \arctan\omega T_2$, $\quad |L| = \dfra
 
 1. (a) Lomni frekvenci sta $1/0{,}1 = 10$ in $1/0{,}02 = 50$ (v $\mathrm{s^{-1}}$). Začetna asimptota $15/\omega$ ima naklon $-20\,\mathrm{dB}$ na dekado in bi prečkala $0\,\mathrm{dB}$ pri $\omega = 15$. Po $\omega = 10$ je naklon $-40$, po $\omega = 50$ pa $-60\,\mathrm{dB}$ na dekado.
 2. Pri $\omega = 10$ je asimptota pri $20\log_{10}1{,}5 \approx 3{,}5\,\mathrm{dB}$, prava krivulja približno $3\,\mathrm{dB}$ niže. Prehodna frekvenca bo torej malo nad $10\,\mathrm{s^{-1}}$.
-3. (b) Faza $-180^\circ$ zahteva $\arctan 0{,}1\omega + \arctan 0{,}02\omega = 90^\circ$. To velja, ko je produkt argumentov $1$: $0{,}002\omega^2 = 1$, torej $\omega_\pi = \sqrt{500} \approx 22{,}4\,\mathrm{s^{-1}}$.
+3. (b) Faza $-180^\circ$ zahteva $\arctan 0{,}1\omega + \arctan 0{,}02\omega = 90^\circ$. Vsota dveh takih kotov je $90^\circ$, ko je produkt njunih tangensov $1$: $0{,}1\omega \cdot 0{,}02\omega = 0{,}002\omega^2 = 1$, torej $\omega_\pi = \sqrt{500} \approx 22{,}4\,\mathrm{s^{-1}}$.
 4. Tam je $\omega\sqrt{1 + 5}\sqrt{1 + 0{,}2} = \sqrt{500 \cdot 6 \cdot 1{,}2} = 60$. Zato je $|L| = 15/60 = 0{,}25$ in $g_m = 4$, približno $12\,\mathrm{dB}$.
 5. Prehodno frekvenco poiščemo s poskušanjem iz pogoja $\omega\sqrt{1 + 0{,}01\omega^2}\sqrt{1 + 0{,}0004\omega^2} = 15$: $\omega_c \approx 10{,}26\,\mathrm{s^{-1}}$.
 6. Faza je tam $-90^\circ - 45{,}7^\circ - 11{,}6^\circ = -147{,}3^\circ$, torej $\varphi_m \approx 32{,}7^\circ$. Amplituda in faza s frekvenco padata, fazna rezerva je pozitivna, zanka je stabilna.
@@ -312,7 +312,7 @@ $G(s) = \dfrac{K}{(T_1s + 1)(T_2s + 1)}$, $\quad T_i = \dfrac{1}{\omega_i}$
 :::premisli
 Sistem $G(s) = \dfrac{10}{(s/50 + 1)(s/800 + 1)}$ dobi sinus s krožno frekvenco $200\,\mathrm{s^{-1}}$. Kolikšna sta ojačenje in faza?
 ---
-Velja $\omega T_1 = 4$ in $\omega T_2 = 0{,}25$. Ojačenje je $\frac{10}{\sqrt{17}\sqrt{1{,}0625}} = \frac{40}{17} \approx 2{,}35$ oziroma $7{,}4\,\mathrm{dB}$. Asimptota da $20 - 20\log_{10}4 \approx 8{,}0\,\mathrm{dB}$, le pol decibela več. Faza je $-\arctan 4 - \arctan 0{,}25 = -90^\circ$, natanko, ker je $4 \cdot 0{,}25 = 1$. Napoved faze je tudi preizkus: če izmeriš precej večji zaostanek, model ni popoln; naprava ima morda mrtvi čas ali ničlo v desni polravnini.
+Velja $\omega T_1 = 200/50 = 4$ in $\omega T_2 = 200/800 = 0{,}25$. Ojačenje je $\frac{10}{\sqrt{17}\sqrt{1{,}0625}} = \frac{40}{17} \approx 2{,}35$ oziroma $7{,}4\,\mathrm{dB}$. Asimptota da $20 - 20\log_{10}4 \approx 8{,}0\,\mathrm{dB}$, le pol decibela več. Faza je $-\arctan 4 - \arctan 0{,}25 = -90^\circ$, natanko, ker je $4 \cdot 0{,}25 = 1$. Napoved faze je tudi preizkus: če izmeriš precej večji zaostanek, model ni popoln; naprava ima morda mrtvi čas ali ničlo v desni polravnini.
 :::
 
 ## Pogoste napake

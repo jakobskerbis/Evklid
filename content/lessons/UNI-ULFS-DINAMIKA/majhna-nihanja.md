@@ -91,7 +91,7 @@ Pojav se imenuje **utripanje**. V aplikaciji drsnik premakni proti $0$: šibkej�
 :::premisli
 Dve enaki črpalki na vzmetnih podstavkih povezuje prožna cev in nihanje se v celoti seli med njima. Črpalko B nato postavimo na mehkejše podstavke. Ali bo črpalka A po sunku še vedno skoraj obstala?
 ---
-Ne. Popolna selitev zahteva, da se črpalki ujemata v lastni frekvenci, ki bi jo imela vsaka ob mirujoči drugi. Pri mehkejših podstavkih vzorca z različnima frekvencama v gibanju A nista več enako močna, zato se nikoli ne izničita. Če koeficient podstavkov B zmanjšamo z $1{,}00$ na $0{,}80\,\mathrm{MN/m}$, amplituda A pade le na približno $69\,\%$ začetne.
+Ne. Popolna selitev zahteva, da se črpalki ujemata v lastni frekvenci, ki bi jo imela vsaka ob mirujoči drugi. Gibanje A je vsota dveh nihanj z različnima frekvencama. Pri mehkejših podstavkih B ti nihanji nista več enako močni, zato se nikoli ne izničita. Primer: podstavki A imajo koeficient $1{,}00\,\mathrm{MN/m}$, cev $0{,}105\,\mathrm{MN/m}$. Če koeficient podstavkov B zmanjšamo z $1{,}00$ na $0{,}80\,\mathrm{MN/m}$, amplituda A pade le na približno $69\,\%$ začetne.
 :::
 
 ### Od poljubnega sistema do vzmeti
@@ -179,7 +179,7 @@ opis: Interaktivna skica. Učenec izbere začetna odmika črpalk A in B in togos
 Če je $\omega_s = 0$, enačba da $\eta_s = \eta_s(0) + \dot\eta_s(0)\,t$: gibanje poteka brez povračilne sile, ker se vzmeti pri njem ne deformirajo. Tak je na primer prosti zasuk cele gredi v ležajih.
 
 :::premisli
-Merilna skupina poroča o dveh nihajočih masah, $m_A = 2\,\mathrm{kg}$ in $m_B = 1\,\mathrm{kg}$. Pri nižji frekvenci sta odmika v razmerju $1 : 1$, pri višji v razmerju $1 : (-1)$. Zakaj v poročilu nekaj ni v redu, če dušenja skoraj ni?
+Masi $m_A = 2\,\mathrm{kg}$ in $m_B = 1\,\mathrm{kg}$ sta povezani z vzmetmi. Merilna skupina poroča o njunih lastnih načinih: pri nižji lastni frekvenci sta odmika v razmerju $1 : 1$, pri višji v razmerju $1 : (-1)$. Zakaj v poročilu nekaj ni v redu, če dušenja skoraj ni?
 ---
 Obliki z različnima frekvencama morata biti ortogonalni glede na maso. Tu pa je $2 \cdot 1 \cdot 1 + 1 \cdot 1 \cdot (-1) = 1$, kar ni nič. Pri prvi obliki $1 : 1$ mora biti druga $1 : (-2)$: lažja masa niha z dvakrat večjo amplitudo. Tako preverjanje je v praksi običajen preizkus meritve.
 :::
@@ -206,7 +206,7 @@ $ml^2\ddot\theta_1 = -mgl\,\theta_1 - kh^2(\theta_1 - \theta_2)$ in simetrično 
 1. Vzmet se pri majhnih kotih raztegne za $h(\theta_1 - \theta_2)$, njena sila ima ročico $h$. Od tod faktor $h^2$ v enačbi navorov.
 2. Nihali sta enaki, zato sta obliki $(1; 1)$ in $(1; -1)$, kot pri črpalkah.
 3. Sočasno nihanje vzmeti ne raztegne: $\omega_1^2 = g/l = 9{,}81/0{,}80 = 12{,}2625$, torej $\omega_1 \approx 3{,}502\,\mathrm{s^{-1}}$.
-4. Pri nasprotnem nihanju je $\omega_2^2 = \dfrac{g}{l} + \dfrac{2kh^2}{ml^2}$. Dodatek je $\dfrac{2 \cdot 2{,}0 \cdot 0{,}16}{0{,}50 \cdot 0{,}64} = 2{,}0$, zato je $\omega_2 = \sqrt{14{,}2625} \approx 3{,}777\,\mathrm{s^{-1}}$.
+4. Pri nasprotnem nihanju je $\theta_2 = -\theta_1$, vzmet se raztegne za dvojni $h\theta_1$, zato je $\omega_2^2 = \dfrac{g}{l} + \dfrac{2kh^2}{ml^2}$. Dodatek je $\dfrac{2 \cdot 2{,}0 \cdot 0{,}16}{0{,}50 \cdot 0{,}64} = 2{,}0$, zato je $\omega_2 = \sqrt{14{,}2625} \approx 3{,}777\,\mathrm{s^{-1}}$.
 5. Razlika je $0{,}2748\,\mathrm{s^{-1}}$ in $t_p = \pi/0{,}2748 \approx 11{,}4\,\mathrm{s}$.
 6. Odgovor: lastni frekvenci sta $3{,}50\,\mathrm{s^{-1}}$ in $3{,}78\,\mathrm{s^{-1}}$. Nihanje se preseli v približno $11{,}4\,\mathrm{s}$, to je v približno šestih nihajih in pol.
 
@@ -228,7 +228,7 @@ $\det(\mathbf K - \omega^2\mathbf M) = 0$; pri vsiljenem nihanju $(\mathbf K - \
 3. (a) Frekvenčna enačba: $(2{,}6 - 2{,}4z)(0{,}2 - 0{,}2z) - 0{,}2^2 = 0$. Uredimo jo v $z^2 - \frac{25}{12}z + 1 = 0$ z rešitvama $z_1 = \frac{3}{4}$ in $z_2 = \frac{4}{3}$.
 4. Lastni frekvenci: $\omega_1 = 100\sqrt{0{,}75} \approx 86{,}6\,\mathrm{s^{-1}}$ in $\omega_2 = 100\sqrt{4/3} \approx 115{,}5\,\mathrm{s^{-1}}$.
 5. Obliki iz druge vrstice, $(0{,}2 - 0{,}2z)a_2 = 0{,}2a_1$: pri $z_1$ je $a_2 = 4a_1$, pri $z_2$ je $a_2 = -3a_1$. Preizkus: $240 \cdot 1 \cdot 1 + 20 \cdot 4 \cdot (-3) = 0$.
-6. (b) Pri $z = 1$ je druga vrstica $-0{,}2a_1 + 0 \cdot a_2 = 0$, zato je $a_1 = 0$. Prva vrstica da $-k_2a_2 = F_0$, torej $a_2 = -500/200\,000 = -0{,}0025$ (v metrih).
+6. (b) Ustaljeno nihanje ima frekvenco sile, zato vstavimo $\mathbf q = \mathbf a\cos\Omega t$ in dobimo $(\mathbf K - \Omega^2\mathbf M)\,\mathbf a = \mathbf F$. Pri $z = 1$ je druga vrstica $-0{,}2a_1 + 0 \cdot a_2 = 0$, zato je $a_1 = 0$. Prva vrstica da $-k_2a_2 = F_0$, torej $a_2 = -500/200\,000 = -0{,}0025$ (v metrih).
 7. Odgovor: ventilator v tem modelu obstane, dodatna masa pa niha z amplitudo $2{,}5\,\mathrm{mm}$ in prek vzmeti ves čas uravnoveša silo rotorja. Cena sta dve novi resonanci, pri približno $827$ in $1103$ vrtljajih na minuto. Rešitev je zato dobra pri stalnih vrtljajih.
 
 ### Primer 3 (izpitna raven): kompresor na dveh vzmeteh
@@ -236,7 +236,7 @@ $\det(\mathbf K - \omega^2\mathbf M) = 0$; pri vsiljenem nihanju $(\mathbf K - \
 Batni kompresor z maso $m = 1000\,\mathrm{kg}$ obravnavamo kot togo telo. Vztrajnostni moment okoli vodoravne osi skozi težišče, pravokotne na sliko, je $J = 640\,\mathrm{kg\,m^2}$. Stoji na navpičnih vzmeteh, $1{,}00\,\mathrm{m}$ levo in $1{,}00\,\mathrm{m}$ desno od težišča, s $k_L = 224\,\mathrm{kN/m}$ in $k_D = 416\,\mathrm{kN/m}$. (a) Zapiši $\mathbf M$ in $\mathbf K$ za navpični odmik težišča $y$ in majhen zasuk $\varphi$. (b) Določi lastni frekvenci in točko, ki pri posameznem načinu miruje. (c) Kompresor naj bi se vrtel s $320$ vrtljaji na minuto. Presodi.
 
 **Podatki:** $m = 1000\,\mathrm{kg}$, $J = 640\,\mathrm{kg\,m^2}$, vzmeti pri $x = -1{,}00\,\mathrm{m}$ in $x = 1{,}00\,\mathrm{m}$, $k_L = 224\,\mathrm{kN/m}$, $k_D = 416\,\mathrm{kN/m}$, $n = 320\,\mathrm{min^{-1}}$
-**Iščemo:** $\mathbf M$, $\mathbf K$, $\omega_1$, $\omega_2$, vozlišči $x_1$ in $x_2$
+**Iščemo:** $\mathbf M$, $\mathbf K$, $\omega_1$, $\omega_2$, vozlišči (mirujoči točki) $x_1$ in $x_2$
 
 :::formula
 odmik točke pri $x$: $y + x\varphi$; $\quad V = \frac{1}{2}k_L(y - \varphi)^2 + \frac{1}{2}k_D(y + \varphi)^2$ ($x$ v metrih)
@@ -292,7 +292,7 @@ $J_1\ddot\theta_1 = -k_t(\theta_1 - \theta_2)$, $\quad J_2\ddot\theta_2 = -k_t(\
 3. Naprej sam: izračunaj neničelno frekvenco, iz ortogonalnosti določi obliko in povej, kje na gredi je točka, ki pri torzijskem nihanju miruje glede na enakomerno vrtenje.
 
 :::premisli
-Rotorja z vztrajnostnima momentoma $J_1 = 600\,\mathrm{kg\,m^2}$ in $J_2 = 300\,\mathrm{kg\,m^2}$ povezuje gred s torzijsko togostjo $2{,}0\,\mathrm{MN\,m/rad}$. Kolikšna je frekvenca torzijskega nihanja in kje je vozlišče?
+Rotorja z vztrajnostnima momentoma $J_1 = 600\,\mathrm{kg\,m^2}$ in $J_2 = 300\,\mathrm{kg\,m^2}$ povezuje enakomerna gred s torzijsko togostjo $k_t = 2{,}0\,\mathrm{MN\,m/rad}$, ki se v ležajih prosto vrti. Kolikšna je frekvenca torzijskega nihanja in kje na gredi je vozlišče, točka, ki pri tem nihanju miruje?
 ---
 $\omega_2^2 = k_t\left(\frac{1}{J_1} + \frac{1}{J_2}\right) = \frac{2{,}0 \cdot 10^6}{200} = 10^4\,\mathrm{s^{-2}}$, torej $\omega_2 = 100\,\mathrm{s^{-1}}$ oziroma $15{,}9\,\mathrm{Hz}$. Ortogonalnost z obliko $(1; 1)$ zahteva $600\theta_1 + 300\theta_2 = 0$, zato je $\theta_1 : \theta_2 = 1 : (-2)$. Zasuk se vzdolž enakomerne gredi spreminja linearno, zato je vozlišče na tretjini gredi od turbine: bliže rotorju z večjim vztrajnostnim momentom.
 :::
@@ -360,7 +360,7 @@ Tri enaka korita vibracijskega transporterja, vsako z maso $m = 50\,\mathrm{kg}$
 1. (a) Matrika $\mathbf K$ ima na diagonali $2k$, ob njej $-k$, v vogalih $0$. Z $\mu = m\omega^2/k$ je frekvenčna enačba $(2 - \mu)\left[(2 - \mu)^2 - 2\right] = 0$.
 2. Rešitve so $\mu = 2 - \sqrt{2}$, $\mu = 2$ in $\mu = 2 + \sqrt{2}$. Ker je $k/m = 400\,\mathrm{s^{-2}}$, so frekvence $\omega_1 \approx 15{,}3\,\mathrm{s^{-1}}$, $\omega_2 \approx 28{,}3\,\mathrm{s^{-1}}$ in $\omega_3 \approx 37{,}0\,\mathrm{s^{-1}}$.
 3. Prva vrstica, $(2 - \mu)a_1 = a_2$, in tretja, $(2 - \mu)a_3 = a_2$, dasta oblike $(1; \sqrt{2}; 1)$, $(1; 0; -1)$ in $(1; -\sqrt{2}; 1)$.
-4. (b) Začetni odmiki so nič, hitrosti $(v_0; 0; 0)$. Projekcija s kvadrati norm $4m$, $2m$, $4m$ da $\dot\eta_1(0) = v_0/4$, $\dot\eta_2(0) = v_0/2$, $\dot\eta_3(0) = v_0/4$.
+4. (b) Začetni odmiki so nič, hitrosti $(v_0; 0; 0)$. Pri projekciji so imenovalci $\mathbf a_r^{\mathsf T}\mathbf M\mathbf a_r$ po vrsti $4m$, $2m$, $4m$, števec je vsakič $mv_0$. Sledi $\dot\eta_1(0) = v_0/4$, $\dot\eta_2(0) = v_0/2$, $\dot\eta_3(0) = v_0/4$.
 5. Vsaka normalna koordinata je $\eta_r = \dfrac{\dot\eta_r(0)}{\omega_r}\sin\omega_rt$. Za srednje korito je
    $$x_2 = \frac{\sqrt{2}\,v_0}{4}\left(\frac{\sin\omega_1t}{\omega_1} - \frac{\sin\omega_3t}{\omega_3}\right).$$
 6. Faktor pred oklepajem je $0{,}1414\,\mathrm{m/s}$, zato sta amplitudi $0{,}1414/15{,}31 \approx 0{,}00924$ in $0{,}1414/36{,}96 \approx 0{,}00383$ (v metrih). Torej $x_2 \approx 9{,}24\,\mathrm{mm}\,\sin\omega_1t$ $-\ 3{,}83\,\mathrm{mm}\,\sin\omega_3t$.
@@ -392,7 +392,7 @@ Pri nihanju z obliko $(x_1; x_2)$ na masi delujeta vztrajnostni sili, sorazmerni
 2. Iz nje: $5 \cdot 725/800 \approx 4{,}531$ in $7{,}531$. Oblika je $(0{,}6017; 1)$.
 3. Še enkrat: $4{,}502$ in $7{,}502$. Oblika je $(0{,}6001; 1)$.
 
-Oblika se ustali pri $(0{,}6; 1)$. Lastni način je torej oblika, ki jo lastne vztrajnostne sile natanko poustvarijo. Zadnje število da tudi frekvenco: $\omega_1^2 \approx g/7{,}502 \approx 1{,}308\,\mathrm{s^{-2}}$. Postopek se v splošnem ustali pri najnižjem načinu, če ga začetna oblika vsaj malo vsebuje. Tukaj je hiter, ker sta $\omega_1^2$ in $\omega_2^2$ v razmerju $1 : 15$.
+Oblika se ustali pri $(0{,}6; 1)$. Lastni način je torej oblika, ki jo lastne vztrajnostne sile natanko poustvarijo. Zadnje število da tudi frekvenco. Pravi odklon bremena je $7{,}502\,\omega_1^2/g$ in mora biti enak začetnemu $1$, zato je $\omega_1^2 \approx g/7{,}502 \approx 1{,}308\,\mathrm{s^{-2}}$. Postopek se v splošnem ustali pri najnižjem načinu, če ga začetna oblika vsaj malo vsebuje. Tukaj je hiter, ker sta $\omega_1^2$ in $\omega_2^2$ v razmerju $1 : 15$.
 
 ## Drugače: Uporaba v stroki
 
