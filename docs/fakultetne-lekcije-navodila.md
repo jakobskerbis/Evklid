@@ -113,3 +113,4 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 - MODERNA1/vodikov-atom-in-kvantna-stevila (formalism is in KVANT): orbital shapes, spectral series and level diagram, history of the Bohr model, descriptive use of quantum numbers.
 - MODERNA1/spin-in-vecelektronski-atomi: screening, configurations, periodic system, Hund's rules, terms, spin-orbit coupling, Zeeman effect.
 - NFIZPRAK5/jedrska-magnetna-resonanca: T₁, T₂, echo, chemical shift. KVANT/perturbacijska-teorija: fine and hyperfine structure, exchange energy.
+- After MODERNA1: bonding and crystal field (MODERNA2/molekule-in-trdna-snov), line intensities and polarisation, Auger effect, helium singlet and triplet, Paschen-Back (perturbacijska-teorija).
