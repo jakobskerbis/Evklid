@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK4/detektorji-sevanja": [
+      {
+        "title": "Detektorji rentgenskih žarkov (Valovanje 2, str. 14)",
+        "url": "https://users.fmf.uni-lj.si/seliger/valovanje2.pdf#page=14",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Kratek slovenski opis delovanja Geiger-Müllerjevega števca in scintilacijskega detektorja pri merjenju rentgenskih žarkov.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Detection of Nuclear Radiation: Pulse Height Spectra (22.101, 21. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec21/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pregled detektorjev (Geigerjev števec, scintilator, polprevodniški detektor) in razlaga spektra višin sunkov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Poisson Statistics (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17expii/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo s scintilacijskim števcem: porazdelitev števila sunkov ter primerjava s Poissonovo in Gaussovo porazdelitvijo.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 4: Successive Decays and Statistics (22.01)",
+        "url": "https://ocw.mit.edu/courses/22-01-introduction-to-nuclear-engineering-and-ionizing-radiation-fall-2016/resources/mit22_01f16_problemset4/",
+        "source": "MIT OpenCourseWare",
+        "author": "Michael Short",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o zaporednih razpadih, štetju ob ozadju in merilni negotovosti; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

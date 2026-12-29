@@ -31,6 +31,102 @@
         "desc": "Domača naloga z vezji z idealnim ojačevalnikom: potenciali vhodov, ojačenje, vhodna upornost in prenosna funkcija visokoprepustnega filtra; brez rešitev.",
         "license": "CC BY-NC-SA 4.0"
       }
+    ],
+    "UNI-ULFMF-NFIZMER/fourierova-analiza-signalov": [
+      {
+        "title": "Discrete Fourier Transforms (Computational Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Computational_Physics_(Chong)/11%3A_Discrete_Fourier_Transforms",
+        "source": "LibreTexts",
+        "author": "Y. D. Chong",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Prehod od zvezne k diskretni Fourierovi transformaciji ter spektralna ločljivost in obseg frekvenc pri vzorčenem signalu.",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Fourier Series and Fourier Transforms (Complex Methods for the Sciences)",
+        "url": "https://phys.libretexts.org/Bookshelves/Mathematical_Physics_and_Pedagogy/Complex_Methods_for_the_Sciences_(Chong)/10%3A_Fourier_Series_and_Fourier_Transforms",
+        "source": "LibreTexts",
+        "author": "Y. D. Chong",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Fourierove vrste in transformacija časovnih signalov, osnovne lastnosti in pogosti pari; na koncu poglavja so naloge.",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Discrete-Time Fourier Representations (6.003, 18. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/mit6_003f11_lec18/",
+        "source": "MIT OpenCourseWare",
+        "author": "Dennis Freeman",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o Fourierovi vrsti diskretnega signala, njenem matričnem zapisu in hitri Fourierovi transformaciji (FFT).",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 10 (6.003)",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/resources/homework-10/",
+        "source": "MIT OpenCourseWare",
+        "author": "Dennis Freeman",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o Fourierovih koeficientih diskretnih signalov in obratni poti od koeficientov k signalu; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZMER/sum-in-razmerje-signal-sum": [
+      {
+        "title": "Johnson Noise and Shot Noise (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp43/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za laboratorijsko vajo s teorijo termičnega (Johnsonovega) in zrnatega šuma ter določanjem Boltzmannove konstante in osnovnega naboja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Analog Conditioning Electronics, Pt. 3 (MAS.836, 3. predavanje)",
+        "url": "https://ocw.mit.edu/courses/mas-836-sensor-technologies-for-interactive-environments-spring-2011/resources/mitmas_836s11_class3elect/",
+        "source": "MIT OpenCourseWare",
+        "author": "Joseph Paradiso",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o obdelavi signalov senzorjev: filtri, sinhrona detekcija z ojačevalnikom lock-in, vrste šuma in razmerje signal-šum v decibelih.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZMER/detektorji-svetlobe": [
+      {
+        "title": "Optical detectors, multiplexers, interferometers, and switches (Electromagnetics and Applications)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_and_Applications_(Staelin)/12%3A_Optical_Communications/12.04%3A_Optical_detectors%2C_multiplexers%2C_interferometers%2C_and_switches",
+        "source": "LibreTexts",
+        "author": "David H. Staelin",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Delovanje fotopomnoževalke, fotodiode in plazovne fotodiode ter šum pri zaznavanju svetlobe; drugi del razdelka obravnava optične komponente.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Visible-Light Detectors and Instruments (Astronomy 2e)",
+        "url": "https://openstax.org/books/astronomy-2e/pages/6-3-visible-light-detectors-and-instruments",
+        "source": "OpenStax",
+        "author": "Andrew Fraknoi, David Morrison, Sidney Wolff",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Primerjava fotografske plošče in detektorja CCD ter uporaba spektrometra v astronomiji; opisna raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Photodetectors, Solar Cells (6.007, 47. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011/resources/mit6_007s11_lec47/",
+        "source": "MIT OpenCourseWare",
+        "author": "Vladimir Bulović, Rajeev Ram, Steven Leeb, Jeffrey H. Lang, Yu Gu",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o polprevodniku kot fotodetektorju: nastanek para elektron-vrzel, fototok in primerjava s sončno celico.",
+        "license": "CC BY-NC-SA 4.0"
+      }
     ]
   }
 }

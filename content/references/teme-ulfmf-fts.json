@@ -44,7 +44,7 @@
     ],
     "UNI-ULFMF-FTS/rentgenska-difrakcija": [
       {
-        "title": "Rentgenski žarki in Braggov pogoj (Valovanje 2, od str. 13)",
+        "title": "Uklon rentgenskih žarkov v kristalih (Valovanje 2, od str. 13)",
         "url": "https://users.fmf.uni-lj.si/seliger/valovanje2.pdf#page=13",
         "source": "UL FMF",
         "author": "Janez Seliger",
@@ -70,7 +70,7 @@
         "author": "Nicola Marzari, David Paul",
         "lang": "en",
         "type": "zapiski",
-        "desc": "Prosojnice o Bravaisovih mrežah, recipročni mreži in Blochovem izreku, ki povežejo difrakcijo s pasovno strukturo.",
+        "desc": "Prosojnice o Bravaisovih mrežah in recipročni mreži, ki je osnova za opis difrakcije, z uvodom v Blochov izrek; difrakcije same ne obravnavajo.",
         "license": "CC BY-NC-SA 4.0"
       },
       {
