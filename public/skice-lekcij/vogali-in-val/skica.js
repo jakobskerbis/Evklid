@@ -200,9 +200,12 @@ SKICE.profil = (root) => {
     anim = requestAnimationFrame(okvir);
     povej();
   };
+  /** Na telefonu sta gumb in slika predaleč narazen: ob zagonu stran pomaknemo do prve slike, če ni vidna. */
+  const pokazi = () => platna[0].parentNode.scrollIntoView({ block: "nearest", behavior: mirno.matches ? "auto" : "smooth" });
   const spusti = () => {
     s = 0;
     teci();
+    pokazi();
   };
   /** Po spremembi profila ali koncev: pred napovedjo le nova slika, po njej enačbi stečeta od začetka. */
   const novo = () => {

@@ -9,7 +9,7 @@ Povprečna dnevna temperatura površja je najnižja sredi januarja, najvišja sr
 
 Odgovor je presenetljiv: približno **julija**. Zima s površja potuje navzdol tako počasi, da do te globine pride šele poleti, vmes pa skoraj v celoti oslabi. (Račun velja za vlažna, homogena tla in je v Primeru 4.)
 
-Temperatura tu ni funkcija ene spremenljivke. Odvisna je od globine **in** časa, zakon narave pa poveže odvoda po obeh. Taki enačbi pravimo parcialna diferencialna enačba. Ista enačba opiše širjenje onesnaževala v tleh, njena sorodnica pa tlačni udar v dovodni cevi elektrarne.
+Temperatura tu ni funkcija ene spremenljivke. Odvisna je od globine **in** časa, zakon narave pa poveže odvoda po obeh. Taki enačbi pravimo parcialna diferencialna enačba. Ista enačba opiše širjenje onesnaževala v tleh, njena sorodnica pa tlačni (vodni) udar v dovodni cevi elektrarne.
 
 ## Razlaga
 
@@ -49,7 +49,7 @@ Zadošča ji stacionarna temperatura, električni potencial v praznem prostoru i
 
 Odvode krajše pišemo z indeksi: $u_t$, $u_{xx}$, $u_{xy}$.
 
-**Definicija.** **Red** enačbe je red najvišjega odvoda. Enačba je **linearna**, če je oblike $\mathcal L u = f$, kjer za operator velja $\mathcal L(\alpha u + \beta v) = \alpha\mathcal Lu + \beta\mathcal Lv$, in **homogena**, če je še $f = 0$. **Klasična rešitev** ima vse odvode, ki nastopajo, zvezne in enačbi zadošča v vsaki točki območja.
+**Definicija.** **Red** enačbe je red najvišjega odvoda. Enačba je **linearna**, če je oblike $\mathcal L u = f$, kjer za operator velja $\mathcal L(\alpha u + \beta v) = \alpha\mathcal Lu + \beta\mathcal Lv$, in **homogena**, če je še $f = 0$. Pri toplotni enačbi je $\mathcal Lu = u_t - au_{xx}$. **Klasična rešitev** ima vse odvode, ki nastopajo, zvezne in enačbi zadošča v vsaki točki območja.
 
 Pri homogeni linearni enačbi so vsota rešitev in njihovi večkratniki spet rešitve. To je **superpozicija**; na njej stoji vse, kar sledi.
 
@@ -71,7 +71,7 @@ V enačbah s časom ima $t$ vlogo druge spremenljivke.
 
 ### Kateri podatki določijo rešitev
 
-Splošna rešitev navadne enačbe ima proste konstante, tu so proste cele funkcije. Zato dodamo:
+Splošna rešitev navadne diferencialne enačbe vsebuje proste konstante, tu pa kar proste funkcije. Zato dodamo:
 
 - **začetni pogoj**: pri toplotni enačbi profil $u(x, 0)$, pri valovni odmik $u(x, 0)$ in hitrost $u_t(x, 0)$;
 - **robne pogoje** na obeh koncih: predpisana vrednost (**Dirichlet**), predpisan odvod, torej tok (**Neumann**), ali njuna kombinacija, na primer prestop toplote v zrak (**Robin**).
@@ -92,7 +92,7 @@ $$\frac{T'(t)}{aT(t)} = \frac{X''(x)}{X(x)}$$
 
 Leva stran je odvisna samo od $t$, desna samo od $x$. Obe sta zato enaki isti konstanti $\kappa$.
 
-Robna pogoja dasta $X(0) = X(L) = 0$. Enačbo $X'' = \kappa X$ pomnožimo z $X$ in integriramo; po integraciji po delih je
+Robna pogoja dasta $X(0) = X(L) = 0$. Enačbo $X'' = \kappa X$ pomnožimo z $X$ in integriramo; po integraciji po delih, kjer robni člen zaradi $X(0) = X(L) = 0$ odpade, je
 
 $$-\int_0^L X'(x)^2\,\mathrm dx = \kappa\int_0^L X(x)^2\,\mathrm dx$$
 
@@ -100,7 +100,7 @@ Za neničelno $X$ je $\kappa < 0$, saj bi $\kappa = 0$ pomenilo $X' = 0$ in zara
 
 $$k_n = \frac{n\pi}{L}, \quad n = 1, 2, 3, \dots$$
 
-Enačba za $T$ da $T = e^{-ak_n^2t}$. Dobljene rešitve seštejemo:
+Enačba za $T$ da $T = e^{-ak_n^2t}$. Dobljene rešitve pomnožimo s koeficienti $b_n$ in seštejemo:
 
 $$u(x, t) = \sum_{n=1}^\infty b_n\sin\frac{n\pi x}{L}\,e^{-a(n\pi/L)^2t}$$
 
@@ -130,7 +130,7 @@ podnapis: Ohlajanje plošče pri at/L² = {s}
 **Drugi robovi.** Pri obeh izoliranih koncih dobimo kosinuse in dodatno stalno rešitev; ta je povprečna temperatura, ki se ohrani. Če sta robova na različnih stalnih temperaturah, od $u$ najprej odštejemo stacionarno rešitev. Razlika ima homogena robova in separacija steče.
 
 :::premisli
-Kuhar želi iz današnjega temperaturnega profila mesa izračunati, kakšen je bil profil pred eno uro. V vrsto vstavi $t = -1\,\mathrm h$. Zakaj ga že drobna merilna napaka pokoplje?
+Kuhar želi iz današnjega temperaturnega profila mesa izračunati, kakšen je bil profil pred eno uro. V rešitev toplotne enačbe, vrsto s členi $b_n\sin\frac{n\pi x}{L}\,e^{-a(n\pi/L)^2t}$, vstavi $t = -1\,\mathrm h$. Zakaj že drobna merilna napaka pokvari rezultat?
 ---
 Pri negativnem času se eksponenti obrnejo. Člen z $n = 10$ se poveča za faktor $e^{100\,a(\pi/L)^2|t|}$, stokrat večji eksponent kot pri prvem členu. Nevidna valovitost v meritvi zato preraste pravi profil. Rešitev ni zvezno odvisna od podatkov: obratna toplotna naloga je slabo postavljena.
 :::
@@ -267,7 +267,7 @@ nastavek: $u = \bar u + A_0e^{-kz}\cos(\omega t - kz)$
 1. Označimo $E_z = A_0e^{-kz}$ in $\theta = \omega t - kz$. Odvod po času je $u_t = -\omega E_z\sin\theta$.
 2. Dvakratni odvod po $z$ da $u_{zz} = -2k^2E_z\sin\theta$. Enačba $u_t = au_{zz}$ je izpolnjena, če je $\omega = 2ak^2$, torej $k = \sqrt{\frac{\omega}{2a}}$. Rešitev z $e^{+kz}$ izločimo, ker v globini ni omejena.
 3. Krožna frekvenca je $\omega = 2\pi/(3{,}156 \cdot 10^7) \approx 1{,}991 \cdot 10^{-7}$ (v $\mathrm{s^{-1}}$).
-4. Vdorna globina je $\frac1k = \sqrt{\dfrac{2 \cdot 5{,}0 \cdot 10^{-7}}{1{,}991 \cdot 10^{-7}}} \approx 2{,}24$ (v metrih).
+4. Vdorna globina, na kateri amplituda pade na $\frac1e$ vrednosti s površja, je $\frac1k = \sqrt{\dfrac{2 \cdot 5{,}0 \cdot 10^{-7}}{1{,}991 \cdot 10^{-7}}} \approx 2{,}24$ (v metrih).
 5. Naprej sam: izračunaj obe globini.
 
 :::premisli
@@ -281,7 +281,7 @@ Najnižja vrednost na globini $z$ je $9 - 12e^{-kz}$. Nič je pri $kz = \ln\frac
 - **Isti $k_n$ za vsak rob.** Vrednosti $\frac{n\pi}{L}$ pripadajo robovoma $u = 0$ na obeh koncih. Pri enem izoliranem koncu so $\frac{(2n-1)\pi}{2L}$. Določi jih iz robnih pogojev naloge.
 - **Separacija pri nehomogenem robu.** Pogoj $u(0, t) = C_0$ se ne prenese na posamezen $X$, ker bi vsota členov dala vsoto konstant. Najprej odštej stacionarno rešitev.
 - **Valovna enačba z enim začetnim pogojem.** Je drugega reda po času, zato poleg lege potrebuje začetno hitrost. Spuščena struna ima $u_t(x, 0) = 0$; tudi to je podatek.
-- **»Ob času $t = 0$ zadošča začetni pogoj za $n = 1$.«** En člen vrste se z začetnim profilom ujema le, če je ta čisti sinus. Druge profile sestavi cela vrsta.
+- **»Začetni profil opiše že člen z $n = 1$.«** En člen vrste se z začetnim profilom ujema le, če je ta čisti sinus. Druge profile sestavi cela vrsta.
 - **Valovno razmišljanje o toploti.** Toplotna motnja nima hitrosti $c$. Globina prodora raste kot $\sqrt{at}$, zato dvakrat daljša pot vzame štirikrat več časa.
 
 ## Povzetek

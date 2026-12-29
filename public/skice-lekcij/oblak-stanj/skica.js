@@ -302,6 +302,8 @@ SKICE.nihalo = (root) => {
     anim = requestAnimationFrame(okvir);
     povej();
   };
+  /** Na telefonu sta gumb in slika predaleč narazen: ob zagonu stran pomaknemo do prve slike, če ni vidna. */
+  const pokazi = () => svgF.parentNode.scrollIntoView({ block: "nearest", behavior: mirno.matches ? "auto" : "smooth" });
   const prestavi = (t, p) => {
     const a = min(150, max(-150, round(t)));
     const b = min(2.5, max(-2.5, round(p * 10) / 10));
@@ -331,6 +333,7 @@ SKICE.nihalo = (root) => {
       ocena = false;
       naZacetek();
       teci();
+      pokazi();
     });
   gumb("spusti").addEventListener("click", () => {
     napoved = false;
@@ -339,10 +342,12 @@ SKICE.nihalo = (root) => {
     naZacetek();
     teci();
     gumb("pavza").focus({ preventScroll: true });
+    pokazi();
   });
   gumb("znova").addEventListener("click", () => {
     naZacetek();
     teci();
+    pokazi();
   });
   gumb("pavza").addEventListener("click", () => {
     if (pavza) return teci();

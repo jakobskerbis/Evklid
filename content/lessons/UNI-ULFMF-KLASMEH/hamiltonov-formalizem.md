@@ -80,7 +80,7 @@ podnapis: Fazni portret nihala pri E = {k}·mgl; črtkano je separatrisa
 Zgoraj se točka pomika v desno, ker je tam $p > 0$, spodaj v levo. Pri $-mgl < E < mgl$ so krivulje sklenjene: nihalo **niha**. Pri $E > mgl$ se **vrti**, $p$ ne zamenja predznaka. Meja je **separatrisa** z $E = mgl$. V aplikaciji premakni drsnik z $0{,}9$ na $1{,}1$ in opazuj, kako se krivulja pretrga.
 
 :::premisli
-Nihalo iz najnižje lege poženemo natanko s tolikšno energijo, da bi na vrhu obstalo. V koliko času pride na vrh?
+Nihalo na lahki palici, brez trenja, iz najnižje lege poženemo natanko s tolikšno energijo, da bi na vrhu obstalo. V koliko času pride na vrh?
 ---
 V nobenem končnem času. Vrh s $p = 0$ je ravnovesna točka in je sam zase trajektorija. Če bi ga nihalo doseglo v končnem času, bi se tam srečali dve trajektoriji z istim stanjem, kar ni mogoče. Vrhu se le približuje.
 :::
@@ -166,7 +166,7 @@ Zdaj odgovorimo tehniku. Naj bo gibanje v smeri $x$, tu navpični, neodvisno od 
 Kaj pa drugačni magneti, ki elipso popačijo? Obljubljeni oblak bi moral ležati v pravokotniku z $\lvert x\rvert \le 0{,}5\,\mathrm{mm}$ in $\lvert x'\rvert \le 5{,}0\,\mathrm{mrad}$. Ta ima ploščino $1{,}0 \cdot 10 = 10$, oblak pa $10\pi \approx 31$ (oboje v $\mathrm{mm\,mrad}$). Tehnikova obljuba je nemogoča pri vsaki postavitvi.
 
 :::premisli
-Zaslonka z luknjico $\pm 0{,}5\,\mathrm{mm}$ prepusti ozek curek, kot pa se skoznjo skoraj ne poveča. Ali je zaslonka prekršila Liouvillov izrek?
+Protonski curek s polovično širino $2{,}0\,\mathrm{mm}$ zadene zaslonko z luknjico $\pm 0{,}5\,\mathrm{mm}$. Za njo je curek ožji, razpon smeri protonov pa se skoraj ne poveča. Liouvillov izrek pravi, da se ploščina oblaka stanj v ravnini lege in impulza ohranja. Ali ga je zaslonka prekršila?
 ---
 Ne. Zaslonka protone zunaj luknjice odstrani, zato območje, ki ga opazujemo, ni več isto. Izrek govori o oblaku istih točk, ki se gibljejo po Hamiltonovih enačbah. Ožji curek smo plačali z manjšim številom protonov.
 :::
@@ -185,7 +185,7 @@ $$p_j = \frac{\partial F}{\partial q_j}, \quad P_j = -\frac{\partial F}{\partial
 
 $$K = H + \frac{\partial F}{\partial t}$$
 
-**Izpeljava oblike enačb.** Izraz $\Lambda = \sum_jp_j\dot q_j - H$ vzemimo za Lagrangeovo funkcijo koordinat $q$ **in** $p$. Njeni Lagrangeovi enačbi za $p_j$ in $q_j$ sta ravno kanonični enačbi. Iz pogojev izreka sledi
+**Izpeljava oblike enačb.** Izraz $\Lambda = \sum_jp_j\dot q_j - H$ vzemimo za Lagrangeovo funkcijo koordinat $q$ **in** $p$. Njeni Lagrangeovi enačbi za $p_j$ in $q_j$ sta ravno kanonični enačbi. Zaradi zvez v izreku je $\frac{\mathrm dF}{\mathrm dt} = \sum_j\left(p_j\dot q_j - P_j\dot Q_j\right) + \frac{\partial F}{\partial t}$, zato velja
 
 $$\sum_jp_j\dot q_j - H = \sum_jP_j\dot Q_j - K + \frac{\mathrm dF}{\mathrm dt}$$
 
@@ -296,7 +296,7 @@ prosti let: $x_2 = x_1 + d\,x'$, $\quad x'$ ostane enak
 3. Naprej sam: za novo najožje mesto najprej iz ohranjene ploščine določi kot.
 
 :::premisli
-Protonski curek ima v najožjem mestu polovično širino $2{,}0\,\mathrm{mm}$ in polovični kot $5{,}0\,\mathrm{mrad}$. Leče naredijo drugo najožje mesto s polovično širino $0{,}5\,\mathrm{mm}$. Kolikšna je polovična širina $1{,}0\,\mathrm{m}$ za vsakim od njiju pri prostem letu?
+Protonski curek ima v najožjem mestu polovično širino $2{,}0\,\mathrm{mm}$ in polovični kot $5{,}0\,\mathrm{mrad}$. V fazni ravnini je elipsa, leče jo preslikajo v elipso in naredijo drugo najožje mesto s polovično širino $0{,}5\,\mathrm{mm}$. Kolikšna je polovična širina $1{,}0\,\mathrm{m}$ za vsakim od njiju pri prostem letu?
 ---
 Prvo mesto: $\sqrt{2{,}0^2 + 5{,}0^2} \approx 5{,}4\,\mathrm{mm}$, saj $5{,}0\,\mathrm{mrad}$ na enem metru pomeni $5{,}0\,\mathrm{mm}$. Drugo mesto ima kot $2{,}0 \cdot 5{,}0/0{,}5 = 20\,\mathrm{mrad}$, zato je širina $\sqrt{0{,}5^2 + 20^2} \approx 20\,\mathrm{mm}$. Ostrejša pika se za tarčo širi štirikrat hitreje. Curek smo obravnavali brez sipanja v tkivu.
 :::
@@ -411,7 +411,7 @@ puščica: 0,7; -3,3 -> -0,9; -3,3
 podnapis: Pri nihalu na vzmeti stanja krožijo po plastnicah
 :::
 
-Pri nihalu na vzmeti so plastnice elipse, ki jih z izbiro meril spremenimo v kroge. Vse se zavrtijo v enakem času, zato nihajni čas ni odvisen od amplitude. Pri nihalu na palici tiri dlje od središča potrebujejo več časa, tik ob separatrisi poljubno dolgo. Listje se tam zato zvije v spiralo.
+Pri nihalu na vzmeti so plastnice elipse, ki jih z izbiro meril spremenimo v kroge. Vsa stanja obkrožijo središče v enakem času, zato nihajni čas ni odvisen od amplitude. Pri nihalu na palici tiri dlje od središča potrebujejo več časa, tik ob separatrisi poljubno dolgo. Listje se tam zato zvije v spiralo.
 
 Dušenje je odtok sredi reke. Listje se zbira ob njem in površina se manjša.
 
