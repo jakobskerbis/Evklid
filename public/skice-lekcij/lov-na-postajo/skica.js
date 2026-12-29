@@ -244,6 +244,8 @@ SKICE.obhod = (root) => {
   drs("dv").addEventListener("input", () => nastaviDv(+drs("dv").value));
   drs("ug").addEventListener("input", () => nastaviUgib(+drs("ug").value));
   for (const b of el.querySelectorAll("[data-v]")) b.addEventListener("click", () => nastaviDv(+b.dataset.v));
+  // Gumb za zagon je na telefonu precej pod sliko, zato jo ob zagonu pripeljemo v pogled skupaj z gumbi pod njo.
+  const pokazi = () => el.querySelector(".oder").scrollIntoView({ block: "nearest", behavior: mirno.matches ? "auto" : "smooth" });
   gumb("vzgi").addEventListener("click", () => {
     napoved = false;
     el.removeAttribute("data-napoved");
@@ -251,6 +253,7 @@ SKICE.obhod = (root) => {
     dvUgiba = dv;
     q = 0;
     teci();
+    pokazi();
     (mirno.matches ? gumb("nova") : gumb("pavza")).focus({ preventScroll: true });
   });
   gumb("pavza").addEventListener("click", () => {

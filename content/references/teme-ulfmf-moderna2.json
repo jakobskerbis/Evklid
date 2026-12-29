@@ -41,6 +41,48 @@
         "desc": "Zbirka računskih nalog za poglavje o molekulah in trdni snovi: vezi, kristali, pasovi in polprevodniki.",
         "license": "CC BY-NC-SA 4.0"
       }
+    ],
+    "UNI-ULFMF-MODERNA2/osnovni-delci": [
+      {
+        "title": "Introduction to Particle Physics (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-1-introduction-to-particle-physics",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Štiri osnovne sile, delitev delcev na fermione in bozone ter na leptone in hadrone.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Particle Conservation Laws (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-2-particle-conservation-laws",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Ohranitev barionskega in leptonskega števila ter čudnosti z zgledi dovoljenih in prepovedanih razpadov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Standard Model (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-5-the-standard-model",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Standardni model: elektrošibka in močna interakcija, izmenjalni bozoni in Feynmanovi diagrami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 11 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za celotno poglavje o osnovnih delcih, tudi o ohranitvenih zakonih in standardnem modelu.",
+        "license": "CC BY-NC-SA 4.0"
+      }
     ]
   }
 }

@@ -20,6 +20,8 @@ You did not write the lesson. Recompute every worked example, exam task, quiz ke
 ## Sketch
 One package per lesson in `public/skice-lekcij/<name>/` (pattern: `public/skice-lekcij/drsece-okno/`). The student changes something and sees the idea of the lesson; the text asks for a prediction first and says what to try and notice. Numbers agree with the lesson.
 - Touch: `touchstart` handler with preventDefault (non-passive), otherwise the page scroll cuts off the drag. Do not redraw the handle on `pointerdown` or during a drag.
+- Nothing gives the answer away: numbers, »Opazi« and pictures appear only after the prediction, in step with the animation. Animations can be paused and respect prefers-reduced-motion.
+- After »Start« the moving picture must be on screen at 360 px: put the controls for running directly under the picture and scroll to it when a run starts (pattern: `public/skice-lekcij/vogali-in-val/`).
 - Check with real touch at 360 px and mouse at 1280 px, light and dark, keyboard, targets of at least 40 px, no covered labels. Regenerate `tisk.html` with `scripts/**/skice-tisk.cjs`.
 
 ## References (j, 2026-12-29: »Naj ima vsaka tema tudi referencni material v učbeniku«)
@@ -102,3 +104,9 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 11. XAN3/integrali-s-parametrom + UMAT/metoda-najmanjsih-kvadratov
 12. BIOMET/regresija-in-korelacija + CSTAT/linearna-regresija
 13. OPB/relacijski-model + ASTAT/neparametricni-testi
+
+## Left for later lessons (physics)
+- MATFIZ/parcialne-diferencialne-enacbe: Green's functions, Poisson and other inhomogeneous equations, cylindrical and spherical coordinates (Bessel, Legendre), Sturm-Liouville, Robin eigenvalues, waves in 2D and 3D.
+- After hamiltonov-formalizem: Hamilton-Jacobi, action-angle variables, perturbations; the variational principle (WMEH2/hamiltonov-princip).
+- After maxwellove-enacbe: radiation (retarded potentials, dipole, antennas), relativistic form of the field, waveguides, dispersion, momentum and stress tensor of the field, higher multipoles.
+- After the KVANT introduction: potential step, finite well, probability current, derivation of barrier transmission, coherent states; rotation and rotation-vibration spectra of molecules.

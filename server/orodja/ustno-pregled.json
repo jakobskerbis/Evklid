@@ -5635,6 +5635,18 @@
    "h": "8d289ee792c5",
    "o": "D"
   },
+  "UNI-ULFMF-EMPOLJE/magnetostatika#p0": {
+   "h": "46b854fca86d",
+   "o": "D"
+  },
+  "UNI-ULFMF-EMPOLJE/maxwellove-enacbe#p1": {
+   "h": "6dde4fb4f99b",
+   "o": "D"
+  },
+  "UNI-ULFMF-KLASMEH/hamiltonov-formalizem#p1": {
+   "h": "c508dbecb753",
+   "o": "D"
+  },
   "UNI-ULFMF-LOGIKA/mnozice-in-operacije#p0": {
    "h": "d8bcb2fa47a1",
    "o": "D"
@@ -5856,6 +5868,14 @@
    "h": "e0f4c74b4236",
    "o": "I",
    "r": "model (pice, pite) ni podan"
+  },
+  "UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe#p0": {
+   "h": "c0048dbd5728",
+   "o": "D"
+  },
+  "UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe#p1": {
+   "h": "348a4a38e0bb",
+   "o": "D"
   },
   "UNI-ULFS-STATKIN/kinematika-togega-telesa#p0": {
    "h": "edf1b37a274d",
