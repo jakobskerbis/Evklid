@@ -36,3 +36,4 @@
 .il .pf,.il .pg{fill:none;stroke-width:1.2;stroke-dasharray:3 3}.il .pf{stroke:var(--s-f)}.il .pg{stroke:var(--s-g)}
 .il .nf{fill:var(--s-f)}.il .ng{fill:var(--s-g)}.il .nk{fill:var(--s-kriv)}
 .il .kriz{stroke:var(--s-kriv);stroke-width:3;stroke-linecap:round;fill:none}
+.il .smer{fill:var(--text);stroke:var(--surface);stroke-width:1}

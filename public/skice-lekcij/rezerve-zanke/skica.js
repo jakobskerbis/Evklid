@@ -1,6 +1,6 @@
 // Interaktivna skica lekcije o frekvenčnem odzivu: zanka za nagib lopatice iz 3. primera z dodano zakasnitvijo,
 // L(s) = K·e^(−sτ)/(s(0,1s + 1)(0,02s + 1)). Bode, Nyquist in odziv zaprte zanke kažejo isti rezervi.
-const { PI, sin, cos, abs, sqrt, atan, min, max, log10, exp, log, round, ceil } = Math;
+const { PI, sin, cos, abs, sqrt, atan, atan2, min, max, log10, exp, log, round, ceil } = Math;
 const T1 = 0.1;
 const T2 = 0.02;
 const TM = 2; // s, časovna os odziva
@@ -112,12 +112,17 @@ SKICE.lopatica = (root) => {
       p.push([X(a * cos(faza(w, tau))), Y(a * sin(faza(w, tau)))]);
     }
     s += okno(6, 6, W - 12, H - 12, `<circle class="krog" cx="${r2(X(0))}" cy="${r2(Y(0))}" r="${r2(e)}"/><path class="kriv" d="${pot(p)}"/>`);
+    // Puščica v smeri naraščajoče frekvence stoji pri |L| = 0,6, zato je pri vseh nastavitvah na sliki.
+    const tocka = (w) => [X(amp(w, K) * cos(faza(w, tau))), Y(amp(w, K) * sin(faza(w, tau)))];
+    const wp = nicla((w) => amp(w, K) - 0.6);
+    const [[px, py], [qx, qy]] = [tocka(wp), tocka(wp * 1.01)];
+    const puscica = `<path class="smer" transform="translate(${r2(px)} ${r2(py)}) rotate(${r2(atan2(qy - py, qx - px) * KOT)})" d="M7 0L-6 -6L-6 6Z"/>`;
     const lok = [];
     for (let i = 0; i <= 40; i++) lok.push([X(0.45 * cos(PI + (r.fm * i) / 40)), Y(0.45 * sin(PI + (r.fm * i) / 40))]);
     const [cx, cy] = [cos(PI + r.fm), sin(PI + r.fm)];
     s += C(X(0), Y(0), X(cx), Y(cy), "pf") + `<path class="cf" d="${pot(lok)}"/>`;
     const presek = -1 / r.gm;
-    s += okno(6, 0, W - 12, H, C(X(0), Y(0), X(presek), Y(0), "cg") + krog(X(presek), Y(0), "tg")) + krog(X(cx), Y(cy), "tf");
+    s += okno(6, 0, W - 12, H, C(X(0), Y(0), X(presek), Y(0), "cg") + krog(X(presek), Y(0), "tg")) + puscica + krog(X(cx), Y(cy), "tf");
     s += `<path class="kriz" d="M${r2(X(-1) - 6)} ${r2(Y(0) - 6)}l12 12m0 -12l-12 12"/>` + T(X(-1) - 10, Y(0) - 11, "−1", "de k nk ob");
     s += T(W - 10, H - 34, `φₘ = ${st(r.fm * KOT, 1)}°`, "de k nf ob") + T(W - 10, H - 14, `−1/gₘ = ${st(presek, mest(r))}`, "de k ng ob");
     s += T(W - 8, Y(0) - 7, "Re", "de mu ob") + T(X(0) + 6, 18, "Im", "mu ob");

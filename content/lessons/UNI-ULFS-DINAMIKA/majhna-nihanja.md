@@ -496,6 +496,7 @@ K | togostna matrika | | | simetrična
 a | oblika lastnega načina | | | določena do faktorja
 a_r, a_s | obliki načinov $r$ in $s$ | | |
 F | stolpec amplitud sil | | N
+F_0 | amplituda sile rotorja | | N
 \lambda | lastna vrednost | \lambda = \omega^2 | s^{-2}
 \eta_s, \eta_r | normalna koordinata | | |
 \ddot\eta_s | drugi odvod normalne koordinate po času | | |
@@ -510,6 +511,7 @@ y | navpični odmik težišča | | m
 x | vodoravna lega točke glede na težišče | | m
 k_L, k_D | koeficienta leve in desne vzmeti | | N/m
 \ddot\theta_1, \ddot\theta_2 | kotna pospeška nihal ali rotorjev | | rad/s^2
+J | vztrajnostni moment telesa okoli težišča | | kg\,m^2
 J_1, J_2 | vztrajnostna momenta rotorjev | | kg\,m^2
 k_t | torzijska togost gredi | | N\,m/rad
 v_0 | začetna hitrost korita | | m/s

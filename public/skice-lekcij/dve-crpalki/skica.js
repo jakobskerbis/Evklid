@@ -6,6 +6,7 @@ const TOGOST = 1e6; // N/m
 const TM = 1.4; // s, časovna os
 const XM = 10; // mm, največji odmik
 const POCASI = 10;
+const SIR = 28; // px, polovica širine črpalke v slike.html
 
 const st = (v, d = 0) => (abs(v) < 0.5 * 10 ** -d ? 0 : v + 1e-9).toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
 const r2 = (v) => +v.toFixed(2);
@@ -57,7 +58,7 @@ SKICE.cev = (root) => {
   let W = 0;
 
   const mm = () => min(2.6 * (W / 328), 5);
-  const sredina = (c) => W * (c ? 0.71 : 0.29);
+  const sredina = (c) => W * (c ? 0.72 : 0.28);
   const Yv = 40;
 
   const vzmet = (x1, x2, k, sir) => {
@@ -72,8 +73,8 @@ SKICE.cev = (root) => {
     const kv = +vnos.kv.value;
     const x = [0, 1].map((c) => g.x(c, t));
     const X = x.map((v, c) => sredina(c) + v * mm());
-    let s = `<path class="stena" d="M4 10V72M${r2(W - 4)} 10V72"/>` + vzmet(4, X[0] - 32, "vzmet", 1.7) + vzmet(X[1] + 32, W - 4, "vzmet", 1.7);
-    s += kv ? vzmet(X[0] + 32, X[1] - 32, "cev", r2(1.6 + kv * 11)) : `<path class="cev ni" style="stroke-width:1.6" d="M${r2(X[0] + 32)} ${Yv}H${r2(X[1] - 32)}"/>`;
+    let s = `<path class="stena" d="M4 10V72M${r2(W - 4)} 10V72"/>` + vzmet(4, X[0] - SIR, "vzmet", 1.7) + vzmet(X[1] + SIR, W - 4, "vzmet", 1.7);
+    s += kv ? vzmet(X[0] + SIR, X[1] - SIR, "cev", r2(1.6 + kv * 11)) : `<path class="cev ni" style="stroke-width:1.6" d="M${r2(X[0] + SIR)} ${Yv}H${r2(X[1] - SIR)}"/>`;
     for (const c of [0, 1]) {
       s += `<path class="ravn" d="M${r2(sredina(c))} 68V84"/><path class="stena ${c ? "cb" : "ca"}" style="stroke-width:3" d="M${r2(sredina(c))} 76H${r2(X[c])}"/>`;
       s += T(sredina(c), 101, `${c ? "B" : "A"}: ${st(x[c], 1)} mm`, "sr k");
@@ -137,7 +138,7 @@ SKICE.cev = (root) => {
     plosci.forEach((p, j) => {
       const w = p.svg.clientWidth;
       const x = r2(Xt(t, w));
-      let s = `<path class="zdaj" d="M${x} 18V124"/>`;
+      let s = `<path class="zdaj" d="M${x} 18V63M${x} 82V124"/>`; // vrzel za napis spodnje vrstice
       for (const i of [0, 1]) s += `<circle class="tocka f${p.c[i]}" cx="${x}" cy="${r2(VR[i] - 2 * p.f(i, t))}" r="5"/>`;
       p.svg.querySelector(".zivo").innerHTML = s + trak(w, deli[j]);
       p.svg.setAttribute("aria-label", `${j ? "Načina" : "Črpalki"} ob času ${st(t, 2)} s: ${deli[j].map((d) => `${d.ime} ${st(d.e, 1)} J`).join(", ")}.`);

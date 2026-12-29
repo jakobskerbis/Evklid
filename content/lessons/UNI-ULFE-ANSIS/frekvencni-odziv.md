@@ -545,7 +545,10 @@ x | razmerje frekvenc | x = \frac{\omega}{\omega_0} | –
 M_r | višina resonančnega vrha | M_r = \frac{1}{2\zeta\sqrt{1 - \zeta^2}} | –
 \omega_c | prehodna frekvenca | | s^{-1} | tam je amplituda odprte zanke $1$
 \omega_\pi | frekvenca s fazo $-180^\circ$ | | s^{-1}
-g_m | amplitudna rezerva | | –
+g_m | amplitudna rezerva | g_m = \frac{1}{\lvert L(\mathrm{j}\omega_\pi)\rvert} | –
+\varphi_m | fazna rezerva | \varphi_m = 180^\circ + \arg L(\mathrm{j}\omega_c) | °
+\tau | zakasnitev, mrtvi čas | | s
+\omega_b | pasovna širina | | s^{-1} | tam amplituda pade za $3\,\mathrm{dB}$
 N | število obhodov okoli $-1$ | N = Z - P | – | v smeri urnega kazalca
 Z | število nestabilnih polov zaprte zanke | | –
 P | število nestabilnih polov odprte zanke | | –
