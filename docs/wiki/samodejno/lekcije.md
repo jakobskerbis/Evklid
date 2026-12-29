@@ -2,7 +2,7 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Lekcij: **808** v 140 poteh. Oblika lekcije: [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md); preverjanje: `node scripts/vsebina/check-lesson.js -q <datoteke>`. Lekcije pišeta in pregledujeta samo Opus ali Fable.
+Lekcij: **808** v 142 poteh. Oblika lekcije: [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md); preverjanje: `node scripts/vsebina/check-lesson.js -q <datoteke>`. Lekcije pišeta in pregledujeta samo Opus ali Fable.
 
 ## Po predmetih
 

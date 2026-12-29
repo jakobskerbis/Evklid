@@ -4871,6 +4871,10 @@
    "h": "9eb1b2219274",
    "o": "D"
   },
+  "UNI-ULFKKT-ANAL2/elektroanalizne-metode#p1": {
+   "h": "a4e7b4822d21",
+   "o": "D"
+  },
   "UNI-ULFKKT-ANAL2/kromatografske-metode#p1": {
    "h": "d72661072a38",
    "o": "D"
@@ -5447,6 +5451,19 @@
    "h": "2003e3a612ef",
    "o": "D"
   },
+  "UNI-ULFKKT-OSNINZ/snovne-bilance#p0": {
+   "h": "e67f694998b9",
+   "o": "D"
+  },
+  "UNI-ULFKKT-OSNINZ/snovne-bilance#p1": {
+   "h": "4228342185e1",
+   "o": "I",
+   "r": "sklic na zanko sinteze amonijaka iz lekcije, ki v vprašanju ni opisana"
+  },
+  "UNI-ULFKKT-SPLKEM/elektrokemija#p1": {
+   "h": "8bb94700f667",
+   "o": "D"
+  },
   "UNI-ULFKKT-SPLKEM/kemijska-kinetika#p0": {
    "h": "9aaaca446c47",
    "o": "D"
@@ -5664,6 +5681,27 @@
    "h": "183b3e0e5db3",
    "o": "D"
   },
+  "UNI-ULFMF-OPTIM/celostevilsko-programiranje#p0": {
+   "h": "7a2ffb061e70",
+   "o": "D",
+   "k": [
+    "Navzdol zaokrožena rešitev je dopustna, saj manjše vrednosti spremenljivk zmanjšajo leve strani, nenegativnost pa se ohrani",
+    "Optimalna ni nujno: pri mizarstvu da $11$ namesto $13$"
+   ]
+  },
+  "UNI-ULFMF-OPTIM/celostevilsko-programiranje#p1": {
+   "h": "31a7d0166695",
+   "o": "D",
+   "k": [
+    "Končali bi pri korenu",
+    "Meja $13{,}5$ se zaokroži na $13$, rekord je $13$, torej boljše rešitve ni"
+   ]
+  },
+  "UNI-ULFMF-OPTIM/optimizacija-na-grafih#p2": {
+   "h": "e23fa534efc6",
+   "o": "I",
+   "r": "dolg seznam podatkov, brez skice omrežja ga na glas ni mogoče slediti"
+  },
   "UNI-ULFMF-WDM2/rodovne-funkcije#p0": {
    "h": "a8e77ae48805",
    "o": "I",
@@ -5760,6 +5798,18 @@
   },
   "UNI-ULFS-NTEHRIS/pravokotne-projekcije#p1": {
    "h": "5c6701f403f6",
+   "o": "D"
+  },
+  "UNI-ULFS-PDEKOMPL/holomorfne-funkcije#p0": {
+   "h": "70a473830ae9",
+   "o": "D"
+  },
+  "UNI-ULFS-PDEKOMPL/holomorfne-funkcije#p1": {
+   "h": "4eec79999ee6",
+   "o": "D"
+  },
+  "UNI-ULFS-PDEKOMPL/laurentova-vrsta-in-residuumi#p0": {
+   "h": "357dde043a29",
    "o": "D"
   },
   "UNI-ULFS-PDEKOMPL/linearno-programiranje#p1": {
