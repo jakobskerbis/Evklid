@@ -43,8 +43,9 @@ Profil je račun Claude, nit je seja. Delo profila B je 2. 12. 2026 prevzel prof
 | A | Kritično oceni prenovo v Evklid 2.0 | model znanja (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) |
 | A | Dvigni celoten Evklid na 9,5 | 150 meril (`docs/kakovost/`), register revizije, živi del |
 | A | Preveri pripravljenost za zaprt pilot | `docs/pilot-pripravljenost.md`, začetek pilota |
+| A | Izboljšaj UI/UX po celem Evklidu | UI/UX: videz, postavitev, navigacija, dostopnost (j, 29. 12. 2026: »Ui/ux ima profil a«) |
+| A | Izboljšaj Evklid na telefonu in tablici | odstopanja telefona in tablice od računalnika, v dogovoru z nitjo UI/UX |
 | B | Koordinator B | 3D svet, fakultetne lekcije, zvestoba matematičnega jedra (j, 8., 22. in 24. 12.) |
-| B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost. Niti A »Izboljšaj Evklid na telefonu in tablici« (10. 12.) in »Izboljšaj UI/UX po celem Evklidu« (22. 12.) sta v živem delu najavili prevzem; **potrdi j** |
 
 Nova nit se vpiše sem s PR; ko konča, se vrstica izbriše.
 
@@ -55,7 +56,7 @@ Lastnik datoteko spreminja sam. Druga nit samo po najavi v živem delu in odgovo
 | Datoteke | Lastnik |
 |---|---|
 | `public/graph/*`, `public/vnos-formul.js`, `public/predogled-vnosa.js`, `server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js` | Prevzemi kalkulator |
-| postavitev, navigacija, dostopnost, `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, `public/tipkovnica*.js`, `scripts/posnetki-naprave.cjs`, `docs/NACRT-UX-UI.md` | UI in UX (gl. §2) |
+| postavitev, navigacija, dostopnost, `public/*.css` razen `public/graph.css`, `public/okna.js`, `public/index.html`, `public/tipkovnica*.js`, `scripts/posnetki-naprave.cjs`, `docs/NACRT-UX-UI.md` | Izboljšaj UI/UX po celem Evklidu (profil A) |
 | `public/zvezek/*`, `server/zvezek.js`, `test/zvezek-*.test.js` | Naredi zvezek, ki bere in riše natančno |
 | `public/scan/*`, `server/scan.js` | Naredi skener zanesljiv |
 | `server/racun.js`, `prompts/system_prompt.md` | Dvigni kakovost AI-inštruktorja na 8,8 |
