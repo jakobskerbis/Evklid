@@ -134,6 +134,12 @@ Zgled je vrtilna količina $\boldsymbol\Gamma = \mathbf r \times \mathbf p$, za 
 
 Opazujmo oblak točk faznega prostora: veliko protonov z nekoliko različnimi legami in impulzi.
 
+Preizkusimo na nihalu. Spodaj najprej napovej obliko in ploščino oblaka po treh nihajih, nato nihala spusti. Oblak premakni na dno in na separatriso ter primerjaj obliko in ploščino. Na koncu napovej še, kaj naredi dušenje.
+
+:::skica oblak-stanj/nihalo
+opis: Interaktivna skica. Levo je fazna ravnina nihala z oblakom začetnih stanj, na začetku pri kotu 90 stopinj in impulzu 0, desno trinajst nihal iz tega oblaka. Učenec napove obliko in ploščino po treh nihajih. Brez dušenja se oblak zvije v tanek trak, ploščina pa ostane 0,503; pri dnu ostane skoraj okrogel, na separatrisi se raztegne najbolj. Z dušenjem se ploščina v treh nihajih zmanjša na 30 odstotkov začetne.
+:::
+
 **Izrek (Liouville).** Naj bo $H(q, p, t)$ gladka. Prostornina območja v faznem prostoru, ki se giblje po kanoničnih enačbah, se s časom ne spreminja.
 
 **Dokaz.** Točke tečejo s hitrostjo $(\dot q_j, \dot p_j)$. Prostornina se spreminja za integral divergence tega toka po območju, divergenca pa je

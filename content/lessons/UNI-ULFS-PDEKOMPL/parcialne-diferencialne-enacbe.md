@@ -165,6 +165,12 @@ podnapis: Začetni odmik razpade na polovici, ct = {s}
 
 Vrednost v točki $(x, t)$ je odvisna le od podatkov na intervalu $[x - ct, x + ct]$. Motnja se torej širi s **končno** hitrostjo. Na pritrjenem koncu se val odbije **obrnjen**, na prostem koncu neobrnjen; to izpolni pogoj $u = 0$ oziroma $u_x = 0$.
 
+Isti začetni profil zdaj poženimo skozi toplotno in valovno enačbo. Najprej napovej, kaj se zgodi z vogali v palici in kaj na struni. Nato zamenjaj pogoja na koncih in nariši še svoj profil.
+
+:::skica vogali-in-val/profil
+opis: Interaktivna skica. Levo je temperatura palice, desno odmik strune, obakrat z enakim začetnim profilom, na začetku trikotnikom z vrhom pri 0,3 dolžine in višino 0,9. Učenec napove usodo vogalov in požene obe enačbi. V palici vogal izgine takoj in profil se izravna. Na struni se vogal razcepi na dva, ki potujeta v nasprotnih smereh in se odbijata na koncih; ko val prepotuje dve dolžini strune, je začetni profil spet tak kot na začetku. Pogoja na koncih je mogoče zamenjati, profil pa narisati.
+:::
+
 ### Najtoplejše je na začetku ali na robu
 
 **Izrek (princip maksimuma).** Naj bo $u$ zvezna na $0 \le x \le L$, $0 \le t \le \tau$ in naj za $0 < x < L$, $0 < t \le \tau$ zadošča $u_t = au_{xx}$. Potem svojo največjo vrednost doseže pri $t = 0$ ali na robu $x = 0$ oziroma $x = L$.
