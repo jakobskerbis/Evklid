@@ -871,6 +871,7 @@
   "refs.onlySl": "Slovenian only",
   "refs.area": "Area: {areas}",
   "refs.faculty": "Faculty material",
+  "refs.forCourse": "Sources for the whole course ({count})",
   "refs.license": "Licence: {license}",
   "refs.showAll": "Show all ({count})",
   "refs.showLess": "Show less",

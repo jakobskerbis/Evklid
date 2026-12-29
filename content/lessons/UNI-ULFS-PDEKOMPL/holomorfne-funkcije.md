@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -9,7 +9,7 @@ Curek zraka udari pravokotno ob ravno steno in se razdeli na levo in desno. V mo
 
 Kolega pri projektu trdi: »Kompleksna funkcija je samo par dveh realnih. Vzamem $\varphi = x^2 - y^2$ in $\psi = x^2 + y^2$. Oba sta polinoma, torej je $F$ lepo odvedljiva in tok je pravi.«
 
-Preizkusimo ga v točki $(2, 1)$. Tokovnica mora teči v smeri hitrosti, zato morata biti gradienta $\varphi$ in $\psi$ pravokotna. Pri njem sta $(4, -2)$ in $(4, 2)$, skalarni produkt pa je $16 - 4 = 12$, ne $0$. Njegove »tokovnice« torej ne sledijo hitrosti.
+Preizkusimo ga v točki $(2, 1)$. Tokovnica mora teči v smeri hitrosti, to je v smeri gradienta $\varphi$. Gradient $\psi$ je na tokovnico pravokoten, zato morata biti gradienta pravokotna med seboj. Pri njem sta $(4, -2)$ in $(4, 2)$, skalarni produkt pa je $16 - 4 = 12$, ne $0$. Njegove »tokovnice« torej ne sledijo hitrosti.
 
 Polinoma sta gladka, par pa vseeno ni dober. Med $\varphi$ in $\psi$ mora veljati še neka zveza. Odkrili jo bomo, ko bomo vprašali, kaj sploh pomeni odvod po kompleksni spremenljivki. Ista zveza ureja stacionarno temperaturo v plošči in električni potencial v prostoru brez naboja.
 
@@ -55,12 +55,22 @@ Delimo s $h$ in pošljemo $h \to 0$. Ostane $u_x + i v_x$. $\square$
 Zdaj lahko ocenimo kolegov par: $u_x = 2x$, $v_y = 2y$, $u_y = -2y$, $-v_x = -2x$. Enačbi veljata samo na premici $x = y$. Okoli nobene točke na njej ni kroga, v katerem bi veljali povsod. Njegova $F$ ni holomorfna v nobeni točki. Pravi par za isti potencial je $\psi = 2xy$, to je $F = z^2$.
 
 :::premisli
-Funkcija $f(z) = |z|^2 = x^2 + y^2$ je realna in zelo gladka. Kje je kompleksno odvedljiva in kje holomorfna? Najprej napovej, nato preveri z enačbama.
+Funkcija $f(z) = |z|^2 = x^2 + y^2$ je realna in zelo gladka. Kje je kompleksno odvedljiva in kje holomorfna? Najprej napovej, nato preveri s Cauchy-Riemannovima enačbama.
 ---
 Tu je $u = x^2 + y^2$ in $v = 0$. Enačbi zahtevata $2x = 0$ in $2y = 0$, torej veljata le v $z = 0$. Parcialni odvodi so zvezni, zato je $f$ v $0$ odvedljiva in $f'(0) = 0$. Holomorfna pa ni nikjer, niti v $0$, ker v nobeni okolici ničle ni odvedljiva povsod.
 :::
 
 **4. Kaj odvod naredi s sliko.** Blizu $z_0$ je $f(z_0 + h) \approx f(z_0) + f'(z_0)\,h$. Množenje s kompleksnim številom $f'(z_0) \ne 0$ majhen vektor $h$ raztegne za faktor $|f'(z_0)|$ in zavrti za kot $\arg f'(z_0)$. Vse vektorje v točki zavrti enako, zato se koti med krivuljami ohranijo. Taka preslikava je **konformna**. Kjer je $f'(z_0) = 0$, sklep odpove: $z^2$ v točki $0$ kote podvoji.
+
+Oglej si to na drobnem kvadratku s črko F okoli točke $z_0 = 2 + i$. Skica najprej kaže $z^2$: tam je odvod $4 + 2i$, zato je slika kvadratka povečana in zavrtena. Primerjaj sliki modre stranice (korak v desno) in oranžne (korak navzgor): med njima je še vedno pravi kot.
+
+Preden izbereš drugo funkcijo, napovej: kam bosta kazali modra in oranžna stranica pri $\bar z$ in kam pri $|z|^2$? Bo črka F še berljiva? Nato preveri z gumboma. Nazadnje izberi spet $z^2$ in kvadratek povleci proti točki $0$, kjer je odvod $0$.
+
+:::skica kvadratek-in-slika/kvadratek
+opis: Interaktivna skica. Levo je v ravnini z kvadratek s stranico 0,5 in črko F okoli točke 2 + i, desno njegova slika v istem merilu. Učenec izbere funkcijo in vleče kvadratek. Pri z² je slika okoli 3 + 4i skoraj kvadrat, zavrten za 26,6° in raztegnjen s faktorjem 4,47. Pri konjugiranem z je enako velik, a prezrcaljen. Pri kvadratu absolutne vrednosti se splošči v daljico na realni osi.
+:::
+
+Pri $z^2$ je slika zunaj okolice ničle skoraj kvadratek, zavrten in povečan, pri $\bar z$ prezrcaljen, pri $|z|^2$ sploščen v daljico. Od teh treh funkcij je holomorfna samo $z^2$.
 
 Vodoravnice $v = d$ in navpičnice $u = c$ se v ravnini $w = u + iv$ sekajo pravokotno. Če je $f' \ne 0$, se zato pravokotno sekajo tudi krivulje $u(x, y) = c$ in $v(x, y) = d$ v ravnini $z$. Pri toku so to **ekvipotenciale** in **tokovnice**.
 

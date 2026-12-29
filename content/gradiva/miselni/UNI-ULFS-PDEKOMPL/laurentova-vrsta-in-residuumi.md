@@ -16,7 +16,7 @@ stanje: osnutek
   - bistvena: $e^{1/z}$
 - Residuum
   - koeficient $c_{-1}$ tik okoli $a$
-  - enostavni pol: $\frac{p(a)}{q'(a)}$
+  - pol 1. stopnje: $\frac{p(a)}{q'(a)}$
   - bistvena singularnost: preberi iz vrste
 - Izrek o residuih
   - $\oint_C f\,dz = 2\pi i\sum \operatorname{Res}(f, a_k)$

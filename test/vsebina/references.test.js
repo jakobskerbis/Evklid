@@ -6,13 +6,16 @@ import path from "node:path";
 import { openDb } from "../../server/db.js";
 import { createApp } from "../../server/app.js";
 import { PROGRAMS, UNI_PATHS } from "../../server/vsebina/university-data.js";
-import { loadReferences, reloadReferences, referencesFor, programReferences, referenceStats, REF_TYPES, REFERENCES_DIR } from "../../server/vsebina/references.js";
+import { getTopic, topicOrder } from "../../server/vsebina/curriculum.js";
+import { lessonView } from "../../server/vsebina/textbook.js";
+import { loadReferences, reloadReferences, topicReferences, referencesFor, programReferences, referenceStats, REF_TYPES, REFERENCES_DIR } from "../../server/vsebina/references.js";
 
 const data = loadReferences();
 const programCourses = [...new Set(Object.values(PROGRAMS).flatMap((p) => [...p.courseKeys.flat(), ...p.electiveKeys]))];
 const allItems = [
   ...Object.values(data.themes).flatMap((t) => t.items.map((it) => [t.id, it])),
   ...Object.entries(data.courseItems).flatMap(([k, items]) => items.map((it) => [k, it])),
+  ...Object.entries(data.topicItems).flatMap(([k, items]) => items.map((it) => [k, it])),
 ];
 
 // Gostitelji, ki niso zakonit vir (piratske knjižnice, naloženi tuji dokumenti).
@@ -111,4 +114,42 @@ test("API: /api/references for a programme and a course", async () => {
   } finally {
     server.close();
   }
+});
+
+test("reference data: every topic entry has 2–5 distinct sources and points to an existing university topic", () => {
+  for (const [id, items] of Object.entries(data.topicItems)) {
+    const t = getTopic(id);
+    assert.ok(t && id.startsWith("UNI-"), `neznana fakultetna tema ${id}`);
+    assert.ok(items.length >= 2 && items.length <= 5, `${id}: ${items.length} virov`);
+    assert.equal(new Set(items.map((i) => i.url)).size, items.length, `${id}: podvojena povezava`);
+  }
+});
+
+test("topicReferences: topic sources first, then the course, no duplicates; nothing outside university", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ref-tema-"));
+  const vir = (n) => ({ title: `Vir ${n}`, url: `https://example.org/${n}`, source: "X", lang: "en", type: "ucbenik", desc: "Opis.", license: "CC BY 4.0" });
+  const id = "UNI-ULFMF-MEHANIKA1/lagrangeov-formalizem";
+  fs.writeFileSync(path.join(dir, "a.json"), JSON.stringify({ themes: { "fiz-x": { title: "X", items: [vir(1), vir(2), vir(3)] } }, courses: { "UNI-ULFMF-MEHANIKA1": ["fiz-x"] }, topicItems: { [id]: [vir(2), vir(4)] } }));
+  try {
+    reloadReferences(dir);
+    const r = topicReferences(id);
+    assert.deepEqual(r.topic.map((i) => i.title), ["Vir 2", "Vir 4"]);
+    assert.deepEqual(r.course.map((i) => i.title), ["Vir 1", "Vir 3"]);
+    assert.ok(r.topic.every((i) => i.theme), "vir teme nima oznake »Gradivo fakultete«");
+    fs.writeFileSync(path.join(dir, "b.json"), JSON.stringify({ topicItems: { [id]: [vir(5), vir(6)] } }));
+    assert.throws(() => reloadReferences(dir), /v več datotekah/);
+  } finally {
+    reloadReferences();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  assert.equal(topicReferences("MAT-OS-8/potence"), null);
+  assert.equal(lessonView(id).references.course.length > 0, true);
+});
+
+test("every university topic of every study programme has reference material in the lesson", () => {
+  const brez = programCourses.flatMap((k) => topicOrder(k)).filter((x) => {
+    const r = topicReferences(x.id);
+    return r.topic.length + r.course.length < 3;
+  });
+  assert.deepEqual(brez.map((x) => x.id), []);
 });

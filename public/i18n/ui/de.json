@@ -871,6 +871,7 @@
   "refs.onlySl": "Nur Slowenisch",
   "refs.area": "Bereich: {areas}",
   "refs.faculty": "Material der Fakultät",
+  "refs.forCourse": "Quellen für das ganze Fach ({count})",
   "refs.license": "Lizenz: {license}",
   "refs.showAll": "Alle anzeigen ({count})",
   "refs.showLess": "Weniger anzeigen",

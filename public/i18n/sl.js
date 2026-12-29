@@ -1395,6 +1395,7 @@ export default {
   "refs.onlySl": "Samo v slovenščini",
   "refs.area": "Področje: {areas}",
   "refs.faculty": "Gradivo fakultete",
+  "refs.forCourse": "Viri za ves predmet ({count})",
   "refs.license": "Licenca: {license}",
   "refs.showAll": "Pokaži vse ({count})",
   "refs.showLess": "Pokaži manj",
