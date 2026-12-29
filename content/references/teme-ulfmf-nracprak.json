@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NRACPRAK/latex": [
+      {
+        "title": "Ne najkrajši uvod v LaTeX 2ε",
+        "url": "https://users.fmf.uni-lj.si/plestenjak/vaje/latex/lshort.pdf",
+        "source": "UL FMF",
+        "author": "Tobias Oetiker, Hubert Partl, Irene Hyna, Elisabeth Schlegl; prevod Bor Plestenjak",
+        "lang": "sl",
+        "type": "prirocnik",
+        "desc": "Slovenski prevod klasičnega uvoda: zgradba dokumenta, okolja, matematične formule in slike.",
+        "license": "GNU GPL"
+      },
+      {
+        "title": "Urejanje strokovnih besedil v LaTeXu, 2. del: Matematični izrazi",
+        "url": "https://users.fmf.uni-lj.si/plestenjak/vaje/latex/folije2.pdf",
+        "source": "UL FMF",
+        "author": "Bor Plestenjak",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenske prosojnice o vrstičnem in prikaznem načinu, oštevilčenih enačbah in matematičnih znakih.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Urejanje strokovnih besedil v LaTeXu, 3. del: Škatle in vključevanje slik",
+        "url": "https://users.fmf.uni-lj.si/plestenjak/vaje/latex/folije3.pdf",
+        "source": "UL FMF",
+        "author": "Bor Plestenjak",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenske prosojnice o obliki strani, škatlah in vključevanju slik v dokument.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Naloge iz LaTeXa: 2. del",
+        "url": "https://users.fmf.uni-lj.si/plestenjak/vaje/latex/naloge2.pdf",
+        "source": "UL FMF",
+        "author": "Bor Plestenjak",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovenske naloge: prepiši dano matematično besedilo v LaTeX; rešitev je na strani tečaja.",
+        "license": "prost dostop"
+      }
+    ]
+  }
+}

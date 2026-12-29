@@ -1,0 +1,256 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NJEDRA/modeli-jedra": [
+      {
+        "title": "Binding energy and Semi-empirical mass formula (Applied Nuclear Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Introduction_to_Applied_Nuclear_Physics_(Cappellaro)/01%3A_Introduction_to_Nuclear_Physics/1.02%3A_Binding_energy_and_Semi-empirical_mass_formula",
+        "source": "LibreTexts",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vezavna energija in izpeljava posameznih členov semiempirične masne formule ter njena povezava s stabilnostjo jeder.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Nuclear Models (Applied Nuclear Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Introduction_to_Applied_Nuclear_Physics_(Cappellaro)/05%3A_Nuclear_Structure/5.03%3A_Nuclear_Models",
+        "source": "LibreTexts",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Lupinski model jedra: magična števila, sklopitev spin-tir ter napoved spina in parnosti osnovnega stanja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 7 (22.02)",
+        "url": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/resources/mit22_02s12_pset7/",
+        "source": "MIT OpenCourseWare",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o lupinskem modelu: spin in parnost jeder, vzbujena stanja in sklopitev spin-tir; nekaj primerov je rešenih v besedilu.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Nuclear Structure and Stability (22.01)",
+        "url": "https://ocw.mit.edu/courses/22-01-introduction-to-nuclear-engineering-and-ionizing-radiation-fall-2016/resources/mit22_01f16_problemset2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Michael Short",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o kapljičnem modelu in semiempirični masni formuli ter stabilnosti izotopov; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NJEDRA/razpadi-alfa-beta-in-gama": [
+      {
+        "title": "Alpha Decay (Applied Nuclear Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Introduction_to_Applied_Nuclear_Physics_(Cappellaro)/03%3A_Radioactive_Decay_Part_I/3.03%3A_Alpha_Decay",
+        "source": "LibreTexts",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Energija razpada alfa in Gamowov izračun verjetnosti za tuneliranje, ki razloži velike razlike razpolovnih časov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Radioactive Decay II (Applied Nuclear Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Introduction_to_Applied_Nuclear_Physics_(Cappellaro)/07%3A_Radioactive_Decay_Part_II",
+        "source": "LibreTexts",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Razpad gama z multipoli in izbirnimi pravili ter razpad beta z nevtrinom in spektrom elektronov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Nuclear Decays (22.101, 22. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec22/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zgoščena obravnava razpadov alfa, beta in gama z izbirnimi pravili za beta in gama.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 9 (22.02)",
+        "url": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/resources/mit22_02s12_pset9/",
+        "source": "MIT OpenCourseWare",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o razpadu beta: energija razpada, spekter nevtrinov in izbirna pravila; dodani sta fuzija v Soncu in sipanje nevtronov.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NJEDRA/jedrske-reakcije": [
+      {
+        "title": "Nuclear Reactions: Energetics and Compound Nucleus (22.101, 23. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec23/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Energijska bilanca jedrskih reakcij, model sestavljenega jedra in resonance v preseku.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Fission (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/10-5-fission",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Cepitev jeder s kapljičnim modelom, verižna reakcija in račun sproščene energije na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Nuclear Fusion (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/10-6-nuclear-fusion",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Zlivanje jeder v zvezdah in poskusi nadzorovane fuzije z računskimi zgledi na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 10 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/10-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za celotno poglavje o jedrski fiziki, tudi o reakcijah, cepitvi in zlivanju jeder.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NJEDRA/interakcija-sevanja-s-snovjo": [
+      {
+        "title": "Interaction of Radiation with Matter (Applied Nuclear Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Introduction_to_Applied_Nuclear_Physics_(Cappellaro)/08%3A_Applications_of_Nuclear_Science_(PDF_-_1.4MB)/8.01%3A_Interaction_of_Radiation_with_Matter",
+        "source": "LibreTexts",
+        "author": "Paola Cappellaro",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Preseki, zavorna moč za nabite delce, sipanje nevtronov ter fotoefekt, Comptonovo sipanje in tvorba parov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Charged-Particle Interactions: Stopping Power, Collisions and Ionization (22.101, 14. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec14/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava zavorne moči nabitih delcev in Bethejeva formula za ionizacijske izgube.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Detection of Nuclear Radiation: Pulse Height Spectra (22.101, 21. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec21/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pregled detektorjev sevanja in razlaga spektra višin sunkov pri žarkih gama.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5: Photon Interactions with Matter (22.01)",
+        "url": "https://ocw.mit.edu/courses/22-01-introduction-to-nuclear-engineering-and-ionizing-radiation-fall-2016/resources/mit22_01f16_problemset5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Michael Short",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o fotoefektu, Comptonovem sipanju, tvorbi parov in slabljenju žarkov gama; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NJEDRA/sibka-interakcija": [
+      {
+        "title": "Weak Nuclear Force (Nuclear and Particle Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Nuclear_and_Particle_Physics_(Walet)/06%3A_The_Four_Fundamental_Forces/6.04%3A_Weak_Nuclear_Force",
+        "source": "LibreTexts",
+        "author": "Niels Walet",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Kratek uvod: razpad beta, Fermijeva teorija ter vloga in masa bozonov W in Z.",
+        "license": "CC BY-NC-SA 2.0"
+      },
+      {
+        "title": "Chapter 6. Weak Interactions (8.701)",
+        "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-6--weak-interactions/",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Klute",
+        "lang": "en",
+        "type": "video",
+        "desc": "Kratki posnetki o Feynmanovih pravilih za šibko interakcijo, elektrošibki združitvi, razpadu piona, kvarkih in nevtralnem toku; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Parity (8.701, predavanje 2.3)",
+        "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/resources/mit8_701f20_lec2-3/",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Klute",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o parnosti in poskusu Wu s kobaltom 60, ki je pokazal kršitev parnosti pri šibki interakciji.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 4 (8.701)",
+        "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/resources/mit8_701f20_pset4/",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Klute",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o razpadu miona in nevtrona, matriki CKM in številu nevtrinov iz razpada bozona Z; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NJEDRA/kvarki-in-hadroni": [
+      {
+        "title": "Quarks (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-3-quarks",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Šest kvarkov, kvarkovska sestava barionov in mezonov ter barvni naboj z zgledi na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Symmetries of the theory of strong interactions (Nuclear and Particle Physics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Nuclear_and_Particle_Physics_(Walet)/08%3A_Symmetries_of_the_theory_of_strong_interactions",
+        "source": "LibreTexts",
+        "author": "Niels Walet",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Izospin, čudni delci, kvarkovski model mezonov in barionov ter barvna simetrija.",
+        "license": "CC BY-NC-SA 2.0"
+      },
+      {
+        "title": "Chapter 5. QCD (8.701)",
+        "url": "https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Klute",
+        "lang": "en",
+        "type": "video",
+        "desc": "Kratki posnetki o nastanku hadronov, globoko neelastičnem sipanju in asimptotski svobodi; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 11 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/11-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za celotno poglavje o osnovnih delcih, tudi o kvarkovski sestavi hadronov.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

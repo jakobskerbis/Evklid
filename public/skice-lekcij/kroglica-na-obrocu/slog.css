@@ -42,3 +42,6 @@
 .il .lega{fill:var(--surface);stroke:var(--accent);stroke-width:2.2}
 .il .grba{fill:var(--surface);stroke:var(--muted);stroke-width:2.2}
 .il .sredisce{fill:var(--text)}
+
+/* Ob zagonu se pogled pomakne na sliko; rob pusti prostor za vrsto gumbov pod njo. */
+.skica .oder{scroll-margin-bottom:68px}

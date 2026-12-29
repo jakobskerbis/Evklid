@@ -80,6 +80,7 @@ SKICE.dolini = (root) => {
 
   const graf = () => {
     const W = svgG.clientWidth;
+    const H = W > 0.7 * el.clientWidth ? 215 : 270; // pod obročem je graf nižji, da sta na telefonu vidna oba
     const L = 38;
     const D = 14;
     const p = razmerje(n);
@@ -97,13 +98,15 @@ SKICE.dolini = (root) => {
     a += `<path class="krivulja" d="${d}"/>`;
     const e = umiritev(n) * ST;
     const ye = Y(V(e / ST, p));
+    const yk = ye + (H < 270 ? 25 : 28);
     for (const t of e ? [-e, e] : [0]) a += `<circle class="lega" cx="${r1(X(t))}" cy="${r1(ye)}" r="11"/>`;
     if (e > 14) a += `<circle class="grba" cx="${r1(X(0))}" cy="${r1(Y(-1))}" r="5.5"/>`;
     // Blizu meje sta dolini tako skupaj, da dobita en sam napis.
-    if (e > 22) for (const t of [-e, e]) a += T(X(t), ye + 28, `${st(t, 0)}°`, "k sr ob");
-    else a += T(X(0), ye + 28, e ? `±${st(e, 0)}°` : "0°", "k sr ob");
+    if (e > 22) for (const t of [-e, e]) a += T(X(t), yk, `${st(t, 0)}°`, "k sr ob");
+    else a += T(X(0), yk, e ? `±${st(e, 0)}°` : "0°", "k sr ob");
     a += `<circle class="kroglica" cx="${r1(X(th * ST))}" cy="${r1(Y(V(th, p)))}" r="8"/></g>`;
     svgG.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svgG.setAttribute("height", H);
     svgG.setAttribute("aria-label", napoved ? "Osi za efektivno potencialno energijo. Krivulja se pokaže po napovedi." : e ? `Krivulja ima grbino pri 0 in dolini pri ${st(-e, 1)} in ${st(e, 1)} stopinjah.` : "Krivulja ima eno dolino pri 0 stopinjah.");
     g("graf").innerHTML = a;
   };
@@ -204,6 +207,8 @@ SKICE.dolini = (root) => {
   drs("n").addEventListener("input", () => nastaviN(+drs("n").value));
   drs("ug").addEventListener("input", () => nastaviUgib(+drs("ug").value));
   for (const b of el.querySelectorAll("[data-n]")) b.addEventListener("click", () => nastaviN(+b.dataset.n));
+  // Gumb za zagon je na telefonu precej pod sliko, zato jo ob zagonu pripeljemo v pogled skupaj z gumbi pod njo.
+  const pokazi = () => el.querySelector(".oder").scrollIntoView({ block: "nearest", behavior: mirno.matches ? "auto" : "smooth" });
   gumb("zavrti").addEventListener("click", () => {
     napoved = false;
     el.removeAttribute("data-napoved");
@@ -211,6 +216,7 @@ SKICE.dolini = (root) => {
     nUgiba = n;
     th = hitrost = 0;
     spusti(1);
+    pokazi();
     (mirno.matches ? gumb("nova") : gumb("pavza")).focus({ preventScroll: true });
   });
   gumb("pavza").addEventListener("click", () => {

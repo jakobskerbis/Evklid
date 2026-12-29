@@ -1,0 +1,214 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK5/interferometrija": [
+      {
+        "title": "Interferenca svetlobe (Valovanje 2, od str. 1)",
+        "url": "https://users.fmf.uni-lj.si/seliger/valovanje2.pdf#page=1",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: interferenca, koherenčna dolžina različnih svetil in od strani 6 interferometer s polprepustno ploščo in dvema zrcaloma.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Interference and Coherence (BSc Optics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Optics/BSc_Optics_(Konijnenberg_Adam_and_Urbach)/05%3A_Interference_and_coherence",
+        "source": "LibreTexts",
+        "author": "Sander Konijnenberg, Aurèle J.L. Adam, H. Paul Urbach",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Časovna koherenca in Michelsonov interferometer, prostorska koherenca in Youngov poskus.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Optical Interferometry (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17expiii/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo z Michelsonovim interferometrom: teorija, nastavitev in določanje valovne dolžine svetlobe.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Michelson Interferometer (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Delovanje interferometra z zgledoma o merjenju razdalje in lomnega količnika plina.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 3 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/3-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o interferenci; zadnji sklop je o Michelsonovem interferometru.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK5/molekulska-spektroskopija": [
+      {
+        "title": "Molecular Spectra (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-2-molecular-spectra",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Rotacijska in vibracijska energija dvoatomne molekule in absorpcijski spekter z zgledom za HCl.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Molecular structure and spectra (Introduction to the Physics of Atoms, Molecules and Photons)",
+        "url": "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Introduction_to_the_Physics_of_Atoms_Molecules_and_Photons_(Benedict)/01%3A_Chapters/1.07%3A_New_Page",
+        "source": "LibreTexts",
+        "author": "Mihály Benedict",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Molekulske orbitale, togi rotator, centrifugalni popravek ter nihanje molekule z anharmonskimi popravki.",
+        "license": "CC BY 3.0"
+      },
+      {
+        "title": "Vibrational Spectroscopy (5.61, 35. predavanje)",
+        "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/resources/lecture35/",
+        "source": "MIT OpenCourseWare",
+        "author": "Robert Guy Griffin, Troy Van Voorhis",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Nihanje molekule v harmonskem približku, izbirna pravila in vpliv anharmonskih členov na spekter.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 9 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o molekulah in trdni snovi; sklop 9.2 je o molekulskih spektrih.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK5/spektroskopija-zarkov-gama": [
+      {
+        "title": "Detection of Nuclear Radiation: Pulse Height Spectra (22.101, 21. predavanje)",
+        "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/resources/lec21/",
+        "source": "MIT OpenCourseWare",
+        "author": "Sidney Yip",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Razlaga spektra višin sunkov: fotovrh, Comptonov rob in povratno sipanje ter ločljivost scintilatorja in polprevodniškega detektorja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Compton Scattering (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp1/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo s cezijem 137 in scintilatorjema NaI: energija sipanih fotonov in odrinjenih elektronov ter pripravljalna vprašanja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Compton Effect (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Gibalna količina fotona in izpeljava Comptonovega premika z rešenim zgledom.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5: Photon Interactions with Matter (22.01)",
+        "url": "https://ocw.mit.edu/courses/22-01-introduction-to-nuclear-engineering-and-ionizing-radiation-fall-2016/resources/mit22_01f16_problemset5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Michael Short",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o fotoefektu, Comptonovem sipanju, tvorbi parov in slabljenju žarkov gama; rešitve so na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK5/jedrska-magnetna-resonanca": [
+      {
+        "title": "Pulsed Nuclear Magnetic Resonance: Spin Echoes (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp12/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo s teorijo: Larmorjeva precesija, sunki, spinski odmev in merjenje relaksacijskih časov; vsebuje pripravljalna vprašanja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Magnetic Resonance (HST.584J, zapiski predmeta)",
+        "url": "https://ocw.mit.edu/courses/hst-584j-magnetic-resonance-analytic-biochemical-and-imaging-techniques-spring-2006/resources/coursenotes/",
+        "source": "MIT OpenCourseWare",
+        "author": "Faith Van Nice, Mark Haig Khachaturian",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prva tri poglavja obravnavajo osnove jedrske magnetne resonance, Blochove enačbe in relaksacijo, preostala pa slikanje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Nuclear Magnetic Resonance (5.61, 36. predavanje)",
+        "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2007/resources/lecture36/",
+        "source": "MIT OpenCourseWare",
+        "author": "Robert Guy Griffin, Troy Van Voorhis",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Kvantna obravnava: jedrski spin v magnetnem polju, Larmorjeva frekvenca in prehodi med energijskimi nivoji.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK5/superprevodnost": [
+      {
+        "title": "Superconductivity (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Kritična temperatura in kritično polje, Meissnerjev pojav ter osnove teorije BCS z rešenim zgledom.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Superconductivity: The Meissner Effect, Persistent Currents and the Josephson Effects (8.13-14, navodila za vajo)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/resources/mit8_13-14f16-s17exp39/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Navodila za vajo v tekočem heliju: določanje kritične temperature, Meissnerjev pojav, trajni tok in Josephsonov pojav.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Electrodynamics of Superconductivity, and the Gauge Invariance (Essential Graduate Physics: Classical Electrodynamics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Essential_Graduate_Physics_-_Classical_Electrodynamics_(Likharev)/06%3A_Electromagnetism/6.04%3A_Electrodynamics_of_Superconductivity_and_the_Gauge_Invariance",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Londonova enačba, vdorna globina in razlaga Meissnerjevega pojava; zahtevnejša raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 9 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o molekulah in trdni snovi; zadnji sklop je o superprevodnosti.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}
