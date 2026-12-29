@@ -23,7 +23,7 @@ Kaj pa, če elektrone skozi dve reži pošiljamo tako redko, da je v napravi hkr
 opis: Interaktivna skica. Elektroni z valovno dolžino 50 pm gredo posamič skozi dve reži, razmaknjeni za 250 nm, zaslon na razdalji 1,0 m pa beleži zadetke. Učenec napove, kaj bo na zaslonu po 1, 10 in 1000 elektronih. En elektron pusti eno piko, deset elektronov deset pik brez vidnega vzorca, po tisoč elektronih so vidne proge z razmikom 0,20 mm. Nato je ena reža zaprta: prog ni, na prej temnih mestih pa je zadetkov več. Učenec lahko izbira odprti reži in poskus ponovi z drugimi elektroni.
 :::
 
-Kako gre to dvoje skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
+Da gredo posamezne pike in proge res skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989; curka tam niso delili z režama, temveč z nabito nitko. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
 
 Elektron torej ni valovanje v smislu razmazane snovi in tudi ne klasična kroglica, ki ji samo ne poznamo poti. Valovno se obnaša nekaj drugega: količina, ki določa *verjetnost* za piko.
 
@@ -45,7 +45,7 @@ Količina $\lvert\psi\rvert^2 = \psi^*\psi$ je **verjetnostna gostota**. Delec n
 
 $$\int_{-\infty}^{\infty} \lvert\psi\rvert^2\,\mathrm dx = 1$$
 
-Od tod enota: $\psi$ ima v eni razsežnosti enoto $\mathrm{m^{-1/2}}$. Funkciji $\psi$ in $\mathrm e^{\mathrm i\alpha}\psi$ s stalnim realnim $\alpha$ dasta enake napovedi, torej opišeta isto stanje. Razlika faz med dvema *členoma* vsote pa je merljiva; od nje so odvisne interferenčne proge.
+Od tod enota: $\psi$ ima v eni razsežnosti enoto $\mathrm{m^{-1/2}}$. Število $\mathrm e^{\mathrm i\alpha} = \cos\alpha + \mathrm i\sin\alpha$ ima pri realnem $\alpha$ absolutno vrednost $1$. Funkciji $\psi$ in $\mathrm e^{\mathrm i\alpha}\psi$ s stalnim $\alpha$ zato dasta enake napovedi, torej opišeta isto stanje. Razlika faz med dvema *členoma* vsote pa je merljiva; od nje so odvisne interferenčne proge.
 
 Funkcija $\psi$ mora biti zvezna. Zvezen je tudi njen odvod, razen tam, kjer potencialna energija skoči v neskončnost.
 
@@ -167,6 +167,8 @@ $$\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$$
 Rešitve so eksponentne funkcije, ne nič. Če je pregrada končno debela, valovna funkcija na drugi strani ni nič. Pojav je **tuneliranje**. Iz zveznosti $\psi$ in $\psi'$ na obeh robovih sledi **prepustnost**, delež curka, ki pride čez:
 
 $$T = \left[1 + \frac{V_0^2\sinh^2\kappa d}{4E(V_0 - E)}\right]^{-1}$$
+
+Pri tem je $\sinh u = \frac{1}{2}(\mathrm e^u - \mathrm e^{-u})$.
 
 Pri debeli pregradi ($\kappa d \gg 1$) je $\sinh^2\kappa d \approx \frac{1}{4}\mathrm e^{2\kappa d}$, enica v oklepaju je zanemarljiva in
 

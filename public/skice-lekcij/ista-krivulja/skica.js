@@ -146,9 +146,9 @@ SKICE.izotop = (root) => {
     let t;
     if (faza === "napoved") t = manjka ? (krog === 1 ? "Izberi vse tri napovedi." : "Izberi obe napovedi.") : "Napoved je oddana.";
     else if (faza === "tece") t = pavza ? "Ustavljeno." : krog === 2 && s < 1 ? "Parabola prehaja v Morsejevo krivuljo …" : "Vodik zamenjujemo z devterijem …";
-    else if (krog === 1) t = `Parabola je ista. Najnižji nivo se je spustil s 1495 na 1072, črta se je premaknila z 2990 na 2144 cm⁻¹.${sodba(q)}`;
+    else if (krog === 1) t = `Parabola je ista. Najnižji nivo se je spustil s 1495 na 1072, črta pri paraboli pa premaknila z 2990 na 2144 cm⁻¹.${sodba(q)}`;
     else if (krog === 2) t = `Črta H³⁵Cl je pri 2886 namesto 2990 cm⁻¹. Za razcep potrebuje H³⁵Cl 41 499, D³⁵Cl pa 41 916 cm⁻¹.${sodba(q)}`;
-    else t = iz === "H35" ? "Molekula H³⁵Cl. Z njo primerjamo drugi dve." : iz === "H37" ? "Zamenjava klora komaj spremeni reducirano maso, zato se črta premakne le za približno 2 cm⁻¹." : "Zamenjava vodika reducirano maso skoraj podvoji, premik je velik.";
+    else t = iz === "H35" ? "Molekula H³⁵Cl. Z njo primerjamo drugi dve." : iz === "H37" ? "Zamenjava klora komaj spremeni reducirano maso, zato se črta premakne le za približno 2 cm⁻¹." : `Zamenjava vodika reducirano maso skoraj podvoji, premik je velik. Črta D³⁵Cl je pri paraboli pri 2144, pri Morsejevi krivulji pri 2091 cm⁻¹.`;
     el.querySelector(".stanje").textContent = t;
     m("naloga", krog === 1 ? "Napovej, kaj se premakne." : krog === 2 ? "Parabolo zdaj zamenjamo z Morsejevo krivuljo, ki ima rob. Napovej še dvoje." : "Izberi molekulo in krivuljo. Kolikšen premik da zamenjava klora in kolikšen zamenjava vodika?");
     el.querySelector('[data-k="k1"]').hidden = krog !== 1;

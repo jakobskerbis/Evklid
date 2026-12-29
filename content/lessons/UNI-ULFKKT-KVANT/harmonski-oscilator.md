@@ -215,6 +215,16 @@ V skici sta oba približka za vodikov klorid. Najprej pri paraboli napovej, kaj 
 opis: Interaktivna skica. Potencialna energija vezi v vodikovem kloridu z nihajnimi nivoji in infrardečo črto. Učenec napove, kaj se spremeni, ko vodik zamenja z devterijem. Parabola ostane ista, najnižji nivo se zniža s 1495 na 1072, črta se premakne z 2990 na 2144 recipročnih centimetrov. Pri Morsejevi krivulji z globino 42 981 je črta H-35-Cl pri 2886, črta D-35-Cl pri 2091; energija za razcep iz najnižjega nivoja je 41 499 oziroma 41 916. Pri zamenjavi klora 35 s klorom 37 se črta premakne le za približno 2.
 :::
 
+Za črto $\mathrm{D^{35}Cl}$ lahko tako dobiš tri števila, odvisno od tega, s čim začneš:
+
+| začetek ($\mathrm{cm^{-1}}$) | račun | $\mathrm{D^{35}Cl}$ |
+|---|---|---|
+| $2990$ (dno) | parabola | $2144$ |
+| $2886$ (meritev) | parabola | $2070$ |
+| $2990$ in $x_e$ | Morse | $2091$ |
+
+Izmerjena črta je pri približno $2091\,\mathrm{cm^{-1}}$. Vrednost $2990\,\mathrm{cm^{-1}}$ ustreza ukrivljenosti dna krivulje, izmerjenih $2886\,\mathrm{cm^{-1}}$ že vsebuje anharmonični popravek, ta pa se z maso spremeni drugače kot harmonski del, zato množenje s $\sqrt{\mu/\mu'}$ da le približek. V nalogah vedno preveri, ali je dana izmerjena črta ali harmonsko valovno število $\tilde\nu_e$.
+
 ## Rešeni primeri
 
 V primerih so $\hbar = 1{,}05457 \cdot 10^{-34}\,\mathrm{J\,s}$, $c = 2{,}99792 \cdot 10^{10}\,\mathrm{cm/s}$, atomska enota mase $u = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$ in $1\,\mathrm{eV}$ ustreza $8065{,}54\,\mathrm{cm^{-1}}$.
@@ -474,7 +484,7 @@ f: 0,18806*(2*x^3 - 3*x)^2*exp(-x^2) | modra debelo
 + V koraku (3): reducirana masa se pri podvojeni masi vodika poveča za manj kot dvakrat.
 - V koraku (4): deliti bi moral z $2$.
 ~ Koren je pravilen, ker je frekvenca sorazmerna s korenom iz obratne vrednosti reducirane mase.
-> $\mu$ zraste z $0{,}980$ na $1{,}904\,u$, za faktor $1{,}944$. Pravilna napoved v tem približku je $2886 \cdot 0{,}717 \approx 2070\,\mathrm{cm^{-1}}$. Anharmonični popravek jo dvigne na približno $2091\,\mathrm{cm^{-1}}$.
+> $\mu$ zraste z $0{,}980$ na $1{,}904\,u$, za faktor $1{,}944$. Pravilna napoved v tem približku je $2886 \cdot 0{,}717 \approx 2070\,\mathrm{cm^{-1}}$. Izmerjena črta je pri približno $2091\,\mathrm{cm^{-1}}$; razlika je posledica anharmoničnosti. V skici je bila črta pri paraboli pri $2144\,\mathrm{cm^{-1}}$, ker smo tam začeli s harmonskim valovnim številom $2990\,\mathrm{cm^{-1}}$ in ne z izmerjeno črto.
 
 ? Razvrsti molekule vodikovega klorida z različnimi izotopi od najmanjše do največje ničelne energije nihanja. $\mathrm T$ je tritij, $\mathrm{^3H}$.
 1. $\mathrm{T^{35}Cl}$
@@ -591,5 +601,6 @@ vrednost: sqrt(2/3)*(0.32214-0.64429) | -0.2630
 vrednost: 0.2076/10.92 | 0.0190
 vrednost: 0.20*3.5 | 0.70
 vrednost: 2886*0.7172 | 2070
+vrednost: 2990*sqrt(0.51438) | 2144
 vrednost: 1.90441/0.97959 | 1.944
 >>

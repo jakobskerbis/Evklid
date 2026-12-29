@@ -67,6 +67,7 @@ SKICE.rezi = (root) => {
   let cilj = 1;
   let pavza = false;
   let anim = 0;
+  let vir = null; // gumb, s katerim se je tek začel: po koncu se fokus vrne nanj, če je še viden
   let vPasovih = { obe: null, ena: null };
   let izbira = {};
   const polno = () => n === N;
@@ -150,7 +151,7 @@ SKICE.rezi = (root) => {
     }
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const odprte = rezi === "obe" ? "Odprti sta obe reži." : `Odprta je samo ${rezi} reža.`;
-    svg.setAttribute("aria-label", `${odprte} ${faza === "napoved" ? "Zadetki se pokažejo po napovedi." : `Na zaslonu je ${n} zadetkov.${polno() ? (rezi === "obe" ? " Tvorijo enako razmaknjene proge." : " Tvorijo eno široko liso brez prog.") : ""}`}`);
+    svg.setAttribute("aria-label", `${odprte} ${faza === "napoved" ? (krog === 1 ? "Zadetki se pokažejo po napovedi." : "Na zaslonu so še zadetki poskusa z obema režama.") : `Na zaslonu je ${n} zadetkov.${polno() ? (rezi === "obe" ? " Tvorijo enako razmaknjene proge." : " Tvorijo eno široko liso brez prog.") : ""}`}`);
     g.innerHTML = a;
   };
   // Med napovedjo v drugem krogu so na zaslonu še zadetki prvega.
@@ -164,7 +165,7 @@ SKICE.rezi = (root) => {
     if (faza === "napoved") {
       const manjka = krog === 1 ? !(izbira.e1 && izbira.e10 && izbira.e1000) : !izbira.pas;
       gumb("pozeni").disabled = manjka;
-      s = krog === 1 ? (manjka ? "Izberi vse tri napovedi." : "Napoved je oddana. Pošlji prvi elektron.") : "Desno režo smo zaprli in čakamo, da bo zadetkov spet 1000.";
+      s = krog === 1 ? (manjka ? "Izberi vse tri napovedi." : "Napoved je oddana. Pošlji prvi elektron.") : manjka ? "Desno režo smo zaprli. Izberi napoved, nato pošljemo novih 1000 elektronov." : "Napoved je oddana. Pošlji elektrone.";
     } else if (faza === "tece") s = pavza ? "Ustavljeno." : n ? "Elektroni prihajajo posamič …" : "Prvi elektron je v napravi …";
     else if (krog === 1 && n === 1) s = `En elektron, ena pika.${sodba("e1")}`;
     else if (krog === 1 && n < 10) s = `${n} ${n === 2 ? "elektrona, 2 piki" : n < 5 ? `elektroni, ${n} pike` : `elektronov, ${n} pik`}. Znaš napovedati, kam bo padel naslednji?`;
@@ -195,7 +196,7 @@ SKICE.rezi = (root) => {
     nastavi("konec");
     slika();
     povej();
-    if (fokus) gumb(krog === 3 ? "nov" : "naprej").focus({ preventScroll: true });
+    if (fokus) (vir?.offsetParent ? vir : gumb(krog === 3 ? "nov" : "naprej")).focus({ preventScroll: true });
   };
   const teci = () => {
     pavza = false;
@@ -235,6 +236,7 @@ SKICE.rezi = (root) => {
       koncaj();
       return pokazi();
     }
+    vir = root.activeElement;
     nastavi("tece");
     slika();
     teci();
