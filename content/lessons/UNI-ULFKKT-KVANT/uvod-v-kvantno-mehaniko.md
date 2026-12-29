@@ -23,7 +23,7 @@ Kaj pa, če elektrone skozi dve reži pošiljamo tako redko, da je v napravi hkr
 opis: Interaktivna skica. Elektroni z valovno dolžino 50 pm gredo posamič skozi dve reži, razmaknjeni za 250 nm, zaslon na razdalji 1,0 m pa beleži zadetke. Učenec napove, kaj bo na zaslonu po 1, 10 in 1000 elektronih. En elektron pusti eno piko, deset elektronov deset pik brez vidnega vzorca, po tisoč elektronih so vidne proge z razmikom 0,20 mm. Nato je ena reža zaprta: prog ni, na prej temnih mestih pa je zadetkov več. Učenec lahko izbira odprti reži in poskus ponovi z drugimi elektroni.
 :::
 
-Da gredo posamezne pike in proge res skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989; curka tam niso delili z režama, temveč z nabito nitko. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
+Da gredo posamezne pike in proge res skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989; curka tam niso delili z režama, temveč z nabito nitko. Elektroni gredo mimo nje po obeh straneh, zato ima nitka enako vlogo kot dve reži. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
 
 Elektron torej ni valovanje v smislu razmazane snovi in tudi ne klasična kroglica, ki ji samo ne poznamo poti. Valovno se obnaša nekaj drugega: količina, ki določa *verjetnost* za piko.
 
@@ -41,11 +41,11 @@ Obravnavamo en delec z maso $m$, ki se giblje vzdolž osi $x$.
 
 $$P(a \le x \le b) = \int_a^b \lvert\psi\rvert^2\,\mathrm dx$$
 
-Količina $\lvert\psi\rvert^2 = \psi^*\psi$ je **verjetnostna gostota**. Delec nekje je, zato zahtevamo **normiranost**:
+Količina $\lvert\psi\rvert^2 = \psi^*\psi$ je **verjetnostna gostota**; zvezdica pomeni konjugirano kompleksno vrednost, v kateri $\mathrm i$ zamenjamo z $-\mathrm i$. Delec nekje je, zato zahtevamo **normiranost**:
 
 $$\int_{-\infty}^{\infty} \lvert\psi\rvert^2\,\mathrm dx = 1$$
 
-Od tod enota: $\psi$ ima v eni razsežnosti enoto $\mathrm{m^{-1/2}}$. Število $\mathrm e^{\mathrm i\alpha} = \cos\alpha + \mathrm i\sin\alpha$ ima pri realnem $\alpha$ absolutno vrednost $1$. Funkciji $\psi$ in $\mathrm e^{\mathrm i\alpha}\psi$ s stalnim $\alpha$ zato dasta enake napovedi, torej opišeta isto stanje. Razlika faz med dvema *členoma* vsote pa je merljiva; od nje so odvisne interferenčne proge.
+Od tod enota: $\psi$ ima v eni razsežnosti enoto $\mathrm{m^{-1/2}}$. Število $\mathrm e^{\mathrm i\alpha} = \cos\alpha + \mathrm i\sin\alpha$ ima pri realnem $\alpha$ absolutno vrednost $1$. Funkciji $\psi$ in $\mathrm e^{\mathrm i\alpha}\psi$ s stalnim $\alpha$ zato dasta enake napovedi, torej opišeta isto stanje. Razlika faz med dvema *členoma* vsote pa je merljiva. Pri dveh odprtih režah je $\psi$ na zaslonu vsota prispevkov obeh rež: kjer sta v fazi, nastane svetla proga, kjer se izničita, temna.
 
 Funkcija $\psi$ mora biti zvezna. Zvezen je tudi njen odvod, razen tam, kjer potencialna energija skoči v neskončnost.
 
@@ -59,7 +59,7 @@ Legi pripada množenje z $x$. Energiji pripada **Hamiltonov operator**, ki ga do
 
 $$\hat H = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x)$$
 
-**Definicija.** Operator $\hat A$ je **hermitski**, če za vse dopustne funkcije velja $\int \varphi^*\hat A\psi\,\mathrm dx = \int (\hat A\varphi)^*\psi\,\mathrm dx$. Dopustne so tiste, ki se dajo normirati, izpolnjujejo robne pogoje naloge in jim $\hat A$ priredi funkcijo, ki se tudi da normirati. Število $a$ in dopustna funkcija $\psi \neq 0$ sta njegova **lastna vrednost** in **lastna funkcija**, če je $\hat A\psi = a\psi$.
+**Definicija.** Operator $\hat A$ je **hermitski**, če za vse dopustne funkcije $\varphi$ in $\psi$ velja $\int \varphi^*\hat A\psi\,\mathrm dx = \int (\hat A\varphi)^*\psi\,\mathrm dx$. Dopustne so tiste, ki se dajo normirati, izpolnjujejo robne pogoje naloge in jim $\hat A$ priredi funkcijo, ki se tudi da normirati. Število $a$ in dopustna funkcija $\psi \neq 0$ sta njegova **lastna vrednost** in **lastna funkcija**, če je $\hat A\psi = a\psi$.
 
 Merljive količine (**opazljivke**) opišemo s hermitskimi operatorji. Razlog je izrek.
 
@@ -179,7 +179,7 @@ Delec energije pri tem ne izgubi in si je tudi ne »izposodi«: vsa funkcija pri
 :::premisli
 Elektron in proton z enako energijo $E$ prileti na enako pregrado z višino $V_0 > E$. Pregrada je za oba debela. Kateri z večjo verjetnostjo pride skozi in zakaj?
 ---
-Elektron. Eksponent $2\kappa d$ je sorazmeren s korenom iz mase, proton pa ima približno $1836$-krat večjo maso, zato je njegov eksponent približno $43$-krat večji. Pri elektronu z $2\kappa d = 5$ je eksponentni faktor približno $7 \cdot 10^{-3}$, pri protonu približno $10^{-93}$. Kljub temu tudi protoni tunelirajo, če je pregrada dovolj tanka in nizka, na primer pri prenosu vodika v nekaterih encimih.
+Elektron. Prepustnost debele pregrade z debelino $d$ pada kot $\mathrm e^{-2\kappa d}$, kjer je $\kappa = \sqrt{2m(V_0 - E)}/\hbar$. Eksponent $2\kappa d$ je torej sorazmeren s korenom iz mase, proton pa ima približno $1836$-krat večjo maso, zato je njegov eksponent približno $43$-krat večji. Pri elektronu z $2\kappa d = 5$ je eksponentni faktor približno $7 \cdot 10^{-3}$, pri protonu približno $10^{-93}$. Kljub temu tudi protoni tunelirajo, če je pregrada dovolj tanka in nizka, na primer pri prenosu vodika v nekaterih encimih.
 :::
 
 ### Jama v dveh in treh razsežnostih
@@ -204,7 +204,7 @@ Razlog je simetrija: kocke, zavrtene za $90^\circ$, ne ločimo od prvotne. Če e
 
 ## Rešeni primeri
 
-V primerih so $h = 6{,}62607 \cdot 10^{-34}\,\mathrm{J\,s}$, $\hbar = 1{,}05457 \cdot 10^{-34}\,\mathrm{J\,s}$, masa elektrona $m_e = 9{,}10938 \cdot 10^{-31}\,\mathrm{kg}$, $c = 2{,}99792 \cdot 10^8\,\mathrm{m/s}$ in $1\,\mathrm{eV} = 1{,}60218 \cdot 10^{-19}\,\mathrm J$. Iz njih sledi priročna zveza za elektron: $\dfrac{h^2}{8m_eL^2} = \dfrac{0{,}37603\,\mathrm{eV\,nm^2}}{L^2}$.
+V primerih so $h = 6{,}62607 \cdot 10^{-34}\,\mathrm{J\,s}$, $\hbar = 1{,}05457 \cdot 10^{-34}\,\mathrm{J\,s}$, masa elektrona $m_e = 9{,}10938 \cdot 10^{-31}\,\mathrm{kg}$, $c = 2{,}99792 \cdot 10^8\,\mathrm{m/s}$ in $1\,\mathrm{eV} = 1{,}60218 \cdot 10^{-19}\,\mathrm J$. Iz njih sledi priročna zveza za elektron: $\dfrac{h^2}{8m_eL^2} = \dfrac{0{,}37603\,\mathrm{eV\,nm^2}}{L^2}$. Za fotone je $hc = 1239{,}84\,\mathrm{eV\,nm}$.
 
 ### Primer 1 (lažji): kje je elektron
 
@@ -244,7 +244,7 @@ $\dfrac{hc}{\lambda} = E_{N/2 + 1} - E_{N/2} = \dfrac{h^2}{8m_eL^2}(N + 1)$ $\;\
 2. Energija fotona je $hc/\lambda \approx 2{,}049\,\mathrm{eV}$.
 3. (a) $L^2 = \dfrac{9 \cdot 0{,}37603}{2{,}0493} \approx 1{,}651$ (v $\mathrm{nm^2}$), zato je $L \approx 1{,}285\,\mathrm{nm}$.
 4. (b) Veriga meri $6 \cdot 0{,}139 = 0{,}834$ (v nanometrih). Jama je za $0{,}45\,\mathrm{nm}$ daljša: konca molekule nista neskončni steni, elektroni segajo še v obroča ob dušikih.
-5. (c) Jama se podaljša na $1{,}285 + 0{,}278 = 1{,}563$ (v nanometrih), $N = 10$ in razlika kvadratov je $36 - 25 = 11$. Energija je $\dfrac{11 \cdot 0{,}37603}{1{,}563^2} \approx 1{,}693$ (v $\mathrm{eV}$), kar ustreza približno $732\,\mathrm{nm}$.
+5. (c) Jama se podaljša za dve vezi na $1{,}285 + 0{,}278 = 1{,}563$ (v nanometrih), $N = 10$ in razlika kvadratov je $36 - 25 = 11$. Energija je $\dfrac{11 \cdot 0{,}37603}{1{,}563^2} \approx 1{,}693$ (v $\mathrm{eV}$), kar ustreza približno $732\,\mathrm{nm}$.
 6. Odgovor: elektroni se gibljejo po poti, dolgi približno $1{,}29\,\mathrm{nm}$. Pri daljši verigi model napove premik proti rdečemu. Dolžina $L$ je tu prilagojena enemu podatku, zato je preizkus modela šele napoved v (c).
 
 ### Primer 3 (izpitna raven): stanje, ki niha
@@ -398,7 +398,7 @@ podnapis: Gostota (vpadni val ima gostoto 1)
 Preberi sliko po delih:
 
 - **Levo** se vpadni in odbiti val seštejeta v skoraj popolno stoječe valovanje. Minimumi niso čisto nič, ker je odbiti val malo šibkejši.
-- **V pregradi** gostota pada, na prvem robu pa ni nič, kot bi bila pri neskončni steni.
+- **V pregradi** gostota pada, na prvem robu pa je različna od nič. Pri neskončni steni bi bila tam nič.
 - **Desno** je en sam val, ki potuje stran. Njegova *funkcija* še vedno niha z enako valovno dolžino kot levo, gostota pa je ravna. Višina črte je kar prepustnost, $T \approx 0{,}18$.
 
 Enaka valovna dolžina na obeh straneh pomeni enako gibalno količino in energijo. Skozi pride manj delcev, ne šibkejši delci.

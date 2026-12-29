@@ -21,7 +21,7 @@ $$V(x) \approx \tfrac{1}{2}kx^2$$
 
 kjer je $k = V''(r_0) > 0$ **konstanta vezi**. Atoma z masama $m_1$ in $m_2$ nihata drug proti drugemu; relativno gibanje je gibanje enega delca z **reducirano maso** $\mu = \frac{m_1m_2}{m_1 + m_2}$. Krožna frekvenca je $\omega = \sqrt{k/\mu}$, tako kot v klasični mehaniki. Vrtenje molekule tu izpustimo.
 
-Stacionarna Schrödingerjeva enačba ima z $\hbar$, $\mu$ in $\omega$ veliko konstant. Iz njih lahko sestavimo eno dolžino in eno energijo:
+Stacionarna Schrödingerjeva enačba ima z $\hbar$, $\mu$ in $\omega$ veliko konstant. Iz njih lahko sestavimo eno dolžino, $b$, in eno energijo, $\hbar\omega$. Lego merimo v enotah $b$, energijo v enotah $\hbar\omega$:
 
 $$b = \sqrt{\frac{\hbar}{\mu\omega}}$$
 
@@ -82,7 +82,7 @@ $$E_n = \hbar\omega\left(n + \tfrac{1}{2}\right)$$
 3. *Lestvica se ustavi.* Vrednosti $\nu, \nu - 1, \nu - 2, \dots$ bi sčasoma postale negativne, kar 1. korak prepoveduje. Zaporedje se zato konča s funkcijo, ki jo $\hat a$ preslika v nič. Ta ima vrednost $0$, torej je $\nu$ nenegativno celo število.
 4. *Dno obstaja.* Enačba $\hat a\psi_0 = 0$ je $\psi_0' = -\xi\psi_0$. Njena rešitev je do faktorja ena sama, $\psi_0 \propto \mathrm e^{-\xi^2/2}$, in se da normirati.
 5. *Korak navzgor.* Podobno kot v 2. koraku je $\hat N(\hat a^\dagger\psi_n) = (n + 1)\,\hat a^\dagger\psi_n$. Ker je $\int\lvert\hat a^\dagger\psi_n\rvert^2\,\mathrm d\xi = \int\psi_n^*(\hat N + 1)\psi_n\,\mathrm d\xi = n + 1 \neq 0$, lestvica navzgor nima konca.
-6. *Ena funkcija na nivo.* Naj to velja za $n - 1$ in naj bo $\hat N\psi = n\psi$, $n \ge 1$. Potem je $\hat a\psi = C\psi_{n-1}$ in $n\psi = \hat a^\dagger\hat a\psi = C\,\hat a^\dagger\psi_{n-1}$, torej je $\psi$ do faktorja določena. $\blacksquare$
+6. *Ena funkcija na nivo.* Naj to velja za $n - 1$ in naj bo $\hat N\psi = n\psi$, $n \ge 1$. Potem je $\hat a\psi = C\psi_{n-1}$ z neko konstanto $C$ in $n\psi = \hat a^\dagger\hat a\psi = C\,\hat a^\dagger\psi_{n-1}$, torej je $\psi$ do faktorja določena. $\blacksquare$
 
 Iz norm v 1. in 5. koraku ob običajni izbiri predznakov sledi
 
@@ -159,7 +159,7 @@ Od tod $\sigma_x\sigma_p = \hbar\left(n + \frac{1}{2}\right)$. Osnovno stanje do
 Kinetična energija tam ni negativna. Izmerimo lahko lego ali energijo, stanja z obema natančno določenima pa ni.
 
 :::premisli
-Oscilator je v osnovnem stanju z energijo $\frac{1}{2}\hbar\omega$. Kje je verjetnostna gostota za lego največja? Kaj bi v povprečju po času pričakoval za klasični oscilator z enako energijo?
+Oscilator je v osnovnem stanju z energijo $\frac{1}{2}\hbar\omega$. Kje je verjetnostna gostota za lego največja? Kje pa bi najpogosteje našel klasični oscilator z enako energijo, če bi ga pogledal ob mnogih naključnih časih?
 ---
 Kvantna gostota osnovnega stanja je največja na sredini, pri $x = 0$. Klasični oscilator gre skozi sredino najhitreje in se najdlje zadržuje pri obračališčih, zato je njegova časovno povprečena gostota največja tam. Sliki sta si pri $n = 0$ nasprotni. Pri velikih $n$ gosti vrhovi kvantne gostote v povprečju sledijo klasični krivulji.
 :::
@@ -172,7 +172,7 @@ $$\tilde\nu = \frac{1}{2\pi c}\sqrt{\frac{k}{\mu}}$$
 
 **Izbirno pravilo.** Svetloba molekuli preda energijo prek električnega dipolnega momenta. Če se ta z odmikom spreminja linearno, je verjetnost prehoda $n \to m$ sorazmerna s kvadratom integrala $\int\psi_m^*\,x\,\psi_n\,\mathrm dx$. Izraz $x\psi_n = \frac{b}{\sqrt 2}\left(\sqrt n\,\psi_{n-1} + \sqrt{n+1}\,\psi_{n+1}\right)$ vsebuje le sosednji stanji, zato je dovoljen samo $\Delta v = \pm 1$. Hkrati se mora dipolni moment pri nihanju spreminjati. Pri $\mathrm N_2$ in $\mathrm O_2$ je zaradi simetrije ves čas nič in vibracija v infrardečem spektru v tem približku ne absorbira.
 
-Ker so razmiki enaki, harmonski model napove *eno samo* črto, ne glede na to, koliko nivojev je zasedenih. Pri sobni temperaturi je pri $\mathrm{CO}$ v prvem vzbujenem stanju le približno $3 \cdot 10^{-5}$ toliko molekul kot v osnovnem, zato opazujemo skoraj izključno prehod $0 \to 1$.
+Ker so razmiki enaki, harmonski model napove *eno samo* črto, ne glede na to, koliko nivojev je zasedenih. Pri sobni temperaturi je razmerje med številom molekul $\mathrm{CO}$ v prvem vzbujenem in v osnovnem stanju le približno $3 \cdot 10^{-5}$, zato opazujemo skoraj izključno prehod $0 \to 1$.
 
 **Izotopi.** Krivuljo $V(x)$ določajo elektroni in naboji jeder. Zamenjava izotopa zato $k$ v zelo dobrem približku ohrani, spremeni pa $\mu$:
 
@@ -197,7 +197,7 @@ Težji izotop ima najnižji nivo globlje v isti dolini. Do roba doline, kjer vez
 
 ### Kje model odpove
 
-Parabola raste v neskončnost, prava vez pa se pri velikem raztegu pretrga. Boljši približek je **Morsejeva krivulja** z globino $D_e$. Njeni nivoji, izraženi z valovnim številom, so
+Parabola raste v neskončnost, prava vez pa se pri velikem raztegu pretrga. Boljši približek je **Morsejeva krivulja** z globino $D_e$. Njeni nivoji, merjeni od dna in izraženi z valovnim številom, so
 
 $$G(v) = \tilde\nu_e\left(v + \tfrac{1}{2}\right) - \tilde\nu_ex_e\left(v + \tfrac{1}{2}\right)^2$$
 
@@ -309,7 +309,7 @@ $\tilde\nu_{\mathrm D} = \tilde\nu_{\mathrm H}\sqrt{\dfrac{\mu_{\mathrm H}}{\mu_
 :::premisli
 Nihanje $\mathrm{C{-}H}$ je pri $2900\,\mathrm{cm^{-1}}$, $\mathrm{C{-}D}$ pri $2129\,\mathrm{cm^{-1}}$; $1\,\mathrm{cm^{-1}}$ ustreza $0{,}0119627\,\mathrm{kJ/mol}$, $RT$ pri telesni temperaturi je $2{,}579\,\mathrm{kJ/mol}$. Kolikšna je razlika ničelnih energij in kolikšen faktor pri hitrosti cepitve ustreza njej, če razlika v prehodnem stanju izgine? Tuneliranje in druga nihanja zanemari.
 ---
-$\Delta E_0 = \frac{1}{2} \cdot 771 \cdot 0{,}0119627 \approx 4{,}61$ (v $\mathrm{kJ/mol}$). Faktor je $\mathrm e^{4{,}61/2{,}579} \approx 6{,}0$. Sošolčeva trditev iz uvoda torej ne drži: krivulja je ista, najnižji nivo v njej pa ne. V telesu je učinek pogosto manjši, ker del razlike v prehodnem stanju ostane in ker cepitev vezi ni nujno najpočasnejši korak. Tuneliranje vodika ga lahko tudi poveča.
+$\Delta E_0 = \frac{1}{2} \cdot 771 \cdot 0{,}0119627 \approx 4{,}61$ (v $\mathrm{kJ/mol}$). Faktor je $\mathrm e^{4{,}61/2{,}579} \approx 6{,}0$. Sklep, da se zaradi enake krivulje obe vezi cepita enako hitro, torej ne drži: krivulja je ista, najnižji nivo v njej pa ne. To je odgovor sošolcu iz uvoda. V telesu je učinek pogosto manjši, ker del razlike v prehodnem stanju ostane in ker cepitev vezi ni nujno najpočasnejši korak. Tuneliranje vodika ga lahko tudi poveča.
 :::
 
 ## Pogoste napake
