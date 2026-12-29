@@ -38,3 +38,19 @@ Fidelity: does each Lean statement say what the lesson says (hypotheses, units, 
 - `UNI-ULBF-FMETRAZ/korelacija-in-regresija` (written): scatter plot, r and Spearman, fitted line by completing the square, SE of the slope, intervals, residuals, traps in field data.
 - `UNI-ULBF-CSTAT/linearna-regresija` (to write): normal equations by partial derivatives, SST = SSR + SSE, ANOVA table and F-test, intercept, multiple regression.
 - `UNI-UMFKBV-BIOMET/regresija-in-korelacija` (to write): experiments with a chosen x (fertiliser dose), quadratic response and optimum dose, replicates and lack of fit, calibration, comparing slopes.
+
+## Queue (j, 2026-12-29: »nadaljuj z naslednjimi temami po seznamu«)
+Pairs in writing order; new topics come before more Lean proofs. After these pairs continue with `node scripts/vsebina/fakultetne-lekcije.js --json` (`programs` ≥ 5, most programmes first).
+1. WRASTBIOK/rastlinski-hormoni + AFIZROST/fotosinteza
+2. NIMUNO/prirojena-imunost + NFIZIOL/endokrini-sistem
+3. NOSNPROG/seznami-in-nizi + NPROG1/funkcijsko-programiranje
+4. ELSTROJ/trifazni-transformator + ELSTROJ/asinhronski-stroj
+5. ELSTROJ/sinhronski-stroj + OSNINZ/enote-in-dimenzijska-analiza
+6. FIZKEM/arrheniusova-enacba + KVANT/uvod-v-kvantno-mehaniko
+7. NMOVZ/nukleinske-kisline + AGEN/populacijska-genetika
+8. STROJGRAD/gredi-in-lezaji + STROJGRAD/zobniki
+9. STROJGRAD/vijacne-zveze + NTEHRIS/tolerance-in-ujemi
+10. ANALIZA2A/izrek-o-implicitni-funkciji + ANALIZA2A/metricni-in-topoloski-prostori
+11. XAN3/integrali-s-parametrom + UMAT/metoda-najmanjsih-kvadratov
+12. BIOMET/regresija-in-korelacija + CSTAT/linearna-regresija
+13. OPB/relacijski-model + ASTAT/neparametricni-testi
