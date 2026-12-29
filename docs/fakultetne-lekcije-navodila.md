@@ -109,3 +109,4 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 - MATFIZ/parcialne-diferencialne-enacbe: Green's functions, Poisson and other inhomogeneous equations, cylindrical and spherical coordinates (Bessel, Legendre), Sturm-Liouville, Robin eigenvalues, waves in 2D and 3D.
 - After hamiltonov-formalizem: Hamilton-Jacobi, action-angle variables, perturbations; the variational principle (WMEH2/hamiltonov-princip).
 - After maxwellove-enacbe: radiation (retarded potentials, dipole, antennas), relativistic form of the field, waveguides, dispersion, momentum and stress tensor of the field, higher multipoles.
+- After the KVANT introduction: potential step, finite well, probability current, derivation of barrier transmission, coherent states; rotation and rotation-vibration spectra of molecules.
