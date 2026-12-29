@@ -9,7 +9,7 @@ avtor: AI
 
 Številki, ki ju navaja sošolec, sta pravi, sklep pa ne. Krožeči elektron bi imel vrtilno količino in atom bi bil ploščat kot krožnik. Račun, ki ga bomo naredili, za osnovno stanje napove nekaj drugega: vrtilna količina zaradi gibanja okrog jedra je *natanko nič*, atom pa je krogelno simetričen. Isti račun vrne tudi obe Bohrovi številki in pove, kaj $53\,\mathrm{pm}$ v resnici pomeni.
 
-Vodikov atom je eden redkih atomov, ki ga znamo izračunati do konca. Iz njegovih rešitev so vzete orbitale $\mathrm s$, $\mathrm p$, $\mathrm d$, s katerimi v kemiji opisujemo tudi vse druge atome.
+Vodikov atom je edini nevtralni atom, za katerega znamo Schrödingerjevo enačbo rešiti s končnimi formulami. Iz njegovih rešitev so vzete oznake in kotne oblike orbital $\mathrm s$, $\mathrm p$, $\mathrm d$, s katerimi v kemiji opisujemo tudi druge atome.
 
 ## Razlaga
 
@@ -91,7 +91,7 @@ Navpično je projekcija na os $z$, vodoravno del, pravokoten nanjo. Dolžina pu�
 :::premisli
 Pri vrtilni količini z $l = 2$ je največja projekcija na os $z$ enaka $2\hbar$, velikost pa $\sqrt 6\,\hbar \approx 2{,}45\,\hbar$. Zakaj vrtilna količina ne more kazati natanko vzdolž osi $z$?
 ---
-Potem bi bili $L_x$ in $L_y$ natanko nič, $L_z$ pa $\sqrt 6\,\hbar$. Vse tri komponente bi bile hkrati določene, česar komutator $[\hat L_x, \hat L_y] = \mathrm i\hbar\hat L_z$ pri neničelnem $L_z$ ne dopušča. V stanju z $m = 2$ je $\langle L_x^2 + L_y^2\rangle = (6 - 4)\hbar^2 = 2\hbar^2$. Razlika med $2$ in $\sqrt 6$ je prav ta preostanek.
+Potem bi bili $L_x$ in $L_y$ natanko nič, $L_z$ pa $\sqrt 6\,\hbar$. Vse tri komponente bi bile hkrati določene, česar komutator $[\hat L_x, \hat L_y] = \mathrm i\hbar\hat L_z$ pri neničelnem $L_z$ ne dopušča. V stanju z $m = 2$ je $\langle L_x^2 + L_y^2\rangle = (6 - 4)\hbar^2 = 2\hbar^2$. Zaradi tega preostanka je velikost $\sqrt 6\,\hbar$ večja od projekcije $2\hbar$.
 :::
 
 ### Sferne harmonike
@@ -260,9 +260,9 @@ $$\Delta l = \pm1$$
 
 $$\Delta m = 0, \pm1$$
 
-Razlog je v kotih. Koordinate $x$, $y$ in $z$ so $r$ krat vsota sfernih harmonik z $l = 1$. Produkt $\cos\vartheta\,Y_{lm}$ vsebuje samo $Y_{l+1,m}$ in $Y_{l-1,m}$, produkt s $\sin\vartheta\,\mathrm e^{\pm\mathrm i\varphi}$ pa $m$ spremeni za $\pm1$. Integral s katerokoli drugo harmoniko je zaradi ortogonalnosti nič. V jeziku ohranitve: foton pri takem prehodu odnese vrtilno količino $1$, parnost atoma pa se obrne, zato $\Delta l = 0$ odpade. Za $\Delta n$ omejitve ni.
+Razlog je v kotih. Koordinate $x$, $y$ in $z$ so $r$ krat vsota sfernih harmonik z $l = 1$. Produkt $\cos\vartheta\,Y_{lm}$ vsebuje samo $Y_{l+1,m}$ in $Y_{l-1,m}$, produkt s $\sin\vartheta\,\mathrm e^{\pm\mathrm i\varphi}$ pa $m$ spremeni za $\pm1$. Integral s katerokoli drugo harmoniko je zaradi ortogonalnosti nič. V jeziku ohranitve: foton pri takem prehodu odnese vrtilno količino s kvantnim številom $1$, parnost atoma pa se obrne, zato $\Delta l = 0$ odpade. Za $\Delta n$ omejitve ni.
 
-Atom v stanju $2\mathrm s$ zato z enim dipolnim fotonom ne more v $1\mathrm s$. Odda dva fotona, kar je mnogo počasneje: povprečni čas je približno $0{,}12\,\mathrm s$ namesto $1{,}6\,\mathrm{ns}$ pri $2\mathrm p$.
+Atom v stanju $2\mathrm s$ zato z enim dipolnim fotonom ne more v $1\mathrm s$. Če je osamljen, odda dva fotona, kar je mnogo počasneje: povprečni čas je približno $0{,}12\,\mathrm s$ namesto $1{,}6\,\mathrm{ns}$ pri $2\mathrm p$.
 
 ## Rešeni primeri
 
@@ -328,7 +328,7 @@ $E_{\mathrm i} = hcR_\infty\,\dfrac{\mu}{m_e}$, $\quad \lambda = \dfrac{36}{5R_\
 4. Delimo z razmerjema mas: $\lambda_{\mathrm H} \approx 656{,}470\,\mathrm{nm}$ in $\lambda_{\mathrm D} \approx 656{,}291\,\mathrm{nm}$. Razmik je $0{,}179\,\mathrm{nm}$, črta $\mathrm D$ ima krajšo valovno dolžino.
 5. (c) Najbližji par sta $\mathrm D$ in $\mathrm{He^+}$, razmaknjena za $0{,}089\,\mathrm{nm}$. Potrebna ločljivost je približno $656/0{,}089 \approx 7{,}4 \cdot 10^3$.
 6. (d) Po pravilu $\Delta l = \pm1$ so dovoljeni $3\mathrm s \to 2\mathrm p$, $3\mathrm p \to 2\mathrm s$ in $3\mathrm d \to 2\mathrm p$.
-7. Odgovor: energiji sta $13{,}598$ in $13{,}602\,\mathrm{eV}$, črti pri $656{,}470$ in $656{,}291\,\mathrm{nm}$, ločljivost vsaj približno $7400$. V zraku izmerijo $656{,}280$ in $656{,}101\,\mathrm{nm}$: razmik je enak, obe vrednosti pa sta manjši, ker je valovna dolžina v zraku krajša za lomni količnik.
+7. Odgovor: energiji sta $13{,}598$ in $13{,}602\,\mathrm{eV}$, črti pri $656{,}470$ in $656{,}291\,\mathrm{nm}$, ločljivost vsaj približno $7400$. V zraku izmerijo $656{,}280$ in $656{,}101\,\mathrm{nm}$: razmik je enak, obe vrednosti pa sta manjši predvsem zato, ker je valovna dolžina v zraku deljena z lomnim količnikom.
 
 ### Primer 4 – zdaj ti: težji nadomestek elektrona
 
@@ -451,7 +451,7 @@ Kaj pa, če energijo zgrešimo le malo? Vzemimo $\rho_0 = 5{,}9$. Koeficienti so
 | $2$ | $-0{,}090$ | $-0{,}102$ |
 | $5$ | $0{,}258$ | $0{,}284$ |
 | $10$ | $0{,}022$ | $0{,}354$ |
-| $15$ | $0{,}0006$ | $10{,}7$ |
+| $15$ | $0{,}0006$ | $10{,}8$ |
 
 Do $\rho = 5$ sta funkciji podobni, potem druga pobegne. Tako deluje tudi numerično iskanje energij: energijo popravljamo, dokler se rep ne umiri.
 
@@ -473,13 +473,13 @@ Pri $l = 0$ drugega člena ni. Preizkus: $\cos\vartheta\,Y_{00} = \frac{1}{\sqrt
 
 ## Drugače: Uporaba v stroki
 
-**Astronomija.** Prehod $3 \to 2$ da rdečo svetlobo meglic, v katerih zvezde ionizirajo vodik. Iz premika črte določijo hitrost plina, iz razmerja jakosti črt $\mathrm H$ in $\mathrm D$ pa količino devterija.
+**Astronomija.** Prehod $3 \to 2$ da rdečo svetlobo meglic, v katerih zvezde ionizirajo vodik. Iz premika črte določijo hitrost plina vzdolž smeri opazovanja. Količino devterija merijo predvsem z ultravijoličnimi črtami, ki jih $\mathrm H$ in $\mathrm D$ v hladnem plinu absorbirata iz stanja $n = 1$.
 
 **Analiza izotopov.** V fuzijskih napravah iz jakosti črt $\mathrm H$, $\mathrm D$ in $\mathrm T$ okrog $656\,\mathrm{nm}$ ocenjujejo sestavo plazme. Potrebujejo spektrometer z ločljivostjo iz Primera 3 ali boljšo.
 
-**Računska kemija.** Kotni deli osnovnih funkcij, s katerimi programi računajo molekule, so sferne harmonike. Radialni del največkrat sestavijo iz Gaussovih funkcij, ker so integrali med različnimi jedri z njimi mnogo lažji.
+**Računska kemija.** Kotni deli osnovnih funkcij, s katerimi programi računajo molekule, so navadno realne kombinacije sfernih harmonik. Radialni del največkrat sestavijo iz Gaussovih funkcij, ker so integrali med različnimi jedri z njimi mnogo lažji.
 
-**Polprevodniki.** Elektron in vrzel se lahko vežeta v **eksciton**, ki ima v preprostem modelu nivoje $1/n^2$. Efektivni masi sta majhni in kristal privlak zasenči, zato je polmer namesto $0{,}05\,\mathrm{nm}$ pogosto nekaj nanometrov, vezavna energija pa le nekaj do nekaj deset milielektronvoltov.
+**Polprevodniki.** Elektron in vrzel se lahko vežeta v **eksciton**, ki ima v preprostem modelu nivoje $1/n^2$. V mnogih polprevodnikih sta efektivni masi majhni in kristal privlak zasenči, zato je polmer namesto $0{,}05\,\mathrm{nm}$ pogosto nekaj nanometrov, vezavna energija pa le nekaj do nekaj deset milielektronvoltov.
 
 ## Preveri se
 

@@ -15,7 +15,7 @@ Danes isti pojav uporablja vsaka preiskava z magnetno resonanco. Z njim iščejo
 
 ### Dve sledi in kaj je v njih
 
-V polju, ki se spreminja predvsem v smeri $z$, na atom z magnetnim momentom $\vec\mu$ deluje sila $F_z = \mu_z\,\frac{\partial B_z}{\partial z}$. Odklon torej izmeri projekcijo $\mu_z$. Srebro je dobra izbira: atom je električno nevtralen, vrtilna količina zaradi gibanja elektronov okrog jedra je v osnovnem stanju nič in ostane magnetni moment enega nesparjenega elektrona.
+V polju, ki se spreminja predvsem v smeri $z$, na atom z magnetnim momentom $\vec\mu$ deluje sila $F_z = \mu_z\,\frac{\partial B_z}{\partial z}$. Odklon torej izmeri projekcijo $\mu_z$. Kateri izid pristane zgoraj, je odvisno od predznaka gradienta. Srebro je dobra izbira: atom je električno nevtralen, vrtilna količina zaradi gibanja elektronov okrog jedra je v osnovnem stanju nič in ostane magnetni moment enega nesparjenega elektrona.
 
 :::risba skica
 opis: Shema poskusa. Iz peči na levi pride vodoraven curek atomov, gre med pola magneta in se razcepi na dva enako močna curka. Zgornji zadene zaslon više, spodnji niže. Na sredini zaslona ni zadetkov.
@@ -80,7 +80,7 @@ Z množenjem preveriš njihove lastnosti:
 - $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = 1$ (enotska matrika);
 - $\sigma_x\sigma_y = \mathrm i\sigma_z = -\sigma_y\sigma_x$ in krožno naprej.
 
-**Spin ni vrtenje kroglice.** Polcelih projekcij gibanje v prostoru ne more dati, ker mora biti tam valovna funkcija po polnem krogu ista. Tudi številke ne gredo skupaj: enakomerna krogla z maso elektrona in polmerom $2{,}8\,\mathrm{fm}$ bi za vrtilno količino $\frac{\hbar}{2}$ na ekvatorju potrebovala približno $170$-kratno hitrost svetlobe. Kljub temu je spin prava vrtilna količina. Če v železni palici obrnemo spine, se palica zavrti, ker se *skupna* vrtilna količina ohrani.
+**Spin ni vrtenje kroglice.** Polcelih projekcij gibanje v prostoru ne more dati, ker mora biti tam valovna funkcija po polnem krogu ista. Tudi številke ne gredo skupaj: enakomerna krogla z maso elektrona in polmerom $2{,}8\,\mathrm{fm}$ bi za vrtilno količino $\frac{\hbar}{2}$ na ekvatorju potrebovala približno $170$-kratno hitrost svetlobe. Kljub temu je spin prava vrtilna količina. Če v prosto obešeni železni palici obrnemo spine, se palica zavrti, ker se *skupna* vrtilna količina ohrani.
 
 ### Meritev vzdolž poljubne osi
 
@@ -152,7 +152,7 @@ Verjetnosti za $S_z$ se ne spremenijo, produkt $a^*b$ pa dobi faktor $\mathrm e^
 
 Spin, ki je ob $t = 0$ v stanju $\chi_\uparrow$, v stalnem polju tam ostane. Obrnemo ga s šibkim poljem $B_1$, pravokotnim na $B$, ki se vrti v smeri precesije s krožno frekvenco $\omega$. Naj bo $\omega_1 = \gamma B_1$ in $\gamma > 0$.
 
-**Izpeljava.** V sistemu, ki se vrti skupaj s poljem $B_1$, to polje miruje. Precesija okrog $z$ je v tem sistemu počasnejša, zato je Hamiltonov operator
+**Izpeljava.** V sistemu, ki se vrti skupaj s poljem $B_1$, to polje miruje. Precesija okrog $z$ ima v tem sistemu krožno frekvenco $\omega_0 - \omega$ namesto $\omega_0$, zato je Hamiltonov operator
 
 $$\hat H' = -\frac{\hbar}{2}\left[(\omega_0 - \omega)\sigma_z + \omega_1\sigma_x\right] = -\frac{\hbar\Omega}{2}\sigma_n$$
 
@@ -164,7 +164,7 @@ $$P_\downarrow = \frac{\omega_1^2}{\Omega^2}\,\sin^2\frac{\Omega t}{2}$$
 
 $\blacksquare$
 
-Ob **resonanci** $\omega = \omega_0$ se spin obrne popolnoma, pa naj bo $B_1$ še tako šibek; potrebuje le dovolj časa. Sunek z $\omega_1t = \pi$ imenujemo **sunek $\pi$**, sunek z $\omega_1t = \frac{\pi}{2}$ pa **sunek $\frac{\pi}{2}$**; ta spin zasuka v ravnino $xy$.
+Ob **resonanci** $\omega = \omega_0$ se spin obrne popolnoma, pa naj bo $B_1$ še tako šibek; potrebuje le dovolj časa. To velja, dokler zanemarimo vračanje v ravnovesje (relaksacijo). Sunek z $\omega_1t = \pi$ imenujemo **sunek $\pi$**, sunek z $\omega_1t = \frac{\pi}{2}$ pa **sunek $\frac{\pi}{2}$**; ta spin zasuka v ravnino $xy$.
 
 :::risba graf
 opis: Verjetnost obrata v odvisnosti od odmika frekvence, merjenega v enotah omega 1, pri trajanju {t} sunka pi. Pri začetni vrednosti 1 je na sredini vrh z višino 1, prvi ničli sta pri odmiku približno 1,73 na vsaki strani, stranska vrhova sta nizka.
@@ -220,7 +220,7 @@ Nič je le projekcija na os $z$. Skupni spin je $S = 1$ z velikostjo $\sqrt 2\,\
 
 ### Enaki delci
 
-Elektronov ne moremo označiti in jim slediti. Zamenjava dveh zato ne sme spremeniti ničesar merljivega: valovna funkcija se kvečjemu pomnoži z $+1$ ali $-1$.
+Elektronov ne moremo označiti in jim slediti. Zamenjava dveh zato ne sme spremeniti ničesar merljivega: valovna funkcija se pomnoži s faznim faktorjem. Dvakratna zamenjava vrne začetno funkcijo, zato je faktor lahko le $+1$ ali $-1$.
 
 **Paulijevo načelo.** Celotna valovna funkcija enakih delcev s polcelim spinom (**fermionov**: elektroni, protoni, nevtroni) pri zamenjavi poljubnih dveh spremeni predznak. Pri delcih s celim spinom (**bozonih**) ostane enaka.
 
@@ -231,7 +231,7 @@ Pri dveh elektronih se funkcija z določenim skupnim spinom razcepi na krajevni 
 - *singlet* (antisimetričen spin) zahteva simetričen krajevni del;
 - *triplet* (simetričen spin) zahteva antisimetričen krajevni del, ki je pri $\vec r_1 = \vec r_2$ nič.
 
-V tripletu sta si elektrona zato v povprečju bolj narazen kot v singletu iz istih dveh funkcij. Za jamo s širino $L$ in stanji $n = 1$, $n = 2$ da račun $\sqrt{\langle(x_1 - x_2)^2\rangle} \approx 0{,}41L$ v tripletu in $0{,}20L$ v singletu. Razlika ne izvira iz sile med spinoma, temveč iz simetrije. Ker se elektrona električno odbijata, imata stanji različni energiji. Temu pravimo **izmenjalna sklopitev**.
+Kadar se krajevni funkciji prekrivata, sta si elektrona v tripletu zato praviloma bolj narazen kot v singletu iz istih dveh funkcij. Za jamo s širino $L$ in stanji $n = 1$, $n = 2$ da račun $\sqrt{\langle(x_1 - x_2)^2\rangle} \approx 0{,}41L$ v tripletu in $0{,}20L$ v singletu. Razlika ne izvira iz sile med spinoma, temveč iz simetrije. Ker se elektrona električno odbijata, imata stanji različni energiji. Temu pravimo **izmenjalna sklopitev**.
 
 ## Rešeni primeri
 
@@ -274,11 +274,11 @@ $\nu = \dfrac{\gamma}{2\pi}B$, $\quad p = \dfrac{N_\uparrow - N_\downarrow}{N_\u
 3. (c) Zasedenosti sta v razmerju $\mathrm e^{h\nu/(k_BT)}$, od tod formula s $\tanh$. Eksponent je zelo majhen:
    $$\frac{h\nu}{k_BT} = \frac{6{,}62607 \cdot 10^{-34} \cdot 6{,}386 \cdot 10^7}{1{,}38065 \cdot 10^{-23} \cdot 310{,}15} \approx 9{,}88 \cdot 10^{-6}$$
 4. Pri tako majhnem argumentu je $\tanh u \approx u$, zato je $p \approx 4{,}94 \cdot 10^{-6}$.
-5. Odgovor: frekvenci sta $2{,}04\,\mathrm{kHz}$ in $63{,}9\,\mathrm{MHz}$. Presežek je le približno $5$ na milijon protonov. Signal kljub temu zaznamo, ker je protonov ogromno: v kubičnem milimetru vode približno $6{,}6 \cdot 10^{19}$. V Zemljinem polju je presežek še več kot $30\,000$-krat manjši, zato zanka zajame velike prostornine.
+5. Odgovor: frekvenci sta $2{,}04\,\mathrm{kHz}$ in $63{,}9\,\mathrm{MHz}$. Presežek je le približno $5$ na milijon protonov. Signal kljub temu zaznamo, ker je protonov ogromno: v kubičnem milimetru vode približno $6{,}6 \cdot 10^{19}$. V Zemljinem polju je presežek še približno $30\,000$-krat manjši, zato zanka zajame velike prostornine.
 
 ### Primer 3 (izpitna raven): sunek, ki izbere vodo
 
-V tomografu s $\nu_0 = 63{,}86\,\mathrm{MHz}$ imajo protoni v maščobi za $3{,}5\,\mathrm{ppm}$ nižjo frekvenco od protonov v vodi. Z vrtečim se poljem, ki je v resonanci z vodo, želimo protone v vodi obrniti s sunkom $\pi$. Vsi so na začetku v stanju $\uparrow$, relaksacijo zanemarimo. (a) Kolikšen je razmik frekvenc $\Delta\nu$? (b) Sunek naj traja $1{,}00\,\mathrm{ms}$ in naj bo to za vodo sunek $\frac{\pi}{2}$. Kolikšno polje $B_1$ potrebujemo? (c) Za selektivni sunek $\pi$ zahtevamo, da so protoni v maščobi na koncu spet v stanju $\uparrow$. Kolikšna sta najmanjši čas in pripadajoči $B_1$?
+V tomografu s $\nu_0 = 63{,}86\,\mathrm{MHz}$ ima glavnina protonov v maščobi za $3{,}5\,\mathrm{ppm}$ nižjo frekvenco od protonov v vodi. Z vrtečim se poljem s stalno amplitudo, ki je v resonanci z vodo, želimo protone v vodi obrniti s sunkom $\pi$. Vsi so na začetku v stanju $\uparrow$, relaksacijo zanemarimo. (a) Kolikšen je razmik frekvenc $\Delta\nu$? (b) Sunek naj traja $1{,}00\,\mathrm{ms}$ in naj bo to za vodo sunek $\frac{\pi}{2}$. Kolikšno polje $B_1$ potrebujemo? (c) Za selektivni sunek $\pi$ zahtevamo, da so protoni v maščobi na koncu spet v stanju $\uparrow$. Kolikšna sta najmanjši čas in pripadajoči $B_1$?
 
 **Podatki:** $\nu_0 = 63{,}86\,\mathrm{MHz}$, zamik $3{,}5 \cdot 10^{-6}$, $\gamma/(2\pi) = 42{,}5764\,\mathrm{MHz/T}$
 **Iščemo:** $\Delta\nu$, $B_1$, $t$
@@ -290,11 +290,11 @@ $P_\downarrow = \dfrac{\nu_1^2}{\nu_2^2}\,\sin^2(\pi\nu_2t)$, $\quad \nu_2 = \sq
 **Rešitev:**
 
 1. (a) $\Delta\nu = 3{,}5 \cdot 10^{-6} \cdot 63{,}86 \cdot 10^6 \approx 223{,}5$ (v $\mathrm{Hz}$).
-2. (b) Sunek $\frac{\pi}{2}$ pomeni $2\pi\nu_1t = \frac{\pi}{2}$, torej $\nu_1 = \dfrac{1}{4t} = 250\,\mathrm{Hz}$ in $B_1 = \dfrac{250}{42{,}5764 \cdot 10^6} \approx 5{,}87 \cdot 10^{-6}$ (v teslah). To je dvestopetdesettisočkrat manj od glavnega polja.
+2. (b) Sunek $\frac{\pi}{2}$ pomeni $2\pi\nu_1t = \frac{\pi}{2}$, torej $\nu_1 = \dfrac{1}{4t} = 250\,\mathrm{Hz}$ in $B_1 = \dfrac{250}{42{,}5764 \cdot 10^6} \approx 5{,}87 \cdot 10^{-6}$ (v teslah). To je približno dvestopetdesettisočkrat manj od glavnega polja.
 3. (c) Za vodo je $\nu_1t = \frac{1}{2}$, da je sinus enak $1$. Za maščobo mora biti $\nu_2t$ celo število. Prvo, ki je večje od $\frac{1}{2}$, je $1$.
 4. Zahtevi delimo: $\nu_2 = \sqrt{\nu_1^2 + \Delta\nu^2} = 2\nu_1$, zato je $\nu_1 = \dfrac{\Delta\nu}{\sqrt 3} \approx 129{,}0\,\mathrm{Hz}$.
 5. Čas je $t = \dfrac{1}{2 \cdot 129{,}0} \approx 3{,}87 \cdot 10^{-3}$ (v sekundah), polje pa $B_1 = \dfrac{129{,}0}{42{,}5764 \cdot 10^6} \approx 3{,}03 \cdot 10^{-6}$ (v teslah).
-6. Odgovor: razmik je $224\,\mathrm{Hz}$, za sunek $\frac{\pi}{2}$ v eni milisekundi potrebujemo $5{,}87\,\mathrm{\mu T}$. Selektivni sunek $\pi$ traja vsaj $3{,}87\,\mathrm{ms}$ pri $3{,}03\,\mathrm{\mu T}$. Krajši in močnejši sunek obeh vrst protonov ne bi ločil.
+6. Odgovor: razmik je $224\,\mathrm{Hz}$, za sunek $\frac{\pi}{2}$ v eni milisekundi potrebujemo $5{,}87\,\mathrm{\mu T}$. Selektivni sunek $\pi$ traja vsaj $3{,}87\,\mathrm{ms}$ pri $3{,}03\,\mathrm{\mu T}$. Krajši in močnejši sunek $\pi$ te vrste bi delno obrnil tudi protone v maščobi.
 
 ### Primer 4 – zdaj ti: vodik v medzvezdnem oblaku
 
@@ -381,7 +381,7 @@ V bakrovem(II) acetatu monohidratu sta v isti molekuli dva iona bakra, vsak z en
    $$P_\downarrow = \frac{1}{2}\sin^2\frac{\omega_0t}{2}$$
 5. Frekvenca je $28{,}025\,\mathrm{MHz}$, obhodni čas $35{,}68\,\mathrm{ns}$. Največja vrednost $\frac{1}{2}$ je dosežena po polovici obhoda, pri $17{,}8\,\mathrm{ns}$.
 6. Preizkus s sliko: zasuk za $180^\circ$ okrog osi na sredini med $z$ in $x$ preslika $z$ v $x$. Za spin v smeri $x$ je verjetnost za $\downarrow$ res $\frac{1}{2}$.
-7. Odgovor: z enim samim analizatorjem ne pride skozi nič, z osemnajstimi $87\,\%$. Meritve torej stanja ne le preberejo, temveč ga vodijo. V delu (b) je največja verjetnost $50\,\%$, prvič po $17{,}8\,\mathrm{ns}$.
+7. Odgovor: z enim samim analizatorjem ne pride skozi nič, z osemnajstimi $87\,\%$. Meritev torej stanja ne le prebere, temveč ga tudi spremeni: z dovolj gostimi koraki in izbiro izida ga zavrtimo iz $+z$ v $-z$. V delu (b) je največja verjetnost $50\,\%$, prvič po $17{,}8\,\mathrm{ns}$.
 
 ### Naloga 3
 
@@ -413,11 +413,11 @@ Kje analogija odpove: foton je bozon s spinom $1$ in brez mase, polarizator pa g
 
 ## Drugače: Uporaba v stroki
 
-**Določanje zgradbe molekul.** Zaslonjenost jeder z elektroni premakne resonance za nekaj milijonink. Pri protonih v organskih molekulah je razpon približno $10$ do $15\,\mathrm{ppm}$; iz lege črt kemik prebere, v kakšni okolici so vodikovi atomi. Sosednji spini črto še razcepijo, ker so lahko gor ali dol.
+**Določanje zgradbe molekul.** Zaslonjenost jeder z elektroni premakne resonance za nekaj milijonink. Pri protonih v organskih molekulah je razpon večinoma do približno $12\,\mathrm{ppm}$; iz lege črt kemik prebere, v kakšni okolici so vodikovi atomi. Sosednji spini črto še razcepijo, ker so lahko gor ali dol.
 
 **Slikanje v medicini.** Polju dodajo gradient, zato je Larmorjeva frekvenca odvisna od kraja. Iz frekvenc in faz signala izračunajo sliko. Kontrast ne nastane le zaradi količine vode, temveč tudi zaradi hitrosti, s katero se spini v različnih tkivih vračajo v ravnovesje.
 
-**Podtalnica in podnebje.** Meritev iz Primera 2 zazna vodo do globine nekaj deset metrov, v dobrih razmerah tudi čez sto metrov, brez vrtanja. Signal prihaja neposredno iz vodikovih jeder, zato loči vodo od suhe kamnine. Uporabljali so jo tudi pri iskanju vode v ledenikih in pod permafrostom.
+**Podtalnica in podnebje.** Meritev iz Primera 2 zazna vodo do globine nekaj deset metrov, v dobrih razmerah tudi čez sto metrov, brez vrtanja. Signal prihaja neposredno iz vodikovih jeder, zato loči vodo od suhe kamnine. Uporabljali so jo tudi pri iskanju vode v ledenikih in nezamrznjenih plasti med trajno zamrznjenimi tlemi.
 
 **Radikali.** EPR zazna molekule z nesparjenim elektronom. Pri frekvenci $9{,}5\,\mathrm{GHz}$ je resonanca prostega elektrona pri $0{,}339\,\mathrm T$. Tako ugotavljajo dozo sevanja, ki so jo prejeli zobna sklenina ali fosili, in spremljajo radikale v kemijskih reakcijah.
 
@@ -492,7 +492,7 @@ f: (sin(pi*x/4))^2 | modra debelo
 
 ? Razvrsti korake preprostega poskusa z jedrsko magnetno resonanco od prvega do zadnjega.
 1. Vzorec postaviš v močno stalno polje; nižje stanje postane malo bolj zasedeno.
-2. Frekvenco oddajnika nastaviš blizu Larmorjeve frekvence protonov.
+2. Na vzorcu v polju poiščeš Larmorjevo frekvenco protonov in nanjo nastaviš oddajnik.
 3. Kratek sunek $\frac{\pi}{2}$ zasuka povprečni magnetni moment v ravnino, pravokotno na polje.
 4. Po koncu sunka vrteči se moment v tuljavi inducira pojemajočo napetost.
 5. S Fourierovo transformacijo iz napetosti dobiš spekter.
