@@ -13,7 +13,6 @@ import { korakiSploscenja } from "../../scripts/atlas/srce-dodelava.mjs";
 
 const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const beri = (...p) => fs.readFileSync(path.join(KOREN, ...p), "utf8");
-const json = (ime) => JSON.parse(beri("public", "3d", "modeli", "organi-3d", ime));
 
 const V = (a, b, c, d) => [[a, c, c], [b, c, c], [b, d, c], [a, d, c], [a, c, d], [b, c, d], [b, d, d], [a, d, d]];
 const F = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [2, 3, 7], [2, 7, 6], [1, 2, 6], [1, 6, 5], [3, 0, 4], [3, 4, 7]];
