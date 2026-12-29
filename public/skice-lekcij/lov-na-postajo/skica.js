@@ -57,6 +57,7 @@ SKICE.obhod = (root) => {
   let napoved = true;
   let dv = 3;
   let ugib = 0; // km glede na postajo
+  let dvUgiba = dv; // sprememba hitrosti, za katero velja oddana napoved
   let ocena = "";
   let q = 1; // delež obhoda
   let anim = 0;
@@ -98,6 +99,7 @@ SKICE.obhod = (root) => {
     a += kapsula(tocka(l.kot, l.r)) + postaja(tocka(zam + (2 * PI * q * k.T) / T0, R0)) + "</g>";
     a += `<rect class="postaja" x="8" y="8" width="12" height="12"/>` + T(26, 18.5, "postaja") + `<circle class="kapsula" cx="14" cy="${H - 14}" r="7"/>` + T(26, H - 9.5, "kapsula");
     a += T(W - 6, 18.5, "smer kroženja ↺", "de mu");
+    if (dv) a += T(W - 6, H - 9.5, `v resnici do ${st(abs(tir(dv).skrajna), 1)} km ${dv > 0 ? "višje" : "nižje"}`, "de ob odg");
     svgT.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svgT.setAttribute("aria-label", napoved ? "Zemlja in krožnica, na njej kapsula in malo pred njo postaja." : `Pretirana slika: novi tir kapsule je ${dv > 0 ? "elipsa, večja od krožnice" : dv < 0 ? "elipsa, manjša od krožnice" : "nespremenjena krožnica"}.`);
     g("tir").innerHTML = a;
@@ -120,12 +122,12 @@ SKICE.obhod = (root) => {
     const ux = X(ugib);
     // Napis se umakne črti, ki kaže izid.
     const xs = min(W - 40, max(40, ux));
+    const velja = napoved || dv === dvUgiba;
     const blizu = !napoved && q === 1 && abs(xs - X(konec.x)) < 34;
     const levo = blizu && (ux < X(konec.x) ? ux > 66 : ux > W - 66);
     const xn = blizu ? (levo ? min(ux, X(konec.x)) - 6 : max(ux, X(konec.x)) + 6) : xs;
     const napis = T(xn, YO - 20, "napoved", `ugibt ${blizu ? (levo ? "de" : "") : "sr"} ob navod`);
-    a += napis;
-    a += `<path class="ugib odg navod" d="M${r1(ux)} ${YO - 14}V${YO + 12}"/>`;
+    if (velja) a += napis + `<path class="ugib odg navod" d="M${r1(ux)} ${YO - 14}V${YO + 12}"/>`;
     a += `<g class="odg">`;
     let d = "";
     const N = max(2, round(160 * q));
@@ -234,7 +236,8 @@ SKICE.obhod = (root) => {
     ustavi();
     pavza = false;
     q = 1;
-    nastaviUgib(ugib);
+    if (napoved) nastaviUgib(ugib);
+    else slika(); // oddane napovedi ne spreminjamo
     povej();
   };
 
@@ -245,6 +248,7 @@ SKICE.obhod = (root) => {
     napoved = false;
     el.removeAttribute("data-napoved");
     ocena = `Tvoja napoved: ${kjer(ugib, ugib % 1 ? 1 : 0)}. `;
+    dvUgiba = dv;
     q = 0;
     teci();
     (mirno.matches ? gumb("nova") : gumb("pavza")).focus({ preventScroll: true });
@@ -265,7 +269,7 @@ SKICE.obhod = (root) => {
     q = 1;
     napoved = true;
     el.setAttribute("data-napoved", "");
-    slika();
+    nastaviUgib(ugib);
     povej();
     drs("ug").focus({ preventScroll: true });
   });

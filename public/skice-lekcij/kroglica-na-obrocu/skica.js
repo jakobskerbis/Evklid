@@ -6,7 +6,9 @@ const R = 0.1; // m
 const DUSENJE = 5; // 1/s
 const POCASI = 0.5; // sekund gibanja v eni sekundi prikaza
 const ODMIK = (3 * PI) / 180; // začetni odmik od dna
-const TMAX = 6; // s; po tem času gibanje sklenemo tudi tik ob meji, kjer se umirja zelo počasi
+const T_HITRO = 4; // s; tik ob meji se umirja zelo počasi, zato od tega časa naprej isto gibanje predvajamo hitreje
+const HITREJE = 10;
+const TMAX = 60; // s; varovalka
 const ST = 180 / PI;
 
 const omega = (n) => (2 * PI * n) / 60;
@@ -36,6 +38,7 @@ SKICE.dolini = (root) => {
   let napoved = true;
   let n = 140;
   let ugib = 30; // stopinje
+  let nUgiba = n; // vrtljaji, za katere velja oddana napoved
   let ocena = ""; // stavek o napovedi, dokler učenec ne spremeni vrtljajev
   let th = umiritev(n);
   let hitrost = 0;
@@ -66,11 +69,13 @@ SKICE.dolini = (root) => {
     // Kot je na nasprotni strani kraka, da ga ta ne prečrta.
     a += T(c + (th < 0 ? 12 : -12), YS + 26, `θ = ${st(abs(th) * ST, 0)}°`, `k ob${th < 0 ? "" : " de"}`);
     a += `<circle class="kroglica" cx="${r1(x)}" cy="${r1(y)}" r="9"/></g>`;
+    if (anim && cas > T_HITRO) a += T(6, H - 7, `${HITREJE}-krat hitreje`, "mu");
     svgO.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svgO.setAttribute("aria-label", napoved ? `Obroč z navpično osjo, kroglica je na dnu. Napoved je pri ${ugib} stopinjah.` : `Obroč z navpično osjo, kroglica se umiri pri ${st(e * ST, 1)} stopinjah.`);
     g("obroc").innerHTML = a;
     const [ux, uy] = naObrocu(ugib / ST, W);
     rocaj.setAttribute("transform", `translate(${r1(ux)} ${r1(uy)})`);
+    rocaj.style.display = napoved || n === nUgiba ? "" : "none";
   };
 
   const graf = () => {
@@ -159,7 +164,8 @@ SKICE.dolini = (root) => {
     let prej = 0;
     const okvir = (t) => {
       if (!el.isConnected) return ustavi();
-      korak(prej ? min(0.04, (t - prej) / 1000) * POCASI : 0);
+      const dt = prej ? min(0.04, (t - prej) / 1000) * POCASI : 0;
+      for (let i = cas > T_HITRO ? HITREJE : 1; i > 0; i--) korak(dt);
       prej = t;
       if (cas > TMAX || (abs(th - cilj()) < 0.004 && abs(hitrost) < 0.03)) return koncaj();
       slika();
@@ -202,6 +208,7 @@ SKICE.dolini = (root) => {
     napoved = false;
     el.removeAttribute("data-napoved");
     ocena = `Tvoja napoved: ${ugib}°. `;
+    nUgiba = n;
     th = hitrost = 0;
     spusti(1);
     (mirno.matches ? gumb("nova") : gumb("pavza")).focus({ preventScroll: true });
