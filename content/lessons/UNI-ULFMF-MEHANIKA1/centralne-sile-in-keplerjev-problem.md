@@ -94,13 +94,13 @@ Vstavimo v Lagrangeovo enačbo $\mu\ddot r - \mu r\dot\varphi^2 = F_r$ in dobimo
 
 $$\frac{\mathrm d^2u}{\mathrm d\varphi^2} + u = -\frac{\mu F_r}{\Gamma^2u^2}$$
 
-Pri gravitaciji je $F_r = -ku^2$. Desna stran postane konstanta $\mu k/\Gamma^2$, enačba pa je enačba nihala s premaknjenim ravnovesjem. Rešitev je $u = \frac{\mu k}{\Gamma^2} + B\cos(\varphi - \varphi_0)$ z $B \ge 0$. Kot merimo od točke, ki je središču najbližja (**pericenter**), zato je $\varphi_0 = 0$ in
+Pri gravitaciji je $F_r = -ku^2$. Desna stran postane konstanta $\mu k/\Gamma^2$, enačba pa je enačba nihala s premaknjenim ravnovesjem. Rešitev je $u = \frac{\mu k}{\Gamma^2} + B\cos(\varphi - \varphi_0)$ z $B \ge 0$.
+
+Kot merimo od točke, ki je središču najbližja (**pericenter**), zato je $\varphi_0 = 0$. Označimo še $p = \frac{\Gamma^2}{\mu k}$ in $\varepsilon = Bp$. Potem je $u = \frac{1}{p}(1 + \varepsilon\cos\varphi)$ oziroma
 
 $$r = \frac{p}{1 + \varepsilon\cos\varphi}$$
 
-$$p = \frac{\Gamma^2}{\mu k}$$
-
-To je **stožnica** z goriščem v središču, $\varepsilon \ge 0$ je njena **ekscentričnost**. Prepoznamo jo v kartezičnih koordinatah: iz $r = p - \varepsilon x$ sledi $x^2 + y^2 = (p - \varepsilon x)^2$. Pri $\varepsilon < 1$ je to elipsa s polosema
+To je **stožnica** z goriščem v središču, $\varepsilon \ge 0$ je njena **ekscentričnost**. Prepoznamo jo v kartezičnih koordinatah: ker je $x = r\cos\varphi$, je $r = p - \varepsilon x$ in zato $x^2 + y^2 = (p - \varepsilon x)^2$. Pri $\varepsilon < 1$ člene z $x$ dopolnimo do popolnega kvadrata in dobimo elipso s polosema
 
 $$a = \frac{p}{1 - \varepsilon^2}$$
 
@@ -110,7 +110,7 @@ $$b = a\sqrt{1 - \varepsilon^2} = \sqrt{ap}$$
 
 ### Energija določi vrsto stožnice
 
-V pericentru je $\dot r = 0$ in $r = p/(1 + \varepsilon)$. Ker je $\Gamma^2/\mu = kp$, je
+V pericentru je $\dot r = 0$ in $r = p/(1 + \varepsilon)$, zato je $E = V_{\mathrm{ef}}(r) = \frac{\Gamma^2}{2\mu r^2} - \frac{k}{r}$. Vstavimo še $\Gamma^2/\mu = kp$:
 
 $$E = \frac{kp}{2}\cdot\frac{(1 + \varepsilon)^2}{p^2} - \frac{k(1 + \varepsilon)}{p}$$
 
@@ -187,6 +187,8 @@ $$V_{\mathrm{ef}}''(r_0) = f'(r_0) + \frac{3f(r_0)}{r_0}$$
 
 **Izrek.** Če je $f'(r_0) + \frac{3f(r_0)}{r_0} > 0$, je krožnica **stabilna**: po majhni motnji razdalja niha okoli ravnovesne vrednosti s krožno frekvenco $\omega_r$, kjer je $\mu\omega_r^2 = V_{\mathrm{ef}}''(r_0)$. Če je izraz negativen, je krožnica nestabilna.
 
+**Dokaz.** Odvod energije po času da enačbo $\mu\ddot r = -V_{\mathrm{ef}}'(r)$. Blizu $r_0$ je $V_{\mathrm{ef}}'(r) \approx V_{\mathrm{ef}}''(r_0)\,(r - r_0)$, ker je $V_{\mathrm{ef}}'(r_0) = 0$. Za odmik $r - r_0$ je to pri pozitivnem $V_{\mathrm{ef}}''(r_0)$ enačba nihanja, pri negativnem pa odmik v splošnem eksponentno raste. $\blacksquare$
+
 Obhodna krožna frekvenca zadošča $\mu\omega_\varphi^2 = f(r_0)/r_0$. Za potenčno silo $f = Cr^n$, $C > 0$, je $f' = nf/r$ in
 
 $$\omega_r^2 = (3 + n)\,\omega_\varphi^2$$
@@ -235,7 +237,7 @@ $v_k = \sqrt{\dfrac{GM}{r_0}}$, $\quad \dfrac{\Delta T}{T} \approx \dfrac{3\Delt
 2. Zveza za spremembo časa: razdalja se med potiskom ne spremeni, zato diferenciranje $v^2 = GM(2/r - 1/a)$ da $2v\,\mathrm dv = GM\,\mathrm da/a^2$. Pri krožnici je $GM = v_k^2a$, torej $\frac{\mathrm da}{a} = \frac{2\,\mathrm dv}{v_k}$. Iz $T \propto a^{3/2}$ sledi $\frac{\mathrm dT}{T} = \frac{3}{2}\cdot\frac{\mathrm da}{a}$.
 3. (a) $\Delta T = 3 \cdot 5554 \cdot 5{,}0/7669 \approx 10{,}9$ (v sekundah). Točen račun z novo polosjo da enako na desetinko sekunde.
 4. Kapsula se vrne na mesto potiska $10{,}9\,\mathrm{s}$ pozneje. Postaja medtem naredi dodatnih $7{,}669 \cdot 10{,}88 \approx 83$ (v kilometrih).
-5. (b) Obhod mora biti *krajši* za $10/7{,}669 \approx 1{,}304$ (v sekundah). Potrebna sprememba je $\Delta v = -\dfrac{7669 \cdot 1{,}304}{3 \cdot 5554} \approx -0{,}60$ (v $\mathrm{m/s}$).
+5. (b) Postaja je $10\,\mathrm{km}$ spredaj, zato pride na mesto potiska malo prej, kot mine čas $T$. Obhod kapsule mora biti *krajši* za $10/7{,}669 \approx 1{,}304$ (v sekundah). Potrebna sprememba je $\Delta v = -\dfrac{7669 \cdot 1{,}304}{3 \cdot 5554} \approx -0{,}60$ (v $\mathrm{m/s}$).
 6. Odgovor: po potisku naprej je kapsula še $83\,\mathrm{km}$ bolj zadaj, skupaj $93\,\mathrm{km}$. Da postajo ujame, mora **zavreti** za $0{,}60\,\mathrm{m/s}$; spusti se na nižji, krajši tir. Ob srečanju mora hitrost spet povečati za $0{,}60\,\mathrm{m/s}$, sicer jo prehiti.
 
 ### Primer 3 (izpitna raven): zvezda, ki stehta črno luknjo
@@ -274,13 +276,13 @@ $\varepsilon = 1 + \dfrac{r_pv_\infty^2}{GM}$, $\quad v_p^2 = v_\infty^2 + \dfra
 
 1. Daleč od Sonca je $V = 0$, zato je $E = \frac{1}{2}\mu v_\infty^2 > 0$: tir je hiperbola. Iz $E = \frac{k}{2p}(\varepsilon^2 - 1)$ in $r_p = p/(1 + \varepsilon)$ sledi $E = \frac{k(\varepsilon - 1)}{2r_p}$, od tod prva formula.
 2. Druga je ohranitev energije med neskončnostjo in perihelijem.
-3. Tir se odpre v smeri, kjer je $1 + \varepsilon\cos\varphi = 0$. Kot med asimptoto in smerjo perihelija je $\varphi_\infty$ s $\cos\varphi_\infty = -1/\varepsilon$, odklon pa $\delta = 2\varphi_\infty - 180^\circ$.
+3. Tir se odpre v smeri, kjer je $1 + \varepsilon\cos\varphi = 0$. Kot med asimptoto in smerjo perihelija je $\varphi_\infty$ s $\cos\varphi_\infty = -1/\varepsilon$, odklon pa $\delta = 2\varphi_\infty - 180^\circ$. Zato je $\sin\frac{\delta}{2} = -\cos\varphi_\infty = \frac{1}{\varepsilon}$, tretja formula.
 4. Naprej sam: vstavi števila in presodi, ali je objekt v periheliju hitrejši od Halleyjevega kometa.
 
 :::premisli
-Telo prileti k Soncu s hitrostjo $v_\infty = 26{,}33\,\mathrm{km/s}$ in gre mimo na najmanjši razdalji $3{,}8282 \cdot 10^{10}\,\mathrm m$; za Sonce je $GM = 1{,}32712 \cdot 10^{20}\,\mathrm{m^3/s^2}$. Kolikšni so ekscentričnost tira, hitrost v periheliju in odklonski kot?
+Objekt 'Oumuamua je priletel iz medzvezdnega prostora. Daleč od Sonca je imel hitrost $v_\infty = 26{,}33\,\mathrm{km/s}$, šel je mimo Sonca na najmanjši razdalji $3{,}8282 \cdot 10^{10}\,\mathrm m$; za Sonce je $GM = 1{,}32712 \cdot 10^{20}\,\mathrm{m^3/s^2}$. Kolikšni so ekscentričnost tira, hitrost v periheliju in odklonski kot?
 ---
-Ulomek $r_pv_\infty^2/(GM)$ je $\dfrac{2{,}654 \cdot 10^{19}}{1{,}32712 \cdot 10^{20}} \approx 0{,}200$, zato je $\varepsilon \approx 1{,}200$; objavljena vrednost je $1{,}2011$. Hitrost je $v_p = \sqrt{26{,}33^2 + 83{,}27^2} \approx 87{,}3\,\mathrm{km/s}$, kjer je $83{,}27\,\mathrm{km/s}$ ubežna hitrost na tej razdalji. Odklon je $\delta = 2\arcsin(1/1{,}200) \approx 112{,}9^\circ$. Od Halleyjevega kometa je hitrejši, glavni razlog je manjša razdalja od Sonca.
+Ulomek $r_pv_\infty^2/(GM)$ je $\dfrac{2{,}654 \cdot 10^{19}}{1{,}32712 \cdot 10^{20}} \approx 0{,}200$, zato je $\varepsilon \approx 1{,}200$; objavljena vrednost je $1{,}2011$. Hitrost je $v_p = \sqrt{26{,}33^2 + 83{,}27^2} \approx 87{,}3\,\mathrm{km/s}$, kjer je $83{,}27\,\mathrm{km/s}$ ubežna hitrost na tej razdalji. Odklon je $\delta = 2\arcsin(1/1{,}200) \approx 112{,}9^\circ$. Od Halleyjevega kometa (v periheliju $55{,}1\,\mathrm{km/s}$) je hitrejši, glavni razlog je manjša razdalja od Sonca.
 :::
 
 ## Pogoste napake

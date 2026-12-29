@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Na skoraj gladek žičnat obroč s polmerom $10\,\mathrm{cm}$ nataknemo kroglico. Obroč stoji pokonci, motor ga vrti okoli navpičnega premera. Vrtljaje počasi povečujemo in vsakič počakamo, da šibko dušenje kroglico umiri glede na obroč. Napovej, kako visoko zleze pri $90$, $100$ in $120$ vrtljajih na minuto.
+Na skoraj gladek žičnat obroč s polmerom $10\,\mathrm{cm}$ nataknemo kroglico. Obroč stoji pokonci, motor ga vrti okoli navpičnega premera. Vrtljaje počasi povečujemo in vsakič počakamo, da šibko dušenje kroglico umiri glede na obroč. Bi pričakoval, da se začne kroglica dvigati takoj, ko se obroč zavrti? Račun pokaže drugače:
 
 | vrtljaji na minuto | kot od dna |
 |---|---|
@@ -13,7 +13,7 @@ Na skoraj gladek žičnat obroč s polmerom $10\,\mathrm{cm}$ nataknemo kroglico
 | $100$ | $27^\circ$ |
 | $120$ | $52^\circ$ |
 
-Do nekaj manj kot $95$ vrtljajev kroglica ostane na dnu, šele nato se začne dvigati. Še bolj čudno: težka in lahka kroglica se ustavita na istem mestu. (Kote smo izračunali, račun sledi.)
+Do nekaj manj kot $95$ vrtljajev kroglica ostane na dnu, šele nato se začne dvigati. Še bolj čudno: težka in lahka kroglica se ustavita na istem mestu. (Od kod ti koti, sledi v razlagi.)
 
 Z Newtonovim zakonom bi morali v treh razsežnostih slediti neznani sili žice. Joseph-Louis Lagrange je pokazal, da za gibanje te sile ni treba poznati. Dovolj sta dve energiji.
 
@@ -96,7 +96,7 @@ $$L = \tfrac{1}{2}mR^2\dot\theta^2 + \tfrac{1}{2}mR^2\omega^2\sin^2\theta + mgR\
 
 $$\ddot\theta = \sin\theta\left(\omega^2\cos\theta - \frac{g}{R}\right)$$
 
-Kroglica miruje na dnu, na vrhu in, če je $\omega^2R > g$, pri $\cos\theta_0 = \frac{g}{\omega^2R}$. Giblje se, kot bi imela **efektivno potencialno energijo**
+Druga vrstica je Lagrangeova enačba za $\theta$, deljena z $mR^2$. Kroglica miruje na dnu, na vrhu in, če je $\omega^2R > g$, pri $\cos\theta_0 = \frac{g}{\omega^2R}$. Desna stran, pomnožena z $mR^2$, je enaka $-\frac{\mathrm dV_{\mathrm{ef}}}{\mathrm d\theta}$. Kroglica se torej giblje, kot bi bil obroč pri miru in bi imela **efektivno potencialno energijo**
 
 $$V_{\mathrm{ef}} = -mgR\cos\theta - \tfrac{1}{2}mR^2\omega^2\sin^2\theta$$
 
@@ -109,7 +109,7 @@ f: -cos(0,01745329*x) - 0,5*p*sin(0,01745329*x)^2 | modra debelo
 podnapis: Efektivna potencialna energija pri ω²R/g = {p}
 :::
 
-Prehod je pri $\omega_k = \sqrt{g/R}$. Za $R = 0{,}10\,\mathrm{m}$ je to $9{,}90\,\mathrm{s^{-1}}$ oziroma $94{,}6$ vrtljaja na minuto. Pri $120$ vrtljajih je $\cos\theta_0 = 0{,}621$ in $\theta_0 = 51{,}6^\circ$.
+Dolina krivulje je stabilna lega: po majhnem odmiku kroglica ostane blizu nje, ob dušenju pa se vanjo vrne. Grbina je nestabilna. Prehod med eno in dvema dolinama je pri $\omega_k = \sqrt{g/R}$. Za $R = 0{,}10\,\mathrm{m}$ je to $9{,}90\,\mathrm{s^{-1}}$ oziroma $94{,}6$ vrtljaja na minuto. Pri $120$ vrtljajih je $\cos\theta_0 = 0{,}621$ in $\theta_0 = 51{,}6^\circ$.
 
 Spodaj krivuljo povežemo s kroglico na obroču. Najprej napovej, kje se kroglica umiri pri $140$ vrtljajih na minuto, in obroč zavrti. Nato vrtljaje počasi zmanjšuj in opazuj, kaj se zgodi z dolinama in s kroglico, ko greš pod $95$.
 
@@ -119,7 +119,9 @@ opis: Interaktivna skica. Levo je navpičen obroč s polmerom 10 cm in kroglico,
 
 ### Kaj se ohranja
 
-**Definicija.** $p_j = \frac{\partial L}{\partial\dot q_j}$ je **posplošeni impulz**. Koordinata je **ciklična**, če $L$ ni odvisna od nje. **Izrek.** Če na desni strani Lagrangeove enačbe ni dodatne sile $Q_j$, se impulz ciklične koordinate ohranja. **Dokaz.** $\dot p_j = \frac{\partial L}{\partial q_j} = 0$. $\blacksquare$
+**Definicija.** $p_j = \frac{\partial L}{\partial\dot q_j}$ je **posplošeni impulz**. Koordinata je **ciklična**, če $L$ ni odvisna od nje.
+
+**Izrek.** Če na desni strani Lagrangeove enačbe ni dodatne sile $Q_j$, se impulz ciklične koordinate ohranja. **Dokaz.** $\dot p_j = \frac{\partial L}{\partial q_j} = 0$. $\blacksquare$
 
 **Izrek.** Če $L$ ni eksplicitno odvisna od časa in dodatnih sil $Q_j$ ni, se ohranja **energijska funkcija**
 
@@ -131,7 +133,7 @@ $$\frac{\mathrm dL}{\mathrm dt} = \sum_j\left(\frac{\partial L}{\partial q_j}\do
 
 Zaradi Lagrangeovih enačb je $\frac{\partial L}{\partial q_j} = \dot p_j$, zato je oklepaj enak $\frac{\mathrm d}{\mathrm dt}(p_j\dot q_j)$. Prenesemo ga na drugo stran in ostane $\frac{\mathrm dh}{\mathrm dt} = -\frac{\partial L}{\partial t}$. $\blacksquare$
 
-Če zveze $\mathbf r_i(q)$ ne vsebujejo časa in $V$ ni odvisna od hitrosti, je $h = T + V$. Tedaj je namreč $T$ kvadratna v hitrostih, zato je $\sum_j\dot q_j\frac{\partial T}{\partial\dot q_j} = 2T$ in $h = 2T - (T - V)$. Pri obroču to ne velja: $E = h + mR^2\omega^2\sin^2\theta$, razliko plača motor.
+Če zveze $\mathbf r_i(q)$ ne vsebujejo časa in $V$ ni odvisna od hitrosti, je $h = T + V$. Tedaj je namreč $T$ kvadratna v hitrostih, zato je $\sum_j\dot q_j\frac{\partial T}{\partial\dot q_j} = 2T$ in $h = 2T - (T - V)$. Pri obroču z motorjem zveza vsebuje čas in $h$ ni enaka energiji: $T + V = h + mR^2\omega^2\sin^2\theta$. Ko se kroglica oddaljuje od osi, energija $T + V$ raste; prirastek prispeva motor.
 
 :::premisli
 Nihalo ima Lagrangeovo funkcijo $L$, odvisno od $\theta$ in $\dot\theta$. Sošolec jo pomnoži z $2$ in ji prišteje še $5\dot\theta$. Ali bo dobil napačno gibanje?
@@ -141,13 +143,15 @@ Ne. Faktor $2$ se krajša, odvod dodatka po $\dot\theta$ je konstanta $5$, njen 
 
 ### Ko silo vezi vendarle potrebujemo
 
-Obdržimo odvečne koordinate in vezi $f_a(q, t) = 0$ pustimo zapisane posebej. Premiki $\delta q_j$ zdaj niso več neodvisni, zadoščajo zvezam $\sum_j\frac{\partial f_a}{\partial q_j}\,\delta q_j = 0$. Vsako pomnožimo s poljubnim številom $\lambda_a$ (**Lagrangeov množitelj**) in jo odštejemo od d'Alembertove vsote. Množitelje izberemo tako, da izginejo koeficienti pri odvisnih premikih, po en premik na vez; pri preostalih, neodvisnih, so potem nič sami od sebe. Za vsak $j$ torej velja
+Obdržimo odvečne koordinate in vezi $f_a(q, t) = 0$ pustimo zapisane posebej. Premiki $\delta q_j$ zdaj niso več neodvisni, zadoščajo zvezam $\sum_j\frac{\partial f_a}{\partial q_j}\,\delta q_j = 0$. Vsako pomnožimo s poljubnim številom $\lambda_a$ (**Lagrangeov množitelj**) in jo odštejemo od d'Alembertove vsote.
+
+Vsaka vez naredi en premik odvisen od drugih. Množitelje izberemo tako, da so koeficienti pri teh odvisnih premikih enaki nič. Preostali premiki so neodvisni, zato so tudi njihovi koeficienti nič. Za vsak $j$ torej velja
 
 $$\frac{\mathrm d}{\mathrm dt}\frac{\partial L}{\partial\dot q_j} - \frac{\partial L}{\partial q_j} = \sum_a\lambda_a\frac{\partial f_a}{\partial q_j}$$
 
 Desna stran je posplošena sila vezi. Neznanke so koordinate in množitelji, enačbe pa Lagrangeove in enačbe vezi.
 
-Pri nihalu z vezjo $r - l = 0$ dobimo $\lambda = -m(l\dot\theta^2 + g\cos\theta)$, silo v vrvi; negativni predznak pove, da kaže proti obesišču.
+Zgled je nihalo na vrvi z vezjo $r - l = 0$. V $L = \frac{1}{2}m(\dot r^2 + r^2\dot\theta^2) + mgr\cos\theta$ pustimo $r$ spremenljiv in zapišemo enačbo zanj: $m\ddot r - mr\dot\theta^2 - mg\cos\theta = \lambda$. Šele zdaj vstavimo $r = l$ in dobimo $\lambda = -m(l\dot\theta^2 + g\cos\theta)$, silo v vrvi; negativni predznak pove, da kaže proti obesišču.
 
 ### Postopek
 
@@ -271,7 +275,7 @@ glede na tla: $x = \frac{1}{2}at^2 + l\sin\theta$, $\quad y = -l\cos\theta$
 4. Naprej sam: iz ravnovesja določi $a$, nato enačbo razvij okoli ravnovesne lege.
 
 :::premisli
-Kotna enačba nihala v vagonu, ki pospešuje s pospeškom $a$, je $l\ddot\theta = -g\sin\theta - a\cos\theta$. Nihalo z $l = 1{,}20\,\mathrm{m}$ se umiri $7{,}0^\circ$ za navpičnico, $g = 9{,}81\,\mathrm{m/s^2}$. Kolikšna sta $a$ in nihajni čas majhnih nihanj okoli te lege?
+Nihalo visi v vagonu, ki spelje s stalnim pospeškom $a$. Kot $\theta$ merimo od navpičnice, pozitiven je v smeri vožnje. Enačba gibanja je $l\ddot\theta = -g\sin\theta - a\cos\theta$. Nihalo z $l = 1{,}20\,\mathrm{m}$ se umiri pri $\theta_0 = -7{,}0^\circ$, $g = 9{,}81\,\mathrm{m/s^2}$. Kolikšna sta $a$ in nihajni čas majhnih nihanj okoli te lege?
 ---
 V ravnovesju je $\tan\theta_0 = -a/g$, zato je $a = 9{,}81 \cdot \tan 7{,}0^\circ \approx 1{,}20\,\mathrm{m/s^2}$. Desno stran odvajamo po $\theta$ pri $\theta_0$: $-(g\cos\theta_0 - a\sin\theta_0) = -\sqrt{g^2 + a^2}$. Nihalo torej niha, kot bi bil težni pospešek $\sqrt{9{,}81^2 + 1{,}20^2} \approx 9{,}88\,\mathrm{m/s^2}$. Nihajni čas je $2\pi\sqrt{1{,}20/9{,}88} \approx 2{,}19\,\mathrm{s}$, malenkost manj kot v mirujočem vagonu ($2{,}20\,\mathrm{s}$).
 :::
