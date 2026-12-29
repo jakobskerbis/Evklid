@@ -22,6 +22,9 @@ One package per lesson in `public/skice-lekcij/<name>/` (pattern: `public/skice-
 - Touch: `touchstart` handler with preventDefault (non-passive), otherwise the page scroll cuts off the drag. Do not redraw the handle on `pointerdown` or during a drag.
 - Check with real touch at 360 px and mouse at 1280 px, light and dark, keyboard, targets of at least 40 px, no covered labels. Regenerate `tisk.html` with `scripts/**/skice-tisk.cjs`.
 
+## References (j, 2026-12-29: »Naj ima vsaka tema tudi referencni material v učbeniku«)
+Every topic gets 2 to 5 freely and legally available sources for exactly this topic in `content/references/teme-<subject>.json` (`topicItems`, format and rules in `content/references/README.md`; shown at the end of the lesson). Link straight to the chapter, lecture or notes, not to the book's front page. Slovenian sources first where they exist, at least one with exercises if possible. Open every page (curl): copy title, author and licence from the page, never from memory; HTTP 200. The source must match the lesson's content, notation differences are fine. Check: `node --test test/vsebina/references.test.js`.
+
 ## Review
 Run `node scripts/vsebina/lesson-brief.js --review <ids>`. Check method, level, missing definitions, notation, sketch against text. After the truth check only spot-check numbers. Say whether each lesson is at least as good as the existing ones.
 
