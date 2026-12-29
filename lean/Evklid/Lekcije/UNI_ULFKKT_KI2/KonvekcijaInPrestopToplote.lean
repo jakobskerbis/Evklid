@@ -14,8 +14,6 @@ public import Mathlib
 
 public section
 
-set_option linter.unusedSimpArgs false
-
 namespace Evklid.Lekcije.UNI_ULFKKT_KI2.KonvekcijaInPrestopToplote
 
 open Filter Topology MeasureTheory
@@ -110,7 +108,7 @@ theorem padec_stene (T T' : ℝ → ℝ) (q d lam : ℝ) (hd : 0 ≤ d) (hl : 0 
     (hF : ∀ x ∈ Set.Icc 0 d, q = -(lam * T' x)) : T 0 - T d = q * d / lam := by
   have h := stalna (f := fun x => T x + q / lam * x) hd fun x hx => by
     have := (hT x hx).add ((hasDerivAt_id x).const_mul (q / lam))
-    convert this using 1
+    refine this.congr_deriv ?_
     rw [hF x hx]; field_simp; ring
   simp only [mul_zero, add_zero] at h
   rw [← h]; ring
@@ -125,7 +123,7 @@ theorem uvod_napoved (T T' : ℝ → ℝ) (P : ℝ) (hT : ∀ x ∈ Set.Icc 0 0.
     P = 16 * 1.2 * 60 / 0.0050 ∧ P = 230400 ∧ |P / 1000 - 230| ≤ 0.5 := by
   have h := padec_stene T T' (P / 1.2) 0.0050 16 (by norm_num) (by norm_num) hT hF
   rw [h₀, h₁] at h
-  have e : P = 230400 := by linarith
+  have e : P = 230400 := by norm_num at h; linarith
   subst e; norm_num [abs_le]
 
 example := uvod_napoved (fun x => 80 - 12000 * x) (fun _ => -12000) 230400
@@ -220,8 +218,8 @@ theorem nadomestni_film (T : ℝ → ℝ) (q α lam δ Ts Tn : ℝ) (hl : 0 < la
   rw [hP, e, p]; field_simp
 
 example := nadomestni_film (fun y => 1 - y) 1 1 1 1 1 0 one_pos one_pos one_ne_zero (by norm_num)
-  (by rw [((hasDerivAt_id (0 : ℝ)).const_sub 1).deriv]; norm_num) (by norm_num)
-  (by rw [((hasDerivAt_id (0 : ℝ)).const_sub 1).deriv]; norm_num)
+  (by simp) (by norm_num)
+  (by simp)
 
 /-- Film vode v plašču (na 0,05 mm).
 trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#film-vode
@@ -309,12 +307,12 @@ theorem upori_cevi (T T' : ℝ → ℝ) (P α₁ α₂ lam l d₁ d₂ T₁ T₂
   have h := stalna (f := fun r => T r + P / (2 * Real.pi * lam * l) * Real.log r) (by linarith : d₁ / 2 ≤ d₂ / 2) fun r hr => by
     have r0 : 0 < r := lt_of_lt_of_le (by positivity) hr.1
     have := (hT r hr).add ((Real.hasDerivAt_log r0.ne').const_mul (P / (2 * Real.pi * lam * l)))
-    convert this using 1
+    refine this.congr_deriv ?_
     rw [hF r hr]; field_simp; ring
   have L : Real.log (d₂ / d₁) = Real.log (d₂ / 2) - Real.log (d₁ / 2) := by
     rw [← Real.log_div (by positivity) (by positivity)]; congr 1; field_simp
   have b : T (d₁ / 2) - T (d₂ / 2) = P * (Real.log (d₂ / d₁) / (2 * Real.pi * lam * l)) := by
-    rw [L]; linear_combination h
+    rw [L]; linear_combination -h
   refine ⟨b, ?_⟩
   have a : T₁ - T (d₁ / 2) = P * (1 / (α₁ * (Real.pi * d₁ * l))) := by rw [p₁]; field_simp
   have c : T (d₂ / 2) - T₂ = P * (1 / (α₂ * (Real.pi * d₂ * l))) := by rw [p₂]; field_simp
@@ -357,7 +355,8 @@ theorem najvecji_upor (α₁ r α₂ : ℝ) (h₁ : 0 < α₁) (hr : 0 ≤ r) (h
   refine ⟨max_le (max_le (by linarith) (by linarith)) (by linarith), by linarith, ?_⟩
   have t : Tendsto (fun a : ℝ => 1 / a + 0 + 1 / α₂) atTop (𝓝 (0 + 0 + 1 / α₂)) :=
     ((tendsto_const_nhds.div_atTop tendsto_id).add_const 0).add_const _
-  have u := (tendsto_const_nhds (x := (1 : ℝ))).div t (by simpa using h₂.ne')
+  have u : Tendsto (fun a : ℝ => 1 / (1 / a + 0 + 1 / α₂)) atTop (𝓝 (1 / (0 + 0 + 1 / α₂))) :=
+    tendsto_const_nhds.div t (by simpa using h₂.ne')
   simpa [prehod] using u
 
 example := najvecji_upor 1 0 1 one_pos le_rfl one_pos
@@ -459,8 +458,7 @@ theorem buckingham {n k : ℕ} (D : Matrix (Fin k) (Fin n) ℝ) (hD : LinearInde
   refine ⟨fun a => (b a : Fin n → ℝ), ?_, ?_, {p | ∃ q ∈ S, (∀ i, 0 < q i) ∧ p = fun a => ∏ i, q i ^ (b a : Fin n → ℝ) i}, ?_⟩
   · exact b.linearIndependent.map' (LinearMap.ker D.mulVecLin).subtype (Submodule.ker_subtype _)
   · intro a j
-    have := congrFun (LinearMap.mem_ker.1 (b a).2) j
-    simpa [Matrix.mulVec, dotProduct] using this
+    exact congrFun (LinearMap.mem_ker.1 (b a).2) j
   · intro q hq
     refine ⟨fun h => ⟨q, h, hq, rfl⟩, ?_⟩
     rintro ⟨p, hp, hp0, e⟩
@@ -587,7 +585,7 @@ theorem raztezanje_plina (V : ℝ → ℝ) (n R p T β : ℝ) (hn : 0 < n) (hR :
   have e : V = fun x => n * R / p * x := by
     funext x; have := hV x; field_simp; linarith
   have d : deriv V T = n * R / p := by
-    rw [e]; simpa using ((hasDerivAt_id T).const_mul (n * R / p)).deriv
+    rw [e]; simp
   rw [hβ, d, e]; field_simp
 
 example := raztezanje_plina (fun x => x) 1 1 1 1 1 one_pos one_pos one_pos one_pos (fun _ => by ring) (by simp)
@@ -601,11 +599,657 @@ theorem potenca_hitrosti (α : ℝ → ℝ) (ρ L η lam P n : ℝ) (hρ : 0 < �
   refine ⟨lam / L * 0.023 * (ρ * L / η) ^ (0.8 : ℝ) * P ^ n, by positivity, fun v hv => ?_⟩
   have e := h v hv
   rw [show Re ρ v L η = ρ * L / η * v by unfold Re; ring, Real.mul_rpow (by positivity) hv.le, Nu, div_eq_iff hl.ne'] at e
-  rw [mul_comm, ← div_eq_iff hL.ne'] at e
-  rw [← e]
-  field_simp
+  rw [← eq_div_iff hL.ne'] at e
+  rw [e]; ring
 
 example := potenca_hitrosti (fun v => 0.023 * v ^ (0.8 : ℝ)) 1 1 1 1 1 0 one_pos one_pos one_pos one_pos one_pos
   (fun v _ => by simp [Nu, Re])
+
+/-- Desna stran Dittus–Boelterjeve korelacije. -/
+noncomputable def DB (R P n : ℝ) : ℝ := 0.023 * R ^ (0.8 : ℝ) * P ^ n
+/-- Upor prestopa na valjasti površini premera d in dolžine l. -/
+noncomputable def Rp (α d l : ℝ) : ℝ := 1 / (α * (Real.pi * d * l))
+/-- Upor valjaste stene (izpeljan v `upori_cevi`). -/
+noncomputable def Rc (d₁ d₂ lam l : ℝ) : ℝ := Real.log (d₂ / d₁) / (2 * Real.pi * lam * l)
+
+/-- Matrika dimenzij (vrstice masa, dolžina, čas, temperatura; stolpci v, L, ρ, η, λ, c_p, α): štiri vrstice so neodvisne in že L, ρ, η, λ
+vsebujejo vse štiri dimenzije na neodvisne načine, zato Buckinghamov izrek da 7 − 4 = 3 neodvisna brezdimenzijska števila.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#dimenzije-kolicin
+besedilo: »**Uporaba.** Količin je $n = 7$ (šest naštetih in $\alpha$), dimenzije so $k = 4$: masa, dolžina, čas, temperatura. Ostanejo tri števila:« -/
+theorem dimenzije_kolicin (S : Set (Fin 7 → ℝ)) (D : Matrix (Fin 4) (Fin 7) ℝ)
+    (hD : D = !![0, 0, 1, 1, 1, 0, 1; 1, 1, -3, -1, 1, 2, 0; -1, 0, 0, -1, -3, -2, -3; 0, 0, 0, 0, -1, -1, -1])
+    (hS : ∀ q : Fin 7 → ℝ, (∀ i, 0 < q i) → ∀ s : Fin 4 → ℝ, (∀ j, 0 < s j) →
+      (q ∈ S ↔ (fun i => q i * ∏ j, s j ^ D j i) ∈ S)) :
+    LinearIndependent ℝ D.row ∧ LinearIndependent ℝ (fun i : Fin 4 => D.col (![1, 2, 3, 4] i)) ∧
+      ∃ B : Fin 3 → Fin 7 → ℝ, LinearIndependent ℝ B ∧ (∀ a j, ∑ i, D j i * B a i = 0) ∧
+        ∃ S' : Set (Fin 3 → ℝ), ∀ q : Fin 7 → ℝ, (∀ i, 0 < q i) → (q ∈ S ↔ (fun a => ∏ i, q i ^ B a i) ∈ S') := by
+  have h : LinearIndependent ℝ D.row := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg
+    have e1 := congrFun hg 1
+    have e2 := congrFun hg 2
+    have e3 := congrFun hg 3
+    have e4 := congrFun hg 4
+    simp [hD, Fin.sum_univ_four] at e1 e2 e3 e4
+    intro i
+    fin_cases i <;> simp <;> linarith
+  refine ⟨h, ?_, buckingham D h S hS⟩
+  rw [Fintype.linearIndependent_iff]
+  intro g hg
+  have e1 := congrFun hg 0
+  have e2 := congrFun hg 1
+  have e3 := congrFun hg 2
+  have e4 := congrFun hg 3
+  simp [hD, Fin.sum_univ_four] at e1 e2 e3 e4
+  intro i
+  fin_cases i <;> simp <;> linarith
+
+example := dimenzije_kolicin Set.univ _ rfl (fun _ _ _ _ => by simp)
+
+/-! ## Rešeni primeri -/
+
+/-- Primer 1: prestopnost med delovanjem ventilatorja in temperatura površine po okvari pri istem toku.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-1
+besedilo: »Odgovor: prestopnost z ventilatorjem je $12{,}5\,\mathrm{W/(m^2\,K)}$; brez njega se površina segreje na $25\,^\circ\mathrm{C} + 75\,\mathrm{K} = 100\,^\circ\mathrm{C}$.« -/
+theorem primer_1 (α₁ T₂ : ℝ) (h₁ : 45 = α₁ * 0.12 * (55 - 25)) (h₂ : 45 = 5.0 * 0.12 * (T₂ - 25)) :
+    α₁ = 45 / (0.12 * 30) ∧ α₁ = 12.5 ∧ T₂ - 25 = 45 / (5.0 * 0.12) ∧ T₂ - 25 = 75 ∧ T₂ = 100 := by
+  norm_num at h₁ h₂
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num <;> linarith
+
+example := primer_1 12.5 100 (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot_mleko : 3892.92 ≤ (30750 : ℝ) ^ (0.8 : ℝ) ∧ (30750 : ℝ) ^ (0.8 : ℝ) ≤ 3892.93 :=
+  iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot_mleko_Pr : 2.15812 ≤ (0.0010 * 3900 / 0.57 : ℝ) ^ (0.4 : ℝ) ∧ (0.0010 * 3900 / 0.57 : ℝ) ^ (0.4 : ℝ) ≤ 2.15813 :=
+  iv_pot 2 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Primer 2: iz korelacije (predpostavka) za segrevano mleko sledijo Re, Pr v območju veljavnosti, Nu (na 0,5), α (na 50) in δ = λ/α
+(na 0,05·10⁻⁴ m).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-2
+besedilo: »Film: $\delta = \lambda/\alpha = 0{,}57/4400\,\mathrm{m} \approx 1{,}3 \cdot 10^{-4}\,\mathrm{m}$.« -/
+theorem primer_2 (R P α δ : ℝ) (hR : R = Re 1025 1.2 0.025 0.0010) (hP : P = Pr 0.0010 3900 0.57)
+    (hN : Nu α 0.025 0.57 = DB R P 0.4) (hδ : δ = 0.57 / α) :
+    R = 30750 ∧ 10 ^ 4 < R ∧ |P - 6.84| ≤ 0.005 ∧ 0.6 < P ∧ P < 160 ∧ |DB R P 0.4 - 193| ≤ 0.5 ∧ |α - 4400| ≤ 50 ∧
+      |δ - 1.3e-4| ≤ 0.05e-4 := by
+  have r : R = 30750 := by rw [hR]; norm_num [Re]
+  have n : 193.23 ≤ DB R P 0.4 ∧ DB R P 0.4 ≤ 193.24 := by
+    rw [r, hP]
+    exact iv_w (iv_mul (iv_mul (iv_c 0.023) pot_mleko (by norm_num) (by norm_num)) pot_mleko_Pr (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num)
+  have a : α = DB R P 0.4 * (0.57 / 0.025) := by rw [← hN, Nu]; ring
+  have k : 4405 ≤ α ∧ α ≤ 4406 := by
+    rw [a]; exact iv_w (iv_mul n (iv_c _) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  refine ⟨r, by rw [r]; norm_num, by rw [hP]; norm_num [Pr, abs_le], by rw [hP]; norm_num [Pr], by rw [hP]; norm_num [Pr],
+    iv_abs n (by norm_num) (by norm_num), iv_abs k (by norm_num) (by norm_num), ?_⟩
+  rw [hδ]
+  exact iv_abs (iv_div (iv_c 0.57) k (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+example := primer_2 _ _ (DB (Re 1025 1.2 0.025 0.0010) (Pr 0.0010 3900 0.57) 0.4 * 0.57 / 0.025) _ rfl rfl (by unfold Nu; field_simp) rfl
+
+/-- pomozno -/
+theorem pot_voda : 7289.69 ≤ (Re 983 0.80 0.040 4.67e-4) ^ (0.8 : ℝ) ∧ (Re 983 0.80 0.040 4.67e-4) ^ (0.8 : ℝ) ≤ 7289.70 :=
+  iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num [Re]) (by norm_num) (by norm_num [Re]) (by norm_num [Re])
+
+/-- pomozno -/
+theorem pot_voda_Pr : 1.38899 ≤ (2.99 : ℝ) ^ (0.3 : ℝ) ∧ (2.99 : ℝ) ^ (0.3 : ℝ) ≤ 1.38900 :=
+  iv_pot 3 10 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot2 : 1.74110 ≤ (2 : ℝ) ^ (0.8 : ℝ) ∧ (2 : ℝ) ^ (0.8 : ℝ) ≤ 1.74111 :=
+  iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Meje za Nu in α₁ v toplovodu.
+pomozno -/
+theorem iv_voda {α₁ : ℝ} (h : Nu α₁ 0.040 0.651 = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3) :
+    (232.88 ≤ DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 ∧ DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 ≤ 232.89) ∧
+      3790 ≤ α₁ ∧ α₁ ≤ 3790.4 := by
+  have n : 232.88 ≤ DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 ∧ DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 ≤ 232.89 :=
+    iv_w (iv_mul (iv_mul (iv_c 0.023) pot_voda (by norm_num) (by norm_num)) pot_voda_Pr (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num)
+  have a : α₁ = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * (0.651 / 0.040) := by rw [← h, Nu]; ring
+  refine ⟨n, ?_⟩
+  rw [a]
+  exact iv_w (iv_mul n (iv_c _) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem iv_Rp {α a b : ℝ} (d : ℝ) (hd : 0 < d) (ha : 0 < a) (h : a ≤ α ∧ α ≤ b) :
+    1 / (b * (3.141593 * d * 1)) ≤ Rp α d 1 ∧ Rp α d 1 ≤ 1 / (a * (3.141592 * d * 1)) :=
+  iv_div (iv_c 1) (iv_mul h (iv_mul (iv_mul iv_pi (iv_c d) (by norm_num) hd.le) (iv_c 1) (by positivity) zero_le_one) ha.le (by positivity))
+    zero_le_one (by positivity)
+
+/-- pomozno -/
+theorem iv_jeklo : 0.00064483 ≤ Rc 0.040 0.048 45 1 ∧ Rc 0.040 0.048 45 1 ≤ 0.00064484 := by
+  have l : 0.1823215 ≤ Real.log (0.048 / 0.040) ∧ Real.log (0.048 / 0.040) ≤ 0.1823216 :=
+    iv_ln (z := 1.2) 0 4 (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+  exact iv_w (iv_div l (iv_mul (iv_mul (iv_mul (iv_c 2) iv_pi (by norm_num) (by norm_num)) (iv_c 45) (by norm_num) (by norm_num)) (iv_c 1)
+    (by norm_num) (by norm_num)) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem iv_izolacija : 3.22658 ≤ Rc 0.048 0.108 0.040 1 ∧ Rc 0.048 0.108 0.040 1 ≤ 3.22660 := by
+  have l : 0.8109301 ≤ Real.log (0.108 / 0.048) ∧ Real.log (0.108 / 0.048) ≤ 0.8109303 :=
+    iv_ln (z := 1.125) 1 4 (by norm_num) (by norm_num) (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+  exact iv_w (iv_div l (iv_mul (iv_mul (iv_mul (iv_c 2) iv_pi (by norm_num) (by norm_num)) (iv_c 0.040) (by norm_num) (by norm_num)) (iv_c 1)
+    (by norm_num) (by norm_num)) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- Primer 3 a: Re (na 5), Nu (na 0,5) in prestopnost (na 5) na strani vode iz korelacije za ohlajanje (predpostavka).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-3a
+besedilo: »$\alpha_1 = 233 \cdot 0{,}651/0{,}040\,\mathrm{W/(m^2\,K)} \approx 3790\,\mathrm{W/(m^2\,K)}$.« -/
+theorem primer_3a (α₁ : ℝ) (h : Nu α₁ 0.040 0.651 = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3) :
+    |Re 983 0.80 0.040 4.67e-4 - 67360| ≤ 5 ∧ |DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 - 233| ≤ 0.5 ∧ |α₁ - 3790| ≤ 5 := by
+  have k := iv_voda h
+  exact ⟨by norm_num [Re, abs_le], iv_abs k.1 (by norm_num) (by norm_num), iv_abs k.2 (by norm_num) (by norm_num)⟩
+
+example := primer_3a (DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * 0.651 / 0.040) (by unfold Nu; field_simp)
+
+/-- Primer 3 b: upori na meter, izguba, prehodnost glede na zunanjo ploščino, temperatura površine in delež upora zraka (vse na
+zadnje navedeno mesto; izguba je količnik iz `upori_cevi`).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-3b
+besedilo: »Vsota je $0{,}4448\,\mathrm{K/W}$, zato $\Phi = 40/0{,}4448\,\mathrm{W} \approx 89{,}9\,\mathrm{W}$ na meter.« -/
+theorem primer_3b (α₁ P U Ts : ℝ) (h : Nu α₁ 0.040 0.651 = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3)
+    (hP : P = (60 - 20) / (Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rp 15 0.048 1)) (hU : P = U * (Real.pi * 0.048 * 1) * (60 - 20))
+    (hs : P = 15 * (Real.pi * 0.048 * 1) * (Ts - 20)) :
+    |Rp α₁ 0.040 1 - 0.00210| ≤ 0.000005 ∧ |Rc 0.040 0.048 45 1 - 0.00064| ≤ 0.000005 ∧ |Rp 15 0.048 1 - 0.4421| ≤ 0.00005 ∧
+      |Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rp 15 0.048 1 - 0.4448| ≤ 0.00005 ∧ |P - 89.9| ≤ 0.05 ∧ |U - 14.9| ≤ 0.05 ∧ U < 15 ∧
+      |Ts - 59.8| ≤ 0.05 ∧ |Rp 15 0.048 1 / (Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rp 15 0.048 1) - 0.99| ≤ 0.005 := by
+  have k1 := iv_w (c := 0.0020994) (d := 0.0020997) (iv_Rp 0.040 (by norm_num) (by norm_num) (iv_voda h).2) (by norm_num) (by norm_num)
+  have k2 := iv_w (c := 0.442096) (d := 0.442098) (iv_Rp 0.048 (by norm_num) (by norm_num) (iv_c 15)) (by norm_num) (by norm_num)
+  have k3 := iv_w (c := 0.444840) (d := 0.444843) (iv_add (iv_add k1 iv_jeklo) k2) (by norm_num) (by norm_num)
+  have p : 89.919 ≤ P ∧ P ≤ 89.921 := by
+    rw [hP]; exact iv_w (iv_div (iv_c _) k3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have π0 := Real.pi_pos
+  have a := iv_mul (iv_mul iv_pi (iv_c 0.048) (by norm_num) (by norm_num)) (iv_c 1) (by norm_num) (by norm_num)
+  have u : 14.907 ≤ U ∧ U ≤ 14.908 := by
+    have : U = P / (Real.pi * 0.048 * 1 * (60 - 20)) := by rw [hU]; field_simp
+    rw [this]
+    exact iv_w (iv_div p (iv_mul a (iv_c _) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have t : 39.752 ≤ Ts - 20 ∧ Ts - 20 ≤ 39.755 := by
+    have : Ts - 20 = P / (15 * (Real.pi * 0.048 * 1)) := by rw [hs]; field_simp
+    rw [this]
+    exact iv_w (iv_div p (iv_mul (iv_c 15) a (by norm_num) (by norm_num)) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  exact ⟨iv_abs k1 (by norm_num) (by norm_num), iv_abs iv_jeklo (by norm_num) (by norm_num), iv_abs k2 (by norm_num) (by norm_num),
+    iv_abs k3 (by norm_num) (by norm_num), iv_abs p (by norm_num) (by norm_num), iv_abs u (by norm_num) (by norm_num), by linarith [u.2],
+    abs_le.2 ⟨by linarith [t.1], by linarith [t.2]⟩, iv_abs (iv_div k2 k3 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)⟩
+
+example := primer_3b (DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * 0.651 / 0.040) _ _ _ (by unfold Nu; field_simp) rfl
+  ((div_eq_iff (by norm_num)).1 ((div_eq_iff (by have := Real.pi_pos; positivity)).1 rfl))
+  (by rw [add_sub_cancel_left (20 : ℝ)]; exact (mul_div_cancel₀ _ (by have := Real.pi_pos; positivity)).symm)
+
+/-- Primer 3 c: dvakratna hitrost (α' iz iste korelacije) poveča α₁ za 2^0,8, izguba naraste na 90,1 W; dvakratna zunanja prestopnost
+prepolovi največji upor in da 178,7 W.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-3c
+besedilo: »c) Dvakratna hitrost poveča $\alpha_1$ za $2^{0{,}8} \approx 1{,}74$. Upor vode pade na $0{,}00121\,\mathrm{K/W}$, izguba naraste le na $90{,}1\,\mathrm{W}$. Dvakratna $\alpha_2$ prepolovi največji upor in da $178{,}7\,\mathrm{W}$.« -/
+theorem primer_3c (α₁ α' : ℝ) (h : Nu α₁ 0.040 0.651 = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3)
+    (h' : Nu α' 0.040 0.651 = DB (Re 983 (2 * 0.80) 0.040 4.67e-4) 2.99 0.3) :
+    α' = 2 ^ (0.8 : ℝ) * α₁ ∧ |(2 : ℝ) ^ (0.8 : ℝ) - 1.74| ≤ 0.005 ∧ |Rp α' 0.040 1 - 0.00121| ≤ 0.000005 ∧
+      |(60 - 20) / (Rp α' 0.040 1 + Rc 0.040 0.048 45 1 + Rp 15 0.048 1) - 90.1| ≤ 0.05 ∧
+      Rp (2 * 15) 0.048 1 = Rp 15 0.048 1 / 2 ∧
+      |(60 - 20) / (Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rp (2 * 15) 0.048 1) - 178.7| ≤ 0.05 := by
+  have e : α' = 2 ^ (0.8 : ℝ) * α₁ := by
+    have r : Re 983 (2 * 0.80) 0.040 4.67e-4 = 2 * Re 983 0.80 0.040 4.67e-4 := by unfold Re; ring
+    have a : α₁ = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * (0.651 / 0.040) := by rw [← h, Nu]; ring
+    have b : α' = DB (Re 983 (2 * 0.80) 0.040 4.67e-4) 2.99 0.3 * (0.651 / 0.040) := by rw [← h', Nu]; ring
+    rw [a, b, r, DB, DB, Real.mul_rpow (by norm_num) (by norm_num [Re])]; ring
+  have a' : 6598 ≤ α' ∧ α' ≤ 6600 := by
+    rw [e]; exact iv_w (iv_mul pot2 (iv_voda h).2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have k0 := iv_w (c := 0.0012056) (d := 0.0012061) (iv_Rp 0.040 (by norm_num) (by norm_num) a') (by norm_num) (by norm_num)
+  have k1 := iv_w (c := 0.0020994) (d := 0.0020997) (iv_Rp 0.040 (by norm_num) (by norm_num) (iv_voda h).2) (by norm_num) (by norm_num)
+  have k2 := iv_w (c := 0.442096) (d := 0.442098) (iv_Rp 0.048 (by norm_num) (by norm_num) (iv_c 15)) (by norm_num) (by norm_num)
+  have k3 := iv_w (c := 0.221048) (d := 0.221049) (iv_Rp 0.048 (by norm_num) (by norm_num) (iv_c (2 * 15))) (by norm_num) (by norm_num)
+  exact ⟨e, iv_abs pot2 (by norm_num) (by norm_num), iv_abs k0 (by norm_num) (by norm_num),
+    iv_abs (iv_div (iv_c _) (iv_add (iv_add k0 iv_jeklo) k2) (by norm_num) (by norm_num)) (by norm_num) (by norm_num),
+    by unfold Rp; field_simp,
+    iv_abs (iv_div (iv_c _) (iv_add (iv_add k1 iv_jeklo) k3) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)⟩
+
+example := primer_3c (DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * 0.651 / 0.040) (DB (Re 983 (2 * 0.80) 0.040 4.67e-4) 2.99 0.3 * 0.651 / 0.040)
+  (by unfold Nu; field_simp) (by unfold Nu; field_simp)
+
+/-- Primer 3 d: upori z izolacijo in izguba (na zadnje navedeno mesto); izguba je približno osmina prejšnje (na 0,005).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-3d
+besedilo: »Skupaj s prvima uporoma $3{,}524\,\mathrm{K/W}$, zato $\Phi = 40/3{,}524\,\mathrm{W} \approx 11{,}4\,\mathrm{W}$ na meter.« -/
+theorem primer_3d (α₁ P P' : ℝ) (h : Nu α₁ 0.040 0.651 = DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3)
+    (hP : P = (60 - 20) / (Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rp 15 0.048 1))
+    (hP' : P' = (60 - 20) / (Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rc 0.048 0.108 0.040 1 + Rp 10 0.108 1)) :
+    (0.048 + 2 * 0.030 : ℝ) = 0.108 ∧ |Rc 0.048 0.108 0.040 1 - 3.227| ≤ 0.0005 ∧ |Rp 10 0.108 1 - 0.295| ≤ 0.0005 ∧
+      |Rp α₁ 0.040 1 + Rc 0.040 0.048 45 1 + Rc 0.048 0.108 0.040 1 + Rp 10 0.108 1 - 3.524| ≤ 0.0005 ∧ |P' - 11.4| ≤ 0.05 ∧
+      |P' / P - 1 / 8| ≤ 0.005 := by
+  have k1 := iv_w (c := 0.0020994) (d := 0.0020997) (iv_Rp 0.040 (by norm_num) (by norm_num) (iv_voda h).2) (by norm_num) (by norm_num)
+  have k2 := iv_w (c := 0.442096) (d := 0.442098) (iv_Rp 0.048 (by norm_num) (by norm_num) (iv_c 15)) (by norm_num) (by norm_num)
+  have k3 := iv_w (c := 0.294731) (d := 0.294732) (iv_Rp 0.108 (by norm_num) (by norm_num) (iv_c 10)) (by norm_num) (by norm_num)
+  have k4 := iv_add (iv_add (iv_add k1 iv_jeklo) iv_izolacija) k3
+  have p := iv_div (iv_c (60 - 20)) (iv_add (iv_add k1 iv_jeklo) k2) (by norm_num) (by norm_num)
+  have p' := iv_div (iv_c (60 - 20)) k4 (by norm_num) (by norm_num)
+  rw [← hP] at p
+  rw [← hP'] at p'
+  exact ⟨by norm_num, iv_abs iv_izolacija (by norm_num) (by norm_num), iv_abs k3 (by norm_num) (by norm_num),
+    iv_abs k4 (by norm_num) (by norm_num), iv_abs p' (by norm_num) (by norm_num),
+    iv_abs (iv_div p' p (by norm_num) (by norm_num)) (by norm_num) (by norm_num)⟩
+
+example := primer_3d (DB (Re 983 0.80 0.040 4.67e-4) 2.99 0.3 * 0.651 / 0.040) _ _ (by unfold Nu; field_simp) rfl rfl
+
+/-- pomozno -/
+theorem pot_deska : 182.574 ≤ (3.0 * 0.20 / 1.8e-5 : ℝ) ^ (1 / 2 : ℝ) ∧
+    (3.0 * 0.20 / 1.8e-5 : ℝ) ^ (1 / 2 : ℝ) ≤ 182.575 :=
+  iv_pot 1 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot_deska_Pr : 0.892112 ≤ (0.71 : ℝ) ^ (1 / 3 : ℝ) ∧ (0.71 : ℝ) ^ (1 / 3 : ℝ) ≤ 0.892113 :=
+  iv_pot 1 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Primer 4: Re (na 50, pod mejo laminarnega toka), Nu (na 0,5), α (na 0,05), q (na 1, ker lekcija sproti zaokrožuje) in masa vode na
+kvadratni meter in uro (na 0,005) iz korelacije za laminarni tok ob plošči (predpostavka); vsa dovedena toplota izhlapeva vodo.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#primer-4
+besedilo: »$\alpha = 108 \cdot 0{,}028/0{,}20 \approx 15{,}1\,\mathrm{W/(m^2\,K)}$, $q = 15{,}1 \cdot 25 \approx 378\,\mathrm{W/m^2}$, $j = 378 \cdot 3600/(2{,}42 \cdot 10^6) \approx 0{,}56\,\mathrm{kg}$ na kvadratni meter in uro.« -/
+theorem primer_4 (R α q j : ℝ) (hR : R = 3.0 * 0.20 / 1.8e-5) (hN : Nu α 0.20 0.028 = 0.664 * R ^ (1 / 2 : ℝ) * 0.71 ^ (1 / 3 : ℝ))
+    (hq : q = α * (60 - 35)) (hj : q * 3600 = 2.42e6 * j) :
+    |R - 33300| ≤ 50 ∧ R < 5e5 ∧ |Nu α 0.20 0.028 - 108| ≤ 0.5 ∧ |α - 15.1| ≤ 0.05 ∧ |q - 378| ≤ 1 ∧ |j - 0.56| ≤ 0.005 := by
+  have n : 108.14 ≤ Nu α 0.20 0.028 ∧ Nu α 0.20 0.028 ≤ 108.16 := by
+    have p := pot_deska
+    rw [← hR] at p
+    rw [hN]
+    exact iv_w (iv_mul (iv_mul (iv_c 0.664) p (by norm_num) (by norm_num)) pot_deska_Pr (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have e : Nu α 0.20 0.028 * 0.14 = α := by rw [Nu]; ring
+  have q1 : q = 25 * α := by rw [hq]; ring
+  subst hR
+  refine ⟨by norm_num [abs_le], by norm_num, iv_abs n (by norm_num) (by norm_num), abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;>
+    linarith [n.1, n.2]
+
+example := primer_4 _ (0.664 * (3.0 * 0.20 / 1.8e-5) ^ (1 / 2 : ℝ) * 0.71 ^ (1 / 3 : ℝ) * 0.028 / 0.20) _ _ rfl
+  (by unfold Nu; field_simp) rfl (mul_div_cancel₀ _ (by norm_num)).symm
+
+/-- Pri laminarnem toku ob plošči (korelacija kot predpostavka) je α sorazmerna z v^(1/2); dvakratna hitrost jo poveča √2 ≈ 1,41-krat,
+torej ne podvoji.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#dvojna-hitrost-zraka
+besedilo: »Dvakratna hitrost ga ne podvoji: pri laminarnem toku je $\alpha \propto v^{1/2}$, zato se poveča le za faktor $1{,}41$.« -/
+theorem dvojna_hitrost_zraka (α : ℝ → ℝ) (L lam ν P : ℝ) (hL : 0 < L) (hl : 0 < lam) (hν : 0 < ν)
+    (h : ∀ v, 0 < v → Nu (α v) L lam = 0.664 * (v * L / ν) ^ (1 / 2 : ℝ) * P ^ (1 / 3 : ℝ)) :
+    (∃ c, ∀ v, 0 < v → α v = c * v ^ (1 / 2 : ℝ)) ∧ (∀ v, 0 < v → α (2 * v) = √2 * α v) ∧ |√2 - 1.41| ≤ 0.005 ∧ √2 < 2 := by
+  have c : ∀ v, 0 < v → α v = 0.664 * (L / ν) ^ (1 / 2 : ℝ) * P ^ (1 / 3 : ℝ) * lam / L * v ^ (1 / 2 : ℝ) := by
+    intro v hv
+    have e := h v hv
+    rw [show v * L / ν = L / ν * v by ring, Real.mul_rpow (by positivity) hv.le, Nu, div_eq_iff hl.ne', ← eq_div_iff hL.ne'] at e
+    rw [e]; ring
+  refine ⟨⟨_, c⟩, fun v hv => ?_, ?_, ?_⟩
+  · rw [c v hv, c _ (by positivity), Real.mul_rpow (by norm_num) hv.le, Real.sqrt_eq_rpow]; ring
+  · rw [abs_le]
+    have a := Real.le_sqrt' (x := 1.41) (y := 2) (by norm_num)
+    constructor
+    · linarith [a.2 (by norm_num)]
+    · linarith [(Real.sqrt_le_left (x := 2) (y := 1.415) (by norm_num)).2 (by norm_num)]
+  · rw [Real.sqrt_lt' (by norm_num)]; norm_num
+
+example := dvojna_hitrost_zraka (fun v => 0.664 * v ^ (1 / 2 : ℝ)) 1 1 1 1 one_pos one_pos one_pos (fun v _ => by simp [Nu])
+
+/-- Jeklo (45) namesto vode (0,651) v Nu pri istem Nu in L: α je 69-krat prevelika, torej manj kot sedemdesetkrat.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#napaka-jeklo
+besedilo: »Kdor v Primeru 3 vstavi jeklo, dobi skoraj sedemdesetkrat preveliko $\alpha$.« -/
+theorem napaka_jeklo (α α' : ℝ) (hα : 0 < α) (h : Nu α 0.040 0.651 = Nu α' 0.040 45) : 69 < α' / α ∧ α' / α < 70 := by
+  have e : α' = 45 / 0.651 * α := by
+    unfold Nu at h; rw [div_eq_div_iff (by norm_num) (by norm_num)] at h; linarith
+  rw [e, mul_div_cancel_right₀ _ hα.ne']; norm_num
+
+example := napaka_jeklo 1 (45 / 0.651) one_pos (by unfold Nu; norm_num)
+
+/-! ## Naloga 1: kondenzator (Wilsonov diagram) -/
+
+/-- Naloga 1 a, korak 1: α = α₀v^0,8 in stalna upora pare (1/α_p) ter stene r dasta premico v spremenljivki v^(−0,8).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1-premica
+besedilo: »Zato je $1/U = R_0 + v^{-0{,}8}/\alpha_0$: premica z naklonom $1/\alpha_0$ in odsekom $R_0$.« -/
+theorem naloga_1_premica (αp r α₀ R₀ v : ℝ) (hv : 0 < v) (hR : R₀ = 1 / αp + r) :
+    1 / prehod αp r (α₀ * v ^ (0.8 : ℝ)) = R₀ + v ^ (-0.8 : ℝ) / α₀ := by
+  rw [prehod, one_div_one_div, hR, Real.rpow_neg hv.le]; ring
+
+example := naloga_1_premica 1 1 1 2 1 one_pos (by norm_num)
+
+/-- pomozno -/
+theorem pot_05 : 1.74110 ≤ (0.50 : ℝ) ^ (-0.8 : ℝ) ∧ (0.50 : ℝ) ^ (-0.8 : ℝ) ≤ 1.74111 := by
+  have := pot2
+  rwa [show (0.50 : ℝ) = 2⁻¹ by norm_num, Real.rpow_neg (by norm_num), Real.inv_rpow (by norm_num), inv_inv]
+
+/-- pomozno -/
+theorem pot_3 : 0.415242 ≤ (3.0 : ℝ) ^ (-0.8 : ℝ) ∧ (3.0 : ℝ) ^ (-0.8 : ℝ) ≤ 0.415245 := by
+  have h : 2.40822 ≤ (3.0 : ℝ) ^ (0.8 : ℝ) ∧ (3.0 : ℝ) ^ (0.8 : ℝ) ≤ 2.40823 :=
+    iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  rw [Real.rpow_neg (by norm_num), ← one_div]
+  exact iv_w (iv_div (iv_c 1) h (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot_20 : 0.574346 ≤ (2.0 : ℝ) ^ (-0.8 : ℝ) ∧ (2.0 : ℝ) ^ (-0.8 : ℝ) ≤ 0.5743496 := by
+  rw [Real.rpow_neg (by norm_num), ← one_div, show (2.0 : ℝ) = 2 by norm_num]
+  exact iv_w (iv_div (iv_c 1) pot2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- Meje za naklon b = 1/α₀ in odsek R₀ iz skrajnih meritev.
+pomozno -/
+theorem iv_wilson {U : ℝ → ℝ} {R₀ α₀ : ℝ} (h : ∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) (h₁ : U 0.50 = 1672) (h₂ : U 3.0 = 3003) :
+    (1.9993e-4 ≤ 1 / α₀ ∧ 1 / α₀ ≤ 1.9994e-4) ∧ 2.4996e-4 ≤ R₀ ∧ R₀ ≤ 2.4999e-4 := by
+  have e₁ := h 0.50 (by norm_num)
+  have e₂ := h 3.0 (by norm_num)
+  rw [h₁] at e₁
+  rw [h₂] at e₂
+  have d := iv_sub pot_05 pot_3
+  have b : 1 / α₀ = (1 / 1672 - 1 / 3003) / ((0.50 : ℝ) ^ (-0.8 : ℝ) - (3.0 : ℝ) ^ (-0.8 : ℝ)) := by
+    rw [eq_div_iff (by have := d.1; norm_num at this; linarith), e₁, e₂]; ring
+  have k : 1.9993e-4 ≤ 1 / α₀ ∧ 1 / α₀ ≤ 1.9994e-4 := by
+    rw [b]; exact iv_w (iv_div (iv_c _) d (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  refine ⟨k, ?_⟩
+  have : R₀ = 1 / 1672 - (0.50 : ℝ) ^ (-0.8 : ℝ) * (1 / α₀) := by rw [e₁]; ring
+  rw [this]
+  exact iv_w (iv_sub (iv_c _) (iv_mul pot_05 k (by norm_num) (by norm_num))) (by norm_num) (by norm_num)
+
+/-- Naloga 1 a: iz meritev pri 0,50 in 3,0 m/s sledijo naklon, α₀ (na 50) in R₀; drugi dve meritvi se ujemata (na 1).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1a
+besedilo: »Odgovor: $R_0 \approx 2{,}5 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$, $\alpha_0 \approx 5{,}0\,\mathrm{kW/(m^2\,K)}$« -/
+theorem naloga_1a (U : ℝ → ℝ) (R₀ α₀ : ℝ) (h : ∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) (h₁ : U 0.50 = 1672) (h₂ : U 3.0 = 3003) :
+    |(0.50 : ℝ) ^ (-0.8 : ℝ) - 1.7411| ≤ 0.00005 ∧ |(3.0 : ℝ) ^ (-0.8 : ℝ) - 0.4152| ≤ 0.00005 ∧ |(2.0 : ℝ) ^ (-0.8 : ℝ) - 0.5743| ≤ 0.00005 ∧
+      |1 / α₀ - 2.00e-4| ≤ 0.005e-4 ∧ |α₀ - 5000| ≤ 50 ∧ |R₀ - 2.50e-4| ≤ 0.005e-4 ∧ |U 1.0 - 2222| ≤ 1 ∧ |U 2.0 - 2741| ≤ 1 := by
+  obtain ⟨b, r⟩ := iv_wilson h h₁ h₂
+  have a : α₀ = 1 / (1 / α₀) := (one_div_one_div _).symm
+  have u : ∀ v, U v = 1 / (1 / U v) := fun v => (one_div_one_div _).symm
+  have o : (1.0 : ℝ) ^ (-0.8 : ℝ) = 1 := by rw [show (1.0 : ℝ) = 1 by norm_num, Real.one_rpow]
+  refine ⟨iv_abs pot_05 (by norm_num) (by norm_num), iv_abs pot_3 (by norm_num) (by norm_num), iv_abs pot_20 (by norm_num) (by norm_num),
+    iv_abs b (by norm_num) (by norm_num), ?_, iv_abs r (by norm_num) (by norm_num), ?_, ?_⟩
+  · rw [a]; exact iv_abs (iv_div (iv_c 1) b (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  · rw [u, h _ (by norm_num), o]
+    exact iv_abs (iv_div (iv_c 1) (iv_add r b) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  · rw [u, h _ (by norm_num), div_eq_mul_one_div (_ ^ _)]
+    exact iv_abs (iv_div (iv_c 1) (iv_add r (iv_mul pot_20 b (by norm_num) (by norm_num))) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+
+/-- Zveza 1/U = R₀ + v^(−0,8)/α₀ skozi obe skrajni meritvi obstaja, zato predpostavke izrekov niso protislovne.
+pomozno -/
+theorem wilson_obstaja : ∃ (U : ℝ → ℝ) (R₀ α₀ : ℝ), (∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) ∧ U 0.50 = 1672 ∧ U 3.0 = 3003 := by
+  have d := (iv_sub pot_05 pot_3).1
+  have d0 : (0.50 : ℝ) ^ (-0.8 : ℝ) - (3.0 : ℝ) ^ (-0.8 : ℝ) ≠ 0 := by norm_num at d ⊢; linarith
+  obtain ⟨b, hb⟩ : ∃ b : ℝ, b * ((0.50 : ℝ) ^ (-0.8 : ℝ) - (3.0 : ℝ) ^ (-0.8 : ℝ)) = 1 / 1672 - 1 / 3003 := ⟨_, div_mul_cancel₀ _ d0⟩
+  refine ⟨fun v => 1 / (1 / 1672 - (0.50 : ℝ) ^ (-0.8 : ℝ) * b + v ^ (-0.8 : ℝ) * b), 1 / 1672 - (0.50 : ℝ) ^ (-0.8 : ℝ) * b, 1 / b,
+    fun v _ => ?_, ?_, ?_⟩
+  · simp only [one_div_one_div]; rw [div_div_eq_mul_div, div_one]
+  · simp only []; rw [sub_add_cancel, one_div_one_div]
+  · simp only []
+    rw [show 1 / 1672 - (0.50 : ℝ) ^ (-0.8 : ℝ) * b + (3.0 : ℝ) ^ (-0.8 : ℝ) * b = 1 / 3003 by linear_combination -hb, one_div_one_div]
+
+example : ∃ (U : ℝ → ℝ) (α₀ : ℝ), |U 1.0 - 2222| ≤ 1 ∧ |α₀ - 5000| ≤ 50 :=
+  let ⟨U, R₀, α₀, h, h₁, h₂⟩ := wilson_obstaja
+  have k := naloga_1a U R₀ α₀ h h₁ h₂
+  ⟨U, α₀, k.2.2.2.2.2.2.1, k.2.2.2.2.1⟩
+
+/-- pomozno -/
+theorem pot_kond : 3855.69 ≤ (Re 992 1.0 0.020 6.53e-4) ^ (0.8 : ℝ) ∧ (Re 992 1.0 0.020 6.53e-4) ^ (0.8 : ℝ) ≤ 3855.70 :=
+  iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num [Re]) (by norm_num) (by norm_num [Re]) (by norm_num [Re])
+
+/-- pomozno -/
+theorem pot_kond_Pr : 1.79553 ≤ (4.32 : ℝ) ^ (0.4 : ℝ) ∧ (4.32 : ℝ) ^ (0.4 : ℝ) ≤ 1.79554 :=
+  iv_pot 2 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Naloga 1 b: Re (na 5), Nu (na 0,5) in α (na 5) iz korelacije za segrevanje; od α₀ iz meritev se razlikuje za manj kot odstotek.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1b
+besedilo: »$\alpha = 159 \cdot 0{,}631/0{,}020 \approx 5020\,\mathrm{W/(m^2\,K)}$. Razlika je pod odstotkom« -/
+theorem naloga_1b (α : ℝ) (h : Nu α 0.020 0.631 = DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4) :
+    |Re 992 1.0 0.020 6.53e-4 - 30380| ≤ 5 ∧ |DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 - 159| ≤ 0.5 ∧ |α - 5020| ≤ 5 ∧
+      ∀ (U : ℝ → ℝ) (R₀ α₀ : ℝ), (∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) → U 0.50 = 1672 → U 3.0 = 3003 →
+        |α - α₀| / α₀ < 0.01 := by
+  have n : 159.229 ≤ DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 ∧ DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 ≤ 159.231 :=
+    iv_w (iv_mul (iv_mul (iv_c 0.023) pot_kond (by norm_num) (by norm_num)) pot_kond_Pr (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num)
+  have a : α = DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 * (0.631 / 0.020) := by rw [← h, Nu]; ring
+  have k : 5023.6 ≤ α ∧ α ≤ 5023.8 := by
+    rw [a]; exact iv_w (iv_mul n (iv_c _) (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  refine ⟨by norm_num [Re, abs_le], iv_abs n (by norm_num) (by norm_num), iv_abs k (by norm_num) (by norm_num), fun U R₀ α₀ hU h₁ h₂ => ?_⟩
+  have b : 5001 ≤ α₀ ∧ α₀ ≤ 5002 := by
+    rw [← one_div_one_div α₀]
+    exact iv_w (iv_div (iv_c 1) (iv_wilson hU h₁ h₂).1 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  rw [div_lt_iff₀ (by linarith [b.1]), abs_lt]
+  constructor <;> linarith [b.1, b.2, k.1, k.2]
+
+example : ∃ α₀ : ℝ, |DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 * 0.631 / 0.020 - α₀| / α₀ < 0.01 :=
+  let ⟨U, R₀, α₀, h, h₁, h₂⟩ := wilson_obstaja
+  ⟨α₀, (naloga_1b (DB (Re 992 1.0 0.020 6.53e-4) 4.32 0.4 * 0.631 / 0.020) (by unfold Nu; field_simp)).2.2.2 U R₀ α₀ h h₁ h₂⟩
+
+/-- Naloga 1 c: ko v raste čez vse meje, gre v^(−0,8) proti 0 in U proti 1/R₀; meje U nikoli ne doseže. Za R₀ = 2,50·10⁻⁴ je meja 4000.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1c
+besedilo: »c) Ko $v$ raste, gre $v^{-0{,}8}$ proti $0$, zato gre $U$ proti $1/R_0 = 4000\,\mathrm{W/(m^2\,K)}$. Te meje ne preseže nobena črpalka.« -/
+theorem naloga_1c (U : ℝ → ℝ) (R₀ α₀ : ℝ) (hR : 0 < R₀) (hα : 0 < α₀) (h : ∀ v, 0 < v → 1 / U v = R₀ + v ^ (-0.8 : ℝ) / α₀) :
+    Tendsto (fun v : ℝ => v ^ (-0.8 : ℝ)) atTop (𝓝 0) ∧ Tendsto U atTop (𝓝 (1 / R₀)) ∧ (∀ v, 0 < v → U v < 1 / R₀) ∧
+      (1 / 2.50e-4 : ℝ) = 4000 := by
+  have t : Tendsto (fun v : ℝ => v ^ (-0.8 : ℝ)) atTop (𝓝 0) := tendsto_rpow_neg_atTop (by norm_num)
+  have u : ∀ v, 0 < v → U v = 1 / (R₀ + v ^ (-0.8 : ℝ) / α₀) := fun v hv => by rw [← h v hv, one_div_one_div]
+  refine ⟨t, ?_, fun v hv => ?_, by norm_num⟩
+  · have a : Tendsto (fun v : ℝ => 1 / (R₀ + v ^ (-0.8 : ℝ) / α₀)) atTop (𝓝 (1 / (R₀ + 0 / α₀))) :=
+      tendsto_const_nhds.div (tendsto_const_nhds.add (t.div_const α₀)) (by simpa using hR.ne')
+    rw [zero_div, add_zero] at a
+    exact a.congr' ((eventually_gt_atTop 0).mono fun v hv => (u v hv).symm)
+  · rw [u v hv]
+    have : 0 < v ^ (-0.8 : ℝ) / α₀ := div_pos (Real.rpow_pos_of_pos hv _) hα
+    exact one_div_lt_one_div_of_lt hR (by linarith)
+
+example := naloga_1c (fun v => 1 / (1 + v ^ (-0.8 : ℝ) / 1)) 1 1 one_pos one_pos (fun _ _ => one_div_one_div _)
+
+/-- Naloga 1 d: dodaten zaporedni upor obloge R_f je razlika obratnih prehodnosti (na 0,005·10⁻⁴).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-1d
+besedilo: »d) Obloga je dodaten zaporeden upor: $1/1600 - 1/2222 \approx 1{,}75 \cdot 10^{-4}\,\mathrm{m^2\,K/W}$.« -/
+theorem naloga_1d (α₁ r α₂ Rf : ℝ) (h₁ : prehod α₁ r α₂ = 2222) (h₂ : prehod α₁ (r + Rf) α₂ = 1600) :
+    Rf = 1 / 1600 - 1 / 2222 ∧ |Rf - 1.75e-4| ≤ 0.005e-4 := by
+  have e : Rf = 1 / 1600 - 1 / 2222 := by
+    rw [← h₁, ← h₂, prehod, prehod, one_div_one_div, one_div_one_div]; ring
+  exact ⟨e, by rw [e]; norm_num [abs_le]⟩
+
+example := naloga_1d 4444 0 4444 (1 / 1600 - 1 / 2222) (by norm_num [prehod]) (by norm_num [prehod])
+
+/-! ## Naloga 2: model in mirujoča plast -/
+
+/-- Naloga 2 a: ista tekočina, model 1 : 4, štirikratna hitrost in ista zveza Nu = f(Re, Pr): enaka sta Re in Nu, prestopnost je štirikrat
+večja, torej ne enaka.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-2a
+besedilo: »Prestopnost $\alpha = \mathrm{Nu}\,\lambda/L$ pa je na modelu **štirikrat večja**, ker je $L$ štirikrat manjši. Enaka so števila, ne prestopnosti.« -/
+theorem naloga_2a (f : ℝ → ℝ → ℝ) (ρ η lam cp v L α α' : ℝ) (hL : 0 < L) (hl : 0 < lam) (hα : 0 < α)
+    (h : Nu α L lam = f (Re ρ v L η) (Pr η cp lam)) (h' : Nu α' (L / 4) lam = f (Re ρ (4 * v) (L / 4) η) (Pr η cp lam)) :
+    Re ρ (4 * v) (L / 4) η = Re ρ v L η ∧ Nu α' (L / 4) lam = Nu α L lam ∧ α' = 4 * α ∧ α' ≠ α := by
+  have r : Re ρ (4 * v) (L / 4) η = Re ρ v L η := by unfold Re; ring
+  have n : Nu α' (L / 4) lam = Nu α L lam := by rw [h, h', r]
+  have e : α' = 4 * α := by
+    unfold Nu at n
+    rw [div_left_inj₀ hl.ne'] at n
+    exact mul_right_cancel₀ hL.ne' (by linarith)
+  exact ⟨r, n, e, by rw [e]; linarith⟩
+
+example := naloga_2a (fun _ _ => 1) 1 1 1 1 1 1 1 4 one_pos one_pos one_pos (by norm_num [Nu]) (by norm_num [Nu])
+
+/-- Naloga 2 b: čisti prevod skozi mirujočo plast debeline L (Fourierov zakon) in q = αΔT dasta α = λ/L in Nu = 1.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-2b
+besedilo: »b) Drži. Skozi mirujočo plast gre čisti prevod: $q = \lambda\Delta T/L$. Iz $q = \alpha\Delta T$ sledi $\alpha = \lambda/L$ in $\mathrm{Nu} = 1$.« -/
+theorem naloga_2b (T T' : ℝ → ℝ) (q α L lam : ℝ) (hL : 0 < L) (hl : 0 < lam) (hne : T 0 ≠ T L)
+    (hT : ∀ x ∈ Set.Icc 0 L, HasDerivAt T (T' x) x) (hF : ∀ x ∈ Set.Icc 0 L, q = -(lam * T' x)) (hα : q = α * (T 0 - T L)) :
+    q = lam * (T 0 - T L) / L ∧ α = lam / L ∧ Nu α L lam = 1 := by
+  have p := padec_stene T T' q L lam hL.le hl hT hF
+  have n : T 0 - T L ≠ 0 := sub_ne_zero.2 hne
+  have e : q = lam * (T 0 - T L) / L := by rw [p]; field_simp
+  have a : α = lam / L := by
+    refine mul_right_cancel₀ n ?_
+    rw [← hα, e]; ring
+  exact ⟨e, a, by rw [a, Nu]; field_simp⟩
+
+example := naloga_2b (fun x => 2 - x) (fun _ => -1) 1 1 1 1 one_pos one_pos (by norm_num)
+  (fun x _ => by simpa using (hasDerivAt_id x).const_sub 2) (fun _ _ => by norm_num) (by norm_num)
+
+/-! ## Naloga 3: naravna konvekcija -/
+
+/-- pomozno -/
+theorem pot_Ra1 : 145.147 ≤ (Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705) ^ (1 / 4 : ℝ) ∧
+    (Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705) ^ (1 / 4 : ℝ) ≤ 145.148 :=
+  iv_pot 1 4 (by norm_num) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num [Ra, Gr])
+
+/-- pomozno -/
+theorem pot_Ra2 : 2288.40 ≤ (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3 : ℝ) ∧
+    (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3 : ℝ) ≤ 2288.41 :=
+  iv_pot 1 3 (by norm_num) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num) (by norm_num [Ra, Gr]) (by norm_num [Ra, Gr])
+
+/-- Naloga 3 a: Gr, Ra (v območju potence 1/4), Nu, α in Φ iz korelacije (predpostavka) in enačbe prestopa. Φ je na 0,1 W, ker lekcija
+računa z zaokroženo α.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-3a
+besedilo: »$\Phi = 4{,}73 \cdot 0{,}50 \cdot 0{,}80 \cdot 50\,\mathrm{W} \approx 94{,}6\,\mathrm{W}$.« -/
+theorem naloga_3a (α P : ℝ) (h : Nu α 0.50 0.0276 = 0.59 * (Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705) ^ (1 / 4 : ℝ))
+    (hP : P = α * (0.50 * 0.80) * (70 - 20)) :
+    ((70 + 20) / 2 : ℝ) = 45 ∧ |Gr 9.81 (1 / 318) 50 0.50 1.75e-5 - 6.30e8| ≤ 0.005e8 ∧ |Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 - 4.44e8| ≤ 0.005e8 ∧
+      10 ^ 4 < Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 ∧ Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 < 10 ^ 9 ∧
+      |Nu α 0.50 0.0276 - 85.6| ≤ 0.05 ∧ |α - 4.73| ≤ 0.005 ∧ |P - 94.6| ≤ 0.1 := by
+  have n : 85.636 ≤ Nu α 0.50 0.0276 ∧ Nu α 0.50 0.0276 ≤ 85.638 := by
+    rw [h]; exact iv_w (iv_mul (iv_c 0.59) pot_Ra1 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have e : Nu α 0.50 0.0276 * 0.0552 = α := by rw [Nu]; ring
+  have p : P = 20 * α := by rw [hP]; ring
+  refine ⟨by norm_num, by norm_num [Gr, abs_le], by norm_num [Ra, Gr, abs_le], by norm_num [Ra, Gr], by norm_num [Ra, Gr],
+    iv_abs n (by norm_num) (by norm_num), abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith [n.1, n.2]
+
+example := naloga_3a (0.59 * (Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705) ^ (1 / 4 : ℝ) * 0.0276 / 0.50) _ (by unfold Nu; field_simp) rfl
+
+/-- Naloga 3 b: trikratna višina poveča Ra 27-krat, tok je turbulenten; Nu (na 0,5) in α (na 0,005) iz korelacije s potenco 1/3.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-3b
+besedilo: »$\mathrm{Nu} = 0{,}10 \cdot (1{,}20 \cdot 10^{10})^{1/3} \approx 229$ in $\alpha = 229 \cdot 0{,}0276/1{,}50 \approx 4{,}21\,\mathrm{W/(m^2\,K)}$.« -/
+theorem naloga_3b (α : ℝ) (h : Nu α 1.50 0.0276 = 0.10 * (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3 : ℝ)) :
+    Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705 = 27 * Ra 9.81 (1 / 318) 50 0.50 1.75e-5 0.705 ∧
+      |Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705 - 1.20e10| ≤ 0.005e10 ∧ 10 ^ 9 < Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705 ∧
+      Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705 < 10 ^ 13 ∧ |Nu α 1.50 0.0276 - 229| ≤ 0.5 ∧ |α - 4.21| ≤ 0.005 := by
+  have n : 228.84 ≤ Nu α 1.50 0.0276 ∧ Nu α 1.50 0.0276 ≤ 228.841 := by
+    rw [h]; exact iv_w (iv_mul (iv_c 0.10) pot_Ra2 (by norm_num) (by norm_num)) (by norm_num) (by norm_num)
+  have e : Nu α 1.50 0.0276 * 0.0184 = α := by rw [Nu]; ring
+  refine ⟨by norm_num [Ra, Gr], by norm_num [Ra, Gr, abs_le], by norm_num [Ra, Gr], by norm_num [Ra, Gr],
+    iv_abs n (by norm_num) (by norm_num), abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith [n.1, n.2]
+
+example := naloga_3b (0.10 * (Ra 9.81 (1 / 318) 50 1.50 1.75e-5 0.705) ^ (1 / 3 : ℝ) * 0.0276 / 1.50) (by unfold Nu; field_simp)
+
+/-- Naloga 3 c: iz Nu = 0,10·Ra^(1/3) (predpostavka) sledi α brez višine L; pri istih drugih podatkih imata zato steni katerih koli višin
+enako prestopnost.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#naloga-3c
+besedilo: »Tretji koren iz $L^3$ je $L$ in se krajša z imenovalcem, zato ostane $\alpha = 0{,}10\,\lambda\left(\dfrac{g\beta\Delta T\,\mathrm{Pr}}{\nu^2}\right)^{1/3}$, neodvisno od $L$.« -/
+theorem naloga_3c (g β dT L ν P lam α : ℝ) (hg : 0 < g) (hβ : 0 < β) (hd : 0 < dT) (hL : 0 < L) (hν : 0 < ν) (hP : 0 < P) (hl : 0 < lam)
+    (h : Nu α L lam = 0.10 * (Ra g β dT L ν P) ^ (1 / 3 : ℝ)) :
+    α = lam / L * (0.10 * (g * β * dT * L ^ 3 * P / ν ^ 2) ^ (1 / 3 : ℝ)) ∧ (L ^ 3) ^ (1 / 3 : ℝ) = L ∧
+      α = 0.10 * lam * (g * β * dT * P / ν ^ 2) ^ (1 / 3 : ℝ) := by
+  have r : Ra g β dT L ν P = g * β * dT * L ^ 3 * P / ν ^ 2 := by unfold Ra Gr; ring
+  have k : (L ^ 3) ^ (1 / 3 : ℝ) = L := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hL.le]; norm_num
+  have a : α = lam / L * (0.10 * (g * β * dT * L ^ 3 * P / ν ^ 2) ^ (1 / 3 : ℝ)) := by
+    rw [← r, ← h, Nu]; field_simp
+  refine ⟨a, k, ?_⟩
+  rw [a, show g * β * dT * L ^ 3 * P / ν ^ 2 = g * β * dT * P / ν ^ 2 * L ^ 3 by ring, Real.mul_rpow (by positivity) (by positivity), k]
+  field_simp
+
+example := naloga_3c 1 1 1 1 1 1 1 0.10 one_pos one_pos one_pos one_pos one_pos one_pos one_pos (by norm_num [Nu, Ra, Gr])
+
+/-! ## Uporaba v stroki, tri tekočine in kviz -/
+
+/-- Valjasta posoda premera d in višine h, obe meri desetkrat večji: prostornina je tisočkratna, celotna površina stokratna.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#povecanje-posode
+besedilo: »Pri desetkrat večjem premeru posode se prostornina poveča za tisočkrat, površina za stokrat.« -/
+theorem povecanje_posode (d h : ℝ) :
+    Real.pi * (10 * d) ^ 2 / 4 * (10 * h) = 1000 * (Real.pi * d ^ 2 / 4 * h) ∧
+      Real.pi * (10 * d) * (10 * h) + 2 * (Real.pi * (10 * d) ^ 2 / 4) = 100 * (Real.pi * d * h + 2 * (Real.pi * d ^ 2 / 4)) := by
+  constructor <;> ring
+
+/-- pomozno -/
+theorem pot_zrak : 2264.93 ≤ (15625 : ℝ) ^ (0.8 : ℝ) ∧ (15625 : ℝ) ^ (0.8 : ℝ) ≤ 2264.94 :=
+  iv_pot 4 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- pomozno -/
+theorem pot_zrak_Pr : 0.871973 ≤ (0.71 : ℝ) ^ (0.4 : ℝ) ∧ (0.71 : ℝ) ^ (0.4 : ℝ) ≤ 0.871974 :=
+  iv_pot 2 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Zrak v isti cevi: Re, Nu (na 0,05) in α (na 0,5) iz korelacije za segrevanje.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#zrak-v-cevi
+besedilo: »$\mathrm{Nu} = 0{,}023 \cdot 15\,625^{0{,}8} \cdot 0{,}71^{0{,}4} \approx 45{,}4$ in $\alpha = 45{,}4 \cdot 0{,}026/0{,}025 \approx 47\,\mathrm{W/(m^2\,K)}$.« -/
+theorem zrak_v_cevi (R α : ℝ) (hR : R = 10 * 0.025 / 1.6e-5) (h : Nu α 0.025 0.026 = DB R 0.71 0.4) :
+    R = 15625 ∧ 10 ^ 4 < R ∧ |DB R 0.71 0.4 - 45.4| ≤ 0.05 ∧ |α - 47| ≤ 0.5 := by
+  have r : R = 15625 := by rw [hR]; norm_num
+  have n : 45.42 ≤ DB R 0.71 0.4 ∧ DB R 0.71 0.4 ≤ 45.43 := by
+    rw [r]
+    exact iv_w (iv_mul (iv_mul (iv_c 0.023) pot_zrak (by norm_num) (by norm_num)) pot_zrak_Pr (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num)
+  have e : DB R 0.71 0.4 * 1.04 = α := by rw [← h, Nu]; ring
+  refine ⟨r, by rw [r]; norm_num, iv_abs n (by norm_num) (by norm_num), abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith [n.1, n.2]
+
+example := zrak_v_cevi _ (DB (10 * 0.025 / 1.6e-5) 0.71 0.4 * 0.026 / 0.025) rfl (by unfold Nu; field_simp)
+
+/-- Olje v isti cevi: Re = 522 je pod 2300 (laminarno); iz Nu = 3,66 (razvit tok, predpostavka) sledi α (na 0,5).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#olje-v-cevi
+besedilo: »Za razvit tok pri stalni temperaturi stene je $\mathrm{Nu} = 3{,}66$ in $\alpha = 3{,}66 \cdot 0{,}14/0{,}025 \approx 20\,\mathrm{W/(m^2\,K)}$.« -/
+theorem olje_v_cevi (α : ℝ) (h : Nu α 0.025 0.14 = 3.66) :
+    Re 870 1.2 0.025 0.050 = 522 ∧ Re 870 1.2 0.025 0.050 < 2300 ∧ |α - 20| ≤ 0.5 := by
+  have e : Nu α 0.025 0.14 * 5.6 = α := by rw [Nu]; ring
+  rw [h] at e
+  exact ⟨by norm_num [Re], by norm_num [Re], by rw [← e]; norm_num [abs_le]⟩
+
+example := olje_v_cevi (3.66 * 0.14 / 0.025) (by norm_num [Nu])
+
+/-- Primerjava mleka in zraka v isti cevi (obe α iz korelacije): razmerje je med 90 in 100; zrak teče nekaj več kot osemkrat hitreje.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#mleko-in-zrak
+besedilo: »Mleko ima skoraj stokrat večjo $\alpha$ kot zrak, čeprav teče osemkrat počasneje.« -/
+theorem mleko_in_zrak (αm αz : ℝ) (hm : Nu αm 0.025 0.57 = DB (Re 1025 1.2 0.025 0.0010) (Pr 0.0010 3900 0.57) 0.4)
+    (hz : Nu αz 0.025 0.026 = DB (10 * 0.025 / 1.6e-5) 0.71 0.4) : 90 < αm / αz ∧ αm / αz < 100 ∧ |(10 / 1.2 : ℝ) - 8| ≤ 0.5 := by
+  have a := abs_le.1 (primer_2 _ _ αm _ rfl rfl hm rfl).2.2.2.2.2.2.1
+  have b := abs_le.1 (zrak_v_cevi _ αz rfl hz).2.2.2
+  have k := iv_div (x := αm) (y := αz) (a := 4350) (b := 4450) (c := 46.5) (d := 47.5) ⟨by linarith [a.1], by linarith [a.2]⟩
+    ⟨by linarith [b.1], by linarith [b.2]⟩ (by norm_num) (by norm_num)
+  exact ⟨lt_of_lt_of_le (by norm_num) k.1, lt_of_le_of_lt k.2 (by norm_num), by norm_num [abs_le]⟩
+
+example := mleko_in_zrak (DB (Re 1025 1.2 0.025 0.0010) (Pr 0.0010 3900 0.57) 0.4 * 0.57 / 0.025)
+  (DB (10 * 0.025 / 1.6e-5) 0.71 0.4 * 0.026 / 0.025) (by unfold Nu; field_simp) (by unfold Nu; field_simp)
+
+/-- Kviz 1: med Nu, Re, Gr in Pr se ob spremembi velikosti, hitrosti, prestopnosti ali temperaturne razlike ne spremeni le Pr (v njem teh
+količin ni); za vsako drugo število obstajata razmeri, pri katerih se vrednosti razlikujeta.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#kviz-vsiljivec
+besedilo: »$\mathrm{Pr} = \eta c_p/\lambda$ je sestavljen iz samih snovnih lastnosti.« -/
+theorem kviz_vsiljivec (ρ η lam cp g β α v L dT : ℝ) (hρ : 0 < ρ) (hη : 0 < η) (hl : 0 < lam) (hg : 0 < g) (hβ : 0 < β) (hα : 0 < α)
+    (hv : 0 < v) (hL : 0 < L) (hd : 0 < dT) :
+    Pr η cp lam = η * cp / lam ∧ Nu α (2 * L) lam ≠ Nu α L lam ∧ Re ρ (2 * v) L η ≠ Re ρ v L η ∧ Re ρ v (2 * L) η ≠ Re ρ v L η ∧
+      Gr g β dT (2 * L) (η / ρ) ≠ Gr g β dT L (η / ρ) := by
+  have a : 0 < Nu α L lam := by unfold Nu; positivity
+  have b : 0 < Re ρ v L η := by unfold Re; positivity
+  have c : 0 < Gr g β dT L (η / ρ) := by unfold Gr; positivity
+  refine ⟨rfl, ?_, ?_, ?_, ?_⟩
+  · rw [show Nu α (2 * L) lam = 2 * Nu α L lam by unfold Nu; ring]; linarith
+  · rw [show Re ρ (2 * v) L η = 2 * Re ρ v L η by unfold Re; ring]; linarith
+  · rw [show Re ρ v (2 * L) η = 2 * Re ρ v L η by unfold Re; ring]; linarith
+  · rw [show Gr g β dT (2 * L) (η / ρ) = 8 * Gr g β dT L (η / ρ) by unfold Gr; ring]; linarith
+
+example := kviz_vsiljivec 1 1 1 1 1 1 1 1 1 1 one_pos one_pos one_pos one_pos one_pos one_pos one_pos one_pos one_pos
+
+/-- Kviz 2: isti q skozi oba filma; padca 10 K (levo, α₁ = 800) in 75 − 25 = 50 K (desno).
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#kviz-graf
+besedilo: »Na desni je padec $75 - 25 = 50\,\mathrm{K}$, zato $\alpha_2 = 8000/50 = 160\,\mathrm{W/(m^2\,K)}$.« -/
+theorem kviz_graf (q α₂ : ℝ) (h₁ : q = 800 * 10) (h₂ : q = α₂ * (75 - 25)) : q = 8000 ∧ (75 - 25 : ℝ) = 50 ∧ α₂ = 160 := by
+  refine ⟨by linarith, by norm_num, by linarith⟩
+
+example := kviz_graf 8000 160 (by norm_num) (by norm_num)
+
+/-- Kviz 3: rebra s k-kratno ploščino na strani zraka zmanjšajo prav ta upor na k-ti del; ko je drugi upor R zanemarljiv, se tok poveča
+k-krat (limita R → 0), sicer manj.
+trditev: UNI-ULFKKT-KI2/konvekcija-in-prestop-toplote#kviz-rebra
+besedilo: »Posledica: ukrep, ki zmanjša prav ta upor, skoraj sorazmerno poveča celotni tok.« -/
+theorem kviz_rebra (α A k dT : ℝ) (hα : 0 < α) (hA : 0 < A) (hk : 1 < k) (hd : 0 < dT) :
+    1 / (α * (k * A)) = 1 / (α * A) / k ∧
+      Tendsto (fun R => dT / (R + 1 / (α * (k * A))) / (dT / (R + 1 / (α * A)))) (𝓝 0) (𝓝 k) ∧
+      ∀ R, 0 < R → dT / (R + 1 / (α * A)) < dT / (R + 1 / (α * (k * A))) ∧ dT / (R + 1 / (α * (k * A))) < k * (dT / (R + 1 / (α * A))) := by
+  have k0 : 0 < k := by linarith
+  have e : 1 / (α * (k * A)) = 1 / (α * A) / k := by field_simp
+  have s : 0 < 1 / (α * A) := by positivity
+  rw [e]
+  set r := 1 / (α * A)
+  have rk : r / k < r := div_lt_self s hk
+  refine ⟨rfl, ?_, fun R hR => ⟨div_lt_div_of_pos_left hd (by positivity) (by linarith), ?_⟩⟩
+  · have c : ContinuousAt (fun R => dT / (R + r / k) / (dT / (R + r))) 0 := by
+      have h1 : (0 : ℝ) + r / k ≠ 0 := by positivity
+      have h2 : (0 : ℝ) + r ≠ 0 := by positivity
+      have h3 : dT / ((0 : ℝ) + r) ≠ 0 := by positivity
+      fun_prop (disch := assumption)
+    have v : dT / ((0 : ℝ) + r / k) / (dT / (0 + r)) = k := by field_simp; simp
+    have := c.tendsto
+    rwa [v] at this
+  · rw [← mul_div_assoc, div_lt_div_iff₀ (by positivity) (by positivity)]
+    have : k * dT * (R + r / k) = dT * (k * R + r) := by field_simp
+    rw [this]
+    have : R < k * R := by nlinarith
+    exact mul_lt_mul_of_pos_left (by linarith) hd
+
+example := kviz_rebra 1 1 2 1 one_pos one_pos one_lt_two one_pos
 
 end Evklid.Lekcije.UNI_ULFKKT_KI2.KonvekcijaInPrestopToplote
