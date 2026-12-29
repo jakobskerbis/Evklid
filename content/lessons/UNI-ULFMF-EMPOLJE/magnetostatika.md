@@ -5,9 +5,9 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Na dnu jezera leži jekleno breme, pod več metri vode in mulja. Čoln nad njim vleče magnetometer, ki pokaže odklon nekaj deset nanotesel. To je manj od tisočine Zemljinega polja, a dovolj, da potapljači vedo, kje iskati.
+Na dnu jezera leži jekleno breme, pod več metri vode in mulja. Čoln nad njim vleče magnetometer, ki pokaže odklon nekaj deset nanotesel. To je približno tisočina Zemljinega polja, a dovolj, da potapljači vedo, kje iskati.
 
-Nekaj sto kilometrov više leti satelit z enakim merilnikom. Meri polje, ki izvira pretežno iz tekočega jedra Zemlje, tisoče kilometrov globoko. Kako natanko tam tečejo tokovi, ne ve nihče.
+Nekaj sto kilometrov više leti satelit s podobnim merilnikom. Meri polje, ki izvira pretežno iz tekočega jedra Zemlje, tisoče kilometrov globoko. Kako natanko tam tečejo tokovi, ne ve nihče.
 
 Merilnika gledata na videz povsem različna vira. Zapisa pa imata skupno zgradbo: polje obeh je v prvem približku določeno z **enim samim vektorjem** in pada s tretjo potenco razdalje. Pokazali bomo, zakaj podrobnosti toka od daleč izginejo. Videli bomo tudi, zakaj je odklon nad bremenom odvisen predvsem od njegove velikosti in oblike in le malo od vrste jekla.
 
@@ -58,7 +58,7 @@ Drugi je **Amperov zakon v diferencialni obliki**. Divergenca rotorja je nič, z
 
 $$\nabla\cdot\vec j = 0$$
 
-To je **pogoj stacionarnosti**: naboj se nikjer ne kopiči. Kjer ni izpolnjen, magnetostatika ne velja.
+To je **pogoj stacionarnosti**: naboj se nikjer ne kopiči. Kjer ni izpolnjen, Amperov zakon v tej obliki ne velja.
 
 ### Vektorski potencial
 
@@ -112,8 +112,8 @@ Zakon velja za vsako sklenjeno pot. Zaradi $\nabla\cdot\vec j = 0$ je vseeno, ka
 
 **Pravilo o zrcaljenju.** Če se porazdelitev toka pri zrcaljenju čez ravnino ne spremeni, je $\vec B$ v točkah te ravnine pravokoten nanjo. Razlog je vektorski produkt: zrcaljenje, ki tok ohrani, pri $\vec B$ obrne komponenti v ravnini in ohrani pravokotno.
 
-- **Dolg raven valj:** pot je krožnica s polmerom $s$, $B = \dfrac{\mu_0I_{\mathrm{ob}}}{2\pi s}$.
-- **Dolga tuljava** z $n$ ovoji na meter: pot je pravokotnik čez steno, znotraj je $B = \mu_0nI$.
+- **Dolg raven valj** z osno simetričnim tokom vzdolž osi: pot je krožnica s polmerom $s$, $B = \dfrac{\mu_0I_{\mathrm{ob}}}{2\pi s}$.
+- **Dolga tuljava** z $n$ ovoji na meter: zunaj je polje zanemarljivo, pot je pravokotnik čez steno, znotraj je $B = \mu_0nI$.
 - **Velika ravnina** s tokom $K$ na širino: pot je pravokotnik čez ravnino, $B = \tfrac{1}{2}\mu_0K$.
 
 Tu je $s$ razdalja od osi, $I_{\mathrm{ob}}$ objeti tok, $K$ pa **gostota površinskega toka** v $\mathrm{A/m}$. Pri dolgem ravnem vodniku integral za $\vec A$ divergira, ker tok ni omejen. Potencial kljub temu obstaja: $A_z = -\dfrac{\mu_0I}{2\pi}\ln\dfrac{s}{s_0}$ s poljubno razdaljo $s_0$.
@@ -142,7 +142,7 @@ $$\vec A = \frac{\mu_0}{4\pi}\frac{\vec m\times\vec r}{r^3}$$
 
 $$\vec B = \frac{\mu_0}{4\pi}\frac{3(\vec m\cdot\hat r)\hat r - \vec m}{r^3}$$
 
-kjer je $\hat r = \vec r/r$. Na osi dipola je polje dvakrat močnejše kot na enaki razdalji v ekvatorialni ravnini. Pri $\vec m = 0$ prevlada naslednji člen, ki pada še hitreje.
+kjer je $\hat r = \vec r/r$. Na osi dipola je polje dvakrat močnejše kot na enaki razdalji v ekvatorialni ravnini. Pri $\vec m = 0$ prevlada naslednji neničelni člen, ki pada še hitreje.
 
 ### Sila in navor
 
@@ -172,12 +172,12 @@ Amperov zakon zapišemo z vsemi tokovi, $\nabla\times\vec B = \mu_0(\vec j_{\mat
 
 $$\vec H = \frac{\vec B}{\mu_0} - \vec M$$
 
-Zanjo velja $\nabla\times\vec H = \vec j_{\mathrm{pr}}$ oziroma $\oint\vec H\cdot\mathrm d\vec l = I_{\mathrm{pr}}$. Rotor $\vec H$ ima torej izvir v prostih tokovih. Divergenca pa ni nujno nič: $\nabla\cdot\vec H = -\nabla\cdot\vec M$.
+Zanjo velja $\nabla\times\vec H = \vec j_{\mathrm{pr}}$ oziroma $\oint\vec H\cdot\mathrm d\vec l = I_{\mathrm{pr}}$. Rotor $\vec H$ torej določajo le prosti tokovi. Divergenca pa ni nujno nič: $\nabla\cdot\vec H = -\nabla\cdot\vec M$.
 
 V **linearni izotropni** snovi je $\vec M = \chi\vec H$ in $\vec B = \mu_0\mu_r\vec H$ z $\mu_r = 1 + \chi$.
 
-- **Diamagnetna** snov se šibko namagneti proti polju: voda ima $\chi = -9{,}0 \cdot 10^{-6}$.
-- **Paramagnetna** snov se šibko namagneti v smeri polja, $\chi$ je majhna in pozitivna.
+- **Diamagnetna** snov se namagneti proti polju, navadno zelo šibko: voda ima $\chi = -9{,}0 \cdot 10^{-6}$.
+- **Paramagnetna** snov se šibko namagneti v smeri polja, $\chi$ je pozitivna in navadno majhna.
 - **Feromagnetna** snov se namagneti močno; $\chi$ ni stalna, pojavita se nasičenje in histereza.
 
 Vrednost za vodo velja pri $20\,^\circ\mathrm C$. Za feromagnetno snov je $\chi$ le približek pri šibkem polju. Trajni magnet ima $\vec M$ tudi brez zunanjega polja, zato zanj zveza $\vec M = \chi\vec H$ ne velja.
@@ -196,7 +196,7 @@ Pravokotna komponenta $\vec B$ je zvezna. Tangencialna komponenta $\vec H$ je zv
 
 Krogla s polmerom $R$ je enakomerno namagnetena z $\vec M$ v smeri $z$. Prostih tokov ni, zato je $\nabla\times\vec H = 0$ in $\vec H = -\nabla\psi$, kjer **magnetni skalarni potencial** $\psi$ znotraj in zunaj krogle reši Laplaceovo enačbo.
 
-**Izpeljava.** Poskusimo z najpreprostejšo obliko: znotraj $\psi = Cz$, zunaj dipol $\psi = CR^3z/r^3$. Na površini sta potenciala enaka, zato je tangencialna $\vec H$ zvezna. Normalna komponenta $\vec B$ je znotraj $\mu_0(M - C)\cos\vartheta$, zunaj $2\mu_0C\cos\vartheta$; $\vartheta$ je kot od osi. Enaki sta pri $C = M/3$. Zato je v krogli
+**Izpeljava.** Poskusimo z najpreprostejšo obliko: znotraj $\psi = Cz$, zunaj dipol $\psi = CR^3z/r^3$. Na površini sta potenciala enaka, zato je tangencialna $\vec H$ zvezna. Normalna komponenta $\vec B$ je znotraj $\mu_0(M - C)\cos\vartheta$, zunaj $2\mu_0C\cos\vartheta$; $\vartheta$ je kot od osi. Enaki sta pri $C = M/3$. Našli smo rešitev, ki izpolni vse pogoje in v neskončnosti pojema; druge ni. Zato je v krogli
 
 $$\vec H = -\frac{1}{3}\vec M$$
 
@@ -204,7 +204,7 @@ $$\vec B = \frac{2}{3}\mu_0\vec M$$
 
 zunaj pa polje natanko dipolno z $m = \frac{4\pi}{3}R^3M$, že od površine naprej. $\blacksquare$
 
-Polje $\vec H$ v kosu kaže **proti** magnetizaciji. Imenujemo ga **razmagnetilno polje**. V elipsoidu z magnetizacijo vzdolž ene od glavnih osi je homogeno, v zunanjem polju $H_0$ pa velja
+Polje $\vec H$ v krogli kaže **proti** magnetizaciji. Imenujemo ga **razmagnetilno polje**. V elipsoidu z enakomerno magnetizacijo vzdolž ene od glavnih osi je homogeno, v zunanjem polju $H_0$ pa velja
 
 $$H = H_0 - NM$$
 
@@ -223,14 +223,14 @@ $$M = \frac{\chi H_0}{1 + N\chi}$$
 Pri $N\chi \gg 1$ je $M \approx H_0/N$: magnetizacijo določa oblika, ne snov.
 
 :::premisli
-Jekleni krogli z $\mu_r = 300$ zamenjamo jeklo z drugim, ki ima $\mu_r = 3000$. Za koliko se poveča odklon, ki ga krogla v Zemljinem polju povzroči nad seboj?
+Jekleni krogli z $\mu_r = 300$ in brez trajne magnetizacije zamenjamo jeklo z drugim, ki ima $\mu_r = 3000$. Za koliko se poveča odklon, ki ga krogla v Zemljinem polju povzroči nad seboj?
 ---
-Za manj kot odstotek. Pri krogli je $M = 3\frac{\mu_r - 1}{\mu_r + 2}H_0$. Ulomek je v prvem primeru $0{,}990$, v drugem $0{,}999$. Desetkrat bolj dovzetna snov ima desetkrat manjši $H$ v notranjosti, $M$ pa ostane skoraj $3H_0$.
+Za manj kot odstotek. Pri krogli je $M = 3\frac{\mu_r - 1}{\mu_r + 2}H_0$. Ulomek je v prvem primeru $0{,}990$, v drugem $0{,}999$. Desetkrat bolj dovzetna snov ima približno desetkrat manjši $H$ v notranjosti, $M$ pa ostane skoraj $3H_0$.
 :::
 
 ### Energija magnetnega polja
 
-Pri povečevanju toka se inducira električno polje $\vec E$, vir mora proti njemu opraviti delo z močjo $-\int\vec j_{\mathrm{pr}}\cdot\vec E\,\mathrm dV$. Vstavimo $\vec j_{\mathrm{pr}} = \nabla\times\vec H$, integriramo po delih in uporabimo indukcijski zakon $\nabla\times\vec E = -\partial\vec B/\partial t$. Pri počasnih spremembah in omejenem viru je delo
+Pri povečevanju toka se inducira električno polje $\vec E$, vir mora proti njemu (poleg Joulovih izgub) opraviti delo z močjo $-\int\vec j_{\mathrm{pr}}\cdot\vec E\,\mathrm dV$. Vstavimo $\vec j_{\mathrm{pr}} = \nabla\times\vec H$, integriramo po delih in uporabimo indukcijski zakon $\nabla\times\vec E = -\partial\vec B/\partial t$. Pri počasnih spremembah in omejenem viru je delo
 
 $$\delta W = \int\vec H\cdot\delta\vec B\,\mathrm dV$$
 
@@ -238,7 +238,7 @@ V linearni snovi seštejemo prispevke od nič do končnega polja:
 
 $$W = \frac{1}{2}\int\vec H\cdot\vec B\,\mathrm dV = \frac{1}{2}\int\vec j_{\mathrm{pr}}\cdot\vec A\,\mathrm dV$$
 
-Gostota energije v praznem prostoru je $w = \dfrac{B^2}{2\mu_0}$. Za eno zanko je $W = \frac{1}{2}LI^2$, kar je priročna pot do induktivnosti $L$. Silo na pomičen del dobimo iz majhnega premika: pri **stalnem pretoku** vir ne dela in je $F_x = -\partial W/\partial x$; pri **stalnem toku** opravi vir dvojno delo in je $F_x = +\partial W/\partial x$. Sila je v obeh primerih ista.
+Gostota energije v praznem prostoru je $w = \dfrac{B^2}{2\mu_0}$. Za eno zanko je $W = \frac{1}{2}LI^2$, kar je priročna pot do induktivnosti $L$. Silo na pomičen del dobimo iz majhnega premika: pri **stalnem pretoku** vir ne dela in je $F_x = -\partial W/\partial x$; pri **stalnem toku** v linearnem sistemu opravi vir dvojno delo in je $F_x = +\partial W/\partial x$. Sila je v obeh primerih ista.
 
 ## Rešeni primeri
 
@@ -261,7 +261,7 @@ $B_e = \dfrac{\mu_0m}{4\pi a^3}$, $\quad B = B_e\sqrt{1 + 3\sin^2\lambda}$, $\qu
 2. (b) Polje pada kot $r^{-3}$: $29{,}73 \cdot (6371{,}2/6821{,}2)^3 \approx 24{,}2$ (v $\mathrm{\mu T}$).
 3. (c) Komponenti dipola sta radialna $2B_e\sin\lambda$ in vodoravna $B_e\cos\lambda$. Njun kvadratni seštevek da drugo formulo, razmerje pa tretjo.
 4. Velikost: $29{,}73 \cdot \sqrt{1 + 3 \cdot 0{,}7159^2} \approx 47{,}4$ (v $\mathrm{\mu T}$). Naklon: $\beta \approx 64{,}0^\circ$.
-5. Odgovor: moment je $7{,}69 \cdot 10^{22}\,\mathrm{A\,m^2}$, v višini satelita je polje $24{,}2\,\mathrm{\mu T}$. V Ljubljani dipol napove $47{,}4\,\mathrm{\mu T}$ in $64{,}0^\circ$, celotni model IGRF pa $48{,}3\,\mathrm{\mu T}$ in $62{,}7^\circ$. En vektor torej opiše polje na nekaj odstotkov natančno.
+5. Odgovor: moment je $7{,}69 \cdot 10^{22}\,\mathrm{A\,m^2}$, v višini satelita je polje $24{,}2\,\mathrm{\mu T}$. V Ljubljani dipol napove $47{,}4\,\mathrm{\mu T}$ in $64{,}0^\circ$, celotni model IGRF pa $48{,}3\,\mathrm{\mu T}$ in $62{,}7^\circ$. Pri nas torej en vektor opiše polje na nekaj odstotkov natančno. Drugod je lahko precej slabše: na jugu Brazilije dipol napove $34\,\mathrm{\mu T}$, model IGRF pa le $22\,\mathrm{\mu T}$.
 
 ### Primer 2: breme na dnu jezera
 
@@ -285,7 +285,7 @@ $M = \dfrac{\chi H_0}{1 + \chi/3} = 3\,\dfrac{\mu_r - 1}{\mu_r + 2}\,H_0$, $\qua
 
 ### Primer 3 (izpitna raven): jekleni oklep podmorskega kabla
 
-Po dolgi ravni žili enosmernega podmorskega kabla teče $I = 800\,\mathrm A$; povratni vodnik je daleč stran. Žila ima polmer $20\,\mathrm{mm}$, okoli nje je izolacija, od polmera $b_1 = 45\,\mathrm{mm}$ do $b_2 = 50\,\mathrm{mm}$ pa jeklen oklep z $\mu_r = 300$, ki ne vodi toka. Podatki so izmišljeni. (a) Izračunaj $H$, $B$ in $M$ ob notranjem in zunanjem robu oklepa. (b) Določi vezane tokove. (c) Ali oklep zmanjša polje na morskem dnu $1{,}0\,\mathrm m$ od osi? (d) Koliko energije na meter je v oklepu in koliko v izolaciji?
+Po dolgi ravni žili enosmernega podmorskega kabla teče $I = 800\,\mathrm A$; povratni vodnik je daleč stran. Žila ima polmer $20\,\mathrm{mm}$, okoli nje je izolacija, od polmera $b_1 = 45\,\mathrm{mm}$ do $b_2 = 50\,\mathrm{mm}$ pa jeklen oklep z $\mu_r = 300$, po katerem ne teče prosti tok. Podatki so izmišljeni. (a) Izračunaj $H$, $B$ in $M$ ob notranjem in zunanjem robu oklepa. (b) Določi vezane tokove. (c) Ali oklep zmanjša polje na morskem dnu $1{,}0\,\mathrm m$ od osi? (d) Koliko energije na meter je v oklepu in koliko v izolaciji?
 
 **Podatki:** $I = 800\,\mathrm A$, polmer žile $20\,\mathrm{mm}$, $b_1 = 45\,\mathrm{mm}$, $b_2 = 50\,\mathrm{mm}$, $\mu_r = 300$
 **Iščemo:** $H$, $B$, $M$, vezani tokovi, $B(1{,}0\,\mathrm m)$, energiji na dolžino
@@ -301,7 +301,7 @@ $H = \dfrac{I}{2\pi s}$, $\quad B = \mu_0\mu_rH$, $\quad \dfrac{W}{l} = \dfrac{\
 3. Magnetizacija $M = 299H$ pada od $8{,}46 \cdot 10^5$ do $7{,}61 \cdot 10^5\,\mathrm{A/m}$ in kaže v smeri kroženja okoli osi.
 4. (b) $\vec M$ je sorazmerna z $1/s$ in obkroža os, zato je $\nabla\times\vec M = 0$ in vezanega toka v notranjosti oklepa ni.
 5. Po notranji površini teče vezani tok $2\pi b_1M(b_1) = 299I \approx 2{,}39 \cdot 10^5$ (v $\mathrm A$) v smeri toka v žili. Po zunanji teče enak tok $2\pi b_2M(b_2) = 299I$ v nasprotni smeri.
-6. (c) Vsota vezanih tokov je nič, zato je zunaj oklepa $B = 2 \cdot 10^{-7} \cdot 800/1{,}0 = 1{,}6 \cdot 10^{-4}$ (v $\mathrm T$), kot če oklepa ne bi bilo. To je trikrat več od Zemljinega polja.
+6. (c) Vsota vezanih tokov je nič, zato je zunaj oklepa $B = 2 \cdot 10^{-7} \cdot 800/1{,}0 = 1{,}6 \cdot 10^{-4}$ (v $\mathrm T$), kot če oklepa ne bi bilo. To je dobro trikrat več od Zemljinega polja.
 7. (d) Gostoto $\frac{1}{2}HB$ integriramo po kolobarju. Oklep: $10^{-7} \cdot 300 \cdot 800^2 \cdot \ln(50/45) \approx 2{,}02$ (v $\mathrm{J/m}$).
 8. Izolacija: $10^{-7} \cdot 800^2 \cdot \ln(45/20) \approx 0{,}052$ (v $\mathrm{J/m}$).
 9. Odgovor: jeklo okoli **ene** žile polja navzven ne zmanjša, čeprav samo vsebuje $39$-krat več energije od izolacije. Polje zunaj zmanjšamo s povratnim vodnikom tik ob žili. To je pomembno tam, kjer nas skrbi vpliv kabla na morske živali, ki magnetno polje zaznavajo.
@@ -392,7 +392,7 @@ Valjast trajni magnet s polmerom $5{,}0\,\mathrm{mm}$ in dolžino $L = 10{,}0\,\
 
 1. (a) $\nabla\times\vec M = 0$, na čelnih ploskvah je $\vec M\times\hat n = 0$. Ostane tok po plašču z gostoto $K = M$, torej kot pri tuljavi z $nI = M$.
 2. Zanka s polmerom $a$ in tokom $M\,\mathrm dz'$ da na osi $\mathrm dB = \dfrac{\mu_0Ma^2\,\mathrm dz'}{2\left(a^2 + (z - z')^2\right)^{3/2}}$. Integral od $-L/2$ do $L/2$ zapišemo z razdaljama od čelnih ploskev, $z_1 = z + \frac{L}{2}$ in $z_2 = z - \frac{L}{2}$:
-   $$B = \frac{\mu_0M}{2}\left(\frac{z_1}{\sqrt{a^2 + z_1^2}} - \frac{z_2}{\sqrt{a^2 + z_2^2}}\right)$$
+   $$\frac{2B}{\mu_0M} = \frac{z_1}{\sqrt{a^2 + z_1^2}} - \frac{z_2}{\sqrt{a^2 + z_2^2}}$$
 3. (b) V središču: $B = 1{,}30 \cdot 5/\sqrt{50} \approx 0{,}919$ (v $\mathrm T$), $H = (0{,}919 - 1{,}30)/\mu_0 \approx -3{,}03 \cdot 10^5$ (v $\mathrm{A/m}$).
 4. Na čelni ploskvi, $z = L/2$: $B = 0{,}65 \cdot 10/\sqrt{125} \approx 0{,}581$ (v $\mathrm T$). Vrednost je na obeh straneh enaka, ker je normalna komponenta $\vec B$ zvezna.
 5. Tik pod ploskvijo je $H = (0{,}5814 - 1{,}30)/\mu_0 \approx -5{,}72 \cdot 10^5\,\mathrm{A/m}$, tik nad njo $0{,}5814/\mu_0 \approx 4{,}63 \cdot 10^5\,\mathrm{A/m}$. Skok je $M \approx 1{,}03 \cdot 10^6\,\mathrm{A/m}$.
@@ -422,15 +422,15 @@ Elektrostatika in magnetostatika imata sorodne enačbe, le da sta izvir in vrtin
 | potencial | $\varphi$ | $\vec A$ |
 | od daleč | $1/r^2$ | $1/r^3$ |
 
-Tretja vrstica velja za omejen vir: prvi neničelni člen električnega polja da skupni naboj, magnetnega pa dipol.
+Tretja vrstica velja za omejen vir: prvi člen električnega polja da skupni naboj, če ni nič, magnetnega pa dipol.
 
 **Reka in vrtinci.** Električno polje je kot voda, ki priteka iz izvirov in ponikne v požiralnikih. Magnetno polje je kot voda, ki jo mešajo vrteče se palice: nikjer je ne nastane več, okoli vsake palice pa kroži. Palica je vodnik, hitrost mešanja tok. Amperov zakon šteje palice znotraj poti.
 
-**Kje analogija odpove.** Električni in tokovni dipol imata od daleč polje enake oblike, v notranjosti pa ne. Med nabojema električnega dipola kaže polje *nasproti* dipolnemu momentu, sredi tokovne zanke pa *v smeri* momenta. Zato električno polarizirana krogla v sebi polje oslabi, magnet pa ga ima.
+**Kje analogija odpove.** Električni in tokovni dipol imata od daleč polje enake oblike, v notranjosti pa ne. Med nabojema električnega dipola kaže polje *nasproti* dipolnemu momentu, sredi tokovne zanke pa *v smeri* momenta. Zato v enakomerno polarizirani krogli njeno lastno polje $\vec E$ kaže nasproti polarizaciji, v namagneteni krogli pa $\vec B$ v smeri magnetizacije.
 
 ## Drugače: Uporaba v stroki
 
-**Geofizika in okolje.** Z magnetometri na čolnih, letalih in brezpilotnih letalnikih iščejo zakopane sode, cevi in neeksplodirana sredstva. Primer 2 pove, zakaj letijo nizko: dvakrat večja višina pomeni osemkrat šibkejši odklon.
+**Geofizika in okolje.** Z magnetometri na čolnih, letalih in brezpilotnih letalnikih iščejo zakopane sode, cevi in neeksplodirana sredstva. Primer 2 pove, zakaj letijo nizko: dvakrat večja razdalja od predmeta pomeni osemkrat šibkejši odklon.
 
 **Radijska tehnika.** Feritna palica v radijskem sprejemniku zbira magnetno polje vala. Pri podolgovatem elipsoidu z razmerjem osi $10 : 1$ je $N \approx 0{,}0203$. Ferit z $\mu_r = 125$ zato poveča polje v sebi za faktor $\dfrac{\mu_r}{1 + N(\mu_r - 1)} \approx 36$, ne za $125$. Dodajanje boljšega ferita kmalu ne pomaga več, daljša palica pa.
 
@@ -448,7 +448,7 @@ kjer je $\delta^3$ Diracova funkcija delta. Ta člen ni računska podrobnost: v 
 
 **Skalarni potencial in luknje.** V območju brez prostih tokov je $\nabla\times\vec H = 0$, vendar $\vec H = -\nabla\psi$ z enolično $\psi$ ne sledi, če območje ni enostavno povezano. Okoli dolgega vodnika je $\psi = -\dfrac{I\varphi}{2\pi}$, ki se po enem obhodu spremeni za $-I$.
 
-**Ali je $\vec A$ resničen?** V klasični fiziki silo na naboj določa $\vec B$. Integral $\oint\vec A\cdot\mathrm d\vec l$ pa je od umeritve neodvisen, saj je enak magnetnemu pretoku. V kvantni mehaniki ta pretok premakne interferenčne proge elektronov, čeprav gredo le skozi območje z $\vec B = 0$ (Aharonov-Bohmov pojav).
+**Ali je $\vec A$ resničen?** V klasični fiziki magnetno silo na naboj določa $\vec B$. Integral $\oint\vec A\cdot\mathrm d\vec l$ pa je od umeritve neodvisen, saj je enak magnetnemu pretoku. V kvantni mehaniki ta pretok premakne interferenčne proge elektronov, čeprav gredo le skozi območje z $\vec B = 0$ (Aharonov-Bohmov pojav).
 
 ## Preveri se
 
@@ -565,6 +565,7 @@ vrednost: sqrt(29350.0^2+1410.3^2+4545.5^2)/1000 | 29.733
 vrednost: 29.733*10^(-6)*(6371200)^3/10^(-7)/10^22 | 7.69
 vrednost: 29.733*(6371.2/6821.2)^3 | 24.23
 vrednost: 29.733*sqrt(1+3*sin(45.72*pi/180)^2) | 47.37
+vrednost: 29.733*sqrt(1+3*sin(18.40*pi/180)^2) | 33.89
 vrednost: atan(2*tan(45.72*pi/180))*180/pi | 64.0
 vrednost: 48.3/1.25664 | 38.44
 vrednost: 3*299/302*38.436 | 114.16

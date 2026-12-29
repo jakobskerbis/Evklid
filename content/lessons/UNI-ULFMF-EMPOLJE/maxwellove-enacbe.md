@@ -5,11 +5,11 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Leta 1856 sta Wilhelm Weber in Rudolf Kohlrausch razelektrila kondenzator skozi tuljavo ob magnetnici. Naboj sta določila dvakrat: iz sile med naelektrenima telesoma in iz odklona magnetnice. Iz razmerja obeh meritev sledi število z enoto hitrosti, približno $3{,}11 \cdot 10^8\,\mathrm{m/s}$. Hitrost svetlobe, ki jo je nekaj let prej z zobatim kolesom izmeril Fizeau, je bila približno $3{,}1 \cdot 10^8\,\mathrm{m/s}$.
+Wilhelm Weber in Rudolf Kohlrausch sta leta 1856 poročala o poskusu, v katerem sta razelektrila kondenzator skozi tuljavo ob magnetnici. Naboj sta določila dvakrat: iz električne sile in iz odklona magnetnice. Iz razmerja obeh meritev sledi število z enoto hitrosti, približno $3{,}11 \cdot 10^8\,\mathrm{m/s}$. Hitrost svetlobe, ki jo je leta 1849 z zobatim kolesom izmeril Fizeau, je bila približno $3{,}1 \cdot 10^8\,\mathrm{m/s}$.
 
 Kako lahko kondenzator in magnetnica povesta, kako hitro potuje svetloba? V njunem poskusu ni bilo ne žarka ne zrcala.
 
-Odgovor je Maxwell našel, ko je popravil neskladje v Amperovem zakonu. Popravek je en sam člen. Zaradi njega danes z radarjem merimo debelino ledenikov, s satelitov pa višino morja in vlago v zraku.
+Odgovor je našel Maxwell, ko je Amperov zakon dopolnil z enim samim členom. Brez njega zakon ni v skladu z ohranitvijo naboja, z njim pa enačbe napovejo valove. Z njimi danes merimo debelino ledenikov, s satelitov pa višino morja in vlago v zraku.
 
 ## Razlaga
 
@@ -44,13 +44,13 @@ Napako poiščemo z divergenco. Iz $\nabla\times\vec B = \mu_0\vec j$ sledi $\na
 
 $$\nabla\cdot\vec j = -\frac{\partial\varrho}{\partial t}$$
 
-kjer je $\varrho$ gostota naboja. Amperov zakon velja torej le, če se gostota naboja s časom ne spreminja. Na ploščah kondenzatorja se.
+kjer je $\varrho$ gostota naboja. Amperov zakon lahko torej velja le, če se gostota naboja s časom ne spreminja. Na ploščah kondenzatorja se.
 
 **Izpeljava popravka.** Gaussov zakon $\varrho = \varepsilon_0\nabla\cdot\vec E$ vstavimo v kontinuitetno enačbo:
 
 $$\nabla\cdot\left(\vec j + \varepsilon_0\frac{\partial\vec E}{\partial t}\right) = 0$$
 
-Izraz v oklepaju je brez divergence tudi takrat, ko se naboj kopiči. Maxwell ga je postavil na mesto $\vec j$.
+Izraz v oklepaju je brez divergence tudi takrat, ko se naboj kopiči. Postavimo ga na mesto $\vec j$.
 
 **Definicija.** $\vec j_D = \varepsilon_0\dfrac{\partial\vec E}{\partial t}$ je v praznem prostoru **gostota premikalnega toka**.
 
@@ -176,13 +176,13 @@ Pri $0 < \phi < 180^\circ$ se vektor na risbi vrti v nasprotni smeri urnega kaza
 
 ### Energija: Poyntingov izrek
 
-**Izrek.** V linearni snovi s časovno stalnima $\varepsilon$ in $\mu$ naj bo $w = \frac{1}{2}\vec E\cdot\vec D + \frac{1}{2}\vec H\cdot\vec B$ in $\vec S = \vec E\times\vec H$. Potem je
+**Izrek.** V mirujoči linearni snovi s časovno stalnima $\varepsilon$ in $\mu$, ki se odziva brez zakasnitve, naj bo $w = \frac{1}{2}\vec E\cdot\vec D + \frac{1}{2}\vec H\cdot\vec B$ in $\vec S = \vec E\times\vec H$. Potem je
 
 $$\frac{\partial w}{\partial t} + \nabla\cdot\vec S = -\vec j_{\mathrm{pr}}\cdot\vec E$$
 
 **Dokaz.** Za poljubni polji velja $\nabla\cdot(\vec E\times\vec H) = \vec H\cdot(\nabla\times\vec E) - \vec E\cdot(\nabla\times\vec H)$. Vstavimo enačbi z rotorjem: desna stran je $-\vec H\cdot\frac{\partial\vec B}{\partial t} - \vec E\cdot\frac{\partial\vec D}{\partial t} - \vec j_{\mathrm{pr}}\cdot\vec E$. Zaradi linearnosti sta prva dva člena skupaj $-\frac{\partial w}{\partial t}$. $\blacksquare$
 
-**Poyntingov vektor** $\vec S$ je gostota energijskega toka. Integral izreka po prostornini pove: moč, ki priteče skozi površino, je enaka prirastku energije polja in moči, ki jo polje oddaja prostim nabojem. V uporniku je slednja Joulova moč $\sigma E^2$ na prostornino.
+**Poyntingov vektor** $\vec S$ je gostota energijskega toka; v praznem prostoru je $\vec S = \frac{1}{\mu_0}\vec E\times\vec B$. Integral izreka po prostornini pove: moč, ki priteče skozi površino, je enaka prirastku energije polja in moči, ki jo polje oddaja prostim nabojem. V uporniku je slednja Joulova moč $\sigma E^2$ na prostornino.
 
 ### V prevodniku: vdorna globina
 
@@ -206,7 +206,7 @@ $$\delta = \sqrt{\frac{2}{\mu\sigma\omega}}$$
 Vrednosti veljajo za $\sigma^{-1} = 1{,}678 \cdot 10^{-8}\,\mathrm{\Omega\,m}$ (baker, $20\,^\circ\mathrm C$) in $\sigma = 4{,}29\,\mathrm{S/m}$ (praktična slanost $35$, $15\,^\circ\mathrm C$).
 
 :::premisli
-Zakaj se v slani vodi radijski signal s frekvenco nekaj megahercev izgubi že v nekaj decimetrih, v suhem ledu pa radar iste frekvence seže globoko, čeprav imata obe snovi pretežno iste molekule?
+Zakaj se v slani vodi radijski signal s frekvenco nekaj megahercev izgubi že v nekaj decimetrih, v mrzlem ledeniškem ledu pa radar iste frekvence seže globoko, čeprav imata obe snovi pretežno iste molekule?
 ---
 Odloča prevodnost. V morski vodi se ioni prosto gibljejo, polje jih poganja in energija vala preide v Joulovo toploto. V ledu so molekule in ioni vezani v mreži, prevodnost je za več redov velikosti manjša, zato je $\sigma \ll \omega\varepsilon$. Tam formula za $\delta$ dobrega prevodnika sploh ne velja; val potuje počasneje kot v zraku, slabi pa le počasi.
 :::
@@ -306,13 +306,13 @@ $H(s) = \dfrac{s}{2}\left(\sigma E + \varepsilon\dfrac{\partial E}{\partial t}\r
 6. Vstavimo $H(R)$: moč je $\pi R^2d\left(\sigma E^2 + \varepsilon E\dfrac{\partial E}{\partial t}\right)$. Prvi člen je Joulova moč v prostornini $\pi R^2d$, drugi pa $\dfrac{\mathrm d}{\mathrm dt}\left(\frac{1}{2}\varepsilon E^2\cdot\pi R^2d\right)$. To je Poyntingov izrek brez magnetne energije.
 7. V povprečju po nihaju drugi člen izgine. Vstopa $\frac{1}{2} \cdot 2{,}0 \cdot 22{,}62 \approx 22{,}6$ (v $\mathrm{mW}$) in vse se spremeni v toploto.
 8. (c) Največja električna energija je $\frac{1}{2}\varepsilon E_0^2\pi R^2d \approx 2{,}00 \cdot 10^{-10}\,\mathrm J$. Ker je $H \propto s$, je največja magnetna $\dfrac{\mu_0I_0^2d}{16\pi} \approx 8{,}4 \cdot 10^{-14}\,\mathrm J$, kjer je $I_0 = 25{,}9\,\mathrm{mA}$.
-9. Odgovor: skozi plašč priteka povprečno $22{,}6\,\mathrm{mW}$, kolikor znaša Joulova moč. Magnetna energija je približno $4 \cdot 10^{-4}$ električne, zato kvazistatični račun zadošča. Tipalo loči vlago po premikalnem toku, slanost po prevodnem.
+9. Odgovor: skozi plašč priteka povprečno $22{,}6\,\mathrm{mW}$, kolikor znaša Joulova moč. Magnetna energija je približno $4 \cdot 10^{-4}$ električne, zato kvazistatični račun zadošča. Vlaga vpliva predvsem na premikalni tok, slanost pa na prevodnega.
 
 ### Primer 4 – zdaj ti: zveza pod morjem
 
-Tipalo na morskem dnu, $100\,\mathrm m$ pod gladino, naj prejme radijski signal. Amplituda sme v vodi pasti na največ stotino vrednosti tik pod gladino. Kolikšna je najvišja dovoljena frekvenca? Vzemi $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 80$, $\mu = \mu_0$, in preveri, ali je voda pri tej frekvenci dober prevodnik.
+Tipalo na morskem dnu, $100\,\mathrm m$ pod gladino, naj prejme radijski signal. Amplituda sme v vodi pasti na največ stotino vrednosti tik pod gladino. Kolikšna je najvišja dovoljena frekvenca? Vzemi $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$, $\mu = \mu_0$, in preveri, ali je voda pri tej frekvenci dober prevodnik.
 
-**Podatki:** globina $h = 100\,\mathrm m$, dovoljeno razmerje amplitud $1/100$, $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 80$
+**Podatki:** globina $h = 100\,\mathrm m$, dovoljeno razmerje amplitud $1/100$, $\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$
 **Iščemo:** najvišja frekvenca $\nu$, razmerje $\omega\varepsilon/\sigma$
 
 :::formula
@@ -326,9 +326,9 @@ $\dfrac{E(h)}{E(0)} = \mathrm e^{-h/\delta}$, $\quad \nu = \dfrac{1}{\pi\mu_0\si
 3. Naprej sam: izračunaj frekvenco, nato preveri pogoj.
 
 :::premisli
-Amplituda radijskega vala sme v morski vodi ($\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 80$) na $100\,\mathrm m$ pasti na stotino. Kolikšna je najvišja frekvenca in ali je voda pri njej dober prevodnik?
+Amplituda radijskega vala sme v morski vodi ($\sigma = 4{,}29\,\mathrm{S/m}$, $\varepsilon_r = 74$) na $100\,\mathrm m$ pasti na stotino. Kolikšna je najvišja frekvenca in ali je voda pri njej dober prevodnik?
 ---
-Vdorna globina mora biti vsaj $21{,}71\,\mathrm m$. Iz $\nu = \dfrac{1}{\pi\mu_0\sigma\delta^2}$ sledi $\nu \approx 125\,\mathrm{Hz}$. Razmerje $\omega\varepsilon/\sigma$ je približno $1{,}3 \cdot 10^{-7}$, približek je odličen. Pri tako nizki frekvenci lahko prenesemo le zelo malo podatkov na sekundo, zato pod vodo za hitrejšo zvezo uporabljajo zvok ali kabel.
+Vdorna globina mora biti vsaj $21{,}71\,\mathrm m$. Iz $\nu = \dfrac{1}{\pi\mu_0\sigma\delta^2}$ sledi $\nu \approx 125\,\mathrm{Hz}$. Razmerje $\omega\varepsilon/\sigma$ je približno $1{,}2 \cdot 10^{-7}$, približek je odličen. Pri tako nizki frekvenci lahko prenesemo le zelo malo podatkov na sekundo, zato pod vodo za hitrejšo zvezo uporabljajo zvok ali kabel.
 :::
 
 ## Pogoste napake
@@ -379,8 +379,8 @@ Ravni val s frekvenco $10\,\mathrm{GHz}$ in povprečno gostoto energijskega toka
 
 1. (a) V prvem približku je baker idealen prevodnik, zato mora biti na površini $E = 0$: odbiti val ima nasprotni $\vec E$. Smer širjenja je obrnjena, zato imata $\vec H$ vpadnega in odbitega vala **isto** smer in se seštejeta v $2H_0$.
 2. Amplituda vpadnega vala: iz $\langle S\rangle = \frac{1}{2}Z_0H_0^2$ je $H_0 = \sqrt{2000/376{,}73} \approx 2{,}304$ (v $\mathrm{A/m}$). Na površini je $2H_0 \approx 4{,}61\,\mathrm{A/m}$; tangencialna $H$ je zvezna, zato velja to tudi v bakru tik pod površino.
-3. (b) V bakru je $H_y = 2H_0\,\mathrm e^{-z/\delta}\cos\left(\frac{z}{\delta} - \omega t\right)$. Premikalni tok zanemarimo in iz $\vec j = \nabla\times\vec H$ dobimo $j_x = -\partial H_y/\partial z$, torej
-   $$j_x = \frac{2\sqrt2H_0}{\delta}\,\mathrm e^{-z/\delta}\cos\left(\frac{z}{\delta} - \omega t - \frac{\pi}{4}\right)$$
+3. (b) V bakru je $H_y = 2H_0\,\mathrm e^{-z/\delta}\cos\left(\frac{z}{\delta} - \omega t\right)$. Premikalni tok zanemarimo in iz $\vec j = \nabla\times\vec H$ dobimo $j_x = -\partial H_y/\partial z$. Z amplitudo na površini $j_0 = \dfrac{2\sqrt2H_0}{\delta}$ je
+   $$j_x = j_0\,\mathrm e^{-z/\delta}\cos\left(\frac{z}{\delta} - \omega t - \frac{\pi}{4}\right)$$
 4. Povprečna Joulova moč na prostornino je $\dfrac{1}{2\sigma}\cdot\dfrac{8H_0^2}{\delta^2}\,\mathrm e^{-2z/\delta}$. Integral po globini da faktor $\delta/2$, zato je moč na ploščino $\dfrac{2H_0^2}{\sigma\delta} = 2R_sH_0^2$.
 5. Produkt $\pi\mu_0\nu$ je približno $3{,}948 \cdot 10^4$ (v osnovnih enotah). Vdorna globina: $\delta = \sqrt{1{,}678 \cdot 10^{-8}/(3{,}948 \cdot 10^4)} \approx 6{,}52 \cdot 10^{-7}$ (v metrih). Površinska upornost: $R_s = 1{,}678 \cdot 10^{-8}/(6{,}52 \cdot 10^{-7}) \approx 0{,}0257$ (v $\Omega$).
 6. Moč: $2 \cdot 0{,}02574 \cdot 2{,}304^2 \approx 0{,}273$ (v $\mathrm{W/m^2}$).
@@ -440,7 +440,7 @@ a) Zapiši Maxwellove enačbe v praznem prostoru z viri in iz njih izpelji konti
 
 $$\varrho_{\mathrm{pr}}(t) = \varrho_{\mathrm{pr}}(0)\,\mathrm e^{-\sigma t/\varepsilon}$$
 
-Za morsko vodo je $\varepsilon/\sigma \approx 1{,}7 \cdot 10^{-10}\,\mathrm s$. Pri kovinah bi račun dal čas okoli $10^{-19}\,\mathrm s$, ki pa nima pomena: krajši je od časa med trki elektronov, zato zveza $\vec j = \sigma\vec E$ s stalno $\sigma$ tam ne velja.
+Za morsko vodo je $\varepsilon/\sigma \approx 1{,}5 \cdot 10^{-10}\,\mathrm s$. Pri kovinah bi račun dal čas okoli $10^{-19}\,\mathrm s$, ki pa nima pomena: krajši je od časa med trki elektronov, zato zveza $\vec j = \sigma\vec E$ s stalno $\sigma$ tam ne velja.
 
 **Ali je Poyntingov vektor enoličen?** Izrek določa $\nabla\cdot\vec S$, zato bi lahko $\vec S$ prišteli rotor poljubnega polja. Pretok skozi *zaprto* ploskev se ne bi spremenil. Lokalno razlago podpira to, da je $\vec E\times\vec B/(\mu_0c^2)$ gostota gibalne količine polja.
 
@@ -515,6 +515,7 @@ H | velikost magnetne poljske jakosti | | A/m
 \vec j_{\mathrm{pr}} | gostota prostega toka | \vec j_{\mathrm{pr}} = \sigma\vec E | A/m^2
 j_D | gostota premikalnega toka | j_D = \varepsilon_0\frac{\partial E}{\partial t} | A/m^2
 j_x | gostota toka v kovini | | A/m^2
+j_0 | amplituda gostote toka na površini kovine | j_0 = \frac{2\sqrt2H_0}{\delta} | A/m^2
 \sigma_q | površinska gostota prostega naboja | | A\,s/m^2
 \vec K | gostota prostega površinskega toka | | A/m
 \hat n | enotska normala iz snovi 1 v snov 2 | | –
@@ -579,7 +580,7 @@ vrednost: 1.25664*10^(-6)*0.025884^2*0.005/(16*pi)*10^14 | 8.375
 vrednost: 8.375*10^(-14)/(2.0028*10^(-10))*10^4 | 4.182
 vrednost: 100/ln(100) | 21.715
 vrednost: 1/(pi*1.25664*10^(-6)*4.29*21.715^2) | 125.2
-vrednost: 2*pi*125.2*80*8.8542*10^(-12)/4.29*10^7 | 1.299
+vrednost: 2*pi*125.2*74*8.8542*10^(-12)/4.29*10^7 | 1.2015
 vrednost: sqrt(1.678*10^(-8)/(pi*50*1.25664*10^(-6)))*1000 | 9.220
 vrednost: sqrt(1.678*10^(-8)/(pi*10^10*1.25664*10^(-6)))*10^7 | 6.5195
 vrednost: sqrt(1/(pi*100*1.25664*10^(-6)*4.29)) | 24.30
@@ -594,7 +595,7 @@ vrednost: (100*pi*0.3/(2*2.99792*10^8))^2*10^14 | 2.4708
 vrednost: (2*pi*6.4*10^7*0.3/(2*2.99792*10^8))^2 | 0.04048
 vrednost: 2.99792/sqrt(3.17) | 1.6838
 vrednost: 1.6838*10^8*10*10^(-6)/2 | 841.9
-vrednost: 80*8.8542*10^(-12)/4.29*10^10 | 1.651
+vrednost: 74*8.8542*10^(-12)/4.29*10^10 | 1.527
 vrednost: 8.854*0.01*2 | 0.17708
 vrednost: exp(-2) | 0.1353
 vrednost: 9.2/sqrt(5000/50) | 0.92

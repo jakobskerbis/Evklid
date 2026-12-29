@@ -16,7 +16,7 @@ stanje: osnutek
   - $\vec m$ v $\mathrm{A\,m^2}$, polje pada kot $1/r^3$
   - navor $\vec m\times\vec B$, sila $\nabla(\vec m\cdot\vec B)$
 - Polje v snovi
-  - $\vec H = \vec B/\mu_0 - \vec M$, vir so prosti tokovi
+  - $\vec H = \vec B/\mu_0 - \vec M$, $\nabla\times\vec H = \vec j_{\mathrm{pr}}$
   - vezani tok po površini: $\vec M\times\hat n$
 - Meja dveh snovi
   - zvezna je normalna komponenta $\vec B$
