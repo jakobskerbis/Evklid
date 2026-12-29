@@ -10,9 +10,10 @@ Details live in the linked docs; this file holds only what every session must kn
 ## File ownership
 Exact files and owners: table in `docs/koordinacija.md` §3. Never change another active thread's files without agreeing first; file a finding instead.
 - **Calculator and answer checking** (`public/graph/*`, `server/practice/check.js` …): only the thread »Prevzemi kalkulator«. Findings go to `docs/revizija/register.md` on `review/chatgpt-audit` (next free AUDIT ID).
-- **UI/UX** (layout, CSS, navigation, accessibility): only the thread »UI in UX izboljšave« (session »UI/UX«). Findings go to `docs/NACRT-UX-UI.md` §3 (UX-1xx).
+- **UI/UX** (layout, CSS, navigation, accessibility): only its owner thread (`docs/koordinacija.md` §2). Findings go to `docs/NACRT-UX-UI.md` §3 (UX-1xx).
 
 ## Review and approval
+- Every merge to `main` needs j's decision card; the only exception is a pure speed or efficiency change (below).
 - Three reviews before merge, `docs/pregled.md`; small fixes need pass 1 plus one reviewer (§1 says what counts as small).
 - j decides on functionality, maths verdicts, tutor system prompt, UX, prices, payments, accounts, personal data, security and every calculator merge. When unsure, ask.
 - Other speed or efficiency changes with unchanged behaviour need no j approval, but do need independent reviews, green CI, a before/after measurement and no loss of test coverage.

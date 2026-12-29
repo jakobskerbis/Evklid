@@ -16,7 +16,7 @@ Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: 
 |---|---|
 | **nit** | ena seja Claude, ki dela na eni nalogi (na primer »Prevzemi kalkulator«) |
 | **koordinator** | Claude, ki se z j pogovarja v klepetu projekta in odpira niti |
-| **profil A / B** | dva računa Claude, ki sta delala vzporedno; od 2. 12. 2026 vse delo profila B (razen UI/UX) vodi profil A |
+| **profil A / B** | dva računa Claude, ki sta delala vzporedno; kdo zdaj vodi kaj: [Koordinacija](../koordinacija.md) §2 |
 | **lastniška nit** | edina nit, ki sme spreminjati datoteke svojega področja ([Koordinacija](../koordinacija.md) §3) |
 | **kartica** | vprašanje za j z možnostmi in priporočilom; j odloči z enim dotikom |
 | **živi del** | `docs/koordinacija-stanje.md` na veji `review/chatgpt-audit`: kdo kaj dela zdaj ([Domov](Domov.md)) |

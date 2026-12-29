@@ -20,7 +20,7 @@ Napoved iz 217 dokazov v `dokazi.md` (D001–D217, 29. 10.–29. 12. 2026). Šte
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
+   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni (B1a);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -73,7 +73,7 @@ Izrecna pravila z dokazi; velja novejše, prejšnja različica je v oklepaju. Kr
 - B14 Brez j se ne porabi noben denar. Plačane meritve skupaj največ 60 $ na mesec; vsaka ima trdo mejo (max_usd); poročilo navede klice in ceno (10. 11. D047; 26. 11. D156).
 - B15d Pomočniki (29. 12., »Najvec 2 subagenta na nit«, D215): največ 2 naenkrat na nit, tudi pri lekcijah. Prej: 2 zunaj lekcij (3. 11., B15), 1 (7. 12., B15a), brez omejitve (21. 12., B15b).
 - B15c Modeli (22. 12., »Opus za 3d in vsebine in preglede, sonnet za routine coding etc«; »Naj vse niti po defaultu uporabljajo sonnet 5.6 in opus 5.6 za 3d lekcije itd...«): privzeto Sonnet 5.6; Opus 5.6 za 3D, vsebino, matematiko in preglede. Lekcije ostanejo Opus ali Fable (B21).
-- B15 Brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo; pregledi samo v obsegu `docs/pregled.md`; testi samo za prizadete datoteke (7. 12. D206). Effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (D020, D042, D051). Model niti izbere j (D169, D199).
+- B15 Brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo; pregledi samo v obsegu `docs/pregled.md`; testi samo za prizadete datoteke; manj sporočil j (7. 12. D206). Effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (D020, D042, D051). Model niti izbere j (D169, D199).
 
 **Poziv inštruktorja**
 - B16 Sprememba poziva: 2 pregleda + j in meritev s tremi zagoni zlatega nabora pred in tremi po, ~12 $ (1. 12. D198, `docs/zlati-nabor.md`; prej en zagon in »primerjavo vidi, preden gre v produkcijo«, 21. 11. D086).

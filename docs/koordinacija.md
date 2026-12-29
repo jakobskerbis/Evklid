@@ -28,7 +28,7 @@ Najdbo v tujem področju pošlji lastniku: kalkulator in preverjanje v register 
 
 ## 2. Niti
 
-Profil je račun Claude, nit je seja. Od 2. 12. 2026 vodi profil A tudi delo profila B (j).
+Profil je račun Claude, nit je seja. Delo profila B je 2. 12. 2026 prevzel profil A (j); kar je j pozneje dal profilu B, je v tabeli.
 
 | Profil | Nit | Odgovornost |
 |---|---|---|
@@ -43,6 +43,7 @@ Profil je račun Claude, nit je seja. Od 2. 12. 2026 vodi profil A tudi delo pro
 | A | Kritično oceni prenovo v Evklid 2.0 | model znanja (stikala `EVKLID_PONAVLJANJE_NAPREJ`, `EVKLID_MOJE_NAPAKE`, `EVKLID_ZNANJE`) |
 | A | Dvigni celoten Evklid na 9,5 | 150 meril (`docs/kakovost/`), register revizije, živi del |
 | A | Preveri pripravljenost za zaprt pilot | `docs/pilot-pripravljenost.md`, začetek pilota |
+| B | Koordinator B | 3D svet, fakultetne lekcije, zvestoba matematičnega jedra (j, 8., 22. in 24. 12.) |
 | B | UI in UX izboljšave | videz, postavitev, telefon in iPad, dostopnost. Niti A »Izboljšaj Evklid na telefonu in tablici« (10. 12.) in »Izboljšaj UI/UX po celem Evklidu« (22. 12.) sta v živem delu najavili prevzem; **potrdi j** |
 
 Nova nit se vpiše sem s PR; ko konča, se vrstica izbriše.
@@ -90,7 +91,7 @@ uporabniške izkušnje, cen, plačil, računov, osebnih podatkov in varnosti. Ob
 Oblika in vsebina: skill `kako-odloca-j` §d. Kartica, ki čaka, je v živem delu (»Čaka j«); po odločitvi jo nit odstrani
 in odločitev zapiše v PR. Od j zahtevaj samo tisto, kar vidi samo on (Render, Stripe, prave naprave, zasebna poročila).
 
-## 6. Prednostni red (j, 1. 12. 2026)
+## 6. Prednostni red do pilota (j, 1. 12. 2026)
 
 1. varnost, izguba podatkov, kritične napake;
 2. ugotovitve P0 in P1;
