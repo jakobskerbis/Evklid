@@ -9,7 +9,7 @@ stanje: osnutek
 - Laurentova vrsta
   - tudi negativne potence, na kolobarju
   - orodje: geometrijska vrsta
-  - drug kolobar, druga vrsta
+  - drug kolobar, lahko druga vrsta
 - Vrste singularnosti
   - odpravljiva: $\frac{\sin z}{z}$
   - pol stopnje $m$: $\frac{\cos z}{z^2}$, $m = 2$

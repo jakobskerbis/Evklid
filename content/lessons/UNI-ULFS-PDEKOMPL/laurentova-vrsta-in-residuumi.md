@@ -11,7 +11,7 @@ Nariši graf $\frac{1}{1 + x^2}$: gladek hrib brez luknje, brez skoka, brez pola
 
 Na realni osi ga ne boš našel. Imenovalec $1 + z^2$ je nič pri $z = i$ in $z = -i$, ki sta od izhodišča oddaljena natanko $1$. Funkcija na realni osi čuti točki, ki na njej ne ležita.
 
-Ta pogled se bogato obrestuje. Ploščina pod $\frac{\cos x}{1 + x^2}$ je $\frac{\pi}{e}$, čeprav primitivne funkcije ne znamo zapisati z elementarnimi. Vso informacijo o njej nosi eno samo število pri točki $i$. Z istim orodjem izračunamo vzgon na krilo, tresenje stroja in širino spektralne črte.
+Ta pogled se bogato obrestuje. Integral funkcije $\frac{\cos x}{1 + x^2}$ po vsej realni osi je $\frac{\pi}{e}$, čeprav primitivne funkcije ne znamo zapisati z elementarnimi. Vso informacijo o njej nosi eno samo število pri točki $i$. Z istim orodjem izračunamo vzgon na krilo, tresenje stroja in ploščino spektralne črte.
 
 ## Razlaga
 
@@ -32,7 +32,7 @@ $$\oint_C f(z)\,dz = 0.$$
 
 **Izpeljava** (za zvezen $f'$). Z $f = u + iv$ je $f\,dz = (u\,dx - v\,dy) + i(v\,dx + u\,dy)$. Greenova formula da ploskovna integrala funkcij $-v_x - u_y$ in $u_x - v_y$. Obe sta po Cauchy-Riemannovih enačbah nič. $\square$
 
-Posledica: krivuljo smemo zvezno premikati in vrednost integrala se ne spremeni, dokler med premikanjem ne prečkamo točke, kjer $f$ ni holomorfna.
+Posledica: sklenjeno krivuljo smemo zvezno premikati in vrednost integrala se ne spremeni, dokler med premikanjem ne prečkamo točke, kjer $f$ ni holomorfna.
 
 *Hiter preizkus:* koliko je $\oint \frac{dz}{z - 3}$ po krožnici $|z| = 2$? ($0$: točka $3$ leži zunaj.)
 
@@ -50,7 +50,7 @@ Vzemimo $f(z) = \frac{1}{z(1 - z)}$ in $a = 0$. Slabi točki sta $0$ in $1$, zat
 $$f(z) = \frac1z + 1 + z + z^2 + \dots$$
 V zunanjem, $|z| > 1$, je $|z|$ prevelik, zato izpostavimo $-z$ in vzamemo $q = \frac1z$:
 $$f(z) = -\frac{1}{z^2}\cdot\frac{1}{1 - \frac1z} = -\frac{1}{z^2} - \frac{1}{z^3} - \dots$$
-Ista funkcija ima v različnih kolobarjih različni vrsti. Vedno povej, v katerem računaš.
+Ista funkcija ima tu v različnih kolobarjih različni vrsti. Vedno povej, v katerem računaš.
 
 :::risba skica
 opis: Kompleksna ravnina s točkama 0 in 1, kjer funkcija ni definirana. Skozi točko 1 gre krožnica s polmerom 1. V notranjem kolobarju med 0 in krožnico velja ena vrsta, zunaj krožnice druga.
@@ -198,7 +198,7 @@ $$I = \oint_{|z|=1}\frac{dz}{i\,(0{,}3z^2 + z + 0{,}3)}.$$
 
 ### Primer 3 (težji): tresenje stroja
 
-Stroj na vzmetenju se odziva po enačbi $\ddot x + 2\dot x + 5x = a(t)$ (enote SI). Podlaga ga naključno trese. Spektralna gostota pospeška podlage je v modelu za vse krožne frekvence $\omega \in \mathbb{R}$ konstantna, $S_0 = 4 \cdot 10^{-5}\,\mathrm{m^2/s^3}$. Srednji kvadrat odmika je
+Stroj na vzmetenju se odziva po enačbi $\ddot x + 2\dot x + 5x = a(t)$ (enote SI). Tu je $x$ odmik stroja glede na podlago, $a$ pa pospešek podlage, ki se naključno trese; predznak pospeška na $\sigma$ ne vpliva. Spektralna gostota pospeška podlage je v modelu za vse krožne frekvence $\omega \in \mathbb{R}$ konstantna, $S_0 = 4 \cdot 10^{-5}\,\mathrm{m^2/s^3}$. Srednji kvadrat odmika je
 $$\sigma^2 = S_0\int_{-\infty}^{\infty}\frac{d\omega}{(\omega^2 - 5)^2 + 4\omega^2}.$$
 Izračunaj efektivni odmik $\sigma$.
 
@@ -235,7 +235,7 @@ $I = 2\pi i\cdot\left(-\frac{i}{20}\right) = \frac{\pi}{10} \approx 0{,}314$. Mo
 
 ## Povzetek
 
-- **Laurentova vrsta** na kolobarju ima tudi negativne potence; v vsakem kolobarju je svoja.
+- **Laurentova vrsta** na kolobarju ima tudi negativne potence; v drugem kolobarju je lahko drugačna.
 - **Izolirana singularnost** je odpravljiva (brez glavnega dela), pol stopnje $m$ ali bistvena (neskončen glavni del).
 - **Residuum** je koeficient $c_{-1}$ v vrsti tik okoli singularnosti.
 - V polu prve stopnje $f = \frac pq$ z $q'(a) \ne 0$ je
@@ -322,17 +322,19 @@ Tudi uganka z začetka je na tej sliki. Vrsta za $\frac{1}{1 + z^2}$ okoli $0$ k
 
 **Fizika.** Lomni količnik in absorpcija snovi nista neodvisna: povezujeta ju integrala, izpeljana z residui (Kramers-Kronigovi zvezi). Pri dušenem nihalu lega pola odzivne funkcije pove lastno frekvenco in dušenje.
 
-**Strojništvo in regulacije.** Inverzna Laplaceova transformacija racionalne prenosne funkcije $H(s)$, pri kateri je stopnja imenovalca večja od stopnje števca, je vsota residuumov $H(s)e^{st}$. Vsak pol $s_k$ prispeva člen z $e^{s_k t}$. Če imajo vsi poli negativen realni del, odziv na sunek zamre.
+**Strojništvo in regulacije.** Inverzna Laplaceova transformacija racionalne prenosne funkcije $H(s)$, pri kateri je stopnja imenovalca večja od stopnje števca, je za $t > 0$ vsota residuumov $H(s)e^{st}$. Vsak pol $s_k$ prispeva člen z $e^{s_k t}$. Če imajo vsi poli negativen realni del, odziv na sunek zamre.
 
-**Energetika.** Pri lopaticah turbin je sila vzgona v ravninskem idealnem modelu odvisna le od residuuma, ne od podrobne oblike profila. Oblika vpliva posredno, ker določa cirkulacijo.
+**Energetika.** Pri osamljenem profilu lopatice vetrnice je sila vzgona v ravninskem idealnem modelu pri dani gostoti in hitrosti zraka odvisna le od cirkulacije, torej od residuuma, ne pa še od podrobnosti oblike. Oblika in vpadni kot vplivata posredno, prek cirkulacije.
 
-**Farmacija.** Pri jedrski magnetni resonanci je črta v modelu Lorentzova krivulja. Njena ploščina, ki pove relativno število jeder, je po izreku o residuih sorazmerna z višino in s širino.
+**Astrofizika.** Spektralna črta, ki jo razširijo trki med atomi, je v modelu Lorentzova krivulja. Njena ploščina je po izreku o residuih sorazmerna z višino in s širino.
+
+**Računalništvo.** Fibonaccijeva števila so koeficienti Taylorjeve vrste za $\frac{1}{1 - z - z^2}$ okoli $0$. Pol, ki je izhodišču najbližji, leži v $\frac{\sqrt5 - 1}{2} \approx 0{,}618$. Zato števila rastejo približno kot potence obratne vrednosti $1{,}618$. Tako ocenjujejo tudi rast števila korakov algoritma.
 
 ## Drugače: Bolj natančno
 
 **Jordanova lema.** Naj bo $\omega > 0$ in naj bo največja vrednost $|g|$ na polkrožnici s polmerom $M$ v zgornji polravnini enaka $\mu_M$, pri čemer $\mu_M \to 0$. Potem gre integral $g(z)e^{i\omega z}$ po polkrožnici proti $0$. Razlog: na $[0, \frac\pi2]$ je $\sin t \ge \frac{2t}{\pi}$, zato je
 $$\int_0^{\pi} e^{-\omega M\sin t}\,M\,dt \le \frac{\pi}{\omega}.$$
-Prispevek loka je največ $\frac{\pi\mu_M}{\omega}$. Zato pri eksponentni funkciji zadošča že $\deg Q \ge \deg P + 1$, integral pa takrat praviloma ne konvergira absolutno.
+Prispevek loka je največ $\frac{\pi\mu_M}{\omega}$. Zato pri eksponentni funkciji zadošča že $\deg Q \ge \deg P + 1$. Pri razliki stopenj natanko $1$ integral konvergira, a ne absolutno.
 
 **Pol prve stopnje na realni osi.** Integral v običajnem smislu ne obstaja, lahko pa obstaja glavna vrednost po Cauchyju. Pol obidemo z majhno polkrožnico. Pri obhodu nad polom, v smeri urnega kazalca, ta v limiti prispeva $-\pi i\operatorname{Res}(f, a)$, torej polovico celega kroga z negativnim predznakom. Tako dobimo $\int_{-\infty}^{\infty}\frac{\sin x}{x}\,dx = \pi$.
 
@@ -391,14 +393,14 @@ podnapis: Število ob točki je residuum.
 5. $e^{1/z}$
 > Pri drugi se ena ničla števca pokrajša, ostane pol prve stopnje. Kosinus in eksponentna funkcija v $0$ nista $0$, zato sta tam pola druge in tretje stopnje. $e^{1/z}$ ima neskončen glavni del.
 
-? Farmacevtka z jedrsko magnetno resonanco primerja snovi A in B. Ploščina črte je sorazmerna s številom jeder. Črti sta oblike $L(x) = \frac{h w^2}{x^2 + w^2}$, kjer je $x$ odmik frekvence v Hz. Pri A je $h = 10$ in $w = 1\,\mathrm{Hz}$, pri B $h = 5$ in $w = 3\,\mathrm{Hz}$. Katera snov prispeva več jeder?
-- A, ker ima dvakrat višjo črto.
+? Fizičarka z istim spektrometrom meri svetlobo istega atomskega prehoda iz dveh vzorcev plina, A in B. Plin lastne svetlobe skoraj ne absorbira, zato je ploščina črte sorazmerna s številom vzbujenih atomov. Črti sta oblike $L(x) = \frac{h w^2}{x^2 + w^2}$, kjer je $x$ odmik frekvence v GHz. Pri A je $h = 10$ in $w = 1\,\mathrm{GHz}$, pri B $h = 5$ in $w = 3\,\mathrm{GHz}$. V katerem vzorcu je vzbujenih atomov več?
+- V A, ker ima dvakrat višjo črto.
 ~ Višina ni ploščina. Črta B je trikrat širša.
-+ B, ker je ploščina $\pi h w$, torej $15\pi$ proti $10\pi$.
-- B, in sicer $4{,}5$-krat več, ker je ploščina sorazmerna s $h w^2$.
++ V B, ker je ploščina $\pi h w$, torej $15\pi$ proti $10\pi$.
+- V B, in sicer $4{,}5$-krat več, ker je ploščina sorazmerna s $h w^2$.
 ~ V števcu je res $w^2$, a residuum v $iw$ ima v imenovalcu $2iw$, zato se en $w$ pokrajša.
-- Enako, ker je integral po vsej osi vedno $\pi$.
-~ To velja le za $\frac{1}{1 + x^2}$, to je pri $h = w = 1$.
+- V obeh enako, ker je integral po vsej osi v vsakem primeru $\pi$.
+~ Vrednost $\pi$ poznaš od $\frac{1}{1 + x^2}$, kjer je $h = w = 1$. V splošnem je odvisna od produkta $hw$.
 > $\operatorname{Res}(L, iw) = \frac{hw^2}{2iw} = \frac{hw}{2i}$, zato je ploščina $2\pi i\cdot\frac{hw}{2i} = \pi h w$.
 
 <<RACUN
@@ -416,6 +418,8 @@ vrednost: 1000*sqrt(4*10^-5*pi/10) | 3.5
 vrednost: 1.2*10*150*20 | 36000
 integral: 1/(1+x^2)^2 | x | -oo | oo | pi/2
 vrednost: 3*e^(-2) | 0.406
+resi: 1-x-x^2=0 | x | (-1-sqrt(5))/2, (sqrt(5)-1)/2
+vrednost: 2/(sqrt(5)-1) | 1.618
 vrednost: pi/2*e^(-2) | 0.21
 integral: 5*9/(x^2+9) | x | -oo | oo | 15*pi
 >>
@@ -429,7 +433,7 @@ C_k | majhna krožnica okoli $a_k$
 \alpha, \beta | začetna in končna vrednost parametra
 t | parameter krivulje | | | v nalogi 3 časovni zamik v sekundah
 z' | odvod parametrizacije
-a | singularnost ali središče razvoja | | | v primeru 2 velika polos
+a | singularnost ali središče razvoja | | | v primeru 2 velika polos, v primeru 3 pospešek podlage
 a_k | posamezna singularnost
 r | polmer krožnice | | | v izreku notranji polmer, v primeru 2 oddaljenost od Sonca
 R | zunanji polmer kolobarja | | | v nalogi 1 polmer valja, v nalogi 3 avtokorelacija

@@ -287,7 +287,7 @@ Svetloba z valovno dolžino $\lambda = 600\,\mathrm{nm}$ (v zraku) pada iz stekl
 5. (b) $\cos\beta = \frac12\left(w + \frac1w\right)$. Pri $w = 2i$ je $\cos\beta = \frac12\left(2i - \frac{i}{2}\right) = \frac34 i$, pri $w = \frac{i}{2}$ pa $-\frac34 i$. Kontrola: $\frac{25}{16} - \frac{9}{16} = 1$.
 6. (c) Pri $\cos\beta = \frac34 i$ je $e^{iky\cos\beta} = e^{-\frac34 ky}$, kar pojema. Druga rešitev bi z oddaljenostjo rasla, zato jo zavržemo.
 7. Amplituda pade na $\frac1e$ pri $\frac34 k y = 1$: $y = \frac{4}{3k} = \frac{2\lambda}{3\pi}$.
-8. $y = \frac{2 \cdot 600}{3\pi} \approx 127\,\mathrm{nm}$. Odgovor: polje sega v zrak le okoli $127\,\mathrm{nm}$ daleč. Kompleksni »kot« je zapis valov, ki ob meji eksponentno pojemajo.
+8. $y = \frac{2 \cdot 600}{3\pi} \approx 127\,\mathrm{nm}$. Odgovor: amplituda polja v zraku pade na $\frac1e$ na razdalji okoli $127\,\mathrm{nm}$. Kompleksni »kot« je zapis valov, ki ob meji eksponentno pojemajo.
 
 ## Drugače: Na sliki
 
@@ -311,7 +311,7 @@ Funkcija $\bar z$ kvadratke ohrani kvadratne, a jih prezrcali. Smer vrtenja se o
 
 **Polarne koordinate.** Za $r > 0$ se enačbi glasita $r\,u_r = v_\theta$ in $u_\theta = -r\,v_r$. Z njima hitro preveriš $\operatorname{Ln} z$: $u = \ln r$, $v = \theta$.
 
-**Enačbi v eni točki brez dodatnega pogoja ne zadoščata.** Vzemimo $f(z) = \frac{z^5}{|z|^4}$ za $z \ne 0$ in $f(0) = 0$. Na realni osi je $f(x) = x$, na imaginarni $f(iy) = iy$. V $0$ je torej $u_x = v_y = 1$ in $u_y = v_x = 0$, enačbi veljata. Pri $h = |h|e^{i\theta}$ pa je $\frac{f(h)}{h} = e^{4i\theta}$. Na osi dobimo $1$, na diagonali $\theta = \frac\pi4$ pa $-1$. Odvoda v $0$ ni, ker parcialni odvodi tam niso zvezni.
+**Enačbi v eni točki brez dodatnega pogoja ne zadoščata.** Vzemimo $f(z) = \frac{z^5}{|z|^4}$ za $z \ne 0$ in $f(0) = 0$. Na realni osi je $f(x) = x$, na imaginarni $f(iy) = iy$. V $0$ je torej $u_x = v_y = 1$ in $u_y = v_x = 0$, enačbi veljata. Pri $h = |h|e^{i\theta}$ pa je $\frac{f(h)}{h} = e^{4i\theta}$. Na osi dobimo $1$, na diagonali $\theta = \frac\pi4$ pa $-1$. Limite kvocienta torej ni in $f$ v $0$ ni odvedljiva. Izreka o zadostnem pogoju to ne krši: parcialni odvodi v $0$ niso zvezni.
 
 **Moč holomorfnosti.** Funkcija, ki je na odprti množici enkrat kompleksno odvedljiva, ima tam odvode vseh redov in je v okolici vsake točke vsota svoje Taylorjeve vrste. V realnem to ne velja: $x|x|$ ima prvi odvod povsod, drugega v $0$ nima.
 
