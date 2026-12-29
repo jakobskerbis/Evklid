@@ -17,7 +17,7 @@ Ta pogled se bogato obrestuje. Integral funkcije $\frac{\cos x}{1 + x^2}$ po vse
 
 **1. Integral po krivulji.** Naj bo $C$ odsekoma gladka krivulja z zapisom $z(t)$, $\alpha \le t \le \beta$. Tedaj je
 $$\int_C f(z)\,dz = \int_\alpha^\beta f(z(t))\,z'(t)\,dt.$$
-Pri sklenjeni krivulji pišemo $\oint$. **Pozitivna** smer je tista, pri kateri je notranjost na levi, torej nasprotna urnemu kazalcu.
+Pri sklenjeni krivulji pišemo $\oint$. Sklenjena krivulja je **enostavna**, če same sebe ne seka. **Pozitivna** smer je tista, pri kateri je notranjost na levi, torej nasprotna urnemu kazalcu.
 
 Najpomembnejši integral je po krožnici $z = a + re^{it}$, $0 \le t \le 2\pi$, za celo število $n$. Ker je $z' = ire^{it}$, dobimo
 $$\oint (z - a)^n\,dz = i r^{n+1}\int_0^{2\pi} e^{i(n+1)t}\,dt.$$

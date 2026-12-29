@@ -74,7 +74,7 @@ SKICE.kvadratek = (root) => {
       return nic
         ? "V točki 0 enačbi veljata in odvod je 0, v okolici pa ne. Zato |z|² ni holomorfna niti v 0."
         : "Slika je sploščena v daljico na realni osi. Obe stranici padeta na isto premico, zato |z|² tu ni odvedljiva.";
-    if (nic) return "V točki 0 je odvod 0. Pravi kot med korakoma se podvoji v 180° in slika ni podobna kvadratu.";
+    if (nic) return "V točki 0 je odvod 0. Sliki korakov iz 0 imata nasprotni smeri (90° postane 180°), celota ni podobna kvadratu.";
     if (hypot(x, y) < 0.75) return "Blizu 0 je odvod majhen in kvadratek zanj ni dovolj droben: slika je vidno popačena.";
     return `Slika je skoraj kvadrat, zavrten za ${kotSt(abs(kot))}${kot < 0 ? " v smeri urnega kazalca" : ""} in raztegnjen približno s faktorjem ${st(dolzina, 2)}.`;
   };
