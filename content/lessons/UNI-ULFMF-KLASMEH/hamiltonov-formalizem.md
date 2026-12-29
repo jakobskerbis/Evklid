@@ -43,7 +43,7 @@ $$\dot p_j = -\frac{\partial H}{\partial q_j}$$
 
 **Izpeljava.** Zapišemo popolni diferencial $H$ po definiciji:
 
-$$\mathrm dH = \sum_j\left(\dot q_j\,\mathrm dp_j + p_j\,\mathrm d\dot q_j - \frac{\partial L}{\partial q_j}\,\mathrm dq_j - \frac{\partial L}{\partial\dot q_j}\,\mathrm d\dot q_j\right) - \frac{\partial L}{\partial t}\,\mathrm dt$$
+$$\begin{aligned}\mathrm dH = {}&\sum_j\left(\dot q_j\,\mathrm dp_j + p_j\,\mathrm d\dot q_j\right)\\ &- \sum_j\left(\frac{\partial L}{\partial q_j}\,\mathrm dq_j + \frac{\partial L}{\partial\dot q_j}\,\mathrm d\dot q_j\right) - \frac{\partial L}{\partial t}\,\mathrm dt\end{aligned}$$
 
 Drugi in četrti člen se uničita, ker je $p_j = \frac{\partial L}{\partial\dot q_j}$. To je smisel Legendrove transformacije. Zaradi Lagrangeovih enačb je $\frac{\partial L}{\partial q_j} = \dot p_j$ in ostane
 
@@ -130,7 +130,7 @@ Zadnja dva člena sta nič, ker sta notranja oklepaja nič, torej je nič tudi p
 
 Zgled je vrtilna količina $\boldsymbol\Gamma = \mathbf r \times \mathbf p$, za katero je $\{\Gamma_x, \Gamma_y\} = \Gamma_z$. Če se ohranjata dve komponenti, se ohranja tudi tretja. Novi oklepaj lahko da tudi le konstanto ali že znano količino.
 
-### Oblak stanj se ne stisne
+### Kaj se zgodi z oblakom stanj
 
 Opazujmo oblak točk faznega prostora: veliko protonov z nekoliko različnimi legami in impulzi.
 
@@ -144,9 +144,9 @@ opis: Interaktivna skica. Levo je fazna ravnina nihala z oblakom začetnih stanj
 
 **Dokaz.** Točke tečejo s hitrostjo $(\dot q_j, \dot p_j)$. Prostornina se spreminja za integral divergence tega toka po območju, divergenca pa je
 
-$$\sum_j\left(\frac{\partial\dot q_j}{\partial q_j} + \frac{\partial\dot p_j}{\partial p_j}\right) = \sum_j\left(\frac{\partial^2H}{\partial q_j\,\partial p_j} - \frac{\partial^2H}{\partial p_j\,\partial q_j}\right) = 0$$
+$$\sum_j\left(\frac{\partial\dot q_j}{\partial q_j} + \frac{\partial\dot p_j}{\partial p_j}\right) = \sum_j\left(\frac{\partial^2H}{\partial q_j\,\partial p_j} - \frac{\partial^2H}{\partial p_j\,\partial q_j}\right) = 0 \quad\blacksquare$$
 
-$\blacksquare$ Časovna odvisnost $H$ izreka ne pokvari, dušenje ga: sila $-\gamma p$ doda divergenco $-\gamma$ in oblak se krči.
+Časovna odvisnost $H$ izreka ne pokvari, dušenje ga: sila $-\gamma p$ doda divergenco $-\gamma$ in oblak se krči.
 
 :::risba skica
 opis: Dva lika v fazni ravnini, vodoravno lega x, navpično impulz p. Moder kvadrat s stranico 2 okoli izhodišča je oblak na začetku. Oranžen poševni paralelogram je isti oblak po prostem letu: zgornja stranica se je premaknila v desno, spodnja v levo. Osnovnica in višina sta ostali 2, zato je ploščina obakrat 4.
@@ -245,7 +245,7 @@ $H = \dfrac{p_x^2 + (p_y - eBx)^2}{2m}$
    $$H = \frac{p_x^2}{2m} + \tfrac{1}{2}m\omega_c^2(x - x_0)^2$$
 3. To je Hamiltonova funkcija harmoničnega nihala okoli $x_0$. Kroženje se je prevedlo na nihanje v eni smeri, $x_0$ je koordinata središča kroga.
 4. Kotna hitrost je $\omega_c = \dfrac{1{,}602 \cdot 10^{-19} \cdot 1{,}2}{1{,}6744 \cdot 10^{-27}} \approx 1{,}148 \cdot 10^8$ (v $\mathrm{s^{-1}}$), frekvenca $\nu = \omega_c/(2\pi) \approx 18{,}3\,\mathrm{MHz}$. V nerelativističnem približku od energije ni odvisna.
-5. Energija je $T = 11 \cdot 10^6 \cdot 1{,}602 \cdot 10^{-19} \approx 1{,}762 \cdot 10^{-12}$ (v $\mathrm{J}$). Amplituda nihanja je polmer tira: $R = \dfrac{\sqrt{2mT}}{\lvert e\rvert B} = \dfrac{\sqrt{2 \cdot 1{,}6744 \cdot 10^{-27} \cdot 1{,}762 \cdot 10^{-12}}}{1{,}602 \cdot 10^{-19} \cdot 1{,}2} \approx 0{,}40\,\mathrm{m}$.
+5. Energija je $T = 11 \cdot 10^6 \cdot 1{,}602 \cdot 10^{-19} \approx 1{,}762 \cdot 10^{-12}$ (v $\mathrm{J}$), zato je $mv = \sqrt{2mT} \approx 7{,}68 \cdot 10^{-20}$ (v $\mathrm{kg\,m/s}$). Amplituda nihanja je polmer tira: $R = \dfrac{mv}{\lvert e\rvert B} = \dfrac{7{,}68 \cdot 10^{-20}}{1{,}602 \cdot 10^{-19} \cdot 1{,}2} \approx 0{,}40\,\mathrm{m}$.
 6. Preizkus privzetka: hitrost je približno $0{,}15$ svetlobne, relativistični popravek polmera je pod enim odstotkom, frekvenca pri končni energiji pa je manjša za približno $1{,}2\,\%$.
 7. Odgovor: ioni krožijo s frekvenco $18{,}3\,\mathrm{MHz}$, končni polmer je $0{,}40\,\mathrm{m}$. Magnetno polje energije ne poveča; to naredi izmenična napetost, usklajena s kroženjem.
 
@@ -274,7 +274,7 @@ $\{q, p\}$ po $Q, P$ enak $1$; $\quad p = \dfrac{\partial F}{\partial q}$, $\qua
    $$K = \omega P$$
 6. $Q$ je ciklična: $P = E/\omega$ je stalen, $\dot Q = \frac{\partial K}{\partial P} = \omega$. Rešitev je $q = \sqrt{\frac{2E}{m\omega^2}}\sin(\omega t + Q_0)$. Diferencialne enačbe drugega reda nismo reševali.
 7. (d) $\omega = 2\pi \cdot 1{,}50 \cdot 10^5 \approx 9{,}425 \cdot 10^5$ (v $\mathrm{s^{-1}}$), $E = 1{,}381 \cdot 10^{-23} \cdot 300 \approx 4{,}14 \cdot 10^{-21}$ (v $\mathrm{J}$).
-8. Amplituda: $q_m = \sqrt{\dfrac{2 \cdot 4{,}143 \cdot 10^{-21}}{3{,}24 \cdot 10^{-25}}}\Big/(9{,}425 \cdot 10^5) \approx 1{,}7 \cdot 10^{-4}$ (v metrih).
+8. Največja hitrost je $\sqrt{\dfrac{2E}{m}} = \sqrt{\dfrac{2 \cdot 4{,}143 \cdot 10^{-21}}{3{,}24 \cdot 10^{-25}}} \approx 160$ (v $\mathrm{m/s}$), amplituda pa $q_m = \dfrac{160}{9{,}425 \cdot 10^5} \approx 1{,}7 \cdot 10^{-4}$ (v metrih).
 9. Trajektorija je elipsa s polosema $q_m$ in $p_m = m\omega q_m$, njena ploščina je $S_f = \pi q_mp_m = 2\pi E/\omega = 2\pi P$. Številsko: $2\pi \cdot 4{,}143 \cdot 10^{-21}/(9{,}425 \cdot 10^5) \approx 2{,}76 \cdot 10^{-26}$ (v $\mathrm{J\,s}$).
 10. Odgovor: ion niha z amplitudo $0{,}17\,\mathrm{mm}$. Obkrožena ploščina je približno $4{,}2 \cdot 10^7$-krat večja od Planckove konstante, zato klasični opis tu zadošča.
 
@@ -551,11 +551,13 @@ vrednost: acosh(2)/(100*pi) | 0.004192
 vrednost: 0.0001*(100*pi)^2*0.0075 | 0.07402
 vrednost: 1.602*1.2/1.6744 | 1.1481
 vrednost: 1.602*1.2*10^8/1.6744/(2*pi)/10^6 | 18.273
+vrednost: sqrt(2*1.6744*1.762*10) | 7.6815
 vrednost: sqrt(2*1.6744*1.7622*0.1)/(1.602*1.2) | 0.39960
 odvod: m*w*q^2*cot(Q)/2 | q | m*w*q*cot(Q)
 odvod: m*w*q^2*cot(Q)/2 | Q | -m*w*q^2/(2*sin(Q)^2)
 vrednost: 2*pi*0.15 | 0.94248
 vrednost: 1.381*300/100 | 4.143
+vrednost: sqrt(2*4.143*10^4/3.24) | 159.92
 vrednost: sqrt(2*4.143/3.24)/0.9425 | 1.6967
 vrednost: 2*pi*4.143/0.9425 | 27.62
 vrednost: 2.762*10/6.626 | 4.168

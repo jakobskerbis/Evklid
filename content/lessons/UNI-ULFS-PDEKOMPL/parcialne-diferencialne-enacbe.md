@@ -225,7 +225,7 @@ $p = G(x + ct)$, $\quad v = v_0 - \dfrac{G(x + ct)}{\rho c}$
 2. Os $x$ naj teče od jezera ($x = 0$) do ventila ($x = L$). Po zaprtju se motnja širi proti jezeru, zato je $p = G(x + ct)$. Iz $\rho v_t = -G'$ dobimo zvezo v formuli.
 3. Ob zaprtem ventilu je $v = 0$, torej $\Delta p = \rho cv_0 = 1000 \cdot 1000 \cdot 2{,}5 = 2{,}5 \cdot 10^6$ (v $\mathrm{Pa}$).
 4. Ob jezeru je tlak stalen, $p = 0$. Odbiti val je zato $F_1 = -\Delta p$. Ob ventil se vrne po poti $2L$: $t_o = 2 \cdot 600/1000 = 1{,}2\,\mathrm{s}$.
-5. Odgovor: tlak naraste za $2{,}5\,\mathrm{MPa}$ ($25$ barov), razbremenitev pride po $1{,}2\,\mathrm{s}$. Če ventil zapiramo dlje kot $1{,}2\,\mathrm{s}$, odboj doseže ventil, preden je zaprt, in največji skok je manjši.
+5. Odgovor: tlak naraste za $2{,}5\,\mathrm{MPa}$ ($25$ barov), razbremenitev pride po $1{,}2\,\mathrm{s}$. Če pretok zmanjšujemo enakomerno in dlje kot $1{,}2\,\mathrm{s}$, odboj doseže ventil, preden je zaprt, in največji skok je manjši.
 
 ### Primer 3 (izpitna raven): glinena pregrada pod odlagališčem
 

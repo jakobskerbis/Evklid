@@ -104,7 +104,7 @@ SKICE.profil = (root) => {
     };
     const krog = ([x, y]) => `<circle class="vogal" cx="${r1(X(x))}" cy="${r1(Y(y))}" r="8"/>`;
     let a = "";
-    for (const y of [-1, 0, 1]) a += `<path class="mr" d="M${L} ${r1(Y(y))}H${W - D}"/>` + T(L - 7, Y(y) + 4.5, st(y, 0), "de mu");
+    for (const y of [-1, 0, 1]) a += `<path class="mr" d="M${L} ${r1(Y(y))}H${W - D}"/>` + T(L - 11, Y(y) + 4.5, st(y, 0), "de mu");
     a += T(X(0), Y(-1) + 19, "0", "sr mu") + T(X(1), Y(-1) + 19, "1", "sr mu") + T(X(0.5), Y(-1) + 19, "lega x/L", "sr mu");
     for (const x of [0, 1]) a += `<path class="konec" d="M${r1(X(x))} ${prost ? r1(Y(1)) + "V" + r1(Y(-1)) : r1(Y(0) - 6) + "v12"}"/>`;
     // Pri u_x = 0 je nagnjen konec tudi vogal: v sodi razširitvi se profil tam lomi.
@@ -265,7 +265,7 @@ SKICE.profil = (root) => {
   });
 
   // Risanje: poteg ob krivulji ali v vodoravni smeri jo vleče za prstom; navpičen poteg drugod po sliki pomika stran.
-  // Vsaka poteza je nov profil: od njenih krajišč gre premica do ničle na koncih, zato je profil zvezen.
+  // Vsaka poteza je nov profil. Od njenih krajišč gre premica do ničle na koncih, pri u_x = 0 pa vodoravno do konca.
   let prejsnja = null;
   let poteza = null; // [prvi, zadnji] narisani indeks
   const tocka = (svg, e) => {
@@ -282,8 +282,8 @@ SKICE.profil = (root) => {
       risba[i] = min(1, max(-1, y));
     }
     const [p, z] = (poteza = poteza ? [min(poteza[0], i1), max(poteza[1], i2)] : [i1, i2]);
-    for (let i = 0; i < p; i++) risba[i] = (risba[p] * i) / p;
-    for (let i = z + 1; i <= M; i++) risba[i] = (risba[z] * (M - i)) / (M - z);
+    for (let i = 0; i < p; i++) risba[i] = prost ? risba[p] : (risba[p] * i) / p;
+    for (let i = z + 1; i <= M; i++) risba[i] = prost ? risba[z] : (risba[z] * (M - i)) / (M - z);
     ime = "";
     pripravi();
     slika();

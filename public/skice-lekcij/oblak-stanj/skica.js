@@ -10,39 +10,58 @@ const DT = 0.01;
 const KORAKOV = round((NIHAJEV * NIHAJ) / DT);
 const KORAKOV_NIHAJA = KORAKOV / NIHAJEV;
 const HITROST = 1.6; // enot časa v sekundi prikaza
-const NAJVEC = 0.04; // večja razdalja med sosednjima točkama roba dobi vmesne točke
+const TOCK = 360; // točk na začetnem robu
+const NAJVEC = 0.04; // med sosednji točki roba, ki sta bolj narazen, vrinemo novo; pri tej vrednosti ploščina kaže 0,503 v vsaki legi
 const OKROGEL = 1.25; // obseg oblaka, deljen z obsegom kroga z isto ploščino; do sem mu rečemo skoraj okrogel
 
 const st = (v, d) => v.toLocaleString("sl-SI", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "−");
-const r1 = (v) => +v.toFixed(1);
+const r1 = (v) => round(v * 10) / 10;
 const T = (x, y, s, k = "") => `<text x="${r1(x)}" y="${r1(y)}" class="${k}">${s}</text>`;
 
 /** Verletov korak: brez dušenja je simplektičen, z njim zmanjša ploščino natanko za e^(−γ dt). */
 const premakni = (q, k, dus, dt = DT) => {
   const d = dus ? exp((-GAMA * dt) / 2) : 1;
   let [a, b] = q;
+  let s = sin(a);
   for (let i = 0; i < k; i++) {
-    b = b * d - (dt / 2) * sin(a);
+    b = b * d - (dt / 2) * s;
     a += dt * b;
-    b = (b - (dt / 2) * sin(a)) * d;
+    s = sin(a);
+    b = (b - (dt / 2) * s) * d;
   }
   q[0] = a;
   q[1] = b;
   return q;
 };
-const naRobu = (c, f) => [c[0] + R * cos(f), c[1] + R * sin(f), f];
-const krog = (c, n) => Array.from({ length: n }, (_, i) => naRobu(c, (2 * PI * i) / n));
-/** Med razmaknjeni točki roba vrine nove, izračunane od začetka: rob ostane gladek, ploščina točna. */
-const zgosti = (P, c, k, dus) => {
+// Točka roba: kot, impulz in parameter f, to je smer od središča na začetnem krogu.
+const krog = (c, n) =>
+  Array.from({ length: n }, (_, i) => {
+    const f = (2 * PI * i) / n;
+    return [c[0] + R * cos(f), c[1] + R * sin(f), f];
+  });
+/** Nova točka na sredi med i in i + 1: kubični polinom v f skozi štiri sosednje točke. Ploščina ostane točna na 0,0003. */
+const vmesna = (P, i) => {
+  const S = [i - 1, i, i + 1, i + 2].map((j) => {
+    const q = P[(j + P.length) % P.length];
+    return [q[0], q[1], q[2] + 2 * PI * floor(j / P.length)];
+  });
+  const f = (S[1][2] + S[2][2]) / 2;
+  const N = [0, 0, f];
+  for (const q of S) {
+    let u = 1;
+    for (const r of S) if (r !== q) u *= (f - r[2]) / (q[2] - r[2]);
+    N[0] += u * q[0];
+    N[1] += u * q[1];
+  }
+  return N;
+};
+/** Rob se razteza, zato mu sproti dodajamo točke. Kliči na nekaj korakov: vsakič dobi vsaka vrzel le eno. */
+const zgosti = (P) => {
   const N = [];
   P.forEach((q, i) => {
     N.push(q);
     const r = P[(i + 1) % P.length];
-    const d = hypot(q[0] - r[0], q[1] - r[1]);
-    if (d <= NAJVEC) return;
-    const f2 = i + 1 < P.length ? r[2] : 2 * PI;
-    const m = min(20, ceil(d / NAJVEC));
-    for (let j = 1; j < m; j++) N.push(premakni(naRobu(c, q[2] + ((f2 - q[2]) * j) / m), k, dus));
+    if (hypot(q[0] - r[0], q[1] - r[1]) > NAJVEC) N.push(vmesna(P, i));
   });
   return N;
 };
@@ -99,7 +118,7 @@ SKICE.nihalo = (root) => {
   const naZacetek = () => {
     const c = sredisce();
     k = 0;
-    rob = krog(c, 480);
+    rob = krog(c, TOCK);
     pike = [[...c], ...[0, 1, 2, 3, 4, 5].flatMap((i) => [0.45, 0.88].map((f, j) => [c[0] + f * R * cos((i + j / 2) * (PI / 3)), c[1] + f * R * sin((i + j / 2) * (PI / 3))]))];
   };
   const naprej = (n) => {
@@ -109,15 +128,18 @@ SKICE.nihalo = (root) => {
       for (const q of pike) premakni(q, d, dus);
       k += d;
       i += d;
-      rob = zgosti(rob, sredisce(), k, dus);
+      rob = zgosti(rob);
     }
   };
 
+  // Širini slik shranimo: branje med animacijo bi ob vsaki sliki sprožilo nov izračun postavitve strani.
+  let sir = [0, 0];
   const mera = () => {
-    const W = svgF.clientWidth;
+    const W = sir[0];
     return { W, e: min(40, (W - 44) / (2 * PI)), x0: W / 2 + 14 };
   };
-  const faza = (P, Q) => {
+  /** Osi in tiri: odvisni so le od širine, zato jih med gibanjem ne rišemo znova. */
+  const ozadje = () => {
     const { W, e, x0 } = mera();
     const X = (t) => x0 + e * t;
     const Y = (p) => YS - e * p;
@@ -139,7 +161,17 @@ SKICE.nihalo = (root) => {
       }
       a += `<path class="${E === 1 ? "sep" : "tir"}" d="${zg}${sp}"/>`;
     }
-    a += `<g class="odg"><circle class="start" cx="${r1(X(kot / ST))}" cy="${r1(Y(imp))}" r="${r1(R * e)}"/>`;
+    svgF.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    g("ozadje").innerHTML = a;
+  };
+  const faza = (vse, Q) => {
+    const { e, x0 } = mera();
+    const X = (t) => x0 + e * t;
+    const Y = (p) => YS - e * p;
+    // Za sliko zadošča točka na približno dva piksla, za ploščino jih štejemo vse.
+    let z = vse[0];
+    const P = vse.filter((q, i) => (i && hypot(q[0] - z[0], q[1] - z[1]) < 0.05 ? false : (z = q)));
+    let a = `<g class="odg"><circle class="start" cx="${r1(X(kot / ST))}" cy="${r1(Y(imp))}" r="${r1(R * e)}"/>`;
     // Fazna ravnina je po kotu zavita: vsak pas širine 2π narišemo na isto mesto.
     let od = Infinity;
     let doo = -Infinity;
@@ -164,14 +196,13 @@ SKICE.nihalo = (root) => {
     }
     a += `<path class="rob" d="${d}"/></g>`;
     for (const q of Q) a += `<circle class="pika" cx="${r1(X(q[0] - floor((q[0] + PI) / NIHAJ) * NIHAJ))}" cy="${r1(Y(q[1]))}" r="1.8"/>`;
-    svgF.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svgF.setAttribute("aria-label", `Fazna ravnina nihala s separatriso. Oblak je na začetku pri kotu ${kot} stopinj in impulzu ${st(imp, 1)}.`);
     g("faza").innerHTML = a;
     rocaj.setAttribute("transform", `translate(${r1(X(kot / ST))} ${r1(Y(imp))})`);
     rocaj.querySelector(".telo").setAttribute("r", r1(R * e));
   };
   const nihala = (Q) => {
-    const W = svgN.clientWidth;
+    const W = sir[1];
     const c = W / 2;
     const l = 112;
     let a = `<path class="os2" d="M${c} ${YS + 16}V${YS + 16 + l + 22}"/>`;
@@ -199,7 +230,7 @@ SKICE.nihalo = (root) => {
     m("a0", st(PI * R * R, 3));
     m("a", napoved ? "0,503" : st(z.a, 3));
     m("rob", st(zdaj.o / (2 * PI * R), 1));
-    if (!svgF.clientWidth) return;
+    if (!sir[0]) return;
     faza(napoved ? zaTisk : rob, pike);
     nihala(pike);
   };
@@ -273,7 +304,7 @@ SKICE.nihalo = (root) => {
   };
   const prestavi = (t, p) => {
     const a = min(150, max(-150, round(t)));
-    const b = min(2.4, max(-2.4, round(p * 10) / 10));
+    const b = min(2.5, max(-2.5, round(p * 10) / 10));
     if (a === kot && b === imp && !k) return;
     const tekel = anim || pavza || k;
     ustavi();
@@ -355,15 +386,16 @@ SKICE.nihalo = (root) => {
   });
   for (const d of ["pointerup", "pointercancel"]) svgF.addEventListener(d, () => (vlece = null));
 
+  const izmeri = () => {
+    const w = [svgF.clientWidth, svgN.clientWidth];
+    if (!w[0] || (w[0] === sir[0] && w[1] === sir[1])) return false;
+    sir = w;
+    ozadje();
+    return true;
+  };
   naZacetek();
+  izmeri();
   slika();
   povej();
-  let sir = 0;
-  new ResizeObserver(() => {
-    const w = svgF.clientWidth;
-    if (w && w !== sir) {
-      sir = w;
-      slika();
-    }
-  }).observe(el.querySelector(".oder"));
+  new ResizeObserver(() => izmeri() && slika()).observe(el.querySelector(".oder"));
 };
