@@ -1,0 +1,35 @@
+# Briefs for university lessons (coordinator B)
+
+English on purpose (read by agents). Shared rules, then one section per role. The worktree and lesson ids are in the prompt.
+
+## All roles
+- The worktree is shared: touch only your lessons and their sketch packages; re-read a file before every edit. No commit, push or sub-agents.
+- Quality at least that of the existing lessons (compare with `UNI-ULFKKT-KI1/viskoznost-in-reynoldsovo-stevilo`, `UNI-ULFKKT-FIZ/prvi-zakon-termodinamike`): worked examples, 3 exam tasks, 5 questions, 3 »premisli«, figures, mind map, sketch. Examples come from the professions of the programmes that have the topic (`node scripts/vsebina/fakultetne-lekcije.js --json`, `programIds`).
+- True statements only: state the conditions; no »vedno«, »samo«, »mora«, »večina« unless strictly true. Recheck every assumption, not only the arithmetic.
+- Constants and material data from a real source (a venv with iapws, CoolProp, cantera, chemicals; otherwise WebSearch), never from memory; mind the physical state and the temperature.
+- In `:::simboli` never write `|` inside a formula (use \lvert \rvert). Decimal numbers in a list are separated by semicolons, also in mind maps.
+- Checks: `node scripts/vsebina/check-lesson.js -q <files>`, `node scripts/vsebina/check-gradivo.js -q <mind maps>`, `node --test test/skripte/mat-zapis.test.js test/vsebina/skice.test.js`. Layout: ALWAYS `node scripts/vsebina/preveri-videz-lekcij.cjs --samo <id> [...]`; without `--samo` it runs all lessons.
+- Put `flock /tmp/evklid-brskalnik.lock` before every browser or layout command.
+
+## Write
+Run `node scripts/vsebina/lesson-brief.js <ids>` and follow it. Phone first: long calculations on their own line, tables of at most 3 narrow columns. A »premisli« question must make sense when read alone (oral practice uses it). Reply: at most 3 lines per lesson plus the best sketch idea.
+
+## Truth check
+You did not write the lesson. Recompute every worked example, exam task, quiz key and distractor independently; test every general claim for a counterexample or a missing condition; verify each constant against a source. Fix faults as you find them. Reply: faults found and fixed, constants without a source.
+
+## Sketch
+One package per lesson in `public/skice-lekcij/<name>/` (pattern: `public/skice-lekcij/drsece-okno/`). The student changes something and sees the idea of the lesson; the text asks for a prediction first and says what to try and notice. Numbers agree with the lesson.
+- Touch: `touchstart` handler with preventDefault (non-passive), otherwise the page scroll cuts off the drag. Do not redraw the handle on `pointerdown` or during a drag.
+- Check with real touch at 360 px and mouse at 1280 px, light and dark, keyboard, targets of at least 40 px, no covered labels. Regenerate `tisk.html` with `scripts/**/skice-tisk.cjs`.
+
+## Review
+Run `node scripts/vsebina/lesson-brief.js --review <ids>`. Check method, level, missing definitions, notation, sketch against text. After the truth check only spot-check numbers. Say whether each lesson is at least as good as the existing ones.
+
+## Student reading
+Run `node scripts/vsebina/lesson-brief.js --read <ids>` and follow it exactly. Try the sketch as a student at 360 px. Never change numbers or quiz keys: report them as `DVOM:`. Reply: at most 4 lines per lesson.
+
+## Lean
+One file per lesson in `lean/Evklid/Lekcije/`, pattern: the finished files in `UNI_ULFKKT_STATVAR` and `UNI_ULFKKT_NUMVAR`. Prove the lesson's theorems, examples, exam tasks and numeric quiz answers; every theorem has a `trditev:` docstring that says exactly what is proved. No `sorry`, no new axioms (`#print axioms`), no warnings. Take the lesson sha256 for the header last. Name what is not in Lean.
+
+## Lean fidelity review and attack
+Fidelity: does each Lean statement say what the lesson says (hypotheses, units, rounding)? Attack: try to show that a statement is vacuous, trivially true through its definitions, or weaker than its docstring. Fix the Lean file; never edit the lesson, report it.

@@ -108,7 +108,7 @@ Claudovih omejitvah porabe.
 | Navodilo | Od | Vir |
 |---|---|---|
 | Privzeto Sonnet 5.6; Opus 5.6 za 3D, lekcije in drugo vsebino, matematiko in preglede. Modeli, ki jih kliče aplikacija, se s tem ne spremenijo | 22. 12. 2026 | B15c |
-| Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 programih (piše jih samo koordinator B); raven vsaj kot sedanje, dokazi Lean in skice sproti, primeri iz stroke študentov | 24. 12. 2026 | živi del |
+| Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 programih (piše jih samo koordinator B); raven vsaj kot sedanje, dokazi Lean in skice sproti, primeri iz stroke študentov | 24. 12. 2026 | [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
 | Največ 2 pomočnika (agenta) naenkrat na nit | 29. 12. 2026 | B15d |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37 |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |

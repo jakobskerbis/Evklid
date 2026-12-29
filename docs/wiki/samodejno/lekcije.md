@@ -2,7 +2,7 @@
 
 > Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
-Lekcij: **800** v 138 poteh. Oblika lekcije: [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md); preverjanje: `node scripts/vsebina/check-lesson.js -q <datoteke>`. Lekcije pišeta in pregledujeta samo Opus ali Fable.
+Lekcij: **808** v 140 poteh. Oblika lekcije: [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md); preverjanje: `node scripts/vsebina/check-lesson.js -q <datoteke>`. Lekcije pišeta in pregledujeta samo Opus ali Fable.
 
 ## Po predmetih
 
@@ -13,7 +13,7 @@ Lekcij: **800** v 138 poteh. Oblika lekcije: [content/lessons/README.md](https:/
 | Kemija | 90 |
 | Matematika | 208 |
 | Naravoslovje | 34 |
-| Fakultete | 271 |
+| Fakultete | 279 |
 
 ## Šola (OŠ, SŠ, tekmovanja)
 
@@ -56,4 +56,4 @@ Oznaka poti: predmet, stopnja (OS = osnovna šola, SS = srednja šola, TEK = tek
 | NAR-OS-6 | 17 |
 | NAR-OS-7 | 17 |
 
-Fakultetne poti (`UNI-*`, 271 lekcij) so naštete v mapi [content/lessons](https://github.com/jakobskerbis/Evklid/tree/main/content/lessons).
+Fakultetne poti (`UNI-*`, 279 lekcij) so naštete v mapi [content/lessons](https://github.com/jakobskerbis/Evklid/tree/main/content/lessons).
