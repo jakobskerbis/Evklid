@@ -19,7 +19,7 @@ Dve dejstvi že poznaš. Pri **fotoefektu** svetloba energijo oddaja v obrokih $
 
 Kako gre to dvoje skupaj, pokaže poskus z zelo šibkim curkom elektronov, v katerem je v napravi hkrati večinoma največ en elektron. Izvedli so ga v Bologni v 70. letih in pri Hitachiju leta 1989. Vsak elektron na zaslonu pusti eno samo piko, nikoli razmazane lise. Iz tisočev pik pa počasi zrastejo interferenčne proge.
 
-Elektron torej ni valovanje v smislu razmazane snovi in tudi ne kroglica z neznano potjo. Valovno se obnaša nekaj drugega: količina, ki določa *verjetnost* za piko.
+Elektron torej ni valovanje v smislu razmazane snovi in tudi ne klasična kroglica, ki ji samo ne poznamo poti. Valovno se obnaša nekaj drugega: količina, ki določa *verjetnost* za piko.
 
 | | klasično | kvantno |
 |---|---|---|
@@ -53,7 +53,7 @@ Legi pripada množenje z $x$. Energiji pripada **Hamiltonov operator**, ki ga do
 
 $$\hat H = -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x)$$
 
-**Definicija.** Operator $\hat A$ je **hermitski**, če za vse dopustne funkcije velja $\int \varphi^*\hat A\psi\,\mathrm dx = \int (\hat A\varphi)^*\psi\,\mathrm dx$. Število $a$ in funkcija $\psi \neq 0$ sta njegova **lastna vrednost** in **lastna funkcija**, če je $\hat A\psi = a\psi$.
+**Definicija.** Operator $\hat A$ je **hermitski**, če za vse dopustne funkcije velja $\int \varphi^*\hat A\psi\,\mathrm dx = \int (\hat A\varphi)^*\psi\,\mathrm dx$. Dopustne so tiste, ki se dajo normirati, izpolnjujejo robne pogoje naloge in jim $\hat A$ priredi funkcijo, ki se tudi da normirati. Število $a$ in dopustna funkcija $\psi \neq 0$ sta njegova **lastna vrednost** in **lastna funkcija**, če je $\hat A\psi = a\psi$.
 
 Merljive količine (**opazljivke**) opišemo s hermitskimi operatorji. Razlog je izrek.
 
@@ -61,7 +61,7 @@ Merljive količine (**opazljivke**) opišemo s hermitskimi operatorji. Razlog je
 
 **Dokaz.** Naj bo $\hat A\psi_1 = a_1\psi_1$ in $\hat A\psi_2 = a_2\psi_2$. V definicijo vstavimo $\varphi = \psi_1$ in $\psi = \psi_2$: na levi dobimo $a_2\int\psi_1^*\psi_2\,\mathrm dx$, na desni $a_1^*\int\psi_1^*\psi_2\,\mathrm dx$. Če je $\psi_2 = \psi_1$, je integral enak $1$ in sledi $a_1 = a_1^*$. Če sta lastni vrednosti različni, je $(a_2 - a_1)\int\psi_1^*\psi_2\,\mathrm dx = 0$, zato je integral nič. $\blacksquare$
 
-**Pravila meritve.** Naj imajo lastne vrednosti $a_n$ vsaka po eno normirano lastno funkcijo $\psi_n$ in naj se da stanje zapisati kot $\psi = \sum_n c_n\psi_n$.
+**Pravila meritve.** Naj ima vsaka lastna vrednost $a_n$ do faktorja eno samo normirano lastno funkcijo $\psi_n$ in naj se da normirano stanje zapisati kot $\psi = \sum_n c_n\psi_n$.
 
 - Mogoči izidi so lastne vrednosti $a_n$.
 - Izid $a_n$ dobimo z verjetnostjo $\lvert c_n\rvert^2$, kjer je $c_n = \int\psi_n^*\psi\,\mathrm dx$.
@@ -87,11 +87,11 @@ Leva stran je odvisna le od časa, desna le od lege. Enaki sta lahko samo, če s
 
 $$-\frac{\hbar^2}{2m}\frac{\mathrm d^2\psi}{\mathrm dx^2} + V(x)\,\psi = E\psi$$
 
-To je enačba za lastne vrednosti energije. V stanju $\psi_n(x)\,\mathrm e^{-\mathrm iE_nt/\hbar}$ je $\lvert\psi\rvert^2$ neodvisna od časa, zato ga imenujemo **stacionarno stanje**. Enačba je linearna in splošno stanje je vsota:
+To je enačba za lastne vrednosti energije. V stanju $\psi_n(x)\,\mathrm e^{-\mathrm iE_nt/\hbar}$ je $\lvert\psi\rvert^2$ neodvisna od časa, zato ga imenujemo **stacionarno stanje**. Enačba je linearna, zato je rešitev tudi vsota takih stanj. V neskončni jami in pri drugih sistemih s samimi ločenimi energijami tako zapišemo vsako stanje:
 
 $$\psi(x, t) = \sum_n c_n\psi_n(x)\,\mathrm e^{-\mathrm iE_nt/\hbar}$$
 
-Tu se faze členov razhajajo in gostota se s časom spreminja, kot pokaže Primer 3.
+Faze členov z različnimi energijami se razhajajo, zato se gostota lahko s časom spreminja, kot pokaže Primer 3.
 
 ### Delec v neskončni potencialni jami
 
@@ -116,7 +116,7 @@ $\blacksquare$
 
 Energija je **kvantizirana**, ker mora valovna funkcija ustrezati *obema* robovoma; prost delec take omejitve nima. Za elektron v jami z $L = 1\,\mathrm{nm}$ je $E_1 = 0{,}376\,\mathrm{eV}$.
 
-Primerjaj gostoto s klasično. Kroglica, ki se brez trenja odbija med stenama, je v naključnem trenutku povsod enako verjetna. Preden premakneš drsnik, napovej, koliko ničel ima gostota pri $n = 4$ in kaj se dogaja pri velikih $n$.
+Primerjaj gostoto s klasično. Kroglica, ki se brez trenja odbija med stenama, je v naključnem trenutku povsod enako verjetna. Preden premakneš drsnik, napovej, koliko ničel ima gostota med stenama pri $n = 4$ in kaj se dogaja pri velikih $n$.
 
 :::risba graf
 opis: Verjetnostna gostota v jami med x = 0 in x = L za stanje n = {n}, v enotah 1/L. Krivulja ima {n} enako visokih vrhov z višino 2, na robovih je nič. Vodoravna črtkana črta pri 1 je klasična gostota. Pri začetni vrednosti n = 2 sta vrhova pri četrtini in treh četrtinah jame, na sredini je ničla.
@@ -133,7 +133,7 @@ Pri velikih $n$ so vrhovi tako gosti, da merilnik z dano ločljivostjo zazna le 
 :::premisli
 Elektron v neskončni jami je v stanju $n = 2$. Na sredini jame je verjetnostna gostota nič. Kako pride z leve polovice na desno, če na sredini nikoli ni?
 ---
-Vprašanje predpostavi, da elektron potuje po tiru od leve proti desni. Stanje $n = 2$ takega tira ne vsebuje, določa le verjetnosti za izid meritve lege. Funkcija $\psi_2$ je ves čas različna od nič na obeh polovicah; ničla na sredini je enak pojav kot temna proga pri interferenci. Če bi elektron res zaprli v levo polovico, bi bilo to drugo, nestacionarno stanje, sestavljeno iz več lastnih funkcij.
+Vprašanje predpostavi, da elektron potuje po tiru od leve proti desni. Stanje $n = 2$ takega tira ne vsebuje, določa le verjetnosti za izid meritve lege. Funkcija $\psi_2$ je ves čas različna od nič na obeh polovicah; ničla na sredini je enak pojav kot temna proga pri interferenci. Stanje, v katerem bi bil elektron zanesljivo v levi polovici, je drugo: v celi jami ni stacionarno in je sestavljeno iz več lastnih funkcij.
 :::
 
 ### Načelo nedoločenosti
@@ -154,7 +154,7 @@ Pri $n = 1$ je zmnožek $0{,}568\,\hbar$, pri $n = 2$ že $1{,}670\,\hbar$. Od t
 
 ### Pregrada, ki pušča
 
-Na prostem delcu v točki $x = 0$ stoji pregrada z višino $V_0$ in debelino $d$. Delec ima energijo $E < V_0$. Klasično se odbije. V pregradi pa je stacionarna enačba $\psi'' = \kappa^2\psi$ z
+Prostemu delcu je v točki $x = 0$ na poti pregrada z višino $V_0$ in debelino $d$; pred njo in za njo je $V = 0$. Delec ima energijo $E < V_0$. Klasično se odbije. V pregradi pa je stacionarna enačba $\psi'' = \kappa^2\psi$ z
 
 $$\kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}$$
 
@@ -162,11 +162,11 @@ Rešitve so eksponentne funkcije, ne nič. Če je pregrada končno debela, valov
 
 $$T = \left[1 + \frac{V_0^2\sinh^2\kappa d}{4E(V_0 - E)}\right]^{-1}$$
 
-Pri debeli pregradi ($\kappa d \gg 1$) je $\sinh^2\kappa d \approx \frac{1}{4}\mathrm e^{2\kappa d}$ in
+Pri debeli pregradi ($\kappa d \gg 1$) je $\sinh^2\kappa d \approx \frac{1}{4}\mathrm e^{2\kappa d}$, enica v oklepaju je zanemarljiva in
 
 $$T \approx \frac{16E(V_0 - E)}{V_0^2}\,\mathrm e^{-2\kappa d}$$
 
-Delec energije pri tem ne izgubi in si je tudi ne »izposodi«: vsa funkcija pripada eni sami energiji $E$. Pada le verjetnost.
+Delec energije pri tem ne izgubi in si je tudi ne »izposodi«: vsa funkcija pripada eni sami energiji $E$. Pada le verjetnostna gostota.
 
 :::premisli
 Elektron in proton z enako energijo $E$ prileti na enako pregrado z višino $V_0 > E$. Pregrada je za oba debela. Kateri z večjo verjetnostjo pride skozi in zakaj?
@@ -180,7 +180,7 @@ Naj bo delec zaprt v kvadru s stranicami $L_x$, $L_y$, $L_z$ z neskončno visoki
 
 $$E = \frac{h^2}{8m}\left(\frac{n_x^2}{L_x^2} + \frac{n_y^2}{L_y^2} + \frac{n_z^2}{L_z^2}\right)$$
 
-**Definicija.** Nivo je $g$-krat **degeneriran**, če mu pripada $g$ linearno neodvisnih lastnih funkcij.
+**Definicija.** Nivo je $g$-krat **degeneriran**, če mu pripada največ $g$ linearno neodvisnih lastnih funkcij.
 
 V enodimenzionalni jami degeneracije ni. V kocki s stranico $L$ in $E_1 = \frac{h^2}{8mL^2}$ pa trojice, ki se razlikujejo le po vrstnem redu, dajo isto energijo:
 
@@ -221,7 +221,7 @@ $P_n = \displaystyle\int_0^{L/3}\frac{2}{L}\sin^2\frac{n\pi x}{L}\,\mathrm dx$, 
 
 ### Primer 2: barvilo iz uvoda
 
-Pinacianol v etanolu najmočneje absorbira pri približno $605\,\mathrm{nm}$. Veriga med dušikovima atomoma ima $6$ vezi in $8$ delokaliziranih elektronov. Elektrone obravnavaj kot neodvisne delce v neskončni jami, v vsakem nivoju sta največ dva. (a) Kolikšna je dolžina jame? (b) Primerjaj jo z dolžino verige, če za vez vzameš $0{,}139\,\mathrm{nm}$. (c) Kaj se zgodi z valovno dolžino, če verigo podaljšamo za dva ogljikova atoma in dva elektrona?
+Pinacianol v etanolu najmočneje absorbira pri približno $605\,\mathrm{nm}$. Veriga med dušikovima atomoma ima $6$ vezi in $8$ delokaliziranih elektronov. Elektrone obravnavaj kot neodvisne delce v neskončni jami, v vsakem nivoju sta največ dva. (a) Kolikšna je dolžina jame? (b) Primerjaj jo z dolžino verige, če za vez vzameš $0{,}139\,\mathrm{nm}$, kolikor meri vez v benzenu. (c) Kaj se zgodi z valovno dolžino, če verigo podaljšamo za dva ogljikova atoma in dva elektrona?
 
 **Podatki:** $\lambda = 605\,\mathrm{nm}$, $N = 8$, $6$ vezi po $0{,}139\,\mathrm{nm}$
 **Iščemo:** $L$, primerjavo, $\lambda'$
@@ -261,7 +261,7 @@ $\langle E\rangle = \sum_n\lvert c_n\rvert^2E_n$, $\quad \omega = \dfrac{E_2 - E
 5. Amplituda je $\frac{16}{9\pi^2} \approx 0{,}180$ (v enotah $L$), torej $0{,}18\,\mathrm{nm}$.
 6. Nihajni čas je $t_0 = \dfrac{h}{E_2 - E_1} = \dfrac{h}{3E_1} \approx 3{,}67 \cdot 10^{-15}\,\mathrm s$.
 7. (c) Prva člena data skupaj $\frac{1}{2}$. Mešani: $\int_0^{L/2}\psi_1\psi_2\,\mathrm dx = \frac{4}{3\pi}$, zato je $P = \frac{1}{2} + \frac{4}{3\pi} \approx 0{,}924$.
-8. Odgovor: energija je $0{,}376$ ali $1{,}504\,\mathrm{eV}$, povprečje $0{,}940\,\mathrm{eV}$. Težišče gostote niha z amplitudo $0{,}18\,\mathrm{nm}$ in časom $3{,}67\,\mathrm{fs}$; na začetku je elektron z verjetnostjo $92\,\%$ v levi polovici. Vsako od obeh stanj samo zase bi mirovalo.
+8. Odgovor: energija je $0{,}376$ ali $1{,}504\,\mathrm{eV}$, povprečje $0{,}940\,\mathrm{eV}$. Težišče gostote niha z amplitudo $0{,}18\,\mathrm{nm}$ in časom $3{,}67\,\mathrm{fs}$; na začetku je elektron z verjetnostjo $92\,\%$ v levi polovici. V vsakem od obeh stanj samem zase bi gostota mirovala.
 
 ### Primer 4 – zdaj ti: konica, ki čuti atome
 
@@ -282,7 +282,7 @@ $\kappa = \dfrac{\sqrt{2m_e(V_0 - E)}}{\hbar}$, $\quad \dfrac{I'}{I} = \mathrm e
 :::premisli
 Tok v tunelskem mikroskopu je sorazmeren z $\mathrm e^{-2\kappa d}$, kjer je $\kappa = 10{,}87\,\mathrm{nm^{-1}}$ in $d$ širina reže. Kolikokrat se tok poveča, če se konica približa za $0{,}100\,\mathrm{nm}$, in kolikšen premik ga poveča za $1\,\%$?
 ---
-Razmerje je $\mathrm e^{2 \cdot 10{,}87 \cdot 0{,}100} = \mathrm e^{2{,}174} \approx 8{,}8$. Za $1\,\%$ velja $2\kappa\delta = \ln 1{,}01$, zato je $\delta \approx 4{,}6 \cdot 10^{-4}\,\mathrm{nm}$, slaba pol tisočinke nanometra. Mikroskop je občutljiv zato, ker je tok od razdalje odvisen eksponentno; skoraj ves teče skozi atom konice, ki je vzorcu najbližji.
+Razmerje je $\mathrm e^{2 \cdot 10{,}87 \cdot 0{,}100} = \mathrm e^{2{,}174} \approx 8{,}8$. Za $1\,\%$ velja $2\kappa\delta = \ln 1{,}01$, zato je $\delta \approx 4{,}6 \cdot 10^{-4}\,\mathrm{nm}$, slaba pol tisočinke nanometra. Mikroskop je občutljiv zato, ker je tok od razdalje odvisen eksponentno; pri dovolj ostri konici ga večina teče skozi atom, ki je vzorcu najbližji.
 :::
 
 ## Pogoste napake
@@ -401,7 +401,7 @@ Enaka valovna dolžina na obeh straneh pomeni enako gibalno količino in energij
 
 **Polprevodniški laserji.** Nekaj nanometrov debela plast polprevodnika med plastema z večjo energijsko režo je jama v eni smeri. Z debelino plasti nastavijo energije nivojev in s tem valovno dolžino. Stene so v resnici visoke le nekaj desetin elektronvolta, zato so nivoji nižji, kot jih napove neskončna jama.
 
-**Elektronika.** V bliskovnem pomnilniku elektroni pri zapisovanju tunelirajo skozi tanek oksid na izolirano elektrodo. Ko napetosti ni, je pregrada zanje debela, zato naboj ostane shranjen več let. V najmanjših tranzistorjih pa je tuneliranje skozi izolator vir neželenega toka.
+**Elektronika.** V bliskovnem pomnilniku vrste NAND elektroni pri zapisovanju tunelirajo skozi tanek oksid v izolirano plast. Ko napetosti ni, je pregrada zanje debela, zato naboj ostane shranjen dolgo po izklopu. V najmanjših tranzistorjih pa je tuneliranje skozi izolator vir neželenega toka.
 
 **Mikroskopija.** Tunelski mikroskop premika konico tako, da je tok stalen, in beleži njeno višino. Slika ni fotografija atomov: tok je odvisen od višine površine in od tega, koliko elektronskih stanj je tam na voljo pri izbrani napetosti.
 
@@ -417,7 +417,7 @@ $$\lambda\hbar\int(x - a)\left(\psi^*\psi' + \psi\,\psi^{*\prime}\right)\mathrm 
 
 V zadnjem koraku smo integrirali po delih; tu potrebujemo, da $(x - a)\lvert\psi\rvert^2$ na robovih pade na nič. Torej je $I(\lambda) = \sigma_x^2 - \hbar\lambda + \sigma_p^2\lambda^2 \ge 0$ za vsak $\lambda$. Diskriminanta ne sme biti pozitivna: $\hbar^2 - 4\sigma_x^2\sigma_p^2 \le 0$. $\blacksquare$
 
-Enačaj velja natanko tedaj, ko je izraz pod integralom nič pri nekem $\lambda$. To je linearna diferencialna enačba prvega reda, njene normirane rešitve so Gaussove funkcije
+Enačaj velja natanko tedaj, ko je izraz pod integralom nič pri nekem $\lambda$. To je linearna diferencialna enačba prvega reda. Na celi osi so njene normirane rešitve, do konstantne faze, Gaussove funkcije
 
 $$\psi(x) = \frac{1}{(2\pi\sigma_x^2)^{1/4}}\,\exp\left(-\frac{(x - a)^2}{4\sigma_x^2} + \frac{\mathrm ibx}{\hbar}\right)$$
 
@@ -427,7 +427,7 @@ $$[\hat x, \hat p]\,\psi = \hat x\hat p\,\psi - \hat p\hat x\,\psi = -\mathrm i\
 
 Vrstni red operacij torej šteje. Za splošni opazljivki velja $\sigma_A\sigma_B \ge \frac{1}{2}\lvert\langle[\hat A, \hat B]\rangle\rvert$, če so vsi izrazi definirani. Pogoj ni formalnost: delcu na obroču kot in vrtilna količina zaradi skoka kota pri $2\pi$ te neenačbe v običajni obliki ne izpolnjujeta.
 
-**Energija in čas.** Zveza $\Delta E\,\Delta t \ge \hbar/2$ je drugačne vrste, ker čas v tej teoriji ni operator. V njej $\Delta t$ pomeni čas, v katerem se povprečje kake količine opazno spremeni. V Primeru 3 je razpon energij res povezan s hitrostjo nihanja: večja razlika $E_2 - E_1$ pomeni krajši nihajni čas.
+**Energija in čas.** Zveza $\Delta E\,\Delta t \ge \hbar/2$ je drugačne vrste, ker čas v tej teoriji ni operator. V njej $\Delta t$ pomeni čas, v katerem se povprečje kake količine spremeni za en njen standardni odklon. V Primeru 3 je razpon energij res povezan s hitrostjo nihanja: večja razlika $E_2 - E_1$ pomeni krajši nihajni čas.
 
 ## Preveri se
 

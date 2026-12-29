@@ -71,7 +71,7 @@ $$\hat H = \hbar\omega\left(\hat a^\dagger\hat a + \tfrac{1}{2}\right)$$
 
 Za energije torej potrebujemo lastne vrednosti operatorja $\hat N = \hat a^\dagger\hat a$.
 
-**Izrek.** Lastne vrednosti operatorja $\hat N$ so natanko števila $n = 0, 1, 2, \dots$ in vsaki pripada, do faktorja natančno, ena sama normirana lastna funkcija. Energije harmonskega oscilatorja so
+**Izrek.** Lastne vrednosti operatorja $\hat N$ so natanko števila $n = 0, 1, 2, \dots$ in vsaki pripada, do konstantne faze natančno, ena sama normirana lastna funkcija. Energije harmonskega oscilatorja so
 
 $$E_n = \hbar\omega\left(n + \tfrac{1}{2}\right)$$
 
@@ -230,7 +230,7 @@ $k = \mu(2\pi c\tilde\nu)^2$, $\quad E_0 = \frac{1}{2}hc\tilde\nu$, $\quad \tild
 2. Krožna frekvenca je $\omega = 2\pi c\tilde\nu \approx 4{,}037 \cdot 10^{14}\,\mathrm{s^{-1}}$, zato je $k = 1{,}13850 \cdot 10^{-26} \cdot (4{,}0372 \cdot 10^{14})^2 \approx 1856$ (v $\mathrm{N/m}$).
 3. Ničelna energija je polovica kvanta, $1071{,}6\,\mathrm{cm^{-1}}$ oziroma $0{,}133\,\mathrm{eV}$.
 4. Napoved: $\tilde\nu' = 2143{,}27 \cdot \sqrt{6{,}8562/7{,}1724} \approx 2095{,}5$ (v $\mathrm{cm^{-1}}$).
-5. Odgovor: $k \approx 1{,}86 \cdot 10^3\,\mathrm{N/m}$, $E_0 \approx 0{,}133\,\mathrm{eV}$, premik na $2095{,}5\,\mathrm{cm^{-1}}$. Izmerjena vrednost je $2096{,}07\,\mathrm{cm^{-1}}$; razlika je predvsem posledica anharmoničnosti.
+5. Odgovor: $k \approx 1{,}86 \cdot 10^3\,\mathrm{N/m}$, $E_0 \approx 0{,}133\,\mathrm{eV}$, premik na $2095{,}5\,\mathrm{cm^{-1}}$. Izmerjena vrednost je $2096{,}07\,\mathrm{cm^{-1}}$; razlika je predvsem posledica anharmoničnosti. Zaradi nje je tudi $k$ iz osnovnega prehoda malo prenizek: s harmonskim valovnim številom $2169{,}8\,\mathrm{cm^{-1}}$ (razdelek »Kje model odpove«) dobimo približno $1902\,\mathrm{N/m}$.
 
 ### Primer 2: čez rob
 
@@ -267,15 +267,15 @@ $\tilde\nu_{0\to v} = G(v) - G(0) = \tilde\nu_ev - \tilde\nu_ex_e\,v(v + 1)$
 
 1. (a) Enačbi sta $\tilde\nu_e - 2\tilde\nu_ex_e = 2886$ in $2\tilde\nu_e - 6\tilde\nu_ex_e = 5668$. Dvakratnik prve minus druga da $2\tilde\nu_ex_e = 104$, torej $\tilde\nu_ex_e = 52$ in $\tilde\nu_e = 2990$ (vse v $\mathrm{cm^{-1}}$).
 2. (b) $3 \cdot 2990 - 12 \cdot 52 = 8346$. Ujemanje z izmerjenim $8347\,\mathrm{cm^{-1}}$ potrdi obliko nivojev; harmonski model bi dal $3 \cdot 2886 = 8658$.
-3. (c) Globina krivulje je $\dfrac{2990^2}{4 \cdot 52} \approx 42\,981$, najnižji nivo leži pri $G(0) = 1495 - 13 = 1482$. Razlika je $41\,499\,\mathrm{cm^{-1}}$ oziroma $5{,}15\,\mathrm{eV}$.
-4. Izmerjena vrednost je $4{,}43\,\mathrm{eV}$, ocena je za $16\,\%$ previsoka. Iz treh najnižjih prehodov sklepamo daleč navzgor, prava krivulja pa pri velikih razdaljah ni Morsejeva.
+3. (c) Globina krivulje je $\dfrac{2990^2}{4 \cdot 52} \approx 42\,981$, najnižji nivo leži pri $G(0) = 1495 - 13 = 1482$ (oboje v $\mathrm{cm^{-1}}$). Razlika je $41\,499\,\mathrm{cm^{-1}}$ oziroma $5{,}15\,\mathrm{eV}$.
+4. Izmerjena vrednost je $4{,}43\,\mathrm{eV}$, ocena je za $16\,\%$ previsoka. Iz treh najnižjih nivojev sklepamo daleč navzgor, prava krivulja pa pri velikih razdaljah ni Morsejeva.
 5. (d) Ker je $\tilde\nu_e \propto \mu^{-1/2}$ in $\tilde\nu_ex_e \propto \mu^{-1}$, sta novi konstanti $2990 \cdot 0{,}71720 \approx 2144{,}4$ in $52 \cdot 0{,}51438 \approx 26{,}75$.
 6. Prehod je pri $2144{,}4 - 53{,}5 = 2090{,}9$ (v $\mathrm{cm^{-1}}$).
 7. Odgovor: $\tilde\nu_e = 2990\,\mathrm{cm^{-1}}$, $\tilde\nu_ex_e = 52\,\mathrm{cm^{-1}}$, ocena $D_0 \approx 5{,}15\,\mathrm{eV}$ je za $16\,\%$ previsoka, $\mathrm{DCl}$ absorbira pri približno $2091\,\mathrm{cm^{-1}}$. Iz objavljenih konstant $2145{,}13$ in $27{,}16\,\mathrm{cm^{-1}}$ za $\mathrm{DCl}$ dobimo $2090{,}8\,\mathrm{cm^{-1}}$.
 
 ### Primer 4 – zdaj ti: koliko je vreden devterij
 
-Valenčno nihanje $\mathrm{C{-}H}$ v zdravilu ima približno $2900\,\mathrm{cm^{-1}}$ (značilna vrednost). Vez obravnavaj kot dvoatomno molekulo z reduciranima masama $0{,}9297\,u$ za $\mathrm{C{-}H}$ in $1{,}7246\,u$ za $\mathrm{C{-}D}$. Napovej lego nihanja $\mathrm{C{-}D}$ in razliko ničelnih energij v $\mathrm{kJ/mol}$. Največ kolikokrat počasneje bi lahko potekala cepitev pri $37\,\mathrm{^\circ C}$, če bi v prehodnem stanju razlika med izotopoma popolnoma izginila?
+Valenčno nihanje $\mathrm{C{-}H}$ v zdravilu ima približno $2900\,\mathrm{cm^{-1}}$ (značilna vrednost). Vez obravnavaj kot dvoatomno molekulo z reduciranima masama $0{,}9297\,u$ za $\mathrm{C{-}H}$ in $1{,}7246\,u$ za $\mathrm{C{-}D}$. Napovej lego nihanja $\mathrm{C{-}D}$ in razliko ničelnih energij v $\mathrm{kJ/mol}$. Kolikokrat počasneje bi potekala cepitev pri $37\,\mathrm{^\circ C}$, če bi v prehodnem stanju razlika med izotopoma popolnoma izginila? Upoštevaj samo to nihanje in zanemari tuneliranje.
 
 **Podatki:** $\tilde\nu_{\mathrm H} = 2900\,\mathrm{cm^{-1}}$, $\mu_{\mathrm H} = 0{,}9297\,u$, $\mu_{\mathrm D} = 1{,}7246\,u$, $T = 310{,}15\,\mathrm K$; $1\,\mathrm{cm^{-1}}$ ustreza $0{,}0119627\,\mathrm{kJ/mol}$
 **Iščemo:** $\tilde\nu_{\mathrm D}$, $\Delta E_0$, razmerje hitrosti
@@ -291,18 +291,18 @@ $\tilde\nu_{\mathrm D} = \tilde\nu_{\mathrm H}\sqrt{\dfrac{\mu_{\mathrm H}}{\mu_
 3. Naprej sam: izračunaj $\Delta E_0$ in razmerje, z $RT = 2{,}579\,\mathrm{kJ/mol}$.
 
 :::premisli
-Nihanje $\mathrm{C{-}H}$ je pri $2900\,\mathrm{cm^{-1}}$, $\mathrm{C{-}D}$ pri $2129\,\mathrm{cm^{-1}}$; $1\,\mathrm{cm^{-1}}$ ustreza $0{,}0119627\,\mathrm{kJ/mol}$, $RT$ pri telesni temperaturi je $2{,}579\,\mathrm{kJ/mol}$. Kolikšna je razlika ničelnih energij in kolikšen faktor pri hitrosti cepitve ustreza njej, če razlika v prehodnem stanju izgine?
+Nihanje $\mathrm{C{-}H}$ je pri $2900\,\mathrm{cm^{-1}}$, $\mathrm{C{-}D}$ pri $2129\,\mathrm{cm^{-1}}$; $1\,\mathrm{cm^{-1}}$ ustreza $0{,}0119627\,\mathrm{kJ/mol}$, $RT$ pri telesni temperaturi je $2{,}579\,\mathrm{kJ/mol}$. Kolikšna je razlika ničelnih energij in kolikšen faktor pri hitrosti cepitve ustreza njej, če razlika v prehodnem stanju izgine? Tuneliranje in druga nihanja zanemari.
 ---
 $\Delta E_0 = \frac{1}{2} \cdot 771 \cdot 0{,}0119627 \approx 4{,}61$ (v $\mathrm{kJ/mol}$). Faktor je $\mathrm e^{4{,}61/2{,}579} \approx 6{,}0$. Sošolčeva trditev iz uvoda torej ne drži: krivulja je ista, najnižji nivo v njej pa ne. V telesu je učinek pogosto manjši, ker del razlike v prehodnem stanju ostane in ker cepitev vezi ni nujno najpočasnejši korak. Tuneliranje vodika ga lahko tudi poveča.
 :::
 
 ## Pogoste napake
 
-- **»Vez z devterijem je počasnejša, ker je trša.«** Konstanta $k$ je skoraj enaka. Spremeni se $\mu$, s tem $\omega$ in lega nivojev. Trša vez bi frekvenco *zvišala*.
+- **»Vez z devterijem se cepi počasneje, ker je trša.«** Konstanta $k$ je skoraj enaka. Spremeni se $\mu$, s tem $\omega$ in lega nivojev. Trša vez bi frekvenco *zvišala*.
 - **Masa namesto reducirane mase.** Pri prehodu s $\mathrm{HCl}$ na $\mathrm{DCl}$ faktor ni $1/\sqrt 2$ in tudi ne koren razmerja molskih mas. V formulo sodi $\mu/\mu'$, kar da $0{,}717$.
 - **»Pri absolutni ničli atomi mirujejo.«** V osnovnem stanju je $\langle p^2\rangle = \hbar^2/(2b^2)$, torej kinetična energija ni nič. Oscilator te energije ne more oddati.
 - **»Prvi nivo je $\hbar\omega$, ker je $E = n\hbar\omega$.«** Najnižji nivo je pri $\frac{1}{2}\hbar\omega$. Za razlike med nivoji *istega* oscilatorja polovica odpade, za primerjavo izotopov pa je bistvena.
-- **»Zunaj obračališč ima delec negativno kinetično energijo.«** To bi sledilo, če bi hkrati poznali natančno lego in energijo. V stanju $\psi_n$ je določena le energija.
+- **»Zunaj obračališč ima delec negativno kinetično energijo.«** To bi sledilo, če bi imel hkrati natančno določeni lego in energijo. V stanju $\psi_n$ je določena le energija.
 
 ## Povzetek
 
@@ -343,12 +343,12 @@ Ion $\mathrm{^{40}Ca^+}$ z maso $6{,}636 \cdot 10^{-26}\,\mathrm{kg}$ in nabojem
    $$V = \tfrac{1}{2}m\omega^2(x - d)^2 - \tfrac{1}{2}m\omega^2d^2$$
    z $d = \dfrac{q\mathcal E}{m\omega^2}$.
 2. To je isti oscilator, premaknjen za $d$. Nivoji so $E_n' = \hbar\omega(n + \frac{1}{2}) - \frac{1}{2}m\omega^2d^2$: vsi se znižajo enako, razmiki ostanejo.
-3. Z $\omega = 6{,}2832 \cdot 10^6\,\mathrm{s^{-1}}$ je $d = \dfrac{1{,}602 \cdot 10^{-20}}{6{,}636 \cdot 10^{-26} \cdot 3{,}9478 \cdot 10^{13}} \approx 6{,}12 \cdot 10^{-9}$ (v metrih).
+3. Z $\omega = 6{,}2832 \cdot 10^6\,\mathrm{s^{-1}}$ je $d = \dfrac{1{,}602 \cdot 10^{-20}}{6{,}636 \cdot 10^{-26} \cdot 3{,}9478 \cdot 10^{13}} \approx 6{,}115 \cdot 10^{-9}$ (v metrih).
 4. Dolžina oscilatorja je $b = \sqrt{\hbar/(m\omega)} \approx 15{,}90\,\mathrm{nm}$.
 5. (b) Ob nenadnem vklopu valovna funkcija ostane, kakršna je bila. Verjetnost je kvadrat prekrivanja dveh enakih Gaussovih funkcij, razmaknjenih za $d$:
    $$c_0 = \frac{1}{\sqrt\pi\,b}\int_{-\infty}^{\infty}\mathrm e^{-\frac{x^2 + (x - d)^2}{2b^2}}\,\mathrm dx = \mathrm e^{-\frac{d^2}{4b^2}}$$
    Pri tem smo uporabili $x^2 + (x - d)^2 = 2(x - \frac{d}{2})^2 + \frac{d^2}{2}$.
-6. $c_0^2 = \mathrm e^{-d^2/(2b^2)}$ z $\dfrac{d^2}{2b^2} = \dfrac{6{,}116^2}{2 \cdot 15{,}90^2} \approx 0{,}0740$, torej $c_0^2 \approx 0{,}929$.
+6. $c_0^2 = \mathrm e^{-d^2/(2b^2)}$ z $\dfrac{d^2}{2b^2} = \dfrac{6{,}115^2}{2 \cdot 15{,}90^2} \approx 0{,}0740$, torej $c_0^2 \approx 0{,}929$.
 7. (c) Kinetični del se ne spremeni, novi potencialni del $\frac{1}{2}m\omega^2\langle(x - d)^2\rangle$ je večji za $\frac{1}{2}m\omega^2d^2$. Presežek je $\frac{1}{2}m\omega^2d^2 = \hbar\omega\,\dfrac{d^2}{2b^2} \approx 0{,}074\,\hbar\omega$.
 8. Odgovor: vsi nivoji se znižajo za $0{,}074\,\hbar\omega$, ion je z verjetnostjo $92{,}9\,\%$ v novem osnovnem stanju, v povprečju je $0{,}074\,\hbar\omega$ nad njim.
 
@@ -413,7 +413,7 @@ Za HCl je $b = 10{,}9\,\mathrm{pm}$. Verjetnost, da je vez v osnovnem stanju raz
 
 **Določanje vezi.** Trak $\mathrm{C{-}D}$ pri približno $2100$ do $2200\,\mathrm{cm^{-1}}$ pade v del spektra, kjer ima večina bioloških molekul malo trakov. Zato z devterijem označeno snov v celicah poiščejo z ramansko mikroskopijo.
 
-**Anestezija.** Merilnik $\mathrm{CO_2}$ v izdihanem zraku meri absorpcijo pri $4{,}3\,\mathrm{\mu m}$. Kisik in dušik ga ne motita veliko, ker sama v tem območju skoraj ne absorbirata.
+**Anestezija.** Merilnik $\mathrm{CO_2}$ v izdihanem zraku meri absorpcijo pri $4{,}3\,\mathrm{\mu m}$. Kisik in dušik sama v tem območju skoraj ne absorbirata. Visok delež kisika pa s trki razširi črte $\mathrm{CO_2}$ in izmerek malo zniža, zato ga je treba popraviti.
 
 ## Drugače: Bolj natančno
 
@@ -574,7 +574,8 @@ vrednost: (2900-2129.3)/2*0.0119627 | 4.61
 vrednost: exp(4.61/2.579) | 5.97
 vrednost: 1.602*10^(-20)/(6.636*10^(-26)*(2*pi*10^6)^2)*10^9 | 6.115
 vrednost: sqrt(1.0545718*10^(-34)/(6.636*10^(-26)*2*pi*10^6))*10^9 | 15.90
-vrednost: 6.116^2/(2*15.90^2) | 0.0740
+vrednost: 6.115^2/(2*15.90^2) | 0.0740
+vrednost: 1855.6*(2169.8/2143.27)^2 | 1902
 vrednost: exp(-0.0740) | 0.929
 vrednost: 2/sqrt(pi) | 1.128
 vrednost: pi^(-1/4)*exp(-1/2) | 0.4556
