@@ -22,7 +22,7 @@ stanje: osnutek
   - ožji za povprečje enot
   - širši za eno novo enoto
 - Pregled ostankov
-  - brez vzorca ni znaka, da premica ne ustreza
+  - primeren model: vodoraven oblak brez vzorca
   - lok ali lijak je opozorilo
 - Terenske pasti
   - združena rastišča, povezane meritve
