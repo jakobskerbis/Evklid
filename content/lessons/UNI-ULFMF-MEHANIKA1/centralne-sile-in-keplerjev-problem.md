@@ -163,6 +163,12 @@ $$T^2 = \frac{4\pi^2a^3}{GM}$$
 
 Pri tem je $a$ velika polos *relativnega* tira. Razmerje $a^3/T^2$ je za vse planete enako le približno, ker je v $M$ poleg Sončeve tudi masa planeta; pri Jupitru je to slaba tisočina.
 
+Preizkusi zakon na lovu iz uvoda: kapsula je $10\,\mathrm{km}$ za postajo. Izberi potisk naprej ali zaviranje in najprej napovej, kje glede na postajo bo po enem obhodu. Potem poišči še spremembo hitrosti, pri kateri postajo ujame.
+
+:::skica lov-na-postajo/obhod
+opis: Interaktivna skica. Kapsula in postaja sta na isti krožnici 400 km nad Zemljo, kapsula 10 km zadaj. Učenec izbere spremembo hitrosti od −6 do 6 m/s, na začetku +3 m/s, napove razdaljo po enem obhodu in vžge motor. Levo je slika novega tira, na kateri je učinek povečan 100-krat, desno pot kapsule, gledana s postaje, v pravem merilu. Pri +5 m/s kapsula zaostane za dodatnih 83,47 km, pri zaviranju za 5 m/s pridobi 83,14 km, pri zaviranju za 0,6 m/s je po enem obhodu ob postaji.
+:::
+
 :::premisli
 Kapsula kroži okoli Zemlje in s kratkim potiskom naprej poveča hitrost. Zakaj se kljub temu na mesto potiska vrne pozneje, kot bi se brez potiska?
 ---

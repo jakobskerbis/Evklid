@@ -111,6 +111,12 @@ podnapis: Efektivna potencialna energija pri ω²R/g = {p}
 
 Prehod je pri $\omega_k = \sqrt{g/R}$. Za $R = 0{,}10\,\mathrm{m}$ je to $9{,}90\,\mathrm{s^{-1}}$ oziroma $94{,}6$ vrtljaja na minuto. Pri $120$ vrtljajih je $\cos\theta_0 = 0{,}621$ in $\theta_0 = 51{,}6^\circ$.
 
+Spodaj krivuljo povežemo s kroglico na obroču. Najprej napovej, kje se kroglica umiri pri $140$ vrtljajih na minuto, in obroč zavrti. Nato vrtljaje počasi zmanjšuj in opazuj, kaj se zgodi z dolinama in s kroglico, ko greš pod $95$.
+
+:::skica kroglica-na-obrocu/dolini
+opis: Interaktivna skica. Levo je navpičen obroč s polmerom 10 cm in kroglico, desno njena efektivna potencialna energija. Učenec izbere vrtljaje, na začetku 140 na minuto, napove kot in obroč zavrti. Do 94,6 vrtljaja ima krivulja eno dolino na dnu obroča, nad to mejo dve; pri 100 vrtljajih sta pri 27 stopinjah levo in desno, pri 120 pri 52, pri 140 pri 63. Kroglica se umiri v eni od njiju.
+:::
+
 ### Kaj se ohranja
 
 **Definicija.** $p_j = \frac{\partial L}{\partial\dot q_j}$ je **posplošeni impulz**. Koordinata je **ciklična**, če $L$ ni odvisna od nje. **Izrek.** Če na desni strani Lagrangeove enačbe ni dodatne sile $Q_j$, se impulz ciklične koordinate ohranja. **Dokaz.** $\dot p_j = \frac{\partial L}{\partial q_j} = 0$. $\blacksquare$
