@@ -113,9 +113,9 @@ Prehod je pri $\omega_k = \sqrt{g/R}$. Za $R = 0{,}10\,\mathrm{m}$ je to $9{,}90
 
 ### Kaj se ohranja
 
-**Definicija.** $p_j = \frac{\partial L}{\partial\dot q_j}$ je **posplošeni impulz**. Koordinata je **ciklična**, če $L$ ni odvisna od nje. **Izrek.** Impulz ciklične koordinate se ohranja. **Dokaz.** $\dot p_j = \frac{\partial L}{\partial q_j} = 0$. $\blacksquare$
+**Definicija.** $p_j = \frac{\partial L}{\partial\dot q_j}$ je **posplošeni impulz**. Koordinata je **ciklična**, če $L$ ni odvisna od nje. **Izrek.** Če na desni strani Lagrangeove enačbe ni dodatne sile $Q_j$, se impulz ciklične koordinate ohranja. **Dokaz.** $\dot p_j = \frac{\partial L}{\partial q_j} = 0$. $\blacksquare$
 
-**Izrek.** Če $L$ ni eksplicitno odvisna od časa, se ohranja **energijska funkcija**
+**Izrek.** Če $L$ ni eksplicitno odvisna od časa in dodatnih sil $Q_j$ ni, se ohranja **energijska funkcija**
 
 $$h = \sum_j\dot q_j\frac{\partial L}{\partial\dot q_j} - L$$
 
@@ -346,13 +346,13 @@ a) Navedi d'Alembertovo načelo in iz njega izpelji Lagrangeove enačbe za siste
 
 ## Drugače: Z analogijo
 
-Strojevodja in geodet opisujeta isti vlak. Geodet zapisuje tri koordinate in mora za vsako vedeti, s kolikšno silo tirnice potiskajo vlak vstran. Strojevodji zadošča eno število, **kilometer proge**. Ovinki so skriti v zvezi med kilometrom in lego, sila tirnic vstran pa ga pri vožnji ne zanima, ker hitrosti ne spreminja. Kilometer proge je posplošena koordinata.
+Strojevodja in geodet opisujeta isti vlak. Geodet zapisuje tri koordinate in mora za vsako vedeti, s kolikšno silo tirnice potiskajo vlak vstran. Strojevodji zadošča eno število, **kilometer proge**. Ovinki so skriti v zvezi med kilometrom in lego, sila tirnic vstran pa ga pri vožnji ne zanima, ker velikosti hitrosti ne spreminja. Kilometer proge je posplošena koordinata.
 
 Ni treba, da je koordinata dolžina. Lahko je zasuk kolesa ali čas, ki bi ga porabil pešec. Lagrangeova enačba ima pri vsaki izbiri isto obliko. Newtonova je nima: v kotih se pojavijo dodatni členi, ki si jih je treba zapomniti. Tukaj jih naredi odvajanje samo.
 
 Vzdrževalca proge pa zanima natanko tisto, kar strojevodja izpusti: s kolikšno silo vlak pritiska na tirnice. Zato mora dovoliti, vsaj v mislih, da bi se vlak premaknil iz proge, in vprašati, kaj ga zadrži. To je vloga **Lagrangeovega množitelja**.
 
-Kje se analogija ustavi? Če progo samo premikamo, na primer vlakec na vrteči se plošči, tirnice vlaku lahko dodajajo energijo. Strojevodja še vedno potrebuje eno število, a energija $T + V$ se ne ohranja več.
+Kje se analogija ustavi? Če progo samo premikamo, na primer vlakec na vrteči se plošči, tirnice vlaku lahko dodajajo energijo. Strojevodja še vedno potrebuje eno število, a energija $T + V$ se v splošnem ne ohranja več.
 
 ## Drugače: Uporaba v stroki
 
@@ -366,7 +366,7 @@ Kje se analogija ustavi? Če progo samo premikamo, na primer vlakec na vrteči s
 
 ## Drugače: Bolj natančno
 
-**Načelo stacionarne akcije.** Do istih enačb pridemo brez sil. Med vsemi gladkimi potmi $q(t)$, ki se ob časih $t_1$ in $t_2$ začnejo in končajo v istih legah, je dejanska tista, pri kateri je **akcija**
+**Načelo stacionarne akcije.** Do istih enačb pridemo brez sil. Med vsemi gladkimi potmi $q(t)$, ki se ob časih $t_1$ in $t_2$ začnejo in končajo v istih legah, so dejanske natanko tiste, pri katerih je **akcija**
 
 $$S = \int_{t_1}^{t_2}L(q, \dot q, t)\,\mathrm dt$$
 

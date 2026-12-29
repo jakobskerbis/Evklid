@@ -11,7 +11,7 @@ Izračun da neprijeten odgovor: približno $83\,\mathrm{km}$ **bolj zadaj** kot 
 
 Drug prizor, kemijski laboratorij. V masnem spektrometru z orbitalno pastjo kroži ion okoli tanke elektrode, ki ga ves čas privlači. Nanjo ne pade, čeprav ga nič ne podpira.
 
-Kapsula in ion imata skupno zgradbo: sila kaže proti središču in vrtilna količina se ohranja. To zadošča, da gibanje v prostoru prevedemo na gibanje ene same točke po premici.
+Kapsula in ion imata skupno zgradbo: sila kaže proti središču in vrtilna količina se ohranja. Pri ionu to velja za gibanje pravokotno na elektrodo, nihanje vzdolž nje obravnavamo posebej. To zadošča, da gibanje v prostoru prevedemo na gibanje ene same točke po premici.
 
 ## Razlaga
 
@@ -185,7 +185,7 @@ Obhodna krožna frekvenca zadošča $\mu\omega_\varphi^2 = f(r_0)/r_0$. Za poten
 
 $$\omega_r^2 = (3 + n)\,\omega_\varphi^2$$
 
-Krožnice so stabilne pri $n > -3$. Pri gravitaciji ($n = -2$) sta frekvenci enaki: razdalja zaniha natanko enkrat na obhod in tir se sklene. Pri $n = 1$ (vzmet) zaniha dvakrat. Pri $n = -1$ je razmerje $\sqrt 2$ in rahlo moten tir se ne sklene.
+Krožnice so stabilne pri $n > -3$. Pri gravitaciji ($n = -2$) sta frekvenci enaki: razdalja zaniha natanko enkrat na obhod in tir se sklene. Pri $n = 1$ (vzmet) zaniha dvakrat. Pri $n = -1$ je razmerje $\sqrt 2$ in rahlo moten tir se v splošnem ne sklene.
 
 ## Rešeni primeri
 
@@ -245,12 +245,12 @@ $\dfrac{M}{M_S} = \dfrac{a^3}{T^2}$ ($a$ v $\mathrm{a.\,e.}$, $T$ v letih), $\qu
 
 **Rešitev:**
 
-1. Parsek je razdalja, s katere se astronomska enota vidi pod kotom $1''$. Zato je $a = 0{,}1250 \cdot 8277 \approx 1035$ (v $\mathrm{a.\,e.}$).
-2. (a) Tretji Keplerjev zakon delimo z enačbo za Zemljo in Sonce. Masa je $\dfrac{1035^3}{16{,}05^2} \approx 4{,}30 \cdot 10^6$ Sončevih mas.
-3. (b) Pericenter: $r_p = 1035 \cdot (1 - 0{,}8844) \approx 120$ (v $\mathrm{a.\,e.}$), približno štirikrat dlje, kot je Neptun od Sonca.
-4. Formulo za $v_p$ dobimo iz tiste v Primeru 1, če $\sqrt{GM/a}$ zapišemo kot $2\pi a/T$. Leto ima $3{,}15576 \cdot 10^7\,\mathrm{s}$, zato je $\dfrac{2\pi a}{T} \approx 1{,}921 \cdot 10^3\,\mathrm{km/s}$.
+1. Parsek je razdalja, s katere se astronomska enota vidi pod kotom $1''$. Zato je $a = 0{,}1250 \cdot 8277 \approx 1034{,}6$ (v $\mathrm{a.\,e.}$).
+2. (a) Tretji Keplerjev zakon delimo z enačbo za Zemljo in Sonce. Masa je $\dfrac{1034{,}6^3}{16{,}05^2} \approx 4{,}30 \cdot 10^6$ Sončevih mas.
+3. (b) Pericenter: $r_p = 1034{,}6 \cdot (1 - 0{,}8844) \approx 120$ (v $\mathrm{a.\,e.}$), približno štirikrat dlje, kot je Neptun od Sonca.
+4. Formulo za $v_p$ dobimo iz tiste v Primeru 1, če $\sqrt{GM/a}$ zapišemo kot $2\pi a/T$. Leto ima $3{,}15576 \cdot 10^7\,\mathrm{s}$, zato je $\dfrac{2\pi a}{T} \approx 1{,}920 \cdot 10^3\,\mathrm{km/s}$.
 5. Koren je $\sqrt{1{,}8844/0{,}1156} \approx 4{,}037$. Hitrost v pericentru je $v_p \approx 7{,}75 \cdot 10^3\,\mathrm{km/s}$, to je $2{,}6\,\%$ svetlobne.
-6. (c) Iz opazovanj neposredno dobimo kot in čas, zato je izračunana hitrost sorazmerna z razdaljo $R_0$. Pri takratni oceni je $7{,}75 \cdot 8122/8277 \approx 7{,}61$ (v $10^3\,\mathrm{km/s}$).
+6. (c) Iz opazovanj neposredno dobimo kot in čas, zato je izračunana hitrost sorazmerna z razdaljo $R_0$. Pri takratni oceni je $7{,}752 \cdot 8122/8277 \approx 7{,}61$ (v $10^3\,\mathrm{km/s}$).
 7. Odgovor: masa je $4{,}30 \cdot 10^6$ Sončevih mas, zvezda pride na $120$ astronomskih enot in ima tam približno $7750\,\mathrm{km/s}$. Od objavljene vrednosti se razlikuje predvsem zaradi novejše, večje ocene razdalje; preostanek je pod $1\,\%$.
 
 ### Primer 4 – zdaj ti: obiskovalec od drugod
@@ -344,7 +344,7 @@ Delec z maso $\mu$ se giblje v zasenčenem privlačnem polju $V(r) = -\dfrac{k}{
 4. Števec je pozitiven za $z < \dfrac{1 + \sqrt 5}{2} \approx 1{,}618$.
 5. (b) Levi izraz je hkrati razmerje $\omega_r^2/\omega_\varphi^2$. Pri $z = 0{,}5$ je $1{,}25/1{,}5 \approx 0{,}8333$.
 6. Med zaporednima pericentroma mine čas $2\pi/\omega_r$, delec se v njem zasuče za $360^\circ\cdot\omega_\varphi/\omega_r = 360^\circ/\sqrt{0{,}8333} \approx 394{,}4^\circ$.
-7. (c) Kot je večji od $360^\circ$, zato se pericenter na vsak obhod pomakne za $34{,}4^\circ$ v smeri kroženja.
+7. (c) Kot je večji od $360^\circ$, zato se pericenter vsakič pomakne za $34{,}4^\circ$ v smeri kroženja.
 8. Odgovor: krožnice so stabilne za $r_0 < 1{,}618\lambda$; pri $r_0 = \lambda/2$ sta pericentra $394{,}4^\circ$ narazen. Pri $r_0 \ll \lambda$ se vrnemo k $360^\circ$, h Keplerjevemu primeru.
 
 ### Naloga 3
@@ -385,7 +385,7 @@ točka: 0; 0,5 | C | desno
 podnapis: Konica vektorja hitrosti potuje po krožnici
 :::
 
-S slike preberemo skoraj vse. Pri $\varepsilon < 1$ je izhodišče znotraj krožnice, zato hitrost med obhodom kaže zaporedoma v vse smeri: telo zveznico obkroži in se vrne. Razmerje hitrosti v pericentru in apocentru je $(1 + \varepsilon) : (1 - \varepsilon)$, pri $\varepsilon = 0{,}5$ torej $3 : 1$. Pri $\varepsilon = 1$ leži izhodišče na krožnici: telo v neskončnosti obstane. Pri $\varepsilon > 1$ je izhodišče zunaj, telo prepotuje samo lok med tangentama iz izhodišča. Dolžina tangente je $v_\infty = \frac{k}{\Gamma}\sqrt{\varepsilon^2 - 1}$, kot med njima pa določi odklon.
+S slike preberemo skoraj vse. Pri $\varepsilon < 1$ je izhodišče znotraj krožnice, zato hitrost med obhodom kaže zaporedoma v vse smeri: telo obkroži središče in se vrne. Razmerje hitrosti v pericentru in apocentru je $(1 + \varepsilon) : (1 - \varepsilon)$, pri $\varepsilon = 0{,}5$ torej $3 : 1$. Pri $\varepsilon = 1$ leži izhodišče na krožnici: telo v neskončnosti obstane. Pri $\varepsilon > 1$ je izhodišče zunaj, telo prepotuje samo lok med tangentama iz izhodišča. Dolžina tangente je $v_\infty = \frac{k}{\Gamma}\sqrt{\varepsilon^2 - 1}$, kot med njima pa določi odklon.
 
 ## Drugače: Uporaba v stroki
 
@@ -395,7 +395,7 @@ S slike preberemo skoraj vse. Pri $\varepsilon < 1$ je izhodišče znotraj krož
 
 **Vesoljska tehnika.** Srečanje v tirnici načrtujejo z razlikami obhodnih časov, kot v Primeru 2. Prehod med krožnicama po pol elipse, ki se dotika obeh (Hohmannov prehod), zahteva dva potiska, oba izračunamo iz zveze za $v^2$.
 
-**Jedrska fizika.** Pri odbojni sili ima $k$ nasproten predznak, vsi tiri so hiperbole. Zvezo med odklonom delca alfa in razdaljo, na kateri bi šel mimo jedra brez sile, je uporabil Rutherford in iz porazdelitve odklonov sklepal, da je pozitivni naboj atoma zbran v majhnem jedru.
+**Jedrska fizika.** Pri odbojni sili ima $k$ nasproten predznak; vsi tiri z $\Gamma \neq 0$ so hiperbole. Zvezo med odklonom delca alfa in razdaljo, na kateri bi šel mimo jedra brez sile, je uporabil Rutherford in iz porazdelitve odklonov sklepal, da je pozitivni naboj atoma zbran v majhnem jedru.
 
 ## Drugače: Bolj natančno
 
@@ -534,12 +534,12 @@ vrednost: 3*5553.6*5/7668.6 | 10.86
 vrednost: 7.6686*10.884 | 83.47
 vrednost: 7668.6*(10/7.6686)/(3*5553.6) | 0.6002
 vrednost: 0.125*8277 | 1034.6
-vrednost: 1035^3/16.05^2/10^6 | 4.304
-vrednost: 1035*(1-0.8844) | 119.6
-vrednost: 2*pi*1035*1.495978707*10^8/(16.05*3.15576*10^7) | 1920.7
+vrednost: 1034.6^3/16.05^2/10^6 | 4.299
+vrednost: 1034.6*(1-0.8844) | 119.6
+vrednost: 2*pi*1034.6*1.495978707*10^8/(16.05*3.15576*10^7) | 1920.0
 vrednost: sqrt(1.8844/0.1156) | 4.037
-vrednost: 1920.7*4.0375 | 7755
-vrednost: 7.755*8122/8277 | 7.610
+vrednost: 1920.0*4.0375 | 7752
+vrednost: 7.752*8122/8277 | 7.607
 vrednost: 1+3.8282*10^10*26330^2/(1.32712*10^20) | 1.200
 vrednost: sqrt(2*1.32712*10^20/(3.8282*10^10))/1000 | 83.27
 vrednost: sqrt(26.33^2+83.27^2) | 87.33
