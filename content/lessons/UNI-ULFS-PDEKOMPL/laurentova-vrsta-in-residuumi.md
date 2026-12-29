@@ -111,6 +111,14 @@ $$\oint_C f(z)\,dz = 2\pi i\sum_{k=1}^{N}\operatorname{Res}(f, a_k).$$
 $$\oint_C f\,dz = \sum_{k=1}^{N}\oint_{C_k} f\,dz.$$
 Na $C_k$ Laurentovo vrsto integriramo členoma, kar smemo, ker na krožnici konvergira enakomerno. Po 1. točki ostane $2\pi i\operatorname{Res}(f, a_k)$. $\square$
 
+Izrek preizkusi na sliki. Funkcija $w(z) = \frac{5z - 7}{i(z - 1)(z - 2)}$ ima pola $1$ in $2$ z residuumoma $\frac2i$ in $\frac3i$ (izračun je v primeru 1). Pot je gumica, pola sta žeblja. Najprej napovej, kaj bo z integralom, nato gumico raztegni navzgor in navzdol, ne da bi prečkal žebelj. Potem desni ročaj potegni čez pol $2$ in nazadnje objemi samo pol $2$.
+
+:::skica gumica-in-poli/gumica
+opis: Interaktivna skica. Sklenjena pot je gumica okoli žebljev, polov 1 in 2 z residuumoma 2/i in 3/i. Na začetku je to krožnica s polmerom 1,5 okoli 0: objame samo pol 1 in integral je 4π. Učenec vleče štiri ročaje na gumici ali premakne celo gumico. Oblika in dolžina se spreminjata, integral pa ostane enak, dokler gumica ne prečka pola: okoli obeh polov je 10π, samo okoli pola 2 je 6π, brez polov 0. Graf kaže, kako se integral nabira po poti.
+:::
+
+Oblika gumice vpliva samo na to, kje na poti se integral nabira, ne pa na končno vrednost. Ko objame še pol $2$, se ta poveča za $2\pi i\cdot\frac3i = 6\pi$.
+
 :::premisli
 Integral $\oint \frac{dz}{z^2 + 1}$ po krožnici $|z| = 2$ je $0$. Ali iz tega sledi, da je funkcija v krogu holomorfna? Izračunaj oba residuuma.
 ---

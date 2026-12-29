@@ -62,6 +62,14 @@ Tu je $u = x^2 + y^2$ in $v = 0$. Enačbi zahtevata $2x = 0$ in $2y = 0$, torej 
 
 **4. Kaj odvod naredi s sliko.** Blizu $z_0$ je $f(z_0 + h) \approx f(z_0) + f'(z_0)\,h$. Množenje s kompleksnim številom $f'(z_0) \ne 0$ majhen vektor $h$ raztegne za faktor $|f'(z_0)|$ in zavrti za kot $\arg f'(z_0)$. Vse vektorje v točki zavrti enako, zato se koti med krivuljami ohranijo. Taka preslikava je **konformna**. Kjer je $f'(z_0) = 0$, sklep odpove: $z^2$ v točki $0$ kote podvoji.
 
+Oglej si to na drobnem kvadratku s črko F okoli točke $z_0 = 2 + i$. Pri $z^2$ je tam odvod $4 + 2i$. Najprej napovej, kakšna bo slika kvadratka pri $z^2$, $\bar z$ in $|z|^2$, nato izberi funkcijo in kvadratek povleci drugam. Primerjaj sliki modre stranice (korak v desno) in oranžne (korak navzgor).
+
+:::skica kvadratek-in-slika/kvadratek
+opis: Interaktivna skica. Levo je v ravnini z kvadratek s stranico 0,5 in črko F okoli točke 2 + i, desno njegova slika v istem merilu. Učenec izbere funkcijo in vleče kvadratek. Pri z² je slika okoli 3 + 4i skoraj kvadrat, zavrten za 26,6° in raztegnjen s faktorjem 4,47. Pri konjugiranem z je enako velik, a prezrcaljen. Pri kvadratu absolutne vrednosti se splošči v daljico na realni osi.
+:::
+
+Pri $z^2$ je slika zavrten in povečan kvadratek, pri $\bar z$ prezrcaljen, pri $|z|^2$ sploščen v daljico. Od teh treh funkcij je holomorfna samo $z^2$.
+
 Vodoravnice $v = d$ in navpičnice $u = c$ se v ravnini $w = u + iv$ sekajo pravokotno. Če je $f' \ne 0$, se zato pravokotno sekajo tudi krivulje $u(x, y) = c$ in $v(x, y) = d$ v ravnini $z$. Pri toku so to **ekvipotenciale** in **tokovnice**.
 
 :::risba graf
