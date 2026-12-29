@@ -102,3 +102,7 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 11. XAN3/integrali-s-parametrom + UMAT/metoda-najmanjsih-kvadratov
 12. BIOMET/regresija-in-korelacija + CSTAT/linearna-regresija
 13. OPB/relacijski-model + ASTAT/neparametricni-testi
+
+## Left for later lessons (physics)
+- MATFIZ/parcialne-diferencialne-enacbe: Green's functions, Poisson and other inhomogeneous equations, cylindrical and spherical coordinates (Bessel, Legendre), Sturm-Liouville, Robin eigenvalues, waves in 2D and 3D.
+- After hamiltonov-formalizem: Hamilton-Jacobi, action-angle variables, perturbations; the variational principle (WMEH2/hamiltonov-princip).
