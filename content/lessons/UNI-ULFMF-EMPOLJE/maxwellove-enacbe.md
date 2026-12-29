@@ -56,6 +56,12 @@ Izraz v oklepaju je brez divergence tudi takrat, ko se naboj kopiči. Postavimo 
 
 Ta tok ni gibanje naboja, ampak ima enak magnetni učinek. Med ploščama s ploščino $S$ je $E = Q/(\varepsilon_0S)$, zato je pri zanemarjenem robu premikalni tok $\varepsilon_0S\,\dot E = \dot Q = I$. Ploskvi se spet ujemata. Ohranitev naboja sama popravka ne določi enolično; da je ravno ta pravi, potrjujejo poskusi, najprej z obstojem valov.
 
+Ploskev lahko od vodnika v režo premakneš tudi zvezno. V spodnji skici je zanka ožja od plošč, zato ploskev zajame le del električnega polja, njena stena pa seka levo ploščo. Najprej napovej, kolikšen premikalni tok gre skoznjo v reži. Nato povleci dno ploskve sem in tja ter spremeni polmer zanke. Kaj ostane ves čas enako in zakaj mora biti tako?
+
+:::skica ploskev-v-rezo/tok
+opis: Interaktivna skica. Po vodniku teče stalen tok 1,00 mA in polni kondenzator z okroglima ploščama s polmerom 30 mm. Zanka okoli levega vodnika miruje, učenec pa premika dno ploskve, napete nanjo, in spreminja polmer zanke od 10 do 40 mm, na začetku 15 mm. Graf kaže prevodni in premikalni tok skozi ploskev glede na lego dna. Ob vodniku je ves tok prevodni; v reži je pri polmeru 15 mm premikalnega 0,25 mA in prevodnega skozi steno 0,75 mA, pri 30 mm ali več je ves premikalni. Vsota je povsod 1,00 mA.
+:::
+
 ### Štiri enačbe
 
 **Maxwellove enačbe** v diferencialni obliki so
@@ -183,6 +189,12 @@ $$\frac{\partial w}{\partial t} + \nabla\cdot\vec S = -\vec j_{\mathrm{pr}}\cdot
 **Dokaz.** Za poljubni polji velja $\nabla\cdot(\vec E\times\vec H) = \vec H\cdot(\nabla\times\vec E) - \vec E\cdot(\nabla\times\vec H)$. Vstavimo enačbi z rotorjem: desna stran je $-\vec H\cdot\frac{\partial\vec B}{\partial t} - \vec E\cdot\frac{\partial\vec D}{\partial t} - \vec j_{\mathrm{pr}}\cdot\vec E$. Zaradi linearnosti sta prva dva člena skupaj $-\frac{\partial w}{\partial t}$. $\blacksquare$
 
 **Poyntingov vektor** $\vec S$ je gostota energijskega toka; v praznem prostoru je $\vec S = \frac{1}{\mu_0}\vec E\times\vec B$. Integral izreka po prostornini pove: moč, ki priteče skozi površino, je enaka prirastku energije polja in moči, ki jo polje oddaja prostim nabojem. V uporniku je slednja Joulova moč $\sigma E^2$ na prostornino.
+
+Vrnimo se h kondenzatorju, ki se polni. Preden vklopiš tok, s pravilom za $\vec E\times\vec H$ napovej, od kod pride energija v prostor med ploščama. Nato tok obrni in napovej še enkrat.
+
+:::skica ploskev-v-rezo/energija
+opis: Interaktivna skica. Kondenzator z okroglima ploščama s polmerom 30 mm v razmiku 5,0 mm se s tokom 1,00 mA v 5 mikrosekundah napolni na 1 kV. Učenec napove smer energijskega toka in vklopi tok. Poyntingov vektor kaže s strani proti osi, moč skozi plašč enakomerno naraste od 0 do 1 W, energija polja do 2,50 mikrojoula. Ko učenec tok obrne, se obrneta magnetno polje in Poyntingov vektor, energija odteče skozi plašč navzven.
+:::
 
 ### V prevodniku: vdorna globina
 

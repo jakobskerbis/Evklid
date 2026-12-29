@@ -228,6 +228,12 @@ Jekleni krogli z $\mu_r = 300$ in brez trajne magnetizacije zamenjamo jeklo z dr
 Za manj kot odstotek. Pri krogli je $M = 3\frac{\mu_r - 1}{\mu_r + 2}H_0$. Ulomek je v prvem primeru $0{,}990$, v drugem $0{,}999$. Desetkrat bolj dovzetna snov ima približno desetkrat manjši $H$ v notranjosti, $M$ pa ostane skoraj $3H_0$.
 :::
 
+Kaj pa oblika? Kroglo iz istega jekla v mislih preoblikujemo v podolgovat elipsoid z razmerjem osi $5 : 1$ in enako prostornino, polje je vzdolž njegove osi. Najprej napovej odklon $2{,}00\,\mathrm m$ nad središčem in zapelji čoln čez telo. Nato pri isti obliki spreminjaj $\mu_r$, potem pa pri istem $\mu_r$ obliko. Bodi pozoren, pri kateri obliki se zamenjava snovi najbolj pozna, in to razloži s produktom $N\chi$.
+
+:::skica oblika-in-jeklo/odklon
+opis: Interaktivna skica. Levo je jekleno telo v Zemljinem polju 48,3 mikrotesla s silnicami skozi telo, desno graf odklona, ki ga izmeri magnetometer na čolnu 2 m nad središčem telesa. Učenec izbere obliko od plošče 1 : 5 prek krogle do palice 5 : 1 z enako prostornino in relativno permeabilnost od 30 do 3000, napove odklon in zapelje čoln. Krogla da pri 300 odklon 40,3 nT, pri 3000 pa 40,7 nT; palica 5 : 1 da 243 in 256 nT, plošča 1 : 5 obakrat približno 18 nT.
+:::
+
 ### Energija magnetnega polja
 
 Pri povečevanju toka se inducira električno polje $\vec E$, vir mora proti njemu (poleg Joulovih izgub) opraviti delo z močjo $-\int\vec j_{\mathrm{pr}}\cdot\vec E\,\mathrm dV$. Vstavimo $\vec j_{\mathrm{pr}} = \nabla\times\vec H$, integriramo po delih in uporabimo indukcijski zakon $\nabla\times\vec E = -\partial\vec B/\partial t$. Pri počasnih spremembah in omejenem viru je delo
