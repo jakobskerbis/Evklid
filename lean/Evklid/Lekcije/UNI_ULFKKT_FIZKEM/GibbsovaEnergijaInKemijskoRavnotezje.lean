@@ -6,7 +6,7 @@ Model: količine so realna števila v osnovnih enotah SI (J, mol, K), tlaki v ak
 (dS ≥ Q/T), dU = T dS − p dV za stalno sestavo, plinska enačba, dG/dT = −S. Kemijski potencial je `mu` = μ° + RT ln a (enačba iz lekcije,
 za idealno zmes in topljence privzeta), `dGr` = Σ ν_i μ_i, `Qr` = Π a_i^ν_i. `Kr` = exp(−ΔrG°/RT); da je to kvocient Q v ravnotežju, dokaže
 izrek `konstanta`. `Gz` je Gibbsova energija idealne zmesi A in B glede na čisti A. »≈« je dokazan z mejo napake.
-Ni v Leanu: drugi zakon in μ = μ° + RT ln a kot naravna zakona, fugativnost in koeficienti aktivnosti, hitrost reakcij, delovanje encimov
+Ni v Leanu: drugi zakon in μ = μ° + RT ln a kot naravna zakona, fugativnost in koeficienti aktivnosti, razvijanje beljakovin pri ohlajanju, hitrost reakcij, delovanje encimov
 in celice (ustaljeno stanje), uporabe v stroki, zgodbe, risbe in interaktivna skica.
 -/
 module
@@ -230,6 +230,23 @@ theorem odstotek : 3.8 < |(418 - 310.15 * (1.25 * 1.01) : ℝ) - (418 - 310.15 *
   rw [show (418 - 310.15 * (1.25 * 1.01) : ℝ) - (418 - 310.15 * 1.25) = -3.876875 by norm_num, abs_neg]
   rw [abs_of_pos (by norm_num)]; constructor <;> norm_num
 
+/-- 3. Pri 334,4 K je ΔG° = 0, torej K = 1 in delež razvite oblike K/(1 + K) je polovica.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#polovica
+besedilo: »Pri $418/1{,}25 = 334{,}4\,\mathrm{K}$, torej pri $61\,^\circ\mathrm{C}$, je razvite in zvite oblike enako.« -/
+theorem polovica (R : ℝ) : Kr R 334.4 (G 418 334.4 1.25) = 1 ∧ Kr R 334.4 (G 418 334.4 1.25) / (1 + Kr R 334.4 (G 418 334.4 1.25)) = 1 / 2 := by
+  have e : Kr R 334.4 (G 418 334.4 1.25) = 1 := by rw [Kr, show G 418 334.4 1.25 = 0 by norm_num [G]]; simp
+  exact ⟨e, by rw [e]; norm_num⟩
+
+/-- 3, premisli. Pri ΔS > 0 člen −T ΔS z rastočo T pada; pri 334,4 K je po velikosti enak entalpijskemu, nad njo večji.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#entropijski-clen
+besedilo: »člen $-T\Delta S^\circ$ z rastočo $T$ postaja bolj negativen. Pri $334{,}4\,\mathrm{K}$ dohiti entalpijskega, nad njo prevlada.« -/
+theorem entropijski_clen : (∀ S T₁ T₂ : ℝ, 0 < S → T₁ < T₂ → -(T₂ * S) < -(T₁ * S)) ∧ (334.4 * 1.25 : ℝ) = 418 ∧
+    ∀ T : ℝ, 334.4 < T → 418 < T * 1.25 :=
+  ⟨fun _ _ _ hS h => neg_lt_neg (mul_lt_mul_of_pos_right h hS), by norm_num, fun T h => by linarith⟩
+
+example := entropijski_clen.1 1 1 2 one_pos (by norm_num)
+example := entropijski_clen.2.2 335 (by norm_num)
+
 /-! ## Razlaga 4 in 5 -/
 
 /-- 4. Tvorbene vrednosti: g_i je Gibbsova energija mola snovi, gf_i razlika do elementov (g0), e_ij število atomov. Ker reakcija ohranja
@@ -250,7 +267,7 @@ theorem tvorbene {ι κ : Type} [Fintype ι] [Fintype κ] (ν g gf : ι → ℝ)
     rw [Finset.sum_sub_distrib, z, sub_zero, dGr]
   · simp only [dGr, Finset.mul_sum, mul_assoc]
 
-example := tvorbene (ι := Fin 2) (κ := Unit) ![1, -1] ![5, 3] ![4, 2] (fun _ _ => 1) (fun _ => 1)
+example := tvorbene (ι := Fin 2) (κ := Unit) (![1, -1]) (![5, 3]) (![4, 2]) (fun _ _ => 1) (fun _ => 1)
   (fun i => by fin_cases i <;> norm_num) (fun _ => by norm_num [Fin.sum_univ_two])
 
 /-- 4. Drugi način: iz g_i = H_i − T S_i.
@@ -558,6 +575,16 @@ theorem vant_hoff (g k : ℝ → ℝ) (R T H S : ℝ) (hR : R ≠ 0) (hT : T ≠
 example := vant_hoff (fun _ => 0) (fun _ => 1) 1 1 0 0 one_ne_zero one_ne_zero (Eventually.of_forall fun t => by simp)
   (by simpa using hasDerivAt_const (1 : ℝ) (0 : ℝ)) (by norm_num [G])
 
+/-- 8. Pri stalnih ΔrH° in ΔrS° je odvod izraza za ln K po T enak ΔrH°/(RT²).
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#odvod-ln-k
+besedilo: »$$\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_\mathrm{r}H^\circ}{RT^2}$$« -/
+theorem odvod_ln_k (H S R T : ℝ) (hR : R ≠ 0) (hT : T ≠ 0) : HasDerivAt (fun t => -(H / (R * t)) + S / R) (H / (R * T ^ 2)) T := by
+  convert ((hasDerivAt_inv hT).const_mul (-(H / R))).add_const (S / R) using 1
+  · funext t; rw [← div_div]; ring
+  · field_simp
+
+example := odvod_ln_k 1 1 1 1 one_ne_zero one_ne_zero
+
 /-- 8. Integrirana oblika pri stalni entalpiji.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#integrirana
 besedilo: »$$\ln\frac{K_2}{K_1} = -\frac{\Delta_\mathrm{r}H^\circ}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).$$« -/
@@ -750,6 +777,45 @@ theorem metanol_meja (T : ℝ) (h : Real.log (8.0 / (12 * 30 ^ 2) / Kr R0 298.15
 example := metanol_meja (1 / (1 / 298.15 + R0 / 90500 * Real.log (8.0 / (12 * 30 ^ 2) / Kr R0 298.15 (-25100))))
   (by rw [one_div_one_div, R0]; ring)
 
+/-- Primer 3: Q iz stehiometričnih števil (−1, −2, 1) je p(CH₃OH)/(p(CO) p(H₂)²); če vse tlake povečamo s-krat (s > 1), se Q zmanjša s²-krat.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#metanol-tlak
+besedilo: »Visok tlak pomaga, ker zmanjša $Q$« -/
+theorem metanol_tlak (a b c s : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hs : 1 < s) :
+    Qr ![-1, -2, 1] ![a, b, c] = c / (a * b ^ 2) ∧
+    Qr ![-1, -2, 1] ![s * a, s * b, s * c] = Qr ![-1, -2, 1] ![a, b, c] / s ^ 2 ∧
+    Qr ![-1, -2, 1] ![s * a, s * b, s * c] < Qr ![-1, -2, 1] ![a, b, c] := by
+  have s0 : 0 < s := one_pos.trans hs
+  have q : ∀ x y z : ℝ, 0 < x → 0 < y → Qr ![-1, -2, 1] ![x, y, z] = z / (x * y ^ 2) := fun x y z hx hy => by
+    simp [Qr, Fin.prod_univ_three, Real.rpow_neg_one, Real.rpow_neg hy.le, div_eq_mul_inv, mul_comm]
+  have e : Qr ![-1, -2, 1] ![s * a, s * b, s * c] = Qr ![-1, -2, 1] ![a, b, c] / s ^ 2 := by
+    rw [q _ _ _ (mul_pos s0 ha) (mul_pos s0 hb), q _ _ _ ha hb]; field_simp
+  refine ⟨q _ _ _ ha hb, e, ?_⟩
+  rw [e]
+  refine div_lt_self ?_ (one_lt_pow₀ hs two_ne_zero)
+  rw [q _ _ _ ha hb]; positivity
+
+example := metanol_tlak 12 30 8 2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Primer 3: pod mejno temperaturo je Q < K (metanol nastaja), nad njo Q > K (razpada); meja je 568 K (na 0,5).
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#metanol-razpad
+besedilo: »Nad približno $568\,\mathrm{K}$ ($295\,^\circ\mathrm{C}$) bi začel razpadati.« -/
+theorem metanol_razpad : ∃ Tm : ℝ, |Tm - 568| ≤ 0.5 ∧ ∀ T k : ℝ, 0 < T → 0 < k →
+    Real.log (k / Kr R0 298.15 (-25100)) = -(-90500 / R0) * (1 / T - 1 / 298.15) →
+      (8.0 / (12 * 30 ^ 2) < k ↔ T < Tm) ∧ (k < 8.0 / (12 * 30 ^ 2) ↔ Tm < T) := by
+  refine ⟨1 / (1 / 298.15 + R0 / 90500 * Real.log (8.0 / (12 * 30 ^ 2) / Kr R0 298.15 (-25100))),
+    (metanol_meja _ (by rw [one_div_one_div, R0]; ring)).2.1, fun T k hT hk h => ?_⟩
+  have q0 : (0 : ℝ) < 8.0 / (12 * 30 ^ 2) := by norm_num
+  have l := (ln_ocena (-11) : (-7.2078601 : ℝ) ≤ Real.log (8.0 / (12 * 30 ^ 2)) ∧ Real.log (8.0 / (12 * 30 ^ 2)) ≤ -7.2078596)
+  rw [Real.log_div hk.ne' (kr_poz _ _ _).ne', Kr, Real.log_exp, R0] at h
+  rw [Real.log_div q0.ne' (kr_poz _ _ _).ne', Kr, Real.log_exp, R0]
+  have m : 0 < 1 / 298.15 + 8.314 / 90500 * (Real.log (8.0 / (12 * 30 ^ 2)) - - -25100 / (8.314 * 298.15)) := by linarith [l.1]
+  have e : Real.log k = 90500 / 8.314 * (1 / T - 1 / 298.15) + 25100 / (8.314 * 298.15) := by linarith
+  rw [lt_one_div hT m, one_div_lt m hT, ← Real.log_lt_log_iff q0 hk, ← Real.log_lt_log_iff hk q0, e]
+  constructor <;> constructor <;> intro h <;> linarith
+
+example := metanol_razpad.choose_spec.2 500 (Real.exp (-(-90500 / R0) * (1 / 500 - 1 / 298.15)) * Kr R0 298.15 (-25100)) (by norm_num)
+  (mul_pos (Real.exp_pos _) (kr_poz _ _ _)) (by rw [mul_div_cancel_right₀ _ (kr_poz _ _ _).ne', Real.log_exp])
+
 /-! ## Primer 4 -/
 
 /-- Primer 4: ln K' = −0,659 in K' = 0,52.
@@ -781,6 +847,18 @@ theorem standardna_nic (R T g : ℝ) (h : R * T ≠ 0) : g = 0 ↔ Kr R T g = 1 
   rw [Kr, Real.exp_eq_one_iff, div_eq_zero_iff, or_iff_left h, neg_eq_zero]
 
 example := standardna_nic 1 1 1 (by norm_num)
+
+/-- Kilojouli v eksponentu z R v joulih: pri 25 °C za vsako vrednost do 100 (kJ/mol) po velikosti dobimo K med 0,9 in 1,1.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#jouli-in-kilojouli
+besedilo: »Če v eksponent vstaviš kilojoule in $R$ v joulih, dobiš $K \approx 1$ za skoraj vsako reakcijo.« -/
+theorem kilojouli (g : ℝ) (h : |g| ≤ 100) : |Kr R0 (K 25) g - 1| ≤ 0.1 := by
+  have c : R0 * K 25 = 2478.8191 := by norm_num [R0, K]
+  have b : |-g / (R0 * K 25)| ≤ 0.05 := by
+    rw [c, abs_div, abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 2478.8191), div_le_iff₀ (by norm_num)]; linarith
+  rw [Kr]
+  exact (Real.abs_exp_sub_one_le (b.trans (by norm_num))).trans (by linarith)
+
+example := kilojouli (-40.7) (by rw [abs_le]; constructor <;> norm_num)
 
 /-- Razlika obratnih vrednosti ni obratna vrednost razlike (ima celo nasprotni predznak).
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#obratne-temperature
@@ -845,6 +923,31 @@ example := vezava_37 (8.314 * Real.log (1.0 / 4.2) / (1 / 288.15 - 1 / 308.15))
   (by rw [show (1.0e6 / 4.2e6 : ℝ) = 1.0 / 4.2 by norm_num, R0, K, K]; ring) (by positivity)
   (by rw [mul_div_cancel_right₀ _ (by norm_num), Real.log_exp])
 
+/-- Naloga 1, sklep: ΔrH° < 0 in ΔrS° < 0 pri 37 °C; ker je ΔrG° = ΔrH° − T ΔrS°, entropijski člen −T ΔrS° > 0 vezavi nasprotuje.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#vezava-poganja
+besedilo: »vezavo poganja entalpija, entropija ji nasprotuje.« -/
+theorem vezava_poganja (H k S : ℝ) (h : Real.log (1.0e6 / 4.2e6) = -(H / R0) * (1 / K 35 - 1 / K 15)) (h0 : 0 < k)
+    (hk : Real.log (k / 4.2e6) = -(H / R0) * (1 / K 37 - 1 / K 15)) (hS : G H (K 37) S = -(R0 * K 37 * Real.log k)) :
+    H < 0 ∧ S < 0 ∧ 0 < -(K 37 * S) ∧ G H (K 37) S < 0 ∧ |S - -57| ≤ 0.5 := by
+  have a := abs_le.1 (vezava_entalpija H h).2.2.2
+  have v := vezava_37 H k h h0 hk
+  have c : (0 : ℝ) < K 37 := by norm_num [K]
+  have e : (H - -(R0 * K 37 * Real.log k)) / K 37 = S := by
+    rw [← hS, G, div_eq_iff c.ne']; ring
+  have s := v.2.2.2.2.2.2
+  rw [e] at s
+  have g := abs_le.1 v.2.2.2.2.2.1
+  have n : S < 0 := by linarith [(abs_le.1 s).2]
+  exact ⟨by linarith [a.2], n, by linarith [mul_neg_of_pos_of_neg c n], by rw [hS]; linarith [g.2], s⟩
+
+example := vezava_poganja (8.314 * Real.log (1.0 / 4.2) / (1 / 288.15 - 1 / 308.15))
+  (Real.exp (-(8.314 * Real.log (1.0 / 4.2) / (1 / 288.15 - 1 / 308.15) / R0) * (1 / K 37 - 1 / K 15)) * 4.2e6)
+  ((8.314 * Real.log (1.0 / 4.2) / (1 / 288.15 - 1 / 308.15) - -(R0 * K 37 * Real.log (Real.exp (-(8.314 * Real.log (1.0 / 4.2) /
+    (1 / 288.15 - 1 / 308.15) / R0) * (1 / K 37 - 1 / K 15)) * 4.2e6))) / K 37)
+  (by rw [show (1.0e6 / 4.2e6 : ℝ) = 1.0 / 4.2 by norm_num, R0, K, K]; ring) (by positivity)
+  (by rw [mul_div_cancel_right₀ _ (by norm_num), Real.log_exp])
+  (by rw [G, mul_div_cancel₀ _ (by norm_num [K])]; ring)
+
 /-- Naloga 1, korak 6: zasedeni delež iz K = [RL]/([R][L]) in vrednost 0,81 (na 0,005) za K iz izreka `vezava_37`.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#zasedenost
 besedilo: »\frac{K[\mathrm{L}]}{1 + K[\mathrm{L}]} = \frac{4{,}38}{5{,}38} = 0{,}81$$« -/
@@ -902,6 +1005,25 @@ theorem baker_oksidira : |Real.log (1 / 5.0e-6) - 12.21| ≤ 0.005 ∧
   have l := (ln_ocena 17 : (12.2060724 : ℝ) ≤ Real.log (1 / 5.0e-6) ∧ Real.log (1 / 5.0e-6) ≤ 12.2060729)
   constructor <;> rw [abs_le] <;> (try simp only [R0, K]) <;> constructor <;> linarith [l.1, l.2]
 
+/-- Naloga 2, sklep: baker se ne oksidira (ΔrG > 0) natanko pod ravnotežnim tlakom, ki je 1,2 · 10⁻⁶ bar (na 5 · 10⁻⁸); sedanji plin ima
+Q < K.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#baker-ciscenje
+besedilo: »Tlak kisika mora biti pod $1{,}2 \cdot 10^{-6}\,\mathrm{bar}$« -/
+theorem baker_ciscenje : ∃ xr : ℝ, |xr - 1.2e-6| ≤ 5e-8 ∧
+    (∀ x : ℝ, 0 < x → (0 < -144300 + R0 * K 1000 * Real.log (1 / x) ↔ x < xr)) ∧ 1 / 5.0e-6 < Kr R0 (K 1000) (-144300) := by
+  have c : 0 < R0 * K 1000 := by norm_num [R0, K]
+  have b := (baker_tlak (Real.exp (-144300 / (R0 * K 1000))) (Real.exp_pos _) (by
+    have q : Qr ![-4, -1, 2] ![1, Real.exp (-144300 / (R0 * K 1000)), 1] = (Real.exp (-144300 / (R0 * K 1000)))⁻¹ := by
+      simp [Qr, Fin.prod_univ_three, Real.rpow_neg_one]
+    rw [q, Real.log_inv, Real.log_exp, mul_neg, mul_div_cancel₀ _ c.ne']; norm_num)).2.2.2.2
+  refine ⟨_, b, fun x hx => ?_, ?_⟩
+  · rw [one_div, Real.log_inv, ← Real.log_lt_iff_lt_exp hx, lt_div_iff₀ c]
+    constructor <;> intro h <;> linarith
+  · refine (smer R0 (K 1000) (-144300) (1 / 5.0e-6) (by norm_num [R0]) (by norm_num [K]) (by norm_num)).2.1.1 ?_
+    linarith [(abs_le.1 baker_oksidira.2).2]
+
+example := (baker_ciscenje.choose_spec.2.1 1e-6 (by norm_num))
+
 /-- Naloga 2, korak 5: ΔrG(T) sedanjega plina je pozitivna natanko nad T = 337 200/(151,5 + R ln Q) = 1333 K (na 0,5), to je 1060 °C.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#baker-meja
 besedilo: »$$T = \frac{337\,200}{151{,}5 + 101{,}5} = 1333\,\mathrm{K}$$« -/
@@ -952,6 +1074,14 @@ theorem presecisce (R T H S : ℝ) (h : R * T ≠ 0) (hS : S ≠ 0) :
 
 example := presecisce 1 1 1 1 (by norm_num) one_ne_zero
 
+/-- Strmina premice ln K proti 1/T je −ΔrH°/R: po velikosti večja strmina pomeni po velikosti večjo entalpijo.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#strmina
+besedilo: »Strmejša premica pomeni po absolutni vrednosti večjo reakcijsko entalpijo« -/
+theorem strmina (R H H' : ℝ) (hR : 0 < R) : |-(H / R)| < |-(H' / R)| ↔ |H| < |H'| := by
+  rw [abs_neg, abs_neg, abs_div, abs_div, div_lt_div_iff_of_pos_right (abs_pos.2 hR.ne')]
+
+example := strmina 1 1 2 one_pos
+
 /-! ## Preveri se -/
 
 /-- Kviz 1: krivulja z grafa (RT = 2,48, ΔrG° = −2); v P (0,95) je naklon pozitiven, v N (0,2) negativen, dno M je pri 0,69 (na 0,005).
@@ -978,6 +1108,21 @@ trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#kviz-razcep
 besedilo: »$K \approx 10^2$. Natančneje $e^{4{,}60} = 99$.« -/
 theorem kviz_razcep : |11400 / (R0 * K 25) - 4.60| ≤ 0.005 ∧ |Kr R0 (K 25) (-11400) - 99| ≤ 0.5 ∧ (11.4 : ℝ) = 2 * 5.7 := by
   refine ⟨by rw [abs_le]; constructor <;> norm_num [R0, K], (by rw [kr (x := 11400/(8.314*298.15)) (by norm_num [R0, K])]; exact okoli (exp_ocena (4.5979640) (4.5995609) (ha := (ln_ocena (a := 4.5900555) (b := 4.5979640) 6).2) (hb := (ln_ocena (a := 4.5995609) (b := 4.6001587) 6).1))), by norm_num⟩
+
+/-- Kviz 2, napačni odgovori: pri ΔrG° < 0 je K > 1; brez minusa dobimo 0,01 (na 0,001), s kilojouli 1,00 (na 0,005).
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#kviz-razcep-napake
+besedilo: »pri negativni vrednosti sledi $K > 1$.« -/
+theorem kviz_razcep_napake : (∀ R T g : ℝ, 0 < R → 0 < T → g < 0 → 1 < Kr R T g) ∧ |Kr R0 (K 25) 11400 - 0.01| ≤ 0.001 ∧
+    |Kr R0 (K 25) (-11.4) - 1.00| ≤ 0.005 := by
+  refine ⟨fun R T g hR hT hg => Real.one_lt_exp_iff.2 (div_pos (neg_pos.2 hg) (mul_pos hR hT)), ?_, ?_⟩
+  · rw [kr (x := -11400 / (8.314 * 298.15)) (by norm_num [R0, K])]
+    exact (okoli (exp_ocena (-4.5999641) (-4.5979640) (ha := (ln_ocena (a := -4.7105318) (b := -4.5999641) (-7)).2) (hb := (ln_ocena (a := -4.5979640) (b := -4.5098590) (-7)).1)) :
+      |Real.exp (-11400 / (8.314 * 298.15)) - 0.01| ≤ 0.001)
+  · rw [kr (x := 11.4 / (8.314 * 298.15)) (by norm_num [R0, K])]
+    exact (okoli (exp_ocena (0.0035989) (0.0049856) (ha := (ln_ocena (a := -0.0050136) (b := 0.0035989) (-1)).2) (hb := (ln_ocena (a := 0.0049856) (b := 0.0049886) (0)).1)) :
+      |Real.exp (11.4 / (8.314 * 298.15)) - 1.00| ≤ 0.005)
+
+example := kviz_razcep_napake.1 1 1 (-1) one_pos one_pos (by norm_num)
 
 /-- Kviz 3: prispevek okolice −ΔH/(RT) se pri eksotermni reakciji z rastočo T zmanjšuje.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#kviz-okolica
@@ -1011,12 +1156,23 @@ theorem kviz_podvojitev (H k₁ k₂ : ℝ) (h0 : 0 < k₁) (h2 : k₂ = 2 * k�
 example := kviz_podvojitev (8.314 * Real.log 2 / (1 / 298.15 - 1 / 308.15)) 1 2 one_pos (by norm_num)
   (by rw [div_one, R0, K, K]; ring)
 
-/-- Kviz 5: Q = 0,005 < 7, zato je RT ln(Q/K) negativna.
+/-- Kviz 4, napačna odgovora: z 1/(10 K) dobimo 0,058 (na 0,0005), s stopinjami Celzija v 1/T 0,50 (na 0,005).
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#kviz-podvojitev-napake
+besedilo: »Delil si z $1/(10\,\mathrm{K})$, torej z obratno vrednostjo razlike.« -/
+theorem kviz_podvojitev_napake : |8.314 * Real.log 2 / (1 / (308.15 - 298.15)) / 1000 - 0.058| ≤ 0.0005 ∧
+    |8.314 * Real.log 2 / (1 / 25 - 1 / 35) / 1000 - 0.50| ≤ 0.005 := by
+  have l := Real.log_two_gt_d9
+  have l' := Real.log_two_lt_d9
+  rw [show 8.314 * Real.log 2 / (1 / (308.15 - 298.15)) / 1000 = Real.log 2 * 0.08314 by ring,
+    show 8.314 * Real.log 2 / (1 / 25 - 1 / 35) / 1000 = Real.log 2 * 0.727475 by ring]
+  constructor <;> rw [abs_le] <;> constructor <;> linarith
+
+/-- Kviz 5: Q = 0,005 < 7, zato je RT ln(Q/K) negativna; obrnjeni ulomek bi bil 200.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#kviz-fluorid
 besedilo: »$Q = [\mathrm{OH^-}]/[\mathrm{F^-}] = 1 \cdot 10^{-7}/(2 \cdot 10^{-5}) = 0{,}005 < 7$« -/
-theorem kviz_fluorid : (1e-7 / 2e-5 : ℝ) = 0.005 ∧ (0.005 : ℝ) < 7 ∧ ∀ R T : ℝ, 0 < R → 0 < T → R * T * Real.log (0.005 / 7) < 0 := by
-  refine ⟨by norm_num, by norm_num, fun R T hR hT => mul_neg_of_pos_of_neg (mul_pos hR hT) (Real.log_neg (by norm_num) (by norm_num))⟩
+theorem kviz_fluorid : (1e-7 / 2e-5 : ℝ) = 0.005 ∧ (0.005 : ℝ) < 7 ∧ (2e-5 / 1e-7 : ℝ) = 200 ∧ ∀ R T : ℝ, 0 < R → 0 < T → R * T * Real.log (0.005 / 7) < 0 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, fun R T hR hT => mul_neg_of_pos_of_neg (mul_pos hR hT) (Real.log_neg (by norm_num) (by norm_num))⟩
 
-example := kviz_fluorid.2.2 1 1 one_pos one_pos
+example := kviz_fluorid.2.2.2 1 1 one_pos one_pos
 
 end Evklid.Lekcije.UNI_ULFKKT_FIZKEM.GibbsovaEnergijaInKemijskoRavnotezje

@@ -237,6 +237,16 @@ theorem naklon_mu (μ : ℝ × ℝ → ℝ) (S V T p : ℝ) (h : Pot μ S V T p)
   · exact (pot_krivulja μ (fun t => t) (fun _ => p) S V 1 0 T h (hasDerivAt_id' T) (hasDerivAt_const T p)).congr_deriv (by ring)
   · exact (pot_krivulja μ (fun _ => T) (fun q => q) S V 0 1 p h (hasDerivAt_const p T) (hasDerivAt_id' p)).congr_deriv (by ring)
 
+/-- Pri S_s < S_l < S_g ima črta trdnine po velikosti najmanjši naklon, črta plina največjega.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#strmine-crt
+besedilo: »zato je premica trdnine najbolj položna, premica plina pa najbolj strma.« -/
+theorem strmine_crt (μs μl μg : ℝ × ℝ → ℝ) (Ss Sl Sg Vs Vl Vg T p : ℝ) (hs : Pot μs Ss Vs T p) (hl : Pot μl Sl Vl T p) (hg : Pot μg Sg Vg T p)
+    (h0 : 0 < Ss) (h₁ : Ss < Sl) (h₂ : Sl < Sg) :
+    |deriv (fun t => μs (t, p)) T| < |deriv (fun t => μl (t, p)) T| ∧ |deriv (fun t => μl (t, p)) T| < |deriv (fun t => μg (t, p)) T| := by
+  rw [(naklon_mu μs Ss Vs T p hs).1.deriv, (naklon_mu μl Sl Vl T p hl).1.deriv, (naklon_mu μg Sg Vg T p hg).1.deriv, abs_neg, abs_neg, abs_neg,
+    abs_of_pos h0, abs_of_pos (h0.trans h₁), abs_of_pos ((h0.trans h₁).trans h₂)]
+  exact ⟨h₁, h₂⟩
+
 /-- Linearni potencial (priča).
 pomozno -/
 theorem pot_lin (a S V T p : ℝ) : Pot (fun x => a + (-S * x.1 + V * x.2)) S V T p := by
@@ -244,6 +254,8 @@ theorem pot_lin (a S V T p : ℝ) : Pot (fun x => a + (-S * x.1 + V * x.2)) S V 
   exact this
 
 example := naklon_mu _ 1 1 1 1 (pot_lin 0 1 1 1 1)
+
+example := strmine_crt _ _ _ 1 2 3 1 1 1 1 1 (pot_lin 0 1 1 1 1) (pot_lin 0 2 1 1 1) (pot_lin 0 3 1 1 1) one_pos (by norm_num) (by norm_num)
 
 /-- Pod trojno točko tekočina ni nikjer najbolj stabilna (premice μ skozi skupno točko, voda: V_l ≤ V_s).
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#pod-trojno-tocko
@@ -258,6 +270,17 @@ theorem pod_trojno (Ss Sl Sg Vs Vl Vg T₃ p₃ m T p : ℝ) (h₁ : Ss < Sl) (h
   · right; nlinarith [mul_pos (sub_pos.2 h₂) (sub_pos.2 h), mul_pos (sub_pos.2 hg) (sub_pos.2 hp)]
 
 example := pod_trojno 1 2 3 2 1 9 1 1 0 1 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Nad tlakom trojne točke (voda: V_l < V_s, V_l < V_g) je pri trojni temperaturi črta tekočine strogo najnižja, zato segrevanje pri takem
+tlaku vodi skozi področje tekočine.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#nad-trojno-tocko
+besedilo: »Pri $1\,\mathrm{kPa}$ pot pri vsaki hitrosti pelje skozi področje tekočine« -/
+theorem nad_trojno (Ss Sl Sg Vs Vl Vg T₃ p₃ m p : ℝ) (hv : Vl < Vs) (hg : Vl < Vg) (hp : p₃ < p) :
+    ∃ T, m - Sl * (T - T₃) + Vl * (p - p₃) < m - Ss * (T - T₃) + Vs * (p - p₃) ∧
+      m - Sl * (T - T₃) + Vl * (p - p₃) < m - Sg * (T - T₃) + Vg * (p - p₃) :=
+  ⟨T₃, by nlinarith [mul_pos (sub_pos.2 hv) (sub_pos.2 hp)], by nlinarith [mul_pos (sub_pos.2 hg) (sub_pos.2 hp)]⟩
+
+example := nad_trojno 1 2 3 2 1 9 273.16 0.6117 0 1 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Tališče pod dodatnim tlakom Δp: premici se dvigneta za V_m Δp; novo presečišče je levo, kadar ima led večjo molsko prostornino, sicer desno.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#talisce-pod-tlakom
@@ -301,6 +324,15 @@ besedilo: »$$\frac{6010}{273{,}15 \cdot (-1{,}63 \cdot 10^{-6})} = -1{,}35 \cdo
 theorem led : |(6010 / (273.15 * (-1.63e-6)) : ℝ) - -1.35e7| ≤ 5e4 ∧ (1.35e7 / 1e5 : ℝ) = 135 := by
   refine ⟨by rw [abs_le]; constructor <;> norm_num, by norm_num⟩
 
+/-- Predznak naklona meje pri taljenju (ΔH > 0): pri ΔV < 0 (led) je negativen, pri ΔV > 0 (trdnina gostejša od tekočine) pozitiven.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#nagib-meje
+besedilo: »Pri večini snovi je trdnina gostejša od tekočine in se tališče s tlakom zviša.« -/
+theorem nagib (dH T dV : ℝ) (hH : 0 < dH) (hT : 0 < T) : (dV < 0 → dH / (T * dV) < 0) ∧ (0 < dV → 0 < dH / (T * dV)) :=
+  ⟨fun h => div_neg_of_pos_of_neg hH (mul_neg_of_pos_of_neg hT h), fun h => div_pos hH (mul_pos hT h)⟩
+
+example := (nagib 6010 273.15 (-1.63e-6) (by norm_num) (by norm_num)).1 (by norm_num)
+example := (nagib 1 1 1 one_pos one_pos).2 one_pos
+
 /-! ## Parni tlak -/
 
 /-- Tabela: tretji stolpec je ln p (na 0,0005).
@@ -320,6 +352,22 @@ trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#razmerja
 besedilo: »Prvih $20$ stopinj poveča tlak $3{,}2$-krat, zadnjih le $2{,}1$-krat.« -/
 theorem razmerja : |(7.38 / 2.34 : ℝ) - 3.2| ≤ 0.05 ∧ |(101.3 / 47.4 : ℝ) - 2.1| ≤ 0.05 := by
   constructor <;> rw [abs_le] <;> constructor <;> norm_num
+
+/-- Skozi prve tri točke tabele ne gre nobena premica p = a + b t in nobena eksponentna funkcija p = a e^(b t).
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#ni-premica
+besedilo: »Rast torej ni niti premica niti čista eksponentna funkcija temperature.« -/
+theorem ni_premica : (¬∃ a b : ℝ, a + b * 20 = 2.34 ∧ a + b * 40 = 7.38 ∧ a + b * 60 = 19.9) ∧
+    ¬∃ a b : ℝ, a * Real.exp (b * 20) = 2.34 ∧ a * Real.exp (b * 40) = 7.38 ∧ a * Real.exp (b * 60) = 19.9 := by
+  constructor
+  · rintro ⟨a, b, h₁, h₂, h₃⟩; linarith
+  · rintro ⟨a, b, h₁, h₂, h₃⟩
+    have e : Real.exp (b * 40) * Real.exp (b * 40) = Real.exp (b * 20) * Real.exp (b * 60) := by
+      rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
+    have q : (7.38 * 7.38 : ℝ) = 2.34 * 19.9 := by
+      rw [← h₁, ← h₂, ← h₃]
+      calc a * Real.exp (b * 40) * (a * Real.exp (b * 40)) = a * a * (Real.exp (b * 40) * Real.exp (b * 40)) := by ring
+        _ = a * Real.exp (b * 20) * (a * Real.exp (b * 60)) := by rw [e]; ring
+    norm_num at q
 
 /-- Prirastek ln p, deljen s prirastkom 1/T: −5272, −5174, −5106 in −5004 K (na 0,5, iz tlakov v tabeli).
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#stalni-nakloni
@@ -426,6 +474,22 @@ theorem preizkus (H T₁ p₁ T₂ p₂ : ℝ) (hH : 0 < H) (h₁ : 0 < T₁) (h
   exact (one_lt_div a₁).1 ((Real.log_pos_iff (div_pos a₂ a₁).le).1 l)
 
 example := preizkus 1 1 1 2 _ one_pos one_pos (by norm_num) one_pos (mul_pos (Real.exp_pos _) one_pos) (cc_prica 1 1 1 2 one_pos)
+
+/-- Stopinje Celzija v 1/T: pri podatkih primera 1 (100 in 121 °C) bi dobili tlak nad 4 · 10⁵ kPa, več kot tisočkrat preveč.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#celzij
+besedilo: »S stopinjami Celzija dobiš tlake, napačne za več velikostnih redov.« -/
+theorem celzij (p p' : ℝ) (h0 : 0 < p) (h0' : 0 < p') (h : CC 40700 100 101.3 121 p) (h' : CC 40700 373.15 101.3 394.15 p') :
+    4e5 < p ∧ 1000 * p' < p := by
+  have e := iz_cc (by norm_num) h0 h rfl
+  have e' := iz_cc (by norm_num) h0' h' rfl
+  have x := abs_le.1 (okoli (exp_ocena (8.4950745) (8.4970746) (ha := (ln_ocena (a := 8.4338105) (b := 8.4950745) (12)).2) (hb := (ln_ocena (a := 8.4970746) (b := 8.5564150) (12)).1)) :
+      |Real.exp (-(40700 / 8.314) * (1 / 121 - 1 / 100)) - 4900| ≤ 300)
+  have y := abs_le.1 (okoli (exp_ocena (0.6979702) (0.6999703) (ha := (ln_ocena (a := 0.6418528) (b := 0.6979702) (0)).2) (hb := (ln_ocena (a := 0.6999703) (b := 0.7419384) (1)).1)) :
+      |Real.exp (-(40700 / 8.314) * (1 / 394.15 - 1 / 373.15)) - 2| ≤ 0.1)
+  constructor <;> linarith [x.1, y.2]
+
+example := celzij _ _ (mul_pos (Real.exp_pos _) (by norm_num)) (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))
+  (cc_prica _ _ _ _ (by norm_num))
 
 /-- Bolj natančno: tekočina s potencialom, povečanim za V_m Δp, je v ravnotežju z idealno paro μ° + RT ln p.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#dodatni-tlak
@@ -567,6 +631,16 @@ theorem cink_pec (p : ℝ) (h0 : 0 < p) (h : Real.log p = 24.86 - 15120 / K 400)
   exact ⟨k, by rw [k]; norm_num, by rw [abs_le]; constructor <;> norm_num, by norm_num, b, by linarith [(abs_le.1 b).1]⟩
 
 example := cink_pec _ (Real.exp_pos _) (Real.log_exp _)
+
+/-- Primer 3: parni tlak trdnega cinka preseže 1 Pa natanko nad 15 120/24,86 = 608,2 K (na 0,05), kar je pod trojno točko.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#cink-pred-taljenjem
+besedilo: »V peči cink sublimira, še preden se stali.« -/
+theorem cink_pred_taljenjem : (∀ T p : ℝ, 0 < T → 0 < p → Real.log p = 24.86 - 15120 / T → (1 < p ↔ 15120 / 24.86 < T)) ∧
+    |(15120 / 24.86 : ℝ) - 608.2| ≤ 0.05 ∧ (15120 / 24.86 : ℝ) < 880 / 1.27 := by
+  refine ⟨fun T p hT hp h => ?_, by rw [abs_le]; constructor <;> norm_num, by norm_num⟩
+  rw [← Real.log_pos_iff hp.le, h, sub_pos, div_lt_iff₀ hT, div_lt_iff₀ (by norm_num), mul_comm]
+
+example := cink_pred_taljenjem.1 1 _ one_pos (Real.exp_pos _) (Real.log_exp _)
 
 /-! ## Primer 4 -/
 
@@ -710,6 +784,17 @@ theorem kviz_inkubator (p : ℝ) (h0 : 0 < p) (h : CC 44000 293.15 2.34 310.15 p
 
 example := kviz_inkubator _ (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))
 
+/-- Kviz: inkubator, napačni odgovori: obrnjen predznak 0,87, premo sorazmerje v °C 4,33, kilojouli v eksponentu 2,34 (na 0,005).
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#kviz-inkubator-napake
+besedilo: »Entalpijo si vstavil v kilojoulih, zato je eksponent skoraj nič.« -/
+theorem kviz_inkubator_napake : |2.34 * Real.exp (-(44000 / 8.314 * (1 / 293.15 - 1 / 310.15))) - 0.87| ≤ 0.005 ∧
+    |(2.34 * (37 / 20) : ℝ) - 4.33| ≤ 0.005 ∧ |2.34 * Real.exp (44 / 8.314 * (1 / 293.15 - 1 / 310.15)) - 2.34| ≤ 0.005 := by
+  have x := abs_le.1 (okoli (exp_ocena (-0.9905322) (-0.9885321) (ha := (ln_ocena (a := -0.9923632) (b := -0.9905322) (-2)).2) (hb := (ln_ocena (a := -0.9885321) (b := -0.9869804) (-2)).1)) :
+      |Real.exp (-(44000 / 8.314 * (1 / 293.15 - 1 / 310.15))) - 0.3717| ≤ 0.001)
+  have y := abs_le.1 (okoli (exp_ocena (0.0005018) (0.0014969) (ha := (ln_ocena (a := 0.0004988) (b := 0.0005018) (0)).2) (hb := (ln_ocena (a := 0.0014969) (b := 0.0014999) (0)).1)) :
+      |Real.exp (44 / 8.314 * (1 / 293.15 - 1 / 310.15)) - 1.001| ≤ 0.0005)
+  refine ⟨?_, ?_, ?_⟩ <;> rw [abs_le] <;> constructor <;> linarith [x.1, x.2, y.1, y.2]
+
 /-- Kviz: etanol pri 25 °C ima parni tlak 9,5 kPa (na 0,05), manj od normalnega tlaka.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#kviz-etanol
 besedilo: »Pravilno je $\ln(p_2/p_1) = -2{,}36$ in $p_2 = 9{,}5\,\mathrm{kPa}$.« -/
@@ -723,6 +808,22 @@ theorem kviz_etanol (p : ℝ) (h0 : 0 < p) (h : CC 38600 351.45 101.3 298.15 p) 
   rw [e, abs_le]; constructor <;> linarith [x.1, x.2]
 
 example := kviz_etanol _ (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))
+
+/-- Kviz: etanol, račun študentke brez minusa: eksponent 2,36 in tlak 1,07 · 10³ kPa (na 5), nad normalnim tlakom; pravilno je parni tlak
+pod vreliščem (T < T₁) vedno manjši od tlaka pri vrelišču.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#kviz-etanol-napaka
+besedilo: »pod vreliščem parni tlak ne more preseči normalnega tlaka.« -/
+theorem kviz_etanol_napaka : |(38600 / 8.314 * (1 / 298.15 - 1 / 351.45) : ℝ) - 2.36| ≤ 0.005 ∧
+    |101.3 * Real.exp (38600 / 8.314 * (1 / 298.15 - 1 / 351.45)) - 1.07e3| ≤ 5 ∧
+    ∀ H T₁ p₁ T p : ℝ, 0 < H → 0 < T → T < T₁ → 0 < p₁ → 0 < p → CC H T₁ p₁ T p → p < p₁ := by
+  have x := abs_le.1 (okoli (exp_ocena (2.3615161) (2.3617007) (ha := (ln_ocena (a := 2.3615131) (b := 2.3615161) (3)).2) (hb := (ln_ocena (a := 2.3617007) (b := 2.3617037) (3)).1)) :
+      |Real.exp (38600 / 8.314 * (1 / 298.15 - 1 / 351.45)) - 10.608| ≤ 0.001)
+  refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [abs_le]; constructor <;> linarith [x.1, x.2], fun H T₁ p₁ T p hH hT h a₁ a h' => ?_⟩
+  refine preizkus H T p T₁ p₁ hH hT h a a₁ ?_
+  rw [CC] at h' ⊢
+  rw [← inv_div p p₁, Real.log_inv, h']; ring
+
+example := kviz_etanol_napaka.2.2 1 2 1 1 _ one_pos one_pos (by norm_num) one_pos (mul_pos (Real.exp_pos _) one_pos) (cc_prica 1 2 1 1 one_pos)
 
 /-- Kviz: pri 1 kPa led ne sublimira neposredno (1 kPa je nad 0,61 kPa trojne točke): parni tlak ledu 1 kPa doseže šele nad trojno
 temperaturo, pri vsakem tlaku pod 0,6117 kPa pa pod njo.
