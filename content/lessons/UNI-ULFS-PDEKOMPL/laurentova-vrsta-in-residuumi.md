@@ -1,5 +1,5 @@
 ---
-stanje: osnutek
+stanje: preverjeno
 avtor: AI
 ---
 
@@ -11,13 +11,13 @@ Nariši graf $\frac{1}{1 + x^2}$: gladek hrib brez luknje, brez skoka, brez pola
 
 Na realni osi ga ne boš našel. Imenovalec $1 + z^2$ je nič pri $z = i$ in $z = -i$, ki sta od izhodišča oddaljena natanko $1$. Funkcija na realni osi čuti točki, ki na njej ne ležita.
 
-Ta pogled se bogato obrestuje. Integral funkcije $\frac{\cos x}{1 + x^2}$ po vsej realni osi je $\frac{\pi}{e}$, čeprav primitivne funkcije ne znamo zapisati z elementarnimi. Vso informacijo o njej nosi eno samo število pri točki $i$. Z istim orodjem izračunamo vzgon na krilo, tresenje stroja in ploščino spektralne črte.
+Ta pogled se bogato obrestuje. Integral funkcije $\frac{\cos x}{1 + x^2}$ po vsej realni osi je $\frac{\pi}{e}$, čeprav primitivne funkcije ne znamo zapisati z elementarnimi. Vso informacijo o integralu nosi eno samo število pri točki $i$. Z istim orodjem izračunamo vzgon na krilo, tresenje stroja in ploščino spektralne črte.
 
 ## Razlaga
 
 **1. Integral po krivulji.** Naj bo $C$ odsekoma gladka krivulja z zapisom $z(t)$, $\alpha \le t \le \beta$. Tedaj je
 $$\int_C f(z)\,dz = \int_\alpha^\beta f(z(t))\,z'(t)\,dt.$$
-Pri sklenjeni krivulji pišemo $\oint$. **Pozitivna** smer je tista, pri kateri je notranjost na levi, torej nasprotna urnemu kazalcu.
+Pri sklenjeni krivulji pišemo $\oint$. Sklenjena krivulja je **enostavna**, če same sebe ne seka. **Pozitivna** smer je tista, pri kateri je notranjost na levi, torej nasprotna urnemu kazalcu.
 
 Najpomembnejši integral je po krožnici $z = a + re^{it}$, $0 \le t \le 2\pi$, za celo število $n$. Ker je $z' = ire^{it}$, dobimo
 $$\oint (z - a)^n\,dz = i r^{n+1}\int_0^{2\pi} e^{i(n+1)t}\,dt.$$
@@ -111,13 +111,21 @@ $$\oint_C f(z)\,dz = 2\pi i\sum_{k=1}^{N}\operatorname{Res}(f, a_k).$$
 $$\oint_C f\,dz = \sum_{k=1}^{N}\oint_{C_k} f\,dz.$$
 Na $C_k$ Laurentovo vrsto integriramo členoma, kar smemo, ker na krožnici konvergira enakomerno. Po 1. točki ostane $2\pi i\operatorname{Res}(f, a_k)$. $\square$
 
+Izrek preizkusi na sliki. Funkcija $w(z) = \frac{5z - 7}{i(z - 1)(z - 2)}$ ima pola $1$ in $2$ z residuumoma $\frac2i$ in $\frac3i$ (izračun je v primeru 1). Pot je gumica, pola sta žeblja. Najprej napovej, kaj bo z integralom, nato gumico raztegni navzgor in navzdol, ne da bi prečkal žebelj. Potem napovej, kolikšen bo integral okoli obeh polov, in desni ročaj potegni čez pol $2$. Nazadnje pritisni »Samo okoli 2« in gumico spet raztegni navzgor.
+
+:::skica gumica-in-poli/gumica
+opis: Interaktivna skica. Sklenjena pot je gumica okoli žebljev, polov 1 in 2 z residuumoma 2/i in 3/i. Na začetku je to krožnica s polmerom 1,5 okoli 0: objame samo pol 1 in integral je 4π. Učenec vleče štiri ročaje na gumici ali premakne celo gumico. Oblika in dolžina se spreminjata, integral pa ostane enak, dokler gumica ne prečka pola: okoli obeh polov je 10π, samo okoli pola 2 je 6π, brez polov 0. Graf kaže, kako se integral nabira po poti.
+:::
+
+Oblika gumice vpliva samo na to, kje na poti se integral nabira, ne pa na končno vrednost. Ko objame še pol $2$, se ta poveča za $2\pi i\cdot\frac3i = 6\pi$.
+
 :::premisli
-Integral $\oint \frac{dz}{z^2 + 1}$ po krožnici $|z| = 2$ je $0$. Ali iz tega sledi, da je funkcija v krogu holomorfna? Izračunaj oba residuuma.
+Integral $\oint \frac{dz}{z^2 + 1}$ po krožnici $|z| = 2$ je $0$. Ali iz tega sledi, da je funkcija v krogu holomorfna? Izračunaj residuuma v obeh polih.
 ---
 Ne sledi. V krogu sta pola $i$ in $-i$ z residuumoma $\frac{1}{2i}$ in $-\frac{1}{2i}$. Njuna vsota je $0$, zato se prispevka izničita. Cauchyjev izrek ne velja v obratno smer, če preveriš samo eno krivuljo. Po krožnici, ki objame le $i$, bi dobil $\pi$.
 :::
 
-**7. Realni integrali.** Realni integral dopolnimo do sklenjene poti v kompleksni ravnini. Pri integralu po vsej osi vzamemo daljico $[-M, M]$ in polkrožnico $z = Me^{it}$, $0 \le t \le \pi$, nad njo.
+**7. Realni integrali.** Realni integral dopolnimo do sklenjene poti v kompleksni ravnini. Pri integralu po vsej osi vzamemo daljico $[-M, M]$ in nad njo polkrožnico $z = Me^{it}$, $0 \le t \le \pi$, ki ji rečemo **lok**.
 
 :::risba skica
 opis: Sklenjena pot v zgornji polravnini. Od točke −M do M gre po realni osi, nato po polkrožnici nazaj v −M. V notranjosti je pol i, pod osjo je pol −i, ki ga pot ne objame.
@@ -144,6 +152,9 @@ $$\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}\,dx = 2\pi i\sum_{\operatorname{Im} a
 **Integral z nihanjem.** Naj $Q$ spet nima realnih ničel in naj bo $\omega > 0$. Če je $\deg Q \ge \deg P + 1$, tudi integral
 $$\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}\,e^{i\omega x}\,dx$$
 izračunamo z residuumi v zgornji polravnini, le da ti pripadajo funkciji $\frac{P}{Q}\,e^{i\omega z}$. Pri razliki stopenj vsaj $2$ lok izgine z isto oceno, ker je v zgornji polravnini $|e^{i\omega z}| = e^{-\omega \operatorname{Im} z} \le 1$. Pri razliki stopenj $1$ je potrebna natančnejša ocena, Jordanova lema (»Bolj natančno«). Integral s kosinusom dobimo kot realni del, če imata $P$ in $Q$ realne koeficiente.
+
+Tako dobimo integral iz uvoda. Funkcija $\frac{e^{iz}}{1 + z^2}$ ima v $i$ residuum $\frac{e^{-1}}{2i}$, zato je
+$$\int_{-\infty}^{\infty}\frac{\cos x}{1 + x^2}\,dx = 2\pi i\cdot\frac{e^{-1}}{2i} = \frac{\pi}{e}.$$
 
 **Integral od $0$ do $2\pi$.** Racionalno funkcijo kosinusa in sinusa z zamenjavo $z = e^{i\theta}$ prevedemo na integral po enotski krožnici:
 $$\cos\theta = \frac12\left(z + \frac1z\right), \quad \sin\theta = \frac{1}{2i}\left(z - \frac1z\right), \quad d\theta = \frac{dz}{iz}.$$
@@ -220,9 +231,9 @@ $I = 2\pi i\sum_{\operatorname{Im} a_k > 0}\operatorname{Res}\left(\frac1Q, a_k\
 7. Vsota residuumov je $-\frac{4i}{80} = -\frac{i}{20}$. Realna dela sta se izničila. Zadnja koraka naredi sam.
 
 :::premisli
-Izračunaj $I$ in $\sigma$. Kako veš, da je rezultat za $I$ smiseln, še preden preveriš številko?
+Naj bo $I = \int_{-\infty}^{\infty}\frac{d\omega}{(\omega^2 - 5)^2 + 4\omega^2}$. Vsota residuumov integranda v zgornji polravnini je $-\frac{i}{20}$. Najprej povej, ali je $I$ lahko negativen ali kompleksen. Nato izračunaj $I$ in efektivni odmik stroja $\sigma = \sqrt{S_0 I}$ pri $S_0 = 4 \cdot 10^{-5}\,\mathrm{m^2/s^3}$.
 ---
-$I = 2\pi i\cdot\left(-\frac{i}{20}\right) = \frac{\pi}{10} \approx 0{,}314$. Mora biti realen in pozitiven, ker je integrand pozitiven. Nato je $\sigma^2 = 4 \cdot 10^{-5}\cdot 0{,}314 \approx 1{,}26 \cdot 10^{-5}\,\mathrm{m^2}$ in $\sigma \approx 3{,}5 \cdot 10^{-3}\,\mathrm{m} = 3{,}5\,\mathrm{mm}$.
+$I = 2\pi i\cdot\left(-\frac{i}{20}\right) = \frac{\pi}{10} \approx 0{,}314$. Biti mora realen in pozitiven, ker je integrand na realni osi realen in pozitiven. Nato je $\sigma^2 = 4 \cdot 10^{-5}\cdot 0{,}314 \approx 1{,}26 \cdot 10^{-5}\,\mathrm{m^2}$ in $\sigma \approx 3{,}5 \cdot 10^{-3}\,\mathrm{m} = 3{,}5\,\mathrm{mm}$.
 :::
 
 ## Pogoste napake
@@ -407,6 +418,7 @@ podnapis: Število ob točki je residuum.
 vrednost: 1-4+16-64 | -51
 vrednost: 1/(1+0.5^2) | 0.8
 integral: 1/(1+x^2) | x | -oo | oo | pi
+integral: cos(x)/(1+x^2) | x | -oo | oo | pi*exp(-1)
 vrednost: 4*pi | 12.6
 vrednost: 10*pi | 31.4
 resi: 0.3*x^2+x+0.3=0 | x | -1/3, -3

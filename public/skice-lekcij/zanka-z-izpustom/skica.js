@@ -111,11 +111,17 @@ SKICE.amonijak = (root) => {
       a += T(min(Xt(x) + 4, W - 62), 32, `izpust ${p}`, "mu ob");
       zadnji = x;
     }
-    if (P > 0 && 100 / P <= vrh) a += `<path class="cilj" d="M${L} ${r1(Y(100 / P))}H${W - D}"/>` + T(W - D, Y(100 / P) + (100 / P > vrh * 0.8 ? 18 : -8), `ustaljeno: ${st(100 / P, 1)} %`, "de ob");
+    if (P > 0 && 100 / P <= vrh) a += `<path class="cilj" d="M${L} ${r1(Y(100 / P))}H${W - D}"/>`;
     const v = sled.filter((q) => q[0] >= od);
     a += `<path class="krivulja" d="M${v.map((q) => `${r1(Xt(q[0]))} ${r1(Y(q[1]))}`).join("L")}"/>`;
     const [xk, yk] = sled.at(-1);
     a += `<circle class="tocka" cx="${r1(Xt(xk))}" cy="${r1(Y(yk))}" r="6.5"/>`;
+    // Napis je na tisti strani ciljne črte, s katere krivulja ne prihaja; ob osi ostane nad črto.
+    if (P > 0 && 100 / P <= vrh) {
+      const yc = Y(100 / P);
+      const pod = 100 / P > vrh * 0.8 || (yk - 100 / P > 0.01 && yc < 228);
+      a += T(W - D, pod ? min(yc + 18, 241) : yc - 8, `ustaljeno: ${st(100 / P, 1)} %`, "de ob");
+    }
     a += T(6, 15, "argon (%)", "mu") + T(W - D, 281, "število obhodov", "de mu");
     const g = svgs[1];
     g.setAttribute("viewBox", `0 0 ${W} ${H}`);
