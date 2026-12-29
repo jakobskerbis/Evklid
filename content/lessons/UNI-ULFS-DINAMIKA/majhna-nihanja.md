@@ -9,7 +9,7 @@ V toplarni stojita druga ob drugi enaki črpalki, vsaka na svojih vzmetnih podst
 
 Preden bereš naprej, napovej. Potem poskusi doma: na vodoravno napeto vrvico obesi dve enako dolgi nihali in zanihaj samo eno.
 
-Zgodi se nekaj nenavadnega. Črpalka A niha vse manj in po dobri polovici sekunde skoraj obstane, čeprav trenja skoraj ni. Takrat z vso silo niha B. Nato se gibanje vrne k A. Merilnik na ohišju pokaže še eno presenečenje: dve frekvenci namesto ene, $7{,}96\,\mathrm{Hz}$ in $8{,}75\,\mathrm{Hz}$. Črpalki sta enaki, od kod torej dve?
+Zgodi se nekaj nenavadnega. Črpalka A niha vse manj in po dobri polovici sekunde skoraj obstane, čeprav trenja skoraj ni. Takrat z vso silo niha B. Nato se gibanje vrne k A. Merilnik na ohišju pokaže še eno presenečenje: dve frekvenci namesto ene, $7{,}96\,\mathrm{Hz}$ in $8{,}75\,\mathrm{Hz}$. Črpalki sta enaki, od kod torej dve? (Zgled je izmišljen, števila so izračunana iz podatkov v razlagi.)
 
 Isto vprašanje si zastavi konstrukter stiskalnice, ki išče nevarne vrtljaje, in fizik, ki iz spektra bere nihanja molekule.
 
@@ -86,7 +86,7 @@ Po formuli za vsoto kosinusov je $x_A = x_0\cos\frac{(\omega_2 - \omega_1)t}{2}\
 
 $$t_p = \frac{\pi}{\omega_2 - \omega_1} = \frac{\pi}{5\,\mathrm{s^{-1}}} \approx 0{,}63\,\mathrm{s}.$$
 
-Pojav se imenuje **utripanje**. V aplikaciji drsnik premakni proti $0$: šibkejša ko je vez, počasnejša je selitev, a pri enakih črpalkah je še vedno popolna.
+Pojav se imenuje **utripanje**. V aplikaciji drsnik premakni proti $0$: šibkejša ko je vez, počasnejša je selitev, a pri enakih črpalkah je še vedno popolna. Šele pri $0$, brez vezi, je ni več.
 
 :::premisli
 Dve enaki črpalki na vzmetnih podstavkih povezuje prožna cev in nihanje se v celoti seli med njima. Črpalko B nato postavimo na mehkejše podstavke. Ali bo črpalka A po sunku še vedno skoraj obstala?
@@ -100,7 +100,7 @@ Kaj imajo črpalka, nihalo in molekula skupnega? Pri majhnih odmikih se vsi obna
 
 **Definicija.** Konservativen sistem ima **ravnovesno lego** $q_0$, kjer je $V'(q_0) = 0$. Lega je **stabilna**, če majhna motnja povzroči le majhne odmike; za to zadošča, da ima potencialna energija $V$ tam strogi minimum.
 
-Naj bo odmik $u = q - q_0$. Razvijemo $V$ v Taylorjevo vrsto. Konstanta ne vpliva na gibanje, linearni člen je v ravnovesju nič, zato je prvi pomemben člen kvadratni:
+Naj bo odmik $u = q - q_0$. Razvijemo $V$ v Taylorjevo vrsto. Konstanta ne vpliva na gibanje, linearni člen je v ravnovesju nič, zato je prvi pomemben člen praviloma kvadratni:
 
 $$V \approx V(q_0) + \tfrac{1}{2}V''(q_0)\,u^2.$$
 
@@ -128,7 +128,7 @@ $$\mathbf M = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$$
 
 $$\mathbf K = \begin{pmatrix} k + k_v & -k_v \\ -k_v & k + k_v \end{pmatrix}$$
 
-Stolpec matrike $\mathbf K$ beremo tako: prvo koordinato premaknemo za enoto, druge zadržimo in zapišemo sile, ki so za to potrebne. Po diagonali seštejemo togosti vseh vzmeti, ki se te mase dotikajo, zunaj diagonale je negativna togost povezovalne vzmeti.
+Stolpec matrike $\mathbf K$ beremo tako: prvo koordinato premaknemo za enoto, druge zadržimo in zapišemo sile, ki so za to potrebne. Če se mase gibljejo vzdolž iste premice in so koordinate njihovi odmiki, po diagonali seštejemo togosti vseh vzmeti, ki se te mase dotikajo, zunaj diagonale je negativna togost povezovalne vzmeti.
 
 ### Lastni načini
 
@@ -170,7 +170,7 @@ $$\eta_s(0) = \frac{\mathbf a_s^{\mathsf T}\mathbf M\,\mathbf q(0)}{\mathbf a_s^
 
 za $\dot\eta_s(0)$ v števec vstavimo $\dot{\mathbf q}(0)$. Pri črpalkah si energijo izmenjujeta *masi*, *načina* pa nikoli. To je odgovor na uganko iz uvoda.
 
-Če je $\omega_s = 0$, enačba da $\eta_s = \eta_s(0) + \dot\eta_s(0)\,t$: sistem se giblje kot celota, brez povračilne sile. Tak je na primer prosti zasuk gredi v ležajih.
+Če je $\omega_s = 0$, enačba da $\eta_s = \eta_s(0) + \dot\eta_s(0)\,t$: gibanje poteka brez povračilne sile, ker se vzmeti pri njem ne deformirajo. Tak je na primer prosti zasuk cele gredi v ležajih.
 
 :::premisli
 Merilna skupina poroča o dveh nihajočih masah, $m_A = 2\,\mathrm{kg}$ in $m_B = 1\,\mathrm{kg}$. Pri nižji frekvenci sta odmika v razmerju $1 : 1$, pri višji v razmerju $1 : (-1)$. Zakaj v poročilu nekaj ni v redu, če dušenja skoraj ni?
@@ -202,7 +202,7 @@ $ml^2\ddot\theta_1 = -mgl\,\theta_1 - kh^2(\theta_1 - \theta_2)$ in simetrično 
 3. Sočasno nihanje vzmeti ne raztegne: $\omega_1^2 = g/l = 9{,}81/0{,}80 = 12{,}2625$, torej $\omega_1 \approx 3{,}502\,\mathrm{s^{-1}}$.
 4. Pri nasprotnem nihanju je $\omega_2^2 = \dfrac{g}{l} + \dfrac{2kh^2}{ml^2}$. Dodatek je $\dfrac{2 \cdot 2{,}0 \cdot 0{,}16}{0{,}50 \cdot 0{,}64} = 2{,}0$, zato je $\omega_2 = \sqrt{14{,}2625} \approx 3{,}777\,\mathrm{s^{-1}}$.
 5. Razlika je $0{,}2748\,\mathrm{s^{-1}}$ in $t_p = \pi/0{,}2748 \approx 11{,}4\,\mathrm{s}$.
-6. Odgovor: lastni frekvenci sta $3{,}50\,\mathrm{s^{-1}}$ in $3{,}78\,\mathrm{s^{-1}}$. Nihanje se preseli v približno $11{,}4\,\mathrm{s}$, to je v dobrih šestih nihajih.
+6. Odgovor: lastni frekvenci sta $3{,}50\,\mathrm{s^{-1}}$ in $3{,}78\,\mathrm{s^{-1}}$. Nihanje se preseli v približno $11{,}4\,\mathrm{s}$, to je v približno šestih nihajih in pol.
 
 ### Primer 2: dušilnik nihanja na ventilatorju
 
@@ -244,12 +244,12 @@ odmik točke pri $x$: $y + x\varphi$; $\quad V = \frac{1}{2}k_L(y - \varphi)^2 +
 4. Diskriminanta je $1640^2 - 4 \cdot 582\,400 = 360\,000$, zato je $\lambda = (1640 \pm 600)/2$, torej $520$ in $1120$ (v $\mathrm{s^{-2}}$).
 5. Frekvenci: $\omega_1 = \sqrt{520} \approx 22{,}8\,\mathrm{s^{-1}}$ in $\omega_2 = \sqrt{1120} \approx 33{,}5\,\mathrm{s^{-1}}$.
 6. Obliki iz prve vrstice, $(640 - \lambda)y + 192\varphi = 0$: pri $\lambda_1$ je $y = -1{,}6\varphi$, pri $\lambda_2$ je $y = 0{,}4\varphi$ ($y$ v metrih).
-7. Miruje točka z $y + x\varphi = 0$. Vozlišči sta $x_1 = 1{,}6\,\mathrm{m}$ (zunaj stroja) in $x_2 = -0{,}4\,\mathrm{m}$. Preizkus ortogonalnosti: $1000 \cdot (-1{,}6) \cdot 0{,}4 + 640 = 0$.
+7. Miruje točka z $y + x\varphi = 0$. Vozlišči sta $x_1 = 1{,}6\,\mathrm{m}$ (desno od desne vzmeti) in $x_2 = -0{,}4\,\mathrm{m}$. Preizkus ortogonalnosti: $1000 \cdot (-1{,}6) \cdot 0{,}4 + 640 = 0$.
 8. (c) Drugi lastni frekvenci ustreza $\dfrac{60 \cdot 33{,}466}{2\pi} \approx 319{,}6$ vrtljaja na minuto, kar je skoraj natanko obratovalna hitrost.
 9. Odgovor: lastni frekvenci sta $22{,}8\,\mathrm{s^{-1}}$ in $33{,}5\,\mathrm{s^{-1}}$. Pri $320\,\mathrm{min^{-1}}$ bi stroj vzbujal drugi način v resonanci, zato je treba spremeniti vrtljaje ali vzmeti. Priključek, ki ga moti predvsem navpično gibanje, je pri tem načinu najbolje postaviti v vozlišče, $0{,}4\,\mathrm{m}$ levo od težišča.
 
 :::risba skica
-opis: Obliki obeh lastnih načinov kompresorja. Vodoravna črtkana črta je ravnovesna lega od leve vzmeti pri −1 m do desne pri 1 m. Prvi način, označen z 1, je položna premica z vozliščem pri 1,6 m, zunaj stroja. Drugi način, označen z 2, je strma premica z vozliščem pri −0,4 m.
+opis: Obliki obeh lastnih načinov kompresorja. Vodoravna črtkana črta je ravnovesna lega od leve vzmeti pri −1 m do desne pri 1 m. Prvi način, označen z 1, je položna premica z vozliščem pri 1,6 m, desno od desne vzmeti. Drugi način, označen z 2, je strma premica z vozliščem pri −0,4 m.
 območje: -1,8; -1,3 .. 2,4; 1,5
 enota: 72
 črta: -1,6; 0 -> 2,1; 0 | siva črtkano
@@ -296,7 +296,7 @@ $\omega_2^2 = k_t\left(\frac{1}{J_1} + \frac{1}{J_2}\right) = \frac{2{,}0 \cdot 
 - **»Vsaka masa ima svojo lastno frekvenco.«** Pri dveh enakih črpalkah se zdi, da frekvenca pripada črpalki. Lastna frekvenca pripada *načinu*, torej celotnemu sistemu. V gibanju ene mase se praviloma pojavijo vse frekvence.
 - **Ortogonalnost brez mase.** Kdor preverja $\mathbf a_1^{\mathsf T}\mathbf a_2 = 0$, bo pravilno rešitev zavrgel: v Primeru 2 je $1 \cdot 1 + 4 \cdot (-3) = -11$. Med obliki sodi $\mathbf M$. Brez nje pogoj v splošnem velja le, če je $\mathbf M$ večkratnik enotske matrike.
 - **Napačen predznak sklopitve.** Pri obeh masah nekateri zapišejo silo $-k_v(x_A - x_B)$. Tedaj matrika $\mathbf K$ ni simetrična in tretji Newtonov zakon ne velja. Silo na B določi razlika $x_B - x_A$.
-- **»Začetni odmik ene mase je lastni način.«** Oblika $(1; 0)$ ustreza enačbi $(\mathbf K - \omega^2\mathbf M)\mathbf a = \mathbf 0$ samo, če masi nista sklopljeni.
+- **»Začetni odmik ene mase je lastni način.«** Oblika $(1; 0)$ ustreza enačbi $(\mathbf K - \omega^2\mathbf M)\mathbf a = \mathbf 0$ pri diagonalni matriki $\mathbf M$ samo, če je $K_{21} = 0$, torej če masi nista sklopljeni.
 - **Linearizacija zunaj ravnovesja.** Če koordinate meriš od neraztegnjene vzmeti namesto od ravnovesne lege, v enačbah ostanejo konstantni členi (teža) in nastavek s kosinusom jim ne zadosti.
 
 ## Povzetek
@@ -316,7 +316,7 @@ $$\det(\mathbf K - \omega^2\mathbf M) = 0$$
 
 $$t_p = \frac{\pi}{\omega_2 - \omega_1}$$
 
-- **Frekvenca nič** pomeni prosto gibanje sistema kot celote.
+- **Frekvenca nič** pomeni gibanje brez povračilne sile, na primer prosti zasuk cele gredi.
 
 ## Za izpit
 
@@ -390,17 +390,17 @@ Oblika se ustali pri $(0{,}6; 1)$. Lastni način je torej oblika, ki jo lastne v
 
 ## Drugače: Uporaba v stroki
 
-**Strojništvo.** Pred zagonom novega stroja izvedejo modalno analizo: konstrukcijo na več mestih opremijo s pospeškomeri, udarijo z merilnim kladivom in iz odzivov določijo frekvence in oblike. Obratovalne vrtljaje nato izberejo dovolj daleč od lastnih frekvenc. Senzor ali dušilnik v vozlišču načina tega načina ne zazna oziroma ne duši.
+**Strojništvo.** Pri razvoju stroja pogosto izvedejo modalno analizo: konstrukcijo na več mestih opremijo s pospeškomeri, udarijo z merilnim kladivom in iz odzivov določijo frekvence in oblike. Obratovalne vrtljaje nato po možnosti izberejo dovolj daleč od lastnih frekvenc. Senzor ali dušilnik v vozlišču načina tega načina ne zazna oziroma ne duši.
 
-**Energetika.** Gred s turbinskimi stopnjami in generatorjem ima več torzijskih načinov. Pri kratkem stiku v omrežju navor generatorja zaniha, zato projektant preveri, da njegove frekvence niso blizu torzijskim.
+**Energetika.** Gred s turbinskimi stopnjami in generatorjem ima več torzijskih načinov. Pri kratkem stiku blizu generatorja navor na rotor zaniha z omrežno frekvenco, pri nesimetričnem stiku tudi z dvojno. V omrežju s $50\,\mathrm{Hz}$ zato projektant preveri, da torzijske frekvence niso blizu $50\,\mathrm{Hz}$ in $100\,\mathrm{Hz}$.
 
-**Mehatronika.** Prožen člen med motorjem in robotsko roko je sistem s Primera 4: dva vztrajnostna momenta in vzmet. Regulator, ki je prehiter glede na frekvenco takega načina, ga lahko vzbudi.
+**Mehatronika.** Prožen člen med motorjem in robotsko roko je sistem iz Primera 4: dva vztrajnostna momenta in vzmet. Regulator, ki je prehiter glede na frekvenco takega načina, ga lahko vzbudi.
 
-**Fizika molekul.** Atomi v molekuli nihajo okoli minimuma potencialne energije. Molekula ima načine s frekvenco nič (premik in vrtenje celote), ostali načini pa so vibracije, ki jih zaznata infrardeča in ramanska spektroskopija.
+**Fizika molekul.** Atomi v molekuli nihajo okoli minimuma potencialne energije. Molekula ima načine s frekvenco nič (premik in vrtenje celote), ostali načini pa so vibracije. Mnoge od njih zaznata infrardeča in ramanska spektroskopija, nekaterih zaradi simetrije molekule ne zazna nobena.
 
 ## Drugače: Bolj natančno
 
-**Od kod splošna oblika gibalnih enačb.** Naj bo sistem konservativen, vezi pa neodvisne od časa. Kinetična energija je $T = \frac{1}{2}\sum_{i,j}m_{ij}(\mathbf q)\dot q_i\dot q_j$. Lagrangeeve enačbe
+**Od kod splošna oblika gibalnih enačb.** Naj bo sistem konservativen, vezi pa naj omejujejo le lego (holonomne vezi) in naj bodo neodvisne od časa. Kinetična energija je $T = \frac{1}{2}\sum_{i,j}m_{ij}(\mathbf q)\dot q_i\dot q_j$. Lagrangeeve enačbe
 
 $$\frac{\mathrm d}{\mathrm dt}\frac{\partial T}{\partial\dot q_i} - \frac{\partial T}{\partial q_i} + \frac{\partial V}{\partial q_i} = 0$$
 
@@ -451,7 +451,7 @@ f: -abs(cos(0,3927*x)) | siva črtkano
 ~ Neničelna oblika obstaja natanko tedaj, ko je determinanta enaka nič.
 > Pravilno je $m\ddot x_B = -kx_B - k_v(x_B - x_A)$. Znak napake je tudi nesimetrična matrika $\mathbf K$.
 
-? Dve enaki masi $m$ in enake vzmeti $k$ sestavimo na različne načine. Razvrsti nihanja od najnižje do najvišje frekvence.
+? Dve enaki masi $m$ in enake vzmeti $k$ sestavimo na različne načine. Razvrsti gibanja od najnižje do najvišje lastne frekvence.
 1. masi z vzmetjo med seboj, brez sten; premikata se skupaj v isto smer
 2. stena – masa – masa – stena, tri vzmeti; masi nihata v isto smer
 3. masi z vzmetjo med seboj, brez sten; nihata nasprotno

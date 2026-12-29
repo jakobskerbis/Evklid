@@ -24,5 +24,5 @@ stanje: osnutek
   - vsaka niha neodvisno od drugih
   - začetne vrednosti dobimo s projekcijo
 - Posebni primeri
-  - frekvenca nič: gibanje sistema kot celote
+  - frekvenca nič: gibanje brez povračilne sile
   - uglašen dušilnik: stroj miruje, nastaneta dve resonanci

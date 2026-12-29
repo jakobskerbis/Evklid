@@ -5,7 +5,7 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-Razsmernik sončne elektrarne ima na izhodu filter iz tuljave in kondenzatorja. Ta naj prepusti omrežnih $50\,\mathrm{Hz}$ in zaduši motnje stikal. Pri enosmerni napetosti je izhod enak vhodu, statično ojačenje je torej $1$. Inženirka na vhod priključi še sinusne napetosti z amplitudo $1{,}00\,\mathrm{V}$ in izmeri, kaj pride ven:
+Razsmernik sončne elektrarne ima na izhodu filter iz tuljave in kondenzatorja. Ta naj prepusti omrežnih $50\,\mathrm{Hz}$ in zaduši motnje stikal. Pri enosmerni napetosti je izhod enak vhodu, statično ojačenje je torej $1$. Kaj pa pride ven, če na vhod priključimo sinusno napetost z amplitudo $1{,}00\,\mathrm{V}$? Vrednosti v tabeli niso izmerjene, izračunane so za filter in breme iz Primera 2:
 
 | Frekvenca | Izhod | Faza |
 |---|---|---|
@@ -14,7 +14,7 @@ Razsmernik sončne elektrarne ima na izhodu filter iz tuljave in kondenzatorja. 
 | $1150\,\mathrm{Hz}$ | $3{,}42\,\mathrm{V}$ | $-98{,}7^\circ$ |
 | $20\,\mathrm{kHz}$ | $0{,}0032\,\mathrm{V}$ | $-179{,}1^\circ$ |
 
-Motnje pri $20\,\mathrm{kHz}$ filter res zmanjša več kot tristokrat. Pri $1150\,\mathrm{Hz}$ pa naredi nekaj, česar iz statičnega ojačenja ne moreš napovedati: napetost *poveča* za več kot trikrat. Ravno pri tej frekvenci je v marsikaterem omrežju 23. višji harmonik.
+Motnje pri $20\,\mathrm{kHz}$ filter res zmanjša več kot tristokrat. Pri $1150\,\mathrm{Hz}$ pa naredi nekaj, česar iz statičnega ojačenja ne moreš napovedati: napetost *poveča* za več kot trikrat. To je ravno $23$-kratnik omrežne frekvence, tak višji harmonik pa v omrežje oddajajo na primer trifazni šestpulzni usmerniki.
 
 Eno samo število sistema torej ne opiše. Potrebujemo sliko, ki za vsako frekvenco pove, koliko sistem ojači in koliko zakasni. Iz iste slike boš prebral tudi, ali bo regulacijska zanka stabilna.
 
@@ -31,9 +31,9 @@ Začnimo s preprostejšim filtrom: upor $R = 1{,}6\,\mathrm{k\Omega}$ in kondenz
 | $1\,\mathrm{kHz}$ | $0{,}0990$ | $-84{,}3^\circ$ |
 | $10\,\mathrm{kHz}$ | $0{,}00995$ | $-89{,}4^\circ$ |
 
-Vsaka vrstica je svoj poskus, ko prehodni pojav že mine. Trije vzorci so opazni. Izhod je vedno sinus z *isto* frekvenco kot vhod. Pri nizkih frekvencah filter skoraj ne spremeni ničesar. Pri visokih desetkrat večja frekvenca pomeni desetkrat manjšo amplitudo. Meja med obema območjema je pri približno $100\,\mathrm{Hz}$.
+Tudi te vrednosti so izračunane, vsaka vrstica za svojo frekvenco in za čas, ko prehodni pojav že mine. Trije vzorci so opazni. Izhod je v vseh vrsticah sinus z *isto* frekvenco kot vhod. Pri nizkih frekvencah filter skoraj ne spremeni ničesar. Pri visokih desetkrat večja frekvenca pomeni desetkrat manjšo amplitudo. Meja med obema območjema je pri približno $100\,\mathrm{Hz}$.
 
-Od kod ta števila? Vstavimo v prenosno funkcijo $s = \mathrm{j}\omega$, kjer je $\omega = 2\pi f$ krožna frekvenca vhoda. Za $f = 100\,\mathrm{Hz}$ je $\omega T \approx 1{,}005$. Kompleksno število $1/(1 + 1{,}005\,\mathrm{j})$ ima absolutno vrednost $0{,}705$ in argument $-45{,}2^\circ$. Natanko izmerjeno.
+Od kod ta števila? Vstavimo v prenosno funkcijo $s = \mathrm{j}\omega$, kjer je $\omega = 2\pi f$ krožna frekvenca vhoda. Za $f = 100\,\mathrm{Hz}$ je $\omega T \approx 1{,}005$. Kompleksno število $1/(1 + 1{,}005\,\mathrm{j})$ ima absolutno vrednost $0{,}705$ in argument $-45{,}2^\circ$. To je natanko druga vrstica tabele.
 
 **Izrek (o frekvenčnem odzivu).** Naj bo $G$ pravilna racionalna prenosna funkcija z realnimi koeficienti in naj imajo **vsi njeni poli negativen realni del**. Na vhod damo $u(t) = U\cos\omega t$ za $t \ge 0$. Ko prehodni pojav izzveni, je izhod
 
@@ -218,7 +218,7 @@ $$g_m = \frac{1}{|L(\mathrm{j}\omega_\pi)|}.$$
 :::premisli
 V regulacijski zanki zamenjaš senzor z enako občutljivim, ki isti signal pošlje z zakasnitvijo. Statično ojačenje je nespremenjeno. Zakaj lahko zanka vseeno zaniha?
 ---
-Zakasnitev $\tau$ amplitude ne spremeni, fazi pa odšteje $\omega\tau$. Prehodna frekvenca ostane ista, fazna rezerva se zmanjša za $\omega_c\tau$. Ko pade na nič, je $L(\mathrm{j}\omega_c) = -1$ in zanka niha. Čim višja je $\omega_c$, tem manj zakasnitve zanka prenese.
+Zakasnitev $\tau$ amplitude ne spremeni, fazi pa odšteje $\omega\tau$. Prehodna frekvenca ostane ista, fazna rezerva se zmanjša za $\omega_c\tau$. Ko pade na nič, je $L(\mathrm{j}\omega_c) = -1$ in zanka niha. Pri enaki fazni rezervi velja: čim višja je $\omega_c$, tem manj zakasnitve zanka prenese.
 :::
 
 ## Rešeni primeri
@@ -258,7 +258,7 @@ $\omega_0 = \dfrac{1}{\sqrt{LC}}$, $\quad \zeta = \dfrac{1}{2R}\sqrt{\dfrac{L}{C
 1. (a) $LC = 2{,}0 \cdot 10^{-8}\,\mathrm{s^2}$, zato je $\omega_0 \approx 7071\,\mathrm{s^{-1}}$ oziroma $1125\,\mathrm{Hz}$.
 2. Iz primerjave členov pri $s$ sledi $2\zeta/\omega_0 = L/R$. Ker je $\sqrt{L/C} = \sqrt{200} \approx 14{,}14$ (v ohmih), je $\zeta = 14{,}14/100 \approx 0{,}141$ in $\zeta^2 = 0{,}02$.
 3. Vrh je pri $\omega_r = 7071\sqrt{1 - 0{,}04} \approx 6928\,\mathrm{s^{-1}}$, torej pri $f_r \approx 1103\,\mathrm{Hz}$.
-4. Višina: $M_r = \dfrac{1}{2\sqrt{0{,}02 \cdot 0{,}98}} \approx 3{,}57$ oziroma $20\log_{10}3{,}57 \approx 11{,}1\,\mathrm{dB}$. Meritev $3{,}42$ pri $1150\,\mathrm{Hz}$ je na desnem boku tega vrha.
+4. Višina: $M_r = \dfrac{1}{2\sqrt{0{,}02 \cdot 0{,}98}} \approx 3{,}57$ oziroma $20\log_{10}3{,}57 \approx 11{,}1\,\mathrm{dB}$. Vrednost $3{,}42$ pri $1150\,\mathrm{Hz}$ iz uvoda je na desnem boku tega vrha.
 5. (b) Pri $20\,\mathrm{kHz}$ je $x = 125\,664/7071 \approx 17{,}77$. Dušenje je tam zanemarljivo: $|G| \approx 1/(17{,}77^2 - 1) \approx 0{,}00318$, to je $-50\,\mathrm{dB}$.
 6. (c) Vrha ni, če je $\zeta \ge 1/\sqrt{2}$. To pomeni $R \le \dfrac{1}{\sqrt{2}}\sqrt{\dfrac{L}{C}} = 10\,\Omega$.
 7. Odgovor: filter ima resonanco pri $1{,}10\,\mathrm{kHz}$ z ojačenjem $3{,}6$, motnjo stikal oslabi za $50\,\mathrm{dB}$. Močno breme ($R \le 10\,\Omega$) resonanco zaduši, pri majhnem bremenu pa jo je treba dušiti drugače, na primer z zaporedno vezavo upora in kondenzatorja vzporedno s filtrskim kondenzatorjem ali z regulacijo.
@@ -306,7 +306,7 @@ $G(s) = \dfrac{K}{(T_1s + 1)(T_2s + 1)}$, $\quad T_i = \dfrac{1}{\omega_i}$
 :::premisli
 Sistem $G(s) = \dfrac{10}{(s/50 + 1)(s/800 + 1)}$ dobi sinus s krožno frekvenco $200\,\mathrm{s^{-1}}$. Kolikšna sta ojačenje in faza?
 ---
-Velja $\omega T_1 = 4$ in $\omega T_2 = 0{,}25$. Ojačenje je $\frac{10}{\sqrt{17}\sqrt{1{,}0625}} = \frac{40}{17} \approx 2{,}35$ oziroma $7{,}4\,\mathrm{dB}$. Asimptota da $20 - 20\log_{10}4 \approx 8{,}0\,\mathrm{dB}$, le pol decibela več. Faza je $-\arctan 4 - \arctan 0{,}25 = -90^\circ$, natanko, ker je $4 \cdot 0{,}25 = 1$. Napoved faze je tudi preizkus: če izmeriš precej večji zaostanek, ima naprava mrtvi čas.
+Velja $\omega T_1 = 4$ in $\omega T_2 = 0{,}25$. Ojačenje je $\frac{10}{\sqrt{17}\sqrt{1{,}0625}} = \frac{40}{17} \approx 2{,}35$ oziroma $7{,}4\,\mathrm{dB}$. Asimptota da $20 - 20\log_{10}4 \approx 8{,}0\,\mathrm{dB}$, le pol decibela več. Faza je $-\arctan 4 - \arctan 0{,}25 = -90^\circ$, natanko, ker je $4 \cdot 0{,}25 = 1$. Napoved faze je tudi preizkus: če izmeriš precej večji zaostanek, model ni popoln; naprava ima morda mrtvi čas ali ničlo v desni polravnini.
 :::
 
 ## Pogoste napake
@@ -425,9 +425,9 @@ podnapis: Asimptote (črtkano) in prava krivulja
 
 ## Drugače: Uporaba v stroki
 
-**Elektronika.** Podatkovni list operacijskega ojačevalnika običajno vsebuje Bodejev diagram ojačenja brez povratne zveze. Pri ojačevalnikih, ki so kompenzirani z enim prevladujočim polom, je v območju naklona $-20\,\mathrm{dB}$ na dekado produkt ojačenja in frekvence stalen. Zato desetkrat večje ojačenje pomeni desetkrat ožji pas.
+**Elektronika.** Podatkovni list operacijskega ojačevalnika običajno vsebuje Bodejev diagram ojačenja brez povratne zveze. Pri ojačevalnikih, ki so kompenzirani z enim prevladujočim polom, je v območju naklona $-20\,\mathrm{dB}$ na dekado produkt ojačenja in frekvence stalen. Pri neinvertirajoči vezavi zato desetkrat večje ojačenje pomeni približno desetkrat ožji pas.
 
-**Energetika.** Pri priključitvi elektrarne na omrežje izmerijo ali izračunajo, kako je impedanca odvisna od frekvence. Vrhovi kažejo resonance med kabli, transformatorji in filtri. Če pade višji harmonik na tak vrh, napetost naraste, čeprav je izvor harmonika majhen.
+**Energetika.** Pri načrtovanju priključitve elektrarne na omrežje lahko izračunajo ali izmerijo, kako je impedanca odvisna od frekvence. Vrhovi kažejo resonance med kabli, transformatorji in filtri. Če pade višji harmonik na tak vrh, lahko napetost tega harmonika močno naraste, čeprav je njegov izvor majhen.
 
 **Strojništvo in mehatronika.** Servopogon obdelovalnega stroja nastavijo tako, da ima zanka zadostno fazno rezervo. Pri tem pazijo na prožnost vretena in vodil: mehanska resonanca nad prehodno frekvenco lahko amplitudo spet dvigne nad $0\,\mathrm{dB}$. Pomaga ozek filter, ki amplitudo pri tej frekvenci zmanjša.
 
@@ -486,8 +486,8 @@ točka: 3; -14 | −14 dB | levo
 - Ker sicer $G(\mathrm{j}\omega)$ ne obstaja pri nobeni frekvenci.
 ~ Obstaja povsod, kjer $\mathrm{j}\omega$ ni pol; pri $1/(s - 1)$ celo za vse $\omega$.
 - Ker bi se sicer spremenila frekvenca vsiljenega dela odziva.
-~ Vsiljeni del ima pri linearnem časovno nespremenljivem sistemu isto frekvenco kot vhod, ne glede na lego polov.
-+ Ker le tedaj prehodni pojav za vsak tak vhod izzveni in ostane samo sinus.
+~ Vsiljeni del ima pri linearnem časovno nespremenljivem sistemu isto frekvenco kot vhod, tudi če je kak pol v desni polravnini.
++ Ker le tedaj prehodni pojav izzveni pri vsaki frekvenci in vsaki začetni fazi vhodnega sinusa.
 - Ker decibele lahko računamo samo pri stabilnih sistemih.
 ~ Logaritem absolutne vrednosti lahko izračunamo tudi pri nestabilnem sistemu, le meriti ga tako ne moremo.
 > Členi $t^ke^{pt}$ zamrejo natanko tedaj, ko je $\operatorname{Re}p < 0$.

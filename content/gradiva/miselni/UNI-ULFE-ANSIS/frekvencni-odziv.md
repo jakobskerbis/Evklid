@@ -21,7 +21,7 @@ stanje: osnutek
   - krivulja $G(\mathrm{j}\omega)$ v kompleksni ravnini
   - prvi red: polkrog s polmerom $K/2$
 - Nyquistov kriterij
-  - odprta zanka stabilna: krivulja ne obkroži $-1$
+  - odprta zanka stabilna: krivulja ne obkroži $-1$ in ne gre skoznjo
   - velja tudi pri mrtvem času
 - Rezervi stabilnosti
   - fazna pri $|L| = 1$, amplitudna pri $-180^\circ$
