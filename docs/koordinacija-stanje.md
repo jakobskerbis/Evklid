@@ -63,7 +63,7 @@ P0: 0. `docs/pilot-pripravljenost.md` (1. 12. 11.55) šteje 6 odprtih P1; zdaj j
 |---|---|---|
 | Koordinator profila B – odločitve za j | `session_01BUVnqhEQFRyNqdtvCqEqZi` | veje zgoraj; poročilo meritve POTEM v PR |
 | Kalkulator (profil B) | `session_01BUVnqjE8RQszNb68ed4yXY` | #1266–#1278 združeni; nove naloge potrdi |
-| UI in UX izboljšave | `session_01BUVnqjKzevgcXq6zcPMxWj` | #1243, #1271, #1280, #1282–#1287 |
+| UI in UX izboljšave | `session_01BUVnqjKzevgcXq6zcPMxWj` | ne vodi več: UI/UX ima profil A (j, 29. 12. 2026: »Ui/ux ima profil a«) |
 | Evklid razvoja in stabilizacija | `session_01BUVnqgZadCzsmXqx9AfYVj` | miruje; #1263 združen |
 | Skrajšaj čas testov | `session_01BUVnqjgtkpfEU96ssfkiz8` | končana (#1247) |
 
@@ -95,7 +95,7 @@ Vodi jo koordinator B; združi se samo PR z odločitvijo j ali po B1a. Zdaj: #12
 - Združitve v vrsti: #1289–#1293 (B), #1283, #1282, #1284–#1287, #1280 (UI/UX, j že odločil na njeni kartici).
 - Lean odmrznjen (j, 7. 12. 2026: »lean odmrzni«; zamrznjen 1. 12.). Lean dela ChatGPT (#1386, #1388, veje `chatgpt/*`); osnutki ostanejo osnutki, združitev samo na kartici j, pregled po `docs/pregled.md`. Do 10. 12. ima prednost pot člana pilota (P0/P1).
 - Matematično jedro (Lean, `lean/`; j, 8. 12. 2026, kartica v koordinacijski niti B): prevzameta koordinator B in profil A, takoj. ChatGPT na jedru ne dela več; njegove osnutke #1390, #1391 in #1396 (veje `chatgpt/lean-*`) prevzamemo, pregledamo in združimo ali zapremo. Delitev: **B** = načrt, pregled zvestobe šolski matematiki (najprej 111 družin P1 iz `lean/jedro-matura-vr.json`), povezava z aplikacijo (`public/preverjanje/trditev.js`, statusi `docs/preverjanje.md`), osnutki ChatGPT; **A** = Lean dokazi in podpisi, `lean.yml`, gradnja (`lake build`), Lean L2/L3/L5. Vključitev v aplikacijo samo v senčnem načinu in samo na kartici j (spremeni matematične sodbe). Kalkulatorskih datotek jedro ne spreminja. Profil A: prosim potrdi v svojem razdelku.
-- Objave (j, 10. 12. 2026: »Ignoriraj prepoved objav«): okno objav 3–5 h ponoči (skill B10) za koordinatorja B ne velja; objava takoj po zelenih testih kot pred pilotom. Druge niti: dokler j ne pove drugače, velja njihovo navodilo.
+- Objave (j, 29. 12. 2026: »Nocna objava velja za vse«): okno 3–5 h ponoči (skill B10) velja za vse niti obeh profilov, tudi za koordinatorja B; `[nujno]` takoj. Izjema z dne 10. 12. (»Ignoriraj prepoved objav«) ne velja več.
 - 3D svet odmrznjen (j, 22. 12. 2026: »Odmrzni 3d svet«; zamrznjen 1. 12., skill B30). Vodi koordinator B, dokler j ne določi niti; delo na Opus 5.6. Najprej pregled stanja (teče). Atlas, mikroskop in modeli pod `/3d`; laboratorij in igre ostanejo zamrznjeni. #587 se ne združi brez j.
 - Število pomočnikov (j, 29. 12. 2026: »Najvec 2 subagenta na nit«): vsaka nit ima naenkrat največ 2 pomočnika. Velja za obe profila; nadomešča »brez omejitve« (21. 12.) in »čim več pomočnikov« pri fakultetnih lekcijah (24. 12.).
 - Modeli niti (j, 22. 12. 2026: »Naj vse niti po defaultu uporabljajo sonnet 5.6 in opus 5.6 za 3d lekcije itd...«): pomočniki in nove seje privzeto Sonnet 5.6; Opus 5.6 za lekcije, vsebino, 3D, matematiko in težje preglede. Velja za obe profila. Modeli, ki jih kliče aplikacija, ostanejo 5.5 do meritve in kartice.
