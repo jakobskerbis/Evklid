@@ -813,11 +813,12 @@ theorem naloga1_H : (273.15 - 263.15 : ℝ) = 10 ∧ (75.3 * 10 - 6010 - 37.7 * 
 /-- Naloga 1, koraki 7 do 9: polica prejme 21,41 J/K, skupaj 0,81 J/K > 0 (na 0,005), čeprav entropija vode pade.
 trditev: UNI-ULFKKT-FIZKEM/drugi-zakon-termodinamike#naloga1-odgovor
 besedilo: »Odgovor: skupna entropija naraste za $0{,}81\,\mathrm{J/K}$. Zmrzovanje je spontano, čeprav entropija vode pade.« -/
-theorem naloga1_odgovor (dS : ℝ) (h : dS = 75.3 * Real.log (273.15 / 263.15) - 6010 / 273.15 + 37.7 * Real.log (263.15 / 273.15)) :
+theorem naloga1_odgovor (dS : ℝ)
+    (h : dS = (∫ T in (263.15 : ℝ)..273.15, 1 * 75.3 / T) + -(6010 / 273.15) + (∫ T in (273.15 : ℝ)..263.15, 1 * 37.7 / T)) :
     |dSok (-5634) 263.15 - 21.41| ≤ 0.005 ∧ (21.41 : ℝ) - 20.60 = 0.81 ∧ |dS + dSok (-5634) 263.15 - 0.81| ≤ 0.005 ∧
       0 < dS + dSok (-5634) 263.15 ∧ dS < 0 := by
   have := lnA
-  rw [lnA'] at h
+  rw [int_c _ _ _ (by norm_num) (by norm_num), int_c _ _ _ (by norm_num) (by norm_num), lnA'] at h
   rw [dSok, h]
   refine ⟨by rw [abs_le]; constructor <;> norm_num, by norm_num, ?_, by linarith, by linarith⟩
   rw [abs_le]; constructor <;> linarith

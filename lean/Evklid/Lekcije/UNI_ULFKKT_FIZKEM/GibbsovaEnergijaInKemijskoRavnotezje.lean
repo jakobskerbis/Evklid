@@ -6,7 +6,8 @@ Model: količine so realna števila v osnovnih enotah SI (J, mol, K), tlaki v ak
 (dS ≥ Q/T), dU = T dS − p dV za stalno sestavo, plinska enačba, dG/dT = −S. Kemijski potencial je `mu` = μ° + RT ln a (enačba iz lekcije,
 za idealno zmes in topljence privzeta), `dGr` = Σ ν_i μ_i, `Qr` = Π a_i^ν_i. `Kr` = exp(−ΔrG°/RT); da je to kvocient Q v ravnotežju, dokaže
 izrek `konstanta`. `Gz` je Gibbsova energija idealne zmesi A in B glede na čisti A. »≈« je dokazan z mejo napake.
-Ni v Leanu: drugi zakon in μ = μ° + RT ln a kot naravna zakona, fugativnost in koeficienti aktivnosti, razvijanje beljakovin pri ohlajanju, hitrost reakcij, delovanje encimov
+Ni v Leanu: drugi zakon in μ = μ° + RT ln a kot naravna zakona, reakcija v čaši brez dela, ukrivljenost van 't Hoffovega grafa pri
+Δ_rC_p ≠ 0, fugativnost in koeficienti aktivnosti, razvijanje beljakovin pri ohlajanju, hitrost reakcij, delovanje encimov
 in celice (ustaljeno stanje), uporabe v stroki, zgodbe, risbe in interaktivna skica.
 -/
 module
@@ -159,14 +160,17 @@ theorem merilo (U₁ U₂ V₁ V₂ S₁ S₂ p q T : ℝ) (hT : 0 < T) (h₁ : 
 
 example := (merilo 0 1 0 1 0 3 1 2 1 one_pos (by norm_num [Prvi]) (by norm_num [Drugi])).2.2 (by norm_num)
 
-/-- 1. Hitro preverjanje: če entropija sistema pade in je skupna sprememba dovoljena, je entropija okolice narasla vsaj za toliko.
+/-- 1. Hitro preverjanje: sprememba, pri kateri entropija sistema pade, je dovoljena natanko tedaj, ko entropija okolice naraste vsaj za
+toliko; okolica tedaj prejme toploto −dH > 0. Dovolj oddane toplote obstaja pri vsakem padcu.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#padec-entropije
 besedilo: »da, če okolica dobi dovolj toplote; tako zmrzuje voda« -/
-theorem padec_entropije (dS dH T : ℝ) (hT : 0 < T) (hS : dS < 0) (h : dH - T * dS ≤ 0) : 0 < -dH / T ∧ -dS ≤ -dH / T := by
-  have a : -dS ≤ -dH / T := by rw [le_div_iff₀ hT]; linarith
-  exact ⟨by linarith, a⟩
+theorem padec_entropije (dS T : ℝ) (hT : 0 < T) (hS : dS < 0) :
+    (∀ dH, dH - T * dS ≤ 0 ↔ -dS ≤ -dH / T) ∧ (∀ dH, dH - T * dS ≤ 0 → 0 < -dH) ∧ ∃ dH, dH - T * dS < 0 := by
+  have n := mul_neg_of_pos_of_neg hT hS
+  refine ⟨fun dH => ?_, fun dH h => by linarith, T * dS - 1, by linarith⟩
+  rw [le_div_iff₀ hT]; constructor <;> intro h <;> linarith
 
-example := padec_entropije (-1) (-2) 1 one_pos (by norm_num) (by norm_num)
+example := (padec_entropije (-1) 1 one_pos (by norm_num)).2.1 (-2) (by norm_num)
 
 /-- 2. Neprostorninsko delo w' iz obeh zakonov; enačaj natanko pri reverzibilni izvedbi q = T ΔS.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#najvecje-delo
@@ -182,12 +186,17 @@ theorem delo (U₁ U₂ V₁ V₂ S₁ S₂ p q w T : ℝ) (hT : 0 < T) (h₁ : 
 
 example := delo 0 1 0 1 0 3 1 1 1 1 one_pos (by norm_num [Prvi]) (by norm_num [Drugi])
 
-/-- 2. Pri ΔG = −30 kJ je oddano delo −w' največ 30 kJ.
+/-- 2. Pri ΔG = −30 kJ je iz obeh zakonov w' ≥ −30 kJ, oddano delo −w' največ 30 kJ, in 30 kJ natanko pri reverzibilni izvedbi q = T ΔS.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#trideset
 besedilo: »sistem lahko odda **največ** $30\,\mathrm{kJ}$ neprostorninskega dela« -/
-theorem trideset (w dG : ℝ) (h : dG ≤ w) (hG : dG = -30) : -30 ≤ w ∧ -w ≤ 30 := by constructor <;> linarith
+theorem trideset (U₁ U₂ V₁ V₂ S₁ S₂ p q w T : ℝ) (hT : 0 < T) (h₁ : Prvi (U₂ - U₁) q (-(p * (V₂ - V₁)) + w)) (h₂ : Drugi (S₂ - S₁) q T)
+    (hG : G (U₂ + p * V₂) T S₂ - G (U₁ + p * V₁) T S₁ = -30) : -30 ≤ w ∧ -w ≤ 30 ∧ (-w = 30 ↔ q = T * (S₂ - S₁)) := by
+  have d := delo U₁ U₂ V₁ V₂ S₁ S₂ p q w T hT h₁ h₂
+  rw [hG] at d
+  refine ⟨d.2.1, by linarith [d.2.1], Iff.trans ?_ d.2.2⟩
+  constructor <;> intro h <;> linarith
 
-example := trideset (-20) (-30) (by norm_num) rfl
+example := trideset 0 (-20) 0 0 0 10 1 0 (-20) 1 one_pos (by norm_num [Prvi]) (by norm_num [Drugi]) (by norm_num [G])
 
 /-- 3. Prvi vrstici tabele.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#tabela-vedno
@@ -291,19 +300,28 @@ theorem diferencial (U p V T S : ℝ → ℝ) (p' V' T' S' s : ℝ) (hp : HasDer
 example := diferencial (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) 0 0 0 0 0 (hasDerivAt_const _ _)
   (hasDerivAt_const _ _) (hasDerivAt_const _ _) (hasDerivAt_const _ _) (by simpa using hasDerivAt_const (0 : ℝ) (1 : ℝ))
 
-/-- 5. Idealni plin, V_m = RT/p: integral od p° do p; pri p > p° je pozitiven.
+/-- 5. Idealni plin, V_m = RT/p: integral od p° do p je razlika molske Gibbsove energije g pri stalni T (dg = V_m dp, iz `diferencial`);
+pri p > p° ima plin večjo.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#stisnjen-plin
 besedilo: »Integral od $p^\circ$ do $p$ je $RT\ln(p/p^\circ)$: stisnjen plin ima večjo Gibbsovo energijo.« -/
-theorem stisnjen_plin (Vm : ℝ → ℝ) (R T p0 p : ℝ) (hR : 0 < R) (hT : 0 < T) (h0 : 0 < p0) (hp : 0 < p) (hV : ∀ x, Vm x = R * T / x) :
-    ∫ x in p0..p, Vm x = R * T * Real.log (p / p0) ∧ (p0 < p → 0 < ∫ x in p0..p, Vm x) := by
+theorem stisnjen_plin (Vm : ℝ → ℝ) (R T p0 p : ℝ) (hR : 0 < R) (hT : 0 < T) (h0 : 0 < p0) (hp : 0 < p) (hV : ∀ x, Vm x = R * T / x)
+    (g : ℝ → ℝ) (hg : ∀ x ∈ Set.uIcc p0 p, HasDerivAt g (Vm x) x) :
+    ∫ x in p0..p, Vm x = R * T * Real.log (p / p0) ∧ g p - g p0 = R * T * Real.log (p / p0) ∧ (p0 < p → g p0 < g p) := by
   have e : ∫ x in p0..p, Vm x = R * T * Real.log (p / p0) := by
     simp only [hV, div_eq_mul_inv (R * T)]
     rw [intervalIntegral.integral_const_mul, integral_inv_of_pos h0 hp]
-  refine ⟨e, fun h => ?_⟩
-  rw [e]
-  exact mul_pos (mul_pos hR hT) (Real.log_pos ((one_lt_div h0).2 h))
+  have d : g p - g p0 = R * T * Real.log (p / p0) := by
+    rw [← e, intervalIntegral.integral_eq_sub_of_hasDerivAt hg]
+    rw [show Vm = fun x => R * T / x from funext hV]
+    refine ContinuousOn.intervalIntegrable (ContinuousOn.div (by fun_prop) (by fun_prop) fun x hx => ?_)
+    exact (lt_of_lt_of_le (lt_min h0 hp) hx.1).ne'
+  refine ⟨e, d, fun h => ?_⟩
+  have := mul_pos (mul_pos hR hT) (Real.log_pos ((one_lt_div h0).2 h))
+  linarith
 
-example := (stisnjen_plin (fun x => 1 * 1 / x) 1 1 1 2 one_pos one_pos one_pos two_pos (fun _ => rfl)).2 (by norm_num)
+example := (stisnjen_plin (fun x => 1 * 1 / x) 1 1 1 2 one_pos one_pos one_pos two_pos (fun _ => rfl) Real.log (fun x hx => by
+  have : 0 < x := lt_of_lt_of_le (by norm_num) hx.1
+  simpa using Real.hasDerivAt_log this.ne')).2.2 (by norm_num)
 
 /-- 5. Naklon krivulje G(ξ): G je odvedljiva funkcija množin s parcialnimi odvodi μ_i, množine so n_i + ν_i ξ.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#naklon
@@ -362,6 +380,21 @@ theorem konstanta {ι : Type} [Fintype ι] (ν μ0 a : ι → ℝ) (R T : ℝ) (
   · rw [h, Kr, Real.log_exp]; field_simp
 
 example := konstanta (ι := Unit) (fun _ => 1) (fun _ => 1) (fun _ => 1) 1 1 one_pos one_pos (fun _ => one_pos)
+
+/-- 6 in naloga 3 (a), 3. korak: če je G vzdolž reakcije pri dosegu ξ najmanjša, je naklon ΔrG = 0, kvocient je K in ΔrG° = −RT ln Q.
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#najmanjsa-g
+besedilo: »V ravnotežju je $G$ najmanjša, zato $\Delta_\mathrm{r}G = 0$, aktivnosti so ravnotežne in $Q = K$.« -/
+theorem najmanjsa {ι : Type} [Fintype ι] (Gf : (ι → ℝ) → ℝ) (n ν μ0 a : ι → ℝ) (R T ξ : ℝ) (hR : 0 < R) (hT : 0 < T) (ha : ∀ i, 0 < a i)
+    (h : HasFDerivAt Gf (∑ i, mu R T (μ0 i) (a i) • (ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ)) (fun i => n i + ν i * ξ))
+    (hm : IsLocalMin (fun x => Gf (fun i => n i + ν i * x)) ξ) :
+    dGr ν (fun i => mu R T (μ0 i) (a i)) = 0 ∧ Qr ν a = Kr R T (dGr ν μ0) ∧ dGr ν μ0 = -(R * T * Real.log (Qr ν a)) := by
+  have z := hm.hasDerivAt_eq_zero (naklon Gf n ν _ ξ h)
+  have k := konstanta ν μ0 a R T hR hT ha
+  exact ⟨z, k.2.1 z, k.1.1 z⟩
+
+example := najmanjsa (ι := Unit) (fun n => n () ^ 2) (fun _ => 0) (fun _ => 1) (fun _ => 0) (fun _ => 1) 1 1 0 one_pos one_pos (fun _ => one_pos)
+  (by simpa [mu] using (hasFDerivAt_apply (𝕜 := ℝ) () (fun _ : Unit => (0 : ℝ))).pow 2)
+  (Eventually.of_forall fun x => by simpa using sq_nonneg x)
 
 /-- 6. Priročna oblika in smer: Q < K v desno, Q > K v levo, Q = K ravnotežje.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#smer
@@ -654,11 +687,15 @@ theorem dna_meja : (∀ T, G (-326) T (-0.920) = 0 ↔ T = 326 / 0.920) ∧ |(32
   refine ⟨fun T => ?_, by rw [abs_le]; constructor <;> norm_num, by rw [abs_le]; constructor <;> norm_num⟩
   rw [G, eq_div_iff (by norm_num)]; constructor <;> intro h <;> linarith
 
-/-- Primer 1: razredčeni verigi. Pri Q > 1 je meja ΔrG = 0, torej H − TS + RT ln Q = 0, pri nižji temperaturi kot H/S.
+/-- Primer 1: razredčeni verigi. Ko je polovica verig A spojena (koncentraciji vijačnice in proste A sta enaki, a) in je prosta B pod
+1 mol/L (b < 1), je Q = a/(a b) > 1; ΔrG = 0, torej H − TS + RT ln Q = 0, je tedaj pri nižji temperaturi kot H/S.
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#dna-razredcena
 besedilo: »V epruveti se razklene že pod $81\,^\circ\mathrm{C}$, ker so verige mnogo bolj razredčene« -/
-theorem dna_razredcena (R T H S Q : ℝ) (hR : 0 < R) (hS : S < 0) (hH : H < 0) (hQ : 1 < Q)
-    (h : H - T * S + R * T * Real.log Q = 0) : T < H / S := by
+theorem dna_razredcena (R T H S a b : ℝ) (hR : 0 < R) (hS : S < 0) (hH : H < 0) (ha : 0 < a) (hb : 0 < b) (h1 : b < 1)
+    (h : H - T * S + R * T * Real.log (a / (a * b)) = 0) : 1 < a / (a * b) ∧ T < H / S := by
+  have hQ : 1 < a / (a * b) := by rw [one_lt_div (mul_pos ha hb)]; exact mul_lt_of_lt_one_right ha h1
+  refine ⟨hQ, ?_⟩
+  generalize a / (a * b) = Q at *
   have l : 0 < R * Real.log Q := mul_pos hR (Real.log_pos hQ)
   have e : T * (R * Real.log Q - S) = -H := by linarith
   have t : 0 < T := by
@@ -669,10 +706,28 @@ theorem dna_razredcena (R T H S Q : ℝ) (hR : 0 < R) (hS : S < 0) (hH : H < 0) 
   have := mul_pos t l
   linarith
 
-example := dna_razredcena 1 1 (-2) (-1) (Real.exp 1) one_pos (by norm_num) (by norm_num) (Real.one_lt_exp_iff.2 one_pos)
-  (by rw [Real.log_exp]; norm_num)
+example := dna_razredcena 1 1 (-2) (-1) 1 (Real.exp (-1)) one_pos (by norm_num) (by norm_num) one_pos (Real.exp_pos _)
+  (by rw [← Real.exp_zero]; exact Real.exp_lt_exp.2 (by norm_num)) (by norm_num [Real.log_inv, Real.log_exp])
 
 /-! ## Primer 2 -/
+
+/-- Primer 2, korak 1: snovi po vrsti glukoza, Pi, G6P, voda, ATP, ADP. Vsota fosforilacije in hidrolize ATP nima več Pi in vode, ΔrG'° je
+13,8 − 30,5 = −16,7 kJ/mol, kvocient pa [G6P][ADP]/([glukoza][ATP]).
+trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#glukoza-vsota
+besedilo: »Fosfat in voda se pri seštevanju okrajšata« -/
+theorem glukoza_vsota (μ0 : Fin 6 → ℝ) (g f x v t d : ℝ) (hg : 0 < g) (ht : 0 < t) (h₁ : dGr ![-1, -1, 1, 1, 0, 0] μ0 = 13.8)
+    (h₂ : dGr ![0, 1, 0, -1, -1, 1] μ0 = -30.5) :
+    (∀ i, (![-1, -1, 1, 1, 0, 0] : Fin 6 → ℝ) i + (![0, 1, 0, -1, -1, 1] : Fin 6 → ℝ) i = (![-1, 0, 1, 0, -1, 1] : Fin 6 → ℝ) i) ∧
+    dGr ![-1, 0, 1, 0, -1, 1] μ0 = -16.7 ∧ Qr ![-1, 0, 1, 0, -1, 1] ![g, f, x, v, t, d] = x * d / (g * t) := by
+  have s : ∀ i, (![-1, -1, 1, 1, 0, 0] : Fin 6 → ℝ) i + (![0, 1, 0, -1, -1, 1] : Fin 6 → ℝ) i = (![-1, 0, 1, 0, -1, 1] : Fin 6 → ℝ) i := by
+    intro i; fin_cases i <;> norm_num
+  refine ⟨s, ?_, ?_⟩
+  · rw [← funext s, (sklopitev _ _ μ0 1 1).1, h₁, h₂]; norm_num
+  · simp [Qr, Fin.prod_univ_succ, Real.rpow_neg_one]
+    field_simp
+
+example := glukoza_vsota (![0, 0, 13.8, 0, 0, -30.5]) 5 1 0.083 1 1.85 0.14 (by norm_num) (by norm_num)
+  (by simp [dGr, Fin.sum_univ_succ]) (by simp [dGr, Fin.sum_univ_succ])
 
 /-- Primer 2: vsota −16,7 kJ/mol; K' ≈ 650 (na 5), brez sklopitve 0,0047 (na 0,00005).
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#glukoza-konstanta
@@ -710,7 +765,7 @@ theorem glukoza_celica : |Real.log (0.083 * 0.14 / (5.0 * 1.85)) - -6.68| ≤ 0.
 /-- Primer 3: ln K₁ = 10,13 in K₁ = 2,5 · 10⁴ (na 500).
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#metanol-k1
 besedilo: »zato $\ln K_1 = 25\,100/2479 = 10{,}13$ in $K_1 = 2{,}5 \cdot 10^{4}$.« -/
-theorem metanol_k1 : |R0 * 298.15 - 2479| ≤ 0.5 ∧ |(25100 / 2479 : ℝ) - 10.13| ≤ 0.006 ∧
+theorem metanol_k1 : |R0 * 298.15 - 2479| ≤ 0.5 ∧ |(25100 / 2479 : ℝ) - 10.13| ≤ 0.005 ∧
     |Real.log (Kr R0 298.15 (-25100)) - 10.126| ≤ 0.0005 ∧ |Kr R0 298.15 (-25100) - 2.5e4| ≤ 500 := by
   refine ⟨by rw [abs_le]; constructor <;> norm_num [R0], by rw [abs_le]; constructor <;> norm_num, ?_,
     (by rw [kr (x := 25100/(8.314*298.15)) (by norm_num [R0, K])]; exact okoli (exp_ocena (10.1247893) (10.1267894) (ha := (ln_ocena (a := 10.1064273) (b := 10.1247893) 14).2) (hb := (ln_ocena (a := 10.1267894) (b := 10.1464348) 14).1)))⟩
@@ -762,7 +817,7 @@ example := metanol_smer (Real.exp (-(-90500 / R0) * (1 / 500 - 1 / 298.15)) * Kr
 trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#metanol-meja
 besedilo: »Na meji je $K = Q$, torej $\ln K = -7{,}208$. Iz van 't Hoffove enačbe dobimo $T = 568\,\mathrm{K}$« -/
 theorem metanol_meja (T : ℝ) (h : Real.log (8.0 / (12 * 30 ^ 2) / Kr R0 298.15 (-25100)) = -(-90500 / R0) * (1 / T - 1 / 298.15)) :
-    |1 / T - 1.762e-3| ≤ 5e-7 ∧ |T - 568| ≤ 0.5 ∧ |T - 273.15 - 295| ≤ 1 := by
+    |1 / T - 1.762e-3| ≤ 5e-7 ∧ |T - 568| ≤ 0.5 ∧ |T - 273.15 - 295| ≤ 0.5 := by
   have l := (ln_ocena (-11) : (-7.2078601 : ℝ) ≤ Real.log (8.0 / (12 * 30 ^ 2)) ∧ Real.log (8.0 / (12 * 30 ^ 2)) ≤ -7.2078596)
   rw [Real.log_div (by norm_num) (kr_poz _ _ _).ne', Kr, Real.log_exp, R0] at h
   have e : 1 / T = 1 / 298.15 + 8.314 / 90500 * Real.log (8.0 / (12 * 30 ^ 2)) - 25100 / (90500 * 298.15) := by
@@ -894,7 +949,8 @@ trditev: UNI-ULFKKT-FIZKEM/gibbsova-energija-in-kemijsko-ravnotezje#vezava-pri-3
 besedilo: »$\ln K = 13{,}68$ in $K = 8{,}8 \cdot 10^{5}$.« -/
 theorem vezava_37 (H k : ℝ) (h : Real.log (1.0e6 / 4.2e6) = -(H / R0) * (1 / K 35 - 1 / K 15)) (h0 : 0 < k)
     (hk : Real.log (k / 4.2e6) = -(H / R0) * (1 / K 37 - 1 / K 15)) :
-    |(1 / 310.15 - 1 / 288.15 : ℝ) - -2.462e-4| ≤ 5e-8 ∧ |Real.log 4.2e6 - 15.251| ≤ 0.0005 ∧ |Real.log k - 13.68| ≤ 0.005 ∧
+    |(1 / 310.15 - 1 / 288.15 : ℝ) - -2.462e-4| ≤ 5e-8 ∧ |Real.log 4.2e6 - 15.251| ≤ 0.0005 ∧
+    |Real.log 4.2e6 - Real.log k - 1.568| ≤ 0.0005 ∧ |Real.log k - 13.68| ≤ 0.005 ∧
     |k - 875200| ≤ 200 ∧ |k - 8.8e5| ≤ 5e3 ∧ |-(R0 * K 37 * Real.log k) / 1000 - -35.3| ≤ 0.05 ∧
     |(H - -(R0 * K 37 * Real.log k)) / K 37 - -57| ≤ 0.5 := by
   have l := (ln_ocena (-3) : (-1.4350848 : ℝ) ≤ Real.log (1.0 / 4.2) ∧ Real.log (1.0 / 4.2) ≤ -1.4350843)
@@ -910,7 +966,7 @@ theorem vezava_37 (H k : ℝ) (h : Real.log (1.0e6 / 4.2e6) = -(H / R0) * (1 / K
     rw [← Real.exp_log h0]
     exact (okoli (exp_ocena (13.6820805) (13.6823092) (hu := by linarith) (hv := by linarith) (ha := (ln_ocena (a := 13.6819781) (b := 13.6820805) 19).2) (hb := (ln_ocena (a := 13.6823092) (b := 13.6824373) 19).1)))
   refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [abs_le]; constructor <;> linarith [m.1, m.2],
-    by rw [abs_le]; constructor <;> linarith [b.1, b.2], kb, ?_, ?_, ?_⟩
+    by rw [abs_le]; constructor <;> linarith [m.1, m.2, b.1, b.2], by rw [abs_le]; constructor <;> linarith [b.1, b.2], kb, ?_, ?_, ?_⟩
   · rw [abs_le] at kb ⊢; constructor <;> linarith [kb.1, kb.2]
   · rw [R0, K, abs_le]; constructor <;> linarith [b.1, b.2]
   · rw [R0, K, show (37 + 273.15 : ℝ) = 310.15 by norm_num, e']
@@ -934,9 +990,9 @@ theorem vezava_poganja (H k S : ℝ) (h : Real.log (1.0e6 / 4.2e6) = -(H / R0) *
   have c : (0 : ℝ) < K 37 := by norm_num [K]
   have e : (H - -(R0 * K 37 * Real.log k)) / K 37 = S := by
     rw [← hS, G, div_eq_iff c.ne']; ring
-  have s := v.2.2.2.2.2.2
+  have s := v.2.2.2.2.2.2.2
   rw [e] at s
-  have g := abs_le.1 v.2.2.2.2.2.1
+  have g := abs_le.1 v.2.2.2.2.2.2.1
   have n : S < 0 := by linarith [(abs_le.1 s).2]
   exact ⟨by linarith [a.2], n, by linarith [mul_neg_of_pos_of_neg c n], by rw [hS]; linarith [g.2], s⟩
 

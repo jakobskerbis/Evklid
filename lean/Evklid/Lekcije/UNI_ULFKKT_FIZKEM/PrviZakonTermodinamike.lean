@@ -952,7 +952,7 @@ theorem naloga1_CA (U : ℝ → ℝ) (Q p VC VA : ℝ) (hU : KapV U 1 (3 / 2 * R
 example := naloga1_CA _ (5 / 2 * R0 * (-300)) 1 (R0 * 600) (R0 * 300) (kap_lin 1 (3 / 2 * R0)) (by ring) (by ring)
   (by rw [delo_stalen]; norm_num [Prvi, R0])
 
-/-- Delo celega kroga iz naloge 1 (izohora, izoterma pri 600 K, izobara pri p).
+/-- Delo sklenjenega kroga enega mola: izohora, izoterma pri 600 K, izobara pri p.
 pomozno -/
 theorem krog_delo (pz : ℝ → ℝ) (p V : ℝ) (hV : 0 < V) (h : p * V = 1 * R0 * 300) :
     Delo pz V V + Delo (tlak 1 R0 600) V (2 * V) + Delo (fun _ => p) (2 * V) V = -(8.314 * 600 * Real.log 2) + 8.314 * 300 := by
@@ -1145,12 +1145,16 @@ example := razlika_kapacitet (fun x => x.1) (ContinuousLinearMap.fst ℝ ℝ ℝ
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#razlika-kapacitet-plin
 besedilo: »Pri idealnem plinu je prvi odvod nič, drugi pa $R/p$, in ostane Mayerjeva zveza.« -/
 theorem razlika_plin (p R T : ℝ) (hp : p ≠ 0) : HasDerivAt (fun t => R * t / p) (R / p) T ∧ (p + 0) * (R / p) = R ∧
-    ∀ (U : ℝ → ℝ) (V : ℝ), HasDerivAt (fun _ : ℝ => U T) 0 V := by
-  refine ⟨?_, ?_, fun U V => hasDerivAt_const V (U T)⟩
-  · simpa using ((hasDerivAt_id T).const_mul R).div_const p
-  · rw [add_zero]; field_simp
+    (∀ (U : ℝ → ℝ) (V : ℝ), HasDerivAt (fun _ : ℝ => U T) 0 V) ∧
+    ∀ (U : ℝ → ℝ) (CV Cp : ℝ), HasDerivAt U CV T → HasDerivAt (fun t => U t + p * (R * t / p)) Cp T → Cp - CV = R := by
+  have d : HasDerivAt (fun t => R * t / p) (R / p) T := by simpa using ((hasDerivAt_id T).const_mul R).div_const p
+  have e : (p + 0) * (R / p) = R := by rw [add_zero]; field_simp
+  refine ⟨d, e, fun U V => hasDerivAt_const V (U T), fun U CV Cp hU hH => ?_⟩
+  rw [hH.unique (hU.add (d.const_mul p))]
+  linear_combination e
 
-example := razlika_plin 1 1 1 one_ne_zero
+example := (razlika_plin 1 1 1 one_ne_zero).2.2.2 (fun t => 2 * t) 2 3 (by simpa using (hasDerivAt_id' (1 : ℝ)).const_mul 2)
+  (by convert (hasDerivAt_id' (1 : ℝ)).const_mul 3 using 1 <;> [(ext t; ring); norm_num])
 
 /-- Drugo delo pri stalnem tlaku.
 trditev: UNI-ULFKKT-FIZKEM/prvi-zakon-termodinamike#drugo-delo

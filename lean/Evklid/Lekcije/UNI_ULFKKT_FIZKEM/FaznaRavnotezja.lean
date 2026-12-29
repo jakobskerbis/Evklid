@@ -156,7 +156,26 @@ theorem fazno_pravilo (C P : ℕ) (hC : 1 ≤ C) (hP : 1 ≤ P) (E : (Fin (sprem
   have s := stetje C P hC hP
   omega
 
-example := fazno_pravilo 1 1 le_rfl le_rfl 0 (fun y => ⟨0, funext fun i => absurd i.2 (by simp [enacb])⟩)
+example := fazno_pravilo 1 2 le_rfl (by norm_num) (LinearMap.funLeft ℝ ℝ (Fin.castLE (by decide)))
+  (LinearMap.funLeft_surjective_of_injective _ _ _ (Fin.castLE_injective _))
+
+/-- Čista snov neposredno iz dμ = −S_m dT + V_m dp: na meji dveh faz z različnima prostorninama dT določi dp, v trojni točki, kjer se meji
+sekata (determinanta ni 0), pa ni dovoljena nobena sprememba T ali p.
+trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#proste-izbire
+besedilo: »V trojni točki so hkrati tri faze, temperatura in tlak pa sta natanko določena: **nobene** izbire.« -/
+theorem proste_izbire (S₁ S₂ S₃ V₁ V₂ V₃ dT dp : ℝ) :
+    (V₂ - V₁ ≠ 0 → (-S₁ * dT + V₁ * dp = -S₂ * dT + V₂ * dp ↔ dp = (S₂ - S₁) / (V₂ - V₁) * dT)) ∧
+    ((S₂ - S₁) * (V₃ - V₁) - (S₃ - S₁) * (V₂ - V₁) ≠ 0 → -S₁ * dT + V₁ * dp = -S₂ * dT + V₂ * dp →
+      -S₁ * dT + V₁ * dp = -S₃ * dT + V₃ * dp → dT = 0 ∧ dp = 0) := by
+  refine ⟨fun h => ?_, fun h a b => ⟨?_, ?_⟩⟩
+  · rw [div_mul_eq_mul_div, eq_div_iff h]; constructor <;> intro h <;> linarith
+  · exact (mul_eq_zero.1 (by linear_combination (V₃ - V₁) * a - (V₂ - V₁) * b :
+      ((S₂ - S₁) * (V₃ - V₁) - (S₃ - S₁) * (V₂ - V₁)) * dT = 0)).resolve_left h
+  · exact (mul_eq_zero.1 (by linear_combination (S₃ - S₁) * a - (S₂ - S₁) * b :
+      ((S₂ - S₁) * (V₃ - V₁) - (S₃ - S₁) * (V₂ - V₁)) * dp = 0)).resolve_left h
+
+example := (proste_izbire 1 2 3 2 1 9 1 (-1)).1 (by norm_num)
+example := (proste_izbire 1 2 3 2 1 9 0 0).2 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Predpisan tlak odvzame eno spremenljivko: ostane C − P + 1.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#stalen-tlak
@@ -211,15 +230,18 @@ example := (ravnotezje_faz 1 1 1 one_pos).2.1 rfl 1
 example := (ravnotezje_faz 2 1 1 one_pos).2.2.1 (by norm_num) 1 one_pos
 example := (ravnotezje_faz 1 2 1 one_pos).2.2.2 (by norm_num) (-1) (by norm_num)
 
-/-- Stabilna je faza z najmanjšim μ: če je μ₀ najmanjši, je pri isti množini snovi G vsake porazdelitve po fazah vsaj toliko kot vse v tej fazi.
+/-- Stabilna je faza z najmanjšim μ: če je μ₀ najmanjši, je pri isti množini snovi G vsake porazdelitve po fazah vsaj toliko kot vse v tej
+fazi, in strogo večja, če je kaj snovi v fazi z večjim μ.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#stabilna-faza
 besedilo: »Stabilna je torej faza z **najmanjšim** $\mu$.« -/
 theorem stabilna_faza {ι : Type} [Fintype ι] (μ n : ι → ℝ) (i₀ : ι) (hm : ∀ i, μ i₀ ≤ μ i) (hn : ∀ i, 0 ≤ n i) :
-    (∑ i, n i) * μ i₀ ≤ ∑ i, n i * μ i := by
+    (∑ i, n i) * μ i₀ ≤ ∑ i, n i * μ i ∧ ((∃ i, 0 < n i ∧ μ i₀ < μ i) → (∑ i, n i) * μ i₀ < ∑ i, n i * μ i) := by
   rw [Finset.sum_mul]
-  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hm i) (hn i)
+  have l : ∀ i ∈ Finset.univ, n i * μ i₀ ≤ n i * μ i := fun i _ => mul_le_mul_of_nonneg_left (hm i) (hn i)
+  exact ⟨Finset.sum_le_sum l, fun ⟨i, a, b⟩ => Finset.sum_lt_sum l ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left b a⟩⟩
 
-example := stabilna_faza (ι := Unit) (fun _ => 1) (fun _ => 1) () (fun _ => le_rfl) (fun _ => zero_le_one)
+example := (stabilna_faza (ι := Fin 2) (![1, 2]) (fun _ => 1) 0 (fun i => by fin_cases i <;> norm_num) (fun _ => zero_le_one)).2
+  ⟨1, one_pos, by norm_num⟩
 
 /-- Verižno pravilo za μ vzdolž krivulje (t(s), p(s)).
 pomozno -/
@@ -228,13 +250,15 @@ theorem pot_krivulja (μ : ℝ × ℝ → ℝ) (t p : ℝ → ℝ) (S V t' p' s 
   unfold Pot at h
   exact (HasFDerivAt.comp_hasDerivAt (f := fun r => (t r, p r)) s h (ht.prodMk hp)).congr_deriv (by simp)
 
-/-- Iz dμ = −S_m dT + V_m dp: pri stalnem tlaku je naklon μ(T) enak −S_m, zato je črta snovi z večjo entropijo strmejša.
+/-- Iz dμ = −S_m dT + V_m dp: pri stalnem tlaku je naklon μ(T) enak −S_m in pri S_m > 0 negativen, pri stalni temperaturi je naklon μ(p)
+enak V_m.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#naklon-mu
 besedilo: »$\mu$ z rastočo temperaturo pada z naklonom $-S_\mathrm{m}$.« -/
 theorem naklon_mu (μ : ℝ × ℝ → ℝ) (S V T p : ℝ) (h : Pot μ S V T p) :
-    HasDerivAt (fun t => μ (t, p)) (-S) T ∧ HasDerivAt (fun q => μ (T, q)) V p := by
-  constructor
-  · exact (pot_krivulja μ (fun t => t) (fun _ => p) S V 1 0 T h (hasDerivAt_id' T) (hasDerivAt_const T p)).congr_deriv (by ring)
+    HasDerivAt (fun t => μ (t, p)) (-S) T ∧ HasDerivAt (fun q => μ (T, q)) V p ∧ (0 < S → deriv (fun t => μ (t, p)) T < 0) := by
+  have d : HasDerivAt (fun t => μ (t, p)) (-S) T :=
+    (pot_krivulja μ (fun t => t) (fun _ => p) S V 1 0 T h (hasDerivAt_id' T) (hasDerivAt_const T p)).congr_deriv (by ring)
+  refine ⟨d, ?_, fun hS => by rw [d.deriv]; linarith⟩
   · exact (pot_krivulja μ (fun _ => T) (fun q => q) S V 0 1 p h (hasDerivAt_const p T) (hasDerivAt_id' p)).congr_deriv (by ring)
 
 /-- Pri S_s < S_l < S_g ima črta trdnine po velikosti najmanjši naklon, črta plina največjega.
@@ -253,23 +277,33 @@ theorem pot_lin (a S V T p : ℝ) : Pot (fun x => a + (-S * x.1 + V * x.2)) S V 
   have := ((((-S) • ContinuousLinearMap.fst ℝ ℝ ℝ + V • ContinuousLinearMap.snd ℝ ℝ ℝ)).hasFDerivAt (x := (T, p))).const_add a
   exact this
 
-example := naklon_mu _ 1 1 1 1 (pot_lin 0 1 1 1 1)
+example := (naklon_mu _ 1 1 1 1 (pot_lin 0 1 1 1 1)).2.2 one_pos
 
 example := strmine_crt _ _ _ 1 2 3 1 1 1 1 1 (pot_lin 0 1 1 1 1) (pot_lin 0 2 1 1 1) (pot_lin 0 3 1 1 1) one_pos (by norm_num) (by norm_num)
 
-/-- Pod trojno točko tekočina ni nikjer najbolj stabilna (premice μ skozi skupno točko, voda: V_l ≤ V_s).
+/-- Pod trojno točko tekočina ni nikjer najbolj stabilna (premice μ skozi skupno točko). Za vodo zadošča V_l ≤ V_s in V_l < V_g, za snov s
+trdnino, gostejšo od tekočine (CO₂), pa, da je meja taljenja strmejša od meje izparevanja.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#pod-trojno-tocko
 besedilo: »Še nižje premica tekočine ni nikjer najnižja, zato led **sublimira**« -/
-theorem pod_trojno (Ss Sl Sg Vs Vl Vg T₃ p₃ m T p : ℝ) (h₁ : Ss < Sl) (h₂ : Sl < Sg) (hv : Vl ≤ Vs) (hg : Vl < Vg) (hp : p < p₃) :
+theorem pod_trojno (Ss Sl Sg Vs Vl Vg T₃ p₃ m T p : ℝ) (h₁ : Ss < Sl) (h₂ : Sl < Sg)
+    (hv : (Vl ≤ Vs ∧ Vl < Vg) ∨ (Vl - Vs) * (Sg - Sl) < (Vg - Vl) * (Sl - Ss)) (hp : p < p₃) :
     m - Ss * (T - T₃) + Vs * (p - p₃) < m - Sl * (T - T₃) + Vl * (p - p₃) ∨
     m - Sg * (T - T₃) + Vg * (p - p₃) < m - Sl * (T - T₃) + Vl * (p - p₃) := by
-  rcases le_or_gt T T₃ with h | h
-  · rcases h.lt_or_eq with h | h
-    · left; nlinarith [mul_pos (sub_pos.2 h₁) (sub_pos.2 h), mul_nonneg (sub_nonneg.2 hv) (sub_pos.2 hp).le]
-    · right; rw [h]; nlinarith [mul_pos (sub_pos.2 hg) (sub_pos.2 hp)]
-  · right; nlinarith [mul_pos (sub_pos.2 h₂) (sub_pos.2 h), mul_pos (sub_pos.2 hg) (sub_pos.2 hp)]
+  have a := sub_pos.2 h₁
+  have b := sub_pos.2 h₂
+  have k : (Vl - Vs) * (Sg - Sl) < (Vg - Vl) * (Sl - Ss) := by
+    rcases hv with ⟨u, v⟩ | v
+    · exact lt_of_le_of_lt (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 u) b.le) (mul_pos (sub_pos.2 v) a)
+    · exact v
+  by_contra c
+  rw [not_or, not_lt, not_lt] at c
+  have x := mul_le_mul_of_nonneg_left c.1 b.le
+  have y := mul_le_mul_of_nonneg_left c.2 a.le
+  have z := mul_lt_mul_of_neg_right k (sub_neg.2 hp)
+  linarith
 
-example := pod_trojno 1 2 3 2 1 9 1 1 0 1 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+example := pod_trojno 1 2 3 2 1 9 1 1 0 1 0 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
+example := pod_trojno 1 2 3 1 2 9 1 1 0 1 0 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
 
 /-- Nad tlakom trojne točke (voda: V_l < V_s, V_l < V_g) je pri trojni temperaturi črta tekočine strogo najnižja, zato segrevanje pri takem
 tlaku vodi skozi področje tekočine.
@@ -430,8 +464,15 @@ theorem clausius_clapeyron (p p' dV Vg H : ℝ → ℝ) (R H₀ T₁ T₂ : ℝ)
   have := prirastek (fun t => Real.log (p t)) R H₀ 0 T₁ T₂ hR.ne' h₁ h₂ d
   rw [Real.log_div (h0 _ Set.right_mem_uIcc).ne' (h0 _ Set.left_mem_uIcc).ne', this]; ring
 
-example := clausius_clapeyron (fun _ => 1) (fun _ => 0) (fun t => 1 * t / 1) (fun t => 1 * t / 1) (fun _ => 0) 1 0 1 2 one_pos one_pos two_pos
-  (fun _ _ => one_pos) (fun t _ => hasDerivAt_const t 1) (fun _ _ => by simp) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+example := clausius_clapeyron (fun t => Real.exp (-t⁻¹)) (fun t => Real.exp (-t⁻¹) * (t ^ 2)⁻¹) (fun t => 1 * t / Real.exp (-t⁻¹))
+  (fun t => 1 * t / Real.exp (-t⁻¹)) (fun _ => 1) 1 1 1 2 one_pos one_pos two_pos (fun _ _ => Real.exp_pos _)
+  (fun t ht => by
+    have : 0 < t := lt_of_lt_of_le (by norm_num) ht.1
+    simpa using (hasDerivAt_inv this.ne').neg.exp)
+  (fun t ht => by
+    have : 0 < t := lt_of_lt_of_le (by norm_num) ht.1
+    have := Real.exp_pos (-t⁻¹)
+    field_simp) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
 /-- Naloga 2, korak 6: integral.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#integral
@@ -500,35 +541,38 @@ theorem dodatni_tlak (μl μg R T Vm dp p0 p : ℝ) (hR : 0 < R) (hT : 0 < T) (h
 
 example := dodatni_tlak 0 0 1 1 0 1 1 1 one_pos one_pos one_pos one_pos (by simp) (by simp)
 
-/-- Voda, 9 bar: povečanje pod 1 % (z V_m = 18 cm³/mol, za T vsaj 273,15 K; podatka v lekciji nista zapisana).
+/-- Voda, 9 bar: povečanje pod 1 % za vsako V_m do 22 cm³/mol (tekoča voda ima okoli 18 cm³/mol) in T vsaj 273,15 K; podatka o V_m in T v
+lekciji nista zapisana.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#devet-barov
 besedilo: »Pri vodi in dodatnih $9\,\mathrm{bar}$ je to manj kot $1\,\%$.« -/
-theorem devet_barov (T p0 p : ℝ) (hT : 273.15 ≤ T) (h0 : 0 < p0) (hp : 0 < p) (h : Real.log (p / p0) = 1.8e-5 * 9e5 / (R0 * T)) :
+theorem devet_barov (Vm T p0 p : ℝ) (v0 : 0 < Vm) (hv : Vm ≤ 2.2e-5) (hT : 273.15 ≤ T) (h0 : 0 < p0) (hp : 0 < p)
+    (h : Real.log (p / p0) = Vm * 9e5 / (R0 * T)) :
     p0 < p ∧ p < 1.01 * p0 := by
   have t : 0 < R0 * T := mul_pos (by norm_num [R0]) (by linarith)
-  have b : 1.8e-5 * 9e5 / (R0 * T) ≤ 0.0072 := by rw [div_le_iff₀ t, R0]; linarith
-  have c : 0 < 1.8e-5 * 9e5 / (R0 * T) := div_pos (by norm_num) t
+  have b : Vm * 9e5 / (R0 * T) ≤ 0.0088 := by rw [div_le_iff₀ t, R0]; linarith
+  have c : 0 < Vm * 9e5 / (R0 * T) := div_pos (by linarith) t
   have q := div_pos hp h0
   constructor
   · exact (one_lt_div h0).1 ((Real.log_pos_iff q.le).1 (by rw [h]; exact c))
   · have l := (ln_ocena 0 : (0.0099501 : ℝ) ≤ Real.log (1.01) ∧ Real.log (1.01) ≤ 0.0099506)
     exact (div_lt_iff₀ h0).1 ((Real.log_lt_log_iff q (by norm_num)).1 (by linarith [l.1]))
 
-example := devet_barov 300 1 (Real.exp (1.8e-5 * 9e5 / (R0 * 300))) (by norm_num) one_pos (Real.exp_pos _) (by rw [div_one, Real.log_exp])
+example := devet_barov 1.8e-5 300 1 (Real.exp (1.8e-5 * 9e5 / (R0 * 300))) (by norm_num) (by norm_num) (by norm_num) one_pos (Real.exp_pos _) (by rw [div_one, Real.log_exp])
 
 /-! ## Primer 1 in 2 -/
 
-/-- Primer 1: tlak v avtoklavu 204 kPa (na 0,5), nadtlak 103 kPa (na 0,5).
+/-- Primer 1: tlak v avtoklavu 204 kPa (na 0,5), nadtlak 204 − 101 = 103 kPa iz zaokroženih vrednosti (nezaokroženo 102,5; zato
+103 le na 0,6), približno 1 bar (na 0,03); od 205 kPa iz tabel se razlikuje za največ 1,3.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#avtoklav
 besedilo: »$p_2 = 101{,}3 \cdot e^{0{,}699} = 204\,\mathrm{kPa}$, nadtlak je $204 - 101 = 103\,\mathrm{kPa}$.« -/
 theorem avtoklav (p : ℝ) (h0 : 0 < p) (h : CC 40700 373.15 101.3 394.15 p) :
     |(1 / 373.15 - 1 / 394.15 : ℝ) - 1.428e-4| ≤ 5e-8 ∧ |Real.log (p / 101.3) - 0.699| ≤ 0.0005 ∧ |p - 204| ≤ 0.5 ∧
-    |p - 101.3 - 103| ≤ 0.8 ∧ |p - 205| ≤ 1.3 := by
+    (204 - 101 : ℝ) = 103 ∧ |p - 101.3 - 103| ≤ 0.6 ∧ |(p - 101.3) / 100 - 1| ≤ 0.03 ∧ |p - 205| ≤ 1.3 := by
   have e := iz_cc (by norm_num) h0 h rfl
   have x := abs_le.1 (okoli (exp_ocena (0.6988509) (0.6990995) (ha := (ln_ocena (a := 0.6987305) (b := 0.6988509) 1).2) (hb := (ln_ocena (a := 0.6990995) (b := 0.6992297) 1).1)) :
       |Real.exp (-(40700 / 8.314) * (1 / 394.15 - 1 / 373.15)) - 2.0117| ≤ 0.0005)
   rw [CC, R0] at h
-  refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [h, abs_le]; constructor <;> norm_num, ?_, ?_, ?_⟩ <;>
+  refine ⟨by rw [abs_le]; constructor <;> norm_num, by rw [h, abs_le]; constructor <;> norm_num, ?_, by norm_num, ?_, ?_, ?_⟩ <;>
     rw [e, abs_le] <;> constructor <;> linarith [x.1, x.2]
 
 example := avtoklav _ (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))
@@ -825,8 +869,8 @@ theorem kviz_etanol_napaka : |(38600 / 8.314 * (1 / 298.15 - 1 / 351.45) : ℝ) 
 
 example := kviz_etanol_napaka.2.2 1 2 1 1 _ one_pos one_pos (by norm_num) one_pos (mul_pos (Real.exp_pos _) one_pos) (cc_prica 1 2 1 1 one_pos)
 
-/-- Kviz: pri 1 kPa led ne sublimira neposredno (1 kPa je nad 0,61 kPa trojne točke): parni tlak ledu 1 kPa doseže šele nad trojno
-temperaturo, pri vsakem tlaku pod 0,6117 kPa pa pod njo.
+/-- Kviz: led doseže parni tlak p < 0,6117 kPa pod trojno temperaturo, zato pri takem tlaku sublimira, še preden bi se stalil; 1 kPa bi
+dosegel šele nad njo. Da pod trojnim tlakom tekočina ni nikjer najstabilnejša, dokaže `pod_trojno`.
 trditev: UNI-ULFKKT-FIZKEM/fazna-ravnotezja#kviz-antibiotik
 besedilo: »Pod tem tlakom tekočega območja ni, zato led pri segrevanju preide neposredno v paro« -/
 theorem kviz_antibiotik (T p : ℝ) (hT : 0 < T) (h0 : 0 < p) (h : CC 51100 273.16 0.6117 T p) : (p < 0.6117 → T < 273.16) ∧ (p = 1 → 273.16 < T) := by
@@ -852,5 +896,8 @@ theorem kviz_antibiotik (T p : ℝ) (hT : 0 < T) (h0 : 0 < p) (h : CC 51100 273.
 example := (kviz_antibiotik 253.15 _ (by norm_num) (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num))).1 (by
   have x := (abs_le.1 (tretji_poskus _ (mul_pos (Real.exp_pos _) (by norm_num)) (cc_prica _ _ _ _ (by norm_num)))).2
   linarith)
+example := (kviz_antibiotik (1 / (1 / 273.16 - R0 / 51100 * Real.log (1 / 0.6117))) 1 (by
+  have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 1 / 0.6117)
+  rw [one_div_pos, R0]; norm_num at this ⊢; linarith) one_pos (cc_prica_t _ _ _ _ (by norm_num))).2 rfl
 
 end Evklid.Lekcije.UNI_ULFKKT_FIZKEM.FaznaRavnotezja
