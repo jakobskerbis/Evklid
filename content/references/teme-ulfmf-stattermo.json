@@ -1,0 +1,110 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-STATTERMO/boltzmannova-porazdelitev": [
+      {
+        "title": "Principles of Statistical Mechanics (Statistical Mechanics, Styer)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Statistical_Mechanics_(Styer)/02%3A_Principles_of_Statistical_Mechanics",
+        "source": "LibreTexts",
+        "author": "Daniel F. Styer",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Mikrostanja in makrostanja, statistična definicija entropije ter temperatura in tlak iz entropije; naloge so v poglavju.",
+        "license": "CC BY-SA"
+      },
+      {
+        "title": "Development and Use of the Microcanonical Ensemble (8.044)",
+        "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/resources/mit8_044s13_mcrocanoncl/",
+        "source": "MIT OpenCourseWare",
+        "author": "Thomas Greytak",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Mikrokanonični ansambel: verjetnostna gostota, entropija in statistična definicija temperature.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Notes on the Derivation of the Canonical Ensemble (8.044)",
+        "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/resources/mit8_044s13_canonical/",
+        "source": "MIT OpenCourseWare",
+        "author": "Thomas Greytak",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Kratka izpeljava Boltzmannove porazdelitve za sistem v stiku s toplotnim rezervoarjem.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-STATTERMO/particijska-funkcija": [
+      {
+        "title": "Ensembles (Statistical Mechanics, Styer)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Statistical_Mechanics_(Styer)/04%3A_Ensembles",
+        "source": "LibreTexts",
+        "author": "Daniel F. Styer",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Kanonični ansambel, enoatomni idealni plin in energijske fluktuacije iz particijske funkcije; dva razdelka z nalogami.",
+        "license": "CC BY-SA"
+      },
+      {
+        "title": "Statistical Ensembles (Thermodynamics and Statistical Mechanics, Arovas)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Thermodynamics_and_Statistical_Mechanics_(Arovas)/04%3A_Statistical_Ensembles",
+        "source": "LibreTexts",
+        "author": "Daniel Arovas",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Mikrokanonični, kanonični in velekanonični ansambel z izračuni termodinamskih količin in dodatnimi zgledi; zahtevnejša raven.",
+        "license": "CC BY-NC-SA"
+      },
+      {
+        "title": "Problem Set 8 (8.044)",
+        "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/resources/mit8_044s13_ps8/",
+        "source": "MIT OpenCourseWare",
+        "author": "Thomas Greytak",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge iz kanoničnega ansambla; rešitve so objavljene na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-STATTERMO/kvantni-plini": [
+      {
+        "title": "Quantal Ideal Gases (Statistical Mechanics, Styer)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Statistical_Mechanics_(Styer)/06%3A_Quantal_Ideal_Gases",
+        "source": "LibreTexts",
+        "author": "Daniel F. Styer",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Nerazločljivi delci, Fermi-Diracova in Bose-Einsteinova statistika ter specifična toplota fermionskega plina; dodatne naloge.",
+        "license": "CC BY-SA"
+      },
+      {
+        "title": "Noninteracting Quantum Systems (Thermodynamics and Statistical Mechanics, Arovas)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Thermodynamics_and_Statistical_Mechanics_(Arovas)/05%3A_Noninteracting_Quantum_Systems",
+        "source": "LibreTexts",
+        "author": "Daniel Arovas",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Idealni Bosejev in Fermijev plin, fotoni in Bose-Einsteinova kondenzacija; obsežno in zahtevnejše poglavje.",
+        "license": "CC BY-NC-SA"
+      },
+      {
+        "title": "The Degenerate Fermi Gas (8.333, 24. predavanje)",
+        "url": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/resources/lecture-24/",
+        "source": "MIT OpenCourseWare",
+        "author": "Mehran Kardar",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Fermijevo morje, Fermijeva energija in obnašanje degeneriranega Fermijevega plina pri nizki temperaturi; podiplomska raven.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 10 (8.044)",
+        "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/resources/mit8_044s13_ps10/",
+        "source": "MIT OpenCourseWare",
+        "author": "Thomas Greytak",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o enakih delcih, fermionih in bozonih; rešitve so objavljene na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

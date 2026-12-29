@@ -1,0 +1,172 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-FTS/kristalne-strukture": [
+      {
+        "title": "Introduction to Crystallography (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/15-introduction-to-crystallography/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: kristalni sistemi, Bravaisove mreže in lastnosti kubičnih kristalov.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ionic Crystals; Born-Haber Cycle (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/bonding-and-molecules/8--ionic-crystals-born-haber-cycle/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: ionski kristali, Madelungova konstanta, mrežna energija in Born-Haberjev krog.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Bonding in Crystalline Solids (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-3-bonding-in-crystalline-solids",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Zlaganje atomov v kristalih, ravnovesna razdalja in disociacijska energija ionskega kristala z zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 1 (8.231)",
+        "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/resources/problem_set_1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Xiao-Gang Wen",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o osnovni celici in bazi: bakrov oksid, GaAs, CaF₂ in gostota zloga; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-FTS/rentgenska-difrakcija": [
+      {
+        "title": "Rentgenski žarki in Braggov pogoj (Valovanje 2, od str. 13)",
+        "url": "https://users.fmf.uni-lj.si/seliger/valovanje2.pdf#page=13",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: nastanek rentgenskih žarkov, odboj na kristalnih ravninah in Braggov pogoj s primerom meritve.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "X-Ray Diffraction Techniques (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: Braggov zakon, difraktometrija, Lauejeva in Debye-Scherrerjeva metoda ter izbirna pravila.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "One Bloch at a Time (3.23, 7. predavanje)",
+        "url": "https://ocw.mit.edu/courses/3-23-electrical-optical-and-magnetic-properties-of-materials-fall-2007/resources/clean7/",
+        "source": "MIT OpenCourseWare",
+        "author": "Nicola Marzari, David Paul",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o Bravaisovih mrežah, recipročni mreži in Blochovem izreku, ki povežejo difrakcijo s pasovno strukturo.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2 (8.231)",
+        "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/resources/problem_set_2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Xiao-Gang Wen",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o praškovni difrakciji (določanje mrež SC, FCC in BCC) in atomskem oblikovnem faktorju; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-FTS/fononi-in-toplotna-kapaciteta": [
+      {
+        "title": "Two important applications (Statistical Mechanics, Likharev)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Essential_Graduate_Physics_-_Statistical_Mechanics_(Likharev)/02%3A_Principles_of_Physical_Statistics/2.06%3A_Two_important_applications",
+        "source": "LibreTexts",
+        "author": "Konstantin K. Likharev",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Sevanje črnega telesa in Debyev model toplotne kapacitete; temperatura je v energijskih enotah, kelvini imajo oznako T_K.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Harmonic Lattice Vibrations (Statistical Mechanics, Styer)",
+        "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Statistical_Mechanics_(Styer)/07%3A_Harmonic_Lattice_Vibrations",
+        "source": "LibreTexts",
+        "author": "Daniel F. Styer",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Normalna nihanja verige in kristala, toplotna kapaciteta pri nizki temperaturi in pojem fonona; Debyev model je v nalogah.",
+        "license": "CC BY-SA"
+      },
+      {
+        "title": "Specific Heat of Lattice Waves (6.730, 5. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_5c/",
+        "source": "MIT OpenCourseWare",
+        "author": "Rajeev Ram, Terry Orlando",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o zvočnih valovih v zveznem kristalu, štetju nihajnih načinov in prispevku fononov k specifični toploti.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 5 (8.231)",
+        "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/resources/problem_set_5/",
+        "source": "MIT OpenCourseWare",
+        "author": "Xiao-Gang Wen",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloga o disperziji dveh vej nihanj v enorazsežni mreži in naloge iz Kittlovega učbenika; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-FTS/pasovna-struktura": [
+      {
+        "title": "Band Theory of Solids (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Nastanek energijskih pasov in rež ter razlika med prevodniki, polprevodniki in izolatorji na uvodni ravni.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Nearly Free Electron Bands (6.730, 16. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-730-physics-for-solid-state-applications-spring-2003/resources/lecture_16c/",
+        "source": "MIT OpenCourseWare",
+        "author": "Rajeev Ram, Terry Orlando",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o približku skoraj prostih elektronov: disperzija v Brillouinovi coni in razvoj Blochove funkcije po ravnih valovih.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Semiconductors (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/electronic-materials/14-semiconductors/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: energijska reža, termično vzbujanje ter lastni in primesni polprevodniki.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 8 (8.231)",
+        "url": "https://ocw.mit.edu/courses/8-231-physics-of-solids-i-fall-2006/resources/problem_set_8/",
+        "source": "MIT OpenCourseWare",
+        "author": "Xiao-Gang Wen",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o pasovih v periodičnem potencialu iz delta funkcij in v modelu tesne vezi; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}
