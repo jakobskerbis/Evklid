@@ -1,0 +1,78 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-MEHANIKA1/centralne-sile-in-keplerjev-problem": [
+      {
+        "title": "Conservative two-body Central Forces (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/11%3A_Conservative_two-body_Central_Forces",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Poglavje o gibanju dveh teles: prevedba na eno telo, vrtilna količina, enačba orbite in sila z obratnim kvadratom razdalje; na koncu so naloge in povzetek.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Central Forces and Equivalent Potential (Classical Mechanics, Tatum)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/21%3A_Central_Forces_and_Equivalent_Potential",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Krajše poglavje o gibanju pod centralno silo z ekvivalentnim (efektivnim) potencialom za različne odvisnosti sile od razdalje.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "Keplerian Orbits (Graduate Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Graduate_Classical_Mechanics_(Fowler)/15%3A_Keplerian_Orbits",
+        "source": "LibreTexts",
+        "author": "Michael Fowler",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zapiski predavanj o Keplerjevih tirih: elipse, hiperbole in parabole iz ohranitve energije in vrtilne količine; zahtevnejša raven.",
+        "license": "prost dostop"
+      }
+    ],
+    "UNI-ULFMF-MEHANIKA1/lagrangeov-formalizem": [
+      {
+        "title": "Lagrangian Dynamics (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/06%3A_Lagrangian_Dynamics",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Izpeljava Lagrangeovih enačb iz d’Alembertovega in Hamiltonovega načela, zgledi s holonomnimi in neholonomnimi vezmi, naloge na koncu poglavja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Lagrangian Mechanics (Classical Mechanics, Tatum)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)/13%3A_Lagrangian_Mechanics",
+        "source": "LibreTexts",
+        "author": "Jeremy Tatum",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Posplošene koordinate in sile, holonomne vezi in Lagrangeove enačbe z več v celoti izračunanimi zgledi.",
+        "license": "CC BY-NC 4.0"
+      },
+      {
+        "title": "A Review of Analytical Mechanics (8.09, 1. poglavje)",
+        "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_chapter_1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Iain Stewart",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zgoščen pregled Lagrangeove in Hamiltonove mehanike s simetrijami, ohranitvenimi zakoni, vezmi in silami trenja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problem Set 2: Friction, Forces of Constraint, Lagrange Multipliers (8.09)",
+        "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/resources/mit8_09f14_pset2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Iain Stewart",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge o silah vezi, trenju in Lagrangeovih množiteljih na ravni višjega predmeta iz mehanike; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

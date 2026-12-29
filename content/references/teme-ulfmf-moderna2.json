@@ -1,0 +1,46 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-MODERNA2/molekule-in-trdna-snov": [
+      {
+        "title": "Types of Molecular Bonds (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-1-types-of-molecular-bonds",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Ionska, kovalentna in van der Waalsova vez, disociacijska energija molekule in računski zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Semiconductors and Doping (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Primesni polprevodniki tipa n in p, Hallov pojav ter račun gostote in hitrosti nosilcev naboja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Band Theory of Solids (3.091SC)",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/electronic-materials/13-band-theory-of-solids/",
+        "source": "MIT OpenCourseWare",
+        "author": "Donald Sadoway",
+        "lang": "en",
+        "type": "video",
+        "desc": "Posnetek predavanja z gradivom: pasovna teorija trdnih snovi in energijske reže v kovinah, polprevodnikih in izolatorjih.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 9 Problems (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Zbirka računskih nalog za poglavje o molekulah in trdni snovi: vezi, kristali, pasovi in polprevodniki.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

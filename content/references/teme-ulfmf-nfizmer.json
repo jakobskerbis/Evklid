@@ -1,0 +1,36 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZMER/operacijski-ojacevalnik": [
+      {
+        "title": "Operational Amplifiers (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/22_op_amps1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Pravila za idealni operacijski ojačevalnik, osnovni vezavi ter vhodna in izhodna upornost, pomembna pri merjenju.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Operational Amplifier Circuits (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/23_op_amps2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Integrator, diferenciator in aktivni filtri z operacijskim ojačevalnikom ter njihov frekvenčni odziv.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 10 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw10/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga z vezji z idealnim ojačevalnikom: potenciali vhodov, ojačenje, vhodna upornost in prenosna funkcija visokoprepustnega filtra; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}
