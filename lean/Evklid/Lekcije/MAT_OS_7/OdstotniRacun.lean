@@ -1,7 +1,8 @@
 /-
 vir: content/lessons/MAT-OS-7/odstotni-racun.md
 sha256: 46efe7c026996722470a8987ae2011713dce08aec2b64261f911f33d1f115a9b
-Model: vse količine so realna števila (osnova o, delež d, odstotek p, p % = p/100); decimalna števila so zapisana
+Model: vse količine so realna števila (osnova o, delež d, odstotek p, p % = p/100); `pr p o` je p % od o, to je p
+stotink osnove o; zapis »p = 75 %« iz lekcije je tu p = 75; decimalna števila so zapisana
 kot ulomki (0,84 = 84/100). Enote (€, meti, točke) so izpuščene. »Uspešnejši« je večji odstotek.
 Lean: x/0 = 0; zato imajo obrazci pogoje o ≠ 0 (in p ≠ 0 za o = d·100/p), kot jih zahteva deljenje.
 Ni v Leanu: zgodbe (košarka, rokomet, igra, kopačke, članarina, Zala) kot besedilo, njihovi računi so dokazani;
@@ -21,6 +22,9 @@ namespace Evklid.Lekcije.MAT_OS_7.OdstotniRacun
 
 /-! ## Razlaga: odstotek pomeni »od sto« -/
 
+/-- p % osnove o: p stotink osnove. -/
+noncomputable def pr (p o : ℝ) : ℝ := p * (o / 100)
+
 /-- Zakaj se tega učimo in Razlaga: 9/15 = 60/100, 12/20 = 60/100, 150/250 = 60/100: Luka, Maja in junak imajo
 vsi 60 %; Maja ima več zadetkov (12 > 9), a enak odstotek.
 trditev: MAT-OS-7/odstotni-racun#luka-maja-junak
@@ -33,6 +37,24 @@ theorem luka_maja_junak :
 trditev: MAT-OS-7/odstotni-racun#en-odstotek
 besedilo: »1\,\% = \frac{1}{100} = 0{,}01« -/
 theorem en_odstotek : (1 : ℝ) / 100 = 0.01 := by norm_num
+
+/-- Razlaga: Luka je zadel 9 od 15 metov, to je 60 od 100; 9 je p % od 15 natanko pri p = 60.
+trditev: MAT-OS-7/odstotni-racun#luka
+besedilo: »Luka: $\dfrac{9}{15} = \dfrac{60}{100}$.« -/
+theorem luka (p : ℝ) : (9 : ℝ) / 15 = 60 / 100 ∧ (9 = pr p 15 ↔ p = 60) := by
+  unfold pr; exact ⟨by norm_num, fun h => by linarith, fun h => by rw [h]; norm_num⟩
+
+/-- Razlaga: Maja je zadela 12 od 20 metov, to je 60 od 100; 12 je p % od 20 natanko pri p = 60.
+trditev: MAT-OS-7/odstotni-racun#maja
+besedilo: »Maja: $\dfrac{12}{20} = \dfrac{60}{100}$.« -/
+theorem maja (p : ℝ) : (12 : ℝ) / 20 = 60 / 100 ∧ (12 = pr p 20 ↔ p = 60) := by
+  unfold pr; exact ⟨by norm_num, fun h => by linarith, fun h => by rw [h]; norm_num⟩
+
+/-- Povzetek: 1 % osnove je njena stotina, p % pa je p takih stotink.
+trditev: MAT-OS-7/odstotni-racun#povzetek-odstotek
+besedilo: »$1\,\% = \dfrac{1}{100}$; odstotek pove, koliko stotink osnove vzamemo.« -/
+theorem povzetek_odstotek (p o : ℝ) : pr 1 o = 1 / 100 * o ∧ pr p o = p * pr 1 o := by
+  unfold pr; constructor <;> ring
 
 /-- Razlaga (premisli): 7/10 = 70/100 = 70 % je več kot 60 %, čeprav 7 < 9 < 12 zadetkov.
 trditev: MAT-OS-7/odstotni-racun#tretji-igralec
@@ -66,6 +88,43 @@ theorem obrazci (o d p : ℝ) (ho : o ≠ 0) (hp : p ≠ 0) :
     field_simp
 
 example := obrazci 20 12 60 (by norm_num) (by norm_num)
+
+/-- Razlaga: delež d je p % osnove o ≠ 0 natanko tedaj, ko je d/o = p/100; pri k-krat večjem odstotku je tudi delež
+k-krat večji (lestvici sta premo sorazmerni).
+trditev: MAT-OS-7/odstotni-racun#zveza
+besedilo: »Ker sta lestvici premo sorazmerni, velja zveza $\dfrac{d}{o} = \dfrac{p}{100}$.« -/
+theorem zveza (o d p : ℝ) (ho : o ≠ 0) : (∀ k, pr (k * p) o = k * pr p o) ∧ (d = pr p o ↔ d / o = p / 100) := by
+  unfold pr
+  refine ⟨fun k => by ring, ?_⟩
+  rw [div_eq_iff ho]
+  constructor <;> intro h <;> linarith
+/-- Predpostavka trditve `zveza` se da izpolniti (Maja: 12 od 20, 60 %). -/
+example := zveza 20 12 60 (by norm_num)
+
+/-- Razlaga: d je p % osnove o natanko tedaj, ko je d = o · p/100.
+trditev: MAT-OS-7/odstotni-racun#obrazec-d
+besedilo: »$$d = o \cdot \frac{p}{100}$$« -/
+theorem obrazec_d (o d p : ℝ) : d = pr p o ↔ d = o * (p / 100) := by
+  rw [show pr p o = o * (p / 100) by unfold pr; ring]
+
+/-- Razlaga: pri osnovi o ≠ 0 je d p-odstotni delež natanko za p = d/o · 100.
+trditev: MAT-OS-7/odstotni-racun#obrazec-p
+besedilo: »$$p = \frac{d}{o} \cdot 100$$« -/
+theorem obrazec_p (o d p : ℝ) (ho : o ≠ 0) : d = pr p o ↔ p = d / o * 100 := by
+  rw [(zveza o d p ho).2]
+  constructor <;> intro h <;> linarith
+/-- Predpostavka trditve `obrazec_p` se da izpolniti (18 od 24 je 75 %). -/
+example := obrazec_p 24 18 75 (by norm_num)
+
+/-- Razlaga: pri p ≠ 0 je d p-odstotni delež osnove o natanko za o = d · 100 : p.
+trditev: MAT-OS-7/odstotni-racun#obrazec-o
+besedilo: »$$o = \frac{d \cdot 100}{p}$$« -/
+theorem obrazec_o (o d p : ℝ) (hp : p ≠ 0) : d = pr p o ↔ o = d * 100 / p := by
+  unfold pr
+  rw [eq_div_iff hp]
+  constructor <;> intro h <;> linarith
+/-- Predpostavka trditve `obrazec_o` se da izpolniti (63 je 75 % od 84). -/
+example := obrazec_o 84 63 75 (by norm_num)
 
 /-- Razlaga (dvojna premica): lestvici sta premo sorazmerni; pri Maji (o = 20) je 10 % → 2, 60 % → 12, 100 % → 20;
 odstotek k-krat večji da k-krat večji delež.
@@ -126,6 +185,20 @@ example := gor_dol_manj 100 10 (by norm_num) (by norm_num)
 
 /-! ## Rešeni primeri -/
 
+/-- Primer 1 (obrazec): vsota p stotink osnove o (p naravno število) je d = o · p/100.
+trditev: MAT-OS-7/odstotni-racun#obrazec-primer1
+besedilo: »$d = o \cdot \dfrac{p}{100}$« -/
+theorem obrazec_primer1 (o : ℝ) (p : ℕ) : ∑ _i : Fin p, o / 100 = o * (p / 100) ∧ pr p o = o * (p / 100) := by
+  unfold pr; constructor
+  · simp; ring
+  · ring
+
+/-- Primer 1, korak 2: 40/100 = 0,4, torej je 40 % vsake osnove o enako 0,4 · o.
+trditev: MAT-OS-7/odstotni-racun#primer1-odstotek
+besedilo: »$\dfrac{40}{100} = 0{,}4$.« -/
+theorem primer1_odstotek (o : ℝ) : (40 : ℝ) / 100 = 0.4 ∧ pr 40 o = 0.4 * o := by
+  unfold pr; exact ⟨by norm_num, by ring⟩
+
 /-- Primer 1: 40/100 = 0,4, d = 30·0,4 = 12 zmag.
 trditev: MAT-OS-7/odstotni-racun#primer-1
 besedilo: »$d = 30 \cdot 0{,}4 = 12$.« -/
@@ -133,6 +206,27 @@ theorem primer1 : (40 : ℝ) / 100 = 0.4 ∧ (30 : ℝ) * (40 / 100) = 12 := by
   refine ⟨by norm_num, ?_⟩
   calc (30 : ℝ) * (40 / 100) = 30 * 0.4 := by norm_num
     _ = 12 := by norm_num
+
+/-- Primer 2 (obrazec): iz d/o = p/100 (o ≠ 0) je p = d/o · 100, torej delež na 100 enot osnove.
+trditev: MAT-OS-7/odstotni-racun#obrazec-primer2
+besedilo: »$p = \dfrac{d}{o} \cdot 100$« -/
+theorem obrazec_primer2 (o d p : ℝ) (ho : o ≠ 0) :
+    (d / o = p / 100 ↔ p = d / o * 100) ∧ pr (d / o * 100) o = d := by
+  refine ⟨⟨fun h => by linarith, fun h => by linarith⟩, ((obrazec_p o d _ ho).2 rfl).symm⟩
+/-- Predpostavka trditve `obrazec_primer2` se da izpolniti (Nik: 21 od 30, 70 %). -/
+example := obrazec_primer2 30 21 70 (by norm_num)
+
+/-- Primer 2, korak 1: Tim je zadel 18 od 24, to je natanko 75 %.
+trditev: MAT-OS-7/odstotni-racun#primer2-tim
+besedilo: »Tim: $\dfrac{18}{24} = 0{,}75$, torej $p_1 = 75\,\%$.« -/
+theorem primer2_tim (p₁ : ℝ) : (18 : ℝ) / 24 = 0.75 ∧ (18 = pr p₁ 24 ↔ p₁ = 75) := by
+  unfold pr; exact ⟨by norm_num, fun h => by linarith, fun h => by rw [h]; norm_num⟩
+
+/-- Primer 2, korak 2: Nik je zadel 21 od 30, to je natanko 70 %.
+trditev: MAT-OS-7/odstotni-racun#primer2-nik
+besedilo: »Nik: $\dfrac{21}{30} = 0{,}7$, torej $p_2 = 70\,\%$.« -/
+theorem primer2_nik (p₂ : ℝ) : (21 : ℝ) / 30 = 0.7 ∧ (21 = pr p₂ 30 ↔ p₂ = 70) := by
+  unfold pr; exact ⟨by norm_num, fun h => by linarith, fun h => by rw [h]; norm_num⟩
 
 /-- Primer 2 in Pogoste napake 1: Tim 18/24 = 0,75 = 75 %, Nik 21/30 = 0,7 = 70 %; Nik ima več zadetkov
 (21 > 18), uspešnejši je Tim (75 > 70).
@@ -142,6 +236,39 @@ theorem primer2 :
     (18 : ℝ) / 24 = 0.75 ∧ (18 : ℝ) / 24 * 100 = 75 ∧ (21 : ℝ) / 30 = 0.7 ∧ (21 : ℝ) / 30 * 100 = 70 ∧
       (70 : ℝ) < 75 ∧ (18 : ℝ) < 21 := by
   norm_num
+
+/-- Primer 3 (obrazec): po popustu 25 % ostane od vsake osnove o natanko 75 % osnove.
+trditev: MAT-OS-7/odstotni-racun#obrazec-popust25
+besedilo: »Po popustu $25\,\%$ plačamo $p = (100 - 25)\,\% = 75\,\%$ osnove.« -/
+theorem obrazec_popust25 (o : ℝ) : o - pr 25 o = pr (100 - 25) o ∧ (100 : ℝ) - 25 = 75 := by
+  unfold pr; exact ⟨by ring, by norm_num⟩
+
+/-- Primer 3 (obrazec): če je d enak p % osnove (p ≠ 0), je 1 % osnove d : p, osnova pa o = d · 100 : p.
+trditev: MAT-OS-7/odstotni-racun#obrazec-primer3
+besedilo: »$o = \dfrac{d \cdot 100}{p}$« -/
+theorem obrazec_primer3 (o d p : ℝ) (hp : p ≠ 0) (h : d = pr p o) : pr 1 o = d / p ∧ o = d * 100 / p := by
+  refine ⟨?_, (obrazec_o o d p hp).1 h⟩
+  rw [h]; unfold pr; field_simp
+/-- Predpostavki trditve `obrazec_primer3` se dasta izpolniti (63 € je 75 % od 84 €). -/
+example := obrazec_primer3 84 63 75 (by norm_num) (by norm_num [pr])
+
+/-- Primer 3, korak 2: cena po popustu 25 % je 63 € natanko tedaj, ko je d = 63 enako 75 % prvotne cene o.
+trditev: MAT-OS-7/odstotni-racun#primer3-podatki
+besedilo: »Po popustu plačamo $100\,\% - 25\,\% = 75\,\%$ prvotne cene, zato je $d = 63\,\text{€}$ in $p = 75\,\%$.« -/
+theorem primer3_podatki (o : ℝ) : (100 : ℝ) - 25 = 75 ∧ (o - pr 25 o = 63 ↔ 63 = pr 75 o) := by
+  unfold pr; exact ⟨by norm_num, fun h => by linarith, fun h => by linarith⟩
+
+/-- Primer 3, korak 3: če je 63 € natanko 75 % cene o, je 1 % cene 63 : 75 = 0,84 €.
+trditev: MAT-OS-7/odstotni-racun#primer3-en-odstotek
+besedilo: »$1\,\%$ prvotne cene je $63 : 75 = 0{,}84\,\text{€}$.« -/
+theorem primer3_en_odstotek (o : ℝ) : (63 = pr 75 o ↔ pr 1 o = 63 / 75) ∧ (63 : ℝ) / 75 = 0.84 := by
+  unfold pr; exact ⟨⟨fun h => by linarith, fun h => by linarith⟩, by norm_num⟩
+
+/-- Primer 3, korak 4: če je 1 % cene 0,84 €, je 100 % (cela cena o) natanko 0,84 · 100 = 84 €.
+trditev: MAT-OS-7/odstotni-racun#primer3-sto
+besedilo: »$100\,\%$ je $0{,}84 \cdot 100 = 84\,\text{€}$.« -/
+theorem primer3_sto (o : ℝ) : pr 100 o = o ∧ (pr 1 o = 0.84 ↔ o = 0.84 * 100) ∧ (0.84 : ℝ) * 100 = 84 := by
+  unfold pr; exact ⟨by ring, ⟨fun h => by linarith, fun h => by linarith⟩, by norm_num⟩
 
 /-- Primer 3: po popustu 25 % plačamo 100 − 25 = 75 %; cena po popustu je 63 € natanko tedaj, ko je prvotna cena
 84 €.
@@ -160,6 +287,12 @@ theorem primer3_koraki :
     (100 : ℝ) - 25 = 75 ∧ (63 : ℝ) / 75 = 0.84 ∧ (0.84 : ℝ) * 100 = 84 ∧ (84 : ℝ) * (25 / 100) = 21 ∧
       (84 : ℝ) - 21 = 63 := by
   norm_num
+
+/-- Primer 4, korak 2: po podražitvi 15 % je nova članarina 115 % stare, to je 1,15 · o.
+trditev: MAT-OS-7/odstotni-racun#primer4-odstotek
+besedilo: »Nova članarina je $100\,\% + 15\,\% = 115\,\%$ stare, torej $1{,}15$ stare.« -/
+theorem primer4_odstotek (o : ℝ) : o + pr 15 o = pr (100 + 15) o ∧ (100 : ℝ) + 15 = 115 ∧ pr 115 o = 1.15 * o := by
+  unfold pr; exact ⟨by ring, by norm_num, by ring⟩
 
 /-- Primer 4: nova članarina je 100 + 15 = 115 % = 1,15 stare: 240·1,15 = 276 €; drugače 240·0,15 = 36 €,
 240 + 36 = 276 €.
@@ -205,10 +338,24 @@ trditev: MAT-OS-7/odstotni-racun#dres
 besedilo: »je izračunala $20\,\%$ od $50\,\text{€}$, kar je $10\,\text{€}$, in plačala $40\,\text{€}$.« -/
 theorem dres : (50 : ℝ) * (20 / 100) = 10 ∧ (50 : ℝ) - 10 = 40 := by norm_num
 
+/-- Korak za korakom (delež): 1 % od 240 € je 240 : 100 = 2,4 €.
+trditev: MAT-OS-7/odstotni-racun#korak-delez-ena
+besedilo: »| $1\,\%$ | $240 : 100 = 2{,}4\,\text{€}$ |« -/
+theorem korak_delez_ena : pr 1 240 = 240 / 100 ∧ (240 : ℝ) / 100 = 2.4 ∧ pr 15 240 = 15 * pr 1 240 := by
+  unfold pr; norm_num
+
 /-- Korak za korakom (delež): 1 % od 240 € je 240 : 100 = 2,4 €, 15 % je 15·2,4 = 36 €.
 trditev: MAT-OS-7/odstotni-racun#korak-delez
 besedilo: »| $15\,\%$ | $15 \cdot 2{,}4 = 36\,\text{€}$ |« -/
 theorem korak_delez : (240 : ℝ) / 100 = 2.4 ∧ (15 : ℝ) * 2.4 = 36 ∧ (240 : ℝ) * (15 / 100) = 36 := by norm_num
+
+/-- Korak za korakom (osnova): če je 75 % cene 63 €, je 1 % cene 63 : 75 = 0,84 €, cela cena pa 100-krat toliko.
+trditev: MAT-OS-7/odstotni-racun#korak-osnova-ena
+besedilo: »| $1\,\%$ | $63 : 75 = 0{,}84\,\text{€}$ |« -/
+theorem korak_osnova_ena (o : ℝ) (h : pr 75 o = 63) : pr 1 o = 63 / 75 ∧ (63 : ℝ) / 75 = 0.84 ∧ o = 100 * pr 1 o := by
+  unfold pr at *; exact ⟨by linarith, by norm_num, by ring⟩
+/-- Predpostavka trditve `korak_osnova_ena` se da izpolniti (o = 84). -/
+example := korak_osnova_ena 84 (by norm_num [pr])
 
 /-- Korak za korakom (osnova): 75 % je 63 €, 1 % je 63 : 75 = 0,84 €, 100 % je 0,84·100 = 84 €.
 trditev: MAT-OS-7/odstotni-racun#korak-osnova

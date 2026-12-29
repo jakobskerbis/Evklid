@@ -73,7 +73,7 @@ točka: 3 | | prazna
 
 V simulaciji spodaj (»Rešitve neenačb kot intervali«) izberi ∩ in nastavi interval A od $-1$ do $3$ (levo krajišče vključeno, desno ne). Nato drsnik »B od« počasi premikaj v desno in opazuj, pri kateri vrednosti presek postane prazna množica. Zakaj se to zgodi že pri $3$? ($3$ ne spada v $A$, ker desno krajišče ni vključeno.)
 
-**5. Neenačba z dvema neznankama.** Premica $y = 2$ razdeli ravnino na dva dela. Točke z $y > 2$ so nad njo, točke z $y < 2$ pod njo. Vsak del imenujemo **polravnina**, premica je njen **rob**. Splošno: rešitev neenačbe $ax + by < c$ je polravnina, ki jo omejuje premica $ax + by = c$.
+**5. Neenačba z dvema neznankama.** Premica $y = 2$ razdeli ravnino na dva dela. Točke z $y > 2$ so nad njo, točke z $y < 2$ pod njo. Vsak del imenujemo **polravnina**, premica je njen **rob**. Splošno: rešitev neenačbe $ax + by < c$ ($a$ in $b$ nista oba $0$) je polravnina, ki jo omejuje premica $ax + by = c$.
 
 Katero polravnino vzamemo, odloči **testna točka**, ki ni na premici, najraje $(0, 0)$. Če ustreza neenačbi, je rešitev polravnina s to točko, sicer druga. Rob rišemo **polno**, če velja $\le$ ali $\ge$ (točke na robu so rešitve), in **črtkano** pri $<$ ali $>$ (niso rešitve).
 
@@ -223,7 +223,7 @@ Dobiš $0 = 0$, zato je rešitev neskončno. Izberemo $z = t$: $y = 1 + t$ in $x
 **Neenačbe:**
 
 - **Sistem neenačb z eno neznanko:** reši vsako; rešitev je presek intervalov (številska premica).
-- **Neenačba z dvema neznankama:** rešitev je polravnina z robom $ax + by = c$.
+- **Neenačba z dvema neznankama:** rešitev je polravnina z robom $ax + by = c$ ($a$ in $b$ nista oba $0$).
 - Stran polravnine izbereš s testno točko.
 - Rob rišemo polno pri $\le$, $\ge$ in črtkano pri $<$, $>$.
 - **Sistem neenačb z dvema neznankama:** rešitev je presek polravnin; preizkus s točko v notranjosti.
@@ -341,7 +341,7 @@ Z ekvivalentnimi preoblikami spravimo sistem v trikotno obliko. S prvo enačbo o
 :::premisli
 (višja raven) Pojasni, kako grafično rešimo sistem linearnih neenačb z dvema neznankama, in utemelji uporabo testne točke.
 ---
-Vsaka neenačba $ax + by < c$ ima za rešitev polravnino, ki jo omejuje premica $ax + by = c$. Rob narišemo polno pri $\le$ ali $\ge$ in črtkano pri $<$ ali $>$, ker so točke na robu rešitve le pri nestrogi neenačbi. Stran polravnine izberemo s testno točko, ki ni na premici. Izraz $ax + by - c$ ima na vsej polravnini isti predznak, saj bi ga lahko zamenjal le na premici. Rešitev sistema je presek vseh polravnin, ki ga preverimo s točko v notranjosti.
+Vsaka neenačba $ax + by < c$, v kateri $a$ in $b$ nista oba $0$, ima za rešitev polravnino, ki jo omejuje premica $ax + by = c$. Rob narišemo polno pri $\le$ ali $\ge$ in črtkano pri $<$ ali $>$, ker so točke na robu rešitve le pri nestrogi neenačbi. Stran polravnine izberemo s testno točko, ki ni na premici. Izraz $ax + by - c$ ima na vsej polravnini isti predznak, saj bi ga lahko zamenjal le na premici. Rešitev sistema je presek vseh polravnin, ki ga preverimo s točko v notranjosti.
 :::
 
 ## Drugače: Z analogijo

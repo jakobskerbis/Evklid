@@ -60,7 +60,7 @@ $$S = \frac{a_1}{1 - q}, \qquad |q| < 1$$
 - $q = -1$: pri $1 - 1 + 1 - 1 + \dots$ delne vsote skačejo $1, 0, 1, 0, \dots$ in se ne ustalijo.
 - $q < -1$: členi so po absolutni vrednosti vse večji, delne vsote skačejo vse dlje gor in dol.
 
-Vrsta torej konvergira natanko tedaj, ko je $|q| < 1$.
+Vrsta z $a_1 \ne 0$ torej konvergira natanko tedaj, ko je $|q| < 1$.
 
 :::premisli
 Zakaj pri $|q| \ge 1$ vrsta ne konvergira niti takrat, ko členi menjajo predznak in se deloma »izničijo«? Namig: poglej, za koliko se razlikujeta dve zaporedni delni vsoti.
@@ -170,7 +170,7 @@ $$a_1 + a_1 q + a_1 q^2 + \dots$$
 $$S_n = a_1 \cdot \frac{1 - q^n}{1 - q}$$
 
 - Vrsta **konvergira**, če ima zaporedje $S_n$ limito.
-- Konvergira natanko tedaj, ko je $|q| < 1$.
+- Pri $a_1 \ne 0$ konvergira natanko tedaj, ko je $|q| < 1$.
 
 **Vsota** pri $|q| < 1$:
 
@@ -186,7 +186,7 @@ $$S = \frac{a_1}{1 - q}$$
 **Formule**
 - $q = \frac{a_2}{a_1}$ (na pamet)
 - $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$, $q \ne 1$ (priloga)
-- Konvergenca natanko pri $|q| < 1$ (na pamet)
+- Konvergenca pri $a_1 \ne 0$ natanko pri $|q| < 1$ (na pamet)
 - $S = \frac{a_1}{1 - q}$ pri $|q| < 1$ (na pamet)
 
 **Postopek**

@@ -200,7 +200,7 @@ $\vec F = k\vec a + m\vec b$, po komponentah: $k a_x + m b_x = F_x$ in $k a_y + 
 2. Komponenta $y$: $k + 2m = 50$. Vstavimo: $k + 100 - 6k = 50$, torej $5k = 50$ in $k = 10$. Potem je $m = 50 - 30 = 20$.
 3. Komponenti: $\vec F_1 = 10 \cdot (3, 1) = (30, 10)\,\mathrm{kN}$ in $\vec F_2 = 20 \cdot (1, 2) = (20, 40)\,\mathrm{kN}$. Preizkus: $(30 + 20,\ 10 + 40) = (50, 50)$.
 4. Velikosti: $|\vec F_1| = \sqrt{30^2 + 10^2} = \sqrt{1000} \approx 31{,}6\,\mathrm{kN}$ in $|\vec F_2| = \sqrt{20^2 + 40^2} = \sqrt{2000} \approx 44{,}7\,\mathrm{kN}$.
-5. Odgovor: prvi vlačilec vleče s silo približno $31{,}6\,\mathrm{kN}$, drugi s silo približno $44{,}7\,\mathrm{kN}$. Skupaj je to $76{,}3\,\mathrm{kN}$, ladja pa dobi le $|\vec F| = \sqrt{5000} \approx 70{,}7\,\mathrm{kN}$. Ker vlečeta vsak malo vstran, se del truda izniči, kot pri saneh.
+5. Odgovor: prvi vlačilec vleče s silo približno $31{,}6\,\mathrm{kN}$, drugi s silo približno $44{,}7\,\mathrm{kN}$. Skupaj je to približno $76{,}3\,\mathrm{kN}$, ladja pa dobi le $|\vec F| = \sqrt{5000} \approx 70{,}7\,\mathrm{kN}$. Ker vlečeta vsak malo vstran, se del truda izniči, kot pri saneh.
 
 ## Pogoste napake
 

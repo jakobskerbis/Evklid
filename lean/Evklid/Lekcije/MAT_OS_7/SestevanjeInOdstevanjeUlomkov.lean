@@ -11,8 +11,8 @@ Ni v Leanu: trakovi, pita, kosi in simulacija kot slike (dokazani so računi v n
 pomen besede »manj« kot odštevanje (prevod besedila); analogija s kovanci kot primerjava (dokazan je le račun
 2 · 50 + 3 · 20 = 160); »števila bi bila večja in rezultat bi morali še krajšati« in »najmanjši je najbolj
 priročen« kot nasvet (dokazano je, da tudi imenovalca 12 in 24 dasta isti rezultat); »števec je večji od
-imenovalca ali enak njemu« kot definicija nepravega ulomka; besedilo napačnih odgovorov v Preveri se (dokazane so
-napačne vrednosti, ki jih razlaga navaja).
+imenovalca ali enak njemu« kot definicija nepravega ulomka; vprašanja, ponujeni odgovori in tabela simbolov; besedilo
+napačnih odgovorov v Preveri se (dokazane so napačne vrednosti, ki jih razlaga navaja).
 -/
 module
 
@@ -32,6 +32,54 @@ theorem enaka_imenovalca (a b c : ℚ) (_hc : c ≠ 0) : a / c + b / c = (a + b)
 
 /-- Predpostavka `enaka_imenovalca` se da izpolniti (c = 7). -/
 example := enaka_imenovalca 2 3 7 (by norm_num)
+
+/-- Razlaga (prva posplošitev), obrazec za vsoto pri enakem imenovalcu c ≠ 0: vsota x je tisto število, za katero je
+c · x = a + b.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#vsota-obrazec
+besedilo: »$$\frac{a}{c} + \frac{b}{c} = \frac{a + b}{c}$$« -/
+theorem vsota_obrazec (a b c : ℚ) (hc : c ≠ 0) : a / c + b / c = (a + b) / c ∧ c * (a / c + b / c) = a + b :=
+  ⟨(add_div a b c).symm, by field_simp⟩
+
+/-- Predpostavka `vsota_obrazec` se da izpolniti (2/7 + 3/7). -/
+example := vsota_obrazec 2 3 7 (by norm_num)
+
+/-- Razlaga (prva posplošitev), obrazec za razliko pri enakem imenovalcu c ≠ 0: razlika x je tisto število, za katero
+je c · x = a − b.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#razlika-obrazec
+besedilo: »$$\frac{a}{c} - \frac{b}{c} = \frac{a - b}{c}$$« -/
+theorem razlika_obrazec (a b c : ℚ) (hc : c ≠ 0) : a / c - b / c = (a - b) / c ∧ c * (a / c - b / c) = a - b :=
+  ⟨(sub_div a b c).symm, by field_simp⟩
+
+/-- Predpostavka `razlika_obrazec` se da izpolniti (3/6 − 2/6). -/
+example := razlika_obrazec 3 2 6 (by norm_num)
+
+/-- Povzetek (različna imenovalca): z v = v(b, d) (b, d > 0) je a/b = a · (v : b)/v in c/d = c · (v : d)/v, zato je
+vsota (razlika) ulomkov vsota (razlika) razširjenih števcev, deljena z v; v je najmanjši skupni imenovalec.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#prek-skupnega-imenovalca
+besedilo: »Pri različnih imenovalcih ulomka najprej razširimo na skupni imenovalec (najbolje najmanjši skupni večkratnik imenovalcev).« -/
+theorem prek_v (a c b d : ℕ) (hb : 0 < b) (hd : 0 < d) :
+    ((a : ℚ) / b = ((a * (Nat.lcm b d / b) : ℕ) : ℚ) / Nat.lcm b d ∧
+      (c : ℚ) / d = ((c * (Nat.lcm b d / d) : ℕ) : ℚ) / Nat.lcm b d) ∧
+    (a : ℚ) / b + c / d = ((a * (Nat.lcm b d / b) : ℕ) + (c * (Nat.lcm b d / d) : ℕ) : ℚ) / Nat.lcm b d ∧
+    (a : ℚ) / b - c / d = ((a * (Nat.lcm b d / b) : ℕ) - (c * (Nat.lcm b d / d) : ℕ) : ℚ) / Nat.lcm b d ∧
+    ∀ m : ℕ, 0 < m → b ∣ m → d ∣ m → Nat.lcm b d ≤ m := by
+  have hv : ((Nat.lcm b d : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (Nat.lcm_pos hb hd).ne'
+  have h1 : ((Nat.lcm b d / b : ℕ) : ℚ) * b = Nat.lcm b d := by
+    exact_mod_cast Nat.div_mul_cancel (Nat.dvd_lcm_left b d)
+  have h2 : ((Nat.lcm b d / d : ℕ) : ℚ) * d = Nat.lcm b d := by
+    exact_mod_cast Nat.div_mul_cancel (Nat.dvd_lcm_right b d)
+  have hb' : (b : ℚ) ≠ 0 := by exact_mod_cast hb.ne'
+  have hd' : (d : ℚ) ≠ 0 := by exact_mod_cast hd.ne'
+  have e1 : (a : ℚ) / b = ((a * (Nat.lcm b d / b) : ℕ) : ℚ) / Nat.lcm b d := by
+    rw [div_eq_div_iff hb' hv, Nat.cast_mul, mul_assoc, h1]
+  have e2 : (c : ℚ) / d = ((c * (Nat.lcm b d / d) : ℕ) : ℚ) / Nat.lcm b d := by
+    rw [div_eq_div_iff hd' hv, Nat.cast_mul, mul_assoc, h2]
+  refine ⟨⟨e1, e2⟩, ?_, ?_, fun m hm p q => Nat.le_of_dvd hm (Nat.lcm_dvd p q)⟩
+  · rw [add_div, ← e1, ← e2]
+  · rw [sub_div, ← e1, ← e2]
+
+/-- Predpostavke `prek_v` se dajo izpolniti (5/6 in 1/10; skupni večkratnik 60). -/
+example := (prek_v 5 1 6 10 (by norm_num) (by norm_num)).2.2.2 60 (by norm_num) (by decide) (by decide)
 
 /-- Bolj natančno: a/c je a kosov velikosti 1/c; a kosov in še b kosov iste velikosti je a + b kosov:
 a · (1/c) + b · (1/c) = (a + b) · (1/c) = (a + b)/c.
@@ -126,6 +174,13 @@ theorem razlaga_primeri : (2:ℚ) / 7 + 3 / 7 = 5 / 7 ∧ (1:ℚ) / 2 - 1 / 3 = 
   calc (1:ℚ) / 2 - 1 / 3 = 3 / 6 - 2 / 6 := by norm_num
     _ = 1 / 6 := by norm_num
 
+/-- Razlaga (prva posplošitev): 2 sedmini in 3 sedmine je 5 sedmin: 2 · 1/7 + 3 · 1/7 = 5 · 1/7; če bi sešteli tudi
+imenovalca, bi dobili 5/14, kar ni vsota.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#sedmine
+besedilo: »Na primer $\frac{2}{7} + \frac{3}{7} = \frac{5}{7}$. Imenovalca ne seštevamo, ker pove velikost kosov: sedmine ostanejo sedmine.« -/
+theorem sedmine : (2 : ℚ) / 7 + 3 / 7 = 5 / 7 ∧ (2 : ℚ) * (1 / 7) + 3 * (1 / 7) = 5 * (1 / 7) ∧
+    (2 : ℚ) / 7 + 3 / 7 ≠ 5 / (7 + 7) := by norm_num
+
 /-- Razlaga (mešana števila): 2 3/5 = (2 · 5 + 3)/5 = 13/5; 17 = 3 · 5 + 2, zato 17/5 = 3 2/5; sposoja:
 3 3/12 = 2 15/12, ker je 1 = 12/12.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#mesana-primeri
@@ -133,6 +188,19 @@ besedilo: »2\frac{3}{5} = \frac{2 \cdot 5 + 3}{5} = \frac{13}{5}« -/
 theorem mesana_primeri : (2:ℚ) + 3 / 5 = (2 * 5 + 3) / 5 ∧ ((2:ℚ) * 5 + 3) / 5 = 13 / 5 ∧
     (17:ℕ) = 3 * 5 + 2 ∧ (17:ℚ) / 5 = 3 + 2 / 5 ∧ (3:ℚ) + 3 / 12 = 2 + 15 / 12 ∧ (1:ℚ) = 12 / 12 := by
   norm_num
+
+/-- Razlaga (računanje z mešanimi števili): sposojena celota: a b/c = (a − 1) (b + c)/c (c > 0); novi ulomek (b + c)/c
+(b ≥ 0) je večji od vsakega pravega ulomka e/c (e < c), zato gre odštevanje; 3 3/12 = 2 15/12, ker je 1 = 12/12.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#sposodi-primer
+besedilo: »si od celega dela **sposodiš** eno celoto. Na primer $3\frac{3}{12} = 2\frac{15}{12}$, ker je $1 = \frac{12}{12}$.« -/
+theorem sposodi_primer : (∀ a b c e : ℚ, 0 < c → 0 ≤ b → e < c →
+      a + b / c = (a - 1) + (b + c) / c ∧ e / c < (b + c) / c) ∧
+    (3 : ℚ) + 3 / 12 = 2 + 15 / 12 ∧ (1 : ℚ) = 12 / 12 ∧ (15 : ℚ) / 12 = 3 / 12 + 12 / 12 := by
+  refine ⟨fun a b c e hc hb he => ⟨(sposodi a b c hc.ne').1, ?_⟩, by norm_num, by norm_num, by norm_num⟩
+  exact div_lt_div_of_pos_right (by linarith) hc
+
+/-- Predpostavke `sposodi_primer` se dajo izpolniti (3 3/12, odštevani ulomek 10/12). -/
+example := sposodi_primer.1 3 3 12 10 (by norm_num) (by norm_num) (by norm_num)
 
 /-- Razlaga, premisli: 3 1/4 − 1 = 2 1/4; 5/6 > 1/4, zato je 3 1/4 − 1 5/6 manj kot 2 (natanko 1 5/12).
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#premisli-manj-kot-2
@@ -150,6 +218,32 @@ theorem simulacija : Nat.lcm 4 6 = 12 ∧ (3:ℚ) / 4 + 1 / 6 = 11 / 12 := by
 
 /-! ## Rešeni primeri -/
 
+/-- Primer 1, obrazec: x = 3/8 + 1/4 izračunamo z v = v(8, 4): x = (3 · (v : 8) + 1 · (v : 4))/v, to je (3 + 2)/8.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer1-obrazec
+besedilo: »$x = \frac{3}{8} + \frac{1}{4}$; oba ulomka razširimo na $v(8, 4)$ in seštejemo števca.« -/
+theorem primer1_obrazec (x : ℚ) : x = 3 / 8 + 1 / 4 ↔
+    x = ((3 * (Nat.lcm 8 4 / 8) : ℕ) + (1 * (Nat.lcm 8 4 / 4) : ℕ) : ℚ) / Nat.lcm 8 4 := by
+  have h := (prek_v 3 1 8 4 (by norm_num) (by norm_num)).2.1
+  norm_num at h ⊢
+
+/-- Primer 1, korak 1: 8 je večkratnik 4, zato je v(8, 4) = 8 (splošno: če b deli a, je v(a, b) = a).
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer1-korak1
+besedilo: »Najmanjši skupni večkratnik je $v(8, 4) = 8$, ker je $8$ že večkratnik števila $4$.« -/
+theorem primer1_korak1 : (∀ a b : ℕ, b ∣ a → Nat.lcm a b = a) ∧ 4 ∣ 8 ∧ Nat.lcm 8 4 = 8 :=
+  ⟨fun _ _ h => Nat.lcm_eq_left h, by decide, by decide⟩
+
+example := primer1_korak1.1 8 4 (by decide)
+
+/-- Primer 1, korak 2: 1/4 razširimo z 2 na osmine; 3/8 že ima imenovalec 8.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer1-korak2
+besedilo: »Razširimo le drugi ulomek, z $2$: $\frac{1}{4} = \frac{1 \cdot 2}{4 \cdot 2} = \frac{2}{8}$.« -/
+theorem primer1_korak2 : (1 : ℚ) / 4 = (1 * 2) / (4 * 2) ∧ ((1 : ℚ) * 2) / (4 * 2) = 2 / 8 := by norm_num
+
+/-- Primer 1, korak 3: vsota osmin 3/8 + 2/8 = 5/8, to je skupni del x = 3/8 + 1/4.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer1-korak3
+besedilo: »Seštejemo števca: $\frac{3}{8} + \frac{2}{8} = \frac{5}{8}$.« -/
+theorem primer1_korak3 : (3 : ℚ) / 8 + 2 / 8 = 5 / 8 ∧ (3 : ℚ) / 8 + 1 / 4 = 5 / 8 := by norm_num
+
 /-- Primer 1: v(8, 4) = 8 (8 je večkratnik 4); 1/4 = (1 · 2)/(4 · 2) = 2/8; 3/8 + 1/4 = 3/8 + 2/8 = 5/8; 5 in 8
 sta tuji, 5/8 je okrajšan.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer1
@@ -159,6 +253,46 @@ theorem primer1 : Nat.lcm 8 4 = 8 ∧ 4 ∣ 8 ∧ (1:ℚ) / 4 = (1 * 2) / (4 * 2
   refine ⟨by norm_num, by decide, by norm_num, by norm_num, ?_, by norm_num⟩
   calc (3:ℚ) / 8 + 1 / 4 = 3 / 8 + 2 / 8 := by norm_num
     _ = 5 / 8 := by norm_num
+
+/-- Primer 2, obrazec: x = 5/6 − 1/10 izračunamo z v = v(6, 10): x = (5 · (v : 6) − 1 · (v : 10))/v.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-obrazec
+besedilo: »$x = \frac{5}{6} - \frac{1}{10}$; skupni imenovalec je $v(6, 10)$.« -/
+theorem primer2_obrazec (x : ℚ) : x = 5 / 6 - 1 / 10 ↔
+    x = ((5 * (Nat.lcm 6 10 / 6) : ℕ) - (1 * (Nat.lcm 6 10 / 10) : ℕ) : ℚ) / Nat.lcm 6 10 := by
+  have h := (prek_v 5 1 6 10 (by norm_num) (by norm_num)).2.2.1
+  norm_num at h ⊢
+
+/-- Primer 2, korak 1: Timova razdalja x je za 1/10 km manjša od Žanove 5/6 (x + 1/10 = 5/6) natanko tedaj, ko je
+x = 5/6 − 1/10.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-korak1
+besedilo: »»Manj« pomeni odštevanje: $x = \frac{5}{6} - \frac{1}{10}$.« -/
+theorem primer2_korak1 (x : ℚ) : x + 1 / 10 = 5 / 6 ↔ x = 5 / 6 - 1 / 10 := eq_sub_iff_add_eq.symm
+
+/-- Primer 2, korak 2: razcepa 6 = 2 · 3, 10 = 2 · 5; v(6, 10) = 2 · 3 · 5 = 30 je najmanjši pozitivni skupni
+večkratnik.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-korak2
+besedilo: »Ker je $6 = 2 \cdot 3$ in $10 = 2 \cdot 5$, je $v(6, 10) = 2 \cdot 3 \cdot 5 = 30$.« -/
+theorem primer2_korak2 : 6 = 2 * 3 ∧ 10 = 2 * 5 ∧ Nat.lcm 6 10 = 2 * 3 * 5 ∧ 2 * 3 * 5 = 30 ∧
+    IsLeast {m : ℕ | 0 < m ∧ 6 ∣ m ∧ 10 ∣ m} 30 :=
+  ⟨rfl, rfl, by decide, rfl, ⟨by norm_num, by decide, by decide⟩, fun m hm => by
+    obtain ⟨h0, h1, h2⟩ := hm; omega⟩
+
+/-- Primer 2, korak 3: 5/6 razširimo s 5, 1/10 s 3 na tridesetine.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-korak3
+besedilo: »Razširimo: $\frac{5}{6} = \frac{25}{30}$ (s $5$) in $\frac{1}{10} = \frac{3}{30}$ (s $3$).« -/
+theorem primer2_korak3 : ((5 : ℚ) / 6 = (5 * 5) / (6 * 5) ∧ (5 : ℚ) / 6 = 25 / 30) ∧
+    ((1 : ℚ) / 10 = (1 * 3) / (10 * 3) ∧ (1 : ℚ) / 10 = 3 / 30) := by norm_num
+
+/-- Primer 2, korak 4: razlika tridesetin 25/30 − 3/30 = 22/30, to je x = 5/6 − 1/10.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-korak4
+besedilo: »Odštejemo števca: $\frac{25}{30} - \frac{3}{30} = \frac{22}{30}$.« -/
+theorem primer2_korak4 : (25 : ℚ) / 30 - 3 / 30 = 22 / 30 ∧ (5 : ℚ) / 6 - 1 / 10 = 22 / 30 := by norm_num
+
+/-- Primer 2, korak 5: D(22, 30) = 2, 22 : 2 = 11, 30 : 2 = 15; 11/15 je okrajšan.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer2-korak5
+besedilo: »Krajšamo z $D(22, 30) = 2$: $\frac{22}{30} = \frac{11}{15}$.« -/
+theorem primer2_korak5 : Nat.gcd 22 30 = 2 ∧ (22 / 2 = 11 ∧ 30 / 2 = 15) ∧ (22 : ℚ) / 30 = 11 / 15 ∧
+    Nat.Coprime 11 15 := ⟨by decide, by decide, by norm_num, by decide⟩
 
 /-- Primer 2: 6 = 2 · 3, 10 = 2 · 5, v(6, 10) = 2 · 3 · 5 = 30; 5/6 − 1/10 = 25/30 − 3/30 = 22/30 = 11/15 km
 (D(22, 30) = 2).
@@ -170,6 +304,42 @@ theorem primer2 : (6:ℕ) = 2 * 3 ∧ (10:ℕ) = 2 * 5 ∧ Nat.lcm 6 10 = 2 * 3 
   calc (5:ℚ) / 6 - 1 / 10 = 25 / 30 - 3 / 30 := by norm_num
     _ = 22 / 30 := by norm_num
     _ = 11 / 15 := by norm_num
+
+/-- Primer 3, obrazec: tri etape skupaj porabijo ves čas (1 1/2 + 1/3 + t = 3 1/4) natanko tedaj, ko je
+t = 3 1/4 − (1 1/2 + 1/3).
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-obrazec
+besedilo: »$t = 3\frac{1}{4} - \left(1\frac{1}{2} + \frac{1}{3}\right)$« -/
+theorem primer3_obrazec (t : ℚ) : (1 + 1 / 2) + 1 / 3 + t = 3 + 1 / 4 ↔ t = (3 + 1 / 4) - ((1 + 1 / 2) + 1 / 3) := by
+  constructor <;> intro h <;> linarith
+
+/-- Primer 3, korak 1: v(2, 3) = 6, 1 1/2 + 1/3 = 1 3/6 + 2/6 = 1 5/6.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-korak1
+besedilo: »Porabljeni čas. Ker je $v(2, 3) = 6$: $1\frac{1}{2} + \frac{1}{3} = 1\frac{3}{6} + \frac{2}{6} = 1\frac{5}{6}$ ure.« -/
+theorem primer3_korak1 : Nat.lcm 2 3 = 6 ∧ (1 + 1 / 2 : ℚ) + 1 / 3 = (1 + 3 / 6) + 2 / 6 ∧
+    (1 + 3 / 6 : ℚ) + 2 / 6 = 1 + 5 / 6 := by norm_num
+
+/-- Primer 3, korak 3: v(4, 6) = 12, 13/4 razširimo s 3, 11/6 z 2.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-korak3
+besedilo: »Skupni imenovalec $v(4, 6) = 12$: $\frac{13}{4} = \frac{39}{12}$ in $\frac{11}{6} = \frac{22}{12}$.« -/
+theorem primer3_korak3 : Nat.lcm 4 6 = 12 ∧ ((13 : ℚ) / 4 = (13 * 3) / (4 * 3) ∧ (13 : ℚ) / 4 = 39 / 12) ∧
+    ((11 : ℚ) / 6 = (11 * 2) / (6 * 2) ∧ (11 : ℚ) / 6 = 22 / 12) := by norm_num
+
+/-- Primer 3, korak 4: 39/12 − 22/12 = 17/12, to je 3 1/4 − 1 5/6.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-korak4
+besedilo: »Odštejemo: $\frac{39}{12} - \frac{22}{12} = \frac{17}{12}$.« -/
+theorem primer3_korak4 : (39 : ℚ) / 12 - 22 / 12 = 17 / 12 ∧ (3 + 1 / 4 : ℚ) - (1 + 5 / 6) = 17 / 12 := by norm_num
+
+/-- Primer 3, korak 5: deljenje 17 : 12 z ostankom da natanko količnik 1 in ostanek 5, zato je 17/12 = 1 5/12.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-korak5
+besedilo: »Nazaj v mešano število: $17 = 1 \cdot 12 + 5$, zato $\frac{17}{12} = 1\frac{5}{12}$.« -/
+theorem primer3_korak5 : 17 = 1 * 12 + 5 ∧ (∀ q r : ℕ, 17 = q * 12 + r ∧ r < 12 ↔ q = 1 ∧ r = 5) ∧
+    (17 : ℚ) / 12 = 1 + 5 / 12 := ⟨rfl, fun q r => by omega, by norm_num⟩
+
+/-- Primer 3, korak 6: ura ima 60 minut, 1/12 ure je 60 · 1/12 = 5 minut, 5/12 ure je petkrat toliko, 25 minut.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer3-korak6
+besedilo: »V minutah: $\frac{1}{12}$ ure je $5$ minut, zato je $\frac{5}{12}$ ure $5 \cdot 5 = 25$ minut.« -/
+theorem primer3_korak6 : 60 * ((1 : ℚ) / 12) = 5 ∧ (5 : ℚ) / 12 = 5 * (1 / 12) ∧ 60 * ((5 : ℚ) / 12) = 5 * 5 ∧
+    (5 * 5 : ℚ) = 25 := by norm_num
 
 /-- Primer 3: t = 3 1/4 − (1 1/2 + 1/3) = 3 1/4 − (1 3/6 + 2/6) = 3 1/4 − 1 5/6 = 13/4 − 11/6 = 39/12 − 22/12
 = 17/12 = 1 5/12 ure (v(2, 3) = 6, v(4, 6) = 12).
@@ -196,6 +366,26 @@ theorem primer3_koraki : Nat.lcm 2 3 = 6 ∧ (1 + 1 / 2 : ℚ) = 1 + 3 / 6 ∧ (
     (3 + 3 / 12 : ℚ) - (1 + 10 / 12) = (2 + 15 / 12) - (1 + 10 / 12) ∧
     (2 + 15 / 12 : ℚ) - (1 + 10 / 12) = 1 + 5 / 12 := by norm_num
 
+/-- Primer 4, obrazec: t = 2 2/3 + 1 3/4 = 8/3 + 7/4 izračunamo z v = v(3, 4): t = (8 · (v : 3) + 7 · (v : 4))/v.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer4-obrazec
+besedilo: »$t = 2\frac{2}{3} + 1\frac{3}{4}$; neprava ulomka razširimo na $v(3, 4)$.« -/
+theorem primer4_obrazec (t : ℚ) : t = (2 + 2 / 3) + (1 + 3 / 4) ↔
+    t = ((8 * (Nat.lcm 3 4 / 3) : ℕ) + (7 * (Nat.lcm 3 4 / 4) : ℕ) : ℚ) / Nat.lcm 3 4 := by
+  have h := (prek_v 8 7 3 4 (by norm_num) (by norm_num)).2.1
+  norm_num at h ⊢
+
+/-- Primer 4, korak 1: 2 2/3 = (2 · 3 + 2)/3 = 8/3, 1 3/4 = (1 · 4 + 3)/4 = 7/4.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer4-korak1
+besedilo: »Neprava ulomka: $2\frac{2}{3} = \frac{8}{3}$ in $1\frac{3}{4} = \frac{7}{4}$.« -/
+theorem primer4_korak1 : ((2 : ℚ) + 2 / 3 = (2 * 3 + 2) / 3 ∧ (2 : ℚ) + 2 / 3 = 8 / 3) ∧
+    ((1 : ℚ) + 3 / 4 = (1 * 4 + 3) / 4 ∧ (1 : ℚ) + 3 / 4 = 7 / 4) := by norm_num
+
+/-- Primer 4, korak 2: v(3, 4) = 12, 8/3 razširimo s 4, 7/4 s 3.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer4-korak2
+besedilo: »Skupni imenovalec $v(3, 4) = 12$: $\frac{8}{3} = \frac{32}{12}$ in $\frac{7}{4} = \frac{21}{12}$.« -/
+theorem primer4_korak2 : Nat.lcm 3 4 = 12 ∧ ((8 : ℚ) / 3 = (8 * 4) / (3 * 4) ∧ (8 : ℚ) / 3 = 32 / 12) ∧
+    ((7 : ℚ) / 4 = (7 * 3) / (4 * 3) ∧ (7 : ℚ) / 4 = 21 / 12) := by norm_num
+
 /-- Primer 4: 2 2/3 = 8/3, 1 3/4 = 7/4; v(3, 4) = 12; 8/3 = 32/12, 7/4 = 21/12; 8/3 + 7/4 = 32/12 + 21/12 = 53/12 = 4 5/12 ure (53 = 4 · 12 + 5),
 to so 4 ure in 25 minut.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#primer4
@@ -210,6 +400,14 @@ theorem primer4 : (2 + 2 / 3 : ℚ) = 8 / 3 ∧ (1 + 3 / 4 : ℚ) = 7 / 4 ∧ Na
     _ = 4 + 5 / 12 := by norm_num
 
 /-! ## Pogoste napake -/
+
+/-- Pogoste napake 1: 2/5 je manj od 1/2 in ni vsota 1/2 + 1/3; pravilno štejemo šestine (kose velikosti 1/6):
+3/6 + 2/6 = 5/6.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#napaka-sestevanje-imenovalcev
+besedilo: »Seštevaš kose, ne njihovih velikosti, in $\frac{2}{5}$ je celo manj od $\frac{1}{2}$. Popravek: najprej skupni imenovalec, $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.« -/
+theorem napaka_sestevanje_imenovalcev : (2 : ℚ) / 5 < 1 / 2 ∧ (1 : ℚ) / 2 + 1 / 3 ≠ 2 / 5 ∧
+    (1 : ℚ) / 2 + 1 / 3 = 3 / 6 + 2 / 6 ∧ (3 : ℚ) * (1 / 6) + 2 * (1 / 6) = 5 * (1 / 6) ∧
+    (3 : ℚ) / 6 + 2 / 6 = 5 / 6 := by norm_num
 
 /-- Pogoste napake 2: 1/12 je trikrat manj kot 1/4 (1/4 = 3 · 1/12); pravilno 1/4 = 3/12.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#napaka-imenovalec
@@ -229,6 +427,13 @@ theorem napaka_sposoja : (4 + 2 / 6 : ℚ) - (2 + 3 / 6) = (3 + 8 / 6) - (2 + 3 
     (3 + 8 / 6 : ℚ) - (2 + 3 / 6) = 1 + 5 / 6 ∧ (4 + 2 / 6 : ℚ) - (2 + 3 / 6) ≠ 2 + 1 / 6 ∧
     (4 + 8 / 6 : ℚ) = (4 + 2 / 6) + 1 ∧ (4 + 2 / 6 : ℚ) = 3 + 8 / 6 ∧ (6:ℚ) / 6 = 1 := by norm_num
 
+/-- Pogoste napake 5: 8/6 = 2/6 + 6/6 in 6/6 = 1, zato je 4 8/6 za 1 več kot 4 2/6 (nista enaka); pravilno
+4 2/6 = 3 8/6.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#napaka-celi-del
+besedilo: »Ulomku si dodal $\frac{6}{6} = 1$, celemu delu pa nisi nič vzel, zato je število zraslo za $1$. Popravek: ko si sposodiš celoto, celi del zmanjšaj za $1$, $4\frac{2}{6} = 3\frac{8}{6}$.« -/
+theorem napaka_celi_del : (8 : ℚ) / 6 = 2 / 6 + 6 / 6 ∧ (6 : ℚ) / 6 = 1 ∧ (4 + 8 / 6 : ℚ) = (4 + 2 / 6) + 1 ∧
+    (4 + 2 / 6 : ℚ) ≠ 4 + 8 / 6 ∧ (4 + 2 / 6 : ℚ) = (4 - 1) + 8 / 6 ∧ (4 + 2 / 6 : ℚ) = 3 + 8 / 6 := by norm_num
+
 /-! ## Drugače -/
 
 /-- Z analogijo: 2 · 50 + 3 · 20 = 160 centov.
@@ -243,6 +448,12 @@ besedilo: »Skupaj je $1\frac{2}{4} + \frac{3}{4} = 1\frac{5}{4} = 2\frac{1}{4}$
 theorem vsakdanje : (1 + 1 / 2 : ℚ) = 1 + 2 / 4 ∧ (1 + 2 / 4 : ℚ) + 3 / 4 = 1 + 5 / 4 ∧
     (1 + 5 / 4 : ℚ) = 2 + 1 / 4 ∧ (1:ℚ) / 2 = 2 / 4 ∧ (1 + 3 / 4 : ℚ) + 2 / 4 = 1 + 5 / 4 ∧ (1:ℚ) / 4 * 60 = 15 := by
   norm_num
+
+/-- Iz vsakdanjega življenja (čas): 1 3/4 + 1/2 = 1 3/4 + 2/4 = 1 5/4 = 2 1/4 h, v minutah 135 = 2 · 60 + 15.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#vsakdanje-cas
+besedilo: »$1\frac{3}{4} + \frac{2}{4} = 1\frac{5}{4} = 2\frac{1}{4}$ h, to sta $2$ uri in $15$ minut.« -/
+theorem vsakdanje_cas : (1 + 3 / 4 : ℚ) + 1 / 2 = (1 + 3 / 4) + 2 / 4 ∧ (1 + 3 / 4 : ℚ) + 2 / 4 = 1 + 5 / 4 ∧
+    (1 + 5 / 4 : ℚ) = 2 + 1 / 4 ∧ 60 * (2 + 1 / 4 : ℚ) = 2 * 60 + 15 := by norm_num
 
 /-- Bolj natančno: 1/4 + 1/6 = 6/24 + 4/24 = 10/24 = 5/12, z v(4, 6) = 12 pa 3/12 + 2/12 = 5/12.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#dva-imenovalca
@@ -263,6 +474,12 @@ besedilo: »$1\frac{3}{4} = 1 + \frac{3}{4} = \frac{7}{4}$ ure. Tri četrtine ur
 theorem preveri1 : (1 + 3 / 4 : ℚ) = (1 * 4 + 3) / 4 ∧ ((1:ℚ) * 4 + 3) / 4 = 7 / 4 ∧ (3:ℚ) / 4 * 60 = 3 * 15 ∧
     (3:ℚ) * 15 = 45 ∧ (1:ℚ) * (3 / 4) = 3 / 4 ∧ (13:ℚ) / 4 ≠ 7 / 4 := by norm_num
 
+/-- Preveri se 1, napačni odgovor 13/4: pretvorba 1 3/4 da (1 · 4 + 3)/4 = 7/4, kar ni 13/4.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#preveri1-pretvorba
+besedilo: »Pravilna pretvorba je $\frac{1 \cdot 4 + 3}{4} = \frac{7}{4}$.« -/
+theorem preveri1_pretvorba : (1 + 3 / 4 : ℚ) = (1 * 4 + 3) / 4 ∧ ((1 : ℚ) * 4 + 3) / 4 = 7 / 4 ∧
+    (1 + 3 / 4 : ℚ) ≠ 13 / 4 := by norm_num
+
 /-- Preveri se 2: Ana 1/2 + 1/4 = 3/4 = 9/12, Bor 2/3 = 8/12, Cene 1/3 + 1/2 = 5/6 = 10/12: Bor < Ana < Cene.
 Napačno seštevanje števcev in imenovalcev: (1 + 1)/(2 + 4) = 2/6, (1 + 1)/(3 + 2) = 2/5.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#preveri2
@@ -271,11 +488,24 @@ theorem preveri2 : (1:ℚ) / 2 + 1 / 4 = 9 / 12 ∧ (2:ℚ) / 3 = 8 / 12 ∧ (1:
     (2:ℚ) / 3 < 1 / 2 + 1 / 4 ∧ (1:ℚ) / 2 + 1 / 4 < 1 / 3 + 1 / 2 ∧ ((1:ℚ) + 1) / (2 + 4) = 2 / 6 ∧
     ((1:ℚ) + 1) / (3 + 2) = 2 / 5 := by norm_num
 
+/-- Preveri se 2, napačni odgovor Ana, Bor, Cene: 1/2 + 1/4 = 3/4 = 9/12 in 2/3 = 8/12, zato je Ana (3/4 kroga)
+pretekla več kot Bor (2/3 kroga), za 1/12 kroga.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#preveri2-ana-bor
+besedilo: »$\frac{3}{4}$ in $\frac{2}{3}$ sta blizu, a na skupnem imenovalcu je $\frac{9}{12} > \frac{8}{12}$, zato je Ana pretekla več kot Bor.« -/
+theorem preveri2_ana_bor : (1 : ℚ) / 2 + 1 / 4 = 3 / 4 ∧ (3 : ℚ) / 4 = 9 / 12 ∧ (2 : ℚ) / 3 = 8 / 12 ∧
+    (9 : ℚ) / 12 > 8 / 12 ∧ (3 : ℚ) / 4 > 2 / 3 ∧ (3 : ℚ) / 4 - 2 / 3 = 1 / 12 := by norm_num
+
 /-- Preveri se 3: z imenovalcem 24 (24 : 6 = 4): 1/4 = 6/24, 1/6 = 4/24, vsota 10/24 = 5/12, isti rezultat.
 trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#preveri3
 besedilo: »$\frac{1}{4} = \frac{6}{24}$ in $\frac{1}{6} = \frac{4}{24}$, vsota je $\frac{10}{24} = \frac{5}{12}$.« -/
 theorem preveri3 : (24:ℕ) / 6 = 4 ∧ (1:ℚ) / 4 = 6 / 24 ∧ (1:ℚ) / 6 = 4 / 24 ∧ (6:ℚ) / 24 + 4 / 24 = 10 / 24 ∧
     (10:ℚ) / 24 = 5 / 12 := by norm_num
+
+/-- Preveri se 3, napačni odgovor »se ne da«: 6 deli 24, 24 : 6 = 4, zato 1/6 razširimo s 4: 1/6 = 4/24.
+trditev: MAT-OS-7/sestevanje-in-odstevanje-ulomkov#preveri3-razsiri
+besedilo: »Da se: $24 : 6 = 4$, zato $\frac{1}{6} = \frac{4}{24}$.« -/
+theorem preveri3_razsiri : 6 ∣ 24 ∧ 24 / 6 = 4 ∧ (1 : ℚ) / 6 = (1 * 4) / (6 * 4) ∧ (1 : ℚ) / 6 = 4 / 24 :=
+  ⟨by decide, rfl, by norm_num, by norm_num⟩
 
 /-- Preveri se 4: v(4, 3) = 12; 3/4 + 2/3 = 9/12 + 8/12 = 17/12 = 1 5/12 ure = 1 ura 25 minut; napačna: seštevanje števcev in imenovalcev (3 + 2)/(4 + 3) = 5/7, razširjena le imenovalca
 3/12 + 2/12 = 5/12; nobena ni pravi rezultat.

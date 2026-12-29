@@ -14,11 +14,8 @@ import * as G from "./zile-mreza.mjs";
 const MODELI = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "public", "3d", "modeli");
 // ledvica (2026-11-13): sečevod dobi pravo mero in raven konec že pri izvozu (izvozi-organe.py, ledvicni_meh), ledvični
 // žili v drevesa.py – tanjšanje po peki je na mehu pustilo črno liso (del, ki je bil med peko skrit v debelem sečevodu)
-const oko = [[/^Optic nerve \(II\)\.l$/, { polmer: 0.00175 }]];
-export const NACRT = {
-  "organi-3d/oko.glb": oko,
-  "organi-3d/oko-telefon.glb": oko,
-};
+// oko (2026-12-23): živec ima pravo mero že v lastni gradnji (oko2/mere.py)
+export const NACRT = {};
 
 // glavna smer oblaka točk (potenčna metoda na kovariančni matriki)
 function glavnaSmer(P, c) {

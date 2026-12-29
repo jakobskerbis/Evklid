@@ -105,17 +105,7 @@ for (const dat of ["ledvica.glb", "ledvica-telefon.glb"]) {
   });
 }
 
-test("geometrija organov: slika prereza možganov (rezina MRI) obstaja in je vezana na prerez", () => {
-  const j = json("mozgani");
-  const s = j.prerez.slika;
-  assert.equal(s.slika, "mozgani-rez.webp"); assert.equal(s.ucna, "mozgani-rez-ucne.webp");
-  assert.equal(s.lo.length, 2); assert.equal(s.mera.length, 2);
-  for (const f of [s.slika, s.ucna]) {
-    const v = fs.statSync(path.join(ORGANI, f)).size;
-    assert.ok(v > 15_000 && v < 400_000, `velikost slike ${f}: ${v}`);
-  }
-  assert.ok(!fs.existsSync(path.join(ORGANI, "mozgani-mali-rez.webp")), "stara risba malih možganov");
-});
+// Možgani (zaprtost, deli, prerez, mere): test/3d/3d-mozgani2.test.js.
 
 test("geometrija organov: Python orodja se prevedejo in izvoz jih kliče", (t) => {
   const py = spawnSync("python3", ["--version"]);
@@ -130,49 +120,7 @@ test("geometrija organov: Python orodja se prevedejo in izvoz jih kliče", (t) =
   }
 });
 
-for (const dat of ["mozgani.glb", "mozgani-telefon.glb"]) {
-  test(`geometrija organov: ${dat} – režnji skorje ene poloble so ena površina brez razpok`, async () => {
-    const { NodeIO } = await import("@gltf-transform/core");
-    const { ALL_EXTENSIONS } = await import("@gltf-transform/extensions");
-    const { analiziraj } = await import("../../scripts/atlas/preveri-mreze.mjs");
-    const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(path.join(ORGANI, dat));
-    for (const stran of ["l", "r"]) {
-      const P = [], I = [];
-      let kosov = 0;
-      for (const node of doc.getRoot().listNodes()) {
-        if (!node.getMesh() || !node.getName().endsWith(`(MRI).${stran}`)) continue;
-        kosov++;
-        const M = node.getWorldMatrix();
-        for (const prim of node.getMesh().listPrimitives()) {
-          const pos = prim.getAttribute("POSITION"), ind = prim.getIndices(), o = P.length / 3, v = [0, 0, 0];
-          for (let i = 0; i < pos.getCount(); i++) {
-            pos.getElement(i, v);
-            P.push(M[0] * v[0] + M[4] * v[1] + M[8] * v[2] + M[12], M[1] * v[0] + M[5] * v[1] + M[9] * v[2] + M[13], M[2] * v[0] + M[6] * v[1] + M[10] * v[2] + M[14]);
-          }
-          const a = ind.getArray();
-          for (let i = 0; i < a.length; i++) I.push(a[i] + o);
-        }
-      }
-      assert.equal(kosov, 7, `polobla ${stran}: šest režnjev in medialna stena`);
-      const r = analiziraj(Float64Array.from(P), Uint32Array.from(I));
-      // posamezni kosi so vsak zase poenostavljeni dobili ~3000 odprtih robov ob mejah (luknje v medialni ploskvi v prerezu)
-      assert.ok(r.odprtiRobovi <= 20, `polobla ${stran}: ${r.odprtiRobovi} odprtih robov med režnji`);
-    }
-  });
-}
-
-// Krog 2 (2026-11-13): mali možgani iz segmentacije MRI (aseg), kvadratni reženj jeter en kos, pljučni režnji iz CT.
-for (const dat of ["mozgani.glb", "mozgani-telefon.glb"]) {
-  test(`geometrija organov: ${dat} ima male možgane iz MRI kot eno zaprto telo namesto režnjičev Z-Anatomy`, async () => {
-    const d = await deli(dat);
-    const m = najdi(d, "Cerebellum (MRI)");
-    assert.equal(m.zaprte, m.komponente, "mali možgani niso zaprti");
-    assert.equal(m.komponente, 1, `kosov ${m.komponente}`);
-    assert.equal(m.luknje, 0);
-    assert.ok(!d.some((x) => /^(Culmen|Declive|Tuber of vermis|Biventral lobule)/.test(x.ime)), "režnjiči Z-Anatomy so še v datoteki");
-  });
-}
-
+// Krog 2 (2026-11-13): kvadratni reženj jeter en kos, pljučni režnji iz CT.
 test("geometrija organov: sredinska ravnina MRI (strig zasukane glave) iz medialnih robov polobel", (t) => {
   const izvoz = fs.readFileSync(path.join(KOREN, "scripts", "atlas", "izvozi-organe.py"), "utf8");
   for (const fn of ["def sredinska_ravnina", "def mri_preslikava", "T = mri_preslikava(MRI"]) assert.ok(izvoz.includes(fn), fn);
@@ -196,38 +144,6 @@ print(round(a0 * 1000, 2), round(b, 3), round(c, 3))`;
   assert.ok(Math.abs(a0 - 1) < 0.3 && Math.abs(b - 0.03) < 0.005 && Math.abs(c - 0.02) < 0.005, r.stdout);
 });
 
-for (const dat of ["mozgani.glb", "mozgani-telefon.glb"]) {
-  test(`geometrija organov: ${dat} – polobli MRI ostaneta vsaka na svoji strani reza (brez prepognjenih lis)`, async () => {
-    const { NodeIO } = await import("@gltf-transform/core");
-    const { ALL_EXTENSIONS } = await import("@gltf-transform/extensions");
-    const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).read(path.join(ORGANI, dat));
-    const ravnina = 0.0004; // sredina med polobloma (rez sam je od n6 parasagitalen, 6 mm v ohranjeni polobli)
-    for (const node of doc.getRoot().listNodes()) {
-      const m = node.getName().match(/\(MRI\)\.([lr])$/);
-      if (!node.getMesh() || !m) continue;
-      const M = node.getWorldMatrix(), v = [0, 0, 0];
-      let naj = m[1] === "l" ? Infinity : -Infinity;
-      for (const prim of node.getMesh().listPrimitives()) {
-        const pos = prim.getAttribute("POSITION");
-        for (let i = 0; i < pos.getCount(); i++) {
-          pos.getElement(i, v);
-          const x = M[0] * v[0] + M[4] * v[1] + M[8] * v[2] + M[12];
-          naj = m[1] === "l" ? Math.min(naj, x) : Math.max(naj, x);
-        }
-      }
-      // ≥ 1 mm od ravnine reza: bliže je pokrov reza risal sive lise čez medialno ploskev
-      if (m[1] === "l") assert.ok(naj > ravnina + 0.001, `${node.getName()}: x = ${naj}`);
-      else assert.ok(naj < -0.0014, `${node.getName()}: x = ${naj}`);
-    }
-  });
-}
-
-test("geometrija organov: lističi malih možganov krožijo okoli fastigija iz izvoza", () => {
-  const c = json("mozgani").tkiva.mali.listiSredisce;
-  assert.equal(c.length, 3);
-  assert.ok(Math.abs(c[0]) < 0.004, `fastigij ni na sredini: x = ${c[0]}`);
-});
-
 for (const dat of ["jetra.glb", "jetra-telefon.glb"]) {
   test(`geometrija organov: ${dat} – kvadratni reženj je en kos (brez pasu za porto)`, async () => {
     const r = najdi(await deli(dat), "Quadrate lobe of liver (lastno)");
@@ -235,13 +151,15 @@ for (const dat of ["jetra.glb", "jetra-telefon.glb"]) {
   });
 }
 
-test("geometrija organov: viri pljučnih režnjev (TotalSegmentator) in malih možganov (aseg) so navedeni", () => {
+test("geometrija organov: viri pljučnih režnjev (TotalSegmentator) in možganov (Edlow 2019, 7T) so navedeni", () => {
   const viri = JSON.parse(fs.readFileSync(path.join(KOREN, "public", "3d", "viri.json"), "utf8")).viri;
   const ts = viri.find((v) => v.id === "totalsegmentator");
   assert.ok(ts && ts.licenca === "CC BY 4.0" && ts.datoteke.includes("organi-3d/pljuca*.glb"));
-  assert.match(viri.find((v) => v.id === "openneuro-ds000001").opis, /Mali možgani/);
+  const mo = viri.find((v) => v.id === "openneuro-ds002179");
+  assert.ok(mo && mo.licenca === "CC0 1.0" && mo.datoteke.includes("organi-3d/mozgani*.glb"));
+  assert.match(mo.opis, /mali možgani/);
   const cr = fs.readFileSync(path.join(ORGANI, "CREDITS.txt"), "utf8");
-  assert.match(cr, /TotalSegmentator/); assert.match(cr, /aseg/);
+  assert.match(cr, /TotalSegmentator/); assert.match(cr, /ds002179/);
 });
 
 // Krog 5 (2026-11-13): Taubinovo glajenje (stopnice vokslov MRI in CT), ravno odrezan vrh sapnika, središče ledvice brez

@@ -33,8 +33,6 @@ export const NACRT = {
   // režnji jeter (2026-11-13): skupna kvantizacija (organi.mjs) splošči tanke trikotnike ob šivih režnjev v igle
   "organi-3d/jetra.glb": [[/lobe of liver \(lastno\)$/, ["izrojeni", "igle"]]],
   "organi-3d/jetra-telefon.glb": [[/lobe of liver \(lastno\)$/, ["izrojeni", "igle"]]],
-  "organi-3d/oko.glb": [[/^iris_L/, ["izrojeni", "navitje"]]],
-  "organi-3d/oko-telefon.glb": [[/^iris_L/, ["izrojeni", "navitje"]]],
 };
 
 const kljucTrikotnika = (m, f) => [m.zvar[m.F[f * 3]], m.zvar[m.F[f * 3 + 1]], m.zvar[m.F[f * 3 + 2]]].sort((a, b) => a - b).join("_");

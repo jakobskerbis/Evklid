@@ -4,6 +4,8 @@
 import { evaluate } from "./scicore.js";
 import { readNumber } from "./toolscore.js";
 
+const PRAZNA = "\u29b0"; // ⦰: oznaka prazne celice med računom (na koncu postane 0)
+
 export const COLS = ["A", "B", "C", "D", "E"];
 export const ROWS = 45;
 
@@ -124,7 +126,7 @@ export function evalSheet(cells, { comma = true } = {}) {
         return "0";
       }
       const x = take(cellName(p.c, p.r));
-      return Number.isFinite(x.v) ? `(${x.v})` : "0"; // prazna celica šteje 0
+      return Number.isFinite(x.v) ? `(${x.v})` : PRAZNA; // prazna celica šteje 0, kot samostojen argument agregata pa ne
     });
     if (bad) return { err: bad };
     // sum(…; …) → total([…; …]): vsi argumenti (tudi obsegi) v en seznam
@@ -139,16 +141,17 @@ export function evalSheet(cells, { comma = true } = {}) {
       let j = re.lastIndex;
       for (; j < s.length && depth; j++) depth += s[j] === "(" ? 1 : s[j] === ")" ? -1 : 0;
       const inner = s.slice(re.lastIndex, depth ? s.length : j - 1);
-      const args = inner.split(";").map((x) => x.trim()).filter(Boolean);
+      // =mean(A1;A2;A3) s prazno A2 = mean(A1:A3): goli sklic na prazno celico ni argument (kot Excel, AUDIT-301)
+      const args = inner.split(";").map((x) => x.trim()).filter((x) => x && x !== PRAZNA);
       let call;
       if (args.length) call = `${f}([${args.join(";")}])`;
-      else if (f === "count" || f === "total") call = "0";
+      else if (f === "count" || f === "total" || f === "min" || f === "max") call = "0"; // samo prazne celice: kot Excel
       else return { err: "undef" };
       out += s.slice(i, m.index) + call;
       i = depth ? s.length : j;
       re.lastIndex = i;
     }
-    s = out + s.slice(i);
+    s = (out + s.slice(i)).replaceAll(PRAZNA, "0");
     // »=A1:A3« brez funkcije: več vrednosti, ki jih ni s čim združiti
     let depth = 0;
     for (const ch of s) {

@@ -162,7 +162,7 @@ $D < 0$: premica je mimobežnica; $D = 0$: premica je tangenta.
 4. Dotik pomeni $D = 0$: iz $225 - 40n = 0$ sledi $n = 5{,}625$. Preverba: $225 - 40 \cdot 5{,}625 = 0$.
 5. Pri $D = 0$ je dvojna rešitev $x = -\dfrac{b}{2a} = \dfrac{15}{2} = 7{,}5$. Ordinata: $0{,}5 \cdot 7{,}5 + 5{,}625 = 9{,}375$. Na paraboli: $-0{,}1 \cdot 7{,}5^2 + 2 \cdot 7{,}5 = 9{,}375$, ustreza.
 6. Razlaga: prava jeklenica je višje za $6 - 5{,}625 = 0{,}375\,\mathrm{m}$.
-7. Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z rezervo $37{,}5\,\mathrm{cm}$.
+7. Odgovor: žogica jeklenice ne zadene. Ravno bi se je dotaknila, če bi bila jeklenica $y = 0{,}5x + 5{,}625$, v točki $(7{,}5; 9{,}375)$. Žogica gre torej pod jeklenico z navpično rezervo $37{,}5\,\mathrm{cm}$.
 
 ### Primer 4 (višja raven): sistem – zdaj ti
 

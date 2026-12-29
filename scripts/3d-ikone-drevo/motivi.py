@@ -429,8 +429,9 @@ def m_celice_telesa():
 def m_glava():
     skorja = mat("glavna", 0.05, True)
     uvozi_glb(os.path.join(GLB, "organi-3d/mozgani-telefon.glb"),
-              [("cerebell", mat("glavna", -0.2, True)), ("stem", mat("nevtralna", -0.05, True)), ("pons", mat("nevtralna", -0.05, True)),
-               ("medulla", mat("nevtralna", -0.05, True)), ("midbrain", mat("nevtralna", -0.05, True))], skorja)
+              # vozlišča »del (tkivo)« iz scripts/atlas/mozgani2; rezna ploskev (tkivo rez) je v celem pogledu skrita
+              [("(rez)", None), ("mali (", mat("glavna", -0.2, True)), ("deblo (", mat("nevtralna", -0.05, True)),
+               ("krizisce (", mat("nevtralna", -0.05, True)), ("hipofiza (", mat("nevtralna", -0.05, True))], skorja)
     koren_rot(0, 0, -35)
 
 

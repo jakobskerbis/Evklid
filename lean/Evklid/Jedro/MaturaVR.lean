@@ -1061,7 +1061,7 @@ theorem geo_005 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [M
     fun h1 h2 => Evklid.Lekcije.MAT_SS_2.Podobnost.izrek_SKS h h' h1 h2⟩
 
 /-- GEO-006: Ploščina trikotnika in prostornina merljivega modela pri raztegu; splošni ploščinski in dolžinski del ločeno. -/
-theorem geo_006 (k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X := ⟨(Evklid.Lekcije.MAT_SS_2.Podobnost.ploscina_k2).1 k a h, Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.podobno_telo_prostornina X k hk.le⟩
+theorem geo_006 (k a h : ℝ) (hk : 0<k) (X : Set (EuclideanSpace ℝ (Fin 3))) : (k*a)*(k*h)/2=k^2*(a*h/2) ∧ MeasureTheory.volume (k • X)=ENNReal.ofReal (k^3)*MeasureTheory.volume X := ⟨(Evklid.Lekcije.MAT_SS_2.Podobnost.ploscina_k2).1 k a h, (Evklid.Lekcije.MAT_SS_3.PovrsinaInProstorninaTeles.podobno_telo_prostornina X k hk.le).1⟩
 
 /-- GEO-014: Delno: središče očrtane krožnice; ostala središča ločeno. -/
 theorem geo_014 {V P : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] (t : Affine.Triangle ℝ P) : dist (t.points 0) t.circumcenter=t.circumradius ∧ dist (t.points 1) t.circumcenter=t.circumradius ∧ dist (t.points 2) t.circumcenter=t.circumradius ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 1) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 1) (t.points 2) ∧ t.circumcenter ∈ AffineSubspace.perpBisector (t.points 0) (t.points 2) := Evklid.Lekcije.MAT_OS_7.ZnacilneTockeTrikotnika.ocrtana t

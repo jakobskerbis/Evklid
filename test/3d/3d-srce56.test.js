@@ -37,8 +37,8 @@ test("šiv med deloma enega telesa ni luknja, razmik in manjkajoč sosed sta", (
   assert.deepEqual(robovi([a, b], { celota: VSI.vse, prerez: brezPokrova }), [[4, 1], [0, 0]], "šteje najslabši pogled");
 });
 
-test("pregled šivov velja samo za srce in pozna oba pogleda iz srce.json", () => {
-  assert.deepEqual(Object.keys(ENO_TELO).sort(), ["srce-telefon.glb", "srce.glb"]);
+test("pregled šivov velja samo za srce, oko in možgane ter pozna oba pogleda iz srce.json", () => {
+  assert.deepEqual(Object.keys(ENO_TELO).sort(), ["mozgani-telefon.glb", "mozgani.glb", "oko-telefon.glb", "oko.glb", "srce-telefon.glb", "srce.glb"]); // oko: test/3d/3d-oko2.test.js, možgani: test/3d/3d-mozgani2.test.js
   for (const [pogled, skrita] of [["prerez", j.pogledi.prerez.skrijTkiva], ["celota", j.pogledi.celota.skrijTkiva]]) {
     const s = ENO_TELO["srce.glb"][pogled];
     assert.deepEqual(Object.keys(j.tkiva).filter((t) => !s.viden(t)).sort(), [...skrita].sort(), pogled);

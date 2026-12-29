@@ -91,11 +91,16 @@ export function chiGof(obs, exp = null, alpha = 0.05) {
   const k = obs.length;
   if (k < 2 || !obs.every((v) => Number.isFinite(v) && v >= 0)) return null;
   const tot = obs.reduce((s, v) => s + v, 0);
-  const e = exp && exp.length === k ? exp : obs.map(() => tot / k);
+  // pričakovane frekvence: prazno = enake; drugačno število vrednosti je napaka vnosa, ne »enake« (AUDIT-311)
+  if (exp && exp.length !== k) return null;
+  const e = exp ?? obs.map(() => tot / k);
   if (!e.every((v) => Number.isFinite(v) && v > 0)) return null;
+  // vsota pričakovanih ≠ vsota opaženih (»4 6« pri 40 60): test velja le za enaki vsoti, zato opozorilo
+  const se = e.reduce((s, v) => s + v, 0);
+  const vsota = Math.abs(se - tot) > 1e-9 * Math.max(1, tot) ? { opazene: tot, pricakovane: se } : null;
   const chi = obs.reduce((s, o, i) => s + sq(o - e[i]) / e[i], 0);
   const df = k - 1;
-  return res({ kind: "chi", stat: chi, df, p: 1 - chi2(df).cdf(chi), alpha, expected: e });
+  return res({ kind: "chi", stat: chi, df, p: chi2(df).sf(chi), alpha, expected: e, ...(vsota ? { vsota } : {}) });
 }
 
 /** χ² neodvisnost; tab: vrstice × stolpci opaženih frekvenc. */
@@ -111,7 +116,7 @@ export function chiIndep(tab, alpha = 0.05) {
   let chi = 0;
   for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) chi += sq(tab[i][j] - expected[i][j]) / expected[i][j];
   const df = (r - 1) * (c - 1);
-  return res({ kind: "chi", stat: chi, df, p: 1 - chi2(df).cdf(chi), alpha, expected });
+  return res({ kind: "chi", stat: chi, df, p: chi2(df).sf(chi), alpha, expected });
 }
 
 /** T-test za naklon regresije (H0: β = 0), kot LinRegTTest. */
@@ -200,8 +205,10 @@ export function fTest2(a, b, alt = "ne", alpha = 0.05) {
   const F = sq(a.s) / sq(b.s);
   const d1 = a.n - 1;
   const d2 = b.n - 1;
-  const lo = fDist(d1, d2).cdf(F); // P(F' ≤ F)
-  const p = alt === "lt" ? lo : alt === "gt" ? 1 - lo : Math.min(1, 2 * Math.min(lo, 1 - lo));
+  const D = fDist(d1, d2);
+  const lo = D.cdf(F); // P(F' ≤ F)
+  const up = D.sf(F); // P(F' > F) neposredno, ne 1 − lo: 2,6·10⁻²⁰ ni 0 (AUDIT-301)
+  const p = alt === "lt" ? lo : alt === "gt" ? up : Math.min(1, 2 * Math.min(lo, up));
   return res({ kind: "F", stat: F, df1: d1, df2: d2, p, alt, alpha, est: F });
 }
 
@@ -225,7 +232,7 @@ export function anova(groups, alpha = 0.05) {
   const msw = ssw / dfw;
   if (!(msw > 0)) return null; // vse skupine brez raztrosa: F ni definiran
   const F = msb / msw;
-  return res({ kind: "F", stat: F, df1: dfb, df2: dfw, p: 1 - fDist(dfb, dfw).cdf(F), alpha, factor: { df: dfb, ss: ssb, ms: msb }, error: { df: dfw, ss: ssw, ms: msw }, sxp: Math.sqrt(msw), means, n: g.map((x) => x.length) });
+  return res({ kind: "F", stat: F, df1: dfb, df2: dfw, p: fDist(dfb, dfw).sf(F), alpha, factor: { df: dfb, ss: ssb, ms: msb }, error: { df: dfw, ss: ssw, ms: msw }, sxp: Math.sqrt(msw), means, n: g.map((x) => x.length) });
 }
 
 // ---------- TVM (finančni reševalnik kot TI-84) ----------
@@ -350,10 +357,24 @@ export function npv(rate, flows) {
   return flows.reduce((s, c, j) => s + c / (1 + r) ** j, 0);
 }
 
-/** Notranja stopnja donosa v % (ničla NPV, najbližja 0 %), ali null, če je ni (npr. tokovi istega predznaka). */
+/**
+ * Notranja stopnja donosa v % (ničla NPV, najbližja 0 %), ali null, če je ni (npr. tokovi istega predznaka).
+ * NPV je polinom v v = 1/(1 + r): realne ničle za v > 0 poiščemo prek ničel odvodov (med zaporednima
+ * ekstremoma je polinom monoton), zato ne zgrešimo ničel 0,1 % narazen ali pod −99,9 % (AUDIT-301; prej mreža 0,25 %).
+ */
 export function irr(flows) {
   if (!flows?.length || flows.length < 2 || !flows.every(Number.isFinite)) return null;
   if (!flows.some((c) => c > 0) || !flows.some((c) => c < 0)) return null;
+  // dolgi tokovi (več kot 100 obdobij): rekurzija po odvodih bi bila počasna, zato prejšnja mreža
+  if (flows.length > 101) return irrMreza(flows);
+  const vs = nicleVecclena(flows, 1e-9, 1e9); // v ∈ [10⁻⁹; 10⁹]: r od −99,9999999 % do 10¹¹ %
+  if (!vs.length) return null;
+  const rs = vs.map((v) => 100 * (1 / v - 1));
+  return rs.reduce((a, r) => (Math.abs(r) < Math.abs(a) ? r : a));
+}
+
+// prejšnji način (mreža 0,25 %, nato 2 %) za tokove z več kot 100 obdobji
+function irrMreza(flows) {
   const f = (r) => flows.reduce((s, c, j) => s + c / (1 + r) ** j, 0);
   let br = null;
   for (const dir of [1, -1]) {
@@ -385,6 +406,35 @@ export function irr(flows) {
     }
   }
   return 100 * ((lo + hi) / 2);
+}
+
+// realne ničle polinoma Σ c_j·v^j na [a, b]: rekurzivno prek ničel odvoda; dotik (dvojna ničla) šteje, ko je
+// vrednost v ekstremu na ravni zaokroževanja
+function nicleVecclena(c0, a, b) {
+  const big = Math.max(...c0.map(Math.abs));
+  if (!(big > 0) || c0.length <= 1) return [];
+  const c = c0.map((cj) => cj / big); // odvodi rastejo kot n!: normiramo (ničle se ne spremenijo)
+  const p = (v) => c.reduceRight((s, cj) => s * v + cj, 0);
+  const mera = (v) => c.reduceRight((s, cj) => s * Math.abs(v) + Math.abs(cj), 0);
+  const crit = c.length > 2 ? nicleVecclena(c.slice(1).map((cj, j) => (j + 1) * cj), a, b) : [];
+  const pts = [a, ...crit, b];
+  const out = [];
+  for (const x of crit) if (Number.isFinite(mera(x)) && Math.abs(p(x)) <= 1e-12 * mera(x)) out.push(x);
+  for (let i = 1; i < pts.length; i++) {
+    let lo = pts[i - 1];
+    let hi = pts[i];
+    let flo = p(lo);
+    const fhi = p(hi);
+    if (!(flo * fhi < 0) || !Number.isFinite(flo) && !Number.isFinite(fhi)) continue;
+    for (let it = 0; it < 200 && hi - lo > 1e-16 * hi; it++) {
+      const mid = (lo + hi) / 2;
+      const fm = p(mid);
+      if (flo * fm <= 0) hi = mid;
+      else [lo, flo] = [mid, fm];
+    }
+    out.push((lo + hi) / 2);
+  }
+  return out.sort((x, y) => x - y);
 }
 
 /**

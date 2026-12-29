@@ -22,7 +22,7 @@ Taka števila srečuješ pogosto. Kvadratna nalepka za telefon s ploščino $2\,
 *Hitra preizkušnja:* je $0{,}121212\ldots$ iracionalno? (Ne, vzorec $12$ se ponavlja, zato je periodično.)
 
 :::premisli
-Na zaslonu telefona sta $\dfrac{1}{7} = 0{,}1428571429$ in $\sqrt{2} = 1{,}414213562$ skoraj enako dolga. Zakaj je prvo število racionalno, drugo pa ne?
+Na zaslonu telefona sta zapisa $\dfrac{1}{7} \approx 0{,}1428571429$ in $\sqrt{2} \approx 1{,}414213562$ skoraj enako dolga. Zakaj je prvo število racionalno, drugo pa ne?
 ---
 Pri $\dfrac{1}{7}$ se skupina števk $142857$ ponavlja v nedogled; zaslon je zapis le zaokrožil. Pri $\sqrt{2}$ se tudi za zaslonom noben vzorec ne ponavlja. O vrsti števila ne odloča dolžina zapisa na zaslonu, ampak to, ali je zapis periodičen.
 :::
@@ -135,7 +135,7 @@ $a = \sqrt{S}$
 **Rešitev:**
 
 1. Stranica kvadrata je koren ploščine: $a = \sqrt{10}\,\text{cm}$. Ker $10$ ni popolni kvadrat, je to iracionalno število.
-2. Približek: $3{,}16^2 = 9{,}9856$ in $3{,}17^2 = 10{,}0489$, torej $\sqrt{10} \approx 3{,}162$.
+2. Približek: $3{,}16^2 = 9{,}9856$ in $3{,}17^2 = 10{,}0489$, torej je $3{,}16 < \sqrt{10} < 3{,}17$; natančneje $\sqrt{10} \approx 3{,}162$.
 3. Ugibanja zapišemo z decimalkami: $3{,}1$; $\pi \approx 3{,}1416$; $\dfrac{22}{7} = 3{,}142857\ldots$
 4. Po velikosti: $3{,}1 < \pi < \dfrac{22}{7} < \sqrt{10}$.
 5. Najbližje $\sqrt{10}$ je največje ugibanje, $\dfrac{22}{7}$: razlika je le približno $0{,}02\,\text{cm}$.

@@ -808,6 +808,10 @@ def solve_system(eqs, vs, claim_text, names):
     claimed_param = any(val.free_symbols for pt in exact for val in pt.values())
     if param:
         if claimed_param and not approx:
+            if any(_omejen_parameter(g, vs, names) for g in groups):
+                # x = t²/t ali x = e^(ln t): SymPy zapis okrajša v x = t, parameter pa ni definiran pri t = 0 oz. t ≤ 0, zato
+                # trditev izpusti točke (ponovni pregled ChatGPT 24. 12.); pokritosti ne dokažemo
+                raise Unsure("parameter ni definiran za vsa realna števila")
             return _pokritost_vej(sols, exact, vs, eqs)
         return False, "sistem ima neskončno rešitev"
     if claimed_param:
@@ -834,6 +838,31 @@ def solve_system(eqs, vs, claim_text, names):
         if not any(all(is_zero(s[v] - pt[v]) for v in vs) for pt in exact) and not any(close(s, pt, tol) for pt, tol in approx):
             return False, f"manjka rešitev {', '.join(f'{v}={sp.sstr(s[v])}' for v in vs)}"
     return True, ""
+
+
+def _omejen_parameter(text, vs, names):
+    """Ali je kaka vrednost v neokrajšanem zapisu rešitve odvisna od parametra drugače kot polinom (deljenje s parametrom,
+    logaritem, koren, eˣ, kotna funkcija): taka družina morda ne pokrije vseh vrednosti parametra."""
+    vset = {str(v) for v in vs}
+    for p in split_top(re.sub(r"^\((.*)\)$", r"\1", text.strip()), ",;"):
+        if "=" not in p:
+            continue
+        try:
+            u = parse(p.split("=", 1)[1], names, evaluate=False)
+        except Exception:
+            return True
+        par = {s for s in u.free_symbols if str(s) not in vset}
+        if not par:
+            continue
+        for n in sp.preorder_traversal(u):
+            if not (n.free_symbols & par):
+                continue
+            if isinstance(n, sp.Pow):
+                if n.exp.free_symbols & par or not (n.exp.is_Integer and n.exp >= 0):
+                    return True
+            elif not isinstance(n, (sp.Add, sp.Mul, sp.Symbol)):
+                return True
+    return False
 
 
 def _parametri(pt, vset):
@@ -1039,6 +1068,24 @@ def op_int(f, var, *rest):
             oslabi("numeric")
             val = sp.Integral(fe, (x, a, b)).evalf(30)
         c = clean(rest[2])
+        if val.is_number and val.is_extended_real is not True and _lihi_koren(fe, x) and not fe.has(sp.I) and not _ima_i(rest[2]) and _nerealno(val):
+            # ∫₋₁¹ 1/∛x² dx: SymPy vzame glavno kompleksno vejo ∛x (3 − 3·(−1)^(1/3)), v šoli je ∛(−1) = −1 in
+            # integral je 6 (ponovni pregled ChatGPT 24. 12.): integral z realnim lihim korenom, sicer brez sodbe.
+            # Trditev beremo v ℝ enako (3 − 3·(−1)^(1/3) = 6, AUDIT-209).
+            val = _realni_integral(fe, x, a, b)
+            if val not in (sp.oo, -sp.oo) and not re.match(r"^\s*(ne obstaja|ne konvergira|divergira|divergentn\w*|does not exist|diverges|dne|none)\s*$", clean(rest[2]), re.I):
+                try:
+                    t0 = parse(rest[2], tocno=True)
+                    tr = realno(rest[2], t0)
+                except NiVR:
+                    return False, f"integral je {sp.sstr(val)}"
+                if tr in (sp.oo, -sp.oo, sp.zoo):
+                    return False, f"integral je {sp.sstr(val)}"
+                # zaokrožena decimalka (-0.99017) ostane pri same_value; realni koren v trditvi primerjamo točno
+                ok = is_zero(val - tr) if tr is not t0 else same_value(val, rest[2])
+                if ok is None:
+                    raise Unsure("vrednosti ne znam primerjati")
+                return ok, "" if ok else f"integral je {sp.sstr(val)} ≈ {float(sp.N(val)):.6g}"
         neskoncno = val in (sp.oo, -sp.oo, sp.zoo) or val is sp.nan
         if not neskoncno and (val.has(sp.oo, -sp.oo, sp.zoo, sp.nan) or val.has(sp.AccumBounds)):
             raise Unsure("SymPy vrne ∞ + iπ ali AccumBounds")  # kot prej: brez sodbe (pregled)
@@ -1055,6 +1102,55 @@ def op_int(f, var, *rest):
             raise Unsure("vrednosti ne znam primerjati")
         return ok, "" if ok else f"integral je {sp.sstr(val)}" + (f" ≈ {float(sp.N(val)):.6g}" if val.is_number and val.is_extended_real else "")
     raise Unsure("integral: f | x | F  ali  f | x | a | b | vrednost")
+
+
+def _realni_integral(fe, x, a, b):
+    """Določeni integral, v katerem je x^(p/q) z lihim q realni koren (∛(−8) = −2): sign(b)^p·|b|^(p/q). Simbolni izid
+    mora potrditi številski integral (mpmath, razdeljen v ničlah osnov); sicer Unsure. Sodba je »numeric«."""
+    def realna(p):
+        if p.base.has(x) and p.exp.is_Rational and not p.exp.is_integer and p.exp.q % 2 == 1:
+            return sp.sign(p.base) ** p.exp.p * sp.Abs(p.base) ** p.exp
+        return p
+    g = fe.replace(lambda n: isinstance(n, sp.Pow), realna)
+    try:
+        v = sp.integrate(g, (x, a, b))
+    except Unsure:
+        raise
+    except Exception:
+        raise Unsure("integrala z realnim korenom ne znam")
+    if v.has(sp.Integral) or not v.is_number:
+        raise Unsure("integrala z realnim korenom ne znam")
+    oslabi("numeric")
+    if v in (sp.oo, -sp.oo):
+        return v
+    if v.is_extended_real is not True or not (a.is_finite and b.is_finite):
+        raise Unsure("integral z realnim korenom ni potrjen")
+    try:
+        import mpmath
+        tocke = sorted({float(r) for p in fe.atoms(sp.Pow) if p.base.has(x) for r in sp.solve(p.base, x)
+                        if r.is_real and a < r < b})
+        n = mpmath.quad(sp.lambdify(x, g, "mpmath"), [float(a), *tocke, float(b)])
+        ok = abs(complex(n).imag) < 1e-9 and abs(float(complex(n).real) - float(v)) <= 1e-5 * max(1.0, abs(float(v)))
+    except Unsure:
+        raise
+    except Exception:
+        ok = False
+    if not ok:
+        raise Unsure("integral z realnim korenom ni potrjen številsko")
+    return v
+
+
+def _nerealno(val):
+    """Ali ima številska vrednost neničelni imaginarni del (SymPy pri x^(1/5) na [−8, −1] is_extended_real ne ve)."""
+    try:
+        return abs(complex(sp.N(val, 30)).imag) > 1e-20
+    except Exception:
+        return False
+
+
+def _lihi_koren(e, x):
+    """Ali ima izraz potenco z x v osnovi in ulomljenim eksponentom z lihim imenovalcem (∛x, x^(2/3))?"""
+    return any(p.base.has(x) and p.exp.is_Rational and not p.exp.is_integer and p.exp.q % 2 == 1 for p in e.atoms(sp.Pow))
 
 
 def op_limit(f, var, point, claimed):

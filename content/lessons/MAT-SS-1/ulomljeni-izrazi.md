@@ -128,7 +128,7 @@ $\dfrac{A}{C} - \dfrac{B}{C} = \dfrac{A - B}{C}$; skupni imenovalec je najmanjš
 2. Skupni imenovalec je $(x-3)(x+3)$. Prvi ulomek ostane, drugega razširimo z $x-3$: $\dfrac{2}{x+3} = \dfrac{2(x-3)}{(x-3)(x+3)}$.
 3. Odštejemo, drugi števec je v oklepaju: $\dfrac{x - 2(x-3)}{(x-3)(x+3)}$.
 4. Števec: $x - 2(x-3) = x - 2x + 6 = 6 - x$.
-5. Rezultata $\dfrac{6-x}{(x-3)(x+3)}$ ni mogoče krajšati, ker števec $6 - x$ ni enak nobenemu od faktorjev imenovalca (niti njegovemu nasprotnemu).
+5. Rezultata $\dfrac{6-x}{(x-3)(x+3)}$ ni mogoče krajšati, ker števec $6 - x$ ni večkratnik nobenega od faktorjev imenovalca.
 6. Preizkus pri $x = 1$: $\dfrac{1}{1-9} - \dfrac{2}{4} = -\dfrac{1}{8} - \dfrac{4}{8} = -\dfrac{5}{8}$ in $\dfrac{6-1}{(1-3)(1+3)} = \dfrac{5}{-8} = -\dfrac{5}{8}$.
 7. Odgovor: izraz je enak $\dfrac{6-x}{(x-3)(x+3)}$ za $x \neq 3$ in $x \neq -3$.
 
@@ -319,7 +319,7 @@ Zidaka $x+3$ stojita eden nad drugim, zato ju odstraniš. Ostaneta $x-3$ zgoraj 
 | $2$ | $\dfrac{-4}{-5} = \dfrac{4}{5}$ | $\dfrac{4}{5}$ |
 | $3$ | $\dfrac{0}{0}$, ni definiran | $\dfrac{5}{6}$ |
 
-Vrednosti se ujemajo povsod, razen pri $x = 3$, kjer prvotni izraz ni definiran.
+Vrednosti se ujemajo povsod, kjer sta oba izraza definirana. Pri $x = 3$ prvotni izraz ni definiran, okrajšani pa je; pri $x = -3$ ni definiran nobeden.
 
 **Zakaj krajšanje deluje.** Ker je $\dfrac{C}{C} = 1$ za $C \neq 0$, velja $\dfrac{A \cdot C}{B \cdot C} = \dfrac{A}{B} \cdot \dfrac{C}{C} = \dfrac{A}{B} \cdot 1 = \dfrac{A}{B}$. Razširjanje je enak korak v nasprotni smeri: ulomek pomnožimo z $\dfrac{C}{C}$, kar vrednosti ne spremeni.
 

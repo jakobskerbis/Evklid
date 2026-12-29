@@ -1,410 +1,481 @@
 {
  "organ": "oko",
- "vir": "Zrklo HuBMAP HRA (CC BY 4.0), vidni živec, kitni obroč in škripec Z-Anatomy (CC BY-SA 4.0), očesne mišice lastna geometrija Evklid po poteh mišic Z-Anatomy (scripts/atlas/oko_misice.py), fotografska tekstura šarenice in beločnice »Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0), levo oko; izvoz scripts/atlas/izvozi-organe.py; vidni živec v očnici je naša cev (3,5 mm) od papile do vrha očnice, scripts/atlas/oko-dodelava.mjs",
+ "vir": "Lastna gradnja (scripts/atlas/oko2): eno telo iz predznačenih razdalj po merah iz strokovne literature (samo dejstva) – zrklo Bekerman in sod. 2014 (J Ophthalmol), roženica in leča Atchison & Smith 2000 (Le Grandovo oko), debelina beločnice Vurgese in sod. 2012 (PLoS ONE), žilnica in mrežnica iz OCT (Margolis & Spaide 2009; Chan in sod. 2006), narastišča premih mišic po Tillauxovi spirali (Apt 1980), mišice, kitni obroč, škripec in ovojnice vidnega živca po Gray's Anatomy (42. izd.) in Hayreh (vidni živec); fotografska tekstura šarenice »Realistic Human Eye« (Alexander Antipov, Sketchfab, CC BY 4.0); levo oko",
  "tkiva": {
   "beločnica": {
-   "barva": "#f2ede6",
-   "hrap": 0.32,
-   "lak": 0.4,
-   "lakHrap": 0.3,
-   "sijaj": 0.3,
-   "sijajBarva": "#fff1e6",
-   "rob": 0.16,
-   "robBarva": "#ffd9cf",
-   "ao": 0.85,
-   "zrno": 0.03,
-   "f": 120,
-   "relief": 0.2,
-   "lise": 0.22,
-   "liseBarva": "#e4e9f4",
-   "rez": "#f4f0ea",
-   "senca": 0.3,
-   "sencaBarva": "#b98a80",
-   "detajl": true,
-   "zile": 0.7,
-   "zileBarva": "#c4685e",
-   "zileBarva2": "#a8464c",
-   "zileSirina": 0.00005,
-   "zileF": 16,
-   "zileMaska": 9,
-   "lise2": 0.18,
-   "lise2Barva": "#f6e6d6",
-   "lise2F": 5,
-   "foto": {
-    "slika": "oko-foto.webp",
-    "nacin": "krogla",
-    "sredisce": [
-     0.0086,
-     -0.00114,
-     0.01487
-    ],
-    "os": [
-     0.0666,
-     0.0539,
-     0.9963
-    ],
-    "kot0": 0.51,
-    "kot1": 1.3,
-    "uv0": 0.2,
-    "uv1": 0.45,
-    "pojenja": 0.3,
-    "uvSredisce": [
-     0.4989,
-     0.5036
-    ],
-    "moc": 1
-   }
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "roženica": {
    "barva": "#f4fbff",
-   "hrap": 0.02,
-   "lak": 0.7,
-   "lakHrap": 0.02,
-   "prosojnost": 0.04,
-   "fresnel": 0.4,
-   "rob": 0,
-   "ao": 0.2,
+   "tekstura": false,
+   "hrap": 0.06,
+   "lak": 0.5,
+   "lakHrap": 0.04,
+   "prosojnost": 0.012,
+   "fresnel": 0.22,
+   "spekular": 0.5,
+   "zrcalo": true,
+   "rob": 0.3,
+   "robBarva": "#8fbdd6",
+   "ao": 0,
    "zrno": 0,
    "relief": 0,
-   "spekular": 0.5,
-   "tekstura": false,
-   "limbus": {
-    "barva": "#8d8a88",
-    "barva2": "#e9e4dc",
-    "moc": 0.22,
-    "sredisce": [
-     0.0086,
-     -0.00114,
-     0.01487
-    ],
-    "os": [
-     0.0666,
-     0.0539,
-     0.9963
-    ],
-    "r0": 0.005,
-    "r1": 0.0061
-   },
-   "zrcalo": true,
    "ucnaProsojnost": 1,
    "ucnaRob": [
     0.06,
     0.85
-   ]
+   ],
+   "limbus": {
+    "barva": "#a9aeae",
+    "barva2": "#e6e1da",
+    "moc": 0.95,
+    "sredisce": [
+     0,
+     0,
+     0.0051
+    ],
+    "os": [
+     0,
+     0,
+     1
+    ],
+    "r0": 0.0053,
+    "r1": 0.0058
+   },
+   "normala": 0,
+   "naRezu": true
+  },
+  "zakotje": {
+   "barva": "#8d8174",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "spekular": 0.3,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "podloga": {
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "zamik": 2,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "stik": {
+   "barva": "#d9d2c8",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "roženica-n": {
+   "barva": "#f4fbff",
+   "tekstura": false,
+   "hrap": 1,
+   "lak": 0,
+   "prosojnost": 0.004,
+   "spekular": 0,
+   "rob": 0,
+   "ao": 0,
+   "zrno": 0,
+   "relief": 0,
+   "normala": 0,
+   "naRezu": true
   },
   "šarenica": {
    "barva": "#6f4a2c",
-   "hrap": 0.45,
-   "lak": 0.5,
-   "lakHrap": 0.2,
-   "sijaj": 0.3,
-   "sijajBarva": "#d8a46a",
-   "rob": 0.1,
-   "robBarva": "#b9844f",
-   "ao": 0.6,
-   "zrno": 0.12,
-   "f": 260,
-   "relief": 0.7,
-   "lise": 0.2,
-   "liseBarva": "#b98a4e",
-   "rez": "#4a2c1c",
-   "aoExp": 1.2,
-   "sarenica": {
-    "sredisce": [
-     0.00953,
-     -0.00096,
-     0.02568
-    ],
-    "os": [
-     0.0009,
-     0,
-     0.01
-    ],
-    "polmer": 0.0062,
-    "vlakna": 110
-   },
-   "tekstura": false,
+   "lak": 0.0,
+   "spekular": 0.18,
    "ucnaGladko": true,
-   "foto": {
-    "slika": "oko-foto.webp",
-    "nacin": "disk",
-    "sredisce": [
-     0.00953,
-     -0.00096,
-     0.02568
-    ],
-    "os": [
-     0.0666,
-     0.0539,
-     0.9963
-    ],
-    "polmer": 0.0062,
-    "uvPolmer": 0.195,
-    "uvSredisce": [
-     0.4989,
-     0.5036
-    ],
-    "moc": 0.9
-   }
-  },
-  "leča": {
-   "barva": "#efdcae",
-   "hrap": 0.06,
-   "lak": 0.6,
-   "lakHrap": 0.05,
-   "prosojnost": 0.6,
-   "fresnel": 0.4,
-   "rob": 0.25,
-   "robBarva": "#fff0c8",
-   "ao": 0.5,
-   "zrno": 0,
-   "relief": 0,
-   "globina": true,
-   "tekstura": false,
-   "rez": "#ecd9a2",
-   "brezReza": true
-  },
-  "mrežnica": {
-   "barva": "#d9835e",
-   "hrap": 0.9,
-   "lak": 0,
-   "lakHrap": 0.2,
    "sijaj": 0,
-   "sijajBarva": "#ffc2a0",
-   "rob": 0.05,
-   "robBarva": "#ff9d7a",
-   "ao": 0,
-   "zrno": 0.05,
-   "f": 200,
-   "relief": 0.3,
-   "rez": "#eaa79b",
-   "aoExp": 2,
-   "spekular": 0,
-   "aoOkolje": 0,
-   "mreznicaZile": {
-    "disk": [
-     0.00607,
-     0.0011,
-     0.0046
-    ],
-    "sredisce": [
-     0.00863,
-     -0.00096,
-     0.01568
-    ],
-    "fovea": [
-     0.0068,
-     -0.00344,
-     0.00461
-    ],
-    "zil": 8,
-    "pegaBarva": "#7c2f1c"
-   },
-   "zile": 0.75,
-   "zileSirina": 0.00009,
-   "zileBarva": "#a8261f",
-   "zileBarva2": "#6a1216",
-   "tekstura": false
-  },
-  "steklovina": {
-   "barva": "#d6e9f0",
-   "hrap": 0.08,
-   "lak": 0.2,
-   "lakHrap": 0.05,
-   "prosojnost": 0.08,
-   "fresnel": 0.2,
-   "rob": 0.05,
-   "ao": 0.3,
-   "zrno": 0,
-   "relief": 0,
-   "tekstura": false
-  },
-  "žilnica": {
-   "barva": "#6a2a26",
-   "hrap": 0.45,
-   "lak": 0.4,
-   "lakHrap": 0.25,
-   "sijaj": 0.3,
-   "sijajBarva": "#b4544a",
-   "rob": 0.12,
-   "robBarva": "#a8443a",
-   "ao": 0.8,
-   "zrno": 0.1,
-   "f": 220,
-   "relief": 0.3,
-   "rez": "#3a1712",
-   "aoExp": 1.4
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "ciliarnik": {
-   "barva": "#5c2b25",
-   "hrap": 0.45,
-   "lak": 0.4,
-   "lakHrap": 0.25,
-   "rob": 0.1,
-   "ao": 0.8,
-   "zrno": 0.1,
-   "f": 200,
-   "rez": "#4b231e"
+   "barva": "#4b2a1c",
+   "lak": 0.0,
+   "spekular": 0.25,
+   "sijaj": 0,
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
-  "vlakna": {
-   "barva": "#efe6d6",
-   "hrap": 0.3,
-   "lak": 0.5,
-   "rob": 0.1,
-   "ao": 0.6,
-   "zrno": 0.05,
-   "dvostransko": true
-  },
-  "živec": {
-   "barva": "#e9ddca",
-   "hrap": 0.38,
-   "lak": 0.35,
-   "lakHrap": 0.35,
-   "sijaj": 0.35,
-   "sijajBarva": "#fff3e2",
-   "rob": 0.15,
-   "robBarva": "#f1e2c8",
-   "ao": 0.8,
-   "zrno": 0.05,
-   "f": 140,
-   "relief": 0.3,
-   "rez": "#e6cf91",
-   "detajl": true,
-   "konec": {
-    "sredisce": [
-     -0.0055,
-     0.00672,
-     -0.01525
-    ],
-    "os": [
-     -0.7436,
-     0.2851,
-     -0.6048
-    ],
-    "polmer": 0.0012
-   },
-   "tekstura": false,
-   "zile": 0.5,
-   "zileBarva": "#b85a4c",
-   "zileBarva2": "#8f3a42",
-   "zileSirina": 0.00006,
-   "rezSnopi": {
-    "os": [
-     -0.233,
-     0.2061,
-     -0.9504
-    ],
-    "sirina": 0.00035,
-    "moc": 0.18,
-    "crte": [
-     {
-      "a": [
-       0.0067,
-       0.00036,
-       0.005
-      ],
-      "b": [
-       0.00442,
-       0.00238,
-       -0.00431
-      ],
-      "polmer": 0.0001,
-      "barva": "#9b2a22",
-      "moc": 0.9
-     },
-     {
-      "a": [
-       0.00656,
-       0.00058,
-       0.00508
-      ],
-      "b": [
-       0.00428,
-       0.0026,
-       -0.00423
-      ],
-      "polmer": 0.00012,
-      "barva": "#5c1f2c",
-      "moc": 0.9
-     },
-     {
-      "a": [
-       0.00582,
-       0.00158,
-       0.00429
-      ],
-      "b": [
-       0.00693,
-       -0.00019,
-       0.00363
-      ],
-      "polmer": 0.00011,
-      "barva": "#f3eee4",
-      "moc": 0.75
-     }
-    ]
-   },
-   "rezZamik": -6
-  },
-  "kita": {
-   "barva": "#ece7dc",
-   "hrap": 0.34,
-   "lak": 0.45,
-   "sijaj": 0.6,
-   "sijajBarva": "#ffffff",
-   "rob": 0.12,
-   "ao": 0.8,
-   "zrno": 0.05,
-   "f": 160,
-   "rez": "#ddd5c4"
-  },
-  "mišica": {
-   "barva": "#b4433b",
-   "hrap": 0.42,
-   "lak": 0.4,
-   "lakHrap": 0.25,
-   "sijaj": 0.7,
-   "sijajBarva": "#ff9c8c",
-   "rob": 0.18,
-   "robBarva": "#ff8072",
-   "ao": 0.85,
-   "zrno": 0.12,
-   "f": 140,
-   "relief": 0.6,
-   "rez": "#a0372f",
-   "senca": 0.15,
-   "sencaBarva": "#5a1a16",
-   "detajl": true,
-   "aoTekstura": 0.4,
-   "kita": {
-    "barva": "#f2ede6",
-    "hrap": 0.32,
-    "lak": 1,
-    "rob": 0.16,
-    "robBarva": "#ffd9cf",
-    "meja": [
-     0.38,
-     0.6
-    ],
-    "svetlost": 0.6,
-    "aoMoc": 1
-   }
+  "mrežnica": {
+   "barva": "#cc5832",
+   "lak": 0.0,
+   "spekular": 0.2,
+   "sijaj": 0,
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
   },
   "papila": {
    "barva": "#f0d3a4",
-   "hrap": 0.7,
+   "lak": 0.25,
+   "lakHrap": 0.6,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "živec": {
+   "barva": "#e6dccb",
+   "lak": 0.3,
+   "lakHrap": 0.6,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "mišica": {
+   "barva": "#a8443a",
+   "lak": 0.1,
+   "lakHrap": 0.8,
+   "spekular": 0.42,
+   "robBarva": "#ff8a7a",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "konec": {
+   "barva": "#e9dfc8",
+   "lak": 0.1,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
+   "rob": 0.0,
+   "aoPbr": 0.0,
+   "aoTekstura": 0.6,
+   "naRezu": true
+  },
+  "leča": {
+   "barva": "#f3e4b6",
+   "tekstura": false,
+   "hrap": 0.3,
    "spekular": 0.3,
-   "lak": 0,
-   "sijaj": 0,
+   "lak": 0.4,
+   "lakHrap": 0.1,
+   "prosojnost": 0.42,
+   "fresnel": 0.15,
    "rob": 0.03,
+   "robBarva": "#fff0c8",
+   "ao": 0.3,
+   "zrno": 0,
+   "relief": 0,
+   "globina": true,
+   "normala": 0,
+   "naRezu": true
+  },
+  "steklovina": {
+   "barva": "#cfe3ea",
+   "tekstura": false,
+   "hrap": 1,
+   "lak": 0,
+   "spekular": 0,
+   "prosojnost": 0.03,
+   "fresnel": 0.05,
+   "rob": 0,
    "ao": 0,
-   "aoOkolje": 0,
-   "zrno": 0.04,
-   "f": 200,
-   "relief": 0.1,
-   "rez": "#e9cfa4",
-   "mapa": false,
-   "aoTekstura": 0
+   "zrno": 0,
+   "relief": 0,
+   "globina": true,
+   "normala": 0,
+   "naRezu": true
+  },
+  "vlakna": {
+   "barva": "#efe9dc",
+   "tekstura": false,
+   "hrap": 0.5,
+   "lak": 0.1,
+   "prosojnost": 0.6,
+   "rob": 0.05,
+   "ao": 0.3,
+   "zrno": 0,
+   "normala": 0,
+   "naRezu": true
+  },
+  "rez": {
+   "barva": "#e9e2d6",
+   "lak": 0.08,
+   "lakHrap": 0.6,
+   "sijaj": 0.03,
+   "rob": 0.0,
+   "aoPbr": 0.0,
+   "aoTekstura": 0.0,
+   "naRezu": true
+  },
+  "rez-prozorno": {
+   "barva": "#e6ecea",
+   "lak": 0.05,
+   "lakHrap": 0.5,
+   "spekular": 0.3,
+   "sijaj": 0,
+   "rob": 0,
+   "prosojnost": 0.62,
+   "ucnaProsojnost": 1,
+   "globina": true,
+   "aoPbr": 0,
+   "aoTekstura": 0,
+   "naRezu": true
+  },
+  "rez-steklovina": {
+   "barva": "#dcecf2",
+   "lak": 0,
+   "prosojnost": 0.03,
+   "ucnaProsojnost": 0.46,
+   "brezIzbire": true,
+   "spekular": 0.1,
+   "sijaj": 0,
+   "rob": 0,
+   "aoPbr": 0,
+   "aoTekstura": 0,
+   "naRezu": true
+  },
+  "beločnica-p": {
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "zakotje-p": {
+   "barva": "#8d8174",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "spekular": 0.3,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "podloga-p": {
+   "barva": "#efe9e1",
+   "lak": 0.3,
+   "lakHrap": 0.55,
+   "robBarva": "#ffe4da",
+   "zamik": 2,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "stik-p": {
+   "barva": "#d9d2c8",
+   "lak": 0.0,
+   "dvostransko": true,
+   "presevnost": 0,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "roženica-p": {
+   "barva": "#f4fbff",
+   "tekstura": false,
+   "hrap": 0.06,
+   "lak": 0.5,
+   "lakHrap": 0.04,
+   "prosojnost": 0.012,
+   "fresnel": 0.22,
+   "spekular": 0.5,
+   "zrcalo": true,
+   "rob": 0.3,
+   "robBarva": "#8fbdd6",
+   "ao": 0,
+   "zrno": 0,
+   "relief": 0,
+   "ucnaProsojnost": 1,
+   "ucnaRob": [
+    0.06,
+    0.85
+   ],
+   "limbus": {
+    "barva": "#a9aeae",
+    "barva2": "#e6e1da",
+    "moc": 0.95,
+    "sredisce": [
+     0,
+     0,
+     0.0051
+    ],
+    "os": [
+     0,
+     0,
+     1
+    ],
+    "r0": 0.0053,
+    "r1": 0.0058
+   },
+   "normala": 0,
+   "naRezu": true
+  },
+  "roženica-n-p": {
+   "barva": "#f4fbff",
+   "tekstura": false,
+   "hrap": 1,
+   "lak": 0,
+   "prosojnost": 0.004,
+   "spekular": 0,
+   "rob": 0,
+   "ao": 0,
+   "zrno": 0,
+   "relief": 0,
+   "normala": 0,
+   "naRezu": true
+  },
+  "šarenica-p": {
+   "barva": "#6f4a2c",
+   "lak": 0.0,
+   "spekular": 0.18,
+   "ucnaGladko": true,
+   "sijaj": 0,
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "ciliarnik-p": {
+   "barva": "#4b2a1c",
+   "lak": 0.0,
+   "spekular": 0.25,
+   "sijaj": 0,
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "mrežnica-p": {
+   "barva": "#cc5832",
+   "lak": 0.0,
+   "spekular": 0.2,
+   "sijaj": 0,
+   "rob": 0.0,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "papila-p": {
+   "barva": "#f0d3a4",
+   "lak": 0.25,
+   "lakHrap": 0.6,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "živec-p": {
+   "barva": "#e6dccb",
+   "lak": 0.3,
+   "lakHrap": 0.6,
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "mišica-p": {
+   "barva": "#a8443a",
+   "lak": 0.1,
+   "lakHrap": 0.8,
+   "spekular": 0.42,
+   "robBarva": "#ff8a7a",
+   "sijaj": 0.05,
+   "rob": 0.04,
+   "aoPbr": 0.45,
+   "aoTekstura": 0.85,
+   "naRezu": true
+  },
+  "konec-p": {
+   "barva": "#e9dfc8",
+   "lak": 0.1,
+   "lakHrap": 0.6,
+   "sijaj": 0.04,
+   "rob": 0.0,
+   "aoPbr": 0.0,
+   "aoTekstura": 0.6,
+   "naRezu": true
+  },
+  "leča-p": {
+   "barva": "#f3e4b6",
+   "tekstura": false,
+   "hrap": 0.3,
+   "spekular": 0.3,
+   "lak": 0.4,
+   "lakHrap": 0.1,
+   "prosojnost": 0.42,
+   "fresnel": 0.15,
+   "rob": 0.03,
+   "robBarva": "#fff0c8",
+   "ao": 0.3,
+   "zrno": 0,
+   "relief": 0,
+   "globina": true,
+   "normala": 0,
+   "naRezu": true
+  },
+  "steklovina-p": {
+   "barva": "#cfe3ea",
+   "tekstura": false,
+   "hrap": 1,
+   "lak": 0,
+   "spekular": 0,
+   "prosojnost": 0.03,
+   "fresnel": 0.05,
+   "rob": 0,
+   "ao": 0,
+   "zrno": 0,
+   "relief": 0,
+   "globina": true,
+   "normala": 0,
+   "naRezu": true
+  },
+  "vlakna-p": {
+   "barva": "#efe9dc",
+   "tekstura": false,
+   "hrap": 0.5,
+   "lak": 0.1,
+   "prosojnost": 0.6,
+   "rob": 0.05,
+   "ao": 0.3,
+   "zrno": 0,
+   "normala": 0,
+   "naRezu": true
   }
  },
  "deli": [
@@ -418,18 +489,26 @@
    "opis": "Čvrsta bela zunanja plast, ki varuje zrklo in mu daje obliko.",
    "opisStudij": "Debela 0,3 mm (za narastišči mišic) do 1 mm (zadaj); kolagen I v neurejenih snopih, zato je neprozorna. Zadaj lamina cribrosa, skozi katero izstopa vidni živec; spredaj preide v roženico na limbusu, tam Schlemmov kanal odvaja prekatno vodko.",
    "vozlisca": [
-    "sclera_L (HRA)"
+    "belocnica (beločnica)",
+    "belocnica (beločnica-p)",
+    "belocnica (podloga)",
+    "belocnica (podloga-p)",
+    "belocnica (rez)",
+    "belocnica (stik)",
+    "belocnica (stik-p)",
+    "belocnica (zakotje)",
+    "belocnica (zakotje-p)"
    ],
    "tocke": {
     "celota": [
-     0.01883,
-     0.00684,
-     0.02228
+     0.0063,
+     0.00515,
+     0.00859
     ],
     "prerez": [
-     0.00737,
-     -0.00113,
-     0.003
+     0.01067,
+     -0.00173,
+     -0.00402
     ]
    }
   },
@@ -442,18 +521,22 @@
    "opis": "Prozorno okence na sprednji strani očesa, ki najmočneje lomi svetlobo.",
    "opisStudij": "Pet plasti (epitel, Bowmanova plast, stroma, Descemetova membrana, endotel); debela okoli 0,55 mm v sredini, brez žil. Lomnost okoli 43 D od skupnih 60 D. Endotel črpa vodo iz strome in se ne obnavlja.",
    "vozlisca": [
-    "cornea_L (HRA)"
+    "rozenica (rez-prozorno)",
+    "rozenica (roženica)",
+    "rozenica (roženica-n)",
+    "rozenica (roženica-n-p)",
+    "rozenica (roženica-p)"
    ],
    "tocke": {
     "celota": [
-     0.00883,
-     -0.00096,
-     0.02978
+     0.0,
+     0.0,
+     0.0129
     ],
     "prerez": [
-     0.00985,
-     -0.00089,
-     0.02922
+     0.00344,
+     -0.00054,
+     0.01174
     ]
    }
   },
@@ -461,18 +544,25 @@
    "id": "sarenica",
    "ime": "Šarenica",
    "la": "Iris",
-   "barva": "#f2b84b",
+   "barva": "#c8702a",
    "opisOs": "Obarvani obroček v očesu. Zoži ali razširi zenico.",
    "opis": "Obarvan obroč z mišicami, ki zoži ali razširi zenico in tako uravna svetlobo.",
    "opisStudij": "M. sphincter pupillae (parasimpatik, n. III prek ganglion ciliare) zoži, m. dilatator pupillae (simpatik) razširi zenico, premer 2–8 mm. Barva je od melanina v sprednji stromi in zadnjem pigmentnem epitelu. Med njo in roženico je sprednji prekat.",
    "vozlisca": [
-    "iris_L (HRA)"
+    "sarenica (rez)",
+    "sarenica (šarenica)",
+    "sarenica (šarenica-p)"
    ],
    "tocke": {
     "celota": [
-     0.00483,
-     0.00284,
-     0.02648
+     0.0026,
+     0.0016,
+     0.00951
+    ],
+    "prerez": [
+     0.00332,
+     -0.00053,
+     0.00937
     ]
    }
   },
@@ -485,14 +575,17 @@
    "opis": "Prozorna in prožna; spreminja debelino, da vidimo ostro blizu in daleč.",
    "opisStudij": "Bikonveksna, okoli 9 × 4 mm, 15–20 D; kapsula, epitel in vlakna brez jeder. Akomodacija: krčenje m. ciliaris sprosti zonularna vlakna, leča se zaobli. S starostjo izgubi prožnost (presbiopija), zamotnitev je siva mrena (katarakta).",
    "vozlisca": [
-    "lens_L (HRA)",
-    "suspensory_ligament_of_lens_L (HRA)"
+    "leca (leča)",
+    "leca (leča-p)",
+    "leca (rez-prozorno)",
+    "leca (vlakna)",
+    "leca (vlakna-p)"
    ],
    "tocke": {
     "prerez": [
-     0.00899,
-     -0.00051,
-     0.02313
+     0.00117,
+     -0.00021,
+     0.00771
     ]
    }
   },
@@ -505,13 +598,15 @@
    "opis": "Prozoren žele, ki napolni notranjost zrkla in ohranja njegovo okroglo obliko.",
    "opisStudij": "Okoli 4 ml, 99 % vode s kolagenom II in hialuronsko kislino; pritrjena na vitreusni bazi in ob papili. Z leti se utekočini in odstopi (zadnji odstop steklovine, »mušice«), kar lahko natrga mrežnico.",
    "vozlisca": [
-    "vitreous_humor_L (HRA)"
+    "steklovina (rez-steklovina)",
+    "steklovina (steklovina)",
+    "steklovina (steklovina-p)"
    ],
    "tocke": {
     "prerez": [
-     0.00835,
-     -0.00103,
-     0.01333
+     0.00097,
+     -0.00022,
+     -0.002
     ]
    }
   },
@@ -525,14 +620,15 @@
    "opis": "Notranja plast s čutnicami (paličnicami in čepnicami), ki svetlobo spremenijo v živčne signale.",
    "opisStudij": "Deset plasti; okoli 120 milijonov paličnic in 6 milijonov čepnic; fovea centralis v makuli ima samo čepnice (najostrejši vid). Svetloba gre skozi vse plasti do čutnic, signal nazaj prek bipolarnih celic do ganglijskih, katerih aksoni tvorijo vidni živec (slepa pega).",
    "vozlisca": [
-    "ora_serrata_of_retina_L (HRA)",
-    "retina_L (HRA)"
+    "mreznica (mrežnica)",
+    "mreznica (mrežnica-p)",
+    "mreznica (rez)"
    ],
    "tocke": {
     "prerez": [
-     0.01398,
-     -0.00971,
-     0.01187
+     0.0047,
+     -0.00083,
+     -0.00877
     ]
    }
   },
@@ -545,15 +641,15 @@
    "opis": "Temna plast s krvnimi žilami, ki hrani mrežnico in vpija odvečno svetlobo.",
    "opisStudij": "Del srednje žilne ovojnice (uvee) s šarenico in ciliarnikom; choriocapillaris hrani zunanjo tretjino mrežnice (čutnice), ločuje ju Bruchova membrana. Ima enega največjih pretokov krvi na gram tkiva v telesu.",
    "vozlisca": [
-    "ciliary_body_L (HRA)",
-    "ciliary_processes_L (HRA)",
-    "optic_choroid_L (HRA)"
+    "zilnica (ciliarnik)",
+    "zilnica (ciliarnik-p)",
+    "zilnica (rez)"
    ],
    "tocke": {
     "prerez": [
-     0.00197,
-     0.00846,
-     0.01284
+     -0.00829,
+     0.00119,
+     -0.00678
     ]
    }
   },
@@ -565,15 +661,32 @@
    "opisOs": "Živec, ki pelje sliko iz očesa v možgane.",
    "opis": "Prenaša signale z mrežnice v možgane, kjer nastane slika.",
    "opisStudij": "Okoli 1,2 milijona aksonov ganglijskih celic; dolg okoli 5 cm, deli: intraokularni, orbitni, kanalni, intrakranialni. Obdan z možganskimi ovojnicami, zato se zvišan intrakranialni tlak vidi kot edem papile. Ni pravi periferni živec (mielin oligodendrocitov).",
+   "smer": [
+    1,
+    -0.45,
+    -0.75
+   ],
    "vozlisca": [
-    "Dural sheath (lastno)",
-    "Optic nerve (II).l"
+    "vidni-zivec (konec)",
+    "vidni-zivec (konec-p)",
+    "vidni-zivec (papila)",
+    "vidni-zivec (papila-p)",
+    "vidni-zivec (podloga)",
+    "vidni-zivec (podloga-p)",
+    "vidni-zivec (rez)",
+    "vidni-zivec (živec)",
+    "vidni-zivec (živec-p)"
    ],
    "tocke": {
     "celota": [
-     -0.00567,
-     0.00884,
-     -0.01172
+     -0.00343,
+     -0.00012,
+     -0.02258
+    ],
+    "prerez": [
+     -0.00524,
+     0.00064,
+     -0.02182
     ]
    }
   },
@@ -586,36 +699,26 @@
    "opis": "Šest mišic, ki vrtijo zrklo, da lahko pogledamo gor, dol in vstran.",
    "opisStudij": "Štiri preme (superior, inferior, medialis, lateralis) iz anulus tendineus communis, dve poševni. Oživčenje: LR6 SO4, ostale n. oculomotorius (III). M. obliquus superior gre prek trohleje: oko obrne navzdol in navzven ter ga zavrti navznoter (intorzija).",
    "vozlisca": [
-    "Common tendinous ring.l",
-    "Inferior oblique muscle.l",
-    "Inferior rectus muscle.l",
-    "Lateral rectus muscle.l",
-    "Medial rectus muscle.l",
-    "Superior oblique muscle.l",
-    "Superior rectus muscle.l",
-    "Trochlea of superior oblique muscle.l"
+    "misice (konec)",
+    "misice (konec-p)",
+    "misice (mišica)",
+    "misice (mišica-p)",
+    "misice (rez)"
    ],
    "tocke": {
     "celota": [
-     0.02183,
-     -0.00116,
-     0.01228
+     0.00886,
+     0.00069,
+     -0.01212
+    ],
+    "prerez": [
+     0.00738,
+     -0.00126,
+     -0.01136
     ]
    }
   }
  ],
- "prerez": {
-  "ravnine": [
-   {
-    "n": [
-     -0.8293,
-     -0.5525,
-     0.0835
-    ],
-    "d": 0.00534
-   }
-  ]
- },
  "pogledi": {
   "celota": {
    "pogled": [
@@ -627,95 +730,110 @@
     "rozenica",
     "sarenica",
     "belocnica",
-    "misice"
+    "misice",
+    "vidni-zivec"
    ],
-   "okvir": {
-    "sredisce": [
-     0.00863,
-     -0.00136,
-     0.01468
-    ],
-    "polmer": 1.2642,
-    "polmerTelefon": 1.201
-   },
    "skrijTkiva": [
+    "rez",
+    "rez-prozorno",
+    "rez-steklovina",
     "leča",
-    "mrežnica",
-    "papila",
-    "vlakna"
+    "leča-p",
+    "vlakna",
+    "vlakna-p"
    ],
    "tkiva": {
-    "žilnica": {
-     "barva": "#0b0605",
-     "dvostransko": true,
-     "sijaj": 0,
-     "ucnaBarva": "#0b0605",
-     "zamik": 4
-    },
-    "ciliarnik": {
-     "barva": "#0b0605",
-     "sijaj": 0,
-     "ucnaBarva": "#0b0605",
-     "zamik": 4
-    },
     "steklovina": {
-     "barva": "#040202",
+     "barva": "#050303",
      "prosojnost": 1,
      "sijaj": 0,
      "lak": 0,
-     "ucnaBarva": "#040202"
+     "ucnaBarva": "#050303"
+    },
+    "steklovina-p": {
+     "barva": "#050303",
+     "prosojnost": 1,
+     "sijaj": 0,
+     "lak": 0,
+     "ucnaBarva": "#050303"
+    },
+    "stik": {
+     "ucnaBarva": "#8fa3ad"
+    },
+    "stik-p": {
+     "ucnaBarva": "#8fa3ad"
+    },
+    "zakotje": {
+     "ucnaBarva": "#8fa3ad"
+    },
+    "zakotje-p": {
+     "ucnaBarva": "#8fa3ad"
     }
+   },
+   "okvir": {
+    "sredisce": [
+     -0.001,
+     0.0,
+     -0.0095
+    ],
+    "polmer": 0.97,
+    "polmerTelefon": 1.06
    }
   },
   "prerez": {
    "pogled": [
-    0.6704,
-    0.7373,
-    -0.0828
+    0.62,
+    1.0,
+    0.12
    ],
    "tocke": [
+    "rozenica",
     "leca",
     "steklovina",
     "mreznica",
     "zilnica",
-    "belocnica",
-    "rozenica"
+    "vidni-zivec"
    ],
-   "okvir": {
-    "sredisce": [
-     0.00743,
-     0.00221,
-     0.01544
-    ],
-    "polmer": 0.6826,
-    "polmerTelefon": 0.6574
-   },
-   "skrijDele": [
-    "misice"
+   "skrijTkiva": [
+    "stik",
+    "beločnica-p",
+    "zakotje-p",
+    "podloga-p",
+    "stik-p",
+    "roženica-p",
+    "roženica-n-p",
+    "šarenica-p",
+    "ciliarnik-p",
+    "mrežnica-p",
+    "papila-p",
+    "živec-p",
+    "mišica-p",
+    "konec-p",
+    "leča-p",
+    "steklovina-p",
+    "vlakna-p"
    ],
    "tkiva": {
-    "steklovina": {
-     "prosojnost": 0.05,
-     "lak": 0,
-     "sijaj": 0
-    },
-    "mrežnica": {
-     "lak": 0,
-     "sijaj": 0
-    },
     "roženica": {
-     "prosojnost": 0.3,
-     "barva": "#eaf4fa"
+     "lak": 0.0
     },
-    "vlakna": {
-     "prosojnost": 0.22
+    "zakotje": {
+     "ucnaBarva": "#8fa3ad"
     },
-    "žilnica": {
-     "zamik": 4
-    },
-    "ciliarnik": {
-     "zamik": 4
+    "leča": {
+     "dvostransko": true,
+     "prosojnost": 0.6,
+     "lak": 0.0
     }
+   },
+   "okvir": {
+    "sredisce": [
+     -0.001,
+     0.0,
+     -0.0022
+    ],
+    "polmer": 0.85,
+    "polmerTelefon": 1.02
    }
   }
  },
@@ -744,10 +862,10 @@
    }
   ]
  },
- "velikost": 0.082,
+ "velikost": 0.046,
  "trikotniki": {
-  "racunalnik": 150099,
-  "telefon": 46590
+  "racunalnik": 232185,
+  "telefon": 68425
  },
  "luci": [
   {

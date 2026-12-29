@@ -1,6 +1,6 @@
 /-
 vir: content/lessons/MAT-OS-9/tocke-premice-in-ravnine-v-prostoru.md
-sha256: 8d21ea5830b086b0a696982e557edcc22fe30ce7d189fe709a8ab1a0c23eefd0
+sha256: 831ab72f2f4e266cb1122d6910f63b8c9478d326dc05456e7b564e4507922bf3
 Model (koordinate): točke so trojice ℝ × ℝ × ℝ, `sk` je skalarni produkt, premica PQ je {P + t(Q − P)},
 ravnina je {X | n·X = c} z n ≠ 0. »Ležita v isti ravnini« pomeni, da obstaja ravnina, ki vsebuje obe
 premici; sekajoči = v isti ravnini z natanko eno skupno točko; vzporedni = v isti ravnini in brez skupne
@@ -9,24 +9,17 @@ pravokotnost smeri (skalarni produkt 0). Nožišče točke T na ravnini n·X = c
 razdalja je dolžina TT'. Kocka ABCDEFGH v kvalitativnih trditvah ima rob 1: A(0,0,0), B(1,0,0), C(1,1,0),
 D(0,1,0), E(0,0,1), F(1,0,1), G(1,1,1), H(0,1,1) (lege robov so pri vsakem robu enake); v Primerih 3, 4, Korak
 za korakom in Preveri se 2 so koordinate z robovi iz lekcije, v Primeru 2 kvader s poljubnimi robovi
-a, c > 0 (in poljubnim b). Zaokrožene vrednosti so dokazane kot |točna − približek| < pol enote zadnjega mesta.
+a, c > 0 (in poljubnim b). `Ravnina E` pove, da je množica E ravnina; splošna pravila (kaj določa ravnino, lege dveh premic,
+premice in ravnine, dveh ravnin, pravokotnost) so dokazana za poljubne točke in normale. Zaokrožene vrednosti so
+dokazane kot |točna − približek| < pol enote zadnjega mesta.
 Ni v Leanu: risbe, simulacija in »križanje na risbi je le videz« kot trditev o risbi (dokazano je, da DC in
 BF nimata skupne točke in nista v isti ravnini); Žanov rob stropa in črta na tleh ter pajkova nit in rob
-v zgodbi kot opisa brez koordinat (isti položaj kot AB in FG oziroma EF in CG v kocki je dokazan); splošno
-pravilo »ravnino natanko določajo tri nekolinearne točke, premica in točka zunaj nje, dve sekajoči ali
-dve vzporedni premici« (zahtevno, še ni dokazano; dokazano je za A, B, C kocke, da je ravnina skozi njih ena
-sama in G ne leži v njej, ter da gre skozi tri kolinearne točke neskončno ravnin); splošno »dve ravnini sta
-vzporedni ali se sekata v premici« (zahtevno, še ni dokazano; dokazana sta primera ABCD ∥ EFGH in
-ABCD ∩ BCGF = BC); pravilo pravokotnosti na ravnino je dokazano v obliki »pravokotna na smeri u in v ⇒
-pravokotna na vsako smer αu + βv« in za tla kocke (vsaka smer v tleh); da je vsaka smer splošne ravnine
-oblike αu + βv, ni dokazano (zahtevno, še ni dokazano); vrtenje »kot vrata« v premisli je opis (dokazano
+v zgodbi kot opisa brez koordinat (isti položaj kot AB in FG oziroma EF in CG v kocki je dokazan); vrtenje »kot vrata« v
+premisli je opis (dokazano
 je, da je pri eni pravokotnici smeri več, pri dveh pa le navpična); fizika (teža, napeta nit, majanje
-stojala) in poimenovanja; Preveri se (3) in (5) sta dokazani kot pravili, ne kot besedilo odgovorov; splošno »dve premici v prostoru
-so natanko ena od: sekajoči, vzporedni, mimobežni« in »v ravnini se dve premici sekata ali sta vzporedni«
-(zahtevno, še ni dokazano; dokazani so primeri v kocki); pri premici in ravnini je dokazano, da velja vsaj
-ena od treh leg, da se izključujejo, ni dokazano (zahtevno, še ni dokazano); v Korak za korakom »HG je
-vzporeden z AB« in »HE je vzporeden z BC« (dokazani sta nožišči in razdalji); besedilo napačnih odgovorov
-v Preveri se (dokazano je, da so napačne vrednosti take, kot pravi razlaga).
+stojala) in poimenovanja; Preveri se (3) in (5) sta dokazani kot pravili, ne kot besedilo odgovorov; besedila nalog in
+vprašanj, ponujeni odgovori ter besedilo napačnih odgovorov v Preveri se (dokazano je, da so napačne vrednosti take, kot
+pravi razlaga).
 -/
 module
 
@@ -103,7 +96,6 @@ theorem sk_pos (w : V3) (hw : w ≠ 0) : 0 < sk w w := by
   have hb : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b, sq_nonneg d]
   have hd : d = 0 := by nlinarith [sq_nonneg a, sq_nonneg b, sq_nonneg d]
   simp [ha, hb, hd]
-
 /-- Predpostavka trditve `sk_pos` se da izpolniti. -/
 example : (kA + kB) ≠ 0 := by simp [kA, kB, Prod.ext_iff]
 
@@ -128,13 +120,12 @@ theorem lezi (P Q n : V3) (c : ℝ) (hP : P ∈ ravnina n c) (hQ : Q ∈ ravnina
   have : sk n (Q - P) = sk n Q - sk n P := by
     simp only [sk, Prod.fst_sub, Prod.snd_sub]; ring
   rw [this, hP, hQ]; ring
-
-/-- Predpostavke trditve `lezi` se dajo izpolniti (E, F v ravnini z = 1). -/
-example : kE ∈ ravnina (0, 0, 1) 1 ∧ kF ∈ ravnina (0, 0, 1) 1 := by norm_num [kE, kF, ravnina, sk]
+/-- Predpostavke trditve `lezi` se dajo izpolniti. -/
+example := lezi kE kF (0, 0, 1) 1 (by norm_num [ravnina, sk, kE]) (by norm_num [ravnina, sk, kF])
 
 /-- Razlaga, Povzetek: premica in ravnina imajo tri možne lege: velja vsaj ena od: premica leži v ravnini,
-je z njo vzporedna (nimata skupne točke) ali jo prebada v natanko eni točki (prebodišču); izključevanje ni
-dokazano (glej glavo).
+je z njo vzporedna (nimata skupne točke) ali jo prebada v natanko eni točki (prebodišču); da je pri P ≠ Q leg
+natanko ena, dokaže `tri_lege`.
 trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#premica-ravnina
 besedilo: »Premica in ravnina: premica leži v ravnini, je z njo vzporedna ali jo prebada v prebodišču.« -/
 theorem premica_ravnina (P Q n : V3) (c : ℝ) :
@@ -166,10 +157,8 @@ theorem pravokotna_na_dve (d u v : V3) (hu : sk d u = 0) (hv : sk d v = 0) (α �
   have : sk d (α • u + β • v) = α * sk d u + β * sk d v := by
     simp only [sk, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring
   rw [this, hu, hv]; ring
-
-/-- Predpostavke trditve `pravokotna_na_dve` se dajo izpolniti (AE na AB in AD). -/
-example : sk (kE - kA) (kB - kA) = 0 ∧ sk (kE - kA) (kD - kA) = 0 := by
-  norm_num [sk, kA, kB, kD, kE]
+/-- Predpostavke trditve `pravokotna_na_dve` se dajo izpolniti. -/
+example := pravokotna_na_dve (kE - kA) (kB - kA) (kD - kA) (by norm_num [sk, kA, kB, kE]) (by norm_num [sk, kA, kD, kE]) 2 3
 
 /-! ## Razdalja točke od ravnine -/
 
@@ -219,20 +208,386 @@ theorem nozisce_lastnosti (T n : V3) (c : ℝ) (hn : n ≠ 0) :
       exact sk_nonneg _
     have h1 := sk_pos (nozisce (t1, t2, t3) (n1, n2, n3) c - X) (sub_ne_zero.mpr hne.symm)
     exact Real.sqrt_lt_sqrt h0 (by linarith)
-
-/-- Predpostavka trditve `nozisce_lastnosti` se da izpolniti (n = (0, 0, 1)). -/
-example : ((0:ℝ), (0:ℝ), (1:ℝ)) ≠ 0 := by simp [Prod.ext_iff]
+/-- Predpostavke trditve `nozisce_lastnosti` se dajo izpolniti. -/
+example := ((nozisce_lastnosti kG (0, 0, 1) 0 (by simp [Prod.ext_iff])).2.2.2) kB (by norm_num [ravnina, sk, kB])
+  (by norm_num [nozisce, sk, kG, kB, Prod.ext_iff])
 
 /-- Orodje za račun razdalje: če je nožišče T' in TT'² = d² z d ≥ 0, je razdalja d.
 pomozno – orodje za račun razdalje iz nožišča, lekcija ga ne izreče -/
 theorem razdalja_eq {T n T' : V3} {c d : ℝ} (h : nozisce T n c = T') (hd : sk (T - T') (T - T') = d ^ 2)
     (hd0 : 0 ≤ d) : razdalja T n c = d := by
   rw [razdalja, h, hd, Real.sqrt_sq hd0]
-
 /-- Predpostavke trditve `razdalja_eq` se dajo izpolniti (T v ravnini, d = 0). -/
 example : nozisce kA (0, 0, 1) 0 = kA ∧ sk (kA - kA) (kA - kA) = 0 ^ 2 := by
   refine ⟨?_, by norm_num [sk, kA]⟩
   simp [nozisce, sk, kA]
+
+/-! ## Splošno o premicah in ravninah -/
+
+/-- Množica E je ravnina. -/
+def Ravnina (E : Set V3) : Prop := ∃ n c, n ≠ 0 ∧ E = ravnina n c
+
+/-- Vektorski produkt. -/
+def kriz (u v : V3) : V3 := (u.2.1 * v.2.2 - u.2.2 * v.2.1, u.2.2 * v.1 - u.1 * v.2.2, u.1 * v.2.1 - u.2.1 * v.1)
+
+/-- Računska pravila za skalarni produkt.
+pomozno – orodje -/
+theorem sk_pravila (u v w : V3) (k : ℝ) : sk u (v - w) = sk u v - sk u w ∧ sk (k • u) v = k * sk u v ∧
+    sk u (k • v) = k * sk u v ∧ sk u v = sk v u ∧ sk u (v + w) = sk u v + sk u w := by
+  simp only [sk, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- Vektor, pravokoten na u in v z u × v ≠ 0, je večkratnik u × v; u × v je pravokoten na oba.
+pomozno – orodje (normala ravnine je do faktorja ena sama) -/
+theorem na_obe {n u v : V3} (hu : sk n u = 0) (hv : sk n v = 0) (hw : kriz u v ≠ 0) : ∃ k : ℝ, n = k • kriz u v := by
+  have hp := sk_pos _ hw
+  refine ⟨sk n (kriz u v) / sk (kriz u v) (kriz u v), ?_⟩
+  have e : ∀ x y : ℝ, x * sk (kriz u v) (kriz u v) = sk n (kriz u v) * y →
+      x = sk n (kriz u v) / sk (kriz u v) (kriz u v) * y := fun x y h => by field_simp; linarith
+  obtain ⟨n1, n2, n3⟩ := n
+  obtain ⟨u1, u2, u3⟩ := u
+  obtain ⟨v1, v2, v3⟩ := v
+  refine Prod.ext (e _ _ ?_) (Prod.ext (e _ _ ?_) (e _ _ ?_)) <;> simp only [sk, kriz] at hu hv ⊢
+  · linear_combination ((u3 * v1 - u1 * v3) * u3 - (u1 * v2 - u2 * v1) * u2) * hv -
+      ((u3 * v1 - u1 * v3) * v3 - (u1 * v2 - u2 * v1) * v2) * hu
+  · linear_combination ((u1 * v2 - u2 * v1) * u1 - (u2 * v3 - u3 * v2) * u3) * hv -
+      ((u1 * v2 - u2 * v1) * v1 - (u2 * v3 - u3 * v2) * v3) * hu
+  · linear_combination ((u2 * v3 - u3 * v2) * u2 - (u3 * v1 - u1 * v3) * u1) * hv -
+      ((u2 * v3 - u3 * v2) * v2 - (u3 * v1 - u1 * v3) * v1) * hu
+
+/-- Vektorski produkt je pravokoten na oba vektorja.
+pomozno – orodje -/
+theorem kriz_na_obe (u v : V3) : sk (kriz u v) u = 0 ∧ sk (kriz u v) v = 0 := by
+  constructor <;> simp only [sk, kriz] <;> ring
+
+/-- Če je u ≠ 0 in u × v = 0, je v večkratnik u.
+pomozno – orodje (vzporedna vektorja) -/
+theorem kriz_nic {u v : V3} (hu : u ≠ 0) (hw : kriz u v = 0) : ∃ k : ℝ, v = k • u := by
+  have hp := sk_pos _ hu
+  refine ⟨sk u v / sk u u, ?_⟩
+  have e : ∀ x y : ℝ, x * sk u u = sk u v * y → x = sk u v / sk u u * y := fun x y h => by field_simp; linarith
+  obtain ⟨u1, u2, u3⟩ := u
+  obtain ⟨v1, v2, v3⟩ := v
+  simp only [kriz, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero] at hw
+  obtain ⟨w1, w2, w3⟩ := hw
+  refine Prod.ext (e _ _ ?_) (Prod.ext (e _ _ ?_) (e _ _ ?_)) <;> simp only [sk]
+  · linear_combination u3 * w2 - u2 * w3
+  · linear_combination u1 * w3 - u3 * w1
+  · linear_combination u2 * w1 - u1 * w2
+
+/-- Točka zunaj premice PQ da neničelno normalo (Q − P) × (R − P).
+pomozno – orodje -/
+theorem normala {P Q R : V3} (hPQ : P ≠ Q) (hR : R ∉ premica P Q) : kriz (Q - P) (R - P) ≠ 0 := fun h => by
+  obtain ⟨k, hk⟩ := kriz_nic (sub_ne_zero.mpr hPQ.symm) h
+  exact hR ⟨k, by rw [← hk]; abel⟩
+
+/-- Vsaka ravnina skozi P, Q, R (R zunaj premice PQ) je ravnina z normalo (Q − P) × (R − P) skozi P.
+pomozno – orodje (enoličnost ravnine) -/
+theorem ravnina_je {P Q R n : V3} {c : ℝ} (hPQ : P ≠ Q) (hR : R ∉ premica P Q) (hn : n ≠ 0) (h1 : P ∈ ravnina n c)
+    (h2 : Q ∈ ravnina n c) (h3 : R ∈ ravnina n c) :
+    ravnina n c = ravnina (kriz (Q - P) (R - P)) (sk (kriz (Q - P) (R - P)) P) := by
+  simp only [ravnina, Set.mem_ofPred_eq] at h1 h2 h3
+  obtain ⟨k, hk⟩ := na_obe (n := n) (by rw [(sk_pravila n Q P 1).1, h2, h1, sub_self])
+    (by rw [(sk_pravila n R P 1).1, h3, h1, sub_self]) (normala hPQ hR)
+  have k0 : k ≠ 0 := fun h => hn (by rw [hk, h, zero_smul])
+  ext X
+  simp only [ravnina, Set.mem_ofPred_eq]
+  rw [← h1, hk, (sk_pravila _ X 0 k).2.1, (sk_pravila _ P 0 k).2.1]
+  exact mul_right_inj' k0
+
+/-- Razlaga (kako določimo ravnino): skozi tri točke, ki ne ležijo na isti premici, gre natanko ena ravnina.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#tri-tocke-ravnina
+besedilo: »Ravnino natanko določajo tri točke, ki ne ležijo na isti premici.« -/
+theorem tri_tocke_ravnina (P Q R : V3) (hPQ : P ≠ Q) (hR : R ∉ premica P Q) :
+    ∃! E : Set V3, Ravnina E ∧ P ∈ E ∧ Q ∈ E ∧ R ∈ E := by
+  have q := kriz_na_obe (Q - P) (R - P)
+  rw [(sk_pravila _ Q P 1).1, (sk_pravila _ R P 1).1] at q
+  refine ⟨ravnina (kriz (Q - P) (R - P)) (sk (kriz (Q - P) (R - P)) P), ⟨⟨_, _, normala hPQ hR, rfl⟩, rfl, ?_, ?_⟩, ?_⟩
+  · exact sub_eq_zero.mp q.1
+  · exact sub_eq_zero.mp q.2
+  · rintro E ⟨⟨n, c, hn, rfl⟩, h1, h2, h3⟩
+    exact ravnina_je hPQ hR hn h1 h2 h3
+example := tri_tocke_ravnina kA kB kC (by simp [kA, kB, Prod.ext_iff]) (by rintro ⟨t, h⟩; razvij; linarith [h.2.1])
+
+/-- Premica je določena s poljubnima različnima svojima točkama X, Y.
+pomozno – orodje -/
+theorem premica_iz {P Q X Y : V3} (hX : X ∈ premica P Q) (hY : Y ∈ premica P Q) (hXY : X ≠ Y) :
+    premica P Q = premica X Y := by
+  obtain ⟨a, rfl⟩ := hX
+  obtain ⟨b, rfl⟩ := hY
+  have hab : b - a ≠ 0 := fun h => hXY (by rw [sub_eq_zero.mp h])
+  ext Z
+  constructor
+  · rintro ⟨t, rfl⟩
+    refine ⟨(t - a) / (b - a), ?_⟩
+    have e : (t - a) / (b - a) * (b - a) = t - a := div_mul_cancel₀ _ hab
+    linear_combination (norm := module) (-e) • (Q - P)
+  · rintro ⟨t, rfl⟩
+    exact ⟨a + t * (b - a), by module⟩
+
+/-- Skozi dve različni premici, ki ležita v isti ravnini, gre natanko ena ravnina.
+pomozno – orodje (skupno za sekajoči in vzporedni premici) -/
+theorem ena_ravnina {P Q R S : V3} (hPQ : P ≠ Q) (hRS : R ≠ S) (h : vIstiRavnini (premica P Q) (premica R S))
+    (hne : premica P Q ≠ premica R S) : ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ premica R S ⊆ E := by
+  obtain ⟨n, c, hn, h1, h2⟩ := h
+  refine ⟨ravnina n c, ⟨⟨n, c, hn, rfl⟩, h1, h2⟩, ?_⟩
+  rintro E ⟨⟨m, d, hm, rfl⟩, g1, g2⟩
+  have key : ∀ T, T ∈ premica R S → T ∉ premica P Q → ravnina m d = ravnina n c := fun T hT hT' => by
+    rw [ravnina_je hPQ hT' hm (g1 (levo _ _)) (g1 (desno _ _)) (g2 hT),
+      ravnina_je hPQ hT' hn (h1 (levo _ _)) (h1 (desno _ _)) (h2 hT)]
+  by_cases hR : R ∈ premica P Q
+  · by_cases hS : S ∈ premica P Q
+    · exact absurd (premica_iz hR hS hRS) hne
+    · exact key S (desno _ _) hS
+  · exact key R (levo _ _) hR
+
+/-- Sekajoči premici (P ≠ Q) in vzporedni premici brez skupne točke sta različni.
+pomozno – orodje -/
+theorem razlicni {P Q R S : V3} (hPQ : P ≠ Q) (h : sekajoci (premica P Q) (premica R S) ∨
+    Disjoint (premica P Q) (premica R S)) : premica P Q ≠ premica R S := fun e => by
+  rcases h with ⟨-, X, -, hu⟩ | h
+  · exact hPQ ((hu P ⟨levo _ _, e ▸ levo _ _⟩).trans (hu Q ⟨desno _ _, e ▸ desno _ _⟩).symm)
+  · exact Set.disjoint_left.mp h (levo P Q) (e ▸ levo P Q)
+
+/-- Razlaga (kako določimo ravnino): natanko ena ravnina gre skozi premico in točko zunaj nje, skozi dve sekajoči premici in
+skozi dve različni vzporedni premici.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#enako-dobro
+besedilo: »Enako dobro jo določijo premica in točka zunaj nje, dve sekajoči premici ali dve različni vzporedni premici.« -/
+theorem enako_dobro (P Q R S : V3) (hPQ : P ≠ Q) (hRS : R ≠ S) :
+    (R ∉ premica P Q → ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ R ∈ E) ∧
+    (sekajoci (premica P Q) (premica R S) → ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ premica R S ⊆ E) ∧
+    (vzporedni (premica P Q) (premica R S) → premica P Q ≠ premica R S →
+      ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ premica R S ⊆ E) := by
+  refine ⟨fun hR => ?_, fun h => ena_ravnina hPQ hRS h.1 (razlicni hPQ (Or.inl h)), fun h hne => ena_ravnina hPQ hRS h.1 hne⟩
+  obtain ⟨E, ⟨hE, h1, h2, h3⟩, hu⟩ := tri_tocke_ravnina P Q R hPQ hR
+  refine ⟨E, ⟨hE, ?_, h3⟩, fun F hF => hu F ⟨hF.1, hF.2.1 (levo _ _), hF.2.1 (desno _ _), hF.2.2⟩⟩
+  obtain ⟨n, c, -, rfl⟩ := hE
+  exact lezi P Q n c h1 h2
+example := ((enako_dobro kA kB kD kC (by simp [kA, kB, Prod.ext_iff]) (by simp [kD, kC, Prod.ext_iff])).1)
+  (by rintro ⟨t, h⟩; razvij; linarith [h.2.1])
+
+/-- Povzetek (kaj določa ravnino): tri točke, ki niso na isti premici; premica in točka zunaj nje; dve sekajoči ali dve
+različni vzporedni premici: vsakič natanko ena ravnina.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#povzetek-ravnina
+besedilo: »Ravnino določajo: tri točke, ki niso na isti premici, premica in točka zunaj nje, dve sekajoči ali dve različni vzporedni premici.« -/
+theorem povzetek_ravnina (P Q R S : V3) (hPQ : P ≠ Q) (hRS : R ≠ S) :
+    (R ∉ premica P Q → (∃! E : Set V3, Ravnina E ∧ P ∈ E ∧ Q ∈ E ∧ R ∈ E) ∧
+      ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ R ∈ E) ∧
+    (sekajoci (premica P Q) (premica R S) ∨ (vzporedni (premica P Q) (premica R S) ∧ premica P Q ≠ premica R S) →
+      ∃! E : Set V3, Ravnina E ∧ premica P Q ⊆ E ∧ premica R S ⊆ E) := by
+  obtain ⟨h1, h2, h3⟩ := enako_dobro P Q R S hPQ hRS
+  exact ⟨fun hR => ⟨tri_tocke_ravnina P Q R hPQ hR, h1 hR⟩, fun h => h.elim h2 fun h => h3 h.1 h.2⟩
+example := ((povzetek_ravnina kA kB kD kC (by simp [kA, kB, Prod.ext_iff]) (by simp [kD, kC, Prod.ext_iff])).1)
+  (by rintro ⟨t, h⟩; razvij; linarith [h.2.1])
+
+/-- Obstaja neničelna smer, pravokotna na dani smeri.
+pomozno – orodje (skupna normala) -/
+theorem skupna_normala (u v : V3) : ∃ n : V3, n ≠ 0 ∧ sk n u = 0 ∧ sk n v = 0 := by
+  let f : V3 →ₗ[ℝ] ℝ × ℝ :=
+    { toFun := fun n => (sk n u, sk n v)
+      map_add' := fun x y => by simp only [sk, Prod.mk_add_mk, Prod.fst_add, Prod.snd_add]; ext <;> ring
+      map_smul' := fun k x => by simp only [sk, Prod.smul_mk, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, RingHom.id_apply]; ext <;> ring }
+  obtain ⟨n, hn, h0⟩ := (Submodule.ne_bot_iff _).mp (LinearMap.ker_ne_bot_of_finrank_lt (f := f) (by simp))
+  have h := LinearMap.mem_ker.mp hn
+  exact ⟨n, h0, congrArg Prod.fst h, congrArg Prod.snd h⟩
+
+/-- Premici s skupno točko ležita v isti ravnini.
+pomozno – orodje -/
+theorem skupna_ista {P Q R S X : V3} (h1 : X ∈ premica P Q) (h2 : X ∈ premica R S) :
+    vIstiRavnini (premica P Q) (premica R S) := by
+  obtain ⟨n, hn, hu, hv⟩ := skupna_normala (Q - P) (S - R)
+  obtain ⟨t, rfl⟩ := h1
+  obtain ⟨s, hs⟩ := h2
+  have e := congrArg (sk n) hs
+  rw [sk_premica, sk_premica, hu, hv] at e
+  refine ⟨n, sk n P, hn, ?_, ?_⟩
+  · rintro Y ⟨r, rfl⟩
+    simp only [ravnina, Set.mem_ofPred_eq]; rw [sk_premica, hu]; ring
+  · rintro Y ⟨r, rfl⟩
+    simp only [ravnina, Set.mem_ofPred_eq]; rw [sk_premica, hv]; linarith
+
+/-- Primer 1 (obrazec), za različni premici PQ in RS: sekajoči sta natanko tedaj, ko imata natanko eno skupno točko
+(dovolj je že, da skupna točka obstaja, saj je pri različnih premicah ena sama); vzporedni natanko tedaj, ko sta brez
+skupne točke in v isti ravnini; mimobežni natanko tedaj, ko sta brez skupne točke in ne v isti ravnini.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer1-obrazec
+besedilo: »Natanko ena skupna točka $\Rightarrow$ sekajoči. Brez skupne točke in v isti ravnini $\Rightarrow$ vzporedni. Brez skupne točke in ne v isti ravnini $\Rightarrow$ mimobežni.« -/
+theorem primer1_obrazec (P Q R S : V3) (hne : premica P Q ≠ premica R S) :
+    ((sekajoci (premica P Q) (premica R S) ↔ ∃! X, X ∈ premica P Q ∧ X ∈ premica R S) ∧
+      (sekajoci (premica P Q) (premica R S) ↔ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S)) ∧
+    (vzporedni (premica P Q) (premica R S) ↔
+      (¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S) ∧ vIstiRavnini (premica P Q) (premica R S)) ∧
+    (mimobezni (premica P Q) (premica R S) ↔
+      (¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S) ∧ ¬ vIstiRavnini (premica P Q) (premica R S)) := by
+  have hd : Disjoint (premica P Q) (premica R S) ↔ ¬ ∃ X, X ∈ premica P Q ∧ X ∈ premica R S := by
+    rw [Set.disjoint_left]; push Not; rfl
+  have hs : (∃ X, X ∈ premica P Q ∧ X ∈ premica R S) → sekajoci (premica P Q) (premica R S) := by
+    rintro ⟨X, h1, h2⟩
+    refine ⟨skupna_ista h1 h2, X, ⟨h1, h2⟩, fun Y hY => ?_⟩
+    by_contra h
+    exact hne ((premica_iz hY.1 h1 h).trans (premica_iz hY.2 h2 h).symm)
+  refine ⟨⟨⟨fun h => h.2, fun h => hs h.exists⟩, fun h => h.2.exists, hs⟩, ?_, ?_⟩
+  · rw [vzporedni, hd]; exact ⟨fun h => ⟨h.2.resolve_right hne, h.1⟩, fun h => ⟨h.2, Or.inl h.1⟩⟩
+  · rw [mimobezni, hd]; exact and_comm
+example := primer1_obrazec kA kB kC kG (razlicni (by simp [kA, kB, Prod.ext_iff]) (Or.inr (by
+  rw [Set.disjoint_left]; rintro X ⟨t, rfl⟩ ⟨s, hs⟩; razvij; linarith [hs.2.1])))
+
+/-- Povzetek (dve premici v prostoru): za premici PQ in RS (P ≠ Q) velja natanko ena od leg: sekajoči, vzporedni (tudi
+sovpadata), mimobežni.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#povzetek-premici
+besedilo: »Dve premici v prostoru: sekajoči (ena skupna točka), vzporedni (ista ravnina, brez skupne točke ali sovpadata), mimobežni (ne v isti ravnini, brez skupne točke).« -/
+theorem povzetek_premici (P Q R S : V3) (hPQ : P ≠ Q) :
+    (sekajoci (premica P Q) (premica R S) ∨ vzporedni (premica P Q) (premica R S) ∨ mimobezni (premica P Q) (premica R S)) ∧
+    ¬ (sekajoci (premica P Q) (premica R S) ∧ vzporedni (premica P Q) (premica R S)) ∧
+    ¬ (sekajoci (premica P Q) (premica R S) ∧ mimobezni (premica P Q) (premica R S)) ∧
+    ¬ (vzporedni (premica P Q) (premica R S) ∧ mimobezni (premica P Q) (premica R S)) := by
+  refine ⟨?_, fun h => ?_, fun h => h.2.1 h.1.1, fun h => h.2.1 h.1.1⟩
+  · by_cases e : premica P Q = premica R S
+    · exact Or.inr (Or.inl ⟨skupna_ista (levo P Q) (e ▸ levo P Q), Or.inr e⟩)
+    · obtain ⟨⟨-, h1⟩, h2, h3⟩ := primer1_obrazec P Q R S e
+      rw [h1, h2, h3]; tauto
+  · obtain ⟨X, hX, -⟩ := h.1.2
+    rcases h.2.2 with d | e
+    · exact Set.disjoint_left.mp d hX.1 hX.2
+    · exact razlicni hPQ (Or.inl h.1) e
+example := povzetek_premici kA kB kC kG (by simp [kA, kB, Prod.ext_iff])
+
+/-- Razlaga (mamljiva zamisel): premici, ki ležita v isti ravnini, se sekata ali pa sta vzporedni.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#v-ravnini
+besedilo: »V ravnini velja: dve premici se sekata ali pa sta vzporedni.« -/
+theorem v_ravnini (P Q R S : V3) (hPQ : P ≠ Q) (h : vIstiRavnini (premica P Q) (premica R S)) :
+    sekajoci (premica P Q) (premica R S) ∨ vzporedni (premica P Q) (premica R S) := by
+  rcases (povzetek_premici P Q R S hPQ).1 with a | a | a
+  · exact Or.inl a
+  · exact Or.inr a
+  · exact absurd h a.1
+example := v_ravnini kA kB kB kC (by simp [kA, kB, Prod.ext_iff]) (skupna_ista (desno kA kB) (levo kB kC))
+
+/-- Razlaga (premica in ravnina): premica PQ (P ≠ Q) in ravnina imata natanko eno od treh leg: leži v njej, brez skupne točke,
+prebada jo v natanko eni točki.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#tri-lege
+besedilo: »**Premica in ravnina** imata tri možne lege:« -/
+theorem tri_lege (P Q n : V3) (c : ℝ) (hPQ : P ≠ Q) :
+    (premica P Q ⊆ ravnina n c ∨ Disjoint (premica P Q) (ravnina n c) ∨ ∃! X, X ∈ premica P Q ∧ X ∈ ravnina n c) ∧
+    ¬ (premica P Q ⊆ ravnina n c ∧ Disjoint (premica P Q) (ravnina n c)) ∧
+    ¬ (premica P Q ⊆ ravnina n c ∧ ∃! X, X ∈ premica P Q ∧ X ∈ ravnina n c) ∧
+    ¬ (Disjoint (premica P Q) (ravnina n c) ∧ ∃! X, X ∈ premica P Q ∧ X ∈ ravnina n c) := by
+  refine ⟨premica_ravnina P Q n c, fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · exact Set.disjoint_left.mp h.2 (levo P Q) (h.1 (levo P Q))
+  · exact hPQ (h.2.unique ⟨levo _ _, h.1 (levo _ _)⟩ ⟨desno _ _, h.1 (desno _ _)⟩)
+  · obtain ⟨X, hX, -⟩ := h.2
+    exact Set.disjoint_left.mp h.1 hX.1 hX.2
+example := tri_lege kA kE (0, 0, 1) 0 (by simp [kA, kE, Prod.ext_iff])
+
+/-- Presek ravnin z nevzporednima normalama je premica s smerjo n × n'.
+pomozno – orodje (presečnica) -/
+theorem presecnica {n n' : V3} (c c' : ℝ) (hw : kriz n n' ≠ 0) :
+    ∃ X Y : V3, X ≠ Y ∧ ravnina n c ∩ ravnina n' c' = premica X Y := by
+  have hD := sk_pos _ hw
+  have lag : sk (kriz n n') (kriz n n') = sk n n * sk n' n' - sk n n' * sk n n' := by simp only [sk, kriz]; ring
+  set D := sk (kriz n n') (kriz n n') with hDd
+  set X := ((c * sk n' n' - c' * sk n n') / D) • n + ((c' * sk n n - c * sk n n') / D) • n' with hX
+  have p : ∀ m : V3, sk m X = (c * sk n' n' - c' * sk n n') / D * sk m n + (c' * sk n n - c * sk n n') / D * sk m n' := fun m => by
+    rw [hX, (sk_pravila _ _ _ 1).2.2.2.2, (sk_pravila _ _ 0 _).2.2.1, (sk_pravila _ _ 0 _).2.2.1]
+  have x1 : sk n X = c := by
+    rw [p, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hD.ne', lag]; ring
+  have x2 : sk n' X = c' := by
+    rw [p, (sk_pravila n' n 0 1).2.2.2.1, div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hD.ne', lag]; ring
+  clear_value X
+  refine ⟨X, X + kriz n n', fun h => hw (by simpa using h.symm), ?_⟩
+  obtain ⟨k1, k2⟩ := kriz_na_obe n n'
+  ext Y
+  simp only [ravnina, Set.mem_inter_iff, Set.mem_ofPred_eq, premica, add_sub_cancel_left]
+  constructor
+  · rintro ⟨h1, h2⟩
+    obtain ⟨k, hk⟩ := na_obe (n := Y - X) (u := n) (v := n')
+      (by rw [(sk_pravila _ n 0 1).2.2.2.1, (sk_pravila n Y X 1).1, h1, x1, sub_self])
+      (by rw [(sk_pravila _ n' 0 1).2.2.2.1, (sk_pravila n' Y X 1).1, h2, x2, sub_self]) hw
+    exact ⟨k, by rw [← hk]; abel⟩
+  · rintro ⟨t, rfl⟩
+    rw [sk_premica, sk_premica, x1, x2, (sk_pravila n _ 0 1).2.2.2.1, (sk_pravila n' _ 0 1).2.2.2.1, k1, k2]
+    simp
+
+/-- Razlaga (dve ravnini): različni ravnini sta vzporedni (nimata skupne točke) ali pa je njun presek premica (presečnica).
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#dve-ravnini-splosno
+besedilo: »**Dve ravnini** sta vzporedni ali pa se sekata v premici, ki ji pravimo **presečnica**.« -/
+theorem dve_ravnini_splosno (n n' : V3) (c c' : ℝ) (hn : n ≠ 0) (hn' : n' ≠ 0) (hne : ravnina n c ≠ ravnina n' c') :
+    (Disjoint (ravnina n c) (ravnina n' c') ∨ ∃ X Y : V3, X ≠ Y ∧ ravnina n c ∩ ravnina n' c' = premica X Y) ∧
+    ¬ (Disjoint (ravnina n c) (ravnina n' c') ∧ ∃ X Y : V3, X ≠ Y ∧ ravnina n c ∩ ravnina n' c' = premica X Y) := by
+  constructor
+  · by_cases hw : kriz n n' = 0
+    · left
+      obtain ⟨k, rfl⟩ := kriz_nic hn hw
+      have k0 : k ≠ 0 := fun h => hn' (by rw [h, zero_smul])
+      rw [Set.disjoint_left]
+      intro X h1 h2
+      simp only [ravnina, Set.mem_ofPred_eq] at h1 h2
+      rw [(sk_pravila n X 0 k).2.1, h1] at h2
+      apply hne
+      ext Y
+      simp only [ravnina, Set.mem_ofPred_eq]
+      rw [(sk_pravila n Y 0 k).2.1, ← h2]
+      exact (mul_right_inj' k0).symm
+    · exact Or.inr (presecnica c c' hw)
+  · rintro ⟨hd, X, Y, -, h⟩
+    have : X ∈ ravnina n c ∩ ravnina n' c' := h ▸ levo X Y
+    exact Set.disjoint_left.mp hd this.1 this.2
+example := dve_ravnini_splosno (0, 0, 1) (1, 0, 0) 0 1 (by simp [Prod.ext_iff]) (by simp [Prod.ext_iff]) (fun h => by
+  have : kA ∈ ravnina (1, 0, 0) 1 := h ▸ (by norm_num [ravnina, sk, kA] : kA ∈ ravnina (0, 0, 1) 0)
+  norm_num [ravnina, sk, kA] at this)
+
+/-- Povzetek (dve ravnini): poljubni ravnini sta vzporedni (brez skupne točke ali sovpadata) ali se sekata v presečnici.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#povzetek-ravnini
+besedilo: »Dve ravnini: vzporedni ali se sekata v presečnici.« -/
+theorem povzetek_ravnini (n n' : V3) (c c' : ℝ) (hn : n ≠ 0) (hn' : n' ≠ 0) :
+    (Disjoint (ravnina n c) (ravnina n' c') ∨ ravnina n c = ravnina n' c') ∨
+      ∃ X Y : V3, X ≠ Y ∧ ravnina n c ∩ ravnina n' c' = premica X Y := by
+  by_cases h : ravnina n c = ravnina n' c'
+  · exact Or.inl (Or.inr h)
+  · exact (dve_ravnini_splosno n n' c c' hn hn' h).1.imp_left Or.inl
+example := povzetek_ravnini (0, 0, 1) (1, 0, 0) 0 1 (by simp [Prod.ext_iff]) (by simp [Prod.ext_iff])
+
+/-- Smer d, pravokotna na dve premici PQ, PR ravnine (R zunaj PQ), je večkratnik normale, zato pravokotna na vse smeri ravnine.
+pomozno – orodje (skupno za pravilo o pravokotnosti) -/
+theorem na_ravnino {P Q R n d : V3} {c : ℝ} (hn : n ≠ 0) (hP : P ∈ ravnina n c) (hQ : Q ∈ ravnina n c)
+    (hR : R ∈ ravnina n c) (hPQ : P ≠ Q) (hR' : R ∉ premica P Q) (h1 : sk d (Q - P) = 0) (h2 : sk d (R - P) = 0) :
+    ∀ X ∈ ravnina n c, ∀ Y ∈ ravnina n c, sk d (X - Y) = 0 := by
+  simp only [ravnina, Set.mem_ofPred_eq] at hP hQ hR
+  have hw := normala hPQ hR'
+  obtain ⟨k, hk⟩ := na_obe h1 h2 hw
+  obtain ⟨m, hm⟩ := na_obe (n := n) (by rw [(sk_pravila n Q P 1).1, hP, hQ, sub_self])
+    (by rw [(sk_pravila n R P 1).1, hR, hP, sub_self]) hw
+  have m0 : m ≠ 0 := fun h => hn (by rw [hm, h, zero_smul])
+  intro X hX Y hY
+  simp only [ravnina, Set.mem_ofPred_eq] at hX hY
+  have e : sk n (X - Y) = 0 := by rw [(sk_pravila n X Y 1).1, hX, hY, sub_self]
+  rw [hm, (sk_pravila _ _ 0 m).2.1] at e
+  rw [hk, (sk_pravila _ _ 0 k).2.1, (mul_eq_zero.mp e).resolve_left m0, mul_zero]
+
+/-- Razlaga (pravilo): premica TP prebada ravnino v P; če je pravokotna na dve različni premici PQ in PR ravnine skozi
+prebodišče, je pravokotna na ravnino, to je na vsako premico PX ravnine skozi P (in na vsako smer ravnine).
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#pravilo-pravokotnosti
+besedilo: »Pravilo: premica, ki prebada ravnino, je **pravokotna na ravnino**, če je pravokotna na **dve različni premici** te ravnine skozi prebodišče.« -/
+theorem pravilo_pravokotnosti (T P Q R n : V3) (c : ℝ) (hn : n ≠ 0) (hP : P ∈ ravnina n c) (hQ : Q ∈ ravnina n c)
+    (hR : R ∈ ravnina n c) (hPQ : P ≠ Q) (hR' : R ∉ premica P Q) (h1 : sk (T - P) (Q - P) = 0)
+    (h2 : sk (T - P) (R - P) = 0) : (∀ X ∈ ravnina n c, sk (T - P) (X - P) = 0) ∧
+      ∀ X ∈ ravnina n c, ∀ Y ∈ ravnina n c, sk (T - P) (X - Y) = 0 := by
+  have h := na_ravnino hn hP hQ hR hPQ hR' h1 h2
+  exact ⟨fun X hX => h X hX P hP, h⟩
+example := pravilo_pravokotnosti kE kA kB kD (0, 0, 1) 0 (by simp [Prod.ext_iff]) (by norm_num [ravnina, sk, kA])
+  (by norm_num [ravnina, sk, kB]) (by norm_num [ravnina, sk, kD]) (by simp [kA, kB, Prod.ext_iff])
+  (by rintro ⟨t, h⟩; razvij; linarith [h.2.1]) (by norm_num [sk, kA, kB, kE]) (by norm_num [sk, kA, kD, kE])
+
+/-- Povzetek (pravokotnost na ravnino): premica s smerjo d ≠ 0 skozi P je pravokotna na ravnino (na vse njene smeri) natanko
+tedaj, ko je pravokotna na dve različni premici PQ, PR ravnine skozi prebodišče P.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#povzetek-pravokotnost
+besedilo: »Premica je pravokotna na ravnino, če je pravokotna na dve različni premici ravnine skozi prebodišče.« -/
+theorem povzetek_pravokotnost (d P Q R n : V3) (c : ℝ) (hn : n ≠ 0) (hP : P ∈ ravnina n c) (hQ : Q ∈ ravnina n c)
+    (hR : R ∈ ravnina n c) (hPQ : P ≠ Q) (hR' : R ∉ premica P Q) :
+    (∀ X ∈ ravnina n c, ∀ Y ∈ ravnina n c, sk d (X - Y) = 0) ↔ sk d (Q - P) = 0 ∧ sk d (R - P) = 0 :=
+  ⟨fun h => ⟨h Q hQ P hP, h R hR P hP⟩, fun h => na_ravnino hn hP hQ hR hPQ hR' h.1 h.2⟩
+example := povzetek_pravokotnost (kE - kA) kA kB kD (0, 0, 1) 0 (by simp [Prod.ext_iff]) (by norm_num [ravnina, sk, kA])
+  (by norm_num [ravnina, sk, kB]) (by norm_num [ravnina, sk, kD]) (by simp [kA, kB, Prod.ext_iff])
+  (by rintro ⟨t, h⟩; razvij; linarith [h.2.1])
 
 /-! ## Dve premici v prostoru (tabela, premisli) -/
 
@@ -331,7 +686,6 @@ theorem vzporedni_iz {P Q R S n : V3} {c : ℝ} (hn : n ≠ 0) (hP : P ∈ ravni
     (hR : R ∈ ravnina n c) (hS : S ∈ ravnina n c) (hd : Disjoint (premica P Q) (premica R S)) :
     vzporedni (premica P Q) (premica R S) :=
   ⟨⟨n, c, hn, lezi P Q n c hP hQ, lezi R S n c hR hS⟩, Or.inl hd⟩
-
 /-- Predpostavke trditve `vzporedni_iz` se dajo izpolniti (`AB_DC`). -/
 example : ∃ n : V3, ∃ c : ℝ, n ≠ 0 ∧ kA ∈ ravnina n c ∧ kB ∈ ravnina n c ∧ kD ∈ ravnina n c ∧
     kC ∈ ravnina n c ∧ Disjoint (premica kA kB) (premica kD kC) := by
@@ -524,11 +878,24 @@ theorem tri_tocke (n : V3) (c : ℝ) (hn : n ≠ 0) (hA : kA ∈ ravnina n c) (h
   · intro h
     simp only [ravnina, sk, kG, Set.mem_ofPred_eq] at h
     exact e3 (by linarith)
-
 /-- Predpostavke trditve `tri_tocke` se dajo izpolniti (n = (0, 0, 1), c = 0). -/
 example : ((0:ℝ), (0:ℝ), (1:ℝ)) ≠ 0 ∧ kA ∈ ravnina (0, 0, 1) 0 ∧ kB ∈ ravnina (0, 0, 1) 0 ∧
     kC ∈ ravnina (0, 0, 1) 0 := by
   refine ⟨by simp [Prod.ext_iff], ?_, ?_, ?_⟩ <;> norm_num [ravnina, sk, kA, kB, kC]
+
+/-- Preveri se (5): skozi poljubne tri točke (konice treh nog) gre ravnina, za štiri točke to ne velja vedno (A, B, D in E
+kocke ne ležijo v isti ravnini).
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#kviz5-tri-noge
+besedilo: »Konice treh nog vedno ležijo v eni ravnini.« -/
+theorem kviz5_tri_noge (P Q R : V3) : (∃ E : Set V3, Ravnina E ∧ P ∈ E ∧ Q ∈ E ∧ R ∈ E) ∧
+    ¬ ∃ E : Set V3, Ravnina E ∧ kA ∈ E ∧ kB ∈ E ∧ kD ∈ E ∧ kE ∈ E := by
+  constructor
+  · obtain ⟨n, hn, h1, h2⟩ := skupna_normala (Q - P) (R - P)
+    rw [(sk_pravila _ _ _ 1).1] at h1 h2
+    exact ⟨ravnina n (sk n P), ⟨n, _, hn, rfl⟩, rfl, sub_eq_zero.mp h1, sub_eq_zero.mp h2⟩
+  · rintro ⟨E, ⟨⟨n1, n2, n3⟩, c, hn, rfl⟩, h1, h2, h3, h4⟩
+    razvij
+    exact hn (nic (by linarith) (by linarith) (by linarith))
 
 /-- Pogoste napake (zadnja): skozi tri točke na eni premici (A, B in razpolovišče AB) gre neskončno
 ravnin: ravnine y = k·z jih vse vsebujejo in so za različne k različne.
@@ -543,6 +910,8 @@ theorem kolinearne (k k' : ℝ) :
   rw [h] at hm
   simp only [ravnina, sk, Set.mem_ofPred_eq] at hm
   exact hk (by linarith)
+/-- Predpostavke trditve `kolinearne` se dajo izpolniti. -/
+example := ((kolinearne 0 1).2) (by norm_num)
 
 /-! ## Pravokotnost -/
 
@@ -589,9 +958,8 @@ theorem AE_na_tla (X : V3) (hX : X ∈ ravnina (0, 0, 1) 0) : sk (kE - kA) (X - 
   obtain ⟨x, y, z⟩ := X
   razvij
   linarith
-
-/-- Predpostavka trditve `AE_na_tla` se da izpolniti (X = B). -/
-example : kB ∈ ravnina (0, 0, 1) 0 := by norm_num [ravnina, sk, kB]
+/-- Predpostavke trditve `AE_na_tla` se dajo izpolniti. -/
+example := AE_na_tla kB (by norm_num [ravnina, sk, kB])
 
 /-- Razlaga (simulacija): nožišče točke G kocke z robom a > 0 na ravnini ABCD je C(a, a, 0), razdalja je a.
 trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#g-na-abcd
@@ -600,9 +968,8 @@ theorem G_na_ABCD (a : ℝ) (ha : 0 < a) :
     nozisce (a, a, a) (0, 0, 1) 0 = (a, a, 0) ∧ razdalja (a, a, a) (0, 0, 1) 0 = a := by
   have h : nozisce (a, a, a) (0, 0, 1) 0 = (a, a, 0) := by simp [nozisce, sk]
   exact ⟨h, razdalja_eq h (by simp [sk]; ring) ha.le⟩
-
-/-- Predpostavka trditve `G_na_ABCD` se da izpolniti (a = 1). -/
-example : (0:ℝ) < 1 := one_pos
+/-- Predpostavke trditve `G_na_ABCD` se dajo izpolniti. -/
+example := G_na_ABCD 2 (by norm_num)
 
 /-! ## Primer 2: telovadnica kot kvader -/
 
@@ -656,11 +1023,57 @@ theorem primer2 (a b c p q : ℝ) (ha : 0 < a) (hc : 0 < c) :
       razvij
       obtain ⟨h1, h2, h3⟩ := ht
       constructor <;> linarith
-
-/-- Predpostavke trditve `primer2` se dajo izpolniti (a = c = 1). -/
-example : (0:ℝ) < 1 ∧ (0:ℝ) < 1 := ⟨one_pos, one_pos⟩
+/-- Predpostavke trditve `primer2` se dajo izpolniti. -/
+example := primer2 30 18 7 5 6 (by norm_num) (by norm_num)
 
 /-! ## Primer 3: razdalja oglišča od diagonalne ravnine -/
+
+/-- Primer 3 (obrazec), kocka z robom a > 0 (A = (0, 0, 0), B = (a, 0, 0), D = (0, a, 0), ravnina ACGE: x − y = 0): diagonala
+|BD| je e = a√2; nožišče točke B je središče S = (a/2, a/2, 0) kvadrata, razdalja d = |BS| = e/2.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer3-obrazec
+besedilo: »Diagonala kvadrata (Pitagorov izrek): $e = a\sqrt{2}$. Razdalja je dolžina pravokotnice od oglišča do središča kvadrata, to je polovica diagonale: $d = \dfrac{e}{2}$.« -/
+theorem primer3_obrazec (a : ℝ) (ha : 0 < a) :
+    √(sk ((0, a, 0) - (a, 0, 0)) ((0, a, 0) - (a, 0, 0))) = a * √2 ∧
+    nozisce (a, 0, 0) (1, -1, 0) 0 = (a / 2, a / 2, 0) ∧ ((a / 2, a / 2, 0) : V3) = (a, 0, 0) + (1 / 2 : ℝ) • ((0, a, 0) - (a, 0, 0)) ∧
+    razdalja (a, 0, 0) (1, -1, 0) 0 = √(sk ((0, a, 0) - (a, 0, 0)) ((0, a, 0) - (a, 0, 0))) / 2 := by
+  have e : √(sk ((0, a, 0) - (a, 0, 0)) ((0, a, 0) - (a, 0, 0))) = a * √2 := by
+    rw [show sk ((0, a, 0) - (a, 0, 0)) ((0, a, 0) - (a, 0, 0)) = a ^ 2 * 2 by simp only [sk, Prod.mk_sub_mk]; ring,
+      Real.sqrt_mul (by positivity), Real.sqrt_sq ha.le]
+  have h : nozisce (a, 0, 0) (1, -1, 0) 0 = ((a / 2, a / 2, 0) : V3) := by
+    simp only [nozisce, sk, Prod.smul_mk, Prod.mk_sub_mk, smul_eq_mul, Prod.mk.injEq]
+    refine ⟨by ring, by ring, by ring⟩
+  refine ⟨e, h, ?_, razdalja_eq h ?_ (by rw [e]; positivity)⟩
+  · simp only [Prod.smul_mk, Prod.mk_sub_mk, Prod.mk_add_mk, smul_eq_mul, Prod.mk.injEq]
+    refine ⟨by ring, by ring, by ring⟩
+  · rw [e, div_pow, mul_pow, Real.sq_sqrt (by norm_num)]
+    simp only [sk, Prod.mk_sub_mk]; ring
+example := primer3_obrazec 2 (by norm_num)
+
+/-- Primer 3, korak 4: pri robu 2 je diagonala |BD| kvadrata ABCD e = 2√2 ≈ 2,83 (napaka < 0,005).
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer3-diagonala
+besedilo: »$$e = 2\sqrt{2} \approx 2{,}83\,\text{cm}$$« -/
+theorem primer3_diagonala : √(sk ((0, 2, 0) - (2, 0, 0)) ((0, 2, 0) - (2, 0, 0))) = 2 * √2 ∧ |2 * √2 - 2.83| < 0.005 := by
+  refine ⟨(primer3_obrazec 2 (by norm_num)).1, ?_⟩
+  have s1 : (1.4142 : ℝ) < √2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have s2 : √2 < (1.4143 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  rw [abs_lt]; constructor <;> linarith
+
+/-- Primer 3, korak 5: razdalja oglišča B od ravnine ACGE je d = |BS| (S = (1, 1, 0)) = polovica diagonale |BD|.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer3-polovica
+besedilo: »Razdalja $d = BS$ je polovica diagonale:« -/
+theorem primer3_polovica : razdalja (2, 0, 0) (1, -1, 0) 0 = √(sk ((2, 0, 0) - (1, 1, 0)) ((2, 0, 0) - (1, 1, 0))) ∧
+    razdalja (2, 0, 0) (1, -1, 0) 0 = √(sk ((0, 2, 0) - (2, 0, 0)) ((0, 2, 0) - (2, 0, 0))) / 2 := by
+  obtain ⟨-, h, -, h4⟩ := primer3_obrazec 2 (by norm_num)
+  exact ⟨by rw [razdalja, h]; norm_num, h4⟩
+
+/-- Primer 3, korak 5: razdalja oglišča B od ravnine ACGE pri robu 2 je d = √2 ≈ 1,41 (napaka < 0,005).
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer3-razdalja
+besedilo: »$$d = \sqrt{2} \approx 1{,}41\,\text{cm}$$« -/
+theorem primer3_razdalja : razdalja (2, 0, 0) (1, -1, 0) 0 = √2 ∧ |√2 - 1.41| < 0.005 := by
+  refine ⟨by rw [(primer3_obrazec 2 (by norm_num)).2.2.2, primer3_diagonala.1]; ring, ?_⟩
+  have s1 : (1.4142 : ℝ) < √2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have s2 : √2 < (1.4143 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  rw [abs_lt]; constructor <;> linarith
 
 /-- Primer 3 (kocka z robom 2: A(0,0,0), B(2,0,0), C(2,2,0), D(0,2,0), E(0,0,2), G(2,2,2); ravnina ACGE:
 x − y = 0; S(1, 1, 0)): (1) diagonali se sekata v S (razpolovišče obeh) in BS ⊥ AC; (2) navpična premica
@@ -695,6 +1108,24 @@ theorem primer3 :
 
 /-! ## Primer 4, Korak za korakom, Preveri se (2) -/
 
+/-- Primer 4, korak 1 (tla z = 0, C = (30, 18, 0), G = (30, 18, 7), A = (0, 0, 0), E = (0, 0, 7)): GC je vzporeden z AE in
+pravokoten na vse smeri tal, nožišče je C, razdalja G do tal je |GC| = |AE| = 7.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#primer4-tla
+besedilo: »Rob $GC$ je navpičen, zato je pravokoten na tla. Nožišče je $C$, razdalja do tal je $GC = AE = 7\,\text{m}$.« -/
+theorem primer4_tla : ((30, 18, 7) : V3) - (30, 18, 0) = (0, 0, 7) - (0, 0, 0) ∧
+    (∀ X ∈ ravnina (0, 0, 1) 0, ∀ Y ∈ ravnina (0, 0, 1) 0, sk ((30, 18, 7) - (30, 18, 0)) (X - Y) = 0) ∧
+    nozisce (30, 18, 7) (0, 0, 1) 0 = (30, 18, 0) ∧
+    razdalja (30, 18, 7) (0, 0, 1) 0 = √(sk ((30, 18, 7) - (30, 18, 0)) ((30, 18, 7) - (30, 18, 0))) ∧
+    √(sk ((30, 18, 7) - (30, 18, 0)) ((30, 18, 7) - (30, 18, 0))) = √(sk ((0, 0, 7) - (0, 0, 0)) ((0, 0, 7) - (0, 0, 0))) ∧
+    razdalja (30, 18, 7) (0, 0, 1) 0 = 7 := by
+  have h : nozisce (30, 18, 7) (0, 0, 1) 0 = ((30, 18, 0) : V3) := by norm_num [nozisce, sk, Prod.ext_iff]
+  refine ⟨by norm_num [Prod.ext_iff], ?_, h, by rw [razdalja, h], by norm_num [sk],
+    razdalja_eq h (by norm_num [sk]) (by norm_num)⟩
+  rintro ⟨x1, x2, x3⟩ hX ⟨y1, y2, y3⟩ hY
+  razvij
+  linarith
+example := (primer4_tla.2.1) kB (by norm_num [ravnina, sk, kB]) kC (by norm_num [ravnina, sk, kC])
+
 /-- Primer 4 (A(0,0,0), B(30,0,0), C(30,18,0), F(30,0,7), G(30,18,7)): nožišče G na tleh je C, razdalja
 GC = AE = 7 m; nožišče na steni ABFE (y = 0) je F, razdalja GF = BC = 18 m; GF je vzporeden z BC, ta pa
 pravokoten na AB in BF.
@@ -713,6 +1144,67 @@ theorem primer4 :
   exact ⟨h1, razdalja_eq h1 (by norm_num [sk]) (by norm_num), h2,
     razdalja_eq h2 (by norm_num [sk]) (by norm_num), by norm_num [Prod.ext_iff], by norm_num [sk],
     by norm_num [sk]⟩
+
+/-- Pravokotnica na ravnino n·X = c: če je T − T' = k·n in je T' v ravnini, je T' nožišče, TT' pravokotna na vse smeri ravnine
+in razdalja |TT'|.
+pomozno – orodje (razdalja z robom kvadra) -/
+theorem rob_razdalja {T T' n : V3} {c k d : ℝ} (hn : n ≠ 0) (h : T - T' = k • n) (hT : T' ∈ ravnina n c)
+    (hd : sk (T - T') (T - T') = d ^ 2) (hd0 : 0 ≤ d) :
+    (∀ X ∈ ravnina n c, ∀ Y ∈ ravnina n c, sk (T - T') (X - Y) = 0) ∧ nozisce T n c = T' ∧ razdalja T n c = d := by
+  simp only [ravnina, Set.mem_ofPred_eq] at hT
+  have hp := sk_pos n hn
+  have e : nozisce T n c = T' := by
+    have e1 : sk n T = c + k * sk n n := by
+      have := (sk_pravila n T T' 1).1
+      rw [h, (sk_pravila n n 0 k).2.2.1, hT] at this; linarith
+    rw [nozisce, e1, add_sub_cancel_left, mul_div_cancel_right₀ _ hp.ne', ← h]; abel
+  refine ⟨fun X hX Y hY => ?_, e, razdalja_eq e hd hd0⟩
+  simp only [ravnina, Set.mem_ofPred_eq] at hX hY
+  rw [h, (sk_pravila n _ 0 k).2.1, (sk_pravila n X Y 1).1, hX, hY]; ring
+
+/-- Korak za korakom 1 (kvader 4 × 3 × 2, A = (0, 0, 0), D = (0, 3, 0), H = (0, 3, 2)): rob HD je pravokoten na tla z = 0,
+razdalja H do tal je |HD| = 2.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#korak1
+besedilo: »Ravnina $ABCD$: iz $H$ gre navzdol rob $HD$, pravokoten na tla. Razdalja je $HD = 2\,\text{cm}$.« -/
+theorem korak1 : (∀ X ∈ ravnina (0, 0, 1) 0, ∀ Y ∈ ravnina (0, 0, 1) 0, sk ((0, 3, 2) - (0, 3, 0)) (X - Y) = 0) ∧
+    nozisce (0, 3, 2) (0, 0, 1) 0 = (0, 3, 0) ∧ razdalja (0, 3, 2) (0, 0, 1) 0 = 2 :=
+  rob_razdalja (k := 2) (by simp [Prod.ext_iff]) (by norm_num [Prod.ext_iff]) (by norm_num [ravnina, sk])
+    (by norm_num [sk]) (by norm_num)
+example := (korak1.1) kB (by norm_num [ravnina, sk, kB]) kC (by norm_num [ravnina, sk, kC])
+
+/-- Korak za korakom 2: rob HG (G = (4, 3, 2)) je vzporeden z AB (G − H = B − A, različni premici brez skupne točke v isti
+ravnini) in pravokoten na desno steno x = 4; razdalja je |HG| = 4.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#korak2
+besedilo: »Ravnina $BCGF$ (desna stena): iz $H$ gre proti njej rob $HG$, vzporeden z $AB$. Razdalja je $HG = 4\,\text{cm}$.« -/
+theorem korak2 : vzporedni (premica (0, 3, 2) (4, 3, 2)) (premica (0, 0, 0) (4, 0, 0)) ∧
+    (∀ X ∈ ravnina (1, 0, 0) 4, ∀ Y ∈ ravnina (1, 0, 0) 4, sk ((0, 3, 2) - (4, 3, 2)) (X - Y) = 0) ∧
+    nozisce (0, 3, 2) (1, 0, 0) 4 = (4, 3, 2) ∧ razdalja (0, 3, 2) (1, 0, 0) 4 = 4 := by
+  refine ⟨vzporedni_iz (n := (0, 2, -3)) (c := 0) (by simp [Prod.ext_iff]) (by norm_num [ravnina, sk])
+    (by norm_num [ravnina, sk]) (by norm_num [ravnina, sk]) (by norm_num [ravnina, sk]) ?_,
+    rob_razdalja (k := -4) (by simp [Prod.ext_iff]) (by norm_num [Prod.ext_iff]) (by norm_num [ravnina, sk])
+    (by norm_num [sk]) (by norm_num)⟩
+  rw [Set.disjoint_left]
+  rintro X ⟨t, rfl⟩ ⟨s, hs⟩
+  razvij
+  linarith [hs.2.1]
+example := (korak2.2.1) (4, 0, 0) (by norm_num [ravnina, sk]) (4, 1, 0) (by norm_num [ravnina, sk])
+
+/-- Korak za korakom 3: rob HE (E = (0, 0, 2)) je vzporeden z BC (B = (4, 0, 0), C = (4, 3, 0)) in pravokoten na sprednjo steno
+y = 0; razdalja je |HE| = 3.
+trditev: MAT-OS-9/tocke-premice-in-ravnine-v-prostoru#korak3
+besedilo: »Ravnina $ABFE$ (sprednja stena): iz $H$ gre proti njej rob $HE$, vzporeden z $BC$. Razdalja je $HE = 3\,\text{cm}$.« -/
+theorem korak3 : vzporedni (premica (0, 3, 2) (0, 0, 2)) (premica (4, 0, 0) (4, 3, 0)) ∧
+    (∀ X ∈ ravnina (0, 1, 0) 0, ∀ Y ∈ ravnina (0, 1, 0) 0, sk ((0, 3, 2) - (0, 0, 2)) (X - Y) = 0) ∧
+    nozisce (0, 3, 2) (0, 1, 0) 0 = (0, 0, 2) ∧ razdalja (0, 3, 2) (0, 1, 0) 0 = 3 := by
+  refine ⟨vzporedni_iz (n := (1, 0, 2)) (c := 4) (by simp [Prod.ext_iff]) (by norm_num [ravnina, sk])
+    (by norm_num [ravnina, sk]) (by norm_num [ravnina, sk]) (by norm_num [ravnina, sk]) ?_,
+    rob_razdalja (k := 3) (by simp [Prod.ext_iff]) (by norm_num [Prod.ext_iff]) (by norm_num [ravnina, sk])
+    (by norm_num [sk]) (by norm_num)⟩
+  rw [Set.disjoint_left]
+  rintro X ⟨t, rfl⟩ ⟨s, hs⟩
+  razvij
+  linarith [hs.1]
+example := (korak3.2.1) kB (by norm_num [ravnina, sk, kB]) kF (by norm_num [ravnina, sk, kF])
 
 /-- Korak za korakom (kvader 4 × 3 × 2, H(0, 3, 2)): razdalja do ABCD (z = 0) je 2 (nožišče D), do BCGF
 (x = 4) je 4 (nožišče G), do ABFE (y = 0) je 3 (nožišče E); ADHE (x = 0), DCGH (y = 3) in EFGH (z = 2)

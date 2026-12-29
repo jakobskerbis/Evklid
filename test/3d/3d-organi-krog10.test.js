@@ -50,25 +50,10 @@ test("oko: kite na zrklo po poenostavitvi in na visoki mreži, brez dvostranske 
   // m1: mišice so lastna geometrija (trakovi z vgrajeno kito), kite_na_zrklo ostane za izvirnike Z-Anatomy
   assert.match(izv, /dodaj=\["ocesne_misice", "ocesne_misice_lastne"(, "oko_dodatki_m4")?\], nedotakni=r"\(rectus\|oblique\) muscle/);
   assert.match(izv, /types\.SimpleNamespace\(name=r\[0\], data=r\[1\]\) for r in osnovni/, "isti popravek na izvirnikih (visoka mreža peke)");
-  const oko = json("oko.json");
-  const mis = oko.tkiva["mišica"];
-  assert.equal(mis.dvostransko, undefined, "mišica ni več dvostranska");
-  assert.ok(mis.lak < 0.45, "mišica ni »mokra« (lak < 0,45)");
-  assert.ok(mis.kita?.barva && mis.kita.meja?.length === 2, "kita prevzame barvo beločnice");
 });
 
-test("oko.json, organ.js: limbus, zamik žilnice, rez skozi vidni živec, leča v rezu", () => {
-  const oko = json("oko.json");
-  const L = oko.tkiva["roženica"].limbus;
-  assert.ok(L.barva2 && L.r1 - L.r0 >= 0.001, "limbus: širok prehod v barvo beločnice");
-  assert.ok(oko.pogledi.celota.tkiva["žilnica"].zamik > 0, "žilnica v celoti zamaknjena za beločnico");
-  // m1: leča v prerezu ostane cela in prosojna (bikonveksna oblika, ocena m1), prej rezana
-  assert.equal(oko.tkiva["leča"].brezReza, true);
-  assert.ok(oko.tkiva["leča"].prosojnost < 1, "cela leča je prosojna");
-  const [r] = oko.prerez.ravnine;
-  const disk = oko.tkiva["mrežnica"].mreznicaZile.disk;
-  const dd = r.n.reduce((s, x, i) => s + x * disk[i], 0) + r.d;
-  assert.ok(Math.abs(dd) < 0.0003, `ravnina reza gre skozi papilo (${(dd * 1000).toFixed(2)} mm)`);
+// oko.json je od 23. 12. 2026 lastna gradnja (scripts/atlas/oko2, test/3d/3d-oko2.test.js); tu ostanejo samo orodja pregledovalnika
+test("organ.js, oko-dodelava.mjs: limbus, zamik žilnice", () => {
   const js = beri("public", "3d", "organ.js");
   for (const k of ["function kitaGLSL", "function zamakni", "z.barva2", "orgZn"]) assert.ok(js.includes(k), k);
   const dod = beri("scripts", "atlas", "oko-dodelava.mjs");

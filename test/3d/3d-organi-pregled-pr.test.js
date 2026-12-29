@@ -89,8 +89,9 @@ test("dispose(): materiala rezne ploskve (naravni, učni) in zamenjani učni pre
 });
 
 test("možgani v prerezu: skrita je le odstranjena polobla, ohranjena ima senčni in limbični reženj", () => {
-  const p = organ("mozgani").pogledi.prerez;
-  assert.equal(p.skrijStran, "r");
+  const j = organ("mozgani"), p = j.pogledi.prerez;
+  assert.ok(p.skrijTkiva.length > 0 && p.skrijTkiva.every((t) => t.endsWith("-p")), "skrita so samo tkiva odstranjene poloble (-p)");
+  for (const id of ["senceni", "limbicni"]) assert.ok(j.deli.find((d) => d.id === id).vozlisca.includes(`${id} (skorja)`), `${id} ohranjene poloble`);
   for (const d of ["senceni", "limbicni"]) assert.ok(!(p.skrijMreze || []).includes(d) && !(p.skrijDele || []).includes(d), d);
   assert.ok(!(p.skrijTkiva || []).includes("skorja"));
 });
