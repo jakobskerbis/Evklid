@@ -127,7 +127,7 @@ $$2 + 2 + 3 + 3 + 6 = 16$$
 Izbranih je pet povezav, zato je drevo končano. Naslednja po vrsti, AB ($7$), bi že sklenila cikel.
 
 :::premisli
-V najcenejšem drevesu gre pot od A do F prek C, B, D in E. Koliko stane in zakaj ni enaka najkrajši poti?
+V najcenejšem vpetem drevesu šestih gozdov gre pot od A do F prek C, B, D in E, prehodi po vrsti stanejo $3$, $2$, $6$, $2$ in $3$. V celem grafu obstaja cenejša pot A–C–E–F. Koliko stane pot po drevesu in zakaj drevo ne vsebuje najcenejše poti?
 ---
 Stane $3 + 2 + 6 + 2 + 3 = 16$, najkrajša pot pa $15$. Drevo zmanjšuje skupno ceno vseh povezav, ne razdalje med izbranima vozliščema. Povezava CE ($9$) skrajša pot do E, a je za drevo predraga.
 :::
@@ -138,6 +138,8 @@ Stane $3 + 2 + 6 + 2 + 3 = 16$, najkrajša pot pa $15$. Drevo zmanjšuje skupno 
 (i) $0 \le f(e) \le c(e)$ za vsako povezavo;
 (ii) v vsakem vozlišču razen $s$ in $t$ je vsota pritokov enaka vsoti odtokov.
 **Velikost pretoka** $|f|$ je odtok iz $s$, zmanjšan za pritok v $s$.
+
+Omejitev v vozlišču (na primer zmogljivost skladišča) prevedemo na povezavo: vozlišče razcepimo na vhod in izhod in ju povežemo s povezavo te kapacitete. Več izvorov priključimo na en skupni izvor, več ponorov na en skupni ponor.
 
 :::risba skica
 opis: Usmerjeno omrežje s štirimi vozlišči. Povezave in kapacitete: s v a 3, s v b 2, a v b 3, a v t 2, b v t 3.
@@ -285,7 +287,7 @@ po povečujoči poti pošljemo najmanjšo rezidualno kapaciteto na njej
 1. V–A–D–M: $\min\{8, 5, 8\} = 5$. Skupaj $5$; cev AD je zasičena.
 2. V–B–D–M: $\min\{7, 6, 3\} = 3$. Skupaj $8$; cev DM je zasičena.
 3. V–A–C–M: $\min\{3, 6, 7\} = 3$. Skupaj $11$; cev VA je zasičena.
-4. V–B–D–A–C–M: na odseku od D do A gremo *nazaj* po cevi AD, to pomeni, da del vode iz A preusmerimo v C. Rezidualne kapacitete so $4, 3, 5, 3, 4$, najmanjša je $3$. Skupaj $14$.
+4. Še vedno gre tudi V–B–A–C–M, a po njej le $2$. Več doda pot V–B–D–A–C–M: na odseku od D do A gremo *nazaj* po cevi AD, to pomeni, da del vode iz A preusmerimo v C. Rezidualne kapacitete so $4, 3, 5, 3, 4$, najmanjša je $3$. Skupaj $14$.
 5. Končni pretoki: VA $8$, VB $6$, BA $0$, AC $6$, AD $2$, BD $6$, CM $6$, DM $8$. Preizkus v A: priteče $8$, odteče $6 + 2$. V D: priteče $2 + 6$, odteče $8$.
 6. (b) V rezidualnem omrežju iz V dosežemo B (ostane $1$), od tam A (ostane $2$), od tam D (ostane $3$). Naprej ne gre: AC in DM sta zasičeni. Prerez $S = \{V, A, B, D\}$ ima kapaciteto
 $$c(S) = c(AC) + c(DM) = 6 + 8 = 14$$
@@ -312,7 +314,7 @@ izvor $s$ povežemo z vsakim delavcem, vsak stroj s ponorom $t$, pare usmerimo o
 4. Dokončaj sam: zapiši množico $S$ dosegljivih vozlišč in kapaciteto prereza.
 
 :::premisli
-Kateri prerez dokaže, da štirje ne morejo delati hkrati, in kaj pove o delavnici?
+Delavec 1 zna delati na žagi, 2 na žagi in brusilki, 3 na brusilki, 4 na brusilki, stroju CNC in v lakirnici. Kateri prerez v omrežju delavcev in strojev dokaže, da štirje ne morejo delati hkrati, in kaj pove o delavnici?
 ---
 $S = \{s, 1, 2, 3, \text{žaga}, \text{brusilka}\}$. Iz $S$ vodijo ven povezave $s \to 4$, žaga $\to t$ in brusilka $\to t$, zato je kapaciteta $3$ in pretok $3$ je največji. Vsebinsko: delavci $1$, $2$ in $3$ znajo skupaj le na dva stroja, zato eden od njih ostane brez dela. Pomaga usposobitev enega od njih za CNC ali lakirnico.
 :::

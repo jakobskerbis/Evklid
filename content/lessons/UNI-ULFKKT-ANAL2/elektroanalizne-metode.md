@@ -64,7 +64,7 @@ Kovinske elektrode so tri vrste, razlikujejo se po tem, kaj določa razmerje:
 - **druga vrsta:** kovina s težko topno soljo, $\mathrm{Ag\,|\,AgCl}$, meri $a(\mathrm{Cl^-})$, ker klorid prek topnostnega produkta določa $a(\mathrm{Ag^+})$;
 - **redoks elektroda:** inertna platina meri razmerje oblik v raztopini, npr. $\mathrm{Fe^{3+}/Fe^{2+}}$.
 
-V enačbi je **aktivnost** $a_i = \gamma_i c_i/c^\circ$, kjer je $\gamma_i$ aktivnostni koeficient in $c^\circ = 1\,\mathrm{mol/L}$. Elektroda ne »šteje« vseh delcev analita, ampak se odziva na proste ione. Ker je $\gamma_i$ odvisen od **ionske moči** raztopine, vzorcem in standardom dodamo enak prebitek inertnega elektrolita. Tedaj je $\gamma_i$ povsod približno enak, skrije se v konstanto in elektrodo smemo umeriti kar s koncentracijami.
+V enačbi je **aktivnost** $a_i = \gamma_i c_i/c^\circ$, kjer je $\gamma_i$ aktivnostni koeficient in $c^\circ = 1\,\mathrm{mol/L}$. Elektroda ne »šteje« vseh delcev analita, ampak se odziva na proste ione. Ker je $\gamma_i$ odvisen od **ionske moči** raztopine (mere za koncentracijo in naboj vseh ionov v njej), vzorcem in standardom dodamo enak prebitek inertnega elektrolita. Tedaj je $\gamma_i$ povsod približno enak, skrije se v konstanto in elektrodo smemo umeriti kar s koncentracijami.
 
 **Preizkus:** platinasta žica je v raztopini, kjer je $a(\mathrm{Fe^{3+}}) = a(\mathrm{Fe^{2+}})$. Kolikšen je njen potencial? (Logaritem je $0$, torej $E^\circ = 0{,}77\,\mathrm{V}$.)
 
@@ -72,7 +72,7 @@ V enačbi je **aktivnost** $a_i = \gamma_i c_i/c^\circ$, kjer je $\gamma_i$ akti
 
 **Definicija.** **Ionoselektivna elektroda** (ISE) je merilna elektroda z membrano, na kateri nastane razlika potencialov, odvisna predvsem od aktivnosti izbranega iona.
 
-Elektroni pri tem ne prehajajo skozi membrano. Primeri membran:
+Elektroni pri tem ne prehajajo skozi membrano. V polimerni membrani izbrani ion veže **ionofor**, molekula, ki se mu prilega. Primeri membran:
 
 | Membrana | Ion |
 |---|---|
@@ -84,7 +84,7 @@ Elektroni pri tem ne prehajajo skozi membrano. Primeri membran:
 
 $$E_\mathrm{M} = \frac{RT}{z_iF}\ln\frac{a_i(\text{vzorec})}{a_i(\text{notri})}$$
 
-**Dokaz.** V ravnotežju je elektrokemijski potencial iona v raztopini in v membrani enak:
+**Dokaz.** Elektrokemijski potencial iona je vsota kemijskega potenciala in električnega dela $z_iF\varphi$. V ravnotežju je v raztopini in v membrani enak:
 
 $$\mu_i^\circ + RT\ln a_i + z_iF\varphi = \mu_{i,\mathrm{m}} + z_iF\varphi_\mathrm{m}$$
 
@@ -142,7 +142,7 @@ $$\frac{\Delta a}{a} \approx \frac{\ln 10}{|S|}\,\Delta E$$
 
 Pri $1\,\mathrm{mV}$ je to približno $3{,}9\,\%$ za enovalentni in $7{,}8\,\%$ za dvovalentni ion. Napaka je **relativna**, enaka pri veliki in majhni aktivnosti, dokler smo na ravnem delu krivulje.
 
-Pri standardnem dodatku iz razlike dveh napetosti $K$ odpade, napaka pa je odvisna tudi od velikosti dodatka. V skici je vzorec zobne paste iz primera 3. Najprej premakni konstanto $K$ in primerjaj metodi, nato zmanjšaj dodatek in opazuj, kako se območje rezultata razširi.
+Pri standardnem dodatku iz razlike dveh napetosti $K$ odpade, napaka pa je odvisna tudi od velikosti dodatka. V skici je vzorec zobne paste, ki jo boš računal v Primeru 3. Najprej premakni konstanto $K$ in primerjaj metodi, nato zmanjšaj dodatek in opazuj, kako se območje rezultata razširi.
 
 :::skica standardni-dodatek/dodatek
 opis: Interaktivna skica. Učenec spreminja premik konstante elektrode od −10 do +10 mV in dodatek standarda od 0,05 do 5 mL. Na začetku je premik 0, dodatek 1,00 mL, sprememba napetosti −31,9 mV, obe metodi dasta 1470 mg/kg fluorida. Pri premiku +10 mV umeritvena premica pokaže le 990 mg/kg, standardni dodatek še vedno 1470. Pri dodatku 0,10 mL se napetost spremeni le za 5,8 mV in napaka 1 mV da rezultat med 1230 in 1810 mg/kg.
@@ -235,7 +235,7 @@ $k_{\mathrm{Na,H}}\,a(\mathrm{H^+}) \le 0{,}05\,a(\mathrm{Na^+})$
 3. Izrazi $a(\mathrm{H^+})$ in izračunaj pH.
 
 :::premisli
-Kolikšen je najmanjši pH in kako ga dosežemo, ne da bi vzorec onesnažili z natrijem?
+Natrijeva elektroda ima $k_{\mathrm{Na,H}} = 20$, v vzorcu je $4{,}35 \cdot 10^{-8}\,\mathrm{mol/L}$ $\mathrm{Na^+}$. Kolikšen je najmanjši pH, pri katerem $\mathrm{H^+}$ prispeva največ $5\,\%$ prispevka natrija, in kako ga dosežemo, ne da bi vzorec onesnažili z natrijem?
 ---
 $a(\mathrm{H^+}) \le \dfrac{0{,}05 \cdot 4{,}35 \cdot 10^{-8}}{20} = 1{,}09 \cdot 10^{-10}$, zato je $\mathrm{pH} \ge 9{,}96$, torej okoli $10$.
 
@@ -385,7 +385,7 @@ Pri $I_\mathrm{c} = 0{,}10$ in $z_i = \pm 1$ dobimo $\gamma_i = 0{,}75$. Vzorec 
 - Skozi celico mora teči dovolj velik tok, da je signal merljiv.
 ~ To velja za voltametrijo in amperometrijo. Tu tok signal pokvari, ker povzroči padec napetosti na membrani.
 - Elektroda izmeri celotno koncentracijo elementa v vseh oblikah.
-~ To je bližje AAS. Membrana se odziva na prosti ion; delež v kompleksih ali v nedisociirani kislini ostane neviden.
+~ To je bližje atomski absorpcijski spektrometriji (AAS). Membrana se odziva na prosti ion; delež v kompleksih ali v nedisociirani kislini ostane neviden.
 + Pri stalni ionski moči je napetost linearna funkcija logaritma koncentracije prostega iona.
 - Napetost je sorazmerna s koncentracijo, tako kot absorbanca.
 ~ Beer-Lambertov zakon je linearen v $c$, Nernstova enačba pa v $\log c$. Desetkrat večja koncentracija ne da desetkrat večje napetosti.

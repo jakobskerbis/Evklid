@@ -108,7 +108,7 @@ Vsaka celoštevilska rešitev pristane v natanko enem podproblemu, torej nobene 
 
 Tretji razlog je srce metode. Podproblem z mejo $12{,}6$ lahko vsebuje več celih točk, a če že poznamo rešitev z vrednostjo $13$, nas nobena od njih ne zanima.
 
-**6. Celoten postopek na mizarstvu.** Med odprtimi podproblemi izberemo tistega z najvišjo mejo.
+**6. Celoten postopek na mizarstvu.** Med odprtimi podproblemi izberemo tistega z najvišjo mejo. Optimum podproblema je pogosto tam, kjer novi pogoj seka eno od omejitev: pri $x = 1$ iz $3 \cdot 1 + 5y = 27$ dobimo $y = \frac{24}{5}$.
 
 | podproblem | optimum | meja $\bar z$ |
 |---|---|---|
@@ -155,7 +155,7 @@ opis: Interaktivna skica. Območje sprostitve mizarstva z optimumom (1,5; 4,5) i
 :::
 
 :::premisli
-Kaj bi se spremenilo, če bi točko $(3, 2)$ poznali že pred začetkom, na primer iz izkušenj delavnice?
+Mizarstvo išče največji $z = 3x + 2y$ v celih številih, sprostitev v korenu da mejo $13{,}5$. Kaj bi se spremenilo, če bi dopustno točko $(3, 2)$ poznali že pred začetkom, na primer iz izkušenj delavnice?
 ---
 Končali bi pri korenu. Meja $13{,}5$ se zaokroži na $13$, rekord je $13$, torej boljše rešitve ni. Dober začetni rekord drevo pogosto močno zmanjša, zato ga reševalniki iščejo s hitrimi približnimi metodami.
 :::
@@ -167,7 +167,7 @@ Končali bi pri korenu. Meja $13{,}5$ se zaokroži na $13$, rekord je $13$, tore
 **Dokaz.** *Končnost.* Naj ima $x_j$ cele meje $l_j \le x_j \le u_j$. Vejitev po $x_j$ v vsakem podproblemu skrajša interval vsaj za $1$. Na vsaki poti od korena je zato največ $\sum_j (u_j - l_j)$ vejitev, drevo je končne globine in ima končno vozlišč. Ko so vsi intervali dolgi $0$, je sprostitev nedopustna ali celoštevilska, torej vozlišče zapremo.
 *Pravilnost.* Vejitev ne izgubi nobene celoštevilske rešitve. Zaprto vozlišče ne vsebuje rešitve, ki bi bila boljša od končnega rekorda: pri nedopustnosti je sploh ni, pri celoštevilskosti je najboljša upoštevana, pri meji to pove izrek o sprostitvi. Ko odprtih vozlišč ni, je rekord optimalen. $\square$
 
-**8. Vmesni rezultat z jamstvom.** Pri velikih nalogah postopek pogosto ustavimo prej. Tudi tedaj vemo, kako blizu smo: $z^*$ leži med rekordom $z_r$ in najvišjo mejo $z_m$ še odprtih vozlišč (vključno z rekordom). **Relativna vrzel** je
+**8. Vmesni rezultat z jamstvom.** Pri velikih nalogah postopek pogosto ustavimo prej. Tudi tedaj vemo, kako blizu smo: $z^*$ leži med rekordom $z_r$ in najvišjo mejo $z_m$ še odprtih vozlišč. (Če odprtih vozlišč ni več, je $z_m = z_r$.) **Relativna vrzel** je
 $$g = \frac{z_m - z_r}{z_r}, \qquad z_r > 0$$
 Pri vrzeli $2\,\%$ je optimum kvečjemu $2\,\%$ nad najdeno rešitvijo.
 
@@ -271,7 +271,7 @@ $$2x + 4y \le 120, \qquad x \le 60u, \qquad y \le 20v$$
 4. Dokončaj sam: reši vejo $u = 1$ in odloči.
 
 :::premisli
-Koliko da veja $u = 1$ in katero serijo zažene tovarna?
+Tovarna ima $120$ ur. Stol prinese $25$ € in vzame $2$ uri (največ $60$ kosov), mizica $40$ € in $4$ ure (največ $20$ kosov). Zagon stolov stane $900$ €, mizic $300$ €. Samo mizice dajo $500$ €. Koliko da veja $u = 1$, v kateri zaženemo stole, in kaj tovarna izbere?
 ---
 Pri $u = 1$ je zagon stolov plačan, sprostitev je $z = 25x + 25y - 900$. Ura pri stolih zdaj prinese $12{,}5$ €, pri mizicah $6{,}25$ €, zato $x = 60$ porabi vseh $120$ ur in $y = 0$, $v = 0$. Vrednost je $1500 - 900 = 600$ €, rešitev je celoštevilska in boljša od $500$ €. Tovarna zažene samo stole. Zaokrožitev $u = \frac{1}{3}$ na $1$ pri istem načrtu ($20$ stolov, $20$ mizic) bi prinesla le $500 + 800 - 1200 = 100$ €.
 :::

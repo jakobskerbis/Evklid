@@ -64,7 +64,7 @@ Galvanski člen torej potrebuje:
 
 Potenciala ene same elektrode ne moremo izmeriti, ker voltmeter vedno pokaže razliko dveh. Zato izberemo skupno ničlo.
 
-**Definicija.** **Standardni elektrodni potencial** $E^\circ$ para je standardna napetost člena, v katerem je leva elektroda standardna vodikova, desna pa elektroda tega para. Standardno stanje pomeni aktivnost $1$ za raztopljene snovi in tlak $1\,\mathrm{bar}$ za pline (idealno obnašanje). Podatki spodaj so za $25\,^\circ\mathrm{C}$.
+**Definicija.** **Standardni elektrodni potencial** $E^\circ$ para je standardna napetost člena, v katerem je leva elektroda standardna vodikova, desna pa elektroda tega para. Standardno stanje pomeni aktivnost $1$ za raztopljene snovi in tlak $1\,\mathrm{bar}$ za pline (idealno obnašanje). **Aktivnost** je »učinkovita« koncentracija brez enote; v razredčeni raztopini je približno enaka $c/(1\,\mathrm{mol/L})$. Podatki spodaj so za $25\,^\circ\mathrm{C}$.
 
 :::risba skica
 opis: Navpična lestvica standardnih potencialov v voltih. Od spodaj navzgor: Zn²⁺/Zn −0,76; Fe²⁺/Fe −0,44; Ni²⁺/Ni −0,26; H⁺/H₂ 0,00; Cu²⁺/Cu +0,34; Ag⁺/Ag +0,80; O₂, H⁺/H₂O +1,23. Desno je označena razdalja med cinkom in bakrom, 1,10 V.
@@ -109,7 +109,7 @@ Oba potenciala vzamemo iz tabele kot **redukcijska**, ne da bi jima obračali pr
 
 $$\Delta_\mathrm{r}G = -zFE$$
 
-kjer je $F = 96\,485\,\mathrm{C/mol}$ Faradayeva konstanta, $E$ pa napetost člena, skozi katerega tok (skoraj) ne teče.
+kjer je $\Delta_\mathrm{r}G$ sprememba Gibbsove energije na mol zapisane reakcije, $F = 96\,485\,\mathrm{C/mol}$ Faradayeva konstanta, $E$ pa napetost člena, skozi katerega tok (skoraj) ne teče.
 
 **Izpeljava.** Največje delo, ki ga sistem pri stalnih $T$ in $p$ lahko odda poleg prostorninskega, je $-\Delta_\mathrm{r}G$. Doseže ga pri reverzibilnem delovanju. V členu je to električno delo: naboj $zF$ steče skozi razliko potencialov $E$, torej $zFE = -\Delta_\mathrm{r}G$.
 
@@ -141,7 +141,7 @@ Manjšo. Plina ($1{,}5\,\mathrm{mol}$) izgineta v tekočino, zato je $\Delta_\ma
 
 ### 4. Nernstova enačba
 
-Baterija, ki se prazni, spreminja sestavo svojih raztopin. Kaj se ob tem zgodi z napetostjo, pokaže premica.
+Baterija, ki se prazni, spreminja sestavo svojih raztopin. Sestavo opiše **reakcijski kvocient** $Q_\mathrm{r}$: enak ulomek kot v konstanti ravnotežja $K$, le da vanj vstavimo trenutne vrednosti. Kako je od njega odvisna napetost, pokaže premica.
 
 :::risba graf
 opis: Napetost člena E v odvisnosti od desetiškega logaritma reakcijskega kvocienta Q pri 25 °C. Premica se začne pri standardni napetosti {a} V, ko je log Q enak 0, in pada z naklonom 0,0592/{n} V na dekado. Kjer seka vodoravno os, je člen v ravnotežju in Q je enak K. V aplikaciji drsnika spreminjata standardno napetost in število elektronov.
@@ -295,7 +295,7 @@ $q = zF\,\dfrac{m}{M}, \qquad W = Uq$
 3. Izračunaj energijo in jo pretvori ($1\,\mathrm{kWh} = 3{,}6 \cdot 10^6\,\mathrm{J}$), nato jo primerjaj z energijo pri termonevtralni napetosti.
 
 :::premisli
-Koliko kilovatnih ur in kolikšen izkoristek?
+Elektrolizer dela pri $1{,}85\,\mathrm{V}$ brez izgub toka; za $1{,}00\,\mathrm{kg}$ vodika potrebuje naboj $9{,}57 \cdot 10^7\,\mathrm{C}$. Koliko kilovatnih ur porabi in kolikšen je izkoristek glede na termonevtralno napetost $1{,}48\,\mathrm{V}$?
 ---
 $W = 1{,}85 \cdot 9{,}57 \cdot 10^7 = 1{,}77 \cdot 10^8\,\mathrm{J}$, to je približno $49\,\mathrm{kWh}$.
 
@@ -377,7 +377,7 @@ Odpadna kopel ($200\,\mathrm{L}$, $25\,^\circ\mathrm{C}$) vsebuje $\mathrm{Cu^{2
 **Rešitev:**
 
 1. a) Katoda na začetku: $E(\mathrm{Cu}) = 0{,}34 + \dfrac{0{,}0592}{2}\log 0{,}050 = 0{,}301\,\mathrm{V}$.
-2. Anoda: za $\mathrm{O_2 + 4\,H^+ + 4\,e^- \rightleftharpoons 2\,H_2O}$ je $E = 1{,}23 - 0{,}0592 \cdot \mathrm{pH} = 1{,}171\,\mathrm{V}$.
+2. Anoda: za $\mathrm{O_2 + 4\,H^+ + 4\,e^- \rightleftharpoons 2\,H_2O}$ je $z = 4$ in $Q_\mathrm{r} = 1/[\mathrm{H^+}]^4$, zato je $E = 1{,}23 - 0{,}0592 \cdot \mathrm{pH} = 1{,}171\,\mathrm{V}$.
 3. Najmanjša napetost: $1{,}171 - 0{,}301 = 0{,}87\,\mathrm{V}$. Dejanska je večja zaradi prenapetosti in upornosti.
 4. b) Ostane $0{,}050 \cdot 10^{-4} = 5{,}0 \cdot 10^{-6}\,\mathrm{mol/L}$: $E(\mathrm{Cu}) = 0{,}34 + \dfrac{0{,}0592}{2}\log(5{,}0 \cdot 10^{-6}) = 0{,}183\,\mathrm{V}$.
 5. Nikelj: $E(\mathrm{Ni}) = -0{,}26 + \dfrac{0{,}0592}{2}\log 0{,}050 = -0{,}299\,\mathrm{V}$. Katoda pri $0{,}18\,\mathrm{V}$ je skoraj $0{,}5\,\mathrm{V}$ višje, zato se nikelj ne izloča. Ločitev je mogoča, če potencial katode nadzorujemo med tema vrednostma.
