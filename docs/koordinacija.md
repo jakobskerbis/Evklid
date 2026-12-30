@@ -18,7 +18,9 @@ Kdo kaj dela, kdo je lastnik katerih datotek in kaj sme nit sama. Velja za vse n
 
 ## 1. Pred delom
 
-1. Poženi `node scripts/spomin.mjs zacni "<ime niti>"`: nove in spremenjene odločitve, tvoj delovni zapis, blokade.
+1. Poženi `node scripts/spomin.mjs zacni "<ime niti>"`: nove in spremenjene odločitve, tvoj delovni zapis, blokade in
+   začasne zapore združitev (razdelek »zapora« v `docs/koordinacija-stanje.md` na živi veji). Pred **vsako** združitvijo ga
+   poženi še enkrat.
 2. Preveri lastnika datotek, ki jih boš spremenil (§3), in odprte PR za isto področje.
 3. Če je možen spor, najavi prevzem v živem delu (datoteke, veja, PR).
 4. Delaj na svoji veji in v svojem worktree. Ena veja naenkrat na pisca.
@@ -175,5 +177,6 @@ spremenila kakovost (meritve z n) in ali je pilot bližje; tri največja tveganj
 ## 11. Projektni spomin: kdo skrbi zanj
 
 Trajno naročilo j, 30. 12. 2026. Vsaka nit zapiše svoje odločitve in delo. Koordinator skrbi za celovitost in ob menjavi
-prevzame tudi to odgovornost; postopek (sproti, dnevno, tedensko, mesečno) in kaj teče samodejno:
+prevzame tudi to odgovornost. Pregled stanja profila B po naročilu j (30. 12.) trajno vzdržuje koordinator B, z istimi orodji.
+Postopek (sproti, dnevno, tedensko, mesečno) in kaj teče samodejno:
 [`docs/wiki/spomin/VZDRZEVANJE.md`](wiki/spomin/VZDRZEVANJE.md).

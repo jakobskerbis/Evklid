@@ -54,15 +54,19 @@ export function beriMapo(koren, r, mapa, ujema = /\.md$/) {
 
 const pocakaj = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-// izracunaj(ref) vrne { spremembe: Map(pot → besedilo | null = izbriši), rezultat }. Kliče se znova ob vsakem poskusu.
+// izracunaj(ref) vrne { spremembe: Map(pot → besedilo | null = izbriši), rezultat } ali { ponovi: razlog }. Kliče se znova ob
+// vsakem poskusu. Če je push uspel, odgovor pa se je izgubil, naslednji poskus prepozna svoj commit in ne zapiše še enkrat.
 export function zapisiNaVejo(koren, izracunaj, sporocilo, { veja = VEJA, poskusov = Number(process.env.SPOMIN_POSKUSOV) || 8 } = {}) {
-  let zadnja = "";
+  let zadnja = "", poslan = null;
+  const jePoslan = () => poslan && git(koren, ["merge-base", "--is-ancestor", poslan.commit, ref(veja)], { dovoli: true }).ok;
   for (let i = 0; i < poskusov; i++) {
     if (i) pocakaj(Math.min(4000, 150 * 2 ** i) * (0.5 + Math.random()));
     const f = prevzemi(koren, veja);
     if (!f.ok) { zadnja = f.napaka; continue; }
     const konica = git(koren, ["rev-parse", ref(veja)]).trim();
-    const { spremembe, rezultat } = izracunaj(konica);
+    if (jePoslan()) return { ok: true, ...poslan, potrjeno: true };
+    const { spremembe, rezultat, ponovi } = izracunaj(konica);
+    if (ponovi) { zadnja = ponovi; continue; }
     const indeks = path.join(os.tmpdir(), `spomin-${process.pid}-${Date.now()}-${i}`);
     const env = { GIT_INDEX_FILE: indeks };
     try {
@@ -78,12 +82,13 @@ export function zapisiNaVejo(koren, izracunaj, sporocilo, { veja = VEJA, poskuso
       const ime = oseba("user.name", "Claude"), posta = oseba("user.email", "noreply@anthropic.com");
       const commit = git(koren, ["commit-tree", drevo, "-p", konica], { vhod: `${sporocilo(rezultat)} [skip ci]\n`, env: { GIT_AUTHOR_NAME: ime, GIT_AUTHOR_EMAIL: posta, GIT_COMMITTER_NAME: ime, GIT_COMMITTER_EMAIL: posta } }).trim();
       const p = git(koren, ["push", "-q", ODDALJENO, `${commit}:refs/heads/${veja}`], { dovoli: true });
-      if (!p.ok) { zadnja = p.napaka; continue; }
+      if (!p.ok) { zadnja = p.napaka; poslan = { commit, rezultat }; continue; }
       // Potrdi pri strežniku, ne samo z izhodno kodo push: ali je commit res del veje.
       // (Push se ne ponovi: ponovitev bi odločitvi dala drugo številko.)
       const potrjeno = [0, 500, 1500].some((ms) => { if (ms) pocakaj(ms); return prevzemi(koren, veja).ok && git(koren, ["merge-base", "--is-ancestor", commit, ref(veja)], { dovoli: true }).ok; });
       return { ok: true, commit, rezultat, potrjeno };
     } finally { fs.rmSync(indeks, { force: true }); fs.rmSync(`${indeks}.lock`, { force: true }); }
   }
+  if (poslan && prevzemi(koren, veja).ok && jePoslan()) return { ok: true, ...poslan, potrjeno: true };
   return { ok: false, napaka: zadnja || "neznana napaka" };
 }

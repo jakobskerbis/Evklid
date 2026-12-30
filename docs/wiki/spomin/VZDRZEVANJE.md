@@ -17,7 +17,7 @@ tags: [wiki/spomin]
 
 | Kaj | Kdaj | Kje |
 |---|---|---|
-| pregledi na živi veji (stanje, naloge, blokade, odprte odločitve, opozorila) | vsake 3 ure in ob vsakem premiku `main` | `.github/workflows/spomin.yml` |
+| pregledi na živi veji (stanje, naloge, blokade, odprte odločitve, opozorila) | vsake 3 ure, ob spremembi `docs/` ali `scripts/spomin*` na `main` in po vsakem vpisu niti | `.github/workflows/spomin.yml` |
 | opozorila: zastarel zapis (48 ur), manjkajoč naslednji korak, združen PR brez posodobljene odločitve, odločitev predolgo brez PR | isti tok, stran OPOZORILA | `scripts/spomin/zivo.mjs` |
 | številka ADR brez podvojitev in brez izgubljenih zapisov | ob vsakem vpisu | `scripts/spomin/ziva-veja.mjs` |
 | Navodila, Odločitve, register, zavrnjene rešitve | ob vpisu; CI ustavi zastarele | `scripts/spomin/dokumenti.mjs` |
@@ -39,6 +39,8 @@ tags: [wiki/spomin]
 **Sproti:** pogovor j → ali je trajna odločitev? Nit, ki jo dobi, jo zapiše z `odlocitev`. Koordinator brez dostopa do repozitorija jo isti hip
 pošlje niti projektnega spomina s priloženim sporočilom j. Nova nit dobi en stavek: »začni z `node scripts/spomin.mjs zacni`«.
 
+**Koordinator B** po naročilu j (30. 12. 2026) enako skrbi za profil B: isti ukazi, isti register, zapisi niti profila B.
+
 **Dnevno** (nekaj minut):
 1. `node scripts/spomin.mjs spremembe --od <včeraj>`: ali so vse včerajšnje odločitve j zapisane in prav pripisane?
 2. [OPOZORILA](https://github.com/jakobskerbis/Evklid/blob/review/chatgpt-audit/docs/wiki/spomin/OPOZORILA.md): zastarele zapise vrni lastnikom, pozabljene naloge dodeli.
@@ -57,7 +59,10 @@ j obvesti samo o izgubljeni odločitvi, nasprotju, ki ga mora razrešiti, ali pr
 ## Pravila zapisa odločitve
 
 - **Beseda j** gre dobesedno v `odobritev`, **razlaga koordinatorja** v `razlaga`. Nikoli ne mešaj.
-- `potrdil: j` samo z dokazom (kartica ali sporočilo). Brez dokaza `NEPREVERJENO`; predlog ima `potrdil: nihče`.
+- `potrdil: j` samo z dokazom (kartica ali sporočilo). Predlog ali odločitev brez dokaza ima `potrdil: nihče` in stanje ČAKA NA ODOBRITEV;
+  tako ne zavezuje nikogar. Orodje drugačnega vpisa ne sprejme.
+- Odločitev, ki jo je potrdil j, lahko nadomesti ali prekliče samo nova odločitev, ki jo je potrdil j.
+- Spremembo brez svojega PR (`popravi`, vpis koordinatorja) v `main` prinese `prevzemi`: tedensko nit projektnega spomina.
 - **Stanje** (ali velja) in **izvedba** (ali je narejeno, združeno, objavljeno, preverjeno) sta ločeni.
 - Stara odločitev se ne briše in ne prepisuje: nova jo nadomesti (`--nadomesca`).
 - Odločitve z istim `kljuc` se izključujejo: veljavna je lahko samo ena, to preveri CI.
@@ -65,9 +70,12 @@ j obvesti samo o izgubljeni odločitvi, nasprotju, ki ga mora razrešiti, ali pr
 
 ## Spor pri združevanju
 
-Samodejne strani (Navodila, Odločitve, register, zavrnjene) ne rešuj ročno: vzemi katero koli stran, poženi
-`node scripts/spomin.mjs ustvari` in dodaj izid. Spor v `ADR-….md` pomeni, da sta dve niti spremenili isto odločitev: ohrani novejše
-stanje in vse vire.
+1. **Najprej poglej, ali je na `main` kdo ročno dopisal vrstico** v Navodila ali Odločitve (`git diff HEAD...origin/main -- docs/wiki/Navodila.md
+   docs/wiki/Odlocitve.md`). Vsako tako vrstico zapiši z `odlocitev`, sicer jo naslednji korak izbriše.
+2. Samodejnih strani (Navodila, Odločitve, register, zavrnjene) ne rešuj ročno: vzemi katero koli stran.
+3. Spor v `ADR-….md` pomeni, da sta dve niti spremenili isto odločitev: `node scripts/spomin.mjs prevzemi ADR-…` združi podatke z `main` in z
+   žive veje.
+4. `node scripts/spomin.mjs ustvari`, nato `preveri` in commit.
 
 ## Uvajalno obdobje
 

@@ -3,7 +3,7 @@
 import { execFile } from "node:child_process";
 import { datumSl, celica, ZAVEZUJE, zdajUtc } from "./format.mjs";
 import { VEJA, GLAVNA, beri, ref, git, zapisiNaVejo } from "./ziva-veja.mjs";
-import { CAKAJO, MAPA, izVeje, prekrij, napakeZapisa, napakeRegistra } from "./odlocitve.mjs";
+import { CAKAJO, MAPA, izVeje, prekrij, pokriva, napakeZapisa, napakeRegistra } from "./odlocitve.mjs";
 import { vseNiti, zastarela, ZASTARI_UR } from "./niti.mjs";
 
 const GH = "https://github.com/jakobskerbis/Evklid";
@@ -59,6 +59,17 @@ async function podatkiGithuba(odlocitve, niti) {
   return { pri, zdruzeni, objavljeno, neobjavljeno, stanjePr };
 }
 
+// Seja brez dostopa do GitHuba ali evklid.app ne sme pobrisati podatkov, ki jih je prejšnja seja prebrala (strani bi se sicer
+// izmenjevale). Zadnji znani podatki so v datoteki JSON na živi veji.
+const PODATKI_GH = `${SPOMIN}/github.json`;
+export function dopolniGithub(novo, staro) {
+  const s = staro ? JSON.parse(staro) : {};
+  const pri = novo.pri ? novo.pri.map((p) => ({ number: p.number, title: p.title, draft: Boolean(p.draft), head: { ref: p.head?.ref } })) : s.pri ?? null;
+  const zemljevid = (n, st) => new Map(novo.pri ? n : Object.entries(st || {}));
+  const g = { pri, zdruzeni: zemljevid(novo.zdruzeni, s.zdruzeni), stanjePr: zemljevid(novo.stanjePr || [], s.stanjePr), objavljeno: novo.objavljeno || s.objavljeno || null, neobjavljeno: novo.neobjavljeno || s.neobjavljeno || null };
+  return { github: g, json: JSON.stringify({ ...g, zdruzeni: Object.fromEntries(g.zdruzeni), stanjePr: Object.fromEntries(g.stanjePr) }, null, 1) + "\n" };
+}
+
 // Niti iz docs/koordinacija.md §2 (»| profil | nit | … |«), da se vidi, katera nima delovnega zapisa.
 export function nitiIzKoordinacije(besedilo) {
   const r = (besedilo || "").split(/^## /m).find((x) => /^2\. /.test(x)) || "";
@@ -112,6 +123,7 @@ export function strani({ koordinacija = "", niti, main, cakajo, register, github
     for (const n of z.meta.pr || []) { const st = github.zdruzeni.get(String(n).replace("#", "")); if (st && ["PR ODPRT", "V IZVEDBI"].includes(z.meta.izvedba)) op.push(`${adr(z.id)}: PR #${String(n).replace("#", "")} je ${st}, izvedba pa »${z.meta.izvedba}«`); }
     if (z.meta.stanje === "ODOBRENO" && z.meta.izvedba === "NI ZAČETO" && zdaj - Date.parse(z.meta.velja_od) > 14 * 864e5) op.push(`${adr(z.id)}: odobreno pred več kot 14 dnevi, izvedba ni začeta`);
   }
+  for (const z of cakajo) { const m = main.find((x) => x.id === z.id); if (m && String(m.meta.spremenjeno) > String(z.meta.spremenjeno) && !pokriva(m, z)) op.push(`${z.id}: na main manjkajo podatki iz čakajočega zapisa; v naslednjem PR poženi \`node scripts/spomin.mjs prevzemi ${z.id}\``); }
   for (const z of cakajo) if (zdaj - Date.parse(z.meta.spremenjeno) > 7 * 864e5) op.push(`${adr(z.id)}: že več kot 7 dni čaka na PR v main`);
   for (const n of [...cakajo.flatMap(napakeZapisa), ...napakeRegistra(vse)]) op.push(`register: ${n}`);
   S["OPOZORILA.md"] = [...glava("Opozorila", "Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator."), ...(op.length ? op.map((x) => `- ${x}`) : ["Ni opozoril."])];
@@ -128,16 +140,18 @@ export async function osvezi(koren) {
   const { prevzemi } = await import("./ziva-veja.mjs");
   for (const v of [GLAVNA, VEJA]) { const f = prevzemi(koren, v); if (!f.ok) throw new Error(`veje ${v} ni mogoče prebrati: ${f.napaka}`); }
   const main = izVeje(koren, ref(GLAVNA), MAPA, "main");
-  const github = await podatkiGithuba(prekrij(main, izVeje(koren, ref(VEJA), CAKAJO, "")), vseNiti(koren));
+  const prebrano = await podatkiGithuba(prekrij(main, izVeje(koren, ref(VEJA), CAKAJO, "")), vseNiti(koren));
   return zapisiNaVejo(koren, (konica) => {
     const spremembe = new Map();
     const po = new Map(main.map((z) => [z.id, z]));
     let cakajo = izVeje(koren, konica, CAKAJO, "čaka na PR");
-    // Zapis, ki je enak ali novejši že na main, se umakne iz čakalnice.
-    const koncani = cakajo.filter((z) => po.has(z.id) && String(po.get(z.id).meta.spremenjeno) >= String(z.meta.spremenjeno));
+    // Iz čakalnice se umakne samo zapis, katerega vsebina je v celoti že na main (pokriva): številka in čas nista dokaz.
+    const koncani = cakajo.filter((z) => pokriva(po.get(z.id), z));
     for (const z of koncani) spremembe.set(z.pot, null);
     cakajo = cakajo.filter((z) => !koncani.includes(z));
     const prejsnje = Object.fromEntries(["TRENUTNO-STANJE", "AKTIVNE-NALOGE", "BLOKADE", "ODPRTE-ODLOCITVE", "OPOZORILA"].map((i) => [`${SPOMIN}/${i}.md`, beri(koren, konica, `${SPOMIN}/${i}.md`)]));
+    const { github, json } = dopolniGithub(prebrano, beri(koren, konica, PODATKI_GH));
+    if (!process.env.SPOMIN_BREZ_OMREZJA && json !== beri(koren, konica, PODATKI_GH)) spremembe.set(PODATKI_GH, json);
     const s = strani({ koordinacija: beri(koren, ref(GLAVNA), "docs/koordinacija.md"), niti: vseNiti(koren, konica), main, cakajo, register: beri(koren, konica, "docs/revizija/register.md"), github, mainCommit: git(koren, ["rev-parse", "--short=10", ref(GLAVNA)]).trim(), prejsnje });
     for (const [p, b] of Object.entries(s)) if (b !== prejsnje[p]) spremembe.set(p, b);
     return { spremembe, rezultat: { strani: [...spremembe.keys()] } };

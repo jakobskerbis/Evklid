@@ -7,7 +7,6 @@ import { celica } from "./format.mjs";
 
 const GH = "https://github.com/jakobskerbis/Evklid";
 const beri = (koren, rel) => fs.readFileSync(path.join(koren, rel), "utf8").replace(/\r\n/g, "\n");
-const gitDatum = (koren, rel) => spawnSync("git", ["log", "-1", "--format=%cs", "--", rel], { cwd: koren, encoding: "utf8" }).stdout?.trim() || "NEPREVERJENO";
 const glava = (naslov, vir, datum) => [`# ${naslov}`, "", `> Samodejno ustvarjeno z \`node scripts/wiki.mjs\` (${datum}); vir: ${vir}. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).`, ""];
 
 // CSV z narekovaji (polje lahko vsebuje vejico, narekovaj "" in novo vrstico).
@@ -35,7 +34,7 @@ export function stranMerila(koren, datum) {
     if (!poPodrocju.has(x[1])) poPodrocju.set(x[1], []);
     poPodrocju.get(x[1]).push(x);
   }
-  const out = glava("Merila kakovosti (150)", `\`${vir}\`, nazadnje spremenjen ${gitDatum(koren, vir)}`, datum);
+  const out = glava("Merila kakovosti (150)", `\`${vir}\` ([zadnje spremembe](${GH}/commits/main/${vir}))`, datum);
   out.push(`Meril: **${r.length}** na ${poPodrocju.size} področjih. Stanje po registru: ${[...poStanju].map(([k, n]) => `${k} **${n}**`).join(", ")}.`, "",
     "Stanje pove, kaj je zapisal lastnik merila, **ne** kaj je danes izmerjeno; če je datum registra star, so stanja lahko zastarela.", "Pravila merjenja: [Kakovost](../../kakovost/README.md).", "");
   for (const [p, s] of poPodrocju) {

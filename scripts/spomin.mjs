@@ -34,6 +34,8 @@ const POMOC = `Projektni spomin Evklida
       izvedba:  ${IZVEDBE.join(", ")}
       teme:     ${TEME.join("; ")}
   popravi ADR-000012 [--stanje --izvedba --pr --commit --issue --datoteka --navodilo --odobritev --potrdil --pregled-ob]
+      odločitvi, ki jo je potrdil j, stanje spremeniš samo z --odobritev "<nov dokaz>"
+  prevzemi [ADR-000012 …]       čakajoče odločitve z žive veje v tvojo mapo, da gredo v tvoj PR (tudi ob sporu v Gitu)
   spremembe [--od 2026-12-30]   odločitve, spremenjene od datuma
   isci "<besede>" [--stanje --tema --lastnik --od --do --vse]
   ustvari                       znova sestavi Navodila, Odločitve, register in zavrnjene rešitve
@@ -60,11 +62,13 @@ const UKAZI = {
   async zacni(args) {
     const ime = args[0];
     if (!ime) throw new Napaka('Manjka ime niti: node scripts/spomin.mjs zacni "<ime niti>"');
+    const zacetek = zdajUtc();
     const { odlocitve, opozorila } = adr.vse(KOREN);
     for (const o of opozorila) izpisi(`OPOZORILO: ${o}. Izpis je morda star.`);
     const z = niti.najdiNit(KOREN, ime);
     const od = z?.meta.prebral ? new Date(Date.parse(z.meta.prebral) - PREKRIVANJE_MIN * 6e4).toISOString().slice(0, 16) + "Z" : null;
     if (z) {
+      if (z.arhiv) izpisi("OPOZORILO: ta nit je bila zaključena (KONČANA, zapis je v arhivu). Nadaljuj samo, če je prišlo novo naročilo; prvi zapis jo znova odpre.");
       izpisi(`=== TVOJ DELOVNI ZAPIS (${z.pot}, ${z.meta.posodobljeno}) ===`, z.telo.trim(), `Veja ${z.meta.veja} na ${z.meta.commit}; PR ${[].concat(z.meta.pr || []).join(", ") || "ni"}.`);
       if (niti.zastarela(z)) izpisi(`OPOZORILO: zapis je star več kot ${niti.ZASTARI_UR} ur; najprej preveri dejansko stanje.`);
     } else {
@@ -76,10 +80,12 @@ const UKAZI = {
     izpisi("", od ? `=== ODLOČITVE, SPREMENJENE OD TVOJEGA ZADNJEGA BRANJA (${od}): ${nove.length} ===` : `=== ODLOČITVE, KI ŠE NISO NA MAIN: ${nove.length} (vse veljavne: docs/wiki/Navodila.md) ===`, ...(nove.length > NAJVEC_IZPIS ? [`Preveč za izpis (selitev ali dolga odsotnost): preberi docs/wiki/Navodila.md v celoti. Zadnjih ${NAJVEC_IZPIS}:`] : []), ...[...nove].sort((a, b) => b.meta.spremenjeno.localeCompare(a.meta.spremenjeno) || b.id.localeCompare(a.id)).slice(0, NAJVEC_IZPIS).map(vrsticaAdr));
     const stanje = obstajaRef(KOREN, ref(VEJA)) ? [beri(KOREN, ref(VEJA), "docs/wiki/spomin/BLOKADE.md"), beri(KOREN, ref(VEJA), "docs/wiki/spomin/ODPRTE-ODLOCITVE.md")] : [];
     for (const s of stanje.filter(Boolean)) izpisi("", s.replace(/^> .*\n/gm, "").trim().slice(0, 3500));
+    const zapore = (obstajaRef(KOREN, ref(VEJA)) && beri(KOREN, ref(VEJA), "docs/koordinacija-stanje.md") || "").split(/^(?=## )/m).filter((s) => /^## .*(zapor|zamrz|nujno)/i.test(s));
+    if (zapore.length) izpisi("", "=== VELJA ZDAJ ZA VSE NITI (docs/koordinacija-stanje.md na živi veji) ===", ...zapore.map((s) => s.trim().slice(0, 2000)));
     const g = niti.stanjeGita(KOREN);
     izpisi("", "=== DEJANSKO STANJE ===", `Veja ${g.veja} na ${g.commit}; necommitanih datotek ${g.spremenjene.length}${g.spremenjene.length ? `: ${g.spremenjene.slice(0, 20).join(", ")}` : ""}; ${Number.isNaN(g.neposlani) ? "veja nima oddaljene veje" : `neposlanih commitov ${g.neposlani}`}.`);
     if (z && z.meta.commit && !g.commit.startsWith(z.meta.commit.slice(0, 10))) izpisi(`RAZLIKA: zapis pozna commit ${z.meta.commit}, tu je ${g.commit}. Pred delom ugotovi, zakaj.`);
-    if (z) { const i = niti.zapisi(KOREN, ime, { prebral: zdajUtc() }); if (!i.ok) izpisi(`OPOZORILO: branje ni zabeleženo (${i.napaka}); iste odločitve se bodo pokazale znova.`); }
+    if (z) { const i = niti.prebrano(KOREN, ime, zacetek); if (!i.ok) izpisi(`OPOZORILO: branje ni zabeleženo (${i.napaka}); iste odločitve se bodo pokazale znova.`); }
   },
 
   async zapisi(args) {
@@ -88,9 +94,7 @@ const UKAZI = {
     const [ime] = positionals;
     if (!ime || !Object.keys(values).length) throw new Napaka(POMOC);
     if (positionals.length > 1) throw new Napaka(`Odvečna beseda »${positionals[1]}«: je besedilo v narekovajih?`);
-    const v = { ...values };
-    if (!niti.najdiNit(KOREN, ime)) v.prebral = zdajUtc();
-    const i = niti.zapisi(KOREN, ime, v);
+    const i = niti.zapisi(KOREN, ime, { ...values });
     if (!i.ok) neuspeh(i);
     potrdi(i, i.rezultat.pot);
     for (const n of i.rezultat.neujeto) izpisi(`OPOZORILO: --reseno »${n}« ne ustreza nobeni odprti vrstici.`);
@@ -105,11 +109,15 @@ const UKAZI = {
     const { values: v, positionals } = parseArgs({ args, allowPositionals: true, options: { ...Object.fromEntries(eno.map((k) => [k, beseda(false)])), ...Object.fromEntries(Object.keys(vec).map((k) => [k, beseda(true)])) } });
     const manjka = ["tema", "podrocje", "odlocitev", "razlog", "vir", "potrdil", "odobritev"].filter((k) => !v[k]);
     if (positionals.length !== 1 || manjka.length) throw new Napaka(`${manjka.length ? `Manjka: ${manjka.map((k) => `--${k}`).join(", ")}. Česar ne veš, zapiši kot ${NEPREVERJENO}; ne ugibaj.\n\n` : ""}${POMOC}`);
+    v.potrdil = { nihce: "nihče", nepreverjeno: NEPREVERJENO }[slug(v.potrdil)] || v.potrdil;
+    if (!adr.POTRDIL.includes(v.potrdil)) throw new Napaka(`--potrdil je lahko samo: ${adr.POTRDIL.join(", ")}. Kdo natanko in s čim, napiši v --odobritev.`);
+    // Brez dokazane potrditve nova odločitev ne zavezuje nikogar.
+    if (v.potrdil === NEPREVERJENO) { if (v.stanje && ZAVEZUJE.includes(v.stanje)) throw new Napaka(`Potrditev je ${NEPREVERJENO}, zato stanje ne more biti ${v.stanje}: zapiši predlog (--potrdil nihče) ali najdi dokaz.`); v.potrdil = "nihče"; }
     const danes = zdajUtc().slice(0, 10);
     const polna = Boolean(v.kontekst && v.moznosti && v.posledice && v.preverjanje);
     const meta = {
       naslov: positionals[0], vrsta: polna ? "polna" : "kratka", stanje: v.stanje || (v.potrdil === "nihče" ? "ČAKA NA ODOBRITEV" : "VELJAVNO"), izvedba: v.izvedba || "NI ZAČETO", tema: v.tema, podrocje: v.podrocje,
-      nastalo: danes, velja_od: v["velja-od"] || danes, lastnik: v.lastnik || "koordinator", predlagal: v.predlagal || v.potrdil, potrdil: v.potrdil, odobritev: v.odobritev, vir: v.vir,
+      nastalo: danes, velja_od: v["velja-od"] || danes, lastnik: v.lastnik || "koordinator", predlagal: v.predlagal || (v.potrdil === "nit" ? "nit" : NEPREVERJENO), potrdil: v.potrdil, odobritev: v.odobritev, vir: v.vir,
       kljuc: v.kljuc, navodilo: v.navodilo, razlaga: v.razlaga, pregled_ob: v["pregled-ob"],
     };
     for (const [k, polje] of Object.entries(vec)) if (v[k]) meta[polje] = v[k].map((x) => x.replace(/^#/, ""));
@@ -134,6 +142,13 @@ const UKAZI = {
     potrdi(i, positionals[0]);
     await UKAZI.ustvari();
     await preglede();
+  },
+
+  async prevzemi(args) {
+    const i = adr.prevzemiCakajoce(KOREN, args);
+    if (!i.ok) throw new Napaka(i.napaka);
+    izpisi(`V delovno mapo zapisanih: ${i.zapisani.length}${i.zapisani.length ? ` (${i.zapisani.join(", ")})` : ""}. Dodaj jih v svoj PR.`);
+    await UKAZI.ustvari();
   },
 
   async spremembe(args) {

@@ -73,7 +73,7 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 - **Nočni preizkus z navideznimi datumi** (vsako noč ob 23.47 UTC): vsi testi brez brskalnika (strežnik, baza,
   pravila) na koncu februarja, na silvestrovo, ob novem letu in ob premiku ure. Rdeč je samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)).
 - **Nočna matrika** (vsako noč): kalkulator v treh brskalnikih, vse lekcije, klik skozi aplikacijo.
-- **Projektni spomin** (vsake 3 ure in ob premiku `main`, od združitve njegovega PR): živi pregledi nalog, blokad in opozoril
+- **Projektni spomin** (vsake 3 ure in ob spremembi `docs/` ali `scripts/spomin*` na `main`, od združitve njegovega PR): živi pregledi nalog, blokad in opozoril
   ([Vzdrževanje](spomin/VZDRZEVANJE.md)).
 - **Vsi delovni tokovi** z urnikom in pravicami: [seznam](samodejno/tokovi.md).
 - **Stanje CI** (na zahtevo): `node scripts/ci-stanje.mjs <PR>` loči padec od preklica in pokaže nestabilne teste.

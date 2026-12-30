@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
   pull-requests: read
+  checks: read
 concurrency:
   group: projektni-spomin
   cancel-in-progress: false

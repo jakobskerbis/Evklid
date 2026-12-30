@@ -21,7 +21,7 @@ Details live in the linked docs; this file holds only what every session must kn
 ## File ownership
 Exact files and owners: `docs/koordinacija.md` §3. Never change another active thread's files without agreeing first; file a finding instead.
 - **Calculator and answer checking** (`public/graph/*`, `server/practice/check.js` …): only the thread »Prevzemi kalkulator«. Findings go to `docs/revizija/register.md` on branch `review/chatgpt-audit` (next free AUDIT ID).
-- **UI/UX** (layout, CSS, navigation, accessibility): only its owner thread. Findings go to `docs/NACRT-UX-UI.md` §3 (UX-1xx).
+- **UI/UX** (layout, CSS, navigation, accessibility): only its owner thread (none active: ask coordinator A, `docs/koordinacija.md` §2). Findings go to `docs/NACRT-UX-UI.md` §3 (UX-1xx).
 
 ## Review and approval (full rules: `docs/koordinacija.md` §4)
 - Three reviews before merge, `docs/pregled.md`; small fixes need pass 1 plus one reviewer (§1 says what counts as small).

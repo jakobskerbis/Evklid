@@ -13,7 +13,7 @@ tags: [wiki/spomin]
 > - Ponovno odpiranje je dovoljeno, če se je spremenil razlog; to v predlogu povej.
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
+> Vir: 160 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:33 UTC, odtis virov `631d2290b1`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje
@@ -41,8 +41,7 @@ tags: [wiki/spomin]
 
 - **[ADR-000081](../odlocitve/ADR-000081.md) Inštruktor največ 50 besed, izjemoma več** (27. 11. 2026, VELJAVNO): #1215 (prva izvedba) je bil po pomoti potrjen in vrnjen (#1217).
 - **[ADR-000092](../odlocitve/ADR-000092.md) Sprememba poziva: dva pregleda, 3 zagoni prej in 3 potem, kartica** (1. 12. 2026, VELJAVNO): 2 zagona na stran (~8 $, priporočeno) in en zagon (21. 11.): j je izbral 3.
-- **[ADR-000110](../odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni** (9. 12. 2026, ZAVRNJENO): zavrnjeno: Delna meritev: napačnih sodb 6 → 17 od 108 (manjše je boljše). »Vklopi kljub temu«.
-- **[ADR-000114](../odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno** (10. 12. 2026, ZAVRNJENO): zavrnjeno: NEPREVERJENO: vir razloga ne navaja.
+- **[ADR-000110](../odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni** (9. 12. 2026, VELJAVNO): »Vklopi kljub temu«.
 
 ## Vsebina
 

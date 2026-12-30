@@ -3,44 +3,17 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import { razcleni, sestavi, tajno } from "../../scripts/spomin/format.mjs";
-import { napakeZapisa, napakeRegistra, prekrij, sestaviAdr, lokalne } from "../../scripts/spomin/odlocitve.mjs";
+import { napakeZapisa, napakeRegistra, prekrij, lokalne } from "../../scripts/spomin/odlocitve.mjs";
 import { posodobi, zastarela } from "../../scripts/spomin/niti.mjs";
 import { strani, odprteNapake } from "../../scripts/spomin/zivo.mjs";
 import { zastarele } from "../../scripts/spomin/dokumenti.mjs";
+import { KOREN, SKRIPT, tmp, izvor, pripravi, pospravi, g, okolje, sp, spHkrati, klon, naZivi, ODL, NIT, adr } from "../pomocniki/spomin-repo.js";
 
-const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SKRIPT = path.join(KOREN, "scripts/spomin.mjs");
-let tmp, izvor;
-const g = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=T", "-c", "user.email=t@t.invalid", "-c", "commit.gpgsign=false", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, `git ${a.join(" ")}: ${r.stderr}`); return r.stdout.trim(); };
-const okolje = (koren, dod) => ({ ...process.env, SPOMIN_KOREN: koren, SPOMIN_VEJA: "ziva", SPOMIN_BREZ_OMREZJA: "1", GITHUB_ACTIONS: "", ...dod });
-const sp = (koren, args, dod) => { const r = spawnSync(process.execPath, [SKRIPT, ...args], { encoding: "utf8", env: okolje(koren, dod) }); return { koda: r.status, izpis: r.stdout + r.stderr }; };
-const spHkrati = (koren, args) => new Promise((ok) => { const p = spawn(process.execPath, [SKRIPT, ...args], { env: okolje(koren) }); let i = ""; p.stdout.on("data", (d) => (i += d)); p.stderr.on("data", (d) => (i += d)); p.on("close", (koda) => ok({ koda, izpis: i })); });
-const klon = (ime) => { const d = path.join(tmp, ime); g(tmp, "clone", "-q", "-b", "main", izvor, d); return d; };
-const naZivi = (pot) => { const r = spawnSync("git", ["show", `ziva:${pot}`], { cwd: izvor, encoding: "utf8" }); return r.status === 0 ? r.stdout : null; };
-const ODL = (naslov, dod = []) => ["odlocitev", naslov, "--tema", "Pilot", "--podrocje", "pilot", "--odlocitev", "Tako.", "--razlog", "Zato.", "--vir", "kartica", "--potrdil", "j", "--odobritev", "kartica »Da«", ...dod];
-const NIT = ["--narocilo", "Naredi X", "--zdaj", "Delam", "--naslednji", "Poženi Y"];
-
-before(() => {
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), "spomin-test-"));
-  izvor = path.join(tmp, "izvor.git");
-  g(tmp, "init", "-q", "--bare", "-b", "main", izvor);
-  const s = path.join(tmp, "zacetek");
-  fs.mkdirSync(path.join(s, "docs/revizija"), { recursive: true });
-  g(s, "init", "-q", "-b", "main");
-  fs.writeFileSync(path.join(s, "docs/a.md"), "# A\n");
-  g(s, "add", "."); g(s, "commit", "-qm", "main"); g(s, "remote", "add", "origin", izvor); g(s, "push", "-q", "origin", "main");
-  g(s, "checkout", "-q", "--orphan", "ziva");
-  fs.writeFileSync(path.join(s, "docs/revizija/register.md"), "| AUDIT-001 | P1 | jedro | Napačna sodba | x | V IZVEDBI | a | b | |\n");
-  g(s, "add", "."); g(s, "commit", "-qm", "ziva"); g(s, "push", "-q", "origin", "ziva");
-});
-after(() => fs.rmSync(tmp, { recursive: true, force: true }));
-
-const adr = (id, m = {}, r = {}) => { const b = sestaviAdr({ id, naslov: `N ${id}`, vrsta: "kratka", stanje: "VELJAVNO", izvedba: "ZDRUŽENO", tema: "Pilot", podrocje: "p", nastalo: "2026-12-01", velja_od: "2026-12-01", spremenjeno: "2026-12-01T10:00Z", lastnik: "nit", predlagal: "nit", potrdil: "j", odobritev: "kartica", vir: "kartica", ...m }, { "Odločitev": "Tako.", Razlog: "Zato.", ...r }); return { id, pot: `docs/wiki/odlocitve/${id}.md`, besedilo: b, ...razcleni(b) }; };
+before(pripravi);
+after(pospravi);
 
 test("spomin: dve niti hkrati dobita različni številki in noben zapis se ne izgubi", async () => {
   const [a, b, c] = ["h1", "h2", "h3"].map(klon);
@@ -184,7 +157,7 @@ test("spomin: kljuke kažejo na obstoječ ukaz, izpis pred kompakcijo in po njej
 
 test("spomin: delovni tok piše samo na živo vejo in ne more sprožiti zanke", () => {
   const t = fs.readFileSync(path.join(KOREN, ".github/workflows/spomin.yml"), "utf8");
-  assert.match(t, /permissions:\n {2}contents: write\n {2}pull-requests: read\n/);
+  assert.match(t, /permissions:\n {2}contents: write\n {2}pull-requests: read\n {2}checks: read\n/);
   assert.match(t, /branches: \[main\]/); assert.doesNotMatch(t, /git push|ANTHROPIC|secrets\.(?!GITHUB_TOKEN)/);
   assert.match(fs.readFileSync(path.join(KOREN, "scripts/spomin/ziva-veja.mjs"), "utf8"), /\[skip ci\]/);
   for (const [, u] of t.matchAll(/uses: (\S+)/g)) assert.match(u, /@[0-9a-f]{40}$/);

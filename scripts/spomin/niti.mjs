@@ -1,13 +1,14 @@
 // Delovni zapisi niti na živi veji: docs/wiki/spomin/niti/<nit>.md. Zapis je edino, iz česar lahko nit po izgubi pogovora
 // nadaljuje, zato vsako dejstvo dobi čas, stanje Gita pa ukaz prebere sam.
-import { razcleni, sestavi, razdelki, slug, zdajUtc, tajno } from "./format.mjs";
+import { razcleni, sestavi, razdelki, slug, zdajUtc, ocisti, tajno } from "./format.mjs";
 import { VEJA, beri, beriMapo, git, ref, zapisiNaVejo } from "./ziva-veja.mjs";
 
 export const NITI = "docs/wiki/spomin/niti";
 export const ARHIV = `${NITI}/arhiv`;
+const DNEVNIK = `${ARHIV}/dnevnik`; // posebna mapa, da nit »X dnevnik« ne trči z dnevnikom niti »X«
 export const STANJA_NITI = ["DEJAVNA", "ČAKA NA J", "BLOKIRANA", "PREMOR", "KONČANA"];
 export const ZASTARI_UR = 48;
-const POLJA_NITI = ["nit", "stanje", "profil", "podrocje", "lastnik", "naslednji", "veja", "commit", "pr", "adr", "rok", "zacetek", "posodobljeno", "prebral"];
+const POLJA_NITI = ["nit", "stanje", "profil", "podrocje", "lastnik", "veja", "commit", "pr", "adr", "rok", "zacetek", "posodobljeno", "prebral"];
 // Zamenjaj = eno samo trenutno besedilo; dodaj = dnevnik s časi (najnovejše zgoraj); odprto = seznam, ki ga --reseno krajša.
 export const RAZDELKI = [
   ["Naročilo", "zamenjaj", "narocilo"], ["Merila uspeha", "zamenjaj", "merila"], ["Obseg in meje", "zamenjaj", "obseg"],
@@ -36,18 +37,23 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
   const r = razdelki(telo);
   const arhiv = [];
   for (const [naslov, nacin, kljuc] of RAZDELKI) {
-    const v = [].concat(vnosi[kljuc] ?? []).filter((x) => x !== undefined && x !== "");
+    const v = [].concat(vnosi[kljuc] ?? []).filter((x) => x !== undefined && String(x).trim() !== "").map(ocisti);
     if (!v.length) continue;
     if (nacin === "zamenjaj") { r.set(naslov, v.length > 1 ? v.map((x) => `- ${x}`).join("\n") : String(v[0])); continue; }
     const zdaj = vrstice(r.get(naslov));
     const novi = v.map((x) => `- ${cas.replace("T", " ")}: ${String(x).replace(/\s*\n\s*/g, " ")}`);
     const brezCasa = (x) => x.replace(/^- [\d-]+ [\d:]+Z: /, "");
-    const vsi = [...novi.filter((n) => !zdaj.some((s) => brezCasa(s) === brezCasa(n))), ...zdaj];
+    // Dnevnik primerja samo z zadnjim vnosom: »zelen, rdeč, zelen« so trije dogodki. Odprte vrstice se ne podvajajo nikoli.
+    const primerjaj = nacin === "dodaj" ? zdaj.slice(0, 1) : zdaj;
+    const vsi = [...novi.filter((n) => !primerjaj.some((s) => brezCasa(s) === brezCasa(n))).reverse(), ...zdaj];
     if (nacin === "dodaj" && vsi.length > NAJVEC) arhiv.push(`### ${naslov}`, ...vsi.splice(NAJVEC));
     r.set(naslov, vsi.join("\n"));
   }
   const neujeto = [];
   for (const iskano of [].concat(vnosi.reseno ?? [])) {
+    if (!String(iskano).trim()) throw new Error("NEVELJAVNO\n--reseno je prazen: napiši del vrstice, ki je rešena");
+    const ujeti = RAZDELKI.filter(([, nacin]) => nacin === "odprto").flatMap(([naslov]) => vrstice(r.get(naslov)).filter((v) => v.toLowerCase().includes(iskano.toLowerCase())));
+    if (new Set(ujeti.map((v) => v.replace(/^- [\d-]+ [\d:]+Z: /, ""))).size > 1) throw new Error(`NEVELJAVNO\n--reseno »${iskano}« ustreza več vrsticam, navedi daljši del ene:\n${ujeti.join("\n")}`);
     let n = 0;
     for (const [naslov, nacin] of RAZDELKI) {
       if (nacin !== "odprto") continue;
@@ -72,9 +78,8 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
       Number.isNaN(g.neposlani) ? "Veja nima oddaljene veje: commiti so samo lokalni." : g.neposlani ? `${g.neposlani} commitov še ni na GitHubu.` : "",
     ].filter(Boolean).join(" "));
   }
-  if (vnosi.naslednji) meta.naslednji = undefined;
   meta.posodobljeno = cas;
-  if (vnosi.prebral) meta.prebral = vnosi.prebral;
+  if (!staro) meta.prebral = cas;
   const teloN = `# ${meta.nit}\n\n` + RAZDELKI.filter(([n]) => r.get(n)).map(([n]) => `## ${n}\n\n${r.get(n)}`).concat([...r].filter(([n, v]) => n && v && !RAZDELKI.some(([x]) => x === n)).map(([n, v]) => `## ${n}\n\n${v}`)).join("\n\n");
   return { besedilo: sestavi(meta, teloN, POLJA_NITI), arhiv, neujeto };
 }
@@ -90,27 +95,51 @@ export function preglejZapis(besedilo) {
   return n;
 }
 
+const enako = (a, b) => [a, b].map((x) => String(x).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()).reduce((x, y) => x === y);
+// Obstoječi zapis niti na dani konici: dejaven ali v arhivu. Dve različni imeni z isto datoteko se ne smeta prepisati.
+function najdi(koren, r, ime) {
+  for (const pot of [potNiti(ime), `${ARHIV}/${slug(ime)}.md`]) {
+    const besedilo = beri(koren, r, pot);
+    if (besedilo === null) continue;
+    const { meta } = razcleni(besedilo);
+    if (!enako(meta.nit, ime)) throw new Error(`NEVELJAVNO\n${pot} pripada niti »${meta.nit}«: uporabi natanko to ime ali svojo nit poimenuj drugače`);
+    return { pot, besedilo, arhiv: pot.startsWith(ARHIV) };
+  }
+  return null;
+}
+
+// Zabeleži samo, do kdaj je nit prebrala odločitve. Ničesar drugega ne spremeni: stanje Gita v zapisu je sled dela, ki ga
+// svež klon še nima, čas zadnjega zapisa pa pove, kako star je.
+export function prebrano(koren, ime, cas) {
+  return zapisiNaVejo(koren, (konica) => {
+    const z = najdi(koren, konica, ime);
+    if (!z) return { spremembe: new Map(), rezultat: {} };
+    const { meta, telo } = razcleni(z.besedilo);
+    return { spremembe: new Map([[z.pot, sestavi({ ...meta, prebral: cas }, telo, POLJA_NITI)]]), rezultat: { pot: z.pot } };
+  }, () => `Spomin: ${ime} je prebrala odločitve`);
+}
+
 export function zapisi(koren, ime, vnosi) {
   // --veja: zapis za DRUGO nit (njene delovne mape ne vidim); brez nje velja stanje moje mape.
   const veja = [].concat(vnosi.veja ?? [])[0];
   const g = veja ? { tuja: true, veja, commit: git(koren, ["ls-remote", "origin", `refs/heads/${veja}`], { dovoli: true }).izpis.slice(0, 12) || "NEPREVERJENO", spremenjene: [], neposlani: 0 } : stanjeGita(koren);
   const cas = zdajUtc();
   return zapisiNaVejo(koren, (konica) => {
-    const pot = potNiti(ime);
-    const staroArh = beri(koren, konica, `${ARHIV}/${slug(ime)}.md`);
-    const staro = beri(koren, konica, pot) ?? (staroArh && razcleni(staroArh).meta.nit ? staroArh : null);
-    const { besedilo, arhiv, neujeto } = posodobi(staro, ime, vnosi, { cas, git: g });
+    const staro = najdi(koren, konica, ime);
+    const { besedilo, arhiv, neujeto } = posodobi(staro?.besedilo ?? null, ime, vnosi, { cas, git: g });
     const napake = preglejZapis(besedilo);
+    // Zadnja varovalka: noben razdelek starega zapisa ne sme izginiti (seznam odprtih stvari izprazni samo --reseno).
+    if (staro) { const n = razdelki(razcleni(besedilo).telo), odprti = vnosi.reseno ? RAZDELKI.filter(([, x]) => x === "odprto").map(([x]) => x) : []; for (const [k, v] of razdelki(razcleni(staro.besedilo).telo)) if (k && v && !n.get(k) && !odprti.includes(k)) napake.push(`zapis bi izgubil razdelek »${k}«`); }
     if (napake.length) throw new Error(`NEVELJAVNO\n${napake.join("\n")}`);
     const koncana = razcleni(besedilo).meta.stanje === "KONČANA";
-    const spremembe = new Map();
-    if (koncana) { spremembe.set(`${ARHIV}/${slug(ime)}.md`, besedilo); if (beri(koren, konica, pot) !== null) spremembe.set(pot, null); }
-    else { spremembe.set(pot, besedilo); if (staroArh && razcleni(staroArh).meta.nit) spremembe.set(`${ARHIV}/${slug(ime)}.md`, null); }
+    const pot = koncana ? `${ARHIV}/${slug(ime)}.md` : potNiti(ime);
+    const spremembe = new Map([[pot, besedilo]]);
+    if (staro && staro.pot !== pot) spremembe.set(staro.pot, null);
     if (arhiv.length) {
-      const ap = `${ARHIV}/${slug(ime)}-dnevnik.md`;
+      const ap = `${DNEVNIK}/${slug(ime)}.md`;
       spremembe.set(ap, `${(beri(koren, konica, ap) ?? `# ${ime}: starejši vnosi\n`).trimEnd()}\n\n## Prestavljeno ${cas.slice(0, 10)}\n\n${arhiv.join("\n")}\n`);
     }
-    return { spremembe, rezultat: { pot: koncana ? `${ARHIV}/${slug(ime)}.md` : pot, besedilo, neujeto } };
+    return { spremembe, rezultat: { pot, besedilo, neujeto } };
   }, () => `Spomin: ${ime}`);
 }
 
@@ -118,7 +147,9 @@ export function vseNiti(koren, r = ref(VEJA)) {
   return [...beriMapo(koren, r, NITI)].filter(([p]) => !p.startsWith(`${ARHIV}/`)).map(([pot, b]) => ({ pot, ...razcleni(b), razdelki: razdelki(razcleni(b).telo) })).filter((z) => z.meta.nit);
 }
 export function najdiNit(koren, ime) {
-  const vsi = vseNiti(koren);
-  return vsi.find((z) => z.pot === potNiti(ime)) || null;
+  const z = najdi(koren, ref(VEJA), ime);
+  if (!z) return null;
+  const { meta, telo } = razcleni(z.besedilo);
+  return { pot: z.pot, meta, telo, razdelki: razdelki(telo), arhiv: z.arhiv };
 }
 export const zastarela = (z, zdaj = Date.now()) => z.meta.stanje === "DEJAVNA" && zdaj - Date.parse(z.meta.posodobljeno) > ZASTARI_UR * 3600e3;

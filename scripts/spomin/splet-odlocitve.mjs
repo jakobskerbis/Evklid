@@ -74,5 +74,5 @@ function seznamOdlocitev() {
   l.sort((a, c) => izbira.r === "sprem" ? c.c.localeCompare(a.c) || c.id.localeCompare(a.id) : (izbira.r === "staro" ? 1 : -1) * (datum(a).localeCompare(datum(c)) || a.id.localeCompare(c.id)));
   $("fn").textContent = "Zadetkov: " + l.length + " od " + O.vse.length;
   const id = x => "wiki-odlocitve-" + x.toLowerCase();
-  $("fz").innerHTML = l.map(x => '<div class="odl">' + znak(x.s) + (obisk && x.c > obisk ? '<span class="znak caka">NOVO</span>' : '') + '<a href="#' + id(x.id) + '">' + esc(x.n) + '</a><p>' + esc(x.k) + '</p><small>' + esc(x.id + " · velja od " + slo(x.d) + " · potrdil " + x.p + " · " + x.i + " · " + x.t) + '</small>' + (x.z.length ? '<p>Zamenjano z: ' + x.z.map(y => '<a href="#' + id(y) + '">' + y + '</a>').join(", ") + '</p>' : '') + '</div>').join("");
+  $("fz").innerHTML = l.map(x => '<div class="odl">' + znak(x.s) + (obisk && x.c > obisk ? '<span class="znak caka">NOVO</span>' : '') + '<a href="#' + id(x.id) + '">' + esc(x.n) + '</a><p>' + esc(x.k) + '</p><small>' + esc(x.id + " · velja od " + slo(x.d) + " · potrdil " + x.p + " · " + x.i + " · " + x.t) + '</small>' + (x.z.length ? '<p>Zamenjano z: ' + x.z.map(y => '<a href="#' + esc(id(y)) + '">' + esc(y) + '</a>').join(", ") + '</p>' : '') + '</div>').join("");
 }`;

@@ -27,6 +27,11 @@ Izrazi, ki jih uporabljamo pri razvoju Evklida, po skupinah. Iskanje po strani: 
 | **združitev** | PR gre v `main` (preverjen popravek kode brez kartice, drugo na kartici j: [Koordinacija](../koordinacija.md) §4) |
 | **objava** | nova različica `main` začne teči na Renderju (evklid.app) |
 | **predaja** | zapis za novo nit, ko je stara predolga ([Token rules](../token-rules.md) §4) |
+| **ADR** | zapis ene odločitve s stalno številko: kaj, zakaj, kdo jo je potrdil ([Odločitve](Odlocitve.md)) |
+| **delovni zapis** | kaj nit dela, kaj je potrjeno in kaj je naslednji korak, da delo preživi izgubo pogovora ([Začni tukaj](spomin/ZACNI-TUKAJ.md)) |
+| **kompakcija** | samodejno krajšanje dolgega pogovora; podrobnosti se pri tem lahko izgubijo |
+| **worktree** | ločena delovna mapa istega repozitorija, da dve deli ne trčita |
+| **squash** | združitev, pri kateri vsi commiti PR postanejo eden |
 | **B1a, B1–B42** | stalna pravila j v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 
 ## Kakovost in pregledi

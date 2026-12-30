@@ -1,6 +1,6 @@
 # Merila kakovosti (150)
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 33fe8f82dc); vir: `docs/kakovost/register-150.csv`, nazadnje spremenjen 2026-12-23. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit df016a5ea8); vir: `docs/kakovost/register-150.csv` ([zadnje spremembe](https://github.com/jakobskerbis/Evklid/commits/main/docs/kakovost/register-150.csv)). Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Meril: **150** na 30 področjih. Stanje po registru: Ni začeto **148**, V izvedbi **2**.
 

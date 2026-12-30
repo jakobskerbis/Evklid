@@ -9,12 +9,12 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika **153** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
-> - ČAKA NA ODOBRITEV: **3**, VELJAVNO: **124**, NADOMEŠČENO: **21**, ZAVRNJENO: **4**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **3** (manjše je boljše, cilj 0).
+> - Kronika **160** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **132**, NADOMEŠČENO: **21**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
+> Vir: 160 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:33 UTC, odtis virov `631d2290b1`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan
@@ -27,6 +27,7 @@ tags: [wiki/zgodovina]
 
 | Datum | Odločitev | Stanje |
 |---|---|---|
+| 30. 12. 2026 | [ADR-000155](odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice | VELJAVNO |
 | 30. 12. 2026 | [ADR-000153](odlocitve/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor | ČAKA NA ODOBRITEV |
 | 30. 12. 2026 | [ADR-000152](odlocitve/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka | ČAKA NA ODOBRITEV |
 | 30. 12. 2026 | [ADR-000151](odlocitve/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano | ČAKA NA ODOBRITEV |
@@ -36,10 +37,11 @@ tags: [wiki/zgodovina]
 | 30. 12. 2026 | [ADR-000146](odlocitve/ADR-000146.md) Trajni projektni spomin in samodejno vzdrževanje wikija | VELJAVNO |
 | 30. 12. 2026 | [ADR-000145](odlocitve/ADR-000145.md) Vsak ukaz j dobijo vsi profili | VELJAVNO |
 | 30. 12. 2026 | [ADR-000144](odlocitve/ADR-000144.md) Manj kartic: preverjen popravek kode se združi brez kartice | VELJAVNO |
+| 29. 12. 2026 | [ADR-000154](odlocitve/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF | VELJAVNO |
 | 29. 12. 2026 | [ADR-000143](odlocitve/ADR-000143.md) Največ 2 pomočnika naenkrat na nit | VELJAVNO |
 | 29. 12. 2026 | [ADR-000142](odlocitve/ADR-000142.md) Vsaka tema ima referenčni material v učbeniku | VELJAVNO |
 | 29. 12. 2026 | [ADR-000141](odlocitve/ADR-000141.md) UI/UX ima profil A | VELJAVNO |
-| 24. 12. 2026 | [ADR-000140](odlocitve/ADR-000140.md) Fakultetne lekcije: najprej 237 tem iz vsaj 5 programov | VELJAVNO |
+| 24. 12. 2026 | [ADR-000140](odlocitve/ADR-000140.md) Fakultetne lekcije: 237 tem iz vsaj 5 programov (po fiziki UL FMF) | VELJAVNO |
 | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta | VELJAVNO |
 | 24. 12. 2026 | [ADR-000138](odlocitve/ADR-000138.md) Nova navigacijska ureditev s petimi mesti | ZAVRNJENO |
 | 24. 12. 2026 | [ADR-000137](odlocitve/ADR-000137.md) Nov videz »Elementi« | ZAVRNJENO |
@@ -62,17 +64,17 @@ tags: [wiki/zgodovina]
 | 20. 12. 2026 | [ADR-000120](odlocitve/ADR-000120.md) Tedenski pregled izboljšav delovnega toka | VELJAVNO |
 | 20. 12. 2026 | [ADR-000119](odlocitve/ADR-000119.md) Wiki za razvoj v Obsidianu in na spletu | VELJAVNO |
 | 20. 12. 2026 | [ADR-000118](odlocitve/ADR-000118.md) Odgovor, združljiv z zaokroženimi podatki naloge, je pravilen | VELJAVNO |
-| 18. 12. 2026 | [ADR-000117](odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | VELJAVNO |
+| 18. 12. 2026 | [ADR-000117](odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | ČAKA NA ODOBRITEV |
 | 16. 12. 2026 | [ADR-000116](odlocitve/ADR-000116.md) Sodbe s kodo v klepetu so privzeto vklopljene | VELJAVNO |
 | 10. 12. 2026 | [ADR-000115](odlocitve/ADR-000115.md) Načrt dviga Evklida na 9,5: prvih deset nalog | VELJAVNO |
-| 10. 12. 2026 | [ADR-000114](odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno | ZAVRNJENO |
+| 10. 12. 2026 | [ADR-000114](odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno | VELJAVNO |
 | 10. 12. 2026 | [ADR-000113](odlocitve/ADR-000113.md) Ležeč iPad ima postavitev računalnika | VELJAVNO |
 | 10. 12. 2026 | [ADR-000112](odlocitve/ADR-000112.md) Koordinator B objavlja takoj po zelenih testih | NADOMEŠČENO → [ADR-000111](odlocitve/ADR-000111.md) |
 | 10. 12. 2026 | [ADR-000111](odlocitve/ADR-000111.md) Objava samo ponoči med 3. in 5. uro | VELJAVNO |
-| 9. 12. 2026 | [ADR-000110](odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni | ZAVRNJENO |
+| 9. 12. 2026 | [ADR-000110](odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni | VELJAVNO |
 | 9. 12. 2026 | [ADR-000109](odlocitve/ADR-000109.md) Koda po mapah, datoteka največ 1.500 vrstic | VELJAVNO |
 | 9. 12. 2026 | [ADR-000108](odlocitve/ADR-000108.md) Zvezek je na voljo vsem uporabnikom | VELJAVNO |
-| 9. 12. 2026 | [ADR-000107](odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo na dobroimetje API v januarju | VELJAVNO |
+| 9. 12. 2026 | [ADR-000107](odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo, da je AI spet na voljo (januar) | VELJAVNO |
 | 9. 12. 2026 | [ADR-000106](odlocitve/ADR-000106.md) Glas in prepis pod 15 let samo z dovoljenjem starša | VELJAVNO |
 | 8. 12. 2026 | [ADR-000105](odlocitve/ADR-000105.md) ChatGPT je recenzent, ne avtor; njegov pregled ni obvezen | VELJAVNO |
 | 8. 12. 2026 | [ADR-000104](odlocitve/ADR-000104.md) Jedro prevzameta profila A in B, ChatGPT ga ne piše več | VELJAVNO |
@@ -104,6 +106,11 @@ tags: [wiki/zgodovina]
 |---|---|---|
 | 28. 11. 2026 | [ADR-000082](odlocitve/ADR-000082.md) Kalkulator: radiani s π, enote, iskanje orodij | VELJAVNO |
 | 27. 11. 2026 | [ADR-000081](odlocitve/ADR-000081.md) Inštruktor največ 50 besed, izjemoma več | VELJAVNO |
+| 26. 11. 2026 | [ADR-000160](odlocitve/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine | VELJAVNO |
+| 26. 11. 2026 | [ADR-000159](odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev | VELJAVNO |
+| 26. 11. 2026 | [ADR-000158](odlocitve/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo | VELJAVNO |
+| 26. 11. 2026 | [ADR-000157](odlocitve/ADR-000157.md) V preglede vključi tudi človeške strokovnjake | VELJAVNO |
+| 26. 11. 2026 | [ADR-000156](odlocitve/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo | VELJAVNO |
 | 26. 11. 2026 | [ADR-000080](odlocitve/ADR-000080.md) Register napak se redno usklajuje z GitHubom | VELJAVNO |
 | 26. 11. 2026 | [ADR-000079](odlocitve/ADR-000079.md) Navedek Lean sme biti v razlagi kviza, nikoli v vprašanju | VELJAVNO |
 | 26. 11. 2026 | [ADR-000078](odlocitve/ADR-000078.md) »Podobna naloga« samo iz iste šole | VELJAVNO |

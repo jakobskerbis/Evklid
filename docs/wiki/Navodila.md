@@ -9,13 +9,13 @@ tags: [wiki/zacetek]
 [Domov](Domov.md) › Začetek
 
 > [!summary] Na kratko
-> - **115** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
+> - **122** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
 > - Zamenjana navodila so na dnu pod »Ne velja več«; pri vsakem piše, s čim so zamenjana.
 > - Kjer odločitev vsebuje tudi **razlago koordinatorja**, je ta napisana ločeno in ni beseda j.
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
+> Vir: 160 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:33 UTC, odtis virov `631d2290b1`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -25,20 +25,21 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Novejši predlog ne razveljavi starejše potrjene odločitve; razlaga koordinatorja ni tvoje navodilo brez dokaza; kjer dokaza ni, piše NEPREVERJENO | 30. 12. 2026 | [ADR-000148](odlocitve/ADR-000148.md) |
+| Lekcije za fiziko na UL FMF se po vseh pregledih in ob zelenem CI združijo brez kartice (samo lekcije, njihove skice in viri; vse drugo ostane na kartici) | 30. 12. 2026 | [ADR-000155](odlocitve/ADR-000155.md) |
+| Novejši predlog ne razveljavi starejše potrjene odločitve; razlaga koordinatorja ni tvoje navodilo brez dokaza; kjer dokaza ni, piše NEPREVERJENO *Razlaga koordinatorja (ne beseda j):* kratek »ja« ali »vse« niti ne štejejo za odobritev združitve, če stvar ni imenovana (sklep iz D197) | 30. 12. 2026 | [ADR-000148](odlocitve/ADR-000148.md) |
 | Za rutinsko dokumentiranje ne dobivaš kartic; obveščen si samo o pomembnem | 30. 12. 2026 | [ADR-000147](odlocitve/ADR-000147.md) |
 | Vsak tvoj ukaz dobijo vse niti obeh profilov: nit ga takoj zapiše v register odločitev, vsaka nit pa ob začetku prebere spremembe *Razlaga koordinatorja (ne beseda j):* velja za trajna navodila in odločitve, ne za posamezna opravila, da jih dva profila ne delata dvakrat. | 30. 12. 2026 | [ADR-000145](odlocitve/ADR-000145.md) |
 | Preverjen popravek kode (neodvisen pregled, vse najdbe popravljene, CI popolnoma zelen) nit združi sama. Na tvoji kartici ostanejo videz, vsebina, cene, plačila in vse, kar gre k ljudem ali v javnost. PR z oznako NE ZDRUŽI (tudi #646 in #934) se nikoli ne združi brez tebe *Razlaga koordinatorja (ne beseda j):* na kartici ostanejo tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost; popravki kalkulatorja in preverjanja so brez kartice, nova funkcija kalkulatorja na kartici. | 30. 12. 2026 | [ADR-000144](odlocitve/ADR-000144.md), [B1b](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| UI/UX (videz, postavitev, navigacija, dostopnost) vodi ena nit profila A | 29. 12. 2026 | [ADR-000141](odlocitve/ADR-000141.md), [B34](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| UI/UX (videz, postavitev, navigacija, dostopnost) vodi ena nit profila A *Razlaga koordinatorja (ne beseda j):* nit »Izboljšaj UI/UX po celem Evklidu« je končana; do nove lastnice najdbe in vprašanja sprejema koordinator A | 29. 12. 2026 | [ADR-000141](odlocitve/ADR-000141.md), [B34](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | [ADR-000088](odlocitve/ADR-000088.md), [B34](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Pred nalogo preveri, na čem delajo druge niti; ne podvajaj opravljenega dela in obstoječih funkcij | 1. 12. 2026 | [ADR-000087](odlocitve/ADR-000087.md), [B40](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Vsak PR, ki ga nit odpre, takoj spremlja (CI, komentarji) in sproti popravlja, brez vprašanja | 1. 12. 2026 | [ADR-000086](odlocitve/ADR-000086.md), [B4](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, gre brez kartice: pregledi, popolnoma zelen CI, meritev prej in potem, enaka ali boljša pokritost s testi | 1. 12. 2026 | [ADR-000085](odlocitve/ADR-000085.md), [B1a](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, gre brez kartice: pregledi, popolnoma zelen CI, meritev prej in potem, enaka ali boljša pokritost s testi *Razlaga koordinatorja (ne beseda j):* »ne bistveno« iz sporočila j niti berejo strožje: delovanje se ne sme spremeniti nič; tako je zapisano tudi v dobesednem besedilu v koordinaciji §4 | 1. 12. 2026 | [ADR-000085](odlocitve/ADR-000085.md), [B1a](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | O svojem delu te vpraša nit, ki ga dela, na svoji kartici; koordinator daje pregled **Potrditev: NEPREVERJENO** | 1. 12. 2026 | [ADR-000084](odlocitve/ADR-000084.md), [B33](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Vsako odločitev dobiš takoj, ko obstaja, na kartici ali kot oštevilčen seznam, s priporočilom; največ 4 vprašanja, ena tema na vprašanje | 1. 12. 2026 | [ADR-000083](odlocitve/ADR-000083.md), [B2](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md), [B3](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Vsako odločitev dobiš takoj, ko obstaja, na kartici ali kot oštevilčen seznam, s priporočilom; največ 4 vprašanja, ena tema na vprašanje. Združitve so na kartici, razen preverjenih popravkov kode in čistih pospešitev | 1. 12. 2026 | [ADR-000083](odlocitve/ADR-000083.md), [B2](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md), [B3](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Predlog večje spremembe pove: stanje, pomanjkljivost, rešitev, datoteke, vrednost, zahtevnost, merljivi kriteriji, regresijski testi, prednost | 26. 11. 2026 | [ADR-000076](odlocitve/ADR-000076.md), [B42](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Odobritev načrta, kode, združitve in objave so štiri ločene odobritve | 25. 11. 2026 | [ADR-000068](odlocitve/ADR-000068.md), [B11](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Na GitHub (#539 in drugje) gre samo komentar, ki si ga potrdil, z nogo »Generated by Claude Code« | 25. 11. 2026 | [ADR-000067](odlocitve/ADR-000067.md), [B36](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Odobritev načrta, kode, združitve in objave so štiri ločene stvari: ena ne pomeni druge. Velja tam, kjer je tvoja odobritev potrebna (izjemi: preverjen popravek kode in čista pospešitev) | 25. 11. 2026 | [ADR-000068](odlocitve/ADR-000068.md), [B11](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Na #539 gre samo komentar, ki si ga potrdil, z nogo »Generated by Claude Code« | 25. 11. 2026 | [ADR-000067](odlocitve/ADR-000067.md), [B36](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Kalkulator in preverjanje odgovorov spreminja samo njegova nit; drugi pošljejo najdbo v register AUDIT | 24. 11. 2026 | [ADR-000054](odlocitve/ADR-000054.md), [B34](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Prijave napak pregleda Claude in pripravi popravke; predlog nove funkcije se nikoli ne izdela brez tvojega »da« | 20. 11. 2026 | [ADR-000049](odlocitve/ADR-000049.md) |
 | Nič ne gre k ljudem ali v javnost brez tvoje potrditve (e-pošta, vabila, objave, komentarji na #539); ključe in skrivnosti vpišeš sam | 10. 11. 2026 | [ADR-000030](odlocitve/ADR-000030.md), [B1](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md), [B11](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md), [B22](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -47,10 +48,12 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Posnetek zaslona z napako pomeni naročilo popravka do odprtega PR: najprej ponovitev, preizkus na telefonu in računalniku, P0/P1 v živo. Ne velja za varnost, tuje področje, poziv, vsebino, denar in osebne podatke | 21. 12. 2026 | [ADR-000122](odlocitve/ADR-000122.md) |
+| Posnetek zaslona z napako pomeni naročilo popravka do odprtega PR: najprej ponovitev, preizkus na telefonu in računalniku, P0/P1 v živo. Ne velja za varnost, tuje področje, poziv, vsebino, denar in osebne podatke *Razlaga koordinatorja (ne beseda j):* po objavi je pri P0/P1 preizkus v živo obvezen; potrditev ChatGPT je zaželena, a po ADR-000105 ni pogoj | 21. 12. 2026 | [ADR-000122](odlocitve/ADR-000122.md) |
 | Kakovost se meri s 150 merili (`docs/kakovost/`); cilj 9,5; vsaka združitev in vklop po pravilih kartic | 10. 12. 2026 | [ADR-000115](odlocitve/ADR-000115.md) |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | [ADR-000105](odlocitve/ADR-000105.md), [B37](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Vsak popravek ima regresijski test; zelen CI ni dokaz matematične ali pedagoške pravilnosti | 1. 12. 2026 | [ADR-000090](odlocitve/ADR-000090.md), [B8](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| V preglede vključi neodvisne človeške strokovnjake, ne samo AI-agentov | 26. 11. 2026 | [ADR-000157](odlocitve/ADR-000157.md) |
+| Poleg nič napačnih potrditev meri pokritost preverjanja, delež nepreverjenih trditev, zaznavanje napak in lažne alarme; biologija dobi neodvisen testni nabor | 26. 11. 2026 | [ADR-000156](odlocitve/ADR-000156.md) |
 | Register napak (AUDIT) se redno usklajuje z dejanskim stanjem na GitHubu | 26. 11. 2026 | [ADR-000080](odlocitve/ADR-000080.md) |
 | Navaden PR za Lean ima 2 pregleda (zvestoba in napad); `lean.yml`, orodja, varovala in pot do prikaza dokazov 4 | 26. 11. 2026 | [ADR-000075](odlocitve/ADR-000075.md), [B7](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Testi tečejo ob vsakem PR; zelen CI je prvi prehod pregleda, nov push ustavi star zagon, veja mora biti pred združitvijo usklajena z `main` | 6. 11. 2026 | [ADR-000026](odlocitve/ADR-000026.md), [B9](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -62,7 +65,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Decimalke v nalogi so točna števila; definicijsko območje se bere pred okrajšanjem; sistem z neskončno rešitvami mora pokriti vse veje; divergentni integral je »ne obstaja« ali ∞ | 23. 12. 2026 | [ADR-000132](odlocitve/ADR-000132.md) |
+| Decimalke v nalogi so točna števila; definicijsko območje se bere pred okrajšanjem; sistem z neskončno rešitvami mora pokriti vse veje; divergentni integral je »ne obstaja« ali ∞; znak ≠ se bere pravilno | 23. 12. 2026 | [ADR-000132](odlocitve/ADR-000132.md) |
 | V rešitvah nalog se zaokroži samo končni rezultat, ne vmesni *Razlaga koordinatorja (ne beseda j):* da velja za vse generatorje in ne samo za popust, je posplošitev. | 22. 12. 2026 | [ADR-000128](odlocitve/ADR-000128.md) |
 | Matematično jedro (resnice, dokazane v Leanu) je druga kontrola ob SymPy v klepetu; ob neskladju sistem ne sodi | 22. 12. 2026 | [ADR-000127](odlocitve/ADR-000127.md) |
 | Učenec in poročila poznajo samo štiri stopnje: Preverjeno (program je dokazal vse), Delno preverjeno (del ali samo s števili), Ni preverjeno, Napačno | 21. 12. 2026 | [ADR-000123](odlocitve/ADR-000123.md), [B19](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -92,8 +95,9 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
+| Fakultetne lekcije: najprej vsa fizika na UL FMF (88 tem); vsaka fakultetna tema ima referenčni material v učbeniku | 29. 12. 2026 | [ADR-000154](odlocitve/ADR-000154.md) |
 | Vsaka tema ima v učbeniku tudi referenčni material | 29. 12. 2026 | [ADR-000142](odlocitve/ADR-000142.md) |
-| Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 programih; raven vsaj kot sedanje, dokazi Lean in skice sproti, primeri iz stroke študentov; piše jih koordinator B, vsaka združitev na kartici | 24. 12. 2026 | [ADR-000140](odlocitve/ADR-000140.md) |
+| Fakultetne lekcije: 237 tem, ki so v vsaj 5 programih (na vrsti po fiziki UL FMF); raven vsaj kot sedanje, dokazi Lean in skice sproti, primeri iz stroke študentov; piše jih koordinator B, vsaka združitev na kartici (izjema: fizika UL FMF) | 24. 12. 2026 | [ADR-000140](odlocitve/ADR-000140.md) |
 | Lekcije dobijo več ilustracij in interaktivnih skic; najprej Nihanje in Lipidi, vsaka združitev na tvoji kartici | 23. 12. 2026 | [ADR-000135](odlocitve/ADR-000135.md) |
 | »Podobna naloga« je samo iz iste šole (ponovitev nižjega letnika iste šole da, osnovna šola za dijaka ne) | 26. 11. 2026 | [ADR-000078](odlocitve/ADR-000078.md), [B21](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Vsa matematika je izrisana (KaTeX), nikoli surov zapis | 25. 11. 2026 | [ADR-000063](odlocitve/ADR-000063.md), [B21](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -107,7 +111,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Sedanji videz in sedanja navigacija ostaneta; zavrnjenih predlogov (»Elementi«, pet mest) ne predlagaj znova brez tvoje prošnje | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
+| Sedanji videz in sedanja navigacija ostaneta *Razlaga koordinatorja (ne beseda j):* zavrnjenih predlogov (»Elementi«, pet mest) niti ne predlagajo znova brez prošnje j | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
 | Ležeč iPad in večji zasloni na dotik imajo postavitev računalnika | 10. 12. 2026 | [ADR-000113](odlocitve/ADR-000113.md) |
 | Kalkulator kaže ničle periodičnih funkcij s π (ne v stopinjah), označi radiane, računa z enotami in ima iskanje po formulah in orodjih, urejenih po predmetih | 28. 11. 2026 | [ADR-000082](odlocitve/ADR-000082.md) |
 | Vsak klik odpre takoj, razen kjer to ni mogoče | 15. 11. 2026 | [ADR-000040](odlocitve/ADR-000040.md), [B32](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -123,6 +127,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
 | Objava samo ponoči med 3. in 5. uro (Ljubljana), za vse niti obeh profilov; `[nujno]` in ročni zagon takoj; vrnitev na prejšnjo različico z enim klikom | 10. 12. 2026 | [ADR-000111](odlocitve/ADR-000111.md), [B10](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Produkcijske spremembe se uvajajo postopno, z možnostjo hitre vrnitve na prejšnjo različico | 26. 11. 2026 | [ADR-000159](odlocitve/ADR-000159.md) |
 
 ## Denar in stroški
 
@@ -139,9 +144,10 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Član pilota najprej potrdi e-naslov in reši začetni preizkus brez pomoči; ni zid (»Pozneje« pelje naprej); v pilotu ni ponudb in nakupov, strošek AI krije Evklid | 23. 12. 2026 | [ADR-000130](odlocitve/ADR-000130.md), [B28](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Plačane meritve in začetek pilota počakajo, da je v januarju spet na voljo dobroimetje za AI | 9. 12. 2026 | [ADR-000107](odlocitve/ADR-000107.md) |
+| Član pilota najprej potrdi e-naslov in reši začetni preizkus brez pomoči; ni zid (»Pozneje« pelje naprej); v pilotu ni ponudb in nakupov, strošek AI kriješ ti | 23. 12. 2026 | [ADR-000130](odlocitve/ADR-000130.md), [B28](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Plačane meritve in začetek pilota počakajo, da je AI spet na voljo (predvidoma januarja) | 9. 12. 2026 | [ADR-000107](odlocitve/ADR-000107.md) |
 | Konec pilota 31. 1. 2027 | 1. 12. 2026 | [ADR-000093](odlocitve/ADR-000093.md), [B26](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Za drugo fazo pilota pripravi možnost primerjalne skupine | 26. 11. 2026 | [ADR-000160](odlocitve/ADR-000160.md) |
 | Pilot se ne začne, dokler je odprta resna napaka (P0 ali P1) | 26. 11. 2026 | [ADR-000074](odlocitve/ADR-000074.md), [B27](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Zaprt pilot samo s polnoletnimi kandidati za maturo | 25. 11. 2026 | [ADR-000060](odlocitve/ADR-000060.md), [B25](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 
@@ -161,6 +167,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
 | Mikrofon in prepis zvezka za iskanje sta pod 15 let izklopljena, dokler ju ne vklopi starš | 9. 12. 2026 | [ADR-000106](odlocitve/ADR-000106.md), [B24](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Zunanji varnostni pregled je pogoj pred javno komercialno objavo | 26. 11. 2026 | [ADR-000158](odlocitve/ADR-000158.md) |
 | Meritve uporabe so samo anonimne ali psevdonimizirane, po GDPR in s posebnim varstvom mladoletnih | 26. 11. 2026 | [ADR-000070](odlocitve/ADR-000070.md), [B23](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Obvestilo staršem o stiski samo pri otroku, mlajšem od 15 let, in samo za izbrane vrste | 25. 11. 2026 | [ADR-000064](odlocitve/ADR-000064.md), [B24](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
 | Skrite naloge meritev so v repozitoriju samo šifrirane; ključ ima samo j | 19. 11. 2026 | [ADR-000047](odlocitve/ADR-000047.md), [B24](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
@@ -186,10 +193,10 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Vsaka trajna odločitev se zapiše takoj, z razlogom, virom in potrditvijo; stanje dela sproti in pred kompakcijo ali predajo. Naloga ni končana, dokler niso posodobljeni dokumentacija, odločitve, dokazi in zapis dela. Velja za vse niti, pomočnike in prihodnje koordinatorje | 30. 12. 2026 | [ADR-000146](odlocitve/ADR-000146.md) |
+| Vsaka trajna odločitev se zapiše takoj, z razlogom, virom in potrditvijo; stanje dela sproti in pred kompakcijo ali predajo. Naloga ni končana, dokler niso posodobljeni dokumentacija, odločitve, dokazi in zapis dela. Velja za vse niti, pomočnike in prihodnje koordinatorje *Razlaga koordinatorja (ne beseda j):* koordinator B po ločenem naročilu j (30. 12.) trajno vzdržuje pregled stanja profila B; orodja in register so skupni in jih gradi nit projektnega spomina | 30. 12. 2026 | [ADR-000146](odlocitve/ADR-000146.md) |
 | Največ 2 pomočnika (agenta) naenkrat na nit, tudi pri lekcijah | 29. 12. 2026 | [ADR-000143](odlocitve/ADR-000143.md), [B15d](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Privzeto Sonnet 5.6; Opus 5.6 za 3D, lekcije in drugo vsebino, matematiko in preglede. Modeli, ki jih kliče aplikacija, se s tem ne spremenijo | 22. 12. 2026 | [ADR-000129](odlocitve/ADR-000129.md), [B15c](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
-| Vsako noč tečejo testi brez brskalnika z navideznimi datumi (konec februarja, silvestrovo, premik ure) | 20. 12. 2026 | [ADR-000121](odlocitve/ADR-000121.md) |
+| Privzeto Sonnet 5.6; Opus 5.6 za 3D, lekcije in drugo vsebino ter preglede. Modeli, ki jih kliče aplikacija, se s tem ne spremenijo *Razlaga koordinatorja (ne beseda j):* matematike in težjih popravkov j ob tem ni omenil; ostanejo pri Opusu po pravilu s 7. 12. (D206) | 22. 12. 2026 | [ADR-000129](odlocitve/ADR-000129.md), [B15c](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
+| Vsako noč tečejo testi brez brskalnika z navideznimi datumi (konec februarja, silvestrovo, novo leto, premik ure) | 20. 12. 2026 | [ADR-000121](odlocitve/ADR-000121.md) |
 | Vsak ponedeljek zjutraj največ 3 predlogi izboljšav delovnega toka, vsak na kartici | 20. 12. 2026 | [ADR-000120](odlocitve/ADR-000120.md) |
 | Wiki za razvoj je mapa `docs/` (Obsidian, telefon, iPad, splet) | 20. 12. 2026 | [ADR-000119](odlocitve/ADR-000119.md) |
 | Ko nit čaka nate, konča potezo in stanja ne preverja v zanki | 25. 11. 2026 | [ADR-000069](odlocitve/ADR-000069.md), [B5](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |

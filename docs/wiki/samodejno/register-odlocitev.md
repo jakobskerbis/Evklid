@@ -3,13 +3,14 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 153 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:20 UTC, odtis virov `eef74055e2`.
+> Vir: 160 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:33 UTC, odtis virov `631d2290b1`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
-## Odločanje in združevanje (24)
+## Odločanje in združevanje (25)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000155](../odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice | VELJAVNO | PRAVILO DELA | [#1700](https://github.com/jakobskerbis/Evklid/pull/1700) |  |
 | [ADR-000148](../odlocitve/ADR-000148.md) Predlog ali razlaga nista odobritev | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000147](../odlocitve/ADR-000147.md) Za rutinsko dokumentiranje ni kartic | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000145](../odlocitve/ADR-000145.md) Vsak ukaz j dobijo vsi profili | VELJAVNO | PRAVILO DELA | [#1698](https://github.com/jakobskerbis/Evklid/pull/1698) | `docs/koordinacija.md`, `scripts/spomin.mjs` |
@@ -35,15 +36,17 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000030](../odlocitve/ADR-000030.md) Nič ljudem ali v javnost brez j; ključe vpiše j sam | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000029](../odlocitve/ADR-000029.md) Nit sme navaden PR združiti sama po enem pregledu | NADOMEŠČENO | PRAVILO DELA |  |  |
 
-## Kakovost in pregledi (12)
+## Kakovost in pregledi (14)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
 | [ADR-000122](../odlocitve/ADR-000122.md) Napaka s posnetka je naročilo popravka | VELJAVNO | PRAVILO DELA |  | `.claude/skills/napaka-s-posnetka/SKILL.md` |
-| [ADR-000117](../odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | VELJAVNO | NEPREVERJENO |  |  |
+| [ADR-000117](../odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | ČAKA NA ODOBRITEV | NEPREVERJENO |  |  |
 | [ADR-000115](../odlocitve/ADR-000115.md) Načrt dviga Evklida na 9,5: prvih deset nalog | VELJAVNO | V IZVEDBI | [#1452](https://github.com/jakobskerbis/Evklid/pull/1452) | `docs/kakovost/README.md`, `docs/kakovost/register-150.csv` |
 | [ADR-000105](../odlocitve/ADR-000105.md) ChatGPT je recenzent, ne avtor; njegov pregled ni obvezen | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000090](../odlocitve/ADR-000090.md) Vsak popravek ima regresijski test; zelen CI ni dokaz pravilnosti | VELJAVNO | PRAVILO DELA |  |  |
+| [ADR-000157](../odlocitve/ADR-000157.md) V preglede vključi tudi človeške strokovnjake | VELJAVNO | NEPREVERJENO |  |  |
+| [ADR-000156](../odlocitve/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo | VELJAVNO | NEPREVERJENO |  |  |
 | [ADR-000080](../odlocitve/ADR-000080.md) Register napak se redno usklajuje z GitHubom | VELJAVNO | ZDRUŽENO |  | `.github/workflows/revizija-stanje.yml` |
 | [ADR-000075](../odlocitve/ADR-000075.md) Lean: 2 pregleda, za varovala 4 | VELJAVNO | PRAVILO DELA |  | `docs/lean.md` |
 | [ADR-000051](../odlocitve/ADR-000051.md) ChatGPT kot revizor, njegove najdbe v register | NADOMEŠČENO | PRAVILO DELA |  |  |
@@ -78,8 +81,8 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
 | [ADR-000149](../odlocitve/ADR-000149.md) Aplikacija ostane na modelu 5.5 do meritve v januarju | VELJAVNO | NI ZAČETO |  |  |
-| [ADR-000114](../odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno | ZAVRNJENO | BLOKIRANO |  |  |
-| [ADR-000110](../odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni | ZAVRNJENO | BLOKIRANO | [#1403](https://github.com/jakobskerbis/Evklid/pull/1403) |  |
+| [ADR-000114](../odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno | VELJAVNO | BLOKIRANO |  |  |
+| [ADR-000110](../odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni | VELJAVNO | BLOKIRANO | [#1403](https://github.com/jakobskerbis/Evklid/pull/1403) |  |
 | [ADR-000092](../odlocitve/ADR-000092.md) Sprememba poziva: dva pregleda, 3 zagoni prej in 3 potem, kartica | VELJAVNO | PRAVILO DELA | [#1252](https://github.com/jakobskerbis/Evklid/pull/1252) | `docs/zlati-nabor.md` |
 | [ADR-000081](../odlocitve/ADR-000081.md) Inštruktor največ 50 besed, izjemoma več | VELJAVNO | OBJAVLJENO | [#1218](https://github.com/jakobskerbis/Evklid/pull/1218) | `prompts/system_prompt.md` |
 | [ADR-000071](../odlocitve/ADR-000071.md) Inštruktor predlaga pot, učenec izbere | VELJAVNO | OBJAVLJENO |  | `prompts/system_prompt.md` |
@@ -91,12 +94,13 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000008](../odlocitve/ADR-000008.md) »Razloži podrobneje« najprej s cenejšim modelom | VELJAVNO | OBJAVLJENO |  | `docs/stroski-ai.md` |
 | [ADR-000006](../odlocitve/ADR-000006.md) Inštruktor začne z ničelnim predznanjem, znano skrajša | VELJAVNO | OBJAVLJENO | [#82](https://github.com/jakobskerbis/Evklid/pull/82) | `prompts/system_prompt.md` |
 
-## Vsebina (10)
+## Vsebina (11)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000154](../odlocitve/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF | VELJAVNO | V IZVEDBI | [#1700](https://github.com/jakobskerbis/Evklid/pull/1700) | `docs/fakultetne-lekcije-navodila.md` |
 | [ADR-000142](../odlocitve/ADR-000142.md) Vsaka tema ima referenčni material v učbeniku | VELJAVNO | V IZVEDBI | [#1692](https://github.com/jakobskerbis/Evklid/pull/1692) | `server/vsebina/references.js` |
-| [ADR-000140](../odlocitve/ADR-000140.md) Fakultetne lekcije: najprej 237 tem iz vsaj 5 programov | VELJAVNO | V IZVEDBI | [#1685](https://github.com/jakobskerbis/Evklid/pull/1685), [#1688](https://github.com/jakobskerbis/Evklid/pull/1688) | `docs/fakultetne-lekcije-navodila.md` |
+| [ADR-000140](../odlocitve/ADR-000140.md) Fakultetne lekcije: 237 tem iz vsaj 5 programov (po fiziki UL FMF) | VELJAVNO | V IZVEDBI | [#1685](https://github.com/jakobskerbis/Evklid/pull/1685), [#1688](https://github.com/jakobskerbis/Evklid/pull/1688) | `docs/fakultetne-lekcije-navodila.md` |
 | [ADR-000135](../odlocitve/ADR-000135.md) Lekcije z ilustracijami in interaktivnimi skicami | VELJAVNO | ZDRUŽENO | [#1630](https://github.com/jakobskerbis/Evklid/pull/1630) | `content/lessons/README.md`, `public/skice-lekcij/` |
 | [ADR-000078](../odlocitve/ADR-000078.md) »Podobna naloga« samo iz iste šole | VELJAVNO | OBJAVLJENO | [#1153](https://github.com/jakobskerbis/Evklid/pull/1153), [#1479](https://github.com/jakobskerbis/Evklid/pull/1479) | `docs/odpri.md` |
 | [ADR-000063](../odlocitve/ADR-000063.md) Vsa matematika je izrisana s KaTeX | VELJAVNO | OBJAVLJENO | [#1118](https://github.com/jakobskerbis/Evklid/pull/1118) |  |
@@ -125,12 +129,13 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000013](../odlocitve/ADR-000013.md) Prijava samo enkrat | VELJAVNO | OBJAVLJENO | [#225](https://github.com/jakobskerbis/Evklid/pull/225), [#234](https://github.com/jakobskerbis/Evklid/pull/234) |  |
 | [ADR-000005](../odlocitve/ADR-000005.md) Evklid nima načina brez računa | VELJAVNO | OBJAVLJENO |  | `server/accounts/guest.js` |
 
-## Objava (4)
+## Objava (5)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
 | [ADR-000112](../odlocitve/ADR-000112.md) Koordinator B objavlja takoj po zelenih testih | NADOMEŠČENO | PRAVILO DELA |  |  |
 | [ADR-000111](../odlocitve/ADR-000111.md) Objava samo ponoči med 3. in 5. uro | VELJAVNO | PREVERJENO V PRODUKCIJI | [#1139](https://github.com/jakobskerbis/Evklid/pull/1139) | `scripts/render-objava.js`, `.github/workflows/render-posodobitev.yml`, `docs/posodobitve.md` |
+| [ADR-000159](../odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev | VELJAVNO | NEPREVERJENO |  | `docs/objava.md` |
 | [ADR-000052](../odlocitve/ADR-000052.md) Objava takoj po zelenih testih | NADOMEŠČENO | ZDRUŽENO | [#957](https://github.com/jakobskerbis/Evklid/pull/957) |  |
 | [ADR-000048](../odlocitve/ADR-000048.md) Objava ponoči | NADOMEŠČENO | ZDRUŽENO | [#862](https://github.com/jakobskerbis/Evklid/pull/862) |  |
 
@@ -147,13 +152,14 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000022](../odlocitve/ADR-000022.md) Brez mikrotransakcij | VELJAVNO | ZDRUŽENO | [#448](https://github.com/jakobskerbis/Evklid/pull/448) | `server/placila/krediti.js` |
 | [ADR-000015](../odlocitve/ADR-000015.md) Samo odprta orodja, nič vezanega na enega ponudnika | VELJAVNO | PRAVILO DELA |  |  |
 
-## Pilot (7)
+## Pilot (8)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
 | [ADR-000130](../odlocitve/ADR-000130.md) Član pilota najprej reši preizkus znanja sam | VELJAVNO | ZDRUŽENO |  | `docs/NACRT-UX-UI.md` |
-| [ADR-000107](../odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo na dobroimetje API v januarju | VELJAVNO | BLOKIRANO |  |  |
+| [ADR-000107](../odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo, da je AI spet na voljo (januar) | VELJAVNO | BLOKIRANO |  |  |
 | [ADR-000093](../odlocitve/ADR-000093.md) Konec pilota 31. 1. 2027 | VELJAVNO | ZDRUŽENO | [#1256](https://github.com/jakobskerbis/Evklid/pull/1256) | `docs/pilot-pripravljenost.md` |
+| [ADR-000160](../odlocitve/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine | VELJAVNO | NEPREVERJENO |  |  |
 | [ADR-000074](../odlocitve/ADR-000074.md) Pilot se ne začne, dokler je odprta P0 ali P1 | VELJAVNO | PRAVILO DELA |  | `docs/pilot-pripravljenost.md` |
 | [ADR-000060](../odlocitve/ADR-000060.md) Zaprt pilot samo s polnoletnimi kandidati za maturo | VELJAVNO | ZDRUŽENO | [#1121](https://github.com/jakobskerbis/Evklid/pull/1121) | `docs/pilot-pripravljenost.md` |
 | [ADR-000036](../odlocitve/ADR-000036.md) Konec pilota 15. 12. 2026 | NADOMEŠČENO | ZDRUŽENO |  |  |
@@ -170,12 +176,13 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000039](../odlocitve/ADR-000039.md) Posnetki so priloženi neposredno v niti | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000032](../odlocitve/ADR-000032.md) Poročila so slovenska, kratka in preprosta | VELJAVNO | PRAVILO DELA |  |  |
 
-## Zasebnost in varnost (9)
+## Zasebnost in varnost (10)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
 | [ADR-000134](../odlocitve/ADR-000134.md) Soglasje ob profilu ostane slovensko, s prevodom za razumevanje | VELJAVNO | ZDRUŽENO |  | `docs/NACRT-UX-UI.md` |
 | [ADR-000106](../odlocitve/ADR-000106.md) Glas in prepis pod 15 let samo z dovoljenjem starša | VELJAVNO | ZDRUŽENO | [#564](https://github.com/jakobskerbis/Evklid/pull/564), [#1401](https://github.com/jakobskerbis/Evklid/pull/1401) | `docs/mladoletni.md` |
+| [ADR-000158](../odlocitve/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo | VELJAVNO | NEPREVERJENO |  |  |
 | [ADR-000070](../odlocitve/ADR-000070.md) Metrike samo anonimne ali psevdonimizirane | VELJAVNO | ZDRUŽENO |  |  |
 | [ADR-000064](../odlocitve/ADR-000064.md) Starši obveščeni o stiski samo pri otroku pod 15 let | VELJAVNO | ZDRUŽENO | [#1033](https://github.com/jakobskerbis/Evklid/pull/1033) | `server/instruktor/stiska-obvestilo.js`, `docs/mladoletni.md` |
 | [ADR-000047](../odlocitve/ADR-000047.md) Skrite naloge meritev so šifrirane, ključ ima samo j | VELJAVNO | ZDRUŽENO | [#878](https://github.com/jakobskerbis/Evklid/pull/878), [#1149](https://github.com/jakobskerbis/Evklid/pull/1149) |  |
@@ -231,6 +238,7 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 
 ## Odprte odločitve
 
+- [ADR-000117](../odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI (ČAKA NA ODOBRITEV, lastnik koordinator)
 - [ADR-000151](../odlocitve/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
 - [ADR-000152](../odlocitve/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
 - [ADR-000153](../odlocitve/ADR-000153.md) Vadnica: ali »7/20« velja kot končni številski odgovor (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
@@ -264,14 +272,20 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 Veljavne odločitve, pri katerih potrditev ali izvedba nima dokaza:
 
 - [ADR-000084](../odlocitve/ADR-000084.md) O delu niti vpraša ta nit na svoji kartici: potrditev
-- [ADR-000117](../odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI: potrditev in izvedba
 - [ADR-000131](../odlocitve/ADR-000131.md) Oko in možgani se zgradijo na novo: izvedba
 - [ADR-000150](../odlocitve/ADR-000150.md) Brezplačni paket je brez oglasov: potrditev in izvedba
+- [ADR-000156](../odlocitve/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo: izvedba
+- [ADR-000157](../odlocitve/ADR-000157.md) V preglede vključi tudi človeške strokovnjake: izvedba
+- [ADR-000158](../odlocitve/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo: izvedba
+- [ADR-000159](../odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev: izvedba
+- [ADR-000160](../odlocitve/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine: izvedba
 
 ## Kdaj odločitev znova presoditi
 
-- 5. 1. 2027: [ADR-000107](../odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo na dobroimetje API v januarju
+- 5. 1. 2027: [ADR-000107](../odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo, da je AI spet na voljo (januar)
 - 10. 1. 2027: [ADR-000149](../odlocitve/ADR-000149.md) Aplikacija ostane na modelu 5.5 do meritve v januarju
 - 13. 1. 2027: [ADR-000146](../odlocitve/ADR-000146.md) Trajni projektni spomin in samodejno vzdrževanje wikija
 - 15. 1. 2027: [ADR-000093](../odlocitve/ADR-000093.md) Konec pilota 31. 1. 2027
+- 15. 1. 2027: [ADR-000110](../odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni
+- 15. 1. 2027: [ADR-000114](../odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno
 - 20. 1. 2027: [ADR-000116](../odlocitve/ADR-000116.md) Sodbe s kodo v klepetu so privzeto vklopljene

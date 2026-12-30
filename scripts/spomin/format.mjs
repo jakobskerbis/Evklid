@@ -95,6 +95,11 @@ export function razdelki(telo) {
   return out;
 }
 
+// Besedilo polja ne sme odpreti razdelka ali ograje kode: naslednje branje bi razdelke za njim pogoltnilo.
+export const ocisti = (t) => String(t).replace(/\r\n?/g, "\n").replace(/^(\s*)(?:`{3,}|~{3,})/gm, "$1'''").replace(/^#{1,2}(?=\s)/gm, "###");
+// Strogo naraščajoč čas spremembe, da ima vsaka različica istega zapisa svoje mesto v zaporedju (natančnost je minuta).
+export const casPo = (prej, zdaj = zdajUtc()) => (prej && String(prej) >= zdaj ? zdajUtc(new Date(Date.parse(prej) + 6e4)) : zdaj);
+
 export const zdajUtc = (d = new Date()) => d.toISOString().slice(0, 16) + "Z";
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 export const datumSl = (d) => { const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}. ${+m[2]}. ${m[1]}` : String(d || NEPREVERJENO); };
@@ -110,9 +115,11 @@ const TAJNO = [
   [/\bAIza[0-9A-Za-z_-]{30,}/, "ključ Google"],
   [/\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/, "žeton JWT"],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "zasebni ključ"],
-  [/\b(?:geslo|password|passwd|secret|api[_-]?key)\s*[=:]\s*["']?(?!\.\.\.|<|\*|…)[^\s"'`,;)]{8,}/i, "geslo ali skrivnost"],
-  [/\b[A-Za-z0-9._%+-]+@(?!example\.|anthropic\.com|evklid\.app)[A-Za-z0-9-]+\.[A-Za-z]{2,}\b/, "e-poštni naslov"],
-  [/(?<![\d.#-])(?:\+386|00386)[\s\d/-]{8,}|(?<![\d.#/-])0(?:31|40|41|51|64|65|68|69|70|71)[ /-]\d{3}[ -]\d{3}\b/, "telefonska številka"],
+  [/\brnd_[A-Za-z0-9]{12,}/, "ključ Render"],
+  [/\bBearer\s+[A-Za-z0-9._~+/-]{16,}/i, "žeton Bearer"],
+  [/(?<![A-Za-z])(?:geslo|password|passwd|secret|api[_-]?key|access[_-]?token)["']?\s*[=:]\s*["']?(?!process\.env|\$|\.\.\.|<|\*|…)[^\s"'`,;)]{8,}/i, "geslo ali skrivnost"],
+  [/\b(?!git@)[A-Za-z0-9._%+-]+@(?!example\.|anthropic\.com|evklid\.app|users\.noreply\.|\d+x\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/, "e-poštni naslov"],
+  [/(?<![\d.#-])(?:\+386|00386)[\s\d/-]{8,}|(?<![\w.#/-])0(?:31|40|41|51|64|65|68|69|70|71)(?:[ /-]\d{3}[ -]\d{3}|\d{6})\b/, "telefonska številka"],
 ];
 export function tajno(besedilo) {
   return TAJNO.filter(([re]) => re.test(besedilo)).map(([, ime]) => ime);

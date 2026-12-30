@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 33fe8f82dc); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit df016a5ea8); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -16,13 +16,13 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `server/jedro/` | 22 | 3198 | [vidnost.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/vidnost.js) Vidnost v iskalnikih in pri pomočnikih AI (j 2026-11-10): Google AI je evklid.app zamenjal s tujimi projekti | – |
 | `server/mobile/` | 12 | 1567 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/mobile/index.js) Strežniški del mobilne aplikacije (mobile/): prijava brez piškotkov, prijava z Apple, | – |
 | `server/napredek/` | 6 | 2596 | [progress.js](https://github.com/jakobskerbis/Evklid/blob/main/server/napredek/progress.js) Napredovanje: prilagodljiva težavnost, obvladanje tem, odklepanje sklopov, | – |
-| `server/orodja/` | 9 | 3568 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/orodja/ustno.js) Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). | – |
+| `server/orodja/` | 9 | 3574 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/orodja/ustno.js) Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). | – |
 | `server/pilot/` | 12 | 4096 | [pilot-naloge.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/pilot-naloge.js) Naloge za člane pilota (j 2026-11-06): »Pomagaj izboljšati Evklid« v zavihku Jaz. | – |
 | `server/placila/` | 9 | 2102 | [odstop.js](https://github.com/jakobskerbis/Evklid/blob/main/server/placila/odstop.js) Funkcija za odstop od pogodbe (ZVPot-1A, nov 138.a člen; Direktiva (EU) 2023/2673, člen 11a Direktive 2011/83/EU). | – |
 | `server/poraba/` | 8 | 1812 | [usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js) Poraba AI: beleženje žetonov in stroška, dnevne omejitve, mesečni proračun. | – |
 | `server/practice/` | 62 | 93245 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/practice/index.js) Register generatorjev in ustvarjanje nalog. | Prevzemi kalkulator |
 | `server/preverjanje/` | 37 | 11734 | [sodba-cas.js](https://github.com/jakobskerbis/Evklid/blob/main/server/preverjanje/sodba-cas.js) Sodba učenčevega koraka s SymPy (naročilo j, 6. 12. 2026: »čim več matematičnih sodb naj temelji na neodvisnem, | – |
-| `server/priprava/` | 12 | 3355 | [poti.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/poti.js) Poti priprave na test iz zapiskov (docs/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter | – |
+| `server/priprava/` | 12 | 3375 | [poti.js](https://github.com/jakobskerbis/Evklid/blob/main/server/priprava/poti.js) Poti priprave na test iz zapiskov (docs/priprava.md, PR 2a): seznam, nova, ena, sprememba in izbris priprave ter | – |
 | `server/proces/` | 3 | 161 | [opravila.js](https://github.com/jakobskerbis/Evklid/blob/main/server/proces/opravila.js) Opravila strežnika, ki morajo končati pred zaustavitvijo (REV-SRV-001; server/jedro/zaustavitev.js). | – |
 | `server/varnost/` | 8 | 2382 | [kopije.js](https://github.com/jakobskerbis/Evklid/blob/main/server/varnost/kopije.js) Dnevne varnostne kopije baze in obnova iz kopije (docs/objava.md → »Varnostna kopija«). | – |
 | `server/vsebina/` | 20 | 60814 | [university-extra.js](https://github.com/jakobskerbis/Evklid/blob/main/server/vsebina/university-extra.js) Dodatne naravoslovne fakultete in strokovni predmeti. | – |
@@ -32,7 +32,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | Del | Datotek | Vrstic | Glavna datoteka | Lastnik |
 |---|---:|---:|---|---|
 | `public/3d/` | 109 | 50827 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/3d/modeli/celice/index.js)  | – |
-| `public/ (vrh mape)` | 156 | 46031 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
+| `public/ (vrh mape)` | 156 | 46037 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
 | `public/ai-oznaka/` | 3 | 184 | [ai-oznaka.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ai-oznaka/ai-oznaka.js) Oznaka »pogovarjaš se z umetno inteligenco, ne s človekom« (EU AI Act, čl. 50(1); j 18. 11. 2026). | – |
 | `public/games/` | 43 | 31691 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/games/index.js) Razdelek IGRE: mreža pisanih ploščic (kot na portalih z igrami), filtri po področjih in vrstah, | – |
 | `public/graph/` | 56 | 31553 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
@@ -44,7 +44,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/priprava/` | 3 | 1134 | [priprava.js](https://github.com/jakobskerbis/Evklid/blob/main/public/priprava/priprava.js) Vmesnik priprave na test (docs/priprava.md, PR 7; makete potrdil j 25. 11. 2026): ena učna izkušnja od testa do | – |
 | `public/scan/` | 16 | 8413 | [solvecore.js](https://github.com/jakobskerbis/Evklid/blob/main/public/scan/solvecore.js) Skeniranje nalog – reševalnik po korakih (brez AI, brez DOM; teče tudi v Node in v mobilni aplikaciji). | Naredi skener zanesljiv |
 | `public/sim/` | 88 | 38768 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/sim/index.js) Seznam simulacij: id → [datoteka, ime izvožene funkcije]. | – |
-| `public/skice-lekcij/` | 48 | 11021 | [skica.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice-lekcij/nihanje/skica.js) Interaktivne skice lekcije o dušenem in vsiljenem nihanju. Predloge (HTML in SVG) so v slike.html, slog v slog.css. | – |
+| `public/skice-lekcij/` | 52 | 12237 | [skica.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice-lekcij/nihanje/skica.js) Interaktivne skice lekcije o dušenem in vsiljenem nihanju. Predloge (HTML in SVG) so v slike.html, slog v slog.css. | – |
 | `public/skice/` | 46 | 3736 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice/index.js) Katera kartica lista s formulami ima skico: ključ »<list>\|<ime kartice>« (ime kot v content/formulas/*.md). | – |
 | `public/ustno/` | 3 | 836 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ustno/ustno.js) Ustno spraševanje »Vprašaj me« (server/orodja/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja). | – |
 | `public/zapiski/` | 3 | 814 | [zapiski.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zapiski/zapiski.js) »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti | – |
