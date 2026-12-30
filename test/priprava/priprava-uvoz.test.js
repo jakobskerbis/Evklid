@@ -571,6 +571,10 @@ test("AUDIT-362: PowerPoint ohrani nadpisane in podpisane teke (10³ ni 103)", (
   );
 });
 
+test("AUDIT-373: PowerPoint, prelom vrstice z lastnostmi pisave ne zlepi besed", () => {
+  assert.deepEqual(vrsticePp(oblika(`<a:p>${tek("prva")}<a:br><a:rPr lang="sl-SI"/></a:br>${tek("druga")}<a:br/>${tek("tretja")}</a:p>`)), ["prva druga tretja"]);
+});
+
 test("AUDIT-363: PowerPoint prebere enačbe OMML enkrat, na svojem mestu; neprebrana je označena z [?]", () => {
   const rPr = '<a:rPr lang="sl-SI" i="1"><a:latin typeface="Cambria Math" panose="02040503050406030204" pitchFamily="18" charset="0"/></a:rPr>';
   const r = (t) => `<m:r>${rPr}<m:t>${t}</m:t></m:r>`;

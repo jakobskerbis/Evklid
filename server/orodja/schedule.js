@@ -580,7 +580,7 @@ export function syncTestPlan(progress, studentId, view) {
     return plan;
   }
   // Sklopi, ki jih pot nima (ostali so od prejšnjega predmeta testa), ne veljajo (AUDIT-359).
-  const own = next.units.filter((i) => getPath(next.path).units[i]);
+  const own = next.units.filter((i) => getPath(next.path)?.units[i]);
   if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!own.length || plan.units.join() === own.join())) return plan;
   const units = own.length ? own : defaultUnits(progress.pathView(studentId, next.path));
   return progress.setTestPlan(studentId, next.path, units, next.date, next.id, next.name) || plan;

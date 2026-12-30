@@ -356,7 +356,7 @@ function prosojnica(xml, { brezSlike = false } = {}) {
     if (/<p:ph\b[^>]*type="(?:sldNum|ftr|dt|hdr)"/.test(sp)) continue; // številka prosojnice, noga, datum, glava
     const naslov = /<p:ph\b[^>]*type="(?:title|ctrTitle)"/.test(sp);
     for (const p of sp.match(/<a:p\b[\s\S]*?<\/a:p>/g) || []) {
-      const t = (p.match(/<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>|<a:t>[^<]*<\/a:t>|<a:t [^>]*>[^<]*<\/a:t>|<a:br\b[^>]*\/>/g) || [])
+      const t = (p.match(/<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>|<a:t>[^<]*<\/a:t>|<a:t [^>]*>[^<]*<\/a:t>|<a:br\b[^>]*>/g) || [])
         // Lastnosti pisave (a:rPr) v formuli ne štejejo v mejo njene dolžine.
         .map((x) => (x.startsWith("<m:oMath") ? formula(x.replace(/<a:rPr\b(?:[^>]*\/>|[^>]*>[\s\S]*?<\/a:rPr>)/g, "")) : x.startsWith("<a:br") ? " " : odkodiraj(x.replace(/<\/?a:t[^>]*>/g, ""))))
         .join("")
