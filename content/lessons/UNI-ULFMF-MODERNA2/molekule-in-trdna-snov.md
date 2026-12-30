@@ -39,7 +39,7 @@ $S = \int\varphi_A\varphi_B\,\mathrm dV$ je **prekrivalni integral**: nič, če 
 
 $$E_\pm = \frac{H_{AA} \pm H_{AB}}{1 \pm S}$$
 
-Tu je $H_{AA} = \int\varphi_A\hat H\varphi_A\,\mathrm dV$, element $H_{AB} = \int\varphi_A\hat H\varphi_B\,\mathrm dV$ pa pove, kako močno sta možnosti povezani. Vse integrale je tu mogoče izračunati s formulami. Izid:
+Tu je $H_{AA} = \int\varphi_A\hat H\varphi_A\,\mathrm dV$, element $H_{AB} = \int\varphi_A\hat H\varphi_B\,\mathrm dV$ pa pove, kako močno sta možnosti povezani. Vse integrale je tu mogoče izračunati s formulami. Izid kaže slika; razdalja je merjena v Bohrovih polmerih, $1$ polmer je $52{,}9\,\mathrm{pm}$.
 
 :::risba graf
 opis: Energija molekulskega iona vodika glede na ločena proton in atom, v odvisnosti od razdalje med jedroma. Spodnja krivulja ima minimum −1,76 elektronvolta pri razdalji 2,5 Bohrovega polmera in se nato bliža nič. Zgornja krivulja je ves čas nad nič in z manjšanjem razdalje strmo raste.
@@ -77,7 +77,7 @@ Za $\mathrm{H_2^+}$ je $\frac{1}{2}$, za $\mathrm{H_2}$ $1$, za $\mathrm{He_2}$ 
 
 ### Različne snovi, različne vezi
 
-Pri različnih atomih se elektron v povprečju zadržuje bližje enemu. Skrajni primer je **ionska vez**. Izračunajmo jo za molekulo $\mathrm{NaCl}$. Prenos elektrona z natrija na klor stane $5{,}14 - 3{,}61 = 1{,}53\,\mathrm{eV}$. Privlak med ionoma pri izmerjeni razdalji $0{,}236\,\mathrm{nm}$ vrne $\frac{1{,}44\,\mathrm{eV\,nm}}{0{,}236\,\mathrm{nm}} = 6{,}10\,\mathrm{eV}$. Razlika je $4{,}57\,\mathrm{eV}$, izmerjeno je $4{,}25\,\mathrm{eV}$. Manjka predvsem odboj elektronskih oblakov.
+Pri različnih atomih se elektron v povprečju zadržuje bližje enemu. Skrajni primer je **ionska vez**. Izračunajmo jo za molekulo $\mathrm{NaCl}$. Natriju elektron odvzamemo za $5{,}14\,\mathrm{eV}$ (ionizacijska energija), klor ob sprejemu vrne $3{,}61\,\mathrm{eV}$ (elektronska afiniteta). Prenos torej stane $5{,}14 - 3{,}61 = 1{,}53\,\mathrm{eV}$. Energija privlaka med ionoma je $e_0^2/(4\pi\varepsilon_0)$, deljeno z razdaljo; prva količina je $1{,}44\,\mathrm{eV\,nm}$. Privlak pri izmerjeni razdalji $0{,}236\,\mathrm{nm}$ vrne $\frac{1{,}44\,\mathrm{eV\,nm}}{0{,}236\,\mathrm{nm}} = 6{,}10\,\mathrm{eV}$. Razlika je $4{,}57\,\mathrm{eV}$, izmerjeno je $4{,}25\,\mathrm{eV}$. Manjka predvsem odboj elektronskih oblakov.
 
 V **kovinski vezi** si zunanje elektrone delijo vsi atomi kristala. Med nevtralnimi molekulami delujejo šibkejše sile: **vodikova vez**, pri kateri je vodik vezan na $\mathrm N$, $\mathrm O$ ali $\mathrm F$, in **van der Waalsov** privlak, ki deluje med vsemi.
 
@@ -96,7 +96,7 @@ Prve štiri so energije za razstavitev na proste atome pri $298\,\mathrm K$, pri
 
 Vrnimo se k jedrom na krivulji $E(R)$. Ob minimumu je krivulja približno parabola, zato molekula niha kot harmonski oscilator z nivoji $\hbar\omega\left(v + \frac{1}{2}\right)$, $v = 0, 1, 2, \dots$ Tu je $\omega = \sqrt{k/\mu}$, kjer je $k$ konstanta vezi in $\mu = \frac{m_1m_2}{m_1 + m_2}$ **reducirana masa**.
 
-Molekula se hkrati vrti. Klasična energija vrtenja je $\frac{L^2}{2I}$ z **vztrajnostnim momentom** $I = \mu r^2$. V kvantni mehaniki ima kvadrat vrtilne količine vrednosti $\hbar^2J(J + 1)$, zato je
+Molekula se hkrati vrti. Klasična energija vrtenja je $\frac{L^2}{2I}$ z **vztrajnostnim momentom** $I = \mu r^2$, kjer je $r$ razdalja med jedroma. V kvantni mehaniki ima kvadrat vrtilne količine vrednosti $\hbar^2J(J + 1)$, zato je
 
 $$E_J = \frac{\hbar^2}{2I}\,J(J + 1) = hcB\,J(J + 1)$$
 
@@ -252,7 +252,7 @@ Razlika med polprevodnikom in izolatorjem je v velikosti reže in ni ostra. Pri 
 
 ### Elektroni v kovini: koliko stanj in do kod
 
-Model **prostih elektronov** odboj med elektroni in polje ionov zanemari. Elektroni so v škatli s prostornino $V = l^3$. Merilo za lastna stanja je valovni vektor $\vec k$ z energijo $E = \frac{\hbar^2k^2}{2m_e}$. Ob periodičnih robnih pogojih so njegove komponente mnogokratniki $\frac{2\pi}{l}$, zato pride na vsako stanje v prostoru vektorjev $\vec k$ prostornina $\frac{(2\pi)^3}{V}$.
+Model **prostih elektronov** odboj med elektroni in polje ionov zanemari. Elektroni so v škatli s prostornino $V = l^3$. Merilo za lastna stanja je valovni vektor $\vec k$ z energijo $E = \frac{\hbar^2k^2}{2m_e}$. Ob periodičnih robnih pogojih so njegove komponente mnogokratniki $\frac{2\pi}{l}$, zato v prostoru vektorjev $\vec k$ vsaki dovoljeni vrednosti pripada prostornina $\frac{(2\pi)^3}{V}$.
 
 **Izrek.** Pri $T = 0$ $N_e$ prostih elektronov v prostornini $V$ zasede vsa stanja do **Fermijeve energije**
 
@@ -268,7 +268,7 @@ $$N(k) = 2\cdot\frac{4\pi k^3}{3}\cdot\frac{V}{(2\pi)^3} = \frac{Vk^3}{3\pi^2}$$
 
 stanj. Enačba $N(k_F) = N_e$ da $k_F = (3\pi^2n)^{1/3}$ in s tem $E_F$. Z energijo izraženo je $N(E) = \frac{V}{3\pi^2}\left(\frac{2m_eE}{\hbar^2}\right)^{3/2}$; odvod po $E$ je $g(E)$. $\blacksquare$
 
-Zaradi Paulijevega načela imajo elektroni v kovini tudi pri absolutni ničli veliko energijo. V bakru je $E_F \approx 7\,\mathrm{eV}$, kar je skoraj tristokrat več od $k_BT$ pri sobni temperaturi. Segrevanje zato premeša le elektrone tik ob vrhu. Verjetnost, da je stanje z energijo $E$ zasedeno, je **Fermi-Diracova porazdelitev**
+Zaradi Paulijevega načela imajo elektroni v kovini tudi pri absolutni ničli veliko energijo. V bakru je $E_F \approx 7\,\mathrm{eV}$, kar je skoraj tristokrat več od $k_BT$ pri sobni temperaturi. Segrevanje zato vpliva le na elektrone z energijo blizu Fermijeve: drugi v dosegu $k_BT$ nimajo praznih stanj. Verjetnost, da je stanje z energijo $E$ zasedeno, je **Fermi-Diracova porazdelitev**
 
 $$f(E) = \frac{1}{\mathrm e^{(E - E_F)/(k_BT)} + 1}$$
 
@@ -438,9 +438,9 @@ V sežigalnici odpadkov spremljajo vodikov klorid. Štiri črte ob središču in
 1. (a) Največja vrzel, $41{,}14\,\mathrm{cm^{-1}}$, je med drugo in tretjo. Pod njo je veja P: $\mathrm P(2)$ pri $2843{,}68$ in $\mathrm P(1)$ pri $2865{,}16$. Nad njo je veja R: $\mathrm R(0)$ pri $2906{,}30$ in $\mathrm R(1)$ pri $2925{,}94$. V oklepaju je začetni $J$.
 2. (b) $\mathrm R(0)$ in $\mathrm P(2)$ se končata v istem nivoju $J = 1$. Razlika je razlika začetnih nivojev, $6B_0$:
    $$B_0 = \frac{2906{,}30 - 2843{,}68}{6} \approx 10{,}44\,\mathrm{cm^{-1}}$$
-3. $\mathrm R(1)$ in $\mathrm P(1)$ se začneta v istem nivoju, razlika je $6B_1$:
+3. $\mathrm R(1)$ in $\mathrm P(1)$ se začneta v istem nivoju $J = 1$, končata pa pri $J = 2$ in $J = 0$. Razlika je razlika končnih nivojev, $6B_1$:
    $$B_1 = \frac{2925{,}94 - 2865{,}16}{6} \approx 10{,}13\,\mathrm{cm^{-1}}$$
-4. Središče: $\tilde\nu_0 = \mathrm R(0) - 2B_1 = 2906{,}30 - 20{,}26 = 2886{,}04$ (v $\mathrm{cm^{-1}}$).
+4. Središče je namišljen prehod med nivojema $J = 0$. $\mathrm R(0)$ se konča pri $J = 1$, torej $2B_1$ višje: $\tilde\nu_0 = \mathrm R(0) - 2B_1 = 2906{,}30 - 20{,}26 = 2886{,}04$ (v $\mathrm{cm^{-1}}$).
 5. (c) $r = \sqrt{\dfrac{h}{8\pi^2cB\mu}}$. Za $B_0 = 1043{,}7\,\mathrm{m^{-1}}$ dobimo $128{,}4\,\mathrm{pm}$, za $B_1 = 1013\,\mathrm{m^{-1}}$ pa $130{,}3\,\mathrm{pm}$.
 6. (d) Maksimum $(2J + 1)\,\mathrm e^{-hcBJ(J+1)/(k_BT)}$ je kot zvezna funkcija pri $J = \sqrt{\dfrac{k_BT}{2hcB}} - \dfrac{1}{2} = \sqrt{\dfrac{208{,}5}{20{,}88}} - 0{,}5 \approx 2{,}66$. Preverimo $J = 2$ in $J = 3$: vrednosti sta $3{,}70$ in $3{,}84$.
 7. Odgovor: črte so $\mathrm P(2)$, $\mathrm P(1)$, $\mathrm R(0)$, $\mathrm R(1)$; $B_0 = 10{,}44$, $B_1 = 10{,}13$, središče $2886{,}0\,\mathrm{cm^{-1}}$; vez je dolga $128{,}4$ in $130{,}3\,\mathrm{pm}$; najbolj zaseden je $J = 3$. Izotop $\mathrm{^{37}Cl}$ ima svoj niz črt, za približno $2\,\mathrm{cm^{-1}}$ nižje.
@@ -499,7 +499,7 @@ Kje primerjava odpove: avti ostanejo na svojem mestu, elektroni pa imajo valovne
 
 **Od kod vez v $\mathrm{H_2^+}$.** Razlaga »elektron med jedroma ima nižjo potencialno energijo« je nepopolna. Če orbitali dovolimo, da se skrči (elektron čuti prosti naboj $\zeta$ namesto $1$), je najboljša vrednost $\zeta = 1{,}24$ pri $R = 106\,\mathrm{pm}$ in globina $2{,}35\,\mathrm{eV}$, bližje izmerjeni $2{,}79\,\mathrm{eV}$. Velik del vezi nastane, ker se elektron med jedroma manj omejeno giblje, orbitala pa se hkrati tesneje ovije okrog obeh jeder.
 
-**Meja molekulskih orbital.** Pri $\mathrm{H_2}$ preprosta slika predpostavi, da je v veznem stanju vsak elektron neodvisno pri enem ali drugem jedru. Tudi pri velikih razdaljah zato v polovici primerov napove $\mathrm{H^+}$ in $\mathrm{H^-}$, kar je napačno. Popravi jo mešanje z razveznim stanjem.
+**Meja molekulskih orbital.** Pri $\mathrm{H_2}$ preprosta slika predpostavi, da je v veznem stanju vsak elektron neodvisno pri enem ali drugem jedru. Tudi pri velikih razdaljah zato v polovici primerov napove $\mathrm{H^+}$ in $\mathrm{H^-}$, kar je napačno. Popravi jo mešanje z razporeditvijo, pri kateri sta oba elektrona v razveznem stanju.
 
 **Kristal kot neskončna veriga.** V obroču z $N$ atomi in razmikom $d$ so rešitve $c_m \propto \mathrm e^{\mathrm ikmd}$ in energija je
 
@@ -628,6 +628,7 @@ k_B | Boltzmannova konstanta | | J/K
 \mu_n, \mu_p | gibljivost elektronov in vrzeli | | m^2/(V\,s)
 N_D | koncentracija donorjev | | m^{-3}
 e_0 | osnovni naboj | | C
+\varepsilon_0 | influenčna konstanta | | A\,s/(V\,m)
 h | Planckova konstanta | | J\,s
 \hbar | reducirana Planckova konstanta | \hbar = \frac{h}{2\pi} | J\,s
 d | razmik med atomoma | | m | pokončen: znak za odvajanje

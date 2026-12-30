@@ -52,7 +52,7 @@ Na njej so že skoraj vse misli te lekcije.
 - **Majhna motnja deluje kvadratno.** Če je $\lvert w\rvert \ll \Delta$, korenu vzamemo prva člena vrste in dobimo premik $\mp w^2/\Delta$. Odločilno je razmerje $w/\Delta$, ne velikost $w$ sama.
 - **Pri enakih nivojih deluje linearno.** Če je $\Delta = 0$, je premik $\pm w$. Lastna vektorja sta takrat $\frac{1}{\sqrt 2}(1, \pm1)$: stanji sta popolnoma pomešani, ne glede na to, kako majhen je $w$.
 
-Zadnji alineji zahtevata različna računa. Najprej vzemimo nivo, ki je od drugih ločen.
+Zadnji alineji zahtevata različna računa. Najprej vzemimo **nedegeneriran** nivo: pripada mu eno samo stanje in od drugih je ločen. **Degeneriran** nivo, ki ima pri isti energiji več stanj, pride na vrsto pozneje.
 
 ### Red za redom: nedegeneriran nivo
 
@@ -102,7 +102,7 @@ $$\lvert W_{kn}\rvert \ll \lvert E_n^{(0)} - E_k^{(0)}\rvert$$
 
 za vsa stanja, ki opazno prispevajo. Zadošča za oceno, matematično jamstvo za konvergenco pa ni. Če je $\hat W$ omejen operator, vrsta pri dovolj majhnem $\lambda$ konvergira. Pri neomejenih motnjah lahko odpove, čeprav je prvih nekaj členov odličnih. Zgled je člen $x^4$ pri oscilatorju: vrsta za energijo ne konvergira pri nobenem $\lambda > 0$, pri majhnem $\lambda$ pa prvi členi vseeno dajo zelo dober približek. Taka vrsta je **asimptotska**.
 
-Preizkusimo formule tam, kjer poznamo natančen odgovor. Oscilatorju s krožno frekvenco $\omega$ in dolžino $b = \sqrt{\hbar/(\mu\omega)}$ dodamo dve motnji.
+Preizkusimo formule tam, kjer poznamo natančen odgovor. Oscilatorju z maso $\mu$, krožno frekvenco $\omega$ in dolžino $b = \sqrt{\hbar/(\mu\omega)}$ dodamo dve motnji.
 
 *Konstantna sila $F$*, $\hat W = -Fx$. Prvi red je nič, ker je $\langle x\rangle = 0$. V drugem redu $x$ poveže le sosednja nivoja, z $\lvert x_{n\pm1,n}\rvert^2 = \frac{b^2}{2}(n + 1)$ oziroma $\frac{b^2}{2}n$:
 
@@ -122,7 +122,7 @@ $E_0^{(0)} + W_{00}$ je povprečje *celotnega* operatorja $\hat H$ v nemotenem o
 
 Prava vez ni natanko parabola. Dodajmo naslednja člena Taylorjeve vrste, $\hat W = \gamma x^3 + \beta x^4$.
 
-*Četrta potenca* prispeva že v prvem redu. Iz $x = \frac{b}{\sqrt 2}(\hat a + \hat a^\dagger)$ sledi $\langle x^4\rangle = \int\lvert x^2\psi_n\rvert^2\,\mathrm dx = \frac{3b^4}{4}(2n^2 + 2n + 1)$, torej
+*Četrta potenca* prispeva že v prvem redu. Lego izrazimo z operatorjema za spust in dvig iz lekcije o harmonskem oscilatorju, $x = \frac{b}{\sqrt 2}(\hat a + \hat a^\dagger)$. Od tod sledi $\langle x^4\rangle = \int\lvert x^2\psi_n\rvert^2\,\mathrm dx = \frac{3b^4}{4}(2n^2 + 2n + 1)$, torej
 
 $$E_n^{(1)} = \frac{3\beta b^4}{4}\,(2n^2 + 2n + 1)$$
 
@@ -146,7 +146,7 @@ z $i, j = 1, \dots, g$. Njeni lastni vektorji povedo, v katere kombinacije preid
 
 **Izpeljava.** Vzamemo $\psi^{(0)} = \sum_ja_j\varphi_j$ z neznanimi $a_j$. Enačbo prvega reda množimo s $\varphi_i^*$ in integriramo. Leva stran je spet nič, ostane $\sum_jW_{ij}a_j = E^{(1)}a_i$. To je enačba za lastne vrednosti. $\blacksquare$
 
-**Bližnjica.** Če hermitski operator $\hat A$ komutira s $\hat H_0$ in $\hat W$ in imajo $\varphi_i$ različne njegove lastne vrednosti, so vsi elementi $W_{ij}$ z $i \ne j$ nič. Baza je že prava. Zgled je atom v magnetnem polju. V šibkem polju največ šteje sklopitev spina s tirom, zato začnemo s stanji z določenima $J$ in $M_J$. V zelo močnem polju prevlada polje in prava baza so stanja z določenima $m$ in $m_s$ (Paschen-Backov pojav). Vmes diagonaliziramo oba prispevka skupaj.
+**Bližnjica.** Če hermitski operator $\hat A$ komutira s $\hat H_0$ in $\hat W$ in imajo $\varphi_i$ različne njegove lastne vrednosti, so vsi elementi $W_{ij}$ z $i \ne j$ nič. Baza je že prava. Zgled je atom v magnetnem polju. V šibkem polju bolj šteje sklopitev spina s tirom (razdelek Fina struktura vodika), zato začnemo s stanji z določeno celotno vrtilno količino, torej s kvantnima številoma $J$ in $M_J$. V zelo močnem polju prevlada polje in prava baza so stanja z določenima $m$ in $m_s$ (Paschen-Backov pojav). Vmes diagonaliziramo oba prispevka skupaj.
 
 **Zgled: helij v $1\mathrm s\,2\mathrm s$.** Prvi elektron je v $1\mathrm s$ in drugi v $2\mathrm s$ ali obratno. Brez odboja med elektronoma imata razporeditvi enako energijo. Stanja $1\mathrm s\,2\mathrm p$ so v tem približku pri isti energiji, vendar imajo drugačno vrtilno količino in jih odboj s tema dvema ne poveže. Odboj da matriko
 
@@ -193,9 +193,9 @@ napis: 4,7; -1,65 | v polju | sredina
 podnapis: Vodik, n = 2
 :::
 
-Stanji $\frac{1}{\sqrt 2}(\psi_{2\mathrm s} \mp \psi_{2\mathrm p_z})$ imata oblak ves čas na eni strani jedra. Polja za to ni treba, zgolj izbere ju. V drugih atomih $\mathrm s$ in $\mathrm p$ nimata iste energije, zato je premik pri šibkem polju kvadraten.
+Stanji $\frac{1}{\sqrt 2}(\psi_{2\mathrm s} \mp \psi_{2\mathrm p_z})$ imata oblak ves čas na eni strani jedra. Taki kombinaciji obstajata tudi brez polja; polje ju le izbere. V drugih atomih $\mathrm s$ in $\mathrm p$ nimata iste energije, zato je premik pri šibkem polju kvadraten.
 
-Strogo vzeto atom v homogenem polju nima vezanih stanj: dovolj daleč je potencialna energija nižja in elektron lahko pobegne s tuneliranjem. Pri poljih, mnogo manjših od $5 \cdot 10^{11}\,\mathrm{V/m}$, je za osnovno stanje ta čas izjemno dolg.
+Strogo vzeto atom v homogenem polju nima vezanih stanj: dovolj daleč je potencialna energija nižja in elektron lahko pobegne s tuneliranjem. Pri poljih, mnogo manjših od $5 \cdot 10^{11}\,\mathrm{V/m}$, je za osnovno stanje čas do pobega izjemno dolg.
 
 ### Fina struktura vodika
 
@@ -231,9 +231,9 @@ Majhne motnje izrek ne potrebuje. Izberemo družino funkcij s parametrom in poi�
 
 $$E_0^{(0)} + W_{00} = -2Z^2 + \frac{5}{4}Z$$
 
-Za helij je to $-5{,}5$ enote ali $-74{,}83\,\mathrm{eV}$. Izmerjena energija, potrebna za odvzem obeh elektronov, je $79{,}01\,\mathrm{eV}$. Napaka je le $5\,\%$, čeprav odboj ($34\,\mathrm{eV}$) gotovo ni majhen.
+Prvi člen sta dva elektrona z energijo $-Z^2$, drugi je povprečni odboj (izračunan v razdelku Bolj natančno). Za helij je to $-5{,}5$ enote ali $-74{,}83\,\mathrm{eV}$. Izmerjena energija, potrebna za odvzem obeh elektronov, je $79{,}01\,\mathrm{eV}$. Napaka je le $5\,\%$, čeprav odboj ($34\,\mathrm{eV}$) gotovo ni majhen.
 
-Vsak elektron drugemu zasloni del jedra. Zato poskusimo z orbitalama $1\mathrm s$, ki imata namesto $Z$ prosti naboj $\zeta$. Kinetična energija elektrona je $\zeta^2$, privlak jedra $-2Z\zeta$, odboj $\frac{5}{4}\zeta$:
+Vsak elektron drugemu zasloni del jedra. Zato poskusimo z orbitalama $1\mathrm s$, ki imata namesto $Z$ prosti naboj $\zeta$. Vsak elektron prispeva kinetično energijo $\zeta^2$ in privlak jedra $-2Z\zeta$, odboj med njima je $\frac{5}{4}\zeta$. Skupaj:
 
 $$E(\zeta) = 2\zeta^2 - 4Z\zeta + \frac{5}{4}\zeta$$
 
@@ -304,7 +304,7 @@ pri $E_f = E_i$. Pogoji:
 2. čas je dovolj dolg, da se v tej širini $\lvert W_{fi}\rvert^2\rho$ skoraj ne spremeni;
 3. čas je dovolj kratek, da je $\Gamma t \ll 1$.
 
-Za motnjo $2\hat W\cos\omega t$ velja isto pri $E_f = E_i + \hbar\omega$ (absorpcija) in $E_f = E_i - \hbar\omega$ (spodbujena emisija). Med dvema *samima* ostrima nivojema pravilo ne velja: tam v resonanci verjetnost niha, kot smo videli pri spinu.
+Za motnjo $2\hat W\cos\omega t$ velja isto pri $E_f = E_i + \hbar\omega$ (absorpcija) in $E_f = E_i - \hbar\omega$ (spodbujena emisija). Med dvema *samima* ostrima nivojema pravilo ne velja: tam v resonanci verjetnost niha, kot smo videli v lekciji o spinu.
 
 Če preštejemo stanja fotona v praznem prostoru, zlato pravilo da pogostost spontanega dipolnega sevanja:
 
@@ -540,7 +540,7 @@ $$W_{00} = 4\zeta\left(\frac{1}{4} - \frac{1}{16} - \frac{1}{32}\right) = \frac{
 
 Enota tu je $2hcR_\infty$, zato v enotah $hcR_\infty$ stoji $\frac{5}{4}\zeta$.
 
-**Pogoj na nivo, ne na operator.** Pri degeneriranem nivoju ni treba, da je natančno degeneriran. Skupina nivojev, ki so si bližje od velikosti motnje, zahteva isti postopek: matriko $\hat H_0 + \hat W$ diagonaliziramo znotraj skupine, oddaljene nivoje pa dodamo v drugem redu.
+**Pogoj na nivo, ne na operator.** Postopek za degeneriran nivo potrebujemo tudi, kadar energije niso natanko enake. Zahteva ga že skupina nivojev, ki so si bližje od velikosti motnje: matriko $\hat H_0 + \hat W$ diagonaliziramo znotraj skupine, oddaljene nivoje pa dodamo v drugem redu.
 
 **Kaj pove $\hbar/\tau$.** Stanje s pogostostjo razpada $\Gamma$ nima ostre energije: črta ima Lorentzevo obliko s širino $\hbar\Gamma$ na polovični višini, če je spodnje stanje stabilno. Za $2\mathrm p$ v vodiku je to $4{,}1 \cdot 10^{-7}\,\mathrm{eV}$, precej manj od fine strukture.
 
