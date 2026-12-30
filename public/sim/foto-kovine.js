@@ -6,6 +6,7 @@
 import { s, label } from "./kit.js";
 import { visinaIzProstornine, eksponent } from "./foto.js";
 import { KOVINE } from "./lab-model-elektrokemija.js";
+import { mehurcki, okvirMehurckov } from "./foto-mehurcki.js";
 
 export const OKNA_KOVINE = { kovine: [0, 0, 400, 300], dno: [4, 4, 150, 92], lupa: [150, 160, 236, 80] };
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
@@ -37,9 +38,9 @@ export function prikazKovine(kovina, oblika, m, mk) {
 }
 
 // st: { posoda "bucka"|"casa"|"prazna", zamasek, V, pena, prelito, barva, brizga, polozaj (mL), batIzpadel,
-//       kos { kovina, oblika, m } | null, mehurcki 0–4, prevleka 0–1, prevlekaBarva, ocala, hitrost }
-// P: plast mehurčkov motorja (plastMehurckov), mehurcki: risalnik mehurčkov motorja.
-export function risiKovine(o, meta, st, P, mehurcki) {
+//       kos { kovina, oblika, m } | null, mehurcki 0–4 (stopnja mehurčenja), prevleka 0–1, prevlekaBarva, ocala, hitrost }
+// P: plast mehurčkov motorja (plastMehurckov); mehurčke riše foto-mehurcki.js.
+export function risiKovine(o, meta, st, P) {
   const S = meta.sidra.kovine, k = meta.merila.kovine, kx = meta.merila.vodoravno.kovine, g = o.okno("kovine");
   o.slika("kovine", g);
   const pos = st.posoda, Bm = pos === "casa" ? meta.casa : meta.bucka;
@@ -59,13 +60,13 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     s("path", { d, class: "lab-ek-spill-rob" }, g);
     s("path", { d, class: "lab-ek-spill" }, g);
   }
-  // bat: v valju od roba bata do prijemke, zunaj valja od konca valja naprej
+  // bat: v valju (izrez le do stekla, sicer se z batom premakne še stena za njim) od roba bata do prijemke, zunaj valja od konca valja naprej
   const Bz = S.brizga, u = Bz.x100 / 100 - Bz.x0 / 100, izp = meta.brizga.izpadeML;
   const p = Math.max(0, Math.min(izp, st.polozaj || 0));
   if (st.batIzpadel) o.slika("k-bat-miza", g);
   else {
-    const mn = meta.sloji["k-bat-noter"], mz = meta.sloji["k-bat-zunaj"], xf = Bz.x0 + p * u;
-    if (xf < Bz.obroc) o.slika("k-bat-noter", o.izrez(xf, mn.y, Bz.obroc - xf, mn.h, g), { transform: `translate(${(p * u).toFixed(2)} 0)` });
+    const mz = meta.sloji["k-bat-zunaj"], xf = Bz.x0 + p * u;
+    if (xf < Bz.obroc) o.slika("k-bat-noter", o.izrez(xf, Bz.vrh, Bz.obroc - xf, Bz.dno - Bz.vrh, g), { transform: `translate(${(p * u).toFixed(2)} 0)` });
     o.slika("k-bat-zunaj", o.izrez(Bz.konec, mz.y, 400 - Bz.konec, mz.h, g), { transform: `translate(${((p - 100) * u).toFixed(2)} 0)` });
   }
   lestvica(g, Bz.crte, (v) => Bz.x0 + v * u, 0, 100, 0.32, 5.2);
@@ -73,13 +74,13 @@ export function risiKovine(o, meta, st, P, mehurcki) {
   if (kos && st.mehurcki > 0 && yL != null) {
     const [xa, xb, yt] = meta.kovina.obseg[`k-${pos}-${pk.obl}`];
     const [x0, x1, y0] = obsegKovine(xa, xb, yt, pk, S.kovina);
-    mehurcki(P.g, { x: (x0 + x1) / 2, w: Math.max(2, x1 - x0), y0, y1: yL + 1, n: [0, 2, 5, 10, 18][st.mehurcki], r: st.mehurcki >= 4 ? [0.5, 1.3] : [0.4, 0.9], v: 150 * k, key: 3 });
+    mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x: (x0 + x1) / 2, w: Math.max(2, x1 - x0), y0, y1: yL + 1, n: [0, 6, 18, 42, 84][st.mehurcki], r: [0.3, 0.85], v: 150 * k, key: 3, visina: Math.max(0, S.kovina[1] - y0 - 1), izvori: izvoriZrnc(xa, xb, pk, meta) });
   }
   // napisi
   const yN = S.pult + 12;
   label(o.g, 6, yN, pos === "casa" ? "čaša 100 mL" : "erlenmajerica 100 mL", "lab-ek-miza", "start");
   // bat je izpadel: opozorilo namesto napisa brizge (3 enote niže bi ga prekrilo)
-  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "tick small");
+  label(o.g, (Bz.x0 + Bz.x100) / 2, Bz.dno + 11, st.batIzpadel ? "bat je izpadel" : "plinska brizga 100 mL", st.batIzpadel ? "lab-warn small" : "lbl small");
   if (!st.ocala) label(o.g, 255, 14, "brez zaščitnih očal", "lab-warn");
   if (st.hitrost > 1) label(o.g, 360, 30, `čas teče ×${st.hitrost}`, "lab-warn small");
   const d = S.merilo50[1] - S.merilo50[0];
@@ -93,23 +94,22 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.tekocina(ime, `${ime}-debelina`, st.barva, w);
     kovina(o, w, meta, "dno", pos, pk, st, `${ime}-debelina`);
     w.okvir();
-    label(w.zunaj, 75, 13, `kovina, povečano ${Math.round(kd / k)}×`, "lbl small");
+    label(w.zunaj, OKNA_KOVINE.dno[2] + 5, 32, `kovina, ${Math.round(kd / k)}×`, "lbl small", "start"); // desno od okna: v oknu bi prekril mehurčke, pod njim cevko
     if (st.mehurcki > 0) {
       const [ox, oy, ow, oh] = OKNA_KOVINE.dno, yl = (pos === "casa" ? D.casaDno : D.buckaDno) - visinaIzProstornine(Bm.VodH, st.V) * kd;
       const [xa, xb, yt] = meta.kovina.obseg[`dno-${pos}-${pk.obl}`];
       const [x0, x1, y0] = obsegKovine(xa, xb, yt, pk, D.kovina);
-      const c = okvirPlasti(P, ox, oy, ow, oh);
-      mehurcki(c, { x: ox + (x0 + x1) / 2, w: Math.max(4, x1 - x0), y0: oy + y0, y1: oy + yl + 2, n: [0, 3, 6, 10, 16][st.mehurcki], r: st.mehurcki >= 4 ? [1, 2.6] : [0.7, 1.8], v: 40 * kd, key: 9 });
+      mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + (x0 + x1) / 2, w: Math.max(4, x1 - x0), y0: oy + y0, y1: oy + yl + 2, n: [0, 8, 24, 54, 105][st.mehurcki], r: [0.5, 2.2], v: 40 * kd, key: 9, visina: Math.max(0, D.kovina[1] - y0 - 4), izvori: izvoriZrnc(ox + xa, ox + xb, pk, meta) });
     }
   }
   // ---- rob bata, povečano 5× (kamera v višini osi: odčitek brez paralakse)
-  if (st.brizga) {
+  if (st.brizga && !st.batIzpadel) {
     const L = meta.sidra.lupa, ul = meta.brizga.mmNaML * meta.merila.vodoravno.lupa, w = o.okno("lupa");
     o.slika("lupa", w);
-    if (!st.batIzpadel) o.slika("lupa-bat", w);
+    o.slika("lupa-bat", w);
     lestvica(w, L.crte, (v) => L.sredina + (v - p) * ul, Math.max(0, Math.ceil(p - 21)), Math.min(100, Math.floor(p + 21)), 1.1, 11, OKNA_KOVINE.lupa[2]);
     w.okvir();
-    label(w.zunaj, 230, 12, `rob bata, povečano ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
+    label(w.zunaj, 230, 12, `rob bata, ${Math.round(meta.merila.lupa / k)}×`, "lbl small", "end");
   }
 }
 
@@ -132,6 +132,14 @@ function obsegKovine(xa, xb, yt, pk, [cx, cy]) {
   return [xa + d, xb - d, yt];
 }
 
+// Sredine prikazanih zrnc v vodoravni smeri slike: obseg [xa, xb] velja za vsa zrnca. Isti vrstni red v obeh pogledih, zato mehurčki v povečavi
+// vstajajo z istih zrnc kot na glavni sliki. Druge oblike nimajo posameznih izvorov.
+export function izvoriZrnc(xa, xb, pk, meta) {
+  if (pk.obl !== "zrnca") return null;
+  const { lege, d } = meta.kovina.zrnca, X = lege.map((q) => q[0]), x0 = Math.min(...X) - d / 2, x1 = Math.max(...X) + d / 2;
+  return X.slice(0, Math.max(1, pk.k)).map((x) => xa + ((x - x0) / (x1 - x0)) * (xb - xa));
+}
+
 // Desni rob izreza posode se zlije z osnovo (8 enot): izrisa se na robu razlikujeta za šum in odboje posode.
 function mehkiRob(o, g, m) {
   const id = o.id("r"), gid = o.id("q");
@@ -140,17 +148,6 @@ function mehkiRob(o, g, m) {
   s("rect", { x: m.x, y: m.y, width: m.w, height: m.h, fill: `url(#${gid})` }, s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: m.y, width: m.w, height: m.h }, o.defs));
   return s("g", { mask: `url(#${id})` }, g);
 }
-// Izrez plasti mehurčkov (pravokotnik okna povečave).
-function okvirPlasti(P, x, y, w, hh) {
-  const id = `${P.g._uid}-o${x}`;
-  P.g._sig.push(`o${x},${y}`);
-  s("rect", { x, y, width: w, height: hh, rx: 8 }, s("clipPath", { id }, P.g));
-  const c = s("g", { "clip-path": `url(#${id})` }, P.g);
-  c._sig = P.g._sig;
-  c._uid = P.g._uid;
-  return c;
-}
-
 // Kovina za steklom: sloj bele kovine × F0 (ali prevleka), obarvan z raztopino pred njo (kovina na sredini posode: pol poti; trak tik za sprednjo steno: razdalja do nje),
 // prikazan delež iz sloja »id« (meja: vrednost ≤ ID_MAX · f) ali pomanjšan kupček prahu.
 function kovina(o, g, meta, pre, pos, pk, st, deb) {
@@ -188,8 +185,8 @@ function kovina(o, g, meta, pre, pos, pk, st, deb) {
   }
 }
 
-// Pena nad gladino (model: prostornina pene v mL): bel pas med gladino in višino, ki ustreza V + pena, ob stenah posode.
-function pena(g, meta, pos, st, S, k, kx) {
+// Obris pene nad gladino (model: prostornina pene v mL): pas med gladino in višino, ki ustreza V + pena, ob stenah posode.
+export function obrisPene(meta, pos, st, S, k, kx) {
   const B = pos === "casa" ? meta.casa : meta.bucka, yD = pos === "casa" ? S.casaDno : S.buckaDno;
   const h0 = visinaIzProstornine(B.VodH, st.V), h1 = Math.min(B.visina - B.dno - 1, visinaIzProstornine(B.VodH, st.V + Math.min(st.pena, 120)));
   const r = (h) => (pos === "casa" ? B.notranjiPolmer : lin(B.polmer, h + B.dno)) * kx;
@@ -199,11 +196,15 @@ function pena(g, meta, pos, st, S, k, kx) {
     L.push(`${(S.os - r(h)).toFixed(2)},${y.toFixed(2)}`);
     R.unshift(`${(S.os + r(h)).toFixed(2)},${y.toFixed(2)}`);
   }
-  s("path", { d: `M${L.join(" L")} L${R.join(" L")} Z`, fill: "rgb(250,252,253)", "fill-opacity": 0.72, class: "lab-ek-foam" }, g);
+  return { d: `M${L.join(" L")} L${R.join(" L")} Z`, h0, h1, yD, r };
+}
+function pena(g, meta, pos, st, S, k, kx) {
+  const { d, h0, h1, yD, r } = obrisPene(meta, pos, st, S, k, kx);
+  s("path", { d, fill: "rgb(250,252,253)", "fill-opacity": 0.72, class: "lab-ek-foam" }, g);
   const n = Math.min(40, Math.round(st.pena));
   for (let i = 0; i < n; i++) {
-    const h = h0 + ((i * 0.377) % 1) * (h1 - h0), w = r(h) * 0.9;
-    s("circle", { cx: S.os - w + ((i * 0.618) % 1) * 2 * w, cy: yD - h * k, r: 0.5 + ((i * 0.29) % 1) * 0.9, class: "lab-ek-foam-b" }, g);
+    const h = h0 + ((i * 0.5698 + 0.3) % 1) * (h1 - h0), w = r(h) * 0.9; // R2-zaporedje: prej so mehurčki ležali na eni črti
+    s("circle", { cx: S.os - w + ((i * 0.7549 + 0.5) % 1) * 2 * w, cy: yD - h * k, r: 0.5 + ((i * 0.29) % 1) * 0.9, class: "lab-ek-foam-b" }, g);
   }
 }
 const lin = (tab, x) => {
