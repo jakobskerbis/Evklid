@@ -127,6 +127,13 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
     await naprava(sid, async (o) => {
       await racun(o.p);
       await o.cakaj(1);
+      // Naprava misli, da ima povezavo, strežnik pa ni dosegljiv: obvestilo, brez vprašanja o izbrisu.
+      await o.p.route("**/healthz", (r) => r.abort("connectionrefused"));
+      await klik(o.p, "#logout-btn");
+      await o.p.waitForFunction((b) => document.querySelector("#toast:not([hidden])")?.textContent === b, SL["lock.offline"], { timeout: 20000 });
+      assert.deepEqual(o.dialogi, []);
+      assert.equal(await o.naNapravi(), 1);
+      await o.p.unroute("**/healthz");
       o.sprejmi = true;
       await Promise.all([o.p.waitForURL(/odjava=1/, { timeout: 30000 }), o.p.evaluate(() => [1, 2].forEach(() => document.querySelector("#logout-btn").click()))]); // dvojni dotik: eno vprašanje
       assert.deepEqual(o.dialogi, [SL["logout.answersUnsaved"].one.replace("{n}", "1")]);

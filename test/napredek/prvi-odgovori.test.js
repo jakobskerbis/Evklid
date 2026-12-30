@@ -146,6 +146,10 @@ test("AUDIT-330: samodejne ponovitve, dokončna zavrnitev, napaka strežnika, ro
   await pocakaj();
   assert.equal(o.klici, poOdjavi);
   assert.equal(o.vrsta().length, 1);
+  // Šteje vse profile na napravi, brez prestarih odgovorov (ti se ne pošiljajo več).
+  m.set(`evklid.offline.prvi.${o.id + 1}`, JSON.stringify([7, 8].map((d) => ({ topic: TEMA, q: d, dan: iso(-d), o: 0 }))));
+  assert.equal(await off.odgovoriPredOdjavo(o.api, () => {}), 2);
+  m.delete(`evklid.offline.prvi.${o.id + 1}`);
   o.izpad = null;
   assert.equal(await off.odgovoriPredOdjavo(o.api, () => assert.fail("nič preskočenega")), 0);
   assert.deepEqual(o.vrsta(), []);
