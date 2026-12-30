@@ -84,3 +84,17 @@ test("AUDIT-327: dolg ostanek z »!« ali »^« se preveri hitro (CodeQL, #1704)
     for (const opts of [{}, { math: MATH }]) checkAnswer({ type: "number", value: 3 }, v, opts);
   assert.ok(Date.now() - t0 < 2000, `${Date.now() - t0} ms`);
 });
+
+test("AUDIT-327 ostanek: primerjava za številom (»3=4«, »3<4«) ni odgovor 3 (ChatGPT 8213437188)", () => {
+  for (const opts of [{}, { math: MATH }])
+    for (const dot of [false, true])
+    for (const v of ["3=4", "3<4", "3≠4", "3=9^0", "3=3", "3 = 3", "3>2", "3≤4", "3==3", "3≈4", "3~4", "3⩽4", "3→4", "3＝4"]) {
+      const r = checkAnswer({ type: "number", value: 3, dot }, v, opts);
+      assert.equal(`${r.kind}:${r.code}`, "format:chk.oneNumber", `${v} ${opts.math ? "(math)" : ""}`);
+    }
+  assert.equal(checkAnswer({ type: "number", value: 3 }, "3!=4", {}).kind, "format");
+  // naloga z enoto: primerjava ostane napaka enote, kot prej
+  const z = checkAnswer({ type: "number", value: 3, unit: "cm" }, "3=4", {});
+  assert.equal(`${z.kind}:${z.code}`, "unit:chk.unit");
+  for (const v of ["3", "3,0", "3 cm"]) assert.equal(sodba({ value: 3 }, v), "correct", v);
+});
