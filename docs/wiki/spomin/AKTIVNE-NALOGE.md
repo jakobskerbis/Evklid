@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:26 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:37 UTC.
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Čaka na kartico j za združitev #1714; po »Združi« preveri zelen CI in združi
-- **Veja:** `claude/project-thread-fkdbjx` na `8e36cc753f98`
+- **Naslednji korak:** Po j-jevem »Združi«: uskladi z main, zelen CI, združi, po nočni objavi preveri evklid.app
+- **Veja:** `claude/project-thread-fkdbjx` na `697762816fa7`
 
 ## Vzpostavi revizijski PR za ChatGPT
 
