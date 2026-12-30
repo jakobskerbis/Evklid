@@ -11,7 +11,6 @@
 
 // ---------- vgrajene funkcije ----------
 import { tocnaPotenca } from "./tocni-eksponent.js";
-import { odvodVTocki } from "./odvod-tocka.js"; // ista presoja odvoda v točki kot graf in Orodja (AUDIT-323)
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -984,9 +983,10 @@ let depthGuard = 0;
  * ctx: { deg: bool, grad: bool (gradi, 400 v krogu; ima prednost pred deg), funcs: { ime: { params, body } }, global }
  */
 /**
- * Odvod d = f′(a), izračunan simbolno, velja samo, če je f v a definirana in ima odvod (AUDIT-017, 018). Presoja je ista
- * kot v grafu in Orodjih (odvodVTocki, AUDIT-323: |x|/2000 pri 0, x + 10¹², √x pri 10⁻¹⁰); spodnji enostranski odvodi
- * so le za sporočilo. Vrne d ali vrže MathError noDerivDomain / noDeriv (z levim in desnim odvodom, kadar sta stabilna).
+ * Odvod d = f′(a), izračunan simbolno, velja samo, če je f v a definirana in se levi in desni odvod ujemata z njim
+ * (AUDIT-017, AUDIT-018). Enostranska odvoda (2. reda) pri vedno manjšem h: blizu pola ali roba šele majhen h
+ * zadene pravo vrednost (ln x pri 10⁻⁶), daleč od 0 pa h ne sme biti pod natančnostjo a (sin x pri 10⁹).
+ * Vrne d ali vrže MathError noDerivDomain / noDeriv (z levim in desnim odvodom, kadar sta končna in stabilna).
  */
 export function derivCheck(fx, a, d) {
   const val = (x) => {
@@ -995,7 +995,6 @@ export function derivCheck(fx, a, d) {
   };
   const f0 = val(a);
   if (!Number.isFinite(f0)) throw new MathError("noDerivDomain");
-  if (Number.isFinite(odvodVTocki(val, a, d))) return d;
   const tol = (x, y) => Math.abs(x - y) <= 1e-3 * (1 + Math.abs(x) + Math.abs(y));
   const floor = 256 * Number.EPSILON * Math.max(1, Math.abs(a));
   let prev = null;
@@ -1005,6 +1004,7 @@ export function derivCheck(fx, a, d) {
     if (h < floor) break;
     const L = (3 * f0 - 4 * val(a - h) + val(a - 2 * h)) / (2 * h);
     const R = (-3 * f0 + 4 * val(a + h) - val(a + 2 * h)) / (2 * h);
+    if (Number.isFinite(d) && Number.isFinite(L) && Number.isFinite(R) && tol(L, R) && tol((L + R) / 2, d)) return d;
     prev = last;
     last = [L, R];
   }
