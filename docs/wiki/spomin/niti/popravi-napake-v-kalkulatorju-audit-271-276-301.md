@@ -7,7 +7,7 @@ veja: claude/project-thread-nlvj2s-p2
 commit: "4df9c2bc7955"
 pr: ["1683", "1699", "1703", "#1709"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:22Z
+posodobljeno: 2026-12-30T07:24Z
 prebral: 2026-12-30T05:09Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -24,10 +24,6 @@ PR #1709 (AUDIT-340–349, 351) usklajen z main 1fa0f7a0f, CI teče; združim, k
 
 Ostanek AUDIT-323 (znanstveni kalkulator: odvod v točki kot graf) s hitro potjo v reševalniku; nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
-## Blokade
-
-- 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
-
 ## Neizvedeno in znane napake
 
 - 2026-12-30 07:22Z: AUDIT-275 kvartična regresija pri x ~ 10⁸³ (koeficienti pod obsegom plavajoče vejice) ostane v registru kot skrajni rob
@@ -39,6 +35,7 @@ Ostanek AUDIT-323 (znanstveni kalkulator: odvod v točki kot graf) s hitro potjo
 
 ## Opravljeno
 
+- 2026-12-30 07:24Z: rešeno (blokade): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
 - 2026-12-30 07:22Z: #1704 združen 30. 12. 06:13 UTC (600c72d6): AUDIT-338, 274 ostanek, 327; #1683, #1699, #1703 zaprti
 - 2026-12-30 05:09Z: #1673, #1676, #1680 združeni
 
@@ -48,4 +45,4 @@ Ostanek AUDIT-323 (znanstveni kalkulator: odvod v točki kot graf) s hitro potjo
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
