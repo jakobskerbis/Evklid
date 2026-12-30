@@ -48,7 +48,7 @@ Repozitorij je javen: ključev, gesel, e-naslovov in osebnih podatkov ukaz ne sp
 const neuspeh = (izid) => { throw new Napaka(`NI TRAJNO SHRANJENO: ${izid.napaka}\nZapis ne obstaja nikjer drugje. Poskusi znova; če GitHub ni dosegljiv ali je pisanje zavrnjeno, to povej v niti in zapis prenesi v PR.`); };
 const potrdi = (izid, kaj) => izpisi(`TRAJNO SHRANJENO: ${kaj} (${VEJA} ${izid.commit.slice(0, 10)}${izid.brezSprememb ? ", brez sprememb" : ""})${izid.potrjeno === false ? "\nOpomba: push je sprejet, branja nazaj pa ni bilo mogoče potrditi." : ""}`);
 
-const vrsticaAdr = (z) => `- ${z.id} [${z.meta.stanje}; ${z.meta.izvedba}] ${z.meta.navodilo || z.meta.naslov} (velja od ${datumSl(z.meta.velja_od)}, potrdil ${z.meta.potrdil}${z.izvor === "čaka na PR" ? ", še ni na main" : ""})${z.meta.razlaga ? `\n    razlaga koordinatorja, ne beseda j: ${z.meta.razlaga}` : ""}${(z.meta.nadomescena_z || []).length ? `\n    nadomešča jo ${z.meta.nadomescena_z.join(", ")}` : ""}`;
+const vrsticaAdr = (z) => `- ${z.id} [${z.meta.stanje}; ${z.meta.izvedba}] ${z.meta.navodilo || z.meta.naslov} (velja od ${datumSl(z.meta.velja_od)}, potrdil ${z.meta.potrdil}${z.izvor === "čaka na PR" ? ", še ni na main" : ""})${z.meta.razlaga ? `\n    razlaga koordinatorja, ne beseda j: ${z.meta.razlaga}` : ""}${(z.meta.nadomesca || []).length && ZAVEZUJE.includes(z.meta.stanje) ? `\n    nadomešča ${z.meta.nadomesca.join(", ")} (ta ne velja več, tudi če Navodila na main še pravijo drugače)` : ""}${(z.meta.nadomescena_z || []).length ? `\n    nadomešča jo ${z.meta.nadomescena_z.join(", ")}` : ""}`;
 
 // Po vsakem zapisu osveži žive preglede. Zapis sam je takrat že shranjen, zato neuspeh ni napaka (popravi ga naslednji zagon).
 async function preglede() {
@@ -69,7 +69,8 @@ const UKAZI = {
     for (const o of opozorila) izpisi(`OPOZORILO: ${o}. Izpis je morda star.`);
     const z = niti.najdiNit(KOREN, ime);
     // Nit brez zabeleženega branja (zapis je ravno nastal ali ga je naredil kdo drug) vidi vse od dneva svojega začetka.
-    const prebral = z && (z.meta.prebral || `${z.meta.zacetek || "2026-12-30"}T00:00Z`);
+    // (Dan prej: prvo branje je bilo morda še pred polnočjo.)
+    const prebral = z && (z.meta.prebral || new Date(Date.parse(`${z.meta.zacetek || "2026-12-30"}T00:00Z`) - 864e5).toISOString());
     const od = z ? new Date(Date.parse(prebral) - PREKRIVANJE_MIN * 6e4).toISOString().slice(0, 16) + "Z" : null;
     if (z) {
       if (z.arhiv) izpisi("OPOZORILO: ta nit je bila zaključena (KONČANA, zapis je v arhivu). Nadaljuj samo, če je prišlo novo naročilo; prvi zapis jo znova odpre.");

@@ -109,6 +109,7 @@ test("varovalke: ponovljen izid testa ostane, --reseno zapre natanko eno stvar",
   b = posodobi(b, "N", { caka: ["kartica A", "kartica B"] }).besedilo;
   assert.throws(() => posodobi(b, "N", { reseno: "" }), /prazen/);
   assert.throws(() => posodobi(b, "N", { reseno: "kartica" }), /več vrsticam/);
+  assert.deepEqual(posodobi(posodobi(b, "N", { blokada: "PR 646 čaka" }).besedilo, "N", { reseno: "PR 64" }).neujeto, ["PR 64"]);
   const prJi = posodobi(b, "N", { blokada: ["PR 64", "PR 646"] }).besedilo;
   assert.match(razdelki(razcleni(posodobi(prJi, "N", { reseno: "PR 64" }).besedilo).telo).get("Blokade"), /^- .*PR 646$/);
   const po = posodobi(b, "N", { reseno: "kartica A" }).besedilo;
@@ -127,7 +128,7 @@ test("varovalke: izgubljen odgovor na push ne naredi druge odločitve", () => {
 
 test("varovalke: filter skrivnosti ujame ključe v okolju in JSON, slik in kode pa ne ustavi", () => {
   const x = (n) => "aB3".repeat(n);
-  for (const t of [`RENDER_API_KEY=${"rnd"}_${x(6)}`, `SESSION_SECRET=${x(5)}`, `DB_PASSWORD=${x(4)}`, `"password": "${x(4)}"`, `Authorization: Bearer ${x(8)}`, "kliči 041123456", "(041) 123-456", "041 12 34 56", `TOKEN=${x(5)}`, `AUTH_KEY=${x(5)}`, ["xoxb", x(5)].join("-"), "postgres://u:pw12@localhost/db"]) assert.ok(tajno(t).length, t);
+  for (const t of [`RENDER_API_KEY=${"rnd"}_${x(6)}`, `SESSION_SECRET=${x(5)}`, `DB_PASSWORD=${x(4)}`, `"password": "${x(4)}"`, `Authorization: Bearer ${x(8)}`, "kliči 041123456", "(041) 123-456", "041 12 34 56", `TOKEN=${x(5)}`, `AUTH_KEY=${x(5)}`, ["xoxb", x(5)].join("-"), "postgres://u:pw12@localhost/db", `GITHUB_TOKEN: ${x(5)}`, `ADMIN_PASS=${x(5)}`]) assert.ok(tajno(t).length, t);
   for (const t of ["icon@2x.png", "git@github.com:jakobskerbis/Evklid.git", "api_key: process.env.X_KEY", "geslo: …", "geslo: pozabljeno geslo ne dela", "uses: actions/checkout@v4.beta", "EVKLID_JEDRO_VR=preveri", "https://github.com/a/b", "KEY=vrednost", "sha 0411234567ab", "12345+x@users.noreply.github.com"]) assert.deepEqual(tajno(t), [], t);
 });
 

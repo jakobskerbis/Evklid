@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { razcleni } from "../../scripts/spomin/format.mjs";
-import { napakeZapisa, napakeRegistra, prekrij, pokriva } from "../../scripts/spomin/odlocitve.mjs";
+import { napakeZapisa, napakeRegistra, prekrij, pokriva, jeDokaz, zapecati } from "../../scripts/spomin/odlocitve.mjs";
 import { izvor, pripravi, pospravi, g, sp, klon, naZivi, ODL, adr } from "../pomocniki/spomin-repo.js";
 
 before(pripravi);
@@ -13,6 +13,7 @@ after(pospravi);
 const idIz = (r) => { assert.equal(r.koda, 0, r.izpis); return r.izpis.match(/ADR-\d{6}/)[0]; };
 const cakajoci = (id) => naZivi(`docs/wiki/spomin/cakajo/${id}.md`);
 const zdruzi = (k, sporocilo) => { g(k, "add", "-A"); g(k, "commit", "-qm", sporocilo); g(k, "pull", "-q", "--no-edit", "--no-rebase", "origin", "main"); g(k, "push", "-q", "origin", "HEAD:main"); };
+const uredi = (pot, f) => fs.writeFileSync(pot, f(fs.readFileSync(pot, "utf8")));
 const zamenjaj = (a, polje, v) => a.map((x, i) => (a[i - 1] === polje ? v : x));
 
 test("varovalke: prevzemi združi podatke iz čakalnice in z main", () => {
@@ -20,7 +21,7 @@ test("varovalke: prevzemi združi podatke iz čakalnice in z main", () => {
   const id = idIz(sp(a, ODL("Za prevzem")));
   sp(b, ["popravi", id, "--pr", "71"]);
   const pot = path.join(a, `docs/wiki/odlocitve/${id}.md`);
-  fs.writeFileSync(pot, fs.readFileSync(pot, "utf8").replace(/spremenjeno: .*/, "spremenjeno: 2099-01-01T00:00Z\npr: [\"72\"]"));
+  { const { meta, telo } = razcleni(fs.readFileSync(pot, "utf8")); fs.writeFileSync(pot, zapecati({ ...meta, spremenjeno: "2099-01-01T00:00Z", pr: ["72"] }, telo)); }
   zdruzi(a, "ročna sprememba");
   sp(a, ["osvezi"]);
   assert.ok(cakajoci(id), "PR 71 na main manjka");
@@ -80,24 +81,69 @@ test("varovalke: odobren predlog nadomesti staro odločitev z vsemi popravki dru
   sp(c, ODL("Kaže na čakajočo", ["--povezane", z]));
   assert.ok(fs.existsSync(path.join(c, `docs/wiki/odlocitve/${z}.md`)), "sklicevana čakajoča odločitev gre v isti PR");
   assert.doesNotMatch(sp(c, ["preveri"]).izpis, /neobstoječ ADR/);
+  // Nadomeščena je doma, njena povezava pa še čaka: tudi ta gre zraven.
+  const q = idIz(sp(b, ODL("Čaka Q"))), d = klon("nad4"), w = idIz(sp(d, ODL("W")));
+  sp(b, ["popravi", w, "--povezane", q]);
+  sp(d, ODL("Nadomesti W", ["--nadomesca", w]));
+  assert.doesNotMatch(sp(d, ["preveri"]).izpis, /neobstoječ ADR/);
 });
 
-test("varovalke: ročni popravek besedila gre z --iz-datoteke v skupno različico in zapusti čakalnico", () => {
+test("varovalke: ročni popravek besedila gre samo z --iz-datoteke in dokazom, nato zapusti čakalnico", () => {
   const a = klon("dat1");
   const id = idIz(sp(a, ODL("Napačen naslov")));
   const pot = path.join(a, `docs/wiki/odlocitve/${id}.md`);
-  fs.writeFileSync(pot, fs.readFileSync(pot, "utf8").replaceAll("Napačen naslov", "Pravi naslov").replace("Zato.", "Popravljen razlog."));
-  assert.match(sp(a, ["prevzemi", id]).izpis, /ročno popravljena različica/);
-  assert.match(fs.readFileSync(pot, "utf8"), /Popravljen razlog/);
-  assert.equal(sp(a, ["popravi", id, "--iz-datoteke"]).koda, 0);
-  assert.match(cakajoci(id), /Pravi naslov[\s\S]*Popravljen razlog/);
-  fs.writeFileSync(pot, fs.readFileSync(pot, "utf8").replace("potrdil: j", "potrdil: nit"));
-  assert.equal(sp(a, ["popravi", id, "--iz-datoteke"]).koda, 2, "potrditve j ni mogoče spremeniti niti v datoteki");
-  assert.equal(sp(a, ["prevzemi", id]).koda, 2);
-  g(a, "add", "-A"); g(a, "rm", "-q", "--cached", "-r", "docs/wiki"); fs.rmSync(pot);
-  assert.equal(sp(a, ["prevzemi", id]).koda, 0);
+  uredi(pot, (t) => t.replaceAll("Napačen naslov", "Pravi naslov").replace("Zato.", "Popravljen razlog."));
+  for (const u of [["prevzemi", id], ["popravi", id, "--pr", "9"]]) assert.match(sp(a, u).izpis, /ročno spremenjena/);
+  assert.match(sp(a, ["preveri"]).izpis, /ročno spremenjena odločitev/, "opazi jo tudi CI");
+  assert.match(fs.readFileSync(pot, "utf8"), /Popravljen razlog/, "popravek ni prepisan");
+  assert.match(sp(a, ["popravi", id, "--iz-datoteke"]).izpis, /sprememba \(naslov, besedilo\)/);
+  assert.equal(sp(a, ["popravi", id, "--iz-datoteke", "--odobritev", "popravek prepisa: kartica »Da, pravi naslov«"]).koda, 0);
+  assert.match(cakajoci(id), /Pravi naslov[\s\S]*prej: kartica »Da«[\s\S]*Popravljen razlog/);
   zdruzi(a, "pravi naslov"); sp(a, ["osvezi"]);
   assert.equal(cakajoci(id), null);
+});
+
+test("varovalke: datoteka ADR ni pot mimo odobritve j", () => {
+  const a = klon("dat2");
+  const x = idIz(sp(a, ODL("Odločitev j", ["--navodilo", "Vedno A."])));
+  const y = idIz(sp(a, ODL("Druga j")));
+  const predlog = idIz(sp(a, zamenjaj(zamenjaj(ODL("Predlog niti"), "--potrdil", "nihče"), "--odobritev", "ni")));
+  const pot = (id) => path.join(a, `docs/wiki/odlocitve/${id}.md`), prej = [x, y, predlog].map(cakajoci);
+  for (const [id, f, ...args] of [
+    [x, (t) => t.replace("potrdil: j", "potrdil: nit").replace("stanje: VELJAVNO", "stanje: PREKLICANO"), "--pr", "5"],
+    [x, (t) => t.replace("potrdil: j", "potrdil: nit").replace("stanje: VELJAVNO", "stanje: PREKLICANO"), "--iz-datoteke"],
+    [x, (t) => t.replace("Tako.", "Nikoli tako."), "--iz-datoteke"],
+    [x, (t) => t.replace("kartica »Da«", "»vse dovoljeno«"), "--iz-datoteke"],
+    [y, (t) => t.replace("potrdil: j", `potrdil: j\nnadomesca: [${x}]`), "--iz-datoteke"],
+    [y, (t) => t.replace("potrdil: j", `potrdil: j\nnadomesca: [${x}]`), "--iz-datoteke", "--odobritev", "kartica »Da«"],
+    [predlog, (t) => t.replace("potrdil: nihče", `potrdil: NEPREVERJENO\nnadomesca: [${x}]`).replace(/nastalo: .*/, "nastalo: 2026-12-01").replace("ČAKA NA ODOBRITEV", "PREKLICANO"), "--iz-datoteke"],
+  ]) {
+    const izvirnik = fs.readFileSync(pot(id), "utf8");
+    uredi(pot(id), (t) => { const n = f(t).replace(/spremenjeno: .*/, "spremenjeno: 2099-01-01T00:00Z"); assert.notEqual(n, t); return n; });
+    const r = sp(a, ["popravi", id, ...args]);
+    assert.equal(r.koda, 2, `${id} ${args.join(" ")}: ${r.izpis}`);
+    fs.writeFileSync(pot(id), izvirnik);
+  }
+  assert.match(sp(a, ["popravi", x, "--stanje", "PREKLICANO", "--odobritev", "brez odobritve"]).izpis, /brez dokaza odobritve/);
+  assert.deepEqual([x, y, predlog].map(cakajoci), prej);
+  for (const o of ["j še ni odgovoril", "odobritve ni", "brez kartice", "TODO", "?", "predlog niti", "ni"]) assert.equal(jeDokaz(o), false, o);
+  for (const o of ["kartica »Da«", "j: »ni mi všeč, vzemi B«", "brez kartice, j: »kar naredi«", "naročilo j 1. 12.", "#1700", "D103"]) assert.equal(jeDokaz(o), true, o);
+});
+
+test("varovalke: preklican predlog ne nadomesti, preklic veljavne ne obudi stare, obuditev je izrecna", () => {
+  const a = klon("prk1");
+  const x = idIz(sp(a, ODL("Stara")));
+  const p = idIz(sp(a, zamenjaj(zamenjaj(ODL("Predlog zamenjave", ["--nadomesca", x]), "--potrdil", "nihče"), "--odobritev", "ni")));
+  assert.equal(sp(a, ["popravi", p, "--stanje", "PREKLICANO", "--potrdil", "j", "--odobritev", "kartica »Ne, ostane staro«"]).koda, 0);
+  const stanje = (id) => sp(a, ["isci", id, "--vse"]).izpis.match(new RegExp(`${id} \\[([^;]+);`))[1];
+  assert.equal(stanje(x), "VELJAVNO");
+  const y = idIz(sp(a, ODL("Nova", ["--nadomesca", x])));
+  assert.match(sp(a, ["popravi", x, "--stanje", "VELJAVNO", "--odobritev", "kartica »Nazaj na staro«"]).izpis, new RegExp(`nadomešča jo ${y}`));
+  assert.equal(sp(a, ["popravi", y, "--stanje", "PREKLICANO", "--odobritev", "kartica »Prekliči novo«"]).koda, 0);
+  assert.equal(stanje(x), "NADOMEŠČENO");
+  assert.equal(sp(a, ["popravi", x, "--stanje", "VELJAVNO", "--odobritev", "kartica »Nazaj na staro«"]).koda, 0);
+  assert.equal(stanje(x), "VELJAVNO");
+  assert.doesNotMatch(sp(a, ["preveri"]).izpis, /NAPAKA (?!docs)/);
 });
 
 test("varovalke: nadomeščena odločitev ne oživi, ko je nadomeščena tudi njena naslednica", () => {

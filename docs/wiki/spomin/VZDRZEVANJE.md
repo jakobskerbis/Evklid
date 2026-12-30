@@ -61,6 +61,8 @@ j obvesti samo o izgubljeni odločitvi, nasprotju, ki ga mora razrešiti, ali pr
 - **Beseda j** gre dobesedno v `odobritev`, **razlaga koordinatorja** v `razlaga`. Nikoli ne mešaj.
 - `potrdil: j` samo z dokazom (kartica ali sporočilo). Predlog ali odločitev brez dokaza ima `potrdil: nihče` in stanje ČAKA NA ODOBRITEV;
   tako ne zavezuje nikogar. Orodje drugačnega vpisa ne sprejme.
+- **Datotek ADR ne popravljaj ročno in pusti:** vsaka ima pečat (`odtis`). Napačen naslov ali navedek popravi v datoteki in shrani s
+  `popravi ADR-… --iz-datoteke --odobritev "<pravi navedek>"`; brez tega CI javi »ročno spremenjena odločitev«.
 - Odločitev, ki jo je potrdil j, lahko nadomesti ali prekliče samo nova odločitev, ki jo je potrdil j.
 - Spremembo brez svojega PR (`popravi`, vpis koordinatorja) v `main` prinese `prevzemi`: tedensko nit projektnega spomina.
 - **Stanje** (ali velja) in **izvedba** (ali je narejeno, združeno, objavljeno, preverjeno) sta ločeni.

@@ -56,7 +56,7 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
     const kaj = String(iskano).trim().toLowerCase(), cista = (v) => v.replace(/^- [\d-]+ [\d:]+Z: /, "").toLowerCase();
     const beseda = new RegExp(`(?<![\\p{L}\\p{N}])${kaj.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
     const odprte = RAZDELKI.filter(([, nacin]) => nacin === "odprto").flatMap(([naslov]) => vrstice(r.get(naslov)));
-    const ujeti = [(v) => cista(v) === kaj, (v) => beseda.test(cista(v)), (v) => cista(v).includes(kaj)].map((f) => odprte.filter(f)).find((l) => l.length) || [];
+    const ujeti = [(v) => cista(v) === kaj, (v) => beseda.test(cista(v)), (v) => !/\d$/.test(kaj) && cista(v).includes(kaj)].map((f) => odprte.filter(f)).find((l) => l.length) || [];
     if (new Set(ujeti.map(cista)).size > 1) throw new Error(`NEVELJAVNO\n--reseno »${iskano}« ustreza več vrsticam, navedi daljši del ene:\n${ujeti.join("\n")}`);
     let n = 0;
     for (const [naslov, nacin] of RAZDELKI) {

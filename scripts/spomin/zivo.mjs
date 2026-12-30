@@ -65,6 +65,7 @@ const PODATKI_GH = `${SPOMIN}/github.json`;
 export function dopolniGithub(novo, staro) {
   let s = {};
   try { s = JSON.parse(staro || "{}") || {}; } catch { /* pokvarjena datoteka: začni znova iz svežih podatkov */ }
+  if (!Array.isArray(s.pri)) s = {};
   const pri = novo.pri ? novo.pri.map((p) => ({ number: p.number, title: p.title, draft: Boolean(p.draft), head: { ref: p.head?.ref } })) : s.pri ?? null;
   const zemljevid = (n, st) => new Map(novo.pri ? n : Object.entries(st || {}));
   const g = { pri, zdruzeni: zemljevid(novo.zdruzeni, s.zdruzeni), stanjePr: zemljevid(novo.stanjePr || [], s.stanjePr), objavljeno: novo.objavljeno || s.objavljeno || null, neobjavljeno: novo.neobjavljeno || s.neobjavljeno || null };

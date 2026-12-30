@@ -16,7 +16,7 @@ export const SEZNAMI = ["aliases", "dokazi", "pravila", "nadomesca", "nadomescen
 export const POLJA = [
   "id", "naslov", "vrsta", "stanje", "izvedba", "tema", "podrocje", "nastalo", "velja_od", "spremenjeno", "lastnik", "predlagal", "potrdil",
   "odobritev", "vir", "dokazi", "pravila", "nadomesca", "nadomescena_z", "izjema_od", "povezane", "pr", "issues", "commiti", "datoteke",
-  "kljuc", "navodilo", "razlaga", "pregled_ob", "aliases", "tags",
+  "kljuc", "navodilo", "razlaga", "pregled_ob", "odtis", "aliases", "tags",
 ];
 export const OBVEZNA = ["id", "naslov", "vrsta", "stanje", "izvedba", "tema", "podrocje", "nastalo", "velja_od", "spremenjeno", "lastnik", "predlagal", "potrdil", "odobritev", "vir"];
 export const RAZDELKI_ADR = ["Kontekst", "Odločitev", "Razlog", "Možnosti, ki niso bile izbrane", "Koristi, tveganja in posledice", "Preverjanje"];
@@ -117,10 +117,11 @@ const TAJNO = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "zasebni ključ"],
   [/\brnd_[A-Za-z0-9]{12,}/, "ključ Render"],
   [/\bBearer\s+[A-Za-z0-9._~+/-]{16,}/i, "žeton Bearer"],
+  [/\bglpat-[A-Za-z0-9_-]{12,}/, "žeton GitLab"],
   [/\bxox[abeprs]-[A-Za-z0-9-]{10,}/, "žeton Slack"],
   [/\b[a-z][a-z0-9+]*:\/\/[^\s:/@]+:[^\s@/]{3,}@/i, "geslo v naslovu"],
-  [/(?<![A-Za-z])(?:geslo|password|passwd|secret|api[_-]?key|access[_-]?token)["']?\s*(?:=\s*["']?|:\s*["']|:\s*(?=[^\s"'`,;)]*\d))(?!process\.env|\$|\.\.\.|<|\*|…)[^\s"'`,;)]{8,}/i, "geslo ali skrivnost"],
-  [/\b[A-Z][A-Z_]*(?:TOKEN|KEY|SECRET|PASSWORD)\s*=\s*["']?(?=[^\s"'`]*\d)[A-Za-z0-9+/_.~-]{12,}|\b(?:TOKEN|KEY)\s*=\s*["']?(?=[^\s"'`]*\d)[A-Za-z0-9+/_.~-]{12,}/, "skrivnost v spremenljivki okolja"],
+  [/(?<![A-Za-z])(?:geslo|password|passwd|secret|api[_-]?key|token)["']?\s*(?:=\s*["']?|:\s*["']|:\s*(?=[^\s"'`,;)]*\d))(?!process\.env|\$|\.\.\.|<|\*|…)[^\s"'`,;)]{8,}/i, "geslo ali skrivnost"],
+  [/\b[A-Z][A-Z_]*(?:TOKEN|KEY|SECRET|PASS(?:WORD)?)\s*[=:]\s*["']?(?=[^\s"'`]*\d)[A-Za-z0-9+/_.~-]{12,}|\b(?:TOKEN|KEY)\s*=\s*["']?(?=[^\s"'`]*\d)[A-Za-z0-9+/_.~-]{12,}/, "skrivnost v spremenljivki okolja"],
   [/(?<![\w./%+-])(?!git@)[A-Za-z0-9._%+-]+@(?!example\.|anthropic\.com|evklid\.app|users\.noreply\.|\d+x\.)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/, "e-poštni naslov"],
   [/(?<![\d.#-])(?:\+386|00386)[\s\d/-]{8,}|(?<![\w.#/-])\(?0(?:31|40|41|51|64|65|68|69|70|71)\)?(?:[ /-]{0,2}\d){6}(?!\w)/, "telefonska številka"],
 ];
