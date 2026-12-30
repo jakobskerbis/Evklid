@@ -209,8 +209,13 @@ test("AUDIT-304: pred odjavo gredo odgovori vseh profilov na strežnik; neveljav
   assert.deepEqual(javljeno, [2]);
   assert.equal(off.pendingCount(1) + off.pendingCount(2), 0);
   localStorage.setItem("evklid.offline.queue.1", JSON.stringify([{ topic_id: "a", seed: 1, answer: "1" }]));
-  await off.odgovoriPredOdjavo(async () => Promise.reject(new Error("x")), (n) => javljeno.push(n));
-  await off.odgovoriPredOdjavo(() => new Promise(() => {}), (n) => javljeno.push(n), 20);
+  // AUDIT-380: odjava izve, da vaja še čaka, in vpraša, preden jo izbriše (odjava-odgovori-splet.test.js).
+  assert.equal(await off.odgovoriPredOdjavo(async () => Promise.reject(new Error("x")), (n) => javljeno.push(n)), 1);
+  assert.equal(await off.odgovoriPredOdjavo(() => new Promise(() => {}), (n) => javljeno.push(n), 20), 1);
+  // Pokvarjen zapis vrste ne skrije čakajočega odgovora iz učbenika.
+  localStorage.setItem("evklid.offline.queue.1", "{}");
+  localStorage.setItem("evklid.offline.prvi.1", JSON.stringify([{ topic: "a", q: 0, dan: new Date().toISOString().slice(0, 10), o: 1 }]));
+  assert.equal(await off.odgovoriPredOdjavo(() => new Promise(() => {}), (n) => javljeno.push(n), 20), 1);
   assert.deepEqual(javljeno, [2]);
   assert.match(fs.readFileSync("public/account.js", "utf8"), /odgovoriPredOdjavo\(api, \(n\) => alert\(t\("off\.skipped", \{ n \}\)\)\)/);
 });
