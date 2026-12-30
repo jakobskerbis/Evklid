@@ -73,13 +73,13 @@ Količina $1/\lambda$ je **valovno število**. Spektroskopiki ga merijo v $\math
 
 $$1\,\mathrm{eV} \;\leftrightarrow\; 8065{,}54\,\mathrm{cm^{-1}}$$
 
-Pomembnejši od samih številk je zapis: vsaka črta je *razlika dveh členov*. Če poznaš člene, poznaš vse črte. Bohr je leta 1913 v njih prepoznal energije atoma.
+Pomembnejši od samih številk je zapis: vsaka črta je *razlika dveh členov* oblike $R_{\mathrm H}/n^2$. Če poznaš člene, poznaš vse črte. Bohr je leta 1913 v njih prepoznal energije atoma.
 
 ### Bohrov model: kaj zadene in kje odpove
 
 Bohr je predpostavil, da elektron kroži le po tirih, na katerih ne seva, in da je vrtilna količina na njih cel mnogokratnik $\hbar$.
 
-**Izpeljava.** Naj bo naboj jedra $Ze_0$ in $\mu$ reducirana masa. Centripetalno silo daje električni privlak, drugi pogoj je Bohrov:
+**Izpeljava.** Naj bo naboj jedra $Ze_0$ in $\mu$ reducirana masa: z njo namesto mase elektrona $m_e$ upoštevamo, da se malo giblje tudi jedro. Centripetalno silo daje električni privlak, drugi pogoj je Bohrov:
 
 $$\frac{\mu v^2}{r} = \frac{Ze_0^2}{4\pi\varepsilon_0r^2}$$
 
@@ -179,13 +179,13 @@ napis: 9,00; 0,70 | d_{xz} | sredina
 podnapis: Kotni del: odvisnost od smeri, ne oblika atoma
 :::
 
-Kjer funkcija menja predznak, je njena vrednost nič. Taka ploskev je **vozel**. Pri $\mathrm p_z$ je to ravnina $xy$, pri $\mathrm d_{xz}$ sta to dve ravnini, pri $\mathrm d_{z^2}$ dva stožca. Orbitale na sliki so realne funkcije; take imajo $l$ kotnih vozlov. Radialni del ima še $n - l - 1$ vozlov v obliki krogel okrog jedra. Vsota je pri vsaki orbitali $n - 1$: več vozlov, višja energija.
+Kjer funkcija menja predznak, je njena vrednost nič. Taka ploskev je **vozel**. Pri $\mathrm p_z$ je to ravnina $xy$, pri $\mathrm d_{xz}$ sta to dve ravnini, pri $\mathrm d_{z^2}$ dva stožca. Orbitale na sliki so realne funkcije; take imajo $l$ kotnih vozlov. Radialni del ima še $n - l - 1$ **radialnih vozlov**, to so krogle okrog jedra. Vsota je pri vsaki orbitali $n - 1$: več vozlov, višja energija.
 
 V tabeli kvantnih števil nastopa $m$, v kemiji pa oznake $x$, $y$, $z$. Orbitala $\mathrm p_z$ je stanje z $m = 0$. Orbitali $\mathrm p_x$ in $\mathrm p_y$ sta enakovredni kombinaciji stanj z $m = 1$ in $m = -1$ in nimata določenega $m$. Oba nabora sta enako pravilna, dokler nobena smer ni posebna.
 
 ### Kako daleč od jedra
 
-Verjetnost, da je elektron na razdalji med $r$ in $r + \mathrm dr$, je $P(r)\,\mathrm dr$, kjer je $P(r) = r^2\lvert R(r)\rvert^2$ in $R$ radialni del. Poglej tri orbitale z istim $n = 3$ in torej isto energijo:
+Verjetnost, da je elektron na razdalji med $r$ in $r + \mathrm dr$, je $P(r)\,\mathrm dr$, kjer je $P(r) = r^2\lvert R(r)\rvert^2$ **radialna gostota** in $R$ radialni del. Poglej tri orbitale z istim $n = 3$ in torej isto energijo:
 
 :::risba graf
 opis: Radialna verjetnostna gostota za n = 3. Krivulja 3d ima en vrh pri 9. Krivulja 3p ima manjši vrh pri 3, ničlo pri 6 in velik vrh pri 12. Krivulja 3s ima majhna vrhova pri 0,74 in 4,2, ničli pri 1,9 in 7,1 ter velik vrh pri 13,1. Glavni vrhovi so visoki približno 0,10 do 0,11.
@@ -205,7 +205,7 @@ podnapis: Tri orbitale z isto energijo v vodiku
 - Povprečje je $\langle r\rangle = \frac{a}{2Z}\left[3n^2 - l(l + 1)\right]$. Atom z naraščajočim $n$ raste približno kot $n^2$.
 
 :::premisli
-Glavni vrh orbitale $3\mathrm s$ je pri $13\,a$, vrh orbitale $3\mathrm d$ pri $9\,a$. Kateri elektron prej najdeš *zelo blizu* jedra, denimo bliže kot $a$?
+Glavni vrh orbitale $3\mathrm s$ je pri $13\,a$, vrh orbitale $3\mathrm d$ pri $9\,a$. Kateri elektron prej najdeš *zelo blizu* jedra, denimo bliže kot $a \approx 53\,\mathrm{pm}$?
 ---
 Elektron v $3\mathrm s$. Orbitala $3\mathrm s$ ima majhen notranji vrh pri $0{,}74\,a$; verjetnost za $r < a$ je približno $1\,\%$. Pri $3\mathrm p$ je $0{,}13\,\%$, pri $3\mathrm d$ manj kot $0{,}001\,\%$, ker funkcija ob jedru raste kot $r^l$. V vodiku to na energijo (brez fine strukture) ne vpliva. V atomih z več elektroni pa odloča: kdor pride bliže jedru, čuti večji del njegovega naboja.
 :::
@@ -455,7 +455,7 @@ Stanje z $l = n - 1$ v vodiku ima radialno gostoto $P(r) = Cr^{2n}\mathrm e^{-2r
    $$\sigma_r = \frac{na}{2}\sqrt{2n + 1}$$
 4. (c) Razmerje je $\frac{1}{\sqrt{2n + 1}}$: pri $n = 1$ je $\frac{1}{\sqrt 3} \approx 0{,}577$, pri $n = 110$ pa $\frac{1}{\sqrt{221}} \approx 0{,}0673$.
 5. (d) $\dfrac{2 \cdot 3{,}28805 \cdot 10^{15}}{110^3} \approx 4{,}941 \cdot 10^9$ in $\dfrac{2 \cdot 3{,}28805 \cdot 10^{15}}{109^3} \approx 5{,}078 \cdot 10^9$ (v $\mathrm{Hz}$). Frekvenca prehoda je med njima.
-6. Odgovor: pri velikem $n$ je elektron v takem stanju v ozki lupini okrog Bohrovega polmera, sevanje pa ima frekvenco kroženja. Pri $n = 1$ je porazdelitev široka in slika tira nima smisla. Temu, da se pri velikih kvantnih številih izidi približajo klasičnim, pravimo **korespondenčno načelo**.
+6. Odgovor: pri velikem $n$ je elektron v takem stanju v ozki lupini okrog Bohrovega polmera, sevanje pa ima približno frekvenco kroženja. Pri $n = 1$ je porazdelitev široka in slika tira nima smisla. Temu, da se pri velikih kvantnih številih izidi približajo klasičnim, pravimo **korespondenčno načelo**.
 
 ### Naloga 3
 

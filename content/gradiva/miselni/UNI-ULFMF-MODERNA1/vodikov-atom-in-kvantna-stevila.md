@@ -5,7 +5,7 @@ stanje: osnutek
 
 - Spektralne serije
   - $\frac{1}{\lambda} = R_{\mathrm H}\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)$
-  - Lyman UV, Balmer vidna, Paschen IR
+  - Lyman UV, Balmer vidna in UV, Paschen IR
   - črta je razlika dveh nivojev
 - Bohrov model
   - $r_n = \frac{n^2}{Z}a$, $E_n \propto -\frac{Z^2}{n^2}$

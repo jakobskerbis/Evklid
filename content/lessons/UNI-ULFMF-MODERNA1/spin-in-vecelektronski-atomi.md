@@ -190,7 +190,7 @@ $$\Delta E = g_J\,\mu_BB\,M_J$$
 
 $$g_J = 1 + \frac{J(J + 1) + S(S + 1) - L(L + 1)}{2J(J + 1)}$$
 
-Tu je $M_J = -J, \dots, J$. Polje je šibko, če je $\mu_BB$ mnogo manjši od razmika fine strukture. Za g-faktor spina smo vzeli $2$.
+Tu je $\mu_B$ Bohrov magneton iz prejšnje lekcije, $M_J = -J, \dots, J$ pa določa projekcijo celotne vrtilne količine na smer polja. Polje je šibko, če je $\mu_BB$ mnogo manjši od razmika fine strukture. Za g-faktor spina smo vzeli $2$.
 
 **Izpeljava.** Moment je $\vec\mu = -\frac{\mu_B}{\hbar}(\vec L + 2\vec S) = -\frac{\mu_B}{\hbar}(\vec J + \vec S)$. V stanju z določenim $J$ k povprečju prispeva samo del $\vec S$, vzporeden z $\vec J$ (strog razlog je v razdelku Bolj natančno). Njegov delež je $\frac{\vec S\cdot\vec J}{J^2}$. Iz $\vec L = \vec J - \vec S$ s kvadriranjem dobimo
 
@@ -198,7 +198,7 @@ $$\vec S\cdot\vec J = \frac{1}{2}\left(J^2 + S^2 - L^2\right)$$
 
 Vstavimo lastne vrednosti in dobimo $g_J$. $\blacksquare$
 
-Preizkus: pri $S = 0$ je $g_J = 1$, pri $L = 0$ je $g_J = 2$.
+Preizkus: pri $S = 0$ je $g_J = 1$, pri $L = 0$ je $g_J = 2$. V Stern-Gerlachovem poskusu, kjer je polje nehomogeno, na vsak podnivo deluje drugačna sila, zato se curek atomov razdeli na $2J + 1$ sledi.
 
 | nivo | $g_J$ |
 |---|---|
@@ -212,7 +212,7 @@ Za električne dipolne prehode velja $\Delta J = 0, \pm1$ (ne $0 \to 0$) in $\De
 
 $$\frac{\Delta E}{\mu_BB} = g'M' - gM$$
 
-Črtica označuje zgornji nivo.
+Črtica označuje zgornji nivo. Tudi tu velja, kar že poznaš iz normalnega pojava: prehodov z $\Delta M_J = 0$ vzdolž polja ne vidimo.
 
 Preizkusi v skici. Izberi črto $\mathrm D_1$ in iz $J$ in $g_J$ obeh nivojev napovej, na koliko črt se razcepi, nato vklopi polje. Potem napovej še, koliko jih vidimo, če gledamo vzdolž polja. Isto ponovi za $\mathrm D_2$, za kadmij in za železo. Pri kateri črti je dovoljenih prehodov več kot vidnih črt in zakaj?
 
@@ -298,7 +298,7 @@ $\lambda = \dfrac{1}{\tilde\nu}$, $\quad \dfrac{N^*}{N} = \dfrac{\sum_J(2J + 1)\
 
 1. (a) $\dfrac{10^7}{16\,956{,}17} \approx 589{,}756$ in $\dfrac{10^7}{16\,973{,}37} \approx 589{,}158$ (v $\mathrm{nm}$). V zraku sta zaradi lomnega količnika $1{,}000277$ vrednosti $589{,}592$ in $588{,}995\,\mathrm{nm}$.
 2. (b) $k_BT = 8{,}61733 \cdot 10^{-5} \cdot 2200 \approx 0{,}18958$ (v $\mathrm{eV}$). Energiji nivojev sta $2{,}1023$ in $2{,}1044\,\mathrm{eV}$.
-3. Spodnji nivo $^2\mathrm S_{1/2}$ ima dve stanji, zgornja dva in štiri:
+3. V ravnovesju je vsako stanje zasedeno sorazmerno z $\mathrm e^{-E/(k_BT)}$. Spodnji nivo $^2\mathrm S_{1/2}$ ima dve stanji, zgornja dve in štiri:
    $$\frac{2\,\mathrm e^{-2{,}1023/0{,}18958} + 4\,\mathrm e^{-2{,}1044/0{,}18958}}{2} \approx 4{,}55 \cdot 10^{-5}$$
 4. (c) Pri kaliju sta energiji $1{,}6099$ in $1{,}6171\,\mathrm{eV}$:
    $$\frac{2\,\mathrm e^{-1{,}6099/0{,}18958} + 4\,\mathrm e^{-1{,}6171/0{,}18958}}{2} \approx 6{,}00 \cdot 10^{-4}$$
@@ -306,7 +306,7 @@ $\lambda = \dfrac{1}{\tilde\nu}$, $\quad \dfrac{N^*}{N} = \dfrac{\sum_J(2J + 1)\
 
 ### Primer 3 (izpitna raven): natrijevi črti v magnetu
 
-Natrijevo svetilko postavimo v polje $0{,}500\,\mathrm T$. (a) Izračunaj $g_J$ za vse tri nivoje. (b) Poišči premike vseh komponent črt $\mathrm D_1$ in $\mathrm D_2$ v $\mathrm{GHz}$. (c) Kako širok je v nanometrih razcep $\mathrm D_2$ v primerjavi z razmikom črt $0{,}597\,\mathrm{nm}$? (d) Pri katerem polju bi bila $\mu_BB$ in razmik fine strukture $17{,}20\,\mathrm{cm^{-1}}$ enaka? Hiperfino strukturo zanemari.
+Natrijevo svetilko postavimo v polje $0{,}500\,\mathrm T$. (a) Izračunaj $g_J$ za vse tri nivoje. (b) Poišči premike vseh komponent črt $\mathrm D_1$ in $\mathrm D_2$ v $\mathrm{GHz}$. (c) Kako širok je v nanometrih razcep $\mathrm D_2$ v primerjavi z razmikom črt $0{,}597\,\mathrm{nm}$? (d) Pri katerem polju bi bila $\mu_BB$ in razmik fine strukture $17{,}20\,\mathrm{cm^{-1}}$ enaka? Hiperfino strukturo (drobni razcep zaradi spina jedra) zanemari.
 
 **Podatki:** $B = 0{,}500\,\mathrm T$, $\lambda = 588{,}995\,\mathrm{nm}$, $c = 2{,}99792 \cdot 10^8\,\mathrm{m/s}$
 **Iščemo:** $g_J$, premiki, $\Delta\lambda$, $B$
@@ -324,7 +324,7 @@ $\Delta\nu = (g'M' - gM)\,\dfrac{\mu_BB}{h}$, $\quad \Delta M = 0, \pm1$, $\quad
 5. (c) Skrajni komponenti $\mathrm D_2$ sta razmaknjeni za $2 \cdot 11{,}66 \approx 23{,}3$ (v $\mathrm{GHz}$):
    $$\Delta\lambda = \frac{(588{,}995 \cdot 10^{-9})^2 \cdot 23{,}33 \cdot 10^9}{2{,}99792 \cdot 10^8} \approx 2{,}70 \cdot 10^{-11}\,\mathrm m$$
 6. (d) $B = \dfrac{17{,}20}{0{,}466864} \approx 36{,}8$ (v teslah).
-7. Odgovor: $\mathrm D_1$ ima štiri, $\mathrm D_2$ šest komponent, skupaj deset. Razcep $0{,}027\,\mathrm{nm}$ je dvaindvajsetkrat manjši od razmika črt. Polje je $70$-krat manjše od $37\,\mathrm T$, zato je Landéjeva formula tu upravičena.
+7. Odgovor: $\mathrm D_1$ ima štiri, $\mathrm D_2$ šest komponent, skupaj deset. Razcep $0{,}027\,\mathrm{nm}$ je dvaindvajsetkrat manjši od razmika črt. Polje je približno $74$-krat manjše od $37\,\mathrm T$, zato je Landéjeva formula tu upravičena.
 
 ### Primer 4 – zdaj ti: ion železa iz hemoglobina
 
@@ -424,7 +424,7 @@ a) Natančno navedi Paulijevo načelo in iz njega izpelji, koliko elektronov spr
 **Rešitev:**
 
 1. a) Valovna funkcija vseh elektronov, s krajem in spinom vred, pri zamenjavi poljubnih dveh spremeni predznak. Če bi bila dva neodvisna elektrona v istem stanju $n, l, m, m_s$, bi bila funkcija enaka svoji nasprotni, torej nič. Števil $m$ je $2l + 1$, števil $m_s$ je $2$, skupaj $2(2l + 1)$.
-2. b) V zapolnjeni podlupini je zasedeno vsako stanje. Mogoča je ena sama razporeditev, zato imata $M_L$ in $M_S$ po eno samo vrednost, vsoti $\sum m = 0$ in $\sum m_s = 0$. Če bi bil $L > 0$, bi moralo obstajati še stanje z $M_L = L \neq 0$, ki ga ni. Zato je $L = 0$ in enako $S = 0$.
+2. b) V zapolnjeni podlupini je zasedeno vsako stanje. Mogoča je ena sama razporeditev, zato imata skupni projekciji $M_L$ in $M_S$ po eno samo vrednost, vsoti $\sum m = 0$ in $\sum m_s = 0$. Če bi bil $L > 0$, bi moralo obstajati še stanje z $M_L = L \neq 0$, ki ga ni. Zato je $L = 0$ in enako $S = 0$.
 3. c) $\vec\mu = -\frac{\mu_B}{\hbar}(\vec J + \vec S)$. Vzporedni del $\vec S$ je $\frac{\vec S\cdot\vec J}{J^2}\vec J$ in $\vec S\cdot\vec J = \frac{1}{2}(J^2 + S^2 - L^2)$. Z lastnimi vrednostmi $\hbar^2J(J + 1)$ in podobno za $S$, $L$ dobimo $g_J = 1 + \frac{J(J + 1) + S(S + 1) - L(L + 1)}{2J(J + 1)}$ za $J > 0$.
 4. d) Ne drži. $\mathrm{Ti^{2+}}$ ima osnovno konfiguracijo $[\mathrm{Ar}]\,3\mathrm d^2$, torej odideta elektrona $4\mathrm s$. Pravilo zapolnjevanja primerja *različne nevtralne atome*, pri katerih se s številom elektronov spreminja tudi naboj jedra. Pri ionizaciji naboj jedra ostane isti, elektronov je manj, zaslanjanje je šibkejše in $3\mathrm d$ je nižje.
 
@@ -432,7 +432,7 @@ a) Natančno navedi Paulijevo načelo in iz njega izpelji, koliko elektronov spr
 
 Od kod trije termi za $2\mathrm p^2$? Preštejmo stanja, brez formul.
 
-**Korak 1: oba spina gor.** Elektrona morata imeti različna $m$. Mogoči pari so $(1, 0)$, $(1, -1)$ in $(0, -1)$, njihove vsote $M_L$ so $1, 0, -1$. To so natanko tri vrednosti za $L = 1$. Ker je $M_S = 1$, je $S = 1$: term $^3\mathrm P$. Parov z $M_L = 2$ ni, zato terma $^3\mathrm D$ ni.
+**Korak 1: oba spina gor.** Elektrona morata imeti različna $m$. Mogoči pari so $(1, 0)$, $(1, -1)$ in $(0, -1)$, njihove vsote $M_L$ so $1, 0, -1$. To so natanko tri vrednosti za $L = 1$. Vsota spinov je $M_S = 1$, zato je $S = 1$: term $^3\mathrm P$. Parov z $M_L = 2$ ni, zato terma $^3\mathrm D$ ni.
 
 **Korak 2: en spin gor, eden dol.** Zdaj sta $m$ poljubna, stanj je $3 \cdot 3 = 9$:
 

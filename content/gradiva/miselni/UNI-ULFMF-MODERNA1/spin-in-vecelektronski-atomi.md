@@ -4,7 +4,7 @@ stanje: osnutek
 ---
 
 - Paulijevo načelo
-  - štiri števila niso nikoli vsa enaka
+  - dva elektrona se razlikujeta vsaj v enem od štirih števil
   - podlupina sprejme $2(2l + 1)$ elektronov
 - Efektivni naboj
   - $Z_{\mathrm{ef}} = n\sqrt{\frac{E_{\mathrm v}}{hcR_\infty}}$
