@@ -26,6 +26,7 @@ ZACETEK = np.array([(17, 1091, 41), (25, 1091, 41), (34, 1086, 42)], float)  # v
 KONEC = np.array([(-60, 968, 36), (-69, 970, 32), (-77, 972, 27)], float)  # skozi notranjo steno slepega črevesa
 LEGA, UMIRITEV = 0.15, (0.08, 0.9)  # teža lege v čelni ravnini med rastjo; na koncu šibkejša, stene prostora pa trše, da zanka ne ostane v sosedu
 NE_OVIRA = re.compile("Jejunum|Ileum|Mesentery|Mesocol|taenia|Lesser omentum|Meso-app")
+ZA_OPOREKOM = re.compile("Duodenum|Ureter|kidney|Abdominal aorta|vena cava|[Cc]ommon iliac")
 OVIRA_ZILE = re.compile("Abdominal aorta|vena cava|[Ii]liac|[Rr]enal|Inferior epigastric|Superior mesenteric (artery|vein)$")
 
 
@@ -48,8 +49,8 @@ def v_mrezo(p):
 
 
 def ovire(mapa):
-    """Zasedene celice sosednjih organov in oblika prejšnjega črevesa."""
-    blok, crevo = np.zeros(S, bool), None
+    """Zasedene celice sosednjih organov, oblika prejšnjega črevesa in organi, ki ležijo za opornjakom."""
+    blok, crevo, zadnji = np.zeros(S, bool), None, np.zeros(S, bool)
     for s in ("organi", "okostje", "misice", "zile", "sklepi", "zenski"):
         a, j = np.fromfile(f"{mapa}/{s}.bin", "f4").reshape(-1, 3, 3) * 1000, json.load(open(f"{mapa}/{s}.json"))
         for ime, (od, n) in j.items():
@@ -61,11 +62,13 @@ def ovire(mapa):
             if (t.reshape(-1, 3).max(0) >= LO).all() and (t.reshape(-1, 3).min(0) <= HI).all():
                 g = v_mrezo(vzorci(t))
                 blok |= g
+                if ZA_OPOREKOM.search(ime):
+                    zadnji |= g
                 if ime == "Greater omentum":  # črevo ne gre okoli roba pečice pred njo: zaprto je vse pred njo, tudi 15 mm ob robu
                     spredaj = np.where(g.any(2), S[2] - 1 - g[:, :, ::-1].argmax(2), 0)
                     d, (a1, a2) = nd.distance_transform_edt(~g.any(2), return_indices=True)
                     blok |= (np.arange(S[2]) >= spredaj[a1, a2][:, :, None]) & (d * H < 15)[:, :, None]
-    return blok, crevo
+    return blok, crevo, zadnji
 
 
 def prostor(blok, crevo):
@@ -223,16 +226,13 @@ def cev(C, blok, ds, m):
 KOREN = np.array([(24, 1080), (4, 1040), (-26, 1000), (-52, 976)], float)  # od dvanajstnika do slepega črevesa (x, y)
 
 
-def oporek(C, blok, obm, ds):
+def oporek(C, cevka, blok, zadnji, obm, ds):
     """List za zankami: pahljača od črevesa do korena na zadnji steni. Je višinsko polje nad čelno ravnino, zato zank ne reže in se
     ne prepogiba sam vase. Vrne (V, N, I, debelina maščobe 0 … 1), površina je sklenjena."""
-    r = int(np.ceil(R_CEVI / H))
-    a, b = np.mgrid[-r:r + 1, -r:r + 1]
-    d = (a * a + b * b) * H * H
-    a, b, g = a[d < R_CEVI**2], b[d < R_CEVI**2], np.sqrt(R_CEVI**2 - d[d < R_CEVI**2])
-    q = np.floor((C[::2] - LO) / H).astype(int)
-    zadaj = np.full(obm.shape[:2], np.inf)
-    np.minimum.at(zadaj, (q[:, :1] + a, q[:, 1:2] + b), C[::2, 2:] - g)
+    q = np.floor((cevka - LO) / H).astype(int)
+    zadaj = np.full(obm.shape[:2], np.inf)  # zadnja površina zank (cev je ob organih sploščena, zato šteje njena mreža)
+    np.minimum.at(zadaj, (q[:, 0], q[:, 1]), cevka[:, 2])
+    zadaj = np.where(np.isfinite(zadaj), zadaj, nd.grey_erosion(zadaj, size=(3, 3)))
     krog = lambda mm: np.hypot(*np.mgrid[-mm:mm + 1:H, -mm:mm + 1:H]) <= mm
     obris = nd.binary_fill_holes(nd.binary_closing(np.isfinite(zadaj), krog(14)))
     obris = nd.gaussian_filter(nd.binary_erosion(obris, krog(5)).astype("f4"), 3 / H) > 0.5
@@ -252,10 +252,11 @@ def oporek(C, blok, obm, ds):
     # gladka ploskev za najbolj zadnjimi zankami
     f = nd.grey_erosion(zadaj, size=(int(12 / H),) * 2)
     f = nd.gaussian_filter(f[tuple(nd.distance_transform_edt(~np.isfinite(f), return_distances=False, return_indices=True))], 6 / H)
-    # organi ob zadnji steni (sečevoda, ledvici, mišice): list ostane pred njimi, v ozkem prostoru je tanjši
+    # organi ob zadnji steni (dvanajstnik, arterije, sečevoda, mišice): list ostane pred njimi, v ozkem prostoru je tanjši
     zc = LO[2] + (np.arange(S[2]) + 0.2) * H
-    st = np.where(blok & (zc < f[:, :, None] + 4), zc, LO[2]).max(2)
-    st = nd.gaussian_filter(nd.grey_dilation(st, size=(3, 3)), 1 / H)
+    st = np.where(zadnji | blok & (zc < f[:, :, None] + 4), zc, LO[2]).max(2)
+    st = np.minimum(nd.grey_dilation(st, size=(7, 7)), nd.grey_erosion(zadaj, size=(3, 3)) - 0.5)  # kjer se zanka organa dotika, je pomembnejša zanka
+    st = nd.gaussian_filter(st, 1 / H)
     globina = nd.distance_transform_edt(obris) * H
     # točke: rob obrisa in šestkotna mreža v njem
     rob = max(find_contours(obris.astype(float), 0.5), key=len)[:-1]
@@ -328,7 +329,7 @@ def mreza(Q):
 
 
 def main(mapa):
-    blok, crevo = ovire(mapa)
+    blok, crevo, zadnji = ovire(mapa)
     obm = prostor(blok, crevo)
     vrv = f"{mapa}/vrv.npy"  # rast traja približno 3 min; za nov poskus oblike cevi se bere shranjena (za novo rast jo izbriši)
     if not os.path.exists(vrv):
@@ -340,7 +341,7 @@ def main(mapa):
     C = enakomerno(C, 1.0)
     # zasedenost (organi in cev) za okluzijo: v stiku zank je temneje
     Q, zas = cev(C, blok, 1.5, 24), blok.astype("f4")
-    sred = Q.mean(1, keepdims=True)
+    sred, obris_cevi = Q.mean(1, keepdims=True), Q.reshape(-1, 3)
     for w in np.linspace(0, 1, 9):
         zas[v_mrezo((sred + (Q - sred) * w).reshape(-1, 3))] = 1
     o1, o2, izhod = nd.gaussian_filter(zas, 2.2 / H), nd.gaussian_filter(zas, 6 / H), {}
@@ -359,7 +360,7 @@ def main(mapa):
             u, inv = np.unique(tr, return_inverse=True)
             izhod[ime][del_] = dict(P=(V[u] / 1000).round(6).ravel().tolist(), N=N[u].round(4).ravel().tolist(), A=ao[u].round(3).tolist(), I=inv.ravel().tolist())
         # oporek je svoja struktura, senči se enako
-        V, N, I, mast = oporek(C, blok, obm, 6.0 if ime == "telo" else 4.0)
+        V, N, I, mast = oporek(C, obris_cevi, blok, zadnji, obm, 6.0 if ime == "telo" else 4.0)
         ao = np.clip(0.85 + 0.5 * mast - 0.5 * vzorec(o1, V + N * 2.5) - 0.45 * vzorec(o2, V + N * 6), 0.35, 1)
         izhod[ime]["Mesentery"] = dict(P=(V / 1000).round(6).ravel().tolist(), N=N.round(4).ravel().tolist(), A=ao.round(3).tolist(), I=I.ravel().tolist())
         print(ime, {k: len(v["I"]) // 3 for k, v in izhod[ime].items()}, f"dolžina {len(C) - 1} mm, prostor {obm.sum() * H**3 / 1e6:.2f} L")

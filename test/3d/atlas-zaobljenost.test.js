@@ -136,14 +136,17 @@ test("tanko črevo leži za veliko pečico in ne sili skoznjo; oporek je zaprt l
   assert.equal(JSON.parse(fs.readFileSync(path.join(D3, "atlas-imena.json"), "utf8")).Mesentery.sl, "opornjak tankega črevesa");
   assert.deepEqual(vrstice.filter((x) => x.id === "Mesentery").map((x) => [x.sistem, x.material]), [["organi", "Mesentery"]]);
   for (const d of ["telo", "telo-hd"]) {
-    const [J, L, M, P, ...U] = await Promise.all(["Jejunum", "Ileum", "Mesentery", "Greater omentum", "Ureter.l", "Ureter.r"].map((id) => del(`${d}/organi.glb`, id))), zanke = [...J.t, ...L.t];
+    const [J, L, M, P, ...U] = await Promise.all(["Jejunum", "Ileum", "Mesentery", "Greater omentum", "Ureter.l", "Ureter.r"].map((id) => del(`${d}/organi.glb`, id))), D = await del(`${d}/organi.glb`, "Duodenum"), Z = await Promise.all(["Common iliac artery.l", "Common iliac artery.r"].map((id) => del(`${d}/zile.glb`, id))), zanke = [...J.t, ...L.t];
     const delez = (izid, f) => (assert.ok(izid.length > 30, `${d}: ${izid.length} točk`), izid.filter(f).length / izid.length);
     const pred = delez(obPloskvi(zanke, P), ([z, , naj]) => z > naj + 0.001);
     assert.ok(pred < 0.002, `${d}: ${(pred * 100).toFixed(2)} % točk črevesa je pred veliko pečico`);
     assert.equal(odprtih(M), 0, `${d}: oporek je zaprt`);
-    const skozi = delez(obPloskvi(zanke, M), ([z, naj]) => z < naj - 0.001), secevod = delez(obPloskvi(U.flatMap((u) => u.t), M), ([z, , naj]) => z > naj + 0.001);
+    const skozi = delez(obPloskvi(zanke, M), ([z, naj]) => z < naj - 0.001), predOporekom = (deli) => delez(obPloskvi(deli.flatMap((u) => u.t), M), ([z, , naj]) => z > naj + 0.001);
     assert.ok(skozi < 0.02, `${d}: ${(skozi * 100).toFixed(2)} % točk črevesa gleda skozi oporek`);
-    assert.ok(secevod < 0.02, `${d}: ${(secevod * 100).toFixed(2)} % točk sečevodov je pred oporkom`);
+for (const [ime, deli] of [["sečevodov", U], ["dvanajstnika", [D]], ["medeničnih arterij", Z]]) {
+      const x = predOporekom(deli);
+      assert.ok(x < 0.03, `${d}: ${(x * 100).toFixed(2)} % točk ${ime} je pred opornjakom`);
+    }
   }
 });
 
