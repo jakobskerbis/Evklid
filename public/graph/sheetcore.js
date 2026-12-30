@@ -103,7 +103,10 @@ export function evalSheet(cells, { comma = true } = {}) {
     // obsegi: prazne celice se ne štejejo (kot v Excelu); vrednosti postanejo argumenti funkcije
     let s = src.replace(RANGE, (m, c1, r1, c2, r2, at) => {
       // obseg je cel argument funkcije: »A1:A3*2« bi pomnožil le zadnjo celico (AUDIT-343)
-      if (!/[(;]\s*$/.test(src.slice(0, at)) || !/^\s*[);]/.test(src.slice(at + m.length))) {
+      // ločilo argumentov je »;« ali »,« kot v Excelu (pri decimalni vejici le », « s presledkom)
+      const pred = comma ? /(?:[(;]|,\s)\s*$/ : /[(;,]\s*$/;
+      const za = comma ? /^\s*(?:[);]|,\s)/ : /^\s*[);,]/;
+      if (!pred.test(src.slice(0, at)) || !za.test(src.slice(at + m.length))) {
         bad ||= "syntax";
         return "0";
       }

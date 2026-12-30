@@ -159,6 +159,8 @@ test(
     assert.match(await ode("-1000*y", "0", "1", "2", "100"), /^sc.ode.inexact {"x":"2"/);
     assert.equal(await ode("-y", "0", "1", "20", "4"), 'sc.ode.inexact {"x":"20","v":"2.06115e-9"}'); // e^(−20)
     assert.equal(await ode("y", "0", "1", "2", "100"), "brez opozorila");
+    assert.equal(await ode("y", "0", "1", "800", "100000"), 'sc.ode.blowup {"x":"707.992"}'); // prekoračitev obsega, ne pol
+    assert.doesNotMatch(await ode("-y/sqrt(1-x)", "0", "1", "1", "100"), /sc\.ode\.pol/); // pol le na krajišču, y(1) obstaja
     assert.deepEqual(errors, []);
   },
 );

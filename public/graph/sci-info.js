@@ -421,10 +421,11 @@ export function periodOf(fn, env) {
   const cand = [];
   // q do 48: cos 13x ima periodo 2π/13, ne 2π (pregled 28. 11.)
   for (let q = 1; q <= 48; q++) for (let p = 1; p <= 24; p++) cand.push((base * p) / q);
-  // hiter sinus (sin 314x: 2π/314, q > 48): perioda iz koeficienta linearnega argumenta in njeni večkratniki (AUDIT-340)
-  for (const [, g, k] of String(fn).matchAll(/(sin|cos|tan|cot)\s*\(\s*(\d+(?:[.,]\d+)?)\s*\*?\s*x(?![A-Za-z_\d])/g)) {
+  // hiter sinus (sin 314x: 2π/314, q > 48): perioda iz koeficienta linearnega argumenta, polovica (sin² 100x, |sin 100x|)
+  // in večkratniki (AUDIT-340); vsak kandidat se spodaj preveri v sedmih točkah
+  for (const [, g, k] of String(fn).matchAll(/(sin|cos|tan|cot)\s*\(\s*[-−]?\s*(\d+(?:[.,]\d+)?)\s*\*?\s*x(?![A-Za-z_\d])/g)) {
     const P1 = ((/tan|cot/.test(g) ? 1 : 2) * base) / Number(k.replace(",", "."));
-    if (P1 > 0 && Number.isFinite(P1)) for (let m = 1; m <= 48; m++) cand.push(P1 * m);
+    if (P1 > 0 && Number.isFinite(P1)) for (let m = 1; m <= 96; m++) cand.push((P1 * m) / 2);
   }
   cand.sort((a, b) => a - b);
   const xs = [0.37, 1.29, 2.71, 5.3, 11.7, 0.05, 3.9];

@@ -61,7 +61,7 @@ export function solveLinear(Gs, unknowns) {
   }
   // protislovje: ostanek desne strani nad šumom zaokrožitve členov (x + y = 2, x + y = 2 + 10⁻¹⁰ nima rešitve, AUDIT-341)
   const sum = Math.max(...A.map((row, i) => k2(Math.max(...row.map(Math.abs))) * Math.max(mera[i], Math.abs(c0[i]))));
-  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 1e-12 * Math.max(sum, ...row.map(Math.abs)));
+  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 1e-14 * Math.max(sum, ...row.map(Math.abs)));
   if (inconsistent) return { kind: "system", unknowns, none: true };
   if (rank < n) return { kind: "system", unknowns, many: true };
   const values = new Array(n);

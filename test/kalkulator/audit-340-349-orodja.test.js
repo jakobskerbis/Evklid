@@ -15,6 +15,10 @@ test("AUDIT-340: perioda iz koeficienta (sin 314x je 2π/314, ne π)", () => {
     ["sin(200*x)", { deg: true }, 1.8],
     ["tan(50x)", {}, Math.PI / 50],
     ["sin(314x)+cos(157x)", {}, (2 * Math.PI) / 157],
+    ["sin(100x)^2", {}, Math.PI / 100],
+    ["abs(sin(100x))", {}, Math.PI / 100],
+    ["sin(314x)*cos(314x)", {}, Math.PI / 314],
+    ["sin(-314x)", {}, (2 * Math.PI) / 314],
     // kot prej
     ["sin(30*x)", {}, (2 * Math.PI) / 30],
     ["cos(13x)", {}, (2 * Math.PI) / 13],

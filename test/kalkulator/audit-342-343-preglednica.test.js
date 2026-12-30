@@ -29,3 +29,10 @@ test("AUDIT-343: obseg z računom ni več tiho napačen", () => {
   assert.deepEqual(B1("=sum(A1:A3)*2", c), { v: 18 });
   assert.deepEqual(B1("=sum( A1:A3 ;A1)", c), { v: 11 });
 });
+
+test("AUDIT-343: obseg z vejico kot ločilom argumentov (Excel) ostane veljaven", () => {
+  const c = { A1: "2", A2: "3", A3: "4", B1: "1", B2: "5" };
+  assert.deepEqual(evalSheet({ ...c, C1: "=SUM(A1:A3, B1:B3)" }, { comma: true }).C1, { v: 15 });
+  assert.deepEqual(evalSheet({ ...c, C1: "=sum(A1:A3,B1:B3)" }, { comma: false }).C1, { v: 15 });
+  assert.ok(evalSheet({ ...c, C1: "=sum(A1:A3,B1:B3)" }, { comma: true }).C1.err); // 4,1 bi bila decimalka (prej 14,1)
+});
