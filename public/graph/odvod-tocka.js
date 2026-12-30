@@ -6,72 +6,168 @@
 // (0,0001·|x|, 1000x + |x|) in zavrnil gladko funkcijo z velikim odmikom (10¹¹ + x pri 1: odštevanje velikih števil).
 // Zdaj ima vsaka številska ocena svojo mejo napake (razlika do sosednjih ocen + šum zaokrožitve).
 // Odvoda ni le, kadar to dokažejo številke: skok ali levi in desni odvod, ki se razlikujeta bolj od svojih napak.
-// Kjer številke ne zadoščajo (šum), velja simbolni odvod d.
+// Kjer številke ne zadoščajo (šum, bližina pola), velja simbolni odvod d. Ocena, ki z manjšim korakom še raste
+// (√|x| pri 0), pomeni, da odvoda ni (pregled 3, #1680).
 
 const EPS = Number.EPSILON;
 const fin = Number.isFinite;
 
 /** f′(x) (d je simbolna ali številska vrednost odvoda v x) ali NaN, kjer odvoda ni. */
 export function odvodVTocki(f, x, d) {
+  const znane = new Map(); // vsako vrednost f izračunamo enkrat (integral v vrstici je drag)
+  const rok = Date.now() + 40; // pri dragi f (integral) največ ~40 ms na točko: manjši koraki odpadejo
   const val = (t) => {
+    if (znane.has(t)) return znane.get(t);
+    let y;
     try {
-      const y = f(t);
-      return typeof y === "number" ? y : NaN;
+      y = f(t);
     } catch {
-      return NaN;
+      y = NaN;
     }
+    y = typeof y === "number" ? y : NaN;
+    znane.set(t, y);
+    return y;
   };
   const f0 = val(x);
   if (!fin(f0)) return NaN;
   const m = Math.max(1, Math.abs(x));
-  // skok: razlika do sosednje vrednosti se z manjšim korakom ne zmanjša (floor x pri 0), čeprav je nad šumom
-  for (const s of [-1, 1]) {
-    const j = [1e-4, 1e-8, 1e-12].map((h) => Math.abs(val(x + s * h * m) - f0));
-    if (
-      j.every(fin) &&
-      j[2] > 16 * EPS * Math.max(Math.abs(f0), 1e-300) &&
-      j[1] > 0.5 * j[0] &&
-      j[2] > 0.5 * j[1]
-    )
-      return NaN;
-  }
-  // enostranska odvoda drugega reda pri vedno manjšem h; meja napake ocene je večja razlika do sosednjih ocen
-  // (korak ×√10 in ÷√10, ena sama lahko slučajno sovpade) in šum zaokrožitve; najboljša ocena ima najmanjšo mejo
-  const strani = [-1, 1].map((s) => {
-    const ocene = [];
-    for (let k = 0; k <= 24; k++) {
-      const h = 1e-2 * m * 10 ** (-k / 2);
-      const [a, b] = [val(x + s * h), val(x + 2 * s * h)];
-      ocene.push(
-        fin(a) && fin(b)
+  const k0 = fin(d) ? d : 0;
+  const ocena = (s, k) => {
+    const h = 1e-2 * m * 10 ** (-k / 2);
+    const [a, b] = [val(x + s * h), val(x + 2 * s * h)];
+    const sum =
+      (8 * EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b))) / h;
+    return fin(a) && fin(b)
+      ? { D: (s * (-3 * f0 + 4 * a - b)) / (2 * h), sum }
+      : null;
+  };
+  // hitra pot (gladka funkcija, tangenta se vleče): pri velikem koraku obe strani že ustaljeni (10⁻⁹) in enaki d;
+  // vogal, manjši od 10⁻⁹ naklona, je pod natančnostjo izpisa (4 mesta) in ga tu ne iščemo
+  if (fin(d)) {
+    const hitre = [-1, 1].map((s) =>
+      [0, 1, 2, 3, 4, 5, 6].map((k) => ocena(s, k)),
+    );
+    for (let k = 1; k <= 5; k++) {
+      const [L, R] = hitre.map((o) =>
+        o[k - 1] && o[k] && o[k + 1]
           ? {
-              D: (s * (-3 * f0 + 4 * a - b)) / (2 * h),
-              sum:
-                (8 * EPS * Math.max(Math.abs(f0), Math.abs(a), Math.abs(b))) /
-                h,
+              D: o[k].D,
+              napaka:
+                Math.max(
+                  Math.abs(o[k].D - o[k - 1].D),
+                  Math.abs(o[k].D - o[k + 1].D),
+                ) + o[k].sum,
             }
           : null,
       );
+      if (
+        L &&
+        R &&
+        [L, R].every((o) => o.napaka <= 1e-9 * Math.abs(o.D)) &&
+        Math.abs(d - L.D) <= 3 * L.napaka &&
+        Math.abs(d - R.D) <= 3 * R.napaka
+      )
+        return d;
     }
-    let naj = null;
-    for (let k = 1; k + 1 < ocene.length; k++) {
-      const [p, o, n] = [ocene[k - 1], ocene[k], ocene[k + 1]];
-      if (!p || !o || !n) continue;
+  }
+  // skok: ostanek po odštetem naklonu se z manjšim korakom ne zmanjša ({x < 0: x, x + 10⁻⁵}, floor x pri 0)
+  for (const s of [-1, 1]) {
+    const j = [1e-4, 1e-8, 1e-12].map((h) =>
+      Math.abs(val(x + s * h * m) - f0 - s * h * m * k0),
+    );
+    // šum: tudi vmesni računi (−3x + x + 2 pri 1: f0 = 0, a zaokrožitev 4·10⁻¹⁶), zato vsaj 10⁻⁹ spremembe f na 0,01
+    const sum = Math.max(
+      16 * EPS * Math.abs(f0),
+      1e-9 * Math.abs(val(x + s * 1e-2 * m) - f0),
+      1e-300,
+    );
+    if (j.every(fin) && j[2] > sum && j[1] > 0.5 * j[0] && j[2] > 0.5 * j[1])
+      return NaN;
+  }
+  // enostranska odvoda drugega reda pri vedno manjšem h; meja napake ocene je večja razlika do sosednjih ocen
+  // (korak ×√10 in ÷√10, ena sama lahko slučajno sovpade) in šum zaokrožitve
+  const vse = [-1, 1].map((s) => {
+    const ocene = Array.from({ length: 25 }, (_, k) =>
+      k < 7 || Date.now() < rok ? ocena(s, k) : null,
+    );
+    return ocene.map((o, k) => {
+      const [p, n] = [ocene[k - 1], ocene[k + 1]];
+      if (!o || !p || !n) return null;
       const napaka = Math.max(Math.abs(o.D - p.D), Math.abs(o.D - n.D)) + o.sum;
-      if (!naj || napaka < naj.napaka) naj = { D: o.D, napaka };
-    }
+      const rel = napaka / Math.max(Math.abs(o.D), 1e-300);
+      return {
+        ...o,
+        napaka,
+        rel,
+        raste:
+          rel > 1e-2 &&
+          Math.abs(n.D) > 1.5 * Math.abs(o.D) &&
+          n.sum <= 1e-3 * Math.abs(n.D), // ne zaradi šuma
+      }; // z manjšim h še raste
+    });
+  });
+  // merilo naklona iz ustaljenih ocen obeh strani; najboljša ocena ima najmanjšo napako glede na večje od |D| in
+  // tisočinke merila: ob polu so ocene z velikim korakom absolutno majhne, a napačne (ln x pri 10⁻¹²), stran z
+  // naklonom 0 pa nima majhne relativne napake (x⁵ + 10⁻⁴·max(x; 0) pri 0, levo). Ocene, ki z manjšim korakom še
+  // močno rastejo, niso kandidatke.
+  const T =
+    1e-3 *
+    Math.max(
+      0,
+      ...vse
+        .flat()
+        .filter((o) => o && o.rel <= 1e-2)
+        .map((o) => Math.abs(o.D)),
+    );
+  const strani = vse.map((ocene) => {
+    let naj = null;
+    const brezRasti = ocene.some((o) => o && !o.raste);
+    for (const o of ocene)
+      if (
+        o &&
+        !(o.raste && brezRasti) &&
+        (!naj || o.napaka / Math.max(Math.abs(o.D), T, 1e-300) < naj.ocena)
+      )
+        naj = { ...o, ocena: o.napaka / Math.max(Math.abs(o.D), T, 1e-300) };
+    // ocena, ki z vsakim manjšim korakom zraste (brez šuma), ne konvergira: navpična tangenta ali konica (|x|^p, p > 0,2:
+    // ×10^((1 − p)/2) na korak); rast ×√10 na korak je šum ∝ 1/h, ki ga meja šuma iz vrednosti f ne ujame
+    // (10¹¹·ln(x² + 1) pri 0)
+    const z = ocene
+      .filter((o) => o && o.sum <= 1e-6 * Math.abs(o.D))
+      .slice(-4)
+      .map((o) => Math.abs(o.D));
+    if (naj)
+      naj.raste =
+        z.length === 4 &&
+        z.every(
+          (v, i) => i === 0 || (v > 1.03 * z[i - 1] && v < 2.5 * z[i - 1]),
+        );
     return naj;
   });
   const [L, R] = strani;
   if (!L || !R) return NaN; // na eni strani ni definirana (√x pri 0): ni dvostranskega odvoda
+  if (L.raste || R.raste) return NaN;
+  // ustaljena stran: majhna relativna napaka ali napaka, zanemarljiva ob naklonu druge strani (x + |x| pri 0: levo 0)
+  const S = Math.max(Math.abs(L.D), Math.abs(R.D));
+  const ustaljeni = [L, R].every((o) => o.rel <= 1e-2 || o.napaka <= 1e-3 * S); // sicer številke ne zadoščajo (pol blizu, šum): velja d
   if (
+    ustaljeni &&
     Math.abs(L.D - R.D) >
-    3 * (L.napaka + R.napaka) + 1e-9 * (Math.abs(L.D) + Math.abs(R.D))
+      3 * (L.napaka + R.napaka) + 1e-13 * (Math.abs(L.D) + Math.abs(R.D))
   )
     return NaN; // vogal
+  if (!fin(d)) return NaN;
   const sred = (L.D + R.D) / 2;
-  const meja =
-    3 * (L.napaka + R.napaka) + 1e-6 * (Math.abs(sred) + Math.abs(d));
-  if (fin(d)) return Math.abs(d - sred) <= meja ? d : NaN;
-  return NaN;
+  return !ustaljeni ||
+    Math.abs(d - sred) <=
+      3 * (L.napaka + R.napaka) + 1e-6 * (Math.abs(sred) + Math.abs(d))
+    ? d
+    : NaN;
+}
+
+/** Zadnji izid za isti x (tangenta se riše ob vsakem osvežitvi grafa; integral v vrstici je drag). */
+export function zapomni(fn) {
+  let zadnji = null;
+  return (x) =>
+    zadnji && Object.is(zadnji.x, x) ? zadnji.y : (zadnji = { x, y: fn(x) }).y;
 }

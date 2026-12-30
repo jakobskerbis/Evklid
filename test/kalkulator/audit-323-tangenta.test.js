@@ -36,6 +36,12 @@ test("AUDIT-323: brez tangente, kjer odvoda ni", () => {
     ["y = 1000*x+abs(x)", 0],
     ["y = max(x,0)", 0],
     ["y = round(x)", 0.5],
+    // pregled 3 (#1680): konica brez simbolnega odvoda, majhen skok na nagnjeni premici
+    ["y = max(sqrt(abs(x)),-1)", 0],
+    ["y = sqrt(abs(x))+mod(x+5,10)", 0],
+    ["y = abs(x)^0.9", 0],
+    ["y = x+abs(x)", 0],
+    ["y = x^5+2x^3-3+10^(-4)*max(x,0)", 0],
   ]) {
     const d = vrstica(f);
     assert.ok(d?.at, f);
@@ -58,6 +64,13 @@ test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
     ["y = ln(x)", 1e-8, 1e8],
     ["y = 0.001*sin(x)+2*ln(x^2+1)+0.001", 0, 0.001],
     ["y = 0.0001*x", 0, 0.0001],
+    // pregled 3 (#1680): blizu pola in roba območja odvod ostane
+    ["y = ln(x)", 1e-12, 1e12],
+    ["y = 1/(x-100)", 100 + 2e-6, -1 / (100 + 2e-6 - 100) ** 2],
+    ["y = tan(x)", Math.PI / 2 - 3e-8, 1 / Math.cos(Math.PI / 2 - 3e-8) ** 2],
+    ["y = sin(x)", 4e8, Math.cos(4e8)],
+    ["y = -3x+x+2", 1, -2],
+    ["y = 2*10^(-6)/(x^2+1)+2", 0, 0],
   ]) {
     const d = vrstica(f);
     assert.ok(
@@ -75,6 +88,13 @@ test("AUDIT-323: odvodVTocki ne vrže napake", () => {
     6,
   );
   assert.ok(Number.isNaN(odvodVTocki((x) => Math.log(x), -1, -1)));
+  // pregled 3 (#1680): majhen skok na nagnjeni premici je skok, ne naklon
+  for (const [f, k] of [
+    [(x) => (x < 0 ? x : x + 1e-5), 1],
+    [(x) => (x < 0 ? 2 * x : 2 * x + 1e-4), 2],
+    [(x) => (x < 0 ? 1000 * x : 1000 * x + 0.05), 1000],
+  ])
+    assert.ok(Number.isNaN(odvodVTocki(f, 0, k)), String(f));
 });
 
 // Vrstica v pravem brskalniku: pri |x| v 0 sporočilo namesto »y = 0x«, pri x² v 1 tangenta ostane.

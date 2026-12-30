@@ -3,7 +3,7 @@
 // in vrednosti spremenljivk. Brez DOM (testi v test/graph.test.js).
 import { hasPolRec, vectorTuple } from "./vektor.js";
 import { parse, compile, freeVars, toTex, normalize, simplify, diff, inlineUfn, MathError, BUILTINS, walk, calcText, calcRewrite, argSeparators, oneArgFn } from "./math.js";
-import { odvodVTocki } from "./odvod-tocka.js";
+import { odvodVTocki, zapomni } from "./odvod-tocka.js";
 
 export const RESERVED = new Set(["x", "y", "r", "θ"]);
 const DEF_RE = /^\s*([A-Za-zα-ωΑ-Ω](?:_\w+)?)\s*\(\s*([A-Za-zθ](?:\s*,\s*[A-Za-zθ])*)\s*\)\s*=(?!=)/;
@@ -722,10 +722,10 @@ export function derivativeOf(o, model, { comma = true } = {}) {
     const f = compile(body, ctx);
     const S = Object.create(model.scope);
     const fn = (x) => ((S[v] = x), f(S));
-    return { fn, at: (x) => odvodVTocki((t) => toNum(o.fn(t)), x, toNum(fn(x))), tex: toTex(body, { comma }), ast: body };
+    return { fn, at: zapomni((x) => odvodVTocki((t) => toNum(o.fn(t)), x, toNum(fn(x)))), tex: toTex(body, { comma }), ast: body };
   } catch {
     const fn = o.fn;
-    return { fn: (x) => numDeriv(fn, x), at: (x) => odvodVTocki((t) => toNum(fn(t)), x, numDeriv(fn, x)), tex: null };
+    return { fn: (x) => numDeriv(fn, x), at: zapomni((x) => odvodVTocki((t) => toNum(fn(t)), x, numDeriv(fn, x))), tex: null };
   }
 }
 
