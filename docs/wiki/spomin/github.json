@@ -9,14 +9,6 @@
    }
   },
   {
-   "number": 1708,
-   "title": "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-onj59l-n539-ostanki"
-   }
-  },
-  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
@@ -233,19 +225,19 @@
   "1702": "združen 30. 12. 2026",
   "1703": "zaprt brez združitve",
   "1705": "združen 30. 12. 2026",
+  "1708": "združen 30. 12. 2026",
   "1709": "združen 30. 12. 2026"
  },
  "stanjePr": {
-  "1422": "**spor z main**, CI rdeč (1)",
+  "1422": "CI rdeč (1)",
   "1423": "**spor z main**, CI rdeč (2)",
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "**spor z main**, CI teče",
-  "1677": "**spor z main**, CI teče",
-  "1706": "CI teče",
-  "1708": "za main, CI teče",
-  "1710": "**spor z main**, CI zelen"
+  "1669": "CI zelen",
+  "1677": "CI zelen",
+  "1706": "CI zelen",
+  "1710": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -259,6 +251,7 @@
   "Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) (#1696)",
   "Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)",
   "Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)",
-  "Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)"
+  "Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351) (#1709)",
+  "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)"
  ]
 }
