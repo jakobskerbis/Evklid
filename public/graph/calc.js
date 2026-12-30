@@ -633,12 +633,12 @@ export function createCalculator(root, opts) {
     if ((o.kind === "y" || o.plot === "y") && it.tools?.tangent != null && o.deriv) {
       const x0 = it.tools.tangent;
       const y0 = toNum(o.fn(x0));
-      const k = toNum(o.deriv.fn(x0));
+      const k = toNum((o.deriv.at ?? o.deriv.fn)(x0)); // at: NaN, kjer odvoda ni (|x| pri 0, AUDIT-323)
       const n = y0 - k * x0;
-      if (Number.isFinite(k) && Number.isFinite(y0)) {
+      if (Number.isFinite(y0) && (Number.isFinite(k) || o.deriv.at)) {
         const num = (v) => fmt(Number(v.toPrecision(4))).replace("−", "-").replace(",", "{,}");
         const nTxt = Math.abs(n) < 1e-12 ? "" : n < 0 ? ` - ${num(-n)}` : ` + ${num(n)}`;
-        parts.push(`<div class="gc-val">${icon("trending-up")}<span>${t("gc.tangent")}: ${tex(`y = ${num(k)}x${nTxt}`)}</span></div>`);
+        parts.push(`<div class="gc-val">${icon("trending-up")}<span>${t("gc.tangent")}: ${Number.isFinite(k) ? tex(`y = ${num(k)}x${nTxt}`) : esc(t("sc.errNoDeriv"))}</span></div>`);
       }
     }
     // ploščina: »Uporabi v računu« vpiše ∫(f; a; b) v znanstveni kalkulator (le funkcija samo od x, brez drsnikov)
