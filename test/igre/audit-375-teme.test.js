@@ -10,7 +10,7 @@ const PRAV = {
   area: [[/▭/, "pravokotnika-in-kvadrata"], [/△/, "ploscina-trikotnika"], [/[▱⏢]/, "stirikotnikov"]],
   volume: [[/⬛|×/, "kocka-in-kvader"], [/⌭/, "/valj"], [/◬/, "/stozec"]],
   surface: [[/⬛|×/, "kocka-in-kvader"], [/●/, "/krogla"]],
-  domain: [[/√/, "korenska-funkcija"], [/ln/, "logaritemska-funkcija-in-enacbe"], [/1 \//, "racionalne-funkcije"]],
+  domain: [[/√/, "funkcije-in-njihove-lastnosti"], [/ln/, "logaritemska-funkcija-in-enacbe"], [/1 \//, "racionalne-funkcije"]],
   units: [[/²/, "pravokotnika-in-kvadrata"], [/³/, "kocka-in-kvader"], [/./, "merske-enote"]],
   intercept: [[/f\(0\)/, "/linearna-funkcija"], [/./, "graf-linearne-funkcije"]],
   line_eq: [[/n = |c = /, "/linearna-funkcija"], [/./, "premica-v-ravnini"]],

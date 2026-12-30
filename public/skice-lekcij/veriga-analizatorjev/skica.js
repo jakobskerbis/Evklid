@@ -17,7 +17,7 @@ const enaki = (n) => Array.from({ length: n }, (_, i) => (180 * (i + 1)) / n);
 export const vmesniKot = (a, b) => {
   const lok = 180 - ((((180 - b + a) % 360) + 360) % 360); // v (−180, 180]
   const k = Math.round((a + lok / 2) / 5) * 5;
-  return k > 180 ? k - 360 : k < -180 ? k + 360 : k;
+  return (k > 180 ? k - 360 : k < -180 ? k + 360 : k) + 0; // + 0: brez izpisa »−0°«
 };
 const nakljucno = (a) => () => {
   a = (a + 0x6d2b79f5) | 0;
