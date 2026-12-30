@@ -16,7 +16,7 @@ Commit neposredno na to vejo z `[skip ci]`. Najava, starejša od 14 dni, ne velj
 
 ## Zapore in vrstni red združitev (30. 12. 2026, 08.25 UTC)
 
-#1705, #1708–#1712 so združeni. Vrsta za združitev je prazna, zapor ni.
+#1705, #1708–#1713 so združeni. Vrsta za združitev je prazna, zapor ni.
 
 ## Najave skupnih datotek
 
