@@ -1454,10 +1454,10 @@ async function smeOdjava(javi = toast) {
   const n = await poslji();
   if (n && !(await dosegljiv())) javi(t("lock.offline"));
   else if ((!n || confirm(t("logout.answersUnsaved", { n }))) && (await zvezekPredOdjavo(javi))) return true;
-  // Učenec ostane: odgovori se spet pošiljajo sami (najprej se konča pošiljanje pred odjavo, ki ponovitev nima).
+  // Učenec ostane: ko se konča pošiljanje pred odjavo (brez ponovitev), aplikacija odgovore in vaje spet pošlje sama.
   const odprt = () => store.get("studentId");
-  const znova = async () => odprt() && posljiPrve(api, odprt(), odprt);
-  if (n) znova().then(znova);
+  const konec = async () => odprt() && posljiPrve(api, odprt(), odprt);
+  if (n) konec().then(() => window.dispatchEvent(new Event("evklid:poslji-odgovore"))); // sendOffline v public/app.js
   return false;
 }
 

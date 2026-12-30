@@ -3244,6 +3244,7 @@ window.addEventListener("online", () => {
   sendOffline();
   syncOfflineBanner();
 });
+window.addEventListener("evklid:poslji-odgovore", sendOffline); // preklicana odjava (public/account.js)
 window.addEventListener("offline", syncOfflineBanner);
 
 // ---------- nastavitve ----------

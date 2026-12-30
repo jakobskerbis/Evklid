@@ -121,16 +121,19 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       assert.equal(zapisi(), 3, "izgubljenih odgovorov: 0");
     });
 
-    // AUDIT-380: vaja, rešena brez povezave, ki je strežnik ne sprejme.
+    // AUDIT-380: vaja, rešena brez povezave, ki je strežnik ob odjavi ne sprejme; po »Prekliči« gre nanj sama.
     jar = {};
     assert.equal((await c("/api/auth/login", { email: A, password: GESLO })).status, 200);
+    assert.equal((await c(`/api/students/${sid}/claim`, {})).status, 200); // prejšnja naprava ima profil še odprt
     await naprava(sid, async (o) => {
-      await o.p.route("**/offline-sync", (r) => r.fulfill({ status: 503, contentType: "text/html", body: "ni na voljo" }));
+      const poslano = [];
+      await o.p.route("**/offline-sync", (r) => (poslano.push(r.request().postDataJSON().results.length), poslano.length === 1 ? r.fulfill({ status: 503, contentType: "text/html", body: "ni na voljo" }) : r.continue()));
       await racun(o.p);
       const k = `evklid.offline.queue.${sid}`;
       await o.p.evaluate((k) => localStorage.setItem(k, JSON.stringify([{ topic_id: "MAT-OS-8/kvadratni-koren", level: 1, seed: 1, answer: "3", at: new Date().toISOString() }])), k);
       await vprasa(o, "#logout-btn", SL["logout.answersUnsaved"].one.replace("{n}", "1"));
-      assert.equal(await o.p.evaluate((k) => JSON.parse(localStorage.getItem(k)).length, k), 1, "vaja ostane na napravi");
+      await o.p.waitForFunction((k) => localStorage.getItem(k) === "[]", k, { timeout: 20000 });
+      assert.deepEqual(poslano, [1, 1], "vaja ostane na napravi in gre po preklicu na strežnik");
       assert.equal(o.p.url().includes("odjava=1"), false);
     });
 

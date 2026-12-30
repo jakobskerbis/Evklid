@@ -88,7 +88,10 @@ function zapomni(sid, kaj, nove) {
 }
 
 export const getPack = (sid) => read(PACK(sid), null);
-export const pendingCount = (sid) => read(QUEUE(sid), []).length;
+export const pendingCount = (sid) => {
+  const vrsta = read(QUEUE(sid), []);
+  return Array.isArray(vrsta) ? vrsta.length : 0; // pokvarjen zapis ne sme izklopiti vprašanja ob odjavi
+};
 export const packTaskCount = (sid) => Object.values(getPack(sid)?.tasks || {}).reduce((n, list) => n + list.length, 0);
 
 // Napaka omrežja (fetch ni uspel ali service worker javi, da ni povezave).
