@@ -15,8 +15,8 @@ varnostne napake (§3), tuje področje (§5), poziv in vsebino (§4) ter denar, 
 kartica.
 
 Pred začetkom: `CLAUDE.md`, [Koordinacija](../../../docs/koordinacija.md) §1 in §3, `kako-odloca-j`. Ta spretnost
-ničesar ne dovoljuje mimo njih: združitev, objava, poziv inštruktorja, denar, računi in osebni podatki še vedno
-potrebujejo j-jevo kartico.
+ničesar ne dovoljuje mimo njih: združitev (razen preverjenega popravka kode, B1b), objava, poziv inštruktorja, denar,
+računi in osebni podatki še vedno potrebujejo j-jevo kartico.
 
 Ton do j: kratko in neposredno, v jeziku, v katerem je pisal j.
 
@@ -88,6 +88,10 @@ popravlja. Skupne datoteke: najava v živem delu po §3.
 
 ## 7. Kartica za j
 
+**Od 30. 12. 2026 (`kako-odloca-j` B1b):** popravek, ki ne spremeni videza ali besedila (npr. napačen izid, sesutje,
+izgubljen vnos), po pregledih in zelenem CI združiš sam; j dobi sporočilo s številko PR in posnetkom pred in po.
+Kartica spodaj ostane, ko se spremeni videz, postavitev ali besedilo, in za vse s seznama v »Odobritev«.
+
 Ena kartica po `kako-odloca-j` §d: v vprašanju številka PR, en stavek, kaj se spremeni za uporabnika, stanje CI in
 pregledov, tveganje, obseg. Zraven **posnetka pred in po** pri širini telefona (360 px) in računalnika (1280 px), na enakem zaslonu kot
 j-jev posnetek. Možnosti:
@@ -95,7 +99,8 @@ j-jev posnetek. Možnosti:
 
 ## 8. Po združitvi
 
-ZAKLJUČENO nastavi **samo j** (README registra §6): Claude ga vpiše šele, ko j na kartici združi, z virom
+ZAKLJUČENO nastavi **samo j** (README registra §6; po združitvi brez kartice, B1b, ostane PRIPRAVLJENO ZA PONOVNI
+PREGLED, dokler README registra ne določi drugače): Claude ga vpiše šele, ko j na kartici združi, z virom
 »j, kartica <datum>«. P0 in P1 pred tem: po objavi preizkus v živo na evklid.app (`/healthz/stanje` pove
 različico) in potrditev ChatGPT (razen varnostnih, §3), kot pri drugih P1 v registru; do takrat ostane PRIPRAVLJENO ZA PONOVNI PREGLED.
 
