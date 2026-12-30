@@ -6,7 +6,7 @@
 import { s, label } from "./kit.js";
 import { velikostStevilk } from "./foto.js";
 import { plamenTrske } from "./foto-co2.js";
-import { okvirPlasti } from "./foto-kovine.js";
+import { okvirPlasti } from "./foto-mehurcki.js";
 
 export const OKNA_ELEKTROLIZA = { hofmann: [0, 0, 400, 458], lupa0: [176, 8, 104, 150], lupa1: [288, 8, 104, 150], el0: [176, 184, 104, 92], el1: [288, 184, 104, 92] };
 const TEMNO = "font-size:13px;fill:#1f2933", BELO = "font-size:12px;fill:#fff;stroke:#23282d;stroke-width:3px;paint-order:stroke;stroke-linejoin:round";

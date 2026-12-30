@@ -45,7 +45,7 @@ def jedro_mat(ime="pena-jedro", moker=False):
     p = nt.nodes.new("ShaderNodeBsdfPrincipled")
     M._nastavi(p, **{"Base Color": (0.80, 0.80, 0.79, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
     if moker:
-        M._nastavi(p, **{"Base Color": (0.99, 0.99, 0.985, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.07, "Roughness": 0.5, "Subsurface Weight": 0.35, "Subsurface Scale": 0.002, "Coat Weight": 0.5, "Coat Roughness": 0.15})
+        M._nastavi(p, **{"Base Color": (0.86, 0.86, 0.85, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.03, "Roughness": 0.45, "Subsurface Weight": 0.4, "Subsurface Scale": 0.003, "Coat Weight": 0.6, "Coat Roughness": 0.1})
     tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 620.0 if moker else 900.0
     bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.7; bu.inputs["Distance"].default_value = 0.0004; bu.invert = True
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(vo.outputs["Distance"], bu.inputs["Height"])
@@ -146,13 +146,15 @@ def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     ob.modifiers.clear(); ob.data = me; M.gladko(me, 180)
     tocke = [(v.co / MM, v.normal.copy()) for v in me.vertices]
-    zl = Zlaganje(0.8)
-    for rmax, rmin, n in ((2.3, 1.4, 260), (1.4, 0.8, 3200), (0.8, 0.45, 16000)):
+    for v in me.vertices:                                            # jedro se umakne: zunanjo plast sestavljajo mehurčki
+        v.co -= v.normal * 0.45 * MM
+    me.update(); zl = Zlaganje(0.72)
+    for rmax, rmin, n in ((2.4, 1.5, 700), (1.5, 0.9, 9000), (0.9, 0.5, 60000), (0.5, 0.32, 90000)):
         for _ in range(n):
             p, nr = tocke[rnd.randrange(len(tocke))]
-            if N(p * 0.16) < -0.30 + 0.35 * rnd.random():             # mehurčki so v gnezdih, vmes je drobna, gladka pena
+            if rmax > 1 and N(p * 0.16) < -0.15 + 0.4 * rnd.random():  # veliki mehurčki so v gnezdih, vmes je drobna pena
                 continue
-            r = rnd.uniform(rmin, rmax); s = -r * rnd.uniform(0.40, 0.80)   # le kapica gleda iz pene
+            r = rnd.uniform(rmin, rmax); s = -r * rnd.uniform(0.35, 0.85)   # ena plast, polovica mehurčka gleda iz pene
             zl.dodaj(p.x + nr.x * s, p.y + nr.y * s, p.z + nr.z * s, r)
     M.predmet("prelito-mehurcki", krogle_mreza("prelito-mehurcki", zl.krogle, opna()), None, zb, premik)
 

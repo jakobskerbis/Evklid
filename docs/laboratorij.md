@@ -114,6 +114,7 @@ version stays as the fallback: while images load, offline (the fetch of `meta.js
 | `public/sim/foto-slina.js` | `risiSlina`, `posodobiSlino`, `OKNA_SLINA`, `VISINA_SLINA`, `deleziSkroba`, `barvaKapljice` for `lab-slina` |
 | `public/sim/foto-energija.js` | `risiEnergijo`, `posodobiEnergijo` (reading and thermometer column only), `OKNA_ENERGIJA`, `najblizjaGladina`, `delezZrnc`, `srednjiSloj`, `kupcekSloj` for `lab-energija` |
 | `public/sim/foto-hitrost.js` | `risiMarmor`, `risiTiosulfat`, `risiPeroksid`, `posodobiHitrost` (display readings only), `prikazMarmorja`, `OKNA_HITROST` for `lab-hitrost` (Mg + HCl uses `risiKovine`) |
+| `public/sim/foto-mehurcki.js` | `mehurcki` (streams of bubbles in the photo view of `lab-hitrost` and `lab-kovine`: groups of 3 per animated element, small ones most frequent, `razprseno` for powder), `okvirMehurckov` (dark rim, highlight), `okvirPlasti` (clip to a window), `faza` |
 | `public/sim/foto-elektroliza.js` | `risiElektrolizo`, `posodobiElektrolizo` (display readings only), `gladinaCevi`, `gladinaRezervoarja`, `vodnikiElektrolize`, `OKNA_ELEKTROLIZA` for `lab-elektroliza` |
 | `test/laboratorij/lab-foto.test.js` | switch on by default, anchors vs. models, meniscus (independent Young–Laplace integration), flask volume table, Beer–Lambert exponent, wiring graph and polarity for all 27 configurations, colour codes, files and size budget |
 

@@ -589,13 +589,13 @@ export function labHitrost(el, opts = {}) {
       for (const f of potrebni) if (!f.pripravljen) f.risi(() => {}); // sproži nalaganje; do takrat risba
       return false;
     }
-    if (!brizga) foto.risi((o, meta) => (mode === "marmor" ? risiMarmor(o, meta, st, P, mehurcki) : risiTiosulfat(o, meta, st)));
+    if (!brizga) foto.risi((o, meta) => (mode === "marmor" ? risiMarmor(o, meta, st, P) : risiTiosulfat(o, meta, st)));
     else fotoK.risi((o, K) => {
       // peroksid: osnova (stojalo, brizga, lupa) brez opozoril bučke, bučka s peroksidom pride čeznjo
-      risiKovine(o, K, mode === "mg" ? st : { ...st, V: 50, pena: 0, barva: null }, P, mehurcki);
+      risiKovine(o, K, mode === "mg" ? st : { ...st, V: 50, pena: 0, barva: null }, P);
       if (st.kopel) label(o.g, 6, 294, `vodna kopel ${st.kopel}${nb}°C (ni na sliki)`, "lab-ek-miza", "start");
       if (mode === "mg") oznaciStanje(o, st);
-      else if (st.V) foto.risi((oP, meta) => risiPeroksid(oP, meta, st, K, P, mehurcki));
+      else if (st.V) foto.risi((oP, meta) => risiPeroksid(oP, meta, st, K, P));
       else oznaciStanje(o, st);
     });
     P.commit();

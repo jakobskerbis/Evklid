@@ -134,8 +134,11 @@ def hitrost():
             pot.append(kot(R + 0.35 * deb, a0 + nagib * u + 0.05 * math.sin(z / 12 + a0), z) + (sir, deb))
         return pot
     jeziki = [jezik(-0.80, 1, 8.5, 4.2, -0.05), jezik(-1.12, 24, 4.5, 3.4, 0.08), jezik(-1.75, 60, 4.2, 3.0), jezik(-2.35, 80, 3.4, 2.6), jezik(-0.30, 34, 4.4, 3.2)]
-    pena_prelita("m-prelito", (0, 0, PAN_Z), FL["h"], ustje, jeziki, [
-        (24, -29, 0.4, 22, 13, 6.0), (42, -23, 0.4, 16, 13, 5.6), (55, -20, 0.8, 11, 11, 5.4), (62, -20, -3.5, 6, 9, 4.2), (69, -21, 72 - PAN_Z, 12, 14, 5.4), (79, -24, 72 - PAN_Z, 7, 9, 3.8)])
+    # čez rob sklede in po njenem boku na ohišje: strnjen jezik (brez stopnice), ki se konča na ohišju
+    oz = 72 - PAN_Z
+    cez = [(50, -21, 1.6, 9, 3.4), (58, -21.5, 1.6, 8.5, 3.2), (63, -22, 0.6, 8, 3.0), (65.5, -22.3, 0.35 * oz, 7.5, 2.8), (66.5, -22.5, 0.75 * oz, 7.5, 2.8), (69, -22.5, oz + 1.2, 7.5, 2.8), (74, -23, oz + 1.0, 5, 2.2)]
+    pena_prelita("m-prelito", (0, 0, PAN_Z), FL["h"], ustje, jeziki + [cez], [
+        (24, -29, 0.4, 20, 11, 4.6), (40, -24, 0.4, 16, 11, 4.4), (53, -21, 0.6, 9, 9, 4.0), (69.5, -22.5, oz, 7, 8, 3.4)])
     # ---- vata: rahel kosem v vratu
     vata_telo("vata", (0, 0, PAN_Z + FL["h"] - 1.0), rv_ - t_)
     bucka("mb-vata", V_KIS, "vata", PAN_Z)

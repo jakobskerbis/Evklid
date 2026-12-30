@@ -286,8 +286,9 @@ def kovine():
     valj("st-vijak", 4, 16, jeklo, zb, (SX - 28, SY, ZB), os="x")
     valj("st-krilo", 8, 4, crna, zb, (SX - 32, SY, ZB), os="x", posnetje=1)
     # ---- bat: v valju (V = 0), zunaj valja (V = 100, brez valja), na pultu (izpadel), za lupo (V = 50)
-    # brušeno steklo bata: mlečno belo (sipanje na hrapavi površini), komaj prosojno
-    brus = snov("bat-brus", (0.95, 0.96, 0.965), 0.42, prosojnost=0.12, ior=N_STEKLO, zrnatost=0.25, merilo=2600)
+    # brušeno steklo bata: sivo belo (sipanje na hrapavi površini), komaj prosojno; sprednji rob je poliran in zato temen (popolni odboj)
+    rob_bata = snov("bat-rob", (0.10, 0.11, 0.12), 0.15)
+    brus = snov("bat-brus", (0.66, 0.68, 0.69), 0.42, prosojnost=0.12, ior=N_STEKLO, zrnatost=0.25, merilo=2600)
     # črni zasloni nad brizgo in pod njo (temna robova stekla) in dolg svetel trak (odsev vzdolž valja); vidni le skozi steklo in v odsevih
     crn = snov("zaslon-crn", (0.004, 0.004, 0.004), 0.9)
     for ime, z_ in (("nad", ZB + 62), ("pod", ZB - 120)):
@@ -302,6 +303,7 @@ def kovine():
         B = BAT
         o = vrtenina(ime, [(0, xf), (B["r"] - 0.5, xf), (B["r"], xf + 0.5), (B["r"], xf + B["dolzina"]), (B["rr"], xf + B["dolzina"]), (B["rr"], xf + B["dolzina"] + B["rocaj"] - 1),
                            (B["rr"] - 1, xf + B["dolzina"] + B["rocaj"]), (0, xf + B["dolzina"] + B["rocaj"])], brus, 96, zb_, os_)
+        os_x(vrtenina(ime + "-rob", [(B["r"] - 0.5, xf - 0.02), (B["r"] + 0.03, xf + 0.3), (B["r"] + 0.03, xf + 0.55), (B["r"] - 0.4, xf + 0.55), (B["r"] - 0.5, xf - 0.02)], rob_bata, 96, zb_, os_))
         return os_x(o)
     bat("bat-noter", "bat-noter", X0)
     bat("bat-zunaj", "bat-zunaj", X0 + 100 * BR["mm_ml"])

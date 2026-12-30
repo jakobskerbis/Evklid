@@ -6,6 +6,7 @@
 import { s, label } from "./kit.js";
 import { visinaIzProstornine, eksponent } from "./foto.js";
 import { KOVINE } from "./lab-model-elektrokemija.js";
+import { mehurcki, okvirMehurckov } from "./foto-mehurcki.js";
 
 export const OKNA_KOVINE = { kovine: [0, 0, 400, 300], dno: [4, 4, 150, 92], lupa: [150, 160, 236, 80] };
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
@@ -39,7 +40,7 @@ export function prikazKovine(kovina, oblika, m, mk) {
 // st: { posoda "bucka"|"casa"|"prazna", zamasek, V, pena, prelito, barva, brizga, polozaj (mL), batIzpadel,
 //       kos { kovina, oblika, m } | null, mehurcki 0–4, prevleka 0–1, prevlekaBarva, ocala, hitrost }
 // P: plast mehurčkov motorja (plastMehurckov), mehurcki: risalnik mehurčkov motorja.
-export function risiKovine(o, meta, st, P, mehurcki) {
+export function risiKovine(o, meta, st, P) {
   const S = meta.sidra.kovine, k = meta.merila.kovine, kx = meta.merila.vodoravno.kovine, g = o.okno("kovine");
   o.slika("kovine", g);
   const pos = st.posoda, Bm = pos === "casa" ? meta.casa : meta.bucka;
@@ -73,7 +74,7 @@ export function risiKovine(o, meta, st, P, mehurcki) {
   if (kos && st.mehurcki > 0 && yL != null) {
     const [xa, xb, yt] = meta.kovina.obseg[`k-${pos}-${pk.obl}`];
     const [x0, x1, y0] = obsegKovine(xa, xb, yt, pk, S.kovina);
-    mehurcki(P.g, { x: (x0 + x1) / 2, w: Math.max(2, x1 - x0), y0, y1: yL + 1, n: [0, 2, 5, 10, 18][st.mehurcki], r: st.mehurcki >= 4 ? [0.5, 1.3] : [0.4, 0.9], v: 150 * k, key: 3 });
+    mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x: (x0 + x1) / 2, w: Math.max(2, x1 - x0), y0, y1: yL + 1, n: [0, 6, 18, 42, 84][st.mehurcki], r: [0.3, 0.85], v: 150 * k, key: 3, visina: Math.max(0, S.kovina[1] - y0 - 1) });
   }
   // napisi
   const yN = S.pult + 12;
@@ -93,13 +94,12 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     o.tekocina(ime, `${ime}-debelina`, st.barva, w);
     kovina(o, w, meta, "dno", pos, pk, st, `${ime}-debelina`);
     w.okvir();
-    label(w.zunaj, 75, 13, `kovina, ${Math.round(kd / k)}×`, "lbl small");
+    label(w.zunaj, 4, OKNA_KOVINE.dno[3] + 12, `kovina, ${Math.round(kd / k)}×`, "lbl small", "start"); // pod oknom: v oknu bi prekril mehurčke
     if (st.mehurcki > 0) {
       const [ox, oy, ow, oh] = OKNA_KOVINE.dno, yl = (pos === "casa" ? D.casaDno : D.buckaDno) - visinaIzProstornine(Bm.VodH, st.V) * kd;
       const [xa, xb, yt] = meta.kovina.obseg[`dno-${pos}-${pk.obl}`];
       const [x0, x1, y0] = obsegKovine(xa, xb, yt, pk, D.kovina);
-      const c = okvirPlasti(P, ox, oy, ow, oh);
-      mehurcki(c, { x: ox + (x0 + x1) / 2, w: Math.max(4, x1 - x0), y0: oy + y0, y1: oy + yl + 2, n: [0, 3, 6, 10, 16][st.mehurcki], r: st.mehurcki >= 4 ? [1, 2.6] : [0.7, 1.8], v: 40 * kd, key: 9 });
+      mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + (x0 + x1) / 2, w: Math.max(4, x1 - x0), y0: oy + y0, y1: oy + yl + 2, n: [0, 8, 24, 54, 105][st.mehurcki], r: [0.5, 2.2], v: 40 * kd, key: 9, visina: Math.max(0, D.kovina[1] - y0 - 4) });
     }
   }
   // ---- rob bata, povečano 5× (kamera v višini osi: odčitek brez paralakse)
@@ -140,17 +140,6 @@ function mehkiRob(o, g, m) {
   s("rect", { x: m.x, y: m.y, width: m.w, height: m.h, fill: `url(#${gid})` }, s("mask", { id, maskUnits: "userSpaceOnUse", x: m.x, y: m.y, width: m.w, height: m.h }, o.defs));
   return s("g", { mask: `url(#${id})` }, g);
 }
-// Izrez plasti mehurčkov (pravokotnik okna povečave).
-export function okvirPlasti(P, x, y, w, hh) {
-  const id = `${P.g._uid}-o${x}`;
-  P.g._sig.push(`o${x},${y}`);
-  s("rect", { x, y, width: w, height: hh, rx: 8 }, s("clipPath", { id }, P.g));
-  const c = s("g", { "clip-path": `url(#${id})` }, P.g);
-  c._sig = P.g._sig;
-  c._uid = P.g._uid;
-  return c;
-}
-
 // Kovina za steklom: sloj bele kovine × F0 (ali prevleka), obarvan z raztopino pred njo (kovina na sredini posode: pol poti; trak tik za sprednjo steno: razdalja do nje),
 // prikazan delež iz sloja »id« (meja: vrednost ≤ ID_MAX · f) ali pomanjšan kupček prahu.
 function kovina(o, g, meta, pre, pos, pk, st, deb) {

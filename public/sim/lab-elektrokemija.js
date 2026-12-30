@@ -7,6 +7,7 @@ import { AM_RANGES, VM_RANGES, R_PLIN } from "./lab-model.js";
 import { pNas } from "./lab-model-toplota.js";
 import { fotoPoskus } from "./foto.js";
 import { risiKovine, OKNA_KOVINE } from "./foto-kovine.js";
+import { faza } from "./foto-mehurcki.js";
 import { risiElektrolizo, posodobiElektrolizo, OKNA_ELEKTROLIZA } from "./foto-elektroliza.js";
 import { risiGalvanski, osveziGalvanski, OKNA_GALVANSKI } from "./foto-galvanski.js";
 import {
@@ -37,8 +38,7 @@ export const ura = (t) => {
   const m = Math.floor(t / 60), sec = t - 60 * m;
   return `${m}:${sec.toFixed(1).padStart(4, "0").replace(".", ",")}`;
 };
-// Zamik animacije iz ure: risba se nariše znova večkrat na sekundo, mehurčki pa tečejo gladko naprej.
-export const faza = (T, d) => (-((performance.now() / 1000 + d) % T)).toFixed(2);
+export { faza };
 const hitrostSeg = (opts, value, onChange) => row("hitrost časa", seg("hitrost časa", opts.map((v) => [String(v), `×${v}`]), String(value), (v) => onChange(+v)));
 
 // ---------------------------------------------------------------- skupni deli risbe
@@ -1032,7 +1032,7 @@ export function labKovine(el) {
       posoda: !t ? "prazna" : kis ? "bucka" : "casa", zamasek: !!(t && B.brizga), V: t ? t.V : 0, pena: B.pena, prelito: B.prelito, barva: t ? B.barva() : null,
       brizga: !!(t && B.brizga), polozaj: t && B.brizga ? clamp(B.Vbrizga() + B.brizgaKal, 0, POSODA_K.izpade) : 0, batIzpadel: B.batIzpadel,
       kos: B.kos, mehurcki: B.kos ? B.mehurcki() : 0, prevleka: B.kos ? B.prevleka() : 0, prevlekaBarva: ion && PREVLEKA[ion] ? hexRgb(PREVLEKA[ion]) : null, ocala: B.ocala, hitrost: speed,
-    }, P, mehurcki))) return P.commit();
+    }, P))) return P.commit();
     s("rect", { x: 0, y: yB, width: W, height: H - yB, fill: u(svg, "miza") }, gD);
     const fx = 50, col = t ? B.barva() : null;
     const liqCol = col ? rgb(bistra(col), 0.85) : null;
