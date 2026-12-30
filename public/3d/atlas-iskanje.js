@@ -9,6 +9,7 @@ import { t, currentLang } from "/i18n.js";
 export const SOPOMENKE = {
   Heart: "srčna mišica kardio",
   Eyeball: "oko očesno",
+  Mesentery: "oporek mezenterij tanko črevo",
   Brain: "glava velikih možganov encefalon",
   Ear: "sluh ušesa",
   "Knee joint": "koleno kolena",

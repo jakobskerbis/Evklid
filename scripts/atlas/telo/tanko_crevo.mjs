@@ -73,6 +73,6 @@ if (nacin === "izvoz") {
   const pot = path.join(D3, "atlas-strukture.json"), vrstice = JSON.parse(fs.readFileSync(pot, "utf8")).filter((x) => x.id !== "Ileum" && x.id !== "Mesentery");
   const j = vrstice.findIndex((x) => x.id === "Jejunum");
   const lega = (id) => { const { c, r } = skatla(crevo["telo-hd"][id]); return { c: c.map((v) => +v.toFixed(4)), r: +r.toFixed(4) }; };
-  vrstice.splice(j, 1, { ...vrstice[j], ...lega("Jejunum") }, { ...vrstice[j], id: "Ileum", ime: "Ileum", ...lega("Ileum") }, { ...vrstice[j], id: "Mesentery", ime: "Mesentery", material: "Mesentery", ...lega("Mesentery") });
+  vrstice.splice(j, 1, { ...vrstice[j], ...lega("Jejunum") }, { ...vrstice[j], id: "Ileum", ime: "Ileum", ...lega("Ileum") }, { ...vrstice[j], id: "Mesentery", ime: "Mesentery", material: "Mesentery", pot: vrstice.find((x) => x.id === "Mesocolon").pot, ...lega("Mesentery") });
   fs.writeFileSync(pot, JSON.stringify(vrstice));
 }

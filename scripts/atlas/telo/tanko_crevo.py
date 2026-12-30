@@ -25,7 +25,7 @@ R_CEVI = 9.6  # polmer cevi teščega črevesa (proti koncu vitega se zoži za 1
 ZACETEK = np.array([(17, 1091, 41), (25, 1091, 41), (34, 1086, 42)], float)  # v koncu dvanajstnika
 KONEC = np.array([(-60, 968, 36), (-69, 970, 32), (-77, 972, 27)], float)  # skozi notranjo steno slepega črevesa
 LEGA, UMIRITEV = 0.15, (0.08, 0.9)  # teža lege v čelni ravnini med rastjo; na koncu šibkejša, stene prostora pa trše, da zanka ne ostane v sosedu
-NE_OVIRA = re.compile("Jejunum|Ileum|Mesocol|taenia|Lesser omentum|Meso-app")
+NE_OVIRA = re.compile("Jejunum|Ileum|Mesentery|Mesocol|taenia|Lesser omentum|Meso-app")
 OVIRA_ZILE = re.compile("Abdominal aorta|vena cava|[Ii]liac|[Rr]enal|Inferior epigastric|Superior mesenteric (artery|vein)$")
 
 
@@ -236,6 +236,10 @@ def oporek(C, blok, obm, ds):
     krog = lambda mm: np.hypot(*np.mgrid[-mm:mm + 1:H, -mm:mm + 1:H]) <= mm
     obris = nd.binary_fill_holes(nd.binary_closing(np.isfinite(zadaj), krog(14)))
     obris = nd.gaussian_filter(nd.binary_erosion(obris, krog(5)).astype("f4"), 3 / H) > 0.5
+    ravnina = LO[:2] + (np.stack(np.indices(obris.shape), -1) + 0.5) * H
+    for konec in (np.vstack([ZACETEK, C[:22]]), KONEC):  # prehod iz dvanajstnika in vstop v slepo črevo ostaneta odkrita
+        for t in konec:
+            obris &= np.hypot(*(ravnina - t[:2]).transpose(2, 0, 1)) > 13
     ozn, _ = nd.label(obris)
     obris = ozn == np.bincount(ozn[obris]).argmax()
     # koren: poševna črta na zadnji steni
