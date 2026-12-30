@@ -4,33 +4,40 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: claude/project-thread-onj59l-n539-ostanki
-commit: bc76e87106ec
+commit: "15c7f3bb9248"
 pr: ["1697", "1696", "1701", "1708"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:24Z
+posodobljeno: 2026-12-30T07:25Z
 prebral: 2026-12-30T05:09Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
 
 ## Naročilo
 
-Vodi register najdb AUDIT in popravke najdb, ki nimajo svoje niti; ureja vrsto nujnih združitev 30. 12.
+Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v kodi in popravi tiste, ki nimajo svoje niti. Pravila: docs/revizija/README.md na review/chatgpt-audit.
 
 ## Zdaj
 
-#1697, #1696 in #1701 so združeni, zapora združitev odstranjena; odprt #1708 (ostanek AUDIT-360)
+31 najdb iz kartice j »Popravi resni in srednje« (30. 12.): moji popravki in obe resni napaki (337, 338) so v main; #1708 (ostanek AUDIT-360) čaka zelen CI
 
 ## Naslednji korak
 
-Združi #1708 po vrsti s table; lastnik zapis preveri in dopolni
+Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
 
 ## Čaka j
 
+- 2026-12-30 07:25Z: AUDIT-330 (ostanek): opozorilo ob odjavi, kadar prvi odgovor iz Učbenika še ni shranjen; kartica poslana 30. 12.
 - 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 
 ## Neizvedeno in znane napake
 
 - 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
+
+## Opravljeno
+
+- 2026-12-30 07:25Z: Ostanki po ponovnem pregledu ChatGPT ponovljeni: 360 v #1708, 326 v #1710 (skener), 323 pri kalkulatorju v ločenem PR, 275 zapisan kot skrajni rob
+- 2026-12-30 07:25Z: Zapora združitev odstranjena, vrstni red zapisan na plošči
+- 2026-12-30 07:25Z: Združeno 30. 12.: #1697 (357, 359, 360, 362, 363, 373), #1696 (249, 352, 365, 366), #1701 (353–356, 358, 361, 364); drugi niti: #1695 (326, 328, 337, 339, 350), #1704 (274, 327, 338)
 
 ## Ugotovitve
 
@@ -38,4 +45,4 @@ Združi #1708 po vrsti s table; lastnik zapis preveri in dopolni
 
 ## Neshranjene spremembe
 
-NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.
+Delovna mapa je čista.
