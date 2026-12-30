@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1712,
+   "title": "Znanstveni kalkulator: odvod v točki zavrne majhen vogal in sprejme x + 10¹² (ostanek AUDIT-323)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-a323c"
+   }
+  },
+  {
    "number": 1707,
    "title": "Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile",
    "draft": false,
