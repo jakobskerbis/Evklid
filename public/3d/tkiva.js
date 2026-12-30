@@ -103,6 +103,8 @@ const ORGANI = [
   [/thyroid|parathyroid/i, "#b8564e"],
   [/bladder/i, "#d9a08a"],
   [/esophag|oesophag|stomach|gastr/i, "#d4867a"],
+  [/jejunum/i, "#da8f7e"],
+  [/ileum/i, "#db9884"],
   [/colon|cecum|caecum|rectum|appendix|intestin|jejun|ile(um|al)|duoden/i, "#d99a83"],
   [/testis|epididym|penis|prostat|uter|ovar|vagin/i, "#d39a9a"],
 ];

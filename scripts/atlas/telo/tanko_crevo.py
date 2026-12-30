@@ -1,0 +1,256 @@
+"""Tanko črevo atlasa telesa. Vir (Z-Anatomy) ima za tešče in vito črevo eno samo oglato cev z režami (990 trikotnikov);
+tu zrase nova: vrv med koncem dvanajstnika in slepim črevesom se daljša v prostem prostoru trebuha, zanke se odrivajo med
+seboj, od sosednjih organov in od trebušne stene ter se upirajo ostrim zavojem. Cev se ob stiku zank splošči.
+Prvih 42 % dolžine je tešče črevo (Jejunum), preostanek vito (Ileum). Dolžina je krajša kot v telesu (približno 2,3 m
+namesto 5–7 m), ker je v trebuhu vira le 1,1 L prostora in bi bile tanjše zanke videti kot vrvi.
+
+Zagon: node scripts/atlas/telo/tanko_crevo.mjs izvoz <mapa> [organi.glb z virom oblike]
+       python scripts/atlas/telo/tanko_crevo.py <mapa>          (numpy, scipy, numba; približno 1 min)
+       node scripts/atlas/telo/tanko_crevo.mjs vstavi <mapa>"""
+import json, re, sys
+import numba as nb
+import numpy as np
+from scipy import ndimage as nd
+from scipy.interpolate import CubicSpline
+from scipy.spatial import Delaunay
+
+LO, HI, H = np.array([-120.0, 850, -60]), np.array([125.0, 1150, 115]), 1.5  # mreža prostora trebuha (mm; x levo, y gor, z naprej)
+S = np.ceil((HI - LO) / H).astype(int)
+R, SEME, POLNOST, DS = 10.0, 9, 0.78, 4.0  # polmer pri rasti (mm), seme, delež zapolnjenega prostora, korak vrvi (mm)
+R_CEVI = 11.2  # polmer cevi teščega črevesa (proti koncu vitega se zoži za 12 %)
+ZACETEK = np.array([(17, 1091, 41), (25, 1091, 41), (34, 1086, 42)], float)  # v koncu dvanajstnika
+KONEC = np.array([(-60, 968, 36), (-69, 970, 32), (-77, 972, 27)], float)  # skozi notranjo steno slepega črevesa
+NE_OVIRA = re.compile("Jejunum|Ileum|Mesocol|taenia|Lesser omentum|Meso-app")
+OVIRA_ZILE = re.compile("Abdominal aorta|vena cava|[Ii]liac|[Rr]enal")
+
+
+def vzorci(t, k=0.8):
+    rob = np.linalg.norm(t - np.roll(t, 1, 1), axis=2).max(1)
+    n, izhod = np.clip(np.ceil(rob / k).astype(int), 1, 200), []
+    for m in np.unique(n):
+        i, j = np.meshgrid(np.arange(m + 1), np.arange(m + 1))
+        w = i + j <= m
+        u, v, q = (i[w] / m)[None, :, None], (j[w] / m)[None, :, None], t[n == m]
+        izhod.append((q[:, None, 0] * (1 - u - v) + q[:, None, 1] * u + q[:, None, 2] * v).reshape(-1, 3))
+    return np.concatenate(izhod)
+
+
+def v_mrezo(p):
+    q = np.floor((p - LO) / H).astype(int)
+    g = np.zeros(S, bool)
+    g[tuple(q[((q >= 0) & (q < S)).all(1)].T)] = True
+    return g
+
+
+def ovire(mapa):
+    """Zasedene celice sosednjih organov in oblika prejšnjega črevesa."""
+    blok, crevo = np.zeros(S, bool), None
+    for s in ("organi", "okostje", "misice", "zile", "sklepi", "zenski"):
+        a, j = np.fromfile(f"{mapa}/{s}.bin", "f4").reshape(-1, 3, 3) * 1000, json.load(open(f"{mapa}/{s}.json"))
+        for ime, (od, n) in j.items():
+            t = a[od : od + n]
+            if s == "organi" and ime == "Jejunum":
+                crevo = v_mrezo(vzorci(t))
+            if (s == "organi" and NE_OVIRA.search(ime)) or (s == "zile" and not OVIRA_ZILE.search(ime)):
+                continue
+            if (t.reshape(-1, 3).max(0) >= LO).all() and (t.reshape(-1, 3).min(0) <= HI).all():
+                blok |= v_mrezo(vzorci(t))
+    return blok, crevo
+
+
+def prostor(blok, crevo):
+    """Prosti prostor okrog prejšnjega črevesa: njegova izbočena lupina + 10 mm, brez sosednjih organov."""
+    p = LO + (np.argwhere(crevo) + 0.5) * H
+    d = p - p.mean(0)
+    lupina = Delaunay((p + d * 10 / np.linalg.norm(d, axis=1, keepdims=True))[::7])
+    g = np.stack(np.meshgrid(*[LO[k] + (np.arange(S[k]) + 0.5) * H for k in range(3)], indexing="ij"), -1)
+    v = lupina.find_simplex(g.reshape(-1, 3)).reshape(S) >= 0
+    oznake, n = nd.label(v & (nd.distance_transform_edt(~blok) * H > 4.5))
+    st = np.bincount(oznake[crevo], minlength=n + 1)
+    st[0] = 0
+    return (nd.distance_transform_edt(oznake != st.argmax()) * H < 4.5) & v & ~blok
+
+
+@nb.njit(fastmath=True)
+def vrednost(F, x, lo, h, s):
+    i, f, r = np.empty(3, np.int64), np.empty(3), np.zeros(F.shape[3])
+    for k in range(3):
+        v = min(max((x[k] - lo[k]) / h - 0.5, 0), s[k] - 1.001)
+        i[k] = int(v)
+        f[k] = v - i[k]
+    for a in range(2):
+        for b in range(2):
+            for c in range(2):
+                w = (f[0] if a else 1 - f[0]) * (f[1] if b else 1 - f[1]) * (f[2] if c else 1 - f[2])
+                for e in range(F.shape[3]):
+                    r[e] += w * F[i[0] + a, i[1] + b, i[2] + c, e]
+    return r
+
+
+@nb.njit(fastmath=True)
+def korak(X, R, F, lo, h, s, ds, togost):
+    n = len(X)
+    D = np.zeros((n, 3))
+    zavoj = 1.3 * R  # najmanjši polmer zavoja: bližnji točki vrvi ne smeta bliže, kot dovoli krog s tem polmerom
+    for i in range(n):
+        for j in range(i + 1, n):
+            dolz = (j - i) * ds
+            if dolz < 2.9 * ds:
+                continue
+            dalec = dolz >= 3.14159 * zavoj
+            m = 2 * R + 0.6 if dalec else min(2 * R + 0.6, 2 * zavoj * np.sin(dolz / (2 * zavoj)))
+            a = X[i] - X[j]
+            q = a[0] * a[0] + a[1] * a[1] + a[2] * a[2]
+            if q < m * m:
+                q = np.sqrt(q) + 1e-6
+                w = (0.42 if dalec else 0.16) * (m - q) / q
+                for c in range(3):
+                    D[i, c] += w * a[c]
+                    D[j, c] -= w * a[c]
+        v = vrednost(F, X[i], lo, h, s)
+        m = R + 0.4 - v[0]
+        if m > 0:
+            g = np.sqrt(v[1] ** 2 + v[2] ** 2 + v[3] ** 2) + 1e-3
+            for c in range(3):
+                D[i, c] += 0.5 * min(m, 6.0) * v[1 + c] / g
+    for i in range(1, n):  # dolžina odsekov
+        a = X[i] - X[i - 1]
+        q = np.sqrt(a[0] ** 2 + a[1] ** 2 + a[2] ** 2) + 1e-6
+        w = 0.45 * (q - ds) / q
+        for c in range(3):
+            D[i, c] -= w * a[c]
+            D[i - 1, c] += w * a[c]
+    for k in (1, 2, 3):  # togost proti upogibu
+        for i in range(k, n - k):
+            for c in range(3):
+                D[i, c] += togost * (0.5 * (X[i - k, c] + X[i + k, c]) - X[i, c]) / k
+    return D
+
+
+def enakomerno(P, ds):
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    u = np.linspace(0, s[-1], max(2, int(round(s[-1] / ds)) + 1))
+    return np.stack([np.interp(u, s, P[:, k]) for k in range(3)], 1)
+
+
+def krivulja(P, ds):
+    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    return enakomerno(CubicSpline(t, P)(np.linspace(0, t[-1], int(t[-1] * 20))), ds)
+
+
+def zrasti(obm):
+    g = np.random.default_rng(SEME)
+    F = nd.gaussian_filter((nd.distance_transform_edt(obm) - nd.distance_transform_edt(~obm)) * H, 1.0)
+    F = np.concatenate([F[..., None], np.stack(np.gradient(F, H), -1)], -1)
+    z, k = krivulja(ZACETEK, DS)[:2], krivulja(KONEC, DS)[-2:]
+    X = krivulja(np.vstack([ZACETEK, [(35, 1050, 50), (5, 1000, 50), (-25, 960, 45)], KONEC]), DS)
+    cilj, it, konec = int(POLNOST * obm.sum() * H**3 / (np.pi * R * R) / DS), 0, 0
+    while konec < 3000:
+        zrasla = len(X) >= cilj
+        D = korak(X, R, F, LO, H, S, DS, 0.18 if not zrasla else 0.16 if konec < 1500 else 0.12)
+        if not zrasla:
+            D += g.normal(size=X.shape) * 0.12
+        X = X + D * np.minimum(1, 1.5 / (np.linalg.norm(D, axis=1, keepdims=True) + 1e-9))
+        X[:2], X[-2:] = z, k
+        it += 1
+        if zrasla:
+            konec += 1
+        elif it % 4 == 0:
+            i = int(g.integers(4, len(X) - 5))
+            X = np.insert(X, i, (X[i - 1] + X[i]) / 2 + g.normal(size=3) * 0.3, axis=0)
+    return X
+
+
+def cev(C, blok, ds, m):
+    """Obroči cevi okrog srednje črte C (korak 1 mm); ob sosednji zanki, zavoju in steni se polmer zmanjša."""
+    g, L = np.random.default_rng(7), len(C) - 1
+    T = np.gradient(C, axis=0)
+    T /= np.linalg.norm(T, axis=1, keepdims=True)
+    K = np.gradient(nd.gaussian_filter1d(T, 3, axis=0), axis=0)
+    i = np.linspace(0, L, int(round(L / ds)) + 1)
+    q = i.round().astype(int)
+    P, t, kk = C[q], T[q], K[q]
+    U = np.zeros_like(P)
+    a = np.cross(t[0], [0, 0, 1.0])
+    U[0] = a / np.linalg.norm(a)
+    for j in range(1, len(P)):  # okvir brez zasuka
+        v = U[j - 1] - t[j] * (U[j - 1] @ t[j])
+        U[j] = v / np.linalg.norm(v)
+    fi = np.arange(m) / m * 2 * np.pi
+    smer = U[:, None] * np.cos(fi)[None, :, None] + np.cross(t, U)[:, None] * np.sin(fi)[None, :, None]
+    valovi = nd.gaussian_filter1d(g.normal(size=L + 400), 14)[200 : 201 + L]
+    valovi /= valovi.std()
+    polmer = lambda x: R_CEVI * (1.07 - 0.12 * np.clip((x / L - 0.25) / 0.4, 0, 1)) * (1 + 0.045 * valovi[np.clip(np.round(x).astype(int), 0, L)])
+    r = polmer(i) * np.where(i < 24, 0.55 + 0.45 * i / 24, 1) * np.where(i > L - 26, 0.62 + 0.38 * (L - i) / 26, 1)
+    t0 = np.repeat(r[:, None], m, 1)
+    ku = np.einsum("nmk,nk->nm", smer, kk)
+    meja = np.where(ku > 1e-4, 0.86 / np.maximum(ku, 1e-4), 99.0)  # znotraj zavoja se cev ne prekriva
+    J = np.arange(0, L + 1, 3)
+    CJ, RJ = C[J], polmer(J.astype(float))
+    for n in range(len(P)):  # stik z drugo zanko: ploskev med njima
+        ok = np.abs(J - i[n]) > 3.3 * R_CEVI
+        d = CJ[ok] - P[n]
+        dd = np.linalg.norm(d, axis=1)
+        s = dd < 3.2 * R_CEVI
+        if s.any():
+            c = smer[n] @ (d[s] / dd[s][:, None]).T
+            x = (dd[s] ** 2 + r[n] ** 2 - RJ[ok][s] ** 2 - 0.8 * dd[s]) / (2 * dd[s])
+            meja[n] = np.minimum(meja[n], np.where(c > 0.05, x / np.maximum(c, 0.05), 99).min(1))
+    w = np.linspace(0.25, 1.05, 18)
+    D = nd.gaussian_filter(nd.distance_transform_edt(~blok) * H, 0.8)
+    tik = vzorec(D, P[:, None, None] + smer[:, :, None] * (t0[:, :, None, None] * w[None, None, :, None])) < 0.9
+    prej = np.where(tik.any(2), w[tik.argmax(2)] - 0.045, 99)
+    meja = np.minimum(meja, np.where(((i > 10) & (i < L - 14))[:, None], np.maximum(prej * t0, 0.35 * t0), 99))
+    b = 1.7
+    tt = np.maximum(-b * np.log(np.exp(-t0 / b) + np.exp(-np.minimum(meja, 60) / b)), 0.35 * t0)
+    return P[:, None] + smer * nd.gaussian_filter(tt, (2.6 / ds, m / 26), mode=("nearest", "wrap"))[:, :, None]
+
+
+def vzorec(F, p):
+    return nd.map_coordinates(F, ((p - LO) / H - 0.5).reshape(-1, 3).T, order=1, mode="nearest").reshape(p.shape[:-1])
+
+
+def mreza(Q):
+    n, m = Q.shape[:2]
+    a = np.arange(n * m).reshape(n, m)
+    b = np.roll(a, -1, 1)
+    I = np.stack([a[:-1], b[:-1], b[1:], a[:-1], b[1:], a[1:]], -1).reshape(-1, 3)
+    V = np.vstack([Q.reshape(-1, 3), Q[0].mean(0), Q[-1].mean(0)])
+    c = np.full(m, n * m)
+    I = np.vstack([I, np.stack([b[0], a[0], c], 1), np.stack([a[-1], b[-1], c + 1], 1)])
+    obroc = np.r_[np.repeat(np.arange(n - 1), 2 * m), np.zeros(m, int), np.full(m, n - 2)]
+    if np.einsum("ij,ij->i", np.cross(V[I[:, 1]], V[I[:, 2]]), V[I[:, 0]]).sum() < 0:
+        I = I[:, ::-1]
+    f, N = np.cross(V[I[:, 1]] - V[I[:, 0]], V[I[:, 2]] - V[I[:, 0]]), np.zeros_like(V)
+    for k in range(3):
+        np.add.at(N, I[:, k], f)
+    return V, N / np.linalg.norm(N, axis=1, keepdims=True), I, obroc
+
+
+def main(mapa):
+    blok, crevo = ovire(mapa)
+    obm = prostor(blok, crevo)
+    C = enakomerno(zrasti(obm), 1.0)
+    a, b = C[0].copy(), C[-1].copy()
+    C = nd.gaussian_filter1d(C, 5.0, axis=0, mode="nearest")
+    C[0], C[-1] = a, b
+    C = enakomerno(C, 1.0)
+    # zasedenost (organi in cev) za okluzijo: v stiku zank je temneje
+    Q, zas = cev(C, blok, 1.5, 24), blok.astype("f4")
+    os_ = Q.mean(1, keepdims=True)
+    for w in np.linspace(0, 1, 9):
+        zas[v_mrezo((os_ + (Q - os_) * w).reshape(-1, 3))] = 1
+    o1, o2, izhod = nd.gaussian_filter(zas, 2.2 / H), nd.gaussian_filter(zas, 6 / H), {}
+    for ime, ds, m in (("telo", 5.0, 14), ("telo-hd", 2.8, 24)):
+        V, N, I, obroc = mreza(cev(C, blok, ds, m))
+        ao = np.clip(1.12 - 0.75 * vzorec(o1, V + N * 2.5) - 0.55 * vzorec(o2, V + N * 6), 0.25, 1)
+        meja, izhod[ime] = int(0.42 * (obroc.max() + 1)), {}
+        for del_, tr in (("Jejunum", I[obroc < meja]), ("Ileum", I[obroc >= meja])):
+            u, inv = np.unique(tr, return_inverse=True)
+            izhod[ime][del_] = dict(P=(V[u] / 1000).round(6).ravel().tolist(), N=N[u].round(4).ravel().tolist(), A=ao[u].round(3).tolist(), I=inv.ravel().tolist())
+        print(ime, {k: len(v["I"]) // 3 for k, v in izhod[ime].items()}, f"dolžina {len(C) - 1} mm, prostor {obm.sum() * H**3 / 1e6:.2f} L")
+    json.dump(izhod, open(f"{mapa}/crevo.json", "w"))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

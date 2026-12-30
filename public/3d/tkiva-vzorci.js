@@ -38,7 +38,9 @@ const misica = (polno) => `
 const kost = (polno) => `
   float evkLise = evkSum(vEvkPos * 26.0);
   float evkZrna = mix(0.5, evkSum(vEvkPos * 210.0), clamp(1.6 - evkFw * 380.0, 0.0, 1.0));
-  ${polno ? `float evkPore = mix(0.0, smoothstep(0.7, 0.9, evkSum(vEvkPos * 1100.0)), clamp(1.5 - evkFw * 2200.0, 0.0, 1.0)) * smoothstep(0.35, 0.7, evkLise);
+  ${polno ? `// zasukana in zvita mreža šuma: ravna je risala pore kot vzporedne črtice
+  vec3 evkPp = mat3(0.0, 0.8, 0.6, -0.8, 0.36, -0.48, -0.6, -0.48, 0.64) * vEvkPos * 950.0;
+  float evkPore = mix(0.0, smoothstep(0.7, 0.95, evkSum(evkPp + 1.6 * evkSum(evkPp * 0.6 + 9.0))), clamp(1.5 - evkFw * 2200.0, 0.0, 1.0)) * smoothstep(0.35, 0.7, evkLise);
   evkLise = 0.6 * evkLise + 0.4 * evkSum(vEvkPos * 75.0);` : "float evkPore = 0.0;"}
   float evkH = smoothstep(0.35, 0.65, 1.0 - vEvkT.z);
   float evkVdolb = 1.0 - smoothstep(0.5, 1.0, vEvkAO);
