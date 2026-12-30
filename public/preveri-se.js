@@ -213,6 +213,17 @@ const normUnit = (u) =>
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
 const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 
+// AUDIT-356: »10 tisoč«, »4 milijarde«, »2 milijona ljudi«: beseda za tisoč, milijon ali milijardo (parseUnit jo
+// prepozna) pomnoži vpisano število. { f, word, rest } ali null; »milijonina« in podobne besede niso množitelj.
+const MULTIPLIER = /^(?:tisoč|milijon(?:a|i|e|u|ov|om)?|milijard(?:a|e|i|o)?)(?![\p{L}])/iu;
+function multiplier(unit) {
+  const m = MULTIPLIER.exec(unit);
+  const u = m && parseUnit(m[0]);
+  return u ? { f: u.f, word: m[0], rest: unit.slice(m[0].length).trim() } : null;
+}
+// Ali vprašanje ali enota ob polju že šteje v teh enotah (»Koliko milijonov …?«): potem »2 milijona« pomeni tudi 2.
+const countsIn = (text, f) => (plainQ(text).match(/[\p{L}]+/gu) || []).some((w) => MULTIPLIER.test(w) && parseUnit(w)?.f === f);
+
 /** @typedef {{ ok: boolean, wrong: number, empty?: boolean, remark?: "decimal" | "percent" | "fraction" | "unit" | "convert", note?: "pct", typed?: string, is?: string }} NumberResult */
 
 /**
@@ -226,8 +237,15 @@ const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ?
  * @returns {NumberResult}
  */
 export function checkNumber(c, input) {
-  const tk = token(input) ?? fraction(input);
+  let tk = token(input) ?? fraction(input);
   if (!tk) return { empty: true, ok: false, wrong: -1 };
+  const mult = multiplier(tk.unit);
+  if (mult && !multiplier(normUnit(c.unit))) {
+    // »Koliko milijonov …?« z odgovorom 2: »2 milijona« je pravilno.
+    const asked = countsIn(`${c.q} ${c.unit || ""}`, mult.f) && checkNumber(c, String(input).replace(mult.word, ""));
+    if (asked?.ok) return asked;
+    tk = { ...tk, value: tk.value * mult.f, alt: tk.alt == null ? null : tk.alt * mult.f, unit: mult.rest, decimals: 0 };
+  }
   const wrong = c.wrong || [];
   const need = demands(c.q);
   const wantText = c.unit || (need.percent ? "%" : "");
