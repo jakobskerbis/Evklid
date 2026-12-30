@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: (ločen HEAD)
-commit: a6a8306dadde
-pr: ["1697", "1696", "1701", "1708", "1715"]
+commit: "1040173836fd"
+pr: ["1697", "1696", "1701", "1708", "1715", "1718"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T11:16Z
+posodobljeno: 2026-12-30T20:59Z
 prebral: 2026-12-30T20:19Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,7 +18,7 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Vsi odobreni popravki, tudi AUDIT-375, 377, 379 in 380 (#1715), so v main; čaka na nočno objavo. AUDIT-378 združuje nit kalkulatorja (#1716)
+31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717)
 
 ## Naslednji korak
 
@@ -31,6 +31,7 @@ Vsi odobreni popravki, tudi AUDIT-375, 377, 379 in 380 (#1715), so v main; čaka
 
 ## Opravljeno
 
+- 2026-12-30 20:59Z: AUDIT-382 in 383 združena v #1718, 381 v #1719, 388 v #1720; 390 zavrnjen z dokazi
 - 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 - 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
 - 2026-12-30 11:16Z: Združeno #1715 (a6a8306d): AUDIT-375, 377, 379, 380; j »Popravi vse« 30. 12.
