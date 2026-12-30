@@ -67,6 +67,12 @@ function nalozi(poskus) {
   return p;
 }
 
+// Sloje, ki jih bo stanje kmalu potrebovalo, naloži vnaprej (vsakega enkrat); napaka ni pomembna, sloj se ob izrisu naloži znova.
+export function prednalozi(paket, imena) {
+  paket.vnaprej ||= new Set();
+  for (const ime of imena) if (!paket.vnaprej.has(ime)) (paket.vnaprej.add(ime), paket.pred(ime).catch(() => {}));
+}
+
 // ---------------------------------------------------------------- gradniki
 const rgb = (c) => `rgb(${c.map((v) => Math.round(v)).join(",")})`;
 export const eksponent = (v) => -Math.log(Math.max(4, Math.min(255, v)) / 255);

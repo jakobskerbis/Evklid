@@ -91,6 +91,10 @@ test("atlas search works in another interface language (anatomical names, layer 
   assert.equal(isciAtlas(de, "srce")[0].prikaz, "Heart", "the Slovenian name still finds it");
 });
 
+test("atlas: »mezenterij« in »oporek« najdeta opornjak tankega črevesa", () => {
+  for (const q of ["mezenterij", "oporek", "opornjak tankega črevesa"]) assert.ok(prvi(q, 3).includes("Opornjak tankega črevesa"), `${q}: ${prvi(q, 3)}`);
+});
+
 test("atlas: synonyms point to names that exist, every group id is unique and has existing parts", () => {
   const imena = new Set(strukture.flatMap((r) => [r.ime, ...r.pot.map((g) => g.replace(/\.(l|r)$/, ""))]));
   for (const k of Object.keys(SOPOMENKE)) assert.ok(imena.has(k), `SOPOMENKE: ${k}`);
