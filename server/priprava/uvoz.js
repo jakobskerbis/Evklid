@@ -256,6 +256,17 @@ function dvigniTeke(xml) {
   });
 }
 
+// Formula OMML med besedilom (Word in PowerPoint): $LaTeX$; česar ni mogoče prebrati, je označeno z [?], ne izpuščeno.
+function formula(oMath) {
+  try {
+    const f = omml(oMath.replace(/^<m:oMath\b[^>]*>|<\/m:oMath>$/g, ""));
+    return f ? ` $${f}$ ` : "";
+  } catch (e) {
+    if (!(e instanceof NapakaOmml)) throw e;
+    return " [formula] [?] ";
+  }
+}
+
 function odstavek(xml) {
   // Besedilo in formule v vrstnem redu; tabulator in prelom vrstice kot presledek.
   xml = dvigniTeke(xml);
@@ -263,16 +274,8 @@ function odstavek(xml) {
   const re = /<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>|<w:t\b[^>]*>([^<]*)<\/w:t>|<w:tab\/>|<w:cr\/>|<w:br\b[^>]*\/>|<w:sym\b[^>]*\/>/g;
   let m;
   while ((m = re.exec(xml))) {
-    if (m[0].startsWith("<m:oMath")) {
-      let f = null;
-      try {
-        f = omml(m[0].replace(/^<m:oMath\b[^>]*>|<\/m:oMath>$/g, ""));
-      } catch (e) {
-        if (!(e instanceof NapakaOmml)) throw e;
-        s += " [formula] [?] ";
-      }
-      if (f) s += ` $${f}$ `;
-    } else if (m[1] !== undefined) s += odkodiraj(m[1]);
+    if (m[0].startsWith("<m:oMath")) s += formula(m[0]);
+    else if (m[1] !== undefined) s += odkodiraj(m[1]);
     else if (m[0].startsWith("<w:br") && /w:type="page"/.test(m[0])) s += "\f";
     else s += " ";
   }
@@ -330,15 +333,32 @@ export function beriWord(buf) {
 
 // ---------- PowerPoint ----------
 
+// Nadpisani in podpisani teki (a:rPr baseline ≠ 0: 10³, H₂O) kot v Wordu; presledki ob robu teka ostanejo.
+function dvigniTekePp(xml) {
+  return xml.replace(/<a:(r|fld)(?:\s[^>]*)?>[\s\S]*?<\/a:\1>/g, (tek) => {
+    const b = Number(/<a:rPr\b[^>]*?\sbaseline="(-?\d+)/.exec(tek)?.[1] ?? 0);
+    if (!b) return tek;
+    return tek.replace(/(<a:t\b[^>]*>)([^<]*)(<\/a:t>)/g, (_, a, t, z) => {
+      const s = odkodiraj(t);
+      const pred = s.slice(0, s.length - s.trimStart().length);
+      const za = s.trim() ? s.slice(s.trimEnd().length) : "";
+      return `${a}${`${pred}${dvignjeno(s, b > 0)}${za}`.replace(/&/g, "&amp;").replace(/</g, "&lt;")}${z}`;
+    });
+  });
+}
+
 function prosojnica(xml, { brezSlike = false } = {}) {
   const vrstice = [];
+  // Enačbe (in oblike z njimi) so zapisane dvakrat: mc:Choice z OMML in mc:Fallback s sliko. Bere se samo prva.
+  xml = dvigniTekePp(xml.replace(/<mc:Fallback(?:\s[^>]*)?(?<!\/)>[\s\S]*?<\/mc:Fallback>/g, ""));
   for (const sp of xml.match(/<p:sp\b[\s\S]*?<\/p:sp>|<a:tbl\b[\s\S]*?<\/a:tbl>/g) || []) {
     if (brezSlike && /type="sldImg"/.test(sp)) continue; // sličica prosojnice na strani z opombami
     if (/<p:ph\b[^>]*type="(?:sldNum|ftr|dt|hdr)"/.test(sp)) continue; // številka prosojnice, noga, datum, glava
     const naslov = /<p:ph\b[^>]*type="(?:title|ctrTitle)"/.test(sp);
     for (const p of sp.match(/<a:p\b[\s\S]*?<\/a:p>/g) || []) {
-      const t = (p.match(/<a:t>[^<]*<\/a:t>|<a:t [^>]*>[^<]*<\/a:t>|<a:br\b[^>]*\/>/g) || [])
-        .map((x) => (x.startsWith("<a:br") ? " " : odkodiraj(x.replace(/<\/?a:t[^>]*>/g, ""))))
+      const t = (p.match(/<m:oMath\b[^>]*>[\s\S]*?<\/m:oMath>|<a:t>[^<]*<\/a:t>|<a:t [^>]*>[^<]*<\/a:t>|<a:br\b[^>]*\/>/g) || [])
+        // Lastnosti pisave (a:rPr) v formuli ne štejejo v mejo njene dolžine.
+        .map((x) => (x.startsWith("<m:oMath") ? formula(x.replace(/<a:rPr\b(?:[^>]*\/>|[^>]*>[\s\S]*?<\/a:rPr>)/g, "")) : x.startsWith("<a:br") ? " " : odkodiraj(x.replace(/<\/?a:t[^>]*>/g, ""))))
         .join("")
         .replace(/\s+/g, " ")
         .trim();

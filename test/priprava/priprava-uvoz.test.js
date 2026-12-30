@@ -542,3 +542,49 @@ test("negotovo (K-10): gotovi indeksi brez [?], potence in oklepaji izraza z [?]
   assert.equal(oznaciNegotovo("Ca(OH)2 + 2HCl → CaCl2 + 2H2O").negotovo.map((n) => n.izvirno).join(" "), "Ca(OH)2 CaCl2 H2O");
   assert.deepEqual(oznaciNegotovo("((NH4)2SO4 → x"), { besedilo: `((NH₄)₂SO₄ ${NEGOTOVO} → x`, negotovo: [{ vrsta: "kemija", izvirno: "(NH4)2SO4", prepis: "(NH₄)₂SO₄" }] });
 });
+
+// Ena prosojnica iz surovega XML (odstavki ali cele oblike), kot jo zapiše PowerPoint.
+function pptxProsojnica(spTree) {
+  return zip({
+    "[Content_Types].xml": CT,
+    "ppt/presentation.xml": '<p:presentation xmlns:p="p" xmlns:r="r"><p:sldIdLst><p:sldId id="256" r:id="rId2"/></p:sldIdLst></p:presentation>',
+    "ppt/_rels/presentation.xml.rels": '<Relationships><Relationship Id="rId2" Target="slides/slide1.xml"/></Relationships>',
+    "ppt/slides/slide1.xml": `<p:sld xmlns:p="p" xmlns:a="a" xmlns:m="m" xmlns:mc="mc" xmlns:a14="a14"><p:cSld><p:spTree>${spTree}</p:spTree></p:cSld></p:sld>`,
+  });
+}
+const oblika = (odstavki) => `<p:sp><p:txBody>${odstavki}</p:txBody></p:sp>`;
+const tek = (t, baseline = null) => `<a:r><a:rPr lang="sl-SI"${baseline === null ? "" : ` baseline="${baseline}"`} dirty="0"/><a:t>${xml(t)}</a:t></a:r>`;
+const vrsticePp = (spTree) => beriPowerpoint(pptxProsojnica(spTree))[0].vrstice.map((v) => v.besedilo).filter(Boolean);
+
+test("AUDIT-362: PowerPoint ohrani nadpisane in podpisane teke (10³ ni 103)", () => {
+  const p = (...t) => `<a:p>${t.join("")}<a:endParaRPr lang="sl-SI" baseline="30000"/></a:p>`;
+  assert.deepEqual(
+    vrsticePp(
+      oblika(
+        p(tek("10"), tek("3", 30000), tek(" = 1000", 0)) +
+          p(tek("10"), tek("-", 30000), tek("6", 30000), tek(" C, voda H"), tek("2", -25000), tek("O")) +
+          p(tek("x"), tek("2 ", 30000), tek("+ 1"), tek(" ", 30000), tek("= y")) +
+          p(tek("1"), tek("st", 30000), tek(" law")),
+      ),
+    ),
+    ["10³ = 1000", "10⁻⁶ C, voda H₂O", "x² + 1 = y", "1^(st) law"],
+  );
+});
+
+test("AUDIT-363: PowerPoint prebere enačbe OMML enkrat, na svojem mestu; neprebrana je označena z [?]", () => {
+  const rPr = '<a:rPr lang="sl-SI" i="1"><a:latin typeface="Cambria Math" panose="02040503050406030204" pitchFamily="18" charset="0"/></a:rPr>';
+  const r = (t) => `<m:r>${rPr}<m:t>${t}</m:t></m:r>`;
+  const kvadrat = `<m:sSup><m:sSupPr><m:ctrlPr>${rPr}</m:ctrlPr></m:sSupPr><m:e>${r("x")}</m:e><m:sup>${r("2")}</m:sup></m:sSup>${r("=9")}`;
+  const enacba = (x) => `<mc:AlternateContent><mc:Choice Requires="a14"><a14:m><m:oMathPara><m:oMathParaPr/><m:oMath>${x}</m:oMath></m:oMathPara></a14:m></mc:Choice><mc:Fallback xmlns="">${tek("slika enačbe")}</mc:Fallback></mc:AlternateContent>`;
+  assert.deepEqual(vrsticePp(oblika(`<a:p>${tek("Izračun: ")}${enacba(kvadrat)}${tek(" torej x = 3")}</a:p>`)), ["Izračun: ${x}^{2}=9$ torej x = 3"]);
+  // PowerPoint v mc:Choice in mc:Fallback podvoji tudi celo obliko z enačbo.
+  const cela = `<mc:AlternateContent><mc:Choice Requires="a14">${oblika(`<a:p>${enacba(kvadrat)}</a:p>`)}</mc:Choice><mc:Fallback>${oblika(`<a:p>${tek("slika oblike")}</a:p>`)}</mc:Fallback></mc:AlternateContent>`;
+  assert.deepEqual(vrsticePp(cela), ["${x}^{2}=9$"]);
+  // Neznan operator in pregloboka formula: kot v Wordu [formula] [?], ne tiho izpuščeno.
+  const neznan = `<m:nary><m:naryPr><m:chr m:val="⨁"/></m:naryPr><m:e>${r("A")}</m:e></m:nary>`;
+  const globoka = "<m:f><m:num><m:r><m:t>1</m:t></m:r></m:num><m:den>".repeat(400) + "<m:r><m:t>x</m:t></m:r>" + "</m:den></m:f>".repeat(400);
+  const t0 = Date.now();
+  const iz = razrezi(beriPowerpoint(pptxProsojnica(oblika(`<a:p>${tek("Vsota: ")}${enacba(neznan)}</a:p>` + `<a:p>${enacba(globoka)}</a:p>`.repeat(30)))));
+  assert.ok(Date.now() - t0 < 3000, `${Date.now() - t0} ms`);
+  assert.ok(iz.some((x) => x.besedilo.includes("Vsota: [formula] [?]") && x.negotovo.some((n) => n.izvirno === "[formula]")));
+});
