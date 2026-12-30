@@ -896,7 +896,7 @@ function check(problemText, ai) {
       return { verified: equalNumerically(a, b), reason: "wrong" };
     }
     if (kind === "derivative") {
-      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|f\(x\)\s*=)\s*/, "");
+      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|\\[dt]?frac\s*\{\s*d\s*\}\s*\{\s*d\s*[a-z]\s*\}|f\(x\)\s*=)\s*/, "");
       const f = fnOf(izraz);
       const g = fnOf(ai.value);
       if (!f || !g) return { verified: false, reason: "parse" };
@@ -1038,10 +1038,19 @@ function checkInequality(problemText, ai, v) {
   const inSet = (x) =>
     ivs.some((iv) => (iv.point ? x === iv.point.x : (iv.lo == null || x > iv.lo.x || (iv.loClosed && x === iv.lo.x)) && (iv.hi == null || x < iv.hi.x || (iv.hiClosed && x === iv.hi.x))));
   const fs = ast.terms.map((t) => compile(t));
+  // podizrazi v krajišču (AUDIT-328): exp(ln(0)) = 0 in (1/0)^(−1) = 0 sta v plavajoči vejici končna, a zapis v točki ni
+  // definiran. Le v krajiščih in le za osamljeno točko: e^x pri x > 709 je prekoračitev, ne točka zunaj območja (pregled).
+  const pod = podizrazi(ast);
+  const zunajVKrajiscu = (x) => {
+    const h = 1e-9 * Math.max(1, Math.abs(x));
+    // vsak podizraz posebej: prekoračitev (nekončno tudi v x ± h) ne pomeni točke zunaj območja (pregled 3)
+    return pod.some((f) => nedefiniranVmes([f], v, x) && !(nedefiniranVmes([f], v, x - h) && nedefiniranVmes([f], v, x + h)));
+  };
   // resničnost v x: true / false / null (skoraj enako, a ne v krajišču: ne odločamo); undefined = zunaj območja
   const truthAt = (x, atEnd) => {
     const vals = fs.map((f) => f({ [v]: x }));
     if (vals.some((y) => !Number.isFinite(y))) return undefined;
+    if (atEnd && zunajVKrajiscu(x)) return undefined;
     let truth = true;
     for (let i = 0; i < ast.ops.length; i++) {
       const [a, b] = [vals[i], vals[i + 1]];
