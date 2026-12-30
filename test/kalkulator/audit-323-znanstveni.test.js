@@ -15,6 +15,11 @@ test("AUDIT-323: majhen vogal ni odvod, velik odmik in rob da odvod", () => {
   assert.equal(odvod("d/dx(abs(x)/2000; 0)"), "noDeriv");
   assert.equal(odvod("d/dx(0.0001*abs(x); 0)"), "noDeriv");
   assert.equal(odvod("d/dx(1000x+abs(x); 0)"), "noDeriv");
+  // vogal drugje kot pri 0 in ob velikem odmiku (pregled: bližnjica »šum« ga je sprejela)
+  assert.equal(odvod("d/dx(abs(x-1)/2000; 1)"), "noDeriv");
+  assert.equal(odvod("d/dx(abs(x-1)+1000x; 1)"), "noDeriv");
+  assert.equal(odvod("d/dx(abs(x)+10^6; 0)"), "noDeriv");
+  assert.equal(odvod("d/dx(abs(x)/10+10^6; 0)"), "noDeriv");
   assert.equal(odvod("d/dx(x+10^12; 0)"), 1);
   assert.ok(Math.abs(odvod("d/dx(sqrt(x); 10^-10)") - 50000) < 1e-6);
   assert.equal(odvod("f'(0)", { funcs: { f: { param: "x", body: "abs(x)/2000" } } }), "noDeriv");
