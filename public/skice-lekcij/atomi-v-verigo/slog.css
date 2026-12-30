@@ -38,3 +38,5 @@
 .il .atom{fill:var(--accent);stroke:none}.il .vez{stroke:var(--text);fill:none}
 .il .puscica{fill:none;stroke:var(--warm);stroke-width:2}
 .il .to{fill:var(--warm);font-weight:700}
+/* Okvir fokusa ne sme prekriti napisa nad drsnikom. */
+.skica .upr input:focus-visible{outline-offset:-6px}

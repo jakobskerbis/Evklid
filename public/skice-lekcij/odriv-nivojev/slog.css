@@ -45,3 +45,5 @@
 .skica .leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--muted);padding:0 16px}
 .leg span{white-space:nowrap}.leg i{display:inline-block;width:24px;border-top:3px solid var(--accent);vertical-align:middle;margin-right:6px}
 .leg .l2 i{border-top:3px dashed var(--warm)}.leg .l1 i{border-top:2px dotted var(--text)}
+/* Okvir fokusa ne sme prekriti napisa nad drsnikom. */
+.skica .upr input:focus-visible{outline-offset:-6px}

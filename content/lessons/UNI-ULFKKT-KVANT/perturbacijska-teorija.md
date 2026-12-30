@@ -508,7 +508,7 @@ Primerjava ima mejo. Vzmet pri pravih nihalih malo spremeni tudi vsako frekvenco
 
 **Optične ure.** Sevanje sten pri $300\,\mathrm K$ ima povprečno polje približno $830\,\mathrm{V/m}$. Starkov premik urinega prehoda je sorazmeren z razliko polarizabilnosti obeh stanj. Povprečni kvadrat polja raste s četrto potenco temperature. Za popravek ure je zato treba poznati temperaturo sten; če absolutno temperaturo prepolovimo, se premik zmanjša približno $16$-krat.
 
-**Računska kemija.** Izhodišče številnih programov je variacijski izračun z enim samim razporedom elektronov po orbitalah (metoda Hartree-Fock). Korelacijo nato dodajo s perturbacijsko teorijo drugega reda; metoda se imenuje MP2. Njena napoved ni povprečje $\hat H$ v poskusnem stanju, zato ni nujno zgornja meja. Kadar imajo zasedene in prazne orbitale skoraj enako energijo, denimo pri trganju vezi, lahko odpove iz razloga, ki ga poznaš: imenovalci so premajhni.
+**Računska kemija.** Izhodišče številnih programov je variacijski izračun z enim samim razporedom elektronov po orbitalah (metoda Hartree-Fock). Korelacijo nato dodajo s perturbacijsko teorijo drugega reda; metoda se imenuje MP2. Njena napoved ni povprečje $\hat H$ v poskusnem stanju, zato ni nujno zgornja meja. Kadar imajo zasedene in prazne orbitale skoraj enako energijo, lahko odpove iz razloga, ki ga poznaš: imenovalci so premajhni.
 
 **Bližnja infrardeča spektroskopija.** Vlago v žitu, tabletah in zemlji merijo z višjimi toni in kombinacijskimi trakovi nihanj $\mathrm{O{-}H}$. V harmonskem približku in pri linearnem dipolnem momentu bi bili prepovedani; vidimo jih zaradi anharmoničnosti in nelinearnega dipola.
 

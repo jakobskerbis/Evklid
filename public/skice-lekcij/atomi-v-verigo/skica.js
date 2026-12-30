@@ -109,8 +109,8 @@ SKICE.pas = (root) => {
       });
     }
     a += `<path class="pra" d="${pra}"/><path class="niv" d="${zas}"/>`;
-    if (meja) a += `<path class="meja" d="M${L} ${Y(2) - 1.5}H${W - 4}M${L} ${Y(-2) + 1.5}H${W - 4}"/>` + T(L + 6, Y(2) - 8, "meji pasu, razmik 4 |β|", "ob");
-    for (const i of [2, 20, 40, 60]) a += T(X(i) + sir / 2, 270, st(i, 0), "sr mu");
+    if (meja) a += `<path class="meja" d="M${L} ${Y(2) - 1.5}H${W - 4}M${L} ${Y(-2) + 1.5}H${W - 4}"/>` + T(L + 6, Y(2) - 8, izmenicna ? "zunanji meji pasov, razmik 4 |β|" : "meji pasu, razmik 4 |β|", "ob");
+    for (const i of [2, 20, 40, 60]) a += T(X(i) + (0.39 * Wf) / NAJ, 270, st(i, 0), "sr mu");
     a += T(L + Wf / 2, 290, "število atomov", "sr mu");
     // Desno: nivoji izbrane verige v večji širini.
     const e = nivoji(n, izmenicna);
@@ -131,7 +131,7 @@ SKICE.pas = (root) => {
     if (z < e.length) {
       a += T(x, (Y(e[sp]) + Y(e[e.length - 1])) / 2 + 4.5, "prazno", "sr ob");
       const [y1, y2] = [Y(e[z - 1]) - 3, Y(e[z]) + 3];
-      if (y1 - y2 > 20) a += `<path class="puscica" d="M${r1(x)} ${r1(y1)}V${r1(y2)}m-4 6l4 -6l4 6M${r1(x - 4)} ${r1(y1 - 6)}l4 6l4 -6"/>` + T(x + 9, (y1 + y2) / 2 + 4.5, "reža", "to");
+      if (y1 - y2 > 20) a += `<path class="puscica" d="M${r1(x)} ${r1(y1)}V${r1(y2)}m-4 6l4 -6l4 6M${r1(x - 4)} ${r1(y1 - 6)}l4 6l4 -6"/>` + (jeKovina() ? T(x, (y1 + y2) / 2 + 4.5, "razmik", "sr ob") : T(x + 9, (y1 + y2) / 2 + 4.5, "reža", "to")); // v kovini razmik kratke verige ni reža
     }
     return a;
   };
@@ -153,7 +153,7 @@ SKICE.pas = (root) => {
     nivo.innerHTML = p.a + (konec2 ? oznake(p) : "");
     svg.setAttribute("viewBox", `0 0 ${svg.clientWidth || 328} ${H}`);
     svg.setAttribute("aria-label", `Nivoji verige, N = ${n}, razpon ${enot(razpon(p.e), n > 20 ? 3 : 2)}.${konec2 ? ` Zasedenih nivojev je ${p.z}.` : ""}`);
-    m("veriga", d2 && izm ? "povezave izmenično 1,3 β in 0,7 β" : "vse povezave enake β");
+    m("veriga", d2 && izm ? "izmenično 1,3\u00a0β in 0,7\u00a0β" : "vse povezave enake β");
     m("N", st(n, 0));
     m("Nd", st(n, 0));
     m("raz", enot(razpon(p.e), n > 20 ? 3 : 2));
@@ -182,6 +182,7 @@ SKICE.pas = (root) => {
     el.querySelector(".stanje").textContent = z;
     for (const x of el.querySelectorAll("[data-v]")) x.classList.toggle("skrito", !x.dataset.v.split(" ").includes(faza));
     const opazi = f === 2 ? ["polno"] : !izm ? (f === 1 ? ["delno", "pol"] : ["delno"]) : [f === 1 ? "reza" : "obreza"];
+    if (izm) opazi.push("konca"); // konca verige in premik atomov: šele ko je učenec izmenične povezave že napovedal
     for (const o of el.querySelectorAll("[data-o]")) o.classList.toggle("skrito", !opazi.includes(o.dataset.o));
     gumb("dodaj").disabled = !ugib1;
     gumb("napolni").disabled = !ugib2;

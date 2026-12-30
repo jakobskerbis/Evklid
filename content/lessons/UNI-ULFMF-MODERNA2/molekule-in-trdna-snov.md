@@ -5,9 +5,9 @@ avtor: AI
 
 ## Zakaj se tega učimo
 
-V dimniku toplarne merilnik ves čas meri ogljikov monoksid. Skozi dimne pline potuje infrardeča svetloba z valovno dolžino $4{,}67\,\mathrm{\mu m}$, gre skozi okence iz safirja in pade na drobec polprevodnika. Od njega vodijo signal bakrene žice.
+V dimniku toplarne merilnik ves čas meri ogljikov monoksid. Skozi dimne pline potuje infrardeča svetloba z valovno dolžino $4{,}67\,\mathrm{\mu m}$, gre skozi okence iz prozornega kristala in pade na drobec polprevodnika. Od njega vodijo signal bakrene žice.
 
-Zakaj prav $4{,}67\,\mathrm{\mu m}$? Zakaj molekula dušika, ki je je v dimu mnogo več, te svetlobe ne prestreže? Zakaj je safir prozoren, polprevodnik pa jo zazna? In zakaj detektorja ne naredijo kar iz bakra?
+Zakaj prav $4{,}67\,\mathrm{\mu m}$? Zakaj molekula dušika, ki je je v dimu mnogo več, te svetlobe ne prestreže? Zakaj jo okence prepusti, polprevodnik pa zazna? In zakaj detektorja ne naredijo kar iz bakra?
 
 Vsa vprašanja imajo skupen odgovor: katere energije so dovoljene elektronom in jedrom, ko se atomi združijo v molekulo ali v kristal. V Primeru 4 bomo izbrali pravi detektor.
 
@@ -236,7 +236,7 @@ Električno polje elektronu lahko poveča hitrost le, če je tik nad njim prazno
 
 Vrni se k skici in napolni nivoje. Veriga z enim elektronom na atom ima pas zaseden natanko do polovice. Je kovina ali izolator? Odgovori najprej za enake povezave, nato za izmenične. Kaj se spremeni pri $\frac{1}{2}$ elektrona na atom?
 
-Pri enakih povezavah je razmik do praznega nivoja pri dolgi verigi približno obratno sorazmeren z njeno dolžino in gre proti nič: v tem modelu je to kovina. Če sta povezavi izmenično $\beta_1$ in $\beta_2$, se pas razcepi na dva, med njima je reža $2\lvert\beta_1 - \beta_2\rvert$. En elektron na atom zapolni ravno spodnjega in veriga je izolator. Model zanemari odboj med elektroni in premike atomov; v pravi verigi lahko eno ali drugo odpre režo tudi pri na videz kovinski zasedenosti.
+Pri enakih povezavah je razmik do praznega nivoja pri dolgi verigi približno obratno sorazmeren z njeno dolžino in gre proti nič: v tem modelu je to kovina. Če sta povezavi izmenično $\beta_1$ in $\beta_2$, se pas razcepi na dva, med njima je reža $2\lvert\beta_1 - \beta_2\rvert$. En elektron na atom zapolni ravno spodnjega in dolga veriga je izolator. Pri $\frac{1}{2}$ elektrona na atom je spodnji pas zaseden le do polovice, zato je kovina tudi izmenična veriga. Model zanemari odboj med elektroni in premike atomov; v pravi verigi lahko eno ali drugo odpre režo tudi pri na videz kovinski zasedenosti.
 
 | snov | $E_g$ (eV) | meja svetlobe |
 |---|---|---|
@@ -246,7 +246,7 @@ Pri enakih povezavah je razmik do praznega nivoja pri dolgi verigi približno ob
 | $\mathrm{GaAs}$ | $1{,}42$ | $0{,}87\,\mathrm{\mu m}$ |
 | diamant | $5{,}5$ | $0{,}23\,\mathrm{\mu m}$ |
 
-Vrednosti so za sobno temperaturo. Foton lahko elektron dvigne čez režo le, če je $hc/\lambda \ge E_g$. Tretji stolpec je največja taka valovna dolžina. Safir ima režo, večjo od $4\,\mathrm{eV}$, fotoni vidne svetlobe pa imajo največ približno $3{,}2\,\mathrm{eV}$. Čist kristal jo zato prepusti, silicij pa jo absorbira. Fotoni pri $4{,}67\,\mathrm{\mu m}$ so za režo safirja še mnogo prešibki. (Dovolj dolge valove lahko snov absorbira tudi z nihanjem atomov v kristalu, zato okenca niso prozorna pri poljubno veliki valovni dolžini.)
+Vrednosti so za sobno temperaturo. Foton lahko elektron dvigne čez režo le, če je $hc/\lambda \ge E_g$. Tretji stolpec je največja taka valovna dolžina. Safir ima režo, večjo od $4\,\mathrm{eV}$, fotoni vidne svetlobe pa imajo največ približno $3{,}2\,\mathrm{eV}$. Čist kristal jo zato prepusti, silicij pa jo absorbira. Fotoni pri $4{,}67\,\mathrm{\mu m}$ so za tako režo še mnogo prešibki. (Dovolj dolge valove lahko snov absorbira tudi z nihanjem atomov v kristalu, zato okenca niso prozorna pri poljubno veliki valovni dolžini.)
 
 Razlika med polprevodnikom in izolatorjem je v velikosti reže in ni ostra. Pri podobni zgradbi diamant velja za izolator, silicij za polprevodnik.
 

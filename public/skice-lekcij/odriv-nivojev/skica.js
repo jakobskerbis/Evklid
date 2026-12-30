@@ -36,6 +36,7 @@ SKICE.odriv = (root) => {
   let oddano = null; // { D, w, p } zadnje napovedi
   let anim = 0;
   let videno0 = false;
+  const videni = new Set(); // že pokazani pari Δ;w: primerjava s polovičnim w pride šele za obema
 
   const Y = (e) => Y0 - EY * e;
   const stolpec = (W, i) => L + ((W - L - 4) * (i + 0.5)) / 4;
@@ -52,7 +53,7 @@ SKICE.odriv = (root) => {
     const vrednost = (i, d, k = "") => T(x[i], Y(D / 2 + d) - 7, `+${st(d, 2)}`, `sr ob ${k}`) + T(x[i], Y(-D / 2 - d) + 17, `−${st(d, 2)}`, `sr ob ${k}`);
     let a = "";
     for (const e of [-8, -4, 0, 4, 8]) a += `<path class="mr" d="M${L} ${Y(e)}H${W - 4}"/>` + T(L - 6, Y(e) + 4.5, st(e, 0), "de mu");
-    a += T(x[0], 16, "brez motnje", "sr mu") + par(0, 0, "nem");
+    a += T(x[0], 16, "nemoteno", "sr mu") + par(0, 0, "nem");
     if (D >= 2) a += `<path class="os" d="M${r1(x[0])} ${r1(Y(D / 2) + 4)}V${r1(Y(-D / 2) - 4)}m-3.5 -6l3.5 6l3.5 -6M${r1(x[0] - 3.5)} ${r1(Y(D / 2) + 10)}l3.5 -6l3.5 6"/>` + T(x[0] + 8, Y0 + 4.5, "Δ", "k ob");
     a += D ? T(x[0], Y(D / 2) - 7, "E₂", "sr ob") + T(x[0], Y(-D / 2) + 17, "E₁", "sr ob") : T(x[0], Y(0) - 7, "E₁ = E₂", "sr ob");
     const zveza = (d) => [1, -1].map((z) => `<path class="vez" d="M${r1(x[0] + pol)} ${r1(Y((z * D) / 2))}L${r1(x[1] - pol)} ${r1(Y(z * (D / 2 + d)))}"/>`).join("");
@@ -65,7 +66,7 @@ SKICE.odriv = (root) => {
     const q = napoved ? p : veljavna() ? oddano.p : null;
     if (q !== null) a += `<g class="navod">${T(x[3], 16, "napoved", "sr mu")}${par(3, q, "nap")}${napoved ? "" : vrednost(3, q)}</g>`;
     svgN.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svgN.setAttribute("aria-label", `Nivoja brez motnje sta pri ${st(-D / 2, 2)} in ${st(D / 2, 2)} meV.${napoved ? "" : ` Z motnjo sta pri ${st(-D / 2 - s, 2)} in ${st(D / 2 + s, 2)} meV.`}`);
+    svgN.setAttribute("aria-label", `Nivoja brez motnje sta ${D ? `pri ${st(-D / 2, 2)} in ${st(D / 2, 2)}` : "oba pri 0"} meV.${napoved ? "" : ` Z motnjo sta pri ${st(-D / 2 - s, 2)} in ${st(D / 2 + s, 2)} meV.`}`);
     g("nivoja").innerHTML = a;
     // Ročaj ostane isti element: menja se le lega, sicer bi se poteg s prstom prekinil.
     rocaj.setAttribute("transform", `translate(${r1(x[3])} ${r1(Y(D / 2 + p))})`);
@@ -154,7 +155,7 @@ SKICE.odriv = (root) => {
     for (const b of el.querySelectorAll("[data-p]")) b.setAttribute("aria-pressed", String(b.dataset.p === `${D};${cilj}`));
     const vrsta = !D ? "enaka" : cilj > D / 2 ? "velika" : "mala";
     el.querySelector(".opazi").classList.toggle("vidno", !napoved && konec() && w > 0);
-    for (const o of el.querySelectorAll("[data-o]")) o.classList.toggle("vidno", o.dataset.o === vrsta);
+    for (const o of el.querySelectorAll("[data-o]")) o.classList.toggle("vidno", o.dataset.o === vrsta || (o.dataset.o === "pol" && cilj <= D / 4 && videni.has(`${D};${round(cilj * 20) / 10}`)));
   };
   const vse = () => {
     slika();
@@ -169,6 +170,7 @@ SKICE.odriv = (root) => {
     ustavi();
     w = cilj;
     if (!D) videno0 = true;
+    videni.add(`${D};${cilj}`);
     vse();
   };
   const teci = () => {
