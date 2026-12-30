@@ -25,3 +25,10 @@ try {
 // Ko so zasloni preneseni (ali najpozneje po 6 s): app.js šele takrat začne prenose v ozadju (paket nalog brez povezave,
 // oznaka AI, glasovni vnos), da si na počasni povezavi ne delijo pasovne širine z zasloni za prvi klik.
 export const vnaprejGotovo = Promise.race([prenos, new Promise((ok) => setTimeout(ok, 6000))]).then(() => {});
+// Slike 3D ikon (globina.css) za delo brez povezave: service worker jih shrani zadnje, za moduli. Brez njih bi bile
+// ploščice zaslonov, ki jih učenec še ni odprl, brez povezave prazne. Drugi slogi in lahki način jih ne uporabljajo.
+export const ikone3d = (doc = document) => {
+  if (doc.documentElement.matches('[data-style="igriv"], [data-era], .lite')) return [];
+  const list = [...doc.styleSheets].find((s) => /\/globina\.css/.test(s.href || ""));
+  return [...(list?.cssRules || [])].map((r) => /url\("?([^")]+)/.exec(r.style?.getPropertyValue("--i3d") || "")?.[1]).filter(Boolean).map((u) => new URL(u, list.href).href);
+};

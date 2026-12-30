@@ -3,7 +3,7 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 162 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:56 UTC, odtis virov `22a7fa976e`.
+> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje (25)
@@ -112,10 +112,11 @@ Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavlje
 | [ADR-000007](../odlocitve/ADR-000007.md) Lekcije se po obliki ne ponavljajo | VELJAVNO | PRAVILO DELA |  | `docs/kakovost.md`, `scripts/vsebina/lesson-brief.js` |
 | [ADR-000004](../odlocitve/ADR-000004.md) Lekcije pišeta in pregledujeta samo Opus ali Fable | VELJAVNO | PRAVILO DELA |  | `docs/token-rules.md`, `scripts/vsebina/lesson-brief.js` |
 
-## Videz in uporaba (14)
+## Videz in uporaba (15)
 
 | Odločitev | Stanje | Izvedba | PR in napake | Kje v kodi in dokumentih |
 |---|---|---|---|---|
+| [ADR-000163](../odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami | VELJAVNO | PR ODPRT | [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) |  |
 | [ADR-000139](../odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta | VELJAVNO | PRAVILO DELA |  |  |
 | [ADR-000138](../odlocitve/ADR-000138.md) Nova navigacijska ureditev s petimi mesti | ZAVRNJENO | PRAVILO DELA |  |  |
 | [ADR-000137](../odlocitve/ADR-000137.md) Nov videz »Elementi« | ZAVRNJENO | PRAVILO DELA | [#1658](https://github.com/jakobskerbis/Evklid/pull/1658) |  |

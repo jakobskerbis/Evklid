@@ -14,7 +14,7 @@ Vse barve so spremenljivke v `public/style.css` (`:root`, temni način pod njim)
 | `--surface`, `--surface-2`, `--bg` | kartica; sivo-modra podlaga (tirnica, hover); ozadje strani |
 | `--text`, `--muted`, `--border` | besedilo; drugotno besedilo; robovi |
 | `--ok`, `--danger`, `--gold` | pravilno; napaka; XP in ponavljanje |
-| `--radius` (Čist 14px), `--radius-sm` (10px) | kartice in seznami; gumbi, polja, možnosti |
+| `--radius` (Čist 20px), `--radius-sm` (14px) | kartice in seznami; gumbi, polja, možnosti |
 | `--press` (Čist 0, Igriv 3px) | globina »pritisnjenih« gumbov (spodnja senca); senc ne piši na roke, uporabi `0 var(--press) 0 …` |
 | `--warm` | odštevanje do cilja, niz dni |
 | `--font` | pisava sloga (ne piši imena pisave neposredno) |
@@ -25,7 +25,7 @@ Trije slogi iz osnutka »Evklid UI« (2026-10-29) in zgodovinski slogi (Antični
 
 | Slog | Pisava | Oblike | Barve |
 |---|---|---|---|
-| **Čist** (privzeti) | Instrument Sans | robovi 14/10 px, brez senc pod gumbi, ravne kartice | ozadje #F6F7F9, okna bela, poudarek #2353D1; temni način #0D1117 / #6E9BFF |
+| **Čist** (privzeti) | Instrument Sans | robovi 20/14 px, videz »Globina« (spodaj): mehke sence, gumbi s prelivom, 3D ikone | ozadje #E9EEF8, okna bela, poudarek #2353D1; temni način #0D1117 / #6E9BFF |
 | **Igriv** | Nunito | robovi 22/14 px, pritisnjeni gumbi (`--press: 3px`) | toplo ozadje #FFF6EA, vijolični poudarek #6A3BD6 |
 | **Antični** | besedilo Instrument Sans, glavni naslovi (h1, naslovi sklopov, ime ob logotipu) EB Garamond | robovi 16/11 px; preliv logotipa in kartice Današnji trening ostane v odtenku terakote; meander; motivi: stebra, amfora, sova, lovor, konstrukcija, valj in krogla, Pitagorov izrek | topel marmor #F5F0E8, okna #FFFCF7, terakota #973F1C (temnejša, da je dovolj kontrastna tudi na motivih); temni način kot črnofiguralna keramika #16110D / #211A14, poudarek #E08A52 |
 | **Renesansa** | naslovi EB Garamond | prepleten pas; motivi: sestilo, armilarna sfera, Vitruvij, zlata spirala, kodeks s peresom, perspektiva, daljnogled, polieder | pergament #F3EAD8, okna #FFFAF0, karminasto rdeča #9B2335, pas v starem zlatu; temno #19130C / #241B12, poudarek #EC8F8A |
@@ -46,6 +46,18 @@ Lastne barve: uporabnik v Nastavitve → Videz izbere poudarek in barve ozadja, 
 - meniji (`.topbar`, `.tabbar`, `.sidebar`, `.dd-list`; v zgodovinskih slogih še okenca `.quick-pop`, `.profile-pop`, `.usage-pop`) imajo lahko svojo barvo; znotraj njih `--surface`, `--text` … že pomenijo barve menija.
 
 Pisava je spremenljivka `--font` (po slogu), naslovi v zgodovinskih slogih `--font-head` (pisava sloga iz `ERAS`, nato Georgia in serif: za pisave, ki jih pisava sloga nima, npr. japonščino, brskalnik vzame sistemsko; v lahkem načinu Georgia). Naslovi so debeli (700, v slogu Igriv 800), gumbi 700–800.
+
+## Globina (videz sloga Čist, j 30. 12. 2026)
+
+j je na kartici izbral »C: Globina (3D ikone)«. Pravila so v `public/globina.css`, barve in robovi v `style.css` (`:root`).
+
+- Velja samo za slog Čist. Igriv in zgodovinski slogi imajo svojo podobo; javne strani brez `theme.js` dobijo Čist.
+- **Kartica, gumb, Današnji trening**: `style.css` in `ui.css` bereta spremenljivke z rezervo (`--kartica-rob`, `--kartica-senca`, `--gumb-preliv`, `--gumb-senca`, `--hero-preliv`), `globina.css` jih samo nastavi. Kartica ali gumb s svojo barvo (opozorilo, zgled, igra) zato ostane, kot je. Nova kartica: `.card`, brez lastne sence.
+- **Gumb**: preliv je prosojna plast čez `--accent`, ki se oddalji od barve napisa, zato je kontrast vsaj tak kot na samem poudarku. Pri lastnih barvah (`data-lastne`, nastavi `theme.js`) je gumb brez preliva: napis je lahko temen v svetlem načinu ali bel v temnem, izračunan kontrast pa velja za polno barvo.
+- **Vnosna polja** so svetlejša od strani (`--polje`), da niso videti izklopljena.
+- **3D ikone**: vsaka ikona na ploščici (`.ic`, `.hero-icon`, `.land-ic`, `.stat-ic`, `.fb-card-ic`, `.pn-notice-ic`, `.session-icon`) je slika `public/ikone-3d/<ime>.webp` kot ozadje iste `<svg>` ikone. HTML, napisi in značke ostanejo enaki. V gumbih, zavihkih in okroglih ali majhnih znakih obvestil (`.lc-ic`, `.fb-thanks-ic`, `.is-ic`, `.povabi-ic`) ostanejo črtne ikone, v lahkem načinu povsod. Ime brez slike pokaže črtno ikono. Za delo brez povezave slike shrani service worker (`ikone3d` v `public/zasloni-vnaprej.js`).
+- **Nova ikona na ploščici**: model v `scripts/slike/ikone-3d-modeli.js`, `node scripts/slike/ikone-3d.cjs <ime>`, vrstica v `globina.css`; `test/vmesnik/ikone-3d.test.js` javi, če slika manjka. En predmet, ista paleta (modra, bela, zlata, zelena, rdeča), brez besedila.
+- Mobilna aplikacija ima iste barve in robove (`mobile/src/lib/theme.ts`), 3D ikon in prelivov še ne (področje je zamrznjeno).
 
 ## Pridih stare Grčije (vsi slogi)
 

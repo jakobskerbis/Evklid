@@ -3,17 +3,17 @@
 :root {
   --rob-strani: clamp(16px, 2.5vw, 40px); /* rob vsebine ob straneh pogleda, brez praznega pasu (j 2026-11-04) */
   /* Slog Čist (privzeti, docs/oblikovanje.md); Igriv je v ui.css (»Slogi«) in theme.js. */
-  --bg: #f6f7f9;
+  --bg: #e9eef8;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --text: #141821;
-  --muted: #566070;
-  --border: #e1e5eb;
+  --surface-2: #eef2fa;
+  --text: #121a30;
+  --muted: #4f5a75;
+  --border: #dce4f2;
   --accent: #2353d1;
   --fx-tone-1: #a1520d; --fx-tone-2: #aa0e76; --fx-tone-3: #0a7b39;
   --accent-2: #4a74e0;
   --accent-grad: #3d6fe8;
-  --accent-soft: #e8eefc;
+  --accent-soft: #e3ebff;
   --accent-text: #ffffff;
   --hero-a: #2353d1;  /* podlaga pod belim besedilom (kartica Današnji trening, logotip) */
   --hero-b: #3563dc;
@@ -26,11 +26,11 @@
   --danger: #c8323a; /* 4,6 : 1 na --danger-bg (WCAG 1.4.3) */
   --danger-bg: #fdecec;
   --warm: #b0500a;   /* niz dni, odštevanje do cilja */
-  --radius: 14px;
-  --radius-sm: 10px;
+  --radius: 20px;
+  --radius-sm: 14px;
   --press: 0px;      /* globina »pritisnjenih« gumbov (Igriv: 3px) */
-  --shadow: 0 1px 2px rgba(20, 24, 33, 0.06);
-  --shadow-lg: 0 10px 30px rgba(20, 24, 33, 0.14);
+  --shadow: 0 1px 2px rgba(30, 52, 110, 0.08), 0 4px 10px -4px rgba(30, 52, 110, 0.16);
+  --shadow-lg: 0 14px 40px rgba(30, 52, 110, 0.22);
   --font: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
@@ -139,9 +139,9 @@ button.primary, button.secondary, button.ghost, button.danger, .modes button, .t
 }
 button.primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--accent); color: var(--accent-text); border: 0; border-radius: var(--radius-sm);
+  background: var(--gumb-preliv, none) var(--accent); color: var(--accent-text); border: 0; border-radius: var(--radius-sm);
   padding: 10px 18px; min-height: 44px; font-weight: 800;
-  box-shadow: 0 var(--press) 0 color-mix(in srgb, var(--accent) 65%, #000);
+  box-shadow: var(--gumb-senca, 0 var(--press) 0 color-mix(in srgb, var(--accent) 65%, #000));
   transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
 }
 button.primary:hover:not(:disabled) { filter: brightness(1.06); }
@@ -347,7 +347,7 @@ body.onboarding .test-notice .tn-report, body.auth-mode .test-notice .tn-report 
 /* Pogled čez vso širino okna (j 2026-11-04: ob straneh ne sme biti praznega prostora): rob 16 px na telefonu, do 40 px
    na širokem zaslonu; kartice se na širšem zaslonu razvrstijo v stolpce (ui.css → »Brez praznih robov«). */
 .narrow { width: 100%; margin: 0 auto; padding: 24px var(--rob-strani) 48px; overflow-y: auto; overscroll-behavior: contain; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card { background: var(--surface); border: 1px solid var(--kartica-rob, var(--border)); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--kartica-senca, var(--shadow)); }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 0.92rem; }
 .form input, .form select, input[type="date"], .inline input, .fc-form textarea {
@@ -686,7 +686,7 @@ button.mic-btn.rec { color: var(--danger); background: color-mix(in srgb, var(--
 .field-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .path-note { font-size: .9rem; margin: -8px 0 16px; }
 .card.xp-card { padding: 0; overflow: hidden; }
-.hero { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 20px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; }
+.hero { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 20px; background: var(--hero-preliv, linear-gradient(135deg, var(--hero-a), var(--hero-b))); color: #fff; }
 .hero h2 { margin: 0; font-size: 1.25rem; }
 .hero p { margin: 2px 0 0; color: rgb(255 255 255 / 0.92); font-weight: 600; } /* barva namesto opacity: axe sicer zgreši podlago (preliv) */
 .hero-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, 0.18); }

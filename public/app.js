@@ -1,5 +1,5 @@
 // Evklid – odjemalec (brez ogrodja).
-import { vnaprejGotovo } from "./zasloni-vnaprej.js"; // prvi: začne prenos zaslonov, ko so moduli preneseni (pred izvajanjem ostalih)
+import { ikone3d, vnaprejGotovo } from "./zasloni-vnaprej.js"; // prvi: začne prenos zaslonov, ko so moduli preneseni (pred izvajanjem ostalih)
 import { fetchThroughRestart as fetchRetry } from "./restart-retry.js";
 import { jsonAliNic } from "./odgovor.js";
 import { icon, hydrateIcons } from "./icons.js";
@@ -411,7 +411,7 @@ const zasloniPozneje = () => {
       .reduce((p, x) => p.then(poPosiljanju).then(() => prednost).then(() => x.load().catch(() => null)), Promise.resolve())
       // Za delo brez povezave: service worker shrani tudi te module (ob prvem obisku je seznam »precache« že poslan).
       .then(() => navigator.serviceWorker?.ready)
-      .then((reg) => reg?.active && predpomni(reg.active, performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\.js(\?|$)/.test(u))))
+      .then((reg) => reg?.active && predpomni(reg.active, performance.getEntriesByType("resource").map((e) => e.name).filter((u) => /\.js(\?|$)/.test(u)).concat(ikone3d())))
       .catch(() => null),
   ));
 };

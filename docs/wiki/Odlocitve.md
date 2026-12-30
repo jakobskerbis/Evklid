@@ -9,12 +9,12 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika **162** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
-> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **134**, NADOMEŠČENO: **21**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
+> - Kronika **163** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - ČAKA NA ODOBRITEV: **4**, VELJAVNO: **135**, NADOMEŠČENO: **21**, ZAVRNJENO: **2**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **2** (manjše je boljše, cilj 0).
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 162 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:56 UTC, odtis virov `22a7fa976e`.
+> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan
@@ -27,6 +27,7 @@ tags: [wiki/zgodovina]
 
 | Datum | Odločitev | Stanje |
 |---|---|---|
+| 30. 12. 2026 | [ADR-000163](odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami | VELJAVNO |
 | 30. 12. 2026 | [ADR-000162](odlocitve/ADR-000162.md) Popraviti šest najslabših testov in zastoje pri namestitvi brskalnikov v CI | VELJAVNO |
 | 30. 12. 2026 | [ADR-000161](odlocitve/ADR-000161.md) Najdbo P0 ali P1 zapre neodvisen pregledovalec, ne ChatGPT | VELJAVNO |
 | 30. 12. 2026 | [ADR-000155](odlocitve/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice | VELJAVNO |

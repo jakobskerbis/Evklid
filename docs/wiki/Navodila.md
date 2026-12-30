@@ -9,13 +9,13 @@ tags: [wiki/zacetek]
 [Domov](Domov.md) › Začetek
 
 > [!summary] Na kratko
-> - **122** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
+> - **123** navodil, ki **veljajo zdaj**, po temah, z datumom in povezavo na odločitev (zakaj, kdo je potrdil, dokaz).
 > - Zamenjana navodila so na dnu pod »Ne velja več«; pri vsakem piše, s čim so zamenjana.
 > - Kjer odločitev vsebuje tudi **razlago koordinatorja**, je ta napisana ločeno in ni beseda j.
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 162 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 06:56 UTC, odtis virov `22a7fa976e`.
+> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -111,7 +111,8 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
-| Sedanji videz in sedanja navigacija ostaneta *Razlaga koordinatorja (ne beseda j):* zavrnjenih predlogov (»Elementi«, pet mest) niti ne predlagajo znova brez prošnje j | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
+| Nova ikona na ploščici (.ic) potrebuje 3D sliko (docs/oblikovanje.md »Globina«); kartice in gumbi brez lastnih senc. | 30. 12. 2026 | [ADR-000163](odlocitve/ADR-000163.md) |
+| Sedanja navigacija ostane; videz sloga Čist je »Globina« (ADR-000163) *Razlaga koordinatorja (ne beseda j):* zavrnjenih predlogov (»Elementi«, pet mest) niti ne predlagajo znova brez prošnje j | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
 | Ležeč iPad in večji zasloni na dotik imajo postavitev računalnika | 10. 12. 2026 | [ADR-000113](odlocitve/ADR-000113.md) |
 | Kalkulator kaže ničle periodičnih funkcij s π (ne v stopinjah), označi radiane, računa z enotami in ima iskanje po formulah in orodjih, urejenih po predmetih | 28. 11. 2026 | [ADR-000082](odlocitve/ADR-000082.md) |
 | Vsak klik odpre takoj, razen kjer to ni mogoče | 15. 11. 2026 | [ADR-000040](odlocitve/ADR-000040.md), [B32](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |

@@ -561,11 +561,11 @@ export function createApp(store, opts = {}) {
       return next(e);
     }
   });
-  // Ikone vej drevesa 3D sveta in sličice modelov (slike, ki se spremenijo le z novim izrisom): brskalnik jih dan
+  // Ikone vej drevesa 3D sveta, sličice modelov in 3D ikone vmesnika (slike, ki se spremenijo le z novim izrisom): brskalnik jih dan
   // vzame iz svojega predpomnilnika brez vprašanja strežniku, nato še teden prikaže staro in v ozadju preveri novo.
   // Prej max-age=0: po vsaki objavi (service worker zavrže kopije stare različice) je vsaka ikona čakala na
   // strežnik, zato so bile ikone vidne šele po sekundi ali dveh (j, 15. 11. 2026: »vse se ob kliku odpre takoj«).
-  app.use(["/3d/ikone-drevo/", "/3d/slicice/"], (req, res, next) => {
+  app.use(["/3d/ikone-drevo/", "/3d/slicice/", "/ikone-3d/"], (req, res, next) => {
     if (/\.webp$/i.test(req.path)) res.set("Cache-Control", SLIKE_3D_CACHE);
     next();
   });
