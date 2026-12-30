@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: lab-fototri
-commit: e9b046ecb821
+veja: lab-388
+commit: "97f4e78dfd4f"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T11:00Z
+posodobljeno: 2026-12-30T20:18Z
 prebral: 2026-12-30T20:05Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T20:05Z
 
 ## Zdaj
 
-oba PR združena, čakata na nočno objavo 3–5 h
+AUDIT-388 popravljen, PR odprt, CI teče
 
 ## Naslednji korak
 
-31. 12. po 5. uri preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho
+združi ob zelenem CI in pošlji SHA niti ChatGPT-revizije; 31. 12. 5:20 preveri #1677 in #1669 v živo
 
 ## Neizvedeno in znane napake
 
@@ -30,6 +30,7 @@ oba PR združena, čakata na nočno objavo 3–5 h
 
 ## Odobritve
 
+- 2026-12-30 20:18Z: j 30. 12. 20:04 UTC, kartica »Popravi vseh osem« (AUDIT-388, združitev brez nove kartice ob zelenem CI)
 - 2026-12-30 10:37Z: j 30. 12. 10:36 UTC, kartici: »Združi, ko so preizkusi zeleni« za #1677 in za #1669
 - 2026-12-30 07:41Z: j 30. 12. 07:40 UTC, kartici #1677 in #1669: Najprej še en krog (ne združi)
 
