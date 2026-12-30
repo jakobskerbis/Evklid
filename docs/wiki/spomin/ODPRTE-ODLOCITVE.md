@@ -1,14 +1,13 @@
 # Odprte odločitve
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 09:56 UTC.
+> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:37 UTC.
 
 ## Iz delovnih zapisov
 
+- [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
 - [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
-- [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
-- [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md): 2026-12-30 07:40Z: kartica: združitev #1706
 
 ## Predlogi v registru (niso odobreni)

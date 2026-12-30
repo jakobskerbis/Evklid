@@ -3,6 +3,14 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:37 UTC.
 
+## Izboljšaj 3D modele laboratorija in atlasa
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
+- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
+- **Naslednji korak:** združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
+- **Veja:** `atlas-tkiva` na `3d1cdd0abc92`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI ni tekel), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
+
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
@@ -17,14 +25,6 @@
 - **Naslednji korak:** 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
 - **Veja:** `(ločen HEAD)` na `943f8fd05ef2`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026), [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
-
-## Izboljšaj 3D modele laboratorija in atlasa
-
-- **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
-- **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
-- **Naslednji korak:** odgovor j na kartici; združi šele na njegovo izbiro »Združi«
-- **Veja:** `atlas-tkiva` na `3b2c7a06f850`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
-- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
