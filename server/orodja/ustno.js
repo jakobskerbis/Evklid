@@ -825,7 +825,7 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
 // iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
 const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
 // Dvopičje je razmerje le tesno ali s presledkoma na obeh straneh in ne za oznako (»x1: 3«, »m1:3 kg« sta rezultata).
-const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?<!(?:[Nn]alog|[Pp]rimer|[Vv]aj|[Tt]očk|[Vv]prašanj)[a-z]{0,3}\s\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
 const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{1,3}(?:\^[23])?)?)?`;
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
@@ -835,35 +835,40 @@ function spokenNumbers(s) {
   const out = [];
   for (const m of s.matchAll(EXPRESSION)) {
     spans.push([m.index, m.index + m[0].length]);
-    out.push(m[0].trim());
+    // »12/4 = 5«: račun, ki mu sledi njegov izid, je vmesni korak; šteje izid.
+    if (/^\s*=\s*[-−√\d]/.test(s.slice(m.index + m[0].length))) continue;
+    out.push({ text: m[0].trim(), at: m.index });
   }
   for (const m of s.matchAll(SINGLE)) {
     if (spans.some(([a, b]) => m.index >= a && m.index < b)) continue;
     // »x^2«, »x/2«: števka za potenco ali ulomkovo črto tudi brez števila pred njo ni rezultat.
     if (/(?:[\^/√]|\\sqrt)\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
-    out.push(m[0].trim());
+    out.push({ text: m[0].trim(), at: m.index });
   }
-  return out;
+  const last = Math.max(...out.map((n) => n.at));
+  return out.map((n) => ({ text: n.text, final: n.at === last }));
 }
 
 // Rezultat računske naloge (pregled A2): polje z rezultatom in vsa števila v prepisu; šteje najboljše ujemanje
 // (»Tok je 0,25 A, ker je napetost 3 V« je pravilno). »Napačno« od kode pred prikazom pregleda Sonnet.
 export function resultStatus(answerSpec, resultText, transcript) {
   const tries = [];
-  if (String(resultText || "").trim()) tries.push(String(resultText).trim());
+  if (String(resultText || "").trim()) tries.push({ text: String(resultText).trim(), final: true });
+  const typed = tries.length > 0;
   const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`);
-  tries.push(...spokenNumbers(s));
+  // Neizračunan izraz (»teče 1/2 A«) je »delno« le kot končni odgovor, ne kot korak pred napačnim izidom.
+  tries.push(...spokenNumbers(s).map((n) => ({ text: n.text, final: n.final && !typed })));
   if (!tries.length) return { status: "manjka", quote: "" };
   const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
   let best = { status: "manjka", quote: "" };
-  for (const t of tries.slice(0, 40)) {
+  for (const { text: t, final } of tries.slice(0, 40)) {
     let r;
     try {
       r = checkAnswer(answerSpec, t);
     } catch {
       continue;
     }
-    const st = r.kind === "correct" ? "povedal" : r.kind === "unit" || r.kind === "rounding" || r.kind === "simplify" || r.code === "chk.quotient" || r.code === "chk.calcFully" ? "delno" : r.kind === "format" ? "manjka" : "napacno";
+    const st = r.kind === "correct" ? "povedal" : r.kind === "unit" || r.kind === "rounding" || r.kind === "simplify" || (final && (r.code === "chk.quotient" || r.code === "chk.calcFully")) ? "delno" : r.kind === "format" ? "manjka" : "napacno";
     if (RANK_R[st] > RANK_R[best.status]) best = { status: st, quote: t };
     if (st === "povedal") break;
   }

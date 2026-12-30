@@ -223,7 +223,7 @@ function multiplier(unit) {
 // Ali enota ob polju ali vprašanje že šteje v teh enotah (»Koliko milijonov …?«, »… v tisočih«): potem »2 milijona«
 // pomeni tudi 2. Beseda drugje v besedilu (»Mesto ima 10 tisoč prebivalcev«) tega ne pove.
 const countsIn = (c, f) =>
-  multiplier(plainQ(c.unit).trim())?.f === f || (!c.unit && [...plainQ(c.q).matchAll(/(?:^|[^\p{L}])(?:koliko(?:\s+je)?(?:\s+to)?|v)\s+(\p{L}+)/giu)].some((m) => multiplier(m[1])?.f === f));
+  multiplier(plainQ(c.unit).trim())?.f === f || (!c.unit && [...plainQ(c.q).matchAll(/(?:^|[^\p{L}])(?:koliko(?:\s+je)?(?:\s+to)?(?:\s+v)?(?:\s+celih)?|število|v)\s+(\p{L}+)/giu)].some((m) => multiplier(m[1])?.f === f));
 
 /** @typedef {{ ok: boolean, wrong: number, empty?: boolean, remark?: "decimal" | "percent" | "fraction" | "unit" | "convert", note?: "pct", typed?: string, is?: string }} NumberResult */
 

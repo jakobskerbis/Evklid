@@ -30,8 +30,12 @@ test("AUDIT-353: razmerje, koren in potenca z dvignjenimi števkami; ulomek s pr
   assert.equal(status(num(0.5), "-\\frac{1}{2}"), "napacno", "minus pred ulomkom ostane");
   assert.equal(status(num(-0.5), "-\\frac{1}{2}"), "delno");
   for (const t of ["√9 = 3", "9:3 = 3", "rezultat: 3", "ker je 3² = 9, dobim 3"]) assert.equal(status(num(3), t), "povedal", t);
+  // Pravilen račun pred napačnim izidom ne da točke (tudi kadar je napačen izid v polju).
+  for (const [v, t] of [[3, "12/4 = 5"], [3, "12:4 = 5"], [25, "5² = 10"], [8, "2^3 = 6"], [300, "3·10² = 30"], [3, "12/4, torej 5"]]) assert.equal(status(num(v), t), "napacno", t);
+  assert.equal(resultStatus(num(3), "5", "dobim 12/4").status, "napacno");
+  assert.equal(resultStatus(num(3), "12/4", "").status, "delno");
   // Dvopičje za oznako ni razmerje.
-  for (const [t, e] of [["F2: 3 N", "N"], ["x1: 3"], ["x1: 3, x2: 5"], ["naloga 1: 3"], ["hitrost v1: 3 m/s", "m/s"], ["m1:3 kg", "kg"], ["ρ1:3 kg", "kg"]]) assert.equal(status(num(3, e), t), "povedal", t);
+  for (const [t, e] of [["F2: 3 N", "N"], ["x1: 3"], ["x1: 3, x2: 5"], ["naloga 1: 3"], ["naloga 1 : 3"], ["primer 1:3"], ["hitrost v1: 3 m/s", "m/s"], ["m1:3 kg", "kg"], ["ρ1:3 kg", "kg"]]) assert.equal(status(num(3, e), t), "povedal", t);
   assert.equal(status(num(3, "m²"), "ploščina je 3 m²"), "povedal");
   assert.equal(status(num(3, "m²"), "ploščina je 3 m^2"), "povedal");
   assert.equal(status(num(9.8, "m/s²"), "9,8 m/s^2"), "povedal");
