@@ -3,11 +3,11 @@ nit: Vzpostavi revizijski PR za ChatGPT
 stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
-veja: claude/project-thread-onj59l-n539-ostanki
-commit: "15c7f3bb9248"
+veja: (ločen HEAD)
+commit: d40017a4e1f9
 pr: ["1697", "1696", "1701", "1708"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:25Z
+posodobljeno: 2026-12-30T07:56Z
 prebral: 2026-12-30T07:40Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,11 +18,11 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-31 najdb iz kartice j »Popravi resni in srednje« (30. 12.): moji popravki in obe resni napaki (337, 338) so v main; #1708 (ostanek AUDIT-360) čaka zelen CI
+Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno objavo
 
 ## Naslednji korak
 
-Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
+31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
 
 ## Čaka j
 
@@ -35,6 +35,7 @@ Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in z
 
 ## Opravljeno
 
+- 2026-12-30 07:56Z: Združeno: #1708 (ostanek 360), #1709 (340–349, 351, kalkulator)
 - 2026-12-30 07:25Z: Ostanki po ponovnem pregledu ChatGPT ponovljeni: 360 v #1708, 326 v #1710 (skener), 323 pri kalkulatorju v ločenem PR, 275 zapisan kot skrajni rob
 - 2026-12-30 07:25Z: Zapora združitev odstranjena, vrstni red zapisan na plošči
 - 2026-12-30 07:25Z: Združeno 30. 12.: #1697 (357, 359, 360, 362, 363, 373), #1696 (249, 352, 365, 366), #1701 (353–356, 358, 361, 364); drugi niti: #1695 (326, 328, 337, 339, 350), #1704 (274, 327, 338)
@@ -45,4 +46,4 @@ Združi #1708 ob zelenem CI; 31. 12. zjutraj preveri popravke na evklid.app in z
 
 ## Neshranjene spremembe
 
-Delovna mapa je čista.
+Delovna mapa je čista. Veja nima oddaljene veje: commiti so samo lokalni.
