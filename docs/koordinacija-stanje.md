@@ -28,6 +28,10 @@ kartice, vir), vsaka nit obeh profilov pa ta razdelek prebere pred delom (ploš�
 se ne prepisujejo sem: dela jih nit, ki jih je dobila, da se ne delajo dvakrat. Ko navodilo pride v stalni del
 (`docs/koordinacija.md`, `CLAUDE.md`, wiki), vrstica tu ostane s povezavo na PR.
 
+**Za lastnika [#1689](https://github.com/jakobskerbis/Evklid/pull/1689)** (veja `claude/poenotena-pravila`, najbrž profil B):
+pred združitvijo PR uskladi z `main` in z #1698. Spreminjata iste datoteke (`CLAUDE.md`, `docs/koordinacija.md`,
+`kako-odloca-j`, wiki), opis #1689 pa še pravi »vsaka združitev na kartici j, razen B1a«, kar od 30. 12. ne velja.
+
 | Od | Navodilo | Vir |
 |---|---|---|
 | 30. 12. 2026 | **Projektni spomin.** Koordinator B po naročilu j trajno vzdržuje pregled stanja, odločitev in odprtega dela, da se delo lahko nadaljuje tudi po izgubi pogovora. Druge niti v svoj razdelek živega dela sproti vpišejo odločitve j, prevzeme in končano delo; ob zamenjavi koordinatorja se sem vpiše, kdo je prevzel in kaj je odprto. Pristojnosti, lastništvo in pravila odobritev se ne spremenijo. | j v koordinacijski niti B; obvestilo potrjeno »Dodaj obvestilo« |
