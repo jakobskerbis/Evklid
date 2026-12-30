@@ -72,7 +72,9 @@ test("AUDIT-184: vmesni koraki, poskusi in besedilo naloge ne razveljavijo", () 
   assert.equal(sodi(["Izračunaj 1/2 - 1/4.", "2/4 - 1/4 = 2/4"], "Ne.", "1/4"), "pravilno");
   // drugi pregled: ±, puščice, diskriminanta, oznake korakov, preizkus, opravičilo, napačen sklep, istovetnost
   for (const vmes of ["x = (5 ± 1)/2", "$x = \\frac{5 \\pm 1}{2}$", "x = 5/2 ± 1/2", "x = (5 ± 1) : 2", "D = 1 > 0, torej dve rešitvi", "D je pozitivna", "x = 6/2 = 3, x = 4/2 = 2", "x1 + x2 = 5, x1·x2 = 6", "ups, x = 3", "(x - 2)(x - 3)", "x² − 5x + 6 = (x − 2)(x − 3)"]) assert.equal(sodi([T, vmes], "Kaj dobiš?", "x = 2, x = 5"), "napačno", vmes);
-  for (const vmes of ["2x = 6 -> x = 3", "2x = 6 => x = 3", "korak 1: 2x = 6", "pomnožim z 2: 4x + 2 = 14", "x = 3 (preizkus: 2·3+1 = 7)", "Oprostite, 2x = 6", "mislil sem, da je 2x = 6", "2x = 6, torej x = 12", "x = 1/0.5"]) assert.equal(sodi([L, vmes], "Kaj dobiš?", "x = 5"), "napačno", vmes);
+  for (const vmes of ["2x = 6 -> x = 3", "2x = 6 => x = 3", "korak 1: 2x = 6", "pomnožim z 2: 4x + 2 = 14", "x = 3 (preizkus: 2·3+1 = 7)", "Oprostite, 2x = 6", "mislil sem, da je 2x = 6", "2x = 6, torej x = 12"]) assert.equal(sodi([L, vmes], "Kaj dobiš?", "x = 5"), "napačno", vmes);
+  // »x = 1/0.5« je zdaj x = 2 kot »x = 4/2« (prej (1/0).5, AUDIT-337): koda ne sodi, a nikoli ne potrdi x = 5
+  for (const vmes of ["x = 1/0.5", "x = 4/2"]) assert.notEqual(sodi([L, vmes], "Kaj dobiš?", "x = 5"), "pravilno", vmes);
   // tretji pregled: oznaka operacije, besede brez pogoja, preizkus z vstavljanjem
   for (const vmes of ["2x = 6 / :2", "2x = 6 /:2", "2x = 6 (:2)", "2x + 1 = 7 | -1", "x = 3, ker je 3 pozitivno", "dobim negativno število", "namesto x vstavim 3"]) assert.equal(sodi([L, vmes], "Kaj dobiš?", "x = 5"), "napačno", vmes);
   for (const vmes of ["D je večja od 0", "obe rešitvi sta pozitivni", "√D = 1"]) assert.equal(sodi([T, vmes], "Kaj dobiš?", "x = 2, x = 5"), "napačno", vmes);
