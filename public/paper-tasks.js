@@ -114,13 +114,34 @@ export function splitTasks(pages) {
   return tasks;
 }
 
-// Besedilo v ročno označenem okviru (enote PDF, y od zgoraj): vrstice, katerih sredina je v okviru.
+// Del vodoravnega elementa v okviru: element, ki sega čez rob okvira, razrežemo na besede (lega po deležu znakov) in
+// obdržimo tiste s sredino v okviru.
+function clipItem(it, x0, x1) {
+  const x = it.transform[4];
+  const w = it.width || 0;
+  if (x >= x0 && x + w <= x1) return it;
+  const at = (i) => x + (w * i) / it.str.length;
+  const words = [...it.str.matchAll(/\S+/g)].filter((m) => {
+    const mid = at(m.index + m[0].length / 2);
+    return mid >= x0 && mid <= x1;
+  });
+  if (!words.length) return null;
+  const from = words[0].index;
+  const to = words.at(-1).index + words.at(-1)[0].length;
+  return { ...it, str: it.str.slice(from, to), width: at(to) - at(from), transform: [...it.transform.slice(0, 4), at(from), it.transform[5]] };
+}
+
+// Besedilo v ročno označenem okviru (enote PDF, y od zgoraj): vrstice, katerih sredina je v okviru, in v njih samo
+// deli med levim in desnim robom okvira. AUDIT-352: inštruktor dobi samo označeno, ne tudi sosednjega stolpca.
 export function textInBox(page, box) {
-  return pageLines(page)
+  const items = pageLines(page)
     .filter((l) => {
       const mid = (l.top + l.bottom) / 2;
-      return mid >= box.y0 && mid <= box.y1 && l.x >= box.x0 - 4 && l.x <= box.x1 && !isChrome(page, l);
+      return mid >= box.y0 && mid <= box.y1 && !isChrome(page, l);
     })
+    .flatMap((l) => l.items.map((it) => clipItem(it, box.x0 - 4, box.x1 + 4)).filter(Boolean));
+  return pageLines({ ...page, items })
+    .filter((l) => !isChrome(page, l))
     .map((l) => l.text)
     .join("\n")
     .trim();

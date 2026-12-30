@@ -47,9 +47,10 @@ function withDb(fn) {
       db.prepare("INSERT INTO school_licences (school_id, plan, seats, valid_from, valid_until) VALUES (?, ?, 30, ?, ?)").run(sch, plan, from, until);
     return Number(db.prepare("INSERT INTO classes (code, name, kind, school_id) VALUES (?, '4.a', 'class', ?)").run(`K${k}X`, sch).lastInsertRowid);
   };
-  const pupil = (licences, pid = null) => {
+  const join = (id, cls, od = "2026-12-01 00:00:00") => db.prepare("INSERT INTO class_members (class_id, student_id, joined_at) VALUES (?, ?, ?)").run(cls, id, od);
+  const pupil = (licences, pid = null, od) => {
     const id = student(pid);
-    db.prepare("INSERT INTO class_members (class_id, student_id) VALUES (?, ?)").run(school(licences), id);
+    join(id, school(licences), od);
     return id;
   };
   // [odpadli, čakajo, okno skrajšano] za enega samega učenca (prag 1, korak »1+«)
@@ -59,7 +60,7 @@ function withDb(fn) {
   };
   const reset = () => db.prepare("DELETE FROM pilot_quiz").run();
   try {
-    fn({ db, parent, student, pre, span, pupil, one, reset });
+    fn({ db, parent, student, pre, span, school, join, pupil, one, reset });
   } finally {
     for (const [k2, v] of [["EVKLID_PILOT_DO", prev.DO], ["EVKLID_PILOT_EMAILS", prev.EM]]) {
       if (v === undefined) delete process.env[k2];
@@ -133,6 +134,48 @@ test("AUDIT-250: odstranitev računa pred odprtjem, med oknom in po zaprtju; pon
       assert.deepEqual(one(CLOSE), want === DROP ? DROP : CUT, `ob zaprtju (${removed}${again ? " in nazaj" : ""})`);
       reset();
     }
+  });
+});
+
+test("AUDIT-249: šolski dostop šteje šele od pridružitve razredu; poznejši vpis ne spremeni starega okna", () => {
+  withDb(({ parent, pre, span, school, join, pupil, one, reset }) => {
+    const JAN = [["pilot", "2026-01-01", "2027-12-31"]];
+    // Račun član do 20. 1. ob 10.00 (24 od 168 ur), šola z veljavno licenco, vpis v razred šele po zaprtju okna.
+    const p = parent();
+    span(p, "2026-12-01 00:00:00", "2027-01-20 10:00:00");
+    const cls = school(JAN);
+    const id = pupil([], p);
+    pre(id);
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), CUT, "pred vpisom");
+    join(id, cls, "2027-01-27 10:00:00");
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), CUT, "vpis po zaprtju ne naredi osipa");
+    reset();
+    const clan = (od, do_ = "2027-01-20 10:00:00") => {
+      const r = parent();
+      span(r, "2026-12-01 00:00:00", do_);
+      pre(pupil(JAN, r, od));
+      const x = one("2027-02-10T09:00:00Z");
+      reset();
+      return x;
+    };
+    assert.deepEqual(clan("2027-01-15 08:00:00"), DROP, "vpis pred odprtjem: članstvo je celo");
+    assert.deepEqual(clan("2027-01-20 10:00:00"), DROP, "vpis ob izteku računa sredi dneva: brez vrzeli");
+    assert.deepEqual(clan("2027-01-20 10:00:01"), CUT, "sekunda vrzeli");
+    assert.deepEqual(clan("2027-01-20 18:00:00"), CUT, "vpis isti dan, a pozneje");
+    assert.deepEqual(clan("2027-01-26 09:00:00"), CUT, "vpis ob zaprtju");
+    // Samo šola: vpis sredi okna ni celo okno, vpis pred prvim preizkusom je.
+    pre(pupil(JAN, null, "2027-01-22 12:00:00"));
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), CUT);
+    reset();
+    pre(pupil(JAN, null, "2027-01-05 08:00:00"));
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), DROP);
+    reset();
+    // Dva razreda iste šole: velja prva pridružitev; druga šola pokrije, ko prva še ne.
+    const k = school(JAN), dva = pupil([], null, "2026-12-01 00:00:00");
+    join(dva, k, "2027-01-24 00:00:00");
+    join(dva, school(JAN), "2026-12-10 00:00:00");
+    pre(dva);
+    assert.deepEqual(one("2027-02-10T09:00:00Z"), DROP, "šola z zgodnejšo pridružitvijo pokrije okno");
   });
 });
 

@@ -1,6 +1,7 @@
 // Simulacije: grafi funkcij (s prednastavitvami), limita, odvod, integral, zaporedja, vrste, obresti,
 // kompleksna števila in gibanje (srečanje).
 import { h, s, svgBox, slider, select, segmented, toggle, button, buttons, readout, layout, tex, texBlock, fmt, tfmt, decBesedilo, clamp, label, axes, fnPath, arrow, animate, playButton, draggable, handle, axisMark, spanMark, axisSlider, snapTo } from "./kit.js";
+import { nicleKvadratne, kolicnik } from "./koreni-kvadratne.js";
 
 const PI = Math.PI;
 const T = (x, d = 2) => tfmt(x, d);
@@ -120,12 +121,12 @@ const PRESETS = {
     info: (P) => {
       if (!P.a) return "<p>Pri a = 0 enačba ni kvadratna, ampak linearna.</p>";
       const D = P.b * P.b - 4 * P.a * P.c;
-      const x1 = (-P.b - Math.sqrt(D)) / (2 * P.a), x2 = (-P.b + Math.sqrt(D)) / (2 * P.a);
-      return texBlock(`D = b^2 - 4ac = ${par(P.b)}^2 - 4\\cdot ${par(P.a)}\\cdot ${par(P.c)} = ${T(D)}`) +
-        (D > 0 ? texBlock(`x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}:\\quad x_1 = ${T(Math.min(x1, x2))},\\ x_2 = ${T(Math.max(x1, x2))}`) + `<p><b>D > 0</b>: dve realni rešitvi, parabola seka os x v dveh točkah.</p>`
-          : D === 0 ? texBlock(`x = -\\frac{b}{2a} = ${T(-P.b / (2 * P.a))}`) + `<p><b>D = 0</b>: ena (dvojna) rešitev, teme leži na osi x.</p>`
+      const [x1, x2] = nicleKvadratne(P.a, P.b, P.c);
+      return texBlock(`D = b^2 - 4ac = ${par(P.b)}^2 - 4\\cdot ${par(P.a)}\\cdot ${par(P.c)} = ${T(D, 4)}`) +
+        (D > 0 ? texBlock(`x_{1,2} = \\frac{-b \\pm \\sqrt{D}}{2a}`) + (x1.priblizek ? texBlock(`x_1 = ${x1.tex}`) + texBlock(`x_2 = ${x2.tex}`) : texBlock(`x_1 = ${x1.tex},\\ x_2 = ${x2.tex}`)) + `<p><b>D > 0</b>: dve realni rešitvi, parabola seka os x v dveh točkah.</p>`
+          : D === 0 ? texBlock(`x = -\\frac{b}{2a} = ${x1.tex}`) + `<p><b>D = 0</b>: ena (dvojna) rešitev, teme leži na osi x.</p>`
           : `<p><b>D < 0</b>: realnih rešitev ni, parabola ne seka osi x. (Rešitvi sta kompleksni.)</p>`) +
-        `<p class="muted">Vietovi formuli: x₁ + x₂ = −b/a = ${fmt(-P.b / P.a)}, x₁ · x₂ = c/a = ${fmt(P.c / P.a)}.</p>`;
+        `<p class="muted">Vietovi formuli: x₁ + x₂ = −b/a = ${kolicnik(-P.b, P.a).txt}, x₁ · x₂ = c/a = ${kolicnik(P.c, P.a).txt}.</p>`;
     },
     tryText: "Spreminjaj samo c. Pri kateri vrednosti c je D = 0? Kaj se takrat zgodi z grafom?",
   },
@@ -146,10 +147,11 @@ const PRESETS = {
           start = null;
         }
       }
-      zeros(f, A.x0, A.x1).forEach((z) => s("circle", { cx: A.X(z), cy: A.Y(0), r: 6, class: P.choice === ">" || P.choice === "<" ? "pt open stroke-a" : "pt fill-a" }, svg));
+      const nicle = P.a ? nicleKvadratne(P.a, P.b, P.c).map((x) => x.v).filter((v) => v >= A.x0 && v <= A.x1) : zeros(f, A.x0, A.x1);
+      nicle.forEach((v) => s("circle", { cx: A.X(v), cy: A.Y(0), r: 6, class: P.choice === ">" || P.choice === "<" ? "pt open stroke-a" : "pt fill-a" }, svg));
     },
-    info: (P, f) => {
-      const z = zeros(f, -50, 50).sort((u, v) => u - v);
+    info: (P) => {
+      const z = P.a ? nicleKvadratne(P.a, P.b, P.c) : [];
       const rel = P.choice;
       const above = rel === ">" || rel === "≥";
       const br = (closed) => (closed ? ["[", "]"] : ["(", ")"]);
@@ -157,11 +159,11 @@ const PRESETS = {
       let sol;
       if (!P.a) sol = "a = 0: neenačba ni kvadratna.";
       else if (z.length === 2) {
-        const [x1, x2] = z.map((v) => fmt(v));
-        sol = (P.a > 0) === above ? `x ∈ (−∞, ${x1}${rb} ∪ ${lb}${x2}, ∞)` : `x ∈ ${lb}${x1}, ${x2}${rb}`;
+        const kor = z[0].priblizek, [x1, x2] = kor ? ["x₁", "x₂"] : z.map((v) => v.txt), loc = /,/.test(x1 + x2) ? ";" : ",";
+        sol = ((P.a > 0) === above ? `x ∈ (−∞${loc} ${x1}${rb} ∪ ${lb}${x2}${loc} ∞)` : `x ∈ ${lb}${x1}${loc} ${x2}${rb}`) + (kor ? `, kjer je x₁ = ${z[0].txt} in x₂ = ${z[1].txt}` : "");
       } else {
         const pos = P.a > 0;
-        sol = pos === above ? (z.length && (rel === ">" || rel === "<") ? `x ∈ ℝ, x ≠ ${fmt(z[0])}` : "vsa realna števila") : z.length && (rel === "≥" || rel === "≤") ? `samo x = ${fmt(z[0])}` : "ni rešitev";
+        sol = pos === above ? (z.length && (rel === ">" || rel === "<") ? `x ∈ ℝ, x ≠ ${z[0].txt}` : "vsa realna števila") : z.length && (rel === "≥" || rel === "≤") ? `samo x = ${z[0].txt}` : "ni rešitev";
       }
       return `<p>Rešitev: <b>${sol}</b>.</p><p>Odebeljeni del osi x so tisti x, kjer je graf ${above ? "nad" : "pod"} osjo x${rel === "≥" || rel === "≤" ? " ali na njej" : ""}. Najprej poiščemo ničle, nato pogledamo, kako je parabola odprta.</p>`;
     },

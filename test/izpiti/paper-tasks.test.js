@@ -96,3 +96,21 @@ test("številka strani, črtna koda in koda pole niso del besedila naloge (j 1. 
   assert.equal(tasks[1].text, "2. Izračunajte 5/6 : 0,5.");
   assert.equal(textInBox(pages[0], { x0: 60, y0: H - 420, x1: 560, y1: H - 30 }), "(3 točke)");
 });
+
+test("AUDIT-352: okvir vrne samo besedilo v njem, ne sosednjega stolpca (podatek o učencu ostane v napravi)", () => {
+  const p = page([
+    it("3. Izračunaj 2x = 6.", 50, 500, 10, 110), it("Ime in priimek: Testni Učenec", 320, 500, 10, 150),
+    it("Odgovor:", 50, 480, 10, 45), it("4. Reši x + 1 = 5.", 320, 480, 10, 100),
+  ]);
+  const y = { y0: H - 520, y1: H - 470 };
+  assert.equal(textInBox(p, { x0: 40, x1: 290, ...y }), "3. Izračunaj 2x = 6.\nOdgovor:");
+  assert.equal(textInBox(p, { x0: 310, x1: 560, ...y }), "Ime in priimek: Testni Učenec\n4. Reši x + 1 = 5.", "desni stolpec ni prazen");
+  assert.equal(textInBox(p, { x0: 310, x1: 560, y0: H - 492, y1: H - 470 }), "4. Reši x + 1 = 5.");
+  assert.equal(textInBox(p, { x0: 40, x1: 560, ...y }), "3. Izračunaj 2x = 6. Ime in priimek: Testni Učenec\nOdgovor: 4. Reši x + 1 = 5.");
+  // Ena sama vrstica besedila čez oba stolpca: obdržijo se le besede v okviru.
+  const eno = page([it("Izračunaj 2x = 6 in zapiši odgovor Ime: Testni Učenec", 50, 500, 10, 500)]);
+  const del = textInBox(eno, { x0: 40, x1: 340, ...y });
+  assert.match(del, /^Izračunaj 2x = 6 in/);
+  assert.doesNotMatch(del, /Testni|Učenec/);
+  assert.equal(textInBox(eno, { x0: 560, x1: 590, ...y }), "");
+});

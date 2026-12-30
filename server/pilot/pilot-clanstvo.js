@@ -118,6 +118,7 @@ export function pokritostOkna(db, studentIds, env = process.env) {
   }
   const inSchool = new Set();
   const schoolsOf = new Map(); // učenec → šole (po id, kot schoolAccess)
+  const vRazreduOd = new Map(); // `učenec|šola` → prva znana pridružitev razredu te šole (ms)
   if (has(db, "school_licences") && has(db, "class_members")) {
     for (const r of db
       .prepare(
@@ -129,17 +130,21 @@ export function pokritostOkna(db, studentIds, env = process.env) {
       inSchool.add(r.sid);
     for (const r of db
       .prepare(
-        `SELECT DISTINCT m.student_id AS sid, c.school_id AS sch FROM class_members m JOIN classes c ON c.id = m.class_id
-         WHERE c.kind = 'class' AND m.student_id IN (SELECT value FROM json_each(?)) ORDER BY m.student_id, c.school_id`,
+        `SELECT m.student_id AS sid, c.school_id AS sch, MIN(m.joined_at) AS od FROM class_members m JOIN classes c ON c.id = m.class_id
+         WHERE c.kind = 'class' AND m.student_id IN (SELECT value FROM json_each(?))
+         GROUP BY m.student_id, c.school_id ORDER BY m.student_id, c.school_id`,
       )
       .all(JSON.stringify([...inSchool]))) {
       if (!schoolsOf.has(r.sid)) schoolsOf.set(r.sid, []);
       schoolsOf.get(r.sid).push(r.sch);
+      vRazreduOd.set(`${r.sid}|${r.sch}`, ms(r.od));
     }
   }
   // Paket šolskega dostopa učenca na dan (UTC) po pravilu schoolAccess (accounts/schools.js: prva šola po id z veljavno
   // licenco, učenec med prvimi `seats` po pridružitvi), z licencami in vrstnim redom učencev, prebranimi enkrat na šolo
-  // oz. šolo in dan (prej schoolAccess za vsak dan vsakega učenca: kvadratno s številom učencev šole).
+  // oz. šolo in dan (prej schoolAccess za vsak dan vsakega učenca: kvadratno s številom učencev šole). AUDIT-249: šola
+  // šteje šele od pridružitve razredu (joined_at), tudi sredi dneva; prej bi poznejši vpis staro okno razglasil za celo.
+  // Prejšnjega članstva po izstopu in ponovnem vpisu baza ne hrani, zato ga ne domnevamo.
   const licDay = new Map();
   const ranks = new Map();
   const solskiPaket = (sid, d) => {
@@ -152,7 +157,9 @@ export function pokritostOkna(db, studentIds, env = process.env) {
       if (!ranks.has(sch)) ranks.set(sch, new Map(schoolStudents(db, sch).map((id, i) => [id, i])));
       const rank = ranks.get(sch).get(sid);
       if (rank === undefined || !(rank < lic.seats)) continue;
-      return lic.plan;
+      const od = Math.max(d, vRazreduOd.get(`${sid}|${sch}`) ?? NaN);
+      if (!(od < d + DAY)) continue; // tedaj še ni bil v razredu te šole
+      return { plan: lic.plan, od };
     }
     return null;
   };
@@ -178,11 +185,11 @@ export function pokritostOkna(db, studentIds, env = process.env) {
     if (inSchool.has(sid)) {
       // Licence veljajo po dnevih (UTC, activeLicence); po dnevih tudi menjava tipa licence in mesta (schoolAccess).
       for (let d = Math.floor(f / DAY) * DAY; d < closes.getTime(); d += DAY) {
-        let plan = null;
+        let sola = null;
         try {
-          plan = solskiPaket(sid, d);
+          sola = solskiPaket(sid, d);
         } catch {}
-        if (plan === "pilot") iv.push([d, d + DAY]);
+        if (sola?.plan === "pilot") iv.push([sola.od, d + DAY]);
       }
     }
     if (!iv.length) return { unknown: true };
