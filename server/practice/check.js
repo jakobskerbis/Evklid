@@ -186,7 +186,7 @@ function parseScientific(input, ans = null) {
 // Izraz namesto števila (»5√7«, »√(49)«, »3 + 4«): vrednost izraza brez spremenljivk ali null.
 // math: { parse, compile } iz public/graph/math.js (strežnik in vaje brez povezave ga podata v opts.math).
 // AUDIT-264: vse nadpisane števke in predznak (»2⁴«, »10⁻²«), ne le ² in ³: prej »10 z enoto ⁴« → »1000-krat premajhen«
-const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/!]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
+const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/!±]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
 function constNode(n) {
   if (!n || typeof n !== "object") return true;
   // Vsota, produkt in integral (»∑«, »∫«) niso zapis števila: odgovor je število, ne postopek.
@@ -286,7 +286,11 @@ function finalFraction(input, text) {
   return !new RegExp(String.raw`(?<!\d|\d[,.])${n}${sp}(?:[/:÷∶]|\\div|\\over|\\mathbin\{:\})${sp}${b}(?!\d|[,.]\d)|\\[dtc]?frac\s*\{?\s*-?\s*${n}\s*\}?\s*\{?\s*${b}(?!\d)`).test(t);
 }
 
+// »Kolikokrat …?«: »4x«, »4×« je 4-krat (pregled #1699)
+const KOLIKOKRAT = /kolikokrat|how many times|times (?:larger|greater|smaller|more|bigger|less|fewer)|wie ?(?:oft|viel ?mal)|koliko puta|quante volte|hányszor/i;
+
 function checkNumber(ans, input, opts = {}) {
+  if (!ans.unit && KOLIKOKRAT.test(String(opts.text || ""))) input = String(input).replace(/(\d)\s*[x×X]\s*$/, "$1");
   const s = westernDigits(String(input).trim());
   // Znanstveni zapis je število (prej je »2,5·10^3« veljal kot 2,5 z namigom »1000-krat premajhen«).
   const sci = parseScientific(input, ans);
@@ -347,7 +351,7 @@ function checkNumber(ans, input, opts = {}) {
   // »3x« (izraz s spremenljivko) niso odgovor 3
   if (!ans.unit && /^[eE][+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (!ans.unit && /(?:^|[\s;,])[+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
-  if (!ans.unit && /^[xyz]$/.test(p.unit) && !/\s/.test(String(input).trim().slice(-2, -1))) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
+  if (!ans.unit && /^[xyzXYZ](?:[xyz²³]|\^\S+)*$/.test(p.unit) && /\d[xyzXYZ]/.test(s)) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
   // MAT-09: »35 %« pri nalogi brez enote je 0,35 (»0,35 %« je 0,0035), razen ko vprašanje sprašuje po odstotkih.
   // Brez besedila naloge (ustno, dnevna uganka) le, ko vrednost/100 velja, sama vrednost pa ne.
   if (!ans.unit && PCT_SUFFIX[p.unit] && (opts.text ? !asksPercent(opts.text) : !sameValue(ans, p.value) && sameValue(ans, p.value / PCT_SUFFIX[p.unit]))) {

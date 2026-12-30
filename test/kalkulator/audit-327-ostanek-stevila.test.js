@@ -36,3 +36,23 @@ test("AUDIT-327: izraz s pravo vrednostjo je »izračunaj do konca«, tudi pri n
     assert.equal(sodba({ value: 4, dot }, "3+1"), "format:chk.calcFully");
   }
 });
+
+test("AUDIT-327: »4x« pri »Kolikokrat …?« je 4-krat (pregled #1699)", () => {
+  const r = (a, v, text) =>
+    checkAnswer({ type: "number", ...a }, v, { math: MATH, text }).kind;
+  for (const v of ["4x", "4 x", "4×", "4X"]) {
+    assert.equal(
+      r({ value: 4 }, v, "Kolikokrat se poveča energija?"),
+      "correct",
+      v,
+    );
+    assert.equal(
+      r({ value: 4, dot: true }, v, "How many times larger is it?"),
+      "correct",
+      v,
+    );
+  }
+  for (const v of ["3X", "3x²", "3xy"])
+    assert.equal(sodba({ value: 3 }, v), "wrong:chk.expression", v);
+  assert.equal(sodba({ value: 3 }, "3±1"), "format:chk.number");
+});
