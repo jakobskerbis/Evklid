@@ -1,6 +1,22 @@
 {
  "pri": [
   {
+   "number": 1710,
+   "title": "Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-0kda1p"
+   }
+  },
+  {
+   "number": 1709,
+   "title": "Kalkulator: 11 srednjih napak iz revizije (AUDIT-340–349, 351)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-p2"
+   }
+  },
+  {
    "number": 1708,
    "title": "AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete",
    "draft": false,
@@ -22,22 +38,6 @@
    "draft": false,
    "head": {
     "ref": "claude/project-thread-7p57za-12"
-   }
-  },
-  {
-   "number": 1705,
-   "title": "Trajni projektni spomin: register odločitev, delovni zapisi niti in samodejni wiki",
-   "draft": false,
-   "head": {
-    "ref": "claude/project-thread-movcnb"
-   }
-  },
-  {
-   "number": 1689,
-   "title": "Pravila in wiki: vsako pravilo ima en vir, brez podvojenih in zastarelih navodil",
-   "draft": false,
-   "head": {
-    "ref": "claude/poenotena-pravila"
    }
   },
   {
@@ -226,7 +226,12 @@
   }
  ],
  "zdruzeni": {
+  "994": "združen 22. 12. 2026",
+  "1452": "združen 10. 12. 2026",
   "1683": "zaprt brez združitve",
+  "1685": "združen 25. 12. 2026",
+  "1688": "združen 29. 12. 2026",
+  "1692": "združen 29. 12. 2026",
   "1695": "združen 30. 12. 2026",
   "1696": "združen 30. 12. 2026",
   "1697": "združen 30. 12. 2026",
@@ -234,7 +239,8 @@
   "1700": "združen 30. 12. 2026",
   "1701": "združen 30. 12. 2026",
   "1702": "združen 30. 12. 2026",
-  "1703": "zaprt brez združitve"
+  "1703": "zaprt brez združitve",
+  "1705": "združen 30. 12. 2026"
  },
  "stanjePr": {
   "1422": "CI rdeč (1)",
@@ -242,9 +248,9 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1669": "CI zelen",
-  "1677": "CI zelen",
-  "1705": "CI teče"
+  "1669": "CI teče",
+  "1677": "CI teče",
+  "1709": "CI ni tekel"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
@@ -256,6 +262,7 @@
   "Kalkulator: neznanka z indeksom, natipkana pretvorba enot, ostanek števila v odgovoru (AUDIT-338, 274, 327) (#1704)",
   "Nezanesljivi testi in namestitev brskalnikov v CI; napis med čakanjem na počasni napravi (#1702)",
   "Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) (#1696)",
-  "Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)"
+  "Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) (#1701)",
+  "Trajni projektni spomin: register odločitev, delovni zapisi, samodejni wiki (j, 30. 12.) (#1705)"
  ]
 }
