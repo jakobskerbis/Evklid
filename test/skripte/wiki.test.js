@@ -108,7 +108,7 @@ test("wiki.mjs: opisi stikal iz README in iz komentarja v kodi", () => {
 
 test("wiki.mjs: samodejne strani zajamejo vse dokumente in stikala", () => {
   const strani = vseStrani("2000-01-01");
-  assert.deepEqual(Object.keys(strani).sort(), ["dokumenti.md", "lekcije.md", "stikala.md", "testi.md"]);
+  assert.deepEqual(Object.keys(strani).sort(), ["deli-kode.md", "dokumenti.md", "lekcije.md", "merila.md", "pokritost.md", "stikala.md", "testi.md", "tokovi.md"]);
   const dok = strani["dokumenti.md"];
   for (const f of vse(DOCS, ".md").filter((f) => !f.startsWith(WIKI + path.sep))) {
     const rel = path.relative(path.join(WIKI, "samodejno"), f).split(path.sep).map(encodeURIComponent).join("/");

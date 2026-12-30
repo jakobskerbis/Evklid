@@ -2,7 +2,7 @@
 
 Brief j, 17. 12. 2026 (pravilnost matematike), točka 5: ena skupna, strojno berljiva specifikacija matematičnega
 vedenja in diferencialni preizkus vseh izvedb, ki matematiko računajo ali sodijo. Specifikacija je ta dokument;
-strojni del je nabor `test/fixtures/semantika/primeri.json` (131 primerov, SEM-001 … SEM-131). Diferencialni
+strojni del je nabor `test/fixtures/semantika/primeri.json` (132 primerov, SEM-001 … SEM-132). Diferencialni
 preizkus: `node scripts/preverjanje/semantika-diff.mjs [--json p.json] [--md p.md] [--brez-sympy] [--samo SEM-001,…]`
 (okoli 5 s s SymPy). Test: `node --test test/preverjanje/semantika.test.js`.
 
@@ -10,6 +10,9 @@ Statusov preverjanja ta dokument ne definira znova: veljajo `docs/preverjanje.md
 `public/preverjanje/statusi.js`). Tu je le besednjak sodbe o enem odgovoru (§ 12) in kako se nanje preslikajo statusi.
 
 Nabor je neodvisen od slepega nabora `test/fixtures/slepi-matura-koraki.json` (ta ni bil ne prebran ne uporabljen).
+
+> **»Danes« v tem dokumentu pomeni izhodišče 17. 12. 2026.** Kaj se še razhaja zdaj, pove samo
+> `test/fixtures/semantika/znane-napake.json` in test nabora SEM, ne to besedilo.
 
 ## 1. Domena
 

@@ -13,8 +13,8 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
    strežnikom); j je izbral, da niso javni, zato jih oblak sam ne bere.
 2. Claude pripravi zmagovalca in 2–3 kratke predloge, kako ga narediti kot učno igro, na kartici za
    odločitev s priporočilom.
-3. Gradnja šele po j-jevi izbiri. Dokler velja omejitev porabe (`docs/token-rules.md`, optimizator):
-   brez delovnih tokov z mnogo agenti.
+3. Gradnja šele po j-jevi izbiri. Brez delovnih tokov z mnogo agenti
+   (`docs/token-rules.md` §4). Igre so od 1. 12. 2026 zamrznjene (B30): do odmrznitve novih iger ni.
 
 ## Povratne informacije učencev
 - **Glas za naslednjo igro** (Igre → »Glasuj za novo igro tedna«): en glas na teden, od srede do
@@ -37,9 +37,9 @@ največ glasov in par načinov, kako bi to integrirali«. Zato:
   liki, risbe in imena, nikoli imena ali liki tujih iger. Vzorec: `public/games/retro.js`.
 - Nova vrsta igre: motor v `public/games/*.js` z `added: "YYYY-MM-DD"` (oznaka »Novo« 7 dni),
   `PACE` v `unlock.js`, vzorec ploščice `.gm-k-<id>` v `games.css`, ikona (`scripts/slike/build-icons.js`
-  NAMES + ročni vnos v `public/icons.js`), ključa `games.e.<id>` in `.how` v vseh 33 jezikih.
+  NAMES + ročni vnos v `public/icons.js`), ključa `games.e.<id>` in `.how` v 6 živih jezikih (`LIVE_UI_LANGUAGES`).
 - Zvrst prestavi iz `WISHES` (`wishes.js`) v `GENRES` (`childhood.js`, ključ `games.g.<id>`); ključ
   `games.w.<id>` lahko ostane; ključne besede lahko ostanejo v `WISH_HINTS` (`matchTitle` jih potem
   šteje kot zvrst). Seznam želja dopolni z novo zvrstjo, da jih ostane vsaj 12.
-- Trojni pregled (`docs/pregled.md`), PR, združitev, kratko sporočilo j-ju v niti IGRE (slovensko,
+- Trojni pregled (`docs/pregled.md`), PR, združitev na kartici j, kratko sporočilo j-ju v niti IGRE (slovensko,
   kaj je novo in zakaj ta zvrst).

@@ -36,7 +36,7 @@ j je izbral: vsak dan zjutraj (5.43 po ljubljanskem času). English below on pur
 6. **Fix real bugs**, at most 5 PRs per run (more → list the rest for j and let j pick). For each: fresh branch
    from main (`claude/prijava-<kind>-<id>`), smallest fix plus a test where possible, review per `docs/pregled.md`
    (small fix: pass 1 + one reviewer; lessons, exercises, tutor prompt, money, accounts or personal data: three
-   passes, content only by Opus). Open the PR with j as assignee and reviewer. **Never merge.** Then POST
+   passes, content only by Opus). Open the PR with j as assignee and reviewer. **Never merge** (stricter than B1b in `docs/koordinacija.md` §4 because the run is unattended; j has not extended B1b to it). Then POST
    `in_review` with the PR number for every report in the group.
    - Never copy student text (question, note, answer, context, shown) into a PR, commit, branch name, test or
      file: describe the bug in your own words (»učenec je opozoril, da je v 3. koraku napačen predznak«).
@@ -44,8 +44,8 @@ j je izbral: vsak dan zjutraj (5.43 po ljubljanskem času). English below on pur
      change; keep the cached part byte-identical (`docs/token-rules.md` §6).
 7. **Reply to j** in the thread, Slovenian, ≤ 80 words: how many new reports, the PRs (links), which were not
    bugs and why (one line each), and anything j must decide.
-8. **Budget:** at most 2 % of the weekly limit per week (optimizer, 11 Nov). Report `usage.cost_usd` to the
-   optimizer thread when a week passes 1.5 %. Max 2 agents at once.
+8. **Budget:** at most 2 % of the weekly limit per week (11 Nov). Report `usage.cost_usd` to the
+   coordinator when a week passes 1.5 %. Max 2 agents at once.
 
 ## Feature requests (`kind: feature`, j 20. 11. 2026)
 
@@ -64,9 +64,9 @@ They are not bugs and are never built without j's yes, even when small.
    Write the ledger line `card sent`.
 3. j's answer: »Zgradi« → fresh branch from main (`claude/zahteva-<id>`), build it with a test, review per
    `docs/pregled.md` (new features are not small fixes: pass 1 + two reviewers), open the PR with j as assignee,
-   POST `in_review` with the PR number, ledger `approved → PR #N`. Threads merge their own PRs after the review
-   passes (project rule); after the merge POST `fixed`, ledger `done`. »Najprej mi pokaži načrt« → a short
+   POST `in_review` with the PR number, ledger `approved → PR #N`. The merge
+   itself waits for j's card (B1); after the merge POST `fixed`, ledger `done`. »Najprej mi pokaži načrt« → a short
    plan (Claude Doc or ≤ 150 words) and a new card. »Ne zdaj« → ledger `declined`, status stays `open`; j can
    ask again later.
 4. Budget: the request cards fall under step 8; building an approved request is its own work, not part of the
-   2 % weekly cap of the daily run, and is reported to the optimizer thread like any feature thread.
+   2 % weekly cap of the daily run, and is reported to the coordinator.

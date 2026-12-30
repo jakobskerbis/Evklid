@@ -9,8 +9,8 @@ tags: [wiki/kako-delamo]
 [Domov](Domov.md) › Kako delamo
 
 > [!summary] Na kratko
-> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica** → združitev v `main` →
-> objava ponoči → preverjanje v živo.
+> Lastnik področja → svoja veja → PR → zelen CI → dva neodvisna pregleda (majhen popravek: en) → **tvoja kartica**
+> (pri preverjenem popravku kode je ni) → združitev v `main` → objava ponoči → preverjanje v živo.
 
 Vsaka sprememba gre po isti poti. Podrobnosti: [Koordinacija](../koordinacija.md) in [Pregled](../pregled.md).
 
@@ -26,7 +26,9 @@ flowchart TD
   E --> F["PR: kaj, zakaj, kako preizkušeno"]
   F --> G["Prehod 1: zelen CI"]
   G --> H["Prehoda 2 in 3: neodvisna pregledovalca"]
-  H --> I{"Kartica j: združi?"}
+  H --> P{"Samo popravek kode<br/>ali pospešitev?"}
+  P -->|da| J
+  P -->|"ne: videz, vsebina, cene, ljudje …"| I{"Kartica j: združi?"}
   I -->|da| J["Združitev v main"]
   I -->|ne| E
   J --> K["Objava na Render ponoči 3–5 h"]
@@ -45,18 +47,16 @@ flowchart TD
    tipi, lekcije. Vse zeleno; ponovni poskus testa ni »čisto zeleno«.
 5. **Prehoda 2 in 3.** Dva ločena pregledovalca (agenta), ki nista pisala spremembe. Majhen popravek (do ~50 vrstic,
    nič o denarju, stroških AI, računih, osebnih podatkih, pozivu ali vsebini): en pregledovalec.
-6. **Kartica j.** Združitev potrdi j na kartici. Izjema: čista pospešitev brez spremembe vedenja (pravilo B1a).
+6. **Kartica j ali ne.** Od 30. 12. 2026 preverjen popravek kode nit združi sama (B1b), prav tako čisto pospešitev (B1a).
+   Kartico potrebuje videz, vsebina, cene, plačila, vse, kar gre k ljudem, in drugo iz [Koordinacije](../koordinacija.md) §4. V dvomu kartica.
 7. **Objava.** Od 10. 12. 2026 se `main` objavi ponoči med 3. in 5. uro; nujni popravki (`[nujno]`) takoj. Vrnitev na
    prejšnjo različico je en klik ([Posodobitve](../posodobitve.md)).
 8. **Preverjeno v živo.** Zelen CI ni dokaz za produkcijo; pri resnih napakah (P1) je potreben preizkus na evklid.app.
 
-## Ko je naloga res končana
-
-PR in commit z opisom, dokaz delovanja (meritev, posnetek, izpis ukaza), testi, pregledi, zapisane znane omejitve in
-stanje objave (združeno, objavljeno, preverjeno v živo). Vir: razdelek 8 [Koordinacije](../koordinacija.md).
+Kdaj je naloga res končana: [Koordinacija](../koordinacija.md) §8.
 
 ## Glej tudi
 
-- [Pravila razvoja](Pravila.md)
+- [Koordinacija](../koordinacija.md)
 - [Procesi](Procesi.md): večje stvari v več korakih
 - [Recepti](Recepti.md): ukazi za teste in stanje CI
