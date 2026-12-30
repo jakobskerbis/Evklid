@@ -223,7 +223,7 @@ export function odeSolve(f, { order = 1, x0, y0, yd0 = 0, x1, N = 100, method = 
 }
 
 /**
- * Prilagodljiv RK4 (dvojni korak, ocena napake): { pol: x }, kjer se korak zmanjša pod 1e-9 intervala (pol, rešitev
+ * Prilagodljiv RK4 (dvojni korak, ocena napake): { pol: x, s }, kjer se korak zmanjša pod 1e-9 intervala (pol, rešitev
  * uide v neskončnost ali desna stran tam ni definirana), { s } stanje na koncu ali null (preseženi čas ali koraki).
  */
 export function odeRef(F, s0, x0, x1, { ms = 60, maxSteps = 200000 } = {}) {
@@ -254,7 +254,7 @@ export function odeRef(F, s0, x0, x1, { ms = 60, maxSteps = 200000 } = {}) {
       s = b.map((v, j) => v + (b[j] - a[j]) / 15);
       h = Math.sign(L) * Math.min(hmax, Math.abs(h) * Math.min(4, 0.9 * Math.max(err, 1e-12) ** -0.2));
     } else {
-      if (Math.abs(h) <= hmin) return { pol: x, velika: s.some((v) => Math.abs(v) > 1e290) }; // velika: le prekoračitev obsega
+      if (Math.abs(h) <= hmin) return { pol: x, s, velika: s.some((v) => Math.abs(v) > 1e290) }; // velika: le prekoračitev obsega
       h *= Math.max(0.1, 0.9 * (Number.isFinite(err) ? err : 1e10) ** -0.2);
       if (Math.abs(h) < hmin) h = hmin * Math.sign(L);
     }

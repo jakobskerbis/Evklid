@@ -260,12 +260,16 @@ export function anaTools(ctx) {
       const end = sol[sol.length - 1];
       // pol na poti (AUDIT-349): x zaokrožen na milijoninko intervala
       const q = 10 ** Math.floor(Math.log10(Math.abs(x1 - x0) * 1e-6));
-      // pol na krajišču (y' = −y/√(1 − x) do 1) ni pol na poti; prekoračitev obsega števil (y' = y do 800) je »uide v neskončnost«
-      const pol = sol.ref?.pol;
-      if (pol != null && Math.abs(x1 - pol) > 1e-6 * Math.abs(x1 - x0) && !sol.ref.velika) return (out.innerHTML = err(t("sc.ode.pol", { x: num(Math.round(pol / q) * q + 0).text })));
+      // prekoračitev obsega števil (y' = y do 800) je »uide v neskončnost«; pol na krajišču šteje le, kadar rešitev tam
+      // res uide (y' = y² do 1), ne pa y' = −y/√(1 − x) do 1, kjer y(1) obstaja
+      const ref = sol.ref;
+      const L = Math.abs(x1 - x0);
+      const krajisce = ref?.pol != null && Math.min(Math.abs(x1 - ref.pol), Math.abs(ref.pol - x0)) <= 5e-8 * L;
+      if (ref?.pol != null && !ref.velika && (!krajisce || Math.max(...ref.s.map(Math.abs)) > 1e6 * (1 + Math.abs(y0) + Math.abs(yd0 || 0))))
+        return (out.innerHTML = err(t("sc.ode.pol", { x: num(Math.round(ref.pol / q) * q + 0).text })));
       // fiksni korak preveč odstopa od prilagodljivega računa (ali uide, čeprav rešitev obstaja): natančnejša vrednost
-      const r = sol.ref?.s;
-      if (sol.length < Math.round(N) + 1) return (out.innerHTML = err(r && Math.abs(end.y) > 1e100 ? t("sc.ode.inexact", { x: num(x1).text, v: num(r[0]).text }) : t("sc.ode.blowup", { x: num(end.x).text })));
+      const r = ref?.s && ref.pol == null ? ref.s : null;
+      if (sol.length < Math.round(N) + 1) return (out.innerHTML = err(r ? t("sc.ode.inexact", { x: num(x1).text, v: num(r[0]).text }) : t("sc.ode.blowup", { x: num(end.x).text })));
       const odmik = r ? Math.abs(end.y - r[0]) / Math.max(Math.abs(r[0]), ...sol.map((p) => Math.abs(p.y)), 1e-300) : 0;
       const opoz = odmik > (st.method === "euler" ? 0.05 : 1e-3) ? err(t("sc.ode.inexact", { x: num(x1).text, v: num(r[0]).text })) : "";
       const step = Math.max(1, Math.round(sol.length / 10));
