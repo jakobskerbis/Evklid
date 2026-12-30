@@ -1,8 +1,8 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d720af8f30`. Vsebina nazadnje spremenjena: 2026-12-30 11:01 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a6a8306dad`. Vsebina nazadnje spremenjena: 2026-12-30 11:16 UTC.
 
 - Koordinator B (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - PR [#1423](https://github.com/jakobskerbis/Evklid/pull/1423): **spor z main**, CI rdeč (2)
-- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): **spor z main**, CI rdeč (1)
+- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): CI rdeč (1)
