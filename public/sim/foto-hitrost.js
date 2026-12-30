@@ -162,7 +162,8 @@ export function risiMarmor(o, meta, st, P) {
     s("path", { d: pasPene(m.x, m.x + m.w, cx, yD - hp * k, yL, r(hp), r(hh), Math.sin(el), k) }, s("clipPath", { id }, o.defs));
     o.slika("m-pena", o.mehko("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g)));
   }
-  if (poln && st.vata) o.slika("m-vata", o.mehko("m-vata", g));
+  const vata = st.prelito ? "m-vata-mokra" : "m-vata";
+  if (poln && st.vata) o.slika(vata, o.mehko(vata, g));
   // pena čez rob teče po bučki in čez skledo na ohišje tehtnice, zato tega dela tehtnica ne tehta več
   if (st.prelito) o.slika("m-prelito", s("g", { class: "lab-foto-hit-prelito" }, g));
   if (kos && st.mehurcki) {

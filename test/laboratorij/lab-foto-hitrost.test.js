@@ -15,7 +15,7 @@ const ima = (n) => assert.ok(m.sloji[n], `manjka sloj ${n}`);
 test("hitrost: za vsako obliko marmorja in vsak katalizator obstaja sloj", () => {
   for (const o of Object.keys(MARMOR_OBLIKE)) for (const pre of ["m", "dnoM"]) (ima(`${pre}-${o}`), ima(`${pre}-${o}-id`));
   for (const k of Object.keys(KATALIZATORJI)) if (k !== "brez") (ima(`p-${k}`), ima(`dnoP-${k}`));
-  ["marmor", "m-polna", "m-pena", "m-vata", "m-prelito", "dnoM", "dnoM-pena", "dnoP-pena", "tio", "t-polna", "t-debelina", "t-valj-prazen", "kriz", "kriz-prazen", "kriz-maska", "dnoP", "dnoP-debelina", "p-odprta", "p-odprta-debelina", "p-zaprta", "p-zaprta-debelina"].forEach(ima);
+  ["marmor", "m-polna", "m-pena", "m-vata", "m-vata-mokra", "m-prelito", "dnoM", "dnoM-pena", "dnoP-pena", "tio", "t-polna", "t-debelina", "t-valj-prazen", "kriz", "kriz-prazen", "kriz-maska", "dnoP", "dnoP-debelina", "p-odprta", "p-odprta-debelina", "p-zaprta", "p-zaprta-debelina"].forEach(ima);
 });
 
 test("hitrost: merila, gladine in okna", () => {

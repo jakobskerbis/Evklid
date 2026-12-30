@@ -142,6 +142,8 @@ def hitrost():
     # ---- vata: rahel kosem v vratu
     vata_telo("vata", (0, 0, PAN_Z + FL["h"] - 1.0), rv_ - t_)
     bucka("mb-vata", V_KIS, "vata", PAN_Z)
+    vata_telo("vata-mokra", (0, 0, PAN_Z + FL["h"] - 1.0), rv_ - t_, mokra=True)
+    bucka("mb-vata-mokra", V_KIS, "vata-mokra", PAN_Z)
     # ---- koščki marmorja na dnu
     marmor = snov("marmor", (0.84, 0.83, 0.80), 0.35, prosojnost=0.06)
     nt = marmor.node_tree; nov, vez = nt.nodes.new, nt.links.new; pbr = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -291,6 +293,7 @@ def hitrost():
         dict(ime="m-polna", pogled=A, vidno=osM + ["m-polna"], izrez=ok_b),
         dict(ime="m-pena", pogled=A, vidno=osM + ["m-pena"], izrez=ok_b),
         dict(ime="m-vata", pogled=A, vidno=osM + ["vata"], izrez=ok_v),
+        dict(ime="m-vata-mokra", pogled=A, vidno=osM + ["vata-mokra"], izrez=ok_v),
         dict(ime="m-prelito", pogled=A, vidno=["studio", "m-prelito"], lovilci=["pult", "m-stalno"], vrsta="prosojno", izrez=okvir(A, -22, 40, 92, PAN_Z + FL["h"] + 6, y=36)),
         dict(ime="m-debelina", pogled=A, vidno=["m-deb"], vrsta="debelina", izrez=ok_d),
         dict(ime="dnoM-debelina", pogled=Dm, vidno=["m-deb"], vrsta="debelina"),

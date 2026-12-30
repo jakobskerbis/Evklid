@@ -36,23 +36,30 @@ def opna(ime="pena-opna"):
 
 
 def mokra_mat(ime="pena-mokra"):
-    """Mokra pena: bela, na obokih mehurčkov svetla in z ostrim sijajem tekočine, v žlebovih med njimi (atribut »obok« 0 … 1) malo temnejša."""
+    """Opna mehurčkov na površini mokre pene: na sredini oboka prozorna (skoznjo se vidi bela drobna pena), v žlebovih med mehurčki
+    (atribut »obok« 0 … 1) se nabere tekočina, zato je tam bela in gosta; ostri odsevi luči."""
     m = bpy.data.materials.get(ime)
     if m:
         return m
     m, nt, out = M._mat(ime)
     n, l = nt.nodes.new, nt.links.new
-    p = n("ShaderNodeBsdfPrincipled")
-    M._nastavi(p, **{"Roughness": 0.35, "Subsurface Weight": 0.35, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1), "Coat Weight": 1.0, "Coat Roughness": 0.05, "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.05})
+    be = n("ShaderNodeBsdfPrincipled")
+    M._nastavi(be, **{"Base Color": (0.98, 0.98, 0.97, 1), "Roughness": 0.4, "Subsurface Weight": 0.5, "Subsurface Scale": 0.001, "Subsurface Radius": (1, 1, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.12})
+    pr = n("ShaderNodeBsdfTransparent"); pr.inputs["Color"].default_value = (0.985, 0.99, 0.99, 1)
+    od = n("ShaderNodeBsdfGlossy"); M._nastavi(od, Roughness=0.05, Color=(1, 1, 1, 1))
+    fr = n("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.4
     at = n("ShaderNodeAttribute"); at.attribute_name = "obok"
-    ba = n("ShaderNodeValToRGB"); e = ba.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (*ZLEB, 1); e[1].position, e[1].color = 0.55, (0.97, 0.97, 0.96, 1)
-    l(at.outputs["Fac"], ba.inputs["Fac"]); l(ba.outputs[0], p.inputs["Base Color"]); l(p.outputs[0], out.inputs["Surface"])
+    go = n("ShaderNodeMapRange"); go.interpolation_type = "SMOOTHSTEP"
+    for k, v in (("From Min", 0.35), ("From Max", 0.7), ("To Min", 0.0), ("To Max", PROZORNO)):
+        go.inputs[k].default_value = v
+    a, b = n("ShaderNodeMixShader"), n("ShaderNodeMixShader")
+    l(at.outputs["Fac"], go.inputs["Value"]); l(go.outputs[0], a.inputs[0]); l(be.outputs[0], a.inputs[1]); l(pr.outputs[0], a.inputs[2])
+    l(fr.outputs[0], b.inputs[0]); l(a.outputs[0], b.inputs[1]); l(od.outputs[0], b.inputs[2]); l(b.outputs[0], out.inputs["Surface"])
     return m
 
 
-ZLEB = (0.80, 0.81, 0.80)
-CELICA, OBOK, SIRINA = 2.6, 1.15, 0.8  # premer velikih mehurčkov na površini mokre pene in višina njihovega oboka [mm], polmer krogle (v deležu premera)
+PROZORNO, GLOBINA = 0.8, 0.8  # prozornost sredine mehurčka in globina bele pene pod opno [mm]
+CELICA, OBOK, SIRINA = 3.6, 1.5, 0.78  # premer velikih mehurčkov na površini mokre pene in višina njihovega oboka [mm], polmer krogle (v deležu premera)
 
 
 def oboki(me):
@@ -70,14 +77,14 @@ def oboki(me):
     me.update()
 
 
-def jedro_mat(ime="pena-jedro"):
+def jedro_mat(ime="pena-jedro", bela=0.80):
     """Drobna pena za velikimi mehurčki: bela, svetloba v njej sipa nekaj mm globoko."""
     m = bpy.data.materials.get(ime)
     if m:
         return m
     m, nt, out = M._mat(ime)
     p = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    M._nastavi(p, **{"Base Color": (0.80, 0.80, 0.79, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
+    M._nastavi(p, **{"Base Color": (bela, bela, bela - 0.01, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
     tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 900.0
     bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.7; bu.inputs["Distance"].default_value = 0.0004; bu.invert = True
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(vo.outputs["Distance"], bu.inputs["Height"])
@@ -176,35 +183,47 @@ def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
     gl = ob.modifiers.new("g", "SMOOTH"); gl.factor = 0.7; gl.iterations = 24
     bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    ob.modifiers.clear(); oboki(me); ob.data = me; M.gladko(me, 180)
+    jedro = me.copy(); jedro.materials.clear(); jedro.materials.append(jedro_mat("pena-jedro-mokra", 0.9))
+    smer = [v.normal.copy() for v in jedro.vertices]
+    ob.modifiers.clear(); oboki(me); ob.data = me; M.gladko(me, 180); ob.visible_shadow = False
+    for v, u, d in zip(jedro.vertices, me.vertices, smer):           # bela drobna pena tik pod opno
+        v.co = u.co - d * (OBOK * me.attributes["obok"].data[v.index].value * 0.8 + GLOBINA * 0.4) * MM
+    jedro.update(); M.gladko(jedro, 180); M.predmet("prelito-jedro", jedro, None, zb, premik)
 
 
-def vata_telo(zb, premik, rv, seme=4, vlaken=14000):
-    """Kosem vate v vratu polmera rv [mm]: mehko belo jedro in tisoče tankih zavitih vlaken; sega ~15 mm čez rob (z = 0)."""
+def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
+    """Kosem vate v vratu polmera rv [mm]: mehko belo jedro in tisoče tankih zavitih vlaken; sega ~15 mm čez rob (z = 0).
+    mokra: vata, skozi katero je šla pena; sesedena, vlakna zlepljena v debele svetleče šope."""
     N = mathutils.noise.noise
     def tocka(d):                                                    # površina kosma v smeri enotnega vektorja d
         f = 1 + 0.26 * N(d * 1.9 + mathutils.Vector((7, 0, 2))) + 0.12 * N(d * 5)
         z = d.z * 16 * f; r = math.hypot(d.x, d.y); a = math.atan2(d.y, d.x)
         R = 11.8 * f * r if z > 2 else (rv - 0.2) * min(1.0, r ** 0.45 * 1.05) + max(0.0, z) * 0.4 * r
-        return mathutils.Vector((R * math.cos(a), R * math.sin(a), z))
-    m, nt, out = M._mat("vata")
+        return mathutils.Vector((R * math.cos(a), R * math.sin(a), z * (0.62 if mokra and z > 0 else 1)))
+    ime = "vata-mokra" if mokra else "vata"
+    m, nt, out = M._mat(ime)
     be, pp, mx = nt.nodes.new("ShaderNodeBsdfDiffuse"), nt.nodes.new("ShaderNodeBsdfTranslucent"), nt.nodes.new("ShaderNodeMixShader")
     be.inputs["Color"].default_value = pp.inputs["Color"].default_value = (0.86, 0.86, 0.85, 1); mx.inputs[0].default_value = 0.3
     tc, su, bu = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")   # vlaknata površina tudi za steklom
     su.inputs["Scale"].default_value = 420; su.inputs["Detail"].default_value = 8; su.inputs["Distortion"].default_value = 2.5; bu.inputs["Strength"].default_value = 0.9; bu.inputs["Distance"].default_value = 0.0008
     nt.links.new(tc.outputs["Object"], su.inputs["Vector"]); nt.links.new(su.outputs[0], bu.inputs["Height"]); nt.links.new(bu.outputs[0], be.inputs["Normal"])
     nt.links.new(be.outputs[0], mx.inputs[1]); nt.links.new(pp.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs["Surface"])
+    if mokra:                                                        # tekočina med vlakni: manj sipa, sije
+        be.inputs["Color"].default_value = pp.inputs["Color"].default_value = (0.74, 0.76, 0.75, 1); mx.inputs[0].default_value = 0.45
+        sij, fr, m2 = nt.nodes.new("ShaderNodeBsdfGlossy"), nt.nodes.new("ShaderNodeFresnel"), nt.nodes.new("ShaderNodeMixShader")
+        M._nastavi(sij, Roughness=0.12, Color=(1, 1, 1, 1)); fr.inputs["IOR"].default_value = 1.5; vlaken //= 4
+        nt.links.new(fr.outputs[0], m2.inputs[0]); nt.links.new(mx.outputs[0], m2.inputs[1]); nt.links.new(sij.outputs[0], m2.inputs[2]); nt.links.new(m2.outputs[0], out.inputs["Surface"])
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
     for v in bm.verts:
         d = v.co.normalized(); v.co = tocka(d) * (0.93 + 0.07 * N(d * 4) + 0.04 * N(d * 11)) * MM
-    me = bpy.data.meshes.new("vata"); bm.to_mesh(me); bm.free(); M.gladko(me, 180)
-    M.predmet("vata", me, m, zb, premik)
+    me = bpy.data.meshes.new(ime); bm.to_mesh(me); bm.free(); M.gladko(me, 180)
+    M.predmet(ime, me, m, zb, premik)
     rnd = random.Random(seme)
-    cu = bpy.data.curves.new("vata-vlakna", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 0.028 * MM; cu.bevel_resolution = 0; cu.resolution_u = 2
+    cu = bpy.data.curves.new(ime + "-vlakna", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = (0.11 if mokra else 0.028) * MM; cu.bevel_resolution = 0; cu.resolution_u = 2
     for _ in range(vlaken):
         d = mathutils.Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0.25, 1))).normalized()
         t = mathutils.Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).cross(d).normalized()
-        b = d.cross(t); l = rnd.uniform(3, 9); zav = rnd.uniform(-1.4, 1.4); dv = abs(rnd.gauss(0, 0.05)) * (3 if rnd.random() < 0.06 else 1)
+        b = d.cross(t); l = rnd.uniform(3, 9); zav = rnd.uniform(-1.4, 1.4); dv = abs(rnd.gauss(0, 0.05)) * (3 if rnd.random() < 0.06 else 1) * (0.3 if mokra else 1)
         sp = cu.splines.new("POLY"); sp.points.add(7)
         for i in range(8):
             u = i / 7 - 0.5; k = l * u / 13
@@ -214,5 +233,5 @@ def vata_telo(zb, premik, rv, seme=4, vlaken=14000):
                 h = min(h, 0.98)
             sp.points[i].co = (*(q * h * MM), 1)
     cu.materials.append(m)
-    o = bpy.data.objects.new("vata-vlakna", cu); M.zbirka(zb).objects.link(o); o.location = [v * MM for v in premik]
+    o = bpy.data.objects.new(ime + "-vlakna", cu); M.zbirka(zb).objects.link(o); o.location = [v * MM for v in premik]
     o.visible_shadow = False                                         # tanka vlakna svetlobo prepustijo, sicer je vata siva
