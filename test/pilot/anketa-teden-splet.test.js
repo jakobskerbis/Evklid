@@ -25,8 +25,10 @@ test("B3 splet: anketa na Učni poti, Pozneje, oddaja", opts, async () => {
     const napake = [];
     p.on("pageerror", (e) => napake.push(e.message));
     await p.goto(base + "/healthz");
+    // interests: [] = vprašalnik zanimanj je že opravljen. Sicer se na obremenjenem strežniku odpre med poizvedbo ankete in
+    // anketa po zasnovi počaka na naslednji prikaz Učne poti (test je zato občasno padel, 30. 12. 2026).
     const id = await p.evaluate(() =>
-      fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Anketa", settings: { school: "SREDNJA_SOLA", grade: "4. letnik", tour_version: 99 } }) })
+      fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Anketa", settings: { school: "SREDNJA_SOLA", grade: "4. letnik", tour_version: 99, interests: [] } }) })
         .then((r) => r.json())
         .then((s) => s.id),
     );
@@ -34,9 +36,6 @@ test("B3 splet: anketa na Učni poti, Pozneje, oddaja", opts, async () => {
     await p.evaluate((id) => localStorage.setItem("studentId", String(id)), id);
     const odpri = async () => {
       await p.goto(base + "/");
-      // Vprašalnik zanimanj zapremo, kadar koli pride: anketa čaka, dokler je odprt. Prej je test nanj čakal samo prvih 8 s;
-      // na obremenjenem strežniku je prišel pozneje in ostal odprt (30. 12. 2026).
-      p.waitForSelector(".iq-wrap [data-iq=skip]", { timeout: 30000 }).then((b) => b.click()).catch(() => {});
       return p.waitForSelector("#anketa-teden[open]", { timeout: 30000 });
     };
     const dlg = await odpri();
