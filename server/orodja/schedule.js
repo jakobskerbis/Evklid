@@ -169,7 +169,7 @@ export function normalizeEvent(e, settings) {
   const name = cleanText(String(e.name ?? ""), 80) || subjectName || kind;
   const auto = subject || course ? {} : matchSubject(subjectName || stripKindWords(name), settings);
   const units = Array.isArray(e.units) ? [...new Set(e.units.map(Number))].filter((i) => Number.isInteger(i) && i >= 0 && i < 60).slice(0, 30) : [];
-  return {
+  const out = {
     id: /^[a-z0-9]{4,16}$/.test(String(e.id || "")) ? String(e.id) : newId(),
     date,
     time: cleanTime(e.time) || "",
@@ -181,6 +181,9 @@ export function normalizeEvent(e, settings) {
     note: cleanText(String(e.note ?? ""), 200),
     source: ["manual", "photo", "ics", "chat"].includes(e.source) ? e.source : "manual",
   };
+  // Sklopi so številke iz poti units_path (obrazec testa); če ima dogodek zdaj drugo pot, ne veljajo (AUDIT-359).
+  if (e.units_path !== undefined && pathFor(out, settings) !== e.units_path) out.units = [];
+  return out;
 }
 
 const KIND_WORDS = [

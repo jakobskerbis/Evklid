@@ -317,10 +317,10 @@ async function eventForm(ev = null) {
     const kindName = t(`sch.kind.${f.kind.value}`).split(" / ")[0];
     // Ime predmeta je nespremenjeno: ostaneta predmet aplikacije in (uvoženo) ime dogodka.
     const same = ev && subject === subjectOf(ev);
-    // Drug predmet: stari sklopi ne veljajo (AUDIT-359). Če se sklopi še nalagajo ali jih ni bilo mogoče naložiti,
-    // ostanejo izbrani (AUDIT-360).
+    // Če se sklopi še nalagajo ali jih ni bilo mogoče naložiti, ostanejo izbrani (AUDIT-360). Pri drugem predmetu jih
+    // strežnik zavrže po units_path (AUDIT-359); popravljeno ime istega predmeta (»Matematika 8«) jih ohrani.
     const boxes = [...f.querySelectorAll('input[name="unit"]')];
-    const units = !same ? [] : boxes.length ? boxes.filter((x) => x.checked).map((x) => Number(x.value)) : ev.units || [];
+    const units = boxes.length ? boxes.filter((x) => x.checked).map((x) => Number(x.value)) : ev?.units || [];
     const item = {
       id: ev?.id,
       date: f.date.value,
@@ -330,6 +330,7 @@ async function eventForm(ev = null) {
       subject_name: subject,
       note: f.note.value.trim(),
       units,
+      ...(ev ? { units_path: ev.path ?? null } : {}),
       source: ev?.source || "manual",
       ...(same ? { subject: ev.subject, course: ev.course } : {}),
     };

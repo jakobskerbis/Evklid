@@ -62,6 +62,21 @@ test("AUDIT-359: ko testu spremeniš predmet, se sklopi starega predmeta ne shra
   });
 });
 
+test("AUDIT-359: popravljeno ime istega predmeta ohrani na novo izbrane sklope", opts, async () => {
+  await zUrnikom(async ({ p, odpri, shrani }) => {
+    await odpri();
+    await p.waitForSelector('#sch-event-form input[name="unit"]:checked');
+    await p.uncheck('#sch-event-form input[name="unit"]:checked');
+    const nov = await p.evaluate(() => [...document.querySelectorAll('#sch-event-form input[name="unit"]')].map((x) => x.value).find((v) => v !== "1"));
+    await p.check(`#sch-event-form input[name="unit"][value="${nov}"]`);
+    await p.fill('#sch-event-form [name="subject"]', "Matematika 8");
+    const s = await shrani("isto, drugo ime");
+    assert.deepEqual(s.events[0].units, [Number(nov)]);
+    assert.deepEqual(s.testPlan.units, [Number(nov)]);
+    assert.equal("units_path" in s.events[0], false, "pomožno polje se ne shrani");
+  });
+});
+
 test("AUDIT-360: »Shrani« pred koncem nalaganja sklopov shrani vnos in ohrani sklope", opts, async () => {
   await zUrnikom(async ({ p, odpri, shrani }) => {
     let spusti;
