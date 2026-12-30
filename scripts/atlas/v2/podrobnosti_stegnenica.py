@@ -67,7 +67,7 @@ print("[v2] glava: meja vira (st)", np.degrees(a_m).round(0).tolist(), "dodano",
 # fovea capitis: plitva skledica malo pod in za medialnim polom glavice (vir: izvrtan valj)
 u_f = med - np.tan(np.radians(9)) * osd + np.tan(np.radians(13)) * zad; u_f /= np.linalg.norm(u_f)
 rho = R * np.arccos(np.clip(u_h1 @ u_f, -1, 1))  # razdalja po glavici od središča fovee
-FOV_R, FOV_D, FOV_GOLO = 7.0e-3, 2.2e-3, 0.65  # skledica Ø 14 mm, globina 2,2 mm (v4s4: 1 mm obeh ocenjevalcev ni videl), gola kost Ø 9 mm
+FOV_R, FOV_D, FOV_GOLO = 7.0e-3, 1.7e-3, 0.65  # v4s9: 2,2 → 1,7 mm (ocena 23. 12.: »črna luknja«)  # skledica Ø 14 mm, globina 2,2 mm (v4s4: 1 mm obeh ocenjevalcev ni videl), gola kost Ø 9 mm
 na_glavici = (d_h1 < 1.25 * R) & (u_h1 @ a_gl > 0)
 hr_b[na_glavici & (rho < FOV_GOLO * FOV_R)] = 0.0
 # facies patellaris naj sega višje spredaj (vir: le ~12 mm nad kondili, v resnici ~35 mm): polje hrustanca na sprednji
@@ -240,8 +240,14 @@ G1d = G1d + N1 * hp_m[:, None]
 G1d = G1d + np.outer(stozec_lt, smer_lt)  # v4s7: stožec malega obrtca
 # v4s8 (ocena 16. 12.: linea aspera »širok plitev pas«, odmik po normalah 4,0 → 4,8 mm se ne pozna): pilaster še premik
 # oglišč naravnost nazaj (2,5 mm, σ 2,6 mm od zadnje sredinske črte θ = 0), v srednji tretjini, konca mehka
-_la = gauss(kotna(th1) * r1, 2.6e-3) * smooth(0.24, 0.34, t1) * smooth(0.74, 0.64, t1) * (1 - cart_m)
-G1d = G1d + np.outer(2.5e-3 * K_LA * _la, zad)
+# v4s9 (ocena 23. 12.: še vedno »dva žleba«, v obrisu ni grebena): 2,5 → 5,0 mm, σ 2,6 → 3,2 mm
+_la = gauss(kotna(th1) * r1, 3.2e-3) * smooth(0.24, 0.34, t1) * smooth(0.74, 0.64, t1) * (1 - cart_m)
+G1d = G1d + np.outer(5.0e-3 * K_LA * _la, zad)
+# v4s9 (ocena 23. 12.: crista intertrochanterica manjka, veliki obrtec »ločen rog«): greben premaknemo še naravnost
+# nazaj (2,5 mm, σ 3 mm od poti grebena), da poveže veliki in mali obrtec
+_pot = np.concatenate([np.linspace(a_, b_, 12, endpoint=False) for a_, b_ in zip(cr_sidra[:-1], cr_sidra[1:])] + [np.array([cr_sidra[-1]])])
+_d_cr = np.min(np.stack([np.linalg.norm(G1 - p_, axis=1) for p_ in _pot]), axis=0)
+G1d = G1d + np.outer(2.5e-3 * K_PROKS * gauss(_d_cr, 3.0e-3) * (1 - cart_m) * (t1 > t_lt - 0.01), zad)
 G1d = taubin(G1d, smooth(16e-3, 8e-3, np.linalg.norm(G1 - fos_c, axis=1)), 2.0e-3)  # strop medkondilarne jame brez gube
 # glavica: kapa skoraj na kroglo (ostane 25 % odstopanj vira < 1,5 mm): zapolni izvrtino brez roba in zgladi grbine
 d_h1 = np.linalg.norm(G1d - hc, axis=1); u_h1 = (G1d - hc) / d_h1[:, None]

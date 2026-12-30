@@ -204,8 +204,12 @@ if f_ole is not None:  # grbica vira v fossa olecrani
     G1d = taubin(G1d, smooth(14e-3, 7e-3, np.linalg.norm(G1 - f_ole, axis=1)), 3.0e-3)
 # h1s6 (ocena 16. 12.: medialna ustnica trohleje »prst«): konico zaokrožimo (Taubin ~5 mm okoli najnižje medialne točke)
 _prst = najbolj((t1 < 0.08) & (mlg > ml_zleb), -os_ + 0.3 * med)
-G1d = taubin(G1d, smooth(12e-3, 5e-3, np.linalg.norm(G1 - _prst, axis=1)), 5.0e-3)
+G1d = taubin(G1d, smooth(16e-3, 6e-3, np.linalg.norm(G1 - _prst, axis=1)), 7.0e-3)  # h1s7: širše (5 → 7 mm)
+# h1s7 (ocena 23. 12.: deltoidna grčavina je »stopnica« v lateralnem obrisu): oblika vira okoli nje zglajena (~6 mm)
+G1d = taubin(G1d, smooth(30e-3, 15e-3, np.linalg.norm(G1 - vrh_dt, axis=1)) * (1 - cart_m), 6.0e-3)
 G1d = G1d + N1 * hp_m[:, None]
+# h1s7 (ocena 23. 12.: medialna ustnica je še »zob« pod hrustancem): konico potegnemo 2,5 mm proksimalno (σ 5 mm)
+G1d = G1d + np.outer(2.5e-3 * gauss(np.linalg.norm(G1 - _prst, axis=1), 5.0e-3), os_)
 # glavica: na hrustancu pol poti proti krogli (vir ima grbine < 1,5 mm); rob hrustanca (šiv) v pasu 30° okoli meje
 # zglajen kot radialni odmik od krogle v 3D (σ 2,5 mm) – gladek prehod v anatomski vrat
 kapa = cart1 * glava_obm * smooth(np.radians(-6), np.radians(-14), d_meja)
