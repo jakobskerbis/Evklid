@@ -30,6 +30,12 @@ test("AUDIT-323: brez tangente, kjer odvoda ni", () => {
     ["y = sqrt(x^2)", 0],
     ["y = x^(1/3)", 0],
     ["y = abs(sin(x))", Math.PI],
+    // ponovni pregled ChatGPT (#1680): majhen vogal in vogal na strmem trendu
+    ["y = 0.0001*abs(x)", 0],
+    ["y = 0.0005*abs(x)", 0],
+    ["y = 1000*x+abs(x)", 0],
+    ["y = max(x,0)", 0],
+    ["y = round(x)", 0.5],
   ]) {
     const d = vrstica(f);
     assert.ok(d?.at, f);
@@ -46,10 +52,19 @@ test("AUDIT-323: gladke funkcije ohranijo odvod v točki", () => {
     ["y = sin(x)", 0, 1],
     ["y = e^x", 0, 1],
     ["y = x^3", 0, 0],
+    // velik navpični odmik: šum v številskih odvodih ne sme odvzeti tangente (ChatGPT, #1680)
+    ["y = 10^11+x", 1, 1],
+    ["y = 10^12+x^2", 1, 2],
+    ["y = ln(x)", 1e-8, 1e8],
+    ["y = 0.001*sin(x)+2*ln(x^2+1)+0.001", 0, 0.001],
+    ["y = 0.0001*x", 0, 0.0001],
   ]) {
     const d = vrstica(f);
-    assert.ok(Math.abs(d.at(x) - k) < 1e-9, `${f} pri ${x}: ${d.at(x)}`);
-    assert.ok(Math.abs(d.fn(x) - k) < 1e-9, f);
+    assert.ok(
+      Math.abs(d.at(x) - k) < 1e-9 * Math.max(1, Math.abs(k)),
+      `${f} pri ${x}: ${d.at(x)}`,
+    );
+    assert.ok(Math.abs(d.fn(x) - k) < 1e-9 * Math.max(1, Math.abs(k)), f);
   }
 });
 
