@@ -1,0 +1,61 @@
+name: Sonda (začasna, gre ven pred združitvijo)
+on:
+  push:
+    branches: [claude/project-thread-vz5jiw]
+permissions:
+  contents: read
+env:
+  EVKLID_MOCK: "1"
+  PLAYWRIGHT_VERSION: "1.63.0"
+defaults:
+  run:
+    shell: bash
+jobs:
+  hladna:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with: { path: ~/.cache/ms-playwright, key: "playwright-Linux-1.63.0-chromium-webkit" }
+      - run: echo "IMG=$ImageVersion" >> "$GITHUB_ENV"
+      - id: apt
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with: { path: ~/apt-arhiv, key: "sonda-${{ github.run_id }}-${{ env.IMG }}" }
+      - run: time bash scripts/ci/namesti-brskalnike.sh chromium webkit
+      - run: ls ~/apt-arhiv | wc -l; du -sh ~/apt-arhiv
+      - run: node -e 'const p=require("playwright");(async()=>{for(const n of ["chromium","webkit"]){const b=await p[n].launch();console.log(n,b.version());await b.close()}})()'
+  topla:
+    needs: hladna
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { del: [webgl, gumbi, napis] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund && npm install --no-save --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with: { path: ~/.cache/ms-playwright, key: "playwright-Linux-1.63.0-chromium-webkit" }
+      - run: echo "IMG=$ImageVersion" >> "$GITHUB_ENV"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with: { path: ~/apt-arhiv, key: "sonda-${{ github.run_id }}-${{ env.IMG }}" }
+      - run: time bash scripts/ci/namesti-brskalnike.sh chromium webkit
+      - if: matrix.del == 'webgl'
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          for a in "celica-zivalska 640 520" "celica-zivalska 320 300" "celica-eritrocit 320 300" "atom 320 300"; do echo "== prosto $a"; timeout 120 node .sonda/webgl.mjs $a || true; done
+          for a in "celica-zivalska 640 520" "celica-zivalska 320 300" "celica-eritrocit 320 300"; do echo "== obremenjeno $a"; timeout 200 bash .sonda/obremeni.sh node .sonda/webgl.mjs $a || true; done
+      - if: matrix.del == 'gumbi'
+        run: |
+          git fetch -q --depth 1 origin main; git show FETCH_HEAD:test/kalkulator/audit-199-vrstica-gumbov.test.js > test/kalkulator/star.test.js
+          for i in $(seq 8); do for f in star audit-199-vrstica-gumbov; do echo "$f: $(bash .sonda/obremeni.sh node --test --test-reporter=tap test/kalkulator/$f.test.js 2>&1 | grep -E '^ok|^not ok|error:|duration_ms' | head -3 | cut -c1-260 | tr '\n' ' ')"; done; done
+      - if: matrix.del == 'napis'
+        run: |
+          git fetch -q --depth 1 origin main; git show FETCH_HEAD:test/instruktor/cakanje-napis.test.js > test/instruktor/star.test.js; git show FETCH_HEAD:test/zvezek-zravnaj.test.js > test/star-zravnaj.test.js
+          for i in $(seq 6); do for f in instruktor/star instruktor/cakanje-napis star-zravnaj zvezek-zravnaj; do echo "$f: $(bash .sonda/obremeni.sh node --test --test-reporter=tap test/$f.test.js 2>&1 | grep -E '^not ok|error:|^# (pass|fail|duration)|Timeout' | cut -c1-200 | tr '\n' ' ')"; done; done
