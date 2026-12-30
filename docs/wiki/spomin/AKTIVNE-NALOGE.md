@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 17:04 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:06 UTC.
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** 31. 12. ob 5:10 preveri evklid.app (ikone-3d/zap.webp 200, videz), javi j, zapri nit
-- **Veja:** `claude/project-thread-fkdbjx` na `af4e42990836`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026)
+- **Naslednji korak:** Test, popravek, pregled, CI, združitev, SHA niti pregledov
+- **Veja:** `claude/project-thread-fkdbjx` na `d84413e1adac`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026)
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
