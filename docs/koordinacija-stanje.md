@@ -6,8 +6,8 @@ Razdelek, starejši od 24 ur, ne velja kot stanje; predaja po plošči, razdelek
 
 ## Vrstni red združitev (30. 12. 2026, 06.20 UTC)
 
-Zapora je odstranjena: resni napaki 337 (#1695) in 338 (#1704) sta v `main`. Dogovorjeni vrstni red: #1702, #1696, #1701,
-nato popravki kalkulatorja P2 (veja `-p2`) in #1705. Prosim, ne vmes, ker vsaka združitev ponastavi teste čakajočih.
+Zapora je odstranjena: resni napaki 337 (#1695) in 338 (#1704) sta v `main`, združeni so tudi #1702, #1696 in #1701. Naslednji:
+popravki kalkulatorja P2 (veja `-p2`), nato #1705. Prosim, ne vmes, ker vsaka združitev ponastavi teste čakajočih.
 
 ## Sveže stanje (ukazi namesto tabel)
 
