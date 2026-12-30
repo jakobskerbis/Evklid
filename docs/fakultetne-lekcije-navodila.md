@@ -6,7 +6,7 @@ English on purpose (read by agents). Shared rules, then one section per role. Th
 - The worktree is shared: touch only your lessons and their sketch packages; re-read a file before every edit. No commit, push or sub-agents.
 - Quality at least that of the existing lessons (compare with `UNI-ULFKKT-KI1/viskoznost-in-reynoldsovo-stevilo`, `UNI-ULFKKT-FIZ/prvi-zakon-termodinamike`): worked examples, 3 exam tasks, 5 questions, 3 »premisli«, figures, mind map, sketch. Examples come from the professions of the programmes that have the topic (`node scripts/vsebina/fakultetne-lekcije.js --json`, `programIds`).
 - True statements only: state the conditions; no »vedno«, »samo«, »mora«, »večina« unless strictly true. Recheck every assumption, not only the arithmetic.
-- Constants and material data from a real source (a venv with iapws, CoolProp, cantera, chemicals; otherwise WebSearch), never from memory; mind the physical state and the temperature.
+- Constants and material data from a real source (`https://physics.nist.gov` and `https://webbook.nist.gov` open with curl; a venv with iapws, CoolProp, cantera, chemicals; otherwise WebSearch), never from memory; mind the physical state and the temperature.
 - In `:::simboli` never write `|` inside a formula (use \lvert \rvert). Decimal numbers in a list are separated by semicolons, also in mind maps.
 - Checks: `node scripts/vsebina/check-lesson.js -q <files>`, `node scripts/vsebina/check-gradivo.js -q <mind maps>`, `node --test test/skripte/mat-zapis.test.js test/vsebina/skice.test.js`. Layout: ALWAYS `node scripts/vsebina/preveri-videz-lekcij.cjs --samo <id> [...]`; without `--samo` it runs all lessons.
 - Put `flock /tmp/evklid-brskalnik.lock` before every browser or layout command.
@@ -110,3 +110,7 @@ Pairs in writing order; new topics come before more Lean proofs. After these pai
 - After hamiltonov-formalizem: Hamilton-Jacobi, action-angle variables, perturbations; the variational principle (WMEH2/hamiltonov-princip).
 - After maxwellove-enacbe: radiation (retarded potentials, dipole, antennas), relativistic form of the field, waveguides, dispersion, momentum and stress tensor of the field, higher multipoles.
 - After the KVANT introduction: potential step, finite well, probability current, derivation of barrier transmission, coherent states; rotation and rotation-vibration spectra of molecules.
+- MODERNA1/vodikov-atom-in-kvantna-stevila (formalism is in KVANT): orbital shapes, spectral series and level diagram, history of the Bohr model, descriptive use of quantum numbers.
+- MODERNA1/spin-in-vecelektronski-atomi: screening, configurations, periodic system, Hund's rules, terms, spin-orbit coupling, Zeeman effect.
+- NFIZPRAK5/jedrska-magnetna-resonanca: T₁, T₂, echo, chemical shift. KVANT/perturbacijska-teorija: fine and hyperfine structure, exchange energy.
+- After MODERNA1: bonding and crystal field (MODERNA2/molekule-in-trdna-snov), line intensities and polarisation, Auger effect, helium singlet and triplet, Paschen-Back (perturbacijska-teorija).

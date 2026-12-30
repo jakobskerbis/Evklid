@@ -591,9 +591,11 @@ async function readImage(dataUrl) {
   S.shot = dataUrl;
   S.readOk = false; // ocena branja za pilot samo, ko je branje res teklo (ne ob izpadu ali v preizkusnem načinu)
   render();
+  // zaporedje (AUDIT-350): pozen odziv prve fotografije ne prepiše druge, ki se bere zdaj (kot v readTask)
+  const seq = ++aiSeq;
   try {
     const out = await D.api(`/api/students/${sid()}/scan/read`, { method: "POST", body: { image: dataUrl } });
-    if (S.mode !== "reading") return;
+    if (seq !== aiSeq || S.mode !== "reading") return;
     if (out.mock) {
       S.note = t("scan.mock");
       S.problems = [];
@@ -633,7 +635,7 @@ async function readImage(dataUrl) {
     S.mode = "confirm";
     render();
   } catch (err) {
-    if (S.mode !== "reading") return;
+    if (seq !== aiSeq || S.mode !== "reading") return;
     D.toast(err?.message || t("scan.readFail"));
     S.mode = S.image ? "crop" : "capture";
     render();

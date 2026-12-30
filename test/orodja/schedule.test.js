@@ -342,3 +342,35 @@ test("uvoz .ics: zelo dolg naslov ure se skrajša", () => {
     assert.ok((process.cpuUsage().user - zacetek) / 1e6 < 1.5);
   }
 });
+
+const prijaviUcenca = async (req) => (await req("POST", "/api/students", { name: "Eva", settings: { curriculum_level: "8. razred" } })).body;
+
+test("AUDIT-357: priprava na test ostane, ko je pred testom osem ali več drugih dogodkov", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const naloge = Array.from({ length: 9 }, (_, i) => ({ date: inDays(1), kind: "naloga", name: `Domača naloga ${i + 1}` }));
+    const put = await req("PUT", `/api/students/${s.id}/schedule`, { events: [...naloge, { date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika" }] });
+    const v = put.body.schedule;
+    assert.equal(v.testPlan?.date, inDays(5));
+    assert.equal(v.testPlan.eventId, v.events.find((e) => e.kind === "test").id);
+    // Že nastavljena priprava zaradi osmih dogodkov pred testom ne odpade niti pri naslednjem branju.
+    assert.equal((await req("GET", `/api/students/${s.id}/schedule`)).body.schedule.testPlan?.date, inDays(5));
+  });
+});
+
+test("AUDIT-359: sklopi, ki jih pot novega predmeta nima, ne obdržijo priprave starega predmeta", async () => {
+  await withApp({}, async ({ req }) => {
+    const s = await prijaviUcenca(req);
+    const put = await req("PUT", `/api/students/${s.id}/schedule`, { events: [{ date: inDays(5), kind: "test", name: "Test – Matematika", subject_name: "Matematika", units: [1] }] });
+    const ev = put.body.schedule.events[0];
+    const mat = put.body.schedule.testPlan;
+    assert.deepEqual(mat.units, [1]);
+    const fizika = (units) => req("PUT", `/api/students/${s.id}/schedule`, { events: [{ id: ev.id, date: ev.date, kind: "test", name: "Test – Fizika", subject_name: "Fizika", units }] });
+    const a = (await fizika([59])).body.schedule.testPlan;
+    assert.notEqual(a.path, mat.path);
+    assert.equal(a.subject, "FIZ");
+    assert.ok(a.units.length >= 1 && !a.units.includes(59));
+    // Delno veljavni sklopi: ostanejo veljavni.
+    assert.deepEqual((await fizika([0, 59])).body.schedule.testPlan.units, [0]);
+  });
+});
