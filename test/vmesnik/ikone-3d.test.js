@@ -5,6 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const JAVNO = path.join(import.meta.dirname, "..", "..", "public");
 const beri = (f) => fs.readFileSync(path.join(JAVNO, f), "utf8");
@@ -86,4 +87,23 @@ test("ikone3d: seznam za delo brez povezave ima vse slike; Igriv, zgodovinski sl
   assert.deepEqual(ikone3d(doc(false)).sort(), [...IC.values(), ...HERO.values()].map((u) => `https://a.si/${u}`).sort());
   assert.deepEqual(ikone3d(doc(true)), []);
   assert.match(beri("app.js"), /concat\(ikone3d\(\)\)/);
+});
+
+test("lastne barve: gumb brez preliva, da napis obdrži izračunan kontrast (svetlo s temnim napisom, temno z belim)", () => {
+  const atributi = new Map();
+  const el = () => ({ style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { toggle() {}, add() {}, contains: () => false }, removeAttribute() {}, setAttribute() {}, appendChild() {} });
+  const root = { ...el(), setAttribute: (k, v) => atributi.set(k, v), removeAttribute: (k) => atributi.delete(k) };
+  let shranjeno = "{}";
+  const w = { addEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) };
+  const naslov = { origin: "https://a.si", href: "https://a.si/", pathname: "/" };
+  const okolje = vm.createContext({ window: w, location: naslov, URL, navigator: {}, CustomEvent: class {}, matchMedia: w.matchMedia, localStorage: { getItem: (k) => (k === "evklid.theme" ? shranjeno : null), setItem() {} }, document: { documentElement: root, querySelector: () => null, createElement: el, addEventListener() {} } });
+  vm.runInContext(beri("theme.js"), okolje);
+  const T = w.STEMTheme;
+  const lastne = (s) => (T.apply({ style: "cist", mode: "light", accent: null, light: null, dark: null, ...s }), atributi.has("data-lastne"));
+  assert.equal(lastne({}), false, "privzete barve obdržijo preliv");
+  assert.equal(lastne({ accent: "#404040", light: { bg: "#141414", surface: "#141414" } }), true);
+  assert.equal(lastne({ mode: "dark", accent: "#2563eb", dark: { bg: "#f2f2f2", surface: "#ffffff" } }), true);
+  assert.equal(lastne({}), false);
+  const pravilo = css.indexOf(':root[data-lastne]:not([data-style="igriv"], [data-era]) { --gumb-preliv: none; }');
+  assert.ok(pravilo > css.indexOf(":root.dark:not("), "pravilo je za temnimi vrednostmi (enaka teža)");
 });

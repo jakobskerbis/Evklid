@@ -10,7 +10,7 @@
   --kartica-rob: transparent;
   --polje: color-mix(in srgb, var(--surface) 65%, var(--bg)); /* polja so svetlejša od strani, da niso videti izklopljena */
   --kartica-senca: 0 1px 0 var(--glob-rob) inset, 0 2px 4px rgb(30 52 110 / 0.06), 0 12px 28px -10px rgb(30 52 110 / 0.22);
-  /* Preliv čez --accent se oddalji od barve napisa: kontrast je povsod vsaj tak kot na samem poudarku (tudi lastnem). */
+  /* Preliv čez --accent se oddalji od barve napisa: kontrast je povsod vsaj tak kot na samem poudarku. */
   --gumb-preliv: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.18));
   --gumb-senca: 0 1px 0 rgb(255 255 255 / 0.28) inset, 0 8px 16px -8px rgb(24 52 140 / 0.6);
   --hero-preliv: radial-gradient(130% 150% at 0 0, var(--hero-b) 0, color-mix(in srgb, var(--hero-a) 58%, #0b1230) 52%, color-mix(in srgb, var(--hero-a) 30%, #0b1230) 100%);
@@ -22,6 +22,8 @@
   --gumb-preliv: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent);
   --gumb-senca: 0 1px 0 rgb(255 255 255 / 0.28) inset, 0 8px 16px -8px rgb(0 0 0 / 0.6);
 }
+/* Lastne barve (theme.js data-lastne): napis je lahko temen v svetlem načinu ali bel v temnem, preliv bi mu vzel kontrast. */
+:root[data-lastne]:not([data-style="igriv"], [data-era]) { --gumb-preliv: none; }
 
 /* Javne strani brez theme.js (brez data-style) so temne po napravi (videz-naprave.css): iste vrednosti kot zgoraj. */
 @media (prefers-color-scheme: dark) {

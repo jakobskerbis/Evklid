@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit dfbc00ec5a); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 8e36cc753f); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -32,7 +32,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | Del | Datotek | Vrstic | Glavna datoteka | Lastnik |
 |---|---:|---:|---|---|
 | `public/3d/` | 109 | 50827 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/3d/modeli/celice/index.js)  | – |
-| `public/ (vrh mape)` | 156 | 46115 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
+| `public/ (vrh mape)` | 156 | 46117 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
 | `public/ai-oznaka/` | 3 | 184 | [ai-oznaka.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ai-oznaka/ai-oznaka.js) Oznaka »pogovarjaš se z umetno inteligenco, ne s človekom« (EU AI Act, čl. 50(1); j 18. 11. 2026). | – |
 | `public/games/` | 44 | 31835 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/games/index.js) Razdelek IGRE: mreža pisanih ploščic (kot na portalih z igrami), filtri po področjih in vrstah, | – |
 | `public/graph/` | 58 | 31780 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |

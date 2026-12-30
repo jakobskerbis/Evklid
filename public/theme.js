@@ -569,6 +569,8 @@
     if (c) for (const [k, v] of Object.entries(c.vars)) root.style.setProperty(k, v);
     // Pisani pas (ui.css → »Pisani pas«): slika namesto maske samo, ko jo compute() nastavi.
     if (c && c.vars["--frieze"]) root.setAttribute("data-frieze", ""); else root.removeAttribute("data-frieze");
+    // Lastne barve: gumb brez preliva (globina.css), ker je kontrast izračunan za polno barvo.
+    if (c) root.setAttribute("data-lastne", ""); else root.removeAttribute("data-lastne");
     const meta = document.querySelector('meta[name="theme-color"]');
     const top = c ? c.menu : isDarkMode(s) ? baseOf(s).dark.menu : baseOf(s).light.menu;
     if (meta) meta.setAttribute("content", top);
