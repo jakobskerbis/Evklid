@@ -102,7 +102,7 @@ Pravilo je izkustveno. Napove osnovne konfiguracije večine nevtralnih atomov, n
 |---|---|---|
 | $\mathrm K$ | $[\mathrm{Ar}]\,4\mathrm s$ | $+2{,}67\,\mathrm{eV}$ |
 | $\mathrm{Ca^+}$ | $[\mathrm{Ar}]\,4\mathrm s$ | $+1{,}69\,\mathrm{eV}$ |
-| $\mathrm{Sc^{2+}}$ | $[\mathrm{Ar}]\,3\mathrm d$ | $-3{,}2\,\mathrm{eV}$ |
+| $\mathrm{Sc^{2+}}$ | $[\mathrm{Ar}]\,3\mathrm d$ | $-3{,}17\,\mathrm{eV}$ |
 
 Trditev »$4\mathrm s$ je pod $3\mathrm d$« torej drži za kalij, za $\mathrm{Sc^{2+}}$ pa ne. Z naraščajočim nabojem jedra se orbitala $3\mathrm d$ hitro skrči in njena energija pade. Od skandija do cinka v osnovnem stanju iona $\mathrm M^{2+}$ zato ni elektronov $4\mathrm s$: železo je $[\mathrm{Ar}]\,3\mathrm d^6\,4\mathrm s^2$, $\mathrm{Fe^{2+}}$ pa $[\mathrm{Ar}]\,3\mathrm d^6$.
 
@@ -212,7 +212,15 @@ Za električne dipolne prehode velja $\Delta J = 0, \pm1$ (ne $0 \to 0$) in $\De
 
 $$\frac{\Delta E}{\mu_BB} = g'M' - gM$$
 
-Črtica označuje zgornji nivo. Za natrij dobimo:
+Črtica označuje zgornji nivo.
+
+Preizkusi v skici. Izberi črto $\mathrm D_1$ in iz $J$ in $g_J$ obeh nivojev napovej, na koliko črt se razcepi, nato vklopi polje. Potem napovej še, koliko jih vidimo, če gledamo vzdolž polja. Isto ponovi za $\mathrm D_2$, za kadmij in za železo. Pri kateri črti je dovoljenih prehodov več kot vidnih črt in zakaj?
+
+:::skica crte-v-polju/zeeman
+opis: Interaktivna skica. Zgoraj sta nivoja izbrane črte s podnivoji in dovoljenimi prehodi, spodaj spekter v gigahertzih, polje od 0 do 1 T. Učenec izbere črto, napove število črt in vklopi polje. Pravokotno na polje se D1 razcepi na štiri črte pri ±9,3 in ±18,7 GHz, D2 na šest, kadmijeva črta na tri iz devetih prehodov, železova črta pri 630,25 nm na tri z 2,5-krat večjim razmikom. Vzdolž polja prehodov brez spremembe M ni videti, zato ostanejo pri D1 dve, pri D2 štiri, pri kadmiju in železu dve črti. Slika velja za šibko polje.
+:::
+
+Za natrij dobimo:
 
 :::risba skica
 opis: Razcep treh črt v magnetnem polju, premiki v enotah mu B krat B. Pri normalnem pojavu so tri črte pri −1, 0 in 1. Črta D1 se razcepi na štiri pri ±2/3 in ±4/3. Črta D2 na šest pri ±1/3, ±1 in ±5/3.
@@ -579,7 +587,7 @@ vrednost: (2*sqrt(47.3/13.6)/(3*sqrt(5.14/13.6)))^2 | 4.090
 vrednost: 47.3/5.14 | 9.202
 vrednost: 21534.7/8065.544 | 2.670
 vrednost: 13650.2/8065.544 | 1.6924
-vrednost: 25539.32/8065.544 | 3.2
+vrednost: 25539.32/8065.544 | 3.166
 enako: 6*5/2 | 15
 enako: 1+3+5+5+1 | 15
 vrednost: 27.0/16.4 | 1.646

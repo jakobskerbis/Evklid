@@ -212,6 +212,12 @@ Elektron v $3\mathrm s$. Orbitala $3\mathrm s$ ima majhen notranji vrh pri $0{,}
 
 ### Kaj slika orbitale pokaže in česa ne
 
+Orbitalo navadno narišemo s ploskvijo, znotraj katere je izbrani delež verjetnosti. V skici izberi $n$, $l$ in $m$ ter napovej, koliko vozlov ima orbitala in kakšni so. Začni s $3\mathrm p_z$, nato premakni ploskev z $90$ na $99\,\%$. Na koncu primerjaj $3\mathrm s$, $3\mathrm p$ in $3\mathrm d$: kje so ničle $P(r)$ in koliko je kotnih vozlov?
+
+:::skica vozli-orbitale/orbitala
+opis: Interaktivna skica. Prerez vodikove orbitale skozi jedro in radialna gostota P(r), na začetku za 3p z z m = 0. Učenec izbere n od 1 do 4, l od 0 do 2 in m ter napove število krogelnih in kotnih vozlov. Pri 3p sta krogelni vozel pri razdalji 6 a in kotni vozel v ravnini xy. Ploskev z 90 odstotki verjetnosti sega do 20,7 a, z 99 odstotki do 26,5 a, povprečna razdalja 12,5 a in energija −1,51 eV pa ostaneta enaki.
+:::
+
 **Pokaže**, v katerih smereh in na katerih razdaljah je verjetnost velika, kje so vozli in kakšen predznak ima funkcija. Od predznakov je odvisno, ali se funkciji sosednjih atomov pri prekrivanju ojačita ali oslabita.
 
 **Ne pokaže** pa:
@@ -307,18 +313,18 @@ V primerih so $hc = 1239{,}842\,\mathrm{eV\,nm}$, $R_{\mathrm H} = 109\,677{,}58
 
 ### Primer 1 (lažji): katera črta je to
 
-V vodikovi svetilki izmerimo v zraku črto pri $486{,}135\,\mathrm{nm}$. Lomni količnik zraka je $1{,}000280$. Kolikšna je energija fotona in med katerima nivojema poteka prehod, če se konča na $n_1 = 2$?
+V vodikovi svetilki izmerimo v zraku črto pri $486{,}135\,\mathrm{nm}$. Lomni količnik zraka je $1{,}000279$. Kolikšna je energija fotona in med katerima nivojema poteka prehod, če se konča na $n_1 = 2$?
 
-**Podatki:** $\lambda_{\mathrm{zrak}} = 486{,}135\,\mathrm{nm}$, lomni količnik $1{,}000280$, $n_1 = 2$
+**Podatki:** $\lambda_{\mathrm{zrak}} = 486{,}135\,\mathrm{nm}$, lomni količnik $1{,}000279$, $n_1 = 2$
 **Iščemo:** $E$, $n_2$
 
 :::formula
-$\lambda = 1{,}000280\,\lambda_{\mathrm{zrak}}$, $\quad E = \dfrac{hc}{\lambda}$, $\quad \dfrac{R_{\mathrm H}}{n_2^2} = \dfrac{R_{\mathrm H}}{n_1^2} - \dfrac{1}{\lambda}$
+$\lambda = 1{,}000279\,\lambda_{\mathrm{zrak}}$, $\quad E = \dfrac{hc}{\lambda}$, $\quad \dfrac{R_{\mathrm H}}{n_2^2} = \dfrac{R_{\mathrm H}}{n_1^2} - \dfrac{1}{\lambda}$
 :::
 
 **Rešitev:**
 
-1. Formula velja za vakuum, zato najprej preračunamo: $1{,}000280 \cdot 486{,}135 \approx 486{,}271$ (v $\mathrm{nm}$).
+1. Formula velja za vakuum, zato najprej preračunamo: $1{,}000279 \cdot 486{,}135 \approx 486{,}271$ (v $\mathrm{nm}$).
 2. Energija: $\dfrac{1239{,}842}{486{,}271} \approx 2{,}550$ (v $\mathrm{eV}$).
 3. Valovno število: $\dfrac{10^7}{486{,}271} \approx 20\,564{,}7$ (v $\mathrm{cm^{-1}}$).
 4. Spodnji člen je $\dfrac{109\,677{,}58}{4} \approx 27\,419{,}4$. Zgornji je razlika: $27\,419{,}4 - 20\,564{,}7 = 6854{,}7$.
@@ -596,7 +602,7 @@ R | radialni del valovne funkcije | | m^{-3/2}
 
 <<RACUN
 vrednost: 4/3*pi*0.6287^3*25 | 26.0
-vrednost: 1.000280*486.135 | 486.271
+vrednost: 1.000279*486.135 | 486.271
 vrednost: 1239.842/486.271 | 2.5497
 vrednost: 10^7/486.271 | 20564.7
 vrednost: 109677.58/4 | 27419.4
@@ -643,7 +649,7 @@ vrednost: 2*3.28805*10^6/110^3 | 4.9407
 vrednost: 2*3.28805*10^6/109^3 | 5.0780
 vrednost: 1239.8/2.856 | 434.1
 vrednost: 1+sqrt(17480/(0.75*13.606)) | 42.39
-vrednost: 10.2043*28^2/8046.3 | 0.9943
+vrednost: 10.2043*28^2/8047.82 | 0.9941
 vrednost: 10.2043*73^2/59318 | 0.9167
 vrednost: sqrt(10.2043/1000) | 0.101016
 integral: 4*x^2*exp(-2*x) | x | 0 | oo | 1
