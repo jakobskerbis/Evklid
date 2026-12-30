@@ -141,12 +141,12 @@ $d\sin\theta_m = m\lambda$, $y_m = L\tan\theta_m$, $m_{\max} \le d/\lambda$
 **Rešitev:**
 
 1. Konstanta mrežice: $d = 1\,\mathrm{mm}/600 \approx 1{,}667 \cdot 10^{-6}\,\mathrm{m}$, ker je na milimetru $600$ enako razmaknjenih rež.
-2. Prvi red: $\sin\theta_1 = 5{,}32 \cdot 10^{-7}/1{,}667 \cdot 10^{-6} = 0{,}319$, $\theta_1 \approx 18{,}6^\circ$.
+2. Prvi red: $\sin\theta_1 = 5{,}32 \cdot 10^{-7}/1{,}667 \cdot 10^{-6} \approx 0{,}319$, $\theta_1 \approx 18{,}6^\circ$.
 3. Drugi red: $\sin\theta_2 = 0{,}638$, $\theta_2 \approx 39{,}7^\circ$; sinus je dvakrat večji, ker je $m = 2$, kot sam pa ni dvakrat večji.
-4. Odmika: $y_1 = 1{,}00\,\mathrm{m} \cdot \tan 18{,}6^\circ \approx 0{,}337\,\mathrm{m}$, $y_2 = 1{,}00\,\mathrm{m} \cdot \tan 39{,}7^\circ \approx 0{,}829\,\mathrm{m}$. Ker kot ni majhen, približka $y = m\lambda L/d$ tu ne smemo uporabiti.
+4. Odmika: $y_1 = 1{,}00\,\mathrm{m} \cdot \tan 18{,}6^\circ \approx 0{,}337\,\mathrm{m}$, $y_2 = 1{,}00\,\mathrm{m} \cdot \tan 39{,}67^\circ \approx 0{,}829\,\mathrm{m}$. Ker kot ni majhen, približka $y = m\lambda L/d$ tu ne smemo uporabiti.
 5. Največji red: $d/\lambda = 1{,}667 \cdot 10^{-6}/5{,}32 \cdot 10^{-7} \approx 3{,}13$, torej $m_{\max} = 3$ (kot $\theta_3 \approx 73{,}3^\circ$).
 6. Obratna naloga za rdečo svetlobo: iz odmika najprej kot, $\tan\theta_1' = 0{,}410/1{,}00$, $\theta_1' \approx 22{,}3^\circ$, ker je zaslon pravokoten na smer osrednje pege.
-7. $\lambda' = d\sin\theta_1' = 1{,}667 \cdot 10^{-6} \cdot 0{,}3793\,\mathrm{m} \approx 6{,}32 \cdot 10^{-7}\,\mathrm{m} = 632\,\mathrm{nm}$, ker je $m = 1$.
+7. $\lambda' = d\sin\theta_1' = 1{,}667 \cdot 10^{-6} \cdot 0{,}3794\,\mathrm{m} \approx 6{,}32 \cdot 10^{-7}\,\mathrm{m} = 632\,\mathrm{nm}$, ker je $m = 1$.
 8. $d/\lambda' = 1{,}667 \cdot 10^{-6}/6{,}32 \cdot 10^{-7} \approx 2{,}64$, zato rdeča svetloba da le dva reda na vsako stran; tretji bi zahteval $\sin\theta > 1$.
 9. Odgovor: ojačitvi prvega in drugega reda zelene svetlobe sta pod kotoma približno $18{,}6^\circ$ in $39{,}7^\circ$, na zaslonu $33{,}7\,\mathrm{cm}$ in $82{,}9\,\mathrm{cm}$ od osrednje pege; na vsako stran opazimo največ tri rede (na dovolj velikem zaslonu). Rdeči laser ima valovno dolžino okoli $632\,\mathrm{nm}$ in da le dva reda.
 

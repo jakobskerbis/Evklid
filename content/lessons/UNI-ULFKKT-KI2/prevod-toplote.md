@@ -237,7 +237,7 @@ Inkubator za celične kulture ima notranjo površino sten pri $37\,^\circ\mathrm
 
 **Rešitev:**
 
-1. Stena (zaporedne plasti), najprej ploskovni upor: $R_A = 2 \cdot 0{,}0010/16 + 0{,}040/0{,}030 \approx 1{,}3334\,\mathrm{m^2\,K/W}$, nato $R_s = 1{,}3334/1{,}30\,\mathrm{K/W} \approx 1{,}026\,\mathrm{K/W}$.
+1. Stena (zaporedne plasti), najprej ploskovni upor: $R_A = 2 \cdot 0{,}0010/16 + 0{,}040/0{,}030 \approx 1{,}3335\,\mathrm{m^2\,K/W}$, nato $R_s = 1{,}3335/1{,}30\,\mathrm{K/W} \approx 1{,}026\,\mathrm{K/W}$.
 2. Vrata: $R_A = 2 \cdot 0{,}0040/1{,}0 + 0{,}010/0{,}026 \approx 0{,}3926\,\mathrm{m^2\,K/W}$, nato $R_v = 0{,}3926/0{,}20\,\mathrm{K/W} \approx 1{,}963\,\mathrm{K/W}$.
 3. Stene in vrata so vzporedne poti med istima temperaturama: $\Phi_s = 15/1{,}026\,\mathrm{W} \approx 14{,}62\,\mathrm{W}$, $\Phi_v = 15/1{,}963\,\mathrm{W} \approx 7{,}64\,\mathrm{W}$.
 4. Moč grelnika: $\Phi = 14{,}62\,\mathrm{W} + 7{,}64\,\mathrm{W} \approx 22{,}3\,\mathrm{W}$.
@@ -321,7 +321,7 @@ Upori so zaporedni, isti »tok« $q$ teče skozi vse tri, »napetost« (padec te
 
 ## Drugače: Uporaba v stroki
 
-**Hladilna veriga zdravil.** Cepiva, inzulin in biološka zdravila morajo ostati med $2\,^\circ\mathrm{C}$ in $8\,^\circ\mathrm{C}$. Proizvajalci transportnih škatel izračunajo čas zdržnosti iz $\Phi = \Delta T/R_\mathrm{sk}$ in talilne toplote hladilnih vložkov, nato ga preverijo v komori z vnaprej določenim potekom zunanje temperature. Vakuumski izolacijski paneli imajo $\lambda$ okoli $0{,}004\,\mathrm{W/(m\,K)}$, kar pri enaki debelini podaljša zdržnost skoraj desetkrat glede na polistiren.
+**Hladilna veriga zdravil.** Cepiva, inzulin in biološka zdravila morajo ostati med $2\,^\circ\mathrm{C}$ in $8\,^\circ\mathrm{C}$. Proizvajalci transportnih škatel izračunajo čas zdržnosti iz $\Phi = \Delta T/R_\mathrm{sk}$ in talilne toplote hladilnih vložkov, nato ga preverijo v komori z vnaprej določenim potekom zunanje temperature. Vakuumski izolacijski paneli imajo $\lambda$ okoli $0{,}004\,\mathrm{W/(m\,K)}$, kar pri enaki debelini podaljša zdržnost skoraj devetkrat glede na polistiren.
 
 **Liofilizacija.** Pri sušenju z zamrzovanjem viale stojijo na ogrevanih policah. Toplota mora skozi dno viale, tanko plast zraka pod njim in zamrznjeni produkt do fronte sublimacije. Kontaktni upor med polico in ukrivljenim dnom viale je pogosto največji člen v verigi uporov; zato proizvajalci opreme določajo koeficient prenosa toplote za vsak tip viale posebej.
 
@@ -340,7 +340,7 @@ Koliko toplote na uro izgubi steklo okna v laboratoriju s ploščino $1{,}5\,\ma
 
 **Toplotna enačba.** Če stanje ni stacionarno, bilanca za majhen volumen da $\rho c_p\,\partial T/\partial t = -\nabla\cdot\vec{q} + \dot{q}_V$, kjer je $\dot{q}_V$ moč virov na enoto prostornine. S Fourierovim zakonom in stalno $\lambda$ dobimo $\partial T/\partial t = a\nabla^2T + \dot{q}_V/(\rho c_p)$, kjer je $a = \lambda/(\rho c_p)$ **temperaturna prevodnost** v $\mathrm{m^2/s}$. Čas, v katerem toplota prodre v globino $d$, je reda $d^2/a$: za $1\,\mathrm{cm}$ mesa ($a \approx 1{,}4 \cdot 10^{-7}\,\mathrm{m^2/s}$) je to okoli $12$ minut, za $2\,\mathrm{cm}$ štirikrat več. Zato se debelejši kos toliko počasneje segreje.
 
-**Viri v steni.** Pri enakomernih virih (Joulova toplota v vodniku, presnova v tkivu) iz $\lambda\,\mathrm{d}^2T/\mathrm{d}x^2 = -\dot{q}_V$ sledi paraboličen profil; najvišja temperatura je v notranjosti. Bioinženirji tako modelirajo temperaturo tkiva s Pennesovo enačbo, ki doda še prenos s krvjo.
+**Viri v steni.** Pri enakomernih virih (Joulova toplota v vodniku, presnova v tkivu) iz $\lambda\,\mathrm{d}^2T/\mathrm{d}x^2 = -\dot{q}_V$ sledi paraboličen profil; če sta površini približno enako topli, je najvišja temperatura v notranjosti. Bioinženirji tako modelirajo temperaturo tkiva s Pennesovo enačbo, ki doda še prenos s krvjo.
 
 **Analogija z difuzijo.** Fickov zakon $J = -D\,\mathrm{d}c/\mathrm{d}x$ ima enako obliko kot Fourierov. Upori za prehod snovi skozi membrane, kožo ali sloje tablete se seštevajo enako kot toplotni; transdermalni obliži so načrtovani s takim modelom.
 

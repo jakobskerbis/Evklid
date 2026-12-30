@@ -91,7 +91,7 @@ Pogosto slišiš, da sirena zveni višje, ker je bližje. Bližina pa spremeni l
 
 $$\nu' = \nu\,\frac{c + v_o}{c - v_i}.$$
 
-*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti. Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje. Ko je hitrost izvira večja od $c$, nastane udarni val (Machov stožec, pok letala).
+*Izpeljava:* izvir odda fronto vsako periodo $1/\nu$ in se medtem premakne za $v_i/\nu$, zato je razmik front pred njim $\lambda' = (c - v_i)/\nu$. Opazovalec jih srečuje z relativno hitrostjo $c + v_o$, torej s frekvenco $\nu' = (c + v_o)/\lambda'$. Pri oddaljevanju vstavimo negativni hitrosti (opazovalec se mora oddaljevati počasneje od zvoka, sicer ga fronte ne dohitijo). Gibanje izvira zgosti ali razredči valovne fronte (spremeni valovno dolžino), gibanje opazovalca pa spremeni, kako pogosto fronte srečuje. Ko je hitrost izvira večja od $c$, nastane udarni val (Machov stožec, pok letala).
 
 ## Rešeni primeri
 
@@ -337,7 +337,7 @@ Zvočnik seva enakomerno na vse strani z zvočno močjo $0{,}10\,\mathrm{W}$. Ko
 1. **Površina krogle** na $5{,}0\,\mathrm{m}$: $4\pi r^2 = 4\pi \cdot 25\,\mathrm{m^2} \approx 314\,\mathrm{m^2}$.
 2. **Jakost:** $j = 0{,}10\,\mathrm{W}/314\,\mathrm{m^2} \approx 3{,}2 \cdot 10^{-4}\,\mathrm{W/m^2}$.
 3. **Razmerje s pragom:** $j/j_0 = 3{,}2 \cdot 10^{-4}/10^{-12} = 3{,}2 \cdot 10^{8}$.
-4. **Raven:** $L = 10\,\mathrm{dB} \cdot \log_{10}(3{,}2 \cdot 10^8) \approx 10\,\mathrm{dB} \cdot 8{,}50 = 85\,\mathrm{dB}$.
+4. **Raven:** $L = 10\,\mathrm{dB} \cdot \log_{10}(3{,}2 \cdot 10^8) \approx 10\,\mathrm{dB} \cdot 8{,}505 \approx 85\,\mathrm{dB}$.
 5. **Na dvojni razdalji** je jakost štirikrat manjša, $j \approx 8{,}0 \cdot 10^{-5}\,\mathrm{W/m^2}$, raven pa $L \approx 79\,\mathrm{dB}$.
 6. **Pravilo:** dvojna razdalja zmanjša raven za $10\,\mathrm{dB} \cdot \log_{10}4 \approx 6\,\mathrm{dB}$.
 

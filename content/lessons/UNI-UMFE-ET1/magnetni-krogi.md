@@ -177,8 +177,8 @@ Na srednjem stebru je padec $2 \cdot 10^{5} \cdot 2 \cdot 10^{-3}\,\mathrm{A} = 
 ## Pogoste napake
 
 - **»Železa je največ, torej prevlada.«** Študent primerja geometrijski dolžini $100\,\mathrm{mm}$ in $1\,\mathrm{mm}$. Ker je $\mu_{\mathrm{r}}$ železa nekaj tisoč, je magnetni upor železa velikokrat manjši. Popravek: železo pretvori v enakovredno dolžino zraka $l_{\mathrm{Fe}}/\mu_{\mathrm{r}}$ in šele nato primerjaj.
-- **V razcepišču sešteva gostote $B$.** Če imajo stebri različne preseke, so tudi gostote različne. Ohranja se pretok, ne gostota. Popravek: Kirchhoffov zakon zapiši za $\Phi$, gostoto v vsakem stebru izračunaj posebej z $B = \Phi/A$.
-- **Celo vzbujanje na stranski steber.** Študent deli $\Theta$ kar z $R_1$ in pozabi, da del magnetne napetosti porabi srednji steber. Tako dobi v veji več pretoka, kot ga je v celem krogu. Popravek: najprej skupni upor in skupni pretok, nato padec $V_{\mathrm{p}}$ na vzporedni veji.
+- **V razcepišču sešteva gostote $B$.** Če imajo stebri različne preseke, so tudi gostote v splošnem različne. Ohranja se pretok, ne gostota. Popravek: Kirchhoffov zakon zapiši za $\Phi$, gostoto v vsakem stebru izračunaj posebej z $B = \Phi/A$.
+- **Celo vzbujanje na stranski steber.** Študent deli $\Theta$ kar z $R_1$ in pozabi, da del magnetne napetosti porabi srednji steber. V Primeru 3 tako dobi v veji več pretoka, kot ga je v celem krogu. Popravek: najprej skupni upor in skupni pretok, nato padec $V_{\mathrm{p}}$ na vzporedni veji.
 - **Brez ovojev ali brez pretvorbe enot.** Kdor vzame $\Theta = I$, dobi $N$-krat premajhen pretok. Kdor vstavi presek v $\mathrm{cm^2}$, se zmoti za faktor $10^{4}$. Popravek: $\Theta = N I$ ter $1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$, $1\,\mathrm{mm} = 10^{-3}\,\mathrm{m}$.
 - **Stalni $\mu_{\mathrm{r}}$ pri vsaki gostoti.** Rezultat $B = 2{,}5\,\mathrm{T}$ v železu ni mogoč, ker je železo že nasičeno. Popravek: preveri $B$; nad približno $1{,}5\,\mathrm{T}$ vzemi krivuljo magnetenja.
 

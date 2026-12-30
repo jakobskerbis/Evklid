@@ -261,7 +261,7 @@ Prvi zakon si predstavljaj kot bančni račun: notranja energija je stanje na ra
 
 ## Drugače: Uporaba v stroki
 
-**Bombni kalorimeter.** V zaprti jekleni posodi (stalna prostornina, $A = 0$) izmerimo $Q_V = \Delta W_n$ sežiga, v tabelah pa potrebujemo $\Delta H = \Delta W_n + \Delta(pV) \approx \Delta W_n + \Delta n_{\text{plin}}RT$. Pri sežigu benzojske kisline, s katero kalorimetre umerjamo, je $\Delta n_{\text{plin}} = 7 - 7{,}5 = -0{,}5$ na mol, zato se $\Delta H$ in $\Delta W_n$ razlikujeta le za okoli $1{,}24\,\mathrm{kJ/mol}$ pri skoraj $3230\,\mathrm{kJ/mol}$.
+**Bombni kalorimeter.** V zaprti jekleni posodi (stalna prostornina, $A = 0$) izmerimo $Q_V = \Delta W_n$ sežiga, v tabelah pa potrebujemo $\Delta H = \Delta W_n + \Delta(pV) \approx \Delta W_n + \Delta n_{\text{plin}}RT$. Pri sežigu benzojske kisline, s katero kalorimetre umerjamo, je $\Delta n_{\text{plin}} = 7 - 7{,}5 = -0{,}5$ na mol, zato se $\Delta H$ in $\Delta W_n$ pri $25\,^\circ\mathrm{C}$ razlikujeta le za okoli $1{,}24\,\mathrm{kJ/mol}$ pri skoraj $3230\,\mathrm{kJ/mol}$.
 
 **Večstopenjski kompresorji.** Adiabatno stiskanje zraka z $1$ na $9\,\mathrm{bar}$ ga segreje s $300\,\mathrm{K}$ na okoli $562\,\mathrm{K}$. Če stiskamo v dveh stopnjah po razmerju $3$ in zrak med njima ohladimo nazaj na $300\,\mathrm{K}$, se v vsaki stopnji segreje le na okoli $411\,\mathrm{K}$; pot se približa izotermi in kompresor porabi okoli $16\,\%$ manj dela (pri pretočnem stroju je delo na mol $C_p\Delta T$).
 
