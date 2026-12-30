@@ -310,16 +310,6 @@ async function eventForm(ev = null) {
     await save({ events: data.schedule.events.filter((x) => x.id !== ev.id) });
     render();
   });
-  // Sklopi učne poti (če ima predmet pot v aplikaciji): iz njih so vaje v Pripravi na test.
-  if (ev?.path && TEST_KINDS.includes(ev.kind)) {
-    const path = await D.api(`/api/students/${sid()}/path?key=${encodeURIComponent(ev.path)}`).catch(() => null);
-    if (path?.units?.length) {
-      const chosen = new Set(ev.units || []);
-      f.querySelector(".sch-units").innerHTML = `<fieldset><legend>${t("sch.units")}</legend><div class="tp-units">${path.units
-        .map((u, i) => (u.hasPractice ? `<label class="check"><input type="checkbox" name="unit" value="${i}" ${chosen.has(i) ? "checked" : ""}> ${esc(u.title)}</label>` : ""))
-        .join("")}</div><small class="muted">${t("sch.unitsNote")}</small></fieldset>`;
-    }
-  }
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!f.date.value) return (f.querySelector(".sch-err").textContent = t("sch.errDate"));
@@ -327,6 +317,10 @@ async function eventForm(ev = null) {
     const kindName = t(`sch.kind.${f.kind.value}`).split(" / ")[0];
     // Ime predmeta je nespremenjeno: ostaneta predmet aplikacije in (uvoženo) ime dogodka.
     const same = ev && subject === subjectOf(ev);
+    // Če se sklopi še nalagajo ali jih ni bilo mogoče naložiti, ostanejo izbrani (AUDIT-360). Pri drugem predmetu jih
+    // strežnik zavrže po units_path (AUDIT-359); popravljeno ime istega predmeta (»Matematika 8«) jih ohrani.
+    const boxes = [...f.querySelectorAll('input[name="unit"]')];
+    const units = boxes.length ? boxes.filter((x) => x.checked).map((x) => Number(x.value)) : ev?.units || [];
     const item = {
       id: ev?.id,
       date: f.date.value,
@@ -335,7 +329,8 @@ async function eventForm(ev = null) {
       name: same && !subject ? ev.name : subject ? `${kindName} – ${subject}` : kindName,
       subject_name: subject,
       note: f.note.value.trim(),
-      units: [...f.querySelectorAll('input[name="unit"]:checked')].map((x) => Number(x.value)),
+      units,
+      ...(ev ? { units_path: ev.path ?? null } : {}),
       source: ev?.source || "manual",
       ...(same ? { subject: ev.subject, course: ev.course } : {}),
     };
@@ -354,6 +349,17 @@ async function eventForm(ev = null) {
       f.querySelector(".sch-err").textContent = err.message;
     }
   });
+  // Po poslušalcih: »Shrani« pred koncem nalaganja sklopov ne sme ponovno naložiti strani (AUDIT-360).
+  // Sklopi učne poti (če ima predmet pot v aplikaciji): iz njih so vaje v Pripravi na test.
+  if (ev?.path && TEST_KINDS.includes(ev.kind)) {
+    const path = await D.api(`/api/students/${sid()}/path?key=${encodeURIComponent(ev.path)}`).catch(() => null);
+    if (path?.units?.length) {
+      const chosen = new Set(ev.units || []);
+      f.querySelector(".sch-units").innerHTML = `<fieldset><legend>${t("sch.units")}</legend><div class="tp-units">${path.units
+        .map((u, i) => (u.hasPractice ? `<label class="check"><input type="checkbox" name="unit" value="${i}" ${chosen.has(i) ? "checked" : ""}> ${esc(u.title)}</label>` : ""))
+        .join("")}</div><small class="muted">${t("sch.unitsNote")}</small></fieldset>`;
+    }
+  }
 }
 // Ime predmeta, kot ga je vpisal učenec (»Test – Matematika« → »Matematika«).
 function subjectOf(ev) {

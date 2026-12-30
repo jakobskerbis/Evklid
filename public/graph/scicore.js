@@ -318,7 +318,7 @@ export function unknownsOf(node, vars = {}) {
  */
 export function evaluate(text, env = {}) {
   // »72 km/h → m/s« natipkano ali prilepljeno (AUDIT-248): kot iz menija Enote, ob nejasnem zapisu navodilo
-  const tp = tipkanaPretvorba(text);
+  const tp = tipkanaPretvorba(text, env.comma !== false);
   if (tp?.hint) return unitErr("unitTarget", { typed: true });
   if (tp) text = tp.text;
   if (hasUnits(text) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(String(text ?? "")))) return evaluateUnits(String(text ?? ""), env);

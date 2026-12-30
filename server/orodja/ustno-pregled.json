@@ -5141,6 +5141,38 @@
    "h": "ff687cfbc454",
    "o": "D"
   },
+  "UNI-ULFKKT-KVANT/harmonski-oscilator#p0": {
+   "h": "6dab993e4347",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/harmonski-oscilator#p1": {
+   "h": "9fb3d0e7e1a3",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/spin#p1": {
+   "h": "28bd0eb1f61f",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/uvod-v-kvantno-mehaniko#p0": {
+   "h": "0186ca06c9d0",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/uvod-v-kvantno-mehaniko#p1": {
+   "h": "851b63c19b24",
+   "o": "D",
+   "k": [
+    "Elektron. Prepustnost debele pregrade z debelino $d$ pada kot $\\mathrm e^{-2\\kappa d}$, kjer je $\\kappa = \\sqrt{2m(V_0 - E)}/\\hbar$",
+    "Eksponent $2\\kappa d$ je torej sorazmeren s korenom iz mase, proton pa ima približno $1836$-krat večjo maso, zato je njegov eksponent približno $43$-krat večji"
+   ]
+  },
+  "UNI-ULFKKT-KVANT/vrtilna-kolicina-in-vodikov-atom#p0": {
+   "h": "84cc700c664c",
+   "o": "D"
+  },
+  "UNI-ULFKKT-KVANT/vrtilna-kolicina-in-vodikov-atom#p1": {
+   "h": "e68aafed5f62",
+   "o": "D"
+  },
   "UNI-ULFKKT-MAT/diferencialne-enacbe-prvega-reda#p0": {
    "h": "e789b53fa7b4",
    "o": "I",

@@ -1394,6 +1394,11 @@ def op_ineq(text, var, claimed):
             truth = sp.Intersection(sp.S.Reals, sp.reduce_inequalities([ineq], x).as_set())
         except (sp.PolynomialError, sp.CoercionFailed, NotImplementedError, ValueError):
             raise Unsure("reševalnik ne najde vseh rešitev")
+    # Definicijsko območje neokrajšanega zapisa (AUDIT-328): SymPy exp(ln(x)) ob branju okrajša v x, (1/(x−1))^(−1) v x − 1
+    # in x/x v 1, zato bi rešitev vključevala točke, kjer zapis ni definiran (x ≤ 0, x = 1, x = 0).
+    pog = _pogoji(m.group(1), [str(x)]) + _pogoji(m.group(3), [str(x)])
+    if pog:
+        truth = sp.Intersection(truth, _obmocje_pogojev(pog, x))
     claim = parse_set(claimed, x)
     claim = _racionalno(claim)  # decimalke kot ulomki: meje intervalov primerjamo točno
     if truth.has(sp.ConditionSet) or claim.has(sp.ConditionSet) or truth.free_symbols or claim.free_symbols:
