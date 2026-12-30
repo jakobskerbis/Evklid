@@ -170,8 +170,9 @@ function section(lesson, re) {
  * vprašanj iz :::premisli, ki niso ročno pregledana (pregled: false le za teste in skript za pregled).
  * @returns {Array<{id, topicId, vrsta, besedilo, vzorec, pojmi}>}
  */
-export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true } = {}) {
+export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregled = true, izvirnik = null } = {}) {
   if (!lesson) return [];
+  const en = lesson.lang === "en"; // angleški prevod lekcije (content/prevodi/en); naslovi razdelkov ostanejo slovenski
   // Oznaka »(višja raven)« (docs/matura-katalog.md) je za učbenik: v ustnem vprašanju in vzorcu je ni, zgoščene
   // vrednosti ročnih pregledov pa ostanejo enake kot pred oznako.
   lesson = { ...lesson, sections: (lesson.sections || []).map((s) => ({ ...s, md: brezOznakeRavni(s.md) })) };
@@ -190,7 +191,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
       const b = besedilo.replace(READ_ON, "").trim() || besedilo;
       const v = dropNamedSentences(vzorec, b);
       // Računsko vprašanje (»Koliko je …?«) oceni koda kot račun iz Vadnice; brez jasnega rezultata ga izločimo.
-      const q = CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
+      const q = !en && CALC_RE.test(b) ? lessonCalc(id, topicId, b, v) : { id, topicId, vrsta: "razlozi", besedilo: b, vzorec: v, pojmi: keyPoints(v) };
       if (q) out.push({ ...q, h });
     }
     i++;
@@ -218,7 +219,7 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     // Pojem o izvoru napake (»Ker … se zdi«, »Učenec misli«, »Kdor napiše«): vprašanje vpraša tudi po vzroku, sicer bi
     // točkovnik zahteval nevprašano (vzorec 2: #8, #11, #21, #24, #26). Med naslovom in navodilom je ločilo (premor).
     const ask = pojmi.some((p) => ORIGIN_RE.test(p)) ? "Zakaj se ljudje tako zmotijo, kaj je narobe in kako je prav?" : "Pojasni, kaj je tu narobe in kako je prav.";
-    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
+    out.push({ id: `${topicId}#n${j}`, topicId, vrsta: "napaka", naslov, besedilo: en ? `A common mistake in this topic: “${naslov.replace(/^[“"]|[.]?[”"]$/g, "")}”. Explain what is wrong here and what is right.` : `Pogosta napaka pri tej snovi: ${quoted}. ${ask}`, vzorec: clean(m[2]), pojmi, hn: textHash(b, "") });
   });
   const sum = summaryItems(section(lesson, /^povzetek$/i));
   if (sum.length >= 2) {
@@ -229,10 +230,15 @@ export function lessonQuestions(topicId, lesson, name = "", { raw = false, pregl
     const izbrani = vsi.map((p, i) => ({ p, i })).filter(({ p, i }) => cela(p, i));
     izbrani.sort((a, b) => (sum.vrste[a.i] === "tabela") - (sum.vrste[b.i] === "tabela"));
     const pojmi = (izbrani.length >= 2 ? izbrani.map((x) => x.p) : vsi).slice(0, 4);
-    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
+    out.push({ id: `${topicId}#s`, topicId, vrsta: "povzetek", naslov: name, besedilo: en ? `Say what you know about the topic “${name || "of this lesson"}”. Mention the main points.` : `Povej, kaj veš o temi »${name || "te lekcije"}«. Omeni glavne stvari.`, vzorec: sum.join("\n"), pojmi });
   }
   if (raw) return out;
   const auto = out.map((q) => pruneNames(pruneNumbers(q))).filter((q) => !questionProblem(q));
+  if (en && pregled) {
+    // Ročni pregled velja za slovensko besedilo: iz prevoda ostanejo vprašanja, katerih slovenski izvirnik je potrjen.
+    const potrjena = new Map(lessonQuestions(topicId, izvirnik).map((q) => [q.id, q]));
+    return auto.filter((q) => potrjena.get(q.id)?.vrsta === q.vrsta);
+  }
   return pregled ? auto.map((q) => reviewed(q)).filter(Boolean) : auto;
 }
 
@@ -589,10 +595,11 @@ function lessonCalc(id, topicId, besedilo, vzorec) {
 }
 
 // Računska naloga iz Vadnice (samo številski odgovor): pojma sta pot (oceni model) in rezultat (preveri koda).
-export function practiceQuestion(topicId, seed) {
+export function practiceQuestion(topicId, seed, jezik = "sl") {
+  const en = jezik === "en";
   let task = null;
   try {
-    task = generateTask(topicId, 1, seed, "sl");
+    task = generateTask(topicId, 1, seed, en ? "en-GB" : "sl");
   } catch {
     return null;
   }
@@ -600,7 +607,7 @@ export function practiceQuestion(topicId, seed) {
   const formula = [].concat(task.formula || []).filter(Boolean);
   // Formula generatorja ni nujno pot te naloge (vzorec 2: #77 »$a^{-n} = 1/a^n$« pri $f(1)$, #79 razcep tričlena pri
   // izpostavljanju $x$): pot presodi model po rešitvi.
-  const pot = "Pravilna pot do rezultata";
+  const pot = en ? "A correct method" : "Pravilna pot do rezultata";
   return {
     id: `${topicId}#r${seed}`,
     topicId,
@@ -608,7 +615,7 @@ export function practiceQuestion(topicId, seed) {
     besedilo: task.text,
     vzorec: task.solution || (formula.length ? `$${formula[0]}$` : ""),
     // Brez enote (verjetnost, Newtonova metoda …) »Pravilen rezultat« (pregled vzorca #70, #73).
-    pojmi: [pot, task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
+    pojmi: [pot, en ? `The correct result${task.answer.unit ? " with its unit" : ""}` : task.answer.unit ? "Pravilen rezultat z enoto" : "Pravilen rezultat"],
     enota: task.answer.unit || null,
     odgovor: task.answer,
   };
@@ -635,13 +642,13 @@ export function pickQuestions(topics, n, seed = 1) {
   };
   const pools = topics
     .map((t) => {
-      const qs = lessonQuestions(t.id, t.lesson, t.name);
+      const qs = lessonQuestions(t.id, t.lesson, t.name, { izvirnik: t.izvirnik });
       const byKind = (k) => shuffle(qs.filter((q) => q.vrsta === k));
       const p = byKind("razlozi");
       const e = byKind("napaka");
       const s = byKind("povzetek");
       const lc = byKind("izracunaj");
-      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31)) : null) || lc.shift();
+      const calc = (t.practice ? practiceQuestion(t.id, Math.floor(r() * 2 ** 31), t.lesson?.lang) : null) || lc.shift();
       // Vrstni red v temi: premisli, napaka, račun, povzetek, nato ostalo.
       const order = [p.shift(), e.shift(), calc, s.shift(), ...p, ...e, ...lc].filter(Boolean);
       return order;

@@ -5,6 +5,7 @@
 // napako, ki jo koda prepozna (kjer je ne, ne ugiba).
 import { NOTE_TAG } from "../live-check.js";
 import { checkAnswer, fmt } from "../practice/check.js";
+import { zaPreverjanje } from "../practice/naloga-en.js";
 import * as MATH from "../../public/graph/math.js";
 import { ONE_SHOT } from "../napredek/progress.js";
 import { optionsAreTex } from "../practice/index.js";
@@ -52,7 +53,7 @@ export function diagnoza(payload, lastAnswer) {
   if (!answer || lastAnswer == null || String(lastAnswer).trim() === "") return { pravilno: null, zaokrozitev: false, napaka: null };
   let res;
   try {
-    res = checkAnswer(answer, String(lastAnswer), { convert: true, text: payload.text, find: payload.data?.find, math: MATH });
+    res = checkAnswer(answer, String(lastAnswer), { convert: true, ...zaPreverjanje(payload), math: MATH });
   } catch {
     return { pravilno: null, zaokrozitev: false, napaka: null };
   }
@@ -100,3 +101,5 @@ export function vajaOpomba(task) {
   lines.push(`</${NOTE_TAG}>`);
   return lines.join("\n");
 }
+
+export { besediloPomoci } from "./pomoc-naloge.js";

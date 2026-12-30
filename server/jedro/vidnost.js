@@ -16,6 +16,7 @@ import { PAPERS_SI } from "../izpiti/exam-papers-si.js";
 import { LEVEL_PRICES, FAMILY_PRICES, TRIAL_DAYS, freeDailyQuestions } from "../accounts/plans.js";
 import { personalDailyQuestions } from "../placila/pravice.js";
 import { icon } from "../../public/icons.js";
+import { STRANI, angleskeStaticne } from "../prevodi/strani.js";
 import { storeAppRequest } from "../mobile/trgovina.js";
 import { latestMeasurement, measurementError, pctText, slDate } from "../../scripts/meritve/meritev-natancnosti.js";
 
@@ -180,8 +181,10 @@ export function robotsTxt() {
 }
 
 export function sitemapXml() {
-  const urls = PUBLIC_PAGES.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  // Strani z angleško različico (?l=en, server/prevodi/strani.js) imajo zapis za oba jezika.
+  const alt = (p) => `<xhtml:link rel="alternate" hreflang="sl" href="${ORIGIN}${p}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${p}?l=en"/>`;
+  const urls = PUBLIC_PAGES.flatMap((p) => (STRANI.includes(p) ? [p, `${p}?l=en`].map((u) => `  <url><loc>${ORIGIN}${u}</loc>${alt(p)}</url>`) : [`  <url><loc>${ORIGIN}${p}</loc></url>`])).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
 // llms.txt (https://llmstxt.org): kratka dejstva za pomočnike AI, slovensko in angleško.
@@ -368,6 +371,7 @@ export function mountVidnost(app, store = null) {
       res.type(type).send((body ||= make()));
     };
   };
+  app.use(angleskeStaticne(publicDir)); // angleške Za starše, Garancija, Pogoji in Zasebnost (za števcem obiskov)
   app.get("/robots.txt", text("text/plain; charset=utf-8", robotsTxt));
   app.get("/sitemap.xml", text("application/xml; charset=utf-8", sitemapXml));
   app.get("/llms.txt", text("text/plain; charset=utf-8", () => llmsTxt()));

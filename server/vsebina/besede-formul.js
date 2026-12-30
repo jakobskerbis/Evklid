@@ -1,0 +1,42 @@
+// Kratke slovenske besede in okrajšave v formulah (»T_{\text{voda}}«, »5\,\mathrm{dni}«, »v_{vrh}«), ki jih lekcije.mjs
+// prevajalcu ne pokaže (do štiri črke brez šumnikov so videti kot enota). Zamenjava je enaka v formuli, v razlagi oznak
+// (:::simboli) in v napisu risbe, zato klik na simbol še najde pomen. Popravi že sestavljene prevode:
+//   node scripts/prevodi/besede-formul.mjs
+const par = (s) => new Map(s.trim().split(/\s*;\s*/).filter(Boolean).map((x) => x.split("=").map((y) => y.trim())));
+// Cela skupina \text{…}, \mathrm{…} (tudi v indeksu).
+const FRAZE = par(`vsaj dva isti dan = at least two on the same day; vsaj en = at least one; vsaj = at least; suhi zrak = dry air; red vezi = bond order;
+  samo za = only for; delo v kWh = energy in kWh; cena 1 kosa = price of 1 piece; vseh sil = all forces; mio. let = million years; os = axis;
+  let = years; led = ice; ne = not; ali = or; deli = divides; sod = even; lih = odd; sodo = even; liho = odd; soda = even; liha = odd`);
+// Beseda kjer koli v skupini.
+const BESEDE = par(`voda=water; vode=water; vodo=water; dan=day; dni=days; leto=year; leta=years; teden=week; zrak=air; zraka=air; plin=gas; ledu=ice; les=wood; telo=body;
+  soli=salt; baza=base; baze=base; masa=mass; cena=price; vlak=train; roka=arm; sova=owl; konj=horse; osel=donkey; mula=mule; kisa=vinegar; sode=soda;
+  jod=iodine; nova=new; prva=first; zdaj=now; prej=before; snov=substance; snovi=substance; vzorca=sample; vsi=all; vse=all; meja=limit; gozd=forest;
+  trak=strip; prah=powder; luna=Moon; olje=oil; moka=flour; pica=pizza; pita=pie; igra=game; kruh=bread; sir=cheese; zmes=mixture; faza=phase;
+  vir=source; vira=source; viri=sources; brat=brother; bajt=byte; amid=amide; eter=ether; akva=aqua; amin=amine; poti=paths; grb=heads;
+  enot=units; neto=net; oddana=lost; prejeta=gained; hitrost=speed; sila=force; stran=side`);
+// Samo cel indeks: _{…}, _\mathrm{…}, _\text{…}.
+const INDEKSI = par(`tr=fr; ef=eff; teor=theor; dej=act; izp=vap; vz=samp; izg=loss; zun=ext; dov=in; odv=out; vst=in; izst=out; not=int; notr=int; pred=before;
+  po=after; tal=fus; kor=useful; vl=in; vr=string; kis=acid; suho=dry; lok=loc; izr=calc; izm=meas; mer=meas; tek=run; kal=cal; odp=res; odp.=res;
+  dod=add; izs=sec; povp=avg; eksp=exp; krit=crit; nas=sat; ravn=eq; ravn.=eq; potr=req; zg=up; vrt=rot; nad=gauge; pod=sur; hidr=hyd; izol=iso;
+  kons=cons; izh=out; vh=in; op=obs; sr=avg; oks=ox; bakt=bact; evk=euk; cit=cyt; vod=aq; rob=edge; mezo=meso; mir=rest; vez=con; sk=tot; skup=tot; cel=tot;
+  cev=tube; bel=white; bel.=white; rum=yellow; vrh=top; tla=bottom; spredaj=front; valj=cyl; stožec=cone; les=wood; led=ice; glc=glc`);
+const OPERATORJI = [[/\\operatorname\{sl\}|\\mathrm\{sl\}(?=\s*[A-Z(])/g, "\\operatorname{tr}"], [/\\operatorname\{sh\}/g, "\\sinh"], [/\\operatorname\{ch\}/g, "\\cosh"], [/\\operatorname\{arsh\}/g, "\\operatorname{arsinh}"], [/\\operatorname\{arch\}/g, "\\operatorname{arcosh}"]];
+
+const SKUPINA = /(_\s*)?\\(text|mathrm|textbf|textit|mathit|mathbf|mbox)\s*\{([^{}]*)\}|(_)\{(\s*[a-zčšž.]{2,}\s*)\}/g;
+/** Formula, vrstica :::simboli ali napis risbe s prevedenimi kratkimi besedami. */
+export function besedeFormule(s) {
+  for (const [re, v] of OPERATORJI) s = s.replace(re, v);
+  return s.replace(SKUPINA, (m, indeks, _u, vsebina, goli, golo, mesto, celo) => {
+    const b = (vsebina ?? golo).trim();
+    if (!b) return m;
+    let en = indeks || goli ? (b === "vz" && celo[mesto - 1] === "F" ? "b" : INDEKSI.get(b)) : undefined; // F_vz je vzgon (buoyancy), A_vz vzorec
+    en ??= FRAZE.get(b) ?? (/^let\b/.test(b) ? undefined : b.replace(/(?<![\p{L}\\])\p{Ll}+(?!\p{L})/gu, (w) => BESEDE.get(w) ?? w));
+    return en === undefined || en === b ? m : m.replace(b, () => en);
+  });
+}
+/** Celo besedilo prevoda: brez glave, bloka <<RACUN …>> in programske kode. */
+export const besedeVPrevodu = (md) =>
+  md
+    .split(/(^---\n[\s\S]*?\n---\n|<<\s*RA[CČ]UN\b[\s\S]*?>>|```[\s\S]*?```)/)
+    .map((k, i) => (i % 2 ? k : besedeFormule(k)))
+    .join("");

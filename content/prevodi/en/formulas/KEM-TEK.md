@@ -8,7 +8,7 @@ izvirnik: a6a309c788ca
 | Particles in an atom and an ion | $N = A - Z$, $\; n_e = Z - q$ |
 | Relative atomic mass | $A_r = x_1 A_1 + x_2 A_2 + \dots$, $\; x_1 + x_2 + \dots = 1$ |
 | Shells and orbitals | $l = 0, 1, \dots, n - 1$; a subshell has $2 l + 1$ orbitals, a shell has $n^2$ orbitals and at most $2 n^2$ electrons |
-| Effective nuclear charge | $Z_{ef} \approx Z - S$ |
+| Effective nuclear charge | $Z_{eff} \approx Z - S$ |
 | Periodic properties | atomic radius increases downwards and to the left; ionisation energy and electronegativity increase upwards and to the right |
 | Successive ionisation energies | a large jump $\dfrac{E_{i,k+1}}{E_{i,k}}$ shows the transition to an inner shell (the atom has $k$ outer electrons) |
 | Photon, energy per atom | $E = h f = \dfrac{h c}{\lambda}$, $\; E = \dfrac{E_{i,1}}{N_A}$ |
@@ -25,7 +25,7 @@ A_1, A_2 | relative atomic masses of the individual isotopes | | – |
 x_1, x_2 | fractions of the individual isotopes | | – |
 n | principal quantum number (shell number) | | – |
 l | azimuthal quantum number | | – | $0$: s, $1$: p, $2$: d, $3$: f
-Z_{ef} | effective nuclear charge | Z_{ef} \approx Z - S | – |
+Z_{eff} | effective nuclear charge | Z_{eff} \approx Z - S | – |
 S | number of inner electrons (shielding) | | – |
 E_{i,k} | $k$-th successive ionisation energy | | kJ/mol | $E_{i,1}$: first ionisation energy
 k | number of the electron removed, in order | | – |
@@ -84,8 +84,8 @@ D | degree of unsaturation | D = \dfrac{2 x + 2 - y}{2} | – |
 | Mass fraction of an element | $w(\mathrm{X}) = \dfrac{a \cdot A_r(\mathrm{X})}{M_r}$ |
 | Ratio of amounts | $\dfrac{n(\mathrm{A})}{n(\mathrm{B})} = \dfrac{\nu_\mathrm{A}}{\nu_\mathrm{B}}$ (ratio of the coefficients in the balanced equation) |
 | Limiting reactant | the reactant with the smallest quotient $\dfrac{n}{\nu}$ |
-| Yield | $\eta = \dfrac{m_{dej}}{m_{teor}} \cdot 100\,\%$ |
-| Purity of a sample | $w = \dfrac{m_{snovi}}{m_{vzorca}}$ |
+| Yield | $\eta = \dfrac{m_{act}}{m_{theor}} \cdot 100\,\%$ |
+| Purity of a sample | $w = \dfrac{m_{substance}}{m_{sample}}$ |
 | Working backwards | from the product to the reactant you divide by $\eta$, from the pure substance to the sample you divide by $w$ |
 
 :::simboli
@@ -100,10 +100,10 @@ A_r | relative atomic mass | | – |
 M_r | relative molecular mass of the compound | | – |
 \nu | stoichiometric coefficient | | – | $\nu_\mathrm{A}$, $\nu_\mathrm{B}$: coefficients of substances A and B
 \eta | yield | | \% |
-m_{dej} | actual mass of the product | | g |
-m_{teor} | theoretical mass of the product (from the limiting reactant) | | g |
-m_{snovi} | mass of the pure substance in the sample | | g |
-m_{vzorca} | mass of the whole sample | | g |
+m_{act} | actual mass of the product | | g |
+m_{theor} | theoretical mass of the product (from the limiting reactant) | | g |
+m_{substance} | mass of the pure substance in the sample | | g |
+m_{sample} | mass of the whole sample | | g |
 :::
 
 ## Solutions
@@ -163,7 +163,7 @@ M_1, M_2 | molar masses of gases 1 and 2 | | g/mol |
 
 | | |
 |---|---|
-| Calorimetry | $Q = m c \Delta T$, $\; Q = C_{kal} \Delta T$, $\; \Delta H = -\dfrac{Q}{n}$ |
+| Calorimetry | $Q = m c \Delta T$, $\; Q = C_{cal} \Delta T$, $\; \Delta H = -\dfrac{Q}{n}$ |
 | Heat of reaction | $Q = \dfrac{n}{\nu} \lvert \Delta H \rvert$ (for the reaction as written) |
 | From enthalpies of formation | $\Delta H = \sum \nu\, \Delta H_f(\text{products}) - \sum \nu\, \Delta H_f(\text{reactants})$ |
 | From bond energies | $\Delta H = \sum E_v(\text{broken}) - \sum E_v(\text{formed})$ |
@@ -174,7 +174,7 @@ Q | heat | Q = m c \Delta T | kJ | with $m$ in g and $c$ in $\mathrm{J/(g\,K)}$ 
 m | mass (of the water in the calorimeter) | | g |
 c | specific heat capacity | | J/(g\,K) |
 \Delta T | change in temperature | | K |
-C_{kal} | heat capacity of the calorimeter | | kJ/K |
+C_{cal} | heat capacity of the calorimeter | | kJ/K |
 \Delta H | enthalpy of reaction | | kJ/mol | negative for an exothermic reaction
 n | amount of substance | | mol |
 \nu | coefficient of the substance in the equation | | – |

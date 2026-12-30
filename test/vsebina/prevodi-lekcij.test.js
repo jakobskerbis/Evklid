@@ -1,0 +1,124 @@
+// Angleški prevodi lekcij, listov formul in gradiv (content/prevodi/en) proti slovenskemu izvirniku: isti razdelki,
+// vprašanja, pravilni odgovori, števila, formule in risbe (server/vsebina/prevod-preverjanje.js). Zastarel prevod (izvirnik
+// se je spremenil) ni napaka: javi ga node scripts/prevodi/lekcije.mjs stanje.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { primerjajPrevod, slovenskiOstanki, zastarel } from "../../server/vsebina/prevod-preverjanje.js";
+import { loadLesson, lessonView, formulaSheetSections, searchTextbook, prevodovVPomnilniku, PREVODOV_MAX } from "../../server/vsebina/textbook.js";
+import { enotaPrikaza, prikazBesedila, naslovPrikaza } from "../../server/vsebina/prevod-prikaza.js";
+import { checkNumber, vnosAngleski } from "../../public/preveri-se.js";
+import { answerOk } from "../../server/napredek/weaknesses.js";
+
+const CONTENT = path.join(import.meta.dirname, "..", "..", "content");
+const EN = path.join(CONTENT, "prevodi", "en");
+const datoteke = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".md")).map((e) => path.join(e.parentPath, e.name)) : []);
+const VSE = datoteke(EN);
+
+test("vsak prevod ima izvirnik in enako zgradbo, odgovore, formule in risbe", () => {
+  assert.ok(VSE.length > 0);
+  const napake = [];
+  for (const f of VSE) {
+    const rel = path.relative(EN, f);
+    const izvor = path.join(CONTENT, rel);
+    if (!fs.existsSync(izvor)) {
+      napake.push(`${rel}: ni izvirnika`);
+      continue;
+    }
+    const r = primerjajPrevod(fs.readFileSync(izvor, "utf8"), fs.readFileSync(f, "utf8"));
+    for (const n of r.napake) napake.push(`${rel}: ${n}`);
+  }
+  assert.deepEqual(napake.slice(0, 40), []);
+});
+
+// Besede, ki so v angleškem besedilu upravičeno slovenske: { "lessons/…/….md": ["beseda"] }.
+const DOVOLJENE = {};
+test("v prevodih ni slovenskih ostankov", () => {
+  const ostanki = [];
+  for (const f of VSE) {
+    const rel = path.relative(EN, f).split(path.sep).join("/");
+    const md = fs.readFileSync(f, "utf8");
+    for (const o of slovenskiOstanki(md)) if (!DOVOLJENE[rel]?.includes(o.beseda)) ostanki.push(`${rel}: »${o.beseda}« v: ${o.vrstica}`);
+  }
+  assert.deepEqual(ostanki.slice(0, 40), []);
+});
+
+test("primerjajPrevod najde drugačen pravilni odgovor, število, formulo in blok RACUN", () => {
+  const f = VSE.find((x) => x.includes(`${path.sep}lessons${path.sep}`) && /^= .*\d/m.test(fs.readFileSync(x, "utf8")) && !zastarel(fs.readFileSync(path.join(CONTENT, path.relative(EN, x)), "utf8"), fs.readFileSync(x, "utf8")));
+  assert.ok(f);
+  const izvor = fs.readFileSync(path.join(CONTENT, path.relative(EN, f)), "utf8");
+  const prevod = fs.readFileSync(f, "utf8");
+  assert.deepEqual(primerjajPrevod(izvor, prevod).napake, []);
+  const pokvarjen = (a, b) => {
+    const p = prevod.replace(a, b);
+    assert.notEqual(p, prevod);
+    return primerjajPrevod(izvor, p).napake.join("\n");
+  };
+  assert.match(pokvarjen(/^= .*$/m, "= 987654 | 0"), /vprašanje \d+/);
+  const formula = prevod.match(/\$[^$\n|]*=[^$\n|]*\$/)[0];
+  assert.match(pokvarjen(formula, () => "$987654 = x$"), /formul/);
+  assert.match(pokvarjen(/^\+ /m, "- "), /vprašanj|možnost/);
+  assert.equal(primerjajPrevod(`${izvor}\nDodana vrstica.`, prevod).zastarelo, true);
+});
+
+test("prevedena lekcija: angleški naslovi in gumbi, decimalna pika, slovenska ostane enaka", () => {
+  const id = VSE.map((f) => path.relative(path.join(EN, "lessons"), f)).find((x) => !x.startsWith("..") && loadLesson(x.replace(/\.md$/, ""), "en")?.lang === "en" && /tb-solution|Rešitev/.test(fs.readFileSync(path.join(EN, "lessons", x), "utf8"))).replace(/\.md$/, "").split(path.sep).join("/");
+  const en = lessonView(id, "en");
+  const sl = lessonView(id);
+  assert.equal(en.textLang, "en");
+  assert.equal(sl.textLang, undefined);
+  assert.equal(en.lesson.sections[0].title, "Why we learn this");
+  assert.equal(sl.lesson.sections[0].title, "Zakaj se tega učimo");
+  const vse = en.lesson.sections.map((s) => s.md).join("\n");
+  assert.doesNotMatch(vse, /Pokaži|Premisli<|\*\*(?:Rešitev|Podatki|Iščemo)/);
+  assert.equal(en.lesson.checks.length, sl.lesson.checks.length);
+  assert.equal(naslovPrikaza("Povzetek", "sl"), "Povzetek");
+  assert.equal(prikazBesedila("**Rešitev:** x", "sl"), "**Rešitev:** x");
+  assert.equal(lessonView("MAT-OS-8/ni-teme-s-tem-imenom", "en"), null);
+  for (const k of ["MAT-OS", "FIZ-SS"]) if (fs.existsSync(path.join(EN, "formulas", `${k}.md`))) assert.doesNotMatch(formulaSheetSections(k, "en").md, /\d,\d\d?(?!\d|,)/);
+});
+
+test("vpis števila pri prevedeni lekciji: pika, vejica, tisočice in angleške enote; sodba je enaka na strežniku", () => {
+  assert.equal(vnosAngleski("1,500"), "1.500");
+  assert.equal(vnosAngleski("12,345.6"), "12.345,6");
+  assert.equal(vnosAngleski("0,4"), "0,4");
+  assert.equal(vnosAngleski("0.40 m/s"), "0.40 m/s");
+  const vir = { type: "stevilo", q: "Koliko dni traja? Zaokroži na eno decimalko.", answer: "2,5", value: 2.5, tol: 0.05, unit: "dni", wrong: [], why: "" };
+  const en = { ...vir, q: "How many days does it take?", answer: "2.5", unit: enotaPrikaza("dni", "en"), vir: { q: vir.q, unit: vir.unit } };
+  assert.equal(en.unit, "days");
+  for (const v of ["2.5", "2,5", "2.5 days", "60 hours", "2,5 dni"]) {
+    assert.equal(checkNumber(en, v).ok, true, v);
+    assert.equal(answerOk(vir, { v: vnosAngleski(v) }), true, v);
+  }
+  const tisoc = { ...vir, value: 1500, tol: 0, unit: "", answer: "1500" };
+  for (const v of ["1,500", "1500", "1 500", "1.5 thousand"]) assert.equal(checkNumber({ ...tisoc, vir: { q: "Koliko?", unit: "" } }, v).ok, true, v);
+  // Vsa vpisna vprašanja prevodov: prikazani odgovor je pravilen v obeh jezikih.
+  let n = 0;
+  for (const f of datoteke(path.join(EN, "lessons"))) {
+    const id = path.relative(path.join(EN, "lessons"), f).replace(/\.md$/, "").split(path.sep).join("/");
+    const e = loadLesson(id, "en");
+    const s = loadLesson(id);
+    if (e?.lang !== "en" || !s) continue;
+    e.checks.forEach((c, i) => {
+      if (c.type !== "stevilo" || /\$/.test(c.answer)) return;
+      n++;
+      assert.doesNotMatch(c.answer, /,/, `${id} ${i}`);
+      assert.equal(checkNumber(c, c.answer).ok, true, `${id} ${i}: ${c.answer}`);
+      assert.equal(answerOk(s.checks[i], { v: vnosAngleski(c.answer) }), true, `${id} ${i}: ${c.answer}`);
+    });
+  }
+  assert.ok(n > 10);
+});
+
+test("iskanje po angleških lekcijah: angleški zadetek z odlomkom, v pomnilniku je omejeno število prevodov", () => {
+  const f = VSE.map((x) => path.relative(path.join(EN, "lessons"), x)).find((x) => /^(?:MAT|FIZ|KEM|BIO)-(?:OS|SS)/.test(x));
+  const id = f.replace(/\.md$/, "").split(path.sep).join("/");
+  const ime = lessonView(id, "en").name;
+  const z = searchTextbook(ime, { lang: "en" }).find((h) => h.id === id);
+  assert.ok(z, `»${ime}« najde ${id}`);
+  assert.equal(z.name, ime);
+  assert.equal(z.lesson, true);
+  assert.ok(prevodovVPomnilniku() <= PREVODOV_MAX);
+  assert.deepEqual(searchTextbook("Pitagorov izrek").slice(0, 1).map((h) => h.name), ["Pitagorov izrek"]);
+});

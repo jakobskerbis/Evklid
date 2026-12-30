@@ -51,12 +51,12 @@ const SLOG_TISK =
 // Ena vrstica: prazna vrstica bi v Markdownu končala blok HTML, zamik pa bi postal koda.
 const vVrstico = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, " ").trim();
 
-function zaTisk({ paket: p, ime }) {
+function zaTisk({ paket: p, ime }, jezik) {
   const slike = paket(p, "slike.html");
   let telo = paket(p, "tisk.html")?.slike.get(ime) ?? slike?.slike.get(ime);
   if (!telo) return "";
   const slog = `${beri(path.join(SKICE_DIR, "osnova.css"))}\n${SLOG_TISK}\n${beri(path.join(SKICE_DIR, p, "slog.css"))}`;
-  if (JE_SKICA.test(telo)) telo = telo.replace(/<\/(section|div)>$/, `<p class="v-aplikaciji">Skica se premika v aplikaciji ${esc(BRAND.name)}.</p></$1>`);
+  if (JE_SKICA.test(telo)) telo = telo.replace(/<\/(section|div)>$/, `<p class="v-aplikaciji">${jezik === "en" ? "This sketch moves in the app" : "Skica se premika v aplikaciji"} ${esc(BRAND.name)}.</p></$1>`);
   return vVrstico(enaBarva(senca(slog, slike.skupno, telo)));
 }
 
@@ -64,14 +64,14 @@ function zaTisk({ paket: p, ime }) {
 export const brezSkic = (md) => md.replace(SKICA_RE, "").replace(/\n{3,}/g, "\n\n");
 
 /** Bloke »:::skica« zamenja z okvirjem in opisom (html), s sliko (print) ali z »[Slika: opis]« (plain). */
-export function expandSketches(md, mode = "html") {
+export function expandSketches(md, mode = "html", jezik = "sl") {
   if (!md || !md.includes(":::")) return md;
   return md.replace(SKICA_RE, (_, zamik, kljuc, telo) => {
-    const opis = drawingText(telo);
+    const opis = drawingText(telo, jezik);
     const k = kljucSkice(kljuc);
-    if (mode === "plain") return opis ? `[Slika: ${opis}]` : "";
+    if (mode === "plain") return opis ? `[${jezik === "en" ? "Picture" : "Slika"}: ${opis}]` : "";
     const napis = `<p class="risba-opis">${esc(opis)}</p>`;
-    const slika = mode === "print" && k ? zaTisk(k) : "";
+    const slika = mode === "print" && k ? zaTisk(k, jezik) : "";
     const okvir = slika
       ? `<div class="skica-lekcije"><template shadowrootmode="open">${slika}</template>${napis}</div>`
       : `<div class="skica-lekcije"${k ? ` data-skica="${k.paket}/${k.ime}"` : ""}>${napis}</div>`;

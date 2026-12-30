@@ -50,7 +50,7 @@ m | cardinality of a set (number of elements) | | | for finite sets
 | | |
 |---|---|
 | General form | $f(x) = a x^2 + b x + c$, $\; D = b^2 - 4 a c$ |
-| Solutions of the equation | $x_{1.2} = \dfrac{-b \pm \sqrt{D}}{2 a}$ ($D > 0$ two, $D = 0$ one, $D < 0$ no real solutions) |
+| Solutions of the equation | $x_{1{,}2} = \dfrac{-b \pm \sqrt{D}}{2 a}$ ($D > 0$ two, $D = 0$ one, $D < 0$ no real solutions) |
 | Vertex | $T(p, q)$ |
 | | $p = -\dfrac{b}{2 a}$ |
 | | $q = -\dfrac{D}{4 a}$ |

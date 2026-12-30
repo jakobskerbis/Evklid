@@ -35,7 +35,7 @@ h | height from which the object falls | h = \dfrac{g t^2}{2} | m |
 | Balanced lever | $F_1 r_1 = F_2 r_2$ |
 | Pressure | $p = \dfrac{F}{S}$ |
 | Hydrostatic pressure | $p = \rho g h$ |
-| Upthrust | $F_{vz} = \rho_{\text{tek}}\, g\, V_{\text{izp}}$ |
+| Upthrust | $F_{b} = \rho_{\text{tek}}\, g\, V_{\text{izp}}$ |
 | An object floats | $\rho_{\text{object}} < \rho_{\text{liquid}}$ |
 
 :::simboli
@@ -54,7 +54,7 @@ r_1, r_2 | lever arms of the forces | | m | distance from the axis of rotation t
 p | pressure | p = \dfrac{F}{S} | Pa | in $p = \rho g h$ the pressure in a liquid at depth $h$
 S | area of the surface | | m^2 |
 h | depth below the surface | | m |
-F_{vz} | upthrust | F_{vz} = \rho_{\text{tek}}\, g\, V_{\text{izp}} | N | points upwards
+F_{b} | upthrust | F_{b} = \rho_{\text{tek}}\, g\, V_{\text{izp}} | N | points upwards
 :::
 
 ## Work, energy, power

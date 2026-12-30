@@ -45,12 +45,12 @@ D | range | | m | landing at the launch height; greatest at $\alpha = 45^\circ$
 | Weight, Newton's law | $F_g = m g$, $\; F = m a$ (sum of all forces) |
 | Perpendicular forces, spring | $F_R = \sqrt{F_1^2 + F_2^2}$, $\; F = k x$ |
 | Lever, pulley system | $F_1 r_1 = F_2 r_2$; $\; F = \dfrac{F_g + F_s}{n}$, $\; s_v = n h$ |
-| Kinetic friction, static friction | $F_{tr} = k_{tr} F_N$, $\; F_l \le k_l F_N$ |
+| Kinetic friction, static friction | $F_{fr} = k_{fr} F_N$, $\; F_l \le k_l F_N$ |
 | Slope | $F_N = m g \cos \alpha$, component of the weight along the slope $m g \sin \alpha$; at rest if $\tan \alpha \le k_l$ |
-| | sliding down: $a = g (\sin \alpha - k_{tr} \cos \alpha)$ |
+| | sliding down: $a = g (\sin \alpha - k_{fr} \cos \alpha)$ |
 | Density, pressure | $\rho = \dfrac{m}{V}$, $\; p = \dfrac{F}{S}$, hydrostatic pressure $p = \rho g h$ |
 | Communicating vessels | $\rho_1 h_1 = \rho_2 h_2$ (heights above the boundary between the liquids) |
-| Upthrust, floating | $F_{vz} = \rho_t g V_p$; the object floats: $\rho_t V_p = m$, $\; \dfrac{V_p}{V} = \dfrac{\rho}{\rho_t}$ |
+| Upthrust, floating | $F_{b} = \rho_t g V_p$; the object floats: $\rho_t V_p = m$, $\; \dfrac{V_p}{V} = \dfrac{\rho}{\rho_t}$ |
 
 :::simboli
 F_g | weight | F_g = m g | N | for a pulley system the weight of the load
@@ -67,8 +67,8 @@ F_s | weight of the movable pulley | | N |
 n | number of rope segments supporting the movable part | | – |
 s_v | length of rope pulled | | m |
 h | height by which the load is raised (for pressure: depth below the surface) | | m |
-F_{tr} | friction force | | N |
-k_{tr} | coefficient of kinetic friction | | – |
+F_{fr} | friction force | | N |
+k_{fr} | coefficient of kinetic friction | | – |
 F_N | perpendicular (normal) force of the surface | | N |
 F_l | static friction force | | N |
 k_l | coefficient of static friction | | – |
@@ -79,7 +79,7 @@ p | pressure | | Pa |
 S | area of the surface | | m^2 |
 \rho_1, \rho_2 | densities of the liquids in the communicating vessels | | kg/m^3 |
 h_1, h_2 | heights of the liquids above the boundary | | m |
-F_{vz} | upthrust | F_{vz} = \rho_t g V_p | N |
+F_{b} | upthrust | F_{b} = \rho_t g V_p | N |
 \rho_t | density of the fluid | | kg/m^3 |
 V_p | submerged (displaced) volume | | m^3 |
 :::
@@ -90,7 +90,7 @@ V_p | submerged (displaced) volume | | m^3 |
 |---|---|
 | Work and energy | $A = F s$, $\; W_p = m g h$, $\; W_k = \dfrac{m v^2}{2}$ |
 | Power | $P = \dfrac{A}{t}$, $\; W = P t$, $\; 1\,\mathrm{kWh} = 3.6 \cdot 10^6\,\mathrm{J}$ |
-| Efficiency | $\eta = \dfrac{W_{kor}}{W_{vl}} = \dfrac{P_{kor}}{P_{vl}}$; devices in sequence $\eta = \eta_1 \eta_2$ |
+| Efficiency | $\eta = \dfrac{W_{useful}}{W_{in}} = \dfrac{P_{useful}}{P_{in}}$; devices in sequence $\eta = \eta_1 \eta_2$ |
 | Heat | $Q = m c \Delta T$, melting $Q = m q_t$, vaporisation $Q = m q_i$ |
 | Heat balance | $Q_{\text{given off}} = Q_{\text{gained}}$: $\; m_1 c_1 (T_1 - T_z) = m_2 c_2 (T_z - T_2)$ |
 | Mixture | $T_z = \dfrac{m_1 c_1 T_1 + m_2 c_2 T_2}{m_1 c_1 + m_2 c_2}$; with a calorimeter: $m_1 c_1 (T_1 - T_z) = (m_2 c_2 + C)(T_z - T_2)$ |
@@ -110,8 +110,8 @@ P | power | P = \dfrac{A}{t} | W |
 t | time | | s |
 W | energy | W = P t | J | often in kWh
 \eta | efficiency | | – | $\eta_1$, $\eta_2$: efficiencies of devices in sequence
-W_{kor}, W_{vl} | useful energy and energy input | | J |
-P_{kor}, P_{vl} | useful power and power input | | W |
+W_{useful}, W_{in} | useful energy and energy input | | J |
+P_{useful}, P_{in} | useful power and power input | | W |
 Q | heat | Q = m c \Delta T | J | $Q_{\text{given off}}$, $Q_{\text{gained}}$: heat given off and heat gained
 c | specific heat capacity | | J/(kg\,K) | $c_1$, $c_2$: specific heat capacities of the bodies
 \Delta T | change in temperature | | K |
@@ -198,7 +198,7 @@ t_0 | period of revolution | | s |
 | Elastic collision | $v_1 - v_2 = v_2' - v_1'$ |
 | Torque, equilibrium | $M = r F \sin \varphi$; $\; \sum F = 0$ and $\sum M = 0$ (about any axis) |
 | Moment of inertia | $J = \sum m_i r_i^2$: ring $m r^2$, solid cylinder $\dfrac{m r^2}{2}$, solid sphere $\dfrac{2 m r^2}{5}$, rod about its centre $\dfrac{m L^2}{12}$ |
-| Rotation | $M = J \alpha$, $\; \omega = 2 \pi n$, $\; W_{vrt} = \dfrac{J \omega^2}{2}$; rolling $v = \omega r$ |
+| Rotation | $M = J \alpha$, $\; \omega = 2 \pi n$, $\; W_{rot} = \dfrac{J \omega^2}{2}$; rolling $v = \omega r$ |
 
 :::simboli
 p | momentum | p = m v | kg\,m/s | $\Delta p$: change in momentum
@@ -218,7 +218,7 @@ L | length of the rod | | m |
 \alpha | angular acceleration | \alpha = \dfrac{M}{J} | rad/s^2 |
 \omega | angular velocity | | rad/s |
 n | rotational frequency | | s^{-1} |
-W_{vrt} | kinetic energy of rotation | | J |
+W_{rot} | kinetic energy of rotation | | J |
 :::
 
 ## Circular motion, gravitation, oscillations
@@ -265,7 +265,7 @@ n | number of the normal mode | | – | $n = 1$: fundamental mode
 | | |
 |---|---|
 | Gas equation | $p V = n R T$, $\; \dfrac{p_1 V_1}{T_1} = \dfrac{p_2 V_2}{T_2}$, $\; T = t + 273$ |
-| Pressure | $p = p_{nad} + p_0$ (a pressure gauge shows the gauge pressure) |
+| Pressure | $p = p_{gauge} + p_0$ (a pressure gauge shows the gauge pressure) |
 | Work of a gas | $A_{pl} = p \Delta V = n R \Delta T$ (isobaric) |
 | Internal energy | $W_n = \dfrac{3}{2} n R T$ (monatomic gas), $\; \Delta W_n = \dfrac{3}{2} n R \Delta T$ |
 | First law | $Q = \Delta W_n + A_{pl}$; isothermal $\Delta W_n = 0$, in a cyclic process $\Delta W_n = 0$ |
@@ -277,7 +277,7 @@ n | amount of gas | | mol |
 R | universal gas constant | | J/(mol\,K) |
 T | absolute temperature | | K | $T_1$, $T_2$: in the initial and the final state
 t | temperature in degrees Celsius | | ^\circ C |
-p_{nad} | gauge pressure | | Pa |
+p_{gauge} | gauge pressure | | Pa |
 p_0 | external air pressure | | Pa |
 A_{pl} | work done by the gas | | J |
 \Delta V | change in volume | | m^3 |

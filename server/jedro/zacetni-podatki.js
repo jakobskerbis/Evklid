@@ -20,6 +20,8 @@
 import http from "node:http";
 import zlib from "node:zlib";
 import { pickEncoding } from "./compress.js";
+import { contentLanguage } from "../../public/i18n/languages.js";
+import { prevediOdgovor } from "../prevodi/sporocila.js";
 import { jeFaks } from "../../public/stopnja.js";
 import { gamesOn } from "../../public/games/stage.js";
 
@@ -209,6 +211,8 @@ async function zberi(app, req) {
     const pot = parse(await get(`/api/students/${s.id}/path`));
     for (const url of naslovi(s, pot)) await get(url);
   }
+  // Angleški profil: isti odgovori z angleškimi sporočili in imeni, kot jih dobi odjemalec z glavo jezika.
+  if (contentLanguage(s?.settings?.language || "sl") === "en") for (const [url, txt] of Object.entries(d)) d[url] = JSON.stringify(prevediOdgovor(parse(txt), "en"));
   const parts = Object.entries(d).map(([url, txt]) => `${JSON.stringify(url)}:${txt}`);
   const json = varenJson(`{"s":${s ? s.id : "null"},"d":{${parts.join(",")}}}`);
   // podatki: za Učno pot v strani (server/jedro/pot-takoj.js), ki jo sestavi iz istih odgovorov.

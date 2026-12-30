@@ -14,6 +14,7 @@ import { insertBillingConsent, termsAccepted, TERMS_ERROR, moneyText, livePayBlo
 import { STOPNJE, visja } from "../../public/stopnja.js";
 import { appMark } from "../mobile/trgovina.js";
 import { kotOpravilo } from "../proces/opravila.js";
+import { jezikTeka } from "../prevodi/sporocila.js";
 
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // brez I, O, 0, 1
 export const newCode = () =>
@@ -237,7 +238,7 @@ export function mountGifts(app, ctx) {
         ],
         success_url: `${base}/?billing=gift${appMark(req)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${base}/?billing=cancel`,
-        locale: "sl",
+        locale: jezikTeka(),
         metadata: meta,
         payment_intent_data: { metadata: meta },
       });

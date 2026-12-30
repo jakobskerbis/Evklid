@@ -86,7 +86,7 @@ W_k | total kinetic energy of the rolling body | | J |
 | Wave equation | $\dfrac{\partial^2 u}{\partial t^2} = c^2 \dfrac{\partial^2 u}{\partial x^2}$ |
 | Wave speed | string $c = \sqrt{\dfrac{F}{\mu}}$, rod $c = \sqrt{\dfrac{E}{\rho}}$, gas $c = \sqrt{\dfrac{\kappa R T}{M}}$ |
 | Standing waves | string $l = n\dfrac{\lambda}{2}$, $\; \nu_n = \dfrac{n c}{2 l}$ |
-| Doppler effect | $\nu' = \nu\,\dfrac{c \pm v_{\text{op}}}{c \mp v_{\text{vir}}}$ (upper signs: approaching) |
+| Doppler effect | $\nu' = \nu\,\dfrac{c \pm v_{\text{op}}}{c \mp v_{\text{source}}}$ (upper signs: approaching) |
 | Sound intensity | $j = \dfrac{P}{S}$, $\; L = 10 \log\dfrac{j}{j_0}\,\mathrm{dB}$, $\; j_0 = 10^{-12}\,\mathrm{W/m^2}$ |
 
 :::simboli
@@ -122,7 +122,7 @@ R | universal gas constant | | J/(mol\,K) |
 T | temperature of the gas | | K |
 M | molar mass of the gas | | kg/mol |
 n | order of the normal mode (number of half-wavelengths on the string) | | – | $n = 1, 2, 3, \dots$
-v_{\text{op}}, v_{\text{vir}} | speed of the observer, speed of the source | | m/s | relative to the medium
+v_{\text{op}}, v_{\text{source}} | speed of the observer, speed of the source | | m/s | relative to the medium
 j | energy flux density (intensity) of the sound | j = \dfrac{P}{S} | W/m^2 | $j_0$: threshold of hearing
 P | power carried by the wave through the surface | | W |
 S | area of the surface | | m^2 |

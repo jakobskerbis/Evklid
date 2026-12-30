@@ -1,5 +1,6 @@
 // Vidnost v iskalnikih in pri pomočnikih AI (server/jedro/vidnost.js, j 2026-11-10): glava vstopne strani, schema.org,
 // robots.txt, sitemap.xml, llms.txt in statična stran /o-evklidu brez JavaScripta.
+import { STRANI } from "../../server/prevodi/strani.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -122,10 +123,12 @@ test("robots.txt, sitemap.xml in llms.txt: vsebina", () => {
   for (const p of PUBLIC_PAGES) assert.ok(!PRIVATE_PATHS.some((d) => p.startsWith(d)), `${p} ni prepovedana`);
 
   const xml = sitemapXml();
-  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'));
   assert.ok(xml.trimEnd().endsWith("</urlset>"));
-  const locs = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, PUBLIC_PAGES.map((p) => ORIGIN + p));
+  const locs = [...xml.matchAll(/<url><loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  // Strani z angleško različico (?l=en, server/prevodi/strani.js) so v zemljevidu v obeh jezikih.
+  assert.deepEqual(locs.filter((l) => !l.endsWith("?l=en")), PUBLIC_PAGES.map((p) => ORIGIN + p));
+  assert.equal(locs.filter((l) => l.endsWith("?l=en")).length, PUBLIC_PAGES.filter((p) => STRANI.includes(p)).length);
   assert.equal(xml.match(/<url>/g).length, xml.match(/<\/url>/g).length);
   assert.ok(!/[&<>]/.test(locs.join("")), "naslovi brez znakov, ki bi pokvarili XML");
   assert.ok(locs.includes(`${ORIGIN}/o-evklidu`) && !locs.some((l) => /\/api\/|placaj/.test(l)));

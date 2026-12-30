@@ -38,7 +38,7 @@ a_r | radial acceleration | a_r = \dfrac{v^2}{r} | m/s^2 | points towards the ce
 |---|---|
 | Newton's law | $\vec{F} = m \vec{a}$ |
 | Momentum | $\vec{G} = m \vec{v}$, $\; \vec{F} \Delta t = \Delta \vec{G}$ |
-| Friction | $F_{tr} = k_{tr} F_N$ |
+| Friction | $F_{fr} = k_{fr} F_N$ |
 | Radial force | $F_r = \dfrac{m v^2}{r}$ |
 | Law of gravitation | $F = \dfrac{G m_1 m_2}{r^2}$, $\; g = \dfrac{G M}{r^2}$ |
 | Torque | $M = r F \sin \varphi$; equilibrium: $\sum \vec{F} = 0$ and $\sum M = 0$ |
@@ -52,8 +52,8 @@ m | mass | | kg | $m_1$, $m_2$: masses of the two bodies that attract each other
 \vec{v}, v | velocity | | m/s |
 \vec{G} | momentum | \vec{G} = m \vec{v} | kg\,m/s | $\Delta \vec{G}$: change in momentum
 \Delta t | time for which the force acts | | s | $\vec{F} \Delta t$ is the impulse
-F_{tr} | friction force | F_{tr} = k_{tr} F_N | N |
-k_{tr} | coefficient of friction | | – |
+F_{fr} | friction force | F_{fr} = k_{fr} F_N | N |
+k_{fr} | coefficient of friction | | – |
 F_N | normal force of the surface | | N |
 F_r | radial force | F_r = \dfrac{m v^2}{r} | N | points towards the centre of the circular motion
 r | radius of the circular motion (in the law of gravitation: distance between the centres of the bodies; for torque: lever arm) | | m |
@@ -73,7 +73,7 @@ x | extension of the spring | | m |
 | Energies | $W_k = \dfrac{m v^2}{2}$, $\; W_p = m g h$, $\; W_{pr} = \dfrac{k x^2}{2}$ |
 | Theorem | $A_{\text{zun}} = \Delta W_k + \Delta W_p + \Delta W_{pr}$ |
 | Power, efficiency | $P = \dfrac{A}{t} = F v$, $\; \eta = \dfrac{A_{\text{kor}}}{A_{\text{vl}}}$ |
-| Pressure, upthrust | $p = \dfrac{F}{S}$, $\; p = \rho g h$, $\; F_{vz} = \rho_t g V$ |
+| Pressure, upthrust | $p = \dfrac{F}{S}$, $\; p = \rho g h$, $\; F_{b} = \rho_t g V$ |
 
 :::simboli
 A | work | A = F s \cos \varphi | J | $A_{\text{zun}}$: work of the external forces; $A_{\text{kor}}$, $A_{\text{vl}}$: useful work and work put in
@@ -96,7 +96,7 @@ t | time | | s |
 p | pressure | p = \dfrac{F}{S} | Pa | in $p = \rho g h$ the hydrostatic pressure
 S | area | | m^2 |
 \rho | density of the fluid | | kg/m^3 | $\rho_t$: density of the fluid
-F_{vz} | upthrust | F_{vz} = \rho_t g V | N |
+F_{b} | upthrust | F_{b} = \rho_t g V | N |
 V | volume of the displaced fluid | | m^3 |
 :::
 
@@ -152,7 +152,7 @@ j | energy flux density of the radiation | j = \sigma T^4 | W/m^2 | the power th
 | Flux density | long coil $B = \dfrac{\mu_0 N I}{l}$, straight wire $B = \dfrac{\mu_0 I}{2 \pi r}$ |
 | Induction | $\Phi = B S \cos \varphi$, $\; U_i = -\dfrac{\Delta \Phi}{\Delta t}$, $\; U_i = l v B$ |
 | Transformer | $\dfrac{U_1}{U_2} = \dfrac{N_1}{N_2}$ |
-| Alternating current | $U_{ef} = \dfrac{U_0}{\sqrt{2}}$, $\; I_{ef} = \dfrac{I_0}{\sqrt{2}}$ |
+| Alternating current | $U_{eff} = \dfrac{U_0}{\sqrt{2}}$, $\; I_{eff} = \dfrac{I_0}{\sqrt{2}}$ |
 
 :::simboli
 F | force | | N | in Coulomb's law the force between the charges; for the magnetic force the force on a wire or on a particle
@@ -183,7 +183,7 @@ U_i | induced voltage | U_i = -\dfrac{\Delta \Phi}{\Delta t} | V |
 \Delta t | time interval | | s |
 U_1, U_2 | voltage across the primary and the secondary coil | | V |
 U_0, I_0 | amplitude (peak value) of the voltage, current | | V | the current is measured in A
-U_{ef}, I_{ef} | rms voltage, rms current | U_{ef} = \dfrac{U_0}{\sqrt{2}} | V | the current is measured in A
+U_{eff}, I_{eff} | rms voltage, rms current | U_{eff} = \dfrac{U_0}{\sqrt{2}} | V | the current is measured in A
 :::
 
 ## Oscillations, waves, optics

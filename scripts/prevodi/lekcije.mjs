@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { besedeVPrevodu } from "../../server/vsebina/besede-formul.js";
 import { fileURLToPath } from "node:url";
 
 const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -46,6 +47,7 @@ const KLJUC_RISBE = new Set(
   "nad pod levo desno sredina spodaj zgoraj modra rdeča zelena oranžna vijolična siva črna bela rumena rjava roza turkizna ozadje svetla temna debela tanka črtkana debelo tanko črtkano pikčasto prazen poln prazna polna da ne brez polno svetlo temno sin cos tan tg ctg cot sqrt abs exp ln log min max pi e pow round floor ceil sign asin acos atan arctg"
     .split(" "),
 );
+const SLOG_RISBE = /^(?:(?:modra|rdeča|zelena|oranžna|siva|črtkano|debelo|puščica|polno|ozadje|zaprto|prazna|nad|pod|levo|desno|sredina)\s*)+$/;
 // Polje vrstice v risbi je besedilo, če ima besedo, ki ni ključna beseda ali del izraza.
 function poljeJeBesedilo(p) {
   const s = p.trim();
@@ -153,7 +155,7 @@ function vstavi(prevod, izvor, risba, napaka) {
     rabljene.add(+k);
     if (lastna !== undefined) return lastna;
     if (slovenskaFormula(m)) napaka(`formula ⟦${k}!⟧ ima slovensko besedilo, zapiši jo v celoti: ${m}`);
-    return formulaEn(m);
+    return m; // v angleški zapis jo pretvori zadnja vrstica, samo enkrat (dvakrat: x_{1,2} → x_{1{,}2} → x_{1.2})
   });
   const manjka = f.map((_, i) => i + 1).filter((k) => !rabljene.has(k));
   // Formula, zapisana dobesedno, namesto ⟦k⟧: dovoljena, če je formul enako.
@@ -204,6 +206,7 @@ export function sestavi(src, prevodTxt) {
       }
       const d = x.deli.slice();
       x.polja.forEach((k, i) => {
+        if (x.risba && SLOG_RISBE.test(x.deli[k].trim())) return; // slog (»puščica«, »zaprto«) je ključ, ne napis
         const v = vstavi(deli[i].trim(), x.deli[k], x.risba, napaka).replace(/(?<!\\)\|/g, "\\|");
         d[k] = `${/^\s/.test(x.deli[k]) ? " " : ""}${v}${/\s$/.test(x.deli[k]) ? " " : ""}`;
       });
@@ -256,7 +259,7 @@ export function sestavi(src, prevodTxt) {
     }
     if (blok === "x" && />>\s*$/.test(t)) blok = null;
   }
-  let md = out.join("\n");
+  let md = besedeVPrevodu(out.join("\n"));
   const dolocilo = `izvirnik: ${odtis(src)}`;
   md = vrstice[0] === "---" ? md.replace("---\n", `---\n${dolocilo}\n`) : `---\n${dolocilo}\n---\n${md}`;
   napake.push(...slovenskiOstanki(out, seg));

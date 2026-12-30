@@ -13,6 +13,7 @@ import { casCheck, casOn } from "./cas.js";
 import { ogrej as ogrejNujno } from "../public/nujno.js";
 import { rokZaustavitveMs } from "./jedro/zdravje.js";
 import { ustvariZaustavitev } from "./jedro/zaustavitev.js";
+import { ogrejPrevode } from "./prevodi/strezi.js";
 
 // Produkcija brez EVKLID_DATA_KEY: osebni podatki bi šli v bazo nešifrirani, zato se strežnik ne zažene.
 const brezKljuca = zagonBrezKljuca();
@@ -91,6 +92,8 @@ const server = app.listen(port, (err) => {
   setImmediate(() => app.locals.pripraviZasloniSl?.().catch((e) => console.warn(`[evklid] besedila zaslonov: ${e?.message || e}`)));
   // Seznam odvisnosti lenih modulov (/lene-odvisnosti.js) prav tako takoj po zagonu, ne ob prvi zahtevi.
   setImmediate(() => app.locals.pripraviOdvisnosti?.().catch((e) => console.warn(`[evklid] odvisnosti modulov: ${e?.message || e}`)));
+  // Angleški moduli in generatorji nalog (server/prevodi): priprava v svoji niti, da prvi učenec z angleškim vmesnikom ne čaka.
+  setTimeout(() => ogrejPrevode().catch((e) => console.warn(`[evklid] prevodi kode: ${e?.message || e}`)), 4000).unref();
   // Varnostni zaznavalnik (public/nujno.js) sestavi vzorce šele ob prvi uporabi: tu jih v ozadju pripravi po kosih
   // (do 15 ms, vmes druge zahteve), da prvo sporočilo po zagonu ne čaka na sestavljanje in prevajanje.
   const ogrejZaznavalnik = () => ogrejNujno(15) || setTimeout(ogrejZaznavalnik, 5).unref();

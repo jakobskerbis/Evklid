@@ -124,7 +124,7 @@ The gradient of the line is the same everywhere, $-g$: the velocity decreases by
 
 **5. The highest point.** At the top $v = 0$. From $0 = v_0 - g\,t$ we get the time of rise:
 
-$$t_\text{vrh} = \frac{v_0}{g}$$
+$$t_\text{top} = \frac{v_0}{g}$$
 
 We put this time into the equation for $y$:
 
@@ -198,15 +198,15 @@ Free fall: from $h = \dfrac{g t^2}{2}$ it follows that $t = \sqrt{\dfrac{2h}{g}}
 We throw a ball vertically upwards at a speed of $14.0\,\mathrm{m/s}$. How high does it fly, when does it reach the top and when does it fall back into the hand?
 
 **Podatki:** $v_0 = 14.0\,\mathrm{m/s}$ (upwards), $g = 9.81\,\mathrm{m/s^2}$, at the top $v = 0$
-**Iščemo:** the maximum height $h_\text{max}$, the time of rise $t_\text{vrh}$ and the time of return to the hand
+**Iščemo:** the maximum height $h_\text{max}$, the time of rise $t_\text{top}$ and the time of return to the hand
 
 :::formula
-$t_\text{vrh} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$, the whole flight takes $2\,t_\text{vrh}$ (check: $y = v_0\,t - \dfrac{g t^2}{2}$)
+$t_\text{top} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$, the whole flight takes $2\,t_\text{top}$ (check: $y = v_0\,t - \dfrac{g t^2}{2}$)
 :::
 
 **Rešitev:**
 
-1. At the top $v = 0$. The time of rise: $t_\text{vrh} = \dfrac{v_0}{g} = \dfrac{14.0}{9.81} \approx 1.43\,\text{s}$.
+1. At the top $v = 0$. The time of rise: $t_\text{top} = \dfrac{v_0}{g} = \dfrac{14.0}{9.81} \approx 1.43\,\text{s}$.
 2. The height: $h_\text{max} = \dfrac{v_0^2}{2g} = \dfrac{14.0^2}{2 \cdot 9.81} = \dfrac{196}{19.62} \approx 9.99\,\text{m}$.
 3. The time of falling back equals the time of rise, so the total time is $\dfrac{2 v_0}{g} = \dfrac{28.0}{9.81} \approx 2.85\,\text{s}$ (we calculate with the unrounded time of rise).
 4. We check with the equation for the height at $t = 2.85\,\text{s}$: $14.0 \cdot 2.85 - 4.905 \cdot 2.85^2 \approx 39.90 - 39.84 = 0.06\,\text{m} \approx 0$. ✓ (there is a difference because $2.85\,\text{s}$ is rounded)
@@ -292,7 +292,7 @@ $g = \dfrac{2 \cdot 1.00}{0.45^2} = \dfrac{2.00}{0.2025} \approx 9.88\,\mathrm{m
 - Equations: $v = g t$, $h = \dfrac{g t^2}{2}$, $v^2 = 2 g h$.
 - Vertical throw upwards (axis upwards): $v = v_0 - g t$, $y = v_0 t - \dfrac{g t^2}{2}$.
 - Vertical throw downwards (axis downwards): $v = v_0 + g t$, $h = v_0 t + \dfrac{g t^2}{2}$.
-- Top: $v = 0$, $t_\text{vrh} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$.
+- Top: $v = 0$, $t_\text{top} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$.
 - The time of rise equals the time of falling back to the same height, and the velocity on return is equal in size to the initial velocity.
 - The acceleration is $g$ downwards all the time, even at the top.
 - On other celestial bodies $g$ is different, but the equations stay the same.
@@ -326,7 +326,7 @@ On the Moon $g$ is approximately six times smaller than on the Earth, but the fa
 
 $$h = \frac{g}{2}\cdot\frac{v^2}{g^2} = \frac{v^2}{2g} \quad\Rightarrow\quad v^2 = 2 g h.$$
 
-**Why the time of rise equals the time of fall.** For a throw upwards $v = v_0 - g t$. At the top $v = 0$, so $t_\text{vrh} = v_0/g$. For the fall from the top $h_\text{max} = \dfrac{g t^2}{2}$, so $t = \sqrt{\dfrac{2 h_\text{max}}{g}}$. We put in $h_\text{max} = \dfrac{v_0^2}{2g}$ and get $t = \dfrac{v_0}{g}$. The times are equal, and the motion is symmetrical.
+**Why the time of rise equals the time of fall.** For a throw upwards $v = v_0 - g t$. At the top $v = 0$, so $t_\text{top} = v_0/g$. For the fall from the top $h_\text{max} = \dfrac{g t^2}{2}$, so $t = \sqrt{\dfrac{2 h_\text{max}}{g}}$. We put in $h_\text{max} = \dfrac{v_0^2}{2g}$ and get $t = \dfrac{v_0}{g}$. The times are equal, and the motion is symmetrical.
 
 **Why all bodies fall in the same way.** (A look ahead to the chapter on forces.) By Newton's second law $F = m a$. The force of gravity is $F_g = m g$, so $a = \dfrac{m g}{m} = g$. The mass cancels. Galileo had already reached the same conclusion through experiments on an incline and by reasoning, long before Newton.
 
@@ -422,7 +422,7 @@ y | height (position on the vertical axis) | y = v_0\,t - \frac{g\,t^2}{2} | m |
 y_0 | initial height | | m
 t_1 | time of rise to the top (Example 3) | t_1 = \dfrac{v_0}{g} | s
 t_2 | time of fall from the top to the ground (Example 3) | t_2 = \sqrt{\dfrac{2h}{g}} | s
-t_{\text{vrh}} | time of rise to the top | t_\text{vrh} = \dfrac{v_0}{g} | s | the whole flight takes $2\,t_\text{vrh}$
+t_{\text{vrh}} | time of rise to the top | t_\text{top} = \dfrac{v_0}{g} | s | the whole flight takes $2\,t_\text{top}$
 h_{\text{max}} | maximum height | h_\text{max} = \dfrac{v_0^2}{2g} | m
 m | mass | | kg
 F | force | F = m\,a | N

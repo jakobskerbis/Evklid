@@ -8,6 +8,27 @@ import "./dotik.js"; // pridržana povezava: brez oblačka in menija (public/dot
 
 const tag = document.querySelector("script[data-moduli]");
 const mods = (tag?.dataset.moduli || "").split(/\s+/).filter(Boolean).map((m) => new URL(m, document.baseURI).href);
+// Angleški vmesnik naloži prevedene module (naslov …?l=en, server/prevodi/moduli.js). Prenos vnaprej začnemo takoj samo, kadar
+// je jezik že znan (izbran v tej napravi ali slovenski brskalnik), sicer šele, ko ga določi i18n-osnova.js.
+const prevedi = (href, en) => (en ? href.replace(/\.js(?=$|\?)/, ".js?l=en").replace(/(\?l=en)\?/, "$1&") : href);
+const znanJezik = (() => {
+  try {
+    const j = localStorage.getItem("evklid.lang") || (/^sl\b/i.test(navigator.languages?.[0] || navigator.language || "") ? "sl" : "");
+    return j === "en" ? "en" : ["sl", "de", "hr", "it", "hu"].includes(j) ? "sl" : null;
+  } catch {
+    return null;
+  }
+})();
+const vnaprej = (en) => {
+  for (const href of mods) {
+    const l = document.createElement("link");
+    l.rel = "modulepreload";
+    l.href = prevedi(href, en);
+    document.head.append(l);
+  }
+};
+let en = false; // prevedeni moduli (jezikVsebine, public/i18n-osnova.js)
+const racun = () => import(prevedi("./account.js", en));
 // Pristajalna stran s strežnika (public/zacetek.js): moduli se začnejo prenašati šele po njenem prvem izrisu, da na
 // počasni povezavi ne jemljejo pasovne širine slogom in pisavam. Sicer takoj. (Brez top-level await, glej zgoraj.)
 const zacni = () => {
@@ -20,32 +41,28 @@ const zacni = () => {
     document.head.append(tpl.content);
   }
   // Najprej prenos modulov strani (brez izvajanja), hkrati s prevodi: brez čakanja v vrsti.
-  for (const href of mods) {
-    const l = document.createElement("link");
-    l.rel = "modulepreload";
-    l.href = href;
-    document.head.append(l);
-  }
+  if (znanJezik) vnaprej(znanJezik === "en");
   // Neuspel modul ne ustavi ostalih (prej je vsak <script> tekel zase); napaka gre še v window.onerror.
   const run = (href) =>
-    import(href).catch((e) => {
+    import(prevedi(href, en)).catch((e) => {
       console.error("zagon:", href, e);
       setTimeout(() => {
         throw e;
       });
     });
   return import("./i18n-osnova.js")
-    .then((m) => m.ready)
+    .then((m) => m.ready.then(() => (en = !!m.jezikVsebine())))
     .catch(() => null)
     .then(() => {
+      if (!znanJezik) vnaprej(en);
       // Obiskovalec na /#registracija, #prijava ali #pozabljeno-geslo (public/zacetek.js obrazec): obrazec izriše account.js,
       // ko so preneseni njegovi moduli (strežnik jih da na začetek seznama), ne šele za celo aplikacijo; app.js ga prevzame.
-      if (window.evklidZacetek?.obrazec) import("./account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
+      if (window.evklidZacetek?.obrazec) racun().then((m) => m.obrazecVnaprej()).catch(() => {});
       else if (document.documentElement.hasAttribute("data-pristajalna")) {
         obrazecSPristajalne();
         // Slogi za druge zaslone šele, ko so moduli obrazca tu (public/zacetek.js slogi, sicer najkasneje 3 s po izrisu): prej so
         // jim na počasni povezavi vzeli ~0,7 s, pristajalna stran in obrazec pa jih ne uporabljata (test/jedro/pristajalna-takoj.test.js).
-        import("./account.js").catch(() => {}).then(() => window.evklidZacetek?.slogi?.());
+        racun().catch(() => {}).then(() => window.evklidZacetek?.slogi?.());
       }
       return mods.reduce((p, href) => p.then(() => run(href)), Promise.resolve());
     });
@@ -63,7 +80,7 @@ function obrazecSPristajalne() {
     // Poslušalec ostane: dotik, Nazaj pred account.js in nov dotik (obrazecVnaprej izriše enkrat, ko stran še velja).
     if (!OBRAZCI.includes(location.hash) || !document.documentElement.hasAttribute("data-pristajalna")) return;
     z.obrazec ||= () => {}; // pasici sta na pristajalni strani že pokazani (zacetek.js pasovi)
-    import("./account.js").then((m) => m.obrazecVnaprej()).catch(() => {});
+    racun().then((m) => m.obrazecVnaprej()).catch(() => {});
   };
   addEventListener("hashchange", odpri);
   odpri();

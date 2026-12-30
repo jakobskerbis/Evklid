@@ -24,7 +24,7 @@ pravokotnik: -0,4; -0,4 .. 0,4; 0,4 | siva
 puščica: 0; 0 -> 0; -4,9 | F_g = 98 N | desno | modra
 puščica: 0; 0 -> 0; 4,9 | F_p = 98 N | desno | zelena
 puščica: 0; 0 -> 2,5; 0 | F_v = 50 N | nad desno | oranžna
-puščica: 0; 0 -> -1; 0 | F_{tr} = 20 N | pod levo | rdeča
+puščica: 0; 0 -> -1; 0 | F_{fr} = 20 N | pod levo | rdeča
 :::
 
 *Hiter preizkus:* what is the resultant in the picture?
@@ -131,9 +131,9 @@ The forces are equally large. But the station has an enormous mass, so its accel
 
 Take two carts connected by a light string, which you pull by the front cart. If the system is both carts, the force of the string is internal: the string pulls the rear cart forwards and the front cart backwards with an equally large force. By the third law internal forces occur in pairs, so their sum is zero and they do not change the motion of the system as a whole. The external forces are your pulling force, the weights, the normal forces and any friction. When both bodies move with the same acceleration, the second law holds for the whole system with the sum of the external forces and the total mass:
 
-$$F_\mathrm{zun} = (m_1 + m_2)\,a$$
+$$F_\mathrm{ext} = (m_1 + m_2)\,a$$
 
-If you choose only the rear cart as the system, the force of the string $F_\mathrm{vr}$ on it is external and is the only horizontal force: $F_\mathrm{vr} = m_2\,a$. So whether a force is internal or external is not a property of the force itself. It depends on what you choose as the system.
+If you choose only the rear cart as the system, the force of the string $F_\mathrm{string}$ on it is external and is the only horizontal force: $F_\mathrm{string} = m_2\,a$. So whether a force is internal or external is not a property of the force itself. It depends on what you choose as the system.
 
 ## Rešeni primeri
 
@@ -141,11 +141,11 @@ If you choose only the rear cart as the system, the force of the string $F_\math
 
 In the shop's storeroom a box of goods with a mass of $10\,\mathrm{kg}$ lies on a horizontal floor. This is the box from the first picture. We pull it with a horizontal force of $50\,\mathrm{N}$, and the force of friction is $20\,\mathrm{N}$. The box is at rest at first. What is the acceleration, and how far does the box travel in $4\,\mathrm{s}$?
 
-**Podatki:** $m = 10\,\mathrm{kg}$, $F = 50\,\mathrm{N}$ (horizontal pulling force), $F_\mathrm{tr} = 20\,\mathrm{N}$, $v_0 = 0$, $t = 4\,\mathrm{s}$
+**Podatki:** $m = 10\,\mathrm{kg}$, $F = 50\,\mathrm{N}$ (horizontal pulling force), $F_\mathrm{fr} = 20\,\mathrm{N}$, $v_0 = 0$, $t = 4\,\mathrm{s}$
 **Iščemo:** the acceleration $a$ and the distance $s$
 
 :::formula
-$F_\mathrm{r} = F - F_\mathrm{tr} = m\,a$, then the distance for $v_0 = 0$: $s = \dfrac{1}{2}a t^2$
+$F_\mathrm{r} = F - F_\mathrm{fr} = m\,a$, then the distance for $v_0 = 0$: $s = \dfrac{1}{2}a t^2$
 :::
 
 **Rešitev:**
@@ -238,17 +238,17 @@ $F_\mathrm{r} = 7\,600\,000\,\mathrm{N} - 5\,380\,200\,\mathrm{N} = 2\,219\,800\
 On a laboratory bench there are two carts connected by a light string. You pull the front cart, with a mass of $4\,\mathrm{kg}$, with a horizontal force of $18\,\mathrm{N}$; the rear cart, with a mass of $2\,\mathrm{kg}$, is pulled along behind it by the string. Neglect friction. What is the acceleration of the carts, and with what force does the string pull the rear cart?
 
 **Podatki:** $m_1 = 4\,\mathrm{kg}$ (front cart), $m_2 = 2\,\mathrm{kg}$ (rear cart), $F = 18\,\mathrm{N}$ (horizontal pulling force), friction neglected
-**Iščemo:** the acceleration $a$ and the force of the string $F_\mathrm{vr}$
+**Iščemo:** the acceleration $a$ and the force of the string $F_\mathrm{string}$
 
 :::formula
-System of both carts: $F = (m_1 + m_2)\,a$; system of the rear cart only: $F_\mathrm{vr} = m_2\,a$
+System of both carts: $F = (m_1 + m_2)\,a$; system of the rear cart only: $F_\mathrm{string} = m_2\,a$
 :::
 
 **Rešitev:**
 
 1. Choose both carts as the system. The force of the string is now internal. The weights and the normal forces cancel out, so the only external horizontal force is $F$.
 2. Acceleration: $a = \dfrac{18\,\mathrm{N}}{4\,\mathrm{kg} + 2\,\mathrm{kg}} = 3\,\mathrm{m/s^2}$.
-3. Now choose only the rear cart as the system. For it the force of the string is external and is the only horizontal force: $F_\mathrm{vr} = 2\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 6\,\mathrm{N}$.
+3. Now choose only the rear cart as the system. For it the force of the string is external and is the only horizontal force: $F_\mathrm{string} = 2\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 6\,\mathrm{N}$.
 4. Check with the front cart: you pull it forwards with $18\,\mathrm{N}$, and by the third law the string pulls it backwards with $6\,\mathrm{N}$. The resultant is $18\,\mathrm{N} - 6\,\mathrm{N} = 12\,\mathrm{N}$, which is indeed $4\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 12\,\mathrm{N}$.
 5. Answer: the carts accelerate at $3\,\mathrm{m/s^2}$, and the string pulls the rear cart with a force of $6\,\mathrm{N}$.
 
@@ -360,10 +360,10 @@ točka: 30; 2 | | nad
 
 ? Two carts are connected by a light string. You pull the front cart, with a mass of $3\,\mathrm{kg}$, along a horizontal surface with a horizontal force of $24\,\mathrm{N}$; the rear one has a mass of $5\,\mathrm{kg}$. Neglect friction. With what force does the string pull the rear cart?
 = 15 N | 0.2
-~ 24 | The pulling force acts on the front cart, not on the rear one. Part of it accelerates the front cart, so the force of the string is smaller: $F_\mathrm{vr} = m_2\,a$.
+~ 24 | The pulling force acts on the front cart, not on the rear one. Part of it accelerates the front cart, so the force of the string is smaller: $F_\mathrm{string} = m_2\,a$.
 ~ 9 | That is $m_1\,a$, the resultant on the front cart. The string pulls the rear cart, so take its mass.
 ~ 3 | That is the acceleration in $\mathrm{m/s^2}$, not the force of the string.
-> For the system of both carts the force of the string is internal, so $a = \dfrac{24\,\mathrm{N}}{3\,\mathrm{kg} + 5\,\mathrm{kg}} = 3\,\mathrm{m/s^2}$. For the rear cart the force of the string is external and is the only horizontal force: $F_\mathrm{vr} = 5\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 15\,\mathrm{N}$.
+> For the system of both carts the force of the string is internal, so $a = \dfrac{24\,\mathrm{N}}{3\,\mathrm{kg} + 5\,\mathrm{kg}} = 3\,\mathrm{m/s^2}$. For the rear cart the force of the string is external and is the only horizontal force: $F_\mathrm{string} = 5\,\mathrm{kg}\cdot 3\,\mathrm{m/s^2} = 15\,\mathrm{N}$.
 
 :::simboli
 F_{\mathrm{r}} | resultant force | F_\mathrm{r} = m\,a | N | F_r = 0: the body is at rest or moves uniformly in a straight line
@@ -380,9 +380,9 @@ F_{\mathrm{g}} | weight | F_\mathrm{g} = m\,g | N
 g | acceleration due to gravity | | m/s^2 | approximately 9.8 m/s²
 s | distance | s = v_0 t - \dfrac{1}{2}a t^2 | m | when braking; for $v_0 = 0$ it is $s = \frac{1}{2}a t^2$
 t | time | | s
-F_{\mathrm{zun}} | sum of the external forces on the system | F_\mathrm{zun} = (m_1 + m_2)\,a | N | internal forces cancel out in the sum
+F_{\mathrm{zun}} | sum of the external forces on the system | F_\mathrm{ext} = (m_1 + m_2)\,a | N | internal forces cancel out in the sum
 m_1, m_2 | masses of the bodies in the system | | kg
-F_{\mathrm{vr}} | force of the string | F_\mathrm{vr} = m_2\,a | N | internal if both bodies are in the system
+F_{\mathrm{vr}} | force of the string | F_\mathrm{string} = m_2\,a | N | internal if both bodies are in the system
 :::
 
 <<RACUN

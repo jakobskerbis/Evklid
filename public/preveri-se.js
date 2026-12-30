@@ -210,12 +210,18 @@ const normUnit = (u) =>
   String(u || "")
     .replace(/\\(?:mathrm|text|rm)\s*\{([^{}]*)\}/g, "$1")
     .replace(/[\s$·⋅*{}\\^]/g, "");
+/**
+ * Vnos pri angleški lekciji: »1,500« in »12,345.6« imata vejico za tisočice, zato ločili zamenjamo (»1.500« ima v token
+ * obe branji); »0,4« in »0.4« ostaneta. Isti niz gre tudi strežniku, da sodi enako.
+ */
+export const vnosAngleski = (s) =>
+  String(s ?? "").replace(/^(\s*[+−-]?\s*[1-9]\d{0,2}(?:,\d{3})+)(\.\d+)?(?![\d.,])/, (_, celi, dec = "") => celi.replace(/,/g, ".") + dec.replace(".", ","));
 const fmt = (x) => String(Number(x.toPrecision(10))).replace(".", ",").replace("-", "−");
 const noVerdict = (remark) => ({ empty: true, ok: false, wrong: -1, ...(remark ? { remark } : {}) });
 
 // AUDIT-356: »10 tisoč«, »4 milijarde«, »2 mio ljudi«: beseda za tisoč, milijon ali milijardo pomnoži vpisano število.
 // { f, word, rest } ali null; »milijonina«, »tisočinka« in podobne besede niso množitelj.
-const MULTIPLIER = /^(?:(tisoč(?:a|e|i|ev|ih|em|imi)?|tis\.)|(milijon(?:a|i|e|u|ov|om|ih|oma)?|mio\.?)|(milijard(?:a|e|i|o|ah|am|ami)?|mrd\.?))(?![\p{L}])/iu;
+const MULTIPLIER = /^(?:(tisoč(?:a|e|i|ev|ih|em|imi)?|tis\.|thousands?)|(milijon(?:a|i|e|u|ov|om|ih|oma)?|mio\.?|millions?)|(milijard(?:a|e|i|o|ah|am|ami)?|mrd\.?|billions?))(?![\p{L}])/iu;
 function multiplier(unit) {
   const m = MULTIPLIER.exec(unit);
   return m ? { f: m[1] ? 1e3 : m[2] ? 1e6 : 1e9, word: m[0], rest: unit.slice(m[0].length).trim() } : null;
@@ -237,13 +243,20 @@ const countsIn = (c, f) =>
  * Odstotek je število (35 % = 0,35, AUDIT-214), ulomek »7/20« je 0,35; enota se pretvori (9 km/h = 2,5 m/s).
  * @returns {NumberResult}
  */
-export function checkNumber(c, input) {
+export function checkNumber(c0, input0) {
+  // Prevedeno vprašanje sodimo po izvirniku (c.vir: slovensko besedilo in enota), zato je sodba v vseh jezikih enaka.
+  const c = c0.vir ? { ...c0, ...c0.vir, vir: null } : c0;
+  const input = c0.vir ? vnosAngleski(input0) : input0;
+  const r = sodba(c, input);
+  return c0.vir && r.note ? { ...r, typed: r.typed.replace(",", "."), is: r.is.replace(",", ".") } : r;
+}
+function sodba(c, input) {
   let tk = token(input) ?? fraction(input);
   if (!tk) return { empty: true, ok: false, wrong: -1 };
   const mult = multiplier(tk.unit);
   if (mult && !multiplier(plainQ(c.unit).trim())) {
     // »Koliko milijonov …?« z odgovorom 2: »2 milijona« je pravilno.
-    const asked = countsIn(c, mult.f) && checkNumber(c, String(input).replace(mult.word, ""));
+    const asked = countsIn(c, mult.f) && sodba(c, String(input).replace(mult.word, ""));
     if (asked?.ok) return asked;
     tk = { ...tk, value: tk.value * mult.f, alt: tk.alt == null ? null : tk.alt * mult.f, unit: mult.rest, decimals: 0 };
   }
