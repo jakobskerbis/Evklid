@@ -1,12 +1,11 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:19 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
 
 - UI in UX izboljšave (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - Prevzemi delo profila B (koordinator A) (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Prevzemi kalkulator (profil A, docs/koordinacija.md §2): ni delovnega zapisa
-- Naredi zvezek, ki bere in riše natančno (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Dvigni kakovost AI-inštruktorja na 8,8 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Povečaj pokritost matematičnega preverjanja (profil A, docs/koordinacija.md §2): ni delovnega zapisa
 - Priklopi jedro k sodbi SymPy (profil A, docs/koordinacija.md §2): ni delovnega zapisa

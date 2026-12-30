@@ -1,7 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:19 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
+
+## Naredi zvezek, ki bere in riše natančno
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
+- **Naročilo:** Zvezek bere rokopis in riše natančno
+- **Naslednji korak:** Po združitvi #1695 preveri Zvezek; sicer čaka novo naročilo j
+- **Veja:** `main` na `c03f88307882`
 
 ## Dokončaj modularizacijo in varnost strežnika
 
