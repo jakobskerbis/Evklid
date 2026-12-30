@@ -3,11 +3,11 @@ nit: Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 stanje: DEJAVNA
 profil: A
 podrocje: kalkulator in preverjanje odgovorov
-veja: claude/project-thread-nlvj2s-p2
-commit: "4df9c2bc7955"
-pr: ["1683", "1699", "1703", "#1709"]
+veja: claude/project-thread-nlvj2s-c327b
+commit: a2640a6d9bd6
+pr: ["1683", "1699", "1703", "#1709", "#1711 združen e9b8ef06"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:39Z
+posodobljeno: 2026-12-30T08:22Z
 prebral: 2026-12-30T08:22Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -18,11 +18,11 @@ j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (
 
 ## Zdaj
 
-Vse odobrene srednje napake 30. 12. združene (#1704, #1709)
+ostanek AUDIT-323 (odvod v točki v znanstvenem kalkulatorju) s cenejšo potjo
 
 ## Naslednji korak
 
-Ostanek AUDIT-323 v znanstvenem kalkulatorju (hitra pot za reševalnik); nato AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
+AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek
 
 ## Neizvedeno in znane napake
 
@@ -35,6 +35,7 @@ Ostanek AUDIT-323 v znanstvenem kalkulatorju (hitra pot za reševalnik); nato AU
 
 ## Opravljeno
 
+- 2026-12-30 08:22Z: 30. 12. 08.23 UTC: #1711 (ostanek AUDIT-327, primerjava za številom v Vadnici) združen e9b8ef06; pregled Opus PASS, A/B 536.942 odgovorov 0 razlik, CI zelen
 - 2026-12-30 07:39Z: #1709 združen 30. 12. ~07:40 UTC (070dd099): AUDIT-340–349, 351
 - 2026-12-30 07:24Z: rešeno (blokade): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
 - 2026-12-30 07:22Z: #1704 združen 30. 12. 06:13 UTC (600c72d6): AUDIT-338, 274 ostanek, 327; #1683, #1699, #1703 zaprti
