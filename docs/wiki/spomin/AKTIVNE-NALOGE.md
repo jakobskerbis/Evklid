@@ -8,14 +8,14 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji krog), želodec, uho
-- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, CI teče)
+- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Naredi skener zanesljiv
@@ -31,7 +31,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
 - **Naročilo:** j, 30. 12. 2026, kartica niti revizije »Popravi resni in srednje«: AUDIT-338 (P1), nato 340–349 in 351; prej odobreno 273, 322, 324, 325, 329, 301. Majhne najdbe (skupina 367) niso odobrene.
 - **Naslednji korak:** Po združitvi #1697 in #1695 uskladi in združi najprej #1703 (AUDIT-338), nato #1683 in #1699; potem obvesti nit za nezanesljive teste (#1702)
-- **Veja:** `claude/project-thread-nlvj2s-a338` na `bf4dba1515a1`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (odprt, CI zelen), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (odprt, CI ni tekel), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (odprt, za main, CI zelen)
+- **Veja:** `claude/project-thread-nlvj2s-a338` na `bf4dba1515a1`; **PR:** [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) (odprt, za main, CI zelen), [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) (odprt, **spor z main**, CI ni tekel), [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: AUDIT-340, 344, 346, 347, 348, 351 v enem PR (v delu); 341, 342, 343, 345, 349; 273 ostanek, 322, 324, 329; 325; 301 ostanek
 
 ## Popravi nezanesljive teste v CI
@@ -63,7 +63,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
 - **Naročilo:** Vodi register najdb AUDIT in popravke najdb, ki nimajo svoje niti; ureja vrsto nujnih združitev 30. 12.
 - **Naslednji korak:** Združi #1697 ob zelenem CI, obvesti skener; po #1702 združi #1696 in #1701; nato odstrani zaporo z živega dela
-- **Veja:** `claude/project-thread-onj59l-n539-priprava` na `acdbfa89ab48`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (odprt, CI zelen), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-onj59l-n539-priprava` na `acdbfa89ab48`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (odprt, za main, CI zelen), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Vzpostavi trajni projektni spomin Evklida

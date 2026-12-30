@@ -12,3 +12,4 @@
 ## Predlogi v registru (niso odobreni)
 
 - [ADR-000151](cakajo/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
+- [ADR-000152](cakajo/ADR-000152.md) 2E-5, kadar je E definirana spremenljivka (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
