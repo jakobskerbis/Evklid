@@ -34,8 +34,10 @@ test("B3 splet: anketa na Učni poti, Pozneje, oddaja", opts, async () => {
     await p.evaluate((id) => localStorage.setItem("studentId", String(id)), id);
     const odpri = async () => {
       await p.goto(base + "/");
-      await p.waitForSelector(".iq-wrap [data-iq=skip]", { timeout: 8000 }).then((b) => b.click()).catch(() => {});
-      return p.waitForSelector("#anketa-teden[open]", { timeout: 15000 });
+      // Vprašalnik zanimanj zapremo, kadar koli pride: anketa čaka, dokler je odprt. Prej je test nanj čakal samo prvih 8 s;
+      // na obremenjenem strežniku je prišel pozneje in ostal odprt (30. 12. 2026).
+      p.waitForSelector(".iq-wrap [data-iq=skip]", { timeout: 30000 }).then((b) => b.click()).catch(() => {});
+      return p.waitForSelector("#anketa-teden[open]", { timeout: 30000 });
     };
     const dlg = await odpri();
     const besedilo = await dlg.innerText();
