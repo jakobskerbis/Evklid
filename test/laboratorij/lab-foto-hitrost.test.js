@@ -134,7 +134,7 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
   if (!b) return t.skip("Chromium ni nameščen");
   const srv = await serve();
   t.after(async () => { await b.close(); srv.close(); });
-  for (const paket of ["hitrost", "kovine"]) {
+  for (const paket of ["hitrost", "kovine", "(hitrost|kovine)"]) {
     const ctx = await b.newContext({ locale: "sl-SI", serviceWorkers: "block" });
     let zahtevkov = 0;
     const izpad = new RegExp(`/foto/${paket}/meta\\.json`);
@@ -161,6 +161,26 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
         await p.waitForTimeout(400);
         await stanje("true", true);
       }
+      await nacin(/^marmor \+ HCl/); // marmor potrebuje osnovni paket: na sliki je risba in gumb to pokaže takoj
+      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === "false" && !document.querySelector("svg.lab-foto-on"), null, { timeout: 3000 });
+      await ctx.unroute(izpad);
+      await gumb.click(); // en klik fotografijo naloži
+      await stanje("true", true);
+    } else if (paket === "(hitrost|kovine)") { // oba izpadeta, nato je dosegljivo samo stojalo z brizgo
+      await stanje("false", false);
+      await nacin(/^Mg \+ HCl/);
+      await gumb.click();
+      await stanje("false", false);
+      await ctx.unroute(izpad);
+      await ctx.route(/\/foto\/hitrost\/meta\.json/, (r) => r.fulfill({ status: 503, body: "" }));
+      await gumb.click();
+      await stanje("true", true);
+      // po ponastavitvi stari poskus klika ne požre
+      await p.getByRole("button", { name: "Ponastavi" }).first().click();
+      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb"));
+      const prej = await gumb.getAttribute("aria-pressed");
+      await gumb.click();
+      assert.equal(await izbira(), prej === "true" ? "0" : "1");
     } else {
       await stanje("true", true);
       await nacin(/^Mg \+ HCl/);
@@ -175,6 +195,7 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
       await ctx.unroute(izpad);
       await nacin(/^Mg \+ HCl/);
       await gumb.click();
+      await p.waitForFunction(() => document.querySelector("svg.lab-foto-on g.lab-foto image"), null, { timeout: 5000 }); // takoj, ne šele po 10 s premora
       await stanje("true", true);
     }
     await ctx.close();

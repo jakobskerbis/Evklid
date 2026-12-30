@@ -563,13 +563,12 @@ export function labHitrost(el, opts = {}) {
   // Če sloj stojala odpove ali se v 8 s ne naloži (npr. brez povezave), gumb »Fotografija« kaže izklopljeno in en klik poskusi znova.
   const odpovedK = () => (mode === "mg" ? fotoVklopljen() : mode === "h2o2" && foto.pripravljen) && fotoK && !fotoK.pripravljen && (fotoKBila || Date.now() - fotoKOd > 8000);
   const kaziGumb = (v) => { const g = el.querySelector(".lab-foto-gumb"); if (g && g.getAttribute("aria-pressed") !== v) g.setAttribute("aria-pressed", v); };
+  // Klik za vklop naloži tudi stojalo znova, če še ni na sliki (preklop sam opravi foto.js). Po »Ponastavi« poslušalec starega poskusa ne dela nič.
   el.addEventListener("click", (e) => {
-    if (!e.target.closest?.(".lab-foto-gumb") || !odpovedK()) return;
-    e.stopPropagation();
-    kaziGumb("true");
+    const g = e.target.closest?.(".lab-foto-gumb");
+    if (!g || !svg.isConnected || g.getAttribute("aria-pressed") === "true" || fotoK?.pripravljen) return;
     fotoK = null;
     fotoKBila = false;
-    draw();
   }, true);
   function narisiFoto(st) {
     const brizga = mode === "mg" || mode === "h2o2";
@@ -580,7 +579,7 @@ export function labHitrost(el, opts = {}) {
     const potrebni = mode === "mg" ? [fotoK] : brizga ? [fotoK, foto] : [foto], pripravljeno = potrebni.every((f) => f.pripravljen);
     if (brizga && fotoK.pripravljen) fotoKBila = true;
     if (pripravljeno) kaziGumb("true");
-    else if (odpovedK()) kaziGumb("false");
+    else if (odpovedK() || (mode !== "mg" && foto.odpovedal)) kaziGumb("false");
     if (pripravljeno && posodobiHitrost(svg, st)) return true;
     gD.replaceChildren();
     P.begin();

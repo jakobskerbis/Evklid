@@ -211,6 +211,7 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
   zacni();
   return {
     get pripravljen() { return !!oder && fotoVklopljen(); },
+    get odpovedal() { return pokvarjen || neuspel; },
     risi(narisi) {
       if (!fotoVklopljen()) return oder?.g.remove(), svg.classList.remove("lab-foto-on"), false;
       if (!oder) return svg.classList.remove("lab-foto-on"), zacni(), false;
