@@ -186,7 +186,7 @@ function parseScientific(input, ans = null) {
 // Izraz namesto števila (»5√7«, »√(49)«, »3 + 4«): vrednost izraza brez spremenljivk ali null.
 // math: { parse, compile } iz public/graph/math.js (strežnik in vaje brez povezave ga podata v opts.math).
 // AUDIT-264: vse nadpisane števke in predznak (»2⁴«, »10⁻²«), ne le ² in ³: prej »10 z enoto ⁴« → »1000-krat premajhen«
-const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
+const MATH_TAIL = /^(?:[√∛^⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺(*·×+\-−/!]|π\s*\S|\\?(?:sqrt|root|log|ln|sin|cos|tan)\b)/;
 function constNode(n) {
   if (!n || typeof n !== "object") return true;
   // Vsota, produkt in integral (»∑«, »∫«) niso zapis števila: odgovor je število, ne postopek.
@@ -327,7 +327,8 @@ function checkNumber(ans, input, opts = {}) {
   // Izraz namesto enega števila (»5√7«, »√(49)«): prej je »5√7« veljal kot 5 (ostanek je bil kot enota prezrt).
   // Prava vrednost: zapis še ni končan (ne šteje kot poskus); napačna: poskus z razlago, da se išče eno število.
   // »2e3/2«: e z eksponentom za številom je znanstveni zapis v izrazu, ne enota
-  if (!ans.unit && !ans.dot && (!p || MATH_TAIL.test(p.unit) || /^[eE][+-]?\d/.test(p.unit))) {
+  // tudi pri nalogah s piko (angleške): »3^2«, »3+1« je izraz, ne 3 (AUDIT-327)
+  if (!ans.unit && (!p || MATH_TAIL.test(p.unit) || /^[eE][+-]?\d/.test(p.unit))) {
     const v = exprValue(input, opts.math);
     if (v !== null) {
       // S π je točen zapis pravilen kot pri »2π« (»2π/3«, »π/4«).
@@ -342,6 +343,11 @@ function checkNumber(ans, input, opts = {}) {
   if (!p) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // »2:3:4« pri nalogi brez enote: znak za deljenje ni enota (prej je veljalo kot 2).
   if (!ans.unit && /^[:÷∶/]/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+  // AUDIT-327: ostanek za številom pri nalogi brez enote ni prezrt: »3e999« (prevelik eksponent), »3 ali 4« (dve števili),
+  // »3x« (izraz s spremenljivko) niso odgovor 3
+  if (!ans.unit && /^[eE][+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+  if (!ans.unit && /(?:^|[\s;,])[+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+  if (!ans.unit && /^[xyz]$/.test(p.unit) && !/\s/.test(String(input).trim().slice(-2, -1))) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
   // MAT-09: »35 %« pri nalogi brez enote je 0,35 (»0,35 %« je 0,0035), razen ko vprašanje sprašuje po odstotkih.
   // Brez besedila naloge (ustno, dnevna uganka) le, ko vrednost/100 velja, sama vrednost pa ne.
   if (!ans.unit && PCT_SUFFIX[p.unit] && (opts.text ? !asksPercent(opts.text) : !sameValue(ans, p.value) && sameValue(ans, p.value / PCT_SUFFIX[p.unit]))) {

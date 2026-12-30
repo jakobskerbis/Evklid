@@ -1,0 +1,38 @@
+// AUDIT-327 (P2, server/practice/check.js): pri nalogi z odgovorom 3 je veljal kot pravilen tudi vnos, ki se le začne
+// s 3 (»3!«, »3e999«, »3x«, »3 ali 4«; pri angleških nalogah s piko še »3^2«, »3^(-1)«, »3+1«, »3·2«).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { checkAnswer } from "../../server/practice/check.js";
+import * as MATH from "../../public/graph/math.js";
+
+const sodba = (a, v) => {
+  const r = checkAnswer({ type: "number", ...a }, v, { math: MATH });
+  return r.kind === "wrong"
+    ? `wrong:${r.mistake?.code ?? ""}`
+    : r.code
+      ? `${r.kind}:${r.code}`
+      : r.kind;
+};
+
+test("AUDIT-327: ostanek za številom ni prezrt (slovenske in angleške naloge)", () => {
+  for (const dot of [false, true]) {
+    const a = { value: 3, dot };
+    for (const v of ["3!", "3x", "3^2", "3^(-1)", "3+1", "3·2", "3*2", "3²"])
+      assert.equal(sodba(a, v), "wrong:chk.expression", `${v} (dot=${dot})`);
+    assert.equal(sodba(a, "3e999"), "format:chk.number", `3e999 (dot=${dot})`);
+    for (const v of ["3 ali 4", "3 or 4", "3; 4"])
+      assert.equal(sodba(a, v), "format:chk.oneNumber", `${v} (dot=${dot})`);
+    // pravi odgovori ostanejo pravilni
+    for (const v of ["3", "3,0", "3e0", "3 cm"])
+      assert.equal(sodba(a, v), "correct", `${v} (dot=${dot})`);
+  }
+  assert.equal(sodba({ value: 3, dot: true }, "3.0"), "correct");
+});
+
+test("AUDIT-327: izraz s pravo vrednostjo je »izračunaj do konca«, tudi pri nalogah s piko", () => {
+  for (const dot of [false, true]) {
+    assert.equal(sodba({ value: 6, dot }, "3!"), "format:chk.calcFully");
+    assert.equal(sodba({ value: 9, dot }, "3^2"), "format:chk.calcFully");
+    assert.equal(sodba({ value: 4, dot }, "3+1"), "format:chk.calcFully");
+  }
+});
