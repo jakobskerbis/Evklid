@@ -102,7 +102,7 @@ Pravilo je izkustveno. Napove osnovne konfiguracije večine nevtralnih atomov, n
 |---|---|---|
 | $\mathrm K$ | $[\mathrm{Ar}]\,4\mathrm s$ | $+2{,}67\,\mathrm{eV}$ |
 | $\mathrm{Ca^+}$ | $[\mathrm{Ar}]\,4\mathrm s$ | $+1{,}69\,\mathrm{eV}$ |
-| $\mathrm{Sc^{2+}}$ | $[\mathrm{Ar}]\,3\mathrm d$ | $-3{,}17\,\mathrm{eV}$ |
+| $\mathrm{Sc^{2+}}$ | $[\mathrm{Ar}]\,3\mathrm d$ | $-3{,}2\,\mathrm{eV}$ |
 
 Trditev »$4\mathrm s$ je pod $3\mathrm d$« torej drži za kalij, za $\mathrm{Sc^{2+}}$ pa ne. Z naraščajočim nabojem jedra se orbitala $3\mathrm d$ hitro skrči in njena energija pade. Od skandija do cinka v osnovnem stanju iona $\mathrm M^{2+}$ zato ni elektronov $4\mathrm s$: železo je $[\mathrm{Ar}]\,3\mathrm d^6\,4\mathrm s^2$, $\mathrm{Fe^{2+}}$ pa $[\mathrm{Ar}]\,3\mathrm d^6$.
 
@@ -123,9 +123,9 @@ Lastnosti se ponavljajo, ker se ponavlja zunanja konfiguracija. Dva trenda sledi
 | Si | $8{,}15$ | $111$ |
 | Cl | $12{,}97$ | $102$ |
 
-Polmeri so **kovalentni**: polovice povprečnih razdalj med vezanimi atomi. Druge definicije polmera dajo druge številke, trend pa je podoben.
+Polmeri so **kovalentni**: določeni so iz izmerjenih razdalj med vezanimi atomi v kristalih. Druge definicije polmera dajo druge številke, trend pa je podoben.
 
-- *Po skupini navzdol* raste $n$ zunanjega elektrona. Efektivni naboj raste počasneje, zato je atom večji in elektron šibkeje vezan.
+- *Po skupini navzdol* raste $n$ zunanjega elektrona. Efektivni naboj raste počasneje, zato je atom praviloma večji in elektron šibkeje vezan.
 - *Po periodi v desno* se jedru doda naboj, novi elektron v isti lupini pa ga slabo zasloni. $Z_{\mathrm{ef}}$ raste, atom se praviloma krči, ionizacijska energija praviloma raste.
 - *Zarezi.* Bor začne podlupino $2\mathrm p$, ki je vezana šibkeje od $2\mathrm s$. Pri kisiku mora četrti elektron $2\mathrm p$ v že zasedeno orbitalo, kjer je odboj močnejši. V tretji periodi se to ponovi pri aluminiju in žveplu.
 
@@ -182,9 +182,9 @@ Razmik nivojev je $17{,}2\,\mathrm{cm^{-1}}$ ali $2{,}1\,\mathrm{meV}$. Z naraš
 
 ### Magnetni moment atoma
 
-Spin je pri isti vrtilni količini približno dvakrat močnejši magnet kot tir. Celotni moment atoma zato ni vzporeden z $\vec J$.
+Spin je pri isti vrtilni količini približno dvakrat močnejši magnet kot tir. Celotni moment atoma zato v splošnem ni vzporeden z $\vec J$.
 
-**Izrek (Landé).** V šibkem polju $B$ vzdolž osi $z$ se nivo z $L$, $S$, $J$ razcepi na $2J + 1$ podnivojev:
+**Izrek (Landé).** V šibkem polju $B$ vzdolž osi $z$ se nivo z $L$, $S$ in $J > 0$ razcepi na $2J + 1$ podnivojev:
 
 $$\Delta E = g_J\,\mu_BB\,M_J$$
 
@@ -208,7 +208,7 @@ Preizkus: pri $S = 0$ je $g_J = 1$, pri $L = 0$ je $g_J = 2$.
 
 ### Zeemanov pojav v spektru
 
-Za električne dipolne prehode velja $\Delta J = 0, \pm1$ (ne $0 \to 0$) in $\Delta M_J = 0, \pm1$. Če imata nivoja različna $g_J$, se premiki ne pokrijejo več v tri črte:
+Za električne dipolne prehode velja $\Delta J = 0, \pm1$ (ne $0 \to 0$) in $\Delta M_J = 0, \pm1$. Če imata nivoja različna $g_J$, se premiki praviloma ne pokrijejo več v tri črte:
 
 $$\frac{\Delta E}{\mu_BB} = g'M' - gM$$
 
@@ -244,7 +244,7 @@ napis: 0; -0,55 | premik v enotah μB·B | sredina
 podnapis: Vse višine so enake: slika kaže lege, ne jakosti
 :::
 
-Razcep na več kot tri črte so imenovali **anomalni Zeemanov pojav**, ker ga stara teorija ni znala razložiti. V resnici je anomalen le po imenu: normalen je poseben primer s $S = 0$ v obeh stanjih.
+Slika kaže vse komponente, ki jih vidimo pravokotno na polje. Razcep na več kot tri črte so imenovali **anomalni Zeemanov pojav**, ker ga stara teorija ni znala razložiti. V resnici je anomalen le po imenu: normalen je poseben primer s $S = 0$ v obeh stanjih.
 
 :::premisli
 V zelo močnem polju, ko je $\mu_BB$ mnogo večji od razmika fine strukture, se natrijev vzorec poenostavi v tri skupine črt. Zakaj spin takrat skoraj ne vpliva več na lego črt?
@@ -336,7 +336,7 @@ $g_J = 1 + \dfrac{J(J + 1) + S(S + 1) - L(L + 1)}{2J(J + 1)}$
 3. Naprej sam: izračunaj $g_J$ in oba momenta.
 
 :::premisli
-Prost ion $\mathrm{Fe^{2+}}$ je v osnovnem nivoju $^5\mathrm D_4$. Kolikšna sta $g_J$ in moment $g_J\sqrt{J(J + 1)}$ v enotah $\mu_B$? Izmerjeni momenti železovih(II) spojin s štirimi nesparjenimi elektroni so navadno med $5$ in $5{,}5\,\mu_B$. Kaj to pove?
+Prost ion $\mathrm{Fe^{2+}}$ je v osnovnem nivoju $^5\mathrm D_4$. Kolikšna sta $g_J$ in moment $g_J\sqrt{J(J + 1)}$ v enotah $\mu_B$? Izmerjeni momenti oktaedričnih železovih(II) spojin s štirimi nesparjenimi elektroni so navadno med $5{,}0$ in $5{,}6\,\mu_B$. Kaj to pove?
 ---
 $g_J = 1 + (20 + 6 - 6)/40 = 1{,}5$ in moment $1{,}5\sqrt{20} \approx 6{,}71\,\mu_B$. Sami spini dajo $2\sqrt 6 \approx 4{,}90\,\mu_B$. Izmerjene vrednosti so bližje spinski: v spojini električno polje sosednjih atomov razcepi orbitale $\mathrm d$ in tirni prispevek večinoma zaduši. Hundova pravila za *prost* ion v snovi torej ne veljajo nespremenjena. V hemoglobinu z vezanim kisikom so elektroni sparjeni in spojina ni paramagnetna; ta razlika omogoča slikanje delovanja možganov z magnetno resonanco.
 :::
@@ -356,7 +356,7 @@ $g_J = 1 + (20 + 6 - 6)/40 = 1{,}5$ in moment $1{,}5\sqrt{20} \approx 6{,}71\,\m
 
 $$Z_{\mathrm{ef}} = n\sqrt{\frac{E_{\mathrm v}}{hcR_\infty}}$$
 
-- **Zapolnjevanje** po $n + l$ je pravilo za nevtralne atome z izjemami; ioni $\mathrm M^{2+}$ prehodnih kovin nimajo $4\mathrm s$.
+- **Zapolnjevanje** po $n + l$ je pravilo za nevtralne atome z izjemami; ioni $\mathrm M^{2+}$ od skandija do cinka v osnovnem stanju nimajo elektronov $4\mathrm s$.
 - **Trendi:** po periodi $E_{\mathrm i}$ praviloma raste in polmer pada, po skupini navzdol obratno.
 - **Hundova pravila:** največji $S$, nato največji $L$, nato $J$ po zapolnjenosti; zapis $^{2S+1}L_J$.
 - **Sklopitev spina s tirom** razcepi terme; natrijevi črti sta pri $589{,}0$ in $589{,}6\,\mathrm{nm}$.
@@ -379,19 +379,19 @@ Znati moraš povedati:
 
 ### Naloga 1
 
-Titan ima osnovno konfiguracijo $[\mathrm{Ar}]\,3\mathrm d^2\,4\mathrm s^2$. (a) Koliko stanj ima $3\mathrm d^2$? Preveri, da jih termi $^3\mathrm F$, $^3\mathrm P$, $^1\mathrm G$ ($L = 4$), $^1\mathrm D$ in $^1\mathrm S$ izčrpajo. (b) Določi osnovni nivo. (c) Izmerjeni nivoji osnovnega terma so $0$; $170{,}13$ in $386{,}88\,\mathrm{cm^{-1}}$. Preveri intervalno pravilo. (d) Izračunaj $g_J$ osnovnega nivoja. Koliko sledi bi dal curek atomov v tem nivoju v Stern-Gerlachovem poskusu in kolikšna je največja projekcija momenta?
+Titan ima osnovno konfiguracijo $[\mathrm{Ar}]\,3\mathrm d^2\,4\mathrm s^2$. (a) Koliko stanj ima $3\mathrm d^2$? Preveri, da jih termi $^3\mathrm F$, $^3\mathrm P$, $^1\mathrm G$ ($L = 4$), $^1\mathrm D$ in $^1\mathrm S$ izčrpajo. (b) Določi osnovni nivo. (c) Izmerjeni nivoji osnovnega terma so $0$; $170{,}13$ in $386{,}87\,\mathrm{cm^{-1}}$. Preveri intervalno pravilo. (d) Izračunaj $g_J$ osnovnega nivoja. Koliko sledi bi dal curek atomov v tem nivoju v Stern-Gerlachovem poskusu in kolikšna je največja projekcija momenta?
 
 **Rešitev:**
 
 1. (a) V podlupini $\mathrm d$ je $10$ stanj, dva elektrona lahko razporedimo na $\binom{10}{2} = 45$ načinov. Term ima $(2S + 1)(2L + 1)$ stanj: $21 + 9 + 9 + 5 + 1 = 45$.
 2. (b) Največji spin je $S = 1$. Elektrona s spinom gor zasedeta $m = 2$ in $m = 1$, zato je $L = 3$. Podlupina je manj kot napol polna, $J = \lvert3 - 1\rvert = 2$. Nivo je $^3\mathrm F_2$.
-3. (c) Razmika sta $E_3 - E_2 = 170{,}13$ in $E_4 - E_3 = 386{,}88 - 170{,}13 = 216{,}75$ (v $\mathrm{cm^{-1}}$). Po pravilu sta $3A$ in $4A$:
+3. (c) Razmika sta $E_3 - E_2 = 170{,}13$ in $E_4 - E_3 = 386{,}87 - 170{,}13 = 216{,}74$ (v $\mathrm{cm^{-1}}$). Po pravilu sta $3A$ in $4A$:
    $$A = \frac{170{,}13}{3} \approx 56{,}7\,\mathrm{cm^{-1}}$$
-   $$A = \frac{216{,}75}{4} \approx 54{,}2\,\mathrm{cm^{-1}}$$
+   $$A = \frac{216{,}74}{4} \approx 54{,}2\,\mathrm{cm^{-1}}$$
 4. Vrednosti se ujemata na $5\,\%$. Sklopitev z enim $L$ in enim $S$ je pri titanu dober približek.
 5. (d) $g_J = 1 + \dfrac{6 + 2 - 12}{12} = \dfrac{2}{3}$.
 6. Projekcij $M_J$ je $2J + 1 = 5$, največja projekcija momenta je $\frac{2}{3} \cdot 2\,\mu_B = \frac{4}{3}\,\mu_B$.
-7. Odgovor: osnovni nivo je $^3\mathrm F_2$ z $g_J = \frac{2}{3}$, curek bi dal pet sledi. Čeprav sta spina vzporedna, je moment majhen, ker mu tirna vrtilna količina, obrnjena nasproti spinu, nasprotuje.
+7. Odgovor: osnovni nivo je $^3\mathrm F_2$ z $g_J = \frac{2}{3}$, curek bi dal pet sledi. Čeprav sta spina vzporedna, je moment majhen, ker je spin obrnjen nasproti tirni vrtilni količini in se njuna prispevka delno odštejeta.
 
 ### Naloga 2
 
@@ -458,7 +458,7 @@ Od kod trije termi za $2\mathrm p^2$? Preštejmo stanja, brez formul.
 
 **Klinični in živilski laboratorij.** Natrij in kalij v raztopinah merijo iz svetlobe v plamenu (Primer 2) ali iz absorpcije pri njunih črtah. Kalijevi črti sta pri $766{,}49$ in $769{,}90\,\mathrm{nm}$, zato ju filter zlahka loči od natrijevih. V krvi danes natrij in kalij večinoma merijo z elektrodami.
 
-**Atomski magnetometri.** Hlapi rubidija ali cezija imajo zunaj zapolnjenih lupin en elektron v $\mathrm s$. Laser spine uredi, nato merijo frekvenco njihove precesije in s tem polje. Najboljši zaznajo polja možganske aktivnosti brez hlajenja na nizke temperature.
+**Atomski magnetometri.** Hlapi rubidija ali cezija imajo zunaj zapolnjenih lupin en elektron v $\mathrm s$. Laser spine uredi, nato iz njihove precesije določijo polje. Najboljši zaznajo polja možganske aktivnosti brez hlajenja na nizke temperature.
 
 **Nadzor površin v mikroelektroniki.** Rentgenska fotoelektronska spektroskopija meri vezavne energije notranjih elektronov. Vrh $2\mathrm p$ silicija je dvojica z razmikom $0{,}6\,\mathrm{eV}$ in razmerjem ploščin približno $2 : 1$, ker imata nivoja $J = \frac{3}{2}$ in $\frac{1}{2}$ štiri in dve stanji. Kemijski premik vrha loči silicij od njegovega oksida.
 
@@ -579,7 +579,7 @@ vrednost: (2*sqrt(47.3/13.6)/(3*sqrt(5.14/13.6)))^2 | 4.090
 vrednost: 47.3/5.14 | 9.202
 vrednost: 21534.7/8065.544 | 2.670
 vrednost: 13650.2/8065.544 | 1.6924
-vrednost: 25539.32/8065.544 | 3.1665
+vrednost: 25539.32/8065.544 | 3.2
 enako: 6*5/2 | 15
 enako: 1+3+5+5+1 | 15
 vrednost: 27.0/16.4 | 1.646
@@ -613,7 +613,7 @@ vrednost: 2*sqrt(6) | 4.899
 enako: 10*9/2 | 45
 enako: 21+9+9+5+1 | 45
 vrednost: 170.13/3 | 56.71
-vrednost: (386.88-170.13)/4 | 54.19
+vrednost: (386.87-170.13)/4 | 54.185
 enako: 1+(6+2-12)/12 | 2/3
 enako: 1+(2+6-2)/4 | 5/2
 vrednost: 5*6.3025^2*0.466864 | 92.72

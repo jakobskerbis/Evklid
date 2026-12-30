@@ -10,7 +10,7 @@ stanje: osnutek
   - $Z_{\mathrm{ef}} = n\sqrt{\frac{E_{\mathrm v}}{hcR_\infty}}$
   - $\mathrm s$ prodre globlje kot $\mathrm p$ in $\mathrm d$
 - Zapolnjevanje
-  - nevtralni atomi po $n + l$, izjemi Cr, Cu
+  - nevtralni atomi po $n + l$, izjemi npr. Cr, Cu
   - $\mathrm{Fe^{2+}}$ je $[\mathrm{Ar}]\,3\mathrm d^6$
 - Periodni trendi
   - v desno: večja $E_{\mathrm i}$, manjši polmer

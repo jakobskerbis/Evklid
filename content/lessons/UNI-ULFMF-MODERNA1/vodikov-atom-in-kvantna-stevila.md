@@ -54,7 +54,7 @@ Police se proti vrhu zgoščajo. Prehodi z istim spodnjim nivojem sestavljajo **
 | serija | prva črta | meja |
 |---|---|---|
 | Lyman, $n_1 = 1$ | $121{,}57$ | $91{,}18$ |
-| Balmer, $n_1 = 2$ | $656{,}47$ | $364{,}71$ |
+| Balmer, $n_1 = 2$ | $656{,}5$ | $364{,}71$ |
 | Paschen, $n_1 = 3$ | $1875{,}6$ | $820{,}6$ |
 
 To so valovne dolžine v vakuumu, v nanometrih; $n_1$ je spodnji nivo. Prva pripada najmanjšemu skoku, meja pa prehodu z roba, kjer je elektron komaj še vezan. Štiri močne Balmerjeve črte so v vidnem delu spektra. V zraku jih izmerimo pri $656{,}279$; $486{,}135$; $434{,}047$ in $410{,}173\,\mathrm{nm}$.
@@ -179,7 +179,7 @@ napis: 9,00; 0,70 | d_{xz} | sredina
 podnapis: Kotni del: odvisnost od smeri, ne oblika atoma
 :::
 
-Kjer funkcija menja predznak, je njena vrednost nič. Taka ploskev je **vozel**. Pri $\mathrm p_z$ je to ravnina $xy$, pri $\mathrm d_{xz}$ sta to dve ravnini, pri $\mathrm d_{z^2}$ dva stožca. Kotnih vozlov je $l$. Radialni del ima še $n - l - 1$ vozlov v obliki krogel okrog jedra. Vsota je pri vsaki orbitali $n - 1$: več vozlov, višja energija.
+Kjer funkcija menja predznak, je njena vrednost nič. Taka ploskev je **vozel**. Pri $\mathrm p_z$ je to ravnina $xy$, pri $\mathrm d_{xz}$ sta to dve ravnini, pri $\mathrm d_{z^2}$ dva stožca. Orbitale na sliki so realne funkcije; take imajo $l$ kotnih vozlov. Radialni del ima še $n - l - 1$ vozlov v obliki krogel okrog jedra. Vsota je pri vsaki orbitali $n - 1$: več vozlov, višja energija.
 
 V tabeli kvantnih števil nastopa $m$, v kemiji pa oznake $x$, $y$, $z$. Orbitala $\mathrm p_z$ je stanje z $m = 0$. Orbitali $\mathrm p_x$ in $\mathrm p_y$ sta enakovredni kombinaciji stanj z $m = 1$ in $m = -1$ in nimata določenega $m$. Oba nabora sta enako pravilna, dokler nobena smer ni posebna.
 
@@ -232,7 +232,7 @@ Zato $2\mathrm p \to 1\mathrm s$ močno sveti, $2\mathrm s \to 1\mathrm s$ pa ne
 
 V ionih z enim elektronom ($\mathrm{He^+}$, $\mathrm{Li^{2+}}$) energije rastejo z $Z^2$, razdalje se krčijo z $1/Z$. Črta $2 \to 1$ v $\mathrm{He^+}$ je tako pri $30{,}4\,\mathrm{nm}$ namesto pri $121{,}6\,\mathrm{nm}$.
 
-Kaj pa nevtralen težek atom? Če hiter elektron ali foton iz njega izbije elektron z $n = 1$, luknjo zapolni eden od zunanjih. Izsevani foton je rentgenski, ker je notranji elektron vezan mnogo močneje. Prehod z $n = 2$ na $n = 1$ imenujemo **črta $\mathrm K_\alpha$**. Moseley je leta 1913 ugotovil, da koren njene frekvence z vrstnim številom raste skoraj premo:
+Kaj pa nevtralen težek atom? Če hiter elektron ali foton iz njega izbije elektron z $n = 1$, luknjo zapolni eden od zunanjih. Pri tem lahko nastane foton, ki je rentgenski, ker je notranji elektron vezan mnogo močneje. (Energijo lahko namesto fotona odnese drug elektron.) Prehod z $n = 2$ na $n = 1$ imenujemo **črta $\mathrm K_\alpha$**. Moseley je leta 1913 ugotovil, da koren njene frekvence z vrstnim številom raste skoraj premo:
 
 $$h\nu \approx \frac{3}{4}\,hcR_\infty\,(Z - 1)^2$$
 
@@ -257,7 +257,7 @@ Pomen je bil velik: vrstno število je postalo merljiva količina, naboj jedra. 
 :::premisli
 V Moseleyevi formuli za $\mathrm K_\alpha$ stoji $(Z - 1)^2$ in ne $Z^2$. Kateri elektron je kriv za enico?
 ---
-Lupina $n = 1$ sprejme dva elektrona. Eden je izbit, drugi je ostal. Elektron, ki pada z $n = 2$, zato čuti naboj jedra, zmanjšan približno za en osnovni naboj. Enica ni natančna konstanta: odboj z drugimi elektroni in relativistični popravki jo malo spremenijo. Pri prehodih na $n = 2$ je zaslanjajočih elektronov več in odštevek je mnogo večji.
+Lupina $n = 1$ sprejme dva elektrona. Eden je izbit, drugi je ostal. Elektron, ki pada z $n = 2$, zato čuti naboj jedra, zmanjšan približno za en osnovni naboj. Razlaga je poenostavljena in enica ni natančna konstanta: odboj z drugimi elektroni in relativistični popravki jo malo spremenijo. Pri prehodih na $n = 2$ je zaslanjajočih elektronov več in odštevek je mnogo večji.
 :::
 
 ### Črte v magnetnem polju
@@ -299,7 +299,7 @@ Ker je dovoljen le $\Delta m = 0, \pm1$, nastanejo **tri črte** z razmikom
 
 $$\Delta\nu = \frac{\mu_BB}{h}$$
 
-To je $14{,}0\,\mathrm{GHz}$ na teslo, ne glede na barvo črte in na $l$. Razcepu pravimo **normalni Zeemanov pojav**. Tak je pri prehodih, pri katerih je skupni spin v obeh stanjih nič, na primer pri rdeči kadmijevi črti. Pri vodiku in natriju se v običajnih poljih vmeša še spin in vzorec je bogatejši. O tem govori naslednja lekcija.
+To je $14{,}0\,\mathrm{GHz}$ na teslo, ne glede na barvo črte in na $l$. Vse tri vidimo, če gledamo pravokotno na polje; vzdolž polja srednje ni. Razcepu pravimo **normalni Zeemanov pojav**. Tak je pri prehodih, pri katerih je skupni spin v obeh stanjih nič, na primer pri rdeči kadmijevi črti. Pri vodiku in natriju se v običajnih poljih vmeša še spin in vzorec je bogatejši. O tem govori naslednja lekcija.
 
 ## Rešeni primeri
 
@@ -432,7 +432,7 @@ Skozi redek atomarni vodik v osnovnem stanju gre curek elektronov s kinetično e
    $$\lambda_{21} = \frac{1239{,}842}{10{,}1987} \approx 121{,}57\,\mathrm{nm}$$
    $$\lambda_{32} = \frac{1239{,}842}{1{,}8887} \approx 656{,}5\,\mathrm{nm}$$
 3. (b) Iz $3\mathrm d$ ($l = 2$) dovoljuje $\Delta l = \pm1$ le stanje $2\mathrm p$, od tam $1\mathrm s$. Atom odda natanko dva fotona, pri $656{,}5$ in $121{,}57\,\mathrm{nm}$.
-4. Iz $3\mathrm p$ gre v $1\mathrm s$ (en foton, $102{,}57\,\mathrm{nm}$) ali v $2\mathrm s$ ($656{,}5\,\mathrm{nm}$). V $2\mathrm s$ se ustavi, ker nižjega stanja $\mathrm p$ ni. Tam počaka na trk ali na mnogo počasnejši prehod z dvema fotonoma.
+4. Iz $3\mathrm p$ gre v $1\mathrm s$ (en foton, $102{,}57\,\mathrm{nm}$) ali v $2\mathrm s$ ($656{,}5\,\mathrm{nm}$). V $2\mathrm s$ se ustavi, ker stanja $\mathrm p$, ki bi bilo občutno nižje, ni. Tam počaka na trk ali na mnogo počasnejši prehod z dvema fotonoma.
 5. (c) $\Delta E = 54{,}415\left(\frac{1}{9} - \frac{1}{16}\right) \approx 2{,}6452$ (v $\mathrm{eV}$) in $\lambda = \dfrac{1239{,}842}{2{,}6452} \approx 468{,}7$ (v $\mathrm{nm}$).
 6. Najprej mora priti v $n = 4$: $54{,}415 \cdot \frac{15}{16} \approx 51{,}01$ (v $\mathrm{eV}$).
 7. Odgovor: vodik odda črte pri $102{,}57$; $121{,}57$ in $656{,}5\,\mathrm{nm}$. Modra črta $\mathrm{He^+}$ pri $468{,}7\,\mathrm{nm}$ zahteva vzbuditev s $51\,\mathrm{eV}$ ali zajetje elektrona na $\mathrm{He^{2+}}$. Zato jo povezujemo z zelo vročim plinom.
@@ -483,15 +483,15 @@ Kje analogija odpove? Opna se res premika in odmik v vsaki točki vidimo. Valovn
 
 ## Drugače: Uporaba v stroki
 
-**Kontrola elektronike.** Evropska direktiva v večini izdelkov dovoljuje v homogenem materialu največ $0{,}1\,\%$ svinca. Za hiter pregled uporabijo rentgensko fluorescenco, kot v Primeru 3. Pri svincu opazujejo črte pri $10{,}55$ in $12{,}61\,\mathrm{keV}$, ki nastanejo s prehodi na $n = 2$. Prva skoraj sovpada z arzenovo $\mathrm K_\alpha$ pri $10{,}54\,\mathrm{keV}$, zato svinec določijo po drugi.
+**Kontrola elektronike.** Evropska direktiva 2011/65/EU za električno in elektronsko opremo dovoljuje v homogenem materialu največ $0{,}1\,\%$ svinca (masni delež), z navedenimi izjemami. Za hiter pregled uporabijo rentgensko fluorescenco, kot v Primeru 3. Pri svincu opazujejo črte pri $10{,}55$ in $12{,}61\,\mathrm{keV}$, ki nastanejo s prehodi na $n = 2$. Prva skoraj sovpada z arzenovo $\mathrm K_\alpha$ pri $10{,}54\,\mathrm{keV}$, zato svinec ob morebitnem arzenu določijo po drugi.
 
 **Onesnažena tla.** Isti ročni aparat na terenu pokaže, kje je v zemlji preveč svinca ali cinka. Vzorce, ki so blizu mejne vrednosti, preverijo še v laboratoriju.
 
 **Radijska astronomija.** Radijski valovi gredo skozi medzvezdni prah, ki vidno svetlobo zakrije. S črtami, kot je $110 \to 109$, določajo hitrosti in temperature oblakov ioniziranega vodika v oddaljenih delih Galaksije.
 
-**Senzorji polja.** Atomi rubidija ali cezija z enim elektronom pri velikem $n$ so izjemno občutljivi na električno polje, ker je naboj razmaknjen. Z laserji jih pripravijo v stekleni celici in iz premika črt merijo mikrovalovna polja.
+**Senzorji polja.** Atomi rubidija ali cezija z enim elektronom pri velikem $n$ so izjemno občutljivi na električno polje, ker je naboj razmaknjen. Z laserji jih pripravijo v stekleni celici in iz razcepa ali premika črt merijo mikrovalovna polja.
 
-**Polprevodniki.** Elektron, vezan na primesni atom fosforja v siliciju, ima nivoje, podobne vodikovim. Kristal privlak zasloni in efektivna masa je manjša, zato je vezavna energija le nekaj deset milielektronvoltov. Pri sobni temperaturi so take primesi zato večinoma ionizirane.
+**Polprevodniki.** Elektron, vezan na primesni atom fosforja v siliciju, ima nivoje, podobne vodikovim. Kristal privlak zasloni in efektivna masa je manjša, zato je vezavna energija le nekaj deset milielektronvoltov. Pri sobni temperaturi in zmerni koncentraciji so take primesi zato večinoma ionizirane.
 
 ## Preveri se
 
