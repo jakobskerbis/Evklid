@@ -177,10 +177,14 @@ test("AUDIT-388: gumb pri magneziju izklopi in vklopi fotografijo, tudi ko se ed
       await stanje("true", true);
       // po ponastavitvi stari poskus klika ne požre
       await p.getByRole("button", { name: "Ponastavi" }).first().click();
-      await p.waitForFunction(() => document.querySelector(".lab-foto-gumb"));
-      const prej = await gumb.getAttribute("aria-pressed");
+      await stanje("false", false); // počaka, da osnovni paket tudi v novem poskusu odpove: med nalaganjem gumb še kaže vklopljeno
+      await ctx.unroute(/\/foto\/hitrost\/meta\.json/);
       await gumb.click();
-      assert.equal(await izbira(), prej === "true" ? "0" : "1");
+      await stanje("true", true);
+      assert.equal(await izbira(), "1");
+      await gumb.click();
+      await stanje("false", false);
+      assert.equal(await izbira(), "0");
     } else {
       await stanje("true", true);
       await nacin(/^Mg \+ HCl/);
