@@ -56,8 +56,12 @@ test("AUDIT-199: orodna vrstica grafičnega kalkulatorja pri 360–440 px (brez 
       await page.waitForFunction(() => window.ready);
       await page.evaluate(() => document.fonts.ready);
       for (const w of [360, 370, 380, 400, 440, 520]) {
-        await page.evaluate((w) => document.querySelector(".gc").style.setProperty("--gc-panel", w + "px"), w);
-        await page.waitForTimeout(150);
+        // Vrstica se izmeri v sličici po tisti, v kateri ResizeObserver javi novo širino (nacrtuj v vrstica-gumbov.js). Počakamo
+        // štiri sličice, ne 150 ms: WebKit v obremenjenem CI v tem času ni narisal niti dveh in test je bral staro stanje.
+        await page.evaluate(async (w) => {
+          document.querySelector(".gc").style.setProperty("--gc-panel", w + "px");
+          for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok));
+        }, w);
         const r = await page.evaluate(() => {
           const panel = document.querySelector(".gc-panel").getBoundingClientRect();
           const bar = document.querySelector(".gc-bar");

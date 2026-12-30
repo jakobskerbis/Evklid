@@ -1,0 +1,71 @@
+# Paketi .deb za brskalnike v testih (scripts/ci/namesti-brskalnike.sh), pripravljeni na main za vse PR-je. Predpomnilnik,
+# shranjen v PR, vidi le ta PR, zagon testi.yml na main pa težka dela navadno preskoči (posel predhodno), zato bi jih brez
+# tega vsak PR prenašal znova. Ob pushu v main in enkrat na dan preveri, ali predpomnilnik za sedanjo sliko strežnika že
+# obstaja (~15 s), in ga sicer naredi. Ločen delovni tok: na teste in objavo ne vpliva.
+name: Predpomnilnik brskalnikov
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "40 2 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: predpomnilnik-brskalnikov
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  PLAYWRIGHT_VERSION: "1.63.0" # ista kot v testi.yml (test/skripte/predpomnilnik-brskalnikov.test.js)
+jobs:
+  predpomnilnik:
+    name: predpomnilnik (${{ matrix.brskalniki }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        brskalniki: [chromium-webkit, chromium]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - id: slika
+        timeout-minutes: 1
+        run: echo "kljuc=apt2-${{ runner.os }}-$PLAYWRIGHT_VERSION-${{ matrix.brskalniki }}-${ImageOS:-ubuntu}-${ImageVersion:-brez}" >> "$GITHUB_OUTPUT"
+      - id: obstaja
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: ~/apt-arhiv
+          key: ${{ steps.slika.outputs.kljuc }}
+          lookup-only: true
+      - if: steps.obstaja.outputs.cache-hit != 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        timeout-minutes: 5
+        with:
+          node-version: 22
+      - name: Playwright
+        if: steps.obstaja.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        run: npm install --no-save --no-audit --no-fund --ignore-scripts "playwright@$PLAYWRIGHT_VERSION"
+      - if: steps.obstaja.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-${{ matrix.brskalniki }}
+      - name: Prenos paketov
+        if: steps.obstaja.outputs.cache-hit != 'true'
+        timeout-minutes: 42
+        env:
+          BRSKALNIKI: ${{ matrix.brskalniki }}
+        run: bash scripts/ci/namesti-brskalnike.sh ${BRSKALNIKI//-/ }
+      - if: steps.obstaja.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        timeout-minutes: 5
+        with:
+          path: ~/apt-arhiv
+          key: ${{ steps.slika.outputs.kljuc }}
