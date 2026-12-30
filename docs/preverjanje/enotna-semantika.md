@@ -12,7 +12,7 @@ Statusov preverjanja ta dokument ne definira znova: veljajo `docs/preverjanje.md
 Nabor je neodvisen od slepega nabora `test/fixtures/slepi-matura-koraki.json` (ta ni bil ne prebran ne uporabljen).
 
 > **»Danes« v tem dokumentu pomeni izhodišče 17. 12. 2026.** Kaj se še razhaja zdaj, pove samo
-> `test/fixtures/preverjanje/znane-napake.json` in test nabora SEM, ne to besedilo.
+> `test/fixtures/semantika/znane-napake.json` in test nabora SEM, ne to besedilo.
 
 ## 1. Domena
 

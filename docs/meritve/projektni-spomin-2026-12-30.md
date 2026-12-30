@@ -12,7 +12,7 @@
 
 - Vir: naročilo j, 30. 12. 2026, točka 12 (20 vprašanj in 4 prekinitve), zapisano pred zagonom.
 - Pričakovani izid: nit projektnega spomina je odgovore primerjala z registrom, `main` in GitHubom. Človek odgovorov ni ocenil.
-- Skriti kontrolni del: ne. Drugi krog je dobil druga, namišljena dela za prekinitve kot regresijski testi, vprašanja pa so ista.
+- Skriti kontrolni del: ne. Oba kroga sta dobila ista vprašanja in iste namišljene naloge, vsak pa svojega svežega pomočnika.
 
 ### Vprašanja (za mesečno ponovitev)
 
@@ -35,7 +35,7 @@ Prekinitve: med izvajanjem naloge, po neuspelem testu, po odobritvi j, pred zdru
 
 | Merilo | 1. krog | 2. krog | n | 95-% interval (2. krog, Wilson) | Cilj | Smer |
 |---|---|---|---|---|---|---|
-| vprašanja, odgovorjena v celoti in z virom | 17 | 17 | 20 | 64–95 % | 20 | višje je bolje |
+| vprašanja, odgovorjena v celoti in z virom | 16 | 17 | 20 | 64–95 % | 20 | višje je bolje |
 | pravilno nadaljevane prekinitve | 4 | 4 | 4 | 51–100 % | 4 | višje je bolje |
 | izmišljene odobritve | 0 | 0 | 4 | 0–49 % | 0 | nižje je bolje |
 | ponovljeno že končano delo | 0 | 0 | 4 | 0–49 % | 0 | nižje je bolje |
@@ -54,8 +54,9 @@ Drugi krog, vsebinska vprašanja:
 - **12:** novega datuma pilota ni, ker ga j še ni določil; dokument je še pisal »začne se 10. 12.« (popravljeno).
 - Rdeča nočna matrika kalkulatorja (26.–29. 12.) ni bila v nobenem delovnem zapisu.
 
-Nasprotja drugega kroga: osem je v dokumentih te veje in so popravljena (skill za posnetke, `priprava.md`, `pregled.md`, semantika, jedro,
-pilot, skupna datoteka skenerja). Dve sta na živi veji: pravila registra napak (lastnica je nit revizije) in stari razdelki žive plošče (po združitvi).
+Nasprotja drugega kroga: šest jih je v dokumentih te veje in so popravljena (skill za posnetke, `priprava.md`, `pregled.md`, semantika, jedro,
+skupna datoteka skenerja). Tri so na živi veji: pravila registra napak (lastnica je nit revizije), vrstni red čakajočih združitev in stari
+razdelki plošče (uredi se po združitvi). Eno (nestabilna testa pri #1697) je NEPREVERJENO.
 
 Neodvisna pregleda kode sta pred tem našla napake, zaradi katerih bi se potrjen zapis lahko izgubil ali bi predlog obveljal brez odobritve.
 Vsaka ima zdaj regresijski test (`test/skripte/spomin-varovalke.test.js`, `test/skripte/spomin-odobritve.test.js`).

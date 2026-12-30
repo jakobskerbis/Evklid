@@ -1,6 +1,6 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit ec4ea760e3). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 0b415ffd09). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
 Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
@@ -39,7 +39,7 @@ Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [obnova](../../obnova.md) | **Obnova baze iz varnostne kopije (preizkušeno 15. 11. 2026)** – Postopek, kako Evklid vrnemo na delujoče stanje, ko se pokvari baza ali izgubimo cel strežnik. Vsi koraki so preizkušeni na sveži namestitvi z vajo … |
 | [odpri](../../odpri.md) | **Inštruktor odpre orodja aplikacije** – j, 4. 11. 2026 (ideje 1, 4, 6, 7, 11, 25, 26 s seznama »30 idej«): inštruktor ni le še en klepetalnik, ampak učencu sredi pogovora pokaže Evklidova orodja. |
 | [pilot-prikrivanje](../../pilot-prikrivanje.md) | **Prikrivanje majhnih skupin v poročilu pilota (AUDIT-247)** – Poročilo o preizkusu znanja (server/pilot/pilot-ucinek.js impactReport) vidi samo skrbnik (Račun → »Pilot: naloge članov«, API /api/admin/pilot-naloge, izvoz … |
-| [pilot-pripravljenost](../../pilot-pripravljenost.md) | **Pripravljenost za pilot, faza 1 (stanje 1. 12. 2026)** – Faza 1 je pilot s polnoletnimi člani. Začne se 10. 12. 2026. Zadnji dan je 31. 1. 2027 (odločitev j, 1. 12. 2026). Dokument za vsak pogoj faze 1 pove: ali je … |
+| [pilot-pripravljenost](../../pilot-pripravljenost.md) | **Pripravljenost za pilot, faza 1 (stanje 1. 12. 2026)** – Faza 1 je pilot s polnoletnimi člani. Začetek 10. 12. 2026 je odpadel: čaka, da je AI spet na voljo (ADR-000107); novega datuma j še ni določil. Zadnji dan je … |
 | [placila-poti](../../placila-poti.md) | **Plačila Stripe: poti in testi (pilot, 15. 11. 2026)** – Vsaka pot plačila ima test, ki pošlje podpisan dogodek na /api/stripe/webhook (kot Stripe v testnem načinu) in preveri, kar vidi uporabnik: dostop v … |
 | [pomen-crk](../../pomen-crk.md) | **Pomen interaktivnih črk (j, 6. 11. 2026)** – Črka v formuli je klikljiva le, če njen pomen zanesljivo poznamo iz konteksta. Raje nič kot napačno: x₁ v Lagrangevem izreku (kartica »nedoločeni integral«) … |
 | [posodobitve](../../posodobitve.md) | **Samodejne posodobitve** – Evklid se posodablja sam. Vse, kar pride v vejo main na GitHubu (nove lekcije, igre, orodja, prevodi, spremembe strežnika in baze), je v aplikaciji v … |
@@ -104,7 +104,7 @@ Vseh dokumentov: **90**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [prepis-nabora-instruktorja-2026-11-26](../../meritve/prepis-nabora-instruktorja-2026-11-26.md) | **Pravilnost prepisa uradnih nalog v nabor inštruktorja (26. 11. 2026)** – Glavna številka: 3 postavke s katerokoli napako od 83 v vzorcu (3,6 %; 95-% interval 1,2–10,1 %; cilj 0, nižje je bolje), n = 83. Na 80 postavkah vzorca, ki … |
 | [preverjanje-2026-11-26](../../meritve/preverjanje-2026-11-26.md) | **Matematično preverjanje na referenčnem naboru (2026-11-26)** – Glavna številka: napačno potrjene trditve 0/471 (skener: skener s SymPy, kot ga vidi učenec; cilj 0, nižje je bolje), 95-% interval 0,0 % – 0,9 % - Pomeni: … |
 | [prijavljen-mobilno-2026-11-19](../../meritve/prijavljen-mobilno-2026-11-19.md) | **Prijavljen učenec na počasnem telefonu (19. 11. 2026)** – Zunanji pregled je opozoril, da je LCP 2,8 s iz #860 izmerjen le lokalno in za neprijavljenega obiskovalca. Tu je Učna pot (#view-path) in Inštruktor za … |
-| [projektni-spomin-2026-12-30](../../meritve/projektni-spomin-2026-12-30.md) | **Preizkus popolne izgube pogovorov (30. 12. 2026)** – V delu: izid vpiše nit projektnega spomina po prvem krogu. |
+| [projektni-spomin-2026-12-30](../../meritve/projektni-spomin-2026-12-30.md) | **Preizkus popolne izgube pogovorov (30. 12. 2026)** – Glavna številka: pravilno in z virom odgovorjenih vprašanj 17 od 20 v drugem krogu (cilj 20, višje je bolje); trije odgovori so delni (vprašanja 10, 12 in … |
 | [prvi-obisk-2026-11-27](../../meritve/prvi-obisk-2026-11-27.md) | **Prvi obisk z računi, kot v produkciji (27. 11. 2026)** – Glavna številka: obrazec »Začni brezplačno« je viden 1890 ms po odprtju strani, prej 4282 ms (mediana 63 ponovitev na 9 napravah, nižje je bolje; cilj … |
 | [razred-2026-12-11](../../meritve/razred-2026-12-11.md) | **Cel razred hkrati: 100 in 300 učencev na paketu Render starter (11. 12. 2026)** – Področje »skalabilnost« načrta 9,5 (ocena 6,4), j 10. 12. 2026 (ideja 2: obremenitveni test s 100 učenci in odprava ozkih grl pred pilotom). Brez pravega … |
 | [README](../../meritve/README.md) | **Poročila meritev: enotna predloga (K-15)** – Načrt dviga kakovosti po neodvisni reviziji (j odobril 26. 11. 2026): vsaka trditev o kakovosti Evklida (pravilnost matematike, pedagogika, hitrost, … |

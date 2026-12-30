@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit df016a5ea8); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 0b415ffd09); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -9,7 +9,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | Del | Datotek | Vrstic | Glavna datoteka | Lastnik |
 |---|---:|---:|---|---|
 | `server/accounts/` | 37 | 10320 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/accounts/index.js) Starševski računi, soglasja, naročnine (Stripe), priporočila in tedenska poročila (Resend). | – |
-| `server/ (vrh mape)` | 16 | 10486 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/index.js) Prvi uvoz: prestar Node ustavi zagon z jasnim sporočilom (REV-SRV-004, server/proces/razlicica-node.js). | Prevzemi kalkulator; Naredi zvezek, ki bere in riše natančno; Naredi skener zanesljiv; Dvigni kakovost AI-inštruktorja na 8,8; profil A, preverjanje (potrdi) |
+| `server/ (vrh mape)` | 16 | 10506 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/index.js) Prvi uvoz: prestar Node ustavi zagon z jasnim sporočilom (REV-SRV-004, server/proces/razlicica-node.js). | Prevzemi kalkulator; Naredi zvezek, ki bere in riše natančno; Naredi skener zanesljiv; Dvigni kakovost AI-inštruktorja na 8,8; profil A, preverjanje (potrdi) |
 | `server/igre/` | 7 | 2013 | [leagues.js](https://github.com/jakobskerbis/Evklid/blob/main/server/igre/leagues.js) Tedenske lige in razredne/prijateljske lestvice. | – |
 | `server/instruktor/` | 28 | 5544 | [claude.js](https://github.com/jakobskerbis/Evklid/blob/main/server/instruktor/claude.js) Klic Claude API (pretakanje), izbira modela, strošek, preizkusni način. | – |
 | `server/izpiti/` | 14 | 6783 | [exam-data.js](https://github.com/jakobskerbis/Evklid/blob/main/server/izpiti/exam-data.js) Priprave na izpite po državah (podatki). Izpiti po regijah so v exam-data-si.js (NPZ, matura), | – |
@@ -42,10 +42,10 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/naloga-pole/` | 2 | 242 | [klepet.js](https://github.com/jakobskerbis/Evklid/blob/main/public/naloga-pole/klepet.js) Naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026: »naj učenec napiše številko naloge, raven in predmet in | – |
 | `public/preverjanje/` | 2 | 205 | [trditev.js](https://github.com/jakobskerbis/Evklid/blob/main/public/preverjanje/trditev.js) Zapis matematične trditve, skupen vsem delom Evklida (docs/preverjanje.md, PV-01). Vsak vir (inštruktor, skener, | – |
 | `public/priprava/` | 3 | 1134 | [priprava.js](https://github.com/jakobskerbis/Evklid/blob/main/public/priprava/priprava.js) Vmesnik priprave na test (docs/priprava.md, PR 7; makete potrdil j 25. 11. 2026): ena učna izkušnja od testa do | – |
-| `public/scan/` | 16 | 8413 | [solvecore.js](https://github.com/jakobskerbis/Evklid/blob/main/public/scan/solvecore.js) Skeniranje nalog – reševalnik po korakih (brez AI, brez DOM; teče tudi v Node in v mobilni aplikaciji). | Naredi skener zanesljiv |
+| `public/scan/` | 17 | 8508 | [solvecore.js](https://github.com/jakobskerbis/Evklid/blob/main/public/scan/solvecore.js) Skeniranje nalog – reševalnik po korakih (brez AI, brez DOM; teče tudi v Node in v mobilni aplikaciji). | Naredi skener zanesljiv |
 | `public/sim/` | 88 | 38768 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/sim/index.js) Seznam simulacij: id → [datoteka, ime izvožene funkcije]. | – |
 | `public/skice-lekcij/` | 52 | 12237 | [skica.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice-lekcij/nihanje/skica.js) Interaktivne skice lekcije o dušenem in vsiljenem nihanju. Predloge (HTML in SVG) so v slike.html, slog v slog.css. | – |
 | `public/skice/` | 46 | 3736 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/skice/index.js) Katera kartica lista s formulami ima skico: ključ »<list>\|<ime kartice>« (ime kot v content/formulas/*.md). | – |
 | `public/ustno/` | 3 | 836 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ustno/ustno.js) Ustno spraševanje »Vprašaj me« (server/orodja/ustno-api.js). Naloži se šele ob odprtju (ni del prvega odprtja). | – |
 | `public/zapiski/` | 3 | 814 | [zapiski.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zapiski/zapiski.js) »Moji zapiski« (korak 1): do 5 fotografij ali prilepljeno besedilo → učenec preveri prepis → snov z učne poti | – |
-| `public/zvezek/` | 47 | 16079 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
+| `public/zvezek/` | 47 | 16080 | [stran.js](https://github.com/jakobskerbis/Evklid/blob/main/public/zvezek/stran.js) Zvezek: risalni pogon (strani, poteze, povečava in premik, pisalo in prst, radirka, »zadrži za ravno«, ravnilo, | Naredi zvezek, ki bere in riše natančno |
