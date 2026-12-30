@@ -133,7 +133,7 @@ def hitrost():
             deb = d * (0.85 + 0.25 * math.sin(z / 5.5 + 2 * a0)) * (1 + 0.45 * math.exp(-((u - 0.9) / 0.1) ** 2)) * (0.55 + 0.45 * konec)
             pot.append(kot(R + 0.35 * deb, a0 + nagib * u + 0.05 * math.sin(z / 12 + a0), z) + (sir, deb))
         return pot
-    jeziki = [jezik(-0.80, 1, 8.5, 4.2, -0.05), jezik(-1.12, 24, 4.5, 3.4, 0.08), jezik(-1.75, 60, 4.2, 3.0), jezik(-2.35, 80, 3.4, 2.6), jezik(-0.30, 34, 4.4, 3.2)]
+    jeziki = [jezik(-0.85, 1, 10.5, 3.6, -0.05), jezik(-1.12, 24, 4.5, 3.4, 0.08), jezik(-1.75, 60, 4.2, 3.0), jezik(-2.35, 80, 3.4, 2.6)]
     # čez rob sklede in po njenem boku na ohišje: strnjen jezik (brez stopnice), ki se konča na ohišju
     oz = 72 - PAN_Z
     cez = [(50, -21, 1.6, 9, 3.4), (58, -21.5, 1.6, 8.5, 3.2), (63, -22, 0.6, 8, 3.0), (65.5, -22.3, 0.35 * oz, 7.5, 2.8), (66.5, -22.5, 0.75 * oz, 7.5, 2.8), (69, -22.5, oz + 1.2, 7.5, 2.8), (74, -23, oz + 1.0, 5, 2.2)]

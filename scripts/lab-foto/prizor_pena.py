@@ -35,18 +35,46 @@ def opna(ime="pena-opna"):
     return m
 
 
-# mokra pena: večkratno sipanje med stenami mehurčkov vrne skoraj vso svetlobo; delež, ki ga izris z 1 odbojem v snovi izgubi, je dodan kot šibka lastna svetlost
-def jedro_mat(ime="pena-jedro", moker=False):
-    """Drobna pena za velikimi mehurčki: bela, svetloba v njej sipa nekaj mm globoko; moker: s sijajem tekočine."""
+def mokra_mat(ime="pena-mokra"):
+    """Površina mokre pene: celice z obokom, bele stene med njimi in sivkasta prosojna sredina kot pri peni za steklom, sijaj tekočine."""
+    m = bpy.data.materials.get(ime)
+    if m:
+        return m
+    m, nt, out = M._mat(ime)
+    n, l = nt.nodes.new, nt.links.new
+    p = n("ShaderNodeBsdfPrincipled")
+    M._nastavi(p, **{"Roughness": 0.4, "Subsurface Weight": 0.3, "Subsurface Scale": 0.0012, "Subsurface Radius": (1, 1, 1), "Coat Weight": 0.8, "Coat Roughness": 0.08})
+    tc = n("ShaderNodeTexCoord"); su = n("ShaderNodeTexNoise"); su.inputs["Scale"].default_value = 260
+    zm = n("ShaderNodeVectorMath"); zm.operation = "MULTIPLY_ADD"; zm.inputs[1].default_value = (0.0016,) * 3   # neenake celice
+    l(tc.outputs["Object"], su.inputs["Vector"]); l(su.outputs["Color"], zm.inputs[0]); l(tc.outputs["Object"], zm.inputs[2])
+    pas = n("ShaderNodeTexNoise"); pas.inputs["Scale"].default_value = 75; l(tc.outputs["Object"], pas.inputs["Vector"])   # kje so celice velike in kje drobne
+    del_ = n("ShaderNodeMapRange"); del_.interpolation_type = "SMOOTHSTEP"; del_.inputs["From Min"].default_value = 0.46; del_.inputs["From Max"].default_value = 0.60; l(pas.outputs[0], del_.inputs["Value"])
+    barve, visine = [], []
+    for merilo in (CELIC_NA_M, 1.9 * CELIC_NA_M):
+        ro = n("ShaderNodeTexVoronoi"); ro.feature = "DISTANCE_TO_EDGE"; ro.inputs["Scale"].default_value = merilo; l(zm.outputs[0], ro.inputs["Vector"])
+        ba = n("ShaderNodeValToRGB"); e = ba.color_ramp.elements                    # stena bela, sredina celice temnejša
+        e[0].position, e[0].color = 0.02, (0.93, 0.93, 0.92, 1); e[1].position, e[1].color = 0.22, (0.76, 0.77, 0.76, 1)
+        ob = n("ShaderNodeMapRange"); ob.interpolation_type = "SMOOTHSTEP"; ob.inputs["From Max"].default_value = 0.35; ob.inputs["To Max"].default_value = CELIC_NA_M / merilo
+        l(ro.outputs["Distance"], ba.inputs["Fac"]); l(ro.outputs["Distance"], ob.inputs["Value"]); barve.append(ba.outputs[0]); visine.append(ob.outputs[0])
+    mb = n("ShaderNodeMix"); mb.data_type = "RGBA"; l(del_.outputs[0], mb.inputs[0]); l(barve[0], mb.inputs[6]); l(barve[1], mb.inputs[7])
+    mv = n("ShaderNodeMix"); l(del_.outputs[0], mv.inputs[0]); l(visine[0], mv.inputs[2]); l(visine[1], mv.inputs[3])
+    bu = n("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.8; bu.inputs["Distance"].default_value = 0.0005; l(mv.outputs[0], bu.inputs["Height"])
+    l(mb.outputs[2], p.inputs["Base Color"]); l(bu.outputs[0], p.inputs["Normal"]); l(bu.outputs[0], p.inputs["Coat Normal"]); l(p.outputs[0], out.inputs["Surface"])
+    return m
+
+
+CELIC_NA_M = 420.0  # celice mokre pene: približno 2,4 mm, kot največje v bučki
+
+
+def jedro_mat(ime="pena-jedro"):
+    """Drobna pena za velikimi mehurčki: bela, svetloba v njej sipa nekaj mm globoko."""
     m = bpy.data.materials.get(ime)
     if m:
         return m
     m, nt, out = M._mat(ime)
     p = nt.nodes.new("ShaderNodeBsdfPrincipled")
     M._nastavi(p, **{"Base Color": (0.80, 0.80, 0.79, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
-    if moker:
-        M._nastavi(p, **{"Base Color": (0.86, 0.86, 0.85, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.03, "Roughness": 0.45, "Subsurface Weight": 0.4, "Subsurface Scale": 0.003, "Coat Weight": 0.6, "Coat Roughness": 0.1})
-    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 620.0 if moker else 900.0
+    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 900.0
     bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.7; bu.inputs["Distance"].default_value = 0.0004; bu.invert = True
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(vo.outputs["Distance"], bu.inputs["Height"])
     nt.links.new(bu.outputs[0], p.inputs["Normal"]); nt.links.new(p.outputs[0], out.inputs["Surface"])
@@ -115,7 +143,7 @@ def pena_v_bucki(rk, zmin, zmax, seme=5, globina=2.2):
 def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
     """Pena čez rob: gladka, mokra plast, ki se počasi spušča po steklu in razleze po skledi (ne grudasti curki).
     plasc(a) → debelina [mm] na ustju pri kotu a; jeziki: poti [(x, y, z, širina, debelina)]; luže [(x, y, z, rx, ry, višina)]; mm.
-    Jedro je strjena in zglajena unija krogel, na njej so posamezni veliki mehurčki, ob robu in v lužah gosteje."""
+    Telo je strjena in zglajena unija krogel, celice nariše snov (mokra_mat)."""
     rnd = random.Random(seme); telesa = []; N = mathutils.noise.noise
     for k in range(150):                                             # venec, ki se je prevrnil čez ustje
         a = 2 * math.pi * k / 150; d, q = plasc(a)
@@ -139,24 +167,12 @@ def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
             v = h * (1 - q ** 4) ** 0.6 * (1 + 0.25 * N(mathutils.Vector((q * 2 * math.cos(a), q * 2 * math.sin(a), z))))
             q *= obris; r = max(0.8, 0.55 * v)
             telesa.append((x + rx * q * math.cos(a), y + ry * q * math.sin(a), z + max(0, v - r), r))
-    ob = M.predmet("prelito-jedro", krogle_mreza("prelito-jedro", telesa, jedro_mat("pena-mokra", True)), None, zb, premik)
+    ob = M.predmet("prelito-pena", krogle_mreza("prelito-pena", telesa, mokra_mat()), None, zb, premik)
     re = ob.modifiers.new("r", "REMESH"); re.mode = "VOXEL"; re.voxel_size = 0.45 * MM
     gl = ob.modifiers.new("g", "SMOOTH"); gl.factor = 0.7; gl.iterations = 14
     bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     ob.modifiers.clear(); ob.data = me; M.gladko(me, 180)
-    tocke = [(v.co / MM, v.normal.copy()) for v in me.vertices]
-    for v in me.vertices:                                            # jedro se umakne: zunanjo plast sestavljajo mehurčki
-        v.co -= v.normal * 0.45 * MM
-    me.update(); zl = Zlaganje(0.72)
-    for rmax, rmin, n in ((2.4, 1.5, 700), (1.5, 0.9, 9000), (0.9, 0.5, 60000), (0.5, 0.32, 90000)):
-        for _ in range(n):
-            p, nr = tocke[rnd.randrange(len(tocke))]
-            if rmax > 1 and N(p * 0.16) < -0.15 + 0.4 * rnd.random():  # veliki mehurčki so v gnezdih, vmes je drobna pena
-                continue
-            r = rnd.uniform(rmin, rmax); s = -r * rnd.uniform(0.35, 0.85)   # ena plast, polovica mehurčka gleda iz pene
-            zl.dodaj(p.x + nr.x * s, p.y + nr.y * s, p.z + nr.z * s, r)
-    M.predmet("prelito-mehurcki", krogle_mreza("prelito-mehurcki", zl.krogle, opna()), None, zb, premik)
 
 
 def vata_telo(zb, premik, rv, seme=4, vlaken=14000):
