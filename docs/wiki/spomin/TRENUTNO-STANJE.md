@@ -32,6 +32,7 @@
 
 ## Zadnje odločitve
 
+- 26. 11. 2026 [ADR-000160](cakajo/ADR-000160.md) Druga faza pilota: možnost primerjalne skupine
 - 26. 11. 2026 [ADR-000159](cakajo/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev
 - 26. 11. 2026 [ADR-000158](cakajo/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo
 - 26. 11. 2026 [ADR-000157](cakajo/ADR-000157.md) V preglede vključi tudi človeške strokovnjake
