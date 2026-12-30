@@ -8,7 +8,7 @@
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** Kartici j za #1677 in #1669; združitev samo na njegov odgovor.
-- **Veja:** `atlas-tkiva` na `c88406fe28c2`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, CI teče)
+- **Veja:** `atlas-tkiva` na `c88406fe28c2`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, **spor z main**, CI ni tekel), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, **spor z main**, CI teče)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -32,7 +32,7 @@
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** NEPREVERJENO; [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md)
 - **Naročilo:** j 22. 12. 2026: »Sistematično uzboljsaj vse animacije in modele ter ui/ux v evklidu« (ta nit samo UI/UX; krogi 1–3 združeni in objavljeni 24. 12.). 30. 12. po naročilu koordinatorja: gumb »Začni test« v lekciji pod krogi Nazaj · Naprej na telefonu (#1633)
 - **Naslednji korak:** Po odgovoru »Združi« na kartici in zelenem CI združi #1706, sporoči SHA koordinatorju; #1633 zapri po prvem zelenem nočnem zagonu v WebKitu
-- **Veja:** `claude/project-thread-7p57za-12` na `e40ccb743149`; **PR:** [#1706](https://github.com/jakobskerbis/Evklid/pull/1706) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-7p57za-12` na `e40ccb743149`; **PR:** [#1706](https://github.com/jakobskerbis/Evklid/pull/1706) (odprt, **spor z main**, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 07:40Z: UX-198: lekcije z več povezavami, nemščina na 360 × 640, povečano besedilo
 
 ## Vzpostavi trajni projektni spomin Evklida
@@ -77,7 +77,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
