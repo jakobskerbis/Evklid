@@ -1,14 +1,15 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `e9b8ef0665`. Vsebina nazadnje spremenjena: 2026-12-30 08:32 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `f36c5c6e41`. Vsebina nazadnje spremenjena: 2026-12-30 08:41 UTC.
 
 - **Niti z zapisom:** 12, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 9. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 25.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
+- Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) (#1706)
 - Vadnica: »3=4« ni več pravilen odgovor 3 (ostanek AUDIT-327) (#1711)
 - Skener: zapis z oklepajem (0.(6)) ne dobi lokalne oznake Preverjeno (ostanek AUDIT-326) (#1710)
 - AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete (#1708)
@@ -28,8 +29,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md) | DEJAVNA | Čaka na nočni zagon v WebKitu (matrika-nocna) in nočno objavo | 31. 12. preveri, ali je nocni-preveri (telefon-webkit) zelen in ali se je #1633 sama zaprla; nato KONČANA | 2026-12-30 08:41Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | 6. krog #1677: j je 30. 12. 08:32 UTC na kartici izbral »Najprej še en krog« (ne združi); tanko črevo raste na novo z blažjimi zavoji. #1669 čaka na odgovor j. | nova rast črevesa, slepa primerjava, pregled, kartica | 2026-12-30 08:32Z |
-| [Izboljšaj UI/UX po celem Evklidu](niti/izboljsaj-ui-ux-po-celem-evklidu.md) | DEJAVNA | #1706 usklajen z main, čaka zelen CI | Ko je CI zelen, združi #1706, SHA koordinatorju; #1633 zapri po zelenem nočnem zagonu | 2026-12-30 08:31Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | ostanek AUDIT-323 (odvod v točki v znanstvenem kalkulatorju) s cenejšo potjo | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 08:22Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno objavo | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 07:56Z |
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | #1705 združen (1fa0f7a0f), tok spomin.yml deluje na main (zagon 52702315402), wiki objavljen, #1689 zaprt, živa tabla skrčena | končno poročilo j; nato tedensko vzdrževanje ob četrtkih | 2026-12-30 07:24Z |
