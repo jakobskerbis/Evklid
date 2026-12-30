@@ -1,6 +1,18 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:03 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:19 UTC.
 
-Ni opozoril.
+- UI in UX izboljšave (profil B, docs/koordinacija.md §2): ni delovnega zapisa
+- Prevzemi delo profila B (koordinator A) (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Prevzemi kalkulator (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Naredi zvezek, ki bere in riše natančno (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Dvigni kakovost AI-inštruktorja na 8,8 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Povečaj pokritost matematičnega preverjanja (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Priklopi jedro k sodbi SymPy (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Kritično oceni prenovo v Evklid 2.0 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Dvigni celoten Evklid na 9,5 (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- Preveri pripravljenost za zaprt pilot (profil A, docs/koordinacija.md §2): ni delovnega zapisa
+- PR [#1699](https://github.com/jakobskerbis/Evklid/pull/1699): CI ni tekel
+- PR [#1423](https://github.com/jakobskerbis/Evklid/pull/1423): **spor z main**, CI rdeč (2)
+- PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): CI rdeč (1)

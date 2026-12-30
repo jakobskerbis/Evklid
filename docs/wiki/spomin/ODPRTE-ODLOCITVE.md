@@ -1,7 +1,7 @@
 # Odprte odločitve
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
+> Kaj čaka na j: kartice iz zapisov niti in predlogi v registru. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:19 UTC.
 
 ## Iz delovnih zapisov
 
@@ -11,4 +11,4 @@
 
 ## Predlogi v registru (niso odobreni)
 
-Ni jih.
+- [ADR-000151](cakajo/ADR-000151.md) 0⁰: vrednost 1 ali nedefinirano (ČAKA NA ODOBRITEV, lastnik preverjanje (profil A))
