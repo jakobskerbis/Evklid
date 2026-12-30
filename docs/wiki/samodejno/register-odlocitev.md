@@ -3,7 +3,7 @@
 Povezava odločitev ↔ napaka ↔ PR ↔ izvedba. Odobreno, združeno, objavljeno in preverjeno so štiri različna stanja. Nazaj na [Domov](../Domov.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:40 UTC, odtis virov `8463a9aa0b`.
+> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje (24)

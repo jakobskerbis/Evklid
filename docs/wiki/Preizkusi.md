@@ -32,7 +32,7 @@ Samostojna stran (Artifact), ki jo odpreš na iPadu ali računalniku in klikaš.
 
 ### Testna veja · 0 $
 
-Sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR) in posnetki zaslonov; nikoli se ne združi brez kartice.
+Sprememba kode na ločeni veji z osnutkom PR (CI teče ob PR) in posnetki zaslonov; preizkus se nikoli ne združi brez kartice.
 **Kdaj:** delovanje, hitrost, nova funkcija v pravi kodi.
 
 ### Preizkusni način · 0 $

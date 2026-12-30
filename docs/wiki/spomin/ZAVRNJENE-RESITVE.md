@@ -1,4 +1,5 @@
 ---
+razdelek: Projektni spomin
 opis: Kaj smo že poskusili ali zavrnili in zakaj
 aliases: [Zavrnjene rešitve]
 tags: [wiki/spomin]
@@ -12,7 +13,7 @@ tags: [wiki/spomin]
 > - Ponovno odpiranje je dovoljeno, če se je spremenil razlog; to v predlogu povej.
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:40 UTC, odtis virov `8463a9aa0b`.
+> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:00 UTC, odtis virov `dda7fb753c`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Odločanje in združevanje
@@ -90,3 +91,7 @@ tags: [wiki/spomin]
 - **[ADR-000143](../odlocitve/ADR-000143.md) Največ 2 pomočnika naenkrat na nit** (29. 12. 2026, VELJAVNO): Brez omejitve (21. 12.), en pomočnik (7. 12.), čim več za fakultetne lekcije (24. 12.).
 - **[ADR-000146](../odlocitve/ADR-000146.md) Trajni projektni spomin in samodejno vzdrževanje wikija** (30. 12. 2026, VELJAVNO): Pogovori in zasebni spomin projekta kot edini vir: profil B jih ne vidi. Skupna datoteka z vsemi odločitvami: hkratni vpisi trčijo. Plačljiva storitev ali samodejni AI: brez odobritve j ni dovoljeno.
 
+## Glej tudi
+
+- [Odločitve](../Odlocitve.md)
+- [Pomembne ugotovitve](POMEMBNE-UGOTOVITVE.md)

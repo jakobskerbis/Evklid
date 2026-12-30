@@ -117,7 +117,7 @@ export function zavrnjene(vsi) {
   const od = "../odlocitve/";
   const K = "Možnosti, ki niso bile izbrane";
   const out = [
-    "---", "opis: Kaj smo že poskusili ali zavrnili in zakaj", "aliases: [Zavrnjene rešitve]", "tags: [wiki/spomin]", "---",
+    "---", "razdelek: Projektni spomin", "opis: Kaj smo že poskusili ali zavrnili in zakaj", "aliases: [Zavrnjene rešitve]", "tags: [wiki/spomin]", "---",
     "# Zavrnjene rešitve", "", "[Domov](../Domov.md) › [Projektni spomin](ZACNI-TUKAJ.md)", "",
     "> [!summary] Na kratko", "> - Preden predlagaš novo rešitev, poglej, ali je bila že zavrnjena in zakaj.", "> - Ponovno odpiranje je dovoljeno, če se je spremenil razlog; to v predlogu povej.", "", glava(vsi), "",
   ];
@@ -128,6 +128,7 @@ export function zavrnjene(vsi) {
     for (const [z, b] of s) out.push(`- **${pov(z, od)} ${z.meta.naslov}** (${datumSl(z.meta.velja_od)}, ${z.meta.stanje}): ${enovrstica(z.meta.stanje === "ZAVRNJENO" ? `zavrnjeno: ${razdelki(z.telo).get("Razlog") || ""} ${b || ""}` : b)}`);
     out.push("");
   }
+  out.push("## Glej tudi", "", "- [Odločitve](../Odlocitve.md)", "- [Pomembne ugotovitve](POMEMBNE-UGOTOVITVE.md)");
   return out.join("\n") + "\n";
 }
 

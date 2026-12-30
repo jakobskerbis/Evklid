@@ -23,7 +23,7 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 |---|---:|---:|---:|
 | Strežnik | 163.657 | 61.797 | 322 |
 | Odjemalec (public/*.js, samo vrhnja mapa) | 42.518 | 3357 | 156 |
-| Skripte | 9510 | 0 | 37 |
+| Skripte | 9523 | 0 | 37 |
 
 »Podatki« so datoteke, ki so večinoma tabele (učni načrti, izpitne pole, fakultetni predmeti), ne logika.
 
@@ -547,11 +547,11 @@ komentar datoteke in znova poženi skripto. Opis je prva vrstica komentarja na v
 | `scripts/razdeli-teste.mjs` | 109 | Razdelitev npm test na dele CI po izmerjenem trajanju (j 1. 12. 2026: »skrajšaj čas testov pred objavo za vsaj 75 %«). |
 | `scripts/render-objava.js` | 269 | Kdaj objaviti novo različico na Renderju (j, 2026-10-30: »optimiziraj samodejne posodobitve«). |
 | `scripts/revizija-stanje.mjs` | 372 | K-01 in K-02 (načrt dviga kakovosti po reviziji): primerja register revizije (docs/revizija/register.md v veji |
-| `scripts/spomin.mjs` | 188 | Trajni projektni spomin (j, 30. 12. 2026): odločitve, delovni zapisi niti in samodejni pregledi. Navodila za uporabo: |
+| `scripts/spomin.mjs` | 189 | Trajni projektni spomin (j, 30. 12. 2026): odločitve, delovni zapisi niti in samodejni pregledi. Navodila za uporabo: |
 | `scripts/straza.mjs` | 172 | Straža: preveri, ali živo spletišče deluje. Samo branje (GET), brez prijave, brez računov, brez klicev AI. |
 | `scripts/telefon.js` | 395 | Odpre Evklid na telefonu: zažene strežnik (z računi prijava v račun, sicer skupno geslo) in odpre povezavo z interneta. |
 | `scripts/vaja-obnove.mjs` | 420 | Vaja obnove baze na sveži namestitvi (j 2026-11-15, priprava na zaprt pilot; zapis v docs/obnova.md). |
-| `scripts/wiki-splet.mjs` | 413 | Wiki za razvoj kot ena spletna stran (j 20. 12. 2026: »naredi ga še za iPad«). Iste strani kot trezor Obsidian |
+| `scripts/wiki-splet.mjs` | 425 | Wiki za razvoj kot ena spletna stran (j 20. 12. 2026: »naredi ga še za iPad«). Iste strani kot trezor Obsidian |
 | `scripts/wiki.mjs` | 273 | Samodejne strani wikija za razvoj (docs/wiki/samodejno/, j 20. 12. 2026: »wiki za Evklid v Obsidianu«). |
 | `scripts/zaganjalnik.js` | 35 | Zažene scripts/zagon.js ali scripts/telefon.js in ga zažene znova, ko se ta posodobi |
 | `scripts/zagon.js` | 43 | Evklid na tem računalniku: zažene strežnik, ga drži prižganega in ga |

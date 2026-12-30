@@ -66,7 +66,8 @@ export function posodobi(staro, ime, vnosi, { cas = zdajUtc(), git: g } = {}) {
   if (g) {
     meta.veja = g.veja; meta.commit = g.commit;
     const n = g.spremenjene.length;
-    r.set("Neshranjene spremembe", [
+    if (g.tuja) r.set("Neshranjene spremembe", "NEPREVERJENO: zapis je naredila druga nit, delovne mape te niti ne vidi.");
+    else r.set("Neshranjene spremembe", [
       n ? `${n} datotek ni v commitu in jih izguba vsebnika izbriše: ${g.spremenjene.slice(0, 15).map((f) => `\`${f}\``).join(", ")}${n > 15 ? " …" : ""}` : "Delovna mapa je čista.",
       Number.isNaN(g.neposlani) ? "Veja nima oddaljene veje: commiti so samo lokalni." : g.neposlani ? `${g.neposlani} commitov še ni na GitHubu.` : "",
     ].filter(Boolean).join(" "));
@@ -90,7 +91,9 @@ export function preglejZapis(besedilo) {
 }
 
 export function zapisi(koren, ime, vnosi) {
-  const g = stanjeGita(koren);
+  // --veja: zapis za DRUGO nit (njene delovne mape ne vidim); brez nje velja stanje moje mape.
+  const veja = [].concat(vnosi.veja ?? [])[0];
+  const g = veja ? { tuja: true, veja, commit: git(koren, ["ls-remote", "origin", `refs/heads/${veja}`], { dovoli: true }).izpis.slice(0, 12) || "NEPREVERJENO", spremenjene: [], neposlani: 0 } : stanjeGita(koren);
   const cas = zdajUtc();
   return zapisiNaVejo(koren, (konica) => {
     const pot = potNiti(ime);

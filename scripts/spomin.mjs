@@ -21,6 +21,7 @@ const POMOC = `Projektni spomin Evklida
   zapisi "<nit>" [možnosti]     shrani delovni zapis na živo vejo (--stanje ${niti.STANJA_NITI.join(" | ")})
       zamenja:  --narocilo --merila --obseg --zdaj --naslednji --profil --podrocje --rok
       doda:     --opravljeno --test --poskus --odobritev --navodilo --ugotovitev --caka --blokada --vprasanje --odprto --pr --adr
+      za drugo nit: --veja <njena veja> (sicer se zapiše stanje tvoje delovne mape)
       zapre:    --reseno "<del besedila>" (premakne iz Čaka j, Blokade, Vprašanja ali Neizvedeno med Opravljeno)
   odlocitev "<naslov>" [možnosti]  nova odločitev; številko ADR dodeli živa veja, datoteka gre v tvoj naslednji PR
       nujno:    --tema --podrocje --odlocitev --razlog --vir --potrdil (j | koordinator | nit | nihče | ${NEPREVERJENO}) --odobritev "<dokaz>"
@@ -80,7 +81,7 @@ const UKAZI = {
   },
 
   async zapisi(args) {
-    const kljuci = [...niti.RAZDELKI.map(([, , k]) => k).filter((k) => k !== "neshranjeno"), "stanje", "profil", "podrocje", "lastnik", "rok", "pr", "adr", "reseno"];
+    const kljuci = [...niti.RAZDELKI.map(([, , k]) => k).filter((k) => k !== "neshranjeno"), "stanje", "profil", "podrocje", "lastnik", "rok", "pr", "adr", "reseno", "veja"];
     const { values, positionals } = parseArgs({ args, allowPositionals: true, options: Object.fromEntries(kljuci.map((k) => [k, beseda(true)])) });
     const [ime] = positionals;
     if (!ime || !Object.keys(values).length) throw new Napaka(POMOC);
@@ -92,7 +93,7 @@ const UKAZI = {
     potrdi(i, i.rezultat.pot);
     for (const n of i.rezultat.neujeto) izpisi(`OPOZORILO: --reseno »${n}« ne ustreza nobeni odprti vrstici.`);
     const g = niti.stanjeGita(KOREN);
-    if (g.spremenjene.length) izpisi(`Pozor: ${g.spremenjene.length} datotek ni v commitu. Zapisana so samo njihova imena, vsebina ne.`);
+    if (!values.veja && g.spremenjene.length) izpisi(`Pozor: ${g.spremenjene.length} datotek ni v commitu. Zapisana so samo njihova imena, vsebina ne.`);
     await preglede();
   },
 

@@ -26,7 +26,7 @@ commands below and the checklist of their lens.
   `gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs -q '.check_runs[]|"\(.name) \(.status) \(.conclusion) \(.output.annotations_count) \(.id)"'`
   (all `completed success`); on failure the run's artifacts hold the log and screenshots per part
   (`testi-dnevnik-N`, `preveri-posnetki-<part>`; `gh api repos/jakobskerbis/evklid/actions/runs/<run>/artifacts`).
-  A new push to a PR cancels its old run (pushes to main are never cancelled).
+  A new push to a PR cancels its old run (a new commit on main likewise cancels the older main run: only the last commit is published).
   **No re-test of the same code on main** (j, 2026-12-01: test time before deploy −75 %): a green PR uploads the artifact
   `preizkuseno-<git tree SHA>` (job `potrdilo`); on push to main the job `predhodno` looks it up and, when the squashed
   commit has the identical tree (main did not move since the PR's last run), the `testi`/`preveri` parts are skipped and
@@ -38,7 +38,7 @@ commands below and the checklist of their lens.
   part's `testi-dnevnik-N` artifact), then fix the test in the same PR, or write it in the PR body with a reason.
   Green with a retry is not clean.
 - Locally (2-core server, under `flock /tmp/evklid-tezko.lock`) run only the affected test files
-  (`node --test test/x.test.js`) and screenshots; CI covers the full `npm test` and
+  (`node --test test/<area>/<name>.test.js`) and screenshots; CI covers the full `npm test` and
   `preveri-aplikacijo.cjs` (it clicks through every tab and main flow on desktop and phone in test mode;
   fails on page errors, console errors, HTTP ≥ 400, horizontal scroll, raw i18n keys).
 - when touched: `node scripts/vsebina/preveri-generatorje.js` (0 errors), `node scripts/vsebina/kakovost-nalog.js <prefix>`,

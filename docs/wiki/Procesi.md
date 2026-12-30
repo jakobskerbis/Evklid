@@ -24,7 +24,7 @@ flowchart LR
   K -->|da| X["Izvedba<br/>niti, veje, PR"]
   K -->|popravi| N
   X --> V["Preverjanje<br/>testi, pregledi, meritve"]
-  V --> Z{"Kartica j:<br/>združi?"}
+  V --> Z{"Kartica j: združi?<br/>(popravek kode brez nje)"}
   Z -->|da| O["Objava in<br/>preverjanje v živo"]
   O --> R["Zaključek:<br/>kaj smo se naučili"]
 ```
@@ -37,7 +37,7 @@ flowchart LR
 | **Odobritev načrta** | j | kartica; potrjen načrt še ni potrjena koda (B11) |
 | **Izvedba** | niti Claude | ena veja in majhen PR na korak; vsak korak ima lastnika |
 | **Preverjanje** | CI, dva pregledovalca | dokaz: testi, posnetki, meritve z n ([Pregled](../pregled.md)) |
-| **Združitev in objava** | j na kartici | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
+| **Združitev in objava** | j na kartici; preverjen popravek kode nit sama (B1b) | `main`, ponoči na evklid.app ([Pot spremembe](Pot-spremembe.md)) |
 | **Zaključek** | Claude | kratek zapis: kaj je doseženo, merilo prej in potem, kaj ostane |
 
 ## Kako načrtujemo
@@ -61,6 +61,8 @@ flowchart LR
 | sprememba poziva inštruktorja | [Zlati nabor](../zlati-nabor.md), [Spremembe poziva](../spremembe-prompta.md) |
 | objava, nujen popravek, vrnitev na prejšnjo različico | [Posodobitve](../posodobitve.md) |
 | preizkus pred odločitvijo | [Preizkusi](Preizkusi.md) |
+| zapis odločitve, delovni zapis niti, nadaljevanje po kompakciji | [Začni tukaj](spomin/ZACNI-TUKAJ.md) |
+| dnevno, tedensko in mesečno vzdrževanje spomina | [Vzdrževanje](spomin/VZDRZEVANJE.md) |
 
 ## Samodejna pomoč pri razvoju
 
@@ -71,6 +73,9 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 - **Nočni preizkus z navideznimi datumi** (vsako noč ob 23.47 UTC): vsi testi brez brskalnika (strežnik, baza,
   pravila) na koncu februarja, na silvestrovo, ob novem letu in ob premiku ure. Rdeč je samo ob pravi napaki zaradi datuma ([Recepti](Recepti.md)).
 - **Nočna matrika** (vsako noč): kalkulator v treh brskalnikih, vse lekcije, klik skozi aplikacijo.
+- **Projektni spomin** (vsake 3 ure in ob premiku `main`, od združitve njegovega PR): živi pregledi nalog, blokad in opozoril
+  ([Vzdrževanje](spomin/VZDRZEVANJE.md)).
+- **Vsi delovni tokovi** z urnikom in pravicami: [seznam](samodejno/tokovi.md).
 - **Stanje CI** (na zahtevo): `node scripts/ci-stanje.mjs <PR>` loči padec od preklica in pokaže nestabilne teste.
 - **Wiki na telefonu** (vsako uro): repozitorij `evklid-wiki` prevzame mapo `docs/` iz Evklida ([Obsidian](Obsidian.md)).
 

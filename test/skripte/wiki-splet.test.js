@@ -63,13 +63,27 @@ test("wiki-splet: lastnosti na vrhu strani se preberejo in ne pridejo v besedilo
 
 test("wiki: vsaka ročna stran ima razdelek, pot do Domov in »Glej tudi« (enotna oblika, j 20. 12. 2026)", () => {
   const dir = path.join(import.meta.dirname, "../../docs/wiki");
-  for (const ime of fs.readdirSync(dir).filter((f) => f.endsWith(".md"))) {
+  for (const ime of [...fs.readdirSync(dir), ...fs.readdirSync(path.join(dir, "spomin")).map((f) => `spomin/${f}`)].filter((f) => f.endsWith(".md"))) {
     const { meta, md } = lastnosti(fs.readFileSync(path.join(dir, ime), "utf8").replace(/\r\n/g, "\n"));
     assert.ok(RAZDELKI.includes(meta.razdelek), `${ime}: razdelek »${meta.razdelek}« ni v RAZDELKI`);
     // Obsidian zavrne YAML, če je v nenavedeni vrednosti »: « ali # (pokvarjene lastnosti, aliases ne delujejo).
     for (const [k, v] of Object.entries(meta)) if (typeof v === "string") assert.ok(!/: |#/.test(v), `${ime}: vrednost ${k} vsebuje »: « ali #`);
     if (ime === "Domov.md") continue;
-    assert.match(md, /^# .+\n\n\[Domov\]\(Domov\.md\) › /, `${ime}: pod naslovom manjka pot »[Domov](Domov.md) › …«`);
+    assert.match(md, /^# .+\n\n\[Domov\]\((\.\.\/)?Domov\.md\) › /, `${ime}: pod naslovom manjka pot »[Domov](Domov.md) › …«`);
     assert.match(md, /\n## Glej tudi\n/, `${ime}: manjka razdelek »Glej tudi«`);
   }
+});
+
+test("wiki-splet: odločitve imajo svojo stran s filtri, v meniju niso naštete posamezno, stanje je vidno", () => {
+  const p = JSON.parse(sestavi("2000-01-01").match(/<script id="podatki" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const adr = p.strani.filter((s) => s.skupina === "odlocitve");
+  assert.equal(adr.length, p.odlocitve.vse.length);
+  assert.ok(adr.length >= 150);
+  for (const o of p.odlocitve.vse) {
+    const s = p.strani.find((x) => x.id === `wiki-odlocitve-${o.id.toLowerCase()}`);
+    assert.ok(s && s.stanje === o.s, o.id);
+    assert.match(s.md, /\| Stanje \| \*\*[^|]+\*\*/);
+    assert.ok(!s.md.startsWith("---"), "glava YAML ni v besedilu");
+  }
+  for (const s of p.strani.filter((x) => x.rel.startsWith("wiki/spomin/"))) assert.equal(s.razdelek, "Projektni spomin", s.rel);
 });
