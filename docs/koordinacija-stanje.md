@@ -31,9 +31,9 @@ se ne prepisujejo sem: dela jih nit, ki jih je dobila, da se ne delajo dvakrat. 
 | Od | Navodilo | Vir |
 |---|---|---|
 | 30. 12. 2026 | **Projektni spomin.** Koordinator B po naročilu j trajno vzdržuje pregled stanja, odločitev in odprtega dela, da se delo lahko nadaljuje tudi po izgubi pogovora. Druge niti v svoj razdelek živega dela sproti vpišejo odločitve j, prevzeme in končano delo; ob zamenjavi koordinatorja se sem vpiše, kdo je prevzel in kaj je odprto. Pristojnosti, lastništvo in pravila odobritev se ne spremenijo. | j v koordinacijski niti B; obvestilo potrjeno »Dodaj obvestilo« |
-| 30. 12. 2026 | **Manj kartic.** Preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen) nit združi sama, brez kartice. Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali v javnost. Razlaga koordinatorja (ne beseda j): na kartici ostanejo tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost; #646, #934 in PR z oznako NE ZDRUŽI se ne združijo. Velja tudi za popravke kalkulatorja (ena nit kalkulatorja ostane). | kartica j »Limit in manj kartic« |
+| 30. 12. 2026 | **Manj kartic.** Preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen) nit združi sama, brez kartice. Kartica j ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali v javnost. Razlaga koordinatorja (ne beseda j): na kartici ostanejo tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost; #646, #934 in PR z oznako NE ZDRUŽI se ne združijo. Velja tudi za popravke kalkulatorja (ena nit kalkulatorja ostane). | kartica j »Limit in manj kartic«; stalni del: [#1698](https://github.com/jakobskerbis/Evklid/pull/1698) (`docs/koordinacija.md` §4, `CLAUDE.md`, `kako-odloca-j` B1b) |
 | 30. 12. 2026 | **Dnevna meja porabe** z rezervo za nujne napake; številke so v navodilih projekta (repozitorij je javen). | ista kartica |
-| 30. 12. 2026 | Vsak trajni ukaz j dobijo vsi profili (zgornje pravilo). | j v klepetu projekta |
+| 30. 12. 2026 | Vsak ukaz j dobijo vsi profili (zgornje pravilo; »trajni« je razlaga koordinatorja). | j v klepetu projekta; [#1698](https://github.com/jakobskerbis/Evklid/pull/1698), `docs/koordinacija.md` §1 |
 
 ---
 
