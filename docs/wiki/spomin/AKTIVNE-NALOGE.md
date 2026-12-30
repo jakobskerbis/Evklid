@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:02 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `943f8fd05e`. Vsebina nazadnje spremenjena: 2026-12-30 10:26 UTC.
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Zelen CI, nato posnetki prej/potem in kartica j za združitev #1714
-- **Veja:** `claude/project-thread-fkdbjx` na `24c34c0f76d7`
+- **Naslednji korak:** Čaka na kartico j za združitev #1714; po »Združi« preveri zelen CI in združi
+- **Veja:** `claude/project-thread-fkdbjx` na `8e36cc753f98`
 
 ## Vzpostavi revizijski PR za ChatGPT
 
@@ -23,7 +23,7 @@
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** odgovor j na kartici; združi šele na njegovo izbiro »Združi«
-- **Veja:** `atlas-tkiva` na `3b2c7a06f850`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI teče), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
+- **Veja:** `atlas-tkiva` na `3b2c7a06f850`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
@@ -106,7 +106,7 @@
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
-- [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (osnutek) Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j) · veja `claude/project-thread-fkdbjx`
+- [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) Videz »Globina«: mehke sence in 3D ikone (NE ZDRUŽI brez j) · veja `claude/project-thread-fkdbjx`
 - [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`
