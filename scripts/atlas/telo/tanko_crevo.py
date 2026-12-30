@@ -183,7 +183,7 @@ def cev(C, blok, ds, m):
     T = np.gradient(C, axis=0)
     T /= np.linalg.norm(T, axis=1, keepdims=True)
     K = np.gradient(nd.gaussian_filter1d(T, 3, axis=0), axis=0)
-    gost = np.r_[0, np.cumsum(0.55 + 9 * nd.gaussian_filter1d(np.linalg.norm(K, axis=1), 4))[:-1]]  # v ovinkih so obroči gostejši
+    gost = np.r_[0, np.cumsum(0.55 + 14 * nd.gaussian_filter1d(np.linalg.norm(K, axis=1), 4))[:-1]]  # v ovinkih so obroči gostejši
     i = np.interp(np.linspace(0, gost[-1], int(round(L / ds)) + 1), gost, np.arange(L + 1))
     q = i.round().astype(int)
     P, t, kk = C[q], T[q], K[q]
@@ -327,8 +327,10 @@ def zile_oporka(rob, koren, ploskev, ds, m):
         k = np.clip(d.argmin() - 10, 2, len(koren) - 16)              # veja izstopi iz debla više in teče poševno navzdol
         a, smer = koren[k], koren[min(k + 6, len(koren) - 1)] - koren[max(k - 6, 0)]
         b = a + smer / np.linalg.norm(smer) * 0.25 * np.linalg.norm(c - a) + 0.12 * (c - a)
-        debla.append((1 - pot) ** 2 * a + 2 * pot * (1 - pot) * b + pot**2 * c)
-    cevke = [(koren[3:-3], 2.1, 1.2, 1), (koren[3:-3] + [3.6, 0], 2.5, 1.4, 2)]  # zgornja oporkova arterija in vena v korenu
+        p = (1 - pot) ** 2 * a + 2 * pot * (1 - pot) * b + pot**2 * c
+        if np.linalg.norm(p - KONEC[0, :2], axis=1).min() > 20:
+            debla.append(p)
+    cevke = [(koren[3:-3], 2.1, 1.2, 1), (koren[3:-3] - [3.6, 0], 2.5, 1.4, 2)]  # zgornja oporkova arterija v korenu, vena na njeni desni
     for p in debla:
         p = p[: int(0.86 * len(p))]
         nor = np.gradient(p, axis=0)[:, ::-1] * [1, -1]
@@ -354,14 +356,17 @@ def zile_oporka(rob, koren, ploskev, ds, m):
         if not kos.any():
             continue
         del_ = kos == np.bincount(kos[kos > 0]).argmax()
-        p, z = p[del_], nd.minimum_filter1d(z[del_], 5)
+        p, z = p[del_], nd.minimum_filter1d(z[del_], 9)
         L = np.linalg.norm(np.diff(p, axis=0), axis=1).sum() if len(p) > 3 else 0
         if L < 4:
             continue
         k = np.linspace(0, len(p) - 1, max(2, int(round(L / (ds if m < 6 or r0 > 0.9 else 0.6 * ds))) + 1))
         P = np.stack([np.interp(k, np.arange(len(p)), x) for x in (p[:, 0], p[:, 1], nd.gaussian_filter1d(z, 1.5))], 1)
         r = np.linspace(r0, r1, len(P))[:, None]
-        P[:, 2] -= 0.35 * r[:, 0]
+        if r0 > 0.9:                                                 # debla in veje se proti koncu stanjšajo
+            r *= 0.4 + 0.6 * np.clip(np.arange(len(P))[::-1] * L / (len(P) - 1) / (40 if r0 > 2 else 14), 0, 1)[:, None]
+        rob_ = np.minimum(np.arange(len(P)), np.arange(len(P))[::-1]) * L / (len(P) - 1) / (9 if r0 > 2 else 4)
+        P[:, 2] += (1.9 * (1 - np.clip(rob_, 0, 1)) * (r0 > 0.9) - 0.35) * r[:, 0]  # konca debel in vej potoneta v maščevje
         t = np.gradient(P, axis=0)
         t /= np.linalg.norm(t, axis=1, keepdims=True)
         u = np.cross(t, [0, 0, 1.0])
