@@ -21,6 +21,7 @@ pocisti() { # prekinjen apt ne sme držati zaklepa ali pustiti napol nameščeni
   sleep 1
   sudo rm -f /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock "$ARHIV/lock"
   sudo DEBIAN_FRONTEND=noninteractive timeout 3m dpkg --configure -a --force-confdef --force-confold || true
+  sudo DEBIAN_FRONTEND=noninteractive timeout 3m apt-get -f install -y || true # napol nameščen paket bi sicer ustavil vse naslednje poskuse
 }
 manjka() { # paketi iz seznama Playwrighta, ki niso nameščeni
   local p

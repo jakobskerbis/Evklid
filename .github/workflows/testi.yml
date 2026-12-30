@@ -134,7 +134,7 @@ jobs:
         with:
           path: ~/apt-arhiv
           key: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-${{ steps.slika.outputs.v }}
-          restore-keys: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-
+          restore-keys: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-webkit-ubuntu # »ubuntu«: brez zadetka na drugi nabor brskalnikov
       - name: Namestitev brskalnikov
         timeout-minutes: 42
         run: bash scripts/ci/namesti-brskalnike.sh chromium webkit
@@ -238,7 +238,7 @@ jobs:
         with:
           path: ~/apt-arhiv
           key: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-${{ steps.slika.outputs.v }}
-          restore-keys: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-
+          restore-keys: apt2-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium-ubuntu # »ubuntu«: brez zadetka na drugi nabor brskalnikov
       - name: Namestitev brskalnikov
         timeout-minutes: 42
         run: bash scripts/ci/namesti-brskalnike.sh chromium

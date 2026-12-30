@@ -69,7 +69,14 @@ test("scena: po izgubi konteksta WebGL kartica »Znova naloži«, po obnovi spet
       }
       return a;
     };
-    const prej = await ustaljen();
+    await ustaljen();
+    // Po 300 ms mirovanja oder nariše še eno, ostrejšo sliko (scena.js narisiMirno). Počakamo nanjo: če bi prišla šele po
+    // obnovi, bi narisala prizor namesto obnoviKontekst in test ne bi opazil, da ta ne riše.
+    await p.evaluate(async () => {
+      await new Promise((ok) => setTimeout(ok, 600));
+      for (let i = 0; i < 3; i++) await new Promise((ok) => requestAnimationFrame(ok));
+    });
+    const prej = await posnetek();
     await p.evaluate(() => {
       const gl = document.querySelector("canvas.k3-platno").getContext("webgl2");
       window.__izguba = gl.getExtension("WEBGL_lose_context");
