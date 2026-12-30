@@ -21,3 +21,15 @@ test("AUDIT-356: naloga, ki že šteje v tisočih ali milijonih; %, ‰, ppm in 
   assert.equal(checkNumber(check(0.000003), "3 ppm").ok, true);
   assert.equal(checkNumber(check(5, "m"), "500 cm").ok, true);
 });
+
+test("AUDIT-356: »v tisočih«, okrajšave, beseda drugje v vprašanju in enota polja", () => {
+  // UNI-ULFMF-OPTIM/optimizacija-na-grafih: »… Oceni to število v tisočih.«
+  assert.equal(checkNumber({ ...check(446, "", "Oceni to število v tisočih."), tol: 6 }, "446 tisoč").ok, true);
+  assert.equal(checkNumber(check(446, "", "Oceni to število v tisočih."), "446").ok, true);
+  assert.equal(checkNumber(check(3, "", "Zapiši v milijonih."), "3 milijone").ok, true);
+  for (const input of ["4 tisoč", "4 tisoče", "4 tis.", "4 mio", "4 mrd"]) assert.equal(checkNumber(check(4, "", "Mesto ima 10 tisoč prebivalcev. Koliko okrožij ima?"), input).ok, false, input);
+  for (const input of ["2 mio", "2 milijona", "2000 tisoč"]) assert.equal(checkNumber(check(2e6), input).ok, true, input);
+  assert.equal(checkNumber(check(5000), "5 tisoče").ok, true);
+  assert.equal(checkNumber(check(0.47, "mm", "Pri 2 milijonih točk …"), "0,47 milijonov mm").ok, false);
+  assert.equal(checkNumber(check(10, "tisoč ljudi"), "10 tisoč ljudi").ok, true);
+});

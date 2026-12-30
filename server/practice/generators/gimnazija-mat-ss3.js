@@ -137,7 +137,7 @@ const trig = {
           answer: num(n, null, ms),
           hint: fn === "tan" ? "Pomisli, katere vrednosti lahko zavzame tangens in kolikokrat v eni periodi." : `Pomisli, katere vrednosti lahko zavzame ${FN_NAME[fn]}, nato si pomagaj s krožnico ali grafom.`,
           data: { given: [eq], find: ["\\text{število rešitev}"] },
-          formula: fn === "tan" ? ["\\tan x \\in \\mathbb{R}", RULE.tan] : [`-1 \\le \\${fn} x \\le 1`, RULE[fn]],
+          formula: fn === "tan" ? ["\\tan x \\in \\mathbb{R}", "\\tan(x + 180^\\circ) = \\tan x"] : [`-1 \\le \\${fn} x \\le 1`, fn === "sin" ? "\\sin(180^\\circ - x) = \\sin x" : "\\cos(360^\\circ - x) = \\cos x"],
           solution: n === 0
             ? `$|${vt0}| > 1$, ${FN_NAME[fn]} pa zavzame le vrednosti od $-1$ do $1$.\nEnačba nima rešitve: $0$ rešitev.`
             : `${fn === "tan" ? "Tangens zavzame vsako realno vrednost, perioda je $180^\\circ$." : `$|${vt0}| \\le 1$, zato rešitev obstaja.`}\nRešitve na $${D360}$: $${uniq.map((x) => `${tx(x)}^\\circ`).join(",\\ ")}$${uniq.some((x) => !Number.isInteger(x)) ? " (zaokroženo)" : ""}.\nŠtevilo rešitev: $${n}$.`,
@@ -214,7 +214,7 @@ const trig = {
           ]),
           hint: "Enačbo deli s $\\cos x$ (preveri, da $\\cos x = 0$ ni rešitev) in dobiš enačbo za $\\tan x$.",
           data: { given: [eq], find: [big ? "x_2" : "x_1"] },
-          formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", RULE.tan],
+          formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", ...(q < 0 ? [`\\alpha = \\arctan\\left(${ft(b, a)}\\right)`, ...NEG_RULE.tan] : [`x_1 = \\arctan\\left(${ft(b, a)}\\right)`, RULE.tan])],
           solution: `Pri $\\cos x = 0$ bi bil $\\sin x = \\pm 1$, kar enačbi ne ustreza; zato smemo deliti s $\\cos x$.\n$\\tan x = ${ft(b, a)}$\n$\\arctan\\left(${ft(b, a)}\\right) \\approx ${deg(atanD(q), 2)}$\nRešitvi na $${D360}$: $${deg(sols[0], 2)}$ in $${deg(sols[1], 2)}$\n${big ? "Večja" : "Manjša"} rešitev: $x \\approx ${deg(ans)}$`,
         };
       }
@@ -347,7 +347,7 @@ const trig = {
       answer: num(ans, 1, ms),
       hint: "Preveri, ali je $\\cos x = 0$ lahko rešitev. Nato enačbo deli s $\\cos^2 x$ in dobiš kvadratno enačbo za $\\tan x$.",
       data: { given: [eq], find: [big ? "x_{\\max}" : "x_{\\min}"] },
-      formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", RULE.tan],
+      formula: ["\\tan x = \\dfrac{\\sin x}{\\cos x}", "\\tan x = m:\\ x = \\arctan m + k \\cdot 180^\\circ"],
       solution: `Če je $\\cos x = 0$, je $\\sin^2 x = 1$ in leva stran ni 0, zato smemo deliti s $\\cos^2 x$.\n$\\tan^2 x${cn(B, "\\tan x")} ${sg(C)} = 0$\n$\\tan x = ${t1}$ ali $\\tan x = ${t2}$\n${line(t1, s1)}\n${line(t2, s2)}\n${big ? "Največja" : "Najmanjša"} rešitev: $x \\approx ${deg(ans)}$`,
     };
   },

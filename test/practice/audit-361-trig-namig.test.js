@@ -71,3 +71,41 @@ test("AUDIT-361: obrazci iz namiga dajo zahtevano rešitev pri 6000 semenih na r
   assert.ok(seen.calc > 500 && seen.exact > 500 && seen.tide > 500, JSON.stringify(seen));
   assert.ok(seen.negative.sin > 100 && seen.negative.tan > 100 && seen.negative.cos > 100, JSON.stringify(seen));
 });
+
+test("AUDIT-361: a sin x = b cos x in sorodni generator; obrazec da zahtevano rešitev", () => {
+  let negTan = 0, neg = 0, homogene = 0;
+  for (let seed = 1; seed <= 6000; seed++) {
+    const a = generateTask(TOPIC, 2, seed, "sl", null, ID);
+    if (/^Reši enačbo \$.*\\sin x = .*\\cos x\$/.test(a.text)) {
+      const v = apply(a.formula, {}, 180);
+      const got = a.text.includes("večjo") ? v.x2 : v.x1;
+      assert.ok(Math.abs(got - a.answer.value) <= 0.051, `seme ${seed}: ${a.text} | ${a.formula} → ${got}, prav ${a.answer.value}`);
+      if ("alpha" in v) negTan++;
+    }
+    const h = generateTask(TOPIC, 3, seed, "sl", null, ID);
+    if ([].concat(h.formula).some((l) => l.includes("\\arctan m"))) {
+      // arctan m + k · 180° z m iz rešitve da tudi iskano rešitev
+      const m = [...h.solution.matchAll(/\\tan x = (-?\d+)\$/g)].map((x) => Number(x[1]));
+      const vse = m.flatMap((k) => [0, 1, 2].map((n) => (Math.atan(k) * 180) / Math.PI + n * 180)).filter((x) => x >= 0 && x < 360);
+      assert.ok(m.length && Math.abs((h.text.includes("največjo") ? Math.max(...vse) : Math.min(...vse)) - h.answer.value) <= 0.051, `seme ${seed}: ${h.text}`);
+      homogene++;
+    }
+    const s = generateTask(TOPIC, 1, seed, "sl", null, "dod-mat-ss34-trigonometrijske-enacbe");
+    const eq = /^Reši enačbo \$\\(sin|cos|tan) x = (.*?)\$/.exec(s.text);
+    assert.ok(eq, s.text);
+    const kot = evaluate(`\\arc${eq[1]}(${eq[2]})`, {}, 180);
+    const fi = [].concat(s.formula).some((l) => l.includes("\\varphi"));
+    const v = apply([].concat(s.formula).map((l) => l.replace(/\\varphi/g, "\\alpha")).filter((l) => !l.includes("ostri kot")), fi ? { alpha: Math.abs(kot) } : { x1: kot }, 180);
+    const got = s.text.includes("večjo") ? v.x2 : v.x1;
+    assert.ok(Math.abs(got - s.answer.value) < 1e-6, `seme ${seed}: ${s.text} | ${s.formula} → ${got}, prav ${s.answer.value}`);
+    if (fi) neg++;
+  }
+  assert.ok(negTan > 100 && neg > 100 && homogene > 100, `${negTan} ${neg} ${homogene}`);
+});
+
+test("AUDIT-361: naloga o številu rešitev ne da obrazca, ki pri negativnem sinusu ne velja", () => {
+  for (let seed = 1; seed <= 3000; seed++) {
+    const t = generateTask(TOPIC, 1, seed, "sl", null, ID);
+    if (t.text.startsWith("Koliko rešitev")) assert.doesNotMatch([].concat(t.formula).join(), /x_2/);
+  }
+});

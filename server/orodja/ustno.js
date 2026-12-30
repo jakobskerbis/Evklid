@@ -821,12 +821,13 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
   return { status, quote: String(quote).slice(0, 300) };
 }
 
-// AUDIT-353: ulomek, potenca in eksponent (»1/3«, »3^2«, »3e2«, »3·10^2«, »1 3/4«) so en sam izraz. Posamezna števka
+// AUDIT-353: ulomek, razmerje, potenca, koren in eksponent (»1/3«, »1:3«, »3^2«, »3⁴«, »√3«, »3e2«, »3·10^2«, »1 3/4«) so en sam izraz. Posamezna števka
 // iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
 const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
-const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
-const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\/[A-Za-z]{1,3})?)?`;
-const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+${UNIT}`, "g");
+const JOIN = String.raw`(?:\s*[/:]\s*[({]?\s*[-−]?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{1,3}(?:\^[23])?)?)?`;
+const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
+const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
 const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
 function spokenNumbers(s) {
   const spans = [];
@@ -838,7 +839,7 @@ function spokenNumbers(s) {
   for (const m of s.matchAll(SINGLE)) {
     if (spans.some(([a, b]) => m.index >= a && m.index < b)) continue;
     // »x^2«, »x/2«: števka za potenco ali ulomkovo črto tudi brez števila pred njo ni rezultat.
-    if (/[\^/]\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
+    if (/(?:[\^/√]|\\sqrt)\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
     out.push(m[0].trim());
   }
   return out;
@@ -861,7 +862,7 @@ export function resultStatus(answerSpec, resultText, transcript) {
     } catch {
       continue;
     }
-    const st = r.kind === "correct" ? "povedal" : r.kind === "unit" || r.kind === "rounding" || r.kind === "simplify" ? "delno" : r.kind === "format" ? "manjka" : "napacno";
+    const st = r.kind === "correct" ? "povedal" : r.kind === "unit" || r.kind === "rounding" || r.kind === "simplify" || r.code === "chk.quotient" || r.code === "chk.calcFully" ? "delno" : r.kind === "format" ? "manjka" : "napacno";
     if (RANK_R[st] > RANK_R[best.status]) best = { status: st, quote: t };
     if (st === "povedal") break;
   }

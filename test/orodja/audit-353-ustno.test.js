@@ -20,3 +20,14 @@ test("AUDIT-353: pravilni govorjeni odgovori ostanejo sprejeti", () => {
   assert.equal(status(num(3, "m"), "dolg je 3 m"), "povedal");
   assert.equal(status(num(12000), "12 000"), "povedal");
 });
+
+test("AUDIT-353: razmerje, koren in potenca z dvignjenimi števkami; ulomek s pravo vrednostjo je delno", () => {
+  for (const t of ["1:3", "√3", "3⁴", "3⁻²", "3·10²", "3 · 10³ m", "\\sqrt{3}"]) assert.notEqual(status(num(3), t), "povedal", t);
+  assert.equal(status(num(0.5, "A"), "teče 1/2 A"), "delno");
+  assert.equal(status(num(3), "9/3"), "delno");
+  for (const t of ["√9 = 3", "9:3 = 3", "rezultat: 3", "ker je 3² = 9, dobim 3"]) assert.equal(status(num(3), t), "povedal", t);
+  assert.equal(status(num(3, "m²"), "ploščina je 3 m²"), "povedal");
+  assert.equal(status(num(3, "m²"), "ploščina je 3 m^2"), "povedal");
+  assert.equal(status(num(9.8, "m/s²"), "9,8 m/s^2"), "povedal");
+  assert.equal(status(num(300), "3·10²"), "povedal");
+});
