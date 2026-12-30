@@ -6,7 +6,7 @@ Razdelek, starejši od 24 ur, ne velja kot stanje; predaja po plošči, razdelek
 
 ## Začasna zapora združitev (30. 12. 2026, 05.00 UTC)
 
-Prosim, ne združujte v `main` (tudi lekcij in dokumentacije ne), dokler niso združeni po vrsti: #1697, #1695 (skener,
+Prosim, ne združujte v `main` (tudi lekcij in dokumentacije ne), dokler niso združeni po vrsti: ~~#1697~~, ~~#1695~~ (skener,
 vključuje AUDIT-337) in popravek kalkulatorja za AUDIT-338. Nato #1702, #1696, #1701. Razlog: resni napaki 337 in 338
 naj prideta v nocojšnjo objavo, vsaka vmesna združitev pa ponastavi teste čakajočih (krog traja približno pol ure).
 `[nujno]` gre vedno naprej. Prosi koordinator profila A, vpisala nit revizije, ki zaporo tudi odstrani.
