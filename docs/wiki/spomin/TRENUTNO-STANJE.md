@@ -1,14 +1,16 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 20:26 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `13c08a0933`. Vsebina nazadnje spremenjena: 2026-12-30 20:41 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
-- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 26.
+- **Objava:** na evklid.app teče `400e7a4b9a07`. **Odprtih PR:** 24.
 
 ## Združeno, a še ne objavljeno
 
+- Laboratorij: gumb za fotografije pri magneziju preklopi, kar je na sliki (AUDIT-388) (#1720)
+- Zvezek: število v e-zapisu pred enoto (AUDIT-381) (#1719)
 - Videz »Globina«: mehke sence in 3D ikone (#1714)
 - Vadnica: »3x^2 a« ni več pravilen odgovor 3 (AUDIT-378) (#1716)
 - AUDIT-380, 375, 377, 379: vaje ob odjavi, teme v igrah, formule med pisanjem, skica Spin (#1715)
@@ -36,7 +38,7 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
-| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | AUDIT-388 popravljen, PR odprt, CI teče | združi ob zelenem CI in pošlji SHA niti ChatGPT-revizije; 31. 12. 5:20 preveri #1677 in #1669 v živo | 2026-12-30 20:18Z |
+| [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | #1677, #1669 in #1720 združeni, čakajo na nočno objavo | 31. 12. 5:20 preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho | 2026-12-30 20:41Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | popis in orodje za prevod | orodje za izločanje besedil, nato vzporedni prevod po sklopih | 2026-12-30 20:08Z |
 | [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | Popravek AUDIT-387 (ikone3d ob evklid:theme) | Test, popravek, pregled, CI, združitev, SHA niti pregledov | 2026-12-30 20:06Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 11:32Z |
