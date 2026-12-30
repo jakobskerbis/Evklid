@@ -49,7 +49,8 @@ export function prekrij(...skupine) {
     for (const s of z.meta.nadomesca || []) {
       const t = poId.get(s);
       if (!t || !smeNadomestiti(z.meta, t.meta)) continue;
-      if (ZAVEZUJE.includes(t.meta.stanje)) { t.meta.stanje = "NADOMEŠČENO"; t.meta.nadomescena_z = [...new Set([...(t.meta.nadomescena_z || []), z.id])]; t.meta.spremenjeno = casPo(t.meta.spremenjeno, String(z.meta.spremenjeno)); }
+      const povezana = (t.meta.nadomescena_z || []).includes(z.id);
+      if (ZAVEZUJE.includes(t.meta.stanje) || (t.meta.stanje === "NADOMEŠČENO" && !povezana)) { t.meta.stanje = "NADOMEŠČENO"; if (!povezana) t.meta.nadomescena_z = [...(t.meta.nadomescena_z || []), z.id]; t.meta.spremenjeno = casPo(t.meta.spremenjeno, String(z.meta.spremenjeno)); }
     }
   }
   return vsi;
@@ -182,7 +183,7 @@ export function nova(koren, meta, r) {
     if (jeJ(meta.potrdil) && !jeDokaz(meta.odobritev)) napake.push("potrdil j, a brez dokaza odobritve: v --odobritev navedi besede j (»…«), kartico ali sporočilo");
     for (const k of ["nadomesca", "izjema_od", "povezane"]) for (const c of meta[k] || []) if (!po.has(c)) napake.push(`${k}: ${c} ne obstaja`);
     if (meta.kljuc && ZAVEZUJE.includes(meta.stanje)) for (const x of vsi) if (x.meta.kljuc === meta.kljuc && ZAVEZUJE.includes(x.meta.stanje) && !(meta.nadomesca || []).includes(x.id)) napake.push(`za »${meta.kljuc}« že velja ${x.id} (${x.meta.naslov}): dodaj --nadomesca ${x.id} ali izberi drug ključ`);
-    if (!napake.length) napake.push(...noveNapake(vsi, [...vsi, z]).filter((x) => !/manjka nadomescena_z/.test(x)));
+    if (!napake.length) napake.push(...noveNapake(vsi, [...vsi, z]));
     if (napake.length) throw new Error(`NEVELJAVNO\n${napake.join("\n")}`);
     // Nadomeščene gredo v isti PR v najnovejši različici, tudi če same še čakajo na svoj PR.
     return { spremembe: new Map([[`${CAKAJO}/${id}.md`, besedilo]]), rezultat: { id, besedilo, stare: spremljevalci(koren, vsi, z) } };
@@ -197,12 +198,17 @@ export function zapisiLokalno(koren, id, besedilo) {
 }
 // Kaj mora poleg spremenjenega zapisa v isti PR: odločitve, ki jih je nadomestil (iz najnovejše različice, ne iz lokalne
 // kopije), in tiste, na katere kaže, pa jih v tej mapi še ni (sicer bi PR padel na »neobstoječ ADR«).
+export const nadomestitev = (m) => JSON.stringify([m.stanje, m.nadomescena_z || []]);
+export function manjkajoce(vsi, doma, zacetne) {
+  const po = new Map(vsi.map((x) => [x.id, x])), ima = new Set(doma), out = [], vrsta = [...zacetne];
+  while (vrsta.length) { const x = vrsta.pop(); for (const k of ["nadomesca", "nadomescena_z", "izjema_od", "povezane"]) for (const c of x.meta[k] || []) if (po.has(c) && !ima.has(c)) { ima.add(c); out.push(po.get(c)); vrsta.push(po.get(c)); } }
+  return out;
+}
 function spremljevalci(koren, vsi, z) {
-  const prej = new Map(vsi.map((x) => [x.id, x])), doma = new Set(lokalne(koren).map((x) => x.id)), out = new Map();
+  const prej = new Map(vsi.map((x) => [x.id, x])), out = new Map();
   const po = prekrij([...vsi.filter((x) => x.id !== z.id), z]);
-  for (const x of po) if (x.id !== z.id && prej.get(x.id)?.meta.stanje !== x.meta.stanje) out.set(x.id, zapecati({ ...x.meta, spremenjeno: casPo(prej.get(x.id).meta.spremenjeno) }, x.telo));
-  const vrsta = [z, ...po.filter((x) => out.has(x.id))];
-  while (vrsta.length) { const x = vrsta.pop(); for (const k of ["nadomesca", "nadomescena_z", "izjema_od", "povezane"]) for (const c of x.meta[k] || []) { const t = po.find((y) => y.id === c); if (t && !doma.has(c)) { doma.add(c); if (!out.has(c)) out.set(c, t.besedilo); vrsta.push(t); } } }
+  for (const x of po) if (x.id !== z.id && nadomestitev(prej.get(x.id).meta) !== nadomestitev(x.meta)) out.set(x.id, zapecati({ ...x.meta, spremenjeno: casPo(prej.get(x.id).meta.spremenjeno) }, x.telo));
+  for (const t of manjkajoce(po, lokalne(koren).map((x) => x.id), [z, ...po.filter((x) => out.has(x.id))])) if (!out.has(t.id) && t.id !== z.id) out.set(t.id, zapecati(t.meta, t.telo));
   return [...out].map(([id, besedilo]) => ({ id, besedilo }));
 }
 
@@ -239,7 +245,8 @@ export function popravi(koren, id, sprememba, { izDatoteke = false } = {}) {
       if (!l || l.brezGlave || vSporu(l)) throw new Error(`NEVELJAVNO\n${id}: lokalne datoteke ni ali ima oznake spora (najprej prevzemi ${id})`);
       if (String(l.meta.spremenjeno) < String(z.meta.spremenjeno)) throw new Error(`NEVELJAVNO\n${id}: medtem je odločitev spremenila druga nit (${z.meta.spremenjeno}). Shrani svoj popravek drugam, zavrzi datoteko z git, poženi prevzemi ${id} in popravi znova`);
       osnova = { ...l, meta: { ...l.meta } };
-      for (const k of PODATKI) { const u = [...new Set([...(z.meta[k] || []), ...(l.meta[k] || [])])]; if (u.length) osnova.meta[k] = u; }
+      // Osnova je najnovejša (preverjeno zgoraj), zato veljajo seznami iz datoteke: tudi odstranjena napačna številka PR.
+      if (z.meta.nadomescena_z) osnova.meta.nadomescena_z = z.meta.nadomescena_z;
     }
     const meta = { ...osnova.meta, spremenjeno: casPo([z, osnova].map((x) => String(x.meta.spremenjeno)).sort().at(-1)) };
     for (const [k, v] of Object.entries(sprememba)) meta[k] = Array.isArray(v) ? [...new Set([...(meta[k] || []), ...v])] : v;
@@ -251,14 +258,14 @@ export function popravi(koren, id, sprememba, { izDatoteke = false } = {}) {
     const zdruzeno = prekrij(vsi.map((x) => (x.id === id ? nov : x)));
     const dejansko = zdruzeno.find((x) => x.id === id).meta;
     if (dejansko.stanje !== meta.stanje) napake.push(`${id} ne more biti ${meta.stanje}: nadomešča jo ${(dejansko.nadomescena_z || []).join(", ")}, ki velja. Najprej prekliči to`);
-    if (!napake.length) napake.push(...noveNapake(vsi, zdruzeno).filter((x) => !/manjka nadomescena_z/.test(x)));
+    if (!napake.length) napake.push(...noveNapake(vsi, zdruzeno));
     if (napake.length) throw new Error(`NEVELJAVNO\n${napake.join("\n")}`);
     const stare = spremljevalci(koren, vsi, nov);
     const ovire = rocnoOviro(doma, stare.map((x) => x.id));
     if (ovire.length) throw new Error(`NEVELJAVNO\n${ovire.join("\n")}`);
     const spremembe = new Map([[`${CAKAJO}/${id}.md`, besedilo]]);
-    // Preklic veljavne odločitve ne obudi tiste, ki jo je nadomestila: to stanje se zapiše izrecno (obudi jo samo nov vpis).
-    if (meta.stanje === "PREKLICANO" && ZAVEZUJE.includes(z.meta.stanje)) for (const s of meta.nadomesca || []) { const t = vsi.find((x) => x.id === s); if (t?.meta.stanje === "NADOMEŠČENO") spremembe.set(`${CAKAJO}/${s}.md`, zapecati(t.meta, t.telo)); }
+    // Preklic (zavrnitev, vrnitev v predlog) veljavne odločitve ne obudi tiste, ki jo je nadomestila: to stanje se zapiše izrecno (obudi jo samo nov vpis).
+    if (ZAVEZUJE.includes(z.meta.stanje) && ![...ZAVEZUJE, "NADOMEŠČENO"].includes(meta.stanje)) for (const s of meta.nadomesca || []) { const t = vsi.find((x) => x.id === s); if (t?.meta.stanje === "NADOMEŠČENO") spremembe.set(`${CAKAJO}/${s}.md`, zapecati(t.meta, t.telo)); }
     return { spremembe, rezultat: { id, besedilo, stare } };
   }, () => `Spomin: ${id} ${[...Object.keys(sprememba), izDatoteke && "besedilo"].filter(Boolean).join(", ")}`);
   if (izid.ok) for (const x of [izid.rezultat, ...izid.rezultat.stare]) zapisiLokalno(koren, x.id, x.besedilo);
@@ -285,7 +292,7 @@ export function prevzemiCakajoce(koren, idji = []) {
       const z = prekrij([m, c].filter(Boolean))[0];
       let besedilo = z.besedilo;
       const unija = (k) => [...new Set([...(m?.meta[k] || []), ...(c?.meta[k] || [])])];
-      if (m && c && !pokriva(m, c) && (m.meta.spremenjeno >= c.meta.spremenjeno || PODATKI.some((k) => unija(k).length > (z.meta[k] || []).length))) {
+      if (m && c && !pokriva(m, c) && m.meta.spremenjeno >= c.meta.spremenjeno) {
         for (const k of PODATKI) if (unija(k).length) z.meta[k] = unija(k);
         z.meta.spremenjeno = casPo([m, c].map((x) => String(x.meta.spremenjeno)).sort().at(-1), "");
         besedilo = zapecati(z.meta, z.telo);

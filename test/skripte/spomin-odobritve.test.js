@@ -4,8 +4,10 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { razcleni } from "../../scripts/spomin/format.mjs";
 import { napakeZapisa, napakeRegistra, prekrij, pokriva, jeDokaz, zapecati } from "../../scripts/spomin/odlocitve.mjs";
+import { glede } from "../../scripts/spomin/preveri.mjs";
 import { izvor, pripravi, pospravi, g, sp, klon, naZivi, ODL, adr } from "../pomocniki/spomin-repo.js";
 
 before(pripravi);
@@ -163,4 +165,49 @@ test("varovalke: umik iz čakalnice zahteva vsebino, ne samo številke in časa"
   assert.equal(pokriva(adr("ADR-000001", { izvedba: "OBJAVLJENO" }), a), false, "isti čas, druga vsebina");
   assert.equal(pokriva(adr("ADR-000001", novejsi), adr("ADR-000001", { pr: ["5"] })), false);
   assert.equal(pokriva(adr("ADR-000001", { pr: ["5", "6"], ...novejsi }), adr("ADR-000001", { pr: ["5"] })), true);
+});
+
+test("varovalke: odločitve z main v PR ne morejo izginiti ali se vrniti na starejšo različico", () => {
+  const [a, b, c] = ["osn1", "osn2", "osn3"].map(klon);
+  const x = idIz(sp(a, ODL("X na main")));
+  zdruzi(a, "x");
+  for (const k of [b, c]) g(k, "pull", "-q", "origin", "main");
+  sp(b, ["popravi", x, "--pr", "5"]); sp(b, ["ustvari"]); g(b, "checkout", "-qb", "veja"); g(b, "add", "."); g(b, "commit", "-qm", "b");
+  assert.equal(sp(c, ["popravi", x, "--stanje", "PREKLICANO", "--odobritev", "kartica »Prekliči«"]).koda, 0);
+  zdruzi(c, "preklic");
+  g(b, "fetch", "-q", "origin", "main");
+  assert.deepEqual(glede(b).napake, [], "zaostala veja ni napaka");
+  spawnSync("git", ["-c", "user.name=T", "-c", "user.email=t@t.invalid", "merge", "-q", "-s", "ours", "--no-edit", "origin/main"], { cwd: b });
+  assert.match(sp(b, ["preveri"]).izpis, new RegExp(`${x}\\.md: različica v tej veji ni novejša`));
+  assert.match(glede(b, "origin/main").napake.join(), /ni novejša/, "enako v GitHub Actions");
+  assert.equal(sp(b, ["prevzemi", x]).koda, 0);
+  assert.deepEqual(glede(b).napake, []);
+  fs.rmSync(path.join(b, `docs/wiki/odlocitve/${x}.md`));
+  assert.match(sp(b, ["preveri"]).izpis, /nikoli ne izbriše/);
+});
+
+test("varovalke: nadomestitev že nadomeščene, zavrnitev veljavne in odstranjen napačen PR so popolni", () => {
+  const a = klon("pop1"), b = klon("pop2");
+  const x = idIz(sp(a, ODL("Prva"))), y = idIz(sp(a, ODL("Druga", ["--nadomesca", x])));
+  const z = idIz(sp(a, ODL("Tretja", ["--nadomesca", x, "--nadomesca", y])));
+  const cisto = (k) => { sp(k, ["ustvari"]); assert.doesNotMatch(sp(k, ["preveri"]).izpis, /NAPAKA (?!docs\/wiki\/(Navodila|Odlocitve|samodejno|spomin)[^:]*: povezava)/); };
+  cisto(a);
+  assert.equal(sp(a, ["popravi", z, "--stanje", "ZAVRNJENO", "--odobritev", "kartica »Zavrni tretjo«"]).koda, 0);
+  assert.match(cakajoci(y), /stanje: NADOMEŠČENO/); assert.match(cakajoci(x), /stanje: NADOMEŠČENO/);
+  cisto(a);
+  const w = idIz(sp(a, ODL("Četrta", ["--nadomesca", x])));
+  cisto(a);
+  // Druga mapa dobi iz čakalnice tudi vse, na kar prevzeti zapis kaže.
+  const q = idIz(sp(a, ODL("Povezana")));
+  sp(a, ["popravi", x, "--povezane", q]);
+  assert.equal(sp(b, ["prevzemi", w]).koda, 0);
+  cisto(b);
+  assert.equal(sp(a, ["popravi", w, "--pr", "1750"]).koda, 0);
+  uredi(path.join(a, `docs/wiki/odlocitve/${w}.md`), (t) => t.replace("1750", "1705"));
+  assert.equal(sp(a, ["popravi", w, "--iz-datoteke"]).koda, 0);
+  assert.match(cakajoci(w), /1705/); assert.doesNotMatch(cakajoci(w), /1750/);
+  assert.equal(sp(a, ["popravi", w, "--stanje", "PREKLICANO", "--odobritev", "kartica »Ne četrte«"]).koda, 0);
+  assert.equal(sp(a, ["popravi", y, "--stanje", "VELJAVNO", "--odobritev", "kartica »Nazaj na drugo«"]).koda, 0);
+  assert.doesNotMatch(sp(a, ["isci", y]).izpis, new RegExp(`${y} \\[VELJAVNO[^\n]*\n\\s+nadomešča jo`));
+  cisto(a);
 });

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { TEME, STANJA, ZAVEZUJE, NEPREVERJENO, razdelki, datumSl, celica } from "./format.mjs";
-import { MAPA, lokalne, vse, zapecati } from "./odlocitve.mjs";
+import { nadomestitev, manjkajoce, MAPA, lokalne, vse, zapecati } from "./odlocitve.mjs";
 
 const GH = "https://github.com/jakobskerbis/Evklid";
 const SKILL = `${GH}/blob/main/.claude/skills/kako-odloca-j/SKILL.md`;
@@ -81,7 +81,7 @@ export function kronika(vsi) {
   for (const z of [...vsi].sort(padajoce)) {
     const m = String(z.meta.velja_od).slice(0, 7);
     if (m !== mesec) { mesec = m; const [l, n] = m.split("-"); out.push("", `## ${n ? `${MESECI[n - 1][0].toUpperCase()}${MESECI[n - 1].slice(1)} ${l}` : "Datum ni znan"}`, "", "| Datum | Odločitev | Stanje |", "|---|---|---|"); }
-    const zam = seznam(z, "nadomescena_z");
+    const zam = z.meta.stanje === "NADOMEŠČENO" ? seznam(z, "nadomescena_z") : [];
     out.push(`| ${datumSl(z.meta.velja_od)} | ${pov(z, od)} ${celica(z.meta.naslov)} | ${z.meta.stanje}${zam.length ? ` → ${zam.map((i) => povId(i, od)).join(", ")}` : ""} |`);
   }
   out.push("", "## Kako dodam odločitev", "", "`node scripts/spomin.mjs odlocitev \"<naslov>\" …` (vsa polja: ukaz brez argumentov). Osnutek lahko napišeš tudi v Obsidianu iz predloge", "[Odločitev](predloge/Odlocitev.md) v `wiki/zapiski/`; nit ga nato vnese v register.", "", "## Glej tudi", "", "- [Tvoja veljavna navodila](Navodila.md)", "- [Zavrnjene rešitve](spomin/ZAVRNJENE-RESITVE.md)", "- [Zgodovina](Zgodovina.md)");
@@ -144,12 +144,16 @@ export function uskladiNadomestitve(koren) {
   let n = 0;
   const izv = lokalne(koren);
   // Vir je najnovejša znana različica (main, živa veja, moja mapa), ne lokalna kopija: ta je lahko brez popravkov druge niti.
-  for (const z of vse(koren, { sveze: false }).odlocitve) {
+  const vsi = vse(koren, { sveze: false }).odlocitve, nove = [];
+  for (const z of vsi) {
     const prej = izv.find((x) => x.id === z.id);
-    if (!prej || prej.meta.stanje === z.meta.stanje || z.meta.stanje !== "NADOMEŠČENO" || prej.rocno || !(z.meta.nadomescena_z || []).some((x) => izv.some((y) => y.id === x))) continue;
+    if (!prej || nadomestitev(prej.meta) === nadomestitev(z.meta) || z.meta.stanje !== "NADOMEŠČENO" || prej.rocno || !(z.meta.nadomescena_z || []).some((x) => izv.some((y) => y.id === x))) continue;
     fs.writeFileSync(path.join(koren, MAPA, `${z.id}.md`), zapecati(z.meta, z.telo));
+    nove.push(z);
     n++;
   }
+  // Na kar nova različica kaže in še čaka na svoj PR, gre zraven.
+  for (const z of manjkajoce(vsi, izv.map((x) => x.id), nove)) fs.writeFileSync(path.join(koren, MAPA, `${z.id}.md`), zapecati(z.meta, z.telo));
   return n;
 }
 
@@ -162,7 +166,9 @@ export function ustvari(koren) {
   const izid = [];
   for (const [pot, b] of Object.entries(izracunaj(koren))) {
     const abs = path.join(koren, pot);
-    const enako = fs.existsSync(abs) && fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n") === b;
+    let prej = null;
+    try { prej = fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n"); } catch { /* strani še ni */ }
+    const enako = prej === b;
     if (!enako) { fs.mkdirSync(path.dirname(abs), { recursive: true }); fs.writeFileSync(abs, b); }
     izid.push({ pot, enako });
   }

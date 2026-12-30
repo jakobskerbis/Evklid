@@ -9,6 +9,7 @@ import { razcleni, sestavi, tajno } from "../../scripts/spomin/format.mjs";
 import { napakeZapisa, napakeRegistra, prekrij, lokalne } from "../../scripts/spomin/odlocitve.mjs";
 import { posodobi, zastarela } from "../../scripts/spomin/niti.mjs";
 import { strani, odprteNapake } from "../../scripts/spomin/zivo.mjs";
+import { glede } from "../../scripts/spomin/preveri.mjs";
 import { zastarele } from "../../scripts/spomin/dokumenti.mjs";
 import { KOREN, SKRIPT, tmp, izvor, pripravi, pospravi, g, okolje, sp, spHkrati, klon, naZivi, ODL, NIT, adr } from "../pomocniki/spomin-repo.js";
 
@@ -144,6 +145,9 @@ test("spomin: register odločitev v docs/wiki/odlocitve je veljaven in samodejne
   assert.ok(z.length >= 150, `odločitev je ${z.length}; stara odločitev se nikoli ne izbriše`);
   assert.deepEqual([...z.flatMap(napakeZapisa), ...napakeRegistra(z)], []);
   assert.deepEqual(zastarele(KOREN), [], "poženi node scripts/spomin.mjs ustvari");
+  const o = glede(KOREN);
+  assert.deepEqual(o.napake, []);
+  if (process.env.GITHUB_EVENT_NAME === "pull_request") assert.ok(o.znana, "testi.yml: checkout potrebuje fetch-depth: 2");
 });
 
 test("spomin: kljuke kažejo na obstoječ ukaz, izpis pred kompakcijo in po njej vodi k zapisu", () => {

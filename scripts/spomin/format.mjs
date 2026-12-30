@@ -103,7 +103,7 @@ export const casPo = (prej, zdaj = zdajUtc()) => (prej && String(prej) >= zdaj ?
 export const zdajUtc = (d = new Date()) => d.toISOString().slice(0, 16) + "Z";
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80).replace(/-$/, "");
 export const datumSl = (d) => { const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}. ${+m[2]}. ${m[1]}` : String(d || NEPREVERJENO); };
-export const celica = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+export const celica = (s) => String(s ?? "").replace(/[\\|]/g, "\\$&").replace(/\s+/g, " ").trim();
 
 // Repozitorij je javen: teh vzorcev ne sme biti v nobenem zapisu (ključi, žetoni, e-naslovi, telefonske številke).
 const TAJNO = [

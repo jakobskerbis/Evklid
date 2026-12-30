@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ZAVEZUJE, tajno } from "./format.mjs";
-import { lokalne, napakeZapisa, napakeRegistra } from "./odlocitve.mjs";
+import { spawnSync } from "node:child_process";
+import { MAPA, lokalne, izVeje, napakeZapisa, napakeRegistra } from "./odlocitve.mjs";
 import { zastarele, UKAZ } from "./dokumenti.mjs";
 
 const beri = (k, p) => { try { return fs.readFileSync(path.join(k, p), "utf8").replace(/\r\n/g, "\n"); } catch { return null; } };
@@ -50,9 +51,23 @@ export function slabeStevilke(koren) {
   return pravila.flatMap(([p, re, prava]) => { const m = (beri(koren, p) || "").match(re); return m && m[1] !== prava ? [`${p}: piše ${m[1]}, v kodi je ${prava}`] : []; });
 }
 
+// Nobena odločitev z main ne sme izginiti ali se vrniti na starejšo različico (npr. `git checkout --ours` pri sporu).
+// Osnova je v GitHub Actions prvi starš združitvenega commita, drugje skupni prednik z main (veja sme zaostajati za main).
+export function glede(koren, osnova) {
+  const git = (...a) => { const r = spawnSync("git", a, { cwd: koren, encoding: "utf8" }); return r.status === 0 ? r.stdout.trim() : null; };
+  const o = git("rev-parse", "--verify", "-q", `${osnova || (process.env.GITHUB_ACTIONS ? "HEAD^1" : git("merge-base", "HEAD", "refs/remotes/origin/main") || "ni")}^{commit}`);
+  if (!o) return { znana: false, napake: [] };
+  const tu = new Map(lokalne(koren).map((z) => [z.id, z]));
+  return { znana: true, napake: izVeje(koren, o, MAPA, "main").flatMap((m) => {
+    const z = tu.get(m.id), popravek = `(node scripts/spomin.mjs prevzemi ${m.id})`;
+    if (!z) return [`${m.pot}: odločitve z main v tej veji ni; stara odločitev se nikoli ne izbriše ${popravek}`];
+    return z.besedilo.trim() !== m.besedilo.trim() && String(z.meta.spremenjeno) <= String(m.meta.spremenjeno) ? [`${m.pot}: različica v tej veji ni novejša od tiste na main ${popravek}`] : [];
+  }) };
+}
+
 export async function preveri(koren) {
   const adr = lokalne(koren);
-  const napake = [...adr.flatMap(napakeZapisa), ...napakeRegistra(adr)];
+  const napake = [...adr.flatMap(napakeZapisa), ...napakeRegistra(adr), ...glede(koren).napake];
   for (const p of zastarele(koren)) napake.push(`${p} ni usklajen z registrom: poženi ${UKAZ}`);
   const wiki = datoteke(koren, "docs/wiki", /\.md$/);
   const rocne = wiki.filter((p) => !/^docs\/wiki\/samodejno\/(?!register)/.test(p));
