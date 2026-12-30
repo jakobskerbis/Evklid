@@ -1,6 +1,7 @@
 # Fotorealistični laboratorij: milna oziroma kisla pena in vata za poskus lab-hitrost (prizor_hitrost.py).
 # Pena je tisoč in več okroglih mehurčkov s tanko prozorno opno (opna odbija pri strani, spredaj se vidi skoznjo) v več
 # plasteh pred belim jedrom: tako nastanejo stene celic in odsevi kot pri pravi peni, ne kroglice.
+import bisect
 import math
 import random
 import bmesh
@@ -35,56 +36,14 @@ def opna(ime="pena-opna"):
     return m
 
 
-def mokra_mat(ime="pena-mokra"):
-    """Opna mehurčkov na površini mokre pene: na sredini oboka prozorna (skoznjo se vidi bela drobna pena), v žlebovih med mehurčki
-    (atribut »obok« 0 … 1) se nabere tekočina, zato je tam bela in gosta; ostri odsevi luči."""
-    m = bpy.data.materials.get(ime)
-    if m:
-        return m
-    m, nt, out = M._mat(ime)
-    n, l = nt.nodes.new, nt.links.new
-    be = n("ShaderNodeBsdfPrincipled")
-    M._nastavi(be, **{"Base Color": (0.98, 0.98, 0.97, 1), "Roughness": 0.4, "Subsurface Weight": 0.5, "Subsurface Scale": 0.001, "Subsurface Radius": (1, 1, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.12})
-    pr = n("ShaderNodeBsdfTransparent"); pr.inputs["Color"].default_value = (0.985, 0.99, 0.99, 1)
-    od = n("ShaderNodeBsdfGlossy"); M._nastavi(od, Roughness=0.05, Color=(1, 1, 1, 1))
-    fr = n("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.4
-    at = n("ShaderNodeAttribute"); at.attribute_name = "obok"
-    go = n("ShaderNodeMapRange"); go.interpolation_type = "SMOOTHSTEP"
-    for k, v in (("From Min", 0.35), ("From Max", 0.7), ("To Min", 0.0), ("To Max", PROZORNO)):
-        go.inputs[k].default_value = v
-    a, b = n("ShaderNodeMixShader"), n("ShaderNodeMixShader")
-    l(at.outputs["Fac"], go.inputs["Value"]); l(go.outputs[0], a.inputs[0]); l(be.outputs[0], a.inputs[1]); l(pr.outputs[0], a.inputs[2])
-    l(fr.outputs[0], b.inputs[0]); l(a.outputs[0], b.inputs[1]); l(od.outputs[0], b.inputs[2]); l(b.outputs[0], out.inputs["Surface"])
-    return m
-
-
-PROZORNO, GLOBINA = 0.8, 0.8  # prozornost sredine mehurčka in globina bele pene pod opno [mm]
-CELICA, OBOK, SIRINA = 2.6, 1.3, 0.8  # premer velikih mehurčkov na površini mokre pene in višina njihovega oboka [mm], polmer krogle (v deležu premera)
-
-
-def oboki(me):
-    """Površino mokre pene razgiba v oboke tesno zloženih mehurčkov (Voronojeve celice dveh velikosti) in zapiše višino oboka."""
-    N, at = mathutils.noise, me.attributes.new("obok", "FLOAT", "POINT")
-    lega = [(v.co / MM, v.normal.copy()) for v in me.vertices]
-    for v, (p, nr), a in zip(me.vertices, lega, at.data):
-        d = min(1.0, max(0.0, (N.noise(p * 0.09) + 0.02) / 0.12)); vis = []
-        q = p + N.noise_vector(p * 0.3) * 0.5
-        for c in (CELICA, 0.42 * CELICA):
-            f = N.voronoi(q / c)[0]; vis.append((math.sqrt(max(0.0, 1 - (f[0] / SIRINA) ** 2)), c / CELICA))
-        h = vis[0][0] * vis[0][1] * (1 - d) + vis[1][0] * vis[1][1] * d
-        a.value = vis[0][0] * (1 - d) + vis[1][0] * d
-        v.co += nr * ((h - 0.5) * OBOK + 2.6 * max(-0.35, N.noise(p * 0.075 + mathutils.Vector((4, 0, 9))))) * MM  # drugi člen: mehke izbokline debele pene
-    me.update()
-
-
-def jedro_mat(ime="pena-jedro", bela=0.80):
+def jedro_mat(ime="pena-jedro", bela=0.80, sij=0.0):
     """Drobna pena za velikimi mehurčki: bela, svetloba v njej sipa nekaj mm globoko."""
     m = bpy.data.materials.get(ime)
     if m:
         return m
     m, nt, out = M._mat(ime)
     p = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    M._nastavi(p, **{"Base Color": (bela, bela, bela - 0.01, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
+    M._nastavi(p, **{"Base Color": (bela, bela, bela - 0.01, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": sij})
     tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 900.0
     bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.7; bu.inputs["Distance"].default_value = 0.0004; bu.invert = True
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(vo.outputs["Distance"], bu.inputs["Height"])
@@ -154,7 +113,7 @@ def pena_v_bucki(rk, zmin, zmax, seme=5, globina=2.2):
 def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
     """Pena čez rob: gladka, mokra plast, ki se počasi spušča po steklu in razleze po skledi (ne grudasti curki).
     plasc(a) → debelina [mm] na ustju pri kotu a; jeziki: poti [(x, y, z, širina, debelina)]; luže [(x, y, z, rx, ry, višina)]; mm.
-    Telo je strjena in zglajena unija krogel, na njej so oboki mehurčkov (oboki)."""
+    Telo je strjena in zglajena unija krogel, njegovo površje pokrivajo posamezni tanki mehurčki (mehurcki_na)."""
     rnd = random.Random(seme); telesa = []; N = mathutils.noise.noise
     for k in range(150):                                             # venec, ki se je prevrnil čez ustje
         a = 2 * math.pi * k / 150; d, q = plasc(a)
@@ -178,17 +137,56 @@ def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
             v = h * (1 - q ** 4) ** 0.6 * (1 + 0.25 * N(mathutils.Vector((q * 2 * math.cos(a), q * 2 * math.sin(a), z))))
             q *= obris; r = max(0.8, 0.55 * v)
             telesa.append((x + rx * q * math.cos(a), y + ry * q * math.sin(a), z + max(0, v - r), r))
-    ob = M.predmet("prelito-pena", krogle_mreza("prelito-pena", telesa, mokra_mat()), None, zb, premik)
+    ob = M.predmet("prelito-pena", krogle_mreza("prelito-pena", telesa, opna()), None, zb, premik)
     re = ob.modifiers.new("r", "REMESH"); re.mode = "VOXEL"; re.voxel_size = 0.3 * MM
     gl = ob.modifiers.new("g", "SMOOTH"); gl.factor = 0.7; gl.iterations = 24
     bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    jedro = me.copy(); jedro.materials.clear(); jedro.materials.append(jedro_mat("pena-jedro-mokra", 0.9))
-    smer = [v.normal.copy() for v in jedro.vertices]
-    ob.modifiers.clear(); oboki(me); ob.data = me; M.gladko(me, 180); ob.visible_shadow = False
-    for v, u, d in zip(jedro.vertices, me.vertices, smer):           # bela drobna pena tik pod opno
-        v.co = u.co - d * (OBOK * me.attributes["obok"].data[v.index].value * 0.8 + GLOBINA * 0.4) * MM
-    jedro.update(); M.gladko(jedro, 180); M.predmet("prelito-jedro", jedro, None, zb, premik)
+    ob.modifiers.clear(); smer = [v.normal.copy() for v in me.vertices]
+    for v, d in zip(me.vertices, smer):                              # mehke izbokline debele pene
+        p = v.co / MM; v.co += d * 2.6 * max(-0.35, N(p * 0.075 + mathutils.Vector((4, 0, 9)))) * MM
+    me.update()
+    mreza = krogle_mreza("prelito-mehurcki", mehurcki_na(me, rnd), opna())
+    smer = [v.normal.copy() for v in me.vertices]
+    for v, d in zip(me.vertices, smer):                              # bela drobna pena za mehurčki
+        v.co -= d * JEDRO * MM
+    me.update(); me.materials.clear(); me.materials.append(jedro_mat("pena-jedro-mokra", 0.9, 0.10)); M.gladko(me, 180); ob.data = me
+    M.predmet("prelito-mehurcki", mreza, None, zb, premik).visible_shadow = False
+
+
+JEDRO, TESNO = 1.0, 0.74  # globina bele pene pod površino [mm]; najmanjša razdalja sosednjih mehurčkov v deležu vsote polmerov
+PRELITE = ((2.8, 1.8, 9.0), (1.8, 1.0, 16.0), (1.0, 0.6, 30.0), (0.6, 0.34, 50.0))  # polmer od–do [mm], poskusov na 10 mm² površine
+
+
+def mehurcki_na(me, rnd):
+    """Mehurčki, zloženi na površino mreže: od velikih k majhnim, tesno, malo potopljeni v peno. Vrne krogle [mm]."""
+    me.calc_loop_triangles(); tri = [(t.area / MM / MM, t.vertices[:], t.normal.copy()) for t in me.loop_triangles]
+    V, plasti, krogle = [v.co / MM for v in me.vertices], [], []     # plasti: mreža lastnih celic za vsak razred velikosti, da je iskanje sosed hitro
+    def prosto(p, r):
+        for c, m in plasti:
+            i, j, l = (int(math.floor(q / c)) for q in p); d = int(math.ceil((TESNO * (r + c / 1.6)) / c))
+            for a in range(i - d, i + d + 1):
+                for b in range(j - d, j + d + 1):
+                    for e in range(l - d, l + d + 1):
+                        for u, ru in m.get((a, b, e), ()):
+                            if (p - u).length_squared < (TESNO * (r + ru)) ** 2:
+                                return False
+        return True
+    vsota, tek = [], 0.0
+    for t in tri:
+        tek += t[0]; vsota.append(tek)
+    for rmax, rmin, n in PRELITE:
+        c, m = 1.6 * rmax, {}; plasti.append((c, m))
+        for x in (rnd.random() * tek for _ in range(int(n * tek / 10))):
+            _, t, nr = tri[min(len(tri) - 1, bisect.bisect_left(vsota, x))]; a, b = rnd.random(), rnd.random()
+            if a + b > 1:
+                a, b = 1 - a, 1 - b
+            p0, p1, p2 = (V[k] for k in t); r = rnd.uniform(rmin, rmax)
+            p = p0 + (p1 - p0) * a + (p2 - p0) * b - nr * (0.35 * r + 1.6 * rnd.random() ** 2)
+            if prosto(p, r):
+                m.setdefault(tuple(int(math.floor(q / c)) for q in p), []).append((p, r)); krogle.append((*p, r))
+    print('LAB-PENA površina', round(tek), "mm²", flush=True)
+    return krogle
 
 
 def vata_telo(zb, premik, rv, seme=4, vlaken=14000, mokra=False):
