@@ -21,7 +21,13 @@ Začnimo z najmanjšim zgledom. Sistem ima stanji z energijama $E_1 < E_2$, razm
 
 $$H = \begin{pmatrix}E_1 & w\\ w & E_2\end{pmatrix}$$
 
-Lastni vrednosti te matrike znamo izračunati natančno:
+Preden računamo, ugibajmo. V skici nastavi $\Delta$ in $w$, napovej premik zgornjega nivoja in vklopi motnjo. Začni pri $\Delta = 8$ in $w = 3$. Nato $w$ razpolovi: ali se razpolovi tudi premik? Potem postavi $\Delta = 0$. Bo premik zdaj večji ali manjši od $w$? Ob natančnem premiku skica pokaže približka: prvi red je prispevek, sorazmeren z $w$, drugi red z $w^2$. Od kod prideta, izpeljemo v naslednjih razdelkih.
+
+:::skica odriv-nivojev/odriv
+opis: Interaktivna skica. Dva nivoja z razmikom Δ povezuje matrični element w, energije so v meV. Učenec nastavi Δ od 0 do 8 in w od 0 do 4, povleče napovedani premik in vklopi motnjo. Pri Δ = 8 in w = 3 se nivoja odrineta za 1,00, drugi red da 1,13. Pri pol manjšem w je premik 0,27, torej malo več kot četrtina. Pri Δ = 6 in w = 4 je premik 2,00, drugi red da 2,67 in je za tretjino previsok. Pri enakih nivojih in w = 1,5 je premik natanko 1,50, drugi red pa bi delil z nič.
+:::
+
+Lastni vrednosti matrike $H$ znamo izračunati natančno:
 
 $$E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\frac{\Delta^2}{4} + w^2}$$
 

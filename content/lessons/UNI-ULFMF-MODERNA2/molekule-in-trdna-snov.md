@@ -174,6 +174,12 @@ $$E_j = E_a + 2\beta\cos\frac{j\pi}{N + 1}$$
 
 z $j = 1, \dots, N$.
 
+V skici dodajaj atome, od dveh do šestdeset. Najprej napovej: ali razpon med najnižjim in najvišjim nivojem raste brez meje? Poglej, kam gre, in poišči razlog v formuli za $E_j$. Drugi del skice, elektrone, prihrani za naslednji razdelek.
+
+:::skica atomi-v-verigo/pas
+opis: Interaktivna skica. Učenec dodaja atome verigi od 2 do 60 in napove razpon nivojev. Ta je 2,00 enote pri dveh atomih, 2,83 pri treh, 3,24 pri štirih in 3,995 pri šestdesetih; pod mejo 4 ostane vedno. Nato izbere enake ali izmenične povezave (1,3 in 0,7 enote) in število elektronov na atom ter napove, ali je dolga veriga kovina ali izolator. Pri enakih povezavah in enem elektronu na atom je do praznega nivoja pri 60 atomih 0,10 enote in razmik gre z dolžino proti nič, to je kovina. Pri izmeničnih povezavah ostane reža 1,2 enote, to je izolator.
+:::
+
 :::risba skica
 opis: Nivoji verige z 1, 2, 3, 4 in 8 atomi ter z zelo mnogo atomi. Dva atoma imata nivoja razmaknjena za 2 enoti, trije za 2,8, štirje za 3,2, osem za 3,8 enote med najnižjim in najvišjim. Pri zelo mnogo atomih je na sliki zapolnjen pas s širino 4 enote.
 območje: 0; -2,9 .. 7; 2,5
@@ -227,6 +233,10 @@ Električno polje elektronu lahko poveča hitrost le, če je tik nad njim prazno
 
 - **Kovina:** najvišji zasedeni pas je zaseden le delno, ali pa se zaseden pas prekriva s praznim. Tako je pri magneziju: elektrona na atom je dovolj, da bi zapolnila pas $3\mathrm s$, a se ta prekriva s pasom $3\mathrm p$.
 - **Polprevodnik in izolator:** pri absolutni ničli je najvišji zasedeni, **valenčni pas**, poln, naslednji, **prevodni pas**, prazen. Loči ju reža.
+
+Vrni se k skici in napolni nivoje. Veriga z enim elektronom na atom ima pas zaseden natanko do polovice. Je kovina ali izolator? Odgovori najprej za enake povezave, nato za izmenične. Kaj se spremeni pri $\frac{1}{2}$ elektrona na atom?
+
+Pri enakih povezavah je razmik do praznega nivoja pri dolgi verigi približno obratno sorazmeren z njeno dolžino in gre proti nič: v tem modelu je to kovina. Če sta povezavi izmenično $\beta_1$ in $\beta_2$, se pas razcepi na dva, med njima je reža $2\lvert\beta_1 - \beta_2\rvert$. En elektron na atom zapolni ravno spodnjega in veriga je izolator. Model zanemari odboj med elektroni in premike atomov; v pravi verigi lahko eno ali drugo odpre režo tudi pri na videz kovinski zasedenosti.
 
 | snov | $E_g$ (eV) | meja svetlobe |
 |---|---|---|
@@ -585,6 +595,7 @@ r | razdalja med jedroma v stanju molekule | | m
 E_{\mathrm f} | energija fotona | E_{\mathrm f} = hc\tilde\nu_0 | J
 E_a | energija elektrona na atomu | | J
 \beta | povezava sosednjih atomov | | J
+\beta_1, \beta_2 | povezavi v izmenični verigi | | J
 c | hitrost svetlobe | | m/s
 c_m, c_{m-1}, c_{m+1}, c_0, c_{N+1} | amplituda na atomu | | –
 E_j | nivo verige | E_j = E_a + 2\beta\cos\frac{j\pi}{N + 1} | J
