@@ -109,6 +109,7 @@ Claudovih omejitvah porabe.
 |---|---|---|
 | Za 3D, vsebino in preglede Opus 5.6; za običajno programiranje Sonnet 5.6 | 22. 12. 2026 | B15c |
 | Največ 2 pomočnika (agenta) naenkrat na nit | 29. 12. 2026 | B15d |
+| Lekcije za fiziko na UL FMF se po vseh pregledih in ob zelenem CI združijo brez kartice (samo lekcije, njihove skice in viri; vse drugo ostane na kartici) | 30. 12. 2026 | kartica |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37a |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |
 | Tedenski pregled izboljšav delovnega toka vsak ponedeljek, vsak predlog na kartici | 20. 12. 2026 | [Procesi](Procesi.md) |
