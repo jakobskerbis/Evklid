@@ -20,6 +20,7 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 | Datum | Odločitev | Vir |
 |---|---|---|
 | 30. 12. 2026 | Lekcije za fiziko na UL FMF koordinator B po vseh pregledih in ob zelenem CI združi brez kartice; po vsakem svežnju sporoči, kaj je novega | kartica, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
+| 30. 12. 2026 | Manj kartic: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI zelen) se združi brez kartice; kartica ostane za videz, vsebino, cene, plačila ter vse za ljudi in javnost. Vsak ukaz j dobijo vsi profili | kartica »Limit in manj kartic«, klepet projekta, [Navodila](Navodila.md) |
 | 29. 12. 2026 | Fakultetne lekcije: najprej vsa fizika na UL FMF (88 tem); vsaka fakultetna tema ima referenčni material v učbeniku | klepet koordinatorja B, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
 | 29. 12. 2026 | Vsaka nit ima naenkrat največ 2 pomočnika (agenta) | B15d, [Navodila](Navodila.md) |
 | 24. 12. 2026 | Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 študijskih programih; raven vsaj kot dosedanje, primeri iz stroke študentov, dokazi Lean in skice sproti; vsaka združitev na svoji kartici | klepet koordinatorja B, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
