@@ -1,6 +1,6 @@
 # Lekcije po učnih poteh
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
 Lekcij: **818** v 146 poteh. Oblika lekcije: [content/lessons/README.md](https://github.com/jakobskerbis/Evklid/blob/main/content/lessons/README.md); preverjanje: `node scripts/vsebina/check-lesson.js -q <datoteke>`. Lekcije pišeta in pregledujeta samo Opus ali Fable.
 

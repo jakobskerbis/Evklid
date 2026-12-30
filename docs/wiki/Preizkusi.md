@@ -67,7 +67,7 @@ Simulirani učenci se pogovarjajo z inštruktorjem, ocenjevalec oceni pogovor
   šteje za uspeh (večje ali manjše je boljše, cilj).
 - **Rezultat z dokazom.** Številke z n, posnetki zaslonov ali izpis ukaza. »Izgleda bolje« ni rezultat.
 - **Zapiši tudi neuspeh.** Kar ni delovalo, se ne poskusi znova brez novega razloga.
-- **Lastnik področja ostane.** Preizkus na kalkulatorju, Zvezku ali UI teče v dogovoru z lastniško nitjo ([Pravila](Pravila.md)).
+- **Lastnik področja ostane.** Preizkus na kalkulatorju, Zvezku ali UI teče v dogovoru z lastniško nitjo ([Koordinacija](../koordinacija.md) §3).
 
 ## Seznam preizkusov
 

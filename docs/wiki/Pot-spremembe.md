@@ -50,13 +50,10 @@ flowchart TD
    prejšnjo različico je en klik ([Posodobitve](../posodobitve.md)).
 8. **Preverjeno v živo.** Zelen CI ni dokaz za produkcijo; pri resnih napakah (P1) je potreben preizkus na evklid.app.
 
-## Ko je naloga res končana
-
-PR in commit z opisom, dokaz delovanja (meritev, posnetek, izpis ukaza), testi, pregledi, zapisane znane omejitve in
-stanje objave (združeno, objavljeno, preverjeno v živo). Vir: razdelek 8 [Koordinacije](../koordinacija.md).
+Kdaj je naloga res končana: [Koordinacija](../koordinacija.md) §8.
 
 ## Glej tudi
 
-- [Pravila razvoja](Pravila.md)
+- [Koordinacija](../koordinacija.md)
 - [Procesi](Procesi.md): večje stvari v več korakih
 - [Recepti](Recepti.md): ukazi za teste in stanje CI

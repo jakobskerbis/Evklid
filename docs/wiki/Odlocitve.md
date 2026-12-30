@@ -74,4 +74,3 @@ Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
 
 - [Tvoja veljavna navodila](Navodila.md)
 - [Zgodovina](Zgodovina.md)
-- [Pravila razvoja](Pravila.md)

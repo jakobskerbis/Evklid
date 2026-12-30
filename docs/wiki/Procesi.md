@@ -1,6 +1,6 @@
 ---
 razdelek: Kako delamo
-opis: Načrtovanje in izpeljava večjih stvari, knjižnica procesov, samodejna pomoč
+opis: Načrtovanje in izpeljava večjih stvari, kje je kateri postopek, samodejna pomoč
 aliases: [Procesi, Načrtovanje, Razvojni procesi]
 tags: [wiki/kako-delamo]
 ---
@@ -11,7 +11,7 @@ tags: [wiki/kako-delamo]
 > [!summary] Na kratko
 > - Večja stvar gre skozi faze: ideja → (preizkus) → načrt → **kartica** → izvedba → preverjanje → **kartica** →
 >   objava → zaključek.
-> - Spodaj so življenjski cikel, pravila načrtovanja, knjižnica procesov, ki jih že uporabljamo, in kar teče samo.
+> - Spodaj so življenjski cikel, pravila načrtovanja, kje je opisan kateri postopek in kar teče samo.
 
 ## Življenjski cikel
 
@@ -49,45 +49,18 @@ flowchart LR
   (čaka, v teku, pregled, združeno, preverjeno v živo).
 - **Odločitve j so zbrane**: kartica z največ 4 vprašanji, vsako s priporočilom.
 - **Načrt se ne prepisuje na skrivaj**: sprememba obsega je nova kartica.
-- Kje je trenutno stanje izvedbe: [Stanje](Stanje.md) (živi del koordinacije, PR, CI).
+- Kje je trenutno stanje izvedbe: [Domov](Domov.md) »Kje je živo stanje«.
 
-## Knjižnica procesov
+## Kje je opisan kateri postopek
 
-### Nova funkcija ali sprememba
-
-[Pot spremembe](Pot-spremembe.md): lastnik področja, veja, PR, CI, dva pregleda (majhen popravek enega), kartica,
-objava ponoči, preverjanje v živo.
-
-### Popravek napake
-
-Iz posnetka zaslona v projektu Evklid: spretnost [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) izpelje spodnje korake.
-
-1. Napaka dobi oznako v registru (AUDIT-…) in resnost P0–P3 ([Slovar](Slovar.md)).
-2. Najprej **regresijski test**, ki napako pokaže, nato popravek.
-3. PR z oznako v opisu, pregledi, kartica.
-4. P0 in P1: po objavi preizkus v živo na evklid.app; ugotovitev se zapre šele takrat.
-5. Nujen popravek: `[nujno]` na začetku naslova PR, objava takoj po zelenih testih ([Posodobitve](../posodobitve.md)).
-
-### Nova lekcija
-
-Pisec (Opus ali Fable) → pregledovalec → bralec »z očmi učenca«, vsaka lekcija trikrat. Navodila za vsako vlogo da
-`node scripts/vsebina/lesson-brief.js`, oblika in številski koraki se preverijo s
-`node scripts/vsebina/check-lesson.js`. Podrobno: [Token rules](../token-rules.md) §2–3b.
-
-### Sprememba poziva inštruktorja
-
-Meritev z zlatim naborom: trije zagoni pred spremembo in trije po njej, ista merila. Sprememba gre naprej samo, če ni
-slabša v nobenem merilu. Dva pregleda in kartica j. Podrobno: [Zlati nabor](../zlati-nabor.md),
-[Spremembe poziva](../spremembe-prompta.md).
-
-### Objava in vrnitev
-
-Objava ponoči med 3. in 5. uro, `[nujno]` takoj. Če nova različica ne dela prav: GitHub → Actions → Render → Run
-workflow s poljem »vrni_na« (SHA zadnje dobre različice). Podrobno: [Posodobitve](../posodobitve.md).
-
-### Preizkus pred odločitvijo
-
-[Preizkusi](Preizkusi.md): vprašanje, pristopi, merilo, način in cena; izid v seznam preizkusov; odločitev na kartici.
+| Postopek | Kje |
+|---|---|
+| nova funkcija ali sprememba | [Pot spremembe](Pot-spremembe.md) |
+| napaka s posnetka zaslona | spretnost [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) |
+| nova lekcija (pisec, pregledovalec, bralec) | [Token rules](../token-rules.md) §2–3b |
+| sprememba poziva inštruktorja | [Zlati nabor](../zlati-nabor.md), [Spremembe poziva](../spremembe-prompta.md) |
+| objava, nujen popravek, vrnitev na prejšnjo različico | [Posodobitve](../posodobitve.md) |
+| preizkus pred odločitvijo | [Preizkusi](Preizkusi.md) |
 
 ## Samodejna pomoč pri razvoju
 
@@ -112,4 +85,3 @@ Kar teče samo, brez j (tedenski pregled od 21. 12. 2026, nočni preizkus datumo
 - [Pot spremembe](Pot-spremembe.md)
 - [Preizkusi](Preizkusi.md)
 - [Predloga Načrt](predloge/Nacrt.md)
-- [Stanje](Stanje.md)

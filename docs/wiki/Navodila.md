@@ -11,6 +11,7 @@ tags: [wiki/zacetek]
 > [!summary] Na kratko
 > - Vse, kar je j naročil in **velja zdaj**, razvrščeno po temah, z datumom in virom.
 > - Zamenjana navodila so na dnu pod »Ne velja več«; pri vsakem piše, s čim so zamenjana.
+> - Ta stran je **edini seznam** veljavnih navodil: druge strani nanjo kažejo in je ne prepisujejo.
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 Velja novejše. Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v
@@ -41,9 +42,8 @@ Claudovih omejitvah porabe.
 | Napaka s posnetka: posnetek zaslona pomeni naročilo popravka do odprtega PR (ne velja za varnost, tuje področje, poziv, vsebino, denar in osebne podatke); vedno najprej ponovitev; preizkus na telefonu in računalniku; P0/P1 v živo in potrditev ChatGPT; napaka inštruktorja gre niti inštruktorja za zlati nabor | 21. 12. 2026 | [Napaka s posnetka](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/napaka-s-posnetka/SKILL.md) |
 | Kakovost in zanesljivost obstoječega pred novimi funkcijami | 26. 11. 2026 | B29 |
 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu | 1. 12. 2026 | B31 |
-| Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre; Lean je odmrznjen | 1. in 7. 12. 2026 | B30 |
-| Izjema od zamrznitve: laboratorij za dokončanje petih fotografskih kemijskih poskusov (pH, prevodnost, plamenska, CO₂, kovine) | 22. 12. 2026 | #994 |
-| Izjema od zamrznitve: obstoječi 3D modeli se izboljšujejo, začenši z najšibkejšimi; cilj je čim večja natančnost | 22. 12. 2026 | [3D](../3d.md) |
+| Zamrznjeno razen popravkov: mednarodni izpiti, zamrznjeni jeziki, aplikacija Expo, igre | 1. 12. 2026 | B30 |
+| Odmrznjeno: Lean; 3D svet (modeli, atlas, mikroskop), najprej najšibkejši modeli, cilj čim večja natančnost; laboratorij se nadaljuje. Vsaka združitev na tvoji kartici | 7., 22. in 24. 12. 2026 | B30, [3D](../3d.md), #994, #1669 |
 | Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega koraka | 1. 11. 2026 | B20 |
 | Inštruktor: največ 50 besed (izjemoma 150, skrajno 300, daljše le s »Podrobno razlago«); predlaga pot, izbere učenec; vedno sme dobiti neposreden odgovor | 26. in 27. 11. 2026 | B18 |
 | Besedila za stisko in nujno pomoč napišeš ali potrdiš ti | | B17 |
@@ -68,7 +68,7 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Objava samo ponoči med 3. in 5. uro; `[nujno]` takoj; hitra vrnitev na prejšnjo različico | 10. 12. 2026 | B10, [Posodobitve](../posodobitve.md) |
+| Objava samo ponoči med 3. in 5. uro, za vse niti obeh profilov; `[nujno]` takoj; hitra vrnitev na prejšnjo različico. | 10. 12. 2026, za vse potrjeno 29. 12. 2026 | B10, [Posodobitve](../posodobitve.md) |
 
 ## Denar in stroški
 
@@ -108,9 +108,10 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Za 3D, vsebino in preglede Opus 5.6; za običajno programiranje Sonnet 5.6 | 22. 12. 2026 | B15c |
+| Privzeto Sonnet 5.6; Opus 5.6 za 3D, lekcije in drugo vsebino, matematiko in preglede. Modeli, ki jih kliče aplikacija, se s tem ne spremenijo | 22. 12. 2026 | B15c |
+| Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 programih (piše jih samo koordinator B); raven vsaj kot sedanje, dokazi Lean in skice sproti, primeri iz stroke študentov | 24. 12. 2026 | [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
 | Največ 2 pomočnika (agenta) naenkrat na nit | 29. 12. 2026 | B15d |
-| ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37a |
+| ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37 |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |
 | Tedenski pregled izboljšav delovnega toka vsak ponedeljek, vsak predlog na kartici | 20. 12. 2026 | [Procesi](Procesi.md) |
 | Nočni preizkus z navideznimi datumi (teče od združitve #1576, pred 31. 12.) | 20. 12. 2026 | #1576 |
@@ -121,12 +122,14 @@ Claudovih omejitvah porabe.
 |---|---|
 | Nič se ne združi v main brez tvoje kartice (25. 11.); kalkulator samo na kartici (24. 11.); »izboljšave v kodi … sam odpraviš in združiš« samo v wikiju (22. 12.) | Manj kartic (30. 12. 2026) |
 | Nit sme navaden PR po enem pregledu in zelenem CI združiti sama (10. 11.) | B1: združitev samo na kartici (25. 11.) |
+| Izjema za koordinatorja B: objava takoj po zelenih testih (»Ignoriraj prepoved objav«, 10. 12.) | nočna objava velja za vse (29. 12.) |
 | Objava takoj po zelenih testih (24. 11.) | objava samo ponoči (od 10. 12.) |
 | Največ 2 agenta na nit (do 7. 12.) | B15a: največ en pomočnik naenkrat, več samo na tvojo prošnjo |
 | Največ en pomočnik naenkrat, več samo na tvojo prošnjo (7. 12.) | B15b: brez omejitve števila pomočnikov (21. 12.) |
-| Brez omejitve števila pomočnikov (21. 12.) | B15d: največ 2 pomočnika naenkrat na nit (29. 12.) |
+| Brez omejitve števila pomočnikov (21. 12.), pri fakultetnih lekcijah čim več (24. 12.) | B15d: največ 2 naenkrat na nit (29. 12.) |
+| 3D, atlas, mikroskop in laboratorij zamrznjeni (1. 12.) | odmrznjeni (22. in 24. 12.) |
 | Sonnet samo za mehansko delo (7. 12.) | B15c: Opus 5.6 za 3D, vsebino in preglede, Sonnet 5.6 za običajno programiranje (22. 12.) |
-| ChatGPT kot revizor (njegove najdbe so šle v register AUDIT) | B37a: ChatGPT je recenzent, ne avtor (8. 12.) |
+| ChatGPT kot revizor (njegove najdbe so šle v register AUDIT) | B37: ChatGPT je recenzent, ne avtor (8. 12.) |
 | Ena koordinacijska nit na profil prejme vse odločitve (25. 11.) | odločitve so v lastniških nitih, na njihovih karticah (od 1. 12., B33) |
 | Pilot s 4. letnikom (11. 11.) | B25: samo polnoletni kandidati za maturo (25. 11.) |
 | Sprememba poziva: en zagon meritve (21. 11.) | B16: trije zagoni prej in trije potem (1. 12.) |
@@ -141,6 +144,6 @@ odločitev pa doda v [Odločitve](Odlocitve.md).
 
 ## Glej tudi
 
-- [Pravila razvoja](Pravila.md): kako se navodila uporabljajo pri kodi in pregledih
+- [Koordinacija](../koordinacija.md): lastništvo datotek in kaj sme nit sama
 - [Odločitve](Odlocitve.md): kdaj je bilo kaj odločeno
 - [Pot spremembe](Pot-spremembe.md): kje v poti spremembe pride tvoja kartica
