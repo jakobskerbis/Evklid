@@ -242,8 +242,21 @@ async function odzivi() {
           window.dispatchEvent(new Event("beforeprint"));
           document.querySelector("#tb-alt-btn")?.click();
           document.querySelectorAll("#view-textbook details").forEach((d) => (d.open = true));
+          // Skrite korake pokaži že tu: sirina.js zloži formulo šele, ko je korak viden. Meritev takoj po odkritju je
+          // javila lažne »sirina« za formule, ki jih učenec vidi zložene.
+          document.querySelectorAll("#view-textbook .tb-step[hidden]").forEach((e) => (e.hidden = false));
         });
-        await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 40)))));
+        // Počakaj, da se postavitev umiri (širine formul trikrat zapored enake, največ 1,5 s).
+        await p.evaluate(async () => {
+          const stanje = () => [...document.querySelectorAll("#view-textbook .katex")].map((e) => Math.round(e.getBoundingClientRect().width)).join();
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          for (let i = 0, enako = 0, prej = ""; i < 25 && enako < 3; i++) {
+            await new Promise((r) => setTimeout(r, 60));
+            const zdaj = stanje();
+            enako = zdaj === prej ? enako + 1 : 0;
+            prej = zdaj;
+          }
+        });
         const found = await p.evaluate(`(() => { ${zaman}; return (${measure})(); })()`);
         // Odzivi samo na telefonu: tam je prostora najmanj, na računalniku pa lekcija s 3D modelom ob vsakem kliku
         // izriše novo sliko (brez grafične kartice več sekund).

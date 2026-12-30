@@ -1,0 +1,36 @@
+{
+  "topicItems": {
+    "UNI-ULFS-PDEKOMPL/parcialne-diferencialne-enacbe": [
+      {
+        "title": "The 1-D Heat Equation (18.303)",
+        "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/heateqni/",
+        "source": "MIT OpenCourseWare",
+        "author": "Matthew Hancock",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava difuzijske (toplotne) enačbe, brezdimenzijska oblika, separacija spremenljivk in Fourierove vrste za različne robne pogoje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The 1-D Wave Equation (18.303)",
+        "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/waveeqni/",
+        "source": "MIT OpenCourseWare",
+        "author": "Matthew Hancock",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Valovna enačba za struno: separacija spremenljivk, lastna nihanja, energija ter rešitev z valovoma v obe smeri in karakteristikami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problems for The 1-D Heat Equation (18.303)",
+        "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probhei/",
+        "source": "MIT OpenCourseWare",
+        "author": "Matthew Hancock",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge iz enorazsežne toplotne enačbe; rešitve so objavljene na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

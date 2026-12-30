@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Enakomerna konvergenca
+  - $\sup|f_n - f| \to 0$
+  - en $N$ za vse $x$
+  - limita zveznih je zvezna
+- Weierstrassov kriterij
+  - $|u_n(x)| \le M_n$, $\sum M_n < \infty$
+  - zgled: $\sum \frac{\cos nx}{n^2}$
+- Konvergenčni polmer
+  - $R = \lim\left|\frac{c_n}{c_{n+1}}\right|$
+  - krajišči preveri posebej
+- Členoma računamo
+  - znotraj intervala odvajaj in integriraj
+  - polmer ostane enak
+- Fourierovi koeficienti
+  - $b_n = \frac2T\int_0^T f\sin n\omega_0 t\,dt$
+  - izvirajo iz ortogonalnosti
+  - soda funkcija ima $b_n = 0$
+- Dirichletov izrek
+  - odsekoma gladka funkcija
+  - v skoku sredina skoka
+- Gladkost in harmoniki
+  - skok $\frac1n$, oglišče $\frac{1}{n^2}$
+  - Gibbsov vrh približno $9\,\%$ skoka
+- Parsevalova enakost
+  - $\frac2T\int_0^T f^2\,dt = \frac{a_0^2}{2} + \sum(a_n^2 + b_n^2)$

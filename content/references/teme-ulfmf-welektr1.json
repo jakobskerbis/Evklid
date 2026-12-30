@@ -1,0 +1,236 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-WELEKTR1/diode": [
+      {
+        "title": "Semiconductor Devices: Diodes (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/17_diodes1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Karakteristika diode, delovna točka ter polvalni in polnovalni (mostični) usmernik z grafi in zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Diode Circuits: Zener Diodes (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/18_diodes2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Delovanje v prebojnem področju, Zenerjeva dioda kot stabilizator napetosti in druga vezja z diodami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Semiconductor Devices (University Physics Volume 3)",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/9-7-semiconductor-devices",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Spoj p-n, prevodna in zaporna smer ter kratek opis tranzistorja s fizikalne strani.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 8 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw8/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga z vezji z diodami in Zenerjevo diodo ter eno nalogo s tranzistorjem; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WELEKTR1/linearna-vezja": [
+      {
+        "title": "Rešeni zgledi: električni tok",
+        "url": "https://users.fmf.uni-lj.si/seliger/zgledi/10_tok.pdf",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovenski rešeni zgledi iz vezij z upori in kondenzatorji, rešeni s Kirchhoffovima zakonoma.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Linear Circuits Analysis: Superposition, Thevenin/Norton Equivalent Circuits (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/linear_crct_ana/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Superpozicija ter Theveninovo in Nortonovo nadomestno vezje z izračunanimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Transient Analysis of First Order RC and RL Circuits (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/transient1_rl_rc/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prehodni pojavi v vezjih RC in RL: diferencialna enačba, začetni pogoji in časovna konstanta.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 3 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw3/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga: zančna in vozliščna metoda, superpozicija ter Theveninovo nadomestno vezje; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WELEKTR1/izmenicni-tok": [
+      {
+        "title": "Lastna indukcija, tuljava, nihajni krog (Elektrika, od str. 60)",
+        "url": "https://users.fmf.uni-lj.si/seliger/elektrika.pdf#page=60",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: tuljava, nihajni krog, impedanca zaporedne in vzporedne vezave ter resonanca.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Sinusoidal Steady State Response: Phasors and Impedance (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/sss_phsor_impdce/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Kazalci in impedanca v vezjih z izmeničnim tokom; imaginarna enota je j namesto i, kot je navada v elektroniki.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Frequency Response: Passive Filters (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/12_filters/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prenosna funkcija in mejna frekvenca pasivnih filtrov; imaginarna enota je j.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Alternating-Current Circuits (8.02T, 12. poglavje)",
+        "url": "https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/resources/cha12ac_circuits/",
+        "source": "MIT OpenCourseWare",
+        "author": "Peter Dourmashkin, John Belcher in drugi",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zaporedno in vzporedno vezje RLC s kazalci, resonanca in moč; rešene in dodatne naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WELEKTR1/tranzistorji": [
+      {
+        "title": "Bipolar Junction Transistors (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/19_bjt_1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Zgradba in delovna območja bipolarnega tranzistorja npn in pnp ter osnovna vezja.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Bipolar Junction Transistor Circuits: Biasing (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/20_bjt_2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Nastavitev delovne točke, delovna premica in ojačevalnik s skupnim emitorjem z modelom za majhne signale.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "MOSFET Amplifier Large Signal Analysis (6.002, 9. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l9/",
+        "source": "MIT OpenCourseWare",
+        "author": "Anant Agarwal",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Ojačevalnik s poljskim tranzistorjem MOSFET: prenosna karakteristika in dovoljeno območje vhodne napetosti.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 9 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw9/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga: delovna točka in ojačenje tranzistorskega ojačevalnika za majhne signale; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WELEKTR1/idealni-operacijski-ojacevalnik": [
+      {
+        "title": "Operational Amplifiers (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/22_op_amps1/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Idealni operacijski ojačevalnik, invertirajoča in neinvertirajoča vezava ter vhodna in izhodna upornost.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "The Operational Amplifier Abstraction (6.002, 19. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l19/",
+        "source": "MIT OpenCourseWare",
+        "author": "Anant Agarwal",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o modelu operacijskega ojačevalnika in o tem, zakaj negativna povratna vezava določi ojačenje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 10 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw10/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga z vezji z idealnim ojačevalnikom: potenciali vhodov, ojačenje, vhodna upornost in prenosna funkcija visokoprepustnega filtra; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-WELEKTR1/uporaba-operacijskih-ojacevalnikov": [
+      {
+        "title": "Operational Amplifier Circuits (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/23_op_amps2/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Vezja z operacijskim ojačevalnikom: seštevalnik, integrator, diferenciator in aktivni filtri z izpeljavami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Operational Amplifier Circuits (6.002, 20. predavanje)",
+        "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/6002_l20/",
+        "source": "MIT OpenCourseWare",
+        "author": "Anant Agarwal",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Prosojnice o odštevalniku, integratorju in diferenciatorju z izpeljavo pogojev za dobro delovanje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Homework 10 (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/hw10/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Domača naloga z vezji z idealnim ojačevalnikom: potenciali vhodov, ojačenje, vhodna upornost in prenosna funkcija visokoprepustnega filtra; brez rešitev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

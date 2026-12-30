@@ -10,7 +10,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Mehanika, nihanje, valovanje in zvok: kinematika, Newtonovi zakoni, energija, vrtenje, gravitacija, tekočine; z zgledi in nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -20,7 +20,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Termodinamika, elektrika in magnetizem: Gaussov zakon, vezja, indukcija, Maxwellove enačbe, elektromagnetno valovanje; z nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -30,7 +30,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Optika in moderna fizika: interferenca, uklon, posebna relativnost, kvantna mehanika, atomi, trdna snov, jedrska fizika, delci.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -60,7 +60,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Uvodna fizika brez zahtevnejše analize, z veliko primeri iz biologije in medicine: mehanika, toplota, elektrika, optika, jedrska fizika.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Paul Peter Urone, Roger Hinrichs"
         },
         {
@@ -94,7 +94,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Mehanika, nihanje, valovanje in zvok: kinematika, Newtonovi zakoni, energija, vrtenje, gravitacija, tekočine; z zgledi in nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -187,7 +187,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Mehanika, nihanje, valovanje in zvok: kinematika, Newtonovi zakoni, energija, vrtenje, gravitacija, tekočine; z zgledi in nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -241,7 +241,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Termodinamika, elektrika in magnetizem: Gaussov zakon, vezja, indukcija, Maxwellove enačbe, elektromagnetno valovanje; z nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -261,7 +261,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Uvodna fizika brez zahtevnejše analize, z veliko primeri iz biologije in medicine: mehanika, toplota, elektrika, optika, jedrska fizika.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Paul Peter Urone, Roger Hinrichs"
         },
         {
@@ -304,7 +304,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Termodinamika, elektrika in magnetizem: Gaussov zakon, vezja, indukcija, Maxwellove enačbe, elektromagnetno valovanje; z nalogami.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -377,7 +377,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Optika in moderna fizika: interferenca, uklon, posebna relativnost, kvantna mehanika, atomi, trdna snov, jedrska fizika, delci.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -459,7 +459,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Optika in moderna fizika: interferenca, uklon, posebna relativnost, kvantna mehanika, atomi, trdna snov, jedrska fizika, delci.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -625,7 +625,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Lagrangeova in Hamiltonova mehanika, variacijski principi, togo telo in kanonične transformacije; razlaga korak za korakom.",
-          "license": "CC BY 3.0",
+          "license": "prost dostop",
           "author": "Michael Fowler"
         },
         {
@@ -635,7 +635,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Učbenik analitične mehanike: Lagrangeov in Hamiltonov formalizem, variacijski principi in uporaba v fiziki.",
-          "license": "CC BY 2.5",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Douglas Cline"
         },
         {
@@ -835,7 +835,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Statistična mehanika: ansambli, entropija, idealni plini, kvantni plini, fazni prehodi; z nalogami.",
-          "license": "CC BY-SA 4.0",
+          "license": "CC BY-SA",
           "author": "Daniel Styer"
         },
         {
@@ -898,7 +898,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Optika in moderna fizika: interferenca, uklon, posebna relativnost, kvantna mehanika, atomi, trdna snov, jedrska fizika, delci.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Samuel J. Ling, Jeff Sanny, William Moebs"
         },
         {
@@ -941,7 +941,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Uvod v uporabno jedrsko fiziko: jedrska zgradba, radioaktivni razpadi, jedrske reakcije in uporaba.",
-          "license": "CC BY-SA 2.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Paola Cappellaro"
         },
         {
@@ -1092,7 +1092,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Celovit uvod v astronomijo: osončje, zvezde, galaksije in kozmologija, z vprašanji in slikami za samostojno učenje.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Andrew Fraknoi, David Morrison, Sidney C. Wolff"
         },
         {
@@ -1121,7 +1121,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Uvod v kozmologijo: širjenje vesolja, mikrovalovno ozadje, temna snov in temna energija.",
-          "license": "javna domena",
+          "license": "prost dostop",
           "author": "Lloyd Knox"
         },
         {
@@ -1313,7 +1313,7 @@
           "lang": "en",
           "type": "ucbenik",
           "desc": "Uvodna fizika brez zahtevnejše analize, z veliko primeri iz biologije in medicine: mehanika, toplota, elektrika, optika, jedrska fizika.",
-          "license": "CC BY 4.0",
+          "license": "CC BY-NC-SA 4.0",
           "author": "Paul Peter Urone, Roger Hinrichs"
         },
         {
@@ -1365,7 +1365,7 @@
           "type": "ucbenik",
           "desc": "Uvod v akustiko: zvočni valovi, hrup, sluh, zvočna izolacija in prostorska akustika.",
           "license": "CC BY 4.0",
-          "author": "Patrick Abbot"
+          "author": "David Abbott"
         },
         {
           "title": "Sound - An Interactive eBook (Forinash and Christian)",
@@ -3167,7 +3167,7 @@
           "type": "ucbenik",
           "desc": "Uvod v akustiko: zvočni valovi, hrup, sluh, zvočna izolacija in prostorska akustika.",
           "license": "CC BY 4.0",
-          "author": "Patrick Abbot"
+          "author": "David Abbott"
         }
       ]
     },

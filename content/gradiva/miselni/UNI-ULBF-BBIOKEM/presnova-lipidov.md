@@ -1,0 +1,27 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Vstop v mitohondrij
+  - aktivacija na CoA stane $2$ ATP
+  - karnitinski čolniček, kontrola pri CPT1
+- β-oksidacija
+  - oksidacija (FAD), voda, oksidacija ($\mathrm{NAD^+}$), tioliza
+  - krog: $4$ ATP in en acetil-CoA
+- Bilanca ATP
+  - $N_\text{ATP} = 7n - 6$, palmitat $106$
+  - napaka: krogov je $\frac{n}{2} - 1$, ne $\frac{n}{2}$
+- Posebne verige
+  - dvojna vez na lihem ogljiku: $-1{,}5$ ATP
+  - na sodem ogljiku: $-2{,}5$ ATP (NADPH)
+  - liha veriga: propionil-CoA, lahko tudi glukoza
+- Ketonska telesa
+  - nastanejo v jetrih iz odvečnega acetil-CoA
+  - 3-hidroksibutirat da $21{,}5$ ATP
+  - jetra nimajo tioforaze, zato jih izvažajo
+- Sinteza
+  - citosol, malonil-CoA, NADPH; acetil izvozi citrat
+  - palmitat: $8$ acetil-CoA, $7$ ATP, $14$ NADPH
+- Stikalo malonil-CoA
+  - gradi maščobo in zavira CPT1
+  - inzulin vklopi ACC, glukagon jo izklopi
