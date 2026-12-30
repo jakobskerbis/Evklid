@@ -268,8 +268,9 @@ density 50 % (0,5 g Mg = 575 mm³). How much is left comes from the model's mass
 grains m / (ρ π d³/6) (at least one while any metal is left), powder heap scaled by (V/Vref)^⅓ about its centre. For
 ribbons and grains an »id« layer (lossless, Raw) stores the position along the ribbon (0 … 0,9) or the grain index; an SVG
 filter turns it into a mask »value ≤ 0,9 · f«, so the ribbon is shortened from its far end and grains vanish one by one,
-exactly as refracted in the render. Bubbles: the engine's bubble layer (`mehurcki`, count from `mehurcki()`), from the
-apparent extent of the metal (horizontal refraction in the liquid-filled vessel, 2D Snell in `videz_x`) to the surface;
+exactly as refracted in the render. Bubbles: `foto-mehurcki.js` in the engine's bubble layer (count from `mehurcki()`), from the
+apparent extent of the metal (horizontal refraction in the liquid-filled vessel, 2D Snell in `videz_x`), with granules from
+the centres of the visible grains (`izvoriZrnc`, the same grains in both views), to the surface;
 foam (`pena`) and overflow (`prelito`) are drawn by the app over the liquid, foam between the level and the height of
 V + foam in the true flask profile. Readings (stopwatch, syringe, thermometer, balance) stay the engine's LCDs.
 Simplifications: the Mg ribbon stays on the bottom (in reality bubbles lift it to the surface in 1 mol/L HCl); ribbons

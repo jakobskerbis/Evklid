@@ -1,5 +1,5 @@
 // Mehurčki na fotografskem prikazu (foto-hitrost.js, foto-kovine.js): obris kot na fotografiji in curki s koščkov.
-// Ocena: mehurčki so široki približno 0,3–1,5 mm in drobnih je največ. Nastajajo na istih mestih površine (jamice, robovi),
+// Ocena: mehurčki so v povečavi široki približno 0,3–1,5 mm, na glavni sliki zaradi vidnosti do 2 mm, in drobnih je največ. Nastajajo na istih mestih površine (jamice, robovi),
 // zato se dvigajo v nizih. Hitrost, širino pasu in število da klicatelj (število iz modela: stopnja mehurčenja 0–4).
 import { s } from "./kit.js";
 
@@ -31,21 +31,22 @@ export function okvirMehurckov(P, rob, ...okno) {
 const V_NIZU = 3; // mehurčkov v skupini: skupina je en premikajoč se element, zato gost curek ne upočasni telefona
 // Nizi mehurčkov: n mehurčkov od y0 navzgor do y1 v pasu širine w okoli x. r = [najmanjši, največji] polmer, v = hitrost v
 // enotah risbe na sekundo; visina: izvori so tudi do toliko pod y0 (površina traku);
-// razprseno: mehurčki nastajajo po vsej višini (prah v kislini), ne le na dnu.
-export function mehurcki(c, { x, w, y0, y1, n, r, v, key = 0, visina = 0, razprseno = false }) {
+// izvori: natančna mesta x (zrnca), sicer so mesta razporejena po pasu; razprseno: mehurčki nastajajo po vsej višini (prah v kislini), ne le na dnu.
+export function mehurcki(c, { x, w, y0, y1, n, r, v, key = 0, visina = 0, razprseno = false, izvori = null }) {
   const d = y1 - y0;
   if (n <= 0 || d > -2) return;
-  c._sig?.push([x, w, y0, y1, n, ...r, v, key].map((q) => Math.round(q * 2)).join());
+  c._sig?.push([x, w, y0, y1, n, ...r, v, key, visina, +razprseno, ...(izvori || [])].map((q) => Math.round(q * 2)).join());
   const fill = `url(#${c._uid}-mehur)`, u = (i, k) => (((i + 1) * k + key * 0.137) % 1 + 1) % 1, f = (q) => q.toFixed(2);
-  const skupin = Math.ceil(n / V_NIZU), mest = razprseno ? skupin : Math.max(1, Math.round(skupin / 3));
+  const skupin = Math.ceil(n / V_NIZU), mest = razprseno ? skupin : Math.min(izvori?.length || Infinity, Math.max(1, Math.round(skupin / 3)));
+  const DVIG = 0.09, del = 1 - DVIG * (V_NIZU - 1); // naslednji v nizu začne višje, zato je pot krajša: nihče ne gre čez y1
   for (let i = 0; i < skupin; i++) {
-    const m = i % mest, xm = x + (u(m, 0.6180339) - 0.5) * w, T = (Math.abs(d) / v) * (0.85 + 0.3 * u(i, 0.7548777));
+    const m = i % mest, xm = izvori ? izvori[m] : x + (u(m, 0.6180339) - 0.5) * w, T = ((del * Math.abs(d)) / v) * (0.85 + 0.3 * u(i, 0.7548777));
     const dol = razprseno ? d * 0.6 * u(i, 0.5698403) ** 2 : visina * u(m, 0.5698403), pot = d - dol, F = u(i, 0.8191725);
-    const g = s("g", { class: "lab-ek-bub", style: `--d:${f(pot)}px;--dx:${f((u(i, 0.29) - 0.5) * Math.min(4, 0.12 * w + 1))}px;--f:${f(F)};animation-duration:${f(T)}s;animation-delay:${faza(T, F * T)}s` }, c);
+    const g = s("g", { class: "lab-ek-bub", style: `--d:${f(del * pot)}px;--dx:${f((u(i, 0.29) - 0.5) * Math.min(4, 0.12 * w + 1))}px;--f:${f(F)};animation-duration:${f(T)}s;animation-delay:${faza(T, F * T)}s` }, c);
     for (let j = 0; j < V_NIZU && i * V_NIZU + j < n; j++) {
       // drobnih je največ (kvadrat naključnega števila); v nizu so nad prvim, nikoli pod izvorom
       const q = u(i * V_NIZU + j, 0.4142135), rr = r[0] + q * q * (r[1] - r[0]);
-      s("circle", { cx: f(xm + (u(i * 7 + j, 0.7320508) - 0.5) * (razprseno ? 0.2 * w : 3 * r[1])), cy: f(y0 + dol + pot * 0.09 * j), r: f(rr), fill }, g);
+      s("circle", { cx: f(xm + (u(i * 7 + j, 0.7320508) - 0.5) * (razprseno ? 0.2 * w : (izvori ? 2 : 3) * r[1])), cy: f(y0 + dol + pot * DVIG * j), r: f(rr), fill }, g);
     }
   }
 }

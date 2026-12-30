@@ -55,7 +55,7 @@ def main():
             ena = [i for i in samo if (i in meta["sloji"]) != (i in stara["sloji"])]
             if ena:
                 raise SystemExit(f"{poskus}: {', '.join(ena)}: sloja ni v obeh meta.json, potreben je izris celega prizora")
-            if max(2, meta.get("merilo", 2)) < max(stara["gostote"]):
+            if any(i in meta["sloji"] for i in samo) and max(2, meta.get("merilo", 2)) < max(stara["gostote"]):
                 raise SystemExit(f"{poskus}: izris v merilu {meta.get('merilo', 2)} nima dovolj točk za gostoto {max(stara['gostote'])}x, ki jo imajo drugi sloji")
             for ime in [s for s in samo if s in meta["sloji"]]:
                 nov, prej = meta["sloji"][ime], stara["sloji"][ime]
