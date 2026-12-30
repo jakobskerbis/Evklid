@@ -6,7 +6,7 @@ import { chromium, opts, TELEFON, streznik, racunZame, stran } from "../pomocnik
 
 test.after(() => chromium?.close());
 
-test("telefon 360 × 640 in 390 × 664: gumb za test predznanja je ob odprtju lekcije ves viden in nad krogi", opts, async () => {
+test("telefon 360 × 640, 390 × 664 in 360 × 740: gumb za test predznanja in oznake so ob odprtju lekcije vidni nad krogi", opts, async () => {
   const srv = streznik();
   try {
     const racun = await racunZame(srv, "predznanje@test.si");
@@ -15,7 +15,7 @@ test("telefon 360 × 640 in 390 × 664: gumb za test predznanja je ob odprtju le
     await p.waitForSelector("#xp-card [data-danes-topic]", { state: "attached" });
     await p.evaluate(() => window.evklid.openLesson("MAT-SS-1/linearna-funkcija"));
     await p.waitForSelector("#tb-pretest");
-    for (const [width, height] of [[360, 640], [390, 664]]) {
+    for (const [width, height] of [[360, 640], [390, 664], [360, 740]]) {
       await p.setViewportSize({ width, height });
       const m = await p.evaluate(async () => {
         await document.fonts.ready;
@@ -24,12 +24,19 @@ test("telefon 360 × 640 in 390 × 664: gumb za test predznanja je ob odprtju le
         const gumb = document.querySelector("#tb-pretest");
         const g = gumb.getBoundingClientRect();
         const tocke = [[g.left + 8, g.top + 8], [g.right - 8, g.top + 8], [g.left + 8, g.bottom - 8], [g.right - 8, g.bottom - 8]];
+        const krogi = document.querySelector("#view-textbook > .tb-stepper").getBoundingClientRect();
+        const pod = [...document.querySelectorAll("#view-textbook .tb-main :is(button, a[href], summary)")].filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.height && b.checkVisibility() && r.bottom > krogi.top && r.top < krogi.bottom;
+        });
         return {
+          pod: pod.map((b) => b.id || b.textContent.trim().slice(0, 30)),
           dno: g.bottom,
-          krogi: document.querySelector("#view-textbook > .tb-stepper").getBoundingClientRect().top,
+          krogi: krogi.top,
           zadet: tocke.every(([x, y]) => gumb.contains(document.elementFromPoint(x, y))),
         };
       });
+      assert.deepEqual(m.pod, [], `${width} × ${height}: pod krogi`);
       // 40 px rezerve: WebKit in daljši prevodi besedilo prelomijo drugače kot Chromium.
       assert.ok(m.dno + 40 <= m.krogi, `${width} × ${height}: gumb do ${m.dno}, krogi od ${m.krogi}`);
       assert.ok(m.zadet, `${width} × ${height}: gumb je prekrit`);
