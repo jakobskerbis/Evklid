@@ -14,7 +14,7 @@ tags: [wiki/zgodovina]
 > - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 09:30 UTC, odtis virov `26a88a76f2`.
+> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 ## Datum ni znan

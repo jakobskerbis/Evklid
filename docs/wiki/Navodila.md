@@ -15,7 +15,7 @@ tags: [wiki/zacetek]
 > - Oznake **B…** kažejo na podrobnosti v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) (§b).
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 09:30 UTC, odtis virov `26a88a76f2`.
+> Vir: 163 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 16:53 UTC, odtis virov `8b83777b88`.
 > Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
 Kronika vseh odločitev je v [Odločitvah](Odlocitve.md), neznane besede (PR, CI, zlati nabor …) so v [Slovarju](Slovar.md). Repozitorij je
@@ -112,7 +112,7 @@ javen, zato tu ni navodil o osebnih stvareh, zneskih porabe in Claudovih omejitv
 | Navodilo | Velja od | Odločitev |
 |---|---|---|
 | Nova ikona na ploščici (.ic) potrebuje 3D sliko (docs/oblikovanje.md »Globina«); kartice in gumbi brez lastnih senc. | 30. 12. 2026 | [ADR-000163](odlocitve/ADR-000163.md) |
-| Sedanji videz in sedanja navigacija ostaneta *Razlaga koordinatorja (ne beseda j):* zavrnjenih predlogov (»Elementi«, pet mest) niti ne predlagajo znova brez prošnje j | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
+| Sedanja navigacija ostane; videz sloga Čist je »Globina« (ADR-000163) *Razlaga koordinatorja (ne beseda j):* zavrnjenih predlogov (»Elementi«, pet mest) niti ne predlagajo znova brez prošnje j | 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) |
 | Ležeč iPad in večji zasloni na dotik imajo postavitev računalnika | 10. 12. 2026 | [ADR-000113](odlocitve/ADR-000113.md) |
 | Kalkulator kaže ničle periodičnih funkcij s π (ne v stopinjah), označi radiane, računa z enotami in ima iskanje po formulah in orodjih, urejenih po predmetih | 28. 11. 2026 | [ADR-000082](odlocitve/ADR-000082.md) |
 | Vsak klik odpre takoj, razen kjer to ni mogoče | 15. 11. 2026 | [ADR-000040](odlocitve/ADR-000040.md), [B32](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md) |
