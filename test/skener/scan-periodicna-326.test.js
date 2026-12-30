@@ -106,7 +106,7 @@ test("AUDIT-326: periodični zapis v nalogi", async () => {
 test("AUDIT-326 ostanek: lokalni reševalnik skenerja zapisa z oklepajem ne reši sam (3x=0.(6) ni x = 0)", async () => {
   const { solve } = await import("../../public/scan/resi.js");
   // perioda ali zmnožek s piko: odloči strežnik, ki preveri obe branji; lokalno nikoli »Preverjeno«
-  for (const t of ["3x=0.(6)", "3x=0.1(6)", "0.(3)+0.(6)", "x=2.(3)", "1.5(2)", "3x = 0.( 6 )"]) assert.equal(solve(t, {}).ok, false, t);
+  for (const t of ["3x=0.(6)", "3x=0.1(6)", "0.(3)+0.(6)", "x=2.(3)", "1.5(2)", "3x = 0.( 6 )", "3x=0,1(6)", "2x=1,5(3)", "x+y=0,1(6); x-y=0", "P=0.5(6)(4)"]) assert.equal(solve(t, {}).ok, false, t);
   // nedvoumni zapisi ostanejo kot prej
   for (const [t, tex] of [["3x=0*(6)", "x = 0"], ["2*(3)", "6"], ["3x=0.6", "x = \\frac{1}{5}"], ["2(3)", "6"]]) {
     const r = solve(t, {});
