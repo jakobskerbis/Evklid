@@ -69,7 +69,7 @@ export async function preveri(koren) {
   }
   try {
     const { vseStrani } = await import("../wiki.mjs");
-    const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}\)/, "");
+    const brezDatuma = (t) => t.replace(/\(\d{4}-\d{2}-\d{2}(, izhodiščni commit \w+)?\)/, "");
     for (const [ime, b] of Object.entries(vseStrani("2000-01-01"))) if (brezDatuma(beri(koren, `docs/wiki/samodejno/${ime}`) || "") !== brezDatuma(b)) sumi.push(`docs/wiki/samodejno/${ime} je zastarel: node scripts/wiki.mjs`);
   } catch (e) { sumi.push(`samodejnih seznamov ni mogoče primerjati: ${e.message}`); }
   return { odlocitev: adr.length, napake: [...new Set(napake)], sumi: [...new Set(sumi)] };

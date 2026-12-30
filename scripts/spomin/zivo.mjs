@@ -13,6 +13,7 @@ const seznam = (t) => (t ? t.split(/\n(?=- )/).map((v) => v.replace(/^- /, "").r
 
 // GitHub REST: v delovnem toku z žetonom, v niti z `gh`. Brez dostopa vrne null (pregled to pove, ne ugiba).
 export async function gh(pot) {
+  if (process.env.SPOMIN_BREZ_OMREZJA) return null;
   const zeton = process.env.GITHUB_TOKEN;
   try {
     if (zeton && process.env.GITHUB_ACTIONS) {
@@ -44,7 +45,7 @@ async function podatkiGithuba(odlocitve, niti) {
   const zdruzeni = new Map();
   for (const n of [...iskani].slice(0, 60)) { const p = await gh(`pulls/${n}`); if (p) zdruzeni.set(n, p.merged_at ? `združen ${datumSl(p.merged_at)}` : p.state === "closed" ? "zaprt brez združitve" : p.state); }
   let objavljeno = null;
-  try { const r = await fetch("https://evklid.app/healthz/stanje", { signal: AbortSignal.timeout(15000) }); if (r.ok) objavljeno = String((await r.json()).razlicica || "").slice(0, 12) || null; } catch { /* iz sej ni dosegljivo */ }
+  if (!process.env.SPOMIN_BREZ_OMREZJA) try { const r = await fetch("https://evklid.app/healthz/stanje", { signal: AbortSignal.timeout(15000) }); if (r.ok) objavljeno = String((await r.json()).razlicica || "").slice(0, 12) || null; } catch { /* iz sej ni dosegljivo */ }
   return { pri, zdruzeni, objavljeno };
 }
 
@@ -78,7 +79,10 @@ export function strani({ niti, main, cakajo, register, github, mainCommit, prejs
     `- **Naročilo:** ${kratko(z.razdelki.get("Naročilo"), 260) || "NEPREVERJENO"}`, `- **Naslednji korak:** ${kratko(z.razdelki.get("Naslednji korak"), 400) || "**manjka**"}`,
     `- **Veja:** \`${z.meta.veja || "?"}\` na \`${z.meta.commit || "?"}\`${[].concat(z.meta.pr || []).length ? `; **PR:** ${[].concat(z.meta.pr).map((n) => { const s = String(n).replace("#", ""); const st = github.zdruzeni.get(s) || (github.pri?.some((p) => String(p.number) === s) ? "odprt" : ""); return `[#${s}](${GH}/pull/${s})${st ? ` (${st})` : ""}`; }).join(", ")}` : ""}`,
     ...(z.razdelki.get("Neizvedeno in znane napake") ? [`- **Neizvedeno in znane napake:** ${kratko(z.razdelki.get("Neizvedeno in znane napake"), 400)}`] : []), "",
-  ])];
+  ]),
+    "## Odprti PR", "", "Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.", "",
+    ...(github.pri ? github.pri.map((p) => `- [#${p.number}](${GH}/pull/${p.number})${p.draft ? " (osnutek)" : ""} ${kratko(p.title, 140)} · veja \`${celica(p.head?.ref)}\``) : ["Ni jih bilo mogoče prebrati."]),
+  ];
   S["BLOKADE.md"] = [...glava("Blokade", "Kaj ustavlja delo in napake P0/P1, ki ustavijo pilot."), "## Niti", "", ...(blokade.length ? blokade.map(([z, t]) => `- ${nit(z)}: ${t}`) : ["Nobena nit ni zapisala blokade."]), "", "## Odprte napake P0 in P1", "", ...(p01 ? (p01.length ? p01.map((x) => `- **${x.id}** (${x.p}, ${x.stanje}): ${kratko(x.kaj, 200)}`) : ["Ni jih."]) : ["Registra ni bilo mogoče prebrati."]), "", `Vir: [register](${GH}/blob/review/chatgpt-audit/docs/revizija/register.md).`];
   S["ODPRTE-ODLOCITVE.md"] = [...glava("Odprte odločitve", "Kaj čaka na j: kartice iz zapisov niti in predlogi v registru."), "## Iz delovnih zapisov", "", ...(caka.length ? caka.map(([z, t]) => `- ${nit(z)}: ${t}`) : ["Nobena nit ni zapisala, da čaka j."]), "", "## Predlogi v registru (niso odobreni)", "", ...(predlogi.length ? predlogi.map((z) => `- ${adr(z.id)} ${z.meta.naslov} (${z.meta.stanje}, lastnik ${z.meta.lastnik})`) : ["Ni jih."])];
 

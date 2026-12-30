@@ -55,7 +55,7 @@ export function beriMapo(koren, r, mapa, ujema = /\.md$/) {
 const pocakaj = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
 // izracunaj(ref) vrne { spremembe: Map(pot → besedilo | null = izbriši), rezultat }. Kliče se znova ob vsakem poskusu.
-export function zapisiNaVejo(koren, izracunaj, sporocilo, { veja = VEJA, poskusov = 8 } = {}) {
+export function zapisiNaVejo(koren, izracunaj, sporocilo, { veja = VEJA, poskusov = Number(process.env.SPOMIN_POSKUSOV) || 8 } = {}) {
   let zadnja = "";
   for (let i = 0; i < poskusov; i++) {
     if (i) pocakaj(Math.min(4000, 150 * 2 ** i) * (0.5 + Math.random()));

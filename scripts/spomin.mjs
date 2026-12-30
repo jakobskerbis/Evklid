@@ -44,6 +44,13 @@ const potrdi = (izid, kaj) => izpisi(`TRAJNO SHRANJENO: ${kaj} (${VEJA} ${izid.c
 
 const vrsticaAdr = (z) => `- ${z.id} [${z.meta.stanje}; ${z.meta.izvedba}] ${z.meta.navodilo || z.meta.naslov} (velja od ${datumSl(z.meta.velja_od)}, potrdil ${z.meta.potrdil}${z.izvor === "čaka na PR" ? ", še ni na main" : ""})${z.meta.razlaga ? `\n    razlaga koordinatorja, ne beseda j: ${z.meta.razlaga}` : ""}${(z.meta.nadomescena_z || []).length ? `\n    nadomešča jo ${z.meta.nadomescena_z.join(", ")}` : ""}`;
 
+// Po vsakem zapisu osveži žive preglede. Zapis sam je takrat že shranjen, zato neuspeh ni napaka (popravi ga naslednji zagon).
+async function preglede() {
+  try { const { osvezi } = await import("./spomin/zivo.mjs"); const i = await osvezi(KOREN); if (!i.ok) throw new Error(i.napaka); }
+  catch (e) { izpisi(`Opomba: živi pregledi niso osveženi (${e.message.split("\n")[0]}); naredi jih naslednji zapis ali samodejni tok.`); }
+}
+
+const NAJVEC_IZPIS = 40;
 const PREKRIVANJE_MIN = 15; // zapis, narejen tik pred branjem in poslan tik po njem, se pokaže še enkrat namesto nikoli
 
 const UKAZI = {
@@ -63,7 +70,7 @@ const UKAZI = {
       if (podobni.length) izpisi("Podobni zapisi (je tvoja nit naslednica?):", ...podobni.map((x) => `- ${x.meta.nit} (${x.meta.stanje}): ${x.pot}`));
     }
     const nove = odlocitve.filter((x) => (od ? x.meta.spremenjeno > od : x.izvor === "čaka na PR"));
-    izpisi("", od ? `=== ODLOČITVE, SPREMENJENE OD TVOJEGA ZADNJEGA BRANJA (${od}): ${nove.length} ===` : `=== ODLOČITVE, KI ŠE NISO NA MAIN: ${nove.length} (vse veljavne: docs/wiki/Navodila.md) ===`, ...nove.map(vrsticaAdr));
+    izpisi("", od ? `=== ODLOČITVE, SPREMENJENE OD TVOJEGA ZADNJEGA BRANJA (${od}): ${nove.length} ===` : `=== ODLOČITVE, KI ŠE NISO NA MAIN: ${nove.length} (vse veljavne: docs/wiki/Navodila.md) ===`, ...(nove.length > NAJVEC_IZPIS ? [`Preveč za izpis (selitev ali dolga odsotnost): preberi docs/wiki/Navodila.md v celoti. Zadnjih ${NAJVEC_IZPIS}:`] : []), ...[...nove].sort((a, b) => b.meta.spremenjeno.localeCompare(a.meta.spremenjeno) || b.id.localeCompare(a.id)).slice(0, NAJVEC_IZPIS).map(vrsticaAdr));
     const stanje = obstajaRef(KOREN, ref(VEJA)) ? [beri(KOREN, ref(VEJA), "docs/wiki/spomin/BLOKADE.md"), beri(KOREN, ref(VEJA), "docs/wiki/spomin/ODPRTE-ODLOCITVE.md")] : [];
     for (const s of stanje.filter(Boolean)) izpisi("", s.replace(/^> .*\n/gm, "").trim().slice(0, 3500));
     const g = niti.stanjeGita(KOREN);
@@ -86,6 +93,7 @@ const UKAZI = {
     for (const n of i.rezultat.neujeto) izpisi(`OPOZORILO: --reseno »${n}« ne ustreza nobeni odprti vrstici.`);
     const g = niti.stanjeGita(KOREN);
     if (g.spremenjene.length) izpisi(`Pozor: ${g.spremenjene.length} datotek ni v commitu. Zapisana so samo njihova imena, vsebina ne.`);
+    await preglede();
   },
 
   async odlocitev(args) {
@@ -106,6 +114,7 @@ const UKAZI = {
     if (!i.ok) neuspeh(i);
     potrdi(i, `${i.rezultat.id} »${meta.naslov}«`);
     await UKAZI.ustvari();
+    await preglede();
     izpisi(`Vidna je vsem nitim. V svoj naslednji PR dodaj ${adr.MAPA}/${i.rezultat.id}.md in osvežene strani wikija.`);
   },
 
@@ -121,6 +130,7 @@ const UKAZI = {
     if (!i.ok) neuspeh(i);
     potrdi(i, positionals[0]);
     await UKAZI.ustvari();
+    await preglede();
   },
 
   async spremembe(args) {

@@ -1,6 +1,6 @@
 # Vsi dokumenti v docs/
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-29). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 33fe8f82dc). Ne urejaj ročno: znova poženi skript. Nazaj na [Domov](../Domov.md).
 
 Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, išči v njih.
 
@@ -62,7 +62,7 @@ Vseh dokumentov: **89**. Velikih dokumentov (`predmetniki-*`) ne beri v celoti, 
 | [urnik](../../urnik.md) | **Urnik učenca** – Učenec (Jaz → Urnik, na računalniku zavihek »Urnik«) vpiše svoje ure v tednu in datume testov, kolokvijev, izpitov, ustnih spraševanj in oddaj. Urnik je … |
 | [vabilo-email](../../vabilo-email.md) | **E-pošta: vabilo v pilot (gimnazijci)** – Pošlje j sam, vsakemu posebej. Pred pošiljanjem zamenjaj KODA (koda te osebe iz EVKLIDVABILA, server/accounts/vabila.js), [IME] in [KONTAKT] (npr. e-naslov … |
 | [varnost-podatkov](../../varnost-podatkov.md) | **Varnost podatkov učencev** – Kratek pregled za j in za prihodnje niti. Upravljavec podatkov je j (polnoleten), Evklid pa obdeluje podatke učencev, med njimi mladoletnih (GDPR, ZVOP-2). Ob … |
-| [zemljevid-kode](../../zemljevid-kode.md) | **Zemljevid kode** – Samodejno ustvarjeno z node scripts/zemljevid-kode.mjs (2026-11-19). Ne urejaj ročno: popravi uvodni komentar datoteke in znova poženi skripto. Opis je prva … |
+| [zemljevid-kode](../../zemljevid-kode.md) | **Zemljevid kode** – Samodejno ustvarjeno z node scripts/zemljevid-kode.mjs (2026-12-30). Ne urejaj ročno: popravi uvodni komentar datoteke in znova poženi skripto. Opis je prva … |
 | [zlati-nabor](../../zlati-nabor.md) | **Zlati nabor inštruktorja (P1-10)** – j, 25. 11. 2026 (»tri najvišje prioritete«, predlog P1-10): en nabor z znanimi odgovori, s katerim se izmeri vsaka sprememba poziva ali izbire modela, pred in … |
 | [zmogljivost](../../zmogljivost.md) | **Zmogljivost: koliko sočasnih učencev zdrži paket starter** – Točka D6 (sklop D, master brief j 13. 11. 2026). Meritev 14. 11. 2026. |
 

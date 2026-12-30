@@ -1,6 +1,6 @@
 ---
 razdelek: Zgodovina
-opis: Kronika večjih odločitev j o razvoju
+opis: Kronika vseh odločitev j o razvoju, najnovejše zgoraj
 aliases: [Odločitve, Kronika odločitev]
 tags: [wiki/zgodovina]
 ---
@@ -9,68 +9,191 @@ tags: [wiki/zgodovina]
 [Domov](Domov.md) › Zgodovina
 
 > [!summary] Na kratko
-> - Kronika večjih odločitev j o razvoju, **od najnovejše**. Vsaka ima datum in vir; podrobnosti so v viru.
-> - Kar od tega velja zdaj kot stalno navodilo, je zbrano v [Tvojih veljavnih navodilih](Navodila.md).
+> - Kronika **150** odločitev, **od najnovejše**. Klik na številko odpre razlog, možnosti, ki niso bile izbrane, dokaz odobritve in PR.
+> - VELJAVNO: **124**, NADOMEŠČENO: **21**, ZAVRNJENO: **4**, POSKUSNO: **1**. Veljavnih s potrditvijo NEPREVERJENO: **3** (manjše je boljše, cilj 0).
+> - Samo to, kar velja zdaj: [Tvoja veljavna navodila](Navodila.md). Po področjih in s stanjem izvedbe: [Register](samodejno/register-odlocitev.md).
 
-Oznake **B…** so pravila v [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md).
-Nova odločitev: predloga [Odločitev](predloge/Odlocitev.md).
+> [!info] Samodejna stran, ne urejaj je ročno
+> Vir: 150 zapisov v `docs/wiki/odlocitve/`, zadnja sprememba zapisa 2026-12-30 05:40 UTC, odtis virov `8463a9aa0b`.
+> Skript `scripts/spomin/dokumenti.mjs`; znova: `node scripts/spomin.mjs ustvari`.
 
-## Kronika
+## Datum ni znan
 
-| Datum | Odločitev | Vir |
+| Datum | Odločitev | Stanje |
 |---|---|---|
-| 30. 12. 2026 | Manj kartic: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI zelen) se združi brez kartice; kartica ostane za videz, vsebino, cene, plačila ter vse za ljudi in javnost. Vsak ukaz j dobijo vsi profili | kartica »Limit in manj kartic«, klepet projekta, [Navodila](Navodila.md) |
-| 29. 12. 2026 | Vsaka nit ima naenkrat največ 2 pomočnika (agenta) | B15d, [Navodila](Navodila.md) |
-| 24. 12. 2026 | Fakultetne lekcije: najprej 237 tem, ki so v vsaj 5 študijskih programih; raven vsaj kot dosedanje, primeri iz stroke študentov, dokazi Lean in skice sproti; vsaka združitev na svoji kartici | klepet koordinatorja B, [navodila za pomočnike](../fakultetne-lekcije-navodila.md) |
-| 23. 12. 2026 | Oko in možgane v 3D zgraditi na novo namesto nadaljnjih popravkov starih mrež (dva kroga popravkov nista dvignila ocene); združitev na svoji kartici | kartica, [3D](../3d.md) »Current eye«, »Current brain« |
-| 23. 12. 2026 | Popravi vse napake preverjanja iz najdb ChatGPT 23. 12. (skener in inštruktor, AUDIT-283–290 in 303): decimalke v nalogi so točna števila, definicijsko območje se bere pred okrajšanjem, sistem z neskončno rešitvami mora pokriti vse veje, divergentni integral »ne obstaja«/∞, znak ≠. Poziv inštruktorja ostane enak, plačanih meritev ni; združitev na svoji kartici | `docs/revizija/najdbe-539-2026-12-23.md` (veja `review/chatgpt-audit`), `test/skener/scan-najdbe-539.test.js` |
-| 23. 12. 2026 | Soglasje ob ustvarjanju profila ostane slovensko in tako se shrani; v drugih živih jezikih je pod njim prevod za razumevanje | kartica, UX-117 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
-| 23. 12. 2026 | Privzeta hitrost izpisa inštruktorja: srednja šola in faks »Srednje«, osnovna šola »Počasi«; lastna izbira v Nastavitvah ostane | kartica, UX-122 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
-| 23. 12. 2026 | Po registraciji z vabilom v pilot korak »Potrdi e-naslov, nato te čaka preizkus znanja«; do potrditve kartica na Učni poti. Ni zid: »Pozneje« pelje naprej | kartica, UX-137 v [Načrtu UX/UI](../NACRT-UX-UI.md) |
-| 23. 12. 2026 | Lekcije z več ilustracijami in interaktivnimi skicami: najprej Nihanje in Lipidi, vsaka združitev na svoji kartici. Slepa primerjava različic pred tem: j je v krogu z ilustracijami trikrat izbral različico A | nova oblika `:::skica`, [README lekcij](../../content/lessons/README.md) »Skice« |
-| 22. 12. 2026 | Matematično jedro povezano s klepetom: druga kontrola ob SymPy v osrednji sodbi (`sodba-cas.js`) in sodba besedilnih nalog; vklop ob združitvi na svoji kartici. Lean se nadaljuje za vse dele Evklida, kjer je smiselno (najprej lekcije matematike, nato fakulteta, fizika, kemija) | [Lean](../lean.md) |
-| 22. 12. 2026 | Laboratorij odmrznjen za koraka 1 in 2 načrta boljših modelov: organi v 15 lekcij in dokončanje petih fotografskih kemijskih poskusov; vsaka združitev na svoji kartici | #994, [Laboratorij](../laboratorij.md) |
-| 22. 12. 2026 | Dovoljenje, da Claude izboljšave v kodi, ki jih najde sam, popravi in združi; po izbiri j zapisano samo v wikiju, skupna pravila niti ostanejo nespremenjena, združitev ostane na kartici | klepet projekta in kartica, [Navodila](Navodila.md) |
-| 22. 12. 2026 | Niti uporabljajo Opus 5.6 ali Sonnet 5.6: Opus za 3D, vsebino in preglede, Sonnet za običajno programiranje | B15c, [Navodila](Navodila.md) |
-| 22. 12. 2026 | 3D svet odmrznjen za dvig kakovosti obstoječih modelov: proste roke, cilj čim večja natančnost, najprej najšibkejši modeli (nefron, mitoza, mejoza, nato naslednjih pet) | [3D](../3d.md) »Nefron, mitoza, mejoza« |
-| 21. 12. 2026 | Odpravljena omejitev števila pomočnikov (agentov) v niti | B15b, [Navodila](Navodila.md) |
-| 21. 12. 2026 | Preverjanje matematike ima povsod samo štiri stopnje: Preverjeno, Delno preverjeno, Ni preverjeno, Napačno (prej 10 različnih imen v treh sistemih) | #1582, [Preverjanje](../preverjanje.md) |
-| 21. 12. 2026 | Napaka s posnetka: posnetek zaslona → ponovitev, register, regresijski test, popravek, PR, kartica s posnetkom pred in po (spretnost `napaka-s-posnetka`) | [Procesi](Procesi.md) |
-| 20. 12. 2026 | Nočni preizkus z navideznimi datumi (testi brez brskalnika) (konec februarja, silvestrovo, novo leto, premik ure) | #1576, [Procesi](Procesi.md) |
-| 20. 12. 2026 | Tedenski pregled izboljšav delovnega toka (ponedeljek zjutraj), vsak predlog na kartici | [Procesi](Procesi.md) |
-| 20. 12. 2026 | Wiki za razvoj v Obsidianu in na iPadu; orodje za stanje CI | #1573 |
-| 10. 12. 2026 | Ležeč iPad in večji zasloni na dotik dobijo postavitev kot računalnik | #1483 |
-| 9. 12. 2026 | Repozitorij razdeljen v mape po področjih; nova datoteka kode največ 1500 vrstic, velike ne smejo rasti | CLAUDE.md, `test/skripte/velikost-datotek.test.js` |
-| 8. 12. 2026 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod pregleda. Matematično jedro (`lean/`) prevzamejo naše niti (zvestoba in povezava z aplikacijo ter Lean) | B34, B37a |
-| 7. 12. 2026 | Lean odmrznjen | B30 |
-| 1. 12. 2026 | Pospešitve brez spremembe vedenja ne potrebujejo kartice (B1a); kartica ostane za vse drugo | [Koordinacija](../koordinacija.md) §4 |
-| 1. 12. 2026 | Koordinacijska plošča: lastniške niti, živi del na veji `review/chatgpt-audit` | [Koordinacija](../koordinacija.md) |
-| 1. 12. 2026 | Ena nit za UI/UX | CLAUDE.md |
-| 1. 12. 2026 | Zamrznjeno razen popravkov: mednarodni izpiti, 26 jezikov, aplikacija Expo, 3D, atlas, mikroskop, laboratorij, igre | B30 |
-| 1. 12. 2026 | Prednost: inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na vseh napravah | B31 |
-| 26. 11. 2026 | Od 10. 12. objava samo ponoči med 3. in 5. uro, `[nujno]` takoj, vrnitev z enim klikom | [Posodobitve](../posodobitve.md), B10 |
-| 26. 11. 2026 | Pilot se ne začne, dokler je odprta napaka P0 ali P1 | B27, [Pilot](../pilot-pripravljenost.md) |
-| 25. 11. 2026 | Zaprt pilot samo s polnoletnimi kandidati za maturo | B25 |
-| 25. 11. 2026 | Enoten sistem matematičnega preverjanja (statusi, SymPy, Lean) | [Preverjanje](../preverjanje.md), [Lean](../lean.md) |
-| 24. 11. 2026 | Ena nit za kalkulator; od 25. 11. združitev kalkulatorja samo na kartici j | CLAUDE.md |
-| 24. 11. 2026 | Prevodi samo v 6 živih jezikih | CLAUDE.md |
-| 19. 11. 2026 | PR z novim modulom pove, kaj nadomesti; mesečni zemljevid kode | [Pregled](../pregled.md), B12 |
-| 6. 11. 2026 | CI ob vsakem PR, zelen CI je prvi prehod pregleda | [Pregled](../pregled.md) |
-| 4. 11. 2026 | Majhen popravek: avtomatski prehod in en pregledovalec | [Pregled](../pregled.md) §1 |
-| 30. 10. 2026 | Besedila v aplikaciji brez nerodnih izrazov | [Besedila](../besedila.md) |
-| 29. 10. 2026 | Vsaka sprememba trikrat pregledana | [Pregled](../pregled.md) |
-| 29. 10. 2026 | Kakovost pred porabo žetonov; lekcije samo Opus ali Fable | [Token rules](../token-rules.md) |
-| 29. 10. 2026 | Aplikacija se imenuje Evklid (ime v `brand.json`) | CLAUDE.md |
+| NEPREVERJENO | [ADR-000150](odlocitve/ADR-000150.md) Brezplačni paket je brez oglasov | VELJAVNO |
+
+## December 2026
+
+| Datum | Odločitev | Stanje |
+|---|---|---|
+| 30. 12. 2026 | [ADR-000149](odlocitve/ADR-000149.md) Aplikacija ostane na modelu 5.5 do meritve v januarju | VELJAVNO |
+| 30. 12. 2026 | [ADR-000148](odlocitve/ADR-000148.md) Predlog ali razlaga nista odobritev | VELJAVNO |
+| 30. 12. 2026 | [ADR-000147](odlocitve/ADR-000147.md) Za rutinsko dokumentiranje ni kartic | VELJAVNO |
+| 30. 12. 2026 | [ADR-000146](odlocitve/ADR-000146.md) Trajni projektni spomin in samodejno vzdrževanje wikija | VELJAVNO |
+| 30. 12. 2026 | [ADR-000145](odlocitve/ADR-000145.md) Vsak ukaz j dobijo vsi profili | VELJAVNO |
+| 30. 12. 2026 | [ADR-000144](odlocitve/ADR-000144.md) Manj kartic: preverjen popravek kode se združi brez kartice | VELJAVNO |
+| 29. 12. 2026 | [ADR-000143](odlocitve/ADR-000143.md) Največ 2 pomočnika naenkrat na nit | VELJAVNO |
+| 29. 12. 2026 | [ADR-000142](odlocitve/ADR-000142.md) Vsaka tema ima referenčni material v učbeniku | VELJAVNO |
+| 29. 12. 2026 | [ADR-000141](odlocitve/ADR-000141.md) UI/UX ima profil A | VELJAVNO |
+| 24. 12. 2026 | [ADR-000140](odlocitve/ADR-000140.md) Fakultetne lekcije: najprej 237 tem iz vsaj 5 programov | VELJAVNO |
+| 24. 12. 2026 | [ADR-000139](odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta | VELJAVNO |
+| 24. 12. 2026 | [ADR-000138](odlocitve/ADR-000138.md) Nova navigacijska ureditev s petimi mesti | ZAVRNJENO |
+| 24. 12. 2026 | [ADR-000137](odlocitve/ADR-000137.md) Nov videz »Elementi« | ZAVRNJENO |
+| 24. 12. 2026 | [ADR-000136](odlocitve/ADR-000136.md) Laboratorij je odmrznjen za boljše modele | VELJAVNO |
+| 23. 12. 2026 | [ADR-000135](odlocitve/ADR-000135.md) Lekcije z ilustracijami in interaktivnimi skicami | VELJAVNO |
+| 23. 12. 2026 | [ADR-000134](odlocitve/ADR-000134.md) Soglasje ob profilu ostane slovensko, s prevodom za razumevanje | VELJAVNO |
+| 23. 12. 2026 | [ADR-000133](odlocitve/ADR-000133.md) Privzeta hitrost izpisa inštruktorja | VELJAVNO |
+| 23. 12. 2026 | [ADR-000132](odlocitve/ADR-000132.md) Decimalke so točna števila; vse veje in območje štejejo | VELJAVNO |
+| 23. 12. 2026 | [ADR-000131](odlocitve/ADR-000131.md) Oko in možgani se zgradijo na novo | VELJAVNO |
+| 23. 12. 2026 | [ADR-000130](odlocitve/ADR-000130.md) Član pilota najprej reši preizkus znanja sam | VELJAVNO |
+| 22. 12. 2026 | [ADR-000129](odlocitve/ADR-000129.md) Niti: privzeto Sonnet 5.6, Opus 5.6 za zahtevno | VELJAVNO |
+| 22. 12. 2026 | [ADR-000128](odlocitve/ADR-000128.md) Vmesni rezultati se ne zaokrožujejo | VELJAVNO |
+| 22. 12. 2026 | [ADR-000127](odlocitve/ADR-000127.md) Jedro je druga kontrola ob SymPy; ob neskladju se vzdrži | VELJAVNO |
+| 22. 12. 2026 | [ADR-000126](odlocitve/ADR-000126.md) 3D svet je odmrznjen | VELJAVNO |
+| 22. 12. 2026 | [ADR-000125](odlocitve/ADR-000125.md) Izboljšave v kodi samo zapisane v wikiju, združitev na kartici | NADOMEŠČENO → [ADR-000144](odlocitve/ADR-000144.md) |
+| 21. 12. 2026 | [ADR-000124](odlocitve/ADR-000124.md) Brez omejitve števila pomočnikov | NADOMEŠČENO → [ADR-000143](odlocitve/ADR-000143.md) |
+| 21. 12. 2026 | [ADR-000123](odlocitve/ADR-000123.md) Štiri stopnje preverjanja: Preverjeno, Delno preverjeno, Ni preverjeno, Napačno | VELJAVNO |
+| 21. 12. 2026 | [ADR-000122](odlocitve/ADR-000122.md) Napaka s posnetka je naročilo popravka | VELJAVNO |
+| 20. 12. 2026 | [ADR-000121](odlocitve/ADR-000121.md) Nočni preizkus z navideznimi datumi | VELJAVNO |
+| 20. 12. 2026 | [ADR-000120](odlocitve/ADR-000120.md) Tedenski pregled izboljšav delovnega toka | VELJAVNO |
+| 20. 12. 2026 | [ADR-000119](odlocitve/ADR-000119.md) Wiki za razvoj v Obsidianu in na spletu | VELJAVNO |
+| 20. 12. 2026 | [ADR-000118](odlocitve/ADR-000118.md) Odgovor, združljiv z zaokroženimi podatki naloge, je pravilen | VELJAVNO |
+| 18. 12. 2026 | [ADR-000117](odlocitve/ADR-000117.md) Vlogo neodvisnega recenzenta prevzame nov AI | VELJAVNO |
+| 16. 12. 2026 | [ADR-000116](odlocitve/ADR-000116.md) Sodbe s kodo v klepetu so privzeto vklopljene | VELJAVNO |
+| 10. 12. 2026 | [ADR-000115](odlocitve/ADR-000115.md) Načrt dviga Evklida na 9,5: prvih deset nalog | VELJAVNO |
+| 10. 12. 2026 | [ADR-000114](odlocitve/ADR-000114.md) Ponavljanje naprej še ni vklopljeno | ZAVRNJENO |
+| 10. 12. 2026 | [ADR-000113](odlocitve/ADR-000113.md) Ležeč iPad ima postavitev računalnika | VELJAVNO |
+| 10. 12. 2026 | [ADR-000112](odlocitve/ADR-000112.md) Koordinator B objavlja takoj po zelenih testih | NADOMEŠČENO → [ADR-000111](odlocitve/ADR-000111.md) |
+| 10. 12. 2026 | [ADR-000111](odlocitve/ADR-000111.md) Objava samo ponoči med 3. in 5. uro | VELJAVNO |
+| 9. 12. 2026 | [ADR-000110](odlocitve/ADR-000110.md) Namigi v2 ostanejo izklopljeni | ZAVRNJENO |
+| 9. 12. 2026 | [ADR-000109](odlocitve/ADR-000109.md) Koda po mapah, datoteka največ 1.500 vrstic | VELJAVNO |
+| 9. 12. 2026 | [ADR-000108](odlocitve/ADR-000108.md) Zvezek je na voljo vsem uporabnikom | VELJAVNO |
+| 9. 12. 2026 | [ADR-000107](odlocitve/ADR-000107.md) Pilot in plačane meritve počakajo na dobroimetje API v januarju | VELJAVNO |
+| 9. 12. 2026 | [ADR-000106](odlocitve/ADR-000106.md) Glas in prepis pod 15 let samo z dovoljenjem starša | VELJAVNO |
+| 8. 12. 2026 | [ADR-000105](odlocitve/ADR-000105.md) ChatGPT je recenzent, ne avtor; njegov pregled ni obvezen | VELJAVNO |
+| 8. 12. 2026 | [ADR-000104](odlocitve/ADR-000104.md) Jedro prevzameta profila A in B, ChatGPT ga ne piše več | VELJAVNO |
+| 7. 12. 2026 | [ADR-000103](odlocitve/ADR-000103.md) Sonnet samo za mehansko delo | NADOMEŠČENO → [ADR-000129](odlocitve/ADR-000129.md) |
+| 7. 12. 2026 | [ADR-000102](odlocitve/ADR-000102.md) Največ en pomočnik naenkrat | NADOMEŠČENO → [ADR-000124](odlocitve/ADR-000124.md) |
+| 7. 12. 2026 | [ADR-000101](odlocitve/ADR-000101.md) Lean je odmrznjen | VELJAVNO |
+| 6. 12. 2026 | [ADR-000100](odlocitve/ADR-000100.md) Dnevnik v Zvezku (inštruktor odgovarja v zvezku) je ustavljen | VELJAVNO |
+| 3. 12. 2026 | [ADR-000099](odlocitve/ADR-000099.md) Videi za omrežja so pravi posnetki Evklida | VELJAVNO |
+| 3. 12. 2026 | [ADR-000098](odlocitve/ADR-000098.md) Pri vsaki meritvi piše, kaj je boljše | VELJAVNO |
+| 2. 12. 2026 | [ADR-000097](odlocitve/ADR-000097.md) Profil A prevzame delo profila B | VELJAVNO |
+| 2. 12. 2026 | [ADR-000096](odlocitve/ADR-000096.md) Marža po pravilih A in B | VELJAVNO |
+| 1. 12. 2026 | [ADR-000095](odlocitve/ADR-000095.md) Zamrznjena področja | VELJAVNO |
+| 1. 12. 2026 | [ADR-000094](odlocitve/ADR-000094.md) Prednostna področja | VELJAVNO |
+| 1. 12. 2026 | [ADR-000093](odlocitve/ADR-000093.md) Konec pilota 31. 1. 2027 | VELJAVNO |
+| 1. 12. 2026 | [ADR-000092](odlocitve/ADR-000092.md) Sprememba poziva: dva pregleda, 3 zagoni prej in 3 potem, kartica | VELJAVNO |
+| 1. 12. 2026 | [ADR-000091](odlocitve/ADR-000091.md) Dokazi, ne domneve; povej, česa nisi preveril | VELJAVNO |
+| 1. 12. 2026 | [ADR-000090](odlocitve/ADR-000090.md) Vsak popravek ima regresijski test; zelen CI ni dokaz pravilnosti | VELJAVNO |
+| 1. 12. 2026 | [ADR-000089](odlocitve/ADR-000089.md) Ena nit za UI/UX (profil B) | NADOMEŠČENO → [ADR-000141](odlocitve/ADR-000141.md) |
+| 1. 12. 2026 | [ADR-000088](odlocitve/ADR-000088.md) Vsako področje ima enega lastnika | VELJAVNO |
+| 1. 12. 2026 | [ADR-000087](odlocitve/ADR-000087.md) Pred nalogo preveri, kaj delajo drugi | VELJAVNO |
+| 1. 12. 2026 | [ADR-000086](odlocitve/ADR-000086.md) Nit svoj PR takoj spremlja | VELJAVNO |
+| 1. 12. 2026 | [ADR-000085](odlocitve/ADR-000085.md) Pospešitve brez spremembe vedenja ne potrebujejo kartice (B1a) | VELJAVNO |
+| 1. 12. 2026 | [ADR-000084](odlocitve/ADR-000084.md) O delu niti vpraša ta nit na svoji kartici | VELJAVNO |
+| 1. 12. 2026 | [ADR-000083](odlocitve/ADR-000083.md) Vsaka odločitev gre na kartico | VELJAVNO |
+
+## November 2026
+
+| Datum | Odločitev | Stanje |
+|---|---|---|
+| 28. 11. 2026 | [ADR-000082](odlocitve/ADR-000082.md) Kalkulator: radiani s π, enote, iskanje orodij | VELJAVNO |
+| 27. 11. 2026 | [ADR-000081](odlocitve/ADR-000081.md) Inštruktor največ 50 besed, izjemoma več | VELJAVNO |
+| 26. 11. 2026 | [ADR-000080](odlocitve/ADR-000080.md) Register napak se redno usklajuje z GitHubom | VELJAVNO |
+| 26. 11. 2026 | [ADR-000079](odlocitve/ADR-000079.md) Navedek Lean sme biti v razlagi kviza, nikoli v vprašanju | VELJAVNO |
+| 26. 11. 2026 | [ADR-000078](odlocitve/ADR-000078.md) »Podobna naloga« samo iz iste šole | VELJAVNO |
+| 26. 11. 2026 | [ADR-000077](odlocitve/ADR-000077.md) Cene v evrih za vse, dokler ni zanesljivega vira države | VELJAVNO |
+| 26. 11. 2026 | [ADR-000076](odlocitve/ADR-000076.md) Predlog večje spremembe ima 9 polj | VELJAVNO |
+| 26. 11. 2026 | [ADR-000075](odlocitve/ADR-000075.md) Lean: 2 pregleda, za varovala 4 | VELJAVNO |
+| 26. 11. 2026 | [ADR-000074](odlocitve/ADR-000074.md) Pilot se ne začne, dokler je odprta P0 ali P1 | VELJAVNO |
+| 26. 11. 2026 | [ADR-000073](odlocitve/ADR-000073.md) Kakovost obstoječega pred novimi funkcijami | VELJAVNO |
+| 26. 11. 2026 | [ADR-000072](odlocitve/ADR-000072.md) Meritve z n, imenovalcem in 95-% intervalom | VELJAVNO |
+| 26. 11. 2026 | [ADR-000071](odlocitve/ADR-000071.md) Inštruktor predlaga pot, učenec izbere | VELJAVNO |
+| 26. 11. 2026 | [ADR-000070](odlocitve/ADR-000070.md) Metrike samo anonimne ali psevdonimizirane | VELJAVNO |
+| 25. 11. 2026 | [ADR-000069](odlocitve/ADR-000069.md) Nit, ki čaka na j, konča potezo | VELJAVNO |
+| 25. 11. 2026 | [ADR-000068](odlocitve/ADR-000068.md) Odobren načrt ni odobrena koda; odobrena koda ni odobrena združitev | VELJAVNO |
+| 25. 11. 2026 | [ADR-000067](odlocitve/ADR-000067.md) #539 je dnevnik; objava tam je javna | VELJAVNO |
+| 25. 11. 2026 | [ADR-000066](odlocitve/ADR-000066.md) Hkratno urejanje: ena veja, en pisec | VELJAVNO |
+| 25. 11. 2026 | [ADR-000065](odlocitve/ADR-000065.md) Strojno preverjeno ni strokovno pregledano | VELJAVNO |
+| 25. 11. 2026 | [ADR-000064](odlocitve/ADR-000064.md) Starši obveščeni o stiski samo pri otroku pod 15 let | VELJAVNO |
+| 25. 11. 2026 | [ADR-000063](odlocitve/ADR-000063.md) Vsa matematika je izrisana s KaTeX | VELJAVNO |
+| 25. 11. 2026 | [ADR-000062](odlocitve/ADR-000062.md) Enoten sistem: AI razloži, matematika preveri, Lean dokaže | VELJAVNO |
+| 25. 11. 2026 | [ADR-000061](odlocitve/ADR-000061.md) Štirje statusi: formalno dokazano, računsko preverjeno, nepreverjeno, ni uspelo | NADOMEŠČENO → [ADR-000123](odlocitve/ADR-000123.md) |
+| 25. 11. 2026 | [ADR-000060](odlocitve/ADR-000060.md) Zaprt pilot samo s polnoletnimi kandidati za maturo | VELJAVNO |
+| 25. 11. 2026 | [ADR-000059](odlocitve/ADR-000059.md) Vse zadržano delo odmrznjeno | NADOMEŠČENO → [ADR-000095](odlocitve/ADR-000095.md) |
+| 25. 11. 2026 | [ADR-000058](odlocitve/ADR-000058.md) Ena koordinacijska nit na profil prejme vse odločitve | NADOMEŠČENO → [ADR-000084](odlocitve/ADR-000084.md) |
+| 25. 11. 2026 | [ADR-000057](odlocitve/ADR-000057.md) Nič se ne združi v main brez kartice j | NADOMEŠČENO → [ADR-000144](odlocitve/ADR-000144.md) |
+| 25. 11. 2026 | [ADR-000056](odlocitve/ADR-000056.md) Združitev kalkulatorja samo na kartici j | NADOMEŠČENO → [ADR-000144](odlocitve/ADR-000144.md) |
+| 24. 11. 2026 | [ADR-000055](odlocitve/ADR-000055.md) Priprava iz zapiskov nadgradi obstoječo Pripravo na test | VELJAVNO |
+| 24. 11. 2026 | [ADR-000054](odlocitve/ADR-000054.md) Kalkulator in preverjanje odgovorov ima eno nit | VELJAVNO |
+| 24. 11. 2026 | [ADR-000053](odlocitve/ADR-000053.md) Prevodi samo v 6 živih jezikih | VELJAVNO |
+| 24. 11. 2026 | [ADR-000052](odlocitve/ADR-000052.md) Objava takoj po zelenih testih | NADOMEŠČENO → [ADR-000111](odlocitve/ADR-000111.md) |
+| 23. 11. 2026 | [ADR-000051](odlocitve/ADR-000051.md) ChatGPT kot revizor, njegove najdbe v register | NADOMEŠČENO → [ADR-000105](odlocitve/ADR-000105.md) |
+| 21. 11. 2026 | [ADR-000050](odlocitve/ADR-000050.md) Sprememba poziva: en zagon meritve | NADOMEŠČENO → [ADR-000092](odlocitve/ADR-000092.md) |
+| 20. 11. 2026 | [ADR-000049](odlocitve/ADR-000049.md) Predlogi novih funkcij iz klepeta ostanejo zasebni in čakajo j | VELJAVNO |
+| 19. 11. 2026 | [ADR-000048](odlocitve/ADR-000048.md) Objava ponoči | NADOMEŠČENO → [ADR-000052](odlocitve/ADR-000052.md) |
+| 19. 11. 2026 | [ADR-000047](odlocitve/ADR-000047.md) Skrite naloge meritev so šifrirane, ključ ima samo j | VELJAVNO |
+| 19. 11. 2026 | [ADR-000046](odlocitve/ADR-000046.md) PR z novim modulom pove, kaj nadomesti | VELJAVNO |
+| 18. 11. 2026 | [ADR-000045](odlocitve/ADR-000045.md) Osnovna šola ima enak pregled odgovorov kot srednja | VELJAVNO |
+| 18. 11. 2026 | [ADR-000044](odlocitve/ADR-000044.md) Funkcije s stroškom ali tveganjem so privzeto izklopljene | VELJAVNO |
+| 18. 11. 2026 | [ADR-000043](odlocitve/ADR-000043.md) Roki hrambe podatkov | VELJAVNO |
+| 18. 11. 2026 | [ADR-000042](odlocitve/ADR-000042.md) Ime otroka nikoli k ponudniku AI | VELJAVNO |
+| 16. 11. 2026 | [ADR-000041](odlocitve/ADR-000041.md) Pravna besedila so osnutki do pregleda pravnika | VELJAVNO |
+| 15. 11. 2026 | [ADR-000040](odlocitve/ADR-000040.md) Vsak klik odpre takoj | VELJAVNO |
+| 12. 11. 2026 | [ADR-000039](odlocitve/ADR-000039.md) Posnetki so priloženi neposredno v niti | VELJAVNO |
+| 12. 11. 2026 | [ADR-000038](odlocitve/ADR-000038.md) Drsniki: korak 1/10.000, prikaz na 2 decimalki | VELJAVNO |
+| 12. 11. 2026 | [ADR-000037](odlocitve/ADR-000037.md) Nič se ne pomika vstran in ni drobnih drsnikov | VELJAVNO |
+| 11. 11. 2026 | [ADR-000036](odlocitve/ADR-000036.md) Konec pilota 15. 12. 2026 | NADOMEŠČENO → [ADR-000093](odlocitve/ADR-000093.md) |
+| 11. 11. 2026 | [ADR-000035](odlocitve/ADR-000035.md) Pilot s 4. letnikom | NADOMEŠČENO → [ADR-000060](odlocitve/ADR-000060.md) |
+| 10. 11. 2026 | [ADR-000034](odlocitve/ADR-000034.md) Zapiski učenca se shranijo samo na izrecno izbiro | VELJAVNO |
+| 10. 11. 2026 | [ADR-000033](odlocitve/ADR-000033.md) 3D j pogleda šele pri oceni vsaj 9,5 | VELJAVNO |
+| 10. 11. 2026 | [ADR-000032](odlocitve/ADR-000032.md) Poročila so slovenska, kratka in preprosta | VELJAVNO |
+| 10. 11. 2026 | [ADR-000031](odlocitve/ADR-000031.md) Brez j se ne porabi denar; plačana meritev ima trdo mejo | VELJAVNO |
+| 10. 11. 2026 | [ADR-000030](odlocitve/ADR-000030.md) Nič ljudem ali v javnost brez j; ključe vpiše j sam | VELJAVNO |
+| 10. 11. 2026 | [ADR-000029](odlocitve/ADR-000029.md) Nit sme navaden PR združiti sama po enem pregledu | NADOMEŠČENO → [ADR-000057](odlocitve/ADR-000057.md) |
+| 8. 11. 2026 | [ADR-000028](odlocitve/ADR-000028.md) Aplikacija se odpre na zadnjem zaslonu | VELJAVNO |
+| 6. 11. 2026 | [ADR-000027](odlocitve/ADR-000027.md) Besedila za stisko in nujno pomoč napiše ali potrdi j | VELJAVNO |
+| 6. 11. 2026 | [ADR-000026](odlocitve/ADR-000026.md) CI teče ob vsakem PR | VELJAVNO |
+| 6. 11. 2026 | [ADR-000025](odlocitve/ADR-000025.md) Marža vedno vsaj 75 % | NADOMEŠČENO → [ADR-000096](odlocitve/ADR-000096.md) |
+| 4. 11. 2026 | [ADR-000024](odlocitve/ADR-000024.md) Šibke točke se zbirajo od povsod | VELJAVNO |
+| 4. 11. 2026 | [ADR-000023](odlocitve/ADR-000023.md) Garancija »Boljša ocena ali vrnemo denar«: vklop odloči j | POSKUSNO |
+| 4. 11. 2026 | [ADR-000022](odlocitve/ADR-000022.md) Brez mikrotransakcij | VELJAVNO |
+| 4. 11. 2026 | [ADR-000021](odlocitve/ADR-000021.md) Kar zna splet, zna tudi aplikacija | VELJAVNO |
+| 4. 11. 2026 | [ADR-000020](odlocitve/ADR-000020.md) Majhen popravek ima en pregled | VELJAVNO |
+| 3. 11. 2026 | [ADR-000019](odlocitve/ADR-000019.md) Velika nit se preda novi niti z zapisom | VELJAVNO |
+| 3. 11. 2026 | [ADR-000018](odlocitve/ADR-000018.md) Zunaj lekcij največ 2 pomočnika na nit | NADOMEŠČENO → [ADR-000102](odlocitve/ADR-000102.md) |
+| 1. 11. 2026 | [ADR-000017](odlocitve/ADR-000017.md) Na dotik samo Evklidova tipkovnica | VELJAVNO |
+| 1. 11. 2026 | [ADR-000016](odlocitve/ADR-000016.md) Inštruktor nikoli ne potrdi napačnega in ne zavrne pravilnega | VELJAVNO |
+
+## Oktober 2026
+
+| Datum | Odločitev | Stanje |
+|---|---|---|
+| 31. 10. 2026 | [ADR-000015](odlocitve/ADR-000015.md) Samo odprta orodja, nič vezanega na enega ponudnika | VELJAVNO |
+| 30. 10. 2026 | [ADR-000014](odlocitve/ADR-000014.md) Shranjeni odgovori inštruktorja morajo biti dovoljkrat pregledani | VELJAVNO |
+| 30. 10. 2026 | [ADR-000013](odlocitve/ADR-000013.md) Prijava samo enkrat | VELJAVNO |
+| 30. 10. 2026 | [ADR-000012](odlocitve/ADR-000012.md) Tedenske igre po glasovih, gradnja po izbiri j | NADOMEŠČENO → [ADR-000095](odlocitve/ADR-000095.md) |
+| 30. 10. 2026 | [ADR-000011](odlocitve/ADR-000011.md) Pravilnost preverja koda, ne samo model | VELJAVNO |
+| 30. 10. 2026 | [ADR-000010](odlocitve/ADR-000010.md) Brez dobesednih nalog RIC | VELJAVNO |
+| 30. 10. 2026 | [ADR-000009](odlocitve/ADR-000009.md) Besedila v aplikaciji so brez nerodnih izrazov | VELJAVNO |
+| 29. 10. 2026 | [ADR-000008](odlocitve/ADR-000008.md) »Razloži podrobneje« najprej s cenejšim modelom | VELJAVNO |
+| 29. 10. 2026 | [ADR-000007](odlocitve/ADR-000007.md) Lekcije se po obliki ne ponavljajo | VELJAVNO |
+| 29. 10. 2026 | [ADR-000006](odlocitve/ADR-000006.md) Inštruktor začne z ničelnim predznanjem, znano skrajša | VELJAVNO |
+| 29. 10. 2026 | [ADR-000005](odlocitve/ADR-000005.md) Evklid nima načina brez računa | VELJAVNO |
+| 29. 10. 2026 | [ADR-000004](odlocitve/ADR-000004.md) Lekcije pišeta in pregledujeta samo Opus ali Fable | VELJAVNO |
+| 29. 10. 2026 | [ADR-000003](odlocitve/ADR-000003.md) Kakovost pred porabo žetonov | VELJAVNO |
+| 29. 10. 2026 | [ADR-000002](odlocitve/ADR-000002.md) Vsaka stvar v aplikaciji je trikrat pregledana | VELJAVNO |
+| 29. 10. 2026 | [ADR-000001](odlocitve/ADR-000001.md) Aplikacija se imenuje Evklid | VELJAVNO |
 
 ## Kako dodam odločitev
 
-1. V Obsidianu ustvari stran iz predloge **Odločitev** (v `wiki/zapiski/`).
-2. Ko je odločitev dokončna, jo nit vpiše v to tabelo s PR (vrstica na vrh).
-3. Če je stalno navodilo, ga nit vpiše še v [Tvoja veljavna navodila](Navodila.md) in v
-   [Kako odloča j](https://github.com/jakobskerbis/Evklid/blob/main/.claude/skills/kako-odloca-j/SKILL.md);
-   zamenjano navodilo premakne pod »Ne velja več«.
+`node scripts/spomin.mjs odlocitev "<naslov>" …` (vsa polja: ukaz brez argumentov). Osnutek lahko napišeš tudi v Obsidianu iz predloge
+[Odločitev](predloge/Odlocitev.md) v `wiki/zapiski/`; nit ga nato vnese v register.
 
 ## Glej tudi
 
 - [Tvoja veljavna navodila](Navodila.md)
+- [Zavrnjene rešitve](spomin/ZAVRNJENE-RESITVE.md)
 - [Zgodovina](Zgodovina.md)

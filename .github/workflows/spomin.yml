@@ -1,0 +1,52 @@
+# Trajni projektni spomin (j, 30. 12. 2026): osveži žive preglede (docs/wiki/spomin/ na veji review/chatgpt-audit) in opozori na
+# zastarele zapise niti. Brez AI in brez plačljivih storitev. Piše SAMO na živo vejo, nikoli na main, in samo ob spremembi vsebine
+# ([skip ci]; potisk z GITHUB_TOKEN novih zagonov ne sproži, zato ni zanke). Pade, če je register odločitev na main pokvarjen.
+name: Projektni spomin
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "scripts/spomin*"
+      - "scripts/spomin/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: projektni-spomin
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  osvezi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Živi pregledi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: node scripts/spomin.mjs osvezi
+      - name: Preverjanje registra in povezav
+        if: always()
+        run: |
+          set +e
+          node scripts/spomin.mjs preveri > preveri.txt 2>&1
+          izhod=$?
+          set -e
+          cat preveri.txt
+          { echo '## Projektni spomin'; echo '```'; cat preveri.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$izhod"
