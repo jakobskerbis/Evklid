@@ -4,9 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: "2acf92b22834"
+commit: "05121f289ab3"
+pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T05:35Z
+posodobljeno: 2026-12-30T05:47Z
 prebral: 2026-12-30T05:03Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -25,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-Ponovni pregled popravkov in drugi krog preizkusa izgube pogovorov tečeta vzporedno
+PR #1705 odprt, teče CI in zadnji potrditveni pregled
 
 ## Naslednji korak
 
-Popravi najdbe obeh, vpiši izid v docs/meritve/projektni-spomin-2026-12-30.md, uskladi z main, poln CI, en PR s kartico za j (nov tok s contents: write)
+Najdbe pregleda popravi, ob zelenem CI pošlji j kartico za združitev #1705 (po zapori: #1703, #1702, #1696, #1701); po združitvi objavi spletni wiki, uredi živo ploščo, končno poročilo
 
 ## Odobritve
 
@@ -37,6 +38,7 @@ Popravi najdbe obeh, vpiši izid v docs/meritve/projektni-spomin-2026-12-30.md, 
 
 ## Opravljeno
 
+- 2026-12-30 05:47Z: drugi krog preizkusa izgube pogovorov: 17/20 v celoti, 4/4 prekinitve
 - 2026-12-30 05:35Z: dva neodvisna pregleda (koda: 5 P1, vsebina: 2 P1), vse najdbe P1 in P2 popravljene; ADR-000154 do 160 dodani
 - 2026-12-30 05:07Z: rešeno (neizvedeno in znane napake): 2026-12-30 04:55Z: Neodvisna pregleda, PR, preizkus izgube konteksta, objava spletnega wikija, popravek spomina projekta o številu pomočnikov
 - 2026-12-30 05:07Z: rešeno (neizvedeno in znane napake): 2026-12-30 05:07Z: Dva neodvisna pregleda, PR s kartico (nov tok ima contents: write), preizkus izgube pogovorov, objava spletnega wikija
@@ -46,6 +48,7 @@ Popravi najdbe obeh, vpiši izid v docs/meritve/projektni-spomin-2026-12-30.md, 
 
 ## Testi
 
+- 2026-12-30 05:47Z: spomin 15/15, varovalke 11/11, odobritve 7/7, wiki+ime+velikost 29/29 na 05121f28
 - 2026-12-30 05:35Z: spomin.test 15/15, spomin-varovalke.test 14/14, wiki in ime 29/29 (30. 12., commit popravkov)
 - 2026-12-30 05:07Z: test/skripte/spomin.test.js: 15/15 zelenih
 - 2026-12-30 04:55Z: wiki*.test.js in ime.test.js: 14/14 in 13/13 zeleni (po npm ci)
