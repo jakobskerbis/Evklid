@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1722,
+   "title": "Test AUDIT-388 ni več odvisen od hitrosti računalnika",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-fsvpsk"
+   }
+  },
+  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
