@@ -1,0 +1,28 @@
+# Delovni tokovi GitHub
+
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 2ef7b9b22e); vir: `.github/workflows/`. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+
+Kaj teče samo, kdaj in ali sme pisati v repozitorij. Ure urnika so UTC.
+
+| Tok | Kdaj | Pravica pisanja | Za kaj |
+|---|---|---|---|
+| [APK za Android](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/apk.yml) | ročno | contents | APK za Android brez gradenj na expo.dev (j 2026-11-04: brezplačni Expo ne gradi več). |
+| [CodeQL](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/codeql.yml) | urnik `41 3 * * 1`, PR, push | security-events | CodeQL: brezplačen statični pregled kode za varnostne napake (brez AI). |
+| [Nočni datumi](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/datumi-nocni.yml) | urnik `47 23 * * *`, PR, ročno | ne | Nočni preizkus z navideznimi datumi (j, 20. 12. 2026: »Da, pred 31. decembrom«). |
+| [lean-lekcije](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/lean-lekcije.yml) | PR, push, ročno | ne | Ali Lean dokazi lekcij (lean/Evklid/Lekcije) še veljajo za trenutno besedilo lekcij (docs/lean.md, L2). |
+| [lean-prevod](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/lean-prevod.yml) | PR, push, ročno | ne | Prevod trditev v Lean (PV-13, docs/preverjanje.md »Prevod v Lean«): vsako trditev iz nabora in lekcij prevede v izrek, preveri skladnost z obratnim prevodom in jo poskusi dokazati. |
+| [lean](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/lean.yml) | PR, push, ročno | ne | Lean preverjanje vsebine (docs/lean.md, j 25. 11. 2026: »povsod, kjer bi pomagalo pri natančnosti, programsko preverjanje z Lean, tudi vmesni koraki«). |
+| [Nočna matrika](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/matrika-nocna.yml) | urnik `17 2 * * *`, ročno | issues | Nočna regresijska matrika urejevalnika kalkulatorja (j, 24. 11. 2026): brskalniški del test/kalkulator/urejevalnik-matrika.test.js ni več v CI ob vsakem PR (~76 s v delih »testi«); tu teče vsako noč POLN (MATRIKA_VSE=1, vse predloge na vseh |
+| [Meritev](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/meri.yml) | ročno | issues | Ročna plačana meritev inštruktorja (scripts/meritve/meri-*.mjs) brez lupine Renderja (j 17. 11., gumb). |
+| [Meritev po objavi](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/meritev-po-objavi.yml) | urnik `17 3 * * 1`, push, ročno | ne | Ciljna meritev natančnosti po vsaki spremembi lekcij ali prompta v main (prej 5 min po objavi na strežniku). |
+| [Meritev preverjanja](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/meritev-preverjanja.yml) | urnik `41 3 * * *`, ročno | issues | Dnevna meritev matematičnega preverjanja (PV-05, docs/preverjanje.md): referenčni nabor (test/fixtures/preverjanje, N-01) skozi vse tri motorje (sympy, skener, skener-lokalno). |
+| [Meritev zmogljivosti](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/meritev-zmogljivosti.yml) | ročno | ne | Meritev zmogljivosti, del 0.4 »prvo odprtje« (Faza 0, docs/meritve/zmogljivost-2026-11-13.md) v Chromiumu in WebKitu. |
+| [Posodobitev telefonov](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/ota.yml) | po drugem toku | ne | Posodobitev aplikacije brez nove gradnje (EAS Update) – samo po zelenih testih (j, 20. 11. 2026). |
+| [Posnetki naprav](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/posnetki-naprave.yml) | ročno | ne | Posnetki naprav za zunanji pregled (j, 25. 11. 2026, PR 0 načrta UX/UI): samo ročni zagon (Actions > Posnetki naprav > Run workflow). |
+| [Predpomnilnik brskalnikov](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/predpomnilnik-brskalnikov.yml) | urnik `40 2 * * *`, push | ne | Paketi .deb za brskalnike v testih (scripts/ci/namesti-brskalnike.sh), pripravljeni na main za vse PR-je. |
+| [Render](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/render-posodobitev.yml) | urnik `23 * * * *`, urnik `47 0,1 * * *`, push, ročno, po drugem toku | ne | Do 10. 12. 2026 (TAKOJ_DO v scripts/render-objava.js) se vsaka združitev objavi takoj po zelenih testih. |
+| [Revizija – stanje registra](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/revizija-stanje.yml) | urnik `17 5 * * *`, ročno | ne | K-01 (načrt dviga kakovosti po reviziji, j 26. 11. 2026: »Redno usklajuj revizijski register z dejanskim stanjem GitHuba«): vsak dan primerja register revizije (veja review/chatgpt-audit) z združenimi in odprtimi PR-ji ter testi z oznako AU |
+| [Projektni spomin](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/spomin.yml) | urnik `41 */3 * * *`, push, ročno | contents | Trajni projektni spomin (j, 30. 12. 2026): osveži žive preglede (docs/wiki/spomin/ na veji review/chatgpt-audit) in opozori na zastarele zapise niti. |
+| [Straža](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/straza.yml) | urnik `7,22,37,52 * * * *`, ročno, po drugem toku | ne | Straža: po urniku (15 min; GitHub ga v praksi zažene na ~5–10 ur, zato je izpad na UptimeRobot) preveri živo spletišče (samo GET, brez prijave, brez AI, brez pisanja). |
+| [Testi](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/testi.yml) | PR, push | ne | Testi ob vsakem PR in vsaki združitvi v main (j 2026-11-06: »Da, nastavi«). |
+| [PDF učbenika](https://github.com/jakobskerbis/Evklid/blob/main/.github/workflows/ucbenik-pdf.yml) | push, ročno | contents, id-token, attestations | PDF-ji učbenika, izdelani vnaprej (j 2026-11-10: »12 s je preveč«; server/vsebina/ucbenik-pdf.js, docs/objava.md). |

@@ -18,7 +18,7 @@ Strošek: paket Starter ≈ 7 $/mesec + disk 1 GB ≈ 0,25 $/mesec. Brezplačni 
    - `EVKLID_VAJA_PO_RAZLAGI` – `1` (v `render.yaml`, j 10. 12. 2026): gumb »Podobna naloga« po razlagi inštruktorja (`server/instruktor/vaja-po-razlagi.js`); `0` ga skrije.
    - `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `RESEND_FROM` – lahko pustiš prazno; brez njih plačila niso vklopljena, e-pošta pa se le izpiše v dnevnik.
 4. Klikni **Apply**. Po nekaj minutah je aplikacija na naslovu `https://evklid….onrender.com`.
-5. Vsaka sprememba, ki pride v `main`, se objavi sama, ko nihče ne uporablja aplikacije (docs/posodobitve.md).
+5. Vsaka sprememba, ki pride v `main`, se objavi sama ponoči med 3. in 5. uro po Ljubljani, `[nujno]` takoj (docs/posodobitve.md).
 
 ## Pred javno objavo (obvezno)
 
@@ -48,12 +48,13 @@ PDF razreda, poglavja in celega predmeta se ne izdela več na telefonu. Ob vsaki
 
 ## Omejitve stroškov AI (že nastavljene)
 
-- `EVKLID_STUDENT_MONTHLY_USD=1.5` – največ 1,5 $ na učenca na mesec.
+- `EVKLID_STUDENT_MONTHLY_USD=1.5` – največ 1,5 $ na učenca na mesec (nastavitev v `render.yaml`; brez nje velja 3 $ iz kode). Naročnika ta meja
+  ne ustavi: nad zajamčenim delom paketa odgovarja hitrejši model, trda meja je v `server/poraba/meje-ai.js` ([marža](marza-in-sp.md) §0).
 - `EVKLID_FREE_DAILY_QUESTIONS=10` – brezplačni paket: 10 vprašanj na dan.
 - `EVKLID_FREE_POOL_USD=10` – brezplačni paket: vsi brezplačni učenci skupaj porabijo največ 10 $ (≈ 8,7 €) na mesec, nato do 1. v mesecu samo Vadnica in lekcije.
 - `EVKLID_FREE_STUDENT_USD=0.2` – brezplačni paket: največ 0,2 $ na brezplačnega učenca na mesec.
 - `EVKLID_UNVERIFIED_DAY_USD=0.2` – vsi računi z nepotrjenim e-naslovom (in gostje) skupaj: največ 0,2 $ na dan (≈ 400 vprašanj s Haikujem), znotraj mesečne meje brezplačnih; nato do polnoči samo Vadnica in lekcije (»potrdi e-naslov«).
-- `EVKLID_MONTHLY_BUDGET_USD=50` – opozorilo v dnevniku pri 80 % porabe.
+- `EVKLID_MONTHLY_BUDGET_USD=200` (`render.yaml`) – opozorilo v dnevniku pri 80 % porabe.
 - Ciljna meritev natančnosti po spremembi lekcij ali prompta **ne teče več na strežniku** (16. 11. 2026: strežnik in meritev
   skupaj sta presegla 512 MB paketa Starter in Render je strežnik ponovno zagnal). Teče v GitHubu ob vsaki združitvi v main,
   ki spremeni lekcije ali prompt: `.github/workflows/meritev-po-objavi.yml` (koda `scripts/meritve/meritev-po-objavi.mjs`,

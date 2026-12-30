@@ -89,7 +89,7 @@ Ostanejo na vrhu (namerno): `app.js`, `index.js`, `db.js`, `env.js`, `brand.js` 
 | `scan/` | skener nalog s fotografije (lastnik: nit skenerja) |
 | `zvezek/` | zvezek za pisanje s pisalom (lastnik: nit Zvezka) |
 | `sim/`, `skice/` | interaktivne simulacije in skice |
-| `3d/`, `mikroskop/` | 3D svet, atlas telesa, mikroskop (zamrznjeno razen popravkov, B30) |
+| `3d/`, `mikroskop/` | 3D svet, atlas telesa, mikroskop |
 | `games/` | igre (zamrznjeno razen popravkov) |
 | `i18n/` | prevodi; nove besede samo v 6 živih jezikih (sl, en, de, hr, it, hu) |
 | `preverjanje/` | skupni statusi preverjanja za ves vmesnik |
@@ -121,4 +121,4 @@ Ostanejo na vrhu (namerno): `app.js`, `index.js`, `db.js`, `env.js`, `brand.js` 
 - [Zemljevid](Zemljevid.canvas)
 - [Zemljevid kode](../zemljevid-kode.md)
 - [Slovar](Slovar.md): deli aplikacije
-- [Stanje](Stanje.md)
+- [Domov](Domov.md): kje je živo stanje
