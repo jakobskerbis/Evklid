@@ -19,7 +19,7 @@ Elektrostatika je v marsičem dvojček gravitacije, ki jo že poznaš. Najhitrej
 
 **2. Coulombov zakon.** Naj bosta $q_1$ in $q_2$ mirujoča točkasta naboja (njuni velikosti sta zanemarljivi v primerjavi z razdaljo $r$ med njima) v praznem prostoru. Potem $q_1$ deluje na $q_2$ s silo
 
-$$\vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r^2}\,\vec{e}_{12}, \qquad F = \frac{1}{4\pi\varepsilon_0}\,\frac{|q_1q_2|}{r^2}, \qquad \frac{1}{4\pi\varepsilon_0} = 8{,}99 \cdot 10^9\,\mathrm{\frac{V\,m}{A\,s}},$$
+$$\vec{F}_{12} = \frac{1}{4\pi\varepsilon_0}\,\frac{q_1q_2}{r^2}\,\vec{e}_{12}, \qquad F = \frac{1}{4\pi\varepsilon_0}\,\frac{|q_1q_2|}{r^2}, \qquad \frac{1}{4\pi\varepsilon_0} \approx 8{,}99 \cdot 10^9\,\mathrm{\frac{V\,m}{A\,s}},$$
 
 kjer je $\vec{e}_{12}$ enotski vektor od $q_1$ proti $q_2$. Če je $q_1q_2 > 0$, sila kaže stran od $q_1$ (odboj), če je $q_1q_2 < 0$, proti njemu (privlak); po tretjem Newtonovem zakonu je sila na $q_1$ nasprotno enaka. $\varepsilon_0 = 8{,}85 \cdot 10^{-12}\,\mathrm{A\,s/(V\,m)}$ je **influenčna konstanta**. Če homogen izotropen dielektrik z **dielektričnostjo** $\varepsilon$ (voda: $\varepsilon \approx 80$) zapolnjuje ves prostor okoli nabojev, je sila $\varepsilon$-krat manjša. Zato se soli v vodi raztapljajo: privlak med ioni je tam okoli osemdesetkrat šibkejši.
 

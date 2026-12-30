@@ -69,7 +69,7 @@ Avto z istimi zavorami enkrat zavira s $50\,\mathrm{km/h}$, drugič s $100\,\mat
 - **tangentni pospešek** $a_t = \mathrm{d}v/\mathrm{d}t$ (vzdolž hitrosti, spreminja velikost hitrosti),
 - **radialni (normalni) pospešek** $a_r = v^2/R$ (pravokotno na hitrost, proti središču ukrivljenosti s polmerom $R$, spreminja smer).
 
-**Izrek.** Naj bo $\vec{e}_t = \vec{v}/v$ enotski tangentni vektor ($v \neq 0$) in $\vec{e}_n$ enotski vektor proti središču ukrivljenosti. Potem je $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t + \dfrac{v^2}{R}\vec{e}_n$ in velikost celotnega pospeška $a = \sqrt{a_t^2 + a_r^2}$. *Skica dokaza:* odvajamo $\vec{v} = v\vec{e}_t$ kot produkt; ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$ (podrobno v razdelku »Bolj natančno«).
+**Izrek.** Naj bo $\vec{e}_t = \vec{v}/v$ enotski tangentni vektor ($v \neq 0$) in, kjer je tir ukrivljen, $\vec{e}_n$ enotski vektor proti središču ukrivljenosti. Potem je $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t + \dfrac{v^2}{R}\vec{e}_n$ in velikost celotnega pospeška $a = \sqrt{a_t^2 + a_r^2}$. Kjer tir ni ukrivljen, je $a_r = 0$ in $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\vec{e}_t$. *Skica dokaza:* odvajamo $\vec{v} = v\vec{e}_t$ kot produkt; ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$ (podrobno v razdelku »Bolj natančno«).
 
 **7. Poševni met.** Telo vržemo z začetno hitrostjo $v_0$ pod kotom $\alpha$ glede na vodoravnico. Zračni upor zanemarimo, os $y$ kaže navzgor, pospešek je $\vec{a} = (0, -g)$. Komponenti gibanja sta neodvisni:
 
@@ -125,7 +125,7 @@ $v = v_0 + at$, $s = v_0 t + \tfrac{1}{2}at^2$
 **Rešitev:**
 
 1. Hitrost pretvorimo v $\mathrm{m/s}$, ker je čas v sekundah: $v = 100\,\mathrm{km/h} = 100/3{,}6\,\mathrm{m/s} \approx 27{,}8\,\mathrm{m/s}$.
-2. Pospešek je stalen, zato iz $v = v_0 + at$ sledi $a = (v - v_0)/t = 27{,}8\,\mathrm{m/s} / 8{,}0\,\mathrm{s} \approx 3{,}47\,\mathrm{m/s^2}$.
+2. Pospešek je stalen, zato iz $v = v_0 + at$ sledi $a = (v - v_0)/t = 27{,}8\,\mathrm{m/s} / 8{,}0\,\mathrm{s} \approx 3{,}47\,\mathrm{m/s^2}$ (računano z nezaokroženo hitrostjo).
 3. Ker je $v_0 = 0$, ostane le člen s pospeškom: $s = \tfrac{1}{2}at^2 = \tfrac{1}{2} \cdot 3{,}47\,\mathrm{m/s^2} \cdot (8{,}0\,\mathrm{s})^2 \approx 111\,\mathrm{m}$.
 4. Preizkus s povprečno hitrostjo: $s = \tfrac{v_0 + v}{2}\,t = 13{,}9\,\mathrm{m/s} \cdot 8{,}0\,\mathrm{s} \approx 111\,\mathrm{m}$.
 5. Odgovor: pospešek je približno $3{,}47\,\mathrm{m/s^2}$, avtomobil pa prevozi približno $111\,\mathrm{m}$.
@@ -233,7 +233,7 @@ Z roba ravne strehe na višini $12\,\mathrm{m}$ vržemo žogo s hitrostjo $15\,\
 1. Izhodišče postavimo ob vznožje stavbe pod točko meta, os $y$ navzgor: $y_0 = 12\,\mathrm{m}$, $v_x = 15\cos 30^\circ\,\mathrm{m/s} \approx 12{,}99\,\mathrm{m/s}$, $v_{0y} = 15\sin 30^\circ\,\mathrm{m/s} = 7{,}5\,\mathrm{m/s}$.
 2. Pristanek je pri $y = 0$: $12 + 7{,}5t - 4{,}905t^2 = 0$. Pozitivna rešitev kvadratne enačbe: $t = \dfrac{7{,}5 + \sqrt{7{,}5^2 + 4 \cdot 4{,}905 \cdot 12}}{2 \cdot 4{,}905}\,\mathrm{s} = \dfrac{7{,}5 + 17{,}08}{9{,}81}\,\mathrm{s} \approx 2{,}51\,\mathrm{s}$.
 3. Vodoravno je gibanje enakomerno: $D = v_xt = 12{,}99 \cdot 2{,}505\,\mathrm{m} \approx 32{,}5\,\mathrm{m}$.
-4. Navpična hitrost ob pristanku: $v_y = 7{,}5 - 9{,}81 \cdot 2{,}505\,\mathrm{m/s} \approx -17{,}08\,\mathrm{m/s}$, zato $v = \sqrt{12{,}99^2 + 17{,}08^2}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. Preizkus z $v^2 = v_0^2 + 2gh$: $\sqrt{225 + 2 \cdot 9{,}81 \cdot 12}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. ✓
+4. Navpična hitrost ob pristanku: $v_y = 7{,}5 - 9{,}81 \cdot 2{,}5055\,\mathrm{m/s} \approx -17{,}08\,\mathrm{m/s}$, zato $v = \sqrt{12{,}99^2 + 17{,}08^2}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. Preizkus z $v^2 = v_0^2 + 2gh$: $\sqrt{225 + 2 \cdot 9{,}81 \cdot 12}\,\mathrm{m/s} \approx 21{,}5\,\mathrm{m/s}$. ✓
 5. Kot pod vodoravnico: $\tan\beta = 17{,}08/12{,}99 \approx 1{,}315$, $\beta \approx 52{,}7^\circ$.
 6. V najvišji točki je $\vec{v}$ vodoraven, $\vec{g}$ pa pravokoten nanj: $a_t = 0$, $a_r = g = 9{,}81\,\mathrm{m/s^2}$.
 7. Iz $a_r = v^2/R$ sledi $R = v_x^2/g = 12{,}99^2/9{,}81\,\mathrm{m} \approx 17{,}2\,\mathrm{m}$.
@@ -309,7 +309,7 @@ Gibanje delca je podano z $\vec{r}(t) = (3{,}0\,\mathrm{m/s} \cdot t)\,\vec{i} +
 
 $$\vec{a} = \frac{\mathrm{d}v}{\mathrm{d}t}\,\vec{e}_t + v\,\frac{\mathrm{d}\vec{e}_t}{\mathrm{d}t}.$$
 
-Ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$; njegova velikost je $v/R$, kjer je $R$ krivinski polmer tira. Tako dobimo $\vec{a} = a_t\vec{e}_t + \frac{v^2}{R}\vec{e}_n$.
+Ker je $|\vec{e}_t| = 1$, je $\mathrm{d}\vec{e}_t/\mathrm{d}t$ pravokoten na $\vec{e}_t$; njegova velikost je $v/R$, kjer je $R$ krivinski polmer tira. Kjer je tir ukrivljen, tako dobimo $\vec{a} = a_t\vec{e}_t + \frac{v^2}{R}\vec{e}_n$.
 
 **Kroženje v polarnih koordinatah.** Za $\vec{r} = r(\cos\varphi, \sin\varphi)$ s stalnim $r$ in $\varphi(t)$ odvajamo: $\vec{v} = r\dot{\varphi}(-\sin\varphi, \cos\varphi)$ in $\vec{a} = r\ddot{\varphi}(-\sin\varphi, \cos\varphi) - r\dot{\varphi}^2(\cos\varphi, \sin\varphi)$. Prvi člen je tangentni pospešek $\alpha r$, drugi radialni $-\omega^2\vec{r}$.
 
