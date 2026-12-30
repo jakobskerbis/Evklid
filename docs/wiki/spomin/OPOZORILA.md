@@ -17,3 +17,5 @@
 - PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): **spor z main**, CI rdeč (1)
 - [ADR-000154](cakajo/ADR-000154.md): PR #1700 je združen 30. 12. 2026, izvedba pa »V IZVEDBI«
 - register: ADR-000154: povezane kaže na neobstoječ ADR-000140
+- register: ADR-000155: izjema_od kaže na neobstoječ ADR-000140
+- register: ADR-000155: izjema_od kaže na neobstoječ ADR-000083

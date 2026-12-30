@@ -32,6 +32,7 @@
 
 ## Zadnje odločitve
 
+- 30. 12. 2026 [ADR-000155](cakajo/ADR-000155.md) Lekcije za fiziko na UL FMF se združijo brez kartice
 - 29. 12. 2026 [ADR-000154](cakajo/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).
