@@ -21,6 +21,10 @@ test("AUDIT-384: necela rešitev sistema ostane necela", () => {
   assert.deepEqual(sistem("100x+99y=199;99x+98y=197"), [[1, 1], "x = 1,\\quad y = 1"]);
   assert.deepEqual(sistem("x+y=2;x+1.000001y=2.000001"), [[1, 1], "x = 1,\\quad y = 1"]);
   assert.equal(sistem("-8.00001*x+1.000001*y=136.000168;-8*x+1*y=136")[1], "x = -16,\\quad y = 8");
+  // šum se oceni za vsako neznanko posebej: slabo pogojen del ne zaokroži drugih (potrditveni pregled)
+  assert.match(sistem("x+y=2;x+1.0000001y=2.0000001;z=1000000.0001")[1], /z = 1000000\{,\}0001$/);
+  assert.equal(sistem("x+y=12.000000001;x+1.0001y=12.000700001")[1], "x = 5{,}000000001,\\quad y = 7");
+  assert.match(sistem("-15x+4.1y-12z=137.99999999985;-16x-12y-18z=167.99999999984;-15x+4y-12z=137.99999999985")[1], /^x = -5\{,\}99999999999,/);
   // kot prej: šum zaokrožitve da celo število ali ulomek
   assert.deepEqual(sistem("0.1x+0.2y=0.3;x-y=0"), [[1, 1], "x = 1,\\quad y = 1"]);
   assert.equal(sistem("3x+y=1;x+3y=2")[1], "x = \\frac{1}{8},\\quad y = \\frac{5}{8}");

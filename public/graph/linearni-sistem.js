@@ -44,6 +44,8 @@ export function solveLinear(Gs, unknowns) {
   // Gaussova eliminacija z delnim pivotiranjem
   const k2 = (m) => (m > 0 && Number.isFinite(m) ? 2 ** -Math.round(Math.log2(m)) : 1); // merilo vrstice: potenca 2 (točno)
   const M = A.map((row, i) => [...row, Math.abs(c0[i]) < 1e-13 * mera[i] ? 0 : -c0[i]].map((v) => v * k2(Math.max(...row.map(Math.abs))))); // vrstice ~1: 10⁻⁶ ob 10⁶ (AUDIT-301)
+  // desno še enotska matrika (v merilu vrstice): po eliminaciji vrstica inverza, iz nje šum vsake neznanke (AUDIT-384)
+  M.forEach((row, i) => row.push(...M.map((_, k) => (k === i ? k2(Math.max(...A[i].map(Math.abs))) : 0))));
   const stolpec = A[0].map((_, j) => Math.max(...M.map((r) => Math.abs(r[j]))));
   let rank = 0;
   const pivCol = [];
@@ -55,37 +57,28 @@ export function solveLinear(Gs, unknowns) {
     for (let i = 0; i < M.length; i++) {
       if (i === rank) continue;
       const f = M[i][col] / M[rank][col];
-      for (let k = col; k <= n; k++) M[i][k] -= f * M[rank][k];
+      for (let k = col; k < M[i].length; k++) M[i][k] -= f * M[rank][k];
     }
     pivCol.push(col);
     rank++;
   }
   // protislovje: ostanek desne strani nad šumom zaokrožitve členov (x + y = 2, x + y = 2 + 10⁻¹⁰ nima rešitve, AUDIT-341)
   const sum = Math.max(...A.map((row, i) => k2(Math.max(...row.map(Math.abs))) * Math.max(mera[i], Math.abs(c0[i]))));
-  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 4e-15 * Math.max(sum, ...row.map(Math.abs)));
+  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 4e-15 * Math.max(sum, ...row.slice(0, n + 1).map(Math.abs)));
   if (inconsistent) return { kind: "system", unknowns, none: true };
   if (rank < n) return { kind: "system", unknowns, many: true };
   const values = new Array(n);
   pivCol.forEach((col, r) => (values[col] = M[r][n] / M[r][col]));
-  // celo število le, kadar ga potrdijo enačbe: zaokrožena neznanka ne sme povečati ostanka nad šum zaokrožitve členov
-  // (−30 + 6·10⁻¹⁰ ob −2·10⁷ je −30; 10⁹ + 0,5 ni 10⁹ + 1: ostanek 1; AUDIT-384, prej zaokroževanje na 10⁻⁹)
-  // slabo pogojen sistem (−8,00001x + 1,000001y, x − 1,000001y): rešitev je manj natančna, ostanek dovolimo večji za
-  // razmerje pivotov K (ocena pogojenosti vrstic, merjenih na ~1)
-  const piv = pivCol.map((col, r) => Math.abs(M[r][col]));
-  const K = Math.max(1, Math.max(...piv) / Math.min(...piv));
-  const r0 = Gs.map((G) => Math.abs(G(values)));
-  const velja = (vec) => Gs.every((G, i) => Math.abs(G(vec)) <= Math.max(4 * r0[i], 64 * K * Number.EPSILON * (G.mera?.(vec) ?? 1)));
-  const celo = values.map((x) => (Math.abs(x) < 1e-12 ? 0 : Math.round(x)));
-  const blizu = values.map((x, j) => celo[j] !== x && Math.abs(x - celo[j]) < 1e-9 * Math.max(1, Math.abs(x)));
-  // najprej vse skupaj (slabo pogojen sistem: napaki x in y sta povezani, 100x + 99y = 199), nato vsako posebej
-  const skupaj = values.map((x, j) => (blizu[j] ? celo[j] : x));
-  if (blizu.some(Boolean) && velja(skupaj)) skupaj.forEach((x, j) => (values[j] = x));
-  else
-    blizu.forEach((b, j) => {
-      const poskus = values.slice();
-      poskus[j] = celo[j];
-      if (b && velja(poskus)) values[j] = celo[j];
-    });
+  // šum vsake neznanke: x_j = Σ inv_ji·b_i, napaka b_i in členov je ~ε·(|b_i| + Σ_k |a_ik·x_k|) (zapis decimalnih
+  // koeficientov), zato |Δx_j| ≲ 2ε·Σ_i |inv_ji|·(|b_i| + Σ_k |a_ik·x_k|).
+  // Celo število le znotraj tega šuma (in kot prej znotraj 10⁻⁹): 10⁹ + 0,5 ni 10⁹ + 1, slabo pogojen 100x + 99y = 199
+  // da 1 in 1 (AUDIT-384; prej zaokroževanje na 10⁻⁹ ne glede na natančnost)
+  const sumX = values.map(() => 0);
+  pivCol.forEach((col, r) => (sumX[col] = (2 * Number.EPSILON * M[r].slice(n + 1).reduce((s, v, i) => s + Math.abs(v) * (Math.max(mera[i], Math.abs(c0[i])) + A[i].reduce((t, a, k) => t + Math.abs(a * values[k]), 0)), 0)) / Math.abs(M[r][col])));
+  values.forEach((x, j) => {
+    const c = Math.abs(x) < 1e-12 ? 0 : Math.round(x);
+    if (Math.abs(x - c) < 1e-9 * Math.max(1, Math.abs(x)) && Math.abs(x - c) <= Math.max(sumX[j], 1e-12 * Math.max(1, Math.abs(x)))) values[j] = c;
+  });
   // šum rešitve za izpis (systemTex): bližje celemu od tega ni »necelo«
-  return { kind: "system", unknowns, values, sum: 64 * K * Number.EPSILON * Math.max(1, ...values.map(Math.abs)) };
+  return { kind: "system", unknowns, values, sum: sumX };
 }
