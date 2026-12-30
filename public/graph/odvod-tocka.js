@@ -49,7 +49,7 @@ function preveri(f, x, d, rok, stevilski) {
   if (!fin(f0)) return NaN;
   const m = Math.max(1, Math.abs(x));
   const k0 = fin(d) ? d : 0;
-  let sumF = 0; // izmerjen šum f (ostanek pri koraku 10⁻¹²): zaokrožitev vmesnih računov (ln(x² + 1) pri 0,01: 1 + x²)
+  let sumF = 0; // izmerjen šum f (spodaj): zaokrožitev vmesnih računov (ln(x² + 1) pri 0,01: 1 + x²)
   const ocena = (s, k) => {
     const h = 1e-2 * m * 10 ** (-k / 2);
     const [a, b] = [val(x + s * h), val(x + 2 * s * h)];
@@ -104,17 +104,24 @@ function preveri(f, x, d, rok, stevilski) {
       1e-9 * Math.abs(val(x + s * 1e-2 * m) - f0),
       1e-300,
     );
-    let ostanek = Infinity;
     for (const k of stevilski ? [k0, 0] : [k0]) {
       const j = [1e-4, 1e-8, 1e-12].map((h) =>
         Math.abs(val(x + s * h * m) - f0 - s * h * m * k),
       );
       if (j.every(fin) && j[2] > sum && j[1] > 0.5 * j[0] && j[2] > 0.5 * j[1])
         return NaN;
-      // ostanek, ki se z manjšim korakom ne zmanjša, je šum; pri konici (√|x|) pada s korakom
-      if (j[2] >= 0.1 * j[1]) ostanek = Math.min(ostanek, j[2]);
     }
-    if (fin(ostanek)) sumF = Math.max(sumF, ostanek);
+  }
+  // šum f, izmerjen z drugimi diferencami s korakom 10⁻¹⁰ (dovolj za več ulp vmesnih vrednosti, ukrivljenost pa
+  // prispeva ~10⁻²⁰·f″), odmaknjeno od x za 10⁻⁶: tam je f gladka tudi ob vogalu ali konici v x, zato so te razlike
+  // le zaokrožitev, tudi vmesnih računov
+  for (const s of [-1, 1]) {
+    const c = x + s * 1e-6 * m;
+    const y = [0, 1, 2, 3, 4].map((i) => val(c + s * i * 1e-10 * m));
+    for (let i = 1; i < 4; i++) {
+      const g = Math.abs(y[i + 1] - 2 * y[i] + y[i - 1]) / 4;
+      if (fin(g)) sumF = Math.max(sumF, g);
+    }
   }
   // enostranska odvoda drugega reda pri vedno manjšem h; meja napake ocene je večja razlika do sosednjih ocen
   // (korak ×√10 in ÷√10, ena sama lahko slučajno sovpade) in šum zaokrožitve
