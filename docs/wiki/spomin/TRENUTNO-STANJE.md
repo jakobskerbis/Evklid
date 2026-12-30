@@ -52,6 +52,7 @@
 
 ## Zadnje odločitve
 
+- 30. 12. 2026 [ADR-000165](cakajo/ADR-000165.md) Za prevod v angleščino omejitev pomočnikov ne velja
 - 30. 12. 2026 [ADR-000164](cakajo/ADR-000164.md) Prevod celega Evklida v angleščino je prednostna naloga
 - 30. 12. 2026 [ADR-000163](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000163.md) Nov videz sloga Čist: »Globina« s 3D ikonami
 - 24. 12. 2026 [ADR-000139](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000139.md) Sedanji videz in navigacija ostaneta
@@ -61,6 +62,5 @@
 - 26. 11. 2026 [ADR-000159](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000159.md) Postopno uvajanje v produkcijo in hitra vrnitev
 - 26. 11. 2026 [ADR-000158](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000158.md) Zunanji varnostni pregled pred javno komercialno objavo
 - 26. 11. 2026 [ADR-000157](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000157.md) V preglede vključi tudi človeške strokovnjake
-- 26. 11. 2026 [ADR-000156](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/odlocitve/ADR-000156.md) Meri tudi pokritost, nepreverjene trditve in lažne alarme; neodvisen nabor za biologijo
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).
