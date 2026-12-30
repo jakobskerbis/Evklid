@@ -7,7 +7,7 @@ import { dateText } from "./datum.js";
 import { openProfileMenu } from "./profile-menu.js";
 import { vRoku } from "./kliki.js";
 import { termsField, clearCheckout, watchReturnFromPay, isStoreApp } from "./pay-ui.js";
-import { clearPrivate, checkOwner, endedSession, odgovoriPredOdjavo, zvezekPoslji } from "./offline.js";
+import { clearPrivate, checkOwner, endedSession, odgovoriPredOdjavo, posljiPrve, zvezekPoslji } from "./offline.js";
 import { landingHtml, priceText } from "./pristajalna.js";
 import { currentSource } from "./vir.js";
 import { soglasjeHtml, zaKogaHtml } from "./soglasje-profila.js";
@@ -101,6 +101,7 @@ function watchTakenProfiles() {
   const orig = window.fetch.bind(window);
   window.fetch = async (...args) => {
     let res = await orig(...args);
+    if (posiljaPredOdjavo && [409, 423].includes(res.status)) return res; // odgovori drugih profilov: okno ne sme čez odprtega
     // Zaklenjen račun: zavihek Račun in dejanja lastnika zahtevajo geslo računa. Po odklepu zahtevo ponovimo.
     if (res.status === 403) {
       const d = await res.clone().json().catch(() => null);
@@ -327,7 +328,7 @@ export function openProfileLock(student, students = []) {
     // (sicer bi aplikacija iz shranjene kopije spet pokazala isto okno in gumb bi bil videti mrtev).
     const out = $(".lock-logout", box);
     submit(out, async () => {
-      if (!(await smeOdjava())) return;
+      if (!(await smeOdjava((msg) => fail(out, msg)))) return; // obvestilo toast bi bilo pod tem oknom
       await logoutRequest();
       await finishLogout();
     });
@@ -1432,10 +1433,10 @@ async function logoutRequest() {
 
 // Zvezek: strani, ki še čakajo na strežnik, gredo pred odjavo nanj (AUDIT-179, public/offline.js). true = odjava sme
 // naprej; brez povezave obvestilo in ne; strani, ki jih strežnik ni sprejel, izgubi le s potrditvijo.
-async function zvezekPredOdjavo() {
+async function zvezekPredOdjavo(javi) {
   const r = await zvezekPoslji();
   if (!r.ostale) return true;
-  if (r.mreza) return (toast(t("lock.offline")), false);
+  if (r.mreza) return (javi(t("lock.offline")), false);
   return confirm(t("logout.zvezekUnsaved", { n: r.ostale }));
 }
 
@@ -1444,12 +1445,16 @@ async function zvezekPredOdjavo() {
 const poslji = () => odgovoriPredOdjavo(api, (n) => alert(t("off.skipped", { n })));
 
 // Vse, kar še čaka na napravi, gre pred odjavo na strežnik. true = odjava sme naprej; prve odgovore iz učbenika
-// (AUDIT-330) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo.
-async function smeOdjava() {
-  const n = await poslji();
-  if (n && navigator.onLine === false) return (toast(t("lock.offline")), false);
-  if (n && !confirm(t("logout.answersUnsaved", { n }))) return false;
-  return zvezekPredOdjavo();
+// (AUDIT-330) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo. javi: obvestilo brez povezave.
+let posiljaPredOdjavo = false;
+async function smeOdjava(javi = toast) {
+  posiljaPredOdjavo = true;
+  const n = await poslji().finally(() => (posiljaPredOdjavo = false));
+  if (n && navigator.onLine === false) return (javi(t("lock.offline")), false);
+  if ((!n || confirm(t("logout.answersUnsaved", { n }))) && (await zvezekPredOdjavo(javi))) return true;
+  const odprt = () => store.get("studentId");
+  if (n && odprt()) posljiPrve(api, odprt(), odprt); // učenec ostane: odgovori se spet pošiljajo sami
+  return false;
 }
 
 // Po odjavi na strežniku: naprava se pobriše (P7) in stran se odpre na začetku.
@@ -1464,25 +1469,24 @@ async function finishLogout() {
 export let odjavaTece = false;
 export const predOdjavo = new Set(); // obljube dela v ozadju, ki naj se konča pred odjavo (public/app.js)
 
+// Vrne true, ko je odjava opravljena (stran se zamenja). Drugi dotik med odjavo ne sproži še ene.
 export async function logout() {
-  if (status?.parent?.guest && !confirm(t("guest.logoutConfirm"))) return;
+  if (odjavaTece || (status?.parent?.guest && !confirm(t("guest.logoutConfirm")))) return false;
   odjavaTece = true;
   // Neposlani odgovori in strani zvezka gredo pred odjavo na strežnik; brez potrditve odjava ne izbriše ničesar.
-  if (!(await smeOdjava())) {
-    odjavaTece = false;
-    return;
-  }
+  if (!(await smeOdjava())) return (odjavaTece = false);
   // Zahteve dela v prostem času, ki so že na poti (liga vnaprej), naj pridejo na strežnik pred odjavo (največ 3 s).
-  await Promise.race([Promise.all([...predOdjavo].map((f) => f())), new Promise((r) => setTimeout(r, 3000))]);
+  await Promise.race([Promise.allSettled([...predOdjavo].map((f) => f())), new Promise((r) => setTimeout(r, 3000))]);
   try {
     await logoutRequest();
   } catch (err) {
     if (unreachable(err)) {
-      odjavaTece = false;
-      return toast(t("lock.offline")); // brez strežnika odjava ni mogoča
+      toast(t("lock.offline")); // brez strežnika odjava ni mogoča
+      return (odjavaTece = false);
     }
   }
   await finishLogout();
+  return true;
 }
 
 // Za zavihek Račun (public/racun.js): stanje in pomožne funkcije tega modula (žive vezave).

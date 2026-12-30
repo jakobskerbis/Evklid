@@ -38,8 +38,8 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
   };
   const zapisi = () => store.db.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM skill_results WHERE source = 'lesson'").get().n;
   const vprasanja = loadLesson(TEMA).checks.map((v, q) => ({ v, q })).filter(({ v }) => Array.isArray(v.options) && Number.isInteger(v.correct));
-  const vrsta = (n) => vprasanja.slice(0, n).map(({ v, q }) => ({ o: v.correct, topic: TEMA, q, dan: danes() }));
-  assert.ok(vprasanja.length >= 2);
+  const vrsta = (n, od = 0) => vprasanja.slice(od, od + n).map(({ v, q }) => ({ o: v.correct, topic: TEMA, q, dan: danes() }));
+  assert.ok(vprasanja.length >= 3);
 
   // Nova naprava s prijavljenim računom in (izpad) strežnikom, ki odgovorov ne sprejme. cakaj(n): n čakajočih odgovorov,
   // šele po zagonu, ker ta pobriše podatke, ki niso od prijavljenega računa (checkOwner).
@@ -47,7 +47,7 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
     const ctx = await chromium.newContext({ locale: "sl-SI", serviceWorkers: "block", reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
     await ctx.addCookies(Object.entries(jar).map(([name, value]) => ({ name, value, url: base })));
     const p = await ctx.newPage();
-    const o = { p, izpad: true, dialogi: [], sprejmi: false, napake: [], cakaj: (n) => p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [`evklid.offline.prvi.${sid}`, vrsta(n)]), naNapravi: () => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]").length, `evklid.offline.prvi.${sid}`) };
+    const o = { p, izpad: true, dialogi: [], sprejmi: false, napake: [], cakaj: (n, od) => p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [`evklid.offline.prvi.${sid}`, vrsta(n, od)]), naNapravi: () => p.evaluate((k) => JSON.parse(localStorage.getItem(k) || "[]").length, `evklid.offline.prvi.${sid}`) };
     p.on("pageerror", (e) => o.napake.push(e.message));
     p.on("dialog", (d) => (o.dialogi.push(d.message()), o.sprejmi ? d.accept() : d.dismiss()));
     await p.route("**/lesson-check", (r) => (o.izpad ? r.fulfill({ status: 503, contentType: "text/html", body: "ni na voljo" }) : r.continue()));
@@ -103,19 +103,22 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       assert.equal(p.url().includes("odjava=1"), false, "brez potrditve ni odjave");
       assert.equal(await o.naNapravi(), 2, "odgovora ostaneta na napravi");
       assert.equal((await c(`/api/students/${sid}`, undefined, "GET")).status, 200, "seja velja");
+      // Učenec ostane: ko strežnik spet dela, gresta odgovora nanj sama.
+      o.izpad = false;
+      await p.waitForFunction((k) => !localStorage.getItem(k), `evklid.offline.prvi.${sid}`, { timeout: 20000 });
+      assert.equal(zapisi(), 2, "odgovora sta shranjena");
       // Brez povezave: samo obvestilo, brez vprašanja.
+      await o.cakaj(1, 2);
       await p.context().setOffline(true);
       await klik(p, "#logout-btn");
       await p.waitForFunction((b) => document.querySelector("#toast:not([hidden])")?.textContent === b, SL["lock.offline"], { timeout: 20000 });
       assert.equal(o.dialogi.length, 1, "brez povezave ni vprašanja");
-      assert.equal(await o.naNapravi(), 2);
-      // Strežnik spet dela: odgovora gresta nanj, odjava brez vprašanja.
-      o.izpad = false;
+      assert.equal(await o.naNapravi(), 1);
+      // S povezavo: odgovor gre na strežnik, odjava brez vprašanja.
       await p.context().setOffline(false);
-      await p.waitForTimeout(300);
       await odjavljen(p, "#logout-btn");
       assert.equal(o.dialogi.length, 1, "brez vprašanja");
-      assert.equal(zapisi(), 2, "izgubljenih odgovorov: 0");
+      assert.equal(zapisi(), 3, "izgubljenih odgovorov: 0");
     });
 
     // Potrditev: učenec se odjavi, odgovor gre z naprave.
@@ -125,7 +128,7 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       await racun(o.p);
       await o.cakaj(1);
       o.sprejmi = true;
-      await odjavljen(o.p, "#logout-btn");
+      await Promise.all([o.p.waitForURL(/odjava=1/, { timeout: 30000 }), o.p.evaluate(() => [1, 2].forEach(() => document.querySelector("#logout-btn").click()))]); // dvojni dotik: eno vprašanje
       assert.deepEqual(o.dialogi, [SL["logout.answersUnsaved"].one.replace("{n}", "1")]);
       assert.equal(await o.naNapravi(), 0);
     });
@@ -145,6 +148,14 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       await o.cakaj(1);
       await vprasa(o, "#lock-logout", SL["logout.answersUnsaved"].one.replace("{n}", "1"));
       assert.equal(await o.naNapravi(), 1);
+      // Brez povezave: obvestilo v oknu (toast je pod njim), odgovor ostane.
+      await o.p.context().setOffline(true);
+      await klik(o.p, "#lock-logout");
+      await o.p.waitForSelector(".lock-logout .form-error:visible", { timeout: 20000 });
+      assert.equal(await o.p.textContent(".lock-logout .form-error"), SL["lock.offline"]);
+      assert.equal(o.dialogi.length, 1);
+      assert.equal(await o.naNapravi(), 1);
+      await o.p.context().setOffline(false);
       o.sprejmi = true;
       await odjavljen(o.p, "#lock-logout");
       assert.equal(await o.naNapravi(), 0);
