@@ -1,6 +1,6 @@
 # Deli kode in lastniki
 
-> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit 1f2af92ced); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
+> Samodejno ustvarjeno z `node scripts/wiki.mjs` (2026-12-30, izhodiščni commit ef98522fe7); vir: mape `server/`, `public/`, lastniki iz [Koordinacije](../../koordinacija.md) §3. Ne urejaj ročno. Nazaj na [Domov](../Domov.md).
 
 Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka datoteka posebej: [Zemljevid kode](../../zemljevid-kode.md); razlaga: [Zgradba](../Zgradba.md).
 
@@ -16,7 +16,7 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `server/jedro/` | 22 | 3198 | [vidnost.js](https://github.com/jakobskerbis/Evklid/blob/main/server/jedro/vidnost.js) Vidnost v iskalnikih in pri pomočnikih AI (j 2026-11-10): Google AI je evklid.app zamenjal s tujimi projekti | – |
 | `server/mobile/` | 12 | 1567 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/server/mobile/index.js) Strežniški del mobilne aplikacije (mobile/): prijava brez piškotkov, prijava z Apple, | – |
 | `server/napredek/` | 6 | 2596 | [progress.js](https://github.com/jakobskerbis/Evklid/blob/main/server/napredek/progress.js) Napredovanje: prilagodljiva težavnost, obvladanje tem, odklepanje sklopov, | – |
-| `server/orodja/` | 9 | 3605 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/orodja/ustno.js) Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). | – |
+| `server/orodja/` | 9 | 3611 | [ustno.js](https://github.com/jakobskerbis/Evklid/blob/main/server/orodja/ustno.js) Ustno spraševanje (»Vprašaj me«, korak 1 predloga; j potrdil 10. 11. 2026 z vsemi priporočili). | – |
 | `server/pilot/` | 12 | 4106 | [pilot-naloge.js](https://github.com/jakobskerbis/Evklid/blob/main/server/pilot/pilot-naloge.js) Naloge za člane pilota (j 2026-11-06): »Pomagaj izboljšati Evklid« v zavihku Jaz. | – |
 | `server/placila/` | 9 | 2102 | [odstop.js](https://github.com/jakobskerbis/Evklid/blob/main/server/placila/odstop.js) Funkcija za odstop od pogodbe (ZVPot-1A, nov 138.a člen; Direktiva (EU) 2023/2673, člen 11a Direktive 2011/83/EU). | – |
 | `server/poraba/` | 8 | 1812 | [usage.js](https://github.com/jakobskerbis/Evklid/blob/main/server/poraba/usage.js) Poraba AI: beleženje žetonov in stroška, dnevne omejitve, mesečni proračun. | – |
@@ -35,8 +35,8 @@ Kje je kaj in koga vprašati. Brez lastnika = pravila za skupne datoteke. Vsaka 
 | `public/ (vrh mape)` | 156 | 46090 | [app.js](https://github.com/jakobskerbis/Evklid/blob/main/public/app.js) Evklid – odjemalec (brez ogrodja). | Prevzemi kalkulator |
 | `public/ai-oznaka/` | 3 | 184 | [ai-oznaka.js](https://github.com/jakobskerbis/Evklid/blob/main/public/ai-oznaka/ai-oznaka.js) Oznaka »pogovarjaš se z umetno inteligenco, ne s človekom« (EU AI Act, čl. 50(1); j 18. 11. 2026). | – |
 | `public/games/` | 44 | 31835 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/games/index.js) Razdelek IGRE: mreža pisanih ploščic (kot na portalih z igrami), filtri po področjih in vrstah, | – |
-| `public/graph/` | 56 | 31557 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
-| `public/i18n/` | 3 | 5577 | [sl.js](https://github.com/jakobskerbis/Evklid/blob/main/public/i18n/sl.js) Izvirna (slovenska) besedila vmesnika. Prevodi so v public/i18n/ui/<koda>.json z istimi ključi. | vsak dodaja svoje ključe, samo v 6 živih jezikih |
+| `public/graph/` | 57 | 31705 | [math.js](https://github.com/jakobskerbis/Evklid/blob/main/public/graph/math.js) Grafični kalkulator – jedro: branje izrazov, računanje, odvodi in zapis v TeX. | Prevzemi kalkulator |
+| `public/i18n/` | 3 | 5580 | [sl.js](https://github.com/jakobskerbis/Evklid/blob/main/public/i18n/sl.js) Izvirna (slovenska) besedila vmesnika. Prevodi so v public/i18n/ui/<koda>.json z istimi ključi. | vsak dodaja svoje ključe, samo v 6 živih jezikih |
 | `public/mat/` | 2 | 635 | [govor.js](https://github.com/jakobskerbis/Evklid/blob/main/public/mat/govor.js) Izgovor formul za bralnike zaslona (K-11, j 26. 11. 2026: »Da, v ločenem PR«). | – |
 | `public/mikroskop/` | 20 | 8801 | [index.js](https://github.com/jakobskerbis/Evklid/blob/main/public/mikroskop/preparati/index.js) Seznam preparatov mikroskopa (docs/mikroskop.md): id → datoteka in izvoz. Datoteka s senčilnikom se naloži šele ob | – |
 | `public/naloga-pole/` | 2 | 242 | [klepet.js](https://github.com/jakobskerbis/Evklid/blob/main/public/naloga-pole/klepet.js) Naloga iz pretekle pole, omenjena v klepetu (j 19. 11. 2026: »naj učenec napiše številko naloge, raven in predmet in | – |

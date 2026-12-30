@@ -1205,11 +1205,22 @@ export const M = {
  * Vrne { i, value } (i = mesto neznanke 0–3) ali { error: "count" | "zero" }.
  * Velja a·d = b·c; za neznanko delimo s številom na nasprotnem mestu.
  */
+/** AX = B za vse stolpce B (AUDIT-348: prej le prvi): { X } ali { none } ali { many }. */
+export function solveAXB(A, B) {
+  const rs = B[0].map((_, j) => M.solve(A, B.map((x) => x[j])));
+  if (rs.some((r) => r.none)) return { none: true };
+  if (rs.some((r) => r.many)) return { many: true };
+  return { X: A.map((_, i) => rs.map((r) => r.x[i])) };
+}
+
 export function solveRatio(vals) {
   const miss = vals.map((v, i) => (Number.isFinite(v) ? -1 : i)).filter((i) => i >= 0);
   if (miss.length !== 1) return { error: "count" };
   const i = miss[0];
   const [a, b, c, d] = vals;
+  // b in d sta delitelja razmerja: ne smeta biti 0 ne dana ne izračunana (2 : 3 = 0 : x, AUDIT-347); 0 : 3 = 0 : x velja za vsak x ≠ 0
+  if (b === 0 || d === 0) return { error: "zero" };
+  if ((i === 1 || i === 3) && a === 0 && c === 0) return { error: "all" };
   const [num, den] = [
     [b * c, d],
     [a * d, c],
@@ -1218,6 +1229,7 @@ export function solveRatio(vals) {
   ][i];
   if (den === 0) return { error: "zero" };
   const v = num / den;
+  if ((i === 1 || i === 3) && v === 0) return { error: "zero" };
   return { i, value: Math.abs(v) < 1e-6 ? v : clean(v) }; // clean bi 2 : 3 = 10⁻¹³ : x zaokrožil na 0
 }
 
