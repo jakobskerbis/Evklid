@@ -343,7 +343,7 @@ Razlika od mreže: vrvica prenese le nateg, palica pa tudi tlak. Zato so paličj
 - Sile ostanejo enake, ker se paličje ne spremeni.
 ~ Sile so odvisne od obtežbe, ne le od geometrije. Pri obrnjeni obtežbi se obrne tudi rešitev enačb.
 - Spremenijo se le reakcije, palice ostanejo enake.
-~ Reakcije in sile v palicah so povezane z ravnotežjem vozlišč: če se spremenijo reakcije, se spremenijo tudi sile.
+~ Reakcije in sile v palicah so povezane z ravnotežjem vozlišč: ko se pri obrnjeni obtežbi obrnejo reakcije, se obrnejo tudi sile v palicah.
 > Enačbe ravnotežja so linearne, zato obrnjena obtežba obrne vse sile. Vitke palice, ki so bile prej le napete, se lahko pod tlakom uklonijo.
 
 ? Pri metodi prereza iščeš silo v spodnjem pasu. Prerezal si zgornji pas, diagonalo in spodnji pas. Kateri korak je napačen? (1) Izračunam reakcije. (2) Sile treh rezanih palic narišem stran od levega dela. (3) Momentno enačbo zapišem okoli levega krajišča spodnjega pasu. (4) Iz nje izračunam silo spodnjega pasu.
