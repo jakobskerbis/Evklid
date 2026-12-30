@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: (ločen HEAD)
-commit: d40017a4e1f9
+commit: "943f8fd05ef2"
 pr: ["1697", "1696", "1701", "1708"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T07:56Z
+posodobljeno: 2026-12-30T09:56Z
 prebral: 2026-12-30T09:11Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,7 +18,7 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno objavo
+Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka na nočno objavo
 
 ## Naslednji korak
 
@@ -35,6 +35,7 @@ Vseh 31 odobrenih najdb in ostanek AUDIT-360 (#1708) so v main; čaka na nočno 
 
 ## Opravljeno
 
+- 2026-12-30 09:56Z: Združeno #1713: odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (AUDIT-330)
 - 2026-12-30 07:56Z: Združeno: #1708 (ostanek 360), #1709 (340–349, 351, kalkulator)
 - 2026-12-30 07:25Z: Ostanki po ponovnem pregledu ChatGPT ponovljeni: 360 v #1708, 326 v #1710 (skener), 323 pri kalkulatorju v ločenem PR, 275 zapisan kot skrajni rob
 - 2026-12-30 07:25Z: Zapora združitev odstranjena, vrstni red zapisan na plošči
