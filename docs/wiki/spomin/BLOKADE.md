@@ -5,6 +5,7 @@
 
 ## Niti
 
+- [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md): 2026-12-30 05:09Z: čaka združitev #1697
 - [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md): 2026-12-30 05:09Z: vrsta združitev: pred njo #1697 in #1695
 
 ## Odprte napake P0 in P1

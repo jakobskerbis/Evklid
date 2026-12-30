@@ -3,6 +3,14 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
 
+## Naredi skener zanesljiv
+
+- **Stanje:** DEJAVNA; **profil:** A; **področje:** skener; [Naredi skener zanesljiv](niti/naredi-skener-zanesljiv.md)
+- **Naročilo:** Skener naj bere in računa zanesljivo; j, 30. 12. 2026: popravi AUDIT-326, 328, 337 (P1), 339 in 350
+- **Naslednji korak:** Ko je #1697 združen, uskladi #1695 z main, združi ob zelenem CI in SHA pošlji niti revizije in niti kalkulatorja
+- **Veja:** `claude/project-thread-0kda1p` na `1ab2d1291c65`; **PR:** [#1695](https://github.com/jakobskerbis/Evklid/pull/1695) (odprt)
+- **Neizvedeno in znane napake:** 2026-12-30 05:09Z: znan robni primer 2^3^2/2 m
+
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** kalkulator in preverjanje odgovorov; [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md)
