@@ -3,6 +3,13 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
 
+## Naredi wiki za razvoj Evklida
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** wiki; [Naredi wiki za razvoj Evklida](niti/naredi-wiki-za-razvoj-evklida.md)
+- **Naročilo:** Wiki za razvoj (Obsidian, iPad, Android) in tedenski pregled izboljšav (ponedeljek)
+- **Naslednji korak:** Ponedeljkov pregled izboljšav; po združitvi prevzame objavo spletnega wikija ob spremembah
+- **Veja:** `main` na `c03f88307882`
+
 ## Naredi zvezek, ki bere in riše natančno
 
 - **Stanje:** PREMOR; **profil:** A; **področje:** Zvezek; [Naredi zvezek, ki bere in riše natančno](niti/naredi-zvezek-ki-bere-in-rise-natancno.md)
