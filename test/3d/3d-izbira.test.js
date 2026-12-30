@@ -142,7 +142,7 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
     const pecnica = vrstice.find((r) => r.ime === "Greater omentum");
     const izbranPecnica = await tap(pecnica.c, "veliki pečni");
     assert.equal(izbranPecnica, pecnica.id, `veliki pečni ni izbirljiv: tap na njegovo središče je izbral ${izbranPecnica}`);
-    // Kviz »Najdi«: skozi prosojno pečico se vidi tanko črevo, zato zadetek pove tudi, kaj je za njo (odgovor je pravilen).
+    // Kviz »Najdi«: skozi prosojno pečico se vidi tanko črevo, zato zadetek pove tudi, kaj je za njo (kviz ta del sprejme).
     const zaPecnico = await p.evaluate(() => {
       const o = {};
       for (let x = -0.3; x <= 0.3; x += 0.03) for (let y = -0.8; y <= 0.8; y += 0.05) {
