@@ -1,0 +1,26 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Povezane količine
+  - $\vec x\,' = A\vec x + \vec f$
+  - stabilna dela lahko sestavita nestabilno celoto
+- Posebne smeri
+  - $A\vec v = \lambda\vec v$, rešitev $\vec v\,e^{\lambda t}$
+  - $2 \times 2$: $\lambda^2 - (a+d)\lambda + (ad-bc) = 0$
+- Splošna rešitev
+  - vsota členov $C_i\vec v_ie^{\lambda_it}$
+  - začetek razstavi na lastne vektorje
+- Drugi primeri lastnih vrednosti
+  - $\alpha \pm i\beta$: spirala ali sklenjena krivulja
+  - dvojna: $e^{\lambda t}(t\vec v + \vec w)$
+- Prevedba višjega reda
+  - neznanke $y, y', \ldots, y^{(n-1)}$
+  - najprej deli z vodilnim koeficientom
+  - dve masi: štiri enačbe
+- Nehomogeni sistem
+  - ravnovesje: $A\vec x^* + \vec b = \vec 0$
+  - konstante opisujejo odmik od ravnovesja
+- Stabilnost
+  - vsi realni deli so negativni
+  - $2 \times 2$: sled $< 0$, determinanta $> 0$

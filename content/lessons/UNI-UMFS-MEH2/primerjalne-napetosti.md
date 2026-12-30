@@ -91,7 +91,7 @@ $\sigma_{\mathrm{pr,M}} = \sqrt{\sigma^2 + 3\tau^2}$, $\quad \sigma_{\mathrm{pr,
 
 **Rešitev:**
 
-1. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{60^2 + 3 \cdot 40^2} = 91{,}65\,\mathrm{MPa}$.
+1. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{60^2 + 3 \cdot 40^2} \approx 91{,}65\,\mathrm{MPa}$.
 2. Tresca: $\sigma_{\mathrm{pr,T}} = \sqrt{60^2 + 4 \cdot 40^2} = 100\,\mathrm{MPa}$.
 3. Obe vrednosti sta pod $120\,\mathrm{MPa}$. Tresca je večja, kot vedno.
 4. Odgovor: $\sigma_{\mathrm{pr,M}} \approx 91{,}7\,\mathrm{MPa}$, $\sigma_{\mathrm{pr,T}} = 100\,\mathrm{MPa}$; gred zdrži po obeh hipotezah.
@@ -111,9 +111,9 @@ $\sigma_{\mathrm{pr,T}} = \sigma_1 - \sigma_3$, $\quad \sigma_{\mathrm{pr,M}} = 
 
 1. Razvrstitev: $\sigma_1 = 45$, $\sigma_2 = 22{,}5$, $\sigma_3 = 0\,\mathrm{MPa}$. Ničla je tu najmanjša, zato je $\sigma_3$.
 2. Tresca: $\sigma_{\mathrm{pr,T}} = 45 - 0 = 45\,\mathrm{MPa}$. Razlika $45 - 22{,}5$ bi bila napačna, ker izpusti tretjo smer.
-3. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[22{,}5^2 + 22{,}5^2 + 45^2\right]} = 38{,}97\,\mathrm{MPa}$.
-4. Varnost po Tresci: $\nu_{\mathrm{T}} = \dfrac{300}{45} = 6{,}67$.
-5. Varnost po von Misesu: $\nu_{\mathrm{M}} = \dfrac{300}{38{,}97} = 7{,}70$.
+3. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[22{,}5^2 + 22{,}5^2 + 45^2\right]} \approx 38{,}97\,\mathrm{MPa}$.
+4. Varnost po Tresci: $\nu_{\mathrm{T}} = \dfrac{300}{45} \approx 6{,}67$.
+5. Varnost po von Misesu: $\nu_{\mathrm{M}} = \dfrac{300}{38{,}97} \approx 7{,}70$.
 6. Odgovor: $\nu_{\mathrm{T}} \approx 6{,}7$ in $\nu_{\mathrm{M}} \approx 7{,}7$. Sifon je z veliko rezervo varen. Kdor bi pri Tresci vzel $\sigma_1 - \sigma_2$, bi dobil dvakrat preveliko varnost.
 
 ### Primer 3 (težji): koliko navora prenese gred kuhinjskega robota
@@ -130,22 +130,22 @@ $\sigma = \dfrac{M}{W}$, $W = \dfrac{\pi d^3}{32}$; $\quad \tau = \dfrac{T}{W_p}
 **Rešitev:**
 
 1. Dopustna napetost: $\sigma_{\mathrm{dop}} = \dfrac{300}{2} = 150\,\mathrm{MPa}$.
-2. Odpornostna momenta: $W = 98{,}17\,\mathrm{mm^3}$ in $W_p = 196{,}35\,\mathrm{mm^3}$ (polarni je dvakrat večji).
-3. Upogibna napetost: $\sigma = \dfrac{5000}{98{,}17} = 50{,}93\,\mathrm{MPa}$.
-4. Iz pogoja izrazimo $\tau$: $\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{3}} = 81{,}46\,\mathrm{MPa}$. Upogib že porabi del dopustne napetosti, za torzijo ostane le preostali del.
-5. Navor: $T = 81{,}46 \cdot 196{,}35 = 15994\,\mathrm{N\,mm}$, torej $T \approx 16{,}0\,\mathrm{N\,m}$.
+2. Odpornostna momenta: $W \approx 98{,}17\,\mathrm{mm^3}$ in $W_p \approx 196{,}35\,\mathrm{mm^3}$ (polarni je dvakrat večji).
+3. Upogibna napetost: $\sigma = \dfrac{5000}{98{,}17} \approx 50{,}93\,\mathrm{MPa}$.
+4. Iz pogoja izrazimo $\tau$: $\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{3}} \approx 81{,}46\,\mathrm{MPa}$. Upogib že porabi del dopustne napetosti, za torzijo ostane le preostali del.
+5. Navor: $T = 81{,}46 \cdot 196{,}35 \approx 15994\,\mathrm{N\,mm}$, torej $T \approx 16{,}0\,\mathrm{N\,m}$.
 6. Po Tresci se spremeni le faktor pred $\tau^2$. Izračunaj sam.
 
 :::premisli
 Kolikšen je največji $T$ po Tresci?
 ---
-$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}5\,\mathrm{MPa}$, nato $T = 70{,}5 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.
+$\tau_{\max} = \sqrt{\dfrac{150^2 - 50{,}93^2}{4}} \approx 70{,}54\,\mathrm{MPa}$, nato $T = 70{,}54 \cdot 196{,}35 \approx 13850\,\mathrm{N\,mm} \approx 13{,}9\,\mathrm{N\,m}$. Tresca dopusti manj, ker je strožja.
 :::
 
 ## Pogoste napake
 
 - **Pozabljena ničla pri Tresci.** Ko sta obe glavni napetosti v ravnini pozitivni, je najmanjša $\sigma_3 = 0$. Kdor vzame $\sigma' - \sigma''$, upošteva le strig v ravnini, ne največjega, ki deluje na ploskvah zunaj nje. Pri sifonu bi to dalo $22{,}5$ namesto $45\,\mathrm{MPa}$.
-- **$\sqrt{\sigma^2 + 3\tau^2}$ za vsako stanje.** Ta oblika velja le, ko je ena normalna napetost $0$ (upogib s torzijo). Za stanje $\sigma_x$, $\sigma_y$, $\tau_{xy}$ najprej izračunaj glavne napetosti in uporabi splošno formulo.
+- **$\sqrt{\sigma^2 + 3\tau^2}$ za vsako stanje.** Ta oblika velja, ko je ena normalna napetost $0$ (upogib s torzijo), za poljubno stanje pa ne. Za stanje $\sigma_x$, $\sigma_y$, $\tau_{xy}$ najprej izračunaj glavne napetosti in uporabi splošno formulo.
 - **»Von Mises je bolj varen, ker je novejši.«** Ravno obratno: von Mises da manjšo ali enako $\sigma_{\mathrm{pr}}$. Tresca je konservativnejša, von Mises natančnejši za duktilne kovine.
 - **Duktilna hipoteza za krhko snov.** Za steklen pokrov ali keramično posodo von Mises lahko preceni nosilnost. Krhke snovi popustijo zaradi natega, zato uporabi $\sigma_{\mathrm{pr}} = \sigma_1$ in primerjaj z $R_m$.
 - **Primerjava s $\tau_{\mathrm{dop}}$.** $\sigma_{\mathrm{pr}}$ je normalna napetost in jo primerjaš s $\sigma_{\mathrm{dop}}$ iz nateznega preizkusa, ne s strižno dopustno napetostjo.
@@ -177,15 +177,15 @@ Jeklena gred s polnim krožnim prerezom je v nevarnem prerezu obremenjena z upog
 
 1. Dopustna napetost: $\sigma_{\mathrm{dop}} = \dfrac{360}{2{,}4} = 150\,\mathrm{MPa}$. Momenta: $M = 120000\,\mathrm{N\,mm}$, $T = 200000\,\mathrm{N\,mm}$.
 2. Za krožni prerez je $W_p = 2W$, zato $\sigma = \dfrac{M}{W}$ in $\tau = \dfrac{T}{2W}$. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\dfrac{M^2}{W^2} + 3\,\dfrac{T^2}{4W^2}} = \dfrac{\sqrt{M^2 + 0{,}75\,T^2}}{W}$. Tresca: $\sigma_{\mathrm{pr,T}} = \dfrac{\sqrt{M^2 + T^2}}{W}$.
-3. Števec po von Misesu: $\sqrt{120000^2 + 0{,}75 \cdot 200000^2} = 210713\,\mathrm{N\,mm}$.
-4. Števec po Tresci: $\sqrt{120000^2 + 200000^2} = 233238\,\mathrm{N\,mm}$.
-5. Potrebni odpornostni moment po von Misesu: $W \ge \dfrac{210713}{150} = 1404{,}8\,\mathrm{mm^3}$. Iz $W = \dfrac{\pi d^3}{32}$ sledi $d \ge \sqrt[3]{\dfrac{32 \cdot 1404{,}8}{\pi}} = 24{,}28\,\mathrm{mm}$.
-6. Po Tresci: $W \ge \dfrac{233238}{150} = 1554{,}9\,\mathrm{mm^3}$ in $d \ge \sqrt[3]{\dfrac{32 \cdot 1554{,}9}{\pi}} = 25{,}11\,\mathrm{mm}$.
+3. Števec po von Misesu: $\sqrt{120000^2 + 0{,}75 \cdot 200000^2} \approx 210713\,\mathrm{N\,mm}$.
+4. Števec po Tresci: $\sqrt{120000^2 + 200000^2} \approx 233238\,\mathrm{N\,mm}$.
+5. Potrebni odpornostni moment po von Misesu: $W \ge \dfrac{210713}{150} \approx 1404{,}8\,\mathrm{mm^3}$. Iz $W = \dfrac{\pi d^3}{32}$ sledi $d \ge \sqrt[3]{\dfrac{32 \cdot 1404{,}8}{\pi}} \approx 24{,}28\,\mathrm{mm}$.
+6. Po Tresci: $W \ge \dfrac{233238}{150} \approx 1554{,}9\,\mathrm{mm^3}$ in $d \ge \sqrt[3]{\dfrac{32 \cdot 1554{,}9}{\pi}} \approx 25{,}11\,\mathrm{mm}$.
 7. Izbira: po von Misesu $d = 25\,\mathrm{mm}$ (premer $24\,\mathrm{mm}$ je premajhen), po Tresci $d = 26\,\mathrm{mm}$ (premer $25\,\mathrm{mm}$ je za malenkost premajhen).
-8. Za $d = 25\,\mathrm{mm}$: $W = \dfrac{\pi \cdot 25^3}{32} = 1534{,}0\,\mathrm{mm^3}$ in $W_p = 3068{,}0\,\mathrm{mm^3}$.
-9. Napetosti: $\sigma = \dfrac{120000}{1534{,}0} = 78{,}23\,\mathrm{MPa}$, $\tau = \dfrac{200000}{3068{,}0} = 65{,}19\,\mathrm{MPa}$.
-10. $\sigma_{\mathrm{pr,M}} = \sqrt{78{,}23^2 + 3 \cdot 65{,}19^2} = 137{,}36\,\mathrm{MPa}$, $\sigma_{\mathrm{pr,T}} = \sqrt{78{,}23^2 + 4 \cdot 65{,}19^2} = 152{,}05\,\mathrm{MPa}$.
-11. Varnostna faktorja: $\nu_{\mathrm{M}} = \dfrac{360}{137{,}36} = 2{,}62$, $\nu_{\mathrm{T}} = \dfrac{360}{152{,}05} = 2{,}37$.
+8. Za $d = 25\,\mathrm{mm}$: $W = \dfrac{\pi \cdot 25^3}{32} \approx 1534{,}0\,\mathrm{mm^3}$ in $W_p \approx 3068{,}0\,\mathrm{mm^3}$.
+9. Napetosti: $\sigma = \dfrac{120000}{1534{,}0} \approx 78{,}23\,\mathrm{MPa}$, $\tau = \dfrac{200000}{3068{,}0} \approx 65{,}19\,\mathrm{MPa}$.
+10. $\sigma_{\mathrm{pr,M}} = \sqrt{78{,}23^2 + 3 \cdot 65{,}19^2} \approx 137{,}36\,\mathrm{MPa}$, $\sigma_{\mathrm{pr,T}} = \sqrt{78{,}23^2 + 4 \cdot 65{,}19^2} \approx 152{,}05\,\mathrm{MPa}$.
+11. Varnostna faktorja: $\nu_{\mathrm{M}} = \dfrac{360}{137{,}36} \approx 2{,}62$, $\nu_{\mathrm{T}} = \dfrac{360}{152{,}05} \approx 2{,}37$.
 12. Odgovor: najmanjši premer je $24{,}28\,\mathrm{mm}$ po von Misesu in $25{,}11\,\mathrm{mm}$ po Tresci; izbereš $25\,\mathrm{mm}$ oziroma $26\,\mathrm{mm}$. Gred s premerom $25\,\mathrm{mm}$ ima $\nu_{\mathrm{M}} \approx 2{,}62$ (ustreza) in $\nu_{\mathrm{T}} \approx 2{,}37$ (tik pod zahtevanim $2{,}4$).
 
 ### Naloga 2
@@ -198,9 +198,9 @@ V točki na površini strojnega dela je ravninsko napetostno stanje $\sigma_x = 
 2. $\sigma' = 90 + 50 = 140\,\mathrm{MPa}$, $\sigma'' = 90 - 50 = 40\,\mathrm{MPa}$.
 3. Tretja glavna napetost je $0$. Razvrstitev: $\sigma_1 = 140$, $\sigma_2 = 40$, $\sigma_3 = 0\,\mathrm{MPa}$.
 4. Tresca: $\sigma_{\mathrm{pr,T}} = 140 - 0 = 140\,\mathrm{MPa}$. Razlika $140 - 40$ bi bila napačna, ker je najmanjša napetost ničla.
-5. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[100^2 + 40^2 + 140^2\right]} = 124{,}90\,\mathrm{MPa}$.
-6. Jeklo: $\nu_{\mathrm{T}} = \dfrac{280}{140} = 2$ in $\nu_{\mathrm{M}} = \dfrac{280}{124{,}90} = 2{,}24$.
-7. Siva litina je krhka, zato velja hipoteza največje normalne napetosti: $\sigma_{\mathrm{pr}} = \sigma_1 = 140\,\mathrm{MPa}$. Varnost proti lomu: $\dfrac{250}{140} = 1{,}79$.
+5. Von Mises: $\sigma_{\mathrm{pr,M}} = \sqrt{\tfrac{1}{2}\left[100^2 + 40^2 + 140^2\right]} \approx 124{,}90\,\mathrm{MPa}$.
+6. Jeklo: $\nu_{\mathrm{T}} = \dfrac{280}{140} = 2$ in $\nu_{\mathrm{M}} = \dfrac{280}{124{,}90} \approx 2{,}24$.
+7. Siva litina je krhka, zato velja hipoteza največje normalne napetosti: $\sigma_{\mathrm{pr}} = \sigma_1 = 140\,\mathrm{MPa}$. Varnost proti lomu: $\dfrac{250}{140} \approx 1{,}79$.
 8. Odgovor: $\sigma_1 = 140$, $\sigma_2 = 40$, $\sigma_3 = 0\,\mathrm{MPa}$; za jeklo $\nu_{\mathrm{T}} = 2$ in $\nu_{\mathrm{M}} \approx 2{,}24$; za sivo litino uporabiš $\sigma_{\mathrm{pr}} = \sigma_1$ in dobiš varnost $\approx 1{,}79$ glede na $R_m$.
 
 ### Naloga 3
@@ -216,7 +216,7 @@ Izpelji primerjalno napetost po Tresci in po von Misesu za vlakno, v katerem del
 5. Vsota je $\sigma_1 + \sigma_3 = \sigma$, produkt $\sigma_1\sigma_3 = \dfrac{\sigma^2}{4} - \left(\dfrac{\sigma^2}{4} + \tau^2\right) = -\tau^2$. Sledi $\sigma_{\mathrm{pr,M}} = \sqrt{\sigma^2 + 3\tau^2}$.
 6. Razmerje hipotez: $\dfrac{\sigma_{\mathrm{pr,T}}}{\sigma_{\mathrm{pr,M}}} = \sqrt{\dfrac{\sigma^2 + 4\tau^2}{\sigma^2 + 3\tau^2}} = \sqrt{1 + \dfrac{\tau^2}{\sigma^2 + 3\tau^2}}$. Pri $\tau = 0$ je $1$ (čisti upogib, hipotezi se ujemata).
 7. Ulomek $\dfrac{\tau^2}{\sigma^2 + 3\tau^2}$ raste, ko raste $\dfrac{\tau}{\sigma}$, in je največ $\dfrac{1}{3}$ pri $\sigma = 0$. Največje razmerje je zato $\sqrt{\dfrac{4}{3}} = \dfrac{2}{\sqrt{3}} \approx 1{,}155$.
-8. Odgovor: $\sigma_{\mathrm{pr,T}} = \sqrt{\sigma^2 + 4\tau^2}$, $\sigma_{\mathrm{pr,M}} = \sqrt{\sigma^2 + 3\tau^2}$. Obliki veljata le, ko je druga normalna napetost v ravnini $0$. Hipotezi se najbolj razlikujeta pri čistem strigu ($\sigma = 0$, torej samo torzija): Tresca da za $15{,}5\,\%$ večjo primerjalno napetost.
+8. Odgovor: $\sigma_{\mathrm{pr,T}} = \sqrt{\sigma^2 + 4\tau^2}$, $\sigma_{\mathrm{pr,M}} = \sqrt{\sigma^2 + 3\tau^2}$. Obliki veljata, ko je druga normalna napetost v ravnini $0$. Hipotezi se najbolj razlikujeta pri čistem strigu ($\sigma = 0$, torej samo torzija): Tresca da za $15{,}5\,\%$ večjo primerjalno napetost.
 
 ## Drugače: Na sliki
 

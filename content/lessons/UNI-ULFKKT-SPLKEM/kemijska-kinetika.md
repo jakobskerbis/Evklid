@@ -249,7 +249,7 @@ Izpelji integrirani zakon hitrosti za reakcijo 2. reda $\mathrm{A} \to$ produkti
 2. Integriramo od $0$ do $t$: $\dfrac{1}{[\mathrm{A}]} - \dfrac{1}{[\mathrm{A}]_0} = kt$.
 3. Pri $t = t_{1/2}$ je $[\mathrm{A}] = [\mathrm{A}]_0/2$: $\dfrac{2}{[\mathrm{A}]_0} - \dfrac{1}{[\mathrm{A}]_0} = kt_{1/2}$, torej $t_{1/2} = \dfrac{1}{k[\mathrm{A}]_0}$.
 4. Pri 1. redu je relativna hitrost $-\frac{1}{[\mathrm{A}]}\frac{\mathrm{d}[\mathrm{A}]}{\mathrm{d}t} = k$ stalna: v vsakem enakem intervalu izgine enak delež. Pri 2. redu je relativna hitrost $k[\mathrm{A}]$ in z manjšanjem koncentracije pada, zato razpolov traja vse dlje.
-5. Katalizator: ravnotežna konstanta je določena z $\Delta G^\circ = -RT\ln K$, ki je razlika prostih entalpij produktov in izhodnih snovi; katalizator ne spremeni nobenega od teh stanj. Kinetično: v ravnotežju je $k_{\to}[\ldots] = k_{\leftarrow}[\ldots]$, $K = k_{\to}/k_{\leftarrow}$; nova pot ima isto prehodno stanje za obe smeri, zato se $E_a$ v obe smeri zniža za enak $\Delta E_a$ in obe konstanti se povečata za isti faktor $e^{\Delta E_a/(RT)}$, razmerje ostane enako.
+5. Katalizator: ravnotežna konstanta je določena z $\Delta G^\circ = -RT\ln K$, ki je razlika prostih entalpij produktov in izhodnih snovi; katalizator ne spremeni nobenega od teh stanj. Kinetično: v ravnotežju je $k_{\to}[\ldots] = k_{\leftarrow}[\ldots]$, $K = k_{\to}/k_{\leftarrow}$; nova pot ima isto prehodno stanje za obe smeri, zato se $E_a$ v obe smeri zniža za enak $\Delta E_a$ in (pri nespremenjenih predeksponentnih faktorjih) se obe konstanti povečata za isti faktor $e^{\Delta E_a/(RT)}$, razmerje ostane enako.
 
 ### Naloga 3
 

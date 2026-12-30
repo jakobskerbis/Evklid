@@ -1,0 +1,31 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Kompleksna funkcija
+  - $f = u + iv$, dve realni funkciji
+  - $z^2$: $u = x^2 - y^2$, $v = 2xy$
+- Kompleksni odvod
+  - limita enaka za vse smeri $h \to 0$
+  - $\bar z$ ni odvedljiva nikjer
+  - holomorfna: odvedljiva na odprti množici
+- Cauchy-Riemannovi enačbi
+  - $u_x = v_y$, $u_y = -v_x$
+  - zvezni parcialni odvodi: enačbi zadoščata
+  - $|z|^2$: odvedljiva samo v $0$
+- Geometrijski pomen
+  - razteg $|f'(z_0)|$, zasuk $\arg f'(z_0)$
+  - $f' \ne 0$: koti se ohranijo
+- Harmonične funkcije
+  - $u_{xx} + u_{yy} = 0$, enako za $v$
+  - konjugiranka: integriraj $v_y = u_x$
+  - pazi: »konstanta« je $g(x)$
+- Eksponentna funkcija
+  - $e^z = e^x(\cos y + i\sin y)$
+  - perioda $2\pi i$, brez ničel
+- Sinus in kosinus
+  - $\cos z = \frac{e^{iz} + e^{-iz}}{2}$
+  - neomejena: $\cos(iy) = \cosh y$
+- Logaritem
+  - $\ln z = \ln|z| + i(\arg z + 2k\pi)$
+  - $\operatorname{Ln} z$: argument v $(-\pi, \pi]$

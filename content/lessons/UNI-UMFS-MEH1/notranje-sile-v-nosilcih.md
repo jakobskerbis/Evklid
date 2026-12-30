@@ -66,7 +66,7 @@ Pri tem $F_i$ šteje pozitivno navzgor in $x_i$ je njeno prijemališče. Za vsak
 
 $$\frac{\mathrm{d}T}{\mathrm{d}x} = -q, \qquad \frac{\mathrm{d}M}{\mathrm{d}x} = T$$
 
-Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ zamenja predznak.
+Posledice za risanje: kjer je $q = 0$, je $T$ stalna in $M$ linearen; točkovna sila naredi skok v $T$ in prelom v $M$; največji $M$ je tam, kjer $T$ preide iz pozitivne v negativno vrednost.
 
 ## Rešeni primeri
 
@@ -85,7 +85,7 @@ $A_y = B_y = \dfrac{F}{2}$, $\quad M_{\max} = A_y \cdot \dfrac{L}{2} = \dfrac{F 
 
 1. Breme je na sredini, zato je zaradi simetrije $A_y = B_y = \dfrac{800\,\text{N}}{2} = 400\,\text{N}$.
 2. Levo od sredine je na levem delu le $A_y$, torej $T = 400\,\text{N}$; desno se doda sila navzdol: $T = 400 - 800 = -400\,\text{N}$.
-3. $T$ zamenja predznak pod silo, zato je tam največji moment.
+3. $T$ pod silo preide iz pozitivne v negativno vrednost, zato je tam največji moment.
 4. $M_{\max} = 400\,\text{N} \cdot 1\,\text{m} = 400\,\text{N·m}$.
 5. Odgovor: prečna sila je $\pm 400\,\text{N}$, največji upogibni moment $400\,\text{N·m}$ deluje na sredini droga.
 
@@ -166,7 +166,7 @@ Na sredini, kjer $T$ skoči s $+125$ na $-125\,\text{N}$: $M_{\max} = 125\,\text
 - Dobimo jih z miselnim rezom in ravnotežjem enega dela nosilca.
 - Dogovor: $T > 0$, ko je vsota sil na levem delu navzgor; $M > 0$, ko so spodnja vlakna raztegnjena.
 - $\dfrac{\mathrm{d}T}{\mathrm{d}x} = -q$, $\dfrac{\mathrm{d}M}{\mathrm{d}x} = T$: točkovna sila naredi skok v $T$ in prelom v $M$; zvezna obremenitev da linearen $T$ in paraboličen $M$.
-- $M$ je največji, kjer $T$ zamenja predznak; pri konzoli v vpetju.
+- $M$ je največji, kjer $T$ preide iz pozitivne v negativno vrednost; pri konzoli v vpetju.
 - Prostoležeči nosilec: sila na sredini $M_{\max} = FL/4$, enakomerna obremenitev $M_{\max} = qL^2/8$; konzola s silo na koncu $|M_{\max}| = FL$.
 
 ## Za izpit

@@ -1,0 +1,12 @@
+<template id="pretok">
+<section class="skica" aria-label="Skica: Koliko vode pride v mesto">
+<div class="glava"><b class="ime">Koliko vode pride v mesto</b><p>Pošiljaj vodo iz vodarne V v mesto M, pot za potjo. <b>Napovej:</b> koliko L/s bo največ? <span class="navod">Tapni postaje po vrsti od V do M in pošlji vodo. Tapni postajo na poti, če se želiš vrniti do nje.</span></p></div>
+<p class="graf">Napis 0/8 pomeni: po cevi teče 0 od največ 8 L/s. Puščica kaže smer cevi.</p>
+<div class="oder"><svg class="il" viewBox="0 0 400 262" role="group"></svg></div>
+<div class="upr"><button type="button" class="glavni" data-g="poslji">Pošlji</button><button type="button" data-g="znova">Začni znova</button></div>
+<p class="stanje" aria-live="polite"></p>
+<div class="meri"><div><span>Pretok v mesto</span><b data-m="f"></b></div><div><span>Izbrana pot</span><b data-m="pot"></b></div><div><span>Prostor na poti</span><b data-m="ozko"></b></div><div><span>Kapaciteta prereza</span><b data-m="prerez"></b></div></div>
+<div class="krmila"><p class="graf"><b>Poslane poti</b></p><ol class="poti"></ol></div>
+<p class="opazi"><b>Opazi:</b> po cevi lahko greš tudi proti puščici, če po njej že teče voda. Takrat nič ne teče nazaj: toliko vode samo preusmeriš drugam. Ko poti ni več, postaje, ki jih iz V še dosežeš, določijo najmanjši prerez.</p>
+</section>
+</template>

@@ -12,6 +12,7 @@ import { predmetiNaRavni, knjigaNaRavni } from "./ucbenik-ravni.js";
 import { isStoreApp } from "./pay-ui.js"; // aplikacija iz trgovine: brez ponudbe paketov mimo trgovine
 import { LOCILO, zdruzi } from "./datum.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
+import { prviOdgovor, posljiPrve } from "./offline.js";
 import { vrnitevLekcije, nazajNaNalogo } from "./uci-se.js";
 
 // Povezava na učbenik za tisk/PDF (server/vsebina/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
@@ -825,6 +826,8 @@ async function renderLesson(topicId, name = "", y = 0) {
         <a class="tb-pdf" href="${esc(pdfHref(L.path, { topic: L.id.split("/")[1] }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfLesson"))}</a>${L.unit ? `<a class="tb-pdf" href="${esc(pdfHref(L.path, { unit: L.unit }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfUnit"))}</a>` : ""}<span class="tb-gradiva"></span>
       </div>
     </div>`;
+  // Referenčni material fakultetne lekcije (j, 29. 12. 2026): prav za temo je odprt, viri predmeta so zloženi.
+  const refsHtml = lessonRefs(L.references);
   // »Kaj zdaj?«: po korakih je del zadnjega koraka, nad krogi Nazaj · 1/12 · Naprej (ti plavajo na dnu nad
   // vsebino; vrstica zavzame svojo višino na koncu, zato zadnje vrstice odpeljemo nadnjo). Krogi so za mrežo,
   // ne v levem stolpcu: na računalniku s poskusi desno je ← levo spodaj, številka na sredini in → desno spodaj.
@@ -835,6 +838,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       ${lesson ? `<button type="button" class="secondary" data-ustno="${esc(L.id)}">${ic("speech")}${esc(t("ustno.vprasajMe"))}</button>` : ""}
       ${pending ? "" : `<button type="button" class="secondary" id="tb-ask">${ic("message-circle")}Še ni jasno? Vprašaj inštruktorja</button>`}
     </div>` : ""}
+    ${refsHtml}
     <div class="tb-nav">
       ${L.prev ? `<button type="button" class="ghost" data-lesson="${esc(L.prev.id)}">← ${esc(L.prev.name)}</button>` : "<span></span>"}
       ${L.next ? `<button type="button" class="ghost" data-lesson="${esc(L.next.id)}">${esc(L.next.name)} →</button>` : ""}
@@ -901,13 +905,15 @@ async function renderLesson(topicId, name = "", y = 0) {
   });
   // Zavihek Račun se izriše ob kliku nanj (account.js); sam showView bi pokazal prazen pogled.
   $("#tb-upgrade")?.addEventListener("click", () => document.querySelector("#account-tab")?.click());
-  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost).
+  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost);
+  // nepotrjeni prejšnji odgovori gredo znova (AUDIT-330).
+  if (ctx.getStudent()?.id) posljiPrve(ctx.api, ctx.getStudent().id, () => ctx.getStudent()?.id);
   const answered = new Set();
   const sendFirst = (qi, body) => {
     const sid = ctx.getStudent()?.id;
     if (sid && !answered.has(qi)) {
       answered.add(qi);
-      ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, ...body } }).catch(() => {});
+      prviOdgovor(ctx.api, sid, L.id, qi, body, () => ctx.getStudent()?.id);
     }
   };
   // Formule, risbe, »Razloži drugače« in »Preveri se« v delu lekcije: ob odprtju v vsem izrisanem, nato v vsakem
@@ -949,11 +955,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       b.addEventListener("click", () => {
         const o = Number(b.dataset.o);
         const ok = o === c.correct;
-        const sid = ctx.getStudent()?.id;
-        if (sid && !answered.has(qi)) {
-          answered.add(qi);
-          ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, o } }).catch(() => {});
-        }
+        sendFirst(qi, { o });
         b.classList.add(ok ? "ok" : "bad");
         const why = el.querySelector(".tb-why");
         why.hidden = false;
@@ -1144,6 +1146,18 @@ const refRow = (it) => `<a class="list-row ref-row" href="${esc(it.url)}" target
     </span>
     ${ic("external-link")}<span class="sr-only">${esc(t("refs.newTab"))}</span>
   </a>`;
+
+// Viri na koncu lekcije: { topic, course } s strežnika (server/vsebina/references.js, topicReferences).
+function lessonRefs(refs) {
+  const topic = refs?.topic || [];
+  const course = refs?.course || [];
+  if (!topic.length && !course.length) return "";
+  return `<section class="tb-refs" aria-labelledby="tb-refs-h">
+      <h3 id="tb-refs-h">${esc(t("refs.title"))}</h3>
+      ${topic.length ? `<div class="list-card ref-list">${topic.map(refRow).join("")}</div>` : ""}
+      ${course.length ? `<details class="tb-refs-course"><summary>${esc(t("refs.forCourse", { count: course.length }))}</summary><div class="list-card ref-list">${course.map(refRow).join("")}</div></details>` : ""}
+    </section>`;
+}
 
 async function renderRefs(body, book, stale) {
   if (tb.refs?.program !== tb.program) {

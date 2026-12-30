@@ -231,7 +231,7 @@ Encim s skupno koncentracijo $[E]_\mathrm{t} = 20\,\mathrm{nM}$ smo merili brez 
 **Rešitev:**
 
 1. Brez inhibitorja: točki $(1/[S],\,1/v_0) = (0{,}5;\ 0{,}016667)$ in $(0{,}16667;\ 0{,}011111)$, v $\mathrm{mM^{-1}}$ in $\mathrm{min/\mu M}$.
-2. Naklon $= \dfrac{0{,}016667 - 0{,}011111}{0{,}5 - 0{,}16667} \approx 0{,}016667$; odsek $= 0{,}016667 - 0{,}016667 \cdot 0{,}5 \approx 0{,}008333$. Zato $V_\mathrm{max} = 1/0{,}008333 \approx 120\,\mu\mathrm{M/min}$ in $K_\mathrm{M} = 0{,}016667 \cdot 120 \approx 2{,}0\,\mathrm{mM}$.
+2. Naklon $= \dfrac{0{,}016667 - 0{,}011111}{0{,}5 - 0{,}16667} \approx 0{,}016668$ (nezaokroženo $1/60 \approx 0{,}016667$); odsek $= 0{,}016667 - 0{,}016667 \cdot 0{,}5 \approx 0{,}008333$. Zato $V_\mathrm{max} = 1/0{,}008333 \approx 120\,\mu\mathrm{M/min}$ in $K_\mathrm{M} = 0{,}016667 \cdot 120 \approx 2{,}0\,\mathrm{mM}$.
 3. Z inhibitorjem: točki $(0{,}5;\ 0{,}033333)$ in $(0{,}16667;\ 0{,}016667)$; naklon $= \dfrac{0{,}016667}{0{,}33333} = 0{,}05$, odsek $= 0{,}033333 - 0{,}025 \approx 0{,}008333$.
 4. Navidezno: $V_\mathrm{max} \approx 120\,\mu\mathrm{M/min}$ (enak odsek), $K_\mathrm{M}' = 0{,}05 \cdot 120 = 6{,}0\,\mathrm{mM}$.
 5. $V_\mathrm{max}$ ostane, $K_\mathrm{M}$ naraste: premici se sekata na osi $y$, inhibicija je kompetitivna. $\alpha = 6{,}0/2{,}0 = 3$.

@@ -1,0 +1,56 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK1/zapis-meritev-in-porocilo": [
+      {
+        "title": "Uvod: laboratorijski dnevnik in poročilo (Uvod v meritve, od str. 4)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=4",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta prav za Fizikalni praktikum I: kako voditi dnevnik, kaj sodi v poročilo in kako pošteno zapisati meritve.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Grafi (Uvod v meritve, od str. 45)",
+        "url": "https://users.fmf.uni-lj.si/mohoric/skripta/praktikum/o_meritvah.pdf#page=45",
+        "source": "UL FMF",
+        "author": "Aleš Mohorič",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: tabele, izbira osi in merila, vrisovanje napak ter premica skozi izmerjene točke.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Significant Figures (University Physics Volume 1)",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Točnost in natančnost meritve, odstotna negotovost ter pravila za značilne števke z računskimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Lab Notebooks (8.13-14)",
+        "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/pages/requirements-for-experimental-notebooks/",
+        "source": "MIT OpenCourseWare",
+        "author": "MIT Department of Physics",
+        "lang": "en",
+        "type": "prirocnik",
+        "desc": "Navodila za laboratorijski dnevnik: ureditev, sprotni zapis meritev, skice, grafi in popravki.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 1 Problems (University Physics Volume 1)",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/1-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za uvodno poglavje; zadnji sklop je o značilnih števkah in negotovosti meritev.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}
