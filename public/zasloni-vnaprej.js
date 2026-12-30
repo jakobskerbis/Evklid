@@ -47,7 +47,10 @@ export const ikoneBrezPovezave = (shrani) => {
     }
     return r;
   };
-  const seNalozi = (u) => new Promise((ok) => Object.assign(new Image(), { onload: () => ok(true), onerror: () => ok(false), src: u }));
+  const seNalozi = (u) => new Promise((ok) => {
+    setTimeout(ok, 10000, false); // strežnik, ki ne odgovori, ne sme ustaviti vrste
+    Object.assign(new Image(), { onload: () => ok(true), onerror: () => ok(false), src: u });
+  });
   let gotovo = false, tece = null, znova = false, ura = 0;
   const crtne = (da) => {
     koren.classList.toggle("brez-3d", da);
