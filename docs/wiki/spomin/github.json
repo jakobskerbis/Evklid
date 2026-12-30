@@ -1,6 +1,14 @@
 {
  "pri": [
   {
+   "number": 1721,
+   "title": "Znanstveni kalkulator: sistem ne zaokroži necele rešitve, zgodovina pokaže vneseno število, bralnik loči √(4·9) od √(4)·9 (AUDIT-384–386)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-a384"
+   }
+  },
+  {
    "number": 1717,
    "title": "3D ikone brez povezave tudi po menjavi sloga (AUDIT-387)",
    "draft": false,
@@ -217,7 +225,7 @@
   "1426": "CI zelen",
   "1427": "CI zelen",
   "1471": "CI zelen",
-  "1717": "CI teče"
+  "1717": "CI zelen"
  },
  "objavljeno": "400e7a4b9a07",
  "neobjavljeno": [
