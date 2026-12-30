@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: register AUDIT, recenzije
 veja: (ločen HEAD)
-commit: "943f8fd05ef2"
-pr: ["1697", "1696", "1701", "1708"]
+commit: a6a8306dadde
+pr: ["1697", "1696", "1701", "1708", "1715"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T09:56Z
+posodobljeno: 2026-12-30T11:16Z
 prebral: 2026-12-30T11:05Z
 ---
 # Vzpostavi revizijski PR za ChatGPT
@@ -18,23 +18,22 @@ Vodi register najdb AUDIT (neodvisna revizija ChatGPT), vsako najdbo ponovi v ko
 
 ## Zdaj
 
-Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka na nočno objavo
+Vsi odobreni popravki, tudi AUDIT-375, 377, 379 in 380 (#1715), so v main; čaka na nočno objavo. AUDIT-378 združuje nit kalkulatorja (#1716)
 
 ## Naslednji korak
 
 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934
 
-## Čaka j
-
-- 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
-- 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
-
 ## Neizvedeno in znane napake
 
+- 2026-12-30 11:16Z: AUDIT-381 (P3, Zvezek: zapis 3e2 pred enoto) in ostanka 375 (naravoslovni pojmi v igrah) in 380 (več kot 300 čakajočih vaj): zapisani, niso naročeni
 - 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Opravljeno
 
+- 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
+- 2026-12-30 11:16Z: rešeno (čaka j): 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
+- 2026-12-30 11:16Z: Združeno #1715 (a6a8306d): AUDIT-375, 377, 379, 380; j »Popravi vse« 30. 12.
 - 2026-12-30 09:56Z: rešeno (čaka j): 2026-12-30 07:25Z: AUDIT-330 (ostanek): opozorilo ob odjavi, kadar prvi odgovor iz Učbenika še ni shranjen; kartica poslana 30. 12.
 - 2026-12-30 09:56Z: Združeno #1713: odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (AUDIT-330)
 - 2026-12-30 07:56Z: Združeno: #1708 (ostanek 360), #1709 (340–349, 351, kalkulator)
