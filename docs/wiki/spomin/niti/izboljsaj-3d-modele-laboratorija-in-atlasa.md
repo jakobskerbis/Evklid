@@ -3,11 +3,11 @@ nit: Izboljšaj 3D modele laboratorija in atlasa
 stanje: DEJAVNA
 profil: A
 podrocje: "3D"
-veja: atlas-tkiva
-commit: "3d1cdd0abc92"
+veja: lab-fototri
+commit: e9b046ecb821
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T10:37Z
+posodobljeno: 2026-12-30T10:49Z
 prebral: 2026-12-30T10:48Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
@@ -18,11 +18,11 @@ prebral: 2026-12-30T10:48Z
 
 ## Zdaj
 
-#1677 usklajen z main (CI teče), nato združitev; zatem #1669 uskladi z main, CI, združitev
+#1669 usklajen z main, CI teče
 
 ## Naslednji korak
 
-združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
+združi #1669 ob zelenem CI (j odobril 10:36 UTC); po nočni objavi preveri v živo
 
 ## Neizvedeno in znane napake
 
@@ -35,6 +35,7 @@ združi #1677 ob zelenem CI, nato #1669; po nočni objavi preveri v živo
 
 ## Opravljeno
 
+- 2026-12-30 10:49Z: #1677 združen v main (3ed02d931), CI zelen
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1669 (laboratorij: pravilnost 8,0, videz 6,5)
 - 2026-12-30 10:37Z: rešeno (čaka j): 2026-12-30 05:09Z: kartica: združitev #1677 (atlas: pravilnost 7,8, videz 7,6)
 - 2026-12-30 07:41Z: 4. krog: #1677 (oporek, zanke črevesa; anatomija 7,5, videz 7,0) in #1669 (pena 6,2), CI zelen
