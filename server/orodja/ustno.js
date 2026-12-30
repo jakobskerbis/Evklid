@@ -821,13 +821,36 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
   return { status, quote: String(quote).slice(0, 300) };
 }
 
+// AUDIT-353: ulomek, potenca in eksponent (»1/3«, »3^2«, »3e2«, »3·10^2«, »1 3/4«) so en sam izraz. Posamezna števka
+// iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
+const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
+const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\/[A-Za-z]{1,3})?)?`;
+const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+${UNIT}`, "g");
+const SINGLE = new RegExp(String.raw`[-−]?${NUMBER}${UNIT}`, "g");
+function spokenNumbers(s) {
+  const spans = [];
+  const out = [];
+  for (const m of s.matchAll(EXPRESSION)) {
+    spans.push([m.index, m.index + m[0].length]);
+    out.push(m[0].trim());
+  }
+  for (const m of s.matchAll(SINGLE)) {
+    if (spans.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    // »x^2«, »x/2«: števka za potenco ali ulomkovo črto tudi brez števila pred njo ni rezultat.
+    if (/[\^/]\s*[({]?\s*$/.test(s.slice(0, m.index))) continue;
+    out.push(m[0].trim());
+  }
+  return out;
+}
+
 // Rezultat računske naloge (pregled A2): polje z rezultatom in vsa števila v prepisu; šteje najboljše ujemanje
 // (»Tok je 0,25 A, ker je napetost 3 V« je pravilno). »Napačno« od kode pred prikazom pregleda Sonnet.
 export function resultStatus(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push(String(resultText).trim());
   const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1");
-  for (const m of s.matchAll(/[-−]?\d+(?:[.,]\d+)?\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\/[A-Za-z]{1,3})?)?/g)) tries.push(m[0].trim());
+  tries.push(...spokenNumbers(s));
   if (!tries.length) return { status: "manjka", quote: "" };
   const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
   let best = { status: "manjka", quote: "" };
