@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1040173836`. Vsebina nazadnje spremenjena: 2026-12-30 20:59 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `1040173836`. Vsebina nazadnje spremenjena: 2026-12-30 21:00 UTC.
 
 - **Niti z zapisom:** 14, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 5. **Blokade:** 1. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
@@ -39,8 +39,8 @@
 
 | Nit | Stanje | Zdaj | Naslednji korak | Zapis |
 |---|---|---|---|---|
+| [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | AUDIT-387, PR #1717: pregledan (2), CI na 28e3ab67 zelen, usklajen z main (#1718) in znova v CI. CodeQL opozorilo 347 (srednje) čaka karto j. | Ko j odgovori na kartico in je CI zelen: squash #1717, SHA v nit revizije; 31. 12. po 5. uri preveri evklid.app (#1714, #1717). | 2026-12-30 21:00Z |
 | [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md) | DEJAVNA | 31. 12. zjutraj preveri na evklid.app popravke 330–388 in zapri najdbe po glavi registra; čaka SHA za 384–386 (kalkulator) in 387 (#1717) | 31. 12. zjutraj preveri popravke na evklid.app in zapri najdbe po pogojih iz glave registra; preveri nove komentarje na #539 in #934 | 2026-12-30 20:59Z |
-| [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md) | DEJAVNA | #1717 (AUDIT-387): 2 pregleda, odobreno, usklajeno z main, čaka CI | Zelen CI, združi #1717 (j kartica »Popravi vseh osem«), SHA niti pregledov; 31. 12. po 5. uri preveri evklid.app | 2026-12-30 20:48Z |
 | [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md) | DEJAVNA | #1677, #1669 in #1720 združeni, čakajo na nočno objavo | 31. 12. 5:20 preveri v živo; nato (ko koordinator pove) črevo kot organ, želodec, uho | 2026-12-30 20:41Z |
 | [Prevedi cel Evklid v angleščino](niti/prevedi-cel-evklid-v-anglescino.md) | DEJAVNA | popis in orodje za prevod | orodje za izločanje besedil, nato vzporedni prevod po sklopih | 2026-12-30 20:08Z |
 | [Popravi napake v kalkulatorju (AUDIT-271–276, 301)](niti/popravi-napake-v-kalkulatorju-audit-271-276-301.md) | DEJAVNA | naslednji: AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | AUDIT-273 ostanek, 322, 324, 329, 325, 301 ostanek | 2026-12-30 11:32Z |
