@@ -1,12 +1,48 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:03 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:07 UTC.
 
 ## Vzpostavi trajni projektni spomin Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
-- **Naslednji korak:** Napiši selitveni skript (podatki o ~100 odločitvah iz Navodila.md, Odlocitve.md na origin/main, dokazi.md, B1–B42), poženi ustvari in preveri.
-- **Veja:** `claude/project-thread-movcnb` na `33fe8f82dc7b`
-- **Neizvedeno in znane napake:** 2026-12-30 04:55Z: Neodvisna pregleda, PR, preizkus izgube konteksta, objava spletnega wikija, popravek spomina projekta o številu pomočnikov
+- **Naslednji korak:** wiki-splet.mjs: skupina odlocitve + stran #odlocitve s filtri; nato začetni zapisi drugih dejavnih niti in preizkus izgube pogovorov
+- **Veja:** `claude/project-thread-movcnb` na `ec4ea760e317`
+
+## Odprti PR
+
+Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
+
+- [#1703](https://github.com/jakobskerbis/Evklid/pull/1703) Kalkulator: enačba z neznanko z indeksom (v₀, x₁) ima rešitev (AUDIT-338) · veja `claude/project-thread-nlvj2s-a338`
+- [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) Nezanesljivi testi in namestitev brskalnikov v CI; napis med čakanjem na počasni napravi · veja `claude/project-thread-vz5jiw`
+- [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) · veja `claude/project-thread-onj59l-n539-vaje`
+- [#1699](https://github.com/jakobskerbis/Evklid/pull/1699) Vadnica: »3!«, »3e999«, »3x«, »3 ali 4« niso odgovor 3 (AUDIT-327) · veja `claude/project-thread-nlvj2s-c327`
+- [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) · veja `claude/project-thread-onj59l-n539-priprava`
+- [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) · veja `claude/project-thread-onj59l-n539-mali`
+- [#1695](https://github.com/jakobskerbis/Evklid/pull/1695) Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom … · veja `claude/project-thread-0kda1p`
+- [#1689](https://github.com/jakobskerbis/Evklid/pull/1689) Pravila in wiki: vsako pravilo ima en vir, brez podvojenih in zastarelih navodil · veja `claude/poenotena-pravila`
+- [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
+- [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`
+- [#1683](https://github.com/jakobskerbis/Evklid/pull/1683) Kalkulator: natipkana pretvorba z 10⁻⁹ in pikami med tisočicami (AUDIT-274 ostanek) · veja `claude/project-thread-nlvj2s-a274b`
+- [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo · veja `claude/atlas-tkiva`
+- [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza) · veja `claude/project-thread-fsvpsk`
+- [#1579](https://github.com/jakobskerbis/Evklid/pull/1579) (osnutek) Zvezek: PDF neskončne table upošteva spremenljivke iz nenaloženih kosov · veja `chatgpt/zvezek-pdf-kontekst-539`
+- [#1495](https://github.com/jakobskerbis/Evklid/pull/1495) (osnutek) NE ZDRUŽI: Folio – celostni oblikovni poskus · veja `chatgpt/folio-test`
+- [#1494](https://github.com/jakobskerbis/Evklid/pull/1494) Bump the actions-minor-patch group across 1 directory with 2 updates · veja `dependabot/github_actions/actions-minor-patch-691d920fc0`
+- [#1491](https://github.com/jakobskerbis/Evklid/pull/1491) AUDIT-191: prazen krožec pri odstranljivi prekinitvi na grafu · veja `codex/graf-odstranljiva-prekinitev`
+- [#1484](https://github.com/jakobskerbis/Evklid/pull/1484) Improve English landing page and core interface copy · veja `chatgpt/en-interface-copy-review-2026-12-11`
+- [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) public/app.js v 10 modulov, strežnik jih pošlje kot en modul (prvo nalaganje enako) · veja `claude/project-thread-d1yp8a-appjs`
+- [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) docs/ po mapah: vsebina, instruktor, varnost, objava, posel · veja `claude/project-thread-d1yp8a-docs`
+- [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) public/ po mapah: 87 modulov v 14 področnih map · veja `claude/project-thread-d1yp8a-javno`
+- [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) Skripte: preveri-aplikacijo in meritev-zmogljivosti razdeljeni v module · veja `claude/project-thread-d1yp8a-skripte-razdeli`
+- [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) Strežnik: server/app.js razdeljen v module (2.770 → 497 vrstic) · veja `claude/project-thread-d1yp8a-app-razdeli`
+- [#1391](https://github.com/jakobskerbis/Evklid/pull/1391) (osnutek) Lean coverage: ordinary exact periodic solution notation (offline only) · veja `chatgpt/lean-pokritost-trig`
+- [#1390](https://github.com/jakobskerbis/Evklid/pull/1390) (osnutek) Offline mathematical integration: address REV-01–07 · veja `chatgpt/lean-jedro-integracija-rev`
+- [#1367](https://github.com/jakobskerbis/Evklid/pull/1367) (osnutek) Dnevnik v zvezku: inštruktor sprejme vprašanje iz zvezka (za stikalom, 1. del) · veja `claude/project-thread-drh1id`
+- [#1198](https://github.com/jakobskerbis/Evklid/pull/1198) (osnutek) Lean L2: dokazi lekcij 6. razreda (MAT-OS-6) · veja `claude/lean-l2-os6`
+- [#1195](https://github.com/jakobskerbis/Evklid/pull/1195) (osnutek) Lean L3: dokazi izpitnih pol (NPZ 6, NPZ 9, poklicna matura 2024) · veja `claude/lean-l3-pole`
+- [#1172](https://github.com/jakobskerbis/Evklid/pull/1172) (osnutek) Lean L5: delavec na prenosniku (vrsta dokazov, varnostni filter) · veja `claude/lean-l5-delavec`
+- [#1148](https://github.com/jakobskerbis/Evklid/pull/1148) (osnutek) Načrt dviga kakovosti do 9,5 za profil B (NE ZDRUŽI brez j) · veja `claude/project-thread-o62c5n-nacrt`
+- [#934](https://github.com/jakobskerbis/Evklid/pull/934) (osnutek) Neodvisni audit Evklida – predlogi izboljšav (NE ZDRUŽI) · veja `review/chatgpt-audit`
+- [#587](https://github.com/jakobskerbis/Evklid/pull/587) (osnutek) Atlas v2: postopek na stegnenici (NE ZDRUŽI) · veja `claude/atlas-v2-stegnenica`
