@@ -26,7 +26,7 @@ Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka n
 
 ## Čaka j
 
-- 2026-12-30 07:25Z: AUDIT-330 (ostanek): opozorilo ob odjavi, kadar prvi odgovor iz Učbenika še ni shranjen; kartica poslana 30. 12.
+- 2026-12-30 09:56Z: AUDIT-380 (vaje brez povezave ob odjavi) in majhne 375, 377, 378, 379: kartica poslana 30. 12.
 - 2026-12-30 05:09Z: AUDIT-377 (P3, surova formula med pisanjem): popravek ni naročen
 
 ## Neizvedeno in znane napake
@@ -35,6 +35,7 @@ Vseh 31 odobrenih najdb in vsi ostanki (#1708, #1710–#1713) so v main; čaka n
 
 ## Opravljeno
 
+- 2026-12-30 09:56Z: rešeno (čaka j): 2026-12-30 07:25Z: AUDIT-330 (ostanek): opozorilo ob odjavi, kadar prvi odgovor iz Učbenika še ni shranjen; kartica poslana 30. 12.
 - 2026-12-30 09:56Z: Združeno #1713: odjava vpraša, preden izbriše neshranjen odgovor iz učbenika (AUDIT-330)
 - 2026-12-30 07:56Z: Združeno: #1708 (ostanek 360), #1709 (340–349, 351, kalkulator)
 - 2026-12-30 07:25Z: Ostanki po ponovnem pregledu ChatGPT ponovljeni: 360 v #1708, 326 v #1710 (skener), 323 pri kalkulatorju v ločenem PR, 275 zapisan kot skrajni rob
