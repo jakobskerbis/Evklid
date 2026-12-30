@@ -8,7 +8,7 @@ commit: "4df9c2bc7955"
 pr: ["1683", "1699", "1703", "#1709"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T07:39Z
-prebral: 2026-12-30T07:39Z
+prebral: 2026-12-30T08:12Z
 ---
 # Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
