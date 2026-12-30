@@ -148,7 +148,7 @@ test("atlas: tap skozi kožo izbere del pod njo, drugi tap kožo; veliki pečni 
       for (let x = -0.3; x <= 0.3; x += 0.03) for (let y = -0.8; y <= 0.8; y += 0.05) {
         const z = window.__atlas.zadetek({ x, y });
         if (z.id === "Greater omentum") o[z.za] = (o[z.za] || 0) + 1;
-        else if (z.za && !/^Meso/.test(z.id)) o.napaka = z.id; // oporek debelega črevesa je prav tako prosojen
+        else if (z.za && !/^Meso|omentum$/.test(z.id)) o.napaka = z.id; // oporek in mala pečica sta prav tako prosojna
       }
       return o;
     });
