@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `600c72d6dd`. Vsebina nazadnje spremenjena: 2026-12-30 06:15 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a0c81b1e53`. Vsebina nazadnje spremenjena: 2026-12-30 06:57 UTC.
 
 ## Vzpostavi trajni projektni spomin Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** projektni spomin, wiki, pravila dela; [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md)
 - **Naročilo:** j, 30. 12. 2026, 04.40 UTC (14 točk): trajni projektni spomin in samodejno vzdrževanje wikija za oba profila; izvesti, ne samo načrtovati; stalna odgovornost.
-- **Naslednji korak:** kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo
-- **Veja:** `claude/project-thread-movcnb` na `2ef7b9b22ed8`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (odprt, za main, CI teče)
+- **Naslednji korak:** ko je CI zelen: squash merge #1705, sporoči koordinatorju (kalkulatorjev PR čaka), zapri #1689, osvezi, počisti živo tablo, objavi wiki, končno poročilo
+- **Veja:** `claude/project-thread-movcnb` na `ff5148a8e47d`; **PR:** [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) (odprt, CI teče)
 
 ## Naredi wiki za razvoj Evklida
 
@@ -29,14 +29,14 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Izboljšaj 3D modele laboratorija in atlasa
 
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji krog), želodec, uho
-- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, **spor z main**, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, **spor z main**, CI zelen)
+- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Naredi skener zanesljiv
@@ -60,7 +60,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
 - **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 - **Naslednji korak:** Ko nit kalkulatorja sporoči, uskladi in združi #1702, preveri predpomnilnik brskalnikov na main; čez teden dni ponovi meritev
-- **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (odprt, CI teče)
+- **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Prevzemi delo profila B
@@ -84,17 +84,17 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** register AUDIT, recenzije; [Vzpostavi revizijski PR za ChatGPT](niti/vzpostavi-revizijski-pr-za-chatgpt.md)
 - **Naročilo:** Vodi register najdb AUDIT in popravke najdb, ki nimajo svoje niti; ureja vrsto nujnih združitev 30. 12.
 - **Naslednji korak:** Združi #1697 ob zelenem CI, obvesti skener; po #1702 združi #1696 in #1701; nato odstrani zaporo z živega dela
-- **Veja:** `claude/project-thread-onj59l-n539-priprava` na `acdbfa89ab48`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (odprt, za main, CI zelen), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (odprt, za main, CI zelen)
+- **Veja:** `claude/project-thread-onj59l-n539-priprava` na `acdbfa89ab48`; **PR:** [#1697](https://github.com/jakobskerbis/Evklid/pull/1697) (združen 30. 12. 2026), [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) (združen 30. 12. 2026), [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) (združen 30. 12. 2026)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: ponovni pregled P1 001, 042, 058, 092, 105, 237, 271
 
 ## Odprti PR
 
 Nedokončane spremembe na GitHubu, tudi iz niti brez delovnega zapisa.
 
+- [#1708](https://github.com/jakobskerbis/Evklid/pull/1708) AUDIT-360 (ostanek): odkljukani sklopi testa vrnejo pripravo na privzete · veja `claude/project-thread-onj59l-n539-ostanki`
+- [#1707](https://github.com/jakobskerbis/Evklid/pull/1707) Bump ua-parser-js from 0.7.41 to 0.7.42 in /mobile · veja `dependabot/npm_and_yarn/mobile/ua-parser-js-0.7.42`
+- [#1706](https://github.com/jakobskerbis/Evklid/pull/1706) Učbenik: gumb za test predznanja je na telefonu višje, ne pod krogi (UX-197, #1633) · veja `claude/project-thread-7p57za-12`
 - [#1705](https://github.com/jakobskerbis/Evklid/pull/1705) Trajni projektni spomin: register odločitev, delovni zapisi niti in samodejni wiki · veja `claude/project-thread-movcnb`
-- [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) Nezanesljivi testi in namestitev brskalnikov v CI; napis med čakanjem na počasni napravi · veja `claude/project-thread-vz5jiw`
-- [#1701](https://github.com/jakobskerbis/Evklid/pull/1701) Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364) · veja `claude/project-thread-onj59l-n539-vaje`
-- [#1696](https://github.com/jakobskerbis/Evklid/pull/1696) Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366) · veja `claude/project-thread-onj59l-n539-mali`
 - [#1689](https://github.com/jakobskerbis/Evklid/pull/1689) Pravila in wiki: vsako pravilo ima en vir, brez podvojenih in zastarelih navodil · veja `claude/poenotena-pravila`
 - [#1687](https://github.com/jakobskerbis/Evklid/pull/1687) Bump node-forge from 1.4.5 to 1.5.0 in /mobile · veja `dependabot/npm_and_yarn/mobile/node-forge-1.5.0`
 - [#1686](https://github.com/jakobskerbis/Evklid/pull/1686) Bump the npm-minor-patch group across 1 directory with 15 updates · veja `dependabot/npm_and_yarn/npm-minor-patch-e6bb692120`
