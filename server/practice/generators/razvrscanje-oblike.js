@@ -32,6 +32,9 @@ function brezPrekrivanja(def) {
   const k = def.cats.filter(([, ime]) => PREKRIVANJE.has(ime)).map(([x]) => x);
   return k.length ? { ...def, cats: def.cats.filter(([x]) => !k.includes(x)), items: def.items.filter((i) => !k.includes(i[1])) } : def;
 }
+// Pogoj, brez katerega je uvrstitev dvoumna: sončna celica »daje elektriko«, šteje pa oblika pred pretvorbo (AUDIT-280).
+// Prvotno vprašanje nabora (»Katera oblika energije se v tem primeru pretvarja v druge?«) ga pove, nove oblike ga morajo tudi.
+const POGOJ = { energija: "Pri vsakem primeru upoštevaj obliko energije pred pretvorbo, ne oblike, ki pri njej nastane." };
 const sporni = (set) => new Set((SPORNI.primeri[set] || []).map((c) => c.toLowerCase()));
 /** Nabor, pripravljen za nove oblike: brez prekrivajočih skupin in spornih primerov; null, če ostane premalo. */
 export function pripraviNabor(set) {
@@ -164,6 +167,10 @@ function stevilo(def, r) {
 
 /** Naloga iz nabora `set` v eni od dodatnih oblik za stopnjo `level` (1–3). */
 export function oblikaNaloge(set, level, r) {
+  const t = oblikaBrezPogoja(set, level, r);
+  return POGOJ[set] ? { ...t, text: `${POGOJ[set]}\n\n${t.text}` } : t;
+}
+function oblikaBrezPogoja(set, level, r) {
   const def = pripraviNabor(set);
   const l = lvl(level);
   const oblike = jeTrditve(def)

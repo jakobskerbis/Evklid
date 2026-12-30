@@ -2,7 +2,7 @@
 // Merila: docs/kakovost.md §2. Vsi odgovori so izračunani v kodi iz istih števil, kot so v besedilu.
 // Obstoječi generatorji (dod-mat-ss12-*) računajo »naprej«; tu so obratna vprašanja, uporaba v
 // besedilnih nalogah in pojmovne izbire.
-import { g, nOf } from "../rng.js";
+import { g, nOf, verbOf } from "../rng.js";
 import { gcd, roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, sg, pickAns, name, wrapGens } from "./matura-util.js";
@@ -180,7 +180,7 @@ const GENS = [
         const ms = [M(N / (2 * k), "Podvojitev $k$-krat pomeni množenje s $2^k$, ne z $2k$."), M(N * 2 ** k, "V preteklost: število bakterij je bilo manjše, zato deliš.")];
         if (per > 1) ms.push(M(N / 2 ** H, "V eni uri se kultura podvoji večkrat."));
         return T({
-          text: `Število bakterij v kulturi se podvoji ${perT}. Zdaj je v kulturi $${N}$ bakterij. Koliko bakterij je bilo v kulturi pred ${hT}?`,
+          text: `Število bakterij v kulturi se podvoji ${perT}. Zdaj ${verbOf(N, "je", "sta", "so")} v kulturi $${N}$ ${verbOf(N, "bakterija", "bakteriji", "bakterije", "bakterij")}. Koliko bakterij je bilo v kulturi pred ${hT}?`,
           answer: num(c, null, ms),
           hint: "Najprej ugotovi, kolikokrat se je število bakterij v tem času podvojilo.",
           data: { given: [`N = ${N}`, per === 1 ? null : `T = ${60 / per}\\ \\mathrm{min}`, H === 1 ? null : `t = ${H}\\ \\mathrm{h}`].filter(Boolean), find: ["N_0"] },

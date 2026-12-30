@@ -150,7 +150,7 @@ $N \cdot I = 600 \cdot 0{,}225\,\mathrm{A} = 135\,\mathrm{A}$. To je manj kot $1
 
 ## Pogoste napake
 
-- **»Elektromagnet je magnet tudi brez toka.«** Učenec ga zamenja s trajnim magnetom. Polje pa ustvarja tok: ko ga izklopiš, jedro iz mehkega železa izgubi magnetnost. Prav zato elektromagnet lahko vklapljamo in izklapljamo.
+- **»Elektromagnet je magnet tudi brez toka.«** Učenec ga zamenja s trajnim magnetom. Polje pa ustvarja tok: ko ga izklopiš, jedro iz mehkega železa izgubi skoraj vso magnetnost. Prav zato elektromagnet lahko vklapljamo in izklapljamo.
 - **»Vsako jedro okrepi polje.«** Zdi se, da je pomembno le, da je v tuljavi kovina. Aluminij ali baker polja skoraj ne spremenita, ker ju magnet ne privlači. Jedro mora biti iz železa.
 - **»Več ovojev na isto baterijo vedno pomeni močnejši magnet.«** Več ovojev pomeni daljšo žico, ta pa ima večji upor, zato je pri isti napetosti tok manjši. Izračunaj tok z Ohmovim zakonom in nato preveri $N \cdot I$.
 - **»Pola tuljave sta določena za vedno.«** Pola sta odvisna od smeri toka. Ko zamenjaš priključka, se zamenjata tudi pola.
@@ -209,7 +209,7 @@ Ko zamenja tuljavo, stroj zabrni in voda steče. Mojca se nasmehne: »Isto se zg
 - Ker trajni magnet železa sploh ne privlači.
 ~ Trajni magnet železo privlači. Težava je, da ga potem ne spusti.
 + Ker ga lahko izklopiš in s tem spustiš tovor tam, kjer želiš.
-> Polje elektromagneta ustvarja tok. Brez toka jedro iz mehkega železa izgubi magnetnost in železo odpade.
+> Polje elektromagneta ustvarja tok. Brez toka jedro iz mehkega železa izgubi skoraj vso magnetnost in železo odpade.
 
 ? Elektromagnet s $150$ ovoji pri toku $0{,}4\,\mathrm{A}$ dvigne $9$ sponk. Približno koliko sponk dvigne na istem jedru s $300$ ovoji pri toku $0{,}2\,\mathrm{A}$?
 - $18$

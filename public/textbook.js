@@ -12,6 +12,7 @@ import { predmetiNaRavni, knjigaNaRavni } from "./ucbenik-ravni.js";
 import { isStoreApp } from "./pay-ui.js"; // aplikacija iz trgovine: brez ponudbe paketov mimo trgovine
 import { LOCILO, zdruzi } from "./datum.js";
 import { oznakeHtml } from "./oznake-vsebine.js";
+import { prviOdgovor, posljiPrve } from "./offline.js";
 import { vrnitevLekcije, nazajNaNalogo } from "./uci-se.js";
 
 // Povezava na učbenik za tisk/PDF (server/vsebina/textbook-print.js): ?l= je jezik besedil na strani (pregrada »Pripravljam
@@ -607,7 +608,23 @@ document.addEventListener(
 function oziviRisbe(root) {
   if (root?.querySelector("figure.risba-ziva")) import("./risbe-zive.js").then((m) => m.oziviRisbe(root)).catch(() => {});
   // Slike in interaktivne skice (»:::skica«): enako, brez povezave ostane opis.
-  if (root?.querySelector(".skica-lekcije")) import("./skice-lekcij/nalozi.js").then((m) => m.oziviSkice(root)).catch(() => {});
+  if (root?.querySelector(".skica-lekcije")) skice((m) => m.oziviSkice(root));
+}
+// Brez povezave ne pride niti nalagalnik skic: ko se vrne, ga prenesemo znova (?r=, kot v app.js), ta pa naloži skice v
+// odprti lekciji in obdrži mesto branja (poVrnitvi). Nalagalnik je en sam (skiceP), da se mesto ne popravi dvakrat.
+let skiceP = null;
+let skicePoskus = 0;
+let skiceCakajo = false;
+function skice(kaj) {
+  skiceP ||= import(`./skice-lekcij/nalozi.js${skicePoskus ? `?r=${skicePoskus}` : ""}`).catch((e) => ((skiceP = null), skicePoskus++, Promise.reject(e)));
+  skiceP.then(
+    (m) => kaj(m).catch(() => {}),
+    () => {
+      if (skiceCakajo) return;
+      skiceCakajo = true;
+      addEventListener("online", () => ((skiceCakajo = false), skice((m) => m.poVrnitvi())), { once: true });
+    },
+  );
 }
 
 function wireFormulas(root) {
@@ -809,6 +826,8 @@ async function renderLesson(topicId, name = "", y = 0) {
         <a class="tb-pdf" href="${esc(pdfHref(L.path, { topic: L.id.split("/")[1] }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfLesson"))}</a>${L.unit ? `<a class="tb-pdf" href="${esc(pdfHref(L.path, { unit: L.unit }))}" target="_blank" rel="noopener">${ic("download")}${esc(t("tbk.pdfUnit"))}</a>` : ""}<span class="tb-gradiva"></span>
       </div>
     </div>`;
+  // Referenčni material fakultetne lekcije (j, 29. 12. 2026): prav za temo je odprt, viri predmeta so zloženi.
+  const refsHtml = lessonRefs(L.references);
   // »Kaj zdaj?«: po korakih je del zadnjega koraka, nad krogi Nazaj · 1/12 · Naprej (ti plavajo na dnu nad
   // vsebino; vrstica zavzame svojo višino na koncu, zato zadnje vrstice odpeljemo nadnjo). Krogi so za mrežo,
   // ne v levem stolpcu: na računalniku s poskusi desno je ← levo spodaj, številka na sredini in → desno spodaj.
@@ -819,21 +838,24 @@ async function renderLesson(topicId, name = "", y = 0) {
       ${lesson ? `<button type="button" class="secondary" data-ustno="${esc(L.id)}">${ic("speech")}${esc(t("ustno.vprasajMe"))}</button>` : ""}
       ${pending ? "" : `<button type="button" class="secondary" id="tb-ask">${ic("message-circle")}Še ni jasno? Vprašaj inštruktorja</button>`}
     </div>` : ""}
+    ${refsHtml}
     <div class="tb-nav">
       ${L.prev ? `<button type="button" class="ghost" data-lesson="${esc(L.prev.id)}">← ${esc(L.prev.name)}</button>` : "<span></span>"}
       ${L.next ? `<button type="button" class="ghost" data-lesson="${esc(L.next.id)}">${esc(L.next.name)} →</button>` : ""}
     </div>
   </section>`;
+  // S testom predznanja sta namig in cilji pod njim: na telefonu je gumb višje in ob odprtju ni pod krogi (UX-197; z več povezavami UX-198).
+  const uvodHtml = `${pending ? "" : `<p class="muted tb-sel-hint">${ic("message-circle")}Ti kakšen del ni jasen? Označi ga in pritisni »Razloži«.</p>`}
+    ${L.goals ? `<p class="tb-goals"><b>Cilji:</b> ${esc(L.goals)}</p>` : ""}`;
   box.innerHTML = `<div class="tb-lesson-grid${demoHtml ? " has-side" : ""}"><div class="tb-main">
     <button type="button" class="ghost back tb-back" id="tb-back">${ic("arrow-left")}${esc(vrnitevLekcije(topicId) || t("nav.textbook"))}</button>
     <p class="muted tb-crumb">${esc(L.pathLabel)}${LOCILO}${esc(L.unit)}</p>
     <h1 class="tb-title">${esc(L.name)}</h1>
     <div class="tb-tools">${lesson ? gradivaMenu : ""}${reportBtn}</div>
     ${linkHtml}
-    ${pending ? "" : `<p class="muted tb-sel-hint">${ic("message-circle")}Ti kakšen del ni jasen? Označi ga in pritisni »Razloži«.</p>`}
-    ${L.goals ? `<p class="tb-goals"><b>Cilji:</b> ${esc(L.goals)}</p>` : ""}
+    ${L.pretest_due ? "" : uvodHtml}
     ${lesson ? oznakeHtml(Array.isArray(L.labels) ? L.labels : [{ id: "osnutek" }], { ikona: ic }) : ""}
-    ${L.pretest_due ? `<section class="card tb-pretest"><h2>${ic("target")}${esc(t("pretest.title"))}</h2><p>${esc(t("pretest.lessonIntro"))}</p><button type="button" class="primary" id="tb-pretest">${ic("play")}${esc(t("pretest.start"))}</button></section>` : ""}
+    ${L.pretest_due ? `<section class="card tb-pretest"><h2>${ic("target")}${esc(t("pretest.title"))}</h2><p>${esc(t("pretest.lessonIntro"))}</p><button type="button" class="primary" id="tb-pretest">${ic("play")}${esc(t("pretest.start"))}</button></section>${uvodHtml}` : ""}
     ${stepMode ? `<div class="tb-progress" role="progressbar" aria-valuemin="1" aria-valuemax="${steps.length}" aria-label="${esc(t("tb.steps.count", { n: 1, m: steps.length }))}"><span></span></div>${stepsHtml}${nextHtml}` : `${sectionHtml()}${fallback}${checksHtml()}${nextHtml}`}
     </div><aside class="tb-side">${demoHtml}</aside></div>${stepper}`;
   placeDemos(box);
@@ -885,13 +907,15 @@ async function renderLesson(topicId, name = "", y = 0) {
   });
   // Zavihek Račun se izriše ob kliku nanj (account.js); sam showView bi pokazal prazen pogled.
   $("#tb-upgrade")?.addEventListener("click", () => document.querySelector("#account-tab")?.click());
-  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost).
+  // Preveri se. Prvi odgovor na vsako vprašanje gre tudi med šibke točke (strežnik sam preveri pravilnost);
+  // nepotrjeni prejšnji odgovori gredo znova (AUDIT-330).
+  if (ctx.getStudent()?.id) posljiPrve(ctx.api, ctx.getStudent().id, () => ctx.getStudent()?.id);
   const answered = new Set();
   const sendFirst = (qi, body) => {
     const sid = ctx.getStudent()?.id;
     if (sid && !answered.has(qi)) {
       answered.add(qi);
-      ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, ...body } }).catch(() => {});
+      prviOdgovor(ctx.api, sid, L.id, qi, body, () => ctx.getStudent()?.id);
     }
   };
   // Formule, risbe, »Razloži drugače« in »Preveri se« v delu lekcije: ob odprtju v vsem izrisanem, nato v vsakem
@@ -933,11 +957,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       b.addEventListener("click", () => {
         const o = Number(b.dataset.o);
         const ok = o === c.correct;
-        const sid = ctx.getStudent()?.id;
-        if (sid && !answered.has(qi)) {
-          answered.add(qi);
-          ctx.api(`/api/students/${sid}/lesson-check`, { method: "POST", body: { topic: L.id, q: qi, o } }).catch(() => {});
-        }
+        sendFirst(qi, { o });
         b.classList.add(ok ? "ok" : "bad");
         const why = el.querySelector(".tb-why");
         why.hidden = false;
@@ -1128,6 +1148,18 @@ const refRow = (it) => `<a class="list-row ref-row" href="${esc(it.url)}" target
     </span>
     ${ic("external-link")}<span class="sr-only">${esc(t("refs.newTab"))}</span>
   </a>`;
+
+// Viri na koncu lekcije: { topic, course } s strežnika (server/vsebina/references.js, topicReferences).
+function lessonRefs(refs) {
+  const topic = refs?.topic || [];
+  const course = refs?.course || [];
+  if (!topic.length && !course.length) return "";
+  return `<section class="tb-refs" aria-labelledby="tb-refs-h">
+      <h3 id="tb-refs-h">${esc(t("refs.title"))}</h3>
+      ${topic.length ? `<div class="list-card ref-list">${topic.map(refRow).join("")}</div>` : ""}
+      ${course.length ? `<details class="tb-refs-course"><summary>${esc(t("refs.forCourse", { count: course.length }))}</summary><div class="list-card ref-list">${course.map(refRow).join("")}</div></details>` : ""}
+    </section>`;
+}
 
 async function renderRefs(body, book, stale) {
   if (tb.refs?.program !== tb.program) {

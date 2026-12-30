@@ -45,7 +45,7 @@ Vsak atom klora ima eno črtico (en vezni par) in tri nevezne pare. Preštej ele
 
 $$v = 8 - z$$
 
-Tu je $v$ število vezi, $z$ pa število zunanjih elektronov. Za vodik velja $v = 2 - z$.
+Tu je $v$ število vezi, $z$ pa število zunanjih elektronov; pravilo velja za $z \ge 4$. Za vodik velja $v = 2 - z$.
 
 | Atom | $z$ | $v$ | Primer |
 |---|---|---|---|

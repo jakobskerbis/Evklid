@@ -6,11 +6,10 @@ agents read this file (see `docs/token-rules.md`). The bar each pass checks agai
 (content) and `docs/oblikovanje.md` (look).
 
 Small fixes get one reviewer instead of two (§1, last paragraph; j, 2026-11-04).
-Who may merge without a j card (efficiency rule B1a), file ownership and the done criteria: `docs/koordinacija.md`.
+Who may merge without a j card (verified code fix B1b, efficiency change B1a), file ownership and the done criteria: `docs/koordinacija.md`.
 
 The author's own checking does not count as one of the three passes. Pass 1 is automatic; passes 2
-and 3 are separate reviewer agents (Opus, or Fable for the hardest content; never Sonnet or Haiku for
-content) that did not write the change and start from a fresh context with only the diff, the
+and 3 are separate reviewer agents (Opus, or Fable for the hardest content; never Sonnet or Haiku) that did not write the change and start from a fresh context with only the diff, the
 commands below and the checklist of their lens.
 
 ## 1. Code and UI changes (every PR that touches `public/`, `server/`, `prompts/`, `scripts/`)
@@ -27,7 +26,7 @@ commands below and the checklist of their lens.
   `gh api repos/jakobskerbis/evklid/commits/<sha>/check-runs -q '.check_runs[]|"\(.name) \(.status) \(.conclusion) \(.output.annotations_count) \(.id)"'`
   (all `completed success`); on failure the run's artifacts hold the log and screenshots per part
   (`testi-dnevnik-N`, `preveri-posnetki-<part>`; `gh api repos/jakobskerbis/evklid/actions/runs/<run>/artifacts`).
-  A new push to a PR cancels its old run (pushes to main are never cancelled).
+  A new push to a PR cancels its old run (a new commit on main likewise cancels the older main run: only the last commit is published).
   **No re-test of the same code on main** (j, 2026-12-01: test time before deploy −75 %): a green PR uploads the artifact
   `preizkuseno-<git tree SHA>` (job `potrdilo`); on push to main the job `predhodno` looks it up and, when the squashed
   commit has the identical tree (main did not move since the PR's last run), the `testi`/`preveri` parts are skipped and
@@ -39,7 +38,7 @@ commands below and the checklist of their lens.
   part's `testi-dnevnik-N` artifact), then fix the test in the same PR, or write it in the PR body with a reason.
   Green with a retry is not clean.
 - Locally (2-core server, under `flock /tmp/evklid-tezko.lock`) run only the affected test files
-  (`node --test test/x.test.js`) and screenshots; CI covers the full `npm test` and
+  (`node --test test/<area>/<name>.test.js`) and screenshots; CI covers the full `npm test` and
   `preveri-aplikacijo.cjs` (it clicks through every tab and main flow on desktop and phone in test mode;
   fails on page errors, console errors, HTTP ≥ 400, horizontal scroll, raw i18n keys).
 - when touched: `node scripts/vsebina/preveri-generatorje.js` (0 errors), `node scripts/vsebina/kakovost-nalog.js <prefix>`,
@@ -68,8 +67,8 @@ never adds its own meaning of »verified« (j, 2026-11-25).
 at 360×740 and 1280×800, light and dark, Slovenian plus one RTL language (Arabic); the reviewer looks
 at them. Checklist: nothing overlaps, clips or scrolls sideways; touch targets ≥ 40 px; contrast AA;
 focus visible and keyboard works; icon buttons have `aria-label`; no information only in colour;
-every new string has a key in `public/i18n/sl.js` and all 32 `public/i18n/ui/*.json`, none left in
-Slovenian in other languages; a new top tab, menu row or two-panel view works with movable windows,
+every new string has a key in the live languages (`LIVE_UI_LANGUAGES`: sl, en, de, hr, it, hu), none left in
+Slovenian in the others; the frozen `public/i18n/ui/*.json` are not touched; a new top tab, menu row or two-panel view works with movable windows,
 row reordering and width handles (`docs/oblikovanje.md` »Nove stvari«); correct Slovenian (terms of the school level, decimal comma); any
 student-facing maths/physics/chemistry is correct and at the right level.
 
@@ -94,8 +93,7 @@ reviews keep catching money and cost bugs there). When unsure, treat it as big.
    and checks that it is clear, not monotone and not the same shape as its neighbours on the path
    (`docs/kakovost.md` §1b), and that every `:::premisli` and the faded example make the student
    think. Brief: `node scripts/vsebina/lesson-brief.js --read <ids>` (3 lessons per reader, effort default,
-   small `Edit`s only, never numbers or quiz keys); stage described in `docs/token-rules.md` §3b,
-   which the optimizer thread owns.
+   small `Edit`s only, never numbers or quiz keys); stage described in `docs/token-rules.md` §3b.
 
 ## 3. Tasks, sims, games, exams (content written as code or data)
 
@@ -107,9 +105,8 @@ reviews keep catching money and cost bugs there). When unsure, treat it as big.
 
 ## 4. Whole-app review
 
-Besides per-PR reviews, the whole app gets the three passes as one sweep (first sweep: 2026-10-29,
-thread »Triple-check every app element«): three reviewer agents in parallel, one per lens (function;
-look/phone/i18n; content/pedagogy), then one independent verifier agent that rereads all their fixes.
+Besides per-PR reviews, the whole app gets the three passes as one sweep: one reviewer agent per lens
+(function; look/phone/i18n; content/pedagogy; at most 2 at a time), then one independent verifier agent that rereads all their fixes.
 Repeat the sweep after any large change (new tab, new design version) and at least before each
 public step (teacher pilot, open beta).
 

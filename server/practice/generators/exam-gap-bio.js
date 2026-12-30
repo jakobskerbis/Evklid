@@ -1637,7 +1637,7 @@ const HEREDITY_CALC = {
           data: { given: [`N = ${T16}`], find: ["n"] },
           hint: L("Write the F2 ratio 9 : 3 : 3 : 1 and find the share of this class out of 16.", "F2 अनुपात 9 : 3 : 3 : 1 लिखिए और 16 में से इस वर्ग का भाग ज्ञात कीजिए।"),
           formula: "n = \\dfrac{w}{16} N",
-          solution: L(S(`${cap(cls[0][0])}: ${w} parts of 16`, `$n = \\dfrac{${w}}{16} \\cdot ${T16} = ${ans}$`), S(`${cls[0][1]}: 16 में से ${w} भाग`, `$n = \\dfrac{${w}}{16} \\cdot ${T16} = ${ans}$`)),
+          solution: L(S(`${cap(cls[0][0])}: ${w} ${w === 1 ? "part" : "parts"} of 16`, `$n = \\dfrac{${w}}{16} \\cdot ${T16} = ${ans}$`), S(`${cls[0][1]}: 16 में से ${w} भाग`, `$n = \\dfrac{${w}}{16} \\cdot ${T16} = ${ans}$`)),
         });
       }
       if (v === 1) {

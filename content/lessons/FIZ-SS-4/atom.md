@@ -28,9 +28,9 @@ Zdaj pa seznam števil, ki ga je predlagal Niels Bohr. Po njegovem modelu ima el
 
 $$E_n = -\frac{13{,}6\,\mathrm{eV}}{n^2}, \quad n = 1, 2, 3, \ldots$$
 
-To so $E_1 = -13{,}6\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $E_3 = -1{,}51\,\mathrm{eV}$, $E_4 = -0{,}85\,\mathrm{eV}$, $E_5 = -0{,}54\,\mathrm{eV}$ in $E_6 = -0{,}38\,\mathrm{eV}$. Zakaj so negativne, pojasnimo malo niže.
+To so $E_1 = -13{,}6\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $E_3 \approx -1{,}51\,\mathrm{eV}$, $E_4 = -0{,}85\,\mathrm{eV}$, $E_5 \approx -0{,}54\,\mathrm{eV}$ in $E_6 \approx -0{,}38\,\mathrm{eV}$. Zakaj so negativne, pojasnimo malo niže.
 
-Poišči vzorec sam: izračunaj $E_3 - E_2$ in $E_4 - E_2$. Dobiš $1{,}89\,\mathrm{eV}$ in $2{,}55\,\mathrm{eV}$, točno energiji prvih dveh črt. Tudi $E_5 - E_2 = 2{,}86\,\mathrm{eV}$ in $E_6 - E_2 = 3{,}02\,\mathrm{eV}$ se ujemata. Vse štiri vidne črte so razlike med nekim višjim nivojem in nivojem $n = 2$.
+Poišči vzorec sam: izračunaj $E_3 - E_2$ in $E_4 - E_2$. Dobiš $1{,}89\,\mathrm{eV}$ in $2{,}55\,\mathrm{eV}$, točno energiji prvih dveh črt. Tudi $E_5 - E_2 \approx 2{,}86\,\mathrm{eV}$ in $E_6 - E_2 \approx 3{,}02\,\mathrm{eV}$ se ujemata. Vse štiri vidne črte so razlike med nekim višjim nivojem in nivojem $n = 2$.
 
 Zdaj lahko pravilo poimenujemo. Dovoljene energije elektrona v atomu so **energijski nivoji**. Elektron ne more imeti energije med njimi. Ko **preskoči** z višjega nivoja $E_z$ na nižji $E_k$, atom izseva en foton z energijo, ki je enaka razliki:
 
@@ -74,7 +74,7 @@ $W_f = E_z - E_k$, $\quad \lambda = \dfrac{hc}{W_f}$
 **Rešitev:**
 
 1. Energija fotona je razlika nivojev, ker foton odnese vso energijo, ki jo elektron izgubi: $W_f = -0{,}85\,\mathrm{eV} - (-3{,}40\,\mathrm{eV}) = 2{,}55\,\mathrm{eV}$.
-2. Valovna dolžina: $\lambda = \dfrac{1240}{2{,}55} = 486$, torej $486\,\mathrm{nm}$.
+2. Valovna dolžina: $\lambda = \dfrac{1240}{2{,}55} \approx 486$, torej $486\,\mathrm{nm}$.
 3. Odgovor: foton ima $2{,}55\,\mathrm{eV}$ in valovno dolžino $486\,\mathrm{nm}$, to je modrozelena črta.
 
 ### Primer 2: natrijeva svetilka
@@ -90,8 +90,8 @@ $\Delta E = W_f = \dfrac{hc}{\lambda}$
 
 **Rešitev:**
 
-1. Razlika nivojev je enaka energiji izsevanega fotona: $\Delta E = \dfrac{1240}{589} = 2{,}11$, torej $2{,}11\,\mathrm{eV}$.
-2. V joulih: $2{,}11 \cdot 1{,}60\cdot10^{-19} = 3{,}38\cdot10^{-19}$, torej $3{,}38\cdot10^{-19}\,\mathrm{J}$.
+1. Razlika nivojev je enaka energiji izsevanega fotona: $\Delta E = \dfrac{1240}{589} \approx 2{,}11$, torej $2{,}11\,\mathrm{eV}$.
+2. V joulih: $2{,}11 \cdot 1{,}60\cdot10^{-19} \approx 3{,}38\cdot10^{-19}$, torej $3{,}38\cdot10^{-19}\,\mathrm{J}$.
 3. Odgovor: nivoja se razlikujeta za $2{,}11\,\mathrm{eV}$ ($3{,}38\cdot10^{-19}\,\mathrm{J}$). Hladni natrijevi hlapi bi iz bele svetlobe absorbirali prav to rumeno barvo.
 
 ### Primer 3: ali zaslon telefona vzbudi vodik?
@@ -114,13 +114,13 @@ $W_f = E_2 - E_1$ (najmanjši možni skok navzgor), $\quad W_f = \dfrac{hc}{\lam
 :::premisli
 Kakšen je odgovor?
 ---
-$3{,}10\,\mathrm{eV} < 10{,}2\,\mathrm{eV}$, zato svetloba zaslona vodika v osnovnem stanju ne vzbudi; fotoni s še daljšo valovno dolžino imajo še manj energije. Potreben foton ima $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{10{,}2\,\mathrm{eV}} = 122\,\mathrm{nm}$, to je ultravijolična svetloba.
+$3{,}10\,\mathrm{eV} < 10{,}2\,\mathrm{eV}$, zato svetloba zaslona vodika v osnovnem stanju ne vzbudi; fotoni s še daljšo valovno dolžino imajo še manj energije. Potreben foton ima $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{10{,}2\,\mathrm{eV}} \approx 122\,\mathrm{nm}$, to je ultravijolična svetloba.
 :::
 
 ## Pogoste napake
 
 - **»Atom absorbira vsak foton, ki ima dovolj energije.«** Tako sklepaš, če prenašaš pravilo iz fotoefekta. Pri prehodu med nivoji mora biti energija fotona *točno* enaka razliki nivojev; foton z $2{,}00\,\mathrm{eV}$ gre skozi vodik neovirano. Izjema je ionizacija: foton z več kot $13{,}6\,\mathrm{eV}$ elektron odtrga, presežek pa elektron odnese kot kinetično energijo.
-- **Valovna dolžina iz energije enega nivoja.** Kdor računa $\lambda = \dfrac{1240}{3{,}40}$ za prehod $3 \to 2$, pozabi, da foton odnese *razliko*. Pravilno je $\dfrac{1240}{1{,}89} = 656\,\mathrm{nm}$.
+- **Valovna dolžina iz energije enega nivoja.** Kdor računa $\lambda = \dfrac{1240}{3{,}40}$ za prehod $3 \to 2$, pozabi, da foton odnese *razliko*. Pravilno je $\dfrac{1240}{1{,}89} \approx 656\,\mathrm{nm}$.
 - **»$-0{,}85$ je manj kot $-3{,}40$.«** Ker sta števili negativni, je $-0{,}85\,\mathrm{eV}$ večja energija. Višji $n$ pomeni višji nivo, bližje ničli.
 - **»Večji skok da daljšo valovno dolžino.«** Večji skok da več energije in zato *krajšo* valovno dolžino. Skok $2 \to 1$ ($10{,}2\,\mathrm{eV}$) je ultravijoličen, $3 \to 2$ ($1{,}89\,\mathrm{eV}$) pa rdeč.
 - **»Absorpcijske črte so na drugih mestih kot emisijske.«** So na istih, ker gre za iste pare nivojev, le smer skoka je obrnjena.
@@ -154,7 +154,7 @@ $$\lambda = 364{,}6\,\mathrm{nm} \cdot \frac{n^2}{n^2 - 4}$$
 
 Za $n = 3$ da $656\,\mathrm{nm}$, za $n = 4$ pa $486\,\mathrm{nm}$. Zakaj ravno to, ni vedel nihče.
 
-Skoraj trideset let pozneje, leta 1913, je Niels Bohr predlagal drzno idejo: elektron v atomu ne more imeti katerekoli energije, ampak le nekatere, kot da bi stal na stopnicah, ne na klančini. Ko skoči z višje stopnice na nižjo, odda foton, ki odnese razliko. Iz te ideje je dobil $E_n = -\dfrac{13{,}6\,\mathrm{eV}}{n^2}$, in Balmerjeva formula je iz nje sledila sama. Število $364{,}6\,\mathrm{nm}$ je ravno valovna dolžina fotona s $3{,}40\,\mathrm{eV}$, ko elektron pade iz neskončnosti na $n = 2$.
+Skoraj trideset let pozneje, leta 1913, je Niels Bohr predlagal drzno idejo: elektron v atomu ne more imeti katerekoli energije, ampak le nekatere, kot da bi stal na stopnicah, ne na klančini. Ko skoči z višje stopnice na nižjo, odda foton, ki odnese razliko. Iz te ideje je dobil $E_n = -\dfrac{13{,}6\,\mathrm{eV}}{n^2}$, in Balmerjeva formula je iz nje sledila sama. Število $364{,}6\,\mathrm{nm}$ je ravno valovna dolžina fotona s približno $3{,}40\,\mathrm{eV}$, ko elektron pade iz neskončnosti na $n = 2$.
 
 Danes ista ideja teče v tvojem telefonu: atomske ure v satelitih štejejo nihaje sevanja, ki ga cezij odda pri skoku med dvema svojima nivojema.
 
@@ -178,7 +178,7 @@ Danes ista ideja teče v tvojem telefonu: atomske ure v satelitih štejejo nihaj
 ~ Za desetkrat preveč. Taki fotoni bi bili že daleč v ultravijoličnem delu.
 - Približno $530\,\mathrm{eV}$.
 ~ Valovna dolžina v nm ni energija v eV. Energijo dobiš z deljenjem $hc$ z $\lambda$.
-> $W_f \approx \dfrac{1240\,\mathrm{eV\,nm}}{530\,\mathrm{nm}} \approx 2{,}3\,\mathrm{eV}$, torej približno $2\,\mathrm{eV}$, kot vsi vidni fotoni.
+> $W_f \approx \dfrac{1240\,\mathrm{eV\,nm}}{530\,\mathrm{nm}} \approx 2{,}3\,\mathrm{eV}$, torej približno $2\,\mathrm{eV}$; vidni fotoni imajo od okoli $1{,}7$ do $3{,}3\,\mathrm{eV}$.
 
 ? Zakaj ima vsak element svoj značilen črtasti spekter?
 - Ker ima vsak element atome drugačne barve.
@@ -196,7 +196,7 @@ Danes ista ideja teče v tvojem telefonu: atomske ure v satelitih štejejo nihaj
 ~ Ta skok da le $1{,}89\,\mathrm{eV}$, rdečo črto.
 - Z $n = 1$ na $n = 3$.
 ~ Skok navzgor foton absorbira, ne izseva. Izsevan foton pomeni skok navzdol.
-> $E_3 - E_1 = -1{,}51\,\mathrm{eV} - (-13{,}6\,\mathrm{eV}) = 12{,}09\,\mathrm{eV}$.
+> $E_3 - E_1 \approx -1{,}51\,\mathrm{eV} - (-13{,}6\,\mathrm{eV}) = 12{,}09\,\mathrm{eV}$.
 
 ? Namišljen atom ima le tri nivoje: $-10\,\mathrm{eV}$, $-4\,\mathrm{eV}$ in $-1\,\mathrm{eV}$. Elektron je na najvišjem. Fotone katerih energij lahko atom izseva, ko se elektron vrača v osnovno stanje?
 - Samo $9\,\mathrm{eV}$.
@@ -212,7 +212,7 @@ Danes ista ideja teče v tvojem telefonu: atomske ure v satelitih štejejo nihaj
 = 656 nm | 4
 ~ 1,89 | To je energija fotona v eV. Valovno dolžino dobiš iz $\lambda = \dfrac{hc}{W_f}$.
 ~ 365 | Uporabil si samo energijo nivoja $n = 2$. Foton nosi razliko $E_3 - E_2$.
-> $E_3 = -\dfrac{13{,}6}{9}\,\mathrm{eV} = -1{,}51\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $W_f = 1{,}89\,\mathrm{eV}$. $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{1{,}89\,\mathrm{eV}} \approx 656\,\mathrm{nm}$: rdeča Balmerjeva črta.
+> $E_3 = -\dfrac{13{,}6}{9}\,\mathrm{eV} \approx -1{,}51\,\mathrm{eV}$, $E_2 = -3{,}40\,\mathrm{eV}$, $W_f \approx 1{,}89\,\mathrm{eV}$. $\lambda = \dfrac{1240\,\mathrm{eV\,nm}}{1{,}89\,\mathrm{eV}} \approx 656\,\mathrm{nm}$: rdeča Balmerjeva črta.
 
 ? Koliko energije potrebujemo, da elektron z nivoja $n = 2$ popolnoma odtrgamo od vodikovega atoma? Rezultat vpiši v eV.
 = 3,40 eV | 0,01

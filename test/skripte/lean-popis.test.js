@@ -175,3 +175,8 @@ test("razvrstitev obrazcev generatorjev: le znane vrste, dokazan obrazec ni »na
   const src = fs.readdirSync(mapa).filter((f) => f.endsWith(".lean")).map((f) => fs.readFileSync(new URL(f, mapa), "utf8")).join("\n");
   for (const f of citatiIzLeana(src).dokazani) assert.notEqual(vrste[f.replace(/\s+/g, "")], "napacno", f);
 });
+
+test("AUDIT-307: popis zajame obrazce iz vseh tem generatorja (komentar 7946901944)", async () => {
+  // stožec je četrta tema generatorja »telesa-druge«
+  assert.ok((await obrazciGeneratorjev()).has("s=\\sqrt{r^2+v^2}"));
+});

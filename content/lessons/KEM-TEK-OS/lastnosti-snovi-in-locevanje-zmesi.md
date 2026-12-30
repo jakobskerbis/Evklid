@@ -133,7 +133,7 @@ Tim kupi poceni tehnični kalijev nitrat (soliter). V vrečki je $150\,\mathrm{g
 **Iščemo:** maso kristalov in njihovo vrednost
 
 :::formula
-masa kristalov $=$ raztopljena masa $-$ topnost pri nižji temperaturi (za $100\,\mathrm{g}$ vode)
+masa kristalov $=$ raztopljena masa $-$ topnost pri nižji temperaturi (za $100\,\mathrm{g}$ vode, če je raztopljenega vsaj toliko)
 :::
 
 **Rešitev:**

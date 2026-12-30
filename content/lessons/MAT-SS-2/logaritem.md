@@ -323,9 +323,9 @@ $$\log_a b = \frac{\log_c b}{\log_c a} = \frac{\log b}{\log a}$$
 5. Pri različnih osnovah uporabi prehod na novo osnovo (višja raven).
 
 **Pazi na**
-- $\log (x + y) \ne \log x + \log y$: za vsoto pravila ni.
+- $\log (x + y) \ne \log x + \log y$ (v splošnem): za vsoto pravila ni.
 - $\dfrac{\log x}{\log y}$ ni $\log \dfrac{x}{y}$, ampak $\log_y x$.
-- $\left(\log x\right)^2 \ne \log x^2$: pred logaritem gre le eksponent logaritmanda.
+- $\left(\log x\right)^2 \ne \log x^2$ (v splošnem): pred logaritem gre le eksponent logaritmanda.
 
 ## Za maturo
 

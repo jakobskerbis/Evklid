@@ -116,7 +116,7 @@ napis: (c/2 + 5/2 + abs(c/2 - 5/2))/2; v + 0,45 | s = {v*c} m | sredina
 podnapis: Ploščina pravokotnika: {v} m/s · {c} s = {v*c} m
 :::
 
-**7. Povprečna in trenutna hitrost.** Povprečna hitrost je celotna pot, deljena s celotnim časom. Trenutna hitrost je hitrost v izbranem trenutku, kakršno kaže merilnik hitrosti na kolesu. Pri enakomernem gibanju sta enaki, ker ima premica $s(t)$ povsod enak naklon. Pri pospešenem gibanju se bosta razlikovali.
+**7. Povprečna in trenutna hitrost.** Povprečna hitrost je celotna pot, deljena s celotnim časom. Trenutna hitrost je hitrost v izbranem trenutku, kakršno kaže merilnik hitrosti na kolesu. Pri enakomernem gibanju sta enaki (pri $v < 0$ po velikosti), ker ima premica $s(t)$ povsod enak naklon. Pri pospešenem gibanju se bosta razlikovali.
 
 ## Rešeni primeri
 
@@ -199,7 +199,7 @@ Enačba gibanja za vsako telo: $s = s_0 + v\,t$; dohitevanje pomeni $s_K = s_P$
 3. $5\,t = 20 + 1{,}5\,t$, torej $3{,}5\,t = 20$. Zakaj $3{,}5$: vsako sekundo kolesar naredi $3{,}5\,\mathrm{m}$ več kot pešec, zato se prednost $20\,\mathrm{m}$ zapira s hitrostjo $3{,}5\,\mathrm{m/s}$.
 4. $t = \dfrac{20}{3{,}5} \approx 5{,}71\,\mathrm{s}$.
 5. Mesto: $s_K = 5 \cdot 5{,}71 \approx 28{,}6\,\mathrm{m}$.
-6. **Preverimo** s pešcem: $20 + 1{,}5 \cdot 5{,}71 = 20 + 8{,}57 \approx 28{,}6\,\mathrm{m}$. ✓
+6. **Preverimo** s pešcem: $20 + 1{,}5 \cdot 5{,}71 \approx 20 + 8{,}57 \approx 28{,}6\,\mathrm{m}$. ✓
 7. **Na grafu $s(t)$** se premici sekata v tej točki. Kolesarjeva premica je strmejša, premica pešca pa se začne višje, pri $20\,\mathrm{m}$. Pred presečiščem je pešec pred kolesarjem, za njim kolesar pred pešcem.
 
 :::risba graf

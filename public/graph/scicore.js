@@ -64,7 +64,7 @@ const unitCode = (sym) => {
 };
 /** Ime spremenljivke enote (po razčlenitvi, U_uu…). */
 export const unitVarName = (sym) => `U_uu${unitCode(sym)}`;
-const NUM_UNIT = new RegExp(`((?<![\\p{L}\\d_.,^])(?<!\\^[−\\-+])(?:\\d{1,3}(?:[ \u00a0]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:E[+\\-−]?\\d+|[×·]10\\^\\(?[+\\-−]?\\d+\\)?)?)?\\s*${OPEN}([^${OPEN}${CLOSE}]*)${CLOSE}`, "gu");
+const NUM_UNIT = new RegExp(`((?<![\\p{L}\\d_.,^])(?<!\\^[−\\-+])(?:\\d{1,3}(?:[ \u00a0\u202f\u2009]\\d{3})+|\\d+)(?:[.,]\\d+)?(?:[Ee][+\\-−]?\\d+|[×·]10\\^\\(?[+\\-−]?\\d+\\)?)?)?\\s*${OPEN}([^${OPEN}${CLOSE}]*)${CLOSE}`, "gu");
 function unitVars(s) {
   if (!s.includes(OPEN)) return s;
   return s.replace(NUM_UNIT, (m, num, sym) => (num ? `(${num} U_{uu${unitCode(sym)}})` : ` U_{uu${unitCode(sym)}} `));
@@ -318,7 +318,7 @@ export function unknownsOf(node, vars = {}) {
  */
 export function evaluate(text, env = {}) {
   // »72 km/h → m/s« natipkano ali prilepljeno (AUDIT-248): kot iz menija Enote, ob nejasnem zapisu navodilo
-  const tp = tipkanaPretvorba(text);
+  const tp = tipkanaPretvorba(text, env.comma !== false);
   if (tp?.hint) return unitErr("unitTarget", { typed: true });
   if (tp) text = tp.text;
   if (hasUnits(text) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(String(text ?? "")))) return evaluateUnits(String(text ?? ""), env);

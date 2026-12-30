@@ -119,7 +119,7 @@ Katero stožnico skriva splošna enačba, pove že pogled na kvadrata $x^2$ in $
 | nasprotna predznaka | hiperbola |
 | le eden od njiju | parabola |
 
-Po dopolnjevanju mora biti pri elipsi desna stran pozitivna, sicer krivulje ni, tako kot pri krožnici.
+Po dopolnjevanju mora biti pri elipsi desna stran pozitivna, sicer krivulje ni, tako kot pri krožnici. Pri hiperboli mora biti desna stran različna od $0$, sicer dobimo dve premici.
 
 **5. Presečišča s premico.** Skupne točke stožnice in premice iščeš enako kot pri krožnici: rešiš sistem obeh enačb. Iz enačbe premice izraziš eno spremenljivko in jo vstaviš v enačbo stožnice. Pri elipsi dobiš kvadratno enačbo. Dve rešitvi dasta dve presečišči. Če realnih rešitev ni, premica elipse ne seka.
 

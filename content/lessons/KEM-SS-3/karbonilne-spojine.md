@@ -37,7 +37,7 @@ opis: Strukturna formula propanona. Veriga CH₃ – C – CH₃; na srednji ogl
 CH3 – C – CH3
 :::
 
-Obe molekuli imata formulo $\mathrm{C_3H_6O}$. Sta **funkcionalna izomera**: imata enako formulo, a različno funkcionalno skupino, zato spadata v različni skupini spojin. Splošna formula nasičenih aldehidov in ketonov je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$.
+Obe molekuli imata formulo $\mathrm{C_3H_6O}$. Sta **funkcionalna izomera**: imata enako formulo, a različno funkcionalno skupino, zato spadata v različni skupini spojin. Splošna formula nasičenih aldehidov in ketonov brez obročev je $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$.
 
 *Hitri preizkus:* ali obstaja keton z dvema atomoma C? *(Ne. Karbonilni ogljik potrebuje dva soseda C, zato ima najmanjši keton tri atome C.)*
 
@@ -247,7 +247,7 @@ CH3
 
 - Karbonilna skupina je $\mathrm{C{=}O}$. Aldehid ($\mathrm{R{-}CHO}$) jo ima na koncu verige, keton ($\mathrm{R{-}CO{-}R'}$) znotraj.
 - Imena: aldehidi -al (metanal, etanal, propanal), ketoni -on (propanon, butanon, pentan-2-on).
-- Nasičeni aldehidi in ketoni imajo formulo $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$; z istim $n$ sta funkcionalna izomera.
+- Nasičeni aldehidi in ketoni brez obročev imajo formulo $\mathrm{C}_n\mathrm{H}_{2n}\mathrm{O}$; z istim $n$ sta funkcionalna izomera.
 - Nastanejo z oksidacijo: primarni alkohol → aldehid, sekundarni → keton.
 - Polarna vez C=O: dipol-dipol sile, vrelišče med alkanom in alkoholom; kratki so topni v vodi.
 - Aldehid se oksidira v karboksilno kislino (Fehling: rdeča oborina, Tollens: srebrno ogledalo); keton ne.

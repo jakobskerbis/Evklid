@@ -3,7 +3,7 @@
 // Računanje: toolscore.js (stats, stats2, expandFreq) in model.js (regression, regressionX).
 import { esc, texHtml, remember } from "./tools-kit.js";
 import { readList, readNumber, stats, stats2, expandFreq } from "./toolscore.js";
-import { regression, regressionX, regressionTex, MODELS } from "./model.js";
+import { regression, regressionX, regressionTex, lnTex, MODELS } from "./model.js";
 
 // splošni zapis modela; črke koeficientov so v istem vrstnem redu kot fit.p
 const FORM = {
@@ -97,7 +97,7 @@ export function statsTool(el, ctx) {
     const shifted = fit?.model === "logistic" && Number.isFinite(fit.xm) && !(Math.abs(Math.log10(fit.p[0])) < 12);
     const coefs = shifted ? [["b", fit.p[1]], ["c", fit.p[2]], ["x_0", fit.xm]] : fit ? fit.p.map((v, i) => ["abcde"[i], v]) : [];
     let reg = "";
-    if (!fit || !coefs.every(([, v]) => Number.isFinite(v)) || !Number.isFinite(fit.r2)) reg = err(t("sc.st.regBad"));
+    if (!fit || !coefs.every(([c, v]) => Number.isFinite(v) || (c === "a" && fit.lnA !== undefined)) || !Number.isFinite(fit.r2)) reg = err(t("sc.st.regBad"));
     else {
       const est = [];
       const ex = st.ex.trim() ? readNumber(st.ex) : NaN;
@@ -114,7 +114,8 @@ export function statsTool(el, ctx) {
       }
       reg = card(
         `<div class="tl-formula">${texHtml(shifted ? "y = \\dfrac{c}{1 + e^{-b(x - x_0)}}" : FORM[st.model])}</div>` +
-          coefs.map(([c, v]) => row(t("sc.st.coef", { c: c === "x_0" ? "x₀" : c }), c, v)).join("") +
+          // a zunaj obsega števil (eksponentna z letnicami, AUDIT-275): zapis iz ln a
+          coefs.map(([c, v]) => row(t("sc.st.coef", { c: c === "x_0" ? "x₀" : c }), c, v, c === "a" && fit.lnA !== undefined ? lnTex(fit.lnA, comma()) : "")).join("") +
           row(t("sc.st.r2"), "R^2", fit.r2) +
           `<div class="tl-formula">${texHtml(regressionTex(fit, comma()))}</div>` +
           est.join(""),

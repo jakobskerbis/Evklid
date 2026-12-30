@@ -11,7 +11,7 @@ import { checkAnswer } from "../../server/practice/check.js";
 import * as MATH from "../../public/graph/math.js";
 import { exportOtherTables } from "../../server/varnost/zasebnost.js";
 import { rightInput, BLUEPRINT } from "../../scripts/meritve/pilot-preizkus.js";
-import { pilotTasksReport, pilotTasksMarkdown, XP, TOTAL, SCAN_CONDITIONS, FEATURES_SHOWN } from "../../server/pilot/pilot-naloge.js";
+import { pilotState, pilotTasksReport, pilotTasksMarkdown, XP, TOTAL, SCAN_CONDITIONS, FEATURES_SHOWN } from "../../server/pilot/pilot-naloge.js";
 import { QUIZ, QUIZ_FORMS, QUIZ_LEN, QUIZ_GAP_DAYS, impactReport, migratePilotImpact, quizState } from "../../server/pilot/pilot-ucinek.js";
 import { PRAG } from "../../server/pilot/pilot-meritve.js";
 import { PRIVACY_VERSION } from "../../server/accounts/plans.js";
@@ -284,6 +284,49 @@ async function account(client, store, email, age, pilot = true) {
   assert.equal(s.status, 201, JSON.stringify(s.body));
   return { call, sid: s.body.id, pid: store.db.prepare("SELECT id FROM parents WHERE email = ?").get(email).id };
 }
+
+test("AUDIT-304: kartica ne obljubi drugega preizkusa po koncu dostopa in pove zadnji dan, ko je okno krajše od tedna", () => {
+  const db = openDb(":memory:").db;
+  migratePilotImpact(db);
+  const sid = Number(db.prepare("INSERT INTO students (name, settings) VALUES ('Ana', '{}')").run().lastInsertRowid);
+  const konec = new Date("2027-01-31T23:00:00Z"); // 1. 2. 2027 00.00 po slovenskem času
+  const meje = (q) => [q.postNever || false, q.postUntil || null];
+  const zdaj = new Date("2027-01-10T12:00:00Z");
+  // Pred prvim preizkusom: ali bi se drugi sploh še odprl.
+  assert.deepEqual(meje(quizState(db, sid, zdaj, konec)), [false, null]);
+  assert.deepEqual(meje(quizState(db, sid, new Date("2027-01-17T23:00:00Z"), konec)), [true, null]);
+  assert.deepEqual(meje(quizState(db, sid, new Date("2027-01-20T12:00:00Z"))), [false, null], "brez konca dostopa kot prej");
+  db.prepare("INSERT INTO pilot_quiz (student_id, phase, topic_id, items, answers, score, form, finished_at) VALUES (?, 'pre', 'x', '[]', '[1]', 1, 'A', ?)").run(sid, "2027-01-17 23:00:00");
+  const po = (cas) => {
+    db.prepare("UPDATE pilot_quiz SET finished_at = ?").run(cas);
+    return meje(quizState(db, sid, zdaj, konec));
+  };
+  const zadnji = "2027-01-31T22:59:59.000Z";
+  assert.deepEqual(po("2027-01-17 23:00:00"), [true, null], "odprl bi se točno ob koncu");
+  assert.deepEqual(po("2027-01-19 12:00:00"), [true, null]);
+  assert.deepEqual(po("2027-01-16 12:00:00"), [false, zadnji]);
+  assert.deepEqual(po("2027-01-10 23:00:00"), [false, null], "cel teden");
+});
+
+test("AUDIT-304: konec dostopa pride iz članstva (račun: konec pilota)", async () => {
+  await withServer({ accounts: true }, async ({ client, store }) => {
+    const db = store.db;
+    const { sid } = await account(client, store, "konec@primer.si", 30);
+    const pred = process.env.EVKLID_PILOT_DO;
+    const dan = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+    try {
+      process.env.EVKLID_PILOT_DO = dan(5);
+      const s = pilotState(db, sid);
+      assert.equal(s.via, "account");
+      assert.equal(s.quiz.postNever, true);
+      process.env.EVKLID_PILOT_DO = dan(60);
+      assert.equal(pilotState(db, sid).quiz.postNever, undefined);
+    } finally {
+      if (pred === undefined) delete process.env.EVKLID_PILOT_DO;
+      else process.env.EVKLID_PILOT_DO = pred;
+    }
+  });
+});
 
 test("plačilo: enkrat, 14 dni po začetku, samo polnoleten imetnik v pilotu, »Raje ne povem«, vsote od 3 naprej, izvoz in izbris", async () => {
   await withServer({ accounts: true, resendKey: "re_x", fetchFn: async () => ({ ok: true, status: 200, json: async () => ({ id: "e" }) }) }, async ({ client, store }) => {

@@ -3,6 +3,7 @@
 // in vrednosti spremenljivk. Brez DOM (testi v test/graph.test.js).
 import { hasPolRec, vectorTuple } from "./vektor.js";
 import { parse, compile, freeVars, toTex, normalize, simplify, diff, inlineUfn, MathError, BUILTINS, walk, calcText, calcRewrite, argSeparators, oneArgFn } from "./math.js";
+import { odvodVTocki, zapomni } from "./odvod-tocka.js";
 
 export const RESERVED = new Set(["x", "y", "r", "θ"]);
 const DEF_RE = /^\s*([A-Za-zα-ωΑ-Ω](?:_\w+)?)\s*\(\s*([A-Za-zθ](?:\s*,\s*[A-Za-zθ])*)\s*\)\s*=(?!=)/;
@@ -711,7 +712,7 @@ export function buildModel(state, { comma = true } = {}) {
 
 export const toNum = (v) => (Array.isArray(v) ? v[0] : typeof v === "boolean" ? (v ? 1 : NaN) : v);
 
-/** Odvod vrstice (za prikaz f′ in tangento). Vrne { fn, tex } ali null. */
+/** Odvod vrstice (za prikaz f′ in tangento). Vrne { fn, at, tex } ali null; at(x) je NaN, kjer odvoda ni (tangenta). */
 export function derivativeOf(o, model, { comma = true } = {}) {
   if (!o.ast2) return null;
   const v = o.varName || "x";
@@ -720,10 +721,11 @@ export function derivativeOf(o, model, { comma = true } = {}) {
     const body = simplify(diff(inlineUfn(o.ast2, ctx), v, ctx));
     const f = compile(body, ctx);
     const S = Object.create(model.scope);
-    return { fn: (x) => ((S[v] = x), f(S)), tex: toTex(body, { comma }), ast: body };
+    const fn = (x) => ((S[v] = x), f(S));
+    return { fn, at: zapomni((x) => odvodVTocki((t) => toNum(o.fn(t)), x, toNum(fn(x)))), tex: toTex(body, { comma }), ast: body };
   } catch {
     const fn = o.fn;
-    return { fn: (x) => numDeriv(fn, x), tex: null };
+    return { fn: (x) => numDeriv(fn, x), at: zapomni((x) => odvodVTocki((t) => toNum(fn(t)), x, numDeriv(fn, x), true)), tex: null };
   }
 }
 
@@ -907,8 +909,42 @@ function solve(A, b) {
   return M.map((r, i) => r[n] / r[i]);
 }
 
+// Polinom najmanjših kvadratov. Računa v t = (x − m)/s (sredina in razpon podatkov): pri letnicah (2015–2025) so
+// potence surovih x ~10²⁶ in normalne enačbe izgubijo vse števke (AUDIT-275). Vrne surove koeficiente [c0, c1, …]
+// za izpis in .ev(x), ki računa v t (napoved, R²), ter .m, .s, .ct (koeficienti v t).
 function polyfit(xs, ys, deg) {
-  if (xs.length <= deg) return null;
+  if (new Set(xs).size <= deg) return null; // premalo različnih x (tudi za surovi način spodaj)
+  const m = xs.reduce((a, x) => a + x, 0) / xs.length;
+  const s = Math.max(...xs.map((x) => Math.abs(x - m))) || 1;
+  const ts = xs.map((x) => (x - m) / s);
+  const my = ys.reduce((a, y) => a + y, 0) / ys.length; // tudi y okoli sredine: y = 10¹³ + x ohrani naklon
+  const A = [];
+  const b = [];
+  for (let i = 0; i <= deg; i++) {
+    A.push([]);
+    for (let j = 0; j <= deg; j++) A[i].push(ts.reduce((a, t) => a + t ** (i + j), 0));
+    b.push(ts.reduce((a, t, k) => a + (ys[k] - my) * t ** i, 0));
+  }
+  const ct = solve(A, b);
+  if (!ct || !ct.every(Number.isFinite)) return polyfitSurovo(xs, ys, deg); // npr. 1…6 in 300: v t skoraj singularno
+  // šum zaokroževanja (pod 10⁻¹² razpona y) → 0: premica s kvadratno da a = 0 (ne 10⁻¹⁵ in x̂ ~10¹⁵), konstanten y da y = 7
+  const dy = Math.max(...ys.map((y) => Math.abs(y - my)));
+  for (let k = 1; k <= deg; k++) if (Math.abs(ct[k]) <= 1e-12 * dy) ct[k] = 0;
+  ct[0] += my;
+  // nazaj v x: Σₖ ctₖ·((x − m)/s)ᵏ = Σⱼ xʲ · Σₖ₌ⱼ ctₖ·s⁻ᵏ·C(k, j)·(−m)ᵏ⁻ʲ
+  const c = ct.map((_, j) => {
+    let v = 0;
+    for (let k = j, bin = 1; k <= deg; k++, bin = (bin * k) / (k - j)) v += (ct[k] / s ** k) * bin * (-m) ** (k - j);
+    return v;
+  });
+  const top = ct.findLastIndex((v) => v !== 0);
+  // Horner od najvišjega neničelnega (brez 0·∞ pri ln 0, npr. potenčna s konstantnim y in x = 0)
+  const ev = (x) => (top < 0 ? 0 : ct.slice(0, top + 1).reduceRight((a, ci) => a * ((x - m) / s) + ci));
+  return Object.assign(c, { ev, m, s, ct });
+}
+
+// prejšnji način (normalne enačbe v surovem x), ko sredinski sistem zavrne pivot: tak podatek je main že prilagodil
+function polyfitSurovo(xs, ys, deg) {
   const A = [];
   const b = [];
   for (let i = 0; i <= deg; i++) {
@@ -916,7 +952,10 @@ function polyfit(xs, ys, deg) {
     for (let j = 0; j <= deg; j++) A[i].push(xs.reduce((s, x) => s + x ** (i + j), 0));
     b.push(xs.reduce((s, x, k) => s + ys[k] * x ** i, 0));
   }
-  return solve(A, b); // [c0, c1, …]
+  const c = solve(A, b);
+  if (!c) return null;
+  const ev = (x) => c.reduce((s, ci, i) => s + ci * x ** i, 0);
+  return Object.assign(c, { ev });
 }
 
 /** Levenberg–Marquardt: najboljši parametri za y ≈ f(p, x), začetek p0. */
@@ -971,12 +1010,15 @@ export function regression(xs, ys, model) {
   let fn;
   let p;
   let xm; // logistična: x prevoja
+  let lnA; // eksponentni: ln a (a je lahko zunaj obsega števil)
+  let poly; // polinomski: koeficienti v sredinski spremenljivki (za x̂)
   if (model === "lin" || model === "quad" || model === "cubic" || model === "quart") {
     const deg = { lin: 1, quad: 2, cubic: 3, quart: 4 }[model];
     const c = polyfit(xs, ys, deg);
     if (!c) return null;
     p = c.slice().reverse(); // od najvišje potence
-    fn = (x) => c.reduce((s, ci, i) => s + ci * x ** i, 0);
+    fn = c.ev; // v sredinski spremenljivki: surovi koeficienti pri letnicah izgubijo števke (AUDIT-275)
+    poly = c;
   } else if (model === "exp") {
     const ok = xs.map((x, i) => [x, ys[i]]).filter(([, y]) => y > 0);
     const c = polyfit(
@@ -985,8 +1027,10 @@ export function regression(xs, ys, model) {
       1,
     );
     if (!c) return null;
+    // a = e^c0 je pri letnicah zunaj obsega števil (2^(x−2015): a = 2^−2015 → 0); zato ln a in računanje prek ln y
+    lnA = c[0];
     p = [Math.exp(c[0]), Math.exp(c[1])];
-    fn = (x) => p[0] * p[1] ** x;
+    fn = (x) => Math.exp(c.ev(x));
   } else if (model === "expe") {
     // y = a·e^(bx) (Casio »e-exponentna«), prek ln y
     const ok = xs.map((x, i) => [x, ys[i]]).filter(([, y]) => y > 0);
@@ -996,8 +1040,9 @@ export function regression(xs, ys, model) {
       1,
     );
     if (!c) return null;
+    lnA = c[0];
     p = [Math.exp(c[0]), c[1]];
-    fn = (x) => p[0] * Math.exp(p[1] * x);
+    fn = (x) => Math.exp(c.ev(x));
   } else if (model === "inv") {
     // y = a + b/x (Casio »obratna«)
     const ok = xs.map((x, i) => [x, ys[i]]).filter(([x]) => x !== 0);
@@ -1017,8 +1062,9 @@ export function regression(xs, ys, model) {
       1,
     );
     if (!c) return null;
+    lnA = c[0]; // pri letnicah je b velik in a = e^c0 zunaj obsega števil
     p = [Math.exp(c[0]), c[1]];
-    fn = (x) => p[0] * x ** p[1];
+    fn = (x) => Math.exp(c.ev(Math.log(x)));
   } else if (model === "log") {
     const ok = xs.map((x, i) => [x, ys[i]]).filter(([x]) => x > 0);
     const c = polyfit(
@@ -1086,7 +1132,11 @@ export function regression(xs, ys, model) {
   const ssTot = ys.reduce((s, y) => s + (y - m) ** 2, 0);
   const ssRes = xs.reduce((s, x, i) => s + (ys[i] - fn(x)) ** 2, 0);
   const r2 = ssTot > 0 ? 1 - ssRes / ssTot : 1;
-  return xm === undefined ? { model, p, fn, r2 } : { model, p, fn, r2, xm };
+  const fit = { model, p, fn, r2 };
+  if (xm !== undefined) fit.xm = xm;
+  if (lnA !== undefined && !(p[0] > 0 && Number.isFinite(p[0]))) fit.lnA = lnA; // samo, ko a ni zapisljiv
+  if (poly?.ct) fit.sred = { m: poly.m, s: poly.s, ct: poly.ct };
+  return fit;
 }
 
 /**
@@ -1100,19 +1150,26 @@ export function regressionX(fit, y) {
     case "lin":
       return p[0] === 0 ? [] : [(y - p[1]) / p[0]];
     case "quad": {
+      if (fit.sred) {
+        // v t = (x − m)/s (letnice: surovi a, b, c se pri diskriminanti odštejejo, AUDIT-275)
+        const { m, s, ct } = fit.sred;
+        return regressionX({ model: "quad", p: [ct[2], ct[1], ct[0]] }, y).map((t) => m + s * t);
+      }
       const [a, b, c] = p;
       if (a === 0) return b === 0 ? [] : [(y - c) / b];
       const D = b * b - 4 * a * (c - y);
       if (D < 0) return [];
-      const r = [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((u, v) => u - v);
+      // stabilna oblika: q = −(b + sgn b·√D)/2, x = q/a in (c − y)/q (brez odštevanja skoraj enakih števil)
+      const q = -(b + (b < 0 ? -1 : 1) * Math.sqrt(D)) / 2;
+      const r = (q === 0 ? [0, 0] : [q / a, (c - y) / q]).sort((u, v) => u - v);
       return D === 0 ? [r[0]] : r;
     }
     case "exp":
-      return ok(Math.log(y / p[0]) / Math.log(p[1]));
+      return ok((Math.log(y) - (fit.lnA ?? Math.log(p[0]))) / Math.log(p[1]));
     case "expe":
-      return ok(Math.log(y / p[0]) / p[1]);
+      return ok((Math.log(y) - (fit.lnA ?? Math.log(p[0]))) / p[1]);
     case "pow":
-      return ok((y / p[0]) ** (1 / p[1]));
+      return ok(Math.exp((Math.log(y) - (fit.lnA ?? Math.log(p[0]))) / p[1]));
     case "log":
       return ok(Math.exp((y - p[0]) / p[1]));
     case "inv":
@@ -1124,23 +1181,65 @@ export function regressionX(fit, y) {
   }
 }
 
+/** e^lnA v TeX, tudi zunaj obsega števil: 2^−2015 → 1,328·10^{−607} (AUDIT-275). */
+export function lnTex(lnA, comma = true) {
+  const e10 = lnA / Math.LN10;
+  let E = Math.floor(e10);
+  let man = Number((10 ** (e10 - E)).toPrecision(4));
+  if (man >= 10) [man, E] = [1, E + 1];
+  const m = comma ? String(man).replace(".", "{,}") : String(man);
+  return E === 0 ? m : `${m}\\cdot 10^{${E}}`;
+}
+
+// AUDIT-275 (ostanek): izpisani koeficienti morajo dati model na območju podatkov. Pri letnicah (x = 2015…2022,
+// y = (x − 2018)²) je y = x² − 4036x + 4072000 s štirimi mesti pri 2025 dal −275 namesto 49. Najprej surovi zapis s
+// 4–6 mesti; če ne zadošča, zapis v potencah (x − c), c ≈ sredina podatkov (y = (x − 2018)^2 …), s 4–10 mesti.
+function polinomZaIzpis(fit) {
+  const p = fit.p;
+  const sr = fit.sred;
+  if (!sr) return { q: p, k: 4, c: 0 };
+  const xs = [-3, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 3].map((t) => sr.m + sr.s * t); // tudi čez podatke (napoved)
+  const ys = xs.map((x) => fit.fn(x));
+  // merilo je razpon napovedi, ne max|y|: pri y = 10000 + (x − 2018)² je odmik 4 cel trend (pregled #1680)
+  const top = Math.max(...ys.map(Math.abs));
+  const notri = ys.slice(2, 7); // razpon na območju podatkov
+  const meja = 2e-3 * Math.max(Math.max(...notri) - Math.min(...notri), 1e-9 * top, 1e-300);
+  const dobro = (q, k, c) => xs.every((x, i) => Math.abs(q.reduce((a, v) => a * (x - c) + rk(v, k), 0) - ys[i]) <= meja);
+  for (let k = 4; k <= 6; k++) if (dobro(p, k, 0)) return { q: p, k, c: 0 };
+  // koeficienti v u = x − c iz sredinskih: Σₖ ctₖ·((u + d)/s)ᵏ, d = c − m
+  const enota = 10 ** Math.floor(Math.log10(sr.s)); // okrogla sredina na merilu razpona: 2018, ne 2018,5 (trunc: −2018 za negativne)
+  const c = Number((Math.trunc(sr.m / enota) * enota).toPrecision(15));
+  const d = c - sr.m;
+  const deg = sr.ct.length - 1;
+  const u = sr.ct.map((_, j) => {
+    let v = 0;
+    for (let k = j, bin = 1; k <= deg; k++, bin = (bin * k) / (k - j)) v += (sr.ct[k] / sr.s ** k) * bin * d ** (k - j);
+    return v;
+  });
+  const R = Math.abs(d) + sr.s;
+  const q = u.map((v, j) => (Math.abs(v) * R ** j <= 1e-12 * top ? 0 : v)).reverse(); // šum zaokroževanja (2·10⁻¹⁶) ni člen
+  for (let k = 4; k <= 10; k++) if (dobro(q, k, c)) return { q, k, c };
+  return dobro(q, 15, c) || !dobro(p, 15, 0) ? { q, k: 15, c } : { q: p, k: 15, c: 0 };
+}
+
 /** Zapis modela v TeX (enako kot v načinu graf). */
 export const regressionTex = (fit, comma = true) => fitTex(fit, comma);
 
 const r4 = (v) => Number(v.toPrecision(4));
+const rk = (v, k) => Number(v.toPrecision(k));
 function fitTex(fit, comma) {
-  const n = (v) => {
+  const n = (v, k = 4) => {
     // 7.282e-287 → 7,282·10^{−287} (ne »e-287«, kar bi se bralo kot e na potenco)
-    const [m, e] = String(r4(v)).split("e");
+    const [m, e] = String(rk(v, k)).split("e");
     const s = e === undefined ? m : `${m}\\cdot 10^{${Number(e)}}`;
     return comma ? s.replace(".", "{,}") : s;
   };
-  const term = (c, pow, first) => {
-    if (r4(c) === 0) return "";
+  const term = (c, pow, first, k = 4, x1 = "x") => {
+    if (rk(c, k) === 0) return "";
     const sign = c < 0 ? "-" : first ? "" : "+";
     const abs = Math.abs(c);
-    const coef = pow && r4(abs) === 1 ? "" : n(abs);
-    const x = pow === 0 ? "" : pow === 1 ? "x" : `x^{${pow}}`;
+    const coef = pow && rk(abs, k) === 1 ? "" : n(abs, k);
+    const x = pow === 0 ? "" : pow === 1 ? x1 : `${x1}^{${pow}}`;
     return `${sign}${coef}${x}`;
   };
   const { p } = fit;
@@ -1149,18 +1248,18 @@ function fitTex(fit, comma) {
     case "quad":
     case "cubic":
     case "quart": {
-      const deg = p.length - 1;
-      const s = p.map((c, i) => term(c, deg - i, i === 0 || p.slice(0, i).every((q) => r4(q) === 0))).join("");
-      return `y = ${s || "0"}`;
+      const zapis = (q, k, x1) => q.map((c, i) => term(c, q.length - 1 - i, i === 0 || q.slice(0, i).every((v) => rk(v, k) === 0), k, x1)).join("") || "0";
+      const oblika = polinomZaIzpis(fit);
+      return `y = ${zapis(oblika.q, oblika.k, oblika.c === 0 ? "x" : `(x${oblika.c < 0 ? "+" : "-"}${n(Math.abs(oblika.c), 15)})`)}`;
     }
     case "exp":
-      return `y = ${n(p[0])}\\cdot ${n(p[1])}^{x}`;
+      return `y = ${fit.lnA !== undefined ? lnTex(fit.lnA, comma) : n(p[0])}\\cdot ${n(p[1])}^{x}`;
     case "expe":
-      return `y = ${n(p[0])}e^{${n(p[1])}x}`;
+      return `y = ${fit.lnA !== undefined ? lnTex(fit.lnA, comma) : n(p[0])}e^{${n(p[1])}x}`;
     case "inv":
       return `y = ${n(p[0])}${p[1] < 0 ? "-" : "+"}\\dfrac{${n(Math.abs(p[1]))}}{x}`;
     case "pow":
-      return `y = ${n(p[0])}x^{${n(p[1])}}`;
+      return `y = ${fit.lnA !== undefined ? lnTex(fit.lnA, comma) : n(p[0])}x^{${n(p[1])}}`;
     case "log":
       return `y = ${n(p[0])}${p[1] < 0 ? "-" : "+"}${n(Math.abs(p[1]))}\\ln x`;
     case "logistic":

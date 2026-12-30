@@ -80,7 +80,7 @@ test("naša pola: Esc zapre polo, ko je fokus na body, in ohrani označene točk
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => window.odprta()), false, "Esc s fokusom na body");
   assert.deepEqual(await page.evaluate(() => window.shranjeno), { "1a": 1, _konec: true }, "označene točke ostanejo");
-  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1a", ok: false }], "kot gumb ×: šibke točke; 1 od 3 je manj kot polovica");
+  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1a", ok: false, ocenjen: true }], "kot gumb ×: šibke točke; 1 od 3 je manj kot polovica");
   // Ob ponovnem odprtju je oznaka še tam.
   await page.evaluate(() => window.odpri());
   assert.equal(await page.getAttribute('[data-sim-pt="1"]', "aria-pressed"), "true");

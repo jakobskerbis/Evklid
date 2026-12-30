@@ -91,7 +91,7 @@ v največ eni uri). Ročno: ukaz **Git: Pull**.
 
 ## Na iPadu
 
-Za iPad je ista vsebina kot **spletna stran**: meni z vsemi stranmi, iskanje, diagrami in zemljevid, ki ga tapneš.
+Za iPad je ista vsebina kot **spletna stran**: meni z vsemi stranmi, iskanje, odločitve s filtri, diagrami in zemljevid, ki ga tapneš.
 Odpre se v aplikaciji Claude ali v brskalniku, brez namestitve. Stran ustvari `node scripts/wiki-splet.mjs <datoteka.html>`
 iz repozitorija, Claude jo ob spremembi wikija znova objavi na isti povezavi. Na iPadu wiki bereš; zapiske in ideje
 napiši Claudu v projekt.
@@ -106,6 +106,7 @@ napiši Claudu v projekt.
 | Vstavi predlogo | `Ctrl` + `P` → »Templates: Insert template« |
 | Kaj kaže na to stran | desni rob, **Backlinks** |
 | Zemljevid (platno) | klikni [Zemljevid](Zemljevid.canvas) |
+| Odločitve v tabeli s filtri (Obsidian 1.9 ali novejši) | odpri datoteko `wiki/Register` (vtičnik jedra **Bases**) |
 
 Na računalniku vtičnikov skupnosti (community plugins) ne potrebuješ; na telefonu samo dodatek Git.
 

@@ -15,7 +15,7 @@ Plin v štedilniku, vosek na sveči, olje za mazanje lesene deske za rezanje in 
 
 ## Razlaga
 
-**1. Najprej opazuj.** Spodaj so ogljikovodiki, v katerih so atomi C povezani **samo z enojnimi vezmi**. Imenujemo jih **alkani**. Število atomov C označimo z $n$.
+**1. Najprej opazuj.** Spodaj so ogljikovodiki brez obročev, v katerih so atomi C povezani **samo z enojnimi vezmi**. Imenujemo jih **alkani**. Število atomov C označimo z $n$.
 
 | $n$ | ime | formula | vrelišče |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Vrelišče raste z dolžino verige. Pri sobni temperaturi so nerazvejani alkani 
 | $3$ | propan $\mathrm{C_3H_8}$ | propen $\mathrm{C_3H_6}$ | propin $\mathrm{C_3H_4}$ |
 | $4$ | butan $\mathrm{C_4H_{10}}$ | buten $\mathrm{C_4H_8}$ | butin $\mathrm{C_4H_6}$ |
 
-Ogljikovodikom z eno dvojno vezjo rečemo **alkeni**, končnica je **-en**, splošna formula $\mathrm{C}_n\mathrm{H}_{2n}$. Tistim s trojno vezjo $\mathrm{C{\equiv}C}$ rečemo **alkini**, končnica je **-in**, formula $\mathrm{C}_n\mathrm{H}_{2n-2}$. Oboji so **nenasičeni**: na atome C bi se lahko vezalo še več vodika.
+Ogljikovodikom brez obročev z eno dvojno vezjo rečemo **alkeni**, končnica je **-en**, splošna formula $\mathrm{C}_n\mathrm{H}_{2n}$. Tistim s trojno vezjo $\mathrm{C{\equiv}C}$ rečemo **alkini**, končnica je **-in**, formula $\mathrm{C}_n\mathrm{H}_{2n-2}$. Oboji so **nenasičeni**: na atome C bi se lahko vezalo še več vodika.
 
 :::premisli
 Napovej formulo alkena s $6$ atomi C in alkina s $5$ atomi C.
@@ -180,8 +180,8 @@ Najdaljša veriga ima $3$ atome C (propan), na C2 visita dve skupini $\mathrm{CH
 
 ## Povzetek
 
-- Alkani imajo samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an; so nasičeni.
-- Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so nenasičeni.
+- Alkani so brez obročev in imajo samo enojne vezi, $\mathrm{C}_n\mathrm{H}_{2n+2}$, končnica -an; so nasičeni.
+- Alkeni imajo eno dvojno vez, $\mathrm{C}_n\mathrm{H}_{2n}$, končnica -en; alkini eno trojno vez, $\mathrm{C}_n\mathrm{H}_{2n-2}$, končnica -in; oboji so brez obročev in nenasičeni.
 - Koreni: met-, et-, prop-, but-, pent-, heks-, hept-, okt-, non-, dek- za $1$ do $10$ atomov C.
 - Položaj večkratne vezi označimo s številko; štejemo z bližjega konca (but-1-en, but-2-en).
 - Izomeri imajo enako molekulsko formulo in različno zgradbo; bolj razvejani imajo nižje vrelišče.

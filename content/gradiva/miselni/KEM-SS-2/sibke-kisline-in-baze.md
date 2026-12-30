@@ -14,12 +14,12 @@ stanje: osnutek
   - $\mathrm{p}K_\mathrm{a} = -\log K_\mathrm{a}$
   - manjši $\mathrm{p}K_\mathrm{a}$, močnejša kislina
 - pH šibke kisline
-  - $[\mathrm{H_3O^+}] = \sqrt{K_\mathrm{a} \cdot c}$
+  - $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$
   - napaka: pozabljen koren
   - velja, če proton odda manj kot okoli $5\,\%$ molekul
 - Šibke baze
   - $\mathrm{NH_3}$, $K_\mathrm{b} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$
-  - $[\mathrm{OH^-}] = \sqrt{K_\mathrm{b} \cdot c}$, nato pOH
+  - $[\mathrm{OH^-}] \approx \sqrt{K_\mathrm{b} \cdot c}$, nato pOH
 - Pufer
   - šibka kislina in njena konjugirana baza
   - acetat prestreže kislino, ocetna kislina bazo

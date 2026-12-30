@@ -5,6 +5,7 @@
 // generatorji nalog predmeta pa se naložijo šele z loadSubjects (lahek zagon, j 17. 11. 2026).
 import { PACK_FILES, importPack } from "./subjects/index.js";
 import { META } from "./subjects/meta.js";
+import { kljuc, razlicne } from "./enake.js";
 
 let DEC = ",";
 let LANG = "sl";
@@ -63,7 +64,8 @@ export function statement(q, v) {
 // število: decimalna vejica po jeziku, pravi minus, brez plavajočih ostankov
 export function fmt(x) {
   if (!Number.isFinite(x)) return String(x);
-  let s = String(Math.round(x * 1e6) / 1e6);
+  // toPrecision: brez ostankov pri velikih številih (8199999999999,999 namesto 8200000000000)
+  let s = String(Number((Math.round(x * 1e6) / 1e6).toPrecision(14)));
   if (s.includes("e")) s = x.toFixed(6).replace(/0+$/, "");
   return s.replace("-", M).replace(".", DEC);
 }
@@ -108,15 +110,19 @@ const deg = (x) => `${fmt(x)}°`;
 const pt = (x, y) => `(${fmt(x)}, ${fmt(y)})`;
 const vec = (...xs) => `(${xs.map(fmt).join(", ")})`;
 
+// Kako so zapisana števila v možnostih (decimalna vejica, tisočice) za primerjavo po vrednosti (enake.js).
+const zapis = () => ({ comma: LANG === "sl", groups: DEC === "." });
+
 // Sestavi nalogo: napačni odgovori brez podvajanja in brez pravilnega; manjkajoče doda fill().
 function mk(q, a, ws, fill) {
   const out = [];
-  const seen = new Set([a]);
+  const seen = new Set([kljuc(a, zapis())]);
   const add = (w) => {
     if (w == null) return;
     const s = String(w);
-    if (!seen.has(s) && s !== "NaN" && s !== "Infinity") {
-      seen.add(s);
+    const k = kljuc(s, zapis());
+    if (!seen.has(k) && s !== "NaN" && s !== "Infinity") {
+      seen.add(k);
       out.push(s);
     }
   };
@@ -174,7 +180,7 @@ const w = (k, vars = {}) => WORDS[k][LANG === "sl" ? 0 : 1].replace(/\{(\w+)\}/g
 // ---------- pojmi ----------
 // [id, področje, leto šolanja, ime sl, ime en, gen]
 const C = [];
-const def = (id, area, year, sl, en, gen) => C.push({ id, area, year, name: { sl, en }, gen });
+const def = (id, area, year, sl, en, gen) => C.push({ id, area, year, name: { sl, en }, gen: (tier) => razlicne(() => gen(tier), zapis) });
 
 // ===== ARITMETIKA =====
 def("add", "ar", 1, "Seštevanje", "Addition", (t) => {
@@ -438,9 +444,10 @@ def("prop", "fr", 7, "Premo in obratno sorazmerje", "Direct and inverse proporti
   const x1 = R(2, 9), k = R(2, 9);
   let x2;
   do x2 = R(2, 12); while (x2 === x1);
-  if (t === 1 || (t === 3 && Math.random() < 0.5)) return num(`y = k·x: ${pt(x1, k * x1)}, (${x2}, ?)`, k * x2, [(k * x1 * x1) / x2, k * x1 + x2 - x1, k + x2]);
+  // tema: indeks teme v LESSONS.prop (0 premo, 1 obratno), da se napaka zapiše pri pravi temi (AUDIT-364)
+  if (t === 1 || (t === 3 && Math.random() < 0.5)) return { ...num(`y = k·x: ${pt(x1, k * x1)}, (${x2}, ?)`, k * x2, [(k * x1 * x1) / x2, k * x1 + x2 - x1, k + x2]), tema: 0 };
   const prod = x1 * k * x2;
-  return num(`x·y = k: ${pt(x1, k * x2)}, (${x2}, ?)`, k * x1, [k * x2 * x2 / x1, k * x2 + x2 - x1, prod]);
+  return { ...num(`x·y = k: ${pt(x1, k * x2)}, (${x2}, ?)`, k * x1, [k * x2 * x2 / x1, k * x2 + x2 - x1, prod]), tema: 1 };
 });
 
 // ===== POTENCE IN KORENI =====
@@ -1083,7 +1090,8 @@ def("der_power", "an", 12, "Odvod potence", "Power rule", (t) => {
   const n = R(2, 9), c = t === 1 ? 1 : R0(-9, 9);
   if (t === 3 && Math.random() < 0.5) {
     const p = pick([[1, 2], [3, 2], [-1, 1], [-2, 1]]);
-    if (p[1] === 1) return mk(`(x${sup(p[0])})′`, `${fmt(p[0])}x${sup(p[0] - 1)}`, [`${fmt(p[0])}x${sup(p[0] + 1)}`, `x${sup(p[0] - 1)}`, `${fmt(-p[0])}x${sup(p[0] - 1)}`], () => null);
+    // pri x⁻¹ bi bila »x⁻²« in »1x⁻²« ista možnost (AUDIT-355), zato nepopravljen eksponent
+    if (p[1] === 1) return mk(`(x${sup(p[0])})′`, `${fmt(p[0])}x${sup(p[0] - 1)}`, [`${fmt(p[0])}x${sup(p[0] + 1)}`, p[0] === -1 ? `${fmt(p[0])}x${sup(p[0])}` : `x${sup(p[0] - 1)}`, `${fmt(-p[0])}x${sup(p[0] - 1)}`], () => null);
     return mk(p[0] === 1 ? `(√x)′` : `(x√x)′`, p[0] === 1 ? "1 / (2√x)" : "3√x / 2", p[0] === 1 ? ["2√x", "1 / √x", "√x / 2"] : ["2√x / 3", "√x", "3x / 2"], () => null);
   }
   return mk(`(${poly([c, 0].concat(Array(n - 1).fill(0)))})′`, poly([c * n].concat(Array(n - 1).fill(0))), [poly([c * n].concat(Array(n).fill(0))), poly([c].concat(Array(n - 1).fill(0))), poly([c * (n - 1)].concat(Array(n - 1).fill(0)))], () => poly([c * n + R0(-3, 3)].concat(Array(n - 1).fill(0))));
@@ -1285,7 +1293,7 @@ for (const key of Object.keys(PACK_FILES)) {
       gen: (tier) => {
         const c = GENS.get(id);
         if (!c) throw new Error(`games: pack for ${id} not loaded`);
-        return c.gen(tier, CTX);
+        return razlicne(() => c.gen(tier, CTX), zapis);
       },
     });
 }

@@ -100,8 +100,8 @@ $\dfrac{H}{h} = \dfrac{b}{a}$, torej $H = h \cdot \dfrac{b}{a}$
 **Rešitev:**
 
 1. Kolikokrat je zaslon dlje od žarnice kot žogica: $\dfrac{120}{40} = 3$.
-2. Senca je zato $3$-krat večja od žogice: $H = 6 \cdot 3 = 18$, torej $18\,\text{cm}$.
-3. Odgovor: senca na zaslonu ima premer $18\,\text{cm}$.
+2. Žogico obravnavamo kot raven krog, vzporeden z zaslonom. Senca je zato $3$-krat večja od žogice: $H = 6 \cdot 3 = 18$, torej $18\,\text{cm}$.
+3. Odgovor: senca na zaslonu ima premer približno $18\,\text{cm}$.
 
 ### Primer 3 (težji): višina stolpa iz sence
 
@@ -142,7 +142,7 @@ $\dfrac{H}{h} = \dfrac{b}{a}$, torej $a = \dfrac{b}{H : h}$
 :::premisli
 Koliko je $a$?
 ---
-$a = \dfrac{100\,\text{cm}}{4} = 25\,\text{cm}$. Preizkus: $5\,\text{cm} \cdot \dfrac{100}{25} = 20\,\text{cm}$.
+$a = \dfrac{100\,\text{cm}}{4} = 25\,\text{cm}$. Preizkus: $5\,\text{cm} \cdot \dfrac{100}{25} = 20\,\text{cm}$. (Tudi tu je žogica raven krog, vzporeden z zaslonom.)
 :::
 
 ## Pogoste napake

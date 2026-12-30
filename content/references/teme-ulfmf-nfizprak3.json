@@ -1,0 +1,88 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-NFIZPRAK3/osciloskop-in-merilni-instrumenti": [
+      {
+        "title": "Za boljšo rabo osciloskopa",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/PDFji/Analogni%20osciloskop%202.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "prirocnik",
+        "desc": "Slovensko gradivo v obliki vprašanj in odgovorov: merjenje napetosti, frekvence, časa vzpona in faznega kota z oceno napake.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Za boljšo rabo digitalnega osciloskopa",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/PDFji/digitalni%20osciloskop.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "prirocnik",
+        "desc": "Slovensko dopolnilo o digitalnem osciloskopu: kako vzorči signal in na kaj je treba paziti.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Trening z osciloskopom",
+        "url": "https://users.fmf.uni-lj.si/ponikvar/Praktikum%20FMT/01%20Trening%20z%20osciloskopom.pdf",
+        "source": "UL FMF",
+        "author": "Dušan Ponikvar",
+        "lang": "sl",
+        "type": "naloge",
+        "desc": "Slovenska vaja: delilnik napetosti in člen RC z voltmetrom, osciloskopom in funkcijskim generatorjem.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Electrical Measuring Instruments (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Vezava voltmetra in ampermetra, vpliv njunih notranjih uporov na meritev ter ohmmeter.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-NFIZPRAK3/nihajni-krog": [
+      {
+        "title": "Nihajni krog (Elektrika in magnetizem, od str. 63)",
+        "url": "https://users.fmf.uni-lj.si/seliger/elektrika.pdf#page=63",
+        "source": "UL FMF",
+        "author": "Janez Seliger",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski predavanj: nedušeno in dušeno nihanje, kvaliteta kroga ter zaporedna in vzporedna resonanca.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Resonance, Bandwidth, Q factor (6.071J)",
+        "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/resonance_qfactr/",
+        "source": "MIT OpenCourseWare",
+        "author": "Manos Chaniotakis, David Cory, Ian Hutchinson",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Frekvenčni odziv zaporednega in vzporednega kroga RLC, pasovna širina in faktor kvalitete.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Resonance in an AC Circuit (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/15-5-resonance-in-an-ac-circuit",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Resonančna krivulja kroga RLC, pasovna širina in kvaliteta z rešenimi zgledi.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Ch. 15 Problems (University Physics Volume 2)",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/15-problems",
+        "source": "OpenStax",
+        "author": "Samuel J. Ling, Jeff Sanny, William Moebs",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Računske naloge za poglavje o izmeničnih tokovih, tudi o krogu RLC in resonanci.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

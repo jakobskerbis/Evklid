@@ -79,7 +79,8 @@ test("testi.yml ima vse posle, ki jih zahteva objava, tudi preverjanje tipov mob
   assert.match(del, /fail-fast: false/);
   assert.match(del, /del: \[1, 2, 3, 4, 5, 6, 7, 8\]/);
   assert.match(del, /datoteke=\$\(node scripts\/razdeli-teste\.mjs \$\{\{ matrix\.del \}\} 8\) \|\| exit 1/);
-  assert.match(del, /node --disable-warning=ExperimentalWarning --test \$TEST_ZASTAVICE \$datoteke 2>&1/);
+  assert.match(del, /node --disable-warning=ExperimentalWarning --import=\S+ --test \$TEST_ZASTAVICE --test-reporter=tap --test-reporter-destination=stdout /);
+  assert.match(del, /nt padli\.jsonl \$datoteke 2>&1/);
   const zdruzi = wf.split(/^  testi:$/m)[1].split(/^  [a-z_-]+:$/m)[0];
   assert.match(zdruzi, /needs: \[predhodno, testi-del\]\n\s+if: always\(\)/, "testi mora teči tudi, ko kak del pade, in takrat pasti");
   assert.match(zdruzi, /IZID: \$\{\{ needs\.testi-del\.result \}\}[\s\S]*\[ "\$IZID" = "success" \]/);

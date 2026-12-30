@@ -228,7 +228,7 @@ export function cistPredmet(p, [MAX_W, MAX_H] = mejeVsebine(), [X0, Y0, X1, Y1] 
   if (p.vrsta === "namig") return stevilo(p.v, 8, 120) && stevilo(p.w, 40, MAX_W) ? { ...osnova, v: z1(p.v), w: z1(p.w) } : null;
   // tabela vrednosti (ideja 8): xs = 2–9 vrednosti x, y se izračunajo ob izrisu; par kot pri grafu
   if (p.vrsta === "tabela") {
-    const xs = Array.isArray(p.xs) && p.xs.length >= 2 && p.xs.length <= MAX_STOLPCEV && p.xs.every((v) => stevilo(v, -1e6, 1e6)) ? p.xs.map((v) => Math.round(v * 1e4) / 1e4) : null;
+    const xs = Array.isArray(p.xs) && p.xs.length >= 2 && p.xs.length <= MAX_STOLPCEV && p.xs.every((v) => stevilo(v, -1e6, 1e6)) ? p.xs.slice() /* brez zaokroževanja: pol tan(7x) pri 90/7° ostane pol */ : null;
     const par = p.par === undefined ? undefined : cistiParametri(p.par);
     if (!xs || par === null || !(stevilo(p.w, 40, MAX_W) && stevilo(p.h, 20, 200))) return null;
     if (p.s0 !== undefined && !stevilo(p.s0, 20, 400)) return null;

@@ -59,7 +59,7 @@ To meri **atomska ekonomičnost** $E_{\mathrm{at}}$: delež mase reaktantov, ki 
 
 $$E_{\mathrm{at}} = \frac{m_{\mathrm{p}}}{m_{\mathrm{r}}}$$
 
-Tu je $m_{\mathrm{p}}$ masa želenega produkta, $m_{\mathrm{r}}$ pa skupna masa reaktantov (vzameš lahko kar molske mase iz enačbe). Pri adiciji je $E_{\mathrm{at}} = 100\,\%$. Pri drugem koraku poti do vinila deliš molsko maso kloroetena z molsko maso dikloroetana: $E_{\mathrm{at}} = \dfrac{62{,}49}{98{,}95} = 0{,}632$, torej $63\,\%$; ostalo odnese $\mathrm{HCl}$.
+Tu je $m_{\mathrm{p}}$ masa želenega produkta, $m_{\mathrm{r}}$ pa skupna masa reaktantov (vzameš lahko kar molske mase iz enačbe). Pri adiciji je $E_{\mathrm{at}} = 100\,\%$. Pri drugem koraku poti do vinila deliš molsko maso kloroetena z molsko maso dikloroetana: $E_{\mathrm{at}} = \dfrac{62{,}49}{98{,}95} \approx 0{,}632$, torej $63\,\%$; ostalo odnese $\mathrm{HCl}$.
 
 Atomska ekonomičnost ni izkoristek. Izkoristek pove, koliko produkta res dobiš glede na teoretično. Atomska ekonomičnost pove, koliko bi dobil v najboljšem primeru, ker del atomov po enačbi vedno odide v stranski produkt.
 
@@ -111,10 +111,10 @@ $\mathrm{CH_2Cl{-}CH_2Cl \to CH_2{=}CHCl + HCl}$, $\quad n = \dfrac{m}{M}$, $\qu
 
 **Rešitev:**
 
-1. Množina kloroetena: $n = \dfrac{180\,\mathrm{g}}{62{,}49\,\mathrm{g/mol}} = 2{,}880\,\mathrm{mol}$.
+1. Množina kloroetena: $n = \dfrac{180\,\mathrm{g}}{62{,}49\,\mathrm{g/mol}} \approx 2{,}880\,\mathrm{mol}$.
 2. Enačba ima vse koeficiente $1$, zato je množina dikloroetana in $\mathrm{HCl}$ prav tako $2{,}880\,\mathrm{mol}$.
-3. Masa dikloroetana: $m = 2{,}880 \cdot 98{,}95 = 285{,}0\,\mathrm{g}$.
-4. Masa vodikovega klorida: $m = 2{,}880 \cdot 36{,}46 = 105{,}0\,\mathrm{g}$.
+3. Masa dikloroetana: $m = 2{,}880 \cdot 98{,}95 \approx 285{,}0\,\mathrm{g}$.
+4. Masa vodikovega klorida: $m = 2{,}880 \cdot 36{,}46 \approx 105{,}0\,\mathrm{g}$.
 5. Preverba z ohranitvijo mase: $285{,}0 - 105{,}0 = 180{,}0$, se ujema.
 6. Odgovor: tovarna razgradi $285\,\mathrm{g}$ 1,2-dikloroetana, pri tem nastane $105\,\mathrm{g}$ $\mathrm{HCl}$.
 
@@ -132,10 +132,10 @@ $m = n \cdot M$, $\quad E_{\mathrm{at}} = \dfrac{m_{\mathrm{p}}}{m_{\mathrm{r}}}
 **Rešitev:**
 
 1. Prvi korak je adicija $1 : 1$, zato potrebujemo $2{,}880\,\mathrm{mol}$ etena in $2{,}880\,\mathrm{mol}$ klora.
-2. Masa etena: $m = 2{,}880 \cdot 28{,}05 = 80{,}8\,\mathrm{g}$.
-3. Masa klora: $m = 2{,}880 \cdot 70{,}90 = 204{,}2\,\mathrm{g}$.
+2. Masa etena: $m = 2{,}880 \cdot 28{,}05 \approx 80{,}8\,\mathrm{g}$.
+3. Masa klora: $m = 2{,}880 \cdot 70{,}90 \approx 204{,}2\,\mathrm{g}$.
 4. Skupna masa reaktantov: $m_{\mathrm{r}} = 80{,}8 + 204{,}2 = 285{,}0\,\mathrm{g}$; enako kot masa dikloroetana, ker adicija nič ne izgubi.
-5. Atomska ekonomičnost: $E_{\mathrm{at}} = \dfrac{180}{285{,}0} = 0{,}632$, torej $63{,}2\,\%$.
+5. Atomska ekonomičnost: $E_{\mathrm{at}} = \dfrac{180}{285{,}0} \approx 0{,}632$, torej $63{,}2\,\%$.
 6. Odgovor: potrebujemo $80{,}8\,\mathrm{g}$ etena in $204{,}2\,\mathrm{g}$ klora; v plošči konča $63\,\%$ mase reaktantov, ostalo odide kot $\mathrm{HCl}$. Zato tovarne $\mathrm{HCl}$ ne zavržejo, ampak ga porabijo za nov dikloroetan.
 
 ### Primer 4 – zdaj ti: eten iz etanola
@@ -152,13 +152,13 @@ $\mathrm{C_2H_5OH \to CH_2{=}CH_2 + H_2O}$, $\quad n = \dfrac{m}{M}$
 **Rešitev:**
 
 1. Vrsta reakcije: iz ene molekule nastaneta dve, nastane dvojna vez, torej eliminacija vode.
-2. Množina etanola: $n = \dfrac{23{,}0\,\mathrm{g}}{46{,}07\,\mathrm{g/mol}} = 0{,}499\,\mathrm{mol}$.
+2. Množina etanola: $n = \dfrac{23{,}0\,\mathrm{g}}{46{,}07\,\mathrm{g/mol}} \approx 0{,}499\,\mathrm{mol}$.
 3. Razmerje etanol : eten je $1 : 1$. Izračunaj maso etena sam, nato preveri:
 
 :::premisli
 Koliko gramov etena nastane?
 ---
-$m = 0{,}499\,\mathrm{mol} \cdot 28{,}05\,\mathrm{g/mol} = 14{,}0\,\mathrm{g}$. Ostalih $9{,}0\,\mathrm{g}$ je voda, ki se odcepi.
+$m = 0{,}499\,\mathrm{mol} \cdot 28{,}05\,\mathrm{g/mol} \approx 14{,}0\,\mathrm{g}$. Ostalih $9{,}0\,\mathrm{g}$ je voda, ki se odcepi.
 :::
 
 ## Pogoste napake
@@ -222,7 +222,7 @@ $$\mathrm{2\,CH_2{=}CH_2 + 4\,HCl + O_2 \to 2\,CH_2Cl{-}CH_2Cl + 2\,H_2O}$$
 - B > C > A
 ~ Obrnil si vrstni red. Adicija ne izgubi nobenega atoma, zato je na vrhu; pri B odide težki $\mathrm{NaBr}$.
 + A > C > B
-> A (adicija) ima $100\,\%$. C: $\dfrac{28{,}05}{46{,}07} = 0{,}609$, torej $61\,\%$. B: $\dfrac{46{,}07}{108{,}96 + 40{,}00} = 0{,}309$, torej $31\,\%$, ker večina mase odide v $\mathrm{NaBr}$.
+> A (adicija) ima $100\,\%$. C: $\dfrac{28{,}05}{46{,}07} \approx 0{,}609$, torej $61\,\%$. B: $\dfrac{46{,}07}{108{,}96 + 40{,}00} \approx 0{,}309$, torej $31\,\%$, ker večina mase odide v $\mathrm{NaBr}$.
 
 ? Iz bromoetana želiš dobiti eten. Katere pogoje izbereš?
 - Vodno raztopino $\mathrm{NaOH}$, ker je za odcep $\mathrm{HBr}$ dovolj katera koli baza.
@@ -240,7 +240,7 @@ $$\mathrm{2\,CH_2{=}CH_2 + 4\,HCl + O_2 \to 2\,CH_2Cl{-}CH_2Cl + 2\,H_2O}$$
 ~ Vzel si dve molekuli $\mathrm{Br_2}$, eno za vsak ogljik. Ena molekula $\mathrm{Br_2}$ že da po en atom obema ogljikoma.
 - $5{,}6\,\mathrm{g}$
 ~ Ujemata se množini, ne masi. Molekula broma je veliko težja od molekule etena.
-> $n = \dfrac{5{,}6}{28{,}05} = 0{,}200\,\mathrm{mol}$; razmerje $1 : 1$; $m = 0{,}200 \cdot 159{,}80 = 32\,\mathrm{g}$.
+> $n = \dfrac{5{,}6}{28{,}05} \approx 0{,}200\,\mathrm{mol}$; razmerje $1 : 1$; $m = 0{,}200 \cdot 159{,}80 \approx 32\,\mathrm{g}$.
 
 ? Kolikšna je atomska ekonomičnost reakcije $\mathrm{CH_4 + Cl_2 \to CH_3Cl + HCl}$ za klorometan? ($M$: $\mathrm{CH_4}$ $16{,}04$; $\mathrm{Cl_2}$ $70{,}90$; $\mathrm{CH_3Cl}$ $50{,}48\,\mathrm{g/mol}$)
 - $100\,\%$
@@ -248,13 +248,13 @@ $$\mathrm{2\,CH_2{=}CH_2 + 4\,HCl + O_2 \to 2\,CH_2Cl{-}CH_2Cl + 2\,H_2O}$$
 - $42\,\%$
 ~ To je delež mase, ki odide v $\mathrm{HCl}$, torej odpadek, ne produkt.
 + $58\,\%$
-> $E_{\mathrm{at}} = \dfrac{50{,}48}{16{,}04 + 70{,}90} = 0{,}581$, torej $58\,\%$. Pri substituciji del mase vedno odide v stranski produkt.
+> $E_{\mathrm{at}} = \dfrac{50{,}48}{16{,}04 + 70{,}90} \approx 0{,}581$, torej $58\,\%$. Pri substituciji del mase vedno odide v stranski produkt.
 
 ? Kolikšna je atomska ekonomičnost eliminacije $\mathrm{C_2H_5Cl \to C_2H_4 + HCl}$ za eten? ($M$: $\mathrm{C_2H_5Cl}$ $64{,}51$; $\mathrm{C_2H_4}$ $28{,}05\,\mathrm{g/mol}$) Rezultat vpiši v odstotkih na desetinko.
 = 43,5 % | 0,1
 ~ 230 | Ulomek si obrnil. Atomska ekonomičnost je masa želenega produkta deljena z maso reaktantov in ne more preseči $100\,\%$.
 ~ 56,5 | To je delež mase, ki odide v stranski produkt $\mathrm{HCl}$.
-> $E_{\mathrm{at}} = \dfrac{28{,}05}{64{,}51} = 0{,}435$, torej $43{,}5\,\%$. Več kot polovica mase odide v $\mathrm{HCl}$.
+> $E_{\mathrm{at}} = \dfrac{28{,}05}{64{,}51} \approx 0{,}435$, torej $43{,}5\,\%$. Več kot polovica mase odide v $\mathrm{HCl}$.
 
 ? Na $5{,}61\,\mathrm{g}$ etena ($28{,}05\,\mathrm{g/mol}$) se adira brom v presežku. Koliko gramov 1,2-dibromoetana ($187{,}86\,\mathrm{g/mol}$) nastane? (Na desetinko grama.)
 = 37,6 g | 0,1

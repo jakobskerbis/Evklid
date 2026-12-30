@@ -42,7 +42,7 @@ Da. Ker reakcija teče naprej in nazaj tudi v ravnotežju, se označeni jod vgra
 
 | Poskus | Ravnotežna zmes | 1. količnik | 2. količnik |
 |---|---|---|---|
-| A | $0{,}214$; $0{,}214$; $1{,}573$ | $34$ | $54$ |
+| A | $0{,}2135$; $0{,}2135$; $1{,}573$ | $35$ | $54$ |
 | B | $0{,}531$; $0{,}0306$; $0{,}939$ | $58$ | $54$ |
 | C | $0{,}107$; $0{,}107$; $0{,}787$ | $69$ | $54$ |
 
@@ -146,7 +146,7 @@ $$\frac{x^2}{(1{,}00 - x)(2{,}00 - x)} = 4{,}00$$
 
 $$3x^2 - 12x + 8 = 0$$
 
-5. Rešitvi sta $x = \frac{12 \pm \sqrt{48}}{6}$: $x_1 = 0{,}845$ in $x_2 = 3{,}15$. Druga ni mogoča, ker bi porabili več kisline, kot je imamo.
+5. Rešitvi sta $x = \frac{12 \pm \sqrt{48}}{6}$: $x_1 \approx 0{,}845$ in $x_2 \approx 3{,}15$. Druga ni mogoča, ker bi porabili več kisline, kot je imamo.
 6. Odgovor: v ravnotežju je $0{,}845\,\mathrm{mol}$ estra. Z enako množino obeh reaktantov bi dobili le $\frac{2}{3}\,\mathrm{mol}$; presežek etanola je ravnotežje premaknil v desno, kot napove Le Chatelierovo načelo.
 
 ### Primer 3 (težji): ogljikov monoksid v garaži
@@ -167,13 +167,13 @@ $\dfrac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]} = K\,\dfrac{p(\mathrm{CO})}{p(\mathrm
 **Rešitev:**
 
 1. Iz izraza za $K$ izrazimo razmerje oblik hemoglobina, ker je to edina neznanka.
-2. $\dfrac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]} = 230 \cdot \dfrac{0{,}010}{14} = 0{,}164$.
+2. $\dfrac{[\mathrm{HbCO}]}{[\mathrm{HbO_2}]} = 230 \cdot \dfrac{0{,}010}{14} \approx 0{,}164$.
 3. Na vsakih $1000$ molekul $\mathrm{HbO_2}$ je torej $164$ molekul HbCO. Delež izračunaj sam.
 
 :::premisli
 Kolikšen je delež HbCO? In kako bi po Le Chatelierju bolniku najhitreje pomagali?
 ---
-Delež je $\dfrac{0{,}164}{1 + 0{,}164} = 0{,}141$, torej okoli $14\,\%$, čeprav je CO v zraku le stotinka odstotka. Bolnik dobi čisti kisik, včasih v komori pod povišanim tlakom. Velik $p(\mathrm{O_2})$ premakne ravnotežje v levo in CO se sprosti s hemoglobina.
+Delež je $\dfrac{0{,}164}{1 + 0{,}164} \approx 0{,}141$, torej okoli $14\,\%$, čeprav je CO v zraku le stotinka odstotka. Bolnik dobi čisti kisik, včasih v komori pod povišanim tlakom. Velik $p(\mathrm{O_2})$ premakne ravnotežje v levo in CO se sprosti s hemoglobina.
 :::
 
 ## Pogoste napake
@@ -224,7 +224,7 @@ Predstavljaj si dve dvorani, povezani z vrati. V levi je dolgočasno predavanje,
 2. G6P $\rightleftharpoons$ F6P, $K = 0{,}42$
 3. F6P $\rightleftharpoons$ G6P, obratna reakcija prejšnje
 4. fumarat $\rightleftharpoons$ malat, $K \approx 4$
-> Delež produkta raste s $K$. Obratna reakcija ima $K = \frac{1}{0{,}42} = 2{,}4$, zato je med $0{,}42$ in $4$.
+> Delež produkta raste s $K$. Obratna reakcija ima $K = \frac{1}{0{,}42} \approx 2{,}4$, zato je med $0{,}42$ in $4$.
 
 ? Vezava kisika na hemoglobin je eksotermna. Kaj se zgodi v mišici, ki se med tekom segreje?
 - Hemoglobin veže več kisika, ker hitreje reagira.
@@ -240,7 +240,7 @@ Predstavljaj si dve dvorani, povezani z vrati. V levi je dolgočasno predavanje,
 = 0,787 mol/L | 0,005
 ~ 0,393 | To je $x$. HI nastaja z dvojnim koeficientom, zato je $[\mathrm{HI}] = 2x$.
 ~ 0,107 | To je ravnotežna koncentracija $\mathrm{H_2}$ ali $\mathrm{I_2}$, ne HI.
-> Iz $\frac{(2x)^2}{(0{,}500 - x)^2} = 54{,}3$ sledi $\frac{2x}{0{,}500 - x} = 7{,}37$, torej $x = 0{,}393\,\mathrm{mol/L}$ in $[\mathrm{HI}] = 2x = 0{,}787\,\mathrm{mol/L}$.
+> Iz $\frac{(2x)^2}{(0{,}500 - x)^2} = 54{,}3$ sledi $\frac{2x}{0{,}500 - x} \approx 7{,}37$, torej $x \approx 0{,}393\,\mathrm{mol/L}$ in $[\mathrm{HI}] = 2x \approx 0{,}787\,\mathrm{mol/L}$.
 
 ? Graf kaže potek reakcije $\mathrm{N_2O_4(g) \rightleftharpoons 2\,NO_2(g)}$ pri $100\,\mathrm{°C}$. Odčitaj ravnotežni koncentraciji in izračunaj $K$ v mol/L.
 :::risba graf
@@ -264,7 +264,7 @@ napis: 4; 0,12 | NO_2 | pod | oranžna
 kemija: H2 + I2 -> 2 HI
 kemija: N2O4 -> 2 NO2
 kemija: CH3COOH + C2H5OH -> CH3COOC2H5 + H2O
-vrednost: 1.573^2/(0.214*0.214) | 54.0
+vrednost: 1.573^2/(0.2135*0.2135) | 54.3
 vrednost: 0.939^2/(0.531*0.0306) | 54.3
 vrednost: 0.787^2/(0.107*0.107) | 54.1
 vrednost: 0.84/2.0 | 0.42

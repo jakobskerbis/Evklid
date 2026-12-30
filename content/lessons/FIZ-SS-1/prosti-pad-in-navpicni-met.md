@@ -186,7 +186,7 @@ Prosti pad: iz $h = \dfrac{g t^2}{2}$ sledi $t = \sqrt{\dfrac{2h}{g}}$; nato $v 
 **Rešitev:**
 
 1. Začetna hitrost je $0$, torej gre za prosti pad. Znana je višina, zato iz $h = \dfrac{g t^2}{2}$ izrazimo čas.
-2. Vstavimo: $t = \sqrt{\dfrac{2 \cdot 10}{9{,}81}} = \sqrt{2{,}039} \approx 1{,}43\,\text{s}$.
+2. Vstavimo: $t = \sqrt{\dfrac{2 \cdot 10}{9{,}81}} \approx \sqrt{2{,}039} \approx 1{,}43\,\text{s}$.
 3. Hitrost raste enakomerno, zato $v = g\,t = 9{,}81 \cdot 1{,}43 \approx 14{,}0\,\mathrm{m/s}$.
 4. Preverimo brez časa: $v^2 = 2 \cdot 9{,}81 \cdot 10 = 196{,}2$, $\sqrt{196{,}2} \approx 14{,}0\,\mathrm{m/s}$. ✓
 
@@ -208,7 +208,7 @@ $t_\text{vrh} = \dfrac{v_0}{g}$, $h_\text{max} = \dfrac{v_0^2}{2g}$, celoten let
 1. V vrhu je $v = 0$. Čas vzpona: $t_\text{vrh} = \dfrac{v_0}{g} = \dfrac{14{,}0}{9{,}81} \approx 1{,}43\,\text{s}$.
 2. Višina: $h_\text{max} = \dfrac{v_0^2}{2g} = \dfrac{14{,}0^2}{2 \cdot 9{,}81} = \dfrac{196}{19{,}62} \approx 9{,}99\,\text{m}$.
 3. Čas padanja nazaj je enak času vzpona, zato je skupni čas $\dfrac{2 v_0}{g} = \dfrac{28{,}0}{9{,}81} \approx 2{,}85\,\text{s}$ (računamo z nezaokroženim časom vzpona).
-4. Preverimo z enačbo za višino ob $t = 2{,}85\,\text{s}$: $14{,}0 \cdot 2{,}85 - 4{,}905 \cdot 2{,}85^2 = 39{,}90 - 39{,}84 = 0{,}06\,\text{m} \approx 0$. ✓ (odstopanje, ker je $2{,}85\,\text{s}$ zaokrožen)
+4. Preverimo z enačbo za višino ob $t = 2{,}85\,\text{s}$: $14{,}0 \cdot 2{,}85 - 4{,}905 \cdot 2{,}85^2 \approx 39{,}90 - 39{,}84 = 0{,}06\,\text{m} \approx 0$. ✓ (odstopanje, ker je $2{,}85\,\text{s}$ zaokrožen)
 
 **Odgovor:** žoga poleti približno $10{,}0\,\text{m}$ visoko, vrh doseže po $1{,}43\,\text{s}$ in se vrne po $2{,}85\,\text{s}$.
 
@@ -229,9 +229,9 @@ Vzpon: $t_1 = \dfrac{v_0}{g}$, dvig $\dfrac{v_0^2}{2g}$. Prosti pad z vrha: $t_2
 
 1. **Razdelimo gibanje.** Kamen se najprej dviga do vrha, nato z vrha prosto pada do tal. Oba dela že znamo izračunati.
 2. **Vzpon.** Čas: $t_1 = \dfrac{10}{9{,}81} \approx 1{,}02\,\text{s}$. Dvig nad rob: $\dfrac{10^2}{2 \cdot 9{,}81} \approx 5{,}10\,\text{m}$.
-3. **Višina vrha nad tlemi.** $h = 25 + 5{,}10 = 30{,}10\,\text{m}$. Toliko kamen pade z vrha do tal.
-4. **Prosti pad z vrha.** V vrhu je hitrost $0$, zato $t_2 = \sqrt{\dfrac{2 \cdot 30{,}1}{9{,}81}} = \sqrt{6{,}137} \approx 2{,}48\,\text{s}$.
-5. **Skupni čas.** $t = 1{,}02 + 2{,}48 = 3{,}50\,\text{s}$.
+3. **Višina vrha nad tlemi.** $h \approx 25 + 5{,}10 = 30{,}10\,\text{m}$. Toliko kamen pade z vrha do tal.
+4. **Prosti pad z vrha.** V vrhu je hitrost $0$, zato $t_2 = \sqrt{\dfrac{2 \cdot 30{,}1}{9{,}81}} \approx \sqrt{6{,}137} \approx 2{,}48\,\text{s}$.
+5. **Skupni čas.** $t \approx 1{,}02 + 2{,}48 = 3{,}50\,\text{s}$.
 6. **Hitrost ob tleh.** $v = g\,t_2 = 9{,}81 \cdot 2{,}48 \approx 24{,}3\,\mathrm{m/s}$, usmerjena navzdol.
 7. **Preverimo brez časa** z enačbo $v^2 = v_0^2 + 2as$ od roba do tal. Os ostane usmerjena navzgor: $v_0 = +10\,\mathrm{m/s}$, $a = -g$, premik $s = -25\,\text{m}$ (ne prepotovana pot: kamen gre najprej gor). Dobimo $10^2 + 2 \cdot (-9{,}81) \cdot (-25) = 590{,}5$, $\sqrt{590{,}5} \approx 24{,}3\,\mathrm{m/s}$. ✓
 
@@ -329,7 +329,7 @@ $$h = \frac{g}{2}\cdot\frac{v^2}{g^2} = \frac{v^2}{2g} \quad\Rightarrow\quad v^2
 
 **Zakaj padajo vsa telesa enako.** (Pogled naprej v poglavje o silah.) Po drugem Newtonovem zakonu je $F = m a$. Sila teže je $F_g = m g$, zato je $a = \dfrac{m g}{m} = g$. Masa se pokrajša. Do enakega sklepa je s poskusi na klancu in razmislekom prišel že Galilei, dolgo pred Newtonom.
 
-**Omejitve modela.** Enačbe veljajo, če je zračni upor zanemarljiv in če je višina majhna v primerjavi s polmerom planeta (tako je $g$ približno stalen). Pri velikih hitrostih ali lahkih telesih z veliko površino (list, padalo) je zračni upor bistven. Padalec v legi na trebuhu z razširjenimi rokami doseže le približno $54\,\mathrm{m/s}$ (okoli $195\,\mathrm{km/h}$) in nato ne pospešuje več. Skakalka iz Primera 1 doseže $14\,\mathrm{m/s}$, zato je tam model dober.
+**Omejitve modela.** Enačbe veljajo, če je zračni upor zanemarljiv in če je višina majhna v primerjavi s polmerom planeta (tako je $g$ približno stalen). Pri velikih hitrostih ali lahkih telesih z veliko površino (list, padalo) je zračni upor bistven. Padalec v legi na trebuhu z razširjenimi rokami doseže le približno $54\,\mathrm{m/s}$ (okoli $194\,\mathrm{km/h}$) in nato ne pospešuje več. Skakalka iz Primera 1 doseže $14\,\mathrm{m/s}$, zato je tam model dober.
 
 ## Preveri se
 
@@ -377,7 +377,7 @@ f: 19.62 - 9.81*x | modra | 0 .. 4
 = -14,1 m | 0,2
 ~ 14,1 | Velikost je prava, predznak ne. Os kaže navzgor, kamen pa je že pod robom, zato je lega negativna.
 ~ 74,1 | Člen z $g$ si prištel. Pri osi navzgor je $a = -g$: $y = v_0 t - \dfrac{g t^2}{2}$.
-> $y = 10 \cdot 3 - 4{,}905 \cdot 3^2 = 30 - 44{,}1 = -14{,}1\,\text{m}$. Kamen je že $14{,}1\,\text{m}$ pod robom.
+> $y = 10 \cdot 3 - 4{,}905 \cdot 3^2 \approx 30 - 44{,}1 = -14{,}1\,\text{m}$. Kamen je že $14{,}1\,\text{m}$ pod robom.
 
 <<RACUN
 vrednost: 0.98/0.1 | 9.8

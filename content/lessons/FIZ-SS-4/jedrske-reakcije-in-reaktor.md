@@ -48,7 +48,7 @@ $$W_\mathrm{r} = \Delta m \, c^2$$
 
 Če je $\Delta m > 0$, se energija sprosti kot kinetična energija produktov ali foton gama. Če je $\Delta m < 0$, mora vpadni delec prinesti dovolj kinetične energije. Rutherfordova reakcija ima $\Delta m < 0$ (izračunal ga boš v primeru 4), zato potrebuje hitre delce alfa.
 
-**Hitrejša pot z enoto u.** Atomske mase so v tabelah v atomskih enotah mase, $1\,\mathrm{u} = 1{,}66054\cdot10^{-27}\,\mathrm{kg}$. Mirovna energija ene enote je $1\,\mathrm{u}\cdot c^2 = 1{,}4924\cdot10^{-10}\,\mathrm{J}$, kar je $931{,}5\,\mathrm{MeV}$. Zato ni treba pretvarjati v kilograme: $\Delta m$ v u pomnožiš s $931{,}5\,\mathrm{MeV/u}$.
+**Hitrejša pot z enoto u.** Atomske mase so v tabelah v atomskih enotah mase, $1\,\mathrm{u} = 1{,}66054\cdot10^{-27}\,\mathrm{kg}$. Mirovna energija ene enote je $1\,\mathrm{u}\cdot c^2 \approx 1{,}4924\cdot10^{-10}\,\mathrm{J}$ (z natančnejšim $c$), kar je približno $931{,}5\,\mathrm{MeV}$. Zato ni treba pretvarjati v kilograme: $\Delta m$ v u pomnožiš s $931{,}5\,\mathrm{MeV/u}$.
 
 Tabele navajajo mase **atomov**, ne golih jeder. To ne moti, če je elektronov na obeh straneh enako. Tak je razpad $\beta^-$ ogljika-14:
 
@@ -160,15 +160,15 @@ Ohranitev $A$ in $Z$; $\Delta m = m_\mathrm{pred} - m_\mathrm{po}$; $W_\mathrm{r
 
    $$W_\mathrm{r} = 0{,}002996 \cdot 931{,}5\,\mathrm{MeV}$$
 
-   $$W_\mathrm{r} = 2{,}79\,\mathrm{MeV}$$
+   $$W_\mathrm{r} \approx 2{,}79\,\mathrm{MeV}$$
 
 6. Drugi način: $\Delta m$ pomnožimo z $1{,}66054\cdot10^{-27}\,\mathrm{kg/u}$, nato s $c^2$:
 
-   $$\Delta m = 4{,}975\cdot10^{-30}\,\mathrm{kg}$$
+   $$\Delta m \approx 4{,}975\cdot10^{-30}\,\mathrm{kg}$$
 
-   $$W_\mathrm{r} = \Delta m \, c^2 = 4{,}48\cdot10^{-13}\,\mathrm{J}$$
+   $$W_\mathrm{r} = \Delta m \, c^2 \approx 4{,}48\cdot10^{-13}\,\mathrm{J}$$
 
-   To je $2{,}80\,\mathrm{MeV}$; majhna razlika je le zaradi zaokroženega $c$.
+   To je $2{,}80\,\mathrm{MeV}$; majhna razlika je le zaradi zaokroženega $c$ in zaokroženih vmesnih izidov.
 7. Odgovor: delec $\mathrm{X}$ je delec alfa; sprosti se okoli $2{,}8\,\mathrm{MeV}$. Nevtron pri tem izgine, zato bor dobro duši verižno reakcijo.
 
 ### Primer 2: detektor dima v kuhinji
@@ -195,17 +195,17 @@ $W_\mathrm{r} = \Delta m \cdot 931{,}5\,\mathrm{MeV/u}$; ohranitev gibalne koli�
 
    $$W_\mathrm{r} = 0{,}006053 \cdot 931{,}5\,\mathrm{MeV}$$
 
-   $$W_\mathrm{r} = 5{,}64\,\mathrm{MeV}$$
+   $$W_\mathrm{r} \approx 5{,}64\,\mathrm{MeV}$$
 4. Gibalni količini sta enako veliki, zato se energija razdeli obratno sorazmerno z masama. Za maso vzamemo kar masni števili.
 5. Delež delca alfa je $237/241$, delež jedra $4/241$:
 
    $$W_\alpha = 5{,}638\,\mathrm{MeV} \cdot \frac{237}{241}$$
 
-   $$W_\alpha = 5{,}54\,\mathrm{MeV}$$
+   $$W_\alpha \approx 5{,}54\,\mathrm{MeV}$$
 
    $$W_\mathrm{Np} = 5{,}638\,\mathrm{MeV} \cdot \frac{4}{241}$$
 
-   $$W_\mathrm{Np} = 0{,}094\,\mathrm{MeV}$$
+   $$W_\mathrm{Np} \approx 0{,}094\,\mathrm{MeV}$$
 6. Odgovor: sprosti se $5{,}64\,\mathrm{MeV}$; delec alfa odnese $5{,}54\,\mathrm{MeV}$, jedro neptunija le $0{,}09\,\mathrm{MeV}$. (Večina izmerjenih delcev alfa ima $5{,}49\,\mathrm{MeV}$, ker jedro neptunija ostane vzbujeno in razliko odda kot foton gama.)
 
 ### Primer 3: koliko urana za lonec testenin
@@ -234,9 +234,9 @@ $W_\mathrm{r} = \Delta m \cdot 931{,}5\,\mathrm{MeV/u}$; $Q = m_\mathrm{v} c_\ma
 
    $$W_\mathrm{r} = 0{,}186024 \cdot 931{,}5\,\mathrm{MeV}$$
 
-   $$W_\mathrm{r} = 173{,}3\,\mathrm{MeV}$$
+   $$W_\mathrm{r} \approx 173{,}3\,\mathrm{MeV}$$
 
-   $$W_\mathrm{r} = 2{,}776\cdot10^{-11}\,\mathrm{J}$$
+   $$W_\mathrm{r} \approx 2{,}776\cdot10^{-11}\,\mathrm{J}$$
 
 4. Toplota za vodo:
 
@@ -248,13 +248,13 @@ $W_\mathrm{r} = \Delta m \cdot 931{,}5\,\mathrm{MeV/u}$; $Q = m_\mathrm{v} c_\ma
 
    $$N = \frac{672\,000\,\mathrm{J}}{2{,}776\cdot10^{-11}\,\mathrm{J}}$$
 
-   $$N = 2{,}42\cdot10^{16}$$
+   $$N \approx 2{,}42\cdot10^{16}$$
 
 6. En atom ima $235{,}04\,\mathrm{u}$; v kilogramih in nato za vseh $N$ atomov ($m_\mathrm{U} = N \cdot m_1$):
 
-   $$m_1 = 3{,}903\cdot10^{-25}\,\mathrm{kg}$$
+   $$m_1 \approx 3{,}903\cdot10^{-25}\,\mathrm{kg}$$
 
-   $$m_\mathrm{U} = 9{,}4\cdot10^{-9}\,\mathrm{kg}$$
+   $$m_\mathrm{U} \approx 9{,}4\cdot10^{-9}\,\mathrm{kg}$$
 7. Odgovor: dovolj je okoli $9\,\mu\mathrm{g}$ urana-235. Zemeljskega plina (okoli $50\,\mathrm{MJ/kg}$) bi pokurili okoli $13\,\mathrm{g}$, več kot milijonkrat več.
 
 ### Primer 4: zdaj ti
@@ -287,7 +287,7 @@ $$\Delta m = -0{,}001280\,\mathrm{u}$$
 
 Krat $931{,}5\,\mathrm{MeV/u}$:
 
-$$W_\mathrm{r} = -1{,}19\,\mathrm{MeV}$$
+$$W_\mathrm{r} \approx -1{,}19\,\mathrm{MeV}$$
 
 Produkti so težji od začetnih delcev, zato se energija ne sprosti, ampak porabi. Delec alfa mora prinesti vsaj $1{,}19\,\mathrm{MeV}$ kinetične energije (zaradi odboja v resnici še nekaj več).
 :::
@@ -378,7 +378,7 @@ Zgoraj vsaka cepitev sproži natanko eno novo: moč je stalna. Spodaj se števil
 ~ 2,31 | Elektron si odštel dvakrat: atomska masa niklja že vsebuje elektron, ki nastane pri razpadu.
 ~ 0,00303 | To je $\Delta m$ v u. Pomnoži ga s $931{,}5\,\mathrm{MeV/u}$.
 ~ -2,82 | Odštel si v napačnem vrstnem redu: masa pred minus masa po.
-> $\Delta m = 59{,}933817 - 59{,}930786 = 0{,}003031\,\mathrm{u}$, $W_\mathrm{r} = 0{,}003031 \cdot 931{,}5\,\mathrm{MeV} = 2{,}82\,\mathrm{MeV}$.
+> $\Delta m = 59{,}933817 - 59{,}930786 = 0{,}003031\,\mathrm{u}$, $W_\mathrm{r} = 0{,}003031 \cdot 931{,}5\,\mathrm{MeV} \approx 2{,}82\,\mathrm{MeV}$.
 
 ? Primerjaj kroglo urana-235 pod kritično maso in kroglo nad njo. Zakaj v manjši verižna reakcija ugasne?
 - Ker pri cepitvi v manjši krogli nastane manj nevtronov.

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { cistPredmet, NALOGA_VNOS as VNOS_S, cistiTockeNaloge as tockeS, MAX_BESEDILA as MAX_S } from "../server/zvezek.js";
 import { predmetIzZapisa, cistiTockeNaloge, zmoreIzbor } from "../public/zvezek/evklid.js";
-import { NALOGA_VNOS, MAX_BESEDILA, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, htmlTockovnika, htmlFotoNaloge, povzetek, popraviPrepis, deliNaloge } from "../public/zvezek/naloga.js";
+import { NALOGA_VNOS, MAX_BESEDILA, nalogePole, kljucNaloge, kljucDela, vsotaTock, htmlNaloge, htmlTockovnika, htmlFotoNaloge, povzetek, popraviPrepis, deliNaloge } from "../public/zvezek/naloga.js";
 
 const pole = readdirSync(new URL("../content/exam-papers/", import.meta.url))
   .filter((f) => f.endsWith(".json"))
@@ -152,4 +152,15 @@ test("pola v zvezku (funkcija 13): zaklenjena naloga ima »Oddaj polo« namesto 
   assert.match(zaprta, /data-n-oddaj/);
   // odgovori niso v besedilu naloge (le v točkovniku)
   for (const del of tk.parts) if (del.answer) assert.ok(!zaprta.includes(del.answer), "odgovor ni viden");
+});
+
+test("AUDIT-305: podvojena stran pole šteje v seštevku pole enkrat (prva po vrsti strani)", () => {
+  const n = (vnos, tocke, pz = 2) => ({ vrsta: "naloga", id: vnos + tocke, vnos, pz, tocke });
+  const strani = [
+    { predmeti: [n("M251-1#A1", { "-": 2 })] },
+    { predmeti: [n("M251-1#A2", { "-": 1 }), { vrsta: "racun", id: "r" }] },
+    { predmeti: [n("M251-1#A1", { "-": 0 })] }, // podvojena 1. stran
+    { predmeti: [n("M251-1#A3", {}, 1), n("M999-1#A1", {})] }, // neoddana in druga pola
+  ];
+  assert.deepEqual(nalogePole(strani, "M251-1").map((p) => [p.vnos, p.tocke["-"]]), [["M251-1#A1", 2], ["M251-1#A2", 1]]);
 });

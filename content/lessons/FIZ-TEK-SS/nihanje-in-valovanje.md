@@ -39,7 +39,7 @@ $$t_0 = 2\pi\sqrt{\frac{m}{k}}$$
 
 Iz kroženja dobiš brez dela tudi največjo hitrost $v_0 = \omega A$ (to je hitrost kroglice, $\frac{2\pi A}{t_0}$; senca jo doseže v ravnovesni legi) in največji pospešek $a_0 = \omega^2 A$ (v skrajni legi).
 
-*Preizkus:* utež $0{,}20\,\mathrm{kg}$ na vzmeti z $k = 20\,\mathrm{N/m}$ niha z nihajnim časom $0{,}63\,\mathrm{s}$.
+*Preizkus:* utež $0{,}20\,\mathrm{kg}$ na vzmeti z $k = 20\,\mathrm{N/m}$ niha z nihajnim časom približno $0{,}63\,\mathrm{s}$.
 
 :::premisli
 Na isto vzmet obesiš štirikrat težjo utež in jo odmakneš dvakrat dlje kot prej. Kolikokrat se spremeni nihajni čas?
@@ -121,7 +121,7 @@ $k = \dfrac{mg}{\Delta x}$, $t_0 = 2\pi\sqrt{\dfrac{m}{k}}$
 **Rešitev:**
 
 1. V ravnovesju vzmet drži težo, zato $k\,\Delta x = mg$: $k = \dfrac{1{,}0 \cdot 9{,}81}{0{,}025}\,\mathrm{N/m} = 392{,}4\,\mathrm{N/m}$.
-2. $t_0 = 2\pi\sqrt{\dfrac{1{,}0}{392{,}4}}\,\mathrm{s} = 0{,}317\,\mathrm{s}$.
+2. $t_0 = 2\pi\sqrt{\dfrac{1{,}0}{392{,}4}}\,\mathrm{s} \approx 0{,}317\,\mathrm{s}$.
 3. Bližnjica za tekmovanje: ker je $\frac{m}{k} = \frac{\Delta x}{g}$, velja $t_0 = 2\pi\sqrt{\frac{\Delta x}{g}}$. Mase sploh ne potrebuješ, le raztezek v ravnovesju.
 4. Odgovor: vrečka niha z nihajnim časom približno $0{,}32\,\mathrm{s}$, to je okoli trije nihaji na sekundo.
 
@@ -156,7 +156,7 @@ $\nu_n = \dfrac{n c}{2L}$; za osnovno nihanje $c = 2L\nu_1$
 **Rešitev:**
 
 1. Hitrost valovanja določa napetost strune, ki se s pritiskom ne spremeni: $c = 2 \cdot 0{,}65 \cdot 110\,\mathrm{m/s} = 143\,\mathrm{m/s}$.
-2. Pri pritisnjeni struni niha le del $L'$: $L' = \dfrac{c}{2\nu'} = \dfrac{143}{2 \cdot 165}\,\mathrm{m} = 0{,}433\,\mathrm{m}$.
+2. Pri pritisnjeni struni niha le del $L'$: $L' = \dfrac{c}{2\nu'} = \dfrac{143}{2 \cdot 165}\,\mathrm{m} \approx 0{,}433\,\mathrm{m}$.
 3. Pritisniti moraš $0{,}65\,\mathrm{m} - 0{,}433\,\mathrm{m} = 0{,}217\,\mathrm{m}$ od zgornjega konca strune, to je pri tretjini dolžine.
 4. Tretje lastno nihanje: $\nu_3 = 3\nu_1 = 330\,\mathrm{Hz}$. Na struno gredo tri polovice valovne dolžine, zato ima $3 + 1 = 4$ vozle, vključno s koncema.
 5. Odgovor: struno pritisneš $21{,}7\,\mathrm{cm}$ od zgornjega konca; tretje lastno nihanje ima $330\,\mathrm{Hz}$ in $4$ vozle.
@@ -176,14 +176,14 @@ $l = \dfrac{g t_0^2}{4\pi^2}$; pri majhni spremembi: relativna sprememba $t_0$ j
 
 **Rešitev:**
 
-1. Dolžina nihala: $l = \dfrac{9{,}81 \cdot 2{,}00^2}{4\pi^2}\,\mathrm{m} = 0{,}994\,\mathrm{m}$.
+1. Dolžina nihala: $l = \dfrac{9{,}81 \cdot 2{,}00^2}{4\pi^2}\,\mathrm{m} \approx 0{,}994\,\mathrm{m}$.
 2. Relativni podaljšek: $\dfrac{\Delta l}{l} = \dfrac{0{,}0010}{0{,}994} \approx 1{,}0 \cdot 10^{-3}$. Ker je $t_0$ sorazmeren s $\sqrt{l}$, se nihajni čas podaljša za polovico tega deleža (preveri: $\sqrt{1{,}001} \approx 1{,}0005$).
 3. Izračunaj sam, nato preveri:
 
 :::premisli
 Za koliko se podaljša nihajni čas in koliko ura zaostane v $86\,400\,\mathrm{s}$?
 ---
-Relativno se $t_0$ podaljša za $\frac{1}{2} \cdot \frac{0{,}0010}{0{,}994} \approx 5{,}03 \cdot 10^{-4}$. Ura šteje nihaje, vsak traja malo dlje, zato v dnevu zaostane za približno $86\,400\,\mathrm{s} \cdot 5{,}03 \cdot 10^{-4} \approx 43{,}5\,\mathrm{s}$, torej skoraj tri četrt minute.
+Relativno se $t_0$ podaljša za $\frac{1}{2} \cdot \frac{0{,}0010}{0{,}994} \approx 5{,}03 \cdot 10^{-4}$. Ura šteje nihaje, vsak traja malo dlje, zato v dnevu zaostane za približno $86\,400\,\mathrm{s} \cdot 5{,}03 \cdot 10^{-4} \approx 43\,\mathrm{s}$, torej skoraj tri četrt minute.
 :::
 
 ## Pogoste napake
@@ -282,7 +282,7 @@ točka: 0,9; 0 | | pod
 
 ? Lonec visi na kavlju na vrvici, dolgi $40\,\mathrm{cm}$, in malo zaniha. Oceni nihajni čas v sekundah (lonec obravnavaj kot točkasto utež).
 = 1,27 s | 0,05
-~ 0,20 | Pozabil si faktor $2\pi$: $\sqrt{l/g} = 0{,}20\,\mathrm{s}$ je šele del formule.
+~ 0,20 | Pozabil si faktor $2\pi$: $\sqrt{l/g} \approx 0{,}20\,\mathrm{s}$ je šele del formule.
 ~ 31 | Ulomek pod korenom si obrnil. Pravilno je $\sqrt{l/g}$, kar da sekunde.
 > $t_0 = 2\pi\sqrt{\frac{0{,}40\,\mathrm{m}}{9{,}81\,\mathrm{m/s^2}}} \approx 1{,}27\,\mathrm{s}$.
 

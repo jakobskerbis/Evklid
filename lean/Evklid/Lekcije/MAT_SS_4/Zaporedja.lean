@@ -1,7 +1,10 @@
 /-
 vir: content/lessons/MAT-SS-4/zaporedja.md
 sha256: 24c03c4d50e9da114f886ff9bb91a1ef2bb1c0a23c48b8a68ee1d2c1e80b2931
-Ni v Leanu: graf in simulacija (pike, pas okoli premice); analogija s cesto in sodnikom kot zgodba
+Model: zaporedje je funkcija a : ℕ → ℝ, gledana pri n ≥ 1; lim aₙ = L je `Tendsto a atTop (𝓝 L)` (izreka `def_limite` in
+  `povzetek_limita` povesta, da je to definicija iz lekcije); okolica je odprti interval (L − ε, L + ε). Enote so izpuščene.
+Ni v Leanu: zapis lim aₙ = L in imena pojmov (definicije), besedila nalog, vprašanja in navodila;
+  graf in simulacija (pike, pas okoli premice); analogija s cesto in sodnikom kot zgodba
   (dokazana sta oba primera iz nje: 1/n z n₀ = 10 in n₀ = 1000 ter (−1)ⁿ pri ε = 1/2); modeliranje
   zgodb (pohod, avto, zdravilo, potovanje): dokazane so formule in računi iz lekcije, ne to, da opisujejo
   resničnost; zaokrožene vrednosti (≈ 67, 80, 86, 89; ≈ 98,99; ≈ 1,01; ≈ 99,01; ≈ 1,667) so dokazane kot
@@ -44,12 +47,43 @@ theorem lim_pravila (a b : ℕ → ℝ) (A B : ℝ) (ha : Tendsto a atTop (𝓝 
 (konstantni zaporedji 0 in 1). -/
 example : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0) ∧ Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) :=
   ⟨tendsto_const_nhds, tendsto_const_nhds⟩
-
 /-- Predpostavke trditve `lim_pravila` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0) ∧ Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) :=
     ⟨tendsto_const_nhds, tendsto_const_nhds⟩
   lim_pravila (ha := w.1) (hb := w.2)
+
+/-- Primer 4, obrazec: lim 1/n = 0, povedano z ε: za vsak ε > 0 je 1/n od nekega n₀ naprej manj kot ε od 0.
+trditev: MAT-SS-4/zaporedja#lim-1-n-eps
+besedilo: »$\lim\limits_{n \to \infty} \dfrac{1}{n} = 0$« -/
+theorem lim_1_n_eps : Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0) ∧
+    ∀ ε > (0 : ℝ), ∃ n₀ : ℕ, ∀ n > n₀, |1 / (n : ℝ) - 0| < ε := by
+  refine ⟨lim_1_n, fun ε hε => ?_⟩
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 lim_1_n ε hε
+  exact ⟨N, fun n hn => hN n hn.le⟩
+/-- Predpostavka trditve `lim_1_n_eps` se da izpolniti (ε = 0,1). -/
+example := lim_1_n_eps.2 0.1 (by norm_num)
+
+/-- Ponovitev: lim 1/n = 0; pri danem ε > 0 so v okolici (−ε, ε) vsi členi z n > 1/ε.
+trditev: MAT-SS-4/zaporedja#ponovitev-1-n
+besedilo: »$\lim\limits_{n \to \infty} \frac{1}{n} = 0$ (na pamet)« -/
+theorem ponovitev_1_n : Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0) ∧
+    ∀ (ε : ℝ) (n : ℕ), 0 < ε → 1 / ε < n → |1 / (n : ℝ)| < ε := by
+  refine ⟨lim_1_n, fun ε n hε hn => ?_⟩
+  have h0 : (0 : ℝ) < n := (by positivity : (0 : ℝ) < 1 / ε).trans hn
+  rw [abs_of_pos (by positivity)]
+  rw [div_lt_iff₀ hε] at hn
+  rw [div_lt_iff₀ h0]; linarith
+/-- Predpostavke trditve `ponovitev_1_n` se dajo izpolniti (ε = 0,1, n = 11). -/
+example := ponovitev_1_n.2 0.1 11 (by norm_num) (by norm_num)
+
+/-- Razlaga 9: ulomek s konstanto c v števcu in potenco nᵏ (k ≥ 1) v imenovalcu gre proti 0.
+trditev: MAT-SS-4/zaporedja#lim-c-nk
+besedilo: »ulomki s konstanto v števcu in potenco $n$ v imenovalcu, ki gredo proti $0$« -/
+theorem lim_c_nk (c : ℝ) (k : ℕ) (hk : 1 ≤ k) : Tendsto (fun n : ℕ => c / (n : ℝ) ^ k) atTop (𝓝 0) :=
+  tendsto_const_nhds.div_atTop ((tendsto_pow_atTop (by omega)).comp tendsto_natCast_atTop_atTop)
+/-- Predpostavka trditve `lim_c_nk` se da izpolniti (3/n²). -/
+example := lim_c_nk 3 2 (by norm_num)
 
 /-- Pomožno: če sta zaporedji enaki za vse n ≥ 1, imata isto limito.
 pomozno -/
@@ -58,6 +92,24 @@ theorem lim_od_1 {f g : ℕ → ℝ} {L : ℝ} (h : ∀ n, 1 ≤ n → f n = g n
   hg.congr' (eventually_atTop.2 ⟨1, fun n hn => (h n hn).symm⟩)
 
 /-! ## Uvod: pohod in vožnja -/
+
+/-- Zaporedje, ki se od vsakega n ≥ 1 do n + 1 strogo poveča, je strogo naraščajoče od indeksa 1 naprej.
+pomozno -/
+theorem strogo_od_1 (a : ℕ → ℝ) (h : ∀ n, 1 ≤ n → a n < a (n + 1)) (m n : ℕ) (hm : 1 ≤ m) (hmn : m < n) :
+    a m < a n := by
+  induction n, hmn using Nat.le_induction with
+  | base => exact h m hm
+  | succ n hn ih => exact ih.trans (h n (by omega))
+
+/-- Zaporedje, ki od indeksa 1 naprej narašča in je navzgor omejeno, ima limito; ta je zgornja meja.
+pomozno -/
+theorem konvergira_od_1 (a : ℕ → ℝ) (M : ℝ) (hm : ∀ n, 1 ≤ n → a n ≤ a (n + 1)) (hb : ∀ n, 1 ≤ n → a n ≤ M) :
+    ∃ L, Tendsto a atTop (𝓝 L) ∧ ∀ n, 1 ≤ n → a n ≤ L := by
+  have mo : Monotone fun n => a (n + 1) := monotone_nat_of_le_succ fun n => hm (n + 1) (by omega)
+  have bd : BddAbove (Set.range fun n => a (n + 1)) := ⟨M, by rintro _ ⟨n, rfl⟩; exact hb (n + 1) (by omega)⟩
+  refine ⟨_, (tendsto_add_atTop_iff_nat 1).1 (tendsto_atTop_ciSup mo bd), fun n hn => ?_⟩
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  exact le_ciSup bd k
 
 /-- Uvod, razlaga 2: pohod, a₁ = 8, aₙ₊₁ = aₙ/2 ⇒ 8; 4; 2; 1; 0,5 in aₙ → 0.
 trditev: MAT-SS-4/zaporedja#pohod
@@ -78,11 +130,9 @@ theorem pohod (a : ℕ → ℝ) (h1 : a 1 = 8) (h : ∀ n, 1 ≤ n → a (n + 1)
       (by norm_num)).const_mul 16
     rw [mul_zero] at this
     exact lim_od_1 e this
-
 /-- Predpostavke trditve `pohod` se dajo izpolniti. -/
 example : ∃ a : ℕ → ℝ, a 1 = 8 ∧ ∀ n, 1 ≤ n → a (n + 1) = a n / 2 :=
   ⟨fun n => 16 * (1 / 2) ^ n, by norm_num, fun n _ => by simp only [pow_succ]; ring⟩
-
 /-- Predpostavke trditve `pohod` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example : True :=
   have w : ∃ a : ℕ → ℝ, a 1 = 8 ∧ ∀ n, 1 ≤ n → a (n + 1) = a n / 2 :=
@@ -119,6 +169,45 @@ theorem tabela :
     fun n => ?_⟩
   rw [show (2 - 1 / (n : ℝ)) - 2 = -(1 / n) by ring, abs_neg, abs_of_nonneg (by positivity)]
 
+/-- Razlaga 3, tabela za aₙ = 2 − 1/n: vrstice (n, aₙ, razdalja do 2) so (1; 1; 1), (2; 1,5; 0,5), (5; 1,8; 0,2),
+(10; 1,9; 0,1) in (100; 1,99; 0,01).
+trditev: MAT-SS-4/zaporedja#tabela-vrstice
+besedilo: »| 1 | $1$ | $1$ | | 2 | $1{,}5$ | $0{,}5$ | | 5 | $1{,}8$ | $0{,}2$ | | 10 | $1{,}9$ | $0{,}1$ | | 100 | $1{,}99$ | $0{,}01$ |« -/
+theorem tabela_vrstice :
+    let a : ℕ → ℝ := fun n => 2 - 1 / (n : ℝ)
+    (a 1 = 1 ∧ |a 1 - 2| = 1) ∧ (a 2 = 1.5 ∧ |a 2 - 2| = 0.5) ∧ (a 5 = 1.8 ∧ |a 5 - 2| = 0.2) ∧
+    (a 10 = 1.9 ∧ |a 10 - 2| = 0.1) ∧ (a 100 = 1.99 ∧ |a 100 - 2| = 0.01) := by
+  intro a
+  simp only [a, (tabela).2.2.2.2.2.2.2]
+  norm_num
+
+/-- Razlaga 4: pri aₙ = 2 − 1/n je vsaka pika višje od prejšnje (aₙ < aₙ₊₁, n ≥ 1), pri zaporedju s pohoda (a₁ = 8,
+aₙ₊₁ = aₙ/2) pa vsaka nižje od prejšnje.
+trditev: MAT-SS-4/zaporedja#pike-gor-dol
+besedilo: »Na grafu zaporedja $2 - \dfrac{1}{n}$ je vsaka pika višje od prejšnje, kot cesta, ki gre ves čas navkreber. Pike s pohoda se ves čas spuščajo.« -/
+theorem pike_gor_dol :
+    (∀ n : ℕ, 1 ≤ n → 2 - 1 / (n : ℝ) < 2 - 1 / ((n + 1 : ℕ) : ℝ)) ∧
+    ∀ p : ℕ → ℝ, p 1 = 8 → (∀ n, 1 ≤ n → p (n + 1) = p n / 2) → ∀ n, 1 ≤ n → p (n + 1) < p n := by
+  refine ⟨fun n hn => ?_, fun p h1 h n hn => ?_⟩
+  · have : (0 : ℝ) < n := by exact_mod_cast hn
+    have := one_div_lt_one_div_of_lt this (show (n : ℝ) < ((n + 1 : ℕ) : ℝ) by push_cast; linarith)
+    linarith
+  · have pos : 0 < p n := by
+      induction n, hn using Nat.le_induction with
+      | base => rw [h1]; norm_num
+      | succ n hn ih => rw [h n hn]; linarith
+    rw [h n hn]; linarith
+/-- Predpostavke trditve `pike_gor_dol` se dajo izpolniti (pₙ = 16·(1/2)ⁿ). -/
+example := pike_gor_dol.2 (fun n => 16 * (1 / 2) ^ n) (by norm_num) (fun n _ => by simp only [pow_succ]; ring) 1 le_rfl
+
+/-- Razlaga 4: če je razlika aₙ₊₁ − aₙ pozitivna za vsak n ≥ 1, je aₘ < aₙ za vse 1 ≤ m < n.
+trditev: MAT-SS-4/zaporedja#razlika-pozitivna
+besedilo: »če je pozitivna za vsak $n$, zaporedje strogo narašča.« -/
+theorem razlika_pozitivna (a : ℕ → ℝ) (h : ∀ n, 1 ≤ n → 0 < a (n + 1) - a n) :
+    ∀ m n, 1 ≤ m → m < n → a m < a n := strogo_od_1 a fun n hn => sub_pos.1 (h n hn)
+/-- Predpostavke trditve `razlika_pozitivna` se dajo izpolniti (aₙ = n). -/
+example := razlika_pozitivna (fun n => (n : ℝ)) (fun n _ => by push_cast; linarith) 1 5 le_rfl (by norm_num)
+
 /-- Razlaga 4: aₙ₊₁ − aₙ = 1/n − 1/(n + 1) = 1/(n(n + 1)) > 0 za aₙ = 2 − 1/n, zato je zaporedje
 strogo naraščajoče (n ≥ 1).
 trditev: MAT-SS-4/zaporedja#narasca
@@ -133,7 +222,6 @@ theorem narasca (n : ℕ) (hn : 1 ≤ n) :
 /-- Predpostavka `1 ≤ n` trditev `narasca`, `omejeno`, `pas_01`, `primer1` in `napaka_blizje` se da izpolniti
 (n = 1). -/
 example : 1 ≤ (1:ℕ) := le_rfl
-
 /-- Predpostavke trditve `narasca` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
@@ -144,10 +232,8 @@ trditev: MAT-SS-4/zaporedja#kolicnik
 besedilo: »Pri zaporedju s samimi pozitivnimi členi lahko namesto razlike pogledamo količnik $\dfrac{a_{n+1}}{a_n}$ in ga primerjamo z $1$.« -/
 theorem kolicnik (x y : ℝ) (hx : 0 < x) : x < y ↔ 1 < y / x := by
   rw [lt_div_iff₀ hx, one_mul]
-
 /-- Predpostavka trditve `kolicnik` se da izpolniti (x = 1). -/
 example : (0:ℝ) < 1 := one_pos
-
 /-- Predpostavke trditve `kolicnik` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : (0:ℝ) < 1 := one_pos
@@ -162,11 +248,23 @@ theorem omejeno (n : ℕ) (hn : 1 ≤ n) :
   have h1 : 1 / (n : ℝ) ≤ 1 := by rw [div_le_one (by linarith)]; exact h
   have h2 : 0 < 1 / (n : ℝ) := by positivity
   exact ⟨by linarith, by linarith, by linarith⟩
-
 /-- Predpostavke trditve `omejeno` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
   omejeno (hn := w)
+
+/-- Razlaga 5, »Premisli«: za n ≥ 1 je 1/n > 0, zato je aₙ = 2 − 1/n < 2: 2 je zgornja meja, ki je ne doseže noben člen
+(tudi a₁₀₀₀₀₀₀ = 1,999999 ne).
+trditev: MAT-SS-4/zaporedja#premisli-2
+besedilo: »Ulomek $\dfrac{1}{n}$ je vedno pozitiven, zato je $a_n < 2$. Število $2$ je zgornja meja, a ga noben člen ne doseže.« -/
+theorem premisli_2 :
+    (∀ n : ℕ, 1 ≤ n → 0 < 1 / (n : ℝ) ∧ 2 - 1 / (n : ℝ) < 2) ∧
+    (¬ ∃ n : ℕ, 1 ≤ n ∧ 2 - 1 / (n : ℝ) = 2) ∧ (2 - 1 / ((1000000 : ℕ) : ℝ) : ℝ) = 1.999999 := by
+  refine ⟨fun n hn => ?_, fun ⟨n, hn, h⟩ => (omejeno n hn).2.2 h, by norm_num⟩
+  have : (0 : ℝ) < n := by exact_mod_cast hn
+  exact ⟨by positivity, (omejeno n hn).2.1⟩
+/-- Predpostavka trditve `premisli_2` se da izpolniti (n = 1000000). -/
+example := premisli_2.1 1000000 (by norm_num)
 
 /-- Razlaga 6: okolica s polmerom ε: |x − L| < ε ⇔ x ∈ (L − ε, L + ε).
 trditev: MAT-SS-4/zaporedja#okolica
@@ -186,7 +284,6 @@ theorem pas_01 (n : ℕ) (hn : 1 ≤ n) : |(2 - 1 / (n : ℝ)) - 2| < 0.1 ↔ 10
     exact_mod_cast this
   · intro h'; have : (10 : ℝ) < n := by exact_mod_cast h'
     linarith
-
 /-- Predpostavke trditve `pas_01` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
@@ -239,6 +336,8 @@ theorem def_limite (a : ℕ → ℝ) (L : ℝ) :
   · intro h ε hε
     obtain ⟨n₀, h0⟩ := h ε hε
     exact ⟨n₀ + 1, fun n hn => h0 n (by omega)⟩
+/-- Predpostavke trditve `def_limite` se dajo izpolniti (aₙ = 1/n, L = 0, ε = 0,1). -/
+example := (def_limite _ 0).1 lim_1_n 0.1 (by norm_num)
 
 /-- Razlaga 7: »zunaj poljubne okolice števila L je le končno mnogo členov« je enakovredno limiti.
 trditev: MAT-SS-4/zaporedja#def-limite-koncno
@@ -247,6 +346,8 @@ theorem def_limite_koncno (a : ℕ → ℝ) (L : ℝ) :
     Tendsto a atTop (𝓝 L) ↔ ∀ ε > 0, {n | ¬ |a n - L| < ε}.Finite := by
   rw [← Nat.cofinite_eq_atTop, Metric.tendsto_nhds]
   simp only [Real.dist_eq, eventually_cofinite]
+/-- Predpostavke trditve `def_limite_koncno` se dajo izpolniti (aₙ = 1/n, L = 0, ε = 0,1). -/
+example := (def_limite_koncno _ 0).1 lim_1_n 0.1 (by norm_num)
 
 /-- Razlaga 7 in pogoste napake: (−1)ⁿ je omejeno (−1 ≤ (−1)ⁿ ≤ 1), a divergentno.
 trditev: MAT-SS-4/zaporedja#minus1-divergira
@@ -268,6 +369,25 @@ theorem minus1_divergira :
     have h2 := tendsto_nhds_unique ho tendsto_const_nhds
     rw [h1] at h2; norm_num at h2
 
+/-- Razlaga 7: (−1)ⁿ ima vrednosti −1 (lihi n) in 1 (sodi n) in je divergentno: pri nobenem L in nobenem polmeru ε ≤ 1
+niso od nekega n₀ naprej vsi členi v pasu (L − ε, L + ε).
+trditev: MAT-SS-4/zaporedja#minus1-pas
+besedilo: »Zaporedje $a_n = (-1)^n$ skače med $-1$ in $1$, zato je divergentno: nobenega ozkega pasu ne moreš postaviti tako, da bi bile v njem vse pike od nekod naprej.« -/
+theorem minus1_pas :
+    (∀ n : ℕ, (-1 : ℝ) ^ (2 * n) = 1 ∧ (-1 : ℝ) ^ (2 * n + 1) = -1) ∧
+    (¬ ∃ L, Tendsto (fun n : ℕ => (-1 : ℝ) ^ n) atTop (𝓝 L)) ∧
+    ∀ L ε : ℝ, ε ≤ 1 → ¬ ∃ n₀ : ℕ, ∀ n > n₀, (-1 : ℝ) ^ n ∈ Set.Ioo (L - ε) (L + ε) := by
+  have e : ∀ n : ℕ, (-1 : ℝ) ^ (2 * n) = 1 ∧ (-1 : ℝ) ^ (2 * n + 1) = -1 := fun n => by
+    rw [pow_succ, pow_mul]; norm_num
+  refine ⟨e, minus1_divergira.2, fun L ε hε ⟨n₀, h⟩ => ?_⟩
+  have h1 := h (2 * (n₀ + 1)) (by omega)
+  have h2 := h (2 * (n₀ + 1) + 1) (by omega)
+  rw [(e _).1] at h1
+  rw [(e _).2] at h2
+  linarith [h1.2, h2.1, h1.1, h2.2]
+/-- Predpostavka trditve `minus1_pas` se da izpolniti (L = 0, ε = 1/2). -/
+example := minus1_pas.2.2 0 (1 / 2) (by norm_num)
+
 /-- Razlaga 8: vsako konvergentno zaporedje je omejeno (obstajata m in M z m ≤ aₙ ≤ M).
 trditev: MAT-SS-4/zaporedja#konvergentno-omejeno
 besedilo: »Vsako konvergentno zaporedje je omejeno.« -/
@@ -285,20 +405,76 @@ theorem monotono_omejeno (a : ℕ → ℝ) :
     (Monotone a → BddAbove (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) ∧
     (Antitone a → BddBelow (Set.range a) → ∃ L, Tendsto a atTop (𝓝 L)) :=
   ⟨fun hm hb => ⟨_, tendsto_atTop_ciSup hm hb⟩, fun hm hb => ⟨_, tendsto_atTop_ciInf hm hb⟩⟩
+/-- Predpostavke trditve `monotono_omejeno` se dajo izpolniti (aₙ = 1/(n + 1) pada in je navzdol omejeno z 0). -/
+example := (monotono_omejeno (fun n => 1 / ((n : ℝ) + 1))).2
+  (fun m n h => one_div_le_one_div_of_le (by positivity) (by gcongr))
+  ⟨0, by rintro _ ⟨n, rfl⟩; positivity⟩
 
 /-- »Bolj natančno«: limita je ena sama.
 trditev: MAT-SS-4/zaporedja#limita-enolicna
 besedilo: »Limita je ena sama: če bi imelo zaporedje limiti $L_1 \ne L_2$, bi izbrali $\varepsilon$ manjši od polovice njune razdalje.« -/
 theorem limita_enolicna (a : ℕ → ℝ) (L₁ L₂ : ℝ) (h₁ : Tendsto a atTop (𝓝 L₁))
     (h₂ : Tendsto a atTop (𝓝 L₂)) : L₁ = L₂ := tendsto_nhds_unique h₁ h₂
-
-/-! ## Rešeni primeri -/
-
 /-- Predpostavke trditve `limita_enolicna` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0) ∧ Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) :=
     ⟨tendsto_const_nhds, tendsto_const_nhds⟩
   limita_enolicna (h₁ := w.1) (h₂ := w.1)
+
+/-! ## Rešeni primeri -/
+
+/-- Primer 1, obrazec: aₙ₊₁ − aₙ < 0 za vsak n ≥ 1 velja natanko tedaj, ko zaporedje strogo pada (aₙ < aₘ za 1 ≤ m < n).
+trditev: MAT-SS-4/zaporedja#primer1-obrazec
+besedilo: »Zaporedje je strogo padajoče, če je $a_{n+1} - a_n < 0$ za vsak $n$.« -/
+theorem primer1_obrazec (a : ℕ → ℝ) :
+    (∀ n, 1 ≤ n → a (n + 1) - a n < 0) ↔ ∀ m n, 1 ≤ m → m < n → a n < a m := by
+  refine ⟨fun h m n hm hmn => ?_, fun h n hn => sub_neg.2 (h n (n + 1) hn (by omega))⟩
+  have := strogo_od_1 (fun n => -a n) (fun n hn => by linarith [h n hn]) m n hm hmn
+  linarith
+/-- Predpostavke trditve `primer1_obrazec` se dajo izpolniti (aₙ = −n). -/
+example := (primer1_obrazec (fun n => -(n : ℝ))).1 (fun n _ => by push_cast; linarith) 1 5 le_rfl (by norm_num)
+
+/-- Primer 1, korak 1: aₙ = (n + 2)/(2n) da a₁ = 3/2, a₂ = 1, a₃ = 5/6, a₄ = 3/4; ti členi se manjšajo.
+trditev: MAT-SS-4/zaporedja#primer1-cleni
+besedilo: »Vstavimo indekse: $a_1 = \dfrac{3}{2}$, $a_2 = 1$, $a_3 = \dfrac{5}{6}$, $a_4 = \dfrac{3}{4}$. Členi se manjšajo« -/
+theorem primer1_cleni :
+    let a : ℕ → ℝ := fun n => ((n : ℝ) + 2) / (2 * n)
+    (a 1 = 3 / 2 ∧ a 2 = 1 ∧ a 3 = 5 / 6 ∧ a 4 = 3 / 4) ∧ a 1 > a 2 ∧ a 2 > a 3 ∧ a 3 > a 4 := by
+  intro a; simp only [a]; norm_num
+
+/-- Primer 1, korak 2: (n + 2)/(2n) = n/(2n) + 2/(2n) = 1/2 + 1/n za vsak n ≥ 1.
+trditev: MAT-SS-4/zaporedja#primer1-preoblikovan
+besedilo: »Člen preoblikujemo: $a_n = \dfrac{n}{2n} + \dfrac{2}{2n} = \dfrac{1}{2} + \dfrac{1}{n}$.« -/
+theorem primer1_preoblikovan (n : ℕ) (hn : 1 ≤ n) :
+    ((n : ℝ) + 2) / (2 * n) = n / (2 * n) + 2 / (2 * n) ∧ (n : ℝ) / (2 * n) + 2 / (2 * n) = 1 / 2 + 1 / n := by
+  have h : (0 : ℝ) < n := by exact_mod_cast hn
+  exact ⟨by ring, by field_simp⟩
+/-- Predpostavka trditve `primer1_preoblikovan` se da izpolniti (n = 3). -/
+example := primer1_preoblikovan 3 (by norm_num)
+
+/-- Primer 1, korak 3: za aₙ = (n + 2)/(2n) je aₙ₊₁ − aₙ = 1/(n + 1) − 1/n = −1/(n(n + 1)) (n ≥ 1).
+trditev: MAT-SS-4/zaporedja#primer1-razlika
+besedilo: »Razlika zaporednih členov: $a_{n+1} - a_n = \dfrac{1}{n+1} - \dfrac{1}{n} = -\dfrac{1}{n(n+1)}$.« -/
+theorem primer1_razlika (n : ℕ) (hn : 1 ≤ n) :
+    ((n : ℝ) + 1 + 2) / (2 * (n + 1)) - ((n : ℝ) + 2) / (2 * n) = 1 / (n + 1) - 1 / n ∧
+    1 / ((n : ℝ) + 1) - 1 / n = -(1 / (n * (n + 1))) := by
+  have h : (0 : ℝ) < n := by exact_mod_cast hn
+  constructor <;> field_simp <;> ring
+/-- Predpostavka trditve `primer1_razlika` se da izpolniti (n = 3). -/
+example := primer1_razlika 3 (by norm_num)
+
+/-- Primer 1, korak 4: za n ≥ 1 je n(n + 1) > 0, zato je razlika −1/(n(n + 1)) negativna.
+trditev: MAT-SS-4/zaporedja#primer1-negativna
+besedilo: »Imenovalec $n(n+1)$ je pozitiven, zato je razlika za vsak $n$ negativna.« -/
+theorem primer1_negativna (n : ℕ) (hn : 1 ≤ n) :
+    0 < (n : ℝ) * (n + 1) ∧ ((n : ℝ) + 1 + 2) / (2 * (n + 1)) - ((n : ℝ) + 2) / (2 * n) < 0 := by
+  have h : (0 : ℝ) < n := by exact_mod_cast hn
+  have p : 0 < (n : ℝ) * (n + 1) := by positivity
+  refine ⟨p, ?_⟩
+  rw [(primer1_razlika n hn).1, (primer1_razlika n hn).2]
+  exact neg_neg_of_pos (by positivity)
+/-- Predpostavka trditve `primer1_negativna` se da izpolniti (n = 3). -/
+example := primer1_negativna 3 (by norm_num)
 
 /-- Primer 1: aₙ = (n + 2)/(2n): a₁ = 3/2, a₂ = 1, a₃ = 5/6, a₄ = 3/4; aₙ = n/(2n) + 2/(2n) = 1/2 + 1/n;
 aₙ₊₁ − aₙ = 1/(n + 1) − 1/n = −1/(n(n + 1)) < 0, zato strogo pada (n ≥ 1).
@@ -317,11 +493,28 @@ theorem primer1 (n : ℕ) (hn : 1 ≤ n) :
   · field_simp
   · field_simp; ring
   · rw [sub_neg, div_lt_div_iff₀ (by positivity) (by positivity)]; nlinarith
-
 /-- Predpostavke trditve `primer1` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
   primer1 (hn := w)
+
+/-- Primer 2, obrazca: lim 1/n = 0; pogoj |vₙ − L| < ε pomeni, da je člen v okolici (L − ε, L + ε).
+trditev: MAT-SS-4/zaporedja#primer2-obrazca
+besedilo: »$\lim\limits_{n \to \infty} \dfrac{1}{n} = 0$; člen je v okolici, če je $|v_n - L| < \varepsilon$.« -/
+theorem primer2_obrazca : Tendsto (fun n : ℕ => 1 / (n : ℝ)) atTop (𝓝 0) ∧
+    ∀ (v : ℕ → ℝ) (L ε : ℝ) (n : ℕ), |v n - L| < ε ↔ v n ∈ Set.Ioo (L - ε) (L + ε) :=
+  ⟨lim_1_n, fun v L ε n => okolica (v n) L ε⟩
+
+/-- Primer 2, korak 1: 200n/(2n + 1) = 200/(2 + 1/n) za n ≥ 1 (števec in imenovalec delimo z n).
+trditev: MAT-SS-4/zaporedja#primer2-deljenje
+besedilo: »Števec in imenovalec delimo z $n$, ker je to najvišja potenca v imenovalcu: $v_n = \dfrac{200}{2 + \frac{1}{n}}$.« -/
+theorem primer2_deljenje (n : ℕ) (hn : 1 ≤ n) :
+    200 * (n : ℝ) / (2 * n + 1) = (200 * n / n) / ((2 * n + 1) / n) ∧
+    200 * (n : ℝ) / (2 * n + 1) = 200 / (2 + 1 / n) := by
+  have : (0 : ℝ) < n := by exact_mod_cast hn
+  constructor <;> field_simp
+/-- Predpostavka trditve `primer2_deljenje` se da izpolniti (n = 50). -/
+example := primer2_deljenje 50 (by norm_num)
 
 /-- Primer 2: vₙ = 100n/(n + 1/2) = 200n/(2n + 1) = 200/(2 + 1/n) (n ≥ 1); lim vₙ = 200/(2 + 0) = 100.
 trditev: MAT-SS-4/zaporedja#primer2-limita
@@ -341,6 +534,8 @@ theorem primer2_limita :
       ((tendsto_const_nhds (x := (2 : ℝ))).add lim_1_n) (by norm_num)
     refine lim_od_1 e ?_
     convert t using 2; norm_num
+/-- Predpostavke trditve `primer2_limita` se dajo izpolniti (n = 3). -/
+example := primer2_limita.1 3 (by norm_num)
 
 /-- Primer 2, koraki 3–6: 100 − vₙ = (100(2n + 1) − 200n)/(2n + 1) = 100/(2n + 1) > 0;
 100/(2n + 1) < 1 ⇔ 2n + 1 > 100 ⇔ n > 49,5, za naravni n torej n ≥ 50; v₄₉ = 9800/99 ≈ 98,99
@@ -367,6 +562,129 @@ theorem primer2_okolica (n : ℕ) :
     omega
   · have : (50 : ℝ) ≤ n := by exact_mod_cast h
     linarith
+
+/-- Primer 2, korak 3: 100 − vₙ = (100(2n + 1) − 200n)/(2n + 1) = 100/(2n + 1) > 0, zato je vₙ < 100.
+trditev: MAT-SS-4/zaporedja#primer2-razdalja
+besedilo: »Razdalja do limite: $100 - v_n = \dfrac{100(2n+1) - 200n}{2n+1} = \dfrac{100}{2n+1}$. Ta je pozitivna, zato je povprečna hitrost vedno pod $100\,\text{km/h}$.« -/
+theorem primer2_razdalja (n : ℕ) :
+    100 - 200 * (n : ℝ) / (2 * n + 1) = (100 * (2 * n + 1) - 200 * n) / (2 * n + 1) ∧
+    (100 * (2 * (n : ℝ) + 1) - 200 * n) / (2 * n + 1) = 100 / (2 * n + 1) ∧
+    0 < 100 / (2 * (n : ℝ) + 1) ∧ 200 * (n : ℝ) / (2 * n + 1) < 100 := by
+  obtain ⟨h1, h2, h3, -⟩ := primer2_okolica n
+  exact ⟨h1, h2, h3, by linarith⟩
+
+/-- Primer 2, korak 4: ker je 2n + 1 > 0, je 100/(2n + 1) < 1 ⇔ 2n + 1 > 100 ⇔ n > 49,5.
+trditev: MAT-SS-4/zaporedja#primer2-pogoj
+besedilo: »Pogoj $\dfrac{100}{2n+1} < 1$ pomeni $2n + 1 > 100$, torej $n > 49{,}5$. Imenovalec je pozitiven, zato smemo množiti brez obračanja neenačaja.« -/
+theorem primer2_pogoj (n : ℕ) : 0 < 2 * (n : ℝ) + 1 ∧ (100 / (2 * (n : ℝ) + 1) < 1 ↔ 2 * (n : ℝ) + 1 > 100) ∧
+    (2 * (n : ℝ) + 1 > 100 ↔ (n : ℝ) > 49.5) :=
+  ⟨by positivity, (primer2_okolica n).2.2.2.1, (primer2_okolica n).2.2.2.2.1⟩
+
+/-- Primer 2, korak 5: v₄₉ = 9800/99 ≈ 98,99 je zunaj okolice 100 s polmerom 1 (manjka ≈ 1,01), v₅₀ = 10000/101 ≈ 99,01
+pa je v njej (približki kot meje na polovico zadnjega mesta).
+trditev: MAT-SS-4/zaporedja#primer2-meja
+besedilo: »Preverimo mejo: $v_{49} = \dfrac{9800}{99} \approx 98{,}99$ je še zunaj (do $100$ manjka približno $1{,}01$), $v_{50} = \dfrac{10000}{101} \approx 99{,}01$ pa je že znotraj.« -/
+theorem primer2_meja :
+    let v : ℕ → ℝ := fun n => 200 * (n : ℝ) / (2 * n + 1)
+    (v 49 = 9800 / 99 ∧ |v 49 - 98.99| < 0.005 ∧ ¬ |v 49 - 100| < 1 ∧ |100 - v 49 - 1.01| < 0.005) ∧
+    (v 50 = 10000 / 101 ∧ |v 50 - 99.01| < 0.005 ∧ |v 50 - 100| < 1) := by
+  intro v; simp only [v, abs_lt]; norm_num
+
+/-- Primer 3, obrazci: če je aₙ₊₁ = aₙ/2 + 100 in je zaporedje naraščajoče in navzgor omejeno, je konvergentno, za njegovo
+limito pa velja L = L/2 + 100.
+trditev: MAT-SS-4/zaporedja#primer3-obrazci
+besedilo: »$a_{n+1} = \dfrac{a_n}{2} + 100$; monotono in omejeno zaporedje je konvergentno; za limito velja $L = \dfrac{L}{2} + 100$.« -/
+theorem primer3_obrazci (a : ℕ → ℝ) (M : ℝ) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100)
+    (hm : ∀ n, 1 ≤ n → a n ≤ a (n + 1)) (hb : ∀ n, 1 ≤ n → a n ≤ M) :
+    ∃ L, Tendsto a atTop (𝓝 L) ∧ L = L / 2 + 100 := by
+  obtain ⟨L, hL, -⟩ := konvergira_od_1 a M hm hb
+  exact ⟨L, hL, tendsto_nhds_unique ((tendsto_add_atTop_iff_nat 1).2 hL)
+    (lim_od_1 (fun n hn => h n hn) ((hL.div_const 2).add_const 100))⟩
+/-- Predpostavke trditve `primer3_obrazci` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ, M = 200). -/
+example := primer3_obrazci (fun n => 200 - 200 * (1 / 2) ^ n) 200 (fun n _ => by simp only [pow_succ]; ring)
+  (fun n _ => by simp only [pow_succ]; linarith [pow_pos (show (0 : ℝ) < 1 / 2 by norm_num) n])
+  (fun n _ => by linarith [pow_pos (show (0 : ℝ) < 1 / 2 by norm_num) n])
+
+/-- Primer 3, korak 1: če se od aₙ izloči polovica, ostane aₙ − aₙ/2 = aₙ/2; po novem odmerku 100 je aₙ₊₁ = aₙ/2 + 100.
+trditev: MAT-SS-4/zaporedja#primer3-pravilo
+besedilo: »Pravilo: do jutra ostane $\dfrac{a_n}{2}$, nato bolnik doda $100\,\text{mg}$, zato $a_{n+1} = \dfrac{a_n}{2} + 100$.« -/
+theorem primer3_pravilo (a ostane : ℕ → ℝ) (ho : ∀ n, ostane n = a n - a n / 2)
+    (h : ∀ n, 1 ≤ n → a (n + 1) = ostane n + 100) (n : ℕ) (hn : 1 ≤ n) :
+    ostane n = a n / 2 ∧ a (n + 1) = a n / 2 + 100 := by
+  have e : ostane n = a n / 2 := by rw [ho]; ring
+  exact ⟨e, by rw [h n hn, e]⟩
+/-- Predpostavke trditve `primer3_pravilo` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ). -/
+example := primer3_pravilo (fun n => 200 - 200 * (1 / 2) ^ n) (fun n => 100 - 100 * (1 / 2) ^ n) (fun n => by ring)
+  (fun n _ => by simp only [pow_succ]; ring) 1 le_rfl
+
+/-- Primer 3, korak 2: prvi členi so 100; 150; 175; 187,5; 193,75, prirastki 50 > 25 > 12,5 > 6,25 pa so vedno manjši
+(in vsak prirastek je polovica prejšnjega).
+trditev: MAT-SS-4/zaporedja#primer3-cleni
+besedilo: »Prvi členi: $100$; $150$; $175$; $187{,}5$; $193{,}75$ (v mg). Rastejo vedno počasneje.« -/
+theorem primer3_cleni (a : ℕ → ℝ) (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
+    (a 1 = 100 ∧ a 2 = 150 ∧ a 3 = 175 ∧ a 4 = 187.5 ∧ a 5 = 193.75) ∧
+    (a 2 - a 1 = 50 ∧ a 3 - a 2 = 25 ∧ a 4 - a 3 = 12.5 ∧ a 5 - a 4 = 6.25) ∧
+    ∀ n, 1 ≤ n → a (n + 2) - a (n + 1) = (a (n + 1) - a n) / 2 := by
+  have a2 : a 2 = 150 := by rw [h 1 le_rfl, h1]; norm_num
+  have a3 : a 3 = 175 := by rw [h 2 (by norm_num), a2]; norm_num
+  have a4 : a 4 = 187.5 := by rw [h 3 (by norm_num), a3]; norm_num
+  have a5 : a 5 = 193.75 := by rw [h 4 (by norm_num), a4]; norm_num
+  refine ⟨⟨h1, a2, a3, a4, a5⟩, by rw [h1, a2, a3, a4, a5]; norm_num, fun n hn => ?_⟩
+  have e := h (n + 1) (by omega)
+  rw [show n + 1 + 1 = n + 2 from rfl] at e
+  rw [e, h n hn]; ring
+/-- Predpostavke trditve `primer3_cleni` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ). -/
+example := primer3_cleni (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by simp only [pow_succ]; ring)
+
+/-- Primer 3, korak 3: iz aₙ < 200 sledi aₙ₊₁ < 200/2 + 100 = 200; ker je a₁ = 100 < 200, so po indukciji vsi členi < 200.
+trditev: MAT-SS-4/zaporedja#primer3-omejeno
+besedilo: »Omejenost: če je $a_n < 200$, je $a_{n+1} < \dfrac{200}{2} + 100 = 200$. Ker je $a_1 = 100 < 200$, so po matematični indukciji vsi členi manjši od $200$.« -/
+theorem primer3_omejeno (a : ℕ → ℝ) (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
+    (∀ n, 1 ≤ n → a n < 200 → a (n + 1) < 200 / 2 + 100) ∧ (200 / 2 + 100 : ℝ) = 200 ∧ a 1 < 200 ∧
+    ∀ n, 1 ≤ n → a n < 200 := by
+  have s : ∀ n, 1 ≤ n → a n < 200 → a (n + 1) < 200 / 2 + 100 := fun n hn hs => by rw [h n hn]; linarith
+  have b : a 1 < 200 := by rw [h1]; norm_num
+  refine ⟨s, by norm_num, b, fun n hn => ?_⟩
+  induction n, hn using Nat.le_induction with
+  | base => exact b
+  | succ n hn ih => linarith [s n hn ih]
+/-- Predpostavke trditve `primer3_omejeno` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ). -/
+example := (primer3_omejeno (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num)
+  (fun n _ => by simp only [pow_succ]; ring)).1 1 le_rfl (by norm_num)
+
+/-- Primer 3, korak 4: aₙ₊₁ − aₙ = 100 − aₙ/2, kar je pozitivno, ker je aₙ < 200; zato aₘ < aₙ za 1 ≤ m < n.
+trditev: MAT-SS-4/zaporedja#primer3-narasca
+besedilo: »Monotonost: $a_{n+1} - a_n = 100 - \dfrac{a_n}{2}$, kar je pozitivno, ker je $a_n < 200$. Zaporedje strogo narašča.« -/
+theorem primer3_narasca (a : ℕ → ℝ) (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
+    (∀ n, 1 ≤ n → a (n + 1) - a n = 100 - a n / 2 ∧ a n < 200 ∧ 0 < 100 - a n / 2) ∧
+    ∀ m n, 1 ≤ m → m < n → a m < a n := by
+  have e : ∀ n, 1 ≤ n → a (n + 1) - a n = 100 - a n / 2 ∧ a n < 200 ∧ 0 < 100 - a n / 2 := fun n hn => by
+    have := (primer3_omejeno a h1 h).2.2.2 n hn
+    exact ⟨by rw [h n hn]; ring, this, by linarith⟩
+  exact ⟨e, strogo_od_1 a fun n hn => by linarith [(e n hn).1, (e n hn).2.2]⟩
+/-- Predpostavke trditve `primer3_narasca` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ). -/
+example := (primer3_narasca (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num)
+  (fun n _ => by simp only [pow_succ]; ring)).2 1 2 le_rfl (by norm_num)
+
+/-- Primer 3, korak 5: zaporedje a₁ = 100, aₙ₊₁ = aₙ/2 + 100 narašča in je navzgor omejeno z 200, zato ima limito L; tudi
+aₙ₊₁ gre proti L in iz pravila sledi L = L/2 + 100.
+trditev: MAT-SS-4/zaporedja#primer3-limita
+besedilo: »Zaporedje je naraščajoče in navzgor omejeno, zato je konvergentno. Ker gresta $a_n$ in $a_{n+1}$ proti isti limiti $L$, iz pravila dobimo $L = \dfrac{L}{2} + 100$.« -/
+theorem primer3_limita (a : ℕ → ℝ) (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) :
+    (∀ n, 1 ≤ n → a n < a (n + 1) ∧ a n < 200) ∧
+    ∃ L, Tendsto a atTop (𝓝 L) ∧ Tendsto (fun n => a (n + 1)) atTop (𝓝 L) ∧ L = L / 2 + 100 := by
+  have b := (primer3_omejeno a h1 h).2.2.2
+  have i : ∀ n, 1 ≤ n → a n < a (n + 1) := fun n hn => (primer3_narasca a h1 h).2 n (n + 1) hn (by omega)
+  obtain ⟨L, hL, e⟩ := primer3_obrazci a 200 h (fun n hn => (i n hn).le) (fun n hn => (b n hn).le)
+  exact ⟨fun n hn => ⟨i n hn, b n hn⟩, L, hL, (tendsto_add_atTop_iff_nat 1).2 hL, e⟩
+/-- Predpostavke trditve `primer3_limita` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ). -/
+example := primer3_limita (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num) (fun n _ => by simp only [pow_succ]; ring)
+
+/-- Primer 3, korak 6: L = L/2 + 100 ⇔ L/2 = 100 ⇔ L = 200.
+trditev: MAT-SS-4/zaporedja#primer3-resitev
+besedilo: »Rešimo: $\dfrac{L}{2} = 100$, torej $L = 200$.« -/
+theorem primer3_resitev (L : ℝ) : (L = L / 2 + 100 ↔ L / 2 = 100) ∧ (L / 2 = 100 ↔ L = 200) := by
+  constructor <;> constructor <;> intro <;> linarith
 
 /-- Primer 3: zdravilo, a₁ = 100, aₙ₊₁ = aₙ/2 + 100: prvi členi 100; 150; 175; 187,5; 193,75;
 aₙ < 200 (indukcija); aₙ₊₁ − aₙ = 100 − aₙ/2 > 0, zato strogo narašča; L = L/2 + 100 ⇔ L = 200;
@@ -401,7 +719,6 @@ theorem primer3 (a : ℕ → ℝ) (h1 : a 1 = 100) (h : ∀ n, 1 ≤ n → a (n 
       (by norm_num)).const_mul 200)
     rw [mul_zero, sub_zero] at t
     exact lim_od_1 e t
-
 /-- Predpostavke trditve `primer3` se dajo izpolniti. -/
 example : ∃ a : ℕ → ℝ, a 1 = 100 ∧ ∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100 :=
   ⟨fun n => 200 - 200 * (1 / 2) ^ n, by norm_num, fun n _ => by simp only [pow_succ]; ring⟩
@@ -417,14 +734,12 @@ theorem primer3_sklep (a : ℕ → ℝ) (L : ℝ) (h : ∀ n, 1 ≤ n → a (n +
     lim_od_1 (fun n hn => h n hn) ((hL.div_const 2).add_const 100)
   have := tendsto_nhds_unique t1 t2
   exact ⟨this, by linarith⟩
-
 /-- Predpostavke trditve `primer3_sklep` se dajo izpolniti (aₙ = 200 − 200·(1/2)ⁿ, L = 200; limita iz
 `primer3`). -/
 example : ∃ (a : ℕ → ℝ) (L : ℝ), (∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) ∧ Tendsto a atTop (𝓝 L) :=
   ⟨fun n => 200 - 200 * (1 / 2) ^ n, 200, fun n _ => by simp only [pow_succ]; ring,
     (primer3 (fun n => 200 - 200 * (1 / 2) ^ n) (by norm_num)
       (fun n _ => by simp only [pow_succ]; ring)).2.2.2.2⟩
-
 /-- Predpostavke trditve `primer3_sklep` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example : True :=
   have w : ∃ (a : ℕ → ℝ) (L : ℝ), (∀ n, 1 ≤ n → a (n + 1) = a n / 2 + 100) ∧ Tendsto a atTop (𝓝 L) :=
@@ -452,6 +767,16 @@ theorem primer4 :
   have := ((tendsto_const_nhds (x := (2 : ℝ))).sub lim_1_n).div
     ((tendsto_const_nhds (x := (1 : ℝ))).add t2) (by norm_num)
   convert this using 2; norm_num
+/-- Predpostavke trditve `primer4` se dajo izpolniti (n = 2). -/
+example := primer4.1 2 (by norm_num)
+
+/-- Primer 4, korak 2: po deljenju z n² je (2n² − n)/(n² + 3) = (2 − 1/n)/(1 + 3/n²) za vsak n ≥ 1.
+trditev: MAT-SS-4/zaporedja#primer4-deljenje
+besedilo: »Dobimo $a_n = \dfrac{2 - \frac{1}{n}}{1 + \frac{3}{n^2}}$.« -/
+theorem primer4_deljenje (n : ℕ) (hn : 1 ≤ n) :
+    (2 * (n : ℝ) ^ 2 - n) / (n ^ 2 + 3) = (2 - 1 / n) / (1 + 3 / n ^ 2) := primer4.1 n hn
+/-- Predpostavka trditve `primer4_deljenje` se da izpolniti (n = 2). -/
+example := primer4_deljenje 2 (by norm_num)
 
 /-! ## Pogoste napake -/
 
@@ -468,7 +793,6 @@ theorem napaka_blizje (n : ℕ) (hn : 1 ≤ n) :
   rw [abs_of_pos (by linarith), abs_of_pos (by linarith)]
   have : 1 / ((n : ℝ) + 1) < 1 / n := one_div_lt_one_div_of_lt h (by linarith)
   linarith
-
 /-- Predpostavke trditve `napaka_blizje` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : 1 ≤ (1:ℕ) := le_rfl
@@ -481,6 +805,8 @@ theorem napaka_dosezena : (∀ n : ℕ, 1 ≤ n → 1 / (n : ℝ) ≠ 0) ∧
     Tendsto (fun _ : ℕ => (5 : ℝ)) atTop (𝓝 5) :=
   ⟨fun n hn => by have : (0 : ℝ) < n := by exact_mod_cast hn
                   positivity, tendsto_const_nhds⟩
+/-- Predpostavke trditve `napaka_dosezena` se dajo izpolniti (n = 7). -/
+example := napaka_dosezena.1 7 (by norm_num)
 
 /-- Pogoste napake 4: (n − 3)² da 4, 1, 0, 1, 4, 9 (n = 1, …, 6), zato ni monotono: a₂ < a₁ (ni naraščajoče)
 in a₃ < a₄ (ni padajoče).
@@ -509,6 +835,85 @@ theorem napaka_2 : Tendsto (fun n : ℕ => (2 * (n : ℝ) + 1) / (n + 3)) atTop 
   have := ((tendsto_const_nhds (x := (2 : ℝ))).add lim_1_n).div
     ((tendsto_const_nhds (x := (1 : ℝ))).add (lim_1_n.const_mul 3)) (by norm_num)
   convert this using 2; norm_num
+
+/-! ## Povzetek in ponovitev -/
+
+/-- Povzetek: pogoj aₙ₊₁ > aₙ za vsak n ≥ 1 je enakovreden temu, da je vsak kasnejši člen večji od prejšnjih.
+trditev: MAT-SS-4/zaporedja#povzetek-narascajoce
+besedilo: »Strogo naraščajoče:** $a_{n+1} > a_n$ za vsak $n$.« -/
+theorem povzetek_narascajoce (a : ℕ → ℝ) :
+    (∀ n, 1 ≤ n → a (n + 1) > a n) ↔ ∀ m n, 1 ≤ m → m < n → a n > a m :=
+  ⟨strogo_od_1 a, fun h n hn => h n (n + 1) hn (by omega)⟩
+/-- Predpostavke trditve `povzetek_narascajoce` se dajo izpolniti (aₙ = n). -/
+example := (povzetek_narascajoce (fun n => (n : ℝ))).1 (fun n _ => by push_cast; linarith) 1 5 le_rfl (by norm_num)
+
+/-- Povzetek: pogoj aₙ₊₁ < aₙ za vsak n ≥ 1 je enakovreden temu, da je vsak kasnejši člen manjši od prejšnjih.
+trditev: MAT-SS-4/zaporedja#povzetek-padajoce
+besedilo: »Strogo padajoče:** $a_{n+1} < a_n$ za vsak $n$.« -/
+theorem povzetek_padajoce (a : ℕ → ℝ) :
+    (∀ n, 1 ≤ n → a (n + 1) < a n) ↔ ∀ m n, 1 ≤ m → m < n → a n < a m := by
+  rw [← primer1_obrazec]; simp only [sub_neg]
+/-- Predpostavke trditve `povzetek_padajoce` se dajo izpolniti (aₙ = −n). -/
+example := (povzetek_padajoce (fun n => -(n : ℝ))).1 (fun n _ => by push_cast; linarith) 1 5 le_rfl (by norm_num)
+
+/-- Povzetek, ponovitev: števili m in M z m ≤ aₙ ≤ M za vsak n ≥ 1 obstajata natanko tedaj, ko je zaporedje omejeno navzdol
+in navzgor, in tudi natanko tedaj, ko je |aₙ| ≤ K za neki K.
+trditev: MAT-SS-4/zaporedja#povzetek-omejeno
+besedilo: »$m \le a_n \le M$ za vsak $n$« -/
+theorem povzetek_omejeno (a : ℕ → ℝ) :
+    ((∃ m M : ℝ, ∀ n, 1 ≤ n → m ≤ a n ∧ a n ≤ M) ↔
+      (∃ m : ℝ, ∀ n, 1 ≤ n → m ≤ a n) ∧ ∃ M : ℝ, ∀ n, 1 ≤ n → a n ≤ M) ∧
+    ((∃ m M : ℝ, ∀ n, 1 ≤ n → m ≤ a n ∧ a n ≤ M) ↔ ∃ K : ℝ, ∀ n, 1 ≤ n → |a n| ≤ K) := by
+  refine ⟨⟨fun ⟨m, M, h⟩ => ⟨⟨m, fun n hn => (h n hn).1⟩, M, fun n hn => (h n hn).2⟩,
+    fun ⟨⟨m, hm⟩, M, hM⟩ => ⟨m, M, fun n hn => ⟨hm n hn, hM n hn⟩⟩⟩,
+    fun ⟨m, M, h⟩ => ⟨max (-m) M, fun n hn => abs_le.2 ⟨?_, (h n hn).2.trans (le_max_right _ _)⟩⟩,
+    fun ⟨K, h⟩ => ⟨-K, K, fun n hn => abs_le.1 (h n hn)⟩⟩
+  linarith [(h n hn).1, le_max_left (-m) M]
+/-- Predpostavka trditve `povzetek_omejeno` se da izpolniti (aₙ = 5). -/
+example := (povzetek_omejeno fun _ => 5).1.1 ⟨5, 5, fun _ _ => by norm_num⟩
+
+/-- Povzetek, ponovitev: lim aₙ = L pomeni: v vsaki okolici (L − ε, L + ε), ε > 0, so vsi členi od nekega indeksa naprej.
+trditev: MAT-SS-4/zaporedja#povzetek-limita
+besedilo: »v vsaki okolici $(L - \varepsilon, L + \varepsilon)$ so vsi členi od nekega indeksa naprej« -/
+theorem povzetek_limita (a : ℕ → ℝ) (L : ℝ) :
+    Tendsto a atTop (𝓝 L) ↔ ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, a n ∈ Set.Ioo (L - ε) (L + ε) := by
+  rw [Metric.tendsto_atTop]; simp only [Real.dist_eq, okolica]
+/-- Predpostavke trditve `povzetek_limita` se dajo izpolniti (1/n → 0). -/
+example := (povzetek_limita _ 0).1 lim_1_n 0.1 (by norm_num)
+
+/-- Ponovitev: aₙ₊₁ − aₙ > 0 za vsak n ≥ 1 ⇔ aₙ₊₁ > aₙ za vsak n ≥ 1 ⇔ zaporedje strogo narašča (aₘ < aₙ za m < n).
+trditev: MAT-SS-4/zaporedja#ponovitev-narascajoce
+besedilo: »strogo naraščajoče: $a_{n+1} - a_n > 0$ za vsak $n$ (na pamet)« -/
+theorem ponovitev_narascajoce (a : ℕ → ℝ) :
+    ((∀ n, 1 ≤ n → a (n + 1) - a n > 0) ↔ ∀ n, 1 ≤ n → a (n + 1) > a n) ∧
+    ((∀ n, 1 ≤ n → a (n + 1) - a n > 0) ↔ ∀ m n, 1 ≤ m → m < n → a m < a n) := by
+  have e : (∀ n, 1 ≤ n → a (n + 1) - a n > 0) ↔ ∀ n, 1 ≤ n → a (n + 1) > a n :=
+    forall_congr' fun n => forall_congr' fun _ => sub_pos
+  exact ⟨e, e.trans (povzetek_narascajoce a)⟩
+/-- Predpostavke trditve `ponovitev_narascajoce` se dajo izpolniti (aₙ = n). -/
+example := (ponovitev_narascajoce (fun n => (n : ℝ))).2.1 (fun n _ => by push_cast; linarith) 1 5 le_rfl (by norm_num)
+
+/-- Ponovitev: zaporedje, ki je od n = 1 naprej monotono (naraščajoče ali padajoče) in omejeno (m ≤ aₙ ≤ M), ima limito.
+trditev: MAT-SS-4/zaporedja#ponovitev-monotono-omejeno
+besedilo: »monotono in omejeno $\Rightarrow$ konvergentno (na pamet)« -/
+theorem ponovitev_monotono_omejeno (a : ℕ → ℝ) (m M : ℝ)
+    (hm : (∀ n, 1 ≤ n → a n ≤ a (n + 1)) ∨ ∀ n, 1 ≤ n → a (n + 1) ≤ a n)
+    (hb : ∀ n, 1 ≤ n → m ≤ a n ∧ a n ≤ M) : ∃ L, Tendsto a atTop (𝓝 L) := by
+  rcases hm with h | h
+  · obtain ⟨L, hL, -⟩ := konvergira_od_1 a M h fun n hn => (hb n hn).2
+    exact ⟨L, hL⟩
+  · obtain ⟨L, hL, -⟩ := konvergira_od_1 (fun n => -a n) (-m) (fun n hn => by linarith [h n hn])
+      fun n hn => by linarith [(hb n hn).1]
+    exact ⟨-L, by simpa using hL.neg⟩
+/-- Predpostavke trditve `ponovitev_monotono_omejeno` se dajo izpolniti (aₙ = 5). -/
+example := ponovitev_monotono_omejeno (fun _ => 5) 5 5 (Or.inl fun _ _ => le_rfl) (fun _ _ => by norm_num)
+
+/-- Pazi na: (2n + 1)/(n + 3) gre proti 2 in ne proti 1.
+trditev: MAT-SS-4/zaporedja#pazi-neskoncno
+besedilo: »»Neskončno deljeno z neskončno« ni $1$: $\frac{2n + 1}{n + 3} \to 2$.« -/
+theorem pazi_neskoncno : Tendsto (fun n : ℕ => (2 * (n : ℝ) + 1) / (n + 3)) atTop (𝓝 2) ∧
+    ¬ Tendsto (fun n : ℕ => (2 * (n : ℝ) + 1) / (n + 3)) atTop (𝓝 1) :=
+  ⟨napaka_2, fun h => by have := tendsto_nhds_unique h napaka_2; norm_num at this⟩
 
 /-! ## Za maturo -/
 
@@ -539,16 +944,42 @@ theorem matura1 (a : ℕ → ℤ) (h1 : a 1 = 3) (h : ∀ n, 1 ≤ n → a (n + 
       have h2 : (2 : ℤ) ^ n = 2 ^ 7 := by linarith
       exact Nat.pow_right_injective (le_refl 2) (by exact_mod_cast h2)
     · rintro rfl; norm_num
-
 /-- Predpostavke trditve `matura1` se dajo izpolniti. -/
 example : ∃ a : ℕ → ℤ, a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) = 2 * a n - 1 :=
   ⟨fun n => 2 ^ n + 1, by norm_num, fun n _ => by simp only [pow_succ]; ring⟩
-
 /-- Predpostavke trditve `matura1` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example : True :=
   have w : ∃ a : ℕ → ℤ, a 1 = 3 ∧ ∀ n, 1 ≤ n → a (n + 1) = 2 * a n - 1 :=
     ⟨fun n => 2 ^ n + 1, by norm_num, fun n _ => by simp only [pow_succ]; ring⟩
   (fun _ => trivial) (matura1 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+
+/-- Naloga 1, korak 2: po pravilu a₁ = 3, aₙ₊₁ = 2aₙ − 1 je a₅ = 33, a₆ = 65, a₇ = 2·65 − 1 = 129; za vsak n ≥ 1 je
+aₙ = 2ⁿ + 1, in 129 = 2⁷ + 1.
+trditev: MAT-SS-4/zaporedja#matura1-nadaljevanje
+besedilo: »Nadaljujemo po istem pravilu: $a_5 = 33$, $a_6 = 65$, $a_7 = 2 \cdot 65 - 1 = 129$. (Vsak člen je za $1$ večji od potence števila $2$: $a_n = 2^n + 1$, in $129 = 2^7 + 1$.)« -/
+theorem matura1_nadaljevanje (a : ℕ → ℤ) (h1 : a 1 = 3) (h : ∀ n, 1 ≤ n → a (n + 1) = 2 * a n - 1) :
+    a 5 = 33 ∧ a 6 = 65 ∧ a 7 = 2 * 65 - 1 ∧ a 7 = 129 ∧ (∀ n, 1 ≤ n → a n = 2 ^ n + 1) ∧ (129 : ℤ) = 2 ^ 7 + 1 := by
+  obtain ⟨⟨-, -, -, h5, h6, h7⟩, e, -⟩ := matura1 a h1 h
+  exact ⟨h5, h6, by rw [h7]; norm_num, h7, e, by norm_num⟩
+/-- Predpostavke trditve `matura1_nadaljevanje` se dajo izpolniti (aₙ = 2ⁿ + 1). -/
+example := matura1_nadaljevanje (fun n => 2 ^ n + 1) (by norm_num) (fun n _ => by simp only [pow_succ]; ring)
+
+/-- Naloga 2 a): aₙ = (2n + 5)/(n + 1) da a₁ = 7/2, a₂ = 9/3 = 3, a₃ = 11/4.
+trditev: MAT-SS-4/zaporedja#matura2a
+besedilo: »a) $a_1 = \dfrac{7}{2}$, $a_2 = \dfrac{9}{3} = 3$, $a_3 = \dfrac{11}{4}$.« -/
+theorem matura2a :
+    let a : ℕ → ℝ := fun n => (2 * (n : ℝ) + 5) / (n + 1)
+    a 1 = 7 / 2 ∧ a 2 = 9 / 3 ∧ (9 / 3 : ℝ) = 3 ∧ a 3 = 11 / 4 := by
+  intro a; simp only [a]; norm_num
+
+/-- Naloga 2 b): (2n + 5)/(n + 1) = (2(n + 1) + 3)/(n + 1) = 2 + 3/(n + 1) za vsak n.
+trditev: MAT-SS-4/zaporedja#matura2b-clen
+besedilo: »b) Člen preoblikujemo: $a_n = \dfrac{2(n + 1) + 3}{n + 1} = 2 + \dfrac{3}{n + 1}$.« -/
+theorem matura2b_clen (n : ℕ) : (2 * (n : ℝ) + 5) / (n + 1) = (2 * (n + 1) + 3) / (n + 1) ∧
+    (2 * ((n : ℝ) + 1) + 3) / (n + 1) = 2 + 3 / (n + 1) := by
+  constructor
+  · ring_nf
+  · field_simp
 
 /-- Naloga 2 a)–b): aₙ = (2n + 5)/(n + 1): a₁ = 7/2, a₂ = 9/3 = 3, a₃ = 11/4;
 aₙ = (2(n + 1) + 3)/(n + 1) = 2 + 3/(n + 1); aₙ₊₁ − aₙ = 3/(n + 2) − 3/(n + 1)
@@ -584,6 +1015,8 @@ theorem matura2c :
     simp only [e]
     simpa using (tendsto_const_nhds (x := (2 : ℝ))).add
       ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 3)
+/-- Predpostavke trditve `matura2c` se dajo izpolniti (n = 3). -/
+example := matura2c.1 3 (by norm_num)
 
 /-- Naloga 2 d): |aₙ − 2| = 3/(n + 1); 3/(n + 1) < 0,05 ⇔ n > 59; a₅₉ = 2 + 3/60 = 2,05 (rob);
 zunaj okolice je natanko 59 členov, a₁, …, a₅₉ (RAČUN: 3/(n+1) = 0,05 ⇔ n = 59).
@@ -613,6 +1046,71 @@ theorem matura2d :
     simp only [Set.mem_ofPred_eq, Set.mem_Icc, ab, lt]
     omega
   · rw [← Finset.coe_Icc, Set.ncard_coe_finset]; simp
+/-- Predpostavke trditve `matura2d` se dajo izpolniti (x = 59, n = 60). -/
+example := (matura2d.2.2.1 59 (by norm_num)).2 rfl
+example := (matura2d.2.1 60).2 (by norm_num)
+
+/-- Naloga 2 c): 3/(n + 1) > 0, zato aₙ > 2; zaporedje pada, zato aₙ ≤ a₁ = 7/2; skupaj 2 < aₙ ≤ 7/2 (n ≥ 1).
+trditev: MAT-SS-4/zaporedja#matura2c-meji
+besedilo: »c) Ker je $\dfrac{3}{n + 1} > 0$, je $a_n > 2$. Ker zaporedje pada, je $a_n \le a_1 = \dfrac{7}{2}$. Torej je $2 < a_n \le \dfrac{7}{2}$ in zaporedje je omejeno.« -/
+theorem matura2c_meji :
+    let a : ℕ → ℝ := fun n => (2 * (n : ℝ) + 5) / (n + 1)
+    (∀ n : ℕ, 0 < 3 / ((n : ℝ) + 1) ∧ a n = 2 + 3 / (n + 1) ∧ 2 < a n) ∧ (∀ n, a (n + 1) < a n) ∧ a 1 = 7 / 2 ∧
+    ∀ n, 1 ≤ n → a n ≤ a 1 ∧ 2 < a n ∧ a n ≤ 7 / 2 := by
+  intro a
+  have e : ∀ n : ℕ, a n = 2 + 3 / ((n : ℝ) + 1) := fun n => (matura2b_clen n).1.trans (matura2b_clen n).2
+  have p : ∀ n : ℕ, 0 < 3 / ((n : ℝ) + 1) := fun n => by positivity
+  have a1 : a 1 = 7 / 2 := by rw [e]; norm_num
+  have d : ∀ n, a (n + 1) < a n := fun n => by
+    rw [e, e]
+    have := div_lt_div_of_pos_left (show (0 : ℝ) < 3 by norm_num) (show (0 : ℝ) < n + 1 by positivity)
+      (show (n : ℝ) + 1 < ((n + 1 : ℕ) : ℝ) + 1 by push_cast; linarith)
+    linarith
+  have g : ∀ n, 2 < a n := fun n => by rw [e]; linarith [p n]
+  have l : ∀ n, 1 ≤ n → a n ≤ a 1 := fun n hn => by
+    induction n, hn using Nat.le_induction with
+    | base => exact le_rfl
+    | succ n hn ih => exact (d n).le.trans ih
+  exact ⟨fun n => ⟨p n, e n, g n⟩, d, a1, fun n hn => ⟨l n hn, g n, a1 ▸ l n hn⟩⟩
+/-- Predpostavka trditve `matura2c_meji` se da izpolniti (n = 3). -/
+example := matura2c_meji.2.2.2 3 (by norm_num)
+
+/-- Naloga 2 c): 3/(n + 1) → 0, zato aₙ = 2 + 3/(n + 1) → 2.
+trditev: MAT-SS-4/zaporedja#matura2c-limita
+besedilo: »c) Ker gre $\dfrac{3}{n + 1}$ proti $0$, je $\lim\limits_{n \to \infty} a_n = 2$.« -/
+theorem matura2c_limita : Tendsto (fun n : ℕ => 3 / ((n : ℝ) + 1)) atTop (𝓝 0) ∧
+    Tendsto (fun n : ℕ => (2 * (n : ℝ) + 5) / (n + 1)) atTop (𝓝 2) := by
+  refine ⟨?_, matura2c.2⟩
+  have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul 3
+  simpa [div_eq_mul_inv] using this
+
+/-- Naloga 2 d): |aₙ − 2| = 3/(n + 1); 3/(n + 1) < 0,05 ⇔ n + 1 > 60 ⇔ n > 59.
+trditev: MAT-SS-4/zaporedja#matura2d-razdalja
+besedilo: »d) Razdalja člena do limite je $|a_n - 2| = \dfrac{3}{n + 1}$. Pogoj $\dfrac{3}{n + 1} < 0{,}05$ da $n + 1 > 60$, torej $n > 59$.« -/
+theorem matura2d_razdalja (n : ℕ) : |(2 * (n : ℝ) + 5) / (n + 1) - 2| = 3 / (n + 1) ∧
+    (3 / ((n : ℝ) + 1) < 0.05 ↔ (n : ℝ) + 1 > 60) ∧ ((n : ℝ) + 1 > 60 ↔ n > 59) := by
+  refine ⟨matura2d.1 n, ?_, ?_⟩
+  · rw [div_lt_iff₀ (by positivity)]; constructor <;> intro <;> linarith
+  · constructor
+    · intro h; have : (59 : ℝ) < n := by linarith
+      exact_mod_cast this
+    · intro h; have : (59 : ℝ) < n := by exact_mod_cast h
+      linarith
+
+/-- Naloga 2 d): a₅₉ = 2 + 3/60 = 2,05 je krajišče okolice (1,95; 2,05) in zato ni v njej; vsi členi od a₆₀ naprej so v njej.
+trditev: MAT-SS-4/zaporedja#matura2d-rob
+besedilo: »d) Člen $a_{59} = 2 + \dfrac{3}{60} = 2{,}05$ leži natanko na robu okolice, rob pa ne spada v okolico (odprti interval); od $a_{60}$ naprej so vsi členi v okolici.« -/
+theorem matura2d_rob :
+    let a : ℕ → ℝ := fun n => (2 * (n : ℝ) + 5) / (n + 1)
+    a 59 = 2 + 3 / 60 ∧ (2 + 3 / 60 : ℝ) = 2.05 ∧ a 59 = 2 + 0.05 ∧ a 59 ∉ Set.Ioo (2 - 0.05) (2 + 0.05) ∧
+    ∀ n, 60 ≤ n → a n ∈ Set.Ioo (2 - 0.05) (2 + 0.05) := by
+  intro a
+  have e : a 59 = 2 + 0.05 := by simp only [a]; norm_num
+  refine ⟨by rw [e]; norm_num, by norm_num, e, fun h => by rw [e] at h; exact lt_irrefl _ h.2, fun n hn => ?_⟩
+  rw [← okolica, (matura2d_razdalja n).1]
+  exact ((matura2d.2.1 n).2 (by omega))
+/-- Predpostavka trditve `matura2d_rob` se da izpolniti (n = 60). -/
+example := matura2d_rob.2.2.2.2 60 le_rfl
 
 /-- Ustno vprašanje 3: a₁ = 1, aₙ₊₁ = aₙ + 2 ⇒ 1, 3, 5, 7 in aₙ = 2n − 1.
 trditev: MAT-SS-4/zaporedja#ustno3
@@ -625,18 +1123,16 @@ theorem ustno3 (a : ℕ → ℝ) (h1 : a 1 = 1) (h : ∀ n, 1 ≤ n → a (n + 1
     | base => rw [h1]; norm_num
     | succ n hn ih => rw [h n hn, ih]; push_cast; ring
   refine ⟨e, ?_, ?_, ?_⟩ <;> (rw [e _ (by norm_num)]; norm_num)
-
 /-- Predpostavke trditve `ustno3` se dajo izpolniti. -/
 example : ∃ a : ℕ → ℝ, a 1 = 1 ∧ ∀ n, 1 ≤ n → a (n + 1) = a n + 2 :=
   ⟨fun n => 2 * n - 1, by norm_num, fun n _ => by push_cast; ring⟩
-
-/-! ## Drugače -/
-
 /-- Predpostavke trditve `ustno3` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example : True :=
   have w : ∃ a : ℕ → ℝ, a 1 = 1 ∧ ∀ n, 1 ≤ n → a (n + 1) = a n + 2 :=
     ⟨fun n => 2 * n - 1, by norm_num, fun n _ => by push_cast; ring⟩
   (fun _ => trivial) (ustno3 (a := w.choose) (h1 := w.choose_spec.1) (h := w.choose_spec.2))
+
+/-! ## Drugače -/
 
 /-- Z analogijo: pri 1/n in L = 0 za ε = 0,1 zadošča n₀ = 10, za ε = 0,001 pa n₀ = 1000.
 trditev: MAT-SS-4/zaporedja#sodnik-1n
@@ -648,6 +1144,9 @@ theorem sodnik_1n :
     rw [sub_zero, abs_of_pos (by positivity), div_lt_iff₀ (by linarith)]; linarith
   · have : (1000 : ℝ) < n := by exact_mod_cast hn
     rw [sub_zero, abs_of_pos (by positivity), div_lt_iff₀ (by linarith)]; linarith
+/-- Predpostavke trditve `sodnik_1n` se dajo izpolniti (n = 11, n = 1001). -/
+example := sodnik_1n.1 11 (by norm_num)
+example := sodnik_1n.2 1001 (by norm_num)
 
 /-- Z analogijo: pri (−1)ⁿ in ε = 1/2 izgubiš za vsak L: ni n₀, da bi bili vsi členi za n > n₀ v pasu.
 trditev: MAT-SS-4/zaporedja#sodnik-minus1
@@ -712,6 +1211,8 @@ theorem kviz1 : (∀ n : ℕ, 1 ≤ n → 50 - 1 / (n : ℝ) ≤ 50) ∧ (∀ n 
     linarith
   · have : 0 < 1 / (n : ℝ) := by positivity
     intro h; linarith
+/-- Predpostavke trditve `kviz1` se dajo izpolniti (n = 2). -/
+example := kviz1.2 2 (by norm_num)
 
 /-- Preveri se 2: če prvih 1000 členov 1/n zamenjamo s 7, ostane limita 0; zaporedje je (za n ≥ 1) še vedno
 padajoče, le ne strogo (a₁ = a₂ = 7).
@@ -735,6 +1236,8 @@ theorem kviz2 : Tendsto (fun n : ℕ => if n ≤ 1000 then (7 : ℝ) else 1 / (n
       simp only [h1, h2, ↓reduceIte]
       exact one_div_le_one_div_of_le (by linarith) (by exact_mod_cast hmn)
   · simp only [show 1 ≤ 1000 by norm_num, show 2 ≤ 1000 by norm_num, ↓reduceIte]
+/-- Predpostavke trditve `kviz2` se dajo izpolniti (m = 1000, n = 1001). -/
+example := kviz2.2.1 1000 1001 (by norm_num) (by norm_num)
 
 /-- Preveri se 3: aₙ = (3n − 1)/(n + 4) → 3, bₙ = (n + 1)/(2n) → 1/2, cₙ = (2n² + 6)/(n² + 1) → 2;
 prvi členi a₁ = 0,4, b₁ = 1, c₁ = 4; vrstni red limit b, c, a.
@@ -771,6 +1274,19 @@ theorem kviz3 :
       ((tendsto_const_nhds (x := (1 : ℝ))).add t2) (by norm_num)
     convert this using 2; norm_num
 
+/-- Preveri se 3, napačna pot: prvi členi so a₁ = 0,4 < b₁ = 1 < c₁ = 4 (red a, b, c), limite pa 1/2 < 2 < 3 dajo red
+b, c, a.
+trditev: MAT-SS-4/zaporedja#kviz3-prvi-cleni
+besedilo: »Tak vrstni red imajo prvi členi ($a_1 = 0{,}4$, $b_1 = 1$, $c_1 = 4$). Limita pa opisuje zelo velike $n$.« -/
+theorem kviz3_prvi_cleni :
+    ((3 * 1 - 1) / (1 + 4) : ℝ) = 0.4 ∧ ((1 + 1) / (2 * 1) : ℝ) = 1 ∧ ((2 * 1 ^ 2 + 6) / (1 ^ 2 + 1) : ℝ) = 4 ∧
+    ((0.4 : ℝ) < 1 ∧ (1 : ℝ) < 4) ∧
+    ∃ A B C : ℝ, Tendsto (fun n : ℕ => (3 * (n : ℝ) - 1) / (n + 4)) atTop (𝓝 A) ∧
+      Tendsto (fun n : ℕ => ((n : ℝ) + 1) / (2 * n)) atTop (𝓝 B) ∧
+      Tendsto (fun n : ℕ => (2 * (n : ℝ) ^ 2 + 6) / (n ^ 2 + 1)) atTop (𝓝 C) ∧ B < C ∧ C < A := by
+  obtain ⟨tA, tB, tC, a1, b1, c1, h1, h2⟩ := kviz3
+  exact ⟨a1, b1, c1, by norm_num, 3, 1 / 2, 2, tA, tB, tC, h1, h2⟩
+
 /-- Preveri se 4: lim (5n² − 2)/(2n² + n) = 5/2 = 2,5; a₁ = 1.
 trditev: MAT-SS-4/zaporedja#kviz4
 besedilo: »$\dfrac{5 - \frac{2}{n^2}}{2 + \frac{1}{n}} \to \dfrac{5}{2} = 2{,}5$« -/
@@ -805,6 +1321,31 @@ theorem kviz5 :
     omega
   · intro h'; have : (16 : ℝ) ≤ n := by exact_mod_cast h'
     linarith
+/-- Predpostavke trditve `kviz5` se dajo izpolniti (n = 16). -/
+example := (kviz5.2.1 16 (by norm_num)).2 le_rfl
+
+/-- Preveri se 5, napačna pot 15: pri n = 15 je razlika do 90 natanko 30/15 = 2, kar ni manj kot 2; rob ni v okolici
+(88, 92).
+trditev: MAT-SS-4/zaporedja#kviz5-rob
+besedilo: »Pri $n = 15$ je razlika $\dfrac{30}{15} = 2$, kar ni manj kot $2$. Rob okolice ne spada v okolico.« -/
+theorem kviz5_rob : |90 - 30 / 15 - (90 : ℝ)| = 30 / 15 ∧ (30 / 15 : ℝ) = 2 ∧ ¬ (30 / 15 : ℝ) < 2 ∧
+    (90 - 30 / 15 : ℝ) ∉ Set.Ioo (90 - 2 : ℝ) (90 + 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, fun h => ?_⟩
+  have := h.1; norm_num at this
+
+/-- Preveri se 5, napačna pot 60 = 30·2: za n ≥ 1 je 30/n < 2 ⇔ n > 30/2 = 15, pogoj n > 30·2 pa je drugačen (n = 16).
+trditev: MAT-SS-4/zaporedja#kviz5-obrat
+besedilo: »To je $30 \cdot 2$. Iz $\dfrac{30}{n} < 2$ sledi $n > \dfrac{30}{2}$, ne $n > 30 \cdot 2$.« -/
+theorem kviz5_obrat : (30 * 2 : ℕ) = 60 ∧ (∀ n : ℕ, 1 ≤ n → (30 / (n : ℝ) < 2 ↔ (n : ℝ) > 30 / 2)) ∧
+    ¬ ∀ n : ℕ, 1 ≤ n → (30 / (n : ℝ) < 2 ↔ (n : ℝ) > 30 * 2) := by
+  have e : ∀ n : ℕ, 1 ≤ n → (30 / (n : ℝ) < 2 ↔ (n : ℝ) > 30 / 2) := fun n hn => by
+    have : (0 : ℝ) < n := by exact_mod_cast hn
+    rw [div_lt_iff₀ this]; constructor <;> intro <;> linarith
+  refine ⟨by norm_num, e, fun h => ?_⟩
+  have := (h 16 (by norm_num)).1 (by norm_num)
+  norm_num at this
+/-- Predpostavka trditve `kviz5_obrat` se da izpolniti (n = 16). -/
+example := kviz5_obrat.2.1 16 (by norm_num)
 
 /-- RAČUN: 2·3 − 1 = 5, 2·5 − 1 = 9, 2·9 − 1 = 17, 2·65 − 1 = 129, 2⁷ + 1 = 129, (2·1 + 5)/(1 + 1) = 7/2,
 (2·3 + 5)/(3 + 1) = 11/4, 2 + 3/60 = 2,05.
@@ -815,7 +1356,6 @@ theorem racun : (2 * 3 - 1 : ℝ) = 5 ∧ (2 * 5 - 1 : ℝ) = 9 ∧ (2 * 9 - 1 :
     ((2 * 3 + 5) / (3 + 1) : ℝ) = 11 / 4 ∧ (2 + 3 / 60 : ℝ) = 2.05 := by norm_num
 
 /-! ## Primeri izpolnljivosti (izrek, uporabljen na konkretnih vrednostih) -/
-
 /-- Predpostavke trditve `konvergentno_omejeno` se dajo izpolniti: izrek, uporabljen na primeru. -/
 example :=
   have w : Tendsto (fun _ : ℕ => (0:ℝ)) atTop (𝓝 0) ∧ Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) :=

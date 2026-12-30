@@ -51,7 +51,7 @@ V simulaciji spodaj izberi funkcijo »skok«. Na intervalu $[0, 2]$ je $f(0) = 0
 
 Oba pogoja, zveznost in zaprt interval, sta nujna. Funkcija $f(x) = x$ na odprtem intervalu $(0, 1)$ je zvezna, a največje vrednosti nima: $0{,}9$; $0{,}99$; $0{,}999$ … so vse dosežene, $1$ pa ne. Funkcija $f(x) = \frac{1}{x}$ pa na $[-1, 1]$ ni zvezna, ker v $0$ ni definirana; blizu $0$ raste čez vse meje in največje vrednosti nima.
 
-**5. Bisekcija.** Enačbe $x^3 + x - 3 = 0$ ne znaš rešiti s formulo. Izrek o ničli pa ti da načrt. Velja $f(1) = -1 < 0$ in $f(2) = 7 > 0$, torej je ničla na $[1, 2]$. Interval razpoloviš v sredini $c = \frac{a + b}{2}$ in izračunaš $f(c)$. Obdržiš tisto polovico, na kateri se predznak zamenja. Postopek ponavljaš. Tej metodi rečemo **bisekcija** (razpolavljanje).
+**5. Bisekcija.** Enačbe $x^3 + x - 3 = 0$ ne znaš rešiti s formulo. Izrek o ničli pa ti da načrt. Velja $f(1) = -1 < 0$ in $f(2) = 7 > 0$, torej je ničla na $[1, 2]$. Interval razpoloviš v sredini $c = \frac{a + b}{2}$ in izračunaš $f(c)$. Če je $f(c) = 0$, je $c$ ničla in si končal. Sicer obdržiš tisto polovico, na kateri se predznak zamenja. Postopek ponavljaš. Tej metodi rečemo **bisekcija** (razpolavljanje).
 
 Po vsakem koraku je interval pol krajši. Po $n$ korakih ima dolžino
 
@@ -213,7 +213,7 @@ $$c = \frac{a + b}{2}$$
 1. Presečišče ali točko na krivulji prevedi na ničlo razlike, npr. $f(x) - 2$.
 2. Preveri, da je $f$ na $[a, b]$ zvezna.
 3. Izračunaj $f(a)$ in $f(b)$ ter preveri, da imata različna predznaka.
-4. Izračunaj $c = \frac{a + b}{2}$ in $f(c)$.
+4. Izračunaj $c = \frac{a + b}{2}$ in $f(c)$. Če je $f(c) = 0$, je $c$ ničla in si končal.
 5. Obdrži polovico, na krajiščih katere sta predznaka različna.
 6. Ponavljaj, dokler se obe krajišči ne zaokrožita enako.
 
@@ -293,7 +293,7 @@ Zvezna funkcija na zaprtem intervalu $[a, b]$ na njem doseže najmanjšo vrednos
 :::premisli
 (višja raven) Opiši metodo bisekcije za iskanje ničle in pojasni, kako natančno poznamo ničlo po $n$ korakih.
 ---
-Začnemo z intervalom $[a, b]$, na katerem je $f$ zvezna in ima na krajiščih vrednosti različnih predznakov. Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$, nato obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov. Vsak korak interval razpolovi, zato je po $n$ korakih njegova dolžina $\frac{b - a}{2^n}$ in ničlo poznamo na to natančnost. Ko se obe krajišči zaokrožita na isto število, je ničla na toliko decimalk določena.
+Začnemo z intervalom $[a, b]$, na katerem je $f$ zvezna in ima na krajiščih vrednosti različnih predznakov. Izračunamo sredino $c = \frac{a + b}{2}$ in vrednost $f(c)$. Če je $f(c) = 0$, je $c$ iskana ničla, sicer obdržimo tisto polovico, na kateri imata krajišči vrednosti različnih predznakov. Vsak korak interval razpolovi, zato je po $n$ korakih njegova dolžina $\frac{b - a}{2^n}$ in ničlo poznamo na to natančnost. Ko se obe krajišči zaokrožita na isto število, je ničla na toliko decimalk določena.
 :::
 
 ## Drugače: Kot zgodba

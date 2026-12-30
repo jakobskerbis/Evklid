@@ -22,7 +22,7 @@ Pri $\alpha = 10^\circ$ izmerimo $\beta = 7{,}5^\circ$, torej je lomni kot $0{,}
 | $60^\circ$ | $45{,}0^\circ$ | $40{,}6^\circ$ |
 | $80^\circ$ | $60{,}0^\circ$ | $47{,}8^\circ$ |
 
-Pri majhnih kotih se ugibanje ujema, pri velikih zgreši za več kot $10^\circ$. Keplerjevo približno pravilo torej velja le za majhne kote.
+Pri majhnih kotih se ugibanje ujema, pri velikih pa ne: pri $80^\circ$ zgreši za več kot $10^\circ$. Keplerjevo približno pravilo torej velja le za majhne kote.
 
 **2. Pravo pravilo: lomni zakon.** Stalno razmerje nimata kota, ampak njuna sinusa. To razmerje je določeno s tem, kako hitro potuje svetloba v obeh snoveh. Svetloba je v snovi počasnejša kot v vakuumu. **Lomni količnik** snovi pove, kolikokrat:
 
@@ -100,9 +100,9 @@ $n_1 \sin\alpha = n_2 \sin\beta$, torej $\sin\beta = \dfrac{n_1 \sin\alpha}{n_2}
 
 **Rešitev:**
 
-1. Sinus vpadnega kota: $\sin 50^\circ = 0{,}766$.
-2. Izrazimo sinus lomnega kota: $\sin\beta = \dfrac{1{,}00 \cdot 0{,}766}{1{,}33} = 0{,}576$.
-3. Kot poiščemo z obratno funkcijo: $\beta = 35{,}2^\circ$.
+1. Sinus vpadnega kota: $\sin 50^\circ \approx 0{,}766$.
+2. Izrazimo sinus lomnega kota: $\sin\beta = \dfrac{1{,}00 \cdot 0{,}766}{1{,}33} \approx 0{,}576$.
+3. Kot poiščemo z obratno funkcijo: $\beta \approx 35{,}2^\circ$.
 4. Odgovor: žarek potuje v vodi pod kotom $35{,}2^\circ$ glede na pravokotnico, torej bližje pravokotnici, ker je voda optično gostejša.
 
 ### Primer 2: potapljačevo okno
@@ -119,9 +119,9 @@ $\sin\alpha_m = \dfrac{n_2}{n_1}$, nato $r = h \tan\alpha_m$
 **Rešitev:**
 
 1. Svetloba z neba se ob vstopu v vodo lomi k pravokotnici. Celo žarek, ki vpada tik ob gladini ($90^\circ$), ima v vodi lomni kot le $\alpha_m$, saj je to obrnjena pot mejnega žarka. Zato je rob kroga tam, kjer žarek do potapljača oklepa s pravokotnico ravno $\alpha_m$.
-2. $\sin\alpha_m = \dfrac{1{,}00}{1{,}33} = 0{,}752$, torej $\alpha_m = 48{,}8^\circ$.
-3. Rob kroga, potapljač in točka nad njim tvorijo pravokotni trikotnik s kotom $\alpha_m$ ob potapljaču: $\tan 48{,}8^\circ = 1{,}14$.
-4. $r = 2{,}0\,\mathrm{m} \cdot 1{,}14 = 2{,}3\,\mathrm{m}$.
+2. $\sin\alpha_m = \dfrac{1{,}00}{1{,}33} \approx 0{,}752$, torej $\alpha_m \approx 48{,}8^\circ$.
+3. Rob kroga, potapljač in točka nad njim tvorijo pravokotni trikotnik s kotom $\alpha_m$ ob potapljaču: $\tan 48{,}8^\circ \approx 1{,}14$.
+4. $r = 2{,}0\,\mathrm{m} \cdot 1{,}14 \approx 2{,}3\,\mathrm{m}$.
 5. Odgovor: mejni kot je $48{,}8^\circ$; potapljač vidi nebo v krogu s polmerom okoli $2{,}3\,\mathrm{m}$.
 
 ### Primer 3 (težji): fotografija s tekme
@@ -139,13 +139,13 @@ $\dfrac{1}{b} = \dfrac{1}{f} - \dfrac{1}{a}$, nato $S = P \cdot \dfrac{b}{a}$
 
 1. Enote poenotimo v metre, da se ulomki lahko odštejejo.
 2. $\dfrac{1}{b} = \dfrac{1}{0{,}200\,\mathrm{m}} - \dfrac{1}{25\,\mathrm{m}} = 4{,}96\,\mathrm{m^{-1}}$.
-3. $b = 0{,}2016\,\mathrm{m} \approx 202\,\mathrm{mm}$. Tipalo je le malo dlje od gorišča, ker je tekač zelo daleč.
+3. $b \approx 0{,}2016\,\mathrm{m} \approx 202\,\mathrm{mm}$. Tipalo je le malo dlje od gorišča, ker je tekač zelo daleč.
 4. Višino slike izračunaj sam s povečavo, nato preveri:
 
 :::premisli
 Kolikšna je višina slike $S$? Kolikokrat je slika manjša od tekača?
 ---
-$S = 1{,}80\,\mathrm{m} \cdot \dfrac{0{,}2016\,\mathrm{m}}{25\,\mathrm{m}} = 0{,}0145\,\mathrm{m} \approx 14{,}5\,\mathrm{mm}$. Slika je realna, obrnjena in okoli $124$-krat manjša od tekača, zato se celoten tekač ujame na tipalo, visoko $24\,\mathrm{mm}$.
+$S = 1{,}80\,\mathrm{m} \cdot \dfrac{0{,}2016\,\mathrm{m}}{25\,\mathrm{m}} \approx 0{,}0145\,\mathrm{m} = 14{,}5\,\mathrm{mm}$. Slika je realna, obrnjena in okoli $124$-krat manjša od tekača, zato se celoten tekač ujame na tipalo, visoko $24\,\mathrm{mm}$.
 :::
 
 ## Pogoste napake
@@ -212,7 +212,7 @@ Vidiš: ista leča da manjšo, enako, večjo ali navidezno sliko. Odloča samo, 
 ~ To je $\arctan\dfrac{1}{1{,}50}$. Mejni kot da sinus: $\sin\alpha_m = \dfrac{n_2}{n_1}$.
 - Mejnega kota ni, popolni odboj je samo iz zraka v steklo.
 ~ Ravno obratno: popolni odboj je možen le pri prehodu v snov z manjšim lomnim količnikom, torej iz stekla v zrak.
-> $\sin\alpha_m = \dfrac{1{,}00}{1{,}50} = 0{,}667$, torej $\alpha_m = 41{,}8^\circ$.
+> $\sin\alpha_m = \dfrac{1{,}00}{1{,}50} \approx 0{,}667$, torej $\alpha_m \approx 41{,}8^\circ$.
 
 ? Žarek preide iz zraka v vodo in se lomi k pravokotnici. Kaj je vzrok?
 - Voda je gostejša od zraka in žarek potisne navzdol.
@@ -244,7 +244,7 @@ Vidiš: ista leča da manjšo, enako, večjo ali navidezno sliko. Odloča samo, 
 = 19,5 ° | 0,1
 ~ 20,0 | Lomni kot ni sorazmeren vpadnemu: z $n$ deliš sinus kota, ne kota.
 ~ 48,6 | Količnika si zamenjal: pri prehodu v steklo se žarek lomi k pravokotnici, zato je $\beta < \alpha$.
-> $\sin\beta = \dfrac{n_1 \sin\alpha}{n_2} = \dfrac{1{,}00 \cdot 0{,}500}{1{,}50} = 0{,}333$, torej $\beta = 19{,}5^\circ$.
+> $\sin\beta = \dfrac{n_1 \sin\alpha}{n_2} = \dfrac{1{,}00 \cdot 0{,}500}{1{,}50} \approx 0{,}333$, torej $\beta \approx 19{,}5^\circ$.
 
 ? Diapozitiv z višino $4{,}0\,\mathrm{cm}$ je $10{,}2\,\mathrm{cm}$ pred lečo projektorja z goriščno razdaljo $10\,\mathrm{cm}$. Kako visoka je slika na platnu? Rezultat vpiši v centimetrih.
 = 200 cm | 5

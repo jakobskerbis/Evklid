@@ -11,7 +11,7 @@ Zakon o ohranitvi gibalne količine iz lekcije »Gibalna količina« vsega tega 
 
 ## Razlaga
 
-**1. Sunek sile kot vektor.** Žogica za namizni tenis z maso $2{,}7\,\mathrm{g}$ prileti s hitrostjo $10\,\mathrm{m/s}$ v steno s ploščicami pod kotom $30^\circ$ glede na steno. Odbije se skoraj prožno: z enako veliko hitrostjo in pod enakim kotom. Hitrost razstavimo na komponenti, kot v lekciji »Vektorji v kinematiki«: **vzporedno s steno** $v_\parallel = v\cos 30^\circ = 8{,}66\,\mathrm{m/s}$ in **pravokotno na steno** $v_\perp = v\sin 30^\circ = 5\,\mathrm{m/s}$.
+**1. Sunek sile kot vektor.** Žogica za namizni tenis z maso $2{,}7\,\mathrm{g}$ prileti s hitrostjo $10\,\mathrm{m/s}$ v steno s ploščicami pod kotom $30^\circ$ glede na steno. Odbije se skoraj prožno: z enako veliko hitrostjo in pod enakim kotom. Hitrost razstavimo na komponenti, kot v lekciji »Vektorji v kinematiki«: **vzporedno s steno** $v_\parallel = v\cos 30^\circ \approx 8{,}66\,\mathrm{m/s}$ in **pravokotno na steno** $v_\perp = v\sin 30^\circ = 5\,\mathrm{m/s}$.
 
 :::risba skica
 opis: Pogled od zgoraj na odboj žogice od stene, ki je zgoraj. Modra puščica v prileti od spodaj levo pod kotom 30 stopinj glede na steno. Oranžna puščica v′ odleti navzdol desno pod enakim kotom. Črtkani komponenti: vzporedna s steno v∥ je pred odbojem in po njem enaka in kaže desno; pravokotna v⊥ pred odbojem kaže proti steni, po odboju od nje.
@@ -89,7 +89,7 @@ $$m_1 (v_1 - v_1') = m_2 (v_2' - v_2)$$
 
 $$m_1 (v_1^2 - v_1'^2) = m_2 (v_2'^2 - v_2^2)$$
 
-Na obeh straneh druge enačbe je razlika kvadratov, $v_1^2 - v_1'^2 = (v_1 - v_1')(v_1 + v_1')$. Drugo enačbo zato delimo s prvo in dobimo $v_1 + v_1' = v_2 + v_2'$, kar preuredimo v pravilo
+Na obeh straneh druge enačbe je razlika kvadratov, $v_1^2 - v_1'^2 = (v_1 - v_1')(v_1 + v_1')$. Hitrosti se pri trku spremenita ($v_1' \ne v_1$), zato drugo enačbo delimo s prvo in dobimo $v_1 + v_1' = v_2 + v_2'$, kar preuredimo v pravilo
 
 $$v_1 - v_2 = v_2' - v_1'$$
 
@@ -138,7 +138,7 @@ $\Delta\vec p = m\,\vec v' - m\,\vec v$, pravokotno na steno $\Delta p = 2\,m\,v
 
 1. Vzporedna komponenta je pred odbojem in po njem enaka:
 
-$$p_\parallel = 0{,}0027 \cdot 8{,}66 = 0{,}0234\,\mathrm{kg\,m/s}$$
+$$p_\parallel = 0{,}0027 \cdot 8{,}66 \approx 0{,}0234\,\mathrm{kg\,m/s}$$
 
 2. Pravokotna komponenta pred odbojem kaže proti steni, po odboju enako velika od stene:
 
@@ -219,15 +219,15 @@ $p_{1x} = p_{1x}' + p_{2x}'$ in $0 = p_{1y}' + p_{2y}'$
 
 $$v_{1x}' = 0{,}30 \cdot \cos 60^\circ = 0{,}15\,\mathrm{m/s}$$
 
-$$v_{1y}' = 0{,}30 \cdot \sin 60^\circ = 0{,}26\,\mathrm{m/s}$$
+$$v_{1y}' = 0{,}30 \cdot \sin 60^\circ \approx 0{,}26\,\mathrm{m/s}$$
 
-3. Smer $x$: $0{,}60 = 0{,}15 + v_{2x}'$, torej $v_{2x}' = 0{,}45\,\mathrm{m/s}$. Smer $y$: $0 = 0{,}26 + v_{2y}'$, torej $v_{2y}' = -0{,}26\,\mathrm{m/s}$.
+3. Smer $x$: $0{,}60 = 0{,}15 + v_{2x}'$, torej $v_{2x}' = 0{,}45\,\mathrm{m/s}$. Smer $y$: $0 = 0{,}26 + v_{2y}'$, torej $v_{2y}' \approx -0{,}26\,\mathrm{m/s}$.
 4. Velikost:
 
-$$v_2' = \sqrt{0{,}45^2 + 0{,}26^2} = 0{,}52\,\mathrm{m/s}$$
+$$v_2' = \sqrt{0{,}45^2 + 0{,}26^2} \approx 0{,}52\,\mathrm{m/s}$$
 
 Smer: $\tan\beta = \frac{0{,}26}{0{,}45} \approx 0{,}58$, torej $\beta \approx 30^\circ$ na drugo stran osi $x$.
-5. Energija: pred trkom je $v_1^2 = 0{,}36\,\mathrm{m^2/s^2}$, po njem $0{,}30^2 + 0{,}52^2 = 0{,}36\,\mathrm{m^2/s^2}$ (masa in polovica se krajšata). Kinetična energija se ohrani, trk je prožen.
+5. Energija: pred trkom je $v_1^2 = 0{,}36\,\mathrm{m^2/s^2}$, po njem $0{,}30^2 + 0{,}52^2 \approx 0{,}36\,\mathrm{m^2/s^2}$ (masa in polovica se krajšata). Kinetična energija se ohrani, trk je prožen.
 6. Odgovor: drugi kovanec zdrsi s hitrostjo $0{,}52\,\mathrm{m/s}$ pod kotom $30^\circ$ na drugo stran prvotne smeri. Poti oklepata $60^\circ + 30^\circ = 90^\circ$, kot pri poskusu na mizi.
 
 :::risba skica
@@ -260,13 +260,13 @@ $m_A v_A = (m_A + m_B)\,v'\cos\alpha$ in $m_B v_B = (m_A + m_B)\,v'\sin\alpha$
 **Rešitev:**
 
 1. Gibalna količina razbitine: $p' = 3000 \cdot 7 = 21000\,\mathrm{N\,s}$.
-2. Komponenti v $\mathrm{N\,s}$: proti vzhodu $21000 \cdot \cos 40^\circ = 16087$, proti severu $21000 \cdot \sin 40^\circ = 13499$. Pred trkom je imel komponento proti vzhodu le avto, proti severu le kombi.
+2. Komponenti v $\mathrm{N\,s}$: proti vzhodu $21000 \cdot \cos 40^\circ \approx 16087$, proti severu $21000 \cdot \sin 40^\circ \approx 13499$. Pred trkom je imel komponento proti vzhodu le avto, proti severu le kombi.
 3. Izračunaj hitrosti sam in ju pretvori v $\mathrm{km/h}$:
 
 :::premisli
 Kolikšni sta $v_A$ in $v_B$?
 ---
-$v_A = \frac{16087}{1200} = 13{,}4\,\mathrm{m/s}$, to je $48\,\mathrm{km/h}$. $v_B = \frac{13499}{1800} = 7{,}5\,\mathrm{m/s}$, to je $27\,\mathrm{km/h}$.
+$v_A = \frac{16087}{1200} \approx 13{,}4\,\mathrm{m/s}$, to je približno $48\,\mathrm{km/h}$. $v_B = \frac{13499}{1800} \approx 7{,}5\,\mathrm{m/s}$, to je približno $27\,\mathrm{km/h}$.
 :::
 
 ## Pogoste napake
@@ -355,14 +355,14 @@ napis: 0,6; 1,8 | D | pod
 + Ker se le tako hkrati ohranita gibalna količina in kinetična energija.
 - Ker se pri trku vedno ohrani hitrost.
 ~ Hitrost ni ohranjena količina. Ohranita se gibalna količina in (pri prožnem trku) kinetična energija.
-> Pri $m_1 = m_2$ in $v_2 = 0$ obe enačbi skupaj dasta $v_1' = 0$ in $v_2' = v_1$: kovanca si izmenjata hitrosti.
+> Pri $m_1 = m_2$, $v_2 = 0$ in $v_1' \ne v_1$ obe enačbi skupaj dasta $v_1' = 0$ in $v_2' = v_1$: kovanca si izmenjata hitrosti.
 
 ? Dve enaki kepici testa po $50\,\mathrm{g}$ drsita po naoljenem pekaču pravokotno druga na drugo, vsaka s hitrostjo $2{,}0\,\mathrm{m/s}$. Ob trku se sprimeta. Kolikšna je njuna skupna hitrost tik po trku (v m/s)?
 = 1,41 m/s | 0,03
 ~ 2 | Hitrosti si seštel kot števili in delil z 2. Pravokotni gibalni količini sestaviš s Pitagorovim izrekom.
 ~ 2,83 | To je velikost vsote hitrosti. Deliti moraš še z dvojno maso, ker se giblje $100\,\mathrm{g}$.
 ~ 0 | Kepici ne letita druga proti drugi, ampak pravokotno, zato se gibalni količini ne izničita.
-> Vsaka smer ima $0{,}05 \cdot 2 = 0{,}1\,\mathrm{kg\,m/s}$. Skupna gibalna količina je $\sqrt{0{,}1^2 + 0{,}1^2} = 0{,}141\,\mathrm{kg\,m/s}$, hitrost $\frac{0{,}141}{0{,}1} = 1{,}41\,\mathrm{m/s}$ pod $45^\circ$.
+> Vsaka smer ima $0{,}05 \cdot 2 = 0{,}1\,\mathrm{kg\,m/s}$. Skupna gibalna količina je $\sqrt{0{,}1^2 + 0{,}1^2} \approx 0{,}141\,\mathrm{kg\,m/s}$, hitrost $\frac{0{,}141}{0{,}1} = 1{,}41\,\mathrm{m/s}$ pod $45^\circ$.
 
 ? Drsnik z maso $0{,}20\,\mathrm{kg}$ s hitrostjo $0{,}90\,\mathrm{m/s}$ prožno zadene mirujoč drsnik. Po trku se prvi odbije nazaj s hitrostjo $0{,}30\,\mathrm{m/s}$. Kolikšna je masa drugega drsnika (v kg)?
 = 0,40 kg | 0,01

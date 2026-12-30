@@ -633,12 +633,12 @@ export function createCalculator(root, opts) {
     if ((o.kind === "y" || o.plot === "y") && it.tools?.tangent != null && o.deriv) {
       const x0 = it.tools.tangent;
       const y0 = toNum(o.fn(x0));
-      const k = toNum(o.deriv.fn(x0));
+      const k = toNum((o.deriv.at ?? o.deriv.fn)(x0)); // at: NaN, kjer odvoda ni (|x| pri 0, AUDIT-323)
       const n = y0 - k * x0;
-      if (Number.isFinite(k) && Number.isFinite(y0)) {
+      if (Number.isFinite(y0) && (Number.isFinite(k) || o.deriv.at)) {
         const num = (v) => fmt(Number(v.toPrecision(4))).replace("−", "-").replace(",", "{,}");
         const nTxt = Math.abs(n) < 1e-12 ? "" : n < 0 ? ` - ${num(-n)}` : ` + ${num(n)}`;
-        parts.push(`<div class="gc-val">${icon("trending-up")}<span>${t("gc.tangent")}: ${tex(`y = ${num(k)}x${nTxt}`)}</span></div>`);
+        parts.push(`<div class="gc-val">${icon("trending-up")}<span>${t("gc.tangent")}: ${Number.isFinite(k) ? tex(`y = ${num(k)}x${nTxt}`) : esc(t("sc.errNoDeriv"))}</span></div>`);
       }
     }
     // ploščina: »Uporabi v računu« vpiše ∫(f; a; b) v znanstveni kalkulator (le funkcija samo od x, brez drsnikov)
@@ -779,7 +779,7 @@ export function createCalculator(root, opts) {
       html += "<tr>";
       cols.forEach((c, j) => {
         const v = ref && j ? (yVals && Number.isFinite(yVals[i]) ? fmt(yVals[i], 6) : "") : c.values[i] ?? "";
-        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
+        html += `<td><input class="gc-cell" data-col="${j}" data-row="${i}" value="${esc(String(v).replace(".", comma() ? "," : "."))}" aria-label="${esc(t("gc.cell", { col: c.name, row: i + 1 }))}" inputmode="decimal" ${ref && j ? "readonly tabindex='-1'" : ""}></td>`;
       });
       html += "</tr>";
     }
@@ -853,7 +853,7 @@ export function createCalculator(root, opts) {
           // dodamo novo prazno vrstico
           const tb = list.querySelector(`.gc-row[data-id="${it.id}"] tbody`);
           const tr = document.createElement("tr");
-          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
+          tr.innerHTML = it.cols.map((c, jj) => `<td><input class="gc-cell" data-col="${jj}" data-row="${rows}" value="" aria-label="${esc(t("gc.cell", { col: c.name, row: rows + 1 }))}" inputmode="decimal" ${it.ref && jj ? "readonly tabindex='-1'" : ""}></td>`).join("");
           tb.append(tr);
         }
       }
@@ -1220,9 +1220,9 @@ export function createCalculator(root, opts) {
 
   // ---------- pojavna okna (meniji) ----------
 
-  let popAnchor = null;
+  let popAnchor = null; // meni prevzame fokus tipkovnice in ga ob zaprtju vrne gumbu ⋮ (AUDIT-301)
   function openPop(html, anchor, onClick, cls = "") {
-    pop.className = `gc-pop ${cls}`;
+    const fi = pop.hidden ? 0 : Math.max(0, [...pop.querySelectorAll("button, input, select")].indexOf(document.activeElement)); pop.className = `gc-pop ${cls}`; // prerisan meni: fokus ostane na istem mestu
     pop.innerHTML = html;
     pop.hidden = false;
     popAnchor = anchor;
@@ -1238,7 +1238,7 @@ export function createCalculator(root, opts) {
     pop.style.bottom = "";
     // če ne gre pod, odpremo nad gumbom
     requestAnimationFrame(() => {
-      const ph = pop.offsetHeight;
+      const ph = pop.offsetHeight; if (!pop.hidden && !pop.contains(document.activeElement)) (pop.querySelectorAll("button, input, select")[fi] ?? pop.querySelector("button, input, select"))?.focus({ preventScroll: true });
       if (below + ph > rr.height - 8 && r.top - rr.top - 6 - ph > 8) pop.style.top = `${r.top - rr.top - 6 - ph}px`;
       else if (below + ph > rr.height - 8) pop.style.top = `${Math.max(8, rr.height - 8 - ph)}px`;
     });
@@ -1247,7 +1247,7 @@ export function createCalculator(root, opts) {
     pop.oninput = null;
   }
   function closePop() {
-    pop.hidden = true;
+    if (pop.contains(document.activeElement)) popAnchor?.focus({ preventScroll: true }); pop.hidden = true;
     pop.innerHTML = "";
     popAnchor = null;
   }
@@ -1449,7 +1449,7 @@ export function createCalculator(root, opts) {
     const body = o.ast2 || o.body;
     const v = o.varName || "x";
     if (!body || [...freeVars(body)].some((w) => w !== v)) return null;
-    const m = /=(?!=)\s*(.*)$/s.exec(String(it.text || ""));
+    const m = /^[^{]*?(?<![<>!=])=(?!=)\s*(.*)$/s.exec(String(it.text || "")); // ne »<=« v {x <= 0: …} (AUDIT-344)
     const f = m ? m[1].trim() : String(it.text || "").trim();
     let ufn = false;
     walk(body, (n) => n.k === "ufn" && (ufn = true)); // klic funkcije grafa (f(x) + 1): kalkulator je ne pozna
@@ -1510,21 +1510,21 @@ export function createCalculator(root, opts) {
     openPop(`${head}<div class="gc-saved"><p class="muted">${esc(t("common.loading"))}</p></div>`, anchor, onClick, "gc-pop-wide");
     pop.querySelector("form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const s = state; // odziv zapišemo v ta graf, tudi če je medtem odprt »Nov graf« (AUDIT-351: prej ga je prepisal)
       const title = e.target.title.value.trim() || defaultTitle();
-      state.title = title;
+      s.title = title;
       // shranjen graf je učenčev: vrstice iz izračuna ali naloge (auto) ostanejo tudi ob odhodu
-      for (const it of state.items) delete it.auto;
+      for (const it of s.items) delete it.auto;
       try {
-        const body = { title, data: { ...state }, thumb: await thumb() };
+        const body = { title, data: { ...s }, thumb: await thumb() };
         // že shranjen graf posodobimo; če ga medtem ni več, ga shranimo znova
-        const put = state.savedId ? await opts.api(`/api/students/${sid}/graphs/${state.savedId}`, { method: "PUT", body }).catch(() => null) : null;
+        const put = s.savedId ? await opts.api(`/api/students/${sid}/graphs/${s.savedId}`, { method: "PUT", body }).catch(() => null) : null;
         if (!put) {
           const r = await opts.api(`/api/students/${sid}/graphs`, { method: "POST", body });
-          state.savedId = r.id;
+          s.savedId = r.id;
         }
-        scheduleSave();
         opts.toast?.(t("gc.saved"));
-        closePop();
+        if (s === state) scheduleSave(), closePop();
       } catch (err) {
         opts.toast?.(err.message);
       }

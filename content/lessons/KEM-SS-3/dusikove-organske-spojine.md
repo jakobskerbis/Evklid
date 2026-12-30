@@ -119,8 +119,8 @@ $\mathrm{(CH_3)_3N + HCl \rightarrow (CH_3)_3NH^+Cl^-}$; $n = \dfrac{m}{M}$; $V(
 
 **Rešitev:**
 
-1. Množina amina: $n = \dfrac{0{,}59\,\mathrm{g}}{59{,}11\,\mathrm{g/mol}} = 0{,}00998\,\mathrm{mol}$.
-2. Amin ima en dušik z enim neveznim parom, zato sprejme en proton. Razmerje je $1 : 1$: $n(\mathrm{HCl}) = 0{,}00998\,\mathrm{mol}$.
+1. Množina amina: $n = \dfrac{0{,}59\,\mathrm{g}}{59{,}11\,\mathrm{g/mol}} \approx 0{,}00998\,\mathrm{mol}$.
+2. Amin ima en dušik z enim neveznim parom, zato sprejme en proton. Razmerje je $1 : 1$: $n(\mathrm{HCl}) \approx 0{,}00998\,\mathrm{mol}$.
 3. $V(\mathrm{HCl}) = \dfrac{0{,}00998\,\mathrm{mol}}{0{,}100\,\mathrm{mol/L}} = 0{,}0998\,\mathrm{L}$.
 4. Odgovor: porabimo približno $99{,}8\,\mathrm{mL}$, torej okoli $100\,\mathrm{mL}$ kisline. Nastane trimetilamonijev klorid, ki ne diši.
 
@@ -138,13 +138,13 @@ $w(\mathrm{N}) = \dfrac{2 \cdot M(\mathrm{N})}{M(\text{sečnina})}$, nato $m(\te
 **Rešitev:**
 
 1. V molekuli sečnine sta dva dušika: $2 \cdot 14{,}01 = 28{,}02$.
-2. $w(\mathrm{N}) = \dfrac{28{,}02}{60{,}06} = 0{,}4665$, torej skoraj polovica mase je dušik.
+2. $w(\mathrm{N}) = \dfrac{28{,}02}{60{,}06} \approx 0{,}4665$, torej skoraj polovica mase je dušik.
 3. Izračunaj maso sečnine sam, nato preveri:
 
 :::premisli
 Koliko je $m(\text{sečnina}) = \dfrac{23\,\mathrm{kg}}{0{,}4665}$?
 ---
-$m(\text{sečnina}) = 49{,}3\,\mathrm{kg}$. Potrebuje približno $49\,\mathrm{kg}$ sečnine na hektar. V tleh jo bakterije razgradijo v amoniak in ogljikov dioksid.
+$m(\text{sečnina}) \approx 49{,}3\,\mathrm{kg}$. Potrebuje približno $49\,\mathrm{kg}$ sečnine na hektar. V tleh jo bakterije razgradijo v amoniak in ogljikov dioksid.
 :::
 
 ## Pogoste napake
@@ -203,7 +203,7 @@ V simulaciji spodaj »Dušikove organske spojine« uvrsti spojine v skupine. Pri
 + približno $100\,\mathrm{mL}$
 - $50\,\mathrm{mL}$
 ~ To bi veljalo, če bi en $\mathrm{HCl}$ nevtraliziral dve molekuli amina. Razmerje je $1 : 1$.
-> $n = \dfrac{0{,}62\,\mathrm{g}}{31{,}06\,\mathrm{g/mol}} = 0{,}01996\,\mathrm{mol}$, nato $V = \dfrac{0{,}01996\,\mathrm{mol}}{0{,}200\,\mathrm{mol/L}} = 0{,}0998\,\mathrm{L}$, torej približno $100\,\mathrm{mL}$.
+> $n = \dfrac{0{,}62\,\mathrm{g}}{31{,}06\,\mathrm{g/mol}} \approx 0{,}01996\,\mathrm{mol}$, nato $V = \dfrac{0{,}01996\,\mathrm{mol}}{0{,}200\,\mathrm{mol/L}} = 0{,}0998\,\mathrm{L}$, torej približno $100\,\mathrm{mL}$.
 
 ? Sošolka je zapisala: »$\mathrm{CH_3CH(NH_2)CH_3}$ je sekundarni amin, ker je skupina $\mathrm{-NH_2}$ vezana na sekundarni ogljikov atom.« Kje je napaka?
 - Napake ni, rešitev je pravilna.
@@ -239,7 +239,7 @@ V simulaciji spodaj »Dušikove organske spojine« uvrsti spojine v skupine. Pri
 = 18,7 % | 0,1
 ~ 14,0 | To je relativna atomska masa dušika. Deliti jo moraš z molsko maso glicina.
 ~ 23,7 | V glicinu sta dva atoma kisika, ne en. Preštej vse atome: $\mathrm{C_2H_5NO_2}$.
-> $\mathrm{C_2H_5NO_2}$: $M = 2 \cdot 12 + 5 \cdot 1 + 14 + 2 \cdot 16 = 75\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{14}{75} = 0{,}187 = 18{,}7\,\%$.
+> $\mathrm{C_2H_5NO_2}$: $M = 2 \cdot 12 + 5 \cdot 1 + 14 + 2 \cdot 16 = 75\,\mathrm{g/mol}$, $w(\mathrm{N}) = \dfrac{14}{75} \approx 0{,}187 = 18{,}7\,\%$.
 
 ? Koliko gramov etanamina $\mathrm{CH_3CH_2NH_2}$ ($M = 45\,\mathrm{g/mol}$) nevtralizira $50\,\mathrm{mL}$ klorovodikove kisline s koncentracijo $0{,}20\,\mathrm{mol/L}$? Amin in kislina reagirata v razmerju $1 : 1$.
 = 0,45 g | 0,01

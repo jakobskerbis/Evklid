@@ -23,14 +23,15 @@ const ODGOVOR = "(-3+sqrt(29))/10";
 function setup(odziv) {
   const ss = new Map();
   const fb = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [], scrollIntoView() {}, replaceChildren(el) { this.innerHTML = el.besedilo; } };
-  const klici = { api: 0, nextPractice: 0 };
+  const klici = { api: 0, nextPractice: 0, telesa: [] };
   const sendBtns = [{ disabled: false }];
   const stubs = {
     sessionStorage: { getItem: (k) => (ss.has(k) ? ss.get(k) : null), setItem: (k, v) => ss.set(k, String(v)), removeItem: (k) => ss.delete(k) },
     state: { student: { id: 7 }, topic: { id: "t" } },
     $: (s) => (s === "#feedback" ? fb : null),
-    api: async () => {
+    api: async (_, o) => {
       klici.api++;
+      klici.telesa.push(o.body);
       return odziv();
     },
     t: (k) => k,
@@ -125,4 +126,15 @@ test("AUDIT-197: naloge ni več, prehod na naslednjo nalogo ostane", async () =>
   await h.submit(ODGOVOR);
   assert.equal(h.klici.nextPractice, 1);
   assert.equal(h.finished(), true);
+});
+
+test("AUDIT-304: ponovljena oddaja po izgubljenem odzivu nosi isto številko poskusa, naslednji odgovor novo", async () => {
+  const odzivi = [null, { correct: false, attempts: 1, attemptsLeft: 2 }, { correct: false, attempts: 2, attemptsLeft: 1 }];
+  const h = setup(() => {
+    const r = odzivi.shift();
+    if (!r) throw napaka(0, "Failed to fetch");
+    return r;
+  });
+  for (const v of ["5", "5", "5"]) await h.submit(v); // izgubljen odziv, »Preveri« znova, nato zavestno isti odgovor
+  assert.deepEqual(h.klici.telesa, [{ answer: "5", attempt: 1 }, { answer: "5", attempt: 1 }, { answer: "5", attempt: 2 }]);
 });

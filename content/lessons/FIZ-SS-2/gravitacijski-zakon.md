@@ -73,7 +73,7 @@ točka: d; 9.81/d^2 | {9.81/(d*d):.2} | nad desno | oranžna
 podnapis: Pri r = {d}-kratniku Zemljinega polmera je g = {9.81/(d*d):.2} m/s²: vrednost s površja, deljena s številom {d*d}.
 :::
 
-Napoved preveri na grafu. V aplikaciji premikaj drsnik od $1$ do $6$. Opazi: pri $r = 2\,R_Z$ je $g = 2{,}45\,\mathrm{m/s^2}$, četrtina vrednosti na tleh, pri $3\,R_Z$ pa le še devetina, $1{,}09\,\mathrm{m/s^2}$. Krivulja se hitro položi, a nikoli ne pade na nič.
+Napoved preveri na grafu. V aplikaciji premikaj drsnik od $1$ do $6$. Opazi: pri $r = 2\,R_Z$ je $g \approx 2{,}45\,\mathrm{m/s^2}$, četrtina vrednosti na tleh, pri $3\,R_Z$ pa le še devetina, približno $1{,}09\,\mathrm{m/s^2}$. Krivulja se hitro položi, a nikoli ne pade na nič.
 
 :::premisli
 Jabolko vleče Zemljo z enako veliko silo kot Zemlja jabolko. Zakaj potem jabolko pade na Zemljo in ne Zemlja na jabolko?
@@ -133,7 +133,7 @@ točka: s; sqrt(398.6/s) | {sqrt(398.6/s):.2} | nad desno | oranžna
 podnapis: Pri r = {s} tisoč km je v = {sqrt(398.6/s):.2} km/s, en obhod traja {2*pi*s/sqrt(398.6/s)/3.6:.1} h.
 :::
 
-Oznaka GEO na grafu pomeni geostacionarni tir (primer 3). V aplikaciji premikaj drsnik od ISS proti GEO. Opazi dvoje: hitrost pada, obhodni čas pa raste mnogo hitreje, od približno $1{,}5\,\mathrm{h}$ do $24\,\mathrm{h}$. Polmer se poveča približno $6$-krat, obhodni čas pa $16$-krat, ker $t_0$ raste z $r^{3/2}$.
+Oznaka GEO na grafu pomeni geostacionarni tir (primer 3). V aplikaciji premikaj drsnik od ISS proti GEO. Opazi dvoje: hitrost pada, obhodni čas pa raste mnogo hitreje, od približno $1{,}5\,\mathrm{h}$ do $24\,\mathrm{h}$. Polmer se poveča približno $6$-krat, obhodni čas pa približno $16$-krat, ker $t_0$ raste z $r^{3/2}$.
 
 V simulaciji spodaj (»Gravitacijski zakon in orbite«) nastavi začetno hitrost na $1{,}00$-kratnik krožne: tir je krožnica. Nato jo zmanjšaj na $0{,}80$. Tir postane elipsa, planet pa je blizu zvezde hitrejši kot daleč od nje. To je isti pojav, ki ga je Kepler pri Zemlji zapisal kot polton. Zemljin tir je skoraj krožnica, zato je pri njej razlika le $16 : 15$.
 

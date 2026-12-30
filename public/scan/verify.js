@@ -8,6 +8,7 @@ import { prep, splitSystem, satisfies, equalNumerically, bigLiteral, kombinatori
 import { tryPoly, withLimit, surdOf, polyEquationProof, polyGcd, inequalityCheck, qFromFloat, evalCs, constQ, P, Q } from "./algebra.js";
 import { statusOf } from "./status.js";
 import { tocnoVPlavajoci, tocnoResi, imenovalecTocnoNic, mesaneVelikosti, negotovoBlizu, negotovaPotenca, stopinjeNeznanke } from "./natancnost.js";
+import { podizrazi, nedefiniranVmes, kriticneTocke, odprtRob, kriticnoBlizu } from "./definiranost.js";
 
 const fin = Number.isFinite;
 
@@ -246,7 +247,7 @@ function locena(g, a, b) {
   return a !== b && !fin(g((a + b) / 2));
 }
 
-function scanRoots(eqText, v, meja = 50) {
+function scanRoots(eqText, v, meja = 50, okoli = []) {
   let ast;
   try {
     ast = parse(prep(eqText));
@@ -257,6 +258,7 @@ function scanRoots(eqText, v, meja = 50) {
   const L = compile(ast.terms[0]);
   const R = compile(ast.terms[1]);
   const g = (x) => L({ [v]: x }) - R({ [v]: x });
+  const fs = podizrazi(ast);
   const tol = (x) => 1e-9 * Math.max(1, Math.abs(L({ [v]: x })), Math.abs(R({ [v]: x })));
   const xs = [];
   // gosta mreža s korakom 1/40 (pri širšem oknu periodičnih družin največ 80 000 točk)
@@ -266,14 +268,31 @@ function scanRoots(eqText, v, meja = 50) {
     const x = meja * Math.pow(1e6 / meja, i / 400);
     xs.push(x, -x);
   }
+  // Okolica navedenih rešitev (ponovni pregled ChatGPT 24. 12.): 1/(x − 0,123)² = 10⁶ ima ničli 0,122 in 0,124 v istem
+  // koraku mreže kot pol, zato je iskanje obe zgrešilo in »0,122« sam je dobil »Numerično«.
+  for (const x of new Set(okoli)) if (fin(x)) for (let k = 1; k <= 15; k++) for (const m of [1, 2, 5]) xs.push(x - m * 10 ** -k * Math.max(1, Math.abs(x)), x + m * 10 ** -k * Math.max(1, Math.abs(x)));
   // Pol točno na mreži (1/(x − 1) = 1000 pri x = 1): ničla 1,001 leži v istem koraku kot pol in bi ostala skrita.
   // Okoli vsake osamljene nedefinirane točke mreže (ne na robu območja, npr. √(x − 60)) dodamo točke na razdaljah 10⁻² … 10⁻¹⁵
   // (1/x² = 10²⁰ ima ničli ±10⁻¹⁰ tik ob polu 0; MAT-04).
-  xs.sort((a, b) => a - b);
+  // brez podvojenih točk: par z isto x bi iskanje minimuma bralo kot minimum (dvojna rešitev, navedena dvakrat; pregled 3)
+  const urejeno = () => {
+    xs.sort((a, b) => a - b);
+    for (let i = xs.length - 1; i > 0; i--) if (xs[i] === xs[i - 1]) xs.splice(i, 1);
+  };
+  urejeno();
   const fx = xs.map((t) => fin(g(t)));
-  const poli = xs.filter((t, i) => !fx[i] && fx[i - 1] !== false && fx[i + 1] !== false);
+  // Pol je lahko tudi več sosednjih nedefiniranih točk mreže tik skupaj (okolica navedene rešitve 0,49 doda 0,49 + 0,01 = 0,5
+  // ob točki mreže 0,5): štejemo jih kot en pol, sicer ničla 0,51 med polom in naslednjo točko ostane skrita
+  const poli = [];
+  for (let i = 0; i < xs.length; i++) {
+    if (fx[i]) continue;
+    let j = i;
+    while (j + 1 < xs.length && !fx[j + 1] && xs[j + 1] - xs[i] <= 1e-9 * Math.max(1, Math.abs(xs[i]))) j++;
+    if (fx[i - 1] !== false && fx[j + 1] !== false) poli.push((xs[i] + xs[j]) / 2);
+    i = j;
+  }
   for (const x of poli) for (let k = 2; k <= 15; k++) xs.push(x - 10 ** -k * Math.max(1, Math.abs(x)), x + 10 ** -k * Math.max(1, Math.abs(x)));
-  xs.sort((a, b) => a - b);
+  urejeno();
   const ys = xs.map(g);
   const roots = [];
   // Odpravljiva vrzel ((x² − 1)/(x + 1) = −2 pri x = −1): iskanje najde »ničlo« tik ob točki, kjer enačba ni
@@ -286,6 +305,8 @@ function scanRoots(eqText, v, meja = 50) {
     });
   const add = (r, rob = false) => {
     if (hole(r)) return;
+    // podizraz tam ni definiran (exp(ln(x)) = 0 pri 0: exp(−∞) = 0 v plavajoči vejici) ali je prekoračil obseg: ni rešitev
+    if (nedefiniranVmes(fs, v, r)) return;
     // ničli na nasprotnih straneh pola (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰) sta dve, čeprav sta zelo blizu (MAT-04)
     if (fin(g(r)) && (Math.abs(g(r)) <= tol(r) || rob) && !roots.some((q) => Math.abs(q - r) < 1e-6 * Math.max(1, Math.abs(r)) && !locena(g, q, r))) roots.push(r);
   };
@@ -300,7 +321,8 @@ function scanRoots(eqText, v, meja = 50) {
         if (fin(g(m)) === fin(py)) lo = m;
         else hi = m;
       }
-      add(fin(py) ? lo : hi);
+      // rob, ki ni v območju (exp(ln(x)) = 0 pri 0), ni rešitev
+      if (!odprtRob(ast, v, fin(py) ? lo : hi)) add(fin(py) ? lo : hi);
       continue;
     }
     if (!fin(py) || !fin(y)) continue;
@@ -325,7 +347,17 @@ function scanRoots(eqText, v, meja = 50) {
         const sum = 1e-12 * Math.max(1, Math.abs(L({ [v]: lo })), Math.abs(R({ [v]: lo })));
         return fin(sl) && fin(sr) && Math.abs(g(hi) - g(lo)) <= 10 * Math.max(Math.abs(sl), Math.abs(sr)) * w + sum;
       };
-      add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && gladka());
+      // Strma, a zvezna ničla (∛(x − 0,6)·(x − 3,4) = 0: naklon je v ničli neskončen, zato gladka() ne velja): |L − D| se ob
+      // približevanju manjša (skok floor(x) ostane enako velik, pri polu raste); pregled 3
+      const strma = () => {
+        const m = (lo + hi) / 2;
+        const s = Math.max(1, Math.abs(m));
+        return [-1, 1].every((z) => {
+          const [a, b] = [g(m + z * 1e-6 * s), g(m + z * 1e-12 * s)];
+          return fin(a) && fin(b) && Math.abs(b) <= 0.1 * Math.abs(a);
+        }) && g(m - 1e-12 * s) * g(m + 1e-12 * s) < 0 && !kriticnoBlizu(ast, v, m);
+      };
+      add((lo + hi) / 2, hi - lo <= 8 * Number.EPSILON * Math.max(1, Math.abs(lo)) && majhna(lo) && majhna(hi) && (gladka() || strma()));
     } else if (i + 1 < xs.length && fin(ys[i + 1]) && Math.abs(y) <= Math.abs(py) && Math.abs(y) <= Math.abs(ys[i + 1]) && y * ys[i + 1] > 0) {
       let a = px;
       let b = xs[i + 1];
@@ -795,8 +827,13 @@ function check(problemText, ai) {
         return values(raw).map(() => raw);
       });
       const tocne = []; // rešitve, ki držijo le po točnem izračunu (plavajoča vejica jih ne vidi)
+      const fs = podizrazi(ast);
       for (let i = 0; i < sols.length; i++) {
-        if (satisfies(problemText, { [v]: sols[i] }) === true) continue;
+        if (satisfies(problemText, { [v]: sols[i] }) === true) {
+          // exp(ln(x)) = 0 z »0«: plavajoča vejica da exp(−∞) = 0, ln 0 pa ne obstaja; brez sodbe (ponovni pregled 24. 12.)
+          if (nedefiniranVmes(fs, v, sols[i])) return { verified: false, reason: "unknown", negotovo: true };
+          continue;
+        }
         if (tolOf(i) > 1e-12 && rootNear(ast, v, sols[i], tolOf(i))) continue;
         // točen racionalen izračun strani (SEM-132: 1/(x − 1) = 10¹² z 1 + 10⁻¹²): dokaz, kjer plavajoča vejica odpove
         if (surovi.length === sols.length && tocnoResi(ast, v, surovi[i]) === true) {
@@ -811,8 +848,13 @@ function check(problemText, ai) {
         // točki, med katerima je pol (1 ± 10⁻¹⁰ pri 1/(x − 1)² = 10²⁰; MAT-04)
         const polMed = (s, r) => razlika !== null && locena(razlika, s, r);
         const ista = (s, r, i) => Math.abs(s - r) < Math.max(1e-5 * Math.max(1, Math.abs(r)), tolOf(i) * 1.0001) && !(s * r < 0 && Math.min(Math.abs(s), Math.abs(r)) > 1e-200) && !polMed(s, r);
-        const missing = scanRoots(problemText, v).filter((r) => !sols.some((s, i) => ista(s, r, i)));
+        const najdene = scanRoots(problemText, v, 50, sols);
+        const missing = najdene.filter((r) => !sols.some((s, i) => ista(s, r, i)));
         if (missing.length) return { verified: false, reason: "missing", missing };
+        // Iskanje ni našlo niti navedene rešitve, ki drži: tam ničel ne loči, zato popolnosti ne vidimo (brez sodbe).
+        // Izjema je rešitev na robu območja (x·√(0,9 − 0,3x) = 0 pri 3): ob robu je L − D strm in iskanje je ne doseže.
+        const naRobu = (s) => razlika !== null && [-1, 1].some((m) => !fin(razlika(s + m * 1e-9 * Math.max(1, Math.abs(s)))));
+        if (sols.some((s, i) => !tocne.includes(i) && !naRobu(s) && !najdene.some((r) => ista(s, r, i)))) return { verified: false, reason: "unknown", negotovo: true };
       }
       // Rešitev, ki drži le po točnem izračunu, leži tam, kjer plavajoča vejica ne loči ničel (1/(x − 100)² = 10¹⁶ le s
       // 100 + 10⁻⁸: druga ničla 100 − 10⁻⁸ je iskanju skrita). Popolnosti ne vidimo: brez sodbe, ne »Preverjeno«.
@@ -854,7 +896,7 @@ function check(problemText, ai) {
       return { verified: equalNumerically(a, b), reason: "wrong" };
     }
     if (kind === "derivative") {
-      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|f\(x\)\s*=)\s*/, "");
+      const izraz = String(problemText).replace(/^\s*(d\/d[a-z]|\\[dt]?frac\s*\{\s*d\s*\}\s*\{\s*d\s*[a-z]\s*\}|f\(x\)\s*=)\s*/, "");
       const f = fnOf(izraz);
       const g = fnOf(ai.value);
       if (!f || !g) return { verified: false, reason: "parse" };
@@ -885,9 +927,16 @@ function check(problemText, ai) {
       if (m.a !== undefined) {
         const a = values(m.a)[0];
         const b = values(m.b)[0];
+        // neskončna meja (»oo« da undefined): številski integral je ne zna, prej je vrnil 0 in potrdil ∫ = 0 (pregled 2)
+        if (!fin(a) || !fin(b)) return { verified: false, reason: "unknown" };
         const exact = integrate((t) => f(env(t)), a, b);
         const val = g({});
-        return { verified: fin(exact) && fin(val) && Math.abs(exact - val) < 1e-6 * Math.max(1, Math.abs(exact)), reason: "wrong" };
+        if (fin(exact) && fin(val) && Math.abs(exact - val) < 1e-6 * Math.max(1, Math.abs(exact))) return { verified: true };
+        // Pol znotraj [a, b] ali odgovor ∞: številsko ne ločimo divergentnega od konvergentnega
+        // (∫₋₁¹ 1/x² = ∞ je dobil »Napačno«; AUDIT-287): brez sodbe. Strma, a končna funkcija (e^(20x)) in
+        // singularnost v krajišču s končno primitivno funkcijo (1/√x na [0, 1]) ostaneta pri sodbi.
+        const sing = !fin(exact) || !fin(val) || polNaIntervalu((t) => f(env(t)), a, b);
+        return { verified: false, reason: sing ? "unknown" : "wrong" };
       }
       return { verified: compareFns((t) => f(env(t)), (t) => odvodV((u) => g(env(u)), t)), reason: "wrong" };
     }
@@ -895,6 +944,41 @@ function check(problemText, ai) {
     return { verified: false, reason: "error" };
   }
   return { verified: false, reason: "kind" };
+}
+
+// Ali ima f pol ali nedefinirano točko ZNOTRAJ (a, b) (AUDIT-287; a, b končna). Pol je vzorec, ki ni končen, ali
+// največja vrednost, ki ob približevanju notranji točki raste brez meje (e^(20x) ima največjo vrednost v krajišču in ne
+// raste, 1/(x − 0,5)² raste). Singularnost v samem krajišču ni pol na intervalu.
+function polNaIntervalu(f, a, b) {
+  if (!(b > a)) return false;
+  const [ta, tb, g] = [a, b, f];
+  const N = 2000;
+  const rob = 1e-9 * Math.max(1, Math.abs(ta), Math.abs(tb));
+  const naj = (lo, hi, n) => {
+    let m = -1, kje = lo;
+    for (let i = 0; i <= n; i++) {
+      const t = lo + ((hi - lo) * i) / n;
+      if (t - ta <= rob || tb - t <= rob) continue; // krajišče ni notranja točka
+      const y = Math.abs(g(t));
+      if (!fin(y)) return { nekoncno: true, kje: t };
+      if (y > m) [m, kje] = [y, t];
+    }
+    return { m, kje };
+  };
+  let r = naj(ta, tb, N);
+  if (r.nekoncno) return true;
+  const zacetek = r.m;
+  let h = (tb - ta) / N;
+  for (let k = 0; k < 12 && h > 1e-13 * Math.max(1, Math.abs(r.kje)); k++) {
+    const z = naj(Math.max(ta, r.kje - h), Math.min(tb, r.kje + h), 200);
+    if (z.nekoncno) return true;
+    if (z.m < 0) break;
+    r = z;
+    h /= 100;
+  }
+  // rast za več kot 1000-krat ob notranji točki (ne ob krajišču)
+  const obRobu = r.kje - ta < 1e-6 * (tb - ta) || tb - r.kje < 1e-6 * (tb - ta);
+  return !obRobu && r.m > 1e3 * Math.max(zacetek, 1e-300);
 }
 
 // Ali ima L − D ničlo na [x − tol, x + tol] (sprememba predznaka ali vrednost ≈ 0 v kateri od točk mreže)
@@ -954,20 +1038,31 @@ function checkInequality(problemText, ai, v) {
   const inSet = (x) =>
     ivs.some((iv) => (iv.point ? x === iv.point.x : (iv.lo == null || x > iv.lo.x || (iv.loClosed && x === iv.lo.x)) && (iv.hi == null || x < iv.hi.x || (iv.hiClosed && x === iv.hi.x))));
   const fs = ast.terms.map((t) => compile(t));
+  // podizrazi v krajišču (AUDIT-328): exp(ln(0)) = 0 in (1/0)^(−1) = 0 sta v plavajoči vejici končna, a zapis v točki ni
+  // definiran. Le v krajiščih in le za osamljeno točko: e^x pri x > 709 je prekoračitev, ne točka zunaj območja (pregled).
+  const pod = podizrazi(ast);
+  const zunajVKrajiscu = (x) => {
+    const h = 1e-9 * Math.max(1, Math.abs(x));
+    // vsak podizraz posebej: prekoračitev (nekončno tudi v x ± h) ne pomeni točke zunaj območja (pregled 3)
+    return pod.some((f) => nedefiniranVmes([f], v, x) && !(nedefiniranVmes([f], v, x - h) && nedefiniranVmes([f], v, x + h)));
+  };
   // resničnost v x: true / false / null (skoraj enako, a ne v krajišču: ne odločamo); undefined = zunaj območja
   const truthAt = (x, atEnd) => {
     const vals = fs.map((f) => f({ [v]: x }));
     if (vals.some((y) => !Number.isFinite(y))) return undefined;
+    if (atEnd && zunajVKrajiscu(x)) return undefined;
     let truth = true;
     for (let i = 0; i < ast.ops.length; i++) {
       const [a, b] = [vals[i], vals[i + 1]];
       const tol = 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
       const op = ast.ops[i];
+      const ni = op === "!=" || op === "≠";
       if (Math.abs(a - b) <= tol) {
         if (!atEnd) return null;
-        if (op === "<" || op === ">") truth = false; // v krajišču, kjer sta strani enaki, odloči strogost znaka
+        if (op === "<" || op === ">" || ni) truth = false; // v krajišču, kjer sta strani enaki, odloči strogost znaka
         continue;
       }
+      if (ni) continue; // »≠« (AUDIT-288): različni strani neenačbo izpolnita
       if ((op === "<" || op === "<=") !== a < b) truth = false;
     }
     return truth;
@@ -1019,9 +1114,15 @@ function checkInequality(problemText, ai, v) {
     tested++;
     if (truth !== inSet(x)) return { verified: false, reason: "wrong" };
   }
+  // »≠« izloči posamezne točke (ničle, pole), ki jih mreža ne zadene: vzorčenje najde le napako, potrditi ne more
+  if (ast.ops.some((op) => op === "!=" || op === "≠")) return { verified: false, reason: "parse" };
+  // Pol ali ln 0 znotraj navedene množice, ki ga mreža ne zadene (1/(x − 1)² > 0 z »R«; ponovni pregled 24. 12.): točka
+  // ni v območju, vzorčenje tega ne vidi. Brez sodbe; krajišče (»R\{1}«) je že preverjeno zgoraj.
+  if (kriticneTocke(ast, v, xs.slice().sort((a, b) => a - b)).some((z) => inSet(z) && !ends.some((e) => Math.abs(z - e.x) <= 1e-6 * Math.max(1, Math.abs(e.x))))) return { verified: false, reason: "unknown" };
   return tested ? { verified: true, evidence: { holds: true, how: "numeric", complete: "numeric" } } : { verified: false, reason: "parse" };
 }
-const relSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : s === 0);
+// »≠« (AUDIT-288): prej je padel v privzeto s === 0 in sodil ravno obratno
+const relSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : op === "!=" || op === "≠" ? s !== 0 && s === s : s === 0);
 function qFromFloatSafe(x) {
   try {
     return qFromFloat(x);

@@ -86,6 +86,18 @@ test("pravilen odgovor z namigom napake ne odpravi; rešena naloga ne pokaže pr
   assert.equal(mojeNapake(p, s.id, { now: NOW }).napake[0].napak, 2);
 });
 
+test("AUDIT-304: nova napaka iste teme ne skrije starejše, ki je že na vrsti; prikaže se najnovejša naloga", () => {
+  const { p, s, add } = setup();
+  add(A, 2, false, 3);
+  const nova = add(A, 1, false, 0);
+  const r = mojeNapake(p, s.id, { now: NOW });
+  assert.equal(r.naVrsti, 1);
+  assert.deepEqual([r.napake[0].naVrsti, r.napake[0].napak, r.napake[0].taskId], [true, 2, nova]);
+  // Starejša odpravljena: šteje spet le nova.
+  add(A, 2, true, 1);
+  assert.equal(mojeNapake(p, s.id, { now: NOW }).naVrsti, 0);
+});
+
 test("pot /moje-napake: brez stikala 404; s stikalom samo za svojega učenca", async () => {
   const store = openDb(":memory:");
   const app = createApp(store, { streamFn: async () => ({ content: [], text: "", stopReason: "end_turn" }) });

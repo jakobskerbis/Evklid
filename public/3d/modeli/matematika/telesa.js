@@ -1353,7 +1353,7 @@ export function zgradi(THREE, ctx) {
     // baza ravnine
     const e1 = new Vector3(), e2 = new Vector3();
     e1.copy(Math.abs(nP.y) < 0.99 ? Y : V(1, 0, 0)).cross(nP).normalize(); e2.crossVectors(nP, e1);
-    let pts = [], ime = "", plos = 0;
+    let pts = [], ime = "", plos = 0, odrezano = false;
     if (!T.plasc && !T.krogla) {
       const robs = []; for (const F of T.F) for (let i = 0; i < F.p.length; i++) robs.push([F.p[i], F.p[(i + 1) % F.p.length]]);
       for (const [a, b] of robs) {
@@ -1382,6 +1382,7 @@ export function zgradi(THREE, ctx) {
         if (rb <= 0) continue;
         const q = d - nP.y * yb, m = Math.hypot(nP.x, nP.z);
         if (m < 1e-9 || Math.abs(q) / m > rb) continue;
+        if (Math.abs(q) / m < rb * (1 - 1e-9)) odrezano = true; // osnovno ploskev res preseka; dotik v eni točki (valj v = 2r, 45°) ne reže
         const fx = (nP.x * q) / (m * m), fz = (nP.z * q) / (m * m), h = Math.sqrt(Math.max(0, rb * rb - (q * q) / (m * m)));
         pts.push(V(fx - (nP.z / m) * h, yb, fz + (nP.x / m) * h), V(fx + (nP.z / m) * h, yb, fz - (nP.x / m) * h));
       }
@@ -1397,8 +1398,7 @@ export function zgradi(THREE, ctx) {
     if (!plos) plos = Math.abs(A2) / 2;
     if (!T.plasc && !T.krogla) ime = imeMnogokotnika(pts, e1, e2);
     else if (T.plasc) {
-      const pl = T.plasc, al = S.nagib, ymin = Math.min(...pts.map((p) => p.y)), ymax = Math.max(...pts.map((p) => p.y));
-      const naDnu = ymin < 1e-6, naVrhu = ymax > pl.v - 1e-6 && pl.r2 > 0;
+      const pl = T.plasc, al = S.nagib;
       const gama = pl.tip === "valj" ? 90 : (Math.atan2(pl.Hv, pl.r1) * 180) / Math.PI;
       if (al === 0) { ime = "krog"; const rr = pl.r1 + (pl.r2 - pl.r1) * (pP.y / pl.v); plos = Math.PI * rr * rr; }
       else if (al === 90) ime = pl.tip === "valj" ? "pravokotnik (osni presek)" : pl.tip === "stozec" ? "enakokraki trikotnik (osni presek)" : "enakokraki trapez (osni presek)";
@@ -1407,7 +1407,7 @@ export function zgradi(THREE, ctx) {
         ime = (pl.tip === "stozec" ? "odsek parabole" : "lik, omejen z lokom parabole") + prib;
       }
       else if (al > gama) ime = pl.tip === "stozec" ? "odsek hiperbole" : "lik, omejen z lokom hiperbole";
-      else if (naDnu || naVrhu) ime = "del elipse";
+      else if (odrezano) ime = "del elipse";
       else {
         ime = "elipsa";
         if (pl.tip === "valj") plos = (Math.PI * pl.r1 * pl.r1) / Math.cos((al * Math.PI) / 180);

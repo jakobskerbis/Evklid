@@ -60,7 +60,7 @@ Severni konec igle kaže proti severu. K sebi pa ga potegne le raznoimenski, tor
 | jug | $180^\circ$ |
 | zahod | $270^\circ$ |
 
-Na zemljevidu meriš azimut $\alpha_\mathrm{z}$ od geografskega severa. Kompas meri azimut $\alpha_\mathrm{k}$ od smeri igle. Igla je zasukana za $\delta$ proti vzhodu, torej v smeri urinega kazalca. Zato je kot od igle do cilja za $\delta$ manjši:
+Na zemljevidu meriš azimut $\alpha_\mathrm{z}$ od geografskega severa. Kompas meri azimut $\alpha_\mathrm{k}$ od smeri igle. Igla je zasukana za $\delta$ proti vzhodu, torej v smeri urinega kazalca. Zato je kot od igle do cilja za $\delta$ manjši (če je razlika negativna, prištej $360^\circ$):
 
 $$\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$$
 
@@ -163,7 +163,7 @@ $\alpha_\mathrm{z} = 200^\circ + 5^\circ = 205^\circ$. Na zemljevidu je smer od 
 - Okoli magneta je magnetno polje; prikažemo ga s silnicami, ki zunaj magneta kažejo od severnega proti južnemu polu. Gostejše silnice pomenijo močnejše polje.
 - Igla kompasa je majhen magnet, ki se postavi vzdolž silnic.
 - Zemlja je velik magnet; blizu geografskega severnega pola je njen južni magnetni pol.
-- Magnetni odklon $\delta$ je kot med smerjo igle in geografskim severom (v Sloveniji okoli $5^\circ$ proti vzhodu): $\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$.
+- Magnetni odklon $\delta$ je kot med smerjo igle in geografskim severom (v Sloveniji okoli $5^\circ$ proti vzhodu): $\alpha_\mathrm{k} = \alpha_\mathrm{z} - \delta$ (če je razlika negativna, prištej $360^\circ$).
 
 ## Drugače: Z analogijo
 

@@ -141,7 +141,21 @@ export function normalizeLesson(l, settings) {
   out.subject = subject || auto.subject || (course ? UNI_PATHS[course].subject : null) || null;
   out.course = course || auto.course || null;
   if (l.key) out.key = cleanText(String(l.key), 120);
+  // Ura iz koledarja, ki ni vsak teden ali ima konec (RRULE; AUDIT-304): prvi dan, zadnji dan in »vsakih every tednov«.
+  // Brez teh polj ura velja vsak teden (ročni vnos, fotografija, starejši vnosi).
+  const from = cleanDate(l.from), until = cleanDate(l.until), every = Number(l.every);
+  if (from) out.from = from;
+  if (until) out.until = until;
+  if (from && Number.isInteger(every) && every > 1 && every <= 52) out.every = every;
   return out;
+}
+
+const plusDni = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+const ponedeljek = (date) => plusDni(date, 1 - weekdayOf(date));
+/** Ali je ura na dan date (LLLL-MM-DD, njen dan v tednu) res na urniku. */
+export function uraVelja(l, date) {
+  if ((l.from && date < l.from) || (l.until && date > l.until)) return false;
+  return !(l.every > 1 && l.from) || (daysBetween(ponedeljek(l.from), ponedeljek(date)) / 7) % l.every === 0;
 }
 
 export function normalizeEvent(e, settings) {
@@ -155,7 +169,7 @@ export function normalizeEvent(e, settings) {
   const name = cleanText(String(e.name ?? ""), 80) || subjectName || kind;
   const auto = subject || course ? {} : matchSubject(subjectName || stripKindWords(name), settings);
   const units = Array.isArray(e.units) ? [...new Set(e.units.map(Number))].filter((i) => Number.isInteger(i) && i >= 0 && i < 60).slice(0, 30) : [];
-  return {
+  const out = {
     id: /^[a-z0-9]{4,16}$/.test(String(e.id || "")) ? String(e.id) : newId(),
     date,
     time: cleanTime(e.time) || "",
@@ -167,6 +181,9 @@ export function normalizeEvent(e, settings) {
     note: cleanText(String(e.note ?? ""), 200),
     source: ["manual", "photo", "ics", "chat"].includes(e.source) ? e.source : "manual",
   };
+  // Sklopi so številke iz poti units_path (obrazec testa); če ima dogodek zdaj drugo pot, ne veljajo (AUDIT-359).
+  if (e.units_path !== undefined && pathFor(out, settings) !== e.units_path) out.units = [];
+  return out;
 }
 
 const KIND_WORDS = [
@@ -220,7 +237,8 @@ const localParts = new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, year: "num
 // Vrednost DTSTART/DTEND → { date: 'YYYY-MM-DD', time: 'HH:MM' | '' } v slovenskem času.
 function icsTime(value) {
   const m = String(value || "").match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
-  if (!m) return null;
+  // Neveljaven datum (13. mesec) ali leto zunaj razuma: ta dogodek izpustimo, drugi ostanejo.
+  if (!m || +m[1] < 1970 || +m[1] > 2200 || !cleanDate(`${m[1]}-${m[2]}-${m[3]}`)) return null;
   if (!m[4]) return { date: `${m[1]}-${m[2]}-${m[3]}`, time: "" };
   if (m[7]) {
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]));
@@ -246,7 +264,27 @@ export function splitSummary(summary) {
   return { name, kind, group };
 }
 
-export function parseIcs(text, settings) {
+// Tedensko pravilo RRULE → { from, until, every } (normalizeLesson); prazno, če ura velja vsak teden brez konca.
+function omejitve(rrule, start, days) {
+  const vrednost = (k) => rrule.match(new RegExp(`(?:^|;)${k}=([^;]+)`))?.[1];
+  const every = Math.max(1, Math.min(52, Number(vrednost("INTERVAL")) || 1));
+  let until = null;
+  const konec = icsTime(vrednost("UNTIL"));
+  if (konec) until = konec.time && konec.time < start.time ? plusDni(konec.date, -1) : konec.date;
+  const count = Math.min(Math.floor(Number(vrednost("COUNT"))) || 0, 2000);
+  if (count > 0) {
+    // Zadnji dan izračunamo naravnost: v prvem tednu štejejo dnevi od začetka naprej, nato vsak teden vsi.
+    const vsi = [...new Set(days)].sort((a, b) => a - b);
+    const prvi = vsi.filter((d) => d >= weekdayOf(start.date));
+    const ostane = count - prvi.length;
+    const [teden, dan] = ostane > 0 ? [Math.ceil(ostane / vsi.length), vsi[(ostane - 1) % vsi.length]] : [0, prvi[count - 1]];
+    until = plusDni(ponedeljek(start.date), 7 * every * teden + dan - 1);
+  }
+  return until || every > 1 ? { from: start.date, until, every } : {};
+}
+
+// today: ure, ki so se že končale (UNTIL, COUNT), niso več v predlogu.
+export function parseIcs(text, settings, today = null) {
   const src = String(text || "").replace(/\r\n?/g, "\n").replace(/\n[ \t]/g, "");
   if (!/BEGIN:VCALENDAR/.test(src)) return null;
   const raw = [];
@@ -260,7 +298,7 @@ export function parseIcs(text, settings) {
     const start = icsTime(props.DTSTART?.value);
     if (!start || !props.SUMMARY) continue;
     const end = icsTime(props.DTEND?.value);
-    const summary = unescapeIcs(props.SUMMARY.value).trim();
+    const summary = unescapeIcs(props.SUMMARY.value.slice(0, 600)).trim().slice(0, 300); // naslov ure je kratek
     const desc = props.DESCRIPTION ? unescapeIcs(props.DESCRIPTION.value) : "";
     const room = (props.LOCATION ? unescapeIcs(props.LOCATION.value) : desc.match(/Prostor:\s*([^\n]+)/)?.[1] || "").trim();
     raw.push({ summary, start, end, room, rrule: props.RRULE?.value || "" });
@@ -275,7 +313,10 @@ export function parseIcs(text, settings) {
     const timed = r.start.time && r.end?.time;
     if (r.rrule && /FREQ=WEEKLY/.test(r.rrule) && timed) {
       const days = (r.rrule.match(/BYDAY=([A-Z,]+)/)?.[1] || "").split(",").map((d) => WEEKDAY[d]).filter(Boolean);
-      for (const day of days.length ? days : [weekdayOf(r.start.date)]) lessons.push({ day, start: r.start.time, end: r.end.time, name, kind, group, room: r.room });
+      if (!days.length) days.push(weekdayOf(r.start.date));
+      const meje = omejitve(r.rrule, r.start, days);
+      const mimo = !!(today && meje.until && meje.until < today);
+      for (const day of days) lessons.push({ mimo, day, start: r.start.time, end: r.end.time, name, kind, group, room: r.room, ...meje });
       continue;
     }
     const k = [name, kind, group, timed ? weekdayOf(r.start.date) : "", r.start.time, r.end?.time || ""].join("|");
@@ -298,7 +339,18 @@ export function parseIcs(text, settings) {
     }
   }
   const keyed = lessons.map((l) => ({ ...l, source: "ics", key: [l.name, l.kind, l.group, l.day, l.start].join("|") }));
-  const uniq = [...new Map(keyed.map((l) => [l.key, l])).values()];
+  // Ista ura dvakrat: enaka se ne podvoji; z drugačnimi mejami (drug teden, naslednji semester) ostaneta obe, razen če
+  // ena velja vsak teden brez konca.
+  const vedno = new Set(keyed.filter((l) => !l.from && !l.mimo).map((l) => l.key));
+  const poKljucu = new Map();
+  for (const l of keyed) {
+    if (l.from && vedno.has(l.key)) continue;
+    const ista = poKljucu.get(l.key);
+    if (l.from && ista && [ista.from, ista.until, ista.every].join() !== [l.from, l.until, l.every].join()) l.key += `|${l.from}`;
+    poKljucu.set(l.key, l);
+  }
+  // Končane ure gredo ven šele zdaj, da ključ ure naslednjega semestra (skrite ure, source.hidden) ostane isti.
+  const uniq = [...poKljucu.values()].filter((l) => !l.mimo);
   return normalizeSchedule({ lessons: uniq, events }, settings);
 }
 
@@ -479,15 +531,14 @@ export function scheduleView(data, settings, now = new Date()) {
   const lessons = data.lessons.map((l) => ({ ...l, path: pathFor(l, settings) }));
   const events = data.events.map((e) => ({ ...e, path: pathFor(e, settings), daysLeft: daysBetween(n.date, e.date) }));
   const upcoming = events.filter((e) => e.daysLeft >= 0);
-  const dayLessons = (d) => lessons.filter((l) => l.day === d);
-  const tomorrow = (n.day % 7) + 1;
+  const dayLessons = (d, date) => lessons.filter((l) => l.day === d && uraVelja(l, date));
   return {
     lessons,
     events,
     source: data.source,
     now: n,
-    today: dayLessons(n.day),
-    tomorrow: dayLessons(tomorrow),
+    today: dayLessons(n.day, n.date),
+    tomorrow: dayLessons((n.day % 7) + 1, plusDni(n.date, 1)),
     upcoming: upcoming.slice(0, 8),
     // Opomnik: test danes ali jutri.
     reminders: upcoming.filter((e) => e.daysLeft <= 1),
@@ -516,12 +567,14 @@ function defaultUnits(view) {
   return open ? [open.i] : [];
 }
 
-// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam.
-export function syncTestPlan(progress, studentId, view) {
+// Priprava na test sledi najbližjemu testu iz urnika, dokler je učenec ne nastavi sam. odkljukani: id-ji dogodkov, pri
+// katerih je učenec pravkar umaknil vse izbrane sklope; zanje spet veljajo privzeti sklopi, ne prejšnja izbira (AUDIT-360).
+export function syncTestPlan(progress, studentId, view, { odkljukani = null } = {}) {
   const plan = progress.testPlan(studentId);
   const auto = !plan || plan.daysLeft < 0 || plan.eventId;
   if (!auto) return plan;
-  const next = view.upcoming.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft <= 30);
+  // Po vseh dogodkih: view.upcoming je odrezan na osem in test za domačimi nalogami bi izpadel (AUDIT-357).
+  const next = view.events.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft >= 0 && e.daysLeft <= 30);
   if (!next) {
     // Test iz urnika je izbrisan ali mimo: tudi priprava nanj odpade.
     if (plan?.eventId) {
@@ -530,8 +583,12 @@ export function syncTestPlan(progress, studentId, view) {
     }
     return plan;
   }
-  if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!next.units.length || plan.units.join() === next.units.join())) return plan;
-  const units = next.units.length ? next.units : defaultUnits(progress.pathView(studentId, next.path));
+  // Sklopi, ki jih pot nima (ostali so od prejšnjega predmeta testa), ne veljajo (AUDIT-359).
+  const own = next.units.filter((i) => getPath(next.path)?.units[i]);
+  const istiTest = plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path;
+  if (istiTest && !own.length && !odkljukani?.has(next.id)) return plan;
+  const units = own.length ? own : defaultUnits(progress.pathView(studentId, next.path));
+  if (istiTest && plan.units.join() === units.join()) return plan; // enak načrt: odprta seja priprave ostane odprta
   return progress.setTestPlan(studentId, next.path, units, next.date, next.id, next.name) || plan;
 }
 

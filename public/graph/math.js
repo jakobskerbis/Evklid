@@ -11,6 +11,7 @@
 
 // ---------- vgrajene funkcije ----------
 import { tocnaPotenca } from "./tocni-eksponent.js";
+import { presodiOdvod } from "./odvod-preverba.js";
 const DEG = Math.PI / 180;
 const fact = (n) => {
   if (n < 0 || !Number.isFinite(n)) return NaN;
@@ -103,8 +104,8 @@ const gcd2 = (a, b) => {
 const sorted = (l) => [...l].filter(Number.isFinite).sort((a, b) => a - b);
 const mean = (l) => (l.length ? l.reduce((s, v) => s + v, 0) / l.length : NaN);
 const variance = (l, sample = true) => {
-  const m = mean(l);
-  return l.length > (sample ? 1 : 0) ? l.reduce((s, v) => s + (v - m) ** 2, 0) / (l.length - (sample ? 1 : 0)) : NaN;
+  const m = mean(l.map((v) => v - l[0])); // odkloni glede na prvi podatek: 4,5·10¹⁵ in 4,5·10¹⁵ + 1 (AUDIT-301)
+  return l.length > (sample ? 1 : 0) ? l.reduce((s, v) => s + (v - l[0] - m) ** 2, 0) / (l.length - (sample ? 1 : 0)) : NaN;
 };
 const median = (l) => {
   const s = sorted(l);
@@ -193,7 +194,7 @@ const MULTI = {
   max: (...a) => Math.max(...a),
   mod: (a, b) => ((a % b) + b) % b,
   gcd: (...a) => a.reduce(gcd2),
-  lcm: (...a) => a.reduce((x, y) => Math.abs(Math.round(x) * Math.round(y)) / gcd2(x, y)),
+  lcm: (...a) => a.reduce((x, y) => (Math.round(x) === 0 || Math.round(y) === 0 ? 0 : Math.abs((Math.round(x) / gcd2(x, y)) * Math.round(y)))), // najprej deli: brez zaokrožitve nad 2⁵³ (AUDIT-301)
   nCr: (n, k) => genBinom(n, k, true),
   nPr: (n, k) => genBinom(n, k, false),
   root: (x, n) => nthroot(x, n),
@@ -245,14 +246,14 @@ export class MathError extends Error {
   }
 }
 
-// »1 000«, »12 345«, »2 000 000« (presledek, tudi nedeljiv, med skupinami po 3 števke) je eno število.
+// »1 000«, »12 345«, »2 000 000« (presledek, tudi nedeljiv, ozki ali tanki, med skupinami po 3 števke) je eno število.
 // Brez tega razčlenjevalnik presledek med števkami bere kot množenje (»1 000« = 1 · 0).
 // Skupine z drugačnim številom števk (»12 34«) ostanejo, kot so: to ni zapis tisočic.
 export const joinThousands = (s) =>
-  String(s ?? "").replace(/(?<![\d.,_^])\d{1,3}(?:[   ]\d{3})+(?!\d)/g, (m) => m.replace(/[   ]/g, ""));
+  String(s ?? "").replace(/(?<![\d.,_^])\d{1,3}(?:[    ]\d{3})+(?!\d)/g, (m) => m.replace(/[    ]/g, ""));
 // Ostane presledek med dvema števkama (»12 34«, »1 0005«)? Zapis ni jasen.
 // Število za _ ali ^ (»log_2 8«, »sin^2 30«, »log_10 100«) je indeks ali potenca: ne lepi se z argumentom in ni nejasno.
-export const digitGap = (s) => /(?<![\d_^])\d+[ \t  ]+\d/.test(String(s ?? ""));
+export const digitGap = (s) => /(?<![\d_^])\d+[ \t   ]+\d/.test(String(s ?? ""));
 // »1.234,5« (pika za tisočice, vejica za decimalke) je nedvoumno 1234,5: piki odstrani.
 export const joinDotThousands = (s) => String(s ?? "").replace(/(?<![\d.,])\d{1,3}(?:\.\d{3})+(?=,\d)/g, (m) => m.replace(/\./g, ""));
 // Dve piki v istem številu (»1.2.3«, »1.234.567«) brez decimalne vejice: zapis ni jasen.
@@ -983,38 +984,13 @@ let depthGuard = 0;
  * ctx: { deg: bool, grad: bool (gradi, 400 v krogu; ima prednost pred deg), funcs: { ime: { params, body } }, global }
  */
 /**
- * Odvod d = f′(a), izračunan simbolno, velja samo, če je f v a definirana in se levi in desni odvod ujemata z njim
- * (AUDIT-017, AUDIT-018). Enostranska odvoda (2. reda) pri vedno manjšem h: blizu pola ali roba šele majhen h
- * zadene pravo vrednost (ln x pri 10⁻⁶), daleč od 0 pa h ne sme biti pod natančnostjo a (sin x pri 10⁹).
- * Vrne d ali vrže MathError noDerivDomain / noDeriv (z levim in desnim odvodom, kadar sta končna in stabilna).
+ * Odvod d = f′(a), izračunan simbolno, velja samo, če je f v a definirana in ima odvod (AUDIT-017, 018, 323; presoja
+ * v odvod-preverba.js). Vrne d ali vrže MathError noDerivDomain / noDeriv (z levim in desnim odvodom, kadar sta stabilna).
  */
 export function derivCheck(fx, a, d) {
-  const val = (x) => {
-    const y = fx(x);
-    return typeof y === "number" ? y : NaN;
-  };
-  const f0 = val(a);
-  if (!Number.isFinite(f0)) throw new MathError("noDerivDomain");
-  const tol = (x, y) => Math.abs(x - y) <= 1e-3 * (1 + Math.abs(x) + Math.abs(y));
-  const floor = 256 * Number.EPSILON * Math.max(1, Math.abs(a));
-  let prev = null;
-  let last = null;
-  for (let k = 0; k < 9; k++) {
-    const h = 1e-3 * Math.sqrt(1 + Math.abs(a)) * 10 ** -k;
-    if (h < floor) break;
-    const L = (3 * f0 - 4 * val(a - h) + val(a - 2 * h)) / (2 * h);
-    const R = (-3 * f0 + 4 * val(a + h) - val(a + 2 * h)) / (2 * h);
-    if (Number.isFinite(d) && Number.isFinite(L) && Number.isFinite(R) && tol(L, R) && tol((L + R) / 2, d)) return d;
-    prev = last;
-    last = [L, R];
-  }
-  // levi in desni odvod pokažemo le, kadar sta se ustalila (vogal |x|), ne pri navpični tangenti ali skoku
-  const stable = prev && last && last.every((x, i) => Number.isFinite(x) && Math.abs(x) < 1e6 && tol(x, prev[i]));
-  if (stable && !tol(last[0], last[1])) {
-    const nice = (x) => Number(x.toPrecision(4)) || 0; // enostranska odvoda sta numerična: 4 mesta
-    throw new MathError("noDeriv", { left: nice(last[0]), right: nice(last[1]) });
-  }
-  throw new MathError("noDeriv");
+  const r = presodiOdvod(fx, a, d);
+  if (r.ok) return d;
+  throw new MathError(r.napaka, r.info);
 }
 
 // Merilo za šum zaokrožitve v argumentu: vsota |sumandov| (sin²x + cos²x − 1: 2), da je −10⁻¹⁷ »nič«, ne »negativno«

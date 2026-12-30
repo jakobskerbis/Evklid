@@ -1797,7 +1797,7 @@ export function createScientific(root, opts) {
     if ((it.kind || "value") === "value" && it.unit) return `${formatNumber(it.value, { mode: st.format, comma: c }).text} ${it.unit}`;
     if ((it.kind || "value") === "value") return it.dms && dmsOf(it.value) ? dmsOf(it.value, { comma: c }).text : formatNumber(it.value, { mode: st.format, comma: c }).text;
     if (it.kind === "complex") return complexText(it);
-    return texPlain(String(resTex(it)));
+    return texPlain(String(resTex(it))) + (it.note?.key === "sc.cas.cond" && it.note.tex ? `; ${t("sc.cas.cond")} ${texPlain(String(it.note.tex))}` : ""); // + »; Velja za x ≥ 0« (AUDIT-301)
   }
   root.querySelector(".sc-angle").addEventListener("click", (e) => {
     const b = e.target.closest("[data-angle]");

@@ -77,7 +77,7 @@ Pauling jo je izračunal iz energij vezi. Če bi si atoma A in B elektrona delil
 
 $$\Delta = D_\mathrm{AB} - \frac{D_\mathrm{AA} + D_\mathrm{BB}}{2}$$
 
-$$|\chi_\mathrm{A} - \chi_\mathrm{B}| = \sqrt{\frac{\Delta}{96{,}5\,\mathrm{kJ/mol}}}$$
+$$|\chi_\mathrm{A} - \chi_\mathrm{B}| = \sqrt{\frac{\Delta}{96{,}5\,\mathrm{kJ/mol}}}\qquad (\Delta \ge 0)$$
 
 Število $96{,}5\,\mathrm{kJ/mol}$ je $1\,\mathrm{eV}$ na delec, preračunano na mol. Lestvico pritrdimo z dogovorom $\chi(\mathrm{H}) = 2{,}20$.
 
@@ -252,7 +252,7 @@ stolpec: 4. | 10543
 
 ? Energije vezi so $D(\mathrm{H{-}Br}) = 366\,\mathrm{kJ/mol}$, $D(\mathrm{H{-}H}) = 436\,\mathrm{kJ/mol}$ in $D(\mathrm{Br{-}Br}) = 193\,\mathrm{kJ/mol}$, $\chi(\mathrm{H}) = 2{,}20$. Izračunaj Paulingovo elektronegativnost broma na dve decimalki.
 = 2,93 | 0,02
-~ 2,73 | Pozabil si koren: $\frac{51{,}5}{96{,}5} = 0{,}53$ je kvadrat razlike, ne razlika.
+~ 2,73 | Pozabil si koren: $\frac{51{,}5}{96{,}5} \approx 0{,}53$ je kvadrat razlike, ne razlika.
 ~ 9,38 | Pozabil si deliti s $96{,}5\,\mathrm{kJ/mol}$, zato je razlika nesmiselno velika.
 ~ 1,47 | Razliko si odštel. Brom je bolj elektronegativen od vodika, zato jo prišteješ.
 > $\Delta = 366 - \frac{436 + 193}{2} = 51{,}5\,\mathrm{kJ/mol}$, $\sqrt{51{,}5 / 96{,}5} \approx 0{,}73$, $\chi(\mathrm{Br}) \approx 2{,}93$ (v tabelah $2{,}96$).

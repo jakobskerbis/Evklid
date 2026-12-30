@@ -298,7 +298,7 @@ Kroglica z maso $1{,}0\,\mathrm{kg}$ in hitrostjo $6{,}0\,\mathrm{m/s}$ čelno p
 - $98\,\mathrm{kW}$
 ~ To je številka opravljenega dela $mgh \approx 98\,\mathrm{kJ}$; za moč ga moraš deliti še s časom.
 + $3{,}9\,\mathrm{kW}$
-> $P = mgh/t = 500 \cdot 9{,}81 \cdot 20 / 25\,\mathrm{W} \approx 3924\,\mathrm{W} \approx 3{,}9\,\mathrm{kW}$. $98\,\mathrm{kW}$ je opravljeno delo v $\mathrm{kJ}$, ne moč.
+> $P = mgh/t = 500 \cdot 9{,}81 \cdot 20 / 25\,\mathrm{W} = 3924\,\mathrm{W} \approx 3{,}9\,\mathrm{kW}$. $98\,\mathrm{kW}$ je opravljeno delo v $\mathrm{kJ}$, ne moč.
 
 ? Žoga z maso $m$ pade navpično na tla s hitrostjo $v$ in se odbije navzgor z enako veliko hitrostjo. Kolikšna je sprememba njene gibalne količine?
 - Nič, ker je hitrost po odboju enako velika kot pred njim.

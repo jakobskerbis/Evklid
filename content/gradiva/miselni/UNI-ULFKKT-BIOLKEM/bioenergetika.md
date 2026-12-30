@@ -1,0 +1,29 @@
+---
+avtor: AI
+stanje: osnutek
+---
+- Smer reakcije
+  - $\Delta G < 0$ oziroma $Q < K'$: naprej
+  - $\Delta G = \Delta G^{\circ\prime} + RT\ln Q$
+  - encim ne spremeni ne $\Delta G$ ne $K'$
+- Standardna vrednost
+  - $\Delta G^{\circ\prime} = -RT\ln K'$
+  - pH 7, topljenci $1\,\mathrm{mol/L}$
+  - napaka: milimoli v $Q$
+- ATP
+  - standardno $-30{,}5$, v celici $-50$ do $-60\,\mathrm{kJ/mol}$
+  - delo omogoča oddaljenost od ravnotežja
+  - napaka: »energija je v vezi«
+- Lestvica fosfatov
+  - PEP, fosfokreatin nad ATP; glukoza-6-fosfat pod njim
+  - ATP na sredini sprejema in oddaja
+- Sklopljene reakcije
+  - $\Delta G^{\circ\prime}$ se seštejejo, $K'$ se množijo
+  - pogoj: skupni intermediat ali isti encim
+- Redoks potencial
+  - elektroni tečejo k bolj pozitivnemu $E^{\circ\prime}$
+  - $\Delta G^{\circ\prime} = -zF\,\Delta E^{\circ\prime}$
+  - $E^{\circ\prime}$ ne množimo s koeficienti
+- Potencial v celici
+  - Nernst: $z = 2$, desetkratno razmerje pomeni $0{,}030\,\mathrm{V}$
+  - NAD⁺ sprejema elektrone, NADPH jih daje

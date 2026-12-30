@@ -200,7 +200,7 @@ export function cacheKey(text, settings, mode, lite = false, pathTopic = null, w
 }
 
 // Pisave slogov (docs/oblikovanje.md): vsak paket @fontsource-variable/* iz package.json se streže pod /vendor/<ime>/
-// (Čist = Atkinson Hyperlegible Next in Jost, Igriv = Nunito, zgodovinski slogi po public/theme.js → ERAS).
+// (Čist = Instrument Sans, Igriv = Nunito, zgodovinski slogi po public/theme.js → ERAS).
 const FONTS = Object.keys(JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")).dependencies || {})
   .filter((m) => m.startsWith("@fontsource-variable/"))
   .map((m) => [m.split("/")[1], m.split("/")[1]]);
@@ -2386,13 +2386,13 @@ export function createApp(store, opts = {}) {
     const s = loadStudent(req, res);
     if (!s) return;
     const before = store.cards.get(s.id, cardId(req));
-    const c = store.cards.review(s.id, cardId(req), req.body?.ok === true);
+    const c = store.cards.review(s.id, cardId(req), req.body?.ok === true, req.body?.reviews);
     if (!c) return res.status(404).json({ error: "Kartica ne obstaja." });
     // Šibke točke: »še ne znam« je napaka pri temi kartice (tema poti ali ime iz klepeta, preslikano lokalno).
     // Šteje le prva ocena kartice na dan, napaka pa le pri kartici, ki jo je učenec že znal (nova kartica,
     // ki se je šele uči in se mu v isti seji ponovi, ni šibka točka).
     const ok = req.body?.ok === true;
-    if ((ok || before?.box >= 1) && firstTime(store.db, s.id, `C|${c.id}|${new Date().toISOString().slice(0, 10)}`)) {
+    if (!c.stale && (ok || before?.box >= 1) && firstTime(store.db, s.id, `C|${c.id}|${new Date().toISOString().slice(0, 10)}`)) {
       const topicId = c.topic_id && getTopic(c.topic_id) ? c.topic_id : topicIdFor(s.settings, c.subject, c.topic);
       recordSkill(store.db, s.id, { source: "cards", topicId, subject: c.subject, topic: c.topic, n: 1, wrong: ok ? 0 : 1 });
     }
@@ -2531,7 +2531,7 @@ export function createApp(store, opts = {}) {
   app.post("/api/students/:id/tasks/:taskId/answer", (req, res) => {
     const s = loadStudent(req, res);
     if (!s) return;
-    const out = progress.answer(s.id, intParam(req.params.taskId), req.body?.answer);
+    const out = progress.answer(s.id, intParam(req.params.taskId), req.body?.answer, { attempt: req.body?.attempt });
     if (out.error) return res.status(400).json(out);
     try {
       notePathActivity(store.db, s.id); // merjenje v pilotu: vrnitev na pot po igri (server/igre/games.js)

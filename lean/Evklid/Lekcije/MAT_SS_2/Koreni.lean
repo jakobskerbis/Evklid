@@ -1,15 +1,17 @@
 /-
 vir: content/lessons/MAT-SS-2/koreni.md
 sha256: f1668f871e0cca4c30d17017f659bd977fe7b2fb7010a40a963a55165b577341
-Ni v Leanu: risbe (spirala, številska premica) in simulaciji; merjenje z ravnilom in opis konstrukcije z ravnilom,
+Model: enote (cm, m, kg) so izpuščene; »≈« pomeni zaokrožitev na zapisano število mest. Dolžina stranice, diagonale ali hipotenuze je
+nenegativno število, določeno s kvadratom (s² = S, d² = p² + q² po Pitagorovem izreku).
+Ni v Leanu: besedila nalog, vprašanja in ponujeni odgovori, uvodni stavki pred obrazci in seznam simbolov; risbe (spirala,
+številska premica) in simulaciji; merjenje z ravnilom in opis konstrukcije z ravnilom,
 trikotnikom in šestilom (geometrijski postopek; dokazane so dolžine √(p² + q²), √(h² − p²) in √(n + 1)); opisi tipk
 računala, vrstni red tipkanja in opozorilo, da nekatera računala pri (−20)^(1/3) javijo napako (opis naprave;
 dokazano je, da 200^1 : 5 = 40 in da je ∛(−20) = −∛20); pojasnila »s takim ulomkom je lažje računati«, »množiti je
 lažje kot deliti« (didaktična trditev); trditev, da je 2√18 »ni končna oblika« in da je treba izvleči *največji*
 popolni kvadrat (dogovor o zapisu; dokazano je √72 = 2√18 = 6√2); točkovanje maturitetnih nalog; opisi napačnih
 postopkov v razlagah napačnih odgovorov, kjer niso številske trditve (številske so dokazane: √15, 5 + √3, √60,
-√900 = 30, √300, 300 : 5); »graf se začne v izhodišču in vedno bolj počasi raste« (opis grafa; točke tabele so
-dokazane); »za negativen x grafa ni« (v Leanu je √x = 0 za x < 0, zato je trditev zapisana kot: noben realni y
+√900 = 30, √300, 300 : 5); »za negativen x grafa ni« (v Leanu je √x = 0 za x < 0, zato je trditev zapisana kot: noben realni y
 nima y² < 0); trditev, da je 30 % : 5 = 6 % »napačen« letni odstotek (dokazano: 1,06⁵ ≠ 1,3).
 Kubični in n-ti koren: v Mathlibu je x^(1/n) za x < 0 drugačen od realnega lihega korena, zato je tu definiran
 `koren n a` (za a ≥ 0 je a^(1/n), za a < 0 je −(−a)^(1/n)); `koren_lih` pokaže, da je pri lihem n edino realno število
@@ -38,42 +40,21 @@ trditev: MAT-SS-2/koreni#koren-nenegativen
 besedilo: »Pri **sodem** $n$ mora biti $a \ge 0$ in je koren po dogovoru nenegativen.« -/
 theorem koren_nenegativen {n : ℕ} {a : ℝ} (ha : 0 ≤ a) : 0 ≤ koren n a := by
   simp only [koren, ha, ↓reduceIte]; exact Real.rpow_nonneg ha _
-
-/-- Predpostavka trditve `koren_nenegativen` se da izpolniti (a = 4). -/
-example : (0:ℝ) ≤ 4 := by norm_num
-
-/-- Predpostavke trditve `koren_nenegativen` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 4 := by norm_num
-  koren_nenegativen (n := 2) (ha := w)
+example := have w : (0:ℝ) ≤ 4 := (by norm_num); koren_nenegativen (n := 2) (ha := w)
 
 /-- Razlaga 2: za a ≥ 0 in n ≥ 1 je (ⁿ√a)ⁿ = a.
 trditev: MAT-SS-2/koreni#koren-pot
 besedilo: »Za naravno število $n \ge 2$ je $\sqrt[n]{a}$ tisto število $b$, za katero velja $b^n = a$.« -/
 theorem koren_pot {n : ℕ} (hn : n ≠ 0) {a : ℝ} (ha : 0 ≤ a) : koren n a ^ n = a := by
   simp only [koren, ha, ↓reduceIte]; exact Real.rpow_inv_natCast_pow ha hn
-
-/-- Predpostavki trditve `koren_pot` se dajo izpolniti (n = 2, a = 4). -/
-example : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 4 := by norm_num
-
-/-- Predpostavke trditve `koren_pot` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 4 := by norm_num
-  koren_pot (hn := w.1) (ha := w.2)
+example := have w : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 4 := (by norm_num); koren_pot (hn := w.1) (ha := w.2)
 
 /-- Razlaga 2: če je b ≥ 0 in bⁿ = a, je ⁿ√a = b.
 trditev: MAT-SS-2/koreni#koren-eq
 besedilo: »Za naravno število $n \ge 2$ je $\sqrt[n]{a}$ tisto število $b$, za katero velja $b^n = a$.« -/
 theorem koren_eq {n : ℕ} (hn : n ≠ 0) {a b : ℝ} (hb : 0 ≤ b) (h : b ^ n = a) : koren n a = b := by
   subst h; simp only [koren, pow_nonneg hb n, ↓reduceIte]; exact Real.pow_rpow_inv_natCast hb hn
-
-/-- Predpostavke trditve `koren_eq` se dajo izpolniti (n = 2, a = 4, b = 2). -/
-example : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 2 ∧ (2:ℝ) ^ 2 = 4 := by norm_num
-
-/-- Predpostavke trditve `koren_eq` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 2 ∧ (2:ℝ) ^ 2 = 4 := by norm_num
-  koren_eq (hn := w.1) (hb := w.2.1) (h := w.2.2)
+example := have w : (2:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 2 ∧ (2:ℝ) ^ 2 = 4 := (by norm_num); koren_eq (hn := w.1) (hb := w.2.1) (h := w.2.2)
 
 /-- Razlaga 2: pri lihem n je (ⁿ√a)ⁿ = a za vsak realni a, tudi negativen.
 trditev: MAT-SS-2/koreni#koren-lih-pot
@@ -84,14 +65,7 @@ theorem koren_lih_pot {n : ℕ} (hn : Odd n) (a : ℝ) : koren n a ^ n = a := by
   · exact koren_pot hn0 ha
   · have ha' : 0 ≤ -a := le_of_lt (neg_pos.mpr (not_le.mp ha))
     simp only [koren, ha, ↓reduceIte]; rw [hn.neg_pow, Real.rpow_inv_natCast_pow ha' hn0, neg_neg]
-
-/-- Predpostavka trditve `koren_lih_pot` se da izpolniti (n = 3). -/
-example : Odd 3 := ⟨1, rfl⟩
-
-/-- Predpostavke trditve `koren_lih_pot` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Odd 3 := ⟨1, rfl⟩
-  koren_lih_pot (hn := w)
+example := have w : Odd 3 := ⟨1, rfl⟩; koren_lih_pot (hn := w)
 
 /-- Razlaga 2 in Ustno vprašanje 1: pri lihem n je ⁿ√a edino realno število b z bⁿ = a.
 trditev: MAT-SS-2/koreni#koren-lih
@@ -100,14 +74,7 @@ theorem koren_lih {n : ℕ} (hn : Odd n) (a b : ℝ) : b ^ n = a ↔ b = koren n
   constructor
   · intro h; exact hn.pow_inj.mp (by rw [h, koren_lih_pot hn])
   · rintro rfl; exact koren_lih_pot hn a
-
-/-- Predpostavka trditve `koren_lih` se da izpolniti (n = 3). -/
-example : Odd 3 := ⟨1, rfl⟩
-
-/-- Predpostavke trditve `koren_lih` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Odd 3 := ⟨1, rfl⟩
-  koren_lih (hn := w)
+example := have w : Odd 3 := ⟨1, rfl⟩; koren_lih (hn := w)
 
 /-- Razlaga 2: pri sodem n in a ≥ 0 je ⁿ√a edino nenegativno število b z bⁿ = a.
 trditev: MAT-SS-2/koreni#koren-sod
@@ -115,28 +82,14 @@ besedilo: »Pri sodem korenskem eksponentu $n$ je $\sqrt[n]{a}$ definiran le za 
 theorem koren_sod {n : ℕ} (hn0 : n ≠ 0) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     b ^ n = a ↔ b = koren n a :=
   ⟨fun h => (koren_eq hn0 hb h).symm, fun h => h ▸ koren_pot hn0 ha⟩
-
-/-- Predpostavke trditve `koren_sod` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 16 ∧ (0:ℝ) ≤ 2 ∧ (4:ℕ) ≠ 0 := by norm_num
-
-/-- Predpostavke trditve `koren_sod` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 16 ∧ (0:ℝ) ≤ 2 ∧ (4:ℕ) ≠ 0 := by norm_num
-  koren_sod (hn0 := w.2.2) (ha := w.1) (hb := w.2.1)
+example := have w : (0:ℝ) ≤ 16 ∧ (0:ℝ) ≤ 2 ∧ (4:ℕ) ≠ 0 := (by norm_num); koren_sod (hn0 := w.2.2) (ha := w.1) (hb := w.2.1)
 
 /-- Razlaga 2: pri sodem n negativno število ni n-ta potenca nobenega realnega števila.
 trditev: MAT-SS-2/koreni#sod-negativen
 besedilo: »**Sodi koren** negativnega števila ni realen« -/
 theorem sod_negativen {n : ℕ} (hn : Even n) {a : ℝ} (ha : a < 0) (b : ℝ) : b ^ n ≠ a := by
   have := hn.pow_nonneg b; intro h; linarith
-
-/-- Predpostavke trditve `sod_negativen` se dajo izpolniti. -/
-example : Even 2 ∧ (-4 : ℝ) < 0 := ⟨even_two, by norm_num⟩
-
-/-- Predpostavke trditve `sod_negativen` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Even 2 ∧ (-4 : ℝ) < 0 := ⟨even_two, by norm_num⟩
-  sod_negativen (hn := w.1) (ha := w.2)
+example := have w : Even 2 ∧ (-4 : ℝ) < 0 := ⟨even_two, by norm_num⟩; sod_negativen (hn := w.1) (ha := w.2)
 
 /-- Ustno vprašanje 1: pri sodem n in a > 0 ima xⁿ = a natanko rešitvi ±ⁿ√a.
 trditev: MAT-SS-2/koreni#enacba-sod-poz
@@ -153,68 +106,33 @@ theorem enacba_sod_poz {n : ℕ} (hn : Even n) (hn0 : n ≠ 0) {a : ℝ} (ha : 0
   · rintro (rfl | rfl)
     · exact koren_pot hn0 ha.le
     · rw [hn.neg_pow]; exact koren_pot hn0 ha.le
-
-/-- Predpostavke trditve `enacba_sod_poz` se dajo izpolniti. -/
-example : Even 2 ∧ (2:ℕ) ≠ 0 ∧ (0:ℝ) < 9 := ⟨even_two, by norm_num, by norm_num⟩
-
-/-- Predpostavke trditve `enacba_sod_poz` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Even 2 ∧ (2:ℕ) ≠ 0 ∧ (0:ℝ) < 9 := ⟨even_two, by norm_num, by norm_num⟩
-  enacba_sod_poz (hn := w.1) (hn0 := w.2.1) (ha := w.2.2)
+example := have w : Even 2 ∧ (2:ℕ) ≠ 0 ∧ (0:ℝ) < 9 := ⟨even_two, by norm_num, by norm_num⟩; enacba_sod_poz (hn := w.1) (hn0 := w.2.1) (ha := w.2.2)
 
 /-- Ustno vprašanje 1: pri sodem n in a = 0 ima xⁿ = 0 le rešitev 0.
 trditev: MAT-SS-2/koreni#enacba-sod-nic
 besedilo: »eno rešitev $0$, če je $a = 0$« -/
 theorem enacba_sod_nic {n : ℕ} (hn0 : n ≠ 0) (x : ℝ) : x ^ n = 0 ↔ x = 0 := pow_eq_zero_iff hn0
-
-/-- Predpostavke trditve `enacba_sod_nic` se dajo izpolniti. -/
-example : (2:ℕ) ≠ 0 := by norm_num
-
-/-- Predpostavke trditve `enacba_sod_nic` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (2:ℕ) ≠ 0 := by norm_num
-  enacba_sod_nic (hn0 := w)
+example := have w : (2:ℕ) ≠ 0 := (by norm_num); enacba_sod_nic (hn0 := w)
 
 /-- Ustno vprašanje 1: pri sodem n in a < 0 enačba xⁿ = a nima realne rešitve.
 trditev: MAT-SS-2/koreni#enacba-sod-neg
 besedilo: »in nobene realne rešitve, če je $a < 0$« -/
 theorem enacba_sod_neg {n : ℕ} (hn : Even n) {a : ℝ} (ha : a < 0) : ¬ ∃ x : ℝ, x ^ n = a :=
   fun ⟨x, hx⟩ => sod_negativen hn ha x hx
-
-/-- Predpostavki trditve `enacba_sod_neg` se dajo izpolniti (n = 2, a = −4). -/
-example : Even 2 ∧ (-4:ℝ) < 0 := ⟨even_two, by norm_num⟩
-
-/-- Predpostavke trditve `enacba_sod_neg` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Even 2 ∧ (-4:ℝ) < 0 := ⟨even_two, by norm_num⟩
-  enacba_sod_neg (hn := w.1) (ha := w.2)
+example := have w : Even 2 ∧ (-4:ℝ) < 0 := ⟨even_two, by norm_num⟩; enacba_sod_neg (hn := w.1) (ha := w.2)
 
 /-- Ustno vprašanje 1: pri lihem n ima xⁿ = a natanko eno realno rešitev x = ⁿ√a.
 trditev: MAT-SS-2/koreni#enacba-lih
 besedilo: »Enačba $x^n = a$ ima pri lihem $n$ natanko eno realno rešitev $x = \sqrt[n]{a}$.« -/
 theorem enacba_lih {n : ℕ} (hn : Odd n) (a : ℝ) : ∃! x : ℝ, x ^ n = a :=
   ⟨koren n a, koren_lih_pot hn a, fun y hy => (koren_lih hn a y).mp hy⟩
-
-/-- Predpostavke trditve `enacba_lih` se dajo izpolniti. -/
-example : Odd 3 := ⟨1, rfl⟩
-
-/-- Predpostavke trditve `enacba_lih` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Odd 3 := ⟨1, rfl⟩
-  enacba_lih (hn := w)
+example := have w : Odd 3 := ⟨1, rfl⟩; enacba_lih (hn := w)
 
 /-- Kvadratni koren je koren z eksponentom 2: za a ≥ 0 je ²√a = √a.
 pomozno -/
 theorem koren_dva {a : ℝ} (ha : 0 ≤ a) : koren 2 a = √a :=
   koren_eq (by norm_num) (Real.sqrt_nonneg a) (Real.sq_sqrt ha)
-
-/-- Predpostavke trditve `koren_dva` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 2 := by norm_num
-
-/-- Predpostavke trditve `koren_dva` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 2 := by norm_num
-  koren_dva (ha := w)
+example := have w : (0:ℝ) ≤ 2 := (by norm_num); koren_dva (ha := w)
 
 /-- Ocena korena: če je 0 ≤ lo, loⁿ < a < hiⁿ, je lo < ⁿ√a < hi.
 pomozno -/
@@ -223,14 +141,7 @@ theorem koren_med {n : ℕ} (hn : n ≠ 0) {a lo hi : ℝ} (ha : 0 ≤ a) (hhi :
   have hr := koren_pot hn ha
   exact ⟨lt_of_pow_lt_pow_left₀ n (koren_nenegativen ha) (by rw [hr]; exact h1),
     lt_of_pow_lt_pow_left₀ n hhi (by rw [hr]; exact h2)⟩
-
-/-- Predpostavke trditve `koren_med` se dajo izpolniti. -/
-example : (3:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 50 ∧ (0:ℝ) ≤ 4 ∧ (3:ℝ) ^ 3 < 50 ∧ (50:ℝ) < 4 ^ 3 := by norm_num
-
-/-- Predpostavke trditve `koren_med` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (3:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 50 ∧ (0:ℝ) ≤ 4 ∧ (3:ℝ) ^ 3 < 50 ∧ (50:ℝ) < 4 ^ 3 := by norm_num
-  koren_med (hn := w.1) (ha := w.2.1) (hhi := w.2.2.1) (h1 := w.2.2.2.1) (h2 := w.2.2.2.2)
+example := have w : (3:ℕ) ≠ 0 ∧ (0:ℝ) ≤ 50 ∧ (0:ℝ) ≤ 4 ∧ (3:ℝ) ^ 3 < 50 ∧ (50:ℝ) < 4 ^ 3 := (by norm_num); koren_med (hn := w.1) (ha := w.2.1) (hhi := w.2.2.1) (h1 := w.2.2.2.1) (h2 := w.2.2.2.2)
 
 /-- Ocena kvadratnega korena: 0 ≤ lo, lo² < x < hi², 0 < hi ⇒ lo < √x < hi.
 trditev: MAT-SS-2/koreni#koren2-med
@@ -238,15 +149,7 @@ besedilo: »Če $a$ ni popoln kvadrat, koren ocenimo med dvema celima številoma
 theorem koren2_med {x lo hi : ℝ} (hlo : 0 ≤ lo) (hhi : 0 < hi) (h1 : lo ^ 2 < x) (h2 : x < hi ^ 2) :
     lo < √x ∧ √x < hi :=
   ⟨(Real.lt_sqrt hlo).mpr h1, (Real.sqrt_lt' hhi).mpr h2⟩
-
-/-- Predpostavke trditve `koren2_med` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 4 ∧ (0:ℝ) < 5 ∧ (4:ℝ) ^ 2 < 20 ∧ (20:ℝ) < 5 ^ 2 := by norm_num
-
-/-- Predpostavke trditve `koren2_med` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 4 ∧ (0:ℝ) < 5 ∧ (4:ℝ) ^ 2 < 20 ∧ (20:ℝ) < 5 ^ 2 := by norm_num
-  koren2_med (hlo := w.1) (hhi := w.2.1) (h1 := w.2.2.1) (h2 := w.2.2.2)
-
+example := have w : (0:ℝ) ≤ 4 ∧ (0:ℝ) < 5 ∧ (4:ℝ) ^ 2 < 20 ∧ (20:ℝ) < 5 ^ 2 := (by norm_num); koren2_med (hlo := w.1) (hhi := w.2.1) (h1 := w.2.2.1) (h2 := w.2.2.2)
 /-- Pomožna trditev (orodje za dokaze v tej datoteki).
 pomozno -/
 theorem s2 : (1.41421356 : ℝ) < √2 ∧ √2 < 1.41421357 := koren2_med (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -265,7 +168,6 @@ theorem s7 : (2.6457513 : ℝ) < √7 ∧ √7 < 2.6457514 := koren2_med (by nor
 /-- Pomožna trditev (orodje za dokaze v tej datoteki).
 pomozno -/
 theorem s13 : (3.6055512 : ℝ) < √13 ∧ √13 < 3.6055513 := koren2_med (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
 /-- Pomožna trditev (orodje za dokaze v tej datoteki).
 pomozno -/
 theorem sq2 : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -291,14 +193,7 @@ example : (0:ℝ) ≤ 3 := by norm_num
 trditev: MAT-SS-2/koreni#kvadrat-korena
 besedilo: »\left(\sqrt{a}\right)^2 = a \quad (a \ge 0)« -/
 theorem kvadrat_korena {a : ℝ} (ha : 0 ≤ a) : √a ^ 2 = a := Real.sq_sqrt ha
-
-/-- Predpostavke trditve `kvadrat_korena` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 5 := by norm_num
-
-/-- Predpostavke trditve `kvadrat_korena` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 5 := by norm_num
-  kvadrat_korena (ha := w)
+example := have w : (0:ℝ) ≤ 5 := (by norm_num); kvadrat_korena (ha := w)
 
 /-- Razlaga 1 in Bolj natančno: √(x²) = |x| za vsak realni x.
 trditev: MAT-SS-2/koreni#koren-kvadrata
@@ -313,18 +208,19 @@ theorem koren_minus3 : √((-3:ℝ) ^ 2) = √9 ∧ √(9:ℝ) = 3 ∧ (3:ℝ) =
   refine ⟨by norm_num, h9, by norm_num, ?_⟩
   rw [show ((-3:ℝ)) ^ 2 = 9 by norm_num, h9]; norm_num
 
-/-- Razlaga 1: √a je nenegativen (in v realnih številih noben y nima y² < 0: koren negativnega števila ne obstaja).
+/-- Razlaga 1: √a je nenegativen in ima za a ≥ 0 kvadrat a (v realnih številih noben y nima y² < 0: koren negativnega števila ne
+obstaja).
 trditev: MAT-SS-2/koreni#koren-definicija
 besedilo: »Za $a \ge 0$ je $\sqrt{a}$ **nenegativno** število, katerega kvadrat je $a$. Pogoj $a \ge 0$ je nujen: v realnih številih ne obstaja kvadratni koren negativnega števila.« -/
-theorem koren_definicija (a : ℝ) : 0 ≤ √a ∧ (a < 0 → ¬ ∃ y : ℝ, y ^ 2 = a) :=
-  ⟨Real.sqrt_nonneg a, fun ha ⟨y, hy⟩ => by nlinarith [sq_nonneg y]⟩
+theorem koren_definicija (a : ℝ) : 0 ≤ √a ∧ (a < 0 → ¬ ∃ y : ℝ, y ^ 2 = a) ∧ (0 ≤ a → √a ^ 2 = a) :=
+  ⟨Real.sqrt_nonneg a, fun ha ⟨y, hy⟩ => by nlinarith [sq_nonneg y], Real.sq_sqrt⟩
+example := And.intro (((koren_definicija (-4)).2.1) (by norm_num)) (((koren_definicija 5).2.2) (by norm_num))
 
 /-- Razlaga 2: ∛(−27) = −3, ker je (−3)³ = −27.
 trditev: MAT-SS-2/koreni#kubicni-m27
 besedilo: »$\sqrt[3]{-27} = -3$, ker je $(-3)^3 = -27$.« -/
 theorem kubicni_m27 : ((-3:ℝ)) ^ 3 = -27 ∧ koren 3 (-27) = -3 :=
   ⟨by norm_num, ((koren_lih ⟨1, rfl⟩ (-27) (-3)).mp (by norm_num)).symm⟩
-
 /-- Povzetek: lihi koren negativnega števila je realen: ∛(−8) = −2, ker je (−2)³ = −8.
 trditev: MAT-SS-2/koreni#kubicni-m8
 besedilo: »**lihi** je: $\sqrt[3]{-8} = -2$« -/
@@ -376,7 +272,7 @@ theorem tabela3 : √2 * √225 = √450 ∧ √(450:ℝ) = √225 * √2 ∧ �
 /-- Zakaj se tega učimo: diagonala lista s stranico 15 cm je √(15² + 15²) = √450 ≈ 21,2 cm, ploščice s
 stranico 20 cm √(20² + 20²) ≈ 28,3 cm; količnik diagonala/stranica je obakrat √2 ≈ 1,41.
 trditev: MAT-SS-2/koreni#uvod-diagonale
-besedilo: »List s stranico $15\,\text{cm}$ ima diagonalo približno $21{,}2\,\text{cm}$. Ploščica s stranico $20\,\text{cm}$ ima diagonalo približno $28{,}3\,\text{cm}$. Deli diagonalo s stranico: obakrat dobiš približno $1{,}41$. Po Pitagorovem izreku je diagonala lista dolga $\sqrt{15^2 + 15^2} = \sqrt{450}\,\text{cm}$.« -/
+besedilo: »List s stranico $15\,\text{cm}$ ima diagonalo približno $21{,}2\,\text{cm}$. Ploščica s stranico $20\,\text{cm}$ ima diagonalo približno $28{,}3\,\text{cm}$. Deli diagonalo s stranico: obakrat dobiš približno $1{,}41$.« -/
 theorem uvod_diagonale :
     √((15:ℝ) ^ 2 + 15 ^ 2) = √450 ∧ 21.15 < √(450:ℝ) ∧ √(450:ℝ) < 21.25 ∧
     28.25 < √((20:ℝ) ^ 2 + 20 ^ 2) ∧ √((20:ℝ) ^ 2 + 20 ^ 2) < 28.35 ∧
@@ -389,19 +285,21 @@ theorem uvod_diagonale :
   refine ⟨by norm_num, by rw [e1]; linarith, by rw [e1]; linarith, by rw [e2]; linarith,
     by rw [e2]; linarith, by rw [e1]; ring, by rw [e2]; ring, by linarith, by linarith⟩
 
+/-- Zakaj se tega učimo: nenegativno število d z d² = 15² + 15² (diagonala) je √(15² + 15²) = √450, to pa je 15-krat √2 ≈ 1,41.
+trditev: MAT-SS-2/koreni#uvod-450
+besedilo: »Po Pitagorovem izreku je diagonala lista dolga $\sqrt{15^2 + 15^2} = \sqrt{450}\,\text{cm}$. Zakaj je potem $\sqrt{450}$ ravno $15$-krat večji od $\sqrt{2} \approx 1{,}41$?« -/
+theorem uvod_450 : (∀ d : ℝ, 0 ≤ d → (d ^ 2 = 15 ^ 2 + 15 ^ 2 ↔ d = √(15 ^ 2 + 15 ^ 2))) ∧ √((15:ℝ) ^ 2 + 15 ^ 2) = √450 ∧
+    √(450:ℝ) = 15 * √2 ∧ 1.405 < √(2:ℝ) ∧ √(2:ℝ) < 1.415 := by
+  refine ⟨fun d hd => ⟨fun h => by rw [← h, Real.sqrt_sq hd], fun h => by rw [h]; exact Real.sq_sqrt (by norm_num)⟩,
+    uvod_diagonale.1, by rw [tabela3.2.1, tabela3.2.2.1], uvod_diagonale.2.2.2.2.2.2.2⟩
+example := (uvod_450.1) (√(15 ^ 2 + 15 ^ 2)) (Real.sqrt_nonneg _)
+
 /-- Pravila za računanje: √(a · b) = √a · √b za a, b ≥ 0 (Bolj natančno: obe strani sta nenegativni in imata
 kvadrat ab).
 trditev: MAT-SS-2/koreni#koren-produkta
 besedilo: »$\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$« -/
 theorem koren_produkta {a b : ℝ} (ha : 0 ≤ a) (_hb : 0 ≤ b) : √(a * b) = √a * √b := Real.sqrt_mul ha b
-
-/-- Predpostavke trditve `koren_produkta` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 3 ∧ (0:ℝ) ≤ 12 := by norm_num
-
-/-- Predpostavke trditve `koren_produkta` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 3 ∧ (0:ℝ) ≤ 12 := by norm_num
-  koren_produkta (ha := w.1) (_hb := w.2)
+example := have w : (0:ℝ) ≤ 3 ∧ (0:ℝ) ≤ 12 := (by norm_num); koren_produkta (ha := w.1) (_hb := w.2)
 
 /-- Bolj natančno: dokaz pravila za produkt po korakih: (√a√b)² = √a² · √b² = ab in √a√b ≥ 0, zato je to √(ab).
 trditev: MAT-SS-2/koreni#koren-produkta-dokaz
@@ -410,14 +308,7 @@ theorem koren_produkta_dokaz {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (√a * √b) ^ 2 = √a ^ 2 * √b ^ 2 ∧ √a ^ 2 * √b ^ 2 = a * b ∧ 0 ≤ √a * √b ∧ √a * √b = √(a * b) := by
   refine ⟨by ring, by rw [Real.sq_sqrt ha, Real.sq_sqrt hb], by positivity, ?_⟩
   exact (Real.sqrt_mul ha b).symm
-
-/-- Predpostavke trditve `koren_produkta_dokaz` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 3 := by norm_num
-
-/-- Predpostavke trditve `koren_produkta_dokaz` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 3 := by norm_num
-  koren_produkta_dokaz (ha := w.1) (hb := w.2)
+example := have w : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 3 := (by norm_num); koren_produkta_dokaz (ha := w.1) (hb := w.2)
 
 /-- Pravila: primer √3 · √12 = √36 = 6.
 trditev: MAT-SS-2/koreni#primer-3-12
@@ -429,14 +320,7 @@ theorem primer_3_12 : √(3:ℝ) * √12 = √36 ∧ √(36:ℝ) = 6 := by
 trditev: MAT-SS-2/koreni#koren-kolicnika
 besedilo: »$\;\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$ za $a, b \ge 0$ (pri ulomku $b > 0$) (na pamet)« -/
 theorem koren_kolicnika {a b : ℝ} (_ha : 0 ≤ a) (hb : 0 < b) : √(a / b) = √a / √b := Real.sqrt_div' a hb.le
-
-/-- Predpostavke trditve `koren_kolicnika` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 25 ∧ (0:ℝ) < 4 := by norm_num
-
-/-- Predpostavke trditve `koren_kolicnika` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 25 ∧ (0:ℝ) < 4 := by norm_num
-  koren_kolicnika (_ha := w.1) (hb := w.2)
+example := have w : (0:ℝ) ≤ 25 ∧ (0:ℝ) < 4 := (by norm_num); koren_kolicnika (_ha := w.1) (hb := w.2)
 
 /-- Pravila: primer √(25/4) = 5/2.
 trditev: MAT-SS-2/koreni#primer-25-4
@@ -450,14 +334,7 @@ besedilo: »$\sqrt[n]{a \cdot b} = \sqrt[n]{a} \cdot \sqrt[n]{b}$« -/
 theorem koren_n_produkta (n : ℕ) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     koren n (a * b) = koren n a * koren n b := by
   simp only [koren, mul_nonneg ha hb, ha, hb, ↓reduceIte]; rw [Real.mul_rpow ha hb]
-
-/-- Predpostavke trditve `koren_n_produkta` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 4 := by norm_num
-
-/-- Predpostavke trditve `koren_n_produkta` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 4 := by norm_num
-  koren_n_produkta (ha := w.1) (hb := w.2)
+example := have w : (0:ℝ) ≤ 2 ∧ (0:ℝ) ≤ 4 := (by norm_num); koren_n_produkta (ha := w.1) (hb := w.2)
 
 /-- Pravila in premisli k racionalizaciji: ∛2 · ∛4 = ∛8 = 2.
 trditev: MAT-SS-2/koreni#primer-kub-2-4
@@ -475,14 +352,7 @@ theorem koren_korena (m n : ℕ) {a : ℝ} (ha : 0 ≤ a) : koren m (koren n a) 
   simp only [h, ↓reduceIte]
   rw [← Real.rpow_mul ha]
   congr 1; push_cast; rw [mul_inv]; ring
-
-/-- Predpostavke trditve `koren_korena` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 16 := by norm_num
-
-/-- Predpostavke trditve `koren_korena` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 16 := by norm_num
-  koren_korena (ha := w)
+example := have w : (0:ℝ) ≤ 16 := (by norm_num); koren_korena (ha := w)
 
 /-- Pravila: primer √(√16) = ∜16 = 2.
 trditev: MAT-SS-2/koreni#primer-16
@@ -509,8 +379,9 @@ theorem vsota_ni_pravilo : ¬ ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → √(a + b) 
 /-- Premisli: diagonala lista ni 15 + 15 = 30 cm, ampak √(15² + 15²) ≈ 21,2 cm.
 trditev: MAT-SS-2/koreni#diagonala-ni-30
 besedilo: »Zato tudi diagonala lista ni $15 + 15 = 30\,\text{cm}$, ampak $\sqrt{15^2 + 15^2} \approx 21{,}2\,\text{cm}$.« -/
-theorem diagonala_ni_30 : √((15:ℝ) ^ 2 + 15 ^ 2) ≠ 15 + 15 := by
-  have := uvod_diagonale; rw [this.1]; intro h; linarith [this.2.2.1]
+theorem diagonala_ni_30 : √((15:ℝ) ^ 2 + 15 ^ 2) ≠ 15 + 15 ∧ (15:ℝ) + 15 = 30 ∧ |√((15:ℝ) ^ 2 + 15 ^ 2) - 21.2| < 0.05 := by
+  obtain ⟨h, a, b, -⟩ := uvod_diagonale; rw [h]
+  exact ⟨fun h => by linarith, by norm_num, by rw [abs_lt]; constructor <;> linarith⟩
 
 /-- Ocena korena: 4² = 16, 5² = 25, zato 4 < √20 < 5; 4,4² = 19,36, 4,5² = 20,25, zato 4,4 < √20 < 4,5.
 trditev: MAT-SS-2/koreni#ocena-20
@@ -559,14 +430,7 @@ trditev: MAT-SS-2/koreni#delno-korenjenje
 besedilo: »$$\sqrt{a^2 \cdot b} = a\sqrt{b} \quad (a \ge 0,\ b \ge 0).$$« -/
 theorem delno_korenjenje {a b : ℝ} (ha : 0 ≤ a) (_hb : 0 ≤ b) : √(a ^ 2 * b) = a * √b := by
   rw [Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha]
-
-/-- Predpostavke trditve `delno_korenjenje` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 6 ∧ (0:ℝ) ≤ 2 := by norm_num
-
-/-- Predpostavke trditve `delno_korenjenje` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 6 ∧ (0:ℝ) ≤ 2 := by norm_num
-  delno_korenjenje (ha := w.1) (_hb := w.2)
+example := have w : (0:ℝ) ≤ 6 ∧ (0:ℝ) ≤ 2 := (by norm_num); delno_korenjenje (ha := w.1) (_hb := w.2)
 
 /-- Razlaga 5 in Pogoste napake: √72 = √(36 · 2) = 6√2; tudi √72 = 2√18 drži.
 trditev: MAT-SS-2/koreni#koren72
@@ -587,14 +451,7 @@ theorem delno_18a3 {a : ℝ} (ha : 0 ≤ a) : √(18 * a ^ 3) = √(9 * a ^ 2 * 
   refine ⟨by ring_nf, ?_⟩
   rw [show 9 * a ^ 2 * (2 * a) = (3 * a) ^ 2 * (2 * a) by ring]
   exact delno_korenjenje (by positivity) (by positivity)
-
-/-- Predpostavke trditve `delno_18a3` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 1 := by norm_num
-
-/-- Predpostavke trditve `delno_18a3` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 1 := by norm_num
-  delno_18a3 (ha := w)
+example := have w : (0:ℝ) ≤ 1 := (by norm_num); delno_18a3 (ha := w)
 
 /-- Razlaga 5 in Korak za korakom: ∛54 = ∛(27 · 2) = 3∛2 ≈ 3,78.
 trditev: MAT-SS-2/koreni#kub54
@@ -622,14 +479,7 @@ theorem racionalizacija (a : ℝ) {b : ℝ} (hb : 0 < b) :
     a / √b = a * √b / (√b * √b) ∧ a * √b / (√b * √b) = a * √b / b := by
   have hne : √b ≠ 0 := (Real.sqrt_pos.mpr hb).ne'
   exact ⟨(mul_div_mul_right a (√b) hne).symm, by rw [Real.mul_self_sqrt hb.le]⟩
-
-/-- Predpostavke trditve `racionalizacija` se dajo izpolniti. -/
-example : (0:ℝ) < 3 := by norm_num
-
-/-- Predpostavke trditve `racionalizacija` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) < 3 := by norm_num
-  racionalizacija (hb := w)
+example := have w : (0:ℝ) < 3 := (by norm_num); racionalizacija (hb := w)
 
 /-- Razlaga 6 (konjugirani izraz): (√a + √b)(√a − √b) = a − b za a, b ≥ 0; Bolj natančno:
 (u − v)(u + v) = u² − v².
@@ -637,14 +487,7 @@ trditev: MAT-SS-2/koreni#konjugirani
 besedilo: »\left(\sqrt{a} + \sqrt{b}\right)\left(\sqrt{a} - \sqrt{b}\right) = a - b« -/
 theorem konjugirani {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : (√a + √b) * (√a - √b) = a - b := by
   linear_combination (Real.sq_sqrt ha) - (Real.sq_sqrt hb)
-
-/-- Predpostavke trditve `konjugirani` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 7 ∧ (0:ℝ) ≤ 2 := by norm_num
-
-/-- Predpostavke trditve `konjugirani` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 7 ∧ (0:ℝ) ≤ 2 := by norm_num
-  konjugirani (ha := w.1) (hb := w.2)
+example := have w : (0:ℝ) ≤ 7 ∧ (0:ℝ) ≤ 2 := (by norm_num); konjugirani (ha := w.1) (hb := w.2)
 
 /-- Pomožna trditev (orodje za dokaze v tej datoteki).
 trditev: MAT-SS-2/koreni#razlika-kvadratov
@@ -659,14 +502,7 @@ theorem racionalizacija_razlike {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab :
   have hne : √a - √b ≠ 0 := by
     intro h; exact hab ((Real.sqrt_inj ha hb).mp (sub_eq_zero.mp h))
   rw [div_eq_div_iff hne (sub_ne_zero.mpr hab), ← konjugirani ha hb]; ring
-
-/-- Predpostavke trditve `racionalizacija_razlike` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 5 ∧ (0:ℝ) ≤ 2 ∧ (5:ℝ) ≠ 2 := by norm_num
-
-/-- Predpostavke trditve `racionalizacija_razlike` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 5 ∧ (0:ℝ) ≤ 2 ∧ (5:ℝ) ≠ 2 := by norm_num
-  racionalizacija_razlike (ha := w.1) (hb := w.2.1) (hab := w.2.2)
+example := have w : (0:ℝ) ≤ 5 ∧ (0:ℝ) ≤ 2 ∧ (5:ℝ) ≠ 2 := (by norm_num); racionalizacija_razlike (ha := w.1) (hb := w.2.1) (hab := w.2.2)
 
 /-- Razlaga 6: 3/(2 + √3) = 3(2 − √3)/(4 − 3) = 6 − 3√3; preverjanje 3/3,732 ≈ 0,804 in 6 − 5,196 = 0,804
 (6 − 3√3 ≈ 0,804).
@@ -684,13 +520,14 @@ theorem racionalizacija_2_3 : 3 / (2 + √3) = 3 * (2 - √3) / (4 - 3) ∧ 3 * 
 /-- Premisli (racionalizacija kubičnega korena): 1/∛2 = ∛4/2, ker je ∛2 · ∛4 = 2; ∛2 · ∛2 = ∛4.
 trditev: MAT-SS-2/koreni#racionalizacija-kub
 besedilo: »S $\sqrt[3]{4}$, ker je $\sqrt[3]{2} \cdot \sqrt[3]{4} = \sqrt[3]{8} = 2$. Torej je $\dfrac{1}{\sqrt[3]{2}} = \dfrac{\sqrt[3]{4}}{2}$. Razširitev s $\sqrt[3]{2}$ ne zadošča, ker je $\sqrt[3]{2} \cdot \sqrt[3]{2} = \sqrt[3]{4}$ še vedno koren.« -/
-theorem racionalizacija_kub : 1 / koren 3 2 = koren 3 4 / 2 ∧ koren 3 2 * koren 3 2 = koren 3 4 := by
+theorem racionalizacija_kub : 1 / koren 3 2 = koren 3 4 / 2 ∧ koren 3 2 * koren 3 2 = koren 3 4 ∧
+    koren 3 2 * koren 3 4 = koren 3 8 ∧ koren 3 8 = 2 := by
   obtain ⟨h1, h2⟩ := primer_kub_2_4
   have hpos : 0 < koren 3 2 := by
     have := (koren_med (n := 3) (a := 2) (lo := 1) (hi := 2) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num) (by norm_num)).1
     linarith
-  refine ⟨?_, ?_⟩
+  refine ⟨?_, ?_, primer_kub_2_4⟩
   · rw [div_eq_div_iff hpos.ne' (by norm_num)]; rw [h2] at h1; linarith
   · rw [← koren_n_produkta 3 (by norm_num) (by norm_num)]; norm_num
 
@@ -715,14 +552,7 @@ theorem kub4_iracionalen : 1 < koren 3 4 ∧ koren 3 4 < 2 ∧ Irrational (koren
 trditev: MAT-SS-2/koreni#iracionalen
 besedilo: »Kvadratni koren naravnega števila, ki ni popolni kvadrat, je iracionalen« -/
 theorem iracionalen (n : ℕ) (h : ¬ IsSquare n) : Irrational (√(n:ℝ)) := irrational_sqrt_natCast_iff.mpr h
-
-/-- Predpostavke trditve `iracionalen` se dajo izpolniti. -/
-example : ¬ IsSquare (2:ℕ) := Nat.prime_two.not_isSquare
-
-/-- Predpostavke trditve `iracionalen` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : ¬ IsSquare (2:ℕ) := Nat.prime_two.not_isSquare
-  iracionalen (h := w)
+example := have w : ¬ IsSquare (2:ℕ) := Nat.prime_two.not_isSquare; iracionalen (h := w)
 
 /-- Razlaga 7, Ustno vprašanje 3, Bolj natančno: √2, √3, √5 in √13 so iracionalni.
 trditev: MAT-SS-2/koreni#iracionalni
@@ -738,14 +568,7 @@ trditev: MAT-SS-2/koreni#decimalke-ne-koncajo
 besedilo: »Njihove decimalke se nikoli ne končajo,« -/
 theorem decimalke_ne_koncajo {x : ℝ} (hx : Irrational x) (m : ℤ) (k : ℕ) : x ≠ m / 10 ^ k := by
   have := hx.ne_rat ((m : ℚ) / 10 ^ k); push_cast at this; exact this
-
-/-- Predpostavke trditve `decimalke_ne_koncajo` se dajo izpolniti. -/
-example : Irrational √(2:ℝ) := irrational_sqrt_two
-
-/-- Predpostavke trditve `decimalke_ne_koncajo` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : Irrational √(2:ℝ) := irrational_sqrt_two
-  decimalke_ne_koncajo (hx := w)
+example := have w : Irrational √(2:ℝ) := irrational_sqrt_two; decimalke_ne_koncajo (hx := w)
 
 /-- Razlaga 7: decimalke √2, √3, √5 in √13 se nikoli ne končajo.
 trditev: MAT-SS-2/koreni#decimalke-korenov
@@ -758,21 +581,16 @@ theorem decimalke_korenov (m : ℤ) (k : ℕ) : √(2:ℝ) ≠ m / 10 ^ k ∧ �
 /-- Ustno vprašanje 3 (koraki dokaza): iz p² = 2q² sledi, da je p sod; p = 2r da q² = 2r², torej je sod tudi q.
 trditev: MAT-SS-2/koreni#dokaz-koraki
 besedilo: »Potem je $p^2 = 2q^2$, torej je $p^2$ sodo, zato je sodo tudi $p$. Zapišemo $p = 2r$ in dobimo $4r^2 = 2q^2$, torej $q^2 = 2r^2$ in je sodo tudi $q$.« -/
-theorem dokaz_koraki (p q : ℤ) (h : p ^ 2 = 2 * q ^ 2) : Even p ∧ Even q := by
-  have hp : Even p := by
-    have : Even (p ^ 2) := ⟨q ^ 2, by rw [h]; ring⟩
-    exact (Int.even_pow.mp this).1
-  obtain ⟨r, hr⟩ := hp
-  have hq2 : q ^ 2 = 2 * r ^ 2 := by rw [hr] at h; linarith
-  exact ⟨⟨r, hr⟩, (Int.even_pow.mp ⟨r ^ 2, by rw [hq2]; ring⟩).1⟩
-
-/-- Predpostavke trditve `dokaz_koraki` se dajo izpolniti. -/
-example : (0:ℤ) ^ 2 = 2 * 0 ^ 2 := by norm_num
-
-/-- Predpostavke trditve `dokaz_koraki` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℤ) ^ 2 = 2 * 0 ^ 2 := by norm_num
-  dokaz_koraki (h := w)
+theorem dokaz_koraki : (∀ p m : ℤ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p) ∧
+    (∀ p r q : ℤ, p = 2 * r → ((p ^ 2 = 2 * q ^ 2 ↔ 4 * r ^ 2 = 2 * q ^ 2) ∧ (4 * r ^ 2 = 2 * q ^ 2 ↔ q ^ 2 = 2 * r ^ 2))) ∧
+    ∀ p q : ℤ, p ^ 2 = 2 * q ^ 2 → Even p ∧ Even q := by
+  have s : ∀ p m : ℤ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p := fun p m h =>
+    have e : Even (p ^ 2) := ⟨m, by rw [h]; ring⟩
+    ⟨e, (Int.even_pow.mp e).1⟩
+  refine ⟨s, fun p r q h => ⟨by rw [h, show (2 * r) ^ 2 = 4 * r ^ 2 by ring], by omega⟩, fun p q h => ?_⟩
+  obtain ⟨r, hr⟩ := (s p _ h).2
+  exact ⟨(s p _ h).2, (s q (r ^ 2) (by rw [hr] at h; linarith)).2⟩
+example := And.intro (dokaz_koraki.1 4 8 (by norm_num)) (dokaz_koraki.2.1 6 3 5 (by norm_num))
 
 /-- Razlaga 7 (koren kot hipotenuza): kateti 1 in 1 dasta √2, 1 in 2 dasta √5, 2 in 3 dasta √13.
 trditev: MAT-SS-2/koreni#hipotenuze
@@ -785,15 +603,7 @@ po vrsti √2, √3, √4 = 2, √5.
 trditev: MAT-SS-2/koreni#spirala
 besedilo: »Nova hipotenuza je $\sqrt{n + 1}$, saj je $\left(\sqrt{n}\right)^2 + 1^2 = n + 1$.« -/
 theorem spirala (n : ℝ) (hn : 0 ≤ n) : √(√n ^ 2 + 1 ^ 2) = √(n + 1) := by rw [Real.sq_sqrt hn]; ring_nf
-
-/-- Predpostavke trditve `spirala` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 1 := by norm_num
-
-/-- Predpostavke trditve `spirala` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 1 := by norm_num
-  spirala (hn := w)
-
+example := have w : (0:ℝ) ≤ 1 := (by norm_num); spirala (hn := w)
 /-- Pomožna trditev (orodje za dokaze v tej datoteki).
 pomozno -/
 theorem spirala_prvi : √(4:ℝ) = 2 := sqrt4
@@ -841,18 +651,11 @@ trditev: MAT-SS-2/koreni#potenca-1-n
 besedilo: »$a^{\frac{1}{n}} = \sqrt[n]{a}$« -/
 theorem potenca_1_n {n : ℕ} {a : ℝ} (ha : 0 ≤ a) : a ^ ((1:ℝ) / n) = koren n a := by
   simp only [koren, ha, ↓reduceIte, one_div]
-
-/-- Predpostavke trditve `potenca_1_n` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 200 := by norm_num
-
-/-- Predpostavke trditve `potenca_1_n` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 200 := by norm_num
-  potenca_1_n (n := 2) (ha := w)
+example := have w : (0:ℝ) ≤ 200 := (by norm_num); potenca_1_n (n := 2) (ha := w)
 
 /-- Razlaga 8 in Primer 6 b): ∛(−20) = −∛20 ≈ −2,714.
 trditev: MAT-SS-2/koreni#kub-m20
-besedilo: »Lihi koren negativnega števila je realen: $\sqrt[3]{-20} \approx -2{,}714$. Nekatera računala pri potenci $(-20)^{1/3}$ javijo napako, tedaj izračunaš $-\sqrt[3]{20}$.« -/
+besedilo: »Lihi koren negativnega števila je realen: $\sqrt[3]{-20} \approx -2{,}714$.« -/
 theorem kub_m20 : koren 3 (-20) = -koren 3 20 ∧ -2.7145 < koren 3 (-20) ∧ koren 3 (-20) < -2.7135 := by
   have e : koren 3 (-20) = -koren 3 20 := by
     simp only [koren]; norm_num
@@ -860,10 +663,11 @@ theorem kub_m20 : koren 3 (-20) = -koren 3 20 ∧ -2.7145 < koren 3 (-20) ∧ ko
     (by norm_num) (by norm_num) (by norm_num)
   exact ⟨e, by rw [e]; linarith, by rw [e]; linarith⟩
 
-/-- Razlaga 8: sodi koren negativnega števila ni realen (npr. ni realnega b z b² = −20).
+/-- Razlaga 8: sodi koren negativnega števila ni realen: za sod n > 0 in a < 0 ni realnega b z bⁿ = a.
 trditev: MAT-SS-2/koreni#sodi-negativen
 besedilo: »Sodi koren negativnega števila računalo zavrne z napako, ker ni realen.« -/
-theorem sodi_negativen : ¬ ∃ b : ℝ, b ^ 2 = -20 := enacba_sod_neg even_two (by norm_num)
+theorem sodi_negativen {n : ℕ} (hn : Even n) {a : ℝ} (ha : a < 0) : ¬ ∃ b : ℝ, b ^ n = a := enacba_sod_neg hn ha
+example := sodi_negativen (n := 2) even_two (a := -20) (by norm_num)
 
 /-- Razlaga 8: preverjanje 3,684³ ≈ 50,0 in ocena 27 < 50 < 64, zato je 3 < ∛50 < 4.
 trditev: MAT-SS-2/koreni#preverjanje-50
@@ -892,6 +696,13 @@ theorem primer1 : √(50:ℝ) + √18 - √8 = 6 * √2 := by
     _ = (5 + 3 - 2) * √2 := by ring
     _ = 6 * √2 := by norm_num
 
+/-- Primer 1, korak 2: 5√2 + 3√2 − 2√2 = (5 + 3 − 2)√2 = 6√2, in to je po koraku 1 vrednost izraza √50 + √18 − √8.
+trditev: MAT-SS-2/koreni#primer1-sestevanje
+besedilo: »Zdaj imamo istovrstne korene: $5\sqrt{2} + 3\sqrt{2} - 2\sqrt{2} = (5 + 3 - 2)\sqrt{2} = 6\sqrt{2}$.« -/
+theorem primer1_sestevanje : 5 * √2 + 3 * √2 - 2 * √(2:ℝ) = (5 + 3 - 2) * √2 ∧ (5 + 3 - 2) * √(2:ℝ) = 6 * √2 ∧
+    √(50:ℝ) + √18 - √8 = 5 * √2 + 3 * √2 - 2 * √2 :=
+  ⟨by ring, by norm_num, by rw [primer1]; ring⟩
+
 /-- Primer 1, preverjanje: √50 ≈ 7,0711, √18 ≈ 4,2426, √8 ≈ 2,8284, 7,0711 + 4,2426 − 2,8284 = 8,4853 in
 6√2 ≈ 8,4853.
 trditev: MAT-SS-2/koreni#primer1-preverjanje
@@ -906,28 +717,35 @@ theorem primer1_preverjanje :
   obtain ⟨g, h⟩ := s2
   exact ⟨a, b, c, d, e, f, by norm_num, by linarith, by linarith⟩
 
+/-- Formula primera 2: a/√b = a√b/b za b > 0 in (√a − √b)(√a + √b) = a − b za a, b ≥ 0.
+trditev: MAT-SS-2/koreni#formula2
+besedilo: »$\dfrac{a}{\sqrt{b}} = \dfrac{a\sqrt{b}}{b}$ in $\;\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$« -/
+theorem formula2 (a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) : a / √b = a * √b / b ∧ (√a - √b) * (√a + √b) = a - b :=
+  ⟨(racionalizacija a hb).1.trans (racionalizacija a hb).2, by rw [mul_comm]; exact konjugirani ha hb.le⟩
+example := formula2 7 2 (by norm_num) (by norm_num)
+
 /-- Primer 2 a): 6/√3 = 6√3/(√3 · √3) = 6√3/3 = 2√3.
 trditev: MAT-SS-2/koreni#primer2a
 besedilo: »a) Razširimo s $\sqrt{3}$: $\dfrac{6}{\sqrt{3}} = \dfrac{6\sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \dfrac{6\sqrt{3}}{3} = 2\sqrt{3}$.« -/
-theorem primer2a : 6 / √(3:ℝ) = 2 * √3 := by
-  obtain ⟨h1, h2⟩ := racionalizacija 6 (b := 3) (by norm_num)
-  calc 6 / √(3:ℝ) = 6 * √3 / (√3 * √3) := h1
-    _ = 6 * √3 / 3 := h2
-    _ = 2 * √3 := by ring
+theorem primer2a : 6 / √(3:ℝ) = 6 * √3 / (√3 * √3) ∧ 6 * √3 / (√3 * √3) = 6 * √(3:ℝ) / 3 ∧ 6 * √(3:ℝ) / 3 = 2 * √3 :=
+  ⟨(racionalizacija 6 (by norm_num)).1, (racionalizacija 6 (by norm_num)).2, by ring⟩
+
+/-- Primer 2 b), korak 2: razširitev s konjugiranim izrazom √7 + √2 da imenovalec 7 − 2 in vrednosti ne spremeni.
+trditev: MAT-SS-2/koreni#primer2b-razsiritev
+besedilo: »$$\frac{10}{\sqrt{7} - \sqrt{2}} \cdot \frac{\sqrt{7} + \sqrt{2}}{\sqrt{7} + \sqrt{2}} = \frac{10\left(\sqrt{7} + \sqrt{2}\right)}{7 - 2}.$$« -/
+theorem primer2b_razsiritev : 10 / (√7 - √(2:ℝ)) * ((√7 + √2) / (√7 + √2)) = 10 * (√7 + √2) / (7 - 2) ∧
+    10 / (√7 - √(2:ℝ)) * ((√7 + √2) / (√7 + √2)) = 10 / (√7 - √2) := by
+  have hp : √7 + √(2:ℝ) ≠ 0 := by positivity
+  refine ⟨?_, by rw [div_self hp, mul_one]⟩
+  rw [div_mul_div_comm, (formula2 7 2 (by norm_num) (by norm_num)).2]
 
 /-- Primer 2 b): 10/(√7 − √2) · (√7 + √2)/(√7 + √2) = 10(√7 + √2)/(7 − 2) = 10(√7 + √2)/5 = 2(√7 + √2)
 = 2√7 + 2√2.
 trditev: MAT-SS-2/koreni#primer2b
 besedilo: »Imenovalec je $7 - 2 = 5$, zato je rezultat $\dfrac{10\left(\sqrt{7} + \sqrt{2}\right)}{5} = 2\left(\sqrt{7} + \sqrt{2}\right) = 2\sqrt{7} + 2\sqrt{2}$.« -/
-theorem primer2b : 10 / (√7 - √(2:ℝ)) = 2 * √7 + 2 * √2 := by
-  have hp : √7 + √(2:ℝ) ≠ 0 := by positivity
-  have hk : (√7 - √(2:ℝ)) * (√7 + √2) = 7 - 2 := by
-    rw [mul_comm]; exact konjugirani (by norm_num) (by norm_num)
-  calc 10 / (√7 - √(2:ℝ)) = 10 / (√7 - √2) * ((√7 + √2) / (√7 + √2)) := by rw [div_self hp, mul_one]
-    _ = 10 * (√7 + √2) / (7 - 2) := by rw [div_mul_div_comm, hk]
-    _ = 10 * (√7 + √2) / 5 := by norm_num
-    _ = 2 * (√7 + √2) := by ring
-    _ = 2 * √7 + 2 * √2 := by ring
+theorem primer2b : (7:ℝ) - 2 = 5 ∧ 10 / (√7 - √(2:ℝ)) = 10 * (√7 + √2) / 5 ∧ 10 * (√7 + √(2:ℝ)) / 5 = 2 * (√7 + √2) ∧
+    2 * (√7 + √(2:ℝ)) = 2 * √7 + 2 * √2 :=
+  ⟨by norm_num, by rw [← primer2b_razsiritev.2, primer2b_razsiritev.1]; norm_num, by ring, by ring⟩
 
 /-- Primer 2, preverjanje: 10/(2,6458 − 1,4142) ≈ 8,120 in 2 · 2,6458 + 2 · 1,4142 ≈ 8,120 (tudi točna
 vrednost 2√7 + 2√2 ≈ 8,120).
@@ -937,6 +755,50 @@ theorem primer2_preverjanje : 8.1195 < (10:ℝ) / (2.6458 - 1.4142) ∧ (10:ℝ)
     (2:ℝ) * 2.6458 + 2 * 1.4142 = 8.12 ∧ 8.1195 < 2 * √7 + 2 * √(2:ℝ) ∧ 2 * √7 + 2 * √(2:ℝ) < 8.1205 := by
   obtain ⟨a, b⟩ := s7; obtain ⟨c, d⟩ := s2
   exact ⟨by norm_num, by norm_num, by norm_num, by linarith, by linarith⟩
+
+/-- Formula primera 3: stranica s ≥ 0 kvadrata s ploščino S (s² = S) je √S; √(a²·b) = a√b za a, b ≥ 0; a/√b = a√b/b za b > 0.
+trditev: MAT-SS-2/koreni#formula3
+besedilo: »$s = \sqrt{S}$, $\;\sqrt{a^2 \cdot b} = a\sqrt{b}$ in $\;\dfrac{a}{\sqrt{b}} = \dfrac{a\sqrt{b}}{b}$« -/
+theorem formula3 {s S a b : ℝ} (hs : 0 ≤ s) (hS : s ^ 2 = S) (ha : 0 ≤ a) (hb : 0 < b) : s = √S ∧ √(a ^ 2 * b) = a * √b ∧
+    a / √b = a * √b / b :=
+  ⟨by rw [← hS, Real.sqrt_sq hs], delno_korenjenje ha hb.le, (formula2 a b ha hb).1⟩
+example := formula3 (s := 3) (S := 9) (a := 5) (b := 2) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Primer 3, korak 1: stranica s ≥ 0 ploščice s ploščino s² = 50 je √50 = √(25 · 2) = 5√2 ≈ 7,07.
+trditev: MAT-SS-2/koreni#primer3-stranica
+besedilo: »Kvadrat s ploščino $S$ ima stranico $\sqrt{S}$: $s = \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}\,\text{cm} \approx 7{,}07\,\text{cm}$.« -/
+theorem primer3_stranica (s : ℝ) (hs : 0 ≤ s) : (s ^ 2 = 50 ↔ s = √50) ∧ √(50:ℝ) = √(25 * 2) ∧ √((25:ℝ) * 2) = 5 * √2 ∧
+    7.065 < 5 * √(2:ℝ) ∧ 5 * √(2:ℝ) < 7.075 :=
+  ⟨⟨fun h => by rw [← h, Real.sqrt_sq hs], fun h => by rw [h]; exact Real.sq_sqrt (by norm_num)⟩, sqrt50.1, sqrt50.2,
+    sim_50.2.2.1, sim_50.2.2.2.1⟩
+example := primer3_stranica (√50) (Real.sqrt_nonneg _)
+
+/-- Primer 3, korak 2: število ploščic x (x · 5√2 = 100) je 100/(5√2) = 20/√2.
+trditev: MAT-SS-2/koreni#primer3-stevilo
+besedilo: »Število ploščic je dolžina stene, deljena s stranico: $\dfrac{100}{5\sqrt{2}} = \dfrac{20}{\sqrt{2}}$.« -/
+theorem primer3_stevilo (x : ℝ) : (x * (5 * √2) = 100 ↔ x = 100 / (5 * √2)) ∧ 100 / (5 * √(2:ℝ)) = 20 / √2 := by
+  have hne : √(2:ℝ) ≠ 0 := by positivity
+  exact ⟨(eq_div_iff (mul_ne_zero (by norm_num) hne)).symm, by field_simp; ring⟩
+
+/-- Primer 3, korak 3: 20/√2 = 20√2/2 = 10√2 ≈ 14,14.
+trditev: MAT-SS-2/koreni#primer3-racionalizacija
+besedilo: »Racionaliziramo, da namesto deljenja s korenom množimo: $\dfrac{20}{\sqrt{2}} = \dfrac{20\sqrt{2}}{2} = 10\sqrt{2} \approx 14{,}14$.« -/
+theorem primer3_racionalizacija : 20 / √(2:ℝ) = 20 * √2 / 2 ∧ 20 * √(2:ℝ) / 2 = 10 * √2 ∧ 14.135 < 10 * √(2:ℝ) ∧
+    10 * √(2:ℝ) < 14.145 :=
+  ⟨(formula2 20 2 (by norm_num) (by norm_num)).1, by ring, by linarith [s2.1], by linarith [s2.2]⟩
+
+/-- Primer 3, korak 4: 14 ploščic s stranico 5√2 gre ob steno 100, 15 ne; zasedejo 14 · 5√2 = 70√2 ≈ 98,99.
+trditev: MAT-SS-2/koreni#primer3-celih
+besedilo: »Celih ploščic je $14$. Zasedejo $14 \cdot 5\sqrt{2} = 70\sqrt{2} \approx 98{,}99\,\text{cm}$.« -/
+theorem primer3_celih : (∀ k : ℕ, k * (5 * √(2:ℝ)) ≤ 100 ↔ k ≤ 14) ∧ 14 * (5 * √(2:ℝ)) = 70 * √2 ∧
+    98.985 < 70 * √(2:ℝ) ∧ 70 * √(2:ℝ) < 98.995 := by
+  obtain ⟨a, b⟩ := s2
+  refine ⟨fun k => ⟨fun h => ?_, fun h => ?_⟩, by ring, by linarith, by linarith⟩
+  · by_contra hk
+    have : (15:ℝ) ≤ k := by exact_mod_cast (not_le.mp hk)
+    nlinarith
+  · have : (k:ℝ) ≤ 14 := by exact_mod_cast h
+    nlinarith
 
 /-- Primer 3: stranica s = √50 = √(25 · 2) = 5√2 ≈ 7,07; število ploščic 100/(5√2) = 20/√2 = 20√2/2 = 10√2
 ≈ 14,14; celih ploščic je ⌊10√2⌋ = 14; zasedejo 14 · 5√2 = 70√2 ≈ 98,99 cm; ostane 100 − 70√2 ≈ 1,01 cm
@@ -958,6 +820,17 @@ theorem primer3 :
   · field_simp; ring
   · rw [div_eq_div_iff hne (by norm_num)]; linear_combination (-20) * sq2
   · ring
+
+/-- Formula primera 4: (√a ± √b)² = a ± 2√(ab) + b in (√a − √b)(√a + √b) = a − b za a, b ≥ 0.
+trditev: MAT-SS-2/koreni#formula4
+besedilo: »$\left(\sqrt{a} \pm \sqrt{b}\right)^2 = a \pm 2\sqrt{ab} + b$ in $\;\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$« -/
+theorem formula4 {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : (√a + √b) ^ 2 = a + 2 * √(a * b) + b ∧
+    (√a - √b) ^ 2 = a - 2 * √(a * b) + b ∧ (√a - √b) * (√a + √b) = a - b := by
+  have h := koren_produkta ha hb
+  refine ⟨?_, ?_, by rw [mul_comm]; exact konjugirani ha hb⟩ <;> rw [h]
+  · linear_combination Real.sq_sqrt ha + Real.sq_sqrt hb
+  · linear_combination Real.sq_sqrt ha + Real.sq_sqrt hb
+example := formula4 (a := 3) (b := 2) (by norm_num) (by norm_num)
 
 /-- Primer 4: prvi ulomek (√3 + √2)/(√3 − √2) razširimo s √3 + √2: imenovalec 3 − 2 = 1, števec
 (√3 + √2)² = 3 + 2√6 + 2 = 5 + 2√6.
@@ -981,7 +854,8 @@ besedilo: »Drugi ulomek: imenovalec je $3 - 2 = 1$, števec $\left(\sqrt{3} - \
 theorem primer4 : (√3 - √(2:ℝ)) / (√3 + √2) = 5 - 2 * √6 ∧
     (√3 + √(2:ℝ)) / (√3 - √2) - (√3 - √2) / (√3 + √2) = 4 * √6 ∧
     9.8985 < 5 + 2 * √(6:ℝ) ∧ 5 + 2 * √(6:ℝ) < 9.8995 ∧ 0.1005 < 5 - 2 * √(6:ℝ) ∧ 5 - 2 * √(6:ℝ) < 0.1015 ∧
-    (9.899:ℝ) - 0.101 = 9.798 ∧ 9.7975 < 4 * √(6:ℝ) ∧ 4 * √(6:ℝ) < 9.7985 := by
+    (9.899:ℝ) - 0.101 = 9.798 ∧ 9.7975 < 4 * √(6:ℝ) ∧ 4 * √(6:ℝ) < 9.7985 ∧ (√3 - √(2:ℝ)) ^ 2 = 3 - 2 * √6 + 2 ∧
+    (√3 + √(2:ℝ)) * (√3 - √2) = 3 - 2 ∧ (3:ℝ) - 2 = 1 ∧ 3 - 2 * √(6:ℝ) + 2 = 5 - 2 * √6 ∧ (5 + 2 * √(6:ℝ)) - (5 - 2 * √6) = 4 * √6 := by
   have hp : √3 + √(2:ℝ) ≠ 0 := by positivity
   have h6 : √(3:ℝ) * √2 = √6 := by rw [← Real.sqrt_mul (by norm_num)]; norm_num
   have hk : (√3 + √(2:ℝ)) * (√3 - √2) = 3 - 2 := konjugirani (by norm_num) (by norm_num)
@@ -991,7 +865,17 @@ theorem primer4 : (√3 - √(2:ℝ)) / (√3 + √2) = 5 - 2 * √6 ∧
     · intro h; have := (Real.sqrt_inj (by norm_num) (by norm_num)).mp h; norm_num at this
   obtain ⟨a, b⟩ := s6
   refine ⟨h2, by rw [primer4_prvi.2.2.2, h2]; ring, by linarith, by linarith, by linarith, by linarith,
-    by norm_num, by linarith, by linarith⟩
+    by norm_num, by linarith, by linarith, by linear_combination sq3 + sq2 - 2 * h6, hk, by norm_num, by ring, by ring⟩
+
+/-- Primer 5, korak 1: 13 = 4 + 9 = 2² + 3², zato je hipotenuza c ≥ 0 trikotnika s katetama 2 in 3 (c² = 2² + 3²) dolga √13.
+trditev: MAT-SS-2/koreni#primer5-hipotenuza
+besedilo: »Število $13$ zapišemo kot vsoto kvadratov: $13 = 4 + 9 = 2^2 + 3^2$. Zato je $\sqrt{13}$ hipotenuza trikotnika s katetama $2\,\text{cm}$ in $3\,\text{cm}$.« -/
+theorem primer5_hipotenuza : (13:ℝ) = 4 + 9 ∧ (4:ℝ) + 9 = 2 ^ 2 + 3 ^ 2 ∧
+    ∀ c : ℝ, 0 ≤ c → (c ^ 2 = 2 ^ 2 + 3 ^ 2 ↔ c = √13) := by
+  refine ⟨by norm_num, by norm_num, fun c hc => ⟨fun h => ?_, fun h => ?_⟩⟩
+  · rw [show (13:ℝ) = c ^ 2 by rw [h]; norm_num, Real.sqrt_sq hc]
+  · rw [h, Real.sq_sqrt (by norm_num)]; norm_num
+example := (primer5_hipotenuza.2.2) (√13) (Real.sqrt_nonneg _)
 
 /-- Primer 5: 13 = 4 + 9 = 2² + 3², √(2² + 3²) = √13 ≈ 3,61; 7 = 16 − 9 = 4² − 3², √(16 − 9) = √7 ≈ 2,65;
 izmerjeno približno 3,6 cm in 2,6 cm.
@@ -1015,6 +899,16 @@ theorem sedem_ni_vsota (a b : ℤ) : a ^ 2 + b ^ 2 ≠ 7 := by
   have hb1 : -2 ≤ b := by nlinarith [sq_nonneg a]
   have hb2 : b ≤ 2 := by nlinarith [sq_nonneg a]
   interval_cases a <;> interval_cases b <;> norm_num at h
+
+/-- Formula primera 6: b = ⁿ√a pomeni bⁿ = a (pri sodem n za a, b ≥ 0, pri lihem za vse a, b).
+trditev: MAT-SS-2/koreni#formula6
+besedilo: »$b = \sqrt[n]{a}$ pomeni $b^n = a$« -/
+theorem formula6 {n : ℕ} (hn : 2 ≤ n) (a b : ℝ) : ((0 ≤ a ∧ 0 ≤ b) ∨ Odd n) → (b = koren n a ↔ b ^ n = a) := by
+  rintro (⟨ha, hb⟩ | h)
+  · exact (koren_sod (by omega) ha hb).symm
+  · exact (koren_lih h a b).symm
+example := And.intro (((formula6 (n := 4) (by norm_num) 16 2)) (Or.inl ⟨by norm_num, by norm_num⟩))
+  (((formula6 (n := 3) (by norm_num) (-8) (-2))) (Or.inr ⟨1, rfl⟩))
 
 /-- Primer 6 a): (−0,5)³ = −0,125, zato ∛(−0,125) = −0,5; 2³ = 8, 3³ = 27, zato ∛(8/27) = 2/3.
 trditev: MAT-SS-2/koreni#primer6a
@@ -1043,15 +937,150 @@ theorem primer6b_cetrti : 4.7285 < koren 4 500 ∧ koren 4 500 < 4.7295 ∧
     (by norm_num) (by norm_num) (by norm_num)
   exact ⟨a, b, by norm_num, by norm_num, by norm_num, by norm_num, by linarith, by linarith⟩
 
-/-- Primer 6 c): q⁵ = 1,3 ima edino realno rešitev q = ⁵√1,3 ≈ 1,0539 ≈ 1,054 (rast ≈ 5,4 %, ne 6 %:
+/-- Primer 6 c): vloga v z v(n + 1) = q·v(n) je po petih letih q⁵·v(0), to je 1,3·v(0) natanko pri q⁵ = 1,3; ta ima edino realno rešitev q = ⁵√1,3 ≈ 1,0539 ≈ 1,054 (rast ≈ 5,4 %, ne 6 %:
 1,06⁵ ≠ 1,3).
 trditev: MAT-SS-2/koreni#primer6c
-besedilo: »c) V petih letih se vloga pomnoži s $q^5$, zato velja enačba $q^5 = 1{,}3$ in $q = \sqrt[5]{1{,}3} \approx 1{,}0539$. 5. Odgovor: a) $-0{,}5$ in $\dfrac{2}{3}$; b) $\sqrt[3]{-20} \approx -2{,}714$ in $\sqrt[4]{500} \approx 4{,}729$; c) $q \approx 1{,}054$. Naložba vsako leto zraste za približno $5{,}4\,\%$, ne za $30\,\% : 5 = 6\,\%$.« -/
+besedilo: »c) V petih letih se vloga pomnoži s $q^5$, zato velja enačba $q^5 = 1{,}3$ in $q = \sqrt[5]{1{,}3} \approx 1{,}0539$.« -/
 theorem primer6c (q : ℝ) : (q ^ 5 = 1.3 ↔ q = koren 5 1.3) ∧ 1.05385 < koren 5 1.3 ∧ koren 5 1.3 < 1.05395 ∧
-    1.0535 < koren 5 1.3 ∧ koren 5 1.3 < 1.0545 ∧ (1.06:ℝ) ^ 5 ≠ 1.3 ∧ (30:ℝ) / 5 = 6 := by
+    1.0535 < koren 5 1.3 ∧ koren 5 1.3 < 1.0545 ∧ (1.06:ℝ) ^ 5 ≠ 1.3 ∧ (30:ℝ) / 5 = 6 ∧
+    ∀ v : ℕ → ℝ, v 0 ≠ 0 → (∀ n, v (n + 1) = q * v n) → (v 5 = q ^ 5 * v 0 ∧ (v 5 = 1.3 * v 0 ↔ q ^ 5 = 1.3)) := by
   obtain ⟨a, b⟩ := koren_med (n := 5) (a := 1.3) (lo := 1.05385) (hi := 1.05395) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨koren_lih ⟨2, rfl⟩ _ _, a, b, by linarith, by linarith, by norm_num, by norm_num⟩
+  refine ⟨koren_lih ⟨2, rfl⟩ _ _, a, b, by linarith, by linarith, by norm_num, by norm_num, fun v h0 h => ?_⟩
+  have h5 : v 5 = q ^ 5 * v 0 := by rw [h 4, h 3, h 2, h 1, h 0]; ring
+  exact ⟨h5, by rw [h5]; exact mul_left_inj' h0⟩
+/-- Predpostavki se dasta izpolniti: vloga 1000 €, ki se vsako leto pomnoži s ⁵√1,3, je po petih letih 1,3-krat večja. -/
+example : 1000 * koren 5 1.3 ^ 5 = 1.3 * (1000 * koren 5 1.3 ^ 0) :=
+  (((primer6c (koren 5 1.3)).2.2.2.2.2.2.2 (fun n => 1000 * koren 5 1.3 ^ n) (by norm_num) (fun n => by ring)).2).2
+    (koren_pot (by norm_num) (by norm_num))
+
+/-- Primer 6, odgovor: ∛(−0,125) = −0,5, ∛(8/27) = 2/3, ∛(−20) ≈ −2,714, ∜500 ≈ 4,729; faktor q z q⁵ = 1,3 je ≈ 1,054, letna rast
+(q − 1) · 100 % ≈ 5,4 %; 30 : 5 = 6, a pri 6 % na leto bi bila rast v 5 letih drugačna (1,06⁵ ≠ 1,3).
+trditev: MAT-SS-2/koreni#primer6-odgovor
+besedilo: »Odgovor: a) $-0{,}5$ in $\dfrac{2}{3}$; b) $\sqrt[3]{-20} \approx -2{,}714$ in $\sqrt[4]{500} \approx 4{,}729$; c) $q \approx 1{,}054$. Naložba vsako leto zraste za približno $5{,}4\,\%$, ne za $30\,\% : 5 = 6\,\%$.« -/
+theorem primer6_odgovor : koren 3 (-0.125) = -0.5 ∧ koren 3 (8 / 27) = 2 / 3 ∧ |koren 3 (-20) - -2.714| < 0.0005 ∧
+    |koren 4 500 - 4.729| < 0.0005 ∧ (∀ q : ℝ, q ^ 5 = 1.3 → |q - 1.054| < 0.0005 ∧ |(q - 1) * 100 - 5.4| < 0.05) ∧
+    (30:ℝ) / 5 = 6 ∧ (1 + 6 / 100 : ℝ) ^ 5 ≠ 1.3 := by
+  obtain ⟨-, a, b⟩ := kub_m20
+  obtain ⟨c, d, -⟩ := primer6b_cetrti
+  refine ⟨primer6a.2.1, primer6a.2.2.2.2, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith,
+    fun q hq => ?_, by norm_num, by norm_num⟩
+  obtain ⟨h, e, f, -⟩ := primer6c q
+  rw [h.mp hq]; constructor <;> rw [abs_lt] <;> constructor <;> linarith
+example := (primer6_odgovor.2.2.2.2.1) (koren 5 1.3) (koren_pot (by norm_num) (by norm_num))
+
+/-! ## Pogoste napake -/
+/-- Pogoste napake: √(a + b) = √a + √b ne velja splošno (√(9 + 16) = 5, √9 + √16 = 7); pri a, b ≥ 0 velja natanko tedaj, ko je eno od
+števil 0. Za produkt in količnik pravilo velja.
+trditev: MAT-SS-2/koreni#napaka-vsota
+besedilo: »**Koren vsote kot vsota korenov.** Zapis $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$ je napačen, saj pravilo velja le za produkt in količnik. Če je v korenu vsota, je ne smeš razdeliti. Preizkus: $\sqrt{9 + 16} = 5 \ne 7$.« -/
+theorem napaka_vsota : (¬ ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → √(a + b) = √a + √b) ∧ √((9:ℝ) + 16) = 5 ∧ √(9:ℝ) + √16 = 7 ∧ (5:ℝ) ≠ 7 ∧
+    (∀ a b : ℝ, 0 ≤ a → 0 < b → √(a * b) = √a * √b ∧ √(a / b) = √a / √b) ∧
+    ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → (√(a + b) = √a + √b ↔ a = 0 ∨ b = 0) := by
+  refine ⟨vsota_ni_pravilo, by rw [vsota_ni.2.2.1, sqrt25], by rw [sqrt9, sqrt16]; norm_num, by norm_num,
+    fun a b ha hb => ⟨koren_produkta ha hb.le, koren_kolicnika ha hb⟩, fun a b ha hb => ⟨fun h => ?_, ?_⟩⟩
+  · have h1 : a + b = (√a + √b) ^ 2 := by rw [← h, Real.sq_sqrt (add_nonneg ha hb)]
+    have h2 : √a * √b = 0 := by linarith [Real.sq_sqrt ha, Real.sq_sqrt hb, add_sq (√a) (√b)]
+    rcases mul_eq_zero.mp h2 with h3 | h3
+    · exact Or.inl ((Real.sqrt_eq_zero ha).mp h3)
+    · exact Or.inr ((Real.sqrt_eq_zero hb).mp h3)
+  · rintro (rfl | rfl) <;> simp
+example := And.intro ((napaka_vsota.2.2.2.2.1) 9 16 (by norm_num) (by norm_num)) ((napaka_vsota.2.2.2.2.2) 9 16 (by norm_num) (by norm_num))
+/-- Pogoste napake: √(x²) = x velja natanko pri x ≥ 0; √((−3)²) = 3; pravilno √(x²) = |x|.
+trditev: MAT-SS-2/koreni#napaka-kvadrat
+besedilo: »**$\sqrt{x^2} = x$.** To velja le za $x \ge 0$. Za $x = -3$ je $\sqrt{(-3)^2} = 3$. Pravilno: $\sqrt{x^2} = |x|$.« -/
+theorem napaka_kvadrat : (∀ x : ℝ, √(x ^ 2) = x ↔ 0 ≤ x) ∧ √((-3:ℝ) ^ 2) = 3 ∧ ∀ x : ℝ, √(x ^ 2) = |x| :=
+  ⟨fun x => by rw [koren_kvadrata, abs_eq_self], by rw [koren_minus3.1, sqrt9], koren_kvadrata⟩
+/-- Pogoste napake: razširitev 1/(√5 − √2) s √5 − √2 da imenovalec (√5 − √2)² = 7 − 2√10, ki je iracionalen (koren ostane); s
+konjugiranim √5 + √2 pa 5 − 2 = 3 in 1/(√5 − √2) = (√5 + √2)/3.
+trditev: MAT-SS-2/koreni#napaka-faktor
+besedilo: »**Napačen faktor pri racionalizaciji.** Pri $\dfrac{1}{\sqrt{5} - \sqrt{2}}$ ulomka ne smeš razširiti s $\sqrt{5} - \sqrt{2}$, ker dobiš $\left(\sqrt{5} - \sqrt{2}\right)^2 = 7 - 2\sqrt{10}$, ki še vedno vsebuje koren. Razširiti moraš z izrazom nasprotnega znaka $\sqrt{5} + \sqrt{2}$, da dobiš $5 - 2 = 3$.« -/
+theorem napaka_faktor : (√5 - √(2:ℝ)) * (√5 - √2) = (√5 - √2) ^ 2 ∧ (√5 - √(2:ℝ)) ^ 2 = 7 - 2 * √10 ∧
+    Irrational (7 - 2 * √10) ∧ (√5 - √(2:ℝ)) * (√5 + √2) = 5 - 2 ∧ (5:ℝ) - 2 = 3 ∧ 1 / (√5 - √(2:ℝ)) = (√5 + √2) / 3 := by
+  have h10 : √(5:ℝ) * √2 = √10 := by rw [← Real.sqrt_mul (by norm_num)]; norm_num
+  have i10 : Irrational √(10:ℝ) := by
+    have := iracionalen 10 (by rintro ⟨r, hr⟩; have : r < 4 := by nlinarith
+                               interval_cases r <;> omega)
+    exact_mod_cast this
+  have e := racionalizacija_razlike (a := 5) (b := 2) (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨by ring, by linear_combination sq5 + sq2 - 2 * h10, ?_, (formula2 5 2 (by norm_num) (by norm_num)).2, by norm_num,
+    by rw [e]; norm_num⟩
+  rintro ⟨r, hr⟩; exact i10 ⟨(7 - r) / 2, by push_cast; linarith⟩
+
+/-! ## Povzetek in ponovitev -/
+/-- Povzetek: nenegativno število s kvadratom a obstaja natanko pri a ≥ 0; √a je nenegativen.
+trditev: MAT-SS-2/koreni#povzetek-definicija
+besedilo: »$\sqrt{a}$ je definiran za $a \ge 0$ in je nenegativen.« -/
+theorem povzetek_definicija (a : ℝ) : ((∃ y : ℝ, 0 ≤ y ∧ y ^ 2 = a) ↔ 0 ≤ a) ∧ 0 ≤ √a :=
+  ⟨⟨fun ⟨y, _, h⟩ => h ▸ sq_nonneg y, fun h => ⟨√a, Real.sqrt_nonneg a, Real.sq_sqrt h⟩⟩, Real.sqrt_nonneg a⟩
+/-- Povzetek: (√a)² = a za a ≥ 0, √(x²) = |x| za vsak x.
+trditev: MAT-SS-2/koreni#povzetek-kvadrat
+besedilo: »$$\left(\sqrt{a}\right)^2 = a, \quad \sqrt{x^2} = |x|$$« -/
+theorem povzetek_kvadrat {a : ℝ} (ha : 0 ≤ a) (x : ℝ) : √a ^ 2 = a ∧ √(x ^ 2) = |x| := ⟨Real.sq_sqrt ha, koren_kvadrata x⟩
+example := povzetek_kvadrat (a := 5) (by norm_num) (-3)
+/-- Povzetek: √(ab) = √a √b za a, b ≥ 0; √a √b je edino nenegativno število s kvadratom ab.
+trditev: MAT-SS-2/koreni#povzetek-produkt
+besedilo: »$$\sqrt{ab} = \sqrt{a}\,\sqrt{b}$$« -/
+theorem povzetek_produkt {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : √(a * b) = √a * √b ∧ ∀ y : ℝ, 0 ≤ y → y ^ 2 = a * b → y = √a * √b :=
+  ⟨koren_produkta ha hb, fun y hy h => by rw [← koren_produkta ha hb, ← h, Real.sqrt_sq hy]⟩
+example := ((povzetek_produkt (a := 4) (b := 9) (by norm_num) (by norm_num)).2) 6 (by norm_num) (by norm_num)
+/-- Povzetek: √(a/b) = √a/√b za a ≥ 0, b > 0.
+trditev: MAT-SS-2/koreni#povzetek-kolicnik
+besedilo: »$$\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$$« -/
+theorem povzetek_kolicnik {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) : √(a / b) = √a / √b := koren_kolicnika ha hb
+example := povzetek_kolicnik (a := 25) (b := 4) (by norm_num) (by norm_num)
+/-- Povzetek: √(a + b) ≠ √a + √b za vsaka a, b > 0 (če je a = 0 ali b = 0, enakost velja, glej `napaka_vsota`).
+trditev: MAT-SS-2/koreni#povzetek-vsota
+besedilo: »$$\sqrt{a + b} \ne \sqrt{a} + \sqrt{b}$$« -/
+theorem povzetek_vsota {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : √(a + b) ≠ √a + √b := fun h =>
+  ((napaka_vsota.2.2.2.2.2 a b ha.le hb.le).mp h).elim ha.ne' hb.ne'
+example := povzetek_vsota (a := 2) (b := 3) (by norm_num) (by norm_num)
+/-- Povzetek in Ponovitev: √(a²b) = a√b za a, b ≥ 0.
+trditev: MAT-SS-2/koreni#povzetek-delno
+besedilo: »$\sqrt{a^2 b} = a\sqrt{b}$ za $a, b \ge 0$ (na pamet)« -/
+theorem povzetek_delno {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : √(a ^ 2 * b) = a * √b := delno_korenjenje ha hb
+example := povzetek_delno (a := 6) (b := 2) (by norm_num) (by norm_num)
+/-- Povzetek: √(a²b) = a√b za a, b ≥ 0; pri negativnem a je √(a²b) = −a√b.
+trditev: MAT-SS-2/koreni#povzetek-delno-predznak
+besedilo: »$$\sqrt{a^2 b} = a\sqrt{b}$$« -/
+theorem povzetek_delno_predznak {b : ℝ} (hb : 0 ≤ b) : (∀ a : ℝ, 0 ≤ a → √(a ^ 2 * b) = a * √b) ∧ ∀ a : ℝ, a < 0 → √(a ^ 2 * b) = -a * √b := by
+  refine ⟨fun a ha => delno_korenjenje ha hb, fun a ha => ?_⟩
+  rw [← delno_korenjenje (neg_nonneg.mpr ha.le) hb, neg_sq]
+example := And.intro (((povzetek_delno_predznak (b := 2) (by norm_num)).1) 6 (by norm_num))
+  (((povzetek_delno_predznak (b := 2) (by norm_num)).2) (-6) (by norm_num))
+/-- Povzetek: a/√b = a√b/b za b > 0.
+trditev: MAT-SS-2/koreni#povzetek-racionalizacija
+besedilo: »$$\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$$« -/
+theorem povzetek_racionalizacija (a : ℝ) {b : ℝ} (hb : 0 < b) : a / √b = a * √b / b :=
+  (racionalizacija a hb).1.trans (racionalizacija a hb).2
+example := povzetek_racionalizacija 6 (b := 3) (by norm_num)
+/-- Povzetek in Ponovitev: (√a − √b)(√a + √b) = a − b za a, b ≥ 0.
+trditev: MAT-SS-2/koreni#povzetek-konjugirani
+besedilo: »$\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$ (na pamet)« -/
+theorem povzetek_konjugirani {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : (√a - √b) * (√a + √b) = a - b := (formula4 ha hb).2.2
+example := povzetek_konjugirani (a := 5) (b := 2) (by norm_num) (by norm_num)
+/-- Povzetek: konjugirana izraza √a − √b in √a + √b imata produkt a − b, ki je pri celih a, b ≥ 0 celo število (brez korena).
+trditev: MAT-SS-2/koreni#povzetek-konjugirani-cela
+besedilo: »$$\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$$« -/
+theorem povzetek_konjugirani_cela (a b : ℕ) : (√(a:ℝ) - √b) * (√a + √b) = ((a - b : ℤ) : ℝ) := by
+  rw [povzetek_konjugirani a.cast_nonneg b.cast_nonneg]; push_cast; ring
+/-- Ponovitev: √(x²) = |x| za vsak x, (√a)² = a za a ≥ 0.
+trditev: MAT-SS-2/koreni#ponovitev-kvadrat
+besedilo: »$\sqrt{x^2} = |x|$, $\;\left(\sqrt{a}\right)^2 = a$ (na pamet)« -/
+theorem ponovitev_kvadrat {a : ℝ} (ha : 0 ≤ a) (x : ℝ) : √(x ^ 2) = |x| ∧ √a ^ 2 = a := (povzetek_kvadrat ha x).symm
+example := ponovitev_kvadrat (a := 7) (by norm_num) (-2)
+/-- Ponovitev: a/√b = a√b/b za b > 0; desni zapis v imenovalcu nima korena.
+trditev: MAT-SS-2/koreni#ponovitev-racionalizacija
+besedilo: »$\dfrac{a}{\sqrt{b}} = \dfrac{a\sqrt{b}}{b}$ (na pamet)« -/
+theorem ponovitev_racionalizacija (a : ℝ) {b : ℝ} (hb : 0 < b) : a / √b = a * √b / b := povzetek_racionalizacija a hb
+example := ponovitev_racionalizacija 9 (b := 3) (by norm_num)
+
+/-- Pazi na: √(a + b) ≠ √a + √b za a, b > 0; za produkt in količnik pravilo velja.
+trditev: MAT-SS-2/koreni#pazi-vsota
+besedilo: »$\sqrt{a + b} \ne \sqrt{a} + \sqrt{b}$: pravilo velja le za produkt in količnik.« -/
+theorem pazi_vsota {a b : ℝ} (ha : 0 < a) (hb : 0 < b) : √(a + b) ≠ √a + √b ∧ √(a * b) = √a * √b ∧ √(a / b) = √a / √b :=
+  ⟨povzetek_vsota ha hb, koren_produkta ha.le hb.le, koren_kolicnika ha.le hb⟩
+example := pazi_vsota (a := 9) (b := 16) (by norm_num) (by norm_num)
 
 /-! ## Za maturo -/
 
@@ -1066,17 +1095,45 @@ theorem matura1 : √(48:ℝ) + 9 / √3 - √75 = 2 * √3 := by
   calc √(48:ℝ) + 9 / √3 - √75 = 4 * √3 + 3 * √3 - 5 * √3 := by rw [h48, h75, h9]
     _ = 2 * √3 := by ring
 
+/-- Naloga 1, korak 1: √48 = √(16 · 3) = 4√3, √75 = √(25 · 3) = 5√3.
+trditev: MAT-SS-2/koreni#matura1-delno
+besedilo: »Delno korenimo: $\sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt{3}$ in $\sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}$.« -/
+theorem matura1_delno : √(48:ℝ) = √(16 * 3) ∧ √((16:ℝ) * 3) = 4 * √3 ∧ √(75:ℝ) = √(25 * 3) ∧ √((25:ℝ) * 3) = 5 * √3 := by
+  refine ⟨by norm_num, ?_, by norm_num, ?_⟩
+  · rw [show (16:ℝ) = 4 ^ 2 by norm_num]; exact delno_korenjenje (by norm_num) (by norm_num)
+  · rw [show (25:ℝ) = 5 ^ 2 by norm_num]; exact delno_korenjenje (by norm_num) (by norm_num)
+
+/-- Naloga 1, korak 2: 9/√3 = 9√3/3 = 3√3.
+trditev: MAT-SS-2/koreni#matura1-racionalizacija
+besedilo: »Racionaliziramo: $\dfrac{9}{\sqrt{3}} = \dfrac{9\sqrt{3}}{3} = 3\sqrt{3}$.« -/
+theorem matura1_racionalizacija : 9 / √(3:ℝ) = 9 * √3 / 3 ∧ 9 * √(3:ℝ) / 3 = 3 * √3 :=
+  ⟨povzetek_racionalizacija 9 (by norm_num), by ring⟩
+
+/-- Naloga 1, korak 3: √48 + 9/√3 − √75 = 4√3 + 3√3 − 5√3 = 2√3.
+trditev: MAT-SS-2/koreni#matura1-vsota
+besedilo: »Seštejemo istovrstne korene: $4\sqrt{3} + 3\sqrt{3} - 5\sqrt{3} = 2\sqrt{3}$.« -/
+theorem matura1_vsota : √(48:ℝ) + 9 / √3 - √75 = 4 * √3 + 3 * √3 - 5 * √3 ∧ 4 * √3 + 3 * √3 - 5 * √(3:ℝ) = 2 * √3 :=
+  ⟨by rw [matura1]; ring, by ring⟩
+
 /-- Naloga 2 a): c³ = 128 ima (eksponent 3 je lih) natanko eno realno rešitev c = ∛128 = ∛(4³ · 2) = 4∛2.
 trditev: MAT-SS-2/koreni#matura2a
-besedilo: »a) $c^3 = 128$. Eksponent $3$ je lih, zato ima enačba natanko eno realno rešitev $c = \sqrt[3]{128}$. 2. a) $128 = 64 \cdot 2 = 4^3 \cdot 2$, zato je $c = \sqrt[3]{4^3 \cdot 2} = 4\sqrt[3]{2}\,\text{cm}$.« -/
+besedilo: »a) $c^3 = 128$. Eksponent $3$ je lih, zato ima enačba natanko eno realno rešitev $c = \sqrt[3]{128}$.« -/
 theorem matura2a (c : ℝ) : (c ^ 3 = 128 ↔ c = koren 3 128) ∧ (128:ℝ) = 64 * 2 ∧ (64:ℝ) = 4 ^ 3 ∧
     koren 3 128 = koren 3 (4 ^ 3 * 2) ∧ koren 3 ((4:ℝ) ^ 3 * 2) = 4 * koren 3 2 := by
   refine ⟨koren_lih ⟨1, rfl⟩ _ _, by norm_num, by norm_num, by norm_num, ?_⟩
   rw [koren_n_produkta 3 (by norm_num) (by norm_num), koren_eq (by norm_num) (by norm_num) rfl]
 
+/-- Naloga 2 a), korak 2: 128 = 64 · 2 = 4³ · 2, zato je rob c z c³ = 128 enak ∛(4³ · 2) = 4∛2.
+trditev: MAT-SS-2/koreni#matura2a-rob
+besedilo: »a) $128 = 64 \cdot 2 = 4^3 \cdot 2$, zato je $c = \sqrt[3]{4^3 \cdot 2} = 4\sqrt[3]{2}\,\text{cm}$.« -/
+theorem matura2a_rob (c : ℝ) : (128:ℝ) = 64 * 2 ∧ (64:ℝ) * 2 = 4 ^ 3 * 2 ∧ (c ^ 3 = 128 ↔ c = koren 3 (4 ^ 3 * 2)) ∧
+    koren 3 ((4:ℝ) ^ 3 * 2) = 4 * koren 3 2 := by
+  obtain ⟨h, -, -, e, f⟩ := matura2a c
+  exact ⟨by norm_num, by norm_num, by rw [← e]; exact h, f⟩
+
 /-- Naloga 2 b): c ≈ 5,039684 ≈ 5,04; D = c√2 = 4∛2 · √2 ≈ 7,127190 ≈ 7,13.
 trditev: MAT-SS-2/koreni#matura2b
-besedilo: »b) Z računalom (tipka za $n$-ti koren ali potenca $128^{1/3}$): $c \approx 5{,}039684$, torej $c \approx 5{,}04\,\text{cm}$. 4. b) $D = c\sqrt{2} = 4\sqrt[3]{2} \cdot \sqrt{2} \approx 7{,}127190$, torej $D \approx 7{,}13\,\text{cm}$.« -/
+besedilo: »b) Z računalom (tipka za $n$-ti koren ali potenca $128^{1/3}$): $c \approx 5{,}039684$, torej $c \approx 5{,}04\,\text{cm}$.« -/
 theorem matura2b : 5.0396835 < koren 3 128 ∧ koren 3 128 < 5.0396845 ∧ 5.035 < koren 3 128 ∧ koren 3 128 < 5.045 ∧
     koren 3 128 * √2 = 4 * koren 3 2 * √2 ∧
     7.1271895 < koren 3 128 * √2 ∧ koren 3 128 * √2 < 7.1271905 ∧ 7.125 < koren 3 128 * √2 ∧
@@ -1092,9 +1149,19 @@ theorem matura2b : 5.0396835 < koren 3 128 ∧ koren 3 128 < 5.0396845 ∧ 5.035
   refine ⟨by linarith, by linarith, by linarith, by linarith, by rw [h4], by nlinarith, by nlinarith, by nlinarith,
     by nlinarith⟩
 
+/-- Naloga 2 b), korak 4: D = c√2 = 4∛2 · √2 ≈ 7,127190 ≈ 7,13 za rob c z c³ = 128.
+trditev: MAT-SS-2/koreni#matura2b-diagonala
+besedilo: »b) $D = c\sqrt{2} = 4\sqrt[3]{2} \cdot \sqrt{2} \approx 7{,}127190$, torej $D \approx 7{,}13\,\text{cm}$.« -/
+theorem matura2b_diagonala (c : ℝ) (hc : c ^ 3 = 128) : c * √2 = 4 * koren 3 2 * √2 ∧ |c * √2 - 7.127190| < 0.0000005 ∧
+    |c * √2 - 7.13| < 0.005 := by
+  obtain ⟨-, -, -, -, h1, h2, h3, h4, h5⟩ := matura2b
+  rw [(matura2a c).1.mp hc]
+  exact ⟨h1, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith⟩
+example := matura2b_diagonala (koren 3 128) (koren_pot (by norm_num) (by norm_num))
+
 /-- Naloga 2 c): D³ = (c√2)³ = c³ · (√2)³ = 128 · 2√2 = 256√2 ≈ 362,0387 ≈ 362 cm³.
 trditev: MAT-SS-2/koreni#matura2c
-besedilo: »$D^3 = \left(c\sqrt{2}\right)^3 = c^3 \cdot \left(\sqrt{2}\right)^3 = 128 \cdot 2\sqrt{2} = 256\sqrt{2}\,\text{cm}^3$. 6. c) $256\sqrt{2} \approx 362{,}0387$, torej približno $362\,\text{cm}^3$.« -/
+besedilo: »$D^3 = \left(c\sqrt{2}\right)^3 = c^3 \cdot \left(\sqrt{2}\right)^3 = 128 \cdot 2\sqrt{2} = 256\sqrt{2}\,\text{cm}^3$.« -/
 theorem matura2c : (koren 3 128 * √2) ^ 3 = koren 3 128 ^ 3 * √2 ^ 3 ∧ koren 3 128 ^ 3 * √(2:ℝ) ^ 3 = 128 * (2 * √2) ∧
     (128:ℝ) * (2 * √2) = 256 * √2 ∧ 362.03865 < 256 * √(2:ℝ) ∧ 256 * √(2:ℝ) < 362.03875 ∧
     361.5 < 256 * √(2:ℝ) ∧ 256 * √(2:ℝ) < 362.5 := by
@@ -1103,14 +1170,74 @@ theorem matura2c : (koren 3 128 * √2) ^ 3 = koren 3 128 ^ 3 * √2 ^ 3 ∧ kor
   refine ⟨by ring, by rw [koren_pot (by norm_num) (by norm_num), h3], by ring, by linarith, by linarith,
     by linarith, by linarith⟩
 
-/-- RACUN: (4∛2 · √2)³ = 256√2 (rob 4∛2).
+/-- RACUN in Naloga 2 c), korak 6: (4∛2 · √2)³ = 256√2 (rob 4∛2) ≈ 362,0387 ≈ 362.
 trditev: MAT-SS-2/koreni#racun-kub
-besedilo: »$D^3 = \left(c\sqrt{2}\right)^3 = c^3 \cdot \left(\sqrt{2}\right)^3 = 128 \cdot 2\sqrt{2} = 256\sqrt{2}\,\text{cm}^3$« -/
-theorem racun_kub : (4 * koren 3 2 * √2) ^ 3 = 256 * √(2:ℝ) := by
+besedilo: »$256\sqrt{2} \approx 362{,}0387$, torej približno $362\,\text{cm}^3$.« -/
+theorem racun_kub : (4 * koren 3 2 * √2) ^ 3 = 256 * √(2:ℝ) ∧ |256 * √(2:ℝ) - 362.0387| < 0.00005 ∧
+    |256 * √(2:ℝ) - 362| < 0.5 := by
+  obtain ⟨c, d⟩ := s2
+  refine ⟨?_, by rw [abs_lt]; constructor <;> linarith, by rw [abs_lt]; constructor <;> linarith⟩
   have h : koren 3 (2:ℝ) ^ 3 = 2 := koren_pot (by norm_num) (by norm_num)
   have h3 : √(2:ℝ) ^ 3 = 2 * √2 := by rw [pow_succ, sq2]
   calc (4 * koren 3 2 * √2) ^ 3 = 64 * koren 3 2 ^ 3 * √2 ^ 3 := by ring
     _ = 256 * √2 := by rw [h, h3]; ring
+
+/-- Naloga 2, odgovor: rob c z c³ = 128 je 4∛2 ≈ 5,04, D = c√2 ≈ 7,13, prostornina kocke z robom D je D³ = 256√2 ≈ 362.
+trditev: MAT-SS-2/koreni#matura2-odgovor
+besedilo: »Odgovor: $c = 4\sqrt[3]{2}\,\text{cm} \approx 5{,}04\,\text{cm}$; $D \approx 7{,}13\,\text{cm}$; prostornina večje kocke je $256\sqrt{2}\,\text{cm}^3 \approx 362\,\text{cm}^3$.« -/
+theorem matura2_odgovor (c : ℝ) (hc : c ^ 3 = 128) : c = 4 * koren 3 2 ∧ |c - 5.04| < 0.005 ∧ |c * √2 - 7.13| < 0.005 ∧
+    (c * √2) ^ 3 = 256 * √2 ∧ |256 * √(2:ℝ) - 362| < 0.5 := by
+  obtain ⟨-, -, a, b, -⟩ := matura2b
+  have e : c = 4 * koren 3 2 := by obtain ⟨-, -, h, f⟩ := matura2a_rob c; rw [← f]; exact h.mp hc
+  refine ⟨e, ?_, (matura2b_diagonala c hc).2.2, by rw [e]; exact racun_kub.1, racun_kub.2.2⟩
+  rw [(matura2a c).1.mp hc, abs_lt]; constructor <;> linarith
+example := matura2_odgovor (koren 3 128) (koren_pot (by norm_num) (by norm_num))
+
+/-- Ustno vprašanje 2: razširitev ulomka c/d z u ≠ 0 ne spremeni vrednosti; pri d = √a − √b in u = √a + √b (a, b ≥ 0, a ≠ b) je
+imenovalec (√a − √b)(√a + √b) = a − b, brez korena.
+trditev: MAT-SS-2/koreni#ustno2
+besedilo: »Racionalizirati imenovalec pomeni ulomek preoblikovati v enak ulomek, ki v imenovalcu nima korena. Ulomek razširimo, torej števec in imenovalec pomnožimo z istim izrazom, zato se njegova vrednost ne spremeni. Pri imenovalcu $\sqrt{a} - \sqrt{b}$ razširimo s konjugiranim izrazom $\sqrt{a} + \sqrt{b}$. Po razliki kvadratov je $\left(\sqrt{a} - \sqrt{b}\right)\left(\sqrt{a} + \sqrt{b}\right) = a - b$, kar ne vsebuje več korena.« -/
+theorem ustno2 : (∀ c d u : ℝ, u ≠ 0 → c * u / (d * u) = c / d) ∧ ∀ a b c : ℝ, 0 ≤ a → 0 ≤ b → a ≠ b →
+    (√a - √b) * (√a + √b) = a - b ∧ c / (√a - √b) = c * (√a + √b) / (a - b) := by
+  refine ⟨fun c d u hu => mul_div_mul_right c d hu, fun a b c ha hb hab => ⟨povzetek_konjugirani ha hb, ?_⟩⟩
+  rw [div_eq_mul_one_div, racionalizacija_razlike ha hb hab, mul_div_assoc]
+example := And.intro ((ustno2.1) 1 (√5) (√5) (by positivity)) ((ustno2.2) 7 2 10 (by norm_num) (by norm_num) (by norm_num))
+
+/-- Ustno vprašanje 3 (dokaz): za naravni p, q (q > 0) je √2 = p/q natanko pri p² = 2q²; tedaj je p sod (kvadrat lihega je lih),
+p = 2r da 4r² = 2q² oziroma q² = 2r², zato je sod tudi q; sodi števili nista tuji. Zato √2 ni ulomek tujih naravnih števil in je
+iracionalen.
+trditev: MAT-SS-2/koreni#ustno3
+besedilo: »Denimo nasprotno, da je $\sqrt{2} = \frac{p}{q}$, kjer sta $p$ in $q$ tuji naravni števili. S kvadriranjem dobimo $p^2 = 2q^2$, zato je $p^2$ sodo število in je sodo tudi $p$, saj je kvadrat lihega števila lih. Zapišemo $p = 2r$ in dobimo $4r^2 = 2q^2$, torej $q^2 = 2r^2$, zato je sodo tudi $q$. Števili $p$ in $q$ sta tedaj obe sodi, kar nasprotuje predpostavki, da sta tuji, zato $\sqrt{2}$ ni racionalno število.« -/
+theorem ustno3 : (∀ p q : ℕ, 0 < q → (√2 = (p:ℝ) / q ↔ p ^ 2 = 2 * q ^ 2)) ∧ (∀ p : ℕ, Odd p → Odd (p ^ 2)) ∧
+    (∀ p m : ℕ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p) ∧
+    (∀ r q : ℕ, ((2 * r) ^ 2 = 2 * q ^ 2 ↔ 4 * r ^ 2 = 2 * q ^ 2) ∧ (4 * r ^ 2 = 2 * q ^ 2 ↔ q ^ 2 = 2 * r ^ 2)) ∧
+    (∀ p q : ℕ, Even p → Even q → ¬ Nat.Coprime p q) ∧ (∀ p q : ℕ, 0 < q → Nat.Coprime p q → √2 ≠ (p:ℝ) / q) ∧
+    Irrational √(2:ℝ) := by
+  have s : ∀ p m : ℕ, p ^ 2 = 2 * m → Even (p ^ 2) ∧ Even p := fun p m h =>
+    have e : Even (p ^ 2) := ⟨m, by omega⟩
+    ⟨e, (Nat.even_pow.mp e).1⟩
+  have t : ∀ p q : ℕ, Even p → Even q → ¬ Nat.Coprime p q := fun p q hp hq h => by
+    have := Nat.dvd_gcd hp.two_dvd hq.two_dvd
+    rw [h] at this; omega
+  have k : ∀ p q : ℕ, 0 < q → (√2 = (p:ℝ) / q ↔ p ^ 2 = 2 * q ^ 2) := fun p q hq => by
+    have hq' : (q:ℝ) ≠ 0 := by positivity
+    constructor
+    · intro h
+      have h2 := sq2
+      rw [h, div_pow, div_eq_iff (by positivity)] at h2
+      exact_mod_cast h2
+    · intro h
+      have h2 : (2:ℝ) = ((p:ℝ) / q) ^ 2 := by
+        rw [div_pow, eq_div_iff (by positivity)]; exact_mod_cast h.symm
+      rw [h2, Real.sqrt_sq (by positivity)]
+  refine ⟨k, fun p hp => hp.pow, s, fun r q => ⟨by rw [show (2 * r) ^ 2 = 4 * r ^ 2 by ring], by omega⟩, t, fun p q hq hc h => ?_,
+    irrational_sqrt_two⟩
+  have h1 := (k p q hq).mp h
+  obtain ⟨r, hr⟩ := (s p _ h1).2
+  have h2 : q ^ 2 = 2 * r ^ 2 := by rw [hr] at h1; nlinarith
+  exact t p q (s p _ h1).2 (s q _ h2).2 hc
+example := And.intro ((ustno3.1) 7 5 (by norm_num)) (And.intro ((ustno3.2.1) 3 (by decide)) (And.intro ((ustno3.2.2.1) 4 8 (by norm_num))
+  (And.intro ((ustno3.2.2.2.2.1) 4 6 (by decide) (by decide)) ((ustno3.2.2.2.2.2.1) 7 5 (by norm_num) (by norm_num)))))
 
 /-! ## Drugače -/
 
@@ -1129,6 +1256,16 @@ theorem na_sliki_produkt : √(2:ℝ) * √3 = √6 ∧ 2.4485 < √(6:ℝ) ∧ 
     2.4485 < (1.414:ℝ) * 1.732 ∧ (1.414:ℝ) * 1.732 < 2.4495 := by
   obtain ⟨a, b⟩ := s6
   exact ⟨by rw [← Real.sqrt_mul (by norm_num)]; norm_num, by linarith, by linarith, by norm_num, by norm_num⟩
+
+/-- Na sliki: graf y = √x, x ≥ 0, leži v prvem kvadrantu (y ≥ 0), začne se v (0, 0), strogo narašča in je strogo konkaven (narašča vedno
+bolj počasi).
+trditev: MAT-SS-2/koreni#graf-korena
+besedilo: »Graf funkcije $y = \sqrt{x}$ leži v prvem kvadrantu. Začne se v izhodišču, nato pa vedno bolj počasi raste.« -/
+theorem graf_korena : (∀ x : ℝ, 0 ≤ x → 0 ≤ √x) ∧ √(0:ℝ) = 0 ∧ StrictMonoOn (fun x : ℝ => √x) (Set.Ici 0) ∧
+    StrictConcaveOn ℝ (Set.Ici 0) (fun x : ℝ => √x) :=
+  ⟨fun x _ => Real.sqrt_nonneg x, Real.sqrt_zero, fun _ hx _ _ h => Real.sqrt_lt_sqrt hx h, by
+    simp only [Real.sqrt_eq_rpow]; exact Real.strictConcaveOn_rpow (by norm_num) (by norm_num)⟩
+example := (graf_korena.1) 4 (by norm_num)
 
 /-- Na sliki, tabela: √0 = 0, √1 = 1, √4 = 2, √9 = 3, √16 = 4.
 trditev: MAT-SS-2/koreni#tabela-korenov
@@ -1161,7 +1298,7 @@ theorem zgodba_stranica (s : ℝ) : (s * √2 = 1.2 ↔ s = 1.2 / √2) ∧ (1.2
 /-- Korak za korakom: 180 = 2 · 2 · 3 · 3 · 5 = 2² · 3² · 5, √(2² · 3² · 5) = 2 · 3 · √5 = 6√5 ≈ 13,416;
 6 · 2,236 = 13,416.
 trditev: MAT-SS-2/koreni#korak-180
-besedilo: »$180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^2 \cdot 3^2 \cdot 5$. 2. Vsak par enakih praštevil gre ven iz korena kot eno število: $\sqrt{2^2 \cdot 3^2 \cdot 5} = 2 \cdot 3 \cdot \sqrt{5}$. 3. Rezultat je $6\sqrt{5}$. 4. Preverjanje: $\sqrt{180} \approx 13{,}416$ in $6\sqrt{5} \approx 6 \cdot 2{,}236 = 13{,}416$.« -/
+besedilo: »Rezultat je $6\sqrt{5}$.« -/
 theorem korak_180 : (180:ℝ) = 2 * 2 * 3 * 3 * 5 ∧ (2:ℝ) * 2 * 3 * 3 * 5 = 2 ^ 2 * 3 ^ 2 * 5 ∧
     √((2:ℝ) ^ 2 * 3 ^ 2 * 5) = 2 * 3 * √5 ∧ (2:ℝ) * 3 * √5 = 6 * √5 ∧
     13.4155 < √(180:ℝ) ∧ √(180:ℝ) < 13.4165 ∧ (6:ℝ) * 2.236 = 13.416 := by
@@ -1171,10 +1308,35 @@ theorem korak_180 : (180:ℝ) = 2 * 2 * 3 * 3 * 5 ∧ (2:ℝ) * 2 * 3 * 3 * 5 = 
     (by norm_num)
   exact ⟨by norm_num, by norm_num, h, by ring, a, b, by norm_num⟩
 
+/-- Korak za korakom, 1: razcep 180 = 2 · 2 · 3 · 3 · 5 = 2² · 3² · 5 na praštevila 2, 3 in 5.
+trditev: MAT-SS-2/koreni#korak180-razcep
+besedilo: »Razstavi število pod korenom na praštevila: $180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = 2^2 \cdot 3^2 \cdot 5$.« -/
+theorem korak180_razcep : 180 = 2 * 2 * 3 * 3 * 5 ∧ 2 * 2 * 3 * 3 * 5 = 2 ^ 2 * 3 ^ 2 * 5 ∧ Nat.Prime 2 ∧ Nat.Prime 3 ∧ Nat.Prime 5 := by
+  norm_num
+
+/-- Korak za korakom, 2: par enakih faktorjev p · p pod korenom da pred korenom en p; √(2² · 3² · 5) = 2 · 3 · √5.
+trditev: MAT-SS-2/koreni#korak180-pari
+besedilo: »Vsak par enakih praštevil gre ven iz korena kot eno število: $\sqrt{2^2 \cdot 3^2 \cdot 5} = 2 \cdot 3 \cdot \sqrt{5}$.« -/
+theorem korak180_pari : (∀ p b : ℝ, 0 ≤ p → 0 ≤ b → √(p * p * b) = p * √b) ∧ √((2:ℝ) ^ 2 * 3 ^ 2 * 5) = 2 * 3 * √5 :=
+  ⟨fun p b hp hb => by rw [← sq]; exact delno_korenjenje hp hb, korak_180.2.2.1⟩
+example := (korak180_pari.1) 2 45 (by norm_num) (by norm_num)
+
+/-- Korak za korakom, 4: √180 ≈ 13,416, 6√5 ≈ 6 · 2,236 = 13,416 (√5 ≈ 2,236); izraza sta enaka.
+trditev: MAT-SS-2/koreni#korak180-preverjanje
+besedilo: »Preverjanje: $\sqrt{180} \approx 13{,}416$ in $6\sqrt{5} \approx 6 \cdot 2{,}236 = 13{,}416$.« -/
+theorem korak180_preverjanje : |√(180:ℝ) - 13.416| < 0.0005 ∧ |√(5:ℝ) - 2.236| < 0.0005 ∧ |6 * √(5:ℝ) - 13.416| < 0.0005 ∧
+    (6:ℝ) * 2.236 = 13.416 ∧ √(180:ℝ) = 6 * √5 := by
+  have e : √(180:ℝ) = 6 * √5 := by rw [show (180:ℝ) = 6 ^ 2 * 5 by norm_num]; exact delno_korenjenje (by norm_num) (by norm_num)
+  obtain ⟨a, b⟩ := s5
+  refine ⟨?_, ?_, ?_, by norm_num, e⟩
+  · rw [e, abs_lt]; constructor <;> linarith
+  · rw [abs_lt]; constructor <;> linarith
+  · rw [abs_lt]; constructor <;> linarith
+
 /-- Korak za korakom: 7/(2√5) razširimo s √5: števec 7√5, imenovalec 2√5 · √5 = 2 · 5 = 10, rezultat 7√5/10;
 preverjanje 7/(2 · 2,236) ≈ 1,565 in 7 · 2,236/10 ≈ 1,565.
 trditev: MAT-SS-2/koreni#korak-7-2s5
-besedilo: »Števec: $7 \cdot \sqrt{5} = 7\sqrt{5}$. Imenovalec: $2\sqrt{5} \cdot \sqrt{5} = 2 \cdot 5 = 10$. 3. Rezultat: $\dfrac{7\sqrt{5}}{10}$. 4. Preverjanje: $\dfrac{7}{2 \cdot 2{,}236} \approx 1{,}565$ in $\dfrac{7 \cdot 2{,}236}{10} \approx 1{,}565$.« -/
+besedilo: »Rezultat: $\dfrac{7\sqrt{5}}{10}$. 4. Preverjanje: $\dfrac{7}{2 \cdot 2{,}236} \approx 1{,}565$ in $\dfrac{7 \cdot 2{,}236}{10} \approx 1{,}565$.« -/
 theorem korak_7_2s5 : 7 / (2 * √5) = 7 * √5 / (2 * √5 * √5) ∧ 2 * √(5:ℝ) * √5 = 2 * 5 ∧
     7 / (2 * √(5:ℝ)) = 7 * √5 / 10 ∧ 1.5645 < (7:ℝ) / (2 * 2.236) ∧ (7:ℝ) / (2 * 2.236) < 1.5655 ∧
     1.5645 < (7:ℝ) * 2.236 / 10 ∧ (7:ℝ) * 2.236 / 10 < 1.5655 := by
@@ -1183,12 +1345,36 @@ theorem korak_7_2s5 : 7 / (2 * √5) = 7 * √5 / (2 * √5 * √5) ∧ 2 * √(
   have e2 : 2 * √(5:ℝ) * √5 = 2 * 5 := by rw [mul_assoc, Real.mul_self_sqrt (by norm_num)]
   refine ⟨e1, e2, by rw [e1, e2]; norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
+/-- Korak za korakom (7/(2√5)), 2: pri razširitvi s √5 je števec 7 · √5, imenovalec 2√5 · √5 = 2 · 5 = 10, vrednost pa ista.
+trditev: MAT-SS-2/koreni#korak7-razsiritev
+besedilo: »Števec: $7 \cdot \sqrt{5} = 7\sqrt{5}$. Imenovalec: $2\sqrt{5} \cdot \sqrt{5} = 2 \cdot 5 = 10$.« -/
+theorem korak7_razsiritev : 7 / (2 * √(5:ℝ)) = 7 * √5 / (2 * √5 * √5) ∧ 2 * √(5:ℝ) * √5 = 2 * 5 ∧ (2:ℝ) * 5 = 10 ∧
+    7 / (2 * √(5:ℝ)) = 7 * √5 / 10 :=
+  ⟨korak_7_2s5.1, korak_7_2s5.2.1, by norm_num, korak_7_2s5.2.2.1⟩
+
+/-- Bolj natančno: √(x²) je edino nenegativno število s kvadratom x²; za x ≥ 0 je to x, za x < 0 pa −x, torej |x|.
+trditev: MAT-SS-2/koreni#absolutna-vrednost
+besedilo: »**Zakaj je $\sqrt{x^2} = |x|$?** Število $\sqrt{x^2}$ je po definiciji nenegativno in ima kvadrat $x^2$. Za $x \ge 0$ ima ta lastnost število $x$, za $x < 0$ pa število $-x$. To je ravno definicija absolutne vrednosti.« -/
+theorem absolutna_vrednost (x : ℝ) : 0 ≤ √(x ^ 2) ∧ √(x ^ 2) ^ 2 = x ^ 2 ∧ (∀ y : ℝ, 0 ≤ y ∧ y ^ 2 = x ^ 2 ↔ y = √(x ^ 2)) ∧
+    (0 ≤ x → √(x ^ 2) = x ∧ |x| = x) ∧ (x < 0 → 0 ≤ -x ∧ (-x) ^ 2 = x ^ 2 ∧ √(x ^ 2) = -x ∧ |x| = -x) ∧ √(x ^ 2) = |x| := by
+  have h2 := Real.sq_sqrt (sq_nonneg x)
+  have ka := koren_kvadrata x
+  refine ⟨Real.sqrt_nonneg _, h2, fun y => ⟨fun ⟨h, e⟩ => by rw [← e, Real.sqrt_sq h], fun h => h ▸ ⟨Real.sqrt_nonneg _, h2⟩⟩,
+    fun h => ⟨Real.sqrt_sq h, abs_of_nonneg h⟩, fun h => ⟨by linarith, neg_sq x, by rw [ka, abs_of_neg h], abs_of_neg h⟩, ka⟩
+example := And.intro (((absolutna_vrednost 3).2.2.2.1) (by norm_num)) (((absolutna_vrednost (-3)).2.2.2.2.1) (by norm_num))
+
 /-! ## Preveri se -/
 
 /-- Preveri se, 1: √4 = 2, √9 = 3, √16 = 4.
 trditev: MAT-SS-2/koreni#preveri1
 besedilo: »$2^2 = 4$, $3^2 = 9$ in $4^2 = 16$, zato je $\sqrt{4} = 2$, $\sqrt{9} = 3$ in $\sqrt{16} = 4$.« -/
-theorem preveri1 : √(4:ℝ) = 2 ∧ √(9:ℝ) = 3 ∧ √(16:ℝ) = 4 := ⟨sqrt4, sqrt9, sqrt16⟩
+theorem preveri1 : (2:ℝ) ^ 2 = 4 ∧ (3:ℝ) ^ 2 = 9 ∧ (4:ℝ) ^ 2 = 16 ∧ √(4:ℝ) = 2 ∧ √(9:ℝ) = 3 ∧ √(16:ℝ) = 4 :=
+  ⟨by norm_num, by norm_num, by norm_num, sqrt4, sqrt9, sqrt16⟩
+/-- Preveri se, 1 (napačna pot: polovice): 4/2 = 2, 9/2 = 4,5, 16/2 = 8; √9 = 3, ker je 3² = 9, in to ni 4,5.
+trditev: MAT-SS-2/koreni#preveri1-polovice
+besedilo: »To so polovice $\dfrac{x}{2}$. Koren števila $9$ je $3$, ker je $3^2 = 9$.« -/
+theorem preveri1_polovice : (4:ℝ) / 2 = 2 ∧ (9:ℝ) / 2 = 4.5 ∧ (16:ℝ) / 2 = 8 ∧ (3:ℝ) ^ 2 = 9 ∧ √(9:ℝ) = 3 ∧ √(9:ℝ) ≠ 9 / 2 :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, sqrt9, by rw [sqrt9]; norm_num⟩
 
 /-- Preveri se, 2: 5√3 = √(25 · 3) = √75 in 8² = 64 < 75 < 81 = 9², zato 8 < 5√3 < 9 (5√3 ≈ 8,66); napačni
 odgovori: 3 < √15 < 4 in 5 + √3 ≈ 6,73.
@@ -1196,11 +1382,18 @@ trditev: MAT-SS-2/koreni#preveri2
 besedilo: »$5\sqrt{3} = \sqrt{75}$ in $8^2 = 64 < 75 < 81 = 9^2$, zato je $8 < 5\sqrt{3} < 9$ (natančneje $5\sqrt{3} \approx 8{,}66$).« -/
 theorem preveri2 : 5 * √3 = √((25:ℝ) * 3) ∧ √((25:ℝ) * 3) = √75 ∧ 8 < 5 * √(3:ℝ) ∧ 5 * √(3:ℝ) < 9 ∧
     8.655 < 5 * √(3:ℝ) ∧ 5 * √(3:ℝ) < 8.665 ∧ 3 < √(15:ℝ) ∧ √(15:ℝ) < 4 ∧
-    6.725 < 5 + √(3:ℝ) ∧ 5 + √(3:ℝ) < 6.735 := by
+    6.725 < 5 + √(3:ℝ) ∧ 5 + √(3:ℝ) < 6.735 ∧ (8:ℝ) ^ 2 = 64 ∧ (9:ℝ) ^ 2 = 81 := by
   obtain ⟨a, b⟩ := s3
   obtain ⟨c, d⟩ := koren2_med (x := 15) (lo := 3) (hi := 4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  refine ⟨?_, by norm_num, by linarith, by linarith, by linarith, by linarith, c, d, by linarith, by linarith⟩
+  refine ⟨?_, by norm_num, by linarith, by linarith, by linarith, by linarith, c, d, by linarith, by linarith,
+    by norm_num, by norm_num⟩
   rw [show (25:ℝ) = 5 ^ 2 by norm_num, delno_korenjenje (by norm_num) (by norm_num)]
+/-- Preveri se, 2 (napačna pot √15): faktor 5 brez kvadriranja da √(5 · 3) = √15 ≠ 5√3; pravilno 5√3 = √(25 · 3) = √75.
+trditev: MAT-SS-2/koreni#preveri2-pod-koren
+besedilo: »Tako dobiš $\sqrt{15}$: faktor $5$ si vnesel pod koren brez kvadriranja. Pravilno je $5\sqrt{3} = \sqrt{25 \cdot 3} = \sqrt{75}$.« -/
+theorem preveri2_pod_koren : √((5:ℝ) * 3) = √15 ∧ √(15:ℝ) ≠ 5 * √3 ∧ 5 * √3 = √((25:ℝ) * 3) ∧ √((25:ℝ) * 3) = √75 := by
+  obtain ⟨h1, h2, h3, -, -, -, -, h4, -⟩ := preveri2
+  exact ⟨by norm_num, fun h => by linarith, h1, h2⟩
 
 /-- Preveri se, 3: 1/(√5 − √2) = (√5 + √2)/3, (√5 − √2)² = 7 − 2√10, √5 + √2 ≠ √7 (≈ 3,65 proti 2,65).
 trditev: MAT-SS-2/koreni#preveri3
@@ -1212,6 +1405,13 @@ theorem preveri3 : 1 / (√5 - √(2:ℝ)) = (√5 + √2) / 3 ∧ (√5 - √(2
   refine ⟨?_, by linear_combination sq5 + sq2 - 2 * h10, by intro h; linarith, by linarith, by linarith,
     by linarith, by linarith⟩
   rw [racionalizacija_razlike (by norm_num) (by norm_num) (by norm_num)]; norm_num
+/-- Preveri se, 3 (povratna informacija): (√5 + √2)/(√5 + √2) = 1, zato razširitev vrednosti ulomka ne spremeni.
+trditev: MAT-SS-2/koreni#preveri3-razsirjanje
+besedilo: »Razširjanje vrednosti ne spremeni: ulomek množimo s $\dfrac{\sqrt{5} + \sqrt{2}}{\sqrt{5} + \sqrt{2}} = 1$.« -/
+theorem preveri3_razsirjanje : (√5 + √(2:ℝ)) / (√5 + √2) = 1 ∧
+    ∀ c d : ℝ, c / d * ((√5 + √2) / (√5 + √2)) = c / d ∧ c / d * ((√5 + √2) / (√5 + √2)) = c * (√5 + √2) / (d * (√5 + √2)) := by
+  have h : (√5 + √(2:ℝ)) / (√5 + √2) = 1 := div_self (by positivity)
+  exact ⟨h, fun c d => ⟨by rw [h, mul_one], div_mul_div_comm _ _ _ _⟩⟩
 
 /-- Preveri se, 4: 3√5 = √9 · √5 = √45 (in ne √15 ali √75); √75 = √(25 · 3) = 5√3.
 trditev: MAT-SS-2/koreni#preveri4
@@ -1222,6 +1422,19 @@ theorem preveri4 : 3 * √5 = √9 * √(5:ℝ) ∧ √(9:ℝ) * √5 = √45 �
   refine ⟨by rw [sqrt9], by rw [← Real.sqrt_mul (by norm_num)]; norm_num, i _ _ (by norm_num) (by norm_num) (by norm_num),
     i _ _ (by norm_num) (by norm_num) (by norm_num), ?_⟩
   rw [show (75:ℝ) = 5 ^ 2 * 3 by norm_num]; exact delno_korenjenje (by norm_num) (by norm_num)
+/-- Preveri se, 4 (napačna pot √15): 3 = √9 in ne √3, zato je 3√5 = √(9 · 5) in ne √(3 · 5) = √15.
+trditev: MAT-SS-2/koreni#preveri4-faktor
+besedilo: »Faktor pred korenom pri vnašanju pod koren kvadriraš: $3 = \sqrt{9}$, ne $\sqrt{3}$.« -/
+theorem preveri4_faktor : (3:ℝ) = √9 ∧ (3:ℝ) ≠ √3 ∧ (3:ℝ) ^ 2 = 9 ∧ 3 * √5 = √((9:ℝ) * 5) ∧ √((3:ℝ) * 5) = √15 ∧ 3 * √(5:ℝ) ≠ √15 := by
+  obtain ⟨h1, h2, h3, -⟩ := preveri4
+  refine ⟨sqrt9.symm, fun h => by linarith [s3.2], by norm_num, by rw [h1, ← Real.sqrt_mul (by norm_num)], by norm_num, ?_⟩
+  rw [h1, h2]; exact h3
+/-- Preveri se, 4 (napačna pot √75): √75 = √(25 · 3) = 5√3, kar ni 3√5.
+trditev: MAT-SS-2/koreni#preveri4-zamenjava
+besedilo: »$\sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}$: zamenjal si število pred korenom in pod njim.« -/
+theorem preveri4_zamenjava : √(75:ℝ) = √(25 * 3) ∧ √((25:ℝ) * 3) = 5 * √3 ∧ √(75:ℝ) ≠ 3 * √5 := by
+  obtain ⟨h1, h2, -, h4, -⟩ := preveri4
+  exact ⟨by norm_num, matura1_delno.2.2.2, fun h => h4 (by rw [h, h1, h2])⟩
 
 /-- Preveri se, 5: diagonala deske √(30² + 30²) = √(900 · 2) = 30√2 ≈ 42,4 cm; napačni odgovori:
 30² + 30² = 1800, √60 ≈ 7,7, √900 = 30.
@@ -1233,6 +1446,19 @@ theorem preveri5 : √((30:ℝ) ^ 2 + 30 ^ 2) = √(900 * 2) ∧ √((900:ℝ) *
   obtain ⟨c, d⟩ := koren2_med (x := 60) (lo := 7.65) (hi := 7.75) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have h900 : √(900:ℝ) = 30 := by rw [show (900:ℝ) = 30 ^ 2 by norm_num]; exact sqrt_kv (by norm_num)
   refine ⟨by norm_num, by rw [Real.sqrt_mul (by norm_num), h900], by linarith, by linarith, by norm_num, c, d, h900⟩
+/-- Preveri se, 5 (napačna pot √60): pod koren gresta kvadrata, 30² + 30² = 1800, ne 30 + 30 = 60; √60 ni diagonala.
+trditev: MAT-SS-2/koreni#preveri5-kvadrata
+besedilo: »Pod koren gredo kvadrata stranic, ne stranici: $30^2 + 30^2 = 1800$.« -/
+theorem preveri5_kvadrata : (30:ℝ) ^ 2 + 30 ^ 2 = 1800 ∧ (30:ℝ) + 30 = 60 ∧ √((30:ℝ) ^ 2 + 30 ^ 2) = √1800 ∧
+    √(60:ℝ) ≠ √((30:ℝ) ^ 2 + 30 ^ 2) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, fun h => ?_⟩
+  have := (Real.sqrt_inj (by norm_num) (by norm_num)).mp h; norm_num at this
+/-- Preveri se, 5 (napačna pot 900√2): √900 = 30 in ne 900, zato je √(900 · 2) = 30√2 ≠ 900√2.
+trditev: MAT-SS-2/koreni#preveri5-izvlecen
+besedilo: »Iz korena izvlečeš $\sqrt{900} = 30$, ne $900$.« -/
+theorem preveri5_izvlecen : √(900:ℝ) = 30 ∧ √(900:ℝ) ≠ 900 ∧ √((900:ℝ) * 2) = 30 * √2 ∧ √((900:ℝ) * 2) ≠ 900 * √2 := by
+  obtain ⟨-, h2, -, -, -, -, -, h9⟩ := preveri5
+  exact ⟨h9, by rw [h9]; norm_num, h2, by rw [h2]; intro h; linarith [s2.1]⟩
 
 /-- Preveri se, 6: kateti 1 in 4 dasta hipotenuzo √(1² + 4²) = √17, torej n = 17 (napačno 1 + 4 = 5 in 16 − 1 = 15).
 trditev: MAT-SS-2/koreni#preveri6
@@ -1241,14 +1467,7 @@ theorem preveri6 (n : ℝ) (hn : 0 ≤ n) : (√((1:ℝ) ^ 2 + 4 ^ 2) = √n ↔
     (1:ℝ) + 4 = 5 ∧ (4:ℝ) ^ 2 - 1 ^ 2 = 15 := by
   refine ⟨⟨fun h => ?_, fun h => by rw [h]; norm_num⟩, by norm_num, by norm_num, by norm_num⟩
   have := (Real.sqrt_inj (by norm_num) hn).mp h; linarith
-
-/-- Predpostavke trditve `preveri6` se dajo izpolniti. -/
-example : (0:ℝ) ≤ 17 := by norm_num
-
-/-- Predpostavke trditve `preveri6` se dajo izpolniti: izrek, uporabljen na primeru. -/
-example :=
-  have w : (0:ℝ) ≤ 17 := by norm_num
-  preveri6 (hn := w)
+example := have w : (0:ℝ) ≤ 17 := (by norm_num); preveri6 (hn := w)
 
 /-- Preveri se, 7: ⁵√300 ≈ 3,129 ≈ 3,13; preverjanje 3,129⁵ ≈ 300 (RACUN: ≈ 299,94); 3⁵ = 243 < 300 < 1024 = 4⁵;
 napačni odgovori 300 : 5 = 60 in √300 ≈ 17,32.
@@ -1264,11 +1483,15 @@ theorem preveri7 : 3.1285 < koren 5 300 ∧ koren 5 300 < 3.1295 ∧ 3.125 < kor
   exact ⟨by linarith, by linarith, by linarith, by linarith, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, c, d⟩
 
-/-- RACUN: √13 ≈ 3,61, √7 ≈ 2,65, 1² + 4² = 17, (−1/2)³ = −1/8, (2/3)³ = 8/27, √(2² + 3²) = √13,
-√(4² − 3²) = √7.
+/-- RACUN in Primer 5, korak 4: 1² + 4² = 17, (−1/2)³ = −1/8, (2/3)³ = 8/27, √(4² − 3²) = √(16 − 9) = √7 ≈ 2,65; dolžina x ≥ 0
+odseka z 3² + x² = 4² (Pitagorov izrek) je natanko √7.
 trditev: MAT-SS-2/koreni#racun-ostalo
-besedilo: »Nariši daljico $3\,\text{cm}$ in v enem krajišču pravokotnico. Šestilo odpri na $4\,\text{cm}$, ga zapiči v drugo krajišče daljice in zareži pravokotnico. Odsek pravokotnice do zareze meri $\sqrt{16 - 9} = \sqrt{7}\,\text{cm}« -/
+besedilo: »Odsek pravokotnice do zareze meri $\sqrt{16 - 9} = \sqrt{7}\,\text{cm} \approx 2{,}65\,\text{cm}$.« -/
 theorem racun_ostalo : (1:ℝ) ^ 2 + 4 ^ 2 = 17 ∧ ((-1:ℝ) / 2) ^ 3 = -1 / 8 ∧ ((2:ℝ) / 3) ^ 3 = 8 / 27 ∧
-    √((4:ℝ) ^ 2 - 3 ^ 2) = √7 := by norm_num
+    √((4:ℝ) ^ 2 - 3 ^ 2) = √7 ∧ √((16:ℝ) - 9) = √7 ∧ 2.645 < √(7:ℝ) ∧ √(7:ℝ) < 2.655 ∧
+    ∀ x : ℝ, 0 ≤ x → ((3:ℝ) ^ 2 + x ^ 2 = 4 ^ 2 ↔ x = √7) :=
+  ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by linarith [s7.1], by linarith [s7.2],
+    fun x hx => by rw [eq_comm (a := x), Real.sqrt_eq_iff_eq_sq (by norm_num) hx]; constructor <;> intro h <;> linarith⟩
+example := (racun_ostalo.2.2.2.2.2.2.2) (√7) (Real.sqrt_nonneg _)
 
 end Evklid.Lekcije.MAT_SS_2.Koreni

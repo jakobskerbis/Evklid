@@ -85,7 +85,7 @@ export function izrisPole(paper, rich) {
   const postopek = (tk, p) =>
     `${(p.ways || []).map((w, i) => `<section class="op-way"><h4>${esc(w.title || t("pp.oursWay", { n: i + 1 }))}</h4>${rich(w.text)}</section>`).join("")}${p.mistake ? `<div class="op-note op-mistake"><b>${esc(t("pp.oursMistake"))}</b> ${rich(p.mistake)}</div>` : ""}`;
   // Naloga z naslovom, uvodom in sliko; parts = HTML seznama delov.
-  const task = (tk, i, parts) => `<article class="op-task" data-op-i="${i}"><h3>${esc(t("pp.oursTask", { n: `${tk.section || ""}${tk.n}` }))}</h3>${tk.intro ? rich(tk.intro) : ""}${fig(tk.figure)}<ol class="op-parts">${parts}</ol></article>`;
+  const task = (tk, i, parts) => `<article class="op-task" data-op-i="${i}"><h3>${esc(t("pp.oursTask", { n: `${tk.section || ""}${tk.n}` }))}</h3>${tk.intro ? rich(tk.intro) : ""}${fig(tk.figure)}<ol class="op-parts">${parts}</ol><p class="muted small-note" data-op-nesteta aria-live="polite" hidden></p></article>`;
   return { fig, minutes, headings, question, kratko, postopek, task };
 }
 
@@ -136,8 +136,9 @@ export function closeOurPaper() {
 // paper: JSON pole; title: oznaka (»Naša pola v slogu NPZ 9 – Matematika, 2026«); rich(md) → HTML;
 // onTutor(task, part): vprašaj inštruktorja; score: { get() → { "1a": true, _izb: { "1b": [2] }, _konec: true }, set(obj) }
 // (shrani napravo; ključi delov: true = vse točke, število = del točk; _izb = izbrani odgovori, _konec = rešitve so odprte);
-// onChecked([{ key, ok, sel? }]): ob zaprtju (ali »Reši znova«) deli, ki jih je učenec preveril (za šibke točke;
-// ok = prav): ob koncu vsi deli razen izbirnih brez odgovora; izbirni z enim pravilnim pošlje še izbiro (sel). focus: indeks naloge v paper.tasks, pri
+// onChecked([{ key, ok, sel?, ocenjen? }]): ob zaprtju (ali »Reši znova«) deli, ki jih je učenec preveril (za šibke točke;
+// ok = prav): ob koncu vsi deli razen izbirnih brez odgovora; izbirni z enim pravilnim pošlje še izbiro (sel),
+// del z izbranimi točkami (tudi 0) ocenjen: true. focus: indeks naloge v paper.tasks, pri
 // kateri se pola odpre (klepet, naloga-pole.js).
 // Rešitve so samo na koncu (j, 26. 11. 2026): med reševanjem jih ni, »Preveri rešitve« pod zadnjo nalogo odpre vse
 // hkrati, izbirne dele z enim pravilnim odgovorom oceni sam, pri drugih učenec pod rešitvijo izbere, koliko točk dobi (UX-152).
@@ -164,7 +165,18 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   const tocke = (p, id) => (got[id] === true ? p.points : got[id] === undefined ? undefined : Math.min(p.points, got[id]));
   // Za šibke točke je del znan pri vsaj polovici točk, enako kot v poskusnem izpitu (server/izpiti/poskusna-pola.js).
   const znan = (p, id) => (tocke(p, id) || 0) * 2 >= p.points && !!tocke(p, id);
-  const sum = () => Math.min(max, paper.tasks.reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (tocke(p, label(tk, p)) || 0), 0), 0));
+  // Izbirne naloge štejejo kot pri reševanju na čas (AUDIT-198, AUDIT-310): v vsaki izpitni poli simScope in simCounted.
+  // Samodejno ocenjen izbirni del z napačnim odgovorom je ocenjen z 0, kot na času (nalogo je učenec reševal).
+  const stevilo = () => {
+    const given = {};
+    const auto = all.filter((x) => samodejno(x.p) && izb[x.id]?.length).map((x) => x.id);
+    for (const id of auto) given[id] = 0;
+    Object.assign(given, got);
+    const tasks = new Set(simPolas(paper).flatMap((s) => [...simCounted(s, given, auto).tasks]));
+    const nestete = paper.tasks.filter((tk) => !tasks.has(tk) && tk.parts.some((p) => given[label(tk, p)] !== undefined));
+    return { tasks, nestete };
+  };
+  const sum = () => Math.min(max, [...stevilo().tasks].reduce((s, tk) => s + tk.parts.reduce((a, p) => a + (tocke(p, label(tk, p)) || 0), 0), 0));
   const save = () => score?.set?.({ ...got, ...(Object.keys(izb).length ? { _izb: izb } : {}), ...(konec ? { _konec: true } : {}) });
   const r = izrisPole(paper, rich);
   const all = paper.tasks.flatMap((tk) => tk.parts.map((p) => ({ tk, p, id: label(tk, p) })));
@@ -202,6 +214,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
   const bodyHtml = () => `<p class="op-about">${icon("info")}<span>${esc(t(konec ? "pp.oursAboutDone" : "pp.oursAbout"))}</span></p>
       ${oznakeHtml(paper.labels, { ikona: icon, vrsta: "pola" })}
       ${paper.tools && !(paper.polas?.length && paper.polas.every((x) => x.tools)) ? `<p class="op-tools">${esc(paper.tools)}</p>` : ""}
+      ${paper.choose ? `<p class="op-tools">${esc(t("pi.choice"))}</p>` : ""}
       ${paper.tasks.map((tk, i) => `${r.headings(tk, paper.tasks[i - 1])}${r.task(tk, i, tk.parts.map((p) => partHtml(tk, p)).join(""))}`).join("")}
       ${endHtml()}`;
   el.innerHTML = `<header class="pv-bar">
@@ -210,7 +223,16 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
       <span class="op-score" aria-live="polite"></span>
     </header>
     <div class="pv-scroll"><div class="op-body">${bodyHtml()}</div></div>`;
-  const showScore = () => (el.querySelector(".op-score").textContent = konec ? t("pp.oursScore", { got: sum(), max }) : t("pp.oursScore", { got: "–", max }));
+  // Pod neštetimi izbirnimi nalogami pove, da ne štejejo (isto besedilo kot na času).
+  const showScore = () => {
+    el.querySelector(".op-score").textContent = konec ? t("pp.oursScore", { got: sum(), max }) : t("pp.oursScore", { got: "–", max });
+    const nestete = konec ? stevilo().nestete : [];
+    for (const p of el.querySelectorAll("[data-op-nesteta]")) {
+      const tk = paper.tasks[Number(p.closest("[data-op-i]").dataset.opI)];
+      p.textContent = nestete.includes(tk) ? t("pi.notCounted", { tasks: `${tk.section || ""}${tk.n}` }) : "";
+      p.hidden = !p.textContent;
+    }
+  };
   showScore();
   // Nov izris telesa (konec, »Reši znova«): na vrh pole, fokus na gumb ×.
   const rerender = () => {
@@ -221,9 +243,15 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
     showScore();
     el.querySelector("[data-op-close]")?.focus();
   };
+  // Šibke točke: samo deli nalog, ki štejejo; nešteta izbirna naloga ni napaka (AUDIT-310). Izbira štetih se ob poznejšem
+  // ocenjevanju lahko spremeni, zato gredo iz skupine, v kateri je učenec kaj ocenil, vsi že
+  // ocenjeni deli zdaj štetih nalog (strežnik vsak del šteje enkrat, zato neocenjen del tu še ne sme biti napaka).
   const oddaj = () => {
-    const po = new Map(all.map((x) => [x.id, x.p]));
-    if (touched.size && onChecked) onChecked([...touched].map((key) => (samodejno(po.get(key)) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(po.get(key), key) })));
+    const { tasks } = stevilo();
+    const skupine = simPolas(paper).flatMap((s) => s.groups.map((g) => g.tasks));
+    const iste = new Set(skupine.filter((g) => g.some((tk) => tk.parts.some((p) => touched.has(label(tk, p))))).flat());
+    const deli = all.filter((x) => tasks.has(x.tk) && (touched.has(x.id) || (iste.has(x.tk) && (samodejno(x.p) ? izb[x.id]?.length : got[x.id] !== undefined))));
+    if (deli.length && onChecked) onChecked(deli.map(({ p, id: key }) => (samodejno(p) && izb[key]?.length ? { key, ok: !!got[key], sel: izb[key] } : { key, ok: znan(p, key), ...(got[key] !== undefined ? { ocenjen: true } : {}) })));
     touched.clear();
   };
   const find = (node) => {
@@ -267,7 +295,7 @@ export function openOurPaper(paper, { title, rich, onTutor, score = null, onChec
     if (e.target.closest("[data-op-finish]")) {
       konec = true;
       // Šibke točke: kot prej odprta rešitev so zdaj odprte vse; neoznačen del je napaka le, če učenec polo res
-      // ocenjuje (strežnik: vsaj en znan del ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
+      // ocenjuje (strežnik: vsaj en del z izbranimi točkami, tudi 0, ali izbirni odgovor). Izbirni del brez odgovora ne šteje.
       for (const x of all) {
         if (samodejno(x.p)) {
           if (pravilno(x.p, izb[x.id])) got[x.id] = true;
@@ -597,7 +625,7 @@ export function openExamSim(paper, { title, rich, store, onSave, onPractice, fok
         const points = Object.fromEntries(countedParts().filter((x) => st.pts[x.key] !== undefined).map((x) => [x.key, st.pts[x.key]]));
         const extra = notCounted();
         const izbira = (st.izbira || []).filter((k) => tasksOf(st.pola).some((tk) => taskKey(tk) === k && groupOf(tk)));
-        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0 });
+        const res = await onSave({ pola: st.pola, points, ...(izbira.length ? { izbira } : {}), seconds: st.spent || 0, zacetek: st.start }); // začetek označi pisanje (AUDIT-304)
         store.clear();
         if (current?.el === el) result(res, extra, res.open ?? counting().open);
       } catch {

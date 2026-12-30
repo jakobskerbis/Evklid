@@ -5,6 +5,7 @@
 // Vsak generator ima langs: ["en", "hi"] in gen(level, r, _topic, lang); besedila z L = bi(lang),
 // števila in naključne izbire so v obeh jezikih enake.
 import { en, sg, co, sco, par, frac, fracTex, reduce, num, fraction, task, nCr, fact, poly, factor, numM, fractionM, dq, bi, roundToL } from "./exam-util.js";
+import { mestaZa } from "../mesta.js";
 
 const T = (slug) => `MAT-EXB/${slug}`;
 // Angleški vrstilni števnik: 1st, 2nd, 3rd, 11th, 23rd …
@@ -1395,7 +1396,7 @@ export const EXAM_MAT = [
             ),
             formula: "P = \\dfrac{\\binom{n}{k}}{2^n}",
             solution: L(
-              `All sequences: ${all}\nWith exactly ${k} heads: ${kk}\n${P}`,
+              `All sequences: ${all}\nWith exactly ${k} ${k === 1 ? "head" : "heads"}: ${kk}\n${P}`,
               `सभी अनुक्रम: ${all}\nठीक ${k} बार चित वाले: ${kk}\n${P}`
             ),
           });
@@ -1492,8 +1493,8 @@ export const EXAM_MAT = [
       }
       if (v === 3) {
         const cost = r.pick([2, 3, 5]), W = r.pick([10, 20, 25, 50]), a = r.int(1, 3), b = r.pick([6, 8, 10, 12]);
-        const E = (W * a) / b - cost;
-        const l1 = `$${W} \\cdot ${fracTex(a, b)} = ${en((W * a) / b, 2)}$`, l2 = `$E = ${en((W * a) / b, 2)} - ${cost} = ${en(E, 2)}$`;
+        const E = (W * a) / b - cost, dob = en((W * a) / b, mestaZa((W * a) / b, 2, (x) => x - cost, 2));
+        const l1 = `$${W} \\cdot ${fracTex(a, b)} = ${dob}$`, l2 = `$E = ${dob} - ${cost} = ${en(E, 2)}$`;
         return task({
           text: L(
             `A game costs ${cost} dollars to play. You win a prize of ${W} dollars with probability ${a}/${b}, otherwise nothing. What is your expected gain per game, in dollars? (A loss is negative.)`,
@@ -1548,7 +1549,7 @@ export const EXAM_MAT = [
         const sol = `$P(X = ${k}) = \\binom{${n}}{${k}} \\cdot \\dfrac{1}{${2 ** n}} = ${fracTex(nCr(n, k), 2 ** n)}$`;
         return task({
           text: L(
-            `A fair coin is tossed ${n} times. What is the probability of getting exactly ${k} heads? Write it as a fraction.`,
+            `A fair coin is tossed ${n} times. What is the probability of getting exactly ${k} ${k === 1 ? "head" : "heads"}? Write it as a fraction.`,
             `एक अनभिनत सिक्के को ${n} बार उछाला जाता है। ठीक ${k} बार चित आने की प्रायिकता क्या है? उत्तर भिन्न के रूप में लिखिए।`
           ),
           answer: fraction(nCr(n, k), 2 ** n),

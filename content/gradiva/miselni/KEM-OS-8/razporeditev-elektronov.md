@@ -18,7 +18,7 @@ stanje: osnutek
 - Periodni sistem
   - perioda = število lupin
   - skupina = število zunanjih elektronov
-  - skupine 13 do 18: številka minus $10$
+  - skupine 13 do 18: številka minus $10$ (razen helija)
 - Polna zunanja lupina
   - žlahtni plini: He $2$, Ne $2, 8$
   - skoraj ne reagirajo

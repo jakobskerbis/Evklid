@@ -108,7 +108,7 @@ Temperaturi morata biti v **kelvinih**. Resnični stroji zaradi trenja in uhajan
 :::premisli
 Ana bi motorček postavila na bolj vroče mesto peči, kjer je $327\,^\circ\mathrm{C}$, v sobi pa ostane $27\,^\circ\mathrm{C}$. Napovej, ali se največji izkoristek poveča ali zmanjša, nato ga izračunaj.
 ---
-Poveča se: $T_1 = 600\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\eta_{\max} = 1 - \dfrac{300}{600} = 0{,}50$. Večja razlika temperatur pomeni večji največji izkoristek.
+Poveča se: $T_1 = 600\,\mathrm{K}$, $T_2 = 300\,\mathrm{K}$, $\eta_{\max} = 1 - \dfrac{300}{600} = 0{,}50$. Pri isti spodnji temperaturi pomeni večja razlika temperatur večji največji izkoristek.
 :::
 
 ## Rešeni primeri
@@ -194,7 +194,7 @@ $\eta = \dfrac{54\,\mathrm{MJ}}{180\,\mathrm{MJ}} = 0{,}30$, torej $30\,\%$. V d
 ## Pogoste napake
 
 - **Celzijeve stopinje v Carnotovi formuli.** Z $1 - \dfrac{27}{127}$ dobiš okoli $0{,}79$ in misliš, da je Anin oglas pošten. Razmerje temperatur ima pomen le pri absolutni temperaturi. Vedno najprej prištej $273$.
-- **Napačen predznak dela.** Kdor v $A + Q = \Delta W_n$ pri razpenjanju vstavi $A = +p\,\Delta V$, dobi preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato je $A = -p\,\Delta V$ negativen. Pri stiskanju je $A$ pozitiven in notranja energija naraste.
+- **Napačen predznak dela.** Kdor v $A + Q = \Delta W_n$ pri razpenjanju vstavi $A = +p\,\Delta V$, dobi preveč notranje energije. Ko plin potiska bat, energijo oddaja, zato je $A = -p\,\Delta V$ negativen. Pri stiskanju je $A$ pozitiven in notranja energija naraste, če plin odda manj toplote, kot prejme dela.
 - **Izkoristek glede na odvedeno toploto.** $\dfrac{A}{Q_2}$ ni izkoristek. Primerjaš s tem, kar plačaš, torej s prejeto toploto $Q_1$. Tudi $\dfrac{Q_2}{Q_1}$ ni izkoristek, ampak delež, ki gre v izgubo.
 - **»Dober stroj ima lahko $100\,\%$.«** Tudi brez trenja mora stroj del toplote oddati hladnejšemu telesu. Boljša tehnika se lahko le približa meji $1 - \dfrac{T_2}{T_1}$.
 - **»Brez toplote se temperatura ne spremeni.«** Pri hitrem stiskanju toplota ne uspe uiti ($Q = 0$), a delo, ki ga opravimo na plinu, mu poveča notranjo energijo. Zato se tlačilka segreje.

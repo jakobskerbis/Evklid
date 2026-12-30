@@ -89,10 +89,10 @@ export function jeZanka(s, { najmanj = 24 } = {}) {
 
 // Zanka pod dotikom pisala (x, y, polmer r točk strani): le zadnja poteza peresa na strani (pravkar narisan krog, da
 // pika na starejšem krogu ostane pika), ki v sebi obkroža vsaj eno potezo peresa. Vrne indeks zanke in indekse
-// obkroženih potez (kot izbrane) ali null.
-export function zankaPri(poteze, x, y, r) {
+// obkroženih potez (kot izbrane) ali null. skrita(s): poteza, ki je na zaslonu ni (skrit svinčnik), se preskoči (AUDIT-305).
+export function zankaPri(poteze, x, y, r, skrita = () => false) {
   let k = poteze.length - 1;
-  while (k >= 0 && poteze[k].o !== "pero") k--;
+  while (k >= 0 && (poteze[k].o !== "pero" || skrita(poteze[k]))) k--;
   const s = poteze[k];
   if (!s || !jeZanka(s) || !zadene(s, x, y, r)) return null;
   const kateri = zEksponenti(poteze, izbrane(poteze, s.pts).filter((j) => j !== k)).filter((j) => j !== k);

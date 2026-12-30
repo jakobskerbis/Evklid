@@ -133,8 +133,8 @@ Najmanjša: $29{,}9 \cdot 39{,}9 = 1193{,}01\,\mathrm{cm^2}$; največja: $30{,}1
 ## Pogoste napake
 
 - **Več decimalk pomeni natančnejši rezultat.** Kalkulator izpiše toliko mest, kolikor jih ima prostora, ne toliko, kolikor jih je izmeril meter. Natančnost določa napaka: povprečje zaokroži na njeno decimalko.
-- **Napaka je razlika med največjo in najmanjšo meritvijo.** To je razpon, ki je približno dvakrat večji od odstopanja od povprečja. Absolutna napaka je največje odstopanje **od povprečja**.
-- **Odstopanja se seštejejo v napako.** Vsota odstopanj raste z vsako novo meritvijo, čeprav meritev ni slabša. Vzemi samo največje odstopanje.
+- **Napaka je razlika med največjo in najmanjšo meritvijo.** To je razpon, ki je večji od največjega odstopanja od povprečja (največ dvakrat). Absolutna napaka je največje odstopanje **od povprečja**.
+- **Odstopanja se seštejejo v napako.** Vsota odstopanj z novimi meritvami praviloma raste, čeprav meritev ni slabša. Vzemi samo največje odstopanje.
 - **Enake meritve nimajo napake.** Pomenijo le, da je merilo pregrobo. Takrat je napaka najmanjši razdelek.
 - **Enaka absolutna napaka pomeni enako dobro meritev.** Milimeter pri debelini deske je veliko, pri dolžini sobe skoraj nič. Meritve primerjaj z relativno napako.
 
@@ -185,7 +185,7 @@ V simulaciji spodaj »Meritve in merska napaka« izmeri svinčnik desetkrat z ra
 ~ To je razpon. Ta meri razdaljo med skrajnima meritvama, napaka pa razdaljo od povprečja do najbolj oddaljene meritve.
 + Je največje odstopanje posamezne meritve od povprečja.
 - Je vsota vseh odstopanj od povprečja.
-~ Vsota bi rasla z vsako dodatno meritvijo, čeprav meritve niso slabše. Šteje le največje odstopanje.
+~ Vsota bi z dodatnimi meritvami praviloma rasla, čeprav meritve niso slabše. Šteje le največje odstopanje.
 - Je vedno enaka najmanjšemu razdelku merila.
 ~ Najmanjši razdelek vzamemo samo, kadar so vse meritve enake. Sicer napako določijo odstopanja.
 > Absolutna napaka $\Delta x$ je največja vrednost $|x_i - \bar{x}|$ med vsemi meritvami.

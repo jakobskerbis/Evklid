@@ -252,7 +252,8 @@ test("tek-mladi-stevke: najmanjše in največje dvomestno število z vsoto štev
 // Brez povezave: naloga se ob sinhronizaciji ustvari z razredom ob izdaji paketa (offline_issued.year);
 // stari paketi (year NULL) z nalogo brez razreda, kot ob izdaji.
 test("brez povezave: menjava razreda pred sinhronizacijo, stari paketi brez razreda, migracija stolpca", async () => {
-  const { generateTask } = await import("../../server/practice/index.js");
+  const { generateTask, generatorIds } = await import("../../server/practice/index.js");
+  const { spremenjenGenerator } = await import("../../server/practice/odtis.js");
   const { fmt, roundHalfUp } = await import("../../server/practice/check.js");
   const input = (a) => (a.type === "choice" ? String(a.index) : (a.decimals != null ? fmt(roundHalfUp(a.value, a.decimals), a.decimals) : fmt(a.value)) + (a.unit ? " " + a.unit : ""));
   const store = openDb(":memory:");
@@ -282,8 +283,11 @@ test("brez povezave: menjava razreda pred sinhronizacijo, stari paketi brez razr
       answer: input(i % 2 === 1 ? generateTask(t.topic_id, t.level, t.seed, "en", null).answer : t.answer),
     }));
     const out = await call("POST", `/api/students/${s.id}/offline-sync`, { results });
-    assert.equal(out.synced, items.length, JSON.stringify(out));
-    assert.equal(out.correct, items.length, JSON.stringify(out));
+    // stara vrstica brez zapisa generatorja v temi s popravljenim generatorjem (odtis.js) ostane brez sodbe
+    const brezSodbe = old.filter((t) => generatorIds(t.topic_id, null).some(spremenjenGenerator)).length;
+    assert.ok(brezSodbe < old.length / 4, `${brezSodbe} od ${old.length}`);
+    assert.equal(out.synced, items.length - brezSodbe, JSON.stringify(out));
+    assert.equal(out.correct, items.length - brezSodbe, JSON.stringify(out));
   } finally {
     server.close();
   }

@@ -1025,7 +1025,7 @@ export function labBoyle(el) {
       const nest = L.some((r) => r.nestalno) ? " Meritve, ki si jih zapisal, preden se je tlak ustalil, odstopajo." : "";
       out.push(Rr.odkrito(ime)
         ? `<p><b>${ime}</b>: <i>pV</i> od ${fixed(Math.min(...pv), 2)} do ${fixed(Math.max(...pv), 2)}${" "}J, povprečje <b>${fixed(C, 2)}${" "}J</b>. Naklon premice <i>p</i>(1/<i>V</i>) je ${fixed(k, 2)}${" "}kPa·L = ${fixed(k, 2)}${" "}J.${trend}${nest}</p>`
-        : `<p><b>${ime}</b>: izračunaj povprečni produkt <i>pV</i> in ga preveri spodaj. Enako vrednost ima naklon premice <i>p</i>(1/<i>V</i>).</p>`);
+        : `<p><b>${ime}</b>: izračunaj povprečni produkt <i>pV</i> in ga preveri spodaj. Približno enako vrednost ima naklon premice <i>p</i>(1/<i>V</i>), vendar nanj bolj vplivajo meritve pri majhnih prostorninah; tu vpiši povprečje <i>pV</i>.</p>`);
     });
     gV.draw(sez.map((S) => ({ id: S.ime, pts: S.L.map((r) => [r.V, r.p]), cls: S.cls, shape: S.shape, label: S.ime, line: Number.isFinite(S.k) ? (x) => (x > 0 ? (S.C * 1000) / x : NaN) : null })));
     gI.draw(sez.map((S) => ({ id: S.ime, pts: S.L.map((r) => [1000 / r.V, r.p]), cls: S.cls, shape: S.shape, label: S.ime, line: Number.isFinite(S.k) ? (x) => S.k * x : null })));

@@ -261,7 +261,7 @@ Kislost oksida je odvisna tudi od oksidacijskega števila. Isti element ima lahk
 ~ 12,30 | Ena od dveh napak: iz enega $\mathrm{Li_2O}$ nastaneta dva $\mathrm{LiOH}$, prostornina pa je $0{,}500\,\text{L}$, ne $1\,\text{L}$.
 ~ 12,00 | Upoštevaj oboje: iz enega $\mathrm{Li_2O}$ nastaneta dva $\mathrm{LiOH}$, prostornina je $0{,}500\,\text{L}$.
 ~ 1,40 | To je pOH. pH je $14 - \mathrm{pOH}$.
-> $n(\mathrm{Li_2O}) = 0{,}010\,\text{mol}$, iz $\mathrm{Li_2O + H_2O \rightarrow 2\,LiOH}$ nastane $0{,}020\,\text{mol}$ $\mathrm{LiOH}$. $[\mathrm{OH^-}] = \dfrac{0{,}020\,\text{mol}}{0{,}500\,\text{L}} = 0{,}040\,\text{mol/L}$, $\mathrm{pOH} = 1{,}40$, $\mathrm{pH} = 12{,}60$.
+> $n(\mathrm{Li_2O}) = 0{,}010\,\text{mol}$, iz $\mathrm{Li_2O + H_2O \rightarrow 2\,LiOH}$ nastane $0{,}020\,\text{mol}$ $\mathrm{LiOH}$. $[\mathrm{OH^-}] = \dfrac{0{,}020\,\text{mol}}{0{,}500\,\text{L}} = 0{,}040\,\text{mol/L}$, $\mathrm{pOH} \approx 1{,}40$, $\mathrm{pH} \approx 12{,}60$.
 
 :::simboli
 n | množina snovi | n = \dfrac{m}{M} | mol

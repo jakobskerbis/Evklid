@@ -84,7 +84,7 @@ Razmerju $\dfrac{S}{P}$ pravimo **povečava**. Iz drugega para podobnih trikotni
 
 $$\frac{1}{a} + \frac{1}{b} = \frac{1}{f}$$
 
-Na risbi zgoraj: $\dfrac{1}{6} + \dfrac{1}{3} = \dfrac{1}{6} + \dfrac{2}{6} = \dfrac{3}{6} = \dfrac{1}{2}$. Velja tudi $\dfrac{S}{P} = \dfrac{3}{6} = \dfrac{1}{2}$.
+Pri navidezni sliki je $b$ negativen, zato v povečavi vzamemo $|b|$. Na risbi zgoraj: $\dfrac{1}{6} + \dfrac{1}{3} = \dfrac{1}{6} + \dfrac{2}{6} = \dfrac{3}{6} = \dfrac{1}{2}$. Velja tudi $\dfrac{S}{P} = \dfrac{3}{6} = \dfrac{1}{2}$.
 
 *Vprašanje za sproti:* predmet stoji $4\,\mathrm{cm}$ pred lečo z $f = 2\,\mathrm{cm}$. Kje je slika? *(Odgovor: $\dfrac{1}{b} = \dfrac{1}{2} - \dfrac{1}{4} = \dfrac{1}{4}$, torej $b = 4\,\mathrm{cm}$; predmet je v $2f$, slika enako velika.)*
 
@@ -181,7 +181,7 @@ $\dfrac{1}{0{,}4} + \dfrac{1}{1{,}2} = \dfrac{10}{3}$, zato je $\dfrac{1}{f} = \
 - Za celo postavo potrebuješ zrcalo, visoko pol tvoje višine, ne glede na razdaljo.
 - Zbiralna leča zbere vzporedne žarke v gorišču $F$ na razdalji $f$; slika zelo oddaljenega telesa nastane v gorišču.
 - Značilni žarki: vzporedni gre po leči skozi gorišče, žarek skozi središče gre naravnost, žarek skozi gorišče gre po leči vzporedno.
-- Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{b}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna.
+- Enačba leče $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{f}$ in povečava $\dfrac{S}{P} = \dfrac{|b|}{a}$. Za $a > f$ je slika realna in obrnjena, za $a < f$ navidezna in pokončna ($b < 0$).
 
 ## Drugače: Na sliki
 
@@ -296,7 +296,7 @@ f | goriščna razdalja | \dfrac{1}{f} = \dfrac{1}{a} + \dfrac{1}{b} | m
 a | razdalja predmeta od leče | | m
 b | razdalja slike od leče | \dfrac{1}{b} = \dfrac{1}{f} - \dfrac{1}{a} | m | pri zelo oddaljenem predmetu $b \approx f$
 P | velikost predmeta | | m
-S | velikost slike | S = P \cdot \dfrac{b}{a} | m
+S | velikost slike | S = P \cdot \dfrac{\lvert b \rvert}{a} | m
 H | višina človeka | | m
 h_o | višina oči nad tlemi | | m
 :::

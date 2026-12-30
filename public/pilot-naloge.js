@@ -182,6 +182,9 @@ async function deleteAllPhotos() {
 
 // ---------- obvestila (enkrat) ----------
 
+// Drugega preizkusa ne bo (dostop se konča prej): uvod ne obljubi meritve čez 14 dni (AUDIT-304).
+const introKey = (q) => (q?.postNever ? "pn.introQuizOnce" : "pn.introQuizFirst");
+
 // Tudi ne čez zaslon pilota (tja obvestila vodijo) in ne čez odprto Evklidovo tipkovnico (vpis v polje, tudi v preizkusu).
 const busy = () =>
   document.body.classList.contains("onboarding") ||
@@ -240,7 +243,7 @@ function showNotice(what) {
   dlg.innerHTML = `<div class="is-box" role="document">
     <div class="is-head"><span class="pn-notice-ic">${icon(head[0])}</span><h2 id="pn-notice-title">${esc(t(head[1]))}</h2>
       <button type="button" class="ghost icon-only" data-pn-notice="x" aria-label="${esc(t("pn.later"))}" title="${esc(t("pn.later"))}">${icon("x")}</button></div>
-    ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t(first ? "pn.introWhereQuiz" : "pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
+    ${intro ? `<p>${esc(t("pn.introText"))}</p>${first ? `<p><b>${esc(t(introKey(st.quiz)))}</b></p>` : ""}<p class="muted">${esc(t("pn.introFree"))}</p><p class="muted">${esc(t(first ? "pn.introWhereQuiz" : "pn.introWhere"))}</p>` : `<p>${esc(t(what === "quiz" ? "pn.quizNotice" : "pn.surveyNotice"))}</p>`}
     <div class="pn-notice-actions">
       <button type="button" class="secondary" data-pn-notice="later">${esc(t("pn.later"))}</button>
       <button type="button" class="primary" data-pn-notice="go">${esc(goText)}</button>
@@ -391,6 +394,7 @@ function quizCard(s, nums = cardOrder(s)) {
   const q = s.quiz || { pre: {}, post: {} };
   const both = q.pre.done && q.post.done;
   const ask = ["post", "pre"].find((p) => q[p].askHelp);
+  const last = q.postUntil ? t("pn.quizWaitLast", { date: whenText(q.postUntil) }) : ""; // dostop se konča kmalu po odprtju
   let body;
   if (ask && !quiz?.data?.task) {
     body = `<p id="pn-quiz-help-q">${esc(t("pn.quizHelpQ"))}</p>
@@ -414,15 +418,16 @@ function quizCard(s, nums = cardOrder(s)) {
     const date = whenText(q.postOpensAt);
     // Pravkar oddan prvi preizkus (kartica je še na vrhu, UX-167): naslednji korak je vadba na Učni poti.
     const next = quizTop && !quizFirst(s) ? `<div class="pn-actions"><button type="button" class="primary big" data-pn="to-path">${esc(t("result.toPath"))}</button></div>` : "";
-    body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.quizPreDone", { score: q.pre.score, total: q.pre.total }))}</p><p class="muted">${esc(t("pn.quizWait", { date }))}</p>${next}`;
+    body = `<p class="pn-status ok">${icon("circle-check")}${esc(t("pn.quizPreDone", { score: q.pre.score, total: q.pre.total }))}</p><p class="muted">${esc(q.postNever ? t("pn.quizNever") : `${t("pn.quizWait", { date })} ${last}`)}</p>${next}`;
   } else if (s.quizNone) body = `<p class="muted">${esc(t("pn.quizNone"))}</p>`;
   else {
     const phase = q.pre.done ? "post" : "pre";
     const started = q[phase].started;
-    const firstNote = phase === "pre" && !started && quizFirst(s) ? `<p><b>${esc(t("pn.introQuizFirst"))}</b></p>` : "";
-    body = `${firstNote}<div class="pn-actions"><button type="button" class="primary" data-pn="quiz-start" data-phase="${phase}">${icon("target")}<span>${esc(t(started ? "pn.quizContinue" : phase === "post" ? "pn.quizPost" : "pn.quizStart"))}</span></button></div>`;
+    const firstNote = phase === "pre" && !started && quizFirst(s) ? `<p><b>${esc(t(introKey(q)))}</b></p>` : "";
+    const end = phase === "post" ? last : q.postNever ? t("pn.quizNever") : "";
+    body = `${firstNote}${end ? `<p class="muted">${esc(end)}</p>` : ""}<div class="pn-actions"><button type="button" class="primary" data-pn="quiz-start" data-phase="${phase}">${icon("target")}<span>${esc(t(started ? "pn.quizContinue" : phase === "post" ? "pn.quizPost" : "pn.quizStart"))}</span></button></div>`;
   }
-  return `<section class="card pn-card" id="pn-quiz">${head(nums.quiz, "target", t("pn.quizTitle"), both ? "" : t("pn.quizText"), both)}${body}</section>`;
+  return `<section class="card pn-card" id="pn-quiz">${head(nums.quiz, "target", t("pn.quizTitle"), both ? "" : t(q.postNever ? "pn.quizTextOnce" : "pn.quizText"), both)}${body}</section>`;
 }
 
 async function quizSend(answer, skip = false) {

@@ -3,7 +3,7 @@
 // ekstremalni problemi s kvadratno funkcijo.
 // Merila: docs/kakovost.md §2. Vsi rezultati so izračunani v kodi iz istih števil, ki jih vidi dijak.
 // Izvirne naloge, ne prepisane maturitetne.
-import { g } from "../rng.js";
+import { g, verbOf } from "../rng.js";
 import { roundHalfUp } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, sg, pickAns, name, wrapGens, decimalke, ap } from "./matura-util.js";
@@ -1473,9 +1473,9 @@ const GENS = [
         const R = price * N;
         const askPrice = r.next() < 0.45;
         const [ctx, who] = r.pick([
-          [`Vstopnica za poletno gledališko predstavo na prostem stane $${p}\\ \\text{€}$, pri tej ceni pride $${n}$ gledalcev. Vsak evro podražitve odvrne $${k}$ gledalcev, vsak evro pocenitve pa privabi $${k}$ novih.`, "gledalcev"],
-          [`Dnevna izposoja kajaka stane $${p}\\ \\text{€}$, pri tej ceni je v poletnem mesecu $${n}$ izposoj. Vsak evro podražitve zmanjša število izposoj za $${k}$, vsak evro pocenitve pa ga poveča za $${k}$.`, "izposoj"],
-          [`Vstopnica za koncert v mladinskem centru stane $${p}\\ \\text{€}$, pri tej ceni jih prodajo $${n}$. Anketa pokaže, da vsak evro podražitve pomeni $${k}$ prodanih vstopnic manj, vsak evro pocenitve pa $${k}$ več.`, "vstopnic"],
+          [`Vstopnica za poletno gledališko predstavo na prostem stane $${p}\\ \\text{€}$, pri tej ceni ${verbOf(n, "pride", "prideta", "pridejo")} $${n}$ ${verbOf(n, "gledalec", "gledalca", "gledalci", "gledalcev")}. Vsak evro podražitve odvrne $${k}$ ${verbOf(k, "gledalca", "gledalca", "gledalce", "gledalcev")}, vsak evro pocenitve pa privabi $${k}$ ${verbOf(k, "novega", "nova", "nove", "novih")}.`, "gledalcev"],
+          [`Dnevna izposoja kajaka stane $${p}\\ \\text{€}$, pri tej ceni ${verbOf(n, "je", "sta", "so")} v poletnem mesecu $${n}$ ${verbOf(n, "izposoja", "izposoji", "izposoje", "izposoj")}. Vsak evro podražitve zmanjša število izposoj za $${k}$, vsak evro pocenitve pa ga poveča za $${k}$.`, "izposoj"],
+          [`Vstopnica za koncert v mladinskem centru stane $${p}\\ \\text{€}$, pri tej ceni jih prodajo $${n}$. Anketa pokaže, da vsak evro podražitve pomeni $${k}$ ${verbOf(k, "prodano vstopnico", "prodani vstopnici", "prodane vstopnice", "prodanih vstopnic")} manj, vsak evro pocenitve pa $${k}$ več.`, "vstopnic"],
         ]);
         const capT = cap ? ` Cena je lahko največ $${C}\\ \\text{€}$.` : "";
         const vb = k * (p + xs) ** 2;

@@ -30,38 +30,36 @@
       ]
     },
     {
-      "id": "openneuro-ds000001",
-      "ime": "OpenNeuro ds000001 (fMRIPrep, FreeSurfer)",
-      "avtor": "OpenNeuro Preprocessing Team; izvorni podatki: ds000001 (Balloon Analog Risk-taking Task)",
-      "opis": "Površina možganske skorje (pialna površina obeh polobel) in globina brazd iz MRI ene anonimne prostovoljke ali prostovoljca (sub-01). Iz nje so vijuge in brazde v Organih v 3D: možgani; režnji po parcelaciji Desikan-Killiany. Mali možgani in možgansko deblo so iz segmentacije istega MRI (aseg: oblika polobel, črva, tonzil in debla). Rezna ploskev sredinskega prereza je obarvana rezina iste preiskave (brain.mgz z oznakami aseg: siva in bela možganovina, prekati, talamus, drevo življenja).",
-      "url": "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000001-fmriprep/dataset_description.json",
+      "id": "openneuro-ds002179",
+      "ime": "7 Tesla MRI of the ex vivo human brain at 100 micron resolution (OpenNeuro ds002179)",
+      "avtor": "Edlow B. L., Mareyam A., Horn A., Polimeni J. R. in sod., Scientific Data 6:244 (2019)",
+      "opis": "Možgani v Organih v 3D: skorja z vijugami in brazdami, mali možgani, možgansko deblo, medmožgani, žuljevo telo in barva rezne ploskve iz posnetka celih človeških možganov po smrti (posnetek je brez osebnih podatkov). Lastna razčlenitev, mreža in barve (scripts/atlas/mozgani2); po anatomskih merah dodani ravna vratna hrbtenjača, češerika in hipofiza, vohalni progi in mamilarni telesci, vidna živca dopolnjena, brazde spodnjega čelnega režnja poudarjene, površinske žilice in odtenek sten prekatov so narisani.",
+      "url": "https://openneuro.org/datasets/ds002179",
       "licenca": "CC0 1.0",
       "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "datoteke": [
-        "organi-3d/mozgani*.glb",
-        "organi-3d/mozgani-rez*.webp"
-      ]
-    },
-    {
-      "id": "hubmap-hra-mozgani",
-      "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Možgani (Allen Human Reference Atlas – 3D, 2020)",
-      "avtor": "Allen Institute for Brain Science (Allen Human Reference Atlas – 3D, 2020; Ding in sod. 2016); HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University)",
-      "opis": "Sredinske strukture možganov v Organih v 3D: sprednja komisura, žuljevo telo, svod (forniks) in križišče vidnih živcev (HRA brain v1.4, 3d-allen-m-brain.glb), poravnani na skorjo iz MRI.",
-      "url": "https://lod.humanatlas.io/ref-organ/brain-male",
-      "licenca": "CC BY 4.0",
-      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
       "datoteke": [
         "organi-3d/mozgani*.glb"
       ]
     },
     {
-      "id": "hubmap-hra-oko",
-      "ime": "HuBMAP Human Reference Atlas: 3D referenčni organ Oko (VH moški, levo)",
-      "avtor": "HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University); model po podatkih Visible Human",
-      "opis": "Zrklo v Organih v 3D: oko (beločnica, roženica, šarenica, leča, mrežnica z vidnim diskom, žilnica, ciliarnik, zonularna vlakna, steklovina). Vidni živec, kitni obroč in škripec so iz Z-Anatomy (zrklo smo poravnali nanje), očesne mišice so lastna geometrija Evklid po poteh mišic Z-Anatomy.",
-      "url": "https://lod.humanatlas.io/ref-organ/eye-male-left",
-      "licenca": "CC BY 4.0",
-      "licencaUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "id": "openneuro-ds000001",
+      "ime": "OpenNeuro ds000001 (fMRIPrep, FreeSurfer)",
+      "avtor": "OpenNeuro Preprocessing Team; izvorni podatki: ds000001 (Balloon Analog Risk-taking Task)",
+      "opis": "Meje režnjev na možganih v Organih v 3D: povprečna lega režnjev po oznakah Desikan-Killiany pri 16 anonimnih osebah (prostor MNI), prenesena na brazde posnetka 7T.",
+      "url": "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000001-fmriprep/dataset_description.json",
+      "licenca": "CC0 1.0",
+      "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "datoteke": [
+        "organi-3d/mozgani*.glb"
+      ]
+    },
+    {
+      "id": "oko-mere-literatura",
+      "ime": "Mere očesa odraslega iz strokovne literature (lastna gradnja zrkla, mišic in vidnega živca)",
+      "avtor": "Bekerman, Gottlieb, Vaiman: Variations in eyeball diameters of the healthy adults, J Ophthalmol 2014:503645; Vurgese, Panda-Jonas, Jonas: Scleral thickness in human eyes, PLoS ONE 7(1):e29692, 2012; Atchison & Smith: Optics of the Human Eye (Le Grandovo shematsko oko); Apt 1980 (Tillauxova spirala); Gray's Anatomy, 42. izd.",
+      "opis": "Zrklo v Organih v 3D (beločnica, roženica, žilnica s ciliarnikom in odrastki, mrežnica s papilo in rumeno pego, šarenica, leča, zonularna vlakna, steklovina), vidni živec z ovojnicami, kitni obroč, šest očesnih mišic in škripec so naša geometrija (scripts/atlas/oko2) po merah iz teh člankov in učbenikov. Iz njih so prevzete samo izmerjene vrednosti (dejstva), nobena slika ali besedilo; oblika je naša. Članka sta prosto dostopna (Bekerman in sod. pod CC BY 3.0, Vurgese in sod. pod CC BY 4.0), učbenika in Apt 1980 nista.",
+      "url": "https://doi.org/10.1155/2014/503645",
+      "licenca": "znanstveni podatki (dejstva)",
       "datoteke": [
         "organi-3d/oko*.glb"
       ]
@@ -70,12 +68,13 @@
       "id": "sketchfab-realistic-human-eye",
       "ime": "Realistic Human Eye",
       "avtor": "Alexander Antipov (Dessen)",
-      "opis": "Fotografska tekstura šarenice in žilic beločnice na očesu v Organih v 3D (pomanjšana na 1024 × 1024, projicirana na zrklo HRA). This work is based on \"Realistic Human Eye\" (https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f) by Alexander Antipov (https://sketchfab.com/Dessen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "opis": "Fotografska tekstura šarenice na očesu v Organih v 3D (pomanjšana na 1024 × 1024, zapečena na sprednjo ploskev šarenice). This work is based on \"Realistic Human Eye\" (https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f) by Alexander Antipov (https://sketchfab.com/Dessen) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "url": "https://sketchfab.com/3d-models/realistic-human-eye-417cbd1aac554ea189966250b784ab6f",
       "licenca": "CC BY 4.0",
       "licencaUrl": "http://creativecommons.org/licenses/by/4.0/",
       "datoteke": [
-        "organi-3d/oko-foto.webp"
+        "organi-3d/oko-foto.webp",
+        "organi-3d/oko*.glb"
       ]
     },
     {

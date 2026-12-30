@@ -2,6 +2,7 @@
 // izpitne pole, ocena po temah, shranjevanje, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi.
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { simScope, simPolas, partKey, simCounted, taskKey } from "../../public/our-paper-key.js";
 import { gradeSim, SIM_PER_DAY } from "../../server/izpiti/poskusna-pola.js";
 import { loadOurPaper, ourPaperIds } from "../../server/izpiti/our-papers.js";
@@ -283,6 +284,48 @@ test("AUDIT-198: API sprejme izbiro, zavrne neveljavno, zgodovina ima isti rezul
   }
 });
 
+test("AUDIT-304: ponovno »Shrani rezultat« istega pisanja (izgubljen odziv) ostane en rezultat, novo pisanje in odjemalec brez »zacetek« dodata novega", async () => {
+  const store = openDb(":memory:");
+  const server = createApp(store, { streamFn: async () => ({ content: [], text: "", stopReason: "end_turn" }) }).listen(0);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (path, body) => {
+    const res = await fetch(base + path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    const mk = async (name) => (await call("/api/students", { name, settings: { educational_track: "SREDNJA_SOLA", curriculum_level: "4. letnik OR", subject: "MAT" } })).body.id;
+    const id = await mk("Eva");
+    const n = (sid = id) => store.db.prepare("SELECT COUNT(*) AS n FROM sessions WHERE student_id = ? AND kind = 'pola'").get(sid).n;
+    const shrani = (o = {}, sid = id) => call(`/api/students/${sid}/exam-sim`, { paper: MAT, pola: 1, points: { "1-A1": 0 }, seconds: 60, zacetek: 1766480000000, ...o });
+    const [key, max] = simScope(loadOurPaper(MAT), 1).tasks.flatMap((tk) => tk.parts.map((q) => [partKey(tk, q), q.points]))[0];
+    const prvi = await shrani({ points: { [key]: 0 } });
+    assert.equal(prvi.status, 200);
+    assert.deepEqual((await shrani({ points: { [key]: 0 } })).body, prvi.body);
+    assert.equal(n(), 1);
+    // Učenec je po neuspelem shranjevanju popravil oceno: velja zadnja, še vedno en rezultat.
+    assert.equal((await shrani({ points: { [key]: max } })).body.points, max);
+    const { sims } = (await call(`/api/students/${id}/exams`)).body;
+    assert.deepEqual(sims.map((x) => x.points), [max]);
+    assert.ok(!("zacetek" in sims[0]));
+    // Novo pisanje, druga pola, drug učenec in starejši odjemalec: nov rezultat.
+    const [key2] = simScope(loadOurPaper(MAT), 2).tasks.flatMap((tk) => tk.parts.map((q) => [partKey(tk, q)]))[0];
+    await shrani({ points: { [key]: 0 }, zacetek: 1766480000001 });
+    await shrani({ points: { [key2]: 0 }, pola: 2 });
+    assert.equal(n(), 3);
+    const druga = await mk("Ana");
+    await shrani({ points: { [key]: 0 } }, druga);
+    assert.equal(n(druga), 1);
+    for (const zacetek of [undefined, undefined, "1766480000000", -1, 1.5]) assert.equal((await shrani({ points: { [key]: 0 }, zacetek })).status, 200);
+    assert.equal(n(), 8);
+    // Ponovitev uspe tudi, ko je dnevna meja že dosežena.
+    for (let i = 8; i < SIM_PER_DAY; i++) store.db.prepare("INSERT INTO sessions (id, student_id, kind, params, plan, finished) VALUES (?, ?, 'pola', '{}', '[]', 1)").run(`y${i}`, id);
+    assert.equal((await shrani({ points: { [key]: 0 }, zacetek: 5 })).status, 429);
+    assert.equal((await shrani({ points: { [key]: 0 } })).status, 200);
+  } finally {
+    server.close();
+  }
+});
+
 test("API: shrani poskusno polo, šibke točke, zgodovina na strani NPZ in matura, napačni vnosi 4xx", async () => {
   const store = openDb(":memory:");
   const app = createApp(store, { streamFn: async () => ({ content: [], text: "", stopReason: "end_turn" }) });
@@ -362,4 +405,22 @@ test("uradni datum izpita: NPZ matematika in tretji predmet s seznama, matura po
   assert.equal(uradniDatum("POKLICNA", "FIZ", nov), "");
   assert.equal(uradniDatum("SAT", "MAT", nov), "");
   assert.equal(uradniDatum("NPZ9", "MAT", "2027-04-02"), "");
+});
+
+test("AUDIT-304: odjemalec ob »Shrani rezultat« pošlje začetek pisanja, ob ponovnem poskusu istega", async () => {
+  const pola = fs.readFileSync(new URL("../../public/our-paper.js", import.meta.url), "utf8");
+  assert.match(pola, /await onSave\(\{ pola: st\.pola, points,[^\n]*, zacetek: st\.start \}\)/);
+  const vadnica = fs.readFileSync(new URL("../../public/vadnica.js", import.meta.url), "utf8");
+  const fn = /onSave: (async \(\{ pola, points[\s\S]*?\n      \}),\n/.exec(vadnica)[1];
+  const telesa = [];
+  const api = async (_, o) => {
+    telesa.push(o.body);
+    if (telesa.length === 1) throw new Error("izgubljen odziv");
+    return { open: 0 };
+  };
+  const shrani = new Function("api", "sid", "entry", "state", "currentView", "loadExams", "toast", `return ${fn}`)(api, 7, { id: MAT }, { student: { id: 7 } }, "exams", () => {}, () => {});
+  const pisanje = { pola: 1, points: { "1-A1": 0 }, seconds: 60, zacetek: 1766480000000 };
+  await assert.rejects(shrani(pisanje));
+  await shrani(pisanje);
+  assert.deepEqual(telesa.map((x) => [x.paper, x.zacetek]), [[MAT, 1766480000000], [MAT, 1766480000000]]);
 });

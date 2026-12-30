@@ -76,7 +76,7 @@ $\mathrm{CH_3COOH} + \mathrm{NaOH} \rightarrow \mathrm{CH_3COONa} + \mathrm{H_2O
 1. Razmerje je $1 : 1$, prostornini sta v istih enotah, zato se mL pokrajšajo.
 2. $c_\mathrm{A} = \dfrac{0{,}1000 \cdot 16{,}40}{20{,}00} = 0{,}08200\,\mathrm{mol/L}$ v razredčenem kisu.
 3. Pred redčenjem je bila desetkrat večja: $0{,}8200\,\mathrm{mol/L}$.
-4. Masna koncentracija: $0{,}8200 \cdot 60{,}05 = 49{,}24\,\mathrm{g/L}$, torej okoli $4{,}9\,\mathrm{g}$ kisline v $100\,\mathrm{mL}$.
+4. Masna koncentracija: $0{,}8200 \cdot 60{,}05 \approx 49{,}24\,\mathrm{g/L}$, torej okoli $4{,}9\,\mathrm{g}$ kisline v $100\,\mathrm{mL}$.
 
 Odgovor: kis vsebuje $0{,}8200\,\mathrm{mol/L}$ ocetne kisline, kar je običajen namizni kis.
 
@@ -94,9 +94,9 @@ $K_\mathrm{b} = \dfrac{K_\mathrm{w}}{K_\mathrm{a}}$; $[\mathrm{OH^-}] \approx \s
 **Rešitev:**
 
 1. Vsa kislina je postala acetat: $n = 0{,}1000 \cdot 0{,}01640 = 1{,}640 \cdot 10^{-3}\,\mathrm{mol}$.
-2. $c = \dfrac{1{,}640 \cdot 10^{-3}\,\mathrm{mol}}{0{,}03640\,\mathrm{L}} = 0{,}04505\,\mathrm{mol/L}$; prostornina se je med titracijo povečala.
-3. $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} = 5{,}56 \cdot 10^{-10}$.
-4. $[\mathrm{OH^-}] = \sqrt{5{,}56 \cdot 10^{-10} \cdot 0{,}04505} = 5{,}00 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} = 5{,}30$, $\mathrm{pH} = 8{,}70$.
+2. $c = \dfrac{1{,}640 \cdot 10^{-3}\,\mathrm{mol}}{0{,}03640\,\mathrm{L}} \approx 0{,}04505\,\mathrm{mol/L}$; prostornina se je med titracijo povečala.
+3. $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} \approx 5{,}56 \cdot 10^{-10}$.
+4. $[\mathrm{OH^-}] = \sqrt{5{,}56 \cdot 10^{-10} \cdot 0{,}04505} \approx 5{,}00 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}30$, $\mathrm{pH} \approx 8{,}70$.
 
 Odgovor: pH je $8{,}70$, kar leži v območju fenolftaleina. Metiloranž bi postal rumen že pri pH $4{,}4$, ko je nevtralizirana šele okoli tretjina kisline.
 
@@ -120,7 +120,7 @@ $n_\mathrm{T} = c_\mathrm{T} \cdot V_\mathrm{T}$; $n_\mathrm{A} = 5 \cdot n_\mat
 :::premisli
 Koliko mg železa je v tableti?
 ---
-$n = 4 \cdot 4{,}475 \cdot 10^{-4} = 1{,}790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 1{,}790 \cdot 10^{-3}\,\mathrm{mol} \cdot 55{,}85\,\mathrm{g/mol} = 0{,}100\,\mathrm{g} = 100\,\mathrm{mg}$ (tri veljavna mesta, kot jih ima poraba $8{,}95\,\mathrm{mL}$).
+$n = 4 \cdot 4{,}475 \cdot 10^{-4} = 1{,}790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 1{,}790 \cdot 10^{-3}\,\mathrm{mol} \cdot 55{,}85\,\mathrm{g/mol} \approx 0{,}100\,\mathrm{g} = 100\,\mathrm{mg}$ (tri veljavna mesta, kot jih ima poraba $8{,}95\,\mathrm{mL}$).
 :::
 
 ## Pogoste napake
@@ -141,7 +141,7 @@ $n = 4 \cdot 4{,}475 \cdot 10^{-4} = 1{,}790 \cdot 10^{-3}\,\mathrm{mol}$, $m = 
 
 ## Drugače: Kot zgodba
 
-Ema je krivuljo titracije ocetne kisline narisala kot višinski profil poti na svojem zemljevidu. Na začetku se pot hitro dvigne s pH $2{,}9$, potem sledi dolga, skoraj ravna planota: to je pufer, kjer dodana baza le spreminja razmerje med kislino in acetatom. Na polovici planote je višina točno $\mathrm{p}K_\mathrm{a}$.
+Ema je krivuljo titracije ocetne kisline narisala kot višinski profil poti na svojem zemljevidu. Na začetku se pot hitro dvigne s pH $2{,}9$, potem sledi dolga, skoraj ravna planota: to je pufer, kjer dodana baza le spreminja razmerje med kislino in acetatom. Na polovici planote je višina praktično $\mathrm{p}K_\mathrm{a}$.
 
 Nato pride stena. Na nekaj desetinkah mililitra pH poskoči za več enot. Na sredini stene je točka ekvivalence. Indikator je kot smerokaz: postavljen mora biti na steni. Če ga postaviš na planoto (metiloranž pri ocetni kislini), ti pokaže cilj, preden si sploh prišel do stene.
 

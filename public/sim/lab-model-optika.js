@@ -78,6 +78,7 @@ export function sledi({ snov = "pmma", smer = "zrak", alfa = 30, zamik = 0, n = 
   const perp = [u[1], -u[0]];
   const p0 = [-u[0] * Rs + perp[0] * zamik, -u[1] * Rs + perp[1] * zamik];
   const odseki = [], zadetki = [];
+  let popolni = false; // vpadni žarek je iz snovi zadel ravno ploskev in se je ves odbil
   const vrsta = [{ p: p0, u, I: 1, notri: false, path: [] }];
   for (let g = 0; vrsta.length && g < 40; g++) {
     const z = vrsta.shift();
@@ -114,12 +115,13 @@ export function sledi({ snov = "pmma", smer = "zrak", alfa = 30, zamik = 0, n = 
     const n1 = notri ? S.n : N_ZRAK, n2 = notri ? N_ZRAK : S.n;
     const L = lomOdboj(d, N, n1, n2);
     if (I * L.R > 0.002) vrsta.push({ p: q, u: L.r, I: I * L.R, notri, path: [...path, best.kje + "R"] });
+    if (!zgoraj && path.join() === "aT" && best.kje === "f" && I * (1 - L.R) <= 0.002) popolni = true;
     if (L.t && I * (1 - L.R) > 0.002) vrsta.push({ p: q, u: L.t, I: I * (1 - L.R), notri: !notri, path: [...path, best.kje + "T"] });
   }
   // lomljeni žarek: povsod prepuščen, enkrat skozi ravno ploskev; odbiti: enkrat odbit na ravni ploskvi, drugod prepuščen
   const lom = zadetki.filter((z) => z.path.includes("fT") && z.path.every((s) => s.endsWith("T"))).sort((x, y) => y.I - x.I)[0] || null;
   const odboj = zadetki.filter((z) => z.path.filter((s) => s === "fR").length === 1 && z.path.every((s) => s === "fR" || s.endsWith("T"))).sort((x, y) => y.I - x.I)[0] || null;
-  return { odseki, zadetki, lom, odboj, p0, u };
+  return { odseki, zadetki, lom, odboj, popolni, p0, u };
 }
 
 // Lomni količnik neznane snovi X iz semena: iz posebnega generatorja (seme premešano s stalnico), da ostala zaporedja
@@ -167,7 +169,8 @@ export class LomBench {
     return {
       alfa: odPloskve ? 90 - this.alfa : this.alfa,
       odboj: f(T.odboj), lom: f(T.lom),
-      popolni: !!this.n && !T.lom,
+      // Brez lomljenega žarka ni nujno popolni odboj: zamaknjen žarek lahko zgreši ravno ploskev.
+      popolni: T.popolni,
       Iodboj: T.odboj?.I ?? 0, Ilom: T.lom?.I ?? 0,
     };
   }

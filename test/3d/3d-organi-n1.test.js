@@ -1,5 +1,5 @@
 // Krog n1 (2026-11-13): možgani, pljuča in jetra iz najboljših odprtih virov.
-// – možgani: deblo, mali možgani, talamus, hipotalamus, forniks, žuljevo telo iz HRA Brain v1.4 (mozgani_hra.py), risba
+// – možgani (objavljena mreža od 2026-12-23: test/3d/3d-mozgani2.test.js; tukaj ostajajo orodja): deblo, mali možgani, talamus, hipotalamus, forniks, žuljevo telo iz HRA Brain v1.4 (mozgani_hra.py), risba
 //   sredinskega reza (mozgani-rez-hra.py), listi v pahljači (listiKot), rez z risbo tudi v učnih barvah (rezUcna);
 // – pljuča: režnji, arterije, vene in dihalno drevo iz enega CT (pljuca-zile.py, pljuca_geometrija.py), sapnik HRA;
 // – jetra: površina, portalna vena in jetrne vene s spodnjo votlo veno iz HVA-CT (jetra-ct.py, jetra_geometrija.jetra_ct).
@@ -60,25 +60,6 @@ for (const [vrsta, pripona] of [["racunalnik", ""], ["telefon", "-telefon"]]) {
     }
   });
 
-
-  test(`n4/n5: mozgani${pripona}.glb – bele sredinske strukture HRA, deblo in mali možgani MRI, medmožgani Z-Anatomy`, async () => {
-    const d = await preveriGLB(path.join(ORGANI, `mozgani${pripona}.glb`));
-    for (const ime of ["Corpus callosum (HRA)", "Fornix (HRA)", "Anterior commissure (HRA)", "Optic chiasm (HRA)"]) {
-      const r = d.find((x) => x.ime === ime);
-      assert.ok(r, `manjka ${ime}`);
-      assert.equal(r.navznoter, 0, `${ime}: obrnjen navznoter`);
-    }
-    const mali = d.find((x) => x.ime === "Cerebellum (MRI)");
-    assert.ok(mali && mali.odprtiRobovi <= 2, "mali možgani MRI so zaprto telo");
-    // ocena n3: deblo HRA je raven valj z ločenim ponsom, mali možgani HRA brez fisur → nazaj Z-Anatomy / MRI
-    for (const ime of ["Brainstem (HRA)", "Cerebellum (HRA)", "Thalamus (HRA)"]) assert.ok(!d.some((x) => x.ime === ime), `${ime} je še v datoteki`);
-    // n5: deblo iz segmentacije istega osebka (aseg 16), da se ujema z rezino MRI na rezni ploskvi; deblo Z-Anatomy odpade
-    const deblo = d.find((x) => x.ime === "Brainstem (MRI)");
-    assert.ok(deblo && deblo.odprtiRobovi === 0 && deblo.navznoter === 0, "možgansko deblo MRI je zaprto telo");
-    for (const re of [/^Pons/, /^Medulla oblongata/, /^Midbrain/]) assert.ok(!d.some((x) => re.test(x.ime)), `${re} Z-Anatomy je še v datoteki`);
-    assert.ok(d.some((x) => /^Thalamus\.[lr]$/.test(x.ime)), "manjka talamus");
-  });
-
   test(`n4: pljuca${pripona}.glb in jetra${pripona}.glb sta geometrija r5 (brez vozlišč CT)`, async () => {
     for (const o of ["pljuca", "jetra"]) {
       const d = await preveriGLB(path.join(ORGANI, `${o}${pripona}.glb`));
@@ -88,21 +69,6 @@ for (const [vrsta, pripona] of [["racunalnik", ""], ["telefon", "-telefon"]]) {
 }
 
 test("n4: JSON organov – deli kažejo na obstoječa vozlišča, rez z risbo, palete", () => {
-  const m = json("mozgani");
-  // n5: rezna ploskev možganov je ena slika čez ves prerez (rezina MRI istega osebka), ne risba le na malih možganih
-  for (const t of ["mali", "deblo"]) {
-    assert.equal(m.tkiva[t].rezPresek.vrsta, 0);
-    assert.ok(!m.tkiva[t].rezSlika, `${t}: stara risba reza`);
-  }
-  const ps = m.prerez.slika;
-  assert.ok(ps && ps.lo.length === 2 && ps.mera.length === 2 && ps.mera[0] > 0.15 && ps.mera[0] < 0.25, "prerez.slika z mero v metrih");
-  for (const f of [ps.slika, ps.ucna]) {
-    const v = fs.statSync(path.join(ORGANI, f)).size;
-    assert.ok(v > 15_000 && v < 400_000, `${f}: ${v} B`);
-  }
-  const vozl = (j) => new Set(j.deli.flatMap((x) => x.vozlisca || []));
-  assert.ok([...vozl(m)].some((v) => v.startsWith("Corpus callosum (HRA)")), "žuljevo telo HRA v delih možganov");
-  assert.ok([...vozl(m)].some((v) => v.startsWith("Cerebellum (MRI)")), "mali možgani MRI v delih možganov");
   const p = json("pljuca");
   // n3 → n4: drobnejši vzorec pljučnih mešičkov na rezu ostane, svetlina sapnika je temna
   assert.ok(p.tkiva.pljuca.rezCelice[0].mera >= 0.0015 && p.tkiva.pljuca.rezCelice[0].jedroMoc <= 0.5, "vzorec mešičkov n3");
@@ -114,7 +80,7 @@ test("n4: JSON organov – deli kažejo na obstoječa vozlišča, rez z risbo, p
   for (const t of ["vena", "portalna"]) assert.ok(nasic(j.tkiva[t].barva) < 0.5, `${t}: zamolkla barva`);
   assert.ok(j.tkiva.jetra.lak <= 0.2, "jetra: brez plastičnega laka");
   assert.ok(j.tkiva.jetra.rezCelice?.[0]?.mera > 0.001, "režnjiči na rezu jeter");
-  for (const [ime, o] of [["mozgani", m], ["pljuca", p], ["jetra", j]]) for (const d of o.deli) assert.ok(d.vozlisca?.length, `${ime} ${d.id}: del brez vozlišč`);
+  for (const [ime, o] of [["mozgani", json("mozgani")], ["pljuca", p], ["jetra", j]]) for (const d of o.deli) assert.ok(d.vozlisca?.length, `${ime} ${d.id}: del brez vozlišč`);
 });
 
 test("n1: pregledovalnik – risba reza v učnih barvah in pahljača listov", () => {
@@ -133,15 +99,22 @@ test("n3/n4: možnosti CT ostanejo v orodjih (ravnina drevesa, začetek hrbtenja
   assert.ok(beri("scripts", "atlas", "mozgani-rez-hra.py").includes("ozke = je_mali"), "ozke razpoke niso izrez");
 });
 
-test("n4: viri – HRA Brain za objavljene mreže, viri CT le kot možnost orodij", () => {
+test("n4: viri – posnetek 7T (Edlow 2019) za objavljene možgane, viri CT le kot možnost orodij", () => {
   const viri = JSON.parse(beri("public", "3d", "modeli", "organi", "viri.json"));
   const najdi = (re) => viri.find((v) => re.test(v.ime));
-  const hra = najdi(/Brain, v1\.4/);
-  assert.ok(hra && hra.licenca === "CC BY 4.0");
+  const mo = najdi(/Edlow/);
+  assert.ok(mo && mo.licenca === "CC0 1.0" && /skorja/.test(mo.za));
+  assert.ok(!najdi(/Brain, v1\.4/), "HRA Brain ni več v objavljenih možganih");
   assert.match(najdi(/TotalSegmentator/).licenca, /CC BY 4\.0.*Apache-2\.0/);
   for (const v of viri) assert.ok(!/NC|ND/.test(v.licenca), `${v.ime}: licenca ${v.licenca}`);
   const cr = beri("public", "3d", "modeli", "organi-3d", "CREDITS.txt");
-  for (const re of [/Brain v1\.4/, /CC BY-SA 4\.0/, /Z-Anatomy/, /TotalSegmentator/]) assert.match(cr, re);
+  for (const re of [/Edlow/, /CC BY-SA 4\.0/, /TotalSegmentator/]) assert.match(cr, re);
+  // možgani in oko sta zgrajena na novo: v njunih odstavkih ni več mrež iz Z-Anatomy in HRA
+  for (const f of ["mozgani.glb", "oko.glb"]) {
+    const od = cr.split(/\n\s*\n/).filter((x) => x.trimStart().startsWith(f));
+    assert.equal(od.length, 1, `${f}: en odstavek v CREDITS`);
+    assert.doesNotMatch(od[0], /Z-Anatomy|HRA|HuBMAP/, f);
+  }
   // objavljena jetra in pljuča n4 nimajo mrež iz HVA-CT: vir ne sme biti naveden kot vir objavljenih mrež
   assert.ok(!najdi(/HVA-CT/) || /možnost|ni v objavljenih/i.test(najdi(/HVA-CT/).za), "HVA-CT le kot možnost");
 });
@@ -167,20 +140,11 @@ test("n5: jetra – ravnina prereza skozi debla jetrnih ven in portalne veje, vo
   assert.ok(j.tkiva.zolcnik.rezPresek.cev && !j.tkiva.zolcnik.rezVotlina, "žolčnik na rezu s steno");
 });
 
-test("n6: možgani – parasagitalna ravnina reza, risba 2048 px brez šuma, prekati kot reže, skriti deli za risbo", () => {
-  const m = json("mozgani");
-  const r = m.prerez.ravnine[0];
-  assert.ok(r.rocno && r.d <= -0.004 && r.d >= -0.008, `ravnina ${r.d}`);
-  assert.ok(m.prerez.slika.gladko && m.prerez.slika.sum === 0, "risba brez šuma");
-  for (const d of ["hipotalamus", "krizisce", "zuljevo"]) assert.ok(m.pogledi.prerez.skrijMreze.includes(d) && !(m.pogledi.prerez.skrijDele || []).includes(d), d); // n7: deli ostanejo na seznamu
+test("n6: možgani – orodje za rezino MRI in gladka risba v pregledovalniku", () => {
   const rez = beri("scripts", "atlas", "mozgani-rez-mri.py");
   // r1 (ocena 20. nov): 4. prekat in reža do velike cisterne kot likvor (sivo modra, ne črna), globoki pas samo iz sredinske
   // ravnine, zaprte luknje ob deblu so cisterne, dno 3. prekata s križiščem, lijakom in mamilarnim telesom, hrbtenjača
   for (const n of ["REZ_SREDINA", "cisterne", "neozn", "REZ_PX", "zrast", "globoko", "reza", "c_lik", "mam", "lijak", "hrbtenjaca"]) assert.ok(rez.includes(n), n);
-  // r2 (ocena r1: »medial temporal lobe missing in the cut«): senčni in limbični reženj sta v prerezu narisana (odrezana na ravnini)
-  // r3: medialna ploskev je na risbi reza; pregled PR: mreži ostaneta na ohranjeni polobli (risba ju od spredaj prekrije)
-  assert.ok(["senceni", "limbicni"].every((d) => !m.pogledi.prerez.skrijMreze.includes(d)) && m.prerez.brezPokrova.includes("deblo"), "senčni in limbični reženj ohranjene poloble v prerezu vidna, deblo brez pokrova");
-  assert.ok(m.prerez.hrbtenjaca?.os?.length > 5, "r1: os hrbtenjače za risbo");
   assert.ok(beri("public", "3d", "organ.js").includes("rezSlika?.gladko"));
 });
 

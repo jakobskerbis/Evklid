@@ -4,6 +4,8 @@
 import { evaluate } from "./scicore.js";
 import { readNumber } from "./toolscore.js";
 
+const PRAZNA = "\u29b0"; // ⦰: oznaka prazne celice med računom (na koncu postane 0)
+
 export const COLS = ["A", "B", "C", "D", "E"];
 export const ROWS = 45;
 
@@ -99,7 +101,15 @@ export function evalSheet(cells, { comma = true } = {}) {
       return x;
     };
     // obsegi: prazne celice se ne štejejo (kot v Excelu); vrednosti postanejo argumenti funkcije
-    let s = src.replace(RANGE, (m, c1, r1, c2, r2) => {
+    let s = src.replace(RANGE, (m, c1, r1, c2, r2, at) => {
+      // obseg je cel argument funkcije: »A1:A3*2« bi pomnožil le zadnjo celico (AUDIT-343)
+      // ločilo argumentov je »;« ali »,« kot v Excelu (pri decimalni vejici le », « s presledkom)
+      const pred = comma ? /(?:[(;]|,\s|\s,)\s*$/ : /[(;,]\s*$/;
+      const za = comma ? /^(?:\s*[);]|\s*,\s|\s+,)/ : /^\s*[);,]/;
+      if (!pred.test(src.slice(0, at)) || !za.test(src.slice(at + m.length))) {
+        bad ||= "syntax";
+        return "0";
+      }
       const ca = COLS.indexOf(c1.toUpperCase());
       const cb = COLS.indexOf(c2.toUpperCase());
       const ra = Number(r1) - 1;
@@ -124,31 +134,50 @@ export function evalSheet(cells, { comma = true } = {}) {
         return "0";
       }
       const x = take(cellName(p.c, p.r));
-      return Number.isFinite(x.v) ? `(${x.v})` : "0"; // prazna celica šteje 0
+      return Number.isFinite(x.v) ? `(${x.v})` : PRAZNA; // prazna celica šteje 0, kot samostojen argument agregata pa ne
     });
     if (bad) return { err: bad };
-    // sum(…; …) → total([…; …]): vsi argumenti (tudi obsegi) v en seznam
-    let out = "";
-    let i = 0;
-    const re = /(?<![A-Za-z_])([A-Za-z]+)\s*\(/g;
-    let m;
-    while ((m = re.exec(s))) {
-      const f = FN[m[1].toLowerCase()];
-      if (!f || m.index < i) continue;
-      let depth = 1;
-      let j = re.lastIndex;
-      for (; j < s.length && depth; j++) depth += s[j] === "(" ? 1 : s[j] === ")" ? -1 : 0;
-      const inner = s.slice(re.lastIndex, depth ? s.length : j - 1);
-      const args = inner.split(";").map((x) => x.trim()).filter(Boolean);
-      let call;
-      if (args.length) call = `${f}([${args.join(";")}])`;
-      else if (f === "count" || f === "total") call = "0";
-      else return { err: "undef" };
-      out += s.slice(i, m.index) + call;
-      i = depth ? s.length : j;
-      re.lastIndex = i;
-    }
-    s = out + s.slice(i);
+    // sum(…; …) → total([…; …]): vsi argumenti (tudi obsegi) v en seznam; tudi funkcija v funkciji (AUDIT-342:
+    // =mean(sum(A1:A3); A3)), argumente loči le »;« na njihovi globini
+    const prepis = (t) => {
+      let out = "";
+      let i = 0;
+      const re = /(?<![A-Za-z_])([A-Za-z]+)\s*\(/g;
+      let m;
+      while ((m = re.exec(t))) {
+        const f = FN[m[1].toLowerCase()];
+        if (!f || m.index < i) continue;
+        let depth = 1;
+        let j = re.lastIndex;
+        for (; j < t.length && depth; j++) depth += "([".includes(t[j]) ? 1 : ")]".includes(t[j]) ? -1 : 0;
+        const inner = t.slice(re.lastIndex, depth ? t.length : j - 1);
+        const args = [];
+        for (let k = 0, d = 0, k0 = 0; k <= inner.length; k++) {
+          if (k === inner.length || (inner[k] === ";" && d === 0)) {
+            args.push(inner.slice(k0, k));
+            k0 = k + 1;
+          } else d += "([".includes(inner[k]) ? 1 : ")]".includes(inner[k]) ? -1 : 0;
+        }
+        // =mean(A1;A2;A3) s prazno A2 = mean(A1:A3): goli sklic na prazno celico ni argument (kot Excel, AUDIT-301)
+        const xs = [];
+        for (const a of args.map((x) => x.trim()).filter((x) => x && x !== PRAZNA)) {
+          const r = prepis(a);
+          if (r == null) return null;
+          xs.push(r);
+        }
+        let call;
+        if (xs.length) call = `${f}([${xs.join(";")}])`;
+        else if (f === "count" || f === "total" || f === "min" || f === "max") call = "0"; // samo prazne celice: kot Excel
+        else return null;
+        out += t.slice(i, m.index) + call;
+        i = depth ? t.length : j;
+        re.lastIndex = i;
+      }
+      return out + t.slice(i);
+    };
+    const p = prepis(s);
+    if (p == null) return { err: "undef" };
+    s = p.replaceAll(PRAZNA, "0");
     // »=A1:A3« brez funkcije: več vrednosti, ki jih ni s čim združiti
     let depth = 0;
     for (const ch of s) {

@@ -170,13 +170,20 @@ export function aidedDuring(db, sid, windows) {
   );
 }
 
-/** Stanje preizkusa za zaslon »Pomagaj izboljšati Evklid«. */
-export function quizState(db, sid, now = new Date()) {
+/** Stanje preizkusa za zaslon »Pomagaj izboljšati Evklid«. accessEnd: konec dostopa do pilota (Date) ali null. */
+export function quizState(db, sid, now = new Date(), accessEnd = null) {
   migratePilotImpact(db);
   const pre = rowOf(db, sid, "pre");
   const post = rowOf(db, sid, "post");
   const opens = pre?.finished_at ? addDays(pre.finished_at, QUIZ_GAP_DAYS) : null;
+  // Konec dostopa (AUDIT-304): postNever = drugi preizkus bi se odprl šele po njem (pred koncem prvega: najprej čez 14
+  // dni od zdaj); postUntil = zadnji trenutek, ko okno ni dolgo vsaj ODPAD_DAYS dni. Kartica takrat ne obljubi več, kot drži.
+  const od = opens || new Date(now.getTime() + QUIZ_GAP_DAYS * 864e5);
+  const never = !!accessEnd && !post && od >= accessEnd;
+  const short = !!accessEnd && !never && !!opens && accessEnd - od < ODPAD_DAYS * 864e5;
   return {
+    ...(never ? { postNever: true } : {}),
+    ...(short ? { postUntil: new Date(accessEnd - 1000).toISOString() } : {}),
     pre: phaseView(pre),
     post: phaseView(post),
     postOpen: !!opens && now >= opens,

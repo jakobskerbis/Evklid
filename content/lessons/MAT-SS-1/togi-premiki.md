@@ -241,7 +241,7 @@ $Z_2(-3, 5)$. V primerjavi z $Z(3, -5)$ sta obe koordinati nasprotni: $(x, y) \m
 
 $$(x, y) \mapsto (x + p, y + q)$$
 
-- Pri vzporednem premiku nobena točka ne ostane na mestu.
+- Pri neničelnem vzporednem premiku ($p$ in $q$ nista oba $0$) nobena točka ne ostane na mestu.
 
 - **Zrcaljenje čez premico**: os je simetrala daljice $TT'$.
 - **Zrcaljenje čez točko** $S$: $S$ je razpolovišče $TT'$; to je vrtež za $180^\circ$.

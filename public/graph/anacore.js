@@ -93,6 +93,29 @@ export function roots(f, a, b, n = 4000) {
 
 /** Limita f v točki c (side: -1 levo, 1 desno) ali v ±∞ (c = ±Infinity). Vrne število, ±Infinity ali NaN (ne obstaja). */
 export function limit(f, c, side = 1) {
+  const L = limitNaMrezi(f, c, side);
+  if (Number.isNaN(L)) return NaN;
+  // Mreža 10⁻ᵏ ujame nihanje, ki je s 10ᵏ v koraku: cos(2π/x) je v vseh točkah 1, sin(π/x) ≈ 0. Zato še točke
+  // v iracionalnih razmikih (1/√2, (√5 − 1)/2, 1/√3, e/4 krat 10⁻ᵏ; pri ∞ ne cela števila); če se tam ne ujemajo, limita ne obstaja (AUDIT-276).
+  // točka v »oddaljenosti« t·10⁻ᵏ od c (pri ±∞: t·10ᵏ⁻²)
+  const at = (t, k) => (Number.isFinite(c) ? c + side * t * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * t * 10 ** (k - 2));
+  for (const k of [8, 9])
+    for (const r of [Math.SQRT1_2, (Math.sqrt(5) - 1) / 2, 1 / Math.sqrt(3), Math.E / 4]) {
+      const v = f(at(r, k));
+      if (Number.isFinite(L)) {
+        if (!(Math.abs(v - L) <= 1e-3 * Math.max(1, Math.abs(L)))) return NaN;
+        continue;
+      }
+      // ±∞: ne pade (pri −∞ ne zraste) za več kot 90 % od vrednosti v točki, 10-krat dlje od c (pri ∞ 10-krat
+      // bližje 0): x·(1,1 + sin(x/3)) niha, a raste; v najbližjih točkah pa že pravi predznak (x·cos(2πx) ga menja,
+      // x/1000 − 1000 ga ima šele blizu ∞; pregleda #1661)
+      const daleč = f(at(Number.isFinite(c) ? 10 : 0.1, k));
+      if (!(Math.sign(L) * (v - daleč) >= -0.9 * Math.abs(daleč)) || (k === 9 && Math.sign(v) !== Math.sign(L))) return NaN;
+    }
+  return L;
+}
+
+function limitNaMrezi(f, c, side) {
   const pts = [];
   for (let k = 3; k <= 10; k++) {
     const x = Number.isFinite(c) ? c + side * 10 ** -k * Math.max(1, Math.abs(c)) : Math.sign(c) * 10 ** (k - 3); // do 10^7: dlje zaokrožitvena napaka prevlada
@@ -193,7 +216,50 @@ export function odeSolve(f, { order = 1, x0, y0, yd0 = 0, x1, N = 100, method = 
     if (!s.every(Number.isFinite)) break;
     out.push({ x: x0 + (i + 1) * h, y: s[0], yd: s[1] });
   }
+  // AUDIT-349: mreža s fiksnim korakom lahko pol preskoči (y' = 1/(x − 1)², y' = tan x) in izpiše neobstoječo
+  // rešitev; prilagodljiv račun pri polu ne more naprej, ker se korak zmanjšuje brez konca, sicer da primerjavo
+  out.ref = odeRef(F, order === 1 ? [y0] : [y0, yd0], x0, x1);
   return out;
+}
+
+/**
+ * Prilagodljiv RK4 (dvojni korak, ocena napake): { pol: x, s }, kjer se korak zmanjša pod 1e-9 intervala (pol, rešitev
+ * uide v neskončnost ali desna stran tam ni definirana), { s } stanje na koncu ali null (preseženi čas ali koraki).
+ */
+export function odeRef(F, s0, x0, x1, { ms = 60, maxSteps = 200000 } = {}) {
+  const add = (a, b, k) => a.map((v, i) => v + k * b[i]);
+  const rk4 = (x, s, h) => {
+    const k1 = F(x, s);
+    const k2 = F(x + h / 2, add(s, k1, h / 2));
+    const k3 = F(x + h / 2, add(s, k2, h / 2));
+    const k4 = F(x + h, add(s, k3, h));
+    return s.map((v, j) => v + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
+  };
+  const L = x1 - x0;
+  const hmin = 1e-9 * Math.abs(L);
+  const hmax = Math.abs(L) / 1000; // ozek vrh (1/(x² + 10⁻⁶)) z velikim korakom ne bi videl ne en ne drug račun
+  let h = L / 1000;
+  let x = x0;
+  let s = s0.slice();
+  const t0 = Date.now();
+  for (let n = 0; n < maxSteps && (x1 - x) * Math.sign(L) > 0; n++) {
+    if ((n & 255) === 255 && Date.now() - t0 > ms) return null;
+    if ((x + h - x1) * Math.sign(L) > 0) h = x1 - x;
+    const a = rk4(x, s, h);
+    const b = rk4(x + h / 2, rk4(x, s, h / 2), h / 2);
+    let err = Infinity;
+    if (a.every(Number.isFinite) && b.every(Number.isFinite)) err = Math.max(...a.map((v, j) => Math.abs(v - b[j]) / 15 / (1e-7 * (1 + Math.abs(b[j])))));
+    if (err <= 1) {
+      x += h;
+      s = b.map((v, j) => v + (b[j] - a[j]) / 15);
+      h = Math.sign(L) * Math.min(hmax, Math.abs(h) * Math.min(4, 0.9 * Math.max(err, 1e-12) ** -0.2));
+    } else {
+      if (Math.abs(h) <= hmin) return { pol: x, s, velika: s.some((v) => Math.abs(v) > 1e290) }; // velika: le prekoračitev obsega
+      h *= Math.max(0.1, 0.9 * (Number.isFinite(err) ? err : 1e10) ** -0.2);
+      if (Math.abs(h) < hmin) h = hmin * Math.sign(L);
+    }
+  }
+  return (x1 - x) * Math.sign(L) > 0 ? null : { s };
 }
 
 // ---------- merske napake ----------

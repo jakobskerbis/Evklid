@@ -31,7 +31,7 @@ Manjkajočih $1{,}5\,\mathrm{V}$ je ostalo na notranjem uporu. Brez obremenitve 
 | nova | $2\,\Omega$ | $29{,}8\,\mathrm{mA}$ | $8{,}94\,\mathrm{V}$ |
 | stara | $60\,\Omega$ | $25{,}0\,\mathrm{mA}$ | $7{,}50\,\mathrm{V}$ |
 
-V tabeli je $U$ napetost na sponkah. Splošno je napetost na sponkah vira
+V tabeli je $U$ napetost na sponkah, vrednosti za novo baterijo so zaokrožene. Splošno je napetost na sponkah vira
 
 $$U = U_g - I R_i$$
 
@@ -164,7 +164,7 @@ $P = \dfrac{U_g^2 R}{(R + R_i)^2}$
 1. Zvočnik $2\,\Omega$: $P = \dfrac{12^2 \cdot 2}{(2 + 4)^2}\,\mathrm{W} = 8\,\mathrm{W}$.
 2. Zvočnik $4\,\Omega$: $P = \dfrac{12^2 \cdot 4}{(4 + 4)^2}\,\mathrm{W} = 9\,\mathrm{W}$. To je največ, ker je $R = R_i$.
 3. Zvočnik $8\,\Omega$: $P = \dfrac{12^2 \cdot 8}{(8 + 4)^2}\,\mathrm{W} = 8\,\mathrm{W}$. Enako kot pri $2\,\Omega$, a z boljšim izkoristkom: v zvočnik gre $\frac{8}{12}$ moči vira namesto $\frac{2}{6}$.
-4. Opazi: $2 \cdot 8 = 16 = R_i^2$. Upora z enako močjo imata zmnožek $R_i^2$.
+4. Opazi: $2 \cdot 8 = 16 = R_i^2$. Različna upora z enako močjo imata zmnožek $R_i^2$.
 5. Zdaj ti: izračunaj moč na zvočniku $16\,\Omega$, poišči drugi upor po pravilu iz koraka 4 in ga preveri.
 
 :::premisli

@@ -174,20 +174,20 @@ function kombSituation(r) {
   const v = r.int(0, 2);
   if (cls === 0) {
     const n = r.int(5, 9);
-    if (v === 0) return [cls, `Na koliko načinov lahko $${n}$ tekačev pride v cilj (vsi pritečejo do cilja, ni mrtvih tekov)?`, n];
-    if (v === 1) return [cls, `Na koliko načinov lahko na polico postavimo $${n}$ različnih knjig?`, n];
-    return [cls, `Na koliko načinov se $${n}$ prijateljev lahko posede na $${n}$ stolov v vrsti?`, n];
+    if (v === 0) return [cls, `Na koliko načinov lahko $${n}$ ${verbOf(n, "tekač pride", "tekača prideta", "tekači pridejo", "tekačev pride")} v cilj (vsi pritečejo do cilja, ni mrtvih tekov)?`, n];
+    if (v === 1) return [cls, `Na koliko načinov lahko na polico postavimo $${n}$ ${verbOf(n, "knjigo", "različni knjigi", "različne knjige", "različnih knjig")}?`, n];
+    return [cls, `Na koliko načinov se $${n}$ ${verbOf(n, "prijatelj lahko posede", "prijatelja lahko posedeta", "prijatelji lahko posedejo", "prijateljev lahko posede")} na $${n}$ ${verbOf(n, "stol", "stola", "stole", "stolov")} v vrsti?`, n];
   }
   if (cls === 1) {
     const n = r.int(12, 30);
-    if (v === 0) return [cls, `Razred, v katerem je $${n}$ dijakov, izbira predsednika, tajnika in blagajnika. Na koliko načinov lahko izbere?`, n];
-    if (v === 1) return [cls, `Na tekmi nastopa $${n}$ tekmovalcev. Na koliko načinov lahko podelijo zlato, srebrno in bronasto medaljo?`, n];
-    return [cls, `Na seznamu je $${n}$ filmov. Na koliko načinov lahko izberemo tri in jih gledamo enega za drugim?`, n];
+    if (v === 0) return [cls, `Razred, v katerem ${verbOf(n, "je", "sta", "so")} $${n}$ ${verbOf(n, "dijak", "dijaka", "dijaki", "dijakov")}, izbira predsednika, tajnika in blagajnika. Na koliko načinov lahko izbere?`, n];
+    if (v === 1) return [cls, `Na tekmi ${verbOf(n, "nastopa", "nastopata", "nastopajo")} $${n}$ ${verbOf(n, "tekmovalec", "tekmovalca", "tekmovalci", "tekmovalcev")}. Na koliko načinov lahko podelijo zlato, srebrno in bronasto medaljo?`, n];
+    return [cls, `Na seznamu ${verbOf(n, "je", "sta", "so")} $${n}$ ${verbOf(n, "film", "filma", "filmi", "filmov")}. Na koliko načinov lahko izberemo tri in jih gledamo enega za drugim?`, n];
   }
   if (cls === 2) {
     const n = r.int(5, 8);
     if (v === 0) return [cls, `Koliko je $${n}$-mestnih kod PIN iz števk od 0 do 9 (števke se lahko ponavljajo)?`, n];
-    if (v === 1) return [cls, `Test ima $${n}$ vprašanj, na vsako odgovorimo z DA ali NE. Na koliko načinov lahko izpolnimo test?`, n];
+    if (v === 1) return [cls, `Test ima $${n}$ ${verbOf(n, "vprašanje", "vprašanji", "vprašanja", "vprašanj")}, na vsako odgovorimo z DA ali NE. Na koliko načinov lahko izpolnimo test?`, n];
     return [cls, `Kocko vržemo $${n}$-krat in zapišemo zaporedje padlih pik. Koliko je možnih zaporedij?`, n];
   }
   const n = r.int(7, 25);
@@ -1423,7 +1423,7 @@ const GENS = [
             hint: "Izbire so neodvisne; uporabi osnovni izrek kombinatorike (pravilo produkta).",
             data: { given: [`n_1 = ${a}`, `n_2 = ${b}`, `n_3 = ${c}`], find: ["N"] },
             formula: "N = n_1 \\cdot n_2 \\cdot n_3",
-            solution: `Za vsako od $${a}$ prvih izbir je $${b}$ drugih, za vsak tak par pa $${c}$ tretjih.\n$N = ${a} \\cdot ${b} \\cdot ${c} = ${a * b * c}$`,
+            solution: `Za vsako od $${a}$ prvih izbir ${verbOf(b, "je", "sta", "so")} $${b}$ ${verbOf(b, "druga", "drugi", "druge", "drugih")}, za vsak tak par pa $${c}$ ${verbOf(c, "tretja", "tretji", "tretje", "tretjih")}.\n$N = ${a} \\cdot ${b} \\cdot ${c} = ${a * b * c}$`,
           };
         }
         if (t === 1) {
@@ -1477,9 +1477,9 @@ const GENS = [
           if (r.next() < 0.75) {
             const N = C(n, 2);
             const text = r.pick([
-              `Na srečanju se je vsak udeleženec z vsakim drugim rokoval natanko enkrat. Bilo je $${N}$ rokovanj. Koliko je bilo udeležencev?`,
-              `Na šahovskem turnirju je vsak igralec z vsakim drugim odigral natanko eno partijo, skupaj $${N}$ partij. Koliko je bilo igralcev?`,
-              `Skozi vsaki dve od danih točk v ravnini (nobene tri niso na isti premici) narišemo premico. Dobimo $${N}$ premic. Koliko je točk?`,
+              `Na srečanju se je vsak udeleženec z vsakim drugim rokoval natanko enkrat. ${verbOf(N, "Bilo je", "Bili sta", "Bila so")} $${N}$ ${verbOf(N, "rokovanje", "rokovanji", "rokovanja", "rokovanj")}. Koliko je bilo udeležencev?`,
+              `Na šahovskem turnirju je vsak igralec z vsakim drugim odigral natanko eno partijo, skupaj $${N}$ ${verbOf(N, "partijo", "partiji", "partije", "partij")}. Koliko je bilo igralcev?`,
+              `Skozi vsaki dve od danih točk v ravnini (nobene tri niso na isti premici) narišemo premico. Dobimo $${N}$ ${verbOf(N, "premico", "premici", "premice", "premic")}. Koliko je točk?`,
             ]);
             return {
               text,
@@ -1492,7 +1492,7 @@ const GENS = [
           }
           const M = n * (n - 1);
           return {
-            text: `Na tekmovanju lahko zlato in srebrno medaljo podelijo na $${M}$ načinov. Koliko je tekmovalcev?`,
+            text: `Na tekmovanju lahko zlato in srebrno medaljo podelijo na $${M}$ ${verbOf(M, "način", "načina", "načine", "načinov")}. Koliko je tekmovalcev?`,
             answer: num(n, null, [{ value: (1 + Math.sqrt(1 + 8 * M)) / 2, why: "Vrstni red (zlato, srebro) je pomemben: to so variacije, ne kombinacije." }]),
             hint: "Število razdelitev dveh različnih medalj je $V_n^2 = n(n - 1)$. Reši enačbo za $n$.",
             data: { given: [`V = ${M}`], find: ["n"] },
@@ -1505,7 +1505,7 @@ const GENS = [
           const k = r.int(3, 5);
           const chair = r.next() < 0.5;
           const text = chair
-            ? `Društvo ima $${n}$ članov. Izberejo $${k}$-člansko komisijo, nato pa izmed članov komisije še njenega predsednika. Na koliko načinov lahko to storijo?`
+            ? `Društvo ima $${n}$ ${verbOf(n, "člana", "člana", "člane", "članov")}. Izberejo $${k}$-člansko komisijo, nato pa izmed članov komisije še njenega predsednika. Na koliko načinov lahko to storijo?`
             : `Trener izmed $${n}$ igralcev izbere $${k}$ za začetno postavo in med njimi še kapetana. Na koliko načinov lahko izbere?`;
           return {
             text,
@@ -1530,7 +1530,7 @@ const GENS = [
             hint: "Začni pri zadnji števki, ki ima pogoj, nato zapolni ostala mesta.",
             data: { given: [`\\text{števke} = 1, \\ldots, ${m}`, `k = ${k}`], find: ["N"] },
             formula: "V_n^r = \\dfrac{n!}{(n - r)!}",
-            solution: `Zadnja števka: $${e}$ ${e === 1 ? "možnost" : e === 2 ? "možnosti" : "možnosti"} (${ends})\nOstalih $${k - 1}$ mest zapolnimo z različnimi izmed preostalih $${m - 1}$ števk: $V_{${m - 1}}^{${k - 1}} = ${V(m - 1, k - 1)}$\n$N = ${e} \\cdot ${V(m - 1, k - 1)} = ${ans}$`,
+            solution: `Zadnja števka: $${e}$ ${e === 1 ? "možnost" : e === 2 ? "možnosti" : "možnosti"} (${ends})\n${verbOf(k - 1, "Ostalo", "Ostali", "Ostala", "Ostalih")} $${k - 1}$ ${verbOf(k - 1, "mesto", "mesti", "mesta", "mest")} zapolnimo z različnimi izmed preostalih $${m - 1}$ števk: $V_{${m - 1}}^{${k - 1}} = ${V(m - 1, k - 1)}$\n$N = ${e} \\cdot ${V(m - 1, k - 1)} = ${ans}$`,
           };
         }
         const n = r.int(5, 9);
@@ -1555,7 +1555,7 @@ const GENS = [
           `Kraja: $2$ možnosti (kdo je levo)\nOstali: $(${n} - 2)! = ${fact(n - 2)}$\n$N = 2 \\cdot ${fact(n - 2)} = ${ans}$`,
         ][kind];
         return {
-          text: `$${n}$ prijateljev, med njimi ${n1} in ${n2}, se postavi v vrsto za fotografijo. Na koliko načinov se lahko postavijo, če ${cond}?`,
+          text: `$${n}$ ${verbOf(n, "prijatelj", "prijatelja", "prijatelji", "prijateljev")}, med njimi ${n1} in ${n2}, se ${verbOf(n, "postavi", "postavita", "postavijo")} v vrsto za fotografijo. Na koliko načinov se lahko postavijo, če ${cond}?`,
           answer: num(ans, null, ms),
           hint: "Najprej postavi osebe s pogojem, nato razporedi ostale.",
           data: { given: [`n = ${n}`], find: ["N"] },
@@ -1598,7 +1598,7 @@ const GENS = [
             hint: "Vsaka najkrajša pot je zaporedje korakov V in S. Izbrati moraš, kateri od korakov gredo proti severu.",
             data: { given: [`a = ${a}`, `b = ${b}`], find: ["N"] },
             formula: "N = \\dbinom{a + b}{b}",
-            solution: `Pot ima $${a} + ${b} = ${a + b}$ korakov, od tega $${b}$ proti severu.\n$N = \\dbinom{${a + b}}{${b}} = ${tot}$`,
+            solution: `Pot ima $${a} + ${b} = ${a + b}$ ${verbOf(a + b, "korak", "koraka", "korake", "korakov")}, od tega $${b}$ proti severu.\n$N = \\dbinom{${a + b}}{${b}} = ${tot}$`,
           };
         }
         const cTxt = `Križišče C leži ${nw(p, "odsek", "odseka", "odseke", "odsekov")} vzhodno in ${nw(q, "odsek", "odseka", "odseke", "odsekov")} severno od A.`;
@@ -1628,7 +1628,7 @@ const GENS = [
         const k = r.int(3, 4);
         const ans = C(gN, k) + bN * C(gN, k - 1);
         return {
-          text: `V skupini je $${gN}$ deklet in $${bN}$ fantov. Na koliko načinov lahko izberemo $${k}$-člansko ekipo, v kateri je največ en fant?`,
+          text: `V skupini ${verbOf(gN, "je", "sta", "so")} $${gN}$ ${verbOf(gN, "dekle", "dekleti", "dekleta", "deklet")} in $${bN}$ ${verbOf(bN, "fant", "fanta", "fantje", "fantov")}. Na koliko načinov lahko izberemo $${k}$-člansko ekipo, v kateri je največ en fant?`,
           answer: num(ans, null, [{ value: bN * C(gN, k - 1), why: "»Največ en« vključuje tudi ekipe brez fantov." }, { value: C(gN, k), why: "»Največ en« vključuje tudi ekipe z enim fantom." }]),
           hint: "Loči dva primera: ekipa brez fantov in ekipa z natanko enim fantom.",
           data: { given: [`n_d = ${gN}`, `n_f = ${bN}`, `k = ${k}`], find: ["N"] },

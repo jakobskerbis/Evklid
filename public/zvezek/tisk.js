@@ -185,14 +185,18 @@ export async function natisni(strani, { naslov = "", ustvariPredmet = null, vklj
   box.setAttribute("aria-hidden", "true");
   const url = [];
   const prej = document.title;
-  let ziv = true;
+  let ziv = true, pospravljen = false;
+  // Pospravi enkrat (AUDIT-305): preklican tisk (naslednji tisk ga pospravi) ob koncu svojega zadnjega zapisa ne sme
+  // drugič vrniti naslova in razreda zv-tiskam, ki ju je medtem nastavil naslednji tisk; pozne slike le sprosti.
   const pocisti = () => {
     ziv = false;
+    for (const u of url.splice(0)) URL.revokeObjectURL(u);
+    if (pospravljen) return;
+    pospravljen = true;
     if (pospravi === pospraviTa) pospravi = null;
     for (const d of ["pointerdown", "keydown"]) removeEventListener(d, poTisku, true);
     document.body.classList.remove("zv-tiskam");
     box.remove();
-    for (const u of url) URL.revokeObjectURL(u);
     document.title = prej;
   };
   // Pospravi šele ob naslednjem dotiku ali tipki po tisku (iOS in Android: »afterprint« lahko pride, preden je

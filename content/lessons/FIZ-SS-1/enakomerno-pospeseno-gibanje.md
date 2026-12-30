@@ -153,7 +153,7 @@ Uporabna je, kadar čas ni podan ali ni zahtevan. Pri ustavljanju je $v = 0$, za
 | lik pod $v(t)$ | pravokotnik | pravokotnik + trikotnik |
 | graf $s(t)$ | premica | parabola |
 
-Graf $a(t)$ je pri enakomerno pospešenem gibanju vodoravna premica; ploščina pod njo, $a\,t$, je sprememba hitrosti. Graf $s(t)$ je parabola: krivulja, ki je pri $a > 0$ vse strmejša (graf kvadratne odvisnosti). Slika kaže Anino pot $s = t^2$ in črtkano Borovo pot $s = 4t$:
+Graf $a(t)$ je pri enakomerno pospešenem gibanju vodoravna premica; ploščina pod njo, $a\,t$, je sprememba hitrosti. Graf $s(t)$ je parabola: krivulja, ki je pri $a > 0$ in $v_0 \ge 0$ vse strmejša (graf kvadratne odvisnosti). Slika kaže Anino pot $s = t^2$ in črtkano Borovo pot $s = 4t$:
 
 :::risba graf
 opis: Graf poti v odvisnosti od časa. Borova pot je črtkana premica s = 4t. Anina pot je parabola s = a t²/2; v aplikaciji se z drsnikoma spreminjata pospešek a in čas t, izbrano je a = {a} m/s² in t = {t} s. Na paraboli je označena točka pri času {t} s in poti {a*t*t/2} m, skozi njo gre kratka tangenta. Naklon tangente je trenutna hitrost {a*t} m/s.
@@ -236,7 +236,7 @@ napis: 1,2; 2,6 | 20 m | sredina
 
 Na testu nemškega avtomobilskega kluba ADAC je VW ID.3 GTX, močnejši brat avta iz uvoda, pri polnem zaviranju iz $100\,\mathrm{km/h}$ ustavil na $35{,}2\,\mathrm{m}$ (povprečje desetih zaviranj). Privzemi, da je bil pospešek stalen. Kolikšen je bil in koliko časa je trajalo zaviranje?
 
-**Podatki:** $v_0 = 100\,\mathrm{km/h} = 27{,}8\,\mathrm{m/s}$, $v = 0$ (ustavi se), $s = 35{,}2\,\mathrm{m}$
+**Podatki:** $v_0 = 100\,\mathrm{km/h} \approx 27{,}8\,\mathrm{m/s}$, $v = 0$ (ustavi se), $s = 35{,}2\,\mathrm{m}$
 **Iščemo:** pospešek $a$ in čas zaviranja $t$
 
 :::formula

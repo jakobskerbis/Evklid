@@ -12,7 +12,8 @@ Ni v Leanu: uganki in zgodbe (kresnice, tulipani, sadike, postaji, dežemeri, pl
 računi so dokazani; simulacija »D in v z Vennovim diagramom« (dokazano D(60, 84) = 12, v(60, 84) = 420 in
 D(60, 77) = 1); izbira D ali v v besedilnih nalogah (»enake skupine → D«, »spet hkrati → v«, Pogoste napake 5) je
 navodilo, dokazane so le matematične lastnosti; »računanje z najmanjšim imenovalcem pomeni manjša števila in manj
-krajšanja« (opis; dokazano, da je v najmanjši pozitivni skupni večkratnik); napotki za lekcije o ulomkih.
+krajšanja« (opis; dokazano, da je v najmanjši pozitivni skupni večkratnik); napotki za lekcije o ulomkih; vprašanja
+in ponujeni odgovori.
 Napačni odgovori kvizov: dokazano je, da napačne vrednosti niso pravilne.
 -/
 module
@@ -162,6 +163,53 @@ theorem prafaktorji_D_v (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) (p : ℕ) :
 
 example := prafaktorji_D_v 60 84 (by norm_num) (by norm_num) 2
 
+/-- Razlaga 6: razcepa 60 = 2²·3·5 in 84 = 2²·3·7 na prafaktorje.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#razcepa-60-84
+besedilo: »$60=2^2\cdot 3\cdot 5$ in $84=2^2\cdot 3\cdot 7$« -/
+theorem razcepa_60_84 : 60 = 2 ^ 2 * 3 * 5 ∧ 84 = 2 ^ 2 * 3 * 7 ∧ Nat.primeFactorsList 60 = [2, 2, 3, 5] ∧
+    Nat.primeFactorsList 84 = [2, 2, 3, 7] := ⟨rfl, rfl, by simp, by simp⟩
+
+/-- Razlaga 6: D(a, b) je zmnožek natanko tistih prafaktorjev, ki so v obeh številih, vsak z manjšim eksponentom
+(a, b ≠ 0); D(60, 84) = 2²·3 = 12.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#d-iz-prafaktorjev
+besedilo: »**$D(a, b)$:** samo prafaktorji, ki so v *obeh* številih, vsak z *manjšo* potenco. $D(60, 84)=2^2\cdot 3=12$.« -/
+theorem D_iz_prafaktorjev :
+    (∀ a b : ℕ, a ≠ 0 → b ≠ 0 →
+      Nat.gcd a b = ∏ p ∈ a.primeFactors ∩ b.primeFactors, p ^ min (a.factorization p) (b.factorization p)) ∧
+      Nat.gcd 60 84 = 2 ^ 2 * 3 ∧ 2 ^ 2 * 3 = 12 := by
+  refine ⟨fun a b ha hb => ?_, by decide, rfl⟩
+  have h := Nat.prod_factorization_pow_eq_self (Nat.gcd_ne_zero_left (n := b) ha)
+  rw [← Nat.primeFactors_gcd ha hb]
+  conv_lhs => rw [← h]
+  exact Finset.prod_congr rfl fun p _ => by rw [(prafaktorji_D_v a b ha hb p).1]
+
+example := D_iz_prafaktorjev.1 60 84 (by norm_num) (by norm_num)
+
+/-- Razlaga 6: v(a, b) je zmnožek vseh prafaktorjev, ki so v vsaj enem številu, vsak z večjim eksponentom
+(a, b ≠ 0); v(60, 84) = 2²·3·5·7 = 420.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#v-iz-prafaktorjev
+besedilo: »**$v(a, b)$:** *vsi* prafaktorji iz vsaj enega števila, vsak z *večjo* potenco. $v(60, 84)=2^2\cdot 3\cdot 5\cdot 7=420$.« -/
+theorem v_iz_prafaktorjev :
+    (∀ a b : ℕ, a ≠ 0 → b ≠ 0 →
+      Nat.lcm a b = ∏ p ∈ a.primeFactors ∪ b.primeFactors, p ^ max (a.factorization p) (b.factorization p)) ∧
+      Nat.lcm 60 84 = 2 ^ 2 * 3 * 5 * 7 ∧ 2 ^ 2 * 3 * 5 * 7 = 420 := by
+  refine ⟨fun a b ha hb => ?_, by decide, rfl⟩
+  have h := Nat.prod_factorization_pow_eq_self (Nat.lcm_ne_zero ha hb)
+  have hs : (Nat.lcm a b).primeFactors = a.primeFactors ∪ b.primeFactors := by
+    ext p
+    simp only [Finset.mem_union, Nat.mem_primeFactors]
+    constructor
+    · rintro ⟨hp, h1, _⟩
+      exact ((Nat.Prime.dvd_lcm hp).mp h1).imp (fun h2 => ⟨hp, h2, ha⟩) (fun h2 => ⟨hp, h2, hb⟩)
+    · rintro (⟨hp, h1, _⟩ | ⟨hp, h1, _⟩)
+      · exact ⟨hp, h1.trans (Nat.dvd_lcm_left a b), Nat.lcm_ne_zero ha hb⟩
+      · exact ⟨hp, h1.trans (Nat.dvd_lcm_right a b), Nat.lcm_ne_zero ha hb⟩
+  rw [← hs]
+  conv_lhs => rw [← h]
+  exact Finset.prod_congr rfl fun p _ => by rw [(prafaktorji_D_v a b ha hb p).2]
+
+example := v_iz_prafaktorjev.1 60 84 (by norm_num) (by norm_num)
+
 /-- Razlaga 6: 60 = 2²·3·5, 84 = 2²·3·7, D(60, 84) = 2²·3 = 12, v(60, 84) = 2²·3·5·7 = 420.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#razcep-60-84
 besedilo: »$D(60, 84)=2^2\cdot 3=12$. - **$v(a, b)$:** *vsi* prafaktorji iz vsaj enega števila, vsak z *večjo* potenco. $v(60, 84)=2^2\cdot 3\cdot 5\cdot 7=420$.« -/
@@ -224,6 +272,41 @@ theorem dezemera : Nat.lcm 3 5 = 15 := by decide
 
 /-! ## Rešeni primeri -/
 
+/-- Primer 1, obrazec: D(a, b) je največji element preseka množic D(a) in D(b), v(a, b) pa najmanjši (prvi) skupni
+večkratnik, večji od 0 (a, b ≠ 0).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer1-obrazec
+besedilo: »$D(a, b)$ = največji element preseka $D(a)$ in $D(b)$; $v(a, b)$ = prvi skupni večkratnik« -/
+theorem primer1_obrazec (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    IsGreatest {d : ℕ | d ∈ Nat.divisors a ∩ Nat.divisors b} (Nat.gcd a b) ∧
+      IsLeast {m : ℕ | 0 < m ∧ a ∣ m ∧ b ∣ m} (Nat.lcm a b) := by
+  have hD := D_najvecji a b ha
+  have hv := v_najmanjsi a b ha hb
+  refine ⟨⟨?_, fun d hd => ?_⟩, ⟨hv.1, hv.2.1, hv.2.2.1⟩, fun m hm => hv.2.2.2 m hm.1 hm.2.1 hm.2.2⟩
+  · exact Finset.mem_inter.mpr ⟨Nat.mem_divisors.mpr ⟨hD.1, ha⟩, Nat.mem_divisors.mpr ⟨hD.2.1, hb⟩⟩
+  · have h := Finset.mem_inter.mp (show d ∈ Nat.divisors a ∩ Nat.divisors b from hd)
+    exact hD.2.2 d (Nat.mem_divisors.mp h.1).1 (Nat.mem_divisors.mp h.2).1
+
+example := primer1_obrazec 16 24 (by norm_num) (by norm_num)
+
+/-- Primer 1, korak 1: množici deliteljev števil 16 in 24.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer1-korak1
+besedilo: »Delitelji: $D(16)=\{1, 2, 4, 8, 16\}$, $D(24)=\{1, 2, 3, 4, 6, 8, 12, 24\}$.« -/
+theorem primer1_korak1 : Nat.divisors 16 = {1, 2, 4, 8, 16} ∧ Nat.divisors 24 = {1, 2, 3, 4, 6, 8, 12, 24} := by
+  decide
+
+/-- Primer 1, korak 2: presek množic deliteljev je {1, 2, 4, 8}, njegov največji element je 8 = D(16, 24).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer1-korak2
+besedilo: »Skupni delitelji so $1, 2, 4, 8$. Največji je $8$, torej $D(16, 24)=8$.« -/
+theorem primer1_korak2 : Nat.divisors 16 ∩ Nat.divisors 24 = {1, 2, 4, 8} ∧
+    IsGreatest {d : ℕ | d ∣ 16 ∧ d ∣ 24} 8 ∧ Nat.gcd 16 24 = 8 :=
+  ⟨by decide, ⟨⟨by decide, by decide⟩, fun _ h => Nat.le_of_dvd (by norm_num) (Nat.dvd_gcd h.1 h.2)⟩, by decide⟩
+
+/-- Primer 1, korak 4: 48 je najmanjši pozitivni skupni večkratnik 16 in 24.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer1-korak4
+besedilo: »Prvi skupni je $48$, torej $v(16, 24)=48$.« -/
+theorem primer1_korak4 : IsLeast {m : ℕ | 0 < m ∧ 16 ∣ m ∧ 24 ∣ m} 48 ∧ Nat.lcm 16 24 = 48 :=
+  ⟨(primer1_obrazec 16 24 (by norm_num) (by norm_num)).2, by decide⟩
+
 /-- Primer 1: D(16) = {1, 2, 4, 8, 16}, D(24) = {1, 2, 3, 4, 6, 8, 12, 24}, skupni 1, 2, 4, 8, D(16, 24) = 8;
 večkratniki 16, 32, 48 in 24, 48, prvi skupni 48 = v(16, 24); 8 ≤ 16, 48 ≥ 24.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer-1
@@ -250,6 +333,41 @@ theorem D_manjsi_v_vecji (a b : ℕ) (ha : a ≠ 0) (hb : b ≠ 0) :
 
 example := D_manjsi_v_vecji 16 24 (by norm_num) (by norm_num)
 
+/-- Primer 1, korak 5: splošno je D(a, b) ≤ manjše število in v(a, b) ≥ večje (a, b ≠ 0); tu 8 ≤ 16 in 48 ≥ 24.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer1-korak5
+besedilo: »Smiselnost: $D$ ni večji od manjšega števila ($8\le 16$), $v$ ni manjši od večjega ($48\ge 24$).« -/
+theorem primer1_korak5 : (∀ a b : ℕ, a ≠ 0 → b ≠ 0 → Nat.gcd a b ≤ min a b ∧ max a b ≤ Nat.lcm a b) ∧
+    (Nat.gcd 16 24 = 8 ∧ min 16 24 = 16 ∧ 8 ≤ 16) ∧ (Nat.lcm 16 24 = 48 ∧ max 16 24 = 24 ∧ 48 ≥ 24) :=
+  ⟨D_manjsi_v_vecji, by decide, by decide⟩
+
+example := primer1_korak5.1 16 24 (by norm_num) (by norm_num)
+
+/-- Primer 2, korak 1: razcepa 72 = 2³·3² (8·9) in 108 = 2²·3³ (4·27).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-korak1
+besedilo: »Razcep: $72=2^3\cdot 3^2$ (ker $8\cdot 9=72$) in $108=2^2\cdot 3^3$ (ker $4\cdot 27=108$).« -/
+theorem primer2_korak1 : (72 = 2 ^ 3 * 3 ^ 2 ∧ 2 ^ 3 = 8 ∧ 3 ^ 2 = 9 ∧ 8 * 9 = 72) ∧
+    (108 = 2 ^ 2 * 3 ^ 3 ∧ 2 ^ 2 = 4 ∧ 3 ^ 3 = 27 ∧ 4 * 27 = 108) ∧
+    Nat.primeFactorsList 72 = [2, 2, 2, 3, 3] ∧ Nat.primeFactorsList 108 = [2, 2, 3, 3, 3] :=
+  ⟨by decide, by decide, by simp, by simp⟩
+
+/-- Primer 2, korak 2: D(2³·3², 2²·3³) vzame potenci z manjšima eksponentoma min(3, 2) = 2 in min(2, 3) = 2.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-korak2
+besedilo: »$D$ vzame manjši potenci: $D(72, 108)=2^2\cdot 3^2=4\cdot 9=36$.« -/
+theorem primer2_korak2 : Nat.gcd 72 108 = 2 ^ min 3 2 * 3 ^ min 2 3 ∧ 2 ^ min 3 2 * 3 ^ min 2 3 = 2 ^ 2 * 3 ^ 2 ∧
+    2 ^ 2 * 3 ^ 2 = 4 * 9 ∧ 4 * 9 = 36 := by decide
+
+/-- Primer 2, korak 3: v(2³·3², 2²·3³) vzame potenci z večjima eksponentoma max(3, 2) = 3 in max(2, 3) = 3.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-korak3
+besedilo: »$v$ vzame večji potenci: $v(72, 108)=2^3\cdot 3^3=8\cdot 27=216$.« -/
+theorem primer2_korak3 : Nat.lcm 72 108 = 2 ^ max 3 2 * 3 ^ max 2 3 ∧ 2 ^ max 3 2 * 3 ^ max 2 3 = 2 ^ 3 * 3 ^ 3 ∧
+    2 ^ 3 * 3 ^ 3 = 8 * 27 ∧ 8 * 27 = 216 := by decide
+
+/-- Primer 2, korak 4: količniki in ostanki 0 pri deljenju z D = 36 in deljenju v = 216.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-korak4
+besedilo: »Preizkus: $72:36=2$, $108:36=3$, $216:72=3$, $216:108=2$, vse brez ostanka.« -/
+theorem primer2_korak4 : (72 / 36 = 2 ∧ 108 / 36 = 3 ∧ 216 / 72 = 3 ∧ 216 / 108 = 2) ∧
+    (72 % 36 = 0 ∧ 108 % 36 = 0 ∧ 216 % 72 = 0 ∧ 216 % 108 = 0) := by decide
+
 /-- Primer 2 a): 72 = 2³·3² = 8·9, 108 = 2²·3³ = 4·27; D(72, 108) = 2²·3² = 4·9 = 36, v(72, 108) = 2³·3³ = 8·27
 = 216; preizkus 72 : 36 = 2, 108 : 36 = 3, 216 : 72 = 3, 216 : 108 = 2 brez ostanka.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer-2a
@@ -267,6 +385,15 @@ besedilo: »$\dfrac{72}{108}=\dfrac{72:36}{108:36}=\dfrac{2}{3}$« -/
 theorem primer2b : (72 : ℚ) / 108 = (72 / 36) / (108 / 36) ∧ (72 / 36 : ℚ) / (108 / 36) = 2 / 3 := by
   norm_num
 
+/-- Primer 2, korak 6: 216 = v(72, 108) je najmanjši skupni imenovalec; ulomka razširimo s 216 : 72 = 3 in
+216 : 108 = 2.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-korak6
+besedilo: »c) Najmanjši skupni imenovalec je $v=216$. Razširimo: $\dfrac{5}{72}=\dfrac{15}{216}$ (ker $216:72=3$) in $\dfrac{7}{108}=\dfrac{14}{216}$ (ker $216:108=2$).« -/
+theorem primer2_korak6 : IsLeast {m : ℕ | 0 < m ∧ 72 ∣ m ∧ 108 ∣ m} 216 ∧ (216 / 72 = 3 ∧ 216 / 108 = 2) ∧
+    ((5 : ℚ) / 72 = (5 * 3) / (72 * 3) ∧ ((5 : ℚ) * 3) / (72 * 3) = 15 / 216) ∧
+    ((7 : ℚ) / 108 = (7 * 2) / (108 * 2) ∧ ((7 : ℚ) * 2) / (108 * 2) = 14 / 216) :=
+  ⟨(primer1_obrazec 72 108 (by norm_num) (by norm_num)).2, by decide, by norm_num, by norm_num⟩
+
 /-- Primer 2 c): 5/72 = 15/216, 7/108 = 14/216, 15/216 + 14/216 = 29/216; 29 je praštevilo in ne deli 216, zato
 se 29/216 ne da krajšati.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer-2c
@@ -275,6 +402,54 @@ theorem primer2c :
     (5 : ℚ) / 72 = 15 / 216 ∧ (7 : ℚ) / 108 = 14 / 216 ∧ (15 : ℚ) / 216 + 14 / 216 = 29 / 216 ∧
       Nat.Prime 29 ∧ ¬ 29 ∣ 216 ∧ Nat.gcd 29 216 = 1 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by decide, by decide⟩
+
+/-- Primer 2, odgovor: D(72, 108) = 36, v(72, 108) = 216, 72/108 = 2/3 (nekrajšljivo), 5/72 + 7/108 = 29/216.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer2-odgovor
+besedilo: »Odgovor: $D=36$, $v=216$, $\dfrac{72}{108}=\dfrac{2}{3}$, vsota je $\dfrac{29}{216}$.« -/
+theorem primer2_odgovor : Nat.gcd 72 108 = 36 ∧ Nat.lcm 72 108 = 216 ∧
+    ((72 : ℚ) / 108 = 2 / 3 ∧ Nat.Coprime 2 3) ∧ (5 : ℚ) / 72 + 7 / 108 = 29 / 216 :=
+  ⟨by decide, by decide, ⟨by norm_num, by decide⟩, by norm_num⟩
+
+/-- Primer 3, obrazec: k enakih gruč po b bukev in s smrek porabi vse sadike, ko je k·b = 48 in k·s = 60; največji
+tak k je D(48, 60).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer3-obrazec
+besedilo: »število gruč $=D(48, 60)$« -/
+theorem primer3_obrazec : IsGreatest {k : ℕ | ∃ b s : ℕ, k * b = 48 ∧ k * s = 60} (Nat.gcd 48 60) :=
+  ⟨⟨4, 5, by decide, by decide⟩, fun _ ⟨b, s, h1, h2⟩ =>
+    Nat.le_of_dvd (by decide) (Nat.dvd_gcd ⟨b, h1.symm⟩ ⟨s, h2.symm⟩)⟩
+
+/-- Primer 3, korak 2: razcepa 48 = 2⁴·3 in 60 = 2²·3·5 na prafaktorje.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer3-korak2
+besedilo: »Razcep: $48=2^4\cdot 3$, $60=2^2\cdot 3\cdot 5$.« -/
+theorem primer3_korak2 : (48 = 2 ^ 4 * 3 ∧ 60 = 2 ^ 2 * 3 * 5) ∧ Nat.primeFactorsList 48 = [2, 2, 2, 2, 3] ∧
+    Nat.primeFactorsList 60 = [2, 2, 3, 5] := ⟨by decide, by simp, by simp⟩
+
+/-- Primer 3, korak 3: skupna prafaktorja sta 2 in 3, manjša eksponenta min(4, 2) = 2 in min(1, 1) = 1; 5 ne deli
+48, zato ne deli D(48, 60) = 2²·3 = 12.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer3-korak3
+besedilo: »Manjši potenci skupnih prafaktorjev sta $2^2$ in $3$; petice ni v $48$, zato je ne vzamemo. $D(48, 60)=2^2\cdot 3=12$.« -/
+theorem primer3_korak3 : (∀ p : ℕ, Nat.Prime p → (p ∣ 48 ∧ p ∣ 60 ↔ p = 2 ∨ p = 3)) ∧
+    (min (2 ^ 4) (2 ^ 2) = 2 ^ 2 ∧ min 3 3 = 3) ∧ (¬ 5 ∣ 48 ∧ ¬ 5 ∣ Nat.gcd 48 60) ∧
+    Nat.gcd 48 60 = 2 ^ 2 * 3 ∧ 2 ^ 2 * 3 = 12 := by
+  refine ⟨fun p hp => ⟨fun h => ?_, ?_⟩, by decide, by decide, by decide, rfl⟩
+  · have h12 : p ∣ 12 := Nat.dvd_gcd h.1 h.2
+    have hle := Nat.le_of_dvd (by norm_num) h12
+    interval_cases p <;> revert hp h12 <;> decide
+  · rintro (rfl | rfl) <;> decide
+
+example := primer3_korak3.1 5 (by norm_num)
+
+/-- Primer 3, korak 4: pri 12 gručah je v vsaki b bukev in s smrek natanko tedaj, ko je b = 48 : 12 = 4 in
+s = 60 : 12 = 5.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer3-korak4
+besedilo: »V vsaki gruči so $48:12=4$ bukve in $60:12=5$ smrek.« -/
+theorem primer3_korak4 : (48 / 12 = 4 ∧ 60 / 12 = 5) ∧ ∀ b s : ℕ, 12 * b = 48 ∧ 12 * s = 60 ↔ b = 4 ∧ s = 5 :=
+  ⟨by decide, fun b s => by omega⟩
+
+/-- Primer 3, korak 5: 12 gruč po 4 bukve in 5 smrek porabi natanko 48 bukev in 60 smrek.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer3-korak5
+besedilo: »Preizkus: $12\cdot 4=48$ in $12\cdot 5=60$.« -/
+theorem primer3_korak5 : 12 * 4 = 48 ∧ 12 * 5 = 60 := by decide
 
 /-- Primer 3: 48 = 2⁴·3, 60 = 2²·3·5, D(48, 60) = 2²·3 = 12; v gruči 48 : 12 = 4 bukve in 60 : 12 = 5 smrek;
 preizkus 12·4 = 48, 12·5 = 60. Več kot 12 gruč ni mogoče (število gruč deli 48 in 60).
@@ -288,6 +463,22 @@ theorem primer3 :
   exact (D_najvecji 48 60 (by norm_num)).2.2 k h1 h2 |>.trans (by decide)
 
 example := primer3.2.2.2.2.2.2.2.2 6 (by norm_num) (by norm_num)
+
+/-- Primer 4, obrazec: prva postaja pošlje ob t = 15·i, druga ob t = 20·j minutah po 6.00; najmanjši skupni t > 0 je
+v(15, 20).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer4-obrazec
+besedilo: »čas do naslednjega skupnega pošiljanja $=v(15, 20)$« -/
+theorem primer4_obrazec :
+    IsLeast {t : ℕ | 0 < t ∧ (∃ i, t = i * 15) ∧ ∃ j, t = j * 20} (Nat.lcm 15 20) := by
+  refine ⟨⟨by decide, ⟨4, by decide⟩, ⟨3, by decide⟩⟩, ?_⟩
+  rintro t ⟨h0, ⟨i, hi⟩, ⟨j, hj⟩⟩
+  exact Nat.le_of_dvd h0 (Nat.lcm_dvd ⟨i, by omega⟩ ⟨j, by omega⟩)
+
+/-- Primer 4, korak 2: razcepa 15 = 3·5 in 20 = 2²·5 na prafaktorje.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#primer4-korak2
+besedilo: »Razcep: $15=3\cdot 5$ in $20=2^2\cdot 5$.« -/
+theorem primer4_korak2 : (15 = 3 * 5 ∧ 20 = 2 ^ 2 * 5) ∧ Nat.primeFactorsList 15 = [3, 5] ∧
+    Nat.primeFactorsList 20 = [2, 2, 5] := ⟨by decide, by simp, by simp⟩
 
 /-- Primer 4: 15 = 3·5, 20 = 2²·5, v(15, 20) = 2²·3·5 = 60; preizkus 60 : 15 = 4, 60 : 20 = 3; 6.00 + 60 min =
 7.00.
@@ -349,6 +540,18 @@ example := v_je_produkt_iff 8 15 (by norm_num) (by norm_num)
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#napaka-produkt
 besedilo: »Za $4$ in $6$ je $4\cdot 6=24$, $v(4, 6)$ pa je $12$.« -/
 theorem napaka_produkt : 4 * 6 = 24 ∧ Nat.lcm 4 6 = 12 := by decide
+
+/-! ## Povzetek -/
+
+/-- Povzetek: D(a, b) = 1 natanko tedaj, ko sta števili tuji: razen 1 ju ne deli nobeno skupno število.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#povzetek-tuji
+besedilo: »Števili sta tuji, če je $D(a, b) = 1$.« -/
+theorem povzetek_tuji (a b : ℕ) : Nat.gcd a b = 1 ↔ ∀ d : ℕ, d ∣ a → d ∣ b → d = 1 :=
+  ⟨fun h _ h1 h2 => Nat.dvd_one.mp (h ▸ Nat.dvd_gcd h1 h2),
+    fun h => h _ (Nat.gcd_dvd_left a b) (Nat.gcd_dvd_right a b)⟩
+
+/-- Povzetek: tuji števili 8 in 15 nimata skupnega delitelja razen 1. -/
+example := (povzetek_tuji 8 15).mp (by decide) 1 (by decide) (by decide)
 
 /-! ## Drugače -/
 
@@ -426,6 +629,46 @@ example := skupni_imenovalec 1 4 1 6 3 2 12 (by norm_num) (by norm_num) (by norm
     (by decide) (by norm_num) (by norm_num)
 
 /-! ## Preveri se -/
+
+/-- Kviz 1, napačni odgovor »tuji sta vedno praštevili«: 8 in 15 sta tuji (razen 1 nimata skupnega delitelja), nobeno
+pa ni praštevilo.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz1-tuji
+besedilo: »Tuji sta, ko je $D(a, b)=1$. Števili $8$ in $15$ sta tuji, a nobeno ni praštevilo.« -/
+theorem kviz1_tuji : (∀ a b : ℕ, Nat.gcd a b = 1 ↔ ∀ d : ℕ, d ∣ a → d ∣ b → d = 1) ∧ Nat.gcd 8 15 = 1 ∧
+    ¬ Nat.Prime 8 ∧ ¬ Nat.Prime 15 ∧ ¬ ∀ a b : ℕ, Nat.gcd a b = 1 → Nat.Prime a ∧ Nat.Prime b :=
+  ⟨povzetek_tuji, by decide, by decide, by decide, fun h => absurd (h 8 15 (by decide)).1 (by decide)⟩
+
+example := (kviz1_tuji.1 9 16).mp (by decide) 1 (by decide) (by decide)
+
+/-- Kviz 1: pozitiven večkratnik m števila n je enak n ali večji, zato je v(a, b) vsaj večje od števil (a, b ≠ 0);
+v(4, 6) = 12 ≥ 6.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz1-veckratnik
+besedilo: »Vsak večkratnik števila je enak številu ali večji od njega, zato $v(a, b)$ ni manjši od večjega števila. Npr. $v(4, 6)=12$.« -/
+theorem kviz1_veckratnik : (∀ n m : ℕ, 0 < m → n ∣ m → m = n ∨ n < m) ∧
+    (∀ a b : ℕ, a ≠ 0 → b ≠ 0 → max a b ≤ Nat.lcm a b) ∧ Nat.lcm 4 6 = 12 ∧ max 4 6 ≤ 12 :=
+  ⟨fun _ _ hm h => (Nat.le_of_dvd hm h).eq_or_lt.imp Eq.symm id, fun a b ha hb => (D_manjsi_v_vecji a b ha hb).2,
+    by decide, by decide⟩
+
+example := And.intro (kviz1_veckratnik.1 4 12 (by norm_num) (by norm_num))
+  (kviz1_veckratnik.2.1 4 6 (by norm_num) (by norm_num))
+
+/-- Kviz 2: 24 = 2³·3¹, 36 = 2²·3², manjša eksponenta sta min(3, 2) = 2 in min(1, 2) = 1: D(24, 36) = 2²·3 = 12.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz2
+besedilo: »$24=2^3\cdot 3$ in $36=2^2\cdot 3^2$. Manjši potenci: $D(24, 36)=2^2\cdot 3=12$.« -/
+theorem kviz2 : 24 = 2 ^ 3 * 3 ∧ 36 = 2 ^ 2 * 3 ^ 2 ∧ Nat.gcd 24 36 = 2 ^ min 3 2 * 3 ^ min 1 2 ∧
+    2 ^ min 3 2 * 3 ^ min 1 2 = 2 ^ 2 * 3 ∧ 2 ^ 2 * 3 = 12 := by decide
+
+/-- Kviz 3: Jakov razcep 30 = 2·3·5 je pravilen (2, 3, 5 so praštevila); napačna je izbira prafaktorjev: samo skupni
+dajo 2·3 = 6 = D(12, 30), v(12, 30) pa je 60.
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz3-razcep
+besedilo: »Razcep je pravilen, $2\cdot 3\cdot 5=30$. Napaka je pri izbiri prafaktorjev.« -/
+theorem kviz3_razcep : 2 * 3 * 5 = 30 ∧ Nat.primeFactorsList 30 = [2, 3, 5] ∧
+    (Nat.gcd 12 30 = 2 * 3 ∧ Nat.lcm 12 30 = 60 ∧ 2 * 3 ≠ 60) := ⟨rfl, by simp, by decide⟩
+
+/-- Kviz 4, napačni odgovor »sta enaka«: v(4, 6) = 12 ≠ 20 = v(4, 5).
+trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz4-nista-enaka
+besedilo: »$v(4, 6)=12$ in $v(4, 5)=20$, nista enaka.« -/
+theorem kviz4_nista_enaka : Nat.lcm 4 6 = 12 ∧ Nat.lcm 4 5 = 20 ∧ Nat.lcm 4 6 ≠ Nat.lcm 4 5 := by decide
 
 /-- Kviz 4: 4 in 5 sta tuji, v(4, 5) = 4·5 = 20; 4 = 2², 6 = 2·3, v(4, 6) = 2²·3 = 12; v(4, 5) je večji.
 trditev: MAT-OS-7/najvecji-skupni-delitelj-in-najmanjsi-skupni-veckratnik#kviz-4

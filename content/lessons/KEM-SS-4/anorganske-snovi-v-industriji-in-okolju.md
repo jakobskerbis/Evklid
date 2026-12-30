@@ -101,10 +101,10 @@ $2\,\mathrm{NaCl} + 2\,\mathrm{H_2O} \to 2\,\mathrm{NaOH} + \mathrm{H_2} + \math
 
 **Rešitev:**
 
-1. $n(\mathrm{NaCl}) = \dfrac{1000\,\mathrm{g}}{58{,}44\,\mathrm{g/mol}} = 17{,}11\,\mathrm{mol}$.
-2. Iz enačbe je $n(\mathrm{NaOH}) = n(\mathrm{NaCl}) = 17{,}11\,\mathrm{mol}$, zato $m(\mathrm{NaOH}) = 17{,}11 \cdot 40{,}00\,\mathrm{g} = 684{,}4\,\mathrm{g}$.
-3. Klora je pol manj, ker dva klorida dasta eno molekulo $\mathrm{Cl_2}$: $n(\mathrm{Cl_2}) = 8{,}555\,\mathrm{mol}$.
-4. $m(\mathrm{Cl_2}) = 8{,}555 \cdot 70{,}90\,\mathrm{g} = 606{,}5\,\mathrm{g}$.
+1. $n(\mathrm{NaCl}) = \dfrac{1000\,\mathrm{g}}{58{,}44\,\mathrm{g/mol}} \approx 17{,}11\,\mathrm{mol}$.
+2. Iz enačbe je $n(\mathrm{NaOH}) = n(\mathrm{NaCl}) \approx 17{,}11\,\mathrm{mol}$, zato $m(\mathrm{NaOH}) = 17{,}11 \cdot 40{,}00\,\mathrm{g} = 684{,}4\,\mathrm{g}$.
+3. Klora je pol manj, ker dva klorida dasta eno molekulo $\mathrm{Cl_2}$: $n(\mathrm{Cl_2}) \approx 8{,}555\,\mathrm{mol}$.
+4. $m(\mathrm{Cl_2}) = 8{,}555 \cdot 70{,}90\,\mathrm{g} \approx 606{,}5\,\mathrm{g}$.
 5. Odgovor: nastane okoli $684\,\mathrm{g}$ natrijevega hidroksida in $607\,\mathrm{g}$ klora.
 
 ### Primer 2: tlak in temperatura pri amoniaku
@@ -146,8 +146,8 @@ $m = \rho \cdot V$, $m(\mathrm{H_2SO_4}) = w \cdot m$, $n = \dfrac{m}{M}$
    - $\mathrm{H_2S_2O_7} + \mathrm{H_2O} \to 2\,\mathrm{H_2SO_4}$
 2. Vsak atom S konča v eni molekuli kisline (oleum le vrne kislino, ki jo je vzel), zato je $n(\mathrm{S}) = n(\mathrm{H_2SO_4})$.
 3. Masa raztopine: $m = 1{,}84 \cdot 1000\,\mathrm{g} = 1840\,\mathrm{g}$; čiste kisline $1840 \cdot 0{,}96\,\mathrm{g} = 1766{,}4\,\mathrm{g}$.
-4. $n(\mathrm{H_2SO_4}) = \dfrac{1766{,}4\,\mathrm{g}}{98{,}07\,\mathrm{g/mol}} = 18{,}01\,\mathrm{mol}$.
-5. $m(\mathrm{S}) = 18{,}01 \cdot 32{,}06\,\mathrm{g} = 577{,}4\,\mathrm{g}$.
+4. $n(\mathrm{H_2SO_4}) = \dfrac{1766{,}4\,\mathrm{g}}{98{,}07\,\mathrm{g/mol}} \approx 18{,}01\,\mathrm{mol}$.
+5. $m(\mathrm{S}) = 18{,}01 \cdot 32{,}06\,\mathrm{g} \approx 577{,}4\,\mathrm{g}$.
 6. Odgovor: za liter koncentrirane kisline potrebujemo okoli $577\,\mathrm{g}$ žvepla.
 
 ### Primer 4 – zdaj ti: gnojilo za zelišča
@@ -164,13 +164,13 @@ $m(\mathrm{P_2O_5}) = w \cdot m$; $m(\mathrm{P}) = m(\mathrm{P_2O_5}) \cdot \dfr
 **Rešitev:**
 
 1. Srednja številka oznake je delež $\mathrm{P_2O_5}$: $m(\mathrm{P_2O_5}) = 0{,}20 \cdot 50\,\mathrm{g} = 10\,\mathrm{g}$.
-2. V eni formulski enoti $\mathrm{P_2O_5}$ sta dva atoma P: masni delež fosforja je $\dfrac{2 \cdot 30{,}97}{141{,}94} = 0{,}4364$.
+2. V eni formulski enoti $\mathrm{P_2O_5}$ sta dva atoma P: masni delež fosforja je $\dfrac{2 \cdot 30{,}97}{141{,}94} \approx 0{,}4364$.
 3. Izračunaj maso fosforja sam, nato preveri:
 
 :::premisli
 Koliko je $m(\mathrm{P})$?
 ---
-$m(\mathrm{P}) = 10\,\mathrm{g} \cdot 0{,}4364 = 4{,}36\,\mathrm{g}$. Fosforja je manj kot polovica oznake na vreči, ker del mase pripada kisiku.
+$m(\mathrm{P}) = 10\,\mathrm{g} \cdot 0{,}4364 \approx 4{,}36\,\mathrm{g}$. Fosforja je manj kot polovica oznake na vreči, ker del mase pripada kisiku.
 :::
 
 ## Pogoste napake
@@ -256,10 +256,10 @@ korak: 5
 = 166 g | 1
 ~ 200 | To je masa $\mathrm{K_2O}$. Oznaka podaja kalij kot oksid; del mase je kisik.
 ~ 83 | Pozabil si, da sta v $\mathrm{K_2O}$ dva atoma kalija.
-> $m(\mathrm{K_2O}) = 0{,}20 \cdot 1000\,\mathrm{g} = 200\,\mathrm{g}$; $m(\mathrm{K}) = 200\,\mathrm{g} \cdot \dfrac{2 \cdot 39{,}10}{94{,}20} = 166\,\mathrm{g}$.
+> $m(\mathrm{K_2O}) = 0{,}20 \cdot 1000\,\mathrm{g} = 200\,\mathrm{g}$; $m(\mathrm{K}) = 200\,\mathrm{g} \cdot \dfrac{2 \cdot 39{,}10}{94{,}20} \approx 166\,\mathrm{g}$.
 
 ? Račun, koliko aluminija nastane iz $1{,}00\,\mathrm{t}$ $\mathrm{Al_2O_3}$, ima eno napako. V katerem koraku?
-1) $n(\mathrm{Al_2O_3}) = \dfrac{1{,}00 \cdot 10^6\,\mathrm{g}}{101{,}96\,\mathrm{g/mol}} = 9808\,\mathrm{mol}$
+1) $n(\mathrm{Al_2O_3}) = \dfrac{1{,}00 \cdot 10^6\,\mathrm{g}}{101{,}96\,\mathrm{g/mol}} \approx 9808\,\mathrm{mol}$
 2) $n(\mathrm{Al}) = n(\mathrm{Al_2O_3}) = 9808\,\mathrm{mol}$
 3) $m(\mathrm{Al}) = 9808 \cdot 26{,}98\,\mathrm{g} \approx 265\,\mathrm{kg}$
 - V 1. koraku

@@ -166,7 +166,9 @@ class Oder {
 // fotoPoskus(ime, svg, el, ponovno): risi(narisi) → true, če je fotografija narisana; false → motor nariše risbo.
 export function fotoPoskus(poskus, svg, el, ponovno, okna) {
   // pokvarjen: sloj manjka (npr. brez povezave) → risba do naslednjega vklopa; znova: po neuspelem nalaganju šele čez 10 s (motorji rišejo do 10-krat na sekundo)
-  let oder = null, cakam = false, pokvarjen = false, znova = 0, kazi = () => {};
+  // neuspel: osnovne slike se niso naložile; gumb kaže izklopljeno, da en klik poskusi znova (uspešen samodejni poskus ga vklopi)
+  let oder = null, cakam = false, pokvarjen = false, neuspel = false, znova = 0, kazi = () => {};
+  const vklop = () => fotoIzbran() && !pokvarjen && !neuspel; // kar kaže gumb
   const zacni = () => {
     if (oder || cakam || pokvarjen || Date.now() < znova || !fotoVklopljen()) return;
     cakam = true;
@@ -181,9 +183,10 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
         kazi();
         ponovno();
       };
-      cakam = false;
+      cakam = neuspel = false;
+      kazi();
       ponovno();
-    }, () => { cakam = false; znova = Date.now() + 10000; });
+    }, () => { cakam = false; neuspel = true; znova = Date.now() + 10000; kazi(); });
   };
   if (el) {
     queueMicrotask(() => {
@@ -191,10 +194,10 @@ export function fotoPoskus(poskus, svg, el, ponovno, okna) {
       const ctl = el.querySelector(".demo-controls");
       if (!ctl || el.querySelector(".lab-foto-gumb")) return;
       const napis = h("span", {}, t("sim.lab.foto"));
-      const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(fotoIzbran()), html: icon("camera") }, napis);
+      const btn = h("button", { type: "button", class: "lab-foto-gumb", "aria-pressed": String(vklop()), html: icon("camera") }, napis);
       prevodi.then(() => (napis.textContent = t("sim.lab.foto"))); // gumb lahko nastane, preden je i18n.js naložen
-      kazi = () => btn.setAttribute("aria-pressed", String(fotoIzbran() && !pokvarjen));
-      btn.addEventListener("click", () => { pisi(fotoIzbran() && !pokvarjen ? "0" : "1"); pokvarjen = false; znova = 0; kazi(); zacni(); ponovno(); });
+      kazi = () => btn.setAttribute("aria-pressed", String(vklop()));
+      btn.addEventListener("click", () => { pisi(vklop() ? "0" : "1"); pokvarjen = neuspel = false; znova = 0; kazi(); zacni(); ponovno(); });
       ctl.prepend(btn);
     });
   }

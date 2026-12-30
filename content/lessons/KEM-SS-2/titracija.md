@@ -65,7 +65,7 @@ podnapis: Polna črta: HCl, črtkana: ocetna kislina, obe 20 mL s koncentracijo 
 Krivulji se razlikujeta na tri načine:
 
 - Ocetna kislina začne pri višjem pH, ker odda proton le majhen del molekul.
-- Na sredini je njena krivulja skoraj ravna. V erlenmajerici sta ocetna kislina in acetat, torej pufer. Pri $10\,\mathrm{mL}$ je polovica kisline nevtralizirana, koncentraciji sta enaki in $\mathrm{pH} = \mathrm{p}K_\mathrm{a} = 4{,}74$.
+- Na sredini je njena krivulja skoraj ravna. V erlenmajerici sta ocetna kislina in acetat, torej pufer. Pri $10\,\mathrm{mL}$ je polovica kisline nevtralizirana, koncentraciji sta enaki in $\mathrm{pH} = \mathrm{p}K_\mathrm{a} \approx 4{,}74$ ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$).
 - Skok je krajši (od okoli $7$ do $10{,}4$), točka ekvivalence pa je pri pH $8{,}72$.
 
 Zakaj potem porabi enako baze? Hidroksidni ion reagira tudi z molekulami, ki protona še niso oddale: $\mathrm{CH_3COOH} + \mathrm{OH^-} \rightarrow \mathrm{CH_3COO^-} + \mathrm{H_2O}$. Ko baza odvzema protone, se ravnotežje šibke kisline pomika v desno, dokler ne odda protona vsaka molekula. **Poraba je odvisna od množine kisline, ne od njene jakosti.**
@@ -145,7 +145,7 @@ $n_\mathrm{k} = n_\mathrm{b} = c_\mathrm{b} \cdot V_\mathrm{b}$; $c_\mathrm{r} =
 1. Množina baze: $n_\mathrm{b} = 0{,}100\,\mathrm{mol/L} \cdot 0{,}0166\,\mathrm{L} = 0{,}00166\,\mathrm{mol}$. Ocetna kislina reagira z NaOH $1 : 1$, zato je $n_\mathrm{k} = 0{,}00166\,\mathrm{mol}$.
 2. Koncentracija razredčene raztopine: $c_\mathrm{r} = \dfrac{0{,}00166\,\mathrm{mol}}{0{,}0200\,\mathrm{L}} = 0{,}0830\,\mathrm{mol/L}$.
 3. Kis smo razredčili z $10\,\mathrm{mL}$ na $100\,\mathrm{mL}$, torej desetkrat. V kisu je koncentracija desetkrat večja: $c_\mathrm{kis} = 10 \cdot 0{,}0830\,\mathrm{mol/L} = 0{,}830\,\mathrm{mol/L}$.
-4. Masna koncentracija: $\gamma = 0{,}830\,\mathrm{mol/L} \cdot 60{,}05\,\mathrm{g/mol} = 49{,}8\,\mathrm{g/L}$.
+4. Masna koncentracija: $\gamma = 0{,}830\,\mathrm{mol/L} \cdot 60{,}05\,\mathrm{g/mol} \approx 49{,}8\,\mathrm{g/L}$.
 5. Odgovor: v kisu je ocetna kislina s koncentracijo $0{,}830\,\mathrm{mol/L}$, to je $49{,}8\,\mathrm{g}$ v litru ali približno $5\,\mathrm{g}$ v $100\,\mathrm{mL}$, kot pri navadnem kisu.
 
 Fenolftalein je bil pravi izbor: ocetna kislina je šibka, zato je točka ekvivalence v bazičnem.
@@ -230,7 +230,7 @@ V vseh primerih je vprašanje isto kot v delavnici glasbene šole: ne kako kislo
 + C, A, B
 - A, B, C
 ~ A ima pH $7$, C pa manj: amonijev ion $\mathrm{NH_4^+}$, ki ostane, je šibka kislina.
-> C: ostane $\mathrm{NH_4^+}$, pH okoli $5{,}3$. A: ostane NaCl, pH $7$. B: ostane acetat, pH okoli $8{,}7$.
+> C: ostane $\mathrm{NH_4^+}$, pH okoli $5{,}3$. A: ostane NaCl, pH $7$. B: ostane acetat, pH okoli $8{,}7$ (računano s $K_\mathrm{a}$ ocetne kisline in $K_\mathrm{b}$ amonijaka $1{,}8 \cdot 10^{-5}\,\mathrm{mol/L}$).
 
 ? Kaj se zgodi s porabo NaOH, če pred titracijo v erlenmajerico z $20\,\mathrm{mL}$ kisline prilijemo še $50\,\mathrm{mL}$ vode?
 - Poveča se, ker je v erlenmajerici več raztopine.

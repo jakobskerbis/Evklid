@@ -44,7 +44,7 @@ Mase ene snovi torej nikoli ne pretvarjaš neposredno v maso druge. Vmes je vedn
 
 **4. Prebitni reaktant in omejitveni reaktant.** Pogosto reaktantov ne vzamemo v točno stehiometrijskem razmerju. Tisti, ki se porabi do konca, je **omejitveni reaktant** (omeji, koliko produkta nastane). Tisti, ki ga ostane, je **prebitni reaktant**.
 
-**Kako ugotoviš omejitveni reaktant:** za vsak reaktant izračunaj $\dfrac{n}{\nu}$ (množino, deljeno s koeficientom). Reaktant z **manjšim** količnikom je omejitveni.
+**Kako ugotoviš omejitveni reaktant:** za vsak reaktant izračunaj $\dfrac{n}{\nu}$ (množino, deljeno s koeficientom). Reaktant z **manjšim** količnikom je omejitveni; če sta količnika enaka, se porabita oba.
 
 **5. Količino produkta vedno računaš iz omejitvenega reaktanta.** Prebitni reaktant ima »preveč«, zato po njem ne moreš računati. Koliko prebitnega reaktanta ostane, dobiš tako, da od začetne množine odšteješ porabljeno.
 

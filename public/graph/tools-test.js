@@ -134,10 +134,12 @@ export function testsTool(el, ctx) {
     }
     return `${head}${pick}<div class="tl-grid2">${fld(`${p}m`, "\\bar{x}")}${sd}${fld(`${p}n`, "n")}</div>`;
   };
+  let slabi = 0; // neveljavni vnosi v seznamih podatkov zadnjega izračuna (AUDIT-346: prej tiho izpuščeni)
   const getSample = (p, sdTex) => {
     if ((st.src[p] || "sum") === "data") {
       const s = TC.sample(readList(val(`${p}data`, "5 7 6 9 8 7")));
       if (!s) return null;
+      slabi += s.bad || 0;
       return sdTex === "\\sigma" ? { mean: s.mean, sigma: readNumber(val(`${p}sd`)), n: s.n } : s;
     }
     const mean = readNumber(val(`${p}m`));
@@ -198,6 +200,7 @@ export function testsTool(el, ctx) {
     let r = null;
     let ci = null;
     let extra = "";
+    slabi = 0;
     const A = k.endsWith("2") || k === "z1" || k === "t1" ? () => getSample("a", k[0] === "z" ? "\\sigma" : "s") : null;
     let anovaTab = "";
     const Bs = () => getSample("b", k[0] === "z" ? "\\sigma" : "s");
@@ -240,6 +243,8 @@ export function testsTool(el, ctx) {
       const exp = val("exp", "").trim() ? readList(val("exp")) : null;
       r = TC.chiGof(obs, exp, alpha);
       if (r) extra = `<p class="muted tl-note">${esc(t("sc.tt.exp"))}: ${esc(r.expected.map((v) => num(v).text).join("; "))}</p>`;
+      // vsoti se ne ujemata (AUDIT-311): test predpostavlja enaki vsoti, zato opozorilo pred izidom
+      if (r?.vsota) extra = err(t("sc.tt.expSum", { obs: num(r.vsota.opazene).text, exp: num(r.vsota.pricakovane).text })) + extra;
     } else if (k === "indep") {
       r = TC.chiIndep(rows(val("tab", "20 30\n30 20")), alpha);
       if (r) extra = `<p class="muted tl-note">${esc(t("sc.tt.exp"))}: ${esc(r.expected.map((row_) => row_.map((v) => num(v).text).join(" ")).join(" | "))}</p>`;
@@ -248,8 +253,9 @@ export function testsTool(el, ctx) {
       if (r) extra = card(row("y = a + b·x", `a = ${num(r.a).tex},\\ b = ${num(r.b).tex}`) + row("r", `r = ${num(r.r).tex},\\ r^2 = ${num(r.r2).tex}`) + row("s", `s = ${num(r.s).tex},\\ SE_b = ${num(r.seb).tex}`));
     }
     if (!r) return (out.innerHTML = err(t("sc.tt.bad")));
+    const opoz = slabi ? err(t("sc.dataBad", { n: slabi })) : "";
     if (!test) {
-      out.innerHTML = card(
+      out.innerHTML = opoz + card(
         row(t("sc.tt.ci"), `[${num(ci.lo).tex};\\ ${num(ci.hi).tex}]`) +
           row(t("sc.tt.estimate"), `${num(ci.est).tex}`, ci.est) +
           row(t("sc.tt.margin"), `\\pm ${num(ci.margin).tex}`, ci.margin) +
@@ -266,6 +272,7 @@ export function testsTool(el, ctx) {
         : "";
     const dfRow = r.df !== undefined ? row("df", `\\mathrm{df} = ${num(r.df).tex}`, r.df) : r.df1 !== undefined ? row("df", `\\mathrm{df}_1 = ${num(r.df1).tex},\\ \\mathrm{df}_2 = ${num(r.df2).tex}`) : "";
     out.innerHTML =
+      opoz +
       card(
         hyp0 +
           row(sym.replace("\\chi^2", "χ²"), `${sym} = ${num(r.stat).tex}`, r.stat) +

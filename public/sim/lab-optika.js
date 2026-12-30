@@ -22,6 +22,7 @@ const kot = (x, d = 1) => (x == null ? "–" : `${fixed(x, d)}${NB}°`);
 // Svetlost žarka na risbi: šibek odbiti žarek (4 %) je še viden, a bled.
 const svetlost = (I) => clamp(0.12 + 0.88 * Math.sqrt(I), 0.12, 1).toFixed(2);
 const RAZREDI = ["a", "b", "c"];
+const NI = "ni odčitka: laser je zamaknjen"; // zamaknjen žarek zgreši ravno ploskev ali se izgubi v snovi
 
 // ================================================================ optični disk: odboj, lom, popolni odboj
 export function labLom(el) {
@@ -94,9 +95,9 @@ export function labLom(el) {
   function meters() {
     const lab = odPloskve ? "od ploskve" : "od pravokotnice";
     aL.set(B.laser ? fixed(cur.alfa, 0) : "", "°", B.laser ? lab : "laser je izklopljen");
-    rL.set(cur ? fixed(cur.odboj, 1) : "", "°", cur ? `${Math.round(cur.Iodboj * 100)}${NB}% svetlobe` : "");
+    rL.set(cur && cur.odboj != null ? fixed(cur.odboj, 1) : "", "°", cur ? cur.odboj == null ? NI : `${Math.round(cur.Iodboj * 100)}${NB}% svetlobe` : "");
     const zrc = !B.n;
-    bL.set(cur && cur.lom != null ? fixed(cur.lom, 1) : "", "°", !cur ? "" : zrc ? "zrcalo ne lomi" : cur.popolni ? "popolni odboj" : `${Math.round(cur.Ilom * 100)}${NB}% svetlobe`);
+    bL.set(cur && cur.lom != null ? fixed(cur.lom, 1) : "", "°", !cur ? "" : zrc ? "zrcalo ne lomi" : cur.popolni ? "popolni odboj" : cur.lom == null ? NI : `${Math.round(cur.Ilom * 100)}${NB}% svetlobe`);
   }
   function record() {
     if (!B.laser) return log.push("Najprej vklopi laser.", "warn");
@@ -104,7 +105,7 @@ export function labLom(el) {
     const key = `${B.snov}:${smer}`;
     const name = trdna ? (smer === "zrak" ? `zrak → ${S.kratko}` : `${S.kratko} → zrak`) : "zrcalo";
     const sa = Math.sin(cur.alfa * RAD), sb = cur.lom != null ? Math.sin(cur.lom * RAD) : null;
-    table.add({ snov: name, a: kot(cur.alfa, 0), r: kot(cur.odboj), b: !trdna ? "–" : cur.popolni ? "popolni odboj" : kot(cur.lom), sa: fixed(sa, 3), sb: sb == null ? "–" : fixed(sb, 3) });
+    table.add({ snov: name, a: kot(cur.alfa, 0), r: cur.odboj == null ? "ni odčitka" : kot(cur.odboj), b: !trdna ? "–" : cur.popolni ? "popolni odboj" : cur.lom == null ? "ni odčitka" : kot(cur.lom), sa: fixed(sa, 3), sb: sb == null ? "–" : fixed(sb, 3) });
     if (odPloskve) log.push("Kote si meril od ploskve. Vpadni, odbojni in lomni kot merimo od <b>vpadne pravokotnice</b>, sicer Snellov zakon ne velja.", "bad");
     if (B.zamik > 0) log.push(`Laser je ${fixed(B.zamik, 1)}${NB}mm mimo središča: žarek ne zadene sredine ravne ploskve, zato se lomi še na okrogli ploskvi in odčitek je napačen. Zamik nastavi na 0.`, "bad");
     // Serija ne hrani lomnega količnika snovi (shramba v brskalniku): n izračuna le račun iz izmerjenih točk.

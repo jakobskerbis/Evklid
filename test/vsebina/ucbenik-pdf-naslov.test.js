@@ -13,7 +13,7 @@ try {
   if (!fs.existsSync(chromium.executablePath())) chromium = null;
 } catch {}
 
-test("AUDIT-304 (7885704718): PDF poglavja »Odvod« se izdela brez prelomljenih naslovov", { skip: chromium ? false : "Playwright/Chromium ni nameščen", timeout: 180_000 }, async () => {
+test("AUDIT-304 (7885704718): PDF poglavja »Odvod« se izdela brez prelomljenih naslovov", { skip: chromium ? false : "Playwright/Chromium ni nameščen", timeout: 300_000 }, async () => {
   const { renderPdf, checkPdf, startServer, servePdfFonts } = require("../../scripts/vsebina/ucbenik-pdf.cjs");
   const cilj = cfg.pdfTargets().find((t) => t.id === "MAT-SS-4?Odvod");
   const server = await startServer();

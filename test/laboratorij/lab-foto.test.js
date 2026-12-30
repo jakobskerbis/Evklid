@@ -23,6 +23,7 @@ import { POSODA_K, MASE, OBLIKE, KOVINE, KovineBench } from "../../public/sim/la
 
 import { OKNA_PREVODNOST, vodnikiPrevodnosti, prosojnostSvetenja, prosojnostNitke, prosojnostMehurckov } from "../../public/sim/foto-prevodnost.js";
 import { MATERIALI, TESTER, tester } from "../../public/sim/lab-model-elektrika.js";
+import { playwright, serve, odpri } from "./laboratorij-pomoc.js";
 const FOTO = path.resolve("public/sim/foto");
 const meta = (p) => JSON.parse(fs.readFileSync(path.join(FOTO, p, "meta.json"), "utf8"));
 const POSKUSI = ["titracija", "dokaz", "krog", "ph", "plamenska", "co2", "prevodnost", "kovine"];
@@ -528,5 +529,37 @@ test("v brskalniku: izklop in manjkajoč sloj vrneta risbo brez ostankov fotogra
     await slike(1);
     assert.equal(await gumb.getAttribute("aria-pressed"), "true", id);
     await p.close();
+  }
+});
+
+test("AUDIT-306: po neuspelem nalaganju osnovnih slik gumb kaže izklopljeno in en klik fotografijo naloži", { timeout: 90000 }, async (t) => {
+  if (!playwright) return t.skip("Playwright ni nameščen");
+  const b = await playwright.chromium.launch().catch(() => null);
+  if (!b) return t.skip("Chromium ni nameščen");
+  const srv = await serve();
+  t.after(async () => { await b.close(); srv.close(); });
+  for (const izpad of [/\/foto\/ph\/meta\.json/, /\/foto\/ph\/ph@/]) {
+    const ctx = await b.newContext({ locale: "sl-SI", serviceWorkers: "block" });
+    let zahtevkov = 0;
+    await ctx.route(izpad, (r) => (zahtevkov++, r.fulfill({ status: 503, body: "" })));
+    const { p } = await odpri(ctx, `http://127.0.0.1:${srv.address().port}`, "lab-ph");
+    const gumb = p.locator(".lab-foto-gumb"), stanje = (v) => p.waitForFunction((v) => document.querySelector(".lab-foto-gumb")?.getAttribute("aria-pressed") === v, v, { timeout: 8000 });
+    await stanje("false");
+    assert.ok(zahtevkov > 0);
+    assert.equal(await p.locator(".lab-foto-on").count(), 0, "medtem je risba");
+    // klik med izpadom poskusi znova in spet pokaže izklopljeno
+    const prej = zahtevkov;
+    await gumb.click();
+    await stanje("false");
+    assert.ok(zahtevkov > prej, `${izpad}: klik med izpadom pošlje nov zahtevek`);
+    await ctx.unroute(izpad);
+    await gumb.click();
+    await p.locator("svg.lab-foto-on").waitFor({ timeout: 8000 });
+    assert.equal(await gumb.getAttribute("aria-pressed"), "true");
+    // naslednji klik jo izklopi
+    await gumb.click();
+    assert.equal(await gumb.getAttribute("aria-pressed"), "false");
+    assert.equal(await p.locator("svg.lab-foto-on").count(), 0);
+    await ctx.close();
   }
 });

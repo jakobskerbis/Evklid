@@ -31,10 +31,10 @@ Isti vzorec se skriva v vesolju. Poglej štiri zakone, ki si jih spoznal v razli
 
 | Zakon | Kako je odvisen | $x$ dvakrat | $x$ štirikrat |
 |---|---|---|---|
-| nihalo | $T \propto l^{1/2}$ | $1{,}41$-krat | $2$-krat |
+| nihalo | $T \propto l^{1/2}$ | $\approx 1{,}41$-krat | $2$-krat |
 | sila teže, $r$ od središča | $F \propto r^{-2}$ | $\tfrac14$ | $\tfrac{1}{16}$ |
 | Stefanov zakon | $j \propto T^{4}$ | $16$-krat | $256$-krat |
-| 3. Keplerjev zakon | $T \propto a^{3/2}$ | $2{,}83$-krat | $8$-krat |
+| 3. Keplerjev zakon | $T \propto a^{3/2}$ | $\approx 2{,}83$-krat | $8$-krat |
 
 Znak $\propto$ beri »je sorazmeren z«. Opazi dve stvari. Prvič: kolikokrat se spremeni rezultat, določa samo **potenca**: $2^{-2} = \tfrac14$, $2^{4} = 16$, $4^{3/2} = 8$. Drugič: v nobenem stolpcu ne potrebuješ $G$, $\sigma$, $\pi$ ali mase Sonca. Konstante so pred podvojitvijo in po njej enake, zato se pri deljenju pokrajšajo. (Pozor: v Stefanovem zakonu je $T$ temperatura, drugod čas.)
 
@@ -144,7 +144,7 @@ $a = 16\,\mathrm{a.e.}$, ker je $16^3 = 4096$. Komet ima polos šestnajstkrat ve
 ## Pogoste napake
 
 - **Linearno sklepanje.** »Dvakrat daljša nit, dvakrat daljši nihaj« zveni naravno, a velja le pri potenci $n = 1$. Najprej poišči potenco v zakonu, šele nato sklepaj.
-- **Obrnjeno razmerje.** Pri $T \propto g^{-1/2}$ učenec pomnoži s $\sqrt{1{,}62/9{,}81}$ in dobi, da nihalo na Luni niha hitreje ($0{,}82\,\mathrm{s}$). Negativna potenca pomeni: večji $g$, krajši čas. Preveri smer s premislekom, preden računaš.
+- **Obrnjeno razmerje.** Pri $T \propto g^{-1/2}$ učenec pomnoži s $\sqrt{1{,}62/9{,}81}$ in dobi, da nihalo na Luni niha hitreje (približno $0{,}82\,\mathrm{s}$). Negativna potenca pomeni: večji $g$, krajši čas. Preveri smer s premislekom, preden računaš.
 - **Celzijeve stopinje v razmerju.** Pri Stefanovem zakonu $\dfrac{60\,\mathrm{^\circ C}}{30\,\mathrm{^\circ C}} = 2$ ne pomeni $16$-krat več sevanja. Ničla Celzijeve lestvice ni prava ničla, zato razmerje nima pomena. V kelvinih je $\left(\tfrac{333}{303}\right)^4 \approx 1{,}46$.
 - **Višina namesto razdalje od središča.** Na višini $h = R_Z$ je $r = 2R_Z$, zato je sila teže četrtina, ne nič in ne polovica. Gravitacijski zakon vedno meri od središča.
 - **Napačen obrat potence.** Iz $T^2 = a^3$ sledi $a = T^{2/3}$, ne $T^{3/2}$ in ne $T^{1/3}$. Preveri tako, da rezultat vstaviš nazaj v prvotno enačbo.
@@ -159,13 +159,13 @@ $a = 16\,\mathrm{a.e.}$, ker je $16^3 = 4096$. Komet ima polos šestnajstkrat ve
 
 ## Drugače: Korak za korakom s številkami
 
-Ali metoda razmerij res da isto kot polni račun? Preverimo za Mars, ki je od Sonca oddaljen $1{,}52\,\mathrm{a.e.}$ Vzemimo $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1{,}99\cdot10^{30}\,\mathrm{kg}$ in $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$.
+Ali metoda razmerij res da isto kot polni račun? Preverimo za Mars, ki je od Sonca oddaljen $1{,}52\,\mathrm{a.e.}$ Vzemimo $G = 6{,}67\cdot10^{-11}\,\mathrm{N\,m^2/kg^2}$, $M_S = 1{,}99\cdot10^{30}\,\mathrm{kg}$ in $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$.
 
 **Polni račun** s $T = 2\pi\sqrt{\dfrac{a^3}{G M_S}}$:
 
 1. $a = 1{,}52 \cdot 1{,}50\cdot10^{11}\,\mathrm{m} = 2{,}28\cdot10^{11}\,\mathrm{m}$.
 2. $a^3 \approx 1{,}185\cdot10^{34}\,\mathrm{m^3}$ in $G M_S \approx 1{,}327\cdot10^{20}\,\mathrm{m^3/s^2}$.
-3. $\dfrac{a^3}{G M_S} \approx 8{,}93\cdot10^{13}\,\mathrm{s^2}$, koren je $9{,}45\cdot10^{6}\,\mathrm{s}$.
+3. $\dfrac{a^3}{G M_S} \approx 8{,}93\cdot10^{13}\,\mathrm{s^2}$, koren je približno $9{,}45\cdot10^{6}\,\mathrm{s}$.
 4. $T_M \approx 2\pi \cdot 9{,}45\cdot10^{6}\,\mathrm{s} \approx 5{,}94\cdot10^{7}\,\mathrm{s}$.
 5. Enak račun za Zemljo ($a = 1{,}50\cdot10^{11}\,\mathrm{m}$) da $T_Z \approx 3{,}17\cdot10^{7}\,\mathrm{s}$.
 6. $\dfrac{T_M}{T_Z} = \dfrac{5{,}94}{3{,}17} \approx 1{,}87$.
@@ -199,7 +199,7 @@ Ker je $T \propto g^{-1/2}$, je $g$ manjši za kvadrat tega faktorja: $1{,}62^2 
 ~ Stopinje Celzija smemo uporabiti pri razlikah temperatur ($\Delta T$ je v obeh enak). Težava je v razmerju.
 + Ker je $j$ sorazmeren s $T^4$ le pri absolutni temperaturi; ničla Celzijeve lestvice ni prava ničla, zato razmerje stopinj nima pomena.
 - Ker bi dobili negativno gostoto toka.
-~ $T^4$ je vedno pozitiven, tudi pri negativni temperaturi v $\mathrm{^\circ C}$. Napačno je razmerje, ne predznak.
+~ $T^4$ ni nikoli negativen, tudi pri negativni temperaturi v $\mathrm{^\circ C}$. Napačno je razmerje, ne predznak.
 > Pri $0\,\mathrm{^\circ C}$ telo še seva, saj je njegova temperatura $273\,\mathrm{K}$. Sorazmernost velja samo od absolutne ničle.
 
 ? Oceni: na Zemlji kamen z višine $20\,\mathrm{m}$ pada približno $2\,\mathrm{s}$. Koliko časa bi padal z enake višine na Luni ($g_L \approx 1{,}6\,\mathrm{m/s^2}$)?

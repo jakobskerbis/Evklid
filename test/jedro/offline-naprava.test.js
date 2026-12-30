@@ -82,6 +82,27 @@ test("P7: odjava pobriše vse osebne podatke na napravi (tudi učiteljev ključ)
   assert.deepEqual(deleted, ["evklid-v1-api-javni"], "predpomnilnik API, datoteke aplikacije ostanejo");
 });
 
+test("AUDIT-319: začeta poskusna pola je oseben podatek naprave (odjava, menjava računa, izbris profila, izvoz)", async () => {
+  const pola = { pola: null, start: 1, phase: "write", pts: {} };
+  const napolni = () => {
+    fill();
+    ls.setItem("evklid.sim.7.MAT-2025", JSON.stringify(pola));
+    ls.setItem("evklid.sim.8.MAT-2025", JSON.stringify(pola));
+    ls.setItem("evklid.sim.7.shranjena", ""); // po shranitvi ostane prazen zapis
+  };
+  const sim = () => [...ls.m.keys()].filter((k) => k.startsWith("evklid.sim.")).sort();
+  napolni();
+  assert.deepEqual(off.deviceData([7]).exam_sims, { 7: { "MAT-2025": pola } });
+  off.clearProfile(7);
+  assert.deepEqual(sim(), ["evklid.sim.8.MAT-2025"]);
+  napolni();
+  await off.clearPrivate();
+  assert.deepEqual(sim(), []);
+  napolni();
+  assert.equal(await off.checkOwner(2), true);
+  assert.deepEqual(sim(), []);
+});
+
 test("P7: zagon brez povezave – očiščen /api/config in seznam profilov", () => {
   ls.clear();
   off.saveConfig({ mock: false, enums: { a: 1 }, defaults: { level: "OS" }, chat_off: false, test_notice: [], admin: true, feedback: { prompt: true, ai: false, admin: true } });

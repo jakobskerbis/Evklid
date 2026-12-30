@@ -24,7 +24,7 @@ import { audit } from "../varnost/dnevnik-dostopov.js";
 import { ageOn, ADULT_AGE, SELF_CONSENT_PREFIX, minAgeFromYear } from "../accounts/age.js";
 import { quizState, wtpState, impactReport, mountPilotImpact, block, shownN } from "./pilot-ucinek.js";
 import { pilotMetricsWeekly, pilotCohortIds, PRAG } from "./pilot-meritve.js";
-import { isPilotAccount } from "../accounts/pilot-meja.js";
+import { isPilotAccount, pilotEndMs } from "../accounts/pilot-meja.js";
 import { clanstvoZacetek, clanstvoKonec, clanMeritve } from "./pilot-clanstvo.js";
 
 export const SCAN_CONDITIONS = ["light", "dark", "tilted", "handwritten", "printed", "board", "screen", "crumpled", "many", "notation"];
@@ -250,6 +250,18 @@ export function pilotSummary(db, studentId) {
 
 const addDays = (sqlTime, days) => new Date(Date.parse(`${String(sqlTime).replace(" ", "T")}Z`) + days * 864e5);
 
+// Do kdaj ima član naloge pilota: račun do konca pilota, pilotna šola do konca licence (velja poznejše); null = ni meje.
+function konecDostopa(db, studentId, member, now) {
+  if (member === "all") return null;
+  let sola = 0;
+  try {
+    const a = schoolAccess(db, studentId, now);
+    if (a?.plan === "pilot") sola = Date.parse(`${a.validUntil}T00:00:00Z`) + 864e5;
+  } catch {}
+  const konec = Math.max(member === "account" ? pilotEndMs() : 0, sola);
+  return konec ? new Date(konec) : null;
+}
+
 export function pilotState(db, studentId, { now = new Date() } = {}) {
   const member = pilotMember(db, studentId);
   if (!member) {
@@ -278,7 +290,7 @@ export function pilotState(db, studentId, { now = new Date() } = {}) {
   const survey = !!db.prepare("SELECT 1 FROM pilot_survey WHERE student_id = ?").get(studentId);
   const opens = addDays(st.joined_at, SURVEY_AFTER_DAYS);
   const surveyOpen = now >= opens;
-  const quiz = quizState(db, studentId, now);
+  const quiz = quizState(db, studentId, now, konecDostopa(db, studentId, member, now));
   const done =
     Object.keys(scans).length + Math.min(FEATURES_SHOWN, Object.keys(features).length) + (rewards.has("flag") ? 1 : 0) + (survey ? 1 : 0) + (quiz.pre.done ? 1 : 0) + (quiz.post.done ? 1 : 0);
   return {

@@ -3,6 +3,7 @@
 // kontekstu, izbira pojma in večkoračne naloge. Merila: docs/kakovost.md §2. Vsi rezultati so
 // izračunani v kodi iz istih (zaokroženih) števil, ki jih vidi dijak.
 import { g, verbOf, NAMES } from "../rng.js";
+import { dodatnaMesta } from "../mesta.js";
 import { roundHalfUp, gcd } from "../check.js";
 import { tx } from "./mat.js";
 import { num, frA, ft, sg, pickAns, wrapGens } from "./matura-util.js";
@@ -974,6 +975,7 @@ const EKSP = {
         do N = r.int(3, 100);
         while (isPow(N, b));
         const x = lg(N) / lg(b);
+        const k = 4 + dodatnaMesta((e) => roundHalfUp(lg(N), 4 + e) / roundHalfUp(lg(b), 4 + e), x, 2);
         const E = `${b}^x = ${N}`;
         return {
           text: `Reši enačbo $${E}$. Rezultat zaokroži na dve decimalki.`,
@@ -981,7 +983,7 @@ const EKSP = {
           hint: "Logaritmiraj obe strani enačbe.",
           data: { given: [E], find: ["x"] },
           formula: LOGRULE,
-          solution: L(`$x = \\log_{${b}} ${N} = \\dfrac{\\log ${N}}{\\log ${b}}$`, `$x ${ap(x, 2)} \\dfrac{${tx(lg(N), 4)}}{${tx(lg(b), 4)}} ${ap(x, 2)} ${tx(x, 2)}$`),
+          solution: L(`$x = \\log_{${b}} ${N} = \\dfrac{\\log ${N}}{\\log ${b}}$`, `$x ${ap(x, 2)} \\dfrac{${tx(lg(N), k)}}{${tx(lg(b), k)}} ${ap(x, 2)} ${tx(x, 2)}$`),
         };
       }
       if (t === 1) {
@@ -1130,8 +1132,8 @@ const EKSP = {
       const per = city ? "leto" : "uro";
       return {
         text: city
-          ? `Mesto A ima $${A1}$ prebivalcev in vsako leto zraste za $${tx(p1)}\\ \\%$. Mesto B ima $${A2}$ prebivalcev in vsako leto zraste za $${tx(p2)}\\ \\%$. Čez koliko let bosta mesti imeli enako število prebivalcev? Zaokroži na eno decimalko.`
-          : `Kolonija bakterij A šteje $${A1}$ bakterij in vsako uro zraste za $${p1}\\ \\%$. Kolonija B šteje $${A2}$ bakterij in vsako uro zraste za $${p2}\\ \\%$. Čez koliko ur bosta koloniji enako veliki? Zaokroži na eno decimalko.`,
+          ? `Mesto A ima $${A1}$ ${verbOf(A1, "prebivalca", "prebivalca", "prebivalce", "prebivalcev")} in vsako leto zraste za $${tx(p1)}\\ \\%$. Mesto B ima $${A2}$ ${verbOf(A2, "prebivalca", "prebivalca", "prebivalce", "prebivalcev")} in vsako leto zraste za $${tx(p2)}\\ \\%$. Čez koliko let bosta mesti imeli enako število prebivalcev? Zaokroži na eno decimalko.`
+          : `Kolonija bakterij A šteje $${A1}$ ${verbOf(A1, "bakterijo", "bakteriji", "bakterije", "bakterij")} in vsako uro zraste za $${p1}\\ \\%$. Kolonija B šteje $${A2}$ ${verbOf(A2, "bakterijo", "bakteriji", "bakterije", "bakterij")} in vsako uro zraste za $${p2}\\ \\%$. Čez koliko ur bosta koloniji enako veliki? Zaokroži na eno decimalko.`,
         answer: num(tt, 1, ms),
         hint: `Za vsako populacijo zapiši $N = N_0 \\cdot q^t$ (en korak je eno ${per}) in izraza izenači.`,
         data: { given: [`N_A = ${A1}`, `p_A = ${tx(p1)}\\ \\%`, `N_B = ${A2}`, `p_B = ${tx(p2)}\\ \\%`], find: ["t"] },
@@ -1411,7 +1413,7 @@ const LOGA = {
         hint: "Razlika ravni je $10 \\log n$, kjer je $n$ razmerje jakosti.",
         data: { given: [`L_1 = ${L1}\\ \\mathrm{dB}`, `L = ${tx(Lr)}\\ \\mathrm{dB}`], find: ["n"] },
         formula: ["L - L_1 = 10 \\log n", "\\log n = a \\iff n = 10^a"],
-        solution: L(`$${tx(Lr)} - ${L1} = 10 \\log n$`, `$\\log n = ${tx((Lr - L1) / 10)}$`, `$n = 10^{${tx((Lr - L1) / 10)}} \\approx ${tx(nn, 2)}$, torej $${Math.round(nn)}$ zvočnikov`),
+        solution: L(`$${tx(Lr)} - ${L1} = 10 \\log n$`, `$\\log n = ${tx((Lr - L1) / 10)}$`, `$n = 10^{${tx((Lr - L1) / 10)}} \\approx ${tx(nn, 2)}$, torej $${Math.round(nn)}$ ${verbOf(Math.round(nn), "zvočnik", "zvočnika", "zvočniki", "zvočnikov")}`),
       };
     }
     const p1 = r.int(20, 60) / 10;

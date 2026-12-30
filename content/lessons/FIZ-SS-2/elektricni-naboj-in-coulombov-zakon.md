@@ -57,7 +57,7 @@ podnapis: r = {r} cm, naboj {n}-krat: F = {225*n/(r*r):.2} mN
 :::premisli
 Kolikšno silo bi izmerili pri razdalji $40\,\mathrm{cm}$? Napovej iz tabele, ne iz formule.
 ---
-Razdalja je štirikrat večja kot pri $10\,\mathrm{cm}$, zato je sila $4^2 = 16$-krat manjša: $\dfrac{2{,}24}{16} \approx 0{,}14\,\mathrm{mN}$. V aplikaciji to preveri z drsnikom.
+Razdalja je štirikrat večja kot pri $10\,\mathrm{cm}$, zato je sila $4^2 = 16$-krat manjša: $\dfrac{2{,}24}{16} = 0{,}14\,\mathrm{mN}$. V aplikaciji to preveri z drsnikom.
 :::
 
 **4. Coulombov zakon.** Obe ugotovitvi združimo v eno formulo. Naboja imenujemo **točkasta**, ko sta telesi majhni v primerjavi z razdaljo med njima. Žogici s premerom $4\,\mathrm{cm}$ sta pri $10\,\mathrm{cm}$ in več še dovolj majhni. Pri žogicah, ki so skoraj v stiku, se naboj prerazporedi, zato formula velja le približno.

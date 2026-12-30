@@ -23,7 +23,7 @@ for (const name of ["chromium", "webkit"]) {
 const skip = engines.length ? false : "Playwright ni nameščen";
 
 const PAGE = (drsniki) => `<!doctype html><html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<link rel="stylesheet" href="/vendor/atkinson-hyperlegible-next/index.css"><link rel="stylesheet" href="/vendor/nunito/index.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/graph.css"><link rel="stylesheet" href="/videz.css"><script src="/vendor/katex/katex.min.js"></script>
+<link rel="stylesheet" href="/vendor/instrument-sans/index.css"><link rel="stylesheet" href="/vendor/nunito/index.css"><link rel="stylesheet" href="/vendor/katex/katex.min.css"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/graph.css"><script src="/vendor/katex/katex.min.js"></script>
 <body><div id="g" style="height:800px"></div>
 <script type="module">
 import { createCalculator } from "/graph/calc.js";
@@ -56,8 +56,12 @@ test("AUDIT-199: orodna vrstica grafičnega kalkulatorja pri 360–440 px (brez 
       await page.waitForFunction(() => window.ready);
       await page.evaluate(() => document.fonts.ready);
       for (const w of [360, 370, 380, 400, 440, 520]) {
-        await page.evaluate((w) => document.querySelector(".gc").style.setProperty("--gc-panel", w + "px"), w);
-        await page.waitForTimeout(150);
+        // Vrstica se izmeri v sličici po tisti, v kateri ResizeObserver javi novo širino (nacrtuj v vrstica-gumbov.js). Počakamo
+        // štiri sličice, ne 150 ms: WebKit v obremenjenem CI v tem času ni narisal niti dveh in test je bral staro stanje.
+        await page.evaluate(async (w) => {
+          document.querySelector(".gc").style.setProperty("--gc-panel", w + "px");
+          for (let i = 0; i < 4; i++) await new Promise((ok) => requestAnimationFrame(ok));
+        }, w);
         const r = await page.evaluate(() => {
           const panel = document.querySelector(".gc-panel").getBoundingClientRect();
           const bar = document.querySelector(".gc-bar");

@@ -19,8 +19,8 @@
 .zb-bar { height: 12px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 12px 0 6px; border: 1px solid var(--border); }
 .zb-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #84cc16); }
 .zb-next { margin: 0 0 10px; font-weight: 700; }
-.zb-track { list-style: none; display: flex; gap: 6px; padding: 4px 2px 10px; margin: 0; overflow-x: auto; scroll-snap-type: x proximity; }
-.zb-cell { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 2px solid var(--border); font-size: 0.8rem; font-weight: 700; color: var(--muted); scroll-snap-align: start; }
+.zb-track { list-style: none; display: flex; gap: 6px; padding: 4px 2px 10px; margin: 0; overflow-x: auto; }
+.zb-cell { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-2); border: 2px solid var(--border); font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 .zb-cell.got { background: color-mix(in srgb, #22c55e 22%, var(--surface)); border-color: #22c55e; color: var(--text); }
 .zb-cell.now { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }
 .zb-cell.reward { width: 46px; height: 46px; border-color: #f59e0b; padding: 0; overflow: hidden; }
@@ -45,9 +45,10 @@
 .zb-card small { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
 .zb-thumb { position: relative; display: block; }
 .zb-thumb .avatar-svg, .zb-thumb .zb-tile { display: block; border-radius: 12px; }
+.zb-tile { direction: ltr; } /* vrstno število in simbol v RTL ne gresta čez rob */
 .zb-locked .zb-thumb .avatar-svg, .zb-locked .zb-thumb .zb-tile { filter: grayscale(0.85); opacity: 0.62; }
 .zb-lock, .zb-star { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
-.zb-lock { left: -4px; top: -4px; background: var(--surface); border: 2px solid var(--border); color: var(--muted); }
+.zb-lock { right: -4px; top: -4px; background: var(--surface); border: 2px solid var(--border); color: var(--muted); }
 .zb-star { right: -4px; top: -4px; background: #f59e0b; color: #fff; }
 .zb-lock svg.i, .zb-star svg.i { width: 13px; height: 13px; }
 

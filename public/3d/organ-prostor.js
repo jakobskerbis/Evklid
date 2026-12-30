@@ -56,3 +56,40 @@ export function brezPregrad(polozaji, indeksi) {
   for (let f = 0; f < indeksi.length; f += 3) if (!proc[f / 3]) { nov[n++] = indeksi[f]; nov[n++] = indeksi[f + 1]; nov[n++] = indeksi[f + 2]; }
   return nov;
 }
+
+// Žarek po pravi mreži (tkivo.naRezu) brez pregleda vseh trikotnikov: mreža je razdeljena na bloke zaporednih trikotnikov
+// (v datoteki so sosednji skupaj) s krogelnimi okviri, THREE.Mesh.raycast dobi samo bloke, ki jih žarek seka. Kliče se z
+// `this` = mreža za žarke, kot Mesh.prototype.raycast (tretji argument). Bloki nastanejo ob prvem žarku.
+const BLOK = 3 * 256;
+const bloki = new WeakMap(); // geometrija → { geo (iste točke in indeksi, svoj izsek), o: [x, y, z, r²] na blok }
+function blokiMreze(g) {
+  if (bloki.has(g)) return bloki.get(g);
+  const p = g.attributes.position.array, idx = g.index.array, o = new Float64Array(Math.ceil(idx.length / BLOK) * 4);
+  for (let b = 0; b * BLOK < idx.length; b++) {
+    const od = b * BLOK, konec = Math.min(od + BLOK, idx.length), mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+    for (let i = od; i < konec; i++) for (let c = 0; c < 3; c++) { const x = p[idx[i] * 3 + c]; if (x < mn[c]) mn[c] = x; if (x > mx[c]) mx[c] = x; }
+    for (let c = 0; c < 3; c++) o[b * 4 + c] = (mn[c] + mx[c]) / 2;
+    o[b * 4 + 3] = ((mx[0] - mn[0]) ** 2 + (mx[1] - mn[1]) ** 2 + (mx[2] - mn[2]) ** 2) / 4;
+  }
+  const geo = new g.constructor();
+  geo.setAttribute("position", g.attributes.position);
+  geo.setIndex(g.index);
+  geo.boundingSphere = g.boundingSphere.clone();
+  const z = { geo, o };
+  bloki.set(g, z);
+  return z;
+}
+export function zarekPoBlokih(rc, zadetki, raycast) {
+  const cela = this.geometry;
+  if (!cela.boundingSphere) cela.computeBoundingSphere();
+  const { geo, o } = blokiMreze(cela);
+  const z = rc.ray.clone().applyMatrix4(this.matrixWorld.clone().invert()), { origin: a, direction: d } = z, dd = d.x * d.x + d.y * d.y + d.z * d.z;
+  this.geometry = geo;
+  for (let b = 0; b * 4 < o.length; b++) {
+    const x = o[b * 4] - a.x, y = o[b * 4 + 1] - a.y, v = o[b * 4 + 2] - a.z, t = Math.max(0, (x * d.x + y * d.y + v * d.z) / dd);
+    if ((x - t * d.x) ** 2 + (y - t * d.y) ** 2 + (v - t * d.z) ** 2 > o[b * 4 + 3] * 1.0001 + 1e-12) continue;
+    geo.setDrawRange(b * BLOK, BLOK);
+    raycast.call(this, rc, zadetki);
+  }
+  this.geometry = cela;
+}

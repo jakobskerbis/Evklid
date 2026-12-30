@@ -13,7 +13,7 @@ Zato pri štirikotnikih ne zadošča, da poznaš stranice. Ko znaš izbrati prav
 
 **1. Oznake.** Oglišča štirikotnika označimo v nasprotni smeri urnega kazalca: $A$, $B$, $C$, $D$. Stranice so $a = |AB|$, $b = |BC|$, $c = |CD|$, $d = |DA|$. Notranji koti $\alpha$, $\beta$, $\gamma$, $\delta$ so pri ogliščih $A$, $B$, $C$, $D$. Diagonala $e$ povezuje $A$ in $C$, diagonala $f$ pa $B$ in $D$.
 
-**2. Štirikotnik razdelimo na trikotnike.** Vsaka diagonala razdeli štirikotnik na dva trikotnika. Diagonala $e$ ga na primer razdeli na trikotnika $ABC$ in $ACD$. Ker trikotnike že znaš načrtati po izrekih sss, sks, ksk in ssk, je pot vedno podobna: **najprej načrtaš en trikotnik, nato dopolniš četrto oglišče.** Trikotniku, ki ga načrtamo kot vmesni korak, rečemo **pomožni trikotnik**.
+**2. Štirikotnik razdelimo na trikotnike.** Vsaka diagonala razdeli konveksni štirikotnik (brez udrtega kota) na dva trikotnika. Diagonala $e$ ga na primer razdeli na trikotnika $ABC$ in $ACD$. Ker trikotnike že znaš načrtati po izrekih sss, sks, ksk in ssk, je pot vedno podobna: **najprej načrtaš en trikotnik, nato dopolniš četrto oglišče.** Trikotniku, ki ga načrtamo kot vmesni korak, rečemo **pomožni trikotnik**.
 
 **3. Koliko podatkov potrebujemo.** Štirikotnik je **določen**, kadar so vsi štirikotniki, ki jih načrtaš iz danih podatkov, skladni. Za splošni štirikotnik potrebuješ $5$ podatkov: $3$ za prvi trikotnik in še $2$ za četrto oglišče. Posebni štirikotniki imajo lastnosti, ki nekaj podatkov »podarijo«:
 

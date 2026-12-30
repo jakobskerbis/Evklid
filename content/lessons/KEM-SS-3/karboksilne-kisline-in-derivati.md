@@ -171,7 +171,7 @@ $\mathrm{R{-}COOH + R'{-}OH \rightleftharpoons R{-}COO{-}R' + H_2O}$
 1. Kislina odda $\mathrm{{-}OH}$, metanol vodik, ker tako nastane voda: ester je $\mathrm{CH_3CH_2COOCH_3}$.
 2. Alkil iz alkohola je metil, kislinski del propanoat: **metil propanoat**.
 3. Preštejemo atome: $\mathrm{C_4H_8O_2}$.
-4. $M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 = 88{,}10\,\mathrm{g/mol}$.
+4. $M = 4 \cdot 12{,}01 + 8 \cdot 1{,}008 + 2 \cdot 16{,}00 \approx 88{,}10\,\mathrm{g/mol}$.
 5. Preverba z ohranitvijo mase: $74{,}08 + 32{,}04 - 18{,}02 = 88{,}10$, se ujema.
 6. Odgovor: nastane metil propanoat $\mathrm{CH_3CH_2COOCH_3}$ z molsko maso $88{,}10\,\mathrm{g/mol}$.
 
@@ -188,10 +188,10 @@ $n = \dfrac{m}{M}$, $\quad m_{\mathrm{teor}} = n \cdot M$, $\quad m = \eta \cdot
 
 **Rešitev:**
 
-1. Množina kisline: $n = \dfrac{17{,}6\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} = 0{,}200\,\mathrm{mol}$.
+1. Množina kisline: $n = \dfrac{17{,}6\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} \approx 0{,}200\,\mathrm{mol}$.
 2. Ena molekula kisline da eno molekulo estra, zato bi lahko nastalo $0{,}200\,\mathrm{mol}$ estra.
-3. Teoretična masa: $m_{\mathrm{teor}} = 0{,}200 \cdot 116{,}16 = 23{,}2\,\mathrm{g}$.
-4. Reakcija je ravnotežna, dobimo le $70\,\%$: $m = 0{,}70 \cdot 23{,}2 = 16{,}2\,\mathrm{g}$.
+3. Teoretična masa: $m_{\mathrm{teor}} = 0{,}200 \cdot 116{,}16 \approx 23{,}2\,\mathrm{g}$.
+4. Reakcija je ravnotežna, dobimo le $70\,\%$: $m = 0{,}70 \cdot 23{,}2 \approx 16{,}2\,\mathrm{g}$.
 5. Odgovor: laboratorij dobi približno $16{,}2\,\mathrm{g}$ etil butanoata.
 
 ### Primer 3: koliko kisline kupiti (obratno vprašanje)
@@ -207,9 +207,9 @@ $n_{\mathrm{k}} = \dfrac{n_{\mathrm{e}}}{\eta}$, $\quad m_{\mathrm{k}} = n_{\mat
 
 **Rešitev:**
 
-1. Množina estra, ki ga hočemo: $n_{\mathrm{e}} = \dfrac{1000\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} = 11{,}35\,\mathrm{mol}$.
-2. Le $65\,\%$ kisline postane ester, zato je kisline treba *več*, delimo z izkoristkom: $n_{\mathrm{k}} = \dfrac{11{,}35}{0{,}65} = 17{,}46\,\mathrm{mol}$.
-3. Masa kisline: $m_{\mathrm{k}} = 17{,}46 \cdot 60{,}05 = 1048\,\mathrm{g}$, kar je približno $1{,}05\,\mathrm{kg}$.
+1. Množina estra, ki ga hočemo: $n_{\mathrm{e}} = \dfrac{1000\,\mathrm{g}}{88{,}10\,\mathrm{g/mol}} \approx 11{,}35\,\mathrm{mol}$.
+2. Le $65\,\%$ kisline postane ester, zato je kisline treba *več*, delimo z izkoristkom: $n_{\mathrm{k}} = \dfrac{11{,}35}{0{,}65} \approx 17{,}46\,\mathrm{mol}$.
+3. Masa kisline: $m_{\mathrm{k}} = 17{,}46 \cdot 60{,}05 \approx 1048\,\mathrm{g}$, kar je približno $1{,}05\,\mathrm{kg}$.
 4. Cena: $1{,}05 \cdot 4{,}80 = 5{,}04$ €.
 5. Odgovor: kupiti mora približno $1{,}05\,\mathrm{kg}$ ledocetne kisline, ki stane $5{,}04$ €.
 
@@ -226,14 +226,14 @@ $\mathrm{CH_3CONH_2 + NaOH \to CH_3COONa + NH_3}$, $\quad n = \dfrac{m}{M}$
 
 **Rešitev:**
 
-1. Množina amida: $n = \dfrac{11{,}8\,\mathrm{g}}{59{,}07\,\mathrm{g/mol}} = 0{,}200\,\mathrm{mol}$.
+1. Množina amida: $n = \dfrac{11{,}8\,\mathrm{g}}{59{,}07\,\mathrm{g/mol}} \approx 0{,}200\,\mathrm{mol}$.
 2. Iz enačbe: ena molekula amida da eno molekulo amoniaka, zato $n(\mathrm{NH_3}) = 0{,}200\,\mathrm{mol}$.
 3. Izračunaj maso amoniaka sam, nato preveri:
 
 :::premisli
 Koliko gramov amoniaka se sprosti?
 ---
-$m = 0{,}200\,\mathrm{mol} \cdot 17{,}03\,\mathrm{g/mol} = 3{,}41\,\mathrm{g}$. Hidroliza z $\mathrm{NaOH}$ poteče do konca, zato tu izkoristka ne upoštevamo.
+$m = 0{,}200\,\mathrm{mol} \cdot 17{,}03\,\mathrm{g/mol} \approx 3{,}41\,\mathrm{g}$. Hidroliza z $\mathrm{NaOH}$ poteče do konca, zato tu izkoristka ne upoštevamo.
 :::
 
 ## Pogoste napake
@@ -270,7 +270,7 @@ Del molekul vode pa se vrača in ester razcepi nazaj. V steklenici se ustali rav
 Koliko etil etanoata dobiš iz $30\,\mathrm{g}$ etanojske kisline pri izkoristku $60\,\%$?
 
 1. Zapiši enačbo in razmerje: $\mathrm{CH_3COOH + C_2H_5OH \rightleftharpoons CH_3COOC_2H_5 + H_2O}$, kislina : ester $= 1 : 1$.
-2. Množina kisline: $n = \dfrac{30\,\mathrm{g}}{60{,}05\,\mathrm{g/mol}} = 0{,}500\,\mathrm{mol}$.
+2. Množina kisline: $n = \dfrac{30\,\mathrm{g}}{60{,}05\,\mathrm{g/mol}} \approx 0{,}500\,\mathrm{mol}$.
 3. Enaka množina estra bi nastala pri $100\,\%$: $0{,}500\,\mathrm{mol}$.
 4. Teoretična masa estra: $m_{\mathrm{teor}} = 0{,}500 \cdot 88{,}10 = 44{,}05\,\mathrm{g}$.
 5. Upoštevaj izkoristek: $m = 0{,}60 \cdot 44{,}05 = 26{,}43\,\mathrm{g}$, torej približno $26{,}4\,\mathrm{g}$.
@@ -318,13 +318,13 @@ Koliko etil etanoata dobiš iz $30\,\mathrm{g}$ etanojske kisline pri izkoristku
 + $60\,\%$
 - $166\,\%$
 ~ Deljenje je obrnjeno. Izkoristek ne more biti večji od $100\,\%$: dobljeno maso deliš s teoretično.
-> $n = \dfrac{6{,}0}{60{,}05} = 0{,}100\,\mathrm{mol}$, $m_{\mathrm{teor}} = 0{,}100 \cdot 88{,}10 = 8{,}81\,\mathrm{g}$, $\eta = \dfrac{5{,}3}{8{,}81} = 0{,}60$, torej $60\,\%$.
+> $n = \dfrac{6{,}0}{60{,}05} \approx 0{,}100\,\mathrm{mol}$, $m_{\mathrm{teor}} = 0{,}100 \cdot 88{,}10 = 8{,}81\,\mathrm{g}$, $\eta = \dfrac{5{,}3}{8{,}81} \approx 0{,}60$, torej $60\,\%$.
 
 ? Iz $3{,}0\,\mathrm{g}$ etanojske kisline ($60{,}05\,\mathrm{g/mol}$) in presežka metanola nastane metil etanoat ($74{,}08\,\mathrm{g/mol}$). Izkoristek je $80\,\%$. Koliko gramov estra dobimo? (Na stotinko grama.)
 = 2,96 g | 0,02
 ~ 3,70 | To je teoretična masa pri $100\,\%$ izkoristku. Pomnoži jo še z $0{,}80$.
 ~ 4,63 | Teoretično maso si delil z izkoristkom. Dejanska masa je manjša od teoretične, zato množiš z $0{,}80$.
-> $n = \dfrac{3{,}0}{60{,}05}\,\mathrm{mol} = 0{,}0500\,\mathrm{mol}$, $m_\mathrm{teor} = 0{,}0500 \cdot 74{,}08\,\mathrm{g} = 3{,}70\,\mathrm{g}$, $m = 0{,}80 \cdot 3{,}70\,\mathrm{g} = 2{,}96\,\mathrm{g}$.
+> $n = \dfrac{3{,}0}{60{,}05}\,\mathrm{mol} \approx 0{,}0500\,\mathrm{mol}$, $m_\mathrm{teor} = 0{,}0500 \cdot 74{,}08\,\mathrm{g} \approx 3{,}70\,\mathrm{g}$, $m = 0{,}80 \cdot 3{,}70\,\mathrm{g} = 2{,}96\,\mathrm{g}$.
 
 ? Koliko mililitrov raztopine NaOH s koncentracijo $0{,}10\,\mathrm{mol/L}$ nevtralizira $0{,}60\,\mathrm{g}$ etanojske kisline ($M = 60\,\mathrm{g/mol}$)?
 = 100 mL | 1

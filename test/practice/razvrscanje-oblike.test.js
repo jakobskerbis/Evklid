@@ -53,7 +53,9 @@ test("generatorji oblike: pravilen odgovor ustreza naboru", () => {
   for (const g of OBLIKE)
     for (let level = 1; level <= 3; level++)
       for (let seed = 1; seed <= 30; seed++) {
-        const t = generateTask(g.topics[0], level, seed * 131, "sl", null, g.id);
+        const naloga = generateTask(g.topics[0], level, seed * 131, "sl", null, g.id);
+        // pogoj pred vprašanjem (AUDIT-280) ne spremeni oblike vprašanja
+        const t = { ...naloga, text: naloga.text.replace(/^Pri vsakem primeru upoštevaj [^\n]+\n\n/, "") };
         const { options, index } = t.answer;
         const where = `${g.id} L${level} seme ${seed}: ${t.text}`;
         let m;

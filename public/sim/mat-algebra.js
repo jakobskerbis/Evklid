@@ -202,6 +202,9 @@ export function neenacba(el, { mode = "neenacba" } = {}) {
          <p class="muted">${op === "∩" ? "Presek: števila, ki so v obeh intervalih hkrati." : "Unija: števila, ki so v vsaj enem intervalu."}</p>`;
     }
   };
+  // Desno krajišče ni levo od levega; omejeno vrednost pokaže tudi drsnik.
+  const aDo = slider({ label: "A do", min: -8, max: 8, value: hi, onInput: (v) => (aDo.set((hi = Math.max(v, lo)), true), draw()) });
+  const bDo = slider({ label: "B do", min: -8, max: 8, value: hi2, onInput: (v) => (bDo.set((hi2 = Math.max(v, lo2)), true), draw()) });
   const ctl = mode === "neenacba"
     ? [
         slider({ label: "a", min: -4, max: 4, value: a, onInput: (v) => ((a = v), draw()) }),
@@ -211,12 +214,12 @@ export function neenacba(el, { mode = "neenacba" } = {}) {
         slider({ label: "preizkusi x", min: -8, max: 8, step: 0.5, value: test, onInput: (v) => ((test = v), draw()) }),
       ]
     : [
-        slider({ label: "A od", min: -8, max: 8, value: lo, onInput: (v) => ((lo = v), (hi = Math.max(hi, lo)), draw()) }),
-        slider({ label: "A do", min: -8, max: 8, value: hi, onInput: (v) => ((hi = Math.max(v, lo)), draw()) }),
+        slider({ label: "A od", min: -8, max: 8, value: lo, onInput: (v) => ((lo = v), aDo.set(hi)) }),
+        aDo,
         toggle("A vsebuje levo krajišče", loC, (v) => ((loC = v), draw())),
         toggle("A vsebuje desno krajišče", hiC, (v) => ((hiC = v), draw())),
-        slider({ label: "B od", min: -8, max: 8, value: lo2, onInput: (v) => ((lo2 = v), (hi2 = Math.max(hi2, lo2)), draw()) }),
-        slider({ label: "B do", min: -8, max: 8, value: hi2, onInput: (v) => ((hi2 = Math.max(v, lo2)), draw()) }),
+        slider({ label: "B od", min: -8, max: 8, value: lo2, onInput: (v) => ((lo2 = v), bDo.set(hi2)) }),
+        bDo,
         segmented({ options: ["∩", "∪"], value: op, onChange: (v) => ((op = v), draw()) }),
       ];
   layout(el, {

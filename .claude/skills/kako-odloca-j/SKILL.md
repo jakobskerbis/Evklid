@@ -5,13 +5,13 @@ description: "Kako j (lastnik Evklida) odloča in kaj pričakuje. Uporabi pred v
 
 # Kako odloča j
 
-Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Številke D… kažejo tja.
+Napoved iz 222 dokazov v `dokazi.md` (D001–D222, 29. 10.–30. 12. 2026). Številke D… kažejo tja.
 »Sklep« pomeni, da j tega ni izrekel; to je razlaga iz dokazov.
 
 ## a) Kako uporabljati
 
 **Kontrolni seznam pred kartico ali odločitvijo, po vrsti:**
-- K1 Ali stvar že odloča stalno pravilo (§b; novejše na #539, v CLAUDE.md ali `docs/`)? Ravnaj po njem in ga na kartici imenuj.
+- K1 Ali stvar že odloča stalno pravilo (§b; novejše v `docs/wiki/Navodila.md`)? Ravnaj po njem in ga na kartici imenuj.
 - K2 Ali jo mora potrditi j (§a.1)? Potem kartica. Napoved, odločitev, ki jo prenese druga nit, ali kratek »ja« tega ne nadomestijo (c2, c8, c11).
 - K3 Priporočilo po §a.3. Preden kartico pošlješ, si zapiši napoved, katero možnost bo j izbral (§e).
 - K4 Oblika po §d (1–7).
@@ -20,7 +20,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
 1. **Napoved, ne dovoljenje.** Skill pove, kako bi j verjetno odločil. Ničesar ne dovoljuje. Za spodnje
    vedno potrebuješ j-jevo izrecno potrditev: odgovor na kartici ali j-jevo lastno besedilo, ki stvar imenuje.
    »ja«, »Ok«, »Nadaljuj«, »Vse« in »zdaj« stvari ne imenujejo, tudi kadar jo je omenil tvoj predlog (c2, c11).
-   - združitev v main (vsaka, tudi ena vrstica ali samo dokumentacija) in objava (D117, D154, D179, D089); izjema: izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti bistveno ne spremeni (B1a);
+   - združitev v main in objava (D117, D154, D179, D089); izjemi: preverjen popravek kode od 30. 12. 2026 brez kartice (B1b, `docs/koordinacija.md` §4) in izboljšava hitrosti ali učinkovitosti, ki funkcionalnosti ne spremeni (B1a); videz in vsebina ostaneta na kartici (j), nove funkcije tudi (razlaga koordinatorja);
    - poziv inštruktorja in vsako usmerjanje AI (D117, D034; `server/instruktor/hitri-korak.js:9`);
    - denar (cene, marža, plačila, garancija) in stroški AI (modeli, meje, vsaka plačana meritev) (D117, D047, D156);
    - računi, osebni podatki, zasebnostna in pravna besedila, roki hrambe (D117, D062, D164);
@@ -29,7 +29,7 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
    - ključi in skrivnosti (vpiše jih j sam), nastavitve v Renderju in GitHubu (D071, D047, D131, D189);
    - odpiranje zamrznjenih področij, večje nove funkcije, množično refaktoriranje, sprememba arhitekture (D181, D171, D082);
    - začetek kode, kjer je j naročil »najprej načrt« ali »najprej poročilo« (D134, D171, D103);
-   - kalkulator: spreminja ga samo njegova seja, združitev na j-jevi kartici (CLAUDE.md), tudi pri B1a, dokler j ne odloči drugače (`docs/koordinacija.md` §4).
+   - kalkulator: spreminja ga samo njegova seja; preverjen popravek brez kartice (B1b, razlaga koordinatorja), nova funkcija na kartici.
 2. **Najprej stalna pravila (§b).** Če pravilo že odloča (število pregledov, zagonov meritve, jezik …), ga
    uporabi in ga na kartici imenuj (»3 zagoni na stran, tvoje pravilo 1. 12.«). Kar je j že potrdil, dokončaj
    brez ponovnega spraševanja (D047). Pravilo, ki zahteva j (točka 1), še vedno potrebuje kartico.
@@ -40,12 +40,12 @@ Napoved iz 214 dokazov v `dokazi.md` (D001–D214, 29. 10.–9. 12. 2026). Štev
    j jo je namesto priporočene izbral v 6 od 55 odgovorov (D142, D180, D186, D194 ×2, D198), ponujeno temeljitejšo
    pa je vsaj dvakrat zavrnil in izbral priporočeno (D123: cel nabor 8–12 $, v mejah B14; D146: najprej navedki SS-1).
    Pogoja, ki primere loči, dokazi ne dajo; temeljitejše zato ne priporočaj samo zato, ker je v mejah B14.
-4. Če j odloči drugače od napovedi, posodobi skill (§e). CLAUDE.md, `docs/` in objave »Novo stalno pravilo j« na #539
-   imajo prednost, kadar so novejši (B1a je prišlo na #539 po prvi različici tega skilla).
+4. Če j odloči drugače od napovedi, posodobi skill (§e). Register odločitev (`docs/wiki/Navodila.md`, ADR) ima prednost
+   pred tem skillom, kadar je novejši. #539 je samo dnevnik: pravilo, najdeno tam, najprej vpiši v register.
 
 ## b) Stalna pravila j
 
-Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CLAUDE.md, je tu samo napotilo.
+Izrecna pravila z dokazi; velja novejše, prejšnja različica je v oklepaju. Glavni vir je register ADR (`docs/wiki/odlocitve/`), kratek seznam veljavnega `docs/wiki/Navodila.md`; ob razliki velja register.
 
 **Odločanje in kartice**
 - B1 Odločitve so j-jeve (glej §a.1) (25. 11. D117; 26. 11. D154; 23. 11. D089). Prej (10. 11., D047) je smela nit navaden PR po 1 pregledu in zelenem CI združiti sama; ne velja več.
@@ -53,8 +53,9 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
   - brez kartice sme nit narediti in združiti spremembo, ki samo pospeši ali poceni (testi, CI, zagon, nalaganje, odziv strežnika, manj računanja ali prenosa, manjši svežnji, manj žetonov agentov, ne v pozivu inštruktorja in ne stroški AI učencev);
   - ostanejo pregledi po `docs/pregled.md`, popolnoma zelen CI, meritev prej in potem, ohranjena ali boljša pokritost testov (j); meritev v opisu PR in lastništvo datotek (B34) sta predloga niti;
   - kartica ostane, ko uporabnik kaj vidi ali doživi drugače (besedilo, postavitev, vrstni red, rezultat, sodba), pri mejah, cenah, stroških AI učencev, modelu, pozivu ali tem, kar gre modelu, pri osebnih podatkih, računih, varnosti otrok in ob dvomu;
-  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator ostane kartica j (CLAUDE.md), dokler j ne odloči drugače.
-- B2 Odločitev pošlji takoj, ko obstaja: združitve vedno na kartici (izjema B1a), ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
+  - kalkulator in preverjanje odgovorov (`server/practice/check.js`, `server/live-check.js`, `server/sodba-koraka.js`, `server/lesson-math.js`, skener): »nespremenjeno vedenje« pomeni enake izide na referenčnih naborih, zapis za zapisom (predlog niti). Za kalkulator je do 30. 12. 2026 ostala kartica j; od takrat preverjen popravek kalkulatorja sledi B1b (razlaga koordinatorja), nova funkcija ostane na kartici.
+- B1b Manj kartic (30. 12. 2026, D215): preverjen popravek kode (neodvisen pregled po `docs/pregled.md`, najdbe popravljene, CI popolnoma zelen, regresijski test) nit združi sama. Kartica ostane za videz, vsebino, cene, plačila in vse, kar gre k ljudem ali javno (j); po razlagi koordinatorja tudi za nove funkcije, poziv inštruktorja, osebne podatke, račune in varnost. Izjema pri vsebini: lekcije fizike UL FMF (30. 12., ADR-000155). (Prej: vsaka združitev na kartici razen B1a, 25. 11. D117.)
+- B2 Odločitev pošlji takoj, ko obstaja: združitve na kartici, razen B1a in B1b, ostalo na kartici ali kot oštevilčen seznam; nikoli kot vprašanje sredi besedila in ne odloženo »na poznejšo kartico« (1. 12., trikrat v treh nitih, D179).
 - B3 Kartica: namen, obseg, tveganje, možnosti, priporočilo; ena tema na vprašanje; največ 4 vprašanja; priporočeno prvo (25. 11. D117; 10. 11. D047).
 - B4 Vsak PR, ki ga odpreš, takoj spremljaj (CI, komentarji) in sproti popravljaj, brez vprašanja (1. 12. »vedno«, D178).
 - B5 Ko čakaš na j, končaj potezo; stanja ne preverjaj v zanki (D118).
@@ -64,17 +65,16 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 - B7 Lean (`docs/lean.md`): navaden PR 2 pregleda in varovala v CI; 4 pregledi za lean.yml, toolchain, pot do prikaza dokazov Lean (do 21. 12. »Formalno dokazano«), PV-15, PV-16 in vsa varovala (lean-lekcije.mjs/.yml, lean-aksiomi.mjs) (26. 11. D129, D136; prej 25. 11. vsi 4, D119).
 - B8 Vsak popravek ima regresijski test. Zelen CI ni dokaz matematične ali pedagoške pravilnosti (1. 12. D171; 26. 11. D154).
 - B9 CI ob vsakem PR, nov push prekliče star zagon, veja mora biti pred združitvijo usklajena z main (6. 11. D029; 24. 11. D090; 1. 12. D185, D189).
-- B10 Objava do 10. 12. takoj po zelenih testih, od 10. 12. samo 3–5 h ponoči; [nujno] in ročni zagon takoj; hitra vrnitev VRNI_NA (26. 11. D160; prej 24. 11. »Takoj, vedno« D094, 19. 11. noč D074). Po združitvi sporoči preverjen čas objave, ne ugibaj (D047).
+- B10 Objava do 10. 12. takoj po zelenih testih, od 10. 12. samo 3–5 h ponoči za vse niti (29. 12. D219: »Nocna objava velja za vse«; izjema za koordinatorja B z dne 10. 12. ne velja več); [nujno] in ročni zagon takoj; hitra vrnitev VRNI_NA (26. 11. D160; prej 24. 11. »Takoj, vedno« D094, 19. 11. noč D074). Po združitvi sporoči preverjen čas objave, ne ugibaj (D047).
 - B11 Potrjen načrt ni potrjena koda; odobrena izvedba ni odobrena združitev (D103, D113).
 - B12 PR z novim modulom pove, kaj nadomesti ali zakaj nič ne more iti (19. 11. D073).
 
 **Denar in stroški AI**
-- B13 Marža ≥ 75 % (AI največ 25 % plačila brez DDV); cene samo na kartici; brez mikrotransakcij (D030, D021, D077, D022).
+- B13 Marža, pravili A in B (27. 11. in 2. 12. 2026, D222): A = najslabša bruto marža enote vsakega paketa vsaj 69,4 % (koda in test), B = čisti dobiček vsaj 20 % prihodkov pri ≥ 500 plačnikih (finančna analiza, ne koda); podrobno `docs/marza-in-sp.md` §0. Prej ≥ 75 % (D030, D021, D077); 75 % ostaja le osnova, iz katere se računajo meje AI. Cene samo na kartici; brez mikrotransakcij (D022).
 - B14 Brez j se ne porabi noben denar. Plačane meritve skupaj največ 60 $ na mesec; vsaka ima trdo mejo (max_usd); poročilo navede klice in ceno (10. 11. D047; 26. 11. D156).
-- B15c Modeli (22. 12., »Opus za 3d in vsebine in preglede, sonnet za routine coding etc«): Opus 5.6 za 3D, vsebino in preglede; Sonnet 5.6 za običajno programiranje in podobno rutinsko delo. Matematike in težjih pregledov j tu ni omenil: ostanejo pri Opusu (D206). Velja za niti, po branju niti tudi za njihove pomočnike. Lekcije ostanejo Opus ali Fable (B21).
-- B15b Pomočniki (21. 12., »Odpravi limit na stevilo subagentov«): omejitve števila pomočnikov na nit ni; velja le omejitev platforme. Prepoved delovnih tokov z mnogo agenti (B15a) ostane, ker je j ni omenil.
-- B15a Pro načrt (7. 12. D206; omejitev števila pomočnikov odpravljena z B15b, delitev modelov z B15c): brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo; pregledi samo v obsegu `docs/pregled.md`; testi samo za prizadete datoteke; manj sporočil j. Model niti izbere j (B15).
-- B15 (do 7. 12.; omejitev števila zdaj glej B15b) Takrat: zunaj lekcij največ 2 agenta na nit (ne velja več, B15b); effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (3. 11. D020; 10. 11. D042, omejeno 11. 11. D051). Model niti izbere j (D169, D199).
+- B15d Pomočniki (29. 12., »Najvec 2 subagenta na nit«, D216): največ 2 naenkrat na nit, tudi pri lekcijah. Prej: 2 zunaj lekcij (3. 11., B15), 1 (7. 12., B15a), brez omejitve (21. 12., B15b).
+- B15c Modeli (22. 12., »Opus za 3d in vsebine in preglede, sonnet za routine coding etc«; »Naj vse niti po defaultu uporabljajo sonnet 5.6 in opus 5.6 za 3d lekcije itd...«): privzeto Sonnet 5.6; Opus 5.6 za 3D, vsebino in preglede. Matematike j tu ni omenil: ostane pri Opusu (D206). Lekcije ostanejo Opus ali Fable (B21).
+- B15 Brez delovnih tokov z mnogo agenti, razen na j-jevo prošnjo; pregledi samo v obsegu `docs/pregled.md`; testi samo za prizadete datoteke; manj sporočil j (7. 12. D206). Effort max in Fable (zunaj `docs/token-rules.md`) samo na j-jevo prošnjo; ponastavitev limita Fable sproži samo j (D020, D042, D051). Model niti izbere j (D169, D199).
 
 **Poziv inštruktorja**
 - B16 Sprememba poziva: 2 pregleda + j in meritev s tremi zagoni zlatega nabora pred in tremi po, ~12 $ (1. 12. D198, `docs/zlati-nabor.md`; prej en zagon in »primerjavo vidi, preden gre v produkcijo«, 21. 11. D086).
@@ -99,17 +99,16 @@ Izrecna pravila; velja novejše, prejšnja različica je v oklepaju. Kar je v CL
 
 **Prednostni red in zamrznitev**
 - B29 Kakovost, zanesljivost, povezanost in vrednost obstoječega pred novimi funkcijami. Uspeh so pravilnost, zadovoljstvo, zadržanje in dokazan napredek, ne commiti ali čas v aplikaciji (26. 11. D132, D134; 1. 12. D171).
-- B30 Zamrznjeno (1. 12. D181): mednarodni izpiti, 26 zamrznjenih jezikov, mobilna aplikacija Expo, 3D/atlas/mikroskop/laboratorij, igre. Samo popravki napak, nič se ne briše; odpre jih le nova j-jeva odločitev (prej: 25. 11. je j odmrznil vse zadržano delo, D099; 26. 11. ustavljene nove funkcije, D132). Izjema: Lean je odmrznjen 7. 12. (D207: »lean odmrzni«).
+- B30 Zamrznjeno (1. 12. D181): mednarodni izpiti, 26 zamrznjenih jezikov, mobilna aplikacija Expo, igre. Samo popravki napak, nič se ne briše; odpre jih le nova j-jeva odločitev (prej: 25. 11. je j odmrznil vse zadržano delo, D099; 26. 11. ustavljene nove funkcije, D132). Odmrznjeno: Lean 7. 12. (D207: »lean odmrzni«), 3D svet z atlasom in mikroskopom 22. 12. (D217: »Odmrzni 3d svet«), laboratorij 22. in 24. 12. (D218).
 - B31 Prednost področij (1. 12. D171): inštruktor, matematična pravilnost, kalkulator, Vadnica, matura, UX na telefonu, računalniku in iPadu, povezanost, zanesljivost in stroški.
 - B32 UX: nič se ne pomika vstran, brez malih drsnikov (D024); klik odpre takoj (D058); kar zna splet, zna aplikacija (D018); obstoječi vmesnik izboljšaj, novega ne dodajaj (D133). Prevodi samo v 6 živih jezikih (CLAUDE.md, D092).
 
 **Organizacija**
-- B33 Koordinacijska nit na profil (25. 11. D114: »kjer bom sprejemal in dobival vse odlocitve glede tega profila«; D116). Od 1. 12. v tej obliki v praksi ne velja več (sklep; j ga z besedami ni preklical): j je ustanovil lastniške niti (D170, D174), odloča na njihovih karticah in v njihovem besedilu (D181, D182, D186, D189, D191, D194, D202), kartico je zahteval v treh nitih (D179), koordinator pa je zapisal »Odločitev dobiš v teh dveh nitih; jaz v to ne posegam« (D183). Torej: o delu lastniške niti vpraša ta nit na svoji kartici; koordinator odloča o svojem delu in daje pregled (c8). j-jevo besedilo, ki stvar imenuje, velja v kateri koli niti (D183: »zdruzi #1243« v koordinatorju).
-- B34 Eno področje, en lastnik: kalkulator (CLAUDE.md; lastnik 24. 11. B → 26. 11. A → 1. 12. seja »Kalkulator (profil B)«: D091, D163, D174) in UI/UX (nit »UI in UX izboljšave«, 1. 12. D170); matematično jedro (`lean/`): koordinator B pregled zvestobe in povezava z aplikacijo, profil A Lean (8. 12. D210). Drugi pošljejo najdbo lastniku; za kalkulator v register AUDIT.
+- B33 O delu lastniške niti vpraša ta nit na svoji kartici; koordinator odloča o svojem delu in daje pregled (c8; sklep iz D170, D174, D179–D183; prej ena koordinacijska nit na profil, 25. 11. D114). j-jevo besedilo, ki stvar imenuje, velja v kateri koli niti (D183).
+- B34 Eno področje, en lastnik: kalkulator, UI/UX in drugi po `docs/koordinacija.md` §3 (D091, D163, D170, D174); matematično jedro (`lean/`): koordinator B pregled zvestobe in povezava z aplikacijo, profil A Lean (8. 12. D210). Drugi pošljejo najdbo lastniku; za kalkulator v register AUDIT.
 - B35 Kodo piše en agent zaporedno, ena veja naenkrat; vzporedno samo pregledovalci (25. 11. D118). Razen kadar j izrecno naroči več piscev (26. 11. D148: »Naj stirje agenti vpisujejo na vejo« → štirje pisci, vsak na svojih datotekah, v svojem worktreeju in na svoji podveji, nato ena združitev).
-- B36 Na #539 samo vsebina, ki jo je j potrdil, z nogo »Generated by Claude Code«; pred novo nalogo preberi zadnje komentarje; v datoteke drugega profila ne posegaj brez komentarja tam (D118, D034).
-- B37a ChatGPT je od 8. 12. recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod po `docs/pregled.md` (D211).
-- B37 (od 8. 12. glej B37a) Revizija ChatGPT: vhod so samo komentarji z j-jevega računa, ki se začnejo z [ChatGPT]; varnostne P0/P1 se v PR ne opisujejo; register usklajen z GitHubom (D089, D155).
+- B36 Na #539 samo vsebina, ki jo je j potrdil, z nogo »Generated by Claude Code«; stanje je v živem delu, #539 je samo dnevnik; v datoteke druge niti ne posegaj brez najave v živem delu (D118, D034; koordinacija §3).
+- B37 ChatGPT je od 8. 12. recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot prehod po `docs/pregled.md` (D211). Vhod so samo komentarji z j-jevega računa, ki se začnejo z [ChatGPT]; varnostne P0/P1 se v PR ne opisujejo; register usklajen z GitHubom (D089, D155).
 - B38 Nad ~200k žetonov konteksta nit napiše predajo (D019).
 
 **Poročanje**
@@ -222,10 +221,10 @@ Iz kartic, ki jih je j odgovoril brez dodatnih vprašanj (npr. D121, D128, D145,
 ## e) Preverjanje in posodabljanje
 
 - Pred kartico si zapiši napoved (katero možnost bo j izbral). Po odgovoru primerjaj.
-- Ko j odloči drugače ali postavi novo pravilo: v `dokazi.md` dodaj zapis (naslednja številka D…, datum, situacija, dobesedno j, vir) in tu popravi vzorec ali dodaj izjemo z datumom. Spremenjeno stalno pravilo: novo zgoraj, staro v oklepaju z datumom in D-številko.
+- Ko j odloči drugače ali postavi novo pravilo: zapiši ADR (`node scripts/spomin.mjs odlocitev`), v `dokazi.md` dodaj zapis (naslednja številka D…, datum, situacija, dobesedno j, vir) in tu popravi vzorec ali dodaj izjemo z datumom. Spremenjeno stalno pravilo: novo zgoraj, staro v oklepaju z datumom in D-številko.
 - Dokazov ne briši. Vzorec, ki mu nasprotuje novejši dokaz, dobi pogoj, ki primera loči, ali gre ven.
 - V SKILL.md gre samo izrecno pravilo j ali vzorec z vsaj dvema neodvisnima primeroma (šteje odločitve, ne kartic); enkratno ostane v `dokazi.md`.
 - Brez osebnih ali čustvenih opisov j in brez e-naslova; samo delovno vedenje.
-- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici.
-- Odprto (j še ni odločil): D078 (marža 75 % v slabšem scenariju), D023 (tveganje garancije pred vklopom plačil).
+- Sprememba gre v isti PR kot delo, ki jo je sprožilo, ali v nov PR; pregled po `docs/pregled.md`, združitev na j-jevi kartici (to je pravilo, ne popravek kode).
+- Odprto (j še ni odločil): D023 (tveganje garancije pred vklopom plačil).
 - Iz rabe (sklep): začetek vsakega sporočila z »Ti ni treba narediti ničesar« ali »Tvoja naloga« in paketi odločitev ob 8, 13 in 20 h (D045, D047, 10. 11.). V nitih od 25. 11. jih ni in j jih ni zahteval; namen ohranja prva vrstica iz c11, paketi pa so v nasprotju z B2.

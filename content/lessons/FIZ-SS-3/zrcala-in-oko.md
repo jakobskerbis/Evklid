@@ -163,7 +163,7 @@ napis: -1,33; 0 | S | pod | rdeča
 črta: -1,33; 0,5 -> 0; 0,5 | oranžna črtkano
 :::
 
-Razpršilna leča se obnaša kot izbočeno zrcalo: slika je vedno navidezna, pokončna in pomanjšana, saj iz enačbe leče z $f < 0$ izide $b < 0$ za vsak $a$. Na risbi je $a = 4$ in $f = -2$, zato $b = -1{,}33$ in $S/P = 1/3$.
+Razpršilna leča se obnaša kot izbočeno zrcalo: slika je vedno navidezna, pokončna in pomanjšana, saj iz enačbe leče z $f < 0$ izide $b < 0$ za vsak $a$. Na risbi je $a = 4$ in $f = -2$, zato $b \approx -1{,}33$ in $S/P = 1/3$.
 
 V simulaciji spodaj »Razpršilna in zbiralna leča« preklopi na razpršilno lečo in premikaj predmet. Slika ostane med lečo in goriščem in se nikoli ne obrne.
 
@@ -181,7 +181,7 @@ Enota je **dioptrija**, $1\,\mathrm{dpt} = 1\,\mathrm{m^{-1}}$. Zbiralna leča i
 
 Računsko (posebno znanje, pola 2): pri oddaljenem predmetu je $1/a \approx 0$, zato ima oko $b = f = 0{,}017\,\mathrm{m}$ in lomnost okoli $59\,\mathrm{dpt}$. Za predmet na $25\,\mathrm{cm}$ potrebuje
 
-$$\frac{1}{f} = \frac{1}{0{,}25\,\mathrm{m}} + \frac{1}{0{,}017\,\mathrm{m}} = 63\,\mathrm{m^{-1}}$$
+$$\frac{1}{f} = \frac{1}{0{,}25\,\mathrm{m}} + \frac{1}{0{,}017\,\mathrm{m}} \approx 63\,\mathrm{m^{-1}}$$
 
 torej $63\,\mathrm{dpt}$. Akomodacija doda okoli $4\,\mathrm{dpt}$.
 
@@ -231,10 +231,10 @@ $f = \frac{r}{2}$, $\frac{1}{f} = \frac{1}{a} + \frac{1}{b}$, $S = P \cdot \frac
 **Rešitev:**
 
 1. Goriščna razdalja je polovica polmera: $f = 1{,}20\,\mathrm{m}/2 = 0{,}60\,\mathrm{m}$.
-2. Luna je zelo daleč: $1/a = 2{,}6 \cdot 10^{-9}\,\mathrm{m^{-1}}$ je zanemarljivo proti $1/f = 1{,}67\,\mathrm{m^{-1}}$. Zato je $b = f = 0{,}60\,\mathrm{m}$: slika nastane v gorišču.
+2. Luna je zelo daleč: $1/a \approx 2{,}6 \cdot 10^{-9}\,\mathrm{m^{-1}}$ je zanemarljivo proti $1/f \approx 1{,}67\,\mathrm{m^{-1}}$. Zato je $b \approx f = 0{,}60\,\mathrm{m}$: slika nastane v gorišču.
 3. Premer slike iz povečave; $P$ in $a$ sta oba v kilometrih, zato se enoti pokrajšata:
 $$S = \frac{3474 \cdot 0{,}60}{3{,}844 \cdot 10^{5}}\,\mathrm{m}$$
-$$S = 5{,}4 \cdot 10^{-3}\,\mathrm{m}$$
+$$S \approx 5{,}4 \cdot 10^{-3}\,\mathrm{m}$$
 4. Odgovor: realna, obrnjena slika Lune nastane $0{,}60\,\mathrm{m}$ pred zrcalom in ima premer okoli $5{,}4\,\mathrm{mm}$.
 
 ### Primer 2: srna v prometnem zrcalu (posebno znanje, pola 2)
@@ -253,7 +253,7 @@ $f = -\frac{r}{2}$ (izbočeno zrcalo), $\frac{1}{b} = \frac{1}{f} - \frac{1}{a}$
 1. Zrcalo je izbočeno, zato je goriščna razdalja negativna: $f = -2{,}0\,\mathrm{m}/2 = -1{,}0\,\mathrm{m}$.
 2. Iz enačbe zrcala:
 $$\frac{1}{b} = -\frac{1}{1{,}0\,\mathrm{m}} - \frac{1}{9{,}0\,\mathrm{m}}$$
-3. $1/b = -1{,}11\,\mathrm{m^{-1}}$, zato $b = -0{,}90\,\mathrm{m}$. Negativni $b$ pomeni navidezno sliko za zrcalom.
+3. $1/b \approx -1{,}11\,\mathrm{m^{-1}}$, zato $b = -0{,}90\,\mathrm{m}$. Negativni $b$ pomeni navidezno sliko za zrcalom.
 4. Višina slike:
 $$S = \frac{0{,}90 \cdot 0{,}90}{9{,}0}\,\mathrm{m} = 0{,}090\,\mathrm{m}$$
 5. Odgovor: slika srne je navidezna in pokončna, $0{,}90\,\mathrm{m}$ za zrcalom, visoka $9{,}0\,\mathrm{cm}$, torej desetkrat manjša od srne.
@@ -280,7 +280,7 @@ Kolikšna je lomnost očal? Je to zbiralna ali razpršilna leča?
 ---
 $$\frac{1}{f} = (4{,}0 - 1{,}0)\,\mathrm{m^{-1}} = 3{,}0\,\mathrm{m^{-1}}$$
 
-Torej $D = +3{,}0\,\mathrm{dpt}$ in $f = 0{,}33\,\mathrm{m}$. Lomnost je pozitivna: to je zbiralna leča, kot jo potrebuje daljnovidno oko. Zemljevid je bližje od gorišča, zato leča deluje kot lupa.
+Torej $D = +3{,}0\,\mathrm{dpt}$ in $f \approx 0{,}33\,\mathrm{m}$. Lomnost je pozitivna: to je zbiralna leča, kot jo potrebuje daljnovidno oko. Zemljevid je bližje od gorišča, zato leča deluje kot lupa.
 :::
 
 ## Pogoste napake

@@ -546,7 +546,8 @@ export function racun({ enota = "", tol = 0.05, abs = 0, dec = 2, onOdkrij } = {
       // izbrisane meritve: rešitev ni več odkrita (nove meritve istega poskusa spet računaš sam)
       for (const k of [...odkrito]) if (!list.some((c) => c.key === k)) odkrito.delete(k);
       cilji = list.filter((c) => Number.isFinite(c.vrednost));
-      if (cilj() && cilj().vrednost !== prejV && !odkrito.has(izbran)) odziv.hidden = true; // nova meritev: star odziv ne velja
+      // nova meritev: star odziv ne velja, tudi »Pravilno« in rešitev ne (nova vrednost je v izračunu zgoraj)
+      if (cilj() && cilj().vrednost !== prejV) odziv.hidden = true;
       el.hidden = !cilji.length;
       if (!cilji.length) return (vnos.value = ""), (odziv.hidden = true);
       if (!cilji.some((c) => c.key === izbran)) (izbran = cilji.at(-1).key), (vnos.value = "");

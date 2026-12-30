@@ -59,3 +59,12 @@ test("kosi: dolgo besedilo po stavkih, največ 200 znakov (glas sredi dolgega be
   assert.deepEqual(kosi("  "), []);
   assert.equal(PISAVA.max % PISAVA.korak, PISAVA.min % PISAVA.korak, "A+ do največje velikosti v enakih korakih");
 });
+
+test("zaGlas: večmesten nadpisan eksponent je en eksponent (AUDIT-290)", () => {
+  assert.equal(zaGlas("2²³"), "2 na 23");
+  assert.equal(zaGlas("10⁻²³"), "10 na minus 23");
+  assert.equal(zaGlas("2·10⁻³"), "2 krat 10 na minus 3");
+  assert.equal(zaGlas("2²⁴"), "2 na 24");
+  assert.equal(zaGlas("x²+1"), "x na kvadrat plus 1");
+  assert.equal(zaGlas("x³"), "x na kub");
+});

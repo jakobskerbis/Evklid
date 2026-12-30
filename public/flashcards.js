@@ -221,10 +221,13 @@ async function grade(ok) {
   const s = session;
   const id = s.queue.shift();
   s.seen = false;
+  let stale = false;
   if (!s.practice) {
     s.busy = true; // do odgovora strežnika se kartica ne obrne (sicer bi ocena šla naslednji, neodkriti kartici)
     try {
-      const r = await D.api(`/api/students/${sid()}/flashcards/${id}/review`, { method: "POST", body: { ok, path: D.getPath?.() || undefined } });
+      const r = await D.api(`/api/students/${sid()}/flashcards/${id}/review`, { method: "POST", body: { ok, reviews: cards.get(id)?.reviews, path: D.getPath?.() || undefined } });
+      stale = !!r.card.stale; // medtem že ocenjena na drugi napravi ali v drugem zavihku: razpored ostane (AUDIT-321)
+      if (stale) D.toast(t("cards.alreadyGraded"));
       cards.set(id, r.card);
       D.onDue?.(r.due);
     } catch (err) {
@@ -234,7 +237,7 @@ async function grade(ok) {
   }
   if (session !== s) return; // učenec je medtem zapustil vajo (ali začel novo)
   // Pozabljena kartica pride v isti vaji še enkrat na konec (le enkrat).
-  if (!ok && !session.again.has(id)) {
+  if (!ok && !stale && !session.again.has(id)) {
     session.again.add(id);
     session.queue.push(id);
     session.total++;

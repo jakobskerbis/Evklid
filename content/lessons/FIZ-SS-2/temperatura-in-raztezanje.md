@@ -232,7 +232,7 @@ Koeficienta nista povsem stalna: z naraščanjem temperature se malo spreminjata
 - Le pokrovček za hip ohladiš z ledeno kocko, ker se njegova odprtina pri ohlajanju razširi.
 ~ Odprtina se obnaša, kot da bi bila iz iste kovine: pri ohlajanju se skrči, pri segrevanju poveča.
 + Pokrovček za kratek čas držiš pod toplo vodo.
-> Kovina ima večji $\alpha$ kot steklo. Pokrovček se segreje prvi in razširi bolj, njegova odprtina se poveča, zato se ohlapneje prilega grlu.
+> Jeklo in aluminij imata večji $\alpha$ kot steklo. Pokrovček se segreje prvi in razširi bolj, njegova odprtina se poveča, zato se ohlapneje prilega grlu.
 
 ? Jeklene tirnice ($\alpha = 12 \cdot 10^{-6}\,\mathrm{K^{-1}}$) so pri $0\,^\circ\mathrm{C}$ dolge $25\,\mathrm{m}$. Kolikšna mora biti reža med dvema tirnicama, da se pri $40\,^\circ\mathrm{C}$ ravno stakneta? Rezultat vpiši v milimetrih.
 = 12 mm | 0,1

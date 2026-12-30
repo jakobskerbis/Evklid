@@ -80,7 +80,7 @@ Masa štirih vodikovih atomov je $4{,}031\,30\,\mathrm{u}$, helijevega atoma pa 
 |---|---|---|
 | a.e. | $1{,}50\cdot10^{11}$ | razdalja Zemlja–Sonce |
 | svetlobno leto | $9{,}46\cdot10^{15}$ | pot svetlobe v enem letu |
-| parsek (pc) | $3{,}09\cdot10^{16}$ | $3{,}26$ svetlobnega leta |
+| parsek (pc) | $3{,}09\cdot10^{16}$ | približno $3{,}26$ svetlobnega leta |
 
 Razdaljo do bližnjih zvezd izmerimo s **paralakso**. Iztegni palec in ga glej izmenično z levim in desnim očesom: palec poskakuje glede na ozadje.
 
@@ -122,8 +122,8 @@ $j_0 = \dfrac{L}{4\pi d^2}$, zato $L = 4\pi d^2 j_0$
 
 **Rešitev:**
 
-1. Vsa moč Sonca gre skozi namišljeno kroglo s polmerom $d$. Njena površina je $4\pi d^2 = 4\pi \cdot (1{,}50\cdot10^{11})^2 = 2{,}827\cdot10^{23}\,\mathrm{m^2}$.
-2. Vsak kvadratni meter te krogle prejme $j_0$: $L = 2{,}827\cdot10^{23} \cdot 1360 = 3{,}845\cdot10^{26}\,\mathrm{W}$.
+1. Vsa moč Sonca gre skozi namišljeno kroglo s polmerom $d$. Njena površina je $4\pi d^2 = 4\pi \cdot (1{,}50\cdot10^{11})^2 \approx 2{,}827\cdot10^{23}\,\mathrm{m^2}$.
+2. Vsak kvadratni meter te krogle prejme $j_0$: $L = 2{,}827\cdot10^{23} \cdot 1360 \approx 3{,}845\cdot10^{26}\,\mathrm{W}$.
 3. Odgovor: izsev Sonca je približno $3{,}85\cdot10^{26}\,\mathrm{W}$.
 
 ### Primer 3: kako vemo, kako vroče je Sonce
@@ -139,11 +139,11 @@ $j = \dfrac{L}{4\pi R^2}$, nato iz $j = \sigma T^4$ sledi $T = \sqrt[4]{\dfrac{j
 
 **Rešitev:**
 
-1. Površina Sonca: $4\pi R^2 = 4\pi \cdot (6{,}96\cdot10^{8})^2 = 6{,}087\cdot10^{18}\,\mathrm{m^2}$.
-2. Moč na kvadratni meter površja: $j = \dfrac{3{,}85\cdot10^{26}}{6{,}087\cdot10^{18}} = 6{,}325\cdot10^{7}\,\mathrm{W/m^2}$.
-3. Delimo s $\sigma$: $\dfrac{j}{\sigma} = \dfrac{6{,}325\cdot10^{7}}{5{,}67\cdot10^{-8}} = 1{,}116\cdot10^{15}\,\mathrm{K^4}$.
+1. Površina Sonca: $4\pi R^2 = 4\pi \cdot (6{,}96\cdot10^{8})^2 \approx 6{,}087\cdot10^{18}\,\mathrm{m^2}$.
+2. Moč na kvadratni meter površja: $j = \dfrac{3{,}85\cdot10^{26}}{6{,}087\cdot10^{18}} \approx 6{,}325\cdot10^{7}\,\mathrm{W/m^2}$.
+3. Delimo s $\sigma$: $\dfrac{j}{\sigma} = \dfrac{6{,}325\cdot10^{7}}{5{,}67\cdot10^{-8}} \approx 1{,}116\cdot10^{15}\,\mathrm{K^4}$.
 4. Četrti koren (dvakrat zapored kvadratni koren): $T = \sqrt[4]{1{,}116\cdot10^{15}} \approx 5780\,\mathrm{K}$.
-5. Preizkus z Wienovim zakonom: $\lambda_{\max} = \dfrac{2{,}90\cdot10^{-3}}{5780} = 5{,}02\cdot10^{-7}\,\mathrm{m}$, to je $502\,\mathrm{nm}$, sredina vidnega spektra.
+5. Preizkus z Wienovim zakonom: $\lambda_{\max} = \dfrac{2{,}90\cdot10^{-3}}{5780} \approx 5{,}02\cdot10^{-7}\,\mathrm{m}$, to je $502\,\mathrm{nm}$, sredina vidnega spektra.
 6. Odgovor: površje Sonca ima okoli $5780\,\mathrm{K}$; sevanje je najmočnejše pri $502\,\mathrm{nm}$, kar se ujema z njegovo rumeno belo svetlobo.
 
 ### Primer 4 – zdaj ti: koliko mase izgubi Sonce
@@ -185,16 +185,16 @@ $\Delta m \approx 4{,}28\cdot10^{9}\,\mathrm{kg}$, več kot štiri milijone ton 
 - HR-diagram: izsev proti temperaturi; glavna veja, rdeče orjakinje, bele pritlikavke.
 - Po velikosti: zvezda, **zvezdna kopica** (razsuta ali kroglasta), **galaksija**, **jata galaksij**.
 - Zvezde greje fuzija: $4\,{}^{1}\mathrm{H} \rightarrow {}^{4}\mathrm{He}$, sprosti se $0{,}71\,\%$ mase, $26{,}7\,\mathrm{MeV}$ na helijevo jedro; Sonce izgubi $4{,}3\cdot10^{9}\,\mathrm{kg}$ mase na sekundo.
-- Razdalje: $1\,\mathrm{a.e.} = 1{,}50\cdot10^{11}\,\mathrm{m}$, $1$ svetlobno leto $= 9{,}46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} = 3{,}26$ svetlobnega leta; paralaksa $d = 1/p$.
+- Razdalje: $1\,\mathrm{a.e.} \approx 1{,}50\cdot10^{11}\,\mathrm{m}$, $1$ svetlobno leto $\approx 9{,}46\cdot10^{15}\,\mathrm{m}$, $1\,\mathrm{pc} \approx 3{,}26$ svetlobnega leta; paralaksa $d = 1/p$.
 
 ## Drugače: Korak za korakom s številkami
 
 Kako astronomi iz treh meritev ugotovijo, kako velika je zvezda, ki je nihče ne more obiskati? Vzemimo Sirij.
 
-1. **Razdalja iz paralakse.** Izmerjena paralaksa je $p = 0{,}379''$. Torej $d = 1/0{,}379 = 2{,}64\,\mathrm{pc}$, to je $2{,}64 \cdot 3{,}09\cdot10^{16} = 8{,}16\cdot10^{16}\,\mathrm{m}$ ali $8{,}6$ svetlobnega leta.
-2. **Izsev iz svetlosti.** Na Zemlji izmerimo od Sirija $j = 1{,}15\cdot10^{-7}\,\mathrm{W/m^2}$. Izsev je $L = 4\pi d^2 j = 8{,}37\cdot10^{34}\,\mathrm{m^2} \cdot 1{,}15\cdot10^{-7}\,\mathrm{W/m^2} \approx 9{,}6\cdot10^{27}\,\mathrm{W}$, okoli $25$-krat več kot Sonce.
+1. **Razdalja iz paralakse.** Izmerjena paralaksa je $p = 0{,}379''$. Torej $d = 1/0{,}379 \approx 2{,}64\,\mathrm{pc}$, to je $2{,}64 \cdot 3{,}09\cdot10^{16} \approx 8{,}16\cdot10^{16}\,\mathrm{m}$ ali približno $8{,}6$ svetlobnega leta.
+2. **Izsev iz svetlosti.** Na Zemlji izmerimo od Sirija $j = 1{,}15\cdot10^{-7}\,\mathrm{W/m^2}$. Izsev je $L = 4\pi d^2 j \approx 8{,}37\cdot10^{34}\,\mathrm{m^2} \cdot 1{,}15\cdot10^{-7}\,\mathrm{W/m^2} \approx 9{,}6\cdot10^{27}\,\mathrm{W}$, okoli $25$-krat več kot Sonce.
 3. **Temperatura iz barve.** Sirij seva najmočneje pri $293\,\mathrm{nm}$, zato $T = \dfrac{2{,}90\cdot10^{-3}}{2{,}93\cdot10^{-7}} \approx 9900\,\mathrm{K}$.
-4. **Moč kvadratnega metra.** $\sigma T^4 = 5{,}67\cdot10^{-8} \cdot 9900^4 = 5{,}45\cdot10^{8}\,\mathrm{W/m^2}$.
+4. **Moč kvadratnega metra.** $\sigma T^4 = 5{,}67\cdot10^{-8} \cdot 9900^4 \approx 5{,}45\cdot10^{8}\,\mathrm{W/m^2}$.
 5. **Površina in polmer.** Površina je $\dfrac{L}{\sigma T^4} = \dfrac{9{,}6\cdot10^{27}}{5{,}45\cdot10^{8}} \approx 1{,}76\cdot10^{19}\,\mathrm{m^2}$. Iz $4\pi R^2$ sledi $R \approx 1{,}18\cdot10^{9}\,\mathrm{m}$, kar je $1{,}7$ polmera Sonca.
 
 Vse to iz svetlobe, ki je do nas potovala osem let in pol.

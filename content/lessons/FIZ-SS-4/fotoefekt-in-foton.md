@@ -105,9 +105,9 @@ $W_f = \dfrac{hc}{\lambda}$
 **Rešitev:**
 
 1. Valovno dolžino pretvorimo v metre, da se enote ujemajo: $254\,\mathrm{nm} = 2{,}54\cdot10^{-7}\,\mathrm{m}$.
-2. Zmnožek $hc = 6{,}63\cdot10^{-34} \cdot 3{,}00\cdot10^{8} = 1{,}99\cdot10^{-25}$, v enotah $\mathrm{J\,m}$.
-3. Delimo z valovno dolžino: $W_f = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{2{,}54\cdot10^{-7}\,\mathrm{m}} = 7{,}83\cdot10^{-19}\,\mathrm{J}$.
-4. V elektronvoltih, ker so ti priročnejši: $\dfrac{7{,}83\cdot10^{-19}\,\mathrm{J}}{1{,}60\cdot10^{-19}\,\mathrm{J/eV}} = 4{,}89\,\mathrm{eV}$.
+2. Zmnožek $hc = 6{,}63\cdot10^{-34} \cdot 3{,}00\cdot10^{8} \approx 1{,}99\cdot10^{-25}$, v enotah $\mathrm{J\,m}$.
+3. Delimo z valovno dolžino: $W_f = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{2{,}54\cdot10^{-7}\,\mathrm{m}} \approx 7{,}83\cdot10^{-19}\,\mathrm{J}$.
+4. V elektronvoltih, ker so ti priročnejši: $\dfrac{7{,}83\cdot10^{-19}\,\mathrm{J}}{1{,}60\cdot10^{-19}\,\mathrm{J/eV}} \approx 4{,}89\,\mathrm{eV}$.
 5. Odgovor: en foton ima energijo $7{,}83\cdot10^{-19}\,\mathrm{J}$ oziroma $4{,}89\,\mathrm{eV}$.
 
 ### Primer 2: fotoni iz mikrovalovke
@@ -124,9 +124,9 @@ $W_f = h\nu$, $\quad N = \dfrac{P\,t}{W_f}$
 **Rešitev:**
 
 1. Pretvorimo frekvenco: $2{,}45\,\mathrm{GHz} = 2{,}45\cdot10^{9}\,\mathrm{Hz}$.
-2. Energija fotona: $W_f = 6{,}63\cdot10^{-34} \cdot 2{,}45\cdot10^{9} = 1{,}62\cdot10^{-24}$, torej $1{,}62\cdot10^{-24}\,\mathrm{J}$.
-3. V elektronvoltih: $\dfrac{1{,}62\cdot10^{-24}}{1{,}60\cdot10^{-19}} = 1{,}01\cdot10^{-5}$, torej okoli $0{,}00001\,\mathrm{eV}$.
-4. V eni sekundi pečica izseva $800\,\mathrm{J}$ energije, zato je fotonov $N = \dfrac{800}{1{,}62\cdot10^{-24}} = 4{,}94\cdot10^{26}$.
+2. Energija fotona: $W_f = 6{,}63\cdot10^{-34} \cdot 2{,}45\cdot10^{9} \approx 1{,}62\cdot10^{-24}$, torej $1{,}62\cdot10^{-24}\,\mathrm{J}$.
+3. V elektronvoltih: $\dfrac{1{,}62\cdot10^{-24}}{1{,}60\cdot10^{-19}} \approx 1{,}01\cdot10^{-5}$, torej okoli $0{,}00001\,\mathrm{eV}$.
+4. V eni sekundi pečica izseva $800\,\mathrm{J}$ energije, zato je fotonov $N = \dfrac{800}{1{,}62\cdot10^{-24}} \approx 4{,}94\cdot10^{26}$.
 5. Primerjamo z izstopnim delom: $0{,}00001\,\mathrm{eV}$ je več kot $400\,000$-krat premalo. Ker vsak foton deluje sam, se energije ne seštejejo.
 6. Odgovor: foton ima $1{,}62\cdot10^{-24}\,\mathrm{J}$, pečica jih izseva okoli $4{,}9\cdot10^{26}$ v sekundi, a nobeden ne izbije elektrona iz stene.
 
@@ -144,14 +144,14 @@ Na meji je $W_f = A_i$, zato $\lambda_m = \dfrac{hc}{A_i}$; nad mejo $W_k = W_f 
 **Rešitev:**
 
 1. Izstopno delo v joulih: $A_i = 4{,}3 \cdot 1{,}60\cdot10^{-19} = 6{,}88\cdot10^{-19}$, torej $6{,}88\cdot10^{-19}\,\mathrm{J}$.
-2. Mejna valovna dolžina: $\lambda_m = \dfrac{1{,}99\cdot10^{-25}}{6{,}88\cdot10^{-19}} = 2{,}89\cdot10^{-7}$, torej $289\,\mathrm{nm}$.
+2. Mejna valovna dolžina: $\lambda_m = \dfrac{1{,}99\cdot10^{-25}}{6{,}88\cdot10^{-19}} \approx 2{,}89\cdot10^{-7}$, torej $289\,\mathrm{nm}$.
 3. Vsa vidna svetloba ($400$ do $700\,\mathrm{nm}$) ima daljšo valovno dolžino, zato na cinku fotoefekta ne povzroči. Potrebna je UV-svetloba.
 4. Zdaj ti: svetilka ima $254\,\mathrm{nm}$, kar je manj od $289\,\mathrm{nm}$, torej elektrone izbija. Izračunaj njihovo največjo kinetično energijo v eV in v J.
 
 :::premisli
 Kolikšna je $W_k$?
 ---
-$W_k = 4{,}89\,\mathrm{eV} - 4{,}3\,\mathrm{eV} = 0{,}59\,\mathrm{eV}$, kar je $0{,}59 \cdot 1{,}60\cdot10^{-19}\,\mathrm{J} = 9{,}4\cdot10^{-20}\,\mathrm{J}$. Odgovor: mejna valovna dolžina je $289\,\mathrm{nm}$, izbiti elektroni imajo največ $0{,}59\,\mathrm{eV}$ kinetične energije.
+$W_k = 4{,}89\,\mathrm{eV} - 4{,}3\,\mathrm{eV} = 0{,}59\,\mathrm{eV}$, kar je $0{,}59 \cdot 1{,}60\cdot10^{-19}\,\mathrm{J} \approx 9{,}4\cdot10^{-20}\,\mathrm{J}$. Odgovor: mejna valovna dolžina je $289\,\mathrm{nm}$, izbiti elektroni imajo največ $0{,}59\,\mathrm{eV}$ kinetične energije.
 :::
 
 ## Pogoste napake
@@ -208,7 +208,7 @@ Za hitro računanje v eV si zapomni $hc \approx 1240\,\mathrm{eV\,nm}$. Tako je 
 + $2{,}76\,\mathrm{eV}$
 - $4{,}42\cdot10^{-19}\,\mathrm{eV}$
 ~ To je energija v joulih, ne v eV. Deli še z $1{,}60\cdot10^{-19}\,\mathrm{J/eV}$.
-> $W_f = \dfrac{hc}{\lambda} = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{4{,}50\cdot10^{-7}\,\mathrm{m}} = 4{,}42\cdot10^{-19}\,\mathrm{J} = 2{,}76\,\mathrm{eV}$.
+> $W_f = \dfrac{hc}{\lambda} = \dfrac{1{,}99\cdot10^{-25}\,\mathrm{J\,m}}{4{,}50\cdot10^{-7}\,\mathrm{m}} \approx 4{,}42\cdot10^{-19}\,\mathrm{J} \approx 2{,}76\,\mathrm{eV}$.
 
 ? Ana je računala, kaj se zgodi, ko na natrij ($A_i = 2{,}28\,\mathrm{eV}$) posveti z dvakrat močnejšo UV-svetlobo $254\,\mathrm{nm}$. Korak 1: $W_f = 4{,}89\,\mathrm{eV}$. Korak 2: svetloba je dvakrat močnejša, zato $W_f = 9{,}78\,\mathrm{eV}$. Korak 3: $W_k = 9{,}78\,\mathrm{eV} - 2{,}28\,\mathrm{eV} = 7{,}50\,\mathrm{eV}$. Kje je napaka?
 - V koraku 1.

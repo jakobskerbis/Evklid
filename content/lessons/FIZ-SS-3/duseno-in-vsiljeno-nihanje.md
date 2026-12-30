@@ -38,7 +38,7 @@ Nihanje, pri katerem se amplituda zaradi trenja in upora zmanjšuje, je **dušen
 | $2$ | $6{,}4\,\mathrm{mm}$ | $41\,\%$ |
 | $3$ | $5{,}1\,\mathrm{mm}$ | $26\,\%$ |
 
-Razlike med vrsticami niso enake: $2\,\mathrm{mm}$; $1{,}6\,\mathrm{mm}$; $1{,}3\,\mathrm{mm}$. Enako ostaja **razmerje** $q$ med naslednjo in prejšnjo amplitudo, tu $q = 0{,}8$. Začetno amplitudo $x_0$ torej z vsakim nihajem še enkrat pomnožimo s $q$. Po $N$ nihajih ostane
+Razlike med vrsticami niso enake: $2\,\mathrm{mm}$; $1{,}6\,\mathrm{mm}$; približno $1{,}3\,\mathrm{mm}$. Enako ostaja **razmerje** $q$ med naslednjo in prejšnjo amplitudo, tu $q = 0{,}8$. Začetno amplitudo $x_0$ torej z vsakim nihajem še enkrat pomnožimo s $q$. Po $N$ nihajih ostane
 
 $$x_N = x_0\, q^N$$
 
@@ -100,7 +100,7 @@ Manjša, približno $0{,}3\,\mathrm{mm}$. Sila tako hitro menja smer, da se desk
 opis: Interaktivna skica. Naprava s spremenljivo frekvenco potiska desko z lastno frekvenco 4 Hz. Resonančna krivulja od 0 do 10 Hz se začne pri 1 mm in ima vrh pri 4 Hz: pri šibkem dušenju približno 14 mm, pri močnejšem približno 5 mm. Učenec spreminja frekvenco vzbujanja in dušenje.
 :::
 
-Vrh je tam, kjer je $\nu = \nu_0$. Pojav, da telo zaniha z veliko amplitudo, ko se frekvenca vzbujanja ujema z lastno, je **resonanca**.
+Vrh je pri šibkem dušenju tam, kjer je $\nu = \nu_0$. Pojav, da telo zaniha z veliko amplitudo, ko se frekvenca vzbujanja ujema z lastno, je **resonanca**.
 
 **6. Od kod velika amplituda, če je sila enaka?** V resonanci sila vedno potiska v smeri gibanja, zato deski ves čas dovaja energijo. Pri drugih frekvencah jo del nihaja zavira. Z amplitudo pa rastejo tudi izgube, saj se deska giblje hitreje in jo upor bolj zavira. Amplituda zato raste le, dokler dušenje v enem nihaju ne odvzame toliko energije, kolikor je naprava dovede.
 
@@ -238,7 +238,7 @@ $t_0 = 2\pi\sqrt{\dfrac{16}{9{,}81}}\,\mathrm{s} \approx 8{,}0\,\mathrm{s}$. Sun
 
 ## Pogoste napake
 
-- **»Vsak nihaj vzame $10\,\%$, torej je po desetih nihajih konec.«** Tako odštevaš vedno $10\,\%$ *začetne* amplitude. V resnici se vsakič izgubi $10\,\%$ *trenutne*, zato množiš: $0{,}9^{10} \approx 0{,}35$. Po desetih nihajih ostane še tretjina amplitude.
+- **»Vsak nihaj vzame $10\,\%$, torej je po desetih nihajih konec.«** Tako odštevaš vedno $10\,\%$ *začetne* amplitude. V resnici se vsakič izgubi $10\,\%$ *trenutne*, zato množiš: $0{,}9^{10} \approx 0{,}35$. Po desetih nihajih ostane še približno tretjina amplitude.
 
   :::skica nihanje/napaka-odstevanje
   opis: Narobe: vrhovi padajo po premici in so po desetih nihajih na ničli. Prav: vrhovi 1; 0,9; 0,81 in tako naprej, po desetih nihajih ostane 0,35 začetne amplitude.
@@ -264,7 +264,7 @@ $$x_N = x_0\, q^N$$
 - Energija je sorazmerna s kvadratom amplitude; odteka v notranjo energijo.
 - **Lastna frekvenca** $\nu_0$ je frekvenca, s katero telo niha, ko je prepuščeno samo sebi.
 - **Vsiljeno nihanje**: zunanja sila stalno vzbuja telo, ki niha s frekvenco vzbujanja $\nu$.
-- **Resonanca**: pri $\nu = \nu_0$ je amplituda največja.
+- **Resonanca**: pri šibkem dušenju je amplituda največja, ko je $\nu = \nu_0$.
 - **Resonančna krivulja** kaže amplitudo v odvisnosti od $\nu$; močnejše dušenje pomeni nižji in širši vrh.
 
 ## Drugače: Na sliki

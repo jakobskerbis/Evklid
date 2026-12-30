@@ -133,8 +133,8 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
     (await page.evaluate(() => window.oddano)).sort((a, b) => a.key.localeCompare(b.key)),
     [
       { key: "1a", ok: true, sel: [2] },
-      { key: "1b", ok: false },
-      { key: "1c", ok: true },
+      { key: "1b", ok: false, ocenjen: true },
+      { key: "1c", ok: true, ocenjen: true },
     ],
     "ob koncu vsi deli; izbirni z izbiro (strežnik jo oceni sam)",
   );
@@ -161,7 +161,7 @@ test("naša pola: izbira z dotikom, rešitve samo na koncu, samodejna ocena izbi
   await page.evaluate(() => window.odpri());
   await page.tap('[data-op="1b"] [data-sim-pt="1"]');
   await page.evaluate(() => window.zapri());
-  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1b", ok: true }]);
+  assert.deepEqual(await page.evaluate(() => window.oddano), [{ key: "1b", ok: true, ocenjen: true }]);
   // Stara oznaka pri izbirnem delu brez izbire: ostanejo polne točke (učenec jih lahko popravi).
   await page.evaluate(() => (window.shranjeno = { "1a": true }));
   await page.evaluate(() => window.odpri());

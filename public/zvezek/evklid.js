@@ -920,7 +920,8 @@ async function modelGrafa(r, p, vars) {
 export const MAX_STOLPCEV = 9;
 export function cistiXs(xs) {
   if (!Array.isArray(xs) || xs.length < 2 || xs.length > MAX_STOLPCEV || !xs.every((v) => stevilo(v, -1e6, 1e6))) return null;
-  return xs.map((v) => Math.round(v * 1e4) / 1e4);
+  // brez zaokroževanja (AUDIT-305): 90/7° na manj mest ni več pol tan(7x), po shranjevanju bi bila namesto »/« velika vrednost
+  return xs.slice();
 }
 // Vrednosti x za tabelo: oznake osi x okna, ki bi ga izbral graf (lepi koraki okoli ničel in temena), z 0, do 9.
 export function izbiraXs(okno, { w = GRAF_W, h = GRAF_H } = {}) {

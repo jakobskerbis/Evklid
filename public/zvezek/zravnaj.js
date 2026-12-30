@@ -360,7 +360,9 @@ export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, Y0 = nul
       const zgoraj = nadNjo(st, ox);
       const zadnja = Math.max(-Infinity, ...zgoraj.map((p) => p.crta));
       const premikPrej = zgoraj.length ? zgoraj[zgoraj.length - 1].dy : 0;
-      const prosta = (c) => !zasedena(st, c, ox.x0, ox.x1) && c - nad >= zadnja + 2;
+      // spodnji rob premaknjene vrstice (repki črk) ostane na strani (AUDIT-305: zadnja črta strani)
+      const naStrani = (dy) => ox.y1 + dy <= H;
+      const prosta = (c) => !zasedena(st, c, ox.x0, ox.x1) && c - nad >= zadnja + 2 && naStrani(c - ZRAVNAJ.nadCrto - cilj);
       while (crta <= zadnjaCrta && !prosta(crta)) crta += korak;
       // najbližja črta je zasedena: sme na naslednjo prosto (do ene črte dlje), sicer drugi pritisk premakne še enkrat
       let ok2 = crta <= zadnjaCrta && Math.abs(crta - cilj) <= (crta !== najblizja ? korak : ZRAVNAJ.okno * korak) + 2;
@@ -377,7 +379,7 @@ export function zravnajRokopis(poteze, { predloga = "prazno", H = 1120, Y0 = nul
         // vrstica, ki se je že zasukala ali premaknila, sede točno (sicer bi drugi pritisk dodal še ostanek)
         const ze = deli.some((d) => d.pts !== d.s.pts);
         if (Math.abs(dy) >= ZRAVNAJ.premik || (ze && dy)) for (const d of deli) (d.pts = zamakni(d.pts, 0, dy)), (d.b = okvir(d.pts));
-      } else if (premikPrej) {
+      } else if (premikPrej && naStrani(premikPrej)) {
         // ni proste črte blizu: vrstica gre za toliko kot prejšnja v stolpcu (razmik med njima ostane)
         for (const d of deli) (d.pts = zamakni(d.pts, 0, premikPrej)), (d.b = okvir(d.pts));
         postavljene[st].push({ x0: ox.x0, x1: ox.x1, crta: cilj + premikPrej + ZRAVNAJ.nadCrto, dy: premikPrej });

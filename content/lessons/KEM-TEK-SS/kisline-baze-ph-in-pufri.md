@@ -31,7 +31,7 @@ Računamo s tabelo, ki jo že poznaš. Na začetku je kisline $c$, ionov nič. D
 
 $$[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$$
 
-Za ocetno kislino ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, $\mathrm{p}K_\mathrm{a} = 4{,}74$) s koncentracijo $0{,}10\,\mathrm{mol/L}$ je $[\mathrm{H_3O^+}] = 1{,}3 \cdot 10^{-3}\,\mathrm{mol/L}$ in $\mathrm{pH} = 2{,}87$. Disociiranih je le $1{,}3\,\%$ molekul. Temu deležu rečemo **stopnja disociacije** $\alpha = \dfrac{x}{c}$.
+Za ocetno kislino ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, $\mathrm{p}K_\mathrm{a} = 4{,}74$) s koncentracijo $0{,}10\,\mathrm{mol/L}$ je $[\mathrm{H_3O^+}] \approx 1{,}3 \cdot 10^{-3}\,\mathrm{mol/L}$ in $\mathrm{pH} \approx 2{,}87$. Disociiranih je le $1{,}3\,\%$ molekul. Temu deležu rečemo **stopnja disociacije** $\alpha = \dfrac{x}{c}$.
 
 | | HCl | $\mathrm{CH_3COOH}$ |
 |---|---|---|
@@ -43,14 +43,14 @@ Za ocetno kislino ($K_\mathrm{a} = 1{,}8 \cdot 10^{-5}$, $\mathrm{p}K_\mathrm{a}
 :::premisli
 Rešitev uganke je $3{,}37$. Zakaj se pH ocetne kisline ob 10-kratnem redčenju dvigne le za $0{,}50$, pH kisline HCl pa za cel $1$?
 ---
-Pri šibki kislini je $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$. Če je $c$ 10-krat manjša, je $[\mathrm{H_3O^+}]$ manjša le $\sqrt{10} \approx 3{,}16$-krat, pH pa zraste za $\log 3{,}16 = 0{,}50$. Ravnotežje se ob redčenju premakne v desno: disociira večji delež molekul ($\alpha$ zraste z $1{,}3\,\%$ na $4{,}2\,\%$) in delno nadomesti izgubljene ione.
+Pri šibki kislini je $[\mathrm{H_3O^+}] \approx \sqrt{K_\mathrm{a} \cdot c}$. Če je $c$ 10-krat manjša, je $[\mathrm{H_3O^+}]$ manjša le $\sqrt{10} \approx 3{,}16$-krat, pH pa zraste za $\log 3{,}16 \approx 0{,}50$. Ravnotežje se ob redčenju premakne v desno: disociira večji delež molekul ($\alpha$ zraste z $1{,}3\,\%$ na $4{,}2\,\%$) in delno nadomesti izgubljene ione.
 :::
 
 **3. Baze in konjugirani pari.** Šibka baza B sprejme proton od vode: $\mathrm{B + H_2O \rightleftharpoons BH^+ + OH^-}$, njena konstanta je $K_\mathrm{b}$. Za kislino in njeno konjugirano bazo velja preprosta zveza, v kateri je $K_\mathrm{w} = [\mathrm{H_3O^+}][\mathrm{OH^-}]$ **ionski produkt vode**:
 
 $$K_\mathrm{a} \cdot K_\mathrm{b} = K_\mathrm{w}$$
 
-Pri $25\,\mathrm{°C}$ je $K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$. Z oznako $\mathrm{pOH} = -\log [\mathrm{OH^-}]$ iz tega sledi $\mathrm{pH} + \mathrm{pOH} = 14{,}00$. Acetatni ion je torej šibka baza s $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} = 5{,}6 \cdot 10^{-10}$. To bo pomembno pri titraciji.
+Pri $25\,\mathrm{°C}$ je $K_\mathrm{w} = 1{,}0 \cdot 10^{-14}$. Z oznako $\mathrm{pOH} = -\log [\mathrm{OH^-}]$ iz tega sledi $\mathrm{pH} + \mathrm{pOH} = 14{,}00$. Acetatni ion je torej šibka baza s $K_\mathrm{b} = \dfrac{1{,}0 \cdot 10^{-14}}{1{,}8 \cdot 10^{-5}} \approx 5{,}6 \cdot 10^{-10}$. To bo pomembno pri titraciji.
 
 **4. Pufer proti čisti vodi.** V $1{,}0\,\mathrm{L}$ vode dodaj $0{,}010\,\mathrm{mol}$ HCl: pH pade s $7{,}00$ na $2{,}00$. Isto množino dodaj v $1{,}0\,\mathrm{L}$ raztopine, ki vsebuje $0{,}10\,\mathrm{mol}$ $\mathrm{CH_3COOH}$ in $0{,}10\,\mathrm{mol}$ $\mathrm{CH_3COO^-}$. Tu oksonijevi ioni ne ostanejo prosti. Acetat jih ujame: $\mathrm{CH_3COO^- + H_3O^+ \rightarrow CH_3COOH + H_2O}$. Reakcija poteče do konca, HCl je omejitveni reaktant. Ostane $0{,}11\,\mathrm{mol}$ kisline in $0{,}09\,\mathrm{mol}$ acetata.
 
@@ -58,7 +58,7 @@ Zmesi šibke kisline in njene konjugirane baze rečemo **pufer**. Kislinski del 
 
 $$\mathrm{pH} = \mathrm{p}K_\mathrm{a} + \log \frac{n(\mathrm{A^-})}{n(\mathrm{HA})}$$
 
-Ker sta obe snovi v isti prostornini, lahko namesto množin vstaviš koncentracije. Za naš pufer: pred dodatkom je $\mathrm{pH} = 4{,}74$, po dodatku pa $\mathrm{pH} = 4{,}74 + \log \frac{0{,}09}{0{,}11} = 4{,}65$. Sprememba je $0{,}09$ namesto $5$ enot. Pufer dobro deluje v območju $\mathrm{p}K_\mathrm{a} \pm 1$. Ko se ena od komponent porabi, se njegova zmogljivost konča.
+Ker sta obe snovi v isti prostornini, lahko namesto množin vstaviš koncentracije. Za naš pufer: pred dodatkom je $\mathrm{pH} = 4{,}74$, po dodatku pa $\mathrm{pH} = 4{,}74 + \log \frac{0{,}09}{0{,}11} \approx 4{,}65$. Sprememba je $0{,}09$ namesto $5$ enot. Pufer dobro deluje v območju $\mathrm{p}K_\mathrm{a} \pm 1$. Ko se ena od komponent porabi, se njegova zmogljivost konča.
 
 :::premisli
 Pufer s $\mathrm{pH} = 4{,}74$ razredčiš z vodo z $1\,\mathrm{L}$ na $10\,\mathrm{L}$. Napovej, kako se spremeni pH.
@@ -85,7 +85,7 @@ Razlike med krivuljama razložiš z vsem, kar je zgoraj:
 
 - **Začetek.** HCl ima $\mathrm{pH} = 1{,}00$, ocetna kislina okoli $2{,}9$, ker je šibka.
 - **Pufrsko območje.** Pri ocetni kislini NaOH pretvarja kislino v acetat, zato nastaja pufer in krivulja je položna. Pri polovični nevtralizaciji ($12{,}5\,\mathrm{mL}$) sta $n(\mathrm{A^-})$ in $n(\mathrm{HA})$ enaki, zato je $\mathrm{pH} = \mathrm{p}K_\mathrm{a} = 4{,}74$. S krivulje torej odčitaš $\mathrm{p}K_\mathrm{a}$.
-- **Točka ekvivalence.** Pri HCl ostane le NaCl, $\mathrm{pH} = 7{,}00$. Pri ocetni kislini ostane acetat s koncentracijo $0{,}0500\,\mathrm{mol/L}$ (prostornina se je podvojila). Acetat je šibka baza: $[\mathrm{OH^-}] = \sqrt{5{,}6 \cdot 10^{-10} \cdot 0{,}0500} = 5{,}3 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} = 5{,}28$ in $\mathrm{pH} = 8{,}72$. Za to titracijo zato izberemo indikator, ki se obarva nad pH 8 (fenolftalein).
+- **Točka ekvivalence.** Pri HCl ostane le NaCl, $\mathrm{pH} = 7{,}00$. Pri ocetni kislini ostane acetat s koncentracijo $0{,}0500\,\mathrm{mol/L}$ (prostornina se je podvojila). Acetat je šibka baza: $[\mathrm{OH^-}] = \sqrt{5{,}6 \cdot 10^{-10} \cdot 0{,}0500} \approx 5{,}3 \cdot 10^{-6}\,\mathrm{mol/L}$, $\mathrm{pOH} \approx 5{,}28$ in $\mathrm{pH} \approx 8{,}72$. Za to titracijo zato izberemo indikator, ki se obarva nad pH 8 (fenolftalein).
 - **Za točko ekvivalence.** pH določa prebitni NaOH, zato se krivulji prekrivata.
 
 ## Rešeni primeri
@@ -103,14 +103,14 @@ $K_\mathrm{a} = \dfrac{x^2}{c - x}$ in $\mathrm{pH} = -\log x$, kjer je $x = [\m
 
 **Rešitev:**
 
-1. Najprej poskusimo s približkom: $x \approx \sqrt{6{,}8 \cdot 10^{-4} \cdot 0{,}10} = 8{,}2 \cdot 10^{-3}$, torej $8{,}2 \cdot 10^{-3}\,\mathrm{mol/L}$. To je $8{,}2\,\%$ od $c$, več kot $5\,\%$, zato približek tu ni dovolj natančen.
+1. Najprej poskusimo s približkom: $x \approx \sqrt{6{,}8 \cdot 10^{-4} \cdot 0{,}10} \approx 8{,}2 \cdot 10^{-3}$, torej $8{,}2 \cdot 10^{-3}\,\mathrm{mol/L}$. To je $8{,}2\,\%$ od $c$, več kot $5\,\%$, zato približek tu ni dovolj natančen.
 2. Enačbo pomnožimo s $c - x$ in jo uredimo v kvadratno: $x^2 + 6{,}8 \cdot 10^{-4}\,x - 6{,}8 \cdot 10^{-5} = 0$.
-3. Diskriminanta je $D = (6{,}8 \cdot 10^{-4})^2 + 4 \cdot 6{,}8 \cdot 10^{-5} = 2{,}72 \cdot 10^{-4}$.
+3. Diskriminanta je $D = (6{,}8 \cdot 10^{-4})^2 + 4 \cdot 6{,}8 \cdot 10^{-5} \approx 2{,}72 \cdot 10^{-4}$.
 4. Pozitivna rešitev (negativna koncentracija nima smisla):
 
-$$x = \frac{-6{,}8 \cdot 10^{-4} + \sqrt{2{,}72 \cdot 10^{-4}}}{2} = 7{,}9 \cdot 10^{-3}$$
+$$x = \frac{-6{,}8 \cdot 10^{-4} + \sqrt{2{,}72 \cdot 10^{-4}}}{2} \approx 7{,}9 \cdot 10^{-3}$$
 
-5. $\mathrm{pH} = -\log (7{,}9 \cdot 10^{-3}) = 2{,}10$, ker je $[\mathrm{H_3O^+}] = 7{,}9 \cdot 10^{-3}\,\mathrm{mol/L}$.
+5. $\mathrm{pH} = -\log (7{,}9 \cdot 10^{-3}) \approx 2{,}10$, ker je $[\mathrm{H_3O^+}] \approx 7{,}9 \cdot 10^{-3}\,\mathrm{mol/L}$.
 6. Odgovor: raztopina HF ima $\mathrm{pH} = 2{,}10$, HCl enake koncentracije pa $1{,}00$. Oksonijevih ionov je v HF približno 13-krat manj, disociiranih je $7{,}9\,\%$ molekul.
 
 ### Primer 2: pufer v jedkalni kopeli
@@ -126,10 +126,10 @@ $\mathrm{pH} = \mathrm{p}K_\mathrm{a} + \log \dfrac{n(\mathrm{F^-})}{n(\mathrm{H
 
 **Rešitev:**
 
-1. Pred dodatkom: $\mathrm{pH} = 3{,}17 + \log \frac{1{,}00}{0{,}50} = 3{,}47$.
+1. Pred dodatkom: $\mathrm{pH} = 3{,}17 + \log \frac{1{,}00}{0{,}50} \approx 3{,}47$.
 2. HCl najprej zreagira z bazičnim delom pufra, do konca: $\mathrm{F^- + H_3O^+ \rightarrow HF + H_2O}$. HCl je omejitveni reaktant.
 3. Nove množine: $n(\mathrm{F^-}) = 1{,}00 - 0{,}10 = 0{,}90$ in $n(\mathrm{HF}) = 0{,}50 + 0{,}10 = 0{,}60$, obe v molih.
-4. Po dodatku: $\mathrm{pH} = 3{,}17 + \log \frac{0{,}90}{0{,}60} = 3{,}35$.
+4. Po dodatku: $\mathrm{pH} = 3{,}17 + \log \frac{0{,}90}{0{,}60} \approx 3{,}35$.
 5. V vodi ostane vsa HCl: $[\mathrm{H_3O^+}] = 0{,}10\,\mathrm{mol/L}$, $\mathrm{pH} = 1{,}00$.
 6. Odgovor: kopel ima $\mathrm{pH} = 3{,}47$, po dodatku HCl pa $3{,}35$; pH se spremeni le za $0{,}12$. V vodi bi isti dodatek znižal pH s $7{,}00$ na $1{,}00$.
 
@@ -147,14 +147,14 @@ $\mathrm{pH} = \mathrm{p}K_\mathrm{a} + \log \dfrac{n(\mathrm{A^-})}{n(\mathrm{H
 **Rešitev:**
 
 1. Vprašanje je obrnjeno: pH poznamo, iščemo razmerje. $\log \frac{n(\mathrm{A^-})}{n(\mathrm{HA})} = 4{,}50 - 4{,}74 = -0{,}24$.
-2. Razmerje je $10^{-0{,}24} = 0{,}575$.
+2. Razmerje je $10^{-0{,}24} \approx 0{,}575$.
 3. Pufer naredimo z delno nevtralizacijo. Vsak mol NaOH pretvori mol kisline v acetat: $\mathrm{CH_3COOH + OH^- \rightarrow CH_3COO^- + H_2O}$. Če dodamo $y$ molov NaOH, je $n(\mathrm{A^-}) = y$ in $n(\mathrm{HA}) = 0{,}200 - y$.
 4. Velja torej $\dfrac{y}{0{,}200 - y} = 0{,}575$. Izračunaj $y$ in maso NaOH sam, nato preveri.
 
 :::premisli
 Koliko je $y$ in koliko gramov NaOH potrebuješ?
 ---
-$y = 0{,}575 \cdot (0{,}200 - y)$, torej $1{,}575\,y = 0{,}115$ in $y = 0{,}0730\,\mathrm{mol}$. Masa: $m = 0{,}0730 \cdot 40{,}00 = 2{,}92$, torej $2{,}92\,\mathrm{g}$ NaOH. Preizkus: $4{,}74 + \log \frac{0{,}0730}{0{,}127} = 4{,}50$.
+$y = 0{,}575 \cdot (0{,}200 - y)$, torej $1{,}575\,y = 0{,}115$ in $y \approx 0{,}0730\,\mathrm{mol}$. Masa: $m = 0{,}0730 \cdot 40{,}00 = 2{,}92$, torej $2{,}92\,\mathrm{g}$ NaOH. Preizkus: $4{,}74 + \log \frac{0{,}0730}{0{,}127} \approx 4{,}50$.
 :::
 
 ## Pogoste napake
@@ -187,7 +187,7 @@ stolpec: HA potem | 0,11
 stolpec: A⁻ potem | 0,09
 :::
 
-Dodani oksonijevi ioni ne ostanejo v raztopini. Vsak pretvori en acetatni ion v molekulo kisline. En stolpec zato malo zraste, drugi malo pade. pH je odvisen le od razmerja stolpcev, $\frac{0{,}09}{0{,}11} = 0{,}82$, in to je še vedno blizu $1$. Pufer se »pokvari« šele, ko je eden od stolpcev skoraj prazen.
+Dodani oksonijevi ioni ne ostanejo v raztopini. Vsak pretvori en acetatni ion v molekulo kisline. En stolpec zato malo zraste, drugi malo pade. pH je odvisen le od razmerja stolpcev, $\frac{0{,}09}{0{,}11} \approx 0{,}82$, in to je še vedno blizu $1$. Pufer se »pokvari« šele, ko je eden od stolpcev skoraj prazen.
 
 Tudi titracijsko krivuljo lahko bereš kot sliko teh stolpcev. Na začetku je samo stolpec HA, pri $12{,}5\,\mathrm{mL}$ sta stolpca enaka ($\mathrm{pH} = \mathrm{p}K_\mathrm{a}$), v točki ekvivalence ostane samo stolpec $\mathrm{A^-}$.
 
@@ -218,7 +218,7 @@ Rešitev: (1) Pred dodatkom je $\mathrm{pH} = 4{,}74 + \log 1 = 4{,}74$. (2) NaO
 + Napaka je v koraku (2): NaOH najprej zreagira s kislino v pufru, zato $\mathrm{OH^-}$ ne ostane prost.
 - Napaka je v koraku (3): iz $\mathrm{pOH} = 1{,}70$ sledi $\mathrm{pH} = 1{,}70$.
 ~ Korak (3) je zapisan pravilno, $\mathrm{pH} = 14{,}00 - \mathrm{pOH}$. Napačen je že vhodni podatek iz koraka (2).
-> $\mathrm{CH_3COOH + OH^- \rightarrow CH_3COO^- + H_2O}$: ostane $0{,}08\,\mathrm{mol}$ kisline in $0{,}12\,\mathrm{mol}$ acetata, $\mathrm{pH} = 4{,}74 + \log \frac{0{,}12}{0{,}08} = 4{,}92$. Pufer je spremembo skoraj v celoti ujel.
+> $\mathrm{CH_3COOH + OH^- \rightarrow CH_3COO^- + H_2O}$: ostane $0{,}08\,\mathrm{mol}$ kisline in $0{,}12\,\mathrm{mol}$ acetata, $\mathrm{pH} = 4{,}74 + \log \frac{0{,}12}{0{,}08} \approx 4{,}92$. Pufer je spremembo skoraj v celoti ujel.
 
 ? Senzor pH v laboratoriju umerijo s pufrom s pH $4{,}01$, ne z raztopino HCl s koncentracijo $1{,}0 \cdot 10^{-4}\,\mathrm{mol/L}$, ki ima pH $4{,}00$. Zakaj?
 - Ker HCl kot močna kislina vedno pokaže pH 0.
@@ -233,7 +233,7 @@ Rešitev: (1) Pred dodatkom je $\mathrm{pH} = 4{,}74 + \log 1 = 4{,}74$. (2) NaO
 ~ 4,56 | Razmerje si obrnil. V števcu je baza: $\log \frac{n(\mathrm{A^-})}{n(\mathrm{HA})} = \log \frac{1{,}5}{1{,}0}$.
 ~ 4,74 | To je pH pri polovični nevtralizaciji ($12{,}5\,\mathrm{mL}$). Pri $15{,}0\,\mathrm{mL}$ je acetata več kot kisline.
 ~ 12,57 | NaOH ni ostal prost: z ocetno kislino je zreagiral in nastal je pufer.
-> $n(\mathrm{HA})_0 = 2{,}50\,\mathrm{mmol}$, $n(\mathrm{OH^-}) = 1{,}50\,\mathrm{mmol}$. Ostane $1{,}00\,\mathrm{mmol}$ kisline, nastane $1{,}50\,\mathrm{mmol}$ acetata. $\mathrm{pH} = 4{,}74 + \log 1{,}5 = 4{,}92$.
+> $n(\mathrm{HA})_0 = 2{,}50\,\mathrm{mmol}$, $n(\mathrm{OH^-}) = 1{,}50\,\mathrm{mmol}$. Ostane $1{,}00\,\mathrm{mmol}$ kisline, nastane $1{,}50\,\mathrm{mmol}$ acetata. $\mathrm{pH} = 4{,}74 + \log 1{,}5 \approx 4{,}92$.
 
 ? Na sliki sta titracijski krivulji dveh šibkih kislin A in B. Obe imata koncentracijo $0{,}100\,\mathrm{mol/L}$ in prostornino $25{,}0\,\mathrm{mL}$, titriramo ju z NaOH s koncentracijo $0{,}100\,\mathrm{mol/L}$. Primerjaj kislini. Katera trditev je pravilna?
 :::risba graf

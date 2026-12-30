@@ -22,15 +22,15 @@ function st(x, d = 2) {
   if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
   return (x < 0 ? "−" : "") + s.replace(".", ",");
 }
-// gradient (AUDIT-233): neničelno število, ki bi ga st izpisal kot 0, zapišemo znanstveno (−7,4·10⁻⁴),
-// da izpis ne kaže (0; 0) ob puščici; 0 izpišemo le, ko je vrednost točno 0 (vhodi drsnikov so racionalni, zato
+// gradient (AUDIT-233), vrednost v točki in prerez (AUDIT-306): neničelno število, ki bi ga st izpisal kot 0, zapišemo
+// znanstveno (−7,4·10⁻⁴), da izpis ne kaže (0; 0) ob puščici ali z = 0; 0 izpišemo le, ko je vrednost točno 0 (vhodi drsnikov so racionalni, zato
 // analitični gradienti dajo točno 0 le v pravi stacionarni točki; Gaussova ploskev ima tudi |∇f| ≈ 1e-62, ni šum)
 const POTENCA = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-function stGrad(x) {
-  const s = st(x);
+function stGrad(x, d = 2) {
+  const s = st(x, d);
   if (s !== "0" || !(Math.abs(x) > 0)) return s;
-  const [m, e] = x.toExponential(2).split("e");
-  return `${st(Number(m))}·10${String(Number(e)).replace(/./g, (c) => POTENCA[c])}`;
+  const [m, e] = x.toExponential(d).split("e");
+  return `${st(Number(m), d)}·10${String(Number(e)).replace(/./g, (c) => POTENCA[c])}`;
 }
 // člen s koeficientom: k·s (1·s → s, −1·s → −s)
 function clen(k, s, prvi) {
@@ -44,20 +44,20 @@ function vsota(cleni) { // [[k, s], ...]
   for (const [k, s] of cleni) { const c = clen(k, s, prvi); if (c) { out += c; prvi = false; } }
   return out || "0";
 }
-const fakt = (k, s) => (Math.abs(k) < 1e-12 ? "0" : Math.abs(k - 1) < 1e-12 ? s : Math.abs(k + 1) < 1e-12 ? "−" + s : st(k, 3) + "·" + s);
+const fakt = (k, s) => (k === 0 ? "0" : Math.abs(k - 1) < 1e-12 ? s : Math.abs(k + 1) < 1e-12 ? "−" + s : stGrad(k, 3) + "·" + s);
 const arg = (b, s) => (Math.abs(b - 1) < 1e-12 ? " " + s : Math.abs(b + 1) < 1e-12 ? "(−" + s + ")" : "(" + st(b) + s + ")");
 
 // Funkcije: vrednost, gradient (analitično), zapis in prerez y = c.
 const FUNKCIJE = {
   paraboloid: {
-    oznaka: "x² + y²", rabi: "ab",
+    oznaka: "x² + y²", rabi: "ab", vsota: true,
     f: (x, y, a, b) => a * x * x + b * y * y,
     g: (x, y, a, b, o) => { o[0] = 2 * a * x; o[1] = 2 * b * y; return true; },
     zapis: (a, b) => vsota([[a, "x²"], [b, "y²"]]),
     rez: (a, b, c) => vsota([[a, "x²"], [b * c * c, ""]]),
   },
   sedlo: {
-    oznaka: "x² − y² (sedlo)", rabi: "ab",
+    oznaka: "x² − y² (sedlo)", rabi: "ab", vsota: true,
     f: (x, y, a, b) => a * x * x - b * y * y,
     g: (x, y, a, b, o) => { o[0] = 2 * a * x; o[1] = -2 * b * y; return true; },
     zapis: (a, b) => vsota([[a, "x²"], [-b, "y²"]]),
@@ -99,7 +99,7 @@ const FUNKCIJE = {
     rez: (a, b, c) => fakt(a, `sin(${Math.abs(b - 1) < 1e-12 ? "" : st(b) + "·"}${Math.abs(c) < 1e-12 ? "|x|" : `√(x² + ${st(c * c)})`})`),
   },
   ravnina: {
-    oznaka: "a·x + b·y (ravnina)", rabi: "ab",
+    oznaka: "a·x + b·y (ravnina)", rabi: "ab", vsota: true,
     f: (x, y, a, b) => a * x + b * y,
     g: (x, y, a, b, o) => { o[0] = a; o[1] = b; return true; },
     zapis: (a, b) => vsota([[a, "x"], [b, "y"]]),
@@ -598,7 +598,9 @@ export function zgradi(THREE, ctx) {
   }
   function izpisTocke() {
     const fn = F(), [x0, y0] = tockaXY();
-    let s = `T(${fmtTocka(x0, y0)}): z = f(${fmtTocka(x0, y0)}) = ${st(fn.f(x0, y0, S.a, bEf()), 3)}`;
+    let z = fn.f(x0, y0, S.a, bEf());
+    if (fn.vsota && Math.abs(z) < 1e-12) z = 0; // odštevanje enakih členov pusti šum (≈ 1e-16), ki ni vrednost funkcije
+    let s = `T(${fmtTocka(x0, y0)}): z = f(${fmtTocka(x0, y0)}) = ${stGrad(z, 3)}`;
     if (S.prerez) s += " (T leži v prerezu, y₀ = c)";
     if (Math.abs(S.x0) > S.L + 1e-9 || (!S.prerez && Math.abs(S.y0) > S.L + 1e-9)) s += " (T je omejena na območje)";
     return s;

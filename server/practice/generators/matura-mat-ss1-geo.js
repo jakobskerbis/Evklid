@@ -3,6 +3,7 @@
 // krožnice ter načrtovalne naloge. Merila: docs/kakovost.md §2. Vsi rezultati so izračunani v kodi iz
 // istih števil, ki jih vidi dijak. Izvirne naloge, ne prepisane maturitetne.
 import { roundHalfUp } from "../check.js";
+import { mestaZa } from "../mesta.js";
 import { tx } from "./mat.js";
 import { fr, num, frA, ft, sg, pickAns, name, wrapGens, ap } from "./matura-util.js";
 
@@ -816,6 +817,7 @@ function heronL3(r) {
     const { S, s } = tr;
     const rr = S / s;
     const rest = S - Math.PI * rr * rr;
+    const k = mestaZa(rr, 4, (x) => S - Math.PI * x * x, 2);
     return {
       text: `Iz trikotne plošče s stranicami ${sidesT(tr.sides)} izrežemo največji možni krog. Koliko $\\mathrm{cm^2}$ plošče ostane? Zaokroži na dve decimalki.`,
       answer: num(rest, 2, [
@@ -826,7 +828,7 @@ function heronL3(r) {
       hint: "Največji krog je včrtani krog. Potrebuješ ploščino trikotnika in polmer $r = \\frac{S}{s}$.",
       data: { given: sidesG(tr.sides), find: ["S - \\pi r^2"] },
       formula: [HERON, "r = \\frac{S}{s}", "S_{\\text{krog}} = \\pi r^2"],
-      solution: [...heronSteps(tr), `$r = \\frac{S}{s} = \\frac{${S}}{${s}} ${ap(rr, 4)} ${cm(rd(rr, 4))}$`, `$S - \\pi r^2 ${ap(rest, 2)} ${cm2(rd(rest, 2))}$`].join("\n"),
+      solution: [...heronSteps(tr), `$r = \\frac{S}{s} = \\frac{${S}}{${s}} ${ap(rr, k)} ${cm(rd(rr, k))}$`, `$S - \\pi r^2 ${ap(rest, 2)} ${cm2(rd(rest, 2))}$`].join("\n"),
     };
   }
   if (t === 1) {

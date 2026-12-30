@@ -112,8 +112,8 @@ const zadnjih24h = added("24 hours ago");
 
 const ostaneLekcij = total("teme") - total("lekcije");
 const dvigi = total("lekcije") - total("novaRaven"); // stare lekcije, ki jih je treba dvigniti na novo raven
-// Ocena konca po nitih (docs/token-rules.md §4): učbenik (OŠ+SŠ+tekmovanja) in faks. Dvig štejemo kot pol lekcije.
-// Tempo od 29. 10. 18:00 UTC (docs/token-rules.md §4): ena serija na 5-urno okno na nit, 4,8 serije na dan:
+// Ocena konca po nitih (tempo iz oktobra 2026): učbenik (OŠ+SŠ+tekmovanja) in faks. Dvig štejemo kot pol lekcije.
+// Tempo od 29. 10. 18:00 UTC: ena serija na 5-urno okno na nit, 4,8 serije na dan:
 // učbenik 16 novih lekcij na serijo (~77/dan), faks 24 (~115/dan). Ko učbeniška nit konča OŠ+SŠ+tekmovanja,
 // piše faks teme (--deli 2 --del 1): od takrat faks napreduje s seštevkom obeh tempov.
 const num = (flag, dflt) => (args.includes(flag) && Number(args[args.indexOf(flag) + 1]) > 0 ? Number(args[args.indexOf(flag) + 1]) : dflt);

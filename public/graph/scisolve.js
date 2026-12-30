@@ -1,5 +1,9 @@
-import { exactPiecewiseEquation, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { exactPiecewiseEquation, exactCompound, minDecOf, ulomekTex } from "./intervali-enacbe.js";
+import { blizjaNicla, blizjiKandidat, jeNicla, sredinaDotika, znakRepa } from "./prave-nicle.js";
 import { brezPola, naPraviStrani, xfTex } from "./tocne-resitve.js";
+import { definirana, dotik, odseki, sodiPol } from "./dotiki-poli.js";
+import { solveLinear } from "./linearni-sistem.js"; // sistem linearnih enačb (AUDIT-341: koeficienti pri velikih številih)
+import { istovetnaNeenacba, nicleObTocnemPolu, poliImenovalcev, razlocniKrajisca } from "./domena-polov.js"; // poli racionalnih izrazov iz domene (AUDIT-271)
 // Znanstveni kalkulator razume več kot račun: enačbe, neenačbe, sisteme, funkcije f(x), odvode in
 // kompleksna števila. Vse brez DOM in brez API (preizkusi v test/tools.test.js).
 // Koraki rešitve niso tukaj: »Po korakih« odpre zaslon Skeniraj (public/scan/), ki ima svoj reševalnik.
@@ -140,7 +144,8 @@ function quadraticExact([a, b, c], v, comma, exact = null) {
   const tex = q === 1 ? num : `\\frac{${num}}{${q}}`;
   const re = -B / (2 * A);
   const im = Math.sqrt(Math.abs(D)) / (2 * A);
-  return D > 0 ? { tex: `${v}_{1,2} = ${tex}`, roots: [re - im, re + im] } : { tex: `${v}_{1,2} = ${tex}`, roots: [], complex: [[re, -im], [re, im]] };
+  const V = /_/.test(v) ? `{${v}}` : v; // ime z indeksom: {x_1}_{1,2} (dvojni indeks KaTeX zavrne)
+  return D > 0 ? { tex: `${V}_{1,2} = ${tex}`, roots: [re - im, re + im] } : { tex: `${V}_{1,2} = ${tex}`, roots: [], complex: [[re, -im], [re, im]] };
 }
 
 // ---------- polinom iz drevesa: točno ali po faktorjih ----------
@@ -459,11 +464,14 @@ function exactByFactors(L, R, scope, v, val) {
 // ---------- numerične rešitve ----------
 
 /** Točke na [a, b], kjer f spremeni predznak, ima ničlo ali se začne/konča definicijsko območje. */
-function criticalPoints(f, a, b, n = SAMPLES) {
-  const pts = [];
+function criticalPoints(f, a, b, n = SAMPLES, poles = null) {
+  const pts = Object.assign([], { surovo: new Map() }); // zaokrožen kandidat → nezaokrožen (za enačbe, AUDIT-301)
   const add = (x) => {
+    if (clean(x) !== x) pts.surovo.set(clean(x), x);
     x = clean(x);
-    if (!pts.some((p) => near(p, x, 1e-8))) pts.push(x);
+    const q = pts.find((p) => near(p, x, 1e-8)); // že najdena točka (pol, ki ga je našla že bisekcija)
+    if (q === undefined) pts.push(x);
+    return q ?? x;
   };
   const h = (b - a) / n;
   const val = (x) => {
@@ -508,20 +516,13 @@ function criticalPoints(f, a, b, n = SAMPLES) {
         else hi = m;
       }
       add((lo + hi) / 2);
-    } else if (!full && Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1) && Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1)) {
-      // morda dotikališče (dvojna ničla)
-      let lo = x0 - h;
-      let hi = x1;
-      const g = (x) => Math.abs(val(x));
-      for (let k = 0; k < 120; k++) {
-        const m1 = lo + (hi - lo) / 3;
-        const m2 = hi - (hi - lo) / 3;
-        if (g(m1) < g(m2)) hi = m2;
-        else lo = m1;
-      }
-      const r = (lo + hi) / 2;
-      if (g(r) < 1e-10) add(r);
+    } else if (!full) {
+      const r = dotik(val, x0, x1, h, ym, y0, y1); // morda dotikališče (dvojna ničla)
+      if (r !== null) add(r);
     }
+    // sodi pol (AUDIT-271), le za neenačbe (poles je seznam); tudi kadar je ob njem ničla (1/x² > 10⁴)
+    const p = poles && !full ? sodiPol(val, x0, x1, h, ym, y0, y1) : null;
+    if (p !== null) poles.push(add(p.x)), p.nicle.forEach(add);
     ym = y0;
     x0 = x1;
     y0 = y1;
@@ -575,7 +576,7 @@ function farPoints(f, R, perDecade = 200) {
           if (cls(yv) === c0) lo = m;
           else hi = m;
         }
-        side.push(clean((lo + hi) / 2));
+        side.push(blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2))); // nezaokrožen, če zaokroženi ni ničla
       } else if (Number.isFinite(ym) && Number.isFinite(y0) && Number.isFinite(y1) && Math.sign(ym) === Math.sign(y0) && Math.sign(y0) === Math.sign(y1) && Math.abs(y0) < Math.abs(ym) && Math.abs(y0) <= Math.abs(y1)) {
         // morda dotik (dvojna ničla) daleč od 0: (x − 5000)² = 0
         let lo = Math.min(xm, x1);
@@ -587,7 +588,7 @@ function farPoints(f, R, perDecade = 200) {
           if (g(m1) < g(m2)) hi = m2;
           else lo = m1;
         }
-        const r = clean((lo + hi) / 2);
+        const r = blizjiKandidat(f, (lo + hi) / 2, clean((lo + hi) / 2));
         if (isRoot(f, r)) side.push(r);
       }
       [xm, ym, x0, y0] = [x0, y0, x1, y1];
@@ -597,14 +598,7 @@ function farPoints(f, R, perDecade = 200) {
   return pts.sort((a, b) => a - b);
 }
 
-const isRoot = (f, x) => {
-  const y = f(x);
-  if (typeof y !== "number" || !Number.isFinite(y)) return false;
-  // AUDIT-081: sosed zunaj definicijskega območja (√x pri x = 0) je NaN in ne šteje; prej je bil Math.max(…, NaN)
-  // NaN in ničla na robu območja (√x = 0, √(x − 4) = 0) se je izgubila
-  const s = Math.max(1, ...[f(x + 1e-3), f(x - 1e-3)].filter((t) => typeof t === "number" && Number.isFinite(t)).map(Math.abs));
-  return Math.abs(y) < 1e-7 * s;
-};
+const isRoot = jeNicla; // AUDIT-081, 272, 273: prave-nicle.js
 
 // ---------- luknje v definicijskem območju (AUDIT-080) ----------
 // (x² − 1)/(x − 1) = 2 je pri x = 1 nedefinirana, drugje pa velja x − 1 = 0: pravilno je »ni rešitve«. Številsko iskanje
@@ -724,7 +718,8 @@ function onDomain(F, x) {
 const uniq = (xs) => xs.filter((x, i) => xs.findIndex((y) => near(x, y, 1e-9)) === i).sort((a, b) => a - b);
 /** Izloči kandidate v luknjah in doda rešitve tik ob njih (AUDIT-080). Vrne { roots, holes }. */
 function withoutHoles(F, cands0, w) {
-  const cands = cands0.map((x) => onDomain(F, x));
+  const kand = (x) => onDomain(F, sredinaDotika(F, blizjiKandidat(F, cands0.surovo?.get(x) ?? x, x)));
+  const cands = uniq(cands0.map(kand).map((x) => (isRoot(F, x) ? x : (blizjaNicla(F, x) ?? x))));
   const holes = [];
   for (const b of cands) {
     const c = holeAt(F, b);
@@ -838,7 +833,8 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
   let roots = withoutHoles(F, near0, 2 * step).roots;
   // veliko rešitev (nihanje): 12 najbližjih 0, na obeh straneh; meja je isti kot (20 rad) v vseh enotah, prej 20 tudi
   // v stopinjah: sin(3x/2) = 0 v DEG je imela le x = 0, cos(3x/2) = 0 nobene (pregled 28. 11.)
-  if (roots.length > 12) {
+  if (roots.length > 12 || near0.length > 1000) {
+    const r0 = roots.length > 12 ? [] : roots; // mreža prekinjena (e^(−x²) = 0 pri |x| > 27): najdene rešitve ostanejo
     const lim = unit === "rad" ? 20 : (20 * PERIOD[unit]) / (2 * Math.PI);
     // criticalPoints se ustavi pri 1000 točkah z leve: seznam tedaj ne seže do 0 (x − floor(x) = 0,5 v DEG je dal
     // −510,5 … −499,5). Znova na manjšem simetričnem oknu, dokler ni cel.
@@ -846,7 +842,7 @@ function solveOne(F, v, { comma, unit = "rad", src, pr = null, vf = null, consta
       pts = criticalPoints(F, -w, w);
       roots = pts.length > 1000 ? [] : withoutHoles(F, pts, (4 * w) / SAMPLES).roots;
     }
-    roots = roots.filter((x) => Math.abs(x) <= lim).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
+    roots = uniq([...r0, ...roots.filter((x) => Math.abs(x) <= lim)]).sort((a, b) => Math.abs(a) - Math.abs(b) || a - b).slice(0, 12).sort((a, b) => a - b);
   }
   // zunaj ±R iščemo samo, kjer funkcija blizu 0 ne niha (sin x = x/1000 ima stotine rešitev: ostane, kot je bilo)
   else if (near0.length <= 12) {
@@ -934,12 +930,12 @@ export function solutionTex(r, comma = true, mode = "auto", multText = MULT_SL) 
   const ms = [...r.roots.map((_, i) => r.mult?.[i] || 1), ...(r.complex || []).map((_, j) => r.cmult?.[j] || 1)];
   const many = ms.reduce((a, b) => a + b, 0) > 1;
   const first = ms.map((_, i) => 1 + ms.slice(0, i).reduce((a, b) => a + b, 0));
-  const name = (i) => {
+  const name = (i, V = /_/.test(v) ? `{${v}}` : v) => {
     if (!many) return v;
     const k = first[i];
     const m = r.exact ? 1 : ms[i];
-    if (m === 1) return `${v}_{${k}}`;
-    return m <= 3 ? `${v}_{${Array.from({ length: m }, (_, t) => k + t).join(",")}}` : `${v}_{${k},\\ldots,${k + m - 1}}`;
+    if (m === 1) return `${V}_{${k}}`;
+    return m <= 3 ? `${V}_{${Array.from({ length: m }, (_, t) => k + t).join(",")}}` : `${V}_{${k},\\ldots,${k + m - 1}}`;
   };
   // nepotrjena (številsko združena) ničla: brez oznake kratnosti
   const unsure = (i) => (i < r.roots.length ? r.runc?.[i] : (r.cerr?.[i - r.roots.length] || 0) !== 0);
@@ -983,11 +979,12 @@ const CMP_OK = { "<": (d) => d < 0, ">": (d) => d > 0, "<=": (d) => d <= 0, ">="
  * pairs: [[L, R], …] (strani verige a < b ≤ c …), ops: primerjave med njimi.
  * period: rešujemo samo na [0, period) (trigonometrične neenačbe), sicer na vsej realni osi.
  */
-function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
+function solveIneq(pairs, ops, v, period = 0, rootLists = [], dom = null) {
   const Fs = pairs.map(([L, R]) => (x) => L(x) - R(x));
   const LO = period ? 0 : -Infinity;
   const HI = period || Infinity;
   let pts = [];
+  const poles = []; // sodi poli (AUDIT-271): 1/x² > 4 se pri 0 ne spremeni predznak, a 0 ni rešitev
   // ničle polinomov (polyRootsOf: točno ali po faktorjih): v njih je razlika strani 0, drugih točk ne dodajamo
   const zeros = pairs.map(() => []);
   for (const [i, F] of Fs.entries()) {
@@ -1002,13 +999,16 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       for (const [re, im] of polyRoots(poly)) {
         if (Math.abs(im) < 1e-7 * Math.max(1, Math.abs(re))) pts.push(clean(re));
       }
-    if (period) pts.push(...criticalPoints(F, 0, period, 6000));
-    else {
-      const near0 = criticalPoints(F, -RANGE, RANGE);
+    if (period) pts.push(...criticalPoints(F, 0, period, 6000, poles));
+    else if (!dom?.nicle[i]) { // racionalen par s točnimi ničlami števca: ničle in poli spodaj (obPolu), brez mreže (AUDIT-271)
+      let near0 = criticalPoints(F, -RANGE, RANGE, SAMPLES, dom ? null : poles);
+      // ravni del (e^(−x²) = 0 za |x| > 27): 1000 ničel z leve ne seže do 0; manjše okno, rep presodi znakRepa (AUDIT-273)
+      for (let w = RANGE / 4; near0.length > 1000 && near0.filter((x, i) => F(x) === 0 && F((x + near0[i - 1]) / 2) === 0).length > 500 && w > 1e-6; w /= 4) near0 = criticalPoints(F, -w, w, SAMPLES, dom ? null : poles);
       // nihajoča funkcija (x·sin x > 0): zunaj ±RANGE ne iščemo, ker logaritemska mreža ne ujame vseh menjav predznaka
       pts.push(...near0, ...(near0.length <= 12 ? farPoints(F, RANGE) : []));
     }
   }
+  const obPolu = new Set(dom ? [...dom.nicle.flatMap((n, i) => (n ? (zeros[i].push(...n), n) : [])), ...dom.poli.flatMap((p) => (poles.push(p), Fs.flatMap((F, i) => (dom.nicle[i] ? [] : nicleObTocnemPolu(F, p, dom.poli).map((z) => (zeros[i].push(z), z))))))] : []); pts.push(...poles, ...[...obPolu].filter((z) => !pts.some((x) => Math.abs(x - z) <= 1e-12 * Math.abs(z)))); // ničle ob polu, ki jih mreža zgreši (±10⁻⁸ pri 1/x² > 10¹⁶)
   const exactAll = !period && pairs.every((_, i) => rootLists[i]);
   // meja goste mreže (±RANGE) ni kritična točka, če tam ni ničle ne menjave predznaka (e^x > 0 se ne razdeli pri −100)
   const realPoint = (x) =>
@@ -1020,10 +1020,10 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return y === 0 || typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || Math.sign(a) !== Math.sign(b);
     });
   pts = pts
-    .filter((x) => period || Math.abs(x) !== RANGE || realPoint(x))
+    .map((x) => (obPolu.has(x) || poles.includes(x) ? x : poles.find((p) => near(p, x, 1e-12)) ?? x)).filter((x) => period || Math.abs(x) !== RANGE || realPoint(x) || poles.includes(x))
     .filter((x) => x > LO && x < HI && !(period && near(x, HI, 1e-9)))
     .sort((a, b) => a - b)
-    .filter((x, i, a) => i === 0 || (exactAll ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
+    .filter((x, i, a) => i === 0 || (exactAll || [x, a[i - 1]].some((y) => obPolu.has(y) || poles.includes(y)) ? x !== a[i - 1] : !near(x, a[i - 1], 1e-7)));
   // V točki (ničla, pol, rob definicijskega območja) je razlika strani lahko 1e-16 namesto 0
   // in tan(90°) je 1,6·10^16 namesto pola: ničlo zaokrožimo na 0, pol ni rešitev.
   const test = (x, point) => {
@@ -1031,12 +1031,13 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
       return pairs.every(([L, R], i) => {
         const a = L(x);
         const b = R(x);
-        if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b)) return false;
+        if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b) || (point && poles.includes(x))) return false;
         let d = a - b;
+        if (!point && d === 0) d = znakRepa(Fs[i], x); // a = b le zaradi zaokrožitve (x/√(x² + 1) ≥ 1 pri 10⁸)
         if (point && zeros[i].includes(x)) d = 0;
         else if (point) {
           const s = Math.max(1, Math.abs(a), Math.abs(b));
-          if (Math.abs(d) <= 1e-9 * s) d = 0;
+          if (Math.abs(d) <= 1e-9 * s) d = jeNicla(Fs[i], x) ? 0 : d || znakRepa(Fs[i], x); // šum ni ničla (tanh x ≥ 1 pri 17)
           else if (Math.abs(d) > 1e9 * Math.max(1, Math.min(Math.abs(a), Math.abs(b)))) return false;
         }
         return CMP_OK[ops[i]]?.(d) === true;
@@ -1046,12 +1047,12 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
     }
   };
   // odseki: [LO], (LO, p0), {p0}, (p0, p1), … , (pk, HI)
+  const def = (x) => pairs.every(([L, R]) => definirana(L, x) && definirana(R, x));
   const ends = [LO, ...pts, HI];
-  const mid = (a, b) => (a === -Infinity ? (b === Infinity ? 0 : b - Math.max(1, Math.abs(b))) : b === Infinity ? a + Math.max(1, Math.abs(a)) : (a + b) / 2);
   const segs = [];
   if (period) segs.push({ point: LO, ok: test(LO, true) });
   for (let i = 0; i + 1 < ends.length; i++) {
-    segs.push({ lo: ends[i], hi: ends[i + 1], ok: test(mid(ends[i], ends[i + 1]), false) });
+    segs.push(...odseki(test, ends[i], ends[i + 1], def));
     if (i + 2 < ends.length) segs.push({ point: ends[i + 1], ok: test(ends[i + 1], true) });
   }
   // združimo v intervale
@@ -1074,7 +1075,7 @@ function solveIneq(pairs, ops, v, period = 0, rootLists = []) {
   }
   if (cur) out.push(cur);
   // interval brez širine ((a; a) ali skoraj) ni rešitev; točka {a} je le, če je zaprta
-  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)));
+  out = out.filter((r) => (r.loIn && r.hiIn) || !Number.isFinite(r.hi - r.lo) || r.hi - r.lo > 1e-9 * Math.max(1, Math.abs(r.lo)) || ([r.lo, r.hi].every((y) => poles.includes(y) || obPolu.has(y)) && r.hi > r.lo)); // pas ob polu: 1/x > 10¹⁶
   // velja na vsej periodi → velja za vsak x
   if (period && out.length === 1 && out[0].lo === LO && out[0].loIn && out[0].hi === HI) out = [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }];
   return { kind: "ineq", v, intervals: out };
@@ -1085,7 +1086,7 @@ export function intervalsTex(r, comma = true, mode = "auto") {
   const I = r.intervals;
   if (!I.length) return `${v} \\in \\varnothing`;
   if (I.length === 1 && I[0].lo === -Infinity && I[0].hi === Infinity) return `${v} \\in \\mathbb{R}`;
-  const end = (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode));
+  const end = razlocniKrajisca(r.exactEndpoints ? [] : I.flatMap((i) => [i.lo, i.hi]), comma, (x) => plainTex(x, comma, mode), (x, q) => (q ? ulomekTex(q) : x === -Infinity ? "-\\infty" : x === Infinity ? "\\infty" : r.exactEndpoints ? String(x) : plainTex(x, comma, mode))); // pas ob polu 5 ± 10⁻⁸ ni (5; 5)
   const one = (i) => (i.lo === i.hi ? `\\{${end(i.lo, i.loQ)}\\}` : `${i.loIn ? "[" : "("}${end(i.lo, i.loQ)}${comma ? ";\\," : ",\\,"}${end(i.hi, i.hiQ)}${i.hiIn ? "]" : ")"}`);
   // en sam interval zapišemo tudi kot neenačbo (−2 < x < 2)
   let ineq = "";
@@ -1099,51 +1100,6 @@ export function intervalsTex(r, comma = true, mode = "auto") {
 }
 
 // ---------- sistem linearnih enačb ----------
-
-function solveLinear(Gs, unknowns) {
-  const n = unknowns.length;
-  const at = (vec) => Gs.map((G) => G(vec));
-  const zero = new Array(n).fill(0);
-  const c0 = at(zero);
-  if (c0.some((x) => !Number.isFinite(x))) return null;
-  const A = Gs.map(() => new Array(n).fill(0));
-  for (let j = 0; j < n; j++) {
-    const e = zero.slice();
-    e[j] = 1;
-    const cj = at(e);
-    for (let i = 0; i < Gs.length; i++) A[i][j] = clean(cj[i] - c0[i]);
-  }
-  // linearnost: preverimo v naključni točki
-  const probe = unknowns.map((_, j) => 0.73 + 1.37 * j);
-  const want = at(probe);
-  for (let i = 0; i < Gs.length; i++) {
-    const lin = c0[i] + A[i].reduce((s, a, j) => s + a * probe[j], 0);
-    if (!near(lin, want[i], 1e-8)) return null;
-  }
-  // Gaussova eliminacija z delnim pivotiranjem
-  const M = A.map((row, i) => [...row, -c0[i]]);
-  let rank = 0;
-  const pivCol = [];
-  for (let col = 0; col < n && rank < M.length; col++) {
-    let best = rank;
-    for (let i = rank + 1; i < M.length; i++) if (Math.abs(M[i][col]) > Math.abs(M[best][col])) best = i;
-    if (Math.abs(M[best][col]) < 1e-12) continue;
-    [M[rank], M[best]] = [M[best], M[rank]];
-    for (let i = 0; i < M.length; i++) {
-      if (i === rank) continue;
-      const f = M[i][col] / M[rank][col];
-      for (let k = col; k <= n; k++) M[i][k] -= f * M[rank][k];
-    }
-    pivCol.push(col);
-    rank++;
-  }
-  const inconsistent = M.slice(rank).some((row) => Math.abs(row[n]) > 1e-9 * Math.max(1, ...row.map(Math.abs)));
-  if (inconsistent) return { kind: "system", unknowns, none: true };
-  if (rank < n) return { kind: "system", unknowns, many: true };
-  const values = new Array(n);
-  pivCol.forEach((col, r) => (values[col] = clean(M[r][n] / M[r][col])));
-  return { kind: "system", unknowns, values };
-}
 
 // ---------- besedilo za grafični kalkulator ----------
 
@@ -1177,7 +1133,7 @@ function splitCmp(text) {
 export function previewTex(text, env = {}) {
   const comma = env.comma !== false;
   // pretvorba enot »72 km/h → m/s« (public/graph/enote.js): obe strani posebej, med njima puščica
-  const arrow = String((text = tipkanaPretvorba(text)?.text ?? text) ?? "").split("→"); // tudi natipkana (AUDIT-248)
+  const arrow = String((text = tipkanaPretvorba(text, comma)?.text ?? text) ?? "").split("→"); // tudi natipkana (AUDIT-248)
   if (arrow.length === 2 && hasUnits(text)) {
     const a = previewTex(arrow[0], env);
     const b = previewTex(arrow[1], env);
@@ -1511,7 +1467,7 @@ export function analyze(text, env = {}) {
 
   // z enotami (⟦km⟧ ali Ans z enoto) le račun in pretvorba: enačbe, ukazi CAS, Pol/Rec in kompleksna števila ne
   // (rešitev bi bila število brez enote); scicore.js evaluate pove, kaj je narobe
-  if (hasUnits(raw) || tipkanaPretvorba(raw) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(raw))) {
+  if (hasUnits(raw) || tipkanaPretvorba(raw, env.comma !== false) || (env.ansUnit && /(?<![A-Za-z])Ans(?![A-Za-z])/.test(raw))) {
     if (functionDef(raw) || parseCommand(raw)) return { error: { code: "unitCalcOnly", info: {} } };
     const r = evaluate(raw, env);
     return r && !r.error ? { kind: "value", ...r } : r;
@@ -1610,7 +1566,7 @@ export function analyze(text, env = {}) {
       }
       if (U.length === 1) {
         const v = U[0];
-        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(cmp, env) : [];
+        const plot = v === "x" && cmp && ast.ops.length === 1 ? plotPair(ast.ops[0] === "!=" ? [cmp[0].replace(/!\s*$/, ""), ...cmp.slice(1)] : cmp, env) : []; // »abs(x)!=1«: graf abs(x), ne abs(x)!
         // istovetnost (AUDIT-048): 1/(x − 2) = 1/(x − 2), x/x = 1, √x = √x veljajo za vsak x, kjer sta strani definirani
         // L − R je konstanta c: x = x + 10⁻¹² in x/x = 2 nimata rešitve (prej »x ∈ ℝ« oziroma »x = −100«)
         const id = ast.ops.length === 1 && cmp ? identityOf(cmp, env, v, fnOf(ast.terms[0], v), fnOf(ast.terms[1], v)) : null;
@@ -1620,8 +1576,7 @@ export function analyze(text, env = {}) {
           const op = ast.ops[0];
           const cond = holds && id.cond ? { cond: id.cond } : {};
           if (op === "=") return holds ? { kind: "solve", v, all: true, roots: [], complex: [], ...cond, tex, plot } : { kind: "solve", v, none: true, roots: [], complex: [], tex, plot };
-          // a ≤ a velja povsod v definicijskem območju, a < a nikjer
-          return { kind: "ineq", v, intervals: holds ? [{ lo: -Infinity, loIn: false, hi: Infinity, hiIn: false }] : [], ...cond, tex, plot };
+          return { kind: "ineq", v, ...istovetnaNeenacba(holds, holds ? poliImenovalcev(ast.terms, v, scope)?.poli : null, cond), tex, plot }; // a ≤ a velja povsod v območju, a < a nikjer
         }
         if (ast.ops.length === 1 && ast.ops[0] === "=") {
           const L = fnOf(ast.terms[0], v);
@@ -1641,7 +1596,7 @@ export function analyze(text, env = {}) {
         const P = PERIOD[unitOf(env)];
         const periodic = TRIG.test(raw) && pairs.every(([L, R]) => isPeriodic((x) => L(x) - R(x), P));
         const lists = periodic ? [] : ast.terms.slice(0, -1).map((t, i) => polyRootsOf(t, ast.terms[i + 1], v, scope, run));
-        const res = (ast.ops.length === 1 && !periodic && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists);
+        const res = (!periodic && ((ast.ops.length === 1 && exactPiecewiseEquation(ast.terms, v, scope, ast.ops[0])) || exactCompound(ast.terms, ast.ops, v, scope))) || solveIneq(pairs, ast.ops, v, periodic ? P : 0, lists, periodic ? null : poliImenovalcev(ast.terms, v, scope));
         const full = res.intervals.length === 1 && res.intervals[0].lo === -Infinity && res.intervals[0].hi === Infinity;
         return { ...res, ...(periodic && res.intervals.length && !full ? { interval: periodTex(unitOf(env), comma), periodic: true } : {}), tex, plot };
       }
@@ -1681,13 +1636,12 @@ function identityOf([l, , rr], env, v, L, R) {
   }
   if (r?.kind !== "cas" || typeof r.resTex !== "string") return null;
   if (r.resTex === "0") return { c: 0, cond: r.cond || "" };
-  // rezultat brez neznanke: predznak konstante iz vrednosti strani v točki, kjer sta definirani
-  if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z])`).test(r.resTex.replace(/\\[A-Za-z]+/g, " "))) return null;
-  for (const x of [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013]) {
-    const d = L(x) - R(x);
-    if (typeof d === "number" && Number.isFinite(d) && d !== 0) return { c: d, cond: r.cond || "" };
-  }
-  return null;
+  // rezultat brez neznanke (indeks je v TeX-u »x_{1}«, AUDIT-338; grško ime še številsko: razlika je povsod enaka)
+  if (new RegExp(`(?<![A-Za-z])${v}(?![A-Za-z0-9])`).test(r.resTex.replace(/_\{([^{}]*)\}/g, "_$1").replace(/\\[A-Za-z]+/g, " "))) return null;
+  const t = [0.37, 1.3, -0.7, 2.9, 5.1, -3.3, 17.3, 0.013].map((x) => [L(x), R(x), x]).filter(([a, b]) => typeof a === "number" && typeof b === "number" && Number.isFinite(a - b));
+  const ds = t.map(([a, b]) => a - b); // šum zaokrožitve: le |x| < 10 (10^φ + 5 − 10^φ pri 17,3 je 0 ali 32)
+  if (/[^\w]/.test(v) && t.some(([a, b, x], i) => Math.abs(x) < 10 && Math.abs(ds[i] - ds[0]) > 1e-6 * Math.max(1, Math.abs(ds[0]), Math.abs(a), Math.abs(b)))) return null;
+  return ds.some((d) => d !== 0) ? { c: ds.find((d) => d !== 0), cond: r.cond || "" } : null; // predznak konstante
 }
 
 // Ali pogoj (TeX »x \ge 1,\; x \ne 2«) velja natanko tam, kjer sta L in R končni? Preverjeno na mreži točk.
@@ -1783,11 +1737,10 @@ function system(parts, env) {
     const Gs = lines.map((l) => {
       const L = l.run(l.ast.terms[0]);
       const R = l.run(l.ast.terms[1]);
-      return (vec) => {
-        const s = Object.create(l.scope);
-        U.forEach((u, j) => (s[u] = vec[j]));
-        return L(s) - R(s);
-      };
+      const sc = (vec) => Object.assign(Object.create(l.scope), Object.fromEntries(U.map((u, j) => [u, vec[j]])));
+      const G = (vec) => L(sc(vec)) - R(sc(vec));
+      G.mera = (vec) => Math.abs(L(sc(vec))) + Math.abs(R(sc(vec))); // velikost členov: merilo za šum
+      return G;
     });
     const res = solveLinear(Gs, U);
     if (res) return { ...res, tex, plot };

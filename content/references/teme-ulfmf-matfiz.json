@@ -1,0 +1,204 @@
+{
+  "topicItems": {
+    "UNI-ULFMF-MATFIZ/posebne-funkcije": [
+      {
+        "title": "Legendreovi in drugi ortogonalni polinomi (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 276)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=276",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: Legendreovi polinomi, njihova ortogonalnost in generirajoča funkcija ter drugi ortogonalni polinomi; razdelek ima naloge.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Besselova enačba (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 300)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=300",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: rešitve Besselove enačbe, lastnosti Besselovih funkcij in v naslednjem razdelku nihanje krožne membrane.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Electric Field Boundary Value Problems (Electromagnetic Field Theory, 4. poglavje)",
+        "url": "https://ocw.mit.edu/courses/res-6-002-electromagnetic-field-theory-a-problem-solving-approach-spring-2008/MITRES_6_002S08_chapter4.pdf",
+        "source": "MIT OpenCourseWare",
+        "author": "Markus Zahn",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Laplaceova enačba v valjnih in krogelnih koordinatah: kako separacija spremenljivk vodi do Besselovih funkcij in Legendreovih polinomov; na koncu so naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-MATFIZ/gradient-divergenca-in-rotor": [
+      {
+        "title": "Vektorske diferencialne operacije (Analiza II, od str. 177)",
+        "url": "https://users.fmf.uni-lj.si/globevnik/skriptaII.pdf#page=177",
+        "source": "UL FMF",
+        "author": "Josip Globevnik, Miha Brojan",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: skalarno in vektorsko polje, odvod v dani smeri, gradient, divergenca in rotor.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Divergence and Curl (Calculus Volume 3)",
+        "url": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+        "source": "OpenStax",
+        "author": "Gilbert Strang, Edwin “Jed” Herman",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Divergenca in rotor z nazorno razlago, veliko rešenimi zgledi in nalogami na koncu razdelka.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Orthogonal Coordinate Systems (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/19%3A_Mathematical_Methods_for_Classical_Mechanics/19.04%3A_Appendix_-_Orthogonal_Coordinate_Systems",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Krivočrtne koordinate: polarne, valjne in krogelne z enotskimi vektorji; na koncu so naloge.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Vector Differential Calculus (Variational Principles in Classical Mechanics)",
+        "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)/19%3A_Mathematical_Methods_for_Classical_Mechanics/19.08%3A_Appendix_-_Vector_Differential_Calculus",
+        "source": "LibreTexts",
+        "author": "Douglas Cline",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Pregled operatorja nabla: gradient, divergenca, rotor in Laplaceov operator, tudi v krivočrtnih koordinatah.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-MATFIZ/krivuljni-in-ploskovni-integrali": [
+      {
+        "title": "Krivuljni in ploskovni integrali ter integralski izreki (Analiza II, od str. 187)",
+        "url": "https://users.fmf.uni-lj.si/globevnik/skriptaII.pdf#page=187",
+        "source": "UL FMF",
+        "author": "Josip Globevnik, Miha Brojan",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenska skripta: krivuljni in ploskovni integral skalarnega in vektorskega polja, Gaussov in Stokesov izrek z dokazi.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Flux and the Divergence Theorem (18.02SC)",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/part-b-flux-and-the-divergence-theorem/",
+        "source": "MIT OpenCourseWare",
+        "author": "Denis Auroux",
+        "lang": "en",
+        "type": "tecaj",
+        "desc": "Sklop učnih enot o pretoku skozi ploskev in Gaussovem izreku s posnetki predavanj ter nalogami z rešitvami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Line Integrals and Stokes’ Theorem (18.02SC)",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/part-c-line-integrals-and-stokes-theorem/",
+        "source": "MIT OpenCourseWare",
+        "author": "Denis Auroux",
+        "lang": "en",
+        "type": "tecaj",
+        "desc": "Sklop učnih enot o krivuljnih integralih v prostoru, potencialnih poljih in Stokesovem izreku s posnetki in nalogami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Stokes’ Theorem (Calculus Volume 3)",
+        "url": "https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem",
+        "source": "OpenStax",
+        "author": "Gilbert Strang, Edwin “Jed” Herman",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Stokesov izrek z rešenimi zgledi, zvezo s Faradayevim zakonom in nalogami na koncu razdelka.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-MATFIZ/parcialne-diferencialne-enacbe": [
+      {
+        "title": "Parcialne diferencialne enačbe: valovna enačba (od str. 43)",
+        "url": "https://users.fmf.uni-lj.si/saksida/Analiza4A.pdf#page=43",
+        "source": "UL FMF",
+        "author": "Pavle Saksida",
+        "lang": "sl",
+        "type": "zapiski",
+        "desc": "Slovenski zapiski: valovna enačba, od strani 54 pa toplotna enačba na končnem nosilcu z različnimi robnimi pogoji in s Fourierovo transformacijo.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Nihanje strune (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 245)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=245",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: valovna enačba za struno, separacija spremenljivk in pot do Sturm-Liouvillovega problema.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "The 1-D Heat Equation (18.303)",
+        "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/heateqni/",
+        "source": "MIT OpenCourseWare",
+        "author": "Matthew Hancock",
+        "lang": "en",
+        "type": "zapiski",
+        "desc": "Izpeljava difuzijske (toplotne) enačbe, brezdimenzijska oblika, separacija spremenljivk in Fourierove vrste za različne robne pogoje.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Problems for The 1-D Heat Equation (18.303)",
+        "url": "https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/resources/probhei/",
+        "source": "MIT OpenCourseWare",
+        "author": "Matthew Hancock",
+        "lang": "en",
+        "type": "naloge",
+        "desc": "Naloge iz enorazsežne toplotne enačbe; rešitve so objavljene na strani z nalogami istega predmeta.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ],
+    "UNI-ULFMF-MATFIZ/potencne-in-fourierove-vrste": [
+      {
+        "title": "Fourierove vrste (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 188)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=188",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: razvoj periodične funkcije in konvergenca Fourierove vrste.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Fourierova transformacija (Uvod v diferencialne enačbe, kompleksno in Fourierovo analizo, od str. 210)",
+        "url": "https://users.fmf.uni-lj.si/magajna/Matematika4FIZ/knjiga.pdf#page=210",
+        "source": "UL FMF",
+        "author": "Bojan Magajna",
+        "lang": "sl",
+        "type": "ucbenik",
+        "desc": "Slovenski učbenik: definicija in lastnosti Fourierove transformacije ter njena zveza s konvolucijo.",
+        "license": "prost dostop"
+      },
+      {
+        "title": "Fourier Series: Basics (18.03SC)",
+        "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/fourier-series-basics/",
+        "source": "MIT OpenCourseWare",
+        "author": "Arthur Mattuck, Haynes Miller, Jeremy Orloff, John Lewis",
+        "lang": "en",
+        "type": "tecaj",
+        "desc": "Učna enota o koeficientih Fourierove vrste in ortogonalnosti s posnetki ter nalogami z rešitvami.",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      {
+        "title": "Taylor and Maclaurin Series (Calculus Volume 2)",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+        "source": "OpenStax",
+        "author": "Gilbert Strang, Edwin “Jed” Herman",
+        "lang": "en",
+        "type": "ucbenik",
+        "desc": "Taylorjeva vrsta, ocena ostanka in razvoji osnovnih funkcij v potenčno vrsto z nalogami na koncu razdelka.",
+        "license": "CC BY-NC-SA 4.0"
+      }
+    ]
+  }
+}

@@ -136,15 +136,15 @@ $n(\mathrm{CO_2}) = \dfrac{\Delta m}{M(\mathrm{CO_2})}$, $m(\mathrm{NaHCO_3}) = 
 
 1. Enačba: $\mathrm{NaHCO_3 + CH_3COOH \rightarrow CH_3COONa + H_2O + CO_2}$. Sol s kisom ne da plina.
 2. Masa se zmanjša, ker plin uide iz čaše. Izguba mase je torej masa ogljikovega dioksida.
-3. $n(\mathrm{CO_2}) = \dfrac{2{,}20\,\mathrm{g}}{44{,}01\,\mathrm{g/mol}} = 0{,}0500\,\mathrm{mol}$
+3. $n(\mathrm{CO_2}) = \dfrac{2{,}20\,\mathrm{g}}{44{,}01\,\mathrm{g/mol}} \approx 0{,}0500\,\mathrm{mol}$
 4. Razmerje koeficientov je $1 : 1$, zato je $n(\mathrm{NaHCO_3}) = 0{,}0500\,\mathrm{mol}$.
-5. $m(\mathrm{NaHCO_3}) = 0{,}0500\,\mathrm{mol} \cdot 84{,}01\,\mathrm{g/mol} = 4{,}20\,\mathrm{g}$
+5. $m(\mathrm{NaHCO_3}) = 0{,}0500\,\mathrm{mol} \cdot 84{,}01\,\mathrm{g/mol} \approx 4{,}20\,\mathrm{g}$
 6. Zadnja dva koraka naredi sam: izračunaj $w$ in del cene, ki odpade na primesi.
 
 :::premisli
 Koliko je $w$ in koliko centov od $1{,}20\,\mathrm{€}$ plačaš za primesi?
 ---
-$w = \dfrac{4{,}20\,\mathrm{g}}{5{,}00\,\mathrm{g}} = 0{,}840$, torej $84{,}0\,\%$ sode. Primesi je $16{,}0\,\%$, zanje plačaš $0{,}16 \cdot 1{,}20\,\mathrm{€} = 0{,}19\,\mathrm{€}$, torej $19$ centov.
+$w = \dfrac{4{,}20\,\mathrm{g}}{5{,}00\,\mathrm{g}} = 0{,}840$, torej $84{,}0\,\%$ sode. Primesi je $16{,}0\,\%$, zanje plačaš $0{,}16 \cdot 1{,}20\,\mathrm{€} \approx 0{,}19\,\mathrm{€}$, torej $19$ centov.
 :::
 
 ## Pogoste napake
@@ -222,7 +222,7 @@ oznakay: 150,9 | 150,9
 = 2,10 g | 0,02
 ~ 1,10 | To je masa ogljikovega dioksida, ki je ušel. Iz nje izračunaj še maso sode.
 ~ 0,58 | Molski masi si uporabil v obratnem razmerju. $m = n \cdot M(\mathrm{NaHCO_3})$, kjer je $n = \dfrac{1{,}10}{44{,}01}$.
-> Izguba mase je $152{,}0 - 150{,}9 = 1{,}1\,\mathrm{g}$ $\mathrm{CO_2}$, to je $0{,}0250\,\mathrm{mol}$. Množina sode je enaka, $0{,}0250 \cdot 84{,}01 = 2{,}10\,\mathrm{g}$.
+> Izguba mase je $152{,}0 - 150{,}9 = 1{,}1\,\mathrm{g}$ $\mathrm{CO_2}$, to je približno $0{,}0250\,\mathrm{mol}$. Množina sode je enaka, $0{,}0250 \cdot 84{,}01 \approx 2{,}10\,\mathrm{g}$.
 
 ? Razvrsti korake poskusa, s katerim preveriš, ali prašek iz trgovine vsebuje sodo bikarbono.
 1. Nadeni zaščitna očala.

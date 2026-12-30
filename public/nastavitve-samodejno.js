@@ -64,9 +64,28 @@ const vrednosti = (c) => Object.fromEntries(Object.entries(c).map(([k, z]) => [k
 
 const enako = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
-// beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo) → profil; shranjeno(profil), napolni(): app.js;
+// En zavihek naenkrat pošilja nastavitve profila (AUDIT-304): starejša zahteva prvega zavihka, ki je še na poti, sicer
+// prepiše novejšo izbiro drugega. Brskalnik brez zaklepov (ali stran brez https) pošlje kot prej. Na drug zavihek čaka
+// največ KLJUC_MS (dlje kot rok zahteve v app.js), nato pošlje brez zaklepa, da sprememba nikoli ne obvisi.
+const KLJUC_MS = 20_000;
+export async function poVrsti(id, delo, { locks = globalThis.navigator?.locks, cakaj = KLJUC_MS } = {}) {
+  if (!locks) return delo();
+  const stop = new AbortController();
+  const ura = setTimeout(() => stop.abort(), cakaj);
+  let zacetek = false;
+  try {
+    return await locks.request(kljucCaka(id), { signal: stop.signal }, () => ((zacetek = true), clearTimeout(ura), delo()));
+  } catch (err) {
+    if (zacetek) throw err;
+    return delo();
+  } finally {
+    clearTimeout(ura);
+  }
+}
+
+// beri(): polja obrazca; idProfila(): odprt profil; shrani(id, telo), svez(id) → profil; shranjeno(profil), napolni(): app.js;
 // nalaga(): predmeti študijskega programa so še na poti; stanje("ok" | "napaka" | "zavrnjeno" | "tiho", err, prvic).
-export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS }) {
+export function samodejno({ beri, idProfila, shrani, svez = async () => null, shranjeno, napolni, osvezi = napolni, nalaga = () => false, stanje, shramba = vNapravi(), cakajMs = CAKAJ_MS, vrstniRed = poVrsti }) {
   let osnova = null; // zadnje stanje obrazca, že primerjano
   let profil = null; // profil, iz katerega je obrazec izpolnjen
   let poteka = null; // obljuba klica na poti (z vsemi, ki mu sledijo)
@@ -81,23 +100,33 @@ export function samodejno({ beri, idProfila, shrani, shranjeno, napolni, nalaga 
     stanje("tiho"); // nič več ne čaka (poslal jo je drug zavihek, čez dan je zastarala): vrstica z napako gre
   };
   const caka = (id) => Object.keys(shramba.beri(id)).length > 0;
+  // Spremembo je poslal drug zavihek: tu velja, kar je zdaj shranjeno, sicer bi obrazec kazal staro in izbire ne bi poslal.
+  async function prevzemi(id) {
+    umiri();
+    const nov = await svez(id).catch(() => null);
+    if (!nov || id !== idProfila() || caka(id)) return; // medtem nova izbira: velja ta in gre za prevzemom
+    shranjeno(nov);
+    osvezi();
+  }
 
   // Vedno odprti profil; spremembe drugega počakajo, da je spet odprt. Obljuba velja, ko ni več česa poslati ali je klic padel.
   function poslji() {
     const id = idProfila();
     if (poteka) return poteka;
-    if (!id || !caka(id)) return Promise.resolve(vNapaki && umiri());
+    const prevzem = vNapaki && !caka(id);
+    if (!id || (!prevzem && !caka(id))) return Promise.resolve(vNapaki && umiri());
     clearTimeout(ura);
-    return (poteka = vrsta(id).finally(() => (poteka = null)));
+    return (poteka = (prevzem ? prevzemi(id).then(() => vrsta(idProfila())) : vrsta(id)).finally(() => (poteka = null)));
   }
 
   async function vrsta(id) {
-    for (; id && caka(id); id = idProfila()) if (!(await posljiPaket(id))) return;
+    for (; id && caka(id); id = idProfila()) if (!(await vrstniRed(id, () => posljiPaket(id)))) return;
   }
 
   // En klic; true = nadaljuj z naslednjim paketom.
   async function posljiPaket(id) {
-    const paket = shramba.beri(id);
+    const paket = shramba.beri(id); // prebran šele zdaj, ko je zavihek na vrsti: zadnja izbira iz vseh zavihkov
+    if (!Object.keys(paket).length) return await prevzemi(id), true;
     const opravi = (polja) => {
       const c = shramba.beri(id);
       for (const k of polja) if (c[k] && c[k].t === paket[k].t && enako(c[k].v, paket[k].v)) delete c[k]; // medtem spremenjeno ostane
@@ -231,10 +260,12 @@ export function initSamodejno(form, d) {
     vrstica.classList.toggle("nedokoncano", !sola);
     vrstica.querySelector("span").textContent = d.t(sola ? "set.autosave" : "set.schoolPending");
   };
+  const napolni = () => (tipka ? (odlozeno = true) : d.napolni());
   const s = samodejno({
     ...d,
     beri,
-    napolni: () => (tipka ? (odlozeno = true) : d.napolni()),
+    napolni,
+    osvezi: () => d.solaIzbrana() && napolni(), // nedokončana izbira šole ostane
     stanje(kaj, err, prvic) {
       const napaka = kaj === "napaka";
       const izGumba = document.activeElement === gumb;

@@ -151,7 +151,7 @@ Implicitni odvod: odvajaj obe strani po $x$, $(y^2)' = 2y\,y'$. Tangenta: $y - y
 **Rešitev:**
 
 1. Točka leži na elipsi: $\frac{16}{25} + \frac{3{,}24}{9} = 0{,}64 + 0{,}36 = 1$.
-2. Odvajamo: $\frac{2x}{25} + \frac{2y\,y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$.
+2. Odvajamo: $\frac{2x}{25} + \frac{2y\,y'}{9} = 0$, zato $y' = -\frac{9x}{25y}$ (za $y \ne 0$).
 3. Vstavimo $T$: $k = -\frac{9 \cdot 4}{25 \cdot 1{,}8} = -\frac{36}{45} = -0{,}8$.
 4. Tangenta: $y - 1{,}8 = -0{,}8(x - 4)$, torej $y = -0{,}8x + 5$.
 5. Odgovor: tangenta na lečo v $T$ je $y = -0{,}8x + 5$. Žarek, ki pade na lečo, se lomi glede na pravokotnico na to premico.
@@ -203,7 +203,7 @@ $(xy)' = 1 \cdot y + x \cdot y'$ (pravilo za odvod produkta), $(y^2)' = 2y\,y'$.
 
 1. Preverimo točko: $1 + 2 + 4 = 7$.
 2. Odvajamo: $2x + y + x\,y' + 2y\,y' = 0$.
-3. Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$.
+3. Izrazimo: $y'(x + 2y) = -(2x + y)$, torej $y' = -\frac{2x + y}{x + 2y}$ (za $x + 2y \ne 0$).
 4. Vstavi točko sam in zapiši tangento.
 
 :::premisli
@@ -311,7 +311,7 @@ d) Točka $B(4, 2)$ leži na $K$. Pojasnite, kaj formula iz a) pove o tangenti v
 **Rešitev:**
 
 1. a) Obe strani odvajamo po $x$, pri tem je $(xy)' = y + x\,y'$ in $(y^2)' = 2y\,y'$: $2x - y - x\,y' + 2y\,y' = 0$.
-2. a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$.
+2. a) $y'(2y - x) = y - 2x$, torej $y' = \dfrac{y - 2x}{2y - x}$ (za $2y - x \ne 0$).
 3. b) Preizkus: $(-2)^2 - (-2) \cdot 2 + 2^2 = 4 + 4 + 4 = 12$, točka $A$ leži na $K$.
 4. b) $k = \dfrac{2 + 4}{4 + 2} = 1$. Tangenta: $y - 2 = x + 2$, torej $y = x + 4$.
 5. b) Normala ima smerni koeficient $-1$: $y - 2 = -(x + 2)$, torej $y = -x$.

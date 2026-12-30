@@ -49,7 +49,7 @@ Tok teče samo, če je krog **sklenjen**. Če ga kjer koli prekinemo (odpremo st
 - Skozi vse porabnike teče **enak tok**: $I = I_1 = I_2$.
 - Napetost vira se **porazdeli** med porabnike: $U = U_1 + U_2$. V poskusu: $3\,\text{V} + 3\,\text{V} = 6\,\text{V}$.
 - Če en porabnik izpade (pregori, odklopimo ga), se prekine **celoten** krog in vsi porabniki ugasnejo.
-- Več ko je porabnikov, manjši je tok, zato žarnice svetijo šibkeje.
+- Več ko je enakih žarnic, manjši je tok, zato svetijo šibkeje.
 
 **5. Vzporedna vezava.** Povezava »vsaka s svojo žico« je **vzporedna vezava**. Točki, kjer se žica razcepi ali spet združi, rečemo **vozlišče**. Del kroga med dvema vozliščema je **veja**. Pri vzporedni vezavi je vsak porabnik v svoji veji, zato ima tok več poti.
 

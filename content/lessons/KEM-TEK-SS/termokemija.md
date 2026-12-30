@@ -121,7 +121,7 @@ $n = \dfrac{m}{M}$, nato $Q = \dfrac{n}{\nu}\,|\Delta H|$
 
 **Rešitev:**
 
-1. Množina vodika: $n = \dfrac{1000\,\mathrm{g}}{2{,}016\,\mathrm{g/mol}} = 496{,}0\,\mathrm{mol}$.
+1. Množina vodika: $n = \dfrac{1000\,\mathrm{g}}{2{,}016\,\mathrm{g/mol}} \approx 496{,}0\,\mathrm{mol}$.
 2. Delimo s koeficientom, ker $\Delta H$ velja za $2\,\mathrm{mol}$ vodika: $\dfrac{n}{\nu} = \dfrac{496{,}0}{2} = 248{,}0\,\mathrm{mol}$.
 3. $Q = 248{,}0 \cdot 483{,}6 = 119\,932{,}8$, torej $Q \approx 1{,}20 \cdot 10^5\,\mathrm{kJ}$.
 4. Odgovor: zgorevanje kilograma vodika sprosti približno $120\,\mathrm{MJ}$ toplote.
@@ -165,8 +165,8 @@ Hessov zakon: $\Delta H = 4\,\Delta H_1 - \Delta H_2$, nato $Q = n\,|\Delta H|$
 2. Na levi potrebujemo $4\,\mathrm{H_2}$, zato (1) pomnožimo s 4: $4 \cdot (-241{,}8) = -967{,}2\,\mathrm{kJ/mol}$.
 3. Seštejemo: $4\,\mathrm{H_2} + 2\,\mathrm{O_2} + \mathrm{CO_2} + 2\,\mathrm{H_2O} \rightarrow 4\,\mathrm{H_2O} + \mathrm{CH_4} + 2\,\mathrm{O_2}$. Kisik in dve molekuli vode se pokrajšajo, ostane iskana enačba.
 4. $\Delta H = -967{,}2 + 802{,}3 = -164{,}9\,\mathrm{kJ/mol}$.
-5. Množina: $n(\mathrm{CO_2}) = \dfrac{1000}{44{,}01} = 22{,}72\,\mathrm{mol}$. Koeficient $\mathrm{CO_2}$ je 1, zato je to tudi množina reakcije.
-6. $Q = 22{,}72 \cdot 164{,}9 = 3746{,}5\,\mathrm{kJ}$.
+5. Množina: $n(\mathrm{CO_2}) = \dfrac{1000}{44{,}01} \approx 22{,}72\,\mathrm{mol}$. Koeficient $\mathrm{CO_2}$ je 1, zato je to tudi množina reakcije.
+6. $Q = 22{,}72 \cdot 164{,}9 \approx 3746{,}5\,\mathrm{kJ}$.
 7. Odgovor: reakcija je eksotermna, $\Delta H = -164{,}9\,\mathrm{kJ/mol}$; za kilogram $\mathrm{CO_2}$ mora hladilni sistem odvesti približno $3{,}75\,\mathrm{MJ}$.
 
 ### Primer 4: zdaj ti
@@ -183,7 +183,7 @@ $Q = C_\mathrm{kal}\,\Delta T$, $n = \dfrac{m}{M}$, $\Delta H = -\dfrac{Q}{n}$
 **Rešitev:**
 
 1. Kalorimeter je sprejel $Q = 10{,}00 \cdot 2{,}970 = 29{,}70\,\mathrm{kJ}$.
-2. Množina etanola: $n = \dfrac{1{,}000}{46{,}07} = 0{,}02171\,\mathrm{mol}$.
+2. Množina etanola: $n = \dfrac{1{,}000}{46{,}07} \approx 0{,}02171\,\mathrm{mol}$.
 3. Zdaj izračunaj sam $\Delta H$ in pazi na predznak.
 
 :::premisli
@@ -220,9 +220,9 @@ Predstavljaj si entalpijo kot višino nadstropja v stavbi. Vsaka snov stanuje v 
 
 ## Drugače: Iz vsakdanjega življenja
 
-Na embalaži živil piše energijska vrednost, na primer $1500\,\mathrm{kJ}$ na $100\,\mathrm{g}$. To je toplota gorenja, kakršno merijo v bombnem kalorimetru: hrano sežgejo v kisiku in izmerijo, za koliko se segreje voda.
+Na embalaži živil piše energijska vrednost, na primer $1500\,\mathrm{kJ}$ na $100\,\mathrm{g}$. Izračunajo jo iz sestave živila. Osnova so meritve v bombnem kalorimetru (hrano sežgejo v kisiku in izmerijo, za koliko se segreje voda), popravljene za del, ki ga telo ne izkoristi.
 
-Telo hrane ne sežge s plamenom, ampak v dolgi verigi korakov v celicah. Kljub temu dobi iz glukoze enako energijo, kot bi jo dala v kalorimetru, saj so začetne snovi (glukoza in kisik) in končne ($\mathrm{CO_2}$ in voda) enake. To je Hessov zakon v tvojem telesu. Prav zato lahko podatek iz kalorimetra natisnejo na embalažo.
+Telo hrane ne sežge s plamenom, ampak v dolgi verigi korakov v celicah. Kljub temu dobi iz glukoze enako energijo, kot bi jo dala v kalorimetru, saj so začetne snovi (glukoza in kisik) in končne ($\mathrm{CO_2}$ in voda) enake. To je Hessov zakon v tvojem telesu. Prav zato so meritve iz kalorimetra osnova za podatek na embalaži.
 
 ## Preveri se
 
@@ -244,7 +244,7 @@ Telo hrane ne sežge s plamenom, ampak v dolgi verigi korakov v celicah. Kljub t
 + Metan da več toplote na mol, vodik pa na gram.
 - Na gram dasta enako, ker oba zgorita do vode.
 ~ Ogljik v metanu doda maso; na gram dobiš $50{,}0\,\mathrm{kJ}$ pri metanu in $119{,}9\,\mathrm{kJ}$ pri vodiku.
-> Na gram: vodik $\frac{241{,}8}{2{,}016} = 119{,}9\,\mathrm{kJ/g}$, metan $\frac{802{,}3}{16{,}04} = 50{,}0\,\mathrm{kJ/g}$. Zato rakete, kjer šteje vsak kilogram, rade uporabljajo vodik.
+> Na gram: vodik $\frac{241{,}8}{2{,}016} \approx 119{,}9\,\mathrm{kJ/g}$, metan $\frac{802{,}3}{16{,}04} \approx 50{,}0\,\mathrm{kJ/g}$. Zato rakete, kjer šteje vsak kilogram, rade uporabljajo vodik.
 
 ? Rešitev za gorenje hidrazina $\mathrm{N_2H_4(l) + O_2(g) \rightarrow N_2(g) + 2\,H_2O(g)}$ ima napako. V katerem koraku? Podatki: $\Delta H_\mathrm{f}(\mathrm{N_2H_4}) = +50{,}6$, $\Delta H_\mathrm{f}(\mathrm{H_2O, g}) = -241{,}8\,\mathrm{kJ/mol}$.
 Korak 1: produkti $2 \cdot (-241{,}8) + 0 = -483{,}6$. Korak 2: reaktanti $50{,}6 + 0 = 50{,}6$. Korak 3: $\Delta H = -483{,}6 + 50{,}6 = -433{,}0\,\mathrm{kJ/mol}$.
@@ -284,7 +284,7 @@ napis: 0,3; 8,2 | H v kJ/mol | desno
 = 4,32 g | 0,05
 ~ 0,178 | To je množina magnezija v mol. Pomnoži še z molsko maso.
 ~ 4319 | $Q$ je bil v J, entalpija pa v kJ/mol. Pred deljenjem pretvori $62\,700\,\mathrm{J} = 62{,}7\,\mathrm{kJ}$.
-> $Q = 250 \cdot 4{,}18 \cdot 60 = 62\,700\,\mathrm{J} = 62{,}7\,\mathrm{kJ}$; $n = \frac{62{,}7}{352{,}9} = 0{,}1777\,\mathrm{mol}$; $m = 0{,}1777 \cdot 24{,}31 = 4{,}32\,\mathrm{g}$.
+> $Q = 250 \cdot 4{,}18 \cdot 60 = 62\,700\,\mathrm{J} = 62{,}7\,\mathrm{kJ}$; $n = \frac{62{,}7}{352{,}9} \approx 0{,}1777\,\mathrm{mol}$; $m = 0{,}1777 \cdot 24{,}31 \approx 4{,}32\,\mathrm{g}$.
 
 <<RACUN
 kemija: 2 H2 + O2 -> 2 H2O

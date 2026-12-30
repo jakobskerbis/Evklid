@@ -86,7 +86,7 @@ Markovnikovo pravilo; $n = \dfrac{m}{M}$; razmerje $1 : 1$
 1. Dvojna vez je med $\mathrm{CH_2}$ in ogljikom z dvema metiloma. $\mathrm{H^+}$ se veže na $\mathrm{CH_2}$, ker tako nastane terciarni karbokation $(\mathrm{CH_3})_3\mathrm{C^+}$.
 2. Nanj se veže $\mathrm{Br^-}$: nastane 2-bromo-2-metilpropan.
 3. $n = \dfrac{5{,}611\,\mathrm{g}}{56{,}11\,\mathrm{g/mol}} = 0{,}1000\,\mathrm{mol}$; adicija je $1 : 1$, zato je toliko tudi produkta.
-4. $m = 0{,}1000\,\mathrm{mol} \cdot 137{,}02\,\mathrm{g/mol} = 13{,}70\,\mathrm{g}$.
+4. $m = 0{,}1000\,\mathrm{mol} \cdot 137{,}02\,\mathrm{g/mol} \approx 13{,}70\,\mathrm{g}$.
 
 Odgovor: nastane $13{,}70\,\mathrm{g}$ 2-bromo-2-metilpropana.
 

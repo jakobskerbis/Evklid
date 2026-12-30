@@ -63,7 +63,7 @@ Vzorec velja v splošnem in mu rečemo **pravilo za potenco**:
 
 $$(x^n)' = n\,x^{n-1}$$
 
-Velja tudi za negativne in racionalne eksponente, na primer $\left(\frac{1}{x}\right)' = (x^{-1})' = -\frac{1}{x^2}$. Posebna primera: $x' = 1$ in odvod konstante je $0$, saj je graf konstante vodoravna premica.
+Velja tudi za negativne ($x \ne 0$) in racionalne eksponente ($x > 0$), na primer $\left(\frac{1}{x}\right)' = (x^{-1})' = -\frac{1}{x^2}$. Posebna primera: $x' = 1$ in odvod konstante je $0$, saj je graf konstante vodoravna premica.
 
 **4. Odvod kot funkcija.** Za vsak $x$ lahko izračunamo $f'(x)$. Tako dobimo novo funkcijo $f'$, **odvod funkcije** $f$. Postopku rečemo **odvajanje**.
 
@@ -87,7 +87,7 @@ Prava pravila so:
 
 $$(f \cdot g)' = f' \cdot g + f \cdot g'$$
 
-$$\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$$
+$$\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2} \qquad (g(x) \ne 0)$$
 
 Pri **sestavljeni funkciji** $f(g(x))$ ločimo zunanjo funkcijo $f$ in notranjo $g$. Odvajamo zunanjo (notranjo pustimo pri miru) in pomnožimo z odvodom notranje:
 
@@ -256,12 +256,12 @@ $$(c f)' = c f', \quad (f + g)' = f' + g'$$
 
 $$(f g)' = f' g + f g'$$
 
-$$\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$$
+$$\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}, \quad g(x) \ne 0$$
 
 $$\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$$
 
 - Najprej odvajaj, nato vstavi točko.
-- $f' > 0$: funkcija narašča; $f' < 0$: pada.
+- $f' > 0$ na intervalu: funkcija tam narašča; $f' < 0$: pada.
 
 **Višja raven:**
 
@@ -281,7 +281,7 @@ $$(2^x)' = 2^x \ln 2$$
 - $(x^n)' = n x^{n-1}$, $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$ (na pamet)
 - $(e^x)' = e^x$, $(\ln x)' = \frac{1}{x}$ (na pamet)
 - $(f g)' = f' g + f g'$ (na pamet)
-- $\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$ (na pamet)
+- $\left(\frac{f}{g}\right)' = \frac{f' g - f g'}{g^2}$, $g(x) \ne 0$ (na pamet)
 - $\bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x)$ (na pamet)
 
 **Postopek**
@@ -289,7 +289,7 @@ $$(2^x)' = 2^x \ln 2$$
 2. Uporabi ustrezno pravilo; konstanta ima odvod $0$.
 3. Pri sestavljeni funkciji pomnoži še z notranjim odvodom.
 4. Šele nato vstavi točko: $f'(a)$ je smerni koeficient tangente.
-5. Predznak $f'$ pove, kje funkcija narašča ($f' > 0$) in kje pada.
+5. Predznak $f'$ na intervalu pove, ali funkcija tam narašča ($f' > 0$) ali pada ($f' < 0$).
 
 **Pazi na**
 - Produkt: $(x^2 \sin x)' = 2x \sin x + x^2 \cos x$, ne $2x \cos x$.
@@ -323,7 +323,7 @@ c) Zapišite enačbo tangente na graf funkcije $f$ v točki z absciso $2$. V kak
 
 1. a) $f(1) = 4$ in $f(4) = 1$, zato je diferenčni količnik $\dfrac{f(4) - f(1)}{4 - 1} = \dfrac{1 - 4}{3} = -1$.
 2. a) To je smerni koeficient sekante skozi točki $(1, 4)$ in $(4, 1)$ grafa, torej povprečna sprememba funkcije na intervalu $[1, 4]$.
-3. b) $\dfrac{f(2 + h) - f(2)}{h} = \dfrac{\frac{4}{2 + h} - 2}{h} = \dfrac{4 - 4 - 2h}{h(2 + h)} = \dfrac{-2}{2 + h}$ (krajšamo $h \ne 0$).
+3. b) $\dfrac{f(2 + h) - f(2)}{h} = \dfrac{\frac{4}{2 + h} - 2}{h} = \dfrac{4 - 4 - 2h}{h(2 + h)} = \dfrac{-2}{2 + h}$ (krajšamo $h$; $h \ne 0$ in $h \ne -2$).
 4. b) $f'(2) = \lim\limits_{h \to 0} \dfrac{-2}{2 + h} = -1$.
 5. c) $f(2) = 2$, zato je tangenta $y = 2 - 1 \cdot (x - 2) = -x + 4$.
 6. c) Sekanta iz a) je $y = 4 - (x - 1) = -x + 5$. Premici imata enak smerni koeficient $-1$, zato sta vzporedni.
@@ -340,7 +340,7 @@ d) Poiščite vse točke na grafu funkcije $g(x) = \tan x$, $-\frac{\pi}{2} < x 
 
 **Rešitev:**
 
-1. a) Diferenčni količnik je $\dfrac{\sqrt{x + h} - \sqrt{x}}{h}$. Razširimo ga s $\sqrt{x + h} + \sqrt{x}$: $\dfrac{(x + h) - x}{h\,(\sqrt{x + h} + \sqrt{x})} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}}$.
+1. a) Diferenčni količnik je $\dfrac{\sqrt{x + h} - \sqrt{x}}{h}$ ($h \ne 0$, $x + h \ge 0$). Razširimo ga s $\sqrt{x + h} + \sqrt{x}$: $\dfrac{(x + h) - x}{h\,(\sqrt{x + h} + \sqrt{x})} = \dfrac{1}{\sqrt{x + h} + \sqrt{x}}$.
 2. a) Ko gre $h \to 0$, gre $\sqrt{x + h} \to \sqrt{x}$, zato je limita enaka $\dfrac{1}{2\sqrt{x}}$. Torej $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$.
 3. b) Pravilo za kvocient $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$ uporabimo z $u = \sin x$ in $v = 1 + \cos x$, kjer je $u' = \cos x$ in $v' = -\sin x$. Imenovalec je $(1 + \cos x)^2$, števec pa $(1 + \cos x)\cos x + \sin^2 x = \cos x + \cos^2 x + \sin^2 x$.
 4. b) Ker je $\sin^2 x + \cos^2 x = 1$, je števec enak $1 + \cos x$. Okrajšamo: $\dfrac{1 + \cos x}{(1 + \cos x)^2} = \dfrac{1}{1 + \cos x}$ (za $\cos x \ne -1$).

@@ -125,6 +125,17 @@ const NAPRAVE = {
         await slikaj(`${pred}odspodaj`);
         if (pred) await tipke("ArrowUp", 9); else await ponastavi();
       };
+      // IZBERI=<imena s seznama delov, ločena z vejico>: vsak del ali skupina posebej v prerezu (IZBERI_CELOTA: v celem pogledu)
+      const slikajIzbran = async (izbran, pogled) => {
+        const g = p.locator("button, [role=button]").filter({ hasText: new RegExp(`^\\s*${izbran}\\s*$`) }).first();
+        await g.click({ timeout: 8000 });
+        await p.waitForTimeout(1500);
+        await slikaj(`${pogled}-${izbran.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]+/g, "-")}`);
+        await p.keyboard.press("Escape");
+        if ((await g.getAttribute("aria-pressed").catch(() => null)) === "true") await g.click({ timeout: 8000 }).catch(() => {});
+        await p.waitForTimeout(800);
+      };
+      for (const izbran of (process.env.IZBERI_CELOTA || "").split(",").filter(Boolean)) if (!samoPrerez) await slikajIzbran(izbran, "izbran");
       if (process.env.KOTI && !samoPrerez) await koti();
       if (!samoPrerez) {
         // zadaj: od zadaj IN spodaj (diafragmalna ploskev, zadnji žlebovi; kot fotografija preparata od zadaj spodaj), ne
@@ -202,6 +213,7 @@ const NAPRAVE = {
         await slikaj("prerez");
         await slikajMere("prerez");
         if (process.env.KOTI_PREREZ) await koti("prerez-");
+        for (const izbran of (process.env.IZBERI || "").split(",").filter(Boolean)) await slikajIzbran(izbran, "prerez-izbran");
         const blizje = p.locator('[aria-label="Približaj"]').first();
         for (let i = 0; i < 2; i++) await blizje.click().catch(() => {});
         await slikaj("prerez-blizu");

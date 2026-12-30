@@ -46,7 +46,7 @@ napis: 4,9; 3,3 | V_0 = d^3 | sredina
 podnapis: Vsak atom »zasede« kocko s prostornino V₀ = d³.
 :::
 
-Za vodo ($M = 18\,\mathrm{kg/kmol}$, $\rho = 1000\,\mathrm{kg/m^3}$) dobimo $V_0 = 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
+Za vodo ($M = 18\,\mathrm{kg/kmol}$, $\rho = 1000\,\mathrm{kg/m^3}$) dobimo $V_0 \approx 3{,}0 \cdot 10^{-29}\,\mathrm{m^3}$ in $d \approx 3 \cdot 10^{-10}\,\mathrm{m}$. Atomi in majhne molekule so veliki okoli $10^{-10}\,\mathrm{m}$ ($0{,}1\,\mathrm{nm}$). To je le ocena velikostnega reda: atomi niso kocke, med njimi so vrzeli.
 
 V plinu pri sobnih pogojih zavzame kilomol okoli $25\,\mathrm{m^3}$, voda pa le $0{,}018\,\mathrm{m^3}$. Prostornina na molekulo je okoli $1400$-krat večja, razdalje pa okoli $\sqrt[3]{1400} \approx 11$-krat. Molekule plina so torej majhne v primerjavi z razdaljami med njimi. V modelu **idealnega plina** so zato drobne kroglice, ki druga na drugo delujejo le ob trkih.
 
@@ -66,7 +66,7 @@ za železo pa $1{,}2 \cdot 10^{-29}\,\mathrm{m^3}$. Atom zlata je celo nekoliko 
 
 $$\overline{W}_k = \frac{3}{2} k T$$
 
-Ta enačba je na prilogi. Konstanta $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ je **Boltzmannova konstanta** (v lekciji o plinski enačbi $k_B$). To je plinska konstanta, preračunana na eno molekulo: $k = R/N_A$. Pri $300\,\mathrm{K}$ je $\overline{W}_k = 6{,}2 \cdot 10^{-21}\,\mathrm{J}$, enako za helij, dušik in ogljikov dioksid.
+Ta enačba je na prilogi. Konstanta $k = 1{,}38 \cdot 10^{-23}\,\mathrm{J/K}$ je **Boltzmannova konstanta** (v lekciji o plinski enačbi $k_B$). To je plinska konstanta, preračunana na eno molekulo: $k = R/N_A$. Pri $300\,\mathrm{K}$ je $\overline{W}_k \approx 6{,}2 \cdot 10^{-21}\,\mathrm{J}$, enako za helij, dušik in ogljikov dioksid.
 
 Lažje molekule so zato hitrejše. Iz $\overline{W}_k = m_0 v^2/2$, kjer je $m_0 = M/N_A$ masa ene molekule, dobiš značilno hitrost molekule. Za dušik pri $300\,\mathrm{K}$ je okoli $520\,\mathrm{m/s}$, hitreje od zvoka. Temperatura je torej mera za povprečno kinetično energijo molekul; pri absolutni ničli bi gibanje zamrlo.
 

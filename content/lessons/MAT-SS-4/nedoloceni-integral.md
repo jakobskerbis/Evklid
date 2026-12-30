@@ -49,12 +49,12 @@ Bobnar iz uvoda: število udarcev $N(t)$ ima odvod $60 + 12t$, zato je $N(t) = 6
 | $f(x)$ | $\int f(x)\,dx$ | opomba |
 |---|---|---|
 | $x^n$ | $\dfrac{x^{n+1}}{n+1} + C$ | $n \ne -1$ |
-| $\dfrac{1}{x}$ | $\ln\lvert x\rvert + C$ | $x \ne 0$ |
+| $\dfrac{1}{x}$ | $\ln\lvert x\rvert + C$ | na intervalu brez $0$ |
 | $e^x$ | $e^x + C$ | |
 | $\cos x$ | $\sin x + C$ | |
 | $\sin x$ | $-\cos x + C$ | |
 
-Pri $\sin x$ pazi na minus. Za potence lahko zapišemo tudi formulo:
+Pri $\sin x$ pazi na minus. Za potence z $n \ne -1$ lahko zapišemo tudi formulo:
 
 $$\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$$
 
@@ -188,7 +188,7 @@ $$\int f(x)\,dx = F(x) + C$$
 | $f(x)$ | $\int f(x)\,dx$ |
 |:-:|:-:|
 | $x^n$, $n \ne -1$ | $\frac{x^{n+1}}{n+1} + C$ |
-| $\frac{1}{x}$ | $\ln\lvert x\rvert + C$ |
+| $\frac{1}{x}$ (na intervalu brez $0$) | $\ln\lvert x\rvert + C$ |
 | $e^x$ | $e^x + C$ |
 | $\cos x$ | $\sin x + C$ |
 | $\sin x$ | $-\cos x + C$ |
@@ -204,7 +204,7 @@ $$\int f(x)\,dx = F(x) + C$$
 **Formule**
 - $\int f(x)\,dx = F(x) + C$, kjer $F'(x) = f(x)$ (na pamet)
 - $\int x^n\,dx = \frac{x^{n+1}}{n+1} + C$, $n \ne -1$ (na pamet)
-- $\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ (na pamet)
+- $\int \frac{1}{x}\,dx = \ln\lvert x\rvert + C$ na intervalu, ki ne vsebuje $0$ (na pamet)
 - $\int e^x\,dx = e^x + C$ (na pamet)
 - $\int \sin x\,dx = -\cos x + C$, $\int \cos x\,dx = \sin x + C$ (na pamet)
 - (višja raven) nova spremenljivka: $u = g(x)$, $du = g'(x)\,dx$ (na pamet)

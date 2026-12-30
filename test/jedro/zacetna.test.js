@@ -141,3 +141,9 @@ test("sklop na Učni poti: gumb »Test sklopa« (pred priporočenim sklopom »Pr
   assert.equal(t("xp.r.placement"), "Test sklopa", "XP za opravljen test sklopa");
   assert.equal(t("pn.quizTitle"), "Preizkus znanja", "preizkus v pilotu ostane »Preizkus znanja«");
 });
+
+test("AUDIT-319: kartica na vrhu Učne poti se izriše tudi brez povzetka XP (pot iz paketa vaj brez povezave)", () => {
+  const html = xpCardHtml(t, { p: { next: { id: "t1", name: "Ulomki" } }, done: false, scan: false, games: false });
+  assert.match(html, /data-open="t1"/);
+  assert.match(html, /<div class="xp-stats"><\/div>/);
+});

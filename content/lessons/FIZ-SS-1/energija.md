@@ -389,7 +389,7 @@ v_1, v_2 | hitrost v stanju 1 in 2; pri slapovih hitrost vode na dnu | | m/s
 v_0 | začetna hitrost | | m/s
 W | mehanska energija | W = W_k + W_p + W_{pr} | J
 W_1, W_2 | mehanska energija v stanju 1 in 2 | | J
-A_{tr} | delo trenja | A_{tr} = W_2 - W_1 | J | negativno, ker trenje nasprotuje gibanju
+A_{tr} | delo trenja | A_{tr} = W_2 - W_1 | J | negativno, ker trenje nasprotuje drsenju
 F_g | teža | F_g = mg | N
 k | prožnostni koeficient vzmeti | | N/m
 x | raztezek ali skrček vzmeti | | m | glede na ravnovesno lego

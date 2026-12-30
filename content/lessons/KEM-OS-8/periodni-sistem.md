@@ -145,7 +145,7 @@ V kateri periodi in skupini je kalij?
 ## Pogoste napake
 
 - **Zamenjava skupine in periode.** Učenec postavi magnezij (2, 8, 2) v 2. periodo, ker ima $2$ zunanja elektrona. Popravek: perioda (vrstica) = lupine, skupina (stolpec) = zunanji elektroni.
-- **»Prištejem 10 vedno.«** Učenec atom z 2 zunanjima elektronoma postavi v 12. skupino. Desetico prištejemo le pri skupinah od $13$ do $18$, ker so pred njimi skupine prehodnih kovin. Popravek: pri $1$ ali $2$ zunanjih elektronih je skupina $1$ ali $2$.
+- **»Prištejem 10 vedno.«** Učenec atom z 2 zunanjima elektronoma postavi v 12. skupino. Desetico prištejemo le pri skupinah od $13$ do $18$, ker so pred njimi skupine prehodnih kovin. Popravek: pri $1$ ali $2$ zunanjih elektronih je skupina $1$ ali $2$ (izjema je helij).
 - **Štetje vseh elektronov namesto valenčnih.** Klor ima $17$ elektronov in je v 17. skupini, a to je naključje: brom ima $35$ elektronov in je prav tako v 17. skupini. Popravek: za skupino štej le zunanje elektrone.
 - **»Sosedje v vrstici so si podobni.«** Natrij in magnezij sta soseda, a imata različno število valenčnih elektronov. Popravek: podobni so si elementi v istem *stolpcu*.
 - **»Vodik je kovina, ker je v 1. skupini«** in **»vse nekovine so plini«.** Vodik je nekovina. Žveplo, ogljik in jod so trdne nekovine, brom je tekoč. Popravek: kovine prepoznaš po lastnostih in po legi levo od stopničaste črte; vodik je edina nekovina na levi strani.
@@ -217,7 +217,7 @@ Atomi kovin imajo običajno malo valenčnih elektronov (1 do 3), atomi nekovin v
 - korak 3
 ~ Zadnje število je $2$, zato ta korak drži.
 + korak 4
-> Pri $1$ ali $2$ valenčnih elektronih je številka skupine enaka njihovemu številu. Desetico prištejemo le pri skupinah od $13$ do $18$. Atom je kalcij v 4. periodi in 2. skupini.
+> Pri $1$ ali $2$ valenčnih elektronih je številka skupine enaka njihovemu številu (izjema je helij). Desetico prištejemo le pri skupinah od $13$ do $18$. Atom je kalcij v 4. periodi in 2. skupini.
 
 ? Element je v 3. periodi in 14. skupini. Koliko elektronov ima njegov nevtralni atom?
 - $17$

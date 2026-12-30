@@ -11,9 +11,10 @@ const fs = require("node:fs");
 const os = require("node:os");
 const net = require("node:net");
 const path = require("node:path");
-const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..", "..");
+// Playwright šele ob zagonu brskalnika: modul uvozi tudi meritev-zmogljivosti.mjs, ki brez brskalnika (--samo, testi) teče brez njega.
+const zagonBrskalnika = () => require("playwright").chromium.launch();
 const args = process.argv.slice(2);
 const arg = (n) => (args.indexOf(n) >= 0 ? args[args.indexOf(n) + 1] : null);
 const ONLY = arg("--samo");
@@ -359,7 +360,7 @@ module.exports = { DEVICES, SLOW_4G, cdpSetup, freePort, PAGE_MERI };
 
 if (require.main === module) (async () => {
   const { base, srv, dir } = await startServer();
-  const browser = await chromium.launch();
+  const browser = await zagonBrskalnika();
   const all = {};
   try {
     const id = await onboardOnce(browser, base);

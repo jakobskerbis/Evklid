@@ -33,7 +33,7 @@ Pri več odsekih seštej poti in posebej čase:
 
 $$\bar v = \frac{s_1 + s_2 + \dots}{t_1 + t_2 + \dots}$$
 
-Čas posameznega odseka dobiš iz njegove poti in hitrosti, na primer $t_1 = \dfrac{s_1}{v_1}$. Sredina hitrosti $\dfrac{v_1 + v_2}{2}$ je pravilna samo takrat, ko sta odseka trajala enako dolgo.
+Čas posameznega odseka dobiš iz njegove poti in hitrosti, na primer $t_1 = \dfrac{s_1}{v_1}$. Sredina hitrosti $\dfrac{v_1 + v_2}{2}$ je pri različnih hitrostih pravilna samo takrat, ko sta odseka trajala enako dolgo.
 
 :::premisli
 Tabela kaže le en primer. Pot do okna in nazaj prehodiš s poljubnima različnima hitrostma $v_1$ in $v_2$. Ali je povprečna hitrost vedno manjša od $\dfrac{v_1 + v_2}{2}$ ali je lahko tudi večja? Zakaj?

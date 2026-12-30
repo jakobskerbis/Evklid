@@ -219,7 +219,7 @@ async function rezerviraj(znesek, { nov = false } = {}) {
 }
 const aplikacijaUsd = () => store.db.prepare("SELECT COALESCE(SUM(cost_usd), 0) AS s FROM usage").get().s;
 const porabljeno = () => aplikacijaUsd() + ocenjevalciUsd;
-// Koliko klicev aplikacije je šlo na kateri model: brez tega bi se zavrnjen nov model videl le kot opozorilo v dnevniku.
+// Koliko zapisov porabe aplikacije je na katerem modelu (en zapis je lahko več klicev, npr. sprotni pregled z vajo): brez tega bi se zavrnjen nov model videl le kot opozorilo v dnevniku.
 const klicevPoModelu = () => Object.fromEntries(store.db.prepare("SELECT model || ' ' || kind AS k, COUNT(*) AS n FROM usage GROUP BY 1 ORDER BY 1").all().map((r) => [r.k, r.n]));
 const META = (s) => `\n<<META subject=${s.subject} topic="${s.subject}" error=0 mode=${s.solving_mode} flag=none done=0>>`;
 
@@ -345,7 +345,7 @@ const pov = povzetek(izid);
 const md = `### Zlati nabor${KANDIDAT ? " (kandidat)" : ""}${DEL ? `, del ${DEL}` : ""}\n\n${tabela(pov)}\n\nOcenjenih ${izid.filter((r) => r.koncna).length}/${primeri.length}; strošek aplikacija ${aplikacijaUsd().toFixed(3)} $, ocenjevalci ${ocenjevalciUsd.toFixed(3)} $${ustavljeno ? ` (ustavljeno pred mejo ${MAX_USD} $)` : ""}.`;
 console.log(`\n${md}`);
 if (Object.keys(neveljavne).length) console.log(`Neveljavne ocene ocenjevalcev: ${Object.entries(neveljavne).map(([k, n]) => `${k} ${n}`).join(", ")}`);
-console.log(`Klici aplikacije po modelu: ${JSON.stringify(klicevPoModelu())}`);
+console.log(`Zapisi porabe po modelu: ${JSON.stringify(klicevPoModelu())}`);
 console.log(`Izid: ${OUT}${S_ZAUPNO && KLJUC ? " (šifriran)" : ""}`);
 fs.rmSync(tmp, { recursive: true, force: true });
 process.exit(izid.some((r) => r.koncna) ? 0 : 1);

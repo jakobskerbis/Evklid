@@ -880,7 +880,8 @@ export function exactRoots(cs) {
   });
 }
 
-const relHoldsSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : s === 0);
+// »≠« (AUDIT-288): prej je padel v privzeto s === 0 in sodil ravno obratno
+const relHoldsSign = (s, op) => (op === "<" ? s < 0 : op === ">" ? s > 0 : op === "<=" ? s <= 0 : op === ">=" ? s >= 0 : op === "!=" || op === "≠" ? s !== 0 && s === s : s === 0);
 // interval { lo, hi, loClosed, hiClosed } ali { point } s krajišči Surd (null = neskončno)
 function inSet(ivs, x) {
   return ivs.some((iv) => {
