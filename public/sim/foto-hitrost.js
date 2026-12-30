@@ -113,11 +113,11 @@ const polKupcka = (kos, pk, meta) => {
 };
 
 // Mehurčki kot na fotografiji: prozorna sredina, temen rob (popolni odboj) in majhen odsev luči levo zgoraj.
-function okvirMehurckov(P, ...okno) {
+function okvirMehurckov(P, rob, ...okno) { // rob = kako temen je obris mehurčka (v povečavi 1; na glavni sliki je mehurček manjši od 1 mm in obris komaj viden)
   const c = okvirPlasti(P, ...okno), id = `${P.g._uid}f${okno[0]}`;
   c.setAttribute("class", "lab-foto-mehurcki");
   const gr = s("radialGradient", { id: `${id}-mehur`, cx: 0.5, cy: 0.5, r: 0.5, fx: 0.33, fy: 0.3 }, c);
-  for (const [q, b, a] of [[0, 255, 0.95], [0.12, 255, 0.85], [0.24, 255, 0.12], [0.66, 235, 0.1], [0.84, 48, 0.42], [0.94, 40, 0.5], [1, 90, 0.2]]) s("stop", { offset: q, "stop-color": `rgb(${b},${b},${b})`, "stop-opacity": a }, gr);
+  for (const [q, b, a] of [[0, 255, 0.95], [0.12, 255, 0.85], [0.24, 255, 0.12], [0.66, 235, 0.1], [0.84, 48, 0.42], [0.94, 40, 0.5], [1, 90, 0.2]]) s("stop", { offset: q, "stop-color": `rgb(${b},${b},${b})`, "stop-opacity": b < 100 ? a * rob : a }, gr);
   c._uid = id;
   return c;
 }
@@ -176,7 +176,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
   if (st.prelito) o.slika("m-prelito", s("g", { class: "lab-foto-hit-prelito" }, g));
   if (kos && st.mehurcki) {
     const w = 2 * polKupcka(kos, pk, meta) * kx;
-    mehurcki(okvirMehurckov(P, 0, 0, 400, 300), { x: cx, w, y0: yD - 2, y1: yL + 1, n: [0, 5, 12, 22, 36][st.mehurcki], r: [0.35, 0.9], v: 150 * k, key: 3 });
+    mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x: cx, w, y0: yD - 2, y1: yL + 1, n: [0, 8, 20, 36, 60][st.mehurcki], r: [0.25, 0.6], v: 150 * k, key: 3 });
   }
   napis(o, S.tehtnica[0], 292, "tehtnica 0,01 g");
   napis(o, S.stoparica[0], 292, "štoparica");
@@ -192,7 +192,7 @@ export function risiMarmor(o, meta, st, P, mehurcki) {
     if (hp - hh > 0.6) penaPovecave(o, w, "dnoM-pena", { cx: D.dno[0], yD: D.dno[1], h0: hh, h1: hp, k: kd, kx: meta.merila.vodoravno.dnoM, polmer: F.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoM * Math.PI) / 180) });
     w.okvir();
     napis(o, ox + ow, oy + oh + 14, `dno bučke, ${String(kd / k).replace(".", ",")}×`, "lbl", "end", PISAVA);
-    if (st.mehurcki) mehurcki(okvirMehurckov(P, ox, oy, ow, oh), { x: ox + D.kup[0], w: 2 * polKupcka(kos, pk, meta) * meta.merila.vodoravno.dnoM, y0: oy + D.kup[1] - 6, y1: oy + D.dno[1] - hh * kd + 2, n: [0, 6, 15, 28, 48][st.mehurcki], r: [0.6, 2.2], v: 40 * kd, key: 9 });
+    if (st.mehurcki) mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + D.kup[0], w: 2 * polKupcka(kos, pk, meta) * meta.merila.vodoravno.dnoM, y0: oy + D.kup[1] - 6, y1: oy + D.dno[1] - hh * kd + 2, n: [0, 9, 22, 42, 70][st.mehurcki], r: [0.4, 1.8], v: 40 * kd, key: 9 });
   }
   stanje(o, st, (z, q) => {
     zaslonBesedilo(z, S.lcdTehtnica, meta.zasloni.tehtnica, q.masa ?? "", "g", "lab-foto-hit-lcd");
@@ -271,7 +271,7 @@ export function risiPeroksid(o, meta, st, K, P, mehurcki) {
     o.slika("m-pena", s("g", { "clip-path": `url(#${id})`, class: "lab-foto-hit-pena" }, g), { transform: `translate(${S.os} ${S.buckaDno}) scale(${q}) translate(${-M[0]} ${-M[1]})` });
   }
   const h = visinaIzProstornine(K.bucka.VodH, st.V), x = S.kovina[0];
-  if (st.kat && st.mehurcki) mehurcki(okvirMehurckov(P, 0, 0, 400, 300), { x, w: 34, y0: S.buckaDno - 1, y1: S.buckaDno - h * K.merila.kovine + 1, n: [0, 4, 10, 18, 28][st.mehurcki], r: [0.35, 0.9], v: 120, key: 3 });
+  if (st.kat && st.mehurcki) mehurcki(okvirMehurckov(P, 0.55, 0, 0, 400, 300), { x, w: 34, y0: S.buckaDno - 1, y1: S.buckaDno - h * K.merila.kovine + 1, n: [0, 7, 17, 30, 48][st.mehurcki], r: [0.25, 0.6], v: 120, key: 3 });
   if (st.kat) {
     const w = o.okno("dnoP"), [ox, oy, ow, oh] = o.okna.dnoP, kd = meta.merila.dnoP, D = meta.sidra.p.dno;
     const d = plast(w);
@@ -281,7 +281,7 @@ export function risiPeroksid(o, meta, st, K, P, mehurcki) {
     if (st.pena > 2) penaPovecave(o, w, "dnoP-pena", { cx: D[0], yD: D[1], h0, h1, k: kd, kx: meta.merila.vodoravno.dnoP, polmer: meta.bucka.polmer, sin: Math.sin((meta.merila.visinaKamere.dnoP * Math.PI) / 180) });
     w.okvir();
     label(w.zunaj, 75, 13, "dno bučke, 4×", "lbl small");
-    if (st.mehurcki) mehurcki(okvirMehurckov(P, ox, oy, ow, oh), { x: ox + D[0], w: 110, y0: oy + D[1] - 4, y1: oy + D[1] - h * kd + 2, n: [0, 6, 14, 26, 42][st.mehurcki], r: [0.6, 2.1], v: 40 * kd, key: 9 });
+    if (st.mehurcki) mehurcki(okvirMehurckov(P, 0.8, ox, oy, ow, oh), { x: ox + D[0], w: 110, y0: oy + D[1] - 4, y1: oy + D[1] - h * kd + 2, n: [0, 9, 21, 38, 62][st.mehurcki], r: [0.4, 1.7], v: 40 * kd, key: 9 });
   }
   stanje(o, st);
 }

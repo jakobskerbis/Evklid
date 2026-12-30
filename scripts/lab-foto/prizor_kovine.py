@@ -13,6 +13,7 @@ import bmesh
 import bpy
 from lab_prizori import *  # noqa: F401,F403  (Pogled, studio, telo, prostornina, okvir_predmetov, modeli)
 import lab_modeli as M
+from prizor_slina import prozorne_sence
 
 V_RAZ = 50.0           # mL raztopine (POSODA_K.V)
 LREF = 40.0            # mm: barvaRaztopine(c, 4) v modelu je barva pri 4 cm
@@ -271,8 +272,10 @@ def kovine():
     def os_x(o):
         o.rotation_euler = (0, math.radians(90), 0)
         return o
+    steklo_br = steklo("steklo-brizga")
+    prozorne_sence(["steklo-brizga"], 0.30)             # svetloba skozi valj: s kavstikami vred je bat v valju enako svetel kot zunaj
     os_x(vrtenina("brizga", [(1.0, 70.0), (2.6, 70.0), (2.6, 79.0), (6.0, X0 - 3), (ro - 2, X0 - 3), (ro, X0 - 1), (ro, XE - 0.6), (ro - 0.4, XE),
-                             (ri + 0.4, XE), (ri, XE - 0.6), (ri, X0 + 0.6), (ri - 0.6, X0), (1.0, X0), (1.0, 70.0)], steklo(), 128, zb, (0, 0, ZB)))
+                             (ri + 0.4, XE), (ri, XE - 0.6), (ri, X0 + 0.6), (ri - 0.6, X0), (1.0, X0), (1.0, 70.0)], steklo_br, 128, zb, (0, 0, ZB)))
     o1, o2 = BR["obroc"]
     os_x(vrtenina("prijemka", [(ro + 0.1, o1), (ro + 3.5, o1), (ro + 4, o1 + 0.5), (ro + 4, o2 - 0.5), (ro + 3.5, o2), (ro + 0.1, o2), (ro + 0.1, o1)], alu, 96, zb, (0, 0, ZB)))
     SX, SY = (o1 + o2) / 2, 75.0
@@ -283,8 +286,18 @@ def kovine():
     valj("st-vijak", 4, 16, jeklo, zb, (SX - 28, SY, ZB), os="x")
     valj("st-krilo", 8, 4, crna, zb, (SX - 32, SY, ZB), os="x", posnetje=1)
     # ---- bat: v valju (V = 0), zunaj valja (V = 100, brez valja), na pultu (izpadel), za lupo (V = 50)
-    # brušeno steklo bata: mlečno belo (sipanje na hrapavi površini), le delno prosojno
-    brus = snov("bat-brus", (0.93, 0.94, 0.94), 0.55, prosojnost=0.55, ior=N_STEKLO)
+    # brušeno steklo bata: mlečno belo (sipanje na hrapavi površini), komaj prosojno
+    brus = snov("bat-brus", (0.95, 0.96, 0.965), 0.42, prosojnost=0.12, ior=N_STEKLO, zrnatost=0.25, merilo=2600)
+    # črni zasloni nad brizgo in pod njo (temna robova stekla) in dolg svetel trak (odsev vzdolž valja); vidni le skozi steklo in v odsevih
+    crn = snov("zaslon-crn", (0.004, 0.004, 0.004), 0.9)
+    for ime, z_ in (("nad", ZB + 62), ("pod", ZB - 120)):
+        o = kvader(f"brizga-zaslon-{ime}", 330, 160, 1, crn, "brizga-zaslon", (X0 + 90, 95 if z_ > ZB else 60, z_))
+        o.visible_camera = o.visible_shadow = o.visible_diffuse = o.visible_glossy = False  # v odsevu bi palico stojala prerezal rob zaslona
+    o = kvader("brizga-odsev", 420, 46, 1, svetilo("brizga-trak", (1, 1, 1), 5.0), "brizga-zaslon", (X0 + 90, -210, ZB + 190)); o.rotation_euler.x = math.radians(45)
+    o.visible_camera = o.visible_shadow = o.visible_diffuse = o.visible_transmission = False
+    o.active_material.cycles.emission_sampling = "NONE"  # trak je samo odsev, bata ne osvetljuje
+    # sloj bata zunaj valja nima pulta: nadomesti ga ploskev, ki daje samo odbito svetlobo
+    o = kvader("brizga-odboj", 1800, 700, 1, snov("odboj-bel", (0.80, 0.81, 0.80), 0.9), "brizga-odboj", (0, -60, -1)); o.visible_camera = o.visible_shadow = False
     def bat(ime, zb_, xf, os_=(0, 0, ZB)):
         B = BAT
         o = vrtenina(ime, [(0, xf), (B["r"] - 0.5, xf), (B["r"], xf + 0.5), (B["r"], xf + B["dolzina"]), (B["rr"], xf + B["dolzina"]), (B["rr"], xf + B["dolzina"] + B["rocaj"] - 1),
@@ -335,6 +348,7 @@ def kovine():
     Lp = Pogled("lupa", 236, 80, 4.0, (XC, 0, ZB - 2), (118, 40), visina=0.0)
     pr, pd, pl = P.projekcija, D.projekcija, Lp.projekcija
     osn = ["studio", "pult", "stalno"]
+    osb = osn + ["brizga-zaslon"]                       # sloji, na katerih je vidna brizga
 
     def okvir(Pg, x0, z0, x1, z1, y0=0.0, y1=0.0, rob=2):
         a, b = Pg.projekcija((x0, y1, z1)), Pg.projekcija((x1, y0, z0))
@@ -344,7 +358,7 @@ def kovine():
     ok_bn = okvir(P, X0 - 4, ZB - ro - 2, XE + 1, ZB + ro + 2, -ro, ro)
     ok_bz = okvir(P, XE - 1, ZB - ro - 2, X0 + 100 * BR["mm_ml"] + BAT["dolzina"] + BAT["rocaj"] + 2, ZB + ro + 2, -ro, ro)
     sloji = [
-        dict(ime="kovine", pogled=P, vidno=osn),
+        dict(ime="kovine", pogled=P, vidno=osb),
         dict(ime="k-bucka", pogled=P, vidno=osn + ["bucka-prazna"], izrez=ok_p),
         dict(ime="k-bucka-polna", pogled=P, vidno=osn + ["bucka-polna", "sonda-n"], izrez=ok_p),
         dict(ime="k-bucka-polna-debelina", pogled=P, vidno=["deb-bucka-n"], vrsta="debelina", izrez=ok_p),
@@ -352,8 +366,8 @@ def kovine():
         dict(ime="k-bucka-zamasek-debelina", pogled=P, vidno=["deb-bucka-r"], vrsta="debelina", izrez=ok_p),
         dict(ime="k-casa", pogled=P, vidno=osn + ["casa-polna", "sonda-c"], izrez=ok_p),
         dict(ime="k-casa-debelina", pogled=P, vidno=["deb-casa"], vrsta="debelina", izrez=ok_p),
-        dict(ime="k-bat-noter", pogled=P, vidno=osn + ["bat-noter"], izrez=ok_bn),
-        dict(ime="k-bat-zunaj", pogled=P, vidno=["studio", "bat-zunaj"], vrsta="prosojno", izrez=ok_bz),
+        dict(ime="k-bat-noter", pogled=P, vidno=osb + ["bat-noter"], izrez=ok_bn),
+        dict(ime="k-bat-zunaj", pogled=P, vidno=["studio", "bat-zunaj", "brizga-zaslon", "brizga-odboj"], vrsta="prosojno", izrez=ok_bz),
         dict(ime="k-bat-miza", pogled=P, vidno=["studio", "bat-miza"], lovilci=["pult", "stalno"], vrsta="prosojno", izrez=okvir_predmetov(P, ["bat-miza"], 8)),
         dict(ime="dno-bucka", pogled=D, vidno=osn + ["bucka-polna", "sonda-n"]),
         dict(ime="dno-bucka-debelina", pogled=D, vidno=["deb-bucka-n"], vrsta="debelina"),
@@ -361,8 +375,8 @@ def kovine():
         dict(ime="dno-bucka-z-debelina", pogled=D, vidno=["deb-bucka-r"], vrsta="debelina"),
         dict(ime="dno-casa", pogled=D, vidno=osn + ["casa-polna", "sonda-c"]),
         dict(ime="dno-casa-debelina", pogled=D, vidno=["deb-casa"], vrsta="debelina"),
-        dict(ime="lupa", pogled=Lp, vidno=osn),
-        dict(ime="lupa-bat", pogled=Lp, vidno=osn + ["bat-lupa"]),
+        dict(ime="lupa", pogled=Lp, vidno=osb),
+        dict(ime="lupa-bat", pogled=Lp, vidno=osb + ["bat-lupa"]),
     ]
     for pos in ("bucka", "casa"):
         for obl in ("zvitek", "trak", "zrnca", "prah"):

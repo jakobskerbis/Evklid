@@ -59,13 +59,13 @@ export function risiKovine(o, meta, st, P, mehurcki) {
     s("path", { d, class: "lab-ek-spill-rob" }, g);
     s("path", { d, class: "lab-ek-spill" }, g);
   }
-  // bat: v valju od roba bata do prijemke, zunaj valja od konca valja naprej
+  // bat: v valju (izrez le do stekla, sicer se z batom premakne še stena za njim) od roba bata do prijemke, zunaj valja od konca valja naprej
   const Bz = S.brizga, u = Bz.x100 / 100 - Bz.x0 / 100, izp = meta.brizga.izpadeML;
   const p = Math.max(0, Math.min(izp, st.polozaj || 0));
   if (st.batIzpadel) o.slika("k-bat-miza", g);
   else {
-    const mn = meta.sloji["k-bat-noter"], mz = meta.sloji["k-bat-zunaj"], xf = Bz.x0 + p * u;
-    if (xf < Bz.obroc) o.slika("k-bat-noter", o.izrez(xf, mn.y, Bz.obroc - xf, mn.h, g), { transform: `translate(${(p * u).toFixed(2)} 0)` });
+    const mz = meta.sloji["k-bat-zunaj"], xf = Bz.x0 + p * u;
+    if (xf < Bz.obroc) o.slika("k-bat-noter", o.izrez(xf, Bz.vrh, Bz.obroc - xf, Bz.dno - Bz.vrh, g), { transform: `translate(${(p * u).toFixed(2)} 0)` });
     o.slika("k-bat-zunaj", o.izrez(Bz.konec, mz.y, 400 - Bz.konec, mz.h, g), { transform: `translate(${((p - 100) * u).toFixed(2)} 0)` });
   }
   lestvica(g, Bz.crte, (v) => Bz.x0 + v * u, 0, 100, 0.32, 5.2);

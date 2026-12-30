@@ -35,6 +35,7 @@ def opna(ime="pena-opna"):
     return m
 
 
+# mokra pena: večkratno sipanje med stenami mehurčkov vrne skoraj vso svetlobo; delež, ki ga izris z 1 odbojem v snovi izgubi, je dodan kot šibka lastna svetlost
 def jedro_mat(ime="pena-jedro", moker=False):
     """Drobna pena za velikimi mehurčki: bela, svetloba v njej sipa nekaj mm globoko; moker: s sijajem tekočine."""
     m = bpy.data.materials.get(ime)
@@ -44,8 +45,8 @@ def jedro_mat(ime="pena-jedro", moker=False):
     p = nt.nodes.new("ShaderNodeBsdfPrincipled")
     M._nastavi(p, **{"Base Color": (0.80, 0.80, 0.79, 1), "Roughness": 0.6, "Subsurface Weight": 0.5, "Subsurface Scale": 0.0015, "Subsurface Radius": (1, 1, 1)})
     if moker:
-        M._nastavi(p, **{"Base Color": (0.86, 0.86, 0.85, 1), "Roughness": 0.35, "Coat Weight": 1.0, "Coat Roughness": 0.08})
-    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 900.0
+        M._nastavi(p, **{"Base Color": (0.99, 0.99, 0.985, 1), "Emission Color": (1, 1, 1, 1), "Emission Strength": 0.07, "Roughness": 0.5, "Subsurface Weight": 0.35, "Subsurface Scale": 0.002, "Coat Weight": 0.5, "Coat Roughness": 0.15})
+    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 620.0 if moker else 900.0
     bu = nt.nodes.new("ShaderNodeBump"); bu.inputs["Strength"].default_value = 0.7; bu.inputs["Distance"].default_value = 0.0004; bu.invert = True
     nt.links.new(tc.outputs["Object"], vo.inputs["Vector"]); nt.links.new(vo.outputs["Distance"], bu.inputs["Height"])
     nt.links.new(bu.outputs[0], p.inputs["Normal"]); nt.links.new(p.outputs[0], out.inputs["Surface"])
@@ -111,34 +112,47 @@ def pena_v_bucki(rk, zmin, zmax, seme=5, globina=2.2):
     return me
 
 
-def pena_prelita(zb, premik, rob, vrat, poti, luze, seme=3):
-    """Pena čez rob: venec na ustju bučke, curki po poteh [(x, y, z, polmer)] in luže [(x, y, z, rx, ry, višina)]; mm."""
-    rnd = random.Random(seme); telesa = []
-    for k in range(90):                                              # venec okoli ustja, na strani curka debelejši
-        a = 2 * math.pi * k / 90; d = 0.5 + 0.5 * math.cos(a + 0.75)
-        telesa.append(((vrat + 0.6) * math.cos(a), (vrat + 0.6) * math.sin(a), rob + 0.3 + rnd.uniform(-0.4, 0.4), 1.7 + 1.5 * d + rnd.uniform(-0.3, 0.3)))
-    for (x0, y0, z0, r0), (x1, y1, z1, r1) in (o for pot in poti for o in zip(pot, pot[1:])):
-        l = math.dist((x0, y0, z0), (x1, y1, z1)); n = max(1, int(l / 0.8))
-        for j in range(n):
-            t = (j + rnd.random()) / n; r = r0 + (r1 - r0) * t; q = r * 0.55
-            telesa.append((x0 + (x1 - x0) * t + rnd.uniform(-q, q), y0 + (y1 - y0) * t + rnd.uniform(-q, q) * 0.6, z0 + (z1 - z0) * t + rnd.uniform(-q, q) * 0.6, r * rnd.uniform(0.6, 0.95)))
+def pena_prelita(zb, premik, rob, plasc, jeziki, luze, seme=3):
+    """Pena čez rob: gladka, mokra plast, ki se počasi spušča po steklu in razleze po skledi (ne grudasti curki).
+    plasc(a) → debelina [mm] na ustju pri kotu a; jeziki: poti [(x, y, z, širina, debelina)]; luže [(x, y, z, rx, ry, višina)]; mm.
+    Jedro je strjena in zglajena unija krogel, na njej so posamezni veliki mehurčki, ob robu in v lužah gosteje."""
+    rnd = random.Random(seme); telesa = []; N = mathutils.noise.noise
+    for k in range(150):                                             # venec, ki se je prevrnil čez ustje
+        a = 2 * math.pi * k / 150; d, q = plasc(a)
+        for h in range(3):
+            telesa.append(((q + 0.2 * d) * math.cos(a), (q + 0.2 * d) * math.sin(a), rob + 0.4 - h * 1.1 * d, d * (1.0 + 0.18 * N(mathutils.Vector((3 * math.cos(a), 3 * math.sin(a), h))))))
+    for pot in jeziki:
+        for (x0, y0, z0, w0, d0), (x1, y1, z1, w1, d1) in zip(pot, pot[1:]):
+            n = max(1, int(math.dist((x0, y0, z0), (x1, y1, z1)) / 0.9))
+            for j in range(n):
+                t = j / n; x, y, z, w, d = (p + (q - p) * t for p, q in ((x0, x1), (y0, y1), (z0, z1), (w0, w1), (d0, d1)))
+                L = math.hypot(x, y) or 1; tx, ty = -y / L, x / L      # prečno po obodu bučke
+                for m in range(-3, 4):
+                    s = m / 3 * (1 + 0.35 * N(mathutils.Vector((m * 3.1, z / 7, L / 5))))
+                    g = d * math.sqrt(max(0.05, 1 - 0.85 * min(1, s * s))) * (1 + 0.55 * N(mathutils.Vector((s * 1.8 + 5, z / 5, x / 6))))
+                    k = math.hypot(x + tx * s * w, y + ty * s * w); f = L / k   # ostane na steni bučke
+                    telesa.append(((x + tx * s * w) * f, (y + ty * s * w) * f, z + 0.5 * N(mathutils.Vector((s, z / 5, 9))), max(0.5, g)))
     for x, y, z, rx, ry, h in luze:
-        for _ in range(int(rx * ry * 1.1)):
-            a, q = rnd.uniform(0, 6.28), math.sqrt(rnd.random()); v = h * (1 - 0.75 * q * q) * rnd.uniform(0.8, 1.1) * (1 + 0.25 * math.sin(3 * a + x))
-            q *= 1 + 0.16 * math.sin(2 * a + 1) + 0.10 * math.sin(5 * a)
-            telesa.append((x + rx * q * math.cos(a), y + ry * q * math.sin(a), z + v * 0.25, max(0.7, v * 0.75)))
-    # strjeno telo (prevlečena unija krogel) je jedro, po njegovi površini so mehurčki
+        for _ in range(int(rx * ry * 1.6)):
+            a, q = rnd.uniform(0, 6.28), math.sqrt(rnd.random())
+            obris = 1 + 0.20 * N(mathutils.Vector((1.3 * math.cos(a), 1.3 * math.sin(a), x))) + 0.08 * N(mathutils.Vector((3 * math.cos(a), 3 * math.sin(a), y)))
+            v = h * (1 - q ** 4) ** 0.6 * (1 + 0.25 * N(mathutils.Vector((q * 2 * math.cos(a), q * 2 * math.sin(a), z))))
+            q *= obris; r = max(0.8, 0.55 * v)
+            telesa.append((x + rx * q * math.cos(a), y + ry * q * math.sin(a), z + max(0, v - r), r))
     ob = M.predmet("prelito-jedro", krogle_mreza("prelito-jedro", telesa, jedro_mat("pena-mokra", True)), None, zb, premik)
-    re = ob.modifiers.new("r", "REMESH"); re.mode = "VOXEL"; re.voxel_size = 0.5 * MM
-    gl = ob.modifiers.new("g", "SMOOTH"); gl.factor = 0.7; gl.iterations = 22
+    re = ob.modifiers.new("r", "REMESH"); re.mode = "VOXEL"; re.voxel_size = 0.45 * MM
+    gl = ob.modifiers.new("g", "SMOOTH"); gl.factor = 0.7; gl.iterations = 14
     bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     ob.modifiers.clear(); ob.data = me; M.gladko(me, 180)
     tocke = [(v.co / MM, v.normal.copy()) for v in me.vertices]
-    zl = Zlaganje(0.7)
-    for rmax, rmin, n in ((2.0, 1.3, 500), (1.3, 0.8, 4000), (0.8, 0.4, 26000)):
+    zl = Zlaganje(0.8)
+    for rmax, rmin, n in ((2.3, 1.4, 260), (1.4, 0.8, 3200), (0.8, 0.45, 16000)):
         for _ in range(n):
-            p, nr = tocke[rnd.randrange(len(tocke))]; r = rnd.uniform(rmin, rmax); s = r * rnd.uniform(-0.55, 0.1)
+            p, nr = tocke[rnd.randrange(len(tocke))]
+            if N(p * 0.16) < -0.30 + 0.35 * rnd.random():             # mehurčki so v gnezdih, vmes je drobna, gladka pena
+                continue
+            r = rnd.uniform(rmin, rmax); s = -r * rnd.uniform(0.40, 0.80)   # le kapica gleda iz pene
             zl.dodaj(p.x + nr.x * s, p.y + nr.y * s, p.z + nr.z * s, r)
     M.predmet("prelito-mehurcki", krogle_mreza("prelito-mehurcki", zl.krogle, opna()), None, zb, premik)
 

@@ -121,11 +121,21 @@ def hitrost():
     M.predmet("pb-pena-mehurcki", mreza_p, None, "p-pena", (0, 0, 0)); vrtenina("pb-pena-jedro", ppj, jedro_mat(), 96, "p-pena", (0, 0, 0))
     # ---- pena, ki je šla čez rob: po bučki in čez skledo na ohišje tehtnice (tega dela tehtnica ne tehta več)
     kot = lambda q, a, z: (q * math.cos(a), q * math.sin(a), z)
-    curek = lambda a0, dol, w: [kot(rv_ + 1.6, a0, FL["h"] + 0.5) + (w + 1.0,), kot(rv_ + 1.4, a0 + 0.02, FL["h"] - 10) + (w,), kot(rv_ + 1.0, a0 + 0.05, Hc_ + 2) + (w,)] + \
-        [kot(rz(z) + 0.9, a0 + 0.07 + 0.06 * math.sin(z / 11 + a0), z) + (w * (0.95 + 0.25 * math.sin(z / 6 + 3 * a0)),) for z in range(72, dol, -6)]
-    poti = [curek(-0.95, 5, 3.6), curek(-0.72, 5, 3.4), curek(-0.50, 26, 2.8), curek(-1.75, 58, 2.4), curek(-2.2, 74, 2.0)]
-    pena_prelita("m-prelito", (0, 0, PAN_Z), FL["h"], rv_, poti, [
-        (22, -31, 0.4, 20, 12, 4.6), (40, -22, 0.4, 14, 12, 4.4), (52, -20, 0.8, 11, 11, 4.4), (61, -20, -3.5, 5, 9, 3.4), (67, -21, 72 - PAN_Z, 10, 13, 4.6), (74, -24, 72 - PAN_Z, 5, 8, 3.2)])
+    ustje = lambda a: (1.9 + 2.0 * max(0.0, math.cos(a + 0.85)) + 0.6 * math.sin(3 * a), rv_ + 0.6)
+    # jezik pene: kot a0, do višine dol, polovična širina w in debelina d [mm]; navzdol se oži in konča z zaobljeno kapljo
+    def jezik(a0, dol, w, d, nagib=0.0):
+        vrh, pot = FL["h"], []
+        n = max(6, int((vrh - dol) / 4))
+        for k in range(n + 1):
+            u = k / n; z = vrh + (dol - vrh) * u; R = rv_ if z > Hc_ else rz(z)
+            konec = math.sqrt(max(0.0, 1 - max(0.0, (u - 0.72) / 0.28) ** 2.4))     # zaobljen spodnji rob
+            sir = w * (0.75 + 0.35 * math.sin(math.pi * min(1, u * 1.3)) + 0.16 * math.sin(z / 6.5 + 3 * a0)) * (0.35 + 0.65 * konec)
+            deb = d * (0.85 + 0.25 * math.sin(z / 5.5 + 2 * a0)) * (1 + 0.45 * math.exp(-((u - 0.9) / 0.1) ** 2)) * (0.55 + 0.45 * konec)
+            pot.append(kot(R + 0.35 * deb, a0 + nagib * u + 0.05 * math.sin(z / 12 + a0), z) + (sir, deb))
+        return pot
+    jeziki = [jezik(-0.80, 1, 8.5, 4.2, -0.05), jezik(-1.12, 24, 4.5, 3.4, 0.08), jezik(-1.75, 60, 4.2, 3.0), jezik(-2.35, 80, 3.4, 2.6), jezik(-0.30, 34, 4.4, 3.2)]
+    pena_prelita("m-prelito", (0, 0, PAN_Z), FL["h"], ustje, jeziki, [
+        (24, -29, 0.4, 22, 13, 6.0), (42, -23, 0.4, 16, 13, 5.6), (55, -20, 0.8, 11, 11, 5.4), (62, -20, -3.5, 6, 9, 4.2), (69, -21, 72 - PAN_Z, 12, 14, 5.4), (79, -24, 72 - PAN_Z, 7, 9, 3.8)])
     # ---- vata: rahel kosem v vratu
     vata_telo("vata", (0, 0, PAN_Z + FL["h"] - 1.0), rv_ - t_)
     bucka("mb-vata", V_KIS, "vata", PAN_Z)
