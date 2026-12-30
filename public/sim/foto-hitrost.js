@@ -143,7 +143,7 @@ function penaPovecave(o, w, sloj, { cx, yD, h0, h1, k, kx, polmer, sin }) {
 const KREDA = [232, 231, 226];
 export const motnostPrahu = (kos, mehurcki, masa) => (kos?.oblika === "prah" ? 3 * (mehurcki / 4) * Math.min(1, kos.m / masa) ** 0.5 : 0);
 
-const PRELITO_OD = 12; // levi rob prelite pene ob gladini, v enotah risbe desno od osi bučke: mehurčkov za peno ni videti
+const PRELITO_OD = 10; // levi rob prelite pene ob gladini, v enotah risbe desno od osi bučke: mehurčkov za peno ni videti
 // st (vsi načini): { nacin, V (mL v bučki), kopel (°C) | null, ocala, hitrost, mehurcki 0–4 }
 // marmor: { tekocina, pena (mL), prelito, vata, kos { oblika, m0, m } | null, masa (niz) | null, cas (s) | null }
 export function risiMarmor(o, meta, st, P) {
