@@ -21,12 +21,12 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
+| Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve na kartici (razen preverjenih popravkov kode in B1a), ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
 | Manj kartic: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI popolnoma zelen) nit združi sama. Na tvoji kartici ostanejo videz, vsebina, cene, plačila in vse, kar gre k ljudem ali javno; po razlagi koordinatorja tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost | 30. 12. 2026 | kartica »Limit in manj kartic«, [Koordinacija](../koordinacija.md) §4 |
-| Vsak tvoj trajni ukaz dobijo vse niti obeh profilov: nit ga isti dan vpiše v živi del plošče | 30. 12. 2026 | klepet projekta, [Koordinacija](../koordinacija.md) §1 |
-| Nič se ne objavi brez tvoje kartice | 25. 11. 2026 | B1, B11 |
+| Vsak tvoj ukaz dobijo vse niti obeh profilov: nit ga isti dan vpiše v živi del plošče (po razlagi koordinatorja trajna navodila, ne posamezna opravila) | 30. 12. 2026 | klepet projekta, [Koordinacija](../koordinacija.md) §1 |
+| Nič ne gre k ljudem ali javno brez tvoje kartice (nočna objava združenega na evklid.app gre po [Posodobitvah](../posodobitve.md)) | 25. 11. 2026 | B1, B11 |
 | Izjema: sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, sme brez kartice (s pregledi po [Pregledu](../pregled.md), popolnoma zelenim CI, meritvijo prej in potem ter enako ali boljšo pokritostjo s testi) | 1. 12. 2026 | B1a |
-| Kalkulator ima eno nit; preverjen popravek se združi brez kartice, nova funkcija na tvoji kartici | 24. 11. in 30. 12. 2026 | CLAUDE.md, B34 |
+| Kalkulator ima eno nit; preverjen popravek se združi brez kartice (razlaga koordinatorja), nova funkcija na tvoji kartici | 24. 11. in 30. 12. 2026 | CLAUDE.md, B34 |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | B34, [Koordinacija](../koordinacija.md) |
 | Ničesar ne pošlji ljudem ali javno brez tebe; ključe vpišeš sam | 10. 11. 2026 | B22 |
 | Vsak PR, ki ga nit odpre, takoj spremlja (CI, komentarji) in sproti popravlja | 1. 12. 2026 | B4 |
