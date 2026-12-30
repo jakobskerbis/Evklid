@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: "9d64d32bb503"
+commit: "2ef7b9b22ed8"
 pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T06:02Z
+posodobljeno: 2026-12-30T06:14Z
 prebral: 2026-12-30T05:03Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,15 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-PR #1705 (9d64d32bb): zadnje najdbe pregleda popravljene, čaka na CI in potrditev razlike
+PR #1705 (2ef7b9b22) čaka na kartico j in vrsto #1704, #1702, #1696, #1701
 
 ## Naslednji korak
 
 kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #1701 združeni; nato čiščenje žive table, objava wikija, končno poročilo
+
+## Čaka j
+
+- 2026-12-30 06:14Z: kartica 30. 12.: združitev #1705 (nov tok s pravico pisanja), zapre se #1689
 
 ## Odobritve
 
@@ -38,6 +42,7 @@ kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #17
 
 ## Opravljeno
 
+- 2026-12-30 06:14Z: tedensko opravilo v tej niti (četrtek 10.47); koordinator obveščen
 - 2026-12-30 06:02Z: pečat odločitev, primerjava z main v CI, popolne verige nadomestitev, najdbi CodeQL
 - 2026-12-30 05:47Z: drugi krog preizkusa izgube pogovorov: 17/20 v celoti, 4/4 prekinitve
 - 2026-12-30 05:35Z: dva neodvisna pregleda (koda: 5 P1, vsebina: 2 P1), vse najdbe P1 in P2 popravljene; ADR-000154 do 160 dodani
@@ -49,6 +54,7 @@ kartica j za združitev #1705, ko so testi zeleni in so #1703, #1702, #1696, #17
 
 ## Testi
 
+- 2026-12-30 06:14Z: spomin 38/38 na 2ef7b9b22; CI 9d64d32bb zelen
 - 2026-12-30 06:02Z: spomin 15/15, varovalke 11/11, odobritve 11/11, wiki+velikost+ime 28/28 na 9d64d32bb
 - 2026-12-30 05:47Z: spomin 15/15, varovalke 11/11, odobritve 7/7, wiki+ime+velikost 29/29 na 05121f28
 - 2026-12-30 05:35Z: spomin.test 15/15, spomin-varovalke.test 14/14, wiki in ime 29/29 (30. 12., commit popravkov)
