@@ -4,10 +4,10 @@ stanje: DEJAVNA
 profil: A
 podrocje: projektni spomin, wiki, pravila dela
 veja: claude/project-thread-movcnb
-commit: ff5148a8e47d
+commit: "1fa0f7a0f7aa"
 pr: ["1705"]
 zacetek: 2026-12-30
-posodobljeno: 2026-12-30T06:57Z
+posodobljeno: 2026-12-30T07:24Z
 prebral: 2026-12-30T07:23Z
 ---
 # Vzpostavi trajni projektni spomin Evklida
@@ -26,11 +26,11 @@ Dovoljeno: CLAUDE.md, docs/koordinacija.md, token-rules, pregled, docs/wiki/**, 
 
 ## Zdaj
 
-#1705 usklajen z main (a0c81b1e5), na vrsti za združitev, teče CI
+#1705 združen (1fa0f7a0f), tok spomin.yml deluje na main (zagon 52702315402), wiki objavljen, #1689 zaprt, živa tabla skrčena
 
 ## Naslednji korak
 
-ko je CI zelen: squash merge #1705, sporoči koordinatorju (kalkulatorjev PR čaka), zapri #1689, osvezi, počisti živo tablo, objavi wiki, končno poročilo
+končno poročilo j; nato tedensko vzdrževanje ob četrtkih
 
 ## Odobritve
 
@@ -39,6 +39,7 @@ ko je CI zelen: squash merge #1705, sporoči koordinatorju (kalkulatorjev PR ča
 
 ## Opravljeno
 
+- 2026-12-30 07:24Z: združitev #1705, zaprtje #1689, objava wikija 1798615364-ca84, arhiv table, koordinator obveščen
 - 2026-12-30 06:15Z: rešeno (čaka j): 2026-12-30 06:14Z: kartica 30. 12.: združitev #1705 (nov tok s pravico pisanja), zapre se #1689
 - 2026-12-30 06:14Z: tedensko opravilo v tej niti (četrtek 10.47); koordinator obveščen
 - 2026-12-30 06:02Z: pečat odločitev, primerjava z main v CI, popolne verige nadomestitev, najdbi CodeQL
