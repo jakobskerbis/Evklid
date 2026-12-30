@@ -3,6 +3,13 @@
 > [!info] Samodejna stran, ne urejaj je ročno
 > Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `a996fc0555`. Vsebina nazadnje spremenjena: 2026-12-30 05:09 UTC.
 
+## Dokončaj modularizacijo in varnost strežnika
+
+- **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
+- **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
+- **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt)
+
 ## Izboljšaj 3D modele laboratorija in atlasa
 
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
