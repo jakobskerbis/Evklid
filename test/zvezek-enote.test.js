@@ -52,3 +52,21 @@ test("enote: rezultat z enoto, pretvorba in napaka kalkulatorja", async () => {
   assert.equal((await r("2+3*4")).rez, "= 14");
   assert.equal((await izracunaj("5 km + 300 m", { comma: false })).rez, "= 5.3\\,\\mathrm{km}");
 });
+
+test("enote: število v e-zapisu pred enoto (AUDIT-381)", async () => {
+  const v = (s) => vEnote(s, knownUnit);
+  assert.equal(v("2,5e-3 m → mm"), "0,0025⟦m⟧→⟦mm⟧");
+  assert.equal(v("3E2 m"), "300⟦m⟧");
+  assert.equal(v("1.5e−2 kg"), "0.015⟦kg⟧", "pika in unicode minus");
+  assert.equal(v("5e3 m 2e2 cm"), "5000⟦m⟧ + 200⟦cm⟧", "količini druga ob drugi se seštejeta");
+  assert.equal(v("2e + 3 m"), null, "e brez eksponenta ostane črka (ni račun z enotami)");
+  const r = async (s) => (await izracunaj(s, { comma: true })).rez;
+  assert.equal(await r("2,5e-3 m → mm"), "= 2{,}5\\,\\mathrm{mm}");
+  assert.equal(await r("3e2 m → km"), "= 0{,}3\\,\\mathrm{km}");
+  assert.equal(await r("1e3 kg -> g"), "= 1000000\\,\\mathrm{g}");
+  assert.equal(await r("3e2 m + 2 m"), "= 302\\,\\mathrm{m}");
+  assert.equal(await r("2,5·10^-3 m → mm"), "= 2{,}5\\,\\mathrm{mm}", "zapis z ·10^ kot prej");
+  assert.equal(await r("5e3 m 2e2 cm"), "= 5002\\,\\mathrm{m}");
+  assert.equal(await r("1/2e3 m"), "= 0{,}0005\\,\\mathrm{m}");
+  assert.equal(await r("5e3 eV → keV"), "= 5\\,\\mathrm{keV}");
+});

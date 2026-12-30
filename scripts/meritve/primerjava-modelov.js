@@ -43,7 +43,7 @@ import { getTopic, getPath, learningPathPrompt } from "../../server/vsebina/curr
 import { lessonSummaryForPrompt } from "../../server/vsebina/textbook.js";
 import { EUR_PER_USD } from "../../server/poraba/usage.js";
 import { PROGRAMS } from "../../server/vsebina/university-data.js";
-import { vpisiVKnjigo, knjigaFile } from "../../server/pilot/meritev-po-objavi.js";
+import { vpisiVKnjigo, knjigaFile, razlogNeocenjenih } from "../../server/pilot/meritev-po-objavi.js";
 import { runChecked, summarize, writeMeasurement, measurementError, examplesOf, CONDITIONS, MIN_PRIMERI, GRADER_FINAL_RULE, parseGrade } from "./meritev-natancnosti.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -331,7 +331,7 @@ if (CHECK) {
           return { id: t.id, pogoj: c.kljuc, od: mine.length, napaka: n("napaka"), manjsa_napaka: n("manjsa_napaka"), pravilno: n("pravilno"), razlogi: mine.filter((x) => x.ocena !== "pravilno").map((x) => `${x.ocena}: ${String(x.razlog || "").slice(0, 220)}`) };
         }),
       );
-      fs.writeFileSync(path.resolve(root, IZID), JSON.stringify({ strosek_usd: Number((r.appUsd + r.gradeUsd).toFixed(4)), ponovi: PONOVI, ustavljeno_ob_meji: !!r.stopped, primeri }, null, 1));
+      fs.writeFileSync(path.resolve(root, IZID), JSON.stringify({ strosek_usd: Number((r.appUsd + r.gradeUsd).toFixed(4)), ponovi: PONOVI, ustavljeno_ob_meji: !!r.stopped, neocenjenih: r.failed, razlog_neocenjenih: razlogNeocenjenih(r.neocenjeni.map((x) => x.razlog)), primeri }, null, 1));
     }
     process.exit(0);
   }

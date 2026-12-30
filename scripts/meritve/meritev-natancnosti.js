@@ -374,6 +374,7 @@ export async function runChecked({ tasks, settingsFor, question, grade, group, m
     stopped,
     resumed,
     failed: dead.length,
+    neocenjeni: dead.map(({ id, pogoj, razlog }) => ({ id, pogoj, razlog })),
     appUsd: [...rows, ...dead].reduce((s, r) => s + (r.usd || 0), 0),
     gradeUsd: [...rows, ...dead].reduce((s, r) => s + (r.grade_usd || 0), 0),
     trajanje_min: Math.round((Date.now() - started) / 60000),
