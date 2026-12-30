@@ -65,3 +65,14 @@ test("AUDIT-327: »4x« je 4-krat (kolikokrat, povečava, faktor; pregled #1699)
   );
   assert.equal(sodba({ value: 3 }, "3±1"), "format:chk.number");
 });
+
+test("AUDIT-327: brez modula math (ustno, uganka) izraz za številom ni število (»3√2«)", () => {
+  const r = (v) => checkAnswer({ type: "number", value: 3 }, v).kind;
+  for (const v of ["3√2", "3 √2", "3!", "3+1", "3·2", "3^2"])
+    assert.notEqual(r(v), "correct", v);
+  assert.equal(
+    checkAnswer({ type: "number", value: 2 }, "2√5").kind === "correct",
+    false,
+  );
+  for (const v of ["3", "3,0"]) assert.equal(r(v), "correct", v);
+});

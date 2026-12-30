@@ -339,8 +339,9 @@ function checkNumber(ans, input, opts = {}) {
       // Tudi brez števila na začetku (»(8)«, »√50«): sicer bi učenec brez poskusov ugibal, dokler ne dobi »Vrednost je prava«.
       return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
     }
-    // izraz brez vrednosti (0⁻¹, 5·ln(0), 5^(1/0)): ne beri samo števila na začetku (AUDIT-302)
-    if (p && opts.math && MATH_TAIL.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
+    // izraz brez vrednosti (0⁻¹, 5·ln(0), 5^(1/0)) ali brez modula math (ustno, uganka: »3√2« pri 3): ne beri samo števila na
+    // začetku (AUDIT-302, AUDIT-327); brez math je »5√7« pri 7 še naprej napačen
+    if (p && MATH_TAIL.test(p.unit) && (opts.math || sameValue(ans, p.value))) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   }
   if (!p) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // »2:3:4« pri nalogi brez enote: znak za deljenje ni enota (prej je veljalo kot 2).
