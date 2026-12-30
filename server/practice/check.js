@@ -348,6 +348,8 @@ function checkNumber(ans, input, opts = {}) {
   if (!ans.unit && /^[:÷∶/]/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   // AUDIT-327: ostanek za številom pri nalogi brez enote ni prezrt: »3e999« (prevelik eksponent), »3 ali 4« (dve števili),
   // »3x²«, »3xy« (izraz s spremenljivko) niso odgovor 3; sam »3x« je 3-krat (zgoraj)
+  // »3=4«, »3<4«, »3≠4« (primerjava za številom) ni odgovor 3 (ostanek AUDIT-327, ChatGPT 8213437188)
+  if (!ans.unit && /^(?:[=<>≤≥≠]|!=)/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (!ans.unit && /^[eE][+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.number", message: "Vpiši število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (!ans.unit && /(?:^|[\s;,])[+\-−]?\d/.test(p.unit)) return { kind: "format", code: "chk.oneNumber", message: "Vpiši eno samo število (za decimalno ločilo lahko uporabiš vejico ali piko)." };
   if (!ans.unit && /^[xyzXYZ](?:[xyz²³!]+(?:\^\S*)?|\^\S*)$/.test(p.unit)) return { kind: "wrong", mistake: { code: "chk.expression", params: {}, message: "Naloga sprašuje po enem številu, ti pa si vpisal izraz. Preveri, katero število iščemo, in vpiši samo to število." } };
