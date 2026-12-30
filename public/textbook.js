@@ -844,7 +844,7 @@ async function renderLesson(topicId, name = "", y = 0) {
       ${L.next ? `<button type="button" class="ghost" data-lesson="${esc(L.next.id)}">${esc(L.next.name)} →</button>` : ""}
     </div>
   </section>`;
-  // S testom predznanja sta namig in cilji pod njim: na telefonu so ob odprtju vsi gumbi nad krogi (UX-197).
+  // S testom predznanja sta namig in cilji pod njim: na telefonu je gumb višje in ob odprtju ni pod krogi (UX-197; z več povezavami UX-198).
   const uvodHtml = `${pending ? "" : `<p class="muted tb-sel-hint">${ic("message-circle")}Ti kakšen del ni jasen? Označi ga in pritisni »Razloži«.</p>`}
     ${L.goals ? `<p class="tb-goals"><b>Cilji:</b> ${esc(L.goals)}</p>` : ""}`;
   box.innerHTML = `<div class="tb-lesson-grid${demoHtml ? " has-side" : ""}"><div class="tb-main">

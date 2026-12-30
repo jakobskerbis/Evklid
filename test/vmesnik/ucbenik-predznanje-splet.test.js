@@ -37,7 +37,7 @@ test("telefon 360 × 640, 390 × 664 in 360 × 740: gumb za test predznanja in o
         };
       });
       assert.deepEqual(m.pod, [], `${width} × ${height}: pod krogi`);
-      // 40 px rezerve: WebKit in daljši prevodi besedilo prelomijo drugače kot Chromium.
+      // 40 px rezerve: WebKit besedilo prelomi drugače kot Chromium. Daljši prevodi in lekcije z več povezavami: UX-198.
       assert.ok(m.dno + 40 <= m.krogi, `${width} × ${height}: gumb do ${m.dno}, krogi od ${m.krogi}`);
       assert.ok(m.zadet, `${width} × ${height}: gumb je prekrit`);
     }
