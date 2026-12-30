@@ -101,7 +101,9 @@ function watchTakenProfiles() {
   const orig = window.fetch.bind(window);
   window.fetch = async (...args) => {
     let res = await orig(...args);
-    if (posiljaPredOdjavo && [409, 423].includes(res.status)) return res; // odgovori drugih profilov: okno ne sme čez odprtega
+    // Čakajoči odgovori drugega profila (pred odjavo, public/offline.js): njegovo okno ne sme čez odprtega.
+    const [, cigav] = /\/api\/students\/(\d+)\/(?:lesson-check|offline-sync)$/.exec(String(args[0]?.url || args[0])) || [];
+    if (cigav && cigav !== store.get("studentId") && [409, 423].includes(res.status)) return res;
     // Zaklenjen račun: zavihek Račun in dejanja lastnika zahtevajo geslo računa. Po odklepu zahtevo ponovimo.
     if (res.status === 403) {
       const d = await res.clone().json().catch(() => null);
@@ -1447,15 +1449,15 @@ const poslji = () => odgovoriPredOdjavo(api, (n) => alert(t("off.skipped", { n }
 // Vse, kar še čaka na napravi, gre pred odjavo na strežnik. true = odjava sme naprej; prve odgovore iz učbenika
 // (AUDIT-330) in strani zvezka, ki jih strežnik ni sprejel, izbriše le s potrditvijo. javi: obvestilo brez povezave (tudi
 // ko naprava misli, da jo ima): takrat odjava ne uspe, zato vprašanja ni.
-let posiljaPredOdjavo = false;
-const dosegljiv = () => Promise.race([fetch("/healthz", { cache: "no-store" }).then(async (r) => (await r.text(), r.status < 500)), new Promise((r) => setTimeout(r, 4000))]).catch(() => false);
+const dosegljiv = () => Promise.race([fetch("/healthz", { cache: "no-store" }).then(async (r) => (await r.text(), r.status < 500)), new Promise((r) => setTimeout(r, 6000))]).catch(() => false);
 async function smeOdjava(javi = toast) {
-  posiljaPredOdjavo = true;
-  const n = await poslji().finally(() => (posiljaPredOdjavo = false));
-  if (n && !(await dosegljiv())) return (javi(t("lock.offline")), false);
-  if ((!n || confirm(t("logout.answersUnsaved", { n }))) && (await zvezekPredOdjavo(javi))) return true;
+  const n = await poslji();
+  if (n && !(await dosegljiv())) javi(t("lock.offline"));
+  else if ((!n || confirm(t("logout.answersUnsaved", { n }))) && (await zvezekPredOdjavo(javi))) return true;
+  // Učenec ostane: odgovori se spet pošiljajo sami (najprej se konča pošiljanje pred odjavo, ki ponovitev nima).
   const odprt = () => store.get("studentId");
-  if (n && odprt()) posljiPrve(api, odprt(), odprt); // učenec ostane: odgovori se spet pošiljajo sami
+  const znova = async () => odprt() && posljiPrve(api, odprt(), odprt);
+  if (n) znova().then(znova);
   return false;
 }
 

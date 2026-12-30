@@ -167,6 +167,26 @@ test("AUDIT-330: odjava vpraša, preden izbriše odgovor iz učbenika, ki ga str
       await odjavljen(o.p, "#lock-logout");
       assert.equal(await o.naNapravi(), 0);
     });
+
+    // Odprt je Bor, čaka odgovor zaklenjene Ane: po preklicu Anino okno ne prekrije Bora.
+    jar = {};
+    assert.equal((await c("/api/auth/login", { email: A, password: GESLO })).status, 200);
+    const bor = drugi.body.id;
+    assert.equal((await c(`/api/students/${bor}/unlock`, { password: "profil456", set: true })).status, 200);
+    await c(`/api/students/${bor}`, { settings: { interests: [], game_childhood: [], tour_version: 99 } }, "PUT");
+    await c(`/api/students/${bor}/anketa-teden/pozneje`, {});
+    await naprava(bor, async (o) => {
+      o.izpad = false;
+      // Nova naprava odpre prvi profil (Ana, zaklenjen); na njegovem zaslonu izberemo Bora.
+      const izbira = `#lock-overlay .lock-others [data-id="${bor}"]`;
+      await o.p.waitForSelector(izbira, { timeout: 30000 });
+      await klik(o.p, izbira);
+      await o.p.waitForFunction((id) => !document.querySelector("#lock-overlay") && localStorage.getItem("studentId") === String(id), bor, { timeout: 30000 });
+      await racun(o.p);
+      await o.p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [`evklid.offline.prvi.${sid}`, vrsta(1)]);
+      await vprasa(o, "#logout-btn", SL["logout.answersUnsaved"].one.replace("{n}", "1"));
+      assert.equal(await o.p.locator("#lock-overlay").count(), 0);
+    });
   } finally {
     await new Promise((ok) => server.close(ok));
     store.db.close();
