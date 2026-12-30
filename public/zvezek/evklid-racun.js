@@ -60,8 +60,9 @@ const naloziRacunalo = () =>
 // »m« lahko tudi spremenljivka, se zapis prevede le, ko je račun brez enačaja in brez drugih črk (2x + 3 m ostane
 // kot je), črka ni spremenljivka s strani (m = 3) in ni a ali d (pogosti spremenljivki, ar in dan sta redka).
 const ENOTA = "[A-Za-zμΩ°]+(?:[²³]|\\^[23])?(?:\\s*/\\s*[A-Za-zμΩ]+(?:[²³]|\\^[23])?)?";
-// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)); ne sredi števila
-const STEVILO = "(?<![\\d.,])\\d+(?:[.,]\\d+)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
+// število pred enoto: tudi ulomek (1/2 h → (1/2)·h, ne 1/(2 h)) in potenca pred ulomkom (3^2/2 m → (3^2/2)·m, ne
+// 3^(2/2)·m; AUDIT-339); ne sredi števila in ne v eksponentu
+const STEVILO = "(?<![\\d.,])(?<!\\^[-+−]?)\\d+(?:[.,]\\d+)?(?:\\^[-+−]?\\d+(?:[.,]\\d+)?)?(?:\\s*/\\s*\\d+(?:[.,]\\d+)?)?";
 const BREZ_ENOTE = new Set(["a", "d", "e", "x", "y", "z", "°"]);
 // kos enote: l → L (ml, dl, cl, hl, kl), u → μ (um, ug)
 const kosEnote = (k) => k.replace(/^u(?=[a-zA-Z])/, "μ").replace(/^([mdchk]?)l(?=[²³]?$)/, "$1L");

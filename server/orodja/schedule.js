@@ -169,7 +169,7 @@ export function normalizeEvent(e, settings) {
   const name = cleanText(String(e.name ?? ""), 80) || subjectName || kind;
   const auto = subject || course ? {} : matchSubject(subjectName || stripKindWords(name), settings);
   const units = Array.isArray(e.units) ? [...new Set(e.units.map(Number))].filter((i) => Number.isInteger(i) && i >= 0 && i < 60).slice(0, 30) : [];
-  return {
+  const out = {
     id: /^[a-z0-9]{4,16}$/.test(String(e.id || "")) ? String(e.id) : newId(),
     date,
     time: cleanTime(e.time) || "",
@@ -181,6 +181,9 @@ export function normalizeEvent(e, settings) {
     note: cleanText(String(e.note ?? ""), 200),
     source: ["manual", "photo", "ics", "chat"].includes(e.source) ? e.source : "manual",
   };
+  // Sklopi so številke iz poti units_path (obrazec testa); če ima dogodek zdaj drugo pot, ne veljajo (AUDIT-359).
+  if (e.units_path !== undefined && pathFor(out, settings) !== e.units_path) out.units = [];
+  return out;
 }
 
 const KIND_WORDS = [
@@ -569,7 +572,8 @@ export function syncTestPlan(progress, studentId, view) {
   const plan = progress.testPlan(studentId);
   const auto = !plan || plan.daysLeft < 0 || plan.eventId;
   if (!auto) return plan;
-  const next = view.upcoming.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft <= 30);
+  // Po vseh dogodkih: view.upcoming je odrezan na osem in test za domačimi nalogami bi izpadel (AUDIT-357).
+  const next = view.events.find((e) => TEST_KINDS.includes(e.kind) && e.path && e.daysLeft >= 0 && e.daysLeft <= 30);
   if (!next) {
     // Test iz urnika je izbrisan ali mimo: tudi priprava nanj odpade.
     if (plan?.eventId) {
@@ -578,8 +582,10 @@ export function syncTestPlan(progress, studentId, view) {
     }
     return plan;
   }
-  if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!next.units.length || plan.units.join() === next.units.join())) return plan;
-  const units = next.units.length ? next.units : defaultUnits(progress.pathView(studentId, next.path));
+  // Sklopi, ki jih pot nima (ostali so od prejšnjega predmeta testa), ne veljajo (AUDIT-359).
+  const own = next.units.filter((i) => getPath(next.path)?.units[i]);
+  if (plan && plan.eventId === next.id && plan.date === next.date && plan.path === next.path && (!own.length || plan.units.join() === own.join())) return plan;
+  const units = own.length ? own : defaultUnits(progress.pathView(studentId, next.path));
   return progress.setTestPlan(studentId, next.path, units, next.date, next.id, next.name) || plan;
 }
 
