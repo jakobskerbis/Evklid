@@ -28,6 +28,16 @@ export function odvodVTocki(f, x, d, stevilski = false) {
   }
 }
 
+/** Kot odvodVTocki, a ob izteku časa vrne undefined (znanstveni kalkulator tedaj uporabi staro preverjanje, ne d). */
+export function odvodVTockiAliNic(f, x, d) {
+  try {
+    return preveri(f, x, d, Date.now() + 40, false);
+  } catch (e) {
+    if (e !== PREKINJENO) throw e;
+    return undefined;
+  }
+}
+
 function preveri(f, x, d, rok, stevilski) {
   const znane = new Map(); // vsako vrednost f izračunamo enkrat
   let prva = true;
