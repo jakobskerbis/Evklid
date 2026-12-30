@@ -1,7 +1,7 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:32 UTC.
 
 ## Naredi wiki za razvoj Evklida
 
@@ -29,7 +29,7 @@
 - **Stanje:** ČAKA NA J; **profil:** A; **področje:** 3D; [Izboljšaj 3D modele laboratorija in atlasa](niti/izboljsaj-3d-modele-laboratorija-in-atlasa.md)
 - **Naročilo:** 3D modeli laboratorija in atlasa proti slepi oceni 9,5 (večje je boljše)
 - **Naslednji korak:** Po odgovoru j združi ob zelenem CI ali naredi še en krog; potem črevo (tretji krog), želodec, uho
-- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI teče)
+- **Veja:** `claude/atlas-tkiva` na `6a5e772d6e5c`; **PR:** [#1677](https://github.com/jakobskerbis/Evklid/pull/1677) (odprt, za main, CI zelen), [#1669](https://github.com/jakobskerbis/Evklid/pull/1669) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: atlas na telefonu ni preverjen
 
 ## Naredi skener zanesljiv
@@ -53,7 +53,7 @@
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** CI, testi; [Popravi nezanesljive teste v CI](niti/popravi-nezanesljive-teste-v-ci.md)
 - **Naročilo:** Odpravi nezanesljive teste in počasno namestitev brskalnikov v CI
 - **Naslednji korak:** Ko nit kalkulatorja sporoči, uskladi in združi #1702, preveri predpomnilnik brskalnikov na main; čez teden dni ponovi meritev
-- **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (odprt, za main, CI teče)
+- **Veja:** `claude/project-thread-vz5jiw` na `7d980f82b2bc`; **PR:** [#1702](https://github.com/jakobskerbis/Evklid/pull/1702) (odprt, za main, CI zelen)
 - **Neizvedeno in znane napake:** 2026-12-30 05:09Z: audit-271-sodi-poli.test.js je enkrat padel v CI (vzrok neznan, lastnik kalkulator)
 
 ## Prevzemi delo profila B

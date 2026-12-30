@@ -1,7 +1,7 @@
 # Trenutno stanje
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
+> Kdo kaj dela, kaj čaka j in kaj ustavlja delo. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:32 UTC.
 
 - **Niti z zapisom:** 11, od tega zastarelih (dejavna, zapis starejši od 48 ur): 0 (manjše je boljše, cilj 0).
 - **Čaka j:** 6. **Blokade:** 4. **Odprte napake P0/P1:** 0 / 9 (manjše je boljše, cilj 0).
@@ -31,5 +31,7 @@
 | [Vzpostavi trajni projektni spomin Evklida](niti/vzpostavi-trajni-projektni-spomin-evklida.md) | DEJAVNA | Faza 8: iskanje in filtri v spletnem wikiju, posodobitev Domov/Procesi/Zgradba | wiki-splet.mjs: skupina odlocitve + stran #odlocitve s filtri; nato začetni zapisi drugih dejavnih niti in preizkus izgube pogovorov | 2026-12-30 05:07Z |
 
 ## Zadnje odločitve
+
+- 29. 12. 2026 [ADR-000154](cakajo/ADR-000154.md) Fakultetne lekcije: najprej vsa fizika na UL FMF
 
 Podrobno: [aktivne naloge](AKTIVNE-NALOGE.md), [blokade](BLOKADE.md), [odprte odločitve](ODPRTE-ODLOCITVE.md), [opozorila](OPOZORILA.md); [veljavna navodila](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/Navodila.md), [začni tukaj](https://github.com/jakobskerbis/Evklid/blob/main/docs/wiki/spomin/ZACNI-TUKAJ.md).

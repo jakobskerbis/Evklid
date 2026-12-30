@@ -1,7 +1,7 @@
 # Opozorila
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:20 UTC.
+> Kar je skript našel sam. Odpravi jih lastnik niti ali koordinator. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `c03f883078`. Vsebina nazadnje spremenjena: 2026-12-30 05:32 UTC.
 
 - UI in UX izboljšave (profil B, docs/koordinacija.md §2): ni delovnega zapisa
 - Prevzemi delo profila B (koordinator A) (profil A, docs/koordinacija.md §2): ni delovnega zapisa
@@ -15,3 +15,5 @@
 - PR [#1699](https://github.com/jakobskerbis/Evklid/pull/1699): **spor z main**, CI ni tekel
 - PR [#1423](https://github.com/jakobskerbis/Evklid/pull/1423): **spor z main**, CI rdeč (2)
 - PR [#1422](https://github.com/jakobskerbis/Evklid/pull/1422): **spor z main**, CI rdeč (1)
+- [ADR-000154](cakajo/ADR-000154.md): PR #1700 je združen 30. 12. 2026, izvedba pa »V IZVEDBI«
+- register: ADR-000154: povezane kaže na neobstoječ ADR-000140

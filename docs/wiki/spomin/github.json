@@ -1,0 +1,279 @@
+{
+ "pri": [
+  {
+   "number": 1703,
+   "title": "Kalkulator: enačba z neznanko z indeksom (v₀, x₁) ima rešitev (AUDIT-338)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-a338"
+   }
+  },
+  {
+   "number": 1702,
+   "title": "Nezanesljivi testi in namestitev brskalnikov v CI; napis med čakanjem na počasni napravi",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-vz5jiw"
+   }
+  },
+  {
+   "number": 1701,
+   "title": "Vadnica, igre, dnevna uganka, zapiski in ustno (AUDIT-353–356, 358, 361, 364)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-vaje"
+   }
+  },
+  {
+   "number": 1699,
+   "title": "Vadnica: »3!«, »3e999«, »3x«, »3 ali 4« niso odgovor 3 (AUDIT-327)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-c327"
+   }
+  },
+  {
+   "number": 1696,
+   "title": "Izrez pole, poročilo o pilotu, točne ničle in ovojnica v skici (AUDIT-249, 352, 365, 366)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-onj59l-n539-mali"
+   }
+  },
+  {
+   "number": 1695,
+   "title": "Skener: periodična decimalna števila (AUDIT-326), območje v neenačbah (AUDIT-328), decimalni imenovalec in potenca pred ulomkom (AUDIT-337, 339), zaporedje fotografij (AUDIT-350)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-0kda1p"
+   }
+  },
+  {
+   "number": 1689,
+   "title": "Pravila in wiki: vsako pravilo ima en vir, brez podvojenih in zastarelih navodil",
+   "draft": false,
+   "head": {
+    "ref": "claude/poenotena-pravila"
+   }
+  },
+  {
+   "number": 1687,
+   "title": "Bump node-forge from 1.4.5 to 1.5.0 in /mobile",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/mobile/node-forge-1.5.0"
+   }
+  },
+  {
+   "number": 1686,
+   "title": "Bump the npm-minor-patch group across 1 directory with 15 updates",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/npm_and_yarn/npm-minor-patch-e6bb692120"
+   }
+  },
+  {
+   "number": 1683,
+   "title": "Kalkulator: natipkana pretvorba z 10⁻⁹ in pikami med tisočicami (AUDIT-274 ostanek)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-nlvj2s-a274b"
+   }
+  },
+  {
+   "number": 1677,
+   "title": "Atlas telesa: prava tkiva, zaobljene kosti in novo tanko črevo",
+   "draft": false,
+   "head": {
+    "ref": "claude/atlas-tkiva"
+   }
+  },
+  {
+   "number": 1669,
+   "title": "Laboratorij: fotografski prikaz za pet poskusov (galvanski člen, slina, energija, hitrost, elektroliza)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-fsvpsk"
+   }
+  },
+  {
+   "number": 1579,
+   "title": "Zvezek: PDF neskončne table upošteva spremenljivke iz nenaloženih kosov",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/zvezek-pdf-kontekst-539"
+   }
+  },
+  {
+   "number": 1495,
+   "title": "NE ZDRUŽI: Folio – celostni oblikovni poskus",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/folio-test"
+   }
+  },
+  {
+   "number": 1494,
+   "title": "Bump the actions-minor-patch group across 1 directory with 2 updates",
+   "draft": false,
+   "head": {
+    "ref": "dependabot/github_actions/actions-minor-patch-691d920fc0"
+   }
+  },
+  {
+   "number": 1491,
+   "title": "AUDIT-191: prazen krožec pri odstranljivi prekinitvi na grafu",
+   "draft": false,
+   "head": {
+    "ref": "codex/graf-odstranljiva-prekinitev"
+   }
+  },
+  {
+   "number": 1484,
+   "title": "Improve English landing page and core interface copy",
+   "draft": false,
+   "head": {
+    "ref": "chatgpt/en-interface-copy-review-2026-12-11"
+   }
+  },
+  {
+   "number": 1471,
+   "title": "public/app.js v 10 modulov, strežnik jih pošlje kot en modul (prvo nalaganje enako)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-appjs"
+   }
+  },
+  {
+   "number": 1427,
+   "title": "docs/ po mapah: vsebina, instruktor, varnost, objava, posel",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-docs"
+   }
+  },
+  {
+   "number": 1426,
+   "title": "public/ po mapah: 87 modulov v 14 področnih map",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-javno"
+   }
+  },
+  {
+   "number": 1423,
+   "title": "Skripte: preveri-aplikacijo in meritev-zmogljivosti razdeljeni v module",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-skripte-razdeli"
+   }
+  },
+  {
+   "number": 1422,
+   "title": "Strežnik: server/app.js razdeljen v module (2.770 → 497 vrstic)",
+   "draft": false,
+   "head": {
+    "ref": "claude/project-thread-d1yp8a-app-razdeli"
+   }
+  },
+  {
+   "number": 1391,
+   "title": "Lean coverage: ordinary exact periodic solution notation (offline only)",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/lean-pokritost-trig"
+   }
+  },
+  {
+   "number": 1390,
+   "title": "Offline mathematical integration: address REV-01–07",
+   "draft": true,
+   "head": {
+    "ref": "chatgpt/lean-jedro-integracija-rev"
+   }
+  },
+  {
+   "number": 1367,
+   "title": "Dnevnik v zvezku: inštruktor sprejme vprašanje iz zvezka (za stikalom, 1. del)",
+   "draft": true,
+   "head": {
+    "ref": "claude/project-thread-drh1id"
+   }
+  },
+  {
+   "number": 1198,
+   "title": "Lean L2: dokazi lekcij 6. razreda (MAT-OS-6)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l2-os6"
+   }
+  },
+  {
+   "number": 1195,
+   "title": "Lean L3: dokazi izpitnih pol (NPZ 6, NPZ 9, poklicna matura 2024)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l3-pole"
+   }
+  },
+  {
+   "number": 1172,
+   "title": "Lean L5: delavec na prenosniku (vrsta dokazov, varnostni filter)",
+   "draft": true,
+   "head": {
+    "ref": "claude/lean-l5-delavec"
+   }
+  },
+  {
+   "number": 1148,
+   "title": "Načrt dviga kakovosti do 9,5 za profil B (NE ZDRUŽI brez j)",
+   "draft": true,
+   "head": {
+    "ref": "claude/project-thread-o62c5n-nacrt"
+   }
+  },
+  {
+   "number": 934,
+   "title": "Neodvisni audit Evklida – predlogi izboljšav (NE ZDRUŽI)",
+   "draft": true,
+   "head": {
+    "ref": "review/chatgpt-audit"
+   }
+  },
+  {
+   "number": 587,
+   "title": "Atlas v2: postopek na stegnenici (NE ZDRUŽI)",
+   "draft": true,
+   "head": {
+    "ref": "claude/atlas-v2-stegnenica"
+   }
+  }
+ ],
+ "zdruzeni": {
+  "1697": "združen 30. 12. 2026",
+  "1700": "združen 30. 12. 2026"
+ },
+ "stanjePr": {
+  "1422": "**spor z main**, CI rdeč (1)",
+  "1423": "**spor z main**, CI rdeč (2)",
+  "1426": "CI zelen",
+  "1427": "CI zelen",
+  "1471": "CI zelen",
+  "1669": "za main, CI zelen",
+  "1677": "za main, CI zelen",
+  "1683": "za main, CI zelen",
+  "1695": "CI teče",
+  "1696": "za main, CI zelen",
+  "1699": "**spor z main**, CI ni tekel",
+  "1701": "za main, CI zelen",
+  "1702": "za main, CI zelen",
+  "1703": "za main, CI zelen"
+ },
+ "objavljeno": "400e7a4b9a07",
+ "neobjavljeno": [
+  "Kalkulator: izpis regresije z letnicami in tangenta brez odvoda (AUDIT-275 ostanek, AUDIT-323) (#1680)",
+  "Pravila: manj kartic in vsak ukaz j za vse profile (j, 30. 12.) (#1698)",
+  "Fizika UL FMF: kvantna mehanika (4 lekcije) (#1700)",
+  "Priprava na test, urnik in uvoz PowerPointa (AUDIT-357, 359, 360, 362, 363, 373) (#1697)"
+ ]
+}
