@@ -825,7 +825,7 @@ export function codeCheckPoint(point, status, quote, answer, vzorec = "") {
 // iz njih ni povedan rezultat: izraz gre v preverjanje kot celota.
 const NUMBER = String.raw`\d+(?:[.,]\d+)?`;
 // Dvopičje je razmerje le tesno ali s presledkoma na obeh straneh in ne za oznako (»x1: 3«, »m1:3 kg« sta rezultata).
-const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšž_]\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
+const JOIN = String.raw`(?:\s*\/\s*[({]?\s*[-−]?|(?<![A-Za-zČŠŽčšžΑ-Ωα-ω_]\d{1,3})(?::|\s+:\s+)(?=\d)|\s*√\s*\(?|\s*\^\s*[({]?\s*[-−]?|[eE][-−+]?(?=\d)|\s*[·×*]\s*10\s*\^\s*[({]?\s*[-−]?)`;
 const UNIT = String.raw`\s*(?:[A-Za-zΩµ°%/²³]{1,6}(?:\^[23])?(?:\/[A-Za-z]{1,3}(?:\^[23])?)?)?`;
 const SUPER = String.raw`[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+`;
 const EXPRESSION = new RegExp(String.raw`[-−]?(?:\d+\s+(?=\d+\s*\/\s*\d))?(?:${NUMBER}(?:${JOIN}${NUMBER}[)}]?)*(?:\s*[·×*]\s*10)?${SUPER}|${NUMBER}(?:${JOIN}${NUMBER}[)}]?)+|√\s*\(?\s*${NUMBER}\)?)${UNIT}`, "g");
@@ -851,7 +851,7 @@ function spokenNumbers(s) {
 export function resultStatus(answerSpec, resultText, transcript) {
   const tries = [];
   if (String(resultText || "").trim()) tries.push(String(resultText).trim());
-  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, " $1/$2");
+  const s = String(transcript || "").replace(/(\d)\s(?=\d{3}(?!\d))/g, "$1").replace(/(\d?)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, (_, d, a, b) => `${d && d + " "}${a}/${b}`);
   tries.push(...spokenNumbers(s));
   if (!tries.length) return { status: "manjka", quote: "" };
   const RANK_R = { povedal: 3, delno: 2, napacno: 1, manjka: 0 };
