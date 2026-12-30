@@ -8,7 +8,7 @@ commit: "1f2af92ced9e"
 pr: ["1677", "1669"]
 zacetek: 2026-12-30
 posodobljeno: 2026-12-30T07:41Z
-prebral: 2026-12-30T05:09Z
+prebral: 2026-12-30T08:23Z
 ---
 # Izboljšaj 3D modele laboratorija in atlasa
 
