@@ -1,14 +1,14 @@
 # Aktivne naloge
 
 > [!info] Samodejna stran, ne urejaj je ročno
-> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 17:03 UTC.
+> Vsaka naloga ima lastnika, stanje in naslednji korak. Skript `scripts/spomin/zivo.mjs` (`node scripts/spomin.mjs osvezi`), `main` na `d84413e1ad`. Vsebina nazadnje spremenjena: 2026-12-30 17:04 UTC.
 
 ## Prenovi vizualne elemente Evklida
 
 - **Stanje:** DEJAVNA; **profil:** A; **področje:** NEPREVERJENO; [Prenovi vizualne elemente Evklida](niti/prenovi-vizualne-elemente-evklida.md)
 - **Naročilo:** Nov videz vseh vizualnih elementov Evklida (krog 2: smer Globina)
-- **Naslednji korak:** Zelen CI, združi (squash), po nočni objavi 3–5 h preveri evklid.app
-- **Veja:** `claude/project-thread-fkdbjx` na `4db67979ac48`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026)
+- **Naslednji korak:** 31. 12. ob 5:10 preveri evklid.app (ikone-3d/zap.webp 200, videz), javi j, zapri nit
+- **Veja:** `claude/project-thread-fkdbjx` na `af4e42990836`; **PR:** [#1714](https://github.com/jakobskerbis/Evklid/pull/1714) (združen 30. 12. 2026)
 
 ## Popravi napake v kalkulatorju (AUDIT-271–276, 301)
 
@@ -84,7 +84,7 @@
 - **Stanje:** PREMOR; **profil:** A; **področje:** strežnik, mape; [Dokončaj modularizacijo in varnost strežnika](niti/dokoncaj-modularizacijo-in-varnost-streznika.md)
 - **Naročilo:** Razdeli velike datoteke in mape brez spremembe vedenja
 - **Naslednji korak:** Lastnik ali koordinator naj odloči: uskladiti z main ali zapreti
-- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
+- **Veja:** `claude/project-thread-d1yp8a-app-razdeli` na `819a6db5dfe4`; **PR:** [#1422](https://github.com/jakobskerbis/Evklid/pull/1422) (odprt, **spor z main**, CI rdeč (1)), [#1423](https://github.com/jakobskerbis/Evklid/pull/1423) (odprt, **spor z main**, CI rdeč (2)), [#1426](https://github.com/jakobskerbis/Evklid/pull/1426) (odprt, CI zelen), [#1427](https://github.com/jakobskerbis/Evklid/pull/1427) (odprt, CI zelen), [#1471](https://github.com/jakobskerbis/Evklid/pull/1471) (odprt, CI zelen)
 
 ## Prevzemi delo profila B
 
