@@ -18,7 +18,6 @@ try {
 const opts = { skip: chromium ? false : "Playwright Chromium ni nameščen", timeout: 180000 };
 const META = '\n<<META subject=KEM topic="-" error=0 mode=A flag=none done=0>>';
 const KEYS = ["chat.wait", "chat.waitDeep", "chat.waitCheck"];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function events(body) {
   return body
@@ -92,10 +91,22 @@ test("odjemalec: »answer« odstrani napis pod odgovorom; novo sporočilo prekli
 
 test("telefon 360 px: napis takoj ob pošiljanju, izgine ob odgovoru; »Razloži podrobneje« se takoj odzove", opts, async () => {
   const reply = "Gostota pove, koliko mase je v enoti prostornine." + META;
-  const streamFn = async ({ onText, deep }) => {
-    await sleep(deep ? 1800 : 1500); // počasen začetek odgovora (posnetki: 6–10 s)
+  // Odgovor se začne šele, ko ga test spusti (prej po 1,5 s): napis je zato dokazano pred odgovorom, tudi kadar je
+  // procesor v CI zaseden. »Takoj« preverimo v brskalniku po vrstnem redu, ne z uro (meja 1 s je padala ob polnem procesorju).
+  let spusti = null;
+  let klicev = 0;
+  const streamFn = async ({ onText }) => {
+    klicev++;
+    await new Promise((ok) => (spusti = ok));
     onText(reply);
     return { content: [{ type: "text", text: reply }], text: reply, stopReason: "end_turn" };
+  };
+  // Počaka, da vprašanje pride do inštruktorja (napis je takrat že preverjen), in spusti odgovor.
+  const odgovori = async (prej) => {
+    for (let i = 0; i < 400 && !(klicev > prej && spusti); i++) await new Promise((ok) => setTimeout(ok, 50));
+    assert.equal(klicev, prej + 1, "vprašanje je prišlo do inštruktorja enkrat");
+    spusti();
+    spusti = null;
   };
   await withApp(streamFn, async (base) => {
     for (const mode of ["light", "dark"]) {
@@ -108,6 +119,14 @@ test("telefon 360 px: napis takoj ob pošiljanju, izgine ob odgovoru; »Razloži
       const p = await ctx.newPage();
       const napake = [];
       p.on("pageerror", (e) => napake.push(e.message));
+      // Prvo sporočilo, preden pridejo knjižnice za formule (rich.js, počasen telefon): svetla tema jih dobi šele po napisu.
+      // Prej je nadomestek izrisa praznega besedila skril napis in oblaček je bil do odgovora prazen (najdeno 30. 12. 2026
+      // iz padcev tega testa v CI).
+      let spustiKnjiznice = () => {};
+      if (mode === "light") {
+        const pridejo = new Promise((ok) => (spustiKnjiznice = ok));
+        await p.route("**/vendor/katex/katex.min.js", async (r) => (await pridejo, r.continue()));
+      }
       await p.goto(base + "/healthz");
       const id = await p.evaluate(() =>
         fetch("/api/students", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Čaka", settings: { school: "SREDNJA_SOLA", grade: "1. letnik", interests: [] } }) })
@@ -120,22 +139,47 @@ test("telefon 360 px: napis takoj ob pošiljanju, izgine ob odgovoru; »Razloži
       await p.evaluate(() => document.querySelector('.tab[data-view="chat"]').click());
       await p.waitForSelector("#input", { state: "visible", timeout: 30000 });
       await p.fill("#input", `Kaj je gostota (${mode})?`); // drugačno vprašanje: skupni predpomnilnik odgovorov bi odgovoril takoj
+      // Takoj: napis je na strani v istem koraku kot učenčev oblaček (opazovalec dobi oba hkrati) in preden gre vprašanje na strežnik.
+      await p.evaluate(() => {
+        window.__zahteve = [];
+        const f = window.fetch;
+        window.fetch = (u, ...o) => (window.__zahteve.push(String(u?.url || u)), f(u, ...o));
+        window.__prvi = null;
+        const box = document.querySelector("#messages");
+        new MutationObserver((_, o) => {
+          if (![...box.querySelectorAll(".msg.user")].length) return;
+          o.disconnect();
+          window.__prvi = { napis: box.querySelector(".msg.assistant.typing .wait-note")?.textContent ?? null, poslano: window.__zahteve.some((u) => /\/messages$/.test(u)) };
+        }).observe(box, { childList: true, subtree: true });
+      });
+      const prej = klicev;
       await p.locator("#send").tap();
       const note = p.locator(".msg.assistant.typing .wait-note");
-      await note.waitFor({ timeout: 1000 }); // takoj, ne šele ob odgovoru
-      assert.equal(await note.innerText({ timeout: 1000 }), "Pripravljam razlago …");
+      await note.waitFor({ timeout: 20000 });
+      assert.equal(await note.innerText(), "Pripravljam razlago …");
+      assert.deepEqual(await p.evaluate(() => window.__prvi), { napis: "Pripravljam razlago …", poslano: false }, "napis pride z učenčevim oblačkom, pred zahtevo strežniku");
       assert.equal(await p.evaluate(() => !!document.querySelector(".wait-note").closest('[aria-live="polite"]')), true, "bralnik zaslona ga prebere");
       const lh0 = await note.evaluate((e) => getComputedStyle(e).lineHeight + getComputedStyle(e).fontSize);
       if (process.env.CAKANJE_POSNETEK) await p.screenshot({ path: `${process.env.CAKANJE_POSNETEK}/a-cakanje-${mode}.png` });
+      spustiKnjiznice();
+      await odgovori(prej);
       await p.waitForSelector(".msg.assistant:not(.typing) .deep-btn", { timeout: 20000 });
       assert.equal(await p.locator(".wait-note").count(), 0, "napis ni del odgovora");
       const lh1 = await p.locator(".msg.assistant").last().evaluate((e) => getComputedStyle(e.querySelector("p")).lineHeight + getComputedStyle(e.querySelector("p")).fontSize);
       assert.equal(lh1, lh0, "napis ima isto velikost kot odstavek odgovora (ob začetku odgovora se nič ne premakne)");
       // »Razloži podrobneje«: takoj pritisnjen ali že napis podrobnejše razlage, nikoli nič.
+      // Stanje preberemo v samem dotiku (poslušalec na oknu za poslušalcem gumba), zato ura ni potrebna.
+      await p.evaluate(() =>
+        window.addEventListener("click", () => {
+          window.__dotik = !!document.querySelector(".deep-btn.pressed[disabled]") || [...document.querySelectorAll(".wait-note")].some((e) => e.textContent === "Pripravljam podrobnejšo razlago …");
+        }, { once: true }),
+      );
+      const prejDeep = klicev;
       await p.locator(".deep-btn").first().tap();
-      await p.waitForFunction(() => document.querySelector(".deep-btn.pressed[disabled]") || [...document.querySelectorAll(".wait-note")].some((e) => e.textContent === "Pripravljam podrobnejšo razlago …"), null, { timeout: 300 });
-      await p.waitForFunction(() => [...document.querySelectorAll(".wait-note")].some((e) => e.textContent === "Pripravljam podrobnejšo razlago …"), null, { timeout: 2000 });
+      await p.waitForFunction(() => [...document.querySelectorAll(".wait-note")].some((e) => e.textContent === "Pripravljam podrobnejšo razlago …"), null, { timeout: 20000 });
+      assert.equal(await p.evaluate(() => window.__dotik), true, "gumb se odzove v samem dotiku");
       if (process.env.CAKANJE_POSNETEK) await p.screenshot({ path: `${process.env.CAKANJE_POSNETEK}/a-podrobneje-${mode}.png` });
+      await odgovori(prejDeep);
       await p.waitForFunction(() => document.querySelectorAll(".msg.assistant:not(.typing)").length >= 2 && !document.querySelector(".wait-note"), null, { timeout: 20000 });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "brez vodoravnega drsenja");
       assert.deepEqual(napake, []);

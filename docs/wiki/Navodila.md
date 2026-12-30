@@ -21,11 +21,12 @@ Claudovih omejitvah porabe.
 
 | Navodilo | Od | Vir |
 |---|---|---|
-| Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve vedno na kartici, ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
-| Nič se ne združi v main in ne objavi brez tvoje kartice | 25. 11. 2026 | B1, B11 |
+| Vsako odločitev dobiš takoj, ko obstaja, s priporočilom: združitve na kartici (razen preverjenih popravkov kode in B1a), ostalo na kartici ali kot oštevilčen seznam; največ 4 vprašanja | 15. 11. in 1. 12. 2026 | B2, B3 |
+| Manj kartic: preverjen popravek kode (neodvisen pregled, najdbe popravljene, CI popolnoma zelen) nit združi sama. Na tvoji kartici ostanejo videz, vsebina, cene, plačila in vse, kar gre k ljudem ali javno; po razlagi koordinatorja tudi nove funkcije, poziv inštruktorja, osebni podatki, računi in varnost | 30. 12. 2026 | kartica »Limit in manj kartic«, [Koordinacija](../koordinacija.md) §4 |
+| Vsak tvoj ukaz dobijo vse niti obeh profilov: nit ga isti dan vpiše v živi del plošče (po razlagi koordinatorja trajna navodila, ne posamezna opravila) | 30. 12. 2026 | klepet projekta, [Koordinacija](../koordinacija.md) §1 |
+| Nič ne gre k ljudem ali javno brez tvoje kartice (nočna objava združenega na evklid.app gre po [Posodobitvah](../posodobitve.md)) | 25. 11. 2026 | B1, B11 |
 | Izjema: sprememba, ki samo pospeši ali poceni in ne spremeni delovanja, sme brez kartice (s pregledi po [Pregledu](../pregled.md), popolnoma zelenim CI, meritvijo prej in potem ter enako ali boljšo pokritostjo s testi) | 1. 12. 2026 | B1a |
-| »Če vudiškakršnekoli izboljšave v kodi jih lahko sam odlraviš in združiš« (dobesedno). Zapisano samo v wikiju: skupna pravila niti (CLAUDE.md, [Koordinacija](../koordinacija.md), Kako odloča j) se s tem niso spremenila, zato združitev še naprej potrdiš na kartici (izjema B1a) | 22. 12. 2026 | klepet projekta in kartica |
-| Kalkulator ima eno nit in se združuje samo na tvoji kartici | 24. 11. 2026 | CLAUDE.md, B34 |
+| Kalkulator ima eno nit; preverjen popravek se združi brez kartice (razlaga koordinatorja), nova funkcija na tvoji kartici | 24. 11. in 30. 12. 2026 | CLAUDE.md, B34 |
 | Vsako področje ima enega lastnika; drugi mu pošljejo najdbo | 1. 12. 2026 | B34, [Koordinacija](../koordinacija.md) |
 | Ničesar ne pošlji ljudem ali javno brez tebe; ključe vpišeš sam | 10. 11. 2026 | B22 |
 | Vsak PR, ki ga nit odpre, takoj spremlja (CI, komentarji) in sproti popravlja | 1. 12. 2026 | B4 |
@@ -109,6 +110,7 @@ Claudovih omejitvah porabe.
 |---|---|---|
 | Za 3D, vsebino in preglede Opus 5.6; za običajno programiranje Sonnet 5.6 | 22. 12. 2026 | B15c |
 | Največ 2 pomočnika (agenta) naenkrat na nit | 29. 12. 2026 | B15d |
+| Lekcije za fiziko na UL FMF se po vseh pregledih in ob zelenem CI združijo brez kartice (samo lekcije, njihove skice in viri; vse drugo ostane na kartici) | 30. 12. 2026 | kartica |
 | ChatGPT je recenzent, ne avtor; njegova recenzija ni obvezna in ne šteje kot pregled | 8. 12. 2026 | B37a |
 | Wiki za razvoj (Obsidian in iPad); niti vpisujejo trajne odločitve v [Odločitve](Odlocitve.md) | 20. 12. 2026 | CLAUDE.md |
 | Tedenski pregled izboljšav delovnega toka vsak ponedeljek, vsak predlog na kartici | 20. 12. 2026 | [Procesi](Procesi.md) |
@@ -118,6 +120,7 @@ Claudovih omejitvah porabe.
 
 | Prej | Zamenjano z |
 |---|---|
+| Nič se ne združi v main brez tvoje kartice (25. 11.); kalkulator samo na kartici (24. 11.); »izboljšave v kodi … sam odpraviš in združiš« samo v wikiju (22. 12.) | Manj kartic (30. 12. 2026) |
 | Nit sme navaden PR po enem pregledu in zelenem CI združiti sama (10. 11.) | B1: združitev samo na kartici (25. 11.) |
 | Objava takoj po zelenih testih (24. 11.) | objava samo ponoči (od 10. 12.) |
 | Največ 2 agenta na nit (do 7. 12.) | B15a: največ en pomočnik naenkrat, več samo na tvojo prošnjo |

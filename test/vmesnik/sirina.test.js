@@ -240,7 +240,7 @@ test("a folded formula keeps the original MathML; the chat scrolls to the bottom
   const app = pub("app.js");
   // D5 (#684): izris med tokom gre prek predpomnilnika blokov (izrisBlokov), končni prek chatRich; vrstni red ostane.
   // Napis med čakanjem (#790): HTML odgovora najprej v html, nato v mehurček (z napisom ali brez); vrstni red ostane.
-  assert.match(app, /const html = koncno \? chatRich\(shown\) : izrisBlokov\(streamSafe\(shown\)\);/);
+  assert.match(app, /const html = !shown \? "" : koncno \? chatRich\(shown\) : izrisBlokov\(streamSafe\(shown\)\);/);
   assert.match(app, /bubble\.innerHTML = \(html \? [^\n]*\n\s*\};/);
   assert.match(app, /narisi\(shown, koncno\);\n\s*prilagodiZdaj\(\);[^\n]*\n\s*if \(atBottom\) box\.scrollTop = box\.scrollHeight;/);
   // Sporočilo z meritvami (meri: false = klicatelj prilagodi in pomakne enkrat za vsa, test/instruktor/klepet-zgodovina.test.js).

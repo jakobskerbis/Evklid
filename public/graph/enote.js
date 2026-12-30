@@ -210,11 +210,14 @@ export const UNIT_GROUPS = [
 // »72 km/h → m/s« ali »72 km/h -> m/s«, natipkano ali prilepljeno (brez žetonov ⟦…⟧ iz menija Enote): zapis
 // pretvorbe z enim številom in eno enoto na vsaki strani puščice postane »72 ⟦km/h⟧ → ⟦m/s⟧«. Brez puščice
 // ostane vse kot prej (»72 km/h« je 72·k·m/h), limita lim_(x→a) ni pretvorba (AUDIT-051).
-const NUM_T = String.raw`[-−+]?(?:(?:\d{1,3}(?:[ \u00a0\u202f\u2009]\d{3})+|\d+)(?:[.,]\d+)?|\.\d+)(?:[Ee][+\-−]?\d+|\s*[×·*]\s*10\^\(?[+\-−]?\d+\)?)?`;
+// AUDIT-274 (ostanek): eksponent z nadpisanimi števkami (1 · 10⁻⁹); pri decimalni vejici tudi pike med tisočicami
+// (1.234,5, NUM_TV); sam »1.234« ostane decimalno število
+const NUM_T = String.raw`[-−+]?(?:(?:\d{1,3}(?:[ \u00a0\u202f\u2009]\d{3})+|\d+)(?:[.,]\d+)?|\.\d+)(?:[Ee][+\-−]?\d+|\s*[×·*]\s*10(?:\^\(?[+\-−]?\d+\)?|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?`;
 const UNIT_T = String.raw`[A-Za-zμµΩ°º](?: *[A-Za-zμµΩ°º0-9²³⁴⁵⁶^·*/])*`; // brez presledka na koncu (hitro tudi pri dolgem vnosu)
 // obratna enota »1/s«, »1/min« (AUDIT-252): za številom le s presledkom (11/s ni 1 ⟦1/s⟧), »1/2 h« ni enota
 const INV_T = String.raw`1 *\/ *${UNIT_T}`;
 const LEFT_T = new RegExp(`^\\s*(${NUM_T})(?:\\s*(${UNIT_T})|\\s+(${INV_T}))\\s*$`, "u");
+const LEFT_TV = new RegExp(`^\\s*(${NUM_T.replace("|\\.\\d+)", "|\\d{1,3}(?:\\.\\d{3})+,\\d+|\\.\\d+)")})(?:\\s*(${UNIT_T})|\\s+(${INV_T}))\\s*$`, "u");
 const RIGHT_T = new RegExp(`^\\s*(${UNIT_T}|${INV_T})?\\s*$`, "u");
 const SUP_T = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
 const L_PIECE = /^(da|[hkdcmμ])?l([²³]?)$/u; // liter: »2 l → ml« (šola piše l, kalkulator pozna L)
@@ -239,14 +242,15 @@ function typedUnit(u) {
 /**
  * Natipkana pretvorba enot: null (ni pretvorba ali je že iz menija), { text } (zapis z žetoni) ali { hint: true }
  * (zapis je videti kot pretvorba, enot pa ne prepoznamo: kalkulator pokaže »Izberi enoti v meniju Enote«).
+ * vejica: decimalna vejica (sl), takrat je »1.234,5« število s pikami med tisočicami.
  */
-export function tipkanaPretvorba(text) {
+export function tipkanaPretvorba(text, vejica = true) {
   const s = String(text ?? "");
   if (s.length > 200 || !/→|->/.test(s) || /lim/i.test(s)) return null;
   const sides = s.split(/→|->/);
   if (sides.length !== 2) return null;
   const [l, r] = sides;
-  const lm = LEFT_T.exec(l);
+  const lm = (vejica ? LEFT_TV : LEFT_T).exec(l);
   const rm = RIGHT_T.exec(r);
   const lu = lm && (lm[2] ?? lm[3]);
   const left = l.includes(OPEN) || /^\s*Ans\s*$/.test(l) ? l.trim() : lu && typedUnit(lu) && `${lm[1]} ${token(typedUnit(lu))}`;
