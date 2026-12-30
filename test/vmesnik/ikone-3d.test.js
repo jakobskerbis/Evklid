@@ -1,4 +1,4 @@
-// Videz »Globina« (public/globina.css, j 30. 12. 2026): vsaka ikona na ploščici (.ic, .hero-icon) ima 3D sliko.
+// Videz »Globina« (public/globina.css, j 30. 12. 2026): vsaka ikona na ploščici (.ic, .hero-icon, .land-ic …) ima 3D sliko.
 // Brez slike bi bila ikona v slogu Čist nevidna (črte so skrite), zato nova ikona v .ic zahteva model v
 // scripts/slike/ikone-3d-modeli.js in vrstico v globina.css.
 import test from "node:test";
@@ -9,9 +9,9 @@ import path from "node:path";
 const JAVNO = path.join(import.meta.dirname, "..", "..", "public");
 const beri = (f) => fs.readFileSync(path.join(JAVNO, f), "utf8");
 const css = beri("globina.css");
-const slike = (razred) => new Map([...css.matchAll(new RegExp(`^\\.${razred} > \\[data-i="([a-z0-9-]+)"\\] \\{ --i3d: url\\("([^"]+)"\\); \\}$`, "gm"))].map((m) => [m[1], m[2]]));
-const IC = slike("ic");
-const HERO = slike("hero-icon");
+const slike = (pred) => new Map([...css.matchAll(new RegExp(`^${pred}\\[data-i="([a-z0-9-]+)"\\] \\{ --i3d: url\\("([^"]+)"\\); \\}$`, "gm"))].map((m) => [m[1], m[2]]));
+const IC = slike("svg");
+const HERO = slike("\\.hero-icon > ");
 const moduli = fs.readdirSync(JAVNO).filter((f) => f.endsWith(".js"));
 
 test("vsaka slika obstaja, je WebP in dovolj majhna; nobena datoteka ni odveč", () => {
@@ -36,6 +36,7 @@ test("ikone na ploščicah iz index.html in modulov imajo 3D sliko", () => {
     // Neposredno ime: <span class="ic">${icon("camera")}</span>, tudi z izbiro ali rezervo ("a" : "b", || "c").
     for (const [, izraz] of s.matchAll(/class="ic"[^>]*>\$\{ic(?:on)?\(([^)]*(?:\([^)]*\)[^)]*)*)\)\}/g)) for (const m of izraz.matchAll(/"([a-z][a-z0-9-]*)"/g)) imena.add(m[1]);
     for (const m of s.matchAll(/class="hero-icon">\$\{icon\("([a-z0-9-]+)"\)/g)) hero.add(m[1]);
+    for (const m of s.matchAll(/class="(?:fb-card-ic|pn-notice-ic)"[^>]*>\$\{icon\(([^)]*)\)/g)) for (const n of m[1].matchAll(/"([a-z][a-z0-9-]*)"/g)) imena.add(n[1]);
     // Vrstice prek pomožne funkcije: row("games", "gamepad-2", …).
     for (const m of s.matchAll(/\brow\("[a-z]+", "([a-z0-9-]+)"/g)) imena.add(m[1]);
   }
@@ -47,6 +48,9 @@ test("ikone na ploščicah iz index.html in modulov imajo 3D sliko", () => {
   const vodic = moduli.map(beri).find((s) => /GUIDE = \[/.test(s));
   const g = vodic.slice(vodic.indexOf("GUIDE = ["));
   for (const m of g.slice(0, g.indexOf("];")).matchAll(/icon: "([a-z0-9-]+)"/g)) imena.add(m[1]);
+  for (const m of kos("pristajalna.js", "PROOFS = [", "];").matchAll(/\["([a-z0-9-]+)"/g)) imena.add(m[1]);
+  for (const f of fs.readdirSync(JAVNO).filter((x) => x.endsWith(".html"))) for (const m of beri(f).matchAll(/class="land-ic"[^>]*>\{\{i:([a-z0-9-]+)/g)) imena.add(m[1]);
+  for (const n of ["star", "flame", "sparkles"]) imena.add(n); // .stat-ic v index.html, uvod naloge pilota
   imena.delete("check"); // opravljen korak obdrži kljukico
   assert.ok(imena.size > 30, `najdenih samo ${imena.size}`);
   assert.deepEqual([...imena].filter((i) => !IC.has(i)), [], "ikona v .ic brez slike v globina.css");

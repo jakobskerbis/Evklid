@@ -72,11 +72,12 @@
 
 /* ---------- 3D ikone ----------
    Slika je ozadje iste <svg> ikone (icons.js), črte so skrite. Tako ostanejo napisi, značke in postavitev enaki, brez
-   nove slike v HTML in brez JS. Vsaka ikona v .ic mora imeti sliko (test/vmesnik/ikone-3d.test.js).
+   nove slike v HTML in brez JS. Vsaka ikona na ploščici mora imeti sliko (test/vmesnik/ikone-3d.test.js).
    Tu brez :where: datoteka je pred slogi zaslonov (urnik, laboratorij), ikone pa morajo veljati povsod.
    V lahkem načinu (varčevanje s podatki) ostanejo črtne ikone. Opravljen korak (.qs-done) obdrži kljukico. */
-:root:not([data-style="igriv"], [data-era], .lite) :is(.modes, .list-row, .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn, .qs-row:not(.qs-done)) .ic { background: none; }
-:root:not([data-style="igriv"], [data-era], .lite) .ic > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.modes, .list-row, .set-grp-head, .sch-remind-row, .lab-card-head, .subj-sw-btn, .qs-row:not(.qs-done)) .ic,
+:root:not([data-style="igriv"], [data-era], .lite) :is(.land-ic, .me-stats .stat-ic, .fb-card-ic, .pn-notice-ic) { background: none; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic) > svg.i[data-i]:not([data-i="check"]) { width: 48px; height: 48px; margin: -3px; background: var(--i3d) center / contain no-repeat; fill: none; }
 :root:not([data-style="igriv"], [data-era], .lite) .modes .ic > svg.i[data-i] { width: 54px; height: 54px; margin: -7px; }
 @media (max-width: 520px) {
   :root:not([data-style="igriv"], [data-era], .lite) .modes button { gap: 9px; padding-inline: 8px 6px; }
@@ -85,50 +86,57 @@
 }
 :root:not([data-style="igriv"], [data-era], .lite) .modes .ic .badge { top: -9px; right: -9px; }
 :root:not([data-style="igriv"], [data-era], .lite) .subj-sw-btn .ic > svg.i[data-i] { width: 38px; height: 38px; margin: -2px; }
-:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: hidden; }
+:root:not([data-style="igriv"], [data-era], .lite) :is(.ic, .land-ic, .stat-ic, .fb-card-ic, .pn-notice-ic, .hero-icon) > svg.i[data-i]:not([data-i="check"]) > * { visibility: hidden; }
 :root:not([data-style="igriv"], [data-era], .lite) .hero-icon { background: none; width: 64px; height: 64px; }
 :root:not([data-style="igriv"], [data-era], .lite) .hero-icon > svg.i[data-i] { width: 88px; height: 88px; margin: -12px; background: var(--i3d) center / contain no-repeat; fill: none; }
-.ic > [data-i="bell"] { --i3d: url("ikone-3d/bell.webp"); }
-.ic > [data-i="book-open"] { --i3d: url("ikone-3d/book-open.webp"); }
-.ic > [data-i="calculator"] { --i3d: url("ikone-3d/calculator.webp"); }
-.ic > [data-i="calendar"] { --i3d: url("ikone-3d/calendar.webp"); }
-.ic > [data-i="calendar-days"] { --i3d: url("ikone-3d/calendar-days.webp"); }
-.ic > [data-i="camera"] { --i3d: url("ikone-3d/camera.webp"); }
-.ic > [data-i="chart-column"] { --i3d: url("ikone-3d/chart-column.webp"); }
-.ic > [data-i="circle-help"] { --i3d: url("ikone-3d/circle-help.webp"); }
-.ic > [data-i="clipboard-check"] { --i3d: url("ikone-3d/clipboard-check.webp"); }
-.ic > [data-i="compass"] { --i3d: url("ikone-3d/compass.webp"); }
-.ic > [data-i="download"] { --i3d: url("ikone-3d/download.webp"); }
-.ic > [data-i="file-text"] { --i3d: url("ikone-3d/file-text.webp"); }
-.ic > [data-i="flame"] { --i3d: url("ikone-3d/flame.webp"); }
-.ic > [data-i="flask-conical"] { --i3d: url("ikone-3d/flask-conical.webp"); }
-.ic > [data-i="gamepad-2"] { --i3d: url("ikone-3d/gamepad-2.webp"); }
-.ic > [data-i="graduation-cap"] { --i3d: url("ikone-3d/graduation-cap.webp"); }
-.ic > [data-i="image"] { --i3d: url("ikone-3d/image.webp"); }
-.ic > [data-i="keyboard"] { --i3d: url("ikone-3d/keyboard.webp"); }
-.ic > [data-i="layers"] { --i3d: url("ikone-3d/layers.webp"); }
-.ic > [data-i="lightbulb"] { --i3d: url("ikone-3d/lightbulb.webp"); }
-.ic > [data-i="list-checks"] { --i3d: url("ikone-3d/list-checks.webp"); }
-.ic > [data-i="map"] { --i3d: url("ikone-3d/map.webp"); }
-.ic > [data-i="medal"] { --i3d: url("ikone-3d/medal.webp"); }
-.ic > [data-i="message-circle"] { --i3d: url("ikone-3d/message-circle.webp"); }
-.ic > [data-i="message-square-heart"] { --i3d: url("ikone-3d/message-square-heart.webp"); }
-.ic > [data-i="monitor-play"] { --i3d: url("ikone-3d/monitor-play.webp"); }
-.ic > [data-i="newspaper"] { --i3d: url("ikone-3d/newspaper.webp"); }
-.ic > [data-i="notebook-pen"] { --i3d: url("ikone-3d/notebook-pen.webp"); }
-.ic > [data-i="palette"] { --i3d: url("ikone-3d/palette.webp"); }
-.ic > [data-i="repeat"] { --i3d: url("ikone-3d/repeat.webp"); }
-.ic > [data-i="scan-line"] { --i3d: url("ikone-3d/scan-line.webp"); }
-.ic > [data-i="settings"] { --i3d: url("ikone-3d/settings.webp"); }
-.ic > [data-i="smartphone"] { --i3d: url("ikone-3d/smartphone.webp"); }
-.ic > [data-i="sparkles"] { --i3d: url("ikone-3d/sparkles.webp"); }
-.ic > [data-i="star"] { --i3d: url("ikone-3d/star.webp"); }
-.ic > [data-i="target"] { --i3d: url("ikone-3d/target.webp"); }
-.ic > [data-i="timer"] { --i3d: url("ikone-3d/timer.webp"); }
-.ic > [data-i="trophy"] { --i3d: url("ikone-3d/trophy.webp"); }
-.ic > [data-i="user"] { --i3d: url("ikone-3d/user.webp"); }
-.ic > [data-i="users"] { --i3d: url("ikone-3d/users.webp"); }
-.ic > [data-i="zap"] { --i3d: url("ikone-3d/zap.webp"); }
+svg[data-i="bell"] { --i3d: url("ikone-3d/bell.webp"); }
+svg[data-i="book-open"] { --i3d: url("ikone-3d/book-open.webp"); }
+svg[data-i="calculator"] { --i3d: url("ikone-3d/calculator.webp"); }
+svg[data-i="calendar"] { --i3d: url("ikone-3d/calendar.webp"); }
+svg[data-i="calendar-days"] { --i3d: url("ikone-3d/calendar-days.webp"); }
+svg[data-i="camera"] { --i3d: url("ikone-3d/camera.webp"); }
+svg[data-i="chart-column"] { --i3d: url("ikone-3d/chart-column.webp"); }
+svg[data-i="circle-help"] { --i3d: url("ikone-3d/circle-help.webp"); }
+svg[data-i="clipboard-check"] { --i3d: url("ikone-3d/clipboard-check.webp"); }
+svg[data-i="compass"] { --i3d: url("ikone-3d/compass.webp"); }
+svg[data-i="download"] { --i3d: url("ikone-3d/download.webp"); }
+svg[data-i="file-text"] { --i3d: url("ikone-3d/file-text.webp"); }
+svg[data-i="flame"] { --i3d: url("ikone-3d/flame.webp"); }
+svg[data-i="flask-conical"] { --i3d: url("ikone-3d/flask-conical.webp"); }
+svg[data-i="gamepad-2"] { --i3d: url("ikone-3d/gamepad-2.webp"); }
+svg[data-i="graduation-cap"] { --i3d: url("ikone-3d/graduation-cap.webp"); }
+svg[data-i="image"] { --i3d: url("ikone-3d/image.webp"); }
+svg[data-i="keyboard"] { --i3d: url("ikone-3d/keyboard.webp"); }
+svg[data-i="layers"] { --i3d: url("ikone-3d/layers.webp"); }
+svg[data-i="lightbulb"] { --i3d: url("ikone-3d/lightbulb.webp"); }
+svg[data-i="list-checks"] { --i3d: url("ikone-3d/list-checks.webp"); }
+svg[data-i="map"] { --i3d: url("ikone-3d/map.webp"); }
+svg[data-i="medal"] { --i3d: url("ikone-3d/medal.webp"); }
+svg[data-i="message-circle"] { --i3d: url("ikone-3d/message-circle.webp"); }
+svg[data-i="message-square-heart"] { --i3d: url("ikone-3d/message-square-heart.webp"); }
+svg[data-i="monitor-play"] { --i3d: url("ikone-3d/monitor-play.webp"); }
+svg[data-i="newspaper"] { --i3d: url("ikone-3d/newspaper.webp"); }
+svg[data-i="notebook-pen"] { --i3d: url("ikone-3d/notebook-pen.webp"); }
+svg[data-i="palette"] { --i3d: url("ikone-3d/palette.webp"); }
+svg[data-i="repeat"] { --i3d: url("ikone-3d/repeat.webp"); }
+svg[data-i="scan-line"] { --i3d: url("ikone-3d/scan-line.webp"); }
+svg[data-i="settings"] { --i3d: url("ikone-3d/settings.webp"); }
+svg[data-i="smartphone"] { --i3d: url("ikone-3d/smartphone.webp"); }
+svg[data-i="sparkles"] { --i3d: url("ikone-3d/sparkles.webp"); }
+svg[data-i="star"] { --i3d: url("ikone-3d/star.webp"); }
+svg[data-i="target"] { --i3d: url("ikone-3d/target.webp"); }
+svg[data-i="timer"] { --i3d: url("ikone-3d/timer.webp"); }
+svg[data-i="trophy"] { --i3d: url("ikone-3d/trophy.webp"); }
+svg[data-i="user"] { --i3d: url("ikone-3d/user.webp"); }
+svg[data-i="users"] { --i3d: url("ikone-3d/users.webp"); }
+svg[data-i="zap"] { --i3d: url("ikone-3d/zap.webp"); }
+svg[data-i="badge-check"] { --i3d: url("ikone-3d/badge-check.webp"); }
+svg[data-i="box"] { --i3d: url("ikone-3d/box.webp"); }
+svg[data-i="chart-spline"] { --i3d: url("ikone-3d/chart-spline.webp"); }
+svg[data-i="heart"] { --i3d: url("ikone-3d/heart.webp"); }
+svg[data-i="infinity"] { --i3d: url("ikone-3d/infinity.webp"); }
+svg[data-i="lock"] { --i3d: url("ikone-3d/lock.webp"); }
+svg[data-i="pencil"] { --i3d: url("ikone-3d/pencil.webp"); }
 .hero-icon > [data-i="zap"] { --i3d: url("ikone-3d/zap-2.webp"); }
 .hero-icon > [data-i="target"] { --i3d: url("ikone-3d/target-2.webp"); }
 .hero-icon > [data-i="medal"] { --i3d: url("ikone-3d/medal-2.webp"); }

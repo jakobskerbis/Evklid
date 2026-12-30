@@ -136,14 +136,7 @@ export const IKONE = {
   },
   "message-square-heart"(g) {
     oblacek(g);
-    const srce = (s) => {
-      s.moveTo(0, -0.5);
-      s.bezierCurveTo(-0.75, 0.02, -0.55, 0.5, -0.27, 0.5);
-      s.bezierCurveTo(-0.1, 0.5, 0, 0.36, 0, 0.26);
-      s.bezierCurveTo(0, 0.36, 0.1, 0.5, 0.27, 0.5);
-      s.bezierCurveTo(0.55, 0.5, 0.75, 0.02, 0, -0.5);
-    };
-    g.add(me(ex(srce, 0.12, 0.08), rd, 0, 0.06, 0.4));
+    g.add(me(ex(srce(1), 0.12, 0.08), rd, 0, 0.06, 0.4));
   },
   "book-open"(g) {
     for (const k of [-1, 1]) g.add(me(box(1.25, 1.75, 0.16, 0.07), mo, k * 0.6, 0, -0.1, 0, -k * 0.32, 0), me(box(1.12, 1.58, 0.2, 0.05), be, k * 0.56, 0.02, 0.08, 0, -k * 0.32, 0));
@@ -302,8 +295,43 @@ export const IKONE = {
   map(g) {
     mapa(g);
   },
+  "badge-check"(g) {
+    g.add(me(ex(zvezda(1.18, 10, 0.86), 0.28, 0.1), mo), me(cyl(0.78, 0.1), sv, 0, 0, 0.24), kljukica(1.05, be, 0, -0.03, 0.36));
+  },
+  box(g) {
+    g.add(me(box(1.5, 1.5, 1.5, 0.12), mo), me(box(0.42, 1.54, 1.54, 0.08), zl), me(box(1.54, 0.42, 1.54, 0.08), sv));
+  },
+  "chart-spline"(g) {
+    g.add(me(box(0.2, 2.2, 0.24, 0.08), te, -1.05, 0), me(box(2.3, 0.2, 0.24, 0.08), te, 0, -1.05), me(cev([[-0.85, -0.7], [-0.45, -0.35], [-0.12, 0.45], [0.3, -0.05], [0.62, 0.1], [1.02, 0.95]], 0.13), mo, 0, 0, 0.1));
+    for (const [x, y, m] of [[-0.85, -0.7, rd], [-0.12, 0.45, zl], [1.02, 0.95, rd]]) g.add(me(kg(0.22), m, x, y, 0.16));
+  },
+  heart(g) {
+    g.add(me(ex(srce(2.1), 0.36, 0.2), rd));
+  },
+  infinity(g) {
+    const t = Array.from({ length: 48 }, (_, i) => {
+      const a = (i / 48) * Math.PI * 2, d = 1 + Math.sin(a) ** 2;
+      return [(1.35 * Math.cos(a)) / d, (1.7 * Math.sin(a) * Math.cos(a)) / d, 0.16 * Math.sin(a)];
+    });
+    g.add(me(cev(t, 0.2, true), mo), me(kg(0.24), zl, 1.33, 0, 0.12));
+  },
+  lock(g) {
+    g.add(me(cev([[-0.5, 0], [-0.5, 0.62], [-0.36, 1.0], [0, 1.16], [0.36, 1.0], [0.5, 0.62], [0.5, 0]], 0.15), sv), me(box(1.7, 1.4, 0.6, 0.2), mo, 0, -0.42), me(kg(0.2), zl, 0, -0.32, 0.28), me(box(0.16, 0.5, 0.16, 0.06), zl, 0, -0.56, 0.3));
+  },
+  pencil(g) {
+    svincnik(g, 0, 0, 0, -0.75, 1.7);
+  },
 };
 
+function srce(v) {
+  return (s) => {
+    s.moveTo(0, -0.5 * v);
+    s.bezierCurveTo(-0.75 * v, 0.02 * v, -0.55 * v, 0.5 * v, -0.27 * v, 0.5 * v);
+    s.bezierCurveTo(-0.1 * v, 0.5 * v, 0, 0.36 * v, 0, 0.26 * v);
+    s.bezierCurveTo(0, 0.36 * v, 0.1 * v, 0.5 * v, 0.27 * v, 0.5 * v);
+    s.bezierCurveTo(0.55 * v, 0.5 * v, 0.75 * v, 0.02 * v, 0, -0.5 * v);
+  };
+}
 function oblacek(g) {
   const obris = (s) => {
     s.moveTo(-0.75, -0.72);
